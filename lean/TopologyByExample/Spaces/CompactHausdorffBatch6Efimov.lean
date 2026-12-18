@@ -150,7 +150,7 @@ private theorem isClosed_agree (α : StageOrd) (p : Ambient) :
     IsClosed {x : Ambient | Agree α x p} := by
   have hEq : {x : Ambient | Agree α x p} = proj α ⁻¹' {proj α p} := by
     ext x
-    simp [agree_iff_proj_eq]
+    simp only [agree_iff_proj_eq, mem_ofPred_eq, mem_preimage, mem_singleton_iff]
   rw [hEq]
   exact isClosed_singleton.preimage (continuous_proj α)
 
@@ -220,7 +220,7 @@ private theorem exists_box_below {α : StageOrd} {x : Ambient} {U : Set Ambient}
       exact hu₀ ξ₀.val ξ₀.property
     · exact (Finset.notMem_empty _ hmem).elim
   · let z : Ambient := fun ξ ↦ if ξ < α then y ξ else x ξ
-    have hzy : Agree α z y := fun ξ hξ ↦ by simp [z, hξ]
+    have hzy : Agree α z y := fun ξ hξ ↦ by simp only [hξ, ↓reduceIte, z]
     rw [← hUsat hzy]
     apply hI₀
     intro ξ hξ
@@ -234,7 +234,8 @@ private theorem isOpen_box {α : StageOrd} (I : Finset (Iio α)) (u : Iio α →
     IsOpen {y : Ambient | ∀ ξ ∈ I, y ξ.val ∈ u ξ} := by
   have hEq : {y : Ambient | ∀ ξ ∈ I, y ξ.val ∈ u ξ} =
       ⋂ ξ ∈ I, (fun y : Ambient ↦ y ξ.val) ⁻¹' (u ξ) := by
-    ext y; simp
+    ext y; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, iInter_coe_set, mem_iInter,
+        mem_preimage]
   rw [hEq]
   exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).preimage (continuous_apply ξ.val)
 
@@ -575,7 +576,7 @@ private theorem exists_fedorchukData (h : Diamond) : Nonempty FedorchukData := b
     have hSsub : S ⊆ Iic μ := fun α hα ↦ not_lt.1 fun hlt ↦ hnot α hlt hα
     have hScnt : S.Countable := (countable_Iic_stageOrd μ).mono hSsub
     have hinj : Injective (fun δ : StageOrd ↦ (⟨eSched.symm ((β, γ), δ), by
-        simp [S]⟩ : S)) := fun δ₁ δ₂ h ↦
+        simp only [mem_ofPred_eq, Equiv.apply_symm_apply, S]⟩ : S)) := fun δ₁ δ₂ h ↦
       congrArg Prod.snd (eSched.symm.injective (congrArg Subtype.val h))
     have hle : ℵ₁ ≤ ℵ₀ := by
       rw [← hmkO]
@@ -668,7 +669,7 @@ private theorem exists_stage_decode_pair (D : FedorchukData)
           have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
           have hξeq : ξ' = ξ := congrArg (fun t ↦ t.2.2.1) hinj
           have hveq : x₀ η' ξ' = y ξ := congrArg (fun t ↦ t.2.2.2) hinj
-          simpa [hηeq, hξeq] using hveq.symm
+          simpa only [Bool.false_eq_true, ↓reduceIte, hηeq, hξeq] using hveq.symm
         | true => exact (Bool.false_ne_true (congrArg Prod.fst hinj)).elim
       · have hinj := D.code.injective heq
         cases b with
@@ -677,7 +678,7 @@ private theorem exists_stage_decode_pair (D : FedorchukData)
           have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
           have hξeq : ξ' = ξ := congrArg (fun t ↦ t.2.2.1) hinj
           have hveq : x₁ η' ξ' = y ξ := congrArg (fun t ↦ t.2.2.2) hinj
-          simpa [hηeq, hξeq] using hveq.symm
+          simpa only [↓reduceIte, hηeq, hξeq] using hveq.symm
     · rintro ⟨η, hη, hagree⟩
       refine ⟨η, hη, fun ξ ↦ ⟨?_, ?_⟩⟩
       · rw [hlamg, hagree ξ.val ξ.property]
@@ -695,7 +696,7 @@ private theorem exists_stage_decode_pair (D : FedorchukData)
             have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
             have hξeq : ξ' = ξ.val := congrArg (fun t ↦ t.2.2.1) hinj
             have hveq : x₀ η' ξ' = v := congrArg (fun t ↦ t.2.2.2) hinj
-            simpa [hηeq, hξeq] using hveq.symm
+            simpa only [Bool.false_eq_true, ↓reduceIte, hηeq, hξeq] using hveq.symm
           | true => exact (Bool.false_ne_true (congrArg Prod.fst hinj)).elim
         · have hinj := D.code.injective heq
           cases b with
@@ -704,7 +705,7 @@ private theorem exists_stage_decode_pair (D : FedorchukData)
             have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
             have hξeq : ξ' = ξ.val := congrArg (fun t ↦ t.2.2.1) hinj
             have hveq : x₁ η' ξ' = v := congrArg (fun t ↦ t.2.2.2) hinj
-            simpa [hηeq, hξeq] using hveq.symm
+            simpa only [↓reduceIte, hηeq, hξeq] using hveq.symm
   exact ⟨lam, hlamK, hlamlim, hdec false, hdec true⟩
 
 /-- Simultaneous diamond guessing for two nonempty countable subsets of `Ambient` above a bound. -/
@@ -820,7 +821,7 @@ private theorem isClosed_partialX {α : StageOrd}
         Agree γ.val x (F γ.val (lt_of_lt_of_le γ.property hβα)).1 ∨
         x γ.val = (F γ.val (lt_of_lt_of_le γ.property hβα)).2 x} := by
     ext x
-    simp [partialX]
+    simp only [partialX, mem_ofPred_eq, iInter_coe_set, mem_Iio, mem_iInter]
   rw [hEq]
   refine isClosed_iInter fun γ ↦ ?_
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
@@ -1107,7 +1108,7 @@ private theorem active_extend (D : FedorchukData) {α : StageOrd}
     else terminal
   let x : Ambient := wellFounded_lt.fix step
   have he (γ : StageOrd) : x γ = step γ (fun δ _ ↦ x δ) := wellFounded_lt.fix_eq step γ
-  have hag : Agree β x y := fun γ hg ↦ by rw [he]; simp [step, hg]
+  have hag : Agree β x y := fun γ hg ↦ by rw [he]; simp only [hg, ↓reduceIte, step]
   have hs (γ : StageOrd) (hg : γ < α) (hb : ¬ γ < β) :
       x γ = if Agree γ x (F γ hg).1 then 0 else (F γ hg).2 x := by
     let w : Ambient := fun δ ↦ if δ < γ then x δ else terminal
@@ -1745,7 +1746,7 @@ private theorem isPreconnected_stepFiber (D : FedorchukData) {α : StageOrd} {y 
       ext x
       constructor
       · rintro ⟨t, rfl⟩
-        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp [f, hξ]
+        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp only [hξ, ↓reduceDIte, f]
         refine ⟨fun β hβ ↦ ?_, hag⟩
         rcases eq_or_lt_of_le (Order.le_of_lt_succ hβ) with rfl | hβα
         · exact Or.inl (agree_trans hag hyp)
@@ -1773,7 +1774,7 @@ private theorem isPreconnected_stepFiber (D : FedorchukData) {α : StageOrd} {y 
       ext x
       constructor
       · rintro ⟨t, rfl⟩
-        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp [f, hξ]
+        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp only [hξ, ↓reduceDIte, f]
         refine ⟨fun β hβ ↦ ?_, hag⟩
         rcases eq_or_lt_of_le (Order.le_of_lt_succ hβ) with rfl | hβα
         · right
@@ -1802,7 +1803,7 @@ private theorem isPreconnected_XStage (D : FedorchukData) (α : StageOrd) :
   by_cases hbot : α = ⊥
   · subst hbot
     have huniv : XStage D ⊥ = Set.univ := by
-      ext x; simp [XStage]
+      ext x; simp only [XStage, not_lt_bot, IsEmpty.forall_iff, implies_true, ofPred_true, mem_univ]
     rw [huniv]
     exact isPreconnected_univ
   · by_cases hlim : IsSuccLimit α
@@ -1976,7 +1977,7 @@ private theorem exists_split_box_below {γ β : StageOrd} (hγβ : CovBy γ β) 
     subst hsub
     simpa only [V_eq, hξ, ↓reduceDIte] using hzV
   · exact hzU ⟨ξ.val, hξlt⟩ (Finset.mem_biUnion.2
-      ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp [hξlt]⟩)
+      ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp only [hξlt, ↓reduceDIte, Finset.mem_singleton]⟩)
 
 private theorem eq_of_no_split (D : FedorchukData) {lam : StageOrd} {x y : XSet D}
     (hag : Agree lam x.val y.val)
@@ -2147,7 +2148,8 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
   let β : StageOrd := max (Order.succ α₀) (Order.succ (I.sup id))
   let B : Set Ambient := {z : Ambient | ∀ ξ ∈ I, z ξ ∈ u ξ}
   have hBo : IsOpen B := by
-    have hEq : B = ⋂ ξ ∈ I, (fun z : Ambient ↦ z ξ) ⁻¹' (u ξ) := by ext z; simp [B]
+    have hEq : B = ⋂ ξ ∈ I, (fun z : Ambient ↦ z ξ) ⁻¹' (u ξ) := by ext z; simp only [
+        mem_ofPred_eq, mem_iInter, mem_preimage, B]
     rw [hEq]
     exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).1.preimage (continuous_apply ξ)
   have hBsat : SatBelow β B := by
@@ -2242,7 +2244,7 @@ private theorem branchRec_bot (D : FedorchukData) (lam : StageOrd) (y : Ambient)
     (s : StageOrd → Bool) : branchRec D lam y s ⊥ = ⟨lam, y⟩ := by
   unfold branchRec
   rw [wellFounded_lt.fix_eq]
-  simp
+  simp only [↓reduceDIte]
 
 private theorem branchRec_limit (D : FedorchukData) (lam : StageOrd) (y : Ambient)
     (s : StageOrd → Bool) {ξ : StageOrd} (hlim : IsSuccLimit ξ) :
@@ -2627,7 +2629,7 @@ private theorem hereditarilySeparableSpace_XSet (D : FedorchukData) :
       have hEq : V = ⋂ ξ : I,
           (fun v : Iio δ → UnitI ↦ v ⟨ξ.val.val, Order.lt_succ_of_le
             (Finset.le_sup (f := Subtype.val) ξ.property)⟩) ⁻¹' (u ξ.val) := by
-        ext v; simp [V]
+        ext v; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, mem_iInter, mem_preimage, V]
       rw [hEq]
       exact isOpen_iInter_of_finite fun ξ ↦
         (hu ξ.val ξ.property).1.preimage
@@ -2718,7 +2720,8 @@ private theorem disjoint_closure_proj_of_separated (D : FedorchukData)
     let V : Set (Iio lam → UnitI) := {v | ∀ ξ ∈ I, v ξ ∈ u ξ}
     have hVo : IsOpen V := by
       have hEq : V = ⋂ ξ ∈ I, (fun v : Iio lam → UnitI ↦ v ξ) ⁻¹' (u ξ) := by
-        ext v; simp [V]
+        ext v; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, iInter_coe_set, mem_iInter,
+            mem_preimage, V]
       rw [hEq]
       exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).1.preimage (continuous_apply ξ)
     obtain ⟨_, hvV, ⟨s, hsS, rfl⟩⟩ := mem_closure_iff.1 hxCl V hVo (fun ξ hξ ↦ (hu ξ hξ).2)
@@ -2894,7 +2897,7 @@ private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData)
     ((countable_range f).insert x).mono (hfib_sub.trans hcl_sub)
   have hle : (2 : Cardinal.{0}) ^ ℵ₁ ≤ ℵ₀ :=
     (two_pow_aleph_one_le_mk_fiber D (XSet_subset_XStage D lam x.property)
-      (by simp [Live, hd])).trans
+      (by simp only [Live, hd, Bool.false_eq_true, ne_eq, IsEmpty.forall_iff])).trans
       (Cardinal.mk_le_aleph0_iff.2 hfib_cnt.to_subtype)
   have hlt : (ℵ₀ : Cardinal.{0}) < 2 ^ ℵ₁ :=
     Cardinal.aleph0_lt_aleph_one.trans (Cardinal.cantor ℵ₁)

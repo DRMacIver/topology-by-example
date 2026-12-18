@@ -2562,6 +2562,7 @@ fn effective_theory_signature(
     closed: &HashSet<String>,
     query_axioms: &HashSet<String>,
     include_card_axioms: bool,
+    query_ops: Option<&HashSet<String>>,
 ) -> (
     Vec<usize>,
     Vec<usize>,
@@ -2571,37 +2572,38 @@ fn effective_theory_signature(
     Vec<String>,
 ) {
     let spaces: Vec<usize> = kb
-        .kb
-        .spaces
+        .axiom_gated_spaces
         .iter()
-        .enumerate()
-        .filter(|(_, s)| !s.requires.is_empty() && s.requires.iter().all(|a| closed.contains(a)))
-        .map(|(i, _)| i)
+        .copied()
+        .filter(|&i| kb.kb.spaces[i].requires.iter().all(|a| closed.contains(a)))
         .collect();
     let imps: Vec<usize> = kb
-        .kb
-        .implications
+        .axiom_gated_implications
         .iter()
-        .enumerate()
-        .filter(|(_, t)| !t.axioms.is_empty() && t.axioms.iter().all(|a| closed.contains(a)))
-        .map(|(i, _)| i)
+        .copied()
+        .filter(|&i| kb.kb.implications[i].axioms.iter().all(|a| closed.contains(a)))
         .collect();
     let transfers: Vec<usize> = kb
-        .kb
-        .transfers
+        .axiom_gated_transfers
         .iter()
-        .enumerate()
-        .filter(|(_, t)| !t.axioms.is_empty() && t.axioms.iter().all(|a| closed.contains(a)))
-        .map(|(i, _)| i)
+        .copied()
+        .filter(|&i| {
+            let tr = &kb.kb.transfers[i];
+            query_ops.is_none_or(|ops| ops.contains(&tr.operator))
+                && tr.axioms.iter().all(|a| closed.contains(a))
+        })
         .collect();
-    let mut ind_cases: Vec<(usize, usize)> = Vec::new();
-    for (si, s) in kb.kb.spaces.iter().enumerate() {
-        for (ci, ic) in s.independent_cases.iter().enumerate() {
-            if !ic.axioms.is_empty() && ic.axioms.iter().all(|a| closed.contains(a)) {
-                ind_cases.push((si, ci));
-            }
-        }
-    }
+    let ind_cases: Vec<(usize, usize)> = kb
+        .axiom_gated_ind_cases
+        .iter()
+        .copied()
+        .filter(|&(si, ci)| {
+            kb.kb.spaces[si].independent_cases[ci]
+                .axioms
+                .iter()
+                .all(|a| closed.contains(a))
+        })
+        .collect();
     let card_ax: Vec<usize> = if include_card_axioms {
         let card_ax_names = [
             "ch",
@@ -2666,6 +2668,55 @@ fn collect_formula_axioms(f: &Formula, out: &mut HashSet<String>) {
             out.insert(id.clone());
         }
         Formula::Atom(_) => {}
+    }
+}
+
+fn collect_space_expr_ops(e: &SpaceExpr, out: &mut HashSet<String>) {
+    match e {
+        SpaceExpr::Op { op, args } => {
+            out.insert(op.clone());
+            for a in args {
+                collect_space_expr_ops(a, out);
+            }
+        }
+        SpaceExpr::Power { base, .. } => collect_space_expr_ops(base, out),
+        SpaceExpr::IndexedProd { .. }
+        | SpaceExpr::Named { .. }
+        | SpaceExpr::Var { .. }
+        | SpaceExpr::Family { .. } => {}
+    }
+}
+
+fn collect_formula_ops(f: &Formula, out: &mut HashSet<String>) {
+    match f {
+        Formula::True | Formula::False => {}
+        Formula::Not(a) => collect_formula_ops(a, out),
+        Formula::And(fs) | Formula::Or(fs) => {
+            for x in fs {
+                collect_formula_ops(x, out);
+            }
+        }
+        Formula::Implies(a, b) | Formula::Iff(a, b) => {
+            collect_formula_ops(a, out);
+            collect_formula_ops(b, out);
+        }
+        Formula::Quant { body, .. } | Formula::MemberQuant { body, .. } => {
+            collect_formula_ops(body, out);
+        }
+        Formula::Atom(atom) => match atom {
+            Atom::Prop { space, .. }
+            | Atom::Cond { space, .. }
+            | Atom::InFamily { space, .. } => collect_space_expr_ops(space, out),
+            Atom::Embeds { source, target, .. } | Atom::Surjects { source, target, .. } => {
+                collect_space_expr_ops(source, out);
+                collect_space_expr_ops(target, out);
+            }
+            Atom::Homeo { left, right } => {
+                collect_space_expr_ops(left, out);
+                collect_space_expr_ops(right, out);
+            }
+            Atom::CardCmp { .. } | Atom::NatCmp { .. } | Atom::Axiom { .. } => {}
+        },
     }
 }
 
@@ -3030,10 +3081,11 @@ fn candidate_extensions(
         base_closed,
         query_axioms,
         include_card_axioms,
+        None,
     ));
     let mut regimes = Vec::new();
     for (lits, closed, large) in raw {
-        let sig = effective_theory_signature(kb, &closed, query_axioms, include_card_axioms);
+        let sig = effective_theory_signature(kb, &closed, query_axioms, include_card_axioms, None);
         if seen_sigs.insert(sig) {
             regimes.push((lits, closed, large));
         }
@@ -3156,7 +3208,15 @@ pub fn evaluate_query(
 
         let include_card_ax =
             !query.card_assumptions.is_empty() || formula_has_card_or_bridge(&query.formula, kb);
-        let base_sig = effective_theory_signature(kb, &base_closed, &query_axioms, include_card_ax);
+        let mut query_ops = HashSet::new();
+        collect_formula_ops(&query.formula, &mut query_ops);
+        let base_sig = effective_theory_signature(
+            kb,
+            &base_closed,
+            &query_axioms,
+            include_card_ax,
+            Some(&query_ops),
+        );
         let base_space_set: HashSet<usize> = base_sig.0.iter().copied().collect();
         let base_ind_set: HashSet<(usize, usize)> = base_sig.3.iter().copied().collect();
         let mut seen_pos_th = HashSet::new();
@@ -3186,7 +3246,13 @@ pub fn evaluate_query(
             if sweep_deadline.is_expired() || (yes_branch.is_some() && no_branch.is_some()) {
                 break;
             }
-            let sig = effective_theory_signature(kb, &ext_closed, &query_axioms, include_card_ax);
+            let sig = effective_theory_signature(
+                kb,
+                &ext_closed,
+                &query_axioms,
+                include_card_ax,
+                Some(&query_ops),
+            );
             let th_sig = (
                 sig.1.clone(),
                 sig.2.clone(),
@@ -3400,7 +3466,7 @@ pub fn evaluate_query(
         CollectedMatches::default()
     };
 
-    let impact = analyze_impact(&query.formula, kb, &base_closed);
+    let impact = analyze_impact(&query.formula, kb, &base_closed, deadline);
     let base_desc = if base_display.is_empty() {
         "ZFC".to_string()
     } else {

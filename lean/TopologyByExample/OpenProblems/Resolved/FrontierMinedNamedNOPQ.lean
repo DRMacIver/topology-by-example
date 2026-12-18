@@ -99,7 +99,9 @@ theorem disproved : ¬FrontierMined.PartialMatchNestedAnglesHasRigid := by
   intro h
   have := congrArg (fun p : NestedAngles ↦ p.val.1)
     (congrFun (congrArg DFunLike.coe (h.out stretch)) ⟨(-2, 0), Or.inr rfl⟩)
-  simp [stretch, g] at this
+  simp only [stretch, g, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, mul_neg,
+      Homeomorph.refl_apply, id_eq, inf_eq_left, le_neg_add_iff_add_le,
+      add_neg_le_iff_le_add] at this
   norm_num at this
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5673
@@ -321,7 +323,7 @@ private theorem exists_connected_nhds {W : Set NestedRectangles} (hW : W ∈ �
       (isOpen_lt (continuous_snd.comp continuous_subtypeVal).abs continuous_const)
   have hp0 : p0 ∈ V := by
     have h0 : (p0 : ℝ × ℝ) = (1 / 2, 0) := rfl
-    simp [V, h0, hδpos]
+    simp only [one_div, mem_ofPred_eq, h0, sub_self, abs_zero, hδpos, and_self, V]
   let f : ℝ → NestedRectangles := fun t ↦
     ⟨(1 / 2, max (-1) (min t 1)), side_mem' (abs_le.2 ⟨le_max_left _ _,
       max_le (by norm_num) (min_le_right _ _)⟩)⟩
@@ -352,7 +354,7 @@ private theorem exists_connected_nhds {W : Set NestedRectangles} (hW : W ∈ �
   have h2 : |(p : ℝ × ℝ).2| < ε := hp.2.trans_le (min_le_left _ _)
   have h0 : (p0 : ℝ × ℝ) = (1 / 2, 0) := rfl
   rw [h0]
-  exact max_lt (hp.1.trans_le (min_le_left _ _)) (by simpa using h2)
+  exact max_lt (hp.1.trans_le (min_le_left _ _)) (by simpa only [sub_zero] using h2)
 
 /-- TBE-OP-5675 fails: no homeomorphism sends `(1 / 2, 0)`, which has arbitrarily small connected
 neighbourhoods, to `(1, 0)`, which does not. -/
@@ -425,14 +427,15 @@ open TopologyByExample TopologyByExample.OpenProblems NestedRectangles
 
 private theorem mem_reflect {p : ℝ × ℝ} (hp : p ∈ nestedRectangles) :
     ((-p.1, p.2) : ℝ × ℝ) ∈ nestedRectangles := by
-  simpa [nestedRectangles, rect, abs_neg] using hp
+  simpa only [nestedRectangles, rect, Set.mem_union, Set.mem_ofPred_eq, abs_neg,
+      Set.mem_iUnion] using hp
 
 /-- The reflection `(x, y) ↦ (-x, y)`, restricted to the nested rectangles. -/
 private def reflect : NestedRectangles ≃ₜ NestedRectangles where
   toFun p := ⟨(-p.val.1, p.val.2), mem_reflect p.property⟩
   invFun p := ⟨(-p.val.1, p.val.2), mem_reflect p.property⟩
-  left_inv p := by simp
-  right_inv p := by simp
+  left_inv p := by simp only [neg_neg, Prod.mk.eta, Subtype.coe_eta]
+  right_inv p := by simp only [neg_neg, Prod.mk.eta, Subtype.coe_eta]
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
@@ -442,7 +445,8 @@ theorem disproved : ¬FrontierMined.PartialMatchNestedRectanglesHasRigid := by
   intro h
   have := congrArg (fun p : NestedRectangles ↦ p.val.1) (congrFun (congrArg DFunLike.coe
     (h.out reflect)) one)
-  simp [reflect, one] at this
+  simp only [reflect, one, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Homeomorph.refl_apply,
+      id_eq] at this
   norm_num at this
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5677
@@ -491,7 +495,8 @@ private theorem good_sequence {q : ℕ → X} {a x : X} {f : X → X} {U : Set X
     filter_upwards [hfinite.isClosed.isOpen_compl.mem_nhds hmiss] with z hz
     rintro n rfl
     exact hN n (not_lt.mp fun h ↦ hz ⟨n, h, rfl⟩)
-  · have hmiss : x ∉ insert a (range q) := by simpa [he] using hx
+  · have hmiss : x ∉ insert a (range q) := by simpa only [mem_insert_iff, he, mem_range, false_or,
+      not_exists] using hx
     filter_upwards [hq.isCompact_insert_range.isClosed.isOpen_compl.mem_nhds hmiss] with z hz
     rintro n rfl
     exact (hz (mem_insert_of_mem _ (mem_range_self n))).elim
@@ -613,10 +618,10 @@ private noncomputable def transfer (m : ℕ) (b : OmegaOne) : OmegaOne ≃ₜ Om
     apply cont_on_sequences (leftSeq m) (rightSeq b) (tip ⊥) (tip (max b (tip ⊥))) (shift m b) hl hr
       (fun _ ↦ open_spine _ _) (fun _ ↦ open_spine _ _)
     · rw [fixes_first_tip]
-      simpa [Function.comp_def, shift_left] using hl.comp (tendsto_add_atTop_nat 1)
+      simpa only [comp_def, shift_left] using hl.comp (tendsto_add_atTop_nat 1)
     · rw [fixes_second_tip]
       apply (tendsto_add_atTop_iff_nat 1).1
-      simpa [Function.comp_def, shift_right] using hr
+      simpa only [comp_apply, shift_right] using hr
     · exact shift_fix m b
   continuous_invFun := by
     have hl : Tendsto (leftSeq m) atTop (𝓝 (tip ⊥)) := (tends_tip ⊥).comp (tendsto_add_atTop_nat m)
@@ -626,10 +631,10 @@ private noncomputable def transfer (m : ℕ) (b : OmegaOne) : OmegaOne ≃ₜ Om
     · rw [(shift m b).symm_apply_eq.2 (fixes_first_tip m b).symm]
       apply (tendsto_add_atTop_iff_nat 1).1
       have he (n : ℕ) := (shift m b).symm_apply_eq.2 (shift_left m b n).symm
-      simpa [Function.comp_def, he] using hl
+      simpa only [comp_apply, he] using hl
     · rw [(shift m b).symm_apply_eq.2 (fixes_second_tip m b).symm]
       have he (n : ℕ) := (shift m b).symm_apply_eq.2 (shift_right m b n).symm
-      simpa [Function.comp_def, he] using hr.comp (tendsto_add_atTop_nat 1)
+      simpa only [comp_def, he] using hr.comp (tendsto_add_atTop_nat 1)
     · exact fun x hx hy ↦ (shift m b).symm_apply_eq.2 (shift_fix m b x hx hy).symm
 
 private theorem forward {K U : Set OmegaOne} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
@@ -758,9 +763,9 @@ theorem proved : FrontierMined.PartialMatchOmegaOneHasHomeomorphismFixedPointPro
   refine ⟨μ, ?_⟩
   rcases h2.lt_or_eq with h2 | h2
   · have := (hmaps _ h2).1
-    simp at this
+    simp only [Homeomorph.apply_symm_apply, lt_self_iff_false] at this
   · have := congrArg h h2
-    simpa using this.symm
+    simpa only [Homeomorph.apply_symm_apply] using this.symm
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5679
 
@@ -1247,7 +1252,7 @@ private lemma dist_lt_length_mul_of_hasMesh {C : TautCoverChain PA} {ε : ℝ}
     induction k with
     | zero =>
       intro hk z hz
-      simpa using hmesh ⟨0, hk⟩ p hp z hz
+      simpa only [zero_add, Nat.cast_one, one_mul] using hmesh ⟨0, hk⟩ p hp z hz
     | succ k ih =>
       intro hk z hz
       have hk' : k < C.length := Nat.lt_of_succ_lt hk
@@ -1290,11 +1295,13 @@ private lemma homeomorph_of_stage0 {p q : PA} (hpq : q ∉ composant p)
     finCongr (S m).len_eq (rMap m (finCongr (S (m + 1)).len_eq.symm j))
   have hDref' : ∀ m (j : Fin (S (m + 1)).D.length),
       closure ((S (m + 1)).D.link j) ⊆ (S m).D.link (rMap' m j) := fun m j ↦ by
-    simpa [rMap'] using hDref m (finCongr (S (m + 1)).len_eq.symm j)
+    simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self,
+        rMap'] using hDref m (finCongr (S (m + 1)).len_eq.symm j)
   have hCref' : ∀ m (j : Fin (S (m + 1)).D.length),
       closure ((S (m + 1)).C.link (finCongr (S (m + 1)).len_eq.symm j)) ⊆
         (S m).C.link (finCongr (S m).len_eq.symm (rMap' m j)) := fun m j ↦ by
-    simpa [rMap'] using hCref m (finCongr (S (m + 1)).len_eq.symm j)
+    simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self,
+        rMap'] using hCref m (finCongr (S (m + 1)).len_eq.symm j)
   obtain ⟨g, hg_cont, hg_mem, hg_uniq⟩ :=
     exists_chainSystem_map (fun m ↦ (S m).D) (fun m ↦ (S m).C) (fun m ↦ (S m).len_eq.symm)
       (fun m ↦ (S m).C_mesh) rMap' hDref' hCref'
@@ -1304,14 +1311,16 @@ private lemma homeomorph_of_stage0 {p q : PA} (hpq : q ∉ composant p)
     intro m
     obtain ⟨j, hxj, hfj⟩ := mem_iUnion₂.mp (hf_mem (m + 1) x)
     refine mem_iUnion₂.mpr ⟨finCongr (S m).len_eq (rMap m j), hDref m j hfj, ?_⟩
-    simpa using subset_closure (hCref m j (subset_closure hxj))
+    simpa only [finCongr_apply, Fin.cast_cast,
+        Fin.cast_eq_self] using subset_closure (hCref m j (subset_closure hxj))
   have hfg : ∀ y, f (g y) = y := fun y ↦ by
     symm
     apply hf_uniq (g y) y
     intro m
     obtain ⟨j, hyj, hgj⟩ := mem_iUnion₂.mp (hg_mem (m + 1) y)
     refine mem_iUnion₂.mpr ⟨finCongr (S m).len_eq.symm (rMap' m j), hCref' m j hgj, ?_⟩
-    simpa using subset_closure (hDref' m j (subset_closure hyj))
+    simpa only [finCongr_apply, Fin.cast_cast,
+        Fin.cast_eq_self] using subset_closure (hDref' m j (subset_closure hyj))
   let h : PA ≃ₜ PA :=
     { toFun := f
       invFun := g
@@ -1408,7 +1417,7 @@ theorem solution : ¬PartialMatchPseudoArcHasTorsionHomeomorphismGroup := by
   have hsC_mono : Monotone sC := fun a b hab ↦ by
     change min a.val (Craw.length - 1) ≤ min b.val (Craw.length - 1)
     have : a.val ≤ b.val := hab; omega
-  have hsC_walk : IsWalk sC := fun i hi ↦ by dsimp [sC]; omega
+  have hsC_walk : IsWalk sC := fun i hi ↦ by dsimp only [sC]; omega
   obtain ⟨C0, hC0len, hC0p, hC0q, hC0sub⟩ := Craw.exists_monotone_subdivision hCraw2 hCraw_p hCraw_q
     hDraw2 sC hsC_mono hsC_walk (by simp [sC]) (by dsimp [sC]; omega)
   have hC0_mesh : C0.HasMesh (1 / ((0 : ℕ) + 1 : ℝ)) := by

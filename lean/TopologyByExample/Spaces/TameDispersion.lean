@@ -65,13 +65,13 @@ private theorem prefixWeight_split (pref : ℕ → Option (List Bool))
     (summable_prefixWeight_term pref hsum _)]
   congr 1; funext n
   cases hpn : pref n with
-  | none => simp
+  | none => simp only [add_zero]
   | some s =>
     by_cases hp : p <+: s
     · obtain ⟨t, rfl⟩ := hp
       cases t with
       | nil =>
-        exfalso; apply hnone n; simpa using hpn
+        exfalso; apply hnone n; simpa only [List.append_nil] using hpn
       | cons b rest =>
         cases b
         · have h1 : p ++ [false] <+: p ++ false :: rest := ⟨rest, by simp⟩
@@ -79,18 +79,22 @@ private theorem prefixWeight_split (pref : ℕ → Option (List Bool))
             rintro ⟨r, hr⟩
             rw [List.append_assoc] at hr
             have := List.append_cancel_left hr
-            simp at this
-          simp [h1, h2]
+            simp only [List.cons_append, List.nil_append, List.cons.injEq, Bool.true_eq_false,
+                false_and] at this
+          simp only [h1, ↓reduceIte, one_div, List.length_append, List.length_cons, inv_pow, h2,
+              add_zero, List.prefix_append]
         · have h1 : ¬ (p ++ [false] <+: p ++ true :: rest) := by
             rintro ⟨r, hr⟩
             rw [List.append_assoc] at hr
             have := List.append_cancel_left hr
-            simp at this
+            simp only [List.cons_append, List.nil_append, List.cons.injEq, Bool.false_eq_true,
+                false_and] at this
           have h2 : p ++ [true] <+: p ++ true :: rest := ⟨rest, by simp⟩
-          simp [h1, h2]
+          simp only [h1, ↓reduceIte, h2, one_div, List.length_append, List.length_cons, inv_pow,
+              zero_add, List.prefix_append]
     · have h1 : ¬ (p ++ [false] <+: s) := fun h ↦ hp ((List.prefix_append p [false]).trans h)
       have h2 : ¬ (p ++ [true] <+: s) := fun h ↦ hp ((List.prefix_append p [true]).trans h)
-      simp [hp, h1, h2]
+      simp only [h1, ↓reduceIte, h2, add_zero, hp]
 
 private theorem not_eq_of_prefixWeight_lt (pref : ℕ → Option (List Bool))
     (hsum : Summable fun n : ℕ ↦ match pref n with
@@ -104,7 +108,7 @@ private theorem not_eq_of_prefixWeight_lt (pref : ℕ → Option (List Bool))
       cases pref m with
       | none => exact le_rfl
       | some s => dsimp only; split_ifs <;> positivity)
-    simpa [hpn] using hterm
+    simpa only [one_div, inv_pow, ge_iff_le, hpn, List.prefix_rfl, ↓reduceIte] using hterm
   linarith
 
 private theorem hasSum_sum_elim {α β : Type*} {f : α → ℝ} {g : β → ℝ}
@@ -229,7 +233,7 @@ def empty : GoodFamily where
   hlf _ := ⟨univ, univ_mem, by simp⟩
 
 @[simp] theorem cover_empty : empty.cover = ∅ := by
-  ext x; simp [cover, empty]
+  ext x; simp only [cover, empty, iUnion_of_empty, mem_empty_iff_false]
 
 /-- A single closed ball of positive radius. -/
 def single (x : ErdosSpace) (ε : ℝ) (hε : 0 < ε) : GoodFamily where
@@ -244,7 +248,8 @@ def single (x : ErdosSpace) (ε : ℝ) (hε : 0 < ε) : GoodFamily where
 
 theorem cover_single (x : ErdosSpace) (ε : ℝ) (hε : 0 < ε) :
     (single x ε hε).cover = Metric.closedBall x ε := by
-  ext y; simp [cover, single]
+  ext y; simp only [cover, single, iUnion_coe_set, mem_singleton_iff, iUnion_iUnion_eq_left,
+      Metric.mem_closedBall]
 
 /-- Disjoint union of two good families (encoded on even and odd indices). -/
 def union (F₁ F₂ : GoodFamily) : GoodFamily where
@@ -281,22 +286,26 @@ def union (F₁ F₂ : GoodFamily) : GoodFamily where
               exact this ▸ hn⟩
         left_inv := by
           rintro (j | j)
-          · simp
+          · simp only [Sum.elim_inl, Nat.mul_mod_right, ↓reduceDIte, ne_eq, OfNat.ofNat_ne_zero,
+              not_false_eq_true, mul_div_cancel_left₀, Subtype.coe_eta]
           · have h2 : (2 * j.val + 1) / 2 = j.val := by omega
-            simp [h2]
+            simp only [Sum.elim_inr, Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero,
+                ↓reduceDIte, h2, Subtype.coe_eta]
         right_inv := by
           rintro ⟨k, hk⟩
           by_cases h : k % 2 = 0
-          · ext; simp [h]; omega
-          · ext; simp [h]; omega }
+          · ext; simp only [h, ↓reduceDIte, Sum.elim_inl]; omega
+          · ext; simp only [h, ↓reduceDIte, Sum.elim_inr]; omega }
     rw [← e.summable_iff]
     have h1 : Summable (Sum.elim (fun j : F₁.I ↦ F₁.δ j.val) (fun j : F₂.I ↦ F₂.δ j.val)) :=
       (hasSum_sum_elim F₁.hδ_sum F₂.hδ_sum).summable
     convert h1 using 1
     ext (j | j)
-    · simp [e]
+    · simp only [Equiv.coe_fn_mk, Function.comp_apply, Sum.elim_inl, Nat.mul_mod_right, ↓reduceIte,
+        ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, mul_div_cancel_left₀, e]
     · have h2' : (2 * j.val + 1) / 2 = j.val := by omega
-      simp [e, h2']
+      simp only [Equiv.coe_fn_mk, Function.comp_apply, Sum.elim_inr, Nat.mul_add_mod_self_left,
+          Nat.mod_succ, one_ne_zero, ↓reduceIte, h2', e]
   hlf x := by
     obtain ⟨U₁, hU₁, hfin₁⟩ := F₁.hlf x
     obtain ⟨U₂, hU₂, hfin₂⟩ := F₂.hlf x
@@ -332,11 +341,13 @@ theorem cover_union (F₁ F₂ : GoodFamily) : (F₁.union F₂).cover = F₁.co
       exact Or.inr ⟨⟨n, hn⟩, hmem⟩
   · rintro (⟨⟨n, hn⟩, hmem⟩ | ⟨⟨n, hn⟩, hmem⟩)
     · refine ⟨⟨2 * n, Or.inl ⟨n, hn, rfl⟩⟩, ?_⟩
-      simpa [Nat.mul_mod_right, Nat.mul_div_right _ (by norm_num : 0 < 2)] using hmem
+      simpa only [Nat.mul_mod_right, ↓reduceIte, Nat.mul_div_right _ (by norm_num : 0 < 2),
+          Metric.mem_closedBall] using hmem
     · refine ⟨⟨2 * n + 1, Or.inr ⟨n, hn, rfl⟩⟩, ?_⟩
       have h1 : (2 * n + 1) % 2 ≠ 0 := by omega
       have h2 : (2 * n + 1) / 2 = n := by omega
-      simpa [h1, h2] using hmem
+      simpa only [Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte, h2,
+          Metric.mem_closedBall, ge_iff_le] using hmem
 
 /-- Fattening a `GoodFamily` strictly enlarges every ball while keeping a margin `> 1`. -/
 def fatten (F : GoodFamily) : GoodFamily where
@@ -517,7 +528,8 @@ instance : T1Space Space where
     | embed y =>
       refine ⟨?_, fun _ ↦ ⟨GoodFamily.single (projE y) 1 zero_lt_one, fun w hw hEq ↦ ?_⟩⟩
       · convert (isClosed_singleton (x := y)).isOpen_compl
-        ext y'; simp
+        ext y'; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+            Space.embed.injEq]
       · subst hEq
         exact hw (by rw [GoodFamily.cover_single]; exact Metric.mem_closedBall_self zero_le_one)
 
@@ -553,7 +565,8 @@ instance : RegularSpace Space := by
       rw [← isOpen_compl_iff]
       refine ⟨?_, fun h ↦ (h trivial).elim⟩
       have heq : Space.embed ⁻¹' Cᶜ = projE ⁻¹' interior F'.cover := by
-        ext y; simp [C]
+        ext y; simp only [preimage_compl, preimage_ofPred_eq, mem_compl_iff, mem_ofPred_eq,
+            not_not, mem_preimage, C]
       rw [heq]
       exact isOpen_interior.preimage projE.continuous
     refine ⟨C, Filter.mem_of_superset ((isOpen_basicNhds F').mem_nhds trivial) ?_, hC_closed, ?_⟩
@@ -679,7 +692,7 @@ instance : SequentiallyDiscreteSpace Space := by
         have h1 : (pickList k).length = k := hlen k
         change (pickList k ++ [Classical.choose (hpick_ex (pickList k))])[k]'_ = _
         rw [List.getElem_append_right (by omega : (pickList k).length ≤ k)]
-        simp [h1]
+        simp only [ne_eq, h1, tsub_self, List.getElem_cons_zero]
       have hpick_inj : Function.Injective (x ∘ pick) := by
         intro i j heq
         by_contra hne
@@ -763,14 +776,15 @@ private theorem norm_prefix_le_norm (L : ℕ) (p q : lp (fun _ : ℕ ↦ ℝ) 2)
     · by_cases hk : k < L
       · have hqL : (∑ i ∈ Finset.range L, lp.single 2 i (q i)) k = q k := by
           rw [lp.coeFn_sum, Finset.sum_apply]
-          simp [lp.single_apply, hk]
+          simp only [lp.single_apply, Finset.sum_pi_single, Finset.mem_range, hk, ↓reduceIte]
         change ‖p k - (∑ i ∈ Finset.range L, lp.single 2 i (q i)) k‖ ^ 2 ≤ ‖v k - q k‖ ^ 2
         rw [hqL, hv k hk]
       · have hqL : (∑ i ∈ Finset.range L, lp.single 2 i (q i)) k = 0 := by
           simp only [lp.coeFn_sum, Finset.sum_apply]
           refine Finset.sum_eq_zero fun i hi ↦ ?_
           have hiL : i < L := Finset.mem_range.mp hi
-          simp [lp.single_apply, show k ≠ i by omega]
+          simp only [lp.single_apply, ne_eq, show k ≠ i by omega, not_false_eq_true,
+              Pi.single_eq_of_ne]
         change ‖p k - (∑ i ∈ Finset.range L, lp.single 2 i (q i)) k‖ ^ 2 ≤ ‖v k - q k‖ ^ 2
         rw [hp k (not_lt.mp hk), hqL, sub_zero, norm_zero, zero_pow (by norm_num)]
         positivity
@@ -992,9 +1006,11 @@ private theorem exists_avoiding_bool_tail (F : GoodFamily) (T : Set (ℕ → ℚ
     { toFun := Sum.elim (fun n ↦ 2 * n) (fun n ↦ 2 * n + 1)
       invFun := fun k ↦ if k % 2 = 0 then Sum.inl (k / 2) else Sum.inr (k / 2)
       left_inv := by
-        rintro (n | n); · simp
+        rintro (n | n); · simp only [Sum.elim_inl, Nat.mul_mod_right, ↓reduceIte, ne_eq,
+            OfNat.ofNat_ne_zero, not_false_eq_true, mul_div_cancel_left₀]
         have h2 : (2 * n + 1) / 2 = n := by omega
-        simp [h2]
+        simp only [Sum.elim_inr, Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte,
+            h2]
       right_inv := fun k ↦ by by_cases h : k % 2 = 0 <;> simp [h] <;> omega }
   have hhas_pref : HasSum (fun k : ℕ ↦ match pref k with
       | none => (0 : ℝ) | some s => (1 / 2 : ℝ) ^ s.length)
@@ -1002,9 +1018,12 @@ private theorem exists_avoiding_bool_tail (F : GoodFamily) (T : Set (ℕ → ℚ
        (∑' n : ℕ, match prefT n with | none => (0 : ℝ) | some s => (1 / 2 : ℝ) ^ s.length)) := by
     rw [← eNat.hasSum_iff]
     convert hasSum_sum_elim hsum_ball hsum_T using 1
-    ext (n | n); · simp [eNat, pref]
+    ext (n | n); · simp only [one_div, inv_pow, Equiv.coe_fn_mk, Function.comp_apply, Sum.elim_inl,
+        Nat.mul_mod_right, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+        mul_div_cancel_left₀, pref, eNat]
     have h2 : (2 * n + 1) / 2 = n := by omega
-    simp [eNat, pref, h2]
+    simp only [one_div, inv_pow, Equiv.coe_fn_mk, Function.comp_apply, Sum.elim_inr,
+        Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte, h2, pref, eNat]
   obtain ⟨a, ha⟩ := exists_avoiding_prefixes pref hhas_pref.summable
     (by rw [hhas_pref.tsum_eq]; linarith)
   refine ⟨a, fun p hp z ↦ ?_⟩
@@ -1024,9 +1043,12 @@ private theorem exists_avoiding_bool_tail (F : GoodFamily) (T : Set (ℕ → ℚ
     have hpref_eq : pref (2 * j) = some (List.ofFn
         fun i : Fin (Classical.choose (hexK j hjge hjI)) ↦
           decide (F.δ j < |ErdosSpace.inclusion (F.q j) (L + 2 * i.val)|)) := by
-      simp [pref, prefBall, hjge, hjI]
+      simp only [one_div, inv_pow, Fin.val_cast, Nat.mul_mod_right, ↓reduceIte, ne_eq,
+          OfNat.ofNat_ne_zero, not_false_eq_true, mul_div_cancel_left₀, hjge, hjI, and_self,
+          ↓reduceDIte, pref, prefBall]
     obtain ⟨i, hi_ne⟩ := ha (2 * j) _ hpref_eq
-    have hi_lt : i.val < Classical.choose (hexK j hjge hjI) := by simpa using i.isLt
+    have hi_lt : i.val < Classical.choose (hexK j hjge hjI) := by simpa only [one_div, inv_pow,
+        Fin.val_cast, List.length_ofFn] using i.isLt
     have hgap := (Classical.choose_spec (hexK j hjge hjI)).2 i.val hi_lt
     have hcoord_le : |ErdosSpace.inclusion φz (L + 2 * i.val) -
         ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| ≤ ‖φz - F.q j‖ := by
@@ -1041,11 +1063,11 @@ private theorem exists_avoiding_bool_tail (F : GoodFamily) (T : Set (ℕ → ℚ
     cases hai : a i.val
     · simp only [hai, Bool.false_eq_true, ↓reduceIte, zero_sub, abs_neg] at hcoord_le
       have hlt_abs : F.δ j < |ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| := by
-        by_contra hle; exact hi_ne (by simp [hai, hle])
+        by_contra hle; exact hi_ne (by simp only [hai, hle, decide_false])
       linarith
     · simp only [hai, ↓reduceIte] at hcoord_le
       have hle_abs : |ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| ≤ F.δ j := by
-        by_contra hlt; exact hi_ne (by simp [hai, not_le.mp hlt])
+        by_contra hlt; exact hi_ne (by simp only [hai, not_le.mp hlt, decide_true])
       have hrev : (1 / 2 : ℝ) ^ (i.val + M') - |ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| ≤
           |(1 / 2 : ℝ) ^ (i.val + M') - ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| := by
         have := abs_sub_abs_le_abs_sub ((1 / 2 : ℝ) ^ (i.val + M'))
@@ -1056,7 +1078,10 @@ private theorem exists_avoiding_bool_tail (F : GoodFamily) (T : Set (ℕ → ℚ
     have h2 : (2 * n + 1) / 2 = n := by omega
     have hpref_eq : pref (2 * n + 1) = some (List.ofFn fun i : Fin (n + 3) ↦
         decide (erdosCoordMap φz (L + 2 * i.val) ≠ 0)) := by
-      simp [pref, h2, prefT, hn, φz]
+      simp only [ne_eq, decide_not, List.ofFn_succ, Fin.coe_ofNat_eq_mod, Nat.zero_mod, mul_zero,
+          add_zero, Fin.val_succ, zero_add, mul_one, Nat.reduceAdd, Nat.reduceMul,
+          Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte, h2, hn, Fin.val_cast,
+          pref, prefT, φz]
     obtain ⟨i, hi_ne⟩ := ha (2 * n + 1) _ hpref_eq
     simp only [List.getElem_ofFn] at hi_ne
     have hcast : ((erdosCoordMap φz (L + 2 * i.val) : ℚ) : ℝ) =
@@ -1069,7 +1094,7 @@ private theorem exists_avoiding_bool_tail (F : GoodFamily) (T : Set (ℕ → ℚ
       have hqne : erdosCoordMap φz (L + 2 * i.val) ≠ 0 := fun h0 ↦ by
         rw [h0, Rat.cast_zero] at hcast
         linarith [show (0 : ℝ) < (1 / 2 : ℝ) ^ (i.val + M') by positivity]
-      exact hi_ne (by simp [hai, hqne])
+      exact hi_ne (by simp only [ne_eq, hai, hqne, not_false_eq_true, decide_true])
 
 /-- Every basic open neighbourhood `basicNhds F` of `∞` is connected. -/
 theorem isPreconnected_basicNhds (F : GoodFamily) : IsPreconnected (basicNhds F) := by
@@ -1171,7 +1196,7 @@ theorem isPreconnected_basicNhds (F : GoodFamily) : IsPreconnected (basicNhds F)
     change ErdosSpace.inclusion p k + evenTailFun L M' a k + oddShiftFun L z.val k = _
     have h1 : ¬ (L ≤ k ∧ (k - L) % 2 = 0) := by omega
     have h2 : ¬ (L ≤ k ∧ (k - L) % 2 = 1) := by omega
-    simp [evenTailFun, oddShiftFun, h1, h2]
+    simp only [evenTailFun, h1, ↓reduceIte, add_zero, oddShiftFun, h2]
   have hφ_O : ∀ z, φ z ∈ O := fun z hmem ↦ by
     obtain ⟨⟨j, hjI⟩, hjball⟩ := mem_iUnion.mp hmem
     by_cases hjJ : j < J

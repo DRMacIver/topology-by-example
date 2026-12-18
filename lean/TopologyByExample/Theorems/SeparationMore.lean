@@ -58,7 +58,7 @@ def box (r : ℝₗ) (x : ι → ℝₗ) : Set (ι → ℝₗ) :=
 theorem isOpen_box [Finite ι] (r : ℝₗ) (x : ι → ℝₗ) : IsOpen (box r x) := by
   have he : box r x = ⋂ i, (fun y : ι → ℝₗ ↦ y i) ⁻¹' Ico (x i) (x i + r) := by
     ext y
-    simp [box]
+    simp only [box, mem_ofPred_eq, mem_iInter, mem_preimage, mem_Ico]
   rw [he]
   exact isOpen_iInter_of_finite fun i ↦
     (SorgenfreyLine.isOpen_Ico _ _).preimage (continuous_apply i)
@@ -102,7 +102,7 @@ def mixedEquiv (i : ι) : (ι → ℝₗ) ≃ Mixed i := by
       right_inv := fun z ↦ by
         apply Prod.ext
         · funext j
-          simp [j.property]
+          simp only [ne_eq, j.property, ↓reduceDIte, Subtype.coe_eta]
         · simp }
 
 /-- The formula for the forward mixed-coordinate map. -/
@@ -165,7 +165,8 @@ theorem mem_mixedInterior_of_box {U : Set (ι → ℝₗ)} {r : ℝₗ}
         (fun w : Mixed i ↦ w.1 j) ⁻¹' Ico (y j) (y j + r)) ∩
       Prod.snd ⁻¹' Ioo (SorgenfreyLine.toReal (y i)) (SorgenfreyLine.toReal (y i + r)) := by
       ext w
-      simp [O]
+      simp only [ne_eq, Subtype.forall, map_add, mem_ofPred_eq, mem_inter_iff, mem_iInter,
+          mem_preimage, mem_Ico, mem_Ioo, O]
     rw [he]
     exact (isOpen_iInter_of_finite fun j ↦
       (SorgenfreyLine.isOpen_Ico _ _).preimage ((continuous_apply j).comp continuous_fst)).inter
@@ -363,14 +364,14 @@ theorem isGδ_closed_pi_of_finite_initial_products
       have hJn (j : ℕ) (hj : j ∈ J) : j < n := by
         have h := Finset.le_sup (f := id) hj
         change j ≤ J.sup id at h
-        dsimp [n]
+        dsimp only [n]
         omega
       let W : Set (∀ i : Fin n, X i) := {y | ∀ i : Fin n, i.val ∈ J → y i ∈ A i.val}
       have hWo : IsOpen W := by
         have he : W = ⋂ i : Fin n, ⋂ (_ : i.val ∈ J),
             (fun y : ∀ i : Fin n, X i ↦ y i) ⁻¹' A i.val := by
           ext y
-          simp [W]
+          simp only [mem_ofPred_eq, mem_iInter, mem_preimage, W]
         rw [he]
         exact isOpen_iInter_of_finite fun i ↦ isOpen_iInter_of_finite fun hi ↦
           ((hA i.val hi).1).preimage (continuous_apply i)
@@ -428,7 +429,7 @@ theorem isGδ_closed_fin (n : ℕ) (F : Set (Fin n → ℝₗ)) (hF : IsClosed F
       have hg := (ih (e ⁻¹' A) (hA.preimage e.continuous)).preimage e.symm.continuous
       convert hg using 1
       ext x
-      simp
+      simp only [ne_eq, mem_preimage, Homeomorph.apply_symm_apply]
     simpa only [compl_compl] using isGδ_compl_of_mixed_products hmix hF.isOpen_compl
 
 /-- Heath–Michael's theorem: every closed set in the countable Sorgenfrey power is G-delta. -/
@@ -467,7 +468,7 @@ theorem isGδ_of_isClosed_prod {F : Set (ℝₗ × ℝₗ)} (hF : IsClosed F) : 
     (hF.preimage e.continuous)).preimage e.symm.continuous
   convert h using 1
   ext x
-  simp
+  simp only [mem_preimage, Homeomorph.apply_symm_apply]
 
 /-- The Sorgenfrey plane is countably metacompact. -/
 theorem countablyMetacompactSpace_prod : CountablyMetacompactSpace (ℝₗ × ℝₗ) :=
@@ -802,7 +803,7 @@ theorem ModifiedFort.not_semiHausdorff {A : Type*} [Infinite A] :
   apply SemiHausdorffSpace.obstruction (x := infty false) (y := infty true) _ (by simp)
   intro U hu
   obtain ⟨_, hf⟩ := mem_nhds_infty_iff.mp hu
-  have hinf : (some ⁻¹' U).Infinite := by simpa using hf.infinite_compl
+  have hinf : (some ⁻¹' U).Infinite := by simpa only [compl_compl] using hf.infinite_compl
   exact mem_nhds_infty_iff.mpr ⟨closure_mono (image_preimage_subset some U)
     (infty_mem_closure hinf true), hf.subset (compl_subset_compl.mpr
       (preimage_mono subset_closure))⟩
@@ -906,7 +907,8 @@ namespace Niemytzki
 
 /-- Each subset of the closed discrete axis is closed. -/
 theorem closed_of_subset_axis {s : Set Niemytzki} (hs : s ⊆ axis) : IsClosed s := by
-  have he : s ⊆ range (Subtype.val : axis → Niemytzki) := by simpa using hs
+  have he : s ⊆ range (Subtype.val : axis → Niemytzki) := by simpa only [Subtype.range_coe_subtype,
+      ofPred_mem_eq] using hs
   rw [← image_preimage_eq_of_subset he]
   exact isClosed_axis.isClosedMap_subtypeVal _ (isClosed_discrete _)
 
@@ -916,7 +918,7 @@ theorem not_pseudonormal : ¬ PseudonormalSpace Niemytzki := by
   let A := range fun q : ℚ ↦ axisPt q
   have ha : A ⊆ axis := by
     rintro _ ⟨q, rfl⟩
-    exact show (axisPt q).toPlane.2 = 0 by simp
+    exact show (axisPt q).toPlane.2 = 0 by simp only [toPlane_axisPt]
   obtain ⟨U, V, hu, hv, hau, hbv, hd⟩ := h.out (countable_range _)
     (closed_of_subset_axis ha) (closed_of_subset_axis (sdiff_subset (s := axis) (t := A)))
     disjoint_sdiff_right
@@ -1167,7 +1169,7 @@ private theorem continuous_level : Continuous level := by
   exact (continuous_fst.comp continuous_subtypeVal).abs.max
     ((continuous_snd.comp continuous_subtypeVal).abs.div
       ((continuous_snd.comp continuous_subtypeVal).abs.add continuous_const) fun x ↦ by
-        dsimp
+        dsimp only [ne_eq]
         positivity)
 
 private theorem level_mem (p : NestedRectangles) : level p ∈ widths := by

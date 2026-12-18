@@ -173,7 +173,8 @@
            double-solomon-repeated-isolated-levels, scattered-double-interval,
            scattered-omega-one-interval, scattered-omega-one-double-top,
            scattered-omega-one-nat-tail, scattered-plane-line-quotient,
-           scattered-plane-two-line-quotient, diamond-scattered-interval-quotient,
+           scattered-plane-two-line-quotient, scattered-rank-single-quotient,
+           scattered-rank-double-quotient, diamond-scattered-interval-quotient,
            diamond-scattered-interval-double-quotient, stationary-graph-single-quotient,
            stationary-graph-double-quotient,
            stationary-staircase]
@@ -194,7 +195,8 @@
            opc-hewitt-condensed-comb, opc-hewitt-star-doubled-circle, opc-hewitt-telophase]
 - id: miller-and-swingle
   name: Miller biconnected attachments, blow-ups, and Swingle expansions
-  spaces: [miller-biconnected-set, k-modified-miller-biconnected-set,
+  spaces: [cantor-tree-biconnected-set, cantor-tree-metric-amalgam,
+           miller-biconnected-set, k-modified-miller-biconnected-set,
            miller-arens-fort-attachment, miller-arens-square-attachment,
            miller-deleted-rational-niemytzki-corkscrew-attachment,
            miller-diamond-compact-attachment, miller-diamond-sum-attachment,

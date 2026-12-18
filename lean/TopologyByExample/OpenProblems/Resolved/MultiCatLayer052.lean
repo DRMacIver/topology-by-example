@@ -501,15 +501,15 @@ private theorem generic_arcs {Y : Type} [TopologicalSpace Y] (f : ℝ → Y)
     have hp : Continuous p := by
       refine continuous_def.mpr fun U ho ↦ ?_
       rcases U.eq_empty_or_nonempty with rfl | hu
-      · simp
+      · simp only [preimage_empty, isOpen_empty]
       rw [← isClosed_compl_iff]
       have hs : (p ⁻¹' U)ᶜ ⊆ {0, 1} := by
         intro t ht
         by_contra hn
         simp only [mem_insert_iff, mem_singleton_iff, not_or] at hn
-        exact ht (show p t ∈ U by simpa [p, hn.1, hn.2] using hg U ho hu (r t))
+        exact ht (show p t ∈ U by simpa only [hn.1, ↓reduceIte, hn.2, p] using hg U ho hu (r t))
       exact ((finite_singleton (1 : I)).insert 0 |>.subset hs).isClosed
-    refine ⟨⟨⟨p, hp⟩, by simp [p], by simp [p]⟩, ?_⟩
+    refine ⟨⟨⟨p, hp⟩, by simp only [↓reduceIte, p], by simp only [one_ne_zero, ↓reduceIte, p]⟩, ?_⟩
     intro t u e
     change p t = p u at e
     unfold p at e
@@ -773,7 +773,7 @@ private def finiteOnFibers (f : X → Y) : Subalgebra ℝ C(X, ℝ) where
   one_mem' y := (finite_singleton 1).subset <| by rintro _ ⟨x, _, rfl⟩; rfl
   algebraMap_mem' r y := (finite_singleton r).subset <| by
     rintro _ ⟨x, _, rfl⟩
-    simp
+    simp only [ContinuousMap.algebraMap_apply, smul_eq_mul, mul_one, mem_singleton_iff]
   add_mem' {u v} hu hv y := by
     refine ((hu y).image2 (· + ·) (hv y)).subset ?_
     rintro _ ⟨x, hx, rfl⟩
@@ -853,7 +853,7 @@ theorem dense_real (hf : Continuous f) (hd : ∀ y, CoveringDimLe 0 ↥(f ⁻¹'
       rw [image_image] at hf'
       exact hf'
     · change (u a : ℝ) ≠ (u b : ℝ)
-      simp [ha, hb]
+      simp only [ha, Icc.coe_one, hb, Icc.coe_zero, ne_eq, one_ne_zero, not_false_eq_true]
   exact fun u ↦ ContinuousMap.continuousMap_mem_subalgebra_closure_of_separatesPoints
     (finiteOnFibers f) hsep u
 
@@ -1020,7 +1020,7 @@ private lemma puncturedCone_locallyRelativelyCompact :
 private def coneScale (s : unitInterval) : ConeOmegaOne → ConeOmegaOne :=
   Quotient.lift (fun p ↦ qmk (p.1, s * p.2)) fun p q h ↦ by
     rcases h with ⟨hp, hq⟩ | ⟨h1, h2⟩
-    · exact qmk_eq_iff.mpr (Or.inl ⟨by simp [hp], by simp [hq]⟩)
+    · exact qmk_eq_iff.mpr (Or.inl ⟨by simp only [hp, mul_zero], by simp only [hq, mul_zero]⟩)
     · exact qmk_eq_iff.mpr (Or.inr ⟨h1, by rw [h2]⟩)
 
 private lemma eq_one_of_mul_eq_one {a b : unitInterval} (h : a * b = 1) : b = 1 :=
@@ -1067,7 +1067,7 @@ private lemma puncturedCone_contractible : ContractibleSpace PuncturedConeOmegaO
       rcases q with ⟨q, hne⟩
       refine Quotient.inductionOn q (fun ⟨x, t⟩ _ ↦ ?_) hne
       apply Subtype.ext
-      exact qmk_eq_iff.mpr (Or.inl ⟨by simp, rfl⟩)
+      exact qmk_eq_iff.mpr (Or.inl ⟨by simp only [zero_mul], rfl⟩)
     map_one_left := fun q ↦ by
       rcases q with ⟨q, hne⟩
       refine Quotient.inductionOn q (fun ⟨x, t⟩ _ ↦ ?_) hne
@@ -1097,8 +1097,8 @@ private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedS
         · exact hb (qmk_eq_iff.mpr (Or.inr ⟨hy, eq_one_of_mul_eq_one hus⟩))⟩
     refine ⟨⟨⟨γ, Continuous.subtype_mk (continuous_quot_mk.comp
       (continuous_const.prodMk (continuous_id.mul continuous_const))) _⟩,
-      Subtype.ext (qmk_eq_iff.mpr (Or.inl ⟨by simp, rfl⟩)),
-      Subtype.ext (qmk_eq_iff.mpr (Or.inr ⟨rfl, by simp⟩))⟩, ?_⟩
+      Subtype.ext (qmk_eq_iff.mpr (Or.inl ⟨by simp only [zero_mul], rfl⟩)),
+      Subtype.ext (qmk_eq_iff.mpr (Or.inr ⟨rfl, by simp only [one_mul]⟩))⟩, ?_⟩
     intro u₁ u₂ hu
     have hval := congrArg (fun p : PuncturedConeOmegaOne ↦ (coneHeight p.val : ℝ)) hu
     change (u₁ : ℝ) * (s : ℝ) = (u₂ : ℝ) * (s : ℝ) at hval
@@ -1113,7 +1113,7 @@ private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedS
           · exact ha (qmk_eq_iff.mpr (Or.inr ⟨hx, eq_one_of_mul_eq_one hut⟩))⟩
       refine ⟨⟨⟨γ, Continuous.subtype_mk (continuous_quot_mk.comp
         (continuous_const.prodMk (unitInterval.continuous_symm.mul continuous_const))) _⟩,
-        Subtype.ext (qmk_eq_iff.mpr (Or.inr ⟨rfl, by simp⟩)),
+        Subtype.ext (qmk_eq_iff.mpr (Or.inr ⟨rfl, by simp only [unitInterval.symm_zero, one_mul]⟩)),
         Subtype.ext (qmk_eq_iff.mpr (Or.inl ⟨by simp, rfl⟩))⟩, ?_⟩
       intro u₁ u₂ hu
       have hval := congrArg (fun p : PuncturedConeOmegaOne ↦ (coneHeight p.val : ℝ)) hu
@@ -1213,7 +1213,7 @@ private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedS
               exact congrArg qmk (Prod.ext rfl (Subtype.ext
                 (max_eq_right (by nlinarith [s.property.1])).symm))
         have hg_ne : ∀ u : unitInterval, g u ≠ qmk (OnePoint.infty, 1) := fun u h ↦ by
-          dsimp [g] at h
+          dsimp only [one_div, g] at h
           split_ifs at h with hu
           · rcases qmk_eq_iff.mp h with ⟨_, h10⟩ | ⟨hx, hval⟩
             · exact one_ne_zero h10
@@ -1238,7 +1238,7 @@ private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedS
             exact qmk_eq_iff.mpr (Or.inr ⟨rfl, Subtype.ext (by norm_num)⟩))⟩, ?_⟩
         intro u₁ u₂ hu
         have hgu : g u₁ = g u₂ := congrArg Subtype.val hu
-        dsimp [g] at hgu
+        dsimp only [one_div, g] at hgu
         split_ifs at hgu with h1 h2
         · have hval := congrArg (fun q ↦ (coneHeight q : ℝ)) hgu
           change (1 - 2 * (u₁ : ℝ)) * (t : ℝ) = (1 - 2 * (u₂ : ℝ)) * (t : ℝ) at hval
@@ -1770,7 +1770,9 @@ noncomputable def freeLift {G : Type} [CommGroup G] (f : J → G) :
 @[simp]
 theorem freeLift_freeGen {G : Type} [CommGroup G] (f : J → G) (j : J) :
     freeLift f (freeGen j) = f j := by
-  simp [freeLift, freeGen, AddMonoidHom.toMultiplicativeLeft]
+  simp only [freeLift, AddMonoidHom.toMultiplicativeLeft, Equiv.coe_fn_mk,
+      Finsupp.liftAddHom_apply, freeGen, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd,
+      zmultiplesHom_apply, zero_smul, Finsupp.sum_single_index, one_smul, toMul_ofMul]
 
 /-- Two homomorphisms out of `Multiplicative (J →₀ ℤ)` agreeing on the generators agree. -/
 theorem freeHom_ext {H : Type} [Group H] {φ ψ : Multiplicative (J →₀ ℤ) →* H}
@@ -1815,13 +1817,13 @@ theorem exists_topology_of_mulEquiv {G : Type} [CommGroup G]
   have _ : T2Space (Multiplicative (J →₀ ℤ)) := ht2
   have hcont_symm : Continuous f.symm := by
     rw [hind.continuous_iff]
-    simpa using continuous_id
+    simpa only [MulEquiv.self_comp_symm] using continuous_id
   refine ⟨tG, isTopologicalGroup_induced (f : G →* Multiplicative (J →₀ ℤ)),
     (IsEmbedding.mk hind f.injective).t2Space, ?_⟩
   refine ⟨?_⟩
   have hH : IsCountablyCompact (Set.univ : Set (Multiplicative (J →₀ ℤ))) :=
     isCountablyCompact_univ_iff.mpr (inferInstanceAs (CountablyCompactSpace (J →₀ ℤ)))
-  simpa using hH.image hcont_symm
+  simpa only [Set.image_univ, EquivLike.range_eq_univ] using hH.image hcont_symm
 
 /-- A Hausdorff countably compact group topology on `J →₀ ℤ` with `#J = #ℝ` answers
 Tkachenko's question (Comfort, Question 3C.1) as formalized in the catalogue. -/

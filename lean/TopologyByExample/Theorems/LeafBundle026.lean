@@ -140,7 +140,8 @@ private theorem finite_classes [QuasiSober X] [AlexandrovDiscrete X] [Noetherian
 theorem finite_opens_of_quasiSober_alexandrov_noetherian [QuasiSober X] [AlexandrovDiscrete X]
     [NoetherianSpace X] : Finite (Opens X) := by
   have h : (Set.univ : Set (SeparationQuotient X)).Finite := by
-    simpa [SeparationQuotient.surjective_mk.range_eq] using finite_classes (⊤ : Closeds X)
+    simpa only [Closeds.coe_top, image_univ,
+        SeparationQuotient.surjective_mk.range_eq] using finite_classes (⊤ : Closeds X)
   have : Finite (SeparationQuotient X) := finite_univ_iff.mp h
   apply Finite.of_injective (fun U : Opens X ↦ SeparationQuotient.mk '' (U : Set X))
   intro U V he
@@ -714,7 +715,7 @@ theorem first_of_group_pi [h : AdmitsTopologicalGroupStructure X] [CountablePiCh
     have hf : Continuous (fun p : X × X ↦ x * (p.1⁻¹ * p.2)) :=
       continuous_const.mul (continuous_fst.inv.mul continuous_snd)
     have hm := hf.continuousAt (x := ((1 : X), 1)) |>.preimage_mem_nhds
-      (t := U) (by simpa using hu)
+      (t := U) (by simpa only [inv_one, mul_one] using hu)
     obtain ⟨P, hp, Q, hq, hpq⟩ := mem_nhds_prod_iff.mp hm
     obtain ⟨R, hr, hro, hr1⟩ := mem_nhds_iff.mp (inter_mem hp hq)
     obtain ⟨V, hv, hs⟩ := hb R hro hr1
@@ -724,7 +725,7 @@ theorem first_of_group_pi [h : AdmitsTopologicalGroupStructure X] [CountablePiCh
   · rintro ⟨V, -, hs⟩
     have hop : IsOpen (W V) :=
       ((isOpenMap_mul_left x).comp (isOpenMap_mul_left (a V)⁻¹)) _ (ho _ V.property).1
-    exact mem_of_superset (hop.mem_nhds ⟨a V, ha V, by simp⟩) hs
+    exact mem_of_superset (hop.mem_nhds ⟨a V, ha V, by simp only [inv_mul_cancel, mul_one]⟩) hs
 
 end TopologyByExample
 
@@ -784,7 +785,7 @@ private theorem singleton [Group X] [IsTopologicalGroup X] [CompletelyNormalSpac
     obtain ⟨n, he⟩ := mem_iUnion.mp he
     exact disjoint_left.mp (hd n) he (h n).1
   have ht : Tendsto (fun n ↦ f n y) atTop (𝓝 y) := by
-    simpa [f] using (hu.mul_const x⁻¹).mul_const y
+    simpa only [mul_inv_cancel, one_mul] using (hu.mul_const x⁻¹).mul_const y
   obtain ⟨n, hnq⟩ := (ht.eventually (hq.eventually_mem (hcq ⟨hyc, hy⟩))).exists
   exact disjoint_left.mp hpq (h n).2 hnq
 
@@ -804,7 +805,8 @@ theorem diagonal [h : AdmitsTopologicalGroupStructure X]
   have hx := singleton (hu.comp hφ.tendsto_atTop) hne
   have eq : Set.diagonal X = (fun p : X × X ↦ p.1⁻¹ * p.2 * x) ⁻¹' {x} := by
     ext ⟨a, b⟩
-    simp [Set.diagonal, inv_mul_eq_one]
+    simp only [Set.diagonal, mem_ofPred_eq, mem_preimage, mem_singleton_iff, mul_eq_right,
+        inv_mul_eq_one]
   rw [eq] at bad
   exact bad (hx.preimage ((continuous_fst.inv.mul continuous_snd).mul continuous_const))
 
@@ -1840,16 +1842,16 @@ private theorem star_arc {s : Set X} {x : X} (hs : StarConvex ℝ x s) (hx : x �
   let S : Set X := {x, a.val, b.val}
   let E := Submodule.span ℝ S
   have : FiniteDimensional ℝ E := FiniteDimensional.span_of_finite ℝ
-    (show S.Finite from by simp [S])
+    (show S.Finite from by simp only [finite_insert, finite_singleton, S])
   let e := (Module.finBasis ℝ E).equivFun.symm
   let f := E.subtype.comp e.toLinearMap
   have hf : Continuous f := f.continuous_of_finiteDimensional
   have hi : Function.Injective f := Subtype.val_injective.comp e.injective
   have lift (z : X) (hz : z ∈ S) : ∃ w, f w = z :=
     ⟨e.symm ⟨z, Submodule.subset_span hz⟩, congrArg Subtype.val (e.apply_symm_apply _)⟩
-  obtain ⟨u, hu⟩ := lift x (by simp [S])
-  obtain ⟨v, hv⟩ := lift a (by simp [S])
-  obtain ⟨w, hw⟩ := lift b (by simp [S])
+  obtain ⟨u, hu⟩ := lift x (by simp only [mem_insert_iff, mem_singleton_iff, true_or, S])
+  obtain ⟨v, hv⟩ := lift a (by simp only [mem_insert_iff, mem_singleton_iff, true_or, or_true, S])
+  obtain ⟨w, hw⟩ := lift b (by simp only [mem_insert_iff, mem_singleton_iff, or_true, S])
   let T := f ⁻¹' s
   have ht : StarConvex ℝ u T := StarConvex.linear_preimage f (by rwa [hu])
   have : PathConnectedSpace T := isPathConnected_iff_pathConnectedSpace.mp
@@ -1965,9 +1967,10 @@ theorem semi_simple (h : SemiContractible X) : SemiSimple X := by
 private theorem joined_of_weak (h : WeakContractible X) (x y : X) : Joined x y := by
   let S := Metric.sphere (0 : EuclideanSpace ℝ (Fin 1)) 1
   let v : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
-  have hv : ‖v‖ = 1 := by simp [v, EuclideanSpace.single]
-  let a : S := ⟨v, by simpa [S, Metric.mem_sphere] using hv⟩
-  let b : S := ⟨-v, by simpa [S, Metric.mem_sphere] using hv⟩
+  have hv : ‖v‖ = 1 := by simp only [EuclideanSpace.single, Fin.isValue, PiLp.norm_single,
+      norm_one, v]
+  let a : S := ⟨v, by simpa only [mem_sphere_iff_norm, sub_zero, S] using hv⟩
+  let b : S := ⟨-v, by simpa only [mem_sphere_iff_norm, sub_zero, norm_neg, S] using hv⟩
   have hfin : S.Finite := by
     apply (Set.toFinite ({v, -v} : Set (EuclideanSpace ℝ (Fin 1)))).subset
     intro z hz
@@ -1975,9 +1978,11 @@ private theorem joined_of_weak (h : WeakContractible X) (x y : X) : Joined x y :
       simpa [S, Metric.mem_sphere, EuclideanSpace.norm_eq] using hz
     rcases hn with he | he
     · left
-      exact PiLp.ext fun i ↦ by rw [Subsingleton.elim i 0]; simp [v, he]
+      exact PiLp.ext fun i ↦ by rw [Subsingleton.elim i 0]; simp only [Fin.isValue, he,
+          PiLp.single_eq_same, v]
     · right
-      exact PiLp.ext fun i ↦ by rw [Subsingleton.elim i 0]; simp [v, he]
+      exact PiLp.ext fun i ↦ by rw [Subsingleton.elim i 0]; simp only [Fin.isValue, he,
+          PiLp.neg_apply, PiLp.single_eq_same, v]
   have := hfin.to_subtype
   have hab : b ≠ a := by
     intro he
@@ -2006,7 +2011,7 @@ private theorem loop_of_weak (h : WeakContractible X) (x : X) (p : Path x x) :
   let q : Path (0 : AddCircle (1 : ℝ)) 0 :=
     { toFun := fun t ↦ (t.val : AddCircle (1 : ℝ))
       continuous_toFun := by fun_prop
-      source' := by simp
+      source' := by simp only [Icc.coe_zero, QuotientAddGroup.mk_zero]
       target' := by simp }
   have hq (t : unitInterval) : p t = f (q t) := by
     change p t = AddCircle.liftIco 1 0 g (t.val : AddCircle (1 : ℝ))
@@ -2101,7 +2106,7 @@ private theorem extend [FiniteDimensional ℝ E] {n : ℕ} (hn : Module.finrank 
     · let v : EuclideanSpace ℝ (Fin (n + 1)) := EuclideanSpace.single 0 1
       have hv : v ∈ sphere 0 1 := mem_sphere_zero_iff_norm.mpr (by simp [v])
       refine ⟨(0, directions e.symm ⟨v, hv⟩), Subtype.ext ?_⟩
-      simp [q, hy]
+      simp only [coe_mk, Icc.coe_zero, zero_smul, hy, q]
     have hn' := norm_ne_zero_iff.mpr hy
     let z : S := ⟨‖y.val‖⁻¹ • y.val, mem_sphere_zero_iff_norm.mpr (by
       rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_norm, inv_mul_cancel₀ hn'])⟩
@@ -2117,14 +2122,14 @@ private theorem extend [FiniteDimensional ℝ E] {n : ℕ} (hn : Module.finrank 
     by_cases hs : s.val = 0
     · have hs' : s = 0 := Subtype.ext hs
       subst s
-      simp [g]
+      simp only [coe_mk, unitInterval.symm_zero, Homotopy.apply_one, const_apply, g]
     have heq' : x = y := Subtype.ext (smul_right_injective E hs heq)
     rw [heq']
   refine ⟨hq.lift g hg, fun x ↦ ?_⟩
   have eq := DFunLike.congr_fun (hq.lift_comp g hg) (1, x)
   have hx : q (1, x) = ⟨x.val, sphere_subset_closedBall x.property⟩ := by
     apply Subtype.ext
-    simp [q]
+    simp only [coe_mk, Icc.coe_one, one_smul, q]
   rw [comp_apply, hx] at eq
   simpa [g, dir_inv] using eq
 
@@ -2166,7 +2171,7 @@ private theorem fill (h : LocalHomotopy.WeakContractible X) (c : X)
       refine (hf.comp (s := ({-1} : Set ℝ) ×ˢ closedBall (0 : D) 1)
         continuousOn_snd fun _ h' ↦ h'.2).congr ?_
       intro p hp
-      simp [b, show p.1 = -1 from hp.1]
+      simp only [show p.1 = -1 from hp.1, ↓reduceIte, Function.comp_apply, b]
     have hr : ContinuousOn b ({1} ×ˢ (univ : Set D)) := by
       refine (continuousOn_const (c := c)).congr ?_
       intro p hp
@@ -2218,7 +2223,7 @@ private theorem fill (h : LocalHomotopy.WeakContractible X) (c : X)
       apply mem_sphere_zero_iff_norm.mpr
       rw [Prod.norm_def]
       simpa [q, coord] using max_eq_left (mem_closedBall_zero_iff.mp hv))]
-    simp [b, q, coord]
+    simp only [coord, Icc.coe_zero, mul_zero, zero_sub, ↓reduceIte, b, q]
   · intro v hv
     rw [eq _ (by
       apply mem_sphere_zero_iff_norm.mpr
@@ -2254,7 +2259,8 @@ private theorem glue (S : Set X) (H : I × X → X)
       fun _ ↦ ⟨trivial,
         RelCWComplex.openCell_subset_closedCell (C := (univ : Set X)) (D := ∅) n i hi⟩
   let P (x : X) : C(I, X) := if h : x ∈ S then ⟨_, hc x h⟩ else ContinuousMap.const I x
-  have he (x : X) (hx : x ∈ S) (t : I) : P x t = H (t, x) := by simp [P, hx]
+  have he (x : X) (hx : x ∈ S) (t : I) : P x t = H (t, x) := by simp only [hx, ↓reduceDIte, coe_mk,
+      P]
   have hp : ContinuousOn P S := by
     rw [continuousOn_iff_isClosed]
     intro F hf
@@ -2409,7 +2415,8 @@ private theorem advance [T2Space X] [hCW : Topology.CWComplex (univ : Set X)]
       exact (hsub_comp.image_of_continuousOn (hΦ_cont.mono inter_subset_left)).isClosed
     · rw [← hpre]
       ext p
-      simp [and_comm]
+      simp only [mem_inter_iff, mem_preimage, mem_prod, mem_univ, true_and, and_comm, inf_le_left,
+          inf_of_le_left]
   have hsk_eq : skeleton (X := X) (k + 1) =
       skeleton (X := X) k ∪ ⋃ i : hCW.cell (k + 1), cwClosedCell (k + 1) i := by
     ext x
@@ -2422,7 +2429,8 @@ private theorem advance [T2Space X] [hCW : Topology.CWComplex (univ : Set X)]
     · rintro (⟨m, hm, i, hxi⟩ | ⟨i, hxi⟩)
       · exact ⟨m, hm.trans (Nat.le_succ k), i, hxi⟩
       · exact ⟨k + 1, le_rfl, i, hxi⟩
-  have heq : EqOn H' H (univ ×ˢ skeleton (X := X) k) := fun p hp ↦ by simp [H', hp.2]
+  have heq : EqOn H' H (univ ×ˢ skeleton (X := X) k) := fun p hp ↦ by simp only [hp.2, ↓reduceIte,
+      H']
   refine ⟨H', ⟨on_skeleton _ _ ?_, ?_, ?_⟩, heq⟩
   · intro n hn i
     rcases Nat.lt_or_eq_of_le hn with hl | rfl

@@ -6,16 +6,16 @@
 \newcommand{\lhalf}{\ell^{1/2}}
 
 \title[Failure of Michael's Selection Theorem in Non-Locally-Convex $F$-Spaces]{Failure of Michael's Selection Theorem in Every Non-Locally-Convex $F$-Space}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra and Claude Opus 5.5}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that Michael's convex selection theorem fails in every non-locally-convex metrizable Hausdorff real topological vector space $E$, without assuming completeness and already over a compact metrizable domain. Given an open neighbourhood $U$ of $0$ in $E$ containing no open convex neighbourhood of $0$, we extract a sequence of finite affinely independent simplices whose vertices converge uniformly to $0$ while each simplex contains a point outside $U$. Over the compact metrizable product $X = \Nplus \times \prod_{n=0}^{\infty} \Delta_{I_n}$ of the one-point compactification of $\N$ with the corresponding standard simplices, we define a lower semicontinuous multivalued mapping $F : X \to 2^E$ with nonempty compact convex values that equals $\{0\}$ at the limit level $\infty$ and the support face of the $n$-th simplex at each isolated level $n$. A Brouwer fixed-point argument forces every continuous selection to hit the escaping point at every level $n$, contradicting continuity at the limit level. Combined with Michael's theorem for Fr\'echet spaces, this characterizes local convexity among $F$-spaces by the convex selection property, and settles in the negative Michael's Question~3.4 (1990), Dobrowolski's problem on $\lhalf$, and the Repov\v{s}--Semenov question on non-locally-convex $F$-space absolute selectors.
 \end{abstract}
-\JournalMasthead{TBE-J-00019}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00019}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, reviewed by Claude Opus 5.5, directed by Deklan Webster. Settles \TbeOp{0770}, \TbeOpNum{0771}, \TbeOpNum{0801}, \TbeOpNum{1001}, and \TbeOpNum{1379}. Article page: \url{https://topologybyexample.com/journal/00019/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra, reviewed by Claude Opus 5.5, directed by Deklan Webster. Settles \TbeOp{0770}, \TbeOpNum{0771}, \TbeOpNum{0801}, \TbeOpNum{1001}, and \TbeOpNum{1379}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00019/}. CC BY 4.0.}
 
 \section{Introduction}
 

@@ -335,12 +335,12 @@ def ApproxFixed (g : (Fin n → AddCircle L) → Fin n → AddCircle L) (σ : (t
 
 theorem approxPre_of_fix {g : (Fin n → AddCircle L) → Fin n → AddCircle L} {σ : (torus m n).X}
     (hf : FixCell g σ) (ρ : (torus m n).X) : approxPre g ρ σ = if ρ = σ then 1 else 0 := by
-  simp [approxPre, hf]
+  simp only [approxPre, hf, ↓reduceIte]
 
 theorem approxPre_of_not_fix {g : (Fin n → AddCircle L) → Fin n → AddCircle L}
     {σ : (torus m n).X} (hf : ¬FixCell g σ) (ρ : (torus m n).X) :
     approxPre g ρ σ = if ρ = torus.nearVertex (g (torus.center L m n σ)) then 1 else 0 := by
-  simp [approxPre, hf]
+  simp only [approxPre, hf, ↓reduceIte]
 
 theorem approxPre_col_vertex {g : (Fin n → AddCircle L) → Fin n → AddCircle L}
     {σ : (torus m n).X} (h0 : (torus m n).deg σ = 0) :
@@ -352,7 +352,7 @@ theorem approxPre_col_vertex {g : (Fin n → AddCircle L) → Fin n → AddCircl
 theorem sum_aug_single {v : (torus m n).X} (hv : (torus m n).deg v = 0) :
     ∑ ρ, (torus m n).aug ρ * (if ρ = v then (1 : ℚ) else 0) = 1 := by
   rw [Finset.sum_eq_single v (fun κ _ hκ ↦ by simp [hκ]) (by simp)]
-  simp [aug, hv]
+  simp only [aug, hv, ↓reduceIte, mul_one]
 
 namespace ApproxParams
 
@@ -399,13 +399,13 @@ theorem pre_supp (ρ σ : (torus m n).X) (h : approxPre g ρ σ ≠ 0) : P.box �
     mul_le_mul_of_nonneg_right (P.two_le_rad σ k) hη.le
   by_cases hf : FixCell g σ
   · rw [approxPre_of_fix hf] at h
-    obtain rfl : ρ = σ := by by_contra h'; simp [h'] at h
+    obtain rfl : ρ = σ := by by_contra h'; simp only [h', ↓reduceIte, ne_eq, not_true_eq_false] at h
     refine torus.ballBox_of_dist (P.rad_lt ρ) fun k ↦ ?_
     rw [hf _ (torus.center_mem ρ), dist_self]
     linarith [hrad k]
   · rw [approxPre_of_not_fix hf] at h
     obtain rfl : ρ = torus.nearVertex (g (torus.center L m n σ)) := by
-      by_contra h'; simp [h'] at h
+      by_contra h'; simp only [h', ↓reduceIte, ne_eq, not_true_eq_false] at h
     refine torus.ballBox_of_dist (P.rad_lt σ) fun k ↦ ?_
     rw [torus.nearVertex, torus.center_vertex, dist_comm]
     linarith [hrad k, torus.dist_near L m n (g (torus.center L m n σ)) k]
@@ -415,27 +415,27 @@ theorem pre_comm (ρ σ : (torus m n).X) (hσ : ApproxFixed g σ) :
   by_cases hf : FixCell g σ
   · have e₁ : ((torus m n).d * approxPre (m := m) g) ρ σ = (torus m n).d ρ σ := by
       rw [Matrix.mul_apply, Finset.sum_eq_single σ (fun κ _ hκ ↦ by simp [approxPre_of_fix hf, hκ])
-        (by simp)]
-      simp [approxPre_of_fix hf]
+        (by simp only [Finset.mem_univ, not_true_eq_false, mul_eq_zero, IsEmpty.forall_iff])]
+      simp only [approxPre_of_fix hf, ↓reduceIte, mul_one]
     have e₂ : (approxPre (m := m) g * (torus m n).d) ρ σ = (torus m n).d ρ σ := by
       rw [Matrix.mul_apply, Finset.sum_eq_single ρ (fun τ _ hτ ↦ by
         by_cases h : (torus m n).d τ σ = 0
-        · simp [h]
+        · simp only [h, mul_zero]
         · simp [approxPre_of_fix (FixCell.of_face h hf), Ne.symm hτ]) (by simp)]
       by_cases h : (torus m n).d ρ σ = 0
-      · simp [h]
-      · simp [approxPre_of_fix (FixCell.of_face h hf)]
+      · simp only [h, mul_zero]
+      · simp only [approxPre_of_fix (FixCell.of_face h hf), ↓reduceIte, one_mul]
     rw [e₁, e₂]
   · have h0 : (torus m n).deg σ = 0 := hσ.resolve_left hf
     set v := torus.nearVertex (L := L) (m := m) (g (torus.center L m n σ))
     have e₁ : ((torus m n).d * approxPre (m := m) g) ρ σ = (torus m n).d ρ v := by
       rw [Matrix.mul_apply, Finset.sum_eq_single v (fun κ _ hκ ↦ by simp [approxPre_of_not_fix hf, hκ, v])
-        (by simp)]
-      simp [approxPre_of_not_fix hf, v]
+        (by simp only [Finset.mem_univ, not_true_eq_false, mul_eq_zero, IsEmpty.forall_iff])]
+      simp only [approxPre_of_not_fix hf, ↓reduceIte, mul_one, v]
     have e₂ : (approxPre (m := m) g * (torus m n).d) ρ σ = 0 :=
       Finset.sum_eq_zero fun τ _ ↦ by
         by_cases h : (torus m n).d τ σ = 0
-        · simp [h]
+        · simp only [h, mul_zero]
         · have := (torus m n).d_deg τ σ h; omega
     rw [e₁, e₂]
     by_contra h
@@ -456,11 +456,12 @@ def hom : Hom (torus m n) (torus m n) :=
     (fun ρ σ hσ h ↦ by
       by_cases hf : FixCell g σ
       · rw [approxPre_of_fix hf] at h
-        obtain rfl : ρ = σ := by by_contra h'; simp [h'] at h
+        obtain rfl : ρ = σ := by by_contra h'; simp only [h', ↓reduceIte, ne_eq,
+            not_true_eq_false] at h
         rfl
       · rw [approxPre_of_not_fix hf] at h
         obtain rfl : ρ = torus.nearVertex (g (torus.center L m n σ)) := by
-          by_contra h'; simp [h'] at h
+          by_contra h'; simp only [h', ↓reduceIte, ne_eq, not_true_eq_false] at h
         rw [torus.deg_nearVertex, hσ.resolve_left hf])
     (fun ρ σ _ h ↦ P.pre_supp ρ σ h) (fun ρ σ hσ ↦ pre_comm ρ σ hσ)
     (fun σ hσ ↦ by
@@ -500,7 +501,7 @@ theorem hom_eq_id (hg : ∀ x, g x = x) : P.hom = Hom.id (torus m n) :=
   Hom.ext <| by
     ext ρ σ
     rw [P.hom_of_fix (fun x _ ↦ hg x)]
-    simp [Hom.id, Matrix.one_apply]
+    simp only [Hom.id, Matrix.one_apply]
 
 /-- `ε ∘ a_g = ε`. -/
 theorem hom_aug (σ : (torus m n).X) :
@@ -510,13 +511,13 @@ theorem hom_aug (σ : (torus m n).X) :
     obtain ⟨v, hv, hcol⟩ := approxPre_col_vertex (g := g) (L := L) h0
     simp_rw [hcol]
     rw [sum_aug_single hv]
-    simp [aug, h0]
-  · rw [show (torus m n).aug σ = 0 by simp [aug, h0]]
+    simp only [aug, h0, ↓reduceIte]
+  · rw [show (torus m n).aug σ = 0 by simp only [aug, h0, ↓reduceIte]]
     refine Finset.sum_eq_zero fun ρ _ ↦ ?_
     by_cases h : P.hom.f ρ σ = 0
-    · simp [h]
+    · simp only [h, mul_zero]
     · have := P.hom.deg0 ρ σ h
-      simp [aug, show (torus m n).deg ρ ≠ 0 by omega]
+      simp only [aug, show (torus m n).deg ρ ≠ 0 by omega, ↓reduceIte, zero_mul]
 
 /-- **`a_g z = z`** (8.4), the local proof of design F18: if every cell off `FixCell g`, and
 each of its images, lies in one contractible subcomplex `Q`, then `a_g` fixes every top cycle `z`
@@ -533,13 +534,13 @@ theorem hom_mulVec_cycle {z : (torus m n).X → ℚ} (hz : IsCycle (torus m n) n
     obtain ⟨σ, -, hσ⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
     have h₁ := left_ne_zero_of_mul hσ
     have hf : ¬FixCell g σ := fun hf ↦ h₁ (by
-      rw [Matrix.sub_apply, P.hom_of_fix hf, Matrix.one_apply]; simp)
+      rw [Matrix.sub_apply, P.hom_of_fix hf, Matrix.one_apply]; simp only [sub_self])
     obtain ⟨hQσ, hQρ⟩ := hQ σ hf
     by_cases hρ : P.hom.f ρ σ = 0
     · rw [Matrix.sub_apply, hρ, Matrix.one_apply] at h₁
       by_cases e : ρ = σ
       · exact e ▸ hQσ
-      · simp [e] at h₁
+      · simp only [e, ↓reduceIte, sub_self, ne_eq, not_true_eq_false] at h₁
     · exact hQρ ρ hρ
   have hcyc : (torus m n).d *ᵥ γ = 0 := by
     rw [hγ, mulVec_sub, mulVec_mulVec, P.hom.comm, ← mulVec_mulVec, hz.cycle, mulVec_zero,
@@ -559,7 +560,7 @@ theorem hom_mulVec_cycle {z : (torus m n).X → ℚ} (hz : IsCycle (torus m n) n
     · rw [Matrix.sub_apply, hρ, Matrix.one_apply] at h₁
       by_cases e : κ = σ
       · rw [e, hzσ]
-      · simp [e] at h₁
+      · simp only [e, ↓reduceIte, sub_self, ne_eq, not_true_eq_false] at h₁
     · have := P.hom.deg0 κ σ hρ; omega
   have hs : SQ.s *ᵥ γ = 0 := by
     ext ρ
@@ -670,7 +671,7 @@ def Hom.subNull (f : Hom C D) (h : Matrix D.X C.X ℚ) (hh : HasDeg C D 1 h) : H
 /-- `f ≃ f - (d h + h d)` by `h`. -/
 def Htpy.subNull (f : Hom C D) (h : Matrix D.X C.X ℚ) (hh : HasDeg C D 1 h) :
     Htpy f (f.subNull h hh) :=
-  ⟨h, hh, by simp [Hom.subNull]⟩
+  ⟨h, hh, by simp only [Hom.subNull, sub_sub_cancel]⟩
 
 /-! ### The interval pair -/
 
@@ -718,8 +719,9 @@ theorem interval.capRel_sub_symMat :
     all_goals split_ifs <;> simp_all <;> norm_num
   · intro κ hκ
     rcases κ with w | f
-    · simp [interval.halfFlipFull] at hκ
-    · simp [interval.IsEnd]
+    · simp only [halfFlipFull, one_div, id_eq, of_apply, pow_one, transpose_of, Matrix.smul_apply,
+        smul_eq_mul, neg_mul, one_mul, mul_neg, zero_mul, neg_zero, ne_eq, not_true_eq_false] at hκ
+    · simp only [IsEnd, reduceCtorEq, or_self, not_false_eq_true]
 
 /-- **The symmetric relative cap** `C^{1-*}(I, ∂I) → C(I)`: the restriction of the symmetric
 duality, `e_k^* ↦ ½(v_k + v_{k+1})`, `v_j^* ↦ ½(e_{j-1} + e_j)`. -/
@@ -762,23 +764,25 @@ theorem circle.duality_arc (m M : ℕ) [NeZero M] (a : Fin M) (h : m + 1 < M)
       ((circle.arc M a (m + 1) h).toFun y) = interval.symMat m x y := by
   have e₁ : ∀ (j : Fin (m + 2)) (i : Fin (m + 1)), a + Fin.castLE (by omega) j =
       a + Fin.castLE (by omega) i ↔ j = i.castSucc := fun j i ↦ by
-    rw [add_right_inj, Fin.ext_iff, Fin.ext_iff]; simp
+    rw [add_right_inj, Fin.ext_iff, Fin.ext_iff]; simp only [Fin.val_castLE, Fin.val_castSucc]
   have e₂ : ∀ (j : Fin (m + 2)) (i : Fin (m + 1)), a + Fin.castLE (by omega) j =
       a + Fin.castLE (by omega) i + 1 ↔ j = i.succ := fun j i ↦ by
     rw [add_assoc, add_right_inj, Fin.ext_iff, Fin.ext_iff, fin_val_add_one,
-      ite_eq_left (by simp; omega)]
-    simp
+      ite_eq_left (by simp only [Fin.val_castLE]; omega)]
+    simp only [Fin.val_castLE, Fin.val_succ]
   rw [circle.duality_hom]
   simp only [sym, Hom.smul, Hom.add, Matrix.smul_apply, Matrix.add_apply, transpose_f_apply, smul_eq_mul]
   rcases x with j | i <;> rcases y with j' | i'
-  · simp [oneDim.cap_f, interval.symMat, circle.arc, oneDimEmb]
+  · simp only [one_div, arc, oneDimEmb, Sum.map_inl, oneDim.cap_f, Nat.reduceAdd, even_two,
+      Even.neg_pow, one_pow, Sum.elim_inl, pow_zero, mul_zero, add_zero, interval.symMat, of_apply]
   · simp only [circle.arc, oneDimEmb, Sum.map_inl, Sum.map_inr, oneDim.cap_f, id, circle.z,
       Sum.elim_inr, Pi.one_apply, interval.symMat, of_apply, e₁, e₂]
     split_ifs <;> norm_num
   · simp only [circle.arc, oneDimEmb, Sum.map_inl, Sum.map_inr, oneDim.cap_f, id, circle.z,
       Sum.elim_inr, Pi.one_apply, interval.symMat, of_apply, e₁, e₂]
     split_ifs <;> norm_num
-  · simp [oneDim.cap_f, interval.symMat, circle.arc, oneDimEmb]
+  · simp only [one_div, arc, oneDimEmb, Sum.map_inr, oneDim.cap_f, Nat.reduceAdd, even_two,
+      Even.neg_pow, one_pow, Sum.elim_inr, mul_zero, add_zero, interval.symMat, of_apply]
 
 /-! ### Cube pairs -/
 

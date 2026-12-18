@@ -134,7 +134,7 @@ private theorem isClosed_agree (α : StageOrd) (p : Ambient) :
     IsClosed {x : Ambient | Agree α x p} := by
   have hEq : {x : Ambient | Agree α x p} = proj α ⁻¹' {proj α p} := by
     ext x
-    simp [agree_iff_proj_eq]
+    simp only [agree_iff_proj_eq, mem_ofPred_eq, mem_preimage, mem_singleton_iff]
   rw [hEq]
   exact isClosed_singleton.preimage (continuous_proj α)
 
@@ -204,7 +204,7 @@ private theorem exists_box_below {α : StageOrd} {x : Ambient} {U : Set Ambient}
       exact hu₀ ξ₀.val ξ₀.property
     · exact (Finset.notMem_empty _ hmem).elim
   · let z : Ambient := fun ξ ↦ if ξ < α then y ξ else x ξ
-    have hzy : Agree α z y := fun ξ hξ ↦ by simp [z, hξ]
+    have hzy : Agree α z y := fun ξ hξ ↦ by simp only [hξ, ↓reduceIte, z]
     rw [← hUsat hzy]
     apply hI₀
     intro ξ hξ
@@ -218,7 +218,8 @@ private theorem isOpen_box {α : StageOrd} (I : Finset (Iio α)) (u : Iio α →
     IsOpen {y : Ambient | ∀ ξ ∈ I, y ξ.val ∈ u ξ} := by
   have hEq : {y : Ambient | ∀ ξ ∈ I, y ξ.val ∈ u ξ} =
       ⋂ ξ ∈ I, (fun y : Ambient ↦ y ξ.val) ⁻¹' (u ξ) := by
-    ext y; simp
+    ext y; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, iInter_coe_set, mem_iInter,
+        mem_preimage]
   rw [hEq]
   exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).preimage (continuous_apply ξ.val)
 
@@ -613,7 +614,7 @@ private theorem exists_stage_decode (D : ConnOstData)
     have hηeq : η' = η := congrArg Prod.fst hinj
     have hξeq : ξ' = ξ := congrArg (fun t ↦ t.2.1) hinj
     have hveq : x₀ η' ξ' = y ξ := congrArg (fun t ↦ t.2.2) hinj
-    simpa [hηeq, hξeq] using hveq.symm
+    simpa only [hηeq, hξeq] using hveq.symm
   · rintro ⟨η, hη, hagree⟩
     refine ⟨η, hη, fun ξ ↦ ⟨?_, ?_⟩⟩
     · rw [hlamg, hagree ξ.val ξ.property]
@@ -626,7 +627,7 @@ private theorem exists_stage_decode (D : ConnOstData)
       have hηeq : η' = η := congrArg Prod.fst hinj
       have hξeq : ξ' = ξ.val := congrArg (fun t ↦ t.2.1) hinj
       have hveq : x₀ η' ξ' = v := congrArg (fun t ↦ t.2.2) hinj
-      simpa [hηeq, hξeq] using hveq.symm
+      simpa only [hηeq, hξeq] using hveq.symm
 
 /-! ### Stage partial systems and one-step `[0, 1]`-splitting at `∞` -/
 
@@ -671,7 +672,7 @@ private theorem isClosed_partialX {α : StageOrd}
       ⋂ γ : Iio β, {x : Ambient |
         Agree γ.val x infty ∨ x γ.val = F γ.val (lt_of_lt_of_le γ.property hβα) x} := by
     ext x
-    simp [partialX]
+    simp only [partialX, mem_ofPred_eq, iInter_coe_set, mem_Iio, mem_iInter]
   rw [hEq]
   refine isClosed_iInter fun γ ↦ ?_
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
@@ -1318,7 +1319,7 @@ private theorem isPreconnected_stepFiber (D : ConnOstData) {α : StageOrd} {y : 
       ext x
       constructor
       · rintro ⟨t, rfl⟩
-        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp [f, hξ]
+        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp only [hξ, ↓reduceDIte, f]
         refine ⟨fun β hβ ↦ ?_, hag⟩
         rcases eq_or_lt_of_le (Order.le_of_lt_succ hβ) with rfl | hβα
         · exact Or.inl (agree_trans hag hyp)
@@ -1346,7 +1347,7 @@ private theorem isPreconnected_stepFiber (D : ConnOstData) {α : StageOrd} {y : 
       ext x
       constructor
       · rintro ⟨t, rfl⟩
-        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp [f, hξ]
+        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp only [hξ, ↓reduceDIte, f]
         refine ⟨fun β hβ ↦ ?_, hag⟩
         rcases eq_or_lt_of_le (Order.le_of_lt_succ hβ) with rfl | hβα
         · right
@@ -1375,7 +1376,7 @@ private theorem isPreconnected_XStage (D : ConnOstData) (α : StageOrd) :
   by_cases hbot : α = ⊥
   · subst hbot
     have huniv : XStage D ⊥ = Set.univ := by
-      ext x; simp [XStage]
+      ext x; simp only [XStage, not_lt_bot, IsEmpty.forall_iff, implies_true, ofPred_true, mem_univ]
     rw [huniv]
     exact isPreconnected_univ
   · by_cases hlim : IsSuccLimit α
@@ -1664,7 +1665,8 @@ private theorem fiber_subset_closure_of_decode (D : ConnOstData)
   let β : StageOrd := max (Order.succ lam) (Order.succ (I.sup id))
   let Bbox : Set Ambient := {z : Ambient | ∀ ξ ∈ I, z ξ ∈ u ξ}
   have hBo : IsOpen Bbox := by
-    have hEq : Bbox = ⋂ ξ ∈ I, (fun z : Ambient ↦ z ξ) ⁻¹' (u ξ) := by ext z; simp [Bbox]
+    have hEq : Bbox = ⋂ ξ ∈ I, (fun z : Ambient ↦ z ξ) ⁻¹' (u ξ) := by ext z; simp only [
+        mem_ofPred_eq, mem_iInter, mem_preimage, Bbox]
     rw [hEq]
     exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).1.preimage (continuous_apply ξ)
   have hBsat : SatBelow β Bbox := by
@@ -1805,7 +1807,7 @@ private theorem master_sealing (D : ConnOstData) {A : Set (XSet D)}
       have hEq : V = ⋂ ξ : I,
           (fun v : Iio δ → UnitI ↦ v ⟨ξ.val.val, Order.lt_succ_of_le
             (Finset.le_sup (f := Subtype.val) ξ.property)⟩) ⁻¹' (u ξ.val) := by
-        ext v; simp [V]
+        ext v; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, mem_iInter, mem_preimage, V]
       rw [hEq]
       exact isOpen_iInter_of_finite fun ξ ↦
         (hu ξ.val ξ.property).1.preimage
@@ -2239,7 +2241,7 @@ private theorem not_sequentialSpace_XSet (D : ConnOstData) : ¬ SequentialSpace 
     exact hzx ▸ x.property
   have hLclosed : IsClosed (LSet D) := hLseq.isClosed
   have hinfOpen : IsOpen ({infPtOf D} : Set (XSet D)) := by
-    have hEq : ({infPtOf D} : Set (XSet D)) = (LSet D)ᶜ := by simp [LSet]
+    have hEq : ({infPtOf D} : Set (XSet D)) = (LSet D)ᶜ := by simp only [LSet, compl_compl]
     rw [hEq]
     exact hLclosed.isOpen_compl
   have hinfClopen : IsClopen ({infPtOf D} : Set (XSet D)) := ⟨isClosed_singleton, hinfOpen⟩

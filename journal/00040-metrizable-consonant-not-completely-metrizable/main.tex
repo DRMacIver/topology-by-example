@@ -5,16 +5,16 @@
 \newcommand{\Lim}{\Lambda}
 
 \title[A $\ZFC$ Metrizable Consonant Non-Complete Space]{A $\ZFC$ Metrizable Consonant Space That Is Not Completely Metrizable}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We construct in $\ZFC$ a metrizable consonant topological space that is not completely metrizable, settling Problem~11 of Georgiou, Iliadis, and Mynard (\emph{Open Problems in Topology~II}, 2007). Let $\omega_1$ carry the discrete topology, let $P = \omega_1^{\N}$ be its countable product, and for each nonzero countable limit ordinal $\alpha < \omega_1$ fix a cofinal sequence $\ell_\alpha \in \omega_1^{\N}$ strictly below $\alpha$. We prove that the subspace $Y = P \setminus \{\ell_\alpha : \alpha < \omega_1 \text{ limit}\}$ is metrizable, consonant, and not completely metrizable. Failure of complete metrizability follows from the $G_\delta$-characterization of completely metrizable subspaces together with Fodor's pressing-down lemma, which forces a nonempty perfect subset---and hence an uncountable compact subset---into the set of deleted ladders, whereas every compact set of ladders is countable. Consonance is proved directly by arranging clopen refinements with finite initial coordinate projections into a tree indexed by finite histories of avoided ladders, taking a countable limit ordinal closed under the resulting coordinate bounds, and extracting a decreasing sequence of clopen sets whose intersection is a compact subset of $Y$ generating the given Scott-open family.
 \end{abstract}
-\JournalMasthead{TBE-J-00040}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00040}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original construction, proof, and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0224}. Article page: \url{https://topologybyexample.com/journal/00040/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original construction, proof, and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0224}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00040/}. CC BY 4.0.}
 
 \section{Introduction}
 

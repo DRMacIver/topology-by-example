@@ -201,7 +201,7 @@ private noncomputable def sierpConv (w : Ultrafilter ENNReal) (v : ENNReal) : EN
   v - xi w
 
 private theorem isApproachConvergence_sierpConv : IsApproachConvergence sierpConv := by
-  refine ⟨fun x ↦ by simp [sierpConv, xi_pure], fun Ψ u m x hjoin ↦ ?_⟩
+  refine ⟨fun x ↦ by simp only [sierpConv, xi_pure, tsub_self], fun Ψ u m x hjoin ↦ ?_⟩
   have hlift : xi u - xi m ≤ approachLift sierpConv Ψ u := by
     rw [tsub_le_iff_right]
     refine ennreal_le_of_forall_lt fun r hr ↦ ?_
@@ -227,7 +227,7 @@ private theorem isApproachConvergence_sierpConv : IsApproachConvergence sierpCon
         ENNReal.half_lt_self (tsub_pos_of_lt hgt).ne'
           (ne_top_of_lt (lt_of_le_of_lt tsub_le_self hr))
       have heq : approachLift sierpConv Ψ u + s = (approachLift sierpConv Ψ u + xi m) + δ := by
-        dsimp [s]; ring
+        dsimp only [s]; ring
       rw [heq]
       calc (approachLift sierpConv Ψ u + xi m) + δ
           < (approachLift sierpConv Ψ u + xi m) + (r - (approachLift sierpConv Ψ u + xi m)) :=
@@ -254,7 +254,7 @@ private noncomputable def singleConv {α : Type} (p : Ultrafilter α) (r : ENNRe
 private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α) (r : ENNReal) :
     IsApproachConvergence (singleConv p r) := by
   classical
-  refine ⟨fun z ↦ by simp [singleConv], fun Ψ u m z hjoin ↦ ?_⟩
+  refine ⟨fun z ↦ by simp only [singleConv, ↓reduceIte], fun Ψ u m z hjoin ↦ ?_⟩
   by_cases hm : m = pure z
   · simp only [singleConv, hm, ↓reduceIte, zero_le]
   by_cases hu : u = pure z
@@ -292,7 +292,7 @@ private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α
           exact (hne_pure (hmp.symm.trans hmp')).elim
         · -- `{p.map some} ∈ Ψ`:
           refine le_iSup₂_of_le ({p.map some} : Set _) h2 (le_iSup₂_of_le ({none} : Set _)
-            (by simp) (le_iInf₂ fun v y ↦ ?_))
+            (by simp only [Ultrafilter.mem_pure, mem_singleton_iff]) (le_iInf₂ fun v y ↦ ?_))
           rw [mem_singleton_iff.1 v.property, mem_singleton_iff.1 y.property]
           simp only [singleConv, hne_pure, ↓reduceIte, and_self, Std.le_refl]
       · have hcompl : ({pure none, p.map some} : Set (Ultrafilter (Option α)))ᶜ ∈ Ψ :=
@@ -524,7 +524,7 @@ private theorem exists_preimage_prod_some {E X : Type} (q' : Ultrafilter (Option
         rw [hproj]; exact Ultrafilter.mem_map.2 (p.sets_of_superset p.univ_sets fun e _ ↦ ⟨e, rfl⟩))
     refine q'.sets_of_superset h1 ?_
     rintro ⟨z, x⟩ ⟨e, he⟩
-    exact ⟨(e, x), by simp [he]⟩
+    exact ⟨(e, x), by simp only [he]⟩
   let retract : Option E × X → E × X := fun pair ↦ (pair.1.getD e₀, pair.2)
   let q : Ultrafilter (E × X) := q'.map retract
   have hq : q.map (fun pair ↦ (some pair.1, pair.2)) = q' := by
@@ -857,7 +857,8 @@ omit hf in
 private theorem closed_one (hc : ∀ n, IsClosedMap (words γ n)) : IsClosed ({1} : Set G) := by
   have hr : range (words γ 0) = {1} := by
     ext g
-    simp [mem_range, words, eq_comm]
+    simp only [mem_range, words, Finset.univ_eq_empty, Finset.prod_empty, eq_comm, exists_const,
+        mem_singleton_iff]
   exact hr ▸ (hc 0).isClosed_range
 
 /-- A closed set at level n whose square still lies in the prescribed open set. -/
@@ -901,7 +902,7 @@ private theorem mul_at_one (h₀ : γ 0 = 1) (hc : ∀ n, IsClosedMap (words γ 
     rintro _ rfl
     exact ⟨fun _ => 0, by simp [words]⟩, by
     rintro _ rfl _ rfl
-    simpa using hw⟩
+    simpa only [mul_one] using hw⟩
   let P : ∀ n, Stage γ W n := Nat.rec start fun n S => (enlarge hf h₀ hc hW n S).choose
   have hstep (n : ℕ) : (P n).carrier ⊆ (P (n + 1)).carrier ∧
       ∀ t, words γ (n + 1) t ∈ (P n).carrier →
@@ -941,13 +942,13 @@ private theorem group_topology (h₀ : γ 0 = 1) (hb : ∀ x : G, x * x = 1)
     have ht := continuous_translate hf hgen x
     apply le_antisymm
     · have hle : Filter.map (fun y => x * y) (𝓝 x) ≤ 𝓝 1 := by
-        simpa [hb, Tendsto] using ht.tendsto x
+        simpa only [Tendsto, hb] using ht.tendsto x
       have hcomp : (fun y => x * y) ∘ (fun y => x * y) = id := by
         ext y
         simp only [comp_apply, ← mul_assoc, hb, one_mul, id_eq]
       simpa only [Filter.map_map, hcomp, Filter.map_id] using
         (Filter.map_mono (m := fun y => x * y) hle)
-    · simpa [Tendsto] using ht.tendsto 1
+    · simpa only [Tendsto, mul_one] using ht.tendsto 1
 
 end Topology
 
@@ -1164,7 +1165,8 @@ theorem match_finite {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
   refine ⟨unitaryOfEmb e.extend, fun x => ?_⟩
   change e.extend (f.equivRange x) = g x
   rw [LinearIsometry.extend_apply]
-  simp [e]
+  simp only [LinearIsometry.coe_comp, LinearIsometryEquiv.coe_toLinearIsometry,
+      Function.comp_apply, LinearIsometryEquiv.symm_apply_apply, e]
 
 /-- Match two finite-dimensional frames in an arbitrary ambient space. -/
 theorem match_frames (f g : V →ₗᵢ[ℂ] H) : ∃ u : UnitarySOT H, ∀ x, u (f x) = g x := by
@@ -1221,7 +1223,8 @@ private def frames (hn : 0 < n) (z : Fin n → UnitarySOT V) :
     rw [PiLp.norm_sq_eq_of_L2]
     change (∑ i, ‖(Real.sqrt n : ℂ)⁻¹ • ((z i)⁻¹ x)‖ ^ 2) = _
     simp only [scaled_norm n, norm_apply]
-    simp [mul_div_cancel₀ _ (show (n : ℝ) ≠ 0 by positivity)]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+        mul_div_cancel₀ _ (show (n : ℝ) ≠ 0 by positivity)]
 
 omit [FiniteDimensional ℂ V] in
 private theorem frames_dist (hn : 0 < n) (z w : Fin n → UnitarySOT V) (x : V) :
@@ -1237,7 +1240,8 @@ private theorem frames_shift (hn : 0 < n) (z : Fin n → UnitarySOT V)
     (a : UnitarySOT V) (x : V) :
     frames hn ((fun _ => a) * z) x = frames hn z (a⁻¹ x) := by
   ext i
-  simp [frames, UnitarySOT.mul_apply]
+  simp only [frames, Pi.mul_apply, mul_inv_rev, UnitarySOT.mul_apply, LinearIsometry.coe_mk,
+      LinearMap.coe_mk, AddHom.coe_mk]
 
 omit [FiniteDimensional ℂ V] in
 private theorem frames_cost (hn : 0 < n) (x : V) (z : Fin n → UnitarySOT V) (i : Fin n)
@@ -1333,7 +1337,7 @@ lemma finite_reflection_tests (b : ℕ → H) (hb : Orthonormal ℂ b) (F : Fins
       ∀ v ∈ F, dist ((flip (b i) * g * flip (b i) * g⁻¹) v) v < r := by
   classical
   let c := r / 4
-  have hc : 0 < c := by dsimp [c]; positivity
+  have hc : 0 < c := by dsimp only [c]; positivity
   obtain ⟨N,hN⟩ := exists_nat_gt ((2 * ∑ v ∈ F, ‖v‖^2) / c^2)
   refine ⟨N, fun g => ?_⟩
   let q (i : ℕ) (v : H) := ‖inner ℂ (b i) v‖^2 + ‖inner ℂ (b i) (g⁻¹ v)‖^2
@@ -1356,11 +1360,11 @@ lemma finite_reflection_tests (b : ℕ → H) (hb : Orthonormal ℂ b) (F : Fins
   obtain ⟨i,hi,he⟩ := hex
   refine ⟨⟨i,Finset.mem_range.mp hi⟩,fun v hv => (comm_test (hb.1 i) g v).trans_lt ?_⟩
   have hq : q i v < c^2 :=
-    (Finset.single_le_sum (f := q i) (fun j _ => by dsimp [q]; positivity) hv).trans_lt he
-  dsimp [q] at hq
+    (Finset.single_le_sum (f := q i) (fun j _ => by dsimp only [q]; positivity) hv).trans_lt he
+  dsimp only [q] at hq
   have a : ‖inner ℂ (b i) v‖ < c := by nlinarith [sq_nonneg ‖inner ℂ (b i) (g⁻¹ v)‖]
   have a' : ‖inner ℂ (b i) (g⁻¹ v)‖ < c := by nlinarith [sq_nonneg ‖inner ℂ (b i) v‖]
-  dsimp [c] at a a'
+  dsimp only [c] at a a'
   linarith
 
 end TopologyByExample.OpenProblems.Solutions.UnitaryTransversals
@@ -1471,7 +1475,7 @@ namespace TopologyByExample.OpenProblems.Solutions.AbelianZariski
 theorem exists_const_mul_zpow {G : Type*} [CommGroup G] (w : List (G ⊕ Bool)) :
     ∃ (c : G) (n : ℤ), ∀ x, evalWord w x = c * x ^ n := by
   induction w with
-  | nil => exact ⟨1, 0, by simp⟩
+  | nil => exact ⟨1, 0, by simp only [evalWord_nil, zpow_ofNat, pow_zero, mul_one, implies_true]⟩
   | cons l w ih =>
     obtain ⟨c, n, h⟩ := ih
     cases l with
@@ -1519,7 +1523,8 @@ private theorem algebraic_eq_univ {A F : Set R} (hA : A.Infinite) (hAF : A ⊆ F
   by_cases hn : n = 0
   · by_cases hc : c = 1
     · left
-      exact eq_univ_of_forall fun x => by simpa [elementarySet, h, hn] using hc
+      exact eq_univ_of_forall fun x => by simpa only [elementarySet, h, hn, zpow_ofNat, pow_zero,
+          mul_one, mem_ofPred_eq] using hc
     · right
       have hz : elementarySet w = ∅ := by ext x; simp only [elementarySet, h, hn, zpow_ofNat,
           pow_zero, mul_one, hc, ofPred_false, mem_empty_iff_false]
@@ -1531,7 +1536,8 @@ private theorem algebraic_eq_univ {A F : Set R} (hA : A.Infinite) (hAF : A ⊆ F
     have hy' : c * y ^ n = 1 := (h y).symm.trans hy.2
     have he := mul_left_cancel (hx'.trans hy'.symm)
     change (n • x.toAdd : ℝ) = n • y.toAdd at he
-    simpa [zsmul_eq_mul, (Int.cast_ne_zero.mpr hn : (n : ℝ) ≠ 0)] using he
+    simpa only [zsmul_eq_mul, mul_eq_mul_left_iff, EmbeddingLike.apply_eq_iff_eq,
+        (Int.cast_ne_zero.mpr hn : (n : ℝ) ≠ 0), or_false] using he
 
 /-- No Hausdorff topology can make the images of all infinite subsets of a single injection
 from the natural numbers dense in a nontrivial space. -/
@@ -1612,7 +1618,7 @@ noncomputable def gnsLinIsoOp (g : Multiplicative G) : LinIsoOp (GNSSpace φ) :=
   ⟨gnsRep φ g.toAdd, fun x y => map_add _ x y, fun c x => map_smul _ c x,
     ⟨fun x y hxy => by
       have := congrArg (gnsRep φ (-g.toAdd)) hxy
-      simpa [← gnsRep_add_apply, gnsRep_zero_apply] using this,
+      simpa only [← gnsRep_add_apply, neg_add_cancel, gnsRep_zero_apply] using this,
     fun x => ⟨gnsRep φ (-g.toAdd) x, by rw [← gnsRep_add_apply, add_neg_cancel,
       gnsRep_zero_apply]⟩⟩,
     norm_gnsRep_apply φ _⟩
@@ -1715,13 +1721,16 @@ private lemma pos_residual {q : ℍ} (hq : 0 < q.re) : 0 < (q * star (phase q)).
   rw [phase, NormedSpace.normalize, Quaternion.star_smul, mul_smul_comm, Quaternion.re_smul,
     smul_eq_mul]
   apply mul_pos (inv_pos.mpr hp)
-  simp [plane]
+  simp only [plane, QuaternionAlgebra.star_mk, zero_mul, add_zero, neg_zero, Quaternion.re_mul,
+      mul_neg, sub_neg_eq_add, mul_zero, sub_zero]
   nlinarith [sq_nonneg q.imI, sq_pos_of_pos hq]
 
 private lemma residual_axis (q : ℍ) :
     q * star (phase q) * (axisI : ℍ) = (axisI : ℍ) * star (q * star (phase q)) := by
   have he : (q * star (phase q)).imI = 0 := by
-    simp [phase, NormedSpace.normalize, plane]
+    simp only [phase, NormedSpace.normalize, plane, QuaternionAlgebra.smul_mk, smul_eq_mul,
+        mul_zero, QuaternionAlgebra.star_mk, zero_mul, add_zero, neg_zero, Quaternion.imI_mul,
+        mul_neg, sub_zero]
     ring
   generalize q * star (phase q) = a at *
   apply Quaternion.ext <;> simp [axisI, he]
@@ -1846,7 +1855,7 @@ theorem supported_commutator_factorization {U : Set ThreeSphere} (hU : IsOpen U)
     (fun x ↦ q x * star (phase (q x))) (hq.mul hph.star)
     (fun x ↦ by rw [norm_mul, Quaternion.norm_star, norm_phase (hp x)]
                 exact (mul_one _).trans (norm_eq_of_mem_sphere (h.toMap x)))
-    (fun x ↦ pos_residual (hp x)) (fun x hx ↦ by simp [hq₁ x hx, phase_one])
+    (fun x ↦ pos_residual (hp x)) (fun x hx ↦ by simp only [hq₁ x hx, phase_one, star_one, mul_one])
     (fun x ↦ residual_axis (q x))
   obtain ⟨c, d, hc, hd, hcd⟩ := supported_commutator isClosed_closure hU hs axisJ
     (fun x ↦ phase (q x)) hph (fun x ↦ norm_phase (hp x))
@@ -1960,7 +1969,7 @@ def firstRow : C(UnitaryMatrix 2, ThreeSphere) where
       rw [sq, ← Quaternion.normSq_eq_norm_mul_self, Quaternion.normSq_def']
       have h := congrArg Complex.re (A.property 0 0)
       norm_num [Fin.sum_univ_two, Complex.star_def] at h
-      dsimp
+      dsimp only [RCLike.star_def, Fin.isValue]
       linarith⟩
   continuous_toFun := by
     let coords : UnitaryMatrix 2 → Fin 4 → ℝ := fun A ↦
@@ -2131,7 +2140,8 @@ private theorem matrix_independent {ι : Type} [Finite ι] (A B : ι → Matrix 
     exact (smul_eq_zero.mp he).resolve_right (sub_ne_zero.mpr (h i))
   · intro j _ hj
     rw [smul_mul_assoc, mul_smul_comm, hc j i hj, sub_self]
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, Algebra.smul_mul_assoc, Algebra.mul_smul_comm,
+      IsEmpty.forall_iff]
 
 private def mat (π : FinUnitaryRep G n) (g : G) : Matrix (Fin n) (Fin n) ℂ :=
   Matrix.of (π.val g).val
@@ -2165,7 +2175,7 @@ theorem exists_good (π : FinUnitaryRep G n) (s : Finset ThreeSphere)
     · intro i j hij
       rw [← mat_mul, ← mat_mul,
         supported_commute (hd i.property j.property (fun e ↦ hij (Subtype.ext e))) (ha i) (hb j)]
-  exact hs.not_ge (by simpa using hi.fintype_card_le_finrank)
+  exact hs.not_ge (by simpa only [Fintype.card_coe] using hi.fintype_card_le_finrank)
 
 /-- Every representation has only finitely many exceptional points. -/
 theorem finite_exceptional (π : FinUnitaryRep G n) : (exceptional π).Finite := by
@@ -2416,7 +2426,7 @@ theorem isLebesgueNullReal_of_maAlephOne (hMA : SetTheory.MartinsAxiomKappa (ale
     obtain ⟨α, hα⟩ := hfs (n, ⟨a, ha⟩)
     have hxα : x ∉ K α := fun h => hx (mem_iUnion.2 ⟨α, h⟩)
     simp only [K, hα, mem_preimage, mem_compl_iff, not_not] at hxα
-    simpa [add_comm] using hxα
+    simpa only [add_comm] using hxα
   refine measure_mono_null hsub ?_
   rw [measure_preimage_add]
   exact volume_setOfPred_liouville
@@ -2516,7 +2526,7 @@ theorem model_embedding : IsEmbedding model := by
   | node r c l => exact congrArg Prod.snd (OnePoint.coe_injective (congrArg (fun v ↦ v.2.1) h))
   | col c =>
     have hh := congrArg Prod.snd (OnePoint.coe_injective (congrArg (fun v ↦ v.2.2) h))
-    simpa [model, base, tag, twisting] using hh
+    simpa only [twisting, mul_one] using hh
 
 instance : T35Space Total := model_embedding.t35Space
 
@@ -2538,8 +2548,8 @@ private theorem continuous_shift {I : Type} [TopologicalSpace I] [DiscreteTopolo
   apply OnePoint.continuous_map continuous_of_discreteTopology
   have hi : Injective (fun v : I × Sheet ↦ (v.1, g * v.2)) := by
     rintro ⟨a, b⟩ ⟨c, d⟩ e
-    simpa using e
-  simpa [coclosedCompact_eq_cocompact, cocompact_eq_cofinite] using hi.tendsto_cofinite
+    simpa only [Prod.mk.injEq, mul_right_inj] using e
+  simpa only [coclosedCompact_eq_cocompact, cocompact_eq_cofinite] using hi.tendsto_cofinite
 
 /-- The finite group acts continuously and its orbits are exactly the fibers. -/
 theorem action_spec : Opit2Ch38To55.IsGAction act ∧
@@ -2561,14 +2571,14 @@ theorem action_spec : Opit2Ch38To55.IsGAction act ∧
   · rintro ⟨p, s⟩ ⟨q, t⟩
     constructor
     · rintro (rfl : p = q)
-      exact ⟨t * s⁻¹, by simp [act]⟩
+      exact ⟨t * s⁻¹, by simp only [act, inv_mul_cancel_right]⟩
     · rintro ⟨g, e⟩
       exact (show (act g ⟨p, s⟩).place = q from congrArg Total.place e)
 
 private theorem finite_nhds {I : Type} [TopologicalSpace I] [DiscreteTopology I] (i : I) :
     ({(i : OnePoint I)} : Set (OnePoint I)) ∈ 𝓝 (i : OnePoint I) := by
   apply IsOpen.mem_nhds _ (mem_singleton _)
-  simpa using OnePoint.isOpenMap_coe _ (isOpen_discrete ({i} : Set I))
+  simpa only [image_singleton] using OnePoint.isOpenMap_coe _ (isOpen_discrete ({ i } : Set I))
 
 private theorem node_at (r : ℕ) (c : Col) (l : Level) :
     ∀ᶠ p in 𝓝 (Place.node r c l), p = .node r c l := by
@@ -2605,7 +2615,7 @@ theorem place_quotient : IsQuotientMap Total.place := by
   intro p hp
   obtain ⟨f, hf, he⟩ := section_at p
   have hv := hf.preimage_mem_nhds (h.mem_nhds (x := f p) (by simpa [he] using hp))
-  simpa [preimage_preimage, Function.comp_def, he] using hv
+  simpa only [preimage_preimage, he, preimage_id'] using hv
 
 end
 
@@ -2837,7 +2847,7 @@ theorem isClosed_setA : IsClosed setA := by
     refine Metric.isClosed_of_pairwise_le_dist one_pos ?_
     rintro _ ⟨m, rfl⟩ _ ⟨n, rfl⟩ hne
     have hmn : 2 * m ≠ 2 * n := fun h => hne (by simp only [h])
-    simpa using norm_le_dist_single (E := ℝ) (p := 4) hmn (1 : ℝ) 1
+    simpa only [ge_iff_le, norm_one] using norm_le_dist_single (E := ℝ) (p := 4) hmn (1 : ℝ) 1
   convert this.preimage continuous_subtypeVal using 1
   ext x
   simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_range, eq_comm]
@@ -2910,7 +2920,7 @@ theorem not_separated :
   have htc : Tendsto tc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have hnorm : Tendsto (fun n => ‖wv n‖) atTop (𝓝 1) := by
     have hup : Tendsto (fun n => 1 + tc n) atTop (𝓝 1) := by
-      simpa using (tendsto_const_nhds (x := (1 : ℝ))).add htc
+      simpa only [one_div, add_zero] using (tendsto_const_nhds (x := (1 : ℝ))).add htc
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup one_le_norm_wv
       norm_wv_le
   have hsmall : Tendsto (fun n => bv (2 * n + 1) (tc n)) atTop (𝓝 0) := by
@@ -2922,7 +2932,7 @@ theorem not_separated :
       (𝓝 (bv (2 * N) 1)) := by
     have := (hnorm.inv₀ one_ne_zero).smul
       ((tendsto_const_nhds (x := bv (2 * N) 1)).add hsmall)
-    simpa using this
+    simpa only [one_div, smul_add, inv_one, add_zero, one_smul] using this
   let aS : Sph := ⟨bv (2 * N) 1, by simp [lp.norm_single]⟩
   have hlimS : Tendsto yS atTop (𝓝 aS) := by
     rw [tendsto_subtype_rng]
@@ -3197,7 +3207,7 @@ lemma back {P : Finset (X × X)} (hP : IsPI (P : Set (X × X))) (y : X) :
     · exact ⟨q.swap, Or.inr ⟨q, hq, rfl⟩, Prod.swap_swap q⟩
   · rintro ⟨r, hr | ⟨q', hq', rfl⟩, rfl⟩
     · left; rw [hr]; rfl
-    · right; simpa using hq'
+    · right; simpa only [Prod.swap_swap, SetLike.mem_coe] using hq'
 
 
 omit [DecidableEq X] in
@@ -3726,7 +3736,7 @@ private theorem cyclic {G : Type} [AddCommGroup G] [Finite G] [IsAddCyclic G]
   refine ⟨Nat.card G, ⟨Nat.card_pos.ne'⟩, fun x ↦ a (c (e x)), ho, fun χ ↦ ?_⟩
   obtain ⟨s,hs,he⟩ := h fun i ↦ (χ i).comp e.symm.toAddMonoidHom
   refine ⟨e.symm s,hs,fun x hx ↦ he (e x) ?_⟩
-  simpa using a.injective hx
+  simpa only [map_add, AddEquiv.apply_symm_apply] using a.injective hx
 
 private theorem odd_pi {ι : Type} [Finite ι] (V : ι → Type)
     [∀ i, Fintype (V i)] (h : ∀ i, Odd (Fintype.card (V i))) :
@@ -3794,7 +3804,7 @@ public theorem cyclic_of_axes
     apply three_step (hq i) (w i)
     change three (w i + ((Pi.single i 1 : (l : Fin n) → W l) i -
       (Pi.single j 1 : (l : Fin n) → W l) i)) = _ at hw'
-    simpa [Pi.single_eq_of_ne hij] using hw'
+    simpa only [Pi.single_eq_same, Pi.single_eq_of_ne hij, sub_zero] using hw'
 
 end
 end TopologyByExample.OpenProblems.Solutions.Bohr
@@ -3835,13 +3845,13 @@ private theorem small_products (d : ℕ) {W : Set G} (hW : W ∈ 𝓝 1) :
   | zero =>
     refine ⟨W, hW, fun n a ha J hJ => ?_⟩
     have : J = ∅ := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hJ)
-    simpa [this] using (mem_of_mem_nhds hW)
+    simpa only [this, Finset.prod_empty] using (mem_of_mem_nhds hW)
   | succ d ih =>
     obtain ⟨U, hu, hu₁, hmul⟩ := exists_open_nhds_one_mul_subset hW
     obtain ⟨V, hv, hprod⟩ := ih (hu.mem_nhds hu₁)
     refine ⟨U ∩ V, inter_mem (hu.mem_nhds hu₁) hv, fun n a ha J hJ => ?_⟩
     rcases J.eq_empty_or_nonempty with rfl | ⟨i, hi⟩
-    · simpa using (mem_of_mem_nhds hW)
+    · simpa only [Finset.prod_empty] using (mem_of_mem_nhds hW)
     rw [← J.mul_prod_erase a hi]
     apply hmul
     refine Set.mul_mem_mul (ha i).1 (hprod n a (fun j => (ha j).2) (J.erase i) ?_)
@@ -3866,7 +3876,7 @@ private theorem decompose (hb : ∀ x : G, x * x = 1) {γ : I → G}
     generalize γ 1 = g at hmem ⊢
     induction hmem using Subgroup.closure_induction with
     | mem x hx => exact ⟨1, fun _ => ⟨x, hx⟩, by simp⟩
-    | one => exact ⟨0, Fin.elim0, by simp⟩
+    | one => exact ⟨0, Fin.elim0, by simp only [Finset.univ_eq_empty, Finset.prod_empty]⟩
     | mul x y _ _ ihx ihy =>
       obtain ⟨n, a, ha⟩ := ihx
       obtain ⟨m, b, hb'⟩ := ihy
@@ -3884,7 +3894,7 @@ private theorem separate (ha : IsGAction act) (g : G) (z : X) (hz : act g z ≠ 
   obtain ⟨A, B, hA, hB, hgz, hz', hd⟩ := t2_separation hz
   have ht : Continuous (fun p : G × X => act (g * p.1) p.2) :=
     ha.1.comp ((continuous_const.mul continuous_fst).prodMk continuous_snd)
-  have hm : act (g * 1) z ∈ A := by simpa using hgz
+  have hm : act (g * 1) z ∈ A := by simpa only [mul_one] using hgz
   obtain ⟨W, V, hW, hw, hV, hv, hs⟩ :=
     mem_nhds_prod_iff'.mp ((hA.preimage ht).mem_nhds (x := (1, z)) hm)
   exact ⟨V ∩ B, W, hV.inter hB, ⟨hv, hz'⟩, hW.mem_nhds hw, fun w wh x hx h =>
@@ -4041,7 +4051,8 @@ private theorem diag_put [DecidableEq ι] (f : ι → UnitarySOT K) (i : ι) (x 
   change f j (lp.single (E := fun _ => K) 2 i x j) = lp.single (E := fun _ => K) 2 i (f i x) j
   by_cases h : j = i
   · subst j; simp only [lp.single_apply, Pi.single_eq_same]
-  · simp [lp.single_apply, h, show f j 0 = 0 from map_zero (toLIE (f j))]
+  · simp only [lp.single_apply, ne_eq, h, not_false_eq_true, Pi.single_eq_of_ne,
+      show f j 0 = 0 from map_zero (toLIE (f j))]
 
 /-- A unitary preserves the orthogonal complement of a block whenever its restriction to
 that block is unitary. -/
@@ -4066,7 +4077,7 @@ theorem restrict_supported [CompleteSpace H] [CompleteSpace K] (e : K →ₗᵢ[
     rw [coe_toLIE, hv y hy] at he
     exact he.trans ((A.mem_orthogonal' y).mp hy _ z.property)
   have hi (y) (hy : y ∈ Aᗮ) : u⁻¹ y = y := by
-    simpa [hu _ hy] using inv_apply_self u y
+    simpa only [hu _ hy] using inv_apply_self u y
   let k : A →ₗᵢ[ℂ] A :=
     ⟨((toLIE u).toLinearEquiv.toLinearMap.comp A.subtype).codRestrict A (h _ hu),
       fun x => norm_apply u x.val⟩
@@ -4150,7 +4161,7 @@ private theorem get_shift (L : Displacement (UnitarySOT H)) {ε : ℝ} (hε : 0 
   refine ⟨(P s)⁻¹ * P t, r, i, h, by simp [r, m, hit, his], ?_, ?_⟩
   · intro j x
     have hj : rot (m s) (rot r j) = rot (m t) j := by
-      simp [rot, r]; omega
+      simp only [rot, Pi.sub_apply, Equiv.coe_fn_mk, Prod.mk.injEq, true_and, r]; omega
     rw [UnitarySOT.mul_apply, hp, ← hj, ← hp, inv_apply_self]
   · intro y hy
     rw [UnitarySOT.mul_apply, hP' t y hy]
@@ -4206,8 +4217,9 @@ private theorem commutator (i : ℕ) (r : ℕ → ℤ) (hr : r i = 1)
       by_cases hk : k + 1 = 0
       · have hk' : k = -1 := by omega
         rw [hk, ha]
-        simp [f, hk', UnitarySOT.one_apply]
-      · rw [hg _ (block_orth e (by simpa using hk) _)]
+        simp only [Std.le_refl, and_self, ↓reduceIte, hk', Int.reduceNeg, Int.neg_nonneg,
+            Int.reduceLE, and_false, UnitarySOT.one_apply, f]
+      · rw [hg _ (block_orth e (by simpa only [ne_eq, Prod.mk.injEq, true_and] using hk) _)]
         have hiff : 0 ≤ k + 1 ↔ 0 ≤ k := by omega
         simp only [hiff, true_and, f]
     · rw [hg _ (block_orth e (by simp [rot, h]) _)]

@@ -77,7 +77,7 @@ theorem smallInductiveDimLe_zero_of_homeomorph {X Y : Type*} [TopologicalSpace X
   obtain ⟨V, hVo, hxV, hVU, hVf⟩ :=
     h (e.symm y) (e ⁻¹' U) (hU.preimage e.continuous) (by simpa using hy)
   refine ⟨e.symm ⁻¹' V, hVo.preimage e.symm.continuous, hxV, fun z hz => ?_, ?_⟩
-  · simpa using hVU hz
+  · simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hVU hz
   · rw [← e.symm.preimage_frontier, hVf, preimage_empty]
 
 /-- A subset of `ℝ` without rational points is zero-dimensional. -/
@@ -339,7 +339,7 @@ theorem compact_counterexample : ∃ P : Set (ℝ × ℝ), IsCompact P ∧ IsPar
   refine ⟨C, isCompact_C, isPartialTwoPointSet_C, smallInductiveDimLe_zero_C, fun M hCM hM => ?_⟩
   obtain ⟨p, q, -, hpq⟩ := hM {z | 0 * z.1 + 1 * z.2 = 0} ⟨0, 1, 0, Or.inr one_ne_zero, rfl⟩
   have hp : p ∈ M ∩ {z | 0 * z.1 + 1 * z.2 = 0} := by rw [hpq]; exact Or.inl rfl
-  have hp2 : p.2 = 0 := by simpa using hp.2
+  have hp2 : p.2 = 0 := by simpa only [zero_mul, one_mul, zero_add, mem_ofPred_eq] using hp.2
   obtain ⟨L, hL, hpL, z, hz, w, hw, hzw, hzL, hwL⟩ := exists_secant p.1
   obtain ⟨p', q', -, hL'⟩ := hM L hL
   have hpL' : p ∈ M ∩ L := ⟨hp.1, by convert hpL using 1; exact Prod.ext rfl hp2⟩
@@ -409,7 +409,7 @@ def extend {n : ℕ} (w : Word n) (i : ℕ) : Bool := if hi : i < n then w ⟨i,
 /-- Extending a word recovers that word as its initial segment. -/
 @[simp] theorem prefix_extend {n : ℕ} (w : Word n) : initial n (extend w) = w := by
   funext i
-  simp [initial, extend, i.isLt]
+  simp only [initial, extend, i.isLt, ↓reduceDIte, Fin.eta]
 
 /-- Adjoin a first bit to a stream. -/
 def cons (b : Bool) (x : Stream) : Stream
@@ -526,7 +526,8 @@ private theorem split_sum (n : ℕ) (E : Finset (Word (n + 1))) (r : ℝ) :
   classical
   let f (w : Word (n + 1)) := if w ∈ E then ∏ i, digit r (w i) else 0
   have he : clopenBernoulliWeight r (n + 1) E = ∑ w, f w := by
-    simp [f, digit, clopenBernoulliWeight]
+    simp only [clopenBernoulliWeight, digit, Finset.sum_ite_mem, Finset.subset_univ,
+        inf_of_le_right, f]
   rw [he, ← (Fin.consEquiv (fun _ : Fin (n + 1) ↦ Bool)).sum_comp f, Fintype.sum_prod_type,
     Fintype.sum_bool]
   simp only [Fin.consEquiv_apply, f, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ,
@@ -548,12 +549,16 @@ theorem mass_fromWords (r : ℝ) (n : ℕ) (E : Finset (Word n)) :
         have hwe : w = (fun i : Fin 0 ↦ i.elim0) := Subsingleton.elim _ _
         exact iff_of_true (hwe ▸ he) (Finset.mem_univ _)
       rw [heq, h]
-      simp [fromWords, mass, clopenBernoulliWeight]
+      simp only [fromWords, Finset.mem_singleton, decide_true, mass, ↓reduceIte,
+          clopenBernoulliWeight, Finset.univ_eq_empty, Finset.prod_empty, Finset.sum_const,
+          Finset.card_singleton, one_smul]
     · have heq : E = ∅ := by
         ext w
         have hwe : w = (fun i : Fin 0 ↦ i.elim0) := Subsingleton.elim _ _
-        simp [hwe, he]
-      simp [heq, fromWords, mass, clopenBernoulliWeight]
+        simp only [hwe, he, Finset.notMem_empty]
+      simp only [fromWords, heq, Finset.notMem_empty, decide_false, mass, Bool.false_eq_true,
+          ↓reduceIte, clopenBernoulliWeight, Finset.univ_eq_empty, Finset.prod_empty,
+          Finset.sum_const, Finset.card_empty, zero_nsmul]
   | succ n ih => rw [split_sum, fromWords, mass, ih, ih]
 
 /-- Every finite test has a fixed-length presentation. -/
@@ -637,7 +642,8 @@ private theorem block_image (s r : ℝ) (k : ℕ) (φ : (Fin k → Bool) → Boo
     rw [Finset.prod_univ_sum]
     apply Finset.sum_congr _ (fun _ _ => rfl)
     ext z
-    simp [Fintype.mem_piFinset, output, funext_iff]
+    simp only [Fintype.mem_piFinset, Finset.mem_filter, Finset.mem_univ, true_and, funext_iff,
+        output]
   calc
     _ = ∑ e ∈ E, ∑ z : Fin n → Fin k → Bool with output z = e, weight z :=
       Finset.sum_congr rfl fun e _ => fiber e
@@ -648,7 +654,7 @@ private theorem block_image (s r : ℝ) (k : ℕ) (φ : (Fin k → Bool) → Boo
       simp only [F, Finset.sum_filter]
       apply Fintype.sum_equiv (chunks n k)
       intro w
-      simp [weight, wt_chunks s n k w]
+      simp only [wt_chunks s n k w, weight]
 
 private theorem two_bit (s r : ℝ) (φ : Bool → Bool → Bool)
     (hφ : ∀ b : Bool, (∑ i : Bool, ∑ j : Bool,
@@ -661,7 +667,8 @@ private theorem two_bit (s r : ℝ) (φ : Bool → Bool → Bool)
     _ = ∑ p : Bool × Bool, if φ p.1 p.2 = b then bit s p.1 * bit s p.2 else 0 := by
       apply Fintype.sum_equiv (finTwoArrowEquiv Bool)
       intro w
-      simp [wt, Fin.prod_univ_two, finTwoArrowEquiv]
+      simp only [Fin.isValue, wt, Fin.prod_univ_two, finTwoArrowEquiv, Equiv.toFun_as_coe,
+          piFinTwoEquiv_apply, Equiv.coe_fn_mk]
     _ = _ := (Fintype.sum_prod_type _).trans (hφ b)
 
 /-- Composing continuous maps composes the Bernoulli pushforwards they realize. -/
@@ -790,7 +797,7 @@ theorem no_matching : ∃ B : Set (Site × Site), MeasurableSet B ∧
     intro x hx
     exact not_not.mp (fun h ↦ hx (Or.inl h))
   · refine ⟨(param.symm (i+1, 0, 0), 0), Or.inl ?_⟩
-    simp [param.apply_symm_apply]
+    simp only [param.apply_symm_apply, ne_eq, add_eq_left, one_ne_zero, not_false_eq_true]
   · intro f hf hgraph
     let slice (z : ℝ) : Set Site := {x | (param x).1 = i ∧ (param x).2.1 = z}
     have mh : Measurable f.symm := measurable_of_isOpen fun _ h ↦ (borel_iff _).mp (hf.2 _ h)
@@ -989,11 +996,11 @@ theorem topTightness_eq_one [T1Space X] [Finite X] [Nonempty X] : topTightness X
     obtain ⟨x⟩ := ‹Nonempty X›
     obtain ⟨B, -, hB, hxB⟩ := topTightness_le_iff.1 hlt.le {x} x (subset_closure rfl)
     rw [nonpos_iff_eq_zero, mk_eq_zero_iff, isEmpty_coe_sort] at hB
-    simp [hB] at hxB
+    simp only [hB, isClosed_discrete, IsClosed.closure_eq, mem_empty_iff_false] at hxB
 
 /-- An empty space has tightness `0`. -/
 theorem topTightness_eq_zero [IsEmpty X] : topTightness X = 0 :=
-  le_antisymm (topTightness_le_iff.2 fun _ x => isEmptyElim x) (by simp)
+  le_antisymm (topTightness_le_iff.2 fun _ x => isEmptyElim x) (by simp only [zero_le])
 
 /-- If `X` is empty and `C_p(X) ≃ₜ C_p(Y)`, then `Y` is empty. -/
 theorem isEmpty_of_homeomorph [IsEmpty X] (h : CpSpace X ≃ₜ CpSpace Y) : IsEmpty Y := by
@@ -1004,7 +1011,7 @@ theorem isEmpty_of_homeomorph [IsEmpty X] (h : CpSpace X ≃ₜ CpSpace Y) : IsE
   set c₁ : CpSpace Y := ⟨fun _ => 1, continuous_const⟩
   have hsymm : h.symm c₀ = h.symm c₁ := Subtype.ext (funext fun x => isEmptyElim x)
   have hc := congrArg (fun g : CpSpace Y => g.val y) (h.symm.injective hsymm)
-  simp [c₀, c₁] at hc
+  simp only [zero_ne_one, c₁, c₀] at hc
 
 /-- If `X` is finite and `T₁`, `Y` is compact Hausdorff and `C_p(X) ≃ₜ C_p(Y)`, then `Y` is
 finite: `C_p(X)` is locally compact, and `C_p(Y)` is locally compact only for finite `Y`. -/
@@ -1027,9 +1034,9 @@ theorem finite_of_homeomorph [T1Space X] [Finite X] [CompactSpace Y] [T2Space Y]
     isClosed_singleton (disjoint_singleton_right.2 hyI)
   set g : CpSpace Y := ⟨fun z => (M + 1) * φ z, continuous_const.mul φ.continuous⟩
   have hg : g ∈ K := hsub g fun z hz => by
-    simpa [g, hφ0 hz, cpZero] using mem_of_mem_nhds (ht z)
+    simpa only [hφ0 hz, Pi.zero_apply, mul_zero, cpZero, g] using mem_of_mem_nhds (ht z)
   have hle : g.val y ≤ M := hM ⟨g, hg, rfl⟩
-  simp [g, hφ1 (mem_singleton y)] at hle
+  simp only [hφ1 (mem_singleton y), Pi.one_apply, mul_one, add_le_iff_nonpos_right, g] at hle
   norm_num at hle
 
 /-- **TBE-OP-0434** holds: `t`-equivalent compact Hausdorff spaces have equal tightness. -/
@@ -1220,7 +1227,7 @@ noncomputable def restrictC0 {X : Type*} [TopologicalSpace X] (x₀ : X) (s : �
     (hlim : Tendsto s cofinite (𝓝 x₀)) (f : CpSpace X) : C0 :=
   ⟨fun p => f.val (s p) - f.val x₀, by
     have := ((f.property.tendsto x₀).comp hlim).sub_const (f.val x₀)
-    simpa [c0Set] using this⟩
+    simpa only [c0Set, mem_ofPred_eq, comp_apply, sub_self] using this⟩
 
 /-- The normalised restriction map `restrictC0` is continuous. -/
 theorem continuous_restrictC0 {X : Type*} [TopologicalSpace X] (x₀ : X) (s : ℕ × ℕ → X)
@@ -1246,7 +1253,7 @@ theorem proved : Opit1MobiOrderedCpMauldin.CpContinuousSurjectionOntoSquareCompa
     intro y
     obtain ⟨f, hf0, hfs⟩ := exists_continuous_interpolate hs hne hlim y.property
     refine ⟨⟨f, f.continuous⟩, Subtype.ext (funext fun p => ?_)⟩
-    simp [R, restrictC0, hf0, hfs]
+    simp only [restrictC0, hfs, hf0, sub_zero, Subtype.coe_eta, R]
   let φ := isClosedEmbedding_baireEmb.toIsEmbedding.toHomeomorph
   obtain ⟨G, hG, hGe⟩ := exists_continuous_extension_of_isClosed
     isClosedEmbedding_baireEmb.isClosed_range (h ∘ φ.symm) (hhc.comp φ.symm.continuous)
@@ -1343,7 +1350,8 @@ private theorem preserves_of_match (m k : Bool) (r s : ℝ)
       intro u hu
       cases u with
       | leaf bit => exact ⟨.leaf bit, fun _ ↦ rfl, rfl⟩
-      | fork l h => simp [Test.depth] at hu
+      | fork l h => simp only [Test.depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, sup_eq_zero,
+          one_ne_zero, and_false] at hu
     | succ n ih =>
       intro u hu
       choose v hv hm using fun t : Tile ↦ ih (residual k u t) (depth_residual hu k t)
@@ -1367,7 +1375,7 @@ private def coordTest : ℕ → Test
 private theorem run_coord (n : ℕ) (x : Stream) : (coordTest n).run x = x n := by
   induction n generalizing x with
   | zero => cases h : x 0 <;> simp [coordTest, Test.run, h]
-  | succ n ih => simp [coordTest, Test.run, ih, tail]
+  | succ n ih => simp only [coordTest, Test.run, ih, tail, ite_self]
 
 private theorem continuous_run (t : Test) : Continuous t.run := by
   obtain ⟨n, E, he, _⟩ := t.presentation
@@ -1456,7 +1464,7 @@ private theorem eval_weight_endpoint (b : Bool) (n : ℕ) (E : Finset (Fin n →
   simp only [weightPolynomial, eval_finsetSum, eval_prod, apply_ite (eval y),
     eval_X, eval_sub, eval_one]
   simp_rw [hprod]
-  simp
+  simp only [Finset.sum_ite_eq]
 
 private theorem extract_polynomial {r s : ℝ} (h : BernoulliContinuousImage r s) :
     ∃ p : ℤ[X], aeval s p = r ∧ (p.eval 0 = 0 ∨ p.eval 0 = 1) ∧
@@ -1465,13 +1473,14 @@ private theorem extract_polynomial {r s : ℝ} (h : BernoulliContinuousImage r s
   obtain ⟨m, F, -, hF⟩ := hf 1 {fun _ => true}
   refine ⟨weightPolynomial m F, ?_, ?_, ?_⟩
   · rw [eval_weight]
-    simpa [clopenBernoulliWeight] using hF.symm
+    simpa only [clopenBernoulliWeight, Finset.univ_unique, Fin.default_eq_zero, Fin.isValue,
+        Finset.prod_singleton, Finset.sum_singleton, ↓reduceIte] using hF.symm
   · have e := eval_weight_endpoint false m F
-    dsimp at e
+    dsimp only [Bool.false_eq_true, ↓dreduceIte] at e
     rw [e]
     split <;> simp
   · have e := eval_weight_endpoint true m F
-    dsimp at e
+    dsimp only [↓dreduceIte] at e
     rw [e]
     split <;> simp
 
@@ -1617,7 +1626,7 @@ theorem proved : MauldinCantorMeasureContEquivClassPlasticRoot := by
   have fromSquare : BernoulliContinuousImage r (r ^ 2) := by
     exact (congrArg (fun x => BernoulliContinuousImage x (r ^ 2)) eqn).mp (image_mixed _)
   have inverseCompl (x : ℝ) : BernoulliContinuousImage x (1 - x) := by
-    simpa using image_complement (1 - x)
+    simpa only [sub_sub_cancel] using image_complement (1 - x)
   ext s
   simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff]
   constructor

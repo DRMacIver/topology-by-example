@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
+from .records import compact
 from .yaml_load import safe_load_yaml
 
 
@@ -57,7 +58,7 @@ FUNCTIONS = {
                                    "The supremum of the Lindelöf degrees of all subspaces."),
 }
 NS = "TopologyByExample.Cardinals."
-SMALL = ("zero", "one", "2", "3", "4", "8", "13", "26", "93", "2197")
+SMALL = ("zero", "one", "2", "3", "4", "8", "13", "15", "26", "93", "2197")
 CONSTANTS = {
     "zero": "0", "one": "1", **{k: k for k in SMALL[2:]},
     "aleph0": "ℵ₀", "aleph1": "ℵ₁", "aleph2": "ℵ₂", "c": "𝔠", "succC": "𝔠⁺",
@@ -587,7 +588,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
 )
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Trail:
     """Leaf properties (signed), named results and direct computations used."""
     facts: tuple[str, ...] = ()
@@ -600,14 +602,16 @@ class Trail:
                      tuple(dict.fromkeys(self.axioms + other.axioms)))
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Bound:
     term: str
     strict: bool
     proof: Trail
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Value:
     lower: Bound | None = None
     upper: Bound | None = None

@@ -146,8 +146,8 @@ theorem isReducing (e : h.seq.Hom h.seq) (he : ∀ i, (e.f i).f * (e.f i).f = (e
     (h.toSymPoincare π).IsReducing (e.toComplex π) where
   idem := by
     rw [← Hom.toComplex_comp]
-    exact Hom.toComplex_congr fun i ↦ by simpa using he i
-  comm := by simp
+    exact Hom.toComplex_congr fun i ↦ by simpa only [Hom.comp_f_f] using he i
+  comm := by simp only [Category.comp_id, Category.id_comp]
   adj := by
     rw [toSymPoincare_φ]
     rw [dualHom_toComplex _ N hN hN]
@@ -174,13 +174,13 @@ theorem cls_cut_eq_cls_cut {eA : h.seq.Hom h.seq} {eB : h'.seq.Hom h'.seq}
   refine Lconc.cls_eq_of_isometry (SymPoincare.HomotopyIsometry.ofEq (F.toComplex π)
     (G.toComplex π) ?_ ?_ ?_ ?_ ?_)
   · simp only [Category.id_comp, ← Hom.toComplex_comp]
-    exact Hom.toComplex_congr fun i ↦ by simpa [Matrix.mul_assoc] using hF i
+    exact Hom.toComplex_congr fun i ↦ by simpa only [Hom.comp_f_f, Matrix.mul_assoc] using hF i
   · simp only [Category.id_comp, ← Hom.toComplex_comp]
-    exact Hom.toComplex_congr fun i ↦ by simpa [Matrix.mul_assoc] using hG i
+    exact Hom.toComplex_congr fun i ↦ by simpa only [Hom.comp_f_f, Matrix.mul_assoc] using hG i
   · simp only [Category.id_comp, ← Hom.toComplex_comp]
-    exact Hom.toComplex_congr fun i ↦ by simpa [Matrix.mul_assoc] using hGF i
+    exact Hom.toComplex_congr fun i ↦ by simpa only [Hom.comp_f_f] using hGF i
   · simp only [Category.id_comp, ← Hom.toComplex_comp]
-    exact Hom.toComplex_congr fun i ↦ by simpa [Matrix.mul_assoc] using hFG i
+    exact Hom.toComplex_congr fun i ↦ by simpa only [Hom.comp_f_f] using hFG i
   · simp only [ControlledSeq.dualityMap]
     rw [dualHom_toComplex _ N hN hD]
     simp only [Category.assoc, Iso.inv_hom_id_assoc, ← Hom.toComplex_comp]
@@ -236,8 +236,8 @@ theorem blocks_dual_d (hC : C.DimLE N) :
   change (-1) ^ N * ((-1) ^ C.deg b * (C.d b a * (1 : Matrix ι ι ℚ) j' j)) =
     (-1) ^ N * ((-1) ^ C.deg b * C.d b a) * (1 : Matrix ι ι ℚ) j j'
   rcases eq_or_ne j j' with rfl | h
-  · simp
-  · simp [one_apply_ne h, one_apply_ne h.symm]
+  · simp only [one_apply_eq, mul_one]
+  · simp only [one_apply_ne h.symm, mul_zero, one_apply_ne h]
 
 /-- `φ ⊗ 1`, `ψ ⊗ 1` and the homotopies `⊗ 1` on `ι` copies. -/
 def SymDuality.blocks {hC : C.DimLE N} (P : SymDuality C N hC) (ι : Type) [Fintype ι]
@@ -268,7 +268,7 @@ def SymDuality.blocks {hC : C.DimLE N} (P : SymDuality C N hC) (ι : Type) [Fint
     rw [← mul_assoc, (isSymm_iff _).mp P.symm a b]
     rcases eq_or_ne j j' with rfl | h
     · rfl
-    · simp [one_apply_ne h, one_apply_ne h.symm]
+    · simp only [one_apply_ne h.symm, mul_zero, one_apply_ne h]
 
 theorem SymDuality.blocks_hom_f {hC : C.DimLE N} (P : SymDuality C N hC) :
     (P.blocks ι).hom.f = P.hom.f ⊗ₖ 1 := rfl
@@ -281,11 +281,11 @@ def blocksMap (C : BasedComplex) (D : Matrix ι' ι ℚ) : Hom (C.blocks ι) (C.
     rintro ⟨σ, j⟩ ⟨τ, j'⟩ h
     rw [kronecker_apply] at h
     obtain rfl : σ = τ := by by_contra h'; exact h (by simp [one_apply_ne h'])
-    simp
+    simp only [add_zero]
   comm := by
     change C.d ⊗ₖ 1 * _ = _ * C.d ⊗ₖ 1
     rw [← mul_kronecker_mul, ← mul_kronecker_mul]
-    simp
+    simp only [mul_one, Matrix.one_mul, one_mul, Matrix.mul_one]
 
 /-- The inclusion of the copy `j`. -/
 @[simps]
@@ -295,10 +295,13 @@ def blocksIncl (C : BasedComplex) (j : ι) : Hom C (C.blocks ι) where
     rintro ⟨σ, j'⟩ τ h
     simp only [of_apply, ne_eq, ite_eq_right_iff, Classical.not_imp] at h
     obtain rfl : σ = τ := by by_contra h'; exact h.2 (one_apply_ne h')
-    simp
+    simp only [add_zero]
   comm := by
     ext ⟨κ, j'⟩ σ
-    simp [Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply, apply_ite]
+    simp only [Matrix.one_apply, Matrix.mul_apply, kroneckerMap_apply, apply_ite, mul_one,
+        mul_zero, of_apply, Fintype.sum_prod_type, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
+        ite_mul, one_mul, zero_mul, Finset.sum_ite_irrel, Finset.sum_ite_eq, Finset.sum_const_zero,
+        ite_eq_left_iff, ite_eq_right_iff]
     split_ifs <;> simp_all
 
 /-- The projection onto the copy `j`. -/
@@ -308,7 +311,10 @@ def blocksProj (C : BasedComplex) (j : ι) : Hom (C.blocks ι) C where
   deg0 p σ h := ((blocksIncl C j).deg0 σ p h).symm
   comm := by
     ext σ ⟨κ, j'⟩
-    simp [Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply, apply_ite]
+    simp only [blocksIncl_f, Matrix.one_apply, transpose_of, Matrix.mul_apply, of_apply, apply_ite,
+        mul_one, mul_zero, Finset.sum_ite_irrel, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
+        Finset.sum_const_zero, kroneckerMap_apply, ite_mul, one_mul, zero_mul,
+        Fintype.sum_prod_type, Finset.sum_ite_eq', ite_eq_left_iff, ite_eq_right_iff]
     split_ifs <;> simp_all
 
 end Blocks
@@ -408,7 +414,7 @@ theorem sum_ite_succ_eq_val (b : Fin (n + 1)) (f : Fin (n + 1) → ℚ) :
 
 theorem shiftMat_ne_zero {a b : Fin (n + 1)} (h : shiftMat n a b ≠ 0) : (a : ℕ) = b + 1 := by
   by_contra h'
-  simp [shiftMat, h'] at h
+  simp only [shiftMat, of_apply, h', ↓reduceIte, ne_eq, not_true_eq_false] at h
 
 theorem shiftMat_mul_transpose : shiftMat n * (shiftMat n)ᵀ = indMat (fun a ↦ ¬a = 0) := by
   ext a a'
@@ -452,8 +458,8 @@ theorem blocksIncl_transpose_mul : (blocksIncl C j).fᵀ * (blocksIncl C j).f = 
   simp only [blocksIncl_f, Matrix.mul_apply, transpose_apply, of_apply, Fintype.sum_prod_type, Matrix.one_apply,
     mul_ite, mul_one, mul_zero]
   by_cases h : σ = τ
-  · subst h; simp
-  · simp [h, Ne.symm h]
+  · subst h; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  · simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Ne.symm h, h]
 
 theorem blocksIncl_mul_transpose :
     (blocksIncl C j).f * (blocksIncl C j).fᵀ = (1 : Matrix C.X C.X ℚ) ⊗ₖ indMat (· = j) := by
@@ -478,9 +484,12 @@ theorem blocksIncl_conj (u : Matrix C.X C.X ℚ) :
     diagonal_apply, Matrix.one_apply, Fintype.sum_prod_type]
   rcases eq_or_ne a j with rfl | ha
   · rcases eq_or_ne b a with rfl | hb
-    · simp [Finset.sum_ite_eq]
-    · simp [hb, Ne.symm hb]
-  · simp [ha]
+    · simp only [↓reduceIte, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ,
+        ite_mul, one_mul, zero_mul, Finset.sum_ite_eq']
+    · simp only [↓reduceIte, hb, mul_zero, Finset.sum_const_zero, mul_ite, mul_one, ite_mul,
+        one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, Ne.symm hb]
+  · simp only [ha, ↓reduceIte, mul_ite, mul_one, mul_zero, Finset.sum_ite_irrel, Finset.sum_ite_eq,
+      Finset.mem_univ, Finset.sum_const_zero, zero_mul, ite_self]
 
 end BlockIncl
 
@@ -538,7 +547,8 @@ variable {H : Type*} [Group H] {G : ℕ → Type} [∀ i, Group (G i)] [∀ i, F
 
 theorem IsControlledDuality.isReducing_id {ℓ : ∀ i, (C i).X → X} (h : IsControlledDuality Φ ℓ) :
     (h.toSymPoincare π).IsReducing ((ControlledSeq.Hom.id h.seq).toComplex π) :=
-  h.isReducing π _ (fun _ ↦ Matrix.one_mul _) fun _ ↦ by simp [ControlledSeq.Hom.id]
+  h.isReducing π _ (fun _ ↦ Matrix.one_mul _) fun _ ↦ by simp only [ControlledSeq.Hom.id, Hom.id_f,
+      transpose_one, mul_one, one_mul]
 
 theorem IsControlledDuality.cls_cut_id {ℓ : ∀ i, (C i).X → X} (h : IsControlledDuality Φ ℓ) :
     Lconc.cls ((h.toSymPoincare π).cut (h.isReducing_id π)) = Lconc.cls (h.toSymPoincare π) :=
@@ -725,7 +735,7 @@ end Relabel
 def unitTick (k j : ℕ) : unitInterval := Set.projIcc 0 1 zero_le_one (j / k)
 
 theorem unitTick_zero (k : ℕ) : unitTick k 0 = 0 := by
-  simp [unitTick, Set.projIcc_left]
+  simp only [unitTick, CharP.cast_eq_zero, zero_div, Set.projIcc_left, Set.Icc.mk_zero]
 
 theorem unitTick_self {k : ℕ} (hk : k ≠ 0) : unitTick k k = 1 := by
   rw [unitTick, div_self (Nat.cast_ne_zero.2 hk : (k : ℝ) ≠ 0), Set.projIcc_right]

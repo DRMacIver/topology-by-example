@@ -351,14 +351,14 @@ theorem isClosed_isChainDown : IsClosed { f : T → Bool | IsChainDown f } := by
       (⋂ s : T, ⋂ t : T, { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s }) ∩
       (⋂ s : T, ⋂ t : T, { f : T → Bool | f t = true → s ≤ t → f s = true }) := by
     ext f
-    simp [IsChainDown]
+    simp only [IsChainDown, mem_ofPred_eq, mem_inter_iff, mem_iInter]
   rw [heq]
   refine (isClosed_iInter fun s ↦ isClosed_iInter fun t ↦ ?_).inter
     (isClosed_iInter fun s ↦ isClosed_iInter fun t ↦ ?_)
   · by_cases h : s ≤ t ∨ t ≤ s
     · have hset : { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s } = Set.univ := by
         ext f
-        simp [h]
+        simp only [h, implies_true, ofPred_true, mem_univ]
       rw [hset]
       exact isClosed_univ
     · have hset : { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s } =
@@ -388,7 +388,7 @@ theorem isClosed_isChainDown : IsClosed { f : T → Bool | IsChainDown f } := by
       exact (ho1.inter ho2).isClosed_compl
     · have hset : { f : T → Bool | f t = true → s ≤ t → f s = true } = Set.univ := by
         ext f
-        simp [h]
+        simp only [h, IsEmpty.forall_iff, implies_true, ofPred_true, mem_univ]
       rw [hset]
       exact isClosed_univ
 
@@ -433,12 +433,13 @@ def strictPrincipal (t : T) : Space := by
 /-- Evaluating `principal t` at `s`. -/
 theorem principal_apply (t s : T) : (principal t).val s = true ↔ s ≤ t := by
   classical
-  simp [principal]
+  simp only [principal, decide_eq_true_eq]
 
 /-- Evaluating `strictPrincipal t` at `s`. -/
 theorem strictPrincipal_apply (t s : T) : (strictPrincipal t).val s = true ↔ s ≤ t ∧ s ≠ t := by
   classical
-  simp [strictPrincipal]
+  simp only [strictPrincipal, ne_eq, Bool.decide_and, decide_not, Bool.and_eq_true,
+      decide_eq_true_eq, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not]
 
 /-- `principal t` and `strictPrincipal t` differ at `t`. -/
 theorem principal_ne_strictPrincipal (t : T) : principal t ≠ strictPrincipal t := by
@@ -515,7 +516,7 @@ private def cyl (x : Space) (S : Finset T) : Set Space :=
 private theorem isOpen_cyl (x : Space) (S : Finset T) : IsOpen (cyl x S) := by
   have heq : cyl x S = ⋂ t ∈ S, { y : Space | y.val t = x.val t } := by
     ext y
-    simp [cyl]
+    simp only [cyl, mem_ofPred_eq, mem_iInter]
   rw [heq]
   refine isOpen_biInter_finset fun t _ ↦ ?_
   have heval : Continuous (fun y : Space ↦ y.val t) :=
@@ -626,9 +627,10 @@ private theorem exists_clopen_family_of_eberlein {Γ : Type} {e : Space → (Γ 
       let σ : Bool := decide (0 < e a γ)
       have hv_pos : 0 < sgnVal σ a γ := by
         by_cases hpos : 0 < e a γ
-        · simp [sgnVal, σ, hpos]
+        · simp only [hpos, decide_true, ↓reduceIte, sgnVal, σ]
         · have hneg : e a γ < 0 := lt_of_le_of_ne (not_lt.1 hpos) ha_ne
-          simp [sgnVal, σ, hpos, hneg]
+          simp only [hpos, decide_false, Bool.false_eq_true, ↓reduceIte, Left.neg_pos_iff, hneg,
+              sgnVal, σ]
       have hvw_ne : sgnVal σ a γ ≠ sgnVal σ b γ := by
         cases hσ : σ
         · simp only [sgnVal, Bool.false_eq_true, ↓reduceIte]
@@ -842,7 +844,7 @@ private def recLimit {Γ : Type} (V : Γ → ℕ → Set Space) (D : Γ → ℕ 
       have heq : (⋃ s ∈ range (fun j ↦ (recSeq V D j).t), s.val) =
           ⋃ j : ℕ, (recSeq V D j).t.val := by
         ext p
-        simp
+        simp only [mem_range, iUnion_exists, iUnion_iUnion_eq', mem_iUnion]
       rw [← heq]
       exact chain_fst_isWF hC
     · refine ⟨1, ?_⟩
@@ -909,7 +911,7 @@ private theorem exists_no_stage {Γ : Type} (V : Γ → ℕ → Set Space) (D : 
         s ≤ (recSeq V D (Nat.pair n k + 1)).t ∧ s ≠ (recSeq V D (Nat.pair n k + 1)).t ∧
         ∀ u ∈ D γ n, ¬(u ≤ s) → u ∈ (recSeq V D (Nat.pair n k + 1)).F := by
     intro k
-    have hunp : (Nat.unpair (Nat.pair n k)).1 = n := by simp [Nat.unpair_pair]
+    have hunp : (Nat.unpair (Nat.pair n k)).1 = n := by simp only [Nat.unpair_pair]
     have hg : ∃ s γ, GoodTarget V (recSeq V D (Nat.pair n k))
         (Nat.unpair (Nat.pair n k)).1 s γ := by
       rw [hunp]
@@ -1398,7 +1400,7 @@ theorem not_scatteredSpace : ¬ScatteredSpace Space := by
       have ho : IsOpen { h : ℕ → Bool | ∀ i < k, h i = g i } := by
         have heq : { h : ℕ → Bool | ∀ i < k, h i = g i } =
             ⋂ i ∈ Finset.range k, { h : ℕ → Bool | h i = g i } := by
-          ext h; simp [Finset.mem_range]
+          ext h; simp only [mem_ofPred_eq, Finset.mem_range, mem_iInter]
         rw [heq]
         exact isOpen_biInter_finset fun i _ ↦
           show IsOpen ((fun h : ℕ → Bool ↦ h i) ⁻¹' {g i}) from
@@ -1455,10 +1457,10 @@ theorem not_scatteredSpace : ¬ScatteredSpace Space := by
     have hne : i ≠ n := by
       have hle : i ≤ F.sup id := Finset.le_sup (f := id) hi
       omega
-    simpa [g', hne] using (hu i hi).2
+    simpa only [hne, ↓reduceIte, g'] using (hu i hi).2
   have heq : g' = g := mem_singleton_iff.1 (hUsub ⟨hVU hg'V, trivial⟩)
   have hfn := congrFun heq n
-  simp [g'] at hfn
+  simp only [↓reduceIte, Bool.not_eq_eq_eq_not, Bool.eq_not_self, g'] at hfn
 
 /-- `Space` is not an F-space (it is compact Hausdorff with a nontrivial convergent sequence). -/
 theorem not_fSpace : ¬FSpace Space := fun _ ↦

@@ -89,7 +89,7 @@ theorem exists_continuous_sep_of_finite [T1Space X] [CompletelyRegularSpace X] {
       continuous_subtypeVal.comp (hfc a (hA.mem_toFinset.1 ha))
   · intro a ha
     simp only
-    rw [Finset.prod_eq_zero (i := a) (hA.mem_toFinset.2 ha) (by simp [hfa a ha])]
+    rw [Finset.prod_eq_zero (i := a) (hA.mem_toFinset.2 ha) (by simp only [hfa a ha, Icc.coe_zero])]
     norm_num
   · intro b hb
     simp only
@@ -178,7 +178,7 @@ theorem exists_isGδ_singleton_aux [T1Space X] [CompletelyRegularSpace X]
         have hb : ∀ m, (Φ m ∩ H₂).ncard ≤ k := by
           intro m
           rcases (Φ m ∩ H₂).eq_empty_or_nonempty with h | ⟨z, hz⟩
-          · simp [h]
+          · simp only [h, ncard_empty, zero_le]
           have hnd : ¬ Disjoint (Φ m ∩ H) (Φ m₀ ∩ H) := by
             intro hd
             obtain ⟨i, hi⟩ := claim m m₀ hd
@@ -219,7 +219,7 @@ theorem exists_isGδ_singleton_aux [T1Space X] [CompletelyRegularSpace X]
         intro m
         rcases (Φ m ∩ H).eq_empty_or_nonempty with h | hne
         · have : Φ m ∩ H₁ = ∅ := subset_empty_iff.1 (h ▸ inter_subset_inter_right _ hH₁H)
-          simp [this]
+          simp only [this, ncard_empty, zero_le]
         have hss : Φ m ∩ H₁ ⊂ Φ m ∩ H := by
           refine ⟨inter_subset_inter_right _ hH₁H, fun hle => hA m hne ?_⟩
           exact fun y hy => (hle hy).2
@@ -501,7 +501,7 @@ private theorem core_sub (g : ArrayData) (I : Set Index) : core g I ⊆ seeds g 
 
 private theorem core_empty (g : ArrayData) : (0 : Cube) ∈ core g ∅ := by
   apply mem_connectedComponentIn
-  refine ⟨by simp, by simp, ?_⟩
+  refine ⟨by simp only [support_zero, finite_empty], by simp only [support_zero, Std.le_refl], ?_⟩
   intro J _ hj K hK _ z
   obtain ⟨r, hr⟩ := raw_independent K hK z
   exact ⟨r, mem_univ _, fun _ hi ↦ (hj hi).elim, hr⟩
@@ -721,8 +721,8 @@ private theorem attach_seeds {g : ArrayData} {i : Index} {B : Set Row} {T : Set 
     · exact disjoint_left.mp hkt h
   have hg : Realizes g (Iio i) T {r | p ∈ V → r ∈ B} p := by
     by_cases h : p ∈ V
-    · simpa [h] using hc h
-    · simpa [h] using hr.mono ht
+    · simpa only [h, forall_const, ofPred_mem_eq] using hc h
+    · simpa only [h, IsEmpty.forall_iff, ofPred_true] using hr.mono ht
   obtain ⟨r, hcol, he, hraw⟩ := hg ((J ∩ Iio i) ∪ F)
     ((hJ.mono inter_subset_left).union hF) (union_subset inter_subset_right hf)
     (insert (g i).label K) (hK.insert _) hd (update z (g i).label t)
@@ -766,7 +766,7 @@ private theorem attach_dense {g : ArrayData} {i : Index} {B : Set Row} {T : Set 
   refine ⟨y, hy, line (y i), hsub (mem_range_self _), ?_⟩
   intro j hj
   rcases (show j ≤ i from hj).eq_or_lt with rfl | h
-  · simp [line]
+  · simp only [update_self, line]
   · exact (he h).trans (update_of_ne h.ne (y i) p).symm
 
 /-! ## The recursive step -/
@@ -821,7 +821,7 @@ private theorem next_column (f : Index → Set Row) (g : ArrayData) (i : Index)
     spent := insert s T
     mem := mem_insert _ _
     value := fun r ↦ if point g r ∈ V ∧ r ∉ B then 0 else raw r s
-    zero := fun r hzero ↦ by simp [hzero] }
+    zero := fun r hzero ↦ by simp only [hzero, ite_self] }
   refine ⟨c, ?_⟩
   intro g' e he
   have eqv (r : Row) : point g r ∈ V ↔ point g' r ∈ V :=
@@ -881,7 +881,7 @@ private theorem build (f : Index → Set Row) : ∃ g : ArrayData, ∀ i, Good f
       let a := fill i (fun j _ ↦ g j)
       have e : EqOn g a (Iio i) := by
         intro j hj
-        simp [a, fill, show j < i from hj]
+        simp only [dite_eq_ite, show j < i from hj, ↓reduceIte, a, fill]
       refine hnext i a (fun j hj ↦ ih j hj a (e.mono (Iic_subset_Iio.mpr hj))) g'
         (e.symm.trans (he.mono Iio_subset_Iic_self)) ((he self_mem_Iic).symm.trans ?_)
       exact wellFounded_lt.fix_eq (C := fun _ ↦ Column) step i
@@ -899,7 +899,7 @@ private theorem connected_rows {f : Index → Set Row} {g : ArrayData} (h : ∀ 
   refine connected_dense_of_countable_projections hd isPreconnected_connectedComponentIn ?_
   intro p hp J hJ
   obtain ⟨r, _, he, _⟩ := (core_sub g univ hp).2.2 J hJ (subset_univ _) ∅ countable_empty
-    (by simp) 0
+    (by simp only [empty_disjoint]) 0
   exact ⟨point g r, mem_range_self _, he.symm⟩
 
 private theorem irresolvable_rows {f : Index → Set Row} {g : ArrayData} (hf : Surjective f)
@@ -1204,7 +1204,7 @@ public theorem TopologyByExample.OpenProblems.Solutions.TbeOp1375.proved :
     obtain ⟨i, hi⟩ := exists_gt (e.symm ⟨U, hU⟩)
     refine ⟨i, ?_⟩
     simp only [V, mem_iUnion]
-    exact ⟨e.symm ⟨U, hU⟩, hi, by simpa using hxU⟩
+    exact ⟨e.symm ⟨U, hU⟩, hi, by simpa only [Equiv.apply_symm_apply] using hxU⟩
   have hbad : ∀ i, ¬ univ ⊆ V i := by
     intro i hi
     let 𝒰' : Set (Set X) := (fun j => (e j : Set X)) '' Iio i
@@ -1356,7 +1356,7 @@ private theorem topExtent_le_topLindelofDegree (Y : Type) [TopologicalSpace Y] :
   refine le_csInf ⟨#Y, mk_mem_lindelofSet Y⟩ ?_
   intro κ hκ
   refine csSup_le ⟨0, ∅, isClosed_empty,
-    isDiscrete_iff_discreteTopology.mpr inferInstance, by simp⟩ ?_
+    isDiscrete_iff_discreteTopology.mpr inferInstance, by simp only [Cardinal.mk_eq_zero]⟩ ?_
   rintro μ ⟨D, hDc, hDd, rfl⟩
   exact mk_le_of_isClosed_isDiscrete hDc hDd hκ
 
@@ -1375,7 +1375,7 @@ private theorem mk_le_topExtent_of_countable {Y : Type} [TopologicalSpace Y] [T1
     have hD : #((univ : Set Y)) ≤ topExtent Y :=
       mk_le_topExtent_of_isClosed_isDiscrete isClosed_univ
         (isDiscrete_iff_discreteTopology.mpr inferInstance)
-    simpa using hD
+    simpa only [ge_iff_le, Cardinal.mk_univ] using hD
   · have : Infinite Y := not_finite_iff_infinite.mp hfin
     have hEq : #Y = ℵ₀ := le_antisymm hcnt (Cardinal.aleph0_le_mk Y)
     rw [hEq]
@@ -1387,7 +1387,8 @@ private theorem mk_le_topExtent_of_countable {Y : Type} [TopologicalSpace Y] [T1
         rw [isDiscrete_iff_discreteTopology]
         exact Finite.instDiscreteTopology
       have hle := mk_le_topExtent_of_isClosed_isDiscrete hsc hsd
-      simpa [hs] using hle
+      simpa only [ge_iff_le, SetLike.coe_sort_coe, Cardinal.mk_fintype, Fintype.card_coe,
+          hs] using hle
     exact Cardinal.aleph0_le.mpr hnat
 
 private theorem topLindelofDegree_eq_topExtent_of_uncountable_step
@@ -1430,7 +1431,7 @@ private theorem succ_injective : Injective (Order.succ : OmegaOne → OmegaOne) 
 
 private theorem isClub_Ioi (α : OmegaOne) : IsClub (Ioi α) := by
   refine ⟨?_, fun ⟨M, hM⟩ => ?_⟩
-  · have heq : Ioi α = (Iic α)ᶜ := by ext x; simp
+  · have heq : Ioi α = (Iic α)ᶜ := by ext x; simp only [mem_Ioi, compl_Iic]
     rw [heq]
     exact (OmegaOne.isOpen_Iic α).isClosed_compl
   · obtain ⟨β, hβ⟩ := exists_gt (max α M)
@@ -1536,7 +1537,7 @@ private theorem exists_between_of_mem_closure_not_mem {C : Set OmegaOne} {γ : O
     rintro rfl
     have hopen : IsOpen ({(⊥ : OmegaOne)} : Set OmegaOne) := by
       have heq : ({(⊥ : OmegaOne)} : Set OmegaOne) = Iic ⊥ := by
-        ext x; simp
+        ext x; simp only [mem_singleton_iff, Iic_bot]
       rw [heq]; exact OmegaOne.isOpen_Iic ⊥
     obtain ⟨x, hx1, hx2⟩ := mem_closure_iff.mp hmem _ hopen rfl
     exact hnot (hx1 ▸ hx2)
@@ -1597,7 +1598,7 @@ variable {E : Set OmegaOne}
 
 @[ext]
 private theorem ext {c d : Node E} (h : c.set = d.set) : c = d := by
-  cases c; cases d; simpa using h
+  cases c; cases d; simpa only [mk.injEq] using h
 
 /-- The maximum element of a node `c ∈ T(E)`. -/
 private noncomputable def max (c : Node E) : OmegaOne := sSup c.set
@@ -2096,7 +2097,7 @@ private theorem mk_le_topExtent_of_antichain_subspace {S : Set (Node E)} {A : Se
     have hiff : (⟨y.val, ⟨y, hyA, rfl⟩⟩ : A') ∈ Subtype.val ⁻¹' U ↔
         (⟨y.val, ⟨y, hyA, rfl⟩⟩ : A') = ⟨x.val, ⟨x, hxA, rfl⟩⟩ := by
       rw [hUeq, mem_singleton_iff]
-    simpa [Subtype.ext_iff] using hiff
+    simpa only [Subtype.ext_iff, mem_preimage] using hiff
   exact mk_le_topExtent_of_isClosed_isDiscrete hAc hAd
 
 end ClosedDiscrete
@@ -2399,7 +2400,7 @@ private theorem mk_le_topExtent_of_aleph1_lt {S : Set (Node E)} (hS : ℵ₁ < #
   have hmul : Cardinal.sum (fun γ : OmegaOne => #(fibre γ)) ≤ ℵ₁ * topExtent S := by
     calc Cardinal.sum (fun γ : OmegaOne => #(fibre γ))
         ≤ Cardinal.sum (fun _ : OmegaOne => topExtent S) := Cardinal.sum_le_sum _ _ hfib_le
-      _ = #OmegaOne * topExtent S := by simp [Cardinal.sum_const]
+      _ = #OmegaOne * topExtent S := by simp only [Cardinal.sum_const, Cardinal.lift_eq_id, id_eq]
       _ = ℵ₁ * topExtent S := by rw [mk_omegaOne]
   have hle_mul : #S ≤ ℵ₁ * topExtent S := hsum.trans hmul
   by_contra hlt
@@ -2830,7 +2831,7 @@ theorem isCompact_inter_sInter {t : TopologicalSpace X} {C : Set X} (hC : @IsCom
     {F : Set (Set X)} (hF : F.Finite) (hFK : F ⊆ compactSaturated (dualTopology t)) :
     @IsCompact X t (C ∩ ⋂₀ F) := by
   induction F, hF using Set.Finite.induction_on with
-  | empty => simpa using hC
+  | empty => simpa only [sInter_empty, subset_univ, inf_of_le_left] using hC
   | @insert a s _ _ ih =>
     rw [sInter_insert, inter_left_comm, inter_comm]
     exact isCompact_inter_of_mem_compactSaturated_dual (ih ((subset_insert a s).trans hFK))
@@ -2915,7 +2916,7 @@ theorem compactSaturated_subset_dual_dual (t : TopologicalSpace X) :
     rw [← compl_sInter] at hc
     exact ⟨c, hcC, not_not.1 hc⟩
   obtain ⟨U, hU, hyU⟩ := hCUs hyC
-  exact hy Uᶜ (by simpa using hU) hyU
+  exact hy Uᶜ (by simpa only [mem_preimage, compl_compl] using hU) hyU
 
 /-- The third and first dual topologies have the same compact saturated sets. -/
 theorem compactSaturated_dual_three (t : TopologicalSpace X) :
@@ -3122,7 +3123,7 @@ theorem compactSpace_of_isMonoCompactOp (hr : IsMonoCompactOp r) : CompactSpace 
   classical
   refine ⟨isCompact_of_finite_subcover fun {ι} U hU hsub => ?_⟩
   rcases isEmpty_or_nonempty ι with hι | hι
-  · exact ⟨∅, hsub.trans (by simp)⟩
+  · exact ⟨∅, hsub.trans (by simp only [iUnion_of_empty, Finset.notMem_empty, Std.le_refl])⟩
   have hcov : ⋃₀ range U = univ := by
     rw [sUnion_range]; exact univ_subset_iff.1 hsub
   obtain ⟨hfin, hsub', hunion⟩ := hr.1 (range U) (forall_mem_range.2 hU) hcov
@@ -3207,7 +3208,7 @@ theorem metrizableSpace_of_isMonoCompactOp [T2Space X] (hr : IsMonoCompactOp r) 
     obtain ⟨f, hf, hf0, hf1⟩ :=
       CompletelyRegularSpace.completely_regular a.val.1 {a.val.2} isClosed_singleton a.property
     exact ⟨fun x => (f x : ℝ), continuous_subtypeVal.comp hf, by simp [hf0],
-      by simp [hf1 (mem_singleton _)]⟩
+      by simp only [ne_eq, hf1 (mem_singleton _), Pi.one_apply, Icc.coe_one]⟩
   choose g hgc hg0 hg1 using hsep
   set U : Pairs X → Set X := fun a => g a ⁻¹' Iio (1 / 3) with hUdef
   set V : Pairs X → Set X := fun a => g a ⁻¹' Ioi (2 / 3) with hVdef
@@ -3247,14 +3248,15 @@ theorem metrizableSpace_of_isMonoCompactOp [T2Space X] (hr : IsMonoCompactOp r) 
       refine false_of_seq hr (fun n => (a (φ n)).val.1) (fun n => U (a (φ n)))
         (fun n => e₁ (φ n) k₁) (fun n => hUo _) (fun n => hxU _) (fun i n hin => ?_)
         (fun i n hin => ?_)
-      · simpa using (hc i n hin).1
+      · simpa only [ne_eq, decide_eq_false_iff_not] using (hc i n hin).1
       · rw [← (hc i n hin).2.1]
         exact hj₁ (φ i) (φ n)
     | true =>
       refine false_of_seq hr (fun n => (a (φ n)).val.2) (fun n => V (a (φ n)))
         (fun n => e₂ (φ n) k₂) (fun n => hVo _) (fun n => hyV _) (fun i n hin => ?_)
         (fun i n hin => ?_)
-      · have h1 : g (a (φ i)) (a (φ n)).val.1 < 1 / 3 := by simpa [hUdef] using (hc i n hin).1
+      · have h1 : g (a (φ i)) (a (φ n)).val.1 < 1 / 3 := by simpa only [ne_eq, one_div, hUdef,
+          mem_preimage, mem_Iio, decide_eq_true_eq] using (hc i n hin).1
         rw [hrel _ _ (hφ hin)] at h1
         simp only [hVdef, mem_preimage, mem_Ioi, not_lt]
         linarith
@@ -3337,7 +3339,7 @@ private theorem surjπ : Surjective π := surjective_proj.prodMap surjective_pro
 private theorem fibers (p : Q) :
     π ⁻¹' {p} = (proj ⁻¹' {p.1}) ×ˢ (proj ⁻¹' {p.2}) := by
   ext z
-  simp [π, Prod.ext_iff]
+  simp only [π, mem_preimage, mem_singleton_iff, Prod.ext_iff, Prod.map_fst, Prod.map_snd, mem_prod]
 
 private theorem fiber_card {x : unitInterval} (hx : x ∈ Ioo 0 1) :
     (proj ⁻¹' {x}).ncard = 2 := by
@@ -3345,9 +3347,9 @@ private theorem fiber_card {x : unitInterval} (hx : x ∈ Ioo 0 1) :
 
 private theorem fiber_le_two (x : unitInterval) : (proj ⁻¹' {x}).ncard ≤ 2 := by
   rcases (unitInterval.nonneg' (t := x)).eq_or_lt with rfl | hx
-  · simp [proj_preimage_zero]
+  · simp only [proj_preimage_zero, ncard_singleton, Nat.one_le_ofNat]
   rcases (unitInterval.le_one' (t := x)).eq_or_lt with rfl | hx'
-  · simp [proj_preimage_one]
+  · simp only [proj_preimage_one, ncard_singleton, Nat.one_le_ofNat]
   exact (fiber_card ⟨hx, hx'⟩).le
 
 private theorem upper_bound : IsLSigmaLeFin A 4 := by
@@ -3378,18 +3380,18 @@ private theorem fiber_in_open {U : Set DoubleArrow} (hU : IsOpen U) (hne : U.Non
   induction x using DoubleArrow.induction with
   | lower t ht =>
     obtain ⟨a, ha, hsub⟩ := exists_Ioc_subset_of_mem_nhds (hU.mem_nhds hx)
-      ⟨upper 0 zero_lt_one, by simpa using ht⟩
+      ⟨upper 0 zero_lt_one, by simpa only [upper_lt_lower] using ht⟩
     have hat : proj a < t := by induction a using DoubleArrow.induction <;> simpa using ha
     obtain ⟨s, has, hst⟩ := exists_between hat
     refine ⟨s, fun z (hz : proj z = s) => hsub ⟨lt_of_proj_lt (hz ▸ has), ?_⟩⟩
-    exact (lt_of_proj_lt (by simpa [hz] using hst)).le
+    exact (lt_of_proj_lt (by simpa only [hz, proj_lower] using hst)).le
   | upper t ht =>
     obtain ⟨a, ha, hsub⟩ := exists_Ico_subset_of_mem_nhds (hU.mem_nhds hx)
-      ⟨lower 1 zero_lt_one, by simpa using ht⟩
+      ⟨lower 1 zero_lt_one, by simpa only [upper_lt_lower] using ht⟩
     have hta : t < proj a := by induction a using DoubleArrow.induction <;> simpa using ha
     obtain ⟨s, hts, hsa⟩ := exists_between hta
     refine ⟨s, fun z (hz : proj z = s) => hsub ⟨?_, lt_of_proj_lt (hz ▸ hsa)⟩⟩
-    exact (lt_of_proj_lt (by simpa [hz] using hts)).le
+    exact (lt_of_proj_lt (by simpa only [proj_upper, hz] using hts)).le
 
 private theorem fiber_in_open_square {U : Set A} (hU : IsOpen U) (hne : U.Nonempty) :
     ∃ p : Q, π ⁻¹' {p} ⊆ U := by
@@ -3427,7 +3429,7 @@ private theorem lower_bound : ¬ IsLSigmaLeFin A 3 := by
   have hwhole : π ⁻¹' {p} ⊆ Φ m := by
     intro w hw
     by_contra hn
-    have hs : Φ m ⊆ ({w} : Set A)ᶜ := by simpa using hn
+    have hs : Φ m ⊆ ({w} : Set A)ᶜ := by simpa only [subset_compl_singleton_iff] using hn
     obtain ⟨U, hU, hsub, hclose⟩ := normal_exists_closure_subset
       (hcard m).1.isClosed isClosed_singleton.isOpen_compl hs
     obtain ⟨b, hb, hmb, hbU⟩ := (isBasis_countableBasis M).exists_subset_of_mem_open hsub
@@ -3512,7 +3514,7 @@ theorem countable_tightness (n : ℕ) :
     intro X _ _ ⟨M, _, _, Φ, hcov, hfin, _⟩ A x _
     obtain ⟨m, hm⟩ := mem_iUnion.1 (hcov ▸ mem_univ x)
     have h0 : Φ m = ∅ := (ncard_eq_zero (hfin m).2.1).1 (Nat.le_zero.1 (hfin m).2.2)
-    simp [h0] at hm
+    simp only [h0, mem_empty_iff_false] at hm
   | succ n ih =>
     intro X _ _ ⟨M, _, _, Φ, hcov, hfin, husc⟩ A x hx
     let S : Set M := {m | (Φ m ∩ A).Nonempty}
@@ -3556,7 +3558,7 @@ theorem countable_tightness (n : ℕ) :
         obtain ⟨s, hs⟩ := mem_iUnion.1 (hcov' ha)
         rwa [(ncard_eq_zero ((hfin s).2.1.subset inter_subset_left)).1 (Nat.le_zero.1 (hcard s))]
           at hs
-      simp [this] at hxW
+      simp only [this, isClosed_empty, IsClosed.closure_eq, mem_empty_iff_false] at hxW
     -- the subspace covered by `{x}` and the sets `Φ s ∩ H`
     let Y : Set X := {y | y = x ∨ ∃ s : S, y ∈ Φ s ∩ H}
     have hΦY : ∀ s : S, Φ s ∩ H ⊆ Y := fun s y hy => Or.inr ⟨s, hy⟩
@@ -3844,9 +3846,9 @@ theorem mk_lt_continuum_of_hasPropertyA [SeparableSpace X] (ha : HasPropertyA X)
       intro G G' h
       apply Subtype.ext
       have e1 := image_preimage_eq_of_subset (f := (Subtype.val : D → X))
-        (s := G.val) (by simpa using G.property.1)
+        (s := G.val) (by simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using G.property.1)
       have e2 := image_preimage_eq_of_subset (f := (Subtype.val : D → X))
-        (s := G'.val) (by simpa using G'.property.1)
+        (s := G'.val) (by simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using G'.property.1)
       rw [← e1, ← e2]
       exact congrArg _ h
     calc #𝒮 ≤ #(Set D) := Cardinal.mk_le_of_injective hinj
@@ -3972,7 +3974,7 @@ theorem meetCond_sigmaCentred (T : 𝒜 → Set ℕ) : IsSigmaCentred (MeetCond 
     refine ⟨⟨s, G.biUnion (fun q ↦ q.F), fun a ha ↦ ?_⟩, fun q hq ↦
       ⟨(hqs q hq).subset, Finset.subset_biUnion_of_mem _ hq, ?_⟩⟩
     · obtain ⟨q, hq, haq⟩ := Finset.mem_biUnion.1 ha
-      simpa [hqs q hq] using q.meets a haq
+      simpa only [hqs q hq] using q.meets a haq
     · intro m hm hmq _ _; exact (hmq (by rw [hqs q hq]; exact hm)).elim
   · exact eq_univ_of_forall fun p ↦
       mem_sUnion.2 ⟨{q : MeetCond 𝒜 T | q.s = p.s}, ⟨p.s, rfl⟩, rfl⟩
@@ -4004,7 +4006,7 @@ theorem exists_finite_inter_and_meets (hMA : MartinsAxiomKappa ℵ₁)
     refine ⟨⟨insert n p.s, insert a p.F, fun b hb ↦ ?_⟩, Finset.mem_insert_self _ _,
       Finset.subset_insert _ _, Finset.subset_insert _ _, fun m hm hmp b hb ↦ ?_⟩
     · rcases Finset.mem_insert.1 hb with rfl | hb
-      · exact ⟨n, by simp, hnT⟩
+      · exact ⟨n, by simp only [Finset.coe_insert, mem_insert_iff, SetLike.mem_coe, true_or], hnT⟩
       · obtain ⟨k, hk, hkT⟩ := p.meets b hb
         exact ⟨k, by simp [Finset.mem_coe.1 hk], hkT⟩
     · rcases Finset.mem_insert.1 hm with rfl | hm
@@ -4061,7 +4063,7 @@ theorem hasPropertyA_psiSpace (hMA : MartinsAxiomKappa ℵ₁) (h𝒜 : IsAlmost
       (continuous_subtypeVal (p := (· ∈ E)))
     convert this using 1
     ext ⟨y, hy⟩
-    simp [Subtype.ext_iff]
+    simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
   · refine eq_univ_of_forall fun x ↦ ?_
     cases x with
     | point a => exact mem_sUnion.2 ⟨U a, ⟨hU𝒰 a, hUE a⟩, haU a⟩
@@ -4079,7 +4081,9 @@ theorem exists_almostDisjointFamily_mk_eq_aleph_one :
     ∃ 𝒜 : Set (Set ℕ), IsAlmostDisjointFamily 𝒜 ∧ #𝒜 = ℵ₁ := by
   have hc : #binaryBranchFamily = 𝔠 := by
     rw [binaryBranchFamily, Cardinal.mk_range_eq _ injective_binaryBranch]
-    simp
+    simp only [Cardinal.mk_pi, Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+        Cardinal.prod_const, Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0,
+        Cardinal.two_power_aleph0]
   obtain ⟨𝒜, h𝒜, hcard⟩ := Cardinal.le_mk_iff_exists_subset.1
     (hc.symm ▸ Cardinal.aleph_one_le_continuum : ℵ₁ ≤ #binaryBranchFamily)
   exact ⟨𝒜, ⟨fun A hA ↦ almostDisjoint_binaryBranchFamily.infinite_members A (h𝒜 hA),

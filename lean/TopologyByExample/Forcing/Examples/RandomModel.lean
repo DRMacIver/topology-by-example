@@ -205,7 +205,7 @@ private def rndLevelSet (T : ZFSet.{u}) (n : ℕ) : Finset (Fin n → Bool) :=
 
 private theorem mem_rndLevelSet {T : ZFSet.{u}} {n : ℕ} {v : Fin n → Bool} :
     v ∈ rndLevelSet T n ↔ rndOfFinBool.{u} v ∈ T := by
-  unfold rndLevelSet; simp
+  unfold rndLevelSet; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- General finite-cardinality bridge: if `X ∈ M` and `Y ∈ M` are bijectively enumerated by
 `f : Fin a → ZFSet` and `g : Fin b → ZFSet`, then `HasInjectionIn M X Y ↔ a ≤ b`. -/
@@ -288,9 +288,10 @@ private theorem rnd_level_inj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
   let eL := (Fintype.equivFin (Fin n → Bool)).symm
   let S := rndLevelSet T n
   let eS := (Fintype.equivFin (Fin (k + 1) × { v : Fin n → Bool // v ∈ S })).symm
-  have hCardL : Fintype.card (Fin n → Bool) = 2 ^ n := by simp
+  have hCardL : Fintype.card (Fin n → Bool) = 2 ^ n := by simp only [Fintype.card_pi,
+      Fintype.card_bool, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   have hCardS : Fintype.card (Fin (k + 1) × { v : Fin n → Bool // v ∈ S }) =
-      (k + 1) * S.card := by simp [Fintype.card_coe]
+      (k + 1) * S.card := by simp only [Fintype.card_prod, Fintype.card_fin, Fintype.card_coe]
   rw [← hCardL, ← hCardS]
   refine rnd_hasInjectionIn_of_fin_card hLM (TransitiveModel.prod_mem hkM hTLM)
     (fun i => rndOfFinBool (eL i)) (rndOfFinBool_injective.comp eL.injective) (fun x => ?_)
@@ -300,7 +301,7 @@ private theorem rnd_level_inj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
     (fun y => ?_)
   · rw [mem_rndLevel (zfNat_mem_omega n)]; constructor
     · intro hx; obtain ⟨v, rfl⟩ := exists_rndOfFinBool hx
-      exact ⟨eL.symm v, by simp⟩
+      exact ⟨eL.symm v, by simp only [Equiv.apply_symm_apply]⟩
     · rintro ⟨i, rfl⟩; exact rndOfFinBool_isFunc _
   · constructor
     · intro hy
@@ -311,7 +312,7 @@ private theorem rnd_level_inj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
       obtain ⟨v, rfl⟩ := exists_rndOfFinBool ((mem_rndLevel (zfNat_mem_omega n)).mp hsL)
       let p : Fin (k + 1) × { v : Fin n → Bool // v ∈ S } :=
         (⟨j, zfNat_mem_iff.mp hjW⟩, ⟨v, mem_rndLevelSet.mpr hsT⟩)
-      exact ⟨eS.symm p, by simp [p]⟩
+      exact ⟨eS.symm p, by simp only [Equiv.apply_symm_apply, p]⟩
     · rintro ⟨j, rfl⟩
       exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr (eS j).1.isLt,
         ZFSet.mem_inter.mpr ⟨mem_rndLevelSet.mp (eS j).2.property, rndOfFinBool_mem_rndLevel _⟩⟩
@@ -342,7 +343,8 @@ private theorem rndDensity_le_one (T : ZFSet.{u}) (n : ℕ) : rndDensity T n ≤
   unfold rndDensity
   rw [div_le_one (by positivity)]
   have h : (rndLevelSet T n).card ≤ Fintype.card (Fin n → Bool) := Finset.card_le_univ _
-  have h2 : Fintype.card (Fin n → Bool) = 2 ^ n := by simp
+  have h2 : Fintype.card (Fin n → Bool) = 2 ^ n := by simp only [Fintype.card_pi,
+      Fintype.card_bool, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   exact_mod_cast h2 ▸ h
 
 private theorem rndDensity_antitone_succ {T : ZFSet.{u}} (hT : rndIsTree T) (n : ℕ) :
@@ -378,7 +380,9 @@ private theorem rndDensity_antitone_succ {T : ZFSet.{u}} (hT : rndIsTree T) (n :
       = ((rndLevelSet T (n + 1)).image proj).card :=
         (Finset.card_image_of_injective _ hProjInj).symm
     _ ≤ (rndLevelSet T n ×ˢ (Finset.univ : Finset Bool)).card := Finset.card_le_card hSub
-    _ = (rndLevelSet T n).card * 2 := by simp
+    _ = (rndLevelSet T n).card * 2 := by simp only [Fintype.univ_bool, Finset.card_product,
+        Finset.mem_singleton, Bool.true_eq_false, not_false_eq_true, Finset.card_insert_of_notMem,
+        Finset.card_singleton, Nat.reduceAdd]
     _ = 2 * (rndLevelSet T n).card := Nat.mul_comm _ _
 
 private theorem rndDensity_antitone {T : ZFSet.{u}} (hT : rndIsTree T) {m n : ℕ} (hmn : m ≤ n) :
@@ -561,7 +565,7 @@ private theorem rndMeas_rndPrune {A : ZFSet.{u}} (hA : rndIsTree A) :
       · have h2 := congrFun (Prod.mk.inj hEq).2 ⟨i.val - n, by omega⟩
         have hIdx : (⟨n + (i.val - n), by omega⟩ : Fin M_max) = i :=
           Fin.ext (show n + (i.val - n) = i.val by omega)
-        simpa [split, hIdx] using h2
+        simpa only [hIdx] using h2
     have hSub : (rndLevelSet A M_max).image split ⊆
         rndLevelSet (rndPrune A) n ×ˢ (Finset.univ : Finset (Fin (M_max - n) → Bool)) := by
       intro p hp
@@ -595,7 +599,8 @@ private theorem rndMeas_rndPrune {A : ZFSet.{u}} (hA : rndIsTree A) :
           (Finset.card_image_of_injective _ hSplitInj).symm
       _ ≤ (rndLevelSet (rndPrune A) n ×ˢ
             (Finset.univ : Finset (Fin (M_max - n) → Bool))).card := Finset.card_le_card hSub
-      _ = (rndLevelSet (rndPrune A) n).card * 2 ^ (M_max - n) := by simp
+      _ = (rndLevelSet (rndPrune A) n).card * 2 ^ (M_max - n) := by simp only [Finset.card_product,
+          Finset.card_univ, Fintype.card_pi, Fintype.card_bool, Finset.prod_const, Fintype.card_fin]
   exact le_trans (rndMeas_le_density A M_max) hDensLe
 
 private theorem rndPrune_isPrunedTree_of_pos {A : ZFSet.{u}} (hA : rndIsTree A)
@@ -605,7 +610,8 @@ private theorem rndPrune_isPrunedTree_of_pos {A : ZFSet.{u}} (hA : rndIsTree A)
   have hD0 : 0 < rndDensity (rndPrune A) 0 := lt_of_lt_of_le hPos' (rndMeas_le_density _ 0)
   unfold rndDensity at hD0
   have hCardPos : 0 < (rndLevelSet (rndPrune A) 0).card := by
-    have : (0 : ℝ) < ((rndLevelSet (rndPrune A) 0).card : ℝ) := by simpa using hD0
+    have : (0 : ℝ) < ((rndLevelSet (rndPrune A) 0).card : ℝ) := by simpa only [Nat.cast_pos,
+        Finset.card_pos, pow_zero, div_one] using hD0
     exact_mod_cast this
   obtain ⟨v, hv⟩ := Finset.card_pos.mp hCardPos
   exact mem_rndLevelSet.mp hv
@@ -703,7 +709,7 @@ private theorem rndPullbackTree_isPrunedTree {κ e₁ e₂ T₁ : ZFSet.{u}}
       ext x; simp only [mem_dom, ZFSet.notMem_empty, exists_false, false_iff]
       exact ZFSet.notMem_empty x
     obtain ⟨s, hsT₁, hDomS, _⟩ := rnd_pruned_extend hT₁ nv hT₁.2.1 hDom0
-    exact ⟨s, hsT₁, by simpa using hDomS, fun j hj => by
+    exact ⟨s, hsT₁, by simpa only [zero_add] using hDomS, fun j hj => by
       obtain ⟨y, hy⟩ := mem_dom.mp hj
       exact (ZFSet.notMem_empty _ hy).elim⟩
   · obtain ⟨htB, htSpec⟩ := ZFSet.mem_sep.mp ht
@@ -915,7 +921,9 @@ private theorem rndMeas_rndPullbackTree_le {κ e₁ e₂ T₁ : ZFSet.{u}}
       _ ≤ (rndLevelSet T₁ n ×ˢ
             (Finset.univ : Finset ({ j : Fin m // j ∈ C } → Bool))).card :=
           Finset.card_le_card hSub
-      _ = (rndLevelSet T₁ n).card * 2 ^ (m - n) := by simp [hCCard]
+      _ = (rndLevelSet T₁ n).card * 2 ^ (m - n) := by simp only [Finset.card_product,
+          Finset.card_univ, Fintype.card_pi, Finset.univ_eq_attach, Fintype.card_bool,
+          Finset.prod_const, Finset.card_attach, hCCard]
   refine le_trans (rndMeas_le_density S m) ?_
   unfold rndDensity
   have hPow : (2 : ℝ) ^ m = (2 : ℝ) ^ n * (2 : ℝ) ^ (m - n) := by
@@ -1051,14 +1059,18 @@ private theorem rndMeas_rndPullbackTree_ge {κ e₁ e₂ T₁ : ZFSet.{u}}
       (rndLevelSet S m).card * 2 ^ Free1.card := by
     calc (rndLevelSet T₁ n).card * 2 ^ Free.card
         = (rndLevelSet T₁ n ×ˢ
-            (Finset.univ : Finset ({ j : Fin m // j ∈ Free } → Bool))).card := by simp
+            (Finset.univ : Finset ({ j : Fin m // j ∈ Free } → Bool))).card := by simp only [
+                Finset.card_product, Finset.card_univ, Fintype.card_pi, Finset.univ_eq_attach,
+                Fintype.card_bool, Finset.prod_const, Finset.card_attach]
       _ = ((rndLevelSet T₁ n ×ˢ
             (Finset.univ : Finset ({ j : Fin m // j ∈ Free } → Bool))).image comb).card :=
           (Finset.card_image_of_injective _ hCombInj).symm
       _ ≤ (rndLevelSet S m ×ˢ
             (Finset.univ : Finset ({ i : Fin n // i ∈ Free1 } → Bool))).card :=
           Finset.card_le_card hSub
-      _ = (rndLevelSet S m).card * 2 ^ Free1.card := by simp
+      _ = (rndLevelSet S m).card * 2 ^ Free1.card := by simp only [Finset.card_product,
+          Finset.card_univ, Fintype.card_pi, Finset.univ_eq_attach, Fintype.card_bool,
+          Finset.prod_const, Finset.card_attach]
   refine le_trans (rndMeas_le_density T₁ n) ?_
   unfold rndDensity
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
@@ -2176,7 +2188,9 @@ private theorem rnd_finset_bonferroni {α ι : Type*} [DecidableEq α] [Decidabl
     ∑ i ∈ I, (B i).card ≤ (I.biUnion B).card +
       ∑ i ∈ I, ∑ j ∈ I.erase i, (B i ∩ B j).card := by
   induction I using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.sum_empty, Finset.biUnion_empty, Finset.card_empty,
+      Finset.notMem_empty, not_false_eq_true, Finset.erase_eq_of_notMem, Finset.sum_const_zero,
+      add_zero, Std.le_refl]
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.biUnion_insert, Finset.sum_insert ha, Finset.erase_insert ha]
     have hUnion : (B a).card + (s.biUnion B).card =
@@ -2290,7 +2304,8 @@ private theorem rnd_no_k_plus_2_antichain {κ : ZFSet.{u}} (hκM : κ ∈ M) (h�
   have hUnionLe : (Finset.univ.biUnion B).card ≤ 2 ^ N := by
     calc (Finset.univ.biUnion B).card
         ≤ (Finset.univ : Finset (Fin N → Bool)).card := Finset.card_le_card (Finset.subset_univ _)
-      _ = 2 ^ N := by simp
+      _ = 2 ^ N := by simp only [Finset.card_univ, Fintype.card_pi, Fintype.card_bool,
+          Finset.prod_const, Fintype.card_fin]
   have hRealBonf : ∑ i : Fin (k + 2), rndDensity (S i) N ≤
       1 + ∑ i : Fin (k + 2), ∑ j ∈ Finset.univ.erase i, rndDensity (S i ∩ S j) N := by
     have h2Pos : (0 : ℝ) < (2 : ℝ) ^ N := by positivity
@@ -2677,7 +2692,7 @@ private theorem rndExtDiffSet_density {A : ZFSet.{u}} (hA : rndIsTree A) {L L' :
     by_cases hk : k.val < L
     · exact congrFun (Prod.mk.inj hEq).1 ⟨k.val, hk⟩
     · have hEqIdx : (⟨L + (k.val - L), by have := k.isLt; omega⟩ : Fin L') = k :=
-        Fin.ext (by dsimp; omega)
+        Fin.ext (by dsimp only; omega)
       have := congrFun (Prod.mk.inj hEq).2 ⟨k.val - L, by have := k.isLt; omega⟩
       simpa only [split, hEqIdx] using this
   have hImgEq : Ext.image split =
@@ -2700,7 +2715,7 @@ private theorem rndExtDiffSet_density {A : ZFSet.{u}} (hA : rndIsTree A) {L L' :
         · simp only [split, v, i.isLt, ↓reduceDIte]
         · have hge : ¬ (L + i.val < L) := by omega
           simp only [split, v, hge, ↓reduceDIte]
-          congr 1; exact Fin.ext (by dsimp; omega)
+          congr 1; exact Fin.ext (by dsimp only; omega)
       refine ⟨v, ?_, hvSplit⟩
       open Classical in
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ v, ?_⟩
@@ -2712,7 +2727,8 @@ private theorem rndExtDiffSet_density {A : ZFSet.{u}} (hA : rndIsTree A) {L L' :
     calc Ext.card
         = (Ext.image split).card := (Finset.card_image_of_injective _ hSplitInj).symm
       _ = (rndLevelSet A L ×ˢ (Finset.univ : Finset (Fin (L' - L) → Bool))).card := by rw [hImgEq]
-      _ = (rndLevelSet A L).card * 2 ^ (L' - L) := by simp
+      _ = (rndLevelSet A L).card * 2 ^ (L' - L) := by simp only [Finset.card_product,
+          Finset.card_univ, Fintype.card_pi, Fintype.card_bool, Finset.prod_const, Fintype.card_fin]
   have hSumNat : (rndExtDiffSet A L L').card + (rndLevelSet A L').card =
       (rndLevelSet A L).card * 2 ^ (L' - L) := by
     rw [hDiffEq, Finset.card_sdiff_add_card_eq_card hSub, hExtCard]
@@ -2750,8 +2766,11 @@ private theorem rnd_mul_level_inj_iff {L' : ℕ} {D : ZFSet.{u}} {DS : Finset (F
   let α := (Fin c × (Fin j → Bool)) × { v : Fin L' → Bool // v ∈ DS }
   let eα := (Fintype.equivFin α).symm
   let eL' := (Fintype.equivFin (Fin L' → Bool)).symm
-  have hCardA : Fintype.card α = c * 2 ^ j * DS.card := by simp [α, Fintype.card_coe]
-  have hCardB : Fintype.card (Fin L' → Bool) = 2 ^ L' := by simp
+  have hCardA : Fintype.card α = c * 2 ^ j * DS.card := by simp only [Fintype.card_prod,
+      Fintype.card_fin, Fintype.card_pi, Fintype.card_bool, Finset.prod_const, Finset.card_univ,
+      Fintype.card_coe, α]
+  have hCardB : Fintype.card (Fin L' → Bool) = 2 ^ L' := by simp only [Fintype.card_pi,
+      Fintype.card_bool, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   rw [← hCardA, ← hCardB]
   refine rnd_hasInjectionIn_of_fin_card
     (TransitiveModel.prod_mem (TransitiveModel.prod_mem hcM hLjM) hDM) hLL'M
@@ -2780,7 +2799,7 @@ private theorem rnd_mul_level_inj_iff {L' : ℕ} {D : ZFSet.{u}} {DS : Finset (F
     (fun i₁ i₂ hEq => eL'.injective (rndOfFinBool_injective hEq))
     (fun y => ⟨fun hy => by
       obtain ⟨v, rfl⟩ := exists_rndOfFinBool ((mem_rndLevel (zfNat_mem_omega L')).mp hy)
-      exact ⟨eL'.symm v, by simp⟩,
+      exact ⟨eL'.symm v, by simp only [Equiv.apply_symm_apply]⟩,
       fun ⟨idx, hEq⟩ => hEq ▸ rndOfFinBool_mem_rndLevel _⟩)
 
 /-- `PureDelta0` predicate for `HasInjectionIn M ((c × L_j) × D) L_{L'}` where `D ⊆ L_{L'}` is
@@ -2948,12 +2967,13 @@ private theorem rnd_inj_bound_iff {L' : ℕ} {DSet : ZFSet.{u}} {DPred : ZFSet.{
 private theorem rnd_geom_sum_lt_two (m : ℕ) :
     ∑ j ∈ Finset.range m, (1 : ℝ) / (2 : ℝ) ^ j < 2 := by
   induction m with
-  | zero => simp
+  | zero => simp only [Finset.range_zero, one_div, Finset.sum_empty, Nat.ofNat_pos]
   | succ k ih =>
     have hExact : ∑ j ∈ Finset.range k, (1 : ℝ) / (2 : ℝ) ^ j = 2 - 2 / (2 : ℝ) ^ k := by
       clear ih
       induction k with
-      | zero => simp
+      | zero => simp only [Finset.range_zero, one_div, Finset.sum_empty, pow_zero, div_one,
+          sub_self]
       | succ r ihr =>
         rw [Finset.sum_range_succ, ihr, pow_succ]
         have h2r : (2 : ℝ) ^ r ≠ 0 := by positivity
@@ -3569,7 +3589,7 @@ private theorem rnd_tree_exhaustion_approx {S₀ U : ZFSet.{u}}
       hjL (hDomV ▸ fun _ h => h) (apply U (zfNat.{u} j)) hUjPow hjUj
       ⟨rndOfFinBool.{u} v, hvUj, hDomV, fun _ h => h⟩
   have hZero : rndDensity (R ∩ apply U (zfNat.{u} j)) (LOf j) = 0 := by
-    unfold rndDensity; rw [hEmpty]; simp
+    unfold rndDensity; rw [hEmpty]; simp only [Finset.card_empty, Nat.cast_zero, zero_div]
   linarith [rndMeas_le_density (R ∩ apply U (zfNat.{u} j)) (LOf j)]
 
 /-- **Finite-union compatibility**: if `u ≤ (e, Q)` in `randomPoset M κ` and `Q` is covered by a
@@ -5350,12 +5370,12 @@ private theorem rnd_exists_disagree_tree_pos {S : ZFSet.{u}} {m : ℕ} (hmPos : 
       · exact (hrNe (hvi.trans hvj.symm)).elim
       · refine Finset.mem_union_right _ (mem_rndLevelSet.mpr (ZFSet.mem_sep.mpr
           ⟨mem_rndLevelSet.mp hv, ?_, ?_⟩))
-        · simpa using hNotPair ⟨i r, hiLt r⟩ true (by rw [hvi]; decide)
+        · simpa only [↓reduceIte] using hNotPair ⟨i r, hiLt r⟩ true (by rw [hvi]; decide)
         · simpa using hNotPair ⟨j r, hjLt r⟩ false (by rw [hvj]; decide)
       · refine Finset.mem_union_left _ (mem_rndLevelSet.mpr (ZFSet.mem_sep.mpr
           ⟨mem_rndLevelSet.mp hv, ?_, ?_⟩))
         · simpa using hNotPair ⟨i r, hiLt r⟩ false (by rw [hvi]; decide)
-        · simpa using hNotPair ⟨j r, hjLt r⟩ true (by rw [hvj]; decide)
+        · simpa only [↓reduceIte] using hNotPair ⟨j r, hjLt r⟩ true (by rw [hvj]; decide)
       · exact (hrNe (hvi.trans hvj.symm)).elim
   have hCard : (rndLevelSet S N).card ≤ EqFin.card +
       ∑ r : Fin m, ((rndLevelSet (D10 r) N).card + (rndLevelSet (D01 r) N).card) := by

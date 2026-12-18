@@ -95,7 +95,7 @@ theorem exists_infinite_closed_discrete_of_not_compact
   refine ⟨D, hD, ?_⟩
   apply compl_mem_codiscrete_iff.mp
   rw [mem_codiscrete_accPt]
-  simpa using fun x => ha x (Set.mem_univ x)
+  simpa only [compl_compl] using fun x => ha x (Set.mem_univ x)
 
 /-- The closed discrete subset may be chosen countable and to contain a prescribed point. -/
 theorem exists_countable_infinite_closed_discrete_containing
@@ -184,7 +184,7 @@ theorem exists_eigenvector_of_invariant (A : E →ₗ[ℂ] E) (W : Submodule ℂ
   obtain ⟨w, hw, hw0⟩ := hc.exists_hasEigenvector
   rw [mem_eigenspace_iff] at hw
   refine ⟨c, w, w.property, fun h => hw0 (Subtype.ext h), ?_⟩
-  simpa [LinearMap.restrict_apply] using congrArg Subtype.val hw
+  simpa only [LinearMap.restrict_apply, SetLike.val_smul] using congrArg Subtype.val hw
 
 /-- A family of pairwise commuting complex linear maps with a common nonzero finite-dimensional
 invariant subspace `W₀` has a common eigenvector in `W₀`. -/
@@ -236,9 +236,10 @@ theorem exists_common_eigenvector {ι : Type*} (T : E →L[ℂ] E) (hT : IsCompa
     ∃ (μ : ℂ) (v : E) (c : ι → ℂ), μ ≠ 0 ∧ v ≠ 0 ∧ T v = μ • v ∧
       (∀ i, L i v = c i • v) ∧ c i₀ ≠ 1 := by
   have hcomm' : ∀ i j x, L i (L j x) = L j (L i x) := fun i j x => by
-    simpa using congrArg (fun f : E →L[ℂ] E => f x) (hcomm i j)
+    simpa only [
+        ContinuousLinearMap.comp_apply] using congrArg (fun f : E →L[ℂ] E => f x) (hcomm i j)
   have hTL' : ∀ i x, T (L i x) = L i (T x) := fun i x => by
-    simpa using congrArg (fun f : E →L[ℂ] E => f x) (hTL i)
+    simpa only [ContinuousLinearMap.comp_apply] using congrArg (fun f : E →L[ℂ] E => f x) (hTL i)
   -- Step 1: `L i₀` is not the identity on some eigenspace of `T` with nonzero eigenvalue.
   have hA : ∃ μ : ℂ, μ ≠ 0 ∧ ∃ v ∈ eigenspace (T : E →ₗ[ℂ] E) μ, L i₀ v ≠ v := by
     by_contra! h
@@ -260,7 +261,7 @@ theorem exists_common_eigenvector {ι : Type*} (T : E →L[ℂ] E) (hT : IsCompa
         simp only [ContinuousLinearMap.coe_coe] at h1 hu'
         rw [← h1, hu', inner_smul_left]
         by_cases hμ : μ = 0
-        · simp [hμ]
+        · simp only [hμ, map_zero, zero_mul]
         · have huK : u ∈ K := LinearMap.mem_eqLocus.mpr (h μ hμ u hu)
           rw [Submodule.inner_right_of_mem_orthogonal huK hw, mul_zero]
       rw [ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot hT hTs,
@@ -382,8 +383,10 @@ variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 /-- The linear map `f ↦ (x ↦ ⟪φ x, f⟫)` from `E` to continuous functions on `X`. -/
 noncomputable def evalLM (φ : C(X, E)) : E →ₗ[ℂ] C(X, ℂ) where
   toFun f := ⟨fun x => inner ℂ (φ x) f, φ.continuous.inner continuous_const⟩
-  map_add' f g := by ext x; simp [inner_add_right]
-  map_smul' c f := by ext x; simp [inner_smul_right]
+  map_add' f g := by ext x; simp only [inner_add_right, ContinuousMap.coe_mk,
+      ContinuousMap.add_apply]
+  map_smul' c f := by ext x; simp only [inner_smul_right, ContinuousMap.coe_mk, RingHom.id_apply,
+      ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul]
 
 /-- The bounded linear operator `f ↦ (x ↦ ⟪φ x, f⟫)` from `E` to continuous functions on the
 compact space `X`, of norm at most `‖φ‖`. -/
@@ -428,7 +431,7 @@ theorem isCompactOperator_evalCLM (φ : C(X, E)) : IsCompactOperator (evalCLM φ
           (continuous_norm.comp ((continuous_apply x).sub (continuous_apply y)))
           continuous_const
     · intro F hF x _
-      simpa using (hF x).1
+      simpa only [Metric.mem_closedBall, dist_zero_right] using (hF x).1
   have hSc : IsCompact S := by
     refine ArzelaAscoli.isCompact_of_equicontinuous S (hPS ▸ hPc) ?_
     intro x₀
@@ -445,7 +448,7 @@ theorem isCompactOperator_evalCLM (φ : C(X, E)) : IsCompactOperator (evalCLM φ
   refine (isCompactOperator_iff_image_closedBall_subset_compact
     (evalCLM φ : E →ₗ[ℂ] C(X, ℂ)) one_pos).mpr ⟨S, hSc, ?_⟩
   rintro _ ⟨f, hf, rfl⟩
-  have hf' : ‖f‖ ≤ 1 := by simpa using hf
+  have hf' : ‖f‖ ≤ 1 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hf
   intro x
   refine ⟨?_, fun y => ?_⟩
   · calc ‖inner ℂ (φ x) f‖ ≤ ‖φ x‖ * ‖f‖ := norm_inner_le_norm _ _
@@ -526,9 +529,10 @@ instance : Nonempty Omega2 := Cardinal.nonempty_ord_toType isRegular_succ_aleph_
 theorem cof_omega2 : Order.cof Omega2 = succ ℵ₁ :=
   (Ordinal.cof_toType _).trans isRegular_succ_aleph_one.cof_ord
 
-theorem mk_omega2 : #Omega2 = succ ℵ₁ := by simp [Omega2]
+theorem mk_omega2 : #Omega2 = succ ℵ₁ := by simp only [Omega2, succ_aleph, ord_aleph, mk_toType,
+    Ordinal.card_omega]
 
-theorem mk_omega1 : #Omega1 = ℵ₁ := by simp [Omega1]
+theorem mk_omega1 : #Omega1 = ℵ₁ := by simp only [Omega1, ord_aleph, mk_toType, Ordinal.card_omega]
 
 instance : IsRegularCardinalOrder Omega2 where
   type_lt_le_ord_cof := by rw [cof_omega2, Ordinal.type_toType]
@@ -633,7 +637,7 @@ theorem isStationary_E : IsStationary E := by
   have hn : Nonempty (Iio x) := by
     by_contra! he
     have : IsEmpty (Iio x) := he
-    have hzero : Order.cof (Iio x) = 0 := by simp
+    have hzero : Order.cof (Iio x) = 0 := by simp only [Order.cof_eq_zero]
     exact (aleph_pos 1).ne' (by rw [← hx, hzero])
   have hsup : IsLUB (Iio x) x := by
     refine ⟨fun a ha ↦ ha.le, fun a ha ↦ le_of_not_gt fun hax ↦ ?_⟩
@@ -773,7 +777,7 @@ theorem rho2_add {δ : Omega2} (hδ : δ ∈ E) (η : Omega2) (hδη : δ ≤ η
         hst ξ (lt_of_le_of_lt (le_max_right _ _) hξ) hξδ,
         hIH ξ (lt_of_le_of_lt (le_max_left _ _) hξ) hξδ]
       omega
-    · simp
+    · simp only [rho2_self, add_zero]
   · obtain ⟨γ, hγ⟩ := exists_lt_of_mem_E hδ
     exact ⟨γ, hγ, fun ξ _ _ ↦ by simp⟩
 
@@ -974,8 +978,8 @@ theorem genLoop_homotopic_const_of_mem_nhdsKer {y : Y} (p : GenLoop N Y y)
   classical
   refine ⟨{ toFun := fun q ↦ if q.1 = 0 then y else p q.2
             continuous_toFun := ?_
-            map_zero_left := fun s ↦ by simp
-            map_one_left := fun s ↦ by simp
+            map_zero_left := fun s ↦ by simp only [↓reduceIte, GenLoop.coe_coe, GenLoop.const_apply]
+            map_one_left := fun s ↦ by simp only [one_ne_zero, ↓reduceIte, GenLoop.coe_coe]
             prop' := ?_ }⟩
   · rw [continuous_def]
     intro W hW
@@ -1165,7 +1169,7 @@ def trivialOnSubgroupMulEquiv (N : Type*) [DecidableEq N] [Nonempty N] (x : ∀ 
     ext1
     refine (homotopyGroupPiSubtypeProdMulEquiv N x E).symm_apply_eq.2 ?_
     exact Prod.ext (mem_trivialOnSubgroup_iff_fst_eq_one.1 g.property).symm rfl
-  right_inv b := by simp
+  right_inv b := by simp only [MulEquiv.apply_symm_apply]
   map_mul' g h := by
     simp only [Subgroup.coe_mul, map_mul]
     rfl
@@ -1363,8 +1367,10 @@ theorem completelyNormalSpace_onePoint [CompletelyNormalSpace X] [T2Space X]
   completelyNormalSpace_of_isOpenEmbedding isOpenEmbedding_coe (y := ∞) <| by
     ext z
     induction z using OnePoint.rec with
-    | infty => simp
-    | coe x => simp
+    | infty => simp only [mem_range, coe_ne_infty, exists_false, mem_compl_iff, mem_singleton_iff,
+        not_true_eq_false]
+    | coe x => simp only [mem_range, some_eq_iff, exists_eq, mem_compl_iff, mem_singleton_iff,
+        coe_ne_infty, not_false_eq_true]
 
 end TopologyByExample
 
@@ -1584,7 +1590,7 @@ theorem baireSpace_of_continuous_horizontal_vertical {X : Type*} [TopologicalSpa
   have hU : IsOpen U := isOpen_interior
   set a := (e.symm x₀).1
   set b := (e.symm x₀).2
-  have hab : e (a, b) = x₀ := by simp [a, b]
+  have hab : e (a, b) = x₀ := by simp only [Prod.mk.eta, Equiv.apply_symm_apply, a, b]
   -- an interval of the vertical line through `x₀` lies in `U`
   obtain ⟨δ, hδ, hδU⟩ : ∃ δ > 0, Ioo (b - δ) (b + δ) ⊆ (fun y ↦ e (a, y)) ⁻¹' U := by
     obtain ⟨δ, hδ, h⟩ := Metric.isOpen_iff.1 (hU.preimage (hv a)) b
@@ -1629,7 +1635,7 @@ theorem baireSpace_of_continuous_horizontal_vertical {X : Type*} [TopologicalSpa
   have hsub : e.symm ⁻¹' (Ioo (q.1 : ℝ) q.2 ×ˢ G) ⊆ interior (F n) := by
     refine interior_maximal (fun z hz ↦ ?_) hopen
     have := hbox _ hz.1 _ hz.2
-    simpa using this
+    simpa only [Prod.mk.eta, Equiv.apply_symm_apply] using this
   rw [hFi n] at hsub
   obtain ⟨x, hx⟩ := nonempty_Ioo.2 hq
   exact hsub (show e.symm (e (x, g)) ∈ Ioo (q.1 : ℝ) q.2 ×ˢ G by simpa using ⟨hx, hg⟩)
@@ -1830,7 +1836,7 @@ theorem IsSelective.spaced {U : Ultrafilter ℕ} (hU : IsSelective U)
   have hbhi (n : ℕ) : n < g (b n + 1) := Nat.find_spec (hex n)
   have hblo (n : ℕ) : g (b n) ≤ n := by
     by_cases hb : b n = 0
-    · simp [hb, g]
+    · simp only [Nat.add_max_add_right, hb, Nat.rec_zero, zero_le, g]
     · have hmin := Nat.find_min (hex n) (show b n - 1 < b n by omega)
       have he : b n - 1 + 1 = b n := by omega
       rw [he] at hmin
@@ -1868,7 +1874,7 @@ theorem IsSelective.diagonalSelection {U : Ultrafilter ℕ} (hU : IsSelective U)
     by_contra hma
     exact (not_lt_of_ge (ht n m ⟨hm.1, hma⟩)) (hKt n hn.2 m hm.2 hnm)
   · intro A _
-    refine ⟨{p}, by simp, ?_⟩
+    refine ⟨{p}, by simp only [Ultrafilter.mem_pure, mem_singleton_iff], ?_⟩
     intro n hn m hm hnm
     simp only [mem_singleton_iff] at hn hm
     omega
@@ -1940,7 +1946,7 @@ theorem distinct {i j : ℕ} (h : (i, j) ∈ Bad) : i ≠ j := by
   obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
   intro hh
   have := agree hh le_rfl
-  simp [hp, hq] at this
+  simp only [hp, hq, Bool.false_eq_true] at this
 
 /-- No choice of finite cutoffs removes every sibling pair. -/
 theorem collision (N : Path → ℕ) :
@@ -1952,7 +1958,7 @@ theorem collision (N : Path → ℕ) :
     obtain ⟨f, hf⟩ := exists_surjective_nat Path
     obtain ⟨n, hn⟩ := hf (fun k ↦ !(f k k))
     have := congrFun hn n
-    simp at this
+    simp only [Bool.eq_not_self] at this
   obtain ⟨p, q, he, hpq⟩ := not_injective_iff.mp not_inj
   have hN : N p = N q := level he
   have diff : ∃ n, p n ≠ q n := by_contra fun h ↦ hpq (funext fun _ ↦

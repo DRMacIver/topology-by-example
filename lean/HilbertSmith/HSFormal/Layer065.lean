@@ -74,7 +74,7 @@ theorem le_gu_mul (m : ℕ) [NeZero m] (x : ℝ) : x ≤ gu m x * mesh 16 m := b
 
 theorem gu_mul_le (m : ℕ) {x : ℝ} (hx : 0 ≤ x) : (gu m x : ℝ) * mesh 16 m ≤ x + mesh 16 m := by
   rcases (mesh_nonneg m).eq_or_lt with h | h
-  · rw [← h]; simp [hx]
+  · rw [← h]; simp only [mul_zero, add_zero, hx]
   · have := (Nat.ceil_lt_add_one (div_nonneg hx h.le)).le
     rw [gu]
     calc (⌈x / mesh 16 m⌉₊ : ℝ) * mesh 16 m ≤ (x / mesh 16 m + 1) * mesh 16 m :=
@@ -143,7 +143,7 @@ theorem hatModulus_nonneg' (m : ℕ) : 0 ≤ d.hatModulus (mesh 16 m / 2) :=
 
 theorem tendsto_ω₁ : Tendsto (fun m : ℕ ↦ d.hatModulus (mesh 16 m / 2)) atTop (𝓝 0) :=
   d.tendsto_hatModulus (fun m ↦ by linarith [mesh_nonneg m]) (by
-    simpa using tendsto_mesh_atTop.div_const 2)
+    simpa only [zero_div] using tendsto_mesh_atTop.div_const 2)
 
 theorem sA_mul_le (m : ℕ) :
     (d.sA m : ℝ) * mesh 16 m ≤ d.hatModulus (mesh 16 m / 2) + 2 * mesh 16 m := by
@@ -160,7 +160,7 @@ theorem tendsto_RA : Tendsto (fun m : ℕ ↦ 3 * mesh 16 m + n * (d.hatModulus 
     2 * mesh 16 m)) atTop (𝓝 0) := by
   have h := ((tendsto_mesh_atTop.const_mul 3).add (((d.tendsto_ω₁).add
     (tendsto_mesh_atTop.const_mul 2)).const_mul (n : ℝ)))
-  simpa using h
+  simpa only [mul_zero, add_zero] using h
 
 theorem RA_mul_nonneg (m : ℕ) : 0 ≤ (d.RA m : ℝ) * mesh 16 m :=
   mul_nonneg (Nat.cast_nonneg _) (mesh_nonneg m)
@@ -253,14 +253,14 @@ theorem eventually_good : ∀ᶠ m in atTop, d.Good m := by
       nlinarith [mesh_nonneg m, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
   have hQ : ∀ᶠ m in atTop, 3 / 2 + d.D + (d.RA m + 2) * mesh 16 m ≤ 2 := by
     have : Tendsto (fun m : ℕ ↦ (d.RA m : ℝ) * mesh 16 m + 2 * mesh 16 m) atTop (𝓝 0) := by
-      simpa using d.tendsto_RA_mul.add (tendsto_mesh_atTop.const_mul 2)
+      simpa only [mul_zero, add_zero] using d.tendsto_RA_mul.add (tendsto_mesh_atTop.const_mul 2)
     filter_upwards [this.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / 2 - d.D by linarith))]
       with m hm
     nlinarith
   have hQm : ∀ᶠ m in atTop, 2 * RQ m + 1 < m := by
     refine eventually_lt_of_mul (c := 4) (by norm_num) (B := fun m ↦ 4 + 3 * mesh 16 m) ?_
       fun m ↦ ?_
-    · simpa using (tendsto_mesh_atTop.const_mul 3).const_add 4
+    · simpa only [mul_zero, add_zero] using (tendsto_mesh_atTop.const_mul 3).const_add 4
     · have := gu_mul_le m (x := 2) (by norm_num)
       rw [RQ]; push_cast; nlinarith
   have hB : ∀ᶠ m in atTop, 2 * d.TB m + 1 < m := by
@@ -272,7 +272,7 @@ theorem eventually_good : ∀ᶠ m in atTop, d.Good m := by
   have hU : ∀ᶠ m in atTop, 2 * d.TU m + 1 < m := by
     refine eventually_lt_of_mul (c := 0) (by norm_num)
       (B := fun m ↦ 2 * d.TUbound m + mesh 16 m) ?_ fun m ↦ ?_
-    · simpa using (d.tendsto_TUbound.const_mul 2).add tendsto_mesh_atTop
+    · simpa only [mul_zero, add_zero] using (d.tendsto_TUbound.const_mul 2).add tendsto_mesh_atTop
     · have := d.TU_mul_le m; push_cast; nlinarith
   have hη : ∀ᶠ m in atTop, mesh 16 m ≤ 1 / 4 :=
     tendsto_mesh_atTop.eventually (ge_mem_nhds (by norm_num))
@@ -317,7 +317,8 @@ def aT {a : ℤ_[p]} (ha : a ∈ d.H) : Hom (torus m n) (torus m n) := (d.approx
 theorem aT_dist {a : ℤ_[p]} (ha : a ∈ d.H) {ρ σ : (torus m n).X} (h : (d.aT hG ha).f ρ σ ≠ 0) :
     dist (torus.center 16 m n ρ) (d.hatT a (torus.center 16 m n σ)) ≤ d.RA m * mesh 16 m := by
   have := (d.approxParams hG ha).hom_dist h
-  simpa [approxParams, RA] using this
+  simpa only [RA, Nat.cast_add, Nat.cast_ofNat, Nat.cast_mul, Nat.cast_one, ge_iff_le,
+      approxParams] using this
 
 /-- **`a_0 = 1` exactly.** -/
 theorem aT_zero (h0 : (0 : ℤ_[p]) ∈ d.H) : d.aT hG h0 = Hom.id (torus m n) :=
@@ -607,10 +608,10 @@ theorem koszul_comm_kronecker_one {C D : BasedComplex} {N : ℕ} {u : Matrix C.X
   ext ⟨a, b⟩ ⟨c, e⟩
   rw [koszul, diagonal_mul, mul_diagonal, kronecker_apply]
   by_cases h : u a c = 0
-  · simp [h]
+  · simp only [h, zero_mul, mul_zero]
   · by_cases hbe : b = e
     · subst hbe; simp only [hu a c h]; ring
-    · simp [one_apply_ne hbe]
+    · simp only [one_apply_ne hbe, mul_zero, zero_mul]
 
 theorem transpose_kronecker_one {α β : Type*} [DecidableEq β] (u : Matrix α α ℚ) :
     (u ⊗ₖ (1 : Matrix β β ℚ))ᵀ = uᵀ ⊗ₖ (1 : Matrix β β ℚ) := by
@@ -655,7 +656,7 @@ theorem BW_h {a b c : ℤ_[p]} (ha : a ∈ d.H) (hb : b ∈ d.H) (hc : c ∈ d.H
 theorem BW_ne_zero {a b c : ℤ_[p]} (ha : a ∈ d.H) (hb : b ∈ d.H) (hc : c ∈ d.H)
     {ρ σ : (torusCP m n).X} (h : (d.BW hG ha hb hc).h ρ σ ≠ 0) :
     (d.BT hG ha hb hc).h ρ.1 σ.1 ≠ 0 :=
-  left_ne_zero_of_mul (by simpa [BW_h, kronecker_apply] using h)
+  left_ne_zero_of_mul (by simpa only [ne_eq, mul_eq_zero, not_or, BW_h, kroneckerMap_apply] using h)
 
 /-- The map `a φ_W a^*` of (8.6) on `W`. -/
 def aphiaW {a : ℤ_[p]} (ha : a ∈ d.H) :
@@ -900,7 +901,7 @@ lemma tmap_congr {v v' : ℤ} {M M' : ∀ u' u, X.obj u ⟶ X.obj u'} (h : ∀ u
   rw [show M = M' from funext fun u' ↦ funext fun u ↦ h u' u]
 
 lemma tmap_zero (v v' : ℤ) : tmap (X := X) (b := b) v v' (fun _ _ ↦ 0) = 0 := by
-  simp [tmap, toT, ofT]
+  simp only [tmap, ofT, toT, zero_comp, sum_const_zero, comp_zero]
 
 end Tower
 
@@ -923,12 +924,12 @@ lemma Bm_eq_zero {w v u : ℤ} (h : w < v - 2 * b ∨ v < w) : Bm D w v u = 0 :=
   lin_eq_zero fun i ↦ by rw [Bm, lin_ofLin, D.B_zero i w v u h]
 
 lemma propLE_α : CZ.PropLE (X := X) (Y := Q X b) (fun v w ↦ toT v fun u ↦ Am D v u w) b :=
-  fun v w h ↦ by simp [toT, Am_eq_zero D h]
+  fun v w h ↦ by simp only [toT, Am_eq_zero D h, zero_comp, sum_const_zero]
 
 lemma propLE_β : CZ.PropLE (X := Q X b) (Y := X) (fun w v ↦ ofT v fun u ↦ Bm D w v u) (2 * b) :=
   fun w v h ↦ by
     have : w < v - 2 * b ∨ v < w := by rw [lt_abs] at h; push_cast at h; omega
-    simp [ofT, Bm_eq_zero D this]
+    simp only [ofT, Bm_eq_zero D this, comp_zero, sum_const_zero]
 
 /-- `α₀ : X ⟶ Q`, `α₀ v w = ∑_u Am v u w ≫ ι_u`. -/
 def α₀ : X ⟶ Q X b := CZ.homMk _ b (propLE_α D)

@@ -74,7 +74,7 @@ private instance [WellFoundedLT A] : WellFoundedLT (X A) := inferInstanceAs (Wel
 
 private instance : TopologicalSpace (X A) where
   IsOpen U := ∀ x ∈ U, (Ici x \ U).Finite
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [mem_univ, sdiff_univ, finite_empty, imp_self, implies_true]
   isOpen_inter S T hs ht x hx := by
     rw [sdiff_inter]
     exact (hs x hx.1).union (ht x hx.2)
@@ -136,7 +136,7 @@ private instance : TotallyPathDisconnectedSpace (X A) := by
   have := (countable_image p.continuous).to_subtype
   have h := PreconnectedSpace.constant_of_countable (Y := range p) (x := (0 : unitInterval))
     (y := 1) inferInstance (p.continuous.subtype_mk fun t ↦ mem_range_self t)
-  simpa using congrArg Subtype.val h
+  simpa only [Path.source, Path.target] using congrArg Subtype.val h
 
 private abbrev J : Type := (Order.succ ((2 : Cardinal) ^ 𝔠)).ord.ToType
 private abbrev K : Type := (𝔠 : Cardinal).ord.ToType
@@ -253,23 +253,25 @@ private theorem arm_cont (i : J) : Continuous (arm i) := by
   apply continuous_pi
   intro j
   by_cases h : j = i
-  · simpa [arm,Function.comp_def,h] using (continuous_subtypeVal : Continuous (Subtype.val : I → ℝ))
-  · simpa [arm,Function.comp_def,h] using (continuous_const : Continuous (fun _ : I ↦ (0 : ℝ)))
+  · simpa only [h, Function.comp_apply, arm,
+      ↓reduceIte] using (continuous_subtypeVal : Continuous (Subtype.val : I → ℝ))
+  · simpa only [Function.comp_apply, arm, h,
+      ↓reduceIte] using (continuous_const : Continuous (fun _ : I ↦ (0 : ℝ)))
 
 @[simp] private theorem arm_zero (i) : arm i 0 = root := by
   ext j
-  simp [arm,root]
+  simp only [arm, Icc.coe_zero, ite_self, root, Pi.zero_apply]
 
 @[simp] private theorem proj_arm (i t) : proj i (arm i t) = t := by
   ext
-  simp [proj,arm]
+  simp only [proj, arm, ↓reduceIte, Subtype.coe_eta]
 
 private theorem recover (x : H) (i) (hi : x.val i ≠ 0) : x = arm i (proj i x) := by
   ext j
   by_cases h : j = i
-  · simp [arm,proj,h]
+  · simp only [h, arm, proj, ↓reduceIte]
   have : x.val j = 0 := by_contra fun hn ↦ h (x.property.2 hn hi)
-  simp [arm,h,this]
+  simp only [this, arm, h, ↓reduceIte]
 
 private theorem some_coord {x : H} (hx : x ≠ root) : ∃ i, x.val i ≠ 0 := by
   by_contra! h
@@ -297,7 +299,7 @@ private theorem huge : ¬#H ≤ 2 ^ 𝔠 := by
     intro i j h
     by_contra he
     have eq := congrArg (fun p : H ↦ p.val i) h
-    simp [arm,he] at eq
+    simp only [arm, Icc.coe_one, ↓reduceIte, he, one_ne_zero] at eq
   exact (large.trans_le (mk_le_of_injective hi)).not_ge
 
 private theorem no_first : ¬FirstCountableTopology H := by
@@ -492,7 +494,7 @@ private theorem axis_fixed {f : C → C} (hf : Continuous f)
   let q := fun u ↦ (f (axis u)).val.2.val i
   have hq : Continuous q := (continuous_apply i).comp
     (continuous_subtypeVal.comp (continuous_subtypeVal.comp (hf.comp axis_cont)).snd)
-  have hq0 : q 0 = 0 := by simp [q,h,root]
+  have hq0 : q 0 = 0 := by simp only [h, root, Pi.zero_apply, q]
   have hqt : q t = (g t).val := congrArg Subtype.val he
   let w := fun u ↦ (g u).val - 2 * q u
   have hw : Continuous w := (continuous_subtypeVal.comp hg).sub (continuous_const.mul hq)
@@ -555,7 +557,7 @@ private theorem no_cn : ¬CompletelyNormalSpace C := by
         (isClosed_eq continuous_subtypeVal.snd continuous_const)
     have h' : arm i 1 = root := he hz
     have eq := congrArg (fun z : H ↦ z.val i) h'
-    simp [arm,root] at eq
+    simp only [arm, Icc.coe_one, ↓reduceIte, root, Pi.zero_apply, one_ne_zero] at eq
   obtain ⟨U,hu,V,hv,hd⟩ := Filter.disjoint_iff.mp (h.completely_normal h₁ h₂)
   have hc (n : ℕ) : {i | side i (u n) ∉ V}.Countable := by
     have ht' : Tendsto (fun i ↦ side i (u n)) cofinite (𝓝 (axis (u n))) :=
@@ -625,15 +627,15 @@ private instance : DenselyOrdered X := by
   obtain ⟨t, hat, htb⟩ := exists_between hab
   refine ⟨toLex (Function.update (fun k ↦ b k) n t), ⟨n, ?_, ?_⟩, ⟨n, ?_, ?_⟩⟩
   · intro j hj
-    simpa [Function.update_of_ne hj.ne] using hn j hj
-  · simpa using hat
+    simpa only [Pi.toLex_apply, Function.update_of_ne hj.ne] using hn j hj
+  · simpa only [Pi.toLex_apply, Function.update_self] using hat
   · intro j hj
-    simp [Function.update_of_ne hj.ne]
-  · simpa using htb
+    simp only [Pi.toLex_apply, Function.update_of_ne hj.ne]
+  · simpa only [Pi.toLex_apply, Function.update_self] using htb
 
 private instance : PreconnectedSpace X := by
   constructor
-  simpa using (isPreconnected_Icc (a := (⊥ : X)) (b := ⊤))
+  simpa only [Icc_top, Ici_bot] using (isPreconnected_Icc (a := (⊥ : X)) (b := ⊤))
 
 private theorem size : ¬ #X ≤ 2 ^ 𝔠 := by
   have h : 2 ^ 𝔠 < #J := by
@@ -644,7 +646,7 @@ private theorem size : ¬ #X ≤ 2 ^ 𝔠 := by
     intro i j e
     by_contra hne
     have hh := congrFun (congrArg ofLex e) j
-    simp [f,hne] at hh
+    simp only [Pi.ofLex_apply, Pi.toLex_apply, hne, ↓reduceIte, zero_ne_one, f] at hh
   exact (h.trans_le (mk_le_of_injective hf)).not_ge
 
 private theorem ordered : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
@@ -884,7 +886,7 @@ private theorem axis_le (e : Grid ≃o Grid) (b : B) : (⊥, b) ≤ e (⊥, b) :
 private theorem snd_fixed (e : Grid ≃o Grid) (p : Grid) : (e p).2 = p.2 := by
   have le (g : Grid ≃o Grid) (x : Grid) : x.2 ≤ (g x).2 :=
     ((axis_le g x.2).trans (g.monotone (show (⊥, x.2) ≤ x from ⟨bot_le, le_rfl⟩))).2
-  exact le_antisymm (by simpa using le e.symm (e p)) (le e p)
+  exact le_antisymm (by simpa only [OrderIso.symm_apply_apply] using le e.symm (e p)) (le e p)
 
 private theorem grid_fixed (e : Grid ≃o Grid) (p : Grid) : e p = p := by
   have le (g : Grid ≃o Grid) (x : Grid) : x ≤ g x := by
@@ -894,7 +896,7 @@ private theorem grid_fixed (e : Grid ≃o Grid) (p : Grid) : e p = p := by
         (show g (b, x.2) ≤ g (a, x.2) from ?_)).1
       exact ⟨hba, by rw [snd_fixed, snd_fixed]⟩
     exact ⟨h.le_apply, (snd_fixed g x).ge⟩
-  exact le_antisymm (by simpa using le e.symm (e p)) (le e p)
+  exact le_antisymm (by simpa only [OrderIso.symm_apply_apply] using le e.symm (e p)) (le e p)
 
 private theorem fixed (e : X ≃o X) (x : X) : e x = x := by
   induction x using WithTop.recTopCoe with
@@ -941,7 +943,7 @@ private instance : RigidSpace X where
       map_rel_iff' := by
         intro x y
         change e x ≤ e y ↔ x ≤ y
-        exact ⟨fun h ↦ by simpa using mono e.symm h, mono e⟩ }
+        exact ⟨fun h ↦ by simpa only [Homeomorph.symm_apply_apply] using mono e.symm h, mono e⟩ }
     exact Homeomorph.ext (fixed g)
 
 public section
@@ -1065,8 +1067,8 @@ private theorem witness {U C : Set ℝ} (hu : IsOpen U) (hn : U.Nonempty) (hc : 
     ℝ).inter_open_nonempty U hu hn
   refine ⟨⟨toReal.symm x, ?_⟩, ?_, ?_⟩
   · exact fun h ↦ hy (.inr (by simpa using (show toReal (toReal.symm x) ∈ cuts from h)))
-  · simpa [val] using hx
-  · simpa [val] using (show x ∉ C from fun h ↦ hy (.inl h))
+  · simpa only [val, Equiv.apply_symm_apply] using hx
+  · simpa only [val, Equiv.apply_symm_apply] using (show x ∉ C from fun h ↦ hy (.inl h))
 
 private theorem thick {U C : Set ℝ} (hu : IsOpen U) (hc : C.Countable) :
     val ⁻¹' U ⊆ closure (val ⁻¹' (U \ C)) := by
@@ -1089,7 +1091,7 @@ private theorem not_semi : ¬SemiregularSpace D := by
   rw [show interior (closure _) = _ from hv] at sub
   obtain ⟨y, hy, q, rfl⟩ := Rat.denseRange_cast.inter_open_nonempty U hu ⟨_, hxv.1⟩
   let z : D := ⟨_, tail_mem 0 ⟨q, Nat.zero_le _, rfl⟩⟩
-  have eq : val z = (q : ℝ) := by simp [z, val]
+  have eq : val z = (q : ℝ) := by simp only [val, Equiv.apply_symm_apply, z]
   exact hs (sub (show val z ∈ U from eq.symm ▸ hy)) ⟨q, eq.symm⟩
 
 private theorem not_cm : ¬CountablyMetacompactSpace D := by
@@ -1099,7 +1101,7 @@ private theorem not_cm : ¬CountablyMetacompactSpace D := by
   refine not_countablyMetacompactSpace_of_dense_traces id continuous_id F
     (fun n ↦ (isClosed_rationalTail n).preimage continuous_subtypeVal)
     (fun _ _ h ↦ preimage_mono (antitone_rationalTail h)) ?_ ?_
-  · simp [F, ← preimage_iInter, iInter_rationalTail]
+  · simp only [← preimage_iInter, iInter_rationalTail, preimage_empty, F]
   · intro n W hw hs
     change Dense W
     obtain ⟨U, hu, C, hc, rfl⟩ := trace hw
@@ -1174,11 +1176,12 @@ private noncomputable instance : TopologicalSpace (Bouquet p) :=
   coinduced (q p) inferInstance
 
 omit [MetricSpace K] in
-@[simp] private theorem q_apex (y : Y) : q p (y, p) = apex := by simp [q]
+@[simp] private theorem q_apex (y : Y) : q p (y, p) = apex := by simp only [q, ↓reduceDIte]
 
 omit [MetricSpace K] in
 private theorem q_branch (z : Y × {x : K // x ≠ p}) :
-    q p (z.1, z.2.val) = branch z := by simp [q, z.2.property]
+    q p (z.1, z.2.val) = branch z := by simp only [q, ne_eq, z.2.property, ↓reduceDIte,
+        Subtype.coe_eta, Prod.mk.eta]
 
 private theorem quot : IsQuotientMap (q p) := by
   refine ⟨⟨rfl⟩, ?_⟩
@@ -1235,7 +1238,7 @@ private instance : SubmetrizableSpace (Bouquet p) := by
     apply h.congr
     rintro ⟨y,x⟩
     by_cases e : x = p
-    · subst x; simp [embed]
+    · subst x; simp only [dist_self, zero_mul, Function.comp_apply, embed, q_apex]
     · rw [Function.comp_apply, show q p (y,x) = branch (y, ⟨x,e⟩) from q_branch p (y, ⟨x,e⟩)]
       rfl
 
@@ -1353,7 +1356,7 @@ private theorem meagre [PreconnectedSpace K] : IsMeagre (univ : Set (Bouquet p))
       ⟨isClosed_singleton, ho⟩) (singleton_nonempty _)
     obtain ⟨y, hy⟩ := exists_ne (apex : Bouquet p)
     exact hy (show y ∈ ({apex} : Set (Bouquet p)) by rw [he]; trivial)
-  simpa using ha.isMeagre.union hm
+  simpa only [sup_compl_eq_top, top_eq_univ] using ha.isMeagre.union hm
 
 private theorem nonreg : ¬RegularSpace (Bouquet p) := fun _ ↦ nonsemiregular p inferInstance
 private theorem noncr : ¬CompletelyRegularSpace (Bouquet p) := fun _ ↦ nonreg p inferInstance
@@ -1389,7 +1392,7 @@ private instance : ContractibleSpace C := by
       H (t, q 0 z) = q 0 (z.1, unitInterval.symm t * z.2) := by
     rcases z with ⟨y,x⟩
     by_cases h : x = 0
-    · subst x; simp [H]
+    · subst x; simp only [ne_eq, q_apex, mul_zero, H]
     rw [show q 0 (y,x) = branch (y,⟨x,h⟩) from q_branch 0 (y,⟨x,h⟩)]
   have hc : Continuous H := by
     apply (quot (0 : I)).continuous_lift_prod_right

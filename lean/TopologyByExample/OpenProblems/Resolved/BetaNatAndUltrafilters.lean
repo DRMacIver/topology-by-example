@@ -806,11 +806,11 @@ theorem existsDensityZeroUltrafilter_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁
           have hdir : ∀ β₁ β₂ : Set.Iio α, ∃ γ : Set.Iio α,
               (seq γ.val \ seq β₁.val).Finite ∧ (seq γ.val \ seq β₂.val).Finite := fun β₁ β₂ => by
             rcases le_total β₁.val β₂.val with hle | hle
-            · refine ⟨β₂, ?_, by simp⟩
+            · refine ⟨β₂, ?_, by simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]⟩
               rcases lt_or_eq_of_le hle with hlt | hEq
               · exact (ih β₂.val β₂.property).2 β₁.val hlt
               · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
-            · refine ⟨β₁, by simp, ?_⟩
+            · refine ⟨β₁, by simp only [_root_.sdiff_self, bot_eq_empty, finite_empty], ?_⟩
               rcases lt_or_eq_of_le hle with hlt | hEq
               · exact (ih β₁.val β₁.property).2 β₂.val hlt
               · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
@@ -921,11 +921,11 @@ theorem existsDensityZeroUltrafilter_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁
       have hdir : ∀ β₁ β₂ : Set.Iio α, ∃ γ : Set.Iio α,
           (seq γ.val \ seq β₁.val).Finite ∧ (seq γ.val \ seq β₂.val).Finite := fun β₁ β₂ => by
         rcases le_total β₁.val β₂.val with hle | hle
-        · refine ⟨β₂, ?_, by simp⟩
+        · refine ⟨β₂, ?_, by simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]⟩
           rcases lt_or_eq_of_le hle with hlt | hEq
           · exact (hseq_ok β₂.val).2 β₁.val hlt
           · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
-        · refine ⟨β₁, by simp, ?_⟩
+        · refine ⟨β₁, by simp only [_root_.sdiff_self, bot_eq_empty, finite_empty], ?_⟩
           rcases lt_or_eq_of_le hle with hlt | hEq
           · exact (hseq_ok β₁.val).2 β₂.val hlt
           · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
@@ -1163,9 +1163,11 @@ private theorem cantorRat_isClosed {E : Set ℚ} {e : ℕ → ℚ} (he : Surject
         refine ((ih.image (List.cons false)).union (ih.image (List.cons true))).subset ?_
         intro s hs
         cases s with
-        | nil => simp at hs
+        | nil => simp only [mem_ofPred_eq, List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff,
+            one_ne_zero, and_false] at hs
         | cons b t =>
-          have ht : t.length = k := by simpa using hs
+          have ht : t.length = k := by simpa only [mem_ofPred_eq, List.length_cons,
+              Nat.add_right_cancel_iff] using hs
           cases b
           · exact Or.inl ⟨t, ht, rfl⟩
           · exact Or.inr ⟨t, ht, rfl⟩
@@ -1189,7 +1191,7 @@ private theorem cantorRat_isClosed {E : Set ℚ} {e : ℕ → ℚ} (he : Surject
   have hδs : δ ≤ min |(e n : ℝ) - (tr s).2.1| |(e n : ℝ) - (tr s).2.2| :=
     Finset.inf'_le _ (hLv_fin.mem_toFinset.mpr hslen)
   have hyd : |(y : ℝ) - (e n : ℝ)| < δ := by
-    simpa [Rat.dist_eq, Real.dist_eq] using Metric.mem_ball.mp hy
+    simpa only [Rat.dist_eq] using Metric.mem_ball.mp hy
   rcases havoid s hslen with hlt | hgt
   · have h1 : δ ≤ (tr s).2.1 - (e n : ℝ) := by
       have := le_trans hδs (min_le_left _ _); rw [abs_of_neg (sub_neg.mpr hlt)] at this; linarith
@@ -1310,7 +1312,7 @@ private theorem exists_closed_nwd_crowded_in_interval {E : Set ℚ} (hEcr : IsCr
       exact ⟨s, hslen, hsq ▸ (htr_ok s).2.1, hsq ▸ (htr_ok s).2.2.1⟩
     · let k := t.length - n
       let s := t.drop k
-      have hslen : s.length = n := by simp [s, k]; omega
+      have hslen : s.length = n := by simp only [List.length_drop, s, k]; omega
       have hteq : t = t.take k ++ s := (List.take_append_drop k t).symm
       have hsub : (tr s).2.1 ≤ (tr t).2.1 ∧ (tr t).2.2 ≤ (tr s).2.2 := by
         have h := htr_sub_append (t.take k) s
@@ -1490,7 +1492,7 @@ private theorem nearXi_extract_seq (B : ℕ → Set ℚ) (hB : ∀ n, NearXi (B 
       exact hball1 hy1 (Set.mem_iUnion₂.mpr ⟨n, Finset.mem_range.mpr hn, hyn⟩)
     · have hy2 : |(y : ℝ) - q| < |(q : ℝ) - xiRat| / 2 := by
         have := lt_of_lt_of_le (Metric.mem_ball.mp hy) (min_le_right _ _)
-        simpa [Rat.dist_eq, Real.dist_eq] using this
+        simpa only [gt_iff_lt, Rat.dist_eq] using this
       have hyx : |(y : ℝ) - xiRat| < εSeq n := ((hK_prop n).2.2.2.2.2.2 y hyn).2
       have hεn : εSeq n ≤ εSeq N := hε_anti (le_of_not_gt hn)
       have hεN : εSeq N < |(q : ℝ) - xiRat| / 2 := lt_of_le_of_lt (hε_le_pow N) hN
@@ -1514,7 +1516,7 @@ private theorem nearXi_extract_seq (B : ℕ → Set ℚ) (hB : ∀ n, NearXi (B 
         (lt_of_lt_of_le (Metric.mem_ball.mp hy) (min_le_left _ _))))
       obtain ⟨m, hym⟩ := Set.mem_iUnion.mp hyC
       have hyd : |(y : ℝ) - q| < δ := by
-        simpa [Rat.dist_eq, Real.dist_eq] using Metric.mem_ball.mp hy
+        simpa only [Rat.dist_eq] using Metric.mem_ball.mp hy
       have hd1 : |(y : ℝ) - q| < |(q : ℝ) - xiRat| - 2 * εSeq (n + 1) :=
         lt_of_lt_of_le hyd (le_trans (min_le_right _ _) (min_le_left _ _))
       have hd2 : |(y : ℝ) - q| < εSeq n - |(q : ℝ) - xiRat| :=
@@ -1725,7 +1727,7 @@ theorem existsGruffUltrafilterOnRat_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁)
       let fsU : Finset U := Set.Finite.toFinset (Set.finite_univ (α := U))
       have hfsUne : fsU.Nonempty := by
         obtain ⟨u, hu⟩ := hUne
-        exact ⟨⟨u, hu⟩, by simp [fsU]⟩
+        exact ⟨⟨u, hu⟩, by simp only [Finite.mem_toFinset, mem_univ, fsU]⟩
       let δ := fsU.inf' hfsUne δOf
       have hδ : 0 < δ := (Finset.lt_inf'_iff hfsUne).mpr fun u _ => hδpos u
       have hnotsc := (hseq_ok γ).2.2.2.1 δ hδ
@@ -1831,14 +1833,14 @@ private theorem omegaOne_countable_bddAbove (f : ℕ → TopologyByExample.Omega
     exact (TopologyByExample.OmegaOne.countable_Iio (f n)).insert (f n)
   have hle : #TopologyByExample.OmegaOne ≤ ℵ₀ := by
     have := Cardinal.le_aleph0_iff_set_countable.mpr hcnt
-    simpa using this
+    simpa only [ge_iff_le, Cardinal.mk_univ] using this
   rw [mk_omegaOne] at hle
   exact not_lt_of_ge hle (Cardinal.aleph0_lt_aleph_one)
 
 private theorem mk_finset_le_max (α : Type) : #(Finset α) ≤ max #α ℵ₀ := by
   classical
   have hsurj : Surjective (fun l : List α => l.toFinset) := fun s =>
-    ⟨s.toList, by ext x; simp⟩
+    ⟨s.toList, by ext x; simp only [Finset.toList_toFinset]⟩
   calc #(Finset α) ≤ #(List α) := Cardinal.mk_le_of_surjective hsurj
     _ ≤ max #α ℵ₀ := (Cardinal.mk_list_le_max α).trans_eq (max_comm _ _)
 
@@ -1881,7 +1883,7 @@ private theorem mk_clopens_le_of_topWeight {X : Type} [TopologicalSpace X] [Comp
     intro C₁ C₂ h
     ext x
     have := congrArg (fun F : Finset ℬ => x ∈ ⋃ U ∈ F, (U.val : Set X)) h
-    simpa [← hg C₁, ← hg C₂] using this
+    simpa only [SetLike.mem_coe, ← hg C₁, ← hg C₂, eq_iff_iff] using this
   calc #(Clopens X) ≤ #(Finset ℬ) := Cardinal.mk_le_of_injective hinj
     _ ≤ max #ℬ ℵ₀ := mk_finset_le_max ℬ
     _ ≤ κ := max_le hℬcard hκ0
@@ -1909,8 +1911,10 @@ private theorem countable_union_clopen_is_cozero {X : Type} [TopologicalSpace X]
         ((if (1 / 2 : ℝ) ^ n ∈ U then (C n : Set X) else ∅) ∪
          (if (0 : ℝ) ∈ U then (C n : Set X)ᶜ else ∅)) := by
       ext x; dsimp only [g]; by_cases hx : x ∈ C n
-      · simp [hx]
-      · simp [hx]
+      · simp only [SetLike.mem_coe, one_div, inv_pow, mem_preimage, hx, ↓reduceIte, mem_union,
+          mem_ite_empty_right, and_true, mem_compl_iff, not_true_eq_false, and_false, or_false]
+      · simp only [SetLike.mem_coe, one_div, inv_pow, mem_preimage, hx, ↓reduceIte, mem_union,
+          mem_ite_empty_right, and_false, mem_compl_iff, not_false_eq_true, and_true, false_or]
     rw [hpre]
     apply IsOpen.union <;> split_ifs
     · exact (C n).isClopen'.isOpen
@@ -1985,7 +1989,8 @@ private theorem fspace_clopen_sep {X : Type} [TopologicalSpace X]
     change ((t.sup fun x => W x.val x.property : Clopens X) : Set X) = _
     clear ht
     induction t using Finset.cons_induction with
-    | empty => ext y; simp
+    | empty => ext y; simp only [ne_eq, Finset.sup_empty, Clopens.coe_bot, mem_empty_iff_false,
+        Finset.notMem_empty, iUnion_of_empty, iUnion_empty]
     | cons a s has ih =>
       rw [Finset.sup_cons]
       ext y
@@ -2247,9 +2252,9 @@ private theorem forth_step {X : Type} [TopologicalSpace X]
   let L : Set 𝒜 := {A : 𝒜 | AlmostSub A.val S}
   let U : Set 𝒜 := {C : 𝒜 | AlmostSub S C.val}
   have hLne : L.Nonempty := ⟨⟨∅, hψ.empty_mem⟩, by
-    change AlmostSub ∅ S; simp [AlmostSub]⟩
+    change AlmostSub ∅ S; simp only [AlmostSub, empty_sdiff, finite_empty]⟩
   have hUne : U.Nonempty := ⟨⟨univ, hψ.univ_mem⟩, by
-    change AlmostSub S univ; simp [AlmostSub]⟩
+    change AlmostSub S univ; simp only [AlmostSub, sdiff_univ, finite_empty]⟩
   have : Nonempty L := hLne.to_subtype
   have : Nonempty U := hUne.to_subtype
   obtain ⟨eL, heL⟩ := exists_surjective_nat L
@@ -2258,10 +2263,10 @@ private theorem forth_step {X : Type} [TopologicalSpace X]
     fun i j => hψ.map_mono_almostSub (almostSub_trans (eL i).property (eU j).property)
   have hL' : ∀ A : 𝒜, AlmostSub A.val S → ψ A ≤ D := fun A hA => by
     obtain ⟨i, hi⟩ := heL ⟨A, hA⟩
-    have := hDL i; simpa [hi] using this
+    have := hDL i; simpa only [ge_iff_le, hi] using this
   have hU' : ∀ C : 𝒜, AlmostSub S C.val → D ≤ ψ C := fun C hC => by
     obtain ⟨j, hj⟩ := heU ⟨C, hC⟩
-    have := hDU j; simpa [hj] using this
+    have := hDU j; simpa only [ge_iff_le, hj] using this
   obtain ⟨𝒜', ψ', hsub, hS, hcnt, hok, _, hag⟩ := extend_hom_one h𝒜cnt hψ S D hL' hU'
   exact ⟨𝒜', ψ', hsub, hS, hcnt, hok, hag⟩
 
@@ -2290,7 +2295,7 @@ private theorem back_step {B : Type} [BooleanAlgebra B]
       ∀ C : Q, eQ k = some C → u ∈ C.val.valᶜ := by
     intro k m
     cases h : eQ k with
-    | none => exact ⟨m, le_rfl, fun _ hq => by simp at hq⟩
+    | none => exact ⟨m, le_rfl, fun _ hq => by simp only [reduceCtorEq] at hq⟩
     | some C =>
       have hne : ψ ⟨C.val.valᶜ, hψ.compl_mem C.val.property⟩ ≠ ⊥ := by
         rw [hψ.map_compl]; intro hbot
@@ -2301,7 +2306,7 @@ private theorem back_step {B : Type} [BooleanAlgebra B]
       ∀ A : P, eP k = some A → v ∈ A.val.val := by
     intro k m
     cases h : eP k with
-    | none => exact ⟨m, le_rfl, fun _ hp => by simp at hp⟩
+    | none => exact ⟨m, le_rfl, fun _ hp => by simp only [reduceCtorEq] at hp⟩
     | some A =>
       have hne : ψ A.val ≠ ⊥ := fun hbot => A.property (hbot ▸ bot_le)
       obtain ⟨v, hv, hvm⟩ := (hψ.infinite_of_ne_bot hne).exists_gt m
@@ -2419,7 +2424,7 @@ private theorem pideal_step {B : Type} [BooleanAlgebra B]
       ∀ A : P, eP k = some A → v ∈ A.val.val \ ⋃ i ∈ Finset.range (k + 1), (K i).val := by
     intro k m
     cases h : eP k with
-    | none => exact ⟨m, le_rfl, fun _ hA => by simp at hA⟩
+    | none => exact ⟨m, le_rfl, fun _ hA => by simp only [reduceCtorEq] at hA⟩
     | some A =>
       obtain ⟨Ku, hKu, hKubot⟩ := hKunion k
       let Kuc : 𝒜 := ⟨Ku.valᶜ, hψ.compl_mem Ku.property⟩
@@ -2470,7 +2475,7 @@ private theorem pideal_step {B : Type} [BooleanAlgebra B]
       have hePt : eP (Nat.pair m t) = some ⟨A, hne⟩ := by
         simp only [eP, hPne, ↓reduceDIte, Nat.unpair_pair, hm]
       exact ⟨(hspec (Nat.pair m t) ⟨A, hne⟩ hePt).1,
-        fun hS => hS ⟨Nat.pair m t, by simp [hePt], rfl⟩⟩)
+        fun hS => hS ⟨Nat.pair m t, by simp only [hePt, Option.isSome_some], rfl⟩⟩)
     exact hinf hAS
   obtain ⟨𝒜', ψ', hsub, hS, hcnt, hok, hSbot, hag⟩ :=
     extend_hom_one h𝒜cnt hψ S ⊥ hL (fun _ _ => bot_le)
@@ -2561,7 +2566,7 @@ private theorem union_coherent_hom_stage {B : Type} [BooleanAlgebra B]
     · rcases hA with hA | hA
       · rcases hA with rfl | rfl
         · exact Or.inl (by simp [base, baseHomStage])
-        · simpa using hC
+        · simpa only [subset_univ, inf_of_le_right] using hC
       · exact (h1 (Set.mem_iUnion.mp hA)).elim
   have hok : IsHomModFin 𝒜_prev (fun A => ψ_prev A.val) :=
     { empty_mem := h𝒜_empty
@@ -2708,7 +2713,9 @@ private theorem exists_pideal_surjection_of_ch (hch : (𝔠 : Cardinal.{0}) = �
   have hcard_seq : #(ℕ → Set ℕ) = #TopologyByExample.OmegaOne := by
     rw [mk_omegaOne, ← hch]
     calc #(ℕ → Set ℕ) = (𝔠 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) := by
-          simp [Cardinal.prod_const, Cardinal.mk_set, Cardinal.two_power_aleph0]
+          simp only [Cardinal.mk_pi, Cardinal.mk_set, Cardinal.mk_eq_aleph0,
+              Cardinal.two_power_aleph0, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+              Cardinal.continuum_power_aleph0]
       _ = 𝔠 := by
           rw [← Cardinal.two_power_aleph0, ← Cardinal.power_mul, Cardinal.aleph0_mul_aleph0]
   have hcard_pair : #(TopologyByExample.OmegaOne × TopologyByExample.OmegaOne) =
@@ -2727,7 +2734,7 @@ private theorem exists_pideal_surjection_of_ch (hch : (𝔠 : Cardinal.{0}) = �
       ⟨eqPair (eqSeq f, γ), by
         by_contra hnot
         have hlt : β < eqPair (eqSeq f, γ) := lt_of_not_ge hnot
-        exact hall _ hlt (by simp [eSeq])⟩
+        exact hall _ hlt (by simp only [Equiv.symm_apply_apply, eSeq])⟩
     have hginj : Injective g := fun γ₁ γ₂ h => by
       have h1 : eqPair (eqSeq f, γ₁) = eqPair (eqSeq f, γ₂) := congrArg Subtype.val h
       have h2 := eqPair.injective h1
@@ -2846,7 +2853,7 @@ private theorem exists_pideal_surjection_of_ch (hch : (𝔠 : Cardinal.{0}) = �
       · rw [hαseq, ← hψ_eq (β n) (K n) (hβ n)]; exact hK n
     obtain ⟨S, hS, hSbot, hKS⟩ := (hchain α).2.2.2 hKpre
     refine ⟨S, (hψ_eq α S hS).trans hSbot, fun n => ?_⟩
-    simpa [hαseq] using hKS n
+    simpa only [hαseq] using hKS n
 
 /-! ### Section 6: Stone duality to closed P-set embeddings (`TBE-OP-1303` & `TBE-OP-0275`) -/
 
@@ -3062,7 +3069,7 @@ theorem ne_pure_of_free {u : Ultrafilter ℕ} (hu : IsFreeUltrafilter u) (k : �
     u ≠ pure k := by
   rintro rfl
   have : ({k}ᶜ : Set ℕ) ∈ (pure k : Ultrafilter ℕ) :=
-    hu (Filter.mem_cofinite.2 (by simp))
+    hu (Filter.mem_cofinite.2 (by simp only [compl_compl, Set.finite_singleton]))
   simp only [Ultrafilter.mem_pure, Set.mem_compl_iff, Set.mem_singleton_iff,
       not_true_eq_false] at this
 
@@ -3127,7 +3134,8 @@ theorem rk_tensor_left (v w : Ultrafilter ℕ) : IsRudinKeislerBelow v (tensor v
   ext a
   by_cases ha : a ∈ s
   · simp only [Set.mem_preimage, Nat.unpair_pair, Set.mem_ofPred_eq, ha, Set.ofPred_true, univ_mem']
-  · simp [ha]
+  · simp only [Set.mem_preimage, Nat.unpair_pair, Set.mem_ofPred_eq, ha, Set.ofPred_false,
+      Ultrafilter.empty_notMem]
 
 /-- The second factor is Rudin–Keisler below the product. -/
 theorem rk_tensor_right (v w : Ultrafilter ℕ) : IsRudinKeislerBelow w (tensor v w) := by

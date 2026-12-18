@@ -188,23 +188,24 @@ def lowCotower (g : WithBot Index) : Set ℕ := {n | ∃ γ : Index, g = γ ∧ 
 @[simp]
 theorem lowCotower_bot : lowCotower ⊥ = ∅ := by
   ext n
-  simp [lowCotower]
+  simp only [lowCotower, WithBot.bot_ne_coe, false_and, exists_const, ofPred_false,
+      mem_empty_iff_false]
 
 /-- `lowCotower γ = cotower γ`. -/
 @[simp]
 theorem lowCotower_coe (γ : Index) : lowCotower γ = cotower γ := by
   ext n
-  simp [lowCotower]
+  simp only [lowCotower, WithBot.coe_inj, exists_eq_left', ofPred_mem_eq]
 
 /-- `lowCotower` is almost increasing. -/
 theorem lowCotower_almostSubset {g g' : WithBot Index} (h : g ≤ g') :
     lowCotower g ⊆* lowCotower g' := by
   induction g with
-  | bot => simp [almostSubset_iff]
+  | bot => simp only [lowCotower_bot, almostSubset_iff, empty_sdiff, finite_empty]
   | coe γ =>
     induction g' with
     | bot => exact absurd h (by simp)
-    | coe δ => simpa using cotower_almostSubset (WithBot.coe_le_coe.1 h)
+    | coe δ => simpa only [lowCotower_coe] using cotower_almostSubset (WithBot.coe_le_coe.1 h)
 
 /-! ### Points -/
 
@@ -258,13 +259,15 @@ def basic (g : WithBot Index) (i : Index) (F : Finset ℕ) : Set FranklinRajagop
 @[simp]
 theorem index_mem_basic {g : WithBot Index} {i j : Index} {F : Finset ℕ} :
     index j ∈ basic g i F ↔ g < j ∧ j ≤ i := by
-  simp [basic]
+  simp only [basic, mem_union, mem_image, mem_ofPred_eq, index_inj, exists_eq_right, Set.mem_sdiff,
+      SetLike.mem_coe, nat_ne_index, and_false, exists_const, or_false]
 
 /-- Membership of a natural number in a basic set. -/
 @[simp]
 theorem nat_mem_basic {g : WithBot Index} {i : Index} {F : Finset ℕ} {n : ℕ} :
     nat n ∈ basic g i F ↔ n ∈ cotower i ∧ n ∉ lowCotower g ∧ n ∉ F := by
-  simp [basic, and_assoc]
+  simp only [basic, mem_union, mem_image, mem_ofPred_eq, index_ne_nat, and_false, exists_const,
+      Set.mem_sdiff, SetLike.mem_coe, and_assoc, nat_inj, ↓existsAndEq, and_true, false_or]
 
 /-- An index lies in its basic sets. -/
 theorem index_mem_basic_self {g : WithBot Index} {i : Index} (hg : g < i) (F : Finset ℕ) :
@@ -279,7 +282,7 @@ theorem basic_anti {g : WithBot Index} {i : Index} {F F' : Finset ℕ} (h : F �
   | nat n =>
     simp only [nat_mem_basic] at hx ⊢
     exact ⟨hx.1, hx.2.1, fun hn ↦ hx.2.2 (h hn)⟩
-  | index j => simpa using hx
+  | index j => simpa only [index_mem_basic] using hx
 
 /-- A basic set at `j` with a larger lower bound is, after removing finitely many natural
 numbers, contained in a basic set at `i ≥ j`. -/
@@ -374,11 +377,11 @@ theorem isOpen_singleton_nat (n : ℕ) : IsOpen {nat n} :=
 /-- Every set of natural numbers is open. -/
 theorem isOpen_image_nat (S : Set ℕ) : IsOpen (nat '' S) := by
   rw [← biUnion_of_singleton S, image_iUnion₂]
-  simpa using isOpen_biUnion fun n _ ↦ isOpen_singleton_nat n
+  simpa only [image_singleton] using isOpen_biUnion fun n _ ↦ isOpen_singleton_nat n
 
 /-- The set of natural numbers is open. -/
 theorem isOpen_range_nat : IsOpen (range nat) := by
-  simpa using isOpen_image_nat univ
+  simpa only [image_univ] using isOpen_image_nat univ
 
 /-- The set of indices is closed. -/
 theorem isClosed_range_index : IsClosed (range index) := by
@@ -386,8 +389,10 @@ theorem isClosed_range_index : IsClosed (range index) := by
   convert isOpen_range_nat using 1
   ext x
   cases x with
-  | nat n => simp
-  | index i => simp
+  | nat n => simp only [mem_compl_iff, mem_range, index_ne_nat, exists_const, not_false_eq_true,
+      nat_inj, exists_eq]
+  | index i => simp only [mem_compl_iff, mem_range, index_inj, exists_eq, not_true_eq_false,
+      nat_ne_index, exists_const]
 
 /-- A natural number lies in the image of a set of natural numbers iff it lies in the set. -/
 theorem nat_mem_image_nat {S : Set ℕ} {n : ℕ} : nat n ∈ nat '' S ↔ n ∈ S :=
@@ -449,8 +454,8 @@ instance instT2Space : T2Space FranklinRajagopalan :=
 theorem infinite_cotower_sdiff_lowCotower {g : WithBot Index} {i : Index} (hg : g < i) :
     (cotower i \ lowCotower g).Infinite := by
   induction g with
-  | bot => simpa using infinite_cotower i
-  | coe γ => simpa using infinite_cotower_sdiff (WithBot.coe_lt_coe.1 hg)
+  | bot => simpa only [lowCotower_bot, sdiff_empty] using infinite_cotower i
+  | coe γ => simpa only [lowCotower_coe] using infinite_cotower_sdiff (WithBot.coe_lt_coe.1 hg)
 
 /-- Every basic neighbourhood of an index contains a natural number. -/
 theorem exists_nat_mem_basic {g : WithBot Index} {i : Index} (hg : g < i) (F : Finset ℕ) :
@@ -491,12 +496,13 @@ def downSet (i : Index) : Set FranklinRajagopalan := basic ⊥ i ∅
 /-- Membership of an index in `downSet i`. -/
 @[simp]
 theorem index_mem_downSet {i j : Index} : index j ∈ downSet i ↔ j ≤ i := by
-  simp [downSet]
+  simp only [downSet, index_mem_basic, WithBot.bot_lt_coe, true_and]
 
 /-- Membership of a natural number in `downSet i`. -/
 @[simp]
 theorem nat_mem_downSet {i : Index} {n : ℕ} : nat n ∈ downSet i ↔ n ∈ cotower i := by
-  simp [downSet]
+  simp only [downSet, nat_mem_basic, lowCotower_bot, mem_empty_iff_false, not_false_eq_true,
+      Finset.notMem_empty, and_self, and_true]
 
 /-- `index i` lies in `downSet i`. -/
 theorem index_mem_downSet_self (i : Index) : index i ∈ downSet i :=
@@ -514,8 +520,12 @@ theorem downSet_mem_nhds (i : Index) : downSet i ∈ 𝓝 (index i) :=
 theorem basic_bot_eq (i : Index) (F : Finset ℕ) : basic ⊥ i F = downSet i \ nat '' F := by
   ext x
   cases x with
-  | nat n => simp
-  | index j => simp
+  | nat n => simp only [nat_mem_basic, lowCotower_bot, mem_empty_iff_false, not_false_eq_true,
+      true_and, Set.mem_sdiff, nat_mem_downSet, mem_image, SetLike.mem_coe, nat_inj,
+      exists_eq_right]
+  | index j => simp only [index_mem_basic, WithBot.bot_lt_coe, true_and, Set.mem_sdiff,
+      index_mem_downSet, mem_image, SetLike.mem_coe, nat_ne_index, and_false, exists_const,
+      not_false_eq_true, and_true]
 
 /-- A basic set with lower bound `γ` is `downSet i` with `downSet γ` and finitely many natural
 numbers removed. -/
@@ -523,16 +533,19 @@ theorem basic_coe_eq (γ i : Index) (F : Finset ℕ) :
     basic γ i F = downSet i \ (downSet γ ∪ nat '' F) := by
   ext x
   cases x with
-  | nat n => simp
-  | index j => simp [and_comm]
+  | nat n => simp only [nat_mem_basic, lowCotower_coe, Set.mem_sdiff, nat_mem_downSet, mem_union,
+      mem_image, SetLike.mem_coe, nat_inj, exists_eq_right, not_or]
+  | index j => simp only [index_mem_basic, WithBot.coe_lt_coe, and_comm, Set.mem_sdiff,
+      index_mem_downSet, mem_union, mem_image, SetLike.mem_coe, nat_ne_index, false_and,
+      exists_const, or_false, not_le]
 
 /-- A basic set lies in the corresponding `downSet`. -/
 theorem basic_subset_downSet (g : WithBot Index) (i : Index) (F : Finset ℕ) :
     basic g i F ⊆ downSet i := by
   intro x hx
   cases x with
-  | nat n => simp_all
-  | index j => simp_all
+  | nat n => simp_all only [nat_mem_basic, nat_mem_downSet]
+  | index j => simp_all only [index_mem_basic, index_mem_downSet]
 
 /-- The inductive step for the compactness of `downSet i`: given a basic neighbourhood of
 `index i`, the rest of `downSet i` is covered by a compact subset of `downSet i`, provided the
@@ -562,7 +575,8 @@ theorem exists_isCompact_subset_downSet {i : Index} (IH : ∀ γ < i, IsCompact 
       ((IH γ hγ).diff (isOpen_image_nat _)).union hfin, fun x hx ↦ ?_⟩
     · intro x hx
       cases x with
-      | nat n => simpa using hx.2
+      | nat n => simpa only [nat_mem_downSet, mem_image, mem_compl_iff, nat_inj, exists_eq_right,
+          not_not] using hx.2
       | index j => exact index_mem_downSet.2 ((index_mem_downSet.1 hx.1).trans hγ.le)
     · cases x with
       | nat n =>
@@ -684,7 +698,7 @@ theorem exists_tendsto_nat {v : ℕ → ℕ} (hv : ∀ m, {k | v k = m}.Finite) 
   have hM : (v ⁻¹' cotower M).Infinite := wellFounded_lt.min_mem _ hne
   have hlow {g : WithBot Index} (hg : g < M) : (v ⁻¹' lowCotower g).Finite := by
     induction g with
-    | bot => simp
+    | bot => simp only [lowCotower_bot, preimage_empty, finite_empty]
     | coe γ =>
       rw [lowCotower_coe]
       by_contra h
@@ -714,7 +728,8 @@ theorem exists_tendsto_index (w : ℕ → Index) :
     refine ⟨i, g, g.strictMono, (hasBasis_nhds_index i).tendsto_right_iff.2 fun p hp ↦ ?_⟩
     have hle (k : ℕ) : w (g k) ≤ i := hi ⟨k, rfl⟩
     induction hq : p.1 with
-    | bot => exact .of_forall fun k ↦ by simp [hle k]
+    | bot => exact .of_forall fun k ↦ by simp only [index_mem_basic, WithBot.bot_lt_coe, hle k,
+        and_self]
     | coe γ =>
       rw [hq] at hp
       have hγ : γ ∉ upperBounds (range (w ∘ g)) :=
@@ -740,7 +755,7 @@ instance instSeqCompactSpace : SeqCompactSpace FranklinRajagopalan := by
       obtain ⟨φ₂, hφ₂, hvm⟩ :=
         extraction_of_frequently_atTop (Nat.frequently_atTop_iff_infinite.2 hm)
       refine ⟨nat m, mem_univ _, φ₁ ∘ φ₂, hφ₁.comp hφ₂, tendsto_const_nhds.congr fun k ↦ ?_⟩
-      simp [hv, hvm]
+      simp only [Function.comp_apply, hv, hvm]
     · push Not at hrep
       obtain ⟨i, φ₂, hφ₂, ht⟩ := exists_tendsto_nat hrep
       exact ⟨index i, mem_univ _, φ₁ ∘ φ₂, hφ₁.comp hφ₂, ht.congr fun k ↦ by simp [hv]⟩
@@ -823,7 +838,7 @@ theorem not_firstCountableTopology_of_towerNumber_ne (h : 𝔱 ≠ Cardinal.alep
 theorem preimage_index_basic (g : WithBot Index) (i : Index) (F : Finset ℕ) :
     index ⁻¹' basic g i F = {j : Index | g < j ∧ j ≤ i} := by
   ext j
-  simp
+  simp only [mem_preimage, index_mem_basic, mem_ofPred_eq]
 
 /-- **The indices form a closed copy of the well order `𝔱`**: for the order topology on the
 indices (`Preorder.topology`), `index` is a closed embedding. -/
@@ -971,8 +986,8 @@ theorem exists_forall_le_of_disjoint {A B : Set FranklinRajagopalan} (hA : IsClo
   refine disjoint_left.1 hAB
     (hmem A hA (fun k ↦ 2 * k) (StrictMono.tendsto_atTop fun a b h ↦ by omega) fun k ↦ ?_)
     (hmem B hB (fun k ↦ 2 * k + 1) (StrictMono.tendsto_atTop fun a b h ↦ by omega) fun k ↦ ?_)
-  · simpa [even_two_mul] using hcS (2 * k)
-  · simpa [Nat.not_even_two_mul_add_one] using hcS (2 * k + 1)
+  · simpa only [even_two, Even.mul_right, ↓reduceIte, mem_preimage] using hcS (2 * k)
+  · simpa only [Nat.not_even_bit1, ↓reduceIte, mem_preimage] using hcS (2 * k + 1)
 
 /-- The Franklin–Rajagopalan space is regular, being locally compact and Hausdorff. -/
 instance instRegularSpace : RegularSpace FranklinRajagopalan := inferInstance

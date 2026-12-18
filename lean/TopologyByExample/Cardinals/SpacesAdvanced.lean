@@ -149,7 +149,8 @@ theorem lindelofDegree_eq {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.{u}) ≤
   let D : Set (FilterSpace κ) :=
     range fun x : κ.out ↦ (some (({x}, ∅), ULift.up 0) : FilterSpace κ)
   have hDdisj : ∀ x : κ.out, (({x}, ∅), ULift.up 0) ∉ indepSet (∅ : Set κ.out) := by
-    intro x hx; simp [indepSet] at hx
+    intro x hx; simp only [indepSet, mem_empty_iff_false, Finset.filter_false, mem_ofPred_eq,
+        Finset.notMem_empty] at hx
   have hDclosed : IsClosed D := by
     rw [← isOpen_compl_iff, isOpen_iff]
     intro _
@@ -295,7 +296,7 @@ theorem isOpen_basic {κ : Cardinal.{u}} (A : Set κ.out) :
   intro u hu
   right
   have heq : (ofPure (κ := κ)) ⁻¹' {v | A ∈ v.toUltrafilter} = A := by
-    ext x; simp [ofPure]
+    ext x; simp only [preimage_ofPred_eq, ofPure, Ultrafilter.mem_pure, ofPred_mem_eq]
   rw [heq]
   exact hu
 
@@ -1052,12 +1053,12 @@ open scoped SorgenfreyLine
 noncomputable def sorgenfreySubset (κ : Cardinal.{0}) (hκ : κ ≤ Cardinal.continuum) :
     Set ℝₗ :=
   (Cardinal.le_mk_iff_exists_set.mp
-    (show κ ≤ #ℝₗ by simpa [SorgenfreyLine, Cardinal.mk_real] using hκ)).choose
+    (show κ ≤ #ℝₗ by simpa only [SorgenfreyLine, mk_real] using hκ)).choose
 
 theorem mk_sorgenfreySubset {κ : Cardinal.{0}} (hκ : κ ≤ Cardinal.continuum) :
     #(sorgenfreySubset κ hκ) = κ :=
   (Cardinal.le_mk_iff_exists_set.mp
-    (show κ ≤ #ℝₗ by simpa [SorgenfreyLine, Cardinal.mk_real] using hκ)).choose_spec
+    (show κ ≤ #ℝₗ by simpa only [SorgenfreyLine, mk_real] using hκ)).choose_spec
 
 /-- Carrier of `SorgenfreySub κ`: `ℚ` together with a `κ`-sized subset of `ℝₗ`. -/
 noncomputable def sorgenfreySubCarrier (κ : Cardinal.{0}) (hκ : κ ≤ Cardinal.continuum) :
@@ -1161,12 +1162,12 @@ end SorgenfreySub
 /-- Chosen subset of `ℝ` of cardinality `κ` for `κ ≤ 𝔠`. -/
 noncomputable def realSubset (κ : Cardinal.{0}) (hκ : κ ≤ Cardinal.continuum) : Set ℝ :=
   (Cardinal.le_mk_iff_exists_set.mp
-    (show κ ≤ #ℝ by simpa [Cardinal.mk_real] using hκ)).choose
+    (show κ ≤ #ℝ by simpa only [mk_real] using hκ)).choose
 
 theorem mk_realSubset {κ : Cardinal.{0}} (hκ : κ ≤ Cardinal.continuum) :
     #(realSubset κ hκ) = κ :=
   (Cardinal.le_mk_iff_exists_set.mp
-    (show κ ≤ #ℝ by simpa [Cardinal.mk_real] using hκ)).choose_spec
+    (show κ ≤ #ℝ by simpa only [mk_real] using hκ)).choose_spec
 
 /-- The countable dense set of rational points in the open upper half-plane of `Niemytzki`. -/
 noncomputable def niemytzkiRatUpper : Set Niemytzki :=
@@ -1261,7 +1262,7 @@ theorem card_eq {κ : Cardinal.{0}} (hκ₁ : (ℵ₀ : Cardinal.{0}) ≤ κ)
   have : Infinite (NiemytzkiSub κ hκ₂) := infinite hκ₂
   rw [card_eq_mk]
   have haxinj : Injective Niemytzki.axisPt := fun a b h ↦ by
-    simpa using congrArg (fun p ↦ p.toPlane.1) h
+    simpa only [Niemytzki.toPlane_axisPt] using congrArg (fun p ↦ p.toPlane.1) h
   refine le_antisymm ?_ ?_
   · calc
       #(niemytzkiSubCarrier κ hκ₂)
@@ -1325,7 +1326,7 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ₁ : (ℵ₀ : Cardinal.{0}) 
         by change (Niemytzki.axisPt x.val).toPlane.2 = 0; rw [Niemytzki.toPlane_axisPt]⟩ : E)) := by
     intro a b h
     have h1 := congrArg (fun e : E ↦ e.val.val.toPlane.1) h
-    simpa using Subtype.ext h1
+    simpa only using Subtype.ext h1
   have hbdd : BddAbove {μ : Cardinal.{0} | ∃ F : Set (NiemytzkiSub κ hκ₂),
       IsClosed F ∧ DiscreteTopology F ∧ #F = μ} :=
     ⟨#(NiemytzkiSub κ hκ₂), by rintro _ ⟨F, -, -, rfl⟩; exact Cardinal.mk_set_le F⟩
@@ -1493,7 +1494,7 @@ private theorem sep_pt_ofN (b : Niemytzki) :
         intro hEq
         apply hp.2
         exact Finset.mem_coe.mpr (Finset.mem_singleton.mpr
-          (indepRealEquiv.injective (by simpa using hEq)))
+          (indepRealEquiv.injective (by simpa only [Equiv.apply_symm_apply] using hEq)))
       exact Or.inr ⟨Niemytzki.axisPt (indepRealEquiv p),
         mem_iUnion₂.mpr ⟨indepRealEquiv p, hpx, mem_insert _ _⟩, rfl⟩
     · rw [Set.disjoint_left]
@@ -1563,7 +1564,7 @@ theorem card_eq : card SeparableFilterSpace = Cardinal.continuum := by
           rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.mk_real]
         _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
     · have hinj : Injective Niemytzki.axisPt := fun a b h ↦ by
-        simpa using congrArg (fun p : Niemytzki ↦ p.toPlane.1) h
+        simpa only [Niemytzki.toPlane_axisPt] using congrArg (fun p : Niemytzki ↦ p.toPlane.1) h
       calc
         Cardinal.continuum = #ℝ := Cardinal.mk_real.symm
         _ ≤ #Niemytzki := Cardinal.mk_le_of_injective hinj
@@ -1611,7 +1612,8 @@ theorem lindelofDegree_eq : lindelofDegree SeparableFilterSpace = Cardinal.conti
   let E : Set SeparableFilterSpace :=
     range fun x : ℝ ↦ axisMap (({x}, ∅), ULift.up 0)
   have hEdisj : ∀ x : ℝ, (({x}, ∅), ULift.up 0) ∉ indepSet (∅ : Set ℝ) := by
-    intro x hx; simp [indepSet] at hx
+    intro x hx; simp only [indepSet, mem_empty_iff_false, Finset.filter_false, mem_ofPred_eq,
+        Finset.notMem_empty] at hx
   have hEclosed : IsClosed E := by
     rw [← isOpen_compl_iff, isOpen_iff]
     refine ⟨?_, fun _ ↦ ?_⟩
@@ -1627,13 +1629,13 @@ theorem lindelofDegree_eq : lindelofDegree SeparableFilterSpace = Cardinal.conti
           · right
             refine ⟨q.toPlane.1, ⟨indepRealEquiv.symm q.toPlane.1, ?_, by simp⟩,
               (Niemytzki.eq_axisPt hax).symm⟩
-            simpa [axisMap, ← Niemytzki.eq_axisPt hax] using hqE
+            simpa only [axisMap, Equiv.apply_symm_apply, ← Niemytzki.eq_axisPt hax] using hqE
           · exact Or.inl hax
         · rintro (hax | ⟨x, ⟨p, hpE, rfl⟩, rfl⟩)
           · rintro ⟨y, hy⟩
             have hyax : q ∈ Niemytzki.axis := by
               have h1 := ofN_injective hy.symm
-              rw [h1]; simp [Niemytzki.axis]
+              rw [h1]; simp only [Niemytzki.axis, mem_ofPred_eq, Niemytzki.toPlane_axisPt]
             exact hax hyax
           · exact hpE
       rw [hsub]
@@ -1719,7 +1721,7 @@ theorem character_eq :
     · have h1 : q = Niemytzki.axisPt (indepRealEquiv p) := ofN_injective hqp
       subst h1
       rcases hqW with hnotax | ⟨x, ⟨r, hrs, rfl⟩, hxEq⟩
-      · exact hnotax (by simp [Niemytzki.axis])
+      · exact hnotax (by simp only [Niemytzki.axis, mem_ofPred_eq, Niemytzki.toPlane_axisPt])
       · have h2 := congrArg (fun v : Niemytzki ↦ v.toPlane.1) hxEq
         have hrp : r = p := indepRealEquiv.injective (by simpa using h2)
         exact mem_iInter₂.mp hpN s (Finset.mem_singleton_self s) (hrp ▸ hrs)
@@ -1926,9 +1928,9 @@ noncomputable def cantorCubeProdHomeomorph (κ μ : Cardinal.{u}) :
       right_inv := fun f ↦ funext fun j ↦ by
         rcases h : e.symm j with x | y
         · have hj : j = e (Sum.inl x) := e.symm_apply_eq.mp h
-          simp [hj, Sum.elim]
+          simp only [Sum.elim, hj, Equiv.symm_apply_apply]
         · have hj : j = e (Sum.inr y) := e.symm_apply_eq.mp h
-          simp [hj, Sum.elim]
+          simp only [Sum.elim, hj, Equiv.symm_apply_apply]
       continuous_toFun := continuous_pi fun j ↦ by
         rcases h : e.symm j with x | y
         · exact (continuous_apply x).comp continuous_fst

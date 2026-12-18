@@ -76,7 +76,7 @@ theorem continuous_coord (n : ℕ) : Continuous (fun x : BooleanErdosModel ↦ x
 /-- Every allowed coordinate value is nonnegative. -/
 theorem coord_nonneg (x : BooleanErdosModel) (n : ℕ) : 0 ≤ x.val n := by
   rcases x.property n with h | h
-  · simp [h]
+  · simp only [h, Std.le_refl]
   · exact h ▸ (amplitude_pos n).le
 
 /-- At a coordinate where two points differ, their values sum to the positive amplitude. -/
@@ -105,19 +105,19 @@ def flip (x y z : BooleanErdosModel) : BooleanErdosModel := by
   · intro n
     change flipCoord x y z n = 0 ∨ flipCoord x y z n = amplitude n
     by_cases h : x.val n = y.val n
-    · simpa [flipCoord, h] using z.property n
+    · simpa only [flipCoord, h, ↓reduceIte] using z.property n
     · simp only [flipCoord, ite_eq_right h, add_coords_of_ne h]
       rcases z.property n with hz | hz <;> simp [hz]
 
 /-- A coordinate on which the two given points agree is unchanged. -/
 theorem flip_apply_eq {x y z : BooleanErdosModel} {n : ℕ}
     (h : x.val n = y.val n) : (flip x y z).val n = z.val n := by
-  simp [flip, flipCoord, h]
+  simp only [flip, flipCoord, h, ↓reduceIte]
 
 /-- A coordinate on which the two given points differ is reflected. -/
 theorem flip_apply_of_ne {x y z : BooleanErdosModel} {n : ℕ}
     (h : x.val n ≠ y.val n) : (flip x y z).val n = x.val n + y.val n - z.val n := by
-  simp [flip, flipCoord, h]
+  simp only [flip, flipCoord, h, ↓reduceIte]
 
 /-- Every coordinate flip is an involution. -/
 theorem flip_flip (x y z : BooleanErdosModel) : flip x y (flip x y z) = z := by
@@ -211,7 +211,7 @@ private def pull (s t : Finset ℕ) : Finset ℕ :=
 
 private theorem pull_map (s t : Finset ℕ) : pull s (t.map (free s)) = t := by
   ext i
-  simp [pull]
+  simp only [pull, Finset.preimage_map]
 
 private theorem map_pull (s t : Finset ℕ) (h : Disjoint s t) : (pull s t).map (free s) = t := by
   ext i
@@ -234,7 +234,7 @@ def before (s : Levels) : ℕ → Finset ℕ
 private theorem mem_before {s : Levels} {n i : ℕ} :
     i ∈ before s n ↔ ∃ k < n, i ∈ s k := by
   induction n with
-  | zero => simp [before]
+  | zero => simp only [before, Finset.notMem_empty, not_lt_zero, false_and, exists_const]
   | succ n ih =>
     rw [before, Finset.mem_union, ih]
     constructor
@@ -306,8 +306,8 @@ theorem eventually_encode_decode {ι : Type*} {l : Filter ι} {s : ι → Levels
       filter_upwards [ih, h k] with j hj hk
       simp only [before, used, hj.1, hj.2, hk, and_self]
   have H := (acc n).and (h n)
-  exact ⟨H.mono fun j hj ↦ by simp [encode, hj.1.1, hj.2],
-    H.mono fun j hj ↦ by simp [decode, hj.1.2, hj.2]⟩
+  exact ⟨H.mono fun j hj ↦ by simp only [encode, hj.1.1, hj.2],
+    H.mono fun j hj ↦ by simp only [decode, hj.1.2, hj.2]⟩
 
 end TopologyByExample.OpenProblems.Solutions.ErdosCoding
 
@@ -397,7 +397,8 @@ private theorem term_row_summable (s : ℕ → Finset ℕ) (k : ℕ) :
 private theorem term_row_sum (s : ℕ → Finset ℕ) (k : ℕ) :
     ∑' i, term s k i = energy s k := by
   rw [tsum_eq_sum (s := s k) (f := term s k) (fun _ hi ↦ ite_eq_right hi)]
-  simp [term, energy]
+  simp only [term, Finset.sum_ite_mem, Std.le_refl, inf_of_le_left, Finset.sum_const, nsmul_eq_mul,
+      energy]
 
 private theorem term_col_eq (s : ℕ → Finset ℕ)
     (hd : Pairwise fun k l ↦ Disjoint (s k) (s l)) {k i : ℕ} (hi : i ∈ s k) :
@@ -414,10 +415,11 @@ private theorem term_col (s : ℕ → Finset ℕ) (hd : Pairwise fun k l ↦ Dis
       summable_of_ne_finset_zero (s := {k}) fun l hl ↦
         term_col_eq s hd hk l (Finset.notMem_singleton.1 hl)
     have hterm : (∑' l, term s l i) = c i ^ 2 :=
-      (tsum_eq_single k (term_col_eq s hd hk)).trans (by simp [term, hk, hmem hk])
+      (tsum_eq_single k (term_col_eq s hd hk)).trans (by simp only [term, hk, ↓reduceIte, hmem hk])
     exact hterm ▸ hs.hasSum
   · have hnone : ∀ k, i ∉ s k := not_exists.1 hi
-    simp [term, hnone, hzero i hnone]
+    simp only [term, hnone, ↓reduceIte, hzero i hnone, ne_eq, OfNat.ofNat_ne_zero,
+        not_false_eq_true, zero_pow, hasSum_zero]
 
 private theorem summable_sq_iff_energy (s : ℕ → Finset ℕ)
     (hd : Pairwise fun k l ↦ Disjoint (s k) (s l)) (c : ℕ → ℝ)
@@ -586,7 +588,7 @@ private theorem dist_flip_self_le (x y z : BooleanErdosModel) :
   simp only [lp.coeFn_sub, Pi.sub_apply, Real.norm_eq_abs]
   by_cases h : x.val i = y.val i
   · rw [flip_apply_eq h, sub_self]
-    simp
+    simp only [abs_zero, abs_nonneg]
   · rw [flip_apply_of_ne h]
     rcases x.property i with hx | hx <;> rcases y.property i with hy | hy <;>
       rcases z.property i with hz | hz <;>
@@ -608,7 +610,7 @@ private theorem uniformExtensions : PolishSpaces.UniformCDHExtensions BooleanErd
   let M : ℕ := B.sup fun y ↦ if h : y ∈ B then (hdiff y h).choose else 0
   let U : Set BooleanErdosModel := {z | ∀ i ≤ M, z.val i = x₀.val i}
   let gap : ℝ := 1 / (↑M + 1)
-  have hgap : 0 < gap := by dsimp [gap]; positivity
+  have hgap : 0 < gap := by dsimp only [gap]; positivity
   have hU_sep {z₁ z₂ : BooleanErdosModel} (hd : dist z₁ z₂ < gap) :
       z₁ ∈ U ↔ z₂ ∈ U := by
     have heq : ∀ i ≤ M, z₁.val i = z₂.val i := fun i hi ↦
@@ -630,8 +632,8 @@ private theorem uniformExtensions : PolishSpaces.UniformCDHExtensions BooleanErd
   have hf_involutive : Function.Involutive f := by
     intro z
     by_cases hz : z ∈ U
-    · simp [f, hz, hflip_mem hz, flip_flip]
-    · simp [f, hz]
+    · simp only [hz, ↓reduceIte, hflip_mem hz, flip_flip, f]
+    · simp only [hz, ↓reduceIte, f]
   have hf_uc : UniformContinuous f := by
     rw [Metric.uniformContinuous_iff]
     intro η hη
@@ -656,7 +658,7 @@ private theorem uniformExtensions : PolishSpaces.UniformCDHExtensions BooleanErd
     · simpa [f, hz] using hr
   refine ⟨H.trans h, b, hf_uc.comp hH, hHinv.comp hf_uc, hbD, ?_, ?_, ?_, ?_⟩
   · change f x₀ = b
-    simp [f, hx₀U, flip_left]
+    simp only [hx₀U, ↓reduceIte, flip_left, f]
   · intro z hz
     have hzB : H z ∈ B := Finset.mem_image_of_mem H hz
     have hzU : H z ∉ U := by
@@ -664,10 +666,10 @@ private theorem uniformExtensions : PolishSpaces.UniformCDHExtensions BooleanErd
       have hi : (hdiff (H z) hzB).choose ≤ M := by
         have hle := Finset.le_sup
           (f := fun y ↦ if h : y ∈ B then (hdiff y h).choose else 0) hzB
-        simpa [hzB] using hle
+        simpa only [ne_eq, ge_iff_le, hzB, ↓reduceDIte] using hle
       exact (hdiff (H z) hzB).choose_spec (hU _ hi)
     change f (H z) = H z
-    simp [f, hzU]
+    simp only [hzU, ↓reduceIte, f]
   · intro z
     exact (hf_dist (H z)).trans_le ((min_le_left _ _).trans (min_le_left _ _))
   · intro z
@@ -707,7 +709,7 @@ private theorem separated (k : ℕ) : ∃ δ > 0, ∀ v ∈ CompleteErdos.coordi
   let hi := if k = 0 then weight k else weight (k-1) - weight k
   have hlo : 0 < lo := sub_pos.mpr (weight_strictAnti (by omega))
   have hhi : 0 < hi := by
-    dsimp [hi]
+    dsimp only [hi]
     split_ifs with h
     · exact weight_pos k
     · exact sub_pos.mpr (weight_strictAnti (by omega))
@@ -730,7 +732,8 @@ private theorem separated (k : ℕ) : ∃ δ > 0, ∀ v ∈ CompleteErdos.coordi
 private theorem coord_dist_le (x y : CompleteErdos) (i : ℕ) :
     |x.val i - y.val i| ≤ dist x y := by
   rw [Subtype.dist_eq, dist_eq_norm]
-  simpa [Real.norm_eq_abs] using lp.norm_apply_le_norm (p := 2) (by norm_num) (x.val-y.val) i
+  simpa only [AddSubgroupClass.coe_sub, PreLp.sub_apply,
+      Real.norm_eq_abs] using lp.norm_apply_le_norm (p := 2) (by norm_num) (x.val - y.val) i
 
 /-- The whole finite level stabilizes in a neighbourhood of any point. -/
 theorem eventually_level (x : CompleteErdos) (k : ℕ) : ∀ᶠ y in 𝓝 x, level y k = level x k := by
@@ -765,7 +768,7 @@ theorem coord_of_levels {ι : Type*} {l : Filter ι} {f : ι → CompleteErdos}
     have hf := (Finset.range N).eventually_all.mpr fun k _ ↦ h k
     filter_upwards [hf] with j hj
     rcases (f j).property i with hy | ⟨k, hk⟩
-    · simpa [show (f j).val i = 0 from hy] using hε
+    · simpa only [show (f j).val i = 0 from hy, dist_self, gt_iff_lt] using hε
     · have he : (f j).val i = weight k := hk.symm
       have hge : N ≤ k := by
         by_contra! hlt
@@ -775,7 +778,8 @@ theorem coord_of_levels {ι : Type*} {l : Filter ι} {f : ι → CompleteErdos}
         have hp := weight_pos k
         rw [show x.val i = 0 from hx] at he'
         linarith
-      simpa [he, Real.dist_eq, abs_of_pos (weight_pos k)] using (show weight k < ε from hN k hge)
+      simpa only [he, dist_zero_right, Real.norm_eq_abs, abs_of_pos (weight_pos k),
+          gt_iff_lt] using (show weight k < ε from hN k hge)
   · apply Filter.EventuallyEq.tendsto
     filter_upwards [h k] with j hj
     have hm : i ∈ level x k := (mem_level _ k i).mpr hk.symm
@@ -820,7 +824,8 @@ private def unpack (s : Levels) : Levels := fun k ↦ (s k).image (fun n ↦ (Na
 private theorem unpack_pack (s : Levels) : unpack (pack s) = s := by
   funext k
   ext i
-  simp [unpack, pack, row_apply, Nat.unpair_pair]
+  simp only [unpack, pack, Finset.mem_image, Finset.mem_map, row_apply, exists_exists_and_eq_and,
+      Nat.unpair_pair, exists_eq_right]
 
 private theorem pack_disjoint (s : Levels) : Pairwise fun i j ↦ Disjoint (pack s i) (pack s j) := by
   intro i j hij
@@ -835,7 +840,7 @@ private theorem card_encode (s : Levels) (h : Pairwise fun i j ↦ Disjoint (s i
   rw [← card_decode, decode_encode s h]
 
 private theorem amp_eq (n : ℕ) : BooleanErdosModel.amplitude n = weight (Nat.unpair n).1 := by
-  simp [BooleanErdosModel.amplitude, weight]
+  simp only [BooleanErdosModel.amplitude, Nat.cast_add, Nat.cast_one, one_div, weight]
 
 private def forget (b : BooleanErdosModel) : CompleteErdos :=
   ⟨b.val, fun n ↦ (b.property n).imp_right fun h ↦ ⟨_, (h.trans (amp_eq n)).symm⟩⟩
@@ -871,7 +876,7 @@ private theorem forward_card (x : CompleteErdos) (k : ℕ) :
 
 private def packedPoint (x : CompleteErdos) : CompleteErdos :=
   realize (forwardLevels x) (pack_disjoint _) ((summable_energy x).congr
-    fun k ↦ by simp [energy, forward_card])
+    fun k ↦ by simp only [energy, forward_card])
 
 private theorem level_packed (x : CompleteErdos) : level (packedPoint x) = forwardLevels x :=
   level_realize ..
@@ -898,7 +903,7 @@ private theorem back_card (b : BooleanErdosModel) (k : ℕ) :
 
 private def back (b : BooleanErdosModel) : CompleteErdos :=
   realize (backLevels b) (decode_disjoint _) ((summable_energy (forget b)).congr
-    fun k ↦ by simp [energy, back_card])
+    fun k ↦ by simp only [energy, back_card])
 
 private theorem level_back (b : BooleanErdosModel) : level (back b) = backLevels b :=
   level_realize ..
@@ -909,7 +914,7 @@ private theorem realizes_norm {x y : CompleteErdos} (h : ∀ k, (level y k).card
     ‖y.val‖ = ‖x.val‖ := by
   have he : ‖y.val‖ ^ 2 = ‖x.val‖ ^ 2 := by
     rw [norm_sq_eq, norm_sq_eq]
-    exact tsum_congr fun k ↦ by simp [energy, h]
+    exact tsum_congr fun k ↦ by simp only [energy, h]
   nlinarith [norm_nonneg y.val, norm_nonneg x.val]
 
 private theorem tendsto_relabel {ι : Type*} {l : Filter ι} {u v : ι → CompleteErdos}

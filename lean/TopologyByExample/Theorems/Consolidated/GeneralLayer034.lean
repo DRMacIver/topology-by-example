@@ -123,8 +123,10 @@ def lpPerm (σ : Equiv.Perm α) : lp (fun _ : α => E) p ≃ₗᵢ[𝕜] lp (fun
   invFun := lpPermFun σ.symm
   map_add' _ _ := lp.ext rfl
   map_smul' _ _ := lp.ext rfl
-  left_inv v := lp.ext <| funext fun i => by simp [lpPermFun]
-  right_inv v := lp.ext <| funext fun i => by simp [lpPermFun]
+  left_inv v := lp.ext <| funext fun i => by simp only [lpPermFun, Equiv.apply_symm_apply,
+      Subtype.coe_eta]
+  right_inv v := lp.ext <| funext fun i => by simp only [lpPermFun, Equiv.symm_apply_apply,
+      Subtype.coe_eta]
   norm_map' v := norm_comp_perm v σ _ fun _ => rfl
 
 /-- Evaluation of a coordinate permutation. -/
@@ -244,7 +246,7 @@ theorem exists_large_simple_group : ∃ (D : Type) (_ : Group D), IsSimpleGroup 
       rfl
     have hz := (SpecialLinearGroup.transvection_mem_center_iff _ _).mp
       ((QuotientGroup.eq_one_iff _).mp he)
-    exact eq_of_sub_eq_zero (by simpa [sub_eq_add_neg] using hz)
+    exact eq_of_sub_eq_zero (by simpa only [sub_eq_add_neg] using hz)
   let v : Set ℝ → F := fun s ↦ algebraMap R F (MvPolynomial.X s)
   have hv : Function.Injective v :=
     (IsFractionRing.injective R F).comp MvPolynomial.X_injective
@@ -293,11 +295,12 @@ private def project (i : ℕ) : ℕ → C(E, E)
 private theorem project_self (i : ℕ) (x : E) : project b i i x = x := by
   cases i with
   | zero => rfl
-  | succ i => simp [project]
+  | succ i => simp only [project, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero,
+      ↓reduceIte, ContinuousMap.id_apply]
 
 private theorem project_step (i n : ℕ) (h : i ≤ n) (x : E) :
     project b i (n + 1) x = project b i n (b n x) := by
-  simp [project, h]
+  simp only [project, h, ↓reduceIte, ContinuousMap.comp_apply]
 
 private theorem project_bond (i n : ℕ) (h : i + 1 ≤ n) (x : E) :
     b i (project b (i + 1) n x) = project b i n x := by
@@ -319,7 +322,7 @@ private theorem good_subset (ho : ∀ n, IsOpen (D n)) (hd : ∀ n, Dense (D n))
   have hT : IsOpen T := isOpen_biInter_finset fun i _ ↦
     Metric.isOpen_ball.preimage (project b i n).continuous
   have htx : x ∈ T := mem_iInter₂.mpr fun i _ ↦
-    Metric.mem_ball_self (show 0 < r by dsimp [r]; positivity)
+    Metric.mem_ball_self (show 0 < r by dsimp only [r]; positivity)
   obtain ⟨K, hk, hkc, hsub⟩ :=
     exists_mem_nhds_isClosed_subset ((ho n).mem_nhds hx')
   let U := V ∩ (interior K ∩ T)
@@ -449,7 +452,7 @@ private theorem exists_increasing_graph {G : Type*} [TopologicalSpace G]
     apply IsLeast.csInf_eq
     refine ⟨hmem, fun x hx ↦ le_of_not_gt fun hxa ↦ ?_⟩
     have hm : graph x ∈ U ∩ graph '' Iio a := ⟨hx, x, hxa, rfl⟩
-    simp [hn] at hm
+    simp only [hn, mem_empty_iff_false] at hm
   obtain ⟨z, hz, hlim⟩ := mem_closure_iff_seq_limit.mp hac
   choose u hu heq using hz
   have he : z = graph ∘ u := funext fun n ↦ (heq n).symm
@@ -502,7 +505,7 @@ theorem exists_continuousAt_of_left {G : Type*} [TopologicalSpace G] [SecondCoun
     apply mem_iInter.mp hx (⟨U, hU⟩ : B)
     change x ∈ frontier (interior (r ⁻¹' U))ᶜ
     rw [frontier_compl]
-    exact ⟨hc, by simpa using hn⟩
+    exact ⟨hc, by simpa only [interior_interior] using hn⟩
   exact mem_of_superset (mem_interior_iff_mem_nhds.mp hi) (preimage_mono hsub)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1142
@@ -547,7 +550,8 @@ accumulation point of every earlier iterated derived set. -/
 theorem mem_iteratedDerivedSet_iff {K : Set X} {α : Ordinal.{0}} {x : X} :
     x ∈ iteratedDerivedSet K α ↔ x ∈ K ∧ ∀ β < α, AccPt x (𝓟 (iteratedDerivedSet K β)) := by
   induction α using Ordinal.limitRecOn with
-  | zero => simp
+  | zero => simp only [iteratedDerivedSet_zero, not_lt_zero, IsEmpty.forall_iff, implies_true,
+      and_true]
   | add_one a ih =>
     rw [iteratedDerivedSet_succ, relDerivedSet_apply, mem_inter_iff, ih, mem_derivedSet]
     have ha : a < a + 1 := Order.lt_add_one_iff.2 le_rfl
@@ -565,7 +569,7 @@ theorem mem_iteratedDerivedSet_iff {K : Set X} {α : Ordinal.{0}} {x : X} :
     constructor
     · intro h
       have h0 : x ∈ iteratedDerivedSet K 0 := h 0 (Ordinal.bot_eq_zero ▸ ha.bot_lt)
-      refine ⟨by simpa using h0, fun β hβ ↦ ?_⟩
+      refine ⟨by simpa only [iteratedDerivedSet_zero] using h0, fun β hβ ↦ ?_⟩
       have hs : β + 1 < a := Order.succ_eq_add_one β ▸ ha.succ_lt hβ
       exact ((ih (β + 1) hs).1 (h _ hs)).2 β (Order.lt_add_one_iff.2 le_rfl)
     · rintro ⟨hK, h⟩ b hb
@@ -665,7 +669,7 @@ theorem not_countable_ctblOrd : ¬ {α : Ordinal.{0} | CtblOrd α}.Countable := 
   have hbdd : BddAbove S := Ordinal.bddAbove_of_small
   have h0 : (0 : Ordinal.{0}) ∈ S := by
     change (Iio (0 : Ordinal.{0})).Countable
-    simp
+    simp only [isMin_iff_eq_bot, bot_eq_zero', IsMin.Iio_eq, countable_empty]
   have hσ : sSup S ∈ S := by
     refine (hS.biUnion fun α hα ↦ hα).mono fun β hβ ↦ ?_
     obtain ⟨α, hα, hβα⟩ := (lt_csSup_iff hbdd ⟨0, h0⟩).1 (show β < sSup S from hβ)
@@ -814,7 +818,7 @@ theorem exists_compact_mem_iteratedDerivedSet (α : Ordinal.{0}) (hα : CtblOrd 
     rw [this]
     have h2 : Tendsto (fun n : ℕ ↦ (n : ℝ) + 2) atTop atTop :=
       tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop
-    simpa [div_eq_mul_inv] using h2.inv_tendsto_atTop.const_mul (ε : ℝ)
+    simpa only [div_eq_mul_inv, Pi.inv_apply, mul_zero] using h2.inv_tendsto_atTop.const_mul (ε : ℝ)
   refine ⟨insert p (⋃ n, K n), isCompact_insert_iUnion hKc hsub hr, ?_, ?_⟩
   · rintro x (rfl | hx)
     · exact Metric.mem_ball_self (by exact_mod_cast hε)
@@ -832,7 +836,7 @@ theorem exists_compact_mem_iteratedDerivedSet (α : Ordinal.{0}) (hα : CtblOrd 
   obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.1 hU
   obtain ⟨k, hk⟩ := exists_nat_gt (ε / δ)
   set n := Nat.pair m k
-  have hen : e n = β := by simp [he, n, hm]
+  have hen : e n = β := by simp only [he, Nat.unpair_pair, hm, n]
   have hmem : p + c n ∈ iteratedDerivedSet (insert p (⋃ n, K n)) β :=
     hen ▸ iteratedDerivedSet_mono ((subset_iUnion K n).trans (subset_insert _ _)) _ (hKp n)
   refine ⟨p + c n, ⟨hball ?_, hmem⟩, ?_⟩
@@ -919,7 +923,7 @@ theorem uniform_stage (U : ℕ → Set (B × F)) (ho : ∀ n, IsOpen (U n)) (hm 
       filter_upwards [hc] with y hy
       change (y ∈ (⋃ m, S m) ∧ y ∉ K) ↔ (y ∉ K)
       have : y ∈ ⋃ m, S m := hy.mpr trivial
-      simp [this]
+      simp only [this, true_and]
     obtain ⟨m, hmK⟩ := hK.elim_directed_cover S hS hKsub
       (Monotone.directed_le (fun _ _ hij ↦ preimage_mono (hm hij)))
     exact mem_iUnion.mpr ⟨m, K, hK, (measure_congr hdiff) ▸ hμ, fun _ hy ↦ hmK hy⟩
@@ -1077,7 +1081,7 @@ theorem exists_discrete_seq {K : Set X} (hKc : IsClosed K) (hK : ¬ IsCompact K)
     refine (Set.infinite_coe_iff.1 hy).mono ?_ hfin'
     intro j hj
     have hj' : x j = y := congrArg Subtype.val hj
-    simp [hj', hδ]
+    simp only [mem_ball, mem_ofPred_eq, hj', dist_self, hδ]
   let e := hinf.natEmbedding
   refine ⟨fun j => (e j : X), fun i j h => e.injective (Subtype.ext h), fun j => ?_, fun a => ?_⟩
   · obtain ⟨i, hi⟩ := (e j).property
@@ -1088,7 +1092,7 @@ theorem exists_discrete_seq {K : Set X} (hKc : IsClosed K) (hK : ¬ IsCompact K)
     refine ⟨δ, hδ, ((hfin.image x).preimage
       (fun i _ j _ h => e.injective (Subtype.ext h))).subset fun j hj => ?_⟩
     obtain ⟨i, hi⟩ := (e j).property
-    exact ⟨i, by simpa [hi] using hj, hi⟩
+    exact ⟨i, by simpa only [mem_ball, mem_ofPred_eq, hi] using hj, hi⟩
 
 /-- A point of an injective sequence with no accumulation point has a ball containing no other
 term of the sequence. -/
@@ -1129,7 +1133,8 @@ theorem cap_le (F : Set X) (x : X) : cap F x ≤ 1 / 4 := by
 /-- The function `cap F` vanishes on `F`. -/
 theorem cap_eq_zero {F : Set X} {x : X} (hx : x ∈ F) : cap F x = 0 := by
   have hF : F ≠ ∅ := Set.ne_empty_iff_nonempty.2 ⟨x, hx⟩
-  simp [cap, hF, infDist_zero_of_mem hx]
+  simp only [cap, hF, ↓reduceIte, one_div, infDist_zero_of_mem hx, inv_nonneg, Nat.ofNat_nonneg,
+      inf_of_le_right]
 
 /-- The function `cap F` is positive off a closed set `F`. -/
 theorem cap_pos {F : Set X} (hF : IsClosed F) {x : X} (hx : x ∉ F) : 0 < cap F x := by
@@ -1145,7 +1150,7 @@ theorem dist_cap_le (F : Set X) (x y : X) : dist (cap F x) (cap F y) ≤ dist x 
     split_ifs
     · exact (LipschitzWith.const _).weaken (by norm_num)
     · exact (lipschitz_infDist_pt F).const_min _
-  simpa using hL.dist_le_mul x y
+  simpa only [ge_iff_le, NNReal.coe_one, one_mul] using hL.dist_le_mul x y
 
 /-- The function `cap F` is continuous. -/
 theorem continuous_cap (F : Set X) : Continuous (cap F) :=
@@ -1260,7 +1265,7 @@ theorem baireVec_mem (α : ℕ → ℕ) : baireVec α ∈ c0Set := by
     have : α n ≤ B := Finset.single_le_sum (fun _ _ => Nat.zero_le _)
       (Finset.mem_range.2 hnN)
     exact lt_of_lt_of_le hm this
-  · simp at hp; linarith
+  · simp only [abs_zero] at hp; linarith
 
 /-- The embedding of the Baire space into `c₀(ℕ × ℕ)`. -/
 noncomputable def baireEmb (α : ℕ → ℕ) : C0 := ⟨baireVec α, baireVec_mem α⟩
@@ -1273,7 +1278,7 @@ theorem continuous_baireVec : Continuous baireVec := by
 
 /-- Row `n` of `baireVec α` vanishes at the place `α n`. -/
 theorem baireVec_apply_self (α : ℕ → ℕ) (n : ℕ) : baireVec α (n, α n) = 0 := by
-  simp [baireVec]
+  simp only [baireVec, lt_self_iff_false, ↓reduceIte]
 
 private theorem eq_of_close {α β : ℕ → ℕ} {n : ℕ}
     (h1 : dist (baireVec β (n, α n)) (baireVec α (n, α n)) < coef n / 2)
@@ -1283,7 +1288,7 @@ private theorem eq_of_close {α β : ℕ → ℕ} {n : ℕ}
   rw [baireVec_apply_self, Real.dist_eq, sub_zero] at h1
   have hle : β n ≤ α n := by
     by_contra h
-    have : baireVec β (n, α n) = coef n := by simp [baireVec, not_le.1 h]
+    have : baireVec β (n, α n) = coef n := by simp only [baireVec, not_le.1 h, ↓reduceIte]
     rw [this, abs_of_pos hc] at h1
     linarith
   rcases Nat.eq_zero_or_pos (α n) with h0 | hpos
@@ -1292,7 +1297,7 @@ private theorem eq_of_close {α β : ℕ → ℕ} {n : ℕ}
     rw [hα, Real.dist_eq] at h2
     have : α n - 1 < β n := by
       by_contra h
-      have : baireVec β (n, α n - 1) = 0 := by simp [baireVec]; omega
+      have : baireVec β (n, α n - 1) = 0 := by simp only [baireVec, ite_eq_right_iff]; omega
       rw [this, zero_sub, abs_neg, abs_of_pos hc] at h2
       linarith
     omega
@@ -1341,8 +1346,8 @@ theorem range_baireEmb : range baireEmb = goodSet := by
     simp only [baireEmb, baireVec]
     refine ⟨by split_ifs <;> simp, ?_⟩
     by_cases h : m + 1 < α n
-    · right; simp [show m < α n by omega]
-    · left; simp [h]
+    · right; simp only [show m < α n by omega, ↓reduceIte]
+    · left; simp only [h, ↓reduceIte]
   · intro hx
     have hrow : ∀ n, ∃ m, x.val (n, m) = 0 := by
       intro n
@@ -1351,9 +1356,10 @@ theorem range_baireEmb : range baireEmb = goodSet := by
       have hev := Metric.tendsto_nhds.1 x.property (coef n) (coef_pos n)
       have hfin := eventually_cofinite.1 hev
       apply (Set.infinite_of_injective_forall_mem (f := fun m : ℕ => (n, m))
-        (fun a b h => by simpa using h) _) hfin
+        (fun a b h => by simpa only [Prod.mk.injEq, true_and] using h) _) hfin
       intro m
-      simp [hall m, abs_of_pos (coef_pos n)]
+      simp only [dist_zero_right, Real.norm_eq_abs, not_lt, mem_ofPred_eq, hall m,
+          abs_of_pos (coef_pos n), Std.le_refl]
     classical
     let α : ℕ → ℕ := fun n => Nat.find (hrow n)
     refine ⟨α, Subtype.ext (funext fun ⟨n, m⟩ => ?_)⟩
@@ -1457,11 +1463,11 @@ def finSub : AddSubgroup (ℕ →ᵇ ℝ) where
   add_mem' := by
     rintro f g ⟨M, hf⟩ ⟨N, hg⟩
     exact ⟨max M N, fun k hk => by
-      simp [hf k (le_of_max_le_left hk), hg k (le_of_max_le_right hk)]⟩
+      simp only [add_apply, hf k (le_of_max_le_left hk), hg k (le_of_max_le_right hk), add_zero]⟩
   zero_mem' := ⟨0, fun _ _ => rfl⟩
   neg_mem' := by
     rintro f ⟨N, hf⟩
-    exact ⟨N, fun k hk => by simp [hf k hk]⟩
+    exact ⟨N, fun k hk => by simp only [neg_apply, hf k hk, neg_zero]⟩
 
 /-- The group `V` of finitely supported real sequences with the sup norm. -/
 abbrev V : Type := ↥finSub
@@ -1506,7 +1512,7 @@ theorem V.ext' {y z : V} (h : ∀ k, y.coord k = z.coord k) : y = z :=
 noncomputable def scale (w : ℕ → ℝ) (y : V) : V :=
   ofFin (fun k => w k * y.coord k) (by
     obtain ⟨N, hN⟩ := y.property
-    exact ⟨N, fun k hk => by simp [hN k hk]⟩)
+    exact ⟨N, fun k hk => by simp only [hN k hk, mul_zero]⟩)
 
 /-- The coordinates of `scale w y`. -/
 @[simp] theorem scale_coord (w : ℕ → ℝ) (y : V) (k : ℕ) :
@@ -1515,11 +1521,11 @@ noncomputable def scale (w : ℕ → ℝ) (y : V) : V :=
 /-- Scaling by mutually inverse multipliers cancels. -/
 theorem scale_scale {w w' : ℕ → ℝ} (h : ∀ k, w k * w' k = 1) (y : V) :
     scale w (scale w' y) = y :=
-  V.ext' fun k => by simp [← mul_assoc, h]
+  V.ext' fun k => by simp only [scale_coord, ← mul_assoc, h, one_mul]
 
 /-- Scaling fixes the zero vector. -/
 theorem scale_zero (w : ℕ → ℝ) : scale w 0 = 0 :=
-  V.ext' fun k => by simp
+  V.ext' fun k => by simp only [scale_coord, coord_zero, mul_zero]
 
 /-- Coordinatewise multiplication, jointly in the multiplier and the vector, is continuous as
 soon as the multipliers are locally bounded and each coordinate of them is locally constant. -/
@@ -1547,7 +1553,7 @@ theorem continuous_scale {X : Type*} [TopologicalSpace X] (w : X → ℕ → ℝ
     have hwk : w x k * y₀.coord k = w x₀ k * y₀.coord k := by
       by_cases hk : k < N
       · rw [hl k (Finset.mem_range.2 hk)]
-      · simp [V.coord, hN k (not_lt.1 hk)]
+      · simp only [V.coord, hN k (not_lt.1 hk), mul_zero]
     have hy := BoundedContinuousFunction.dist_coe_le_dist (f := (y : ℕ →ᵇ ℝ)) (g := y₀) k
     rw [Real.dist_eq] at hy
     change dist ((scale (w x) y).coord k) ((scale (w x₀) y₀).coord k) ≤ _
@@ -1591,7 +1597,7 @@ theorem abs_mult_le (s a : S) (k : ℕ) : |mult s a k| ≤ 1 := by
   split_ifs
   · rw [abs_of_pos (by positivity), div_le_one (by positivity)]
     linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
-  · simp
+  · simp only [abs_one, Std.le_refl]
 
 /-- For fixed `s`, the inverse multipliers are bounded, since `s` lies in at most one piece. -/
 theorem invMult_bounded (s : S) : ∃ B, ∀ a k, |invMult s a k| ≤ B := by
@@ -1656,24 +1662,24 @@ noncomputable def rdiv (p q : G) : G := (p.1 - q.1, p.2 - scale (mult (p.1 - q.1
 /-- `mul (rdiv a b) b = a`. -/
 theorem mul_rdiv (a b : G) : mul (rdiv a b) b = a := by
   obtain ⟨a₁, a₂⟩ := a
-  simp [mul, rdiv]
+  simp only [mul, rdiv, sub_add_cancel]
 
 /-- `rdiv a b` is the only solution of `mul x b = a`. -/
 theorem eq_rdiv_of_mul_eq {a b x : G} (h : mul x b = a) : x = rdiv a b := by
   subst h
   obtain ⟨x₁, x₂⟩ := x
-  simp [mul, rdiv]
+  simp only [rdiv, mul, add_sub_cancel_right]
 
 /-- `mul b (ldiv b a) = a`. -/
 theorem mul_ldiv (a b : G) : mul b (ldiv b a) = a := by
   obtain ⟨a₁, a₂⟩ := a
-  simp [mul, ldiv, scale_scale (mult_mul_invMult _ _)]
+  simp only [mul, ldiv, add_sub_cancel, scale_scale (mult_mul_invMult _ _)]
 
 /-- `ldiv b a` is the only solution of `mul b x = a`. -/
 theorem eq_ldiv_of_mul_eq {a b x : G} (h : mul b x = a) : x = ldiv b a := by
   subst h
   obtain ⟨x₁, x₂⟩ := x
-  simp [mul, ldiv, scale_scale (invMult_mul_mult _ _)]
+  simp only [ldiv, mul, add_sub_cancel_left, scale_scale (invMult_mul_mult _ _)]
 
 /-- The multiplication is jointly continuous. -/
 theorem continuous_mul' : Continuous (fun p : G × G => mul p.1 p.2) := by
@@ -1721,7 +1727,7 @@ theorem tendsto_c : Tendsto c atTop (𝓝 0) := by
   refine tendsto_pi_nhds.2 fun j => tendsto_const_nhds.congr' ?_
   filter_upwards [eventually_gt_atTop j] with n hn
   have : j ≠ n := by omega
-  simp [c, this]
+  simp only [Pi.zero_apply, c, ne_eq, this, not_false_eq_true, Pi.single_eq_of_ne]
 
 /-- The vectors `H (c n) (c n) (e n) = e n / (n + 2)` tend to `0`. -/
 theorem tendsto_scale_unitVec :
@@ -1744,7 +1750,7 @@ theorem tendsto_scale_unitVec :
     rw [abs_of_pos (by positivity)]
     gcongr
     norm_num
-  · have : (unitVec n).coord k = 0 := by simp [unitVec, Pi.single_eq_of_ne hk]
+  · have : (unitVec n).coord k = 0 := by simp only [unitVec, ofFin_coord, Pi.single_eq_of_ne hk]
     rw [this, mul_zero, abs_zero]
     positivity
 
@@ -1757,16 +1763,16 @@ theorem not_continuous_ldiv : ¬ Continuous (fun p : G × G => ldiv p.1 p.2) := 
       (tendsto_c.prodMk_nhds tendsto_scale_unitVec)
   have h := (continuous_snd.tendsto _).comp ((hc.tendsto _).comp hu)
   have e1 : ∀ n, (ldiv (c n, 0) (c n, scale (mult (c n) (c n)) (unitVec n))).2 = unitVec n :=
-    fun n => by simp [ldiv, scale_scale (invMult_mul_mult _ _)]
+    fun n => by simp only [ldiv, sub_self, sub_zero, scale_scale (invMult_mul_mult _ _)]
   have e0 : (ldiv ((0 : S), (0 : V)) ((0 : S), (0 : V))).2 = 0 := by
-    simp [ldiv, scale_zero]
+    simp only [ldiv, sub_self, scale_zero]
   simp only [Function.comp_def, e1, e0] at h
   obtain ⟨n, hn⟩ := (Metric.tendsto_atTop.1 h) 1 one_pos
   have h1 := BoundedContinuousFunction.dist_coe_le_dist (f := (unitVec n : ℕ →ᵇ ℝ))
     (g := ((0 : V) : ℕ →ᵇ ℝ)) n
   have h2 : dist ((unitVec n : ℕ →ᵇ ℝ) n) (((0 : V) : ℕ →ᵇ ℝ) n) = 1 := by
     change dist ((unitVec n).coord n) ((0 : V).coord n) = 1
-    simp [unitVec]
+    simp only [unitVec, ofFin_coord, Pi.single_eq_same, coord_zero, dist_zero_right, norm_one]
   rw [← Subtype.dist_eq] at h1
   linarith [hn n le_rfl]
 
@@ -1807,7 +1813,7 @@ theorem exists_open_orbit_map {X : Type} [TopologicalSpace X] [CompactSpace X] [
   have ho : Continuous O := NonemptyCompacts.continuous_singleton.sup
     (NonemptyCompacts.continuous_singleton.comp hr)
   have hmem (x y : X) : x ∈ O y ↔ x = y ∨ x = r y := Iff.rfl
-  have hor (x : X) : O (r x) = O x := by simp [O, hi x, sup_comm]
+  have hor (x : X) : O (r x) = O x := by simp only [hi x, sup_comm, O]
   let f := rangeFactorization O
   have hf : Continuous f := ho.subtype_mk _
   have hs : Function.Surjective f := rangeFactorization_surjective

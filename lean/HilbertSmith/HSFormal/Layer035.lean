@@ -82,8 +82,8 @@ def tensorCoord (M : AsymptoticObject π X) (i : ℕ) :
   toFun b := (ρ (π i b.2) ((tensorIdx Q (M.rank i)).symm b.1).2,
     ((tensorIdx Q (M.rank i)).symm b.1).1, b.2)
   invFun a := (tensorIdx Q (M.rank i) (a.2.1, (ρ (π i a.2.2)).symm a.1), a.2.2)
-  left_inv b := by simp
-  right_inv a := by simp
+  left_inv b := by simp only [Equiv.symm_apply_apply, Prod.mk.eta, Equiv.apply_symm_apply]
+  right_inv a := by simp only [Equiv.symm_apply_apply, Equiv.apply_symm_apply, Prod.mk.eta]
 
 omit [PseudoEMetricSpace X] in
 theorem fullLabel_tensorObj (M : AsymptoticObject π X) (i : ℕ)
@@ -100,7 +100,8 @@ omit [MulAction H X] [PseudoEMetricSpace X] in
 theorem tensorMatrix_apply (u : Family M N) (i : ℕ) (b' b) :
     tensorMatrix ρ u i b' b = if (tensorCoord ρ N i b').1 = (tensorCoord ρ M i b).1 then
       u i (tensorCoord ρ N i b').2 (tensorCoord ρ M i b).2 else 0 := by
-  simp [tensorMatrix, Matrix.one_apply]
+  simp only [tensorMatrix, submatrix_apply, kroneckerMap_apply, Matrix.one_apply, ite_mul, one_mul,
+      zero_mul]
 
 omit [MulAction H X] [PseudoEMetricSpace X] in
 theorem isEquivariant_tensorMatrix {u : Family M N} (hu : ∀ i, IsEquivariant (u i)) (i : ℕ) :
@@ -330,7 +331,7 @@ def transpose {A B : ExteriorCategory π Z} (φ : A ⟶ B) : B ⟶ A :=
   Quot.liftOn φ (fun f ↦ functor.map (AsymptoticCategory.transpose f)) fun f g h ↦ by
     rw [HomRel.compClosure_eq_self] at h
     exact (functor_map_eq_iff _ _).mpr (by
-      simpa [AsymptoticCategory.transpose_sub] using AsymptoticCategory.inIdeal_transpose h)
+      simpa only [AsymptoticCategory.transpose_sub] using AsymptoticCategory.inIdeal_transpose h)
 
 @[simp]
 theorem transpose_functor_map {A B : AsymptoticCategory π X} (φ : A ⟶ B) :
@@ -601,7 +602,7 @@ variable {M N : AsymptoticObject π X}
 def sumEmb (M : AsymptoticObject π X) (q : Q) : OrbitEmbedding M (M.tensorObj Q) where
   toFun i k := tensorIdx Q (M.rank i) (k, q)
   injective _ _ _ h := congrArg Prod.fst ((tensorIdx Q _).injective h)
-  label_toFun _ _ := by simp
+  label_toFun _ _ := by simp only [Equiv.symm_apply_apply]
 
 omit [MulAction H X] [PseudoEMetricSpace X] [∀ i, Fintype (G i)] in
 theorem mem_range_sumEmb (M : AsymptoticObject π X) (q : Q) (i : ℕ)
@@ -609,7 +610,7 @@ theorem mem_range_sumEmb (M : AsymptoticObject π X) (q : Q) (i : ℕ)
     r ∈ Set.range ((M.sumEmb q).toFun i) ↔ ((tensorIdx Q (M.rank i)).symm r).2 = q := by
   constructor
   · rintro ⟨k, rfl⟩
-    simp [sumEmb]
+    simp only [sumEmb, Equiv.symm_apply_apply]
   · intro h
     exact ⟨((tensorIdx Q (M.rank i)).symm r).1, by simp [sumEmb, ← h]⟩
 
@@ -625,7 +626,7 @@ theorem sumEmb_incl_proj (M : AsymptoticObject π X) (q q' : Q) :
   · subst h
     exact OrbitEmbedding.incl_proj _
   · refine OrbitEmbedding.incl_proj_eq_zero _ _ fun i k k' hkk' ↦ h ?_
-    simpa [sumEmb] using congrArg Prod.snd ((tensorIdx Q _).injective hkk')
+    simpa only using congrArg Prod.snd ((tensorIdx Q _).injective hkk')
 
 theorem sum_val {ι : Type*} (s : Finset ι) (f : ι → (M ⟶ N)) (i : ℕ) :
     (∑ q ∈ s, f q).1 i = ∑ q ∈ s, (f q).1 i :=
@@ -636,7 +637,9 @@ theorem sum_sumEmb_proj_incl (M : AsymptoticObject π X) :
   refine hom_ext fun i ↦ ?_
   simp only [OrbitEmbedding.proj_incl, sum_val]
   ext b' b
-  simp [Matrix.sum_apply, diagonal_apply, Matrix.one_apply, exists_sumEmb_eq_iff]
+  simp only [Set.mem_range, exists_sumEmb_eq_iff, diagProj_val, Matrix.sum_apply, diagonal_apply,
+      Finset.sum_ite_irrel, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Finset.sum_const_zero,
+      id_val, Matrix.one_apply]
 
 theorem sumEmb_incl_tensorHom_proj (f : M ⟶ N) (q q' : Q) :
     (M.sumEmb q).incl ≫ tensorHom 1 f ≫ (N.sumEmb q').proj = if q = q' then f else 0 := by
@@ -646,8 +649,12 @@ theorem sumEmb_incl_tensorHom_proj (f : M ⟶ N) (q q' : Q) :
   ext b' b
   split_ifs with h
   · subst h
-    simp [tensorMatrix_apply, tensorCoord, OrbitEmbedding.basisMap, sumEmb]
-  · simp [tensorMatrix_apply, tensorCoord, OrbitEmbedding.basisMap, sumEmb, Ne.symm h]
+    simp only [sumEmb, submatrix_apply, OrbitEmbedding.basisMap, tensorMatrix_apply, tensorCoord,
+        MonoidHom.one_apply, Equiv.Perm.coe_one, id_eq, Equiv.coe_fn_mk, Equiv.symm_apply_apply,
+        Prod.mk.eta, ↓reduceIte]
+  · simp only [sumEmb, submatrix_apply, OrbitEmbedding.basisMap, tensorMatrix_apply, tensorCoord,
+      MonoidHom.one_apply, Equiv.Perm.coe_one, id_eq, Equiv.coe_fn_mk, Equiv.symm_apply_apply,
+      Prod.mk.eta, Ne.symm h, ↓reduceIte, zero_val, Matrix.zero_apply]
 
 theorem tensorHom_comp_sumEmb_proj (f : M ⟶ N) (q : Q) :
     tensorHom 1 f ≫ (N.sumEmb q).proj = (M.sumEmb q).proj ≫ f := by
@@ -660,8 +667,8 @@ theorem tensorHom_comp_sumEmb_proj (f : M ⟶ N) (q : Q) :
         simp only [Preadditive.sum_comp, Category.assoc]
     _ = (M.sumEmb q).proj ≫ f := by
         rw [Finset.sum_eq_single q (fun q' _ h ↦ by simp [sumEmb_incl_tensorHom_proj, h])
-          (by simp)]
-        simp [sumEmb_incl_tensorHom_proj]
+          (by simp only [Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff])]
+        simp only [sumEmb_incl_tensorHom_proj, ↓reduceIte]
 
 theorem sumEmb_incl_comp_tensorHom (f : M ⟶ N) (q : Q) :
     (M.sumEmb q).incl ≫ tensorHom 1 f = f ≫ (N.sumEmb q).incl := by
@@ -674,8 +681,8 @@ theorem sumEmb_incl_comp_tensorHom (f : M ⟶ N) (q : Q) :
         simp only [Preadditive.comp_sum, Category.assoc]
     _ = f ≫ (N.sumEmb q).incl := by
         rw [Finset.sum_eq_single q (fun q' _ h ↦ by simp [sumEmb_incl_tensorHom_proj, Ne.symm h])
-          (by simp)]
-        simp [sumEmb_incl_tensorHom_proj]
+          (by simp only [Finset.mem_univ, not_true_eq_false, Category.assoc, IsEmpty.forall_iff])]
+        simp only [sumEmb_incl_tensorHom_proj, ↓reduceIte]
 
 end AsymptoticObject
 
@@ -881,14 +888,16 @@ def sheetPerm (i : ℕ) : Equiv.Perm (Fin ((M.tensorObj H).rank i)) where
     (c (M.label i ((tensorIdx H (M.rank i)).symm r).1))⁻¹ * ((tensorIdx H (M.rank i)).symm r).2)
   invFun r := tensorIdx H (M.rank i) (((tensorIdx H (M.rank i)).symm r).1,
     c (M.label i ((tensorIdx H (M.rank i)).symm r).1) * ((tensorIdx H (M.rank i)).symm r).2)
-  left_inv r := by simp
-  right_inv r := by simp
+  left_inv r := by simp only [Equiv.symm_apply_apply, mul_inv_cancel_left, Prod.mk.eta,
+      Equiv.apply_symm_apply]
+  right_inv r := by simp only [Equiv.symm_apply_apply, inv_mul_cancel_left, Prod.mk.eta,
+      Equiv.apply_symm_apply]
 
 /-- (6.2) as a label-preserving permutation of the orbits of `τ ⊗ M`. -/
 def sheetEmb : OrbitEmbedding (M.tensorObj H) (M.tensorObj H) where
   toFun i := M.sheetPerm c i
   injective i := (M.sheetPerm c i).injective
-  label_toFun i r := by simp [tensorObj, sheetPerm]
+  label_toFun i r := by simp only [tensorObj, sheetPerm, Equiv.coe_fn_mk, Equiv.symm_apply_apply]
 
 theorem sheetEmb_proj_incl : (M.sheetEmb c).proj ≫ (M.sheetEmb c).incl = 𝟙 _ := by
   rw [OrbitEmbedding.proj_incl, ← diagProj_true]

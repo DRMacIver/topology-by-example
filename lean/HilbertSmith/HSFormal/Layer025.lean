@@ -115,7 +115,7 @@ theorem diagProj_nearPred_supportDist (M : AsymptoticObject π X) :
   rw [← diagProj_true]
   congr
   funext i k
-  simpa [nearPred] using orbitDist_le_supportDist i k
+  simpa only [nearPred, eq_iff_iff, iff_true] using orbitDist_le_supportDist i k
 
 /-- Absorption: rows reached from `E_t` by `f` lie in `E_r` when `t + prop f ≤ r`. -/
 theorem diagProj_comp_diagProj_of_le {M N : AsymptoticObject π X} (f : M ⟶ N)
@@ -128,11 +128,11 @@ theorem diagProj_comp_diagProj_of_le {M N : AsymptoticObject π X} (f : M ⟶ N)
   simp only [diagonal_mul, mul_diagonal]
   by_cases ha : M.nearPred S t i a.1
   · by_cases hca : f.1 i c a = 0
-    · simp [hca]
+    · simp only [hca, mul_zero, mul_ite, mul_one, ite_self]
     · have hc : N.nearPred S r i c.1 :=
         (orbitDist_target_le f i c a hca).trans ((add_le_add ha le_rfl).trans (h i))
-      simp [ha, hc]
-  · simp [ha]
+      simp only [hc, ↓reduceIte, one_mul, ha, mul_one]
+  · simp only [ite_mul, one_mul, zero_mul, ha, ↓reduceIte, mul_zero]
 
 /-- Absorption: columns reaching `E_t` through `f` lie in `E_r` when `t + prop f ≤ r`. -/
 theorem diagProj_comp_diagProj_of_le' {M N : AsymptoticObject π X} (f : M ⟶ N)
@@ -145,11 +145,11 @@ theorem diagProj_comp_diagProj_of_le' {M N : AsymptoticObject π X} (f : M ⟶ N
   simp only [diagonal_mul, mul_diagonal]
   by_cases hc : N.nearPred S t i c.1
   · by_cases hca : f.1 i c a = 0
-    · simp [hca]
+    · simp only [hca, mul_zero, mul_ite, mul_one, ite_self]
     · have ha : M.nearPred S r i a.1 :=
         (orbitDist_source_le f i c a hca).trans ((add_le_add hc le_rfl).trans (h i))
-      simp [ha, hc]
-  · simp [hc]
+      simp only [hc, ↓reduceIte, one_mul, ha, mul_one]
+  · simp only [hc, ↓reduceIte, zero_mul, mul_ite, mul_one, mul_zero, ite_self]
 
 omit [∀ i, Fintype (G i)] in
 theorem isSupported_restrict_nearPred (M : AsymptoticObject π X) {r : ℕ → ℝ≥0∞}
@@ -157,7 +157,7 @@ theorem isSupported_restrict_nearPred (M : AsymptoticObject π X) {r : ℕ → �
   refine tendsto_zero_of_le hr fun i ↦ iSup_le fun b ↦ ?_
   have hb : (M.restrict (M.nearPred S r)).fullLabel i b =
       M.fullLabel i ((M.restrictEmb (M.nearPred S r)).toFun i b.1, b.2) := by
-    simp [fullLabel, (M.restrictEmb _).label_toFun]
+    simp only [fullLabel, (M.restrictEmb _).label_toFun]
   rw [hb]
   exact (infEDist_le_orbitDist i _ b.2).trans
     ((M.mem_range_restrictEmb (M.nearPred S r) i _).mp ⟨b.1, rfl⟩)
@@ -280,7 +280,7 @@ def supportFiltration : KaroubiFiltration (supportProperty (π := π) S) where
     have h4 : ∀ i, propSeq _ _ inr.1 i ≤ ε i := fun i ↦ le_max_right _ _ |>.trans (le_max_right _ _)
     constructor
     · rintro _ ⟨t, ht, rfl⟩
-      have hr : Tendsto (t + ε) atTop (𝓝 0) := by simpa [Pi.add_def] using ht.add hε
+      have hr : Tendsto (t + ε) atTop (𝓝 0) := by simpa only [Pi.add_def, add_zero] using ht.add hε
       refine ⟨_, ⟨t + ε, hr, rfl⟩, _, ⟨t + ε, hr, rfl⟩, ?_, ?_⟩
       · have ha := idem_absorb (S := S) (A := b.pt) (B := A) fst (t := t) (r := t + ε)
           fun i ↦ add_le_add le_rfl (h1 i)
@@ -302,7 +302,7 @@ def supportFiltration : KaroubiFiltration (supportProperty (π := π) S) where
           htot, Category.id_comp]
     · rintro _ ⟨r, hr, rfl⟩ _ ⟨r', hr', rfl⟩
       have hs : Tendsto ((r ⊔ r') + ε) atTop (𝓝 0) := by
-        simpa [Pi.add_def, Pi.sup_def] using (hr.max hr').add hε
+        simpa only [Pi.sup_def, Pi.add_def, max_self, add_zero] using (hr.max hr').add hε
       refine ⟨_, ⟨(r ⊔ r') + ε, hs, rfl⟩, ?_, ?_⟩
       · have ha := idem_absorb (S := S) (A := A) (B := b.pt) inl (t := r) (r := (r ⊔ r') + ε)
           fun i ↦ add_le_add le_sup_left (h3 i)
@@ -391,7 +391,7 @@ include hjeq
 omit [∀ i, Fintype (G i)] [PseudoEMetricSpace X] [PseudoEMetricSpace Y] in
 theorem fullLabel_push (M : AsymptoticObject π Y) (i : ℕ) (b : Fin ((M.push j).rank i) × G i) :
     (M.push j).fullLabel i b = j (M.fullLabel i b) := by
-  simp [fullLabel, push, hjeq]
+  simp only [fullLabel, push, hjeq]
 
 include hj in
 omit [∀ i, Fintype (G i)] in
@@ -616,9 +616,9 @@ theorem f_ne_infty_iff {x : M} : d.f x ≠ ∞ ↔ x ∈ d.Ω ∧ ‖d.F₀ x‖
 /-- `f` is `H`-invariant. -/
 theorem f_vadd {h : ℤ_[p]} (hh : h ∈ d.H) (x : M) : d.f (h +ᵥ x) = d.f x := by
   by_cases hx : x ∈ d.Ω
-  · simp [f, hx, (d.vadd_mem_Ω_iff hh).2 hx, d.F₀_vadd hh]
+  · simp only [f, (d.vadd_mem_Ω_iff hh).2 hx, ↓reduceIte, d.F₀_vadd hh, hx]
   · have hx' : h +ᵥ x ∉ d.Ω := fun h' => hx ((d.vadd_mem_Ω_iff hh).1 h')
-    simp [f, hx, hx']
+    simp only [f, hx', ↓reduceIte, hx]
 
 theorem mem_Zplus_of_F₀_eq_zero {x : M} (hx : x ∈ d.Ω) (h0 : d.F₀ x = 0) : x ∈ d.Zplus :=
   ⟨hx, by simp [h0, d.ρplus_pos.le]⟩
@@ -755,14 +755,15 @@ theorem fhat_infty : d.fhat ∞ = ∞ := rfl
 
 theorem fhat_coe (v : EuclideanSpace ℝ (Fin n)) :
     d.fhat v = if ‖v‖ < 2 then pinch d.ρ (d.F₀ (d.φ.symm v)) else ∞ := by
-  simp [fhat, chartHomotopy, chartHomotopyFun]
+  simp only [fhat, chartHomotopy, chartHomotopyFun, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+      Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero, elim_some]
 
 /-- `fhat` is `f` read in the chart, and `∞` off the chart. -/
 theorem fhat_coe_of_mem_target {v : EuclideanSpace ℝ (Fin n)} (hv : v ∈ d.φ.target) :
     d.fhat v = d.f (d.φ.symm v) := by
   rw [fhat_coe]
   split_ifs with h2
-  · simp [f, d.symm_mem_Ω h2]
+  · simp only [f, d.symm_mem_Ω h2, ↓reduceIte]
   · by_contra hne
     have h := (d.mem_of_f_ne_infty (Ne.symm hne)).2
     rw [d.φ.right_inv hv] at h
@@ -780,7 +781,7 @@ def homotopy76 : d.fhat.HomotopyRel (pinchMap d.ρ_pos) {∞} where
       change d.chartHomotopyFun (1, v) = pinch d.ρ v
       unfold chartHomotopyFun
       split_ifs with h2
-      · simp
+      · simp only [Icc.coe_one, sub_self, zero_smul, one_smul, zero_add]
       · have h2' : 2 ≤ ‖v‖ := not_lt.1 h2
         exact (pinch_of_le (by linarith [d.ρ_add_two_D_lt, d.D_nonneg])).symm
   prop' t z hz := by
@@ -826,7 +827,7 @@ theorem continuous_f : Continuous d.f := by
   by_cases hx : x ∈ d.Ω
   · have hev : (fun y => pinch d.ρ (d.F₀ y)) =ᶠ[𝓝 x] d.f := by
       filter_upwards [d.isOpen_Ω.mem_nhds hx] with y hy
-      simp [f, hy]
+      simp only [f, hy, ↓reduceIte]
     exact ((continuous_pinch d.ρ_pos).continuousAt.comp
       (d.continuousOn_F₀.continuousAt (d.isOpen_Ω.mem_nhds hx))).congr hev
   · have hxK : x ∉ K := fun hxK => hx (d.mem_Ω_of_norm_lt hxK.1

@@ -105,7 +105,7 @@ theorem exists_θ_eq {c : ℚ} (hc0 : 0 < c) (hc1 : c < 1) (F : Finset ℕ) :
     rw [show range enum = range exists_enum.choose from rfl, ← exists_enum.choose_spec]
     exact ⟨hc0, hc1⟩
   obtain ⟨k, rfl⟩ := h
-  refine ⟨Nat.pair k (F.sup id + 1), fun hmem ↦ ?_, by simp [θ, Nat.unpair_pair]⟩
+  refine ⟨Nat.pair k (F.sup id + 1), fun hmem ↦ ?_, by simp only [θ, Nat.unpair_pair]⟩
   have h1 := Finset.le_sup (f := id) hmem
   have h2 := Nat.right_le_pair k (F.sup id + 1)
   simp only [id] at h1
@@ -182,11 +182,12 @@ noncomputable def zK (k n : ℕ) : KDcpo :=
   ⟨zProf k n, (Set.finite_singleton k).subset fun i hi ↦ by
     by_contra hik
     rw [mem_singleton_iff] at hik
-    exact hi (by simp [zProf, hik])⟩
+    exact hi (by simp only [zProf, hik, ↓reduceIte])⟩
 
-theorem zK_self (k n : ℕ) : (zK k n).val k = n := by simp [zK, zProf]
+theorem zK_self (k n : ℕ) : (zK k n).val k = n := by simp only [ne_eq, zK, zProf, ↓reduceIte]
 
-theorem zK_ne {k n i : ℕ} (h : i ≠ k) : (zK k n).val i = ⊤ := by simp [zK, zProf, h]
+theorem zK_ne {k n i : ℕ} (h : i ≠ k) : (zK k n).val i = ⊤ := by simp only [ne_eq, zK, zProf, h,
+    ↓reduceIte]
 
 /-- The profile `a` with its value at `i` replaced by `n`. -/
 noncomputable def upd (a : KDcpo) (i n : ℕ) : KDcpo :=
@@ -196,10 +197,11 @@ noncomputable def upd (a : KDcpo) (i n : ℕ) : KDcpo :=
     · refine Or.inr ?_
       exact (by simpa [Function.update, hji] using hj : a.val j ≠ ⊤)⟩
 
-theorem upd_self (a : KDcpo) (i n : ℕ) : (upd a i n).val i = n := by simp [upd]
+theorem upd_self (a : KDcpo) (i n : ℕ) : (upd a i n).val i = n := by simp only [ne_eq, upd,
+    Function.update_self]
 
 theorem upd_ne {a : KDcpo} {i j : ℕ} (n : ℕ) (h : j ≠ i) : (upd a i n).val j = a.val j := by
-  simp [upd, h]
+  simp only [ne_eq, upd, h, not_false_eq_true, Function.update_of_ne]
 
 /-! ### Row data and private coordinates -/
 
@@ -264,9 +266,9 @@ noncomputable def rowK (τ : Tau) (n : ℕ) : KDcpo :=
     obtain ⟨⟨hb, hH⟩, hk⟩ := hni
     apply hi
     have hb' : τ.b.val i = ⊤ := KDcpo.not_mem_supp.1 hb
-    have hu : uProf τ.a τ.H n i = ⊤ := by simp [uProf, show i ∉ τ.H from hH]
-    have hz : zProf (priv τ) n i = ⊤ := by simp [zProf, show i ≠ priv τ from hk]
-    simp [hb', hu, hz]⟩
+    have hu : uProf τ.a τ.H n i = ⊤ := by simp only [uProf, show i ∉ τ.H from hH, ↓reduceIte]
+    have hz : zProf (priv τ) n i = ⊤ := by simp only [zProf, show i ≠ priv τ from hk, ↓reduceIte]
+    simp only [ne_eq, hb', hu, hz, min_self]⟩
 
 /-- The height of `row τ n`: `(n + 1)/(n + 2) · r`. -/
 noncomputable def rowH (τ : Tau) (n : ℕ) : Qr :=
@@ -281,7 +283,7 @@ noncomputable def row (τ : Tau) (n : ℕ) : X := (rowK τ n, toI (rowH τ n))
 
 /-- The row takes the value `n` at its private coordinate (Chen–He (21)). -/
 theorem rowK_priv (τ : Tau) (n : ℕ) : (rowK τ n).val (priv τ) = n := by
-  simp [rowK, uProf, zProf, b_priv, priv_notMem_H]
+  simp only [ne_eq, rowK, uProf, zProf, b_priv, priv_notMem_H, ↓reduceIte, le_top, inf_of_le_right]
 
 theorem rowK_le_b (τ : Tau) (n : ℕ) : rowK τ n ≤ τ.b := KDcpo.le_def.2 fun _ ↦ min_le_left _ _
 
@@ -348,7 +350,8 @@ theorem isLUB_row {τ : Tau} (hba : τ.b ≤ τ.a) {N : Set ℕ} (hN : ∀ m, �
     obtain ⟨m, hm⟩ := exists_nat_gt ((τ.r.val : ℝ) / (τ.r.val - u.2.val))
     have h1 : ((rowH τ m).val : ℝ) ≤ u.2.val := (hall m).2
     have h2 : ((rowH τ m).val : ℝ) = ((m : ℝ) + 1) / (m + 2) * τ.r.val := by
-      simp [rowH]
+      simp only [rowH, Rat.cast_mul, Rat.cast_div, Rat.cast_add, Rat.cast_natCast, Rat.cast_one,
+          Rat.cast_ofNat]
     rw [h2] at h1
     have hd : (0 : ℝ) < τ.r.val - u.2.val := by linarith
     rw [div_lt_iff₀ hd] at hm
@@ -399,7 +402,7 @@ theorem InP.cert {x : X} (hx : InP x) : (∃ i, MarkerAt x i) ∨ ∃ k, RowAt x
 
 theorem MarkerAt.mem_supp {x : X} {i : ℕ} (h : MarkerAt x i) : i ∈ x.1.supp := by
   obtain ⟨n, hn, -⟩ := h
-  simp [KDcpo.supp, hn]
+  simp only [KDcpo.supp, ne_eq, mem_ofPred_eq, hn, ENat.natCast_ne_top, not_false_eq_true]
 
 theorem RowAt.mem_supp {x : X} {k : ℕ} (h : RowAt x k) : k ∈ x.1.supp := by
   obtain ⟨τ, n, rfl, -, -, rfl⟩ := h
@@ -497,7 +500,7 @@ variable (C : CoordSystem A) [Countable A]
 
 /-- The marker profile with value `e i` at `r` and `⊤` elsewhere is retained. -/
 theorem ret_single (r i : ℕ) : C.Ret (single r (C.e i)) :=
-  .marker r i (by simp [single_val])
+  .marker r i (by simp only [single_val, ↓reduceIte])
 
 /-- **Chen–He, Theorem 6.7.** The retained set is closed under directed suprema. -/
 theorem dirSupClosed_retained : DirSupClosed C.retained := by
@@ -606,7 +609,7 @@ theorem lifting_retained (E : Set (WithBot (Profile A))) (hne : E.Nonempty)
   induction p using WithBot.recBotCoe with
   | bot =>
     obtain ⟨e, he⟩ := hne
-    exact ⟨{⊥}, by simpa using C.bot_mem_retained, singleton_nonempty _,
+    exact ⟨{⊥}, by simpa only [singleton_subset_iff] using C.bot_mem_retained, singleton_nonempty _,
       directedOn_singleton _, isLUB_singleton, fun b hb ↦ ⟨e, he, by rw [hb]; exact bot_le⟩⟩
   | coe q =>
   rw [C.coe_mem_retained] at hp
@@ -658,7 +661,7 @@ theorem dense_retained (x : WithBot (Profile A)) (G : Set (WithBot (Profile A)))
   let r := priv ((a, ∅) : Key A)
   have har : a.val r = ⊤ := val_priv ((a, ∅) : Key A)
   have hc : ∀ n, (↑(a.update r (C.e n)) : WithBot (Profile A)) ∈ G := fun n ↦
-    hP _ (C.coe_mem_retained.2 (.marker r n (by simp [update_val])))
+    hP _ (C.coe_mem_retained.2 (.marker r n (by simp only [update_val, update_self])))
       (WithBot.coe_le_coe.2 fun s ↦ by
         by_cases hs : s = r
         · subst hs; rw [har]; exact le_top
@@ -783,7 +786,7 @@ theorem isDcpo_X : IsDcpo X := by
 theorem exists_le_of_le_biSup {α : Type*} {s : Set α} (hs : s.Nonempty) (g : α → ℕ∞) {m : ℕ}
     (hm : (m : ℕ∞) ≤ ⨆ a ∈ s, g a) : ∃ a ∈ s, (m : ℕ∞) ≤ g a := by
   cases m with
-  | zero => obtain ⟨a, ha⟩ := hs; exact ⟨a, ha, by simp⟩
+  | zero => obtain ⟨a, ha⟩ := hs; exact ⟨a, ha, by simp only [CharP.cast_eq_zero, zero_le]⟩
   | succ k =>
     have hk : (k : ℕ∞) < ⨆ a ∈ s, g a :=
       lt_of_lt_of_le (by exact_mod_cast Nat.lt_succ_self k) hm
@@ -827,7 +830,7 @@ theorem rowAt_of_cert {p : X} {k : ℕ} (h : cert p = (false, k)) : RowAt p k :=
   split_ifs at h with h1 h2
   · cases h
   · cases h; exact h2.choose_spec
-  · simp at h
+  · simp only [Prod.mk.injEq, Bool.true_eq_false, false_and] at h
 
 /-! ### Closure under directed suprema -/
 
@@ -1081,7 +1084,7 @@ theorem exists_not_le_PSet (q : PSet) : ∃ q' : PSet, ¬ q' ≤ q := by
   obtain ⟨r, hr⟩ := Set.Infinite.exists_notMem_finset Set.infinite_univ
     q.val.1.supp_finite.toFinset
   refine ⟨⟨(zK r 0, toI (βq r 0)), InP.marker _ r 0 (zK_self r 0)⟩, fun hle ↦ ?_⟩
-  have hsr : s ≠ r := fun h ↦ hr.2 (by rw [← h]; simpa using hs)
+  have hsr : s ≠ r := fun h ↦ hr.2 (by rw [← h]; simpa only [Finite.mem_toFinset] using hs)
   have h := KDcpo.le_def.1 (show (zK r 0, toI (βq r 0)) ≤ q.val from hle).1 s
   rw [zK_ne hsr] at h
   exact hs (top_unique h)
@@ -1244,7 +1247,8 @@ instance : Countable (LowerSet Rado) := by
       dite_eq_left_of_eq_true (eq_true h')
     rw [e1, e2, Option.some_inj] at hLL'
     have hlen : h.choose.n + 1 = h'.choose.n + 1 := by
-      simpa using congrArg List.length hLL'
+      simpa only [Nat.add_right_cancel_iff, List.length_map,
+          List.length_range] using congrArg List.length hLL'
     have hrow : ∀ i, i < h.choose.n + 1 → rowLen L i = rowLen L' i := fun i hi ↦ by
       have := congrArg (fun l ↦ l[i]?) hLL'
       simp only [List.getElem?_map, List.getElem?_range hi,
@@ -1346,17 +1350,19 @@ private theorem lt_iff {A : Set ℝ} (x y : HattoriCompCarrier A) :
     hattoriCompLt A x y ↔
       valK x < valK y ∨ (valK x = valK y ∧ ¬rightK x ∧ rightK y) := by
   rcases x with _ | (_ | x) <;> rcases y with _ | (_ | y)
-  · simp [hattoriCompLt, valK]
-  · simp [hattoriCompLt, valK]
-  · simp [hattoriCompLt, valK, (scale_mem y.val.1).1]
-  · simp [hattoriCompLt, valK]
-  · simp [hattoriCompLt, valK]
+  · simp only [hattoriCompLt, valK, lt_self_iff_false, not_and_self, and_false, or_self]
+  · simp only [hattoriCompLt, valK, zero_lt_one, zero_ne_one, false_and, or_false]
+  · simp only [hattoriCompLt, valK, (scale_mem y.val.1).1, true_or]
+  · simp only [hattoriCompLt, valK, one_ne_zero, false_and, or_false, false_iff, not_lt,
+      zero_le_one]
+  · simp only [hattoriCompLt, valK, lt_self_iff_false, not_and_self, and_false, or_self]
   · have hy := (scale_mem y.val.1).2
-    simp [hattoriCompLt, valK, hy.not_gt, hy.ne']
+    simp only [hattoriCompLt, valK, hy.not_gt, hy.ne', false_and, or_self]
   · have hx := (scale_mem x.val.1).1
-    simp [hattoriCompLt, valK, hx.not_gt, hx.ne']
-  · simp [hattoriCompLt, valK, (scale_mem x.val.1).2]
-  · simp [hattoriCompLt, valK, rightK, scale_mono.lt_iff_lt, scale_mono.injective.eq_iff]
+    simp only [hattoriCompLt, valK, hx.not_gt, hx.ne', false_and, or_self]
+  · simp only [hattoriCompLt, valK, (scale_mem x.val.1).2, true_or]
+  · simp only [hattoriCompLt, valK, scale_mono.lt_iff_lt, scale_mono.injective.eq_iff, rightK,
+      Bool.not_eq_true]
 
 private theorem lt_cases {A : Set ℝ} (x y : HattoriCompCarrier A) (h : x ≠ y) :
     hattoriCompLt A x y ∨ hattoriCompLt A y x := by
@@ -1454,7 +1460,8 @@ theorem compact_equiv (hY : NoEventuallyConst Y) :
     intro x
     obtain ⟨p, hp⟩ := label_onto x
     refine ⟨p, by_contra fun hn ↦ ?_⟩
-    have hne : ¬Before p p := by simp [before_iff hY]
+    have hne : ¬Before p p := by simp only [before_iff hY, lt_self_iff_false, not_and_self,
+        and_false, or_self, not_false_eq_true]
     exact (lt_cases _ _ hn).elim
       (fun h ↦ hne (((hf p).before hY hp).mpr h))
       (fun h ↦ hne ((hp.before hY (hf p)).mpr h))
@@ -1618,7 +1625,7 @@ theorem catcherFree₂ (x : P₁) : CatcherFree σ₂ (aboveE x) := by
       have e := tp_le_tp_iff.mp he.le
       have hm : m = p.1 := by
         have := congrArg Prod.snd e
-        simpa [σ₁, σ₂] using this.symm
+        simpa only [σ₁, σ₂] using this.symm
       rw [e, hm]
     exact σ₂_injective p ((key n₁ h₁).trans (key n₂ h₂).symm)
   · obtain ⟨h, a, c, hb⟩ := above_block b
@@ -1719,7 +1726,7 @@ theorem diagSet_noGreatest : ∀ p ∈ diagSet, ∃ q ∈ diagSet, ¬ q ≤ p :=
   refine ⟨diag (tp (t.1 + 1, t.2)), ⟨_, le_rfl, le_rfl⟩, fun hq ↦ ?_⟩
   have := tp_le_tp_iff.mp (Ext.base_le_base.mp (hq.1.trans h1))
   have := congrArg Prod.fst this
-  simp at this
+  simp only [Nat.add_eq_left, one_ne_zero] at this
 
 /-- The Scott space of `P₁ × P₂` is not sober. -/
 theorem not_sober_prod : ¬ @IsSoberSpace (P₁ × P₂) (scottTop (P₁ × P₂)) :=
@@ -1960,7 +1967,7 @@ theorem lift_embedding (A : Set ℝ) :
     @Topology.IsEmbedding ℝ _ (hattoriTop A) (hattoriCompTop A) (liftReal A) := by
   have inj : Function.Injective (liftReal A) := by
     intro x y he
-    simpa [liftReal] using he
+    simpa only [liftReal, Option.some.injEq, Subtype.mk.injEq, Prod.mk.injEq, and_true] using he
   have fo (b : ℝ) := finer A (isOpen_Iio (a := b))
   have go (b : ℝ) := finer A (isOpen_Ioi (a := b))
   have eu (U : Set ℝ) (hU : IsOpen U) (x : ℝ) (hx : x ∈ U) :=
@@ -1972,31 +1979,36 @@ theorem lift_embedding (A : Set ℝ) :
     apply le_generateFrom
     rintro _ ⟨_, (⟨y, rfl⟩ | ⟨y, rfl⟩), rfl⟩
     · rcases y with _ | (_ | ⟨⟨y, b⟩, _⟩)
-      · simp [liftReal, hattoriCompLt, preimage]
-      · simp [liftReal, hattoriCompLt, preimage]
+      · simp only [preimage, hattoriCompLt, liftReal, mem_ofPred_eq, ofPred_false, isOpen_empty]
+      · simp only [preimage, hattoriCompLt, liftReal, mem_ofPred_eq, ofPred_true, isOpen_univ]
       · convert fo y using 1
         ext
-        simp [liftReal, hattoriCompLt]
+        simp only [hattoriCompLt, preimage_ofPred_eq, liftReal, Bool.true_eq_false, false_and,
+            and_false, or_false, mem_ofPred_eq, mem_Iio]
     · rcases y with _ | (_ | ⟨⟨y, b⟩, hy⟩)
-      · simp [liftReal, hattoriCompLt, preimage]
-      · simp [liftReal, hattoriCompLt, preimage]
+      · simp only [preimage, hattoriCompLt, liftReal, mem_ofPred_eq, ofPred_true, isOpen_univ]
+      · simp only [preimage, hattoriCompLt, liftReal, mem_ofPred_eq, ofPred_false, isOpen_empty]
       · cases b
         · have hn : y ∈ Aᶜ := fun h ↦ Bool.false_ne_true (hy h)
           convert upper_ray A hn using 1
           ext
-          simp [liftReal, hattoriCompLt, le_iff_lt_or_eq]
+          simp only [hattoriCompLt, preimage_ofPred_eq, liftReal, and_self, and_true,
+              mem_ofPred_eq, mem_Ici, le_iff_lt_or_eq]
         · convert go y using 1
           ext
-          simp [liftReal, hattoriCompLt]
+          simp only [hattoriCompLt, preimage_ofPred_eq, liftReal, Bool.true_eq_false, and_true,
+              and_false, or_false, mem_ofPred_eq, mem_Ioi]
   · let T := induced (liftReal A) (hattoriCompTop A)
     have below (b : ℝ) : IsOpen[T] (Iio b) := by
       refine isOpen_induced_iff.mpr ⟨_, open_below A (liftReal A b), ?_⟩
       ext
-      simp [liftReal, hattoriCompLt]
+      simp only [hattoriCompLt, liftReal, preimage_ofPred_eq, Bool.true_eq_false, and_true,
+          and_false, or_false, mem_ofPred_eq, mem_Iio]
     have above (a : ℝ) : IsOpen[T] (Ioi a) := by
       refine isOpen_induced_iff.mpr ⟨_, open_above A (liftReal A a), ?_⟩
       ext
-      simp [liftReal, hattoriCompLt]
+      simp only [hattoriCompLt, liftReal, preimage_ofPred_eq, Bool.true_eq_false, and_true,
+          and_false, or_false, mem_ofPred_eq, mem_Ioi]
     apply le_generateFrom
     rintro U (hU | ⟨a, ha, b, -, rfl⟩)
     · refine isOpen_iff_forall_mem_open.mpr fun x hx ↦ ?_
@@ -2007,7 +2019,8 @@ theorem lift_embedding (A : Set ℝ) :
           some (some ⟨(a, false), fun h ↦ (ha h).elim⟩)
         refine isOpen_induced_iff.mpr ⟨_, open_above A l, ?_⟩
         ext
-        simp [liftReal, hattoriCompLt, l, le_iff_lt_or_eq]
+        simp only [hattoriCompLt, preimage_ofPred_eq, liftReal, and_self, and_true, mem_ofPred_eq,
+            mem_Ici, le_iff_lt_or_eq, l]
       exact ha'.inter (below b)
 
 private theorem section_iff (hY : NoEventuallyConst Y)
@@ -2103,7 +2116,7 @@ theorem compact_cdh (hs : TailSaturated Y) (hY : NoEventuallyConst Y) (hL : Lamb
     exact ⟨T, hc, hd, e.symm.surjective.range_eq.symm ▸ subset_univ _⟩
   · intro D E hd hdc _ he hec _
     obtain ⟨f, hf⟩ := match_dense hs hY hL hd hdc he hec
-    exact ⟨f, hf, by simp [e.symm.surjective.range_eq]⟩
+    exact ⟨f, hf, by simp only [e.symm.surjective.range_eq, mem_univ, implies_true]⟩
 
 theorem not_cantor (hY : NoEventuallyConst Y) (hu : ¬Y.Countable) :
     ¬IsHomeoWith (hattoriCompTop (ordinary Y)) (inferInstance : TopologicalSpace Cantor) := by
@@ -2489,7 +2502,7 @@ private theorem empty_line :
     rintro _ ⟨a, b, rfl⟩
     change IsOpen (Ico (SorgenfreyLine.toReal a) (SorgenfreyLine.toReal b))
     by_cases h : SorgenfreyLine.toReal a < SorgenfreyLine.toReal b
-    · exact isOpen_generateFrom_of_mem (Or.inr ⟨_, by simp, _, h, rfl⟩)
+    · exact isOpen_generateFrom_of_mem (Or.inr ⟨_, by simp only [compl_empty, mem_univ], _, h, rfl⟩)
     · rw [Ico_eq_empty_of_le (le_of_not_gt h)]
       exact isOpen_empty
   · apply continuous_generateFrom_iff.mpr

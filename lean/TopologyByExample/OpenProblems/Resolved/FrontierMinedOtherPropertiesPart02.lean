@@ -401,7 +401,7 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 
 /-- The continuum cube `[0, 1]^[0, 1]` has two distinct points. -/
 private theorem continuumCube_nontrivial : Nontrivial ContinuumCube :=
-  ⟨⟨fun _ ↦ 0, fun _ ↦ 1, fun h ↦ by simpa using congrFun h 0⟩⟩
+  ⟨⟨fun _ ↦ 0, fun _ ↦ 1, fun h ↦ by simpa only [zero_ne_one] using congrFun h 0⟩⟩
 
 /-- The continuum cube is not totally disconnected: it is connected with two points. -/
 private theorem continuumCube_not_totallyDisconnected : ¬TotallyDisconnectedSpace ContinuumCube :=
@@ -1518,13 +1518,15 @@ def code : Set α ↪ ZFSet.{0} where
   inj' := by
     intro S T h
     have aux (R : Set α) (a : α) : e a ∈ ZFSet.range (fun b : R ↦ e b) ↔ a ∈ R := by
-      simp [ZFSet.mem_range]
+      simp only [ZFSet.mem_range, EmbeddingLike.apply_eq_iff_eq, Subtype.exists, exists_prop,
+          exists_eq_right]
     dsimp only at h
     exact Set.ext fun a ↦ (aux S a).symm.trans (h.symm ▸ aux T a)
 
 theorem mem_code (S : Set α) (a : α) : e a ∈ code e S ↔ a ∈ S := by
   change e a ∈ ZFSet.range (fun b : S ↦ e b) ↔ _
-  simp [ZFSet.mem_range]
+  simp only [ZFSet.mem_range, EmbeddingLike.apply_eq_iff_eq, Subtype.exists, exists_prop,
+      exists_eq_right]
 
 theorem of_mem_code {S : Set α} {p : ZFSet.{0}} (hp : p ∈ code e S) :
     ∃ a ∈ S, e a = p := by
@@ -1592,7 +1594,7 @@ theorem finite_code (S : Set α) :
   rw [← finite_coe_iff, ← Cardinal.lt_aleph0_iff_finite]
   have aux (n : ℕ) : ZFSet.card (zfNat.{0} n) = n := by
     rw [zfNat_eq_toZFSet, Ordinal.card_toZFSet]
-    simp
+    simp only [Ordinal.card_nat]
   constructor
   · rintro ⟨n, hn, h⟩
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
@@ -4055,11 +4057,11 @@ private noncomputable def q : ℝ → RealCollapseInt := fun x ↦ by
 
 private theorem q_eq_star_of_mem {x : ℝ} (h : x ∈ intSet) : q x = .star := by
   classical
-  simp [q, h]
+  simp only [q, h, ↓reduceDIte]
 
 private theorem q_eq_nonint_of_notMem {x : ℝ} (h : x ∉ intSet) : q x = .nonint ⟨x, h⟩ := by
   classical
-  simp [q, h]
+  simp only [q, h, ↓reduceDIte]
 
 private theorem q_surjective : Function.Surjective q := by
   rintro (_ | ⟨x, hx⟩)
@@ -4076,8 +4078,8 @@ private theorem continuous_q : Continuous q := isQuotientMap_q.continuous
 private theorem q_preimage_star : q ⁻¹' {.star} = intSet := by
   ext x
   by_cases h : x ∈ intSet
-  · simp [q_eq_star_of_mem h, h]
-  · simp [q_eq_nonint_of_notMem h, h]
+  · simp only [Set.mem_preimage, q_eq_star_of_mem h, Set.mem_singleton_iff, h]
+  · simp only [Set.mem_preimage, q_eq_nonint_of_notMem h, Set.mem_singleton_iff, reduceCtorEq, h]
 
 private theorem q_preimage_nonint (x : {x : ℝ // x ∉ intSet}) :
     q ⁻¹' {.nonint x} = {x.val} := by
@@ -4087,7 +4089,8 @@ private theorem q_preimage_nonint (x : {x : ℝ // x ∉ intSet}) :
       false_iff]
     rintro rfl
     exact x.property h
-  · simp [q_eq_nonint_of_notMem h, Subtype.ext_iff]
+  · simp only [Set.mem_preimage, q_eq_nonint_of_notMem h, Set.mem_singleton_iff,
+      RealCollapseInt.nonint.injEq, Subtype.ext_iff]
 
 private theorem t1Space_collapse : T1Space RealCollapseInt := by
   refine ⟨fun p ↦ ?_⟩
@@ -4111,14 +4114,14 @@ private theorem isClosedMap_q : IsClosedMap q := by
         by_cases hx : x ∈ intSet
         · exact Or.inr hx
         · by_cases hy : y ∈ intSet
-          · simp [q, hx, hy] at hyx
+          · simp only [q, hy, ↓reduceDIte, hx, reduceCtorEq] at hyx
           · simp only [q, hx, hy, ↓reduceDIte, RealCollapseInt.nonint.injEq, Subtype.mk.injEq]
               at hyx
             exact Or.inl (hyx ▸ hyF)
       · rintro (hxF | hxI)
         · exact ⟨x, hxF, rfl⟩
         · obtain ⟨y, hyF, hyI⟩ := h
-          exact ⟨y, hyF, by simp [q, hyI, hxI]⟩
+          exact ⟨y, hyF, by simp only [q, hyI, ↓reduceDIte, hxI]⟩
     rw [heq]
     exact hF.union isClosed_intSet
   · have heq : q ⁻¹' (q '' F) = F := by
@@ -4127,7 +4130,7 @@ private theorem isClosedMap_q : IsClosedMap q := by
       · rintro ⟨y, hyF, hyx⟩
         have hyI : y ∉ intSet := fun hyI ↦ h ⟨y, hyF, hyI⟩
         by_cases hxI : x ∈ intSet
-        · simp [q, hyI, hxI] at hyx
+        · simp only [q, hyI, ↓reduceDIte, hxI, reduceCtorEq] at hyx
         · simp only [q, hyI, hxI, ↓reduceDIte, RealCollapseInt.nonint.injEq, Subtype.mk.injEq]
             at hyx
           exact hyx ▸ hyF
@@ -4150,42 +4153,42 @@ private theorem completelyNormalSpace_collapse : CompletelyNormalSpace RealColla
   let U' : Set ℝ := if RealCollapseInt.star ∈ A then U else U \ intSet
   let V' : Set ℝ := if RealCollapseInt.star ∈ B then V else V \ intSet
   have hU'o : IsOpen U' := by
-    dsimp [U']
+    dsimp only [U']
     split_ifs
     · exact hUo
     · exact hUo.sdiff isClosed_intSet
   have hV'o : IsOpen V' := by
-    dsimp [V']
+    dsimp only [V']
     split_ifs
     · exact hVo
     · exact hVo.sdiff isClosed_intSet
   have hAU' : q ⁻¹' A ⊆ U' := by
     intro x hx
-    dsimp [U']
+    dsimp only [U']
     split_ifs with hstar
     · exact hAU hx
     · refine ⟨hAU hx, fun hxI ↦ hstar ?_⟩
-      simpa [q_eq_star_of_mem hxI] using hx
+      simpa only [Set.mem_preimage, q_eq_star_of_mem hxI] using hx
   have hBV' : q ⁻¹' B ⊆ V' := by
     intro x hx
-    dsimp [V']
+    dsimp only [V']
     split_ifs with hstar
     · exact hBV hx
     · refine ⟨hBV hx, fun hxI ↦ hstar ?_⟩
-      simpa [q_eq_star_of_mem hxI] using hx
+      simpa only [Set.mem_preimage, q_eq_star_of_mem hxI] using hx
   have hU'sat : q ⁻¹' (q '' U') = U' := by
     ext x
     constructor
     · rintro ⟨y, hyU', hyx⟩
       by_cases hxI : x ∈ intSet
       · by_cases hstar : RealCollapseInt.star ∈ A
-        · exact hAU' (by simpa [q_eq_star_of_mem hxI] using hstar)
+        · exact hAU' (by simpa only [Set.mem_preimage, q_eq_star_of_mem hxI] using hstar)
         · by_cases hyI : y ∈ intSet
           · simp only [U', hstar, ↓reduceIte] at hyU'
             exact (hyU'.2 hyI).elim
-          · simp [q_eq_star_of_mem hxI, q_eq_nonint_of_notMem hyI] at hyx
+          · simp only [q_eq_nonint_of_notMem hyI, q_eq_star_of_mem hxI, reduceCtorEq] at hyx
       · by_cases hyI : y ∈ intSet
-        · simp [q_eq_nonint_of_notMem hxI, q_eq_star_of_mem hyI] at hyx
+        · simp only [q_eq_star_of_mem hyI, q_eq_nonint_of_notMem hxI, reduceCtorEq] at hyx
         · rw [q_eq_nonint_of_notMem hxI, q_eq_nonint_of_notMem hyI] at hyx
           have : y = x := congrArg Subtype.val (RealCollapseInt.nonint.inj hyx)
           exact this ▸ hyU'
@@ -4196,13 +4199,13 @@ private theorem completelyNormalSpace_collapse : CompletelyNormalSpace RealColla
     · rintro ⟨y, hyV', hyx⟩
       by_cases hxI : x ∈ intSet
       · by_cases hstar : RealCollapseInt.star ∈ B
-        · exact hBV' (by simpa [q_eq_star_of_mem hxI] using hstar)
+        · exact hBV' (by simpa only [Set.mem_preimage, q_eq_star_of_mem hxI] using hstar)
         · by_cases hyI : y ∈ intSet
           · simp only [V', hstar, ↓reduceIte] at hyV'
             exact (hyV'.2 hyI).elim
-          · simp [q_eq_star_of_mem hxI, q_eq_nonint_of_notMem hyI] at hyx
+          · simp only [q_eq_nonint_of_notMem hyI, q_eq_star_of_mem hxI, reduceCtorEq] at hyx
       · by_cases hyI : y ∈ intSet
-        · simp [q_eq_nonint_of_notMem hxI, q_eq_star_of_mem hyI] at hyx
+        · simp only [q_eq_star_of_mem hyI, q_eq_nonint_of_notMem hxI, reduceCtorEq] at hyx
         · rw [q_eq_nonint_of_notMem hxI, q_eq_nonint_of_notMem hyI] at hyx
           have : y = x := congrArg Subtype.val (RealCollapseInt.nonint.inj hyx)
           exact this ▸ hyV'
@@ -4214,12 +4217,12 @@ private theorem completelyNormalSpace_collapse : CompletelyNormalSpace RealColla
   have hUV' : Disjoint U' V' := by
     refine Set.disjoint_left.2 fun x hxU' hxV' ↦ ?_
     have h1 : x ∈ U := by
-      dsimp [U'] at hxU'
+      dsimp only [U'] at hxU'
       split_ifs at hxU'
       · exact hxU'
       · exact hxU'.1
     have h2 : x ∈ V := by
-      dsimp [V'] at hxV'
+      dsimp only [V'] at hxV'
       split_ifs at hxV'
       · exact hxV'
       · exact hxV'.1
@@ -4291,7 +4294,7 @@ private theorem not_firstCountableTopology_collapse :
       by_cases hxI : x ∈ intSet
       · exact Set.disjoint_right.1 hptsDisj hxI
       · by_cases hyI : y ∈ intSet
-        · simp [q_eq_nonint_of_notMem hxI, q_eq_star_of_mem hyI] at hyx
+        · simp only [q_eq_star_of_mem hyI, q_eq_nonint_of_notMem hxI, reduceCtorEq] at hyx
         · rw [q_eq_nonint_of_notMem hxI, q_eq_nonint_of_notMem hyI] at hyx
           have : y = x := congrArg Subtype.val (RealCollapseInt.nonint.inj hyx)
           exact this ▸ hy

@@ -993,7 +993,7 @@ private theorem oca_ch_exists_avoiding_seq {M : Set ZFSet.{u}} [TransitiveModel 
         let ⟨x, hxX, hxG⟩ := hExGood; ⟨⟨x, hXSubH hxX⟩, hxX, hxG⟩
       have hVal : apply seq α =
           (WellFounded.min hRWO.2.2.2.2 (GoodSet α (restrict seq α)) hNeG).val := by
-        rw [hAppEq]; dsimp only [seqStep]; simp [hExGood]
+        rw [hAppEq]; dsimp only [seqStep]; simp only [hExGood, ↓reduceDIte]
       rw [hVal]
       obtain ⟨hyX, hyG⟩ := WellFounded.min_mem hRWO.2.2.2.2 (GoodSet α (restrict seq α)) hNeG
       exact ⟨hyX, hyG, hEl, skolemHull_subset_base hSdSubH⟩
@@ -1587,7 +1587,8 @@ private theorem oca_find_compat_in_W0 {M : Set ZFSet.{u}} [TransitiveModel M]
         refine ⟨t, ZFSet.mem_sep.mpr ⟨htW, htk.2⟩, fun i hi => ?_⟩
         by_cases hik : i = k
         · subst hik; exact htk.1
-        · have h1 := htu' i hi; dsimp only [u'] at h1; simpa [hik] using h1
+        · have h1 := htu' i hi; dsimp only [u'] at h1; simpa only [ge_iff_le, hik,
+            ↓reduceIte] using h1
       · obtain ⟨htW, hvt⟩ := ZFSet.mem_sep.mp ht
         by_contra hAll; push Not at hAll
         exact hvNotW' t ((hW'Iff t).mpr ⟨htW, hAll⟩) hvt
@@ -2042,7 +2043,7 @@ private theorem oca_pigeonhole_sdiff_size {M : Set ZFSet.{u}} [TransitiveModel M
       DefinablePred.ex ((hSdiffDef.reindex (fun | 0 => 0 | _ => 1)).and
         (DefinablePred.ex (Delta0Pred.isBijection hTrans hNe 3 1 0).toDefinable))
     refine hEx.of_iff fun ρ hρ =>
-      ⟨fun ⟨_, _, hd, hf⟩ => by simpa [hd] using hf,
+      ⟨fun ⟨_, _, hd, hf⟩ => by simpa only [hd] using hf,
        fun hf => ⟨ρ 0 \ r, TransitiveModel.sdiff_mem (hρ 0) hrM, rfl, hf⟩⟩
   have hMemN : ∀ n ∈ M, ZFSet.sep (fun p => ∃ f ∈ M, IsBijection n (p \ r) f) A₁ ∈ M := fun n hnM =>
     TransitiveModel.sep_mem_of_definable
@@ -2827,7 +2828,8 @@ theorem oca_exists_ccc_poset_of_ch {M : Set ZFSet.{u}} [TransitiveModel M]
   have hp₀Q₀ : p₀ ∈ Q₀.P := by
     rw [hQ₀P]; refine ZFSet.mem_sep.mpr ⟨(mem_ocaFinSubsetsIn (ran_mem hseqM)).mpr ⟨hp₀M,
       fun _ hz => (ZFSet.mem_singleton.mp hz) ▸ hyStarY,
-      by have : p₀ = insert yStar ∅ := by ext z; simp [p₀]
+      by have : p₀ = insert yStar ∅ := by ext z; simp only [ZFSet.mem_singleton, insert_empty_eq,
+          p₀]
          rw [this]; exact isFiniteIn_insert (hTrans (ran_mem hseqM) hyStarY)
            (TransitiveModel.empty_mem M) isFiniteIn_empty⟩,
       fun x hx y hy hxy =>
@@ -3161,7 +3163,7 @@ theorem realize_ocaGoodPosetF {M : Set ZFSet.{u}} [TransitiveModel M]
     refine forall_congr' fun q₁ => imp_congr_right fun hq₁ => ?_
     rw [realize_ball_of_transitive hT hQPM]
     refine forall_congr' fun q₂ => imp_congr_right fun hq₂ => ?_
-    rw [realize_iff, realize_pairMemF (by simpa using hQleM),
+    rw [realize_iff, realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hQleM),
       realize_subset hT (hT hQPM hq₂)]
     rfl
   · rw [realize_ball_of_transitive hT hw1M]
@@ -3176,7 +3178,7 @@ theorem realize_ocaGoodPosetF {M : Set ZFSet.{u}} [TransitiveModel M]
     refine and_congr_right fun _ => exists_congr fun x => and_congr_right fun _ => ?_
     rw [realize_ball_of_transitive hT hγM]
     refine forall_congr' fun β => imp_congr_right fun _ => ?_
-    rw [realize_not, realize_pairMemF (by simpa using heXM)]
+    rw [realize_not, realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using heXM)]
     rfl
 
 /-- Helper: for any `r ∈ collapsePoset M.carrier`, there is `r' ≤ r` and a triple of nice names
@@ -3246,7 +3248,7 @@ private theorem collapsePoset_oca_good_dense (M : CTM.{u})
     | 0 => hσPN | 1 => isName_check P.one_mem_P S | _ + 2 => isName_empty P.P
   have hRealSubP : Realize MG (ZFFormula.subset 0 1) (val G ∘ ρSubP) := by
     rw [realize_subset (TransitiveModel.trans (M := MG))
-      (by simpa [ρSubP, hσPV] using Q.P_mem)]
+      (by simpa only [Function.comp_apply, envCons_zero, hσPV, ρSubP] using Q.P_mem)]
     simpa [ρSubP, hσPV, val_check hG.one_mem] using hQPSub
   obtain ⟨r₁, hr₁G, hr₁F⟩ := (truth_lemma hG (ZFFormula.subset 0 1) hρSubPM hρSubPN).mp hRealSubP
   let ρSubLe := envCons σLe (envCons (check P.one (ZFSet.prod S S)) (fun _ => ∅))
@@ -3257,7 +3259,7 @@ private theorem collapsePoset_oca_good_dense (M : CTM.{u})
     | 0 => hσLeN | 1 => isName_check P.one_mem_P (ZFSet.prod S S) | _ + 2 => isName_empty P.P
   have hRealSubLe : Realize MG (ZFFormula.subset 0 1) (val G ∘ ρSubLe) := by
     rw [realize_subset (TransitiveModel.trans (M := MG))
-      (by simpa [ρSubLe, hσLeV] using Q.le_mem)]
+      (by simpa only [Function.comp_apply, envCons_zero, hσLeV, ρSubLe] using Q.le_mem)]
     simpa [ρSubLe, hσLeV, val_check hG.one_mem] using hQLeSub
   obtain ⟨r₂, hr₂G, hr₂F⟩ :=
     (truth_lemma hG (ZFFormula.subset 0 1) hρSubLeM hρSubLeN).mp hRealSubLe
@@ -3313,7 +3315,8 @@ private theorem collapsePoset_oca_good_dense (M : CTM.{u})
     have : TransitiveModel (M.extend P hG').carrier := (M.extend P hG').model
     rw [realize_subset (TransitiveModel.trans (M := (M.extend P hG').carrier))
       (show (val G' ∘ ρSubP) 0 ∈ (M.extend P hG').carrier from ⟨σP, hσPM, hσPN, rfl⟩)] at hR
-    simpa [ρSubP, val_check hG'.one_mem] using hR
+    simpa only [ge_iff_le, Function.comp_apply, envCons_zero, envCons_succ, val_check hG'.one_mem,
+        ρSubP] using hR
   obtain ⟨τLe, hτLePool, hτLeEq⟩ := exists_subCheckPool_eq M P (TransitiveModel.prod_mem hSM hSM)
       hr'P hσLeM hσLeN fun G' hG' hr'G' => by
     have hR : Realize (M.extend P hG').carrier (ZFFormula.subset 0 1) (val G' ∘ ρSubLe) :=
@@ -3321,7 +3324,8 @@ private theorem collapsePoset_oca_good_dense (M : CTM.{u})
     have : TransitiveModel (M.extend P hG').carrier := (M.extend P hG').model
     rw [realize_subset (TransitiveModel.trans (M := (M.extend P hG').carrier))
       (show (val G' ∘ ρSubLe) 0 ∈ (M.extend P hG').carrier from ⟨σLe, hσLeM, hσLeN, rfl⟩)] at hR
-    simpa [ρSubLe, val_check hG'.one_mem] using hR
+    simpa only [ge_iff_le, Function.comp_apply, envCons_zero, envCons_succ, val_check hG'.one_mem,
+        ρSubLe] using hR
   have hτPM : τP ∈ M.carrier := hTrans (subCheckPool_mem P hSM) hτPPool
   have hτPN : IsName P.P τP := isName_of_mem_subCheckPool P hSM hτPPool
   have hτLeM : τLe ∈ M.carrier :=

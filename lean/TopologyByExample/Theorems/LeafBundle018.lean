@@ -193,7 +193,8 @@ private theorem cauchy_maps (x y : X) (hx : Dense (range fun g : X ≃ₜ X ↦ 
   rintro _ ⟨k, rfl⟩
   change dist (u m (k x)) (u n (k x)) ≤ ε / 2
   rw [swap (u m) k, swap (u n) k]
-  simpa using hsmall _ (hN m hm) _ (hN n hn) (g.symm.trans k)
+  simpa only [Homeomorph.trans_apply,
+      Homeomorph.symm_apply_apply] using hsmall _ (hN m hm) _ (hN n hn) (g.symm.trans k)
 
 omit [FinitelyManyOrbitsSpace X] in
 private theorem cauchy_inverses (u : ℕ → X ≃ₜ X)
@@ -558,7 +559,7 @@ private theorem extend {s : Set DoubleArrow} (hs : IsClopen s) (e : s ≃ₜ s) 
     by_cases h : x ∈ s
     · simp only [F, dite_eq_left h, Subtype.coe_prop, ↓reduceDIte, Subtype.coe_eta,
         Homeomorph.symm_apply_apply]
-    simp [F, h]
+    simp only [h, ↓reduceDIte, F]
   have hc (e : s ≃ₜ s) : Continuous (F e) := by
     constructor
     intro U hu
@@ -566,13 +567,17 @@ private theorem extend {s : Set DoubleArrow} (hs : IsClopen s) (e : s ≃ₜ s) 
         Subtype.val '' (e ⁻¹' (Subtype.val ⁻¹' U)) ∪ (sᶜ ∩ U) := by
       ext x
       by_cases h : x ∈ s
-      · simp [F, h]
-      simp [F, h]
+      · simp only [mem_preimage, h, ↓reduceDIte, mem_union, mem_image, Subtype.exists,
+          exists_and_right, exists_eq_right, exists_true_left, mem_inter_iff, mem_compl_iff,
+          not_true_eq_false, false_and, or_false, F]
+      simp only [mem_preimage, h, ↓reduceDIte, mem_union, mem_image, Subtype.exists,
+          exists_and_right, exists_eq_right, IsEmpty.exists_iff, mem_inter_iff, mem_compl_iff,
+          not_false_eq_true, true_and, false_or, F]
     rw [he]
     exact (hs.isOpen.isOpenEmbedding_subtypeVal.isOpenMap _
       ((hu.preimage continuous_subtypeVal).preimage e.continuous)).union (hs.compl.isOpen.inter hu)
   exact ⟨⟨⟨F e, F e.symm, hinv e, hinv e.symm⟩, hc _, hc _⟩, fun x ↦
-    show F e x.val = _ by simp [F]⟩
+    show F e x.val = _ by simp only [Subtype.coe_prop, ↓reduceDIte, Subtype.coe_eta, F]⟩
 
 private theorem move_lower {c : unitInterval} (hc : 0 < c) :
     ∃ e : DoubleArrow ≃ₜ DoubleArrow, e (lower c hc) = upper 0 zero_lt_one := by
@@ -653,7 +658,7 @@ private theorem not_homogeneous_dense {p : X} (hp : ∀ U ∈ 𝓝 p, Dense U)
   obtain ⟨e, he⟩ := h.out p y
   have hd := hp _ ((hv.preimage e.continuous).mem_nhds (show p ∈ e ⁻¹' V by simpa [he] using hy))
   obtain ⟨z, hz, hz'⟩ := hd.inter_open_nonempty _ (hu.preimage e.continuous)
-    ⟨e.symm x, by simpa using hx⟩
+    ⟨e.symm x, by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hx⟩
   exact ⟨e z, trivial, hz, hz'⟩
 
 /-- The added point has only dense neighbourhoods. -/
@@ -734,7 +739,7 @@ theorem InterlockingInterval.not_homogeneous : ¬ HomogeneousSpace InterlockingI
   have hs : e a ⤳ a := specializes_of_forall_mem fun n hn h ↦ by
     rw [(hmem hn).mp h, ← he']; exact hy
   have h' : e a ⤳ e b := by rw [he]; exact hs
-  have hab : a ⤳ b := by simpa using h'.map e.symm.continuous
+  have hab : a ⤳ b := by simpa only [Homeomorph.symm_apply_apply] using h'.map e.symm.continuous
   have hb : b ∈ S 2 := .inl (by norm_num [b])
   exact (show (2 : ℕ) ≠ 1 by decide)
     ((hmem (by decide)).mp (specializes_iff_forall_open.mp hab _ (isOpen_S (by decide)) hb))
@@ -784,12 +789,14 @@ theorem RadialInterval.not_homogeneous : ¬ HomogeneousSpace RadialInterval := b
           IsOpen {t : ℝ | 0 < t * u.re})
     convert isOpen_empty (X := ℝ) using 1
     ext t
-    simp [Complex.mul_im, Complex.mul_re, h]
+    simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
+        mul_eq_zero, h, or_false, Complex.mul_re, sub_zero, mem_ofPred_eq, mem_empty_iff_false,
+        iff_false, not_and, not_lt]
     aesop
   have hn : range (lineMap 1) ∈ 𝓝 (lineMap 1 1) := by
     have hm : lineMap 1 1 ∈ U := by
       change (((1 : ℝ) : ℂ) * 1).im = 0 ∧ 0 < (((1 : ℝ) : ℂ) * 1).re
-      simp
+      simp only [Complex.ofReal_one, mul_one, Complex.one_im, Complex.one_re, zero_lt_one, and_self]
     refine mem_of_superset (hu.mem_nhds hm) fun z hz ↦ ⟨g z, toRI.symm.injective ?_⟩
     change ((g z : ℂ) * 1) = toRI.symm z
     apply Complex.ext <;> simp [g, hz.1]
@@ -1026,13 +1033,13 @@ private theorem fresh_pair_aux {F : Set X} (hf : F.Finite) {r t : ℝ} (hrt : r 
     lt_min_iff.mp (lt_min_iff.mp (lt_min_iff.mp hy').2).2
   refine ⟨y, fun h ↦ hd'' (show y.proj false ∈ Metric.ball u d from ?_) ⟨y, h, rfl⟩, ?_,
     hs ?_, hv ?_⟩
-  · simpa [Metric.mem_ball, Real.dist_eq] using hh'.1
+  · simpa only [Metric.mem_ball, Real.dist_eq] using hh'.1
   · intro ha
     have ht := (proj_of_y_eq_zero ha false).trans (proj_of_y_eq_zero ha true).symm
     linarith [abs_lt.mp hh'.2.2.1, abs_lt.mp hg.1]
   · rw [Real.dist_eq, abs_lt]
     constructor <;> linarith [abs_lt.mp hh'.2.1, abs_lt.mp hh'.2.2.1]
-  · simpa [Real.dist_eq] using hg.2
+  · simpa only [Real.dist_eq] using hg.2
 
 private theorem matching (P : Stage a b) (x z : X) :
     ∃ y : X, y ∉ insert z (Prod.snd '' P.s) ∧ (x.y = 0 ↔ y.y = 0) ∧
@@ -1102,7 +1109,7 @@ private theorem Side.add {s : Set (X × X)} {c : Cuts} {x y : X}
 private theorem rev_insert {α : Type} (s : Set (α × α)) (x y : α) :
     rev (insert (x,y) s) = insert (y,x) (rev s) := by
   ext ⟨u,v⟩
-  simp [rev, and_comm]
+  simp only [rev, mem_insert_iff, mem_ofPred_eq, Prod.swap_prod_mk, Prod.mk.injEq, and_comm]
 
 private theorem extend (P : Stage a b) (x z : X) (h : ∀ y, (x, y) ∉ P.s) :
     ∃ (Q : Stage a b) (y : X), P ≤ Q ∧ (x, y) ∈ Q.s ∧ y ≠ z := by
@@ -1176,7 +1183,7 @@ private theorem make_small (P : Stage a b) (x : X) {ε : ℝ} (hε : 0 < ε) :
       |t - x.proj i| < ε ∧ cell P.c t (x.proj i) := by
     filter_upwards [ha.isClosed.isOpen_compl.mem_nhds (hh i), Metric.ball_mem_nhds _ hε,
       near P x i] with t ht ht' ht''
-    exact ⟨ht, by simpa [Metric.mem_ball, Real.dist_eq] using ht', ht''⟩
+    exact ⟨ht, by simpa only [Metric.mem_ball, Real.dist_eq] using ht', ht''⟩
   choose U hU hU' hU'' using fun i ↦ interval (nh i)
   let V := U false ∪ U true
   have av {q : X} (hq : q ∈ G) (j : Bool) : q.proj j ∉ V := by
@@ -1353,7 +1360,7 @@ private theorem avoiding (a b : X) (g : ℕ → X → X) :
       exact ⟨x, unique (hf x) ⟨P, hp, hxy⟩⟩
   let e := Equiv.ofBijective f bij
   have hr (x : X) : R x (e x) := hf x
-  have hs (y : X) : R (e.symm y) y := by simpa using hr (e.symm y)
+  have hs (y : X) : R (e.symm y) y := by simpa only [Equiv.apply_symm_apply] using hr (e.symm y)
   have small (x : X) (ε : ℝ) (he : 0 < ε) :
       ∃ P ∈ I, ∃ U V, (U,V) ∈ P.c ∧ tight x ε U ∧ tight (e x) ε V := by
     obtain ⟨n, hn⟩ := exists_nat_one_div_lt he
@@ -1501,7 +1508,8 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
     continuous_subtypeVal.comp (continuous_fst.comp continuous_subtypeVal)
   let Z : Set M := {m | ∀ O : ↥𝒪, m.val.2 O = true}
   have hZc : IsClosed Z := by
-    have : Z = ⋂ O : ↥𝒪, {m : M | m.val.2 O = true} := by ext m; simp [Z]
+    have : Z = ⋂ O : ↥𝒪, {m : M | m.val.2 O = true} := by ext m; simp only [Subtype.forall,
+        mem_ofPred_eq, iInter_coe_set, mem_iInter, Z]
     rw [this]
     exact isClosed_iInter fun O => (isClosed_discrete ({true} : Set Bool)).preimage (hcoord O)
   have hpne : ∀ w : C, w.val ≠ p := fun w h => hpC (h ▸ w.property)
@@ -1517,7 +1525,7 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
       · right; simpa [e, D] using h hc
       · left; simpa [e, D] using hc
     rcases closure_minimal hsub hS m.property with h2 | h2
-    · rw [h1] at h2; exact absurd h2 (by simp)
+    · rw [h1] at h2; exact absurd h2 (by simp only [Bool.true_eq_false, not_false_eq_true])
     · exact h2
   -- the point (q, 1)
   have hqC : q ∈ C := mem_of_mem_nhds hCq
@@ -1533,7 +1541,7 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
     obtain ⟨w, hwN, hwu, hwC⟩ := hinsep _ hN (u ∩ C) (inter_mem hu hCq)
     refine ⟨e ⟨w, hwC⟩, hts ⟨hut hwu, hJ ?_⟩, ⟨_, rfl⟩⟩
     intro O hO
-    have hO' : O ∈ J := by simpa using hO
+    have hO' : O ∈ J := by simpa only [SetLike.mem_coe] using hO
     have hwO : w ∈ O.val := by
       have := mem_iInter₂.1 hwN O hO'
       exact this.resolve_left (hpne ⟨w, hwC⟩)
@@ -1553,7 +1561,7 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
   have hf : Continuous f := by
     refine continuous_iff_continuousAt.2 fun m => ?_
     by_cases hm : m ∈ Z
-    · have hfm : f m = p := by simp [f, hm]
+    · have hfm : f m = p := by simp only [hm, ↓reduceIte, f]
       rw [ContinuousAt, hfm]
       refine Filter.tendsto_def.2 fun N hN => ?_
       obtain ⟨O, hO, hON⟩ := hbase N hN
@@ -1562,16 +1570,16 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
       refine Filter.mem_of_superset hS fun m' hm'S => ?_
       change f m' ∈ N
       by_cases hm'Z : m' ∈ Z
-      · rw [show f m' = p from by simp [f, hm'Z]]; exact hON (mem_insert _ _)
-      · rw [show f m' = g m' from by simp [f, hm'Z]]
+      · rw [show f m' = p from by simp only [hm'Z, ↓reduceIte, f]]; exact hON (mem_insert _ _)
+      · rw [show f m' = g m' from by simp only [hm'Z, ↓reduceIte, f]]
         simp only [Z, mem_ofPred_eq, not_forall, Bool.not_eq_true] at hm'Z
         obtain ⟨O₂, hO₂⟩ := hm'Z
         obtain ⟨O₃, hO₃, hO₃sub⟩ := hdir O hO O₂.val O₂.property
         have h3 : m'.val.2 ⟨O₃, hO₃⟩ = false := by
           by_contra hne
           have := hmono ⟨O₃, hO₃⟩ O₂ (hO₃sub.trans inter_subset_right) m'
-            (by simpa using hne)
-          rw [hO₂] at this; exact absurd this (by simp)
+            (by simpa only [Bool.not_eq_false] using hne)
+          rw [hO₂] at this; exact absurd this (by simp only [Bool.false_eq_true, not_false_eq_true])
         let A : Set C := {c | c.val ∈ O ∧ c.val ∉ O₃}
         have hT : IsOpen {z : C × (↥𝒪 → Bool) | z.2 ⟨O, hO⟩ = true ∧ z.2 ⟨O₃, hO₃⟩ = false} :=
           ((isOpen_discrete ({true} : Set Bool)).preimage (hcoord' ⟨O, hO⟩)).inter
@@ -1589,17 +1597,17 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
         exact hON (mem_insert_of_mem _ this.1)
     · have hev : f =ᶠ[𝓝 m] g :=
         Filter.eventuallyEq_of_mem (hZc.isOpen_compl.mem_nhds hm) fun m' hm' => by
-          simp [f, show m' ∉ Z from hm']
+          simp only [show m' ∉ Z from hm', ↓reduceIte, f]
       exact hg.continuousAt.congr hev.symm
   have hcl := hk.out M f g hf hg
   have hEq : {m : M | f m = g m} = Zᶜ := by
     ext m
     by_cases hm : m ∈ Z
     · simp only [mem_ofPred_eq, mem_compl_iff, hm, not_true_eq_false, iff_false]
-      rw [show f m = p from by simp [f, hm]]
+      rw [show f m = p from by simp only [hm, ↓reduceIte, f]]
       exact fun h => hpne m.val.1 h.symm
     · simp only [mem_ofPred_eq, mem_compl_iff, hm, not_false_eq_true, iff_true]
-      exact by simp [f, hm]
+      exact by simp only [hm, ↓reduceIte, f]
   rw [hEq, isClosed_compl_iff] at hcl
   have hm0 : (⟨((⟨q, hqC⟩ : C), fun _ => true), hq0⟩ : M) ∈ Z := fun _ => rfl
   obtain ⟨t, ht, htZ⟩ := Topology.IsInducing.subtypeVal.isOpen_iff.1 hcl

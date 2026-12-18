@@ -174,7 +174,7 @@ private def slot {a : CellIndex} (i : Block a) : Coord := .inr ⟨a, i⟩
 
 private theorem slot_injective {a : CellIndex} : Injective (slot (a := a)) := by
   intro i j h
-  simpa [slot] using h
+  simpa only [slot, Sum.inr.injEq, Sigma.mk.injEq, heq_eq_eq, true_and] using h
 
 open Classical in
 private theorem update_mem {a : CellIndex} (i : Block a) (b : B) :
@@ -207,7 +207,7 @@ theorem cluster_size (a : CellIndex) : #(d.cluster a) = label (0, a) := by
       funext k
       change update (d.centre a) (slot i) (x (slot i)) k = x k
       by_cases hk : k = slot i
-      · simp [hk]
+      · simp only [hk, update_self]
       · rw [update_of_ne hk]
         exact ((hx.2 _ _ hk).resolve_right hj).symm
     refine (mk_le_mk_of_subset hs).trans (mk_range_le.trans ?_)
@@ -389,7 +389,8 @@ instance [CompactSpace B] : T2Space d.Space := by
       have h := ((hs.preimage continuous_fst).inter d.closed_relation).isCompact
       convert (h.image continuous_snd).isClosed using 1
       ext x
-      simp [mem_image]
+      simp only [mem_preimage, mem_image, mem_inter_iff, mem_ofPred_eq, Prod.exists,
+          exists_eq_right]
     · intro z
       obtain ⟨y, rfl⟩ := d.surjective_proj z
       exact (d.closed_relation.preimage
@@ -556,7 +557,7 @@ private theorem perturb [Nontrivial B] [DyadicSpace (I → B)]
   obtain ⟨b, hb⟩ := exists_ne (x i)
   refine ⟨update x i b, ⟨hs i (fun h ↦ hi' (.inl h)) b hx,
     ht i (fun h ↦ hi' (.inr h)) b hy⟩, fun he ↦ hb ?_⟩
-  simpa using hq _ _ he i hi
+  simpa only [update_self] using hq _ _ he i hi
 
 variable [TopologicalSpace X] [CompactSpace B] [T2Space B]
   [Nontrivial B] [DyadicSpace (I → B)]
@@ -661,7 +662,7 @@ theorem fiber_card (hq : Continuous q) (hs : Surjective q)
     (hcut : ∀ x y z w, q x = q y → q z = q w → ∀ i : I, x i ≠ y i → z i ≠ w i → q x = q z)
     (h : X ≃ₜ X) (p : X) : Cardinal.mk (q ⁻¹' {p}) = Cardinal.mk (q ⁻¹' {h p}) := by
   apply le_antisymm (fiber_card_le hq hs hfree hcut h p)
-  simpa using fiber_card_le hq hs hfree hcut h.symm (h p)
+  simpa only [Homeomorph.symm_apply_apply] using fiber_card_le hq hs hfree hcut h.symm (h p)
 
 end TopologyByExample.RigidCubeQuotient
 

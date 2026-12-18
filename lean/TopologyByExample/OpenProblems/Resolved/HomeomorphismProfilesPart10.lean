@@ -84,7 +84,8 @@ private theorem g_uncountable_open {V : Set G} (hV : IsOpen V) (hne : V.Nonempty
       intro y
       have he : ({y} : Set G) = (Homeomorph.addRight (x - y)) ⁻¹' {x} := by
         ext z
-        simp [eq_comm]
+        simp only [mem_singleton_iff, eq_comm, Homeomorph.coe_addRight,
+            preimage_add_right_singleton, neg_sub, add_sub_cancel]
       rw [he]
       exact hiso.preimage (Homeomorph.addRight (x - y)).continuous
     exact VanMillProfile.not_discrete (G := G) hdis
@@ -109,7 +110,7 @@ private structure Ref (I : IdealRef) where
 private theorem Ref.ext' {I : IdealRef} {x y : Ref I} (h : x.val = y.val) : x = y := by
   cases x
   cases y
-  simp_all
+  simp_all only
 
 private theorem Ref.val_injective (I : IdealRef) : Injective (Ref.val (I := I)) :=
   fun _ _ h ↦ Ref.ext' h
@@ -196,7 +197,7 @@ private theorem ref_add_continuous (I : IdealRef) (a : G) :
       (Ref.val '' ((fun z : Ref I ↦ (⟨z.val + a⟩ : Ref I)) ⁻¹' U))
       ⊆ (fun y ↦ y + (-a)) '' (V \ (Ref.val '' U)) := by
     intro y hy
-    refine ⟨y + a, ⟨hy.1, ?_⟩, by simp⟩
+    refine ⟨y + a, ⟨hy.1, ?_⟩, by simp only [add_neg_cancel_right]⟩
     rintro ⟨z, hzU, hzy⟩
     apply hy.2
     refine ⟨⟨y⟩, ?_, rfl⟩
@@ -207,8 +208,8 @@ private theorem ref_add_continuous (I : IdealRef) (a : G) :
 private def refAddRight (I : IdealRef) (a : G) : Ref I ≃ₜ Ref I where
   toFun x := ⟨x.val + a⟩
   invFun x := ⟨x.val + (-a)⟩
-  left_inv x := Ref.ext' (by simp)
-  right_inv x := Ref.ext' (by simp)
+  left_inv x := Ref.ext' (by simp only [add_neg_cancel_right])
+  right_inv x := Ref.ext' (by simp only [neg_add_cancel_right])
   continuous_toFun := ref_add_continuous I a
   continuous_invFun := ref_add_continuous I (-a)
 
@@ -348,10 +349,10 @@ private theorem ref_not_homeo_of_closed_diff {I J : IdealRef} {A : Set G}
     intro x
     change (e ⟨x.val + -a⟩).val = x.val
     rw [ha ⟨x.val + -a⟩]
-    simp
+    simp only [neg_add_cancel_right]
   have hpre : f ⁻¹' (Ref.val ⁻¹' A) = (Ref.val ⁻¹' A : Set (Ref I)) := by
     ext x
-    simp [hf]
+    simp only [mem_preimage, hf]
   exact hI (hpre ▸ hJ.preimage f.continuous)
 
 private theorem ref_preconnected (I : IdealRef) : PreconnectedSpace (Ref I) := by
@@ -430,7 +431,7 @@ private theorem ref_not_countableHomeo (I : IdealRef) :
   have hG : Countable G :=
     Function.Injective.countable (f := fun a : G ↦ refAddRight I a) fun a b h ↦ by
       have h0 := congrArg (fun e : Ref I ≃ₜ Ref I ↦ (e ⟨0⟩).val) h
-      simpa [refAddRight] using h0
+      simpa only [refAddRight, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, zero_add] using h0
   exact VanMillProfile.not_countable (G := G) hG
 
 private theorem ref_not_regular (I : IdealRef) : ¬ RegularSpace (Ref I) := by
@@ -624,7 +625,7 @@ private theorem not_cdh_of_separable_uncountable_torsion {X : Type*} [Topologica
   have hmono : ∀ k : ℕ, D ⊆ (e : X → X)^[k] '' D := by
     intro k
     induction k with
-    | zero => simp
+    | zero => simp only [iterate_zero, id_eq, image_id_eq, Std.le_refl]
     | succ k ih =>
       rw [Function.iterate_succ', Set.image_comp]
       exact (subset_insert p D).trans (he ▸ image_mono ih)
@@ -667,7 +668,8 @@ private theorem ref_I_cc_cdh : CountableDenseHomogeneousSpace (Ref I_cc) :=
 /-- The ideal of subsets with countable base-topology closure. -/
 private def I_sep : IdealRef where
   sets := {A : Set G | (closure A).Countable}
-  empty_mem := by simp
+  empty_mem := by simp only [mem_ofPred_eq, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+      countable_empty]
   subset_mem hsub hA := hA.mono (closure_mono hsub)
   union_mem {A B} hA hB := by
     change (closure (A ∪ B)).Countable
@@ -715,7 +717,8 @@ private theorem cbDeriv_mono {S T : Set G} (h : S ⊆ T) : cbDeriv S ⊆ cbDeriv
   fun _ hx ↦ ⟨h hx.1, closure_mono (sdiff_subset_sdiff_left h) hx.2⟩
 
 private theorem cbDeriv_empty : cbDeriv ∅ = ∅ := by
-  ext x; simp [cbDeriv]
+  ext x; simp only [cbDeriv, mem_empty_iff_false, not_false_eq_true, sdiff_singleton_eq_self,
+      finite_empty, Finite.isClosed, IsClosed.closure_eq, and_self, ofPred_false]
 
 private theorem isClosed_cbDeriv {S : Set G} (hS : IsClosed S) : IsClosed (cbDeriv S) := by
   rw [← closure_subset_iff_isClosed]
@@ -782,7 +785,7 @@ private theorem cbDeriv_image_homeo (e : G ≃ₜ G) (S : Set G) :
     · have h1 : (e '' S) \ {e x} = e '' (S \ {x}) := by
         ext w
         obtain ⟨u, rfl⟩ := e.surjective w
-        simp [e.injective.eq_iff]
+        simp only [Set.mem_sdiff, mem_image, e.injective.eq_iff, exists_eq_right, mem_singleton_iff]
       rw [h1, ← e.image_closure] at hcl
       obtain ⟨z, hz, hzx⟩ := hcl
       exact (e.injective hzx) ▸ hz
@@ -793,7 +796,7 @@ private theorem cbDeriv_image_homeo (e : G ≃ₜ G) (S : Set G) :
     have h1 : (e '' S) \ {e z} = e '' (S \ {z}) := by
       ext w
       obtain ⟨u, rfl⟩ := e.surjective w
-      simp [e.injective.eq_iff]
+      simp only [Set.mem_sdiff, mem_image, e.injective.eq_iff, exists_eq_right, mem_singleton_iff]
     rw [h1, ← e.image_closure]
     exact ⟨z, hzcl, rfl⟩
 
@@ -841,7 +844,8 @@ private theorem cbDeriv_singleton (p : G) : cbDeriv {p} = ∅ := by
   ext x
   simp only [cbDeriv, mem_ofPred_eq, mem_singleton_iff, mem_empty_iff_false, iff_false, not_and]
   rintro rfl
-  simp
+  simp only [_root_.sdiff_self, bot_eq_empty, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+      mem_empty_iff_false, not_false_eq_true]
 
 private theorem cbDeriv_insert_seq {u : ℕ → G} {p : G} (htend : Tendsto u atTop (𝓝 p)) :
     cbDeriv (insert p (range u)) ⊆ {p} := by
@@ -970,7 +974,7 @@ private theorem exists_geom_seq_balls :
   have hq_bound : ∀ n, dist (q n) p ≤ (1 / 4 : ℝ) ^ n * dist (q 0) p := by
     intro n
     induction n with
-    | zero => simp
+    | zero => simp only [one_div, pow_zero, one_mul, Std.le_refl]
     | succ n ihn =>
       have h1 := hqdec n
       calc dist (q (n + 1)) p ≤ dist (q n) p / 4 := h1.le
@@ -982,7 +986,7 @@ private theorem exists_geom_seq_balls :
     have ht0 : Tendsto (fun n : ℕ ↦ (1 / 4 : ℝ) ^ n) atTop (𝓝 0) :=
       tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
     have ht : Tendsto (fun n : ℕ ↦ (1 / 4 : ℝ) ^ n * dist (q 0) p) atTop (𝓝 0) := by
-      simpa using ht0.mul_const (dist (q 0) p)
+      simpa only [one_div, inv_pow, zero_mul] using ht0.mul_const (dist (q 0) p)
     obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp ht δ hδ
     refine ⟨N, fun n hn ↦ lt_of_le_of_lt (hq_bound n) ?_⟩
     have h1 := hN n hn
@@ -999,7 +1003,7 @@ private theorem exists_geom_seq_balls :
         have hmono : ∀ m, dist (q (i + 1 + m)) p ≤ dist (q (i + 1)) p := by
           intro m
           induction m with
-          | zero => simp
+          | zero => simp only [add_zero, Std.le_refl]
           | succ m ihm =>
             have h1 := hqdec (i + 1 + m)
             have h2 := hq_pos (i + 1 + m)
@@ -1047,7 +1051,7 @@ private theorem exists_cb_compact (k : ℕ) :
     obtain ⟨q, hqne, hq0, hq_tend, hdisj_ball, hp_not_ball⟩ := exists_geom_seq_balls p ε hε
     have hq_pos : ∀ n, 0 < dist (q n) p := fun n ↦ dist_pos.mpr (hqne n)
     let rad : ℕ → ℝ := fun n ↦ dist (q n) p / 3
-    have hrad_pos : ∀ n, 0 < rad n := fun n ↦ by dsimp [rad]; linarith [hq_pos n]
+    have hrad_pos : ∀ n, 0 < rad n := fun n ↦ by dsimp only [rad]; linarith [hq_pos n]
     choose K hKball hKcomp hKcnt hKk hKk1 using fun n ↦ ih (q n) (rad n) (hrad_pos n)
     let Ktot : Set G := insert p (⋃ n, K n)
     have hKtot_ball : Ktot ⊆ Metric.ball p ε := by
@@ -1196,7 +1200,7 @@ private theorem ref_I_cb_not_closed_rank (n : ℕ) :
       have hsub : ∀ d, cbDeriv^[1 + d] K ⊆ cbDeriv K := by
         intro d
         induction d with
-        | zero => simp
+        | zero => simp only [add_zero, iterate_one, Std.le_refl]
         | succ d ihd =>
           rw [← Nat.add_assoc, Function.iterate_succ_apply']
           exact Subset.trans (fun _ h ↦ h.1) ihd
@@ -1357,7 +1361,7 @@ private theorem triple_torsion (I : IdealRef) : TorsionHomeomorphismGroup (Tripl
         obtain ⟨c, hc⟩ := ih
         refine ⟨c + a ((σ ^ k) j), fun y ↦ ?_⟩
         rw [Function.iterate_succ_apply', hc y, he, pow_succ', Equiv.Perm.mul_apply]
-        simp [add_assoc]
+        simp only [add_assoc]
     obtain ⟨c, hc⟩ := hform 6
     refine ⟨c, fun y ↦ ?_⟩
     rw [hc y, hpow6]
@@ -1368,7 +1372,7 @@ private theorem triple_torsion (I : IdealRef) : TorsionHomeomorphismGroup (Tripl
         ((e : Triple (Ref I) → Triple (Ref I))^[6] (i, x)) := by
     rw [← Function.iterate_add_apply]
   rw [h12, hc x, hc ⟨x.val + c⟩]
-  exact Prod.ext rfl (Ref.ext' (by simp [add_assoc, VanMill.boolean]))
+  exact Prod.ext rfl (Ref.ext' (by simp only [add_assoc, VanMill.boolean, add_zero, id_eq]))
 
 private theorem triple_not_abelian (I : IdealRef) :
     ¬ AbelianHomeomorphismGroup (Triple (Ref I)) := by
@@ -1487,7 +1491,8 @@ private theorem triple_not_countableHomeo (I : IdealRef) :
       (f := fun a : G ↦ Homeomorph.prodCongr (Homeomorph.refl (Fin 3)) (refAddRight I a))
       fun a b h ↦ by
         have h0 := congrArg (fun e : Triple (Ref I) ≃ₜ Triple (Ref I) ↦ (e (0, ⟨0⟩)).2.val) h
-        simpa [refAddRight] using h0
+        simpa only [refAddRight, Fin.isValue, Homeomorph.coe_prodCongr, Homeomorph.refl_apply,
+            Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Prod.map_apply, id_eq, zero_add] using h0
   exact VanMillProfile.not_countable (G := G) hG
 
 private theorem triple_not_separable_cc : ¬ SeparableSpace (Triple (Ref I_cc)) := by
@@ -1521,7 +1526,8 @@ private theorem isOpen_specMk_image (n : ℕ) {U : Set (Ref (I_cb n))} (hU : IsO
   · subst h
     have heq : Sigma.mk m ⁻¹' (specMk m '' U) = U := by
       ext x
-      simp [specMk]
+      simp only [specMk, mem_preimage, mem_image, Sigma.mk.injEq, heq_eq_eq, true_and,
+          exists_eq_right]
     rw [heq]
     exact hU
   · have heq : Sigma.mk m ⁻¹' (specMk n '' U) = ∅ := by
@@ -1540,7 +1546,8 @@ private theorem isEmbedding_specMk (n : ℕ) : Topology.IsEmbedding (specMk n) :
   · intro hU
     refine ⟨specMk n '' U, isOpen_specMk_image n hU, ?_⟩
     ext x
-    simp [specMk]
+    simp only [specMk, mem_preimage, mem_image, Sigma.mk.injEq, heq_eq_eq, true_and,
+        exists_eq_right]
   · rintro ⟨V, hV, rfl⟩
     exact (isOpen_sigma_iff.mp hV) n
 
@@ -1554,7 +1561,7 @@ private theorem isClosed_range_specMk (n : ℕ) : IsClosed (range (specMk n)) :=
   by_cases h : m = n
   · subst h
     have heq : Sigma.mk m ⁻¹' range (specMk m) = univ := by
-      ext x; simp
+      ext x; simp only [preimage_range, mem_univ]
     rw [heq]; exact isClosed_univ
   · have heq : Sigma.mk m ⁻¹' range (specMk n) = ∅ := by
       ext x
@@ -1603,10 +1610,10 @@ private theorem spectrum_homeo_fiber (e : Spectrum ≃ₜ Spectrum) :
     let gn : Ref (I_cb m) → Ref (I_cb n) := fun y ↦ cast (by rw [hsub' y]) (e.symm ⟨m, y⟩).2
     have hfn_eq : ∀ x, specMk m (fn x) = e ⟨n, x⟩ := by
       intro x
-      exact Sigma.ext (hsub x).symm (by simp [fn])
+      exact Sigma.ext (hsub x).symm (by simp only [cast_heq, fn])
     have hgn_eq : ∀ y, specMk n (gn y) = e.symm ⟨m, y⟩ := by
       intro y
-      exact Sigma.ext (hsub' y).symm (by simp [gn])
+      exact Sigma.ext (hsub' y).symm (by simp only [cast_heq, gn])
     have hcont_f : Continuous fn := by
       rw [(isEmbedding_specMk m).continuous_iff]
       have hEq : (specMk m ∘ fn) = fun x ↦ e (specMk n x) := funext hfn_eq
@@ -1645,9 +1652,9 @@ private theorem spectrum_homeo_fiber (e : Spectrum ≃ₜ Spectrum) :
   let fn : Ref (I_cb n) → Ref (I_cb n) := fun x ↦ cast (by rw [hsub x]) (e ⟨n, x⟩).2
   let gn : Ref (I_cb n) → Ref (I_cb n) := fun y ↦ cast (by rw [hsub' y]) (e.symm ⟨n, y⟩).2
   have hfn_eq : ∀ x, specMk n (fn x) = e ⟨n, x⟩ := fun x ↦
-    Sigma.ext (hsub x).symm (by simp [fn])
+    Sigma.ext (hsub x).symm (by simp only [cast_heq, fn])
   have hgn_eq : ∀ y, specMk n (gn y) = e.symm ⟨n, y⟩ := fun y ↦
-    Sigma.ext (hsub' y).symm (by simp [gn])
+    Sigma.ext (hsub' y).symm (by simp only [cast_heq, gn])
   let fhomeo : Ref (I_cb n) ≃ₜ Ref (I_cb n) :=
     { toFun := fn
       invFun := gn
@@ -1696,8 +1703,8 @@ private theorem spectrum_torsion : TorsionHomeomorphismGroup Spectrum := by
 private def spectrumShift (a : ℕ → G) : Spectrum ≃ₜ Spectrum where
   toFun p := ⟨p.1, ⟨p.2.val + a p.1⟩⟩
   invFun p := ⟨p.1, ⟨p.2.val + (-a p.1)⟩⟩
-  left_inv p := congrArg (Sigma.mk p.1) (Ref.ext' (by simp))
-  right_inv p := congrArg (Sigma.mk p.1) (Ref.ext' (by simp))
+  left_inv p := congrArg (Sigma.mk p.1) (Ref.ext' (by simp only [add_neg_cancel_right]))
+  right_inv p := congrArg (Sigma.mk p.1) (Ref.ext' (by simp only [neg_add_cancel_right]))
   continuous_toFun := continuous_sigma fun n ↦
     continuous_sigmaMk.comp (ref_add_continuous (I_cb n) (a n))
   continuous_invFun := continuous_sigma fun n ↦
@@ -1921,7 +1928,8 @@ private def connectedComponentTriple {I : IdealRef} (p : Triple (Ref I)) :
         isPreconnected_univ.image _ (continuous_const.prodMk continuous_id).continuousOn
       have himg : (fun x : Ref I ↦ (p.1, x)) '' univ = {p.1} ×ˢ (univ : Set (Ref I)) := by
         ext ⟨i, x⟩
-        simp [eq_comm]
+        simp only [image_univ, mem_range, eq_comm, Prod.mk.injEq, exists_and_left, ↓existsAndEq,
+            and_true, mem_prod, mem_singleton_iff, mem_univ]
       rw [← himg]
       exact hpre.subset_connectedComponent ⟨p.2, trivial, rfl⟩
   let f : Ref I ≃ₜ ({p.1} ×ˢ (univ : Set (Ref I)) : Set (Triple (Ref I))) :=

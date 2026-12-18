@@ -57,11 +57,11 @@ private theorem eval_involution (w : List (G ⊕ Bool)) (a : G) (ha : a * a = 1)
   classical
   have hainv : a⁻¹ = a := inv_eq_of_mul_eq_one_right ha
   induction w with
-  | nil => simp
+  | nil => simp only [evalWord_nil, mul_one, true_or]
   | cons t w ih =>
     cases t with
     | inl g =>
-      have hg := hc g (by simp [coeffs])
+      have hg := hc g (by simp only [coeffs, List.foldr_cons, Finset.mem_insert, true_or])
       have hw := ih fun b hb => hc b (by
         simpa [coeffs] using (Or.inr hb : b = g ∨ b ∈ coeffs w))
       simp only [evalWord_cons, wordLetter_inl]
@@ -98,7 +98,7 @@ theorem not_closed_of_fresh (A : Set G) (h1 : (1 : G) ∉ A)
   rcases eval_involution w a hord (fun g hg => hcomm g (hmF (Finset.mem_insert_of_mem hg))) with e|e
   · exact hv _ hm (show evalWord w 1 = 1 from e.symm.trans heq)
   · have hh : a = (evalWord w 1)⁻¹ := eq_inv_of_mul_eq_one_left (e ▸ heq)
-    exact hout (hmF (by simp [hh]))
+    exact hout (hmF (by simp only [hh, Finset.mem_insert, true_or]))
 
 end TopologyByExample.OpenProblems.Solutions.MarkovWitness.Words
 
@@ -164,7 +164,7 @@ attribute [local instance] zariskiTopology
 /-- The pointwise stabiliser of a finite set, as a subgroup of `Equiv.Perm X`. -/
 def fixFinset (A : Finset X) : Subgroup (Perm X) where
   carrier := {g | ∀ x ∈ A, g x = x}
-  mul_mem' {g h} hg hh x hx := by simp [hh x hx, hg x hx]
+  mul_mem' {g h} hg hh x hx := by simp only [Perm.coe_mul, Function.comp_apply, hh x hx, hg x hx]
   one_mem' _ _ := rfl
   inv_mem' {g} hg x hx := Perm.inv_eq_iff_eq.2 (hg x hx).symm
 
@@ -176,7 +176,8 @@ different from `a` and `f a` (Banakh–Guran–Protasov, Lemma 2.2). -/
 theorem mul_swap_mul_inv_ne [DecidableEq X] {f : Perm X} {a b : X} (ha : f a ≠ a) (hba : b ≠ a)
     (hbf : b ≠ f a) : f * swap a b * f⁻¹ ≠ swap a b := by
   intro h
-  have h₁ : (f * swap a b * f⁻¹) (f a) = f b := by simp
+  have h₁ : (f * swap a b * f⁻¹) (f a) = f b := by simp only [Perm.coe_mul, Perm.coe_inv,
+      Function.comp_apply, symm_apply_apply, swap_apply_left]
   have h₂ : swap a b (f a) = f a := swap_apply_of_ne_of_ne ha (Ne.symm hbf)
   rw [h, h₂] at h₁
   exact hba (f.injective h₁).symm
@@ -314,7 +315,7 @@ theorem isOpen_zariskiTopology_perm_setOf_apply_eq_self (a : X) :
   let c : Perm X := swap a a₀
   have hS : ({g : Perm X | g a = a} : Set (Perm X)) = (fixFinset {a} : Set (Perm X)) := by
     ext g
-    simp [mem_fixFinset]
+    simp only [mem_ofPred_eq, SetLike.mem_coe, mem_fixFinset, Finset.mem_singleton, forall_eq]
   rw [hS]
   refine isOpen_zariskiTopology_subgroup
     (hA.preimage (continuous_zariskiTopology_mul_mul c⁻¹ c)) ⟨1, ?_⟩ ?_
@@ -324,7 +325,7 @@ theorem isOpen_zariskiTopology_perm_setOf_apply_eq_self (a : X) :
     have := mem_fixFinset.1 hg a₀ ha₀
     simp only [Perm.coe_mul, Function.comp_apply, c, swap_inv, swap_apply_right] at this
     rw [swap_apply_eq_iff, swap_apply_right] at this
-    simpa [mem_fixFinset] using this
+    simpa only [SetLike.mem_coe, mem_fixFinset, Finset.mem_singleton, forall_eq] using this
 
 /-- For an infinite `X`, each set `{g | g x = y}` is Zariski-open in `Equiv.Perm X`. -/
 theorem isOpen_zariskiTopology_perm_setOf_apply_eq (x y : X) : IsOpen {g : Perm X | g x = y} := by
@@ -431,14 +432,14 @@ theorem continuous_link (β α : OmegaOne) : Continuous (link β α) :=
 
 theorem link_trunc {β α : OmegaOne} (hβα : β ≤ α) (p : X φ) :
     link β α (trunc α p) = trunc β p := by
-  exact Prod.ext rfl (Subtype.ext (by simp [link, trunc, min_assoc, min_eq_right hβα]))
+  exact Prod.ext rfl (Subtype.ext (by simp only [link, trunc, min_assoc, min_eq_right hβα]))
 
 theorem link_comp_trunc {β α : OmegaOne} (hβα : β ≤ α) :
     link β α ∘ trunc (φ := φ) α = trunc β := funext (link_trunc hβα)
 
 theorem link_link {γ β : OmegaOne} (hγβ : γ ≤ β) (α : OmegaOne) (p : P α) :
     link γ β (link β α p) = link γ α p := by
-  exact Prod.ext rfl (Subtype.ext (by simp [link, min_assoc, min_eq_right hγβ]))
+  exact Prod.ext rfl (Subtype.ext (by simp only [link, min_assoc, min_eq_right hγβ]))
 
 /-- Include the whole variable-height space in a common ambient space. -/
 def ambient (p : X φ) : OnePoint ℝ × OmegaOne := ((p.val.1 : OnePoint ℝ), p.val.2)
@@ -581,7 +582,7 @@ theorem zSet_mono {𝒜 ℬ : Set (Set K)} (h : 𝒜 ⊆ ℬ) : zSet 𝒜 ⊆ zS
   intro z hz
   simp only [zSet, mem_iUnion] at hz ⊢
   obtain ⟨l, hl, hz⟩ := hz
-  refine ⟨l.map (inclusion h), by simpa using hl, ?_⟩
+  refine ⟨l.map (inclusion h), by simpa only [ne_eq, List.map_eq_nil_iff] using hl, ?_⟩
   convert hz using 2
   ext x
   simp only [mem_iInter, List.mem_map]
@@ -653,7 +654,7 @@ theorem mem_clo_of_meets {𝒜 : Set (Set K)} {U : Set K} (hU : U ∈ 𝒰)
     rw [hM]
     clear hM hz hl
     induction l with
-    | nil => simp at hA
+    | nil => simp only [List.not_mem_nil] at hA
     | cons a l ih =>
       simp only [List.mem_cons] at hA
       simp only [List.map_cons, List.foldr_cons]
@@ -706,7 +707,8 @@ theorem zSet_subset_and_mk [T2Space K] (h : AlsterData X 𝒰 k) {𝒜 : Set (Se
   · have hfin : ∀ l : List 𝒜, (⋃ (_ : l ≠ []), cbTop (⋂ A ∈ l, (A : Set K))).Finite := by
       intro l
       by_cases hl : l = []
-      · simp [hl]
+      · simp only [hl, ne_eq, not_true_eq_false, List.not_mem_nil, iInter_of_empty, iInter_univ,
+          iUnion_of_empty, finite_empty]
       · simp only [ne_eq, hl, not_false_eq_true, iUnion_true]
         obtain ⟨A₀, hA₀⟩ := List.exists_mem_of_ne_nil l hl
         have hc : IsCompact (⋂ A ∈ l, (A : Set K)) :=
@@ -796,7 +798,7 @@ theorem exists_blocks [T2Space K] (𝒰 : Set (Set K)) (h : AlsterData X 𝒰 k)
   -- enumerate `𝒰` in order type `κ`
   let I := κ.ord.ToType
   have hIio : ∀ i : I, #(Iio i) < κ := fun i ↦ by
-    have := mk_Iio_lt (α := I) i (by simp [I])
+    have := mk_Iio_lt (α := I) i (by simp only [mk_toType, card_ord, Ordinal.type_toType, I])
     rwa [mk_ord_toType] at this
   obtain ⟨eq⟩ : Nonempty (I ≃ 𝒰) := Cardinal.eq.1 ((mk_ord_toType κ).trans hκ.symm)
   let E : I → Set K := fun i ↦ (eq i : Set K)
@@ -1103,7 +1105,7 @@ private theorem root_row_eq {R : Finset Omega2} {r s : Row}
   · simp only [root_row, hr, hs, ↓reduceDIte, Option.some.injEq, Prod.mk.injEq,
       Subtype.mk.injEq] at h
     exact Prod.ext h.1 h.2
-  · simp [root_row, hr, hs] at h
+  · simp only [root_row, hr, ↓reduceDIte, hs, reduceCtorEq] at h
 
 private def active (B : Omega2 → Finset Omega2) (t : Omega2) : Finset Omega2 :=
   (B t).filter (t ≤ ·)
@@ -1276,7 +1278,7 @@ theorem isOpen_pointwiseTopology_iff (S : Set (Perm ℕ)) :
     refine ⟨{h | ∀ n ∈ F, h n = g n}, fun h hh => hF h hh, ?_, fun n _ => rfl⟩
     have : {h : Perm ℕ | ∀ n ∈ F, h n = g n} = ⋂ n ∈ F, {h : Perm ℕ | h n = g n} := by
       ext h
-      simp
+      simp only [mem_ofPred_eq, mem_iInter]
     rw [this]
     exact isOpen_biInter_finset fun n _ => Perm.isOpen_pointwiseTopology_setOf_apply_eq n (g n)
 
@@ -1319,7 +1321,7 @@ theorem parityFun_add_two (x : ℚ) : parityFun (x + 2) = parityFun x + 2 := by
   have hiff : ((⌊x + 2⌋ : ℤ) : ℚ) = x + 2 ↔ (⌊x⌋ : ℚ) = x := by
     rw [hfl]; push_cast; constructor <;> intro h <;> linarith
   have heven : Even ⌊x + 2⌋ ↔ Even ⌊x⌋ := by
-    rw [hfl]; exact Int.even_add.trans (by simp)
+    rw [hfl]; exact Int.even_add.trans (by simp only [even_two, iff_true])
   unfold parityFun
   by_cases hx : (⌊x⌋ : ℚ) = x
   · by_cases he : Even ⌊x⌋
@@ -1376,13 +1378,14 @@ noncomputable def gc : paritySwapGroup := ⟨parity, ⟨FreeGroup.of 2, by simp 
 /-- The `k`-th power of the translation by one sends `0` to `k`. -/
 theorem shift_pow_apply_zero (k : ℕ) : (shift ^ k) 0 = k := by
   induction k with
-  | zero => simp
-  | succ k ih => rw [pow_succ', Perm.coe_mul, Function.comp_apply, ih]; simp [shift]
+  | zero => simp only [pow_zero, Perm.coe_one, id_eq, CharP.cast_eq_zero]
+  | succ k ih => rw [pow_succ', Perm.coe_mul, Function.comp_apply, ih]; simp only [shift,
+      coe_addRight, Nat.cast_add, Nat.cast_one]
 
 instance : Infinite paritySwapGroup := by
   refine Infinite.of_injective (fun k : ℕ => ga ^ k) fun k l hkl => ?_
   have := congrArg (fun g : paritySwapGroup => (g : Perm ℚ) 0) hkl
-  simpa [ga, shift_pow_apply_zero] using this
+  simpa only [ga, SubmonoidClass.coe_pow, shift_pow_apply_zero, Nat.cast_inj] using this
 
 /-- The relation `b a b⁻¹ = a²` in `paritySwapGroup`. -/
 theorem gb_mul_ga_mul_gb_inv : gb * ga * gb⁻¹ * (ga ^ 2)⁻¹ = 1 := by
@@ -1444,17 +1447,17 @@ private theorem sep_countable {A D : Set B} (ha : A.Countable) (hd : D.Countable
     Disjoint (closure A) (closure D) := by
   let := extremallyDisconnected_ultrafilter ℕ
   rcases A.eq_empty_or_nonempty with rfl | hA
-  · simp
+  · simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, empty_disjoint]
   rcases D.eq_empty_or_nonempty with rfl | hD
-  · simp
+  · simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, disjoint_empty]
   obtain ⟨a, h⟩ := ha.exists_eq_range hA
   obtain ⟨d, h'⟩ := hd.exists_eq_range hD
   subst A
   subst D
   simpa only [image_univ] using disjoint_closure_image_of_separated
     (a := a) (b := d) (S := univ) (T := univ)
-    (fun n _ => by simpa using h₁ _ (mem_range_self n))
-    (fun n _ => by simpa using h₂ _ (mem_range_self n))
+    (fun n _ => by simpa only [image_univ] using h₁ _ (mem_range_self n))
+    (fun n _ => by simpa only [image_univ] using h₂ _ (mem_range_self n))
 
 private theorem ext_inj {d : ℕ → B} (hd : IsDiscreteSeq d) : Injective (Ultrafilter.extend d) := by
   let := extremallyDisconnected_ultrafilter ℕ
@@ -1480,7 +1483,7 @@ private theorem puncture {D : Set B} (hD : Preperfect D) {x : B} (hx : x ∈ clo
     intro U hU
     obtain ⟨y, ⟨hyU, hyD⟩, hne⟩ := preperfect_iff_nhds.mp hD x h U hU
     exact ⟨y, hyU, hyD, hne⟩
-  · simpa [sdiff_singleton_eq_self h] using hx
+  · simpa only [sdiff_singleton_eq_self h] using hx
 
 private theorem avoids_extend {d : ℕ → B} (hd : IsDiscreteSeq d) (ha : ∀ n, Avoids (d n))
     (p : StoneCechRemainder) (hp : IsWeakPPoint p) : Avoids (Ultrafilter.extend d p.val) := by
@@ -1529,7 +1532,7 @@ private theorem singleton_pure (n : ℕ) : IsOpen ({pure n} : Set B) := by
   change p = pure n ↔ {n} ∈ p
   constructor
   · rintro rfl
-    simp
+    simp only [Ultrafilter.mem_pure, mem_singleton_iff]
   · intro h
     obtain ⟨_, rfl, he⟩ := Ultrafilter.eq_pure_of_finite_mem (finite_singleton n) h
     exact he
@@ -1671,7 +1674,7 @@ theorem exists_gdelta_extension {A : Set ℝ} (hA : Dense A) {h : ℝ → ℝ}
   · rw [continuousOn_iff_continuous_domRestrict]
     convert hg using 1
     funext t
-    simp [t.property]
+    simp only [domRestrict_apply, t.property, ↓reduceDIte, Subtype.coe_eta]
   · intro t ht
     simp only [hAG ht, dite_true]
     exact hgh ⟨t, ht⟩
@@ -1813,7 +1816,8 @@ theorem nonempty_sdiff_closure_of_forall_notMem_genSet {W : Type v} [LinearOrder
     (hF : ∀ α ∈ F, α ∉ genSet q c) : (c \ closure (⋃ α ∈ F, q α)).Nonempty := by
   classical
   induction F using Finset.induction_on_max with
-  | empty => simpa using hc
+  | empty => simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, isClosed_empty,
+      IsClosed.closure_eq, sdiff_empty] using hc
   | insert a F hlt ih =>
     have ih := ih fun α hα ↦ hF α (Finset.mem_insert_of_mem hα)
     have ha := hF a (Finset.mem_insert_self a F)
@@ -1857,7 +1861,8 @@ theorem exists_dense_forall_not_dense [CompactSpace X] [T2Space X] {ι : Type u}
       | H G IHG =>
         intro hGK
         rcases G.eq_empty_or_nonempty with rfl | hGne
-        · simpa [P] using hb
+        · simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, finite_empty,
+            Finite.isClosed, IsClosed.closure_eq, sdiff_empty, P] using hb
         obtain ⟨i, hiG, himax⟩ : ∃ i ∈ G.image Sigma.fst, ∀ j ∈ G.image Sigma.fst, j ≤ i :=
           ⟨_, Finset.max'_mem _ (hGne.image _), fun j hj ↦ Finset.le_max' _ j hj⟩
         have hi : ∀ x ∈ G, x.fst ≤ i := fun x hx ↦ himax _ (Finset.mem_image_of_mem _ hx)
@@ -1907,7 +1912,7 @@ theorem exists_dense_forall_not_dense [CompactSpace X] [T2Space X] {ι : Type u}
       obtain ⟨x, hx, hy⟩ := hy
       exact ⟨x, h hx, hy⟩
     have : Nonempty {G : Finset (Σ j, (κ j).ord.ToType) // ∀ x ∈ G, x ∈ K} :=
-      ⟨⟨∅, by simp⟩⟩
+      ⟨⟨∅, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩⟩
     obtain ⟨y, hy⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed T
       (fun G₁ G₂ ↦ ⟨⟨G₁.val ∪ G₂.val, fun x hx ↦ (Finset.mem_union.1 hx).elim
           (G₁.property x) (G₂.property x)⟩,
@@ -1918,7 +1923,7 @@ theorem exists_dense_forall_not_dense [CompactSpace X] [T2Space X] {ι : Type u}
     refine ⟨S i, hSopen i, hScard i, fun α hα ↦ ?_⟩
     by_contra hαA
     have hK : (⟨i, α⟩ : Σ j, (κ j).ord.ToType) ∈ K := hαA
-    have hyT := mem_iInter.1 hy ⟨{⟨i, α⟩}, by simpa using hK⟩
+    have hyT := mem_iInter.1 hy ⟨{⟨i, α⟩}, by simpa only [Finset.mem_singleton, forall_eq] using hK⟩
     have hsub : closure (interior t \ closure (p i α)) ⊆ (p i α)ᶜ :=
       closure_minimal (fun z hz hz' ↦ hz.2 (subset_closure hz')) (hp i α).1.isClosed_compl
     exact hsub (by simpa [T, P] using hyT) hα

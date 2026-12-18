@@ -108,7 +108,7 @@ theorem proj_embed (c : ComplementedEmbedding R X Y) (x : X) : c.proj (c.embed x
   proj := c.proj.comp d.proj
   proj_comp_embed := by
     ext x
-    simp [proj_embed]
+    simp only [ContinuousLinearMap.comp_apply, proj_embed, ContinuousLinearMap.id_apply]
 
 /-- A continuous linear equivalence is a complemented embedding. -/
 @[simps] def ofEquiv (e : X ≃L[R] Y) : ComplementedEmbedding R X Y where
@@ -116,7 +116,7 @@ theorem proj_embed (c : ComplementedEmbedding R X Y) (x : X) : c.proj (c.embed x
   proj := (e.symm : Y →L[R] X)
   proj_comp_embed := by
     ext x
-    simp
+    simp only [ContinuousLinearEquiv.coe_symm_comp_coe, ContinuousLinearMap.id_apply]
 
 /-- `X` is complemented in `X × X'`. -/
 @[simps] def inl (X' : Type*) [AddCommMonoid X'] [Module R X'] [TopologicalSpace X'] :
@@ -125,7 +125,7 @@ theorem proj_embed (c : ComplementedEmbedding R X Y) (x : X) : c.proj (c.embed x
   proj := ContinuousLinearMap.fst R X X'
   proj_comp_embed := by
     ext x
-    simp
+    simp only [ContinuousLinearMap.fst_comp_inl, ContinuousLinearMap.id_apply]
 
 end ComplementedEmbedding
 
@@ -267,7 +267,7 @@ def extendHomeomorph (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
   toEquiv := extendEquiv e
   continuous_toFun := continuous_extendEquiv hU hK hKU e hfix
   continuous_invFun := continuous_extendEquiv hU hK hKU e.symm fun x hx ↦ by
-    exact e.injective (by simpa using (hfix x hx).symm)
+    exact e.injective (by simpa only [Homeomorph.apply_symm_apply] using (hfix x hx).symm)
 
 /-- The extension agrees with the original map on the subspace. -/
 @[simp] theorem extendHomeomorph_apply_mem (hU : IsOpen U) (hK : IsClosed K)
@@ -432,7 +432,7 @@ countable. -/
 theorem countable_zsmul_fibre {b : ℤ} (hb : {x : M | b • x = 0}.Countable) (y : M) :
     {x : M | b • x = y}.Countable := by
   rcases eq_empty_or_nonempty {x : M | b • x = y} with h | ⟨x₀, hx₀⟩
-  · simp [h]
+  · simp only [h, countable_empty]
   · refine (hb.image (x₀ + ·)).mono ?_
     intro x hx
     refine ⟨x - x₀, ?_, add_sub_cancel x₀ x⟩
@@ -454,7 +454,7 @@ theorem countable_torsion_of_prime (hp : ∀ p : ℕ, p.Prime → {x : M | (p : 
     (n : ℕ) (hn : n ≠ 0) : {x : M | (n : ℤ) • x = 0}.Countable := by
   induction n using induction_on_primes with
   | zero => exact absurd rfl hn
-  | one => simp
+  | one => simp only [Nat.cast_one, one_smul, ofPred_eq_eq_singleton, countable_singleton]
   | prime_mul p a hp' ih =>
     push_cast
     exact countable_torsion_mul (hp p hp') (ih (right_ne_zero_of_mul hn))
@@ -507,7 +507,7 @@ theorem exists_uncountable_modIndependent {p : ℕ} (hp : p.Prime)
       simp_rw [Int.cast_smul_eq_zsmul]
       apply Subtype.ext
       rw [AddSubmonoidClass.coe_finsetSum]
-      simpa using hsum
+      simpa only [AddSubgroupClass.coe_zsmul, ZeroMemClass.coe_zero] using hsum
     have hli := b.linearIndependent
     rw [linearIndependent_iff'] at hli
     have := hli s (fun j => (n j : ZMod p)) hV i hi
@@ -529,14 +529,15 @@ theorem exists_uncountable_independent {Γ : Type u} [CommGroup Γ] (hΓ : ¬ Co
     · intro t n hprod b hb
       apply linearIndependent_iff'.mp hind t n _ b hb
       have := congrArg Additive.ofMul hprod
-      simpa [ofMul_prod, ofMul_zpow] using this
+      simpa only [id_eq, ofMul_prod, ofMul_zpow, ofMul_toMul, ofMul_one] using this
   · push Not at ht
     obtain ⟨a, ha, hau⟩ := ht
     have hn : {x : M | (a.natAbs : ℤ) • x = 0} = {x : M | a • x = 0} := by
       ext x
       rcases Int.natAbs_eq a with h | h <;> simp only [mem_ofPred_eq] <;>
         conv_rhs => rw [h]
-      simp [neg_smul]
+      simp only [Nat.cast_natAbs, Int.cast_abs, Int.cast_eq, abs_zsmul_eq_zero, neg_smul,
+          neg_eq_zero]
     have hp : ∃ p : ℕ, p.Prime ∧ ¬ {x : M | (p : ℤ) • x = 0}.Countable := by
       by_contra! hp
       exact hau (hn ▸ countable_torsion_of_prime hp _ (Int.natAbs_ne_zero.mpr ha))
@@ -545,11 +546,11 @@ theorem exists_uncountable_independent {Γ : Type u} [CommGroup Γ] (hΓ : ¬ Co
     refine ⟨ι, fun i => Additive.toMul (v i), hι, Or.inr ⟨p, hp, fun i => ?_, ?_⟩⟩
     · have := hv i
       apply_fun Additive.ofMul
-      simpa [ofMul_pow, natCast_zsmul] using this
+      simpa only [ofMul_pow, ofMul_toMul, ofMul_one, natCast_zsmul] using this
     · intro t n hprod i hi
       apply hind t n _ i hi
       have := congrArg Additive.ofMul hprod
-      simpa [ofMul_prod, ofMul_zpow] using this
+      simpa only [ofMul_prod, ofMul_zpow, ofMul_toMul, ofMul_one] using this
 
 end TopologyByExample.OpenProblems.Solutions.CompactAbelian
 
@@ -1139,7 +1140,7 @@ theorem exists_kappa_closed {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (op : ι �
       mk_kappaIter_le hκ op hι hop hS _
   have hk : ∃ k, (F : Set α) ⊆ kappaIter op S k := by
     induction F using Finset.induction_on with
-    | empty => exact ⟨0, by simp⟩
+    | empty => exact ⟨0, by simp only [Finset.coe_empty, empty_subset]⟩
     | insert a F _ ih =>
       obtain ⟨j, hj⟩ := mem_iUnion.1 (hF (Finset.mem_coe.2 (Finset.mem_insert_self a F)))
       obtain ⟨k, hk⟩ := ih fun x hx ↦ hF (by simp [hx])
@@ -1176,7 +1177,8 @@ theorem exists_kappa_closed_binary {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (op
     mk_iUnion_le_of_le hκ _ ((lt_aleph0_of_finite _).le.trans hκ) fun p ↦ hop i _ _
   obtain ⟨M, hSM, hM, hcl⟩ := exists_kappa_closed hκ op' hι hop' hS
   refine ⟨M, hSM, hM, fun i a ha b hb x hx ↦ hcl i {a, b} ?_ ?_⟩
-  · simp [insert_subset_iff, ha, hb]
+  · simp only [Finset.coe_insert, Finset.coe_singleton, insert_subset_iff, ha,
+      singleton_subset_iff, hb, and_self]
   · exact mem_iUnion.2 ⟨(⟨a, by simp⟩, ⟨b, by simp⟩), hx⟩
 
 end TopologyByExample.Morita.Balogh
@@ -1333,7 +1335,7 @@ variable {x₀ : X}
 theorem orbit_valid (hp : Spec K ε p) (hx₀ : x₀ ∈ K) (f : ℕ → ℕ) (n : ℕ) :
     (orbit ε p x₀ f n).1 ∈ K ∧ 0 < (orbit ε p x₀ f n).2 ∧ (orbit ε p x₀ f n).2 ≤ (1 / 2) ^ n := by
   induction n with
-  | zero => exact ⟨hx₀, one_pos, by simp [orbit]⟩
+  | zero => exact ⟨hx₀, one_pos, by simp only [orbit, one_div, pow_zero, Std.le_refl]⟩
   | succ n ih =>
     obtain ⟨h1, h2, h3⟩ := step_valid hp ih.1 ih.2.1 (f n)
     refine ⟨h1, h2, h3.trans ?_⟩
@@ -1420,7 +1422,7 @@ theorem continuous_emb [CompleteSpace X] (hp : Spec K ε p) (hx₀ : x₀ ∈ K)
   have hev : ∀ᶠ g in 𝓝 f, ∀ i ∈ Finset.range n, g i = f i := by
     rw [eventually_all_finset]
     intro i _
-    have h1 : ∀ᶠ k in 𝓝 (f i), k = f i := by simp [nhds_discrete]
+    have h1 : ∀ᶠ k in 𝓝 (f i), k = f i := by simp only [nhds_discrete, eventually_pure]
     exact ((continuous_apply i).tendsto f).eventually h1
   filter_upwards [hev] with g hg
   have hcong : orbit ε p x₀ g n = orbit ε p x₀ f n :=
@@ -1533,7 +1535,7 @@ theorem Box.isOpen_core (B : Box ι) : IsOpen B.core := by
     (fun i _ ↦ isOpen_interior.preimage (continuous_apply (A := fun _ : ι ↦ ℝ) i))
   convert h using 1
   ext x
-  simp [Box.core]
+  simp only [core, mem_ofPred_eq, mem_iInter, mem_preimage]
 /-- The core is nonempty. -/
 theorem Box.core_nonempty (B : Box ι) : B.core.Nonempty := by
   choose x hx using fun i ↦ (B.compact i).interior_nonempty
@@ -1543,8 +1545,8 @@ theorem Box.core_subset (B : Box ι) : B.core ⊆ B.carrier := by
   classical
   intro x hx i
   by_cases hi : i ∈ B.support
-  · simpa [Box.coord, hi] using interior_subset (hx i hi)
-  · simp [Box.coord, hi]
+  · simpa only [coord, hi, ↓reduceIte, SetLike.mem_coe] using interior_subset (hx i hi)
+  · simp only [coord, hi, ↓reduceIte, mem_univ]
 
 /-- Every nonempty open set contains such a cylinder. -/
 theorem exists_box {U : Set (ι → ℝ)} (hU : IsOpen U) (hne : U.Nonempty) :
@@ -1583,9 +1585,9 @@ theorem Box.coord_mono {A B : Box ι} (h : A.carrier ⊆ B.carrier) (i : ι) :
     intro j
     by_cases hj : j = i
     · subst j
-      simpa using ht
-    · simpa [Function.update_of_ne hj] using hx j
-  simpa using h hy i
+      simpa only [Function.update_self] using ht
+    · simpa only [Function.update_of_ne hj] using hx j
+  simpa only [Function.update_self] using h hy i
 
 /-- A decreasing sequence of compact-coordinate cylinders has a point in common. -/
 theorem nonempty_iInter (B : ℕ → Box ι) (h : Antitone (fun n ↦ (B n).carrier)) :
@@ -1596,18 +1598,18 @@ theorem nonempty_iInter (B : ℕ → Box ι) (h : Antitone (fun n ↦ (B n).carr
     by_cases hi : ∃ m, i ∈ (B m).support
     · obtain ⟨m, hm⟩ := hi
       have hc : IsCompact ((B m).coord i) := by
-        simpa [Box.coord, hm] using ((B m).compact i).isCompact
+        simpa only [Box.coord, hm, ↓reduceIte] using ((B m).compact i).isCompact
       obtain ⟨x, hx⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
         (fun n ↦ (B (n + m)).coord i)
         (fun n ↦ ha (by omega))
         (fun n ↦ by
           obtain ⟨y, hy⟩ := (B (n + m)).core_nonempty.mono (B (n + m)).core_subset
           exact ⟨y i, hy i⟩)
-        (by simpa using hc) (fun n ↦ (B (n + m)).isClosed_coord i)
+        (by simpa only [zero_add] using hc) (fun n ↦ (B (n + m)).isClosed_coord i)
       refine ⟨x, mem_iInter.mpr fun n ↦ ha (Nat.le_add_right n m) ?_⟩
       exact mem_iInter.mp hx n
     · refine ⟨0, mem_iInter.mpr fun n ↦ ?_⟩
-      simp [Box.coord, show i ∉ (B n).support from fun hn ↦ hi ⟨n, hn⟩]
+      simp only [Box.coord, show i ∉ (B n).support from fun hn ↦ hi ⟨n, hn⟩, ↓reduceIte, mem_univ]
   choose x hx using hcoord
   exact ⟨x, mem_iInter.mpr fun n i ↦ mem_iInter.mp (hx i) n⟩
 
@@ -1704,7 +1706,7 @@ theorem almostSubset_iff : s ⊆* t ↔ (s \ t).Finite :=
 /-- Almost inclusion is eventual inclusion along the cofinite filter. -/
 theorem almostSubset_iff_eventuallyLE : s ⊆* t ↔ s ≤ᶠ[cofinite] t := by
   rw [EventuallySubset, eventually_cofinite, almostSubset_iff]
-  exact Iff.of_eq (congrArg _ (ext fun x ↦ by simp [Set.mem_sdiff]))
+  exact Iff.of_eq (congrArg _ (ext fun x ↦ by simp only [Set.mem_sdiff, not_imp, mem_ofPred_eq]))
 
 /-- `s` fails to be almost contained in `t` iff `s \ t` is infinite. -/
 theorem not_almostSubset_iff : ¬s ⊆* t ↔ (s \ t).Infinite :=
@@ -1712,7 +1714,7 @@ theorem not_almostSubset_iff : ¬s ⊆* t ↔ (s \ t).Infinite :=
 
 /-- Inclusion implies almost inclusion. -/
 theorem almostSubset_of_subset (h : s ⊆ t) : s ⊆* t := by
-  simp [almostSubset_iff, sdiff_eq_empty.2 h]
+  simp only [almostSubset_iff, sdiff_eq_empty.2 h, finite_empty]
 
 /-- Almost inclusion is reflexive. -/
 @[refl, simp]
@@ -1919,7 +1921,8 @@ theorem injective (hT : IsTower T) : Injective T := by
 theorem mk_le_continuum {ι : Type*} [LinearOrder ι] {T : ι → Set ℕ} (hT : IsTower T) :
     #ι ≤ 𝔠 := by
   have := lift_mk_le_lift_mk_of_injective hT.injective
-  simpa [mk_set, two_power_aleph0] using this
+  simpa only [ge_iff_le, Cardinal.lift_uzero, mk_set, mk_eq_aleph0, two_power_aleph0,
+      lift_continuum] using this
 
 end LinearOrder
 
@@ -2007,12 +2010,12 @@ theorem exists_isTower_toType : ∃ o : Ordinal.{0}, ∃ T : o.ToType → Set �
     · exact ((seq_spec (h q)).2 p hlt).2 (by simp [hpq])
     · exact ((seq_spec (h p)).2 q hlt).2 (by simp [hpq])
   have hex : {o | ¬HasPseudoIntersection (seq '' Iio o)}.Nonempty :=
-    ⟨hex'.choose, by simpa using hex'.choose_spec⟩
+    ⟨hex'.choose, by simpa only [mem_ofPred_eq] using hex'.choose_spec⟩
   set o := wellFounded_lt.min _ hex
   have ho : ¬HasPseudoIntersection (seq '' Iio o) := by simpa using wellFounded_lt.min_mem _ hex
   have hlt (p) (hp : p < o) : HasPseudoIntersection (seq '' Iio p) := by
     by_contra h
-    exact wellFounded_lt.not_lt_min _ (x := p) (by simpa using h) hp
+    exact wellFounded_lt.not_lt_min _ (x := p) (by simpa only [mem_ofPred_eq] using h) hp
   have key {i j : o.ToType} (hij : i < j) :
       seq (ToType.mk.symm j) ⊆* seq (ToType.mk.symm i) ∧
         (seq (ToType.mk.symm i) \ seq (ToType.mk.symm j)).Infinite :=
@@ -2026,7 +2029,7 @@ theorem exists_isTower_toType : ∃ o : Ordinal.{0}, ∃ T : o.ToType → Set �
   · by_contra! H
     refine ho ⟨S, hS, ?_⟩
     rintro _ ⟨p, hp, rfl⟩
-    simpa using H (ToType.mk ⟨p, hp⟩)
+    simpa only [OrderIso.symm_apply_apply] using H (ToType.mk ⟨p, hp⟩)
 
 end TopologyByExample
 

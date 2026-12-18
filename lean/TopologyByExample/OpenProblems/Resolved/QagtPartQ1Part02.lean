@@ -509,7 +509,7 @@ lemma closedEmbedding_top {Y : Set CounterSpace} (hAll : ∀ a : KSpace, ⟨a, c
     refine ⟨Subtype.val ⁻¹' {y : CounterSpace | y.fst ∈ U ∧ y.snd ∈ (univ : Set Plank)},
       (isOpen_type2 hUo isOpen_univ trivial).preimage continuous_subtypeVal, ?_⟩
     ext a
-    simp [e]
+    simp only [mem_univ, and_true, preimage_ofPred_eq, ofPred_mem_eq, e]
   have hinj : Function.Injective e := fun a b h ↦ congrArg (fun y : ↥Y ↦ y.val.fst) h
   have hclosed : IsClosed (range e) := by
     rw [isClosed_induced_iff]
@@ -569,7 +569,7 @@ lemma closedEmbedding_fiber {Y : Set CounterSpace} (hQY : QSet ⊆ Y) {a₀ : KS
         isOpen_type2 isClosed_singleton.isOpen_compl isOpen_univ trivial
       convert hopen using 1
       ext y
-      simp
+      simp only [mem_compl_iff, mem_ofPred_eq, mem_singleton_iff, mem_univ, and_true]
     · ext ⟨⟨a, p⟩, hp⟩
       simp only [mem_preimage, mem_ofPred_eq, mem_range, Subtype.mk.injEq, CounterSpace.mk.injEq,
         e]
@@ -663,7 +663,7 @@ private theorem open_box {n : ℕ} (t e : ℝ) (b : Fin n → ℤ) : IsOpen (box
   have he : box t e b = ⋂ i, {x : Cube n | t + b i * e < (x i : ℝ)} ∩
       {x : Cube n | (x i : ℝ) < t + (b i + 1) * e} := by
     ext x
-    simp [box]
+    simp only [box, mem_ofPred_eq, mem_iInter, mem_inter_iff]
   rw [he]
   exact isOpen_iInter_of_finite fun i =>
     (isOpen_lt continuous_const (h i)).inter (isOpen_lt (h i) continuous_const)
@@ -952,7 +952,7 @@ lemma badSet_disjoint_peelRec {Y : Type}
         have hle' : (F ∩ peelRec ℬ₀ (k + 1)).ncard ≤ r :=
           Nat.le_of_lt_succ (lt_of_lt_of_le hlt hle)
         have hres := ih (k + 1) hle'
-        simpa [Nat.add_assoc, Nat.add_comm 1 r] using hres
+        simpa only [Nat.add_assoc, Nat.add_comm 1 r] using hres
   refine ⟨F.ncard, fun V hV hyV ↦ ?_⟩
   by_contra hnotSub
   have hmem : V ∈ F ∩ peelRec ℬ₀ (0 + F.ncard) := by
@@ -1130,7 +1130,7 @@ lemma isOpen_Yge {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T2Space
     have hsub : equivF.symm ⟨i.val, lt_of_lt_of_le i.isLt hkLe⟩ =
         equivF.symm ⟨j.val, lt_of_lt_of_le j.isLt hkLe⟩ := Subtype.ext hij
     have hfinEq := equivF.symm.injective hsub
-    exact Fin.ext (by simpa using congrArg Fin.val hfinEq)
+    exact Fin.ext (by simpa only using congrArg Fin.val hfinEq)
   have hfx : ∀ i : Fin k, f (x i) = y := fun i ↦
     (equivF.symm ⟨i.val, lt_of_lt_of_le i.isLt hkLe⟩).property
   obtain ⟨A, hA, hAdisj⟩ := exists_pairwiseDisjoint_open_nhds x hxinj
@@ -1227,7 +1227,7 @@ lemma exists_splitOpen_of_Yeq {X Y : Type} [TopologicalSpace X] [TopologicalSpac
     let i := e.symm ⟨z, hfz⟩
     have hzi : z = x i := by
       change z = (e (e.symm ⟨z, hfz⟩)).val
-      simp
+      simp only [Equiv.apply_symm_apply]
     exact hzNot (mem_iUnion.mpr ⟨i, hzi ▸ (hA i).2⟩)
   refine ⟨O, ⟨hOo, fun i ↦ A i ∩ f ⁻¹' O, fun i ↦ (hA i).1.inter (hOo.preimage hf),
     fun i j hij ↦ (hAdisj hij).mono inter_subset_left inter_subset_left, ?_, ?_⟩, hyO⟩
@@ -2098,7 +2098,7 @@ theorem inessential_of_isWeaklyInfiniteDimensional {m : ℕ → ℕ}
       dsimp only
       split_ifs
       exacts [Or.inl ⟨hxG, hi⟩, ⟨hxG, hi⟩]
-    · exact mem_iUnion.2 ⟨v n, by simp [hxH]⟩
+    · exact mem_iUnion.2 ⟨v n, by simp only [↓reduceIte, mem_union, mem_inter_iff, hxH, or_true]⟩
 
 /-- **TBE-OP-4712.** Every weakly infinite-dimensional normal `T₁` space is `K`-weakly
 infinite-dimensional for every finite simplicial complex `K`. -/
@@ -2166,9 +2166,9 @@ private theorem labels_near {X : Type} [TopologicalSpace X] (f : BumpCovering X 
   have hnear (i : X) : ∀ᶠ y in 𝓝 x, t < f i y ↔ t < f i x := by
     rcases lt_or_gt_of_ne (hx i) with hl | hr
     · filter_upwards [(isOpen_lt (f i).continuous continuous_const).mem_nhds hl] with y hy
-      simp [not_lt_of_gt hl, not_lt_of_gt hy]
+      simp only [not_lt_of_gt hy, not_lt_of_gt hl]
     · filter_upwards [(isOpen_lt continuous_const (f i).continuous).mem_nhds hr] with y hy
-      simp [hr, hy]
+      simp only [hy, hr]
   have hJ : ∀ᶠ y in 𝓝 x, ∀ i ∈ J, t < f i y ↔ t < f i x :=
     hfin.eventually_all.mpr fun i _ => hnear i
   filter_upwards [hU, hJ] with y hy hsign
@@ -2178,7 +2178,7 @@ private theorem labels_near {X : Type} [TopologicalSpace X] (f : BumpCovering X 
   · have he (z : X) (hz : z ∈ U) : f i z = 0 := by
       by_contra hn
       exact hi ⟨z, hn, hz⟩
-    simp [labels, he y hy, he x (mem_of_mem_nhds hU), ht.le.not_gt]
+    simp only [labels, mem_ofPred_eq, he y hy, ht.le.not_gt, he x (mem_of_mem_nhds hU)]
 
 private def radius (n : ℕ) : ℝ := 1 / (n + 1 : ℝ)
 
@@ -2238,7 +2238,8 @@ private theorem metric_game (X : Type) [MetricSpace X] (A : Set (Set (Set X)))
     if h : H ⟨j, le_rfl⟩ ∈ A then V j ⟨_, h⟩ else ∅
   refine ⟨s, ?_⟩
   intro W hW
-  have he (j : Stage) : s j (fun i => W i.val) = V j ⟨W j, hW j⟩ := by simp [s, hW]
+  have he (j : Stage) : s j (fun i => W i.val) = V j ⟨W j, hW j⟩ := by simp only [hW, ↓reduceDIte,
+      s]
   constructor
   · intro j
     rw [he]
@@ -2326,7 +2327,7 @@ private theorem play (n k : ℕ) (U : Set (Set Space)) (hu : U ∈ openCoversSiz
 theorem wins : TwoWinsSelectiveGame ω (openCoversSizeLe 2 Space) := by
   classical
   let e : (ω : Ordinal.{0}).ToType ≃ ℕ × ℕ := Classical.choice (Cardinal.eq.mp (by
-    simp [Cardinal.mk_toType]))
+    simp only [Cardinal.mk_toType, Ordinal.card_omega0, Cardinal.mk_eq_aleph0]))
   let S (i : (ω : Ordinal.{0}).ToType) (U : Set (Set Space)) :=
     if h : U ∈ openCoversSizeLe 2 Space then (play (e i).1 (e i).2 U h).choose else ∅
   have hs i U (h : U ∈ openCoversSizeLe 2 Space) : Legal U (S i U) ∧
@@ -2402,7 +2403,7 @@ private theorem strips_cover (k : ℕ) :
         change 1 / 3 < coord k x
         linarith⟩
   · by_cases h : leftStrip k = rightStrip k
-    · simp [strips, h]
+    · simp only [strips, h, mem_singleton_iff, insert_eq_of_mem, ncard_singleton, Nat.one_le_ofNat]
     · exact (ncard_pair h).le
 
 private theorem separating_sides (k : ℕ) (F : Set (Set SumCube))
@@ -2466,7 +2467,8 @@ theorem not_smc : ¬ QagtPartQ1.IsSMCSpace 2 (Σ n : ℕ, Cube n) := by
       apply hl i
       change coord i.val (e x) < 1 / 3
       have hx' : x i = 0 := hx
-      simp [e, coord, i.isLt, hx']
+      simp only [coord, i.isLt, ↓reduceDIte, Fin.eta, hx', Icc.coe_zero, one_div, inv_pos,
+          Nat.ofNat_pos, e]
     · intro x hx
       apply hr i
       change 2 / 3 < coord i.val (e x)

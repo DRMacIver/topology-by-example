@@ -221,7 +221,8 @@ private theorem pair_mem_vStageIn {κ a b : ZFSet.{u}} (hκM : κ ∈ M)
     ZFSet.pair a b ∈ vStageIn M κ := by
   have h1 := singleton_mem_vStageIn hκM hWκ hκCard ha
   have h2 := insert_mem_vStageIn hκM hWκ hκCard ha (singleton_mem_vStageIn hκM hWκ hκCard hb)
-  have hEq : ZFSet.pair a b = insert {a} { {a, b} } := by ext z; simp [ZFSet.pair]
+  have hEq : ZFSet.pair a b = insert {a} { {a, b} } := by ext z; simp only [ZFSet.pair,
+      ZFSet.mem_insert_iff, ZFSet.mem_singleton]
   rw [hEq]
   exact insert_mem_vStageIn hκM hWκ hκCard h1 (singleton_mem_vStageIn hκM hWκ hκCard h2)
 
@@ -522,7 +523,8 @@ theorem trivForcedPosetData (M : CTM.{u}) (P : ForcingPoset M.carrier) (hOne : P
   exact isCountableIn_of_subset hAM
     (TransitiveModel.singleton_mem (TransitiveModel.empty_mem MG)) hASub
     (isCountableIn_of_isFiniteIn (TransitiveModel.singleton_mem (TransitiveModel.empty_mem MG))
-      (by have hEq : ({∅} : ZFSet.{u}) = insert ∅ ∅ := by ext z; simp
+      (by have hEq : ({∅} : ZFSet.{u}) = insert ∅ ∅ := by ext z; simp only [ZFSet.mem_singleton,
+          insert_empty_eq]
           rw [hEq]; exact isFiniteIn_insert (TransitiveModel.empty_mem MG)
             (TransitiveModel.empty_mem MG) isFiniteIn_empty))
 
@@ -566,11 +568,11 @@ theorem realize_isGoodStageTripleF {M : Set ZFSet.{u}} [TransitiveModel M]
     have hRaw : IsRawForcingPoset (ρ iP) (ρ iLe) ∅ :=
       (realize_isRawForcingPosetF (by simpa using hPM) (by simpa using hLeM) hzM).mp hRawR
     have h1 : IsName (ρ iP) (ρ iQP) :=
-      (realize_isNameF (by simpa using hPM) (by simpa using hQPM)).mp hN1
+      (realize_isNameF (by simpa only using hPM) (by simpa only using hQPM)).mp hN1
     have h2 : IsName (ρ iP) (ρ iQle) :=
-      (realize_isNameF (by simpa using hPM) (by simpa using hQleM)).mp hN2
+      (realize_isNameF (by simpa only using hPM) (by simpa only using hQleM)).mp hN2
     have h3 : IsName (ρ iP) (ρ iQone) :=
-      (realize_isNameF (by simpa using hPM) (by simpa using hQoneM)).mp hN3
+      (realize_isNameF (by simpa only using hPM) (by simpa only using hQoneM)).mp hN3
     rw [realize_reindex] at hFR
     have hEnv : (envCons ∅ ρ ∘
         fun | 0 => iP + 1 | 1 => iLe + 1 | 2 => 0
@@ -641,12 +643,12 @@ theorem realize_isNicePoolInsertF {M : Set ZFSet.{u}} [TransitiveModel M]
       rcases hI with hEq | ⟨hN, hSub⟩
       · exact Or.inl hEq
       · refine Or.inr ⟨hτM, fun pr hpr => ?_,
-          (realize_isNameF (by simpa using hPM) hτM).mp hN⟩
+          (realize_isNameF (by simpa only [envCons_succ] using hPM) hτM).mp hN⟩
         rw [realize_ball_of_transitive hT hτM] at hSub
         have hP := hSub pr hpr
         rw [realize_bex_of_transitive hT hTM] at hP
         obtain ⟨σ, hσT, hP2⟩ := hP
-        rw [realize_bex_of_transitive hT (by simpa using hPM)] at hP2
+        rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hP2
         obtain ⟨p, hpP, hEq⟩ := hP2
         have hEq' : pr = ZFSet.pair σ p := (realize_isPair hT (by simpa using hT hτM hpr)).mp hEq
         exact hEq' ▸ ZFSet.pair_mem_prod.mpr ⟨hσT, hpP⟩
@@ -657,13 +659,13 @@ theorem realize_isNicePoolInsertF {M : Set ZFSet.{u}} [TransitiveModel M]
       · have hTτ := hAll τ hτM; rw [realize_iff] at hTτ
         refine hTτ.mpr ?_
         rw [realize_or, realize_and]
-        refine Or.inr ⟨(realize_isNameF (by simpa using hPM) hτM).mpr hτN, ?_⟩
+        refine Or.inr ⟨(realize_isNameF (by simpa only [envCons_succ] using hPM) hτM).mpr hτN, ?_⟩
         rw [realize_ball_of_transitive hT hτM]
         intro pr hpr
         obtain ⟨σ, hσT, p, hpP, rfl⟩ := ZFSet.mem_prod.mp (hτSub hpr)
         rw [realize_bex_of_transitive hT hTM]
         refine ⟨σ, hσT, ?_⟩
-        rw [realize_bex_of_transitive hT (by simpa using hPM)]
+        rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
         exact ⟨p, hpP, (realize_isPair hT (by simpa using hT hτM hpr)).mpr rfl⟩
   · intro hEq
     have hTM : tc ({ρ iA} : ZFSet.{u}) ∈ M := tc_mem (TransitiveModel.singleton_mem hAM)
@@ -678,15 +680,15 @@ theorem realize_isNicePoolInsertF {M : Set ZFSet.{u}} [TransitiveModel M]
     · obtain ⟨σ, hσT, p, hpP, rfl⟩ := ZFSet.mem_prod.mp (hSub hpr)
       rw [realize_bex_of_transitive hT hTM]
       refine ⟨σ, hσT, ?_⟩
-      rw [realize_bex_of_transitive hT (by simpa using hPM)]
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
       exact ⟨p, hpP, (realize_isPair hT (by simpa using hT hτM hpr)).mpr rfl⟩
     · have hP := hSub pr hpr
       rw [realize_bex_of_transitive hT hTM] at hP
       obtain ⟨σ, hσT, hP2⟩ := hP
-      rw [realize_bex_of_transitive hT (by simpa using hPM)] at hP2
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hP2
       obtain ⟨p, hpP, hPair⟩ := hP2
       have hPairEq : pr = ZFSet.pair σ p :=
-        (realize_isPair hT (by simpa using hT hτM hpr)).mp hPair
+        (realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hT hτM hpr)).mp hPair
       exact hPairEq ▸ ZFSet.pair_mem_prod.mpr ⟨hσT, hpP⟩
 
 /-- Stage-`β` goodness predicate for the Laver-guided iteration with function `f`:
@@ -722,7 +724,7 @@ theorem realize_isPfaStageTripleF {M : Set ZFSet.{u}} [TransitiveModel M]
   · rintro ⟨hG, w, hwM, hW, t, htM, hT', hIn⟩
     have hwEq : w = ZFSet.pair (ρ iQP) (ρ iQle) := (realize_isPair hT hwM).mp hW
     have htEq : t = ZFSet.pair w (ρ iQone) := (realize_isPair hT htM).mp hT'
-    rw [realize_pairMemF (by simpa using hfM)] at hIn
+    rw [realize_pairMemF (by simpa only [envCons_succ] using hfM)] at hIn
     simp only [envCons_zero, envCons_succ, htEq, hwEq] at hIn
     exact ⟨hIn, hG⟩
   · rintro ⟨hIn, hG⟩
@@ -730,7 +732,7 @@ theorem realize_isPfaStageTripleF {M : Set ZFSet.{u}} [TransitiveModel M]
     have htM : ZFSet.pair (ZFSet.pair (ρ iQP) (ρ iQle)) (ρ iQone) ∈ M :=
       TransitiveModel.pair_mem hwM hQoneM
     refine ⟨hG, _, hwM, (realize_isPair hT hwM).mpr rfl, _, htM, (realize_isPair hT htM).mpr rfl,
-      (realize_pairMemF (by simpa using hfM)).mpr hIn⟩
+      (realize_pairMemF (by simpa only [envCons_succ] using hfM)).mpr hIn⟩
 
 /-- Forced poset carrier name at stage `β` of the Laver-guided CS iteration `pfaIterSpec M κ f`. -/
 def pfaStageQP (M : Set ZFSet.{u}) [TransitiveModel M] (f β P le : ZFSet.{u}) : ZFSet.{u} :=
@@ -811,7 +813,7 @@ theorem pfaStageB_def {M : Set ZFSet.{u}} [TransitiveModel M]
     simp only [realize_ex]
     constructor
     · rintro ⟨QP, hQPM, Qle, hQleM, Qone, hQoneM, hR⟩
-      have hR' := (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+      have hR' := (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
         (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
         hQPM hQleM hQoneM).mp hR
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I] at hR'
@@ -819,7 +821,7 @@ theorem pfaStageB_def {M : Set ZFSet.{u}} [TransitiveModel M]
     · rintro ⟨hfFn, QP, Qle, Qone, hMem, hGood⟩
       obtain ⟨h1, h2, h3⟩ := triple_components_mem hfM hMem
       refine ⟨QP, h1, Qle, h2, Qone, h3,
-        (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+        (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
           (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2) h1 h2 h3).mpr ?_⟩
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I]
       exact ⟨hfFn, hMem, hGood⟩
@@ -833,16 +835,16 @@ theorem pfaStageB_def {M : Set ZFSet.{u}} [TransitiveModel M]
     constructor
     · intro hEq
       refine ⟨QP, h1, Qle, h2, Qone, h3, ?_⟩
-      rw [realize_and, realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+      rw [realize_and, realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
         (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2) h1 h2 h3,
         realize_isNicePoolInsertF (by simpa [h2I] using hρ 1) h1 h3 (by simpa [h6I] using hρ 3)]
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I, h6I]
       exact ⟨⟨hfFn, hMem, hGood⟩, hEq⟩
     · rintro ⟨QP', h1', Qle', h2', Qone', h3', hR⟩
-      rw [realize_and, realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+      rw [realize_and, realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
         (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2) h1' h2' h3',
-        realize_isNicePoolInsertF (by simpa [h2I] using hρ 1) h1' h3'
-          (by simpa [h6I] using hρ 3)] at hR
+        realize_isNicePoolInsertF (by simpa only [envCons_succ, h2I] using hρ 1) h1' h3'
+          (by simpa only [envCons_succ, h6I] using hρ 3)] at hR
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I, h6I] at hR
       have hTEq := hfFn.2 (ρ 0) _ _ hR.1.2.1 hMem
       obtain ⟨h12, hEq3⟩ := ZFSet.pair_inj.mp hTEq
@@ -854,7 +856,7 @@ theorem pfaStageB_def {M : Set ZFSet.{u}} [TransitiveModel M]
     · intro hEq; exact Or.inr hEq
     · rintro (⟨QP', h1', Qle', h2', Qone', h3', hR⟩ | hEq)
       · exfalso; apply hG
-        rw [realize_and, realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+        rw [realize_and, realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
           (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2) h1' h2' h3'] at hR
         simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I] at hR
         exact ⟨hR.1.1, QP', Qle', Qone', hR.1.2.1, hR.1.2.2⟩
@@ -883,7 +885,7 @@ theorem pfaStageQP_def {M : Set ZFSet.{u}} [TransitiveModel M]
     simp only [realize_ex]
     constructor
     · rintro ⟨QP, hQPM, Qle, hQleM, Qone, hQoneM, hR⟩
-      have hR' := (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+      have hR' := (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
         (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
         hQPM hQleM hQoneM).mp hR
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I] at hR'
@@ -891,7 +893,7 @@ theorem pfaStageQP_def {M : Set ZFSet.{u}} [TransitiveModel M]
     · rintro ⟨hfFn, QP, Qle, Qone, hMem, hGood⟩
       obtain ⟨h1, h2, h3⟩ := triple_components_mem hfM hMem
       refine ⟨QP, h1, Qle, h2, Qone, h3,
-        (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+        (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
           (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2) h1 h2 h3).mpr ?_⟩
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I]
       exact ⟨hfFn, hMem, hGood⟩
@@ -905,15 +907,15 @@ theorem pfaStageQP_def {M : Set ZFSet.{u}} [TransitiveModel M]
     constructor
     · intro hEq
       refine ⟨Qle, h2, Qone, h3,
-        (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+        (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
           (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
-          (by simpa [h6I] using hρ 3) h2 h3).mpr ?_⟩
+          (by simpa only [envCons_succ, h6I] using hρ 3) h2 h3).mpr ?_⟩
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I, h6I, hEq]
       exact ⟨hfFn, hMem, hGood⟩
     · rintro ⟨Qle', h2', Qone', h3', hR⟩
-      have hR' := (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+      have hR' := (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
         (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
-        (by simpa [h6I] using hρ 3) h2' h3').mp hR
+        (by simpa only [envCons_succ, h6I] using hρ 3) h2' h3').mp hR
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I, h6I] at hR'
       have hTEq := hfFn.2 (ρ 0) _ _ hR'.2.1 hMem
       exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp hTEq).1).1
@@ -923,9 +925,9 @@ theorem pfaStageQP_def {M : Set ZFSet.{u}} [TransitiveModel M]
     · intro hEq; exact Or.inr hEq
     · rintro (⟨Qle', h2', Qone', h3', hR⟩ | hEq)
       · exfalso; apply hG
-        have hR' := (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+        have hR' := (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
           (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
-          (by simpa [h6I] using hρ 3) h2' h3').mp hR
+          (by simpa only [envCons_succ, h6I] using hρ 3) h2' h3').mp hR
         simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I, h6I] at hR'
         exact ⟨hR'.1, ρ 3, Qle', Qone', hR'.2.1, hR'.2.2⟩
       · exact hEq
@@ -953,7 +955,7 @@ theorem pfaStageQle_def {M : Set ZFSet.{u}} [TransitiveModel M]
     simp only [realize_ex]
     constructor
     · rintro ⟨QP, hQPM, Qle, hQleM, Qone, hQoneM, hR⟩
-      have hR' := (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+      have hR' := (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
         (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
         hQPM hQleM hQoneM).mp hR
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I] at hR'
@@ -961,7 +963,7 @@ theorem pfaStageQle_def {M : Set ZFSet.{u}} [TransitiveModel M]
     · rintro ⟨hfFn, QP, Qle, Qone, hMem, hGood⟩
       obtain ⟨h1, h2, h3⟩ := triple_components_mem hfM hMem
       refine ⟨QP, h1, Qle, h2, Qone, h3,
-        (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+        (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
           (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2) h1 h2 h3).mpr ?_⟩
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I]
       exact ⟨hfFn, hMem, hGood⟩
@@ -975,15 +977,15 @@ theorem pfaStageQle_def {M : Set ZFSet.{u}} [TransitiveModel M]
     constructor
     · intro hEq
       refine ⟨QP, h1, Qone, h3,
-        (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+        (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
           (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
-          h1 (by simpa [h6I] using hρ 3) h3).mpr ?_⟩
+          h1 (by simpa only [envCons_succ, h6I] using hρ 3) h3).mpr ?_⟩
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I, h6I, hEq]
       exact ⟨hfFn, hMem, hGood⟩
     · rintro ⟨QP', h1', Qone', h3', hR⟩
-      have hR' := (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+      have hR' := (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
         (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
-        h1' (by simpa [h6I] using hρ 3) h3').mp hR
+        h1' (by simpa only [envCons_succ, h6I] using hρ 3) h3').mp hR
       simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I, h6I] at hR'
       have hTEq := hfFn.2 (ρ 0) _ _ hR'.2.1 hMem
       exact (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp hTEq).1).2
@@ -993,9 +995,9 @@ theorem pfaStageQle_def {M : Set ZFSet.{u}} [TransitiveModel M]
     · intro hEq; exact Or.inr hEq
     · rintro (⟨QP', h1', Qone', h3', hR⟩ | hEq)
       · exfalso; apply hG
-        have hR' := (realize_isPfaStageTripleF (by simpa [hfI] using hfM)
+        have hR' := (realize_isPfaStageTripleF (by simpa only [envCons_succ, hfI] using hfM)
           (by simpa [h2I] using hρ 1) (by simpa [h4I] using hρ 2)
-          h1' (by simpa [h6I] using hρ 3) h3').mp hR
+          h1' (by simpa only [envCons_succ, h6I] using hρ 3) h3').mp hR
         simp only [envCons_zero, envCons_succ, hfI, h0I, h2I, h4I, h6I] at hR'
         exact ⟨hR'.1, QP', ρ 3, Qone', hR'.2.1, hR'.2.2⟩
       · exact hEq
@@ -1158,7 +1160,8 @@ theorem pfaIterSpec_allProper (M : CTM.{u}) {κ f : ZFSet.{u}}
     exact isCountableIn_of_subset hAM
       (TransitiveModel.singleton_mem (TransitiveModel.empty_mem MG)) hASub
       (isCountableIn_of_isFiniteIn (TransitiveModel.singleton_mem (TransitiveModel.empty_mem MG))
-        (by have hEq : ({∅} : ZFSet.{u}) = insert ∅ ∅ := by ext z; simp
+        (by have hEq : ({∅} : ZFSet.{u}) = insert ∅ ∅ := by ext z; simp only [ZFSet.mem_singleton,
+            insert_empty_eq]
             rw [hEq]; exact isFiniteIn_insert (TransitiveModel.empty_mem MG)
               (TransitiveModel.empty_mem MG) isFiniteIn_empty))
 
@@ -1454,7 +1457,7 @@ theorem realize_isUpairNameF {M : Set ZFSet.{u}} [TransitiveModel M]
     rw [realize_and, realize_isPair hT hp1M, realize_ex] at hR
     obtain ⟨h1, p2, hp2M, h2, hU⟩ := hR
     have h2' : p2 = ZFSet.pair (ρ ib) (ρ i0) := (realize_isPair hT hp2M).mp h2
-    have hU' := (realize_isUPair hT (by simpa using hwM)).mp hU
+    have hU' := (realize_isUPair hT (by simpa only [envCons_succ] using hwM)).mp hU
     simp only [envCons_zero, envCons_succ, h1, h2'] at hU'
     exact hU'
   · intro hEq
@@ -1463,7 +1466,7 @@ theorem realize_isUpairNameF {M : Set ZFSet.{u}} [TransitiveModel M]
     refine ⟨ZFSet.pair (ρ ia) (ρ i0), hp1M, ?_⟩
     rw [realize_and, realize_isPair hT hp1M, realize_ex]
     refine ⟨rfl, ZFSet.pair (ρ ib) (ρ i0), hp2M, (realize_isPair hT hp2M).mpr rfl, ?_⟩
-    exact (realize_isUPair hT (by simpa using hwM)).mpr hEq
+    exact (realize_isUPair hT (by simpa only [envCons_succ] using hwM)).mpr hEq
 
 /-- First-order formula expressing `ρ iw = opairName ∅ (ρ ia) (ρ ib)`. -/
 def ZFFormula.isOpairName0F (ia ib iw : ℕ) : ZFFormula :=
@@ -1486,14 +1489,14 @@ theorem realize_isOpairName0F {M : Set ZFSet.{u}} [TransitiveModel M]
     obtain ⟨rfl, u1, hu1M, h1, hR2⟩ := hR
     have h1' : u1 = upairName ∅ (ρ ia) (ρ ia) :=
       (realize_isUpairNameF (by simpa using hzM) (by simpa using haM)
-        (by simpa using haM) hu1M).mp h1
+        (by simpa only [envCons_succ] using haM) hu1M).mp h1
     rw [realize_ex] at hR2
     obtain ⟨u2, hu2M, h2, h3⟩ := hR2
     have h2' : u2 = upairName ∅ (ρ ia) (ρ ib) :=
       (realize_isUpairNameF (by simpa using hzM) (by simpa using haM)
-        (by simpa using hbM) hu2M).mp h2
+        (by simpa only [envCons_succ] using hbM) hu2M).mp h2
     have h3' := (realize_isUpairNameF (by simpa using hzM) (by simpa using hu1M)
-      (by simpa using hu2M) (by simpa using hwM)).mp h3
+      (by simpa only [envCons_zero] using hu2M) (by simpa only [envCons_succ] using hwM)).mp h3
     simp only [envCons_zero, envCons_succ, h1', h2'] at h3'
     exact h3'
   · intro hEq
@@ -1508,13 +1511,13 @@ theorem realize_isOpairName0F {M : Set ZFSet.{u}} [TransitiveModel M]
     rw [realize_and, realize_isEmpty hT (i := 0) (ρ := envCons ∅ ρ) h0M, realize_ex]
     refine ⟨rfl, upairName ∅ (ρ ia) (ρ ia), hu1M,
       (realize_isUpairNameF (by simpa using h0M) (by simpa using haM)
-        (by simpa using haM) hu1M).mpr rfl, ?_⟩
+        (by simpa only [envCons_succ] using haM) hu1M).mpr rfl, ?_⟩
     rw [realize_ex]
     refine ⟨upairName ∅ (ρ ia) (ρ ib), hu2M,
       (realize_isUpairNameF (by simpa using h0M) (by simpa using haM)
-        (by simpa using hbM) hu2M).mpr rfl,
+        (by simpa only [envCons_succ] using hbM) hu2M).mpr rfl,
       (realize_isUpairNameF (by simpa using h0M) (by simpa using hu1M)
-        (by simpa using hu2M) (by simpa using hwM)).mpr hEq⟩
+        (by simpa only [envCons_zero] using hu2M) (by simpa only [envCons_succ] using hwM)).mpr hEq⟩
 
 /-- Formula defining `pfaStageB M f β P le` with parameter indices for
 `f, β, P, le, out, trivConst`. -/
@@ -1552,13 +1555,13 @@ theorem realize_isPfaStageBF {M : Set ZFSet.{u}} [TransitiveModel M]
     constructor
     · rintro ⟨QP, h1, Qle, h2, Qone, h3, hR⟩
       have hR' := (realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-        (by simpa using hLeM) h1 h2 h3).mp hR
+        (by simpa only [envCons_succ] using hLeM) h1 h2 h3).mp hR
       exact ⟨hR'.1, QP, Qle, Qone, hR'.2.1, hR'.2.2⟩
     · rintro ⟨hfFn, QP, Qle, Qone, hMem, hGood⟩
       obtain ⟨h1, h2, h3⟩ := triple_components_mem hfM hMem
       exact ⟨QP, h1, Qle, h2, Qone, h3,
         (realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-          (by simpa using hLeM) h1 h2 h3).mpr ⟨hfFn, hMem, hGood⟩⟩
+          (by simpa only [envCons_succ] using hLeM) h1 h2 h3).mpr ⟨hfFn, hMem, hGood⟩⟩
   unfold ZFFormula.isPfaStageBF
   rw [realize_or, realize_and, realize_not, hGoodIff, realize_eq, hTriv]
   simp only [realize_ex]
@@ -1570,7 +1573,7 @@ theorem realize_isPfaStageBF {M : Set ZFSet.{u}} [TransitiveModel M]
     constructor
     · rintro ⟨QP', h1', Qle', h2', Qone', h3', hR⟩
       rw [realize_and, realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-        (by simpa using hLeM) h1' h2' h3',
+        (by simpa only [envCons_succ] using hLeM) h1' h2' h3',
         realize_isNicePoolInsertF (by simpa using hPM) h1' h3' (by simpa using hBM)] at hR
       have hTEq := hfFn.2 (ρ iβ) _ _ hR.1.2.1 hMem
       obtain ⟨h12, hEq3⟩ := ZFSet.pair_inj.mp hTEq
@@ -1581,7 +1584,7 @@ theorem realize_isPfaStageBF {M : Set ZFSet.{u}} [TransitiveModel M]
     · intro hEq
       refine ⟨QP, h1, Qle, h2, Qone, h3, ?_⟩
       rw [realize_and, realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-        (by simpa using hLeM) h1 h2 h3,
+        (by simpa only [envCons_succ] using hLeM) h1 h2 h3,
         realize_isNicePoolInsertF (by simpa using hPM) h1 h3 (by simpa using hBM)]
       exact ⟨⟨hfFn, hMem, hGood⟩, hEq⟩
   · rw [(pfaStageNotGood_eq hG).2.2.2]
@@ -1589,7 +1592,7 @@ theorem realize_isPfaStageBF {M : Set ZFSet.{u}} [TransitiveModel M]
     exact ⟨fun h => h.elim (fun ⟨QP', h1', Qle', h2', Qone', h3', hR⟩ => by
       exfalso; apply hG
       rw [realize_and, realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-        (by simpa using hLeM) h1' h2' h3'] at hR
+        (by simpa only [envCons_succ] using hLeM) h1' h2' h3'] at hR
       exact ⟨hR.1.1, QP', Qle', Qone', hR.1.2.1, hR.1.2.2⟩) id, Or.inr⟩
 
 theorem realize_isPfaStageQPF {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -1606,13 +1609,13 @@ theorem realize_isPfaStageQPF {M : Set ZFSet.{u}} [TransitiveModel M]
     constructor
     · rintro ⟨QP, h1, Qle, h2, Qone, h3, hR⟩
       have hR' := (realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-        (by simpa using hLeM) h1 h2 h3).mp hR
+        (by simpa only [envCons_succ] using hLeM) h1 h2 h3).mp hR
       exact ⟨hR'.1, QP, Qle, Qone, hR'.2.1, hR'.2.2⟩
     · rintro ⟨hfFn, QP, Qle, Qone, hMem, hGood⟩
       obtain ⟨h1, h2, h3⟩ := triple_components_mem hfM hMem
       exact ⟨QP, h1, Qle, h2, Qone, h3,
         (realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-          (by simpa using hLeM) h1 h2 h3).mpr ⟨hfFn, hMem, hGood⟩⟩
+          (by simpa only [envCons_succ] using hLeM) h1 h2 h3).mpr ⟨hfFn, hMem, hGood⟩⟩
   unfold ZFFormula.isPfaStageQPF
   rw [realize_or, realize_and, realize_not, hGoodIff, realize_eq, hTriv]
   simp only [realize_ex]
@@ -1630,7 +1633,7 @@ theorem realize_isPfaStageQPF {M : Set ZFSet.{u}} [TransitiveModel M]
     · intro hEq
       exact ⟨Qle, h2, Qone, h3, (realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
         (by simpa using hLeM) (by simpa using hQPM) h2 h3).mpr
-        (by simpa [hEq] using ⟨hfFn, hMem, hGood⟩)⟩
+        (by simpa only [envCons_succ, hEq, envCons_zero] using ⟨hfFn, hMem, hGood⟩)⟩
   · rw [(pfaStageNotGood_eq hG).1]
     simp only [hG, not_false_eq_true, true_and]
     exact ⟨fun h => h.elim (fun ⟨Qle', h2', Qone', h3', hR⟩ => by
@@ -1653,13 +1656,13 @@ theorem realize_isPfaStageQleF {M : Set ZFSet.{u}} [TransitiveModel M]
     constructor
     · rintro ⟨QP, h1, Qle, h2, Qone, h3, hR⟩
       have hR' := (realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-        (by simpa using hLeM) h1 h2 h3).mp hR
+        (by simpa only [envCons_succ] using hLeM) h1 h2 h3).mp hR
       exact ⟨hR'.1, QP, Qle, Qone, hR'.2.1, hR'.2.2⟩
     · rintro ⟨hfFn, QP, Qle, Qone, hMem, hGood⟩
       obtain ⟨h1, h2, h3⟩ := triple_components_mem hfM hMem
       exact ⟨QP, h1, Qle, h2, Qone, h3,
         (realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
-          (by simpa using hLeM) h1 h2 h3).mpr ⟨hfFn, hMem, hGood⟩⟩
+          (by simpa only [envCons_succ] using hLeM) h1 h2 h3).mpr ⟨hfFn, hMem, hGood⟩⟩
   unfold ZFFormula.isPfaStageQleF
   rw [realize_or, realize_and, realize_not, hGoodIff, realize_eq, hTriv]
   simp only [realize_ex]
@@ -1677,7 +1680,7 @@ theorem realize_isPfaStageQleF {M : Set ZFSet.{u}} [TransitiveModel M]
     · intro hEq
       exact ⟨QP, h1, Qone, h3, (realize_isPfaStageTripleF (by simpa using hfM) (by simpa using hPM)
         (by simpa using hLeM) h1 (by simpa using hQleM) h3).mpr
-        (by simpa [hEq] using ⟨hfFn, hMem, hGood⟩)⟩
+        (by simpa only [envCons_succ, envCons_zero, hEq] using ⟨hfFn, hMem, hGood⟩)⟩
   · rw [(pfaStageNotGood_eq hG).2.1]
     simp only [hG, not_false_eq_true, true_and]
     exact ⟨fun h => h.elim (fun ⟨QP', h1', Qone', h3', hR⟩ => by
@@ -1823,10 +1826,10 @@ private theorem realize_isPfaIterPClauseF (M : CTM.{u}) {κ f g α Pα leα : ZF
         (realize_isRestrictF (by simpa using hpM) (by simpa using hβM) (by simpa using hrM)).mp hrEq
       have hBEq' : Bβ = spec.stageB β (csIterP M spec β) (csIterLe M spec β) :=
         (realize_isPfaStageBF (by simpa using hfM) (by simpa using hPβM) (by simpa using hLeβM)
-          (by simpa using hBM) rfl).mp hBEq
+          (by simpa only [envCons_succ, envCons_zero] using hBM) rfl).mp hBEq
       have hQPEq' : QPβ = spec.stageQP β (csIterP M spec β) (csIterLe M spec β) :=
         (realize_isPfaStageQPF (by simpa using hfM) (by simpa using hPβM) (by simpa using hLeβM)
-          (by simpa using hQPM) rfl).mp hQPEq
+          (by simpa only [envCons_zero] using hQPM) rfl).mp hQPEq
       have hFM' := (realize_forcesMemF (csIterPoset M spec hβIn) rfl rfl
         (by simpa using hτM) (by simpa using hQPM)).mp hFM
       dsimp only
@@ -1937,9 +1940,9 @@ private theorem realize_isPfaIterLeClauseF (M : CTM.{u}) {κ f g α leα : ZFSet
       have hEqG := hgFn.2 β w _ ((realize_pairMemF hgM).mp hwG) (hgLt β hβα)
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hwP'.symm.trans hEqG)
       have hτ'App : τ' = apply p' β := (apply_eq_of_mem ((mem_csIterP spec hα).mp hp').2.1
-        ((realize_pairMemF (by simpa using hp'M)).mp hβτ')).symm
+        ((realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hp'M)).mp hβτ')).symm
       have hτApp : τ = apply p β := (apply_eq_of_mem ((mem_csIterP spec hα).mp hp).2.1
-        ((realize_pairMemF (by simpa using hpM)).mp hβτ)).symm
+        ((realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hpM)).mp hβτ)).symm
       have hr'Eq' : r' = restrict p' β :=
         (realize_isRestrictF (by simpa using hp'M) (by simpa using hβM) (by simpa using hr'M)).mp
           hr'Eq
@@ -1948,7 +1951,7 @@ private theorem realize_isPfaIterLeClauseF (M : CTM.{u}) {κ f g α leα : ZFSet
           hopEq
       have hQleEq' : Qleβ = spec.stageQle β (csIterP M spec β) (csIterLe M spec β) :=
         (realize_isPfaStageQleF (by simpa using hfM) (by simpa using hPβM) (by simpa using hLeβM)
-          (by simpa using hQleM) rfl).mp hQleEq
+          (by simpa only [envCons_zero] using hQleM) rfl).mp hQleEq
       have hFM' := (realize_forcesMemF (csIterPoset M spec hβIn) rfl rfl
         (by simpa using hopM) (by simpa using hQleM)).mp hFM
       dsimp only
@@ -2054,7 +2057,7 @@ theorem realize_isPfaIterGraphF_self (M : CTM.{u}) {κ f : ZFSet.{u}}
     refine ⟨⟨ZFSet.pair (csIterP M spec α) (csIterLe M spec α),
         TransitiveModel.pair_mem hPαM hLeαM,
         (realize_isPair hT (TransitiveModel.pair_mem hPαM hLeαM)).mpr rfl,
-        (realize_pairMemF (by simpa using hgM)).mpr (hInG α hα)⟩,
+        (realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hgM)).mpr (hInG α hα)⟩,
       (realize_isPfaIterPClauseF M hκM hκOrd hfM hgM hgFn hα hPαM (fun β hβα =>
         hInG β (ZFSet.mem_insert_of_mem κ (csIter_subset_kappa spec hα hβα)))).mpr rfl,
       (realize_isPfaIterLeClauseF M hκM hκOrd hfM hgM hgFn hα hLeαM (fun β hβα =>
@@ -2198,7 +2201,7 @@ private theorem pfaIter_stage_kappa_eq_of_lt (M : CTM.{u}) {κ f lam U : ZFSet.{
         ext z; rw [ZFSet.mem_union]
         exact ⟨fun h => h.elim (fun hz => (hκOrd.mem hακ).isTransitive.mem_trans hz hlt) id, Or.inr⟩
       rw [hE]; exact hακ
-    · have hE : α' ∪ α = α' := by subst hEq; ext z; simp
+    · have hE : α' ∪ α = α' := by subst hEq; ext z; simp only [ZFSet.mem_union, or_self]
       rw [hE]; exact hα'κ
     · have hE : α' ∪ α = α' := by
         ext z; rw [ZFSet.mem_union]
@@ -2344,18 +2347,21 @@ theorem pfaIter_ultrapower_eq (M : CTM.{u}) {κ f lam U : ZFSet.{u}}
   have hTrivQPV : trivQP ∈ vStageIn M.carrier κ := by
     have hEq : trivQP = {ZFSet.pair ∅ ∅} := by
       ext z; change z ∈ check (∅ : ZFSet.{u}) {∅} ↔ _; rw [mem_check, ZFSet.mem_singleton]
-      have h0 : check (∅ : ZFSet.{u}) ∅ = ∅ := by ext w; simp [mem_check]
+      have h0 : check (∅ : ZFSet.{u}) ∅ = ∅ := by ext w; simp only [mem_check, ZFSet.notMem_empty,
+          false_and, exists_const]
       refine ⟨fun ⟨y, hy, hE⟩ => ?_, fun hE => ⟨∅, ZFSet.mem_singleton.mpr rfl, ?_⟩⟩
       · rw [ZFSet.mem_singleton.mp hy, h0] at hE; exact hE
       · rw [h0]; exact hE
     rw [hEq]; exact singleton_mem_vStageIn hκM hWκ hκCard (pair_mem_vStageIn hκM hWκ hκCard h0V h0V)
   have hTrivQleV : trivQle ∈ vStageIn M.carrier κ := by
-    have hChk0 : check (∅ : ZFSet.{u}) ∅ = ∅ := by ext w; simp [mem_check]
+    have hChk0 : check (∅ : ZFSet.{u}) ∅ = ∅ := by ext w; simp only [mem_check, ZFSet.notMem_empty,
+        false_and, exists_const]
     have hChkSing : ∀ a, check (∅ : ZFSet.{u}) {a} = {ZFSet.pair (check ∅ a) ∅} := fun a => by
       ext z; rw [mem_check, ZFSet.mem_singleton]
       exact ⟨fun ⟨y, hy, hE⟩ => (ZFSet.mem_singleton.mp hy) ▸ hE,
         fun hE => ⟨a, ZFSet.mem_singleton.mpr rfl, hE⟩⟩
-    have hPair0 : ZFSet.pair (∅ : ZFSet.{u}) ∅ = { {∅} } := by ext z; simp [ZFSet.pair]
+    have hPair0 : ZFSet.pair (∅ : ZFSet.{u}) ∅ = { {∅} } := by ext z; simp only [ZFSet.pair,
+        ZFSet.pair_eq_singleton, ZFSet.mem_singleton]
     unfold trivQle; rw [hChkSing, hPair0, hChkSing, hChkSing, hChk0]
     have h1 := pair_mem_vStageIn hκM hWκ hκCard h0V h0V
     have h2 := pair_mem_vStageIn hκM hWκ hκCard (singleton_mem_vStageIn hκM hWκ hκCard h1) h0V
@@ -2843,7 +2849,8 @@ theorem subset_mem_ultrapower_extension (M : CTM.{u}) (poset : ForcingPoset M.ca
     have hR := (truth_lemma hH (ZFFormula.subset 0 1) hρM hρN).mpr ⟨r, hrH, hrF⟩
     rw [realize_subset (isTransitiveClass_genericExtension (TransitiveModel.trans (M := M.carrier))
       poset.P H) ⟨σ, hσM, hσN, rfl⟩] at hR
-    simpa [ρ, val_check hH.one_mem] using hR
+    simpa only [ge_iff_le, Function.comp_apply, envCons_zero, envCons_succ, val_check hH.one_mem,
+        ρ] using hR
   obtain ⟨τ, hτPool, hτEq⟩ := exists_subCheckPool_eq M poset hAM (hG'_M.subset hrG') hσM hσN hrSub
   have hτH : τ ∈ heredCardLtIn M.carrier (cardSuccIn M.carrier lam) :=
     subCheckPool_subset_heredCardLtIn poset hθM hθReg hWθ hPH hAH τ hτPool
@@ -4381,7 +4388,7 @@ theorem csIter_extend_tail_generic {N : CTM.{u}} {κ' β : ZFSet.{u}}
     else r
   let seq : ℕ → ZFSet.{u} := Nat.rec ∅ step
   have hRestr0 : restrict (∅ : ZFSet.{u}) β = ∅ := by
-    ext pr; rw [mem_restrict]; simp
+    ext pr; rw [mem_restrict]; simp only [ZFSet.notMem_empty, false_and]
   have hSeqInv : ∀ n, seq n ∈ Pfull.P ∧ restrict (seq n) β ∈ G_β := by
     intro n; induction n with
     | zero => exact ⟨Pfull.one_mem_P, hRestr0.symm ▸ hG_β.one_mem⟩
@@ -5401,24 +5408,24 @@ private theorem realize_existsMeetingFilterF {M : Set ZFSet.{u}} [TransitiveMode
   rw [realize_ex]
   refine exists_congr fun F => and_congr_right fun hFM => ?_
   rw [realize_and, realize_subset hT (by simpa using hFM), realize_and, realize_mem,
-    realize_and, realize_ball_of_transitive hT (by simpa using hFM),
-    realize_and, realize_ball_of_transitive hT (by simpa using hFM),
-    realize_ball_of_transitive hT (by simpa using hDM)]
+    realize_and, realize_ball_of_transitive hT (by simpa only [envCons_zero] using hFM),
+    realize_and, realize_ball_of_transitive hT (by simpa only [envCons_zero] using hFM),
+    realize_ball_of_transitive hT (by simpa only [envCons_succ] using hDM)]
   simp only [envCons_zero, envCons_succ]
   refine and_congr_right fun _ => and_congr_right fun _ =>
     and_congr (forall_congr' fun p => imp_congr_right fun _ => ?_)
       (and_congr (forall_congr' fun p₁ => imp_congr_right fun _ => ?_)
         (forall_congr' fun D => imp_congr_right fun _ => ?_))
-  · rw [realize_ball_of_transitive hT (by simpa using hPM)]
+  · rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     refine forall_congr' fun q => imp_congr_right fun _ => ?_
-    rw [realize_imp, realize_pairMemF (by simpa using hLeM), realize_mem]; rfl
-  · rw [realize_ball_of_transitive hT (by simpa using hFM)]
+    rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hLeM), realize_mem]; rfl
+  · rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hFM)]
     refine forall_congr' fun p₂ => imp_congr_right fun _ => ?_
-    rw [realize_bex_of_transitive hT (by simpa using hFM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hFM)]
     refine exists_congr fun r => and_congr_right fun _ => ?_
     rw [realize_and, realize_pairMemF (by simpa using hLeM), realize_pairMemF (by simpa using hLeM)]
     rfl
-  · rw [realize_bex_of_transitive hT (by simpa using hFM)]; rfl
+  · rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hFM)]; rfl
 
 /-- **Model 12 Satisfies Full `PFA` (`pfaIter_satisfies_PFAIn`)** (Baumgartner 1984):
 for any `M : CTM`, supercompact `κ ∈ M`, Laver function `f`, and generic `G_κ` for `pfaIterPoset`,
@@ -5620,7 +5627,8 @@ def collOmega1Poset (M : Set ZFSet.{u}) [TransitiveModel M]
     rw [mem_cntPartialFunsIn aleph1In_mem hBM]
     refine ⟨TransitiveModel.empty_mem M, fun _ h => (ZFSet.notMem_empty _ h).elim,
       ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩, ?_⟩
-    have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
+    have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp only [mem_dom, ZFSet.notMem_empty,
+        exists_const]
     rw [hdom0]; exact isCountableIn_empty
   le_subset := ZFSet.sep_subset
   le_refl := fun p hp =>
@@ -5638,7 +5646,8 @@ def collOmega1Poset (M : Set ZFSet.{u}) [TransitiveModel M]
       refine ⟨TransitiveModel.empty_mem M, fun _ h => (ZFSet.notMem_empty _ h).elim,
         ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ _ _ h => (ZFSet.notMem_empty _ h).elim⟩,
         ?_⟩
-      have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp [mem_dom]
+      have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext z; simp only [mem_dom, ZFSet.notMem_empty,
+          exists_const]
       rw [hdom0]; exact isCountableIn_empty
     exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hp, h0⟩, p, hp, ∅, h0, rfl,
       fun _ h => (ZFSet.notMem_empty _ h).elim⟩
@@ -5725,7 +5734,7 @@ theorem collOmega1Poset_isSigmaClosed {M : Set ZFSet.{u}} [TransitiveModel M]
       refine ⟨fun ⟨p, _, hnp, hd⟩ => by rw [hd, apply_eq_of_mem hsFn hnp], fun hd => ?_⟩
       have hpair := pair_apply_mem hsFn (hsDom ▸ hn)
       exact ⟨apply s (ρ 0), mem_ran.mpr ⟨ρ 0, hpair⟩, hpair, hd⟩
-    · simp [hn]
+    · simp only [hn, mem_ran, false_and, not_false_eq_true, true_and, false_or, ↓reduceIte]
   obtain ⟨F, hFM, hFFn, hFdom, hFapp⟩ := mkFuncIn_mem hW (fun n hn => by
     dsimp only [domAt]; split_ifs; exact dom_mem (apply_mem hsM (hTrans hW hn))) hDomAtDef
   have hdomq : dom q = ZFSet.sUnion (ran F) := by
@@ -5891,7 +5900,7 @@ theorem pfaIter_collapses_lt_kappa (M : CTM.{u}) {κ f μ : ZFSet.{u}}
           ((ZFFormula.realize_isFunc hTransMG (dom_mem hqMG) hμMG hqMG).mpr hqFunc)
         rw [ZFFormula.realize_isFunc hTransN (hLiftMem _ (dom_mem hqMG))
           (hLiftMem _ hμMG) (hLiftMem _ hqMG)] at hR
-        simpa [hLiftμ] using hR
+        simpa only [Function.comp_apply, envCons_zero, envCons_succ, hLiftμ] using hR
       have hjDomSub : liftEmb (dom q) ⊆ aleph1In MG :=
         hLiftω₁ ▸ hLiftSub _ (dom_mem hqMG) _ aleph1In_mem hqDomSub
       exact ⟨isFunction_of_isFunc hjFunc, fun z hz => by
@@ -5975,7 +5984,7 @@ theorem pfaIter_collapses_lt_kappa (M : CTM.{u}) {κ f μ : ZFSet.{u}}
       rw [realize_ex]
       refine ⟨eN, heNN, (realize_isInjectionF hTransN
         (by simpa [hLiftμ] using hμN) (by simpa [hLiftω₁] using hω₁N) heNN).mpr ?_⟩
-      simpa [hLiftμ, hLiftω₁] using heNInj
+      simpa only [envCons_succ, Function.comp_apply, envCons_zero, hLiftμ, hLiftω₁] using heNInj
     have hRealMG := (hLiftElem (.ex (ZFFormula.isInjectionF 1 2 0))
       (envCons μ (envCons (aleph1In MG) (fun _ => ∅)))
       (fun | 0 => hμMG | 1 => aleph1In_mem | _ + 2 => TransitiveModel.empty_mem MG)).mpr hRealN

@@ -69,8 +69,8 @@ theorem exists_open_superset_regular {Z : Set ℝ} (hZ : volume Z = 0) :
         exact mem_iUnion.2 ⟨q, mem_iUnion.2 ⟨hq0, hxq, hx₀⟩⟩
     · refine (measure_iUnion_null fun q => ?_)
       by_cases hq : volume (Ioo (q.1 : ℝ) q.2 \ G₀) = 0
-      · simp [hq]
-      · simp [hq]
+      · simp only [hq, iUnion_true]
+      · simp only [hq, iUnion_of_empty, measure_empty]
   have hGo : IsOpen G :=
     hG₀o.union (isOpen_iUnion fun q => isOpen_iUnion fun _ => isOpen_Ioo)
   have hGlt : volume G < ⊤ := by
@@ -237,7 +237,7 @@ theorem exists_seq {h : ℕ → ℕ} {Z : Set (ℝ × ℝ)} (H : HasSmallCovers2
   refine ⟨fun n i => (F n).toList.getD i 0, fun z hz => ?_⟩
   filter_upwards [hcov z hz] with n ⟨w, hw, h₁, h₂⟩
   obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.1 (Finset.mem_toList.2 hw)
-  refine ⟨i, lt_of_lt_of_le (by simpa using hi) (hF n), ?_⟩
+  refine ⟨i, lt_of_lt_of_le (by simpa only [Finset.length_toList] using hi) (hF n), ?_⟩
   rw [List.getD_eq_getElem _ _ hi]
   exact ⟨h₁, h₂⟩
 
@@ -410,7 +410,7 @@ lemma volume_le_of_isElemNull {N : Set ℝ} (h : IsElemNull N) {ε : ℝ} (hε :
     summable_of_sum_range_le hnn fun k => (hsum k).le
   calc volume N ≤ volume (⋃ n, Ioo (a n) (b n)) := measure_mono hcov
     _ ≤ ∑' n, volume (Ioo (a n) (b n)) := measure_iUnion_le _
-    _ = ∑' n, ENNReal.ofReal (b n - a n) := by simp [Real.volume_Ioo]
+    _ = ∑' n, ENNReal.ofReal (b n - a n) := by simp only [Real.volume_Ioo]
     _ = ENNReal.ofReal (∑' n, (b n - a n)) := (ENNReal.ofReal_tsum_of_nonneg hnn hs).symm
     _ ≤ ENNReal.ofReal ε :=
       ENNReal.ofReal_le_ofReal (hs.tsum_le_of_sum_range_le fun k => (hsum k).le)
@@ -420,7 +420,7 @@ theorem volume_eq_zero_of_isElemNull {N : Set ℝ} (h : IsElemNull N) : volume N
   refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) bot_le
   rw [zero_add]
   have := volume_le_of_isElemNull h (ε := ε) (by exact_mod_cast hε)
-  simpa using this
+  simpa only [ge_iff_le, ofReal_coe_nnreal] using this
 
 /-- Lebesgue null sets are elementary null sets. -/
 theorem isElemNull_of_volume_eq_zero {N : Set ℝ} (h : volume N = 0) : IsElemNull N := by
@@ -500,7 +500,7 @@ theorem isElemNull_of_volume_eq_zero {N : Set ℝ} (h : volume N = 0) : IsElemNu
             rw [← Finset.mul_sum]
             have hg : (Finset.range k).sum (fun n => (1 / 2 : ℝ) ^ n) ≤ 2 := by
               have := sum_geometric_two_le k
-              simpa [one_div] using this
+              simpa only [one_div, inv_pow, ge_iff_le] using this
             nlinarith
     rw [← ENNReal.ofReal_add (by linarith) (by linarith)] at hk
     have hk' := (ENNReal.ofReal_le_ofReal_iff (by linarith)).1 hk
@@ -508,7 +508,7 @@ theorem isElemNull_of_volume_eq_zero {N : Set ℝ} (h : volume N = 0) : IsElemNu
       rw [← Finset.mul_sum]
       have : (Finset.range k).sum (fun n => (1 / 2 : ℝ) ^ n) ≤ 2 := by
         have := sum_geometric_two_le k
-        simpa [one_div] using this
+        simpa only [one_div, inv_pow, ge_iff_le] using this
       nlinarith
     -- the enlarged lengths
     have hsplit : (Finset.range k).sum (fun n => d n + ε / 8 * (1 / 2) ^ n - c n) =
@@ -590,7 +590,7 @@ theorem sum_range_unpair_le (g : ℕ × ℕ → ℝ) {S : ℝ}
     (h : ∀ t : Finset (ℕ × ℕ), ∑ x ∈ t, g x ≤ S) (k : ℕ) :
     ∑ j ∈ range k, g (Nat.unpair j) ≤ S := by
   rw [← Finset.sum_image (g := Nat.unpair) (fun x _ y _ hxy => by
-    simpa [Nat.pair_unpair] using congrArg (fun p : ℕ × ℕ => Nat.pair p.1 p.2) hxy)]
+    simpa only [Nat.pair_unpair] using congrArg (fun p : ℕ × ℕ => Nat.pair p.1 p.2) hxy)]
   exact h _
 
 /-- A nonnegative double sequence whose rows have partial sums bounded by a summable sequence
@@ -662,7 +662,7 @@ theorem rectCover_of_finite {N : Set (ℝ × ℝ)} {H L : ℕ} {A B C D : ℕ �
       rw [Finset.sum_product]
       refine le_trans (le_of_eq ?_) hsum
       refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun k hk => ?_
-      simp [g, P, Finset.mem_range.1 hi, Finset.mem_range.1 hk]
+      simp only [Finset.mem_range.1 hi, Finset.mem_range.1 hk, and_self, ↓reduceIte, g, P]
     calc ∑ x ∈ t, g x = ∑ x ∈ t.filter P, g x := by
           rw [Finset.sum_filter]; exact Finset.sum_congr rfl fun x _ => by
             simp only [g]; split_ifs <;> rfl
@@ -746,7 +746,7 @@ theorem periodic_iff_emod {Q : ℕ} (P : ℤ → Prop) (hP : ∀ c : ℤ, P (c +
   have key : ∀ (d : ℤ) (k : ℤ), P (d + Q * k) ↔ P d := by
     intro d k
     induction k using Int.induction_on with
-    | zero => simp
+    | zero => simp only [mul_zero, add_zero]
     | succ k ih => rw [mul_add, mul_one, ← add_assoc, hP, ih]
     | pred k ih =>
       rw [← ih, ← hP (d + Q * (-(k : ℤ) - 1))]
@@ -790,7 +790,7 @@ theorem card_filter_Ico_window {Q : ℕ} (hQ : 0 < Q) (P : ℤ → Prop) [Decida
     simp only
     rw [Int.add_emod, Int.emod_emod_of_dvd _ (dvd_refl _), ← Int.add_emod, add_sub_cancel,
       Int.emod_eq_of_lt (by omega) (by omega)]
-    simp
+    simp only [Int.toNat_natCast]
 
 /-- An integer interval of length `m * Q` contains `m` times as many integers satisfying a
 `Q`-periodic predicate as `[0, Q)` does. -/
@@ -799,7 +799,8 @@ theorem card_filter_Ico_mul {Q : ℕ} (hQ : 0 < Q) (P : ℤ → Prop) [Decidable
     ((Finset.Ico n (n + m * Q)).filter P).card =
       m * ((Finset.range Q).filter (fun c : ℕ => P (c : ℤ))).card := by
   induction m with
-  | zero => simp
+  | zero => simp only [CharP.cast_eq_zero, zero_mul, add_zero, Std.le_refl,
+      Finset.Ico_eq_empty_of_le, Finset.filter_empty, Finset.card_empty]
   | succ m ih =>
     have hQ' : (0 : ℤ) ≤ Q := by positivity
     have hm : (0 : ℤ) ≤ m * Q := by positivity
@@ -932,16 +933,17 @@ theorem card_filter_forall_mod_mem (p : ℕ → ℕ) (A : ℕ → Finset ℕ) (n
     ((range (∏ q ∈ range n, p q)).filter (fun b => ∀ q < n, b % p q ∈ A q)).card =
       ∏ q ∈ range n, (A q).card := by
   induction n with
-  | zero => simp
+  | zero => simp only [range_zero, prod_empty, range_one, not_lt_zero, IsEmpty.forall_iff,
+      implies_true, filter_true, card_singleton]
   | succ n ih =>
     have ih' := ih (fun q hq => hp q (by omega))
       (fun q hq q' hq' h => hcop q (by omega) q' (by omega) h) (fun q hq => hA q (by omega))
     set P := ∏ q ∈ range n, p q with hP
     have hm : 0 < p n := hp n (by omega)
-    have hPpos : 0 < P := prod_pos fun q hq => hp q (by simp at hq; omega)
+    have hPpos : 0 < P := prod_pos fun q hq => hp q (by simp only [mem_range] at hq; omega)
     have co : Nat.Coprime P (p n) :=
-      Nat.Coprime.prod_left fun q hq => hcop q (by simp at hq; omega) n (by omega)
-        (by simp at hq; omega)
+      Nat.Coprime.prod_left fun q hq => hcop q (by simp only [mem_range] at hq; omega) n (by omega)
+        (by simp only [mem_range] at hq; omega)
     have hdvd : ∀ q < n, p q ∣ P := fun q hq => dvd_prod_of_mem _ (mem_range.2 hq)
     rw [prod_range_succ, prod_range_succ, ← hP, ← ih', ← card_product]
     refine card_bij' (fun b _ => (b % P, b % p n))
@@ -983,7 +985,7 @@ theorem card_filter_forall_mod_mem (p : ℕ → ℕ) (A : ℕ → Finset ℕ) (n
 theorem sum_range_mul_eq {M : Type*} [AddCommMonoid M] (f : ℕ → M) (a b : ℕ) :
     ∑ c ∈ range (a * b), f c = ∑ i ∈ range a, ∑ j ∈ range b, f (i * b + j) := by
   induction a with
-  | zero => simp
+  | zero => simp only [zero_mul, range_zero, sum_empty]
   | succ a ih => rw [Nat.succ_mul, sum_range_add, ih, sum_range_succ]
 
 /-- Floor division determined by bounds. -/
@@ -1103,7 +1105,7 @@ theorem idx_block {A r : ℕ} (hA : A < g.R) (hr : r < g.W) :
   rw [add_comm, Int.add_mul_ediv_right _ _ hW.ne',
     Int.ediv_eq_zero_of_lt (by positivity) (by exact_mod_cast hr), zero_add,
     Int.emod_eq_of_lt (by positivity) (by exact_mod_cast hA)]
-  simp
+  simp only [Int.toNat_natCast]
 
 /-- Multiples of `W` do not change residues modulo the moduli. -/
 theorem emod_block (A : ℕ) (x : ℤ) {q : ℕ} (hq : q < g.R) :
@@ -1225,7 +1227,8 @@ theorem card_avoid_le (m f : ℕ) (e : ℤ) (hfm : f ≤ m) (T : Finset ℕ)
     · subst h
       have : f = 0 := by omega
       subst this
-      simp
+      simp only [zero_tsub, range_zero, CharP.cast_eq_zero, EuclideanDomain.mod_zero, sub_neg,
+          filter_empty, card_empty, Std.le_refl]
     have hm : (0 : ℤ) < m := by exact_mod_cast h
     have key : ∀ t ∈ range (f - 1),
         ((((t + 1 : ℕ) + e) % m).toNat - e : ℤ) % m = (t + 1 : ℕ) := by
@@ -1237,7 +1240,7 @@ theorem card_avoid_le (m f : ℕ) (e : ℤ) (hfm : f ≤ m) (T : Finset ℕ)
     have := card_le_card_of_injOn (s := range (f - 1)) (t := (range m).filter
       (fun r : ℕ => 1 ≤ ((r : ℤ) - e) % m ∧ ((r : ℤ) - e) % m < f))
       (fun t : ℕ => ((((t + 1 : ℕ) : ℤ) + e) % m).toNat) (fun t ht => ?_) (fun t ht t' ht' h => ?_)
-    · simpa using this
+    · simpa only [tsub_le_iff_right, ge_iff_le, card_range] using this
     · have := key t ht
       simp only [coe_range, Set.mem_Iio] at ht
       simp only [coe_filter, mem_range, Set.mem_ofPred_eq]
@@ -1423,7 +1426,7 @@ theorem card_bad_le (C : Finset ℤ) (hC : Set.InjOn g.idx C) {ε : ℝ} (hε0 :
     · refine g.card_cell_bad_le hC hε0 hε A γ hγ fun e he heq => h ?_
       refine mem_image.2 ⟨e, he, ?_⟩
       rw [← heq]
-      simp
+      simp only [Int.toNat_natCast]
   have hA : ∀ A, ∑ γ ∈ range g.G, (((range g.S).filter (fun b : ℕ =>
       ∀ e ∈ C, ¬ g.PV (((A * g.W + (γ * g.S + b) : ℕ) : ℤ) - e))).card : ℝ) ≤
         g.S * C.card + g.G * (g.S * x) := by
@@ -1493,7 +1496,7 @@ theorem M_succ (s : GadgetSeq) (j : ℕ) : s.M (j + 1) = s.M j * s.ρ j :=
 
 /-- Dividing by `w j` is multiplying by `M (j + 2)`. -/
 theorem div_w (s : GadgetSeq) (j : ℕ) (x : ℝ) : x / s.w j = x * s.M (j + 2) := by
-  simp [w, div_eq_mul_inv]
+  simp only [w, div_eq_mul_inv, inv_inv]
 
 /-- Truncating the expansion one slot earlier: `⌊x * M (t + 1)⌋ / ρ t = ⌊x * M t⌋`. -/
 theorem floor_M_succ_div (s : GadgetSeq) (t : ℕ) (x : ℝ) :
@@ -1851,7 +1854,7 @@ theorem volume_nullSet : volume s.nullSet = 0 := by
     have : Tendsto (fun m : ℕ => 2 * c * (1 / 2 : ℝ) ^ m) atTop (nhds (2 * c * 0)) :=
       (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).const_mul _
     rw [mul_zero] at this
-    simpa using (ENNReal.tendsto_ofReal this)
+    simpa only [one_div, inv_pow, ENNReal.ofReal_zero] using (ENNReal.tendsto_ofReal this)
   refine measure_mono_null (t := ⋃ n : ℕ, s.nullSet ∩ Ioo (-(n : ℝ)) n) ?_
     (measure_iUnion_null hn)
   intro x hx
@@ -2058,7 +2061,8 @@ theorem blockDigits {X : Set ℝ}
       intro m
       have : {y : ℝ | ∀ j ≥ m, y - x ∉ s.U j} =
           ⋂ (j) (_ : j ≥ m), (fun y => y - x) ⁻¹' (s.U j)ᶜ := by
-        ext y; simp
+        ext y; simp only [ge_iff_le, mem_ofPred_eq, preimage_compl, mem_iInter, mem_compl_iff,
+            mem_preimage]
       rw [this]
       exact isClosed_iInter fun j => isClosed_iInter fun _ =>
         (s.isOpen_U j).isClosed_compl.preimage (continuous_sub_right x)
@@ -2079,7 +2083,7 @@ theorem blockDigits {X : Set ℝ}
     · simp only [Kτ, hne, ↓reduceIte]
       exact s.eventually_card_le hne (hpos _ _ hne)
     · simp only [Kτ, hne, ↓reduceIte]
-      exact Eventually.of_forall fun j => by simp
+      exact Eventually.of_forall fun j => by simp only [Finset.card_empty, zero_le]
   · intro x hx j hj
     by_cases hne : (Ioo ((dec i).1.1 : ℝ) (dec i).1.2 ∩ Gᶜ).Nonempty
     · simp only [piece, hne, ↓reduceIte] at hx

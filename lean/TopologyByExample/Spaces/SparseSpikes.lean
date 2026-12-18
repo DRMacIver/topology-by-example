@@ -145,7 +145,7 @@ theorem quotSpike {f : ℝ → ℝ} {a : ℝ} (hc : ∀ t, t ≠ a → Continuou
   refine ⟨a, by simp [quot], fun t ht ↦ ?_, thinMono (fun t ht ↦ ?_) hthin⟩
   · have hev : (fun s ↦ f s / |s - a|) =ᶠ[𝓝 t] quot f a := by
       filter_upwards [isOpen_ne.mem_nhds ht] with s hs
-      simp [quot, hs]
+      simp only [quot, hs, ↓reduceIte]
     refine ContinuousAt.congr ?_ hev
     exact (hc t ht).div (continuous_abs.continuousAt.comp (continuousAt_id.sub continuousAt_const))
       (abs_ne_zero.2 (sub_ne_zero.2 ht))
@@ -154,13 +154,13 @@ theorem quotSpike {f : ℝ → ℝ} {a : ℝ} (hc : ∀ t, t ≠ a → Continuou
     simp only [quot, mem_ofPred_eq] at ht ⊢
     split_ifs at ht with h
     · exact (ht rfl).elim
-    · simp [hf] at ht
+    · simp only [hf, zero_div, ne_eq, not_true_eq_false] at ht
 
 /-- A spike at `a` is the distance to `a` times its quotient. -/
 theorem quotMul {f : ℝ → ℝ} {a : ℝ} (hfa : f a = 0) (t : ℝ) : f t = |t - a| * quot f a t := by
   classical
   by_cases ht : t = a
-  · simp [ht, hfa, quot]
+  · simp only [ht, hfa, sub_self, abs_zero, quot, ↓reduceIte, mul_zero]
   · simp only [quot, ht, ↓reduceIte]
     rw [mul_div_cancel₀ _ (abs_ne_zero.2 (sub_ne_zero.2 ht))]
 
@@ -254,7 +254,7 @@ theorem localThin {O : Set Sp} (hO : IsOpen O) {a : Sp} (ha : a ∈ O) :
       exact hs
     · by_cases hpa : a.x = p
       · refine ⟨{s | f s ≠ 0}, hpa ▸ hthin, Eventually.of_forall fun s hs ↦ ?_⟩
-        have hs0 : f s = 0 := by simpa using hs
+        have hs0 : f s = 0 := by simpa only [ne_eq, mem_ofPred_eq, Decidable.not_not] using hs
         have hmem : embed a (some ⟨f, p, hfp, hcont, hthin⟩) ∈ t (some ⟨f, p, hfp, hcont, hthin⟩) :=
           mem_of_mem_nhds (ht _)
         have e : f s = embed a (some ⟨f, p, hfp, hcont, hthin⟩) := by
@@ -349,7 +349,7 @@ theorem hasDerivMass {A : Set Sp} (hA : IsClopen A) {a b x : ℝ} (hx : x ∈ Ic
     rw [Real.dist_eq] at hyd
     have hyx : y ≠ x := hy.2
     have hh : 0 < |y - x| := abs_pos.2 (sub_ne_zero.2 hyx)
-    have hif : (if (⟨x⟩ : Sp) ∈ A then (0 : ℝ) else 1) = 0 := by simp [hxA]
+    have hif : (if (⟨x⟩ : Sp) ∈ A then (0 : ℝ) else 1) = 0 := by simp only [hxA, ↓reduceIte]
     rw [hif, slopeMass B hx.1 hy.1.1 hyx, Real.dist_eq, sub_zero]
     have hsub : B ∩ Ioc (min x y) (max x y) ⊆
         N ∩ Ioo (x - 2 * |y - x|) (x + 2 * |y - x|) := by
@@ -373,7 +373,7 @@ theorem hasDerivMass {A : Set Sp} (hA : IsClopen A) {a b x : ℝ} (hx : x ∈ Ic
     rw [Real.dist_eq] at hyd
     have hyx : y ≠ x := hy.2
     have hh : 0 < |y - x| := abs_pos.2 (sub_ne_zero.2 hyx)
-    have hif : (if (⟨x⟩ : Sp) ∈ A then (0 : ℝ) else 1) = 1 := by simp [hxA]
+    have hif : (if (⟨x⟩ : Sp) ∈ A then (0 : ℝ) else 1) = 1 := by simp only [hxA, ↓reduceIte]
     rw [hif, slopeMass B hx.1 hy.1.1 hyx, Real.dist_eq]
     have hcover : Ioc (min x y) (max x y) ⊆ (B ∩ Ioc (min x y) (max x y)) ∪
         (N ∩ Ioo (x - 2 * |y - x|) (x + 2 * |y - x|)) := by
@@ -434,14 +434,15 @@ noncomputable def spikeFn (p : ℝ) (Z : Set ℝ) (t : ℝ) : ℝ := by
 /-- The spike equals `1` on `Z` away from `p`. -/
 theorem spikeFnOne {p : ℝ} {Z : Set ℝ} {z : ℝ} (hz : z ∈ Z) (hzp : z ≠ p) :
     spikeFn p Z z = 1 := by
-  simp [spikeFn, hzp, Metric.infDist_zero_of_mem hz]
+  simp only [spikeFn, hzp, ↓reduceIte, Metric.infDist_zero_of_mem hz, zero_div, sub_zero,
+      zero_le_one, sup_of_le_right]
 
 /-- The nonzero set of the spike lies near the points of `Z`. -/
 theorem spikeNear {p : ℝ} {Z : Set ℝ} (hZ : Z.Nonempty) {t : ℝ} (ht : spikeFn p Z t ≠ 0) :
     t ≠ p ∧ ∃ z ∈ Z, |t - z| < (t - p) ^ 2 := by
   classical
   by_cases htp : t = p
-  · simp [spikeFn, htp] at ht
+  · simp only [spikeFn, htp, ↓reduceIte, ne_eq, not_true_eq_false] at ht
   refine ⟨htp, ?_⟩
   simp only [spikeFn, htp, ↓reduceIte] at ht
   have hpos : 0 < (t - p) ^ 2 := by
@@ -465,7 +466,7 @@ theorem spikeIsSpike {p : ℝ} {s : ℕ → ℝ} (hs0 : ∀ k, 0 < |s k - p|)
   · have hev : (fun t' ↦ max 0 (1 - Metric.infDist t' (range s) / (t' - p) ^ 2)) =ᶠ[𝓝 t]
         spikeFn p (range s) := by
       filter_upwards [isOpen_ne.mem_nhds ht] with t' ht'
-      simp [spikeFn, ht']
+      simp only [spikeFn, ht', ↓reduceIte]
     refine ContinuousAt.congr ?_ hev
     have hne : (t - p) ^ 2 ≠ 0 := pow_ne_zero 2 (sub_ne_zero.2 ht)
     exact continuousAt_const.max (continuousAt_const.sub
@@ -477,7 +478,7 @@ theorem spikeIsSpike {p : ℝ} {s : ℕ → ℝ} (hs0 : ∀ k, 0 < |s k - p|)
     refine (Finset.range K).eventually_all.2 fun k _ ↦ ?_
     have h0 : Tendsto (fun r : ℝ ↦ 2 * r) (𝓝 0) (𝓝 0) := by
       have hc : Continuous fun r : ℝ ↦ 2 * r := by fun_prop
-      simpa using hc.tendsto 0
+      simpa only [mul_zero] using hc.tendsto 0
     exact (h0.mono_left nhdsWithin_le_nhds).eventually (gt_mem_nhds (hs0 k))
   have hsmall : ∀ᶠ r in 𝓝[>] (0 : ℝ), r < 1 / 4 :=
     (nhdsWithin_le_nhds (s := Ioi (0 : ℝ))) (gt_mem_nhds (by norm_num))
@@ -556,7 +557,7 @@ theorem anticompactSpace : AnticompactSpace Sp := by
     filter_upwards [hne, hlim.eventually (Metric.closedBall_mem_nhds p (by positivity :
       (0 : ℝ) < (1 / 4) ^ (k + 1)))] with n hn hn'
     refine ⟨abs_pos.2 (sub_ne_zero.2 hn), ?_⟩
-    simpa [Metric.mem_closedBall, Real.dist_eq] using hn'
+    simpa only [one_div, inv_pow, Function.comp_apply, Real.dist_eq] using hn'
   obtain ⟨ψ, hψ, hP⟩ := Filter.extraction_forall_of_eventually hsmall
   set w : ℕ → Sp := fun k ↦ u (φ (ψ k))
   set s : ℕ → ℝ := fun k ↦ (w k).x
@@ -582,7 +583,7 @@ theorem anticompactSpace : AnticompactSpace Sp := by
   have h4 : coord (some ⟨_, hf⟩) q.x = 0 := by
     change spikeFn p (range s) q.x = 0
     rw [hqx]
-    simp [spikeFn]
+    simp only [spikeFn, ↓reduceIte]
   rw [h4] at h3
   exact zero_ne_one h3
 

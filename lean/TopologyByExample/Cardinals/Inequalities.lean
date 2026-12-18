@@ -109,7 +109,7 @@ private theorem mk_setOf_le_card {α : Type u} {κ : Cardinal.{u}}
       subst hne
       refine ⟨fun _ ↦ none, ?_⟩
       ext a
-      simp [φ]
+      simp only [reduceCtorEq, exists_false, ofPred_false, mem_empty_iff_false, φ]
   have hopt : #(Option α) ≤ (2 : Cardinal.{u}) ^ κ := by
     rw [Cardinal.mk_option]
     have h1 : (1 : Cardinal.{u}) ≤ (2 : Cardinal.{u}) ^ κ :=
@@ -674,7 +674,7 @@ theorem weight_le_two_pow_density (X : Type u) [TopologicalSpace X] [RegularSpac
       let A : Set D := (Subtype.val : D → X) ⁻¹' V
       have hcl : closure (Subtype.val '' A) = closure V := by
         have himg : Subtype.val '' A = V ∩ D := by
-          ext y; simp [A, and_comm]
+          ext y; simp only [Subtype.image_preimage_coe, mem_inter_iff, and_comm, A]
         rw [himg]
         refine subset_antisymm (closure_mono inter_subset_left) ?_
         rw [isClosed_closure.closure_subset_iff]
@@ -708,7 +708,7 @@ theorem card_le_density_pow_character (X : Type u) [TopologicalSpace X] [T2Space
             (ne_of_gt (Cardinal.aleph0_pos.trans_le (aleph0_le_character X))))
   rw [card_le_iff hinf]
   by_cases hempty : IsEmpty X
-  · simp
+  · simp only [mk_eq_zero, zero_le]
   have : Nonempty X := not_isEmpty_iff.mp hempty
   obtain ⟨D, hD, hDcard⟩ := exists_dense_mk_le_density X
   have hDne : D.Nonempty := hD.nonempty
@@ -857,7 +857,7 @@ private theorem bddAbove_succ_ord {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.
   have hle : (e.symm (f i)).val ≤ ⨆ j : ι, (e.symm (f j)).val :=
     Ordinal.le_iSup (fun j : ι ↦ (e.symm (f j)).val) i
   have hle' : e.symm (f i) ≤ ⟨⨆ j : ι, (e.symm (f j)).val, hsup⟩ := hle
-  simpa using e.monotone hle'
+  simpa only [ge_iff_le, OrderIso.apply_symm_apply] using e.monotone hle'
 
 /-- Every proper initial segment of `(Order.succ κ).ord.ToType` has cardinality at most `κ`. -/
 private theorem mk_Iio_succ_ord {κ : Cardinal.{u}} (α : (Order.succ κ).ord.ToType) :
@@ -877,7 +877,8 @@ private theorem mk_Iio_succ_ord {κ : Cardinal.{u}} (α : (Order.succ κ).ord.To
             have : (⟨y.val, y.property.trans hlt⟩ : Set.Iio o) < e.symm α := y.property
             simpa using e.strictMono this⟩
           left_inv := fun x ↦ by
-            apply ULift.ext; apply Subtype.ext; simp
+            apply ULift.ext; apply Subtype.ext; simp only [Subtype.coe_eta,
+                OrderIso.apply_symm_apply]
           right_inv := fun y ↦ by
             apply Subtype.ext; simp }
     rw [h1, Ordinal.cardinalMk_Iio]
@@ -895,7 +896,7 @@ private theorem exists_gt_succ_ord {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal
   refine ⟨e ⟨Order.succ (e.symm α).val, hsucc⟩, ?_⟩
   have h1 : e.symm α < ⟨Order.succ (e.symm α).val, hsucc⟩ :=
     Subtype.mk_lt_mk.mpr (Order.lt_succ (e.symm α).val)
-  simpa using e.strictMono h1
+  simpa only [Order.succ_eq_add_one, gt_iff_lt, OrderIso.apply_symm_apply] using e.strictMono h1
 
 /-- Indexing a local neighborhood base at every point of `X` by `κ.out` whenever `χ(X) ≤ κ`. -/
 private theorem exists_indexed_nhds_basis {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.{u}) ≤ κ)
@@ -1076,7 +1077,7 @@ theorem card_le_two_pow_character_mul_lindelofDegree (X : Type u) [TopologicalSp
       have hvne : v ≠ Uᶜ := fun h ↦ by rw [h] at hyv; exact hyv hyU
       let v' : V' := ⟨v, hvV, hvne⟩
       refine mem_biUnion (⟨v', rfl⟩ : ((g v').val, idx (g v')) ∈ u) ?_
-      simpa [hg v'] using hyv
+      simpa only [hg v'] using hyv
     have hznot : z ∉ ⋃ p ∈ u, B p.1 p.2 := by
       intro hz
       rcases mem_iUnion₂.mp hz with ⟨p, ⟨v, rfl⟩, hzp⟩
@@ -1406,7 +1407,8 @@ theorem weight_le_two_pow_two_pow_density_mul_lindelofDegree (X : Type u) [Topol
       · refine mem_iInter.mpr fun i ↦ ?_
         dsimp only [f]
         cases hi : eV i with
-        | none => simp
+        | none => simp only [image_empty, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+            compl_empty, mem_univ]
         | some O =>
           intro hxcl
           obtain ⟨z, hzW, ⟨d, hdO, rfl⟩⟩ :=
@@ -1587,7 +1589,7 @@ theorem density_le_character_pow_cellularity_mul_lindelofDegree (X : Type u) [To
   have hpick_le : ∀ F, #(pick F) ≤ (1 : Cardinal.{u}) := fun F ↦ by
     dsimp only [pick]; split_ifs
     · rw [Cardinal.mk_singleton]
-    · simp
+    · simp only [mk_eq_zero, zero_le]
   let step (S : Set X) : Set X :=
     S ∪ ⋃ F : (lam.out → lam.out → Option (S × κ.out)),
       pick (fun j i ↦ (F j i).map fun p ↦ (p.1.val, p.2))
@@ -1675,7 +1677,7 @@ theorem density_le_character_pow_cellularity_mul_lindelofDegree (X : Type u) [To
     constructor
     · rintro ⟨i, hzi⟩
       cases hAi : eA O i with
-      | none => simp [hAi] at hzi
+      | none => simp only [hAi, Option.map_none, mem_empty_iff_false] at hzi
       | some U =>
         simp only [hAi, Option.map_some] at hzi
         exact ⟨U.val, U.property, (hqO O U) ▸ hzi⟩
@@ -1685,7 +1687,8 @@ theorem density_le_character_pow_cellularity_mul_lindelofDegree (X : Type u) [To
       simp only [hi, Option.map_some]
       exact (hqO O ⟨U, hU⟩).symm ▸ hzU
   have hunion_none : ∀ j : lam.out, eV j = none → unionOf (F' j) = ∅ := fun j hj ↦ by
-    ext z; simp [unionOf, F', F, hj]
+    ext z; simp only [Option.map_bind, comp_apply, Option.map_map, hj, Option.bind_none,
+        iUnion_empty, mem_empty_iff_false, unionOf, F', F]
   have hne_compl : (⋃ j : lam.out, closure (unionOf (F' j)))ᶜ.Nonempty := by
     refine ⟨p, ?_⟩
     simp only [mem_compl_iff, mem_iUnion, not_exists]

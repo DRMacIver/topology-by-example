@@ -88,7 +88,7 @@ theorem bound (x : X k) : ℵ₀ < k (val k x) :=
 
 /-- The whole subtree is always an allowed neighbourhood. -/
 theorem empty_lt (x : X k) : #(∅ : Set I) < k (val k x) := by
-  simpa using aleph0_pos.trans (bound k x)
+  simpa only [mk_eq_zero] using aleph0_pos.trans (bound k x)
 
 instance : TopologicalSpace (X k) where
   IsOpen U := ∀ x ∈ U, ∃ S : Set I, #S < k (val k x) ∧ basic k x S ⊆ U
@@ -118,7 +118,7 @@ private theorem toward_lt (y x : X k) :
   refine lt_of_le_of_lt (mk_le_one_iff_set_subsingleton.mpr ?_)
     (one_lt_aleph0.trans (bound k y))
   intro i hi j hj
-  have he := List.suffix_of_suffix_length_le hi hj (by simp)
+  have he := List.suffix_of_suffix_length_le hi hj (by simp only [List.length_cons, Std.le_refl])
   exact (List.cons.inj (he.eq_of_length (by simp))).1
 
 /-- A pruned subtree is closed even for arbitrarily many deleted branches. -/
@@ -229,7 +229,7 @@ theorem seed_isAD : IsAD seed := by
   refine ⟨?_, ?_⟩
   · rintro _ ⟨k, rfl⟩
     exact infinite_range_of_injective fun a b h => by
-      simpa using congrArg (fun x => (Nat.unpair x).2) h
+      simpa only [Nat.unpair_pair] using congrArg (fun x => (Nat.unpair x).2) h
   · rintro _ ⟨k, rfl⟩ _ ⟨l, rfl⟩ hne
     have hkl : k ≠ l := fun h => hne (h ▸ rfl)
     refine finite_empty.subset ?_
@@ -418,10 +418,10 @@ theorem size_lt {C D : Set Pt} (hC : IsClosedPt C) (hD : IsClosedPt D) (h : C �
     size C < size D := by
   have hCu : C ≠ univ := fun e => h.2 (e ▸ subset_univ D)
   rcases hD with rfl | hD
-  · simp [size, hCu]
+  · simp only [size, hCu, ↓reduceIte, WithTop.coe_lt_top]
   have hDu : D ≠ univ := by
     rintro rfl
-    have hf : (univ : Set mad).Finite := by simpa [blks] using hD.1
+    have hf : (univ : Set mad).Finite := by simpa only [blks, mem_univ, ofPred_true] using hD.1
     exact mad_infinite (Set.finite_coe_iff.1 (finite_univ_iff.1 hf))
   have hP : Proper C := hC.resolve_left hCu
   simp only [size, hCu, hDu, ite_false, WithTop.coe_lt_coe, Prod.Lex.toLex_lt_toLex]
@@ -537,12 +537,15 @@ theorem not_tendsto_top (g : ℕ → ℕ) : ¬Tendsto (fun n => Pt.nat (g n)) at
   obtain ⟨A, hAm, hA⟩ := mad_max hR
   have hP : Proper ({Pt.blk ⟨A, hAm⟩} ∪ Pt.nat '' A) := by
     refine ⟨(finite_singleton (⟨A, hAm⟩ : mad)).subset fun B hB => ?_, fun B hB n hn => ?_, ?_⟩
-    · simpa [blks] using hB
-    · have : B = ⟨A, hAm⟩ := by simpa using hB
+    · simpa only [mem_singleton_iff, blks, singleton_union, mem_insert_iff, Pt.blk.injEq,
+        mem_image, reduceCtorEq, and_false, exists_const, or_false, ofPred_eq_eq_singleton] using hB
+    · have : B = ⟨A, hAm⟩ := by simpa only [singleton_union, mem_insert_iff, Pt.blk.injEq,
+        mem_image, reduceCtorEq, and_false, exists_const, or_false] using hB
       subst this
       exact Or.inr ⟨n, hn, rfl⟩
     · refine finite_empty.subset fun n hn => ?_
-      have hnA : n ∈ A := by simpa using hn.1
+      have hnA : n ∈ A := by simpa only [singleton_union, mem_insert_iff, reduceCtorEq, mem_image,
+          Pt.nat.injEq, exists_eq_right, false_or] using hn.1
       exact hn.2 ⟨A, hAm⟩ (Or.inl rfl) hnA
   obtain ⟨N, hN⟩ := eventually_atTop.1 (eventually_not_mem hg hP (by simp))
   refine hA ((finite_Iio N).image g |>.subset ?_)
@@ -748,12 +751,13 @@ theorem isOpenD (n : ℕ) : IsOpen (D n) := by
   change IsOpen ({a : C | ∀ j < n, a j = false} ∩ {a | ∃ k, a k = true})
   refine IsOpen.inter ?_ ?_
   · have : {a : C | ∀ j < n, a j = false} = ⋂ j ∈ Finset.range n, {a | a j = false} := by
-      ext; simp
+      ext; simp only [mem_ofPred_eq, Finset.mem_range, mem_iInter]
     rw [this]
     exact isOpen_biInter_finset fun j _ ↦ by
       change IsOpen ((fun a : C ↦ a j) ⁻¹' {false})
       exact (isOpen_discrete _).preimage (continuous_apply j)
-  · have : {a : C | ∃ k, a k = true} = ⋃ k, {a | a k = true} := by ext; simp
+  · have : {a : C | ∃ k, a k = true} = ⋃ k, {a | a k = true} := by ext; simp only [mem_ofPred_eq,
+      mem_iUnion]
     rw [this]
     exact isOpen_iUnion fun k ↦ by
       change IsOpen ((fun a : C ↦ a k) ⁻¹' {true})
@@ -811,7 +815,7 @@ theorem denseL (n : ℕ) : Dense (L n) := by
     refine (I.finite_toSet.subset fun x hx ↦ ?_).countable
     by_contra hxI
     have hxI' : x ∉ I := fun h ↦ hxI (Finset.mem_coe.2 h)
-    simp [hxI'] at hx
+    simp only [ne_eq, ite_eq_right_iff, not_imp, mem_ofPred_eq, hxI', false_and] at hx
   let y : Pt := ⟨fun x ↦ if x ∈ I then f.val x else d, ⟨d, hcount⟩⟩
   have hly : level y = d := levelEq hcount
   have hT : 𝓟 {g : Pt | ∀ m, f ∈ L m → g ∈ L m} ≤
@@ -844,7 +848,8 @@ theorem notBaireSpace : ¬ BaireSpace Pt := by
     rw [hk] at this
     exact Bool.noConfusion this
   rw [hempty] at hd
-  simpa using hd (Classical.arbitrary Pt)
+  simpa only [isClosed_empty, IsClosed.closure_eq,
+      mem_empty_iff_false] using hd (Classical.arbitrary Pt)
 
 /-- The space is Hausdorff. -/
 theorem t2Space : T2Space Pt :=
@@ -883,7 +888,7 @@ theorem seqCompactSpace : SeqCompactSpace Pt := by
   have hcount : {x | (fun x ↦ if hx : x ∈ E then r ⟨x, hx⟩ else c) x ≠ c}.Countable := by
     refine hE.mono fun x hx ↦ ?_
     by_contra hxE
-    simp [hxE] at hx
+    simp only [ne_eq, dite_eq_right_iff, not_forall, mem_ofPred_eq, hxE, IsEmpty.exists_iff] at hx
   let a : Pt := ⟨fun x ↦ if hx : x ∈ E then r ⟨x, hx⟩ else c, ⟨c, hcount⟩⟩
   have hla : level a = c := levelEq hcount
   refine ⟨a, mem_univ _, φ, hφ, ?_⟩
@@ -899,7 +904,8 @@ theorem seqCompactSpace : SeqCompactSpace Pt := by
     rintro s ⟨has, n, rfl⟩
     have hc : c ∈ D n := hla ▸ has
     have := ((continuous_snd.tendsto (r, c)).comp hψ) ((isOpenD n).mem_nhds hc)
-    simpa [L, ψ, Function.comp_def] using this
+    simpa only [L, comp_apply, mem_ofPred_eq, eventually_atTop, comp_def, mem_map, mem_atTop_sets,
+        mem_preimage] using this
 
 end TopologyByExample.SigmaLevel
 
@@ -1036,7 +1042,8 @@ theorem tail_isClosed_range [NoMaxOrder ι] (hbd : ∀ f : ℕ → ι, ∃ b, �
       rw [hψsub]
       exact hNW (mk_mem_prod hg hg')
     have h2 := hWU h1 a ha
-    simpa [sub_eq_zero] using h2
+    simpa only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.coe_zero, Pi.zero_apply,
+        sub_eq_zero] using h2
   choose N hN hNag using hA
   choose g hg using fun β => hz' (N β) (hN β)
   choose b hb using fun a : ι => exists_gt a
@@ -1064,7 +1071,7 @@ theorem tail_isClosed_range [NoMaxOrder ι] (hbd : ∀ f : ℕ → ι, ∃ b, �
   have hopen : {ψ c'}ᶜ ∈ 𝓝 z := isOpen_compl_singleton.mem_nhds (Ne.symm hne)
   have hmul : Tendsto (fun p : H × H => p.1 * p.2) (𝓝 1 ×ˢ 𝓝 z) (𝓝 z) := by
     have := (continuous_mul : Continuous fun p : H × H => p.1 * p.2).tendsto (1, z)
-    simpa [nhds_prod_eq] using this
+    simpa only [nhds_prod_eq, one_mul] using this
   obtain ⟨N₁, hN₁, N₂, hN₂, hsub⟩ := mem_prod_iff.1 (hmul hopen)
   have hpre : ψ ⁻¹' N₁ ∈ 𝓝 (0 : ι →₀ M) :=
     hψ.continuous.continuousAt.preimage_mem_nhds (by rwa [hψ0])
@@ -1084,7 +1091,8 @@ def paritySum (ι : Type*) : (ι →₀ ZMod 2) →+ ZMod 2 :=
 omit [LinearOrder ι] [Nonempty ι] in
 /-- The parity sum of a single value is that value. -/
 theorem paritySum_single (a : ι) (d : ZMod 2) : paritySum ι (Finsupp.single a d) = d := by
-  simp [paritySum]
+  simp only [paritySum, Finsupp.liftAddHom_apply, AddMonoidHom.coe_id, id_eq,
+      Finsupp.sum_single_index]
 
 /-- The subgroup of finitely supported `ZMod 2`-valued functions with an even number of nonzero
 values, as a multiplicative group. -/
@@ -1219,7 +1227,7 @@ theorem dec_cons_apply_self (p : Pos × T) (t : List (Pos × T)) (o : ℝ*) :
 /-- Decoding a concatenation: the second list is decoded beyond the first. -/
 theorem dec_append : ∀ (s u : List (Pos × T)) (o : ℝ*),
     dec e o (s ++ u) = dec e o s + dec e (o + len s) u
-  | [], u, o => by simp [dec, len]
+  | [], u, o => by simp only [List.nil_append, dec, len, add_zero, zero_add]
   | p :: t, u, o => by
     simp only [List.cons_append, dec, len, dec_append t u, add_assoc]
 
@@ -1229,7 +1237,7 @@ theorem dec_append_apply (s u : List (Pos × T)) (o b a : ℝ*) (hu : Ext b u)
     (ha : a < o + len s + b) : dec e o (s ++ u) a = dec e o s a := by
   rw [dec_append, Finsupp.add_apply]
   cases u with
-  | nil => simp [dec]
+  | nil => simp only [dec, Finsupp.coe_zero, Pi.zero_apply, add_zero]
   | cons p t =>
     rw [dec_cons_apply_of_lt e p t _ _ (by linarith [hu p t rfl]), add_zero]
 
@@ -1432,7 +1440,7 @@ theorem ext_flat {b : ℝ*} {u : List (Pos × Pos)} : Ext b (flat u) ↔ Ext b u
 theorem flat_prefix : ∀ (s s' : List (Pos × Pos)) (v : List (Pos × Unit)),
     flat s' = flat s ++ v → ∃ u, s' = s ++ u ∧ v = flat u
   | [], s', v, h => ⟨s', rfl, h.symm⟩
-  | q :: s₁, [], v, h => by simp [flat] at h
+  | q :: s₁, [], v, h => by simp only [flat, List.cons_append, List.nil_eq, reduceCtorEq] at h
   | q :: s₁, p :: t, v, h => by
     simp only [flat, List.cons_append, List.cons.injEq, Prod.mk.injEq, and_true] at h
     obtain ⟨h1, h2, h3⟩ := h
@@ -1450,7 +1458,7 @@ theorem flat_injective : Injective flat := by
 /-- Every list of even length is the splitting of a list of pairs. -/
 theorem exists_flat_of_even : ∀ l : List (Pos × Unit), Even l.length → ∃ s, l = flat s
   | [], _ => ⟨[], rfl⟩
-  | [x], h => by simp at h
+  | [x], h => by simp only [List.length_cons, List.length_nil, zero_add, Nat.not_even_one] at h
   | x :: y :: l, h => by
     obtain ⟨s, rfl⟩ := exists_flat_of_even l (by
       rw [List.length_cons, List.length_cons] at h
@@ -1468,7 +1476,8 @@ theorem subtypeDomain_single_pos (a : ℝ*) (ha : 0 < a) (d : ZMod 2) :
 /-- The parity sum of a decoded function is the parity of the length of the list. -/
 theorem paritySum_dec : ∀ (l : List (Pos × Unit)) (o : ℝ*), 0 ≤ o →
     paritySum Pos ((dec one2 o l).subtypeDomain fun a => 0 < a) = (l.length : ZMod 2)
-  | [], _, _ => by simp [dec]
+  | [], _, _ => by simp only [dec, Finsupp.subtypeDomain_zero, map_zero, List.length_nil,
+      Nat.cast_zero]
   | p :: t, o, ho => by
     have hpos : 0 < o + p.1 := add_pos_of_nonneg_of_pos ho p.1.property
     rw [dec, Finsupp.subtypeDomain_add, map_add, paritySum_dec t _ hpos.le,
@@ -1627,7 +1636,7 @@ theorem triangular_reindex
     · rintro ⟨a, rfl⟩
       exact ⟨e.symm a, rfl⟩
     · rintro ⟨a, rfl⟩
-      exact ⟨e a, by simp [s]⟩
+      exact ⟨e a, by simp only [Function.comp_apply, Equiv.symm_apply_apply, s]⟩
   · intro α
     have hα : (index (e.symm α) : I) = α := by
       exact Subtype.ext_iff.mp (e.apply_symm_apply α)
@@ -1711,7 +1720,8 @@ theorem forbidden_mem_forbiddenFinset [IsAddTorsionFree G]
   classical
   rcases hx with ⟨q, c, hq0, hqM, hcM, hx⟩
   have hqmem : q ∈ (boundedIntFinset M).erase 0 := by
-    simp [hq0, hqM]
+    simp only [Finset.mem_erase, ne_eq, hq0, not_false_eq_true, mem_boundedIntFinset_iff, hqM,
+        and_self]
   have hcmem : c ∈ coefficientPatterns M B :=
     mem_coefficientPatterns_iff.mpr hcM
   have hw := equationSolution_spec (B := B) (q := q) (c := c) ⟨x, hx⟩
@@ -1732,7 +1742,7 @@ theorem boundedIndependent_insert_of_not_forbidden [IsAddTorsionFree G] [Decidab
   classical
   intro c hc hsum
   have hsum' : c x • x + ∑ y ∈ Y, c y • y = 0 := by
-    simpa [Finset.sum_insert, hxY] using hsum
+    simpa only [hxY, not_false_eq_true, Finset.sum_insert] using hsum
   have hcx : c x = 0 := by
     by_contra hcx0
     apply hx
@@ -1743,7 +1753,7 @@ theorem boundedIndependent_insert_of_not_forbidden [IsAddTorsionFree G] [Decidab
     · rw [← Finset.sum_finset_coe] at hsum'
       exact hsum'
   have hsumY : ∑ y ∈ Y, c y • y = 0 := by
-    simpa [hcx] using hsum'
+    simpa only [hcx, zero_smul, zero_add] using hsum'
   have hcY : ∀ y ∈ Y, c y = 0 :=
     hY c (fun y hy ↦ hc y (Finset.mem_insert_of_mem hy)) hsumY
   intro z hz
@@ -1763,7 +1773,7 @@ theorem exists_boundedIndependent_finset [IsAddTorsionFree G]
   | zero =>
       refine ⟨∅, by simp, by simp, ?_⟩
       intro c _ _ x hx
-      simp at hx
+      simp only [Finset.notMem_empty] at hx
   | succ N ih =>
       obtain ⟨Y, hYS, hYcard, hYind⟩ := ih
       obtain ⟨x, hxS, hxout⟩ :=
@@ -1794,7 +1804,8 @@ theorem exists_integer_dependence (s : ℕ) (b : Fin (s + 1) → Fin s → ℤ) 
   have hv : ¬ LinearIndependent ℚ v := by
     intro hli
     have hcard := hli.fintype_card_le_finrank
-    simp at hcard
+    simp only [Fintype.card_fin, Module.finrank_fintype_fun_eq_card, add_le_iff_nonpos_right,
+        nonpos_iff_eq_zero, one_ne_zero] at hcard
   obtain ⟨g, hgsum, i₀, hgi₀⟩ := Fintype.not_linearIndependent_iff.mp hv
   let D : Submonoid.pos ℤ :=
     IsLocalization.commonDenom (Submonoid.pos ℤ) Finset.univ g
@@ -1809,22 +1820,22 @@ theorem exists_integer_dependence (s : ℕ) (b : Fin (s + 1) → Fin s → ℤ) 
     intro hzero
     have hz : (D : ℤ) • g i₀ = 0 := by
       rw [← hcoeffCast]
-      simp [hzero]
+      simp only [hzero, Int.cast_zero]
     have : g i₀ = 0 := by
-      simpa [hD0] using hz
+      simpa only [zsmul_eq_mul, mul_eq_zero, Int.cast_eq_zero, hD0, false_or] using hz
     exact hgi₀ this
   refine ⟨coeff, ⟨i₀, hcoeffi₀⟩, ?_⟩
   intro j
   have hcoord : ∑ i, g i * (b i j : ℚ) = 0 := by
     have := congrFun hgsum j
-    simpa [v, smul_eq_mul] using this
+    simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] using this
   have hcast : ((∑ i, coeff i * b i j : ℤ) : ℚ) = 0 := by
     simp only [Int.cast_sum, Int.cast_mul]
     simp_rw [hcoeffCast]
     simp_rw [← Int.cast_smul_eq_zsmul ℚ, smul_eq_mul]
     simp_rw [mul_assoc]
     rw [← Finset.mul_sum]
-    simp [hcoord]
+    simp only [hcoord, mul_zero]
   exact_mod_cast hcast
 
 /-- Integer coefficients in `[-Q,Q]`, as a finite type. -/
@@ -1900,7 +1911,7 @@ def MixedRelationFree (Q : ℕ) (A Y : Finset G) : Prop :=
 theorem mixedRelationFree_empty (Q : ℕ) (A : Finset G) :
     MixedRelationFree Q A ∅ := by
   rintro ⟨b, c, hb, hc, hb0, hc0, hsum⟩
-  simp at hc0
+  simp only [Finset.notMem_empty, ne_eq, false_and, exists_const] at hc0
 
 /-- A maximal relation-free subset of `X`.  Maximality is by cardinality and therefore implies
 that adjoining any omitted point creates a mixed relation. -/
@@ -1911,7 +1922,8 @@ theorem exists_maximal_mixedRelationFree [DecidableEq G] (Q : ℕ) (A X : Finset
   let candidates : Finset (Finset G) :=
     X.powerset.filter fun Y ↦ MixedRelationFree Q A Y
   have hempty : ∅ ∈ candidates := by
-    simp [candidates, mixedRelationFree_empty]
+    simp only [Finset.mem_filter, Finset.mem_powerset, Finset.empty_subset,
+        mixedRelationFree_empty, and_self, candidates]
   have hne : candidates.Nonempty := ⟨∅, hempty⟩
   obtain ⟨Y, hYmem, hYmax⟩ := candidates.exists_mem_eq_sup hne Finset.card
   have hYX : Y ⊆ X := by
@@ -1953,7 +1965,7 @@ theorem mixedRelation_insert_witness [DecidableEq G]
       rcases Finset.mem_insert.mp hz with rfl | hzY
       · exact (hcz hcx0).elim
       · exact ⟨z, hzY, hcz⟩
-    · simpa [Finset.sum_insert, hxY, hcx0] using hsum
+    · simpa only [hxY, not_false_eq_true, Finset.sum_insert, hcx0, zero_smul, zero_add] using hsum
   exact ⟨b, c, hbQ, hcQ, hb0, hcx, hsum⟩
 
 /-- The independence threshold from the current paper.  Here `integerDependenceBound r Q` is
@@ -2025,11 +2037,12 @@ theorem bounded_deletion [IsAddTorsionFree G] [DecidableEq G]
               (Finset.univ : Finset (Fin (s + 1)))
               (fun i ↦ coeff i * cN i z)
       _ = ∑ i : Fin (s + 1), Int.natAbs (coeff i) * Int.natAbs (cN i z) := by
-            simp [Int.natAbs_mul]
+            simp only [Int.natAbs_mul]
       _ ≤ ∑ _i : Fin (s + 1), integerDependenceBound r Q * Q := by
             exact Finset.sum_le_sum fun i _ ↦
               Nat.mul_le_mul (hcoeffBound i) (hcNBound i z)
-      _ = (s + 1) * (integerDependenceBound r Q * Q) := by simp
+      _ = (s + 1) * (integerDependenceBound r Q * Q) := by simp only [Finset.sum_const,
+          Finset.card_univ, Fintype.card_fin, Nat.nsmul_eq_mul]
       _ ≤ (r + 1) * (integerDependenceBound r Q * Q) := by
             exact Nat.mul_le_mul_right _ (Nat.add_le_add_right hAr 1)
       _ = deletionIndependenceBound r Q := rfl
@@ -2048,7 +2061,7 @@ theorem bounded_deletion [IsAddTorsionFree G] [DecidableEq G]
         apply Finset.sum_eq_zero
         intro a ha
         have hdep := hcoeffDep (eA.symm ⟨a, ha⟩)
-        have hea : (eA (eA.symm ⟨a, ha⟩) : G) = a := by simp
+        have hea : (eA (eA.symm ⟨a, ha⟩) : G) = a := by simp only [Equiv.apply_symm_apply]
         simp only [hea] at hdep
         rw [hdep, zero_zsmul]
   have htotal :
@@ -2093,7 +2106,7 @@ theorem bounded_deletion [IsAddTorsionFree G] [DecidableEq G]
             apply Finset.sum_subset (hinsertX i)
             intro z hzX hznot
             have hcz : cN i z = 0 := by simp only [cN, ite_eq_right hznot]
-            simp [hcz]
+            simp only [hcz, mul_zero, zero_smul]
       _ = ∑ i, coeff i •
           (∑ z ∈ insert (point i) Y, cN i z • z) := by
             apply Finset.sum_congr rfl
@@ -2107,13 +2120,13 @@ theorem bounded_deletion [IsAddTorsionFree G] [DecidableEq G]
       intro heq
       apply hi
       exact eD.injective (Subtype.ext heq.symm)
-    simp [cN, hne, hpointY i₀]
+    simp only [Finset.mem_insert, hne, hpointY i₀, or_self, ↓reduceIte, cN]
   have hkPoint : k (point i₀) = coeff i₀ * cN i₀ (point i₀) := by
-    dsimp [k]
+    dsimp only [k]
     rw [Fintype.sum_eq_single i₀]
     intro i hi
     rw [hcNOther i hi]
-    simp
+    simp only [mul_zero]
   have hkPointNe : k (point i₀) ≠ 0 := by
     rw [hkPoint]
     exact mul_ne_zero hi₀ (hcNPoint i₀)

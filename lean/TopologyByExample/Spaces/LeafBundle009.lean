@@ -142,12 +142,13 @@ variable [TopologicalSpace Z]
 instance instTopologicalSpace : TopologicalSpace (CountableDenseExtension Z) where
   IsOpen s := IsOpen (trZ s) ∧ ((trZ s).Nonempty → (trN s)ᶜ.Finite)
   isOpen_univ := by
-    refine ⟨?_, by simp [trN]⟩
-    have : trZ (univ : Set (CountableDenseExtension Z)) = univ := by ext; simp
+    refine ⟨?_, by simp only [trN, mem_univ, ofPred_true, compl_univ, finite_empty, implies_true]⟩
+    have : trZ (univ : Set (CountableDenseExtension Z)) = univ := by ext; simp only [mem_trZ,
+        mem_univ]
     rw [this]; exact isOpen_univ
   isOpen_inter s t hs ht := by
-    have e1 : trZ (s ∩ t) = trZ s ∩ trZ t := by ext; simp
-    have e2 : trN (s ∩ t) = trN s ∩ trN t := by ext; simp
+    have e1 : trZ (s ∩ t) = trZ s ∩ trZ t := by ext; simp only [mem_trZ, mem_inter_iff]
+    have e2 : trN (s ∩ t) = trN s ∩ trN t := by ext; simp only [mem_trN, mem_inter_iff]
     refine ⟨by rw [e1]; exact hs.1.inter ht.1, fun h ↦ ?_⟩
     rw [e1] at h
     have h1 : (trZ s).Nonempty := h.mono inter_subset_left
@@ -155,7 +156,8 @@ instance instTopologicalSpace : TopologicalSpace (CountableDenseExtension Z) whe
     rw [e2, compl_inter]
     exact (hs.2 h1).union (ht.2 h2)
   isOpen_sUnion S hS := by
-    have e1 : trZ (⋃₀ S) = ⋃ t ∈ S, trZ t := by ext; simp [trZ]
+    have e1 : trZ (⋃₀ S) = ⋃ t ∈ S, trZ t := by ext; simp only [trZ, mem_sUnion, mem_ofPred_eq,
+        mem_iUnion, exists_prop]
     refine ⟨by rw [e1]; exact isOpen_biUnion fun t ht ↦ (hS t ht).1, fun h ↦ ?_⟩
     rw [e1] at h
     obtain ⟨z, hz⟩ := h
@@ -171,7 +173,7 @@ lemma isOpen_iff {s : Set (CountableDenseExtension Z)} :
 lemma isOpen_singleton_ofNat (n : ℕ) : IsOpen ({ofNat n} : Set (CountableDenseExtension Z)) := by
   refine isOpen_iff.2 ⟨?_, fun ⟨z, hz⟩ ↦ ?_⟩
   · have : trZ ({ofNat n} : Set (CountableDenseExtension Z)) = ∅ := by
-      ext z; simp [ofZ_ne_ofNat]
+      ext z; simp only [mem_trZ, mem_singleton_iff, ofZ_ne_ofNat, mem_empty_iff_false]
     rw [this]; exact isOpen_empty
   · exact absurd hz (by simp [ofZ_ne_ofNat])
 
@@ -203,8 +205,8 @@ theorem isEmbedding_ofZ : IsEmbedding (ofZ : Z → CountableDenseExtension Z) :=
   · obtain ⟨V, hV, rfl⟩ := isOpen_induced_iff.1 hU
     exact hV.1
   · refine isOpen_induced_iff.2 ⟨mk U univ, isOpen_iff.2 ⟨?_, fun _ ↦ ?_⟩, ?_⟩
-    · simpa using hU
-    · simp
+    · simpa only [trZ_mk] using hU
+    · simp only [trN_mk, compl_univ, finite_empty]
     · ext z
       have : z ∈ trZ (mk U univ) ↔ z ∈ U := by rw [trZ_mk]
       exact this
@@ -213,10 +215,12 @@ lemma isOpen_compl_singleton_ofNat (n : ℕ) :
     IsOpen ({ofNat n} : Set (CountableDenseExtension Z))ᶜ := by
   refine isOpen_iff.2 ⟨?_, fun _ ↦ ?_⟩
   · have : trZ ({ofNat n} : Set (CountableDenseExtension Z))ᶜ = univ := by
-      ext z; simp [ofZ_ne_ofNat]
+      ext z; simp only [mem_trZ, mem_compl_iff, mem_singleton_iff, ofZ_ne_ofNat, not_false_eq_true,
+          mem_univ]
     rw [this]; exact isOpen_univ
   · have : (trN ({ofNat n} : Set (CountableDenseExtension Z))ᶜ)ᶜ = {n} := by
-      ext m; simp [ofNat_injective.eq_iff]
+      ext m; simp only [mem_compl_iff, mem_trN, mem_singleton_iff, ofNat_injective.eq_iff,
+          Decidable.not_not]
     rw [this]; exact finite_singleton n
 
 instance t1Space [T1Space Z] : T1Space (CountableDenseExtension Z) := by
@@ -227,10 +231,11 @@ instance t1Space [T1Space Z] : T1Space (CountableDenseExtension Z) := by
   | hz z =>
   refine isOpen_iff.2 ⟨?_, fun _ ↦ ?_⟩
   · have : trZ ({ofZ z} : Set (CountableDenseExtension Z))ᶜ = {z}ᶜ := by
-      ext w; simp [ofZ_injective.eq_iff]
+      ext w; simp only [mem_trZ, mem_compl_iff, mem_singleton_iff, ofZ_injective.eq_iff]
     rw [this]; exact isOpen_compl_singleton
   · have : (trN ({ofZ z} : Set (CountableDenseExtension Z))ᶜ)ᶜ = ∅ := by
-      ext m; simp [trN]
+      ext m; simp only [trN, mem_compl_iff, mem_singleton_iff, ofNat_ne_ofZ, not_false_eq_true,
+          ofPred_true, compl_univ, mem_empty_iff_false]
     rw [this]; exact finite_empty
 
 /-- The extension of a space with two points is not Hausdorff. -/
@@ -261,10 +266,10 @@ instance countablePiWeight : CountablePiWeight (CountableDenseExtension Z) := by
     exact ⟨isOpen_singleton_ofNat n, singleton_nonempty _⟩
   · intro U hU ⟨x, hx⟩
     induction x using ind with
-    | hn n => exact ⟨_, ⟨n, rfl⟩, by simpa using hx⟩
+    | hn n => exact ⟨_, ⟨n, rfl⟩, by simpa only [singleton_subset_iff] using hx⟩
     | hz z =>
       obtain ⟨N, hN⟩ := exists_mem_ofNat hU hx
-      exact ⟨_, ⟨N, rfl⟩, by simpa using hN N le_rfl⟩
+      exact ⟨_, ⟨N, rfl⟩, by simpa only [singleton_subset_iff] using hN N le_rfl⟩
 
 /-- The extension of a nonempty space has a nontrivial convergent sequence. -/
 instance hasNontrivialConvergentSequence [Nonempty Z] :
@@ -316,7 +321,7 @@ theorem not_countableDenseHomogeneousSpace [Nonempty Z] :
     rwa [image_singleton, hx] at this
   have hfin := finite_compl_of_mem hopen (mem_singleton _)
   have hinf : (trN ({ofZ z} : Set (CountableDenseExtension Z)))ᶜ = (univ : Set ℕ) := by
-    ext m; simp [trN]
+    ext m; simp only [trN, mem_singleton_iff, ofNat_ne_ofZ, ofPred_false, compl_empty, mem_univ]
   rw [hinf] at hfin
   exact infinite_univ hfin
 
@@ -347,7 +352,7 @@ instance gDeltaSpace [GDeltaSpace Z] : GDeltaSpace (CountableDenseExtension Z) :
     | hn m =>
       have h1 : ∀ n, ofNat m ∈ W n ↔ m ∈ trN C ∨ n ≤ m := fun n ↦ by
         have : m ∈ trN (W n) ↔ m ∈ trN C ∪ Ici n := by simp only [W, trN_mk]
-        simpa using this
+        simpa only [mem_trN, mem_union, mem_Ici] using this
       simp only [mem_iInter, h1]
       constructor
       · intro hm n
@@ -476,7 +481,8 @@ theorem not_isCountablyCompact_basic {s : Finset ℕ} {A : Set ℕ} (hne : (basi
 theorem not_countablyCompactSpace : ¬ CountablyCompactSpace Ellentuck := by
   intro h
   have he : basic ∅ (univ : Set ℕ) = (univ : Set Ellentuck) := by
-    ext B; simp [basic]
+    ext B; simp only [basic, Finset.coe_empty, empty_subset, subset_univ, and_self, ofPred_true,
+        mem_univ]
   apply not_isCountablyCompact_basic (s := ∅) (A := univ)
     ⟨whole, by simp [basic]⟩
   rw [he]
@@ -625,12 +631,12 @@ def vertex (n : ℕ) : SimplexPt :=
   ⟨Finsupp.single n 1,
     fun i ↦ by
       by_cases h : i = n
-      · subst h; simp
+      · subst h; simp only [Finsupp.single_eq_same, zero_le_one]
       · rw [Finsupp.single_eq_of_ne h],
     by exact Finsupp.sum_single_index rfl⟩
 
 theorem vertex_apply (n k : ℕ) : (vertex n).val k = if n = k then 1 else 0 := by
-  simp [vertex, Finsupp.single_apply]
+  simp only [vertex, Finsupp.single_apply]
 
 theorem vertex_injective : Function.Injective vertex := by
   intro m n h
@@ -649,7 +655,7 @@ theorem range_embed_eq_face (n : ℕ) : range (embed n) = face n := by
   ext x
   constructor
   · rintro ⟨v, rfl⟩ i hi
-    simp [embed_apply, not_lt.2 (Nat.succ_le_of_lt hi)]
+    simp only [embed_apply, not_lt.2 (Nat.succ_le_of_lt hi), ↓reduceDIte]
   · intro hx
     let v : StdSimplex n := ⟨fun i ↦ x.val i.val, fun i ↦ x.property.1 i.val, by
       have hsub : x.val.support ⊆ Finset.range (n + 1) := by
@@ -677,7 +683,7 @@ theorem vertex_mem_face_iff {m n : ℕ} : vertex m ∈ face n ↔ m ≤ n := by
   · intro hm
     by_contra hgt
     have := hm m (not_le.1 hgt)
-    simp [vertex_apply] at this
+    simp only [vertex_apply, ↓reduceIte, one_ne_zero] at this
   · intro hle i hi
     rw [vertex_apply, ite_eq_right_iff.2 (by omega)]
 
@@ -698,7 +704,8 @@ def stdInc {m n : ℕ} (h : m ≤ n) (v : StdSimplex m) : StdSimplex n :=
             if hi : i.val < m + 1 then v.val ⟨i.val, hi⟩ else 0 := by
         symm
         refine Finset.sum_subset (Finset.filter_subset _ _) fun i _ hi ↦ ?_
-        have hnot : ¬ (i.val < m + 1) := by simpa using hi
+        have hnot : ¬ (i.val < m + 1) := by simpa only [Order.lt_add_one_iff, not_le,
+            Finset.mem_filter, Finset.mem_univ, true_and] using hi
         exact dite_eq_right_iff.2 fun h' ↦ (hnot h').elim
       rw [hfilt]
       have hsum : (∑ i ∈ Finset.univ.filter (fun i : Fin (n + 1) ↦ i.val < m + 1),
@@ -748,7 +755,7 @@ instance compactSpace_stdSimplex (n : ℕ) : CompactSpace (StdSimplex n) := by
       have heq : {v : Fin (n + 1) → ℝ | (∀ i, 0 ≤ v i) ∧ ∑ i, v i = 1} =
           (⋂ i : Fin (n + 1), {v : Fin (n + 1) → ℝ | 0 ≤ v i}) ∩
           {v : Fin (n + 1) → ℝ | ∑ i, v i = 1} := by
-        ext v; simp
+        ext v; simp only [mem_ofPred_eq, mem_inter_iff, mem_iInter]
       rw [heq]
       exact hcl
     · intro v ⟨hv0, hv1⟩ i _
@@ -808,7 +815,7 @@ theorem isWeakOpen_coord {k : ℕ} {O : Set ℝ} (hO : IsOpen O) :
 @[instance_reducible]
 def absorbingWeakTopology : TopologicalSpace SimplexPt where
   IsOpen U := IsWeakOpen U ∧ ∀ n : ℕ, vertex (n + 1) ∈ U → (face n \ U).Finite
-  isOpen_univ := ⟨isWeakOpen_univ, fun _ _ ↦ by simp⟩
+  isOpen_univ := ⟨isWeakOpen_univ, fun _ _ ↦ by simp only [sdiff_univ, finite_empty]⟩
   isOpen_inter U V hU hV :=
     ⟨isWeakOpen_inter hU.1 hV.1, fun n ⟨hnU, hnV⟩ ↦ by
       rw [sdiff_inter]
@@ -1030,12 +1037,13 @@ theorem not_compactSpace : ¬ CompactSpace InfiniteSimplexWeak := by
     refine ⟨show (1 / 2 : ℝ) < ∑ i ∈ Finset.range (n + 1), (ofX z).val i by linarith, ?_⟩
     rintro ⟨⟨m, hm⟩, hne⟩
     have hmn : m = n := by
-      dsimp [n]
+      dsimp only [n]
       rw [← hm]
       have hsupp : (vertex m).val.support = {m} := by
         ext k
-        simp [Finsupp.mem_support_iff, vertex_apply, eq_comm]
-      simp [hsupp]
+        simp only [Finsupp.mem_support_iff, vertex_apply, ne_eq, eq_comm, right_eq_ite_iff,
+            zero_ne_one, imp_false, Decidable.not_not, Finset.mem_singleton]
+      simp only [hsupp, Finset.sup_singleton, id_eq]
     exact hne (hmn ▸ hm.symm)
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover U hU_open hU_cov
   let M : ℕ := t.sup id + 1
@@ -1065,7 +1073,7 @@ theorem not_locallyHausdorffSpace : ¬ LocallyHausdorffSpace InfiniteSimplexWeak
       by simp [Fin.sum_univ_two]⟩
   have hseg_inj : Function.Injective seg := fun a b hab ↦ by
     have := congrArg (fun v : StdSimplex 1 ↦ v.val 0) hab
-    simpa [seg] using Subtype.ext this
+    simpa only using Subtype.ext this
   have hIoo_inf : (univ : Set (Ioo (0 : ℝ) 1)).Infinite :=
     Set.infinite_univ_iff.2 (Set.Ioo_infinite zero_lt_one).to_subtype
   have hne : ∃ t : Ioo (0 : ℝ) 1, embed 1 (seg t) ∈ toX ⁻¹' U := by
@@ -1082,8 +1090,9 @@ theorem not_locallyHausdorffSpace : ¬ LocallyHausdorffSpace InfiniteSimplexWeak
   have hy_ne : (⟨toX (vertex 2), hUN h2U⟩ : N) ≠ ⟨y, hUN htU⟩ := by
     intro heq
     have hval := congrArg (fun z : N ↦ (ofX z.val).val 2) heq
-    have h2 : (vertex 2).val 2 = 1 := by simp [vertex_apply]
-    have h0 : (embed 1 (seg t)).val 2 = 0 := by simp [embed_apply]
+    have h2 : (vertex 2).val 2 = 1 := by simp only [vertex_apply, ↓reduceIte]
+    have h0 : (embed 1 (seg t)).val 2 = 0 := by simp only [embed_apply, Nat.reduceAdd,
+        lt_self_iff_false, ↓reduceDIte]
     change (vertex 2).val 2 = (embed 1 (seg t)).val 2 at hval
     linarith
   obtain ⟨u, v, hu, hv, h2u, hyv, huv⟩ := t2_separation hy_ne
@@ -1097,7 +1106,7 @@ theorem not_locallyHausdorffSpace : ¬ LocallyHausdorffSpace InfiniteSimplexWeak
   -- hence infinite.
   have hseg_cont : Continuous seg := by
     refine Continuous.subtype_mk (continuous_pi fun i ↦ ?_) _
-    dsimp [seg]
+    dsimp only [Nat.reduceAdd, Fin.val_eq_zero_iff, Fin.isValue]
     split_ifs
     · exact continuous_subtypeVal
     · exact continuous_const.sub continuous_subtypeVal
@@ -1114,12 +1123,12 @@ theorem not_locallyHausdorffSpace : ¬ LocallyHausdorffSpace InfiniteSimplexWeak
           have h1 : r' ≤ (1 - t.val) / 2 := (min_le_right _ _).trans (min_le_right _ _)
           linarith [s.property.2]⟩
     have hg_inj : Function.Injective g := fun a b hab ↦
-      Subtype.ext (by have := congrArg Subtype.val hab; dsimp [g] at this; linarith)
+      Subtype.ext (by have := congrArg Subtype.val hab; dsimp only [g] at this; linarith)
     have hgsub : range g ⊆ seg ⁻¹' (embed 1 ⁻¹' (toX ⁻¹' (V₂ ∩ U))) := by
       rintro _ ⟨s, rfl⟩
       apply hball
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      dsimp [g]; rw [add_sub_cancel_left, abs_of_pos s.property.1]
+      dsimp only [g]; rw [add_sub_cancel_left, abs_of_pos s.property.1]
       exact lt_of_lt_of_le s.property.2 ((min_le_left _ _).trans (le_of_lt (half_lt_self hr)))
     have hinf_r' : (univ : Set (Ioo (0 : ℝ) r')).Infinite :=
       Set.infinite_univ_iff.2 (Set.Ioo_infinite hr').to_subtype
@@ -1149,7 +1158,8 @@ theorem not_extremallyDisconnected : ¬ ExtremallyDisconnected InfiniteSimplexWe
       (isWeakOpen_inter (isWeakOpen_coord (isOpen_Ioi (a := (1 / 4 : ℝ))))
         (isWeakOpen_coord (isOpen_Ioi (a := (1 / 4 : ℝ))))), fun n hn ↦ ?_⟩
     have h0 : (1 / 4 : ℝ) < (vertex (n + 1)).val 0 := hn.1
-    simp [vertex_apply] at h0
+    simp only [one_div, vertex_apply, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte,
+        inv_neg''] at h0
     norm_num at h0
   have hcl_open : IsOpen (closure U) := hED.open_closure U hU_open
   -- `vertex 3 ∈ closure U`: every open neighbourhood of `vertex 3` contains all but finitely many
@@ -1164,7 +1174,8 @@ theorem not_extremallyDisconnected : ¬ ExtremallyDisconnected InfiniteSimplexWe
         by simp [Fin.sum_univ_three]; ring⟩
     have htri_inj : Function.Injective tri := fun a b hab ↦ by
       have := congrArg (fun v : StdSimplex 2 ↦ v.val 0) hab
-      dsimp [tri] at this
+      dsimp only [Nat.reduceAdd, Fin.val_eq_zero_iff, Fin.isValue, Fin.coe_ofNat_eq_mod,
+          Nat.zero_mod, ↓dreduceIte, tri] at this
       exact Subtype.ext (by linarith)
     have hinf : (univ : Set (Ioo (0 : ℝ) (1 / 12))).Infinite :=
       Set.infinite_univ_iff.2 (Set.Ioo_infinite (by norm_num)).to_subtype
@@ -1214,7 +1225,8 @@ theorem not_extremallyDisconnected : ¬ ExtremallyDisconnected InfiniteSimplexWe
       by simp [Fin.sum_univ_three]⟩
   have hedge_inj : Function.Injective edge := fun a b hab ↦ by
     have := congrArg (fun v : StdSimplex 2 ↦ v.val 0) hab
-    dsimp [edge] at this
+    dsimp only [Nat.reduceAdd, Fin.val_eq_zero_iff, Fin.isValue, Fin.coe_ofNat_eq_mod,
+        Nat.zero_mod, ↓dreduceIte, edge] at this
     exact Subtype.ext this
   have hinf : (univ : Set (Ioo (0 : ℝ) 1)).Infinite :=
     Set.infinite_univ_iff.2 (Set.Ioo_infinite zero_lt_one).to_subtype
@@ -1226,7 +1238,8 @@ theorem not_extremallyDisconnected : ¬ ExtremallyDisconnected InfiniteSimplexWe
     refine ⟨by change (embed 2 (edge t)).val 2 < 1 / 4; simp [embed_apply, edge], ?_⟩
     rintro ⟨m, hm⟩
     have h0 := congrArg (fun x : SimplexPt ↦ x.val 0) hm
-    have hv : (embed 2 (edge t)).val 0 = t.val := by simp [embed_apply, edge]
+    have hv : (embed 2 (edge t)).val 0 = t.val := by simp only [Nat.reduceAdd, Fin.val_eq_zero_iff,
+        Fin.isValue, embed_apply, Nat.ofNat_pos, ↓reduceDIte, Fin.zero_eta, ↓reduceIte, edge]
     rw [hv, vertex_apply] at h0
     split_ifs at h0
     · linarith [t.property.2]
@@ -1265,7 +1278,8 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
     obtain ⟨n, hn⟩ := exists_mem_face (ofX z)
     rw [← range_embed_eq_face n] at hn
     obtain ⟨v, hv⟩ := hn
-    have hvU : v ∈ embed n ⁻¹' (toX ⁻¹' U) := by simpa [hv] using hzU
+    have hvU : v ∈ embed n ⁻¹' (toX ⁻¹' U) := by simpa only [mem_preimage, hv,
+        WithTopology.toTopology_ofTopology] using hzU
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 ((isOpen_iff.1 hU).1 n) v hvU
     -- Shrink `v` toward the barycentre by `α = min (1 / 2) (ε / 4)` so every coordinate is `> 0`,
     -- then approximate the first `n` coordinates by rationals.
@@ -1275,7 +1289,7 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
     have hα_le_eps : α ≤ ε / 4 := min_le_right _ _
     let w : Fin (n + 1) → ℝ := fun i ↦ (1 - α) * v.val i + α / (n + 1 : ℝ)
     have hw_pos : ∀ i, 0 < w i := fun i ↦ by
-      dsimp [w]
+      dsimp only [w]
       have h1 : 0 ≤ (1 - α) * v.val i := mul_nonneg (by linarith) (v.property.1 i)
       have h2 : 0 < α / (n + 1 : ℝ) := by positivity
       linarith
@@ -1289,7 +1303,7 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
       have hv_le1 : v.val i ≤ 1 := by
         have := Finset.single_le_sum (fun j _ ↦ v.property.1 j) (Finset.mem_univ i)
         linarith [v.property.2]
-      have hdiff : w i - v.val i = α * (1 / (n + 1 : ℝ) - v.val i) := by dsimp [w]; ring
+      have hdiff : w i - v.val i = α * (1 / (n + 1 : ℝ) - v.val i) := by dsimp only [w]; ring
       rw [hdiff, abs_mul, abs_of_pos hα_pos]
       have hbound : |1 / (n + 1 : ℝ) - v.val i| ≤ 1 := by
         rw [abs_le]
@@ -1315,8 +1329,9 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
     have hqVec_sum : ∑ i : Fin (n + 1), (qVec i : ℝ) = 1 := by
       rw [Fin.sum_univ_castSucc]
       have hcast : ∀ i : Fin n, qVec i.castSucc = q i.castSucc := fun i ↦ by
-        simp [qVec, i.isLt]
-      have hlast : qVec (Fin.last n) = qLast := by simp [qVec]
+        simp only [Fin.eta, dite_eq_ite, Fin.val_castSucc, i.isLt, ↓reduceIte, qVec]
+      have hlast : qVec (Fin.last n) = qLast := by simp only [Fin.eta, dite_eq_ite, Fin.val_last,
+          lt_self_iff_false, ↓reduceIte, qVec]
       simp only [hcast, hlast, qLast, Rat.cast_sub, Rat.cast_one, Rat.cast_sum]
       ring
     have hqLast_dist : |(qLast : ℝ) - w (Fin.last n)| ≤ (n : ℝ) * δ := by
@@ -1325,13 +1340,15 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
       rw [hwLast]
       have hsub : (qLast : ℝ) - (1 - ∑ i : Fin n, w i.castSucc) =
           ∑ i : Fin n, (w i.castSucc - (q i.castSucc : ℝ)) := by
-        simp [qLast, Finset.sum_sub_distrib]
+        simp only [Rat.cast_sub, Rat.cast_one, Rat.cast_sum, sub_sub_sub_cancel_left,
+            Finset.sum_sub_distrib, qLast]
       rw [hsub]
       calc |∑ i : Fin n, (w i.castSucc - (q i.castSucc : ℝ))|
           ≤ ∑ i : Fin n, |w i.castSucc - (q i.castSucc : ℝ)| := Finset.abs_sum_le_sum_abs _ _
         _ ≤ ∑ _i : Fin n, δ := Finset.sum_le_sum fun i _ ↦ by
             rw [abs_sub_comm]; exact le_of_lt (hq_dist i.castSucc)
-        _ = (n : ℝ) * δ := by simp
+        _ = (n : ℝ) * δ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+            nsmul_eq_mul]
     have hqLast_pos : 0 ≤ (qLast : ℝ) := by
       have h1 : δ ≤ w (Fin.last n) / (2 * (n + 1 : ℝ)) := min_le_right _ _
       have h2 : (n : ℝ) * δ ≤ w (Fin.last n) / 2 := by
@@ -1343,7 +1360,7 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
       have := (abs_le.1 hqLast_dist).1
       linarith [hw_pos (Fin.last n)]
     let u : StdSimplex n := ⟨fun i ↦ (qVec i : ℝ), fun i ↦ by
-      dsimp [qVec]
+      dsimp only [Fin.eta, dite_eq_ite, qVec]
       split_ifs
       · exact le_of_lt (hq_pos _)
       · exact hqLast_pos,
@@ -1376,7 +1393,7 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
     rw [embed_apply]
     split_ifs with hi
     · exact ⟨qVec ⟨i, hi⟩, rfl⟩
-    · exact ⟨0, by simp⟩
+    · exact ⟨0, by simp only [Rat.cast_zero]⟩
   exact ⟨⟨D, hD_count, hD_dense⟩⟩
 
 /-- The second player wins the Rothberger game with full history (dovetailing over the finite
@@ -1405,14 +1422,14 @@ theorem wins_history : CoverGames.Wins .point .one .history InfiniteSimplexWeak 
     have hboth : S.Finite ∧ S.Nonempty := ⟨hS, hne⟩
     let i : Fin hS.toFinset.card := hS.toFinset.equivFin ⟨x, hS.mem_toFinset.2 hx⟩
     refine ⟨i.val, ?_⟩
-    dsimp [enum]
+    dsimp only [enum]
     split_ifs
     have hmod : i.val % hS.toFinset.card = i.val := Nat.mod_eq_of_lt i.isLt
     have hfin : (⟨i.val % hS.toFinset.card,
         Nat.mod_lt _ (Finset.card_pos.2 (hS.toFinset_nonempty.2 hne))⟩ :
         Fin hS.toFinset.card) = i := Fin.ext hmod
     rw [hfin]
-    simp [i]
+    simp only [Equiv.symm_apply_apply, i]
   let F : (ℕ → Set (Set InfiniteSimplexWeak)) → ℕ → Set (Set InfiniteSimplexWeak) := fun U n ↦
     if n % 2 = 0 then
       {pick (U n) (toX (vertex (n / 2 + 1)))}
@@ -1458,8 +1475,8 @@ theorem wins_history : CoverGames.Wins .point .one .history InfiniteSimplexWeak 
         obtain ⟨j, hj⟩ := henum_surj hfin (ofX z) ⟨hkf, hzW⟩
         let m : ℕ := Nat.pair k j
         let n : ℕ := 2 * m + 1
-        have hodd : ¬ (n % 2 = 0) := by dsimp [n]; omega
-        have hdiv : n / 2 = m := by dsimp [n]; omega
+        have hodd : ¬ (n % 2 = 0) := by dsimp only [n]; omega
+        have hdiv : n / 2 = m := by dsimp only [n]; omega
         have hunpair : Nat.unpair m = (k, j) := Nat.unpair_pair k j
         let W' := pick (U n) z
         refine ⟨W', mem_iUnion.2 ⟨n, ?_⟩, singleton_subset_iff.2 (hpick_mem (hU n) z).2⟩
@@ -1520,7 +1537,7 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
   let vz' : StdSimplex (N + 1) :=
     ⟨fun i ↦ if i = Fin.last (N + 1) then 1 else 0,
       fun i ↦ by dsimp only; split_ifs <;> norm_num,
-      by simp⟩
+      by simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]⟩
   have hvx'_embed : embed (N + 1) vx' = ofX x := by rw [embed_stdInc, hvx]
   have hvy'_embed : embed (N + 1) vy' = ofX y := by rw [embed_stdInc, hvy]
   have hvz'_embed : embed (N + 1) vz' = vertex (N + 1) := by
@@ -1530,8 +1547,8 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
     by_cases h1 : k < N + 1 + 1
     · simp only [h1, ↓reduceDIte]
       by_cases h2 : N + 1 = k
-      · simp [vz', Fin.ext_iff, h2]
-      · simp [vz', Fin.ext_iff, h2, Ne.symm h2]
+      · simp only [Fin.ext_iff, Fin.val_last, h2, ↓reduceIte, vz']
+      · simp only [Fin.ext_iff, Fin.val_last, Ne.symm h2, ↓reduceIte, h2, vz']
     · simp only [h1, ↓reduceDIte]
       rw [ite_eq_right_iff.2 (by omega)]
   -- Two-segment continuous map `γ₀ : unitInterval → StdSimplex (N + 1)`.
@@ -1541,14 +1558,14 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
     else
       (2 * (t : ℝ) - 1) * vy'.val i + (2 - 2 * (t : ℝ)) * vz'.val i
   have hγ₀_nonneg : ∀ t i, 0 ≤ γ₀Fun t i := fun t i ↦ by
-    dsimp [γ₀Fun]
+    dsimp only [one_div, γ₀Fun]
     split_ifs with h
     · exact add_nonneg (mul_nonneg (by linarith) (vx'.property.1 i))
         (mul_nonneg (by linarith [t.property.1]) (vz'.property.1 i))
     · exact add_nonneg (mul_nonneg (by linarith) (vy'.property.1 i))
         (mul_nonneg (by linarith [t.property.2]) (vz'.property.1 i))
   have hγ₀_sum : ∀ t, ∑ i, γ₀Fun t i = 1 := fun t ↦ by
-    dsimp [γ₀Fun]
+    dsimp only [one_div, γ₀Fun]
     split_ifs with h
     · simp only [Finset.sum_add_distrib, ← Finset.mul_sum, vx'.property.2, vz'.property.2]
       ring
@@ -1583,7 +1600,7 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
         apply Subtype.ext
         funext i
         have hi := congrArg (fun v : StdSimplex (N + 1) ↦ v.val i) h
-        dsimp [γ₀, γ₀Fun] at hi
+        dsimp only [one_div, γ₀, γ₀Fun] at hi
         simp only [h1, h2, ↓reduceIte] at hi
         have hcoeff : 1 - 2 * (t₁ : ℝ) = 2 * (t₂ : ℝ) - 1 := by linarith
         rw [← hsym, ← hcoeff] at hi
@@ -1596,7 +1613,7 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
         apply Subtype.ext
         funext i
         have hi := congrArg (fun v : StdSimplex (N + 1) ↦ v.val i) h
-        dsimp [γ₀, γ₀Fun] at hi
+        dsimp only [one_div, γ₀, γ₀Fun] at hi
         simp only [h1, h2, ↓reduceIte] at hi
         have hcoeff : 2 * (t₁ : ℝ) - 1 = 1 - 2 * (t₂ : ℝ) := by linarith
         rw [hsym, hcoeff] at hi
@@ -1606,14 +1623,14 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
       exact Subtype.ext (by linarith)
   have hγ₀_0 : γ₀ 0 = vx' := by
     apply Subtype.ext; funext i
-    dsimp [γ₀, γ₀Fun]
+    dsimp only [one_div, Icc.coe_zero, inv_nonneg, Nat.ofNat_nonneg, γ₀Fun, γ₀]
     rw [ite_eq_left_iff.2 (by norm_num)]
-    simp
+    simp only [mul_zero, sub_zero, one_mul, zero_mul, add_zero]
   have hγ₀_1 : γ₀ 1 = vy' := by
     apply Subtype.ext; funext i
-    dsimp [γ₀, γ₀Fun]
+    dsimp only [one_div, Icc.coe_one, γ₀Fun, γ₀]
     rw [ite_eq_right_iff.2 (by norm_num)]
-    simp; ring
+    simp only [mul_one, sub_self, zero_mul, add_zero]; ring
   have hγ0 : toX (embed (N + 1) (γ₀ 0)) = x := by
     rw [hγ₀_0, hvx'_embed]
   have hγ1 : toX (embed (N + 1) (γ₀ 1)) = y := by
@@ -1768,13 +1785,13 @@ theorem column_cases (x : Column) : x = center ∨ (∃ m, x = left m) ∨ ∃ m
 @[simp] theorem left_inj {m n : ℕ} : left m = left n ↔ m = n := by
   change toLex (Sum.inl (m : WithTop ℕ) : WithTop ℕ ⊕ ℕᵒᵈ) =
     toLex (Sum.inl (n : WithTop ℕ)) ↔ m = n
-  simp
+  simp only [EmbeddingLike.apply_eq_iff_eq, Sum.inl.injEq, Nat.cast_inj]
 
 /-- Distinct indices give distinct right points. -/
 @[simp] theorem right_inj {m n : ℕ} : right m = right n ↔ m = n := by
   change toLex (Sum.inr (OrderDual.toDual m) : WithTop ℕ ⊕ ℕᵒᵈ) =
     toLex (Sum.inr (OrderDual.toDual n)) ↔ m = n
-  simp
+  simp only [EmbeddingLike.apply_eq_iff_eq, Sum.inr.injEq]
 
 /-- Every point on the left side is isolated in the order topology. -/
 theorem isOpen_singleton_left (m : ℕ) : IsOpen ({left m} : Set Column) := by
@@ -1783,17 +1800,20 @@ theorem isOpen_singleton_left (m : ℕ) : IsOpen ({left m} : Set Column) := by
     have h : Iio (left 1) = ({left 0} : Set Column) := by
       ext x
       rcases column_cases x with rfl | ⟨n, rfl⟩ | ⟨n, rfl⟩
-      · simp [ne_of_gt (left_lt_center 0), not_lt_of_gt (left_lt_center 1)]
+      · simp only [mem_Iio, not_lt_of_gt (left_lt_center 1), mem_singleton_iff,
+          ne_of_gt (left_lt_center 0)]
       · simp only [mem_Iio, left_lt_left, mem_singleton_iff, left_inj]
         omega
-      · simp [ne_of_gt (left_lt_right 0 n), not_lt_of_gt (left_lt_right 1 n)]
+      · simp only [mem_Iio, not_lt_of_gt (left_lt_right 1 n), mem_singleton_iff,
+          ne_of_gt (left_lt_right 0 n)]
     rw [← h]
     exact isOpen_Iio
   | succ m =>
     have h : Ioo (left m) (left (m + 2)) = ({left (m + 1)} : Set Column) := by
       ext x
       rcases column_cases x with rfl | ⟨n, rfl⟩ | ⟨n, rfl⟩
-      · simp [ne_of_gt (left_lt_center (m + 1)), not_lt_of_gt (left_lt_center (m + 2))]
+      · simp only [mem_Ioo, left_lt_center, not_lt_of_gt (left_lt_center (m + 2)), and_false,
+          mem_singleton_iff, ne_of_gt (left_lt_center (m + 1))]
       · simp only [mem_Ioo, left_lt_left, mem_singleton_iff, left_inj]
         omega
       · simp [ne_of_gt (left_lt_right (m + 1) n),
@@ -1808,8 +1828,10 @@ theorem isOpen_singleton_right (m : ℕ) : IsOpen ({right m} : Set Column) := by
     have h : Ioi (right 1) = ({right 0} : Set Column) := by
       ext x
       rcases column_cases x with rfl | ⟨n, rfl⟩ | ⟨n, rfl⟩
-      · simp [ne_of_lt (center_lt_right 0), not_lt_of_gt (center_lt_right 1)]
-      · simp [ne_of_lt (left_lt_right n 0), not_lt_of_gt (left_lt_right n 1)]
+      · simp only [mem_Ioi, not_lt_of_gt (center_lt_right 1), mem_singleton_iff,
+          ne_of_lt (center_lt_right 0)]
+      · simp only [mem_Ioi, not_lt_of_gt (left_lt_right n 1), mem_singleton_iff,
+          ne_of_lt (left_lt_right n 0)]
       · simp only [mem_Ioi, right_lt_right, mem_singleton_iff, right_inj]
         omega
     rw [← h]
@@ -1818,7 +1840,8 @@ theorem isOpen_singleton_right (m : ℕ) : IsOpen ({right m} : Set Column) := by
     have h : Ioo (right (m + 2)) (right m) = ({right (m + 1)} : Set Column) := by
       ext x
       rcases column_cases x with rfl | ⟨n, rfl⟩ | ⟨n, rfl⟩
-      · simp [ne_of_lt (center_lt_right (m + 1)), not_lt_of_gt (center_lt_right (m + 2))]
+      · simp only [mem_Ioo, not_lt_of_gt (center_lt_right (m + 2)), center_lt_right, and_true,
+          mem_singleton_iff, ne_of_lt (center_lt_right (m + 1))]
       · simp [ne_of_lt (left_lt_right n (m + 1)),
           not_lt_of_gt (left_lt_right n (m + 2))]
       · simp only [mem_Ioo, right_lt_right, mem_singleton_iff, right_inj]
@@ -2112,7 +2135,7 @@ private theorem connected : PreconnectedSpace MixedLimits := by
   · exact Or.inr (all_of_closed hs.1 (hs.2.1 h))
   have hc := all_of_closed hs.2.isClosed_compl (hs.1.isOpen_compl.1 h)
   left
-  simpa using congrArg (fun s : Set MixedLimits ↦ sᶜ) hc
+  simpa only [compl_compl, compl_univ] using congrArg (fun s : Set MixedLimits ↦ sᶜ) hc
 
 private theorem deleted : IsTotallyDisconnected ({hub}ᶜ : Set MixedLimits) := by
   intro S hs hc
@@ -2123,7 +2146,9 @@ private theorem deleted : IsTotallyDisconnected ({hub}ᶜ : Set MixedLimits) := 
       by_cases he : x = dot i
       · exact .inl he
       exact .inr (fun h ↦ h.elim (hs hx) he)
-    have hd : Disjoint ({dot i} : Set MixedLimits) {hub, dot i}ᶜ := by simp
+    have hd : Disjoint ({dot i} : Set MixedLimits) {hub, dot i}ᶜ := by simp only [
+        disjoint_singleton_left, mem_compl_iff, mem_insert_iff, reduceCtorEq, mem_singleton_iff,
+        or_true, not_true_eq_false, not_false_eq_true]
     exact (subsingleton_singleton.anti (hc.subset_left_of_subset_union (open_dot i)
       (open_without i) hd hh ⟨_, hi, rfl⟩))
   push Not at hd
@@ -2203,7 +2228,7 @@ private theorem small_to_large {f : MixedLimits → MixedLimits} (hf : Continuou
   let B := g ⁻¹' range (fun n ↦ f (dot (.inl n)))
   have hb : B.Countable := (countable_range _).preimage (show Function.Injective g by
     intro x y he
-    simpa [g] using he)
+    simpa only [dot.injEq, Sum.inr.injEq, g] using he)
   have ho := (large_patch b B hb).preimage hf
   obtain ⟨n, hn⟩ := (ho.2.1 a (Or.inl h)).exists_notMem
   rcases not_not.mp hn with he | ⟨r, hr, he⟩
@@ -2227,7 +2252,7 @@ private theorem large_to_small {f : MixedLimits → MixedLimits} (hf : Continuou
   · exact he
   rcases hr n with he | ⟨k, hk, he⟩
   · exact he
-  exact (hk (show k = n by simpa using he.trans hn.symm)).elim
+  exact (hk (show k = n by simpa only [dot.injEq, Sum.inl.injEq] using he.trans hn.symm)).elim
 
 /-- Maps between the two kinds of limits are constant. -/
 theorem forced (e : MixedLimits) :
@@ -2300,11 +2325,12 @@ def initialColumns (N : ℕ) : Set NonUrysohn := ⋃ n < N, midNhd n 0
 
 /-- A column limit belongs to the initial columns exactly when its index is small. -/
 @[simp] theorem mid_mem_initialColumns (n N : ℕ) : mid n ∈ initialColumns N ↔ n < N := by
-  simp [initialColumns]
+  simp only [initialColumns, mem_iUnion, mid_mem_midNhd, exists_prop, exists_eq_right']
 
 /-- An isolated point belongs to the initial columns exactly when its column index is small. -/
 @[simp] theorem iso_mem_initialColumns (i : Bool) (n m N : ℕ) :
-    iso i n m ∈ initialColumns N ↔ n < N := by simp [initialColumns]
+    iso i n m ∈ initialColumns N ↔ n < N := by simp only [initialColumns, mem_iUnion,
+        iso_mem_midNhd, zero_le, and_true, exists_prop, exists_eq_right']
 
 /-- A whole column is compact. -/
 theorem isCompact_midNhd_zero (n : ℕ) : IsCompact (midNhd n 0) := by
@@ -2324,7 +2350,7 @@ theorem isClosed_of_isCompact_coarser (t : TopologicalSpace NonUrysohn)
   have h : @Continuous NonUrysohn NonUrysohn instTopologicalSpace t id :=
     continuous_id_iff_le.2 ht
   have hK' := @IsCompact.image NonUrysohn NonUrysohn instTopologicalSpace t K id hK h
-  simpa using hK'.isClosed
+  simpa only [id_eq, image_id'] using hK'.isClosed
 
 /-- A neighbourhood in a coarser Hausdorff topology can be confined to any prescribed
 original open neighbourhood, apart from finitely many columns. -/
@@ -2482,7 +2508,7 @@ private def point (A : Set ℝ) (hc : A.Countable) (hn : A.Nonempty) : Space := 
   obtain ⟨a, ha⟩ := hn
   have h := congrArg (fun x : PointGames.sigmaGroup ℝ ↦ x.val a) he
   change (if a ∈ A then (1 : ℝ) else 0) = 0 at h
-  simp [ha] at h
+  simp only [ha, ↓reduceIte, one_ne_zero] at h
 
 private def spike (i : ℝ) : Space := point {i} (countable_singleton _) (singleton_nonempty _)
 
@@ -2491,7 +2517,7 @@ instance : Nonempty Space := ⟨spike 0⟩
 instance : Nontrivial Space := by
   refine ⟨spike 0, spike 1, fun h ↦ ?_⟩
   have he := congrArg (fun x : Space ↦ x.val.val 0) h
-  simp [spike, point] at he
+  simp only [ne_eq, spike, point, mem_singleton_iff, ↓reduceIte, zero_ne_one, one_ne_zero] at he
 
 /-- The inclusion into the entire Σ-product gives the embedding. -/
 theorem embed : EmbedsInWGroup Space := by
@@ -2567,10 +2593,12 @@ theorem fails : ¬ CountablyMetacompactSpace Space := by
       · rintro rfl
         exact mem_range_self _
     by_cases hm : j ∈ A
-    · simp [x, value, point, spike, A, show j = (f k).2 from he.mp hm]
+    · simp only [value, ne_eq, point, mem_range, show j = (f k).2 from he.mp hm,
+        exists_apply_eq_apply, ↓reduceIte, spike, mem_singleton_iff, x, A]
     have hn := mt he.mpr hm
-    simp [x, value, point, spike, hm, show j ≠ (f k).2 from hn]
-  exact (show x ∉ ⋂ n, G n by simp [he]) hx
+    simp only [value, ne_eq, point, hm, ↓reduceIte, spike, mem_singleton_iff,
+        show j ≠ (f k).2 from hn, x]
+  exact (show x ∉ ⋂ n, G n by simp only [he, mem_empty_iff_false, not_false_eq_true]) hx
 
 end TopologyByExample.MarkedSupports
 
@@ -2607,7 +2635,7 @@ private theorem side_closed (A : Set ℝ) : IsClosed (side A) := by
 private theorem in_side (A : Set ℝ) {a : ℝ} (ha : a ∈ A) : spike a ∈ side A := by
   intro j hj
   have hne : j ≠ a := fun h ↦ hj (h.symm ▸ ha)
-  simp [value, spike, point, hne]
+  simp only [value, ne_eq, spike, point, mem_singleton_iff, hne, ↓reduceIte]
 
 /-- Supports in the natural numbers and their complement give two closed
 sets which have no disjoint open neighbourhoods. -/
@@ -2637,14 +2665,14 @@ theorem not_normal : ¬ NormalSpace Space := by
     exact ⟨b, fun h ↦ hb (Or.inl h), fun a h ↦ hb (Or.inr (mem_iUnion.mpr ⟨a, h⟩))⟩
   obtain ⟨C, hC⟩ := finite_test hv (hV (in_side Aᶜ hba))
   obtain ⟨a, ha, hac⟩ := not_subset.mp (show ¬A ⊆ C from fun h ↦ hi (C.finite_toSet.subset h))
-  let x := point {a, b} (by simp) (insert_nonempty _ _)
+  let x := point {a, b} (by simp only [countable_insert, countable_singleton]) (insert_nonempty _ _)
   refine disjoint_left.mp hd' (hb ⟨a, ha⟩ x ?_) (hC x ?_)
   · intro j hj
     have hne : j ≠ b := fun e ↦ hbb ⟨a, ha⟩ (e ▸ hj)
-    simp [x, point, value, spike, hne]
+    simp only [value, ne_eq, point, mem_insert_iff, mem_singleton_iff, hne, or_false, spike, x]
   intro j hj
   have hne : j ≠ a := fun e ↦ hac (e ▸ hj)
-  simp [x, point, value, spike, hne]
+  simp only [value, ne_eq, point, mem_insert_iff, mem_singleton_iff, hne, false_or, spike, x]
 
 end TopologyByExample.MarkedSupports
 

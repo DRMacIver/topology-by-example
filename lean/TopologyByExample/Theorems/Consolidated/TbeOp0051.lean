@@ -194,14 +194,14 @@ private theorem exists_split
   have hfr : ∃ᶠ n in F, y n ∈ Oᶜ := by
     rw [Filter.Frequently]
     intro h
-    exact hUev (h.mono fun n hn => hOU (by simpa using hn))
+    exact hUev (h.mono fun n hn => hOU (by simpa only [mem_compl_iff, not_not] using hn))
   rw [frequently_iff_neBot] at hfr
   set G' := F ⊓ 𝓟 {n | y n ∈ Oᶜ}
   obtain ⟨q, -, hq⟩ :=
     CountablyCompactSpace.isCountablyCompact_univ (f := map y G') (le_principal_iff.2 univ_mem)
   have hqO : q ∈ Oᶜ := by
     have : Oᶜ ∈ map y G' := mem_map.2 (mem_inf_of_right (mem_principal_self _))
-    simpa [hO.isClosed_compl.closure_eq] using hq.mem_closure_of_mem _ this
+    simpa only [mem_compl_iff, hO.isClosed_compl.closure_eq] using hq.mem_closure_of_mem _ this
   have hpq : p ≠ q := fun h => hqO (h ▸ hpO)
   obtain ⟨W₀, hpW, hW₀, W₁, hqW, hW₁, hdisj⟩ := exists_open_nhds_disjoint_closure hpq
   have hne0 : (F ⊓ 𝓟 {n | y n ∈ W₀}).NeBot := by
@@ -289,7 +289,9 @@ theorem continuum_le_mk_clusterPts
     have h2 := hmem g k
     rw [← hagree k le_rfl, ← hfg'] at h2
     exact (hW _ _ _ hk).ne_of_mem h1 h2 rfl
-  have hc : 𝔠 = #(ℕ → Bool) := by simp
+  have hc : 𝔠 = #(ℕ → Bool) := by simp only [Cardinal.mk_pi, Cardinal.mk_fintype,
+      Fintype.card_bool, Nat.cast_ofNat, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+      Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
   rw [hc]
   exact Cardinal.mk_le_of_injective he
 
@@ -311,7 +313,8 @@ theorem mk_setOf_exists_zsmul_mem_lt {H : Type} [AddCommGroup H]
     rw [h1] at h2
     exact Subtype.ext (htf _ a b hb.choose_spec.1 h2)
   calc #T ≤ #(ℤ × K) := Cardinal.mk_le_of_injective hg
-    _ = ℵ₀ * #K := by simp [Cardinal.mk_prod]
+    _ = ℵ₀ * #K := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, Cardinal.mk_eq_aleph0,
+        id_eq]
     _ < 𝔠 := Cardinal.mul_lt_of_lt Cardinal.aleph0_le_continuum Cardinal.aleph0_lt_continuum hK
 
 /-- In a Hausdorff countably compact torsion-free abelian topological group without nontrivial
@@ -465,7 +468,8 @@ theorem mk_seq : #Seq = 𝔠 := by
     have h1 := congrArg (fun s : Seq => s.val 1 (genIdx α)) h
     by_contra hne
     have hne' : genIdx β ≠ genIdx α := fun e => hne (genIdx_injective e).symm
-    simp [f, hne'] at h1
+    simp only [Nat.cast_one, Finsupp.single_eq_same, ne_eq, hne', not_false_eq_true,
+        Finsupp.single_eq_of_ne', one_ne_zero, f] at h1
 
 /-! ## Bookkeeping -/
 
@@ -495,14 +499,14 @@ theorem exists_stageSeq_eq_notMem (h : Seq) {Y : Set Kap} (hY : #Y < 𝔠) :
   obtain ⟨γ, hγ⟩ := enum_surjective h
   let f : Kap → Kap := fun β => pairEquiv.symm (γ, β)
   have hf : Function.Injective f := fun a b hab => by
-    simpa [f] using hab
+    simpa only [EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq, true_and, f] using hab
   have hrange : ¬ Set.range f ⊆ Y := by
     intro hsub
     have := (Cardinal.mk_le_mk_of_subset hsub).trans_lt hY
     rw [Cardinal.mk_range_eq f hf, mk_continuumIndex] at this
     exact lt_irrefl _ this
   obtain ⟨_, ⟨β, rfl⟩, hβ⟩ := Set.not_subset.mp hrange
-  exact ⟨f β, hβ, by simp [stageSeq, f, hγ]⟩
+  exact ⟨f β, hβ, by simp only [stageSeq, Equiv.apply_symm_apply, hγ, f]⟩
 
 theorem exists_stageSeq_eq (h : Seq) (β : Kap) : ∃ α, β < α ∧ stageSeq α = h := by
   obtain ⟨α, hα, he⟩ := exists_stageSeq_eq_notMem h (mk_Iic_kap_lt β)
@@ -593,7 +597,7 @@ theorem exists_zsmul_ne_zero (m : ℤ) (hm : m ≠ 0) : ∃ a : UnitAddCircle, m
   have hm' : (m : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hm
   have h2 : (k : ℝ) * 2 = 1 := by
     field_simp at hk
-    simpa [zsmul_eq_mul] using hk
+    simpa only [zsmul_eq_mul, mul_one] using hk
   have h3 : (k * 2 : ℤ) = 1 := by exact_mod_cast h2
   omega
 
@@ -608,13 +612,13 @@ variable {P : Type} [AddCommGroup P] [TopologicalSpace P] (E : TestEmbedding P)
 /-- The test character on a combination of the bad sequences. -/
 theorem χ_combo (D : Dir) (r : Fin 2 → ℤ) (i : ℕ) :
     E.χ D (E.e (r 0 • bad 0 i + r 1 • bad 1 i)) = r 0 • D (0, i) + r 1 • D (1, i) := by
-  simp [map_add, map_zsmul, E.χ_bad]
+  simp only [Fin.isValue, map_add, map_zsmul, E.χ_bad]
 
 /-- The test character on a multiple of a bad generator. -/
 theorem χ_single (D : Dir) (q : Fin 2 × ℕ) (k : ℤ) :
     E.χ D (E.e (Finsupp.single (badIdx q) k)) = k • D q := by
   have : Finsupp.single (badIdx q) k = k • bad q.1 q.2 := by
-    simp [bad, Finsupp.smul_single]
+    simp only [bad, Prod.mk.eta, Finsupp.smul_single, Int.zsmul_eq_mul, mul_one]
   rw [this, map_zsmul, map_zsmul, E.χ_bad]
 
 /-- Applying a test character to a combination limit. -/
@@ -622,7 +626,7 @@ theorem tendsto_χ_of_isComboLimit {U : Ultrafilter ℕ} {r : Fin 2 → ℤ} {�
     (h : IsComboLimit E U r ℓ) (D : Dir) :
     Tendsto (fun i => r 0 • D (0, i) + r 1 • D (1, i)) (U : Filter ℕ) (𝓝 (E.χ D (E.e ℓ))) := by
   have := ((E.χ_continuous D).tendsto _).comp h
-  simpa [Function.comp_def, E.χ_bad] using this
+  simpa only [Fin.isValue, map_add, map_zsmul, Function.comp_def, E.χ_bad] using this
 
 /-- The character `χ (dirOn m B a)` at a combination limit along an ultrafilter containing `B`. -/
 theorem χ_dirOn_of_mem {U : Ultrafilter ℕ} {r : Fin 2 → ℤ} {ℓ : Free}
@@ -640,7 +644,7 @@ theorem χ_dirOn_of_compl_mem {U : Ultrafilter ℕ} {r : Fin 2 → ℤ} {ℓ : F
   refine tendsto_nhds_unique (tendsto_χ_of_isComboLimit E h _) (tendsto_const_nhds.congr' ?_)
   filter_upwards [hB] with i hi
   simp only [Set.mem_compl_iff] at hi
-  simp [dirOn, hi]
+  simp only [Fin.isValue, dirOn, hi, and_false, ↓reduceIte, smul_zero, add_zero]
 
 /-- (5a) Along a free ultrafilter, a limit of a nonzero combination of the bad sequences is not
 supported on the bad indices. -/
@@ -668,7 +672,7 @@ theorem notMem_supported_range_badIdx {U : Ultrafilter ℕ} (hU : (U : Filter �
     apply ha
     rw [← h1, hsum, Finset.sum_eq_single (badIdx p)]
     · rw [χ_single]
-      simp [dirOn]
+      simp only [dirOn, Set.mem_singleton_iff, and_self, ↓reduceIte]
     · intro y hy hyp
       obtain ⟨q, rfl⟩ := mem_supported.mp hℓ hy
       rw [χ_single]
@@ -803,7 +807,7 @@ theorem linearCombination_mask {β : Type} [AddCommGroup β] {s : Idx} (f : Idx 
   rw [mem_supported] at hv
   simp only [Finsupp.linearCombination_apply, Finsupp.sum]
   refine Finset.sum_congr rfl fun t ht => ?_
-  simp [mask, show t < s from hv ht]
+  simp only [mask, show t < s from hv ht, ↓reduceIte]
 
 /-- The generator attached to an index, if it is a `genIdx`. -/
 def idxGen (s : Idx) : Option Kap := Sum.elim (fun _ => none) some (ofLex s)
@@ -896,7 +900,7 @@ theorem iota_injective : Function.Injective (iota hconv htf) := by
   have h1 : v s • gen hconv htf s = Finsupp.linearCombination ℤ (gen hconv htf) (-v') := by
     have : iota hconv htf v = iota hconv htf v' + v s • gen hconv htf s := by
       conv_lhs => rw [hsplit]
-      simp [iota]
+      simp only [iota, map_add, Finsupp.linearCombination_single]
     rw [map_neg, eq_neg_iff_add_eq_zero, add_comm]
     change iota hconv htf v' + _ = 0
     rw [← this]
@@ -909,7 +913,7 @@ theorem iota_injective : Function.Injective (iota hconv htf) := by
 
 theorem idxTask_genIdx {ρ : Kap} {h : Seq} (hρ : task ρ = some h) :
     idxTask (genIdx ρ) = some h := by
-  simp [idxTask, idxGen_genIdx, hρ]
+  simp only [idxTask, idxGen_genIdx, Option.bind_some, hρ]
 
 theorem mapClusterPt_task {ρ : Kap} {h : Seq} (hρ : task ρ = some h) :
     MapClusterPt (gen hconv htf (genIdx ρ)) atTop (fun k => iota hconv htf (h.val k)) := by
@@ -1022,10 +1026,10 @@ theorem tendsto_task {ρ : Kap} {h : Seq} (hρ : task ρ = some h) :
       (taskUltrafilter hconv htf ρ : Filter ℕ)
       (𝓝 ((refinedEmbedding hconv htf).e (Finsupp.single (genIdx ρ) 1))) := by
   have h1 : iota hconv htf (Finsupp.single (genIdx ρ) 1) = gen hconv htf (genIdx ρ) := by
-    simp [iota]
+    simp only [iota, Finsupp.linearCombination_single, one_smul]
   have h2 (D : Dir) : phi hconv htf D (Finsupp.single (genIdx ρ) 1) =
       psi hconv htf D (genIdx ρ) := by
-    simp [phi]
+    simp only [phi, Finsupp.linearCombination_single, one_smul]
   refine Tendsto.prodMk_nhds ?_ (tendsto_pi_nhds.mpr fun D => ?_)
   · change Tendsto (fun k => iota hconv htf (h.val k)) _
       (𝓝 (iota hconv htf (Finsupp.single (genIdx ρ) 1)))
@@ -1277,7 +1281,7 @@ theorem mk_chosen_Iio_lt (r : Kap → Option Kap) (α : Kap) : #(chosen r (Set.I
   have hsub : chosen r (Set.Iio α) ⊆
       Set.range (fun ν : Set.Iio α => genIdx ((r ν).getD ν)) := by
     rintro x ⟨ν, hν, σ, hσ, rfl⟩
-    exact ⟨⟨ν, hν⟩, by simp [hσ]⟩
+    exact ⟨⟨ν, hν⟩, by simp only [hσ, Option.getD_some]⟩
   exact (Cardinal.mk_le_mk_of_subset hsub).trans_lt
     (Cardinal.mk_range_le.trans_lt (mk_Iio_kap_lt α))
 
@@ -1325,7 +1329,7 @@ theorem finite_subset_chosen {r : Kap → Option Kap} {S : Set Kap} {F : Finset 
     ↑F ⊆ Set.range badIdx ∨ ∃ ν ∈ S, ↑F ⊆ Ihist r ν := by
   classical
   induction F using Finset.induction_on with
-  | empty => exact Or.inl (by simp)
+  | empty => exact Or.inl (by simp only [Finset.coe_empty, Set.empty_subset])
   | insert x F _ ih =>
     rw [Finset.coe_insert, Set.insert_subset_iff] at hF
     rw [Finset.coe_insert]
@@ -1368,10 +1372,12 @@ theorem exists_combo_apply_eq_zero (ℓ₀ ℓ₁ : Free) (g : Idx) :
     ∃ r : Fin 2 → ℤ, r ≠ 0 ∧ (r 0 • ℓ₀ + r 1 • ℓ₁) g = 0 := by
   by_cases hc : ℓ₀ g = 0 ∧ ℓ₁ g = 0
   · refine ⟨![1, 0], fun h => by simpa using congrFun h 0, ?_⟩
-    simp [hc.1]
+    simp only [Fin.isValue, Matrix.cons_val_zero, one_smul, Matrix.cons_val_one,
+        Matrix.cons_val_fin_one, zero_smul, add_zero, hc.1]
   · refine ⟨![ℓ₁ g, -ℓ₀ g], fun h => hc ⟨?_, ?_⟩, ?_⟩
-    · simpa using congrFun h 1
-    · simpa using congrFun h 0
+    · simpa only [Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one, Pi.zero_apply,
+        neg_eq_zero] using congrFun h 1
+    · simpa only [Fin.isValue, Matrix.cons_val_zero, Pi.zero_apply] using congrFun h 0
     · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Finsupp.coe_add, Finsupp.coe_smul,
         Pi.add_apply, Pi.smul_apply, smul_eq_mul]
       ring
@@ -1466,7 +1472,8 @@ theorem exists_thinning {P : Type} [AddCommGroup P] [TopologicalSpace P]
         · exact ⟨ν₀, hb.trans Set.subset_union_left⟩
         · exact ⟨μ, hb⟩
       refine ⟨μ, hU, ℓ₀, ℓ₁, h₀, h₁, ![1, 0], fun h => by simpa using congrFun h 0, ?_⟩
-      simpa [mem_supported] using hμ
+      simpa only [Fin.isValue, Matrix.cons_val_zero, one_smul, Matrix.cons_val_one,
+          Matrix.cons_val_fin_one, zero_smul, add_zero, mem_supported] using hμ
     obtain ⟨μ, hμU, hmin⟩ :=
       wellFounded_lt.has_min {μ | U ∈ badUltrafilters E (Ihist (thinRec E) μ)} hμ
     have hfirst : IsFirst E (thinRec E) U μ := ⟨hμU, fun ν hν hνU => hmin ν hνU hν⟩

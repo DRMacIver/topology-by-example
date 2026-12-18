@@ -83,7 +83,7 @@ theorem seed_cap {Y : Type*} {r : Y → ExtOrd} (hr : ∀ d, SelfVis 1 (r d))
     min (r d) (ofOrd 1) = min (seed z d) (ofOrd 1) := by
   by_cases hd : z d = true
   · rw [(hz d).mp hd]
-    simp [seed, hd]
+    simp only [bot_le, inf_of_le_left, seed, hd, ↓reduceIte]
   · have hn : r d ≠ ⊥ := fun h => hd ((hz d).mpr h)
     simp only [seed, ite_eq_right hd, min_self,
       min_eq_right (one_le_of_visible (hr d) hn)]
@@ -199,7 +199,7 @@ theorem bottom_lift_iff_exists_check (hc : sem.IsConsistent) (hgrade : BJ.2 = 1)
   · rintro ⟨r, hr, hb⟩
     obtain ⟨c, τ, hτ, _, he⟩ := exists_full_row_representation hgrade c₀ hr
     let z : D.below BJ → Bool := fun d => decide (r d = ⊥)
-    have hz : ∀ d, z d = true ↔ r d = ⊥ := fun d => by simp [z]
+    have hz : ∀ d, z d = true ↔ r d = ⊥ := fun d => by simp only [decide_eq_true_eq, z]
     have hv : ∀ d, SelfVis 1 (r d) := by
       intro d
       have hh : SelfVis (D.grade d.1) (r d) := (hr.orderly d).symm
@@ -348,9 +348,9 @@ theorem code_bot_iff (S : Finset ExtOrd) (x : S) : code S x = ⊥ ↔ x.1 = ⊥ 
 theorem code_le_iff (S : Finset ExtOrd) (x y : S) : code S x ≤ code S y ↔ x.1 ≤ y.1 := by
   classical
   by_cases hx : x.1 = ⊥
-  · simp [code, hx]
+  · simp only [code, hx, ↓reduceIte, Nat.cast_add, Nat.cast_one, bot_le]
   by_cases hy : y.1 = ⊥
-  · simp [code, hx, hy]
+  · simp only [code, hx, ↓reduceIte, Nat.cast_add, Nat.cast_one, hy, le_bot_iff, ofOrd_ne_bot]
   simp only [code, ite_eq_right hx, ite_eq_right hy, ofOrd_le_ofOrd,
     Nat.cast_le, Nat.add_le_add_iff_right]
   change (S.orderIsoOfFin rfl).symm x ≤ (S.orderIsoOfFin rfl).symm y ↔ x ≤ y
@@ -499,13 +499,18 @@ noncomputable def inventory (p : X → ExtOrd) (q : Y → ExtOrd) (γ : ExtOrd) 
   insert γ ((Finset.univ.image p) ∪ (Finset.univ.image q))
 
 theorem prescribed_mem (p : X → ExtOrd) (q : Y → ExtOrd) (γ : ExtOrd) (x : X) :
-    p x ∈ inventory p q γ := by classical simp [inventory]
+    p x ∈ inventory p q γ := by classical simp only [inventory, Finset.mem_insert,
+        Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and, exists_apply_eq_apply,
+        true_or, or_true]
 
 theorem ambient_mem (p : X → ExtOrd) (q : Y → ExtOrd) (γ : ExtOrd) (y : Y) :
-    q y ∈ inventory p q γ := by classical simp [inventory]
+    q y ∈ inventory p q γ := by classical simp only [inventory, Finset.mem_insert,
+        Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and, exists_apply_eq_apply,
+        or_true]
 
 theorem cap_mem (p : X → ExtOrd) (q : Y → ExtOrd) (γ : ExtOrd) :
-    γ ∈ inventory p q γ := by classical simp [inventory]
+    γ ∈ inventory p q γ := by classical simp only [inventory, Finset.mem_insert, Finset.mem_union,
+        Finset.mem_image, Finset.mem_univ, true_and, true_or]
 
 theorem inventory_card (p : X → ExtOrd) (q : Y → ExtOrd) (γ : ExtOrd) :
     (inventory p q γ).card ≤ Fintype.card X + Fintype.card Y + 1 := by
@@ -784,9 +789,9 @@ noncomputable def value (n : ℕ) : ExtOrd := if n = 0 then ⊥ else ofOrd n
 
 @[simp] theorem value_le {a b : ℕ} : value a ≤ value b ↔ a ≤ b := by
   by_cases ha : a = 0
-  · simp [ha]
+  · simp only [ha, value_zero, bot_le, zero_le]
   by_cases hb : b = 0
-  · simp [hb, ha, le_bot_iff]
+  · simp only [hb, value_zero, le_bot_iff, value_eq_bot, ha, nonpos_iff_eq_zero]
   simp only [value, ite_eq_right ha, ite_eq_right hb, ofOrd_le_ofOrd]
   exact_mod_cast Iff.rfl
 
@@ -1567,7 +1572,7 @@ theorem flag_adjoin_old (E : Y → S) (κ : S) (hκ : ∀ d, E d < κ) (a : Opti
   | none => cases d <;> rfl
   | some a =>
     cases d with
-    | none => simp [flag, adjoin, extend, not_le_of_gt (hκ a)]
+    | none => simp only [flag, Option.map_some, adjoin, not_le_of_gt (hκ a), decide_false, extend]
     | some d => rfl
 
 theorem flag_adjoin_top (E : Y → S) (κ : S) (hκ : ∀ d, E d ≤ κ) :
@@ -1612,12 +1617,12 @@ theorem closed_extend_iff (B : Y → Y → Y → Prop) (t : Y) (z : Y → Bool)
       exact h _ _ _ hb hz
     | none =>
       cases d with
-      | none => simp [extend] at hz
+      | none => simp only [extend, Bool.false_eq_true, or_self] at hz
       | some d =>
         cases e with
         | none => exact False.elim hb
         | some e =>
-          have hd : z d = true := by simpa [extend] using hz
+          have hd : z d = true := by simpa only [extend, Bool.false_eq_true, or_false] using hz
           have he : z e = true := by
             rcases h t d e hb (Or.inl hd) with he | ht'
             · exact he
@@ -1701,7 +1706,7 @@ theorem seed_order (E : Y → S) (a : Option Y) (d e : Y) (hde : E d ≤ E e) :
       | some a =>
         simp only [flag, decide_eq_true_eq] at he ⊢
         exact hde.trans he
-    simp [BottomPattern.seed, hd, he]
+    simp only [BottomPattern.seed, hd, ↓reduceIte, he, Std.le_refl]
   · simp only [BottomPattern.seed, ite_eq_right he]
     split_ifs <;> simp
 

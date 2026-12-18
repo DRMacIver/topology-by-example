@@ -60,7 +60,7 @@ private def sIsoVal (j : ℕ) : unitInterval :=
 /-- `sIsoVal j` converges to `0` in `unitInterval`. -/
 private lemma tendsto_sIsoVal : Tendsto sIsoVal atTop (𝓝 (0 : unitInterval)) := by
   rw [tendsto_subtype_rng]
-  simpa [sIsoVal] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+  simpa only [sIsoVal, one_div, Icc.coe_zero] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
 
 /-- The convergent sequence `{0} ∪ {1 / (j + 1) | j ∈ ℕ}` inside `[0, 1]`. -/
 def convSeqSet : Set unitInterval := insert 0 (range sIsoVal)
@@ -117,7 +117,8 @@ private lemma isOpen_singleton_sIso (j : ℕ) : IsOpen ({sIso j} : Set ConvSeq) 
       · dsimp only [a]
         exact one_div_lt_one_div_of_lt (by positivity) (by linarith)
       · rcases eq_or_ne j 0 with rfl | hj
-        · simp [b]
+        · simp only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true, div_self,
+            ↓reduceIte, Nat.one_lt_ofNat, b]
         · have hjpos : (0 : ℝ) < (j : ℝ) := Nat.cast_pos.2 (Nat.pos_of_ne_zero hj)
           simp only [b, hj, ↓reduceIte]
           exact one_div_lt_one_div_of_lt hjpos (by linarith)
@@ -214,7 +215,7 @@ private def CGood : Set CantorCode :=
 private lemma isOpen_sliceU (c : CantorCode) (n : ℕ) : IsOpen (sliceU c n) := by
   have heq : sliceU c n =
       ⋃ (k : ℕ) (_ : c (n, k, false) = true), (fun x : HC ↦ (x, c, s₀)) ⁻¹' basisW k := by
-    ext x; simp [sliceU]
+    ext x; simp only [sliceU, mem_ofPred_eq, mem_iUnion, mem_preimage, exists_prop]
   rw [heq]
   exact isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦
     (isOpen_basisW k).preimage (continuous_id.prodMk (continuous_const.prodMk continuous_const))
@@ -222,7 +223,7 @@ private lemma isOpen_sliceU (c : CantorCode) (n : ℕ) : IsOpen (sliceU c n) := 
 private lemma isOpen_sliceV (c : CantorCode) (n : ℕ) : IsOpen (sliceV c n) := by
   have heq : sliceV c n =
       ⋃ (k : ℕ) (_ : c (n, k, true) = true), (fun x : HC ↦ (x, c, s₀)) ⁻¹' basisW k := by
-    ext x; simp [sliceV]
+    ext x; simp only [sliceV, mem_ofPred_eq, mem_iUnion, mem_preimage, exists_prop]
   rw [heq]
   exact isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦
     (isOpen_basisW k).preimage (continuous_id.prodMk (continuous_const.prodMk continuous_const))
@@ -260,7 +261,7 @@ private lemma isClosed_CGood : IsClosed CGood := by
   rw [heq]
   have hbit : ∀ a : ℕ × ℕ × Bool, IsOpen {c : CantorCode | c a = true} := fun a ↦ by
     have hpre : {c : CantorCode | c a = true} = (fun c : CantorCode ↦ c a) ⁻¹' {true} := by
-      ext c; simp
+      ext c; simp only [mem_ofPred_eq, mem_preimage, mem_singleton_iff]
     rw [hpre]
     exact (isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply a)
   have hpt : ∀ (x : HC) {U : Set AmbY}, IsOpen U → IsOpen {c : CantorCode | (x, c, s₀) ∈ U} :=
@@ -287,12 +288,13 @@ private lemma isClosed_XSet : IsClosed XSet := by
       ⋂ n : ℕ, ({p : HC × CantorCode | p.1 ∈ sliceU p.2 n} ∪
                 {p : HC × CantorCode | p.1 ∈ sliceV p.2 n})ᶜ := by
     ext p
-    simp [XSet, sliceL]
+    simp only [XSet, sliceL, compl_sup, mem_inter_iff, mem_compl_iff, mem_ofPred_eq, mem_preimage,
+        mem_iInter]
   rw [heq]
   have hbit : ∀ a : ℕ × ℕ × Bool, IsOpen {p : HC × CantorCode | p.2 a = true} := fun a ↦ by
     have hpre : {p : HC × CantorCode | p.2 a = true} =
         (fun p : HC × CantorCode ↦ p.2 a) ⁻¹' {true} := by
-      ext p; simp
+      ext p; simp only [mem_ofPred_eq, mem_preimage, mem_singleton_iff]
     rw [hpre]
     exact (isOpen_discrete ({true} : Set Bool)).preimage
       ((continuous_apply a).comp continuous_snd)
@@ -304,13 +306,13 @@ private lemma isClosed_XSet : IsClosed XSet := by
   · have hU : {p : HC × CantorCode | p.1 ∈ sliceU p.2 n} =
         ⋃ k : ℕ, ({p : HC × CantorCode | p.2 (n, k, false) = true} ∩
           {p : HC × CantorCode | (p.1, p.2, s₀) ∈ basisW k}) := by
-      ext p; simp [sliceU]
+      ext p; simp only [sliceU, mem_ofPred_eq, mem_iUnion, mem_inter_iff]
     rw [hU]
     exact isOpen_iUnion fun k ↦ (hbit (n, k, false)).inter (hbasis k)
   · have hV : {p : HC × CantorCode | p.1 ∈ sliceV p.2 n} =
         ⋃ k : ℕ, ({p : HC × CantorCode | p.2 (n, k, true) = true} ∩
           {p : HC × CantorCode | (p.1, p.2, s₀) ∈ basisW k}) := by
-      ext p; simp [sliceV]
+      ext p; simp only [sliceV, mem_ofPred_eq, mem_iUnion, mem_inter_iff]
     rw [hV]
     exact isOpen_iUnion fun k ↦ (hbit (n, k, true)).inter (hbasis k)
 
@@ -473,7 +475,7 @@ private def XYSet : Set AmbY :=
 private lemma isClosed_XYSet : IsClosed XYSet := by
   have heq : XYSet = {z : AmbY | z.2.2 = s₀} ∩
       (fun z : AmbY ↦ (z.1, z.2.1)) ⁻¹' XSet := by
-    ext z; simp [XYSet]
+    ext z; simp only [XYSet, mem_ofPred_eq, mem_inter_iff, mem_preimage]
   rw [heq]
   exact (isClosed_eq (continuous_snd.comp continuous_snd) continuous_const).inter
     (isClosed_XSet.preimage (continuous_fst.prodMk (continuous_fst.comp continuous_snd)))
@@ -496,7 +498,8 @@ private lemma isClosed_badLexSet (n m : ℕ) : IsClosed (badLexSet n m) := by
         (continuous_fst.prodMk ((continuous_fst.comp continuous_snd).comp continuous_snd))
     have h3 : IsClosed {p : HC × AmbY | ∀ i : Fin n, p.1 i.val = p.2.1 i.val} := by
       have heq : {p : HC × AmbY | ∀ i : Fin n, p.1 i.val = p.2.1 i.val} =
-          ⋂ i : Fin n, {p : HC × AmbY | p.1 i.val = p.2.1 i.val} := by ext p; simp
+          ⋂ i : Fin n, {p : HC × AmbY | p.1 i.val = p.2.1 i.val} := by ext p; simp only [
+              mem_ofPred_eq, mem_iInter]
       rw [heq]
       exact isClosed_iInter fun i ↦ isClosed_eq
         ((continuous_apply i.val).comp continuous_fst)
@@ -587,7 +590,7 @@ private lemma seed_hits_open {p : HC × CantorCode} {U : Set AmbY} (hUo : IsOpen
   let j := Nat.pair a R
   have hjR : R ≤ j := Nat.right_le_pair a R
   have hseed : seed j = denseAll k := by
-    simp [seed, j, a, Nat.unpair_pair]
+    simp only [seed, Nat.unpair_pair, ↓reduceIte, j, a]
   refine ⟨j, ?_⟩
   rw [hseed]
   exact hWsub (Set.mk_mem_prod hk (hR j hjR))
@@ -605,8 +608,8 @@ private lemma seed_hits_open_face {n : ℕ} {b : Bool} {p : HC × CantorCode}
   have hp_clamp : clampCoord n b p = p := by
     refine Prod.ext (funext fun k ↦ ?_) rfl
     by_cases h : k = n
-    · subst h; simp [clampCoord, hp]
-    · simp [clampCoord, h]
+    · subst h; simp only [clampCoord, update_self, hp]
+    · simp only [clampCoord, ne_eq, h, not_false_eq_true, update_of_ne]
   have hpre_o : IsOpen (clampCoord n b ⁻¹' W₁) := hW₁o.preimage (continuous_clampCoord n b)
   obtain ⟨k, hk⟩ := denseRange_denseAll.exists_mem_open hpre_o ⟨p, by simpa [hp_clamp] using hpW₁⟩
   obtain ⟨R, hR⟩ := eventually_atTop.1 (tendsto_sIso.eventually (hW₂o.mem_nhds hsW₂))
@@ -617,13 +620,18 @@ private lemma seed_hits_open_face {n : ℕ} {b : Bool} {p : HC × CantorCode}
   have hseed : seed j = clampCoord n b (denseAll k) := by
     cases b
     · have hmod : (2 * n + 1) % 2 = 1 := by omega
-      simp [seed, j, a, tag, Nat.unpair_pair, hmod]
-    · simp [seed, j, a, tag, Nat.unpair_pair]
+      simp only [seed, Bool.false_eq_true, ↓reduceIte, Nat.unpair_pair, Nat.add_eq_zero_iff,
+          mul_eq_zero, OfNat.ofNat_ne_zero, false_or, one_ne_zero, and_false, hmod,
+          add_tsub_cancel_right, ne_eq, not_false_eq_true, mul_div_cancel_left₀, j, a, tag]
+    · simp only [seed, ↓reduceIte, Nat.unpair_pair, Nat.add_eq_zero_iff, mul_eq_zero,
+        OfNat.ofNat_ne_zero, false_or, and_false, Nat.add_mod_right, Nat.mul_mod_right,
+        zero_ne_one, add_tsub_cancel_right, ne_eq, not_false_eq_true, mul_div_cancel_left₀, j, a,
+        tag]
   refine ⟨j, ?_, ?_⟩
   · rw [hseed]
     exact hWsub (Set.mk_mem_prod hk (hR j hjR))
   · rw [hseed]
-    simp [clampCoord]
+    simp only [clampCoord, update_self]
 
 /-- The countable set of isolated seed points in `AmbY`. -/
 private def D_iso : Set AmbY :=
@@ -708,16 +716,20 @@ private def zeroCode : CantorCode := fun _ ↦ false
 
 private lemma zeroCode_mem_CGood : zeroCode ∈ CGood := by
   intro n
-  have hU : sliceU zeroCode n = ∅ := by ext x; simp [sliceU, zeroCode]
-  have hV : sliceV zeroCode n = ∅ := by ext x; simp [sliceV, zeroCode]
-  simp [hU, hV]
+  have hU : sliceU zeroCode n = ∅ := by ext x; simp only [sliceU, zeroCode, Bool.false_eq_true,
+      false_and, exists_const, ofPred_false, mem_empty_iff_false]
+  have hV : sliceV zeroCode n = ∅ := by ext x; simp only [sliceV, zeroCode, Bool.false_eq_true,
+      false_and, exists_const, ofPred_false, mem_empty_iff_false]
+  simp only [hU, hV, disjoint_self, bot_eq_empty, empty_disjoint, and_self]
 
 private lemma zeroPt_mem_M₀ : ((fun _ ↦ 0 : HC), zeroCode, s₀) ∈ M₀ := by
   refine ⟨rfl, zeroCode_mem_CGood, ?_, fun y _ n _ ↦ (y n).property.1⟩
   refine mem_iInter.2 fun n ↦ ?_
-  have hU : sliceU zeroCode n = ∅ := by ext x; simp [sliceU, zeroCode]
-  have hV : sliceV zeroCode n = ∅ := by ext x; simp [sliceV, zeroCode]
-  simp [sliceL, hU, hV]
+  have hU : sliceU zeroCode n = ∅ := by ext x; simp only [sliceU, zeroCode, Bool.false_eq_true,
+      false_and, exists_const, ofPred_false, mem_empty_iff_false]
+  have hV : sliceV zeroCode n = ∅ := by ext x; simp only [sliceV, zeroCode, Bool.false_eq_true,
+      false_and, exists_const, ofPred_false, mem_empty_iff_false]
+  simp only [sliceL, hU, hV, Std.le_refl, sup_of_le_left, compl_empty, mem_univ]
 
 /-- Extending disjoint open sets of a subspace to disjoint open sets of a completely normal
 space. -/
@@ -773,10 +785,16 @@ private lemma not_rigid_of_two_isolated {X : Type*} [TopologicalSpace X] [T1Spac
         (W \ {a, b}) ∪ (if b ∈ W then {a} else ∅) ∪ (if a ∈ W then {b} else ∅) := by
       ext z
       by_cases hza : z = a
-      · subst hza; simp [hab]
+      · subst hza; simp only [mem_preimage, Equiv.swap_apply_left, mem_union, Set.mem_sdiff,
+          mem_insert_iff, mem_singleton_iff, hab, or_false, not_true_eq_false, and_false,
+          mem_ite_empty_right, and_true, false_or]
       · by_cases hzb : z = b
-        · subst hzb; simp [hab.symm]
-        · simp [Equiv.swap_apply_of_ne_of_ne hza hzb, hza, hzb]
+        · subst hzb; simp only [mem_preimage, Equiv.swap_apply_right, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hab.symm, mem_singleton_iff, or_true, not_true_eq_false, and_false,
+            mem_ite_empty_right, or_self, and_true, false_or]
+        · simp only [mem_preimage, Equiv.swap_apply_of_ne_of_ne hza hzb, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hza, mem_singleton_iff, hzb, or_self, not_false_eq_true, and_true,
+            mem_ite_empty_right, and_false, or_false]
     rw [hpre]
     have h1 : IsOpen (W \ {a, b}) := hWo.sdiff (isClosed_singleton.union isClosed_singleton)
     have h2 : IsOpen (if b ∈ W then ({a} : Set X) else ∅) := by
@@ -804,7 +822,7 @@ private lemma not_cdh_of_countable_dense_isolated {X : Type*} [TopologicalSpace 
   have hp_img : p ∈ h '' D := hh.symm ▸ mem_insert p D
   obtain ⟨q, hqD, hqp⟩ := hp_img
   have hopen : IsOpen ({p} : Set X) := by
-    have himg : h '' {q} = {p} := by simp [hqp]
+    have himg : h '' {q} = {p} := by simp only [image_singleton, hqp]
     rw [← himg]
     exact h.isOpenMap _ (hDiso q hqD)
   exact hp hopen
@@ -1214,7 +1232,7 @@ private lemma injective_embY : Injective embY := by
       have hk := congrFun h (2 * m + 2)
       have hmod : (2 * m) % 2 = 0 := by omega
       have hdiv : (2 * m) / 2 = m := by omega
-      simpa [embY, hmod, hdiv] using hk
+      simpa only [embY, hmod, ↓reduceIte, hdiv] using hk
   · obtain ⟨m, rfl⟩ := codeDecode_surjective a
     have hk := congrFun h (2 * m + 1 + 2)
     have hmod : (2 * m + 1) % 2 ≠ 0 := by omega
@@ -1222,8 +1240,8 @@ private lemma injective_embY : Injective embY := by
     simp only [embY, hmod, ↓reduceIte, hdiv] at hk
     cases h1 : z₁.2.1 (codeDecode m) <;> cases h2 : z₂.2.1 (codeDecode m)
     · rfl
-    · simp [h1, h2] at hk
-    · simp [h1, h2] at hk
+    · simp only [h1, Bool.false_eq_true, ↓reduceIte, h2, zero_ne_one] at hk
+    · simp only [h1, ↓reduceIte, h2, Bool.false_eq_true, one_ne_zero] at hk
     · rfl
   · exact Subtype.ext (congrFun h 1)
 
@@ -1547,10 +1565,10 @@ theorem polCompactum_weaklyInfiniteDimensional : WeaklyInfiniteDimensionalSpace 
           have hd2 : lelekD n x₂ = 0 := lelekD_eq_zero_of_mem_remExhaust hx₂ hge
           have h1 : p₁.val.val.2 n = 0 := by
             rw [← hpx₁]; apply Subtype.ext; change (lelekD n x₁ : ℝ) * (x₁ n : ℝ) = 0
-            simp [hd1]
+            simp only [hd1, Icc.coe_zero, zero_mul]
           have h2 : p₂.val.val.2 n = 0 := by
             rw [← hpx₂]; apply Subtype.ext; change (lelekD n x₂ : ℝ) * (x₂ n : ℝ) = 0
-            simp [hd2]
+            simp only [hd2, Icc.coe_zero, zero_mul]
           exact h1.trans h2.symm
     have hproj_emb : Topology.IsEmbedding proj :=
       (hproj_cont.isClosedEmbedding hproj_inj).isEmbedding
@@ -1847,7 +1865,8 @@ theorem polCompactum_not_totallyPathDisconnected : ¬TotallyPathDisconnectedSpac
     congrArg (fun q : PolCompactum ↦ (q.val.2 0 : ℝ)) heq
   change ((lelekD 0 (embY (γY 0)) : ℝ) * ((embY (γY 0) 0) : ℝ)) =
     ((lelekD 0 (embY (γY 1)) : ℝ) * ((embY (γY 1) 0) : ℝ)) at hcoord
-  simp [lelekD, embY, γY] at hcoord
+  simp only [lelekD, Icc.coe_one, embY, ↓reduceIte, Icc.coe_zero, mul_zero, mul_one, zero_ne_one,
+      γY] at hcoord
 
 /-- `PolCompactum` is not homogeneous. -/
 theorem polCompactum_not_homogeneous : ¬HomogeneousSpace PolCompactum := fun _ ↦ by

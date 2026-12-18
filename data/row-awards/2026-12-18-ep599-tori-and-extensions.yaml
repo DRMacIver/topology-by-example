@@ -1,0 +1,18 @@
+id: 2026-12-18-ep599-tori-and-extensions
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-fans-and-wedges
+head_snapshot: 2026-12-18-ep599-tori-and-extensions
+delta_bits_mature: 0.507708
+delta_bits_cooldown: 0.0
+points: 1523
+waived: false
+notes: >-
+  Finite projections detect homology classes of products of circles. Closed
+  embeddings and dense sets give dimension obstructions. Neighbourhood
+  fibres constrain homeomorphism groups, compact subsets and injective paths.
+  The remaining results concern D-spaces and principal ultrafilters.

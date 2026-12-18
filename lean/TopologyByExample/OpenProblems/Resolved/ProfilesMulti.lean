@@ -171,7 +171,7 @@ instance instTopologicalSpace : TopologicalSpace BetaCofinite where
     · have heq : {u : Ultrafilter ℕ | BetaCofinite.mk (some u) ∈ ⋃₀ S} =
           ⋃ U ∈ S, {u : Ultrafilter ℕ | BetaCofinite.mk (some u) ∈ U} := by
         ext u
-        simp
+        simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [heq]
       exact isOpen_biUnion fun U hUS ↦ (hS U hUS).1
     · obtain ⟨U, hUS, hU⟩ := mem_sUnion.mp h
@@ -190,17 +190,17 @@ theorem isOpenEmbedding_ofBeta : IsOpenEmbedding ofBeta := by
         ?_⟩
       · convert hVo using 1
         ext u
-        simp [ofBeta]
+        simp only [ofBeta, mem_image, mk.injEq, Option.some.injEq, exists_eq_right, ofPred_mem_eq]
       · ext u
-        simp [ofBeta]
+        simp only [ofBeta, mem_preimage, mem_image, mk.injEq, Option.some.injEq, exists_eq_right]
     · rintro ⟨U, hUo, rfl⟩
       exact hUo.1
   · refine ⟨?_, fun h ↦ ?_⟩
     · convert isOpen_univ using 1
       ext u
-      simp [ofBeta]
+      simp only [mem_range, ofBeta, mk.injEq, Option.some.injEq, exists_eq, ofPred_true, mem_univ]
     · rcases h with ⟨u, hu⟩
-      simp [ofBeta] at hu
+      simp only [ofBeta, mk.injEq, reduceCtorEq] at hu
 
 theorem containsBetaNat : ContainsBetaNat BetaCofinite :=
   ⟨ofBeta, isOpenEmbedding_ofBeta.isEmbedding⟩
@@ -212,13 +212,14 @@ instance instT1Space : T1Space BetaCofinite := by
   · refine ⟨?_, fun h ↦ False.elim (h rfl)⟩
     convert isOpen_univ using 1
     ext u
-    simp
+    simp only [mem_compl_iff, mem_singleton_iff, mk.injEq, reduceCtorEq, not_false_eq_true,
+        ofPred_true, mem_univ]
   · refine ⟨?_, fun _ ↦ ?_⟩
     · have heq : {v : Ultrafilter ℕ |
           BetaCofinite.mk (some v) ∈ ({BetaCofinite.mk (some u)} : Set BetaCofinite)ᶜ} =
           ({u} : Set (Ultrafilter ℕ))ᶜ := by
         ext v
-        simp
+        simp only [mem_compl_iff, mem_singleton_iff, mk.injEq, Option.some.injEq, mem_ofPred_eq]
       rw [heq]
       exact isClosed_singleton.isOpen_compl
     · have hsub : {v : Ultrafilter ℕ |
@@ -305,7 +306,7 @@ instance instSeqCompactSpace : SeqCompactSpace BetaCofinite := by
       | zero =>
         have hi0 : i = 0 := Nat.eq_zero_of_le_zero hij
         subst hi0
-        simp [build, φ]
+        simp only [gt_iff_lt, Nat.rec_zero, Finset.mem_singleton, build, φ]
       | succ j ih =>
         rcases eq_or_lt_of_le hij with rfl | hlt
         · exact Finset.mem_insert_self _ _
@@ -392,7 +393,7 @@ theorem totallyPathDisconnectedSpace : TotallyPathDisconnectedSpace BetaCofinite
       have htend_X : Tendsto (fun n ↦ γ (seq n)) atTop (𝓝 (ofBeta u)) := by
         have h1 : Tendsto (γ ∘ seq) atTop (𝓝 (γ t)) :=
           γ.continuous.continuousAt.tendsto.comp htend_I
-        simpa [Function.comp_def, show γ t = ofBeta u from ht] using h1
+        simpa only [Function.comp_def, show γ t = ofBeta u from ht] using h1
       obtain ⟨n, hn⟩ := (eventually_eq_of_tendsto_ofBeta htend_X).exists
       exact hne_u n hn
     rcases x with ⟨_ | u⟩
@@ -439,7 +440,7 @@ theorem op10569 : ¬ Curated100Frontier10569 := by
       hkc2.kc.isClosed_of_isCompact _ (hs.prod isCompact_singleton)
     have heq : s = (fun x : X ↦ (x, x₀)) ⁻¹' (s ×ˢ ({x₀} : Set X)) := by
       ext x
-      simp
+      simp only [mem_singleton_iff, mk_preimage_prod_left]
     rw [heq]
     exact hprod.preimage (continuous_id.prodMk continuous_const)⟩
   exact not_containsBetaNat_of_kcSpace_seqCompactSpace ⟨e, he⟩
@@ -993,7 +994,7 @@ def blockEquiv (n : ℕ) : block n ≃ (ℕ → Bool) where
   toFun x k := decide (x.val.val (k + n) = 1)
   invFun b :=
     ⟨⟨fun k ↦ if k < n then 0 else if b (k - n) then 1 else 2⟩,
-      ⟨fun k hk ↦ by simp [hk], fun k hk ↦ by
+      ⟨fun k hk ↦ by simp only [hk, ↓reduceIte], fun k hk ↦ by
         have hnot : ¬ k < n := not_lt.mpr hk
         simp only [hnot, ↓reduceIte]
         cases b (k - n) <;> simp⟩⟩
@@ -1008,15 +1009,15 @@ def blockEquiv (n : ℕ) : block n ≃ (ℕ → Bool) where
         funext k
         by_cases hk : k < n
         · have h0 : f k = 0 := hx.1 k hk
-          simp [hk, h0]
+          simp only [hk, ↓reduceIte, h0]
         · have hge : n ≤ k := not_lt.mp hk
           have hsub : k - n + n = k := Nat.sub_add_cancel hge
           simp only [hk, ↓reduceIte, hsub]
           rcases hx.2 k hge with h1 | h2
           · change f k = 1 at h1
-            simp [h1]
+            simp only [h1, decide_true, ↓reduceIte]
           · change f k = 2 at h2
-            simp [h2]
+            simp only [h2, OfNat.ofNat_ne_one, decide_false, Bool.false_eq_true, ↓reduceIte]
   right_inv b := by
     funext k
     have hnot : ¬ k + n < n := by omega
@@ -1082,7 +1083,7 @@ theorem dense_denseSet_diff_zero : Dense (denseSet \ {zeroPt}) := by
       rcases hW with hV | ⟨S, rfl⟩
       · exact ⟨W, ∅, hV, hxW, fun y hy ↦ hy.1⟩
       · exact ⟨univ, {S}, @isOpen_univ _ baireTop, mem_univ x, fun y hy ↦ by
-          simpa using hy.2⟩
+          simpa only [Finset.mem_singleton, iInter_iInter_eq_left] using hy.2⟩
     | univ => exact ⟨univ, ∅, @isOpen_univ _ baireTop, mem_univ x, fun _ _ ↦ mem_univ _⟩
     | inter A B _ _ ihA ihB =>
       obtain ⟨V₁, 𝒮₁, hV₁, hx₁, hsub₁⟩ := ihA hxW.1
@@ -1105,13 +1106,13 @@ theorem dense_denseSet_diff_zero : Dense (denseSet \ {zeroPt}) := by
   let y : IndepBaire := ⟨fun k ↦ if k ≤ N then x.val k else if k = N + 1 then 1 else 0⟩
   have hyV : y.val ∈ W := ht_sub fun i hi ↦ by
     have hiN : i ≤ N := hN hi
-    have heq : y.val i = x.val i := by simp [y, hiN]
+    have heq : y.val i = x.val i := by simp only [hiN, ↓reduceIte, y]
     rw [heq]
     exact mem_of_mem_nhds (ht_mem i)
   have hy_dense : y ∈ denseSet := eventually_atTop.mpr ⟨N + 2, fun k hk ↦ by
     have h1 : ¬ k ≤ N := by omega
     have h2 : k ≠ N + 1 := by omega
-    simp [y, h1, h2]⟩
+    simp only [h1, ↓reduceIte, h2, y]⟩
   have hy_ne : y ≠ zeroPt := fun heq ↦ by
     have h1 := congrArg (fun z : IndepBaire ↦ z.val (N + 1)) heq
     have hnot : ¬ N + 1 ≤ N := by omega
@@ -1187,7 +1188,7 @@ private theorem exists_block_finset_of_isOpen {U : Set IndepBaire} (hUo : IsOpen
       rcases hW with hV | ⟨S, rfl⟩
       · exact ⟨W, ∅, hV, h0W, fun y hy ↦ hy.1⟩
       · exact ⟨univ, {S}, @isOpen_univ _ baireTop, mem_univ _, fun y hy ↦ by
-          simpa using hy.2⟩
+          simpa only [Finset.mem_singleton, iInter_iInter_eq_left] using hy.2⟩
     | univ => exact ⟨univ, ∅, @isOpen_univ _ baireTop, mem_univ _, fun _ _ ↦ mem_univ _⟩
     | inter A B _ _ ihA ihB =>
       obtain ⟨V₁, 𝒮₁, hV₁, h0₁, hsub₁⟩ := ihA h0W.1
@@ -1235,7 +1236,7 @@ theorem not_weightAtMostContinuum : ¬ WeightAtMostContinuum IndepBaire := by
     refine mem_iUnion.2 ⟨⟨b, hbB⟩, ?_⟩
     by_contra hT
     obtain ⟨p, hp, hpT⟩ := IndependentFamilySpace.exists_mem_basicSet_notMem (𝒮 b) (T := T)
-      (by simpa using hT)
+      (by simpa only [SetLike.mem_coe] using hT)
     have hmem : (blockChart (N b) p).val ∈ refSet T := hbT (h𝒮 b hbB h0b p hp)
     rcases hmem with hnotb | hmem_b
     · exact hnotb (mem_iUnion.mpr ⟨N b, (blockChart (N b) p).property⟩)
@@ -1280,7 +1281,7 @@ private theorem not_isCountablyGenerated_nhds_zero : ¬ (𝓝 zeroPt).IsCountabl
     refine mem_iUnion.mpr ⟨k, ?_⟩
     by_contra hT
     obtain ⟨p, hp, hpT⟩ := IndependentFamilySpace.exists_mem_basicSet_notMem (𝒮 k) (T := T)
-      (by simpa using hT)
+      (by simpa only [SetLike.mem_coe] using hT)
     have hmem : (blockChart (N k) p).val ∈ refSet T := hkT (h𝒮 k p hp)
     rcases hmem with hnotb | hmem_b
     · exact hnotb (mem_iUnion.mpr ⟨N k, (blockChart (N k) p).property⟩)
@@ -1379,7 +1380,7 @@ private theorem isCountablyGenerated_nhds_of_mem_denseSet {d : IndepBaire}
         have heq : {f : ℕ → ℕ | ∀ k < n, f k = d.val k} =
             ⋂ k ∈ Finset.range n, (fun f : ℕ → ℕ ↦ f k) ⁻¹' {d.val k} := by
           ext f
-          simp
+          simp only [mem_ofPred_eq, Finset.mem_range, mem_iInter, mem_preimage, mem_singleton_iff]
         rw [heq]
         exact isOpen_biInter_finset fun k _ ↦
           (isOpen_discrete ({d.val k} : Set ℕ)).preimage (continuous_apply k)
@@ -1394,7 +1395,8 @@ theorem not_cdh : ¬ CountableDenseHomogeneousSpace IndepBaire := by
   have h0mem : zeroPt ∈ denseSet := eventually_atTop.mpr ⟨0, fun _ _ ↦ rfl⟩
   have hh0 : h zeroPt ∈ denseSet \ {zeroPt} := hh ▸ mem_image_of_mem h h0mem
   have _ : (𝓝 (h zeroPt)).IsCountablyGenerated := isCountablyGenerated_nhds_of_mem_denseSet hh0
-  have hmap : Filter.map h.symm (𝓝 (h zeroPt)) = 𝓝 zeroPt := by simp
+  have hmap : Filter.map h.symm (𝓝 (h zeroPt)) = 𝓝 zeroPt := by simp only [Homeomorph.map_nhds_eq,
+      Homeomorph.symm_apply_apply]
   have hcg0 : (𝓝 zeroPt).IsCountablyGenerated := hmap ▸ inferInstance
   exact not_isCountablyGenerated_nhds_zero hcg0
 
@@ -1413,7 +1415,7 @@ noncomputable def denseAddSubgroup : AddSubgroup (Set ℝ → ZMod 2) where
   zero_mem' := ⟨⟨∅, ∅⟩, by
     classical
     funext S
-    simp [traceIndicator]⟩
+    simp only [traceIndicator, Finset.filter_empty, Finset.notMem_empty, ↓reduceIte, Pi.zero_apply]⟩
   add_mem' := by
     classical
     rintro _ _ ⟨p₁, rfl⟩ ⟨p₂, rfl⟩
@@ -1433,7 +1435,7 @@ noncomputable def denseAddSubgroup : AddSubgroup (Set ℝ → ZMod 2) where
       tauto
     have hiff : F.filter (· ∈ S) ∈ g ↔
         ((p₁.support.filter (· ∈ S) ∈ p₁.traces) ≠ (p₂.support.filter (· ∈ S) ∈ p₂.traces)) := by
-      simp [g, hpow, hf1, hf2]
+      simp only [ne_eq, eq_iff_iff, Finset.mem_filter, hpow, hf1, hf2, true_and, g]
     have h11 : (1 : ZMod 2) + 1 = 0 := by decide
     by_cases h1 : p₁.support.filter (· ∈ S) ∈ p₁.traces <;>
       by_cases h2 : p₂.support.filter (· ∈ S) ∈ p₂.traces <;>
@@ -1480,7 +1482,7 @@ theorem homogeneousSpace : HomogeneousSpace DenseGroupTwoPowC := by
   have _ : IsTopologicalAddGroup (Set ℝ → ZMod 2) := inferInstance
   have _ : IsTopologicalAddGroup DenseGroupTwoPowC := inferInstance
   refine ⟨fun x y ↦ ?_⟩
-  exact ⟨Homeomorph.addRight (y - x), by simp⟩
+  exact ⟨Homeomorph.addRight (y - x), by simp only [Homeomorph.coe_addRight, add_sub_cancel]⟩
 
 theorem mk_eq_continuum : #DenseGroupTwoPowC = 𝔠 := by
   apply le_antisymm
@@ -1494,9 +1496,11 @@ theorem mk_eq_continuum : #DenseGroupTwoPowC = 𝔠 := by
       have hval := congrArg (fun f : DenseGroupTwoPowC ↦ f.val {r₁}) heq
       by_contra hne
       have h1 : traceIndicator ⟨{r₁}, {{r₁}}⟩ {r₁} = 1 := by
-        simp [traceIndicator]
+        simp only [traceIndicator, mem_singleton_iff, Finset.mem_singleton, Finset.filter_eq_self,
+            imp_self, implies_true, ↓reduceIte]
       have h2 : traceIndicator ⟨{r₂}, {{r₂}}⟩ {r₁} = 0 := by
-        simp [traceIndicator, Ne.symm hne]
+        simp only [traceIndicator, mem_singleton_iff, Finset.mem_singleton, Finset.filter_eq_self,
+            forall_eq, Ne.symm hne, ↓reduceIte]
       change traceIndicator ⟨{r₁}, {{r₁}}⟩ {r₁} = traceIndicator ⟨{r₂}, {{r₂}}⟩ {r₁} at hval
       rw [h1, h2] at hval
       exact absurd hval (by decide)
@@ -1522,8 +1526,8 @@ private theorem exists_mem_vanish_and_one (𝒮 : Finset (Set ℝ)) {T : Set ℝ
       have hiff : x S hS ∈ F.filter (· ∈ S) ↔ x S hS ∈ A_T := by rw [heq]
       simp only [A_T, Finset.mem_filter, hmemF, true_and] at hiff
       exact hx S hS hiff.symm
-    simp [traceIndicator, p, hneq]
-  · simp [traceIndicator, p, A_T]
+    simp only [traceIndicator, Finset.mem_singleton, hneq, ↓reduceIte, p]
+  · simp only [traceIndicator, Finset.mem_singleton, ↓reduceIte, A_T, p]
 
 theorem not_weightAtMostContinuum : ¬ WeightAtMostContinuum DenseGroupTwoPowC := by
   classical
@@ -2091,7 +2095,7 @@ theorem normalSpace_of_countable_regular {X : Type*} [TopologicalSpace X]
       have hcl : IsClosed (⋃ k ≤ n, closure (V k)) := by
         have heq : (⋃ k ≤ n, closure (V k)) = ⋃ k ∈ Finset.Iic n, closure (V k) := by
           ext x
-          simp
+          simp only [mem_iUnion, exists_prop, Finset.mem_Iic]
         rw [heq]
         exact isClosed_biUnion_finset fun _ _ ↦ isClosed_closure
       exact (hUo n).sdiff hcl
@@ -2099,7 +2103,7 @@ theorem normalSpace_of_countable_regular {X : Type*} [TopologicalSpace X]
       have hcl : IsClosed (⋃ k ≤ n, closure (U k)) := by
         have heq : (⋃ k ≤ n, closure (U k)) = ⋃ k ∈ Finset.Iic n, closure (U k) := by
           ext x
-          simp
+          simp only [mem_iUnion, exists_prop, Finset.mem_Iic]
         rw [heq]
         exact isClosed_biUnion_finset fun _ _ ↦ isClosed_closure
       exact (hVo n).sdiff hcl
@@ -2151,7 +2155,7 @@ theorem paracompactSpace_of_countable_regular {X : Type} [TopologicalSpace X]
       have hcl : IsClosed (⋃ k < n, closure (W k)) := by
         have heq : (⋃ k < n, closure (W k)) = ⋃ k ∈ Finset.range n, closure (W k) := by
           ext x
-          simp
+          simp only [mem_iUnion, exists_prop, Finset.mem_range]
         rw [heq]
         exact isClosed_biUnion_finset fun _ _ ↦ isClosed_closure
       exact (hu (idx n)).sdiff hcl
@@ -2461,7 +2465,7 @@ private theorem paracompactSpace_of_hereditarilyParacompactSpace {X : Type*} [To
     · intro x
       obtain ⟨U, hU, hfin⟩ := htlf (e.symm x)
       have hmem : e '' U ∈ 𝓝 x := by
-        simpa using e.isOpenMap.image_mem_nhds hU
+        simpa only [Homeomorph.apply_symm_apply] using e.isOpenMap.image_mem_nhds hU
       refine ⟨e '' U, hmem, ?_⟩
       refine hfin.subset fun b hb ↦ ?_
       obtain ⟨y, hy1, hy2⟩ := hb
@@ -2479,7 +2483,8 @@ private theorem hereditarilyParacompactSpace_of_discrete {X : Type*} [Topologica
   refine ⟨fun s ↦ ⟨fun α u _ hcov ↦ ?_⟩⟩
   refine ⟨s, fun x ↦ {x}, fun _ ↦ isOpen_discrete _, ?_, ?_, fun x ↦ ?_⟩
   · ext x
-    simp
+    simp only [iUnion_coe_set, mem_iUnion, mem_singleton_iff, exists_eq_subtype_mk_iff, exists_eq',
+        mem_univ]
   · intro x
     refine ⟨{x}, (isOpen_discrete ({x} : Set s)).mem_nhds rfl,
       (finite_singleton x).subset fun y hy ↦ ?_⟩
@@ -2950,7 +2955,7 @@ private theorem isCoveringMap_opit_iff_pearl {X Y : Type*}
         exact congrArg Subtype.val (h.symm_apply_apply ⟨z, hz⟩)
       right_inv := fun u ↦ by
         change (h (h.symm (u, i))).1 = u
-        simp
+        simp only [Homeomorph.apply_symm_apply]
       continuous_toFun := continuous_fst.comp (h.continuous.comp (continuous_inclusion hsubV))
       continuous_invFun := Continuous.subtype_mk
         (continuous_subtypeVal.comp
@@ -3067,7 +3072,7 @@ private theorem isInverselyCompact_pearl_iff_opit {X : Type} [TopologicalSpace X
     · have hpK' : p Kᶜ = K := by
         rcases hp Kᶜ ⟨K, hKF, rfl⟩ with h1 | h2
         · exact (hpK h1).elim
-        · simpa [compl_compl] using h2
+        · simpa only [compl_compl] using h2
       have hxKc : x ∈ Kᶜ := mem_iInter₂.mp hxB K ⟨hKF, hUF, hpK⟩
       rw [hpK'] at hxp
       exact hxKc hxp
@@ -3568,7 +3573,7 @@ theorem op4276_iff_op1307 :
         intro hmem
         apply q.property
         have := (stoneCechHomeomorph_mem_range icoZeroOneHomeomorphIciZero (eβ.symm q.val)).mpr hmem
-        simpa [eβ] using this⟩
+        simpa only [mem_range, Subtype.exists, mem_Ici, Homeomorph.apply_symm_apply, eβ] using this⟩
       left_inv := fun p ↦ Subtype.ext (eβ.symm_apply_apply p.val)
       right_inv := fun q ↦ Subtype.ext (eβ.apply_symm_apply q.val)
       continuous_toFun := by exact (eβ.continuous.comp continuous_subtypeVal).subtype_mk _
@@ -3644,7 +3649,8 @@ private theorem card_eq_two_iff_exists_pair {α : Type} (A : Set α) :
     (#A = (2 : Cardinal.{0})) ↔ ∃ p q : α, p ≠ q ∧ A = {p, q} := by
   constructor
   · intro hcard
-    have h2 : #A = #(Fin 2) := by simpa using hcard
+    have h2 : #A = #(Fin 2) := by simpa only [Cardinal.mk_fintype, Fintype.card_fin,
+        Nat.cast_ofNat] using hcard
     obtain ⟨e⟩ := Cardinal.eq.mp h2
     refine ⟨(e.symm 0).val, (e.symm 1).val, ?_, ?_⟩
     · intro heq
@@ -3674,15 +3680,15 @@ private theorem card_eq_two_iff_exists_pair {α : Type} (A : Set α) :
         invFun := fun i ↦ if i = 0 then ⟨p, Or.inl rfl⟩ else ⟨q, Or.inr rfl⟩
         left_inv := fun ⟨x, hx⟩ ↦ by
           rcases hx with rfl | rfl
-          · simp
-          · simp [hpq.symm]
+          · simp only [↓reduceIte, Fin.isValue]
+          · simp only [hpq.symm, ↓reduceIte, Fin.isValue, one_ne_zero]
         right_inv := fun i ↦ by
           rcases i with ⟨k, hk⟩
           interval_cases k
-          · simp
-          · simp [hpq.symm] }
+          · simp only [Fin.zero_eta, Fin.isValue, ↓reduceIte]
+          · simp only [Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte, hpq.symm] }
     rw [Cardinal.mk_congr e]
-    simp
+    simp only [Cardinal.mk_fintype, Fintype.card_fin, Nat.cast_ofNat]
 
 /-- `TBE-OP-0174` is equivalent to `TBE-OP-0045`. -/
 theorem op0174_iff_op0045 :

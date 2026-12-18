@@ -264,7 +264,8 @@ theorem IsNPerfect.splitting {S : Set (Fin n → X)} (hS : IsNPerfect S) (hne : 
       rw [eventually_all]
       intro j
       have : Tendsto (fun r : ℝ => 3 * r) (𝓝[>] 0) (𝓝 0) := by
-        simpa using ((continuous_const_mul (3 : ℝ)).tendsto 0).mono_left nhdsWithin_le_nhds
+        simpa only [
+            mul_zero] using ((continuous_const_mul (3 : ℝ)).tendsto 0).mono_left nhdsWithin_le_nhds
       exact this.eventually (gt_mem_nhds (hpos i j))
   obtain ⟨r, hr, hrε, hrd⟩ := hev.exists
   obtain ⟨P0, N0, sub0, ball0⟩ := hS.closure_ball_inter hp hr
@@ -314,12 +315,12 @@ theorem IsNPerfect.exists_nat_bool_coordDisjoint [CompleteSpace X] {C : Set (Fin
   have hdiam : VanishingDiam D := by
     intro x
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu
-    · simp
+    · simp only [zero_le, eventually_atTop, implies_true, exists_const]
     rw [eventually_atTop]
     refine ⟨1, fun m (hm : 1 ≤ m) => ?_⟩
     rw [Nat.one_le_iff_ne_zero] at hm
     rcases Nat.exists_eq_succ_of_ne_zero hm with ⟨n, rfl⟩
-    dsimp
+    dsimp only [Nat.succ_eq_add_one, PiNat.res_succ]
     cases x n
     · convert (h0 _ _ _).2.2.2
       rw [PiNat.res_length]
@@ -339,7 +340,7 @@ theorem IsNPerfect.exists_nat_bool_coordDisjoint [CompleteSpace X] {C : Set (Fin
   apply PiNat.res_injective
   ext k : 1
   induction k with
-  | zero => simp
+  | zero => simp only [PiNat.res_zero]
   | succ k ih =>
     simp only [PiNat.res_succ, List.cons.injEq]
     refine ⟨?_, ih⟩
@@ -544,7 +545,7 @@ theorem bddAbove_supTerm (x : ℕ → Bool) : BddAbove (range (supTerm x)) :=
 def sup01 (x : ℕ → Bool) : ℝ := ⨆ n, supTerm x n
 
 theorem le_sup01 {x : ℕ → Bool} {n : ℕ} (h : x n = true) : rat01 n ≤ sup01 x :=
-  le_ciSup_of_le (bddAbove_supTerm x) n (by simp [supTerm, h])
+  le_ciSup_of_le (bddAbove_supTerm x) n (by simp only [supTerm, h, ↓reduceIte, Std.le_refl])
 
 theorem sup01_nonneg (x : ℕ → Bool) : 0 ≤ sup01 x :=
   le_ciSup_of_le (bddAbove_supTerm x) 0 (supTerm_nonneg x 0)
@@ -575,9 +576,9 @@ theorem sup01_update_true (x : ℕ → Bool) (n : ℕ) :
     · exact le_max_right _ _
     · rw [Function.update_of_ne hmn] at hm
       exact (le_sup01 hm).trans (le_max_left _ _)
-  · refine max_le (sup01_mono fun m hm => ?_) (le_sup01 (by simp))
+  · refine max_le (sup01_mono fun m hm => ?_) (le_sup01 (by simp only [Function.update_self]))
     rcases eq_or_ne m n with rfl | hmn
-    · simp
+    · simp only [Function.update_self]
     · rwa [Function.update_of_ne hmn]
 
 theorem lowerSemicontinuous_sup01 : LowerSemicontinuous sup01 := by
@@ -825,7 +826,7 @@ def agreeOff (P : Set ℕ) (y : ℕ → Bool) : Set (ℕ → Bool) := {z | ∀ n
 
 theorem isClosed_agreeOff (P : Set ℕ) (y : ℕ → Bool) : IsClosed (agreeOff P y) := by
   have : agreeOff P y = ⋂ n ∈ Pᶜ, {z : ℕ → Bool | z n = y n} := by
-    ext z; simp [agreeOff]
+    ext z; simp only [agreeOff, mem_ofPred_eq, mem_compl_iff, mem_iInter]
   rw [this]
   exact isClosed_biInter fun n _ => isClosed_eq (continuous_apply n) continuous_const
 
@@ -838,7 +839,7 @@ def fillOff (P : Set ℕ) (y : ℕ → Bool) (π : ℕ → Bool) : ℕ → Bool 
 
 theorem fillOff_mem (P : Set ℕ) (y π : ℕ → Bool) : fillOff P y π ∈ agreeOff P y := by
   intro n hn
-  simp [fillOff, hn]
+  simp only [fillOff, hn, ↓reduceIte]
 
 theorem fillOff_injective {P : Set ℕ} (hP : P.Infinite) (y : ℕ → Bool) :
     Function.Injective (fillOff P y) := by
@@ -950,7 +951,7 @@ def chainLim (y₀ : Good W P z₀ b) : ℕ → Bool :=
 theorem chainLim_eq_true (y₀ : Good W P z₀ b) (n : ℕ) :
     chainLim W P z₀ b y₀ n = true ↔ ∃ j, (chain W P z₀ b y₀ j).val n = true := by
   classical
-  simp [chainLim]
+  simp only [chainLim, decide_eq_true_eq]
 
 theorem below_chainLim (y₀ : Good W P z₀ b) (j : ℕ) :
     Below (chain W P z₀ b y₀ j).val (chainLim W P z₀ b y₀) :=
@@ -965,7 +966,7 @@ theorem eventually_chain_apply (y₀ : Good W P z₀ b) (n : ℕ) :
     exact ((chainLim_eq_true W P z₀ b y₀ n).mpr ⟨j₀, hj₀⟩).symm
   · refine Eventually.of_forall fun j => ?_
     have h1 : (chain W P z₀ b y₀ j).val n = false := by
-      push Not at h; simpa using h j
+      push Not at h; simpa only [ne_eq, Bool.not_eq_true] using h j
     have h2 : chainLim W P z₀ b y₀ n = false := by
       cases hc : chainLim W P z₀ b y₀ n
       · rfl
@@ -1056,7 +1057,7 @@ theorem exists_frontier_point {W : Set (ℕ → Bool)} (hW : IsOpen[rho] W) {b :
   have hbelow : ∀ j, Below (chain W P z₀ b y₀ j).val x' := by
     intro j m hm
     rcases eq_or_ne m n with rfl | hmn
-    · simp [hx']
+    · simp only [hx', Function.update_self]
     · rw [hx', Function.update_of_ne hmn]
       exact below_chainLim W P z₀ b y₀ j m hm
   obtain ⟨j, hj⟩ := exists_nat_one_div_lt (sub_pos.mpr hn.1)
@@ -1197,7 +1198,7 @@ theorem convS_le {t : ℝ} (ht : 0 < t) (y z : ℕ → Bool) :
   ciInf_le (bddBelow_convS ht y) z
 
 theorem convS_le_sup01 {t : ℝ} (ht : 0 < t) (y : ℕ → Bool) : convS t y ≤ sup01 y := by
-  simpa [cdist_self] using convS_le ht y y
+  simpa only [cdist_self, zero_div, add_zero] using convS_le ht y y
 
 theorem le_convS {t c : ℝ} {y : ℕ → Bool} (h : ∀ z, c ≤ sup01 z + cdist y z / t) :
     c ≤ convS t y :=
@@ -1514,7 +1515,7 @@ theorem mk_obl : #Obl = 𝔠 := by
   · rw [← cardinal_index]
     refine mk_le_of_injective (f := fun k : Index => (.inl (bigUniv, k) : Obl)) ?_
     intro k l h
-    simpa using h
+    simpa only [Sum.inl.injEq, Prod.mk.injEq, true_and] using h
 
 /-- A continuum-length enumeration of the obligations. -/
 noncomputable def enum : Index ≃ Obl :=
@@ -1628,7 +1629,7 @@ theorem wageSet_fat (F : Set (ℕ → Bool)) (hF : IsClosed[rho] F) (hFc : ¬ F.
     intro k l hkl
     have hkl' : x k = x l := congrArg Subtype.val hkl
     have := enum.symm.injective (eq_of_mem_coords (hxc k) (hkl' ▸ hxc l))
-    simpa using this
+    simpa only [Sum.inl.injEq, Prod.mk.injEq, true_and] using this
   have := hG.to_subtype
   have := (mk_le_of_injective hinj).trans mk_le_aleph0
   rw [cardinal_index] at this
@@ -1693,7 +1694,7 @@ theorem halves_eq (E : BigSplit) {x : ℕ → Bool} (hx : x ∈ coords (enum.sym
   have h : ∃ E : BigSplit, x ∈ coords (enum.symm (.inr (.inr E))) := ⟨E, hx⟩
   have hE : h.choose = E := by
     have := enum.symm.injective (eq_of_mem_coords h.choose_spec hx)
-    simpa using this
+    simpa only [Sum.inr.injEq] using this
   unfold halves
   rw [dite_eq_left h, hE]
 
@@ -1730,7 +1731,7 @@ theorem wageSeq_spec {x : ℕ → Bool} (hx : x ∉ denseSet) (m : ℕ) :
 /-- Each sequence converges to its point in `rho`. -/
 theorem wageSeq_tendsto (x : ℕ → Bool) : Tendsto (wageSeq x) atTop (@nhds _ rho x) := by
   by_cases hx : x ∈ denseSet
-  · have : wageSeq x = fun _ => x := funext fun m => by simp [wageSeq, hx]
+  · have : wageSeq x = fun _ => x := funext fun m => by simp only [wageSeq, hx, ↓reduceIte]
     rw [this]
     let : TopologicalSpace (ℕ → Bool) := rho
     exact tendsto_const_nhds
@@ -1775,10 +1776,10 @@ theorem nonempty_wageData : Nonempty WageData :=
      compl_bernstein := wageSet_compl_bernstein
      seq_mem := fun x _ m => by
        by_cases hx : x ∈ denseSet
-       · simp [wageSeq, hx]
+       · simp only [wageSeq, hx, ↓reduceIte]
        · exact (wageSeq_spec hx m).2
      seq_tendsto := fun x _ => wageSeq_tendsto x
-     seq_of_mem_D := fun x hx m => by simp [wageSeq, hx]
+     seq_of_mem_D := fun x hx m => by simp only [wageSeq, hx, ↓reduceIte]
      split := wageSet_split }⟩
 
 /-- A fixed choice of Wage's data. -/
@@ -1846,11 +1847,11 @@ theorem tendsto_seq (hx : x ∈ d.A) : Tendsto (d.seq x) atTop (𝓝 x) :=
 /-- The refined neighbourhood filter at a point of `d.A`. -/
 theorem nhdsRefined_of_mem (hx : x ∈ d.A) :
     nhdsRefined d x = pure x ⊔ map (d.seq x) atTop := by
-  simp [nhdsRefined, hx]
+  simp only [nhdsRefined, hx, ↓reduceIte]
 
 /-- The refined neighbourhood filter at a point outside `d.A`. -/
 theorem nhdsRefined_of_notMem (hx : x ∉ d.A) : nhdsRefined d x = 𝓝 x := by
-  simp [nhdsRefined, hx]
+  simp only [nhdsRefined, hx, ↓reduceIte]
 
 /-- Points of `d.D` are isolated in the refined topology. -/
 theorem nhdsRefined_of_mem_D (hx : x ∈ d.D) : nhdsRefined d x = pure x := by
@@ -2181,7 +2182,7 @@ theorem core (d : WageData) {U U' : Set (ℕ → Bool)} (hcover : d.A ⊆ U ∪ 
     rintro z ⟨hz1, hz2⟩
     have hmin := @closure_minimal _ rho _ _ hWsub (@isClosed_closure _ rho _)
     refine ⟨hmin hz1, ?_⟩
-    have : z ∈ closure[rho] U' := by simpa [hWdef] using hz2
+    have : z ∈ closure[rho] U' := by simpa only [hWdef, mem_compl_iff, not_not] using hz2
     exact hclU' this
   exact not_countable_closure_diff hWo (by norm_num) hWb hxW (by rw [hx13]; norm_num)
     (by rw [hx13]; norm_num) (hF.mono hfront)
@@ -2193,7 +2194,7 @@ open Classical in
 inf-convolution off it. The first argument is the refined coordinate. -/
 def hfun (y x : ℕ → Bool) : ℝ := if x = y then sup01 x else convS (cdist x y) y
 
-theorem hfun_self (x : ℕ → Bool) : hfun x x = sup01 x := by simp [hfun]
+theorem hfun_self (x : ℕ → Bool) : hfun x x = sup01 x := by simp only [hfun, ↓reduceIte]
 
 theorem hfun_le (y x : ℕ → Bool) : hfun y x ≤ sup01 y := by
   unfold hfun; split_ifs with h
@@ -2401,20 +2402,20 @@ theorem exists_mem_oddPart (ha : Function.Injective a) (S : Finset X) {k : ℕ} 
         rwa [cell_eq_of_mem hwz] at this⟩
     rcases hodd' with h | h
     · exact key true h
-    · exact key false (by simpa using h)
+    · exact key false (by simpa only [Bool.not_eq_true] using h)
 
 theorem oddPart_nonempty_iff (ha : Function.Injective a) (S : Finset X) :
     (oddPart a S).Nonempty ↔ Odd S.card := by
   constructor
   · rintro ⟨x, hx⟩
     have := (mem_oddPart.1 hx).2 0
-    simpa [cell_zero] using this
+    simpa only [cell_zero, mem_univ, Finset.filter_true] using this
   · intro h
     obtain ⟨w, -⟩ := Finset.card_pos.1 h.pos
     obtain ⟨y, hy, -⟩ := exists_mem_oddPart (k := 0) (z := w) ha S
       (fun j hj => by
         rw [Nat.le_zero.1 hj]
-        simpa [cell_zero] using h)
+        simpa only [cell_zero, mem_univ, Finset.filter_true] using h)
     exact ⟨y, hy⟩
 
 /-! ### The retraction -/
@@ -2559,8 +2560,9 @@ theorem gammaSetoid_rel_iff (hF : TreeClosed a F) {y z : X} :
   change gammaKey hF z = gammaKey hF y ↔ _
   by_cases hy : y ∈ F
   · by_cases hz : z ∈ F
-    · simp [gammaKey, hy, hz]
-    · simp [gammaKey, hy, hz]
+    · simp only [gammaKey, hz, ↓reduceIte, hy, and_self, not_true_eq_false, false_and, or_false]
+    · simp only [gammaKey, hz, ↓reduceIte, Bool.ite_false_right, hy, reduceCtorEq, and_false,
+        not_true_eq_false, false_and, or_self]
   · simp only [gammaKey, hy, ite_false, false_and, not_false_eq_true, true_and, false_or]
     by_cases hz : z ∈ F
     · simp only [hz, ite_true, reduceCtorEq, false_iff]
@@ -2571,14 +2573,14 @@ theorem gammaSetoid_rel_iff (hF : TreeClosed a F) {y z : X} :
       · rintro ⟨hl, hseq⟩ i hi
         have := congrFun hseq i
         rw [hl] at this
-        simpa [hi] using this
+        simpa only [hi, ↓reduceIte] using this
       · intro hzc
         have hl := gammaLevel_eq hF hy hzc
         refine ⟨hl, funext fun i => ?_⟩
         rw [hl]
         by_cases hi : i < gammaLevel hF y
-        · simp [hi, hzc i hi]
-        · simp [hi]
+        · simp only [hi, ↓reduceIte, hzc i hi]
+        · simp only [hi, ↓reduceIte]
 
 /-- A class of `γ_F` is saturated. -/
 theorem gamma_sat_class (hF : TreeClosed a F) (w : X) :
@@ -2592,7 +2594,8 @@ theorem gamma_sat_class (hF : TreeClosed a F) (w : X) :
 theorem gamma_class_eq (hF : TreeClosed a F) {y : X} (hy : y ∉ F) :
     {v | gammaSetoid a hF v y} = cell a (gammaLevel hF y) y := by
   ext v
-  simp [gammaSetoid_rel_iff, hy]
+  simp only [gammaSetoid_rel_iff, hy, false_and, not_false_eq_true, true_and, false_or,
+      ofPred_mem_eq]
 
 /-- A cell containing a nonempty `F` is a union of classes of `γ_F`. -/
 theorem gamma_sat_cell_of_subset (hF : TreeClosed a F) {j : ℕ} {w x : X} (hxF : x ∈ F)
@@ -2672,15 +2675,15 @@ theorem continuous_of_forall_subgroup {G Y : Type*} [Group G] [TopologicalSpace 
   obtain ⟨P, hP, hPU⟩ := h g U hU
   have hc : Filter.Tendsto (fun x => g⁻¹ * x) (𝓝 g) (𝓝 1) :=
     (show Continuous (fun x : G => g⁻¹ * x) from continuous_const.mul continuous_id).tendsto'
-      g 1 (by simp)
+      g 1 (by simp only [inv_mul_cancel])
   change f ⁻¹' U ∈ 𝓝 g
   refine Filter.mem_of_superset (hc hP : (fun x => g⁻¹ * x) ⁻¹' P ∈ 𝓝 g) fun x hx => ?_
   have := hPU _ hx
-  simpa using this
+  simpa only [mem_preimage, mul_inv_cancel_left] using this
 
 theorem lex_lt_of_digit {u v : ℕ → Bool} {j : ℕ} (h : ∀ i < j, u i = v i) (hu : u j = false)
     (hv : v j = true) : toLex u < toLex v :=
-  ⟨j, fun i hi => h i hi, by simp [hu, hv]⟩
+  ⟨j, fun i hi => h i hi, by simp only [Pi.toLex_apply, hu, hv, Bool.false_lt_true]⟩
 
 /-- **Continuity of the tree retraction.** -/
 theorem continuous_treeRetraction (ha : Function.Injective a) (x₀ : X) [TopologicalSpace X]
@@ -2699,15 +2702,16 @@ theorem continuous_treeRetraction (ha : Function.Injective a) (x₀ : X) [Topolo
     have hval : treeRetraction a x₀ g = x₀ := by rw [treeRetraction, dite_eq_right hg]
     rw [hval] at hU
     have hp0 : parOn univ p = 0 :=
-      parOn_eq_zero_of_mem_partitionSubgroup (fun _ _ _ => by simp) hp
+      parOn_eq_zero_of_mem_partitionSubgroup (fun _ _ _ => by simp only [mem_univ]) hp
     have hg0 : parOn univ g = 0 := by
       rw [← not_ne_iff, ← odd_iff_parOn_ne_zero]
-      simpa [← oddPart_nonempty_iff ha] using hg
+      simpa only [mem_univ, Finset.filter_true, ← oddPart_nonempty_iff ha,
+          Finset.not_nonempty_iff_eq_empty] using hg
     have hgp : ¬ (oddPart a (support (g * p))).Nonempty := by
       rw [oddPart_nonempty_iff ha]
       have : parOn univ (g * p) = 0 := by rw [parOn_mul, hp0, hg0, add_zero]
       rw [← not_ne_iff, ← odd_iff_parOn_ne_zero] at this
-      simpa using this
+      simpa only [Nat.not_odd_iff_even, mem_univ, Finset.filter_true] using this
     rw [treeRetraction, dite_eq_right hgp]
     exact mem_of_mem_nhds hU
   -- odd support
@@ -2759,7 +2763,7 @@ theorem continuous_treeRetraction (ha : Function.Injective a) (x₀ : X) [Topolo
       -- then `y < z`, contradicting minimality
       have hxj : a x j = false := by
         rw [hzj] at hjne
-        simpa using hjne.symm
+        simpa only [ne_eq, Bool.not_eq_true] using hjne.symm
       have : toLex (a y) < toLex (a z) := lex_lt_of_digit
         (fun i hi => (hyW i (hi.trans hjN)).trans (hbelow i hi).symm)
         (by rw [hyW j hjN, hxj]) hzj
@@ -2768,7 +2772,7 @@ theorem continuous_treeRetraction (ha : Function.Injective a) (x₀ : X) [Topolo
       -- then the cell of level `j + 1` of `z` produces an odd point of `S` left of `x`
       have hxj : a x j = true := by
         rw [hzj] at hjne
-        simpa using hjne.symm
+        simpa only [ne_eq, Bool.not_eq_false] using hjne.symm
       have hdisj : ∀ v ∈ cell a (j + 1) z, v ∉ F := by
         intro v hv hvF
         have h1 : a v j = false := (hv j (Nat.lt_succ_self j)).trans hzj
@@ -2844,7 +2848,8 @@ theorem continuous_treeRetraction_linTopology [TopologicalSpace X] (ha : Functio
     by_cases hy : y ∈ F
     · have : {v | gammaSetoid a hF.2 v y} = F := by
         ext v
-        simp [gammaSetoid_rel_iff, hy]
+        simp only [gammaSetoid_rel_iff, hy, true_and, not_true_eq_false, false_and, or_false,
+            ofPred_mem_eq]
       rw [this]
       exact hF.1
     · rw [gamma_class_eq hF.2 hy]

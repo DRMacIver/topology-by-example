@@ -10,7 +10,7 @@ import sys
 
 SOURCES = Path("TopologyByExample/OpenProblems/Resolved")
 LIB = Path(".lake/build/lib/lean")
-BATCH_SIZE = 256
+BATCH_SIZE = 600
 
 
 def lint_batch(modules: list[str], *, only: bool = False) -> None:

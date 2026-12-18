@@ -142,7 +142,7 @@ private theorem exists_delta_system_of_size {α : Type u} [DecidableEq α] :
       have hS'card : ∀ F' ∈ S', F'.card = n := by
         rintro _ ⟨F, ⟨hFS, hxF⟩, rfl⟩
         rw [Finset.card_erase_of_mem hxF, hcard F hFS]
-        simp
+        simp only [add_tsub_cancel_right]
       obtain ⟨R, T', hT'sub, hT'unc, hT'delta⟩ := ih S' hS'unc hS'card
       let T : Set (Finset α) := {F ∈ S | x ∈ F ∧ F.erase x ∈ T'}
       have hTsub : T ⊆ S := fun _ h ↦ h.1
@@ -160,11 +160,11 @@ private theorem exists_delta_system_of_size {α : Type u} [DecidableEq α] :
       ext y
       simp only [Finset.mem_inter, Finset.mem_insert]
       by_cases hyx : y = x
-      · subst hyx; simp [hF.2.1, hG.2.1]
+      · subst hyx; simp only [hF.2.1, hG.2.1, and_self, true_or]
       · have hy' : y ∈ F.erase x ∩ G.erase x ↔ y ∈ R := by rw [hdelta]
         simp only [Finset.mem_inter, Finset.mem_erase, hyx, ne_eq, not_false_eq_true,
           true_and] at hy'
-        simp [hyx, hy']
+        simp only [hy', hyx, false_or]
     · push Not at hpoint
       let P : Set (Set (Finset α)) := {M | M ⊆ S ∧ M.Pairwise fun F G ↦ Disjoint F G}
       have hzorn : ∃ m, Maximal (· ∈ P) m := by
@@ -330,7 +330,7 @@ namespace FortCard
 
 instance (κ : Cardinal.{u}) : TopologicalSpace (FortCard κ) where
   IsOpen s := (none : FortCard κ) ∈ s → sᶜ.Finite
-  isOpen_univ := fun _ ↦ by simp
+  isOpen_univ := fun _ ↦ by simp only [compl_univ, finite_empty]
   isOpen_inter s t hs ht hmem := by
     rw [compl_inter]
     exact (hs hmem.1).union (ht hmem.2)
@@ -612,13 +612,13 @@ theorem cellularity_eq (κ : Cardinal.{u}) :
   let f : CantorCube κ := fun i ↦ if i ∈ t₁.val then g (u t₁) i else g (u t₂) i
   have hf1 : f ∈ (u t₁).val := hFg (u t₁) fun i hi ↦ by
     have hi' : i ∈ t₁.val := hu t₁ ▸ hi
-    simp [f, hi']
+    simp only [hi', ↓reduceIte, f]
   have hf2 : f ∈ (u t₂).val := hFg (u t₂) fun i hi ↦ by
     have hi' : i ∈ t₂.val := hu t₂ ▸ hi
     by_cases hi1 : i ∈ t₁.val
     · have hiR : i ∈ R := by rw [← hdelta]; exact Finset.mem_inter.mpr ⟨hi1, hi'⟩
       simpa [f, hi1] using congrFun heqR ⟨i, hiR⟩
-    · simp [f, hi1]
+    · simp only [hi1, ↓reduceIte, f]
   exact Set.disjoint_left.mp (hdisj (u t₁).property (u t₂).property hneU) hf1 hf2
 
 /-- **Hewitt–Marczewski–Pondiczery theorem** for Cantor cubes: if `ℵ₀ ≤ μ` and `κ ≤ 2 ^ μ`,
@@ -655,10 +655,10 @@ theorem density_le_of_le_two_pow {κ μ : Cardinal.{u}} (hμ : (ℵ₀ : Cardina
     cases hfi : f₀ i
     · have hiN : e i ∈ N := Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨hi, hfi⟩, rfl⟩
       have hnot : p ∉ indepSet (e i) := mem_iInter₂.mp hpN (e i) hiN
-      simp [φ, hnot]
+      simp only [hnot, decide_false, φ]
     · have hiP : e i ∈ P := Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨hi, hfi⟩, rfl⟩
       have hmem : p ∈ indepSet (e i) := mem_iInter₂.mp hpP (e i) hiP
-      simp [φ, hmem]
+      simp only [hmem, decide_true, φ]
   rw [hval]
   exact (ht i hi).2
 
@@ -672,7 +672,8 @@ theorem weight_le {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.{u}) ≤ κ) :
     · rintro _ ⟨⟨F, g⟩, rfl⟩
       have heq : cyl ⟨F, g⟩ =
           ⋂ i ∈ F, (fun f : CantorCube κ ↦ f i) ⁻¹' {b | ∀ h : i ∈ F, b = g ⟨i, h⟩} := by
-        ext f; simp [cyl]
+        ext f; simp only [Subtype.forall, mem_ofPred_eq, preimage_ofPred_eq, mem_iInter,
+            Subsingleton.forall₂_iff, cyl]
       rw [heq]
       exact isOpen_biInter_finset fun i _ ↦ (isOpen_discrete _).preimage (continuous_apply i)
     · intro f₀ U hf₀ hU
@@ -817,7 +818,8 @@ theorem card_eq {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.{u}) ≤ κ) :
   let e : SigmaZero κ ≃ Finset κ.out :=
     { toFun := fun f ↦ f.property.toFinset
       invFun := fun F ↦ ⟨fun i ↦ decide (i ∈ F), by
-        have : {i : κ.out | decide (i ∈ F) = true} = (F : Set κ.out) := by ext i; simp
+        have : {i : κ.out | decide (i ∈ F) = true} = (F : Set κ.out) := by ext i; simp only [
+            decide_eq_true_eq, SetLike.setOfPred_mem_eq, SetLike.mem_coe]
         rw [this]; exact F.finite_toSet⟩
       left_inv := fun f ↦ by
         apply Subtype.ext; funext i
@@ -843,7 +845,8 @@ instance (κ : Cardinal.{u}) : SigmaCompactSpace (SigmaZero κ) := by
     have hLclosed : IsClosed L := by
       have hEq : L = ⋂ (F : Finset κ.out) (_ : F.card = n + 1),
           ⋃ i ∈ F, (fun f : CantorCube κ ↦ f i) ⁻¹' {false} := by
-        ext f; simp [L]
+        ext f; simp only [mem_ofPred_eq, mem_iInter, mem_iUnion, mem_preimage, mem_singleton_iff,
+            exists_prop, L]
       rw [hEq]
       exact isClosed_iInter fun F ↦ isClosed_iInter fun _ ↦
         isClosed_biUnion_finset fun i _ ↦ (isClosed_discrete {false}).preimage (continuous_apply i)
@@ -901,7 +904,8 @@ theorem density_eq {κ : Cardinal.{u}} (hκ : (ℵ₀ : Cardinal.{u}) ≤ κ) :
         (isOpen_discrete ({true} : Set Bool))).preimage continuous_subtypeVal
     classical
     let f₀ : SigmaZero κ := ⟨fun j ↦ decide (j = i), by
-      have : {j : κ.out | decide (j = i) = true} = {i} := by ext j; simp
+      have : {j : κ.out | decide (j = i) = true} = {i} := by ext j; simp only [decide_eq_true_eq,
+          ofPred_eq_eq_singleton, mem_singleton_iff]
       rw [this]; exact finite_singleton i⟩
     obtain ⟨f, hfopen, hfD⟩ :=
       hD.inter_open_nonempty _ hopen ⟨f₀, show f₀.val i = true by simp [f₀]⟩
@@ -980,7 +984,7 @@ theorem card_eq {κ : Cardinal.{u}} (hinf : (ℵ₀ : Cardinal.{u}) ≤ κ)
     card (SubspaceCantor κ hκ) = κ := by
   have hmk : #(subspaceCantorSet κ hκ) = κ :=
     (Cardinal.le_mk_iff_exists_set.mp (le_mk_cantorCube_aleph0 hκ)).choose_spec
-  simp [card, hmk, hinf]
+  simp only [card, hmk, hinf, sup_of_le_right]
 
 theorem infinite {κ : Cardinal.{u}} (hinf : (ℵ₀ : Cardinal.{u}) ≤ κ)
     (hκ : κ ≤ (𝔠 : Cardinal.{u})) : Infinite (SubspaceCantor κ hκ) := by

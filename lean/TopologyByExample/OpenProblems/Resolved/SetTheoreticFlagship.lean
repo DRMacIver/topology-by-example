@@ -172,7 +172,8 @@ theorem not_szymanskiOmegaStarHomeomorphicOmega1Star_of_ch
         · simp only [dite_eq_right hU, dite_eq_right hV] at hUV
           exact congrArg Subtype.val (Sum.inl.inj hUV)
     have hle := Cardinal.mk_le_of_injective hfinj
-    simpa [Cardinal.mk_sum] using hle
+    simpa only [Cardinal.add_mk_eq_max', le_max_iff, Cardinal.mk_sum, Cardinal.lift_eq_id,
+        id_eq] using hle
   have hlt : (2 : Cardinal.{0}) ^ ℵ₁ < (2 : Cardinal.{0}) ^ (2 : Cardinal.{0}) ^ ℵ₁ :=
     Cardinal.cantor ((2 : Cardinal.{0}) ^ ℵ₁)
   have hge : (2 : Cardinal.{0}) ^ (2 : Cardinal.{0}) ^ ℵ₁ ≤ (2 : Cardinal.{0}) ^ ℵ₁ := by
@@ -325,7 +326,8 @@ theorem separableSpace_of_compact_perfectlyNormal_atMostTwoToOne
       · exact (hzx₂ hval).elim
       · rfl
     have h3le : (3 : Cardinal.{0}) ≤ #(f ⁻¹' {f x₁}) := by
-      simpa using Cardinal.mk_le_of_injective hginj
+      simpa only [Cardinal.mk_fintype, Fintype.card_fin,
+          Nat.cast_ofNat] using Cardinal.mk_le_of_injective hginj
     have h3le2 : (3 : Cardinal.{0}) ≤ 2 := h3le.trans (h2 (f x₁))
     norm_num at h3le2
   -- Step 4: Since `X` is perfectly normal, `K` is `G_δ`, so `Kᶜ` is a countable union of closed
@@ -379,7 +381,7 @@ private theorem isOpen_countable_or_compl_countable (h : OrdinalCombinatorics.Di
   rcases Ostaszewski.countable_or_tail_subset_of_isClosed D hFclosed with hFc | ⟨γ, hγ⟩
   · refine Or.inr ?_
     have hpre : Uᶜ = e ⁻¹' F := by
-      ext x; simp [F]
+      ext x; simp only [mem_compl_iff, preimage_compl, mem_preimage, Homeomorph.symm_apply_apply, F]
     rw [hpre]
     exact hFc.preimage e.injective
   · refine Or.inl ?_
@@ -575,18 +577,18 @@ theorem not_gruenhageFirstCountableBasis_of_diamond (h : OrdinalCombinatorics.Di
     have hS₁u : ¬ S₁.Countable := fun hc => hL <| by
       have hsub : T ∩ Iio (q : ℝ) ⊆ (fun x : S => (e x).val) '' (Subtype.val ⁻¹' S₁) := by
         rintro y ⟨hyT, hyq⟩
-        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp⟩
+        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp only [Homeomorph.apply_symm_apply]⟩
         refine ⟨e.symm ⟨y, hyT⟩, ?_, rfl⟩
         change (e (e.symm ⟨y, hyT⟩)).val < (q : ℝ)
-        simpa using hyq
+        simpa only [Homeomorph.apply_symm_apply, mem_Iio] using hyq
       exact ((hc.preimage Subtype.val_injective).image _).mono hsub
     have hS₂u : ¬ S₂.Countable := fun hc => hR <| by
       have hsub : T ∩ Ioi (q : ℝ) ⊆ (fun x : S => (e x).val) '' (Subtype.val ⁻¹' S₂) := by
         rintro y ⟨hyT, hyq⟩
-        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp⟩
+        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp only [Homeomorph.apply_symm_apply]⟩
         refine ⟨e.symm ⟨y, hyT⟩, ?_, rfl⟩
         change (q : ℝ) < (e (e.symm ⟨y, hyT⟩)).val
-        simpa using hyq
+        simpa only [Homeomorph.apply_symm_apply, mem_Ioi] using hyq
       exact ((hc.preimage Subtype.val_injective).image _).mono hsub
     refine hno_sep hS₁u hS₂u hUo ?_ ?_
     · rintro _ ⟨x, hx, rfl⟩
@@ -619,21 +621,21 @@ theorem not_gruenhageFirstCountableBasis_of_diamond (h : OrdinalCombinatorics.Di
       have hsub : Treal ∩ Ioi (q : ℝ) ⊆
           (fun x : S => SorgenfreyLine.toReal (e x).val) '' (Subtype.val ⁻¹' S₁) := by
         rintro _ ⟨⟨y, hyT, rfl⟩, hyq⟩
-        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp⟩
+        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp only [Homeomorph.apply_symm_apply]⟩
         refine ⟨e.symm ⟨y, hyT⟩, ?_, rfl⟩
         change qS ≤ (e (e.symm ⟨y, hyT⟩)).val
         rw [e.apply_symm_apply, ← SorgenfreyLine.toReal_le_toReal]
-        simpa [qS] using hyq.le
+        simpa only [map_ratCast, qS] using hyq.le
       exact ((hc.preimage Subtype.val_injective).image _).mono hsub
     have hS₂u : ¬ S₂.Countable := fun hc => hL <| by
       have hsub : Treal ∩ Iio (q : ℝ) ⊆
           (fun x : S => SorgenfreyLine.toReal (e x).val) '' (Subtype.val ⁻¹' S₂) := by
         rintro _ ⟨⟨y, hyT, rfl⟩, hyq⟩
-        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp⟩
+        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp only [Homeomorph.apply_symm_apply]⟩
         refine ⟨e.symm ⟨y, hyT⟩, ?_, rfl⟩
         change (e (e.symm ⟨y, hyT⟩)).val < qS
         rw [e.apply_symm_apply, ← SorgenfreyLine.toReal_lt_toReal]
-        simpa [qS] using hyq
+        simpa only [map_ratCast, mem_Iio, qS] using hyq
       exact ((hc.preimage Subtype.val_injective).image _).mono hsub
     refine hno_sep hS₁u hS₂u hUo ?_ ?_
     · rintro _ ⟨x, hx, rfl⟩
@@ -892,7 +894,7 @@ public theorem negative (ch : Cardinal.continuum.{0} = ℵ₁) :
       exact eventually_pure.mpr rfl)
   obtain ⟨n, hn, hn'⟩ := (h'.and (stage p s i).avoid).exists
   rw [← hi] at hn
-  simp [point, hn', (stage p s i).diag] at hn
+  simp only [point, hn', decide_false, (stage p s i).diag, decide_true, Bool.false_eq_true] at hn
 
 /-- The library's countable transitive model certificate for the hypothesis of
 `negative`. The certified sentence expresses CH. -/
@@ -972,7 +974,8 @@ private def truePos (f : Baire) : ℕ → ℕ
   | k + 1 => truePos f k + f (k + 1) + 1
 
 private theorem truePos_strictMono (f : Baire) : StrictMono (truePos f) :=
-  strictMono_nat_of_lt_succ fun k => by simp [truePos]
+  strictMono_nat_of_lt_succ fun k => by simp only [truePos, Order.lt_add_one_iff,
+      le_add_iff_nonneg_right, zero_le]
 
 private theorem le_truePos (f : Baire) (k : ℕ) : k ≤ truePos f k := by
   induction k with
@@ -1029,7 +1032,7 @@ private theorem continuous_encode : Continuous encode := by
     apply encode_congr
     intro j hj
     have hlt : j < n + 1 := Nat.lt_succ_of_le hj
-    simp [hlt]
+    simp only [hlt, ↓reduceDIte]
   rw [hfactor]
   exact continuous_of_discreteTopology.comp (continuous_pi fun i => continuous_apply i.val)
 
@@ -1079,7 +1082,7 @@ private theorem mem_cyl (m : ℕ) (f : Baire) : f ∈ cyl m f := fun _ _ => rfl
 private theorem isOpen_cyl (m : ℕ) (f : Baire) : IsOpen (cyl m f) := by
   have heq : cyl m f = ⋂ i : Fin m, (fun g : Baire => g i.val) ⁻¹' {f i.val} := by
     ext g
-    simp [cyl, Fin.forall_iff]
+    simp only [cyl, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, Fin.forall_iff]
   rw [heq]
   exact isOpen_iInter_of_finite fun i =>
     (isOpen_discrete ({f i.val} : Set ℕ)).preimage (continuous_apply i.val)
@@ -1113,7 +1116,7 @@ private theorem dense_preimage_encode {U : Set Cantor} (hU : IsOpen U) (hQ : QSe
   obtain ⟨I, u, hu, hsubU⟩ := hU c₀ hc₀U
   let N : ℕ := I.sup id + 1
   let f : Baire := fun k => if k < m then f₀ k else N
-  have hfW : f ∈ W := hm fun i hi => by simp [f, hi]
+  have hfW : f ∈ W := hm fun i hi => by simp only [hi, ↓reduceIte, f]
   have hfU : encode f ∈ U := by
     refine hsubU fun n hn => ?_
     have hnN : n < N := Nat.lt_succ_of_le (Finset.le_sup (f := id) hn)
@@ -1126,12 +1129,12 @@ private theorem dense_preimage_encode {U : Set Cantor} (hU : IsOpen U) (hQ : QSe
         by_cases hkm : k < m
         · refine ⟨k, hkm, ?_⟩
           rw [← hk]
-          exact truePos_congr fun j hj => by simp [f, lt_of_le_of_lt hj hkm]
+          exact truePos_congr fun j hj => by simp only [lt_of_le_of_lt hj hkm, ↓reduceIte, f]
         · exfalso
           have hmk : m ≤ k := le_of_not_gt hkm
           have hge : N ≤ truePos f m := by
             cases m with
-            | zero => simp [truePos, f]
+            | zero => simp only [truePos, not_lt_zero, ↓reduceIte, Std.le_refl, f]
             | succ m' =>
               simp only [truePos, f, lt_self_iff_false, ↓reduceIte]
               omega
@@ -1140,7 +1143,7 @@ private theorem dense_preimage_encode {U : Set Cantor} (hU : IsOpen U) (hQ : QSe
       · rintro ⟨k, hkm, hk⟩
         refine ⟨k, ?_⟩
         rw [← hk]
-        exact truePos_congr fun j hj => by simp [f, lt_of_le_of_lt hj hkm]
+        exact truePos_congr fun j hj => by simp only [lt_of_le_of_lt hj hkm, ↓reduceIte, f]
     rw [hagree]
     exact (hu n hn).2
   exact ⟨f, hfW, hfU⟩
@@ -1195,10 +1198,10 @@ private theorem dense_compl_singleton (g : Baire) : Dense ({g}ᶜ : Set Baire) :
   intro W hW ⟨f, hf⟩
   obtain ⟨m, hm⟩ := exists_cyl_subset hW hf
   let h : Baire := fun i => if i < m then f i else g i + 1
-  refine ⟨h, hm fun i hi => by simp [h, hi], ?_⟩
+  refine ⟨h, hm fun i hi => by simp only [hi, ↓reduceIte, h], ?_⟩
   intro heq
   have := congrFun heq m
-  simp [h] at this
+  simp only [lt_self_iff_false, ↓reduceIte, Nat.add_eq_left, one_ne_zero, h] at this
 
 /-- Any countable family of open supersets of `QSet` and any countable set of forbidden Baire
 points leaves a point of `ℕ → ℕ` whose `encode`-image lies in all of them. -/
@@ -1294,11 +1297,11 @@ private theorem countable_Iio_Omega1 (α : Omega1) : (Set.Iio α).Countable := b
         exact (Ordinal.ToType.mk.symm y).property
       · intro x
         ext
-        simp
+        simp only [OrderIso.symm_apply_apply, Subtype.coe_eta, OrderIso.apply_symm_apply]
       · intro y
         apply Ordinal.ToType.mk.symm.injective
         ext
-        simp
+        simp only [OrderIso.symm_apply_apply, Subtype.coe_eta, OrderIso.apply_symm_apply]
     rw [heq, Cardinal.mk_toType]
   rw [hcard]
   exact Cardinal.lt_aleph_one_iff.mp (Cardinal.lt_ord.mp ho)
@@ -1315,7 +1318,7 @@ private theorem exists_concentrated_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁
   have hOpenQ_le : #OpenQ ≤ #Omega1 := by
     have h1 : #OpenQ ≤ #{U : Set Cantor // IsOpen U} :=
       Cardinal.mk_le_of_injective (f := fun U : OpenQ => (⟨U.val, U.property.1⟩ : {U // IsOpen U}))
-        (fun U₁ U₂ h => Subtype.ext (by simpa using h))
+        (fun U₁ U₂ h => Subtype.ext (by simpa only [Subtype.mk.injEq] using h))
     exact h1.trans (mk_opens_cantor_le_continuum.trans (by rw [hCH, mk_Omega1]))
   obtain ⟨ιinj⟩ : Nonempty (OpenQ ↪ Omega1) := by rwa [← Cardinal.le_def]
   let enumU : Omega1 → OpenQ := Function.invFun ιinj
@@ -1325,7 +1328,7 @@ private theorem exists_concentrated_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁
     have hIio : (Set.Iio α).Countable := countable_Iio_Omega1 α
     have hIic : (Set.Iic α).Countable := by
       have : Set.Iic α = insert α (Set.Iio α) := by
-        ext β; simp [le_iff_eq_or_lt, eq_comm]
+        ext β; simp only [mem_Iic, le_iff_eq_or_lt, eq_comm, insert_Iio]
       rw [this]
       exact hIio.insert α
     have : Countable (Set.Iic α) := hIic.to_subtype
@@ -1346,7 +1349,7 @@ private theorem exists_concentrated_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁
     have hIio : (Set.Iio α).Countable := countable_Iio_Omega1 α
     have hIic : (Set.Iic α).Countable := by
       have : Set.Iic α = insert α (Set.Iio α) := by
-        ext β; simp [le_iff_eq_or_lt, eq_comm]
+        ext β; simp only [mem_Iic, le_iff_eq_or_lt, eq_comm, insert_Iio]
       rw [this]
       exact hIio.insert α
     have : Countable (Set.Iic α) := hIic.to_subtype
@@ -1503,12 +1506,12 @@ private theorem not_lindelof_prod_baire (f : Omega1 → Baire) :
       rintro ⟨x', y'⟩ ⟨h1, h2⟩ ⟨α, heq⟩
       have h1' : encode (f α) ∈ U := by
         have := congrArg Prod.fst heq
-        dsimp at this
-        simpa [toCantor, ← this] using h1
+        dsimp only at this
+        simpa only [← this, mem_preimage, toCantor] using h1
       have h2' : encode (f α) ∈ V := by
         have := congrArg Prod.snd heq
-        dsimp at this
-        simpa [← this] using h2
+        dsimp only at this
+        simpa only [← this, mem_preimage] using h2
       exact disjoint_left.mp hdisj h1' h2'
     · have hne : y ≠ f α := fun heq => hxy ⟨α, Prod.ext rfl heq.symm⟩
       refine ⟨({Sum.inr α} : Set MichaelSpace) ×ˢ ({f α}ᶜ : Set Baire), ?_,
@@ -1617,8 +1620,10 @@ private theorem countable_Iio_Omega1 (α : Omega1) : (Set.Iio α).Countable := b
       · change Ordinal.ToType.mk ⟨(Ordinal.ToType.mk.symm y).val, _⟩ < α
         rw [← Ordinal.ToType.mk.symm.strictMono.lt_iff_lt, OrderIso.symm_apply_apply]
         exact (Ordinal.ToType.mk.symm y).property
-      · intro x; ext; simp
-      · intro y; apply Ordinal.ToType.mk.symm.injective; ext; simp
+      · intro x; ext; simp only [OrderIso.symm_apply_apply, Subtype.coe_eta,
+          OrderIso.apply_symm_apply]
+      · intro y; apply Ordinal.ToType.mk.symm.injective; ext; simp only [OrderIso.symm_apply_apply,
+          Subtype.coe_eta, OrderIso.apply_symm_apply]
     rw [heq, Cardinal.mk_toType]
   rw [hcard]
   exact Cardinal.lt_aleph_one_iff.mp (Cardinal.lt_ord.mp ho)
@@ -1685,7 +1690,7 @@ private theorem exists_infinite_subset_ad (ℬ : Set (Set ℕ)) (hℬ : ℬ.Coun
         cases n with
         | zero => omega
         | succ m =>
-          exact (hxstep m).2.2 i hlt (by simpa [hi] using hnb)
+          exact (hxstep m).2.2 i hlt (by simpa only [hi] using hnb)
       exact ((finite_Iic i).image x).subset hsub
   · have hℬempty : ℬ = ∅ := not_nonempty_iff_eq_empty.mp hne
     have hXinf : X.Infinite := by
@@ -1716,7 +1721,7 @@ theorem completely_separable_mad_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
     have hsub : {a : Set ℕ | ∃ β : Omega1, ∃ h : β < α, prev β h = some a} ⊆
         (fun x : Set.Iio α => (prev x.val x.property).getD ∅) '' univ := by
       rintro a ⟨β, hβα, hprev⟩
-      exact ⟨⟨β, hβα⟩, trivial, by simp [hprev]⟩
+      exact ⟨⟨β, hβα⟩, trivial, by simp only [hprev, Option.getD_some]⟩
     exact (countable_univ.image _).mono hsub
   let step : ∀ α : Omega1, (∀ β : Omega1, β < α → Option (Set ℕ)) → Option (Set ℕ) :=
     fun α prev =>
@@ -1776,11 +1781,11 @@ theorem completely_separable_mad_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
         rw [(disjoint_slice hmn).inter_eq]
         exact finite_empty
       · have had := (hA_some hAb).2.2 (slice m) (Or.inl ⟨m, rfl⟩)
-        simpa [AlmostDisjoint, inter_comm] using had
+        simpa only [AlmostDisjoint, inter_comm] using had
       · exact (hA_some hAa).2.2 (slice n) (Or.inl ⟨n, rfl⟩)
       · rcases lt_trichotomy α β with hlt | rfl | hgt
         · have had := (hA_some hAb).2.2 a (Or.inr ⟨α, hlt, hAa⟩)
-          simpa [AlmostDisjoint, inter_comm] using had
+          simpa only [AlmostDisjoint, inter_comm] using had
         · exact absurd (Option.some.inj (hAa.symm.trans hAb)) hne
         · exact (hA_some hAa).2.2 b (Or.inr ⟨β, hgt, hAb⟩)
   have h𝒜_cs : ∀ X : Set ℕ,
@@ -1804,7 +1809,8 @@ theorem completely_separable_mad_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
         exact F.finite_toSet.biUnion fun a ha =>
           h𝒜'ad.2 X hX' a (hsub (hF ha)) (fun heq => hXnot (heq ▸ hF ha))
       have heq : X \ ⋃ a ∈ F, a = X \ (X ∩ ⋃ a ∈ F, a) := by
-        ext n; simp
+        ext n; simp only [mem_sdiff, mem_iUnion, exists_prop, not_exists, not_and,
+            sdiff_inf_self_left]
       rw [heq]
       exact hXinf.sdiff hfin
     obtain ⟨a, ha𝒜, haX⟩ := h𝒜_cs X huncov
@@ -1963,7 +1969,7 @@ theorem exists_enum (α : OmegaOne) : ∃ s : ℕ → Option OmegaOne,
     exact hη'
   · intro η hη
     obtain ⟨k, hk⟩ := hu (some ⟨η, hη⟩)
-    exact ⟨k, by simp [hk]⟩
+    exact ⟨k, by simp only [hk, Option.map_some]⟩
 
 /-- An enumeration of `Iio α` (with `none` allowed). -/
 noncomputable def enum (α : OmegaOne) : ℕ → Option OmegaOne := Classical.choose (exists_enum α)
@@ -2004,7 +2010,7 @@ theorem gset_inter_finite (a : OmegaOne → Set ℕ) {α η : OmegaOne} (h : η 
   obtain ⟨k, hk⟩ := exists_enum_eq h
   refine (finite_Iio (g k)).subset ?_
   rintro x ⟨hx, hxη⟩
-  exact hx k (by simp [cset, hk, hxη])
+  exact hx k (by simp only [cset, hk, Option.elim_some, hxη])
 
 /-! ### The invariant and the successor step -/
 
@@ -2035,7 +2041,8 @@ theorem Inv.of_lt {a : OmegaOne → Set ℕ} {ξ : OmegaOne} (h : ∀ η < ξ, I
   · exact (h (max η η') (max_lt hη hη')).2.1 η (mem_Iic.2 (le_max_left _ _)) η'
       (mem_Iic.2 (le_max_right _ _)) hne
   · rcases F.eq_empty_or_nonempty with rfl | hne
-    · simpa using infinite_univ
+    · simpa only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true,
+        ofPred_true] using infinite_univ
     · have hm := (hF _ (F.max'_mem hne)).1
       exact (h _ hm).2.2 γ F fun η hη => ⟨F.le_max' η hη, (hF η hη).2⟩
 
@@ -2063,7 +2070,7 @@ theorem exists_step_core (b : OmegaOne → Set ℕ) (ξ : OmegaOne) (hb : Inv dd
   have Ex_cover : ∀ F : Finset OmegaOne, (∀ η ∈ F, η < ξ) → ∃ m, F ⊆ Ex m := by
     intro F hF
     induction F using Finset.induction_on with
-    | empty => exact ⟨0, by simp⟩
+    | empty => exact ⟨0, by simp only [Finset.empty_subset]⟩
     | insert η F hηF ih =>
       obtain ⟨m, hm⟩ := ih fun x hx => hF x (Finset.mem_insert_of_mem hx)
       obtain ⟨k, hk⟩ := exists_enum_eq (hF η (Finset.mem_insert_self _ _))
@@ -2151,7 +2158,7 @@ theorem exists_step_core (b : OmegaOne → Set ℕ) (ξ : OmegaOne) (hb : Inv dd
   have hSad : ∀ η < ξ, (S ∩ b η).Finite := by
     intro η hη
     by_cases hρη : ρ ≤ η
-    · obtain ⟨N, hN⟩ := Ex_cover {η} (by simpa using hη)
+    · obtain ⟨N, hN⟩ := Ex_cover {η} (by simpa only [Finset.mem_singleton, forall_eq] using hη)
       refine ((Finset.range N).finite_toSet.biUnion
         fun n _ => block_finite (dd ρ) (j n)).subset ?_
       rintro x ⟨hxS, hxη⟩
@@ -2168,7 +2175,7 @@ theorem exists_step_core (b : OmegaOne → Set ℕ) (ξ : OmegaOne) (hb : Inv dd
   refine ⟨S, hSH, ⟨?_, ?_, ?_⟩, ?_⟩
   · intro η hη
     rcases eq_or_ne η ξ with rfl | hne
-    · simpa using hSinf
+    · simpa only [update_self] using hSinf
     · rw [update_of_ne hne]; exact hb.1 η (lt_of_le_of_ne hη hne)
   · intro η hη η' hη' hne
     by_cases h1 : η = ξ <;> by_cases h2 : η' = ξ
@@ -2186,7 +2193,7 @@ theorem exists_step_core (b : OmegaOne → Set ℕ) (ξ : OmegaOne) (hb : Inv dd
       obtain ⟨nn, hnn⟩ : ∃ nn : ℕ → ℕ, nn = fun t => Nat.pair k (m + t) := ⟨_, rfl⟩
       have hnn_strict : StrictMono nn := fun t t' h => by
         rw [hnn]; exact Nat.pair_lt_pair_right k (by omega)
-      have hγn : ∀ t, γs (nn t) = v k := fun t => by simp [hγs, hnn, Nat.unpair_pair]
+      have hγn : ∀ t, γs (nn t) = v k := fun t => by simp only [hγs, hnn, Nat.unpair_pair]
       have hi_strict : StrictMono fun t => i (nn t) := by
         intro t t' htt'
         have hlt := hnn_strict htt'
@@ -2209,7 +2216,8 @@ theorem exists_step_core (b : OmegaOne → Set ℕ) (ξ : OmegaOne) (hb : Inv dd
         rwa [hγn] at this
     · have hF0 : F = ∅ := Finset.eq_empty_of_forall_notMem fun η hη =>
         hγ ((hF η hη).2.trans (hF η hη).1)
-      subst hF0; simpa using infinite_univ
+      subst hF0; simpa only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true,
+          ofPred_true] using infinite_univ
   · exact (infinite_range_of_injective j_strict.injective).mono
       (by rintro _ ⟨n, rfl⟩; exact hblockS n)
 
@@ -2251,17 +2259,17 @@ theorem fam_spec (ξ : OmegaOne) : Inv dd (fam dd e) (Iic ξ) ∧ (Cond dd e (fa
   rename_i ξ ih
   obtain ⟨b, hb⟩ : ∃ b : OmegaOne → Set ℕ, b = fun η => if _ : η < ξ then fam dd e η else ∅ :=
     ⟨_, rfl⟩
-  have hbξ : ∀ η < ξ, b η = fam dd e η := fun η h => by simp [hb, h]
+  have hbξ : ∀ η < ξ, b η = fam dd e η := fun η h => by simp only [hb, dite_eq_ite, h, ↓reduceIte]
   have hInvb : Inv dd b (Iio ξ) :=
     (Inv.of_lt dd fun η h => (ih η h).1).congr dd fun η h => (hbξ η h).symm
   have heq : fam dd e ξ = Classical.choose (exists_step dd e b ξ hInvb) := by
-    rw [fam_eq, ← hb]; simp [stepVal, hInvb]
+    rw [fam_eq, ← hb]; simp only [stepVal, hInvb, ↓reduceDIte]
   obtain ⟨h1, h2⟩ := Classical.choose_spec (exists_step dd e b ξ hInvb)
   rw [← heq] at h1 h2
   have hagree : ∀ η ∈ Iic ξ, update b ξ (fam dd e ξ) η = fam dd e η := by
     intro η hη
     rcases eq_or_ne η ξ with rfl | hne
-    · simp
+    · simp only [update_self]
     · rw [update_of_ne hne]; exact hbξ η (lt_of_le_of_ne hη hne)
   refine ⟨h1.congr dd hagree, fun hc => ?_⟩
   have hg : ∀ η < (e ξ).1, b η = fam dd e η := fun η h => hbξ η (lt_of_lt_of_le h hc.1)
@@ -2287,7 +2295,7 @@ theorem not_almostDisjoint_all
     intro k
     unfold cset
     cases enum α k with
-    | none => simp
+    | none => simp only [Option.elim_none, empty_subset, inf_of_le_right, finite_empty]
     | some η => exact had η
   have htr : ∀ k, ∃ t, ∀ x ∈ y ∩ cset a α k, x < t := by
     intro k
@@ -2297,7 +2305,7 @@ theorem not_almostDisjoint_all
   have hbad : {β | e.symm (α, β) < α}.Countable := by
     refine (OmegaOne.countable_Iio α).preimage (f := fun β => e.symm (α, β)) ?_
     intro β β' h
-    simpa using congrArg Prod.snd (e.symm.injective h)
+    simpa only using congrArg Prod.snd (e.symm.injective h)
   obtain ⟨β, ⟨M, hM⟩, hβ⟩ := hne ({β | ∃ N, ∀ n ≥ N, t n ≤ dd β n} \
       {β | e.symm (α, β) < α}) fun h => hdd t ((h.union hbad).mono fun x hx => by
     by_cases hxt : x ∈ {β | e.symm (α, β) < α}
@@ -2363,14 +2371,14 @@ theorem proved : SetTheoreticFlagship.RoitmanDEqAleph1ImpliesAEqAleph1 := by
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hgf
     set α₀ := enumD.symm ⟨f, hf⟩
     have hinj : Injective fun γ : OmegaOne => e.symm (α₀, γ) := fun γ γ' h => by
-      simpa using congrArg Prod.snd (e.symm.injective h)
+      simpa only using congrArg Prod.snd (e.symm.injective h)
     have hsub : range (fun γ : OmegaOne => e.symm (α₀, γ)) ⊆ {β | ∃ N, ∀ n ≥ N, g n ≤ dd β n} := by
       rintro _ ⟨γ, rfl⟩
       refine ⟨N, fun n hn => ?_⟩
       simp only [hdd_def, Equiv.apply_symm_apply, α₀]
       exact hN n hn
     have hcount : (univ : Set OmegaOne).Countable := by
-      simpa using (hc.mono hsub).preimage hinj
+      simpa only [preimage_range] using (hc.mono hsub).preimage hinj
     exact not_countable (countable_univ_iff.mp hcount)
   set a := fam dd e with ha
   have hinf : ∀ η, (a η).Infinite := fun η => (fam_spec dd e η).1.1 η (mem_Iic.2 le_rfl)
@@ -2459,7 +2467,7 @@ private theorem realize (e : ι ↪ Set ℕ) (s : Finset ι) (p : ι → Prop) (
     have hkt : k j i ∈ t := Finset.mem_image.mpr ⟨(j, i), Finset.mem_product.mpr ⟨hjs, hi⟩, rfl⟩
     have hji := hk j i (by
       have := Finset.ext_iff.mp he (k j i)
-      simpa [f, trace, hkt] using this)
+      simpa only [trace, Finset.mem_filter, hkt, true_and, f] using this)
     exact hji ▸ hp
   · exact fun hp ↦ Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨hi, hp⟩, rfl⟩
 
@@ -3077,7 +3085,7 @@ def Presents [TopologicalSpace G] (l : G ≃ X) (U R : ZFSet.{0}) : Prop :=
   ∀ A : Set G, IsOpen A ↔ ∀ x ∈ A, ∃ a ∈ U, patch l R a x ⊆ A
 
 theorem label_surj (l : G ≃ X) {z : ZFSet.{0}} (hz : z ∈ X) :
-    ∃ x, (l x).val = z := ⟨l.symm ⟨z, hz⟩, by simp⟩
+    ∃ x, (l x).val = z := ⟨l.symm ⟨z, hz⟩, by simp only [Equiv.apply_symm_apply]⟩
 
 theorem label_inj (l : G ≃ X) {x y : G} (h : (l x).val = (l y).val) : x = y :=
   l.injective (Subtype.ext h)
@@ -3276,7 +3284,7 @@ private theorem near_gt (s : System) (h : η < δ) : Near s δ (fun ξ ↦ η < 
 private theorem near_avoid (s : System) (h : η ≠ δ) : Near s δ (fun ξ ↦ ξ ∉ s.A η) := by
   rcases lt_or_gt_of_ne h with h | h
   · exact (near_gt s h).mono fun _ hx ha ↦ hx.asymm (s.below η ha)
-  · exact fun hd ↦ ⟨⊥, hd, {η}, by simpa using h,
+  · exact fun hd ↦ ⟨⊥, hd, {η}, by simpa only [Finset.mem_singleton, forall_eq] using h,
       fun _ _ _ hF ↦ hF η (Finset.mem_singleton_self _)⟩
 
 private theorem near_avoid_finite {T : Set Ω} (ht : T.Finite) (hd : δ ∉ T) (s : System) :
@@ -3455,7 +3463,7 @@ private theorem mk_point_le (s : System) : #(Point s) ≤ 𝔠 := by
   calc
     _ ≤ #(Ω × ℕ) := mk_le_of_injective (f := fun p ↦ (p.o, p.n)) (by
       rintro ⟨_, _⟩ ⟨_, _⟩ h
-      simpa using h)
+      simpa only [Point.mk.injEq, Prod.mk.injEq] using h)
     _ ≤ 𝔠 := by
       rw [mk_prod, lift_id, lift_id, mk_omega, mk_nat]
       exact (mul_le_mul' aleph_one_le_continuum aleph0_le_continuum).trans_eq continuum_mul_self
@@ -3771,7 +3779,7 @@ private theorem basis_code (l : G ≃ X) : ∃ U R, BasisData X U R ∧ Presents
       Trip R a x y ↔ (x ∈ a → y ∈ a) := by
     rw [Trip, ZFSet.mem_sep]
     simp only [ZFSet.pair_mem_prod, ha, hx, hy, ZFSet.pair_inj]
-    simp
+    simp only [and_self, ↓existsAndEq, true_and]
   have code (A : Set G) (hA : IsOpen A) : ∃ a ∈ U, get a = A := by
     let a := ZFSet.range fun x : A ↦ (l x).val
     have he : get a = A := by

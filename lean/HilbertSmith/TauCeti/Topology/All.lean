@@ -639,7 +639,7 @@ theorem codRestrict_coe {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : �
 theorem map_codRestrict {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ t ∈ s) :
     (γ.codRestrict hmem).map continuous_subtypeVal = γ := by
   ext t
-  simp
+  simp only [map_coe, Function.comp_apply, codRestrict_coe]
 
 /-- Mapping a constant path gives the constant path at the image point. -/
 @[simp]
@@ -680,7 +680,7 @@ theorem truncateOfLE_range_subset {a b : X} (γ : Path a b) {t₀ t₁ : ℝ}
     (h : t₀ ≤ t₁) {U : Set X} (hU : Set.Icc t₀ t₁ ⊆ γ.extend ⁻¹' U) :
     Set.range (γ.truncateOfLE h) ⊆ U := by
   rintro _ ⟨s, rfl⟩
-  dsimp [truncateOfLE, truncate]
+  dsimp only [truncateOfLE, truncate, cast_coe, coe_mk', ContinuousMap.coe_mk]
   apply hU
   constructor
   · exact le_min (le_max_right _ _) h
@@ -709,16 +709,18 @@ theorem continuous_initialSegmentFamily_uncurry {a b : X} (γ : Path a b) :
   have hincl : Continuous (fun ts : I × I ↦ ((ts.1 : ℝ), ts.2) : I × I → ℝ × I) := by fun_prop
   have htrunc : Continuous (fun ts : I × I ↦ γ.truncate 0 ts.1 ts.2 : I × I → X) :=
     (γ.truncate_const_continuous_family 0).comp hincl
-  simpa [initialSegmentFamily] using! htrunc
+  simpa only using! htrunc
 
 @[simp] theorem initialSegmentFamily_apply {a b : X} (γ : Path a b) (t s : I) :
     initialSegmentFamily γ t s = γ.extend (min (s : ℝ) t) := by
-  simp [initialSegmentFamily, Path.truncate, max_eq_left s.2.1]
+  simp only [initialSegmentFamily, truncate, cast_coe, coe_mk', ContinuousMap.coe_mk,
+      max_eq_left s.2.1]
 
 @[simp] theorem initialSegmentFamily_zero {a b : X} (γ : Path a b) :
     initialSegmentFamily γ 0 = (Path.refl a).cast rfl (by simp) := by
   ext s
-  simp [initialSegmentFamily_apply, γ.extend_zero, Path.refl, min_eq_right s.2.1]
+  simp only [initialSegmentFamily_apply, Icc.coe_zero, min_eq_right s.2.1, γ.extend_zero, refl,
+      cast_coe]
   -- `simp` unfolds `Path.refl` to its structure literal; applying that literal to `s` returns
   -- `a` by definition.
   rfl
@@ -726,7 +728,8 @@ theorem continuous_initialSegmentFamily_uncurry {a b : X} (γ : Path a b) :
 @[simp] theorem initialSegmentFamily_one {a b : X} (γ : Path a b) :
     initialSegmentFamily γ 1 = γ.cast rfl (by simp) := by
   ext s
-  simp [initialSegmentFamily_apply, min_eq_left s.2.2, γ.extend_apply s.2]
+  simp only [initialSegmentFamily_apply, Icc.coe_one, min_eq_left s.2.2, γ.extend_apply s.2,
+      Subtype.coe_eta, cast_coe]
 
 /-- **Two paths with the same endpoints in a simply connected set are homotopic inside it.** For
 `p` and `q` running in `V` between the same two points of `V`, there is a homotopy from `p` to `q`
@@ -748,7 +751,8 @@ theorem exists_homotopy_forall_mem_of_isSimplyConnected {V : Set X} (hV : IsSimp
   refine ⟨(h.map (⟨Subtype.val, continuous_subtypeVal⟩ : C(V, X))).cast
     (Path.map_codRestrict (x := ⟨a, haV⟩) (y := ⟨b, hbV⟩) p hp)
     (Path.map_codRestrict (x := ⟨a, haV⟩) (y := ⟨b, hbV⟩) q hq), fun t x => ?_⟩
-  simp
+  simp only [ContinuousMap.coe_mk, Homotopy.cast_apply, Homotopy.map_apply, Function.comp_apply,
+      Subtype.coe_prop]
 
 /-- **A square with prescribed edges is a path homotopy.** A continuous map on `I × I` that
 restricts to `p` at `t = 0` and to `q` at `t = 1`, and is constant along each of the edges `s = 0`
@@ -877,7 +881,7 @@ theorem subpath_cast_trans {x y : X} (p : Path x y) (a b c : unitInterval) {x₀
     trans (mk ((p.subpath a b).cast h₀ h₁)) (mk ((p.subpath b c).cast h₁ h₂)) =
       mk ((p.subpath a c).cast h₀ h₂) := by
   subst h₀ h₁ h₂
-  simp
+  simp only [Path.cast_rfl_rfl, mk_subpath_trans_mk_subpath]
 
 /-- A degenerate subpath represents the reflexivity class at its endpoint. -/
 theorem subpath_self {x y : X} (p : Path x y) (a : unitInterval) :
@@ -1029,7 +1033,7 @@ private theorem Path.Homotopic.Quotient.cast_mk_subpath_t_zero_t_last {x y : X} 
   rw [part.t_zero, part.t_last]
   intro h₁ h₂
   rw [Path.Homotopic.Quotient.subpath_zero_one]
-  simp
+  simp only [cast_cast, cast_rfl_rfl]
 
 /-- The pasting lemma. Let `γ : Path x y` and `γ' : Path x' y'`, and let `α j` be "rung" paths
 from `γ (t j)` to `γ' (t j)` at the vertices of a partition. If on each segment
@@ -1050,15 +1054,15 @@ theorem Path.Homotopic.trans_of_subpath_trans {x y x' y' : X}
       (γ'.subpath (part.t j) (part.t (Fin.last n)))).cast (by simp) (by simp)
   have h_zero : (γ_aux 0).Homotopic (((α 0).cast (by simp) (by simp)).trans γ') := by
     apply Path.Homotopic.Quotient.exact
-    dsimp [γ_aux]
+    dsimp only [unitInterval.Partition.t_zero, Path.source, cast_trans, mk_trans, mk_cast, γ_aux]
     rw [subpath_self, cast_mk_subpath_t_zero_t_last γ' part]
-    simp
+    simp only [mk_refl, refl_cast, Quotient.refl_trans]
   have h_last : (γ_aux (Fin.last n)).Homotopic
       (γ.trans ((α (Fin.last n)).cast (by simp) (by simp))) := by
     apply Path.Homotopic.Quotient.exact
-    dsimp [γ_aux]
+    dsimp only [unitInterval.Partition.t_last, Path.target, cast_trans, mk_trans, mk_cast, γ_aux]
     rw [subpath_self, cast_mk_subpath_t_zero_t_last γ part]
-    simp
+    simp only [mk_refl, refl_cast, Quotient.trans_refl]
   have h_rect' : ∀ (i : Fin n) {w : X} (q : Path.Homotopic.Quotient (γ' (part.t i.succ)) w),
       (Path.Homotopic.Quotient.mk (γ.subpath (part.t i.castSucc) (part.t i.succ))).trans
           ((Path.Homotopic.Quotient.mk (α i.succ)).trans q) =

@@ -156,11 +156,11 @@ theorem onePoint_countable_discrete_linearlyOrderable
         left_inv := fun z ↦ by
           cases z with
           | infty => rfl
-          | coe x => simp [eX.symm_apply_apply]
+          | coe x => simp only [Nat.cast_id, eX.symm_apply_apply]
         right_inv := fun w ↦ by
           cases w with
           | top => rfl
-          | coe n => simp [eX.apply_symm_apply]
+          | coe n => simp only [eX.apply_symm_apply, ENat.some_eq_natCast]
         continuous_toFun := by
           rw [continuous_def]
           intro U hUo
@@ -179,7 +179,7 @@ theorem onePoint_countable_discrete_linearlyOrderable
                 simp only [mem_compl_iff, mem_preimage, mem_image, mem_ofPred_eq]
                 constructor
                 · intro hx; exact ⟨eX x, hx, eX.symm_apply_apply x⟩
-                · rintro ⟨n, hn, rfl⟩; simpa [eX.apply_symm_apply] using hn
+                · rintro ⟨n, hn, rfl⟩; simpa only [eX.apply_symm_apply] using hn
               rw [heq]
               exact (hUfin htop).image _
             exact hfin'.isCompact
@@ -202,7 +202,7 @@ theorem onePoint_countable_discrete_linearlyOrderable
             simp only [mem_ofPred_eq, mem_preimage, mem_image, mem_compl_iff]
             constructor
             · intro hn; exact ⟨eX.symm n, hn, eX.apply_symm_apply n⟩
-            · rintro ⟨x, hx, rfl⟩; simpa [eX.symm_apply_apply] using hx
+            · rintro ⟨x, hx, rfl⟩; simpa only [Nat.cast_id, eX.symm_apply_apply] using hx
           rw [heq]
           exact hfinX.image _ }
     exact (Homeomorph.linearlyOrderable_iff e).2 ⟨inferInstance, inferInstance⟩
@@ -285,7 +285,7 @@ private theorem isPreconnected_circle_sdiff_singleton (p : Circle) :
       have hk_pos : (0 : ℝ) < (k : ℝ) := by nlinarith [Real.pi_pos]
       have hk_lt : (k : ℝ) < 1 := by nlinarith [Real.pi_pos]
       have hk1 : (0 : ℤ) < k := Int.cast_pos.1 hk_pos
-      have hk2 : k < (1 : ℤ) := Int.cast_lt.1 (by simpa using hk_lt)
+      have hk2 : k < (1 : ℤ) := Int.cast_lt.1 (by simpa only [Int.cast_one] using hk_lt)
       omega
     · rintro ⟨_, hne⟩
       obtain ⟨φ, rfl⟩ := Circle.exp_surjective z
@@ -1290,11 +1290,11 @@ theorem compactUncountableStar_hereditarilyParacompact :
       simp only [mem_iUnion, mem_sUnion, mem_univ, iff_true]
       by_cases hs0 : s ∈ u₀
       · obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec ⟨u₀, mem_insert _ _⟩
-        exact ⟨n, u₀, by simp [V, congrArg Subtype.val hn], hs0⟩
+        exact ⟨n, u₀, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hs0⟩
       · obtain ⟨u, huUsub, hsu⟩ := mem_sUnion.1 (hUsub_cov' (hrem_sub hs0))
         obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec
           ⟨u, mem_insert_of_mem _ huUsub⟩
-        exact ⟨n, u, by simp [V, congrArg Subtype.val hn], hsu⟩
+        exact ⟨n, u, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hsu⟩
     · intro n s
       refine ⟨Set.univ, Filter.univ_mem, ?_⟩
       exact ((Set.finite_singleton
@@ -1444,13 +1444,13 @@ theorem uncountablePetalBouquet_eberleinCompact :
           have hlt : b.val < ε / 2 := by
             by_contra hge
             exact hw ⟨⟨a, b⟩, ⟨b, not_lt.1 hge, rfl⟩, rfl⟩
-          have hval : e (OnePoint.some ⟨a, b⟩) a = b.val := by simp [e]
+          have hval : e (OnePoint.some ⟨a, b⟩) a = b.val := by simp only [↓reduceIte, e]
           change e (OnePoint.some ⟨a, b⟩) a ∈ U
           rw [hval]
           refine hball ?_
           rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos b.property.1]
           linarith
-        · have hval : e (OnePoint.some ⟨a, b⟩) γ = 0 := by simp [e, ha]
+        · have hval : e (OnePoint.some ⟨a, b⟩) γ = 0 := by simp only [ha, ↓reduceIte, e]
           change e (OnePoint.some ⟨a, b⟩) γ ∈ U
           rw [hval]
           exact h0U
@@ -1714,11 +1714,11 @@ private theorem uncountablePetalBouquet_subspace_paracompact_of_mem_infty
     simp only [mem_iUnion, mem_sUnion, mem_univ, iff_true]
     by_cases hs0 : s ∈ u₀
     · obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec ⟨u₀, mem_insert _ _⟩
-      exact ⟨n, u₀, by simp [V, congrArg Subtype.val hn], hs0⟩
+      exact ⟨n, u₀, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hs0⟩
     · obtain ⟨u, huUsub, hsu⟩ := mem_sUnion.1 (hUsub_cov' (hrem_sub hs0))
       obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec
         ⟨u, mem_insert_of_mem _ huUsub⟩
-      exact ⟨n, u, by simp [V, congrArg Subtype.val hn], hsu⟩
+      exact ⟨n, u, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hsu⟩
   · intro n s
     refine ⟨Set.univ, Filter.univ_mem, ?_⟩
     exact ((Set.finite_singleton

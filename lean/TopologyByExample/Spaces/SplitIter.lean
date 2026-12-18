@@ -186,7 +186,8 @@ theorem mk_rawRecipe_le (α : OmegaOne) : #(RawRecipe α) ≤ 𝔠 := by
   calc #(RawRecipe α) ≤ #((ℕ → ℕ) × (ℕ → Finset ((Iio α × ℝ) × Bool)) × Set ℕ) :=
         mk_le_of_injective hinj
     _ = #(ℕ → ℕ) * (#(ℕ → Finset ((Iio α × ℝ) × Bool)) * #(Set ℕ)) := by
-        simp [mk_prod]
+        simp only [mk_prod, lift_eq_id, mk_pi, mk_eq_aleph0, prod_const, id_eq,
+            aleph0_power_aleph0, mk_set, two_power_aleph0]
     _ ≤ 𝔠 * (𝔠 * 𝔠) := mul_le_mul' hseq1 (mul_le_mul' hseq2 hset)
     _ = 𝔠 := by rw [continuum_mul_self, continuum_mul_self]
 
@@ -389,7 +390,7 @@ theorem Φ_local_const_dep (F : Finset (OmegaOne × ℝ)) :
           have hqW : f b' ∈ Wq q hqQ := mem_iInter.mp hb'W.2 ⟨q, hqQ⟩
           have heq := hWq_eq q hqQ b' hqW hb'S
           have hlt : q.1.1.val < α := q.1.1.property
-          simp [liftBelow, hlt, heq]
+          simp only [liftBelow, hlt, ↓reduceIte, heq]
         have hex' : ∃ n, ¬ recipeSet ℬ f r n (liftBelow ℬ f α b') :=
           ⟨n₀, by rw [hiff n₀ le_rfl]; exact Nat.find_spec hex⟩
         have hfind : Nat.find hex' = n₀ := by
@@ -404,7 +405,7 @@ theorem Φ_local_const_dep (F : Finset (OmegaOne × ℝ)) :
     · refine ⟨univ, isClopen_univ, trivial, fun b' _ _ ↦ ?_⟩
       rw [Φ_eq, Φ_eq]
       change evalRecipe ℬ f r (liftBelow ℬ f α b') = evalRecipe ℬ f r (liftBelow ℬ f α b)
-      simp [evalRecipe, hv]
+      simp only [evalRecipe, hv, ↓reduceDIte]
 
 /-- Simultaneous local constancy of all coordinates in a finite set `F` outside `splitSet ℬ F`. -/
 theorem Φ_local_const_finset (F : Finset (OmegaOne × ℝ)) (b : B) (hb : f b ∉ splitSet ℬ F) :
@@ -437,7 +438,7 @@ theorem isClosed_carrier : IsClosed (carrier ℬ f) := by
         (isOpen_discrete {x.2 p.1 p.2}).preimage
           ((continuous_coord p.1 p.2).comp continuous_snd)
     convert h1.inter h2 using 1
-    ext y; simp [V]
+    ext y; simp only [Prod.forall, mem_ofPred_eq, mem_inter_iff, mem_iInter, V]
   have hxV : x ∈ V := ⟨hxU, fun _ _ ↦ rfl⟩
   obtain ⟨y, hyV, hyX⟩ := mem_closure_iff.mp hx V hV_open hxV
   obtain ⟨b, hbU, hbS, hbeq⟩ := hyX F U hU hyV.1
@@ -516,7 +517,8 @@ theorem card_le_two_power_continuum [T2Space B] [SecondCountableTopology B] :
       _ ≤ 2 ^ (𝔠 * 𝔠) := power_le_power_left (by norm_num) (mul_le_mul' le_rfl hOm)
       _ = 2 ^ 𝔠 := by rw [continuum_mul_self]
   calc #(Space B ℬ f) ≤ #(Ambient B) := mk_subtype_le _
-    _ = #B * #(OmegaOne → BitBlock) := by simp [Ambient, mk_prod]
+    _ = #B * #(OmegaOne → BitBlock) := by simp only [Ambient, mk_prod, lift_eq_id, id_eq, mk_pi,
+        mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const]
     _ ≤ 𝔠 * 2 ^ 𝔠 := mul_le_mul' hB hBit
     _ ≤ 2 ^ 𝔠 * 2 ^ 𝔠 := mul_le_mul' (cantor 𝔠).le le_rfl
     _ = 2 ^ 𝔠 := by
@@ -605,7 +607,7 @@ theorem exists_lift_matching
     have hb_mem : b₀ ∈ U_all := ⟨hW₀mem, mem_iInter₂.mpr fun p _ ↦ p.2.property.2⟩
     have hS_cnt : (f ⁻¹' splitSet ℬ F_all).Countable := by
       have : f ⁻¹' splitSet ℬ F_all = ⋃ c ∈ splitSet ℬ F_all, f ⁻¹' {c} := by
-        ext b; simp
+        ext b; simp only [mem_preimage, biUnion_preimage_singleton]
       rw [this]
       exact (splitSet_countable ℬ F_all).biUnion fun c _ ↦ (hfin c).countable
     have hdiff : (U_all \ f ⁻¹' splitSet ℬ F_all).Nonempty := by
@@ -643,7 +645,8 @@ theorem proj_surjective
       | zero => rfl
       | succ k ih =>
         rw [Function.iterate_succ_apply', ih]
-        simp [depStep]
+        simp only [depStep, mem_empty_iff_false, iUnion_of_empty, iUnion_empty, Std.le_refl,
+            sup_of_le_left]
     rintro ⟨p, hp, _⟩
     obtain ⟨k, hk⟩ := mem_iUnion.mp hp
     rw [Finset.coe_empty, hdep_empty k] at hk
@@ -684,7 +687,9 @@ theorem dense_preimage_compl_countable
   let U' : Set B := U ∩ f ⁻¹' W_c
   have hU'_open : IsOpen U' := hU.inter (hWc_cl.isOpen.preimage f.continuous)
   have hcnt : (f ⁻¹' (splitSet ℬ F ∪ T)).Countable := by
-    have : f ⁻¹' (splitSet ℬ F ∪ T) = ⋃ c ∈ splitSet ℬ F ∪ T, f ⁻¹' {c} := by ext z; simp
+    have : f ⁻¹' (splitSet ℬ F ∪ T) = ⋃ c ∈ splitSet ℬ F ∪ T, f ⁻¹' {c} := by ext z; simp only [
+        preimage_union, mem_union, mem_preimage, mem_iUnion, mem_singleton_iff, exists_prop,
+        exists_eq_right']
     rw [this]
     exact ((splitSet_countable ℬ F).union hT).biUnion fun c _ ↦ (hfin c).countable
   have hne : (U' \ f ⁻¹' (splitSet ℬ F ∪ T)).Nonempty := by
@@ -726,7 +731,8 @@ theorem isNowhereDense_preimage
   let U'' : Set B := U' ∩ (closure E)ᶜ
   have hU''_open : IsOpen U'' := hU'_open.inter isClosed_closure.isOpen_compl
   have hcnt : (f ⁻¹' splitSet ℬ F).Countable := by
-    have : f ⁻¹' splitSet ℬ F = ⋃ c ∈ splitSet ℬ F, f ⁻¹' {c} := by ext z; simp
+    have : f ⁻¹' splitSet ℬ F = ⋃ c ∈ splitSet ℬ F, f ⁻¹' {c} := by ext z; simp only [mem_preimage,
+        biUnion_preimage_singleton]
     rw [this]
     exact (splitSet_countable ℬ F).biUnion fun c _ ↦ (hfin c).countable
   have hne' : (U'' \ f ⁻¹' splitSet ℬ F).Nonempty := by
@@ -785,7 +791,7 @@ private theorem isOpen_isLindelof_factor
         (isOpen_discrete {x.val.val.2 p.1 p.2}).preimage
           ((continuous_coord p.1 p.2).comp (continuous_snd.comp continuous_subtypeVal))
     convert h1.inter h2 using 1
-    ext y; simp [V]
+    ext y; simp only [Prod.forall, mem_ofPred_eq, mem_inter_iff, mem_iInter, V]
   have hcov : A ⊆ ⋃ x : A, V x := fun y hy ↦ mem_iUnion.mpr ⟨⟨y, hy⟩, hxU ⟨y, hy⟩, fun _ _ ↦ rfl⟩
   obtain ⟨S, hScnt, hScov⟩ := hA_lind.elim_countable_subcover V hV_open hcov
   let T : Set C := ⋃ x ∈ S, splitSet ℬ (F x)
@@ -941,7 +947,7 @@ theorem coord_eq_of_recipeSet {α : OmegaOne} {t : ℝ} {x : Space B ℬ f} {n :
     have hqF : (q.1.1.val, q.1.2) ∈ F := Finset.mem_insert_of_mem <|
       Finset.mem_image.mpr ⟨q, Finset.mem_biUnion.mpr ⟨k, hk', hq⟩, rfl⟩
     have hlt : q.1.1.val < α := q.1.1.property
-    simp [liftBelow, hlt, hbeq (q.1.1.val, q.1.2) hqF]
+    simp only [liftBelow, hlt, ↓reduceIte, hbeq (q.1.1.val, q.1.2) hqF]
   have hex : ∃ m, ¬ recipeSet ℬ f r m (liftBelow ℬ f α b) := ⟨n, by rwa [hiff n le_rfl]⟩
   have hfind : Nat.find hex = n := by
     apply le_antisymm
@@ -953,7 +959,7 @@ theorem coord_eq_of_recipeSet {α : OmegaOne} {t : ℝ} {x : Space B ℬ f} {n :
     rw [Φ_eq]
     change evalRecipe ℬ f r (liftBelow ℬ f α b) = decide (n ∈ r.M)
     have hvr : Valid ℬ r := hv
-    simp [evalRecipe, hvr, hex, hfind]
+    simp only [evalRecipe, hvr, ↓reduceDIte, hex, hfind]
   exact (hbeq (α, t) (Finset.mem_insert_self _ _)).symm.trans hΦ
 
 /-- Enumerate all clopen basis elements of `C` containing `c`. -/
@@ -1015,9 +1021,11 @@ private def oscillatingStep [T2Space C]
           (isOpen_discrete {q.2}).preimage
             ((continuous_coord q.1.1.val q.1.2).comp (continuous_snd.comp continuous_subtypeVal))
       convert ha.inter hb using 1
-      ext y; simp
+      ext y; simp only [Prod.forall, Bool.forall_bool, Subtype.forall, mem_Iio, mem_ofPred_eq,
+          mem_inter_iff, mem_iInter]
     convert h0.inter h1 using 1
-    ext y; simp [O, Fin.forall_iff]
+    ext y; simp only [Prod.forall, Bool.forall_bool, Subtype.forall, mem_Iio, mem_ofPred_eq,
+        mem_inter_iff, mem_iInter, Fin.forall_iff, O]
   have hxO : x ∈ O := ⟨hbn_mem j, hxPrev⟩
   have hex : ∃ k, w k ∈ O := Filter.Eventually.exists (hw_lim (hO_open.mem_nhds hxO))
   let k := hex.choose
@@ -1276,7 +1284,8 @@ theorem sequentiallyDiscreteSpace [T2Space B] [T2Space C]
   rw [hval (2 * J)] at h2J
   rw [hval (2 * J + 1)] at h2J1
   have hne_bool : decide (Even (2 * J)) ≠ decide (Even (2 * J + 1)) := by
-    simp
+    simp only [even_two, Even.mul_right, decide_true, Nat.not_even_bit1, decide_false, ne_eq,
+        Bool.true_eq_false, not_false_eq_true]
   exact hne_bool (h2J.trans h2J1.symm)
 
 /-- Helper for `containsBetaNat`: build decreasing `C`-clopen sets separating a convergent
@@ -1464,8 +1473,9 @@ theorem containsBetaNat [T2Space B] [T2Space C]
       have hbool : (u j).val.val.2 ⊥ t = decide (j ∈ S) :=
         hcoord.trans (decide_eq_decide.mpr hmem)
       constructor
-      · intro hj; simp [hbool, hj]
-      · intro hj; simp [hbool, hj]
+      · intro hj; simp only [ContinuousMap.coe_mk, hbool, hj, decide_true, ↓reduceIte]
+      · intro hj; simp only [ContinuousMap.coe_mk, hbool, hj, decide_false, Bool.false_eq_true,
+          ↓reduceIte]
   obtain ⟨e, he⟩ := hKbeta.out
   exact ⟨⟨Subtype.val ∘ e, IsEmbedding.subtypeVal.comp he⟩⟩
 
@@ -1497,7 +1507,7 @@ private theorem baire_step {B : Type} [MetricSpace B]
         (isOpen_discrete {v p.1 p.2}).preimage
           ((continuous_coord p.1 p.2).comp (continuous_snd.comp continuous_subtypeVal))
     convert h1.inter h2 using 1
-    ext y; simp [W₀]
+    ext y; simp only [Prod.forall, mem_ofPred_eq, mem_inter_iff, mem_iInter, W₀]
   have hy₀W₀ : y₀ ∈ W₀ :=
     ⟨hy₀_proj.symm ▸ hb₀O, fun p hp ↦ (hy₀_eq p hp).trans (hconst b₀ hb₀O hb₀S p hp)⟩
   obtain ⟨y₁, hy₁W₀, hy₁G⟩ := hG_dense.inter_open_nonempty W₀ hW₀_open ⟨y₀, hy₀W₀⟩
@@ -1668,7 +1678,7 @@ theorem baireSpace {B : Type} [MetricSpace B] [CompleteSpace B]
         ∃ b ∈ U, f b ∉ splitSet ℬ F ∧
           ∀ q (hq : q ∈ F), Φ ℬ f q.1 b q.2 = w ⟨q, Finset.mem_union_right _ hq⟩}
     have hKeq : K (n, F, ⟨U, hU, hbU⟩) = res ⁻¹' S := by
-      ext z; simp [K, S, res]
+      ext z; simp only [Prod.forall, mem_ofPred_eq, preimage_ofPred_eq, K, res, S]
     rw [hKeq]
     exact (isClosed_discrete S).preimage hres_cont
   have hfip : ∀ s : Finset (ℕ × Finset (OmegaOne × ℝ) × {U : Set B // IsOpen U ∧ b_inf ∈ U}),
@@ -1681,7 +1691,8 @@ theorem baireSpace {B : Type} [MetricSpace B] [CompleteSpace B]
       Metric.isOpen_ball.inter ((Finset.finite_toSet s).isOpen_biInter fun p _ ↦ p.2.2.property.1)
     have hb_mem : b_inf ∈ U_all := ⟨hb_in_ball N, mem_iInter₂.mpr fun p _ ↦ p.2.2.property.2⟩
     have hS_cnt : (f ⁻¹' splitSet ℬ F_all).Countable := by
-      have : f ⁻¹' splitSet ℬ F_all = ⋃ c ∈ splitSet ℬ F_all, f ⁻¹' {c} := by ext z; simp
+      have : f ⁻¹' splitSet ℬ F_all = ⋃ c ∈ splitSet ℬ F_all, f ⁻¹' {c} := by ext z; simp only [
+          mem_preimage, biUnion_preimage_singleton]
       rw [this]
       exact (splitSet_countable ℬ F_all).biUnion fun c _ ↦ (hfin c).countable
     have hne : (U_all \ f ⁻¹' splitSet ℬ F_all).Nonempty := by

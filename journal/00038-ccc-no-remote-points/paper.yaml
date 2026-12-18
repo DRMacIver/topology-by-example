@@ -2,14 +2,14 @@ id: TBE-J-00038
 slug: ccc-no-remote-points
 title: "A CCC Non-Pseudocompact Tychonoff Space with No Remote Points"
 short_title: "A ccc non-pseudocompact space with no remote points"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Stone–Čech Remainders & Ultrafilters"
 models:
   - "Claude Opus 5.5"
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra and Claude Opus 5.5"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -72,6 +72,10 @@ novelty_note: >-
   non-pseudocompact Tychonoff space with no remote points; as always, no priority
   claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00038-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

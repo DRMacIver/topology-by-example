@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8085
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RadialGroupQuestions.not_op8085"
+points: 10
+notes: >-
+  At each point take a maximal disjoint family of open sets whose closures
+  miss it. If a well-ordered net from their union converged to the point,
+  the labels it visits would split into two disjoint cofinal classes.
+  Extremal disconnectedness rules this out. The complement of the closure
+  of the union provides a neighbourhood with a basis of connected open sets.

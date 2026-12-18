@@ -33,11 +33,13 @@ grows.
   that it was written by AI models, naming the text-authoring model alongside the original
   proof model(s) (with no harness names such as `Codex` in `models`, `byline`, or
   `novelty_note`).
-- **Contributor credit:** Where a paper presents the resolution of a named open problem
-  submitted by a leaderboard contributor, or a construction directed by an external
-  contributor, that person is credited prominently on both the web page and the PDF using
-  consistent wording (`directed by …` or `contributed by …`, matching the other entries;
-  avoid casual phrasing like `prompted by …`).
+- **Contributor credit:** Human contributors are **not** listed as paper authors (neither in
+  `\author` on the PDF, nor in `byline`, nor in the BibTeX `author` field). Where a paper
+  presents the resolution of a named open problem or a construction originally directed or
+  submitted by a human contributor, that person is credited in the PDF's first-page
+  `\JournalFootnote`, in the web page's provenance note (from `contributors` in `paper.yaml`),
+  and in the BibTeX `note` field, explicitly noting that they had no involvement in authoring
+  the paper.
 - **Honest novelty statements:** Per [`AGENTS.md`](../AGENTS.md), no paper claims priority
   beyond what was checked in a literature search; each paper records an honest
   `novelty_note` describing its literature context and any dependencies on recent preprints.
@@ -45,9 +47,10 @@ grows.
 ## Preferred citation format & canonical BibTeX
 
 Each article uses its paper ID (`TBE-J-00001`) as its canonical BibTeX citation key, lists
-the AI models and human contributors (with role tags) as individually braced entries in
-`author` (e.g. `author = {{GPT-6} and {Evgenii Pavlov (contributor)}}`), and records Lean 4
-verification and full attribution details in `note`.
+only the AI models as individually braced entries in `author` (e.g.
+`author = {{Gemini 4 Neon} and {GPT-6}}`), and records AI authorship, Lean 4 verification,
+and human proof-contributor attribution (noting non-involvement in authoring the paper) in
+`note`.
 
 The site build automatically publishes canonical `.bib` files generated from `paper.yaml`:
 - `/journal/<NNNNN>/TBE-J-<NNNNN>.bib` — latest version of the article

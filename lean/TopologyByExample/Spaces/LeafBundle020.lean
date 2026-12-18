@@ -127,9 +127,9 @@ private theorem good_approx (n : ℕ) : Good (approx n) := by
     · intro a b hab
       exact max_le_max le_rfl (min_le_min hab le_rfl)
     · intro t ht
-      simp [approx, ht]
+      simp only [approx, min_le_iff, ht, true_or, sup_of_le_left]
     · intro t ht
-      simp [approx, ht]
+      simp only [approx, ht, inf_of_le_right, zero_le_one, sup_of_le_right]
   | succ n ih => exact ih.step
 
 private theorem step_sub_le {f g : ℝ → ℝ} {δ : ℝ} (h : ∀ s, |f s - g s| ≤ δ) (t : ℝ) :
@@ -150,7 +150,7 @@ private theorem approx_sub_le (n : ℕ) (t : ℝ) : |approx (n + 1) t - approx n
     constructor <;> simp <;> linarith
   | succ n ih =>
     have := step_sub_le (f := approx (n + 1)) (g := approx n) ih t
-    simpa [approx, pow_succ, mul_comm, div_eq_mul_inv] using this
+    simpa only [approx, div_eq_mul_inv, one_mul, pow_succ, inv_pow, mul_comm, ge_iff_le] using this
 
 private theorem summable_approx_sub (t : ℝ) : Summable fun n ↦ approx (n + 1) t - approx n t :=
   Summable.of_norm_bounded (summable_geometric_of_lt_one (by norm_num) (by norm_num))
@@ -164,7 +164,7 @@ theorem continuous_cantorFun : Continuous cantorFun := by
   have : Continuous fun t ↦ ∑' n, (approx (n + 1) t - approx n t) :=
     continuous_tsum (fun n ↦ ((good_approx (n + 1)).cont.sub (good_approx n).cont))
       (summable_geometric_of_lt_one (by norm_num) (by norm_num : (1 / 2 : ℝ) < 1))
-      fun n t ↦ by simpa using approx_sub_le n t
+      fun n t ↦ by simpa only [Real.norm_eq_abs, one_div, inv_pow] using approx_sub_le n t
   exact h0.add this
 
 private theorem tendsto_approx (t : ℝ) : Tendsto (fun n ↦ approx n t) atTop (𝓝 (cantorFun t)) := by
@@ -217,7 +217,7 @@ theorem cantorFun_of_mem_Icc {t : ℝ} (ht : t ∈ Icc (1 / 3 : ℝ) (2 / 3)) : 
 
 theorem cantorFun_pow_third (n : ℕ) : cantorFun ((1 / 3 : ℝ) ^ n) = (1 / 2 : ℝ) ^ n := by
   induction n with
-  | zero => simp [cantorFun_eq_one le_rfl]
+  | zero => simp only [one_div, pow_zero, cantorFun_eq_one le_rfl]
   | succ n ih =>
     have hle : (1 / 3 : ℝ) ^ (n + 1) ≤ 1 / 3 := by
       calc (1 / 3 : ℝ) ^ (n + 1) = (1 / 3 : ℝ) ^ n * (1 / 3) := pow_succ _ _
@@ -232,7 +232,7 @@ theorem cantorFun_pow_third (n : ℕ) : cantorFun ((1 / 3 : ℝ) ^ n) = (1 / 2 :
 theorem cantorFun_one_sub_pow_third (n : ℕ) :
     cantorFun (1 - (1 / 3 : ℝ) ^ n) = 1 - (1 / 2 : ℝ) ^ n := by
   induction n with
-  | zero => simp [cantorFun_eq_zero le_rfl]
+  | zero => simp only [one_div, pow_zero, sub_self, cantorFun_eq_zero le_rfl]
   | succ n ih =>
     cases n with
     | zero =>
@@ -374,10 +374,10 @@ Cantor set (empty when `x ∈ cantorSetI`). -/
 noncomputable def gap (x : I) : Set I := ordConnectedComponent cantorSetIᶜ x
 
 theorem mem_cantorSetI_compl {x : I} : x ∈ cantorSetIᶜ ↔ x.val ∈ locConst := by
-  simp [cantorSetI]
+  simp only [cantorSetI, compl_compl, mem_preimage]
 
 theorem isOpen_cantorSetI_compl : IsOpen (cantorSetIᶜ : Set I) := by
-  simpa [cantorSetI] using isOpen_locConst.preimage continuous_subtypeVal
+  simpa only [cantorSetI, compl_compl] using isOpen_locConst.preimage continuous_subtypeVal
 
 theorem zero_mem_cantorSetI : (0 : I) ∈ cantorSetI := zero_notMem_locConst
 
@@ -548,8 +548,8 @@ private noncomputable def linearPathI (x y : I) : Path x y where
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
-  source' := by ext; simp
-  target' := by ext; simp
+  source' := by ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
+  target' := by ext; simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
 
 private theorem linearPathI_injective {x y : I} (hxy : x ≠ y) :
     Function.Injective (linearPathI x y) := by
@@ -603,7 +603,7 @@ private theorem isCompact_cofinite_gap {x : I} {U : Set Space} (hU : (U : Set I)
   rw [isCompact_iff_finite_subcover]
   intro ι O hO hcov
   rcases U.eq_empty_or_nonempty with rfl | ⟨u₀, hu₀⟩
-  · exact ⟨∅, by simp⟩
+  · exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
   · obtain ⟨i₀, hi₀⟩ := mem_iUnion.1 (hcov hu₀)
     have hrem : (U \ O i₀).Finite := by
       have hge : gap u₀ = gap x := gap_eq_of_mem (hU hu₀)
@@ -624,7 +624,7 @@ private theorem isCompact_cofinite_gap {x : I} {U : Set Space} (hU : (U : Set I)
 private theorem exists_Ioo_subset_Ioo_diff_finite {a b : ℝ} (hab : a < b) {F : Set ℝ}
     (hF : F.Finite) : ∃ c d : ℝ, c < d ∧ Ioo c d ⊆ Ioo a b \ F := by
   induction F, hF using Set.Finite.induction_on generalizing a b with
-  | empty => exact ⟨a, b, hab, by simp⟩
+  | empty => exact ⟨a, b, hab, by simp only [sdiff_empty, Std.le_refl]⟩
   | @insert r s _ _ ih =>
     by_cases hr : r ∈ Ioo a b
     · obtain ⟨c, d, hcd, hsub⟩ := ih hr.1
@@ -745,10 +745,10 @@ private theorem injectivelyPathConnectedSpace_cofinite_gap {x : I} {U : Set Spac
         have hsub : (g ⁻¹' (Subtype.val ⁻¹' O))ᶜ ⊆ g ⁻¹' (Subtype.val ⁻¹' (gap x \ (O : Set I))) :=
           fun s hs ↦ ⟨hU (g s).prop, hs⟩
         exact (hfinO.preimage (Subtype.val_injective.comp hginj).injOn).subset hsub
-      exact by simpa using hcompl.isClosed.isOpen_compl
+      exact by simpa only [compl_compl] using hcompl.isClosed.isOpen_compl
   refine ⟨⟨⟨g, hgcont⟩, ?_, ?_⟩, hginj⟩
-  · simp [g]
-  · simp [g, show (1 : I) ≠ 0 by exact one_ne_zero]
+  · simp only [↓reduceDIte, g]
+  · simp only [show (1 : I) ≠ 0 by exact one_ne_zero, ↓reduceDIte, g]
 
 /-! ### Basic open intervals around Cantor points -/
 
@@ -889,11 +889,11 @@ private theorem sSup_gap_mem_closure_diff {a x : I} (ha : a ∈ cantorSetIᶜ) (
       by linarith [min_le_right (r / 2) ((1 - (sSup (gap a)).val) / 2)]⟩⟩
     have hwmem : w ∈ gap a := hrsub (by
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      have : w.val - (sSup (gap a)).val = δ := by simp [w]
+      have : w.val - (sSup (gap a)).val = δ := by simp only [add_sub_cancel_left, w]
       rw [this, abs_of_pos hδ]
       linarith [min_le_left (r / 2) ((1 - (sSup (gap a)).val) / 2)])
     have hwle : w ≤ sSup (gap a) := le_csSup (OrderTop.bddAbove _) hwmem
-    have hwgt : (sSup (gap a)).val < w.val := by simp [w, hδ]
+    have hwgt : (sSup (gap a)).val < w.val := by simp only [lt_add_iff_pos_right, hδ, w]
     exact (not_le.2 hwgt) hwle
   exact ⟨⟨ha_le, hsup_le⟩, hcl, hnotmem⟩
 
@@ -927,11 +927,11 @@ private theorem sInf_gap_mem_closure_diff {b x : I} (hb : b ∈ cantorSetIᶜ) (
         by linarith [(sInf (gap b)).prop.2]⟩⟩
     have hwmem : w ∈ gap b := hrsub (by
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      have : w.val - (sInf (gap b)).val = -δ := by simp [w]
+      have : w.val - (sInf (gap b)).val = -δ := by simp only [sub_sub_cancel_left, w]
       rw [this, abs_neg, abs_of_pos hδ]
       linarith [min_le_left (r / 2) ((sInf (gap b)).val / 2)])
     have hwge : sInf (gap b) ≤ w := csInf_le (OrderBot.bddBelow _) hwmem
-    have hwlt : w.val < (sInf (gap b)).val := by simp [w, hδ]
+    have hwlt : w.val < (sInf (gap b)).val := by simp only [sub_lt_self_iff, hδ, w]
     exact (not_le.2 hwlt) hwge
   exact ⟨⟨hx_le, hinf_le⟩, hcl, hnotmem⟩
 
@@ -1272,7 +1272,7 @@ theorem not_fSpace : ¬ FSpace Space := by
     refine ⟨xI, hxU, ?_⟩
     change 0 < s * oscFun (cantorFun x₀)
     rw [hx₀_eq]
-    have hsub : y - 1 / 2 = -(1 / θ) := by simp [y]
+    have hsub : y - 1 / 2 = -(1 / θ) := by simp only [one_div, sub_sub_cancel_left, y]
     have hinv : 1 / (y - 1 / 2) = -θ := by rw [hsub]; field_simp
     unfold oscFun
     rw [hinv, hsub, Real.sin_neg]
@@ -1299,11 +1299,12 @@ theorem not_fSpace : ¬ FSpace Space := by
       linarith
   have hp1 : p ∈ closure {x : Space | f x ≠ 0} := by
     refine closure_mono (fun x hx ↦ ?_) (hmem_cl 1 (Or.inl rfl))
-    have : 0 < oscFun (cantorFunSpace x) := by simpa using hx
+    have : 0 < oscFun (cantorFunSpace x) := by simpa only [one_mul, mem_ofPred_eq] using hx
     exact (lt_of_lt_of_le this (le_max_right _ _)).ne'
   have hp2 : p ∈ closure {x : Space | g x ≠ 0} := by
     refine closure_mono (fun x hx ↦ ?_) (hmem_cl (-1) (Or.inr rfl))
-    have : 0 < -oscFun (cantorFunSpace x) := by simpa using hx
+    have : 0 < -oscFun (cantorFunSpace x) := by simpa only [Left.neg_pos_iff, neg_mul, one_mul,
+        mem_ofPred_eq] using hx
     exact (lt_of_lt_of_le this (le_max_right _ _)).ne'
   exact Set.disjoint_left.1 hcl_disj hp1 hp2
 
@@ -1434,7 +1435,8 @@ private theorem move_of_coordinate (i : ℕ) (x y : ErdosSpace)
   refine ⟨e, isometry_inclusion.injective ?_, isometry_inclusion.injective ?_⟩
   · change inclusion 0 + (inclusion 0 i / inclusion x i) • (inclusion y - inclusion x) =
       inclusion 0
-    simp
+    simp only [inclusion_zero, ZeroMemClass.coe_zero, PreLp.zero_apply, zero_div, zero_smul,
+        add_zero]
   · change inclusion x + (inclusion x i / inclusion x i) • (inclusion y - inclusion x) =
       inclusion y
     rw [div_self hx, one_smul, add_comm, sub_add_cancel]
@@ -1450,8 +1452,10 @@ private theorem move_nonzero (x y : ErdosSpace) (hx : x ≠ 0) (hy : y ≠ 0) :
   obtain ⟨j, hj⟩ := exists_coordinate hy
   by_cases h : inclusion y i = 0
   · by_cases k : inclusion x j = 0
-    · have hi' : inclusion (x + y) i ≠ 0 := by simpa [h] using hi
-      have hj' : inclusion (x + y) j ≠ 0 := by simpa [k] using hj
+    · have hi' : inclusion (x + y) i ≠ 0 := by simpa only [inclusion_add, AddSubgroup.coe_add,
+        PreLp.add_apply, h, add_zero, ne_eq] using hi
+      have hj' : inclusion (x + y) j ≠ 0 := by simpa only [inclusion_add, AddSubgroup.coe_add,
+          PreLp.add_apply, k, zero_add, ne_eq] using hj
       obtain ⟨f, hf, hf'⟩ := move_of_coordinate i x (x + y) hi hi'
       obtain ⟨g, hg, hg'⟩ := move_of_coordinate j (x + y) y hj' hj
       exact ⟨f.trans g, by simp [hf, hg], by simp [hf', hg']⟩
@@ -1465,8 +1469,9 @@ theorem stronglyTwoHomogeneousSpace : StronglyTwoHomogeneousSpace ErdosSpace := 
   obtain ⟨e, h0, he⟩ := move_nonzero (b - a) (d - c) (sub_ne_zero.mpr hab.symm)
     (sub_ne_zero.mpr hcd.symm)
   refine ⟨((Homeomorph.addRight (-a)).trans e).trans (Homeomorph.addRight c), ?_, ?_⟩
-  · simp [h0]
-  · simp [← sub_eq_add_neg, he]
+  · simp only [Homeomorph.trans_apply, Homeomorph.coe_addRight, add_neg_cancel, h0, zero_add]
+  · simp only [Homeomorph.trans_apply, Homeomorph.coe_addRight, ← sub_eq_add_neg, he,
+      sub_add_cancel]
 
 end TopologyByExample.ErdosSpace
 
@@ -1876,7 +1881,7 @@ theorem not_regularSpace : ¬ RegularSpace RefinedErdosInfinity := by
     (induced id inferInstance ⊓ generateFrom {deletedSetᶜ})
   rw [induced_id]
   exact not_regularSpace_open_refinement deletedSet_spec.2.2.2.2 deletedSet_spec.2.1
-    (by simpa using deletedSet_spec.2.2.1)
+    (by simpa only [compl_compl] using deletedSet_spec.2.2.1)
 
 /-- The added open set has no regular open neighbourhood basis at the dispersion point. -/
 theorem not_semiregularSpace : ¬ SemiregularSpace RefinedErdosInfinity := by
@@ -1884,7 +1889,7 @@ theorem not_semiregularSpace : ¬ SemiregularSpace RefinedErdosInfinity := by
     (induced id inferInstance ⊓ generateFrom {deletedSetᶜ})
   rw [induced_id]
   exact not_semiregularSpace_open_refinement deletedSet_spec.2.2.2.2 deletedSet_spec.2.1
-    (by simpa using deletedSet_spec.2.2.1)
+    (by simpa only [compl_compl] using deletedSet_spec.2.2.1)
 
 instance : SecondCountableTopology RefinedErdosInfinity :=
   secondCountableTopology_inf

@@ -705,10 +705,11 @@ def finSupp : Submodule ℝ (ℕ → ℝ) where
   add_mem' := by
     rintro f g ⟨M, hM⟩ ⟨N, hN⟩
     refine ⟨max M N, fun i hi ↦ ?_⟩
-    simp [hM i ((le_max_left _ _).trans hi), hN i ((le_max_right _ _).trans hi)]
+    simp only [Pi.add_apply, hM i ((le_max_left _ _).trans hi), hN i ((le_max_right _ _).trans hi),
+        add_zero]
   smul_mem' := by
     rintro c f ⟨N, hN⟩
-    exact ⟨N, fun i hi ↦ by simp [hN i hi]⟩
+    exact ⟨N, fun i hi ↦ by simp only [Pi.smul_apply, hN i hi, smul_eq_mul, mul_zero]⟩
 
 /-- The `n`-th unit vector lies in `finSupp`. -/
 theorem single_mem (n : ℕ) : (Pi.single n 1 : ℕ → ℝ) ∈ finSupp :=
@@ -720,7 +721,7 @@ def layer (n : ℕ) : Set finSupp := {f | ∀ i, n ≤ i → (f : ℕ → ℝ) i
 /-- Each layer is closed. -/
 theorem isClosed_layer (n : ℕ) : IsClosed (layer n) := by
   have : layer n = ⋂ i ∈ Ici n, {f : finSupp | (f : ℕ → ℝ) i = 0} := by
-    ext f; simp [layer]
+    ext f; simp only [layer, mem_ofPred_eq, mem_Ici, mem_iInter]
   rw [this]
   exact isClosed_biInter fun i _ ↦
     isClosed_eq ((continuous_apply i).comp continuous_subtypeVal) continuous_const
@@ -749,7 +750,7 @@ theorem iUnion_layer : ⋃ n, layer n = univ :=
 theorem not_baireSpace : ¬ BaireSpace finSupp := by
   intro _
   obtain ⟨n, hn⟩ := nonempty_interior_of_iUnion_of_closed isClosed_layer iUnion_layer
-  simp [interior_layer] at hn
+  simp only [interior_layer, Set.not_nonempty_empty] at hn
 
 /-- TBE-OP-10617 holds: there is a metrizable, simply connected space that is not Baire. -/
 theorem curated100Frontier10617 :
@@ -871,7 +872,7 @@ theorem hyp {i j : (cellData.label root).out} (hij : i ≠ j) : Hyp rootPt (side
   isClosedHalf := by
     have : insert rootPt (side i) = Subtype.val ⁻¹' insert root (cellData.branch root i) := by
       ext x
-      simp [side, rootPt, Subtype.ext_iff]
+      simp only [rootPt, side, mem_insert_iff, Subtype.ext_iff, mem_preimage]
     rw [this]
     exact (cellData.branch_closed_insert root i).preimage continuous_subtypeVal
   complNonempty := by
@@ -1113,7 +1114,7 @@ theorem existsStable [HereditarilyLindelofSpace X] (x : ℕ → X) :
   -- an infinite set below every member of `m`, with a strictly smaller cluster set
   have hD : ∃ D : Set ℕ, D.Infinite ∧ ∀ A ∈ m, AlmostSub D A ∧ clu x D ⊂ clu x A := by
     rcases eq_empty_or_nonempty m with hm0 | hmne
-    · exact ⟨univ, infinite_univ, fun A hA => by simp [hm0] at hA⟩
+    · exact ⟨univ, infinite_univ, fun A hA => by simp only [hm0, mem_empty_iff_false] at hA⟩
     have : Nonempty m := hmne.to_subtype
     obtain ⟨k, hk⟩ := eq_closed_inter_nat (fun A : m => clu x A) (fun A => isClosedClu x A)
     by_cases hmin : ∃ A0 ∈ m, clu x A0 ⊆ ⋂ A : m, clu x A
@@ -1613,7 +1614,7 @@ theorem notSeparable : ¬ TopologicalSpace.SeparableSpace Space := by
   have hcl : closure D ⊆ cyl 0 β := closure_minimal hDsub (isClosedCyl 0 β)
   rw [hDd.closure_eq] at hcl
   have := hcl (mem_univ (Finsupp.single β 1)) β le_rfl
-  simp at this
+  simp only [Finsupp.single_eq_same, Finsupp.coe_zero, Pi.zero_apply, one_ne_zero] at this
 
 /-- The space is not hereditarily separable. -/
 theorem notHereditarilySeparable : ¬ HereditarilySeparableSpace Space := by
@@ -1762,7 +1763,7 @@ theorem false_of_isCompact {K : Set X} (hK : IsCompact K) (u : ℕ → X) (hu : 
   obtain ⟨t, htK, hcover⟩ := hK.elim_nhds_subcover W fun x hx ↦ (hWo x hx).mem_nhds (hxW x hx)
   have : (univ : Set ℕ) ⊆ ⋃ x ∈ t, {n | u n ∈ W x} := by
     intro n _
-    simpa using hcover (hu n)
+    simpa only [mem_iUnion, mem_ofPred_eq, exists_prop] using hcover (hu n)
   exact infinite_univ ((t.finite_toSet.biUnion fun x hx ↦ hWf x (htK x hx)).subset this)
 
 /-- If infinitely many terms of a sequence lie in every neighbourhood of `x`, some subsequence
@@ -2338,7 +2339,8 @@ abbrev Space : Type := carrier
 theorem convexCarrier : Convex ℝ carrier := by
   intro p hp q hq a b _ _ _ s
   have := ((hp s).const_smul a).add ((hq s).const_smul b)
-  simpa using this
+  simpa only [Prod.fst_add, Prod.smul_fst, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Prod.snd_add,
+      Prod.smul_snd] using this
 
 /-- The witness is locally connected. -/
 theorem locallyConnected : LocallyConnectedSpace Space := by
@@ -2396,7 +2398,7 @@ theorem approxMem (I : Finset (List Bool)) (J : Finset (ℕ → Bool)) :
         rcases hn with hn | hn
         · exact Or.inl hn
         · right
-          simpa using hn
+          simpa only [mem_range, mem_iUnion, mem_ofPred_eq, exists_prop] using hn
       refine (Set.Finite.subset ?_ this)
       refine (finitePreMem s I).union ?_
       exact J.finite_toSet.biUnion fun t ht => finitePreCommon fun h => hs (h ▸ ht)
@@ -2415,7 +2417,7 @@ noncomputable def approx (IJ : Finset (List Bool) × Finset (ℕ → Bool)) : Sp
 theorem approxMemA (IJ : Finset (List Bool) × Finset (ℕ → Bool)) : approx IJ ∈ bigA := by
   refine (IJ.2.finite_toSet).subset fun s hs => ?_
   by_contra h
-  exact hs (indicator_of_mem (by simpa using h) _)
+  exact hs (indicator_of_mem (by simpa only [mem_compl_iff, SetLike.mem_coe] using h) _)
 
 /-- The approximants converge to `zero`. -/
 theorem tendstoApprox : Tendsto approx atTop (𝓝 zero) := by
@@ -2451,7 +2453,7 @@ theorem notCountablyTight : ¬ CountablyTightSpace Space := by
     refine ⟨fun n => !(f n n), fun hmem => ?_⟩
     obtain ⟨k, hk⟩ := hf hmem
     have := congrFun hk k
-    simp at this
+    simp only [Bool.eq_not_self] at this
   have hcont : Continuous fun p : Space => (p : V).2 s :=
     (continuous_apply s).comp (continuous_snd.comp continuous_subtypeVal)
   have hclosed : IsClosed {p : Space | (1 : ℝ) ≤ (p : V).2 s} :=
@@ -2461,9 +2463,9 @@ theorem notCountablyTight : ¬ CountablyTightSpace Space := by
     have : (p : V).2 s = 1 := by
       by_contra hne
       exact hs (mem_biUnion hp hne)
-    simp [this]
+    simp only [mem_ofPred_eq, this, Std.le_refl]
   have := closure_minimal hsub hclosed hzC
-  simp [zero] at this
+  simp only [zero, mem_ofPred_eq, Prod.snd_zero, Pi.zero_apply] at this
   norm_num at this
 
 /-- TBE-OP-10792 has a positive answer. -/
@@ -2554,7 +2556,7 @@ abbrev Space : Type := S
 theorem isOpen_B : IsOpen B := by
   have : B = ⋃ C : {C : Set ℝ // C.Countable}, {u : Ultrafilter ℝ | (C : Set ℝ) ∈ u} := by
     ext u
-    simp [B]
+    simp only [B, mem_ofPred_eq, mem_iUnion, Subtype.exists, exists_prop]
   rw [this]
   exact isOpen_iUnion fun C ↦ ultrafilter_isOpen_basic _
 
@@ -2570,7 +2572,8 @@ theorem eq_pure_iff {v : Ultrafilter ℕ} {n : ℕ} : v = pure n ↔ ({n} : Set 
 theorem isOpen_S : IsOpen S := by
   have : S = Prod.fst ⁻¹' B ∪ ⋃ n : ℕ, Prod.snd ⁻¹' {v : Ultrafilter ℕ | ({n} : Set ℕ) ∈ v} := by
     ext p
-    simp [S, eq_pure_iff]
+    simp only [S, eq_pure_iff, mem_ofPred_eq, preimage_ofPred_eq, mem_union, mem_preimage,
+        mem_iUnion]
   rw [this]
   exact (isOpen_B.preimage continuous_fst).union
     (isOpen_iUnion fun n ↦ (ultrafilter_isOpen_basic _).preimage continuous_snd)
@@ -2639,7 +2642,7 @@ theorem not_countablyParacompactSpace :
   have hrow : ∀ n, IsOpen (row n) := fun n ↦ by
     have : row n = (fun x : Space ↦ x.val.2) ⁻¹' {v | ({n} : Set ℕ) ∈ v} := by
       ext x
-      simp [row, eq_pure_iff]
+      simp only [row, eq_pure_iff, mem_ofPred_eq, preimage_ofPred_eq]
     rw [this]
     exact (ultrafilter_isOpen_basic _).preimage (continuous_snd.comp continuous_subtypeVal)
   obtain ⟨V, hVo, hVcov, hVlf, hVref⟩ := h (insert Bpart (range row))
@@ -2787,7 +2790,9 @@ theorem curated100Frontier10803 : Curated100Frontier10803 := by
           continuous_invFun :=
             IsUpperSet.monotone_iff_continuous.1
               (OrderIso.sumComm ℕ ℕ).withTopCongr.symm.monotone })
-    simp at h
+    simp only [Homeomorph.homeomorph_mk_coe, RelIso.coe_fn_toEquiv, OrderIso.withTopCongr_apply,
+        WithTop.map_coe, OrderIso.sumComm_apply, Sum.swap_inl, Homeomorph.refl_apply, id_eq,
+        WithTop.coe_inj, reduceCtorEq] at h
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10803
 
@@ -3449,7 +3454,8 @@ def finSupp : Set (ℕ → ℝ) := {f | ∃ N, ∀ k ≥ N, f k = 0}
 theorem convex_finSupp : Convex ℝ finSupp := by
   rintro f ⟨M, hM⟩ g ⟨N, hN⟩ a b - - -
   refine ⟨max M N, fun k hk ↦ ?_⟩
-  simp [hM k (le_of_max_le_left hk), hN k (le_of_max_le_right hk)]
+  simp only [Pi.add_apply, Pi.smul_apply, hM k (le_of_max_le_left hk), smul_eq_mul, mul_zero,
+      hN k (le_of_max_le_right hk), add_zero]
 
 theorem zero_mem_finSupp : (0 : ℕ → ℝ) ∈ finSupp := ⟨0, fun _ _ ↦ rfl⟩
 
@@ -3461,7 +3467,8 @@ def layer (n : ℕ) : Set Space := {x | ∀ k ≥ n, (x : ℕ → ℝ) k = 0}
 
 theorem isClosed_layer (n : ℕ) : IsClosed (layer n) := by
   have : layer n = ⋂ k ∈ Ici n, (fun x : Space ↦ (x : ℕ → ℝ) k) ⁻¹' {0} := by
-    ext x; simp [layer]
+    ext x; simp only [layer, ge_iff_le, mem_ofPred_eq, mem_Ici, mem_iInter, mem_preimage,
+        mem_singleton_iff]
   rw [this]
   exact isClosed_biInter fun k _ ↦
     isClosed_singleton.preimage ((continuous_apply k).comp continuous_subtypeVal)
@@ -3473,12 +3480,14 @@ theorem interior_layer (n : ℕ) : interior (layer n) = ∅ := by
   have hmem : ∀ t : ℝ, (x : ℕ → ℝ) + t • e ∈ finSupp := fun t ↦ by
     obtain ⟨N, hN⟩ := x.property
     refine ⟨max N (n + 1), fun k hk ↦ ?_⟩
-    simp [e, show k ≠ n by omega, hN k (le_of_max_le_left hk)]
+    simp only [Pi.add_apply, hN k (le_of_max_le_left hk), Pi.smul_apply, ne_eq,
+        show k ≠ n by omega, not_false_eq_true, Pi.single_eq_of_ne, smul_eq_mul, mul_zero,
+        add_zero, e]
   let y : ℝ → Space := fun t ↦ ⟨(x : ℕ → ℝ) + t • e, hmem t⟩
   have hy : Continuous y := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
-  have hy0 : y 0 = x := by ext; simp [y]
+  have hy0 : y 0 = x := by ext; simp only [zero_smul, Pi.add_apply, Pi.zero_apply, add_zero, y]
   have hU : y ⁻¹' interior (layer n) ∈ 𝓝 (0 : ℝ) :=
     hy.continuousAt.preimage_mem_nhds (by rw [hy0]; exact isOpen_interior.mem_nhds hx)
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hU
@@ -3486,7 +3495,8 @@ theorem interior_layer (n : ℕ) : interior (layer n) = ∅ := by
     rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos (half_pos hε)]
     linarith
   have h2 := interior_subset (hball h1) n le_rfl
-  simp [y, e, hxn] at h2
+  simp only [Pi.add_apply, hxn, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, mul_one, zero_add,
+      div_eq_zero_iff, OfNat.ofNat_ne_zero, or_false, e, y] at h2
   linarith
 
 theorem isMeagre_univ : IsMeagre (univ : Set Space) := by
@@ -3572,7 +3582,8 @@ abbrev Space : Type := finSupp
 theorem convexFinSupp : Convex ℝ finSupp := by
   rintro f ⟨N, hN⟩ g ⟨M, hM⟩ a b - - -
   refine ⟨max N M, fun m hm => ?_⟩
-  simp [hN m (le_of_max_le_left hm), hM m (le_of_max_le_right hm)]
+  simp only [Pi.add_apply, Pi.smul_apply, hN m (le_of_max_le_left hm), smul_eq_mul, mul_zero,
+      hM m (le_of_max_le_right hm), add_zero]
 
 /-- The witness is contractible. -/
 theorem contractible : ContractibleSpace Space :=
@@ -3584,7 +3595,7 @@ def tail (n : ℕ) : Set Space := {x | ∀ m, n ≤ m → (x : ℕ → ℝ) m = 
 /-- Each `tail n` is closed. -/
 theorem isClosedTail (n : ℕ) : IsClosed (tail n) := by
   have : tail n = ⋂ m, ⋂ (_ : n ≤ m), (fun x : Space => (x : ℕ → ℝ) m) ⁻¹' {0} := by
-    ext x; simp [tail]
+    ext x; simp only [tail, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
   rw [this]
   exact isClosed_iInter fun m => isClosed_iInter fun _ =>
     isClosed_singleton.preimage ((continuous_apply m).comp continuous_subtypeVal)
@@ -3598,7 +3609,8 @@ theorem interiorTail (n : ℕ) : interior (tail n) = ∅ := by
     obtain ⟨N, hN⟩ := x.property
     refine ⟨max N (n + 1), fun m hm => ?_⟩
     have hmn : m ≠ n := by omega
-    simp [hN m (le_of_max_le_left hm), hmn]
+    simp only [one_div, Pi.add_apply, hN m (le_of_max_le_left hm), Pi.smul_apply, ne_eq, hmn,
+        not_false_eq_true, Pi.single_eq_of_ne, smul_eq_mul, mul_zero, add_zero]
   let g : ℕ → Space := fun k => ⟨_, hmem k⟩
   have hg : Tendsto g atTop (𝓝 x) := by
     rw [tendsto_subtype_rng]
@@ -3996,7 +4008,8 @@ noncomputable def farVectors : Set RealDirectSum :=
 /-- The rational vectors form a countable set. -/
 theorem countable_ratVectors : ratVectors.Countable := by
   refine countable_iUnion fun n ↦ Countable.image ?_ _
-  have : univ.pi (fun _ : Fin n ↦ ratSet) = {f | ∀ a, f a ∈ ratSet} := by ext; simp
+  have : univ.pi (fun _ : Fin n ↦ ratSet) = {f | ∀ a, f a ∈ ratSet} := by ext; simp only [
+      Set.mem_pi, mem_univ, forall_const, mem_ofPred_eq]
   rw [this]
   exact countable_pi fun _ ↦ countable_range _
 
@@ -4023,7 +4036,7 @@ theorem dense_farVectors : Dense farVectors := by
   obtain ⟨n, v, hv⟩ := RealDirectSum.exists_embedN x
   have hx0 : ∀ i, n ≤ i → x i = 0 := fun i hi ↦ by
     rw [← hv, RealDirectSum.embedN_apply]
-    simp [not_lt.2 hi]
+    simp only [not_lt.2 hi, ↓reduceDIte]
   set N := max n ⌈2 / ε 0⌉₊ + 1 with hN
   have ha : ∃ a : ℚ, |(a : ℝ) - x 0| < ε 0 ∧ ε 0 / 2 ≤ |(a : ℝ)| := by
     have := hε 0
@@ -4047,8 +4060,8 @@ theorem dense_farVectors : Dense farVectors := by
   have hd : ∀ i, d i = if i ≤ N then (c i : ℝ) else 0 := fun i ↦ by
     rw [RealDirectSum.embedN_apply]
     by_cases h : i < N + 1
-    · simp [h, Nat.lt_succ_iff.1 h]
-    · simp [h, show ¬ i ≤ N by omega]
+    · simp only [h, ↓reduceDIte, Nat.lt_succ_iff.1 h, ↓reduceIte]
+    · simp only [h, ↓reduceDIte, show ¬i ≤ N by omega, ↓reduceIte]
   have hN0 : N ≠ 0 := by omega
   have hεpos := hε 0
   have hapos : 0 < |(a : ℝ)| := by linarith
@@ -4057,14 +4070,14 @@ theorem dense_farVectors : Dense farVectors := by
     by_cases hi : i ≤ N
     · simp only [hi, ite_true, c]
       by_cases h0 : i = 0
-      · subst h0; simpa using ha1
+      · subst h0; simpa only [↓reduceIte] using ha1
       by_cases hiN : i = N
       · subst hiN
         rw [hx0 _ (by omega)]
         simp only [h0, ite_false, ite_true, sub_zero]
         rw [abs_of_pos (by exact_mod_cast hb1)]
         exact hb2
-      · simpa [h0, hiN] using hr i
+      · simpa only [h0, ↓reduceIte, hiN] using hr i
     · simp only [hi, ite_false, hx0 i (by omega), sub_zero, abs_zero]
       exact hε i
   · rw [hd]
@@ -4093,7 +4106,7 @@ theorem not_tendsto_zero (u : ℕ → RealDirectSum) (hu : ∀ j, u j ∈ farVec
     intro j i hi
     obtain ⟨v, hv⟩ := hn (mem_insert_of_mem _ ⟨j, rfl⟩)
     rw [← hv, RealDirectSum.embedN_apply]
-    simp [not_lt.2 hi]
+    simp only [not_lt.2 hi, ↓reduceDIte]
   choose k hk0 hk using fun j ↦ (hu j).2
   have hkn : ∀ j, k j < n := fun j ↦ by
     by_contra h
@@ -4104,7 +4117,7 @@ theorem not_tendsto_zero (u : ℕ → RealDirectSum) (hu : ∀ j, u j ∈ farVec
     rw [Nat.frequently_atTop_iff_infinite]
     convert Set.infinite_coe_iff.1 hy using 1
     ext j
-    simp [Fin.ext_iff]
+    simp only [mem_ofPred_eq, mem_preimage, mem_singleton_iff, Fin.ext_iff]
   have hpos : (0 : ℝ) < n := by
     have := hkn 0
     exact_mod_cast (show 0 < n by omega)
@@ -4112,7 +4125,7 @@ theorem not_tendsto_zero (u : ℕ → RealDirectSum) (hu : ∀ j, u j ∈ farVec
     have h := ((RealDirectSum.continuous_eval y.val).tendsto 0).comp ht
     simp only [Function.comp_def, RealDirectSum.zero_apply] at h
     filter_upwards [(Metric.tendsto_nhds.1 h) (1 / n) (by positivity)] with j hj
-    simpa [Real.dist_eq] using hj
+    simpa only [one_div, dist_zero_right, Real.norm_eq_abs] using hj
   obtain ⟨j, hj1, hj2⟩ := (hfreq.and_eventually hev).exists
   have h1 := hbig j
   rw [hj1] at h1
@@ -4131,7 +4144,7 @@ theorem curated100Frontier10915 :
     (countable_ratVectors.mono (sep_subset _ _)) dense_farVectors
   obtain ⟨u, hu, hut⟩ := exists_seq_tendsto (φ.symm 0)
   refine not_tendsto_zero (φ ∘ u) (fun j ↦ hφ ▸ mem_image_of_mem φ (hu j)) ?_
-  simpa using (φ.continuous.tendsto _).comp hut
+  simpa only [Homeomorph.apply_symm_apply] using (φ.continuous.tendsto _).comp hut
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10915
 
@@ -4208,7 +4221,7 @@ theorem continuous_of_injective {Z : Type*} [TopologicalSpace Z] [T1Space Z]
     {f : Z → CofiniteTopology ℝ} (hf : Injective f) : Continuous f := by
   refine continuous_def.2 fun s hs ↦ ?_
   rcases CofiniteTopology.isOpen_iff'.1 hs with rfl | hfin
-  · simp
+  · simp only [preimage_empty, isOpen_empty]
   · rw [← isClosed_compl_iff, ← preimage_compl]
     exact (hfin.preimage hf.injOn).isClosed
 
@@ -4255,7 +4268,7 @@ theorem arcFromPoint_injective (y : Y) : Injective (arcFromPoint y) := by
 theorem continuous_arcFromPoint (y : Y) : Continuous (arcFromPoint y) := by
   refine continuous_iff_continuousAt.2 fun t ↦ ?_
   by_cases ht : (t : ℝ) = 0
-  · exact continuousAt_of_eq_point (by simp [arcFromPoint, ht])
+  · exact continuousAt_of_eq_point (by simp only [arcFromPoint, ht, ↓reduceIte])
   · refine continuousAt_of_eventuallyEq (g := fun s : I ↦ (y.1, CofiniteTopology.of
       (CofiniteTopology.of.symm y.2 + 1 + (-1) * (s : ℝ))))
       (continuous_const.prodMk (continuous_affine _ _ (by norm_num))) ?_
@@ -4271,8 +4284,9 @@ noncomputable def pathFromPoint (y : Y) :
     Path (OpenExtension.point : X) (OpenExtension.some y) where
   toFun := arcFromPoint y
   continuous_toFun := continuous_arcFromPoint y
-  source' := by simp [arcFromPoint]
-  target' := by simp [arcFromPoint]
+  source' := by simp only [arcFromPoint, Icc.coe_zero, ↓reduceIte]
+  target' := by simp only [arcFromPoint, Icc.coe_one, one_ne_zero, ↓reduceIte,
+      add_sub_cancel_right, Equiv.apply_symm_apply, Prod.mk.eta]
 
 /-- The arc through the new point between two points in different fibres. -/
 noncomputable def arcThrough (y z : Y) : I → X := fun t ↦
@@ -4363,7 +4377,8 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace X := by
             (CofiniteTopology.of.symm x.2 + k * (t : ℝ)))
           continuous_toFun := OpenExtension.continuous_some.comp
             (continuous_const.prodMk (continuous_affine _ _ hk))
-          source' := by simp
+          source' := by simp only [Icc.coe_zero, mul_zero, add_zero, Equiv.apply_symm_apply,
+              Prod.mk.eta]
           target' := by
             simp only [Icc.coe_one, mul_one, k, add_sub_cancel, Equiv.apply_symm_apply]
             rw [h1] }

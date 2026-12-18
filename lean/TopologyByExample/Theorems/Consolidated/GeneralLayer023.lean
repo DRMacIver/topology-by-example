@@ -169,7 +169,10 @@ private theorem wrapping_flips (lab : V → ℕ) (f : ℕ → V)
   have h₁ := step 1
   have h₂ := step 2
   have h₃ := step 3
-  simp at h₀ h₁ h₂ h₃
+  simp only [Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, mul_zero, zero_add,
+      OfNat.zero_ne_ofNat, decide_false, Bool.bne_false, Nat.one_mod, mul_one, Nat.reduceAdd,
+      OfNat.one_ne_ofNat, Nat.reduceMod, Nat.reduceMul, Nat.reduceEqDiff, Nat.mod_succ,
+      decide_true, Bool.bne_true] at h₀ h₁ h₂ h₃
   grind
 
 
@@ -197,7 +200,7 @@ theorem old_roles {X E : Type*} (lo hi : E → X) (origin : X → Bool)
   have heq (e : E) : g (lo e) = g (hi e) := by
     have h := wrapping_flips lab (f e) (edge e) (hlab e)
     rw [hstart, hend] at h
-    simp [g, hlo, hhi, h]
+    simp only [hlo, Bool.true_bne, hhi, h, Bool.bne_not, Bool.false_bne, g]
   have invariant (a b : X) (path : Relation.ReflTransGen
       (fun a b ↦ ∃ e, (lo e = a ∧ hi e = b) ∨ (lo e = b ∧ hi e = a)) a b) :
       g a = g b := by
@@ -236,7 +239,7 @@ private theorem either_neighbor {i : Fin 3} {k : ℕ} {v : V} (h : Adj (some (i,
     · subst l
       exact Or.inl ⟨by simp [outFlag], rfl⟩
     · subst k
-      exact Or.inr ⟨by simp [outFlag]; omega, rfl⟩
+      exact Or.inr ⟨by simp only [outFlag, decide_eq_false_iff_not]; omega, rfl⟩
 
 private theorem outFlag_inj {v x y : V} (h : v ≠ none) (hx : Adj v x) (hy : Adj v y)
     (heq : outFlag v x = outFlag v y) : x = y := by
@@ -285,7 +288,7 @@ private theorem straight {lab : V → ℕ} {q : ℕ} (hq : q = 1 ∨ q = 3) (hn 
     rcases hq with rfl|rfl <;> rfl
   refine ⟨fun heq ↦ hn (Or.inl (heq ▸ hq')), fun heq ↦ ?_⟩
   let p := 2*q
-  have hp : p = 2 ∨ p = 6 := by dsimp [p]; omega
+  have hp : p = 2 ∨ p = 6 := by dsimp only [p]; omega
   have hsub : p - 2 + 1 = p - 1 := by omega
   have hsub' : p - 1 + 1 = p := by omega
   have h₀ : Adj (f (p - 1)) (f (p - 2)) := by
@@ -297,15 +300,15 @@ private theorem straight {lab : V → ℕ} {q : ℕ} (hq : q = 1 ∨ q = 3) (hn 
   have h₂ : Adj (f (p - 1)) (f (p + 2)) := heq ▸ hadj (p + 1) (by omega)
   have hc₀ : lab (f (p - 2)) = (q + 3) % 4 := by
     rw [hl _ (by omega)]
-    dsimp [p]
+    dsimp only [p]
     rcases hq with rfl | rfl <;> rfl
   have hc₂ : lab (f (p + 2)) = (q + 1) % 4 := by
     rw [hl _ (by omega)]
-    dsimp [p]
+    dsimp only [p]
     rcases hq with rfl | rfl <;> rfl
   have hmid : lab (f (p - 1)) = 4 := by
     rw [hl _ (by omega)]
-    dsimp [p]
+    dsimp only [p]
     rcases hq with rfl | rfl <;> rfl
   have hq₁ : lab (f p) = q := hq'
   have hhub := hub_of_three h₀ h₁ h₂ (fun h ↦ by rw [h, hq₁] at hc₀; omega)
@@ -392,7 +395,7 @@ theorem old_mark_equality {X E : Type*} (lo hi : E → X) (mark : X → Option (
       have h := read_tag lab hq hn tag (f e) (edge e) (hlab e)
       change parity w (f e 8) = (parity w (f e 0) ^^ tag (f e (2*q))) at h
       rw [hstart, hend, htag] at h
-      simp [g, hlo, hhi, h]
+      simp only [hlo, reduceCtorEq, decide_false, Bool.false_bne, hhi, Option.some.injEq, h, g]
       cases parity w (old (lo e)) <;> cases decide (leg e = i) <;> rfl
     have eqg (a b : X) (path : Relation.ReflTransGen
         (fun a b ↦ ∃ e, (lo e = a ∧ hi e = b) ∨ (lo e = b ∧ hi e = a)) a b) :
@@ -413,7 +416,7 @@ theorem old_mark_equality {X E : Type*} (lo hi : E → X) (mark : X → Option (
   | some a =>
     have hh := hnum a
     symm
-    simpa [hx] using hh.symm
+    simpa only [hx, decide_true, decide_eq_true_eq] using hh.symm
 
 
 
@@ -495,12 +498,13 @@ private theorem dense_compl_range (s : ℕ → Baire) : Dense (range s)ᶜ := by
     intro k
     apply tendsto_nhds_of_eventually_eq
     filter_upwards [eventually_gt_atTop k] with n hn
-    simp [f,hn]
+    simp only [hn, ↓reduceIte, f]
   apply mem_closure_of_tendsto h
   filter_upwards with n
   rintro ⟨j,hj⟩
   have := congrFun hj (j+n)
-  simp [f, Nat.not_lt.mpr (show n ≤ j+n by omega)] at this
+  simp only [Nat.not_lt.mpr (show n ≤ j + n by omega), ↓reduceIte, add_tsub_cancel_right,
+      Nat.left_eq_add, one_ne_zero, f] at this
 
 /-- There is a proper Fσ set in Baire space, namely the range of a dense sequence. -/
 theorem valid_nonempty : valid.Nonempty := by
@@ -764,7 +768,7 @@ theorem pt_eq (α : Idx) :
 
 /-- The earlier points, as a range and as an image. -/
 theorem range_Iio_eq (α : Idx) : (range fun β : Iio α => pt β.val) = pt '' Iio α := by
-  ext; simp
+  ext; simp only [mem_range, Subtype.exists, mem_Iio, exists_prop, mem_image]
 
 /-- The defining properties of the recursion. -/
 theorem pt_spec (α : Idx) :
@@ -795,7 +799,7 @@ theorem raBot_indep : AlgebraicIndependent ℚ raBot := by
   intro o
   cases o with
   | bot =>
-    have : raBot '' Iio ⊥ = ∅ := by simp
+    have : raBot '' Iio ⊥ = ∅ := by simp only [isMin_iff_eq_bot, IsMin.Iio_eq, image_empty]
     rw [this]
     exact exists_transcendental_real.choose_spec
   | coe α =>
@@ -846,7 +850,8 @@ noncomputable def e : K →+* ℝ × ℂ := σ.prod τ
 
 /-- The embedding `e` sends the generator `X_α` to the chosen point `pt α`. -/
 theorem e_X (α : Idx) : e (algebraMap (MvPolynomial Idx ℚ) K (MvPolynomial.X α)) = pt α := by
-  simp [e, σ, τ, IsFractionRing.lift_algebraMap, ra, cb]
+  simp only [e, σ, AlgHom.toRingHom_eq_coe, τ, RingHom.prod_apply, IsFractionRing.lift_algebraMap,
+      RingHom.coe_coe, MvPolynomial.aeval_X, ra, cb, Prod.mk.eta]
 
 /-- `c₀` is not a value of `σ`. -/
 theorem σ_ne_c (k : K) : σ k ≠ c₀ := by
@@ -907,7 +912,7 @@ local notation "Mat" => Matrix (Fin n) (Fin n) ℂ
 /-- A unitary matrix has operator norm at most `1`. -/
 theorem norm_coe_unitary_le (u : Matrix.unitaryGroup (Fin n) ℂ) : ‖(u : Mat)‖ ≤ 1 := by
   rcases subsingleton_or_nontrivial Mat with h | h
-  · simp [Subsingleton.elim (u : Mat) 0]
+  · simp only [Subsingleton.elim (u : Mat) 0, norm_zero, zero_le_one]
   · exact (CStarRing.norm_coe_unitary u).le
 
 /-- The inverse of a unitary matrix is its conjugate transpose. -/
@@ -1131,7 +1136,7 @@ theorem dist_mark_mark (X Y : Pt) (n : ℕ) (s : Bool) (k k' : ℕ) :
       max ((2⁻¹ : ℝ) ^ (k + 1)) (2⁻¹ ^ (k' + 1)) := by
   have := dist_le_of_par_eq (fan_ne_root X Y n (.mark s k)) (fan_ne_root X Y n (.mark s k'))
     (by cases s <;> rfl)
-  simpa [wt] using this
+  simpa only [inv_pow, le_max_iff, wt, NNReal.coe_inv, NNReal.coe_pow, NNReal.coe_ofNat] using this
 
 /-- A slot point next to marks only moves by at most `2⁻¹ ^ k` from the image of its parent. -/
 theorem dist_lift_par_slot_le (a : Slot → ℤ) (x y : Pt) (n : ℕ) (s : Bool) (k : ℕ) (j : ℤ)
@@ -1193,10 +1198,12 @@ theorem mem_adj_of_par_eq {x y : Pt} {n : ℕ} {s : Bool} {k : ℕ} {j : ℤ} {p
   subst h
   rw [par_slot]
   split_ifs
-  · simp [adj]
+  · simp only [adj, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Nat.left_eq_add,
+      one_ne_zero, and_false, or_false]
   · cases k with
     | zero => cases s <;> simp [outerPos, adj]
-    | succ k => simp [outerPos, adj]
+    | succ k => simp only [adj, outerPos, Finset.mem_insert, Prod.mk.injEq, Nat.add_eq_left,
+        one_ne_zero, and_false, Finset.mem_singleton, or_true]
 
 theorem natAbs_add_ge (j d : ℤ) : j.natAbs ≤ (j + d).natAbs + d.natAbs := by omega
 
@@ -1236,9 +1243,9 @@ theorem dist_lift_le (a : Slot → ℤ) (p : Pt) (E : ℕ)
         · exact absurd rfl hq
         · have : dist (lift a (.base true)) (lift a (par (.base true))) = 1 := by
             have := dist_par (q := .base true) (by simp)
-            simpa [lift, par, wt] using this
+            simpa only [lift, par, wt, NNReal.coe_one] using this
           rw [this]
-          have : (wt (Pt.base true) : ℝ) = 1 := by simp [wt]
+          have : (wt (Pt.base true) : ℝ) = 1 := by simp only [wt, NNReal.coe_one]
           linarith [hwq, this, hη1]
       | fan x y n p' =>
         cases p' with
@@ -1259,8 +1266,9 @@ theorem dist_lift_le (a : Slot → ℤ) (p : Pt) (E : ℕ)
               · simp only [wt]; push_cast
                 exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
               · cases k with
-                | zero => simp [outerPos, wt]
-                | succ k => simp [outerPos, wt]
+                | zero => simp only [wt, outerPos, NNReal.coe_one, pow_zero, Std.le_refl]
+                | succ k => simp only [wt, outerPos, inv_pow, NNReal.coe_inv, NNReal.coe_pow,
+                    NNReal.coe_ofNat, Std.le_refl]
             have hwq' : (2⁻¹ : ℝ) ^ (k + 2) * 2⁻¹ ^ j.natAbs < 2⁻¹ ^ k * 2⁻¹ ^ (E + 3) := by
               have := hwq; rw [wt_slot] at this; push_cast at this
               calc _ < η := this
@@ -1581,7 +1589,8 @@ theorem isSigmaCompact_of_isLindelof_of_isScatteredSet [CompactSpace K] [T2Space
     (hfam : ∀ p : K, ∃ 𝒰, IsPointFamily p 𝒰) {Y : Set K} (hY : IsLindelof Y)
     (hsc : IsScatteredSet Y) : IsSigmaCompact Y := by
   by_cases hbad : ∀ y ∈ Y, IsGoodPoint Y y
-  · simpa using isSigmaCompact_inter_of_good hY isClosed_univ fun y hy ↦ hbad y hy.1
+  · simpa only [subset_univ,
+      inf_of_le_right] using isSigmaCompact_inter_of_good hY isClosed_univ fun y hy ↦ hbad y hy.1
   push Not at hbad
   obtain ⟨p, ⟨hpY, hpbad⟩, O, hO, hOp⟩ :=
     hsc {y ∈ Y | ¬ IsGoodPoint Y y} (sep_subset _ _) hbad
@@ -1594,7 +1603,7 @@ theorem isSigmaCompact_of_isLindelof_of_isScatteredSet [CompactSpace K] [T2Space
   apply hpbad
   refine ⟨W, isOpen_interior, hpW, ?_⟩
   obtain ⟨𝒰, h𝒰⟩ := hfam p
-  refine isSigmaCompact_of_good (by simpa [inter_comm] using hY.inter_right isClosed_closure)
+  refine isSigmaCompact_of_good (by simpa only [inter_comm] using hY.inter_right isClosed_closure)
     (hsc.mono inter_subset_right) ⟨subset_closure hpW, hpY⟩ ?_ h𝒰
   intro y hy hyp
   have hygood : IsGoodPoint Y y := by
@@ -1649,14 +1658,14 @@ private theorem norm_one {r : ℝ} {z : ℂ} (he : r ^ 3 + r ^ 2 - 1 = 0)
   obtain ⟨M, h₂⟩ := hN v
   have hm : aeval z p * aeval z v = 1 := by
     have ht := transfer_zero he (p := p * v - 1) (by simp [hv]) z hz
-    exact sub_eq_zero.mp (by simpa using ht)
+    exact sub_eq_zero.mp (by simpa only [aeval_sub, map_mul, map_one] using ht)
   have hNM : (N : ℝ) * M = 1 := by
     rw [h₁, h₂, mul_mul_mul_comm, ← Complex.normSq_mul, hv, hm]
-    simp
+    simp only [map_one, mul_one]
   have hn := Int.eq_one_or_neg_one_of_mul_eq_one (show N * M = 1 by exact_mod_cast hNM)
   have hn' : 0 ≤ (N : ℝ) := h₁ ▸ mul_nonneg hs (Complex.normSq_nonneg _)
   rcases hn with h | h
-  · simpa [h] using h₁.symm
+  · simpa only [h, Int.cast_one] using h₁.symm
   · norm_num [h] at hn'
 
 private theorem no_mod_five (t : ℤ) (ht : t = -2 ∨ t = 0) (y : ZMod 5) :
@@ -1674,7 +1683,7 @@ private theorem classify_larger {r s : ℝ} (hr : 0 < r) (hr' : r < 1)
   have h₂ : (1 - s) * (1 + Complex.normSq u - 2 * u.re) = 1 := by
     have h := norm_one he hz (fun q => (hi q).1) (1 - p) w
       (by simp [hps]; linarith) (by simpa [hps] using hw)
-    simpa [hps, u, Complex.normSq_sub] using h
+    simpa only [aeval_sub, map_one, hps, Complex.normSq_sub, one_mul, Complex.conj_re] using h
   obtain ⟨a, ha⟩ := (hi p).2
   change (a : ℝ) = aeval r p + 2 * u.re at ha
   rw [hps] at ha
@@ -1781,7 +1790,7 @@ theorem clean_treeCover [ConnectedSpace X] [T1Space X] [Nontrivial X]
   isTree := hU.isTree
   isOpen a := by
     by_cases h : a = r
-    · simpa [clean, h] using hU.isOpen r
+    · simpa only [clean, h, ne_eq, true_or, and_true, ofPred_mem_eq] using hU.isOpen r
     · simpa [clean, h, Set.sdiff_eq, Set.inter_def] using (hU.isOpen a).sdiff
         (isClosed_singleton (X := X) (x := p))
   nonempty a := by
@@ -1821,7 +1830,7 @@ theorem mem_member (hr : ∀ a, p ∈ U a ↔ a = r) (i : Fin 3) (x : X) (v : No
     · subst z
       have har := (hr a).mp hz
       subst a
-      exact ⟨r, by simpa using ha, hz⟩
+      exact ⟨r, by simpa only [put_root, ne_eq] using ha, hz⟩
   · rintro ⟨a, ha, hx⟩
     exact ⟨i, a, x, ha, hx, rfl⟩
 

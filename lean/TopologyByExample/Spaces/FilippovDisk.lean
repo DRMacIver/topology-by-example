@@ -116,14 +116,14 @@ theorem perfectSpace_openDisk : PerfectSpace OpenDisk := by
   refine ⟨y, ⟨hball ?_, trivial⟩, ?_⟩
   · change dist y.val x.val < ε
     rw [dist_eq_norm]
-    have hsub : y.val - x.val = (δ : ℂ) := by simp [y]
+    have hsub : y.val - x.val = (δ : ℂ) := by simp only [add_sub_cancel_left, y]
     rw [hsub, Complex.norm_real, Real.norm_of_nonneg hδpos.le]
     calc δ ≤ ε / 2 := min_le_left _ _
       _ < ε := by linarith
   · intro hyx
     have : (δ : ℂ) = 0 := by
       have hval := congrArg Subtype.val hyx
-      dsimp [y] at hval
+      dsimp only [y] at hval
       linear_combination hval
     have hδ0 : δ = 0 := Complex.ofReal_eq_zero.mp this
     linarith
@@ -206,7 +206,7 @@ theorem norm_mul_unitDir (p q : ℂ) (h : q ≠ p) :
     ((‖q - p‖ : ℝ) : ℂ) * (unitDir p q h).val = q - p := by
   have hne : ((‖q - p‖ : ℝ) : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (sub_ne_zero.mpr h))
-  simp [unitDir, mul_div_cancel₀ _ hne]
+  simp only [unitDir, mul_div_cancel₀ _ hne]
 
 theorem unitDir_eq_of_eq {p q : ℂ} {u : S1} (h : q ≠ p)
     (heq : ((‖q - p‖ : ℝ) : ℂ) * u.val = q - p) :
@@ -219,7 +219,7 @@ theorem unitDir_eq_of_eq {p q : ℂ} {u : S1} (h : q ≠ p)
 
 theorem unitDir_add_smul_pos (p : ℂ) (u : S1) {t : ℝ} (ht : 0 < t) :
     ∃ hne : p + (t : ℂ) * u.val ≠ p, unitDir p (p + (t : ℂ) * u.val) hne = u := by
-  have hu : ‖u.val‖ = 1 := by simp
+  have hu : ‖u.val‖ = 1 := by simp only [norm_eq_of_mem_sphere]
   have hne : p + (t : ℂ) * u.val ≠ p := by
     intro heq
     have hmul : (t : ℂ) * u.val = 0 := by linear_combination heq
@@ -233,13 +233,14 @@ theorem unitDir_add_smul_pos (p : ℂ) (u : S1) {t : ℝ} (ht : 0 < t) :
   rw [hsub, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.le, hu, mul_one]
 
 /-- The point `1 : ℂ` on the unit circle `S1`. -/
-def oneS1 : S1 := ⟨1, by simp⟩
+def oneS1 : S1 := ⟨1, by simp only [mem_sphere_iff_norm, sub_zero, norm_one]⟩
 
 /-- The boundary point `1 : ℂ` in `ClosedDisk`. -/
 def oneDisk : ClosedDisk := ⟨1, by simp⟩
 
 theorem oneDisk_notMem_ball : oneDisk.val ∉ Metric.ball (0 : ℂ) 1 := by
-  simp [oneDisk]
+  simp only [oneDisk, Metric.mem_ball, dist_zero_right, norm_one, lt_self_iff_false,
+      not_false_eq_true]
 
 /-! ### The Filippov blown-up disk carrier -/
 
@@ -252,7 +253,7 @@ theorem isClosed_filippovSet (L : Set ℂ) : IsClosed (FilippovSet L) := by
       { x : ClosedDisk × (L → S1) |
         ((‖x.1.val - p.val‖ : ℝ) : ℂ) * (x.2 p).val = x.1.val - p.val } := by
     ext x
-    simp [FilippovSet]
+    simp only [FilippovSet, Subtype.forall, mem_ofPred_eq, iInter_coe_set, mem_iInter]
   rw [heq]
   refine isClosed_iInter fun p ↦ isClosed_eq ?_ ?_
   · exact (Complex.continuous_ofReal.comp
@@ -273,7 +274,7 @@ def liftOn {L : Set ℂ} (hL : L ⊆ Metric.ball (0 : ℂ) 1) (p : L) (u : S1) :
     else unitDir p'.val p.val (fun heq ↦ h (Subtype.ext heq.symm))), fun p' ↦ ?_⟩
   by_cases h : p' = p
   · subst h
-    simp [q]
+    simp only [sub_self, norm_zero, Complex.ofReal_zero, ↓reduceDIte, zero_mul, q]
   · simp only [dite_eq_right h, q]
     exact norm_mul_unitDir p'.val p.val (fun heq ↦ h (Subtype.ext heq.symm))
 
@@ -297,7 +298,7 @@ theorem eq_of_proj_eq_of_notMem {L : Set ℂ} {z₁ z₂ : FilippovSet L}
   have h2 : z₂.val.1.val ≠ p.val := by rw [← hproj]; exact h1
   rw [coord_eq_unitDir z₁ p h1, coord_eq_unitDir z₂ p h2]
   apply Subtype.ext
-  simp [unitDir, hproj]
+  simp only [unitDir, hproj]
 
 theorem eq_liftOn {L : Set ℂ} (hL : L ⊆ Metric.ball (0 : ℂ) 1) {z : FilippovSet L}
     {p : L} (hz : z.val.1.val = p.val) :
@@ -307,16 +308,16 @@ theorem eq_liftOn {L : Set ℂ} (hL : L ⊆ Metric.ball (0 : ℂ) 1) {z : Filipp
   apply Prod.ext
   · exact Subtype.ext hz
   · funext p'
-    dsimp [liftOn]
+    dsimp only [liftOn]
     by_cases h : p' = p
-    · subst h; simp
+    · subst h; simp only [↓reduceDIte]
     · simp only [dite_eq_right h]
       have hne : z.val.1.val ≠ p'.val := by
         rw [hz]
         exact fun heq ↦ h (Subtype.ext heq.symm)
       rw [coord_eq_unitDir z p' hne]
       apply Subtype.ext
-      simp [unitDir, hz]
+      simp only [unitDir, hz]
 
 /-! ### Compactness, separation, non-metrizability -/
 
@@ -336,7 +337,7 @@ theorem not_secondCountable_filippovSet {L : Set ℂ} (hL : L ⊆ Metric.ball (0
   have hxW : ∀ p : L, liftOn hL p oneS1 ∈ W p := fun p ↦ by
     classical
     change 0 < ((if h : p = p then oneS1 else _).val).re
-    simp [oneS1]
+    simp only [↓reduceDIte, oneS1, Complex.one_re, zero_lt_one]
   have hB : ∀ p : L, ∃ B ∈ ℬ, liftOn hL p oneS1 ∈ B ∧ B ⊆ W p := fun p ↦
     hℬ.isOpen_iff.mp (hWo p) _ (hxW p)
   choose B hBmem hxB hBW using hB
@@ -426,7 +427,7 @@ theorem planeSector_inter_ball_nonempty {p c : ℂ} {A : Set S1} {r δ : ℝ}
   let t : ℝ := min (r / 2) ((δ - dist p c) / 2)
   have ht : 0 < t := lt_min (by linarith) (by linarith)
   obtain ⟨hne, hdir⟩ := unitDir_add_smul_pos p u ht
-  have hu : ‖u.val‖ = 1 := by simp
+  have hu : ‖u.val‖ = 1 := by simp only [norm_eq_of_mem_sphere]
   refine ⟨p + (t : ℂ) * u.val, ⟨⟨?_, hne, ?_⟩, ?_⟩⟩
   · rw [Metric.mem_ball, dist_eq_norm]
     have hsub : p + (t : ℂ) * u.val - p = (t : ℂ) * u.val := by ring
@@ -517,11 +518,11 @@ theorem exists_basic_nbhd_subset {L : Set ℂ} {W : Set (FilippovSet L)} (hW : I
       exact ⟨hp'I, fun h ↦ hp'ne (Subtype.ext (h.trans hzp))⟩
     let A : Set S1 := if hp : p ∈ I then T p else Set.univ
     have hAo : IsOpen A := by
-      dsimp [A]; split_ifs with hp
+      dsimp only [dite_eq_ite, A]; split_ifs with hp
       · exact (hTo p hp).1
       · exact isOpen_univ
     have hzA : z.val.2 p ∈ A := by
-      dsimp [A]; split_ifs with hp
+      dsimp only [dite_eq_ite, A]; split_ifs with hp
       · exact (hTo p hp).2
       · trivial
     refine ⟨A, r, hAo, hzA, hr, fun w hw ↦ ?_⟩
@@ -533,7 +534,7 @@ theorem exists_basic_nbhd_subset {L : Set ℂ} {W : Set (FilippovSet L)} (hW : I
     · subst hp'p
       have hwA : w.val.2 p' ∈ A := hw.2
       have hp'I : p' ∈ I := Finset.mem_coe.mp hp'
-      dsimp [A] at hwA
+      dsimp only [dite_eq_ite, A] at hwA
       rw [ite_eq_left hp'I] at hwA
       exact hwA
     · obtain ⟨hqne, hqT⟩ := hrspec p' (Finset.mem_erase.mpr ⟨hp'p, hp'⟩) w.val.1.val hwB
@@ -687,16 +688,16 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
   have hL0 : hL_fn 0 = 0 := by
     simp only [hL_fn, zero_add]
     convert tsum_zero with s
-    simp [ind, not_lt.mpr (hS01 s.val s.property).1.le]
+    simp only [not_lt.mpr (hS01 s.val s.property).1.le, ↓reduceIte, ind]
   have hR0 : hR_fn 0 = 0 := by
     simp only [hR_fn, zero_add]
     convert tsum_zero with s
-    simp [ind, not_le.mpr (hS01 s.val s.property).1]
+    simp only [not_le.mpr (hS01 s.val s.property).1, ↓reduceIte, ind]
   have hL1 : hL_fn 1 = M := by
     simp only [M, hL_fn, hR_fn]
     congr 1
     refine tsum_congr fun s ↦ ?_
-    simp [ind, (hS01 s.val s.property).2, (hS01 s.val s.property).2.le]
+    simp only [(hS01 s.val s.property).2, ↓reduceIte, (hS01 s.val s.property).2.le, ind]
   have hM_pos : 0 < M := by
     have hnn : (0 : ℝ) ≤ ∑' s : S, ind (fun s ↦ s.val ≤ 1) s :=
       tsum_nonneg fun s ↦ by dsimp [ind]; by_cases h : s.val ≤ 1 <;> simp [h, (hw_pos s).le]
@@ -706,9 +707,9 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     have hts : (∑' s : S, ind (fun s ↦ s.val < t) s) ≤
         ∑' s : S, ind (fun s ↦ s.val ≤ t) s :=
       (hsum_ind _).tsum_le_tsum (fun s ↦ by
-        dsimp [ind]
+        dsimp only [ind]
         by_cases h1 : s.val < t
-        · simp [h1, h1.le]
+        · simp only [h1, ↓reduceIte, h1.le, Std.le_refl]
         · by_cases h2 : s.val ≤ t <;> simp [h1, h2, (hw_pos s).le]) (hsum_ind _)
     change t + _ ≤ t + _
     linarith
@@ -716,9 +717,9 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     have hts : (∑' s : S, ind (fun s ↦ s.val ≤ t₁) s) ≤
         ∑' s : S, ind (fun s ↦ s.val < t₂) s :=
       (hsum_ind _).tsum_le_tsum (fun s ↦ by
-        dsimp [ind]
+        dsimp only [ind]
         by_cases h1 : s.val ≤ t₁
-        · simp [h1, lt_of_le_of_lt h1 hlt]
+        · simp only [h1, ↓reduceIte, lt_of_le_of_lt h1 hlt, Std.le_refl]
         · by_cases h2 : s.val < t₂ <;> simp [h1, h2, (hw_pos s).le]) (hsum_ind _)
     change t₁ + _ < t₂ + _
     linarith
@@ -730,7 +731,8 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
       change (s.val + _) - (s.val + _) = _
       linarith
     rw [hdiff, tsum_eq_single s]
-    · simp [ind]
+    · simp only [Subtype.coe_le_coe, Std.le_refl, ↓reduceIte, Subtype.coe_lt_coe,
+        lt_self_iff_false, sub_zero, ind]
     · intro s' hs'
       have hne : s'.val ≠ s.val := fun h ↦ hs' (Subtype.ext h)
       by_cases hlt : s'.val < s.val
@@ -747,8 +749,8 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     have hsum_eq : (∑' s : S, (ind (fun s ↦ s ∈ F) s + ind (fun s ↦ s ∉ F) s)) = ∑' s : S, w s :=
       tsum_congr fun s ↦ by dsimp [ind]; by_cases hs : s ∈ F <;> simp [hs]
     have hfin : (∑' s : S, ind (fun s ↦ s ∈ F) s) = ∑ s ∈ F, w s := by
-      rw [tsum_eq_sum (s := F) (fun s hs ↦ by simp [ind, hs])]
-      exact Finset.sum_congr rfl fun s hs ↦ by simp [ind, hs]
+      rw [tsum_eq_sum (s := F) (fun s hs ↦ by simp only [hs, ↓reduceIte, ind])]
+      exact Finset.sum_congr rfl fun s hs ↦ by simp only [hs, ↓reduceIte, ind]
     have hdist := hF F subset_rfl
     rw [Real.dist_eq, abs_lt] at hdist
     linarith
@@ -759,12 +761,12 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     let F_lt := F.filter (fun s : S ↦ s.val < t₀)
     let m₀ : ℝ := if h : F_lt.Nonempty then F_lt.sup' h Subtype.val else 0
     have hm₀_nonneg : 0 ≤ m₀ := by
-      dsimp [m₀]; split_ifs with h
+      dsimp only [m₀]; split_ifs with h
       · obtain ⟨s, hs⟩ := h
         exact le_trans (hS01 s.val s.property).1.le (Finset.le_sup' Subtype.val hs)
       · exact le_rfl
     have hm₀_lt : m₀ < t₀ := by
-      dsimp [m₀]; split_ifs with h
+      dsimp only [m₀]; split_ifs with h
       · exact (Finset.sup'_lt_iff h).mpr fun s hs ↦ (Finset.mem_filter.mp hs).2
       · exact ht₀0
     let t₁ : ℝ := max ((m₀ + t₀) / 2) (t₀ - ε / 2)
@@ -776,19 +778,19 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     have hts_le : (∑' s : S, (ind (fun s ↦ s.val < t₀) s - ind (fun s ↦ s.val < t₁) s)) ≤
         ∑' s : S, ind (fun s ↦ s ∉ F) s := by
       refine ((hsum_ind _).sub (hsum_ind _)).tsum_le_tsum (fun s ↦ ?_) (hsum_ind _)
-      dsimp [ind]
+      dsimp only [ind]
       by_cases hsF : s ∈ F
       · simp only [hsF, not_true_eq_false, ↓reduceIte]
         by_cases hst₀ : s.val < t₀
         · have hs_mem : s ∈ F_lt := Finset.mem_filter.mpr ⟨hsF, hst₀⟩
           have hs_le_m₀ : s.val ≤ m₀ := by
-            dsimp [m₀]; rw [dite_eq_left ⟨s, hs_mem⟩]
+            dsimp only [m₀]; rw [dite_eq_left ⟨s, hs_mem⟩]
             exact Finset.le_sup' Subtype.val hs_mem
           have hst₁ : s.val < t₁ := lt_of_le_of_lt hs_le_m₀
             (lt_of_lt_of_le (by linarith) (le_max_left _ _))
-          simp [hst₀, hst₁]
+          simp only [hst₀, ↓reduceIte, hst₁, sub_self, Std.le_refl]
         · have hst₁ : ¬s.val < t₁ := fun h ↦ hst₀ (h.trans ht₁_lt)
-          simp [hst₀, hst₁]
+          simp only [hst₀, ↓reduceIte, hst₁, sub_self, Std.le_refl]
       · simp only [hsF, not_false_eq_true, ↓reduceIte]
         by_cases hst₀ : s.val < t₀ <;> by_cases hst₁ : s.val < t₁ <;>
           simp only [hst₀, hst₁, ↓reduceIte] <;> linarith [hw_pos s]
@@ -800,12 +802,12 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     let F_gt := F.filter (fun s : S ↦ t₀ < s.val)
     let m₀ : ℝ := if h : F_gt.Nonempty then F_gt.inf' h Subtype.val else 1
     have hm₀_le : m₀ ≤ 1 := by
-      dsimp [m₀]; split_ifs with h
+      dsimp only [m₀]; split_ifs with h
       · obtain ⟨s, hs⟩ := h
         exact le_trans (Finset.inf'_le Subtype.val hs) (hS01 s.val s.property).2.le
       · exact le_rfl
     have ht₀_lt : t₀ < m₀ := by
-      dsimp [m₀]; split_ifs with h
+      dsimp only [m₀]; split_ifs with h
       · exact (Finset.lt_inf'_iff h).mpr fun s hs ↦ (Finset.mem_filter.mp hs).2
       · exact ht₀1
     let t₁ : ℝ := min ((t₀ + m₀) / 2) (t₀ + ε / 2)
@@ -817,20 +819,20 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     have hts_le : (∑' s : S, (ind (fun s ↦ s.val ≤ t₁) s - ind (fun s ↦ s.val ≤ t₀) s)) ≤
         ∑' s : S, ind (fun s ↦ s ∉ F) s := by
       refine ((hsum_ind _).sub (hsum_ind _)).tsum_le_tsum (fun s ↦ ?_) (hsum_ind _)
-      dsimp [ind]
+      dsimp only [ind]
       by_cases hsF : s ∈ F
       · simp only [hsF, not_true_eq_false, ↓reduceIte]
         by_cases hst₀ : s.val ≤ t₀
         · have hst₁ : s.val ≤ t₁ := hst₀.trans ht₀_lt_t₁.le
-          simp [hst₀, hst₁]
+          simp only [hst₁, ↓reduceIte, hst₀, sub_self, Std.le_refl]
         · have hgt : t₀ < s.val := lt_of_not_ge hst₀
           have hs_mem : s ∈ F_gt := Finset.mem_filter.mpr ⟨hsF, hgt⟩
           have hm₀_le_s : m₀ ≤ s.val := by
-            dsimp [m₀]; rw [dite_eq_left ⟨s, hs_mem⟩]
+            dsimp only [m₀]; rw [dite_eq_left ⟨s, hs_mem⟩]
             exact Finset.inf'_le Subtype.val hs_mem
           have hst₁ : ¬s.val ≤ t₁ := not_le.mpr
             (lt_of_le_of_lt (min_le_left _ _) (by linarith))
-          simp [hst₀, hst₁]
+          simp only [hst₁, ↓reduceIte, hst₀, sub_self, Std.le_refl]
       · simp only [hsF, not_false_eq_true, ↓reduceIte]
         by_cases hst₁ : s.val ≤ t₁ <;> by_cases hst₀ : s.val ≤ t₀ <;>
           simp only [hst₁, hst₀, ↓reduceIte] <;> linarith [hw_pos s]
@@ -993,7 +995,8 @@ theorem isNowhereDense_segment (a b : ℂ) : IsNowhereDense (segment ℝ a b) :=
     have hw_mem : w ∈ segment ℝ a b := by
       apply hsub
       rw [Metric.mem_ball, dist_eq_norm]
-      have h1 : w - z = ((ε / 2 : ℝ) : ℂ) * Complex.I * u := by simp [w]
+      have h1 : w - z = ((ε / 2 : ℝ) : ℂ) * Complex.I * u := by simp only [Complex.ofReal_div,
+          Complex.ofReal_ofNat, add_sub_cancel_left, w]
       rw [h1, norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (by linarith),
         Complex.norm_I, hu, mul_one, mul_one]
       linarith
@@ -1008,11 +1011,12 @@ theorem isNowhereDense_segment (a b : ℂ) : IsNowhereDense (segment ℝ a b) :=
     have hne : ((‖b - a‖ : ℝ) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (sub_ne_zero.mpr (Ne.symm hab)))
     have hba : b - a = ((‖b - a‖ : ℝ) : ℂ) * u := by
-      simp [u, mul_div_cancel₀ _ hne]
+      simp only [mul_div_cancel₀ _ hne, u]
     have hune : u ≠ 0 := by intro h0; rw [h0, norm_zero] at hu; norm_num at hu
     have hmul : (((ε / 2 : ℝ) : ℂ) * Complex.I) * u =
         (((t₂ - t₁ : ℝ) : ℂ) * ((‖b - a‖ : ℝ) : ℂ)) * u := by
-      calc (((ε / 2 : ℝ) : ℂ) * Complex.I) * u = w - z := by simp [w]
+      calc (((ε / 2 : ℝ) : ℂ) * Complex.I) * u = w - z := by simp only [Complex.ofReal_div,
+          Complex.ofReal_ofNat, add_sub_cancel_left, w]
         _ = ((t₂ - t₁ : ℝ) : ℂ) * (b - a) := hdiff
         _ = ((t₂ - t₁ : ℝ) : ℂ) * (((‖b - a‖ : ℝ) : ℂ) * u) :=
           congrArg (((t₂ - t₁ : ℝ) : ℂ) * ·) hba
@@ -1020,7 +1024,9 @@ theorem isNowhereDense_segment (a b : ℂ) : IsNowhereDense (segment ℝ a b) :=
     have heq := mul_right_cancel₀ hune hmul
     have him := congrArg Complex.im heq
     have hleft_im : ((((ε / 2 : ℝ) : ℂ) * Complex.I)).im = ε / 2 := by
-      simp [Complex.mul_im]
+      simp only [Complex.ofReal_div, Complex.ofReal_ofNat, Complex.mul_im, Complex.div_ofNat_re,
+          Complex.ofReal_re, Complex.I_im, mul_one, Complex.div_ofNat_im, Complex.ofReal_im,
+          zero_div, Complex.I_re, mul_zero, add_zero]
     have hright_im : (((t₂ - t₁ : ℝ) : ℂ) * ((‖b - a‖ : ℝ) : ℂ)).im = 0 := by
       rw [← Complex.ofReal_mul, Complex.ofReal_im]
     rw [hleft_im, hright_im] at him
@@ -1102,7 +1108,7 @@ theorem exists_lifted_segment {L : Set ℂ} {a b : ClosedDisk} (hab : a ≠ b)
       ⟨(-u.val) * Complex.exp ((θ : ℂ) * Complex.I), by
         rw [Metric.mem_sphere, dist_zero_right, norm_mul, norm_neg,
           Complex.norm_exp_ofReal_mul_I, mul_one]
-        simp⟩
+        simp only [norm_eq_of_mem_sphere]⟩
     else
       unitDir p.val (qU t).val (fun heq ↦ by
         have hmem := htauU_mem t
@@ -1247,7 +1253,7 @@ theorem pathConnectedSpace_S1 : PathConnectedSpace S1 := by
   have hsurj : Function.Surjective f := by
     intro u
     refine ⟨Complex.arg u.val, Subtype.ext ?_⟩
-    have hu : ‖u.val‖ = 1 := by simp
+    have hu : ‖u.val‖ = 1 := by simp only [norm_eq_of_mem_sphere]
     have := Complex.norm_mul_exp_arg_mul_I u.val
     rw [hu, Complex.ofReal_one, one_mul] at this
     exact this
@@ -1263,7 +1269,7 @@ theorem exists_open_pathConnected_arc {u : S1} {A : Set S1} (hAo : IsOpen A) (hu
   let rot : ℝ → S1 := fun t ↦
     ⟨u.val * Complex.exp ((t : ℂ) * Complex.I), by
       rw [Metric.mem_sphere, dist_zero_right, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
-      simp⟩
+      simp only [norm_eq_of_mem_sphere]⟩
   have hrot_cont : Continuous rot := Continuous.subtype_mk
     (continuous_const.mul (Complex.continuous_exp.comp
       (Complex.continuous_ofReal.mul continuous_const))) _
@@ -1276,10 +1282,10 @@ theorem exists_open_pathConnected_arc {u : S1} {A : Set S1} (hAo : IsOpen A) (hu
   have hδ_lt_pi : δ < Real.pi := lt_of_le_of_lt (min_le_right _ _) (by linarith [Real.pi_pos])
   let A₀ : Set S1 := rot '' Set.Ioo (-δ) δ
   have hA₀_eq : A₀ = { v : S1 | Real.cos δ < (v.val * star u.val).re } := by
-    have hu_norm : ‖u.val‖ = 1 := by simp
+    have hu_norm : ‖u.val‖ = 1 := by simp only [norm_eq_of_mem_sphere]
     have hu_mul : u.val * star u.val = 1 := by
       rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, hu_norm]
-      simp
+      simp only [one_pow, Complex.ofReal_one]
     ext v
     constructor
     · rintro ⟨t, ⟨ht1, ht2⟩, rfl⟩
@@ -1297,8 +1303,9 @@ theorem exists_open_pathConnected_arc {u : S1} {A : Set S1} (hAo : IsOpen A) (hu
     · intro hv
       let w : ℂ := v.val * star u.val
       have hw_norm : ‖w‖ = 1 := by
-        have hv_norm : ‖v.val‖ = 1 := by simp
-        simp [w, hv_norm, hu_norm]
+        have hv_norm : ‖v.val‖ = 1 := by simp only [norm_eq_of_mem_sphere]
+        simp only [RCLike.star_def, Complex.norm_mul, hv_norm, RCLike.norm_conj, hu_norm, mul_one,
+            w]
       have hw_re : Real.cos δ < w.re := hv
       let t : ℝ := Complex.arg w
       have hw_eq : Complex.exp ((t : ℂ) * Complex.I) = w := by
@@ -1399,7 +1406,7 @@ theorem locallyPathConnectedSpace_filippovSet (hCH : continuum.{0} = aleph 1) :
         refine ⟨Metric.mem_ball_self hr, ?_⟩
         classical
         change (if h : p = p then u else _) ∈ A₀
-        simpa using huA₀
+        simpa only [↓reduceDIte] using huA₀
       rw [hz_eq, hw_eq]
       exact (joinedIn_fibre hLsub hjA).mono hsub_fib
     · have hne_disk : z.val.1 ≠ w.val.1 := fun h ↦ hwp (congrArg Subtype.val h).symm
@@ -1413,7 +1420,7 @@ theorem locallyPathConnectedSpace_filippovSet (hCH : continuum.{0} = aleph 1) :
           refine ⟨Metric.mem_ball_self hr, ?_⟩
           classical
           change (if h : p = p then u else _) ∈ A₀
-          simpa using huA₀
+          simpa only [↓reduceDIte] using huA₀
         rw [hz_eq]
         exact (joinedIn_fibre hLsub (hA₀pc.joinedIn _ hzA₀ _ hvA₀)).mono hsub_fib
       have hcnt : (L ∩ segment ℝ z.val.1.val w.val.1.val).Countable :=
@@ -1425,7 +1432,7 @@ theorem locallyPathConnectedSpace_filippovSet (hCH : continuum.{0} = aleph 1) :
         rw [eq_liftOn hLsub h1]
         congr 1
         have hd := hγ0_dir p rfl
-        exact hd.trans (Subtype.ext (by simp [unitDir, v, p]))
+        exact hd.trans (Subtype.ext (by simp only [unitDir, v, p]))
       have hγ_in_V : ∀ t : unitInterval, γ t ∈ V := fun t ↦ by
         rcases eq_or_lt_of_le t.property.1 with ht0 | ht0
         · have ht_zero : t = 0 := Subtype.ext ht0.symm
@@ -1433,7 +1440,7 @@ theorem locallyPathConnectedSpace_filippovSet (hCH : continuum.{0} = aleph 1) :
           refine ⟨Metric.mem_ball_self hr, ?_⟩
           classical
           change (if h : p = p then v else _) ∈ A₀
-          simpa using hvA₀
+          simpa only [↓reduceDIte] using hvA₀
         · rcases eq_or_lt_of_le t.property.2 with ht1 | ht1
           · have ht_one : t = 1 := Subtype.ext ht1
             rw [ht_one]
@@ -1441,7 +1448,7 @@ theorem locallyPathConnectedSpace_filippovSet (hCH : continuum.{0} = aleph 1) :
             refine ⟨h1val.symm ▸ hwV.1, ?_⟩
             rw [coord_eq_unitDir (γ 1) p (h1val.symm ▸ hwp)]
             have : unitDir p.val (γ 1).val.1.val (h1val.symm ▸ hwp) = v := by
-              apply Subtype.ext; simp [unitDir, v, h1val]
+              apply Subtype.ext; simp only [unitDir, h1val, v]
             exact this ▸ hvA₀
           · have hop := hγ_open t ht0 ht1
             rw [openSegment_eq_image] at hop
@@ -1461,7 +1468,7 @@ theorem locallyPathConnectedSpace_filippovSet (hCH : continuum.{0} = aleph 1) :
             · rw [Metric.mem_ball, dist_eq_norm, hqsub, norm_mul, Complex.norm_real,
                 Real.norm_of_nonneg hs0.le]
               have hwlt : ‖w.val.1.val - p.val‖ < r := by
-                simpa [Metric.mem_ball, dist_eq_norm] using hwV.1
+                simpa only [Metric.mem_ball, dist_eq_norm] using hwV.1
               have hwpos : 0 < ‖w.val.1.val - p.val‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hwp)
               nlinarith
             · rw [coord_eq_unitDir (γ t) p hqne]
@@ -1559,7 +1566,8 @@ theorem nontrivial : Nontrivial (FilippovDisk hCH) := by
   let negOneDisk : ClosedDisk := ⟨-1, by simp [Metric.mem_closedBall]⟩
   have h2 : negOneDisk.val ∉ luzinSet hCH := fun h ↦ by
     have := luzinSet_subset_ball hCH h
-    simp [negOneDisk, Metric.mem_ball] at this
+    simp only [Metric.mem_ball, dist_zero_right, norm_neg, norm_one, lt_self_iff_false,
+        negOneDisk] at this
   refine ⟨⟨liftOff oneDisk h1, liftOff negOneDisk h2, fun heq ↦ ?_⟩⟩
   have hval := congrArg (fun z : FilippovDisk hCH ↦ z.val.1.val) heq
   norm_num [liftOff, oneDisk, negOneDisk] at hval

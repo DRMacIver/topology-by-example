@@ -177,7 +177,7 @@ lemma star_d_star_inlX (i j k : ℤ) (hij : (ComplexShape.down ℤ).Rel i j)
 @[reassoc (attr := simp)]
 lemma eqToHom_desusp_fstX {a b : ℤ} (h : a = b) (k : ℤ) (hk : (ComplexShape.down ℤ).Rel (b + 1) k) :
     eqToHom (congrArg (desusp (cone f)).X h) ≫ fstX f (b + 1) k hk =
-      fstX f (a + 1) k (by simp at hk ⊢; omega) := by
+      fstX f (a + 1) k (by simp only [ComplexShape.down_Rel, add_left_inj] at hk ⊢; omega) := by
   subst h; simp only [desusp_X, homotopyCofiber_X, eqToHom_refl, id_comp]
 
 @[reassoc (attr := simp)]
@@ -191,7 +191,7 @@ lemma eqToHom_desusp_sndX {a b : ℤ} (h : a = b) :
 lemma inlX_fstX_of_rel {a b c : ℤ} (h : (ComplexShape.down ℤ).Rel c a)
     (h' : (ComplexShape.down ℤ).Rel c b) :
     inlX f a c h ≫ fstX f c b h' = (A.XIsoOfEq (by simp at h h'; omega : a = b)).hom := by
-  obtain rfl : b = a := by simp at h h'; omega
+  obtain rfl : b = a := by simp only [ComplexShape.down_Rel] at h h'; omega
   simp only [inlX_fstX, XIsoOfEq_rfl, Iso.refl_hom]
 
 variable {B' D' : ChainComplex V ℤ} {j : A ⟶ B} {j' : D' ⟶ B'} {m : A ⟶ D'} {n : B ⟶ B'}
@@ -223,7 +223,7 @@ lemma isPoincare_comp_of_isIso {C : ChainComplex V ℤ} {p : C ⟶ C} (hp : p �
   have hp' : dualHom J N p ≫ dualHom J N p = dualHom J N p := by rw [← dualHom_comp, hp]
   have hi : p ≫ inv φ = inv φ ≫ dualHom J N p := by
     rw [← cancel_epi φ, IsIso.hom_inv_id_assoc, ← reassoc_of% h, IsIso.hom_inv_id, comp_id]
-  refine ⟨p ≫ inv φ ≫ dualHom J N p, by simp [reassoc_of% hp, hp'], ⟨Homotopy.ofEq ?_⟩,
+  refine ⟨p ≫ inv φ ≫ dualHom J N p, by simp only [assoc, hp', reassoc_of% hp], ⟨Homotopy.ofEq ?_⟩,
     ⟨Homotopy.ofEq ?_⟩⟩
   · simp only [assoc, reassoc_of% h, hp, IsIso.inv_hom_id_assoc]
   · rw [assoc, reassoc_of% hp, reassoc_of% hi, IsIso.hom_inv_id_assoc, hp']
@@ -255,31 +255,35 @@ def swapF (r : ℤ) : (dualComplex J N X.bdC).X r ⟶ X.bdC.X r :=
 lemma star_fstX_swapF (r b : ℤ) (h : (ComplexShape.down ℤ).Rel (N - r + 1) b) :
     J.star (fstX X.φ (N - r + 1) b h) ≫ X.swapF r = (r * N).negOnePow •
       ((X.C.XIsoOfEq (by simp at h; omega : N + 1 - b = r + 1)).hom ≫ inrX X.φ (r + 1)) := by
-  obtain rfl : b = N - r := by simp at h; omega
-  simp [swapF]
+  obtain rfl : b = N - r := by simp only [ComplexShape.down_Rel, add_left_inj] at h; omega
+  simp only [dualComplex_X, desusp_X, homotopyCofiber_X, swapF, comp_add, Linear.comp_units_smul,
+      cone.star_fstX_inlX_assoc, cone.star_fstX_inrX_assoc, zero_comp, smul_zero, add_zero]
 
 @[reassoc]
 lemma star_sndX_swapF (r : ℤ) :
     J.star (sndX X.φ (N - r + 1)) ≫ X.swapF r = (N + r).negOnePow •
       ((X.C.XIsoOfEq (by omega : N - r + 1 = N + 1 - r)).hom ≫
         inlX X.φ r (r + 1) (down_rel_succ r)) := by
-  simp [swapF]
+  simp only [desusp_X, homotopyCofiber_X, swapF, dualComplex_X, comp_add, Linear.comp_units_smul,
+      cone.star_sndX_inlX_assoc, zero_comp, smul_zero, cone.star_sndX_inrX_assoc, zero_add]
 
 @[reassoc]
 lemma swapF_fstX (r c : ℤ) (h : (ComplexShape.down ℤ).Rel (r + 1) c) :
     X.swapF r ≫ fstX X.φ (r + 1) c h = (N + r).negOnePow •
       (J.star (inrX X.φ (N - r + 1)) ≫
         (X.C.XIsoOfEq (by simp at h; omega : N - r + 1 = N + 1 - c)).hom) := by
-  obtain rfl : c = r := by simp at h; omega
-  simp [swapF]
+  obtain rfl : c = r := by simp only [ComplexShape.down_Rel, add_left_inj] at h; omega
+  simp only [dualComplex_X, desusp_X, homotopyCofiber_X, swapF, add_comp, Linear.units_smul_comp,
+      assoc, inrX_fstX, comp_zero, smul_zero, inlX_fstX, comp_id, zero_add]
 
 @[reassoc]
 lemma swapF_sndX (r b : ℤ) (h : (ComplexShape.down ℤ).Rel (N - r + 1) b) :
     X.swapF r ≫ sndX X.φ (r + 1) = (r * N).negOnePow •
       (J.star (inlX X.φ b (N - r + 1) h) ≫
         (X.C.XIsoOfEq (by simp at h; omega : N + 1 - b = r + 1)).hom) := by
-  obtain rfl : b = N - r := by simp at h; omega
-  simp [swapF]
+  obtain rfl : b = N - r := by simp only [ComplexShape.down_Rel, add_left_inj] at h; omega
+  simp only [dualComplex_X, desusp_X, homotopyCofiber_X, swapF, add_comp, Linear.units_smul_comp,
+      assoc, inrX_sndX, comp_id, inlX_sndX, comp_zero, smul_zero, add_zero]
 
 omit [HasBinaryBiproducts V] in
 /-- Strict symmetry `Tφ = φ` in components: `φ_a^* = (-1)^{s(N+1-s)} φ_s` for `a + s = N + 1`. -/
@@ -291,7 +295,8 @@ lemma star_φ_f_XIsoOfEq (a s : ℤ) (h : N + 1 - a = s) :
   simp only [transposeHom_f] at hs
   obtain rfl : a = N + 1 - s := by omega
   rw [← hs]
-  simp [smul_smul, XIsoOfEq]
+  simp only [dualComplex_X, XIsoOfEq, eqToIso.hom, eqToIso_refl, Iso.refl_hom,
+      Linear.comp_units_smul, id_comp, smul_smul, Int.units_mul_self, one_smul]
 
 lemma star_swapF (r : ℤ) :
     J.star (X.swapF r) = (r * N).negOnePow • (J.star (inrX X.φ (r + 1)) ≫
@@ -299,13 +304,15 @@ lemma star_swapF (r : ℤ) :
         inlX X.φ (N - r) (N - r + 1) (down_rel_succ _)) +
     (N + r).negOnePow • (J.star (inlX X.φ r (r + 1) (down_rel_succ r)) ≫
       (X.C.XIsoOfEq (by omega : N + 1 - r = N - r + 1)).hom ≫ inrX X.φ (N - r + 1)) := by
-  simp [swapF, J.star_add, J.star_comp, star_XIsoOfEq_hom]
+  simp only [desusp_X, homotopyCofiber_X, dualComplex_X, swapF, J.star_add,
+      StrictInvolution.star_units_smul, J.star_comp, star_XIsoOfEq_hom, StrictInvolution.star_star,
+      assoc]
 
 /-- `∂φ₀` is a chain map. -/
 def bdSwap : dualComplex J N X.bdC ⟶ X.bdC where
   f := X.swapF
   comm' r r' h := by
-    obtain rfl : r = r' + 1 := by simp at h; omega
+    obtain rfl : r = r' + 1 := by simp only [ComplexShape.down_Rel] at h; omega
     apply ext_to_X X.φ (r' + 1) r' (down_rel_succ r')
     · simp [d_fstX X.φ (r' + 1 + 1) (r' + 1) r' (down_rel_succ _) (down_rel_succ _), swapF_fstX,
         swapF_fstX_assoc, star_d_XIsoOfEq]
@@ -329,27 +336,54 @@ lemma bdSwap_symm : IsStrictSymm J N X.bdSwap := by
   ext r
   apply ext_to_X X.φ (r + 1) r (down_rel_succ r)
   · apply cone.ext_star (J := J) X.φ (N - r + 1) (N - r) (down_rel_succ _)
-    · simp [transposeHom_f, swapF_fstX, star_swapF]
-    · simp [transposeHom_f, swapF_fstX, star_swapF, smul_smul]
+    · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, transposeHom_f, bdSwap_f, star_swapF,
+        add_comp, Linear.units_smul_comp, assoc, sub_sub_cancel, eqToHom_naturality, smul_add,
+        eqToHom_desusp_fstX, inlX_fstX_of_rel, inrX_fstX, comp_zero, smul_zero, add_zero,
+        Linear.comp_units_smul, cone.star_fstX_inrX_assoc, zero_comp, swapF_fstX]
+    · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, transposeHom_f, bdSwap_f, star_swapF,
+        add_comp, Linear.units_smul_comp, assoc, sub_sub_cancel, eqToHom_naturality, smul_add,
+        smul_smul, eqToHom_desusp_fstX, inlX_fstX_of_rel, inrX_fstX, comp_zero, smul_zero,
+        add_zero, Linear.comp_units_smul, cone.star_sndX_inrX_assoc, swapF_fstX]
       simp only [XIsoOfEq, eqToIso.hom, eqToHom_trans]
       congr 1
       bd_sign_tac
   · apply cone.ext_star (J := J) X.φ (N - r + 1) (N - r) (down_rel_succ _)
-    · simp [transposeHom_f, swapF_sndX X r (N - r) (down_rel_succ _), star_swapF, smul_smul]
+    · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, transposeHom_f, bdSwap_f, star_swapF,
+        add_comp, Linear.units_smul_comp, assoc, sub_sub_cancel, eqToHom_naturality, smul_add,
+        smul_smul, eqToHom_desusp_sndX, inlX_sndX_assoc, zero_comp, comp_zero, smul_zero,
+        inrX_sndX, comp_id, zero_add, Linear.comp_units_smul, cone.star_fstX_inlX_assoc,
+        swapF_sndX X r (N - r) (down_rel_succ _)]
       simp only [XIsoOfEq, eqToIso.hom, eqToHom_trans]
       congr 1
       bd_sign_tac
-    · simp [transposeHom_f, swapF_sndX X r (N - r) (down_rel_succ _), star_swapF]
+    · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, transposeHom_f, bdSwap_f, star_swapF,
+        add_comp, Linear.units_smul_comp, assoc, sub_sub_cancel, eqToHom_naturality, smul_add,
+        eqToHom_desusp_sndX, inlX_sndX_assoc, zero_comp, comp_zero, smul_zero, inrX_sndX, comp_id,
+        zero_add, Linear.comp_units_smul, cone.star_sndX_inlX_assoc,
+        swapF_sndX X r (N - r) (down_rel_succ _)]
 
 /-- `∂φ₀` commutes with the Kar idempotents: `p_∂^* ∂φ₀ = ∂φ₀ p_∂`. -/
 lemma dualHom_bdP_comp_bdSwap : dualHom J N X.bdP ≫ X.bdSwap = X.bdSwap ≫ X.bdP := by
   ext r
   apply ext_to_X X.φ (r + 1) r (down_rel_succ r) <;>
     apply cone.ext_star (J := J) X.φ (N - r + 1) (N - r) (down_rel_succ _)
-  · simp [star_fstX_swapF_assoc, swapF_fstX]
-  · simp [star_sndX_swapF_assoc, swapF_fstX, star_f_XIsoOfEq]
-  · simp [star_fstX_swapF_assoc, swapF_sndX X r (N - r) (down_rel_succ _), XIsoOfEq_hom_naturality]
-  · simp [star_sndX_swapF_assoc, swapF_sndX X r (N - r) (down_rel_succ _)]
+  · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, comp_f, dualHom_f, desuspMap_f,
+      bdSwap_f, assoc, swapF_fstX, Linear.comp_units_smul, star_fstX_star_coneMap_assoc,
+      StrictInvolution.star_star, cone.star_fstX_inrX_assoc, zero_comp, comp_zero, smul_zero,
+      coneMap_f_fstX, star_fstX_swapF_assoc, Linear.units_smul_comp, inrX_fstX_assoc]
+  · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, comp_f, dualHom_f, desuspMap_f,
+      bdSwap_f, assoc, swapF_fstX, Linear.comp_units_smul, star_sndX_star_coneMap_assoc,
+      cone.star_sndX_inrX_assoc, star_f_XIsoOfEq, coneMap_f_fstX, star_sndX_swapF_assoc,
+      Linear.units_smul_comp, inlX_fstX_assoc]
+  · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, comp_f, dualHom_f, desuspMap_f,
+      bdSwap_f, assoc, swapF_sndX X r (N - r) (down_rel_succ _), Linear.comp_units_smul,
+      star_fstX_star_coneMap_assoc, StrictInvolution.star_star, cone.star_fstX_inlX_assoc,
+      XIsoOfEq_hom_naturality, coneMap_f_sndX, star_fstX_swapF_assoc, Linear.units_smul_comp,
+      inrX_sndX_assoc]
+  · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, comp_f, dualHom_f, desuspMap_f,
+      bdSwap_f, assoc, swapF_sndX X r (N - r) (down_rel_succ _), Linear.comp_units_smul,
+      star_sndX_star_coneMap_assoc, cone.star_sndX_inlX_assoc, zero_comp, comp_zero, smul_zero,
+      coneMap_f_sndX, star_sndX_swapF_assoc, Linear.units_smul_comp, inlX_sndX_assoc]
 
 /-- The inverse components `(x, c) ↦ (α, β) = ((-1)^{rN} c, (-1)^{N+r} x)`. -/
 def swapInvF (r : ℤ) : X.bdC.X r ⟶ (dualComplex J N X.bdC).X r :=
@@ -363,11 +397,27 @@ instance : IsIso X.bdSwap := by
   have (r : ℤ) : IsIso (X.bdSwap.f r) := by
     refine ⟨X.swapInvF r, ?_, ?_⟩
     · apply cone.ext_star (J := J) X.φ (N - r + 1) (N - r) (down_rel_succ _)
-      · simp [star_fstX_swapF_assoc, swapInvF, smul_smul]
-      · simp [star_sndX_swapF_assoc, swapInvF, smul_smul]
+      · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, bdSwap_f, swapInvF, comp_add,
+          Linear.comp_units_smul, star_fstX_swapF_assoc, Linear.units_smul_comp, assoc,
+          inrX_sndX_assoc, XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc, XIsoOfEq_rfl, Iso.refl_hom,
+          id_comp, smul_smul, Int.units_mul_self, one_smul, inrX_fstX_assoc, zero_comp, comp_zero,
+          smul_zero, add_zero, comp_id]
+      · simp only [dualComplex_X, desusp_X, homotopyCofiber_X, bdSwap_f, swapInvF, comp_add,
+          Linear.comp_units_smul, star_sndX_swapF_assoc, Linear.units_smul_comp, assoc,
+          inlX_sndX_assoc, zero_comp, comp_zero, smul_zero, inlX_fstX_assoc,
+          XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc, XIsoOfEq_rfl, Iso.refl_hom, id_comp, smul_smul,
+          Int.units_mul_self, one_smul, zero_add, comp_id]
     · apply ext_to_X X.φ (r + 1) r (down_rel_succ r)
-      · simp [swapF_fstX, swapInvF, smul_smul]
-      · simp [swapF_sndX X r (N - r) (down_rel_succ _), swapInvF, smul_smul]
+      · simp only [desusp_X, homotopyCofiber_X, dualComplex_X, swapInvF, bdSwap_f, add_comp,
+          Linear.units_smul_comp, assoc, swapF_fstX, Linear.comp_units_smul,
+          cone.star_fstX_inrX_assoc, zero_comp, smul_zero, comp_zero, cone.star_sndX_inrX_assoc,
+          XIsoOfEq_hom_comp_XIsoOfEq_hom, XIsoOfEq_rfl, Iso.refl_hom, comp_id, smul_smul,
+          Int.units_mul_self, one_smul, zero_add, id_comp]
+      · simp only [desusp_X, homotopyCofiber_X, dualComplex_X, swapInvF, bdSwap_f, add_comp,
+          Linear.units_smul_comp, assoc, swapF_sndX X r (N - r) (down_rel_succ _),
+          Linear.comp_units_smul, cone.star_fstX_inlX_assoc, XIsoOfEq_hom_comp_XIsoOfEq_hom,
+          XIsoOfEq_rfl, Iso.refl_hom, comp_id, smul_smul, Int.units_mul_self, one_smul,
+          cone.star_sndX_inlX_assoc, zero_comp, smul_zero, comp_zero, add_zero, id_comp]
   exact Hom.isIso_of_components _
 
 /-- **The boundary structure** `∂φ = ∂φ₀ p_∂ : (∂C^{N-*}, p_∂^*) ⟶ (∂C, p_∂)` (`φ_1 = 0` since `φ`
@@ -389,13 +439,15 @@ lemma bdφ_poincare : IsPoincare J N X.bdP X.bdφ :=
 /-- `p_∂` is compatible with the projection `∂C = Σ⁻¹Cone(φ) ⟶ C^{N+1-*}`. -/
 @[reassoc]
 lemma bdP_comp_coneFst : X.bdP ≫ coneFst X.φ = coneFst X.φ ≫ dualHom J (N + 1) X.p := by
-  ext n; simp
+  ext n; simp only [desusp_X, homotopyCofiber_X, dualComplex_X, comp_f, desuspMap_f, coneFst_f,
+      coneMap_f_fstX, dualHom_f]
 
 /-- The relative boundary vanishes strictly: `i ∂φ₀ i^* = 0` for the projection `i`. -/
 lemma dualHom_coneFst_comp_bdSwap_comp_coneFst :
     dualHom J N (coneFst X.φ) ≫ X.bdSwap ≫ coneFst X.φ = 0 := by
   ext r
-  simp [star_fstX_swapF_assoc]
+  simp only [dualComplex_X, comp_f, desusp_X, homotopyCofiber_X, dualHom_f, coneFst_f, bdSwap_f,
+      star_fstX_swapF_assoc, Linear.units_smul_comp, assoc, inrX_fstX, comp_zero, smul_zero, zero_f]
 
 /-- **The boundary map** `j = i p^* : ∂C ⟶ C^{N+1-*}`, `(x, c) ↦ p^* x`. -/
 def bdJ : X.bdC ⟶ dualComplex J (N + 1) X.C := coneFst X.φ ≫ dualHom J (N + 1) X.p
@@ -420,24 +472,32 @@ def coneι : X.C ⟶ cone X.bdJ where
   f s := (X.C.XIsoOfEq (by omega : s = s - 1 + 1)).hom ≫ inrX X.φ (s - 1 + 1) ≫
     inlX X.bdJ (s - 1) s (down_rel_pred s)
   comm' s s' h := by
-    obtain rfl : s' = s - 1 := by simp at h; omega
+    obtain rfl : s' = s - 1 := by simp only [ComplexShape.down_Rel] at h; omega
     apply ext_to_X X.bdJ (s - 1) (s - 1 - 1) (down_rel_pred _)
-    · simp [inlX_d_assoc X.bdJ s (s - 1) (s - 1 - 1) (down_rel_pred s) (down_rel_pred _)]
-    · simp [d_sndX X.bdJ s (s - 1) (down_rel_pred s)]
+    · simp only [desusp_X, homotopyCofiber_X, homotopyCofiber_d, assoc,
+        inlX_d_assoc X.bdJ s (s - 1) (s - 1 - 1) (down_rel_pred s) (down_rel_pred _), neg_comp,
+        neg_neg, dualComplex_X, bdJ_f, dualHom_f, add_comp, inlX_fstX, comp_id, inrX_fstX,
+        comp_zero, add_zero, inrX_d, XIsoOfEq_hom_comp_d_assoc, d_comp_XIsoOfEq_hom_assoc]
+    · simp only [dualComplex_X, homotopyCofiber_X, homotopyCofiber_d, assoc,
+        d_sndX X.bdJ s (s - 1) (down_rel_pred s), desusp_X, bdJ_f, dualHom_f,
+        Linear.comp_units_smul, comp_add, inlX_fstX_assoc, inlX_sndX_assoc, zero_comp, smul_zero,
+        add_zero, inrX_fstX_assoc, comp_zero, d_comp_XIsoOfEq_hom_assoc, inlX_sndX]
 
 /-- `π : Cone(j) ⟶ C`, `((x, c), e) ↦ c - φ e`. -/
 def coneπ : cone X.bdJ ⟶ X.C where
   f s := fstX X.bdJ s (s - 1) (down_rel_pred s) ≫ sndX X.φ (s - 1 + 1) ≫
       (X.C.XIsoOfEq (by omega : s - 1 + 1 = s)).hom - sndX X.bdJ s ≫ X.φ.f s
   comm' s s' h := by
-    obtain rfl : s' = s - 1 := by simp at h; omega
+    obtain rfl : s' = s - 1 := by simp only [ComplexShape.down_Rel] at h; omega
     apply ext_from_X X.bdJ (s - 1) s (down_rel_pred s)
     · apply ext_from_X X.φ (s - 1) (s - 1 + 1) (down_rel_succ _)
       · simp [inlX_d_assoc X.bdJ s (s - 1) (s - 1 - 1) (down_rel_pred s) (down_rel_pred _),
           d_sndX_assoc X.φ (s - 1 + 1) (s - 1 - 1 + 1) (by simp)]
       · simp [inlX_d_assoc X.bdJ s (s - 1) (s - 1 - 1) (down_rel_pred s) (down_rel_pred _),
           d_sndX_assoc X.φ (s - 1 + 1) (s - 1 - 1 + 1) (by simp)]
-    · simp
+    · simp only [dualComplex_X, homotopyCofiber_X, desusp_X, sub_comp, assoc, XIsoOfEq_hom_comp_d,
+        Hom.comm, Linear.units_smul_comp, Linear.comp_units_smul, comp_sub, inrX_fstX_assoc,
+        zero_comp, inrX_sndX_assoc, zero_sub, homotopyCofiber_d, inrX_d_assoc, comp_zero]
 
 @[simp]
 lemma coneι_f (s : ℤ) : X.coneι.f s = (X.C.XIsoOfEq (by omega : s = s - 1 + 1)).hom ≫
@@ -450,7 +510,9 @@ lemma coneπ_f (s : ℤ) : X.coneπ.f s = fstX X.bdJ s (s - 1) (down_rel_pred s)
 
 @[reassoc (attr := simp)]
 lemma coneι_coneπ : X.coneι ≫ X.coneπ = 𝟙 X.C := by
-  ext s; simp
+  ext s; simp only [comp_f, homotopyCofiber_X, coneι_f, coneπ_f, desusp_X, dualComplex_X, comp_sub,
+      assoc, inlX_fstX_assoc, inrX_sndX_assoc, XIsoOfEq_hom_comp_XIsoOfEq_hom, XIsoOfEq_rfl,
+      Iso.refl_hom, inlX_sndX_assoc, zero_comp, comp_zero, sub_zero, id_f]
 
 lemma bdP_comp_bdJ : X.bdP ≫ X.bdJ = X.bdJ ≫ dualHom J (N + 1) X.p := by
   simp only [bdJ, X.bdP_comp_coneFst_assoc, dualHom_p_idem, assoc]
@@ -463,7 +525,9 @@ lemma coneIdem_comp_coneπ : X.coneIdem ≫ X.coneπ = X.coneπ ≫ X.p := by
   apply ext_from_X X.bdJ (n - 1) n (down_rel_pred n)
   · apply ext_from_X X.φ (n - 1) (n - 1 + 1) (down_rel_succ _) <;>
       simp [XIsoOfEq_hom_naturality]
-  · simp
+  · simp only [dualComplex_X, comp_f, homotopyCofiber_X, coneπ_f, desusp_X, comp_sub,
+      coneMap_f_fstX_assoc, desuspMap_f, coneMap_f_sndX_assoc, dualHom_f, star_p_f_comp_φ_f,
+      inrX_fstX_assoc, zero_comp, inrX_sndX_assoc, zero_sub, sub_comp, assoc, φ_f_comp_p_f]
 
 set_option linter.unusedSimpArgs false in
 /-- `coneIdem ≃ coneIdem π ι` via `h((x, c), e) = ((e, 0), 0)`. -/
@@ -476,7 +540,7 @@ def coneHomotopy : Homotopy X.coneIdem (X.coneIdem ≫ X.coneπ ≫ X.coneι) :=
     have h₁ := d_sndX X.bdJ n (n - 1) (down_rel_pred n)
     have h₂ := inlX_d X.bdJ (n + 1) n (n - 1) (down_rel_succ n) (down_rel_pred n)
     have h₃ := d_fstX X.φ (n + 1) (n - 1 + 1) (n - 1) (by simp) (down_rel_succ _)
-    have h₄ := d_sndX X.φ (n + 1) (n - 1 + 1) (by simp)
+    have h₄ := d_sndX X.φ (n + 1) (n - 1 + 1) (by simp only [sub_add_cancel, ComplexShape.down_Rel])
     apply ext_from_X X.bdJ (n - 1) n (down_rel_pred n)
     · apply ext_from_X X.φ (n - 1) (n - 1 + 1) (down_rel_succ _) <;>
         apply ext_to_X X.bdJ n (n - 1) (down_rel_pred n) <;>
@@ -496,7 +560,7 @@ lemma relTop_bdRel (r : ℤ) : relTop X.bdRel r = 0 := by
 lemma star_fstX_star_coneι (s k : ℤ) (h : (ComplexShape.down ℤ).Rel s k) :
     J.star (fstX X.bdJ s k h) ≫ J.star (X.coneι.f s) =
       J.star (inrX X.φ (k + 1)) ≫ (X.C.XIsoOfEq (by simp at h; omega : k + 1 = s)).hom := by
-  obtain rfl : k = s - 1 := by simp at h; omega
+  obtain rfl : k = s - 1 := by simp only [ComplexShape.down_Rel] at h; omega
   simp only [desusp_X, homotopyCofiber_X, coneι_f, ← J.star_comp, assoc, inlX_fstX, comp_id]
   simp only [J.star_comp, star_XIsoOfEq_hom]
 
@@ -510,10 +574,18 @@ lemma relDuality_bdRel :
     relDuality X.bdRel = (N + 1).negOnePow • dualHom J (N + 1) (X.p ≫ X.coneι) := by
   ext r
   apply cone.ext_star (J := J) X.bdJ (N + 1 - r) (N - r) (down_rel_sub N r)
-  · simp [-coneι_f, bdφ, swapF_fstX_assoc, star_fstX_star_coneι_assoc, smul_smul]
+  · simp only [desusp_X, homotopyCofiber_X, dualComplex_X, bdφ, relDuality_f, relTop_bdRel,
+      comp_zero, comp_f, bdSwap_f, desuspMap_f, bdJ_f, dualHom_f, assoc, coneMap_f_fstX_assoc,
+      star_p_f_idem, swapF_fstX_assoc, Linear.units_smul_comp, Linear.comp_units_smul, smul_smul,
+      zero_add, cone.star_fstX_inlX_assoc, dualHom_comp, units_smul_f_apply,
+      star_fstX_star_coneι_assoc]
     congr 1
     bd_sign_tac
-  · simp [-coneι_f, bdφ, star_sndX_star_coneι_assoc]
+  · simp only [dualComplex_X, bdφ, relDuality_f, relTop_bdRel, comp_zero, desusp_X,
+      homotopyCofiber_X, comp_f, bdSwap_f, desuspMap_f, bdJ_f, dualHom_f, assoc,
+      coneMap_f_fstX_assoc, star_p_f_idem, zero_add, Linear.comp_units_smul,
+      cone.star_sndX_inlX_assoc, zero_comp, smul_zero, dualHom_comp, units_smul_f_apply,
+      star_sndX_star_coneι_assoc]
 
 /-- **The boundary pair is Poincaré** ([Ran80I, Prop. 3.4]): `Ψ = ±(p ι)^*` is a Kar equivalence,
 with inverse `±(π p)^*`, since `ι π = 1` and `π ι ≃ 1` on `(Cone(j), p_∂ ⊕ p^*)`. -/
@@ -523,8 +595,8 @@ theorem isKarEquiv_relDuality :
   suffices h : IsKarEquiv (dualHom J (N + 1) X.coneIdem) (dualHom J (N + 1) X.p)
       (dualHom J (N + 1) (X.p ≫ X.coneι)) by
     rcases Int.units_eq_one_or (N + 1).negOnePow with e | e <;> rw [e]
-    · simpa using h
-    · simpa using h.neg
+    · simpa only [dualHom_comp, one_smul] using h
+    · simpa only [dualHom_comp, Units.neg_smul, one_smul] using h.neg
   refine ⟨dualHom J (N + 1) (X.coneπ ≫ X.p), ?_, ⟨Homotopy.ofEq ?_⟩, ⟨homotopyCongr
     (dualHomotopy J (N + 1) X.coneHomotopy.symm) ?_ rfl⟩⟩
   · simp only [← dualHom_comp, assoc, reassoc_of% X.coneIdem_comp_coneπ, X.p_idem]
@@ -537,32 +609,39 @@ theorem isKarEquiv_relDuality :
 lemma bdP_support (h : SupportedIn X.p 1 (N + 1)) : SupportedIn X.bdP 0 N := by
   intro r hr
   rw [desuspMap_f, coneMap_f _ (r + 1) r (down_rel_succ r)]
-  simp [h (r + 1) (by omega), h (N + 1 - r) (by omega)]
+  simp only [desusp_X, homotopyCofiber_X, dualComplex_X, dualHom_f, h (N + 1 - r) (by omega),
+      StrictInvolution.star_zero, zero_comp, comp_zero, h (r + 1) (by omega), add_zero]
 
 @[reassoc (attr := simp)]
 lemma star_fstX_bdφ_f_fstX (r : ℤ) :
     J.star (fstX X.φ (N - r + 1) (N - r) (down_rel_succ _)) ≫ X.bdφ.f r ≫
       fstX X.φ (r + 1) r (down_rel_succ r) = 0 := by
-  simp [bdφ, star_fstX_swapF_assoc]
+  simp only [dualComplex_X, desusp_X, homotopyCofiber_X, bdφ, comp_f, bdSwap_f, desuspMap_f, assoc,
+      coneMap_f_fstX, dualHom_f, star_fstX_swapF_assoc, Linear.units_smul_comp, inrX_fstX_assoc,
+      zero_comp, comp_zero, smul_zero]
 
 @[reassoc (attr := simp)]
 lemma star_fstX_bdφ_f_sndX (r : ℤ) :
     J.star (fstX X.φ (N - r + 1) (N - r) (down_rel_succ _)) ≫ X.bdφ.f r ≫ sndX X.φ (r + 1) =
       (r * N).negOnePow • ((X.C.XIsoOfEq (by omega : N + 1 - (N - r) = r + 1)).hom ≫
         X.p.f (r + 1)) := by
-  simp [bdφ, star_fstX_swapF_assoc]
+  simp only [dualComplex_X, desusp_X, homotopyCofiber_X, bdφ, comp_f, bdSwap_f, desuspMap_f, assoc,
+      coneMap_f_sndX, star_fstX_swapF_assoc, Linear.units_smul_comp, inrX_sndX_assoc]
 
 @[reassoc (attr := simp)]
 lemma star_sndX_bdφ_f_fstX (r : ℤ) :
     J.star (sndX X.φ (N - r + 1)) ≫ X.bdφ.f r ≫ fstX X.φ (r + 1) r (down_rel_succ r) =
       (N + r).negOnePow • ((X.C.XIsoOfEq (by omega : N - r + 1 = N + 1 - r)).hom ≫
         J.star (X.p.f (N + 1 - r))) := by
-  simp [bdφ, star_sndX_swapF_assoc]
+  simp only [dualComplex_X, desusp_X, homotopyCofiber_X, bdφ, comp_f, bdSwap_f, desuspMap_f, assoc,
+      coneMap_f_fstX, dualHom_f, star_sndX_swapF_assoc, Linear.units_smul_comp, inlX_fstX_assoc]
 
 @[reassoc (attr := simp)]
 lemma star_sndX_bdφ_f_sndX (r : ℤ) :
     J.star (sndX X.φ (N - r + 1)) ≫ X.bdφ.f r ≫ sndX X.φ (r + 1) = 0 := by
-  simp [bdφ, star_sndX_swapF_assoc]
+  simp only [desusp_X, homotopyCofiber_X, bdφ, comp_f, dualComplex_X, bdSwap_f, desuspMap_f, assoc,
+      coneMap_f_sndX, star_sndX_swapF_assoc, Linear.units_smul_comp, inlX_sndX_assoc, zero_comp,
+      comp_zero, smul_zero]
 
 /-- **The boundary** `∂(C, φ) = (∂C, p_∂, ∂φ)` ([Ran80I, Prop. 3.4]): an `N`-dimensional
 strictly symmetric Poincaré complex (no Poincaré hypothesis on `φ`). -/
@@ -589,12 +668,14 @@ def boundaryPair (h : SupportedIn X.p 1 (N + 1)) : SymPair J N where
   j := X.bdJ
   j_kar := X.bdJ_kar
   δφ := X.bdRel
-  δφ_kar r r' := by simp [bdRel, Homotopy.ofEq]
+  δφ_kar r r' := by simp only [dualComplex_X, dualHom_f, StrictInvolution.star_star, bdRel,
+      Homotopy.ofEq, Pi.zero_apply, zero_comp, comp_zero]
   symm := by
     unfold IsSymmHomotopy
     erw [transposeHomotopy_hom]
     funext r r'
-    simp [bdRel, Homotopy.ofEq, transposeHomFamily]
+    simp only [dualComplex_X, transposeHomFamily, bdRel, Homotopy.ofEq, Pi.zero_apply,
+        StrictInvolution.star_zero, bidual_hom_f, Linear.comp_units_smul, zero_comp, smul_zero]
   poincare := X.isKarEquiv_relDuality
 
 /-- `∂(C, φ)` is null-cobordant. -/
@@ -705,27 +786,32 @@ def mapBdIsoX (r : ℤ) : (Φ.mapC X.bdC).X r ≅ (X.map Φ).bdC.X r where
 @[reassoc (attr := simp)]
 lemma map_inlX_mapBdIsoX (r : ℤ) : Φ.F.map (inlX X.φ r (r + 1) (down_rel_succ r)) ≫
     (X.mapBdIsoX Φ r).hom = inlX (X.map Φ).φ r (r + 1) (down_rel_succ r) := by
-  simp [mapBdIsoX]
+  simp only [dualComplex_X, desusp_X, map_C, homotopyCofiber_X,
+      Functor.mapHomologicalComplex_obj_X, mapBdIsoX, comp_add, map_inlX_fstX_assoc,
+      map_inlX_sndX_assoc, zero_comp, add_zero]
 
 @[reassoc (attr := simp)]
 lemma map_inrX_mapBdIsoX (r : ℤ) :
     Φ.F.map (inrX X.φ (r + 1)) ≫ (X.mapBdIsoX Φ r).hom = inrX (X.map Φ).φ (r + 1) := by
-  simp [mapBdIsoX]
+  simp only [desusp_X, map_C, homotopyCofiber_X, Functor.mapHomologicalComplex_obj_X, mapBdIsoX,
+      dualComplex_X, comp_add, map_inrX_fstX_assoc, zero_comp, map_inrX_sndX_assoc, zero_add]
 
 @[reassoc (attr := simp)]
 lemma mapBdIsoX_fstX (r : ℤ) : (X.mapBdIsoX Φ r).hom ≫ fstX (X.map Φ).φ (r + 1) r
     (down_rel_succ r) = Φ.F.map (fstX X.φ (r + 1) r (down_rel_succ r)) := by
-  simp [mapBdIsoX]
+  simp only [Functor.mapHomologicalComplex_obj_X, desusp_X, homotopyCofiber_X, map_C,
+      dualComplex_X, mapBdIsoX, add_comp, assoc, inlX_fstX, comp_id, inrX_fstX, comp_zero, add_zero]
 
 @[reassoc (attr := simp)]
 lemma mapBdIsoX_sndX (r : ℤ) :
     (X.mapBdIsoX Φ r).hom ≫ sndX (X.map Φ).φ (r + 1) = Φ.F.map (sndX X.φ (r + 1)) := by
-  simp [mapBdIsoX]
+  simp only [Functor.mapHomologicalComplex_obj_X, desusp_X, homotopyCofiber_X, map_C, mapBdIsoX,
+      dualComplex_X, add_comp, assoc, inlX_sndX, comp_zero, inrX_sndX, comp_id, zero_add]
 
 /-- **Naturality**: `F(∂C) ≅ ∂(FC)`. -/
 def mapBdIso : Φ.mapC X.bdC ≅ (X.map Φ).bdC :=
   Hom.isoOfComponents (X.mapBdIsoX Φ) (fun r r' h ↦ by
-    obtain rfl : r = r' + 1 := by simp at h; omega
+    obtain rfl : r = r' + 1 := by simp only [ComplexShape.down_Rel] at h; omega
     have h₁ := inlX_d (X.map Φ).φ (r' + 1 + 1) (r' + 1) r' (down_rel_succ _) (down_rel_succ _)
     have h₂ := inlX_d X.φ (r' + 1 + 1) (r' + 1) r' (down_rel_succ _) (down_rel_succ _)
     have h₃ := d_sndX (X.map Φ).φ (r' + 1 + 1) (r' + 1) (down_rel_succ _)
@@ -745,7 +831,8 @@ lemma mapBdIso_inv_f (r : ℤ) : (X.mapBdIso Φ).inv.f r = (X.mapBdIsoX Φ r).in
 lemma star_fstX_star_mapBdIsoX (s : ℤ) :
     J'.star (fstX (X.map Φ).φ (s + 1) s (down_rel_succ s)) ≫ J'.star (X.mapBdIsoX Φ s).hom =
       Φ.F.map (J.star (fstX X.φ (s + 1) s (down_rel_succ s))) := by
-  rw [← J'.star_comp, Φ.map_star]; congr 1; simp
+  rw [← J'.star_comp, Φ.map_star]; congr 1; simp only [Functor.mapHomologicalComplex_obj_X,
+      desusp_X, homotopyCofiber_X, map_C, dualComplex_X, mapBdIsoX_fstX]
 
 @[reassoc (attr := simp)]
 lemma star_sndX_star_mapBdIsoX (s : ℤ) :
@@ -774,7 +861,10 @@ lemma mapBdIso_bdφ :
 lemma mapBdIso_hom_comp_bdJ :
     (X.mapBdIso Φ).hom ≫ (X.map Φ).bdJ = Φ.mapH X.bdJ ≫ (Φ.mapDualIso (N + 1) X.C).hom := by
   ext r
-  simp [Φ.map_star]
+  simp only [Functor.mapHomologicalComplex_obj_X, desusp_X, homotopyCofiber_X, map_C,
+      dualComplex_X, comp_f, mapBdIso_hom_f, bdJ_f, map_p, dualHom_f,
+      Functor.mapHomologicalComplex_map_f, mapBdIsoX_fstX_assoc, Functor.map_comp, Φ.map_star,
+      InvFunctor.mapDualIso_hom_f, comp_id]
 
 /-- **Naturality of the boundary** under duality-preserving functors: `F(∂C, ∂φ)` and
 `∂(FC, Fφ)` are (strictly) isometric. -/
@@ -912,7 +1002,7 @@ def DegreewiseSplit.contractionMiddle (hK : Homotopy (𝟙 K) 0) (hQ : Homotopy 
       simp only [comp_add, comp_sub, add_comp, sub_comp, assoc, id_f]
       rw [← S.total n, ← sub_eq_zero]
       refine Eq.trans ?_ hsum
-      abel) (by simp)
+      abel) (by simp only)
 
 variable {K' M' Q' : ChainComplex V ℤ} {i' : K' ⟶ M'} {q' : M' ⟶ Q'} (S' : DegreewiseSplit i' q')
 
@@ -1003,7 +1093,7 @@ lemma karMap_comp (f : X ⟶ Y) (hf : e ≫ f ≫ e' = f) (g : Y ⟶ Z) (hg : e'
     karMap he he' f hf ≫ karMap he' he'' g hg = karMap he he'' (f ≫ g) (kar_comp he he'' hf hg) := by
   ext; rfl
 
-lemma karMap_id : karMap he he e (by simp [he]) = 𝟙 _ := by
+lemma karMap_id : karMap he he e (by simp only [he]) = 𝟙 _ := by
   ext; rfl
 
 lemma karMap_congr {f g : X ⟶ Y} (hf : e ≫ f ≫ e' = f) (hg : e ≫ g ≫ e' = g) (h : f = g) :
@@ -1069,16 +1159,16 @@ theorem isKarEquiv_iff {f : X ⟶ Y} (hf : e ≫ f ≫ e' = f) :
   constructor
   · rintro ⟨g, hg, ⟨H₁⟩, ⟨H₂⟩⟩
     refine ⟨⟨karMap he he' f hf, karMap he' he g hg,
-      homotopyCongr (karHomotopy' he he (kar_comp he he hf hg) (by simp [he]) H₂)
+      homotopyCongr (karHomotopy' he he (kar_comp he he hf hg) (by simp only [he]) H₂)
         (karMap_comp he he' he _ _ _ _).symm (karMap_id he),
-      homotopyCongr (karHomotopy' he' he' (kar_comp he' he' hg hf) (by simp [he']) H₁)
+      homotopyCongr (karHomotopy' he' he' (kar_comp he' he' hg hf) (by simp only [he']) H₁)
         (karMap_comp he' he he' _ _ _ _).symm (karMap_id he')⟩, rfl⟩
   · rintro ⟨E, hE⟩
     have hinv := karMap_ofKar he' he E.inv
     refine ⟨ofKar he' he E.inv, ofKar_kar he' he E.inv, ⟨homotopyOfKar he' he'
-      (kar_comp he' he' (ofKar_kar he' he E.inv) hf) (by simp [he']) (homotopyCongr
+      (kar_comp he' he' (ofKar_kar he' he E.inv) hf) (by simp only [he']) (homotopyCongr
         E.homotopyInvHomId ?_ (karMap_id he').symm)⟩, ⟨homotopyOfKar he he
-      (kar_comp he he hf (ofKar_kar he' he E.inv)) (by simp [he]) (homotopyCongr
+      (kar_comp he he hf (ofKar_kar he' he E.inv)) (by simp only [he]) (homotopyCongr
         E.homotopyHomInvId ?_ (karMap_id he).symm)⟩⟩
     · rw [hE]
       conv_lhs => rw [← hinv]

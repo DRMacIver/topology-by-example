@@ -93,14 +93,14 @@ theorem block (hu : IsSeq π A B g u) (r r' : ℤ) :
 
 theorem add (hu : IsSeq π A B g u) (hu' : IsSeq π A B g u') :
     IsSeq π A B g (fun i ↦ u i + u' i) :=
-  tendsto_zero_of_le (by simpa using hu.max hu') fun _ ↦ graphProp_add_le _
+  tendsto_zero_of_le (by simpa only [max_self] using hu.max hu') fun _ ↦ graphProp_add_le _
 
 theorem neg (hu : IsSeq π A B g u) : IsSeq π A B g (fun i ↦ -u i) := by
-  simpa [IsSeq] using hu
+  simpa only [IsSeq, graphProp_neg] using hu
 
 theorem sub (hu : IsSeq π A B g u) (hu' : IsSeq π A B g u') :
     IsSeq π A B g (fun i ↦ u i - u' i) := by
-  simpa [sub_eq_add_neg] using hu.add hu'.neg
+  simpa only [sub_eq_add_neg] using hu.add hu'.neg
 
 theorem smul (c : ℚ) (hu : IsSeq π A B g u) : IsSeq π A B g (fun i ↦ c • u i) :=
   tendsto_zero_of_le hu fun _ ↦ graphProp_smul_le _ c
@@ -113,22 +113,22 @@ variable [IsIsometricSMul H X]
 
 theorem mul {v : ∀ i, Matrix (B'.C i).X (B.C i).X ℚ} (hu : IsSeq π A B g u)
     (hv : IsSeq π B B' g' v) : IsSeq π A B' (fun i ↦ g' i * g i) (fun i ↦ v i * u i) :=
-  tendsto_zero_of_le (by simpa using Filter.Tendsto.add hu hv) fun i ↦ by
+  tendsto_zero_of_le (by simpa only [add_zero] using Filter.Tendsto.add hu hv) fun i ↦ by
     rw [map_mul]; exact graphProp_mul_le _ _ _ _ _ _ _
 
 theorem transpose (hu : IsSeq π A B g u) :
     IsSeq π B A (fun i ↦ (g i)⁻¹) (fun i ↦ (u i)ᵀ) := by
-  simpa [IsSeq] using hu
+  simpa only [IsSeq, map_inv, graphProp_transpose] using hu
 
 end IsSeq
 
 theorem isSeq_one {u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ} (hu : PropTendsto u A.label B.label) :
     IsSeq π A B 1 u := by
-  simpa [IsSeq, PropTendsto] using hu
+  simpa only [IsSeq, Pi.one_apply, map_one, graphProp_one, PropTendsto] using hu
 
 theorem IsSeq.toProp {u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ} (hu : IsSeq π A B 1 u) :
     PropTendsto u A.label B.label := by
-  simpa [IsSeq, PropTendsto] using hu
+  simpa only [PropTendsto, IsSeq, Pi.one_apply, map_one, graphProp_one] using hu
 
 /-- A sequence `j i ∈ J i` of a uniform graph family. -/
 theorem isSeq_of_graphTendsto {J : ℕ → Type*} {τ : ∀ i, J i → G i}
@@ -279,7 +279,7 @@ theorem dualComplex_extComplex_d {N : ℕ} (hN : A.DimLE N) (r r' : ℤ) :
       bx π Z 1 (fun i ↦ ((A.C i).dual N (hN i)).d)
         (isSeq_one (A := A) (B := A) (A.dual N hN).tendsto_d) (N - r) (N - r') := by
   erw [dualComplex_d, extComplex_d, star_bx, bx_units_smul]
-  refine bx_congr_block _ _ (fun i ↦ by simp) fun i κ σ hσ hκ ↦ ?_
+  refine bx_congr_block _ _ (fun i ↦ by simp only [Pi.one_apply, inv_one]) fun i κ σ hσ hκ ↦ ?_
   have hle := hN i σ
   rw [dual_d_apply, Matrix.smul_apply, transpose_apply,
     MatRealization.negOnePow_cast_eq (k := (A.C i).deg σ) (by omega), smul_eq_mul, mul_assoc]
@@ -297,7 +297,7 @@ theorem matEd_add_le :
     matEd Z (u + v) source target ≤ max (matEd Z u source target) (matEd Z v source target) :=
   matEd_le_iff.mpr fun b a h ↦ by
     by_cases hu : u b a = 0
-    · have hv : v b a ≠ 0 := by simpa [hu] using h
+    · have hv : v b a ≠ 0 := by simpa only [ne_eq, Matrix.add_apply, hu, zero_add] using h
       exact (infEDist_le_matEd hv).imp (le_max_of_le_right ·) (le_max_of_le_right ·)
     · exact (infEDist_le_matEd hu).imp (le_max_of_le_left ·) (le_max_of_le_left ·)
 
@@ -317,14 +317,14 @@ namespace ExtTendsto
 
 theorem add (hu : ExtTendsto Z u source target) (hv : ExtTendsto Z v source target) :
     ExtTendsto Z (fun i ↦ u i + v i) source target :=
-  tendsto_zero_of_le (by simpa using hu.max hv) fun _ ↦ matEd_add_le
+  tendsto_zero_of_le (by simpa only [max_self] using hu.max hv) fun _ ↦ matEd_add_le
 
 theorem neg (hu : ExtTendsto Z u source target) : ExtTendsto Z (fun i ↦ -u i) source target := by
-  simpa [ExtTendsto, matEd_neg] using hu
+  simpa only [ExtTendsto, matEd_neg] using hu
 
 theorem sub (hu : ExtTendsto Z u source target) (hv : ExtTendsto Z v source target) :
     ExtTendsto Z (fun i ↦ u i - v i) source target := by
-  simpa [sub_eq_add_neg] using hu.add hv.neg
+  simpa only [sub_eq_add_neg] using hu.add hv.neg
 
 theorem zero : ExtTendsto Z (fun i ↦ (0 : Matrix (β i) (α i) ℚ)) source target :=
   tendsto_zero_of_forall_eq_zero fun _ ↦ le_antisymm (matEd_le_iff.mpr fun _ _ h ↦ (h rfl).elim)
@@ -404,8 +404,8 @@ theorem dist_ge_of_word {α β γ : Type*} [Fintype β] {u : Matrix β α ℚ} {
     rw [farProj, diagonal_mul]
     by_cases hf : far b
     · have : u b a = 0 := by by_contra h'; exact hn ⟨hf, h'⟩
-      simp [this]
-    · simp [hf]
+      simp only [this, mul_zero]
+    · simp only [hf, ↓reduceIte, zero_mul]
   have h₁ := hfar b hfb.1
   have h₂ : dist (fb b) (fa a) < t - R :=
     edist_lt_ofReal.mp ((edist_le_prop hfb.2).trans_lt hu)
@@ -447,8 +447,8 @@ theorem matEd_farProj_mul_le {α β : Type*} [Fintype α] {far : α → Prop} {u
   have hκ : far κ ∧ u κ b ≠ 0 := by
     rw [farProj, diagonal_mul] at h
     by_cases hf : far κ
-    · exact ⟨hf, by simpa [hf] using h⟩
-    · simp [hf] at h
+    · exact ⟨hf, by simpa only [ne_eq, hf, ↓reduceIte, one_mul] using h⟩
+    · simp only [hf, ↓reduceIte, zero_mul, ne_eq, not_true_eq_false] at h
   have h0 : infEDist (fa κ) Z₀ = 0 := infEDist_zero_of_mem (hfar κ hκ.1)
   refine ⟨by rw [h0]; exact zero_le, ?_⟩
   calc infEDist (fb b) Z₀ ≤ infEDist (fa κ) Z₀ + edist (fb b) (fa κ) :=
@@ -637,7 +637,7 @@ def toSymPoincare (π : ∀ i, G i →* H) (hZ : ∀ h : H, h • Z = Z) (hφ : 
     rw [HomologicalComplex.id_f, extInv_mapC_id]
     exact bx_eq_zero_of_deg _ fun i κ σ hσ _ ↦ by exfalso; have := hN i σ; omega
   φ := (extInv π Z).mapDual (ControlledSeq.dualityMap π hN φ)
-  φ_kar := by simp
+  φ_kar := by simp only [dualHom_id, Category.comp_id, Category.id_comp]
   symm := by
     rw [IsStrictSymm, InvFunctor.transposeHom_mapDual]
     exact congrArg _ (ControlledSeq.isStrictSymm_dualityMap hφ)
@@ -681,7 +681,7 @@ theorem ind_map_bx {u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ} (hu : IsSeq (scal
 end Ind
 
 theorem smul_Z₀ {p : ℕ} (cd : ControlData p) (h : cd.Cp) : h • cd.Z₀ = cd.Z₀ := by
-  ext z; simp [Set.mem_smul_set]
+  ext z; simp only [Set.mem_smul_set, RoundSphere.smul_eq, exists_eq_right]
 
 /-! ### The chain-model input of §8 -/
 
@@ -1063,7 +1063,7 @@ theorem dual_CG_d (r r' : ℤ) :
         (isSeq_one (A := I.Cq) (B := I.Cq) (I.Cq.dual I.Nn I.dimLE_Cq).tendsto_d)
         (cd.N - r) (cd.N - r') := by
   erw [dualComplex_d, CG_d, star_bx, bx_units_smul]
-  refine bx_congr_block _ _ (fun i ↦ by simp) fun i κ σ hσ hκ ↦ ?_
+  refine bx_congr_block _ _ (fun i ↦ by simp only [Pi.one_apply, inv_one]) fun i κ σ hσ hκ ↦ ?_
   have hle := I.dimLE_Cq i σ
   rw [dual_d_apply, Matrix.smul_apply, transpose_apply,
     MatRealization.negOnePow_cast_eq (k := (I.Cq.C i).deg σ) (by rw [I.Nn_eq]; omega),
@@ -1196,7 +1196,7 @@ def mulHomotopy (g h : ∀ i, G i) :
     exact hrr' (by change r + 1 = r'; omega)
   comm r := by
     erw [dNext_eq _ (show (ComplexShape.down ℤ).Rel r (r - 1) by simp),
-      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp)]
+      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp only [ComplexShape.down_Rel])]
     rw [HomologicalComplex.comp_f, act_f, act_f, act_f, CG_d', CG_d']
     exact I.mulHomotopy_comm_aux g h r
 
@@ -1210,7 +1210,7 @@ theorem dualAct_comp_φG (g : ∀ i, G i) (r : ℤ) :
         (((I.isSeq_a g⁻¹).transpose.mul (isSeq_one I.φhat.tendsto)).congr (fun i ↦ by simp)
           fun _ ↦ rfl) (cd.N - r) r := by
   erw [dualHom_f, act_f, star_bx, φG_f', bx_comp_right]
-  · exact bx_congr _ _ (fun i ↦ by simp) (fun _ ↦ rfl) _ _
+  · exact bx_congr _ _ (fun i ↦ by simp only [Pi.inv_apply, inv_inv]) (fun _ ↦ rfl) _ _
   · intro i κ σ hne hσ
     have := I.deg_hat_maT hne
     omega
@@ -1252,7 +1252,7 @@ def adjHomotopy (g : ∀ i, G i) :
     exact hrr' (by change r + 1 = r'; omega)
   comm r := by
     erw [dNext_eq _ (show (ComplexShape.down ℤ).Rel r (r - 1) by simp),
-      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp)]
+      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp only [ComplexShape.down_Rel])]
     rw [HomologicalComplex.comp_f,
       HomologicalComplex.comp_f, I.dualAct_comp_φG, I.φG_comp_act]
     erw [I.dualCG_d_comp_V, I.V_comp_CG_d]
@@ -1298,7 +1298,7 @@ theorem uncompressed_proj_C :
     (I.uncompressed.map cd.proj).C = I.D.extComplex (scalarHom cd.Cp) cd.Z₀ := rfl
 
 theorem compressed_push_p : (I.compressed.map cd.push).p = 𝟙 _ := by
-  simp [SymPoincare.map, compressed_p]
+  simp only [SymPoincare.map, compressed_p, CategoryTheory.Functor.map_id]
 
 theorem uncompressed_proj_p : (I.uncompressed.map cd.proj).p = 𝟙 _ := by
   simp [SymPoincare.map, uncompressed, ControlledSeq.SymDuality.symPoincare,

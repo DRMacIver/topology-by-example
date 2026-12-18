@@ -116,7 +116,7 @@ theorem exists_open_mul_gdelta_subset [ContinuousMul G] {U : Set G} (hU : IsOpen
   · exact ⟨a, ⟨1, hT1, by simp⟩, 1, hL1, mul_one a⟩
   · rintro _ ⟨_, ⟨t, ht, rfl⟩, l, hl, rfl⟩
     have : t * l ∈ (fun x ↦ a * x) ⁻¹' U := hTT ⟨t, ht, l, hLT hl, rfl⟩
-    simpa [mul_assoc] using this
+    simpa only [smul_eq_mul, mul_assoc, mem_preimage] using this
   · rw [mul_assoc]
     exact Set.mul_subset_mul_left hLL
 
@@ -228,7 +228,7 @@ theorem isMoscowSpace_of_compactSubgroup [T3Space G] (hG : IsParatopologicalGrou
     refine closure_mono hS ?_
     have := map_mem_closure (continuous_id.mul (continuous_const (y := p))) hJ
       (t := ⋃ a ∈ J, BB a) ?_
-    · simpa using this
+    · simpa only [iUnion_coe_set, Pi.mul_apply, id_eq, one_mul] using this
     intro y hy
     simp only [mem_iUnion] at hy ⊢
     obtain ⟨a, ha, hy⟩ := hy
@@ -327,14 +327,14 @@ private theorem closed_cuts {X : Type} [TopologicalSpace X] (f : X → DoubleArr
     · simp only [ha, forall_const, imp_iff_not_or, not_lt]
       exact (isClosed_le continuous_snd (continuous_const (y := proj z))).union
         (isClosed_le ((hf z).comp continuous_fst) (continuous_const (y := p)))
-    · simp [ha]
+    · simp only [ha, IsEmpty.forall_iff, ofPred_true, isClosed_univ]
   · rw [ofPred_forall]
     refine isClosed_iInter fun z ↦ ?_
     by_cases hz : proj z < b
     · simp only [hz, forall_const, imp_iff_not_or, not_lt]
       exact (isClosed_le (continuous_const (y := proj z)) continuous_snd).union
         (isClosed_le (continuous_const (y := q)) ((hf z).comp continuous_fst))
-    · simp [hz]
+    · simp only [hz, IsEmpty.forall_iff, implies_true, ofPred_true, isClosed_univ]
 
 private theorem countable_cuts {X : Type} [TopologicalSpace X] [LindelofSpace X]
     (f : X → DoubleArrow → ℝ) (hz : ∀ z, Continuous fun x ↦ f x z)
@@ -387,7 +387,7 @@ theorem not_embedding {X : Type} [TopologicalSpace X] [LindelofSpace X]
     if a.val < l.val ∧ r.val < b.val ∧ p < q then
       {t ∈ Icc l.val r.val | ∃ x, cut (f s) a.val b.val p q x t} else ∅
   have hA (a b l r : D) (p q : ℚ) (s : Bool) : (A a b l r p q s).Countable := by
-    dsimp [A]
+    dsimp only [Subtype.coe_lt_coe, A]
     split_ifs with h
     · exact countable_cuts (f s) (hfz s) (hfx s) h.1 h.2.1 (by exact_mod_cast h.2.2)
     · exact countable_empty
@@ -514,7 +514,7 @@ theorem HasTailBasis.isClosed (hb : HasTailBasis W)
   refine hk u hu ?_
   simp only at hwu
   rw [mul_assoc, ← hwu]
-  simpa using hw
+  simpa only [inv_mul_cancel_left] using hw
 
 /-- A tail topology whose basic sets are closed is regular. -/
 theorem HasTailBasis.regularSpace (hb : HasTailBasis W)
@@ -554,7 +554,7 @@ theorem HasTailBasis.map_eq_one (hb : HasTailBasis W) {c : G}
     exact Ne.symm hne
   have hO : φ ⁻¹' {f c}ᶜ ∈ 𝓝 ((1 : G), (1 : G)) :=
     hφ.continuousAt.preimage_mem_nhds (isOpen_compl_singleton.mem_nhds h1)
-  have hb1 : (𝓝 (1 : G)).HasBasis (fun _ => True) W := by simpa using hb 1
+  have hb1 : (𝓝 (1 : G)).HasBasis (fun _ => True) W := by simpa only [one_mul, image_id'] using hb 1
   rw [nhds_prod_eq] at hO
   obtain ⟨n, -, hn⟩ := hb1.prod_self.mem_iff.1 hO
   obtain ⟨x, hx, y, hy, hxy⟩ := hc n
@@ -610,7 +610,8 @@ def bCount (x : Lamplighter) : ZMod 3 :=
 
 theorem isPositive_one : IsPositive 1 := ⟨le_rfl, fun _ _ => rfl⟩
 
-theorem bCount_one : bCount 1 = 0 := by simp [bCount]
+theorem bCount_one : bCount 1 = 0 := by simp only [bCount, one_shift, Int.toNat_zero,
+    Finset.range_zero, one_lamps, ZMod.val_zero, Nat.cast_zero, Finset.sum_const_zero]
 
 theorem IsPositive.mul {x y : Lamplighter} (hx : IsPositive x) (hy : IsPositive y) :
     IsPositive (x * y) := by
@@ -640,8 +641,8 @@ theorem bCount_mul_of {x y : Lamplighter} (h : (IsPositive x ∧ IsPositive y) �
     bCount (x * y) = bCount x + bCount y := by
   rcases h with ⟨hx, hy⟩ | rfl | rfl
   · exact hx.bCount_mul hy
-  · simp [bCount_one]
-  · simp [bCount_one]
+  · simp only [one_mul, bCount_one, zero_add]
+  · simp only [mul_one, bCount_one, add_zero]
 
 /-- The generator `a = (0, 1)`. -/
 def genA : Lamplighter := ⟨0, 1⟩
@@ -656,7 +657,8 @@ theorem isPositive_genB : IsPositive genB := ⟨zero_le_one, fun i hi => by
   have : i ≠ 0 := by omega
   simp [genB, this]⟩
 
-theorem bCount_genA : bCount genA = 0 := by simp [bCount, genA]
+theorem bCount_genA : bCount genA = 0 := by simp only [bCount, genA, Int.toNat_one,
+    Finset.range_one, Pi.zero_apply, ZMod.val_zero, Nat.cast_zero, Finset.sum_const_zero]
 
 theorem bCount_genB : bCount genB = 1 := by simp [bCount, genB]; rfl
 
@@ -665,7 +667,8 @@ theorem sq_genA_mul_inv_genB : (genA * genB⁻¹) ^ 2 = 1 := by
   · simp only [pow_two, mul_lamps, inv_lamps, mul_shift, inv_shift, one_lamps, genA, genB,
       Pi.zero_apply, zero_add]
     split_ifs <;> first | decide | omega
-  · simp [pow_two, genA, genB]
+  · simp only [genA, genB, pow_two, mul_shift, inv_shift, Int.reduceNeg, add_neg_cancel, add_zero,
+      one_shift]
 
 end Lamplighter
 
@@ -771,7 +774,7 @@ theorem exists_disjoint_tail (g : RavskyGroup) (n : ℕ) (hg : g ∉ tail n) :
 
 theorem eq_one_of_forall_mem_tail (g : RavskyGroup) (hg : ∀ n, g ∈ tail n) : g = 1 := by
   have hco : ∀ i, coord g i = 1 := fun i => (hg (i + 1)).1 i (Nat.lt_succ_self i)
-  have hL : label g = 0 := by simp [label, hco, bCount_one]
+  have hL : label g = 0 := by simp only [label, hco, bCount_one, finsum_zero]
   refine Prod.ext ?_ (Subtype.ext (funext hco))
   have := (hg 0).2.2
   rw [hL] at this
@@ -783,7 +786,7 @@ def central : RavskyGroup := (Multiplicative.ofAdd 1, 1)
 theorem central_ne_one : central ≠ 1 := by
   intro h
   have := congrArg (fun x : RavskyGroup => Multiplicative.toAdd x.1) h
-  simp [central] at this
+  simp only [central, toAdd_ofAdd, Prod.fst_one, toAdd_one, one_ne_zero] at this
 
 /-- The sequence equal to `x` at `n` and trivial elsewhere. -/
 def singleSeq (n : ℕ) (x : Lamplighter) : ℕ → Lamplighter := Pi.mulSingle n x
@@ -926,8 +929,8 @@ theorem hasWeakSelection_of_tournament {X : Type} [TopologicalSpace X] (R : X �
       · have hev := hloc p q hpq h
         have : f =ᶠ[𝓝 (p, q)] Prod.snd := by
           filter_upwards [hev] with z hz
-          simp [f, hz.1]
-        have hfp : f (p, q) = q := by simp [f, h]
+          simp only [hz.1, ↓reduceIte, f]
+        have hfp : f (p, q) = q := by simp only [h, ↓reduceIte, f]
         rw [hfp]
         exact (continuous_snd.tendsto (p, q)).congr' this.symm
       · have hqp : R q p := by
@@ -940,8 +943,8 @@ theorem hasWeakSelection_of_tournament {X : Type} [TopologicalSpace X] (R : X �
           filter_upwards [hev'] with z hz
           have hne : z.1 ≠ z.2 := fun h => hz.2 h.symm
           have : ¬ R z.1 z.2 := fun h' => ((hR z.1 z.2 hne).mp h') hz.1
-          simp [f, this]
-        have hfp : f (p, q) = p := by simp [f, h]
+          simp only [this, ↓reduceIte, f]
+        have hfp : f (p, q) = p := by simp only [h, ↓reduceIte, f]
         rw [hfp]
         exact (continuous_fst.tendsto (p, q)).congr' this.symm
   · intro x y
@@ -949,11 +952,11 @@ theorem hasWeakSelection_of_tournament {X : Type} [TopologicalSpace X] (R : X �
     · subst hxy; rfl
     · by_cases h : R x y
       · have : ¬ R y x := (hR x y hxy).mp h
-        simp [f, h, this]
+        simp only [h, ↓reduceIte, this, f]
       · have : R y x := by
           by_contra h'
           exact h ((hR x y hxy).mpr h')
-        simp [f, h, this]
+        simp only [h, ↓reduceIte, this, f]
   · intro x y
     by_cases h : R x y <;> simp [f, h]
 
@@ -1014,8 +1017,8 @@ theorem hasWeakSelection_of_aligned (hT : IsTournament T) (hinf : ∀ S ∈ 𝒜
   apply hasWeakSelection_of_tournament (ext T)
   · rintro (m | ⟨S, hS⟩) (n | ⟨S', hS'⟩) hne
     · exact hT m n (fun h => hne (by rw [h]))
-    · simp [ext]
-    · simp [ext]
+    · simp only [ext, Set.not_finite, not_infinite]
+    · simp only [ext, Set.not_finite]
     · have hne' : S ≠ S' := fun h => hne (by subst h; rfl)
       simp only [ext]
       constructor
@@ -1066,7 +1069,7 @@ theorem hasWeakSelection_of_aligned (hT : IsTournament T) (hinf : ∀ S ∈ 𝒜
         (basic_mem_nhds ⟨S', hS'⟩ F)] with z hz
       obtain ⟨h1, h2⟩ := hz
       have hFm : ∀ x, x ∉ F → x ∉ F₀ ∧ x ∉ S ∩ S' := fun x hx => by
-        simpa [F, not_or] using hx
+        simpa only [mem_inter_iff, not_and, Finite.mem_toFinset, mem_union, not_or, F] using hx
       rcases mem_basic_iff.mp h1 with ha | ⟨x, hx, hxF, ha⟩ <;>
         rcases mem_basic_iff.mp h2 with hb | ⟨y, hy, hyF, hb⟩ <;> rw [ha, hb]
       · exact ⟨⟨F₀, hF₀, hd⟩, fun h => hne' (by simpa using h)⟩
@@ -1201,7 +1204,8 @@ def remainderHomeomorph : BetaNatRemainder ≃ₜ StoneCechRemainder := by
   constructor
   · rintro h ⟨n, rfl⟩
     have hn := h (finite_singleton n).compl_mem_cofinite
-    simp at hn
+    simp only [Ultrafilter.coe_pure, mem_pure, mem_compl_iff, mem_singleton_iff,
+        not_true_eq_false] at hn
   · exact fun h ↦ u.le_cofinite_or_eq_pure.resolve_right fun ⟨n, hn⟩ ↦ h ⟨n, hn.symm⟩
 
 /-- An open embedding takes weak P-points to weak P-points. -/
@@ -1383,8 +1387,9 @@ theorem not_firstCountableTopology : ¬ FirstCountableTopology Torus := by
   obtain ⟨n, -, hn⟩ := hs.toHasBasis.mem_iff.1 hnhd
   have hy : Function.update (1 : Torus) i c ∈ s n := hF n _ fun j hj => by
     have hji : j ≠ i := fun h => hi (mem_iUnion.2 ⟨n, h ▸ hj⟩)
-    simp [Function.update_of_ne hji]
-  simpa using hn hy
+    simp only [Function.update_of_ne hji, Pi.one_apply]
+  simpa only [preimage_compl, mem_compl_iff, mem_preimage, Function.update_self, mem_singleton_iff,
+      not_true_eq_false] using hn hy
 
 /-- The torus `𝕋^{ω₁}` is not second countable. -/
 theorem not_secondCountableTopology : ¬ SecondCountableTopology Torus := fun _ =>

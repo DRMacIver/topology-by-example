@@ -312,8 +312,8 @@ private def K_inf (D : FreeSeqData X) : Set X := D.L ∪ D.F₀α₀
 private def R (D : FreeSeqData X) : Set X := D.Z ∪ D.K_inf
 
 private lemma FG_disj (D : FreeSeqData X) (α : OmegaOne) : Disjoint (D.F α) (D.G α) := by
-  have hIic : Iic α = Iio (Order.succ α) := by ext β; simp
-  have hIoi : Ioi α = Ici (Order.succ α) := by ext β; simp
+  have hIic : Iic α = Iio (Order.succ α) := by ext β; simp only [mem_Iic, Iio_succ]
+  have hIoi : Ioi α = Ici (Order.succ α) := by ext β; simp only [mem_Ioi, Ici_succ]
   simpa only [F, G, hIic, hIoi] using D.hx' (Order.succ α)
 
 private lemma F_mono (D : FreeSeqData X) : Monotone D.F := fun _ _ h ↦
@@ -387,7 +387,7 @@ private lemma ZL_closed (D : FreeSeqData X) : IsClosed (D.Z ∪ D.L) := by
     exact Or.inl (mem_iUnion.2 ⟨α, hyFG.resolve_right hyG⟩)
 
 private lemma R_closed (D : FreeSeqData X) : IsClosed D.R := by
-  have hEq : D.R = (D.Z ∪ D.L) ∪ D.F₀α₀ := by ext z; simp [R, K_inf, or_assoc]
+  have hEq : D.R = (D.Z ∪ D.L) ∪ D.F₀α₀ := by ext z; simp only [R, K_inf, mem_union, or_assoc]
   rw [hEq]
   exact D.ZL_closed.union D.hF₀_closed
 
@@ -614,7 +614,7 @@ private lemma t2Space_quot (D : FreeSeqData X) [CompactSpace X] [T2Space X] :
   have hfib_closed : ∀ y : FreeSeqQuot X D.R, IsClosed (D.q ⁻¹' {y}) := by
     intro y
     obtain ⟨z, rfl⟩ := hq_surj y
-    have hEq : D.q ⁻¹' {D.q z} = D.q ⁻¹' (D.q '' {z}) := by simp
+    have hEq : D.q ⁻¹' {D.q z} = D.q ⁻¹' (D.q '' {z}) := by simp only [image_singleton]
     rw [hEq]
     exact (hq_closed {z} isClosed_singleton).preimage hq_cont
   refine ⟨fun y₁ y₂ hne ↦ ?_⟩
@@ -759,7 +759,9 @@ private lemma continuous_ord (D : FreeSeqData X) [CompactSpace X] :
         change FreeSeqQuot.ord (γ : OnePoint OmegaOne) ∈ U
         rwa [← D.rank_x' γ, ← D.q_val_Z (D.x' γ) (D.x'_mem_Z γ)]
     · rw [OnePoint.isOpen_iff_of_mem (by simp [V])]
-      have hEq : ((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' V = (Iic α₁)ᶜ := by ext γ; simp [V]
+      have hEq : ((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' V = (Iic α₁)ᶜ := by ext γ; simp only [
+          preimage_compl, mem_compl_iff, mem_preimage, mem_image, mem_Iic, OnePoint.some_eq_iff,
+          exists_eq_right, not_le, compl_Iic, mem_Ioi, V]
       rw [hEq, compl_compl]
       exact ⟨(OmegaOne.isCompact_Iic α₁).isClosed, OmegaOne.isCompact_Iic α₁⟩
 
@@ -976,16 +978,17 @@ private lemma gammaN_compactOpen_nhds {Γ : Type u} [TopologicalSpace Γ]
   have hKsubU : K \ U ⊆ M := by
     intro z ⟨hzK, hzU⟩
     by_contra hznotM
-    have hrem_z : z = ordPt (eRem ⟨z, hznotM⟩) := by simp [ordPt]
+    have hrem_z : z = ordPt (eRem ⟨z, hznotM⟩) := by simp only [Homeomorph.symm_apply_apply, ordPt]
     rcases le_or_gt (eRem ⟨z, hznotM⟩) α with hγα | hαγ
     · exact hzU (ht ⟨eRem ⟨z, hznotM⟩, hγα, hrem_z.symm⟩)
     · exact disjoint_left.1 hKdisj hzK ⟨eRem ⟨z, hznotM⟩, hαγ, hrem_z.symm⟩
   have hsing_open : ∀ m ∈ M, IsOpen ({m} : Set Γ) := fun m hm ↦ by
     have h1 : IsOpen ((Subtype.val : M → Γ) '' ({⟨m, hm⟩} : Set M)) :=
       hM_open.isOpenMap_subtypeVal _ (isOpen_discrete _)
-    simpa using h1
+    simpa only [image_singleton] using h1
   have hKdiff_open : IsOpen (K \ U) := by
-    have hEq : K \ U = ⋃ z ∈ K \ U, ({z} : Set Γ) := by ext z; simp
+    have hEq : K \ U = ⋃ z ∈ K \ U, ({z} : Set Γ) := by ext z; simp only [Set.mem_sdiff,
+        mem_iUnion, mem_singleton_iff, exists_prop, exists_eq_right']
     rw [hEq]
     exact isOpen_biUnion fun z hz ↦ hsing_open z (hKsubU hz)
   have hKo : IsOpen K := by
@@ -1009,7 +1012,7 @@ private lemma gammaN_compact_sub_M_finite {Γ : Type u} [TopologicalSpace Γ]
   have hsing_open : ∀ m ∈ M, IsOpen ({m} : Set Γ) := fun m hm ↦ by
     have h1 : IsOpen ((Subtype.val : M → Γ) '' ({⟨m, hm⟩} : Set M)) :=
       hM_open.isOpenMap_subtypeVal _ (isOpen_discrete _)
-    simpa using h1
+    simpa only [image_singleton] using h1
   obtain ⟨t, ht⟩ := hSc.elim_finite_subcover (fun x : ↥S ↦ ({x.val} : Set Γ))
     (fun x ↦ hsing_open x.val (hSM x.property)) (fun x hx ↦ mem_iUnion.2 ⟨⟨x, hx⟩, rfl⟩)
   exact (t.finite_toSet.image Subtype.val).subset fun x hx ↦ by
@@ -1039,7 +1042,7 @@ private lemma gammaN_tower_of_compactOpen {Γ : Type u} [TopologicalSpace Γ] [T
   · have hSM : K α \ K β ⊆ M := fun z ⟨hzα, hzβ⟩ ↦ by
       by_contra hznotM
       let γ := eRem ⟨z, hznotM⟩
-      have hzEq : z = ordPt γ := by simp [ordPt, γ]
+      have hzEq : z = ordPt γ := by simp only [Homeomorph.symm_apply_apply, ordPt, γ]
       rcases le_or_gt γ α with hγα | hαγ
       · exact hzβ (hKIic β ⟨γ, hγα.trans hαβ.le, hzEq.symm⟩)
       · exact disjoint_left.1 (hKIoi α) hzα ⟨γ, hαγ, hzEq.symm⟩
@@ -1073,7 +1076,7 @@ private noncomputable def gammaN_homeomorph_of_compactOpen {Γ : Type u} [Topolo
   have hsing_open : ∀ m ∈ M, IsOpen ({m} : Set Γ) := fun m hm ↦ by
     have h1 : IsOpen ((Subtype.val : M → Γ) '' ({⟨m, hm⟩} : Set M)) :=
       hM_open.isOpenMap_subtypeVal _ (isOpen_discrete _)
-    simpa using h1
+    simpa only [image_singleton] using h1
   let e : Γ ≃ GammaN A :=
     { toFun := fun x ↦ if hx : x ∈ M then nat (eN.symm ⟨x, hx⟩) else idx (eRem ⟨x, hx⟩)
       invFun := fun
@@ -1082,10 +1085,10 @@ private noncomputable def gammaN_homeomorph_of_compactOpen {Γ : Type u} [Topolo
       left_inv := fun x ↦ by dsimp only; split_ifs with hx <;> simp [ordPt]
       right_inv := fun y ↦ by
         cases y with
-        | nat n => simp [(eN n).property]
+        | nat n => simp only [(eN n).property, ↓reduceDIte, Subtype.coe_eta, Equiv.symm_apply_apply]
         | idx α =>
           have hnotM : ordPt α ∉ M := (eRem.symm α).property
-          simp [ordPt, hnotM] }
+          simp only [hnotM, ↓reduceDIte, Subtype.coe_eta, Homeomorph.apply_symm_apply, ordPt] }
   let gSet : WithBot OmegaOne → Set Γ
     | ⊥ => ∅
     | (γ : OmegaOne) => K γ
@@ -1120,7 +1123,7 @@ private noncomputable def gammaN_homeomorph_of_compactOpen {Γ : Type u} [Topolo
           exact ⟨hxKα, hxnotKγ, fun hmem ↦ hxnot (eN.symm ⟨x, hxM⟩) hmem (by simp)⟩
     · have hex : e x = idx (eRem ⟨x, hxM⟩) := dite_eq_right_of_eq_false (eq_false hxM)
       let δ : OmegaOne := eRem ⟨x, hxM⟩
-      have hxEq : x = ordPt δ := by simp [ordPt, δ]
+      have hxEq : x = ordPt δ := by simp only [Homeomorph.symm_apply_apply, ordPt, δ]
       have hxnotF : x ∉ (fun n : ℕ ↦ (eN n).val) '' (F : Set ℕ) := by
         rintro ⟨n, -, hEq⟩; exact hxM (hEq ▸ (eN n).property)
       have hxK : ∀ β : OmegaOne, x ∈ K β ↔ δ ≤ β := fun β ↦ by
@@ -1133,7 +1136,8 @@ private noncomputable def gammaN_homeomorph_of_compactOpen {Γ : Type u} [Topolo
       simp only [mem_preimage, hex, idx_mem_basic, Set.mem_sdiff, hxnotF, not_false_eq_true,
         and_true]
       cases g with
-      | bot => simpa [δ, gSet] using (hxK α).symm
+      | bot => simpa only [WithBot.bot_lt_coe, true_and, mem_empty_iff_false, not_false_eq_true,
+          and_true, gSet, δ] using (hxK α).symm
       | coe γ =>
         simp only [gSet, WithBot.coe_lt_coe, hxK α, hxK γ, not_le]
         exact and_comm
@@ -1158,7 +1162,8 @@ private noncomputable def gammaN_homeomorph_of_compactOpen {Γ : Type u} [Topolo
         cases g with | bot => exact isClosed_empty | coe γ => exact (hKcomp γ).isClosed
       refine (((hKo α).sdiff h1).sdiff (F.finite_toSet.image _).isClosed).mem_nhds ?_
       rw [← he_basic_eq g α F]
-      simpa [hex] using And.intro hgα (le_rfl : α ≤ α)
+      simpa only [mem_preimage, hex, idx_mem_basic, Std.le_refl,
+          and_true] using And.intro hgα (le_rfl : α ≤ α)
   have he_symm_cont : Continuous e.symm := by
     rw [continuous_iff_continuousAt]
     intro y
@@ -1188,7 +1193,7 @@ private noncomputable def gammaN_homeomorph_of_compactOpen {Γ : Type u} [Topolo
       have hBM : B \ O ⊆ M := fun z ⟨hzB, hznotO⟩ ↦ by
         by_contra hznotM
         let β : OmegaOne := eRem ⟨z, hznotM⟩
-        have hzEq : z = ordPt β := by simp [ordPt, β]
+        have hzEq : z = ordPt β := by simp only [Homeomorph.symm_apply_apply, ordPt, β]
         have hβα : β ≤ α := by
           by_contra hlt
           exact disjoint_left.1 (hKIoi α) hzB.1 ⟨β, lt_of_not_ge hlt, hzEq.symm⟩
@@ -1207,7 +1212,7 @@ private noncomputable def gammaN_homeomorph_of_compactOpen {Γ : Type u} [Topolo
         hfin.preimage (Subtype.val_injective.comp eN.injective).injOn
       refine ⟨(g, hFfin.toFinset), hgα, fun z hz ↦ hOU ?_⟩
       have h1 : e.symm z ∈ e ⁻¹' basic A g α hFfin.toFinset := by
-        simpa [mem_preimage] using hz
+        simpa only [mem_preimage, Equiv.apply_symm_apply] using hz
       rw [he_basic_eq g α hFfin.toFinset] at h1
       by_contra hnotO
       have hmemBO : e.symm z ∈ B \ O := ⟨h1.1, hnotO⟩
@@ -1277,7 +1282,8 @@ theorem seqCompactSpace_of_compactSpace_t2_sequentialSpace {X : Type u} [Topolog
     have hrange_inf : (range f).Infinite := by
       intro hfin
       have hcov : (Set.univ : Set ℕ) = ⋃ x ∈ range f, {n : ℕ | f n = x} := by
-        ext n; simp
+        ext n; simp only [mem_univ, mem_range, iUnion_exists, iUnion_iUnion_eq', mem_iUnion,
+            mem_ofPred_eq, exists_apply_eq_apply']
       have hnat_fin : (Set.univ : Set ℕ).Finite := hcov ▸ hfin.biUnion fun x _ ↦ hrep x
       exact Set.infinite_univ hnat_fin
     have hnot_all_closed : ∃ B ⊆ range f, ¬IsClosed B := by
@@ -1293,7 +1299,7 @@ theorem seqCompactSpace_of_compactSpace_t2_sequentialSpace {X : Type u} [Topolog
         exact ⟨fun ⟨h1, h2⟩ ↦ h1 h2, fun h ↦ ⟨fun _ ↦ h, h ▸ ha⟩⟩
       have hU_ex : ∀ a : ↥(range f), ∃ U : Set X, IsOpen U ∧ U ∩ range f = {a.val} := fun a ↦ by
         rcases hsing_open a.val a.property with h | h
-        · exact ⟨{a.val}, h, by simp [a.property]⟩
+        · exact ⟨{a.val}, h, by simp only [singleton_subset_iff, a.property, inf_of_le_left]⟩
         · exact h
       choose U hUo hUeq using hU_ex
       obtain ⟨t, ht⟩ := hrange_comp.elim_finite_subcover U hUo fun x hx ↦
@@ -1446,13 +1452,15 @@ private lemma accSet_biUnion_finset {Y : Type u} [TopologicalSpace Y] (d : ℕ �
     simp only [Finset.notMem_empty, iUnion_false, iUnion_empty, mem_empty_iff_false, iff_false]
     intro hy
     have hinf := hy Set.univ isOpen_univ (mem_univ y)
-    exact hinf (by simp)
+    exact hinf (by simp only [mem_empty_iff_false, mem_univ, and_true, ofPred_false, finite_empty])
   | insert a s ha ih =>
     have h1 : (⋃ i ∈ insert a s, S i) = S a ∪ ⋃ i ∈ s, S i := by
-      ext n; simp
+      ext n; simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left, mem_union, mem_iUnion,
+          exists_prop]
     have h2 : (⋃ i ∈ insert a s, accSet d (S i)) =
         accSet d (S a) ∪ ⋃ i ∈ s, accSet d (S i) := by
-      ext y; simp
+      ext y; simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left, mem_union, mem_iUnion,
+          exists_prop]
     rw [h1, h2, accSet_union, ih]
 
 private lemma accSet_finite {Y : Type u} [TopologicalSpace Y] (d : ℕ → Y)
@@ -1536,7 +1544,7 @@ private def limitClub (α : OmegaOne) : OmegaOne :=
 
 private lemma limitClub_toOrd (α : OmegaOne) :
     (limitClub α).toOrd = Ordinal.omega0 * (1 + α.toOrd) := by
-  simp [limitClub]
+  simp only [limitClub, OmegaOne.toOrd_mk]
 
 private lemma limitClub_strictMono : StrictMono limitClub := by
   intro α β hαβ
@@ -1546,7 +1554,7 @@ private lemma limitClub_strictMono : StrictMono limitClub := by
 
 private lemma le_limitClub (α : OmegaOne) : α ≤ limitClub α := by
   rw [← OmegaOne.toOrd_le_toOrd, limitClub_toOrd]
-  have h1 : α.toOrd ≤ 1 + α.toOrd := by simp
+  have h1 : α.toOrd ≤ 1 + α.toOrd := by simp only [self_le_add_left]
   have h2 : 1 + α.toOrd ≤ Ordinal.omega0 * (1 + α.toOrd) :=
     Ordinal.le_mul_right (1 + α.toOrd) Ordinal.omega0_pos
   exact h1.trans h2
@@ -1554,13 +1562,14 @@ private lemma le_limitClub (α : OmegaOne) : α ≤ limitClub α := by
 private lemma toOrd_succ_iter (α : OmegaOne) (n : ℕ) :
     ((Order.succ^[n] α)).toOrd = α.toOrd + n := by
   induction n with
-  | zero => simp
+  | zero => simp only [iterate_zero, id_eq, CharP.cast_eq_zero, add_zero]
   | succ n ih =>
     rw [Function.iterate_succ_apply', OmegaOne.toOrd_succ, ih, Nat.cast_succ, add_assoc]
 
 private lemma limitClub_bot_toOrd : (limitClub ⊥).toOrd = Ordinal.omega0 := by
   rw [limitClub_toOrd]
-  have hbot : (⊥ : OmegaOne).toOrd = 0 := by simp [OmegaOne.toOrd, Bot.bot]
+  have hbot : (⊥ : OmegaOne).toOrd = 0 := by simp only [OmegaOne.toOrd, Bot.bot,
+      OrderIso.symm_apply_apply]
   rw [hbot, add_zero, mul_one]
 
 private lemma limitClub_succ_toOrd (β : OmegaOne) :
@@ -1586,7 +1595,7 @@ private lemma limitClub_continuous : Continuous limitClub := by
   · subst hbot
     rw [ContinuousAt, tendsto_def]
     have hsing : ({⊥} : Set OmegaOne) ∈ 𝓝 (⊥ : OmegaOne) := by
-      have hEq : ({⊥} : Set OmegaOne) = Iic ⊥ := by ext x; simp
+      have hEq : ({⊥} : Set OmegaOne) = Iic ⊥ := by ext x; simp only [mem_singleton_iff, Iic_bot]
       rw [hEq]
       exact (OmegaOne.isOpen_Iic ⊥).mem_nhds (mem_Iic.2 le_rfl)
     intro U hU
@@ -1637,7 +1646,7 @@ private lemma limitClub_continuous : Continuous limitClub := by
           have hqeq : q = 0 := by
             have hle : q ≤ 0 := Order.le_of_lt_succ (by simpa using hq0)
             exact le_antisymm hle zero_le
-          simpa [hqeq] using hr
+          simpa only [hqeq, mul_zero, zero_add, gt_iff_lt] using hr
         · have h1q : (1 : Ordinal.{0}) ≤ q := le_of_not_gt hq0
           let q' : Ordinal.{0} := q - 1
           have h1q' : 1 + q' = q := Ordinal.add_sub_cancel_of_le h1q
@@ -1678,10 +1687,13 @@ private lemma isClosedEmbedding_limitClubOnePoint : IsClosedEmbedding limitClubO
       let V : Set (OnePoint OmegaOne) := (((↑) : OmegaOne → OnePoint OmegaOne) '' Iic α₁)ᶜ
       have hVo : IsOpen V := by
         rw [OnePoint.isOpen_iff_of_mem (by simp [V])]
-        have hEq : ((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' V = (Iic α₁)ᶜ := by ext γ; simp [V]
+        have hEq : ((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' V = (Iic α₁)ᶜ := by ext γ; simp only [
+            preimage_compl, mem_compl_iff, mem_preimage, mem_image, mem_Iic, OnePoint.some_eq_iff,
+            exists_eq_right, not_le, compl_Iic, mem_Ioi, V]
         rw [hEq, compl_compl]
         exact ⟨(OmegaOne.isCompact_Iic α₁).isClosed, OmegaOne.isCompact_Iic α₁⟩
-      have hinfV : (∞ : OnePoint OmegaOne) ∈ V := by simp [V]
+      have hinfV : (∞ : OnePoint OmegaOne) ∈ V := by simp only [mem_compl_iff, mem_image, mem_Iic,
+          OnePoint.coe_ne_infty, and_false, exists_const, not_false_eq_true, V]
       filter_upwards [hVo.mem_nhds hinfV] with z hz
       cases z with
       | infty => exact hOU hmem
@@ -1697,7 +1709,8 @@ private lemma isClosedEmbedding_limitClubOnePoint : IsClosedEmbedding limitClubO
 private lemma exists_seq_tendsto_limitClub_bot :
     ∃ ξ : ℕ → OmegaOne, StrictMono ξ ∧ Tendsto ξ atTop (𝓝 (limitClub ⊥)) := by
   let ξ : ℕ → OmegaOne := fun n ↦ Order.succ^[n] ⊥
-  have hbot : (⊥ : OmegaOne).toOrd = 0 := by simp [OmegaOne.toOrd, Bot.bot]
+  have hbot : (⊥ : OmegaOne).toOrd = 0 := by simp only [OmegaOne.toOrd, Bot.bot,
+      OrderIso.symm_apply_apply]
   have hord : ∀ n : ℕ, (ξ n).toOrd = n := fun n ↦ by
     rw [toOrd_succ_iter, hbot, zero_add]
   have hmono : StrictMono ξ := fun m n hmn ↦ by
@@ -1749,7 +1762,7 @@ private lemma exists_seq_tendsto_limitClub_succ (β : OmegaOne) :
       · rw [Ordinal.add_sub_cancel_of_le hle, max_eq_right hle]
       · rw [Ordinal.sub_eq_zero_iff_le.2 hle, add_zero, max_eq_left hle]
     have h3 : max (limitClub β).toOrd δ.toOrd < (limitClub β).toOrd + Ordinal.omega0 :=
-      max_lt (by simp [Ordinal.omega0_pos]) hδord
+      max_lt (by simp only [lt_add_iff_pos_right, Ordinal.omega0_pos]) hδord
     exact h3.not_ge (h1.trans h2)
   obtain ⟨N, hN⟩ := Ordinal.lt_omega0.1 hsub_lt
   filter_upwards [eventually_ge_atTop N] with n hn
@@ -2220,7 +2233,7 @@ private lemma tower_step_limit {Y : Type u} [TopologicalSpace Y]
   · obtain ⟨k, hγk⟩ := hβ_cof γ hγ
     have hfin1 : (f γ hγ \ Aβ k).Finite := by
       rcases eq_or_lt_of_le hγk with rfl | hlt
-      · simp [Aβ]
+      · simp only [_root_.sdiff_self, bot_eq_empty, finite_empty, Aβ]
       · exact ((hf (β k) (hβ_lt k)).2.1 γ hlt).1
     refine ⟨(hfin1.union (hAβ_diff_S_fin k)).subset fun n ⟨hnγ, hnnotS⟩ ↦ ?_, ?_⟩
     · by_cases hnk : n ∈ Aβ k
@@ -2274,7 +2287,8 @@ private lemma tower_step_limit {Y : Type u} [TopologicalSpace Y]
     have hd2 : Disjoint (closure (d '' S₂))
         (e' '' (((↑) : OmegaOne → OnePoint OmegaOne) '' Iic γ)) := by
       rcases eq_or_lt_of_le hγj with rfl | hlt
-      · simp [S₂, Aβ]
+      · simp only [_root_.sdiff_self, bot_eq_empty, image_empty, finite_empty, Finite.isClosed,
+          IsClosed.closure_eq, empty_disjoint, S₂, Aβ]
       · exact (hf (β j) (hβ_lt j)).2.2.2 γ hlt
     have hd3 : Disjoint (closure (d '' S₃))
         (e' '' (((↑) : OmegaOne → OnePoint OmegaOne) '' Iic γ)) :=

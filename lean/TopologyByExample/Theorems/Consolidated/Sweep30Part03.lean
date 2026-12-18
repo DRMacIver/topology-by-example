@@ -63,9 +63,11 @@ theorem not_fpp_of_not_preconnected (h : ¬PreconnectedSpace X) : ¬FixedPointPr
       have hzcov : z ∈ U ∨ z ∈ V := hcov (mem_univ z)
       by_cases hzU : z ∈ U
       · have hzV : z ∉ V := fun hv ↦ hUV.le_bot ⟨hzU, hv⟩
-        simp [f, hzU, hzV]
+        simp only [mem_preimage, hzU, ↓reduceIte, mem_union, mem_ite_empty_right, and_true, hzV,
+            and_false, or_false, f]
       · have hzV : z ∈ V := hzcov.resolve_left hzU
-        simp [f, hzU, hzV]
+        simp only [mem_preimage, hzU, ↓reduceIte, mem_union, mem_ite_empty_right, and_false, hzV,
+            and_true, false_or, f]
     rw [heq]
     refine IsOpen.union ?_ ?_ <;> split_ifs <;> simp [hUo, hVo]
   obtain ⟨z, hz⟩ := hf.out f hfcont
@@ -253,7 +255,7 @@ theorem sum_cdh_of_cdh [CountableDenseHomogeneousSpace X] [CountableDenseHomogen
     · rintro ⟨a | b, ha, h⟩
       · have hx : hX a = x := Sum.inl_injective h
         have : hX a ∈ Sum.inl ⁻¹' D₂ := hhX ▸ ⟨a, ha, rfl⟩
-        simpa [hx] using this
+        simpa only [hx, mem_preimage] using this
       · cases h
     · intro hx
       have : x ∈ hX '' (Sum.inl ⁻¹' D₁) := hhX.symm ▸ hx
@@ -264,7 +266,7 @@ theorem sum_cdh_of_cdh [CountableDenseHomogeneousSpace X] [CountableDenseHomogen
       · cases h
       · have hy : hY b = y := Sum.inr_injective h
         have : hY b ∈ Sum.inr ⁻¹' D₂ := hhY ▸ ⟨b, hb, rfl⟩
-        simpa [hy] using this
+        simpa only [hy, mem_preimage] using this
     · intro hy
       have : y ∈ hY '' (Sum.inr ⁻¹' D₁) := hhY.symm ▸ hy
       obtain ⟨b, hb, rfl⟩ := this
@@ -304,7 +306,7 @@ theorem sigma_cdh {ι : Type*} {F : ι → Type*} [∀ i, TopologicalSpace (F i)
     subst hij
     have hxy : h j x = y := eq_of_heq (Sigma.mk.inj heq).2
     have : h j x ∈ Sigma.mk j ⁻¹' D₂ := hh j ▸ ⟨x, hx, rfl⟩
-    simpa [hxy] using this
+    simpa only [hxy, mem_preimage] using this
   · intro hy
     have : y ∈ h i '' (Sigma.mk i ⁻¹' D₁) := (hh i).symm ▸ hy
     obtain ⟨x, hx, rfl⟩ := this
@@ -578,7 +580,8 @@ theorem wedge_not_homogeneous_of_nonCutPoint_left [hX : HasClosedPoint X] [hY : 
     rw [himg]
     exact hq_conn.image h.symm h.symm.continuous.continuousOn
   have hcancel : h.symm '' (h '' ({WedgeAt.glue}ᶜ : Set W)) = {WedgeAt.glue}ᶜ := by
-    ext z; simp
+    ext z; simp only [mem_image, mem_compl_iff, mem_singleton_iff, ne_eq, exists_exists_and_eq_and,
+        Homeomorph.symm_apply_apply, exists_eq_right]
   rw [hcancel] at hpre
   exact hglue_not hpre
 
@@ -962,8 +965,8 @@ theorem sigma_totallyPathDisconnected {F : ℕ → Type*} [∀ n, TopologicalSpa
   have hcomp : IsPreconnected (range (Sigma.fst ∘ p)) :=
     isPreconnected_range (hfst_cont.comp p.continuous)
   have hfst : x.1 = y.1 := by
-    have hx : x.1 ∈ range (Sigma.fst ∘ p) := ⟨0, by simp⟩
-    have hy : y.1 ∈ range (Sigma.fst ∘ p) := ⟨1, by simp⟩
+    have hx : x.1 ∈ range (Sigma.fst ∘ p) := ⟨0, by simp only [comp_apply, Path.source]⟩
+    have hy : y.1 ∈ range (Sigma.fst ∘ p) := ⟨1, by simp only [comp_apply, Path.target]⟩
     exact TotallyDisconnectedSpace.isTotallyDisconnected_univ _ (subset_univ _) hcomp hx hy
   rcases x with ⟨n, a⟩
   rcases y with ⟨m, b⟩
@@ -971,7 +974,7 @@ theorem sigma_totallyPathDisconnected {F : ℕ → Type*} [∀ n, TopologicalSpa
   subst hfst
   have hp_fst : ∀ t : unitInterval, (p t).1 = n := fun t ↦ by
     have ht : (p t).1 ∈ range (Sigma.fst ∘ p) := ⟨t, rfl⟩
-    have h0 : n ∈ range (Sigma.fst ∘ p) := ⟨0, by simp⟩
+    have h0 : n ∈ range (Sigma.fst ∘ p) := ⟨0, by simp only [comp_apply, Path.source]⟩
     exact TotallyDisconnectedSpace.isTotallyDisconnected_univ _ (subset_univ _) hcomp ht h0
   let q : unitInterval → F n := fun t ↦ (hp_fst t).symm ▸ (p t).2
   have hq_eq : ∀ t, Sigma.mk n (q t) = p t := fun t ↦ by
@@ -980,7 +983,7 @@ theorem sigma_totallyPathDisconnected {F : ℕ → Type*} [∀ n, TopologicalSpa
     · dsimp only [q]; rw [eqRec_heq_iff]
   have hq_cont : Continuous q := by
     refine (Topology.IsOpenEmbedding.sigmaMk (σ := F) (i := n)).isInducing.continuous_iff.2 ?_
-    simpa [Function.comp_def, hq_eq] using p.continuous
+    simpa only [comp_def, hq_eq] using p.continuous
   have hq0 : q 0 = a := by
     have h := hq_eq 0
     rw [p.source] at h
@@ -1080,7 +1083,7 @@ private noncomputable def normedBumpHomeomorph {E : Type*} [NormedAddCommGroup E
     refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun z w ↦ ?_⟩
     rw [dist_eq_norm, dist_eq_norm]
     have heq : T y z - T y w = -(radialBump x₀ r z • v - radialBump x₀ r w • v) := by
-      dsimp [T]; abel
+      dsimp only [T]; abel
     rw [heq, norm_neg]
     exact hlip_pert z w
   have _ : Nonempty E := ⟨x₀⟩
@@ -1092,7 +1095,7 @@ private noncomputable def normedBumpHomeomorph {E : Type*} [NormedAddCommGroup E
   have hleft : ∀ z : E, g (f z) = z := fun z ↦ by
     have hfix : IsFixedPt (T (f z)) z := by
       change f z - radialBump x₀ r z • v = z
-      dsimp [f]; abel
+      dsimp only [f]; abel
     exact ((hT_contr (f z)).fixedPoint_unique hfix).symm
   have hf_cont : Continuous f :=
     continuous_id.add ((continuous_radialBump x₀ r).smul continuous_const)
@@ -1176,7 +1179,7 @@ private lemma twoColor_step_extend {E : Type*} [NormedAddCommGroup E] [NormedSpa
   obtain ⟨b, hbV, hbD⟩ := hDd.inter_open_nonempty V hVo ⟨x₀, hx₀V⟩
   obtain ⟨h, hhx₀, hsupp⟩ := hVbump b hbV
   obtain ⟨hsupp_symm, hmaps, hmaps_symm⟩ := homeomorph_support_props h hsupp
-  refine ⟨H.trans h, b, hbD, by simp [Homeomorph.trans_apply, x₀, hhx₀], ?_, ?_, ?_⟩
+  refine ⟨H.trans h, b, hbD, by simp only [Homeomorph.trans_apply, hhx₀, x₀], ?_, ?_, ?_⟩
   · intro x hxA
     have hxB : H x ∈ (B : Set E) := Finset.mem_coe.2 (Finset.mem_image_of_mem H hxA)
     simp only [Homeomorph.trans_apply, hsupp (H x) (fun hU ↦ hU.2 hxB)]
@@ -1401,11 +1404,11 @@ private lemma twoColor_step_Q1 {E : Type*} [NormedAddCommGroup E] [NormedSpace �
       s.hA₂ s.hB₂ s.hA₁ s.hmap₂ s.hmap₁ hq k
   refine ⟨⟨H', s.A₁, s.B₁, A₂', B₂', s.hA₁, s.hB₁, hA₂', hB₂', hm₁, hm₂⟩, hq', ?_, ?_, hd1, hd2⟩
   · intro x hx
-    have h := hfixA x (by simpa [Finset.union_comm] using hx)
-    exact ⟨by simpa [Finset.union_comm] using h.1, h.2⟩
+    have h := hfixA x (by simpa only [Finset.union_comm, Finset.mem_union] using hx)
+    exact ⟨by simpa only [Finset.union_comm, Finset.mem_union] using h.1, h.2⟩
   · intro y hy
-    have h := hfixB y (by simpa [Finset.union_comm] using hy)
-    exact ⟨by simpa [Finset.union_comm] using h.1, h.2⟩
+    have h := hfixB y (by simpa only [Finset.union_comm, Finset.mem_union] using hy)
+    exact ⟨by simpa only [Finset.union_comm, Finset.mem_union] using h.1, h.2⟩
 
 private lemma twoColor_step_Q2 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] [DecidableEq E] {D₁ D₂ Q : Set E} (hQd : Dense Q) (hdisj₂ : Disjoint D₂ Q)
@@ -1724,7 +1727,7 @@ theorem coveringDimLe_of_isClosedEmbedding {f : X → Y} (hf : IsClosedEmbedding
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have _ : IsEmpty X := ⟨fun x ↦ by
       have : x ∈ ⋃ i : Fin 0, U i := hUcov ▸ mem_univ x
-      simp at this⟩
+      simp only [iUnion_of_empty, mem_empty_iff_false] at this⟩
     exact coveringDimLe_of_isEmpty n 0 U hUo hUcov
   have hex : ∀ i : Fin m, ∃ W : Set Y, IsOpen W ∧ f ⁻¹' W = U i :=
     fun i ↦ hf.isInducing.isOpen_iff.1 (hUo i)
@@ -2484,7 +2487,7 @@ theorem rigidAttachment_countableDimensional {K : Type} [TopologicalSpace K]
         refine Prod.ext x.property.1.symm ?_
         funext e
         by_cases he : e = 0
-        · subst he; simpa [ψ, φ] using x.property.2.1.symm
+        · subst he; simpa only [update_self, ψ, φ] using x.property.2.1.symm
         · simp only [RigidAttachmentsConstruction.unshift, Function.update_of_ne he, φ, ψ]
       have hφ_ind : IsInducing φ := by
         refine IsInducing.of_comp hφ_cont hψ_cont ?_
@@ -2790,7 +2793,8 @@ private def stickUnitCell1 (v : Fin 1 → ℝ) : I :=
 private lemma stickUnitCell1_apply {v : Fin 1 → ℝ} (hv : v ∈ Metric.closedBall (0 : Fin 1 → ℝ) 1) :
     (stickUnitCell1 v : ℝ) = (v 0 + 1) / 2 := by
   have h1 : |v 0| ≤ 1 := by
-    simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans (mem_closedBall_zero_iff.mp hv)
+    simpa only [Fin.isValue,
+        Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans (mem_closedBall_zero_iff.mp hv)
   rcases abs_le.mp h1 with ⟨hl, hr⟩
   change max 0 (min 1 ((v 0 + 1) / 2)) = (v 0 + 1) / 2
   rw [min_eq_right (by linarith), max_eq_right (by linarith)]
@@ -2836,7 +2840,8 @@ private def arcCellMap (X : Type u) (x₀ : X) : PartialEquiv (Fin 1 → ℝ) (C
   target := WedgeAt.inr '' {t : I | 0 < (t : ℝ) ∧ (t : ℝ) < 1}
   map_source' v hv := by
     have h1 : |v 0| < 1 := by
-      simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
+      simpa only [Fin.isValue,
+          Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_lt (mem_ball_zero_iff.mp hv)
     rcases abs_lt.mp h1 with ⟨hl, hr⟩
     refine ⟨stickUnitCell1 v, ?_, rfl⟩
     change 0 < (stickUnitCell1 v : ℝ) ∧ (stickUnitCell1 v : ℝ) < 1
@@ -2881,7 +2886,7 @@ private lemma arcCellMap_image_closedBall (X : Type u) (x₀ : X) :
     refine ⟨v, hv, ?_⟩
     change WedgeAt.inr (stickUnitCell1 v) = WedgeAt.inr t
     congr 1; apply Subtype.ext
-    rw [stickUnitCell1_apply hv]; dsimp [v]; ring
+    rw [stickUnitCell1_apply hv]; dsimp only [Fin.isValue, v]; ring
 
 private def stickCell (cwX : Topology.CWComplex (Set.univ : Set X)) : ℕ → Type u
   | 0 => cwX.cell 0 ⊕ PUnit
@@ -3051,11 +3056,11 @@ private def cwStickCWComplex (cwX : Topology.CWComplex (Set.univ : Set X))
         refine ⟨J, fun v hv ↦ ?_⟩
         have hv1 := mem_sphere_zero_iff_norm.mp hv
         have h1 : |v 0| = 1 := le_antisymm
-          (by simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
+          (by simpa only [Fin.isValue, Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
           (by
             rw [← hv1]
             exact (pi_norm_le_iff_of_nonneg (abs_nonneg _)).mpr fun k ↦ by
-              fin_cases k; simp [Real.norm_eq_abs])
+              fin_cases k; simp only [Fin.zero_eta, Fin.isValue, Real.norm_eq_abs, Std.le_refl])
         have hmem : v ∈ Metric.closedBall (0 : Fin 1 → ℝ) 1 := Metric.sphere_subset_closedBall hv
         refine Set.mem_iUnion₂.mpr ⟨0, Nat.zero_lt_one, ?_⟩
         rcases (abs_eq zero_le_one).mp h1 with hpos | hneg
@@ -3165,7 +3170,7 @@ def euclSpherePoleNeg (n : ℕ) : EuclSphere n :=
 
 /-- Antipodal involution `x ↦ -x` on `EuclSphere n`. -/
 def euclSphereAntipodal (n : ℕ) : EuclSphere n ≃ₜ EuclSphere n where
-  toFun x := ⟨-x.val, by simp⟩
+  toFun x := ⟨-x.val, by simp only [mem_sphere_iff_norm, sub_zero, norm_neg, norm_eq_of_mem_sphere]⟩
   invFun x := ⟨-x.val, by simp⟩
   left_inv x := Subtype.ext (neg_neg x.val)
   right_inv x := Subtype.ext (neg_neg x.val)
@@ -3260,13 +3265,14 @@ private lemma hemiVec_mem_sphere (n k : ℕ) (hk : k ≤ n) (b : Bool) (v : Fin 
         (fun i _ ↦ ⟨⟨i.val, by omega⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _, i.isLt⟩, rfl⟩)
         (fun j hj ↦ by
           have hlt : j.val < k := (Finset.mem_filter.1 hj).2
-          simp [hemiVec, u, hlt])
+          simp only [hemiVec, hlt, ↓reduceDIte, u])
     · rw [Finset.sum_eq_single kFin]
       · simp only [hemiVec, lt_self_iff_false, ↓reduceDIte, ↓reduceIte, kFin, u]
       · intro j hj hne
         have hnot : ¬j.val < k := (Finset.mem_filter.1 hj).2
         have hneq : j.val ≠ k := fun h ↦ hne (Fin.ext h)
-        simp [hemiVec, hnot, hneq]
+        simp only [hemiVec, hnot, ↓reduceDIte, hneq, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, zero_pow]
       · intro h
         exact (h (Finset.mem_filter.2 ⟨Finset.mem_univ _, lt_irrefl k⟩)).elim
   rw [hsum_split, ← eucl_norm_sq_eq_sum u, mul_pow, hemiSign_sq, one_mul,
@@ -3434,7 +3440,8 @@ private lemma hemi_exists_cell_mem (n : ℕ) (x : EuclSphere n) :
       have : j ∈ S := Finset.mem_filter.2 ⟨Finset.mem_univ _, hj⟩
       rw [h] at this; exact Finset.notMem_empty _ this
     have h1 := euclSphere_norm_sq x
-    simp [h0] at h1
+    simp only [h0, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Finset.sum_const_zero,
+        zero_ne_one] at h1
   let m : Fin (n + 1) := S.max' hSne
   have hm_ne : x.val m ≠ 0 := (Finset.mem_filter.1 (Finset.max'_mem S hSne)).2
   have hm_le : m.val ≤ n := Nat.lt_succ_iff.1 m.isLt
@@ -3551,10 +3558,12 @@ private lemma euclSphereHemisphereCW_zero_true (n : ℕ) :
   change hemiVec n 0 true 0 j = if j.val = 0 then 1 else 0
   have h0 : ‖hemiClamp (0 : Fin 0 → ℝ)‖ = 0 := by
     rw [hemiClamp_eq_of_mem (Metric.mem_closedBall_self zero_le_one), boxToBallHomeomorph_norm]
-    simp [Pi.norm_def]
+    simp only [Matrix.zero_empty, Pi.norm_def, Finset.univ_eq_empty, Finset.sup_eq_bot_of_isEmpty,
+        bot_eq_zero', NNReal.coe_zero]
   dsimp only [hemiVec, hemiSign]
   rw [h0]
-  simp
+  simp only [not_lt_zero, ↓reduceDIte, Fin.val_eq_zero_iff, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, sub_zero, Real.sqrt_one, mul_one]
 
 private lemma euclSphereHemisphereCW_zero_false (n : ℕ) :
     (euclSphereHemisphereCW n).map 0 (PLift.up (Nat.zero_le n), false) 0 =
@@ -3563,10 +3572,12 @@ private lemma euclSphereHemisphereCW_zero_false (n : ℕ) :
   change hemiVec n 0 false 0 j = if j.val = 0 then -1 else 0
   have h0 : ‖hemiClamp (0 : Fin 0 → ℝ)‖ = 0 := by
     rw [hemiClamp_eq_of_mem (Metric.mem_closedBall_self zero_le_one), boxToBallHomeomorph_norm]
-    simp [Pi.norm_def]
+    simp only [Matrix.zero_empty, Pi.norm_def, Finset.univ_eq_empty, Finset.sup_eq_bot_of_isEmpty,
+        bot_eq_zero', NNReal.coe_zero]
   dsimp only [hemiVec, hemiSign]
   rw [h0]
-  simp
+  simp only [not_lt_zero, ↓reduceDIte, Fin.val_eq_zero_iff, Bool.false_eq_true, ↓reduceIte, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero, Real.sqrt_one, mul_one]
 
 /-- `DoubleStick (EuclSphere n) (euclSpherePolePos n) (euclSpherePoleNeg n)` is a CW-complex. -/
 theorem euclSphereDoubleStick_cwComplexSpace (n : ℕ) :
@@ -3880,10 +3891,10 @@ def rev (p : DoubleArrow) : DoubleArrow :=
     refine mem_iff.2 ⟨?_, ?_⟩
     · rcases hp.2 with h | h
       · exact Or.inl (by rw [← symm_one, symm_lt_symm]; exact h)
-      · exact Or.inr (by simp [h])
+      · exact Or.inr (by simp only [h, Bool.not_false])
     · rcases hp.1 with h | h
       · exact Or.inl (by rw [← symm_zero, symm_lt_symm]; exact h)
-      · exact Or.inr (by simp [h])⟩
+      · exact Or.inr (by simp only [h, Bool.not_true])⟩
 
 /-- `1 - x` is positive for `x < 1`. -/
 theorem symm_pos {x : I} (hx : x < 1) : 0 < σ x := by
@@ -4038,7 +4049,7 @@ theorem exists_eq_bot (p : DoubleArrow) : ∃ h : DoubleArrow ≃ₜ DoubleArrow
 /-- Every point can be moved to the greatest point by a self-homeomorphism. -/
 theorem exists_eq_top (p : DoubleArrow) : ∃ h : DoubleArrow ≃ₜ DoubleArrow, h p = top := by
   obtain ⟨h, hh⟩ := exists_eq_bot p
-  exact ⟨h.trans revHomeo, by simp [hh, revHomeo_bot]⟩
+  exact ⟨h.trans revHomeo, by simp only [Homeomorph.trans_apply, hh, revHomeo_bot]⟩
 
 /-- Between two points `p < q` of the double arrow there is a jump `(c, 0) ⋖ (c, 1)` with
 `p ≤ (c, 0)` and `(c, 1) ≤ q` (the proof follows that of

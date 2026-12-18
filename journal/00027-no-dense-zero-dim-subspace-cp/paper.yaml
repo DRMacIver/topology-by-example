@@ -2,14 +2,14 @@ id: TBE-J-00027
 slug: no-dense-zero-dim-subspace-cp
 title: "Function Spaces $C_p(X)$ Without Dense Zero-Dimensional Subspaces"
 short_title: "Function spaces $C_p(X)$ without dense zero-dimensional subspaces"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus 5.5"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra and Claude Opus 5.5"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -67,6 +67,10 @@ novelty_note: >-
   published resolution of Tkachuk's Open Problem 4.3.1; as always, no priority
   claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00027-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

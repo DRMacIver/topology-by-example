@@ -102,7 +102,7 @@ theorem coveringDimLe_prod_compact {A : Type u} {B : Type v}
       have hb := ht (Set.mem_univ b)
       simp only [Set.mem_iUnion, exists_prop] at hb
       obtain ⟨b', hb't, hbb'⟩ := hb
-      exact ⟨e ⟨b', hb't⟩, by simpa using hbb'⟩
+      exact ⟨e ⟨b', hb't⟩, by simpa only [Equiv.symm_apply_apply] using hbb'⟩
     · refine Set.prod_mono ?_ Subset.rfl |>.trans (hVW (e.symm k).val)
       exact Set.biInter_subset_of_mem (e.symm k).property
   choose G hGo haG r W idx hWo hWcov hGW using hslice
@@ -117,7 +117,7 @@ theorem coveringDimLe_prod_compact {A : Type u} {B : Type v}
     have ha := hs (Set.mem_univ a)
     simp only [Set.mem_iUnion, exists_prop] at ha
     obtain ⟨a', ha's, haa'⟩ := ha
-    exact ⟨eA ⟨a', ha's⟩, by simpa [GA] using haa'⟩
+    exact ⟨eA ⟨a', ha's⟩, by simpa only [Equiv.symm_apply_apply, GA] using haa'⟩
   -- Shrink `GA` to order `≤ d₁ + 1` on `A`, and for each `j`, shrink `W` to order `≤ d₂ + 1` on
   -- `B`.
   obtain ⟨GA', hGA'o, hGA'sub, hGA'cov, hGA'ord⟩ := hA s.card GA (fun j ↦ hGo _) hGAcov
@@ -165,16 +165,17 @@ theorem coveringDimLe_prod_compact {A : Type u} {B : Type v}
       let Bset (j : Fin s.card) : Finset (Fin (r (eA.symm j).val)) :=
         Finset.univ.filter fun k ↦ b ∈ W' j k
       have hAcard : Aset.card ≤ d₁ + 1 := by
-        simpa [Aset, Set.ncard_eq_toFinset_card'] using hGA'ord a
+        simpa only [ncard_eq_toFinset_card', toFinset_ofPred] using hGA'ord a
       have hBcard : ∀ j, (Bset j).card ≤ d₂ + 1 := fun j ↦ by
-        simpa [Bset, Set.ncard_eq_toFinset_card'] using hW'ord j b
+        simpa only [ncard_eq_toFinset_card', toFinset_ofPred, Bset] using hW'ord j b
       have hSeq : hSfin.toFinset = Aset.sigma Bset := by
         ext ⟨j, k⟩
-        simp [S, Aset, Bset]
+        simp only [Finite.toFinset_ofPred, Finset.mem_filter, Finset.mem_univ, true_and,
+            Finset.mem_sigma, S, Aset, Bset]
       rw [Set.ncard_eq_toFinset_card _ hSfin, hSeq, Finset.card_sigma]
       calc ∑ j ∈ Aset, (Bset j).card
           ≤ ∑ _j ∈ Aset, (d₂ + 1) := Finset.sum_le_sum fun j _ ↦ hBcard j
-        _ = Aset.card * (d₂ + 1) := by simp
+        _ = Aset.card * (d₂ + 1) := by simp only [Finset.sum_const, Nat.nsmul_eq_mul]
         _ ≤ (d₁ + 1) * (d₂ + 1) := Nat.mul_le_mul_right _ hAcard
     exact ((Set.ncard_le_ncard hsub ((Set.toFinite S).image _)).trans
       (Set.ncard_image_le (Set.toFinite S))).trans (hScard.trans (Nat.le_succ _))
@@ -220,8 +221,8 @@ theorem finiteDimensional_closedBall_fin (n : ℕ) :
         have hx := (pi_norm_le_iff_of_nonneg zero_le_one).mp hx0 i
         rw [Real.norm_eq_abs, abs_le] at hx
         constructor <;> linarith⟩
-      left_inv := fun f ↦ by ext i; dsimp; ring
-      right_inv := fun x ↦ by ext i; dsimp; ring
+      left_inv := fun f ↦ by ext i; dsimp only; ring
+      right_inv := fun x ↦ by ext i; dsimp only; ring
       continuous_toFun := Continuous.subtype_mk
         (continuous_pi fun i ↦
           (continuous_const.mul (continuous_subtypeVal.comp (continuous_apply i))).sub
@@ -404,7 +405,7 @@ theorem finiteDimensional_of_closed_and_open_ball [CompactSpace X] [T2Space X]
     · have hemp : {i : Fin m | x ∈ F i} = ∅ := by
         ext i; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨a, _, rfl⟩; exact hxA a.property
-      rw [hemp]; simp
+      rw [hemp]; simp only [ncard_empty, le_add_iff_nonneg_left, zero_le]
   obtain ⟨V, hVo, hFV, hVU, hVord⟩ := normal_open_swelling F U hFc hUo hFU hFord
   -- Now `K = X \ ⋃ i, V i` is compact and disjoint from `A`, hence `e.symm '' K` is a compact
   -- subset of `ball 0 1`, hence closed inside `closedBall 0 1`, hence `CoveringDimLe K dB`!
@@ -456,7 +457,7 @@ theorem finiteDimensional_of_closed_and_open_ball [CompactSpace X] [T2Space X]
     · have hemp : {i : Fin m | x ∈ E i} = ∅ := by
         ext i; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨a, _, rfl⟩; exact hxK a.property
-      rw [hemp]; simp
+      rw [hemp]; simp only [ncard_empty, le_add_iff_nonneg_left, zero_le]
   obtain ⟨W, hWo, hEW, hWU, hWord⟩ :=
     normal_open_swelling E (fun i ↦ U i ∩ Aᶜ) hEc (fun i ↦ (hUo i).inter hAc.isOpen_compl) hEU hEord
   refine ⟨fun i ↦ V i ∪ W i, fun i ↦ (hVo i).union (hWo i),
@@ -499,7 +500,8 @@ theorem cw_compact_finiteDimensional [h : CWComplexSpace X] [CompactSpace X] :
       have hS : S = ∅ := Finset.card_eq_zero.mp hcard
       have : IsEmpty (⋃ c ∈ S, cwOpenCell c.1 c.2 : Set X) := by
         refine ⟨fun ⟨x, hx⟩ ↦ ?_⟩
-        simp [hS] at hx
+        simp only [hS, Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+            mem_empty_iff_false] at hx
       exact PolishSpaces.finiteDimensional_of_isEmpty
     | succ k ih =>
       intro S hcard hSclosed
@@ -751,7 +753,7 @@ theorem cw_coveringDimLe_isEmpty_cell_gt [T2Space X] [hCW : Topology.CWComplex (
   let g : (Fin (n + 1) → unitInterval) → (Fin m → unitInterval) := fun v k ↦
     if h : k.val < n + 1 then v ⟨k.val, h⟩ else 0
   have hg_cont : Continuous g := continuous_pi fun k ↦ by
-    dsimp [g]; split_ifs
+    dsimp only [Order.lt_add_one_iff, g]; split_ifs
     · exact continuous_apply _
     · exact continuous_const
   have hg_inj : Function.Injective g := by
@@ -823,9 +825,10 @@ def euclideanBallShift {N : ℕ} (a : Fin N → ℝ) {r : ℝ} (hr : 0 < r) (ha 
       exact dist_triangle _ _ _
     have hpart1 : dist (stepFn w (inv w)) (stepFn w (inv w₀)) ≤
         (1 / 2 : ℝ) * dist (inv w) (inv w₀) := by
-      simpa using (hstep_contr w).2.dist_le_mul (inv w) (inv w₀)
+      simpa only [one_div, NNReal.coe_inv,
+          NNReal.coe_ofNat] using (hstep_contr w).2.dist_le_mul (inv w) (inv w₀)
     have hpart2 : dist (stepFn w (inv w₀)) (stepFn w₀ (inv w₀)) = dist w w₀ := by
-      simp [stepFn, dist_eq_norm]
+      simp only [dist_eq_norm, sub_sub_sub_cancel_right, stepFn]
     linarith
   exact
     { toFun := φ
@@ -839,17 +842,17 @@ def euclideanBallShift {N : ℕ} (a : Fin N → ℝ) {r : ℝ} (hr : 0 < r) (ha 
 
 theorem euclideanBallShift_zero {N : ℕ} (a : Fin N → ℝ) {r : ℝ} (hr : 0 < r) (ha : ‖a‖ ≤ r / 2) :
     euclideanBallShift a hr ha 0 = a := by
-  dsimp [euclideanBallShift]
-  simp
+  dsimp only [euclideanBallShift, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk]
+  simp only [norm_zero, zero_div, sub_zero, zero_le_one, sup_of_le_right, one_smul, zero_add]
 
 theorem euclideanBallShift_eq_self {N : ℕ} (a : Fin N → ℝ) {r : ℝ} (hr : 0 < r)
     (ha : ‖a‖ ≤ r / 2) {v : Fin N → ℝ} (hv : r ≤ ‖v‖) :
     euclideanBallShift a hr ha v = v := by
-  dsimp [euclideanBallShift]
+  dsimp only [euclideanBallShift, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk]
   have hle : 1 - ‖v‖ / r ≤ 0 := by
     have : 1 ≤ ‖v‖ / r := (one_le_div hr).mpr hv
     linarith
-  simp [max_eq_left hle]
+  simp only [max_eq_left hle, zero_smul, add_zero]
 
 /-- Extend a homeomorphism of `Fin N → ℝ` supported inside `Metric.ball 0 r` (`r < 1`) to an
 autohomeomorphism of a Hausdorff space `X` containing an open copy of `Metric.ball 0 1`. -/
@@ -907,7 +910,7 @@ def extendBallHomeo [T2Space X] {N : ℕ} {U : Set X} (hUo : IsOpen U)
     exact ((hK₀.image e.continuous).image continuous_subtypeVal).isClosed
   have hf_id_outside : ∀ x ∈ Kᶜ, f x = x := by
     intro x hxKc
-    dsimp [f]
+    dsimp only [f]
     split_ifs with hxU
     · have hge : r ≤ ‖(e.symm ⟨x, hxU⟩).val‖ := by
         by_contra hlt
@@ -922,7 +925,7 @@ def extendBallHomeo [T2Space X] {N : ℕ} {U : Set X} (hUo : IsOpen U)
     · rfl
   have hg_id_outside : ∀ x ∈ Kᶜ, g x = x := by
     intro x hxKc
-    dsimp [g]
+    dsimp only [g]
     split_ifs with hxU
     · have hge : r ≤ ‖(e.symm ⟨x, hxU⟩).val‖ := by
         by_contra hlt
@@ -945,7 +948,8 @@ def extendBallHomeo [T2Space X] {N : ℕ} {U : Set X} (hUo : IsOpen U)
           continuous_subtypeVal.comp (e.continuous.comp (Continuous.subtype_mk
             (ψ.continuous.comp (continuous_subtypeVal.comp e.symm.continuous)) _))
         rw [continuousOn_iff_continuous_domRestrict]
-        exact hcomp.congr fun y ↦ by simp [f, y.property]
+        exact hcomp.congr fun y ↦ by simp only [domRestrict_apply, y.property, ↓reduceDIte,
+            Subtype.coe_eta, f]
       exact hOn.continuousAt (hUo.mem_nhds hxU)
     · have hxKc : x ∈ Kᶜ := fun hxK ↦ by
         rcases hxK with ⟨y, _, rfl⟩; exact hxU y.property
@@ -961,7 +965,8 @@ def extendBallHomeo [T2Space X] {N : ℕ} {U : Set X} (hUo : IsOpen U)
           continuous_subtypeVal.comp (e.continuous.comp (Continuous.subtype_mk
             (ψ.symm.continuous.comp (continuous_subtypeVal.comp e.symm.continuous)) _))
         rw [continuousOn_iff_continuous_domRestrict]
-        exact hcomp.congr fun y ↦ by simp [g, y.property]
+        exact hcomp.congr fun y ↦ by simp only [domRestrict_apply, y.property, ↓reduceDIte,
+            Subtype.coe_eta, g]
       exact hOn.continuousAt (hUo.mem_nhds hxU)
     · have hxKc : x ∈ Kᶜ := fun hxK ↦ by
         rcases hxK with ⟨y, _, rfl⟩; exact hxU y.property
@@ -972,15 +977,15 @@ def extendBallHomeo [T2Space X] {N : ℕ} {U : Set X} (hUo : IsOpen U)
     { toFun := f
       invFun := g
       left_inv := fun x ↦ by
-        dsimp [f, g]
+        dsimp only [g, f]
         split_ifs with hxU hfxU
-        · simp
+        · simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply, Homeomorph.apply_symm_apply]
         · exact False.elim (hfxU (e _).property)
         · rfl
       right_inv := fun x ↦ by
-        dsimp [f, g]
+        dsimp only [f, g]
         split_ifs with hxU hgxU
-        · simp
+        · simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply, Homeomorph.apply_symm_apply]
         · exact False.elim (hgxU (e _).property)
         · rfl
       continuous_toFun := hf_cont
@@ -1063,7 +1068,7 @@ theorem cw_connected_finiteDimensional_not_subsingleton_not_rigid [h : CWComplex
   let a : Fin N → ℝ := fun _ ↦ 1 / 4
   have ha_norm : ‖a‖ ≤ (1 / 2 : ℝ) / 2 := by
     rw [pi_norm_le_iff_of_nonneg (by norm_num)]
-    intro _; simp [a]; norm_num
+    intro _; simp only [one_div, norm_inv, Real.norm_ofNat, a]; norm_num
   let ψ := euclideanBallShift a (r := 1 / 2) (by norm_num) ha_norm
   let H := extendBallHomeo hopen e ψ (r := 1 / 2) (by norm_num)
     (fun v hv ↦ euclideanBallShift_eq_self a (by norm_num) ha_norm hv)
@@ -1073,7 +1078,7 @@ theorem cw_connected_finiteDimensional_not_subsingleton_not_rigid [h : CWComplex
   have hHp : H (e p₀).val = (e p₀).val := congrArg (fun k : X ≃ₜ X ↦ k (e p₀).val) hH_id
   have ha_mem : a ∈ Metric.ball (0 : Fin N → ℝ) 1 := by
     rw [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff zero_lt_one]
-    intro _; simp [a]; norm_num
+    intro _; simp only [one_div, norm_inv, Real.norm_ofNat, a]; norm_num
   have hψ0 : ψ p₀.val = a := euclideanBallShift_zero a (by norm_num) ha_norm
   have hHval : H (e p₀).val = (e ⟨a, ha_mem⟩).val := by
     have h1 := extendBallHomeo_apply_of_mem hopen e ψ (r := 1 / 2) (by norm_num)
@@ -1082,7 +1087,7 @@ theorem cw_connected_finiteDimensional_not_subsingleton_not_rigid [h : CWComplex
     congr 1; apply congrArg e; exact Subtype.ext hψ0
   have hEq : a = 0 := congrArg Subtype.val (e.injective (Subtype.ext (hHval.symm.trans hHp)))
   have h0 : a ⟨0, by omega⟩ = 0 := congrFun hEq ⟨0, by omega⟩
-  simp [a] at h0
+  simp only [one_div, inv_eq_zero, OfNat.ofNat_ne_zero, a] at h0
 
 /-- Every finite-dimensional homogeneous CW-complex is locally compact. -/
 theorem cw_finiteDimensional_homogeneous_locallyCompact [h : CWComplexSpace X]
@@ -1281,13 +1286,13 @@ theorem cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous [h : CWCompl
     rcases ha with ⟨_, ⟨va, hva, rfl⟩, rfl⟩
     rcases hb with ⟨_, ⟨vb, hvb, rfl⟩, rfl⟩
     obtain ⟨ψa, hψa0, hψasupp⟩ :=
-      hmove va.val (by simpa [Metric.mem_ball, dist_zero_right] using hva)
+      hmove va.val (by simpa only [mem_preimage, mem_ball, dist_zero_right] using hva)
     obtain ⟨ψb, hψb0, hψbsupp⟩ :=
-      hmove vb.val (by simpa [Metric.mem_ball, dist_zero_right] using hvb)
+      hmove vb.val (by simpa only [mem_preimage, mem_ball, dist_zero_right] using hvb)
     let ψ := ψa.symm.trans ψb
     have hψsupp : ∀ w, r ≤ ‖w‖ → ψ w = w := fun w hw ↦ by
       have ha' : ψa.symm w = w := (ψa.symm_apply_eq).mpr (hψasupp w hw).symm
-      simp [ψ, ha', hψbsupp w hw]
+      simp only [Homeomorph.trans_apply, ha', hψbsupp w hw, ψ]
     let φ := extendBallHomeo hopen e ψ hr1 hψsupp
     refine ⟨φ, ?_, ?_⟩
     · have hψva : ψ va.val = vb.val := by
@@ -1304,7 +1309,7 @@ theorem cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous [h : CWCompl
           by_contra hlt
           apply hzU
           refine ⟨⟨z, hzopen⟩, ⟨vz, ?_, e.apply_symm_apply _⟩, rfl⟩
-          simpa [Metric.mem_ball, dist_zero_right] using not_le.mp hlt
+          simpa only [mem_preimage, mem_ball, dist_zero_right] using not_le.mp hlt
         have hψvz : ψ vz.val = vz.val := hψsupp _ hge
         have hz_eq : (e vz).val = z := congrArg Subtype.val (e.apply_symm_apply ⟨z, hzopen⟩)
         have h1 := extendBallHomeo_apply_of_mem hopen e ψ hr1 hψsupp vz (hψvz.symm ▸ vz.property)
@@ -1315,14 +1320,14 @@ theorem cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous [h : CWCompl
   refine ⟨fun x W hWo hxW ↦ ?_⟩
   obtain ⟨τ, hτ⟩ := hhom.out p x
   obtain ⟨U, hUo, hpU, hUW, hUtrans⟩ :=
-    hSLH_p (τ ⁻¹' W) (hWo.preimage τ.continuous) (by simpa [hτ] using hxW)
+    hSLH_p (τ ⁻¹' W) (hWo.preimage τ.continuous) (by simpa only [mem_preimage, hτ] using hxW)
   refine ⟨τ '' U, τ.isOpenMap _ hUo, ⟨p, hpU, hτ⟩, ?_, ?_⟩
   · rintro _ ⟨u, hu, rfl⟩; exact hUW hu
   · rintro a ⟨ua, hua, rfl⟩ b ⟨ub, hub, rfl⟩
     obtain ⟨φ, hφab, hφsupp⟩ := hUtrans ua hua ub hub
     refine ⟨τ.symm.trans (φ.trans τ), by simp [hφab], fun z hz ↦ ?_⟩
     have hz' : τ.symm z ∉ U := fun hmem ↦ hz ⟨τ.symm z, hmem, τ.apply_symm_apply z⟩
-    simp [hφsupp _ hz']
+    simp only [Homeomorph.trans_apply, hφsupp _ hz', Homeomorph.apply_symm_apply]
 
 end CWPointSet
 

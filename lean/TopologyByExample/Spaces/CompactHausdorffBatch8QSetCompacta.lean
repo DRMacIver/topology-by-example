@@ -68,17 +68,18 @@ lemma branchPrefix_eq_iff (q₁ q₂ : ℕ → Bool) (n₁ n₂ : ℕ) :
   · intro h
     have hlen : n₁ = n₂ := by
       have := congrArg List.length h
-      simpa using this
+      simpa only [branchPrefix_length] using this
     subst hlen
     refine ⟨rfl, fun i hi ↦ ?_⟩
     have hget := congrArg (fun l : List Bool ↦ l[i]?) h
-    simpa [branchPrefix, List.getElem?_ofFn, hi] using hget
+    simpa only [branchPrefix, List.length_ofFn, hi, getElem?_pos, List.getElem_ofFn,
+        Option.some.injEq] using hget
   · rintro ⟨rfl, h⟩
     apply List.ext_getElem
-    · simp
+    · simp only [branchPrefix_length]
     · intro i hi₁ _
-      have hi : i < n₁ := by simpa using hi₁
-      simp [branchPrefix, h i hi]
+      have hi : i < n₁ := by simpa only [branchPrefix_length] using hi₁
+      simp only [branchPrefix, List.getElem_ofFn, h i hi]
 
 lemma branchPrefix_eq_of_le {q₁ q₂ : ℕ → Bool} {n₁ n₂ k : ℕ}
     (h : branchPrefix q₁ n₁ = branchPrefix q₂ n₂) (hk : k ≤ n₁) :
@@ -104,12 +105,13 @@ lemma isOpen_cyl (s : List Bool) : IsOpen (cyl s) := by
     constructor
     · intro h i
       have hget := congrArg (fun l : List Bool ↦ l[i.val]?) h
-      simpa [branchPrefix, List.getElem?_ofFn, i.isLt] using hget
+      simpa only [branchPrefix, List.length_ofFn, i.isLt, getElem?_pos, List.getElem_ofFn,
+          Option.some.injEq] using hget
     · intro h
       apply List.ext_getElem
-      · simp
+      · simp only [branchPrefix_length]
       · intro i hi₁ _
-        have hi : i < s.length := by simpa using hi₁
+        have hi : i < s.length := by simpa only [branchPrefix_length] using hi₁
         simpa [branchPrefix] using h ⟨i, hi⟩
   rw [hEq]
   exact isOpen_iInter_of_finite fun i ↦ (isOpen_discrete _).preimage (continuous_apply i.val)
@@ -210,7 +212,7 @@ theorem exists_gDelta_cantor_of_maSigmaCentred_not_ch
       (Cardinal.mk_le_mk_of_subset sdiff_subset).trans hQ
     have h1 : #((↥S × ℕ) ⊕ ↥(Q \ S)) ≤ Cardinal.aleph 1 := by
       have hEq : #((↥S × ℕ) ⊕ ↥(Q \ S)) = #S * ℵ₀ + #(Q \ S : Set (ℕ → Bool)) := by
-        simp [Cardinal.mk_sum, Cardinal.mk_prod]
+        simp only [mk_sum, lift_eq_id, mk_prod, id_eq, mk_eq_aleph0]
       rw [hEq]
       have ha1 : ℵ₀ ≤ Cardinal.aleph 1 := Cardinal.aleph0_lt_aleph_one.le
       calc #S * ℵ₀ + #(Q \ S : Set (ℕ → Bool))
@@ -267,7 +269,8 @@ theorem exists_fSigma_cantor_of_maSigmaCentred_not_ch
 theorem exists_cantor_subset_aleph_one :
     ∃ Q : Set (ℕ → Bool), #Q = Cardinal.aleph 1 := by
   have hmk : #(ℕ → Bool) = 𝔠 := by
-    simp [Cardinal.mk_pi, Cardinal.prod_const]
+    simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const, lift_eq_id, id_eq,
+        mk_eq_aleph0, two_power_aleph0]
   have hle : #(Cardinal.aleph 1).out ≤ #(ℕ → Bool) := by
     rw [Cardinal.mk_out, hmk]
     exact Cardinal.aleph_one_le_continuum
@@ -308,11 +311,13 @@ theorem separated_of_countable_open_covers {Y : Type*} [TopologicalSpace Y]
   · refine isOpen_iUnion fun n ↦ (hUo n).sdiff ?_
     exact isClosed_biUnion_finset (s := Finset.range (n + 1)) (f := fun k ↦ closure (V k))
       (fun _ _ ↦ isClosed_closure) |> fun h ↦ by
-        convert h using 1; ext x; simp
+        convert h using 1; ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range,
+            Order.lt_add_one_iff]
   · refine isOpen_iUnion fun n ↦ (hVo n).sdiff ?_
     exact isClosed_biUnion_finset (s := Finset.range (n + 1)) (f := fun k ↦ closure (U k))
       (fun _ _ ↦ isClosed_closure) |> fun h ↦ by
-        convert h using 1; ext x; simp
+        convert h using 1; ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range,
+            Order.lt_add_one_iff]
   · intro a ha
     obtain ⟨n, han⟩ := mem_iUnion.1 (hAcov ha)
     refine mem_iUnion.2 ⟨n, han, fun hmem ↦ ?_⟩
@@ -350,8 +355,8 @@ theorem completelyNormalSpace_onePoint_of_locallyCompact_t2 {X : Type*} [Topolog
       have himg : ((↑) : X → OnePoint X) '' A₀ = A := by
         ext z
         cases z with
-        | infty => simp [hinfA]
-        | coe x => simp [A₀]
+        | infty => simp only [mem_image, coe_ne_infty, and_false, exists_false, hinfA]
+        | coe x => simp only [mem_image, mem_preimage, some_eq_iff, exists_eq_right, A₀]
       rw [himg]
       exact hAB.preimage _
     have hBA₀ : Disjoint A₀ (closure B₀) := by
@@ -359,8 +364,8 @@ theorem completelyNormalSpace_onePoint_of_locallyCompact_t2 {X : Type*} [Topolog
       have himg : ((↑) : X → OnePoint X) '' B₀ = B := by
         ext z
         cases z with
-        | infty => simp [hinfB]
-        | coe x => simp [B₀]
+        | infty => simp only [mem_image, coe_ne_infty, and_false, exists_false, hinfB]
+        | coe x => simp only [mem_image, mem_preimage, some_eq_iff, exists_eq_right, B₀]
       rw [himg]
       exact hBA.preimage _
     obtain ⟨U₀, V₀, hU₀, hV₀, hAU₀, hBV₀, hUV₀⟩ :=
@@ -489,7 +494,8 @@ theorem countable_of_closed_discrete_of_separable_paracompact {Y : Type*} [Topol
     exact hfin'.subset hsub
   have : Countable D := hDcnt.to_subtype
   have hLall : (Set.univ : Set L) = ⋃ d : D, {p : L | φ p = d} := by
-    ext p; simp
+    ext p; simp only [mem_univ, iUnion_coe_set, mem_iUnion, mem_ofPred_eq,
+        exists_eq_subtype_mk_iff, exists_eq']
   have hcnt : (Set.univ : Set L).Countable :=
     hLall ▸ countable_iUnion fun d ↦ (hfib_fin d).countable
   exact countable_coe_iff.1 (countable_univ_iff.1 hcnt)
@@ -531,11 +537,13 @@ def basicNbhd (q : ↥Q) (k : ℕ) : Set (MrowkaQSet Q) :=
 
 lemma mem_basicNbhd_tip_iff (q q' : ↥Q) (k : ℕ) :
     tip q' ∈ basicNbhd q k ↔ q' = q := by
-  simp [basicNbhd]
+  simp only [basicNbhd, ge_iff_le, singleton_union, mem_insert_iff, tip.injEq, mem_ofPred_eq,
+      reduceCtorEq, and_false, exists_const, or_false]
 
 lemma mem_basicNbhd_node_iff (q : ↥Q) (k : ℕ) (s : List Bool) :
     node s ∈ basicNbhd q k ↔ ∃ n ≥ k, s = branchPrefix q.val n := by
-  simp [basicNbhd]
+  simp only [basicNbhd, ge_iff_le, singleton_union, mem_insert_iff, reduceCtorEq, mem_ofPred_eq,
+      node.injEq, false_or]
 
 lemma self_mem_basicNbhd (q : ↥Q) (k : ℕ) : tip q ∈ basicNbhd q k :=
   Or.inl rfl
@@ -584,7 +592,7 @@ lemma isOpen_iff_forall_tip {U : Set (MrowkaQSet Q)} :
 
 lemma isOpen_singleton_node (s : List Bool) : IsOpen ({node s} : Set (MrowkaQSet Q)) := by
   intro q hq
-  simp at hq
+  simp only [mem_singleton_iff, reduceCtorEq] at hq
 
 lemma isOpen_basicNbhd (q : ↥Q) (k : ℕ) : IsOpen (basicNbhd q k) := by
   intro q' hq'
@@ -627,7 +635,7 @@ lemma isClopen_singleton_node (s : List Bool) : IsClopen ({node s} : Set (Mrowka
   obtain ⟨n, hn, hEq⟩ := hx
   have hlen : s.length = n := by
     have := congrArg List.length hEq
-    simpa using this
+    simpa only [branchPrefix_length] using this
   omega
 
 lemma isCompact_basicNbhd (q : ↥Q) (k : ℕ) : IsCompact (basicNbhd q k) := by
@@ -1039,7 +1047,8 @@ theorem frechetUrysohnSpace_onePoint
           have h1 : #ℱ ≤ 1 + #(range (fun q : ↥Q ↦ e '' (E \ branch q))) := by
             have h := Cardinal.mk_union_le ({e '' E} : Set (Set ℕ))
               (range (fun q : ↥Q ↦ e '' (E \ branch q)))
-            simpa [ℱ, union_singleton, Cardinal.mk_singleton] using h
+            simpa only [ge_iff_le, singleton_union, mk_fintype, Fintype.card_unique,
+                Nat.cast_one] using h
           have h2 : #(range (fun q : ↥Q ↦ e '' (E \ branch q))) ≤ Cardinal.aleph 1 :=
             Cardinal.mk_range_le.trans hQ
           have h3 : (1 : Cardinal.{0}) ≤ Cardinal.aleph 1 :=
@@ -1066,7 +1075,7 @@ theorem frechetUrysohnSpace_onePoint
       · have hgE : g n ∈ e '' E := (hgrange n).2
         obtain ⟨s, hsE, hsg⟩ := hgE
         have hsA : ((node s : MrowkaQSet Q) : OnePoint (MrowkaQSet Q)) ∈ A := hsE
-        simpa [← hsg] using hsA
+        simpa only [← hsg, Equiv.symm_apply_apply] using hsA
       · obtain ⟨F, R, hKsub⟩ := isCompact_subset_finset_union hK.2
         have hbad : {n : ℕ | node (e.symm (g n)) ∈ K}.Finite := by
           have hRfin : {n : ℕ | e.symm (g n) ∈ R}.Finite := by
@@ -1078,7 +1087,7 @@ theorem frechetUrysohnSpace_onePoint
             refine (hPfin.preimage hginj.injOn).subset fun n hn ↦ ?_
             refine ⟨(hgrange n).1, ?_⟩
             rintro ⟨s, ⟨_, hsNot⟩, hsg⟩
-            have hseq : s = e.symm (g n) := by simp [← hsg]
+            have hseq : s = e.symm (g n) := by simp only [← hsg, Equiv.symm_apply_apply]
             exact hsNot (hseq ▸ hn)
           refine (hRfin.union (F.finite_toSet.biUnion hFfin)).subset fun n hn ↦ ?_
           rcases hKsub hn with hF | ⟨s, hsR, hsEq⟩
@@ -1153,7 +1162,8 @@ theorem cardinalityAtMostContinuum : CardinalityAtMostContinuum (Space hMA hNCH)
   have h1 : #(List Bool) ≤ 𝔠 :=
     (Cardinal.mk_le_aleph0 (α := List Bool)).trans Cardinal.aleph0_lt_continuum.le
   have h2 : #cantorQ ≤ 𝔠 := cantorQ_card.le.trans Cardinal.aleph_one_le_continuum
-  simpa using Cardinal.add_le_of_le Cardinal.aleph0_lt_continuum.le h1 h2
+  simpa only [lift_eq_id, mk_eq_aleph0, id_eq,
+      ge_iff_le] using Cardinal.add_le_of_le Cardinal.aleph0_lt_continuum.le h1 h2
 
 instance instWeightAtMostContinuum : WeightAtMostContinuum (Space hMA hNCH) :=
   CompactHausdorff.compact_t2_cardinalityAtMostContinuum_weight

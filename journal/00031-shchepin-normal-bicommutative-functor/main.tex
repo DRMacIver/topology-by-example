@@ -6,16 +6,16 @@
 \newcommand{\pr}{\operatorname{pr}}
 
 \title[A Normal Bicommutative Functor That Is Not Open]{Shchepin's Problem: A Normal Bicommutative Functor on Compacta That Is Not Open}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (Lean~4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (Lean 4 proof reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 For every finite nonempty label set $D$, we define a covariant endofunctor $F_D$ on the category $\Comp$ of compact Hausdorff spaces by assigning to each compact Hausdorff space $X$ the closed subspace of $\Exp(X)^D \times X^{\N}$ consisting of tuples of nonempty compact subsets $(K_d)_{d \in D}$ together with a sequence $(x_n)_{n \in \N}$ of marked points lying in $\bigcap_{d \in D} K_d$, with continuous maps acting by direct images on compact sets and coordinatewise on marks. We prove in $\ZFC$ that every $F_D$ is a normal bicommutative functor in Shchepin's sense. When $|D| = 2$, the functor $F_2$ fails to preserve the openness of the quotient map from a three-point discrete space onto a two-point discrete space, answering in the negative Shchepin's problem of whether every normal bicommutative functor on $\Comp$ is open. When $|D| = 1$, the functor $F_1$ is normal, bicommutative, and open, yet fails to preserve the openness of the characteristic map of the pullback square of two copies of a two-point discrete space over a point, answering in the negative the question of Radul and Zarichnyi on whether every normal open functor on $\Comp$ is open-bicommutative.
 \end{abstract}
-\JournalMasthead{TBE-J-00031}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00031}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (Lean~4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0587} and \TbeOp{3044}. Article page: \url{https://topologybyexample.com/journal/00031/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra (Lean~4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0587} and \TbeOp{3044}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00031/}. CC BY 4.0.}
 
 \section{Introduction}
 

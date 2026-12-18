@@ -264,7 +264,7 @@ theorem not_isLocallyClosed_singleton_pi {x : ∀ i, Z i}
   have hspec : x ⤳ update x j d := specializes_pi.2 fun i ↦ by
     by_cases hij : i = j
     · subst hij
-      simpa using hd
+      simpa only [update_self] using hd
     · rw [update_of_ne hij]
   have hy : update x j d ∈ U ∩ F := ⟨hsub fun i hi ↦ by
     rw [update_of_ne (ne_of_mem_of_not_mem hi hjI)]
@@ -364,7 +364,7 @@ theorem not_countableDenseHomogeneousSpace_pi [Countable ι] [∀ i, Finite (Z i
         fun i ↦ if hi : i ∈ E then g ⟨i, hi⟩ else w i := fun y hy ↦ by
       refine mem_iUnion.2 ⟨hy.toFinset, fun i ↦ y i.val, funext fun i ↦ ?_⟩
       by_cases hi : i ∈ hy.toFinset
-      · simp [hi]
+      · simp only [ne_eq, hi, ↓reduceDIte]
       · simp only [hi, dite_false]
         by_contra hne
         exact hi (hy.mem_toFinset.2 (Ne.symm hne))
@@ -377,11 +377,12 @@ theorem not_countableDenseHomogeneousSpace_pi [Countable ι] [∀ i, Finite (Z i
     · simp only [hi, ite_true]
       exact mem_of_mem_nhds (ht i)
     · by_contra hiI
-      exact hi (by simp [hiI])
+      exact hi (by simp only [hiI, ↓reduceIte])
   obtain ⟨m, hm⟩ := exists_forall_closed (Z := Z)
   obtain ⟨M, hM⟩ := exists_infinite_specializes_ne h
   obtain ⟨e, he⟩ := hC.out (D m) (D M) (hcount m) (hdense m) (hcount M) (hdense M)
-  have hmD : m ∈ D m := by simp [D]
+  have hmD : m ∈ D m := by simp only [ne_eq, mem_ofPred_eq, not_true_eq_false, ofPred_false,
+      finite_empty, D]
   have hemD : e m ∈ D M := he ▸ mem_image_of_mem e hmD
   have hm' : IsLocallyClosed ({m} : Set (∀ i, Z i)) :=
     isLocallyClosed_singleton_pi (Set.finite_empty.subset fun i ⟨d, hd, hne⟩ ↦ hne (hm i d hd))
@@ -418,7 +419,7 @@ theorem not_scatteredSpace_pi [∀ i, Nonempty (Z i)] (h : {i | Nontrivial (Z i)
     refine ⟨update x j a, ⟨hsub fun i hi ↦ ?_, mem_univ _⟩, fun he ↦ ha ?_⟩
     · rw [update_of_ne (ne_of_mem_of_not_mem hi hjI)]
       exact mem_of_mem_nhds (ht i)
-    · simpa using congrFun he j
+    · simpa only [update_self] using congrFun he j
   exact (univ_nonempty (α := ∀ i, Z i)).ne_empty (hS.eq_empty_of_preperfect _ hp)
 
 /-- A product with a factor carrying two distinct points `A ⤳ B` and another factor with two
@@ -429,8 +430,8 @@ theorem not_biconnectedSpace_pi [∀ i, Nonempty (Z i)] {j k : ι} (hjk : j ≠ 
   classical
   let z : ∀ i, Z i := fun _ ↦ Classical.arbitrary _
   let pt : Z j → Z k → ∀ i, Z i := fun u v ↦ update (update z j u) k v
-  have hj : ∀ u v, pt u v j = u := fun u v ↦ by simp [pt, update_of_ne hjk]
-  have hk : ∀ u v, pt u v k = v := fun u v ↦ by simp [pt]
+  have hj : ∀ u v, pt u v j = u := fun u v ↦ by simp only [update_of_ne hjk, update_self, pt]
+  have hk : ∀ u v, pt u v k = v := fun u v ↦ by simp only [update_self, pt]
   have hspec : ∀ v, pt A v ⤳ pt B v := fun v ↦ specializes_pi.2 fun i ↦ by
     by_cases hik : i = k
     · subst hik
@@ -441,10 +442,11 @@ theorem not_biconnectedSpace_pi [∀ i, Nonempty (Z i)] {j k : ι} (hjk : j ≠ 
       exact hAB
     · simp only [pt, update_of_ne hik, update_of_ne hij]
       rfl
-  have h1 : ∀ v v', pt A v ≠ pt B v' := fun v v' h ↦ hne (by simpa [hj] using congrFun h j)
-  have h2 : ∀ u u', pt u C ≠ pt u' D := fun u u' h ↦ hCD (by simpa [hk] using congrFun h k)
+  have h1 : ∀ v v', pt A v ≠ pt B v' := fun v v' h ↦ hne (by simpa only [hj] using congrFun h j)
+  have h2 : ∀ u u', pt u C ≠ pt u' D := fun u u' h ↦ hCD (by simpa only [hk] using congrFun h k)
   refine not_biconnected_of_specialization_pairs (hspec C) (hspec D) ?_
-  simp [h1, h2]
+  simp only [List.nodup_cons, List.mem_cons, h1, h2, List.not_mem_nil, or_self, not_false_eq_true,
+      List.nodup_nil, and_self]
 
 /-- A product of nonempty spaces with a factor that has a fixed-point-free self-homeomorphism has
 a fixed-point-free self-homeomorphism. -/
@@ -795,13 +797,13 @@ theorem exists_path_pi_gadgets [Countable ι] [∀ i, PathConnectedSpace (Z i)] 
     exact_mod_cast (J i hi).property.2.1
   have h0 : ∀ i, g i 0 = x i := fun i ↦ by
     by_cases hi : i ∈ P
-    · simp [g, hi, upDownFun]
+    · simp only [upDownFun, coe_lt_one, hi, ↓reduceDIte, Icc.coe_zero, Std.le_refl, ↓reduceIte, g]
     by_cases hi' : i ∈ R
-    · simp [g, hi, hi', downUpFun, hJ0 i hi']
+    · simp only [downUpFun, hi, ↓reduceDIte, hi', Icc.coe_zero, hJ0 i hi', ↓reduceIte, g]
     by_cases hS : i ∈ S
     · simp only [g, hi, hi', hS, dite_eq_right, not_false_eq_true, ite_true]
       exact (p i).extend_of_le_zero (by simp)
-    · simp [g, hi, hi', hS]
+    · simp only [hi, ↓reduceDIte, hi', hS, ↓reduceIte, Path.source, g]
   have h1 : ∀ i, g i 1 = y i := fun i ↦ by
     by_cases hi : i ∈ P
     · have := hδ0 i
@@ -815,8 +817,8 @@ theorem exists_path_pi_gadgets [Countable ι] [∀ i, PathConnectedSpace (Z i)] 
       split_ifs <;> first | rfl | (exfalso; linarith)
     by_cases hS : i ∈ S
     · simp only [g, hi, hi', hS, dite_eq_right, not_false_eq_true, ite_true]
-      exact (p i).extend_of_one_le (by simp; norm_num)
-    · simp [g, hi, hi', hS]
+      exact (p i).extend_of_one_le (by simp only [Icc.coe_one, mul_one]; norm_num)
+    · simp only [hi, ↓reduceDIte, hi', hS, ↓reduceIte, Path.target, g]
   refine ⟨⟨⟨fun t i ↦ g i t, continuous_pi hg⟩, funext h0, funext h1⟩, ?_, ?_, ?_, ?_⟩
   · -- the ends
     intro ε hε
@@ -954,7 +956,7 @@ theorem exists_isEmbedding_path_pi [Countable ι] [∀ i, PathConnectedSpace (Z 
       have hs2' : γ s k ⤳ x k := mem_nhdsKer_singleton.1 hs2
       have hlt : (s : ℝ) < 2 / 3 := by
         by_contra! h
-        rw [hS1 k (by simp [S]) s h] at hs2'
+        rw [hS1 k (by simp only [mem_insert_iff, mem_singleton_iff, or_true, S]) s h] at hs2'
         exact hk hs2'
       have hsε : (s : ℝ) < min ε (1 / 3) := by
         by_contra! h
@@ -977,7 +979,7 @@ theorem exists_isEmbedding_path_pi [Countable ι] [∀ i, PathConnectedSpace (Z 
       have hs2' : γ s j ⤳ y j := mem_nhdsKer_singleton.1 hs2
       have hgt : 1 / 3 < (s : ℝ) := by
         by_contra! h
-        rw [hS0 j (by simp [S]) s h] at hs2'
+        rw [hS0 j (by simp only [mem_insert_iff, mem_singleton_iff, true_or, S]) s h] at hs2'
         exact hj hs2'
       have hsε : 1 - min ε (1 / 3) < (s : ℝ) := by
         by_contra! h
@@ -1325,7 +1327,7 @@ theorem infinite_fanIndices : fanIndices.Infinite :=
 theorem lamIndices_top : ∀ i ∈ lamIndices, ∃ c : Factor i.val, ∀ z, c ⤳ z := by
   rintro i ⟨n, ⟨e⟩⟩
   refine ⟨e (Lam.top _), fun z ↦ ?_⟩
-  simpa using (Lam.top_specializes (e.symm z)).map e.continuous
+  simpa only [Homeomorph.apply_symm_apply] using (Lam.top_specializes (e.symm z)).map e.continuous
 
 /-- A dual-fan factor has, outside any two given points, a closed point. -/
 theorem lamIndices_closed : ∀ i ∈ lamIndices, ∀ a b : Factor i.val,
@@ -1343,7 +1345,7 @@ theorem lamIndices_closed : ∀ i ∈ lamIndices, ∀ a b : Factor i.val,
 theorem fanIndices_bot : ∀ i ∈ fanIndices, ∃ e : Factor i.val, ∀ z, z ⤳ e := by
   rintro i ⟨n, ⟨e⟩⟩
   refine ⟨e (Fan.bot _), fun z ↦ ?_⟩
-  simpa using (Fan.specializes_bot (e.symm z)).map e.continuous
+  simpa only [Homeomorph.apply_symm_apply] using (Fan.specializes_bot (e.symm z)).map e.continuous
 
 /-- A fan factor has, outside any two given points, an open point. -/
 theorem fanIndices_open : ∀ i ∈ fanIndices, ∀ a b : Factor i.val,
@@ -1426,7 +1428,7 @@ theorem isOpen_singleton_site (n : ℤ) : IsOpen {site n} := by
   have ho : IsOpen ({mkCoe ⊥ (0 : ℕ)} : Set DeletedTychonoffPlank) := by
     simpa only [image_singleton] using DeletedTychonoffPlank.isOpenEmbedding_mkCoe_zero.isOpenMap _
       (SuccOrder.isOpen_singleton_bot (α := OmegaOne))
-  rw [show {site n} = gluing.chart n '' {mkCoe ⊥ (0 : ℕ)} from by simp [site]]
+  rw [show {site n} = gluing.chart n '' {mkCoe ⊥ (0 : ℕ)} from by simp only [site, image_singleton]]
   exact gluing.isOpen_chart_image ho (disjoint_left.mpr fun _ h ↦ h ▸ OnePoint.coe_ne_infty 0)
     (disjoint_left.mpr fun _ h ↦ h ▸ OnePoint.coe_ne_infty ⊥) n
 
@@ -1441,7 +1443,7 @@ private theorem seed_iff {x y : Space} : ordinary y ∈ seed x y.index ↔ y = x
     · intro he
       exact Space.ext h (DoubleJones.Space.point.inj he).1 (DoubleJones.Space.point.inj he).2
     · rintro rfl; rfl
-  · simp [show y ≠ x from fun e ↦ h (e ▸ rfl)]
+  · simp only [mem_empty_iff_false, show y ≠ x from fun e ↦ h (e ▸ rfl)]
 
 private theorem tip_not_seed (x : Space) (i : OmegaOne) (b : Bool) : tip b ∉ seed x i := by
   classical
@@ -1467,8 +1469,8 @@ private noncomputable def tails : Tails := Classical.choice (by
   let A (b : Bool) := (if b then R else L) \ {site 0}
   have hm (b : Bool) : tip b ∈ A b := by
     cases b
-    · exact ⟨hL, by simp [site_eq, tip]⟩
-    · exact ⟨hR, by simp [site_eq, tip]⟩
+    · exact ⟨hL, by simp only [site_eq, tip, mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩
+    · exact ⟨hR, by simp only [site_eq, tip, mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩
   have hu {b c : Bool} {t : TychonoffCorkscrew.Space} (hb : t ∈ A b) (hc : t ∈ A c) : b = c := by
     cases b <;> cases c <;> first | rfl | exact (disjoint_left.mp hd hb.1 hc.1).elim |
       exact (disjoint_left.mp hd hc.1 hb.1).elim
@@ -1769,7 +1771,8 @@ theorem denseRange_selectedToRemainder : DenseRange selectedToRemainder := by
     rw [closure_selected]
     rintro ⟨n, rfl⟩
     have hn := hp (finite_singleton n).compl_mem_cofinite
-    simp at hn
+    simp only [Ultrafilter.coe_pure, mem_pure, mem_compl_iff, mem_singleton_iff,
+        not_true_eq_false] at hn
   apply closure_mono (s := selected) ?_ hpc
   intro q hq
   exact ⟨selectedToRemainder ⟨⟨q, Or.inr hq⟩, hq⟩,

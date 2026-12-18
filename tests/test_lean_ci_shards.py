@@ -102,10 +102,10 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     silo_w = p1["silo"]["worker"]
     assert p1["silo"]["shard_id"] == f"silo-{silo_w}"
     assert p1["silo"]["modules"] >= 80
-    assert p1["worker_speeds"][silo_w] <= 1.0
+    assert p1["worker_speeds"][silo_w] <= 1.10
     assert all(
         p1["shards"][sid]["worker"] != silo_w
-        for wi in range(1, p1["num_waves"])
+        for wi in range(1, min(6, p1["num_waves"]))
         for sid in p1["waves"][wi]
     )
 
@@ -388,3 +388,532 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not (dst_build / "lib" / "lean" / "Foo" / "A.olean").exists()
     assert (dst_build / "lib" / "lean" / "Foo" / "B.olean").read_text(encoding="utf-8") == "bbb"
     assert not dl_dir.exists()
+
+
+def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan_path = tmp_path / "plan.json"
+    init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    assert len(init_plan["silos"]) == 2
+    plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
+
+    # Typical heterogeneous speeds (no super-fast VM needed): slower VM takes Vaught,
+    # mid-speed VM takes HSFormal, keeping fastest VMs in the wave pool.
+    speeds = [
+        0.74, 0.78, 0.82, 0.85, 0.88, 0.91, 0.94, 0.97, 1.00,
+        1.03, 1.06, 1.10, 1.14, 1.18, 1.22, 1.26, 1.30,
+    ]
+    build_dir = tmp_path / "build"
+    speeds_dir = build_dir / "_ci_speeds"
+    speeds_dir.mkdir(parents=True)
+    for idx, ratio in enumerate(speeds):
+        (speeds_dir / f"w0-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+
+    out0 = tmp_path / "r0.json"
+    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0)
+    assert len(p0["silos"]) == 2
+    silo_workers = [s["worker"] for s in p0["silos"]]
+    assert len(set(silo_workers)) == 2
+    silo_sids = [s["shard_id"] for s in p0["silos"]]
+    silo_mod_sets = [set(p0["shards"][sid]["upload_modules"]) for sid in silo_sids]
+    assert any(m.startswith("HSFormal.") for m in silo_mod_sets[0])
+    assert any(m.startswith("VaughtConjecture.") for m in silo_mod_sets[1])
+    assert silo_mod_sets[0].isdisjoint(silo_mod_sets[1])
+
+    # CLI is-silo and silo-shard --worker resolve each silo worker uniquely.
+    for w, sid in zip(silo_workers, silo_sids):
+        assert shards.main(["is-silo", "--plan", str(out0), "--worker", w]) == 0
+        assert shards.main(["silo-shard", "--plan", str(out0), "--worker", w]) == 0
+        assert capsys.readouterr().out.strip() == sid
+    wave_w = next(w for w in p0["workers"] if w not in silo_workers)
+    assert shards.main(["is-silo", "--plan", str(out0), "--worker", wave_w]) == 1
+
+    # Wave 1 rebalance must keep the exact same 2 silos and workers.
+    out1 = tmp_path / "r1.json"
+    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1)
+    assert [s["shard_id"] for s in p1["silos"]] == silo_sids
+    assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
+
+    # Wave 2 rebalance schedules early-finishing silos to rejoin Waves 5-6 deterministically.
+    for wi in (1, 2):
+        for idx, ratio in enumerate(speeds):
+            w = f"{idx:02d}"
+            if w in silo_workers:
+                continue
+            (speeds_dir / f"w{wi}-{w}.json").write_text(
+                json.dumps({"worker": w, "wave_index": wi, "speed_ratio": ratio}),
+                encoding="utf-8",
+            )
+    out2 = tmp_path / "r2.json"
+    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2)
+    rejoined = {s["worker"]: s["rejoin_wave"] for s in p2["silos"] if s.get("rejoin_wave")}
+    assert rejoined, "Expected at least one early-finishing silo to rejoin Waves 5-6"
+    for w, rw in rejoined.items():
+        assert rw == 6
+        assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", w]) == 0
+        assert int(capsys.readouterr().out.strip()) == rw
+        if rw < p2["num_waves"]:
+            assert f"w{rw}-{w}" in p2["waves"][rw]
+    assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", wave_w]) == 0
+    assert int(capsys.readouterr().out.strip()) == 0
+    out2_b = tmp_path / "r2_b.json"
+    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2)
+    assert p2_b == p2
+
+
+def test_merge_pre_and_post_lint_targets_partition(tmp_path: Path, capsys):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {
+        "merge": {
+            "modules": ["TopologyByExample.OpenProblems.Solutions", "TopologyByExample"],
+            "lint_modules": [
+                "TopologyByExample.OpenProblems.Solutions",
+                "TopologyByExample.Theorems.Foo",
+                "TopologyByExample.Theorems.Bar",
+            ],
+        },
+        "shards": {},
+    }
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    assert shards.main(["lint-targets", "--plan", str(plan_path), "--shard", "merge-pre"]) == 0
+    pre = set(capsys.readouterr().out.splitlines())
+    assert shards.main(["lint-targets", "--plan", str(plan_path), "--shard", "merge-post"]) == 0
+    post = set(capsys.readouterr().out.splitlines())
+    assert pre == {"TopologyByExample.Theorems.Foo", "TopologyByExample.Theorems.Bar"}
+    assert post == {"TopologyByExample.OpenProblems.Solutions"}
+    assert pre.isdisjoint(post)
+    assert pre | post == set(plan["merge"]["lint_modules"])
+
+
+def test_plan_scans_full_root_imports_past_8kb():
+    """Large aggregator files (>8 KiB, e.g. TopologyByExample.lean) must not truncate imports."""
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    all_owned = set(plan["merge"]["modules"])
+    for shard in plan["shards"].values():
+        all_owned.update(shard["upload_modules"])
+    # These modules appear past byte 8192 in TopologyByExample.lean and are not imported elsewhere.
+    for mod in (
+        "TopologyByExample.Slices.FiniteT0.BundlePart06",
+        "TopologyByExample.Slices.FiniteT0.BundlePart07",
+        "TopologyByExample.Slices.FiniteT0.Witnesses",
+        "TopologyByExample.Forcing.Examples.RandomAndLargeMA",
+    ):
+        assert mod in all_owned, f"{mod} missed by import scanner"
+        assert mod not in plan["merge"]["modules"], f"{mod} should be built by a wave worker"
+
+
+def test_silos_ready_and_stop_if_wave(tmp_path: Path, monkeypatch):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {
+        "silos": [
+            {"shard_id": "silo-0-00", "worker": "00"},
+            {"shard_id": "silo-1-16", "worker": "16"},
+        ],
+        "waves": [["w0-00"], ["w1-01", "w1-02"]],
+        "shards": {},
+    }
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "org/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "12345")
+    monkeypatch.setenv("GH_TOKEN", "tok")
+
+    # Both silos ready -> exit 0 immediately.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: ({"lean-out-silo-0-00": 1, "lean-out-silo-1-16": 2}, 4999),
+    )
+    assert shards.main(["silos-ready", "--plan", str(plan_path)]) == 0
+
+    # Only one silo ready, max-wait 0 -> exit 1 immediately.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: ({"lean-out-silo-0-00": 1}, 4999),
+    )
+    assert shards.main(["silos-ready", "--plan", str(plan_path)]) == 1
+
+    # Only one silo ready, but stop-if-wave 1 is already complete -> exit 1 without waiting.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: (
+            {"lean-out-silo-0-00": 1, "lean-out-w1-01": 2, "lean-out-w1-02": 3},
+            4999,
+        ),
+    )
+    assert (
+        shards.main(
+            [
+                "silos-ready",
+                "--plan",
+                str(plan_path),
+                "--max-wait",
+                "10",
+                "--stop-if-wave",
+                "1",
+            ]
+        )
+        == 1
+    )
+
+
+def test_lean_worker_job_never_uses_venv():
+    """lean-worker jobs unpack only the minimal Lean bundle and have no .venv."""
+    import yaml
+
+    wf = yaml.safe_load((REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    worker_steps = wf["jobs"]["lean-worker"]["steps"]
+    for step in worker_steps:
+        run = step.get("run", "")
+        assert ".venv" not in run, f"lean-worker step {step.get('name')!r} must not invoke .venv"
+        assert "--dump-payload" not in run, (
+            f"lean-worker step {step.get('name')!r} must not dump check payloads"
+        )
+    # Confirm the Merge job's wave-1 step does pre-compute the payloads.
+    lean_steps = {s.get("id"): s.get("run", "") for s in wf["jobs"]["lean"]["steps"]}
+    assert "--dump-payload" in lean_steps["m_w1"]
+    assert "silo_rejoin" in {s.get("id") for s in worker_steps}
+
+
+def test_sync_wave_polls_and_unpacks(tmp_path: Path, monkeypatch):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {"waves": [["w0-00", "w0-01"]], "shards": {}}
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "org/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "99")
+    monkeypatch.setenv("GH_TOKEN", "tok")
+
+    calls = 0
+
+    def fake_list(*_a, **_kw):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return {"lean-out-w0-00": 1}, 4999
+        return {"lean-out-w0-00": 1, "lean-out-w0-01": 2}, 4999
+
+    downloaded: list[tuple[int, str]] = []
+
+    def fake_dl(_repo, aid, name, _tok, _bdir):
+        downloaded.append((aid, name))
+        return 1024
+
+    monkeypatch.setattr(shards, "_list_run_artifacts", fake_list)
+    monkeypatch.setattr(shards, "_download_and_unpack_artifact", fake_dl)
+    monkeypatch.setattr(shards.time, "sleep", lambda _s: None)
+
+    shards.sync_wave(plan_path, 0, tmp_path / "build")
+    assert calls == 2
+    assert sorted(downloaded) == [(1, "lean-out-w0-00"), (2, "lean-out-w0-01")]
+
+
+def test_check_awards_incremental_state_partition(tmp_path: Path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("check_awards", REPO_ROOT / "tools" / "check_awards.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["check_awards"] = mod
+    spec.loader.exec_module(mod)
+
+    claims = [
+        {"label": f"P-{i}", "statement": "s", "declaration": "d", "side": "proved",
+         "forcing": "", "other": "", "negated": False}
+        for i in range(6)
+    ]
+    claim_modules = [
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.B", "Mod.Shared"],
+        ["Mod.B", "Mod.Shared"],
+        ["Mod.C", "Mod.Shared"],
+    ]
+    payload_path = tmp_path / "awards.json"
+    state_path = tmp_path / "state.json"
+    payload_path.write_text(
+        json.dumps({"imports": ["Mod.A", "Mod.B", "Mod.C", "Mod.Shared"],
+                    "claims": claims, "claim_modules": claim_modules}),
+        encoding="utf-8",
+    )
+
+    present = {"Mod.Shared", "Mod.A"}
+    monkeypatch.setattr(mod, "_olean_exists", lambda m, lean_dir=mod.LEAN_DIR: m in present)
+    invocations: list[tuple[list[str], list[str]]] = []
+
+    def fake_run(imps, cls):
+        invocations.append((list(imps), [c["label"] for c in cls]))
+        return 0
+
+    monkeypatch.setattr(mod, "_run_lean_awards", fake_run)
+
+    # First early pass: only Mod.A (3 claims) is ready.
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--min-batch", "2",
+    ])
+    assert rc == 0
+    assert invocations == [(["Mod.A", "Mod.Shared"], ["P-0", "P-1", "P-2"])]
+
+    # Second early pass: Mod.B arrives (2 claims), Mod.A claims are NOT re-checked.
+    present.add("Mod.B")
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--min-batch", "2",
+    ])
+    assert rc == 0
+    assert invocations[-1] == (["Mod.B", "Mod.Shared"], ["P-3", "P-4"])
+
+    # Final pass: only P-5 remains; total checked across all passes == all 6 disjointly.
+    present.add("Mod.C")
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--final",
+    ])
+    assert rc == 0
+    assert invocations[-1] == (["Mod.C", "Mod.Shared"], ["P-5"])
+    checked_labels = [lbl for _, lbls in invocations for lbl in lbls]
+    assert checked_labels == [f"P-{i}" for i in range(6)]
+
+
+def test_catalogue_incremental_state_partition(tmp_path: Path, monkeypatch):
+    from topology_by_example import catalogue as cat
+
+    checks = [{"label": f"C-{i}", "vars": [], "target": "True", "proof": "trivial", "args": []} for i in range(5)]
+    mods = [f"Mod.M{i}" for i in range(210)]
+    payload_path = tmp_path / "cat.json"
+    state_path = tmp_path / "cat_state.json"
+    payload_path.write_text(
+        json.dumps({"checks": checks, "modules": mods, "dense": None}),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(cat, "_olean_exists", lambda m, lean_dir=cat.LEAN_DIR: True)
+    monkeypatch.setattr(cat, "probe_passed_indices", lambda cls, _imps: [0, 2, 4])
+    final_seen: list[str] = []
+
+    def fake_run_checks(cls, _imps, mode="check", lean_dir=cat.LEAN_DIR):
+        final_seen.extend(c["label"] for c in cls)
+        return {}
+
+    monkeypatch.setattr(cat, "run_checks", fake_run_checks)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["catalogue", "--use-payload", str(payload_path), "--incremental-state", str(state_path)],
+    )
+    cat.main()
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    assert state["done"] == [0, 2, 4]
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "catalogue",
+            "--use-payload",
+            str(payload_path),
+            "--incremental-state",
+            str(state_path),
+            "--final",
+        ],
+    )
+    cat.main()
+    assert final_seen == ["C-1", "C-3"]
+
+
+def test_diff_touches_public_interface_distinguishes_proof_vs_interface():
+    shards = _load_shards_module()
+    base_src = "\n".join([
+        "module",
+        "public import Mathlib.Data.Nat.Basic",
+        "",
+        "public section",
+        "",
+        "/-- A sample docstring. -/",
+        "theorem foo",
+        "    (n : Nat) :",
+        "    n = n := by",
+        "  simp only []",
+        "  rfl",
+        "",
+        "def bar (n : Nat) : Nat :=",
+        "  n + 1",
+        "",
+        "private theorem helper : True := by",
+        "  trivial",
+        "",
+        "end",
+    ]) + "\n"
+
+    # 1. Proof-body-only tactic edit (lines 10-11, strictly after `:= by`) -> False.
+    proof_diff = "\n".join([
+        "@@ -10,2 +10,2 @@ theorem foo",
+        "-  simp",
+        "+  simp only []",
+        "+  rfl",
+    ])
+    assert shards._diff_touches_public_interface(proof_diff, base_src) is False
+
+    # 2. Pure deletion inside theorem proof body -> False.
+    del_diff = "\n".join([
+        "@@ -11,1 +10,0 @@ theorem foo",
+        "-  have h : True := trivial",
+    ])
+    assert shards._diff_touches_public_interface(del_diff, base_src) is False
+
+    # 3. Comment-only edit -> False.
+    comment_diff = "\n".join([
+        "@@ -9,0 +10,1 @@ theorem foo",
+        "+  -- explain step",
+    ])
+    assert shards._diff_touches_public_interface(comment_diff, base_src) is False
+
+    # 4. Removing `private` from a theorem (PR #1002 pattern) -> True.
+    unpriv_src = base_src.replace("private theorem helper", "theorem helper")
+    unpriv_diff = "\n".join([
+        "@@ -16,1 +16,1 @@",
+        "-private theorem helper : True := by",
+        "+theorem helper : True := by",
+    ])
+    assert shards._diff_touches_public_interface(unpriv_diff, unpriv_src) is True
+
+    # 5. Editing a multi-line theorem signature (before `:= by`) -> True.
+    sig_diff = "\n".join([
+        "@@ -8,1 +8,1 @@ theorem foo",
+        "-    (m : Nat) :",
+        "+    (n : Nat) :",
+    ])
+    assert shards._diff_touches_public_interface(sig_diff, base_src) is True
+
+    # 6. Editing an indented `def` body -> True.
+    def_diff = "\n".join([
+        "@@ -14,1 +14,1 @@ def bar",
+        "-  n + 2",
+        "+  n + 1",
+    ])
+    assert shards._diff_touches_public_interface(def_diff, base_src) is True
+
+    # 7. Editing a docstring -> True.
+    doc_diff = "\n".join([
+        "@@ -6,1 +6,1 @@",
+        "-/-- Old docstring. -/",
+        "+/-- A sample docstring. -/",
+    ])
+    assert shards._diff_touches_public_interface(doc_diff, base_src) is True
+
+
+def test_estimate_warm_rebuild_fanout_and_proof_only(tmp_path: Path):
+    import subprocess
+
+    shards = _load_shards_module()
+    repo = tmp_path / "repo"
+    lean_dir = repo / "lean"
+    pkg = lean_dir / "Demo"
+    pkg.mkdir(parents=True)
+
+    (lean_dir / "lakefile.toml").write_text(
+        'name = "Demo"\ndefaultTargets = ["Demo"]\n\n[[lean_lib]]\nname = "Demo"\nglobs = ["Demo.+"]\n',
+        encoding="utf-8",
+    )
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\nprivate theorem hidden : True := by\n  trivial\n\n"
+        "theorem pubThm : True := by\n  trivial\n\nend\n",
+        encoding="utf-8",
+    )
+    (pkg / "ImportAllUser.lean").write_text(
+        "module\nimport all Demo.Core\npublic section\ntheorem u : True := by\n  trivial\nend\n",
+        encoding="utf-8",
+    )
+    for i in range(6):
+        (pkg / f"Leaf{i}.lean").write_text(
+            f"module\npublic import Demo.Core\npublic section\ntheorem l{i} : True := by\n  trivial\nend\n",
+            encoding="utf-8",
+        )
+    (pkg / "NonModule.lean").write_text(
+        "theorem nm : True := by\n  trivial\n",
+        encoding="utf-8",
+    )
+    (pkg / "NonModuleUser.lean").write_text(
+        "import Demo.NonModule\ntheorem nmu : True := by\n  trivial\n",
+        encoding="utf-8",
+    )
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+    git("init", "-q")
+    git("config", "user.email", "test@example.com")
+    git("config", "user.name", "Test")
+    git("add", ".")
+    git("commit", "-q", "-m", "base")
+    base_sha = git("rev-parse", "HEAD")
+
+    timings_path = tmp_path / "timings.json"
+    timings_path.write_text(
+        json.dumps({f"Demo.Leaf{i}": 10.0 for i in range(6)} | {"Demo.Core": 5.0}),
+        encoding="utf-8",
+    )
+
+    # 1. No Lean changes -> warm (0 direct, 0 impacted).
+    res0 = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    assert res0["cold"] is False
+    assert res0["direct_files"] == 0
+    assert res0["impacted_modules"] == 0
+
+    # 2. Proof-body-only edit to Demo.Core -> does NOT fan out to Leaf0..Leaf5,
+    #    only rebuilds Demo.Core + its direct `import all` caller ImportAllUser.
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\nprivate theorem hidden : True := by\n  exact True.intro\n\n"
+        "theorem pubThm : True := by\n  exact True.intro\n\nend\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "proof-only")
+    res_proof = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    assert res_proof["cold"] is False
+    assert res_proof["direct_files"] == 1
+    assert res_proof["impacted_modules"] == 2  # Core + ImportAllUser, NOT Leaf0..Leaf5
+
+    # 3. Exposing `private theorem hidden` -> invalidates all 7 downstream modules -> cold!
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\ntheorem hidden : True := by\n  exact True.intro\n\n"
+        "theorem pubThm : True := by\n  exact True.intro\n\nend\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "expose-public")
+    res_pub = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    assert res_pub["cold"] is True
+    assert res_pub["interface_modules"] == 1
+    assert res_pub["impacted_modules"] == 8  # Core + ImportAllUser + Leaf0..Leaf5
+    assert res_pub["top_fanout"][0] == {"module": "Demo.Core", "downstream": 7}
+
+    # 4. Proof edit in a non-`module` file conservatively invalidates downstream importers.
+    head_before_nm = git("rev-parse", "HEAD")
+    (pkg / "NonModule.lean").write_text(
+        "theorem nm : True := by\n  exact True.intro\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "non-module-edit")
+    res_nm = shards.estimate_warm_rebuild(
+        lean_dir, head_before_nm, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    assert res_nm["interface_modules"] == 1
+    assert res_nm["impacted_modules"] == 2  # NonModule + NonModuleUser

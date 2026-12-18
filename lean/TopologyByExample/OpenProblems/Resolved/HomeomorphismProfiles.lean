@@ -131,7 +131,8 @@ private theorem two_mem_pick1_iff (A : Finset (Fin 4)) : (2 : Fin 4) ∈ pick1 A
   unfold pick1; split_ifs <;> simp_all
 
 private theorem one_mem_meet2 (A B : Finset (Fin 4)) : (1 : Fin 4) ∈ meet2 A B := by
-  simp [meet2]
+  simp only [meet2, Fin.isValue, Finset.singleton_union, Finset.insert_union, Finset.union_assoc,
+      Finset.mem_insert, Finset.mem_union, true_or]
 
 private theorem not_isContactSing_meet2 (A B : Finset (Fin 4)) : ¬isContactSing (meet2 A B) := by
   have h1 := one_mem_meet2 A B
@@ -256,7 +257,7 @@ private def initState (H : GraphActionData) : H.State :=
     x0_mem := Finset.mem_singleton_self H.x0
     val_x0 := by simp only [↓reduceIte, Fin.isValue]
     val_outside := fun x hx ↦ by
-      have hne : x ≠ H.x0 := by simpa using hx
+      have hne : x ≠ H.x0 := by simpa only [ne_eq, Finset.mem_singleton] using hx
       simp only [hne, ↓reduceIte, Fin.isValue]
     legal := fun x ↦ by split_ifs; exacts [legal_sing0, legal_sing1]
     compat := fun p q _ _ hq _ ↦ by
@@ -474,7 +475,8 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
   classical
   let pre : Finset H.X := S.image (· • z) ∪ T.image (· • x)
   obtain ⟨st0, hext0, hpre, hval0⟩ := H.step_ensure st pre
-  have hmatch0 : MatchDominates st0.val z x T := by simpa [MatchDominates, hval0] using hmatch
+  have hmatch0 : MatchDominates st0.val z x T := by simpa only [MatchDominates, hval0,
+      Fin.isValue] using hmatch
   let U : Finset H.G := S ∪ T
   obtain ⟨w, hdisj, hnoE, hinj, hedge⟩ := H.avoid_pt st0.dom U
   let P : Finset H.X := U.image (· • w)
@@ -761,7 +763,7 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
         · rw [hB2 d₁ hd₁] at h0 hsing; rw [hB2 d₂ hd₂] at h2 hsing
           exact st0.compat d₁ d₂ ((H.edge_smul b⁻¹ d₁ d₂).mp ht) h0 h2 hsing
         · exact (habNoE d₁ hd₁).2.2.2.2 (H.edge_symm _ _ ht)
-      · rw [hp0_val] at h0; simp at h0)
+      · rw [hp0_val] at h0; simp only [Fin.isValue, Finset.mem_singleton, zero_ne_one] at h0)
   have hsubP : P ⊆ st1.dom := hdomP.symm ▸ Finset.subset_union_right
   refine ⟨st1, a, b, State.extends_trans hext0 hext1, ha_norm, hb_norm, fun d hdD ↦ ?_,
     hsubP (Finset.mem_union_right _ (Finset.mem_singleton_self p0)), ?_⟩
@@ -1515,7 +1517,9 @@ private theorem coarse_compactOpenHomeoGroup :
       simp only [mem_singleton_iff, mem_preimage, mem_ofPred_eq]
       constructor
       · rintro rfl x (rfl | ⟨n, rfl⟩)
-        · simp [U, P.val_x0]
+        · simp only [Fin.isValue, Finset.subset_singleton_iff, Homeomorph.toContinuousMap_refl,
+            ContinuousMap.id_apply, mem_ofPred_eq, P.val_x0, Finset.singleton_nonempty,
+            Finset.Nonempty.ne_empty, or_true, U]
         · have h1m : (1 : H.G) ∈ (Finset.range (n + 1)).image P.enumG :=
             Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (Nat.succ_pos n), P.enumG_zero⟩
           have hsub := P.conv_sub n 1 h1m
@@ -1530,7 +1534,7 @@ private theorem coarse_compactOpenHomeoGroup :
           let k := P.enumG.symm g
           have hk0 : k ≠ 0 := fun h ↦ hg1 (by
             have := congrArg P.enumG h
-            simpa [k, P.enumG_zero] using this)
+            simpa only [Equiv.apply_symm_apply, P.enumG_zero, k] using this)
           obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero hk0
           have hg_eq : P.enumG (n + 1) = g := by
             rw [← Nat.succ_eq_add_one, ← hn]; exact P.enumG.apply_symm_apply g
@@ -1705,7 +1709,9 @@ private theorem exists_thin_not_cohg :
   have htendB := hcomp_lim P.disB hthin_disB
   have hcomp := (hcohg.continuous_comp.tendsto _).comp (htendB.prodMk_nhds htendA)
   rw [nhds_induced, tendsto_comap_iff] at hcomp
-  have h0U : H.x0 ∈ {x : H.X | P.c x ⊆ {0}} := by simp [P.val_x0]
+  have h0U : H.x0 ∈ {x : H.X | P.c x ⊆ {0}} := by simp only [Fin.isValue,
+      Finset.subset_singleton_iff, mem_ofPred_eq, P.val_x0, Finset.singleton_nonempty,
+      Finset.Nonempty.ne_empty, or_true]
   have hm := ContinuousMap.tendsto_nhds_compactOpen.mp hcomp {H.x0} isCompact_singleton _ hU0
     (fun _ hy ↦ by obtain rfl := mem_singleton_iff.mp hy; exact h0U)
   obtain ⟨D, hD⟩ := hm.exists
@@ -1775,7 +1781,7 @@ private theorem smul_def (a : DInf) (x : ℤ) :
 
 private instance : Countable DInf :=
   Function.Injective.countable (f := fun a : DInf ↦ (a.sgn, a.shift)) fun a b h ↦ by
-    cases a; cases b; simp_all
+    cases a; cases b; simp_all only [Prod.mk.injEq]
 
 private instance : Infinite DInf :=
   Infinite.of_injective (fun n : ℤ ↦ (⟨false, n⟩ : DInf)) fun _ _ h ↦ by injection h
@@ -1849,7 +1855,7 @@ private theorem intEdge_aut_pos (f : ℤ ≃ ℤ) (hf : ∀ x y, intEdge (f x) (
     intro n
     induction n with
     | zero =>
-      refine ⟨by simp, ?_⟩
+      refine ⟨by simp only [CharP.cast_eq_zero, neg_zero, zero_add], ?_⟩
       have hadj : intEdge (f 0) (f (-1)) := (hf 0 (-1)).mpr (Or.inl (by omega))
       rcases hadj with h | h
       · simp only [Nat.cast_zero, neg_zero, zero_sub]; omega
@@ -2040,7 +2046,8 @@ private theorem dinf_profile {τ : TopologicalSpace ℤ} {P : DInfData.Paint}
     let h2 := P.realizesSmul hR (DInf.refl 0)
     have hcomm := congrArg (fun f : ℤ ≃ₜ ℤ ↦ f 0) (hab.out h1 h2)
     change DInf.refl 0 • (DInf.trans 1 • (0 : ℤ)) = DInf.trans 1 • (DInf.refl 0 • (0 : ℤ)) at hcomm
-    simp [DInf.trans_smul, DInf.refl_smul] at hcomm
+    simp only [DInf.trans_smul, zero_add, DInf.refl_smul, Int.reduceNeg, add_zero, neg_zero,
+        reduceCtorEq] at hcomm
   · intro htor
     let h1 : ℤ ≃ₜ ℤ := P.realizesSmul hR (DInf.trans 1)
     obtain ⟨n, hn, hiter⟩ := htor.out h1
@@ -2135,14 +2142,14 @@ private instance : MulAction ZDInf (ℤ × ℤ) where
   mul_smul a b p := by
     cases a; cases b; cases p
     change (_ + (_ + _), (_ * _) • _) = ((_ + _) + _, _ • (_ • _))
-    simp [mul_smul]; ring
+    simp only [mul_smul, Prod.mk.injEq, and_true]; ring
 
 private theorem smul_def (a : ZDInf) (p : ℤ × ℤ) :
     a • p = (p.1 + a.dx, a.dy • p.2) := rfl
 
 private instance : Countable ZDInf :=
   Function.Injective.countable (f := fun a : ZDInf ↦ (a.dx, a.dy)) fun a b h ↦ by
-    cases a; cases b; simp_all
+    cases a; cases b; simp_all only [Prod.mk.injEq]
 
 private instance : Infinite ZDInf :=
   Infinite.of_injective (fun n : ℤ ↦ (⟨n, 1⟩ : ZDInf)) fun _ _ h ↦ by injection h
@@ -2274,8 +2281,8 @@ private theorem gridEdge_aut (f : (ℤ × ℤ) ≃ (ℤ × ℤ))
       exact ⟨he, fun ⟨r, h1, h2⟩ ↦ hno ⟨f r, (hf _ _).mpr h1, (hf _ _).mpr h2⟩⟩
     · rintro ⟨he, hno⟩
       refine ⟨he, fun ⟨r, h1, h2⟩ ↦ hno ⟨f.symm r, (hf _ _).mp ?_, (hf _ _).mp ?_⟩⟩
-      · simpa using h1
-      · simpa using h2
+      · simpa only [Equiv.apply_symm_apply] using h1
+      · simpa only [Equiv.apply_symm_apply] using h2
   have hvert : ∀ p q, ((f p).1 = (f q).1 ∧ intEdge (f p).2 (f q).2) ↔
       (p.1 = q.1 ∧ intEdge p.2 q.2) := by
     intro p q
@@ -2409,16 +2416,16 @@ private theorem zdinf_far_point (D : Finset (ℤ × ℤ)) (T : Finset ZDInf) :
     · rcases he with ⟨hy, hx | hx⟩ | ⟨hx, (hy | hy) | hy | hy⟩ <;>
         simp only [w, ZDInf.smul_def, DInf.smul_def, Bool.false_eq_true, ↓reduceIte] at hx hy
       · exact Or.inl ⟨by simp [ZDInf.smul_def, DInf.smul_def]; omega,
-          Or.inl (by simp [ZDInf.smul_def]; omega)⟩
+          Or.inl (by simp only [ZDInf.smul_def, add_sub_add_left_eq_sub]; omega)⟩
       · exact Or.inl ⟨by simp [ZDInf.smul_def, DInf.smul_def]; omega,
-          Or.inr (by simp [ZDInf.smul_def]; omega)⟩
-      · exact Or.inr ⟨by simp [ZDInf.smul_def]; omega,
+          Or.inr (by simp only [ZDInf.smul_def, add_sub_add_left_eq_sub]; omega)⟩
+      · exact Or.inr ⟨by simp only [ZDInf.smul_def, add_right_inj]; omega,
           Or.inl (Or.inl (by simp [ZDInf.smul_def, DInf.smul_def]; omega))⟩
-      · exact Or.inr ⟨by simp [ZDInf.smul_def]; omega,
+      · exact Or.inr ⟨by simp only [ZDInf.smul_def, add_right_inj]; omega,
           Or.inl (Or.inr (by simp [ZDInf.smul_def, DInf.smul_def]; omega))⟩
-      · exact Or.inr ⟨by simp [ZDInf.smul_def]; omega,
+      · exact Or.inr ⟨by simp only [ZDInf.smul_def, add_right_inj]; omega,
           Or.inr (Or.inl (by simp [ZDInf.smul_def, DInf.smul_def]; omega))⟩
-      · exact Or.inr ⟨by simp [ZDInf.smul_def]; omega,
+      · exact Or.inr ⟨by simp only [ZDInf.smul_def, add_right_inj]; omega,
           Or.inr (Or.inr (by simp [ZDInf.smul_def, DInf.smul_def]; omega))⟩
     · exfalso
       rcases he with ⟨hy, _⟩ | ⟨_, (hy | hy) | hy | hy⟩ <;>
@@ -2429,16 +2436,16 @@ private theorem zdinf_far_point (D : Finset (ℤ × ℤ)) (T : Finset ZDInf) :
     · rcases he with ⟨hy, hx | hx⟩ | ⟨hx, (hy | hy) | hy | hy⟩ <;>
         simp only [w, ZDInf.smul_def, DInf.smul_def, ↓reduceIte] at hx hy
       · exact Or.inl ⟨by simp [ZDInf.smul_def, DInf.smul_def]; omega,
-          Or.inl (by simp [ZDInf.smul_def]; omega)⟩
+          Or.inl (by simp only [ZDInf.smul_def, add_sub_add_left_eq_sub]; omega)⟩
       · exact Or.inl ⟨by simp [ZDInf.smul_def, DInf.smul_def]; omega,
-          Or.inr (by simp [ZDInf.smul_def]; omega)⟩
-      · exact Or.inr ⟨by simp [ZDInf.smul_def]; omega,
+          Or.inr (by simp only [ZDInf.smul_def, add_sub_add_left_eq_sub]; omega)⟩
+      · exact Or.inr ⟨by simp only [ZDInf.smul_def, add_right_inj]; omega,
           Or.inl (Or.inl (by simp [ZDInf.smul_def, DInf.smul_def]; omega))⟩
-      · exact Or.inr ⟨by simp [ZDInf.smul_def]; omega,
+      · exact Or.inr ⟨by simp only [ZDInf.smul_def, add_right_inj]; omega,
           Or.inl (Or.inr (by simp [ZDInf.smul_def, DInf.smul_def]; omega))⟩
-      · exact Or.inr ⟨by simp [ZDInf.smul_def]; omega,
+      · exact Or.inr ⟨by simp only [ZDInf.smul_def, add_right_inj]; omega,
           Or.inr (Or.inl (by simp [ZDInf.smul_def, DInf.smul_def]; omega))⟩
-      · exact Or.inr ⟨by simp [ZDInf.smul_def]; omega,
+      · exact Or.inr ⟨by simp only [ZDInf.smul_def, add_right_inj]; omega,
           Or.inr (Or.inr (by simp [ZDInf.smul_def, DInf.smul_def]; omega))⟩
 
 private theorem zdinf_discont_step (D : Finset (ℤ × ℤ)) :
@@ -2540,10 +2547,10 @@ private def ZDInfData : GraphActionData where
     refine ⟨ZDInf.transX (3 * R), ?_, ?_, ?_, ?_⟩
     · intro h
       have hle := Finset.le_sup (f := fun d : ℤ × ℤ ↦ d.1.natAbs) h
-      simp [ZDInf.transX_smul] at hle; omega
+      simp only [ZDInf.transX_smul] at hle; omega
     · intro h
       have hle := Finset.le_sup (f := fun d : ℤ × ℤ ↦ d.1.natAbs) h
-      simp [ZDInf.transX_smul] at hle; omega
+      simp only [ZDInf.transX_smul] at hle; omega
     · intro d hd he
       have hle := Finset.le_sup (f := fun d : ℤ × ℤ ↦ d.1.natAbs) hd
       rcases he with ⟨_, h | h⟩ | ⟨h, _⟩ <;> simp [ZDInf.transX_smul] at h <;> omega
@@ -2566,7 +2573,7 @@ private def ZDInfData : GraphActionData where
       apply hp
       rw [hxy p]
       cases sy <;> simp [ZDInf.smul_def, DInf.smul_def]
-    · exact ⟨(), sy, fun p ↦ by simpa using hxy p⟩
+    · exact ⟨(), sy, fun p ↦ by simpa only [↓reduceIte] using hxy p⟩
   kill_step _ D T := by
     let R : ℤ := (D.sup (fun d : ℤ × ℤ ↦ max d.1.natAbs d.2.natAbs) : ℕ) +
       (T.sup (fun t : ZDInf ↦ max t.dx.natAbs t.dy.shift.natAbs) : ℕ) + 10
@@ -2585,8 +2592,9 @@ private def ZDInfData : GraphActionData where
     · intro f ⟨sy, hf⟩
       simp only [Finset.mem_insert, Finset.mem_singleton]
       cases sy
-      · left; simpa using hf (3 * R, 3 * R)
-      · right; simpa using hf (3 * R, 3 * R)
+      · left; simpa only [Int.reduceNeg, neg_mul, Bool.false_eq_true,
+          ↓reduceIte] using hf (3 * R, 3 * R)
+      · right; simpa only [Int.reduceNeg, neg_mul, ↓reduceIte] using hf (3 * R, 3 * R)
 
 private theorem zdinf_profile {τ : TopologicalSpace (ℤ × ℤ)} {P : ZDInfData.Paint}
     (hR : P.Realizes τ) :
@@ -2609,7 +2617,8 @@ private theorem zdinf_profile {τ : TopologicalSpace (ℤ × ℤ)} {P : ZDInfDat
     let h2 : (ℤ × ℤ) ≃ₜ (ℤ × ℤ) := P.realizesSmul hR ⟨0, DInf.refl 0⟩
     have hcomm := congrArg (fun f : (ℤ × ℤ) ≃ₜ (ℤ × ℤ) ↦ (f (0, 0)).2) (hab.out h1 h2)
     change DInf.refl 0 • (DInf.trans 1 • (0 : ℤ)) = DInf.trans 1 • (DInf.refl 0 • (0 : ℤ)) at hcomm
-    simp [DInf.trans_smul, DInf.refl_smul] at hcomm
+    simp only [DInf.trans_smul, zero_add, DInf.refl_smul, Int.reduceNeg, add_zero, neg_zero,
+        reduceCtorEq] at hcomm
   · intro htor
     let h1 : (ℤ × ℤ) ≃ₜ (ℤ × ℤ) := P.realizesSmul hR (ZDInf.transX 1)
     obtain ⟨n, hn, hiter⟩ := htor.out h1
@@ -3141,7 +3150,7 @@ public theorem op6252 : HomeomorphismProfile00101110011100001001000 := by
   obtain ⟨a, b, hn⟩ := periodic_noncomm
   have he := DFunLike.congr_fun (h.out (periodic.leftY b) (periodic.leftY a)) (periodic.pt 1)
   have he' : a * (b * 1) = b * (a * 1) := congrArg (fun x ↦ (periodic.old x).val) he
-  exact hn (by simpa using he')
+  exact hn (by simpa only [mul_one] using he')
 
 /-- TBE-OP-6263. The elementary abelian 3-group is not Boolean. -/
 public theorem op6263 : HomeomorphismProfile00111110011100001001000 := by

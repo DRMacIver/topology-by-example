@@ -207,7 +207,7 @@ def propRel (u v : NonzeroVec3) : Prop :=
 def rp2Setoid : Setoid NonzeroVec3 where
   r := propRel
   iseqv :=
-    { refl := fun u ↦ ⟨1, one_ne_zero, by simp⟩
+    { refl := fun u ↦ ⟨1, one_ne_zero, by simp only [ne_eq, one_smul]⟩
       symm := fun ⟨c, hc, h⟩ ↦
         ⟨c⁻¹, inv_ne_zero hc, by rw [h, smul_smul, inv_mul_cancel₀ hc, one_smul]⟩
       trans := fun ⟨c₁, hc₁, h₁⟩ ⟨c₂, hc₂, h₂⟩ ↦
@@ -292,7 +292,7 @@ theorem lineSet_infinite {a : Vec3} (ha : a ≠ 0) : (lineSet a).Infinite := by
       · have h1 : t • v = -u := eq_neg_of_add_eq_zero_right h0
         have h2 := congrArg (fun w : Vec3 ↦ t⁻¹ • w) h1
         simp only [smul_smul, inv_mul_cancel₀ ht, one_smul, smul_neg] at h2
-        simpa [neg_smul] using h2
+        simpa only [neg_smul] using h2
     exact hcr ((cross3_eq_zero_iff hu).2 ⟨-t⁻¹, this⟩)
   let f : ℝ → RP2 := fun t ↦ mkPt (u + t • v) (huv t)
   have hf_mem : range f ⊆ lineSet a := by
@@ -311,7 +311,8 @@ theorem lineSet_infinite {a : Vec3} (ha : a ≠ 0) : (lineSet a).Infinite := by
       linarith
     by_cases hc1 : c = 1
     · subst hc1
-      have hst0 : (s - t) • v = 0 := by simpa using hcomb
+      have hst0 : (s - t) • v = 0 := by simpa only [smul_eq_zero, sub_self, zero_smul, one_mul,
+          zero_add] using hcomb
       have hv0 : v = 0 := by
         have hne0 : s - t ≠ 0 := sub_ne_zero.2 hne_st
         exact (smul_eq_zero.1 hst0).resolve_left hne0
@@ -341,7 +342,7 @@ theorem lineSet_eq_iff {a b : Vec3} (ha : a ≠ 0) (hb : b ≠ 0) :
     by_contra hnot
     have hcr : cross3 a b ≠ 0 := fun h ↦ by
       obtain ⟨c, rfl⟩ := (cross3_eq_zero_iff ha).1 h
-      have hc : c ≠ 0 := fun hc0 ↦ hb (by simp [hc0])
+      have hc : c ≠ 0 := fun hc0 ↦ hb (by simp only [hc0, zero_smul])
       exact hnot ⟨c, hc, rfl⟩
     have hsub : (lineSet a).Subsingleton := by
       intro p hp q hq
@@ -371,7 +372,7 @@ theorem lineSet_inter_eq_singleton {a b : Vec3} (ha : a ≠ 0) (hb : b ≠ 0)
     ∃ p : RP2, lineSet a ∩ lineSet b = {p} := by
   have hcr : cross3 a b ≠ 0 := fun h ↦ by
     obtain ⟨c, rfl⟩ := (cross3_eq_zero_iff ha).1 h
-    have hc : c ≠ 0 := fun hc0 ↦ hb (by simp [hc0])
+    have hc : c ≠ 0 := fun hc0 ↦ hb (by simp only [hc0, zero_smul])
     exact hne ((lineSet_eq_iff ha hb).2 ⟨c, hc, rfl⟩)
   refine ⟨mkPt (cross3 a b) hcr, ?_⟩
   ext q
@@ -402,7 +403,7 @@ theorem exists_unique_line_of_ne {p q : RP2} (hpq : p ≠ q) :
   obtain ⟨v, hv, rfl⟩ := exists_rep q
   have hcr : cross3 u v ≠ 0 := fun h ↦ by
     obtain ⟨c, rfl⟩ := (cross3_eq_zero_iff hu).1 h
-    have hc : c ≠ 0 := fun hc0 ↦ hv (by simp [hc0])
+    have hc : c ≠ 0 := fun hc0 ↦ hv (by simp only [hc0, zero_smul])
     exact hpq (mkPt_eq_iff.2 ⟨c⁻¹, inv_ne_zero hc, by rw [smul_smul, inv_mul_cancel₀ hc, one_smul]⟩)
   refine ⟨lineSet (cross3 u v), ⟨⟨cross3 u v, hcr, rfl⟩, dot3_cross3_left u v,
     dot3_cross3_right u v⟩, ?_⟩
@@ -414,7 +415,7 @@ theorem exists_unique_line_of_ne {p q : RP2} (hpq : p ≠ q) :
     have hav : dot3 v a = 0 := by unfold dot3 at hqa' ⊢; linarith
     exact dot3_eq_zero_of_cross3_eq hcr hau hav
   obtain ⟨c, hca⟩ := ha_eq
-  have hc0 : c ≠ 0 := fun h ↦ ha (by simp [hca, h])
+  have hc0 : c ≠ 0 := fun h ↦ ha (by simp only [hca, h, zero_smul])
   exact ((lineSet_eq_iff hcr ha).2 ⟨c, hc0, hca⟩).symm
 
 /-- Closed sets of the co-line topology on `RP2`: either `univ` or a finite union of projective
@@ -604,7 +605,7 @@ theorem isLine_iff_topological {C : Set RP2} :
               exact ⟨L, Finset.mem_insert_of_mem hLT', hCL'⟩
         obtain ⟨L, hLT, hCL'⟩ := hstep hLs.toFinset
           (fun L hL' ↦ isClosed_of_isLine (hL L (hLs.mem_toFinset.1 hL')))
-          (by simpa [hLs.mem_toFinset] using hCL)
+          (by simpa only [hLs.mem_toFinset] using hCL)
         exact ⟨L, hLs.mem_toFinset.1 hLT, hCL'⟩
       · right
         exfalso
@@ -711,7 +712,7 @@ theorem bihomogeneous : BihomogeneousSpace RP2 := by
   obtain ⟨v, hv, rfl⟩ := exists_rep q
   have hcr : cross3 u v ≠ 0 := fun h ↦ by
     obtain ⟨c, rfl⟩ := (cross3_eq_zero_iff hu).1 h
-    have hc : c ≠ 0 := fun hc0 ↦ hv (by simp [hc0])
+    have hc : c ≠ 0 := fun hc0 ↦ hv (by simp only [hc0, zero_smul])
     exact hpq (mkPt_eq_iff.2 ⟨c⁻¹, inv_ne_zero hc, by rw [smul_smul, inv_mul_cancel₀ hc, one_smul]⟩)
   let B := colMat u v (cross3 u v)
   let S := colMat v u (cross3 u v)
@@ -763,7 +764,7 @@ theorem projHomeo_exists_fixedPoint (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : M.det
   let R : ℝ := |c₂| + |c₁| + |c₀| + 1
   have hR_ge1 : 1 ≤ R := by
     have := abs_nonneg c₂; have := abs_nonneg c₁; have := abs_nonneg c₀
-    dsimp [R]; linarith
+    dsimp only [R]; linarith
   have hR_pos : 0 < R := by linarith
   have hneg : 0 ≤ f (-R) := by
     rw [hf_eq]
@@ -798,9 +799,9 @@ theorem projHomeo_exists_fixedPoint (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : M.det
   obtain ⟨v, hv, hMv0⟩ := Matrix.exists_mulVec_eq_zero_iff.2 ht
   have hMv : M *ᵥ v = t • v := by
     have hsub : M *ᵥ v - (t • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ v = 0 := by
-      simpa [Matrix.sub_mulVec] using hMv0
+      simpa only [sub_mulVec] using hMv0
     have h1 : M *ᵥ v = (t • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ v := sub_eq_zero.1 hsub
-    simpa [Matrix.smul_mulVec, Matrix.one_mulVec] using h1
+    simpa only [smul_mulVec, one_mulVec] using h1
   have ht0 : t ≠ 0 := by
     intro h0
     rw [h0, zero_smul] at hMv
@@ -840,8 +841,10 @@ private theorem aff_inj {x₁ y₁ x₂ y₂ : ℝ} (h : aff x₁ y₁ = aff x�
   have h2 : (1 : ℝ) = c * 1 := by simpa [Pi.smul_apply] using congrFun hc 2
   have hc1 : c = 1 := by linarith
   subst hc1
-  have h0 : x₁ = 1 * x₂ := by simpa [Pi.smul_apply] using congrFun hc 0
-  have h1 : y₁ = 1 * y₂ := by simpa [Pi.smul_apply] using congrFun hc 1
+  have h0 : x₁ = 1 * x₂ := by simpa only [one_mul, Fin.isValue, cons_val_zero, Pi.smul_apply,
+      smul_eq_mul] using congrFun hc 0
+  have h1 : y₁ = 1 * y₂ := by simpa only [one_mul, Fin.isValue, cons_val_one, cons_val_zero,
+      Pi.smul_apply, smul_eq_mul] using congrFun hc 1
   exact ⟨by linarith, by linarith⟩
 
 private theorem ringHom_real_eq_id (σ : ℝ →+* ℝ) : ∀ x : ℝ, σ x = x := by
@@ -874,11 +877,13 @@ private theorem homeo_fix_Linf_of_fix_aff (g : RP2 ≃ₜ RP2)
   let Linf : Set RP2 := lineSet ![0, 0, 1]
   have haff_not_Linf : ∀ x y : ℝ, aff x y ∉ Linf := fun x y h ↦ by
     have : dot3 ![0, 0, 1] ![x, y, 1] = 0 := h
-    simp [dot3] at this
+    simp only [dot3, Fin.isValue, cons_val_zero, zero_mul, cons_val_one, add_zero, cons_val,
+        mul_one, zero_add, one_ne_zero] at this
   obtain ⟨v, hv, rfl⟩ := exists_rep p
   have hv2 : v 2 = 0 := by
     have : dot3 ![0, 0, 1] v = 0 := hpL
-    simpa [dot3] using this
+    simpa only [Fin.isValue, dot3, cons_val_zero, zero_mul, cons_val_one, add_zero, cons_val,
+        one_mul, zero_add] using this
   by_cases hv0 : v 0 = 0
   · have hv1 : v 1 ≠ 0 := fun h1 ↦ hv (vec3_ext hv0 h1 hv2)
     have heq : mkPt v hv = mkPt ![0, 1, 0] vec_ne_zero_1 :=
@@ -887,7 +892,7 @@ private theorem homeo_fix_Linf_of_fix_aff (g : RP2 ≃ₜ RP2)
   · let a : ℝ := v 1 / v 0
     have heq : mkPt v hv = mkPt ![1, a, 0] (vec_ne_zero_inf a) :=
       mkPt_eq_iff.2 ⟨v 0, hv0, vec3_ext (by simp) (by simp [a, mul_div_cancel₀ _ hv0])
-        (by simp [hv2])⟩
+        (by simp only [Fin.isValue, hv2, Pi.smul_apply, cons_val, smul_eq_mul, mul_zero])⟩
     rw [heq]
     let Ma : Set RP2 := lineSet ![a, -1, 0]
     have hMa : IsLine Ma := ⟨![a, -1, 0], fun h ↦ by
@@ -905,7 +910,8 @@ private theorem homeo_fix_Linf_of_fix_aff (g : RP2 ≃ₜ RP2)
     obtain ⟨q, hq⟩ := lineSet_inter_eq_singleton
       (fun h ↦ by have := congrFun h 1; norm_num at this) vec_ne_zero_2 hne_lines
     have hm1 : mkPt ![1, a, 0] (vec_ne_zero_inf a) ∈ Ma := by
-      change dot3 ![a, -1, 0] ![1, a, 0] = 0; simp [dot3]
+      change dot3 ![a, -1, 0] ![1, a, 0] = 0; simp only [dot3, Fin.isValue, cons_val_zero, mul_one,
+          cons_val_one, neg_mul, one_mul, add_neg_cancel, cons_val, mul_zero, add_zero]
     have hm2 : mkPt ![1, a, 0] (vec_ne_zero_inf a) ∈ Linf := by
       change dot3 ![0, 0, 1] ![1, a, 0] = 0; simp only [dot3, Fin.isValue, cons_val_zero, mul_one,
           cons_val_one, zero_mul, add_zero, cons_val, mul_zero]
@@ -949,7 +955,8 @@ private theorem homeo_eq_refl_of_fix_frame (g : RP2 ≃ₜ RP2)
     · simp only [Fin.isValue, Pi.smul_apply, cons_val, smul_eq_mul, mul_one]
   have haff_not_Linf : ∀ x y : ℝ, aff x y ∉ Linf := fun x y h ↦ by
     have : dot3 ![0, 0, 1] ![x, y, 1] = 0 := h
-    simp [dot3] at this
+    simp only [dot3, Fin.isValue, cons_val_zero, zero_mul, cons_val_one, add_zero, cons_val,
+        mul_one, zero_add, one_ne_zero] at this
   have hg_aff : ∀ x y : ℝ, ∃ x' y' : ℝ, g (aff x y) = aff x' y' := fun x y ↦ by
     refine haff_of_not_Linf (g (aff x y)) fun hmem ↦ ?_
     rw [← hLinf_fix] at hmem
@@ -1030,7 +1037,9 @@ private theorem homeo_eq_refl_of_fix_frame (g : RP2 ≃ₜ RP2)
   -- Point at infinity on the diagonal `dInf = [1 : 1 : 0]` is fixed
   let dInf : RP2 := mkPt ![1, 1, 0] (vec_ne_zero_inf 1)
   have hdInf_fix : g dInf = dInf := by
-    have hmemD : dInf ∈ Diag := by change dot3 ![1, -1, 0] ![1, 1, 0] = 0; simp [dot3]
+    have hmemD : dInf ∈ Diag := by change dot3 ![1, -1, 0] ![1, 1, 0] = 0; simp only [dot3,
+        Fin.isValue, cons_val_zero, mul_one, cons_val_one, add_neg_cancel, cons_val, mul_zero,
+        add_zero]
     have hmemI : dInf ∈ Linf := by change dot3 ![0, 0, 1] ![1, 1, 0] = 0; simp only [dot3,
         Fin.isValue, cons_val_zero, mul_one, cons_val_one, add_zero, cons_val, mul_zero]
     have hne : Diag ≠ Linf := fun h ↦ by
@@ -1138,7 +1147,7 @@ theorem homeo_eq_projHomeo (h : RP2 ≃ₜ RP2) :
       · exact hnc (lineSet (cross3 a c)) ⟨cross3 a c, hne, rfl⟩
           (dot3_cross3_left a c) (heq ▸ dot3_cross3_left a c) (dot3_cross3_right a c)
       · obtain ⟨t, rfl⟩ := (cross3_eq_zero_iff ha).1 h0
-        have ht : t ≠ 0 := fun ht0 ↦ hc (by simp [ht0])
+        have ht : t ≠ 0 := fun ht0 ↦ hc (by simp only [ht0, zero_smul])
         have hac : mkPt a ha = mkPt (t • a) hc :=
           mkPt_eq_iff.2 ⟨t⁻¹, inv_ne_zero ht, by rw [smul_smul, inv_mul_cancel₀ ht, one_smul]⟩
         obtain ⟨L, ⟨hL, haL, _⟩, _⟩ := exists_unique_line_of_ne (p := mkPt a ha)
@@ -1151,7 +1160,7 @@ theorem homeo_eq_projHomeo (h : RP2 ≃ₜ RP2) :
         exact hnc L hL haL (heq ▸ haL) (hac ▸ haL)
     have hcr : cross3 a b ≠ 0 := fun h0 ↦ by
       obtain ⟨t, rfl⟩ := (cross3_eq_zero_iff ha).1 h0
-      have ht : t ≠ 0 := fun ht0 ↦ hb (by simp [ht0])
+      have ht : t ≠ 0 := fun ht0 ↦ hb (by simp only [ht0, zero_smul])
       exact hab (mkPt_eq_iff.2 ⟨t⁻¹, inv_ne_zero ht,
         by rw [smul_smul, inv_mul_cancel₀ ht, one_smul]⟩)
     rw [colMat_det] at hdet0
@@ -1166,13 +1175,13 @@ theorem homeo_eq_projHomeo (h : RP2 ≃ₜ RP2) :
     rintro i j k hi hj hk hdet L ⟨a, ha, rfl⟩ hiL hjL hkL
     have hcr : cross3 i j ≠ 0 := fun h0 ↦ by
       rw [colMat_det, h0] at hdet
-      exact hdet (by simp [dot3])
+      exact hdet (by simp only [dot3, Fin.isValue, Pi.zero_apply, mul_zero, add_zero])
     have hiL' : dot3 a i = 0 := hiL
     have hjL' : dot3 a j = 0 := hjL
     have hai : dot3 i a = 0 := by unfold dot3 at hiL' ⊢; linarith
     have haj : dot3 j a = 0 := by unfold dot3 at hjL' ⊢; linarith
     obtain ⟨c, hca⟩ := dot3_eq_zero_of_cross3_eq hcr hai haj
-    have hc0 : c ≠ 0 := fun h ↦ ha (by simp [hca, h])
+    have hc0 : c ≠ 0 := fun h ↦ ha (by simp only [hca, h, zero_smul])
     have hka : dot3 a k = 0 := hkL
     rw [hca, dot3_smul_left] at hka
     have hkcr : dot3 (cross3 i j) k = 0 := (mul_eq_zero.1 hka).resolve_left hc0
@@ -1264,7 +1273,7 @@ theorem homeo_eq_projHomeo (h : RP2 ≃ₜ RP2) :
   ext p
   have hp : φ.symm (h p) = p := congrArg (fun f : RP2 ≃ₜ RP2 ↦ f p) hg_refl
   have := congrArg φ hp
-  simpa using this
+  simpa only [Homeomorph.apply_symm_apply] using this
 
 /-- Every autohomeomorphism of `RP2` with the co-line topology has a fixed point. -/
 theorem hfpp : HomeomorphismFixedPointProperty RP2 := by
@@ -1524,7 +1533,7 @@ theorem totallyPathDisconnectedSpace_of_iUnion_compact {X : Type*} [TopologicalS
           target' := by apply Subtype.ext; simp [seg] }
       have heq := (hCtpd k).eq_of_joined _ _ ⟨p⟩
       exact (congrArg Subtype.val heq).symm
-    exact ht₀B ⟨J, hJopen, by simp [J, hδpos], hconstJ⟩
+    exact ht₀B ⟨J, hJopen, by simp only [mem_ofPred_eq, sub_self, abs_zero, hδpos, J], hconstJ⟩
   -- Since `B = ∅`, `γ` is locally constant on the connected space `I`, hence constant.
   have hloc : IsLocallyConstant γ := by
     rw [IsLocallyConstant.iff_eventually_eq]
@@ -1927,7 +1936,7 @@ def attachOne (S : CompactArcFree) (x y : S.Carrier) (hxy : x ≠ y) : CompactAr
       isConnected_range harc_emb.continuous
     have hinter : (range (Glue.base : S.Carrier → Glue S.Carrier) ∩
         range (Glue.embedArc x y)).Nonempty :=
-      ⟨Glue.base x, ⟨x, rfl⟩, ⟨pArcEnd0, by simp [Glue.embedArc]⟩⟩
+      ⟨Glue.base x, ⟨x, rfl⟩, ⟨pArcEnd0, by simp only [Glue.embedArc, ↓reduceDIte]⟩⟩
     have hun : IsConnected (univ : Set (Glue S.Carrier)) :=
       huniv.symm ▸ ⟨h1.nonempty.mono subset_union_left,
         h1.isPreconnected.union' hinter h2.isPreconnected⟩
@@ -2034,7 +2043,7 @@ def attachList (S : CompactArcFree) :
             have harc_cont : Continuous (Glue.embedArc (prev.emb x) (prev.emb y)) :=
               Glue.continuous_embedArc hne
             have hMconn : IsConnected M := isConnected_range harc_cont
-            refine ⟨M, hMconn, ⟨pArcEnd0, by simp [Glue.embedArc]; rfl⟩,
+            refine ⟨M, hMconn, ⟨pArcEnd0, by simp only [Glue.embedArc, ↓reduceDIte]; rfl⟩,
               ⟨pArcEnd1, by simp [Glue.embedArc, pArcEnd0_ne_pArcEnd1.symm]; rfl⟩, ?_⟩
             rintro _ ⟨u, rfl⟩
             change dist (Glue.embedArc (prev.emb x) (prev.emb y) u) (Glue.base (prev.emb x)) ≤
@@ -2522,7 +2531,7 @@ private theorem exists_connected_tail {m₀ N : ℕ} (hmN : m₀ ≤ N)
       exact ⟨fun ⟨k, hk⟩ ↦ ⟨k, k, le_rfl, hk⟩, fun ⟨_, k, _, hk⟩ ↦ ⟨k, hk⟩⟩
     rw [heq]
     have hz0 : ∀ n : ℕ, incl N (y 0) ∈ ⋃ k ≤ n, M k := fun n ↦
-      mem_iUnion₂.2 ⟨0, Nat.zero_le n, by simpa using hMy0 0⟩
+      mem_iUnion₂.2 ⟨0, Nat.zero_le n, by simpa only [Nat.add_zero] using hMy0 0⟩
     exact ⟨⟨incl N (y 0), mem_iUnion.2 ⟨0, hz0 0⟩⟩,
       isPreconnected_iUnion ⟨incl N (y 0), mem_iInter.2 hz0⟩
         (fun n ↦ (hprefix n).isPreconnected)⟩
@@ -2564,7 +2573,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace IteratedPseudoArc := by
       (show 0 < ε / (8 * pArcScaleBound) by positivity) (show (1 / 2 : ℝ) < 1 by norm_num)
     have hbound : 8 * pArcScaleBound / (2 : ℝ) ^ m₀ < ε := by
       have h1 : (1 : ℝ) / (2 : ℝ) ^ m₀ < ε / (8 * pArcScaleBound) := by
-        simpa [one_div_pow] using hm₀
+        simpa only [one_div, inv_pow] using hm₀
       have h2 := (lt_div_iff₀' (show 0 < 8 * pArcScaleBound by positivity)).1 h1
       have h3 : 8 * pArcScaleBound * (1 / (2 : ℝ) ^ m₀) = 8 * pArcScaleBound / (2 : ℝ) ^ m₀ := by
         ring
@@ -2854,7 +2863,7 @@ private lemma exists_nat_basis_amb :
   refine ⟨fun k ↦ (e k).val, fun k ↦ hBbas.isOpen (e k).property, fun U hUo y hy ↦ ?_⟩
   obtain ⟨V, hVB, hyV, hVU⟩ := hBbas.exists_subset_of_mem_open hy hUo
   obtain ⟨k, hk⟩ := he ⟨V, hVB⟩
-  exact ⟨k, by simpa [hk] using hyV, by simpa [hk] using hVU⟩
+  exact ⟨k, by simpa only [hk] using hyV, by simpa only [hk] using hVU⟩
 
 private def fBasisW : ℕ → Set (Amb d) := (exists_nat_basis_amb d).choose
 
@@ -3194,7 +3203,7 @@ private lemma fSeed_hits_open_face {i : Fin d} {b : Bool} {p : Cube d × Code d}
     · simp only [fClampCoord, ne_eq, h, not_false_eq_true, update_of_ne]
   have hpre_o : IsOpen (fClampCoord d i b ⁻¹' W₁) := hW₁o.preimage (continuous_fClampCoord d i b)
   obtain ⟨k, hk⟩ := (denseRange_fDenseAll d).exists_mem_open hpre_o
-    ⟨p, by simpa [hp_clamp] using hpW₁⟩
+    ⟨p, by simpa only [mem_preimage, hp_clamp] using hpW₁⟩
   obtain ⟨R, hR⟩ := eventually_atTop.1 (tendsto_sIso.eventually (hW₂o.mem_nhds hsW₂))
   let tag : ℕ := if b then 2 * i.val else 2 * i.val + 1
   let a := Nat.pair tag k
@@ -3390,7 +3399,7 @@ private theorem finRSW_not_coveringDimLe (n : ℕ) : ¬CoveringDimLe (FinRSW (n 
       Set.disjoint_left.1 (hUV i) ((hsliceU i x).1 hxU) ((hsliceV i x).1 hxV), ?_, ?_⟩
     · refine Set.disjoint_left.2 fun x hxU hxB ↦ ?_
       obtain ⟨j, hjU, hj1⟩ := fSeed_hits_open_face d (i := i) (b := true) (p := (x, cstar))
-        (by simpa [fFaceB] using hxB) (hUo i) ((hsliceU i x).1 hxU)
+        (by simpa only [↓reduceIte, fFaceB, mem_ofPred_eq] using hxB) (hUo i) ((hsliceU i x).1 hxU)
       let yj : FinRSW d := ⟨((fSeed d j).1, (fSeed d j).2, sIso j), Or.inr ⟨j, rfl⟩⟩
       exact Set.disjoint_left.1 (hUV i) hjU (hBV i yj hj1)
     · refine Set.disjoint_left.2 fun x hxV hxA ↦ ?_

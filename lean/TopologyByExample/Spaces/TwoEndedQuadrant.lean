@@ -311,7 +311,7 @@ theorem isRegularOpen_colNbhd {N : ℝ≥0} (hN : 0 < N) : IsRegularOpen (colNbh
           | colEnd => True
           | rowEnd => True}ᶜ) = {p : ℝ≥0 × ℝ≥0 | p.1 < N} := by
         ext p
-        simp
+        simp only [preimage_compl, preimage_ofPred_eq, mem_compl_iff, mem_ofPred_eq, not_le]
       rw [heq]
       exact isOpen_lt continuous_fst continuous_const
   intro x hx
@@ -407,7 +407,8 @@ theorem semiregularSpace : SemiregularSpace TwoEndedQuadrant := by
             _ ≤ r := hd
         have hq' : (p.1 : ℝ) + r + 1 < (q.1 : ℝ) := by
           have : ((p.1 + Real.toNNReal r + 1 : ℝ≥0) : ℝ) < (q.1 : ℝ) := hq
-          simpa [Real.coe_toNNReal r hr.le] using this
+          simpa only [gt_iff_lt, NNReal.coe_add, Real.coe_toNNReal r hr.le,
+              NNReal.coe_one] using this
         linarith
       · intro _
         refine ⟨p.2 + Real.toNNReal r + 1, fun q hq hmem ↦ ?_⟩
@@ -422,7 +423,8 @@ theorem semiregularSpace : SemiregularSpace TwoEndedQuadrant := by
             _ ≤ r := hd
         have hq' : (p.2 : ℝ) + r + 1 < (q.2 : ℝ) := by
           have : ((p.2 + Real.toNNReal r + 1 : ℝ≥0) : ℝ) < (q.2 : ℝ) := hq
-          simpa [Real.coe_toNNReal r hr.le] using this
+          simpa only [gt_iff_lt, NNReal.coe_add, Real.coe_toNNReal r hr.le,
+              NNReal.coe_one] using this
         linarith
     have hclSub : closure (pt '' W) ⊆ range pt :=
       Subset.trans (closure_minimal (image_mono hWsub) hcbClosed) (image_subset_range _ _)
@@ -473,7 +475,7 @@ theorem not_uniqueSequentialLimitsSpace : ¬ UniqueSequentialLimitsSpace TwoEnde
     have hsw : swap ∘ u = u := by ext n; rfl
     rw [← hsw]
     exact (swap.continuous.tendsto colEnd).comp hcol
-  exact absurd (h.eq_of_tendsto hcol hrow) (by simp)
+  exact absurd (h.eq_of_tendsto hcol hrow) (by simp only [reduceCtorEq, not_false_eq_true])
 
 /-- The two-ended quadrant does not have closed retracts: projecting `(x, y)` to
 `(max x y, max x y)` and sending both ends to `rowEnd` retracts onto a non-closed set. -/
@@ -518,8 +520,8 @@ theorem not_closedRetracts : ¬ ClosedRetracts TwoEndedQuadrant := by
       change pt (max p.1 p.2, max p.1 p.2) = pt p
       congr 1
       ext
-      · simp [hEq]
-      · simp [hEq]
+      · simp only [hEq, max_self]
+      · simp only [hEq, max_self]
     | colEnd => exact False.elim hx
     | rowEnd => rfl
   have hAclosed : IsClosed A := h.out A ρ hρ_cont hρ_mem hρ_eqOn
@@ -592,8 +594,10 @@ private theorem exists_arc_pt_colEnd (p : ℝ≥0 × ℝ≥0) :
     if (t : ℝ) < 1 then
       pt (p.1 + Real.toNNReal ((t : ℝ) / (1 - (t : ℝ))), p.2)
     else colEnd
-  have hf0 : f 0 = pt p := by simp [f]
-  have hf1 : f 1 = colEnd := by simp [f]
+  have hf0 : f 0 = pt p := by simp only [unitInterval.coe_lt_one, zero_lt_one, ↓reduceIte,
+      Icc.coe_zero, sub_zero, div_one, Real.toNNReal_zero, add_zero, Prod.mk.eta, f]
+  have hf1 : f 1 = colEnd := by simp only [unitInterval.coe_lt_one, lt_self_iff_false, ↓reduceIte,
+      f]
   have hf_cont : Continuous f := by
     rw [continuous_iff_continuousAt]
     intro t
@@ -748,8 +752,9 @@ private theorem exists_arc_colEnd_rowEnd : ∃ γ : Path colEnd rowEnd, IsEmbedd
       pt (Real.toNNReal ((1 / 2 - (t : ℝ)) / (t : ℝ)), 0)
     else
       pt (0, Real.toNNReal (((t : ℝ) - 1 / 2) / (1 - (t : ℝ))))
-  have hf0 : f 0 = colEnd := by simp [f]
-  have hf1 : f 1 = rowEnd := by simp [f]
+  have hf0 : f 0 = colEnd := by simp only [Icc.coe_eq_zero, Icc.coe_eq_one, one_div, ↓reduceIte, f]
+  have hf1 : f 1 = rowEnd := by simp only [Icc.coe_eq_zero, Icc.coe_eq_one, one_div, one_ne_zero,
+      ↓reduceIte, f]
   have hf_cont : Continuous f := by
     rw [continuous_iff_continuousAt]
     intro t
@@ -778,7 +783,7 @@ private theorem exists_arc_colEnd_rowEnd : ∃ γ : Path colEnd rowEnd, IsEmbedd
         have h1 : ((N : ℝ) + 1) * (s : ℝ) < ((N : ℝ) + 1) * δ :=
           mul_lt_mul_of_pos_left hs' (by positivity)
         have h2 : ((N : ℝ) + 1) * δ = 1 / 2 := by
-          dsimp [δ]
+          dsimp only [δ]
           field_simp
         linarith
     · by_cases ht1 : (t : ℝ) = 1
@@ -817,7 +822,7 @@ private theorem exists_arc_colEnd_rowEnd : ∃ γ : Path colEnd rowEnd, IsEmbedd
           have h1 : ((N : ℝ) + 1) * (1 - (s : ℝ)) < ((N : ℝ) + 1) * δ :=
             mul_lt_mul_of_pos_left (by linarith) (by positivity)
           have h2 : ((N : ℝ) + 1) * δ = 1 / 2 := by
-            dsimp [δ]
+            dsimp only [δ]
             field_simp
           linarith
       · have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht0)
@@ -1009,7 +1014,7 @@ private theorem psi_coord_sub {s : ℝ≥0} (p : ℝ≥0 × ℝ≥0) :
   set lam : ℝ≥0 := (s / d) ^ 2
   have hsd : s / d ≤ 1 := div_le_one_of_le₀ (le_max_right _ _) zero_le
   have hlam1 : lam ≤ 1 := by
-    simpa [lam] using pow_le_one₀ zero_le hsd
+    simpa only using pow_le_one₀ zero_le hsd
   constructor
   · change (((1 - lam) * s + lam * p.1 : ℝ≥0) : ℝ) - (s : ℝ) = (lam : ℝ) * ((p.1 : ℝ) - (s : ℝ))
     push_cast [NNReal.coe_sub hlam1]
@@ -1023,7 +1028,7 @@ private theorem psi_fst_gt {s N : ℝ≥0} {p : ℝ≥0 × ℝ≥0} (hs : N < s)
   set d := max (max p.1 p.2) s
   set lam : ℝ≥0 := (s / d) ^ 2
   have hsd : s / d ≤ 1 := div_le_one_of_le₀ (le_max_right _ _) zero_le
-  have hlam1 : lam ≤ 1 := by simpa [lam] using pow_le_one₀ zero_le hsd
+  have hlam1 : lam ≤ 1 := by simpa only using pow_le_one₀ zero_le hsd
   change (N : ℝ) < (((1 - lam) * s + lam * p.1 : ℝ≥0) : ℝ)
   push_cast [NNReal.coe_sub hlam1]
   have h1 : (N : ℝ) < (s : ℝ) := hs
@@ -1052,7 +1057,7 @@ noncomputable def contractStage1Fun (z : I × TwoEndedQuadrant) : TwoEndedQuadra
 private theorem contractStage1_swap (t : I) (x : TwoEndedQuadrant) :
     contractStage1Fun (t, swap x) = swap (contractStage1Fun (t, x)) := by
   by_cases ht : (t : ℝ) = 0
-  · simp [contractStage1Fun, ht]
+  · simp only [contractStage1Fun, ht, ↓reduceIte]
   · cases x with
     | pt p =>
       simp only [contractStage1Fun, ht, ↓reduceIte]
@@ -1068,7 +1073,7 @@ private theorem continuousAt_contractStage1_colEnd_pos {t₀ : I} (ht₀ : (t₀
   have hs₀_coe : (s₀ : ℝ) = 1 / (t₀ : ℝ) :=
     Real.coe_toNNReal _ (div_nonneg zero_le_one t₀.property.1)
   have hval : contractStage1Fun (t₀, colEnd) = pt (s₀, s₀) := by
-    simp [contractStage1Fun, ht₀, s₀]
+    simp only [contractStage1Fun, ht₀, ↓reduceIte, one_div, s₀]
   rw [ContinuousAt, hval, ← isOpenEmbedding_pt.map_nhds_eq (s₀, s₀)]
   rw [nhds_prod_eq, (Metric.nhds_basis_ball.map pt).tendsto_right_iff]
   intro ε hε
@@ -1094,11 +1099,11 @@ private theorem continuousAt_contractStage1_colEnd_pos {t₀ : I} (ht₀ : (t₀
   cases x with
   | rowEnd => exact False.elim hxM
   | colEnd =>
-    refine ⟨(s, s), ?_, by simp [contractStage1Fun, htne, s]⟩
+    refine ⟨(s, s), ?_, by simp only [one_div, contractStage1Fun, htne, ↓reduceIte, s]⟩
     rw [Metric.mem_ball, Prod.dist_eq, max_self, NNReal.dist_eq, hs_coe]
     exact lt_trans htε (half_lt_self hε)
   | pt p =>
-    refine ⟨psi s p, ?_, by simp [contractStage1Fun, htne, s]⟩
+    refine ⟨psi s p, ?_, by simp only [one_div, contractStage1Fun, htne, ↓reduceIte, s]⟩
     have hm : (M : ℝ) < ((max p.1 p.2 : ℝ≥0) : ℝ) := by
       have hp1 : (M : ℝ) < (p.1 : ℝ) := hxM
       exact lt_of_lt_of_le hp1 (by exact_mod_cast le_max_left p.1 p.2)
@@ -1150,7 +1155,8 @@ private theorem continuousAt_contractStage1_colEnd_pos {t₀ : I} (ht₀ : (t₀
 
 private theorem continuousAt_contractStage1_colEnd_zero {t : I} (ht : (t : ℝ) = 0) :
     ContinuousAt contractStage1Fun (t, colEnd) := by
-  have hval : contractStage1Fun (t, colEnd) = colEnd := by simp [contractStage1Fun, ht]
+  have hval : contractStage1Fun (t, colEnd) = colEnd := by simp only [contractStage1Fun, ht,
+      ↓reduceIte]
   rw [ContinuousAt, hval, nhds_prod_eq, hasBasis_nhds_colEnd.tendsto_right_iff]
   intro N _
   have hpos : (0 : ℝ) < (N : ℝ) + 1 := by positivity
@@ -1160,7 +1166,7 @@ private theorem continuousAt_contractStage1_colEnd_zero {t : I} (ht : (t : ℝ) 
   have hU_x : ∀ᶠ y in 𝓝 colEnd, y ∈ colNbhd (N : ℝ≥0) := (isOpen_colNbhd _).mem_nhds trivial
   filter_upwards [hU_t.prod_mk hU_x] with ⟨s, y⟩ ⟨hsN, hyN⟩
   by_cases hs0 : (s : ℝ) = 0
-  · simpa [contractStage1Fun, hs0] using hyN
+  · simpa only [contractStage1Fun, hs0, ↓reduceIte] using hyN
   · have hspos : 0 < (s : ℝ) := lt_of_le_of_ne s.property.1 (Ne.symm hs0)
     let s' : ℝ≥0 := Real.toNNReal (1 / (s : ℝ))
     have hNs' : (N : ℝ≥0) < s' := by
@@ -1170,7 +1176,8 @@ private theorem continuousAt_contractStage1_colEnd_zero {t : I} (ht : (t : ℝ) 
       linarith
     cases y with
     | rowEnd => exact False.elim hyN
-    | colEnd => simpa [contractStage1Fun, hs0, s', colNbhd] using hNs'
+    | colEnd => simpa only [colNbhd, contractStage1Fun, hs0, ↓reduceIte, one_div, mem_ofPred_eq,
+        Real.natCast_lt_toNNReal, gt_iff_lt, s'] using hNs'
     | pt q =>
       simp only [contractStage1Fun, hs0, colNbhd, mem_ofPred_eq, ↓reduceIte]
       exact psi_fst_gt hNs' hyN
@@ -1196,7 +1203,7 @@ private theorem continuous_contractStage1 : Continuous contractStage1Fun := by
       change pt q = y at hqy
       subst hqy
       by_cases hs0 : (s : ℝ) = 0
-      · simp [contractStage1Fun, hs0]
+      · simp only [contractStage1Fun, hs0, ↓reduceIte]
       · have hspos : 0 < (s : ℝ) := lt_of_le_of_ne s.property.1 (Ne.symm hs0)
         let s' : ℝ≥0 := Real.toNNReal (1 / (s : ℝ))
         have hs'pos : 0 < s' := Real.toNNReal_pos.mpr (div_pos one_pos hspos)
@@ -1266,8 +1273,9 @@ private theorem continuous_contractStage1 : Continuous contractStage1Fun := by
       have hEq : contractStage1Fun ∘ (fun z : I × (ℝ≥0 × ℝ≥0) ↦ (z.1, pt z.2)) =ᶠ[𝓝 (t, p)] g := by
         filter_upwards [hmem] with ⟨s, q⟩ hs
         have hs' : (s : ℝ) ≠ 0 := ne_of_gt hs
-        simp [contractStage1Fun, hs', g]
-      have hval : contractStage1Fun (t, pt p) = g (t, p) := by simp [contractStage1Fun, ht, g]
+        simp only [Function.comp_apply, contractStage1Fun, hs', ↓reduceIte, one_div, g]
+      have hval : contractStage1Fun (t, pt p) = g (t, p) := by simp only [contractStage1Fun, ht,
+          ↓reduceIte, one_div, g]
       rw [hval, Filter.tendsto_map'_iff]
       exact hg_cont.tendsto.congr' hEq.symm
     | colEnd => exact continuousAt_contractStage1_colEnd_pos ht
@@ -1298,7 +1306,8 @@ theorem contractibleSpace : ContractibleSpace TwoEndedQuadrant := by
   let H1 : ContinuousMap.Homotopy (ContinuousMap.id TwoEndedQuadrant) f1 :=
     { toFun := contractStage1Fun
       continuous_toFun := continuous_contractStage1
-      map_zero_left := fun x ↦ by simp [contractStage1Fun]
+      map_zero_left := fun x ↦ by simp only [contractStage1Fun, Icc.coe_zero, ↓reduceIte,
+          ContinuousMap.id_apply]
       map_one_left := fun x ↦ rfl }
   let g : TwoEndedQuadrant → ℝ≥0 × ℝ≥0 := fun x ↦
     match x with

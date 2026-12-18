@@ -144,7 +144,7 @@ theorem isClosed_singleton_of {q : X} (hq : IsClosed ({q} : Set X)) (hqp : q ≠
     ext z
     cases z with
     | dup => exact ⟨fun h ↦ (by cases h), fun h ↦ False.elim (hqp h.symm)⟩
-    | of x => simp [retract]
+    | of x => simp only [mem_singleton_iff, of.injEq, mem_preimage, retract]
   rw [hEq]
   exact hq.preimage continuous_retract
 
@@ -220,19 +220,19 @@ theorem joinedIn_preimage_retract {s : Set X} {a b : PointBlowUp X p}
   classical
   obtain ⟨γ, hγ⟩ := h
   refine ⟨⟨⟨fun t ↦ if t = 0 then a else if t = 1 then b else of (γ t), ?_⟩,
-    by simp, by simp⟩, fun t ↦ ?_⟩
+    by simp only [↓reduceIte], by simp only [one_ne_zero, ↓reduceIte]⟩, fun t ↦ ?_⟩
   · rw [continuous_iff_retract]
     convert γ.continuous using 1
     ext t
     by_cases h0 : t = 0
-    · subst h0; simp [γ.source]
+    · subst h0; simp only [Function.comp_apply, ↓reduceIte, γ.source]
     · by_cases h1 : t = 1
-      · subst h1; simp [h0, γ.target]
-      · simp [h0, h1]
+      · subst h1; simp only [Function.comp_apply, h0, ↓reduceIte, γ.target]
+      · simp only [Function.comp_apply, h0, ↓reduceIte, h1, retract_of]
   · change retract (if t = 0 then a else if t = 1 then b else of (γ t)) ∈ s
     split_ifs with h0 h1
-    · subst h0; simpa [γ.source] using hγ 0
-    · subst h1; simpa [γ.target] using hγ 1
+    · subst h0; simpa only [γ.source] using hγ 0
+    · subst h1; simpa only [γ.target] using hγ 1
     · exact hγ t
 
 /-- Path connectedness is preserved and reflected by `PointBlowUp`. -/
@@ -859,7 +859,7 @@ private theorem continuous_circle_coe : Continuous (fun c : Circle ↦ (c : ℂ)
 private theorem continuous_loopIm : Continuous (loopIm (hX := hX)) :=
   (WedgeAt.continuous_paste continuous_const
     (Complex.continuous_im.comp continuous_circle_coe)
-    (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)).comp
+    (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])).comp
     PointBlowUp.continuous_retract
 
 /-- On the open left semicircle `{c : Circle | (c : ℂ).re < 0}`, `c ↦ (c : ℂ).im` is injective. -/
@@ -932,17 +932,17 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
   have hf0 : f 0 = 0 := by
     simp only [f, loopIm, Function.comp_apply, γ.source, PointBlowUp.retract_dup]
     rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
-    simp
+      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
+    simp only [Circle.coe_neg, Circle.coe_one, Complex.neg_im, Complex.one_im, neg_zero]
   have hf1 : f 1 = 0 := by
     simp only [f, loopIm, Function.comp_apply, γ.target, PointBlowUp.retract_of]
     rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
-    simp
+      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
+    simp only [Circle.coe_neg, Circle.coe_one, Complex.neg_im, Complex.one_im, neg_zero]
   have hfmid : f mid = (cm : ℂ).im := by
     simp only [f, loopIm, Function.comp_apply, hcm]
     rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
+      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
   have h_eq_of_f_eq : ∀ {s₁ s₂ : unitInterval}, f s₁ = f s₂ → f s₁ ≠ 0 → γ s₁ = γ s₂ := by
     intro s₁ s₂ hfeq hfne
     obtain ⟨c₁, hc₁S, hc₁⟩ := hcircle s₁
@@ -950,11 +950,11 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
     have hf1' : f s₁ = (c₁ : ℂ).im := by
       simp only [f, loopIm, Function.comp_apply, hc₁]
       rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-        (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
+        (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
     have hf2' : f s₂ = (c₂ : ℂ).im := by
       simp only [f, loopIm, Function.comp_apply, hc₂]
       rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-        (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
+        (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
     have hc12 : c₁ = c₂ :=
       circle_eq_of_im_eq_of_re_neg hc₁S hc₂S (hf1'.symm.trans (hfeq.trans hf2'))
     have hc1_ne : c₁ ≠ -1 := by
@@ -1006,19 +1006,20 @@ private theorem continuous_circleLoop : Continuous circleLoop := by
 
 private theorem circleLoop_zero : circleLoop 0 = -1 := by
   apply Subtype.ext
-  simp [circleLoop, Circle.coe_exp, Complex.exp_pi_mul_I]
+  simp only [circleLoop, mul_zero, add_zero, Circle.coe_exp, Complex.exp_pi_mul_I, Circle.coe_neg,
+      Circle.coe_one]
 
 private theorem circleLoop_one : circleLoop 1 = -1 := by
   apply Subtype.ext
   have h : π + 2 * π * (1 : ℝ) = π + 2 * π := by ring
   rw [circleLoop, h, Circle.exp_add_two_pi]
-  simp [Circle.coe_exp, Complex.exp_pi_mul_I]
+  simp only [Circle.coe_exp, Complex.exp_pi_mul_I, Circle.coe_neg, Circle.coe_one]
 
 private theorem circleLoop_half : circleLoop (1 / 2) = 1 := by
   apply Subtype.ext
   have h : π + 2 * π * (1 / 2 : ℝ) = 2 * π := by ring
   rw [circleLoop, h]
-  simp
+  simp only [Circle.exp_two_pi, Circle.coe_one]
 
 private theorem circleLoop_injOn_Ico : InjOn circleLoop (Ico (0 : ℝ) 1) := by
   intro s hs t ht he
@@ -1068,9 +1069,10 @@ private def dupToGluePath : Path (PointBlowUp.dup : Blow X hX) (.of .glue) where
     convert hcont using 1
     ext t
     by_cases h0 : t = 0
-    · subst h0; simp [circleLoop_zero]
-    · simp [h0]
-  source' := by simp
+    · subst h0; simp only [Function.comp_apply, ↓reduceIte, PointBlowUp.retract_dup, Icc.coe_zero,
+        zero_div, circleLoop_zero]
+    · simp only [Function.comp_apply, h0, ↓reduceIte, PointBlowUp.retract_of]
+  source' := by simp only [↓reduceIte]
   target' := by
     have h10 : (1 : unitInterval) ≠ 0 := one_ne_zero
     simp only [h10, ↓reduceIte, Set.Icc.coe_one, circleLoop_half, WedgeAt.inr_base]
@@ -1079,8 +1081,10 @@ private theorem dupToGluePath_injective : Function.Injective (dupToGluePath (hX 
   intro s t hst
   by_cases hs : s = 0 <;> by_cases ht : t = 0
   · exact hs.trans ht.symm
-  · simp [dupToGluePath, hs, ht] at hst
-  · simp [dupToGluePath, hs, ht] at hst
+  · simp only [dupToGluePath, hs, Path.source, Path.coe_mk', ContinuousMap.coe_mk, ht, ↓reduceIte,
+      reduceCtorEq] at hst
+  · simp only [dupToGluePath, Path.coe_mk', ContinuousMap.coe_mk, hs, ↓reduceIte, ht, Path.source,
+      reduceCtorEq] at hst
   · simp only [dupToGluePath, Path.coe_mk_mk, hs, ht, ↓reduceIte] at hst
     have hc := WedgeAt.inr_injective (PointBlowUp.of_injective hst)
     have hmem : ∀ u : unitInterval, (u : ℝ) / 2 ∈ Ico (0 : ℝ) 1 := fun u ↦
@@ -1247,7 +1251,8 @@ private theorem injectivelyPathConnectedSpace_blow_of [hArcX : InjectivelyPathCo
         injective_path_trans dupToGluePath b' dupToGluePath_injective hb' ?_⟩
       intro s t hst
       by_cases hs0 : s = 0
-      · simp [dupToGluePath, hs0, b'] at hst
+      · simp only [dupToGluePath, hs0, Path.source, Function.comp_apply, ne_eq, Path.cast_coe,
+          Path.map_coe, reduceCtorEq, b'] at hst
       · simp only [dupToGluePath, Path.coe_mk_mk, hs0, ↓reduceIte, b', Path.cast_coe,
           Path.map_coe, Function.comp_apply] at hst
         have h1 := WedgeAt.inl_eq_inr_iff.mp (PointBlowUp.of_injective hst).symm
@@ -1275,17 +1280,20 @@ private theorem injectivelyPathConnectedSpace_blow_of [hArcX : InjectivelyPathCo
               convert hcont using 1
               ext t
               by_cases h0 : t = 0
-              · subst h0; simp [circleLoop_zero]
-              · simp [h0]
-            source' := by simp
+              · subst h0; simp only [Function.comp_apply, ↓reduceIte, PointBlowUp.retract_dup,
+                  Icc.coe_zero, circleLoop_zero]
+              · simp only [Function.comp_apply, h0, ↓reduceIte, PointBlowUp.retract_of]
+            source' := by simp only [↓reduceIte]
             target' := by
               have h10 : (1 : unitInterval) ≠ 0 := one_ne_zero
               simp [h10, circleLoop_one, ← hc, WedgeAt.inr_of_ne c.property] }
         refine ⟨p, fun s t hst ↦ ?_⟩
         by_cases hs0 : s = 0 <;> by_cases ht0 : t = 0
         · exact hs0.trans ht0.symm
-        · simp [p, hs0, ht0] at hst
-        · simp [p, hs0, ht0] at hst
+        · simp only [hs0, Path.source, Path.coe_mk', ContinuousMap.coe_mk, ht0, ↓reduceIte,
+            reduceCtorEq, p] at hst
+        · simp only [Path.coe_mk', ContinuousMap.coe_mk, hs0, ↓reduceIte, ht0, Path.source,
+            reduceCtorEq, p] at hst
         · simp only [p, Path.coe_mk_mk, hs0, ht0, ↓reduceIte] at hst
           have hce := WedgeAt.inr_injective (PointBlowUp.of_injective hst)
           by_cases hs1 : s = 1 <;> by_cases ht1 : t = 1
@@ -1319,17 +1327,20 @@ private theorem injectivelyPathConnectedSpace_blow_of [hArcX : InjectivelyPathCo
               convert hcont using 1
               ext t
               by_cases h0 : t = 0
-              · subst h0; simp [circleLoop_zero]
-              · simp [h0]
-            source' := by simp
+              · subst h0; simp only [Function.comp_apply, ↓reduceIte, PointBlowUp.retract_dup,
+                  Icc.coe_zero, zero_mul, circleLoop_zero]
+              · simp only [Function.comp_apply, h0, ↓reduceIte, PointBlowUp.retract_of]
+            source' := by simp only [↓reduceIte]
             target' := by
               have h10 : (1 : unitInterval) ≠ 0 := one_ne_zero
               simp [h10, hcr, WedgeAt.inr_of_ne c.property] }
         refine ⟨p, fun s t hst ↦ ?_⟩
         by_cases hs0 : s = 0 <;> by_cases ht0 : t = 0
         · exact hs0.trans ht0.symm
-        · simp [p, hs0, ht0] at hst
-        · simp [p, hs0, ht0] at hst
+        · simp only [hs0, Path.source, Path.coe_mk', ContinuousMap.coe_mk, ht0, ↓reduceIte,
+            reduceCtorEq, p] at hst
+        · simp only [Path.coe_mk', ContinuousMap.coe_mk, hs0, ↓reduceIte, ht0, Path.source,
+            reduceCtorEq, p] at hst
         · simp only [p, Path.coe_mk_mk, hs0, ht0, ↓reduceIte] at hst
           have hce := WedgeAt.inr_injective (PointBlowUp.of_injective hst)
           have hmem : ∀ u : unitInterval, (u : ℝ) * r ∈ Ico (0 : ℝ) 1 := fun u ↦
@@ -1371,14 +1382,14 @@ theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace (IndiscreteLoopBlo
     ⟨(WedgeAt.paste (fun _ : X ↦ (1 : ℝ)) (fun c : Circle ↦ (c : ℂ).re)) ∘ PointBlowUp.retract,
       (WedgeAt.continuous_paste continuous_const
         (Complex.continuous_re.comp continuous_circle_coe)
-        (show (1 : ℝ) = ((1 : Circle) : ℂ).re by simp)).comp
+        (show (1 : ℝ) = ((1 : Circle) : ℂ).re by simp only [Circle.coe_one, Complex.one_re])).comp
         PointBlowUp.continuous_retract⟩
   have h1 := StronglyConnectedSpace.apply_eq_apply f .dup (.of .glue)
   have hd : f .dup = -1 := by
     simp only [f, ContinuousMap.coe_mk, Function.comp_apply, PointBlowUp.retract_dup]
     rw [WedgeAt.paste_inr (fun _ : X ↦ (1 : ℝ)) (fun c : Circle ↦ (c : ℂ).re)
-      (show (1 : ℝ) = ((1 : Circle) : ℂ).re by simp)]
-    simp
+      (show (1 : ℝ) = ((1 : Circle) : ℂ).re by simp only [Circle.coe_one, Complex.one_re])]
+    simp only [Circle.coe_neg, Circle.coe_one, Complex.neg_re, Complex.one_re]
   have hg : f (.of .glue) = 1 := rfl
   linarith
 
@@ -1406,18 +1417,25 @@ theorem not_preirreducibleSpace : ¬PreirreducibleSpace (IndiscreteLoopBlowUp X)
     isOpen_lt continuous_const (Complex.continuous_im.comp continuous_circle_coe)
   have hS₂o : IsOpen S₂ :=
     isOpen_lt (Complex.continuous_im.comp continuous_circle_coe) continuous_const
-  have h1S₁ : (1 : Circle) ∉ S₁ := by change ¬((0 : ℝ) < (1 : ℂ).im); simp
-  have h1S₂ : (1 : Circle) ∉ S₂ := by change ¬((1 : ℂ).im < 0); simp
+  have h1S₁ : (1 : Circle) ∉ S₁ := by change ¬((0 : ℝ) < (1 : ℂ).im); simp only [Complex.one_im,
+      lt_self_iff_false, not_false_eq_true]
+  have h1S₂ : (1 : Circle) ∉ S₂ := by change ¬((1 : ℂ).im < 0); simp only [Complex.one_im,
+      lt_self_iff_false, not_false_eq_true]
   have h1 : IsOpen (PointBlowUp.retract ⁻¹' (WedgeAt.inr '' S₁) : Set (Blow X hX)) :=
     (WedgeAt.isOpen_image_inr_of_notMem hS₁o h1S₁).preimage PointBlowUp.continuous_retract
   have h2 : IsOpen (PointBlowUp.retract ⁻¹' (WedgeAt.inr '' S₂) : Set (Blow X hX)) :=
     (WedgeAt.isOpen_image_inr_of_notMem hS₂o h1S₂).preimage PointBlowUp.continuous_retract
   have hc₁ : Circle.exp (π / 2) ∈ S₁ := by
     change 0 < (Complex.exp (↑(π / 2) * Complex.I)).im
-    rw [Complex.exp_mul_I]; simp
+    rw [Complex.exp_mul_I]; simp only [Complex.ofReal_div, Complex.ofReal_ofNat,
+        Complex.cos_pi_div_two, Complex.sin_pi_div_two, one_mul, zero_add, Complex.I_im,
+        zero_lt_one]
   have hc₂ : Circle.exp (-(π / 2)) ∈ S₂ := by
     change (Complex.exp (↑(-(π / 2)) * Complex.I)).im < 0
-    rw [Complex.exp_mul_I]; simp
+    rw [Complex.exp_mul_I]; simp only [Complex.ofReal_neg, Complex.ofReal_div,
+        Complex.ofReal_ofNat, Complex.cos_neg, Complex.cos_pi_div_two, Complex.sin_neg,
+        Complex.sin_pi_div_two, neg_mul, one_mul, zero_add, Complex.neg_im, Complex.I_im,
+        Left.neg_neg_iff, zero_lt_one]
   obtain ⟨z, -, ⟨a, ha, haeq⟩, ⟨b, hb, hbeq⟩⟩ := hB.isPreirreducible_univ _ _ h1 h2
     ⟨.of (WedgeAt.inr (Circle.exp (π / 2))), trivial, ⟨_, hc₁, rfl⟩⟩
     ⟨.of (WedgeAt.inr (Circle.exp (-(π / 2)))), trivial, ⟨_, hc₂, rfl⟩⟩

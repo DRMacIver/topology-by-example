@@ -459,7 +459,7 @@ private theorem split_reduce (u v : List (A × Bool)) (hu : IsReduced u) (hv : I
         intro hxy
         have h₂ := (isReduced_cons_cons.mp hu).1 hxy.1
         have heq := h₂.symm.trans hxy.2
-        simp at heq
+        simp only [Bool.eq_not_self] at heq
       exact ⟨x :: y :: a, b, c, rfl, rfl, ite_eq_right he⟩
 
 private theorem split_mul (u v : FreeGroup A) :
@@ -498,7 +498,7 @@ private theorem read_early {l : List (A × Bool)} (hl : Early old l) :
   cases l with
   | nil => rfl
   | cons t l =>
-    have ht := hl t (by simp)
+    have ht := hl t (by simp only [List.mem_cons, true_or])
     have h : Early old l := fun z hz ↦ hl z (List.mem_cons_of_mem _ hz)
     simp only [read, ite_eq_left ht, ite_eq_left h]
 
@@ -598,7 +598,7 @@ omit [DecidableEq A] in
 private theorem read_last (u : List (A × Bool)) {t : A × Bool} (ht : ¬old t.1)
     {v : List (A × Bool)} (hv : Early old v) :
     read old f H (u ++ t :: v) = (if t.2 then H t.1 else f) (mk v) := by
-  have h : ¬Early old (t :: v) := fun h' ↦ ht (h' t (by simp))
+  have h : ¬Early old (t :: v) := fun h' ↦ ht (h' t (by simp only [List.mem_cons, true_or]))
   rw [read_suffix _ _ _ _ h, read, ite_eq_left hv, ite_eq_right ht]
   split <;> rfl
 
@@ -789,7 +789,8 @@ private theorem early_iff {x : Word K} {α : OmegaOne} (hα : ⊥ < α) :
 private theorem early_bot {x : Word K} :
     Early (prior ⊥) x.toWord ↔ x = 1 := by
   rw [← toWord_eq_nil_iff]
-  simp [Early, prior, List.eq_nil_iff_forall_not_mem]
+  simp only [Early, prior, not_lt_bot, imp_false, Prod.forall, Bool.forall_bool,
+      List.eq_nil_iff_forall_not_mem]
 
 private theorem not_early_rank {x : Word K} (hx : x ≠ 1) :
     ¬Early (prior (rank x)) x.toWord := by
@@ -798,10 +799,12 @@ private theorem not_early_rank {x : Word K} (hx : x ≠ 1) :
   · rw [early_iff h]
     exact lt_irrefl _
 
-private theorem rank_one : rank (1 : Word K) = ⊥ := by simp [rank]
+private theorem rank_one : rank (1 : Word K) = ⊥ := by simp only [rank, toWord_one,
+    List.toFinset_nil, Finset.sup_empty]
 
 private theorem rank_of (s : OmegaOne × K) : rank (of s) = s.1 := by
-  simp [rank, of]
+  simp only [rank, of, toWord_mk, reduce.cons, Bool.true_eq, Bool.not_eq_eq_eq_not, Bool.not_true,
+      reduce_nil, List.toFinset_cons, List.toFinset_nil, insert_empty_eq, Finset.sup_singleton]
 
 private theorem rank_mul (x y : Word K) : rank (x * y) ≤ max (rank x) (rank y) := by
   rw [rank]
@@ -965,7 +968,7 @@ private def row (f : G → Y) (g x : G) : Y := f (g * x)
 private def shift (f : G → Y) (k : G) (z : range (row f)) : range (row f) :=
   ⟨fun x ↦ z.val (k * x), by
     obtain ⟨g, hg⟩ := z.property
-    exact ⟨g * k, by rw [← hg]; funext x; simp [row, mul_assoc]⟩⟩
+    exact ⟨g * k, by rw [← hg]; funext x; simp only [row, mul_assoc]⟩⟩
 
 private theorem continuous_shift (f : G → Y) (k : G) : Continuous (shift f k) := by
   refine Continuous.subtype_mk (continuous_pi fun x ↦ ?_) _
@@ -983,7 +986,7 @@ private theorem homogeneous (f : G → Y) : IsHomogeneousSpace (range (row f)) :
       continuous_invFun := continuous_shift f k⁻¹ }
   refine ⟨e, Subtype.ext (funext fun x ↦ ?_)⟩
   change f (g * (k * x)) = f (h * x)
-  simp [← mul_assoc, k]
+  simp only [← mul_assoc, mul_inv_cancel, one_mul, k]
 
 private theorem compact_rows (f : G → Y) (hv : ∀ v : ℕ → G,
     ∃ (p : Ultrafilter ℕ) (g : G), (p : Filter ℕ) ≤ atTop ∧
@@ -1011,7 +1014,7 @@ public theorem op3985 : ComfortCountablyCompactRetractOfHomogeneous := by
   let i : Y → range (row f) := fun y ↦ ⟨row f (s y), s y, rfl⟩
   refine ⟨range (row f), inferInstance, inferInstance, homogeneous f, compact_rows f hv,
     i, fun z ↦ z.val 1, ?_, (continuous_apply 1).comp continuous_subtypeVal,
-    fun y ↦ by simp [i, row, hs]⟩
+    fun y ↦ by simp only [row, mul_one, hs, i]⟩
   refine Continuous.subtype_mk (continuous_pi fun x ↦ ?_) _
   change Continuous (fun y ↦ f (s y * x))
   by_cases hx : x = 1
@@ -1142,7 +1145,7 @@ private lemma sparse (a : S) (i j : Fin 3) (h : i ≠ j) :
 
 private lemma decode_mem (a : S) : coords a ∈ Opit1GeneralContinuaAlgCp.simpleTriodSet := by
   change (_ ∧ _ ∧ _) ∨ (_ ∧ _ ∧ _) ∨ (_ ∧ _ ∧ _)
-  dsimp [coords]
+  dsimp only [coords, ne_eq, Fin.isValue]
   have hb0 := (a.val 0).property
   have hb1 := (a.val 1).property
   have hs01 := sparse a 0 1 (by decide)
@@ -1229,7 +1232,7 @@ private lemma sparse (a : S) (i j : Fin 4) (h : i ≠ j) :
 
 private lemma decode_mem (a : S) : coords a ∈ Opit1GeneralContinuaAlgCp.simpleFourOdSet := by
   change (_ ∧ _ ∧ _) ∨ (_ ∧ _ ∧ _)
-  dsimp [coords]
+  dsimp only [coords, ne_eq, Fin.isValue]
   have hb0 := (a.val 0).property
   have hb1 := (a.val 1).property
   have hs01 := sparse a 0 1 (by decide)
@@ -1749,7 +1752,8 @@ private theorem tail_open (n : ℕ) : IsOpen (tail n) := by
   rintro (_|⟨a,m⟩|⟨a,m⟩) hx
   · exact singleton_subset_iff.mpr hx
   · simp only [tail,mem_ofPred_eq] at hx
-    simp [star, insert_subset_iff,tail,hx,hx.trans (Nat.le_succ m)]
+    simp only [star, tail, insert_subset_iff, mem_ofPred_eq, hx, singleton_subset_iff,
+        hx.trans (Nat.le_succ m), and_self]
   · exact singleton_subset_iff.mpr hx
 
 private theorem reaches_tail {x y : X} {n : ℕ} (h : y ∈ star x) (hy : y ∈ tail (n + 1)) :
@@ -1808,10 +1812,10 @@ private instance : HereditarilyParacompactSpace X := by
     intro x
     by_cases h : x ∈ W
     · obtain ⟨y,hy,h⟩ := mem_iUnion₂.mp h
-      exact mem_iUnion.mpr ⟨y,by simpa [V,hy] using h⟩
+      exact mem_iUnion.mpr ⟨y,by simpa only [hy, ↓reduceIte, V] using h⟩
     exact mem_iUnion.mpr ⟨x,by
       have hn : x ∉ A := fun hx ↦ h (mem_iUnion₂.mpr ⟨x,hx,ha x⟩)
-      simpa [V,h,hn,B] using self x.val⟩
+      simpa only [hn, ↓reduceIte, h, mem_preimage, V, B] using self x.val⟩
   · intro x
     by_cases hx : x ∈ A
     · obtain ⟨D,hd,he⟩ := isOpen_induced_iff.mp (ho (a x))
@@ -1823,8 +1827,8 @@ private instance : HereditarilyParacompactSpace X := by
       rintro y ⟨z,hz,ht⟩
       by_contra hy
       by_cases hw : y ∈ W
-      · simp [V,hy,hw] at hz
-      rw [show V y = B y by simp [V,hy,hw]] at hz
+      · simp only [hy, ↓reduceIte, hw, mem_empty_iff_false, V] at hz
+      rw [show V y = B y by simp only [hy, ↓reduceIte, hw, V]] at hz
       exact hw (mem_iUnion₂.mpr ⟨x,hx,by rw [← he]; exact hn (reaches_tail hz ht)⟩)
     · have hfin := (neighbours x.val).preimage
         (show InjOn (Subtype.val : S → X) _ from Subtype.val_injective.injOn)
@@ -1834,8 +1838,8 @@ private instance : HereditarilyParacompactSpace X := by
       by_cases hy : y ∈ A
       · exact Or.inl hy
       by_cases hw : y ∈ W
-      · simp [V,hy,hw] at hz
-      rw [show V y = B y by simp [V,hy,hw]] at hz
+      · simp only [hy, ↓reduceIte, hw, mem_empty_iff_false, V] at hz
+      rw [show V y = B y by simp only [hy, ↓reduceIte, hw, V]] at hz
       exact Or.inr ⟨z,hz,hz'⟩
   · intro x
     refine ⟨a x,?_⟩

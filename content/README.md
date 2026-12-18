@@ -210,7 +210,7 @@ references), with these differences:
 
 A space's values of secondary properties are its **facts**. A fact is stored exactly like any
 other directly proved value (`spaces/<id>/<property>.md`, with `value`, `status`, `lean` and a
-proof body) or derived by the theorems, and derived facts are never stored.
+proof body) or derived by the theorems; a derivable fact may also be stored with its own proof.
 `topology_by_example.content.facts(content, space)` lists a space's facts: every secondary
 property whose value for it is known (directly proved or derived, as a `Cell` with its
 derivation and status), positive values first, then negative and independent ones, then
@@ -299,13 +299,14 @@ One file per value we **assert directly**, of a main property or (a fact) of a s
 Body: the proof (complete when `proved`), or a sketch (where the claim comes from goes in
 `sources` and `references`, not the prose).
 
-**Derived values are never stored.** A space's full row is derived from its asserted values,
+**Derived values.** A space's full row is derived from its asserted values,
 its construction (the operator's transfer theorems applied to its arguments' rows) and the
 implications, by unit propagation; each derived value records the theorem and premises that give
 it, and its status is the **weakest** status among everything it depends on (a value derived
-through a `claimed` theorem is only `claimed`). Assert the minimal set of values from which the
-row follows, preferring the strongest natural fact for a negative value. An asserted value that
-contradicts the theorems is an error.
+through a `claimed` theorem is only `claimed`). The row needs only the values from which it
+follows; a value that is also derivable may still be stored when it has its own checked proof,
+but not just to restate an implication in prose. Prefer the strongest natural fact for a negative
+value. An asserted value that contradicts the theorems is an error.
 
 **Factoring.** A space's proof is a specific fact about the space plus general theorems. When the
 natural proof of a value is "the space has property $Q$, and every space with $Q$ has $P$", record

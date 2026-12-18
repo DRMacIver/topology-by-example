@@ -165,7 +165,8 @@ variable {A : InvCat} (F : KaroubiFiltration A) {N : ℤ}
 /-- The free model of `D ⊗ ℝ`, transported to `C_ℤ(A)/C_ℤ(U)`, is free on `[0, N + 2]`. -/
 lemma freeSym_map_p_f (D : SymPoincare F.quot.inv (N + 1)) (r : ℤ) :
     ((((CZ.lineData F.quot).freeSym D).map F.czQuotIso.inv).p.f r) = 𝟙 _ := by
-  simp
+  simp only [SymPoincare.map_C, LineData.freeSym_C, Functor.mapHomologicalComplex_obj_X,
+      LineData.freeSym_p, CategoryTheory.Functor.map_id, id_f]
 
 theorem nonempty_liftingPair_sym (D : SymPoincare F.quot.inv (N + 1)) (hN : 0 ≤ N + 1) :
     Nonempty (F.cz.LiftingPair (((CZ.lineData F.quot).sym D).map F.czQuotIso.inv)) :=
@@ -420,14 +421,14 @@ omit [HasFiniteBiproducts V] in
 @[reassoc]
 lemma star_sndX_XIsoOfEq {A' B' : ChainComplex V ℤ} (j : A' ⟶ B') {k k' : ℤ} (h : k = k') :
     J.star (sndX j k) ≫ ((cone j).XIsoOfEq h).hom = (B'.XIsoOfEq h).hom ≫ J.star (sndX j k') := by
-  subst h; simp
+  subst h; simp only [homotopyCofiber_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 omit [HasFiniteBiproducts V] in
 @[reassoc]
 lemma star_fstX_XIsoOfEq {A' B' : ChainComplex V ℤ} (j : A' ⟶ B') {m k k' : ℤ} (h : k = k')
     (hk : (ComplexShape.down ℤ).Rel k m) (hk' : (ComplexShape.down ℤ).Rel k' m) :
     J.star (fstX j k m hk) ≫ ((cone j).XIsoOfEq h).hom = J.star (fstX j k' m hk') := by
-  subst h; simp
+  subst h; simp only [homotopyCofiber_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 omit [HasBinaryBiproducts V] [HasFiniteBiproducts V] in
 @[reassoc]
@@ -435,7 +436,7 @@ lemma star_sumSnd_XIsoOfEq {C D : ChainComplex V ℤ} (b : ∀ r, BinaryBicone (
     {k k' : ℤ} (h : k = k') :
     J.star ((sumSnd b).f k) ≫ ((sumComplex b).XIsoOfEq h).hom =
       (D.XIsoOfEq h).hom ≫ J.star ((sumSnd b).f k') := by
-  subst h; simp
+  subst h; simp only [sumComplex_X, sumSnd_f, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 lemma isStrictSymm_a' :
     IsStrictSymm J N (dualHom J N (Glue.a' (σ B) X Y) ≫ (zeroP : SymPoincare J N).φ ≫
@@ -481,7 +482,8 @@ def phiT : dualComplex J (N + 1) (Glue.U (σ B) X Y) ⟶ Glue.U (σ B) X Y :=
 
 @[simp]
 lemma phiT_f (r : ℤ) : (phiT X Y).f r = relTop (THns X Y) r := by
-  simp [phiT, unionφ, union_φ_f]
+  simp only [dualComplex_X, homotopyCofiber_X, phiT, unionφ, sub_f_apply, union_φ_f, relTopDiff_f,
+      sub_sub_cancel]
 
 /-- The second-order homotopy `L = ½ K'^*(-φ_B)K'`. -/
 def L (i k : ℤ) : (dualComplex J N (Glue.U (σ B) X Y)).X i ⟶ (Glue.U (σ B) X Y).X k :=
@@ -513,7 +515,9 @@ lemma unionPhiTHomotopy_hom (r r' : ℤ) (h : (ComplexShape.down ℤ).Rel r' r) 
       ((Glue.U (σ B) X Y).XIsoOfEq (by omega : N + 1 - r = N - (r - 1))).hom ≫
         L X Y (r - 1) r' := by
   have h' : r + 1 = r' := h
-  simp [unionPhiTHomotopy, diffTHomotopy, relTopDiffHomotopy, Homotopy.nullHomotopy'_hom, h']
+  simp only [dualComplex_X, unionPhiTHomotopy, diffTHomotopy, relTopDiffHomotopy,
+      ComplexShape.down_Rel, homotopyCofiber_X, homotopyCongr_hom, Homotopy.add_hom,
+      Homotopy.nullHomotopy'_hom, h', ↓reduceDIte, Homotopy.refl_hom, add_zero]
 
 omit [Linear ℚ V] in
 lemma THns_kar_left (r r' : ℤ) :
@@ -535,7 +539,8 @@ omit [Linear ℚ V] in
 @[reassoc (attr := simp)]
 lemma ιW_f_sumFst_f (r : ℤ) : (Glue.ιW (σ B) X Y).f r ≫ sndX (Glue.u (σ B) X Y) r ≫
     (sumFst (Glue.bS X Y)).f r = 𝟙 _ := by
-  simp
+  simp only [homotopyCofiber_X, sumComplex_X, sumFst_f, BinaryBiproduct.bicone_fst,
+      Glue.ιW_f_sndX_assoc, BinaryBicone.inl_fst]
 
 /-- **Right square**: `φᵀ` followed by `π : U ⟶ Cone(j_X)` is `ι_W^* ∘ TΨ_X`. -/
 lemma phiT_comp_π : phiT X Y ≫ π X Y =
@@ -569,7 +574,7 @@ lemma star_snd_star_sndX_star_ιW (m : ℤ) :
     J.star ((sumSnd (Glue.bS X Y)).f m) ≫ J.star (sndX (Glue.u (σ B) X Y) m) ≫
       J.star ((Glue.ιW (σ B) X Y).f m) = 0 := by
   rw [← J.star_comp, ← J.star_comp, assoc, Glue.ιW_f_sndX_assoc]
-  simp
+  simp only [sumSnd_f, BinaryBiproduct.bicone_snd, BinaryBicone.inl_snd, StrictInvolution.star_zero]
 
 omit [Linear ℚ V] in
 @[reassoc (attr := simp)]
@@ -577,7 +582,7 @@ lemma star_snd_star_sndX_star_ιY (m : ℤ) :
     J.star ((sumSnd (Glue.bS X Y)).f m) ≫ J.star (sndX (Glue.u (σ B) X Y) m) ≫
       J.star ((Glue.ιY (σ B) X Y).f m) = 𝟙 _ := by
   rw [← J.star_comp, ← J.star_comp, assoc, Glue.ιY_f_sndX_assoc]
-  simp
+  simp only [sumSnd_f, BinaryBiproduct.bicone_snd, BinaryBicone.inr_snd, StrictInvolution.star_id]
 
 omit [Linear ℚ V] in
 @[reassoc (attr := simp)]

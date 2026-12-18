@@ -2,13 +2,13 @@ id: TBE-J-00052
 slug: comfort-preorders-on-omega-star
 title: "Comfort's Space Preorder and Group Preorder on $\\omega^*$ Differ"
 short_title: "Comfort's space and group preorders differ"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups & Topological Algebra"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -65,6 +65,10 @@ novelty_note: >-
   and 1A.5; we make no priority claim and present the proof as a complete,
   self-contained, machine-verified resolution.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00052-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

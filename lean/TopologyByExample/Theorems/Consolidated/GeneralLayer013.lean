@@ -70,8 +70,10 @@ private theorem restrict_unitary {K E : Type} [Group K] [TopologicalSpace K]
     let e : V ≃ₗᵢ[ℂ] V :=
       { toLinearMap := f a
         invFun := f a⁻¹
-        left_inv := fun v ↦ by simp [← mul_apply_eq_comp, ← map_mul]
-        right_inv := fun v ↦ by simp [← mul_apply_eq_comp, ← map_mul]
+        left_inv := fun v ↦ by simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
+            ← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
+        right_inv := fun v ↦ by simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
+            ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
         norm_map' := fun v ↦ hn a v.val }
     exact e.toMatrix_mem_unitaryGroup b b
   let ρ : K →* Matrix.unitaryGroup (Fin (finrank ℂ V)) ℂ :=
@@ -166,7 +168,8 @@ private theorem lift_norm (x : T) : ∃ r : ℝ, (r : T) = x ∧ |r| = ‖x‖ :
   obtain ⟨x⟩ := x
   refine ⟨x - round x, ?_, UnitAddCircle.norm_eq.symm⟩
   change ((x - ↑(round x) : ℝ) : T) = (x : T)
-  simp
+  simp only [QuotientAddGroup.mk_sub, sub_eq_self, QuotientAddGroup.eq_zero_iff,
+      AddSubgroup.intCast_mem_zmultiples_one]
 
 private theorem half (x : T) : ∃ y : T, y + y = x ∧ ‖y‖ = ‖x‖ / 2 := by
   obtain ⟨r, hr, he⟩ := lift_norm x
@@ -350,7 +353,7 @@ public theorem character (X : Type) [AddCommGroup X] [TopologicalSpace X] [IsTop
   have h1 : ‖g v‖ < ε := by
     rw [← hχ]
     change ‖χ y‖ < ε
-    simpa using (Metric.mem_ball.mp h)
+    simpa only [dist_zero_right] using (Metric.mem_ball.mp h)
   have h2 : ‖g v - φ (p v)‖ ≤ ε := hg v
   rw [norm_sub_rev] at h2 hd
   have h5 := norm_sub_norm_le (φ (p v)) (g v)
@@ -641,7 +644,7 @@ private theorem peak_pair (H : Omega1 → Finset Omega1) (hH : ∀ i, i ∈ H i)
   have hgt : m < score x y := high.trans_le ((le_height hsi hsj).trans hxy)
   have hlt : x < y := by
     by_contra hn
-    simp [score, hn] at hgt
+    simp only [score, hn, ↓reduceDIte, not_lt_zero] at hgt
   have hnot (l : Omega1) (hl : height (H l) = m) (hxl : x ∈ H l) (hyl : y ∈ H l) :
       False := hgt.not_ge ((le_height hxl hyl).trans_eq hl)
   have hroot {z : Omega1} (hz : z ∈ H j) (hzj : z < j) : z ∈ H i := by
@@ -885,7 +888,8 @@ def circNorm (x : ℝ) : ℝ := ‖(x : UnitAddCircle)‖
 theorem circNorm_nonneg (x : ℝ) : 0 ≤ circNorm x := norm_nonneg _
 
 /-- The distance from `0` to the nearest integer is `0`. -/
-theorem circNorm_zero : circNorm 0 = 0 := by simp [circNorm]
+theorem circNorm_zero : circNorm 0 = 0 := by simp only [circNorm, QuotientAddGroup.mk_zero,
+    norm_zero]
 
 /-- The distance to the nearest integer is even. -/
 theorem circNorm_neg (x : ℝ) : circNorm (-x) = circNorm x := by
@@ -899,16 +903,16 @@ theorem circNorm_add_le (x y : ℝ) : circNorm (x + y) ≤ circNorm x + circNorm
 /-- The distance to the nearest integer is at most `1 / 2`. -/
 theorem circNorm_le_half (x : ℝ) : circNorm x ≤ 1 / 2 := by
   have := AddCircle.norm_le_half_period (p := (1 : ℝ)) (x := (x : UnitAddCircle)) one_ne_zero
-  simpa [circNorm] using this
+  simpa only [circNorm, one_div, ge_iff_le, abs_one] using this
 
 /-- The distance to the nearest integer is at most the absolute value. -/
 theorem circNorm_le_abs (x : ℝ) : circNorm x ≤ |x| := by
   rw [circNorm, UnitAddCircle.norm_eq]
-  simpa using round_le x 0
+  simpa only [Int.cast_zero, sub_zero] using round_le x 0
 
 /-- Subadditivity for differences. -/
 theorem circNorm_sub_le (x y : ℝ) : circNorm (x - y) ≤ circNorm x + circNorm y := by
-  simpa [sub_eq_add_neg, circNorm_neg] using circNorm_add_le x (-y)
+  simpa only [sub_eq_add_neg, circNorm_neg] using circNorm_add_le x (-y)
 
 /-- The distance to the nearest integer is `1`-Lipschitz. -/
 theorem abs_circNorm_sub_circNorm_le (x y : ℝ) : |circNorm x - circNorm y| ≤ |x - y| := by
@@ -924,7 +928,7 @@ theorem abs_circNorm_sub_circNorm_le (x y : ℝ) : |circNorm x - circNorm y| ≤
 /-- Near `0`, the distance to the nearest integer is the absolute value. -/
 theorem circNorm_eq_abs {x : ℝ} (hx : |x| ≤ 1 / 2) : circNorm x = |x| := by
   rw [circNorm, AddCircle.norm_coe_eq_abs_iff (p := (1 : ℝ)) one_ne_zero]
-  simpa using hx
+  simpa only [abs_one, one_div] using hx
 
 /-- The distance to the nearest integer is continuous. -/
 theorem continuous_circNorm : Continuous circNorm :=
@@ -948,7 +952,7 @@ theorem linearIndependent_add_rat {M : ℕ} {θ : ℕ → ℝ}
     rw [Finset.sum_mul, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     ring)
-  simpa using key (some j)
+  simpa only [Option.elim'_some] using key (some j)
 
 /-- Rational independence rules out integer relations. -/
 theorem eq_zero_of_sum_int_mul_eq_zero {ι : Type*} [Fintype ι] {c : ι → ℝ}
@@ -956,7 +960,7 @@ theorem eq_zero_of_sum_int_mul_eq_zero {ι : Type*} [Fintype ι] {c : ι → ℝ
   rw [Fintype.linearIndependent_iff] at hc
   funext j
   have := hc (fun j ↦ (m j : ℚ)) (by simpa [Rat.smul_def] using hm) j
-  simpa using this
+  simpa only [Pi.zero_apply, Int.cast_eq_zero] using this
 
 section Erase
 
@@ -972,10 +976,10 @@ theorem sum_extZero (j₀ : Fin M) (m : {j // j ≠ j₀} → ℤ) (x : Fin M �
   rw [← Fintype.sum_subtype_add_sum_subtype (fun j ↦ j ≠ j₀)]
   have h2 : ∑ j : {j // ¬ j ≠ j₀}, (extZero j₀ m j : ℝ) * x j = 0 := by
     refine Finset.sum_eq_zero fun j _ ↦ ?_
-    simp [extZero, j.property]
+    simp only [extZero, ne_eq, j.property, ↓reduceDIte, Int.cast_zero, zero_mul]
   rw [h2, add_zero]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
-  simp [extZero, j.property]
+  simp only [extZero, ne_eq, j.property, not_false_eq_true, ↓reduceDIte, Subtype.coe_eta]
 
 /-- If the extension by zero vanishes, so does the vector. -/
 theorem extZero_eq_zero_iff (j₀ : Fin M) (m : {j // j ≠ j₀} → ℤ) :
@@ -983,7 +987,8 @@ theorem extZero_eq_zero_iff (j₀ : Fin M) (m : {j // j ≠ j₀} → ℤ) :
   intro h
   funext j
   have := congrFun h j.val
-  simpa [extZero, j.property] using this
+  simpa only [Pi.zero_apply, extZero, ne_eq, j.property, not_false_eq_true, ↓reduceDIte,
+      Subtype.coe_eta] using this
 
 /-- After discarding one index, `1` and the numbers `t * c j` are rationally independent. -/
 theorem exists_kroneckerIndependent_erase {c : Fin M → ℝ} (hc : LinearIndependent ℚ c)
@@ -1213,7 +1218,7 @@ private theorem continuous_next : Continuous nextLevel := by
   rw [coclosedCompact_eq_cocompact, cocompact_eq_cofinite]
   apply Injective.tendsto_cofinite
   rintro ⟨a, n⟩ ⟨b, m⟩ h
-  simpa using h
+  simpa only [Prod.mk.injEq, Nat.add_right_cancel_iff] using h
 
 /-- The alternating bit starting at false. -/
 @[expose] def bit : ℕ → Bool
@@ -1614,7 +1619,7 @@ theorem mk_le_two_pow_two_pow_aleph0 [T2Space X]
     (hs : ∀ D : Set X, IsDiscrete D → D.Countable) : #X ≤ 2 ^ (2 : Cardinal) ^ ℵ₀ := by
   classical
   rcases isEmpty_or_nonempty X with hX | ⟨⟨x₀⟩⟩
-  · simp
+  · simp only [mk_eq_zero, two_power_aleph0, zero_le]
   have hμ : (ℵ₀ : Cardinal.{u}) ≤ 2 ^ (2 : Cardinal) ^ ℵ₀ := (cantor _).le.trans (cantor _).le
   have hμω : ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ ℵ₀) ^ ℵ₀ = 2 ^ (2 : Cardinal) ^ ℵ₀ := by
     rw [← power_mul, Cardinal.mul_eq_left ((cantor _).le) ((cantor _).le) aleph0_ne_zero]
@@ -1634,7 +1639,7 @@ theorem mk_le_two_pow_two_pow_aleph0 [T2Space X]
       calc
         prod (fun n => #(N (s n))) ≤ prod fun _ : ℕ => 2 ^ (2 : Cardinal) ^ ℵ₀ :=
           prod_le_prod _ _ fun n => hNcard (s n)
-        _ = _ := by simp [prod_const]
+        _ = _ := by simp only [two_power_aleph0, prod_const, lift_uzero, mk_eq_aleph0, lift_aleph0]
     calc
       #(F s) ≤ #(closure (range s)) + #(range (out s)) := mk_union_le _ _
       _ ≤ 2 ^ (2 : Cardinal) ^ ℵ₀ + 2 ^ (2 : Cardinal) ^ ℵ₀ :=

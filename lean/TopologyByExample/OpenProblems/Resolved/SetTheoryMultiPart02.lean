@@ -285,7 +285,7 @@ private theorem exists_strict_upper_bound {I : Type} {r : I → I → Prop} (hrw
       exact Cardinal.lt_ord.mp hlt_ord
     have hle1 : #{w : I | r w s.val} ≤ μ := Order.lt_succ_iff.mp hcard
     have heq : {w : I | r w s.val ∨ w = s.val} = insert s.val {w : I | r w s.val} := by
-      ext w; simp [or_comm]
+      ext w; simp only [mem_ofPred_eq, mem_insert_iff, or_comm]
     rw [heq]
     refine Cardinal.mk_insert_le.trans ?_
     refine (add_le_add hle1 le_rfl).trans ?_
@@ -342,7 +342,7 @@ private theorem erdos_rado_step_pairs (μ : Cardinal.{0}) (hμ : ℵ₀ ≤ μ)
         have h4le : (4 : Cardinal.{0}) ≤ (2 : Cardinal.{0}) ^ μ :=
           (calc (4 : Cardinal.{0}) = 1 + 1 + 1 + 1 := by norm_num
             _ ≤ ℵ₀ + ℵ₀ + ℵ₀ + ℵ₀ := by gcongr <;> exact Cardinal.one_le_aleph0
-            _ = ℵ₀ := by simp).trans h2μ
+            _ = ℵ₀ := by simp only [Cardinal.aleph0_add_aleph0]).trans h2μ
         refine (Cardinal.power_le_power_right h4le).trans ?_
         rw [← Cardinal.power_mul, Cardinal.mul_eq_self hμ]
       exact (mul_le_mul' h1 h2).trans (by rw [Cardinal.mul_eq_self h2μ])
@@ -411,7 +411,7 @@ private theorem erdos_rado_step_pairs (μ : Cardinal.{0}) (hμ : ℵ₀ ≤ μ)
       obtain ⟨i, hi⟩ := hσ ⟨β, hβ⟩
       have h1 := hxspec.1 i
       have h2 := hxspec.2 i
-      have heqi : (φ i).val = (prev β hβ).val := by simp [φ, hi]
+      have heqi : (φ i).val = (prev β hβ).val := by simp only [hi, φ]
       rw [heqi] at h1 h2
       exact ⟨h1, by simpa only [ψ, heqi] using h2⟩
     · exact ⟨⟨k₀, hk₀_in⟩, fun β hβ => (hne ⟨β, hβ⟩).elim⟩
@@ -471,7 +471,7 @@ private theorem erdos_rado_step_triples (μ : Cardinal.{0}) (hμ : ℵ₀ ≤ μ
         have h4le : (4 : Cardinal.{0}) ≤ (2 : Cardinal.{0}) ^ μ :=
           (calc (4 : Cardinal.{0}) = 1 + 1 + 1 + 1 := by norm_num
             _ ≤ ℵ₀ + ℵ₀ + ℵ₀ + ℵ₀ := by gcongr <;> exact Cardinal.one_le_aleph0
-            _ = ℵ₀ := by simp).trans h2μ
+            _ = ℵ₀ := by simp only [Cardinal.aleph0_add_aleph0]).trans h2μ
         refine (Cardinal.power_le_power_right h4le).trans ?_
         rw [← Cardinal.power_mul, Cardinal.mul_eq_self hμ]
       exact (mul_le_mul' h1 h2).trans (by rw [Cardinal.mul_eq_self h2μ])
@@ -540,12 +540,12 @@ private theorem erdos_rado_step_triples (μ : Cardinal.{0}) (hμ : ℵ₀ ≤ μ
         simp only [dite_eq_left hex, x]
       refine ⟨⟨x, Set.mem_iUnion.mpr ⟨α₀, hxM⟩⟩, fun β hβ => ?_, fun β hβ γ hγ hlt => ?_⟩
       · obtain ⟨i, hi⟩ := hσ ⟨β, hβ⟩
-        have heqi : (φ i).val = (prev β hβ).val := by simp [φ, hi]
+        have heqi : (φ i).val = (prev β hβ).val := by simp only [hi, φ]
         exact heqi ▸ hxspec.1 i
       · obtain ⟨i, hi⟩ := hσ ⟨β, hβ⟩
         obtain ⟨j, hj⟩ := hσ ⟨γ, hγ⟩
-        have heqi : (φ i).val = (prev β hβ).val := by simp [φ, hi]
-        have heqj : (φ j).val = (prev γ hγ).val := by simp [φ, hj]
+        have heqi : (φ i).val = (prev β hβ).val := by simp only [hi, φ]
+        have heqj : (φ j).val = (prev γ hγ).val := by simp only [hj, φ]
         have h := hxspec.2 i j (by rw [heqi, heqj]; exact hlt)
         simpa only [ψ, heqi, heqj] using h
     · exact ⟨⟨k₀, hk₀_in⟩, fun β hβ => (hne ⟨β, hβ⟩).elim, fun β hβ => (hne ⟨β, hβ⟩).elim⟩
@@ -616,7 +616,7 @@ theorem hajnalJuhaszCountableSpreadT3CardLeExpAlephOne_of_ch (hch : (𝔠 : Card
       have h4le : (4 : Cardinal.{0}) ≤ ℵ₀ := by
         calc (4 : Cardinal.{0}) = 1 + 1 + 1 + 1 := by norm_num
           _ ≤ ℵ₀ + ℵ₀ + ℵ₀ + ℵ₀ := by gcongr <;> exact Cardinal.one_le_aleph0
-          _ = ℵ₀ := by simp
+          _ = ℵ₀ := by simp only [Cardinal.aleph0_add_aleph0]
       exact (mul_le_mul' h4le le_rfl).trans (by rw [Cardinal.mul_eq_self le_rfl])
     exact not_lt_of_ge hMle (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one hM_unc)
   obtain ⟨k₀, hk₀⟩ := hM_inf
@@ -647,7 +647,7 @@ theorem hajnalJuhaszCountableSpreadT3CardLeExpAlephOne_of_ch (hch : (𝔠 : Card
         exact Subtype.ext (Subtype.ext (Subtype.mk.inj h))
       have hle2 : #{w : H | rH w s.val} ≤ ℵ₀ := (Cardinal.mk_le_of_injective hinj).trans hle1
       have heq : {w : H | rH w s.val ∨ w = s.val} = insert s.val {w : H | rH w s.val} := by
-        ext w; simp [or_comm]
+        ext w; simp only [mem_ofPred_eq, mem_insert_iff, or_comm]
       rw [heq]
       exact Cardinal.mk_insert_le.trans ((add_le_add hle2 le_rfl).trans (by simp))
     have hHle : #H ≤ ℵ₀ := by
@@ -655,7 +655,7 @@ theorem hajnalJuhaszCountableSpreadT3CardLeExpAlephOne_of_ch (hch : (𝔠 : Card
       refine (Cardinal.mk_le_mk_of_subset hcov).trans (Cardinal.mk_iUnion_le_sum_mk.trans ?_)
       refine (Cardinal.sum_le_sum _ (fun _ => ℵ₀) hseg).trans ?_
       simp only [Cardinal.sum_const, Cardinal.lift_id]
-      exact (mul_le_mul' hS le_rfl).trans (by simp)
+      exact (mul_le_mul' hS le_rfl).trans (by simp only [Std.le_refl, Cardinal.mul_aleph0_eq])
     exact not_lt_of_ge hHle (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one hk₀)
   -- Build a strictly increasing triple-sequence `(a_α < b_α < d_α)` in `H` for `α : OmegaOne`
   have hchain_step : ∀ (α : TopologyByExample.OmegaOne)
@@ -1036,7 +1036,8 @@ private theorem not_hasNontrivialConvergentSequence_ultrafilterNat :
     let Uprev : Set ℕ := ⋃ j : Fin k, (prev j.val j.isLt).2
     have hUprev_not : Uprev ∉ x := by
       have hUc : Uprevᶜ ∈ x := by
-        have heq : Uprevᶜ = ⋂ j : Fin k, ((prev j.val j.isLt).2)ᶜ := by ext n; simp [Uprev]
+        have heq : Uprevᶜ = ⋂ j : Fin k, ((prev j.val j.isLt).2)ᶜ := by ext n; simp only [
+            compl_iUnion, mem_iInter, mem_compl_iff, Uprev]
         rw [← Ultrafilter.mem_coe, heq, Filter.iInter_mem]
         intro j
         exact Ultrafilter.compl_mem_iff_notMem.mpr (hprev_not j.val j.isLt)
@@ -1142,7 +1143,7 @@ private theorem exists_nonempty_closed_crowded_of_no_conv_seq
       exact ⟨U, fun y hyU hyF => hyF U hUo hyU hUfin, hUo, hxU⟩
     have hF_ne : F.Nonempty := by
       obtain ⟨x, _, hx⟩ := exists_acc isClosed_univ Set.infinite_univ
-      exact ⟨x, fun U hUo hxU => by simpa using hx U hUo hxU⟩
+      exact ⟨x, fun U hUo hxU => by simpa only [subset_univ, inf_of_le_right] using hx U hUo hxU⟩
     have hF_not_crowd : ¬ Crowded F := fun hFc => by
       obtain ⟨x, hx⟩ := hF_ne
       have : x ∈ P := Set.subset_sUnion_of_mem hFc hx
@@ -1295,10 +1296,10 @@ private theorem exists_disjoint_closed_gdelta_subsets
   refine ⟨K ∩ Z₀, K ∩ Z₁,
     ⟨⟨x₀, hx₀K, hx₀Z₀⟩, hKc.inter hZ₀c, Set.inter_subset_left.trans hKP, interSeq W W₀,
       fun n => by dsimp only [interSeq]; split_ifs <;> [exact hWo _; exact hW₀o _],
-      by rw [hinter_eq, hKeq, hZ₀eq]; ext y; simp; tauto⟩,
+      by rw [hinter_eq, hKeq, hZ₀eq]; ext y; simp only [mem_inter_iff, mem_iInter]; tauto⟩,
     ⟨⟨x₁, hx₁K, hx₁Z₁⟩, hKc.inter hZ₁c, Set.inter_subset_left.trans hKP, interSeq W W₁,
       fun n => by dsimp only [interSeq]; split_ifs <;> [exact hWo _; exact hW₁o _],
-      by rw [hinter_eq, hKeq, hZ₁eq]; ext y; simp; tauto⟩,
+      by rw [hinter_eq, hKeq, hZ₁eq]; ext y; simp only [mem_inter_iff, mem_iInter]; tauto⟩,
     Set.inter_subset_left, Set.inter_subset_left,
     hdisjU.mono (Set.inter_subset_right.trans hZ₀U₀) (Set.inter_subset_right.trans hZ₁U₁)⟩
 
@@ -1401,7 +1402,7 @@ private theorem two_pow_aleph_one_le_mk_of_compact_t2_no_conv_seq
             refine ⟨hxP, Set.mem_iInter.mpr fun k => ?_⟩
             obtain ⟨i, hi⟩ := he β
             have h := hall (p (i, k))
-            simpa [hi] using h
+            simpa only [Equiv.symm_apply_apply, hi] using h
         · refine ⟨fun _ => Set.univ, fun _ => isOpen_univ, ?_⟩
           rw [hnode_eq b α]
           ext x
@@ -1509,7 +1510,7 @@ theorem pearlC55SmallestCompactNoConvSeqEqTwoPowSplitting_of_ch
     have hcard : #(Ultrafilter ℕ) ≤ (2 : Cardinal.{0}) ^ 𝔠 := by
       let emb : Ultrafilter ℕ → Set (Set ℕ) := fun u => {A : Set ℕ | A ∈ u}
       have hinj : Injective emb := fun u v h => Ultrafilter.ext fun A => by
-        simpa [emb] using Set.ext_iff.mp h A
+        simpa only [mem_ofPred_eq, emb] using Set.ext_iff.mp h A
       refine (Cardinal.mk_le_of_injective hinj).trans ?_
       rw [Cardinal.mk_set, Cardinal.mk_set, Cardinal.mk_nat, Cardinal.two_power_aleph0]
     rwa [hch] at hcard
@@ -1587,10 +1588,10 @@ private def AlmostSub (A B : Set ℕ) : Prop := (A \ B).Finite
 private def AlmostEq (A B : Set ℕ) : Prop := AlmostSub A B ∧ AlmostSub B A
 
 private theorem almostSub_refl (A : Set ℕ) : AlmostSub A A := by
-  simp [AlmostSub]
+  simp only [AlmostSub, _root_.sdiff_self, bot_eq_empty, finite_empty]
 
 private theorem almostSub_of_subset {A B : Set ℕ} (h : A ⊆ B) : AlmostSub A B := by
-  simp [AlmostSub, Set.sdiff_eq_empty.mpr h]
+  simp only [AlmostSub, Set.sdiff_eq_empty.mpr h, finite_empty]
 
 private theorem almostSub_trans {A B C : Set ℕ} (h1 : AlmostSub A B) (h2 : AlmostSub B C) :
     AlmostSub A C :=
@@ -1689,7 +1690,7 @@ private theorem top_mem (h : IsSubalgModFin S f) : (⊤ : B) ∈ S := by
 
 private theorem sup_mem (h : IsSubalgModFin S f) {a b : B} (ha : a ∈ S) (hb : b ∈ S) :
     a ⊔ b ∈ S := by
-  have heq : a ⊔ b = (aᶜ ⊓ bᶜ)ᶜ := by simp [compl_inf]
+  have heq : a ⊔ b = (aᶜ ⊓ bᶜ)ᶜ := by simp only [compl_inf, compl_compl]
   rw [heq]; exact h.compl_mem (h.inf_mem (h.compl_mem ha) (h.compl_mem hb))
 
 private theorem map_sup (h : IsSubalgModFin S f) (a b : S) :
@@ -1697,7 +1698,7 @@ private theorem map_sup (h : IsSubalgModFin S f) (a b : S) :
   have heq : (⟨a.val ⊔ b.val, h.sup_mem a.property b.property⟩ : S) =
       ⟨(a.valᶜ ⊓ b.valᶜ)ᶜ, h.compl_mem (h.inf_mem (h.compl_mem a.property)
         (h.compl_mem b.property))⟩ := by
-    ext; simp [compl_inf]
+    ext; simp only [compl_inf, compl_compl]
   rw [heq]
   have h1 := h.map_compl ⟨a.valᶜ ⊓ b.valᶜ, h.inf_mem (h.compl_mem a.property)
     (h.compl_mem b.property)⟩
@@ -1815,7 +1816,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
       ∀ p : P', eP k = some p → u ∈ f p.val ∩ ⋂ j ∈ Finset.range (k + 1), f (eU j).val := by
     intro k m
     cases h : eP k with
-    | none => exact ⟨m, le_rfl, fun _ hp => by simp at hp⟩
+    | none => exact ⟨m, le_rfl, fun _ hp => by simp only [reduceCtorEq] at hp⟩
     | some p =>
       obtain ⟨u, hu, hum⟩ := (split_upper_inter_infinite hf x eU p.val p.property.1 k).exists_gt m
       exact ⟨u, hum.le, fun p' hp => by cases hp; exact hu⟩
@@ -1823,7 +1824,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
       ∀ q : Q', eQ k = some q → v ∈ f q.val \ ⋃ i ∈ Finset.range (k + 1), f (eL i).val := by
     intro k m
     cases h : eQ k with
-    | none => exact ⟨m, le_rfl, fun _ hq => by simp at hq⟩
+    | none => exact ⟨m, le_rfl, fun _ hq => by simp only [reduceCtorEq] at hq⟩
     | some q =>
       obtain ⟨v, hv, hvm⟩ := (split_lower_sdiff_infinite hf x eL q.val q.property.1 k).exists_gt m
       exact ⟨v, hvm.le, fun q' hq => by cases hq; exact hv⟩
@@ -1881,9 +1882,9 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
           exact hnot (Finset.mem_coe.mpr
             (Finset.mem_image_of_mem _ (Finset.mem_range.mpr (by omega))))
         exact (hv_spec k q hq).2 (mem_iUnion₂.mpr
-          ⟨i, Finset.mem_range.mpr (by omega), by simpa [hi] using hna⟩)
+          ⟨i, Finset.mem_range.mpr (by omega), by simpa only [hi] using hna⟩)
       exact ((Finset.range i).image (fun k => (uv k).2)).finite_toSet.subset hsub
-    have hL₀ : AlmostSub (f a) C₀ := by simpa [hi] using hC₀L i
+    have hL₀ : AlmostSub (f a) C₀ := by simpa only [hi] using hC₀L i
     exact (hL₀.union hE₂).subset fun n ⟨hna, hnC⟩ => by
       by_cases hn2 : n ∈ E₂
       · exact Or.inr ⟨hna, hn2⟩
@@ -1904,7 +1905,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
         rw [hj] at hbj
         exact hnb hbj
       exact ((Finset.range j).image (fun k => (uv k).1)).finite_toSet.subset hsub
-    have hU₀ : AlmostSub C₀ (f b) := by simpa [hj] using hC₀U j
+    have hU₀ : AlmostSub C₀ (f b) := by simpa only [hj] using hC₀U j
     exact (hU₀.union hE₁).subset fun n ⟨⟨hn01, _⟩, hnb⟩ => by
       rcases hn01 with h0 | h1
       · exact Or.inl ⟨h0, hnb⟩
@@ -1931,7 +1932,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
       have hePt : eP (Nat.pair m t) = some ⟨p, hpP⟩ := by
         simp only [eP, hPne, ↓reduceDIte, Nat.unpair_pair, hm]
       refine ⟨(hu_spec (Nat.pair m t) ⟨p, hpP⟩ hePt).1,
-        Or.inr ⟨Nat.pair m t, by simp [hePt], rfl⟩, ?_⟩
+        Or.inr ⟨Nat.pair m t, by simp only [hePt, Option.isSome_some], rfl⟩, ?_⟩
       rintro ⟨k, _, heq⟩
       exact huv_disj (Nat.pair m t) k heq
   · intro q hq
@@ -1957,7 +1958,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
       have heQt : eQ (Nat.pair m t) = some ⟨q, hqQ⟩ := by
         simp only [eQ, hQne, ↓reduceDIte, Nat.unpair_pair, hm]
       exact ⟨(hv_spec (Nat.pair m t) ⟨q, hqQ⟩ heQt).1,
-        fun hC => hC.2 ⟨Nat.pair m t, by simp [heQt], rfl⟩⟩
+        fun hC => hC.2 ⟨Nat.pair m t, by simp only [heQt, Option.isSome_some], rfl⟩⟩
 
 /-- Extend a mod-Fin embedding of a countable subalgebra `S ⊆ B` literally to the subalgebra
 generated by `S ∪ {x}`. -/
@@ -1996,7 +1997,7 @@ private theorem extend_subalg_one {B : Type} [BooleanAlgebra B]
         calc (u.val ⊓ v.valᶜ) ⊓ x = (u.val ⊓ x) ⊓ v.valᶜ := by ac_rfl
           _ = (v.val ⊓ x) ⊓ v.valᶜ := by rw [huv]
           _ = (v.val ⊓ v.valᶜ) ⊓ x := by ac_rfl
-          _ = ⊥ := by simp
+          _ = ⊥ := by simp only [inf_compl_self, bot_le, inf_of_le_left]
       have hCU' := hCU ⟨(u.val ⊓ v.valᶜ)ᶜ, hf.compl_mem (hf.inf_mem u.property
         (hf.compl_mem v.property))⟩ hle
       have hfeq := almostEq_trans (hf.map_compl ⟨u.val ⊓ v.valᶜ,
@@ -2013,7 +2014,7 @@ private theorem extend_subalg_one {B : Type} [BooleanAlgebra B]
         calc (u.val ⊓ v.valᶜ) ⊓ xᶜ = (u.val ⊓ xᶜ) ⊓ v.valᶜ := by ac_rfl
           _ = (v.val ⊓ xᶜ) ⊓ v.valᶜ := by rw [huv]
           _ = (v.val ⊓ v.valᶜ) ⊓ xᶜ := by ac_rfl
-          _ = ⊥ := by simp
+          _ = ⊥ := by simp only [inf_compl_self, bot_le, inf_of_le_left]
       have hCL' := hCL ⟨u.val ⊓ v.valᶜ, hf.inf_mem u.property (hf.compl_mem v.property)⟩ hle
       have hfeq := almostEq_trans (hf.map_inf u ⟨v.valᶜ, hf.compl_mem v.property⟩)
         (almostEq_inter (almostEq_refl (f u)) (hf.map_compl v))
@@ -2052,10 +2053,12 @@ private theorem extend_subalg_one {B : Type} [BooleanAlgebra B]
           = ((uᶜ ⊔ xᶜ) ⊓ vᶜ) ⊔ ((uᶜ ⊔ xᶜ) ⊓ x) := inf_sup_left _ _ _
         _ = ((uᶜ ⊓ vᶜ) ⊔ (xᶜ ⊓ vᶜ)) ⊔ ((uᶜ ⊓ x) ⊔ (xᶜ ⊓ x)) := by
             rw [inf_sup_right, inf_sup_right]
-        _ = ((uᶜ ⊓ vᶜ) ⊔ (vᶜ ⊓ xᶜ)) ⊔ (uᶜ ⊓ x) := by simp [inf_comm xᶜ vᶜ]
+        _ = ((uᶜ ⊓ vᶜ) ⊔ (vᶜ ⊓ xᶜ)) ⊔ (uᶜ ⊓ x) := by simp only [inf_comm xᶜ vᶜ, compl_inf_self,
+            bot_le, sup_of_le_left]
         _ ≤ (uᶜ ⊓ x) ⊔ (vᶜ ⊓ xᶜ) := by
             refine sup_le (sup_le ?_ le_sup_right) le_sup_left
-            calc uᶜ ⊓ vᶜ = (uᶜ ⊓ vᶜ) ⊓ (x ⊔ xᶜ) := by simp
+            calc uᶜ ⊓ vᶜ = (uᶜ ⊓ vᶜ) ⊓ (x ⊔ xᶜ) := by simp only [sup_compl_eq_top, le_top,
+                inf_of_le_left]
               _ = ((uᶜ ⊓ vᶜ) ⊓ x) ⊔ ((uᶜ ⊓ vᶜ) ⊓ xᶜ) := inf_sup_left _ _ _
               _ ≤ (uᶜ ⊓ x) ⊔ (vᶜ ⊓ xᶜ) :=
                 sup_le_sup (inf_le_inf_right x inf_le_left) (inf_le_inf_right xᶜ inf_le_right)
@@ -2070,10 +2073,10 @@ private theorem extend_subalg_one {B : Type} [BooleanAlgebra B]
     have h1 : (u₁ ⊓ x) ⊓ (u₂ ⊓ x) = (u₁ ⊓ u₂) ⊓ x := by ac_rfl
     have h2 : (v₁ ⊓ xᶜ) ⊓ (u₂ ⊓ x) = ⊥ := by
       calc (v₁ ⊓ xᶜ) ⊓ (u₂ ⊓ x) = (v₁ ⊓ u₂) ⊓ (xᶜ ⊓ x) := by ac_rfl
-        _ = ⊥ := by simp
+        _ = ⊥ := by simp only [compl_inf_self, bot_le, inf_of_le_right]
     have h3 : (u₁ ⊓ x) ⊓ (v₂ ⊓ xᶜ) = ⊥ := by
       calc (u₁ ⊓ x) ⊓ (v₂ ⊓ xᶜ) = (u₁ ⊓ v₂) ⊓ (x ⊓ xᶜ) := by ac_rfl
-        _ = ⊥ := by simp
+        _ = ⊥ := by simp only [inf_compl_self, bot_le, inf_of_le_right]
     have h4 : (v₁ ⊓ xᶜ) ⊓ (v₂ ⊓ xᶜ) = (v₁ ⊓ v₂) ⊓ xᶜ := by ac_rfl
     rw [h1, h2, h3, h4, sup_bot_eq, bot_sup_eq]
   have hS'_compl : ∀ {y}, y ∈ S' → yᶜ ∈ S' := by
@@ -2142,7 +2145,7 @@ private noncomputable def baseSubalgStage (B : Type) [BooleanAlgebra B] [Nontriv
         · exact Or.inl compl_top
       inf_mem := by
         rintro a b (rfl | rfl) (rfl | rfl) <;> simp
-      map_bot := by simp
+      map_bot := by simp only [↓reduceIte, finite_empty]
       map_compl := fun ⟨a, ha⟩ => by
         dsimp only
         rcases ha with rfl | rfl
@@ -2153,10 +2156,10 @@ private noncomputable def baseSubalgStage (B : Type) [BooleanAlgebra B] [Nontriv
       map_inf := fun ⟨a, ha⟩ ⟨b, hb⟩ => by
         dsimp only
         rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
-        · simp [almostEq_refl]
-        · simp [almostEq_refl]
-        · simp [almostEq_refl]
-        · simp [top_ne_bot, almostEq_refl]
+        · simp only [Std.le_refl, inf_of_le_left, ↓reduceIte, almostEq_refl]
+        · simp only [le_top, inf_of_le_left, ↓reduceIte, top_ne_bot, subset_univ, almostEq_refl]
+        · simp only [le_top, inf_of_le_right, ↓reduceIte, top_ne_bot, subset_univ, almostEq_refl]
+        · simp only [Std.le_refl, inf_of_le_left, top_ne_bot, ↓reduceIte, almostEq_refl]
       map_inf_of_ne_bot := fun a hne => by
         simp only [hne, ↓reduceIte]; exact Set.infinite_univ }⟩
 
@@ -2213,12 +2216,12 @@ private theorem extend_coherent_stage {B : Type} [BooleanAlgebra B] [Nontrivial 
       · rcases hb with hb | hb
         · rcases hb with rfl | rfl
           · exact Or.inl (by simp [base, baseSubalgStage])
-          · exact Or.inr (Set.mem_iUnion.mpr ⟨β₁, by simpa using hβ₁⟩)
+          · exact Or.inr (Set.mem_iUnion.mpr ⟨β₁, by simpa only [le_top, inf_of_le_left] using hβ₁⟩)
         · exact (h2 (Set.mem_iUnion.mp hb)).elim
     · rcases ha with ha | ha
       · rcases ha with rfl | rfl
         · exact Or.inl (by simp [base, baseSubalgStage])
-        · simpa using hb
+        · simpa only [le_top, inf_of_le_right] using hb
       · exact (h1 (Set.mem_iUnion.mp ha)).elim
   have hprev_ok : IsSubalgModFin S_prev f_prev :=
     { bot_mem := hS_bot
@@ -2293,7 +2296,7 @@ private theorem extend_coherent_stage {B : Type} [BooleanAlgebra B] [Nontrivial 
   obtain ⟨S', f', hsub, hx', hS'cnt, hf'ok, hf'ag⟩ := extend_subalg_one hS_cnt hprev_ok x
   let g' : B → Set ℕ := fun a => if ha : a ∈ S' then f' ⟨a, ha⟩ else ∅
   have hg'ok : IsSubalgModFin S' (fun a => g' a.val) := by
-    convert hf'ok using 1; ext a; simp [g', a.property]
+    convert hf'ok using 1; ext a; simp only [a.property, ↓reduceDIte, Subtype.coe_eta, g']
   refine ⟨⟨(S', g'), hS'cnt, hg'ok⟩, hx', ?_, ?_⟩
   · intro β hβ a ha
     exact hsub (Or.inr (Set.mem_iUnion.mpr ⟨⟨β, hβ⟩, ha⟩))
@@ -2391,7 +2394,7 @@ private theorem parovicenko_ba_embed_of_aleph1 {B : Type} [BooleanAlgebra B] [No
 private theorem mk_finset_le_max (α : Type) : #(Finset α) ≤ max #α ℵ₀ := by
   classical
   have hsurj : Surjective (fun l : List α => l.toFinset) := fun s =>
-    ⟨s.toList, by ext x; simp⟩
+    ⟨s.toList, by ext x; simp only [Finset.toList_toFinset]⟩
   calc #(Finset α) ≤ #(List α) := Cardinal.mk_le_of_surjective hsurj
     _ ≤ max #α ℵ₀ := (Cardinal.mk_list_le_max α).trans_eq (max_comm _ _)
 
@@ -2433,7 +2436,7 @@ private theorem mk_clopens_le_of_basis {X : Type} [TopologicalSpace X] [CompactS
     intro C₁ C₂ h
     ext x
     have := congrArg (fun F : Finset ℬ => x ∈ ⋃ U ∈ F, (U.val : Set X)) h
-    simpa [← hg C₁, ← hg C₂] using this
+    simpa only [SetLike.mem_coe, ← hg C₁, ← hg C₂, eq_iff_iff] using this
   calc #(TopologicalSpace.Clopens X)
       ≤ #(Finset ℬ) := Cardinal.mk_le_of_injective hinj
     _ ≤ max #ℬ ℵ₀ := mk_finset_le_max ℬ
@@ -2469,9 +2472,10 @@ private theorem parovicenko_surjection_of_clopens_le (hch : (𝔠 : Cardinal.{0}
           compl_bot.symm
         rw [h1]
         refine almostEq_trans (hφ_compl ⊥) ⟨almostSub_of_subset (subset_univ _), ?_⟩
-        exact hφ_bot.subset fun n ⟨_, hn⟩ => by simpa using hn
+        exact hφ_bot.subset fun n ⟨_, hn⟩ => by simpa only [mem_compl_iff,
+            Decidable.not_not] using hn
       have huniv : (univ : Set ℕ) ∈ u.val := Filter.univ_mem
-      simpa using mem_free_of_sdiff_finite huniv htop.2
+      simpa only [Finset.inf_empty] using mem_free_of_sdiff_finite huniv htop.2
     | cons C s hCs ih =>
       intro hmem
       have hC : φ C ∈ u.val := hmem C (Finset.mem_cons_self C s)
@@ -2606,7 +2610,9 @@ private theorem mk_rectangleAlgebra_le_continuum :
   have hG : #G ≤ (𝔠 : Cardinal.{0}) := by
     calc #G ≤ #(ℕ → Set ℕ) := Cardinal.mk_range_le
       _ = (𝔠 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) := by
-          simp [Cardinal.prod_const, Cardinal.mk_set, Cardinal.two_power_aleph0]
+          simp only [Cardinal.mk_pi, Cardinal.mk_set, Cardinal.mk_eq_aleph0,
+              Cardinal.two_power_aleph0, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+              Cardinal.continuum_power_aleph0]
       _ = 𝔠 := by
           rw [← Cardinal.two_power_aleph0, ← Cardinal.power_mul, Cardinal.aleph0_mul_aleph0]
   let step : Set (Set (ℕ → ℕ)) → Set (Set (ℕ → ℕ)) := fun 𝒜 =>
@@ -2621,7 +2627,7 @@ private theorem mk_rectangleAlgebra_le_continuum :
       have h1 : #(Set.compl '' seq n) ≤ 𝔠 := (Cardinal.mk_image_le).trans ih
       have h2 : #(Set.range fun p : ↥(seq n) × ↥(seq n) => p.1.val ∩ p.2.val) ≤ 𝔠 := by
         calc _ ≤ #(↥(seq n) × ↥(seq n)) := Cardinal.mk_range_le
-          _ = #↥(seq n) * #↥(seq n) := by simp [Cardinal.mk_prod]
+          _ = #↥(seq n) * #↥(seq n) := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, id_eq]
           _ ≤ 𝔠 * 𝔠 := mul_le_mul' ih ih
           _ = 𝔠 := Cardinal.mul_eq_self hc0
       calc #↥(step (seq n))
@@ -2670,7 +2676,8 @@ private theorem stone_subspace_props {ι : Type} (hι : #ι ≤ (𝔠 : Cardinal
   have hcyl_clop : ∀ F, IsClopen (cyl F) := by
     intro F
     have heq : cyl F = ⋂ p ∈ F, (fun u : ι → Bool => u p.1) ⁻¹' {p.2} := by
-      ext u; simp [cyl]
+      ext u; simp only [Prod.forall, Bool.forall_bool, mem_ofPred_eq, mem_iInter, mem_preimage,
+          mem_singleton_iff, cyl]
     rw [heq]
     exact isClopen_biInter_finset fun p _ =>
       (isClopen_discrete {p.2}).preimage (continuous_apply p.1)
@@ -2701,7 +2708,8 @@ private theorem stone_subspace_props {ι : Type} (hι : #ι ≤ (𝔠 : Cardinal
       exact ⟨V, hℬ_clop V hVℬ, hxV, hVU⟩
   have hℬcard : #ℬ ≤ (𝔠 : Cardinal.{0}) := by
     have hprod : #(ι × Bool) ≤ (𝔠 : Cardinal.{0}) := by
-      calc #(ι × Bool) = #ι * 2 := by simp [Cardinal.mk_prod]
+      calc #(ι × Bool) = #ι * 2 := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, id_eq,
+          Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat]
         _ ≤ 𝔠 * 𝔠 := mul_le_mul' hι (le_trans (by norm_num) Cardinal.aleph0_le_continuum)
         _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
     calc #ℬ ≤ #(Set.range cyl) := Cardinal.mk_image_le
@@ -2750,8 +2758,8 @@ theorem bellRectangleAlgebraStoneSpaceImageBetaNatRemainder_of_ch
   have : Nonempty Opit2Ch01To17.RectangleStoneSpace := by
     let x₀ : ℕ → ℕ := fun _ => 0
     refine ⟨⟨fun S => decide (x₀ ∈ S.val), ?_, ?_, ?_, ?_⟩⟩
-    · intro S hS; simp [hS]
-    · intro S hS; simp [hS]
+    · intro S hS; simp only [hS, mem_empty_iff_false, decide_false]
+    · intro S hS; simp only [hS, mem_univ, decide_true]
     · intro S T hT; by_cases hx : x₀ ∈ S.val <;> simp [hT, hx]
     · intro S T W hW; by_cases h1 : x₀ ∈ S.val <;> by_cases h2 : x₀ ∈ T.val <;> simp [hW, h1, h2]
   obtain ⟨hcomp, ht2, hzd, hclop⟩ :=
@@ -2786,7 +2794,7 @@ private theorem betaNatRemainder_basis_card :
     · rintro ⟨A, rfl⟩; exact ⟨{u : Ultrafilter ℕ | A ∈ u}, ⟨A, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨A, rfl⟩, rfl⟩; exact ⟨A, rfl⟩
   · calc #(Set.range clop) ≤ #(Set ℕ) := Cardinal.mk_range_le
-      _ = 𝔠 := by simp [Cardinal.mk_set, Cardinal.two_power_aleph0]
+      _ = 𝔠 := by simp only [Cardinal.mk_set, Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
 
 /-- Under CH (`𝔠 = ℵ₁`), every nonempty compact Hausdorff extremally disconnected continuous
 image of a zero-set in `ℕ*` is a continuous image of `ℕ*` (`TBE-OP-0760`). -/
@@ -2818,11 +2826,13 @@ theorem bellExtremallyDisconnectedImageZeroSetNotImageBetaNatRemainder_not_of_ch
           have hfin : sᶜ.Finite := Filter.mem_cofinite.mp hs
           have hcmem : sᶜ ∈ u := Ultrafilter.compl_mem_iff_notMem.mpr hsu
           have hbi : (⋃ n ∈ sᶜ, ({n} : Set ℕ)) ∈ u := by
-            convert hcmem using 1; ext x; simp
+            convert hcmem using 1; ext x; simp only [mem_compl_iff, mem_iUnion, mem_singleton_iff,
+                exists_prop, exists_eq_right']
           obtain ⟨n, _, hsn⟩ := (Ultrafilter.finite_biUnion_mem_iff hfin).mp hbi
           exact ⟨n, hsn⟩
         · rintro ⟨n, hsn⟩ hle
-          have hcof : ({n}ᶜ : Set ℕ) ∈ cofinite := by simp
+          have hcof : ({n}ᶜ : Set ℕ) ∈ cofinite := by simp only [mem_cofinite, compl_compl,
+              finite_singleton]
           exact Ultrafilter.compl_mem_iff_notMem.mp (hle hcof) hsn
       rw [hcompl]
       exact isOpen_iUnion fun n => ultrafilter_isOpen_basic {n}
@@ -2851,7 +2861,8 @@ theorem bellExtremallyDisconnectedImageZeroSetNotImageBetaNatRemainder_not_of_ch
 private noncomputable def unitMeas : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
 
 private theorem unitMeas_univ : unitMeas univ = 1 := by
-  simp [unitMeas, Real.volume_Icc]
+  simp only [unitMeas, MeasurableSet.univ, Measure.restrict_apply, subset_univ, inf_of_le_right,
+      Real.volume_Icc, sub_zero, ENNReal.ofReal_one]
 
 private theorem unitMeas_lt_top (A : Set ℝ) : unitMeas A < ∞ := by
   calc unitMeas A ≤ unitMeas univ := measure_mono (subset_univ A)
@@ -2865,8 +2876,9 @@ private def measRel (A B : MeasSet) : Prop := unitMeas (symmDiff A.val B.val) = 
 private def measSetoid : Setoid MeasSet where
   r := measRel
   iseqv :=
-    { refl := fun A => by simp [measRel]
-      symm := fun {A B} h => by simpa [measRel, symmDiff_comm] using h
+    { refl := fun A => by simp only [measRel, symmDiff_self, bot_eq_empty, measure_empty]
+      symm := fun {A B} h => by simpa only [measRel, symmDiff_comm,
+          measure_symmDiff_eq_zero_iff] using h
       trans := fun {A B C} h1 h2 => by
         have hsub : symmDiff A.val C.val ⊆ symmDiff A.val B.val ∪ symmDiff B.val C.val :=
           symmDiff_triangle A.val B.val C.val
@@ -2997,7 +3009,8 @@ private instance (priority := high) instBooleanAlgebraMeasAlg : BooleanAlgebra M
   le := measAlgLe
   lt := fun a b => measAlgLe a b ∧ ¬ measAlgLe b a
   lt_iff_le_not_ge := fun _ _ => Iff.rfl
-  le_refl := fun x => Quotient.inductionOn x fun A => by simp [measAlgLe]
+  le_refl := fun x => Quotient.inductionOn x fun A => by simp only [measAlgLe, Quotient.lift_mk,
+      _root_.sdiff_self, bot_eq_empty, measure_empty]
   le_trans := fun x y z => Quotient.inductionOn₃ x y z fun A B C hAB hBC => by
     classical
     change unitMeas (A.val \ C.val) = 0
@@ -3054,19 +3067,21 @@ private instance (priority := high) instBooleanAlgebraMeasAlg : BooleanAlgebra M
     rw [← Set.union_inter_distrib_left, Set.sdiff_self, measure_empty]
   bot := ⟦⟨∅, MeasurableSet.empty⟩⟧
   bot_le := fun x => Quotient.inductionOn x fun A => by
-    change unitMeas (∅ \ A.val) = 0; simp
+    change unitMeas (∅ \ A.val) = 0; simp only [empty_sdiff, measure_empty]
   top := ⟦⟨univ, MeasurableSet.univ⟩⟧
   le_top := fun x => Quotient.inductionOn x fun A => by
-    change unitMeas (A.val \ univ) = 0; simp
+    change unitMeas (A.val \ univ) = 0; simp only [sdiff_univ, measure_empty]
   compl := measAlgCompl
   sdiff := measAlgSdiff
   sdiff_eq := fun _ _ => rfl
   himp := measAlgHimp
   himp_eq := fun _ _ => rfl
   inf_compl_le_bot := fun x => Quotient.inductionOn x fun A => by
-    change unitMeas ((A.val ∩ A.valᶜ) \ ∅) = 0; simp
+    change unitMeas ((A.val ∩ A.valᶜ) \ ∅) = 0; simp only [inf_compl_self, bot_eq_empty,
+        _root_.sdiff_self, measure_empty]
   top_le_sup_compl := fun x => Quotient.inductionOn x fun A => by
-    change unitMeas (univ \ (A.val ∪ A.valᶜ)) = 0; simp
+    change unitMeas (univ \ (A.val ∪ A.valᶜ)) = 0; simp only [sup_compl_eq_top, top_eq_univ,
+        _root_.sdiff_self, bot_eq_empty, measure_empty]
 
 private instance (priority := high) instPreorderMeasAlg : Preorder MeasAlg :=
   instBooleanAlgebraMeasAlg.toPreorder
@@ -3091,7 +3106,7 @@ private theorem measAlg_exists_sSup (S : Set MeasAlg) :
   have hpick : ∀ n : ℕ, ∃ F : Finset S, s ≤ unitMeas (Ufin F) + (1 / ((n : ℝ≥0∞) + 1)) := by
     intro n
     by_cases hs0 : s = 0
-    · exact ⟨∅, by simp [hs0]⟩
+    · exact ⟨∅, by simp only [hs0, one_div, zero_le]⟩
     · have hpos : (0 : ℝ≥0∞) < 1 / ((n : ℝ≥0∞) + 1) := by
         rw [one_div]
         exact ENNReal.inv_pos.mpr
@@ -3161,7 +3176,7 @@ private theorem measAlg_exists_sSup (S : Set MeasAlg) :
         exact hle)
     rw [show (fun n => unitMeas (⋃ x ∈ seqF n, (rep x.val).val \ (rep y).val)) = fun _ => 0 from
       funext hzero]
-    simp
+    simp only [tsum_zero, Std.le_refl]
 
 /-- The Lebesgue measure algebra on `[0, 1]` has cardinality at most `𝔠` (every measurable set is
 equal mod null to a `G_δ` set). -/
@@ -3238,7 +3253,7 @@ private theorem mk_measAlg_le_continuum : #MeasAlg ≤ (𝔠 : Cardinal.{0}) := 
     choose g hg using hsurj
     have hginj : Injective g := fun V₁ V₂ h => by
       ext x; have := congrArg (fun S : Set ℬ => x ∈ ⋃ B ∈ S, B.val) h
-      simpa [← hg V₁, ← hg V₂] using this
+      simpa only [← hg V₁, ← hg V₂, eq_iff_iff] using this
     have hℬle : #ℬ ≤ ℵ₀ := Cardinal.le_aleph0_iff_set_countable.mpr hℬcnt
     calc #{V : Set ℝ // IsOpen V} ≤ #(Set ℬ) := Cardinal.mk_le_of_injective hginj
       _ = 2 ^ #ℬ := Cardinal.mk_set
@@ -3246,7 +3261,8 @@ private theorem mk_measAlg_le_continuum : #MeasAlg ≤ (𝔠 : Cardinal.{0}) := 
       _ = 𝔠 := Cardinal.two_power_aleph0
   calc #MeasAlg ≤ #(ℕ → {V : Set ℝ // IsOpen V}) := Cardinal.mk_le_of_injective hinj
     _ = (#{V : Set ℝ // IsOpen V}) ^ (ℵ₀ : Cardinal.{0}) := by
-        simp [Cardinal.prod_const]
+        simp only [Cardinal.mk_pi, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+            Cardinal.mk_eq_aleph0]
     _ ≤ (𝔠 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) := Cardinal.power_le_power_right hopen_card
     _ = 𝔠 := by
         rw [← Cardinal.two_power_aleph0, ← Cardinal.power_mul, Cardinal.aleph0_mul_aleph0]
@@ -3309,36 +3325,36 @@ private theorem exists_measStone_mem {a : MeasAlg} (ha : a ≠ ⊥) :
       have hle : m ≤ xᶜ := le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr hmx)
       exact hxc (hM.2.2.2 m xᶜ hm hle)
   have hMnotboth : ∀ x : MeasAlg, ¬ (x ∈ M ∧ xᶜ ∈ M) := fun x ⟨h1, h2⟩ =>
-    hM.2.1 (by simpa [inf_compl_eq_bot] using hM.2.2.1 x xᶜ h1 h2)
-  refine ⟨⟨fun x => decide (x ∈ M), ?_, ?_, ?_, ?_⟩, by simp [hM.1]⟩
-  · simp [hM.2.1]
-  · simp [hMtop]
+    hM.2.1 (by simpa only [inf_compl_self] using hM.2.2.1 x xᶜ h1 h2)
+  refine ⟨⟨fun x => decide (x ∈ M), ?_, ?_, ?_, ?_⟩, by simp only [hM.1, decide_true]⟩
+  · simp only [hM.2.1, decide_false]
+  · simp only [hMtop, decide_true]
   · intro x
     rcases hMcompl x with hx | hxc
     · have : xᶜ ∉ M := fun h => hMnotboth x ⟨hx, h⟩
-      simp [hx, this]
+      simp only [this, decide_false, hx, decide_true, Bool.not_true]
     · have : x ∉ M := fun h => hMnotboth x ⟨h, hxc⟩
-      simp [hxc, this]
+      simp only [hxc, decide_true, this, decide_false, Bool.not_false]
   · intro x y
     by_cases hx : x ∈ M <;> by_cases hy : y ∈ M
-    · simp [hx, hy, hM.2.2.1 x y hx hy]
+    · simp only [hM.2.2.1 x y hx hy, decide_true, hx, hy, Bool.and_self]
     · have : x ⊓ y ∉ M := fun h => hy (hM.2.2.2 _ _ h inf_le_right)
-      simp [hx, hy, this]
+      simp only [this, decide_false, hx, decide_true, hy, Bool.and_false]
     · have : x ⊓ y ∉ M := fun h => hx (hM.2.2.2 _ _ h inf_le_left)
-      simp [hx, hy, this]
+      simp only [this, decide_false, hx, hy, decide_true, Bool.and_true]
     · have : x ⊓ y ∉ M := fun h => hx (hM.2.2.2 _ _ h inf_le_left)
-      simp [hx, hy, this]
+      simp only [this, decide_false, hx, hy, Bool.and_self]
 
 private theorem measStone_mono (u : MeasStoneSpace) {a b : MeasAlg} (hle : a ≤ b)
     (ha : u.val a = true) : u.val b = true := by
   have hinf : a ⊓ b = a := inf_eq_left.mpr hle
   have h := u.property.2.2.2 a b
   rw [hinf, ha] at h
-  simpa using h.symm
+  simpa only [Bool.true_and] using h.symm
 
 private theorem measStone_sup (u : MeasStoneSpace) (a b : MeasAlg) :
     u.val (a ⊔ b) = (u.val a || u.val b) := by
-  have heq : a ⊔ b = (aᶜ ⊓ bᶜ)ᶜ := by simp [compl_inf]
+  have heq : a ⊔ b = (aᶜ ⊓ bᶜ)ᶜ := by simp only [compl_inf, compl_compl]
   rw [heq, u.property.2.2.1, u.property.2.2.2, u.property.2.2.1, u.property.2.2.1]
   cases u.val a <;> cases u.val b <;> rfl
 
@@ -3373,7 +3389,7 @@ private theorem measStone_extremallyDisconnected : ExtremallyDisconnected MeasSt
       · simp only [h, Bool.false_eq_true, ↓reduceIte] at hvi
         rw [v.property.2.2.1, Bool.not_eq_true'] at hvi
         exact hvi
-      · simpa [h] using hvi
+      · simpa only [h, ↓reduceIte] using hvi
     rw [heq]; exact (hT i hi).2
   let S : Set MeasAlg := {a | basic a ⊆ U}
   obtain ⟨b, hb_ub, hb_lub⟩ := measAlg_exists_sSup S
@@ -3439,8 +3455,9 @@ private theorem measStone_not_separable : ¬ SeparableSpace MeasStoneSpace := by
           (⋃ k ∈ insert m (Finset.range m), J n k)) = 0
         have hset : J n m ∪ (⋃ k ∈ Finset.range m, J n k) =
             ⋃ k ∈ insert m (Finset.range m), J n k := by
-          ext x; simp
-        rw [hset, symmDiff_self]; simp
+          ext x; simp only [Finset.mem_range, mem_union, mem_iUnion, exists_prop,
+              Finset.mem_insert, iUnion_iUnion_eq_or_left]
+        rw [hset, symmDiff_self]; simp only [bot_eq_empty, measure_empty]
     rw [hsup_eq]
     change unitMeas (univ \ ⋃ k ∈ Finset.range (2 ^ (n + 2)), J n k) = 0
     have hsub : Icc (0 : ℝ) 1 ⊆ ⋃ k ∈ Finset.range (2 ^ (n + 2)), J n k := by
@@ -3454,7 +3471,8 @@ private theorem measStone_not_separable : ¬ SeparableSpace MeasStoneSpace := by
           have : 1 ≤ N := Nat.one_le_pow _ _ (by norm_num)
           exact_mod_cast Nat.sub_add_cancel this
         simp only [J, hx1eq, mem_Icc]
-        have hNcast : ((2 : ℝ) ^ (n + 2)) = (N : ℝ) := by simp [N]
+        have hNcast : ((2 : ℝ) ^ (n + 2)) = (N : ℝ) := by simp only [Nat.cast_pow, Nat.cast_ofNat,
+            N]
         rw [hNcast, hN1, div_self hNpos.ne']
         exact ⟨div_le_one_of_le₀ (by linarith) hNpos.le, le_rfl⟩
       · have hxlt : x < 1 := lt_of_le_of_ne hx1 hx1eq
@@ -3463,7 +3481,8 @@ private theorem measStone_not_separable : ¬ SeparableSpace MeasStoneSpace := by
           rw [Nat.floor_lt (mul_nonneg hx0 hNpos.le)]
           nlinarith
         refine mem_iUnion₂.mpr ⟨k, Finset.mem_range.mpr hklt, ?_⟩
-        have hNcast : ((2 : ℝ) ^ (n + 2)) = (N : ℝ) := by simp [N]
+        have hNcast : ((2 : ℝ) ^ (n + 2)) = (N : ℝ) := by simp only [Nat.cast_pow, Nat.cast_ofNat,
+            N]
         simp only [J, mem_Icc, hNcast]
         refine ⟨(div_le_iff₀ hNpos).mpr (Nat.floor_le (mul_nonneg hx0 hNpos.le)),
           (le_div_iff₀ hNpos).mpr (Nat.lt_floor_add_one (x * (N : ℝ))).le⟩
@@ -3482,7 +3501,8 @@ private theorem measStone_not_separable : ¬ SeparableSpace MeasStoneSpace := by
         (e n).val.val (F.sup f) = true → ∃ k ∈ F, (e n).val.val (f k) = true := by
       intro F f
       induction F using Finset.cons_induction with
-      | empty => simp [(e n).val.property.1]
+      | empty => simp only [Finset.sup_empty, (e n).val.property.1, Bool.false_eq_true,
+          Finset.notMem_empty, false_and, exists_const, imp_self]
       | cons k s hks ih =>
         rw [Finset.sup_cons, measStone_sup]
         intro h
@@ -3515,7 +3535,7 @@ private theorem measStone_not_separable : ¬ SeparableSpace MeasStoneSpace := by
       _ ≤ 1 / 2 := by
           have h12 : (1 : ℝ≥0∞) - 1 / 2 = 1 / 2 := by
             rw [ENNReal.sub_eq_of_eq_add (by norm_num)]
-            simpa using (ENNReal.add_halves (1 : ℝ≥0∞)).symm
+            simpa only [one_div] using (ENNReal.add_halves (1 : ℝ≥0∞)).symm
           rw [h12, sq, mul_assoc, ENNReal.mul_inv_cancel (by norm_num) (by norm_num), mul_one]
   let V : MeasAlg := ⟦⟨Uᶜ, hUm.compl⟩⟧
   have hV_ne : V ≠ ⊥ := by
@@ -3523,7 +3543,7 @@ private theorem measStone_not_separable : ¬ SeparableSpace MeasStoneSpace := by
     have hV0 : unitMeas Uᶜ = 0 := by
       have h1 := congrArg measAlgVal hbot
       change unitMeas Uᶜ = unitMeas ∅ at h1
-      simpa using h1
+      simpa only [measure_empty] using h1
     have h1 : (1 : ℝ≥0∞) ≤ 1 / 2 := by
       calc (1 : ℝ≥0∞) = unitMeas univ := unitMeas_univ.symm
         _ = unitMeas (U ∪ Uᶜ) := by rw [union_compl_self]
@@ -3544,7 +3564,7 @@ private theorem measStone_not_separable : ¬ SeparableSpace MeasStoneSpace := by
     change unitMeas (J n (kn n) \ Uᶜᶜ) = 0
     rw [compl_compl]
     have hsub : J n (kn n) ⊆ U := subset_iUnion (fun m => J m (kn m)) n
-    simp [Set.sdiff_eq_empty.mpr hsub]
+    simp only [Set.sdiff_eq_empty.mpr hsub, measure_empty]
   have hVc : d.val Vᶜ = true := by
     rw [← hdn]; exact measStone_mono (e n).val hle_U (hkn n).2
   rw [d.property.2.2.1] at hVc
@@ -3851,7 +3871,7 @@ private def betaNatRemainderHomeoUniformNat : BetaNatRemainder ≃ₜ UniformU �
       by_contra hfin
       rw [not_infinite_iff_finite] at hfin
       have hAfin : A.Finite := Set.finite_coe_iff.mp hfin
-      have hAc : Aᶜ ∈ U := hfree (by simpa [Filter.mem_cofinite] using hAfin)
+      have hAc : Aᶜ ∈ U := hfree (by simpa only [mem_cofinite, compl_compl] using hAfin)
       have hint := U.inter_mem hAU hAc
       rw [inter_compl_self] at hint
       exact U.empty_notMem hint

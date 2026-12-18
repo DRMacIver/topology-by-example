@@ -469,12 +469,12 @@ theorem BoundedFormulaω.mapLanguage_eq_iSup {L₁ L₂ : Language.{0, 0}} {g : 
         = BoundedFormulaω.iSup φs := h
     injection h' with h1 h2
     exact (congrFun h2 i).symm
-  | falsum => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | equal t₁ t₂ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | rel R ts => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | imp φ₁ φ₂ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | all φ₀ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | iInf ψs => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
+  | falsum => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | equal t₁ t₂ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | rel R ts => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | imp φ₁ φ₂ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | all φ₀ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | iInf ψs => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
 
 /-- Constructor inversion for `mapLanguage` at `⋀`. -/
 theorem BoundedFormulaω.mapLanguage_eq_iInf {L₁ L₂ : Language.{0, 0}} {g : L₁ →ᴸ L₂}
@@ -489,12 +489,12 @@ theorem BoundedFormulaω.mapLanguage_eq_iInf {L₁ L₂ : Language.{0, 0}} {g : 
         = BoundedFormulaω.iInf φs := h
     injection h' with h1 h2
     exact (congrFun h2 i).symm
-  | falsum => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | equal t₁ t₂ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | rel R ts => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | imp φ₁ φ₂ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | all φ₀ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | iSup ψs => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
+  | falsum => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | equal t₁ t₂ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | rel R ts => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | imp φ₁ φ₂ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | all φ₀ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | iSup ψs => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
 
 /-- **Components of colimit-family disjunctions stay in the colimit family**: a `⋁` in
 `ΓlocalColim` is the colimit image of a staged `⋁` (constructor inversion), whose components
@@ -1034,7 +1034,7 @@ theorem exists_orderEmb_tailIndiscernible_ΓEMlocal (s₀ : LocalStage) (M : Typ
   refine ⟨N, ?_⟩
   intro u v hu hv hu_deep hv_deep
   -- Arity transport: `(c i).1 = n`.
-  have hnEq : (c i).1 = n := by simp [c, hi]
+  have hnEq : (c i).1 = n := by simp only [hi, c]
   let uC : Fin (c i).1 ↪o ℕ := hnEq ▸ OrderEmbedding.ofStrictMono u hu
   let vC : Fin (c i).1 ↪o ℕ := hnEq ▸ OrderEmbedding.ofStrictMono v hv
   have huCdeep : ∀ k, N ≤ uC k := by intro k; simp only [uC]; cases hnEq; exact hu_deep k
@@ -1087,14 +1087,14 @@ theorem IsLomega1omegaIndiscernibleOnTail.tailTemplateOfSeq_comp_truth_iff
       le_trans (le_trans (le_max_left _ _) (hu_deep k)) g.strictMono.le_apply
     have hreal : φ.Realize (Empty.elim : Empty → M) (a ∘ (⇑g ∘ u)) := by
       have hu' := hN' u hu_mono fun k => le_trans (le_max_right _ _) (hu_deep k)
-      simpa [Function.comp_assoc] using hu'
+      simpa only [Function.comp_assoc] using hu'
     exact (hN (⇑g ∘ u) hgu_mono hgu_deep).mpr hreal
   · intro htruth
     refine ⟨N, fun u hu_mono hu_deep => ?_⟩
     have hgu_mono : StrictMono (⇑g ∘ u) := g.strictMono.comp hu_mono
     have hgu_deep : ∀ k, N ≤ (⇑g ∘ u) k := fun k => le_trans (hu_deep k) g.strictMono.le_apply
     have hu' := (hN (⇑g ∘ u) hgu_mono hgu_deep).mp htruth
-    simpa [Function.comp_assoc] using hu'
+    simpa only [Function.comp_assoc] using hu'
 
 /-- Templates that agree on a family generate the same restricted template theory. Transports
 `templateTheoryOn` (hence `templateTheoryOfSeq`) across the subsequence agreement of the previous
@@ -2147,7 +2147,7 @@ theorem markerHenkinConsistent_empty
     markerStage_homogeneous (L' := L'') M hM β hβ (J := J)
       (m := 0) (ar := Fin.elim0) (fun p => p.elim0) (fun p => p.elim0)
   exact ⟨β, le_refl β, hβ, e, fun σ _ _ => ⟨fun _ => Classical.arbitrary M, fun τ hτ =>
-      by simp at hτ⟩⟩
+      by simp only [Finset.coe_empty, Set.mem_empty_iff_false] at hτ⟩⟩
 
 end EmptyBase
 
@@ -2185,7 +2185,7 @@ theorem henkinConstsIn_mapLanguage {α : Type} {n : ℕ} (τ : (L''[[J]]).Bounde
   -- at its whnf'd sum type, so the equation is not type-correct at `implicit` transparency.
   obtain ⟨rfl, heq2⟩ := Sigma.mk.inj_iff.mp heq
   have heq3 : ((L''[[J]]).lhomWithConstants ℕ).onFunction f = Sum.inr m := eq_of_heq heq2
-  simp at heq3
+  simp only [lhomWithConstants_onFunction, reduceCtorEq] at heq3
 
 /-- The Henkin inclusion preserves the skeleton (`J`) constant support: the expansion `J`-constants
 of a lifted formula are exactly the `J`-constants of the original. -/
@@ -2229,7 +2229,7 @@ theorem sentenceJConsts_templateSentence {n : ℕ} (ψ : L''.BoundedFormulaω Em
     obtain ⟨⟨k, f⟩, -, heq⟩ := hbody
     obtain ⟨rfl, heq2⟩ := Sigma.mk.inj_iff.mp heq
     have heq3 : (L''.lhomWithConstants J).onFunction f = Sum.inr j := eq_of_heq heq2
-    exact absurd heq3 (by simp)
+    exact absurd heq3 (by simp only [lhomWithConstants_onFunction, reduceCtorEq, not_false_eq_true])
   · simp only [Set.mem_iUnion, Term.functionsIn, Set.iUnion_of_empty,
       Set.mem_insert_iff, Set.mem_empty_iff_false, or_false] at hconst
     obtain ⟨i, hi⟩ := hconst
@@ -2868,7 +2868,7 @@ theorem schemaCompletionTheory_tuple_uniform
       have hneg := hw₂ (schemaLift ψ v).not (by
         rw [Finset.mem_coe]
         change (schemaLift ψ v).not ∈ {schemaLift ψ u, (schemaLift ψ v).not}
-        simp)
+        simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
       rw [schemaLift, realizeWith_templateSentence] at hpos
       rw [realizeWith_not, schemaLift, realizeWith_templateSentence] at hneg
       apply hneg
@@ -2999,7 +2999,8 @@ theorem craig_interpolation_relational_countable [L.IsRelational]
   have hroot : InsepAt (r₁.functionsIn ∩ r₂.functionsIn) (r₁.relationsIn ∩ r₂.relationsIn) ∅
       {BoundedFormulaω.mapLanguage g r₁} {(BoundedFormulaω.mapLanguage g r₂).not} := by
     rintro ⟨σ, hbf, hbr, hsupp, hΓσ, hΔσ⟩
-    have hsupp0 : sentenceJConsts (L' := L) (J := ℕ) σ ⊆ ∅ := by simpa using hsupp
+    have hsupp0 : sentenceJConsts (L' := L) (J := ℕ) σ ⊆ ∅ := by simpa only [Set.subset_empty_iff,
+        Finset.coe_empty] using hsupp
     have hΓmap : Theoryω.Entails (BoundedFormulaω.mapLanguage g '' {r₁}) σ := by
       rwa [Set.image_singleton]
     have hΔmap : Theoryω.Entails (BoundedFormulaω.mapLanguage g '' {r₂.not}) σ.not := by
@@ -3920,7 +3921,7 @@ theorem pcClass_subset_of_invariant_superset {B W : Set (StructureSpace L)} (sid
           rcases hbit (@numMap L ℕ Mstar (i : ℕ)) with h0 | h1
           · exact h0
           · exact absurd ((fBit_eq_queryCode homega hcode hdef (i : ℕ)).mp h1)
-              (by rw [hq]; simp)
+              (by rw [hq]; simp only [Bool.false_eq_true, not_false_eq_true])
       · show (if (i : ℕ) < m then _
               else @gMap L ℕ Mstar (@numMap L ℕ Mstar ((i : ℕ) - m)))
             = (if h : (i : ℕ) < m then _

@@ -105,7 +105,7 @@ theorem injective_rho : Injective rho := by
     refine Continuous.ext_on dense_compl_edgeSet a.toContinuousMap.continuous
       b.toContinuousMap.continuous fun x hx ↦ ?_
     have := congrArg (fun f : C(Inner, Inner) ↦ (f ⟨x, hx⟩).val) h1
-    simpa using this
+    simpa only [res_apply] using this
   exact DFunLike.coe_injective heq
 
 /-- The coarser topology on `H(Mob)`, induced by `rho`. -/
@@ -348,16 +348,16 @@ private theorem len_continuous (hu : U ∈ 𝓝 1) (hs : U⁻¹ = U) : Continuou
     intro i _
     have hf : Continuous (fun y ↦ (y * x⁻¹) ^ i) :=
       (continuous_id.mul continuous_const).pow i
-    exact hf.continuousAt (by simpa)
+    exact hf.continuousAt (by simpa only [mul_inv_cancel, one_pow])
   filter_upwards [ht] with y hy
   have hb : len U (y * x⁻¹) < ε :=
     (len_upper (mem_of_mem_nhds hu) _ n hy).trans_lt hn
   have hxy : len U y ≤ len U (y * x⁻¹) + len U x := by
-    simpa [len] using wordNorm_mul h (y * x⁻¹) x
+    simpa only [len, inv_mul_cancel_right] using wordNorm_mul h (y * x⁻¹) x
   have hyx : len U x ≤ len U (y * x⁻¹) + len U y := by
     have he := wordNorm_mul h (y * x⁻¹)⁻¹ y
     rw [wordNorm_inv h (inv hs)] at he
-    simpa [len] using he
+    simpa only [len, ge_iff_le, mul_inv_rev, inv_inv, inv_mul_cancel_right] using he
   rw [Real.dist_eq, abs_sub_lt_iff]
   constructor <;> linarith
 
@@ -506,14 +506,14 @@ private theorem detect (L : EscapeLength G) {U : Set G} (hU : 1 ∈ U)
   classical
   by_cases hx : x = 1
   · subst x
-    exact ⟨1, hU, by simp [L.one]⟩
+    exact ⟨1, hU, by simp only [L.one, mul_zero, mul_one, sub_self, norm_zero, Std.le_refl]⟩
   have hex : ∃ n : ℕ, x ^ n ∉ U := by
     by_contra! h
     obtain ⟨n, hn⟩ := exists_nat_gt (1 / L x)
     exact ((div_lt_iff₀ (L.pos _ hx)).mp hn).not_ge (he x n fun j _ => h j)
   let n := Nat.find hex
   have hn : x ^ n ∉ U := Nat.find_spec hex
-  have hn' : n ≠ 0 := fun h => hn (by simpa [h] using hU)
+  have hn' : n ≠ 0 := fun h => hn (by simpa only [h, pow_zero] using hU)
   have hprev (j : ℕ) (hj : j < n) : x ^ j ∈ U := not_not.mp (Nat.find_min hex hj)
   have hlen : (n : ℝ) * L x ≤ 2 := by
     have hb := he x (n - 1) (fun j hj => hprev j (by omega))
@@ -556,7 +556,7 @@ private theorem tests_from_vector [MeasurableSpace G] [BorelSpace G]
       rw [map_sub, ← mul_apply_eq_comp, ← map_mul, ← mul_apply_eq_comp, ← map_mul]
       simp only [map_mul, mul_apply_eq_comp, mul_assoc, inv_mul_cancel_left]
     rw [heq, translation_norm]
-    exact (hb _).trans (mul_le_mul_of_nonneg_left (by simpa [L.inv] using hd w hw g⁻¹) hB.le)
+    exact (hb _).trans (mul_le_mul_of_nonneg_left (by simpa only [L.inv] using hd w hw g⁻¹) hB.le)
   refine ⟨f, ?_, ?_, ?_⟩
   · rw [hg] at hx
     simpa [show φ 1 = ⟪v, v⟫ by simp [φ]] using hx
@@ -674,7 +674,8 @@ private theorem small_powers {C c δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)
   have hn : 1 ≤ (n : ℝ) * c := (inv_le_iff_one_le_mul₀ hc).mp (Nat.le_ceil _)
   have hp : 0 < n := Nat.ceil_pos.mpr (inv_pos.mpr hc)
   let f := fun i : ℕ => ⟪translation μ (g ^ i) v, w⟫
-  have h0 : f 0 = ⟪v, w⟫ := by simp [f]
+  have h0 : f 0 = ⟪v, w⟫ := by simp only [map_pow, pow_zero, ContinuousLinearMap.toLinearMap_one,
+      LinearMap.IsSymmetric.one, LinearMap.IsSymmetric.apply_clm, one_apply_eq_self, f]
   have h1 : f 1 - f 0 = ⟪translation μ g v - v, w⟫ := by
     rw [inner_sub_left, h0]
     simp only [map_pow, pow_one, f]
@@ -726,7 +727,8 @@ private theorem word_estimate {U : Set G} (hU : 1 ∈ U) (f : G → ℂ)
     (l : List G) (hl : (l.map c).sum ≤ m) : l.prod ∈ U ^ 5 := by
   have h : ‖f l.prod - f 1‖ ≤ B * (l.map c).sum ∧ l.prod ∈ U ^ 4 := by
     induction l using List.reverseRecOn with
-    | nil => simp [one_mem_pow hU]
+    | nil => simp only [List.prod_nil, sub_self, norm_zero, List.map_nil, List.sum_nil, mul_zero,
+        Std.le_refl, one_mem_pow hU, and_self]
     | append_singleton l g ih =>
       simp only [List.map_append, List.map_singleton, List.sum_append, List.sum_singleton,
         List.prod_append, List.prod_singleton] at hl ⊢
@@ -1103,7 +1105,7 @@ theorem exists_isTodChain (F₀ : OmegaOne → ℕ → ℕ)
     have := Finset.le_sup (f := fun k ↦ if e α k < α then F (e α k) m else 0)
       (Finset.mem_range.2 (Nat.lt_succ_of_le hm))
     simp only [e] at this hk
-    simpa [hk, hβ] using this
+    simpa only [ge_iff_le, hk, hβ, ↓reduceIte, Nat.succ_eq_add_one] using this
   have hle : ∀ α β, β < α → F β ≤ᶠ[atTop] F α := fun α β hβ ↦ by
     obtain ⟨k, hk⟩ := hlt α β hβ
     exact eventually_atTop.2 ⟨k, fun m hm ↦ (hk m hm).le⟩
@@ -1282,8 +1284,8 @@ theorem exists_le_bound (f : Fin n → ℕ → ℕ) (hσ : ∀ j, Extends (f j) 
       refine ⟨fun i ↦ ?_, fun i ↦ (hpre i).trans (prefix_extend _ _ _ _),
         mem_level_succ hlev j hj, by rw [sum_length_extend, hsum, add_assoc]⟩
       by_cases hij : i = j
-      · subst hij; simpa [extend] using extends_append (hext i)
-      · simpa [extend, Function.update_of_ne hij] using hext i
+      · subst hij; simpa only [extend, Function.update_self] using extends_append (hext i)
+      · simpa only [extend, Function.update_of_ne hij] using hext i
   -- Each step reveals at most one more value of each coordinate, bounded by `L`.
   have hstep : ∀ k j, (path (k + 1) j).length ≤ (path k j).length + 1 ∧
       ((path (k + 1) j).length ≠ (path k j).length → f j (path k j).length ≤ L (path k)) := by
@@ -1291,8 +1293,10 @@ theorem exists_le_bound (f : Fin n → ℕ → ℕ) (hσ : ∀ j, Extends (f j) 
     obtain ⟨i, hi, he⟩ := next_eq (hH _ (inv k).2.1 (inv k).1)
     rw [hsucc, he, length_extend]
     by_cases hji : j = i
-    · subst hji; simpa using hi
-    · simp [hji]
+    · subst hji; simpa only [↓reduceIte, Std.le_refl, ne_eq, Nat.add_eq_left, one_ne_zero,
+        not_false_eq_true, forall_const, true_and] using hi
+    · simp only [hji, ↓reduceIte, le_add_iff_nonneg_right, zero_le, ne_eq, not_true_eq_false,
+        IsEmpty.forall_iff, and_self]
   -- Some coordinate is longer than `p` after `n * p + 1` steps.
   obtain ⟨j, hj⟩ : ∃ j, p < (path (n * p + 1) j).length := by
     by_contra hc
@@ -1310,7 +1314,7 @@ theorem exists_le_bound (f : Fin n → ℕ → ℕ) (hσ : ∀ j, Extends (f j) 
   have hk₀pos : k₀ ≠ 0 := by
     intro h0
     rw [h0] at hk₀p
-    exact absurd (hp j) (by simpa [hpath] using hk₀p)
+    exact absurd (hp j) (by simpa only [not_le, hpath, Function.iterate_zero, id_eq] using hk₀p)
   obtain ⟨k, hk⟩ : ∃ k, k₀ = k + 1 := Nat.exists_eq_succ_of_ne_zero hk₀pos
   rw [hk] at hk₀p hk₀le
   have hkp : (path k j).length ≤ p := not_lt.1 (Nat.find_min hex (show k < k₀ by omega))
@@ -1586,7 +1590,8 @@ theorem product_power (x a : G) (n : ℕ) {δ : ℝ} (hd : δ ≤ D.r)
     have h₂ := (hn a).trans ha
     have hax := (length_pow L.one L.mul a n).trans h₂
     have hx' : L x ≤ D.r := by
-      simpa using D.le_radius hx hd (Nat.succ_pos n : 1 ≤ n + 1)
+      simpa only [Nat.succ_eq_add_one, zero_add,
+          pow_one] using D.le_radius hx hd (Nat.succ_pos n : 1 ≤ n + 1)
     have he : (x * a) ^ (n + 1) * (x ^ (n + 1) * a ^ (n + 1))⁻¹ =
         ((x * a) ^ n * (x ^ n * a ^ n)⁻¹) *
         (x ^ n * (a ^ n * x * (a ^ n)⁻¹ * x⁻¹) * (x ^ n)⁻¹) := by
@@ -1716,7 +1721,7 @@ theorem exists_jumpableL_restrict (hJl : JumpL lo Ξl) {E : Set OmegaOne} (hEΞ 
   obtain ⟨τ', hpre, hτ'⟩ := hJl (pre (lo η) P) fun hc ↦ hfib (hc.mono fun ξ hξ ↦ by
     exact ⟨hEΞ hξ.1, by rw [← hξ.2]; exact extends_pre_self _ _⟩)
   refine ⟨η, hη, τ', hτ', ?_, fun f hf ↦ extends_pre_iff.1 (extends_of_prefix hpre hf)⟩
-  simpa [length_pre] using hpre.length_le
+  simpa only [length_pre] using hpre.length_le
 
 /-- A jumpable upper node fixing the first `Q` values of one tuple of an uncountable set. -/
 theorem exists_jumpable_restrict (hJu : JumpU G Ξu) {E : Set OmegaOne} (hEΞ : E ⊆ Ξu)
@@ -1730,7 +1735,7 @@ theorem exists_jumpable_restrict (hJu : JumpU G Ξu) {E : Set OmegaOne} (hEΞ : 
       exact extends_pre_self _ _⟩)
   refine ⟨ξ, hξ, σ', hσ', fun j ↦ ?_, fun j f hf ↦
     extends_pre_iff.1 (extends_of_prefix (hpre j) hf)⟩
-  simpa [length_pre] using (hpre j).length_le
+  simpa only [length_pre] using (hpre j).length_le
 
 /-- **Jump of the lower node**: one more upward crossing in every coordinate. -/
 theorem stepA [NeZero n] (hJl : JumpL lo Ξl) {τ : List ℕ} {σ : Fin n → List ℕ} {V : Fin n → ℕ}
@@ -1800,7 +1805,7 @@ theorem exists_stII_add [NeZero n] (hJl : JumpL lo Ξl) (hJu : JumpU G Ξu) (hl 
   obtain ⟨τ₀, σ₀, W, h₀⟩ := exists_stII hJl hJu hl hu
   refine ⟨W, fun r ↦ ?_⟩
   induction r with
-  | zero => exact ⟨τ₀, σ₀, by simpa using h₀⟩
+  | zero => exact ⟨τ₀, σ₀, by simpa only [add_zero] using h₀⟩
   | succ r ih =>
     obtain ⟨τ, σ, h⟩ := ih
     obtain ⟨σ', h'⟩ := stepB hJu h
@@ -1861,9 +1866,9 @@ theorem exists_osc_eq (hJ : JumpProp) {F : OmegaOne → ℕ → ℕ} (hF : IsTod
       (fun U hU hUc g ↦ by
         obtain ⟨_, ⟨ξ, hξ, rfl⟩, h⟩ := hF.unbounded _ (not_countable_image haInj hU hUc) g
         exact ⟨ξ, hξ, h⟩)
-      (fun _ ↦ τ) (by simpa [Follows] using hτ)
+      (fun _ ↦ τ) (by simpa only [Follows, forall_const] using hτ)
     refine ⟨σ' 0, hpre 0, fun L ↦ ?_⟩
-    simpa [Jumpable, Follows, Fin.forall_fin_one] using hjump L
+    simpa only [Fin.isValue, sep_and, Follows, Fin.forall_fin_one] using hjump L
   -- A countable dense set of lower functions.
   obtain ⟨η₀, -⟩ : Ξ.Nonempty := nonempty_of_not_countable hΞ
   have hdex : ∀ τ : List ℕ, ∃ η, (∃ ξ ∈ Ξ, Extends (F (a ξ)) τ) →
@@ -2011,7 +2016,7 @@ private theorem limit_div (L : EscapeLength G) {U : Ultrafilter G} (hu : (U : Fi
   have h0 : Tendsto (fun x ↦ (n : ℝ) * L x) (U : Filter G) (𝓝 0) := by
     have hl : Tendsto L (U : Filter G) (𝓝 (L 1)) :=
       L.continuous.continuousAt.mono_left hu
-    simpa [L.one] using hl.const_mul (n : ℝ)
+    simpa only [L.one, mul_zero] using hl.const_mul (n : ℝ)
   apply le_of_tendsto_of_tendsto ht h0
   refine Eventually.of_forall fun x ↦ ?_
   have he : x ^ N x * ((x ^ (N x / n)) ^ n)⁻¹ = x ^ (N x % n) := by
@@ -2545,7 +2550,7 @@ private theorem shortest_freq {z : G} (hz : {x | Commute z x} ∉ 𝓝 (1 : G)) 
   · intro e
     subst y
     have hi : Commute z x⁻¹ := by simpa [A] using hc
-    exact he (by simpa using hi.inv_right)
+    exact he (by simpa only [inv_inv] using hi.inv_right)
   · intro a ha
     by_cases ht : L (y * a) ≤ D.r
     · have hi : Commute z (x⁻¹ * y) := hc
@@ -2565,7 +2570,7 @@ private theorem commute_nhds (z : G) (hz : FlatAt L z) :
   let N (x : G) := ⌊δ / L x⌋₊
   have hN (x : G) : N x * L x ≤ δ := by
     by_cases hx : x = 1
-    · simpa [hx, L.one] using hd.le
+    · simpa only [hx, L.one, mul_zero] using hd.le
     exact (le_div_iff₀ (L.pos x hx)).mp (Nat.floor_le (div_nonneg hd.le (L.nonneg x)))
   obtain ⟨b, hb, hroot⟩ := D.limit_roots hu hz hr hN
   have hsmall : ∀ᶠ x in (U : Filter G), L x < δ / 2 :=
@@ -3005,7 +3010,7 @@ theorem eq_of_updates [DecidableEq I] {N : Type} [TopologicalSpace N] [T2Space G
   let t : Finset I → I → N := fun u i ↦ if i ∈ u then z i else s i
   have hp (u : Finset I) : P (t u) := by
     induction u using Finset.induction_on with
-    | empty => simpa [t] using hs
+    | empty => simpa only [Finset.notMem_empty, ↓reduceIte, t] using hs
     | insert i u _ ih =>
       have hu : t (insert i u) = update (t u) i (z i) := by
         funext j
@@ -3129,14 +3134,14 @@ variable [TopologicalSpace G]
 theorem Strong.tag_onto (h : Strong ε) (s : J → Label) : ∃ x : pattern ε J, tag x = s := by
   choose f hf using h.onto
   let x : pattern ε J := ⟨fun i ↦ f (s i.val.1, s i.val.2), s, fun _ ↦ hf _⟩
-  exact ⟨x, by funext j; simp [tag, x, hf, loop]⟩
+  exact ⟨x, by funext j; simp only [tag, loop, hf, x]⟩
 
 theorem Strong.tag_separates (h : Strong ε) {i j : J}
     (he : ∀ x : pattern ε J, tag x i = tag x j) : i = j := by
   by_contra hne
   obtain ⟨a, b, hab⟩ := exists_pair_ne Label
   obtain ⟨x, hx⟩ := h.tag_onto (fun k ↦ if k = i then a else b)
-  exact hab (by simpa [hx, Ne.symm hne] using he x)
+  exact hab (by simpa only [hx, ↓reduceIte, Ne.symm hne] using he x)
 
 theorem Strong.dense_includeKernel (h : Strong ε) :
     DenseRange (includeKernel (J := J) (ε := ε)) := by

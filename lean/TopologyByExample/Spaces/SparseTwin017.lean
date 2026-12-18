@@ -205,12 +205,12 @@ theorem isOpen_basic (F : Finset (K → Bool)) (G : Finset (ℕ × Bool)) : IsOp
 /-- The complement of a path is open. -/
 theorem isOpen_compl_path (f : K → Bool) : IsOpen (path f)ᶜ := by
   refine fun n hn ↦ ⟨{f}, ∅, ⟨by simpa using hn, by simp⟩, fun m hm ↦ ?_⟩
-  simpa using hm.1 f (Finset.mem_singleton_self f)
+  simpa only [mem_compl_iff] using hm.1 f (Finset.mem_singleton_self f)
 
 /-- Code cylinders are open. -/
 theorem isOpen_cylinder (k : ℕ) (b : Bool) : IsOpen {n : Node | code n k = b} := by
   refine fun n hn ↦ ⟨∅, {(k, b)}, ⟨by simp, by simpa using hn⟩, fun m hm ↦ ?_⟩
-  simpa using hm.2 (k, b) (Finset.mem_singleton_self _)
+  simpa only [mem_ofPred_eq] using hm.2 (k, b) (Finset.mem_singleton_self _)
 
 /-- The tree is totally separated. -/
 theorem totallySeparatedSpace : TotallySeparatedSpace Node := by
@@ -436,7 +436,9 @@ instance : HereditarilyLindelofSpace CantorCocountableExtension := ⟨fun t _ =>
 /-- Every Cantor neighbourhood of a point is uncountable. -/
 theorem not_countable_of_mem_nhds {p : ℕ → Bool} {V : Set (ℕ → Bool)} (hV : V ∈ 𝓝 p) :
     ¬ V.Countable := by
-  have h2 : Cardinal.mk (ℕ → Bool) = Cardinal.continuum := by simp
+  have h2 : Cardinal.mk (ℕ → Bool) = Cardinal.continuum := by simp only [Cardinal.mk_pi,
+      Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat, Cardinal.prod_const,
+      Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
   intro hVc
   obtain ⟨t, ⟨x, n, rfl⟩, hpt, htV⟩ :=
     (PiNat.isTopologicalBasis_cylinders fun _ : ℕ => Bool).mem_nhds_iff.1 hV
@@ -613,12 +615,13 @@ theorem isTopologicalBasis : IsTopologicalBasis (range baseMap) := by
 /-- The index type of the basis has cardinality at most `𝔠`. -/
 theorem mkDomain : #((ℕ × ℝ) ⊕ (ℕ × (ℕ → ℕ × ℝ))) ≤ 𝔠 := by
   have h1 : #(ℕ × ℝ) = 𝔠 := by
-    simp [mk_prod, mk_real, aleph0_le_continuum]
+    simp only [mk_prod, lift_eq_id, mk_eq_aleph0, id_eq, mk_real, aleph0_le_continuum,
+        aleph0_mul_eq]
   have h2 : #(ℕ → ℕ × ℝ) = 𝔠 := by
     rw [← power_def, h1]
-    simp [continuum_power_aleph0]
+    simp only [mk_eq_aleph0, continuum_power_aleph0]
   have h3 : #(ℕ × (ℕ → ℕ × ℝ)) = 𝔠 := by
-    simp [mk_prod, h2, aleph0_le_continuum]
+    simp only [mk_prod, lift_eq_id, mk_eq_aleph0, id_eq, h2, aleph0_le_continuum, aleph0_mul_eq]
   rw [mk_sum, lift_id, lift_id, h1, h3, add_eq_self aleph0_le_continuum]
 
 instance : WeightAtMostContinuum CocountableLevelsSpace :=
@@ -820,7 +823,7 @@ theorem mk_node : #Node = 𝔠 := by
     rw [← mk_real]
     refine mk_le_of_injective (f := fun r : ℝ => (⟨r, w₀, fun _ => false, fun _ _ => rfl⟩ : Node))
       fun r r' h => ?_
-    simpa using congrArg Node.lab h
+    simpa only using congrArg Node.lab h
 
 /-- The nodes of the tree labelled `0` lying on the branch `b`. -/
 def branch (b : Lvl → Bool) : Set Node := {x | x.lab = 0 ∧ ∀ v < x.len, x.code v = b v}
@@ -1073,7 +1076,7 @@ variable (I M : Type*) [Group M]
 /-- The subgroup of `I → M` of the elements with countable support. -/
 def sigmaProduct : Subgroup (I → M) where
   carrier := {x | (mulSupport x).Countable}
-  one_mem' := by simp
+  one_mem' := by simp only [mem_ofPred_eq, mulSupport_one, countable_empty]
   mul_mem' := fun hx hy => (hx.union hy).mono (mulSupport_mul _ _)
   inv_mem' := fun {x} hx => by
     change (mulSupport x⁻¹).Countable
@@ -1115,11 +1118,11 @@ noncomputable def padFun (J : Set I) (y : J → M) : I → M :=
 
 /-- `padFun J y` agrees with `y` on `J`. -/
 theorem padFun_of_mem {J : Set I} (y : J → M) {i : I} (h : i ∈ J) : padFun J y i = y ⟨i, h⟩ := by
-  simp [padFun, h]
+  simp only [padFun, h, ↓reduceDIte]
 
 /-- `padFun J y` is `1` off `J`. -/
 theorem padFun_of_notMem {J : Set I} (y : J → M) {i : I} (h : i ∉ J) : padFun J y i = 1 := by
-  simp [padFun, h]
+  simp only [padFun, h, ↓reduceDIte]
 
 /-- The support of `padFun J y` lies in `J`. -/
 theorem padFun_support_subset (J : Set I) (y : J → M) : {i | padFun J y i ≠ 1} ⊆ J :=
@@ -1244,7 +1247,7 @@ instance countablyTightSpace_sigmaProduct [SecondCountableTopology M] :
   have hbox (S : Set I) (F : Finset (I × Set M)) (hF : F ∈ Φ S) : IsOpen (box F) := by
     have : box F = ⋂ p ∈ F, (fun y : sigmaProduct I M => y.val p.1) ⁻¹' p.2 := by
       ext y
-      simp [box]
+      simp only [Prod.forall, mem_ofPred_eq, mem_iInter, mem_preimage, box]
     rw [this]
     exact isOpen_biInter_finset fun p hp =>
       (hb.isOpen (hF p hp).2).preimage ((continuous_apply p.1).comp continuous_subtypeVal)
@@ -1687,9 +1690,9 @@ theorem exists_ne_mem_of_isOpen {U : Set Space} (hU : IsOpen U) {x : Space} (hx 
   have hyN : y N ≠ x N := by
     intro h
     have := congrFun h 0
-    simp [y] at this
+    simp only [↓reduceIte, Bool.not_eq_eq_eq_not, Bool.eq_not_self, y] at this
   refine ⟨y, hCU (hN x y (fun i hi => ?_) hxC), fun h => hyN (h ▸ rfl)⟩
-  simp [y, Nat.ne_of_lt hi]
+  simp only [Nat.ne_of_lt hi, ↓reduceIte, y]
 
 end TopologyByExample.VanMillEberlein
 

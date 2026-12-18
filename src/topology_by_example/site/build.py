@@ -18,6 +18,7 @@ import math
 import os
 import re
 import shutil
+import threading
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -27,7 +28,7 @@ from urllib.parse import urlsplit
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
 from markupsafe import Markup, escape
 
-from .. import REPO_ROOT, SOURCES_DIR
+from .. import REPO_ROOT, SOURCES_DIR, _query
 from ..journal import JournalPaper, discover_journal_papers
 from ..content import space_requirements
 from ..content import (
@@ -77,12 +78,22 @@ from .check import PageScan, check_output, scan_text
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
+from . import native
+from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS
 from .lean_pages import (COMPACT_PREFIX, LIBRARY, ROLES, Decl, Module, compact_module,
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
 from .render import EXCLUDED, Renderer, SiteError, math_html, notation_html, notation_text, plain_text
 from ..yaml_load import safe_load_yaml
+
+#: Highlight Lean code with the Rust port of :func:`.lean_pages.highlight`'s fast path (the Python
+#: one is kept as its reference: ``tests/test_native_site.py`` compares the two).
+NATIVE_HIGHLIGHT = True
+
+#: Whether the Rust renderer renders the Lean module pages (:mod:`.native`), which
+#: ``tests/test_site_data.py`` compares with the pages Jinja renders. Read when the site is made.
+NATIVE_LEAN_PAGES = True
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -167,9 +178,13 @@ NAV_GROUPS = (
     ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
                  ("find.html", "Find & query", None),
                  ("query-guide/index.html", "Query handbook", None))),
+    ("Progress", (("problems/bounds.html", "Bounds", "bounds"),
+                  ("problems/leaderboard.html", "Leaderboard", "leaderboard"),
+                  ("problems/index.html", "Open problems", "problem"),
+                  ("problems/resolved/index.html", "Resolved log", "resolved"),
+                  ("problems/faq.html", "Agent FAQ", "faq"))),
     ("Research", (("journal/index.html", "Journal", "journal"),
                   ("monographs/index.html", "Monographs", "slice"),
-                  ("problems/index.html", "Open problems", "problem"),
                   ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
                ("errata.html", "Errata", None))),
@@ -687,6 +702,29 @@ class Site:
             load_open_problems_catalogue(cat_path, sol_path, self.repo_root)
             if cat_path is not None else None
         )
+        from ..scoring import (
+            DEFAULT_BOUNTIES_REL,
+            DEFAULT_CATALOGUE_BOUNTIES_REL,
+            DEFAULT_ROW_AWARDS_REL,
+            DEFAULT_SNAPSHOTS_REL,
+            load_bounties,
+            load_bounds_history,
+            load_catalogue_bounties,
+            load_row_awards,
+            resolve_all_bounties,
+        )
+        if self.catalogue is not None:
+            self.bounds_history = load_bounds_history(self.repo_root / DEFAULT_SNAPSHOTS_REL)
+            standalone_b = load_bounties(self.repo_root / DEFAULT_BOUNTIES_REL)
+            b_since, cat_b = load_catalogue_bounties(self.repo_root / DEFAULT_CATALOGUE_BOUNTIES_REL)
+            self.bounties = resolve_all_bounties(
+                self.catalogue, standalone_b, cat_b, bounty_since=b_since
+            )
+            self.row_awards = load_row_awards(self.repo_root / DEFAULT_ROW_AWARDS_REL)
+        else:
+            self.bounds_history = []
+            self.bounties = []
+            self.row_awards = []
         self.mathlib_decls = {}
         if sources.refs is not None and sources.refs.mathlib_crosswalk is not None:
             from ..content import mathlib_declarations
@@ -717,7 +755,10 @@ class Site:
         self._resolve_lean_links()
         if not config.full_lean_pages:
             self._compact_lean_modules()
-        # Only a module's own page shows its proofs: each is read again when that page renders.
+        # Only a module's own page shows its proofs: each is read again when that page renders
+        # (the native renderer keeps them, for it renders the module pages here).
+        if NATIVE_LEAN_PAGES and self.lean_modules:
+            self._native_lean_proofs = native.lean_proofs(self)
         for m in self.lean_modules:
             m.release_proofs()
 
@@ -746,7 +787,8 @@ class Site:
         template environment, which :meth:`__setstate__` makes afresh."""
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
-                  "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache"):
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
+                  "_native_lean_proofs", "_native_highlighter", "_cleanup"):
             state.pop(k, None)
         return state
 
@@ -826,11 +868,15 @@ class Site:
         self._theorem_sets: dict[tuple[str, ...], tuple[str, ...]] = {}
         self._results: dict[str, dict[int, Any]] = {}
         self._sparse_status: dict[str, dict] = {}
+        all_digest = None  # input_digest(self.all), for every sparse study
         for sid, s in sorted(full.slices.items()):
             sparse_refutations = None
             if s.sparse is not None:
-                from ..sparse_studies import check_sparse, conditional_refutations, proof_problems, sparse_status
-                bad = proof_problems(self.all, s, self.lean_dir)
+                from ..sparse_studies import (check_sparse, conditional_refutations, input_digest, proof_problems,
+                                              sparse_status)
+                if all_digest is None:
+                    all_digest = input_digest(self.all)
+                bad = proof_problems(self.all, s, self.lean_dir, all_digest)
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
                 report = check_sparse(full, s, lean_dir=self.lean_dir, prechecked_problems=bad)
@@ -1413,9 +1459,15 @@ class Site:
 
     def spaces_with_fact(self, pid: str, value: bool) -> list[Cell]:
         """The listed spaces whose Facts section lists the secondary property ``pid`` with ``value``."""
-        want = "true" if value else "false"
-        return [x for sid in self.space_order for x in self.listed_facts.get(sid, [])
-                if x.property == pid and x.value == want]
+        return self._spaces_with_fact.get((pid, "true" if value else "false"), [])
+
+    @functools.cached_property
+    def _spaces_with_fact(self) -> dict[tuple[str, str], list[Cell]]:
+        out: dict[tuple[str, str], list[Cell]] = {}
+        for sid in self.space_order:
+            for x in self.listed_facts.get(sid, []):
+                out.setdefault((x.property, x.value), []).append(x)
+        return out
 
     @staticmethod
     def _space_order(c: Content) -> list[str]:
@@ -2316,13 +2368,17 @@ class Site:
         return ([self._item("condition", cid, True) for _, cid in t.conditions]
                 + [self._item("property", p, v) for p, v in t.hypotheses])
 
+    @functools.cached_property
+    def _characterisations(self) -> list[Theorem]:
+        return [t for t in self.sorted_theorems() if t.kind == "characterisation"]
+
     def characterisations_of(self, sid: str, root: str) -> list[tuple[str, Markup]]:
         """The characterisations this build shows that list the space, each as (theorem id, a
         sentence: "Every space that has at most one point is homeomorphic to this space or to the
         empty space")."""
         out = []
-        for t in self.sorted_theorems():
-            if t.kind != "characterisation" or sid not in t.spaces:
+        for t in self._characterisations:
+            if sid not in t.spaces:
                 continue
             others = [Markup("this space")] + [self.space_subject_link(s, root) for s in t.spaces if s != sid]
             out.append((t.id, Markup("Every space that {} is homeomorphic to {}.").format(
@@ -2994,7 +3050,23 @@ class Site:
         return res
 
     def lean_code(self, code: str, root: str, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
+        if NATIVE_HIGHLIGHT:
+            out = self._native_highlighter.highlight(code, root, namespace, list(opens), self_href)
+            if out is not None:
+                return Markup(out)
         return highlight(code, self.lean_resolver(root), namespace, opens, self_href)
+
+    @functools.cached_property
+    def _native_highlighter(self):
+        """The Rust port of :func:`highlight`'s fast path, with :meth:`_lean_lookup`'s tables:
+        each of our declarations' page and fragment, and each Mathlib declaration's URL."""
+        decls = {name: m.page + "#" + fragment(d.anchor) for name, (m, d) in self.lean_decl.items()}
+        mathlib = {}
+        for name, hit in self.mathlib_decls.items():
+            url = self.mathlib_module_url(hit.module)
+            if url:
+                mathlib[name] = url
+        return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS), decls, mathlib)
 
     def lean_doc(self, text: str, root: str, namespace: str = "", opens: tuple[str, ...] = (), top: bool = False) -> Markup:
         """A Lean docstring as prose: Markdown, mathematics typeset, identifiers in code linked.
@@ -3928,12 +4000,30 @@ class Site:
                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
                 "problem": self.c.open_problems, "family": self.c.families}[kind]
 
+    @staticmethod
+    def nav_is_here(item: dict[str, Any], page_path: str) -> bool:
+        """True when ``page_path`` belongs to sidebar item ``item``."""
+        path = item["path"]
+        kind = item.get("kind")
+        if kind in ("bounds", "leaderboard", "faq"):
+            return page_path == path
+        if kind == "resolved":
+            return page_path.startswith("problems/resolved/")
+        if kind == "problem":
+            if not page_path.startswith("problems/"):
+                return False
+            if page_path in ("problems/bounds.html", "problems/leaderboard.html", "problems/faq.html"):
+                return False
+            return not page_path.startswith("problems/resolved/")
+        return page_path.split("/")[0] == item["section"]
+
     @functools.cached_property
     def nav_groups(self) -> list[tuple[str, list[dict]]]:
         """The sidebar (``NAV_GROUPS``): per group, its destinations, each with its page, label,
         section (the first component of the pages that belong to it), count and, for the studies,
         each study as a child (page, name)."""
         out = []
+        catalogue_only = {"bounds", "leaderboard", "resolved", "faq"}
         for heading, items in NAV_GROUPS:
             xs = []
             for path, label, kind in items:
@@ -3943,6 +4033,8 @@ class Site:
                     continue
                 if kind == "journal" and not self.journal_papers:
                     continue
+                if kind in catalogue_only and self.catalogue is None:
+                    continue
                 if kind == "journal":
                     children = [(p.page_href, f"{p.id}: {p.short_title}") for p in self.journal_papers_newest_first]
                 elif kind == "slice":
@@ -3951,12 +4043,6 @@ class Site:
                     else:
                         children = [(self.href("slice", s), self.name("slice", s))
                                     for s in self.study_order(self.c.slices)]
-                elif kind == "problem" and self.catalogue is not None:
-                    children = [
-                        ("problems/leaderboard.html", "Leaderboard"),
-                        ("problems/resolved/index.html", "Resolved log"),
-                        ("problems/faq.html", "Agent FAQ"),
-                    ]
                 elif path == "query-guide/index.html":
                     children = [
                         ("query-guide/tutorial.html", "1. Tutorial"),
@@ -3966,15 +4052,26 @@ class Site:
                     ]
                 else:
                     children = []
-                count = (len(self.journal_papers) if kind == "journal" else
-                         (len(self.monographs) if self.monographs else len(self.c.slices))
-                         if kind == "slice" else
-                         (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
-                          else (len(self.src.bibliography) if kind == "bibliography" and self.src.bibliography
-                                else (len(self._table(kind)) if kind and kind != "bibliography" else None))))
-                xs.append({"path": path, "label": label, "section": path.split("/")[0],
+                if kind == "journal":
+                    count = len(self.journal_papers)
+                elif kind == "slice":
+                    count = len(self.monographs) if self.monographs else len(self.c.slices)
+                elif kind == "problem":
+                    count = self.catalogue.open_count if self.catalogue is not None else len(self._table(kind))
+                elif kind == "resolved":
+                    count = self.catalogue.solved_count if self.catalogue is not None else None
+                elif kind in ("bounds", "leaderboard", "faq"):
+                    count = None
+                elif kind == "bibliography":
+                    count = len(self.src.bibliography) if self.src.bibliography else None
+                elif kind:
+                    count = len(self._table(kind))
+                else:
+                    count = None
+                xs.append({"path": path, "label": label, "kind": kind, "section": path.split("/")[0],
                            "count": count, "children": children})
-            out.append((heading, xs))
+            if xs:
+                out.append((heading, xs))
         return out
 
     @functools.cached_property
@@ -4042,6 +4139,20 @@ class Site:
         """The listed spaces built from others by a construction, in the order of the spaces list."""
         return [s for s in self.space_order if self.c.spaces[s].operator]
 
+    @functools.cached_property
+    def _near_spaces(self) -> dict[str, list[tuple[int, str]]]:
+        """For each listed space with every main value known, the listed spaces (as (position in
+        the spaces list, id)) whose main values differ from its in at most ``SIMILAR_MAX_DIFF``
+        properties: the candidates :meth:`similar_spaces` examines."""
+        order = self.space_order
+        codes: dict[str, int] = {}
+        rows = []
+        for s in order:
+            vals = [self.cell[(s, p)].value for p in self.property_order]
+            rows.append(None if "unknown" in vals else bytes(codes.setdefault(v, len(codes)) for v in vals))
+        near = _query.near_rows(rows, SIMILAR_MAX_DIFF)
+        return {s: [(j, order[j]) for j, _ in near[i]] for i, s in enumerate(order) if rows[i] is not None}
+
     def similar_spaces(self, sid: str) -> list[tuple[str, list[tuple[str, str]]]]:
         """The spaces most like ``sid``: those whose values of the main properties differ from its
         values in at most ``SIMILAR_MAX_DIFF`` properties, fewest differences first (then in the
@@ -4054,7 +4165,10 @@ class Site:
             return []
         out = []
         siblings = set(self.siblings(sid))  # compared on the family's page already
-        for i, o in enumerate(self.space_order):
+        near = self._near_spaces.get(sid)
+        if near is None:  # not in the spaces list: compare with every listed space
+            near = list(enumerate(self.space_order))
+        for i, o in near:
             if o == sid or o in siblings:
                 continue
             if any(self.cell[(o, p)].value == "unknown" for p in props):
@@ -4134,13 +4248,16 @@ class Site:
                         "a": [paper.id, paper.short_title, paper.slug, paper.domain,
                               *paper.open_problems, *(c.name for c in paper.contributors)]})
         if self.catalogue is not None:
-            out.append({"k": "Open problems", "n": "Open problems leaderboard",
-                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings"]})
-            out.append({"k": "Open problems", "n": "Verified resolutions log",
+            out.append({"k": "Progress", "n": "Leaderboard",
+                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings", "points"]})
+            out.append({"k": "Progress", "n": "Combinatorial bounds",
+                        "h": "problems/bounds.html",
+                        "a": ["bounds", "bounties", "progress", "obstructions", "row scoring", "dag"]})
+            out.append({"k": "Progress", "n": "Verified resolutions log",
                         "h": "problems/resolved/index.html",
                         "a": ["resolved", "resolutions", "solved", "log", "proofs"]})
-            out.append({"k": "Open problems", "n": "Agent FAQ: proving open problems",
-                        "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem"]})
+            out.append({"k": "Progress", "n": "Agent FAQ: contributing proofs & closing bounds",
+                        "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem", "bounds"]})
             for dom, label, _, _, _, _ in self.catalogue_domains():
                 out.append({"k": "Open problems domain", "n": notation_text(label),
                             "h": f"problems/domain/{dom}.html", "a": [dom]})
@@ -4245,6 +4362,212 @@ class Site:
     difficulty_descriptions = DIFFICULTY_DESCRIPTIONS
     tier_descriptions = TIER_DESCRIPTIONS
     problem_points = staticmethod(problem_points)
+
+    @property
+    def latest_bounds_snapshot(self):
+        return self.bounds_history[-1] if self.bounds_history else None
+
+    @functools.cached_property
+    def bounty_by_id(self):
+        return {b.id: b for b in self.bounties}
+
+    @property
+    def open_bounties(self):
+        return [b for b in self.bounties if b.status in ("open", "half_claimed")]
+
+    @property
+    def featured_bounties(self):
+        """Standalone study-sink bounties plus all open/half-claimed Tier S & Tier A bounties."""
+        return [
+            b
+            for b in self.open_bounties
+            if b.is_standalone or b.tier in ("S", "A")
+        ]
+
+    @property
+    def bounty_summary_by_study(self):
+        """Aggregate open/half-claimed bounties by study slice (plus main-68 / other)."""
+        groups: dict[str, dict[str, Any]] = {}
+        for b in self.open_bounties:
+            valid_study = b.study if (b.study and b.study in self.c.slices) else None
+            key = valid_study if valid_study else ("__main__" if b.in_main else "__other__")
+            g = groups.setdefault(
+                key,
+                {
+                    "key": key,
+                    "study": valid_study,
+                    "priority": b.priority_study if valid_study else False,
+                    "count": 0,
+                    "points": 0,
+                    "tier_sa": 0,
+                    "standalone": 0,
+                    "bounties": [],
+                },
+            )
+            g["count"] += 1
+            g["points"] += b.remaining_points
+            if b.tier in ("S", "A"):
+                g["tier_sa"] += 1
+            if b.is_standalone:
+                g["standalone"] += 1
+            g["bounties"].append(b)
+        return sorted(groups.values(), key=lambda g: (-g["points"], -g["count"], g["key"]))
+
+    @property
+    def total_open_bounty_points(self) -> int:
+        return sum(b.remaining_points for b in self.open_bounties)
+
+    @property
+    def scoring_points_per_bit(self) -> int:
+        from ..scoring import POINTS_PER_BIT
+        return POINTS_PER_BIT
+
+    @property
+    def scoring_cooldown_days(self) -> int:
+        from ..scoring import NEW_PROPERTY_COOLDOWN_DAYS
+        return NEW_PROPERTY_COOLDOWN_DAYS
+
+    def unified_leaderboard(self):
+        from ..scoring import compute_unified_leaderboard
+        return compute_unified_leaderboard(self.catalogue, self.row_awards, self.bounties)
+
+    def unified_model_leaderboard(self):
+        from ..scoring import compute_unified_model_leaderboard
+        return compute_unified_model_leaderboard(self.catalogue, self.row_awards, self.bounties)
+
+    def bounties_for_study(self, sid: str):
+        return [b for b in self.bounties if b.study == sid and b.status in ("open", "half_claimed")]
+
+    @property
+    def open_problem_bounty_pool(self) -> int:
+        if self.catalogue is None:
+            return 0
+        return sum(p.remaining_points for p in self.catalogue.problems if not p.is_solved)
+
+    def study_progress_rows(self) -> list[dict[str, Any]]:
+        """Per-study combinatorial bounds summary for the Bounds page."""
+        latest = self.latest_bounds_snapshot
+        if latest is None:
+            return []
+        out: list[dict[str, Any]] = []
+        for sid in self.study_order(self.c.slices):
+            sb = latest.studies.get(sid)
+            if sb is None:
+                continue
+            pct = (
+                100.0
+                if sb.log2_u_zfc_eff <= 0
+                else min(100.0, max(0.0, 100.0 * sb.log2_l_zfc / sb.log2_u_zfc_eff))
+            )
+            out.append(
+                {
+                    "sid": sid,
+                    "sb": sb,
+                    "progress_pct": round(pct, 1),
+                }
+            )
+        return out
+
+    @staticmethod
+    def compact_num(n: float | int) -> Markup:
+        val = float(n)
+        if val >= 1e12:
+            mant, exp = f"{val:.2e}".split("e")
+            return Markup(f"{mant} × 10<sup>{int(exp)}</sup>")
+        if val >= 1e9:
+            return Markup(f"{val / 1e9:.2f}B")
+        if val >= 1e6:
+            return Markup(f"{val / 1e6:.2f}M")
+        if val >= 1e4:
+            return Markup(f"{val:,.0f}")
+        return Markup(f"{int(round(val)):,}")
+
+    @staticmethod
+    def _compact_plain(n: float | int) -> str:
+        val = float(n)
+        if val >= 1e12:
+            mant, exp = f"{val:.2e}".split("e")
+            return f"{mant} × 10^{int(exp)}"
+        if val >= 1e9:
+            return f"{val / 1e9:.2f}B"
+        if val >= 1e6:
+            return f"{val / 1e6:.2f}M"
+        if val >= 1e4:
+            return f"{val:,.0f}"
+        return f"{int(round(val)):,}"
+
+    def bounds_svg(self, scope: str = "all", title: str | None = None) -> Markup:
+        from ..scoring import render_bounds_svg
+        snaps_sb: list[tuple[Any, Any]] = []
+        for snap in self.bounds_history:
+            if scope == "main":
+                sb = snap.main
+            elif scope == "all":
+                sb = snap.all_props
+            else:
+                sb = snap.studies.get(scope)
+            if sb is not None:
+                snaps_sb.append((snap, sb))
+        if not snaps_sb:
+            return Markup("")
+        pts = [(snap.date, f"{snap.date} ({snap.label})", sb) for snap, sb in snaps_sb]
+        chart_title = title or (
+            "All tracked properties — combinatorial bounds over time"
+            if scope == "all"
+            else ("Core property subset (main) — combinatorial bounds over time" if scope == "main"
+                  else f"{self.plain('slice', scope)} — bounds over time")
+        )
+        h = 330 if scope in ("main", "all") else 260
+        svg_html = render_bounds_svg(pts, title=chart_title, width=820, height=h)
+        if len(snaps_sb) < 2:
+            return Markup(svg_html)
+
+        target_n_props = max(sb.n_props for _, sb in snaps_sb)
+        js_points = []
+        for snap, sb in snaps_sb:
+            pad = max(0, target_n_props - sb.n_props)
+            js_points.append(
+                {
+                    "ts": snap.effective_timestamp,
+                    "label": snap.label,
+                    "n": sb.n_props,
+                    "pad": pad,
+                    "uZfc": round(sb.log2_u_zfc + pad, 4),
+                    "uEff": round(sb.log2_u_zfc_eff + pad, 4),
+                    "uCons": round(sb.log2_u_cons_eff + pad, 4),
+                    "lZfc": round(sb.log2_l_zfc, 4),
+                    "uRaw": self._compact_plain(sb.u_zfc_eff),
+                    "lRaw": self._compact_plain(sb.l_zfc_eff),
+                    "gap": round(max(0.0, (sb.log2_u_zfc_eff + pad) - sb.log2_l_zfc), 4),
+                }
+            )
+        payload = {
+            "title": chart_title,
+            "width": 820,
+            "height": h,
+            "targetN": target_n_props,
+            "points": js_points,
+        }
+        json_str = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
+        return Markup(
+            '<div class="bounds-interactive" data-bounds-chart>'
+            '<div class="bounds-toolbar" hidden>'
+            '<div class="bounds-presets" role="group" aria-label="Time range">'
+            '<button type="button" data-range="all" class="is-active">All</button>'
+            '<button type="button" data-range="7d">7d</button>'
+            '<button type="button" data-range="48h">48h</button>'
+            '<button type="button" data-range="24h">24h</button>'
+            '</div>'
+            '<span class="bounds-range-label">Drag on chart to zoom · UTC</span>'
+            '<button type="button" class="bounds-reset" hidden>Reset zoom</button>'
+            '</div>'
+            '<div class="bounds-stage">'
+            f'{svg_html}'
+            '<div class="bounds-tooltip" hidden></div>'
+            '</div>'
+            f'<script type="application/json" class="bounds-chart-data">{json_str}</script>'
+            '</div>'
+        )
 
     def catalogue_domains(self) -> list[tuple[str, str, int, int, int, int]]:
         """Each domain in ``self.catalogue`` as ``(slug, label, total, open, solved, tier_s)``,
@@ -4462,9 +4785,23 @@ class Site:
         return [s for s in sorted(self.c.slices.values(), key=lambda s: s.id) if pid in s.properties]
 
     def theorems_for_property(self, pid: str) -> list[Theorem]:
-        return [t for t in self.sorted_theorems() if pid in t.properties()]
+        return self._theorems_by_property.get(pid, [])
+
+    @functools.cached_property
+    def _theorems_by_property(self) -> dict[str, list[Theorem]]:
+        out: dict[str, list[Theorem]] = {}
+        for t in self.sorted_theorems():
+            for p in t.properties():
+                out.setdefault(p, []).append(t)
+        return out
 
     def sorted_theorems(self) -> list[Theorem]:
+        """Every theorem: the implications first, then by operator and id (one list, shared:
+        not to be changed)."""
+        return self._sorted_theorems
+
+    @functools.cached_property
+    def _sorted_theorems(self) -> list[Theorem]:
         return sorted(self.c.theorems.values(), key=lambda t: (t.kind != "implication", t.operator or "", t.id))
 
     @functools.cached_property
@@ -5274,6 +5611,7 @@ class Site:
                                   functools.partial(dict, mono=mono)))
         if self.catalogue is not None:
             specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
+            specs.append(("problems/bounds.html", "problems_bounds.html", dict))
             specs.append(("problems/faq.html", "problems_faq.html", dict))
             res_pages = self.resolved_log_pages()
             total_res_pages = len(res_pages)
@@ -5307,9 +5645,29 @@ class Site:
                 specs.append((mod.page, "lean_module.html", functools.partial(dict, module=mod)))
         return specs
 
+    def python_page_specs(self) -> list[tuple[str, str, Any]]:
+        """The pages Jinja renders here: :meth:`page_specs` but those of :meth:`build_native_pages`."""
+        specs = self.page_specs()
+        if self.__dict__.get("_native_lean_proofs") is not None:
+            specs = [s for s in specs if s[1] != "lean_module.html"]
+        return specs
+
+    def build_native_pages(self) -> None:
+        """Render, write and scan the pages the Rust renderer renders (:mod:`.native`)."""
+        if self.__dict__.get("_native_lean_proofs") is None:
+            return
+        assert self._staging is not None, "prepare_output() comes before rendering"
+        for path, scan in native.render_lean_pages(self, self._staging, self._scan_resources).items():
+            if path in self.scans:
+                raise SiteError(f"two pages at {path}")
+            if scan is None:
+                scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+            self.scans[path] = scan
+
     def build_pages(self) -> None:
-        for path, template, args in self.page_specs():
+        for path, template, args in self.python_page_specs():
             self.render(path, template, **args())
+        self.build_native_pages()
 
     def prepare_output(self, scan_resources: bool = False) -> None:
         """Check that the output directory may be replaced, and start a fresh staging directory
@@ -5396,10 +5754,25 @@ class Site:
                 "\n".join(all_bib_parts), encoding="utf-8"
             )
         if final.exists():
-            shutil.rmtree(final)
-        out.rename(final)
+            # the previous output is moved aside and deleted while the build goes on (its check):
+            # :meth:`finish_cleanup` waits for that
+            previous = final.with_name(f".{final.name}.previous")
+            if previous.exists():
+                shutil.rmtree(previous)
+            final.rename(previous)
+            out.rename(final)
+            self._cleanup = threading.Thread(target=shutil.rmtree, args=(previous,), kwargs={"ignore_errors": True})
+            self._cleanup.start()
+        else:
+            out.rename(final)
         self._staging = None
         return written
+
+    def finish_cleanup(self) -> None:
+        """Wait for the previous output, which :meth:`write` replaced, to be deleted."""
+        t = self.__dict__.pop("_cleanup", None)
+        if t is not None:
+            t.join()
 
 
 SEARCH_INDEX = "static/search-index.js"
@@ -5588,12 +5961,16 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             site.build_pages()
         else:
             parallel.render_pages(site, jobs)
+            site.build_native_pages()
         pages = site.write()
     except BaseException:
         site.discard_output()
         raise
     # every page was scanned as it was rendered: the check only resolves the links
-    check = check_output(site.out, site.scans, scan_resources)
+    try:
+        check = check_output(site.out, site.scans, scan_resources)
+    finally:
+        site.finish_cleanup()
     if check.problems:
         raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
     if use_cache and resolved_cache is not None:

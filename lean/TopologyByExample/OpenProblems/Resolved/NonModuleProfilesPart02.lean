@@ -285,17 +285,17 @@ private lemma rationalComb_isMeagre : IsMeagre (univ : Set RationalComb) := by
                by linarith [min_le_right (1 : ℝ) (p.val.2 + ε / 2)]⟩
       let x : ℝ := if p.val.1 = 0 then min (ε / 2) 1 else p.val.1
       have hxpos : 0 < x := by
-        dsimp [x]
+        dsimp only [x]
         split_ifs with h0
         · exact lt_min (half_pos hεpos) zero_lt_one
         · exact lt_of_le_of_ne p.property.1.1 (Ne.symm h0)
       have hx1 : x ≤ 1 := by
-        dsimp [x]
+        dsimp only [x]
         split_ifs
         · exact min_le_right _ _
         · exact p.property.1.2
       have hxdiff : |x - p.val.1| < ε := by
-        dsimp [x]
+        dsimp only [x]
         split_ifs with h0
         · rw [h0, sub_zero, abs_of_pos (lt_min (half_pos hεpos) zero_lt_one)]
           exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hεpos)
@@ -304,8 +304,8 @@ private lemma rationalComb_isMeagre : IsMeagre (univ : Set RationalComb) := by
       have hp'W : p'.val ∈ W := by
         apply hεsub
         rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
-        exact ⟨by simpa [p', Real.dist_eq] using hxdiff,
-          by simpa [p', Real.dist_eq] using hrdiff.trans (half_lt_self hεpos)⟩
+        exact ⟨by simpa only [Real.dist_eq, p'] using hxdiff,
+          by simpa only [Real.dist_eq, p'] using hrdiff.trans (half_lt_self hεpos)⟩
       exact ⟨p', hWeq ▸ hp'W, ne_of_gt hxpos⟩
     | some q =>
       have hlo : max 0 (p.val.2 - ε) < min 1 (p.val.2 + ε) := by
@@ -351,7 +351,7 @@ private lemma rationalComb_not_baireSpace : ¬ BaireSpace RationalComb := by
   have hne : Nonempty RationalComb :=
     ⟨⟨(0, 0), rationalComb_spine_mem 0 ⟨le_rfl, zero_le_one⟩⟩⟩
   have hres : (∅ : Set RationalComb) ∈ residual RationalComb := by
-    simpa [IsMeagre] using rationalComb_isMeagre
+    simpa only [IsMeagre, compl_univ] using rationalComb_isMeagre
   have hdense : Dense (∅ : Set RationalComb) := dense_of_mem_residual hres
   exact Set.not_nonempty_empty hdense.nonempty
 
@@ -362,23 +362,23 @@ private lemma rationalComb_not_pseudocompactSpace : ¬ PseudocompactSpace Ration
   have hy_irr_lt1 : y_irr < 1 := by
     have hsq : Real.sqrt 2 < 2 := by
       rw [Real.sqrt_lt' (by norm_num)]; norm_num
-    dsimp [y_irr]; linarith
+    dsimp only [y_irr]; linarith
   have hy_irr_not_rat : ∀ q : ℚ, (q : ℝ) ≠ y_irr := by
     intro q hq
     apply irrational_sqrt_two
     refine ⟨2 * q, ?_⟩
     push_cast
-    dsimp [y_irr] at hq
+    dsimp only [y_irr] at hq
     linarith
   let denom : RationalComb → ℝ := fun p => (p.val.1 - 1) ^ 2 + (p.val.2 - y_irr) ^ 2
   have hdenom_pos : ∀ p : RationalComb, 0 < denom p := by
     intro p
-    have hnn : 0 ≤ denom p := by dsimp [denom]; positivity
+    have hnn : 0 ≤ denom p := by dsimp only [denom]; positivity
     refine lt_of_le_of_ne hnn (fun h => ?_)
     have h1 : (p.val.1 - 1) ^ 2 = 0 := by
-      dsimp [denom] at h; nlinarith [sq_nonneg (p.val.2 - y_irr)]
+      dsimp only [denom] at h; nlinarith [sq_nonneg (p.val.2 - y_irr)]
     have h2 : (p.val.2 - y_irr) ^ 2 = 0 := by
-      dsimp [denom] at h; nlinarith [sq_nonneg (p.val.1 - 1)]
+      dsimp only [denom] at h; nlinarith [sq_nonneg (p.val.1 - 1)]
     have hp1 : p.val.1 = 1 := sub_eq_zero.mp (sq_eq_zero_iff.mp h1)
     have hp2 : p.val.2 = y_irr := sub_eq_zero.mp (sq_eq_zero_iff.mp h2)
     rcases p.property.2.2 with h0 | ⟨q, hq⟩
@@ -392,7 +392,7 @@ private lemma rationalComb_not_pseudocompactSpace : ¬ PseudocompactSpace Ration
   rcases PseudocompactSpace.bddAbove_range ⟨g, hg_cont⟩ with ⟨M, hM⟩
   let δ : ℝ := min (min y_irr (1 - y_irr)) (1 / (max M 1 + 1))
   have hδ_pos : 0 < δ := by
-    dsimp [δ]
+    dsimp only [δ]
     apply lt_min
     · exact lt_min hy_irr_pos (by linarith)
     · positivity
@@ -407,7 +407,8 @@ private lemma rationalComb_not_pseudocompactSpace : ¬ PseudocompactSpace Ration
   have hdiff_pos : 0 < (q : ℝ) - y_irr := by linarith
   have hδ_le : δ ≤ 1 / (max M 1 + 1) := min_le_right _ _
   have hden_lt : denom p < 1 / (max M 1 + 1) := by
-    have hden_eq : denom p = ((q : ℝ) - y_irr) ^ 2 := by simp [denom, p]
+    have hden_eq : denom p = ((q : ℝ) - y_irr) ^ 2 := by simp only [sub_self, ne_eq,
+        OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_add, denom, p]
     rw [hden_eq]
     have hlt1 : (q : ℝ) - y_irr < 1 := lt_of_lt_of_le hdiff
       (le_trans hδ_le (by
@@ -415,7 +416,7 @@ private lemma rationalComb_not_pseudocompactSpace : ¬ PseudocompactSpace Ration
         linarith [le_max_right M (1 : ℝ)]))
     nlinarith
   have hgp_gt : max M 1 + 1 < g p := by
-    dsimp [g]
+    dsimp only [g]
     rw [← one_div, lt_div_iff₀ (hdenom_pos p)]
     have hmul : denom p * (max M 1 + 1) < 1 :=
       (lt_div_iff₀ (by positivity : (0 : ℝ) < max M 1 + 1)).mp hden_lt
@@ -467,7 +468,7 @@ section LargeFPPSepsSection
 private abbrev BigIdx : Type := (Order.succ (2 ^ Cardinal.continuum : Cardinal.{0})).ord.ToType
 
 private lemma mk_bigIdx : #BigIdx = Order.succ (2 ^ Cardinal.continuum : Cardinal.{0}) := by
-  simp [BigIdx]
+  simp only [BigIdx, mk_toType, card_ord]
 
 private lemma two_pow_continuum_lt_mk_bigIdx : 2 ^ Cardinal.continuum < #BigIdx := by
   rw [mk_bigIdx]
@@ -704,9 +705,11 @@ private def sigmaZMod2Subgroup : AddSubgroup (ℝ → ZMod 2) where
     refine (hf.union hg).mono fun r hr ↦ ?_
     by_contra h
     simp only [mem_union, mem_ofPred_eq, not_or, not_ne_iff] at h
-    exact hr (by simp [h.1, h.2])
-  zero_mem' := by simp
-  neg_mem' {f} hf := by simpa using hf
+    exact hr (by simp only [Pi.add_apply, h.1, h.2, add_zero])
+  zero_mem' := by simp only [ne_eq, mem_ofPred_eq, Pi.zero_apply, not_true_eq_false, ofPred_false,
+      countable_empty]
+  neg_mem' {f} hf := by simpa only [ne_eq, mem_ofPred_eq, Pi.neg_apply,
+      ZMod.neg_eq_self_mod_two] using hf
 
 private abbrev SigmaZMod2 : Type := sigmaZMod2Subgroup
 
@@ -732,7 +735,7 @@ private theorem seqCompactSpace_sigmaZMod2 : SeqCompactSpace SigmaZMod2 := by
   have hx_mem : x ∈ sigmaZMod2Subgroup :=
     hC.mono fun r hr ↦ by
       by_contra hnr
-      exact hr (by simp [x, hnr])
+      exact hr (by simp only [hnr, ↓reduceDIte, x])
   refine ⟨⟨x, hx_mem⟩, trivial, φ, hφ_mono, ?_⟩
   rw [tendsto_subtype_rng, tendsto_pi_nhds]
   intro r
@@ -742,7 +745,8 @@ private theorem seqCompactSpace_sigmaZMod2 : SeqCompactSpace SigmaZMod2 := by
   · have hzero : ∀ n : ℕ, (u (φ n)).val r = 0 := fun n ↦ by
       by_contra hne
       exact hr (mem_iUnion.2 ⟨φ n, hne⟩)
-    simp [x, hr, hzero]
+    simp only [Function.comp_apply, hzero, hr, ↓reduceDIte, nhds_discrete, pure_zero, tendsto_zero,
+        eventually_atTop, implies_true, exists_const, x]
 
 private theorem countablyCompactSpace_sigmaTimesCube :
     CountablyCompactSpace SigmaTimesCube := by
@@ -787,10 +791,10 @@ private theorem not_normalSpace_sigmaTimesCube : ¬ NormalSpace SigmaTimesCube :
     rintro ⟨x, z⟩ hxA ⟨_, hzB⟩
     have hx1 : x.val = c1 := hxA.trans hzB
     have hsupp : {r : ℝ | x.val r ≠ 0} = Set.univ := by
-      ext r; simp [hx1, c1]
+      ext r; simp only [hx1, ne_eq, one_ne_zero, not_false_eq_true, ofPred_true, mem_univ, c1]
     have hcount : {r : ℝ | x.val r ≠ 0}.Countable := x.property
     rw [hsupp] at hcount
-    exact Cardinal.not_countable_real (by simpa using hcount)
+    exact Cardinal.not_countable_real (by simpa only using hcount)
   obtain ⟨U, V, hUo, hVo, hAU, hBV, hUV⟩ := normal_separation hAcl hBcl hdisj
   -- For each `x : SigmaZMod2`, pick finite sets `Fx x` and `Gx x`.
   have hpickV : ∀ x : SigmaZMod2, ∃ F : Finset ℝ,
@@ -828,7 +832,7 @@ private theorem not_normalSpace_sigmaTimesCube : ¬ NormalSpace SigmaTimesCube :
   -- Helper: indicator of a countable set `S ⊆ ℝ` lies in `SigmaZMod2`.
   let ind : ∀ S : Set ℝ, S.Countable → SigmaZMod2 := fun S hS ↦
     ⟨fun r ↦ if r ∈ S then 1 else 0, hS.mono fun r hr ↦ by
-      by_contra hnr; exact hr (by simp [hnr])⟩
+      by_contra hnr; exact hr (by simp only [hnr, ↓reduceIte])⟩
   -- Recursively build an increasing chain of countable sets `C n`.
   let step : {S : Set ℝ // S.Countable} → {S : Set ℝ // S.Countable} := fun ⟨S, hS⟩ ↦
     let x := ind S hS
@@ -865,7 +869,7 @@ private theorem not_normalSpace_sigmaTimesCube : ¬ NormalSpace SigmaTimesCube :
     ((Fx xN).countable_toSet.union (Gx x).countable_toSet).mono fun r hr ↦ by
       by_contra hnr
       simp only [mem_union, Finset.mem_coe, not_or] at hnr
-      exact hr (by simp [yfun, hnr.1, hnr.2])
+      exact hr (by simp only [hnr.1, ↓reduceIte, hnr.2, yfun])
   let y : SigmaZMod2 := ⟨yfun, hy_mem⟩
   let z : ℝ → ZMod 2 := fun r ↦ if r ∈ Fx xN then 1 else if r ∈ Gx x then x.val r else 0
   have hy_V : (y, z) ∈ V := by
@@ -877,12 +881,12 @@ private theorem not_normalSpace_sigmaTimesCube : ¬ NormalSpace SigmaTimesCube :
     · by_cases hrF : r ∈ Fx xN
       · have hrC : r ∈ C := hFxN_sub hrF
         have hrN : r ∈ (seq N).val := hGxC r hrG hrC
-        simp [y, yfun, hrF, xN, x, ind, hrN, hrC]
-      · simp [y, yfun, hrF, hrG]
+        simp only [hrF, ↓reduceIte, hrN, hrC, yfun, xN, ind, x, y]
+      · simp only [hrF, ↓reduceIte, hrG, yfun, y]
     · by_cases hrF : r ∈ Fx xN
       · have hrC : r ∈ C := hFxN_sub hrF
-        simp [z, hrF, x, ind, hrC]
-      · simp [z, hrF, hrG]
+        simp only [hrF, ↓reduceIte, hrC, z, x, ind]
+      · simp only [hrF, ↓reduceIte, hrG, z]
   exact Set.disjoint_left.1 hUV hy_U hy_V
 
 /-! ### Part 2: `CountableSupportPiReal` (`Set ℝ → ℝ` with countable-support P-space topology) -/
@@ -973,7 +977,7 @@ private instance : SequentiallyDiscreteSpace CountableSupportPiReal where
           cases f
           congr 1
           ext A
-          simpa [h1] using hall A
+          simpa only [h1] using hall A
         obtain ⟨A, hA⟩ := hne
         exact ⟨A, fun _ ↦ hA⟩
     choose As hAs using hpick
@@ -1016,7 +1020,9 @@ private theorem anticompactSpace_csPiReal : AnticompactSpace CountableSupportPiR
     rw [← isOpen_compl_iff]
     have heq : (C n)ᶜ =
         ⋂ k : {k : ℕ // n ≤ k}, ({(y k.val).val} : Set CountableSupportPiReal)ᶜ := by
-      ext z; simp [C, eq_comm]
+      ext z; simp only [iUnion_singleton_eq_range, mem_compl_iff, mem_range, eq_comm,
+          Subtype.exists, exists_prop, not_exists, not_and, mem_iInter, mem_singleton_iff,
+          Subtype.forall, C]
     rw [heq]
     exact PSpace.isOpen_iInter _ fun k ↦ (hT1 _).isOpen_compl
   have hcov : K ⊆ ⋃ n : ℕ, (C n)ᶜ := by
@@ -1176,11 +1182,11 @@ private theorem not_normalSpace_csPiReal : ¬ NormalSpace CountableSupportPiReal
     intro r hr1 X₁ hX₁ X₂ hX₂
     have hX₁U : X₁ ∈ Uall := by
       by_contra hnot
-      have : hFun X₁ = 1 := by simp [hFun, hnot]
+      have : hFun X₁ = 1 := by simp only [hnot, ↓reduceDIte, hFun]
       exact hr1 (hX₁.symm.trans this)
     have hX₂U : X₂ ∈ Uall := by
       by_contra hnot
-      have : hFun X₂ = 1 := by simp [hFun, hnot]
+      have : hFun X₂ = 1 := by simp only [hnot, ↓reduceDIte, hFun]
       exact hr1 (hX₂.symm.trans this)
     exact hhFun_inj X₁ hX₁U X₂ hX₂U (hX₁.trans hX₂.symm)
   -- Since `⟨hFun⟩ ∈ A₁ ⊆ V`, pick a countable cylinder `G` around `⟨hFun⟩` inside `V`.
@@ -1203,7 +1209,8 @@ private theorem not_normalSpace_csPiReal : ¬ NormalSpace CountableSupportPiReal
     have hcount_univ : (Set.univ : Set OmegaOne).Countable := by
       refine (hImg_count.biUnion fun β _ ↦ ?_).mono hcov
       have hIio : (Iio β).Countable := (OmegaOne.countable_Iio β).to_set
-      have heq : Iic β = insert β (Iio β) := by ext x; simp [le_iff_eq_or_lt]
+      have heq : Iic β = insert β (Iio β) := by ext x; simp only [mem_Iic, le_iff_eq_or_lt,
+          insert_Iio]
       rw [heq]
       exact hIio.insert β
     have hle : #OmegaOne ≤ ℵ₀ := by
@@ -1286,19 +1293,19 @@ private theorem not_normalSpace_csPiReal : ¬ NormalSpace CountableSupportPiReal
     by_cases hXp : X ∈ prevU₁
     · simp only [pFun, hXp, ↓reduceIte]
       exact (hf₁_eq_h X hXp).symm
-    · simp [pFun, f₁Fun, hXp, hXF₁]
+    · simp only [hXp, ↓reduceIte, hXF₁, exists_prop, ↓reduceDIte, pFun, f₁Fun]
   have hp_V : (⟨pFun⟩ : CountableSupportPiReal) ∈ V := by
     apply hGV
     intro X hXG
     by_cases hXp : X ∈ prevU₁
-    · simp [pFun, hXp]
+    · simp only [hXp, ↓reduceIte, pFun]
     · have hXnotU : X ∉ Uall := by
         intro hXU
         have hlt : αOf X < α₀ := hα₀ (αOf X) ⟨X, hXG, rfl⟩
         have hXα₀ : X ∈ (F α₀).val := hF_mono hlt.le (hαOf X hXU)
         exact hXp (hprevU₁_eq.symm ▸ hXα₀)
       have hXnotF₁ : X ∉ (F α₁).val := fun h ↦ hXnotU (mem_iUnion.2 ⟨α₁, h⟩)
-      simp [pFun, hFun, hXp, hXnotF₁, hXnotU]
+      simp only [hXp, ↓reduceIte, hXnotF₁, hXnotU, ↓reduceDIte, pFun, hFun]
   exact Set.disjoint_left.1 hUV hp_U hp_V
 
 end NonNormalGroups
@@ -1453,7 +1460,7 @@ private theorem freeUltrafilterNat_le_cofinite :
 private theorem freeUltrafilterNat_ne_pure (n : ℕ) : freeUltrafilterNat ≠ pure n := by
   intro h
   have h1 : ({n}ᶜ : Set ℕ) ∈ freeUltrafilterNat :=
-    freeUltrafilterNat_le_cofinite (by simp)
+    freeUltrafilterNat_le_cofinite (by simp only [mem_cofinite, compl_compl, finite_singleton])
   rw [h] at h1
   exact h1 rfl
 
@@ -1465,7 +1472,7 @@ private theorem not_isOpen_singleton_freeUltrafilterNat :
   have hA_inf : A.Infinite := by
     intro hfin
     have hcompl : Aᶜ ∈ freeUltrafilterNat :=
-      freeUltrafilterNat_le_cofinite (by simpa using hfin)
+      freeUltrafilterNat_le_cofinite (by simpa only [mem_cofinite, compl_compl] using hfin)
     exact (Ultrafilter.compl_mem_iff_notMem.1 hcompl) hA_mem
   obtain ⟨n, hnA⟩ := hA_inf.nonempty
   have hpure : (pure n : Ultrafilter ℕ) ∈ {u : Ultrafilter ℕ | A ∈ u} := hnA
@@ -1478,7 +1485,7 @@ private theorem isOpen_singleton_pure (n : ℕ) :
     ext u
     simp only [mem_singleton_iff, mem_ofPred_eq]
     constructor
-    · rintro rfl; simp
+    · rintro rfl; simp only [Ultrafilter.mem_pure, mem_singleton_iff]
     · intro h
       ext s
       constructor
@@ -1638,13 +1645,15 @@ private instance : SequentiallyDiscreteSpace DoubledBetaNat where
       filter_upwards [hev_proj] with n hn
       cases hfn : f n with
       | regular w =>
-        have hval : w.val = u.val := by simpa [proj, hfn] using hn
+        have hval : w.val = u.val := by simpa only [ne_eq, Function.comp_apply, proj, hfn] using hn
         exact congrArg DoubledBetaNat.regular (Subtype.ext hval)
       | pt0 =>
-        have hval : freeUltrafilterNat = u.val := by simpa [proj, hfn] using hn
+        have hval : freeUltrafilterNat = u.val := by simpa only [ne_eq, Function.comp_apply, proj,
+            hfn] using hn
         exact (u.property hval.symm).elim
       | pt1 =>
-        have hval : freeUltrafilterNat = u.val := by simpa [proj, hfn] using hn
+        have hval : freeUltrafilterNat = u.val := by simpa only [ne_eq, Function.comp_apply, proj,
+            hfn] using hn
         exact (u.property hval.symm).elim
     | pt0 =>
       have hne1 : ∀ᶠ n in atTop, f n ≠ .pt1 :=
@@ -1652,7 +1661,8 @@ private instance : SequentiallyDiscreteSpace DoubledBetaNat where
       filter_upwards [hev_proj, hne1] with n hn h1
       cases hfn : f n with
       | regular w =>
-        have hval : w.val = freeUltrafilterNat := by simpa [proj, hfn] using hn
+        have hval : w.val = freeUltrafilterNat := by simpa only [ne_eq, Function.comp_apply, proj,
+            hfn] using hn
         exact (w.property hval).elim
       | pt0 => rfl
       | pt1 => exact (h1 hfn).elim
@@ -1662,7 +1672,8 @@ private instance : SequentiallyDiscreteSpace DoubledBetaNat where
       filter_upwards [hev_proj, hne0] with n hn h0
       cases hfn : f n with
       | regular w =>
-        have hval : w.val = freeUltrafilterNat := by simpa [proj, hfn] using hn
+        have hval : w.val = freeUltrafilterNat := by simpa only [ne_eq, Function.comp_apply, proj,
+            hfn] using hn
         exact (w.property hval).elim
       | pt0 => exact (h0 hfn).elim
       | pt1 => rfl
@@ -1683,14 +1694,15 @@ private theorem continuous_sec0 : Continuous sec0 := by
   intro u hu
   by_cases hup : u = freeUltrafilterNat
   · subst hup
-    have h0U : DoubledBetaNat.pt0 ∈ U := by simpa [sec0] using hu
+    have h0U : DoubledBetaNat.pt0 ∈ U := by simpa only [mem_preimage, sec0, ↓reduceDIte] using hu
     obtain ⟨V, hVo, hpV, hVU⟩ := hUo.2.1 h0U
     refine ⟨V, fun w hw ↦ ?_, hVo, hpV⟩
     by_cases hwp : w = freeUltrafilterNat
-    · subst hwp; simpa [sec0] using h0U
+    · subst hwp; simpa only [mem_preimage, sec0, ↓reduceDIte] using h0U
     · simp only [mem_preimage, sec0, hwp, ↓reduceDIte]
       exact hVU ⟨w, hwp⟩ hw
-  · have huU : DoubledBetaNat.regular ⟨u, hup⟩ ∈ U := by simpa [sec0, hup] using hu
+  · have huU : DoubledBetaNat.regular ⟨u, hup⟩ ∈ U := by simpa only [ne_eq, mem_preimage, sec0,
+      hup, ↓reduceDIte] using hu
     obtain ⟨V, hVo, huV, hVU⟩ := hUo.1 ⟨u, hup⟩ huU
     refine ⟨V ∩ {freeUltrafilterNat}ᶜ, fun w hw ↦ ?_, hVo.inter isClosed_singleton.isOpen_compl,
       ⟨huV, hup⟩⟩
@@ -1706,14 +1718,15 @@ private theorem continuous_sec1 : Continuous sec1 := by
   intro u hu
   by_cases hup : u = freeUltrafilterNat
   · subst hup
-    have h1U : DoubledBetaNat.pt1 ∈ U := by simpa [sec1] using hu
+    have h1U : DoubledBetaNat.pt1 ∈ U := by simpa only [mem_preimage, sec1, ↓reduceDIte] using hu
     obtain ⟨V, hVo, hpV, hVU⟩ := hUo.2.2 h1U
     refine ⟨V, fun w hw ↦ ?_, hVo, hpV⟩
     by_cases hwp : w = freeUltrafilterNat
-    · subst hwp; simpa [sec1] using h1U
+    · subst hwp; simpa only [mem_preimage, sec1, ↓reduceDIte] using h1U
     · simp only [mem_preimage, sec1, hwp, ↓reduceDIte]
       exact hVU ⟨w, hwp⟩ hw
-  · have huU : DoubledBetaNat.regular ⟨u, hup⟩ ∈ U := by simpa [sec1, hup] using hu
+  · have huU : DoubledBetaNat.regular ⟨u, hup⟩ ∈ U := by simpa only [ne_eq, mem_preimage, sec1,
+      hup, ↓reduceDIte] using hu
     obtain ⟨V, hVo, huV, hVU⟩ := hUo.1 ⟨u, hup⟩ huU
     refine ⟨V ∩ {freeUltrafilterNat}ᶜ, fun w hw ↦ ?_, hVo.inter isClosed_singleton.isOpen_compl,
       ⟨huV, hup⟩⟩
@@ -1735,7 +1748,7 @@ private theorem inter_sec0_sec1_eq :
   | regular u =>
     simp only [mem_inter_iff, mem_range]
     exact ⟨fun _ ↦ ⟨u, rfl⟩, fun _ ↦ ⟨⟨u.val, by simp [sec0, u.property]⟩,
-      ⟨u.val, by simp [sec1, u.property]⟩⟩⟩
+      ⟨u.val, by simp only [sec1, ne_eq, u.property, ↓reduceDIte, Subtype.coe_eta]⟩⟩⟩
   | pt0 =>
     refine ⟨?_, fun ⟨_, h⟩ ↦ by cases h⟩
     rintro ⟨_, ⟨u, hu⟩⟩
@@ -1781,7 +1794,7 @@ private theorem not_isClosed_range_sec0 : ¬ IsClosed (range sec0) := by
     exact not_isOpen_singleton_freeUltrafilterNat hVo
   obtain ⟨w, hwV, hwp⟩ := hV_ne
   have hwp' : w ≠ freeUltrafilterNat := hwp
-  exact hVU ⟨w, hwp'⟩ hwV ⟨w, by simp [sec0, hwp']⟩
+  exact hVU ⟨w, hwp'⟩ hwV ⟨w, by simp only [sec0, hwp', ↓reduceDIte, ne_eq]⟩
 
 /-- Countable-support P-space on `ℝ →₀ ℕ`: basic open sets fix countably many coordinates.
 This space is T₁, a P-space (hence sequentially discrete), and meagre (`IsMeagre univ`). -/
@@ -1819,7 +1832,7 @@ private instance : SequentiallyDiscreteSpace CountableSupportFinsupp where
     congr 1
     ext r
     by_cases hr : r ∈ C
-    · simpa [h1] using hn r hr
+    · simpa only [h1] using hn r hr
     · have hu0 : r ∉ (u n).toFinsupp.support := fun h ↦ hr (Or.inr (mem_iUnion.2 ⟨n, h⟩))
       have hf0 : r ∉ (CountableSupportFinsupp.mk _).toFinsupp.support := fun h ↦ hr (Or.inl h)
       simp only [h1, Finsupp.mem_support_iff, not_not] at hu0 hf0
@@ -1879,7 +1892,7 @@ private theorem isMeagre_univ_meagre : IsMeagre (Set.univ : Set MeagreNonCoheren
   obtain ⟨U₁, U₂, _, hU₂o, hp1, hp2, hUprod⟩ := hUo p.1 p.2 hpU
   obtain ⟨C, hC, hCU₂⟩ := hU₂o p.2 hp2
   have hcompl_uncount : ¬ Cᶜ.Countable := fun hc ↦
-    Cardinal.not_countable_real (by simpa using hC.union hc)
+    Cardinal.not_countable_real (by simpa only [sup_compl_eq_top, top_eq_univ] using hC.union hc)
   have hcompl_inf : Cᶜ.Infinite := fun hfin ↦ hcompl_uncount hfin.countable
   obtain ⟨S, hSsub, hScard⟩ := hcompl_inf.exists_subset_card_eq (n + 1)
   let g : CountableSupportFinsupp := ⟨p.2.toFinsupp + ∑ r ∈ S, Finsupp.single r 1⟩
@@ -1907,7 +1920,7 @@ private theorem not_kcSpace_meagre : ¬ KCSpace MeagreNonCoherentBetaNat := by
   have hKcl : IsClosed K := hkc.isClosed_of_isCompact K hKc
   have hsec0_cl : IsClosed (range sec0) := by
     have heq : range sec0 = (fun x : DoubledBetaNat ↦ (x, zeroCSF)) ⁻¹' K := by
-      ext x; simp [K]
+      ext x; simp only [mem_range, mem_singleton_iff, mk_preimage_prod_left, K]
     rw [heq]
     exact hKcl.preimage (continuous_id.prodMk continuous_const)
   exact not_isClosed_range_sec0 hsec0_cl

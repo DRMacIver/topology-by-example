@@ -449,7 +449,8 @@ private theorem oca_sigmaK1HomIn_union {A₁ A₂ B : ZFSet.{u}} (hA₁M : A₁ 
             ((ZFSet.pair_inj.mp h1').2.symm.trans (ZFSet.pair_inj.mp h2').2)))).elim
         · exact (ZFSet.pair_inj.mp h1').1.trans (ZFSet.pair_inj.mp h2').1.symm
   have hEqU : ZFSet.sUnion ℱ = A₁ ∪ A₂ := by
-    ext x; simp [ℱ, ZFSet.mem_sUnion, ZFSet.mem_union]
+    ext x; simp only [ZFSet.mem_sUnion, ZFSet.mem_union, ZFSet.mem_singleton, exists_eq_or_imp,
+        ↓existsAndEq, true_and, ℱ]
   rw [← hEqU]
   exact oca_sigmaK1HomIn_sUnion hUM hℱM hBM hℱCnt (fun A hA => by
     rcases ZFSet.mem_union.mp hA with h | h <;> rw [ZFSet.mem_singleton] at h <;> subst h
@@ -2219,7 +2220,7 @@ private theorem oca_finPoset_pigeonhole_box {X B y A : ZFSet.{u}}
   let idA := ZFSet.sep (fun p => ∃ F ∈ A, p = ZFSet.pair F F) (ZFSet.prod A A)
   have hidAM : idA ∈ M := by
     have hD1 := (PureDelta0.bex 1 (PureDelta0.isPair 0 0 1)).toDefinable1 (M :=
-        M) [A] (by simp [hAM])
+        M) [A] (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq, hAM])
     exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
       simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero])
       (TransitiveModel.prod_mem hAM hAM)
@@ -6588,7 +6589,7 @@ private theorem realize_oca_stage_local_clique {N : Set ZFSet.{u}} [TransitiveMo
   have h1M : aleph1In N ∈ N := aleph1In_mem
   have hFSM : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem hW
   intro ρ _ _
-  rw [realize_ball_of_transitive hT (by simpa [ρ] using hUM)]
+  rw [realize_ball_of_transitive hT (by simpa only [envOfList_cons, envCons_zero, ρ] using hUM)]
   refine forall_congr' fun ξ => imp_congr_right fun hξU => ?_
   rw [realize_all]
   have hξp := pair_apply_mem (isFunction_of_isFunc heFinF)
@@ -6612,7 +6613,7 @@ private theorem realize_oca_stage_local_clique {N : Set ZFSet.{u}} [TransitiveMo
           (∀ pr ∈ s, ZFSet.pair a pr ∈ E_X) ∧ (∀ pr ∈ t, ZFSet.pair b pr ∈ E_X))) := by
     rw [realize_ball_of_transitive hT hSM]
     refine forall_congr' fun a => imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using hSM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hSM)]
     refine forall_congr' fun b => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_not, realize_eq, realize_and]
     refine imp_congr Iff.rfl (and_congr ?_ ?_)
@@ -6633,7 +6634,7 @@ private theorem realize_oca_stage_local_clique {N : Set ZFSet.{u}} [TransitiveMo
           refine ⟨ZFSet.pair n m₁, TransitiveModel.pair_mem (hT hW hn) (hT hW hm₁), ?_⟩
           rw [realize_and, realize_isPair hT (TransitiveModel.pair_mem (hT hW hn) (hT hW hm₁)),
             realize_pairMemF (by simpa [ρ] using hXM)]
-          exact ⟨rfl, by simpa [ρ] using hIn⟩
+          exact ⟨rfl, by simpa only [envOfList_cons, envCons_succ, envCons_zero, ρ] using hIn⟩
       · constructor
         · rintro ⟨p, hpM, hp⟩
           rw [realize_and, realize_isPair hT hpM, realize_pairMemF (by simpa [ρ] using hXM)] at hp
@@ -6643,14 +6644,14 @@ private theorem realize_oca_stage_local_clique {N : Set ZFSet.{u}} [TransitiveMo
           refine ⟨ZFSet.pair n m₂, TransitiveModel.pair_mem (hT hW hn) (hT hW hm₂), ?_⟩
           rw [realize_and, realize_isPair hT (TransitiveModel.pair_mem (hT hW hn) (hT hW hm₂)),
             realize_pairMemF (by simpa [ρ] using hXM)]
-          exact ⟨rfl, by simpa [ρ] using hIn⟩
+          exact ⟨rfl, by simpa only [envOfList_cons, envCons_succ, envCons_zero, ρ] using hIn⟩
     · rw [realize_bex_of_transitive hT (by simpa [ρ] using hFSM)]
       refine exists_congr fun s => and_congr_right fun hs => ?_
       rw [realize_bex_of_transitive hT (by simpa [ρ] using hFSM)]
       refine exists_congr fun t => and_congr_right fun ht => ?_
       rw [realize_and, realize_pairMemF (by simpa [ρ] using hBM), realize_and,
-        realize_ball_of_transitive hT (by simpa using hT hFSM hs),
-        realize_ball_of_transitive hT (by simpa using hT hFSM ht)]
+        realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hT hFSM hs),
+        realize_ball_of_transitive hT (by simpa only [envCons_zero] using hT hFSM ht)]
       refine and_congr Iff.rfl (and_congr
         (forall_congr' fun pr => imp_congr_right fun _ => by
           rw [realize_pairMemF (by simpa [ρ] using hXM)]; rfl)
@@ -6719,11 +6720,11 @@ private theorem realize_oca_stage_local_formula {N : Set ZFSet.{u}} [TransitiveM
           ⟨fun hw => by
             have hnw := hz.1 w hw; rw [realize_not, realize_eq] at hnw; exact (hnw rfl).elim,
            fun hw => (ZFSet.notMem_empty w hw).elim⟩
-        simpa [hz0] using hz.2
+        simpa only [hz0, envOfList_cons, envCons_succ, envCons_zero] using hz.2
       · intro h0
         refine ⟨∅, h01, ?_⟩
         rw [realize_and, realize_ball_of_transitive hT (TransitiveModel.empty_mem N),
-          realize_pairMemF (by simpa [ρ] using hRM)]
+          realize_pairMemF (by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hRM)]
         exact ⟨fun w hw => (ZFSet.notMem_empty w hw).elim, by simpa using h0⟩
     · rw [realize_ball_of_transitive hT (by simpa [ρ] using h1M)]
       refine forall_congr' fun η => imp_congr_right fun _ => ?_
@@ -6747,7 +6748,7 @@ private theorem realize_oca_stage_local_formula {N : Set ZFSet.{u}} [TransitiveM
     simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
     refine imp_congr Iff.rfl (not_congr (exists_congr fun c => and_congr_right fun _ => ?_))
     rw [realize_and, realize_pairMemF (by simpa [ρ] using hRM),
-      realize_pairMemF (by simpa [ρ] using hRM)]
+      realize_pairMemF (by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hRM)]
     rfl
   · rw [realize_ball_of_transitive hT (by simpa [ρ] using h1M)]
     refine forall_congr' fun ξ => imp_congr_right fun hξ1 => ?_
@@ -6769,16 +6770,16 @@ private theorem realize_oca_stage_local_formula {N : Set ZFSet.{u}} [TransitiveM
       have h2 := h1 (by simpa [ρ] using hηp) (apply eFin ξ) hS2M
       rw [realize_imp, realize_pairMemF (by simpa [ρ] using heFinM),
         realize_subset hT (by simpa using hS1M)] at h2
-      exact h2 (by simpa [ρ] using hξp)
+      exact h2 (by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hξp)
     · intro hSub S₁ hS₁M
       rw [realize_imp, realize_pairMemF (by simpa [ρ] using heFinM), realize_all]
       intro hηS₁ S₂ hS₂M
       rw [realize_imp, realize_pairMemF (by simpa [ρ] using heFinM),
-        realize_subset hT (by simpa using hS₁M)]
+        realize_subset hT (by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hS₁M)]
       intro hξS₂
       have h1 := apply_eq_of_mem (isFunction_of_isFunc heFinF) (by simpa [ρ] using hηS₁)
       have h2 := apply_eq_of_mem (isFunction_of_isFunc heFinF) (by simpa [ρ] using hξS₂)
-      simpa [← h1, ← h2] using hSub
+      simpa only [← h2, ← h1, envOfList_cons, envCons_succ, envCons_zero, ge_iff_le] using hSub
   · rw [realize_ball_of_transitive hT (by simpa [ρ] using h1M)]
     refine forall_congr' fun γ => imp_congr_right fun hγ1 => ?_
     rw [realize_ball_of_transitive hT (by simpa [ρ] using h1M)]
@@ -6796,7 +6797,7 @@ private theorem realize_oca_stage_local_formula {N : Set ZFSet.{u}} [TransitiveM
       rw [realize_and, realize_pairMemF (by simpa [ρ] using heFinM),
         realize_bex_of_transitive hT hSM'] at hS
       have hSEq := apply_eq_of_mem (isFunction_of_isFunc heFinF) (by simpa [ρ] using hS.1)
-      simpa [← hSEq] using hS.2
+      simpa only [← hSEq, envCons_zero, realize_mem, envCons_succ] using hS.2
     · rintro ⟨δ, hδS, hγδ⟩
       refine ⟨apply eFin ξ, hSM, ?_⟩
       rw [realize_and, realize_pairMemF (by simpa [ρ] using heFinM),
@@ -7184,15 +7185,25 @@ private theorem oca_local_force_names (M : CTM.{u}) {eFin book α τX τB q U_id
         exact ⟨hRSub hprR, t, ht, (mem_genericSet hK₀.subset).mpr htK⟩
     have h0K₀ : (∅ : ZFSet.{u}) ∈ K₀ := hK₀.one_mem
     funext i; match i with
-    | 0 => simp [ρN, hσUVal K₀ hK₀, hUeq]
-    | 1 => simp [ρN, hσRVal K₀ hK₀, hReq]
-    | 2 => simp [ρN, hσXVal K₀ hK₀]
-    | 3 => simp [ρN, hσBVal K₀ hK₀]
-    | 4 => simp [ρN, val_check h0K₀]
-    | 5 => simp [ρN, val_check h0K₀]
-    | 6 => simp [ρN, val_check h0K₀]
-    | 7 => simp [ρN, val_check h0K₀]
-    | _ + 8 => simp [ρN, envOfList, val_empty]
+    | 0 => simp only [envOfList_cons, Function.comp_apply, envCons_zero, hσUVal K₀ hK₀, hUeq, ρN]
+    | 1 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        hσRVal K₀ hK₀, hReq, ρN]
+    | 2 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        hσXVal K₀ hK₀, ρN]
+    | 3 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        hσBVal K₀ hK₀, ρN]
+    | 4 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0K₀, ρN]
+    | 5 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0K₀, ρN]
+    | 6 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0K₀, ρN]
+    | 7 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0K₀, ρN]
+    | _ + 8 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envOfList,
+        List.getD_eq_getElem?_getD, List.length_nil, not_lt_zero, not_false_eq_true, getElem?_neg,
+        Option.getD_none, val_empty, List.length_cons, zero_add, Nat.reduceAdd,
+        add_lt_iff_neg_right, ρN]
   obtain ⟨r₀, hr₀K₀, hr₀Forc⟩ :=
     (truth_lemma hK₀ oca_stage_local_formula hρNM hρNN).mp (hVal0Eq.symm ▸ hReal0)
   obtain ⟨r, hrK₀, hrq, hrr₀⟩ := hK₀.directed hqK₀ hr₀K₀
@@ -7206,15 +7217,25 @@ private theorem oca_local_force_names (M : CTM.{u}) {eFin book α τX τB q U_id
        oca_evalNice DX τX (genericSet Pα K), oca_evalNice DB τB (genericSet Pα K), eFin,
        aleph1In M.carrier, ZFSet.omega.{u}, finSeqs ZFSet.omega.{u}] := by
     funext i; match i with
-    | 0 => simp [ρN, hσUVal K hK]
-    | 1 => simp [ρN, hσRVal K hK]
-    | 2 => simp [ρN, hσXVal K hK]
-    | 3 => simp [ρN, hσBVal K hK]
-    | 4 => simp [ρN, val_check h0K]
-    | 5 => simp [ρN, val_check h0K]
-    | 6 => simp [ρN, val_check h0K]
-    | 7 => simp [ρN, val_check h0K]
-    | _ + 8 => simp [ρN, envOfList, val_empty]
+    | 0 => simp only [envOfList_cons, Function.comp_apply, envCons_zero, hσUVal K hK, ρN]
+    | 1 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero, hσRVal K hK,
+        ρN]
+    | 2 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero, hσXVal K hK,
+        ρN]
+    | 3 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero, hσBVal K hK,
+        ρN]
+    | 4 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0K, ρN]
+    | 5 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0K, ρN]
+    | 6 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0K, ρN]
+    | 7 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0K, ρN]
+    | _ + 8 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envOfList,
+        List.getD_eq_getElem?_getD, List.length_nil, not_lt_zero, not_false_eq_true, getElem?_neg,
+        Option.getD_none, val_empty, List.length_cons, zero_add, Nat.reduceAdd,
+        add_lt_iff_neg_right, ρN]
   exact hValKEq ▸ hRealK
 
 private theorem oca_stage_antichain_cover {M : Set ZFSet.{u}} [TransitiveModel M]
@@ -7488,13 +7509,13 @@ private theorem oca_local_condition_r (M : CTM.{u}) {eFin book α τX τB r g0An
       ext ξ; rw [mem_oca_evalNice, mem_fsEvalSet]
       refine and_congr_right fun hξ => ?_
       have h1 := (hg_rEval K hK ξ hξ).1 r (ZFSet.mem_singleton.mpr rfl) hrK
-      rw [hgMapApp] at h1; simpa [mem_genericSet hK.subset] using h1.symm
+      rw [hgMapApp] at h1; simpa only [mem_genericSet hK.subset] using h1.symm
     have hREq : oca_evalNice (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
         F0Ant (genericSet Pα K) = fsEvalRel M.carrier F_r (genericSet Pα K) := by
       ext pr; rw [mem_oca_evalNice, fsEvalRel, ZFSet.mem_sep]
       refine and_congr_right fun hpr => ?_
       have h1 := (hF_rEval K hK pr hpr).1 r (ZFSet.mem_singleton.mpr rfl) hrK
-      rw [hFMapApp] at h1; simpa [mem_genericSet hK.subset] using h1.symm
+      rw [hFMapApp] at h1; simpa only [mem_genericSet hK.subset] using h1.symm
     have hRealK : Realize MK oca_stage_local_formula (envOfList
         [oca_evalNice (aleph1In M.carrier) g0Ant (genericSet Pα K),
          oca_evalNice (ZFSet.prod (aleph1In M.carrier)
@@ -8209,13 +8230,14 @@ private theorem realize_oca_outer_formula {N : Set ZFSet.{u}} [TransitiveModel N
     rw [realize_ex]; constructor
     · rintro ⟨p, hpM, hp⟩
       rw [realize_and, realize_isPair hT hpM, realize_pairMemF (by simpa using hex)] at hp
-      have hEq : p = ZFSet.pair (σ nI) (σ mI) := by simpa using hp.1
-      rw [← hEq]; simpa using hp.2
+      have hEq : p = ZFSet.pair (σ nI) (σ mI) := by simpa only [envCons_zero,
+          envCons_succ] using hp.1
+      rw [← hEq]; simpa only [envCons_succ, envCons_zero] using hp.2
     · intro hIn
       refine ⟨ZFSet.pair (σ nI) (σ mI), TransitiveModel.pair_mem hn hm, ?_⟩
       rw [realize_and, realize_isPair hT (TransitiveModel.pair_mem hn hm),
-        realize_pairMemF (by simpa using hex)]
-      exact ⟨rfl, by simpa using hIn⟩
+        realize_pairMemF (by simpa only [envCons_succ] using hex)]
+      exact ⟨rfl, by simpa only [envCons_succ, envCons_zero] using hIn⟩
   unfold oca_outer_formula
   simp only [realize_and]
   refine and_congr ?_ (and_congr ?_ ?_)
@@ -8230,7 +8252,7 @@ private theorem realize_oca_outer_formula {N : Set ZFSet.{u}} [TransitiveModel N
       (by simpa [ρ] using hEXM), realize_ball_of_transitive hT (by simpa [ρ] using hW)]
     refine and_congr (by rfl) (forall_congr' fun m' => imp_congr_right fun hm' => ?_)
     rw [realize_imp, hPair3 _ (by simpa using hT hW hn) (by simpa using hT hW hm')
-      (by simpa [ρ] using hEXM), realize_eq]
+      (by simpa only [envOfList_cons, envCons_succ, envCons_zero, ρ] using hEXM), realize_eq]
     rfl
   · -- `isSymmB`
     rw [realize_ball_of_transitive hT (by simpa [ρ] using hFSM)]
@@ -8238,7 +8260,7 @@ private theorem realize_oca_outer_formula {N : Set ZFSet.{u}} [TransitiveModel N
     rw [realize_ball_of_transitive hT (by simpa [ρ] using hFSM)]
     refine forall_congr' fun t => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_pairMemF (by simpa [ρ] using hBM),
-      realize_pairMemF (by simpa [ρ] using hBM)]
+      realize_pairMemF (by simpa only [envOfList_cons, envCons_succ, envCons_zero, ρ] using hBM)]
     rfl
   · -- `notSig`
     rw [realize_ex]
@@ -8259,7 +8281,7 @@ private theorem realize_oca_outer_formula {N : Set ZFSet.{u}} [TransitiveModel N
         hPair3 _ (by simpa using hT hW hn) (by simpa using hT hW hm) (by simpa [ρ] using hEXM)]
       rfl
     · refine forall_congr' fun a => imp_congr_right fun _ => ?_
-      rw [realize_bex_of_transitive hT (by simpa using hXM)]
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hXM)]
       refine exists_congr fun x => and_congr_right fun hxX => ?_
       rw [realize_ball_of_transitive hT (by simpa [ρ] using hW)]
       refine forall_congr' fun n => imp_congr_right fun hn => ?_
@@ -9181,12 +9203,19 @@ private theorem oca_final_step4_allGen (M : CTM.{u})
       oca_evalNice DB τBAnt (genericSet P₂ G'), aleph1In MG', ZFSet.omega.{u},
       finSeqs ZFSet.omega.{u}] := by
     funext i; match i with
-    | 0 => simp [ρN, hσXVal G' hG', DX, P₂]
-    | 1 => simp [ρN, hσBVal G' hG', DB, P₂]
-    | 2 => simp [ρN, val_check h0G', h1EqG']
-    | 3 => simp [ρN, val_check h0G']
-    | 4 => simp [ρN, val_check h0G']
-    | _ + 5 => simp [ρN, envOfList, val_empty]
+    | 0 => simp only [envOfList_cons, Function.comp_apply, envCons_zero, hσXVal G' hG', ρN, DX, P₂]
+    | 1 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        hσBVal G' hG', ρN, P₂, DB]
+    | 2 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0G', h1EqG', ρN]
+    | 3 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0G', ρN]
+    | 4 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0G', ρN]
+    | _ + 5 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envOfList,
+        List.getD_eq_getElem?_getD, List.length_nil, not_lt_zero, not_false_eq_true, getElem?_neg,
+        Option.getD_none, val_empty, List.length_cons, zero_add, Nat.reduceAdd,
+        add_lt_iff_neg_right, ρN]
   have hRealG' := (truth_lemma hG' oca_outer_formula hρNM hρNN).mpr ⟨p₁, hp₁G', hp₁Forc⟩
   rw [hValG'Eq] at hRealG'
   have : TransitiveModel MG' := (M.extend P₂ hG').model
@@ -9917,12 +9946,19 @@ private theorem oca_final_step2_names (M : CTM.{u}) {book EX B : ZFSet.{u}}
       finSeqs ZFSet.omega.{u}] := by
     have h0G : (∅ : ZFSet.{u}) ∈ G := hG.one_mem
     funext i; match i with
-    | 0 => simp [ρN, hσXVal G hG, hEXEqG]
-    | 1 => simp [ρN, hσBVal G hG, hBEqG]
-    | 2 => simp [ρN, val_check h0G]
-    | 3 => simp [ρN, val_check h0G]
-    | 4 => simp [ρN, val_check h0G]
-    | _ + 5 => simp [ρN, envOfList, val_empty]
+    | 0 => simp only [envOfList_cons, Function.comp_apply, envCons_zero, hσXVal G hG, hEXEqG, ρN]
+    | 1 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero, hσBVal G hG,
+        hBEqG, ρN]
+    | 2 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0G, ρN]
+    | 3 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0G, ρN]
+    | 4 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envCons_zero,
+        val_check h0G, ρN]
+    | _ + 5 => simp only [envOfList_cons, Function.comp_apply, envCons_succ, envOfList,
+        List.getD_eq_getElem?_getD, List.length_nil, not_lt_zero, not_false_eq_true, getElem?_neg,
+        Option.getD_none, val_empty, List.length_cons, zero_add, Nat.reduceAdd,
+        add_lt_iff_neg_right, ρN]
   obtain ⟨p₁, hp₁G, hp₁Forc⟩ :=
     (truth_lemma hG oca_outer_formula hρNM hρNN).mp (hValGEq.symm ▸ hRealOuterG)
   exact ⟨τXAnt, hτX, τBAnt, hτB, σX, hσXM, σB, hσBM, p₁, hp₁G, hσXN, hσBN, hσXVal, hσBVal,

@@ -220,7 +220,7 @@ private theorem similar {I X : Type} (C : I → Set (Set ℕ))
     exact hd.elim (fun h ↦ h.2 (hiff.mp h.1)) (fun h ↦ h.1 (hiff.mpr h.2))
   apply hb
   refine (Cardinal.mk_le_of_injective (e.injective.comp hinj)).trans ?_
-  simp
+  simp only [mk_set, mk_eq_aleph0, two_power_aleph0, Std.le_refl]
 
 /-- The topological conclusion in the Cohen model. -/
 theorem containsBetaNat (h : Hypothesis) {X : Type} [TopologicalSpace X]
@@ -232,7 +232,7 @@ theorem containsBetaNat (h : Hypothesis) {X : Type} [TopologicalSpace X]
     by_contra hem
     have := not_nonempty_iff.mp hem
     apply hb
-    simp [CardinalityAtMostContinuum]
+    simp only [CardinalityAtMostContinuum, mk_eq_zero, zero_le]
   let d := denseSeq X
   let L := fun x : X ↦ comap d (𝓝 x)
   obtain ⟨x, hx⟩ := similar C e L hb
@@ -420,17 +420,19 @@ private theorem local_log (f : C(X, ℂ)) (hf : ∀ x, f x ≠ 0) (x : X) :
   have hu : IsOpen U := (continuousOn_open_iff ho).mp hb _ Metric.isOpen_ball
   let g := fun y ↦ b y + Complex.log (f x)
   have he (y : X) : Complex.exp (g y) = f y := by
-    dsimp [g, b, r]
+    dsimp only [g, b, r]
     rw [Complex.exp_add, Complex.exp_log (div_ne_zero (hf y) (hf x)), Complex.exp_log (hf x),
       div_mul_cancel₀ _ (hf x)]
   refine ⟨U, g, hu, ⟨show r x ∈ Complex.slitPlane by rw [hx]; exact Complex.one_mem_slitPlane,
     ?_⟩, (hb.mono inter_subset_left).add continuousOn_const, fun y _ ↦ he y, ?_⟩
   · change b x ∈ Metric.ball 0 (π / 2)
-    simp [b, hx, Real.pi_pos]
+    simp only [hx, Complex.log_one, Metric.mem_ball, dist_self, Real.pi_pos,
+        div_pos_iff_of_pos_left, Nat.ofNat_pos, b]
   · intro y hy z hz
     have bound (a : X) (ha : a ∈ U) : |(b a).im| < π / 2 := by
       apply lt_of_le_of_lt (Complex.abs_im_le_norm _)
-      simpa using (show b a ∈ Metric.ball 0 (π / 2) from ha.2)
+      simpa only [Metric.mem_ball,
+          dist_zero_right] using (show b a ∈ Metric.ball 0 (π / 2) from ha.2)
     have hy' := abs_lt.mp (bound y hy)
     have hz' := abs_lt.mp (bound z hz)
     rw [← he y, ← he z, ← Complex.exp_sub]
@@ -483,7 +485,7 @@ theorem exists_log [CompactSpace X] (ht : HasTreeRefinements X) (f : C(X, ℂ))
   let b := fun i x ↦ g i x + v i
   have agree (i j x) (hi : x ∈ U i) (hj : x ∈ U j) : b i x = b j x := by
     have aux (r s) (hrs : r < s) (hr : x ∈ U r) (hs : x ∈ U s) : b r x = b s x := by
-      dsimp [b]
+      dsimp only [b]
       linear_combination hd r s x ⟨hr, hs⟩ - hdiff r s hrs ⟨x, hr, hs⟩
     rcases lt_trichotomy i j with h | rfl | h
     · exact aux i j h hi hj
@@ -614,7 +616,7 @@ private theorem simplex_fixed (b : Delta I) (g : Delta I → Delta I) (hg : Cont
   have hw (p : I → unitInterval) (i : I) : 0 ≤ w p i :=
     add_nonneg (p i).property.1 (mul_nonneg (le_max_left _ _) (b.property.1 i))
   have hs (p : I → unitInterval) : 1 ≤ ∑ i, w p i := by
-    dsimp [w]
+    dsimp only [w]
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, b.property.2, mul_one]
     exact sub_le_iff_le_add'.mp (le_max_right _ _)
   let r (p : I → unitInterval) := normalize (w p) (hw p) (hs p)
@@ -626,7 +628,7 @@ private theorem simplex_fixed (b : Delta I) (g : Delta I → Delta I) (hg : Cont
   have hrc (x : Delta I) : r (c x) = x := by
     have h : w (c x) = x.val := by
       funext i
-      simp [w, c, x.property.2]
+      simp only [x.property.2, sub_self, max_self, zero_mul, add_zero, w, c]
     apply Subtype.ext
     funext i
     change w (c x) i / (∑ j, w (c x) j) = x.val i
@@ -723,7 +725,7 @@ theorem active_trunc (hx : x.val j ≠ base) : trunc parent_lt j x = sheet j bas
 theorem active_eq (hx : x.val j ≠ base) (hy : y.val j ≠ base) (hij : i < j) :
     x.val i = y.val i := by
   have he := (active_trunc hx).trans (active_trunc hy).symm
-  simpa [trunc, hij] using congrArg (fun z : Space ↦ z.val i) he
+  simpa only [trunc, hij, ↓reduceIte] using congrArg (fun z : Space ↦ z.val i) he
 
 /-- The active set has at most one boundary point. -/
 theorem active_boundary (hx : x ∈ closure (active j)) (hn : x ∉ active j) :
@@ -775,7 +777,7 @@ theorem sheet_mem (hK : IsPreconnected K) (hi : Varies K i)
   have he : trunc parent_lt (i + 1) x = sheet i (coord i x) := by
     rw [eq_stagePiece_of_active parent_lt (fun n _ ↦ attachment_ne_base n)
       (trunc_mem_finiteStage parent_lt (i + 1) x) (by simpa [trunc, coord] using hne)]
-    simp [trunc, sheet, coord]
+    simp only [trunc, Order.lt_add_one_iff, Std.le_refl, ↓reduceIte, sheet, coord]
   rw [← he]
   by_cases h : ∃ j, i < j ∧ x.val j ≠ base
   · let j := Nat.find h
@@ -784,13 +786,14 @@ theorem sheet_mem (hK : IsPreconnected K) (hi : Varies K i)
       apply Subtype.ext
       funext n
       by_cases hl : n < i + 1
-      · simp [trunc, Nat.lt_succ_iff.mp hl, show n < j from hl.trans_le hij]
+      · simp only [trunc, Order.lt_add_one_iff, Nat.lt_succ_iff.mp hl, ↓reduceIte,
+          show n < j from hl.trans_le hij]
       by_cases hr : n < j
       · have hn : x.val n = base := by
           by_contra hne'
           exact Nat.find_min h hr ⟨by omega, hne'⟩
-        simp [trunc, Nat.lt_succ_iff.not.mp hl, hr, hn]
-      · simp [trunc, Nat.lt_succ_iff.not.mp hl, hr]
+        simp only [trunc, Order.lt_add_one_iff, Nat.lt_succ_iff.not.mp hl, ↓reduceIte, hr, hn]
+      · simp only [trunc, Order.lt_add_one_iff, Nat.lt_succ_iff.not.mp hl, ↓reduceIte, hr]
     rw [heq, active_trunc hxj]
     obtain ⟨u, ⟨a, ha, rfl⟩, v, ⟨b, hb, rfl⟩, huv⟩ := hi
     by_cases hax : a.val j ≠ base
@@ -903,7 +906,7 @@ theorem fixedPointProperty_pi_unitInterval (J : Type*) :
     have hext : Continuous ext := continuous_pi fun j ↦ by
       by_cases h : j ∈ S
       · simpa [ext, h] using continuous_apply (⟨j, h⟩ : S)
-      · simpa [ext, h] using continuous_const
+      · simpa only [h, ↓reduceDIte, ext] using continuous_const
     obtain ⟨u, hu⟩ := (fixedPointProperty_finset_unitInterval S).out
       (fun u i ↦ f (ext u) i)
       (continuous_pi fun i ↦ (continuous_apply (i : J)).comp (hf.comp hext))

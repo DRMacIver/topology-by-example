@@ -1424,13 +1424,14 @@ theorem connects (P : V D → Prop) (h : ∀ x y, Edge D a x y → (P x ↔ P y)
     ∀ x y, P x ↔ P y := by
   have c (x : V D) : P x ↔ P (a,2,x.2.2) := by
     refine (h x (x.1,2,x.2.2) ⟨D.E.refl _, ?_⟩).trans ?_
-    · simp [step, crossed]
+    · simp only [step, crossed, Fin.isValue, Fin.reduceEq, and_false, or_self, ↓reduceIte]
     · refine D.E.conn (fun u => P (u,2,x.2.2)) (fun u v huv => h _ _ ⟨huv,?_⟩) x.1 a
-      simp [step, crossed]
+      simp only [step, crossed, Fin.isValue, Fin.reduceEq, and_self, or_self, and_false, ↓reduceIte]
   have flip : P (a,2,false) ↔ P (a,2,true) := by
     refine (c (a,0,false)).symm.trans ((h (a,0,false) (a,1,true)
       ⟨D.E.refl _, ?_⟩).trans (c (a,1,true)))
-    simp [step, crossed]
+    simp only [step, crossed, Fin.isValue, and_self, zero_ne_one, one_ne_zero, or_false,
+        ↓reduceIte, Bool.not_false]
   intro x y
   refine (c x).trans (Iff.trans ?_ (c y).symm)
   cases x.2.2 <;> cases y.2.2 <;> first | rfl | exact flip | exact flip.symm
@@ -1447,7 +1448,7 @@ def cover : Cover (graph A) where
       have h : ¬crossed x.2.1 x.2.1 := by
         unfold crossed
         omega
-      simp [step, h]
+      simp only [step, h, and_false, ↓reduceIte]
     symm := by
       intro x y h
       refine ⟨D.E.symm h.1, ?_⟩
@@ -1507,7 +1508,8 @@ theorem sheet_stage (hT : T.Generic) (hc : C.Cofinal) {n : ℕ} (a : (C.r n).E.V
     have h' := e.hom hxy
     rw [hx,hy] at h'
     have h'' : Triple.step (C.r n) a a a 2 2 false = true := h'.2
-    simp [Triple.step, Triple.crossed] at h''
+    simp only [Triple.step, Triple.crossed, Fin.isValue, Fin.reduceEq, and_self, or_self,
+        and_false, ↓reduceIte, Bool.false_eq_true] at h''
 
 end CoverTower
 
@@ -1560,9 +1562,11 @@ theorem table_iso {f : B.V → A.V} {g : C.V → A.V}
   obtain ⟨ha, hf⟩ := Prod.mk.inj (eq_of_heq h)
   refine ⟨i.symm.trans j, ?_, ?_⟩
   · intro x y
-    simpa using iff_of_eq (congrFun (congrFun ha (i.symm x)) (i.symm y))
+    simpa only [Equiv.trans_apply,
+        Equiv.apply_symm_apply] using iff_of_eq (congrFun (congrFun ha (i.symm x)) (i.symm y))
   · intro x
-    simpa using (congrFun hf (i.symm x)).symm
+    simpa only [Equiv.trans_apply, comp_apply,
+        Equiv.apply_symm_apply] using (congrFun hf (i.symm x)).symm
 
 /-- Relabelling the vertices is a connected epimorphism. -/
 def relabel (e : B.V ≃ C.V) (he : ∀ x y, B.adj x y ↔ C.adj (e x) (e y)) : CEpi B C where
@@ -1615,7 +1619,7 @@ theorem sheet_nonempty (i : B.V) : (C.sheet f i).Nonempty := by
   obtain ⟨v, hv⟩ := f.onto i
   obtain ⟨u, hu⟩ := (C.r n).onto v
   obtain ⟨x, hx⟩ := C.seq.proj_onto n u
-  exact ⟨x, by change x.val n = u at hx; simp [sheet, hx, hu, hv]⟩
+  exact ⟨x, by change x.val n = u at hx; simp only [sheet, mem_ofPred_eq, hx, hu, hv]⟩
 
 theorem sheet_clopen (i : B.V) : IsClopen (C.sheet f i) := by
   let U := {v : (C.seq.obj n).V | f (C.r n v) = i}
@@ -2259,7 +2263,7 @@ def first : Graph where
   adj _ _ := True
   refl _ := trivial
   symm _ := trivial
-  conn _ _ _ _ := by simp
+  conn _ _ _ _ := by simp only
 
 theorem exists_generic : ∃ T : Tower, T.Generic ∧ Subsingleton (T.obj 0).V := by
   choose G p h using common
@@ -2500,9 +2504,9 @@ theorem local_angles (hT : T.Generic) (hq : Continuous q)
   change g p * _ = _
   by_cases hr : R i j
   · have h : g p = 1 := hg' (mem_iUnion.mpr ⟨⟨j, hji, iff_true_intro hr⟩, hi, hj⟩)
-    simp [h, hr]
+    simp only [h, one_mul, hr, ↓reduceIte]
   · have h : g p = 0 := hg (mem_iUnion.mpr ⟨⟨j, hji, iff_false_intro hr⟩, hi, hj⟩)
-    simp [h, hr]
+    simp only [h, zero_mul, hr, ↓reduceIte]
 
 open Classical in
 /-- The exponential descends, although the assigned angles can jump by a full turn. -/
@@ -2522,9 +2526,9 @@ theorem edge_angles (hT : T.Generic) (hq : IsQuotientMap q)
     filter_upwards [(C.sheet_clopen f (C.label f x)).isOpen.mem_nhds (show x ∈ _ from rfl)]
       with y hy
     change C.label f y = C.label f x at hy
-    simp [u, hy]
+    simp only [hy, comp_apply, u]
   have hsame (x y : C.seq.Point) (h : C.seq.Adj x y) (hl : C.label f x = C.label f y) :
-      u x = u y := by simp [u, hl, (he x y).mpr h]
+      u x = u y := by simp only [hl, (he x y).mpr h, u]
   have hdiff (x y : C.seq.Point) (h : C.seq.Adj x y) (hl : C.label f x ≠ C.label f y) :
       u x = if R (C.label f x) (C.label f y) then 2 * π else 0 :=
     ha _ _ hl.symm _ ⟨x, rfl, rfl⟩ ⟨y, rfl, ((he x y).mpr h).symm⟩
@@ -2810,7 +2814,7 @@ theorem angle_clopen {W : Type} [TopologicalSpace W] {v : W → ℝ}
   let a := v x - π
   let b := v x + π
   have h : v x ∈ Ioo a b := ⟨sub_lt_self _ pi_pos, lt_add_of_pos_right _ pi_pos⟩
-  have hi := Circle.exp_injOn_Ico (a := a) (b := b) (by dsimp [a, b]; linarith)
+  have hi := Circle.exp_injOn_Ico (a := a) (b := b) (by dsimp only [b, a]; linarith)
   filter_upwards [(isOpen_Ioo.preimage hv).mem_nhds h] with y hy
   exact hi (Ioo_subset_Ico_self hy) (Ioo_subset_Ico_self h) ((he y).trans (he x).symm)
 
@@ -2898,7 +2902,7 @@ theorem exists_independent (hT : T.Generic) (h0 : Subsingleton (T.obj 0).V)
   have hez (x : C.seq.Point) : Circle.exp (z x) = 1 := by
     simp only [z, Circle.exp_sub, hfe, hue, hve, Circle.exp_add, Circle.exp_zsmul, div_self']
   have hzs (x y : C.seq.Point) (hxy : C.seq.Adj x y) (hl : C.label φ x = C.label φ y) :
-      z x = z y := by simp [z, hus x y hxy hl, hvs x y hxy hl, (he x y).mpr hxy]
+      z x = z y := by simp only [zsmul_eq_mul, (he x y).mpr hxy, hus x y hxy hl, hvs x y hxy hl, z]
   have hzd (c : Bool) : a • (if false = c then -(2 * π) else 0) +
       b • (if true = c then -(2 * π) else 0) = (0 : ℝ) := by
     apply neg_eq_zero.mp
@@ -2909,8 +2913,12 @@ theorem exists_independent (hT : T.Generic) (h0 : Subsingleton (T.obj 0).V)
     abel
   have hp : -(2 * π) ≠ 0 := neg_ne_zero.mpr (by positivity)
   constructor
-  · simpa [zsmul_eq_mul, hp] using hzd false
-  · simpa [zsmul_eq_mul, hp] using hzd true
+  · simpa only [↓reduceIte, smul_neg, zsmul_eq_mul, Bool.true_eq_false, smul_zero, add_zero,
+      neg_eq_zero, mul_eq_zero, Int.cast_eq_zero, OfNat.ofNat_ne_zero, pi_ne_zero, or_self,
+      or_false] using hzd false
+  · simpa only [Bool.false_eq_true, ↓reduceIte, smul_zero, smul_neg, zsmul_eq_mul, zero_add,
+      neg_eq_zero, mul_eq_zero, Int.cast_eq_zero, OfNat.ofNat_ne_zero, pi_ne_zero, or_self,
+      or_false] using hzd true
 
 end CoverTower
 

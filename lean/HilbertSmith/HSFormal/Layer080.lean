@@ -97,9 +97,9 @@ theorem defect_term₁ (σ τ κ : C.X) :
       -(T σ κ * (C.dual (N + 1) hC).d κ τ) := by
   rw [dual_d_apply]
   by_cases hd : C.d τ κ = 0
-  · simp [hd]
+  · simp only [hd, zero_mul, mul_zero, neg_zero]
   by_cases h0 : T σ κ = 0
-  · rw [← hT κ σ, h0]; simp
+  · rw [← hT κ σ, h0]; simp only [mul_zero, zero_mul, neg_zero]
   have e₁ := C.d_deg _ _ hd
   have e₂ := hTdeg _ _ h0
   rw [← hT κ σ, e₁]
@@ -112,9 +112,9 @@ theorem defect_term₂ (σ τ κ : C.X) :
       -(C.d σ κ * T κ τ) := by
   rw [dual_d_apply]
   by_cases hd : C.d σ κ = 0
-  · simp [hd]
+  · simp only [hd, mul_zero, zero_mul, neg_zero]
   by_cases h0 : T κ τ = 0
-  · rw [← hT τ κ, h0]; simp
+  · rw [← hT τ κ, h0]; simp only [mul_zero, zero_mul, neg_zero]
   have e₁ := C.d_deg _ _ hd
   have e₂ := hTdeg _ _ h0
   rw [← hT τ κ]
@@ -253,7 +253,8 @@ omit [∀ i, DecidablePred (P i)] in
 theorem _root_.HSFormal.Cubical.BasedComplex.mul_projHom_transpose_apply_full {C : BasedComplex}
     {Q : C.X → Prop} [DecidablePred Q] (hQ : C.IsSub Q) {Z : Type*} (M : Matrix Z C.X ℚ) (z : Z)
     (σ : {σ // ¬Q σ}) : (M * (projHom hQ).fᵀ) z σ = M z σ.1 := by
-  simp [projHom, Matrix.mul_apply]
+  simp only [projHom, transpose_of, Matrix.mul_apply, of_apply, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
 theorem inclHom_transpose_mul (hP : ∀ i, (A.C i).IsSub (P i)) (i : ℕ) :
     (inclHom (hP i)).fᵀ * (inclHom (hP i)).f = 1 := by
@@ -264,7 +265,8 @@ theorem inclHom_transpose_mul (hP : ∀ i, (A.C i).IsSub (P i)) (i : ℕ) :
 theorem projHom_mul_transpose (hP : ∀ i, (A.C i).IsSub (P i)) (i : ℕ) :
     (projHom (hP i)).f * (projHom (hP i)).fᵀ = 1 := by
   ext σ τ
-  simp [projHom, Matrix.mul_apply, Matrix.one_apply, Subtype.ext_iff]
+  simp only [projHom, transpose_of, Matrix.mul_apply, of_apply, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Matrix.one_apply, Subtype.ext_iff]
 
 section Asymptotic
 
@@ -421,10 +423,10 @@ theorem toComplex_d (A : ControlledSeq X) (r r' : ℤ) :
 def δφ : Homotopy (dualHom (asymptoticObjInvolution π X) P.N ((P.jHom).toComplex π) ≫
     dualityMap π P.hBd P.bdHom ≫ (P.jHom).toComplex π) 0 where
   hom r r' := P.topHom π r r'
-  zero r r' h := P.topHom_eq_zero π (by simpa using h)
+  zero r r' h := P.topHom_eq_zero π (by simpa only [ne_eq, ComplexShape.down_Rel] using h)
   comm r := by
     rw [dNext_eq _ (show (ComplexShape.down ℤ).Rel r (r - 1) by simp),
-      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp)]
+      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp only [ComplexShape.down_Rel])]
     simp only [HomologicalComplex.comp_f, HomologicalComplex.zero_f, add_zero, dualHom_f,
       dualityMap_f, Hom.toComplex_f, asymptoticObjInvolution_star, transpose_hom,
       Linear.units_smul_comp]
@@ -486,7 +488,7 @@ theorem δφ_symm : IsSymmHomotopy (asymptoticObjInvolution π X) P.N (P.δφ π
   · simp only [transposeHomFamily, δφ_hom]
     rw [P.topHom_eq_zero π (show (P.N : ℤ) - r' + 1 ≠ P.N - r by omega), P.topHom_eq_zero π hr,
       StrictInvolution.star_zero]
-    simp
+    simp only [bidual_hom_f, Linear.comp_units_smul, zero_comp, smul_zero]
   subst hr
   simp only [transposeHomFamily, δφ_hom, bidual_hom_f, asymptoticObjInvolution_star,
     transpose_hom, eqToHom_toComplex_X P.D (sub_sub_cancel (P.N : ℤ) (r + 1)),
@@ -616,7 +618,7 @@ theorem continuous_chartV : Continuous (chartV (n := n)) :=
 
 theorem chartV_injective : Function.Injective (chartV (n := n)) := fun v w h ↦ by
   have := OnePoint.coe_injective (toOnePoint.symm.injective h)
-  simpa using congrArg WithLp.ofLp this
+  simpa only using congrArg WithLp.ofLp this
 
 theorem isOpenMap_chartV : IsOpenMap (chartV (n := n)) :=
   toOnePoint.symm.isOpenMap.comp (OnePoint.isOpenEmbedding_coe.isOpenMap.comp
@@ -638,7 +640,7 @@ theorem chartV_ne_infty (v : Fin n → ℝ) : chartV v ≠ infty := fun h ↦
 theorem dist_y_eq {y : RoundSphere n} (hy : dist y infty = 2) (z : RoundSphere n) :
     dist y z = dist (chartV 0) z := by
   have h0 : dist (chartV (n := n) 0) infty = 2 := by
-    simpa [chartV] using dist_zero_infty (n := n)
+    simpa only [chartV, WithLp.toLp_zero] using dist_zero_infty (n := n)
   rw [dist_eq_norm_amb, dist_eq_norm_amb, amb_eq_neg_northPole hy, amb_eq_neg_northPole h0]
 
 end RoundSphere
@@ -867,7 +869,7 @@ structure CubeCutSteps {p : ℕ} (cd : ControlData p) where
       (𝕃.map ((supportKaroubiFiltration (scalarHom cd.Cp) cd.cubeFlag.P).incl ≫
         forgetControl (scalarHom cd.Cp) (RoundSphere cd.n)) 4
         (projSep 𝕃 cd.cubeFlag.hP cd.cubeFlag.hQ cd.cubeFlag.PY cd.cubeFlag.QY cd.cubeFlag.YPQ
-          cd.cubeFlag.PQ 4 (𝕃.castDeg _ (by simp) (x 0)))))
+          cd.cubeFlag.PQ 4 (𝕃.castDeg _ (by simp only [CharP.cast_eq_zero, zero_add]) (x 0)))))
 
 /-- **`PinchSignature` from the cut steps** (Lemma 11.2, (11.4)–(11.5)): for the fibre signature
 of the cube flag, `σ(Δ_1[𝔪_id])` is `±` the value on the last class. -/

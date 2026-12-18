@@ -87,13 +87,13 @@ lemma path_homotopy_of_map_homotopy {X : Type u} {Y : Type v}
     · refine Continuous.if_le continuous_const (by fun_prop) continuous_subtypeVal continuous_const
         fun t ht ↦ by linarith
     · have hle : t.val ≤ 3 / 4 := by linarith
-      simp [hle]; linarith
+      simp only [hle, ↓reduceIte]; linarith
   have hr₀_cont : Continuous r₀ := by
     refine Continuous.if_le continuous_const ?_ continuous_subtypeVal continuous_const fun t ht ↦ ?_
     · refine Continuous.if_le (by fun_prop) continuous_const continuous_subtypeVal continuous_const
         fun t ht ↦ by linarith
     · have hle : t.val ≤ 3 / 4 := by linarith
-      simp [hle]; linarith
+      simp only [hle, ↓reduceIte]; linarith
   have hs₀_mem : ∀ t : I, s₀ t ∈ Icc (0 : ℝ) 1 := fun t ↦ by
     dsimp [s₀]; split_ifs <;> constructor <;> linarith [t.property.1, t.property.2]
   have hr₀_mem : ∀ t : I, r₀ t ∈ Icc (0 : ℝ) 1 := fun t ↦ by
@@ -127,16 +127,19 @@ lemma path_homotopy_of_map_homotopy {X : Type u} {Y : Type v}
       · rw [dite_eq_left ht1]
         have hs0 : sMap (0, t) = unitInterval.symm (⟨2 * t.val, by linarith [t.property.1],
             by linarith⟩ : I) := by
-          ext; dsimp only [sMap, s₀, unitInterval.symm]; rw [ite_eq_left ht1]; simp
+          ext; dsimp only [sMap, s₀, unitInterval.symm]; rw [ite_eq_left ht1]; simp only [
+              Icc.coe_zero, sub_zero, one_mul, add_zero]
         have hr0 : rMap (0, t) = 0 := by
-          ext; dsimp only [rMap, r₀]; rw [ite_eq_left ht1]; simp
+          ext; dsimp only [rMap, r₀]; rw [ite_eq_left ht1]; simp only [Icc.coe_zero, sub_zero,
+              mul_zero, zero_mul, add_zero]
         rw [hs0, hr0, γ.source]; rfl
       · rw [dite_eq_right ht1]
         by_cases ht2 : t.val ≤ 3 / 4
         · have hle2 : 2 * t.val - 1 ≤ 1 / 2 := by linarith
           rw [dite_eq_left hle2]
           have hs0 : sMap (0, t) = 0 := by
-            ext; dsimp only [sMap, s₀]; rw [ite_eq_right ht1, ite_eq_left ht2]; simp
+            ext; dsimp only [sMap, s₀]; rw [ite_eq_right ht1, ite_eq_left ht2]; simp only [
+                Icc.coe_zero, sub_zero, mul_zero, add_zero]
           have hr0 : rMap (0, t) = ⟨2 * (2 * t.val - 1), by linarith, by linarith⟩ := by
             ext; dsimp only [rMap, r₀]; rw [ite_eq_right ht1, ite_eq_left ht2]; simp; ring
           rw [hs0, hr0, H.apply_zero]; rfl
@@ -146,17 +149,23 @@ lemma path_homotopy_of_map_homotopy {X : Type u} {Y : Type v}
               ⟨2 * (2 * t.val - 1) - 1, by linarith, by linarith [t.property.2]⟩ := by
             ext; dsimp only [sMap, s₀]; rw [ite_eq_right ht1, ite_eq_right ht2]; simp; ring
           have hr0 : rMap (0, t) = 1 := by
-            ext; dsimp only [rMap, r₀]; rw [ite_eq_right ht1, ite_eq_right ht2]; simp
+            ext; dsimp only [rMap, r₀]; rw [ite_eq_right ht1, ite_eq_right ht2]; simp only [
+                Icc.coe_zero, sub_zero, mul_one, zero_mul, add_zero, Icc.coe_one]
           rw [hs0, hr0, γ.target]; rfl
     map_one_left := fun t ↦ by
-      have hs1 : sMap (1, t) = 1 := by ext; simp [sMap]
-      have hr1 : rMap (1, t) = t := by ext; simp [rMap]
+      have hs1 : sMap (1, t) = 1 := by ext; simp only [Icc.coe_one, sub_self, zero_mul, zero_add,
+          sMap]
+      have hr1 : rMap (1, t) = t := by ext; simp only [Icc.coe_one, sub_self, zero_mul, one_mul,
+          zero_add, rMap]
       change H (sMap (1, t), γ (rMap (1, t))) = h₂ (γ t)
       rw [hs1, hr1, H.apply_one]
     prop' := fun u t ht ↦ by
       rcases ht with rfl | rfl
-      · have hs0 : sMap (u, 0) = 1 := by ext; simp [sMap, s₀]
-        have hr0 : rMap (u, 0) = 0 := by ext; simp [rMap, r₀]
+      · have hs0 : sMap (u, 0) = 1 := by ext; simp only [one_div, Icc.coe_zero, inv_nonneg,
+          Nat.ofNat_nonneg, ↓reduceIte, mul_zero, sub_zero, mul_one, sub_add_cancel, Icc.coe_one,
+          s₀, sMap]
+        have hr0 : rMap (u, 0) = 0 := by ext; simp only [one_div, Icc.coe_zero, inv_nonneg,
+            Nat.ofNat_nonneg, ↓reduceIte, mul_zero, add_zero, r₀, rMap]
         change H (sMap (u, 0), γ (rMap (u, 0))) = _
         rw [hs0, hr0, γ.source, H.apply_one]
         exact (trace.symm.trans ((γ.map h₁.continuous).trans trace)).source.symm
@@ -303,8 +312,10 @@ theorem contractibleSpace_of_homotopyEquiv {X : Type u} {Y : Type v}
   obtain ⟨Hleft⟩ := e.left_inv
   refine ⟨e.invFun b₀, ⟨Hleft.symm.trans {
     toContinuousMap := ⟨fun p ↦ e.invFun (H (p.1, e.toFun p.2)), by fun_prop⟩
-    map_zero_left := fun a ↦ by simp
-    map_one_left := fun a ↦ by simp
+    map_zero_left := fun a ↦ by simp only [ContinuousMap.Homotopy.apply_zero,
+        ContinuousMap.id_apply, ContinuousMap.HomotopyEquiv.coe_invFun, ContinuousMap.comp_apply]
+    map_one_left := fun a ↦ by simp only [ContinuousMap.Homotopy.apply_one,
+        ContinuousMap.const_apply, ContinuousMap.HomotopyEquiv.coe_invFun]
   }⟩⟩
 
 /-- `ContractibleSpace` is invariant under homotopy equivalence across arbitrary universes. -/
@@ -384,7 +395,8 @@ private lemma continuousOn_cubeShrink (n : ℕ) :
   simp only [cubeShrink, hp, ↓reduceIte]
 
 private lemma cubeShrink_zero (n : ℕ) (u : Fin n → I) : cubeShrink n (0, u) = u := by
-  ext i; simp [cubeShrink, (u i).property.1, (u i).property.2]
+  ext i; simp only [cubeShrink, Icc.coe_zero, zero_lt_one, ↓reduceIte, zero_div, sub_zero, div_one,
+      (u i).property.2, inf_of_le_right, (u i).property.1, sup_of_le_right, Subtype.coe_eta]
 
 private lemma cubeShrink_mem_boundary {n : ℕ} (hn : 1 ≤ n) {p : I × (Fin n → I)}
     (hpO : (p.1 : ℝ) < 1) (heq : (p.1 : ℝ) = 2 * cubeDist hn p.2) :
@@ -427,7 +439,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
          have h0 : (⟨min 1 (2 * cubeDist hn1 u),
              ⟨le_min zero_le_one (by linarith [cubeDist_nonneg hn1 u]),
               min_le_left _ _⟩⟩ : I) = 0 := by
-           ext; simp [hd0]
+           ext; simp only [hd0, mul_zero, zero_le_one, inf_of_le_right, Icc.coe_zero]
          change γ ⟨min 1 (2 * cubeDist hn1 u), _⟩ = x
          rw [h0, hγ_zero]⟩ := by
   let d : (Fin n → I) → ℝ := cubeDist hn1
@@ -449,7 +461,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
           have hopen : IsOpen {p : I × (Fin n → I) | 2 * d p.2 < (p.1 : ℝ)} :=
             isOpen_lt (continuous_const.mul (hd_cont.comp continuous_snd))
               (continuous_subtypeVal.comp continuous_fst)
-          filter_upwards [hopen.mem_nhds (by simpa [ht1] using hd1)] with p hp
+          filter_upwards [hopen.mem_nhds (by simpa only [mem_ofPred_eq, ht1] using hd1)] with p hp
           simp only [K, ite_eq_right_iff]
           exact fun hle ↦ absurd hle (not_le.mpr hp)
         refine ContinuousAt.congr ?_ hev.symm
@@ -467,16 +479,16 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
         have hslice : ({(1 : I)} ×ˢ (Set.univ : Set (Fin n → I))) ⊆ G ⁻¹' U := by
           rintro ⟨t, w⟩ ⟨ht, _⟩
           rw [Set.mem_singleton_iff] at ht; subst ht
-          simpa [Set.mem_preimage, hG_one] using hxU
+          simpa only [mem_preimage, hG_one] using hxU
         obtain ⟨V, _, hVo, _, h1V, hunivW, hVW⟩ :=
           generalized_tube_lemma isCompact_singleton isCompact_univ hpre hslice
         have h1mem : (1 : I) ∈ V := h1V (Set.mem_singleton 1)
         have hγ_open : IsOpen (γ ⁻¹' U) := hUo.preimage hγ_cont
         have h2mem : (⟨min 1 (2 * d u₀), ⟨le_min zero_le_one (by linarith [hd_nonneg u₀]),
             min_le_left _ _⟩⟩ : I) ∈ γ ⁻¹' U := by
-          convert (show (1 : I) ∈ γ ⁻¹' U from hxU); simp [hd_eq]
+          convert (show (1 : I) ∈ γ ⁻¹' U from hxU); simp only [hd_eq, min_self, Icc.coe_one]
         have hnhds1 : {p : I × (Fin n → I) | p.1 ∈ V} ∈ 𝓝 (t₀, u₀) :=
-          (hVo.preimage continuous_fst).mem_nhds (by simpa [ht_eq] using h1mem)
+          (hVo.preimage continuous_fst).mem_nhds (by simpa only [ht_eq, mem_preimage] using h1mem)
         have hnhds2 : {p : I × (Fin n → I) | (⟨min 1 (2 * d p.2),
             ⟨le_min zero_le_one (by linarith [hd_nonneg p.2]), min_le_left _ _⟩⟩ : I) ∈
             γ ⁻¹' U} ∈ 𝓝 (t₀, u₀) :=
@@ -524,7 +536,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
           exact le_antisymm h1 h2
         have hbd : cubeShrink n p ∈ Cube.boundary (Fin n) := cubeShrink_mem_boundary hn1 hpO heq
         rw [hG_bd p.1 (cubeShrink n p) hbd]
-        congr 1; ext; simp [← heq, p.1.property.2]
+        congr 1; ext; simp only [← heq, p.1.property.2, inf_of_le_right]
       exact hK_on.continuousAt (hOo.mem_nhds htlt)
   refine ⟨{
     toContinuousMap := ⟨K, hK_cont⟩
@@ -537,7 +549,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
       by_cases h : (1 : ℝ) ≤ 2 * d u
       · simp only [h, ↓reduceIte, hG_one]
         have h1 : (⟨min 1 (2 * d u), ⟨le_min zero_le_one (by linarith [hd_nonneg u]),
-            min_le_left _ _⟩⟩ : I) = 1 := by ext; simp [min_eq_left h]
+            min_le_left _ _⟩⟩ : I) = 1 := by ext; simp only [min_eq_left h, Icc.coe_one]
         change γ 1 = γ ⟨min 1 (2 * d u), _⟩
         rw [h1]
       · simp only [h, ↓reduceIte]; rfl
@@ -553,7 +565,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
         rw [cubeShrink_zero, hG_zero, α.property u hu]
       · simp only [ht0, ↓reduceIte]
         have h0 : (⟨min 1 (0 : ℝ), ⟨le_min zero_le_one le_rfl, min_le_left _ _⟩⟩ : I) = 0 := by
-          ext; simp
+          ext; simp only [zero_le_one, inf_of_le_right, Icc.coe_zero]
         change γ ⟨min 1 (0 : ℝ), _⟩ = x
         rw [h0, hγ_zero]
   }⟩
@@ -592,7 +604,7 @@ theorem asphericalSpace_of_homotopyEquiv {X : Type u} {Y : Type v}
     simp only [γ, hnot, ↓reduceIte]
   have hnull : ∀ α : GenLoop (Fin n) X x, GenLoop.Homotopic α _ := fun α ↦ by
     let fα : GenLoop (Fin n) Y (e x) :=
-      ⟨e.toFun.comp α.val, fun u hu ↦ by simp [α.property u hu]⟩
+      ⟨e.toFun.comp α.val, fun u hu ↦ by simp only [ContinuousMap.comp_apply, α.property u hu]⟩
     let cY : GenLoop (Fin n) Y (e x) := ⟨ContinuousMap.const _ (e x), fun _ _ ↦ rfl⟩
     have hhomY : GenLoop.Homotopic fα cY :=
       Quotient.exact ((hY.out (e x) n hn).elim (⟦fα⟧ : HomotopyGroup.Pi n Y (e x)) ⟦cY⟧)
@@ -675,7 +687,8 @@ def bouquetFinOneHomeomorphCircle : Bouquet (Fin 1) ≃ₜ Circle where
     cases x with
     | center =>
       change Bouquet.petalCircle (0 : Fin 1) 1 = Bouquet.center
-      have h0 : (1 : Circle) = Bouquet.unitToCircle 0 := by simp [Bouquet.unitToCircle]
+      have h0 : (1 : Circle) = Bouquet.unitToCircle 0 := by simp only [Bouquet.unitToCircle,
+          Icc.coe_zero, mul_zero, Circle.exp_zero]
       rw [h0, Bouquet.petalCircle_unitToCircle, Bouquet.petal_zero]
     | pt i r =>
       have hi : i = 0 := Subsingleton.elim i 0
@@ -742,7 +755,7 @@ private lemma bouquet_fin_le_finrank_rat_one (r : ℕ)
       · intro j _ hji; rw [map_smul, hφ_ne i j hji, smul_zero]
       · intro hnot; exact (hnot hi).elim
     rwa [hterm] at h0
-  simpa using hli.fintype_card_le_finrank
+  simpa only [ge_iff_le, Fintype.card_fin] using hli.fintype_card_le_finrank
 
 /-- If `Bouquet (Fin r)` has vanishing Euler characteristic, then `r = 1`. -/
 theorem bouquet_fin_eulerCharacteristicZero_eq_one {r : ℕ}
@@ -770,7 +783,7 @@ theorem bouquet_fin_eulerCharacteristicZero_eq_one {r : ℕ}
     have hge : 2 ≤ n := by simp only [Finset.mem_range, not_lt] at hn2; exact hn2
     have : Subsingleton (SingularHomology ℚ (Bouquet (Fin r)) n) :=
       Bouquet.singularHomology_ge_two_subsingleton ℚ hge
-    simp [Module.finrank_zero_of_subsingleton]
+    simp only [Int.reduceNeg, Module.finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
   rw [hsplit, Finset.sum_range_succ, Finset.sum_range_one, hdim0] at hsum
   have hdim1 : Module.finrank ℚ (SingularHomology ℚ (Bouquet (Fin r)) 1) = 1 := by omega
   have hrle : r ≤ 1 := hdim1 ▸ bouquet_fin_le_finrank_rat_one r
@@ -825,15 +838,15 @@ def edge (G : FinGraph) (e : G.E) (t : I) : G.Space :=
 
 @[simp]
 lemma edge_zero (e : G.E) : G.edge e 0 = Space.vtx (G.src e) := by
-  simp [edge]
+  simp only [edge, Icc.coe_zero, ↓reduceDIte]
 
 @[simp]
 lemma edge_one (e : G.E) : G.edge e 1 = Space.vtx (G.tgt e) := by
-  simp [edge]
+  simp only [edge, Icc.coe_one, one_ne_zero, ↓reduceDIte]
 
 lemma edge_of_mem_Ioo (e : G.E) {t : I} (h0 : 0 < t.val) (h1 : t.val < 1) :
     G.edge e t = Space.edgePt e ⟨t.val, h0, h1⟩ := by
-  simp [edge, h0.ne', h1.ne]
+  simp only [edge, h0.ne', ↓reduceDIte, h1.ne]
 
 /-- Case split on `t : I`: either `t = 0`, `t = 1`, or `0 < t.val ∧ t.val < 1`. -/
 lemma unitInterval_cases (t : I) : t = 0 ∨ t = 1 ∨ (0 < t.val ∧ t.val < 1) := by
@@ -851,7 +864,7 @@ instance instTopologicalSpace (G : FinGraph) : TopologicalSpace G.Space :=
 
 lemma isOpen_iff (U : Set G.Space) :
     IsOpen U ↔ ∀ e : G.E, IsOpen (G.edge e ⁻¹' U) := by
-  simp [isOpen_iSup_iff, isOpen_coinduced]
+  simp only [isOpen_iSup_iff, isOpen_coinduced]
 
 lemma isClosed_iff (F : Set G.Space) :
     IsClosed F ↔ ∀ e : G.E, IsClosed (G.edge e ⁻¹' F) := by
@@ -886,8 +899,10 @@ lemma isOpen_openEdge (e : G.E) : IsOpen (G.openEdge e) := by
       ext t
       simp only [mem_preimage, openEdge, mem_ofPred_eq]
       rcases unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-      · simp
-      · simp
+      · simp only [edge_zero, reduceCtorEq, exists_false, Icc.coe_zero, lt_self_iff_false,
+          zero_lt_one, and_true]
+      · simp only [edge_one, reduceCtorEq, exists_false, Icc.coe_one, zero_lt_one,
+          lt_self_iff_false, and_false]
       · rw [edge_of_mem_Ioo e' h0 h1]
         exact ⟨fun _ ↦ ⟨h0, h1⟩, fun _ ↦ ⟨⟨t.val, h0, h1⟩, rfl⟩⟩
     rw [heq]
@@ -919,8 +934,10 @@ lemma isOpen_openEdgeInterval (e : G.E) (a b : ℝ) :
       ext t
       simp only [mem_preimage, openEdgeInterval, mem_ofPred_eq]
       rcases unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-      · simp
-      · simp
+      · simp only [edge_zero, reduceCtorEq, and_false, exists_false, Icc.coe_zero,
+          lt_self_iff_false, zero_lt_one, and_true, false_and]
+      · simp only [edge_one, reduceCtorEq, and_false, exists_false, Icc.coe_one, zero_lt_one,
+          lt_self_iff_false, false_and]
       · rw [edge_of_mem_Ioo e' h0 h1]
         constructor
         · rintro ⟨r, ha, hb, hr⟩
@@ -962,20 +979,20 @@ lemma isOpen_starNbhd (v : G.V) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) :
     rcases unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
     · rw [edge_zero]
       constructor
-      · intro hs; left; simp [hs, hδ0]
+      · intro hs; left; simp only [hs, ↓reduceIte, mem_ofPred_eq, Icc.coe_zero, hδ0]
       · rintro (h | h)
         · split_ifs at h with hs
           · exact hs
           · exact False.elim h
         · split_ifs at h with ht
-          · simp at h; linarith
+          · simp only [mem_ofPred_eq, Icc.coe_zero, sub_neg] at h; linarith
           · exact False.elim h
     · rw [edge_one]
       constructor
       · intro ht; right; simp [ht]; linarith
       · rintro (h | h)
         · split_ifs at h with hs
-          · simp at h; linarith
+          · simp only [mem_ofPred_eq, Icc.coe_one] at h; linarith
           · exact False.elim h
         · split_ifs at h with ht
           · exact ht
@@ -983,8 +1000,8 @@ lemma isOpen_starNbhd (v : G.V) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) :
     · rw [edge_of_mem_Ioo e h0 h1]
       constructor
       · rintro (⟨hs, hr⟩ | ⟨ht, hr⟩)
-        · left; simp [hs, hr]
-        · right; simp [ht, hr]
+        · left; simp only [hs, ↓reduceIte, mem_ofPred_eq, hr]
+        · right; simp only [ht, ↓reduceIte, mem_ofPred_eq, hr]
       · rintro (h | h)
         · split_ifs at h with hs
           · exact Or.inl ⟨hs, h⟩
@@ -1074,16 +1091,16 @@ instance instT2Space (G : FinGraph) : T2Space G.Space := by
         rcases lt_or_gt_of_ne hrs with hlt | hgt
         · refine ⟨G.openEdgeInterval e 0 m, G.openEdgeInterval e m 1,
             isOpen_openEdgeInterval e 0 m, isOpen_openEdgeInterval e m 1,
-            ⟨r, r.property.1, by dsimp [m]; linarith, rfl⟩,
-            ⟨s, by dsimp [m]; linarith, s.property.2, rfl⟩, ?_⟩
+            ⟨r, r.property.1, by dsimp only [m]; linarith, rfl⟩,
+            ⟨s, by dsimp only [m]; linarith, s.property.2, rfl⟩, ?_⟩
           rw [Set.disjoint_left]
           rintro _ ⟨t₁, _, ht1, rfl⟩ ⟨t₂, ht2, _, hEq⟩
           have hval : t₁.val = t₂.val := congrArg Subtype.val (Space.edgePt.inj hEq).2
           linarith
         · refine ⟨G.openEdgeInterval e m 1, G.openEdgeInterval e 0 m,
             isOpen_openEdgeInterval e m 1, isOpen_openEdgeInterval e 0 m,
-            ⟨r, by dsimp [m]; linarith, r.property.2, rfl⟩,
-            ⟨s, s.property.1, by dsimp [m]; linarith, rfl⟩, ?_⟩
+            ⟨r, by dsimp only [m]; linarith, r.property.2, rfl⟩,
+            ⟨s, s.property.1, by dsimp only [m]; linarith, rfl⟩, ?_⟩
           rw [Set.disjoint_left]
           rintro _ ⟨t₁, ht1, _, rfl⟩ ⟨t₂, _, ht2, hEq⟩
           have hval : t₁.val = t₂.val := congrArg Subtype.val (Space.edgePt.inj hEq).2
@@ -1370,9 +1387,12 @@ theorem cw_compact_dimAtMostOne_exists_finGraph_homeomorph {X : Type u} [Topolog
     rw [hpt0_closed_eq v, mem_singleton_iff] at hxv'
     exact ⟨v, hxv'⟩
   have hneg1_sph : (fun _ : Fin 1 ↦ (-1 : ℝ)) ∈ Metric.sphere (0 : Fin 1 → ℝ) 1 := by
-    rw [Metric.mem_sphere, dist_zero_right, Pi.norm_def]; simp
+    rw [Metric.mem_sphere, dist_zero_right, Pi.norm_def]; simp only [Finset.univ_unique,
+        Fin.default_eq_zero, Fin.isValue, nnNorm_neg, nnNorm_one, Finset.sup_singleton,
+        NNReal.coe_one]
   have hpos1_sph : (fun _ : Fin 1 ↦ (1 : ℝ)) ∈ Metric.sphere (0 : Fin 1 → ℝ) 1 := by
-    rw [Metric.mem_sphere, dist_zero_right, Pi.norm_def]; simp
+    rw [Metric.mem_sphere, dist_zero_right, Pi.norm_def]; simp only [Finset.univ_unique,
+        Fin.default_eq_zero, Fin.isValue, nnNorm_one, Finset.sup_singleton, NNReal.coe_one]
   choose src0 hsrc0 using fun e : hCW.cell 1 ↦ hbd_in_0 e (fun _ ↦ -1) hneg1_sph
   choose tgt0 htgt0 using fun e : hCW.cell 1 ↦ hbd_in_0 e (fun _ ↦ 1) hpos1_sph
   let G : FinGraph :=
@@ -1487,7 +1507,7 @@ theorem cw_compact_dimAtMostOne_exists_finGraph_homeomorph {X : Type u} [Topolog
         hCW.map 1 c w
       rw [e1.symm_apply_apply]
       congr 1; ext i; have hi : i = 0 := Subsingleton.elim i 0; subst hi
-      simp [toBall, r]; ring
+      simp only [Fin.isValue, toBall, r]; ring
     | m + 2 => exact (hgt (m + 2) (by omega)).elim c
   let eEquiv : G.Space ≃ X := Equiv.ofBijective Φ ⟨hΦ_inj, hΦ_surj⟩
   let hHomeo : G.Space ≃ₜ X := hΦ_cont.homeoOfEquivCompactToT2 (f := eEquiv)
@@ -1642,8 +1662,8 @@ def FinGraph.edgeHomeo (G : FinGraph) (e₀ : G.E) (φ : I ≃ₜ I) (h0 : φ 0 
           have hfun : toF ∘ G.edge e = fun t : I ↦ G.edge e (φ t) := by
             funext t
             rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨hpos, hlt1⟩
-            · simp [toF, h0]
-            · simp [toF, h1]
+            · simp only [Function.comp_apply, edge_zero, h0, toF]
+            · simp only [Function.comp_apply, edge_one, h1, toF]
             · dsimp only [Function.comp_apply]
               rw [FinGraph.edge_of_mem_Ioo e hpos hlt1]
               dsimp only [toF]; rw [ite_eq_left rfl]
@@ -1653,11 +1673,11 @@ def FinGraph.edgeHomeo (G : FinGraph) (e₀ : G.E) (φ : I ≃ₜ I) (h0 : φ 0 
         · have hfun : toF ∘ G.edge e = G.edge e := by
             funext t
             rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨hpos, hlt1⟩
-            · simp [toF]
-            · simp [toF]
+            · simp only [Function.comp_apply, edge_zero, toF]
+            · simp only [Function.comp_apply, edge_one, toF]
             · dsimp only [Function.comp_apply]
               rw [FinGraph.edge_of_mem_Ioo e hpos hlt1]
-              simp [toF, he]
+              simp only [he, ↓reduceIte, toF]
           rw [hfun]; exact FinGraph.continuous_edge e
       continuous_invFun := by
         rw [FinGraph.continuous_iff]
@@ -1667,8 +1687,8 @@ def FinGraph.edgeHomeo (G : FinGraph) (e₀ : G.E) (φ : I ≃ₜ I) (h0 : φ 0 
           have hfun : invF ∘ G.edge e = fun t : I ↦ G.edge e (φ.symm t) := by
             funext t
             rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨hpos, hlt1⟩
-            · simp [invF, h0']
-            · simp [invF, h1']
+            · simp only [Function.comp_apply, edge_zero, h0', invF]
+            · simp only [Function.comp_apply, edge_one, h1', invF]
             · dsimp only [Function.comp_apply]
               rw [FinGraph.edge_of_mem_Ioo e hpos hlt1]
               dsimp only [invF]; rw [ite_eq_left rfl]
@@ -1678,11 +1698,11 @@ def FinGraph.edgeHomeo (G : FinGraph) (e₀ : G.E) (φ : I ≃ₜ I) (h0 : φ 0 
         · have hfun : invF ∘ G.edge e = G.edge e := by
             funext t
             rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨hpos, hlt1⟩
-            · simp [invF]
-            · simp [invF]
+            · simp only [Function.comp_apply, edge_zero, invF]
+            · simp only [Function.comp_apply, edge_one, invF]
             · dsimp only [Function.comp_apply]
               rw [FinGraph.edge_of_mem_Ioo e hpos hlt1]
-              simp [invF, he]
+              simp only [he, ↓reduceIte, invF]
           rw [hfun]; exact FinGraph.continuous_edge e }
 
 /-- Every finite multigraph realization has finitely many homeomorphism orbits. -/
@@ -1709,7 +1729,7 @@ theorem FinGraph.finitelyManyOrbitsSpace (G : FinGraph) : FinitelyManyOrbitsSpac
     apply congrArg (FinGraph.Space.edgePt e)
     apply Subtype.ext
     change stretchVal r.val (1 / 2) = r.val
-    simp [stretchVal]; ring
+    simp only [stretchVal, one_div, Std.le_refl, ↓reduceIte]; ring
 
 /-- **Theorem 1:** Every compact CW-complex of covering dimension at most `1` has finitely many
 homeomorphism orbits. -/
@@ -1831,7 +1851,8 @@ lemma FinGraph.deformEdge_one_s (G : FinGraph) (e₀ e : G.E) (t : I) :
   by_cases h1 : t.val ≤ 1 / 3
   · rw [ite_eq_left h1, clampThird_of_le h1, FinGraph.edge_zero]
     split_ifs with hs
-    · have hval : ((1 : I) : ℝ) + (1 - (1 : I)) * (3 * t.val) = 1 := by simp
+    · have hval : ((1 : I) : ℝ) + (1 - (1 : I)) * (3 * t.val) = 1 := by simp only [Icc.coe_one,
+        sub_self, zero_mul, add_zero]
       rw [hval, projIcc_zero_one_one, FinGraph.edge_one, hs]
     · rfl
   · rw [ite_eq_right h1]
@@ -1839,7 +1860,8 @@ lemma FinGraph.deformEdge_one_s (G : FinGraph) (e₀ e : G.E) (t : I) :
     · rw [ite_eq_left h2]
     · rw [ite_eq_right h2, clampThird_of_ge (not_le.mp h2).le, FinGraph.edge_one]
       split_ifs with ht
-      · have hval : ((1 : I) : ℝ) + (1 - (1 : I)) * (3 * (1 - t.val)) = 1 := by simp
+      · have hval : ((1 : I) : ℝ) + (1 - (1 : I)) * (3 * (1 - t.val)) = 1 := by simp only [
+          Icc.coe_one, sub_self, zero_mul, add_zero]
         rw [hval, projIcc_zero_one_one, FinGraph.edge_one, ht]
       · rfl
 
@@ -1858,10 +1880,12 @@ lemma continuous_linClamp : Continuous (fun p : I × I ↦ linClamp p.1 p.2) :=
         (continuous_subtypeVal.comp continuous_snd))) _
 
 lemma linClamp_zero_t (s : I) : linClamp s 0 = 0 := by
-  ext; simp [linClamp, clampThird_of_le (show ((0 : I) : ℝ) ≤ 1 / 3 by norm_num)]
+  ext; simp only [linClamp, clampThird_of_le (show ((0 : I) : ℝ) ≤ 1 / 3 by norm_num),
+      Icc.coe_zero, mul_zero, add_zero, Icc.mk_zero]
 
 lemma linClamp_one_t (s : I) : linClamp s 1 = 1 := by
-  ext; simp [linClamp, clampThird_of_ge (show (2 / 3 : ℝ) ≤ (1 : I) by norm_num)]
+  ext; simp only [linClamp, clampThird_of_ge (show (2 / 3 : ℝ) ≤ (1 : I) by norm_num), Icc.coe_one,
+      mul_one, sub_add_cancel, Icc.mk_one]
 
 /-- Forward quotient map `G.Space → (G.contractEdge e₀ hne).Space` collapsing `e₀`. -/
 def FinGraph.contractEdgeToFun (G : FinGraph) (e₀ : G.E) (hne : G.src e₀ ≠ G.tgt e₀) :
@@ -1881,7 +1905,7 @@ lemma FinGraph.contractEdgeToFun_edge_self (G : FinGraph) (e₀ : G.E) (hne : G.
   · rw [FinGraph.edge_one]
     change FinGraph.Space.vtx (G.contractVertex e₀ hne (G.tgt e₀)) = _
     dsimp only [FinGraph.contractVertex]; rw [dite_eq_left rfl]
-  · rw [FinGraph.edge_of_mem_Ioo e₀ h0 h1]; simp [FinGraph.contractEdgeToFun]
+  · rw [FinGraph.edge_of_mem_Ioo e₀ h0 h1]; simp only [contractEdgeToFun, ↓reduceDIte, ne_eq]
 
 lemma FinGraph.contractEdgeToFun_edge_ne (G : FinGraph) (e₀ : G.E) (hne : G.src e₀ ≠ G.tgt e₀)
     {e : G.E} (he : e ≠ e₀) (t : I) :
@@ -1891,7 +1915,7 @@ lemma FinGraph.contractEdgeToFun_edge_ne (G : FinGraph) (e₀ : G.E) (hne : G.sr
   · rw [FinGraph.edge_one, FinGraph.edge_one]; rfl
   · rw [FinGraph.edge_of_mem_Ioo (G := G) e h0 h1,
       FinGraph.edge_of_mem_Ioo (G := G.contractEdge e₀ hne) ⟨e, he⟩ h0 h1]
-    simp [FinGraph.contractEdgeToFun, he]
+    simp only [contractEdgeToFun, he, ↓reduceDIte, ne_eq]
 
 lemma FinGraph.continuous_contractEdgeToFun (G : FinGraph) (e₀ : G.E) (hne : G.src e₀ ≠ G.tgt e₀) :
     Continuous (G.contractEdgeToFun e₀ hne) := by
@@ -1955,18 +1979,19 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
           fun p ↦ G'.edge e' (linClamp p.1 p.2) := by
         funext ⟨s, t⟩
         rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-        · simp [HrightFun, linClamp_zero_t]
-        · simp [HrightFun, linClamp_one_t]
+        · simp only [edge_zero, linClamp_zero_t, HrightFun]
+        · simp only [edge_one, linClamp_one_t, HrightFun]
         · rw [FinGraph.edge_of_mem_Ioo e' h0 h1]
       rw [hfun]; exact (FinGraph.continuous_edge e').comp continuous_linClamp
   have hfg_eq : ∀ y : G'.Space, fFun (gFun y) = HrightFun (0, y) := fun y ↦ by
     cases y with
     | vtx v' =>
       change FinGraph.Space.vtx (G.contractVertex e₀ hne v'.val) = FinGraph.Space.vtx v'
-      simp [FinGraph.contractVertex, v'.property]
+      simp only [contractVertex, ne_eq, v'.property, ↓reduceDIte, Subtype.coe_eta]
     | edgePt e' r =>
       let rI : I := ⟨r.val, r.property.1.le, r.property.2.le⟩
-      have hlin0 : linClamp 0 rI = clampThird rI := by ext; simp [linClamp]
+      have hlin0 : linClamp 0 rI = clampThird rI := by ext; simp only [linClamp, Icc.coe_zero,
+          sub_zero, one_mul, zero_mul, add_zero, Subtype.coe_eta]
       change fFun (G.deformEdge e₀ e'.val 0 rI) = G'.edge e' (linClamp 0 rI)
       rw [hlin0]
       dsimp only [FinGraph.deformEdge]
@@ -1974,10 +1999,10 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
       · rw [ite_eq_left h1, clampThird_of_le h1, FinGraph.edge_zero]
         split_ifs with hs
         · dsimp only [fFun]; rw [G.contractEdgeToFun_edge_self e₀ hne]
-          simp [G', FinGraph.contractEdge, hs]
+          simp only [contractEdge, ne_eq, hs, ↓reduceDIte, G']
         · change FinGraph.Space.vtx (G.contractVertex e₀ hne (G.src e'.val)) =
             FinGraph.Space.vtx (G'.src e')
-          simp [FinGraph.contractVertex, G', FinGraph.contractEdge, hs]
+          simp only [contractEdge, ne_eq, contractVertex, hs, ↓reduceDIte, G']
       · rw [ite_eq_right h1]
         by_cases h2 : rI.val ≤ 2 / 3
         · rw [ite_eq_left h2]; dsimp only [fFun]
@@ -1985,10 +2010,10 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
         · rw [ite_eq_right h2, clampThird_of_ge (not_le.mp h2).le, FinGraph.edge_one]
           split_ifs with ht
           · dsimp only [fFun]; rw [G.contractEdgeToFun_edge_self e₀ hne]
-            simp [G', FinGraph.contractEdge, ht]
+            simp only [contractEdge, ne_eq, ht, ↓reduceDIte, G']
           · change FinGraph.Space.vtx (G.contractVertex e₀ hne (G.tgt e'.val)) =
               FinGraph.Space.vtx (G'.tgt e')
-            simp [FinGraph.contractVertex, G', FinGraph.contractEdge, ht]
+            simp only [contractEdge, ne_eq, contractVertex, ht, ↓reduceDIte, G']
   let Hleft1Fun : I × G.Space → G.Space := fun p ↦
     match p.2 with
     | FinGraph.Space.vtx v => if v = G.tgt e₀ then G.edge e₀ p.1 else FinGraph.Space.vtx v
@@ -2014,11 +2039,11 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
           rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
           · rw [FinGraph.edge_zero]; dsimp only [Hleft1Fun]
             by_cases he : e = e₀
-            · subst he; simp [hne]
+            · subst he; simp only [hne, ↓reduceIte, Icc.coe_zero, mul_zero, Icc.mk_zero, edge_zero]
             · rw [ite_eq_right he, G.deformEdge_zero_t]
           · rw [FinGraph.edge_one]; dsimp only [Hleft1Fun]
             by_cases he : e = e₀
-            · subst he; simp
+            · subst he; simp only [↓reduceIte, Icc.coe_one, mul_one, Subtype.coe_eta]
             · rw [ite_eq_right he, G.deformEdge_one_t]
           · rw [FinGraph.edge_of_mem_Ioo e h0 h1]
         rw [hfun]
@@ -2039,8 +2064,8 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
           fun p ↦ if e = e₀ then G.edge e p.2 else G.edge e (linClamp p.1 p.2) := by
         funext ⟨s, t⟩
         rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-        · simp [Hleft2Fun, linClamp_zero_t]
-        · simp [Hleft2Fun, linClamp_one_t]
+        · simp only [edge_zero, linClamp_zero_t, ite_self, Hleft2Fun]
+        · simp only [edge_one, linClamp_one_t, ite_self, Hleft2Fun]
         · rw [FinGraph.edge_of_mem_Ioo e h0 h1]
       rw [hfun]
       split_ifs
@@ -2061,8 +2086,10 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
         | edgePt e r =>
           dsimp only [Hleft1Fun, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
           by_cases he : e = e₀
-          · subst he; simp [fFun, gFun, FinGraph.contractEdgeToFun, FinGraph.contractEdgeInvFun]
-          · simp [fFun, gFun, FinGraph.contractEdgeToFun, FinGraph.contractEdgeInvFun, he]
+          · subst he; simp only [↓reduceIte, Icc.coe_zero, zero_mul, Icc.mk_zero, edge_zero,
+              contractEdgeToFun, ↓reduceDIte, ne_eq, contractEdgeInvFun, gFun, fFun]
+          · simp only [he, ↓reduceIte, contractEdgeToFun, ↓reduceDIte, ne_eq, contractEdgeInvFun,
+              gFun, fFun]
       map_one_left := fun _ ↦ rfl }
   let H2 : midMap.Homotopy (ContinuousMap.id G.Space) :=
     { toContinuousMap := ⟨Hleft2Fun, hHleft2_cont⟩
@@ -2072,11 +2099,12 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
           change FinGraph.Space.vtx v =
             if v = G.tgt e₀ then G.edge e₀ 1 else FinGraph.Space.vtx v
           split_ifs with hv
-          · subst hv; simp
+          · subst hv; simp only [edge_one]
           · rfl
         | edgePt e r =>
           let rI : I := ⟨r.val, r.property.1.le, r.property.2.le⟩
-          have hlin0 : linClamp 0 rI = clampThird rI := by ext; simp [linClamp]
+          have hlin0 : linClamp 0 rI = clampThird rI := by ext; simp only [linClamp, Icc.coe_zero,
+              sub_zero, one_mul, zero_mul, add_zero, Subtype.coe_eta]
           change (if e = e₀ then FinGraph.Space.edgePt e r else G.edge e (linClamp 0 rI)) =
             (if e = e₀ then G.edge e₀ ⟨((1 : I) : ℝ) * r.val, _⟩ else G.deformEdge e₀ e 1 rI)
           split_ifs with he
@@ -2084,7 +2112,7 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
             have h1 : (⟨((1 : I) : ℝ) * r.val, mul_nonneg (1 : I).property.1 r.property.1.le,
                 mul_le_one_of_nonneg (1 : I).property.2 r.property.1.le
                   r.property.2.le⟩ : I) = rI := by
-              ext; simp [rI]
+              ext; simp only [Icc.coe_one, one_mul, rI]
             rw [h1, FinGraph.edge_of_mem_Ioo e r.property.1 r.property.2]
           · rw [hlin0, G.deformEdge_one_s]
       map_one_left := fun x ↦ by
@@ -2092,7 +2120,8 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
         | vtx v => rfl
         | edgePt e r =>
           let rI : I := ⟨r.val, r.property.1.le, r.property.2.le⟩
-          have hlin1 : linClamp 1 rI = rI := by ext; simp [linClamp]
+          have hlin1 : linClamp 1 rI = rI := by ext; simp only [linClamp, Icc.coe_one, sub_self,
+              zero_mul, one_mul, zero_add, Subtype.coe_eta]
           change (if e = e₀ then FinGraph.Space.edgePt e r else G.edge e (linClamp 1 rI)) =
             FinGraph.Space.edgePt e r
           split_ifs
@@ -2110,7 +2139,8 @@ def FinGraph.contractEdgeHomotopyEquiv (G : FinGraph) (e₀ : G.E) (hne : G.src 
           | vtx v' => rfl
           | edgePt e' r =>
             let rI : I := ⟨r.val, r.property.1.le, r.property.2.le⟩
-            have hlin1 : linClamp 1 rI = rI := by ext; simp [linClamp]
+            have hlin1 : linClamp 1 rI = rI := by ext; simp only [linClamp, Icc.coe_one, sub_self,
+                zero_mul, one_mul, zero_add, Subtype.coe_eta]
             change G'.edge e' (linClamp 1 rI) = FinGraph.Space.edgePt e' r
             rw [hlin1, FinGraph.edge_of_mem_Ioo e' r.property.1 r.property.2]
       }⟩ }
@@ -2157,12 +2187,12 @@ theorem FinGraph.homotopyEquiv_bouquet_card :
         | vtx v' =>
           refine ⟨FinGraph.Space.vtx v'.val, ?_⟩
           change FinGraph.Space.vtx (G.contractVertex e₀ hne0 v'.val) = FinGraph.Space.vtx v'
-          simp [FinGraph.contractVertex, v'.property]
+          simp only [contractVertex, ne_eq, v'.property, ↓reduceDIte, Subtype.coe_eta]
         | edgePt e' r =>
           refine ⟨FinGraph.Space.edgePt e'.val r, ?_⟩
           change (if h : e'.val = e₀ then _ else FinGraph.Space.edgePt (⟨e'.val, h⟩ : G'.E) r) =
             FinGraph.Space.edgePt e' r
-          simp [e'.property]
+          simp only [ne_eq, e'.property, ↓reduceDIte, Subtype.coe_eta]
       have hconn' : PreconnectedSpace G'.Space :=
         ⟨by
           rw [← hsurj.range_eq, ← Set.image_univ]
@@ -2335,7 +2365,7 @@ lemma FinGraph.exists_spanning_tree :
     by_cases hk : k = 0
     · subst hk
       have hsub : Subsingleton G.V := Fintype.card_le_one_iff_subsingleton.mp (by omega)
-      refine ⟨∅, by simp [hcard], fun u v ↦ ?_⟩
+      refine ⟨∅, by simp only [Finset.card_empty, zero_add, hcard], fun u v ↦ ?_⟩
       rw [Subsingleton.elim u v]
       exact Relation.ReflTransGen.refl
     · have hnt : Nontrivial G.V := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
@@ -2351,12 +2381,12 @@ lemma FinGraph.exists_spanning_tree :
         | vtx v' =>
           refine ⟨FinGraph.Space.vtx v'.val, ?_⟩
           change FinGraph.Space.vtx (G.contractVertex e₀ hne0 v'.val) = FinGraph.Space.vtx v'
-          simp [FinGraph.contractVertex, v'.property]
+          simp only [contractVertex, ne_eq, v'.property, ↓reduceDIte, Subtype.coe_eta]
         | edgePt e' r =>
           refine ⟨FinGraph.Space.edgePt e'.val r, ?_⟩
           change (if h : e'.val = e₀ then _
             else FinGraph.Space.edgePt (⟨e'.val, h⟩ : G'.E) r) = FinGraph.Space.edgePt e' r
-          simp [e'.property]
+          simp only [ne_eq, e'.property, ↓reduceDIte, Subtype.coe_eta]
       have hconn' : PreconnectedSpace G'.Space :=
         ⟨by
           rw [← hsurj.range_eq, ← Set.image_univ]
@@ -2456,12 +2486,12 @@ theorem FinGraph.not_fixedPointProperty_of_card_le (G : FinGraph)
     | FinGraph.Space.edgePt e r => if e = e₀ then Circle.exp (2 * Real.pi * r.val) else 1
   have hp_edge_self : ∀ t : I, p (G.edge e₀ t) = Bouquet.unitToCircle t := fun t ↦ by
     rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-    · simp [p, Bouquet.unitToCircle]
+    · simp only [edge_zero, Bouquet.unitToCircle, Icc.coe_zero, mul_zero, Circle.exp_zero, p]
     · simp only [FinGraph.edge_one, p, Bouquet.unitToCircle, Set.Icc.coe_one, mul_one]
       have hper : Circle.exp (0 + 2 * Real.pi) = Circle.exp 0 := Circle.periodic_exp 0
       rw [zero_add, Circle.exp_zero] at hper
       exact hper.symm
-    · rw [FinGraph.edge_of_mem_Ioo e₀ h0 h1]; simp [p, Bouquet.unitToCircle]
+    · rw [FinGraph.edge_of_mem_Ioo e₀ h0 h1]; simp only [↓reduceIte, Bouquet.unitToCircle, p]
   have hp_cont : Continuous p := by
     rw [FinGraph.continuous_iff]
     intro e
@@ -2472,10 +2502,10 @@ theorem FinGraph.not_fixedPointProperty_of_card_le (G : FinGraph)
     · have hfun : p ∘ G.edge e = fun _ ↦ 1 := by
         funext t
         rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-        · simp [p]
-        · simp [p]
+        · simp only [Function.comp_apply, edge_zero, p]
+        · simp only [Function.comp_apply, edge_one, p]
         · dsimp only [Function.comp_apply]
-          rw [FinGraph.edge_of_mem_Ioo e h0 h1]; simp [p, he]
+          rw [FinGraph.edge_of_mem_Ioo e h0 h1]; simp only [he, ↓reduceIte, p]
       rw [hfun]; exact continuous_const
   -- Loop `ψ₀ : I → G.Space` starting & ending at midpoint `m` of `e₀`, avoiding `edgePt e₀ t`!
   let ψ₀ : I → G.Space := fun t ↦
@@ -2534,7 +2564,8 @@ theorem FinGraph.not_fixedPointProperty_of_card_le (G : FinGraph)
   obtain ⟨x, hx⟩ := hfpp.out (ψ ∘ p) (hψ_cont.comp hp_cont)
   cases x with
   | vtx v =>
-    have h1 : p (FinGraph.Space.vtx v) = Bouquet.unitToCircle 0 := by simp [p, Bouquet.unitToCircle]
+    have h1 : p (FinGraph.Space.vtx v) = Bouquet.unitToCircle 0 := by simp only [
+        Bouquet.unitToCircle, Icc.coe_zero, mul_zero, Circle.exp_zero, p]
     change ψ (p (FinGraph.Space.vtx v)) = FinGraph.Space.vtx v at hx
     rw [h1, hψ_unit, hψ₀_zero] at hx
     exact nomatch hx
@@ -2543,7 +2574,7 @@ theorem FinGraph.not_fixedPointProperty_of_card_le (G : FinGraph)
     · subst he
       let rI : I := ⟨r.val, r.property.1.le, r.property.2.le⟩
       have hp_eq : p (FinGraph.Space.edgePt e r) = Bouquet.unitToCircle rI := by
-        simp [p, Bouquet.unitToCircle, rI]
+        simp only [↓reduceIte, Bouquet.unitToCircle, p, rI]
       change ψ (p (FinGraph.Space.edgePt e r)) = FinGraph.Space.edgePt e r at hx
       rw [hp_eq, hψ_unit] at hx
       dsimp only [ψ₀] at hx
@@ -2572,7 +2603,7 @@ theorem FinGraph.not_fixedPointProperty_of_card_le (G : FinGraph)
             congrArg Subtype.val (FinGraph.Space.edgePt.inj hx).2
           linarith [r.property.2]
     · have h1 : p (FinGraph.Space.edgePt e r) = Bouquet.unitToCircle 0 := by
-        simp [p, he, Bouquet.unitToCircle]
+        simp only [he, ↓reduceIte, Bouquet.unitToCircle, Icc.coe_zero, mul_zero, Circle.exp_zero, p]
       change ψ (p (FinGraph.Space.edgePt e r)) = FinGraph.Space.edgePt e r at hx
       rw [h1, hψ_unit, hψ₀_zero] at hx
       exact he (FinGraph.Space.edgePt.inj hx).1.symm
@@ -2590,10 +2621,10 @@ lemma FinGraph.sum_deg_eq_two_mul_card_edges (G : FinGraph) :
   rw [Finset.sum_add_distrib]
   have h1 : ∑ v : G.V, (Finset.univ.filter fun e : G.E ↦ G.src e = v).card = Fintype.card G.E := by
     rw [Finset.sum_card_fiberwise_eq_card_filter (s := Finset.univ) (t := Finset.univ) (g := G.src)]
-    simp [Finset.card_univ]
+    simp only [Finset.mem_univ, Finset.filter_true, Finset.card_univ]
   have h2 : ∑ v : G.V, (Finset.univ.filter fun e : G.E ↦ G.tgt e = v).card = Fintype.card G.E := by
     rw [Finset.sum_card_fiberwise_eq_card_filter (s := Finset.univ) (t := Finset.univ) (g := G.tgt)]
-    simp [Finset.card_univ]
+    simp only [Finset.mem_univ, Finset.filter_true, Finset.card_univ]
   omega
 
 /-- Every vertex in a connected multigraph with at least two vertices has degree at least `1`. -/
@@ -2626,7 +2657,8 @@ lemma FinGraph.exists_leaf_of_tree (G : FinGraph) [PreconnectedSpace G.Space]
     have hne1 := hno v
     omega
   have hsum : 2 * Fintype.card G.V ≤ ∑ v : G.V, G.deg v := by
-    calc 2 * Fintype.card G.V = ∑ _v : G.V, 2 := by simp [mul_comm]
+    calc 2 * Fintype.card G.V = ∑ _v : G.V, 2 := by simp only [mul_comm, Finset.sum_const,
+        Finset.card_univ, Nat.nsmul_eq_mul]
       _ ≤ ∑ v : G.V, G.deg v := Finset.sum_le_sum fun v _ ↦ hge2 v
   rw [G.sum_deg_eq_two_mul_card_edges] at hsum
   omega
@@ -2728,7 +2760,7 @@ lemma FinGraph.continuous_pruneLeafRetract (G : FinGraph) {u : G.V} {e₀ : G.E}
           dsimp only [w']; rw [ite_eq_right ht]
         · rw [dite_eq_left ht]
       · dsimp only [Function.comp_apply]; rw [FinGraph.edge_of_mem_Ioo e h0 h1]
-        simp [FinGraph.pruneLeafRetract, w']
+        simp only [pruneLeafRetract, ↓reduceDIte, ne_eq, w']
     rw [hfun]; exact continuous_const
   · have hfun : G.pruneLeafRetract hdir hother ∘ G.edge e = G'.edge (⟨e, he⟩ : G'.E) := by
       funext t
@@ -2740,7 +2772,7 @@ lemma FinGraph.continuous_pruneLeafRetract (G : FinGraph) {u : G.V} {e₀ : G.E}
       · dsimp only [Function.comp_apply]
         rw [FinGraph.edge_of_mem_Ioo e h0 h1,
           FinGraph.edge_of_mem_Ioo (G := G') (⟨e, he⟩ : G'.E) h0 h1]
-        simp [FinGraph.pruneLeafRetract, he]
+        simp only [pruneLeafRetract, he, ↓reduceDIte, ne_eq]
     rw [hfun]; exact FinGraph.continuous_edge (G := G') ⟨e, he⟩
 
 /-- Inductive step for the tree fixed-point property: pruning a leaf `(u, e₀)` reduces
@@ -2785,8 +2817,8 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
     have hfun : ι ∘ G'.edge e' = G.edge e'.val := by
       funext t
       rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-      · simp [ι, G']
-      · simp [ι, G']
+      · simp only [ne_eq, Function.comp_apply, edge_zero, G', ι]
+      · simp only [ne_eq, Function.comp_apply, edge_one, G', ι]
       · dsimp only [Function.comp_apply]
         rw [FinGraph.edge_of_mem_Ioo e' h0 h1, FinGraph.edge_of_mem_Ioo e'.val h0 h1]
     rw [hfun]; exact FinGraph.continuous_edge e'.val
@@ -2810,10 +2842,10 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
         have hfun : π ∘ G.edge e = id := by
           funext t
           rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-          · simp [π, hsu]
-          · simp [π, htu]
+          · simp only [Function.comp_apply, edge_zero, hsu, ↓reduceIte, id_eq, π]
+          · simp only [htu, ↓reduceIte, Function.comp_apply, edge_one, id_eq, π]
           · dsimp only [Function.comp_apply, id_eq]
-            rw [FinGraph.edge_of_mem_Ioo e h0 h1]; simp [π, htu]
+            rw [FinGraph.edge_of_mem_Ioo e h0 h1]; simp only [htu, ↓reduceIte, Subtype.coe_eta, π]
         rw [hfun]; exact continuous_id
       · have hsu : G.src e = u := by
           rcases hdir with ⟨hs, _⟩ | ⟨ht, _⟩
@@ -2822,18 +2854,18 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
         have hfun : π ∘ G.edge e = unitInterval.symm := by
           funext t
           rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-          · simp [π, hsu]
-          · simp [π, htu]
+          · simp only [Function.comp_apply, edge_zero, hsu, ↓reduceIte, unitInterval.symm_zero, π]
+          · simp only [htu, ↓reduceIte, Function.comp_apply, edge_one, unitInterval.symm_one, π]
           · dsimp only [Function.comp_apply]
-            rw [FinGraph.edge_of_mem_Ioo e h0 h1]; simp [π, htu]
+            rw [FinGraph.edge_of_mem_Ioo e h0 h1]; simp only [htu, ↓reduceIte, Subtype.coe_eta, π]
         rw [hfun]; exact unitInterval.continuous_symm
     · have hfun : π ∘ G.edge e = fun _ ↦ 0 := by
         funext t
         rcases FinGraph.unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
-        · simp [π, (hother e he).1]
-        · simp [π, (hother e he).2]
+        · simp only [Function.comp_apply, edge_zero, (hother e he).1, ↓reduceIte, π]
+        · simp only [Function.comp_apply, edge_one, (hother e he).2, ↓reduceIte, π]
         · dsimp only [Function.comp_apply]
-          rw [FinGraph.edge_of_mem_Ioo e h0 h1]; simp [π, he]
+          rw [FinGraph.edge_of_mem_Ioo e h0 h1]; simp only [he, ↓reduceIte, π]
       rw [hfun]; exact continuous_const
   have hαπ : ∀ x : G.Space, 0 < (π x).val → α (π x) = x := fun x hpos ↦ by
     cases x with
@@ -2841,7 +2873,7 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
       dsimp only [π] at hpos ⊢
       by_cases hv : v = u
       · subst hv; rw [ite_eq_left rfl, hα_one]
-      · rw [ite_eq_right hv] at hpos; simp at hpos
+      · rw [ite_eq_right hv] at hpos; simp only [Icc.coe_zero, lt_self_iff_false] at hpos
     | edgePt e r =>
       dsimp only [π] at hpos ⊢
       by_cases he : e = e₀
@@ -2852,7 +2884,7 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
           exact FinGraph.edge_of_mem_Ioo e r.property.1 r.property.2
         · rw [ite_eq_right htu]; dsimp only [α]; rw [ite_eq_right htu, unitInterval.symm_symm]
           exact FinGraph.edge_of_mem_Ioo e r.property.1 r.property.2
-      · rw [ite_eq_right he] at hpos; simp at hpos
+      · rw [ite_eq_right he] at hpos; simp only [Icc.coe_zero, lt_self_iff_false] at hpos
   refine ⟨fun f hf ↦ ?_⟩
   obtain ⟨y₀, hy₀⟩ := hFPP'.out (ρ ∘ f ∘ ι) (hρ_cont.comp (hf.comp hι_cont))
   change ρ (f (ι y₀)) = y₀ at hy₀
@@ -2863,13 +2895,13 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
       | vtx v =>
         rw [hfx] at hpos; dsimp only [π] at hpos
         by_cases hv : v = u
-        · simp [ρ, FinGraph.pruneLeafRetract, hv, w', w]
-        · rw [ite_eq_right hv] at hpos; simp at hpos
+        · simp only [hv, pruneLeafRetract, ↓reduceDIte, ne_eq, ρ, w', w]
+        · rw [ite_eq_right hv] at hpos; simp only [Icc.coe_zero, lt_self_iff_false] at hpos
       | edgePt e r =>
         rw [hfx] at hpos; dsimp only [π] at hpos
         by_cases he : e = e₀
-        · simp [ρ, FinGraph.pruneLeafRetract, he, w', w]
-        · rw [ite_eq_right he] at hpos; simp at hpos
+        · simp only [he, pruneLeafRetract, ↓reduceDIte, ne_eq, ρ, w', w]
+        · rw [ite_eq_right he] at hpos; simp only [Icc.coe_zero, lt_self_iff_false] at hpos
     have hιy₀ : ι y₀ = α 0 := by rw [hyw, hα_zero]
     rw [hιy₀] at hpos
     let g : I → I := fun t ↦ π (f (α t))
@@ -2901,8 +2933,8 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
       cases hfx : f (ι y₀) with
       | vtx v =>
         rw [hfx] at hpos; dsimp only [π] at hpos
-        have hv : v ≠ u := fun h ↦ hpos (by simp [h])
-        simp [ρ, FinGraph.pruneLeafRetract, ι, hv]
+        have hv : v ≠ u := fun h ↦ hpos (by simp only [h, ↓reduceIte, Icc.coe_one, zero_lt_one])
+        simp only [ne_eq, pruneLeafRetract, hv, ↓reduceDIte, ι, ρ]
       | edgePt e r =>
         rw [hfx] at hpos; dsimp only [π] at hpos
         have he : e ≠ e₀ := fun h ↦ by
@@ -2910,7 +2942,7 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
           split_ifs
           · exact r.property.1
           · exact sub_pos.mpr r.property.2
-        simp [ρ, FinGraph.pruneLeafRetract, ι, he]
+        simp only [ne_eq, pruneLeafRetract, he, ↓reduceDIte, ι, ρ]
     rw [← hιρ, hy₀]
 
 /-- Every finite tree (connected multigraph with `|E| + 1 = |V|`) has the fixed-point property,
@@ -3186,7 +3218,7 @@ lemma HasThreeWaySplit.of_homeomorph {Y Z : Type*} [TopologicalSpace Y] [Topolog
     ?_, ?_, ?_, ?_⟩
   · intro z ⟨hzV, hzne⟩
     have hy : h.symm z ∈ h ⁻¹' V \ {x} :=
-      ⟨by simpa using hzV, fun heq ↦ hzne (by
+      ⟨by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hzV, fun heq ↦ hzne (by
         have h1 : h.symm z = x := Set.mem_singleton_iff.mp heq
         have h2 : z = h x := by rw [← h.apply_symm_apply z, h1]
         exact Set.mem_singleton_iff.mpr h2)⟩
@@ -3223,15 +3255,15 @@ lemma FinGraph.not_hasLocalConnectedPuncturedNbhd_edgePt {G : FinGraph} (e : G.E
   have hneA : ((V \ {FinGraph.Space.edgePt e r}) ∩ A).Nonempty := by
     let s : Ioo (0 : ℝ) 1 := ⟨r.val - ε / 2, by linarith, by linarith [r.property.2]⟩
     refine ⟨FinGraph.Space.edgePt e s, ⟨hIsub ⟨s, by dsimp [s]; linarith, by dsimp [s]; linarith,
-      rfl⟩, fun heq ↦ ?_⟩, ⟨s, s.property.1, by dsimp [s]; linarith, rfl⟩⟩
+      rfl⟩, fun heq ↦ ?_⟩, ⟨s, s.property.1, by dsimp only [s]; linarith, rfl⟩⟩
     have : s.val = r.val := congrArg Subtype.val (FinGraph.Space.edgePt.inj heq).2
-    dsimp [s] at this; linarith
+    dsimp only [s] at this; linarith
   have hneB : ((V \ {FinGraph.Space.edgePt e r}) ∩ B).Nonempty := by
     let s : Ioo (0 : ℝ) 1 := ⟨r.val + ε / 2, by linarith [r.property.1], by linarith⟩
     refine ⟨FinGraph.Space.edgePt e s, ⟨hIsub ⟨s, by dsimp [s]; linarith, by dsimp [s]; linarith,
-      rfl⟩, fun heq ↦ ?_⟩, ⟨s, by dsimp [s]; linarith, s.property.2, rfl⟩⟩
+      rfl⟩, fun heq ↦ ?_⟩, ⟨s, by dsimp only [s]; linarith, s.property.2, rfl⟩⟩
     have : s.val = r.val := congrArg Subtype.val (FinGraph.Space.edgePt.inj heq).2
-    dsimp [s] at this; linarith
+    dsimp only [s] at this; linarith
   obtain ⟨x, _, hxA, hxB⟩ := hconn.isPreconnected A B hA hB hcov hneA hneB
   rcases hxA with ⟨s₁, _, hlt, rfl⟩
   rcases hxB with ⟨s₂, hgt, _, heq⟩
@@ -3428,10 +3460,10 @@ lemma FinGraph.card_dartOrigin_eq_deg (G : FinGraph) (v : G.V) :
       {e : G.E // G.src e = v} ⊕ {e : G.E // G.tgt e = v} :=
     { toFun := fun ⟨⟨e, b⟩, hb⟩ ↦ by
         cases b with
-        | false => exact Sum.inl ⟨e, by simpa [FinGraph.dartOrigin] using hb⟩
+        | false => exact Sum.inl ⟨e, by simpa only [dartOrigin, ↓reduceIte] using hb⟩
         | true => exact Sum.inr ⟨e, by simpa [FinGraph.dartOrigin] using hb⟩
       invFun := fun s ↦ match s with
-        | Sum.inl ⟨e, hs⟩ => ⟨(e, false), by simpa [FinGraph.dartOrigin] using hs⟩
+        | Sum.inl ⟨e, hs⟩ => ⟨(e, false), by simpa only [dartOrigin, ↓reduceIte] using hs⟩
         | Sum.inr ⟨e, ht⟩ => ⟨(e, true), by simpa [FinGraph.dartOrigin] using ht⟩
       left_inv := fun ⟨⟨e, b⟩, _⟩ ↦ by cases b <;> rfl
       right_inv := fun s ↦ by cases s <;> rfl }
@@ -3451,13 +3483,13 @@ lemma FinGraph.hasThreeWaySplit_vtx_of_three_le_deg {G : FinGraph} {v : G.V}
   let h₃ : H := eqH.symm ⟨2, by omega⟩
   have h12 : h₁ ≠ h₂ := fun heq ↦ by
     have := congrArg (fun x ↦ (eqH x).val) heq
-    simp [h₁, h₂] at this
+    simp only [Equiv.apply_symm_apply, zero_ne_one, h₁, h₂] at this
   have h13 : h₁ ≠ h₃ := fun heq ↦ by
     have := congrArg (fun x ↦ (eqH x).val) heq
-    simp [h₁, h₃] at this
+    simp only [Equiv.apply_symm_apply, OfNat.zero_ne_ofNat, h₁, h₃] at this
   have h23 : h₂ ≠ h₃ := fun heq ↦ by
     have := congrArg (fun x ↦ (eqH x).val) heq
-    simp [h₂, h₃] at this
+    simp only [Equiv.apply_symm_apply, OfNat.one_ne_ofNat, h₂, h₃] at this
   let ray : H → Set G.Space := fun h ↦
     if h.val.2 = false then G.openEdgeInterval h.val.1 0 (1 / 3)
     else G.openEdgeInterval h.val.1 (2 / 3) 1
@@ -3504,18 +3536,18 @@ lemma FinGraph.hasThreeWaySplit_vtx_of_three_le_deg {G : FinGraph} {v : G.V}
     · have hs : G.src h.val.1 = v := by
         have hp := h.property; simp only [FinGraph.dartOrigin, hb, ↓reduceIte] at hp; exact hp
       let s : Ioo (0 : ℝ) 1 := ⟨δ' / 2, by linarith, by linarith⟩
-      refine ⟨FinGraph.Space.edgePt h.val.1 s, ⟨hδsub (Or.inl ⟨hs, by dsimp [s]; linarith⟩),
-        by simp⟩, ?_⟩
+      refine ⟨FinGraph.Space.edgePt h.val.1 s, ⟨hδsub (Or.inl ⟨hs, by dsimp only [s]; linarith⟩),
+        by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩, ?_⟩
       dsimp only [ray]; rw [hb]; simp only [↓reduceIte]
-      exact ⟨s, s.property.1, by dsimp [s]; linarith, rfl⟩
+      exact ⟨s, s.property.1, by dsimp only [s]; linarith, rfl⟩
     · have ht : G.tgt h.val.1 = v := by
         have hp := h.property
         simp only [FinGraph.dartOrigin, hb, Bool.true_eq_false, ↓reduceIte] at hp; exact hp
       let s : Ioo (0 : ℝ) 1 := ⟨1 - δ' / 2, by linarith, by linarith⟩
-      refine ⟨FinGraph.Space.edgePt h.val.1 s, ⟨hδsub (Or.inr ⟨ht, by dsimp [s]; linarith⟩),
-        by simp⟩, ?_⟩
+      refine ⟨FinGraph.Space.edgePt h.val.1 s, ⟨hδsub (Or.inr ⟨ht, by dsimp only [s]; linarith⟩),
+        by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩, ?_⟩
       dsimp only [ray]; rw [hb]; simp only [Bool.true_eq_false, ↓reduceIte]
-      exact ⟨s, by dsimp [s]; linarith, s.property.2, rfl⟩
+      exact ⟨s, by dsimp only [s]; linarith, s.property.2, rfl⟩
   let A : Set G.Space := ray h₁
   let B : Set G.Space := ray h₂
   let C : Set G.Space := ⋃ (h : H) (_ : h ≠ h₁ ∧ h ≠ h₂), ray h
@@ -3538,10 +3570,10 @@ lemma FinGraph.hasThreeWaySplit_vtx_of_three_le_deg {G : FinGraph} {v : G.V}
     | edgePt e r =>
       have hex : ∃ h : H, FinGraph.Space.edgePt e r ∈ ray h := by
         rcases hxU with ⟨hs, hlt⟩ | ⟨ht, hlt⟩
-        · refine ⟨⟨(e, false), by simp [FinGraph.dartOrigin, hs]⟩, ?_⟩
+        · refine ⟨⟨(e, false), by simp only [dartOrigin, ↓reduceIte, hs]⟩, ?_⟩
           dsimp only [ray]; simp only [↓reduceIte]
           exact ⟨r, r.property.1, hlt, rfl⟩
-        · refine ⟨⟨(e, true), by simp [FinGraph.dartOrigin, ht]⟩, ?_⟩
+        · refine ⟨⟨(e, true), by simp only [dartOrigin, Bool.true_eq_false, ↓reduceIte, ht]⟩, ?_⟩
           dsimp only [ray]; simp only [Bool.true_eq_false, ↓reduceIte]
           exact ⟨r, by linarith, r.property.2, rfl⟩
       obtain ⟨h, hxray⟩ := hex
@@ -3690,7 +3722,7 @@ lemma perm_zpow_ne_invol {α : Type*} (rev turn : Equiv.Perm α)
   have hconj_zpow : ∀ (k : ℤ) (x : α), rev ((nxt ^ k) x) = (nxt ^ (-k)) (rev x) := by
     intro k
     induction k using Int.induction_on with
-    | zero => intro x; simp
+    | zero => intro x; simp only [zpow_ofNat, pow_zero, Equiv.Perm.coe_one, id_eq, neg_zero]
     | succ n ih =>
       intro x
       have h1 : (nxt ^ ((n : ℤ) + 1)) x = nxt ((nxt ^ (n : ℤ)) x) := by
@@ -3824,7 +3856,7 @@ lemma FinGraph.twoRegular_cycle_equiv (G : FinGraph) [PreconnectedSpace G.Space]
     intro v
     have hreach := G.graphReach_of_preconnected (G.dartOrigin d₀) v
     have hinit : ∃ k : Fin p, G.dartOrigin (seq k) = G.dartOrigin d₀ :=
-      ⟨⟨0, hp_pos⟩, by simp [seq]⟩
+      ⟨⟨0, hp_pos⟩, by simp only [zpow_natCast, pow_zero, Equiv.Perm.coe_one, id_eq, seq]⟩
     induction hreach with
     | refl => exact hinit
     | tail _ hstep ih =>
@@ -3864,7 +3896,7 @@ lemma FinGraph.twoRegular_cycle_equiv (G : FinGraph) [PreconnectedSpace G.Space]
   have hcardV : Fintype.card G.V = p := by
     have hsum := G.sum_deg_eq_two_mul_card_edges
     have h2V : ∑ v : G.V, G.deg v = 2 * Fintype.card G.V := by
-      simp [hreg, mul_comm]
+      simp only [hreg, Finset.sum_const, Finset.card_univ, Nat.nsmul_eq_mul, mul_comm]
     omega
   have hv_bij : Bijective (fun k : Fin p ↦ G.dartOrigin (seq k)) :=
     (Fintype.bijective_iff_surjective_and_card _).mpr ⟨hv_surj, by rw [Fintype.card_fin, hcardV]⟩
@@ -3878,12 +3910,12 @@ lemma FinGraph.twoRegular_cycle_equiv (G : FinGraph) [PreconnectedSpace G.Space]
   constructor
   · intro hf
     rw [hek]
-    exact ⟨by simpa [FinGraph.dartOrigin, hf] using hk_orig,
-      by simpa [FinGraph.dartDest, hf] using hk_dest⟩
+    exact ⟨by simpa only [dartOrigin, hf, ↓reduceIte] using hk_orig,
+      by simpa only [dartDest, hf, ↓reduceIte] using hk_dest⟩
   · intro ht
     rw [hek]
-    exact ⟨by simpa [FinGraph.dartOrigin, ht] using hk_orig,
-      by simpa [FinGraph.dartDest, ht] using hk_dest⟩
+    exact ⟨by simpa only [dartOrigin, ht, Bool.true_eq_false, ↓reduceIte] using hk_orig,
+      by simpa only [dartDest, ht, Bool.true_eq_false, ↓reduceIte] using hk_dest⟩
 
 /-- Normalized angle coordinate `[0, 1)` on a `p`-cycle multigraph. -/
 def FinGraph.cycleCoord (G : FinGraph) {p : ℕ} (eEquiv : Fin p ≃ G.E) (vEquiv : Fin p ≃ G.V)
@@ -4033,7 +4065,7 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
       · have hval : k'.val = k.val + 1 := Nat.mod_eq_of_lt hlt
         rw [hval, Nat.cast_add, Nat.cast_one]
       · have heq : k.val + 1 = p := by omega
-        have hk'0 : k'.val = 0 := by dsimp [k']; rw [heq, Nat.mod_self]
+        have hk'0 : k'.val = 0 := by dsimp only [k']; rw [heq, Nat.mod_self]
         have h1 : ((k.val : ℝ) + 1) / (p : ℝ) = 1 := by
           have : (k.val : ℝ) + 1 = (p : ℝ) := by exact_mod_cast heq
           rw [this, div_self hpR.ne']
@@ -4049,17 +4081,17 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
         · dsimp only [Function.comp_apply, Ψ, Bouquet.unitToCircle, coordI]
           rw [FinGraph.edge_zero, hek, ((hcompat k).1 hdk).1]
           dsimp only [FinGraph.cycleCoord]
-          rw [Equiv.symm_apply_apply]; simp
+          rw [Equiv.symm_apply_apply]; simp only [Icc.coe_zero, add_zero]
         · dsimp only [Function.comp_apply, Ψ, Bouquet.unitToCircle, coordI]
           rw [FinGraph.edge_one, hek, ((hcompat k).1 hdk).2]
           dsimp only [FinGraph.cycleCoord]
-          rw [Equiv.symm_apply_apply]; simpa using hexp_k'
+          rw [Equiv.symm_apply_apply]; simpa only [Icc.coe_one] using hexp_k'
         · dsimp only [Function.comp_apply, Ψ, Bouquet.unitToCircle, coordI]
           rw [FinGraph.edge_of_mem_Ioo e h0 h1]
           dsimp only [FinGraph.cycleCoord]
           change Circle.exp (2 * Real.pi * (((k.val : ℝ) +
             (if dir k = false then t.val else 1 - t.val)) / (p : ℝ))) = _
-          rw [hdk]; simp
+          rw [hdk]; simp only [↓reduceIte]
       rw [hfun]; fun_prop
     · have hfun : Ψ ∘ G.edge e =
           fun t : I ↦ Circle.exp (2 * Real.pi * (((k.val : ℝ) + (1 - t.val)) / (p : ℝ))) := by
@@ -4068,17 +4100,17 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
         · dsimp only [Function.comp_apply, Ψ, Bouquet.unitToCircle, coordI]
           rw [FinGraph.edge_zero, hek, ((hcompat k).2 hdk).2]
           dsimp only [FinGraph.cycleCoord]
-          rw [Equiv.symm_apply_apply]; simpa using hexp_k'
+          rw [Equiv.symm_apply_apply]; simpa only [Icc.coe_zero, sub_zero] using hexp_k'
         · dsimp only [Function.comp_apply, Ψ, Bouquet.unitToCircle, coordI]
           rw [FinGraph.edge_one, hek, ((hcompat k).2 hdk).1]
           dsimp only [FinGraph.cycleCoord]
-          rw [Equiv.symm_apply_apply]; simp
+          rw [Equiv.symm_apply_apply]; simp only [Icc.coe_one, sub_self, add_zero]
         · dsimp only [Function.comp_apply, Ψ, Bouquet.unitToCircle, coordI]
           rw [FinGraph.edge_of_mem_Ioo e h0 h1]
           dsimp only [FinGraph.cycleCoord]
           change Circle.exp (2 * Real.pi * (((k.val : ℝ) +
             (if dir k = false then t.val else 1 - t.val)) / (p : ℝ))) = _
-          rw [hdk]; simp
+          rw [hdk]; simp only [Bool.true_eq_false, ↓reduceIte]
       rw [hfun]; fun_prop
   have hΨ_inj : Injective Ψ := by
     intro x y hxy
@@ -4095,7 +4127,8 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
       refine ⟨FinGraph.Space.vtx (vEquiv ⟨0, hp⟩), ?_⟩
       dsimp only [Ψ]
       have hc0 : coordI (FinGraph.Space.vtx (vEquiv ⟨0, hp⟩)) = 0 := by
-        apply Subtype.ext; simp [coordI, FinGraph.cycleCoord]
+        apply Subtype.ext; simp only [cycleCoord, Equiv.symm_apply_apply, CharP.cast_eq_zero,
+            zero_div, Icc.coe_zero, coordI]
       rw [hc0]
       exact Bouquet.unitToCircle_eq_iff.mpr (Or.inr (Or.inl ⟨rfl, rfl⟩))
     · have htlt : t.val < 1 := lt_of_le_of_ne t.property.2 (fun h ↦ ht1 (Subtype.ext h))
@@ -4108,12 +4141,12 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
       let kFin : Fin p := ⟨k, hklt⟩
       let s : ℝ := (p : ℝ) * t.val - (k : ℝ)
       have hs0 : 0 ≤ s := sub_nonneg.mpr hkle
-      have hs1 : s < 1 := by dsimp [s]; linarith
+      have hs1 : s < 1 := by dsimp only [s]; linarith
       by_cases hsz : s = 0
       · refine ⟨FinGraph.Space.vtx (vEquiv kFin), congrArg Bouquet.unitToCircle (Subtype.ext ?_)⟩
         change ((vEquiv.symm (vEquiv kFin)).val : ℝ) / (p : ℝ) = t.val
         rw [Equiv.symm_apply_apply]
-        have hkt : (k : ℝ) = (p : ℝ) * t.val := by dsimp [s] at hsz; linarith
+        have hkt : (k : ℝ) = (p : ℝ) * t.val := by dsimp only [s] at hsz; linarith
         change (k : ℝ) / (p : ℝ) = t.val
         rw [hkt, mul_div_cancel_left₀ _ hpR.ne']
       · have hspos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm hsz)
@@ -4128,7 +4161,7 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
           dsimp only [r]; split_ifs <;> ring
         rw [hval]
         change ((k : ℝ) + s) / (p : ℝ) = t.val
-        have hks : (k : ℝ) + s = (p : ℝ) * t.val := by dsimp [s]; ring
+        have hks : (k : ℝ) + s = (p : ℝ) * t.val := by dsimp only [s]; ring
         rw [hks, mul_div_cancel_left₀ _ hpR.ne']
   exact ⟨hΨ_cont.homeoOfEquivCompactToT2 (f := Equiv.ofBijective Ψ ⟨hΨ_inj, hΨ_surj⟩)⟩
 

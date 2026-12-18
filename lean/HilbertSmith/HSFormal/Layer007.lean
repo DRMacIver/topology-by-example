@@ -72,7 +72,8 @@ multiplicities. -/
 theorem cyclicSignaturePolynomial_eval_one {n : ℕ}
     (multiplicity : Fin n → ℤ) :
     (cyclicSignaturePolynomial multiplicity).eval 1 = ∑ j, multiplicity j := by
-  simp [cyclicSignaturePolynomial, eval_finsetSum]
+  simp only [cyclicSignaturePolynomial, eq_intCast, eval_finsetSum, eval_mul, eval_intCast,
+      Int.cast_eq, eval_pow, eval_X, one_pow, mul_one]
 
 /-- Evaluating the multiplicity polynomial at the generator's root of unity
 computes the corresponding virtual cyclic character value. -/
@@ -80,7 +81,7 @@ theorem cyclicSignaturePolynomial_aeval {n : ℕ}
     (multiplicity : Fin n → ℤ) (ζ : ℂ) :
     aeval ζ (cyclicSignaturePolynomial multiplicity) =
       ∑ j, (multiplicity j : ℂ) * ζ ^ (j : ℕ) := by
-  simp [cyclicSignaturePolynomial]
+  simp only [cyclicSignaturePolynomial, eq_intCast, map_sum, map_mul, map_intCast, map_pow, aeval_X]
 
 /-- Manuscript Lemma 3.1 for the integral multiplicities of a virtual cyclic
 signature character. -/
@@ -232,7 +233,7 @@ def mvBdry (n : ℤ) : B' (n + 1) →+ A n :=
 @[simp] theorem mvIn_apply (n : ℤ) (a : A n) : mvIn i f n a = (i n a, f n a) := rfl
 
 @[simp] theorem mvOut_apply (n : ℤ) (x : B n × A' n) : mvOut i' g n x = g n x.1 - i' n x.2 := by
-  simp [mvOut, sub_eq_add_neg]
+  simp only [mvOut, AddMonoidHom.coprod_apply, AddMonoidHom.neg_apply, sub_eq_add_neg]
 
 @[simp] theorem mvBdry_apply (n : ℤ) (x : B' (n + 1)) :
     mvBdry δ j' h n x = δ n ((h (n + 1)).symm (j' (n + 1) x)) := rfl
@@ -314,13 +315,13 @@ theorem IsLES.mayerVietoris (top : IsLES i j δ) (bot : IsLES i' j' δ')
 theorem mvIn_comm {n : ℤ} {νA : A n → A n} {νB : B n → B n} {νA' : A' n → A' n}
     (hi : ∀ a, i n (νA a) = νB (i n a)) (hf : ∀ a, f n (νA a) = νA' (f n a)) (a : A n) :
     mvIn i f n (νA a) = Prod.map νB νA' (mvIn i f n a) := by
-  simp [hi, hf]
+  simp only [mvIn_apply, hi, hf, Prod.map_apply]
 
 theorem mvOut_comm {n : ℤ} {νB : AddMonoid.End (B n)} {νA' : AddMonoid.End (A' n)}
     {νB' : AddMonoid.End (B' n)} (hg : ∀ b, g n (νB b) = νB' (g n b))
     (hi' : ∀ a, i' n (νA' a) = νB' (i' n a)) (x : B n × A' n) :
     mvOut i' g n (Prod.map νB νA' x) = νB' (mvOut i' g n x) := by
-  simp [hg, hi']
+  simp only [mvOut_apply, Prod.map_fst, hg, Prod.map_snd, hi', map_sub]
 
 theorem mvBdry_comm {n : ℤ} {νA : A n → A n} {νC : C (n + 1) → C (n + 1)}
     {νC' : C' (n + 1) → C' (n + 1)} {νB' : B' (n + 1) → B' (n + 1)}
@@ -329,7 +330,7 @@ theorem mvBdry_comm {n : ℤ} {νA : A n → A n} {νC : C (n + 1) → C (n + 1)
     mvBdry δ j' h n (νB' x) = νA (mvBdry δ j' h n x) := by
   have hs : ∀ c', (h (n + 1)).symm (νC' c') = νC ((h (n + 1)).symm c') := fun c' => by
     rw [AddEquiv.symm_apply_eq, hh, AddEquiv.apply_symm_apply]
-  simp [hj', hs, hδ]
+  simp only [mvBdry_apply, hj', hs, hδ]
 
 end BarrattWhitehead
 
@@ -349,7 +350,7 @@ theorem pow_succ_eq_zero_of_exact {ψ : LA × LB →+ LX} {bd : LX →+ LY}
   have hψk : ∀ m a b, ψ ((νA ^ m) a, (νB ^ m) b) = (νX ^ m) (ψ (a, b)) := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [pow_zero, AddMonoid.End.coe_one, id_eq, implies_true]
     | succ m ih =>
       intro a b
       simp only [AddMonoid.End.coe_pow, Function.iterate_succ_apply'] at ih ⊢
@@ -461,7 +462,8 @@ theorem pow_eq_zero_of_isLUB {s : ℕ} (hs : 0 < s) (T : Fin s → α) {X : α}
   obtain rfl : Finset.univ.sup' hne T = X :=
     le_antisymm (Finset.sup'_le _ _ fun a _ => hX.1 ⟨a, rfl⟩)
       (hX.2 (by rintro _ ⟨a, rfl⟩; exact Finset.le_sup' T (Finset.mem_univ a)))
-  simpa using ν.pow_card_eq_zero' T hne (fun a _ => hloc a) n
+  simpa only [Finset.card_univ,
+      Fintype.card_fin] using ν.pow_card_eq_zero' T hne (fun a _ => hloc a) n
 
 /-- Lemma 6.2 for `ν = p - τ ⊗ (-)` (6.1): if `τ` acts as `p` on every support below a piece
 of the cover (Lemma 6.1), then `(p - τ) ^ s = 0` on `L X n`. -/
@@ -530,8 +532,8 @@ theorem divOrInfty_of_nonpos {d : ℝ} (hd : d ≤ 0) (a : E) : divOrInfty d a =
 
 theorem divOrInfty_eq_infty_iff {d : ℝ} {a : E} : divOrInfty d a = ∞ ↔ d ≤ 0 := by
   rcases lt_or_ge 0 d with hd | hd
-  · simp [divOrInfty_of_pos hd, hd.not_ge]
-  · simp [divOrInfty_of_nonpos hd, hd]
+  · simp only [divOrInfty_of_pos hd, coe_ne_infty, hd.not_ge]
+  · simp only [divOrInfty_of_nonpos hd, hd]
 
 omit [NormedSpace ℝ E] in
 /-- Every neighbourhood of `∞` contains all points of sufficiently large norm. -/
@@ -730,7 +732,7 @@ def pinchHomotopy {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
     refine continuous_elim_prod (continuous_pinchHomotopyFun hρ hρ1) fun s hs => ?_
     obtain ⟨R, hR⟩ := exists_forall_norm_gt_mem hs
     refine ⟨closedBall 0 R, isClosed_closedBall, isCompact_closedBall 0 R, fun t v hv => ?_⟩
-    have hvR : R < ‖v‖ := by simpa using hv
+    have hvR : R < ‖v‖ := by simpa only [mem_closedBall, dist_zero_right, not_le] using hv
     rcases le_or_gt (1 - (t : ℝ) * (1 - ρ + ‖v‖)) 0 with hd | hd
     · rw [pinchHomotopyFun, divOrInfty_of_nonpos hd]
       exact mem_of_mem_nhds hs
@@ -743,7 +745,8 @@ def pinchHomotopy {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
   map_zero_left z := by
     induction z using OnePoint.rec with
     | infty => rfl
-    | coe v => simp [pinchHomotopyFun, divOrInfty_of_pos one_pos]
+    | coe v => simp only [pinchHomotopyFun, Icc.coe_zero, zero_mul, sub_zero,
+        divOrInfty_of_pos one_pos, inv_one, one_smul, elim_some, ContinuousMap.id_apply]
   map_one_left z := by
     induction z using OnePoint.rec with
     | infty => rfl
@@ -768,7 +771,8 @@ section RoundSphere
 /-- The north pole of the unit sphere in `ℝⁿ⁺¹`. -/
 def northPole (n : ℕ) : EuclideanSpace ℝ (Fin (n + 1)) := EuclideanSpace.single 0 1
 
-theorem norm_northPole (n : ℕ) : ‖northPole n‖ = 1 := by simp [northPole]
+theorem norm_northPole (n : ℕ) : ‖northPole n‖ = 1 := by simp only [northPole, PiLp.norm_single,
+    norm_one]
 
 /-- A linear identification of `ℝⁿ` with the equatorial hyperplane. -/
 def hyperplaneEquiv (n : ℕ) :

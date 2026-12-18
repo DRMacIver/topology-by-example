@@ -414,8 +414,8 @@ private theorem normalize {r : Y → unitInterval} (cr : Continuous r)
     (div_le_one hd).mpr (sub_le_sub (hhi (mem_univ x)) le_rfl)⟩
   have cg : Continuous g := ((cf.sub continuous_const).div_const _).subtype_mk _
   refine ⟨g, cg, ?_, ?_⟩
-  · have gp : (g p).val = 0 := by simp [g]
-    have gq : (g q).val = 1 := by simp [g, hd.ne']
+  · have gp : (g p).val = 0 := by simp only [sub_self, zero_div, g]
+    have gq : (g q).val = 1 := by simp only [ne_eq, hd.ne', not_false_eq_true, div_self, g]
     intro t
     have ht : t.val ∈ Icc (g p).val (g q).val := by rw [gp, gq]; exact t.property
     obtain ⟨z, _, hz⟩ := isPreconnected_univ.intermediate_value hp hq
@@ -535,7 +535,7 @@ private theorem realized_diameter {X Y : Type} [MetricSpace X] [MetricSpace Y]
     Metric.diam (K : Set Y) = kernelDiam d (K.map e.symm e.symm.continuous) := by
   let L := K.map e.symm e.symm.continuous
   have hs (x y : Y) : dist x y = d.val (e.symm x, e.symm y) := by
-    simpa using he (e.symm x) (e.symm y)
+    simpa only [Homeomorph.apply_symm_apply] using he (e.symm x) (e.symm y)
   apply le_antisymm
   · apply Metric.diam_le_of_forall_dist_le_of_nonempty K.nonempty
     intro x hx y hy
@@ -915,7 +915,7 @@ private noncomputable def weight (C : ℝ) := 1 / (128 * (C + 1))
 
 private theorem weight_spec {C : ℝ} (h : 0 ≤ C) :
     0 < weight C ∧ weight C < 1 ∧ weight C * (C + 1) ≤ 1 / 128 := by
-  dsimp [weight]
+  dsimp only [weight]
   have hp : 0 < 128 * (C + 1) := by positivity
   refine ⟨by positivity, (div_lt_one hp).2 (by linarith), ?_⟩
   rw [div_mul_eq_mul_div, div_le_div_iff₀ hp (by norm_num)]
@@ -938,7 +938,7 @@ private theorem model_exists (n : ℕ) :
     obtain ⟨hl, hl', hs⟩ := weight_spec hC
     refine ⟨Bool × J, inferInstance, inferInstance, susp (weight C) S, _, ?_,
       bounded_susp hb hl.le hl'.le, shrinks_susp hC hb hg hl hs, ⟨suspHomeo hl e⟩⟩
-    dsimp [motionBound]
+    dsimp only [motionBound]
     positivity
 
 /-- Every sphere of dimension at least two admits a compatible metric whose diameter map on
@@ -1072,7 +1072,7 @@ private theorem allowed_spec {x : X} (hx : x ∈ U ∪ V ∪ W) (ht : x ∉ U �
       (fun h ↦ h.elim (fun h ↦ h.mono (by norm_num) le_rfl) id), fun h ↦ .inr (.inr h)⟩
   · exact ⟨9, 11, by norm_num, by norm_num, by simp [Allowed, hu, hv, hw]⟩
   · exact ⟨19, 21, by norm_num, by norm_num, by simp [Allowed, hu, hv, hw]⟩
-  · simp [hu, hv, hw] at hx
+  · simp only [mem_union, hu, hv, or_self, hw] at hx
 
 private theorem band_cover (t : ℝ) : Band (-6) 6 t ∨ Band 4 16 t ∨ Band 14 26 t := by
   let n := ⌊(t + 5) / 30⌋
@@ -1203,7 +1203,7 @@ variable {d} {A B : Set V} {K : Set X} {v w : V} {x : X}
 
 /-- Membership in a union of subcontinua. -/
 theorem mem : x ∈ d.body A ↔ ∃ z ∈ A, x ∈ d.D z := by
-  simp [body]
+  simp only [body, mem_iUnion, exists_prop]
 
 /-- Each member is contained in the union. -/
 theorem subset (hv : v ∈ A) : d.D v ⊆ d.body A := fun _ hx ↦ mem.mpr ⟨v, hv, hx⟩
@@ -1219,7 +1219,8 @@ theorem union (d : Family X V) (A B : Set V) : d.body (A ∪ B) = d.body A ∪ d
   biUnion_union _ _ _
 
 /-- The union represented by a singleton is its assigned member. -/
-theorem singleton (d : Family X V) (v : V) : d.body {v} = d.D v := by simp [body]
+theorem singleton (d : Family X V) (v : V) : d.body {v} = d.D v := by simp only [body,
+    mem_singleton_iff, iUnion_iUnion_eq_left]
 
 variable [CompactSpace X] [CompactSpace V] [T2Space V]
 
@@ -1424,7 +1425,8 @@ theorem connected_walk {n : ℕ} {p : ℕ → V} (hp : (d.graph o).Walk v n p) :
     IsConnected (d.body (p '' Iic n)) := by
   have he : d.body (p '' Iic n) = ⋃ i ∈ Iic n, d.D (p i) := by
     ext z
-    simp [body]
+    simp only [body, mem_image, mem_Iic, iUnion_exists, biUnion_and', iUnion_iUnion_eq_right,
+        mem_iUnion, exists_prop]
   rw [he]
   exact IsConnected.biUnion_of_chain nonempty_Iic ordConnected_Iic
     (fun _ _ ↦ d.conn _) (fun i _ hi ↦ hp.2 i hi)
@@ -1816,7 +1818,8 @@ private theorem recurrent (hX : IsDendroid X) (o : V) (a : ℕ → V)
     apply d.connected_closure
     have h : d.body (a '' Ici n) = ⋃ j ∈ Ici n, d.D (a j) := by
       ext z
-      simp [body]
+      simp only [body, mem_image, mem_Ici, iUnion_exists, biUnion_and', iUnion_iUnion_eq_right,
+          mem_iUnion, exists_prop]
     rw [h]
     exact IsConnected.biUnion_of_chain nonempty_Ici ordConnected_Ici
       (fun _ _ ↦ d.conn _) (fun j _ _ ↦ he j)
@@ -2161,15 +2164,15 @@ private theorem remove_triple (hX : IsDendroid X) (hu : ∀ i, IsOpen (u i))
   obtain ⟨A, B, C, hA, hB, hC, ha, hb, hc, hcov', hdis⟩ :=
     shrink_triple hX (hu a) (hu b) (hu c) hz hsub
   let v (i : ι) := if i = a then A else if i = b then B else if i = c then C else u i
-  have va : v a = A := by simp [v]
-  have vb : v b = B := by simp [v, hab.symm]
-  have vc : v c = C := by simp [v, hac.symm, hbc.symm]
+  have va : v a = A := by simp only [↓reduceIte, v]
+  have vb : v b = B := by simp only [hab.symm, ↓reduceIte, v]
+  have vc : v c = C := by simp only [hac.symm, ↓reduceIte, hbc.symm, v]
   refine ⟨v, ?_, ?_, ?_, by rw [va, vb, vc]; exact hdis⟩
   · intro i
-    dsimp [v]
+    dsimp only [v]
     split_ifs <;> first | assumption | exact hu i
   · intro i
-    dsimp [v]
+    dsimp only [v]
     split_ifs with hi hi' hi''
     · exact hi.symm ▸ ha
     · exact hi'.symm ▸ hb
@@ -2183,7 +2186,7 @@ private theorem remove_triple (hX : IsDendroid X) (hu : ∀ i, IsOpen (u i))
       · exact ⟨c, vc.symm ▸ hx⟩
     obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (not_not.mp hx)
     simp only [mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or] at hi
-    exact ⟨i, by simpa [v, hi.1, hi.2.1, hi.2.2] using hxi⟩
+    exact ⟨i, by simpa only [hi.1, ↓reduceIte, hi.2.1, hi.2.2, v] using hxi⟩
 
 private theorem remove_triples (hX : IsDendroid X) (hu : ∀ i, IsOpen (u i))
     (hcov : ∀ x, ∃ i, x ∈ u i) (s : Finset (ι × ι × ι)) :
@@ -2486,7 +2489,8 @@ private theorem fine_of_orderTwo {η : ℝ} (hη : 0 < η) {ι : Type} [Finite �
       calc
         t.card ≤ ∑ k, (F k).card := Finset.card_biUnion_le
         _ ≤ ∑ _k : Fin n, 2 := Finset.sum_le_sum fun _ _ ↦ htwo _
-        _ = n * 2 := by simp
+        _ = n * 2 := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+            Nat.nsmul_eq_mul]
     have hsub : s ⊆ t.powerset := by
       intro J hJ
       apply Finset.mem_powerset.mpr

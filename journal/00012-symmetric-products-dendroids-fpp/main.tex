@@ -5,16 +5,16 @@
 \newcommand{\rim}{\operatorname{rim}}
 
 \title[Fixed-Point Property for Symmetric Products of Dendroids]{The Fixed-Point Property for Symmetric Products $F_n(X)$ of Dendroids}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that for every dendroid $X$ and every integer $n \ge 1$, the $n$-th symmetric product $F_n(X)$---the Vietoris hyperspace of all nonempty subsets of $X$ of cardinality at most $n$---has the fixed-point property. This settles in the affirmative a problem of S.\ B.\ Nadler, Jr.\ (Problem~27 in Chapter~35 of \emph{Open Problems in Topology~II}, 2007). Building on the $\varepsilon$-retraction theorem and fine order-two closed covers for dendroids established in the companion article \texttt{TBE-J-00011}, we first prove a general fixed-point criterion: every nonempty compact metric space that is globally contractible, admits pointed local contractions at every point, and admits arbitrarily fine finite open covers of uniformly bounded multiplicity has the fixed-point property, via skeleton-by-skeleton controlled face fillings on finite cubes and Brouwer's fixed-point theorem. For any approximating finite tree $T \subseteq X$, an order-two cover of $X$ yields finite open covers of $F_n(T)$ of multiplicity at most $2^{2n}$, while the cylinder extension property of $T$ yields simultaneous local shrinking homotopies on $T$ that lift to pointed local contractions on $F_n(T)$ alongside a global contraction. Consequently $F_n(T)$ has the fixed-point property, and pushing forward along $\varepsilon$-retractions $r : X \to T$ gives approximate fixed points---and hence fixed points---for every continuous self-map of $F_n(X)$.
 \end{abstract}
-\JournalMasthead{TBE-J-00012}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00012}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0508}. Article page: \url{https://topologybyexample.com/journal/00012/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0508}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00012/}. CC BY 4.0.}
 
 \section{Introduction}
 

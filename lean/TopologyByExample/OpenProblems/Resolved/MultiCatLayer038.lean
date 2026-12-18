@@ -125,7 +125,8 @@ theorem glasner_iff_integerWitness : GlasnerMonotheticMapNotExtremelyAmenable �
     exact ⟨_, (basis hu).mem_nhds_one (show {y : Z | y.toAdd ∈ U n} ∈ basis hu from
       ⟨n, rfl⟩), hn⟩
   let a : Z := .ofAdd 1
-  have hp (k : ℤ) : (a ^ k).toAdd = k := by simp [a, toAdd_zpow]
+  have hp (k : ℤ) : (a ^ k).toAdd = k := by simp only [toAdd_zpow, toAdd_ofAdd, Int.zsmul_eq_mul,
+      mul_one, a]
   have ha : Dense {g : Z | ∃ k : ℤ, g = a ^ k} := by
     intro g
     exact subset_closure ⟨g.toAdd, Multiplicative.toAdd.injective (hp _).symm⟩
@@ -995,7 +996,8 @@ theorem psum_nonneg (L : ℕ) (x : ℕ → Bool) : 0 ≤ psum L x :=
 /-- Partial sums are at most `1 - 2⁻ᴸ`. -/
 theorem psum_le (L : ℕ) (x : ℕ → Bool) : psum L x ≤ 1 - (1 / 2 : ℝ) ^ L := by
   induction L with
-  | zero => simp [psum]
+  | zero => simp only [psum, Finset.range_zero, one_div, inv_pow, sum_empty, pow_zero, sub_self,
+      Std.le_refl]
   | succ L ih =>
     simp only [psum, Finset.sum_range_succ] at ih ⊢
     have : (if x L then ((1 : ℝ) / 2) ^ (L + 1) else 0) ≤ (1 / 2 : ℝ) ^ (L + 1) := by

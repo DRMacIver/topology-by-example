@@ -173,7 +173,7 @@ theorem critical_sequence {M : Cardinal.{0}} (hM : ℵ₀ ^ ℵ₀ ≤ M) (hbad 
   have hi (a : I) : #(Iio a) < m := by
     apply lt_of_lt_of_eq _ hI
     apply mk_Iio_lt
-    simp [I]
+    simp only [mk_toType, card_ord, Ordinal.type_toType, I]
   have exists_cofin : ∃ f : ℕ → I, ∀ a, ∃ n, a < f n := by
     by_contra! h
     have hbnd (f : ℕ → I) : ∃ a, ∀ n, f n < a := by
@@ -188,11 +188,11 @@ theorem critical_sequence {M : Cardinal.{0}} (hM : ℵ₀ ^ ℵ₀ ≤ M) (hbad 
       funext i
       exact congrArg (fun q : Σ a : I, ℕ → Iio a => (q.2 i).val) hfg
     apply hbh.not_ge
-    calc m ^ ℵ₀ = #(ℕ → I) := by simp [hI]
+    calc m ^ ℵ₀ = #(ℕ → I) := by simp only [mk_pi, hI, prod_const, lift_eq_id, id_eq, mk_eq_aleph0]
          _ ≤ _ := mk_le_of_injective inj
          _ = _ := mk_sigma _
          _ ≤ _ := sum_le_sum _ (fun _ : I => M) fun a => by simpa using hmin (hi a)
-         _ = m * M := by simp [hI,sum_const]
+         _ = m * M := by simp only [sum_const, lift_eq_id, hI, id_eq]
          _ ≤ M * M := by gcongr
          _ = _ := mul_eq_self (hm.le.trans hmM)
   obtain ⟨f,hf⟩ := exists_cofin
@@ -202,7 +202,8 @@ theorem critical_sequence {M : Cardinal.{0}} (hM : ℵ₀ ^ ℵ₀ ≤ M) (hbad 
     | n+1 => le_max_right ..
   have hg : Monotone g := monotone_nat_of_le_succ fun _ => le_max_left ..
   let A (n : ℕ) := ℕ ⊕ Iio (g n)
-  have hcard (n : ℕ) : #(A n) = ℵ₀ + #(Iio (g n)) := by simp [A]
+  have hcard (n : ℕ) : #(A n) = ℵ₀ + #(Iio (g n)) := by simp only [mk_sum, lift_eq_id,
+      mk_eq_aleph0, id_eq, A]
   have ha (n : ℕ) : ℵ₀ ≤ #(A n) := by rw [hcard]; exact self_le_add_right ..
   have hu : (⋃ n, Iio (g n)) = (univ : Set I) := by
     apply eq_univ_of_forall
@@ -239,7 +240,8 @@ theorem continuum_bound (X : Type) [TopologicalSpace X] [Infinite X] [T2Space X]
     exact ⟨⟨⟨⟨∅,isOpen_empty⟩,empty_subset _⟩,⟨u n,Subset.rfl⟩,
       fun h => (hi n).nonempty.ne_empty ((congrArg (fun q : inside (u n) => q.val.val) h).symm)⟩⟩
   calc ℵ₀ ^ ℵ₀ = 2 ^ ℵ₀ := aleph0_power_aleph0.trans two_power_aleph0.symm
-       _ = prod (fun _ : ℕ => (2 : Cardinal)) := by simp
+       _ = prod (fun _ : ℕ => (2 : Cardinal)) := by simp only [two_power_aleph0, prod_const,
+           lift_eq_id, id_eq, mk_eq_aleph0]
        _ ≤ _ := prod_le_prod _ _ hb
        _ ≤ _ := prod_open_le u hd
 
@@ -367,12 +369,12 @@ theorem pack_product_power {M : Cardinal} (hi : ℵ₀ ≤ M) (hA : ∀ i, Nonem
   have hR : #R ≤ M := by
     calc #R = prod (fun p : r => #(ℕ → A p.val)) := mk_pi _
          _ ≤ _ := prod_le_prod _ (fun _ : r => M) fun p => by simpa using hf p.val
-         _ = M ^ #r := by simp
+         _ = M ^ #r := by simp only [prod_const, lift_eq_id, id_eq]
          _ ≤ M := pow_le hi (lt_aleph0_of_finite _)
   calc
-    _ = #(ℕ → ∀ i, A i) := by simp
+    _ = #(ℕ → ∀ i, A i) := by simp only [mk_pi, prod_const, lift_eq_id, id_eq, mk_eq_aleph0]
     _ ≤ _ := mk_le_of_injective inj
-    _ = #R * #Q := by simp
+    _ = #R * #Q := by simp only [mk_prod, lift_eq_id, id_eq]
     _ ≤ M * M := by gcongr
     _ = _ := mul_eq_self hi
 
@@ -385,7 +387,7 @@ theorem cofinal_truncation {m d e : Cardinal.{0}} (hm : ℵ₀ ≤ m) (hbad : m 
   have hJ : #J = m := mk_ord_toType _
   have : NoMaxOrder J := Cardinal.noMaxOrder hm
   have hi (a : J) : #(Iio a) < m :=
-    (mk_Iio_lt a (by simp [J])).trans_eq hJ
+    (mk_Iio_lt a (by simp only [mk_toType, card_ord, Ordinal.type_toType, J])).trans_eq hJ
   have hc (a : J) : #(Iic a) < m := by
     obtain ⟨b,hab⟩ := exists_gt a
     exact (mk_le_mk_of_subset (Iic_subset_Iio.mpr hab)).trans_lt (hi _)
@@ -403,11 +405,11 @@ theorem cofinal_truncation {m d e : Cardinal.{0}} (hm : ℵ₀ ≤ m) (hbad : m 
       funext i
       exact congrArg (fun q : Σ a : J, d.out → Iio a => (q.2 i).val) e
     apply hbad.not_ge
-    calc m ^ d = #(d.out → J) := by simp [hJ]
+    calc m ^ d = #(d.out → J) := by simp only [mk_pi, hJ, prod_const, lift_eq_id, id_eq, mk_out]
          _ ≤ _ := mk_le_of_injective inj
          _ = _ := mk_sigma _
          _ ≤ _ := sum_le_sum _ (fun _ : J => m) fun a => by simpa using hd _ (hi a)
-         _ = m * m := by simp [hJ,sum_const]
+         _ = m * m := by simp only [sum_const, lift_eq_id, hJ, id_eq]
          _ = m := mul_eq_self hm
   obtain ⟨f,hf⟩ := ex
   let enc (v : e.out → J) (j : d.out) (i : e.out) : Iic (f j) :=
@@ -424,7 +426,7 @@ theorem cofinal_truncation {m d e : Cardinal.{0}} (hm : ℵ₀ ≤ m) (hbad : m 
        _ ≤ _ := mk_le_of_injective inj
        _ = _ := mk_pi _
        _ ≤ _ := prod_le_prod _ (fun _ : d.out => m) fun j => by simpa using he _ (hc (f j))
-       _ = _ := by simp
+       _ = _ := by simp only [prod_const, lift_eq_id, id_eq, mk_out]
 
 /-- The smallest base whose d-th power reaches b. -/
 noncomputable def root (b d : Cardinal.{0}) := sInf {c | b ≤ c ^ d}
@@ -553,7 +555,7 @@ theorem product_is_power {b : Cardinal.{0}} (hb : ℵ₀ ≤ b) (hA : ∀ i, Non
     calc P = val J := hval.symm
          _ = _ := mk_pi _
          _ ≤ _ := prod_le_prod _ (fun _ : J => b) fun j => ha j.val
-         _ = _ := by simp
+         _ = _ := by simp only [prod_const, lift_eq_id, id_eq]
   have hJ : ℵ₀ ≤ #J := by
     by_contra! h
     exact hbig.not_ge (hbound.trans (pow_le hb h))
@@ -587,7 +589,7 @@ theorem product_is_power {b : Cardinal.{0}} (hb : ℵ₀ ≤ b) (hA : ∀ i, Non
     exact hlti.not_ge ((hht hL hcl).trans hsup)
   let W (p : J × J) := {k : I | k ∈ J ∧ #(A p.2.val) ≤ #(A k)}
   obtain ⟨e,he⟩ := many_representatives W fun p => by
-    simpa [W,mk_prod,mul_eq_self hJ] using htail p.2
+    simpa only [mk_prod, lift_eq_id, id_eq, mul_eq_self hJ, W] using htail p.2
   let emb (q : J × J) : A q.2.val ↪ A (e q) := ((le_def _ _).mp (he q).2).some
   let enc (f : J → ∀ j : J, A j.val) (q : J × J) : A (e q) := emb q (f q.1 q.2)
   have hinj : Injective enc := by
@@ -595,7 +597,8 @@ theorem product_is_power {b : Cardinal.{0}} (hb : ℵ₀ ≤ b) (hA : ∀ i, Non
     funext i j
     exact (emb (i,j)).injective (congrFun h (i,j))
   have hfix : P ^ #J ≤ P := by
-    calc P ^ #J = #(J → ∀ j : J, A j.val) := by simp [← hval,val]
+    calc P ^ #J = #(J → ∀ j : J, A j.val) := by simp only [← hval, mk_pi, prod_const, lift_eq_id,
+        id_eq, val]
          _ ≤ _ := mk_le_of_injective hinj
          _ ≤ _ := cardinal_restrict A hA e
   exact ⟨#J,hJ,mk_set_le _,le_antisymm hbound ((power_le_power_right hbig.le).trans hfix)⟩
@@ -755,7 +758,7 @@ theorem partial_fiber_bound {B T : Set (O X)} {P : Set X} (hb : RefinesOff B P) 
         have hh := congrArg (fun p : Set P × (∀ v : T, Piece T v) => y ∈ (p.2 b).val.val) h
         exact (show y ∈ (traces B T w b).val.val from (Eq.to_iff hh).mp ⟨hy.2,haw hy.1⟩).2
     exact Subset.antisymm (sub u w he) (sub w u he.symm)
-  exact (mk_le_of_injective inj).trans_eq (by simp)
+  exact (mk_le_of_injective inj).trans_eq (by simp only [mk_prod, lift_eq_id, mk_set, id_eq, mk_pi])
 
 theorem piece_product_le_open (B : Set (O X)) (T : admissible B) :
     prod (fun v : T.val => #(Piece T.val v)) ≤ #{U : Set X | IsOpen U} := by
@@ -814,7 +817,8 @@ theorem family_bound {E K : Type} (sets : E → Set K) (hinj : Injective sets) {
     (hpower : ∀ e, w ^ #(sets e) ≤ H) : #E ≤ H := by
   classical
   let W := (Order.succ w.ord).ToType
-  have hW : #W = w := by simp [W,Order.succ_eq_add_one,add_one_eq hw]
+  have hW : #W = w := by simp only [Order.succ_eq_add_one, mk_toType, Ordinal.card_add, card_ord,
+      Ordinal.card_one, add_one_eq hw, W]
   let key (e : E) : W := Ordinal.ToType.mk ⟨(#(sets e)).ord,
     Order.lt_succ_of_le (ord_le_ord.mpr ((mk_set_le _).trans hk))⟩
   let R := range key
@@ -844,7 +848,7 @@ theorem family_bound {E K : Type} (sets : E → Set K) (hinj : Injective sets) {
     _ ≤ _ := sum_le_sum _ (fun _ : R => H) fun r => by
       simp only [mk_arrow,lift_id]
       exact (power_le_power_right hk).trans (hpower (rep r))
-    _ = #R * H := by simp
+    _ = #R * H := by simp only [sum_const, lift_eq_id, id_eq]
     _ ≤ H * H := by gcongr; exact (mk_set_le _).trans (hW.le.trans hwH)
     _ = _ := mul_eq_self (hw.trans hwH)
 
@@ -857,7 +861,7 @@ theorem weight_le_discretePowers [Nonempty X] : weight X ≤ discretePowers X :=
   let x : X := Classical.choice inferInstance
   let D : {s : Set X // IsDiscrete s} := ⟨{x},isDiscrete_iff_discreteTopology.mpr inferInstance⟩
   apply le_ciSup_of_le bddAbove_of_small D
-  simp [D]
+  simp only [mk_fintype, Fintype.card_unique, Nat.cast_one, power_one, Std.le_refl, D]
 
 theorem adapt_basis {κ : Cardinal} :
     ∃ B : Set (ShelahOpenFibers.O X), #B ≤ weight X ∧
@@ -979,7 +983,7 @@ theorem of_discrete_powers (X : Type) [TopologicalSpace X] [T2Space X] [CompactS
          _ ≤ _ := sum_le_sum _ (fun _ : Adm => #(Set P) * U) fun T => by
            apply mul_le_mul le_rfl _ zero_le zero_le
            exact (mk_pi _).symm.le.trans (hQU T)
-         _ = _ := by simp
+         _ = _ := by simp only [mk_set, sum_const, lift_eq_id, id_eq]
   exact (mul_lt_of_lt hωL.le hAL (mul_lt_of_lt hωL.le (hP.trans_lt hωL) hUL)).not_ge (hLM.trans hup)
 
 end TopologyByExample.ShelahReduction
@@ -1051,7 +1055,7 @@ theorem countable_discrete [Infinite X] [T2Space X] : ∃ D : DSet X, ℵ₀ ≤
     exact Set.disjoint_left.mp (hd hn) (hx i) (e ▸ hx j)
   refine ⟨⟨_,hh⟩,?_⟩
   change ℵ₀ ≤ #(⋃ n, ({x n} : Set X))
-  simp [iUnion_singleton_eq_range,mk_range_eq x hinj]
+  simp only [iUnion_singleton_eq_range, mk_range_eq x hinj, mk_eq_aleph0, Std.le_refl]
 
 theorem discrete_subset {s t : Set X} (hs : IsDiscrete s) (ht : t ⊆ s) : IsDiscrete t := by
   apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
@@ -1101,7 +1105,7 @@ theorem directed_of_free_set_sequence [Infinite X] [T2Space X] [CompactSpace X]
       rw [show (U n).val ∩ Y = ⋃ j, (U n).val ∩ (D j).val from inter_iUnion ..]
       calc _ ≤ _ := mk_iUnion_le_sum_mk
            _ ≤ _ := sum_le_sum _ (fun _ : ℕ => k n) hno
-           _ = _ := by simp [aleph0_mul_eq (kiy n)]
+           _ = _ := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq, aleph0_mul_eq (kiy n)]
     choose j hj using rich
     let V (n : ℕ) : DSet X := ⟨(U n).val ∩ (D (j n)).val,
         discrete_subset (D (j n)).property inter_subset_right⟩
@@ -1147,7 +1151,7 @@ theorem directed_of_free_set_sequence [Infinite X] [T2Space X] [CompactSpace X]
         #Z ≤ #Y := mk_le_mk_of_subset sdiff_subset
         _ ≤ _ := mk_iUnion_le_sum_mk
         _ ≤ _ := sum_le_sum _ (fun _ : ℕ => b) hh
-        _ = b := by simp [aleph0_mul_eq hb]
+        _ = b := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq, aleph0_mul_eq hb]
     have close {b : Cardinal.{0}} (h : b < #Z) (hb : ℵ₀ ≤ b) : Order.succ b < #Z := by
       obtain ⟨j,hj⟩ := cofinal h hb
       exact (Order.succ_le_of_lt hj).trans_lt (sizeD j)

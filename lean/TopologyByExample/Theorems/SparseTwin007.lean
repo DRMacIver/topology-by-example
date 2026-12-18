@@ -77,13 +77,13 @@ theorem exists_nonextension_of_butterfly {X Y : Type*}
     rintro x ⟨hx, y, rfl⟩
     change g (e y) = 0
     rw [hn y]
-    simp [f, hx]
+    simp only [ContinuousMap.coe_mk, hx, ↓reduceIte, f]
   have hone : V ∩ range e ⊆ {x | g x = 1} := by
     rintro x ⟨hx, y, rfl⟩
     change g (e y) = 1
     rw [hn y]
     have hxu : e y ∉ U := fun hu ↦ disjoint_left.mp hUV hu hx
-    simp [f, hxu]
+    simp only [ContinuousMap.coe_mk, hxu, ↓reduceIte, f]
   have hpu : p ∈ closure (U ∩ range e) :=
     closure_minimal (hd.open_subset_closure_inter hU) isClosed_closure hpU
   have hpv : p ∈ closure (V ∩ range e) :=
@@ -456,7 +456,8 @@ theorem isometry_embed (o : X) : Isometry (embed o) := by
     intro z
     simpa only [Real.dist_eq, embed_apply, sub_sub_sub_cancel_right] using abs_dist_sub_le x y z
   · have h := BoundedContinuousFunction.dist_coe_le_dist (f := embed o x) (g := embed o y) y
-    simpa [Real.dist_eq] using h
+    simpa only [ge_iff_le, embed_apply, dist_self, zero_sub, dist_sub_eq_dist_add_left,
+        neg_add_cancel, dist_zero_right, Real.norm_eq_abs, abs_dist] using h
 
 /-- A complete metric space has closed image under the embedding. -/
 theorem isClosedEmbedding_embed [CompleteSpace X] (o : X) :
@@ -515,7 +516,7 @@ theorem smallLink_chain [PreconnectedSpace X] {ε : ℝ} (hε : 0 < ε) (x y : X
     obtain ⟨V, hVo, hVc, hzV, hV⟩ := exists_small_neighbourhood z hε
     refine Filter.mem_of_superset (hVo.mem_nhds hzV) fun w hw hwA ↦ ?_
     exact hz (hwA.tail ⟨V, hVo, hVc, hw, hzV, hV⟩)
-  have he : A = univ := IsClopen.eq_univ ⟨by simpa using hAc.isClosed_compl, hAo⟩
+  have he : A = univ := IsClopen.eq_univ ⟨by simpa only [compl_compl] using hAc.isClosed_compl, hAo⟩
     ⟨x, Relation.ReflTransGen.refl⟩
   change y ∈ A
   rw [he]
@@ -553,10 +554,12 @@ theorem finite_chain {α : Type*} {r : α → α → Prop} {a b : α}
   | @tail b c hab hbc ih =>
     obtain ⟨n, f, hf0, hfn, hf⟩ := ih
     refine ⟨n + 1, Function.update f (n + 1) c, ?_, by simp, fun i hi ↦ ?_⟩
-    · simpa using hf0
+    · simpa only [ne_eq, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+        not_false_eq_true, Function.update_of_ne] using hf0
     · by_cases hin : i = n
       · subst i
-        simpa [Function.update_of_ne (show n ≠ n + 1 by omega), hfn] using hbc
+        simpa only [ne_eq, Nat.left_eq_add, one_ne_zero, not_false_eq_true, Function.update_of_ne,
+            hfn, Function.update_self] using hbc
       · have hil : i < n := by omega
         simpa [Function.update_of_ne (show i ≠ n + 1 by omega),
           Function.update_of_ne (show i + 1 ≠ n + 1 by omega)] using hf i hil
@@ -833,7 +836,7 @@ theorem exists_path_in_closure {e : X → E} (he : Isometry e)
     have hzd' : dist (f n t) (e z) ≤ (1 / 2 : ℝ) ^ n := hzd
     have hn'' : dist (g t) (f n t) < ε / 2 := by simpa only [dist_comm] using hn'
     linarith
-  simpa [dist_comm] using hb
+  simpa only [dist_comm, gt_iff_lt] using hb
 
 end TopologyByExample.LocallyConnectedPaths
 
@@ -996,12 +999,12 @@ private theorem maximal_large {K U A : Set G} (hK : K.Finite) (h1 : 1 ∉ K)
   obtain ⟨V, hv, hxv, hav⟩ := small_open h hK h1 (x * f)
   let W := (V ∩ U) ∩ (fun y ↦ y * f⁻¹) ⁻¹' O
   have hw : IsOpen W := (hv.inter hU).inter (ho.preimage (h _))
-  have hxw : x * f ∈ W := ⟨⟨hxv, hxf⟩, by simpa using hx⟩
+  have hxw : x * f ∈ W := ⟨⟨hxv, hxf⟩, by simpa only [mem_preimage, mul_inv_cancel_right] using hx⟩
   by_contra hno
   have avoid (y : G) (hy : y ∈ W) (k : G) (hk : k ∈ L) : y * k ∉ A := by
     intro hay
     exact hno ⟨y * f⁻¹, hy.2, f * k, mem_mul.mpr ⟨f, hf, k, hk, rfl⟩,
-      by simpa [← mul_assoc] using hay⟩
+      by simpa only [← mul_assoc, inv_mul_cancel_right] using hay⟩
   have hnew : Avoids K (A ∪ W) := by
     intro y hy k hk hz
     rcases hy with hy | hy <;> rcases hz with hz | hz
@@ -1011,7 +1014,7 @@ private theorem maximal_large {K U A : Set G} (hK : K.Finite) (h1 : 1 ∉ K)
     · exact hav _ hy.1.1 _ hk hz.1.1
   have hsub : A ∪ W ⊆ A := ha.2
     ⟨ha.1.1.union hw, union_subset ha.1.2.1 (fun _ hy ↦ hy.1.2), hnew⟩ subset_union_left
-  exact avoid _ hxw 1 (mem_insert _ _) (by simpa using hsub (Or.inr hxw))
+  exact avoid _ hxw 1 (mem_insert _ _) (by simpa only [mul_one] using hsub (Or.inr hxw))
 
 include h in
 private theorem split [Infinite G] {U : Set G} (hu : Large U) :
@@ -1040,7 +1043,7 @@ private theorem split [Infinite G] {U : Set G} (hu : Large U) :
     obtain ⟨y, hy, f, hf, hyf⟩ := hd W hw ⟨_, hxw⟩
     have hk : s * f ∈ K := ⟨f, hf, rfl⟩
     refine ⟨y * (e * s)⁻¹, hy.1, e * (s * f), mem_mul.mpr ⟨e, he, _, hk, rfl⟩, ?_⟩
-    refine ⟨by simpa [← mul_assoc] using hyf,
+    refine ⟨by simpa only [mul_inv_rev, ← mul_assoc, inv_mul_cancel_right] using hyf,
       mem_iUnion₂.mpr ⟨s * f, hk, ?_⟩⟩
     change y * (e * s)⁻¹ * (e * (s * f)) * (s * f)⁻¹ ∈ A
     rw [← mul_assoc, mul_inv_cancel_right]
@@ -1048,7 +1051,7 @@ private theorem split [Infinite G] {U : Set G} (hu : Large U) :
   · apply disjoint_left.mpr
     intro x hx hxb
     obtain ⟨k, hk, hxk⟩ := mem_iUnion₂.mp hxb.2
-    exact ha.1.2.2 _ hxk k hk (by simpa using hx)
+    exact ha.1.2.2 _ hxk k hk (by simpa only [inv_mul_cancel_right] using hx)
 
 /-- In an infinite Hausdorff group with continuous right translations there are
 pairwise disjoint open sets, each with a dense union of finitely many translates. -/
@@ -1147,7 +1150,7 @@ public theorem exists_isNowhereDense_countable_mul_eq [T2Space G]
     obtain ⟨f, hfn, hxf⟩ := mem_iUnion₂.mp hx
     apply hx'
     refine ⟨x * f, .inr (mem_iUnion.mpr ⟨n, hxf, ?_⟩), f⁻¹,
-      .inr (mem_image_of_mem _ (mem_iUnion.mpr ⟨n, hfn⟩)), by simp⟩
+      .inr (mem_image_of_mem _ (mem_iUnion.mpr ⟨n, hfn⟩)), by simp only [mul_inv_cancel_right]⟩
     exact mem_iUnion.mpr ⟨⟨f, hfn⟩, x, hxd, rfl⟩
   have hx (n : ℕ) : x ∈ W n := by
     induction n with
@@ -1263,7 +1266,7 @@ theorem perfectSpace_pi_of_infinite {ι : Type*} {A : ι → Type*} [∀ i, Topo
     rw [Function.update_of_ne hai]
     exact (hu a ha).2
   · have h' := congrFun (mem_singleton_iff.1 h) i
-    simpa using h'
+    simpa only [Function.update_self] using h'
 
 end TopologyByExample
 
@@ -1384,7 +1387,7 @@ theorem localCharacter_eq_one_of_isOpen_singleton (hx : IsOpen ({x} : Set X)) :
       exact hx.mem_nhds (mem_singleton x)
     · intro U hU
       exact ⟨{x}, rfl, singleton_subset_iff.mpr (mem_of_mem_nhds hU)⟩
-  simpa using hB.localCharacter_le
+  simpa only [ge_iff_le, mk_fintype, Fintype.card_unique, Nat.cast_one] using hB.localCharacter_le
 
 /-- First countability bounds raw local character by aleph-zero. -/
 theorem localCharacter_le_aleph0 [FirstCountableTopology X] (x : X) :
@@ -1744,7 +1747,7 @@ theorem exists_continuous_zero_iff_forall {Y : Type*} [TopologicalSpace Y] (f : 
     have : min 1 (f n y) * (1 / 2 / 2 ^ n) ≤ Φ y := (hsx y).le_tsum n fun j _ => hnn y j
     linarith
   · change ∑' n, min 1 (f n y) * (1 / 2 / 2 ^ n) = 0
-    simp [h]
+    simp only [h, zero_le_one, inf_of_le_right, one_div, zero_mul, tsum_zero]
 
 /-- **Morita's theorem.** The product of a perfectly normal space and a metrizable space is
 perfectly normal. -/
@@ -1803,8 +1806,8 @@ theorem perfectlyNormalSpace_prod_of_metrizable (X M : Type*) [TopologicalSpace 
     refine ⟨fun h => ?_, fun h => mul_pos h.1 h.2⟩
     have h1 := (hφr n c p.1).1
     have h2 := (hψr n c p.2).1
-    exact ⟨lt_of_le_of_ne h1 fun e => by simp [t, ← e] at h,
-      lt_of_le_of_ne h2 fun e => by simp [t, ← e] at h⟩
+    exact ⟨lt_of_le_of_ne h1 fun e => by simp only [← e, zero_mul, lt_self_iff_false, t] at h,
+      lt_of_le_of_ne h2 fun e => by simp only [← e, mul_zero, lt_self_iff_false, t] at h⟩
   have htlf (n : ℕ) : LocallyFinite fun c => support (t n c) := by
     refine ((hBl n).preimage_continuous continuous_snd).subset fun c p hp => ?_
     by_contra hm
@@ -1829,7 +1832,7 @@ theorem perfectlyNormalSpace_prod_of_metrizable (X M : Type*) [TopologicalSpace 
     change ∑ᶠ c, t n c p = 0
     have : ∀ c, t n c p = 0 := fun c =>
       le_antisymm (not_lt.1 fun hlt => hne ⟨n, c, (htpos n c p).1 hlt⟩) (ht0 n c p)
-    simp [this]
+    simp only [this, finsum_zero]
 
 /-- Every perfectly normal space is a test space for Morita's conjecture M(b): its product with
 every metrizable space is normal. -/

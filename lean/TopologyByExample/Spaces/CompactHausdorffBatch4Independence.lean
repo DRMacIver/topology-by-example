@@ -226,7 +226,8 @@ theorem exists_basis_card_le_aleph_one :
   · refine isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
     · rintro _ ⟨F, rfl⟩
       have hEq : cyl F = ⋂ p ∈ F, (fun f : Space ↦ f p.1) ⁻¹' {p.2} := by
-        ext f; simp [cyl]
+        ext f; simp only [Prod.forall, Bool.forall_bool, mem_ofPred_eq, mem_iInter, mem_preimage,
+            mem_singleton_iff, cyl]
       rw [hEq]
       exact isOpen_biInter_finset fun p _ ↦ (isOpen_discrete _).preimage (continuous_apply p.1)
     · intro f U hfU hUo
@@ -276,9 +277,10 @@ theorem hasNontrivialConvergentSequence : HasNontrivialConvergentSequence Space 
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [eventually_gt_atTop n₀] with n hn
       have hne : c n₀ ≠ c n := fun h ↦ (ne_of_lt hn) (c.injective h)
-      simp [f, hne]
+      simp only [hne, decide_false, f]
     · push Not at hα
-      have hEq : (fun n : ℕ ↦ f n α) = fun _ ↦ false := funext fun n ↦ by simp [f, hα n]
+      have hEq : (fun n : ℕ ↦ f n α) = fun _ ↦ false := funext fun n ↦ by simp only [hα n,
+          decide_false, f]
       rw [hEq]
       exact tendsto_const_nhds
 
@@ -321,16 +323,18 @@ theorem containsBetaNat_of_ch (h : Cardinal.continuum.{0} = Cardinal.aleph 1) :
     cases b
     · have hEq : (fun u : Ultrafilter ℕ ↦ decide (e.symm α ∈ u)) ⁻¹' {false} =
           {u : Ultrafilter ℕ | (e.symm α)ᶜ ∈ u} := by
-        ext u; simp [Ultrafilter.compl_mem_iff_notMem]
+        ext u; simp only [mem_preimage, mem_singleton_iff, decide_eq_false_iff_not,
+            Ultrafilter.compl_mem_iff_notMem, mem_ofPred_eq]
       rw [hEq]; exact ultrafilter_isOpen_basic _
     · have hEq : (fun u : Ultrafilter ℕ ↦ decide (e.symm α ∈ u)) ⁻¹' {true} =
-          {u : Ultrafilter ℕ | e.symm α ∈ u} := by ext u; simp
+          {u : Ultrafilter ℕ | e.symm α ∈ u} := by ext u; simp only [mem_preimage,
+              mem_singleton_iff, decide_eq_true_eq, mem_ofPred_eq]
       rw [hEq]; exact ultrafilter_isOpen_basic _
   have hf_inj : Injective f := fun u v huv ↦ by
     apply Ultrafilter.coe_injective
     ext S
     have h1 := congrFun huv (e S)
-    simpa [f] using h1
+    simpa only [Ultrafilter.mem_coe, Equiv.symm_apply_apply, decide_eq_decide, f] using h1
   exact ⟨⟨f, (hf_cont.isClosedEmbedding hf_inj).isEmbedding⟩⟩
 
 /-- Under `¬CH` (`𝔠 ≠ ℵ₁`), `{0, 1}^{ω₁}` contains no copy of `βℕ`. -/
@@ -512,7 +516,7 @@ private theorem towerNumber_le_splittingNumber :
       split_ifs with h1
       · exact h1
       · rw [Set.not_infinite] at h1
-        have hEq : B \ s = B \ (B ∩ s) := by ext n; simp
+        have hEq : B \ s = B \ (B ∩ s) := by ext n; simp only [Set.mem_sdiff, sdiff_inf_self_left]
         rw [hEq]
         exact hBinf.sdiff h1
     have hCside : C ⊆ s ∨ Disjoint C s := by
@@ -644,7 +648,7 @@ private theorem exists_continuous_surjective_from_cantor :
     choose ψ hψ using fun α : OmegaOne ↦ hg_surj (φ α)
     refine ⟨fun β ↦ ψ (e.symm β).1 (e.symm β).2, funext fun α ↦ ?_⟩
     have heq : (fun n ↦ ψ (e.symm (e (α, n))).1 (e.symm (e (α, n))).2) = ψ α := by
-      funext n; simp
+      funext n; simp only [Equiv.symm_apply_apply]
     simpa only [f, heq] using hψ α
 
 /-- `[0, 1]^{ω₁}` is dyadic. -/
@@ -889,7 +893,7 @@ theorem not_countableChainCondition :
       rintro _ ⟨α₁, rfl⟩ _ ⟨α₂, rfl⟩ hne
       exact disjoint_singleton.2 fun heq ↦ hne (congrArg singleton heq))
   have huniv : (Set.univ : Set OmegaOne).Countable :=
-    countable_of_injective_of_countable_image hU_inj.injOn (by simpa using hcnt)
+    countable_of_injective_of_countable_image hU_inj.injOn (by simpa only [image_univ] using hcnt)
   exact not_countable_univ huniv
 
 /-- `βD(ω₁)` contains a copy of `βℕ`. -/
@@ -970,7 +974,7 @@ theorem weightAtMostContinuum_of_two_pow_aleph_one
     (h2 : (2 : Cardinal.{0}) ^ Cardinal.aleph.{0} 1 = 𝔠) : WeightAtMostContinuum Space := by
   refine ⟨⟨ultrafilterBasis OmegaOne, ultrafilterBasis_is_basis, ?_⟩⟩
   have hEq : ultrafilterBasis OmegaOne = range fun S : Set OmegaOne ↦ {u : Space | S ∈ u} := by
-    ext U; simp [ultrafilterBasis]
+    ext U; simp only [ultrafilterBasis, mem_range]
   rw [hEq]
   calc
     #(range fun S : Set OmegaOne ↦ {u : Space | S ∈ u}) ≤ #(Set OmegaOne) := Cardinal.mk_range_le
@@ -1045,8 +1049,8 @@ theorem induction {motive : Space L → Prop} (lower : ∀ x hx, motive (lower L
   obtain ⟨q, hq⟩ := p
   obtain ⟨⟨x, b⟩, rfl⟩ := toLex.surjective q
   cases b
-  · exact lower x (by simpa using ((mem_iff L).1 hq).1)
-  · exact upper x (by simpa using ((mem_iff L).1 hq).2)
+  · exact lower x (by simpa only [Bool.false_eq_true, or_false] using ((mem_iff L).1 hq).1)
+  · exact upper x (by simpa only [Bool.true_eq_false, or_false] using ((mem_iff L).1 hq).2)
 
 /-- The projection `(x, b) ↦ x` from the Suslin double arrow onto `Base L`. -/
 def proj (p : Space L) : Base L := (ofLex (p : Base L ×ₗ Bool)).1
@@ -1056,39 +1060,46 @@ def proj (p : Space L) : Base L := (ofLex (p : Base L ×ₗ Bool)).1
 
 @[simp] theorem lower_lt_lower {x y : Base L} {hx : ⊥ < x} {hy : ⊥ < y} :
     lower L x hx < lower L y hy ↔ x < y := by
-  change toLex (x, false) < toLex (y, false) ↔ x < y; simp [toLex_lt_toLex]
+  change toLex (x, false) < toLex (y, false) ↔ x < y; simp only [toLex_lt_toLex, lt_self_iff_false,
+      and_false, or_false]
 
 @[simp] theorem upper_lt_upper {x y : Base L} {hx : x < ⊤} {hy : y < ⊤} :
     upper L x hx < upper L y hy ↔ x < y := by
-  change toLex (x, true) < toLex (y, true) ↔ x < y; simp [toLex_lt_toLex]
+  change toLex (x, true) < toLex (y, true) ↔ x < y; simp only [toLex_lt_toLex, lt_self_iff_false,
+      and_false, or_false]
 
 @[simp] theorem lower_lt_upper {x y : Base L} {hx : ⊥ < x} {hy : y < ⊤} :
     lower L x hx < upper L y hy ↔ x ≤ y := by
   change toLex (x, false) < toLex (y, true) ↔ x ≤ y
-  rw [toLex_lt_toLex]; simp [le_iff_lt_or_eq]
+  rw [toLex_lt_toLex]; simp only [Bool.false_lt_true, and_true, le_iff_lt_or_eq]
 
 @[simp] theorem upper_lt_lower {x y : Base L} {hx : x < ⊤} {hy : ⊥ < y} :
     upper L x hx < lower L y hy ↔ x < y := by
-  change toLex (x, true) < toLex (y, false) ↔ x < y; simp [toLex_lt_toLex]
+  change toLex (x, true) < toLex (y, false) ↔ x < y; simp only [toLex_lt_toLex,
+      or_iff_left_iff_imp, isEmpty_Prop, not_and, not_lt, Bool.le_true, implies_true,
+      IsEmpty.forall_iff]
 
 @[simp] theorem lower_le_lower {x y : Base L} {hx : ⊥ < x} {hy : ⊥ < y} :
     lower L x hx ≤ lower L y hy ↔ x ≤ y := by
   change toLex (x, false) ≤ toLex (y, false) ↔ x ≤ y
-  rw [toLex_le_toLex]; simp [le_iff_lt_or_eq]
+  rw [toLex_le_toLex]; simp only [Std.le_refl, and_true, le_iff_lt_or_eq]
 
 @[simp] theorem upper_le_upper {x y : Base L} {hx : x < ⊤} {hy : y < ⊤} :
     upper L x hx ≤ upper L y hy ↔ x ≤ y := by
   change toLex (x, true) ≤ toLex (y, true) ↔ x ≤ y
-  rw [toLex_le_toLex]; simp [le_iff_lt_or_eq]
+  rw [toLex_le_toLex]; simp only [Std.le_refl, and_true, le_iff_lt_or_eq]
 
 @[simp] theorem lower_le_upper {x y : Base L} {hx : ⊥ < x} {hy : y < ⊤} :
     lower L x hx ≤ upper L y hy ↔ x ≤ y := by
   change toLex (x, false) ≤ toLex (y, true) ↔ x ≤ y
-  rw [toLex_le_toLex]; simp [le_iff_lt_or_eq]
+  rw [toLex_le_toLex]; simp only [le_iff_lt_or_eq, Bool.false_lt_true, Bool.false_eq_true,
+      or_false, and_true]
 
 @[simp] theorem upper_le_lower {x y : Base L} {hx : x < ⊤} {hy : ⊥ < y} :
     upper L x hx ≤ lower L y hy ↔ x < y := by
-  change toLex (x, true) ≤ toLex (y, false) ↔ x < y; simp [toLex_le_toLex]
+  change toLex (x, true) ≤ toLex (y, false) ↔ x < y; simp only [toLex_le_toLex,
+      or_iff_left_iff_imp, isEmpty_Prop, not_and, not_le, Bool.false_lt_true, implies_true,
+      IsEmpty.forall_iff]
 
 /-- `(x, false)` is immediately below `(x, true)`. -/
 theorem lower_covBy_upper {x : Base L} {hx : ⊥ < x} {hx' : x < ⊤} :
@@ -1511,7 +1522,7 @@ theorem two_pow_aleph_one_le_mk_of_compact_t2_not_seqCompact {X : Type u} [Topol
       by_cases h0 : α = ⊥
       · subst h0
         have hEq : A ⊥ f = Set.univ := by
-          dsimp only [A]; rw [WellFounded.fix_eq]; simp
+          dsimp only [A]; rw [WellFounded.fix_eq]; simp only [↓reduceDIte]
         rw [hEq]
         exact ⟨infinite_univ, fun β hβ ↦ by
           have : β = ⊥ := le_bot_iff.1 hβ
@@ -1639,7 +1650,7 @@ theorem ch_compact_t2_cardAtMostContinuum_sequentiallyCompact {X : Type u} [Topo
     two_pow_aleph_one_le_mk_of_compact_t2_not_seqCompact hns
   have hCHu : (𝔠 : Cardinal.{u}) = Cardinal.aleph.{u} 1 := by
     have := congrArg Cardinal.lift.{u, 0} hCH
-    simpa [Cardinal.lift_continuum, Cardinal.lift_aleph] using this
+    simpa only [lift_continuum, lift_aleph, Ordinal.lift_one] using this
   have h2 : (2 : Cardinal.{u}) ^ (𝔠 : Cardinal.{u}) ≤ 𝔠 := by
     rw [hCHu]
     exact h1.trans (hCHu ▸ hcard)
@@ -1743,7 +1754,7 @@ theorem ch_compact_t2_extremallyDisconnected_weightAtMostContinuum_ccc {X : Type
     mk_finset_le_max_aleph0.trans (max_le Cardinal.aleph0_lt_continuum.le hBcard)
   have hCHu : (𝔠 : Cardinal.{u}) = Cardinal.aleph.{u} 1 := by
     have := congrArg Cardinal.lift.{u, 0} hCH
-    simpa [Cardinal.lift_continuum, Cardinal.lift_aleph] using this
+    simpa only [lift_continuum, lift_aleph, Ordinal.lift_one] using this
   have h3 : (2 : Cardinal.{u}) ^ (𝔠 : Cardinal.{u}) ≤ 𝔠 := by
     rw [hCHu]
     exact h1.trans (hCHu ▸ h2)
@@ -1930,12 +1941,12 @@ private theorem exists_open_convex_tree_of_nowhere_separable {X : Type u} [Linea
   have hC_ordConn : ∀ α, (C α).OrdConnected := fun α ↦
     ⟨fun y₁ hy₁ y₂ hy₂ w ⟨h1w, hw2⟩ z hz1 hz2 ↦ by
       rcases le_total (p α) w with hpw | hwp
-      · have hzw : z ≤ w := by simpa [max_eq_right hpw] using hz2
-        have hpz : p α ≤ z := by simpa [min_eq_left hpw] using hz1
+      · have hzw : z ≤ w := by simpa only [max_eq_right hpw] using hz2
+        have hpz : p α ≤ z := by simpa only [min_eq_left hpw] using hz1
         exact hy₂ z (le_trans (min_le_left _ _) hpz)
           (le_trans hzw (le_trans hw2 (le_max_right _ _)))
-      · have hwz : w ≤ z := by simpa [min_eq_right hwp] using hz1
-        have hzp : z ≤ p α := by simpa [max_eq_left hwp] using hz2
+      · have hwz : w ≤ z := by simpa only [min_eq_right hwp] using hz1
+        have hzp : z ≤ p α := by simpa only [max_eq_left hwp] using hz2
         exact hy₁ z (le_trans (min_le_right _ _) (le_trans h1w hwz))
           (le_trans hzp (le_max_left _ _))⟩
   have hCo : ∀ α, IsOpen (C α) := fun α ↦ by
@@ -1954,19 +1965,19 @@ private theorem exists_open_convex_tree_of_nowhere_separable {X : Type u} [Linea
     rcases mem_Icc_min_max_or (b := y) hz1 hz2 with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact hyC z h1 h2
     · rcases le_total y y' with hyy' | hy'y
-      · exact hJW (hJconn.out hyJ hy' ⟨by simpa [min_eq_left hyy'] using h1,
-          by simpa [max_eq_right hyy'] using h2⟩)
-      · exact hJW (hJconn.out hy' hyJ ⟨by simpa [min_eq_right hy'y] using h1,
-          by simpa [max_eq_left hy'y] using h2⟩)
+      · exact hJW (hJconn.out hyJ hy' ⟨by simpa only [min_eq_left hyy'] using h1,
+          by simpa only [max_eq_right hyy'] using h2⟩)
+      · exact hJW (hJconn.out hy' hyJ ⟨by simpa only [min_eq_right hy'y] using h1,
+          by simpa only [max_eq_left hy'y] using h2⟩)
   have htree : ∀ {β α : OmegaOne}, β < α → (C α ∩ C β).Nonempty → C α ⊆ C β := by
     rintro β α hlt ⟨w, hwα, hwβ⟩ y hyα z hz1 hz2
     rcases mem_Icc_min_max_or (b := w) hz1 hz2 with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact hwβ z h1 h2
     · rcases le_total w y with hwy | hyw
       · exact hW_anti hlt.le (hCW α ((hC_ordConn α).out hwα hyα
-          ⟨by simpa [min_eq_left hwy] using h1, by simpa [max_eq_right hwy] using h2⟩))
+          ⟨by simpa only [min_eq_left hwy] using h1, by simpa only [max_eq_right hwy] using h2⟩))
       · exact hW_anti hlt.le (hCW α ((hC_ordConn α).out hyα hwα
-          ⟨by simpa [min_eq_right hyw] using h1, by simpa [max_eq_left hyw] using h2⟩))
+          ⟨by simpa only [min_eq_right hyw] using h1, by simpa only [max_eq_left hyw] using h2⟩))
   exact ⟨p, C, hCo, hpC, hC_ordConn, fun hlt hmem ↦ hp_notW hlt (hCW _ hmem), htree⟩
 
 /-- **`MA(ℵ₁)` excludes Suslin lines and Suslin compacta**: under `MA(ℵ₁)`, every linearly
@@ -2268,8 +2279,8 @@ theorem maAlephOne_corsonCompact_ccc_metrizable {X : Type u} [TopologicalSpace X
     have hcomp : extMap ∘ g = e := by
       funext x γ
       by_cases hγ : γ ∈ Γ'
-      · simp [extMap, g, hγ]
-      · simp [extMap, hγ, hzero x γ hγ]
+      · simp only [comp_apply, hγ, ↓reduceDIte, extMap, g]
+      · simp only [comp_apply, hγ, ↓reduceDIte, hzero x γ hγ, extMap]
     have hg_cont : Continuous g :=
       continuous_pi fun γ ↦ (continuous_apply γ.val).comp he.continuous
     have hg_ind : IsInducing g := .of_comp hg_cont hext_cont (by rw [hcomp]; exact he.isInducing)

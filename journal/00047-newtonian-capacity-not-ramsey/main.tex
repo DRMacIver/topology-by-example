@@ -7,16 +7,16 @@
 \newcommand{\Bball}{\overline{B}}
 
 \title[Newtonian Capacity on the Unit Ball is Not Ramsey]{Failure of the Ramsey Property for Newtonian Capacity on the Closed Unit Ball of $\R^3$}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that Newtonian capacity restricted to the closed unit ball of $\R^3$ is not a Ramsey capacity in the sense of Zapletal, answering Question~7.3.5 of \emph{Forcing Idealized} (2008) in the negative. Specifically, we construct constants $\varepsilon, \delta > 0$ and a sequence $(A_n)_{n=0}^\infty$ of compact subsets of the closed unit ball such that the outer Newtonian capacity of every $A_n$ is strictly less than $\varepsilon$, while the outer Newtonian capacity of $A_m \cup A_n$ is at least $\varepsilon + \delta$ for all distinct $m, n \in \N$. At scale $n$, the compact set $A_n$ is a union of $k_n^2$ closed balls of radius $10^{-6} / k_n^2$ ($k_n = 2^{n+1}$) centred above a $k_n \times k_n$ square grid at height $1 / (4 k_n)$. Splitting any admissible measure across pairwise disjoint enlarged open balls and applying the Cauchy--Schwarz inequality bounds the outer capacity of each layer $A_n$ uniformly from above in terms of the radius budget $10^{-6}$ and the infimal probability energy on the unit ball. Conversely, pushing a near-minimizing unit-ball probability measure onto each ball and counting grid cells in concentric square shells shows that the mutual energy between distinct layers is uniformly bounded by $1000$, which is negligible compared to the self-energy of a single layer; combining the trial measures on two distinct layers therefore yields a uniform capacity jump. The proof applies uniformly to any three-dimensional real normed space admitting a coordinate placement with standard separation bounds, covering both the Euclidean norm and the supremum norm on $\R^3$, as well as both the mass-normalized capacity and the classical reciprocal-energy normalization.
 \end{abstract}
-\JournalMasthead{TBE-J-00047}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00047}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0768}. Article page: \url{https://topologybyexample.com/journal/00047/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0768}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00047/}. CC BY 4.0.}
 
 \section{Introduction}
 

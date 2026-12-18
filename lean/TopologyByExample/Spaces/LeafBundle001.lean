@@ -393,7 +393,9 @@ theorem compact_support [T1Space X] {K : Type*} [TopologicalSpace K] [CompactSpa
     have hcl : IsClosed (S \ {y.val}) := hsub_closed _ Set.sdiff_subset
     have hcompl : ({y} : Set S) = ((↑) : S → CountableWedge X x₀) ⁻¹' (S \ {y.val})ᶜ := by
       ext z
-      simp [Subtype.ext_iff]
+      simp only [mem_singleton_iff, Subtype.ext_iff, preimage_compl, preimage_sdiff,
+          Subtype.coe_preimage_self, mem_compl_iff, Set.mem_sdiff, mem_univ, mem_preimage,
+          true_and, not_not]
     rw [hcompl]
     exact hcl.isOpen_compl.preimage continuous_subtypeVal
   have hS_fin : S.Finite := by
@@ -827,8 +829,8 @@ private lemma continuous_on_open_iff {U' : Set (CountableWedge X x₀)} (hU' : I
       constructor
       · rintro ⟨w, hwU, hgw, hwx⟩
         refine ⟨x, ?_, ?_, rfl⟩
-        · simpa [hwx] using hwU
-        · simpa [hwx] using hgw
+        · simpa only [hwx] using hwU
+        · simpa only [hwx] using hgw
       · rintro ⟨y, hyU, hgy, rfl⟩
         exact ⟨inc n y, hyU, hgy, rfl⟩
     have hpre : g ⁻¹' S = Subtype.val ⁻¹' (Subtype.val '' (g ⁻¹' S)) :=
@@ -846,7 +848,7 @@ private lemma continuous_prod_on_open {U' : Set (CountableWedge X x₀)} (hU' : 
     intro ⟨w, hw⟩
     cases w with
     | glue =>
-      have hw0 : x₀ ∈ inc (x₀ := x₀) 0 ⁻¹' U' := by simpa [inc_base] using hw
+      have hw0 : x₀ ∈ inc (x₀ := x₀) 0 ⁻¹' U' := by simpa only [mem_preimage, inc_base] using hw
       have hfun : (fun t : I ↦ F (t, ⟨.glue, hw⟩)) =
           fun t : I ↦ F (t, ⟨inc 0 x₀, hw0⟩) := by
         funext t; congr 1; exact Prod.ext rfl (Subtype.ext (inc_base 0).symm)
@@ -1031,9 +1033,11 @@ private def stageUHomotopyEquiv :
         | branch n x =>
           have hlt : n < N + 1 := hwS
           by_cases hn : n = N
-          · simp [HU_amb, hn, gb.map_one, toF, invF, stageRetract]
+          · simp only [ne_eq, hn, ↓reduceDIte, gb.map_one, inc_base, stageRetract,
+              ContinuousMap.comp_apply, ContinuousMap.coe_mk, lt_self_iff_false, HU_amb, invF, toF]
           · have hlt' : n < N := by omega
-            simp [HU_amb, hn, toF, invF, stageRetract, hlt']
+            simp only [ne_eq, hn, ↓reduceDIte, stageRetract, ContinuousMap.comp_apply,
+                ContinuousMap.coe_mk, hlt', HU_amb, invF, toF]
     }⟩)
   · have hcomp : toF.comp invF = ContinuousMap.id (stage (x₀ := x₀) N) := by
       ext ⟨w, hw⟩
@@ -1041,7 +1045,8 @@ private def stageUHomotopyEquiv :
       | glue => rfl
       | branch n x =>
         have hlt : n < N := hw
-        simp [toF, invF, stageRetract, hlt]
+        simp only [stageRetract, ne_eq, ContinuousMap.comp_apply, ContinuousMap.coe_mk, hlt,
+            ↓reduceDIte, ContinuousMap.id_apply, toF, invF]
     rw [hcomp]
 
 /-- `stageV gb N` is homotopy equivalent to `X`. -/
@@ -1110,7 +1115,7 @@ private def stageVHomotopyEquiv :
     | branch n x =>
       by_cases hn : n = N
       · simp only [HV_amb, hn, ↓reduceDIte]
-        exact ⟨by simpa [hn] using hwS, by simpa [stageV, hn] using hwV⟩
+        exact ⟨by simpa only [hn] using hwS, by simpa only [stageV, hn, mem_preimage] using hwV⟩
       · simp only [HV_amb, hn, ↓reduceDIte]
         have hlt : n < N + 1 := hwS
         refine ⟨mem_stage_inc_of_lt hlt _, ?_⟩
@@ -1147,7 +1152,8 @@ private def stageVHomotopyEquiv :
           · simp only [HV_amb, hn, ↓reduceDIte, toF, invF, ContinuousMap.comp_apply,
               ContinuousMap.coe_mk, retract]
             exact (inc_of_ne N x.property).symm
-          · simp [HV_amb, hn, gb.map_one, toF, invF, retract]
+          · simp only [ne_eq, hn, ↓reduceDIte, gb.map_one, inc_base, retract,
+              ContinuousMap.comp_apply, ContinuousMap.coe_mk, ↓reduceIte, HV_amb, invF, toF]
     }⟩)
   · have hcomp : toF.comp invF = ContinuousMap.id X := by
       ext x; exact retract_inc_same N x
@@ -1205,7 +1211,8 @@ private lemma stageUV_contractible :
       by_cases hx0 : (gb.homotopy (t, ⟨x.val, hmem_nbhd n x hwUV⟩)).val = x₀
       · simp only [ambientU, ne_eq, ambientV, hx0, inc_base, mem_inter_iff, mem_ofPred_eq,
           and_self, ambientUV]
-      · simp [inc_of_ne n hx0, ambientUV, ambientU, ambientV, hmem]
+      · simp only [ambientU, ne_eq, ambientV, inc_of_ne n hx0, mem_inter_iff, mem_ofPred_eq, hmem,
+          or_true, and_self, ambientUV]
   have hnull : (ContinuousMap.id _).Homotopic (ContinuousMap.const _ baseUV) := ⟨{
     toFun := fun p ↦ ⟨⟨HUV_amb (p.1, ⟨p.2.val.val, p.2.property⟩), (hHUV_mem p).1⟩, (hHUV_mem p).2⟩
     continuous_toFun := ((hHUV_cont.comp (continuous_fst.prodMk
@@ -1392,7 +1399,10 @@ def goodBasepointRP2 : CountableWedge.GoodBasepoint RealProjectivePlane rp2Basep
     ((continuous_apply 0).comp RealProjectivePlane.continuous_proj))
   mem := by
     rw [mem_ofPred_eq, rp2Basepoint, RealProjectivePlane.proj_mk]
-    simp [RealProjectivePlane.projMatrix, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
+    simp only [RealProjectivePlane.projMatrix, Fin.isValue, Matrix.cons_val_zero, mul_one,
+        EuclideanSpace.norm_sq_eq, Real.norm_eq_abs, sq_abs, Fin.sum_univ_three, one_pow,
+        Matrix.cons_val_one, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero,
+        Matrix.cons_val, one_ne_zero, div_self]
   homotopy := fun p ↦
     let v : EuclideanSpace ℝ (Fin 3) :=
       WithLp.toLp 2 ![1,
@@ -1464,7 +1474,9 @@ def goodBasepointRP2 : CountableWedge.GoodBasepoint RealProjectivePlane rp2Basep
       ext i
       rw [hp_val]
       fin_cases i
-      · simp [hv0]
+      · simp only [Nat.succ_eq_add_one, Nat.reduceAdd, sub_zero, Fin.isValue, one_mul,
+          Fin.zero_eta, Matrix.cons_val_zero, PiLp.smul_apply, smul_eq_mul, ne_eq, hv0,
+          not_false_eq_true, inv_mul_cancel₀]
       · change (1 - (0 : ℝ)) *
             (RealProjectivePlane.projMatrix p.rep 0 1 / RealProjectivePlane.projMatrix p.rep 0 0) =
             (p.rep 0)⁻¹ * p.rep 1
@@ -1491,10 +1503,12 @@ def goodBasepointRP2 : CountableWedge.GoodBasepoint RealProjectivePlane rp2Basep
     rw [RealProjectivePlane.proj_mk]
     have h01 : RealProjectivePlane.proj rp2Basepoint 0 1 = 0 := by
       rw [rp2Basepoint, RealProjectivePlane.proj_mk]
-      simp [RealProjectivePlane.projMatrix]
+      simp only [RealProjectivePlane.projMatrix, Fin.isValue, Matrix.cons_val_zero,
+          Matrix.cons_val_one, mul_zero, zero_div]
     have h02 : RealProjectivePlane.proj rp2Basepoint 0 2 = 0 := by
       rw [rp2Basepoint, RealProjectivePlane.proj_mk]
-      simp [RealProjectivePlane.projMatrix]
+      simp only [RealProjectivePlane.projMatrix, Fin.isValue, Matrix.cons_val_zero,
+          Matrix.cons_val, mul_zero, zero_div]
     dsimp only
     rw [h01, h02]
     simp only [rp2Basepoint, Fin.isValue, RealProjectivePlane.proj_mk, zero_div, mul_zero]
@@ -1917,7 +1931,7 @@ private theorem project_loop (i : ℕ × X) (p : Path i.2 i.2) :
       continuous_const continuous_const fun _ ↦ jump i
     source' := by simp only [mem_singleton_iff, zero_ne_one, not_false_eq_true,
         piecewise_eq_of_notMem]
-    target' := by simp [inc] }
+    target' := by simp only [mem_singleton_iff, piecewise_eq_of_mem, inc, ContinuousMap.coe_mk] }
   let q := (s.trans (p.map (inc i).continuous)).trans s.symm
   refine ⟨q, ?_⟩
   let f := retract i

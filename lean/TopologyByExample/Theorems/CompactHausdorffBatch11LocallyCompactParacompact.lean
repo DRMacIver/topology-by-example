@@ -244,7 +244,7 @@ private theorem countable_starChain {ι : Type v} {X : Type u} {U : ι → Set X
   | succ n ih =>
     have hEq : {j : ι | StarChain U (n + 1) i j} =
         ⋃ k ∈ {k : ι | StarChain U n i k}, {j : ι | (U k ∩ U j).Nonempty} := by
-      ext j; simp [StarChain]
+      ext j; simp only [StarChain, mem_ofPred_eq, mem_iUnion, exists_prop]
     rw [hEq]
     exact ih.biUnion fun k _ ↦ hsc k
 
@@ -265,7 +265,8 @@ theorem paracompactSpace_of_starCountable_compactClosure {X : Type u} [Topologic
     fun ⟨n, h1⟩ ⟨m, h2⟩ ↦ ⟨n + m, starChain_add h1 h2⟩
   let cls : ι → Set ι := fun i ↦ {j : ι | Rel i j}
   have hcls_cnt : ∀ i, (cls i).Countable := fun i ↦ by
-    have hEq : cls i = ⋃ n : ℕ, {j : ι | StarChain U n i j} := by ext j; simp [cls, Rel]
+    have hEq : cls i = ⋃ n : ℕ, {j : ι | StarChain U n i j} := by ext j; simp only [mem_ofPred_eq,
+        mem_iUnion, cls, Rel]
     rw [hEq]
     exact countable_iUnion fun n ↦ countable_starChain hUsc n i
   let Classes : Set (Set ι) := range cls
@@ -814,7 +815,8 @@ theorem maAlephOne_ccc_caliber_omegaOne_univ {X : Type u} [TopologicalSpace X]
       by_contra h
       push Not at h
       have hIic : (Iic γ : Set OmegaOne).Countable := by
-        have hEq : (Iic γ : Set OmegaOne) = insert γ (Iio γ) := by ext β; simp [le_iff_eq_or_lt]
+        have hEq : (Iic γ : Set OmegaOne) = insert γ (Iio γ) := by ext β; simp only [mem_Iic,
+            le_iff_eq_or_lt, insert_Iio]
         rw [hEq]
         exact (OmegaOne.countable_Iio γ).insert γ
       refine hnc (hIic.mono fun α hα ↦ ?_)
@@ -1112,7 +1114,7 @@ theorem normal_discrete_expansion_of_countable_union {X : Type u} [TopologicalSp
           obtain ⟨W, hWo, hxW, hsub⟩ := hKdisc x
           exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩
       have hEq : (⋃ (b : α) (_ : b ≠ a.val), K b) = ⋃ b : {b : α // b ≠ a.val}, K b.val := by
-        ext x; simp
+        ext x; simp only [ne_eq, mem_iUnion, exists_prop, Subtype.exists]
       dsimp only [O']
       rw [hEq]
       exact (hOo a).sdiff hcl
@@ -1323,7 +1325,7 @@ theorem normal_locallyCompact_t2_metacompact_paracompact_of_cwnCompact
       by_cases hxW : x ∈ Wprev
       · obtain ⟨k, hk⟩ := mem_iUnion.1 hxW
         obtain ⟨E, hE⟩ := mem_iUnion.1 hk
-        exact ⟨k.castSucc, E, by simpa using hE⟩
+        exact ⟨k.castSucc, E, by simpa only [Fin.lastCases_castSucc] using hE⟩
       · have hgt : (n : ℕ∞) < ({i : ι | x ∈ U i}).encard := by
           by_contra hle
           push Not at hle
@@ -1339,7 +1341,7 @@ theorem normal_locallyCompact_t2_metacompact_paracompact_of_cwnCompact
         have hxK : x ∈ K E₀ := ⟨hxW, fun hxOut ↦ by
           obtain ⟨i, hiE₀, hxi⟩ := mem_iUnion₂.1 hxOut
           exact hiE₀ (hfin.mem_toFinset.2 hxi)⟩
-        exact ⟨Fin.last n, E₀, by simpa using hKVn E₀ hxK⟩
+        exact ⟨Fin.last n, E₀, by simpa only [Fin.lastCases_last] using hKVn E₀ hxK⟩
   let hnext (n : ℕ) (prev : Step n) : Step (n + 1) := Classical.choice (hnext_ex n prev)
   let build : ∀ n : ℕ, Step n := Nat.rec
     ⟨fun k ↦ k.elim0, fun k ↦ k.elim0, fun k ↦ k.elim0, fun k ↦ k.elim0, fun x h0 ↦ by
@@ -1553,7 +1555,7 @@ private lemma typeI_nonstationary_acc_boundary
   have hT'c : T'.Countable :=
     ((hWpc (x α₀)).biUnion fun i _ ↦ by
       have hIic : (Iic (γW i) : Set IΩ) = insert (γW i) (Iio (γW i)) := by
-        ext β; simp [le_iff_eq_or_lt]
+        ext β; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
       rw [hIic]
       exact (Set.to_countable (Iio (γW i))).insert (γW i)).mono hsub
   exact hT'nc hT'c
@@ -1887,12 +1889,12 @@ theorem clopen_sigmaCompact_partition_of_paracompact
   have hreachN_fin : ∀ n b, {c : β | reachN n b c}.Finite := by
     intro n
     induction n with
-    | zero => intro b; simp [reachN]
+    | zero => intro b; simp only [Nat.rec_zero, ofPred_eq_eq_singleton', finite_singleton, reachN]
     | succ n ih =>
       intro b
       have hEq : {c : β | reachN (n + 1) b c} =
           ⋃ d ∈ {d : β | reachN n b d}, {c : β | step d c} := by
-        ext c; simp [reachN]
+        ext c; simp only [mem_ofPred_eq, mem_iUnion, exists_prop, reachN]
       rw [hEq]
       exact (ih b).biUnion fun d _ ↦ hVstar d
   let r : β → β → Prop := Relation.ReflTransGen step
@@ -2231,7 +2233,8 @@ private lemma bounded_order_separate_sigmaCompact_level
       · exact mem_iInter₂.1 hxB i hiE
     have hle : ((insert k E.val).card : ℕ∞) ≤ ((n + 1 : ℕ) : ℕ∞) := by
       rw [← Set.encard_coe_eq_coe_finsetCard]
-      simpa [Nat.cast_add] using (Set.encard_le_encard hsub).trans (hUord x)
+      simpa only [Finset.coe_insert, Nat.cast_add,
+          Nat.cast_one] using (Set.encard_le_encard hsub).trans (hUord x)
     have hle' : (insert k E.val).card ≤ n + 1 := Nat.cast_le.1 hle
     have hcard : (insert k E.val).card = n + 2 := by
       rw [Finset.card_insert_of_notMem hkE, E.property]
@@ -2255,7 +2258,8 @@ private lemma bounded_order_separate_sigmaCompact_level
       closure V ⊆ (⋃ i ∈ F a, U i) \ ⋃ (b : A) (_ : b ≠ a), Y b := fun a ↦ by
     let Z : Set X := ⋃ (b : A) (_ : b ≠ a), Y b
     have hZc : IsClosed Z := by
-      have hEq : Z = ⋃ b : {b : A // b ≠ a}, Y b.val := by ext x; simp [Z]
+      have hEq : Z = ⋃ b : {b : A // b ≠ a}, Y b.val := by ext x; simp only [ne_eq, mem_iUnion,
+          exists_prop, Subtype.exists, Z]
       rw [hEq]
       refine isClosed_iUnion_of_discrete (fun b ↦ hYc b.val) fun x ↦ ?_
       obtain ⟨W, hWo, hxW, hsub⟩ := hYdisc x

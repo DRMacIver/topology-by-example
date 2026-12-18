@@ -142,7 +142,8 @@ theorem charts : LocalModels.Charts Space ℝ := by
 def elapsed (z : Space) := z.time - sInf (insert z.time z.hist)
 
 private theorem zero_elapsed (t) : elapsed (branch empty t) = 0 := by
-  simp [elapsed, branch, empty]
+  simp only [elapsed, branch, empty, empty_subset, inf_of_le_left, insert_empty_eq,
+      csInf_singleton, sub_self]
 
 private theorem elapsed_eq (F : Schedule) (a : ℝ) (ha : IsLeast F.val a) (t) :
     elapsed (branch F t) = max 0 (t - a) := by
@@ -203,7 +204,8 @@ theorem not_cozero : ¬ CozeroComplementedSpace Space := by
     refine Space.ext rfl ?_
     change ∅ ∩ Iic t = {x} ∩ Iic t
     ext a
-    simp [not_le.mpr (show t < x from ht)]
+    simp only [empty_subset, inf_of_le_left, mem_empty_iff_false, mem_Iic,
+        not_le.mpr (show t < x from ht), not_false_eq_true, singleton_inter_of_notMem]
   have hh := closure_minimal hi (isClosed_eq (hg.comp (cont _)) (hg.comp (cont _)))
   rw [closure_Iio] at hh
   have hz' : branch empty x ∈ g ⁻¹' {0} :=
@@ -273,7 +275,8 @@ private theorem to_zero (z : Space) : ∃ e : Space ≃ₜ Space, e z = branch e
   · exact add_neg_cancel _
   change OrderIso.addRight (-z.time) '' (z.hist ∆ (z.hist ∩ Iic z.time)) = ∅ ∩ Iic 0
   rw [inter_eq_self_of_subset_left z.past]
-  simp
+  simp only [OrderIso.addRight_apply, image_add_right, neg_neg, symmDiff_self, bot_eq_empty,
+      preimage_empty, empty_subset, inf_of_le_left]
 
 /-- Translate time and toggle finitely many switches to move between points. -/
 theorem homogeneous : HomogeneousSpace Space := by
@@ -350,7 +353,7 @@ theorem has_cut : HasCutPoint Space := by
       refine Space.ext ht ?_
       have he : z.hist ⊆ Iic 0 := ht ▸ z.past
       rw [inter_eq_self_of_subset_left he, not_nonempty_iff_eq_empty] at h
-      simp [h, branch, empty]
+      simp only [h, branch, empty, empty_subset, inf_of_le_left]
     exact Or.inr ⟨ht, h⟩
   have hn (t : ℝ) (ht : t ≠ 0) :
       branch empty t ∈ ({branch empty 0}ᶜ : Set Space) :=
@@ -474,7 +477,7 @@ theorem pathTrans_injective {X : Type*} [TopologicalSpace X] {a b c : X}
   by_cases hs : (s : ℝ) ≤ 1 / 2 <;> by_cases ht : (t : ℝ) ≤ 1 / 2
   · simp only [Path.trans_apply, hs, ht, ↓reduceDIte] at hst
     have := hp hst
-    ext; have := congrArg Subtype.val this; dsimp at this; linarith
+    ext; have := congrArg Subtype.val this; dsimp only at this; linarith
   · push Not at ht
     simp only [Path.trans_apply, hs, not_le.mpr ht, ↓reduceDIte] at hst
     have ⟨_, h2⟩ := hmeet _ _ hst
@@ -488,7 +491,7 @@ theorem pathTrans_injective {X : Type*} [TopologicalSpace X] {a b c : X}
   · push Not at hs ht
     simp only [Path.trans_apply, not_le.mpr hs, not_le.mpr ht, ↓reduceDIte] at hst
     have := hq hst
-    ext; have := congrArg Subtype.val this; dsimp at this; linarith
+    ext; have := congrArg Subtype.val this; dsimp only at this; linarith
 
 /-- Straight segment in the upper half-plane `H`. -/
 def halfPlaneSeg {a b : CircleLineHalfPlane}
@@ -602,7 +605,7 @@ theorem circleParam_injOn (n : ℤ) : InjOn (circleParam n) (Ico 0 (2 * Real.pi)
     · have : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hgt
       nlinarith [h₁.2, h₂.1]
   subst hk0
-  simpa using hk'
+  simpa only [Int.cast_zero, zero_mul, add_zero] using hk'
 
 theorem exists_angle_of_circle {p : CircleLineHalfPlane} {n : ℤ}
     (hx : p.val.1 = 0)
@@ -624,21 +627,21 @@ theorem exists_angle_of_circle {p : CircleLineHalfPlane} {n : ℤ}
   · refine ⟨w.arg, ⟨hnonneg, lt_of_le_of_lt (Complex.arg_le_pi w) (by linarith [Real.pi_pos])⟩, ?_⟩
     ext
     · exact hx.symm
-    · dsimp [circleParam]; linarith
-    · dsimp [circleParam]; linarith
+    · dsimp only [circleParam]; linarith
+    · dsimp only [circleParam]; linarith
   · push Not at hnonneg
     refine ⟨w.arg + 2 * Real.pi, ⟨by linarith [Complex.neg_pi_lt_arg w], by linarith⟩, ?_⟩
     ext
     · exact hx.symm
-    · dsimp [circleParam]; rw [Real.cos_add_two_pi]; linarith
-    · dsimp [circleParam]; rw [Real.sin_add_two_pi]; linarith
+    · dsimp only [circleParam]; rw [Real.cos_add_two_pi]; linarith
+    · dsimp only [circleParam]; rw [Real.sin_add_two_pi]; linarith
 
 /-- Injective arc along the `n`-th circle `C_n`. -/
 def circleArc (n : ℤ) (θ₁ θ₂ : ℝ) : Path (circleParam n θ₁) (circleParam n θ₂) where
   toFun t := circleParam n ((1 - (t : ℝ)) * θ₁ + (t : ℝ) * θ₂)
   continuous_toFun := (continuous_circleParam n).comp (by fun_prop)
-  source' := by simp
-  target' := by simp
+  source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
+  target' := by simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
 
 theorem circleArc_injective (n : ℤ) {θ₁ θ₂ : ℝ} (h₁ : θ₁ ∈ Ico 0 (2 * Real.pi))
     (h₂ : θ₂ ∈ Ico 0 (2 * Real.pi)) (hne : θ₁ ≠ θ₂) :
@@ -917,7 +920,7 @@ def circleProjFun (n : ℤ) (p : CircleLineHalfPlane) : Circle :=
       rw [Complex.norm_def, Complex.normSq_apply]
       have : (4 * p.val.2.1 + 1) * (4 * p.val.2.1 + 1) +
           (4 * (p.val.2.2 - (n : ℝ))) * (4 * (p.val.2.2 - (n : ℝ))) = 1 := by nlinarith [h.2]
-      simp [this])
+      simp only [this, Real.sqrt_one])
   else 1
 
 theorem circleProjFun_coe_of_mem (n : ℤ) {p : CircleLineHalfPlane}
@@ -1043,7 +1046,7 @@ theorem embeddedArcConnected : ArcConnectedSpace Space := by
   obtain ⟨p, hinj⟩ := CircleLineHalfPlane.exists_inj_path x.val y.val hne
   refine ⟨p.map ClusterSpace.continuous_mk,
     ClusterSpace.isEmbedding_of_path p hinj (fun _ ↦ by
-      change (range p ∩ ∅).Finite; simp)⟩
+      change (range p ∩ ∅).Finite; simp only [empty_subset, inf_of_le_right, finite_empty])⟩
 
 /-- `Y_D(G_∞)` is semiregular. -/
 theorem semiregularSpace : SemiregularSpace Space :=
@@ -1097,7 +1100,7 @@ theorem not_finitelyGeneratedHomologySpace : ¬FinitelyGeneratedHomologySpace Sp
       have h1V : (1 : Circle) ∈ V := by
         have : CircleLineHalfPlane.circleProj n (clusterData.d k) = 1 :=
           CircleLineHalfPlane.circleProjFun_eq_one_of_nonneg n (by
-            dsimp [clusterData, CircleLineHalfPlane.dPt]; positivity)
+            dsimp only [clusterData, CircleLineHalfPlane.dPt]; positivity)
         rwa [← this]
       have hsub : range clusterData.d \ (CircleLineHalfPlane.circleProj n ⁻¹' V) = ∅ := by
         ext u
@@ -1105,7 +1108,7 @@ theorem not_finitelyGeneratedHomologySpace : ¬FinitelyGeneratedHomologySpace Sp
         rintro ⟨m, rfl⟩
         have : CircleLineHalfPlane.circleProj n (clusterData.d m) = 1 :=
           CircleLineHalfPlane.circleProjFun_eq_one_of_nonneg n (by
-            dsimp [clusterData, CircleLineHalfPlane.dPt]; positivity)
+            dsimp only [clusterData, CircleLineHalfPlane.dPt]; positivity)
         rwa [this]
       rw [hsub]; exact finite_empty⟩
   refine not_finitelyGeneratedHomology_of_circle_family j p ?_ ?_
@@ -1118,7 +1121,7 @@ theorem not_finitelyGeneratedHomologySpace : ¬FinitelyGeneratedHomologySpace Sp
       refine ⟨rfl, ?_⟩
       have h := Circle.normSq_coe w
       rw [Complex.normSq_apply] at h
-      dsimp [CircleLineHalfPlane.circleIncl]
+      dsimp only [CircleLineHalfPlane.circleIncl, ContinuousMap.coe_mk]
       nlinarith
     rw [CircleLineHalfPlane.circleProjFun_coe_of_mem n hC]
     apply Complex.ext <;> dsimp [CircleLineHalfPlane.circleIncl] <;> ring
@@ -1132,7 +1135,7 @@ theorem not_finitelyGeneratedHomologySpace : ¬FinitelyGeneratedHomologySpace Sp
         have h := Circle.normSq_coe w
         rw [Complex.normSq_apply] at h
         exact abs_le.mpr ⟨by nlinarith [sq_nonneg (w : ℂ).re], by nlinarith [sq_nonneg (w : ℂ).re]⟩
-      dsimp [CircleLineHalfPlane.circleIncl]
+      dsimp only [CircleLineHalfPlane.circleIncl, ContinuousMap.coe_mk]
       rcases lt_or_gt_of_ne hmn with hlt | hgt
       · have : (m : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast hlt
         left; linarith [(abs_le.mp him).2]
@@ -1175,7 +1178,7 @@ inductive Space
 
 open Space
 
-instance : Nontrivial Space := ⟨pt 0 0, tip, by simp⟩
+instance : Nontrivial Space := ⟨pt 0 0, tip, by simp only [ne_eq, reduceCtorEq, not_false_eq_true]⟩
 
 /-- Each neighbourhood meets the bottom row and every sufficiently high row
 in a cocountable set. -/
@@ -1186,7 +1189,7 @@ instance : TopologicalSpace Space where
   IsOpen := Open
   isOpen_univ := by
     intro _
-    exact ⟨0, fun _ _ ↦ by simp⟩
+    exact ⟨0, fun _ _ ↦ by simp only [mem_univ, not_true_eq_false, ofPred_false, countable_empty]⟩
   isOpen_inter U V hu hv h := by
     obtain ⟨i, hi⟩ := hu h.1
     obtain ⟨j, hj⟩ := hv h.2
@@ -1220,7 +1223,7 @@ instance : AlmostDiscreteSpace Space := by
     obtain ⟨_, h'⟩ := op.mp h rfl
     exact not_countable_univ (by simpa using h' 0 (Or.inl rfl))
   rintro (_ | _) h
-  · exact isolated (by simp)
+  · exact isolated (by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true])
   exact (h rfl).elim
 
 private def row (n : ℕ) := range (pt (n + 1))
@@ -1229,7 +1232,8 @@ private theorem row_clopen (n) : IsClopen (row n) := by
   refine ⟨isOpen_compl_iff.mp (op.mpr fun _ ↦ ?_), isolated (by simp [row])⟩
   refine ⟨n + 1, fun m hm ↦ ?_⟩
   have h : n + 1 ≠ m := by omega
-  simp [row, h]
+  simp only [row, mem_compl_iff, mem_range, pt.injEq, h, false_and, exists_const,
+      not_false_eq_true, not_true_eq_false, ofPred_false, countable_empty]
 
 /-- Any disjoint cozero set leaves uncountably many bottom points uncovered. -/
 theorem not_cozero : ¬ CozeroComplementedSpace Space := by
@@ -1261,7 +1265,7 @@ theorem not_cozero : ¬ CozeroComplementedSpace Space := by
   obtain ⟨_, rfl, hx⟩ := mem_closure_iff.mp (hden (pt 0 x)) {pt 0 x} (isolated (by simp)) rfl
   rcases hx with hx | hx
   · obtain ⟨_, ⟨n, rfl⟩, y, hy⟩ := mem_sUnion.mp hx
-    simp at hy
+    simp only [pt.injEq, Nat.add_eq_zero_iff, one_ne_zero, and_false, false_and] at hy
   exact hx
 
 end TopologyByExample.FortRows
@@ -1509,12 +1513,12 @@ theorem continuous_radialPushFun {n : ℕ} (a : Fin (n + 1) → ℝ) :
   fun_prop
 
 theorem radialPushFun_zero {n : ℕ} (a : Fin (n + 1) → ℝ) : radialPushFun a 0 = a := by
-  simp [radialPushFun]
+  simp only [radialPushFun, norm_zero, sub_zero, zero_le_one, sup_of_le_left, one_smul, zero_add]
 
 theorem radialPushFun_of_one_le_norm {n : ℕ} (a x : Fin (n + 1) → ℝ) (hx : 1 ≤ ‖x‖) :
     radialPushFun a x = x := by
   have hmax : max (1 - ‖x‖) 0 = 0 := max_eq_right (by linarith)
-  simp [radialPushFun, hmax]
+  simp only [radialPushFun, hmax, zero_smul, add_zero]
 
 theorem norm_radialPushFun_le_one {n : ℕ} {a x : Fin (n + 1) → ℝ} (ha : ‖a‖ < 1) (hx : ‖x‖ ≤ 1) :
     ‖radialPushFun a x‖ ≤ 1 := by
@@ -1557,8 +1561,9 @@ theorem radialPushFun_surjOn_closedBall {n : ℕ} {a : Fin (n + 1) → ℝ} (ha 
     have hcont : ContinuousOn h (Icc 0 1) := by
       have : Continuous h := by unfold h; fun_prop
       exact this.continuousOn
-    have h0 : h 0 ≤ 0 := by simp [h]
-    have h1 : 0 ≤ h 1 := by simp [h, hy]
+    have h0 : h 0 ≤ 0 := by simp only [zero_sub, sub_zero, one_smul, Left.neg_nonpos_iff,
+        norm_nonneg, h]
+    have h1 : 0 ≤ h 1 := by simp only [sub_self, zero_smul, sub_zero, sub_nonneg, hy, h]
     obtain ⟨t, ht, htz⟩ := intermediate_value_Icc (zero_le_one : (0 : ℝ) ≤ 1) hcont ⟨h0, h1⟩
     have hnorm : ‖y - (1 - t) • a‖ = t := by
       have : t - ‖y - (1 - t) • a‖ = 0 := htz
@@ -1598,7 +1603,7 @@ noncomputable def radialPushHomeomorph {n : ℕ} (a : Fin (n + 1) → ℝ) (ha :
       (eBall.symm y).val = y.val := by
     have hfix : eBall y = y := Subtype.ext (radialPushFun_of_one_le_norm a y.val hy.ge)
     have := congrArg (fun z ↦ (eBall.symm z).val) hfix
-    simpa using this.symm
+    simpa only [Homeomorph.symm_apply_apply] using this.symm
   let invF : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) :=
     fun y ↦ if h : y ∈ Metric.closedBall (0 : Fin (n + 1) → ℝ) 1 then (eBall.symm ⟨y, h⟩).val else y
   have hleft : Function.LeftInverse invF (radialPushFun a) := by
@@ -1683,7 +1688,7 @@ theorem finReal_stronglyLocallyHomogeneousSpace (n : ℕ) :
     have haff_symm_apply (y : Fin (n + 1) → ℝ) : aff.symm y = r⁻¹ • (y - x) := by
       change r⁻¹ • (-x + y) = r⁻¹ • (y - x)
       rw [sub_eq_add_neg, add_comm (-x) y]
-    have haff_zero : aff 0 = x := by simp [haff_apply]
+    have haff_zero : aff 0 = x := by simp only [haff_apply, smul_zero, add_zero]
     have hnorm_symm (u : Fin (n + 1) → ℝ) (hu : u ∈ Metric.ball x r) : ‖aff.symm u‖ < 1 := by
       rw [haff_symm_apply, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hr.le)]
       rw [Metric.mem_ball, dist_eq_norm] at hu
@@ -1709,7 +1714,7 @@ theorem finReal_stronglyLocallyHomogeneousSpace (n : ℕ) :
           _ ≤ r⁻¹ * ‖z - x‖ := mul_le_mul_of_nonneg_left hz (inv_nonneg.mpr hr.le)
       have hfa_fix : fa.symm (aff.symm z) = aff.symm z := by
         have h1 : fa (aff.symm z) = aff.symm z := radialPushHomeomorph_outside _ _ hnorm_z
-        simpa using congrArg fa.symm h1.symm
+        simpa only [Homeomorph.symm_apply_apply] using congrArg fa.symm h1.symm
       have hfb_fix : fb (aff.symm z) = aff.symm z := radialPushHomeomorph_outside _ _ hnorm_z
       change aff (fb (fa.symm (aff.symm z))) = z
       rw [hfa_fix, hfb_fix, aff.apply_symm_apply]
@@ -1781,13 +1786,16 @@ theorem stronglyLocallyHomogeneousSpace : StronglyLocallyHomogeneousSpace Space 
     · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
       obtain ⟨h, hab, hfix⟩ := hact a ha b hb
       refine ⟨liftSummandHomeomorph n h, ?_, ?_⟩
-      · simp [liftSummandHomeomorph, hab]
+      · simp only [liftSummandHomeomorph, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+          ↓reduceDIte, hab]
       · rintro ⟨k, z⟩ hz
         by_cases hk : k = n
         · subst hk
           have hzU : z ∉ U := fun hzU ↦ hz ⟨z, hzU, rfl⟩
-          simp [liftSummandHomeomorph, hfix z hzU]
-        · simp [liftSummandHomeomorph, hk]
+          simp only [liftSummandHomeomorph, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+              ↓reduceDIte, hfix z hzU]
+        · simp only [liftSummandHomeomorph, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hk,
+            ↓reduceDIte]
 
 /-! ### Finite dimensionality of `Fin n → ℝ` and infinitely many orbits -/
 
@@ -1892,7 +1900,8 @@ theorem finiteDimensional_fin_real (n : ℕ) : FiniteDimensionalSpace (Fin n →
         left_inv := fun p ↦ Subtype.ext (funext fun j ↦ by
           have := (e j).symm_apply_apply ⟨p.val j, p.property j trivial⟩
           exact congrArg Subtype.val this)
-        right_inv := fun q ↦ funext fun j ↦ by simp
+        right_inv := fun q ↦ funext fun j ↦ by simp only [Subtype.coe_eta,
+            Homeomorph.apply_symm_apply]
         continuous_toFun := continuous_pi fun j ↦
           (e j).continuous.comp (((continuous_apply j).comp continuous_subtypeVal).subtype_mk _)
         continuous_invFun := (continuous_pi fun j ↦
@@ -1987,13 +1996,13 @@ theorem finiteDimensional_fin_real (n : ℕ) : FiniteDimensionalSpace (Fin n →
       rw [Set.ncard_eq_toFinset_card']
       congr 1
       ext i
-      simp [S]
+      simp only [toFinset_ofPred, Finset.mem_filter, Finset.mem_univ, true_and, S]
     have hSacard (a : Fin n → Bool) : (Sa a).card ≤ d + 1 := by
       have : {i : Fin m | ∃ k, p ∈ W a k i}.ncard = (Sa a).card := by
         rw [Set.ncard_eq_toFinset_card']
         congr 1
         ext i
-        simp [Sa]
+        simp only [toFinset_ofPred, Finset.mem_filter, Finset.mem_univ, true_and, Sa]
       exact this ▸ hcard_a a
     have hSsub : S ⊆ Finset.univ.biUnion Sa := by
       intro i hi
@@ -2007,7 +2016,9 @@ theorem finiteDimensional_fin_real (n : ℕ) : FiniteDimensionalSpace (Fin n →
       _ ≤ ∑ a ∈ (Finset.univ : Finset (Fin n → Bool)), (Sa a).card := Finset.card_biUnion_le
       _ ≤ ∑ _a ∈ (Finset.univ : Finset (Fin n → Bool)), (d + 1) :=
             Finset.sum_le_sum fun a _ ↦ hSacard a
-      _ = Fintype.card (Fin n → Bool) * (d + 1) := by simp
+      _ = Fintype.card (Fin n → Bool) * (d + 1) := by simp only [Finset.sum_const,
+          Finset.card_univ, Fintype.card_pi, Fintype.card_bool, Finset.prod_const,
+          Fintype.card_fin, Nat.nsmul_eq_mul]
       _ ≤ Fintype.card (Fin n → Bool) * (d + 1) + 1 := Nat.le_succ _
 
 /-- The connected component of `⟨n, v⟩` in `Space` is homeomorphic to `Fin (n + 1) → ℝ`. -/

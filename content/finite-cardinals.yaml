@@ -28,3 +28,4 @@
 - [three-point-discrete, 3, 3, 3, 3, 3, TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete]
 - [two-indiscrete-pairs, 2, 2, 2, 2, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs]
 - [two-point-indiscrete, 1, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete]
+- [two-pole-antipodal-sign-triples, 15, 4, 2, 6, 2, TopologyByExample.Cardinals.Unfloored.SignRanks.twoPole]

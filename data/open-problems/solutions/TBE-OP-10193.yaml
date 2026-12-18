@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10193
+resolution: proved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MatrixGroup.proved10193
+points: 10
+notes: >-
+  Use the integral span of the rows of a symmetric matrix realizing every
+  countable real assignment on both rows and columns. The group is connected
+  since closures of open subsets in the ambient separable product depend on
+  countably many coordinates. For any countable sequence in a compact set, the
+  columns bound every evaluation of the corresponding integer combinations.
+  The Baire theorem forces finite common support, and the coefficients have
+  only finitely many possible values. Thus every compact subset is finite.

@@ -141,7 +141,7 @@ theorem not_ultraconnectedSpace : ¬ UltraconnectedSpace SpecRealSpace := by
   obtain ⟨z, ha, hb⟩ := h.closure_inter_closure_nonempty ⟨some 0⟩ ⟨some 1⟩
   have a := (specLE_iff.mp ha).resolve_right (by simp)
   have b := (specLE_iff.mp hb).resolve_right (by simp)
-  simpa using a.symm.trans b
+  simpa only [mk.injEq, Option.some.injEq, zero_ne_one] using a.symm.trans b
 
 end SpecRealSpace
 
@@ -181,7 +181,7 @@ theorem not_ultraconnectedSpace : ¬ UltraconnectedSpace TwoChainsTopScottSpace 
   obtain ⟨_, _, _, hz', he', -⟩ := (specLE_iff.mp hb).resolve_left (by simp)
   simp only [Sum.inl.injEq, Prod.mk.injEq] at he he'
   have hd := hz.symm.trans hz'
-  simp [← he.2, ← he'.2] at hd
+  simp only [← he.2, ← he'.2, Sum.inl.injEq, Prod.mk.injEq, Bool.false_eq_true, and_false] at hd
 
 end TwoChainsTopScottSpace
 
@@ -200,7 +200,7 @@ theorem not_ultraconnectedSpace : ¬ UltraconnectedSpace TwoOmegaOneTopScottSpac
   obtain ⟨_, _, _, hz', he', -⟩ := (specLE_iff.mp hb).resolve_left (by simp)
   simp only [Sum.inl.injEq, Prod.mk.injEq] at he he'
   have hd := hz.symm.trans hz'
-  simp [← he.2, ← he'.2] at hd
+  simp only [← he.2, ← he'.2, Sum.inl.injEq, Prod.mk.injEq, Bool.false_eq_true, and_false] at hd
 
 end TwoOmegaOneTopScottSpace
 
@@ -226,7 +226,7 @@ theorem isolated (n : ℕ) : IsOpen ({⟨Sum.inr n⟩} : Set NonCoherentAlexandr
   apply isOpen_iff.mpr
   rintro x rfl y (rfl | h)
   · rfl
-  · simp at h
+  · simp only [Sum.isLeft_inr, Bool.false_eq_true, false_and] at h
 
 /-- A maximal point is isolated. -/
 theorem hasIsolatedPoint : HasIsolatedPoint NonCoherentAlexandrovSpace :=
@@ -261,7 +261,7 @@ theorem isolated (b : Bool) : IsOpen ({⟨Sum.inr b⟩} : Set NatTwoTopsAlexSpac
   apply isOpen_iff.mpr
   rintro x rfl y (rfl | h | ⟨_, _, h, -⟩)
   · rfl
-  · simp at h
+  · simp only [Sum.isLeft_inr, Bool.false_eq_true, false_and] at h
   · cases h
 
 /-- A top point is isolated. -/
@@ -365,7 +365,7 @@ lemma isOpen_singleton_even (i n : ℕ) (hn : n % 2 = 0) :
   refine ⟨fun j m hm hmem ↦ ?_, fun htop ↦ ?_⟩
   · simp only [mem_singleton_iff, ray.injEq] at hmem
     omega
-  · simp at htop
+  · simp only [mem_singleton_iff, reduceCtorEq] at htop
 
 /-- The minimal open neighbourhood `{ray i (n - 1), ray i n, ray i (n + 1)}` of an odd ray point. -/
 def oddNbhd (i n : ℕ) : Set KhalimskyFan := {ray i (n - 1), ray i n, ray i (n + 1)}
@@ -377,7 +377,7 @@ lemma isOpen_oddNbhd (i n : ℕ) (hn : n % 2 = 1) : IsOpen (oddNbhd i n) := by
     · omega
     · exact ⟨Or.inl rfl, Or.inr (Or.inr rfl)⟩
     · omega
-  · simp [oddNbhd] at htop
+  · simp only [oddNbhd, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self] at htop
 
 /-- The basic open neighbourhood of `top` determined by `f : ℕ → ℕ`: `top` together with the tail
 `[2 * f i, ∞)` of each ray `i`. -/
@@ -389,7 +389,7 @@ lemma top_mem_topNbhd (f : ℕ → ℕ) : top ∈ topNbhd f := Or.inl rfl
 lemma isOpen_topNbhd (f : ℕ → ℕ) : IsOpen (topNbhd f) := by
   refine ⟨fun i n hn hmem ↦ ?_, fun _ i ↦ ⟨2 * f i, fun n hn ↦ Or.inr ⟨i, n, rfl, hn⟩⟩⟩
   rcases hmem with htop | ⟨j, m, heq, hle⟩
-  · simp at htop
+  · simp only [reduceCtorEq] at htop
   · simp only [ray.injEq] at heq
     obtain ⟨rfl, rfl⟩ := heq
     exact ⟨Or.inr ⟨i, n - 1, rfl, by omega⟩, Or.inr ⟨i, n + 1, rfl, by omega⟩⟩
@@ -450,7 +450,7 @@ theorem not_firstCountableTopology : ¬ FirstCountableTopology KhalimskyFan := b
   obtain ⟨i, hi⟩ := hU.mem_iff.1 hf_nhds
   have hmem : ray i (N i) ∈ topNbhd f := hi (hN i (N i) le_rfl)
   rcases hmem with htop | ⟨j, m, heq, hle⟩
-  · simp at htop
+  · simp only [reduceCtorEq] at htop
   · simp only [ray.injEq] at heq
     obtain ⟨rfl, rfl⟩ := heq
     simp only [f] at hle
@@ -483,7 +483,7 @@ private lemma kappa_of_nonneg_int_add_half (k : ℕ) : kappa ((k : ℝ) + 1 / 2)
     rw [hfl]; linarith
   unfold kappa
   rw [hfl]
-  simp
+  simp only [one_div, add_eq_left, inv_eq_zero, OfNat.ofNat_ne_zero, false_and, ↓reduceIte]
 
 private lemma kappa_of_pos_nat (k : ℕ) : kappa ((k + 1 : ℕ) : ℝ) = 2 * k + 1 := by
   have hfl : ⌊((k + 1 : ℕ) : ℝ)⌋₊ = k + 1 := Nat.floor_natCast (k + 1)
@@ -549,7 +549,8 @@ private lemma continuousOn_ray_kappa (i : ℕ) :
       have hfly : ⌊y⌋₊ = 0 := Nat.floor_eq_zero.2 hy1
       have hky : kappa y = kappa 0 := by
         unfold kappa
-        simp [hfly]
+        simp only [hfly, CharP.cast_eq_zero, lt_self_iff_false, and_false, ↓reduceIte, mul_zero,
+            Nat.floor_zero]
       change ray i (kappa y) ∈ U
       rw [hky]
       exact hmem
@@ -596,8 +597,8 @@ private lemma joinedIn_oddNbhd (i n : ℕ) (hn : n % 2 = 1) (m : ℕ)
           ext t
           simp only [mem_preimage, mem_compl_iff, mem_singleton_iff, γ]
           by_cases ht : t = 0
-          · simp [ht, h1]
-          · simp [ht, h2]
+          · simp only [ht, ↓reduceIte, h1, not_true_eq_false]
+          · simp only [ht, ↓reduceIte, h2, not_false_eq_true]
         rw [this]; exact isClosed_singleton.isOpen_compl
       · have : γ ⁻¹' U = ∅ := by
           ext t
@@ -709,7 +710,7 @@ private lemma isPathConnected_topNbhd (f : ℕ → ℕ) : IsPathConnected (topNb
         hx₀_eq]⟩, fun t ↦ ?_⟩
     simp only [Path.coe_mk_mk, γ]
     by_cases ht : t.val = 0
-    · simp [ht, top_mem_topNbhd]
+    · simp only [ht, ↓reduceIte, top_mem_topNbhd]
     · simp only [ite_eq_right ht]
       have htpos : 0 < t.val := lt_of_le_of_ne t.property.1 (Ne.symm ht)
       have h1 : 1 ≤ 1 / t.val := one_le_one_div htpos t.property.2
@@ -891,7 +892,7 @@ lemma center_mem_centerNbhd (g : OmegaOne → ℕ) : center ∈ centerNbhd g := 
 lemma isOpen_centerNbhd (g : OmegaOne → ℕ) : IsOpen (centerNbhd g) := by
   refine ⟨fun i n hn hmem ↦ ?_, fun _ i ↦ ⟨2 * g i + 1, fun n hle ↦ Or.inr ⟨i, n, rfl, hle⟩⟩⟩
   rcases hmem with hc | ⟨j, m, heq, hle⟩
-  · simp at hc
+  · simp only [reduceCtorEq] at hc
   · simp only [ray.injEq] at heq
     obtain ⟨rfl, rfl⟩ := heq
     exact ⟨Or.inr ⟨i, n - 1, rfl, by omega⟩, Or.inr ⟨i, n + 1, rfl, by omega⟩⟩
@@ -934,7 +935,8 @@ theorem not_t1Space : ¬ T1Space KhalimskyHedgehogOmegaOne := by
   let i₀ := Classical.arbitrary OmegaOne
   have hopen : IsOpen ({ray i₀ 1}ᶜ : Set KhalimskyHedgehogOmegaOne) :=
     (isClosed_singleton (x := ray i₀ 1)).isOpen_compl
-  have h0 : ray i₀ 0 ∈ ({ray i₀ 1}ᶜ : Set KhalimskyHedgehogOmegaOne) := by simp
+  have h0 : ray i₀ 0 ∈ ({ray i₀ 1}ᶜ : Set KhalimskyHedgehogOmegaOne) := by simp only [
+      mem_compl_iff, mem_singleton_iff, ray.injEq, zero_ne_one, and_false, not_false_eq_true]
   have h1 := (hopen.1 i₀ 0 (by omega) h0).2
   exact h1 rfl
 
@@ -1035,7 +1037,7 @@ instance instHereditarilyParacompactSpace :
             · rcases hzV with rfl | ⟨j, m, rfl, hle⟩
               · exact (center_notMem_minNbhd i n hzt).elim
               · obtain ⟨rfl, hle1, _⟩ := minNbhd_ray_mem hzt
-                dsimp at hle
+                dsimp only at hle
                 omega
             · exact hzt.elim
         | ray j m =>
@@ -1149,7 +1151,7 @@ theorem not_lindelofSpace : ¬ LindelofSpace KhalimskyHedgehogOmegaOne := by
     cases a with
     | none =>
       rcases ha with hc | ⟨j, m, heq, hle⟩
-      · simp at hc
+      · simp only [reduceCtorEq] at hc
       · simp only [ray.injEq] at heq
         omega
     | some j =>
@@ -1173,11 +1175,11 @@ theorem not_countableChainCondition :
       change ray i 1 ∈ f j
       rw [← h]
       exact mem_singleton _
-    simpa [ray.injEq] using hmem
+    simpa only [mem_singleton_iff, ray.injEq, and_true] using hmem
   have hS_open : ∀ s ∈ range f, IsOpen s ∧ s.Nonempty := by
     rintro _ ⟨i, rfl⟩
     refine ⟨?_, singleton_nonempty _⟩
-    have heq : f i = minNbhd i 1 := by simp [f, minNbhd]
+    have heq : f i = minNbhd i 1 := by simp only [minNbhd, Nat.mod_succ, ↓reduceIte, f]
     rw [heq]
     exact isOpen_minNbhd i 1
   have hS_disj : (range f).PairwiseDisjoint id := by
@@ -1549,7 +1551,7 @@ private theorem continuous_collapse (n : ℕ) : Continuous (collapse n) := by
       have ha : a ∈ U := by
         by_cases hm : m ≤ n
         · exact (hu s (by simpa [collapse, hm] using hx)).1
-        simpa [collapse, hm] using hx
+        simpa only [collapse, hm, ↓reduceIte] using hx
       cases y with
       | tip i =>
         cases i with
@@ -1559,12 +1561,12 @@ private theorem continuous_collapse (n : ℕ) : Continuous (collapse n) := by
           · subst j
             have hm : m ≤ n := hy
             simpa [collapse] using (hu s (by simpa [collapse, hm] using hx)).2
-          simpa [collapse, h] using ha
+          simpa only [collapse, h, ↓reduceIte] using ha
       | pt t j =>
         obtain ⟨rfl, hm⟩ : s = t ∧ m ≤ j := hy
         by_cases h : j ≤ n
-        · simpa [collapse, h, hm.trans h] using hx
-        simpa [collapse, h] using ha
+        · simpa only [collapse, h, ↓reduceIte, hm.trans h] using hx
+        simpa only [collapse, h, ↓reduceIte] using ha
   intro s h
   exact ⟨n + 1, by simpa [mem_preimage, collapse] using h⟩
 
@@ -1686,7 +1688,7 @@ theorem specLE_iff {A B : ScottPowerSetOmegaOne} : SpecLE A B ↔ A.val ⊆ B.va
   · intro h n hnA
     have hmem := h {C | (({n} : Finset OmegaOne) : Set OmegaOne) ⊆ C.val}
       (isOpen_finset_upper {n}) (by simpa using hnA)
-    simpa using hmem
+    simpa only [Finset.coe_singleton, singleton_subset_iff, mem_ofPred_eq] using hmem
   · intro hAB U hU hAU
     obtain ⟨F, hFA, hFU⟩ := hU A hAU
     exact hFU B (hFA.trans hAB)
@@ -1712,7 +1714,7 @@ instance instBSpace : BSpace ScottPowerSetOmegaOne where
     have hsat : saturation ({⟨(F : Set OmegaOne)⟩} : Set ScottPowerSetOmegaOne) =
         {B : ScottPowerSetOmegaOne | (F : Set OmegaOne) ⊆ B.val} := by
       ext B
-      simp [saturation_singleton_eq, specLE_iff]
+      simp only [saturation_singleton_eq, specLE_iff, mem_ofPred_eq]
     refine ⟨⟨(F : Set OmegaOne)⟩, hFU ⟨(F : Set OmegaOne)⟩ Subset.rfl, ?_, ?_⟩
     · rw [hsat]; exact isOpen_finset_upper F
     · rw [hsat]; exact hFA
@@ -1753,7 +1755,7 @@ instance instCompactSpace : CompactSpace ScottPowerSetOmegaOne where
   isCompact_univ := by
     have hsat : saturation ({⟨∅⟩} : Set ScottPowerSetOmegaOne) = univ := by
       ext B
-      simp [saturation_singleton_eq, specLE_iff]
+      simp only [saturation_singleton_eq, specLE_iff, empty_subset, ofPred_true, mem_univ]
     rw [← hsat]
     exact isCompact_saturation_singleton (⟨∅⟩ : ScottPowerSetOmegaOne)
 
@@ -1779,9 +1781,10 @@ private theorem exists_tail {S : Type} [LinearOrder S] [Nonempty S] {s : S → S
   have hopen := isOpen_finset_upper {ξ}
   have hmem : (⟨univ⟩ : ScottPowerSetOmegaOne) ∈
       {B : ScottPowerSetOmegaOne | (({ξ} : Finset OmegaOne) : Set OmegaOne) ⊆ B.val} := by
-    simp
+    simp only [Finset.coe_singleton, singleton_subset_iff, mem_ofPred_eq, mem_univ]
   have := h (hopen.mem_nhds hmem)
-  simpa [eventually_atTop] using this
+  simpa only [Finset.coe_singleton, singleton_subset_iff, mem_map, preimage_ofPred_eq,
+      mem_atTop_sets, mem_ofPred_eq] using this
 
 /-- The space is not radial: the finite sets accumulate at `ω₁`, but no net of finite sets
 converges to it. -/
@@ -1797,7 +1800,7 @@ theorem not_radialSpace : ¬ RadialSpace ScottPowerSetOmegaOne := by
   let s : S → Set OmegaOne := fun t ↦ t.val.val
   have hfin : ∀ t : S, (s t).Finite := fun t ↦ hSA t.property
   have htend : Tendsto (fun t : S ↦ (⟨s t⟩ : ScottPowerSetOmegaOne)) atTop (𝓝 ⟨univ⟩) := by
-    simpa [s] using hlim
+    simpa only using hlim
   choose β hβ using exists_tail htend
   let G : S → Set OmegaOne := fun t ↦ {ξ | β ξ ≤ t}
   have hGs : ∀ t, G t ⊆ s t := fun t ξ hξ ↦ hβ ξ t hξ

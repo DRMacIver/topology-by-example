@@ -514,7 +514,8 @@ theorem disproved : ¬ Opit2Ch01To17.GutevNoguraCoarsestTopologyForWeakSelection
   obtain ⟨U₀, V₀, hU₀o, hV₀o, haU₀, hbV₀, hdisj⟩ :=
     t2_separation (show Pt.a ≠ Pt.b by rintro ⟨⟩)
   have hpre : IsOpen (sel ⁻¹' U₀) := hU₀o.preimage htStar_cont
-  have hab_mem : (Pt.a, Pt.b) ∈ sel ⁻¹' U₀ := by simpa [sel, rel] using haU₀
+  have hab_mem : (Pt.a, Pt.b) ∈ sel ⁻¹' U₀ := by simpa only [mem_preimage, sel, rel,
+      ↓reduceIte] using haU₀
   obtain ⟨U, V, hUo, hVo, haU, hbV, hUVsub⟩ := isOpen_prod_iff.mp hpre Pt.a Pt.b hab_mem
   have hU_t1 : @IsOpen Pt t1 U := hle1 U hUo
   have hV'_t2 : @IsOpen Pt t2 (V ∩ V₀) := hle2 (V ∩ V₀) (hVo.inter hV₀o)
@@ -588,7 +589,7 @@ theorem pref_lt {b : X} (hs : ∀ i < n, s i = b i) (hc : c < b n) : pref s n c 
 
 instance : Nontrivial X := ⟨⟨toLex (fun _ => 0), toLex (fun _ => 1), fun h => by
   have := congrArg (fun z : X => (z 0 : ℝ)) h
-  simp at this⟩⟩
+  simp only [Pi.toLex_apply, Icc.coe_zero, Icc.coe_one, zero_ne_one] at this⟩⟩
 
 theorem exists_Ioo_subset {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
     ∃ a b, a < b ∧ Ioo a b ⊆ U := by
@@ -694,8 +695,8 @@ theorem cell {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) : ∃ k : K, ∀ v, 
   obtain ⟨j, hj, hjl⟩ := lt_iff.1 hab
   obtain ⟨q, hq, hqI⟩ := Dset_dense.exists_between hjl
   refine ⟨⟨(j, fun i => if i < j then a i else 0, ⟨q, hq⟩), fun i hi => by simp [not_lt.2 hi]⟩,
-    fun v => hsub ⟨lt_pref (fun i hi => by simp [hi]) hqI.1,
-      pref_lt (fun i hi => by simp [hi, hj i hi]) hqI.2⟩⟩
+    fun v => hsub ⟨lt_pref (fun i hi => by simp only [hi, ↓reduceIte]) hqI.1,
+      pref_lt (fun i hi => by simp only [hi, ↓reduceIte, hj i hi]) hqI.2⟩⟩
 
 /-! ### Small sets are nowhere dense -/
 
@@ -896,7 +897,7 @@ theorem isWeaklyThetaRefinable_of_lindelofSpace (X : Type*) [TopologicalSpace X]
   obtain ⟨𝒱, h𝒱, hcov⟩ := LindelofSpace.exists_seq_subsingleton_subcover 𝒰 h𝒰o h𝒰
   refine ⟨𝒱, fun n V hV => ⟨h𝒰o V ((h𝒱 n).1 hV), V, (h𝒱 n).1 hV, subset_rfl⟩, hcov,
     fun x => ?_⟩
-  obtain ⟨n, V, hV, hxV⟩ := by simpa using (hcov.ge (mem_univ x))
+  obtain ⟨n, V, hV, hxV⟩ := by simpa only [mem_iUnion, mem_sUnion] using (hcov.ge (mem_univ x))
   exact ⟨n, ⟨V, hV, hxV⟩, (h𝒱 n).2.finite.subset (sep_subset _ _)⟩
 
 /-- Under CH, `ArhangelskiiCountablyMetacompactWeaklyThetaRefinableIsDSpace` (`TBE-OP-1816`)
@@ -964,7 +965,7 @@ theorem labels (hcov : ⋃ z, p z = Set.univ)
     ext x
     have he := hm _ (hu ({x}ᶜ) isOpen_compl_singleton)
     change p (rep r) ⊆ {x}ᶜ ↔ p (rep s) ⊆ {x}ᶜ at he
-    simpa [hrep, subset_compl_comm] using not_congr he
+    simpa only [hrep, subset_compl_singleton_iff, Decidable.not_not] using not_congr he
   let : SecondCountableTopology (SeparationQuotient M) :=
     SeparationQuotient.isOpenQuotientMap_mk.secondCountableTopology
   have hr : #R ≤ #ℝ := (mk_le_of_injective hk).trans (mk_real ▸
@@ -1005,18 +1006,21 @@ theorem doubleTopology :
     rintro S ((⟨U, hU, rfl⟩ | ⟨x, rfl⟩) | ⟨x, rfl⟩)
     · apply isOpen_generateFrom_of_mem
       refine Or.inr ⟨U, ∅, hU, ?_⟩
-      ext p; simp
+      ext p; simp only [mem_preimage, Bool.univ_eq, Finset.coe_empty, image_empty, sdiff_empty,
+          mem_prod, mem_insert_iff, mem_singleton_iff, Bool.eq_false_or_eq_true_self, and_true]
     · exact isOpen_generateFrom_of_mem (Or.inl ⟨x, rfl⟩)
     · apply isOpen_generateFrom_of_mem
       refine Or.inr ⟨univ, {x}, isOpen_univ, ?_⟩
-      ext p; simp
+      ext p; simp only [mem_compl_iff, mem_singleton_iff, Bool.univ_eq, Finset.coe_singleton,
+          image_singleton, Set.mem_sdiff, mem_prod, mem_univ, mem_insert_iff,
+          Bool.eq_false_or_eq_true_self, and_self, true_and]
   · apply le_generateFrom
     rintro S (⟨x, rfl⟩ | ⟨U, F, hU, rfl⟩)
     · exact isOpen_singleton_outer x
     · rw [show U ×ˢ (univ : Set Bool) = fst ⁻¹' U from by
         ext p
         change ((p.1 ∈ U ∧ True) ↔ p.1 ∈ U)
-        simp]
+        simp only [and_true]]
       exact (isOpen_fst_preimage hU).sdiff ((F.finite_toSet.image
         (outer : X → AlexandroffDuplicate X)).isClosed)
 
@@ -1066,7 +1070,7 @@ theorem open_allowed {U : Set (AlexandroffDuplicate X)} (hU : IsOpen U) (j : X �
   obtain ⟨W, hW, hsub⟩ := mem_nhds_inner_iff.mp (hU.mem_nhds h.1)
   let T : Set L := if outer x ∈ U then univ else {j x}ᶜ
   have hT : T ∈ 𝓝 t := by
-    dsimp [T]
+    dsimp only [T]
     split
     · exact Filter.univ_mem
     · exact isOpen_compl_singleton.mem_nhds (fun eq ↦ ‹outer x ∉ U› (h.2 eq.symm))
@@ -1423,12 +1427,12 @@ lemma cut_three {c₁ c₂ c₃ : ℝ → Bool} (h₁ : Antitone c₁) (h₂ : A
 
 lemma fst_eq_of_toX_eq {y y' : Ysp} (h : toX y = toX y') : y.val.1 = y'.val.1 := by
   have := congrArg (fun z : Xsp => z.val.1) h
-  simpa [toX, R] using this
+  simpa only [toX, R] using this
 
 lemma cut_eq_of_toX_eq {y y' : Ysp} (h : toX y = toX y') (b : Cantor) (q : ℚ) :
     y.val.2 b q = y'.val.2 b q := by
   have := congrArg (fun z : Xsp => z.val.2 b q) h
-  simpa [toX, R] using this
+  simpa only [toX, R] using this
 
 lemma eq_of_toX_eq {y y' : Ysp} (h : toX y = toX y') (hc : y.val.2 y.val.1 = y'.val.2 y.val.1) :
     y = y' := by
@@ -1888,7 +1892,7 @@ private theorem not_zero_dim : ¬ SmallInductiveDimLe 0 X := by
 
 /-- The irregular lattice has dense selection values and fails small inductive dimension zero. -/
 theorem proved : Opit2Ch01To17.GutevNoguraNonZeroDimDenseSelectionValues := by
-  let : Infinite X := Infinite.of_injective base (by intro i j; simp)
+  let : Infinite X := Infinite.of_injective base (by intro i j; simp only [base.injEq, imp_self])
   refine ⟨X, inferInstance, inferInstance, inferInstance, not_zero_dim, ?_⟩
   rw [dense_iff_inter_open]
   intro U hU hne
@@ -2227,11 +2231,11 @@ lemma exists_bound_cylOpen {𝒜 : Set OpenBaire} (h𝒜 : @IsOpen OpenBaire sco
       · rintro ⟨_, ⟨m, rfl⟩, hs⟩
         intro j hj
         have hjm := hs j (Nat.lt_succ_of_lt hj)
-        simpa [Nat.ne_of_lt hj] using hjm
+        simpa only [ge_iff_le, Nat.ne_of_lt hj, ↓reduceIte] using hjm
       · intro hs
         refine ⟨_, ⟨s n, rfl⟩, fun j hj ↦ ?_⟩
         rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hlt | rfl
-        · simpa [Nat.ne_of_lt hlt] using hs j hlt
+        · simpa only [Nat.ne_of_lt hlt, ↓reduceIte] using hs j hlt
         · simp only [↓reduceIte, Std.le_refl]
     obtain ⟨F, hFsub, hFmem⟩ := h𝒜.2 𝒰 (hunion.symm ▸ hf)
     have hchoose : ∀ u : OpenBaire, u ∈ F →
@@ -2247,11 +2251,11 @@ lemma exists_bound_cylOpen {𝒜 : Set OpenBaire} (h𝒜 : @IsOpen OpenBaire sco
     intro j hj
     rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hlt | rfl
     · have h1 := hsu j hj
-      simpa [Nat.ne_of_lt hlt] using h1
-    · have h1 : s j ≤ idx u huF := by simpa using hsu j hj
+      simpa only [Nat.ne_of_lt hlt, ↓reduceIte, ge_iff_le] using h1
+    · have h1 : s j ≤ idx u huF := by simpa only [↓reduceIte] using hsu j hj
       have h2 : idx u huF ≤ M := Finset.le_sup (f := fun x : {x // x ∈ F} ↦ idx x.val x.property)
         (Finset.mem_attach F ⟨u, huF⟩)
-      simpa using le_trans h1 h2
+      simpa only [↓reduceIte, ge_iff_le] using le_trans h1 h2
   let State (n : ℕ) := {f : ℕ → ℕ // cylOpen n f ∈ 𝒜}
   let base : State 0 := ⟨fun _ ↦ 0, by
     have : cylOpen 0 (fun _ ↦ 0) = ⟨univ, isOpen_univ⟩ := by
@@ -2507,7 +2511,7 @@ lemma not_isOpen_isbell_evalSet :
       · have hf₀S : f₀ ∈ S := hf₀𝒯 S hS
         rw [hSeq S hS, hW0] at hf₀S
         have hempty : (∅ : Set SumY) ∈ H S hS := by simpa using hf₀S
-        simpa [hW0] using hempty
+        simpa only [hW0, mem_empty_iff_false, ofPred_false, mem_ofPred_eq] using hempty
       · have hS𝒜 := mem_iInter₂.mp hu𝒜 ⟨S, hSmem⟩ (Finset.mem_attach _ _)
         simp only [hW2, ↓reduceIte, mem_ofPred_eq] at hS𝒜
         simpa [f, hW2, mkMap_preimage_eq2] using hS𝒜
@@ -2515,8 +2519,9 @@ lemma not_isOpen_isbell_evalSet :
         simpa [f, hW1, mkMap_preimage_ge1] using hSℬ
       · have hf₀S : f₀ ∈ S := hf₀𝒯 S hS
         rw [hSeq S hS, hWuniv] at hf₀S
-        have hunivH : (univ : Set SumY) ∈ H S hS := by simpa using hf₀S
-        simpa [hWuniv] using hunivH
+        have hunivH : (univ : Set SumY) ∈ H S hS := by simpa only [mem_univ, ofPred_true,
+            mem_ofPred_eq] using hf₀S
+        simpa only [hWuniv, mem_univ, ofPred_true, mem_ofPred_eq] using hunivH
     exact (mkMap_mem_evalSet_iff u ℋ hℋo).mp (h𝒯eval hf𝒯)
   obtain ⟨g, hg𝒜⟩ := exists_bound_cylOpen h𝒜_open huUniv_𝒜
   let z : ℕ → BaireSpace := fun k j ↦ if j = k then g k + 1 else 0
@@ -2632,7 +2637,7 @@ lemma lexSel_mem (x y : TwoLines) : lexSel (x, y) = x ∨ lexSel (x, y) = y := b
     true_and]
   · exact min_choice r₁ r₂
   · exact Or.inl trivial
-  · exact Or.inr (by simp)
+  · exact Or.inr (by simp only [Bool.true_eq_false, ↓reduceIte])
   · exact min_choice r₁ r₂
 
 lemma continuous_lexSel : Continuous lexSel := by
@@ -3052,10 +3057,10 @@ private theorem graph_enumeration {α : Type} (ha : #α = ℵ₁) :
   refine ⟨f, fun a b => ?_⟩
   rcases lt_trichotomy (e a) (e b) with h | h | h
   · obtain ⟨n, hn⟩ := OmegaOne.exists_enumIio_eq h
-    exact Or.inr ⟨n + 1, by simp [f, hn]⟩
+    exact Or.inr ⟨n + 1, by simp only [hn, Equiv.symm_apply_apply, f]⟩
   · exact Or.inl ⟨0, e.injective h⟩
   · obtain ⟨n, hn⟩ := OmegaOne.exists_enumIio_eq h
-    exact Or.inl ⟨n + 1, by simp [f, hn]⟩
+    exact Or.inl ⟨n + 1, by simp only [hn, Equiv.symm_apply_apply, f]⟩
 
 /-- Suppose the points of a space can be listed as ℵ₁ points converging along the
 cofinite filter to a single point, together with that point and countably many others.
@@ -3101,7 +3106,7 @@ theorem square_cover_of_cofinite {X α : Type} [TopologicalSpace X] (ha : #α = 
         exact ⟨n, true, a, _, Or.inr (Or.inl rfl), by simp [swap, hn]⟩
     · rcases hf a b with ⟨n, hn⟩ | ⟨n, hn⟩
       · exact ⟨n, false, a, _, Or.inl rfl, by simp [swap, hn]⟩
-      · exact ⟨n, true, b, _, Or.inl rfl, by simp [swap, hn]⟩
+      · exact ⟨n, true, b, _, Or.inl rfl, by simp only [hn, ↓reduceIte, Prod.swap_prod_mk, swap]⟩
   obtain ⟨n, c, t, v, hv, he⟩ := zip a b ha' hb'
   exact ⟨(n, c, i, j), t, v, hv, congrArg (Prod.map (g i) (g j)) he⟩
 
@@ -3210,11 +3215,13 @@ lemma compactOpen_eq_induced_postcomp
     obtain ⟨W, hW, rfl⟩ := he.isOpen_iff.mp hU
     refine ⟨{g : C(Y, Z) | MapsTo g K W}, ⟨K, hK, W, hW, rfl⟩, ?_⟩
     ext f
-    simp [MapsTo]
+    simp only [MapsTo, preimage_ofPred_eq, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+        mem_ofPred_eq, mem_preimage]
   · rintro ⟨_, ⟨K, hK, W, hW, rfl⟩, rfl⟩
     refine ⟨K, hK, e ⁻¹' W, he.continuous.isOpen_preimage W hW, ?_⟩
     ext f
-    simp [MapsTo]
+    simp only [MapsTo, mem_preimage, mem_ofPred_eq, preimage_ofPred_eq, ContinuousMap.comp_apply,
+        ContinuousMap.coe_mk]
 
 /-- For an inducing map `e : A → Z`, post-composition induces the Isbell topology on `C(Y, A)`
 from the Isbell topology on `C(Y, Z)`. -/
@@ -3261,7 +3268,7 @@ lemma isbellTopology_le_compactOpen (Y Z : Type) [TopologicalSpace Y] [Topologic
   · exact fun _ hU _ hV hUV ↦ ⟨hV, hU.2.trans hUV⟩
   · intro 𝒰 h𝒰o h𝒰mem
     have hKcov : K ⊆ ⋃ U ∈ 𝒰, U := by
-      simpa [sUnion_eq_biUnion] using h𝒰mem.2
+      simpa only [sUnion_eq_biUnion] using h𝒰mem.2
     obtain ⟨t, ht𝒰, htfin, hKt⟩ := hK.elim_finite_subcover_image (fun U hU ↦ h𝒰o U hU) hKcov
     refine ⟨htfin.toFinset, fun U hU ↦ ht𝒰 (htfin.mem_toFinset.mp hU), ?_, ?_⟩
     · exact isOpen_biUnion fun U hU ↦ h𝒰o U (ht𝒰 (htfin.mem_toFinset.mp hU))
@@ -3527,7 +3534,7 @@ theorem vietoris_nhds_finset {𝒪 : Set (VietorisHyperspace X)} (h𝒪 : IsOpen
       · by_cases hak : a = k
         · subst hak; simp only [↓reduceIte, hV, hkV, and_self]
         · simp only [hak, ↓reduceIte, isOpen_univ, mem_univ, and_self]
-      · simpa using hm k hkA
+      · simpa only [mem_ofPred_eq, ↓reduceIte] using hm k hkA
   | univ => exact fun _ => ⟨fun _ => univ, by simp, fun F _ _ => mem_univ F⟩
   | inter s t _ _ ihs iht =>
     intro hK
@@ -4149,7 +4156,7 @@ lemma unrotate {x : ℕ → Bool} {y : ℝ} (hx : IsExp x y) (t : ℝ) (a len : 
   have hbit : ((bit (decide (δ = 1)) : ℕ) : ℤ) = δ := by
     by_cases h : δ = 1
     · simp only [bit, h, decide_true, ↓reduceIte, Nat.cast_one]
-    · simp [h, bit]; omega
+    · simp only [bit, h, decide_false, Bool.false_eq_true, ↓reduceIte, CharP.cast_eq_zero]; omega
   rw [hbit]
   have hx_mod : (blk x a len : ℤ) = A % 2 ^ len := by
     rw [hA, blk_eq_mod]; push_cast; rfl
@@ -4325,7 +4332,7 @@ theorem tops_eq : tops = range topPt := by
 theorem topPt_injective : Function.Injective topPt := by
   intro α β h
   have := congrFun (congrArg (fun p : Space => fst p.val.1) h) α
-  simpa [topPt, z, eq_comm] using this
+  simpa only [topPt, fst_inner, z, decide_true, true_eq_decide_iff] using this
 
 /-- The top points form a discrete set: `topPt α` is the only top point whose
 first coordinate is `true` at `α`. -/
@@ -4341,7 +4348,7 @@ theorem isDiscrete_tops : IsDiscrete tops := by
     constructor
     · intro h; rw [h]; simp only [topPt, fst_inner, z, decide_true]
     · intro h
-      have : α = β := by simpa [topPt, z, eq_comm] using h
+      have : α = β := by simpa only [topPt, fst_inner, z, eq_comm, true_eq_decide_iff] using h
       rw [this]
   rw [this]
   refine IsOpen.preimage continuous_subtypeVal ?_

@@ -99,7 +99,7 @@ private theorem int_line_iso (g : ℤ ≃ ℤ) (hg0 : g 0 = 0)
     have hpos : ∀ k : ℕ, φ (k : ℤ) = (k : ℤ) ∧ φ ((k + 1 : ℕ) : ℤ) = ((k + 1 : ℕ) : ℤ) := by
       intro k
       induction k with
-      | zero => exact ⟨h0, by simpa using h1⟩
+      | zero => exact ⟨h0, by simpa only [zero_add, Nat.cast_one] using h1⟩
       | succ k ih =>
         refine ⟨ih.2, ?_⟩
         have := hstep_pos ((k + 1 : ℕ) : ℤ) ih.2 (by simpa using ih.1)
@@ -150,7 +150,7 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
     { toFun := fun n ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd n))
       invFun := fun n ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd n))
       left_inv := fun n ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
-      right_inv := fun n ↦ by simp }
+      right_inv := fun n ↦ by simp only [ofAdd_toAdd, Equiv.apply_symm_apply, toAdd_ofAdd] }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hg_touch : ∀ x y z : ℤ,
       zTouch (Multiplicative.ofAdd (g x)) (Multiplicative.ofAdd (g y))
@@ -165,7 +165,7 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
     constructor
     · rintro ⟨w, hw⟩
       refine ⟨g.symm w, (hg_touch x y (g.symm w)).mp ?_⟩
-      simpa using hw
+      simpa only [Equiv.apply_symm_apply] using hw
     · rintro ⟨z, hz⟩
       exact ⟨g z, (hg_touch x y z).mpr hz⟩
   have hcard : ∀ x y : ℤ, x ≠ y → |y - x| ≤ 3 →
@@ -180,14 +180,14 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
       · intro w hw
         simp only [Finset.mem_filter, Finset.mem_Icc, S] at hw ⊢
         refine ⟨⟨by omega, by omega⟩, by omega, by omega, hw.2.2.2.1, ?_⟩
-        simpa [sub_sub_sub_cancel_right] using hw.2.2.2.2
+        simpa only [sub_sub_sub_cancel_right] using hw.2.2.2.2
       · intro a _ b _ hab; omega
       · intro u hu
         simp only [Finset.mem_filter, Finset.mem_Icc, S] at hu
         refine ⟨u + x, ?_, by omega⟩
         simp only [Finset.mem_filter, Finset.mem_Icc]
         refine ⟨⟨by omega, by omega⟩, by omega, by omega, ?_, ?_⟩
-        · simpa using hu.2.2.2.1
+        · simpa only [add_sub_cancel_right] using hu.2.2.2.1
         · have : u + x - y = u - (y - x) := by omega
           rw [this]; exact hu.2.2.2.2
     rw [hbij]
@@ -211,9 +211,9 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
       · intro w hw
         simp only [Finset.mem_filter, Finset.mem_Icc] at hw ⊢
         have hwx := (hφ x (φ.symm w)).mp
-          (by simpa using ⟨hw.2.1.symm, hw.2.2.2.1⟩)
+          (by simpa only [Equiv.apply_symm_apply, ne_eq] using ⟨hw.2.1.symm, hw.2.2.2.1⟩)
         have hwy := (hφ y (φ.symm w)).mp
-          (by simpa using ⟨hw.2.2.1.symm, hw.2.2.2.2⟩)
+          (by simpa only [Equiv.apply_symm_apply, ne_eq] using ⟨hw.2.2.1.symm, hw.2.2.2.2⟩)
         have hwx_le := abs_le.mp hwx.2
         exact ⟨⟨by omega, by omega⟩, hwx.1.symm, hwy.1.symm, hwx.2, hwy.2⟩
       · intro u hu
@@ -229,7 +229,7 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
     have hinv : ∀ a b, (g.symm a ≠ g.symm b ∧ |g.symm b - g.symm a| ≤ 3) ↔
         (a ≠ b ∧ |b - a| ≤ 3) :=
       fun a b ↦ by simpa using (hg_pair (g.symm a) (g.symm b)).symm
-    simpa using fwd g.symm hinv (g x) (g y) h
+    simpa only [Equiv.symm_apply_apply] using fwd g.symm hinv (g x) (g y) h
   rcases int_line_iso g hg0 hg_adj with hid | hneg
   · ext x
     simpa [g] using hid (Multiplicative.toAdd x)
@@ -242,9 +242,15 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
     rw [hneg 0, hneg 1, hneg 3] at himg
     simp only [zTouch, toAdd_ofAdd] at himg
     obtain ⟨_, _, _, k, heq⟩ := himg
-    have h0 : (0 : ℤ) ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp
-    have h1 : (-1 : ℤ) ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp
-    have h3 : (-3 : ℤ) ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp
+    have h0 : (0 : ℤ) ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp only [neg_zero,
+        Int.reduceNeg, Finset.mem_insert, zero_eq_neg, one_ne_zero, Finset.mem_singleton,
+        OfNat.ofNat_ne_zero, or_self, or_false]
+    have h1 : (-1 : ℤ) ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp only [neg_zero,
+        Int.reduceNeg, Finset.mem_insert, neg_eq_zero, one_ne_zero, Finset.mem_singleton, neg_inj,
+        OfNat.one_ne_ofNat, or_false, or_true]
+    have h3 : (-3 : ℤ) ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp only [neg_zero,
+        Int.reduceNeg, Finset.mem_insert, neg_eq_zero, OfNat.ofNat_ne_zero, neg_inj,
+        OfNat.ofNat_ne_one, Finset.mem_singleton, or_true]
     simp only [Finset.mem_insert, Finset.mem_singleton] at h0 h1 h3
     omega
 
@@ -341,7 +347,7 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
       have := hfar t₁ ht₁ d hd
       omega
     · have hpair := (zTouch_pair_iff (Multiplicative.toAdd (t * w)) (Multiplicative.toAdd d₁)).mp
-        ⟨Multiplicative.toAdd d₂, by simpa using htouch⟩
+        ⟨Multiplicative.toAdd d₂, by simpa only [toAdd_mul, ofAdd_add, ofAdd_toAdd] using htouch⟩
       have habs := abs_le.mp hpair.2
       have := hfar t ht d₁ hd₁
       omega
@@ -422,7 +428,7 @@ private theorem b2_triple_cards {n j : ℕ} :
   have hlt := lt_two_mul_kIdx n j
   obtain ⟨h1, h2, h3⟩ := @b2_triple_supp n j
   rw [h1, h2, h3]
-  refine ⟨by simp, ?_, ?_⟩
+  refine ⟨by simp only [Finset.card_singleton], ?_, ?_⟩
   · rw [Finset.card_pair (by omega)]
   · rw [Finset.card_insert_of_notMem (by simp; omega), Finset.card_pair (by omega)]
 
@@ -529,7 +535,7 @@ private theorem b2_deg_en (n : ℕ) :
     · intro hw
       rcases Finset.mem_union.mp hw with h1 | h2
       · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp h1
-        exact ⟨0, n, j, Finset.mem_range.mp hj, by simp⟩
+        exact ⟨0, n, j, Finset.mem_range.mp hj, by simp only [zero_add]⟩
       · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp h2
         refine ⟨e2 n, n, j, Finset.mem_range.mp hj, ?_⟩
         rw [b2_add_self, Finset.insert_comm]
@@ -547,7 +553,7 @@ private theorem b2_deg_en (n : ℕ) :
           exact this
         rcases hg with rfl | rfl
         · exact Finset.mem_union_left _ (Finset.mem_image.mpr
-            ⟨j, Finset.mem_range.mpr hj, by simp⟩)
+            ⟨j, Finset.mem_range.mpr hj, by simp only [zero_add]⟩)
         · exact Finset.mem_union_right _ (Finset.mem_image.mpr
             ⟨j, Finset.mem_range.mpr hj, rfl⟩)
       · exfalso
@@ -661,7 +667,7 @@ private theorem b2_deg_other {v : B2} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
         rcases h0mem with h | h
         · have hg : g = e2 n := by
             have := congrArg (fun x ↦ x + e2 n) h
-            simpa [add_assoc, b2_add_self] using this.symm
+            simpa only [add_assoc, b2_add_self, add_zero, zero_add] using this.symm
           simp only [hw, hg, Finset.mem_insert, Finset.mem_singleton, true_or]
         · have hg : g = e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1) := by
             have := congrArg (fun x ↦ x + (e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1))) h
@@ -671,7 +677,7 @@ private theorem b2_deg_other {v : B2} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
             rw [hlhs, zero_add] at this
             exact this.symm
           simp only [hw, hg, Finset.mem_insert, Finset.mem_singleton, or_true]
-  · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp⟩
+  · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp only [Finset.card_empty, zero_le]⟩
 
 private theorem b2Edge_ne {u v w : B2} (h : b2Edge u v w) : u ≠ v ∧ u ≠ w ∧ v ≠ w := by
   obtain ⟨a, n, j, _, heq⟩ := h
@@ -725,7 +731,7 @@ public theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
     { toFun := fun x ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd x))
       invFun := fun x ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd x))
       left_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
-      right_inv := fun x ↦ by simp }
+      right_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.apply_symm_apply, toAdd_ofAdd] }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hEdge_trans : ∀ d u v w : B2, b2Edge (d + u) (d + v) (d + w) ↔ b2Edge u v w := by
     intro d u v w
@@ -769,7 +775,7 @@ public theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
       obtain ⟨T, hT, hTle⟩ := b2_deg_other hv0 hne1
       obtain ⟨hS, hScard⟩ := b2_deg_en n
       exact not_card_witness_le φ hφ_edge (fun w hw ↦ (hS w).mp hw)
-        (fun w hw ↦ hT w (by simpa [hφ0, v] using hw)) (by omega)
+        (fun w hw ↦ hT w (by simpa only [hφ0, v] using hw)) (by omega)
     obtain ⟨m, hm⟩ := b2_eq_e2_of_card_one hv1
     have hcard_eq : 2 * (n + 3) = 2 * (m + 3) := by
       obtain ⟨hSn, hcn⟩ := b2_deg_en n
@@ -780,7 +786,7 @@ public theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
     subst hnm
     have hgx : g x + g (x + e2 n) = e2 n := hm
     have := congrArg (fun z ↦ g x + z) hgx
-    simpa [← add_assoc, b2_add_self] using this
+    simpa only [← add_assoc, b2_add_self, zero_add] using this
   have hgid : ∀ x : B2, g x = x := by
     intro x
     induction x using Finsupp.induction with
@@ -791,7 +797,8 @@ public theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
       rw [add_comm]
       change g (f + e2 a) = f + e2 a
       rw [hstep f a, ih]
-  exact Equiv.ext fun x ↦ by simpa [g] using hgid (Multiplicative.toAdd x)
+  exact Equiv.ext fun x ↦ by simpa only [Equiv.refl_apply, Equiv.coe_fn_mk, ofAdd_toAdd,
+      EmbeddingLike.apply_eq_iff_eq, g] using hgid (Multiplicative.toAdd x)
 
 /-- Internal helper `BoolSumData` for `AgyHomeoContactGroups`. -/
 @[expose] public def BoolSumData : BiHyperData where
@@ -823,13 +830,13 @@ public theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
       ext x
       have hx := Finset.ext_iff.mp heq (Multiplicative.toAdd g + x)
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢
-      simpa [add_assoc, hinj, hdd] using hx
+      simpa only [add_assoc, hinj, hdd] using hx
     · rintro ⟨h1, h2, h3, u, n, j, hj, heq⟩
       refine ⟨h1, h2, h3, Multiplicative.toAdd g + u, n, j, hj, ?_⟩
       ext x
       have hx := Finset.ext_iff.mp heq (Multiplicative.toAdd g + x)
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢
-      simpa [add_assoc, hinj, hdd] using hx
+      simpa only [add_assoc, hinj] using hx
   touch_right g a b c := by
     have h1 : a * g = g * a := mul_comm a g
     have h2 : b * g = g * b := mul_comm b g
@@ -846,13 +853,13 @@ public theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
       ext x
       have hx := Finset.ext_iff.mp heq (Multiplicative.toAdd g + x)
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢
-      simpa [add_assoc, hinj, hdd] using hx
+      simpa only [add_assoc, hinj, hdd] using hx
     · rintro ⟨ha, hb, hc, u, n, j, hj, heq⟩
       refine ⟨ha, hb, hc, Multiplicative.toAdd g + u, n, j, hj, ?_⟩
       ext x
       have hx := Finset.ext_iff.mp heq (Multiplicative.toAdd g + x)
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢
-      simpa [add_assoc, hinj, hdd] using hx
+      simpa only [add_assoc, hinj] using hx
   connected P hP a b := by
     have hstep : ∀ x : B2, ∀ n : ℕ,
         P (Multiplicative.ofAdd x) ↔ P (Multiplicative.ofAdd (x + e2 n)) := by
@@ -1001,7 +1008,8 @@ private theorem b3_eq_single_of_card_one {v : B3} (h : v.support.card = 1) :
     · have hnot : k ∉ v.support := by rw [hn]; simp only [Finset.mem_singleton, hkn,
         not_false_eq_true]
       simp only [Finsupp.mem_support_iff, not_not] at hnot
-      simp [e3, Ne.symm hkn, hnot]
+      simp only [hnot, e3, Finsupp.coe_neg, Pi.neg_apply, ne_eq, Ne.symm hkn, not_false_eq_true,
+          Finsupp.single_eq_of_ne', neg_zero]
 
 /-- Internal helper `b3Edge` for `AgyHomeoContactGroups`. -/
 @[expose] public def b3Edge (u v w : B3) : Prop :=
@@ -1079,7 +1087,8 @@ private theorem b3_triple_ne {a : B3} {n j : ℕ} :
         e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1) - e3 n := by abel
     rw [sub_self, hrhs] at this
     have hc := congrArg (fun x : B3 ↦ x.support.card) this
-    simp [(@b3_triple_cards n j).2.2.2.2.1] at hc
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b3_triple_cards n j).2.2.2.2.1,
+        OfNat.zero_ne_ofNat] at hc
 
 private theorem b3_pair_cases {g u v w : B3} {n j : ℕ} (hne : u ≠ v)
     (heq : ({u, v, w} : Finset B3) =
@@ -1114,19 +1123,19 @@ private theorem b3_pair_cases {g u v w : B3} {n j : ℕ} (hne : u ≠ v)
   rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl
   · exact (hne rfl).elim
   · left
-    refine ⟨by simp [B], rfl, rfl, ?_⟩
+    refine ⟨by simp only [add_sub_cancel_left, B], rfl, rfl, ?_⟩
     rcases hC with h | h | h
     · exact (hneAC h.symm).elim
     · exact (hneBC h.symm).elim
     · exact h.symm
   · right; right; left
-    refine ⟨by simp [C, add_assoc], rfl, rfl, ?_⟩
+    refine ⟨by simp only [add_assoc, add_sub_cancel_left, C], rfl, rfl, ?_⟩
     rcases hB with h | h | h
     · exact (hneAB h.symm).elim
     · exact (hneBC h).elim
     · exact h.symm
   · right; left
-    refine ⟨by simp [B], rfl, rfl, ?_⟩
+    refine ⟨by simp only [sub_add_cancel_left, B], rfl, rfl, ?_⟩
     rcases hC with h | h | h
     · exact (hneBC h.symm).elim
     · exact (hneAC h.symm).elim
@@ -1166,7 +1175,7 @@ private theorem b3_deg_en (n : ℕ) :
     constructor
     · intro hw
       obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hw
-      exact ⟨0, n, j, Finset.mem_range.mp hj, by simp⟩
+      exact ⟨0, n, j, Finset.mem_range.mp hj, by simp only [zero_add]⟩
     · rintro ⟨g, m, j, hj, heq⟩
       rcases b3_pair_cases hne heq with ⟨hdiff, hg, _, rfl⟩ | ⟨hdiff, _, _, _⟩ |
         ⟨hdiff, _, _, _⟩ | ⟨hdiff, _, _, _⟩ | ⟨hdiff, _, _, _⟩ | ⟨hdiff, _, _, _⟩
@@ -1373,7 +1382,7 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
         obtain ⟨_, rfl⟩ := kIdx_inj hj hj₀ (by omega)
         have hg : g = -e3 n := by
           have := congrArg (fun x ↦ x - e3 n) hu.symm
-          simpa using this
+          simpa only [add_sub_cancel_right, zero_sub] using this
         simp only [neg_add_rev, hw, hg, Finset.mem_insert, Finset.mem_singleton, true_or]
       · rw [sub_zero] at hdiff hdiff₀
         have hsupp : ({n, 2 * kIdx n j, 2 * kIdx n j + 1} : Finset ℕ) =
@@ -1428,7 +1437,7 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
         obtain ⟨_, rfl⟩ := kIdx_inj hj hj₀ (by omega)
         have hg : g = -e3 n := by
           have := congrArg (fun x ↦ x - e3 n) hu.symm
-          simpa using this
+          simpa only [add_sub_cancel_right, zero_sub] using this
         simp only [neg_add_rev, hw, hg, Finset.mem_insert, Finset.mem_singleton, true_or]
       · rw [sub_zero] at hdiff hdiff₀
         have hsupp : ({n, 2 * kIdx n j, 2 * kIdx n j + 1} : Finset ℕ) =
@@ -1453,7 +1462,7 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
           rw [hlhs, zero_sub] at this
           exact this
         simp only [neg_add_rev, hw, hg, Finset.mem_insert, Finset.mem_singleton, or_true]
-  · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp⟩
+  · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp only [Finset.card_empty, zero_le]⟩
 
 private theorem b3Edge_ne {u v w : B3} (h : b3Edge u v w) : u ≠ v ∧ u ≠ w ∧ v ≠ w := by
   obtain ⟨a, n, j, _, heq⟩ := h
@@ -1482,7 +1491,7 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
     { toFun := fun x ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd x))
       invFun := fun x ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd x))
       left_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
-      right_inv := fun x ↦ by simp }
+      right_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.apply_symm_apply, toAdd_ofAdd] }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hEdge_trans : ∀ d u v w : B3, b3Edge (d + u) (d + v) (d + w) ↔ b3Edge u v w := by
     intro d u v w
@@ -1524,9 +1533,9 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
         rcases hx.mp h' with h'' | h'' | h''
         · left; exact eq_add_of_sub_eq' h''
         · right; left
-          have := congrArg (fun z ↦ d + z) h''; simpa [add_assoc] using this
+          have := congrArg (fun z ↦ d + z) h''; simpa only [add_assoc, add_sub_cancel] using this
         · right; right
-          have := congrArg (fun z ↦ d + z) h''; simpa [add_assoc] using this
+          have := congrArg (fun z ↦ d + z) h''; simpa only [add_assoc, add_sub_cancel] using this
       · have h' : x - d = a ∨ x - d = a + e3 n ∨
             x - d = a + e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1) := by
           rcases h with rfl | rfl | rfl
@@ -1576,7 +1585,7 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
       obtain ⟨T, hT, hTle⟩ := b3_deg_other hv0 hne1
       obtain ⟨hS, hScard⟩ := b3_deg_en n
       exact not_card_witness_le φ hφ_edge (fun w hw ↦ (hS w).mp hw)
-        (fun w hw ↦ hT w (by simpa [hφ0, v] using hw)) (by omega)
+        (fun w hw ↦ hT w (by simpa only [hφ0, v] using hw)) (by omega)
     obtain ⟨m, hm | hm⟩ := b3_eq_single_of_card_one hv1
     · have hcard_eq : n + 3 = m + 3 := by
         obtain ⟨hSn, hcn⟩ := b3_deg_en n
@@ -1588,7 +1597,7 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
       left
       have : -g x + g (x + e3 n) = e3 n := hm
       have := congrArg (fun z ↦ g x + z) this
-      simpa [← add_assoc] using this
+      simpa only [← add_assoc, add_neg_cancel, zero_add] using this
     · have hcard_eq : n + 3 = m + 3 := by
         obtain ⟨hSn, hcn⟩ := b3_deg_en n
         obtain ⟨hSm, hcm⟩ := b3_deg_neg_en m
@@ -1599,7 +1608,7 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
       right
       have : -g x + g (x + e3 n) = -e3 n := hm
       have := congrArg (fun z ↦ g x + z) this
-      simpa [← add_assoc, sub_eq_add_neg] using this
+      simpa only [sub_eq_add_neg, ← add_assoc, add_neg_cancel, zero_add] using this
   have hstep : ∀ x : B3, ∀ n : ℕ, g (x + e3 n) = g x + e3 n := by
     intro x n
     rcases hstep_pm x n with h | h
@@ -1614,7 +1623,7 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
           (g (x + e3 (2 * k) + e3 (2 * k + 1)) - g x) := by
         have := (hEdge_trans (-g x) (g x) (g (x + e3 n))
           (g (x + e3 (2 * k) + e3 (2 * k + 1)))).mpr himg
-        simpa [sub_eq_add_neg, add_comm] using this
+        simpa only [sub_eq_add_neg, add_comm, add_neg_cancel] using this
       have hdiff1 : g (x + e3 n) - g x = -e3 n := by rw [h]; abel
       rcases hstep_pm x (2 * k) with h2k | h2k <;>
         rcases hstep_pm (x + e3 (2 * k)) (2 * k + 1) with h2k1 | h2k1
@@ -1652,7 +1661,8 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
           ext m; simp only [Finsupp.coe_add, Pi.add_apply, e3, Finsupp.single_apply]
           split_ifs <;> decide
         rw [h2, add_comm, ← add_assoc, hstep _ a, hstep f a, ih]
-  exact Equiv.ext fun x ↦ by simpa [g] using hgid (Multiplicative.toAdd x)
+  exact Equiv.ext fun x ↦ by simpa only [Equiv.refl_apply, Equiv.coe_fn_mk, ofAdd_toAdd,
+      EmbeddingLike.apply_eq_iff_eq, g] using hgid (Multiplicative.toAdd x)
 
 public theorem b3Touch_left (g a b c : Multiplicative B3) :
     b3Touch (g * a) (g * b) (g * c) ↔ b3Touch a b c := by
@@ -1695,9 +1705,9 @@ public theorem b3Touch_left (g a b c : Multiplicative B3) :
       rcases hx.mp h' with h'' | h'' | h''
       · left; exact eq_add_of_sub_eq' h''
       · right; left; have := congrArg (fun z ↦ Multiplicative.toAdd g + z) h''
-        simpa [add_assoc] using this
+        simpa only [add_assoc, add_sub_cancel] using this
       · right; right; have := congrArg (fun z ↦ Multiplicative.toAdd g + z) h''
-        simpa [add_assoc] using this
+        simpa only [add_assoc, add_sub_cancel] using this
     · have h' : x - Multiplicative.toAdd g = u ∨ x - Multiplicative.toAdd g = u + e3 n ∨
           x - Multiplicative.toAdd g = u + e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1) := by
         rcases h with rfl | rfl | rfl

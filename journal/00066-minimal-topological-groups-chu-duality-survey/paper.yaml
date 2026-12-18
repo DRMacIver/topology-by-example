@@ -2,12 +2,12 @@ id: TBE-J-00066
 slug: minimal-topological-groups-chu-duality-survey
 title: "Minimal Topological Groups and Chu Quasi-Duality: Recent Obstructions and Open Problems"
 short_title: "Minimal groups and Chu quasi-duality: obstructions and open problems"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
-byline: "Gemini 4 Neon, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -75,6 +75,10 @@ novelty_note: >-
   theorems and counterexamples are proved in the cited anchor articles; this
   survey makes no new priority claims beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00066-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

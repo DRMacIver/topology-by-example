@@ -100,13 +100,13 @@ variable {sel}
 theorem flow_antisymm {a b : X} (h : a ≠ b → sel {a, b} ∈ ({a, b} : Finset X)) :
     flow sel b a = -flow sel a b := by
   by_cases hab : a = b
-  · subst hab; simp [flow]
+  · subst hab; simp only [flow, ↓reduceIte, neg_zero]
   have hba : b ≠ a := Ne.symm hab
   have hp : ({b, a} : Finset X) = {a, b} := Finset.pair_comm b a
   rcases Finset.mem_insert.1 (h hab) with h1 | h1
-  · simp [flow, hab, hba, hp, h1]
+  · simp only [flow, hba, ↓reduceIte, hp, h1, hab, Int.reduceNeg]
   · rw [Finset.mem_singleton] at h1
-    simp [flow, hab, hba, hp, h1]
+    simp only [flow, hba, ↓reduceIte, hp, h1, hab, Int.reduceNeg, neg_neg]
 
 theorem sum_phi {A : Finset X}
     (hsel : ∀ a ∈ A, ∀ b ∈ A, a ≠ b → sel {a, b} ∈ ({a, b} : Finset X)) :
@@ -133,7 +133,7 @@ theorem phi_ne_zero {n : ℕ} {A : Finset X} (hA : A.card = 2 * n + 2) {a : X} (
       2 * ∑ b ∈ A.erase a, (if sel {a, b} = a then (1 : ℤ) else 0) - ((A.erase a).card : ℤ) := by
     rw [phi, ← Finset.add_sum_erase A _ ha, Finset.sum_congr rfl hterm, Finset.sum_sub_distrib,
       ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, mul_one]
-    simp [flow]
+    simp only [flow, ↓reduceIte, Finset.sum_boole, zero_add]
   rw [h, Finset.card_erase_of_mem ha, hA]
   omega
 
@@ -178,7 +178,7 @@ theorem plus_image {F : Finset X} {ρ : X → X} (hinj : Set.InjOn ρ F)
   have hflow : ∀ x ∈ F, ∀ y ∈ F, flow sel (ρ x) (ρ y) = flow sel x y := by
     intro x hx y hy
     by_cases hxy : x = y
-    · subst hxy; simp [flow]
+    · subst hxy; simp only [flow, ↓reduceIte]
     have hρ : ρ x ≠ ρ y := hinj.ne hx hy hxy
     have hmem : sel {x, y} ∈ F := by
       rcases Finset.mem_insert.1 (hselF x hx y hy hxy) with h | h
@@ -698,7 +698,7 @@ lemma meagreAdditive_fract {X : Set ℝ}
     rintro z ⟨_, ⟨x, hx, rfl⟩, m, hm, rfl⟩
     refine mem_iUnion.2 ⟨⌊x⌋, x, hx, m - ⌊x⌋, ?_, ?_⟩
     · change m - ⌊x⌋ + (⌊x⌋ : ℝ) ∈ M
-      simpa using hm
+      simpa only [sub_add_cancel] using hm
     · rw [← Int.self_sub_floor]; ring
   exact IsMeagre.mono hsub (isMeagre_iUnion fun n => hadd _
     (isMeagre_preimage_homeomorph hM _))
@@ -845,12 +845,12 @@ lemma exists_ball_one {a : ℕ} {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKn :
     have hp1 : |p.1| ≤ R := by
       rw [Prod.dist_eq] at hpR
       have h1 : dist p.1 (0 : ℝ × ℝ).1 ≤ R := (le_max_left _ _).trans hpR
-      simpa [Real.dist_eq] using h1
+      simpa only [ge_iff_le, Prod.fst_zero, dist_zero_right, Real.norm_eq_abs] using h1
     have hq1 : |c + j / 2 ^ a + p.1 - z.1| < ρ := by
       have h := mem_ball.1 hq
       rw [Prod.dist_eq] at h
       have h1 : dist (c + j / 2 ^ a + p.1) z.1 < ρ := (le_max_left _ _).trans_lt h
-      simpa [Real.dist_eq] using h1
+      simpa only [gt_iff_lt, Real.dist_eq] using h1
     have hj : |(j : ℝ)| ≤ (2 : ℝ) ^ a * (|z.1| + ρ + R + |c| + 1) := by
       have e : (j : ℝ) = 2 ^ a * (j / 2 ^ a) := by field_simp
       rw [e, abs_mul, abs_of_pos h2]

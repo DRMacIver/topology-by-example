@@ -240,7 +240,7 @@ private lemma isPreconnected_compl_pt (i₀ : ι) (r₀ : Ioo (0 : ℝ) 1) :
               have h1 : (⟨1 - ((0 : I) : ℝ) * (1 - s.val),
                   by nlinarith [(0 : I).property.1, (0 : I).property.2, s.property.1, s.property.2],
                   by nlinarith [(0 : I).property.1, s.property.2]⟩ : I) = 1 :=
-                Subtype.ext (by simp)
+                Subtype.ext (by simp only [Icc.coe_zero, zero_mul, sub_zero, Icc.coe_one])
               change petal j _ = center; rw [h1, petal_one]
             target' := by
               have h1 : (⟨1 - ((1 : I) : ℝ) * (1 - s.val),
@@ -617,7 +617,8 @@ theorem finitelyManyOrbitsSpace : FinitelyManyOrbitsSpace (Bouquet ι) := by
       rw [intervalMidHomeo_half r,
         petal_of_mem_Ioo i₀ (t := ⟨r.val, r.property.1.le, r.property.2.le⟩)
           r.property.1 r.property.2]
-      simp [permHomeo]
+      simp only [permHomeo, Equiv.symm_swap, Subtype.coe_eta, Homeomorph.homeomorph_mk_coe,
+          Equiv.coe_fn_mk, Equiv.swap_apply_left]
 
 /-- When `ι` is nonempty, `Bouquet ι` is not rigid. -/
 theorem not_rigidSpace [Nonempty ι] : ¬RigidSpace (Bouquet ι) := by
@@ -996,10 +997,10 @@ def countableBouquetHomeomorph : CountableBouquet ≃ₜ Bouquet ℤ := by
     · rw [Bouquet.petal_of_not_mem_Ioo n ht]
       rcases eq_or_lt_of_le t.property.1 with h0 | h0
       · rw [← h0, add_zero]
-        exact Collapse.mk_eq_mk_of_mem ⟨0, by simp⟩ ⟨n, rfl⟩
+        exact Collapse.mk_eq_mk_of_mem ⟨0, by simp only [Int.cast_zero]⟩ ⟨n, rfl⟩
       · have h1 : t.val = 1 := le_antisymm t.property.2 (not_lt.mp fun h ↦ ht ⟨h0, h⟩)
         rw [h1]
-        exact Collapse.mk_eq_mk_of_mem ⟨0, by simp⟩ ⟨n + 1, by push_cast; rfl⟩
+        exact Collapse.mk_eq_mk_of_mem ⟨0, by simp only [Int.cast_zero]⟩ ⟨n + 1, by push_cast; rfl⟩
   refine
     { toFun := toFun
       invFun := invFun
@@ -1011,7 +1012,7 @@ def countableBouquetHomeomorph : CountableBouquet ≃ₜ Bouquet ℤ := by
         cases y with
         | center =>
           change realToBouquet 0 = Bouquet.center
-          simpa using hreal_int 0
+          simpa only [Int.cast_zero] using hreal_int 0
         | pt n r =>
           change realToBouquet ((n : ℝ) + r.val) = Bouquet.pt n r
           have hfl : ⌊(n : ℝ) + r.val⌋ = n :=
@@ -1902,7 +1903,7 @@ private lemma cwMap1_continuousOn_symm (c : Bool) :
         · rintro ⟨⟨r, hr⟩, hW⟩
           by_cases ht : 0 < t.val ∧ t.val < 1
           · rw [loop_of_mem_Ioo ht.1 ht.2] at hW
-            exact ⟨ht, by simpa [cwMap1] using hW⟩
+            exact ⟨ht, by simpa only [cwMap1, Fin.isValue, PartialEquiv.coe_symm_mk] using hW⟩
           · rw [loop_of_not_mem_Ioo ht] at hr; exact nomatch hr
         · rintro ⟨⟨h0, h1⟩, hW⟩
           rw [loop_of_mem_Ioo h0 h1]
@@ -2100,12 +2101,12 @@ theorem cwComplexSpace : CWComplexSpace Tadpole := by
       rw [isClosed_iff]
       constructor
       · have hcl : IsClosed (F ∩ range loop) := by
-          simpa [mapCell, cwMap1_closedBall_false] using hF 1 false
+          simpa only [cwMap1_closedBall_false, mapCell] using hF 1 false
         have hpre : loop ⁻¹' (F ∩ range loop) = loop ⁻¹' F := by ext t; simp only [preimage_inter,
             preimage_range, subset_univ, inf_of_le_left, mem_preimage]
         rw [← hpre]; exact hcl.preimage continuous_loop
       · have hcl : IsClosed (F ∩ range stem) := by
-          simpa [mapCell, cwMap1_closedBall_true] using hF 1 true
+          simpa only [cwMap1_closedBall_true, mapCell] using hF 1 true
         have hpre : stem ⁻¹' (F ∩ range stem) = stem ⁻¹' F := by ext t; simp only [preimage_inter,
             preimage_range, subset_univ, inf_of_le_left, mem_preimage]
         rw [← hpre]; exact hcl.preimage continuous_stem)
@@ -2162,7 +2163,7 @@ private lemma continuous_embedFigureEight : Continuous embedFigureEight := by
       · have h0 : t = 0 := Subtype.ext (le_antisymm (not_lt.mp ht) t.property.1)
         subst h0
         have hzero : (⟨((0 : I) : ℝ) / 2, by norm_num, by norm_num⟩ : I) = 0 :=
-          Subtype.ext (by simp)
+          Subtype.ext (by simp only [Icc.coe_zero, zero_div])
         rw [stem_zero, hzero, Bouquet.petal_zero]; rfl
     rw [hfun]
     exact (Bouquet.continuous_petal true).comp
@@ -2392,25 +2393,31 @@ theorem admitsHSpaceStructure : AdmitsHSpaceStructure Tadpole := by
       toContinuousMap := retractHomotopy.toContinuousMap
       map_zero_left := fun x ↦ by
         have hb : toCircle branch = 1 := rfl
-        simp [hmul, hb]
+        simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_zero, ContinuousMap.comp_apply, ContinuousMap.prod_eval,
+            ContinuousMap.const_apply, ContinuousMap.id_apply, ContinuousMap.coe_mk, hb, one_mul,
+            hmul]
       map_one_left := fun x ↦ retractHomotopy.map_one_left x
       prop' := fun s x hx ↦ by
         rw [mem_singleton_iff] at hx; subst hx
         have hb : toCircle branch = 1 := rfl
         change branch = hmul (branch, branch)
-        simpa [hmul, hb] using hbranch.symm
+        simpa only [ContinuousMap.coe_mk, hb, mul_one, hmul] using hbranch.symm
     }
     hmulE := {
       toContinuousMap := retractHomotopy.toContinuousMap
       map_zero_left := fun x ↦ by
         have hb : toCircle branch = 1 := rfl
-        simp [hmul, hb]
+        simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_zero, ContinuousMap.comp_apply, ContinuousMap.prod_eval,
+            ContinuousMap.id_apply, ContinuousMap.const_apply, ContinuousMap.coe_mk, hb, mul_one,
+            hmul]
       map_one_left := fun x ↦ retractHomotopy.map_one_left x
       prop' := fun s x hx ↦ by
         rw [mem_singleton_iff] at hx; subst hx
         have hb : toCircle branch = 1 := rfl
         change branch = hmul (branch, branch)
-        simpa [hmul, hb] using hbranch.symm
+        simpa only [ContinuousMap.coe_mk, hb, mul_one, hmul] using hbranch.symm
     }
   }⟩⟩
 
@@ -2486,7 +2493,8 @@ theorem eulerCharacteristicZeroSpace : EulerCharacteristicZeroSpace Tadpole := b
       rw [LinearEquiv.finrank_eq (singularHomologyCircleEquiv ℚ).1, Module.finrank_self]
     have h1 : Module.finrank ℚ (SingularHomology ℚ Circle 1) = 1 := by
       rw [LinearEquiv.finrank_eq (singularHomologyCircleEquiv ℚ).2.1, Module.finrank_self]
-    simp [Finset.sum_range_succ, h0, h1]
+    simp only [Int.reduceNeg, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
+        pow_zero, h0, Nat.cast_one, mul_one, pow_one, h1, add_neg_cancel]
 
 end Tadpole
 
@@ -2760,7 +2768,7 @@ private lemma isQuotientCoveringMap_proj_disjoint (p : TadpoleCover) :
     · rw [Set.disjoint_left]
       rintro q hq1 ⟨p', hp', rfl⟩
       let k : ℤ := Multiplicative.toAdd g
-      have hk : k ≠ 0 := fun h ↦ hg (by simpa [k] using h)
+      have hk : k ≠ 0 := fun h ↦ hg (by simpa only [toAdd_eq_zero, k] using h)
       have hk1 : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast Int.one_le_abs hk
       cases p' with
       | linePt x =>
@@ -2843,7 +2851,7 @@ private lemma isQuotientCoveringMap_proj_disjoint (p : TadpoleCover) :
       obtain ⟨y₁, ⟨hy1a, hy1b⟩, rfl⟩ := hq
       obtain ⟨_, ⟨y₂, ⟨hy2a, hy2b⟩, rfl⟩, hEq⟩ := hqg
       let k : ℤ := Multiplicative.toAdd g
-      have hk : k ≠ 0 := fun h ↦ hg (by simpa [k] using h)
+      have hk : k ≠ 0 := fun h ↦ hg (by simpa only [toAdd_eq_zero, k] using h)
       have hval : (k : ℝ) + y₂ = y₁ := linePt.injEq .. |>.mp hEq
       have habs : |(k : ℝ)| < 1 := abs_lt.mpr ⟨by linarith, by linarith⟩
       have hk1 : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast Int.one_le_abs hk
@@ -2855,7 +2863,7 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap proj (Multiplicative 
   refine
     { surjective := fun y ↦ by
         cases y with
-        | branch => exact ⟨linePt 0, by simpa using proj_linePt_int 0⟩
+        | branch => exact ⟨linePt 0, by simpa only [Int.cast_zero] using proj_linePt_int 0⟩
         | loopPt r =>
           refine ⟨linePt r.val, ?_⟩
           have hI := proj_linePt_I ⟨r.val, r.property.1.le, r.property.2.le⟩
@@ -3122,7 +3130,7 @@ theorem finitelyGeneratedFundamentalGroupSpace :
     ⟨(FreeGroup.of PUnit.unit) ^ (Multiplicative.toAdd g), by
       rw [map_zpow, hf0]
       change Multiplicative.ofAdd (Multiplicative.toAdd g • (1 : ℤ)) = g
-      simp⟩
+      simp only [Int.zsmul_eq_mul, mul_one, ofAdd_toAdd]⟩
   have : Group.FG (Multiplicative ℤ) := Group.fg_of_surjective (f := f) hf
   exact Group.fg_of_surjective (f := (fundamentalGroupMulEquivAt x).symm.toMonoidHom)
     (fundamentalGroupMulEquivAt x).symm.surjective
@@ -3135,7 +3143,8 @@ theorem torsionFreeFundamentalGroupSpace : TorsionFreeFundamentalGroupSpace Tadp
   have hpow : (e g) ^ n = 1 := by rw [← map_pow, hgn, map_one]
   have hmul : (n : ℤ) * Multiplicative.toAdd (e g) = 0 := by
     have h1 : Multiplicative.toAdd ((e g) ^ n) = 0 := by rw [hpow]; rfl
-    simpa [toAdd_pow] using h1
+    simpa only [mul_eq_zero, Int.natCast_eq_zero, toAdd_eq_zero, EmbeddingLike.map_eq_one_iff,
+        toAdd_pow, Int.nsmul_eq_mul] using h1
   have h0 : Multiplicative.toAdd (e g) = 0 :=
     (mul_eq_zero.mp hmul).resolve_left (Nat.cast_ne_zero.mpr hn)
   exact Multiplicative.toAdd.injective (by simpa using h0)
@@ -3458,7 +3467,9 @@ private lemma singularHomology_compl_branch_one_subsingleton :
             · nlinarith [q.1.property.1, q.2.property.1],
           by nlinarith [q.1.property.1, q.1.property.2, q.2.property.2]⟩,
           Continuous.subtype_mk (by fun_prop) _⟩
-        map_zero_left := fun x ↦ by ext; simp [p1]
+        map_zero_left := fun x ↦ by ext; simp only [Icc.coe_zero, sub_zero, mul_one, zero_mul,
+            add_zero, Ioc.mk_one, ContinuousMap.const_one, ContinuousMap.comp_const,
+            ContinuousMap.one_apply, Ioc.coe_one, p1]
         map_one_left := fun x ↦ by ext; simp only [Icc.coe_one, sub_self, mul_one, one_mul,
             zero_add, ContinuousMap.id_apply]
       }⟩
@@ -3563,7 +3574,8 @@ theorem homeo_fixes_branch (h : Tadpole ≃ₜ Tadpole) : h branch = branch := b
     have hc0 : singularHomologyMap ℤ incl 1 c = 0 := Subsingleton.elim _ _
     have h1 : c = 0 := by
       have := congrArg (fun f : SingularHomology ℤ Circle 1 ⟶ _ ↦ f c) hmap
-      simpa [hc0] using this.symm
+      simpa only [ModuleCat.hom_id, LinearMap.id_coe, id_eq, ModuleCat.hom_comp,
+          LinearMap.coe_comp, Function.comp_apply, hc0, map_zero] using this.symm
     have hne : eC c = 1 := eC.apply_symm_apply 1
     rw [h1, map_zero] at hne
     exact zero_ne_one hne
@@ -3828,7 +3840,7 @@ theorem finitelyManyOrbitsSpace : FinitelyManyOrbitsSpace Tadpole := by
   | branch => exact ⟨branch, by simp, Homeomorph.refl _, rfl⟩
   | loopPt r =>
     let φ := Bouquet.intervalMidHomeo r
-    refine ⟨loopMid, by simp,
+    refine ⟨loopMid, by simp only [mem_insert_iff, mem_singleton_iff, true_or, or_true],
       loopRadialHomeo φ (Bouquet.intervalMidHomeo_zero r) (Bouquet.intervalMidHomeo_one r), ?_⟩
     change loop (φ ⟨1 / 2, by norm_num, by norm_num⟩) = loopPt r
     rw [Bouquet.intervalMidHomeo_half r,

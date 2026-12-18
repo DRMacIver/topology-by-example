@@ -2,13 +2,13 @@ id: TBE-J-00005
 slug: metrizable-dimension-gap
 title: "Metrizable Spaces with ind(X) = 0 and Arbitrary Finite dim(X) = Ind(X) = n"
 short_title: "Metrizable spaces with arbitrary dimension gap"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Dimension Theory"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Lucas Wiman"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6"
 contributors:
   - name: "Lucas Wiman"
     github: "lucaswiman"
@@ -70,6 +70,10 @@ novelty_note: >-
   $\dim(X) - \operatorname{ind}(X) > 1$ was located in our literature checks; as
   always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00005-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

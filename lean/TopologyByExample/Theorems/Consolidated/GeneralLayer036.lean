@@ -53,7 +53,9 @@ theorem exists_continuous_interpolant {X : Type*} [TopologicalSpace X] [PathConn
   let a (k : ℤ) := s k.toNat
   let p (k : ℤ) : Path (a k) (a (k + 1)) := PathConnectedSpace.somePath _ _
   let h (x : ℝ) := (p ⌊x⌋).extend (x - (⌊x⌋ : ℝ))
-  have h_int (k : ℤ) : h k = a k := by simp [h]
+  have h_int (k : ℤ) : h k = a k := by simp only [Int.self_sub_floor, Int.fract_intCast, mem_Icc,
+      Std.le_refl, zero_le_one, and_self, Path.extend_apply, Icc.mk_zero, Path.source,
+      Int.floor_intCast, h]
   refine ⟨h, ?_, fun n => by simpa [a] using h_int (n : ℤ)⟩
   let C (k : ℤ) := Icc (k : ℝ) (k + 1)
   have hfin : LocallyFinite C := locallyFinite_Icc_of_tendsto tendsto_intCast_atTop_atTop
@@ -68,7 +70,8 @@ theorem exists_continuous_interpolant {X : Type*} [TopologicalSpace X] [PathConn
       exact congrArg (fun k : ℤ => (p k).extend (x - k)) hk
     · change h ((k : ℝ) + 1) = (p k).extend ((k + 1 : ℝ) - k)
       rw [show ((k : ℝ) + 1) = (↑(k + 1 : ℤ) : ℝ) by push_cast; rfl, h_int]
-      simp
+      simp only [Int.cast_add, Int.cast_one, add_sub_cancel_left, mem_Icc, zero_le_one,
+          Std.le_refl, and_self, Path.extend_apply, Icc.mk_one, Path.target]
   · exact eq_univ_of_forall fun x =>
       mem_iUnion.mpr ⟨⌊x⌋, Int.floor_le x, (Int.lt_floor_add_one x).le⟩
 
@@ -355,7 +358,7 @@ private theorem test_exists [PolishSpace H] :
   let a (n k : ℕ) := if z k ∈ U n then z k else 1
   let φ : F →* H := FreeGroup.lift fun i : ℕ × ℕ => a i.1 i.2
   have he (n k : ℕ) : φ (g n k) = a n k := by
-    simp [φ, g]
+    simp only [g, FreeGroup.lift_apply_of, φ]
   have ha : Antitone U := antitone_nat_of_succ_le fun n => (hstep n (A n)).2.1
   have ht : Test φ U := by
     refine ⟨fun n => (A n).one, ha, fun n => (A n).inv,
@@ -371,7 +374,7 @@ private theorem test_exists [PolishSpace H] :
     unfold a
     split
     · exact (hstep j (A j)).2.2.2 k hk x hx
-    simp [ha (Nat.le_succ j) hx]
+    simp only [one_mul, inv_one, mul_one, ha (Nat.le_succ j) hx, and_self]
   refine ⟨φ, U, ht, rfl, ⟨?_⟩, ?_⟩
   · intro S
     constructor
@@ -469,7 +472,8 @@ def closedExtend (f : C → Z) (V : Set C) : Set Z :=
 theorem preimage_closedExtend {f : C → Z} (hf : Injective f) (V : Set C) :
     f ⁻¹' closedExtend f V = V := by
   ext c
-  simp [closedExtend, hf.mem_set_image]
+  simp only [closedExtend, preimage_union, preimage_compl, preimage_range, compl_univ,
+      empty_subset, sup_of_le_left, mem_preimage, hf.mem_set_image]
 
 /-- Extension along an injective map is injective. -/
 theorem closedExtend_injective {f : C → Z} (hf : Injective f) : Injective (closedExtend f) :=
@@ -481,7 +485,7 @@ theorem closedExtend_eq_univ_iff {f : C → Z} (hf : Injective f) {V : Set C} :
   refine ⟨fun h => ?_, fun h => ?_⟩
   · rw [← preimage_closedExtend hf V, h, preimage_univ]
   · subst h
-    simp [closedExtend]
+    simp only [closedExtend, image_univ, sup_compl_eq_top, top_eq_univ]
 
 variable [TopologicalSpace C] [TopologicalSpace Z]
 
@@ -493,9 +497,10 @@ theorem isOpen_closedExtend {f : C → Z} (hf : IsClosedEmbedding f) {V : Set C}
     ext z
     by_cases hz : z ∈ range f
     · obtain ⟨c, rfl⟩ := hz
-      simp [closedExtend, hf.injective.mem_set_image]
+      simp only [closedExtend, mem_union, hf.injective.mem_set_image, mem_preimage, mem_compl_iff,
+          mem_range, exists_apply_eq_apply, not_true_eq_false, or_false]
     · have : z ∉ f '' (f ⁻¹' W) := fun h => hz (image_subset_range _ _ h)
-      simp [closedExtend, hz, this]
+      simp only [closedExtend, mem_union, this, mem_compl_iff, hz, not_false_eq_true, or_true]
   rw [this]
   exact hW.union hf.isClosed_range.isOpen_compl
 
@@ -673,7 +678,9 @@ private theorem split [PolishSpace X] {s : Set X} (hs : IsClosed s) :
     rw [← e.induced_symm]
     exact e.symm.polishSpace_induced
   · rw [isOpen_coinduced, isOpen_sum_iff]
-    simp [preimage_preimage, e]
+    simp only [preimage_preimage, Equiv.Set.sumCompl_apply_inl, Subtype.coe_preimage_self,
+        isOpen_univ, Equiv.Set.sumCompl_apply_inr, Subtype.preimage_coe_compl', isOpen_empty,
+        and_self, e]
   intro f v hf hfs
   let := v
   rw [continuous_def]
@@ -985,8 +992,9 @@ private theorem boundary_value (f : Finset (Fin n) → G → ZMod 2)
   apply sum_congr rfl
   intro i _
   by_cases he : I.erase i = ∅
-  · simp [he, value, boundary, CharTwo.add_self_eq_zero]
-  · simp [value, he]
+  · simp only [value, he, ↓reduceIte, CharTwo.add_self_eq_zero, boundary, notMem_empty,
+      not_false_eq_true, erase_eq_of_notMem, sum_empty]
+  · simp only [value, he, ↓reduceIte]
 
 omit hG in
 private theorem value_mul (g : G) (f : Finset (Fin n) → G → ZMod 2)
@@ -1033,19 +1041,20 @@ private theorem parity_spec (g : G)
         omega
     rw [parity_eq, parity_eq a c g I (x * g), repeat_mul hG, he]
     by_cases hv : value a (parity a c g) I x = 0
-    · simp [hv]
+    · simp only [hv, ite_self, add_zero, ne_eq, not_true_eq_false, IsEmpty.forall_iff, and_self]
     have hd : I.card ≤ d := by
       by_cases hn : I = ∅
-      · simp [hn]
+      · simp only [hn, card_empty, zero_le]
       · exact le_trans (Nat.le_add_left _ _) (bound x hv hn)
     rcases lt_or_gt_of_ne (h I hd x) with hl | hl
     · rw [ite_eq_left hl, ite_eq_right (not_lt_of_ge hl.le), add_zero]
       refine ⟨rfl, fun _ => ?_⟩
       by_cases hn : I = ∅
-      · simpa [hn] using least_lt a c I x
+      · simpa only [hn, card_empty, add_zero] using least_lt a c I x
       · have hb := bound (x * g) (he.symm ▸ hv : value a (parity a c g) I (x * g) ≠ 0) hn
         omega
-    · simp [hl, not_lt_of_ge hl.le]
+    · simp only [not_lt_of_ge hl.le, ↓reduceIte, hl, zero_add, ne_eq, not_true_eq_false,
+        IsEmpty.forall_iff, and_self]
 
 omit hG in
 private theorem path (I : Finset (Fin n)) :
@@ -1073,17 +1082,20 @@ private theorem reindex (f : Finset (Fin n) → G → ZMod 2)
   let Q (L : Finset (Fin n)) (i : Fin n) :=
     f L ((∏ j ∈ L, t j) * t i) + f L ((∏ j ∈ L, t j) * t i * a i)
   let R := (univ ×ˢ univ).filter fun p : Finset (Fin n) × Fin n => p.2 ∈ p.1
-  have h (p : Finset (Fin n) × Fin n) : p ∈ R ↔ p.1 ∈ univ ∧ p.2 ∈ p.1 := by simp [R]
+  have h (p : Finset (Fin n) × Fin n) : p ∈ R ↔ p.1 ∈ univ ∧ p.2 ∈ p.1 := by simp only [
+      univ_product_univ, mem_filter, mem_univ, true_and, R]
   let S := (univ ×ˢ univ).filter fun p : Finset (Fin n) × Fin n => p.2 ∉ p.1
   have k (p : Finset (Fin n) × Fin n) : p ∈ S ↔ p.1 ∈ univ ∧ p.2 ∈ univ \ p.1 := by
-    simp [S]
+    simp only [univ_product_univ, mem_filter, mem_univ, true_and, mem_sdiff, S]
   calc
     _ = ∑ p ∈ R, P p.1 p.2 := (sum_finset_product' R univ id h (f := P)).symm
     _ = ∑ p ∈ S, Q p.1 p.2 := by
       refine sum_bij' (fun p _ => (p.1.erase p.2, p.2))
         (fun p _ => (insert p.2 p.1, p.2)) ?_ ?_ ?_ ?_ ?_
-      · simp [S]
-      · simp [R]
+      · simp only [univ_product_univ, mem_filter, mem_univ, mem_erase, ne_eq, not_true_eq_false,
+          false_and, not_false_eq_true, and_self, implies_true, S]
+      · simp only [univ_product_univ, mem_filter, mem_univ, mem_insert, true_or, and_self,
+          implies_true, R]
       · rintro ⟨I, i⟩ hi
         simp only [insert_erase ((h _).mp hi).2]
       · rintro ⟨L, i⟩ hi
@@ -1097,7 +1109,7 @@ private theorem reindex (f : Finset (Fin n) → G → ZMod 2)
       intro L _
       apply sum_subset sdiff_subset
       intro i hi hni
-      have hm : i ∈ L := by simpa [hi] using hni
+      have hm : i ∈ L := by simpa only [mem_sdiff, hi, true_and, Decidable.not_not] using hni
       dsimp only [Q]
       rw [hf _ _ _ hm, CharTwo.add_self_eq_zero]
 
@@ -1191,7 +1203,7 @@ def levelSet [DecidableEq W] [Fintype W] (h k : ℕ) (f : W → W) : Finset W :=
 
 lemma mem_levelSet [DecidableEq W] [Fintype W] {h k : ℕ} {f : W → W} {z : W} :
     z ∈ levelSet h k f ↔ ∃ t : Fin h → W × Bool, tupleLevel t ≤ k ∧ tupleSum f t = z := by
-  simp [levelSet]
+  simp only [levelSet, mem_image, mem_filter, mem_univ, true_and]
 
 /-- Transport of the level sets along an additive equivalence. -/
 lemma card_levelSet_transport {V : Type*} [AddCommGroup V] [DecidableEq W] [Fintype W]
@@ -1285,7 +1297,7 @@ lemma stepMap_snd_eq_zero (hp : ∀ τ, (p τ).Prime ∧ h < p τ) (t : Fin h �
     unfold pairCount
     congr 1
     ext i
-    simp [hs, τ, Prod.ext_iff]
+    simp only [hs, mem_filter, mem_univ, true_and, Prod.ext_iff, τ]
   have hαβ : #s = pairCount τ v true + pairCount τ v false := by
     unfold pairCount
     rw [← card_union_of_disjoint]
@@ -1296,7 +1308,7 @@ lemma stepMap_snd_eq_zero (hp : ∀ τ, (p τ).Prime ∧ h < p τ) (t : Fin h �
     · rw [disjoint_filter]
       intro i _ h1 h2
       rw [h1] at h2
-      simp at h2
+      simp only [Prod.mk.injEq, Bool.true_eq_false, and_false] at h2
   have hpos : 0 < #s := card_pos.2 ⟨i₀, hi₀⟩
   have hle : #s ≤ h := (card_le_univ s).trans (by simp)
   have hcop : Nat.Coprime (#s) (p τ) :=
@@ -1359,9 +1371,9 @@ lemma card_coord_eq_zero [Fintype W] [∀ σ, NeZero (p σ)] (τ : Fin h → W �
           simp only [Function.update_idem]
           ext σ
           by_cases hσ : σ = τ
-          · subst hσ; simp [hm]
-          · simp [Function.update_of_ne hσ]
-        · simp
+          · subst hσ; simp only [Function.update_self, hm]
+          · simp only [Function.update_of_ne hσ]
+        · simp only [Function.update_self]
       right_inv := by
         intro m
         simp }
@@ -1389,7 +1401,7 @@ theorem exists_small_levelSet (h : ℕ) (hh : 0 < h) (k : ℕ) :
       have : (univ.image fun i ↦ (t i).1).Nonempty := (univ_nonempty_iff.2 ⟨⟨0, hh⟩⟩).image _
       have := this.card_pos
       omega
-    simp [this]
+    simp only [this, card_empty, zero_mul, Order.lt_one_iff]
   | succ k ih =>
     intro K
     obtain ⟨q, hq, f, hf⟩ := ih (2 * K)
@@ -1442,7 +1454,7 @@ theorem exists_small_levelSet (h : ℕ) (hh : 0 < h) (k : ℕ) :
       (t := fun τ : ι ↦ (univ : Finset (ZMod q)) ×ˢ (univ.filter fun m : Mt ↦ m τ = 0))
     simp only [card_product, card_univ, ZMod.card] at hcard hu hb
     have hMcard : Fintype.card Mt = ∏ τ, p τ := by
-      simp [Mt, Fintype.card_pi, ZMod.card]
+      simp only [Fintype.card_pi, ZMod.card, Mt]
     -- each coordinate hyperplane is small
     have hsmall : ∀ τ : ι, #(univ.filter fun m : Mt ↦ m τ = 0) * (2 * K * N) < Fintype.card Mt := by
       intro τ
@@ -1457,7 +1469,7 @@ theorem exists_small_levelSet (h : ℕ) (hh : 0 < h) (k : ℕ) :
     have hsumsmall :
         (∑ τ : ι, #(univ.filter fun m : Mt ↦ m τ = 0)) * (2 * K) ≤ Fintype.card Mt := by
       by_cases hK : K = 0
-      · simp [hK]
+      · simp only [hK, mul_zero, zero_le]
       have hNpos : 0 < N := Fintype.card_pos
       have : (∑ τ : ι, #(univ.filter fun m : Mt ↦ m τ = 0)) * (2 * K) * N ≤
           Fintype.card Mt * N := by
@@ -1465,7 +1477,8 @@ theorem exists_small_levelSet (h : ℕ) (hh : 0 < h) (k : ℕ) :
         calc ∑ τ : ι, #(univ.filter fun m : Mt ↦ m τ = 0) * (2 * K) * N
             ≤ ∑ _τ : ι, Fintype.card Mt := sum_le_sum fun τ _ ↦ by
               have := hsmall τ; rw [mul_assoc]; omega
-          _ = Fintype.card Mt * N := by simp [N, mul_comm]
+          _ = Fintype.card Mt * N := by simp only [sum_const, card_univ, Nat.nsmul_eq_mul,
+              mul_comm, N]
       exact Nat.le_of_mul_le_mul_right this hNpos
     rw [hMcard] at hsumsmall
     have hprod : Fintype.card Mt = ∏ τ, p τ := hMcard
@@ -1550,11 +1563,13 @@ def project (J : Finset I) : FreeGroup I →* FreeGroup J := by
 
 /-- Projection preserves a generator inside the chosen alphabet. -/
 theorem project_of_mem {J : Finset I} {i : I} (hi : i ∈ J) :
-    project J (FreeGroup.of i) = FreeGroup.of ⟨i, hi⟩ := by simp [project, hi]
+    project J (FreeGroup.of i) = FreeGroup.of ⟨i, hi⟩ := by simp only [project,
+        FreeGroup.lift_apply_of, hi, ↓reduceDIte]
 
 /-- Projection sends a generator outside the chosen alphabet to the identity. -/
 theorem project_of_notMem {J : Finset I} {i : I} (hi : i ∉ J) :
-    project J (FreeGroup.of i) = 1 := by simp [project, hi]
+    project J (FreeGroup.of i) = 1 := by simp only [project, FreeGroup.lift_apply_of, hi,
+        ↓reduceDIte]
 
 /-- Including a word over a finite alphabet is a section of the corresponding projection. -/
 theorem project_include (J : Finset I) (w : FreeGroup J) :
@@ -1562,7 +1577,8 @@ theorem project_include (J : Finset I) (w : FreeGroup J) :
   have h : (project J).comp (FreeGroup.map Subtype.val) = MonoidHom.id _ := by
     apply FreeGroup.ext_hom
     intro j
-    simp [project, j.prop]
+    simp only [project, MonoidHom.coe_comp, Function.comp_apply, FreeGroup.map.of,
+        FreeGroup.lift_apply_of, j.prop, ↓reduceDIte, Subtype.coe_eta, MonoidHom.id_apply]
   exact congr($(h) w)
 
 /-- Agreement after projection onto a larger alphabet implies agreement on a smaller one. -/
@@ -1573,9 +1589,11 @@ theorem project_eq_of_subset {J K : Finset I} (hJK : J ⊆ K) {x y : FreeGroup I
     apply FreeGroup.ext_hom
     intro i
     by_cases hi : i ∈ K
-    · simp [q, project, hi]
+    · simp only [project, FreeGroup.lift_apply_of, MonoidHom.coe_comp, Function.comp_apply, hi,
+        ↓reduceDIte, q]
     · have hj : i ∉ J := fun hj => hi (hJK hj)
-      simp [project, hi, hj]
+      simp only [project, MonoidHom.coe_comp, Function.comp_apply, FreeGroup.lift_apply_of, hi,
+          ↓reduceDIte, map_one, hj]
   simpa only [← hfac, MonoidHom.comp_apply] using congrArg q h
 
 private theorem eventually_retained (w : FreeGroup I) :

@@ -85,7 +85,7 @@ private theorem exists_cantor_surjection_of_closed_isGδ_cantorCube {ι : Type u
     have hCopen : ∀ a : ⋂₀ U, IsOpen (C a) := by
       intro a
       have hEq : C a = ⋂ i ∈ F a.val a.property, (fun b : ι → Bool ↦ b i) ⁻¹' {a.val i} := by
-        ext b; simp [C]
+        ext b; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, C]
       rw [hEq]
       exact isOpen_biInter_finset fun i _ ↦ (isOpen_discrete _).preimage (continuous_apply i)
     have hcov : (⋂₀ U) ⊆ ⋃ a : ⋂₀ U, C a := fun a ha ↦
@@ -259,12 +259,12 @@ private theorem exists_open_ordConnected_subset {K : Type*} [tK : TopologicalSpa
       intro z hz
       rcases hs with ⟨a, rfl | rfl⟩
       · refine ⟨{a}, ∅, ?_, ?_, ?_⟩
-        · intro a' ha'; simpa [Finset.mem_singleton.1 ha'] using hz
+        · intro a' ha'; simpa only [Finset.mem_singleton.1 ha', mem_Ioi] using hz
         · intro b hb; exact False.elim (Finset.notMem_empty b hb)
         · intro w hw; exact (mem_iInter₂.1 hw.1) a (Finset.mem_singleton_self a)
       · refine ⟨∅, {a}, ?_, ?_, ?_⟩
         · intro a' ha'; exact False.elim (Finset.notMem_empty a' ha')
-        · intro b hb; simpa [Finset.mem_singleton.1 hb] using hz
+        · intro b hb; simpa only [Finset.mem_singleton.1 hb, mem_Iio] using hz
         · intro w hw; exact (mem_iInter₂.1 hw.2) a (Finset.mem_singleton_self a)
     | univ =>
       intro z _
@@ -587,16 +587,17 @@ private theorem uncountable_nonisolated_jumps_of_separable_not_metrizable {X : T
           refine ⟨Ioi u, Or.inl (Or.inl (Or.inr ⟨u, huE, rfl⟩)), hux, ?_⟩
           intro z hz
           refine hABU ⟨mem_iInter₂.2 fun a ha ↦ lt_of_le_of_lt (huA a ha) hz, ?_⟩
-          simp [hBne]
+          simp only [hBne, Finset.notMem_empty, iInter_of_empty, iInter_univ, mem_univ]
         · rw [Finset.not_nonempty_iff_eq_empty] at hAne
           obtain ⟨v, hvE, hxv, hvB⟩ := hright hBne
           refine ⟨Iio v, Or.inl (Or.inr ⟨v, hvE, rfl⟩), hxv, ?_⟩
           intro z hz
           refine hABU ⟨?_, mem_iInter₂.2 fun b hb ↦ lt_of_lt_of_le hz (hvB b hb)⟩
-          simp [hAne]
+          simp only [hAne, Finset.notMem_empty, iInter_of_empty, iInter_univ, mem_univ]
         · rw [Finset.not_nonempty_iff_eq_empty] at hAne hBne
           refine ⟨Set.univ, Or.inr rfl, trivial, fun z _ ↦ hABU ?_⟩
-          simp [hAne, hBne]
+          simp only [hAne, Finset.notMem_empty, iInter_of_empty, iInter_univ, hBne, Std.le_refl,
+              inf_of_le_left, mem_univ]
     have : SecondCountableTopology X := ⟨⟨B, hBcnt, hBbasis.eq_generateFrom⟩⟩
     exact hnm (TopologicalSpace.metrizableSpace_of_t3_secondCountable X)
   -- Step 3: Removing jumps with an isolated endpoint removes only countably many jumps.
@@ -661,7 +662,8 @@ private theorem exists_countable_nhds_basis_of_compact_t2_countable {Y : Type v}
   choose V hVo hy₀V hVsep using hsep
   let U : ℕ → Set Y := fun n ↦ W ∩ ⋂ k ≤ n, V k
   have hUo : ∀ n, IsOpen (U n) := fun n ↦ by
-    have hEq : (⋂ k ≤ n, V k) = ⋂ k ∈ Finset.range (n + 1), V k := by ext z; simp
+    have hEq : (⋂ k ≤ n, V k) = ⋂ k ∈ Finset.range (n + 1), V k := by ext z; simp only [mem_iInter,
+        Finset.mem_range, Order.lt_add_one_iff]
     exact hWo.inter (hEq ▸ isOpen_biInter_finset fun k _ ↦ hVo k)
   have hy₀U : ∀ n, y₀ ∈ U n := fun n ↦ ⟨hy₀W, mem_iInter₂.2 fun k _ ↦ hy₀V k⟩
   have hUanti : ∀ n, U (n + 1) ⊆ U n := fun n z hz ↦
@@ -719,14 +721,15 @@ private theorem exists_isolated_seq_tendsto_of_compact_t2_countable_infinite {Y 
   let S : Set Y := {z : Y | ¬IsOpen ({z} : Set Y)}
   have hSclosed : IsClosed S := by
     rw [← isOpen_compl_iff]
-    have hEq : Sᶜ = ⋃ z ∈ Sᶜ, ({z} : Set Y) := by ext y; simp
+    have hEq : Sᶜ = ⋃ z ∈ Sᶜ, ({z} : Set Y) := by ext y; simp only [mem_compl_iff, mem_iUnion,
+        mem_singleton_iff, exists_prop, exists_eq_right']
     rw [hEq]
     exact isOpen_biUnion fun z hz ↦ not_not.1 hz
   have hSne : S.Nonempty := by
     by_contra hemp
     rw [not_nonempty_iff_eq_empty] at hemp
     have : DiscreteTopology Y := discreteTopology_iff_forall_isOpen.2 fun s ↦ by
-      have : s = ⋃ z ∈ s, ({z} : Set Y) := by ext y; simp
+      have : s = ⋃ z ∈ s, ({z} : Set Y) := by ext y; simp only [biUnion_of_singleton]
       rw [this]
       refine isOpen_biUnion fun z _ ↦ ?_
       by_contra hnot
@@ -1185,7 +1188,7 @@ theorem quot_surjective [Nonempty X] : Surjective (quot : X × Y → PointedCone
   | none =>
     refine ⟨(Classical.arbitrary X, y₀), ?_⟩
     change (if h : y₀ = y₀ then apex else of _) = apex
-    simp
+    simp only [↓reduceDIte]
   | some p =>
     refine ⟨(p.1, p.2.val), ?_⟩
     unfold quot
@@ -1257,7 +1260,7 @@ theorem continuous_quot [T1Space Y] : Continuous (quot : X × Y → PointedCone 
   rintro ⟨x, y⟩ hxy
   by_cases hy : y = y₀
   · subst hy
-    have haU : apex ∈ U := by simpa [quot] using hxy
+    have haU : apex ∈ U := by simpa only [mem_preimage, quot, ↓reduceDIte] using hxy
     obtain ⟨V, hVo, hy₀V, hVU⟩ := hUo.2 haU
     refine Filter.mem_of_superset ((isOpen_univ.prod hVo).mem_nhds ⟨trivial, hy₀V⟩) ?_
     rintro ⟨x', y'⟩ ⟨_, hy'V⟩
@@ -1267,7 +1270,7 @@ theorem continuous_quot [T1Space Y] : Continuous (quot : X × Y → PointedCone 
     · exact haU
     · exact hVU (x', ⟨y', h'⟩) hy'V
   · have hmem : (x, (⟨y, hy⟩ : {y : Y // y ≠ y₀})) ∈ of ⁻¹' U := by
-      simpa [quot, hy] using hxy
+      simpa only [ne_eq, mem_preimage, quot, hy, ↓reduceDIte] using hxy
     have hpre : IsOpen (of ⁻¹' U) := hUo.1
     obtain ⟨A, Bsub, hAo, hBo, hxA, hyB, hAB⟩ := isOpen_prod_iff.1 hpre x ⟨y, hy⟩ hmem
     rw [isOpen_induced_iff] at hBo
@@ -1495,7 +1498,7 @@ theorem weightAtMostContinuum [hX : WeightAtMostContinuum X] [hY : WeightAtMostC
         obtain ⟨U₁, hU₁BX, hp1U₁, hU₁A⟩ := hBX.isOpen_iff.1 hAo p.1 hp1A
         rw [isOpen_induced_iff] at hBo
         obtain ⟨B, hBo', hBeq⟩ := hBo
-        have hp2B' : p.2.val ∈ B := by simpa [← hBeq] using hp2B
+        have hp2B' : p.2.val ∈ B := by simpa only [ne_eq, ← hBeq, mem_preimage] using hp2B
         obtain ⟨U₂, hU₂BY, hp2U₂, hU₂B⟩ := hBY.isOpen_iff.1 hBo' p.2.val hp2B'
         refine ⟨of '' (U₁ ×ˢ (Subtype.val ⁻¹' U₂)),
           Or.inl ⟨(U₁, U₂), ⟨hU₁BX, hU₂BY⟩, rfl⟩,

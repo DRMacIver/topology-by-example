@@ -85,22 +85,22 @@ def elementarySet (w : List (G ⊕ Bool)) : Set G :=
 theorem foldl_mul_wordLetter (w : List (G ⊕ Bool)) (x c : G) :
     w.foldl (fun acc t => acc * wordLetter x t) c = c * (w.map (wordLetter x)).prod := by
   induction w generalizing c with
-  | nil => simp
-  | cons t w ih => simp [ih, mul_assoc]
+  | nil => simp only [List.foldl_nil, List.map_nil, List.prod_nil, mul_one]
+  | cons t w ih => simp only [List.foldl_cons, ih, mul_assoc, List.map_cons, List.prod_cons]
 
 theorem evalWord_eq_prod (w : List (G ⊕ Bool)) (x : G) :
     evalWord w x = (w.map (wordLetter x)).prod := by
-  simp [evalWord, foldl_mul_wordLetter]
+  simp only [evalWord, foldl_mul_wordLetter, one_mul]
 
 @[simp] theorem evalWord_nil (x : G) : evalWord [] x = 1 := rfl
 
 @[simp] theorem evalWord_cons (t : G ⊕ Bool) (w : List (G ⊕ Bool)) (x : G) :
     evalWord (t :: w) x = wordLetter x t * evalWord w x := by
-  simp [evalWord_eq_prod]
+  simp only [evalWord_eq_prod, List.map_cons, List.prod_cons]
 
 @[simp] theorem evalWord_append (w₁ w₂ : List (G ⊕ Bool)) (x : G) :
     evalWord (w₁ ++ w₂) x = evalWord w₁ x * evalWord w₂ x := by
-  simp [evalWord_eq_prod]
+  simp only [evalWord_eq_prod, List.map_append, List.prod_append]
 
 @[simp] theorem mem_elementarySet {w : List (G ⊕ Bool)} {x : G} :
     x ∈ elementarySet w ↔ evalWord w x = 1 := Iff.rfl
@@ -224,14 +224,14 @@ theorem continuous_zariskiTopology_mul_mul (a b : G) :
   rintro _ ⟨w, rfl⟩
   have : (fun x => a * x * b) ⁻¹' (elementarySet w)ᶜ = (elementarySet (shiftWord a b w))ᶜ := by
     ext x
-    simp [evalWord_shiftWord]
+    simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_elementarySet, evalWord_shiftWord]
   rw [this]
   exact isOpen_zariskiTopology_compl_elementarySet _
 
 /-- Left translations are continuous for the Zariski topology. -/
 theorem continuous_zariskiTopology_mul_left (a : G) :
     Continuous[zariskiTopology G, zariskiTopology G] (fun x => a * x) := by
-  simpa using continuous_zariskiTopology_mul_mul a (1 : G)
+  simpa only [mul_one] using continuous_zariskiTopology_mul_mul a (1 : G)
 
 /-- Inversion is continuous for the Zariski topology. -/
 theorem continuous_zariskiTopology_inv :
@@ -240,7 +240,8 @@ theorem continuous_zariskiTopology_inv :
   rintro _ ⟨w, rfl⟩
   have : (fun x : G => x⁻¹) ⁻¹' (elementarySet w)ᶜ = (elementarySet (invWord w))ᶜ := by
     ext x
-    simp [evalWord_invWord]
+    simp only [preimage_compl, inv_preimage, mem_compl_iff, mem_inv, mem_elementarySet,
+        evalWord_invWord]
   rw [this]
   exact isOpen_zariskiTopology_compl_elementarySet _
 
@@ -253,8 +254,8 @@ theorem interior_zariskiTopology_preimage_mul_mul (a b : G) (s : Set G) :
   let e : G ≃ₜ G :=
     { toFun := fun x => a * x * b
       invFun := fun x => a⁻¹ * x * b⁻¹
-      left_inv := fun x => by simp [mul_assoc]
-      right_inv := fun x => by simp [mul_assoc]
+      left_inv := fun x => by simp only [mul_assoc, inv_mul_cancel_left, mul_inv_cancel, mul_one]
+      right_inv := fun x => by simp only [mul_assoc, mul_inv_cancel_left, inv_mul_cancel, mul_one]
       continuous_toFun := continuous_zariskiTopology_mul_mul a b
       continuous_invFun := continuous_zariskiTopology_mul_mul a⁻¹ b⁻¹ }
   exact (e.preimage_interior s).symm
@@ -266,7 +267,8 @@ theorem isOpen_zariskiTopology_setOf_conj_ne (a b : G) :
       (elementarySet [Sum.inr true, Sum.inl a, Sum.inr false, Sum.inl b⁻¹])ᶜ := by
     ext x
     have h : evalWord [Sum.inr true, Sum.inl a, Sum.inr false, Sum.inl b⁻¹] x =
-        x * a * x⁻¹ * b⁻¹ := by simp [mul_assoc]
+        x * a * x⁻¹ * b⁻¹ := by simp only [evalWord_cons, wordLetter_inr_true, wordLetter_inl,
+            wordLetter_inr_false, evalWord_nil, mul_one, mul_assoc]
     rw [mem_compl_iff, mem_elementarySet, h, mul_inv_eq_one]
     rfl
   rw [this]
@@ -282,7 +284,9 @@ theorem isOpen_zariskiTopology_setOf_conj_conj_ne (a b c : G) :
     ext x
     have h : evalWord [Sum.inr true, Sum.inl c, Sum.inr false, Sum.inl b, Sum.inr true,
         Sum.inl c⁻¹, Sum.inr false, Sum.inl a⁻¹] x =
-        (x * c * x⁻¹) * b * (x * c * x⁻¹)⁻¹ * a⁻¹ := by simp [mul_assoc]
+        (x * c * x⁻¹) * b * (x * c * x⁻¹)⁻¹ * a⁻¹ := by simp only [evalWord_cons,
+            wordLetter_inr_true, wordLetter_inl, wordLetter_inr_false, evalWord_nil, mul_one,
+            mul_assoc, mul_inv_rev, inv_inv]
     rw [mem_compl_iff, mem_elementarySet, h, mul_inv_eq_one]
     rfl
   rw [this]
@@ -300,7 +304,7 @@ theorem isOpen_zariskiTopology_subgroup {H : Subgroup G} {V : Set G}
   have h₁ : v * k⁻¹ * x ∈ H := hVH hx
   have h₂ : k * v⁻¹ ∈ H := H.mul_mem hk (H.inv_mem (hVH hv))
   have := H.mul_mem h₂ h₁
-  simpa [mul_assoc] using this
+  simpa only [SetLike.mem_coe, mul_assoc, inv_mul_cancel_left, mul_inv_cancel_left] using this
 
 /-- A finite union of closed sets with empty interiors has empty interior. -/
 theorem interior_biUnion_finset_eq_empty {X ι : Type*} [TopologicalSpace X] (s : Finset ι)
@@ -308,7 +312,7 @@ theorem interior_biUnion_finset_eq_empty {X ι : Type*} [TopologicalSpace X] (s 
     interior (⋃ i ∈ s, f i) = ∅ := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, interior_empty]
   | insert i s hi ih =>
     rw [Finset.set_biUnion_insert, interior_union_isClosed_of_interior_empty
       (hc i (Finset.mem_insert_self i s))]
@@ -682,8 +686,10 @@ def stretch (c d : ℝ) (hc : 0 < c) : Motion where
   e := {
     toFun := fun p ↦ (c * p.1 + d, c⁻¹ * p.2)
     invFun := fun p ↦ (c⁻¹ * (p.1 - d), c * p.2)
-    left_inv := by rintro ⟨x, y⟩; simp [hc.ne']
-    right_inv := by rintro ⟨x, y⟩; simp [hc.ne']
+    left_inv := by rintro ⟨x, y⟩; simp only [add_sub_cancel_right, ne_eq, hc.ne',
+        not_false_eq_true, inv_mul_cancel_left₀, mul_inv_cancel_left₀]
+    right_inv := by rintro ⟨x, y⟩; simp only [ne_eq, hc.ne', not_false_eq_true,
+        mul_inv_cancel_left₀, sub_add_cancel, inv_mul_cancel_left₀]
     measurable_toFun := by
       change Measurable (fun p : Plane ↦ (c * p.1 + d, c⁻¹ * p.2))
       fun_prop
@@ -697,7 +703,8 @@ def stretch (c d : ℝ) (hc : 0 < c) : Motion where
         (measurable_const_mul c⁻¹), Real.map_volume_mul_left hc.ne',
         Real.map_volume_mul_left (inv_ne_zero hc.ne'), prod_smul_left, prod_smul_right,
         smul_smul, ← ENNReal.ofReal_mul (abs_nonneg _)]
-      simp [hc.ne']
+      simp only [abs_inv, inv_inv, ne_eq, abs_eq_zero, hc.ne', not_false_eq_true, inv_mul_cancel₀,
+          ENNReal.ofReal_one, one_smul]
     exact ((measurePreserving_add_right (volume : Measure ℝ) d).prod
       (MeasurePreserving.id (volume : Measure ℝ))).comp h
 
@@ -718,7 +725,8 @@ private theorem measurable_choose_piece {ι : Type*} [Countable ι] (i : Plane �
 private theorem split_measure {ι : Type*} [Countable ι] (i : Plane → ι)
     (hi : ∀ k, MeasurableSet (i ⁻¹' {k})) {s : Set Plane} (hs : MeasurableSet s) :
     volume s = ∑' k, volume (i ⁻¹' {k} ∩ s) := by
-  have he : s = ⋃ k, i ⁻¹' {k} ∩ s := by ext x; simp
+  have he : s = ⋃ k, i ⁻¹' {k} ∩ s := by ext x; simp only [mem_iUnion, mem_inter_iff, mem_preimage,
+      mem_singleton_iff, exists_and_right, ↓existsAndEq, true_and]
   conv_lhs => rw [he]
   apply measure_iUnion _ fun k ↦ (hi k).inter hs
   intro k l h
@@ -762,10 +770,10 @@ def paste {ι : Type*} [Countable ι] (i j : Plane → ι)
     change (i x = k ∧ g x ∈ s) ↔ j ((f k).e x) = k ∧ (f k).e x ∈ s
     constructor
     · rintro ⟨hx, h⟩
-      exact ⟨(matchPiece _ _).mp hx, by simpa [g, hx] using h⟩
+      exact ⟨(matchPiece _ _).mp hx, by simpa only [hx, g] using h⟩
     · rintro ⟨hx, h⟩
       have hi' := (matchPiece _ _).mpr hx
-      exact ⟨hi', by simpa [g, hi'] using h⟩
+      exact ⟨hi', by simpa only [hi', g] using h⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1142
 
@@ -831,19 +839,19 @@ lemma inv_z' (g : PlaneMotion) : g⁻¹.z = -((g.r⁻¹ : Circle) : ℂ) * g.z :
 
 lemma coe_r_ne_zero (g : PlaneMotion) : (g.r : ℂ) ≠ 0 := by
   intro h
-  simpa [h] using g.r.norm_coe
+  simpa only [h, norm_zero, zero_ne_one] using g.r.norm_coe
 
 instance : Group PlaneMotion where
   mul_assoc a b c := by
     ext
     · simp; ring
-    · simp [mul_assoc]
+    · simp only [mul_r, mul_assoc, Circle.coe_mul]
   one_mul a := by ext <;> simp
   mul_one a := by ext <;> simp
   inv_mul_cancel a := by
     ext
-    · simp
-    · simp
+    · simp only [mul_z, inv_z, inv_r, Circle.coe_inv, neg_add_cancel, one_z]
+    · simp only [mul_r, inv_r, inv_mul_cancel, Circle.coe_one, one_r]
 
 /-- The product topology of `ℂ × Circle`. -/
 @[implicit_reducible]
@@ -909,7 +917,7 @@ lemma trans_zero : trans 0 = 1 := rfl
 
 lemma trans_nsmul (n : ℕ) (z : ℂ) : trans (n * z) = trans z ^ n := by
   induction n with
-  | zero => simp [trans_zero]
+  | zero => simp only [CharP.cast_eq_zero, zero_mul, trans_zero, pow_zero]
   | succ n ih => rw [pow_succ, ← ih, ← trans_add]; push_cast; ring_nf
 
 lemma rot_mul_trans_mul_rot_inv (r : Circle) (z : ℂ) :
@@ -963,7 +971,7 @@ private lemma misses_stage {X : Type*} {F : ℕ → Set X} (hd : Antitone F) (s 
     (hs : s.Finite) (h : ∀ x ∈ s, x ∉ ⋂ n, F n) : ∃ n, Disjoint s (F n) := by
   classical
   induction s, hs using Set.Finite.induction_on with
-  | empty => exact ⟨0, by simp⟩
+  | empty => exact ⟨0, by simp only [empty_disjoint]⟩
   | @insert a s ha hs ih =>
     obtain ⟨m, hm⟩ := ih (fun x hx ↦ h x (mem_insert_of_mem _ hx))
     obtain ⟨n, hn⟩ := not_forall.mp (fun hall ↦ h a (mem_insert _ _) (mem_iInter.mpr hall))
@@ -1150,7 +1158,7 @@ theorem common_closed {X : Type*} (t mu : TopologicalSpace X)
     (common : ∀ U : Set X, (@IsOpen X t U ∧ @IsOpen X mu U) ↔ (U = ∅ ∨ Uᶜ.Finite))
     (D : Set X) (ht : @IsClosed X t D) (hm : @IsClosed X mu D) :
     D = univ ∨ D.Finite := by
-  simpa using (common Dᶜ).mp ⟨ht.isOpen_compl, hm.isOpen_compl⟩
+  simpa only [compl_empty_iff, compl_compl] using (common Dᶜ).mp ⟨ht.isOpen_compl, hm.isOpen_compl⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1298.Minimal
 
@@ -1577,18 +1585,18 @@ def stepSubgroup : Subgroup (ℝ → F) where
   one_mem' := ⟨fun _ _ => rfl, fun _ => ⟨1, one_pos, fun _ _ => rfl⟩⟩
   mul_mem' := by
     rintro φ ψ ⟨hφ, hφ'⟩ ⟨hψ, hψ'⟩
-    refine ⟨fun t ht => by simp [hφ t ht, hψ t ht], fun t => ?_⟩
+    refine ⟨fun t ht => by simp only [Pi.mul_apply, hφ t ht, hψ t ht, mul_one], fun t => ?_⟩
     obtain ⟨ε, hε, h⟩ := hφ' t
     obtain ⟨δ, hδ, h'⟩ := hψ' t
     refine ⟨min ε δ, lt_min hε hδ, fun s hs => ?_⟩
     have h1 : s ∈ Ico t (t + ε) := ⟨hs.1, hs.2.trans_le (by simp)⟩
     have h2 : s ∈ Ico t (t + δ) := ⟨hs.1, hs.2.trans_le (by simp)⟩
-    simp [h s h1, h' s h2]
+    simp only [Pi.mul_apply, h s h1, h' s h2]
   inv_mem' := by
     rintro φ ⟨hφ, hφ'⟩
-    refine ⟨fun t ht => by simp [hφ t ht], fun t => ?_⟩
+    refine ⟨fun t ht => by simp only [Pi.inv_apply, hφ t ht, inv_one], fun t => ?_⟩
     obtain ⟨ε, hε, h⟩ := hφ' t
-    exact ⟨ε, hε, fun s hs => by simp [h s hs]⟩
+    exact ⟨ε, hε, fun s hs => by simp only [Pi.inv_apply, h s hs]⟩
 
 /-- The group of right-continuous step functions `ℝ → F` supported in `[0, 1)`. -/
 def Step : Type := ↥(stepSubgroup F)
@@ -1631,7 +1639,7 @@ def disagree (φ ψ : Step F) : Set ℝ := {t | φ t ≠ ψ t} ∩ Ico 0 1
 /-- The disagreement set has measure at most `1`. -/
 theorem volume_disagree_le (φ ψ : Step F) : volume (disagree φ ψ) ≤ 1 := by
   calc volume (disagree φ ψ) ≤ volume (Ico (0 : ℝ) 1) := measure_mono inter_subset_right
-    _ = 1 := by simp
+    _ = 1 := by simp only [Real.volume_Ico, sub_zero, ENNReal.ofReal_one]
 
 /-- The disagreement set has finite measure. -/
 theorem volume_disagree_ne_top (φ ψ : Step F) : volume (disagree φ ψ) ≠ ⊤ :=
@@ -1640,7 +1648,7 @@ theorem volume_disagree_ne_top (φ ψ : Step F) : volume (disagree φ ψ) ≠ �
 /-- The disagreement set is symmetric. -/
 theorem disagree_comm (φ ψ : Step F) : disagree φ ψ = disagree ψ φ := by
   ext t
-  simp [disagree, ne_comm]
+  simp only [disagree, ne_eq, mem_inter_iff, mem_ofPred_eq, mem_Ico, ne_comm]
 
 /-- The disagreement set satisfies the triangle inclusion. -/
 theorem disagree_trans (φ ψ χ : Step F) :
@@ -1656,13 +1664,13 @@ theorem disagree_mul (φ φ' ψ ψ' : Step F) :
   rintro t ⟨h, ht⟩
   by_cases h1 : φ t = ψ t
   · refine Or.inr ⟨fun h2 => h ?_, ht⟩
-    simp [h1, h2]
+    simp only [mul_apply, h1, h2]
   · exact Or.inl ⟨h1, ht⟩
 
 /-- Inversion preserves the disagreement set. -/
 theorem disagree_inv (φ ψ : Step F) : disagree φ⁻¹ ψ⁻¹ = disagree φ ψ := by
   ext t
-  simp [disagree]
+  simp only [disagree, inv_apply, ne_eq, inv_inj, mem_inter_iff, mem_ofPred_eq, mem_Ico]
 
 /-- A disagreement set of measure zero is empty. -/
 theorem disagree_eq_empty_of_volume {φ ψ : Step F} (h : volume (disagree φ ψ) = 0) :
@@ -1694,7 +1702,8 @@ theorem disagree_eq_empty_of_volume {φ ψ : Step F} (h : volume (disagree φ ψ
 /-- The measure of the disagreement set in `[0, 1)` is a metric. -/
 instance : MetricSpace (Step F) where
   dist φ ψ := (volume (disagree φ ψ)).toReal
-  dist_self φ := by simp [disagree]
+  dist_self φ := by simp only [disagree, ne_eq, not_true_eq_false, ofPred_false, empty_subset,
+      inf_of_le_left, measure_empty, ENNReal.toReal_zero]
   dist_comm φ ψ := by simp only [disagree_comm]
   dist_triangle φ ψ χ := by
     rw [← ENNReal.toReal_add (volume_disagree_ne_top _ _) (volume_disagree_ne_top _ _)]
@@ -1734,7 +1743,7 @@ instance : IsTopologicalGroup (Step F) where
       le_max_right (dist p.1 q.1) (dist p.2 q.2)]
   continuous_inv := by
     refine (LipschitzWith.of_dist_le_mul (K := 1) fun p q => ?_).continuous
-    simp [dist_inv_inv']
+    simp only [dist_inv_inv', NNReal.coe_one, one_mul, Std.le_refl]
 
 example : T2Space (Step F) := inferInstance
 
@@ -1811,11 +1820,11 @@ theorem mem_Ico_of_ite_ne {c c' t : ℝ} {a : F}
   simp only [mem_Ico, min_le_iff, lt_max_iff]
   by_cases h0 : 0 ≤ t
   · by_cases h1 : t < c <;> by_cases h2 : t < c'
-    · simp [h0, h1, h2] at h
+    · simp only [h0, h1, and_self, ↓reduceIte, h2, ne_eq, not_true_eq_false] at h
     · exact ⟨Or.inr (not_lt.1 h2), Or.inl h1⟩
     · exact ⟨Or.inl (not_lt.1 h1), Or.inr h2⟩
-    · simp [h1, h2] at h
-  · simp [h0] at h
+    · simp only [h1, and_false, ↓reduceIte, h2, ne_eq, not_true_eq_false] at h
+  · simp only [h0, false_and, ↓reduceIte, ne_eq, not_true_eq_false] at h
 
 /-- Pulses with nearby lengths are close. -/
 theorem dist_pulse_le (a : F) (r r' : ℝ) :
@@ -1827,7 +1836,7 @@ theorem dist_pulse_le (a : F) (r r' : ℝ) :
     calc (volume (disagree (pulse F a r) (pulse F a r'))).toReal
         ≤ (volume (Ico (min c c') (max c c'))).toReal := by
           refine ENNReal.toReal_mono ?_ (measure_mono hsub)
-          simp [Real.volume_Ico]
+          simp only [Real.volume_Ico, ne_eq, ENNReal.ofReal_ne_top, not_false_eq_true]
       _ = |c - c'| := by
           rw [Real.volume_Ico, ENNReal.toReal_ofReal (sub_nonneg.2 min_le_max),
             max_sub_min_eq_abs']
@@ -1839,7 +1848,7 @@ theorem dist_pulse_le (a : F) (r r' : ℝ) :
 /-- A pulse depends continuously on its length. -/
 theorem continuous_pulse (a : F) : Continuous (pulse F a) := by
   refine (LipschitzWith.of_dist_le_mul (K := 1) fun r r' => ?_).continuous
-  simpa [Real.dist_eq] using dist_pulse_le a r r'
+  simpa only [NNReal.coe_one, Real.dist_eq, one_mul] using dist_pulse_le a r r'
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp3572.StepGroup
 

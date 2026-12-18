@@ -145,7 +145,7 @@ private theorem exists_dyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hv 
     ∃ m : ℕ, u < dyadic m ∧ dyadic m < v := by
   have hpos : 0 < v - u := by linarith
   obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one hpos (show (1 / 2 : ℝ) < 1 by norm_num)
-  have hr' : (1 : ℝ) / (2 : ℝ) ^ r < v - u := by simpa [one_div_pow] using hr
+  have hr' : (1 : ℝ) / (2 : ℝ) ^ r < v - u := by simpa only [one_div, inv_pow] using hr
   have h2r : (0 : ℝ) < (2 : ℝ) ^ r := by positivity
   let a : ℕ := Nat.floor (u * (2 : ℝ) ^ r)
   have ha1 : (a : ℝ) ≤ u * (2 : ℝ) ^ r := Nat.floor_le (by positivity)
@@ -330,7 +330,7 @@ private theorem branchOf_eq_of_parent_attach {e : ℕ} (he : e ≠ 0) {k : ℕ}
   have hslot : branchSlot (branchOf e) = branchSlot k := dyadic_injective hdy
   have hunp : Nat.unpair (branchOf e) = Nat.unpair k := Prod.ext hp hslot
   have hpair := congrArg (fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2) hunp
-  simpa using hpair
+  simpa only [Nat.pair_unpair] using hpair
 
 /-! ### Ancestors in the rooted edge tree -/
 
@@ -390,7 +390,7 @@ private theorem ancestors_trans {a b c : ℕ} (hab : a ∈ ancestors b) (hbc : b
       simp only [↓reduceDIte, Finset.mem_singleton] at hbc ⊢
       subst hbc
       rw [ancestors] at hab
-      simpa using hab
+      simpa only [↓reduceDIte, Finset.mem_singleton] using hab
     · rw [dite_eq_right h0, Finset.mem_insert] at hbc
       rw [dite_eq_right h0]
       rcases hbc with rfl | hbc'
@@ -455,16 +455,18 @@ private theorem stemEdge_injective : Injective stemEdge := fun n₁ n₂ h ↦ b
   have hb := congrArg branchOf h
   rw [branchOf_stemEdge, branchOf_stemEdge] at hb
   have hu := congrArg (fun k ↦ (Nat.unpair k).2) hb
-  simpa using hu
+  simpa only [Nat.unpair_pair] using hu
 
 private theorem lt_stemEdge (n : ℕ) : n < stemEdge n := by
   unfold stemEdge childEdge
   have hle : n ≤ Nat.pair 0 n := by
     have := Nat.unpair_right_le (Nat.pair 0 n)
-    simpa using this
+    simpa only [ge_iff_le, Nat.unpair_pair] using this
   by_cases hp : Nat.pair 0 n = 0
   · have : n = 0 := by omega
-    subst this; simp [tri]
+    subst this; simp only [tri, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, add_zero,
+        add_pos_iff, Order.lt_one_iff, Nat.div_pos_iff, Order.lt_two_iff, zero_le, true_and,
+        true_or]
   · have htri := le_tri_of_pos (show 1 ≤ Nat.pair 0 n by omega)
     simp only [Fin.val_zero, add_zero]
     omega
@@ -742,7 +744,7 @@ private theorem isSubtreePoint_le_len {n : ℕ} {z : ℕ → I} (hz : IsSubtreeP
   · by_cases he : e = 0
     · subst he; rw [h0]; simp only [Icc.coe_zero, (edgeLen_pos 0).le]
     · have := hd.1 e
-      simpa [unshift, Function.update_of_ne he] using this
+      simpa only [ge_iff_le, unshift, Function.update_of_ne he] using this
 
 private theorem isSubtreePoint_stemEdge_mem_ancestors {n : ℕ} {z : ℕ → I}
     (hz : IsSubtreePoint n z) {e : ℕ} (hpos : 0 < (z e : ℝ)) :
@@ -752,9 +754,9 @@ private theorem isSubtreePoint_stemEdge_mem_ancestors {n : ℕ} {z : ℕ → I}
   · have he0 : e ≠ 0 := by
       rintro rfl; rw [h0] at hpos; simp only [Icc.coe_zero, lt_self_iff_false] at hpos
     have hye : 0 < (unshift n z e : ℝ) := by
-      simpa [unshift, Function.update_of_ne he0] using hpos
+      simpa only [unshift, Function.update_of_ne he0, coe_pos] using hpos
     have hys : 0 < (unshift n z (stemEdge n) : ℝ) := by
-      simpa [unshift, Function.update_of_ne (stemEdge_ne_zero n)] using hstem
+      simpa only [unshift, Function.update_of_ne (stemEdge_ne_zero n), coe_pos] using hstem
     rcases dendrite_support_comparable hd hye hys with h1 | h2
     · rw [ancestors_stemEdge, Finset.mem_insert, Finset.mem_singleton] at h1
       rcases h1 with hEq | h0'
@@ -797,9 +799,9 @@ private theorem isSubtreePoint_parent_of_pos {n : ℕ} {z : ℕ → I} (hz : IsS
       · simp only [ancestors, ↓reduceDIte, Finset.mem_singleton] at h0'
         exact stemEdge_ne_zero n h0'
     have hye : 0 < (unshift n z e : ℝ) := by
-      simpa [unshift, Function.update_of_ne he0] using hpos
+      simpa only [unshift, Function.update_of_ne he0, coe_pos] using hpos
     have hp := hd.2.1 e he0 hye
-    simpa [unshift, Function.update_of_ne hpe0] using hp
+    simpa only [unshift, Function.update_of_ne hpe0] using hp
 
 private theorem isSubtreePoint_disjoint_siblings {n : ℕ} {z : ℕ → I} (hz : IsSubtreePoint n z)
     {e₁ e₂ : ℕ} (h1 : e₁ ≠ 0) (h2 : e₂ ≠ 0) (hne : e₁ ≠ e₂) (hp : parent e₁ = parent e₂) :
@@ -848,10 +850,11 @@ private theorem isClosed_isSubtreePoint (n : ℕ) : IsClosed {z : ℕ → I | Is
     have hdz : IsDendritePoint (unshift n z) :=
       closure_minimal (fun w hw ↦ isSubtreePoint_isDendritePoint_unshift hw) hd_cl hz
     have hye : 0 < (unshift n z e : ℝ) := by
-      simpa [unshift, Function.update_of_ne he0] using hepos
+      simpa only [unshift, Function.update_of_ne he0, coe_pos] using hepos
     have hstem : 0 < (z (stemEdge n) : ℝ) := by
       have := dendrite_pos_of_ancestor hdz hanc hye
-      simpa [unshift, Function.update_of_ne (stemEdge_ne_zero n)] using this
+      simpa only [coe_pos, gt_iff_lt, unshift,
+          Function.update_of_ne (stemEdge_ne_zero n)] using this
     exact Or.inr ⟨hzero, hstem, hdz⟩
 
 /-- Explicit edge point inside the zero-shifted `n`-th subtree (`stemEdge n ∈ ancestors e`). -/
@@ -882,11 +885,11 @@ private theorem isSubtreePoint_subEdgePt {n e : ℕ} (hanc : stemEdge n ∈ ance
     exact stemEdge_ne_zero n hanc
   have hd_raw := edgeCoord_isDendritePoint e htpos.le ht1
   have hstem_raw : 0 < edgeCoord e t (stemEdge n) := by
-    have := dendrite_pos_of_ancestor hd_raw hanc (by simp [edgeCoord_self, htpos])
+    have := dendrite_pos_of_ancestor hd_raw hanc (by simp only [edgeCoord_self, htpos])
     exact this
   have hzero_raw : edgeCoord e t 0 = dyadic n := by
     have hp := hd_raw.2.1 (stemEdge n) (stemEdge_ne_zero n) hstem_raw
-    simpa [parent_stemEdge, attach_stemEdge] using hp
+    simpa only [parent_stemEdge, attach_stemEdge] using hp
   have hunshift : unshift n (subEdgePt n e t htpos.le ht1) =
       fun d ↦ ⟨edgeCoord e t d, (edgeCoord_mem_unit e htpos.le ht1 d).1,
         (edgeCoord_mem_unit e htpos.le ht1 d).2.trans (edgeLen_le_one d)⟩ := by
@@ -894,10 +897,10 @@ private theorem isSubtreePoint_subEdgePt {n e : ℕ} (hanc : stemEdge n ∈ ance
     by_cases hd0 : d = 0
     · subst hd0
       apply Subtype.ext
-      simpa [unshift, dyadicI] using hzero_raw.symm
+      simpa only [unshift, dyadicI, update_self] using hzero_raw.symm
     · simp only [unshift, Function.update_of_ne hd0, subEdgePt, hd0, ↓reduceIte]
   refine Or.inr ⟨subEdgePt_zero n e t htpos.le ht1, ?_, hunshift ▸ hd_raw⟩
-  simpa [subEdgePt, stemEdge_ne_zero n] using hstem_raw
+  simpa only [subEdgePt, stemEdge_ne_zero n, ↓reduceIte] using hstem_raw
 
 private theorem continuous_subEdgeSegment (n e : ℕ) {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ edgeLen e)
     (hb0 : 0 ≤ b) (hb1 : b ≤ edgeLen e) :
@@ -928,7 +931,8 @@ private theorem continuous_subEdgeSegment (n e : ℕ) {a b : ℝ} (ha0 : 0 ≤ a
         apply Subtype.ext
         by_cases he0 : e = 0
         · subst he0
-          simp [subEdgePt, hd0, edgeCoord]
+          simp only [subEdgePt, hd0, ↓reduceIte, edgeCoord, ↓reduceDIte, ne_eq, not_false_eq_true,
+              update_of_ne, Pi.zero_apply, Icc.mk_zero, Icc.coe_zero]
         · simp only [subEdgePt, hd0, ↓reduceIte, edgeCoord_of_ne he0 _ hde]
       rw [heq]
       exact continuous_const
@@ -944,7 +948,7 @@ private def subPrefixLen (e : ℕ) (z : ℕ → I) : ℝ := ∑ a ∈ strictAnce
 private theorem continuous_subPrefixLen (e : ℕ) : Continuous (subPrefixLen e) := by
   unfold subPrefixLen
   induction (strictAncestors e) using Finset.cons_induction with
-  | empty => simpa using continuous_const
+  | empty => simpa only [Finset.sum_empty] using continuous_const
   | cons a s has ih =>
     have heq : (fun z : ℕ → I ↦ ∑ i ∈ Finset.cons a s has, (z i : ℝ)) =
         fun z ↦ (z a : ℝ) + ∑ i ∈ s, (z i : ℝ) := by
@@ -1077,7 +1081,7 @@ private theorem subGeodesic_isSubtreePoint {n : ℕ} {z : ℕ → I} (hz : IsSub
           have hpre := subPrefixLen_eq_parent_add he z
           rw [subGeodesic_eq_of_ge (by linarith)]
           have hpar := hd.2.1 e he (by simpa [unshift, Function.update_of_ne he] using hze)
-          simpa [unshift, Function.update_of_ne hpe0] using hpar
+          simpa only [unshift, Function.update_of_ne hpe0] using hpar
       · rw [unshift, Function.update_of_ne h1, Function.update_of_ne h2]
         rcases isSubtreePoint_disjoint_siblings (Or.inr ⟨h0, hstem, hd⟩) h1 h2 hne hp with h | h
         · left
@@ -1137,17 +1141,17 @@ private theorem subGeodesic_at_edge {n : ℕ} {z : ℕ → I} (hz : IsSubtreePoi
         have hdz := isSubtreePoint_isDendritePoint_unshift hz
         have hde_pt := isSubtreePoint_isDendritePoint_unshift hsub_e
         have heq_u := dendrite_eq_of_strictAncestor hdz hde_pt hstrict
-          (by simpa [unshift, Function.update_of_ne he0] using hpos)
+          (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hpos)
           (by simpa [unshift, Function.update_of_ne he0, subEdgePt_self n e he0] using hpos)
-        simpa [unshift, Function.update_of_ne hd0] using heq_u
+        simpa only [unshift, Function.update_of_ne hd0] using heq_u
       · rw [subEdgePt_of_notMem n e _ _ _ hd]
         by_cases hzd : (z d : ℝ) = 0
         · exact le_antisymm ((subGeodesic_le _ z d).trans hzd.le) (subGeodesic _ z d).property.1
         · have hzd_pos : 0 < (z d : ℝ) := lt_of_le_of_ne (z d).property.1 (Ne.symm hzd)
           have hdz := isSubtreePoint_isDendritePoint_unshift hz
           rcases dendrite_support_comparable hdz (a := d) (b := e)
-              (by simpa [unshift, Function.update_of_ne hd0] using hzd_pos)
-              (by simpa [unshift, Function.update_of_ne he0] using hpos) with h1 | h2
+              (by simpa only [unshift, Function.update_of_ne hd0, coe_pos] using hzd_pos)
+              (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hpos) with h1 | h2
           · exact (hd h1).elim
           · have hsub : ancestors e ⊆ strictAncestors d := fun a ha ↦
               Finset.mem_erase.2 ⟨fun had ↦ by subst had; exact hd ha, ancestors_trans ha h2⟩
@@ -1362,7 +1366,7 @@ theorem nontrivial : Nontrivial (RigidAttachment K d) := by
       Or.inr ⟨0, rfl, isSubtreePoint_subEdgePt (mem_ancestors_self _) (edgeLen_pos _) le_rfl⟩⟩
   refine ⟨⟨a, b, fun h ↦ ?_⟩⟩
   have hval := congrArg (fun x : RigidAttachment K d ↦ (x.val.2 (stemEdge 0) : ℝ)) h
-  dsimp [a, b, baseIncl] at hval
+  dsimp only [baseIncl, Pi.zero_apply, Icc.coe_zero, a, b] at hval
   rw [subEdgePt_self 0 (stemEdge 0) (stemEdge_ne_zero 0)] at hval
   linarith [edgeLen_pos (stemEdge 0)]
 
@@ -1566,9 +1570,9 @@ private theorem exists_stem_threshold (F : Finset ℕ) {ε : ℝ} (hε : 0 < ε)
     dsimp only [δ]; linarith
   refine ⟨N, δ, hδpos, hδle_eps, fun x hx m hmF ↦ ?_⟩
   rcases x.property with h0 | ⟨n, _, hsub⟩
-  · rw [h0]; simpa using hε
+  · rw [h0]; simpa only [Pi.zero_apply, Icc.coe_zero] using hε
   · by_cases hne0 : x.val.2 = 0
-    · rw [hne0]; simpa using hε
+    · rw [hne0]; simpa only [Pi.zero_apply, Icc.coe_zero] using hε
     · by_cases hzm : (x.val.2 m : ℝ) = 0
       · rw [hzm]; exact hε
       · have hzm_pos : 0 < (x.val.2 m : ℝ) := lt_of_le_of_ne (x.val.2 m).property.1 (Ne.symm hzm)
@@ -1592,8 +1596,8 @@ private theorem exists_stem_threshold (F : Finset ℕ) {ε : ℝ} (hε : 0 < ε)
               rw [isSubtreePoint_coord_zero hsub] at hzm_pos
               simp only [Icc.coe_zero, lt_self_iff_false] at hzm_pos
             have := dendrite_pos_of_ancestor hdz hc_anc
-              (by simpa [unshift, Function.update_of_ne hm0] using hzm_pos)
-            simpa [unshift, Function.update_of_ne hc0] using this
+              (by simpa only [unshift, Function.update_of_ne hm0, coe_pos] using hzm_pos)
+            simpa only [coe_pos, gt_iff_lt, unshift, Function.update_of_ne hc0] using this
           have hc_ne_s : c ≠ stemEdge n := by
             intro hEq; subst hEq; rw [parent_stemEdge] at hpc; exact stemEdge_ne_zero n hpc.symm
           have hpar := isSubtreePoint_parent_of_pos hsub hc_ne_s hc_pos
@@ -1644,7 +1648,7 @@ theorem locallyConnectedSpace [LocallyConnectedSpace K] :
       exact h1.inter h2
     have hGnhds : G ∈ 𝓝 x :=
       mem_nhds_iff.2 ⟨Gopen, fun y ⟨h1, h2⟩ ↦ ⟨hU₁sub h1, h2⟩, hGopen_o,
-        ⟨hxU₁, fun n _ ↦ by rw [hx0]; simpa using hδpos⟩⟩
+        ⟨hxU₁, fun n _ ↦ by rw [hx0]; simpa only [Pi.zero_apply, Icc.coe_zero] using hδpos⟩⟩
     have hGW : G ⊆ W := fun y ⟨hy1, hy2⟩ ↦ by
       apply hW'sub
       rw [← hOpre]
@@ -1655,7 +1659,7 @@ theorem locallyConnectedSpace [LocallyConnectedSpace K] :
         hU₀conn.image baseIncl ((continuous_id.prodMk continuous_const).subtype_mk _).continuousOn
       have hBG : B ⊆ G := by
         rintro _ ⟨k, hk, rfl⟩
-        exact ⟨hk, fun _ _ ↦ by simpa [baseIncl] using hδpos⟩
+        exact ⟨hk, fun _ _ ↦ by simpa only [baseIncl, Pi.zero_apply, Icc.coe_zero] using hδpos⟩
       refine isPreconnected_of_paths_to_set hBconn hBG fun y ⟨hy1, hy2⟩ ↦ ?_
       let γ : Path y (baseIncl y.val.1) :=
         { toFun := fun t ↦ attachGeodesic ((1 - (t : ℝ)) * subTotalLen y.val.2) y
@@ -1663,7 +1667,7 @@ theorem locallyConnectedSpace [LocallyConnectedSpace K] :
             (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
               continuous_const)
           source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-          target' := by simp [attachGeodesic_zero] }
+          target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
       refine ⟨baseIncl y.val.1, ⟨y.val.1, hy1, rfl⟩, γ, ?_⟩
       rintro _ ⟨t, rfl⟩
       refine ⟨hy1, fun n hn ↦ ?_⟩
@@ -1698,12 +1702,12 @@ theorem locallyConnectedSpace [LocallyConnectedSpace K] :
           ⟨⟨(d n, Function.update z.val.val 0 0), by
             have hzpos : 0 < (z.val.val (stemEdge n) : ℝ) := z.property
             right
-            refine ⟨n, rfl, Or.inr ⟨by simp, ?_, ?_⟩⟩
+            refine ⟨n, rfl, Or.inr ⟨by simp only [update_self], ?_, ?_⟩⟩
             · dsimp only
               rwa [Function.update_of_ne (stemEdge_ne_zero n)]
             · have hz0 : (z.val.val 0 : ℝ) = dyadic n := by
                 have := z.val.property.2.1 (stemEdge n) (stemEdge_ne_zero n) hzpos
-                simpa [parent_stemEdge, attach_stemEdge] using this
+                simpa only [parent_stemEdge, attach_stemEdge] using this
               have heq : unshift n (Function.update z.val.val 0 0) = z.val.val := by
                 funext k
                 by_cases hk : k = 0
@@ -1733,7 +1737,7 @@ theorem locallyConnectedSpace [LocallyConnectedSpace K] :
           have hzpos : 0 < (z.val.val (stemEdge n) : ℝ) := z.property
           have hz0 : (z.val.val 0 : ℝ) = dyadic n := by
             have := z.val.property.2.1 (stemEdge n) (stemEdge_ne_zero n) hzpos
-            simpa [parent_stemEdge, attach_stemEdge] using this
+            simpa only [parent_stemEdge, attach_stemEdge] using this
           funext k
           by_cases hk : k = 0
           · subst hk; exact Subtype.ext (by simpa [unshift, dyadicI] using hz0.symm)
@@ -1746,7 +1750,8 @@ theorem locallyConnectedSpace [LocallyConnectedSpace K] :
           have hupd : Continuous (fun z : O_D ↦ Function.update z.val.val 0 (0 : I)) := by
             refine continuous_pi fun k ↦ ?_
             by_cases hk : k = 0
-            · subst hk; simpa using (continuous_const : Continuous fun _ : O_D ↦ (0 : I))
+            · subst hk; simpa only [
+                update_self] using (continuous_const : Continuous fun _ : O_D ↦ (0 : I))
             · have heq : (fun z : O_D ↦ Function.update z.val.val 0 (0 : I) k) =
                   (fun f : ℕ → I ↦ f k) ∘ (Subtype.val ∘ Subtype.val) := by
                 funext z; simp only [Function.update_of_ne hk, comp_apply]
@@ -1803,7 +1808,7 @@ private theorem fixedPointProperty_subtree (n : ℕ) :
         · have hy0 : y.val 0 = dyadicI n := by
             apply Subtype.ext
             have := y.property.2.1 (stemEdge n) (stemEdge_ne_zero n) hpos
-            simpa [parent_stemEdge, attach_stemEdge, dyadicI] using this
+            simpa only [dyadicI, parent_stemEdge, attach_stemEdge] using this
           refine ⟨Or.inr ⟨by simp, by simpa [Function.update_of_ne (stemEdge_ne_zero n)] using hpos,
             ?_⟩, hy0⟩
           have hrest : unshift n (Function.update y.val 0 0) = y.val := by
@@ -1826,17 +1831,18 @@ private theorem fixedPointProperty_subtree (n : ℕ) :
         · right
           funext k
           by_cases hk : k = 0
-          · subst hk; simpa [unshift] using hy0
+          · subst hk; simpa only [unshift, update_self] using hy0
           · have hk0 := congrFun h0 k
             simp only [Function.update_of_ne hk, Pi.zero_apply] at hk0
             simp only [hk0, unshift, Function.update_of_ne hk, Pi.zero_apply]
         · left
-          simpa [Function.update_of_ne (stemEdge_ne_zero n)] using hpos
+          simpa only [coe_pos, Function.update_of_ne (stemEdge_ne_zero n)] using hpos
     rw [heq]
     have hupd_cont : Continuous (fun y : RigidDendrite ↦ Function.update y.val 0 (0 : I)) := by
       refine continuous_pi fun k ↦ ?_
       by_cases hk : k = 0
-      · subst hk; simpa using (continuous_const : Continuous fun _ : RigidDendrite ↦ (0 : I))
+      · subst hk; simpa only [
+          update_self] using (continuous_const : Continuous fun _ : RigidDendrite ↦ (0 : I))
       · have heq : (fun y : RigidDendrite ↦ Function.update y.val 0 (0 : I) k) =
             (fun f : ℕ → I ↦ f k) ∘ Subtype.val := by
           funext y; simp only [Function.update_of_ne hk, comp_apply]
@@ -1856,7 +1862,7 @@ private theorem fixedPointProperty_subtree (n : ℕ) :
       have hy0 : y.val 0 = dyadicI n := by
         apply Subtype.ext
         have := y.property.2.1 (stemEdge n) (stemEdge_ne_zero n) hpos
-        simpa [parent_stemEdge, attach_stemEdge, dyadicI] using this
+        simpa only [dyadicI, parent_stemEdge, attach_stemEdge] using this
       refine Or.inr ⟨by simp, by simpa [Function.update_of_ne (stemEdge_ne_zero n)] using hpos, ?_⟩
       have hrest : unshift n (Function.update y.val 0 0) = y.val := by
         funext k
@@ -1890,7 +1896,8 @@ private theorem fixedPointProperty_subtree (n : ℕ) :
       have hupd_cont : Continuous (fun y : RigidDendrite ↦ Function.update y.val 0 (0 : I)) := by
         refine continuous_pi fun k ↦ ?_
         by_cases hk : k = 0
-        · subst hk; simpa using (continuous_const : Continuous fun _ : RigidDendrite ↦ (0 : I))
+        · subst hk; simpa only [
+            update_self] using (continuous_const : Continuous fun _ : RigidDendrite ↦ (0 : I))
         · have heq' : (fun y : RigidDendrite ↦ Function.update y.val 0 (0 : I) k) =
               (fun f : ℕ → I ↦ f k) ∘ Subtype.val := by
             funext y; simp only [Function.update_of_ne hk, comp_apply]
@@ -1907,7 +1914,7 @@ private theorem fixedPointProperty_subtree (n : ℕ) :
   by_cases h0 : (unshift n z.val (stemEdge n) : ℝ) = 0
   · rw [ite_eq_left h0]
     have hz0 : (z.val (stemEdge n) : ℝ) = 0 := by
-      simpa [unshift, Function.update_of_ne (stemEdge_ne_zero n)] using h0
+      simpa only [Icc.coe_eq_zero, unshift, Function.update_of_ne (stemEdge_ne_zero n)] using h0
     by_contra hne
     have hpos := (isSubtreePoint_ne_zero_iff z.property).1 (Ne.symm hne)
     linarith
@@ -1929,7 +1936,7 @@ private theorem fixedPointProperty_of_closed_wedge {Y : Type*} [TopologicalSpace
   have hpB : p ∈ B := (hinter.symm ▸ mem_singleton p).2
   let rAfun : Y → Y := fun y ↦ if y ∈ A then y else p
   have hrA_mem : ∀ y, rAfun y ∈ A := fun y ↦ by
-    dsimp [rAfun]
+    dsimp only [rAfun]
     split_ifs with h
     · exact h
     · exact hpA
@@ -1946,7 +1953,7 @@ private theorem fixedPointProperty_of_closed_wedge {Y : Type*} [TopologicalSpace
     exact h1.union_of_isClosed h2 hAc hBc
   let rBfun : Y → Y := fun y ↦ if y ∈ B then y else p
   have hrB_mem : ∀ y, rBfun y ∈ B := fun y ↦ by
-    dsimp [rBfun]
+    dsimp only [rBfun]
     split_ifs with h
     · exact h
     · exact hpB
@@ -2188,7 +2195,7 @@ theorem fixedPointProperty [T2Space K] [CompactSpace K] [MetrizableSpace K]
     have heq : (fun k ↦ (f (seq (φ k))).val.1) = (fun k ↦ (seq (φ k)).val.1) := by
       funext k
       have := congrArg (fun y : RigidAttachment K d ↦ y.val.1) (hseq (φ k))
-      simpa [truncRetract_fst] using this
+      simpa only [truncRetract_fst] using this
     rw [heq] at h1
     exact tendsto_nhds_unique h1 h2
   · have h1 : Tendsto (fun k ↦ (f (seq (φ k))).val.2 m) atTop (𝓝 ((f x₀).val.2 m)) :=
@@ -2241,7 +2248,7 @@ private theorem normal_finite_shrinking {X : Type*} [TopologicalSpace X] [Normal
       · by_cases hji : j = i₀ <;> simp [W', hji, hV₀o, hWo j]
       · refine eq_univ_of_forall fun x ↦ ?_
         by_cases hxF : x ∈ F
-        · exact mem_iUnion.2 ⟨i₀, by simp [W', hFV₀ hxF]⟩
+        · exact mem_iUnion.2 ⟨i₀, by simp only [↓reduceIte, hFV₀ hxF, W']⟩
         · simp only [F, mem_compl_iff, not_not] at hxF
           obtain ⟨j, hji, hj⟩ := mem_iUnion₂.1 hxF
           exact mem_iUnion.2 ⟨j, by simp [W', hji, hj]⟩
@@ -2376,7 +2383,7 @@ theorem coveringDimLe_add_two [T2Space K] [CompactSpace K] {dimK : ℕ} (hK : Co
         congrArg Subtype.val h
       have h0 : dyadic (nOf x₁).val = dyadic (nOf x₂).val := by
         have := congrArg (fun f : ℕ → I ↦ (f 0 : ℝ)) hval
-        simpa [unshift, dyadicI] using this
+        simpa only [unshift, dyadicI, update_self] using this
       have hn_eq : (nOf x₁).val = (nOf x₂).val := dyadic_injective h0
       apply Subtype.ext; apply Subtype.ext
       refine Prod.ext ((hsub_of x₁).1.trans (hn_eq ▸ (hsub_of x₂).1.symm)) (funext fun k ↦ ?_)
@@ -2384,7 +2391,7 @@ theorem coveringDimLe_add_two [T2Space K] [CompactSpace K] {dimK : ℕ} (hK : Co
       · subst hk
         rw [isSubtreePoint_coord_zero (hsub_of x₁).2, isSubtreePoint_coord_zero (hsub_of x₂).2]
       · have := congrFun hval k
-        simpa [unshift, Function.update_of_ne hk] using this
+        simpa only [unshift, Function.update_of_ne hk] using this
     have _ : DimAtMostOneSpace RigidDendrite := RigidDendrite.dimAtMostOneSpace
     exact PolishSpaces.coveringDimLe_of_isClosedEmbedding (hemb_cont.isClosedEmbedding hemb_inj)
       DimAtMostOneSpace.out
@@ -2520,7 +2527,7 @@ private theorem card_le_of_open_disjoint_and_preconnected_cover {Y : Type*} [Top
       (by rw [union_compl_self]; exact subset_univ _)
       ⟨y₁, hy₁V, hy₁U⟩ ⟨y₂, hy₂V, hy₂c⟩
     exact hz2 hz1
-  simpa using Fintype.card_le_of_injective f hfinj
+  simpa only [ge_iff_le, Fintype.card_fin] using Fintype.card_le_of_injective f hfinj
 
 private theorem lt_convex_comb {a b c s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (hc1 : c < a) (hc2 : c < b) : c < (1 - s) * a + s * b := by
@@ -2602,7 +2609,7 @@ private theorem isPreconnected_upper_attach {n e : ℕ} (hanc : stemEdge n ∈ a
         simp only [tip, subEdgePt]
         by_cases ha0 : a = 0
         · simp only [ha0, ↓reduceIte, Icc.coe_zero]
-        · simp [ha0] }
+        · simp only [ha0, ↓reduceIte, Icc.coe_one, sub_self, zero_mul, one_mul, zero_add] }
   have hγ2 : ∀ s : I, c < ((γ2 s).val.2 e : ℝ) := fun s ↦ by
     have hval : ((γ2 s).val.2 e : ℝ) = (1 - (s : ℝ)) * (x.val.2 e : ℝ) + (s : ℝ) * edgeLen e :=
       subEdgePt_self m e he0 _
@@ -2627,7 +2634,7 @@ private theorem isPreconnected_lower_attach [PreconnectedSpace K] (e : ℕ) {c :
   have hB : IsPreconnected B :=
     isPreconnected_range ((continuous_id.prodMk continuous_const).subtype_mk _)
   have hBS : B ⊆ {x : RigidAttachment K d | (x.val.2 e : ℝ) < c} := by
-    rintro _ ⟨k, rfl⟩; simpa [baseIncl] using hc
+    rintro _ ⟨k, rfl⟩; simpa only [baseIncl, mem_ofPred_eq, Pi.zero_apply, Icc.coe_zero] using hc
   refine isPreconnected_of_paths_to_set hB hBS fun x hx ↦ ?_
   let γ : Path x (baseIncl x.val.1) :=
     { toFun := fun t ↦ attachGeodesic ((1 - (t : ℝ)) * subTotalLen x.val.2) x
@@ -2635,7 +2642,7 @@ private theorem isPreconnected_lower_attach [PreconnectedSpace K] (e : ℕ) {c :
         (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
           continuous_const)
       source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-      target' := by simp [attachGeodesic_zero] }
+      target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
   refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, γ, ?_⟩
   rintro _ ⟨t, rfl⟩
   exact lt_of_le_of_lt (subGeodesic_le _ x.val.2 e) hx
@@ -2717,7 +2724,7 @@ private theorem treeBranchPt_complement_partition [PreconnectedSpace K] {n k : �
       have hce_ne : childEdge k ⟨i₁.val - 2, by omega⟩ ≠ childEdge k ⟨i₂.val - 2, by omega⟩ :=
         fun h ↦ hne (Fin.ext (by
           have := congrArg Fin.val (childEdge_injective k h)
-          dsimp at this; omega))
+          dsimp only at this; omega))
       rcases isSubtreePoint_disjoint_siblings hsub (childEdge_ne_zero _ _)
           (childEdge_ne_zero _ _) hce_ne (by rw [parent_childEdge, parent_childEdge]) with h0 | h0
       · linarith [show 0 < (x.val.2 (childEdge k ⟨i₁.val - 2, by omega⟩) : ℝ) from hx₁]
@@ -2779,19 +2786,19 @@ private theorem treeBranchPt_complement_partition [PreconnectedSpace K] {n k : �
                   have hdb := isSubtreePoint_isDendritePoint_unshift
                     (isSubtreePoint_subEdgePt hk (branchAttach_pos k) (branchAttach_lt k).le)
                   have heq_u := dendrite_eq_of_strictAncestor hdz hdb hstrict
-                    (by simpa [unshift, Function.update_of_ne hp0] using hpos_p)
+                    (by simpa only [unshift, Function.update_of_ne hp0, coe_pos] using hpos_p)
                     (by
                       change 0 < (unshift m (subEdgePt m p a _ _) p : ℝ)
                       rw [unshift, Function.update_of_ne hp0, subEdgePt_self m p hp0]
                       exact branchAttach_pos k)
-                  simpa [unshift, Function.update_of_ne he0] using heq_u
+                  simpa only [unshift, Function.update_of_ne he0] using heq_u
                 · rw [subEdgePt_of_notMem m p a _ _ he]
                   exact le_antisymm (hnone e he) (x.val.2 e).property.1
           obtain ⟨e, he_not, hxe⟩ := hex
           have he0 : e ≠ 0 := by rintro rfl; exact he_not (zero_mem_ancestors p)
           have hdz := isSubtreePoint_isDendritePoint_unshift hsub
           rcases dendrite_support_comparable hdz (a := e) (b := p)
-              (by simpa [unshift, Function.update_of_ne he0] using hxe)
+              (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hxe)
               (by simpa [unshift, Function.update_of_ne hp0] using hpos_p) with h1 | h2
           · exact (he_not h1).elim
           · have hp_strict : p ∈ strictAncestors e :=
@@ -2799,8 +2806,8 @@ private theorem treeBranchPt_complement_partition [PreconnectedSpace K] {n k : �
             obtain ⟨c, hc, hc0, hpc⟩ := exists_child_of_strictAncestors hp_strict
             have hxc : 0 < (x.val.2 c : ℝ) := by
               have := dendrite_pos_of_ancestor hdz hc
-                (by simpa [unshift, Function.update_of_ne he0] using hxe)
-              simpa [unshift, Function.update_of_ne hc0] using this
+                (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hxe)
+              simpa only [coe_pos, gt_iff_lt, unshift, Function.update_of_ne hc0] using this
             have hc_ne_s : c ≠ stemEdge m := by
               intro hEq; subst hEq; rw [parent_stemEdge] at hpc; exact hp0 hpc.symm
             have hatc : attach c = a := by
@@ -2841,7 +2848,7 @@ private theorem nonTreeBranchPt_complement_base
           (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
             continuous_const)
         source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-        target' := by simp [attachGeodesic_zero] }
+        target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
     refine ⟨baseIncl x.val.1, ⟨x.val.1, hx, rfl⟩, γ, ?_⟩
     rintro _ ⟨t, rfl⟩; exact hx
   have hV1 : IsPreconnected V1 := by
@@ -2918,7 +2925,7 @@ private theorem nonTreeBranchPt_complement_inf [PreconnectedSpace K]
         (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
           continuous_const)
       source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-      target' := by simp [attachGeodesic_zero] }
+      target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
   refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, γ, ?_⟩
   rintro _ ⟨t, rfl⟩ heq
   have hx1 : x.val.1 = d n := (congrArg (fun z : RigidAttachment K d ↦ z.val.1) heq).trans hy1
@@ -2945,13 +2952,13 @@ private theorem nonTreeBranchPt_complement_inf [PreconnectedSpace K]
     · have hxa_pos : 0 < (x.val.2 a : ℝ) :=
         lt_of_le_of_ne (x.val.2 a).property.1 (Ne.symm hxa)
       rcases dendrite_support_comparable hdx (a := a) (b := e)
-          (by simpa [unshift, Function.update_of_ne ha0] using hxa_pos)
-          (by simpa [unshift, Function.update_of_ne he0] using hxe_pos) with h1 | h2
+          (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using hxa_pos)
+          (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hxe_pos) with h1 | h2
       · have hstrict : a ∈ strictAncestors e := Finset.mem_erase.2 ⟨by omega, h1⟩
         have heq_u := dendrite_eq_of_strictAncestor hdx hdy hstrict
-          (by simpa [unshift, Function.update_of_ne he0] using hxe_pos)
-          (by simpa [unshift, Function.update_of_ne he0] using he_pos)
-        simpa [unshift, Function.update_of_ne ha0] using heq_u
+          (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hxe_pos)
+          (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using he_pos)
+        simpa only [unshift, Function.update_of_ne ha0] using heq_u
       · exfalso
         have := le_of_mem_ancestors h2
         omega
@@ -2987,15 +2994,15 @@ private theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
               have hde := isSubtreePoint_isDendritePoint_unshift
                 (isSubtreePoint_subEdgePt hanc he_pos (coord_le_len y e))
               have heq_u := dendrite_eq_of_strictAncestor hdy hde hstrict
-                (by simpa [unshift, Function.update_of_ne he0] using he_pos)
+                (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using he_pos)
                 (by simpa [unshift, Function.update_of_ne he0, subEdgePt_self n e he0] using he_pos)
-              simpa [unshift, Function.update_of_ne ha0] using heq_u
+              simpa only [unshift, Function.update_of_ne ha0] using heq_u
             · rw [subEdgePt_of_notMem n e _ _ _ ha]
               by_contra hne_a
               have ha_pos : 0 < (y.val.2 a : ℝ) :=
                 lt_of_le_of_ne (y.val.2 a).property.1 (Ne.symm hne_a)
               rcases dendrite_support_comparable hdy (a := a) (b := e)
-                  (by simpa [unshift, Function.update_of_ne ha0] using ha_pos)
+                  (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using ha_pos)
                   (by simpa [unshift, Function.update_of_ne he0] using he_pos) with h1 | h2
               · exact ha h1
               · have := he_max a ha_pos
@@ -3030,7 +3037,7 @@ private theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
           · obtain ⟨a, ha_not, hxa⟩ := hex
             have ha0 : a ≠ 0 := by rintro rfl; exact ha_not (zero_mem_ancestors e)
             rcases dendrite_support_comparable hdx (a := a) (b := e)
-                (by simpa [unshift, Function.update_of_ne ha0] using hxa)
+                (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using hxa)
                 (by simpa [unshift, Function.update_of_ne he0] using hx_pos) with h1 | h2
             · exact ha_not h1
             · have he_strict : e ∈ strictAncestors a :=
@@ -3038,14 +3045,14 @@ private theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
               obtain ⟨c, hc, hc0, hpc⟩ := exists_child_of_strictAncestors he_strict
               have hxc : 0 < (x.val.2 c : ℝ) := by
                 have := dendrite_pos_of_ancestor hdx hc
-                  (by simpa [unshift, Function.update_of_ne ha0] using hxa)
-                simpa [unshift, Function.update_of_ne hc0] using this
+                  (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using hxa)
+                simpa only [coe_pos, gt_iff_lt, unshift, Function.update_of_ne hc0] using this
               have hc_ne_s : c ≠ stemEdge m := by
                 intro hEq; subst hEq; rw [parent_stemEdge] at hpc; exact he0 hpc.symm
               have hpar := isSubtreePoint_parent_of_pos hxsub hc_ne_s hxc
               rw [hpc, heq_e] at hpar
               let k := branchOf c
-              have hbp : branchParent k = e := by simpa [parent, hc0] using hpc
+              have hbp : branchParent k = e := by simpa only [parent, hc0, ↓reduceIte] using hpc
               have hba : branchAttach k = (y.val.2 e : ℝ) := hpar.symm
               have hk : IsTreeBranch m k := by rw [IsTreeBranch, hbp]; exact hanc
               refine hy m k hk (Subtype.ext (Prod.ext hy1 ?_))
@@ -3064,9 +3071,9 @@ private theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
               · by_cases ha : a ∈ ancestors e
                 · have hstrict : a ∈ strictAncestors e := Finset.mem_erase.2 ⟨hae, ha⟩
                   have heq_u := dendrite_eq_of_strictAncestor hdx hdy hstrict
-                    (by simpa [unshift, Function.update_of_ne he0] using hx_pos)
-                    (by simpa [unshift, Function.update_of_ne he0] using he_pos)
-                  simpa [unshift, Function.update_of_ne ha0] using heq_u
+                    (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hx_pos)
+                    (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using he_pos)
+                  simpa only [unshift, Function.update_of_ne ha0] using heq_u
                 · rw [hy_eq, subEdgePt_of_notMem m e _ _ _ ha]
                   exact le_antisymm (hex a ha) (x.val.2 a).property.1
       · -- Tip of edge `e` (`y.2 e = edgeLen e`): no geodesic from `x ≠ y` passes through `y`.
@@ -3086,7 +3093,7 @@ private theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
                 (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
                   continuous_const)
               source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-              target' := by simp [attachGeodesic_zero] }
+              target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
           refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, γ, ?_⟩
           rintro _ ⟨t, rfl⟩ heq
           have hx1 : x.val.1 = d n :=
@@ -3112,15 +3119,15 @@ private theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
             · by_cases ha : a ∈ ancestors e
               · have hstrict : a ∈ strictAncestors e := Finset.mem_erase.2 ⟨hae, ha⟩
                 have heq_u := dendrite_eq_of_strictAncestor hdx hdy hstrict
-                  (by simpa [unshift, Function.update_of_ne he0] using hx_pos)
-                  (by simpa [unshift, Function.update_of_ne he0] using he_pos)
-                simpa [unshift, Function.update_of_ne ha0] using heq_u
+                  (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hx_pos)
+                  (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using he_pos)
+                simpa only [unshift, Function.update_of_ne ha0] using heq_u
               · rw [hy_eq, subEdgePt_of_notMem m e _ _ _ ha]
                 by_contra hne_a
                 have ha_pos : 0 < (x.val.2 a : ℝ) :=
                   lt_of_le_of_ne (x.val.2 a).property.1 (Ne.symm hne_a)
                 rcases dendrite_support_comparable hdx (a := a) (b := e)
-                    (by simpa [unshift, Function.update_of_ne ha0] using ha_pos)
+                    (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using ha_pos)
                     (by simpa [unshift, Function.update_of_ne he0] using hx_pos) with h1 | h2
                 · exact ha h1
                 · have he_strict : e ∈ strictAncestors a :=
@@ -3128,8 +3135,8 @@ private theorem nonTreeBranchPt_complement_le_two [PreconnectedSpace K]
                   obtain ⟨c, hc, hc0, hpc⟩ := exists_child_of_strictAncestors he_strict
                   have hxc : 0 < (x.val.2 c : ℝ) := by
                     have := dendrite_pos_of_ancestor hdx hc
-                      (by simpa [unshift, Function.update_of_ne ha0] using ha_pos)
-                    simpa [unshift, Function.update_of_ne hc0] using this
+                      (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using ha_pos)
+                    simpa only [coe_pos, gt_iff_lt, unshift, Function.update_of_ne hc0] using this
                   have hc_ne_s : c ≠ stemEdge m := by
                     intro hEq; subst hEq; rw [parent_stemEdge] at hpc; exact he0 hpc.symm
                   have hpar := isSubtreePoint_parent_of_pos hxsub hc_ne_s hxc
@@ -3220,7 +3227,7 @@ private theorem dense_treeBranchPts (hd_dense : Dense (range d)) :
         rw [subEdgePt_of_notMem _ _ _ _ _ hnot]; exact hεpos
       · change (subEdgePt n (branchParent k_br) (branchAttach k_br)
           (branchAttach_pos k_br).le (branchAttach_lt k_br).le 0 : ℝ) < ε
-        rw [subEdgePt_zero]; simpa using hεpos
+        rw [subEdgePt_zero]; simpa only [Icc.coe_zero] using hεpos
   · obtain ⟨n, hx1, hsub⟩ := x.property.resolve_left hxne
     have hdx := isSubtreePoint_isDendritePoint_unshift hsub
     let Fpos : Finset ℕ := F.filter (fun m ↦ 0 < (x.val.2 m : ℝ))
@@ -3259,7 +3266,7 @@ private theorem dense_treeBranchPts (hd_dense : Dense (range d)) :
         change |(subEdgePt n (branchParent k_br) (branchAttach k_br)
           (branchAttach_pos k_br).le (branchAttach_lt k_br).le 0 : ℝ) - (x.val.2 0 : ℝ)| < ε
         rw [subEdgePt_zero, isSubtreePoint_coord_zero hsub]
-        simpa using hεpos
+        simpa only [Icc.coe_zero, sub_self, abs_zero] using hεpos
       · by_cases hme : m = e
         · subst hme
           have hval : (pt.val.2 e : ℝ) = branchAttach k_br := by
@@ -3303,7 +3310,7 @@ private theorem dense_treeBranchPts (hd_dense : Dense (range d)) :
                 lt_of_le_of_ne (x.val.2 m).property.1 (Ne.symm hne_m)
               have hm_le : m ≤ e := Fpos.le_max' m (Finset.mem_filter.2 ⟨hmF, hm_pos⟩)
               rcases dendrite_support_comparable hdx (a := m) (b := e)
-                  (by simpa [unshift, Function.update_of_ne hm0] using hm_pos)
+                  (by simpa only [unshift, Function.update_of_ne hm0, coe_pos] using hm_pos)
                   (by simpa [unshift, Function.update_of_ne he0] using he_pos) with h1 | h2
               · exact hm_anc h1
               · have := le_of_mem_ancestors h2
@@ -3343,7 +3350,7 @@ private theorem dense_treeBranchPts (hd_dense : Dense (range d)) :
         · subst hm0
           change (subEdgePt n (branchParent k_br) (branchAttach k_br)
             (branchAttach_pos k_br).le (branchAttach_lt k_br).le 0 : ℝ) < ε
-          rw [subEdgePt_zero]; simpa using hεpos
+          rw [subEdgePt_zero]; simpa only [Icc.coe_zero] using hεpos
         · have hnot : m ∉ ancestors (branchParent k_br) := by
             rw [hk_bp, ancestors_stemEdge, Finset.mem_insert, Finset.mem_singleton]
             tauto
@@ -3383,7 +3390,7 @@ theorem rigidSpace [T2Space K] [PreconnectedSpace K]
       ext ⟨y, hy⟩
       simp only [U', mem_iUnion, mem_preimage, mem_image, mem_univ, iff_true]
       have hpre : h.symm y ∈ ({treeBranchPt d n k hk}ᶜ : Set (RigidAttachment K d)) := fun heq ↦
-        hy (by simpa using congrArg h heq)
+        hy (by simpa only [mem_singleton_iff, Homeomorph.apply_symm_apply] using congrArg h heq)
       obtain ⟨i, hi⟩ := mem_iUnion.1 (hUkcov.symm ▸ hpre)
       exact ⟨i, h.symm y, hi, h.apply_symm_apply y⟩
     have hmem : ∃ (n' k' : ℕ) (hk' : IsTreeBranch n' k'),
@@ -3440,7 +3447,7 @@ theorem rigidSpace [T2Space K] [PreconnectedSpace K]
           exact hxmem
         refine ⟨⟨h.symm x, fun heq ↦ hxne ?_⟩, x, hxU, rfl⟩
         have := congrArg h heq
-        simpa [hEq] using this
+        simpa only [Homeomorph.apply_symm_apply, hEq] using this
       have hU''disj : Pairwise (Disjoint on U'') := fun i₁ i₂ hne ↦ by
         refine Set.disjoint_left.2 fun y hy₁ hy₂ ↦ ?_
         obtain ⟨x₁, hx₁, heq₁⟩ := hy₁
@@ -3668,7 +3675,7 @@ instance connectedSpace (n : ℕ) : ConnectedSpace (RigidSubtree n) := by
         (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
           continuous_const)
       source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp [subtreeGeodesic_zero] }
+      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
   exact ⟨root n, rfl, γ, fun _ _ ↦ mem_univ _⟩
 
 private def subBranchPt (n k : ℕ) (hk : IsTreeBranch n k) : RigidSubtree n :=
@@ -3752,7 +3759,7 @@ private theorem isPreconnected_upper {n e : ℕ} (hanc : stemEdge n ∈ ancestor
 private theorem isPreconnected_lower {n : ℕ} (e : ℕ) {c : ℝ} (hc : 0 < c) :
     IsPreconnected {x : RigidSubtree n | (x.val e : ℝ) < c} := by
   have hroot : root n ∈ {x : RigidSubtree n | (x.val e : ℝ) < c} := by
-    simpa [root] using hc
+    simpa only [root, mem_ofPred_eq, Pi.zero_apply, Icc.coe_zero] using hc
   refine isPreconnected_of_paths_to_set isPreconnected_singleton (singleton_subset_iff.2 hroot) ?_
   intro x hx
   let γ : Path x (root n) :=
@@ -3761,7 +3768,7 @@ private theorem isPreconnected_lower {n : ℕ} (e : ℕ) {c : ℝ} (hc : 0 < c) 
         (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
           continuous_const)
       source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp [subtreeGeodesic_zero] }
+      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
   refine ⟨root n, rfl, γ, ?_⟩
   rintro _ ⟨t, rfl⟩
   exact lt_of_le_of_lt (subGeodesic_le _ x.val e) hx
@@ -3815,7 +3822,7 @@ private theorem branchPt_complement_partition {n k : ℕ} (hk : IsTreeBranch n k
         rw [hEq, parent_stemEdge] at this
         exact hp0 this.symm
       have hpar := isSubtreePoint_parent_of_pos x.property hc_ne_s hxj
-      simpa [parent_childEdge, attach_childEdge, p, a] using hpar
+      simpa only [parent_childEdge, attach_childEdge] using hpar
     by_cases h10 : i₁.val = 0
     · simp only [h10, ↓reduceDIte] at hx₁
       by_cases h20 : i₂.val = 0
@@ -3839,7 +3846,7 @@ private theorem branchPt_complement_partition {n k : ℕ} (hk : IsTreeBranch n k
           · simp only [h21, one_ne_zero, ↓reduceDIte] at hx₂; exact ne_of_gt hx₂ (hpar_c _ hx₁)
           · simp only [h20, h21, ↓reduceDIte] at hx₂
             have hjne : (⟨i₁.val - 2, by omega⟩ : Fin (k + 1)) ≠ ⟨i₂.val - 2, by omega⟩ := fun h ↦
-              hne (Fin.ext (by have := congrArg Fin.val h; dsimp at this; omega))
+              hne (Fin.ext (by have := congrArg Fin.val h; dsimp only at this; omega))
             have hce_ne : childEdge k ⟨i₁.val - 2, by omega⟩ ≠
                 childEdge k ⟨i₂.val - 2, by omega⟩ := fun h ↦ hjne (childEdge_injective k h)
             rcases isSubtreePoint_disjoint_siblings x.property
@@ -3885,16 +3892,16 @@ private theorem branchPt_complement_partition {n k : ℕ} (hk : IsTreeBranch n k
         · obtain ⟨e, he_not, hxe⟩ := hex
           have he0 : e ≠ 0 := by rintro rfl; exact he_not (zero_mem_ancestors p)
           rcases dendrite_support_comparable hdx (a := e) (b := p)
-              (by simpa [unshift, Function.update_of_ne he0] using hxe)
-              (by simpa [unshift, Function.update_of_ne hp0] using hxpos) with h1 | h2
+              (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hxe)
+              (by simpa only [unshift, Function.update_of_ne hp0, coe_pos] using hxpos) with h1 | h2
           · exact (he_not h1).elim
           · have hp_strict : p ∈ strictAncestors e :=
               Finset.mem_erase.2 ⟨fun h ↦ he_not (h ▸ mem_ancestors_self _), h2⟩
             obtain ⟨c, hc, hc0, hpc⟩ := exists_child_of_strictAncestors hp_strict
             have hxc : 0 < (x.val c : ℝ) := by
               have := dendrite_pos_of_ancestor hdx hc
-                (by simpa [unshift, Function.update_of_ne he0] using hxe)
-              simpa [unshift, Function.update_of_ne hc0] using this
+                (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hxe)
+              simpa only [coe_pos, gt_iff_lt, unshift, Function.update_of_ne hc0] using this
             have hc_ne_s : c ≠ stemEdge n := by
               intro hEq; subst hEq; rw [parent_stemEdge] at hpc; exact hp0 hpc.symm
             have hpar := isSubtreePoint_parent_of_pos x.property hc_ne_s hxc
@@ -3913,7 +3920,7 @@ private theorem branchPt_complement_partition {n k : ℕ} (hk : IsTreeBranch n k
             rw [dite_eq_right h0, dite_eq_right h1]
             change 0 < (x.val (childEdge k ⟨j.val + 2 - 2, by omega⟩) : ℝ)
             have hfin : (⟨j.val + 2 - 2, by omega⟩ : Fin (k + 1)) = j := by
-              apply Fin.ext; dsimp; omega
+              apply Fin.ext; dsimp only; omega
             rw [hfin, hcj]; exact hxc
         · push Not at hex
           exfalso
@@ -3931,9 +3938,9 @@ private theorem branchPt_complement_partition {n k : ℕ} (hk : IsTreeBranch n k
                 have hbp_p : ((subBranchPt n k hk).val p : ℝ) = a :=
                   subEdgePt_self n p hp0 a (branchAttach_pos k).le (branchAttach_lt k).le
                 have heq_u := dendrite_eq_of_strictAncestor hdx hdb hstrict
-                  (by simpa [unshift, Function.update_of_ne hp0] using hxpos)
+                  (by simpa only [unshift, Function.update_of_ne hp0, coe_pos] using hxpos)
                   (by simpa [unshift, Function.update_of_ne hp0, hbp_p] using branchAttach_pos k)
-                simpa [subBranchPt, unshift, Function.update_of_ne he0] using heq_u
+                simpa only [unshift, Function.update_of_ne he0, subBranchPt] using heq_u
               · rw [subEdgePt_of_notMem n p a (branchAttach_pos k).le (branchAttach_lt k).le he]
                 exact le_antisymm (hex e he) (x.val e).property.1
       · exact ⟨⟨1, by omega⟩, by simp [U, hgt]⟩
@@ -3962,7 +3969,7 @@ private theorem nonBranchPt_complement_inf {n : ℕ} {y : RigidSubtree n} (hy0 :
         (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
           continuous_const)
       source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp [subtreeGeodesic_zero] }
+      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
   refine ⟨root n, rfl, γ, ?_⟩
   rintro _ ⟨t, rfl⟩ heq
   have hle_all : ∀ a, (y.val a : ℝ) ≤ (x.val a : ℝ) := fun a ↦ by
@@ -3979,16 +3986,16 @@ private theorem nonBranchPt_complement_inf {n : ℕ} {y : RigidSubtree n} (hy0 :
     by_cases ha_anc : a ∈ ancestors b
     · have hstrict : a ∈ strictAncestors b := Finset.mem_erase.2 ⟨by omega, ha_anc⟩
       have heq_u := dendrite_eq_of_strictAncestor hdx hdy hstrict
-        (by simpa [unshift, Function.update_of_ne hb0] using hbx)
-        (by simpa [unshift, Function.update_of_ne hb0] using hby)
-      simpa [unshift, Function.update_of_ne ha0] using heq_u
+        (by simpa only [unshift, Function.update_of_ne hb0, coe_pos] using hbx)
+        (by simpa only [unshift, Function.update_of_ne hb0, coe_pos] using hby)
+      simpa only [unshift, Function.update_of_ne ha0] using heq_u
     · have hya0 : (y.val a : ℝ) = 0 := by
         by_contra hne_a
         have ha_pos : 0 < (y.val a : ℝ) :=
           lt_of_le_of_ne (y.val a).property.1 (Ne.symm hne_a)
         rcases dendrite_support_comparable hdy (a := a) (b := b)
-            (by simpa [unshift, Function.update_of_ne ha0] using ha_pos)
-            (by simpa [unshift, Function.update_of_ne hb0] using hby) with h1 | h2
+            (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using ha_pos)
+            (by simpa only [unshift, Function.update_of_ne hb0, coe_pos] using hby) with h1 | h2
         · exact ha_anc h1
         · have := le_of_mem_ancestors h2; omega
       have hxa0 : (x.val a : ℝ) = 0 := by
@@ -3996,8 +4003,8 @@ private theorem nonBranchPt_complement_inf {n : ℕ} {y : RigidSubtree n} (hy0 :
         have ha_pos : 0 < (x.val a : ℝ) :=
           lt_of_le_of_ne (x.val a).property.1 (Ne.symm hne_a)
         rcases dendrite_support_comparable hdx (a := a) (b := b)
-            (by simpa [unshift, Function.update_of_ne ha0] using ha_pos)
-            (by simpa [unshift, Function.update_of_ne hb0] using hbx) with h1 | h2
+            (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using ha_pos)
+            (by simpa only [unshift, Function.update_of_ne hb0, coe_pos] using hbx) with h1 | h2
         · exact ha_anc h1
         · have := le_of_mem_ancestors h2; omega
       exact hxa0.trans hya0.symm
@@ -4040,15 +4047,15 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
               have hde := isSubtreePoint_isDendritePoint_unshift
                 (isSubtreePoint_subEdgePt hanc he_pos hy_le)
               have heq_u := dendrite_eq_of_strictAncestor hdy hde hstrict
-                (by simpa [unshift, Function.update_of_ne he0] using he_pos)
+                (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using he_pos)
                 (by simpa [unshift, Function.update_of_ne he0, subEdgePt_self n e he0] using he_pos)
-              simpa [unshift, Function.update_of_ne ha0] using heq_u
+              simpa only [unshift, Function.update_of_ne ha0] using heq_u
             · rw [subEdgePt_of_notMem n e _ _ _ ha]
               by_contra hne_a
               have ha_pos : 0 < (y.val a : ℝ) :=
                 lt_of_le_of_ne (y.val a).property.1 (Ne.symm hne_a)
               rcases dendrite_support_comparable hdy (a := a) (b := e)
-                  (by simpa [unshift, Function.update_of_ne ha0] using ha_pos)
+                  (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using ha_pos)
                   (by simpa [unshift, Function.update_of_ne he0] using he_pos) with h1 | h2
               · exact ha h1
               · have := he_max a ha_pos; have := le_of_mem_ancestors h2; exact hae (by omega)
@@ -4073,7 +4080,7 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
           · obtain ⟨a, ha_not, hxa⟩ := hex
             have ha0 : a ≠ 0 := by rintro rfl; exact ha_not (zero_mem_ancestors e)
             rcases dendrite_support_comparable hdx (a := a) (b := e)
-                (by simpa [unshift, Function.update_of_ne ha0] using hxa)
+                (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using hxa)
                 (by simpa [unshift, Function.update_of_ne he0] using hx_pos) with h1 | h2
             · exact ha_not h1
             · have he_strict : e ∈ strictAncestors a :=
@@ -4081,14 +4088,14 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
               obtain ⟨c, hc, hc0, hpc⟩ := exists_child_of_strictAncestors he_strict
               have hxc : 0 < (x.val c : ℝ) := by
                 have := dendrite_pos_of_ancestor hdx hc
-                  (by simpa [unshift, Function.update_of_ne ha0] using hxa)
-                simpa [unshift, Function.update_of_ne hc0] using this
+                  (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using hxa)
+                simpa only [coe_pos, gt_iff_lt, unshift, Function.update_of_ne hc0] using this
               have hc_ne_s : c ≠ stemEdge n := by
                 intro hEq; subst hEq; rw [parent_stemEdge] at hpc; exact he0 hpc.symm
               have hpar := isSubtreePoint_parent_of_pos x.property hc_ne_s hxc
               rw [hpc, heq_e] at hpar
               let k := branchOf c
-              have hbp : branchParent k = e := by simpa [parent, hc0] using hpc
+              have hbp : branchParent k = e := by simpa only [parent, hc0, ↓reduceIte] using hpc
               have hba : branchAttach k = (y.val e : ℝ) := hpar.symm
               have hk : IsTreeBranch n k := by rw [IsTreeBranch, hbp]; exact hanc
               refine hy k hk (Subtype.ext ?_)
@@ -4107,9 +4114,9 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
               · by_cases ha : a ∈ ancestors e
                 · have hstrict : a ∈ strictAncestors e := Finset.mem_erase.2 ⟨hae, ha⟩
                   have heq_u := dendrite_eq_of_strictAncestor hdx hdy hstrict
-                    (by simpa [unshift, Function.update_of_ne he0] using hx_pos)
-                    (by simpa [unshift, Function.update_of_ne he0] using he_pos)
-                  simpa [unshift, Function.update_of_ne ha0] using heq_u
+                    (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hx_pos)
+                    (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using he_pos)
+                  simpa only [unshift, Function.update_of_ne ha0] using heq_u
                 · rw [hy_eq, subEdgePt_of_notMem n e _ _ _ ha]
                   exact le_antisymm (hex a ha) (x.val a).property.1
       · have he_full : (y.val e : ℝ) = edgeLen e := le_antisymm hy_le (not_lt.1 hlt_len)
@@ -4123,7 +4130,7 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
                 (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
                   continuous_const)
               source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-              target' := by simp [subtreeGeodesic_zero] }
+              target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
           refine ⟨root n, rfl, γ, ?_⟩
           rintro _ ⟨t, rfl⟩ heq
           have hxe_ge : (y.val e : ℝ) ≤ (x.val e : ℝ) := by
@@ -4142,15 +4149,15 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
             · by_cases ha : a ∈ ancestors e
               · have hstrict : a ∈ strictAncestors e := Finset.mem_erase.2 ⟨hae, ha⟩
                 have heq_u := dendrite_eq_of_strictAncestor hdx hdy hstrict
-                  (by simpa [unshift, Function.update_of_ne he0] using hx_pos)
-                  (by simpa [unshift, Function.update_of_ne he0] using he_pos)
-                simpa [unshift, Function.update_of_ne ha0] using heq_u
+                  (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using hx_pos)
+                  (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using he_pos)
+                simpa only [unshift, Function.update_of_ne ha0] using heq_u
               · rw [hy_eq, subEdgePt_of_notMem n e _ _ _ ha]
                 by_contra hne_a
                 have ha_pos : 0 < (x.val a : ℝ) :=
                   lt_of_le_of_ne (x.val a).property.1 (Ne.symm hne_a)
                 rcases dendrite_support_comparable hdx (a := a) (b := e)
-                    (by simpa [unshift, Function.update_of_ne ha0] using ha_pos)
+                    (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using ha_pos)
                     (by simpa [unshift, Function.update_of_ne he0] using hx_pos) with h1 | h2
                 · exact ha h1
                 · have he_strict : e ∈ strictAncestors a :=
@@ -4158,8 +4165,8 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
                   obtain ⟨c, hc, hc0, hpc⟩ := exists_child_of_strictAncestors he_strict
                   have hxc : 0 < (x.val c : ℝ) := by
                     have := dendrite_pos_of_ancestor hdx hc
-                      (by simpa [unshift, Function.update_of_ne ha0] using ha_pos)
-                    simpa [unshift, Function.update_of_ne hc0] using this
+                      (by simpa only [unshift, Function.update_of_ne ha0, coe_pos] using ha_pos)
+                    simpa only [coe_pos, gt_iff_lt, unshift, Function.update_of_ne hc0] using this
                   have hc_ne_s : c ≠ stemEdge n := by
                     intro hEq; subst hEq; rw [parent_stemEdge] at hpc; exact he0 hpc.symm
                   have hpar := isSubtreePoint_parent_of_pos x.property hc_ne_s hxc
@@ -4238,7 +4245,8 @@ private theorem dense_branchPts (n : ℕ) :
     · subst hm0
       change |(subEdgePt n (branchParent k_br) (branchAttach k_br)
         (branchAttach_pos k_br).le (branchAttach_lt k_br).le 0 : ℝ) - (x.val 0 : ℝ)| < ε
-      rw [subEdgePt_zero, isSubtreePoint_coord_zero x.property]; simpa using hεpos
+      rw [subEdgePt_zero, isSubtreePoint_coord_zero x.property]; simpa only [Icc.coe_zero,
+          sub_self, abs_zero] using hεpos
     · by_cases hme : m = e
       · subst hme
         have hval : (pt.val e : ℝ) = branchAttach k_br := by
@@ -4259,10 +4267,10 @@ private theorem dense_branchPts (n : ℕ) :
             exact subEdgePt_self n _ (hk_bp ▸ he0) (branchAttach k_br)
               (branchAttach_pos k_br).le (branchAttach_lt k_br).le
           have heq_u := dendrite_eq_of_strictAncestor hdb hdx hstrict
-            (by simpa [unshift, Function.update_of_ne he0, hpt_e] using branchAttach_pos k_br)
-            (by simpa [unshift, Function.update_of_ne he0] using he_pos)
+            (by simpa only [unshift, Function.update_of_ne he0, hpt_e] using branchAttach_pos k_br)
+            (by simpa only [unshift, Function.update_of_ne he0, coe_pos] using he_pos)
           have heq_m : (pt.val m : ℝ) = (x.val m : ℝ) := by
-            simpa [pt, unshift, Function.update_of_ne hm0] using heq_u
+            simpa only [unshift, Function.update_of_ne hm0] using heq_u
           rw [heq_m, sub_self, abs_zero]; exact hεpos
         · have hpt_zero : (pt.val m : ℝ) = 0 :=
             subEdgePt_of_notMem n (branchParent k_br) (branchAttach k_br)
@@ -4273,7 +4281,7 @@ private theorem dense_branchPts (n : ℕ) :
               lt_of_le_of_ne (x.val m).property.1 (Ne.symm hne_m)
             have hm_le : m ≤ e := Fpos.le_max' m (Finset.mem_filter.2 ⟨hmF, hm_pos⟩)
             rcases dendrite_support_comparable hdx (a := m) (b := e)
-                (by simpa [unshift, Function.update_of_ne hm0] using hm_pos)
+                (by simpa only [unshift, Function.update_of_ne hm0, coe_pos] using hm_pos)
                 (by simpa [unshift, Function.update_of_ne he0] using he_pos) with h1 | h2
             · exact hm_anc h1
             · have := le_of_mem_ancestors h2; exact hme (by omega)
@@ -4312,7 +4320,7 @@ private theorem dense_branchPts (n : ℕ) :
         rw [subEdgePt_of_notMem _ _ _ _ _ hnot]; exact hεpos
       · change (subEdgePt n (branchParent k_br) (branchAttach k_br)
           (branchAttach_pos k_br).le (branchAttach_lt k_br).le 0 : ℝ) < ε
-        rw [subEdgePt_zero]; simpa using hεpos
+        rw [subEdgePt_zero]; simpa only [Icc.coe_zero] using hεpos
 
 private theorem homeomorph_branchPt {m n : ℕ} (h : RigidSubtree m ≃ₜ RigidSubtree n)
     {k : ℕ} (hk : IsTreeBranch m k) :
@@ -4337,7 +4345,7 @@ private theorem homeomorph_branchPt {m n : ℕ} (h : RigidSubtree m ≃ₜ Rigid
     ext ⟨y, hy⟩
     simp only [U', mem_iUnion, mem_preimage, mem_image, mem_univ, iff_true]
     have hpre : h.symm y ∈ ({subBranchPt m k hk}ᶜ : Set (RigidSubtree m)) := fun heq ↦
-      hy (by simpa using congrArg h heq)
+      hy (by simpa only [mem_singleton_iff, Homeomorph.apply_symm_apply] using congrArg h heq)
     obtain ⟨i, hi⟩ := mem_iUnion.1 (hUkcov.symm ▸ hpre)
     exact ⟨i, h.symm y, hi, h.apply_symm_apply y⟩
   have hmem : ∃ (k' : ℕ) (hk' : IsTreeBranch n k'),
@@ -4387,7 +4395,7 @@ private theorem homeomorph_branchPt {m n : ℕ} (h : RigidSubtree m ≃ₜ Rigid
           hVk'cov ▸ mem_iUnion.2 ⟨j, hyV⟩
         exact hymem
       refine ⟨⟨h.symm y, fun heq ↦ hyne ?_⟩, y, hyV, rfl⟩
-      simpa [hEq] using congrArg h heq
+      simpa only [Homeomorph.apply_symm_apply, hEq] using congrArg h heq
     have hW'disj : Pairwise (Disjoint on W') := fun j₁ j₂ hne ↦ by
       refine Set.disjoint_left.2 fun x hx₁ hx₂ ↦ ?_
       obtain ⟨y₁, hy₁, heq₁⟩ := hx₁; obtain ⟨y₂, hy₂, heq₂⟩ := hx₂
@@ -4527,7 +4535,7 @@ private theorem squareDenseSeq_injective : Injective squareDenseSeq := fun n₁ 
   have hu : Nat.unpair n₁ = Nat.unpair n₂ :=
     Prod.ext (dyadic_injective h1) (dyadic_injective h2)
   have hp := congrArg (fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2) hu
-  simpa using hp
+  simpa only [Nat.pair_unpair] using hp
 
 private theorem exists_dyadicI_in_open {U : Set I} (hUo : IsOpen U) {x : I} (hxU : x ∈ U) :
     ∃ m : ℕ, dyadicI m ∈ U := by
@@ -4553,7 +4561,7 @@ private theorem squareDenseSeq_dense : Dense (range squareDenseSeq) := by
   obtain ⟨m₁, hm₁⟩ := exists_dyadicI_in_open hUo hp1
   obtain ⟨m₂, hm₂⟩ := exists_dyadicI_in_open hVo hp2
   exact ⟨squareDenseSeq (Nat.pair m₁ m₂), hUV ⟨by simpa [squareDenseSeq] using hm₁,
-    by simpa [squareDenseSeq] using hm₂⟩, Nat.pair m₁ m₂, rfl⟩
+    by simpa only [squareDenseSeq, Nat.unpair_pair] using hm₂⟩, Nat.pair m₁ m₂, rfl⟩
 
 /-- Every point-complement of the unit square `I × I` is connected. -/
 private theorem isPreconnected_compl_square (p : I × I) : IsPreconnected ({p}ᶜ : Set (I × I)) := by
@@ -4683,7 +4691,7 @@ private theorem hilbertCubeDenseSeq_dense : Dense (range hilbertCubeDenseSeq) :=
     rw [hilbertCubeDenseSeq, hof, listToHilbert, dite_eq_left hltL]
     exact congrArg dyadicI (List.getElem_ofFn (f := f) (i := i) hltL)
   rw [hval]
-  simpa [hiF'] using hf ⟨i, hiN⟩
+  simpa only [hiF', ↓reduceDIte] using hf ⟨i, hiN⟩
 
 /-- Every point-complement of the Hilbert cube `ℕ → I` is connected. -/
 private theorem isPreconnected_compl_hilbertCube (p : ℕ → I) :
@@ -4740,7 +4748,7 @@ private theorem isPreconnected_compl_hilbertCube (p : ℕ → I) :
         by_cases hi : i = j
         · subst hi; simp only [↓reduceIte]; apply Subtype.ext; simp only [Icc.coe_one, sub_self,
             zero_mul, one_mul, zero_add]
-        · simp [hi] }
+        · simp only [hi, ↓reduceIte] }
   have hγ1_j : ∀ s : I, γ1 s j = q j := fun s ↦ by
     change (if j = j then q j else _) = q j; simp only [↓reduceIte]
   have hγ2_j1 : ∀ s : I, γ2 s (j + 1) = c (j + 1) := fun s ↦ by
@@ -4787,7 +4795,7 @@ private theorem realNonzero_injective : Injective realNonzero := by
   have hmag : ((p₁.1 / 2 : ℕ) : ℝ) + dyadic p₁.2 = ((p₂.1 / 2 : ℕ) : ℝ) + dyadic p₂.2 := by
     by_cases h1 : p₁.1 % 2 = 0
     · have h2 : p₂.1 % 2 = 0 := by omega
-      simpa [h1, h2] using h
+      simpa only [h1, ↓reduceIte, one_mul, h2] using h
     · have h2 : ¬p₂.1 % 2 = 0 := by omega
       simp only [h1, h2, ↓reduceIte] at h; linarith
   have hdiv : p₁.1 / 2 = p₂.1 / 2 := by
@@ -4815,7 +4823,7 @@ private theorem exists_realNonzero_in_open {U : Set ℝ} (hUo : IsOpen U) {x : �
     · positivity
     · exact h
   have hy_dist : |y - x| < r := by
-    dsimp [y]; split_ifs with h
+    dsimp only [y]; split_ifs with h
     · rw [h, sub_zero, abs_of_pos (half_pos hrpos)]; linarith
     · rw [sub_self, abs_zero]; exact hrpos
   let δ : ℝ := min (r - |y - x|) |y| / 2
@@ -4848,7 +4856,8 @@ private theorem exists_realNonzero_in_open {U : Set ℝ} (hUo : IsOpen U) {x : �
     refine ⟨m, hball ?_⟩
     have hval : realNonzero m = (k : ℝ) + dyadic s := by
       unfold realNonzero
-      simp [m, Nat.unpair_pair]
+      simp only [Nat.unpair_pair, Nat.mul_mod_right, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero,
+          not_false_eq_true, mul_div_cancel_left₀, one_mul, m]
     rw [hval, Metric.mem_ball, Real.dist_eq]
     have hz_eq : z = y := abs_of_pos hypos
     rw [hz_eq] at hclose
@@ -4928,13 +4937,13 @@ private theorem realPowerDenseSeq_dense : Dense (range realPowerDenseSeq) := by
     rw [realPowerDenseSeq, hof, listToRealPower, dite_eq_left hltL]
     exact congrArg realNonzero (List.getElem_ofFn (f := f) (i := i) hltL)
   rw [hval]
-  simpa [hiF'] using hf ⟨i, hiN⟩
+  simpa only [hiF', ↓reduceDIte] using hf ⟨i, hiN⟩
 
 /-- Every point-complement of `ℕ → ℝ` is connected. -/
 private theorem isPreconnected_compl_realPower (p : ℕ → ℝ) :
     IsPreconnected ({p}ᶜ : Set (ℕ → ℝ)) := by
   let c : ℕ → ℝ := fun i ↦ p i + 1
-  have hc : ∀ i, c i ≠ p i := fun i h ↦ by dsimp [c] at h; linarith
+  have hc : ∀ i, c i ≠ p i := fun i h ↦ by dsimp only [c] at h; linarith
   have hc_mem : c ∈ ({p}ᶜ : Set (ℕ → ℝ)) := fun h ↦ hc 0 (congrFun h 0)
   refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
     (singleton_subset_iff.2 hc_mem) ?_
@@ -5926,7 +5935,7 @@ theorem fixedPointProperty : FixedPointProperty Space := by
       rw [hb, Set.Icc.coe_one]; linarith [((f b).val N).property.2]
     have hord : (range g).OrdConnected := (isPreconnected_range hg).ordConnected
     obtain ⟨x, hx⟩ := hord.out ⟨a, rfl⟩ ⟨b, rfl⟩ ⟨hga, hgb⟩
-    exact ⟨x, Subtype.ext (by dsimp [g] at hx; linarith)⟩
+    exact ⟨x, Subtype.ext (by dsimp only [g] at hx; linarith)⟩
   choose seq hseq using hex
   obtain ⟨x₀, -, φ, hφ_mono, hφ_lim⟩ :=
     isCompact_univ.tendsto_subseq (fun N ↦ mem_univ (seq N))

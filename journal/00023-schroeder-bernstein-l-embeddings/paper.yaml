@@ -2,14 +2,14 @@ id: TBE-J-00023
 slug: schroeder-bernstein-l-embeddings
 title: "Failure of the Schröder–Bernstein Property for Mutual $l$-Embeddings"
 short_title: "Failure of Schröder–Bernstein for mutual $l$-embeddings"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus 5.5"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -59,6 +59,10 @@ novelty_note: >-
   general Tychonoff case of Open Problem 4.4.6; no priority claim is made beyond
   the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00023-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

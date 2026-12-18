@@ -94,8 +94,8 @@ private theorem shorten_closed_row [NormalSpace X] {m : ℕ} (hm : 2 ≤ m)
   have hCP : C ∈ P := ⟨hC, fun h ↦ hBC (mem_singleton_iff.mp h).symm⟩
   let base (F : Set X) := if F = A then A ∪ B else F
   let r (F : Set X) := if F = C then C ∪ frontier U else base F
-  have hrA : r A = A ∪ B := by simp [r, base, hAC]
-  have hrC : r C = C ∪ frontier U := by simp [r]
+  have hrA : r A = A ∪ B := by simp only [hAC, ↓reduceIte, r, base]
+  have hrC : r C = C ∪ frontier U := by simp only [↓reduceIte, r]
   have hsub (F : Set X) : F ⊆ r F := by
     by_cases hFC : F = C
     · subst F
@@ -105,7 +105,7 @@ private theorem shorten_closed_row [NormalSpace X] {m : ℕ} (hm : 2 ≤ m)
     · subst F
       rw [hrA]
       exact subset_union_left
-    simp [r, base, hFC, hFA]
+    simp only [hFC, ↓reduceIte, hFA, Std.le_refl, r, base]
   have hbase (F K : Set X) (hF : F ∈ P) (hK : K ∈ P) (hne : F ≠ K) :
       Disjoint (base F) (base K) := by
     by_cases hFA : F = A
@@ -173,7 +173,7 @@ private theorem shorten_closed_row [NormalSpace X] {m : ℕ} (hm : 2 ≤ m)
     let V (F : Set X) :=
       if F = A then O (r A) ∩ U else
       if F = B then O (r A) ∩ (closure U)ᶜ else O (r F)
-    have hVA : V A = O (r A) ∩ U := by simp [V]
+    have hVA : V A = O (r A) ∩ U := by simp only [↓reduceIte, V]
     have hVB : V B = O (r A) ∩ (closure U)ᶜ := by simp [V, hAB.symm]
     have hq (F : Set X) (hF : F ∈ Φ) : q F ∈ P := by
       by_cases he : F = B
@@ -187,12 +187,12 @@ private theorem shorten_closed_row [NormalSpace X] {m : ℕ} (hm : 2 ≤ m)
       by_cases hFA : F = A
       · subst F
         rw [hVA]
-        simp [q]
+        simp only [ite_self, inf_le_left, q]
       by_cases hFB : F = B
       · subst F
         rw [hVB]
-        simp [q]
-      · simp [V, q, hFA, hFB]
+        simp only [↓reduceIte, inf_le_left, q]
+      · simp only [hFA, ↓reduceIte, hFB, Std.le_refl, V, q]
     have hsplit : Disjoint (V A) (V B) := by
       rw [hVA, hVB]
       exact (disjoint_compl_right_iff_subset.mpr (subset_closure : U ⊆ closure U)).mono
@@ -253,7 +253,7 @@ private theorem shorten_closed_row [NormalSpace X] {m : ℕ} (hm : 2 ≤ m)
                 (fun he ↦ hAC (hri hAP hCP he))) hxF ((hO.1 _ (mem_image_of_mem r hCP)).2 hxRC)
           exact mem_iUnion₂.mpr ⟨B, hB, hVB.symm ▸ And.intro hxF hxC⟩
       · have hFB : F ≠ B := fun he ↦ hF.2 (mem_singleton_iff.mpr he)
-        exact mem_iUnion₂.mpr ⟨F, hF.1, by simpa [V, hFA, hFB] using hxF⟩
+        exact mem_iUnion₂.mpr ⟨F, hF.1, by simpa only [hFA, ↓reduceIte, hFB, V] using hxF⟩
 
 /-- Expansion of sequences of closed systems of bounded size. The predicate on the
 set of active rows allows both requiring every row to be nonempty and requiring
@@ -331,12 +331,12 @@ variable {D X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 /-- The compact coordinate of a direct image. -/
 theorem act_sets (hf : Continuous f) (z : Obj D X) (i : D) :
     (act D f z).val.1 i = NonemptyCompacts.map f hf (z.val.1 i) := by
-  simp [act, hf]
+  simp only [act, hf, ↓reduceDIte]
 
 /-- The marked points of a direct image. -/
 theorem act_marks (hf : Continuous f) (z : Obj D X) (n : ℕ) :
     (act D f z).val.2 n = f (z.val.2 n) := by
-  simp [act, hf]
+  simp only [act, hf, ↓reduceDIte, comp_apply]
 
 /-- Direct image is continuous in the Vietoris and product topologies. -/
 theorem continuous_act (D : Type) (hf : Continuous f) : Continuous (act D f) := by
@@ -486,7 +486,7 @@ theorem unbounded_iInter {I : Type*} [Countable I] (S : I → Set Index)
   cases isEmpty_or_nonempty I with
   | inl _ =>
     obtain ⟨α, hα⟩ := exists_gt γ
-    exact ⟨α, by simp, hα⟩
+    exact ⟨α, by simp only [iInter_of_empty, mem_univ], hα⟩
   | inr _ =>
     obtain ⟨f, hf⟩ := exists_surjective_nat I
     have hT : ∀ (k : ℕ) (α : Index), ∃ j ∈ S (f k.unpair.1) ∩ Ioi γ, α < j := by
@@ -559,7 +559,7 @@ theorem exists_nhds_fix (hid : ∀ x, m (x, x) = x) {c k : Index}
     rw [hyj'] at hy
     exact eq_succ_of_index_mem_basic hy
   refine ⟨U' ∩ (fun x ↦ m (pt α, x)) ⁻¹' U', hU'o.inter (hU'o.preimage (hm _)),
-    ⟨hαU', by simpa [hid] using hαU'⟩, fun a ha ↦ ?_⟩
+    ⟨hαU', by simpa only [mem_preimage, hid] using hαU'⟩, fun a ha ↦ ?_⟩
   have hb : m (pt α, nd a) ∈ U' := ha.2
   by_cases hY : m (pt α, nd a) ∈ range pt
   · obtain ⟨j, hj⟩ := hY
@@ -615,7 +615,7 @@ theorem unbounded_limSet (hid : ∀ x, m (x, x) = x) : Unbounded (limSet m) := b
   have hCu := unbounded_iInter S hSc hSu
   have hmemT : ∀ x ∈ ⋂ i, S i, ∀ i, Unbounded (T i) → x ∈ T i := fun x hx i h ↦ by
     have := mem_iInter.1 hx i
-    simpa [S, h] using this
+    simpa only [h, ↓reduceIte, S] using this
   obtain ⟨c₁, hc₁, hc₁0⟩ := hCu α₀
   obtain ⟨c₂, hc₂, hc₁₂⟩ := hCu c₁
   -- An element `c` of the intersection and an index `δ > α₀` with `m (c, δ) ≠ δ`.
@@ -799,7 +799,8 @@ theorem small_ind_zero : SmallInductiveDimLe 0 KuleszaSpace := by
 /-- Every clopen superset of the fixed points is regular at the one-letter zero prefix. -/
 theorem regular_at_zero {U : Set KuleszaSpace} (hu : IsClopen U)
     (hf : ∀ x, shift x = x → x ∈ U) : Reg U [⊥] := by
-  have h0 : ∀ y ∈ [(⊥ : OmegaOne)], ¬ IsSuccLimit y := by simp [not_isSuccLimit_bot]
+  have h0 : ∀ y ∈ [(⊥ : OmegaOne)], ¬ IsSuccLimit y := by simp only [List.mem_cons,
+      List.not_mem_nil, or_false, forall_eq, not_isSuccLimit_bot, not_false_eq_true]
   refine (reg_or_reg_compl hu (List.cons_ne_nil _ _) h0).resolve_right ?_
   intro h
   obtain ⟨α, t, ha, ht, hp⟩ :=
@@ -822,7 +823,8 @@ theorem common_moved_point (U : ℕ → Set KuleszaSpace) (hu : ∀ n, IsClopen 
     intro i
     refine ⟨hn i, ?_⟩
     exact (hg _ _).trans_lt ((lt_succ _).trans_eq (hc i).symm)
-  have h0 : ∀ y ∈ [(⊥ : OmegaOne)], ¬ IsSuccLimit y := by simp [not_isSuccLimit_bot]
+  have h0 : ∀ y ∈ [(⊥ : OmegaOne)], ¬ IsSuccLimit y := by simp only [List.mem_cons,
+      List.not_mem_nil, or_false, forall_eq, not_isSuccLimit_bot, not_false_eq_true]
   let x : KuleszaSpace := ⟨pt [⊥] c, pt_mem_kSet h0 hn⟩
   exact ⟨x, shift_moves (hn 0), fun n => hreg n c (ho n) x rfl⟩
 
@@ -1003,9 +1005,9 @@ lemma preimage_boolCoord (U : {U : Set X // IsClopen U}) :
   ext x
   change boolCoord X x U = _ ↔ x ∈ U.val
   by_cases hx : x ∈ U.val
-  · simp [boolCoord, hx]
+  · simp only [boolCoord, hx, ↓reduceIte]
   · have h1 : ¬ (1 : Multiplicative (ZMod 2)) = Multiplicative.ofAdd 1 := by decide
-    simp [boolCoord, hx, h1]
+    simp only [boolCoord, hx, ↓reduceIte, h1]
 
 /-- If the clopen sets of a Hausdorff space `X` form a basis, then `boolCoord` is an embedding. -/
 lemma isEmbedding_boolCoord [T2Space X] (hB : IsTopologicalBasis {U : Set X | IsClopen U}) :
@@ -1165,12 +1167,13 @@ private lemma bitPrefix_eq_iff (r s : Branch) (n : ℕ) :
   constructor
   · intro he k hk
     have hmem : k ∈ bitPrefix r n ↔ k ∈ bitPrefix s n := he ▸ Iff.rfl
-    simpa [bitPrefix, hk] using hmem
+    simpa only [bitPrefix, Finset.mem_filter, Finset.mem_range, hk, true_and,
+        Bool.coe_iff_coe] using hmem
   · intro h
     ext k
     by_cases hk : k < n
-    · simp [bitPrefix, hk, h k hk]
-    · simp [bitPrefix, hk]
+    · simp only [bitPrefix, Finset.mem_filter, Finset.mem_range, hk, h k hk, true_and]
+    · simp only [bitPrefix, Finset.mem_filter, Finset.mem_range, hk, false_and]
 
 private def node (r : Branch) (n : ℕ) : Node := (n, bitPrefix r n, r n)
 
@@ -1237,7 +1240,7 @@ private lemma node_not_own_sibling (r : Branch) (m n : ℕ) : node r n ≠ sibli
   intro h
   obtain rfl : n = m := congrArg Prod.fst h
   have he := congrArg (fun x : Node => x.2.2) h
-  simp [node, sibling] at he
+  simp only [node, sibling, Bool.eq_not_self] at he
 
 private lemma K_subset_U (r : Branch) : K r ⊆ U r := by
   rintro y (rfl | ⟨n, rfl⟩) ⟨m, he⟩
@@ -1340,7 +1343,8 @@ private lemma proj_open : IsOpenMap proj := by
   have hcard : A.card < Fintype.card (Sheet t) := by
     calc
       A.card ≤ S.card := Finset.card_image_le
-      _ < Fintype.card (Sheet t) := by simpa [t, node, Sheet] using Nat.lt_succ_of_le hsize
+      _ < Fintype.card (Sheet t) := by simpa only [Sheet, node, Fintype.card_fin,
+          Order.lt_add_one_iff, Nat.succ_eq_add_one, t] using Nat.lt_succ_of_le hsize
   obtain ⟨i, hi⟩ : ∃ i, i ∉ A := by
     by_contra! hfull
     rw [Finset.eq_univ_of_forall hfull, Finset.card_univ] at hcard
@@ -1381,7 +1385,7 @@ private lemma graph_closed (s : Selector) : IsClosed (graph s) := by
   refine ⟨univ, univ_mem, {s}, ?_⟩
   rintro t i _ hi ⟨u, he⟩
   cases he
-  exact hi s (by simp) rfl
+  exact hi s (by simp only [Finset.mem_singleton]) rfl
 
 private lemma compact_finite {K : Set X} (hK : IsCompact K) : K.Finite := by
   classical
@@ -1413,7 +1417,8 @@ private lemma aleph_X : IsAlephZeroSpace X := by
   refine ⟨inferInstance, inferInstance, range (fun x : X => {x}), countable_range _, ?_⟩
   intro K U hK _ hKU
   let F := (compact_finite hK).toFinset.image fun x => ({x} : Set X)
-  have hF : (⋃ A ∈ F, A) = K := by ext x; simp [F]
+  have hF : (⋃ A ∈ F, A) = K := by ext x; simp only [Finset.mem_image, Finite.mem_toFinset,
+      iUnion_exists, biUnion_and', iUnion_iUnion_eq_right, biUnion_of_singleton, F]
   refine ⟨F, ?_, hF.ge, hF ▸ hKU⟩
   intro A hA
   obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp hA
@@ -1612,7 +1617,7 @@ variable {X : Type} [TopologicalSpace X]
 
 /-- The whole space is an ICO set. -/
 theorem isIcoSet_univ : IsIcoSet (univ : Set X) :=
-  ⟨isOpen_univ, fun Q hQ _ ↦ by simpa using hQ⟩
+  ⟨isOpen_univ, fun Q hQ _ ↦ by simpa only [subset_univ, inf_of_le_right] using hQ⟩
 
 /-- The empty set is an ICO set. -/
 theorem isIcoSet_empty : IsIcoSet (∅ : Set X) :=
@@ -1703,11 +1708,11 @@ theorem mem_D {U : Set X} {y : Sp X} : y ∈ D U ↔ y.val U = true := Iff.rfl
 
 /-- `D` sends `∅` to `∅`. -/
 theorem D_empty : D (∅ : Set X) = ∅ := by
-  ext y; simp [mem_D, y.prop.empty]
+  ext y; simp only [mem_D, y.prop.empty, Bool.false_eq_true, mem_empty_iff_false]
 
 /-- `D` sends the whole space to the whole space. -/
 theorem D_univ : D (univ : Set X) = univ := by
-  ext y; simp [mem_D, y.prop.univ]
+  ext y; simp only [mem_D, y.prop.univ, mem_univ]
 
 /-- `D` vanishes off the ICO sets. -/
 theorem D_of_not {U : Set X} (hU : ¬ IsIcoSet U) : D U = ∅ := by
@@ -1717,12 +1722,12 @@ theorem D_of_not {U : Set X} (hU : ¬ IsIcoSet U) : D U = ∅ := by
 /-- `D` preserves meets of ICO sets. -/
 theorem D_inter {U V : Set X} (hU : IsIcoSet U) (hV : IsIcoSet V) :
     D U ∩ D V = D (U ∩ V) := by
-  ext y; simp [mem_D, y.prop.inter U V hU hV]
+  ext y; simp only [mem_inter_iff, mem_D, y.prop.inter U V hU hV, Bool.and_eq_true]
 
 /-- `D` preserves joins of ICO sets. -/
 theorem D_union {U V : Set X} (hU : IsIcoSet U) (hV : IsIcoSet V) :
     D U ∪ D V = D (U ∪ V) := by
-  ext y; simp [mem_D, y.prop.union U V hU hV]
+  ext y; simp only [mem_union, mem_D, y.prop.union U V hU hV, Bool.or_eq_true]
 
 /-- The basic sets form a basis of the spectral topology. -/
 theorem isTopologicalBasis_D : IsTopologicalBasis (range (D (X := X))) where
@@ -1798,7 +1803,7 @@ theorem isCompact_D (U : Set X) : IsCompact (D U) := by
   ext y
   exact ⟨fun hy ↦ ⟨⟨y.val, y.prop⟩, hy, rfl⟩, by rintro ⟨h, hh, rfl⟩; exact hh⟩
 
-instance : CompactSpace (Sp X) := ⟨by simpa [D_univ] using isCompact_D (univ : Set X)⟩
+instance : CompactSpace (Sp X) := ⟨by simpa only [D_univ] using isCompact_D (univ : Set X)⟩
 
 /-- Every compact open set of the spectrum is a basic set `D U` with `U` an ICO set. -/
 theorem exists_eq_D {O : Set (Sp X)} (hc : IsCompact O) (ho : IsOpen O) :
@@ -1828,8 +1833,10 @@ theorem isSoberSpace_Sp : IsSoberSpace (Sp X) := by
     { supp := fun U hU ↦ by
         obtain ⟨y, -, hy⟩ := of_decide_eq_true hU
         exact y.prop.supp U hy
-      empty := by simp [g, D_empty]
-      univ := by simpa [g, D_univ] using hirr.nonempty
+      empty := by simp only [D_empty, empty_subset, inf_of_le_right, Set.not_nonempty_empty,
+          decide_false, g]
+      univ := by simpa only [D_univ, subset_univ, inf_of_le_left, decide_eq_true_eq,
+          g] using hirr.nonempty
       inter := fun U V hU hV ↦ by
         change decide (C ∩ D (U ∩ V)).Nonempty = (decide _ && decide _)
         rw [← D_inter hU hV, Bool.eq_iff_iff]
@@ -1875,7 +1882,7 @@ noncomputable def e (x : X) : Sp X where
   val U := decide (x ∈ U ∧ IsIcoSet U)
   prop :=
     { supp := fun _ h ↦ (of_decide_eq_true h).2
-      empty := by simp
+      empty := by simp only [mem_empty_iff_false, false_and, decide_false]
       univ := by simp only [decide_eq_true_eq]; exact ⟨mem_univ x, isIcoSet_univ⟩
       inter := fun U V hU hV ↦ by
         rw [Bool.eq_iff_iff]
@@ -1890,7 +1897,7 @@ noncomputable def e (x : X) : Sp X where
 
 /-- The value of `e x` at a set. -/
 theorem e_val (x : X) (U : Set X) : (e x).val U = true ↔ x ∈ U ∧ IsIcoSet U := by
-  simp [e]
+  simp only [e, decide_eq_true_eq]
 
 /-- The preimage of `D U` under `e` is `U`, for an ICO set `U`. -/
 theorem preimage_e_D {U : Set X} (hU : IsIcoSet U) : e ⁻¹' D U = U := by
@@ -2123,7 +2130,7 @@ def sierpTop : TopologicalSpace Bool where
 @[instance_reducible]
 def specZTop : TopologicalSpace (Option ℕ) where
   IsOpen U := U = ∅ ∨ (none ∈ U ∧ Uᶜ.Finite)
-  isOpen_univ := Or.inr ⟨trivial, by simp⟩
+  isOpen_univ := Or.inr ⟨trivial, by simp only [compl_univ, finite_empty]⟩
   isOpen_inter U V hU hV := by
     rcases hU with rfl | ⟨hn1, hf1⟩
     · exact Or.inl (empty_inter V)
@@ -2149,7 +2156,7 @@ lemma isClosed_specZ_iff {F : Set (Option ℕ)} :
   let : TopologicalSpace (Option ℕ) := specZTop
   rw [← isOpen_compl_iff]
   change Fᶜ = ∅ ∨ (none ∈ Fᶜ ∧ (Fᶜ)ᶜ.Finite) ↔ _
-  simp [compl_empty_iff]
+  simp only [compl_empty_iff, mem_compl_iff, compl_compl]
 
 lemma isClosed_specZ_singleton_some (n : ℕ) :
     @IsClosed (Option ℕ) specZTop {some n} := by
@@ -2212,7 +2219,7 @@ lemma isCompact_of_isOpen_specZ {S : Set (Option ℕ)} (hSo : @IsOpen (Option �
   rw [isCompact_iff_finite_subcover]
   intro ι U hUo hScov
   rcases hSo with rfl | ⟨hnS, _⟩
-  · exact ⟨∅, by simp⟩
+  · exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
   · obtain ⟨i₀, hi₀⟩ := mem_iUnion.mp (hScov hnS)
     have hU₀fin : (U i₀)ᶜ.Finite := by
       rcases hUo i₀ with h | ⟨_, hfin⟩
@@ -2296,7 +2303,7 @@ theorem disproved : ¬ Opit2Ch57To70.BstEveryTopSpaceJacspectralifiable := by
       have heq : f ⁻¹' {some 0} = {false} := by
         ext b; cases b <;> simp [f]
       rw [heq, ← isOpen_compl_iff]
-      exact Or.inr (by simp)
+      exact Or.inr (by simp only [Bool.compl_singleton, Bool.not_false, mem_singleton_iff])
     | succ k =>
       have heq : f ⁻¹' {some (k + 1)} = ∅ := by
         ext b; cases b <;> simp [f]
@@ -2321,7 +2328,7 @@ theorem disproved : ¬ Opit2Ch57To70.BstEveryTopSpaceJacspectralifiable := by
       · exact ⟨true, htU, rfl⟩
     have hmem : p false ∈ closure (p '' ({true} : Set Bool)) :=
       image_closure_subset_closure_image hpcont ⟨false, hft, rfl⟩
-    simpa [y₀, y₁] using hmem
+    simpa only [image_singleton] using hmem
   have hy₁_not_closed : ¬ IsClosed ({y₁} : Set Y) := by
     intro hcl
     rw [hcl.closure_eq] at hy₀_mem
@@ -2376,29 +2383,34 @@ theorem disproved : ¬ Opit2Ch57To70.BstEveryTopSpaceJacspectralifiable := by
           by_cases hy : y ∈ A
           · exact iff_of_false (by simp [g₂, hy]) fun h ↦ hc_not_A (h ▸ hy)
           · by_cases hyc : y = c
-            · subst hyc; simp [g₂, hc_not_A]
-            · simp [g₂, hy, hyc]
+            · subst hyc; simp only [mem_preimage, hc_not_A, ↓reduceIte, mem_singleton_iff, g₂]
+            · simp only [mem_preimage, hy, ↓reduceIte, hyc, mem_singleton_iff, reduceCtorEq, g₂]
         rw [heq]; exact hc_closed
       | succ m =>
         have heq : g₂ ⁻¹' {some (m + 2)} = ∅ := by
           ext y
           by_cases hy : y ∈ A
-          · simp [g₂, hy]
+          · simp only [mem_preimage, hy, ↓reduceIte, mem_singleton_iff, Option.some.injEq,
+              Nat.right_eq_add, Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false,
+              mem_empty_iff_false, g₂]
           · by_cases hyc : y = c
-            · subst hyc; simp [g₂, hc_not_A]
-            · simp [g₂, hy, hyc]
+            · subst hyc; simp only [mem_preimage, hc_not_A, ↓reduceIte, mem_singleton_iff,
+                Option.some.injEq, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+                mem_empty_iff_false, g₂]
+            · simp only [mem_preimage, hy, ↓reduceIte, hyc, mem_singleton_iff, reduceCtorEq,
+                mem_empty_iff_false, g₂]
         rw [heq]; exact isClosed_empty
   have hg₁_fac : ∀ b : Bool, g₁ (p b) = f b := by
     intro b; cases b
-    · simp [g₁, f, A, y₀, subset_closure (mem_singleton y₀)]
-    · simp [g₁, f, y₁, hy₁_not_A]
+    · simp only [subset_closure (mem_singleton y₀), ↓reduceIte, Bool.false_eq_true, g₁, A, y₀, f]
+    · simp only [hy₁_not_A, ↓reduceIte, g₁, f, y₁]
   have hg₂_fac : ∀ b : Bool, g₂ (p b) = f b := by
     intro b; cases b
-    · simp [g₂, f, A, y₀, subset_closure (mem_singleton y₀)]
-    · simp [g₂, f, y₁, hy₁_not_A, hc_ne_y₁.symm]
+    · simp only [subset_closure (mem_singleton y₀), ↓reduceIte, Bool.false_eq_true, g₂, A, y₀, f]
+    · simp only [hy₁_not_A, ↓reduceIte, hc_ne_y₁.symm, g₂, f, y₁]
   have hg₁₂ : g₁ = g₂ := (huniq g₁ ⟨hg₁_cont, hg₁_fac⟩).trans (huniq g₂ ⟨hg₂_cont, hg₂_fac⟩).symm
   have hval := congrFun hg₁₂ c
-  simp [g₁, g₂, hc_not_A] at hval
+  simp only [hc_not_A, ↓reduceIte, reduceCtorEq, g₁, g₂] at hval
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4546
 
@@ -2540,7 +2552,7 @@ private theorem exists_change {U : Set (ℕ → Bool)} (hu : IsOpen U)
   obtain ⟨_, ⟨G, F, _, rfl⟩, hz, hs⟩ := (isTopologicalBasis_pi (X := fun _ : ℕ ↦ Bool)
     fun _ ↦ isTopologicalBasis_opens).exists_subset_of_mem_open hzero hu
   obtain ⟨n, hn⟩ := F.exists_notMem
-  refine ⟨fun k ↦ decide (k = n), hs ?_, n, by simp⟩
+  refine ⟨fun k ↦ decide (k = n), hs ?_, n, by simp only [decide_true]⟩
   intro i hi
   have hne : i ≠ n := fun he ↦ hn (he ▸ hi)
   simpa only [hne, decide_false] using hz i hi
@@ -3475,7 +3487,8 @@ private theorem mem_range_inclusion [Nonempty D] [CompactSpace X] [T2Space X]
     {A : Set X} (hA : IsClosed A) (w : Obj D X) :
     w ∈ range (act D (Subtype.val : A → X)) ↔ ∀ d, (w.val.1 d : Set X) ⊆ A := by
   have := hA.isClosedEmbedding_subtypeVal.compactSpace
-  have he : range (Subtype.val : A → X) = A := by ext; simp
+  have he : range (Subtype.val : A → X) = A := by ext; simp only [Subtype.range_coe_subtype,
+      ofPred_mem_eq]
   rw [mem_range_act continuous_subtypeVal, he]
 
 end
@@ -3505,7 +3518,7 @@ theorem isNormal (D : Type) [Finite D] [Nonempty D] :
     · intro _
       exact ⟨fun z ↦ isEmptyElim (z.val.2 0)⟩
     · rintro ⟨x⟩
-      exact ⟨⟨(fun _ ↦ {x}, fun _ ↦ x), fun _ _ ↦ by simp⟩⟩
+      exact ⟨⟨(fun _ ↦ {x}, fun _ ↦ x), fun _ _ ↦ by simp only [NonemptyCompacts.mem_singleton]⟩⟩
   · intro X _ _ _ ι A hA
     ext w
     rw [mem_range_inclusion (isClosed_iInter hA), mem_iInter]

@@ -27,7 +27,8 @@ derived from them (`docs/agents/design.md`).
   patched from another source** or "corrected"; suspected errors go in the layer's README errata, and differences
   between our content and a source are pinned with a note in `data/crosswalks/content--sources/differences.yaml`.
 - **Results are proved in Lean before they are listed.** The published site shows only Lean-verified results;
-  nothing is marked `proved` without a complete proof, and derived values are never stored (`docs/agents/content.md`).
+  nothing is marked `proved` without a complete proof. A stored value may also be derivable when it carries its own
+  checked proof (`docs/agents/content.md`).
 - **Every journal paper must be formalised.** Follow the claim-by-claim verification and independent
   review in [journal/README.md](journal/README.md) before publication or revision, including surveys.
   Reuse the compiled library and formalise any missing steps or stronger claims before release.
@@ -42,7 +43,10 @@ derived from them (`docs/agents/design.md`).
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
   pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
   the normal check; when a clean build is still needed, see `docs/agents/lean.md`), and `lake lint` must pass.
-  Lean follows Mathlib's style and aims at Mathlib-inclusion standard.
+  Lean follows Mathlib's style and aims at Mathlib-inclusion standard. For main-theory Lean and when integrating
+  results from `OpenProblems/Resolved/` into the main library (not for standalone open-problem submissions), follow
+  the cold/warm build structuring rules in `docs/agents/lean.md` ("Cold-build architecture, main-theory structure,
+  and integrating open problems") to keep cold CI under 10 minutes and warm builds under 1 minute.
 - **Partial space profiles are welcome.** Adding a space does not require settling every property.
   Missing facts remain currently unknown, without creating an open problem merely to fill a cell.
   Prioritize the 28 study properties for study candidates; prove extra properties only when useful.
@@ -125,15 +129,20 @@ conventions for disclosure and is transparent wherever a convention is unclear.
     first.
   - **pi-Base:** unedited AI output is closed without review. A human who understands the
     change must vouch for it (see `data/sources/pi-base/README.md`).
-- **Open-problems leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml`)**: whenever work in
-  this repository (external contributor PRs, or in-house monographs/constructions/theorems) resolves an open
-  problem listed in `notes/open-problems-survey/catalogue.json`, add a per-problem YAML file
+- **Leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml` and `data/row-awards/<ID>.yaml`)**:
+  points come from two stacking tracks: (1) **combinatorial bounds** (3,000 points per effective bit closed
+  across all tracked properties, measured via `tools/scoring.py diff` against `data/bounds-history/snapshots.yaml`
+  and pinned in `data/row-awards/<ID>.yaml`; see `data/row-awards/README.md`), and (2) **open-problem bounties**,
+  pinned per problem in `notes/open-problems-survey/catalogue.json` (decoupled from importance/difficulty tags).
+  Whenever work in this repository (external contributor PRs, or in-house monographs/constructions/theorems)
+  resolves an open problem listed in `notes/open-problems-survey/catalogue.json`, add a per-problem YAML file
   `data/open-problems/solutions/<PROBLEM-ID>.yaml` (see `data/open-problems/solutions/README.md`), pinning
-  its award in `points` (never edit an existing award; `tools/check_solution_points.py` guards this). A problem
+  its award in `points` (never edit an existing award, bonus, or row award; `tools/check_solution_points.py`
+  and `tools/scoring.py check` guard this in CI). A problem
   is resolved only by a ZFC proof or refutation of `P` or by independence; showing one direction consistent
-  (`ConsistentWithZFC`, or `H → P` with a certificate for `H`) is a half award (half the rating, rounded down)
-  that leaves it open, whatever completes it pays the current rating minus what was paid, and an equivalence
-  `P ↔ Q` with another open problem closes the lower-rated one; one file may hold several awards (`awards:`).
+  (`ConsistentWithZFC`, or `H → P` with a certificate for `H`) is a half award (half the bounty, rounded down)
+  that leaves it open, whatever completes it pays the current bounty minus what was paid, and an equivalence
+  `P ↔ Q` with another open problem closes the lower-bounty one; one file may hold several awards (`awards:`).
   A model question (catalogue `model_question: consistent_not` or `consistent`, e.g. "does A imply Q?" stated
   as `A → Q`, answered by a certified countermodel) is closed in full by its named side alone; the opposite
   side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`.
@@ -187,7 +196,8 @@ lean/                      the Lean library TopologyByExample on pinned Mathlib 
 src/topology_by_example/   Python package: loaders, validation, deduction, content, slices, site, tools
 tools/                     standalone scripts (uv run tools/<script>.py)
 tests/                     pytest: synthetic fixtures and data-integrity checks
-.github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site)
+.github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site),
+                           bounds-snapshot.yml (automated exact-#SAT snapshots pushed to main)
 references/, work/         gitignored: reference copies; scratch work and agents' notebooks
 ```
 
@@ -206,7 +216,8 @@ uv run python -m topology_by_example.study_replay       # compare SAT projection
 uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold a staged space; then --check, --promote
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site; Lean-verified results only
-uv run tools/check_solution_points.py --base <ref>     # awards and bonuses pinned correctly against a base (CI on PRs)
+uv run tools/scoring.py check                          # validate bounds snapshots, bounties, and row awards
+uv run tools/check_solution_points.py --base <ref>     # awards, bonuses, and row awards pinned correctly against a base (CI on PRs)
 (cd lean && lake exe cache get && lake build --wfail)  # build the Lean library (never Mathlib from source)
 uv run tools/lean_cache.py seed                        # new worktree: clone a warm lean/.lake from the closest checkout
 uv run tools/lean_cache.py build [lake args]           # lake build --wfail sharing built modules between worktrees
@@ -259,21 +270,22 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
 
 ## Git
 
-- `main` is protected by a repository ruleset: no one pushes to it directly, admins included. Work lands by
-  pushing a branch, opening a pull request (`gh pr create`) and merging it with `gh pr merge --auto`
-  (using `--merge` to preserve commit ancestry for stacked PRs, or `--squash` / `--rebase`),
-  which merges once the two Checks jobs ("Python (tests, content, generated Lean up to date)" and
-  "Lean (lake build --wfail, lake lint)") pass.
+- Work normally lands on `main` via a branch and pull request (`gh pr create`), waiting for the Checks jobs
+  ("Python (tests, content, generated Lean up to date)" and "Lean (lake build --wfail, lake lint)") to go
+  green and then merging manually (`gh pr merge <PR> --merge` to preserve commit ancestry for stacked PRs,
+  or `--squash` / `--rebase`). Because the repository ruleset / branch protection on `main` is disabled (so
+  automated workflows such as `.github/workflows/bounds-snapshot.yml` and explicitly requested direct fixes
+  can push to `main`), **do not** use `gh pr merge --auto` — without branch protection it merges immediately
+  instead of waiting for CI.
 - Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
 - Open a pull request for `main` at verified checkpoints: `lake build --wfail` and `lake lint`
   (a clean build only in the cases of `docs/agents/lean.md`), `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
-- **CI never blocks further goal work after local verification.** After opening the pull request with
-  auto-merge, release the
+- **CI never blocks further goal work after local verification.** After opening the pull request, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural
-  checkpoints (handbacks, later pushes, final handoff), without a blocking watch or idle polling
-  loop. Investigate failures and pause only work that depends on the failed result; unrelated
+  checkpoints (handbacks, later pushes, final handoff) without a blocking watch or idle polling
+  loop, and merge manually with `gh pr merge` once Checks are green. Investigate failures and pause only work that depends on the failed result; unrelated
   work continues. Record the commit/run links and last observed status honestly, including
   pending at handoff. Batch plan-only follow-ups into the next substantial pull request rather than
   triggering fresh full CI for each instruction edit.
@@ -312,7 +324,7 @@ Read the ones your task touches.
 | [`docs/agents/content.md`](docs/agents/content.md) | before editing `content/` (with `content/README.md` and `content/STYLE.md`) |
 | [`docs/agents/data.md`](docs/agents/data.md) | before touching `data/`: source layers, crosswalks, chart transcription, schemas |
 | [`docs/agents/references.md`](docs/agents/references.md) | before consulting or citing a reference copy: ids, page offsets, bundling conventions |
-| [`docs/agents/lean.md`](docs/agents/lean.md) | before writing Lean (with `lean/README.md`): build rules, slice framework, `Wip/` |
+| [`docs/agents/lean.md`](docs/agents/lean.md) | before writing or refactoring Lean (with `lean/README.md`): build rules, cold/warm CI architecture, main-theory structuring, integrating open problems, slice framework, `Wip/` |
 | [`docs/agents/site.md`](docs/agents/site.md) | before changing the site generator, templates or assets |
 | [`docs/agents/commands.md`](docs/agents/commands.md) | to find the exact invocation of a tool: the full command list |
 | [`docs/agents/tools.md`](docs/agents/tools.md) | before using or changing `tools/`, `enumerate`, `frontier`, `remaining`, or the tests |

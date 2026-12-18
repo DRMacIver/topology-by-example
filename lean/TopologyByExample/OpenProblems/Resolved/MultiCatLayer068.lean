@@ -235,7 +235,8 @@ private theorem single_mem_kernel {n : ℕ} {α : Ω} {F : Finset Ω}
   · intro β hβ γ
     by_cases he : α = γ
     · subst γ
-      simp [weight, not_lt.mpr (hF β hβ), dot]
+      simp only [dot, weight, not_lt.mpr (hF β hβ), ↓reduceIte, Prod.fst_zero, mul_zero,
+          Prod.snd_zero, add_zero, Finsupp.single_eq_same, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
     rw [Finsupp.single_eq_of_ne (Ne.symm he), map_zero]
 
 theorem not_o_tight_square (hc : RowConstant d c) :
@@ -256,7 +257,7 @@ theorem not_o_tight_square (hc : RowConstant d c) :
        single_mem_kernel ((le_max_right _ _).trans hd)
         (fun β hβ ↦ hle β (Finset.mem_union_right _ hβ)) _⟩,
       mem_sUnion.mpr ⟨_, mem_range_self α, ?_⟩⟩
-    simp [rectangle, rowPair]
+    simp only [rectangle, rowPair, mem_prod, mem_ofPred_eq, Finsupp.single_eq_same, and_self]
   intro ht
   obtain ⟨C, hC, hcount, hzero⟩ :=
     ht (range rectangle) _ (by rintro _ ⟨α, rfl⟩; exact rectangle_open d c α) hcl
@@ -278,8 +279,10 @@ theorem not_o_tight_square (hc : RowConstant d c) :
   rw [show p.1 α = (1, 0) from hu.1] at h₁
   rw [show p.2 α = (0, 1) from hu.2] at h₂
   refine (c α β).property (Prod.ext ?_ ?_)
-  · simpa [weight, hlt, dot] using h₁
-  · simpa [weight, hlt, dot] using h₂
+  · simpa only [ne_eq, Prod.fst_zero, dot, weight, hlt, ↓reduceIte, AddMonoidHom.coe_mk,
+      ZeroHom.coe_mk, one_mul, zero_mul, add_zero] using h₁
+  · simpa only [ne_eq, Prod.snd_zero, dot, weight, hlt, ↓reduceIte, AddMonoidHom.coe_mk,
+      ZeroHom.coe_mk, zero_mul, one_mul, zero_add] using h₂
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0473
 
@@ -384,7 +387,7 @@ instance : CompleteSpace corrections :=
   (isClosed_closure : IsClosed corrections).completeSpace_coe
 
 theorem stage_zero : Stage (lift 0) := by
-  have he : lift 0 = fun t => 2 * t := by ext; simp [lift]
+  have he : lift 0 = fun t => 2 * t := by ext; simp only [lift, zero_apply, add_zero]
   rw [he]
   have hd (x y : ℝ) : dist (2 * x) (2 * y) = 2 * dist x y := by
     rw [Real.dist_eq, ← mul_sub, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), Real.dist_eq]
@@ -1133,7 +1136,7 @@ theorem initial_surjective (n : ℕ) : Function.Surjective (initial n) := by
   let x : Bits := fun i ↦ if hi : i < n then v ⟨i, hi⟩ else false
   have hx : (fun i : Fin n ↦ x i) = v := by
     funext i
-    simp [x, i.isLt]
+    simp only [i.isLt, ↓reduceDIte, Fin.eta, x]
   exact ⟨x, by rw [initial, hx]; exact Equiv.apply_symm_apply _ _⟩
 
 /-- Words touch if they have related extensions. -/

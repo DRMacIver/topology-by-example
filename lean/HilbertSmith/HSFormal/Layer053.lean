@@ -70,7 +70,7 @@ def desusp (K : ChainComplex V ℤ) : ChainComplex V ℤ where
     rw [K.shape, neg_zero]
     simp only [ComplexShape.down_Rel] at h ⊢
     omega
-  d_comp_d' n n' n'' _ _ := by simp
+  d_comp_d' n n' n'' _ _ := by simp only [comp_neg, neg_comp, d_comp_d, neg_zero]
 
 /-- The desuspension of a chain map. -/
 @[simps]
@@ -155,18 +155,19 @@ variable [HasBinaryBiproducts V] {C D : ChainComplex V ℤ} (j : C ⟶ D)
 def coneFst : desusp (cone j) ⟶ C where
   f n := fstX j (n + 1) n (down_rel_succ n)
   comm' n n' h := by
-    obtain rfl : n = n' + 1 := by simp at h; omega
-    simp [d_fstX j (n' + 1 + 1) (n' + 1) n' (down_rel_succ _) (down_rel_succ _)]
+    obtain rfl : n = n' + 1 := by simp only [ComplexShape.down_Rel] at h; omega
+    simp only [desusp_X, homotopyCofiber_X, homotopyCofiber_d, neg_comp,
+        d_fstX j (n' + 1 + 1) (n' + 1) n' (down_rel_succ _) (down_rel_succ _), neg_neg]
 
 /-- The degreewise split sequence `0 ⟶ Σ⁻¹D ⟶ Σ⁻¹Cone(j) ⟶ C ⟶ 0`. -/
 @[simps]
 def coneSplit : DegreewiseSplit (desuspMap (inr j)) (coneFst j) where
   t n := sndX j (n + 1)
   s n := inlX j n (n + 1) (down_rel_succ n)
-  it n := by simp
-  sq n := by simp
+  it n := by simp only [desusp_X, homotopyCofiber_X, desuspMap_f, inr_f, inrX_sndX]
+  sq n := by simp only [desusp_X, homotopyCofiber_X, coneFst_f, inlX_fstX]
   total n := by
-    dsimp
+    dsimp only [desusp_X, homotopyCofiber_X]
     exact (add_comm _ _).trans (cone.id_X j (n + 1) n (down_rel_succ n)).symm
 
 variable {j}
@@ -174,15 +175,15 @@ variable {j}
 lemma inrX_eqToHom_fstX {a b k : ℤ} (h : a = b) (h' : (cone j).X a = (cone j).X b)
     (hb : (ComplexShape.down ℤ).Rel b k) :
     inrX j a ≫ eqToHom h' ≫ fstX j b k hb = 0 := by
-  subst h; simp
+  subst h; simp only [homotopyCofiber_X, eqToHom_refl, id_comp, inrX_fstX]
 
 lemma inlX_eqToHom_fstX {c a b k : ℤ} (hc : (ComplexShape.down ℤ).Rel a c) (h : a = b)
     (h' : (cone j).X a = (cone j).X b) (hb : (ComplexShape.down ℤ).Rel b k) :
     inlX j c a hc ≫ eqToHom h' ≫ fstX j b k hb =
-      eqToHom (congrArg C.X (by simp at hc hb; omega : c = k)) := by
+      eqToHom (congrArg C.X (by simp only [ComplexShape.down_Rel] at hc hb; omega : c = k)) := by
   subst h
-  obtain rfl : c = k := by simp at hc hb; omega
-  simp
+  obtain rfl : c = k := by simp only [ComplexShape.down_Rel] at hc hb; omega
+  simp only [homotopyCofiber_X, eqToHom_refl, id_comp, inlX_fstX]
 
 end BottomRow
 
@@ -203,16 +204,20 @@ lemma dualHom_comp_transposeHom_relDuality (hδφ : IsSymmHomotopy J N δφ) :
     dualHom J (N + 1) q ≫ transposeHom J (N + 1) (relDuality δφ) =
       dualHom J (N + 1) (coneToCoker S) ≫ relDuality δφ ≫ inr j := by
   ext n
-  simp [transposeHom_f, J.star_comp, J.star_add, comp_add, add_comp, star_q_star_j_assoc S]
+  simp only [dualComplex_X, homotopyCofiber_X, comp_f, dualHom_f, transposeHom_f, relDuality_f,
+      J.star_add, J.star_comp, StrictInvolution.star_star, StrictInvolution.star_units_smul, assoc,
+      add_comp, sub_sub_cancel, eqToHom_naturality, Linear.units_smul_comp, smul_add, comp_add,
+      Linear.comp_units_smul, star_q_star_j_assoc S, zero_comp, smul_zero, add_zero, coneToCoker_f,
+      inr_f, cone.star_sndX_inrX_assoc, cone.star_sndX_inlX_assoc, comp_zero]
   rw [← relTop_transpose δφ hδφ n]
-  simp
+  simp only [Linear.units_smul_comp, assoc, Linear.comp_units_smul]
 
 omit [HasBinaryBiproducts V] in
 lemma XIsoOfEq_star_star_eqToHom {a b n : ℤ} (h : a = b) (h₁ : C.X (N - b) = C.X n)
     (h₂ : C.X (N - a) = C.X n) :
     (D.XIsoOfEq h).hom ≫ J.star (j.f b) ≫ J.star (φ.f b) ≫ eqToHom h₁ =
       J.star (j.f a) ≫ J.star (φ.f a) ≫ eqToHom h₂ := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, dualComplex_X, id_comp]
 
 /-- The right square of the ladder: `Σ⁻¹(TΨ)` followed by `Σ⁻¹Cone(j) ⟶ C` is `-φ j^*`. -/
 lemma dualDesuspIso_comp_transposeHom_relDuality (hφ : IsStrictSymm J N φ) :
@@ -221,14 +226,18 @@ lemma dualDesuspIso_comp_transposeHom_relDuality (hφ : IsStrictSymm J N φ) :
   ext n
   have hφn := congrArg (fun f ↦ f.f n) hφ
   simp only [transposeHom_f] at hφn
-  simp [transposeHom_f, J.star_comp, J.star_add, comp_add, add_comp]
+  simp only [dualComplex_X, comp_f, dualDesuspIso_hom_f, desusp_X, homotopyCofiber_X, desuspMap_f,
+      transposeHom_f, add_sub_add_right_eq_sub, relDuality_f, J.star_add, J.star_comp,
+      StrictInvolution.star_star, StrictInvolution.star_units_smul, assoc, add_comp,
+      Linear.units_smul_comp, smul_add, coneFst_f, comp_add, Linear.comp_units_smul, comp_neg,
+      neg_f_apply, dualHom_f]
   rw [inrX_eqToHom_fstX (by omega), inlX_eqToHom_fstX _ (by omega), ← hφn, comp_zero, comp_zero,
     smul_zero, zero_add, XIsoOfEq_star_star_eqToHom (h₂ := congrArg C.X (by omega)), smul_smul,
     ← Int.negOnePow_add,
     negOnePow_eq_of_eq (N - n)
       (show (n + 1) * (N - n) + (N - n + 1) = n * (N - n) + 1 + 2 * (N - n) by ring),
     Int.negOnePow_succ]
-  simp
+  simp only [dualComplex_X, Units.neg_smul, Linear.comp_units_smul]
 
 /-- **R1** ([Ran80I, Prop. 3.4], degreewise split case): for a pair `(j : C ⟶ D, (δφ, φ))`
 with `j` degreewise split (cokernel `R`), if the relative duality map
@@ -259,7 +268,7 @@ def boundaryHomotopyEquiv (hφ : IsStrictSymm J N φ) (hδφ : IsSymmHomotopy J 
 lemma boundaryHomotopyEquiv_hom (hφ : IsStrictSymm J N φ) (hδφ : IsSymmHomotopy J N δφ)
     (eΨ : HomotopyEquiv (dualComplex J (N + 1) (cone j)) D) (heΨ : eΨ.hom = relDuality δφ) :
     (boundaryHomotopyEquiv S δφ hφ hδφ eΨ heΨ).hom = φ := by
-  simp [boundaryHomotopyEquiv]
+  simp only [boundaryHomotopyEquiv, HomotopyEquiv.negHom_hom, homotopyEquivRight_hom, neg_neg]
 
 omit [HasBinaryBiproducts V] in
 /-- With identity idempotents, a Kar equivalence is a homotopy equivalence. -/
@@ -289,7 +298,9 @@ theorem isKarEquiv_relDuality_of_split
   have H : Homotopy e'.hom (relDuality δφ) := by
     refine homotopyCongr (((dualHomotopy J (N + 1)
       (coneToCokerEquiv S).homotopyHomInvId).compRight (relDuality δφ))) ?_ (by simp)
-    simp [e', HomotopyEquiv.trans, HomotopyEquiv.symm, he, coneToCokerEquiv]
+    simp only [coneToCokerEquiv, ComplexShape.down_Rel, dualHom_comp, assoc, HomotopyEquiv.trans,
+        HomotopyEquiv.symm, dualHomotopyEquiv_homotopyInvHomId, dualHomotopyEquiv_homotopyHomInvId,
+        dualHomotopyEquiv_inv, he, e']
   exact (isKarEquiv_id_iff _).mpr ⟨HomotopyEquiv.ofHomotopy e' H, rfl⟩
 
 end R1
@@ -325,7 +336,7 @@ section OfSplit
 variable [HasBinaryBiproducts V] {J : StrictInvolution V} {N : ℤ}
 
 lemma coneMap_id {B D : ChainComplex V ℤ} (j : B ⟶ D) :
-    coneMap (j := j) (j' := j) (𝟙 B) (𝟙 D) (by simp) = 𝟙 _ := by
+    coneMap (j := j) (j' := j) (𝟙 B) (𝟙 D) (by simp only [id_comp, comp_id]) = 𝟙 _ := by
   ext i
   apply ext_from_X j (i - 1) i (down_rel_pred i) <;> simp
 
@@ -342,20 +353,20 @@ def SymPair.ofSplit {C D R : ChainComplex V ℤ} (hC : SupportedIn (𝟙 C) 0 N)
   bd :=
     { C := C
       p := 𝟙 C
-      p_idem := by simp
+      p_idem := by simp only [comp_id]
       support := hC
       φ := φ
-      φ_kar := by simp
+      φ_kar := by simp only [dualHom_id, comp_id, id_comp]
       symm := hφ
       poincare := isPoincare_of_degreewiseSplit S δφ hφ hδφ hΨ }
   D := D
   pD := 𝟙 D
-  pD_idem := by simp
+  pD_idem := by simp only [comp_id]
   support := hD
   j := j
-  j_kar := by simp
+  j_kar := by simp only [comp_id, id_comp]
   δφ := δφ
-  δφ_kar r r' := by simp
+  δφ_kar r r' := by simp only [dualComplex_X, dualHom_id, id_f, comp_id, id_comp]
   symm := hδφ
   poincare := by
     rw [coneMap_id, dualHom_id J (N + 1) (cone j)]
@@ -422,7 +433,7 @@ section Biprod
 /-- The morphism sending the basis vector `(i, s)` to `(e i, s)`. -/
 def ofFin {X Y : PermRep G S} (e : Fin X.rank → Fin Y.rank) : X ⟶ Y :=
   ⟨Matrix.of fun y x ↦ if y = (e x.1, x.2) then 1 else 0, fun g i s j t ↦ by
-    simp [Prod.ext_iff, smul_left_cancel_iff]⟩
+    simp only [Prod.ext_iff, Matrix.of_apply, smul_left_cancel_iff]⟩
 
 lemma ofFin_val {X Y : PermRep G S} (e : Fin X.rank → Fin Y.rank) (y : Y.Idx) (x : X.Idx) :
     (ofFin e).1 y x = if y = (e x.1, x.2) then 1 else 0 := rfl
@@ -432,7 +443,7 @@ lemma ofFin_comp_star_self {X Y : PermRep G S} {e : Fin X.rank → Fin Y.rank}
   ext x x'
   simp only [comp_val, star_val, id_val, Matrix.mul_apply, Matrix.transpose_apply, ofFin_val,
     ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Matrix.one_apply]
-  simp [Prod.ext_iff, he.eq_iff]
+  simp only [Prod.ext_iff, he.eq_iff]
 
 lemma ofFin_comp_star_eq_zero {X Y Z : PermRep G S} {e : Fin X.rank → Fin Z.rank}
     {e' : Fin Y.rank → Fin Z.rank} (h : ∀ i i', e i ≠ e' i') :
@@ -440,21 +451,24 @@ lemma ofFin_comp_star_eq_zero {X Y Z : PermRep G S} {e : Fin X.rank → Fin Z.ra
   ext x x'
   simp only [comp_val, star_val, Matrix.mul_apply, Matrix.transpose_apply, ofFin_val,
     ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  simp [Prod.ext_iff, Ne.symm (h _ _)]
+  simp only [Prod.ext_iff, Ne.symm (h _ _), false_and, ↓reduceIte, ZeroMemClass.coe_zero,
+      Matrix.zero_apply]
 
 lemma sum_ofFin_val {X Y : PermRep G S} {e : Fin X.rank → Fin Y.rank} (he : Function.Injective e)
     (i : Fin X.rank) (s : S) (z : Y.Idx) :
     ∑ x : X.Idx, (ofFin e).1 (e i, s) x * (ofFin e).1 z x = if z = (e i, s) then 1 else 0 := by
-  have h (x : X.Idx) : ((e i, s) = (e x.1, x.2)) ↔ (i, s) = x := by simp [Prod.ext_iff, he.eq_iff]
+  have h (x : X.Idx) : ((e i, s) = (e x.1, x.2)) ↔ (i, s) = x := by simp only [Prod.ext_iff,
+      he.eq_iff]
   simp only [ofFin_val, h, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 lemma sum_ofFin_val_eq_zero {X Y : PermRep G S} {e : Fin X.rank → Fin Y.rank} {k : Fin Y.rank}
     (hk : ∀ i, e i ≠ k) (s : S) (z : Y.Idx) :
     ∑ x : X.Idx, (ofFin e).1 (k, s) x * (ofFin e).1 z x = 0 :=
-  Finset.sum_eq_zero fun x _ ↦ by simp [ofFin_val, Prod.ext_iff, Ne.symm (hk _)]
+  Finset.sum_eq_zero fun x _ ↦ by simp only [ofFin_val, Prod.ext_iff, Ne.symm (hk _), false_and,
+      ↓reduceIte, mul_ite, mul_one, mul_zero, ite_self]
 
 lemma castAdd_ne_natAdd {a b : ℕ} (i : Fin a) (j : Fin b) : Fin.castAdd b i ≠ Fin.natAdd a j :=
-  fun h ↦ by have := congrArg Fin.val h; simp at this; omega
+  fun h ↦ by have := congrArg Fin.val h; simp only [Fin.val_castAdd, Fin.val_natAdd] at this; omega
 
 variable (X Y : PermRep G S)
 
@@ -471,11 +485,11 @@ lemma total : (inv G S).star (ofFin (Y := X.blockSum Y) (Fin.castAdd Y.rank)) �
   | left i =>
     rw [sum_ofFin_val (Fin.castAdd_injective _ _), sum_ofFin_val_eq_zero fun _ ↦
       (castAdd_ne_natAdd _ _).symm, add_zero]
-    simp [eq_comm]
+    simp only [eq_comm]
   | right i =>
     rw [sum_ofFin_val (Fin.natAdd_injective _ _), sum_ofFin_val_eq_zero fun _ ↦
       castAdd_ne_natAdd _ _, zero_add]
-    simp [eq_comm]
+    simp only [eq_comm]
 
 /-- The block sum with the basis inclusions and their transposes: a unitary bicone. -/
 def unitaryBicone : UnitaryBicone (inv G S) X Y where
@@ -530,11 +544,14 @@ def coneSec (r : ℤ) :
   (inv G S).star (sndX j (N + 1 - r))
 
 lemma bdInc_f_comp_bdRet (r : ℤ) : (bdInc j).f r ≫ bdRet (N := N) j r = 𝟙 _ := by
-  simp [bdRet, smul_smul]
+  simp only [dualComplex_X, homotopyCofiber_X, bdInc_f, bdRet, Linear.comp_units_smul,
+      Linear.units_smul_comp, cone.star_fstX_inlX, smul_smul, Int.units_mul_self, one_smul]
 
 lemma bdInc_comp_coneRes : bdInc (J := inv G S) (N := N) j ≫ coneRes j = 0 := by
   ext r
-  simp
+  simp only [dualComplex_X, comp_f, homotopyCofiber_X, bdInc_f, dualHom_f, inr_f,
+      Linear.units_smul_comp, cone.star_fstX_inrX, smul_zero, ZeroMemClass.coe_zero,
+      Matrix.zero_apply, zero_f]
 
 lemma bdRet_comp_bdInc_add (r : ℤ) :
     bdRet (N := N) j r ≫ (bdInc j).f r + (coneRes j).f r ≫ coneSec j r = 𝟙 _ := by
@@ -784,7 +801,8 @@ lemma toLin_eqToHom_map_forget (P : SymPoincare (inv G S) N) {a b : ℤ} (h : a 
     toLin (eqToHom (congrArg (dualComplex (inv Unit S) N (P.map (forget G S)).C).X h)) v =
       toLin (eqToHom (congrArg (dualComplex (inv G S) N P.C).X h)) v := by
   subst h
-  simp
+  simp only [SymPoincare.map_C, dualComplex_X, Functor.mapHomologicalComplex_obj_X, eqToHom_refl,
+      toLin_id]
   erw [toLin_id]
 
 /-- Forgetting the group is the identity on `H^m(C, p)`. -/

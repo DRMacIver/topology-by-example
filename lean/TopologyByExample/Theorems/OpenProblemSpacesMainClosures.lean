@@ -57,7 +57,7 @@ private theorem mk_nat_to_omegaOne_eq_continuum : #(ℕ → OmegaOne) = 𝔠 := 
       intro s t hst
       funext n
       have hn := congr_fun hst n
-      dsimp [f] at hn
+      dsimp only [f] at hn
       cases hs : s n <;> cases ht : t n
       · rfl
       · simp only [hs, ht, Bool.false_eq_true, ↓reduceIte] at hn
@@ -188,12 +188,12 @@ theorem kuleszaSpace_cardinality_c : #KuleszaSpace = 𝔠 := by
   · let f : (ℕ → Bool) → KuleszaSpace := fun s ↦
       ⟨fun i ↦ if s i then Order.succ ⊥ else ⊥,
         ⟨by
-          dsimp
+          dsimp only
           split_ifs
           · exact Order.not_isSuccLimit_succ _
           · exact Order.not_isSuccLimit_bot,
          fun k hk ↦ by
-          dsimp at hk
+          dsimp only at hk
           split_ifs at hk
           · exact (Order.not_isSuccLimit_succ _ hk).elim
           · exact (Order.not_isSuccLimit_bot hk).elim⟩⟩
@@ -201,7 +201,7 @@ theorem kuleszaSpace_cardinality_c : #KuleszaSpace = 𝔠 := by
       intro s t hst
       funext i
       have hi := congr_fun (congrArg Subtype.val hst) i
-      dsimp [f] at hi
+      dsimp only [f] at hi
       cases hs : s i <;> cases ht : t i
       · rfl
       · simp only [hs, ht, Bool.false_eq_true, ↓reduceIte] at hi
@@ -221,12 +221,12 @@ theorem kuleszaSpace_not_scattered : ¬ ScatteredSpace KuleszaSpace := by
   let f : (ℕ → Bool) → KuleszaSpace := fun s ↦
     ⟨fun i ↦ if s i then Order.succ ⊥ else ⊥,
       ⟨by
-        dsimp
+        dsimp only
         split_ifs
         · exact Order.not_isSuccLimit_succ _
         · exact Order.not_isSuccLimit_bot,
        fun k hk ↦ by
-        dsimp at hk
+        dsimp only at hk
         split_ifs at hk
         · exact (Order.not_isSuccLimit_succ _ hk).elim
         · exact (Order.not_isSuccLimit_bot hk).elim⟩⟩
@@ -245,11 +245,12 @@ theorem kuleszaSpace_not_scattered : ¬ ScatteredSpace KuleszaSpace := by
     let t : ℕ → Bool := fun i ↦ if i = m then !s m else s i
     have hft_mem : f t ∈ Subtype.val ⁻¹' W := huW fun i hi ↦ by
       have hne : i ≠ m := fun h ↦ hm_not (h ▸ hi)
-      simpa [f, t, hne] using (hu i hi).2
+      simpa only [hne, ↓reduceIte, t, f] using (hu i hi).2
     have hft_ne : f t ≠ f s := by
       intro h
       have hm := congr_fun (congrArg Subtype.val h) m
-      dsimp [f, t] at hm
+      dsimp only [Bool.ite_eq_true_distrib, Bool.not_eq_eq_eq_not, Bool.not_true, ↓reduceIte, f,
+          t] at hm
       cases hs : s m <;> simp only [hs, ↓reduceIte, Bool.not_false, Bool.not_true,
         Bool.false_eq_true] at hm
       · exact (ne_of_gt (Order.lt_succ (⊥ : OmegaOne))) hm
@@ -320,7 +321,7 @@ theorem countableCofinalityOrdinals_cardLeTwoPowC :
 theorem countableCofinalityOrdinals_not_ccc :
     ¬ (∀ S : Set (Set CountableCofinalityOrdinalsSpace),
         (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
-  have h1le : (1 : Ordinal.{0}) ≤ ω := le_of_lt (by simp)
+  have h1le : (1 : Ordinal.{0}) ≤ ω := le_of_lt (by simp only [Ordinal.one_lt_omega0])
   have hlt_top : ∀ α : OmegaOne, Order.succ α.toOrd ≤ (ω₁ * ω : Ordinal.{0}) := by
     intro α
     have h1 : Order.succ α.toOrd < ω₁ := by
@@ -362,14 +363,14 @@ and `ω₁` is not perfectly normal. -/
 theorem countableCofinalityOrdinals_not_perfectlyNormal :
     ¬ PerfectlyNormalSpace CountableCofinalityOrdinalsSpace := by
   intro hpn
-  have h1le : (1 : Ordinal.{0}) ≤ ω := le_of_lt (by simp)
+  have h1le : (1 : Ordinal.{0}) ≤ ω := le_of_lt (by simp only [Ordinal.one_lt_omega0])
   let embBig : OmegaOne → CountableCofinalityOrdinals.Big := fun α ↦
     ⟨α.toOrd,
       α.toOrd_lt_omega_one.le.trans (le_mul_of_one_le_right bot_le h1le),
       by
         have hcard : α.toOrd.card ≤ ℵ₀ := by
           rw [← Cardinal.lt_aleph_one_iff]
-          exact Cardinal.lt_ord.1 (by simpa [Cardinal.ord_aleph] using α.toOrd_lt_omega_one)
+          exact Cardinal.lt_ord.1 (by simpa only [ord_aleph] using α.toOrd_lt_omega_one)
         exact (Ordinal.cof_le_card α.toOrd).trans hcard⟩
   have hembBig : IsEmbedding embBig := by
     have hind : IsInducing (Subtype.val ∘ embBig) := by
@@ -783,8 +784,8 @@ theorem sigmaProductCantorCube_cardLeTwoPowC :
       iff_of_eq (by simpa only [f, SigmaProductCantorCube.mem_supp] using congrArg (s ∈ ·) hxy)
     cases hx : x.val s <;> cases hy : y.val s
     · rfl
-    · exact absurd (hmem.2 hy) (by simp [hx])
-    · exact absurd (hmem.1 hx) (by simp [hy])
+    · exact absurd (hmem.2 hy) (by simp only [hx, Bool.false_eq_true, not_false_eq_true])
+    · exact absurd (hmem.1 hx) (by simp only [hy, Bool.false_eq_true, not_false_eq_true])
     · rfl
   calc #SigmaProductCantorCubePowersetReals ≤ #(Finset (Set ℝ)) := Cardinal.mk_le_of_injective hf
     _ = #(Set ℝ) := Cardinal.mk_finset_of_infinite _
@@ -889,7 +890,8 @@ theorem sigmaProductCantorCube_not_secondCategory :
   have hzW : z.val ∈ W := huW fun a haI ↦ by
     have haJ : a ∉ J := fun haJ ↦ (hJsub haJ) haI
     have haI' : a ∈ I := haI
-    simpa [z, y, haJ, haI'] using (hu a haI).2
+    simpa only [Bool.ite_false_right, Bool.ite_true_left, haJ, decide_false, haI', decide_true,
+        Bool.true_and, Bool.false_or, y, z] using (hu a haI).2
   have hzK : z ∈ K n := interior_subset (by rw [← hWeq]; exact hzW)
   have hJ_supp : J ⊆ z.property.toFinset := fun a haJ ↦
     z.property.mem_toFinset.2 (by simp [z, y, haJ])
@@ -929,7 +931,7 @@ theorem sigmaProductCantorCube_not_wlc :
     have hzW : z.val ∈ W := huW fun a haI ↦ by
       have ha_not : a ∉ range fun n ↦ (e n).val := by
         rintro ⟨n, hn⟩
-        have hmemI : (e n).val ∈ (I : Set (Set ℝ)) := by simpa [hn] using haI
+        have hmemI : (e n).val ∈ (I : Set (Set ℝ)) := by simpa only [hn, SetLike.mem_coe] using haI
         exact (e n).property hmemI
       have hya : y a = false := by
         dsimp only [y]
@@ -938,12 +940,12 @@ theorem sigmaProductCantorCube_not_wlc :
         · rfl
       have hz0a : z0.val a = false := rfl
       rw [← hz0a] at hya
-      simpa [z, hya] using (hu a haI).2
+      simpa only [hya, z] using (hu a haI).2
     have hzO : z.val ∈ O := hvO fun a haF ↦ by
       have haF' : a ∈ F := haF
       have hya : y a = w a := by simp only [Bool.ite_false_right, haF', decide_true, Bool.true_and,
           y]
-      simpa [z, hya] using (hv a haF).2
+      simpa only [hya, z] using (hv a haF).2
     exact ⟨z.val, hzO, z, hVK hzW, rfl⟩
   rw [hKcl.closure_eq] at hw_cl
   obtain ⟨x, _, hxw⟩ := hw_cl
@@ -987,8 +989,10 @@ private theorem sigmaProductCantorCube_eq_zero_of_mem_closure_single_diff
           ((isOpen_discrete ({true} : Set Bool)).preimage
             ((continuous_apply t).comp continuous_subtypeVal))
       obtain ⟨_, ⟨h1, h2⟩, j, rfl⟩ := mem_closure_iff.1 hxcl Ust hUsto ⟨hst, htt⟩
-      have hsj : s = g j := by simpa [SigmaProductCantorCube.single_apply] using h1
-      have htj : t = g j := by simpa [SigmaProductCantorCube.single_apply] using h2
+      have hsj : s = g j := by simpa only [mem_preimage, SigmaProductCantorCube.single_apply,
+          mem_singleton_iff, decide_eq_true_eq] using h1
+      have htj : t = g j := by simpa only [mem_preimage, SigmaProductCantorCube.single_apply,
+          mem_singleton_iff, decide_eq_true_eq] using h2
       exact ht (htj.trans (hsj.symm.trans hs_eq))
   exact hxnot ⟨i, hx_eq.symm⟩
 
@@ -1080,9 +1084,9 @@ theorem sigmaProductCantorCube_not_completelyNormal :
           have hsne : s ≠ b n := fun h ↦ hn.2 (by simpa [h] using hsI)
           have hval : (ptB n).val s = x.val s := by
             rw [show (ptB n).val s = false by
-              simp [ptB, SigmaProductCantorCube.single_apply, hsne]]
+              simp only [SigmaProductCantorCube.single_apply, hsne, decide_false, ptB]]
             exact (hx_zero s).symm
-          simpa [hval] using (hu s hsI).2⟩⟩
+          simpa only [hval] using (hu s hsI).2⟩⟩
     rw [this]
     exact isClosed_closure.preimage continuous_subtypeVal
   have hBclY : IsClosed (Subtype.val ⁻¹' B : Set Y) := by
@@ -1107,9 +1111,9 @@ theorem sigmaProductCantorCube_not_completelyNormal :
           have hsne : s ≠ a α := fun h ↦ hα.2 (by simpa [h] using hsI)
           have hval : (ptA α).val s = x.val s := by
             rw [show (ptA α).val s = false by
-              simp [ptA, SigmaProductCantorCube.single_apply, hsne]]
+              simp only [SigmaProductCantorCube.single_apply, hsne, decide_false, ptA]]
             exact (hx_zero s).symm
-          simpa [hval] using (hu s hsI).2, hxclB⟩⟩
+          simpa only [hval] using (hu s hsI).2, hxclB⟩⟩
     rw [this]
     exact isClosed_closure.preimage continuous_subtypeVal
   have hdisjY : Disjoint (Subtype.val ⁻¹' A : Set Y) (Subtype.val ⁻¹' B : Set Y) :=
@@ -1167,7 +1171,7 @@ theorem sigmaProductCantorCube_not_completelyNormal :
       omega
     have heq : (ptAB α n).val s = (ptA α).val s := by
       simp only [hsne, or_false, SigmaProductCantorCube.single_apply, ptA, ptAB]
-    simpa [heq] using (hu s hsI).2
+    simpa only [heq] using (hu s hsI).2
   choose N hN using hU_ev
   -- By pigeonhole, some `N₀ : ℕ` is attained for infinitely (uncountably) many `α : OmegaOne`.
   have hex_inf : ∃ N₀ : ℕ, {α : OmegaOne | N α = N₀}.Infinite := by
@@ -1194,7 +1198,7 @@ theorem sigmaProductCantorCube_not_completelyNormal :
     have hsne : s ≠ a α := fun hsa ↦ hαgood (show a α ∈ I from hsa ▸ hsI)
     have heq : (ptAB α N₀).val s = (ptB N₀).val s := by
       simp only [hsne, false_or, SigmaProductCantorCube.single_apply, ptB, ptAB]
-    simpa [heq] using (hu s hsI).2
+    simpa only [heq] using (hu s hsI).2
   exact hUV α N₀ ⟨hmemU, hmemV⟩
 
 /-! ### 8. `seq-compact-non-urysohn-hausdorff` (`SeqCompactNonUrysohnHausdorff`) -/
@@ -1224,7 +1228,8 @@ theorem seqCompactNonUrysohnHausdorff_cardLeTwoPowC :
     (Cardinal.natCast_lt_aleph0 (n := 2)).le.trans Cardinal.aleph0_lt_continuum.le
   have hle : #OmegaOne * ℵ₀ + 2 ≤ 𝔠 :=
     Cardinal.add_le_of_le Cardinal.aleph0_lt_continuum.le hmul h2
-  simpa [Cardinal.lift_id] using hle.trans (Cardinal.cantor 𝔠).le
+  simpa only [lift_eq_id, id_eq, aleph0_le_mk, mul_aleph0_eq,
+      ge_iff_le] using hle.trans (Cardinal.cantor 𝔠).le
 
 /-- `SeqCompactNonUrysohnHausdorff` fails the countable chain condition. -/
 theorem seqCompactNonUrysohnHausdorff_not_ccc :
@@ -1288,7 +1293,7 @@ theorem seqCompactNonUrysohnHausdorff_scattered :
         obtain ⟨⟨α, y⟩, ⟨hαle, hy⟩, rfl⟩ := hqU
         have hαeq : α = α₀ := le_antisymm hαle (hα₀_min α ⟨y, hqS⟩)
         have hyeq : y = (n : OnePoint ℕ) := mem_singleton_iff.1 hy
-        exact hqp (by simp [p, hαeq, hyeq])
+        exact hqp (by simp only [hαeq, hyeq, p])
       · push Not at hnat
         obtain ⟨y, hy⟩ := hα₀
         have hy_inf : y = ∞ := by
@@ -1415,7 +1420,8 @@ theorem seqCompactNonUrysohnHausdorff_semiregular :
         rw [← isOpen_compl_iff, T2NotUrysohnSeqCompact.isOpen_iff]
         refine ⟨?_, fun i _ ↦ ?_⟩
         · have hpre : T2NotUrysohnSeqCompact.Pt.old ⁻¹' Bᶜ = (W₁ ×ˢ W₂)ᶜ := by
-            ext q; simp [B, T2NotUrysohnSeqCompact.old_injective.eq_iff]
+            ext q; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_image, mem_prod,
+                T2NotUrysohnSeqCompact.old_injective.eq_iff, exists_eq_right, not_and, B]
           rw [hpre]; exact (hW₁c.prod hW₂c).isOpen_compl
         · obtain ⟨γ, hγ⟩ := hW₁bdd
           refine ⟨γ, fun q hq ⟨r, hr, hreq⟩ ↦ ?_⟩
@@ -1513,7 +1519,7 @@ theorem seqCompactNonUrysohnHausdorff_semiregular :
               refine Set.infinite_of_injective_forall_mem
                 (f := fun k : ℕ ↦ 2 * k + (!i).toNat) ?_ ?_
               · intro a b hab
-                dsimp at hab
+                dsimp only at hab
                 omega
               · intro k; dsimp [oddSet]; cases i <;> simp
             obtain ⟨n, hn_odd, hn_in⟩ := (hodd_inf.sdiff hfin).nonempty
@@ -1662,7 +1668,7 @@ private theorem compactT1Homogeneous_isCompact_every_set
       T ⊆ TbeOp4927.sp (TbeOp4927.a k) → T ⊆ ⋃ i, U i → ∃ t : Finset ι, T ⊆ ⋃ i ∈ t, U i := by
     intro k T hTa hTcov
     rcases T.eq_empty_or_nonempty with rfl | ⟨x, hxT⟩
-    · exact ⟨∅, by simp⟩
+    · exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
     obtain ⟨i₀, hi₀⟩ := mem_iUnion.1 (hTcov hxT)
     have hfin : (T \ U i₀).Finite := by
       have hnot_inf : ¬ ((U i₀)ᶜ ∩ TbeOp4927.sp (TbeOp4927.a k)).Infinite := fun hinf ↦ by
@@ -1684,7 +1690,7 @@ private theorem compactT1Homogeneous_isCompact_every_set
       T ⊆ TbeOp4927.sp (TbeOp4927.g k) → T ⊆ ⋃ i, U i → ∃ t : Finset ι, T ⊆ ⋃ i ∈ t, U i := by
     intro k T hTg hTcov
     rcases T.eq_empty_or_nonempty with rfl | ⟨x, hxT⟩
-    · exact ⟨∅, by simp⟩
+    · exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
     obtain ⟨i₀, hi₀⟩ := mem_iUnion.1 (hTcov hxT)
     have hfin : (T \ U i₀).Finite := by
       have hnot_inf : ¬ ((U i₀)ᶜ ∩ TbeOp4927.sp (TbeOp4927.g k)).Infinite := fun hinf ↦ by
@@ -1703,7 +1709,7 @@ private theorem compactT1Homogeneous_isCompact_every_set
         Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ _)),
         hpick ⟨y, hyT, hyU⟩⟩
   rcases S.eq_empty_or_nonempty with rfl | ⟨x₀, hx₀⟩
-  · exact ⟨∅, by simp⟩
+  · exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
   obtain ⟨i₀, hi₀⟩ := mem_iUnion.1 (hcov hx₀)
   rcases TbeOp4927.isClosed_iff.1 (hU i₀).isClosed_compl with hu | ⟨⟨F, A, B, hsub⟩, -, -⟩
   · exfalso; exact (hu.symm ▸ mem_univ x₀ : x₀ ∈ (U i₀)ᶜ) hi₀
@@ -1774,9 +1780,9 @@ theorem compactT1Homogeneous_not_biconnected :
           have hkm : m ≤ k := hm (Finset.mem_union_right _ (Finset.mem_union_right _ hk))
           omega
     by_cases hAu : A = Set.univ
-    · exact Or.inl (by simp [hAu])
+    · exact Or.inl (by simp only [hAu, subset_univ])
     by_cases hBu : B = Set.univ
-    · exact Or.inr (by simp [hBu])
+    · exact Or.inr (by simp only [hBu, subset_univ])
     exfalso
     have hs_inf : s.Infinite :=
       Set.infinite_of_injective_forall_mem
@@ -1794,9 +1800,9 @@ theorem compactT1Homogeneous_not_biconnected :
   have ht_pre : IsPreconnected t := by
     refine isPreconnected_iff_subset_of_disjoint_closed.2 fun A B hAc hBc htAB _ ↦ ?_
     by_cases hAu : A = Set.univ
-    · exact Or.inl (by simp [hAu])
+    · exact Or.inl (by simp only [hAu, subset_univ])
     by_cases hBu : B = Set.univ
-    · exact Or.inr (by simp [hBu])
+    · exact Or.inr (by simp only [hBu, subset_univ])
     exfalso
     have hAB_cl : IsClosed (A ∪ B) := hAc.union hBc
     have hAB_ne : A ∪ B ≠ Set.univ := by
@@ -2057,7 +2063,9 @@ theorem uncountableJohnstone_not_ultraconnected :
     have heq : ({a} : Set UncountableJohnstoneDcpo) =
         UncountableJohnstoneDcpo.homeomorphVal ⁻¹'
           {x | ∃ α ∈ ({⊥} : Set OmegaOne), x = TbeOp0427.UncountableJohnstone.fin α ⊥} := by
-      ext ⟨x⟩; simp [a, UncountableJohnstoneDcpo.homeomorphVal]
+      ext ⟨x⟩; simp only [mem_singleton_iff, UncountableJohnstoneDcpo.mk.injEq,
+          UncountableJohnstoneDcpo.homeomorphVal, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+          exists_eq_left, ofPred_eq_eq_singleton, mem_preimage, a]
     rw [heq]
     exact (uncountableJohnstone_isClosed_fin_bot_set {⊥}).preimage
       UncountableJohnstoneDcpo.homeomorphVal.continuous
@@ -2066,7 +2074,9 @@ theorem uncountableJohnstone_not_ultraconnected :
         UncountableJohnstoneDcpo.homeomorphVal ⁻¹'
           {x | ∃ α ∈ ({Order.succ ⊥} : Set OmegaOne),
             x = TbeOp0427.UncountableJohnstone.fin α ⊥} := by
-      ext ⟨x⟩; simp [b, UncountableJohnstoneDcpo.homeomorphVal]
+      ext ⟨x⟩; simp only [mem_singleton_iff, UncountableJohnstoneDcpo.mk.injEq,
+          UncountableJohnstoneDcpo.homeomorphVal, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+          exists_eq_left, ofPred_eq_eq_singleton, mem_preimage, b]
     rw [heq]
     exact (uncountableJohnstone_isClosed_fin_bot_set {Order.succ ⊥}).preimage
       UncountableJohnstoneDcpo.homeomorphVal.continuous
@@ -2093,7 +2103,9 @@ theorem uncountableJohnstone_not_normal : ¬ NormalSpace UncountableJohnstoneDcp
     have heq : ({a} : Set UncountableJohnstoneDcpo) =
         UncountableJohnstoneDcpo.homeomorphVal ⁻¹'
           {x | ∃ α ∈ ({⊥} : Set OmegaOne), x = TbeOp0427.UncountableJohnstone.fin α ⊥} := by
-      ext ⟨x⟩; simp [a, UncountableJohnstoneDcpo.homeomorphVal]
+      ext ⟨x⟩; simp only [mem_singleton_iff, UncountableJohnstoneDcpo.mk.injEq,
+          UncountableJohnstoneDcpo.homeomorphVal, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+          exists_eq_left, ofPred_eq_eq_singleton, mem_preimage, a]
     rw [heq]
     exact (uncountableJohnstone_isClosed_fin_bot_set {⊥}).preimage
       UncountableJohnstoneDcpo.homeomorphVal.continuous
@@ -2102,7 +2114,9 @@ theorem uncountableJohnstone_not_normal : ¬ NormalSpace UncountableJohnstoneDcp
         UncountableJohnstoneDcpo.homeomorphVal ⁻¹'
           {x | ∃ α ∈ ({Order.succ ⊥} : Set OmegaOne),
             x = TbeOp0427.UncountableJohnstone.fin α ⊥} := by
-      ext ⟨x⟩; simp [b, UncountableJohnstoneDcpo.homeomorphVal]
+      ext ⟨x⟩; simp only [mem_singleton_iff, UncountableJohnstoneDcpo.mk.injEq,
+          UncountableJohnstoneDcpo.homeomorphVal, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+          exists_eq_left, ofPred_eq_eq_singleton, mem_preimage, b]
     rw [heq]
     exact (uncountableJohnstone_isClosed_fin_bot_set {Order.succ ⊥}).preimage
       UncountableJohnstoneDcpo.homeomorphVal.continuous
@@ -2328,7 +2342,7 @@ private theorem uncountableJohnstone_no_injective_continuous
         isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const
       obtain ⟨B, hBℬ, hxB, hBsub⟩ :=
         hℬ_basis.exists_subset_of_mem_open (show x.val ∈ {y : unitInterval | dist y.val x.val < ε}
-          by simp [hε]) hopen
+          by simp only [mem_ofPred_eq, dist_self, hε]) hopen
       refine ⟨B, hBℬ, hxB, subset_antisymm (fun y ⟨hyB, hyAc⟩ ↦ ?_)
         (singleton_subset_iff.2 ⟨hxB, x.property⟩)⟩
       by_contra hne
@@ -2370,7 +2384,7 @@ private theorem uncountableJohnstone_no_injective_continuous
   have hseq_dec : StrictAnti fun n ↦ dist (seq n).val x.val :=
     strictAnti_nat_of_succ_lt fun n ↦ lt_of_lt_of_le (hseq_step n) (min_le_right _ _)
   have hseq_inj : Function.Injective seq := fun a b h ↦
-    hseq_dec.injective (by simp [h])
+    hseq_dec.injective (by simp only [h])
   have hseq_tendsto : Tendsto seq atTop (𝓝 x) := by
     rw [tendsto_subtype_rng, Metric.tendsto_atTop]
     intro ε hε
@@ -2400,7 +2414,7 @@ private theorem uncountableJohnstone_no_injective_continuous
   have hK_img_fin : (g '' K).Finite := by
     have h1 := TbeOp0427.UncountableJohnstone.finite_diff_of_no_fin
       (hKc.image hg_cont) isOpen_empty hK_nofin
-    simpa using h1
+    simpa only [sdiff_empty] using h1
   have hK_fin : K.Finite := Set.Finite.of_finite_image hK_img_fin hg_inj.injOn
   exact (Set.infinite_range_of_injective hseq_inj) (hK_fin.subset (subset_insert x _))
 
@@ -2924,7 +2938,7 @@ theorem deletedRatNiemytzkiCorkscrew_closedDiscreteContinuum :
         exact ⟨x, hxA, Subtype.ext hzx⟩
     rw [hpre]
     exact hFcl.preimage continuous_subtypeVal
-  refine ⟨range f, by simpa using hcl_sub Set.univ, ?_, ?_⟩
+  refine ⟨range f, by simpa only [image_univ] using hcl_sub Set.univ, ?_, ?_⟩
   · rw [isDiscrete_iff_forall_mem_exists_isOpen]
     rintro _ ⟨x, rfl⟩
     refine ⟨(f '' ({x}ᶜ : Set ℝ))ᶜ, (hcl_sub {x}ᶜ).isOpen_compl, ?_⟩
@@ -2996,9 +3010,11 @@ theorem deletedRatNiemytzkiCorkscrew_not_pseudocompact :
     change (max (0 : ℤ) (-(S2MillerRefinements.ratNiemytzkiGluing.slot n p)) : ℝ) *
         min p.val.toPlane.2 1 = _
     by_cases hpH : p ∈ S2MillerRefinements.ratNiemytzkiGluing.H
-    · obtain ⟨x, -, rfl⟩ := hpH; simp
+    · obtain ⟨x, -, rfl⟩ := hpH; simp only [Int.cast_zero,
+        S2MillerRefinements.RatNiemytzki.toPlane_axisPt, zero_le_one, inf_of_le_left, mul_zero]
     · by_cases hpK : p ∈ S2MillerRefinements.ratNiemytzkiGluing.K
-      · obtain ⟨x, -, rfl⟩ := hpK; simp
+      · obtain ⟨x, -, rfl⟩ := hpK; simp only [Int.cast_zero,
+          S2MillerRefinements.RatNiemytzki.toPlane_axisPt, zero_le_one, inf_of_le_left, mul_zero]
       · simp only [Int.cast_zero, DoubleJones.Data.slot, hpH, ↓reduceIte, hpK]
   have hf_cont : Continuous f := by
     rw [continuous_def]
@@ -3019,9 +3035,13 @@ theorem deletedRatNiemytzkiCorkscrew_not_pseudocompact :
           change (max (0 : ℤ) (-(S2MillerRefinements.ratNiemytzkiGluing.slot n p)) : ℝ) *
               min p.val.toPlane.2 1 ∈ U ↔ _
           by_cases hpH : p ∈ S2MillerRefinements.ratNiemytzkiGluing.H
-          · obtain ⟨x, -, rfl⟩ := hpH; simp
+          · obtain ⟨x, -, rfl⟩ := hpH; simp only [Int.cast_zero,
+              S2MillerRefinements.RatNiemytzki.toPlane_axisPt, zero_le_one, inf_of_le_left,
+              mul_zero, mem_preimage]
           · by_cases hpK : p ∈ S2MillerRefinements.ratNiemytzkiGluing.K
-            · obtain ⟨x, -, rfl⟩ := hpK; simp
+            · obtain ⟨x, -, rfl⟩ := hpK; simp only [Int.cast_zero,
+                S2MillerRefinements.RatNiemytzki.toPlane_axisPt, zero_le_one, inf_of_le_left,
+                mul_zero, mem_preimage]
             · simp only [Int.cast_zero, DoubleJones.Data.slot, hpH, ↓reduceIte, hpK, mem_preimage]
         rw [hpre]
         have hc : Continuous (fun p : S2MillerRefinements.RatNiemytzki ↦
@@ -3039,7 +3059,7 @@ theorem deletedRatNiemytzkiCorkscrew_not_pseudocompact :
           max_eq_left (by
             exact_mod_cast (by omega : -(S2MillerRefinements.ratNiemytzkiGluing.slot j p) ≤ 0))
         have h0' : (0 : ℝ) ∈ U := h0
-        simpa [hmax] using h0'
+        simpa only [Int.cast_zero, hmax, zero_mul] using h0'
     have heq : f ⁻¹' U = Subtype.val ⁻¹' V := by
       ext ⟨w, hw⟩
       cases w with
@@ -3453,7 +3473,7 @@ private theorem branchingRetract_dist_le (x : CompleteQBranchingTree) (s t : uni
 private theorem continuous_branchingRetract (x : CompleteQBranchingTree) :
     Continuous (branchingRetract x) :=
   (LipschitzWith.of_dist_le_mul (K := 2) fun s t ↦ by
-    simpa using branchingRetract_dist_le x s t).continuous
+    simpa only [NNReal.coe_ofNat] using branchingRetract_dist_le x s t).continuous
 
 /-- Helper: leg 1 of the ball path, retracting `y` down to depth `n` inside `Metric.ball x r`. -/
 private theorem completeQBranchingTree_ball_leg1 (x y : CompleteQBranchingTree) {r : ℝ}
@@ -3507,7 +3527,7 @@ private theorem completeQBranchingTree_ball_leg1 (x y : CompleteQBranchingTree) 
       rw [hx0, sub_zero] at hcoord
       exact (mul_le_of_le_one_left (abs_nonneg (y.val w)) (branchingPhi_le_one w.length s)).trans
         hcoord
-    · rw [hy0, mul_zero]; simpa [hy0] using hcoord
+    · rw [hy0, mul_zero]; simpa only [zero_sub, abs_neg, ge_iff_le, hy0] using hcoord
 
 /-- Helper: leg 3 of the ball path, lifting `x` from depth `n` inside `Metric.ball x r`. -/
 private theorem completeQBranchingTree_ball_leg3 (x y : CompleteQBranchingTree) {r : ℝ}
@@ -3566,7 +3586,7 @@ private theorem completeQBranchingTree_ball_leg3 (x y : CompleteQBranchingTree) 
           abs_of_nonneg hxb.1]
         exact mul_le_of_le_one_left hxb.1 (by linarith [branchingPhi_nonneg w.length s])
       have hcoord' : x.val w ≤ ‖y.val - x.val‖ := by
-        simpa [hy0, abs_of_nonneg hxb.1] using hcoord
+        simpa only [hy0, zero_sub, abs_neg, abs_of_nonneg hxb.1] using hcoord
       exact hle.trans hcoord'
 
 /-- Helper: a segment along a depth-`n` edge stays in `Metric.ball x r`. -/
@@ -3626,7 +3646,8 @@ private theorem completeQBranchingTree_ball_seg_in (x y : CompleteQBranchingTree
           abs_of_nonneg (BranchingTree.bounds x j).1]
         rcases hgt_disj j hjgt with hx0 | hy0
         · rw [hx0]; exact norm_nonneg _
-        · simpa [hy0, abs_of_nonneg (BranchingTree.bounds x j).1] using hcoord
+        · simpa only [ge_iff_le, hy0, zero_sub, abs_neg,
+            abs_of_nonneg (BranchingTree.bounds x j).1] using hcoord
 
 /-- Helper: branch case `wy ≠ wx` in leg 2 of the ball path. -/
 private theorem completeQBranchingTree_ball_leg2_ne (x y : CompleteQBranchingTree) {r : ℝ}
@@ -4114,9 +4135,11 @@ theorem completeQBranchingTree_hasCountableDispersionSet :
           | zero =>
             intro u hulen hunz
             cases u with
-            | nil => simp at hulen
+            | nil => simp only [List.length_nil, add_zero, Nat.right_eq_add, Nat.add_eq_zero_iff,
+                List.length_eq_zero_iff, one_ne_zero, and_false] at hulen
             | cons k u' =>
-              have hu'_len : u'.length = w.length := by simpa using hulen
+              have hu'_len : u'.length = w.length := by simpa only [List.length_cons, add_zero,
+                  Nat.add_right_cancel_iff] using hulen
               have hu'_eq : u' = w := by
                 by_contra hne'
                 have h1 : z.val u' = BranchingTree.scale u' * BranchingTree.attach k :=
@@ -4182,7 +4205,7 @@ private theorem dowVanMillEDDowker_isEmbedding_iota :
     have heq : TbeOp0265.lift p = TbeOp0265.lift q := by
       have h1 := congrArg (fun z : DowVanMillExtremallyDisconnectedDowker ↦
         TbeOp0265.proj (TbeOp0265.Stone RudinDowker.Space) z.val) hpq
-      simpa [TbeOp0265.iota, TbeOp0265.emb, TbeOp0265.proj_sec] using h1
+      simpa only [TbeOp0265.iota, TbeOp0265.emb, TbeOp0265.proj_sec] using h1
     have htrue : (TbeOp0265.lift p).val (TbeOp0265.cylOf ⟨C, hC⟩) = true :=
       (TbeOp0265.lift_cylOf p ⟨C, hC⟩).2 (hpC rfl)
     have hqC : q ∈ C := (TbeOp0265.lift_cylOf q ⟨C, hC⟩).1 (heq ▸ htrue)
@@ -4226,13 +4249,17 @@ private theorem translPt_injective {R : Type*} [TopologicalSpace R] :
         refine TbeOp0265.basePt_spec ?_
         have hsub : TbeOp0265.coordSet C false ⊆
             (TbeOp0265.transl f (TbeOp0265.cylOf C)).valᶜ := by
-          intro x hx; simp_all [TbeOp0265.transl, TbeOp0265.cylOf]
+          intro x hx; simp_all only [TbeOp0265.mem_coordSet, TbeOp0265.transl, TbeOp0265.cylOf,
+              mem_compl_iff, mem_preimage, TbeOp0265.xorHomeo_apply, bne_self_eq_false,
+              Bool.false_eq_true, not_false_eq_true]
         exact interior_mono hsub
           (mem_interior_iff_mem_nhds.2
             ((TbeOp0265.isClopen_coordSet C false).isOpen.mem_nhds rfl))
-      simpa [TbeOp0265.translPt] using hc
+      simpa only [TbeOp0265.translPt, TbeOp0265.RegularOpenStone.map_compl, Bool.not_eq_eq_eq_not,
+          Bool.not_true] using hc
     · refine TbeOp0265.basePt_spec ?_
-      simp [TbeOp0265.transl, TbeOp0265.cylOf, TbeOp0265.zeroPt, hf]
+      simp only [TbeOp0265.transl, TbeOp0265.cylOf, mem_preimage, TbeOp0265.mem_coordSet,
+          TbeOp0265.xorHomeo_apply, TbeOp0265.zeroPt, hf, Bool.bne_true, Bool.not_false]
   rw [← heval a, ← heval b, hab]
 
 /-- `DowVanMillExtremallyDisconnectedDowker` has cardinality strictly greater than `2 ^ 𝔠`. -/
@@ -4331,10 +4358,12 @@ theorem dowVanMillEDDowker_not_cardLeTwoPowC :
         cases hsk : s k
         · simp only [hsk, Bool.false_eq_true, ↓reduceIte] at hxk
           simp only [decide_eq_false_iff_not, not_le]
-          simpa using RudinDowker.ordinal_lt_ordinal.2 hxk.1
+          simpa only [gt_iff_lt,
+              RudinDowker.ordinal_coordinate] using RudinDowker.ordinal_lt_ordinal.2 hxk.1
         · simp only [hsk, ↓reduceIte] at hxk
           simp only [decide_eq_true_eq]
-          simpa using RudinDowker.ordinal_le_ordinal.2 hxk.2
+          simpa only [ge_iff_le,
+              RudinDowker.ordinal_coordinate] using RudinDowker.ordinal_le_ordinal.2 hxk.2
     rw [heq]
     exact RudinDowker.isClopen_box lower upper
   have hΦ_clopen : ∀ A : Set (ℕ → Bool), IsClopen (Φ ⁻¹' A) := fun A ↦ by
@@ -4385,7 +4414,7 @@ theorem dowVanMillEDDowker_secondCategory :
   intro hm
   have hmem : (∅ : Set DowVanMillExtremallyDisconnectedDowker) ∈
       residual DowVanMillExtremallyDisconnectedDowker := by
-    simpa [IsMeagre] using hm
+    simpa only [IsMeagre, compl_univ] using hm
   rw [residual, Filter.mem_countableGenerate_iff] at hmem
   obtain ⟨T, hTsub, _, hTempty⟩ := hmem
   have hx₀_in : x₀ ∈ ⋂₀ T := by
@@ -4449,7 +4478,7 @@ theorem dowVanMillEDDowker_anticompact :
     have hpre_c : IsCompact (TbeOp0265.iota RudinDowker.Space ⁻¹' K) := by
       have h1 := dowVanMillEDDowker_isEmbedding_iota.isCompact_preimage'
         (K := K ∩ range (TbeOp0265.iota RudinDowker.Space)) hK_inter inter_subset_right
-      simpa using h1
+      simpa only [preimage_inter, preimage_range, subset_univ, inf_of_le_left] using h1
     by_contra hinf
     let L : Set RudinDowker.Space := TbeOp0265.iota RudinDowker.Space ⁻¹' K
     have : Infinite L := Set.infinite_coe_iff.2 hinf
@@ -4528,8 +4557,8 @@ theorem dowVanMillEDDowker_anticompact :
       Set.infinite_of_injective_forall_mem (f := fun j ↦ Nat.pair k j)
         (fun a b h ↦ by
           have := congrArg (fun z ↦ (Nat.unpair z).2) h
-          simpa [Nat.unpair_pair] using this)
-        (fun j ↦ by simp [Ak, Nat.unpair_pair])
+          simpa only [Nat.unpair_pair] using this)
+        (fun j ↦ by simp only [mem_ofPred_eq, Nat.unpair_pair, Ak])
     let F : Filter ℕ := cofinite ⊓ 𝓟 Ak
     have hFne : F.NeBot := by
       dsimp only [F]

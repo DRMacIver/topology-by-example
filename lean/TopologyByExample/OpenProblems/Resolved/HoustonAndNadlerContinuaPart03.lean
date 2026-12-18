@@ -324,7 +324,7 @@ private theorem sq_fiber (q : Torus) :
     (sqMap ⁻¹' {sqMap q}) = ({q.1, -q.1} : Set Circle) ×ˢ {q.2, -q.2} := by
   ext ⟨a,b⟩
   change ((a ^ 2, b ^ 2) = (q.1 ^ 2, q.2 ^ 2)) ↔ _
-  simp [Prod.ext_iff, circle_square_eq]
+  simp only [Prod.ext_iff, circle_square_eq, mem_prod, mem_insert_iff, mem_singleton_iff]
 
 /-- Squaring both coordinates is surjective on the full torus. -/
 theorem sqMap_surjective : Surjective sqMap := by
@@ -424,7 +424,7 @@ theorem unstable : IsUnstableMapAt id midpoint := by
   obtain ⟨n, hn⟩ := (tendsto_one_div_add_atTop_nhds_zero_nat.eventually
     (gt_mem_nhds hε)).exists
   let r := 1 / ((n : ℝ) + 1)
-  have hr : 0 < r := by dsimp [r]; positivity
+  have hr : 0 < r := by dsimp only [r]; positivity
   have hrε : r < ε := hn
   refine ⟨push n, ?_, ?_, ?_⟩
   · exact (((continuous_fst.comp continuous_subtypeVal).max continuous_const).prodMk
@@ -540,7 +540,8 @@ private theorem compact_triod : IsCompact simpleTriodSet := by
   have he : simpleTriodSet = (Icc (0 : ℝ) 1 ×ˢ {0}) ∪
       (Icc (-1 : ℝ) 0 ×ˢ {0}) ∪ ({0} ×ˢ Icc (0 : ℝ) 1) := by
     ext p
-    simp [simpleTriodSet, and_assoc, or_assoc]
+    simp only [simpleTriodSet, mem_ofPred_eq, mem_union, mem_prod, mem_Icc, mem_singleton_iff,
+        and_assoc, or_assoc]
   rw [he]
   exact ((isCompact_Icc.prod isCompact_singleton).union
     (isCompact_Icc.prod isCompact_singleton)).union (isCompact_singleton.prod isCompact_Icc)
@@ -613,11 +614,11 @@ private theorem real_point {w : Circle} (h : (w : ℂ).im = 0) : w = 1 ∨ w = -
   have hinv : w⁻¹ = w := by
     apply Circle.coe_injective
     rw [Circle.coe_inv_eq_conj]
-    exact Complex.ext (by simp) (by simp [h])
+    exact Complex.ext (by simp only [Complex.conj_re]) (by simp only [Complex.conj_im, h, neg_zero])
   have hs : w ^ 2 = (1 : Circle) ^ 2 := by
     calc
       w ^ 2 = w⁻¹ * w := by rw [hinv, pow_two]
-      _ = 1 ^ 2 := by simp
+      _ = 1 ^ 2 := by simp only [inv_mul_cancel, one_pow]
   exact circle_square_eq.mp hs
 
 private theorem antipodal_eq_univ {S : Set Circle} (hS : IsConnected S)
@@ -627,7 +628,8 @@ private theorem antipodal_eq_univ {S : Set Circle} (hS : IsConnected S)
   let f (x : Circle) := ((x / v : Circle) : ℂ).im
   have hf : Continuous f :=
     Complex.continuous_im.comp (continuous_subtypeVal.comp (continuous_id.div_const v))
-  have hn (x : Circle) : f (-x) = -f x := by simp [f, neg_div]
+  have hn (x : Circle) : f (-x) = -f x := by simp only [Circle.coe_div, Circle.coe_neg, neg_div,
+      Complex.neg_im, f]
   obtain ⟨x, hx⟩ := hS.1
   have hz : (0 : ℝ) ∈ f '' S := by
     rcases le_total (f x) 0 with hx₀ | hx₀
@@ -638,8 +640,8 @@ private theorem antipodal_eq_univ {S : Set Circle} (hS : IsConnected S)
   obtain ⟨z, hzS, hz⟩ := hz
   rcases real_point hz with hpos | hminus
   · exact (div_eq_one.mp hpos) ▸ hzS
-  · have h : z = -v := by simpa using (div_eq_iff_eq_mul.mp hminus)
-    simpa [h] using hneg z hzS
+  · have h : z = -v := by simpa only [neg_mul, one_mul] using (div_eq_iff_eq_mul.mp hminus)
+    simpa only [h, neg_neg] using hneg z hzS
 
 private theorem full_image {K : Set ↥cross} (hc : IsConnected (cover ⁻¹' K))
     (p : ↥grid → Circle) (hp : Continuous p)
@@ -738,7 +740,8 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp4204
 
 /-! ### Basic membership facts -/
 
-theorem zero_mem_D : (0 : E) ∈ D := by simp [D]
+theorem zero_mem_D : (0 : E) ∈ D := by simp only [D, mem_ofPred_eq, Prod.fst_zero, norm_zero,
+    zero_le_one, Prod.snd_zero, and_self]
 
 theorem zero_mem_XS : (0 : E) ∈ XS := Or.inl zero_mem_D
 
@@ -770,14 +773,14 @@ theorem isConnected_XS : IsConnected XS := by
 
 instance : ConnectedSpace X := isConnected_iff_connectedSpace.1 isConnected_XS
 
-theorem one_mem_XS : ((1 : ℂ), (0 : ℝ)) ∈ XS := Or.inl ⟨by simp, rfl⟩
+theorem one_mem_XS : ((1 : ℂ), (0 : ℝ)) ∈ XS := Or.inl ⟨by simp only [norm_one, Std.le_refl], rfl⟩
 
 theorem neg_one_mem_XS : ((-1 : ℂ), (0 : ℝ)) ∈ XS := Or.inl ⟨by simp, rfl⟩
 
 instance : Nontrivial X :=
   ⟨⟨c0, ⟨((1 : ℂ), (0 : ℝ)), one_mem_XS⟩, fun h ↦ by
     have := congrArg (fun p : X ↦ (p : E).1) h
-    simp [c0] at this⟩⟩
+    simp only [c0, Prod.fst_zero, zero_ne_one] at this⟩⟩
 
 /-- `X` is a metric continuum. -/
 theorem isMetricContinuum_X : IsMetricContinuum X :=
@@ -800,15 +803,15 @@ theorem arcJoined_c0_gam {t : ℝ} (ht : 0 ≤ t) : ArcJoined c0 (gamX t ht) := 
   intro hne
   have ht' : 0 < t := by
     rcases eq_or_lt_of_le ht with h | h
-    · subst h; exact (hne (Subtype.ext (by simp [c0, gamX, gam_zero]))).elim
+    · subst h; exact (hne (Subtype.ext (by simp only [c0, gamX, gam_zero]))).elim
     · exact h
   let q : Path c0 (gamX t ht) :=
     { toFun := fun u ↦ ⟨gam (u * t), gam_mem_XS (mul_nonneg u.property.1 ht)⟩
       continuous_toFun := by
         refine Continuous.subtype_mk ?_ _
         exact continuous_gam.comp (continuous_subtypeVal.mul continuous_const)
-      source' := Subtype.ext (by simp [c0, gam_zero])
-      target' := Subtype.ext (by simp [gamX]) }
+      source' := Subtype.ext (by simp only [Icc.coe_zero, zero_mul, gam_zero, c0])
+      target' := Subtype.ext (by simp only [Icc.coe_one, one_mul, gamX]) }
   refine ⟨q, fun u v h ↦ ?_⟩
   have h' : gam (u * t) = gam (v * t) := congrArg Subtype.val h
   have := gam_injOn (mem_Ici.2 (mul_nonneg u.property.1 ht))
@@ -868,8 +871,8 @@ theorem freeArc_image_open :
       have a := rho_strictMono.lt_iff_lt.1 h1
       have b := rho_strictMono.lt_iff_lt.1 h2
       refine ⟨⟨t - 1, by linarith, by linarith⟩,
-        ⟨by simp; linarith, by simp; linarith⟩, Subtype.ext ?_⟩
-      simp [freeArc, gamX, hpt]
+        ⟨by simp only [sub_pos]; linarith, by simp only; linarith⟩, Subtype.ext ?_⟩
+      simp only [freeArc, gamX, add_sub_cancel, hpt, Subtype.coe_eta]
 
 /-! ### Not a circle -/
 
@@ -956,7 +959,7 @@ theorem circle_not_isPreconnected_compl_pair (a b : Circle) (hab : a ≠ b) :
     simp only [k]
     field_simp
     linear_combination (-s) * hm2
-  have hga : g a = 0 := by simp [g, a1, a2]
+  have hga : g a = 0 := by simp only [sub_self, zero_mul, g, a2, a1]
   have hgb : g b = 0 := by simp only [g, d1, d2]; ring
   have hmem (z : Circle) (hz : g z ≠ 0) : z ∈ ({a, b}ᶜ : Set Circle) := by
     rintro (rfl | rfl)
@@ -984,7 +987,7 @@ def pMinus : X := ⟨((-1 : ℂ), (0 : ℝ)), neg_one_mem_XS⟩
 theorem pPlus_ne_pMinus : pPlus ≠ pMinus := by
   intro h
   have := congrArg (fun p : X ↦ ((p : E).1).re) h
-  simp [pPlus, pMinus] at this
+  simp only [pPlus, Complex.one_re, pMinus, Complex.neg_re] at this
   norm_num at this
 
 /-- The disc minus `(±1, 0)` is star-shaped about the centre. -/
@@ -993,7 +996,7 @@ theorem starConvex_D_diff :
   intro p hp a b ha hb hab
   obtain ⟨⟨hp1, hp2⟩, hpn⟩ := hp
   simp only [smul_zero, zero_add]
-  refine ⟨⟨?_, by simp [hp2]⟩, ?_⟩
+  refine ⟨⟨?_, by simp only [Prod.smul_snd, hp2, smul_eq_mul, mul_zero]⟩, ?_⟩
   · rw [Prod.smul_fst, norm_smul, Real.norm_eq_abs, abs_of_nonneg hb]
     nlinarith [norm_nonneg p.1]
   · rcases eq_or_lt_of_le (show b ≤ 1 by linarith) with h | h
@@ -1031,10 +1034,10 @@ theorem isPreconnected_compl_pair : IsPreconnected ({pPlus, pMinus}ᶜ : Set X) 
           have h0 : t = 0 := (gam_mem_D_iff ht).1 (by rw [he]; exact ⟨hr.le, rfl⟩)
           rw [h0, gam_zero] at he
           have := congrArg (fun p : E ↦ ‖p.1‖) he
-          simp [hr] at this
+          simp only [Prod.fst_zero, norm_zero, hr, zero_ne_one] at this
         rintro (h | h)
-        · exact hpm 1 (by simp) (congrArg Subtype.val h)
-        · exact hpm (-1) (by simp) (congrArg Subtype.val h)
+        · exact hpm 1 (by simp only [norm_one]) (congrArg Subtype.val h)
+        · exact hpm (-1) (by simp only [norm_neg, norm_one]) (congrArg Subtype.val h)
   rw [h]
   have h0 : (0 : E) ∈ D \ {((1 : ℂ), (0 : ℝ)), ((-1 : ℂ), (0 : ℝ))} := by
     refine ⟨zero_mem_D, ?_⟩
@@ -1113,11 +1116,11 @@ theorem unstable_iff_not_isOpen {X : Type} [MetricSpace X] [ZeroDimensionalSpace
         have hx' : dist x p < ε / 2 := hsub hx
         have hq' : dist q p < ε / 2 := hsub hqV
         exact (dist_triangle_right x q p).trans_lt (by linarith)
-      · simpa [piecewise, hx] using hε
+      · simpa only [id_eq, piecewise, hx, ↓reduceIte, dist_self] using hε
     · rintro ⟨x, hx⟩
       by_cases hv : x ∈ V
-      · exact hqp (by simpa [piecewise, hv] using hx)
-      · have he : x = p := by simpa [piecewise, hv] using hx
+      · exact hqp (by simpa only [piecewise, hv, ↓reduceIte, id_eq] using hx)
+      · have he : x = p := by simpa only [piecewise, hv, ↓reduceIte, id_eq] using hx
         exact hv (he ▸ hpV)
 
 section Cantor
@@ -1303,9 +1306,9 @@ theorem continuous_gX : Continuous gX := by
   exact continuous_gam.comp (continuous_id.max continuous_const)
 
 theorem gX_val {t : ℝ} (ht : 0 ≤ t) : (gX t : E) = gam t := by
-  simp [gX, max_eq_left ht]
+  simp only [gX, max_eq_left ht]
 
-theorem gX_zero : gX 0 = c0 := Subtype.ext (by simp [gX, c0, gam_zero])
+theorem gX_zero : gX 0 = c0 := Subtype.ext (by simp only [gX, max_self, gam_zero, c0])
 
 /-- Every point of `X` is in the disc or is a point `γ t`, `t > 0`, of the spiral. -/
 theorem cases_point (p : X) : (p : E).2 = 0 ∨ ∃ t > 0, p = gX t := by
@@ -1421,7 +1424,7 @@ theorem rot_inj {p q : X} (hp : (p : E).2 = 0) (hq : (q : E).2 = 0)
           gcongr
           · exact norm_le_one q
           · exact norm_cis_sub_cis_le δ 0
-      _ = |δ| := by simp
+      _ = |δ| := by simp only [sub_zero, one_mul]
   have h2 : |δ| ≤ ‖z₁ - z₂‖ / 4 := by
     rw [← dist_of_snd hp hq, show δ = -(spd F p - spd F q) by ring, abs_neg]
     exact abs_spd_sub_le p q
@@ -1478,7 +1481,7 @@ theorem G_lt_G {t u : ℝ} (ht : 0 ≤ t) (htu : t < u) : G F t < G F u :=
 
 theorem G_injOn : InjOn (G F) (Ici 0) := G_strictMonoOn.injOn
 
-theorem G_zero : G F 0 = spd F c0 := by simp [G, gX_zero]
+theorem G_zero : G F 0 = spd F c0 := by simp only [G, gX_zero, zero_add]
 
 /-- `G` maps `[0, ∞)` onto `[G 0, ∞)`. -/
 theorem exists_G_eq {τ : ℝ} (hτ : G F 0 ≤ τ) : ∃ t, 0 ≤ t ∧ t ≤ τ ∧ G F t = τ := by
@@ -1549,13 +1552,13 @@ structure DiscData (Δ : X → E) : Prop where
 
 variable {F}
 
-theorem T_zero : T 0 = 0 := by simp [T]
+theorem T_zero : T 0 = 0 := by simp only [T, sub_zero, Real.log_one, neg_zero]
 
 theorem psi1_gX {t : ℝ} (ht : 0 ≤ t) : psi1 F (gX t) = gam (G F t) := by
   simp only [psi1, G, gX_val ht, norm_gam_fst ht, T_rho]
 
 theorem psi1_c0 : psi1 F c0 = gam (spd F c0) := by
-  simp [psi1, c0, T_zero]
+  simp only [psi1, c0, Prod.fst_zero, norm_zero, T_zero, zero_add]
 
 theorem fE_disc {Δ : X → E} {p : X} (hp : (p : E).2 = 0) : fE F Δ p = Δ p := ite_eq_left hp
 
@@ -1563,7 +1566,7 @@ theorem fE_gX {Δ : X → E} (hΔ : DiscData F Δ) {t : ℝ} (ht : 0 ≤ t) :
     fE F Δ (gX t) = gam (G F t) := by
   rcases eq_or_lt_of_le ht with h | h
   · subst h
-    rw [gX_zero, fE_disc (by simp [c0]), hΔ.centre, G_zero]
+    rw [gX_zero, fE_disc (by simp only [c0, Prod.snd_zero]), hΔ.centre, G_zero]
   · rw [fE, ite_eq_right (gX_snd_pos h).ne', psi1_gX ht]
 
 theorem G_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ G F t := ht.trans (le_G t)
@@ -1609,7 +1612,7 @@ theorem continuousAt_psi2 {p : X} (hp : (p : E).1 ≠ 0) : ContinuousAt (psi2 F)
   have hu : Continuous fun q : X ↦ (1 - ‖(q : E).1‖) * Real.exp (-spd F q) := by fun_prop
   have hdiv : ContinuousAt (fun q : X ↦ (q : E).1 / (‖(q : E).1‖ : ℂ)) p := by
     refine hz.continuousAt.div (Complex.continuous_ofReal.comp hn).continuousAt ?_
-    simpa using hp
+    simpa only [ne_eq, Complex.ofReal_eq_zero, norm_eq_zero] using hp
   refine ContinuousAt.prodMk ?_ ?_
   · refine ContinuousAt.mul (ContinuousAt.mul ?_ hdiv) (continuous_cis.comp hs).continuousAt
     exact (Complex.continuous_ofReal.comp (continuous_const.sub hu)).continuousAt
@@ -1639,7 +1642,7 @@ theorem psi2_boundary {p : X} (h1 : ‖(p : E).1‖ = 1) :
     psi2 F p = ((p : E).1 * cis (spd F p), 0) := by
   unfold psi2
   rw [h1]
-  simp
+  simp only [sub_self, zero_mul, sub_zero, Complex.ofReal_one, div_one, one_mul, mul_one]
 
 theorem continuous_fE {Δ : X → E} (hΔ : DiscData F Δ) : Continuous (fE F Δ) := by
   rw [continuous_iff_continuousAt]

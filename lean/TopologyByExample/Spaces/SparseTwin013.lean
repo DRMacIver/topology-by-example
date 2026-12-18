@@ -112,7 +112,7 @@ instance instTopologicalSpace : TopologicalSpace Space where
 theorem isOpen_singleton_iso (k : ℕ) (d : Fin k → Bool) (S : Finset Cantor) :
     IsOpen ({Space.iso k d S} : Set Space) := by
   intro y hy
-  exact absurd hy (by simp)
+  exact absurd hy (by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true])
 
 theorem isClosed_singleton_iso (k : ℕ) (d : Fin k → Bool) (S : Finset Cantor) :
     IsClosed ({Space.iso k d S} : Set Space) := by
@@ -197,18 +197,18 @@ instance instCompletelyRegularSpace : CompletelyRegularSpace Space := by
     classical
     refine ⟨fun z => if z ∈ basicNbhd y m then 0 else 1,
       continuous_if_clopen (isClopen_basicNbhd y m), ?_, ?_⟩
-    · simp [limit_mem_basicNbhd]
+    · simp only [limit_mem_basicNbhd, ↓reduceIte]
     · intro z hz
       have hnot : z ∉ basicNbhd y m := fun h => hm h hz
-      simp [hnot]
+      simp only [hnot, ↓reduceIte, Pi.one_apply]
   | iso k d S =>
     classical
     refine ⟨fun z => if z = Space.iso k d S then 0 else 1,
       continuous_if_clopen (isClopen_singleton_iso k d S), ?_, ?_⟩
-    · simp
+    · simp only [↓reduceIte]
     · intro z hz
       have hne : z ≠ Space.iso k d S := fun h => hxs (h ▸ hz)
-      simp [hne]
+      simp only [hne, ↓reduceIte, Pi.one_apply]
 
 instance instT35Space : T35Space Space := ⟨⟩
 
@@ -272,10 +272,12 @@ theorem continuous_clopenIndicator {A : Set Space} (hA : IsClopen A) :
   cases b
   · convert hA.1.isOpen_compl using 1
     ext z
-    simp [clopenIndicator]
+    simp only [mem_preimage, clopenIndicator, Bool.ite_false_right, Bool.and_true,
+        mem_singleton_iff, decide_eq_false_iff_not, mem_compl_iff]
   · convert hA.2 using 1
     ext z
-    simp [clopenIndicator]
+    simp only [mem_preimage, clopenIndicator, Bool.ite_false_right, Bool.and_true,
+        mem_singleton_iff, decide_eq_true_eq]
 
 /-- The clopen extension of a clopen subset `A ⊆ Space` to `StoneCech Space`. -/
 def clopenExt (A : Set Space) (hA : IsClopen A) : Set (StoneCech Space) :=
@@ -297,7 +299,7 @@ theorem stoneCechUnit_mem_clopenExt_iff {A : Set Space} (hA : IsClopen A) (z : S
   simp only [Function.comp_apply] at h
   rw [h]
   classical
-  simp [clopenIndicator]
+  simp only [clopenIndicator, Bool.ite_false_right, Bool.and_true, decide_eq_true_eq]
 
 theorem clopenExt_singleton_iso (k : ℕ) (d : Fin k → Bool) (S : Finset Cantor) :
     clopenExt {Space.iso k d S} (isClopen_singleton_iso k d S) =
@@ -445,7 +447,7 @@ theorem not_fip_intersection_basicNbhd
     push Not at h
     have huniv : (univ : Set Cantor) = ⋃ p : Σ k : ℕ, Fin k → Bool, key ⁻¹' {p} := by
       ext y
-      simp
+      simp only [mem_univ, mem_iUnion, mem_preimage, mem_singleton_iff, exists_eq']
     rw [huniv] at hcantor_uncount
     exact hcantor_uncount (countable_iUnion fun p => (h p).countable)
   obtain ⟨⟨k, d⟩, hIinf⟩ := hinf
@@ -784,8 +786,9 @@ theorem base_coord_zero {j w : Word} (h : w.length ≤ j.length) : base w j = 0 
   | nil => rfl
   | cons k w ih =>
     change base w j + axis w (scale w * attach k) j = 0
-    have hj : j ≠ w := fun he ↦ by subst j; simp at h
-    rw [ih (by simpa using (Nat.le_of_succ_le h)), axis_other _ _ hj, add_zero]
+    have hj : j ≠ w := fun he ↦ by subst j; simp only [List.length_cons, add_le_iff_nonpos_right,
+        nonpos_iff_eq_zero, one_ne_zero] at h
+    rw [ih (by simpa only using (Nat.le_of_succ_le h)), axis_other _ _ hj, add_zero]
 
 @[simp] theorem edge_self (w : Word) (s : ℝ) : edge w s w = scale w * s := by
   change base w w + axis w _ w = _
@@ -1327,7 +1330,7 @@ theorem not_closure_singleton_eq_A (X : DedekindCut Pt) : closure {X} ≠ A := b
   have e₁ : w = top base := h₁ w hw
   have e₂ : w = top (gad base base 0 []) := h₂ w hw
   rw [e₁] at e₂
-  simp at e₂
+  simp only [top.injEq, reduceCtorEq] at e₂
 
 /-! ### Countability -/
 
@@ -1335,7 +1338,7 @@ lemma finite_Iic_cnode (r : Row) (k : ℕ) : (Iic (cnode r k)).Finite := by
   refine ((finite_Iic k).image (cnode r)).subset ?_
   intro z hz
   cases z with
-  | top r' => exact absurd (top_le_iff.1 hz) (by simp)
+  | top r' => exact absurd (top_le_iff.1 hz) (by simp only [reduceCtorEq, not_false_eq_true])
   | cnode q j => obtain ⟨rfl, hj⟩ := hz; exact ⟨j, hj, rfl⟩
   | tnode q b l => exact hz.elim
 
@@ -1355,7 +1358,7 @@ lemma finite_Iic_tnode (r : Row) (a : ℕ) (l : List ℕ) : (Iic (tnode r a l)).
   refine (finite_tn r (a :: l)).subset ?_
   intro z hz
   cases z with
-  | top r' => exact absurd (top_le_iff.1 hz) (by simp)
+  | top r' => exact absurd (top_le_iff.1 hz) (by simp only [reduceCtorEq, not_false_eq_true])
   | cnode q j => exact hz.elim
   | tnode q b l' => obtain ⟨rfl, h⟩ := hz; exact tnode_mem_tn h
 
@@ -1509,7 +1512,7 @@ def infRows : Row → Finset Row
 
 lemma card_infRows_le (r : Row) : (infRows r).card ≤ 2 := by
   cases r with
-  | base => simp [infRows]
+  | base => simp only [infRows, Finset.card_empty, zero_le]
   | gad n m a l => exact (Finset.card_insert_le _ _).trans (by simp)
 
 lemma rowOf_mem_infRows {z : Pt} {r : Row} (h : InF z r) : z.rowOf ∈ infRows r := by
@@ -1518,20 +1521,22 @@ lemma rowOf_mem_infRows {z : Pt} {r : Row} (h : InF z r) : z.rowOf ∈ infRows r
   | gad n m a l =>
     cases z with
     | top _ => exact h.elim
-    | cnode q j => obtain ⟨rfl, -⟩ := h; simp [infRows, rowOf]
-    | tnode q b l' => obtain ⟨rfl, -⟩ := h; simp [infRows, rowOf]
+    | cnode q j => obtain ⟨rfl, -⟩ := h; simp only [infRows, rowOf, Finset.mem_insert,
+        Finset.mem_singleton, or_true]
+    | tnode q b l' => obtain ⟨rfl, -⟩ := h; simp only [infRows, rowOf, Finset.mem_insert,
+        Finset.mem_singleton, true_or]
 
 lemma rowOf_eq_of_le_node {z y : Pt} (hy : ∀ r, y ≠ top r) (h : z ≤ y) : z.rowOf = y.rowOf := by
   cases y with
   | top r => exact absurd rfl (hy r)
   | cnode r k =>
     cases z with
-    | top _ => exact absurd (top_le_iff.1 h) (by simp)
+    | top _ => exact absurd (top_le_iff.1 h) (by simp only [reduceCtorEq, not_false_eq_true])
     | cnode q j => exact h.1
     | tnode _ _ _ => exact h.elim
   | tnode r a l =>
     cases z with
-    | top _ => exact absurd (top_le_iff.1 h) (by simp)
+    | top _ => exact absurd (top_le_iff.1 h) (by simp only [reduceCtorEq, not_false_eq_true])
     | cnode _ _ => exact h.elim
     | tnode q b l' => exact h.1
 
@@ -1572,7 +1577,7 @@ lemma le_top_of_cnode {q : Row} {k : ℕ} {z w : Pt} (hcw : cnode q k ≤ w) (hz
   | cnode q' k' =>
     obtain ⟨rfl, -⟩ := hcw
     cases z with
-    | top _ => exact absurd (top_le_iff.1 hzw) (by simp)
+    | top _ => exact absurd (top_le_iff.1 hzw) (by simp only [reduceCtorEq, not_false_eq_true])
     | cnode q'' j => obtain ⟨rfl, -⟩ := hzw; exact Or.inl rfl
     | tnode _ _ _ => exact hzw.elim
   | tnode _ _ _ => exact hcw.elim
@@ -1614,7 +1619,7 @@ lemma le_top_of_tnode {q : Row} {a : ℕ} {l : List ℕ} {z w : Pt} (htw : tnode
   | tnode q' a' l' =>
     obtain ⟨rfl, -⟩ := htw
     cases z with
-    | top _ => exact absurd (top_le_iff.1 hzw) (by simp)
+    | top _ => exact absurd (top_le_iff.1 hzw) (by simp only [reduceCtorEq, not_false_eq_true])
     | cnode _ _ => exact hzw.elim
     | tnode q'' b l'' => obtain ⟨rfl, -⟩ := hzw; exact Or.inl rfl
 
@@ -1646,7 +1651,7 @@ lemma exists_mem_forall_mem_left (S : Finset Pt) (hS : ∀ z ∈ S, ∃ X ∈ d,
   induction S using Finset.induction_on with
   | empty =>
     obtain ⟨X, hX⟩ := hne
-    exact ⟨X, hX, by simp⟩
+    exact ⟨X, hX, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
   | insert z S _ ih =>
     obtain ⟨Z₁, hZ₁, h₁⟩ := ih fun y hy ↦ hS y (Finset.mem_insert_of_mem hy)
     obtain ⟨X, hX, hz⟩ := hS z (Finset.mem_insert_self z S)
@@ -1691,10 +1696,10 @@ lemma exists_rows {Z : DedekindCut Pt} (hZ : Z ∈ A) (hT : ∀ r, top r ∉ Z.l
         · exact Finset.mem_union_left _ (rowOf_mem_infRows h)
         · exact Finset.mem_union_right _ (rowOf_mem_infRows h)
     · push Not at h₂
-      exact ⟨{w₂.rowOf}, by simp, fun z hz ↦ by
+      exact ⟨{w₂.rowOf}, by simp only [Finset.card_singleton, Nat.one_le_ofNat], fun z hz ↦ by
         rw [Finset.mem_singleton]; exact rowOf_eq_of_le_node h₂ (mem_left_iff.1 hz _ hw₂)⟩
   · push Not at h₁
-    exact ⟨{w₁.rowOf}, by simp, fun z hz ↦ by
+    exact ⟨{w₁.rowOf}, by simp only [Finset.card_singleton, Nat.one_le_ofNat], fun z hz ↦ by
       rw [Finset.mem_singleton]; exact rowOf_eq_of_le_node h₁ (mem_left_iff.1 hz _ hw₁)⟩
 
 /-- **Directed families are bounded** (after Miao–Xi–Li–Zhao, Lemma 4.4): a nonempty directed
@@ -1884,7 +1889,7 @@ theorem subset_reg {A : Set Q} (hA : IsOpen A) : A ⊆ (reg A).val :=
   hA.subset_interior_iff.2 subset_closure
 
 /-- The whole space, as a regular open set. -/
-def top : RegOpen Q := ⟨univ, by simp⟩
+def top : RegOpen Q := ⟨univ, by simp only [isClosed_univ, IsClosed.closure_eq, interior_univ]⟩
 
 /-- The meet of two regular open sets is their intersection. -/
 def inf (U V : RegOpen Q) : RegOpen Q :=
@@ -1942,7 +1947,7 @@ theorem isClosed_setOf_isBoolHom : IsClosed {f : RegOpen Q → Bool | IsBoolHom 
   have : {f : RegOpen Q → Bool | IsBoolHom f} = {f | f RegOpen.top = true} ∩
       (⋂ U, ⋂ V, {f | f (RegOpen.inf U V) = (f U && f V)}) ∩
       ⋂ U, {f | f (RegOpen.compl U) = !f U} := by
-    ext f; simp [IsBoolHom, and_assoc]
+    ext f; simp only [IsBoolHom, mem_ofPred_eq, mem_inter_iff, mem_iInter, and_assoc]
   rw [this]
   refine ((isClosed_eq (continuous_apply _) continuous_const).inter
     (isClosed_iInter fun U ↦ isClosed_iInter fun V ↦ isClosed_eq (continuous_apply _) ?_)).inter
@@ -1981,7 +1986,7 @@ theorem map_mono {U V : RegOpen Q} (h : U.val ⊆ V.val) (hU : f.val U = true) :
   have : U.inf V = U := RegOpen.ext (by simpa using h)
   have h2 := map_inf f U V
   rw [this, hU] at h2
-  simpa using h2.symm
+  simpa only [Bool.true_and] using h2.symm
 
 theorem map_eq_of_val_eq {U V : RegOpen Q} (h : U.val = V.val) : f.val U = f.val V := by
   rw [RegOpen.ext h]
@@ -2016,7 +2021,8 @@ theorem exists_basic_agree (f : RegularOpenStone Q) (I : Finset (RegOpen Q)) :
     · by_cases ha : f.val b
       · simpa [V, ha] using hg.2
       · simp only [V, ha] at hg
-        simpa [ha] using hg.2
+        simpa only [ha, Bool.false_eq_true, ↓reduceIte, map_compl, Bool.not_eq_eq_eq_not,
+            Bool.not_true] using hg.2
     · exact hU g hg.1 b hb
 
 /-- The basic clopen sets form a base: every open set is a union of basic sets. -/

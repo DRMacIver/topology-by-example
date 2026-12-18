@@ -466,7 +466,7 @@ private theorem mem_component (p q : X × Y) :
   obtain ⟨x, y⟩ := p
   rw [connectedComponent_prod, connectedComponent_eq_singleton,
     PreconnectedSpace.connectedComponent_eq_univ]
-  simp
+  simp only [mem_prod, mem_singleton_iff, mem_univ, and_true]
 
 /-- If the product admits a topological group structure, so does its connected factor. -/
 theorem group_of_prod [AdmitsTopologicalGroupStructure (X × Y)] :
@@ -508,7 +508,7 @@ theorem not_cdh_prod (hu : ¬Countable X) [SeparableSpace X] [SeparableSpace Y] 
     have hwp : (f.symm q).1 = p.1 := by
       have hi := f.symm.continuous.mapsTo_connectedComponent (f p)
         ((mem_component (f p) q).2 rfl)
-      exact (mem_component _ _).1 (by simpa using hi)
+      exact (mem_component _ _).1 (by simpa only [Homeomorph.symm_apply_apply] using hi)
     have hw' : f.symm q = w := by rw [← hwe, f.symm_apply_apply]
     rcases hw with rfl | hw
     · exact hw'
@@ -1395,7 +1395,7 @@ private theorem seqRay_not_totallyPathDisconnected : ¬TotallyPathDisconnectedSp
   let γ : Path a b :=
     { toFun := fun t ↦ ⟨2 + (t : ℝ), Or.inr (mem_Ici.2 (by linarith [t.property.1]))⟩
       continuous_toFun := (continuous_const.add continuous_subtypeVal).subtype_mk _
-      source' := by ext; simp [a]
+      source' := by ext; simp only [Icc.coe_zero, add_zero, a]
       target' := by ext; norm_num [b] }
   have hab : a = b := h.eq_of_joined a b ⟨γ⟩
   have := congrArg Subtype.val hab
@@ -1422,7 +1422,8 @@ private theorem seqRay_rec_singleton_eq_Ioo (n : ℕ) :
           have : (1 : ℝ) / (m + 1 : ℝ) ≤ 1 / 2 :=
             one_div_le_one_div_of_le (by norm_num) hm1
           linarith
-        simp [hm0]
+        simp only [hm0, CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true,
+            div_self]
       · linarith [mem_Ici.1 hy]
     · intro hy
       constructor
@@ -1449,7 +1450,7 @@ private theorem seqRay_rec_singleton_eq_Ioo (n : ℕ) :
         have h1n : m + 1 < k + 3 := by exact_mod_cast hlt1
         have h2n : k + 1 < m + 1 := by exact_mod_cast hlt2
         have hm_eq : m = k + 1 := by omega
-        simp [hm_eq]
+        simp only [hm_eq, Nat.cast_add, Nat.cast_one, one_div]
       · have : (1 : ℝ) / (k + 1 : ℝ) ≤ 1 := by
           rw [div_le_one (by positivity)]; linarith
         linarith [mem_Ici.1 hy]
@@ -1503,7 +1504,7 @@ private theorem seqRay_orderTopology : @OrderTopology SeqRay _ inferInstance := 
     intro x hxU
     obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hUo x hxU
     have hsub_ball : ∀ y : SeqRay, |y.val - x.val| < r → y ∈ U := fun y hy ↦
-      hball (by simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hy)
+      hball (by simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hy)
     have hisOpen_Iio : ∀ a : SeqRay, @IsOpen SeqRay (Preorder.topology SeqRay) (Iio a) := fun a ↦
       TopologicalSpace.isOpen_generateFrom_of_mem ⟨a, Or.inr rfl⟩
     have hisOpen_Ioi : ∀ a : SeqRay, @IsOpen SeqRay (Preorder.topology SeqRay) (Ioi a) := fun a ↦
@@ -1617,7 +1618,10 @@ private theorem circle_isPreconnected_compl (x : Circle) : IsPreconnected ({x}�
       rw [Complex.exp_eq_one_iff] at hc
       obtain ⟨n, hn⟩ := hc
       have hr : t = n * (2 * Real.pi) := by
-        simpa [Complex.mul_re] using congrArg Complex.im hn
+        simpa only [Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one, Complex.ofReal_im,
+            Complex.I_re, mul_zero, add_zero, Complex.intCast_re, Complex.mul_re, Complex.re_ofNat,
+            Complex.im_ofNat, sub_zero, zero_mul, Complex.intCast_im,
+            sub_self] using congrArg Complex.im hn
       have hn0 : (0 : ℝ) < n := by nlinarith [Real.pi_pos]
       have hn1 : (n : ℝ) < 1 := by nlinarith [Real.pi_pos]
       have hni0 : 0 < n := by exact_mod_cast hn0
@@ -1631,7 +1635,8 @@ private theorem circle_isPreconnected_compl (x : Circle) : IsPreconnected ({x}�
         apply Subtype.ext
         have habs := Complex.norm_mul_exp_arg_mul_I (w : ℂ)
         rw [Circle.norm_coe w, ha] at habs
-        simpa using habs.symm
+        simpa only [Circle.coe_one, Complex.ofReal_one, Complex.ofReal_zero, zero_mul,
+            Complex.exp_zero, mul_one] using habs.symm
       by_cases hpos : 0 < Complex.arg (w : ℂ)
       · refine ⟨Complex.arg (w : ℂ), ⟨hpos, lt_of_le_of_lt (Complex.arg_le_pi _)
           (by linarith [Real.pi_pos])⟩, ?_⟩
@@ -1640,9 +1645,9 @@ private theorem circle_isPreconnected_compl (x : Circle) : IsPreconnected ({x}�
           have habs := Complex.norm_mul_exp_arg_mul_I (w : ℂ)
           rw [Circle.norm_coe w] at habs
           rw [Circle.coe_exp]
-          simpa using habs
+          simpa only [Complex.ofReal_one, one_mul] using habs
         change x * Circle.exp (Complex.arg (w : ℂ)) = z
-        rw [hexp]; simp [w]
+        rw [hexp]; simp only [mul_inv_cancel_left, w]
       · have hneg : Complex.arg (w : ℂ) < 0 := lt_of_le_of_ne (not_lt.1 hpos) harg_ne
         refine ⟨Complex.arg (w : ℂ) + 2 * Real.pi,
           ⟨by linarith [Complex.neg_pi_lt_arg (w : ℂ)], by linarith⟩, ?_⟩
@@ -1655,9 +1660,9 @@ private theorem circle_isPreconnected_compl (x : Circle) : IsPreconnected ({x}�
               (Complex.arg (w : ℂ) : ℂ) * Complex.I + 2 * Real.pi * Complex.I := by
             push_cast; ring
           rw [hper, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
-          simpa using habs
+          simpa only [Complex.ofReal_one, one_mul] using habs
         change x * Circle.exp (Complex.arg (w : ℂ) + 2 * Real.pi) = z
-        rw [hexp]; simp [w]
+        rw [hexp]; simp only [mul_inv_cancel_left, w]
   rw [← hEq]
   exact isPreconnected_Ioo.image f hf.continuousOn
 
@@ -1675,7 +1680,7 @@ theorem proved :
     have := congrArg Subtype.val h; norm_num at this⟩⟩
   have _ : Nontrivial ClosedTopologistsSineCurve :=
     ⟨⟨ClosedTopologistsSineCurve.origin,
-      ⟨(1, Real.sin 1), Or.inl ⟨1, ⟨zero_lt_one, le_rfl⟩, by simp⟩⟩,
+      ⟨(1, Real.sin 1), Or.inl ⟨1, ⟨zero_lt_one, le_rfl⟩, by simp only [inv_one]⟩⟩,
       fun h ↦ by
         have := congrArg (Prod.fst ∘ Subtype.val) h
         norm_num [ClosedTopologistsSineCurve.origin] at this⟩⟩
@@ -1924,7 +1929,10 @@ private theorem circle_isPreconnected_compl (x : Circle) : IsPreconnected ({x}�
       rw [Complex.exp_eq_one_iff] at hc
       obtain ⟨n, hn⟩ := hc
       have hr : t = n * (2 * Real.pi) := by
-        simpa [Complex.mul_re] using congrArg Complex.im hn
+        simpa only [Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one, Complex.ofReal_im,
+            Complex.I_re, mul_zero, add_zero, Complex.intCast_re, Complex.mul_re, Complex.re_ofNat,
+            Complex.im_ofNat, sub_zero, zero_mul, Complex.intCast_im,
+            sub_self] using congrArg Complex.im hn
       have hn0 : (0 : ℝ) < n := by nlinarith [Real.pi_pos]
       have hn1 : (n : ℝ) < 1 := by nlinarith [Real.pi_pos]
       have hni0 : 0 < n := by exact_mod_cast hn0
@@ -1938,7 +1946,8 @@ private theorem circle_isPreconnected_compl (x : Circle) : IsPreconnected ({x}�
         apply Subtype.ext
         have habs := Complex.norm_mul_exp_arg_mul_I (w : ℂ)
         rw [Circle.norm_coe w, ha] at habs
-        simpa using habs.symm
+        simpa only [Circle.coe_one, Complex.ofReal_one, Complex.ofReal_zero, zero_mul,
+            Complex.exp_zero, mul_one] using habs.symm
       by_cases hpos : 0 < Complex.arg (w : ℂ)
       · refine ⟨Complex.arg (w : ℂ), ⟨hpos, lt_of_le_of_lt (Complex.arg_le_pi _)
           (by linarith [Real.pi_pos])⟩, ?_⟩
@@ -1947,9 +1956,9 @@ private theorem circle_isPreconnected_compl (x : Circle) : IsPreconnected ({x}�
           have habs := Complex.norm_mul_exp_arg_mul_I (w : ℂ)
           rw [Circle.norm_coe w] at habs
           rw [Circle.coe_exp]
-          simpa using habs
+          simpa only [Complex.ofReal_one, one_mul] using habs
         change x * Circle.exp (Complex.arg (w : ℂ)) = z
-        rw [hexp]; simp [w]
+        rw [hexp]; simp only [mul_inv_cancel_left, w]
       · have hneg : Complex.arg (w : ℂ) < 0 := lt_of_le_of_ne (not_lt.1 hpos) harg_ne
         refine ⟨Complex.arg (w : ℂ) + 2 * Real.pi,
           ⟨by linarith [Complex.neg_pi_lt_arg (w : ℂ)], by linarith⟩, ?_⟩
@@ -1962,9 +1971,9 @@ private theorem circle_isPreconnected_compl (x : Circle) : IsPreconnected ({x}�
               (Complex.arg (w : ℂ) : ℂ) * Complex.I + 2 * Real.pi * Complex.I := by
             push_cast; ring
           rw [hper, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
-          simpa using habs
+          simpa only [Complex.ofReal_one, one_mul] using habs
         change x * Circle.exp (Complex.arg (w : ℂ) + 2 * Real.pi) = z
-        rw [hexp]; simp [w]
+        rw [hexp]; simp only [mul_inv_cancel_left, w]
   rw [← hEq]
   exact isPreconnected_Ioo.image f hf.continuousOn
 
@@ -1982,7 +1991,7 @@ theorem proved :
     have := congrArg Subtype.val h; norm_num at this⟩⟩
   have _ : Nontrivial ClosedTopologistsSineCurve :=
     ⟨⟨ClosedTopologistsSineCurve.origin,
-      ⟨(1, Real.sin 1), Or.inl ⟨1, ⟨zero_lt_one, le_rfl⟩, by simp⟩⟩,
+      ⟨(1, Real.sin 1), Or.inl ⟨1, ⟨zero_lt_one, le_rfl⟩, by simp only [inv_one]⟩⟩,
       fun h ↦ by
         have := congrArg (Prod.fst ∘ Subtype.val) h
         norm_num [ClosedTopologistsSineCurve.origin] at this⟩⟩
@@ -2172,12 +2181,12 @@ private theorem closed_slice {Y Z : Type} [MetricSpace Y] [MetricSpace Z] [Compl
     refine ⟨ε, hε, fun {z w} h ↦ ?_⟩
     rw [dist_mk]
     apply min_lt_of_left_lt
-    simpa [Prod.dist_eq] using h
+    simpa only [Prod.dist_eq, dist_self, dist_nonneg, sup_of_le_right] using h
   · intro ε hε
     refine ⟨min ε (infDist b T), lt_min hε hr, fun {z w} h ↦ ?_⟩
     have hd := dist_lt_of_mk_dist_lt S (x := (b, z)) (y := (b, w))
       (h.trans_le (min_le_min_left ε (hl z)))
-    simpa [Prod.dist_eq] using hd
+    simpa only [gt_iff_lt, Prod.dist_eq, dist_self, dist_nonneg, sup_of_le_right] using hd
 
 private theorem exists_collapsed {Y Z : Type} [TopologicalSpace Y] [PolishSpace Y]
     [TotallyDisconnectedSpace Y] [TopologicalSpace Z] [PolishSpace Z]
@@ -2571,7 +2580,7 @@ private theorem isInducing_of_left_inv {A B C : Type*} [TopologicalSpace A] [Top
   obtain ⟨V, hVo, rfl⟩ := hUo
   refine ⟨h ⁻¹' V, hVo.preimage hh, ?_⟩
   ext a
-  simp [hinv a]
+  simp only [mem_preimage, hinv a]
 
 private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
   let S₁ : Set CantorFan := {p | ∃ q : ℚ, p.val.2 = (q : ℝ)}
@@ -2590,7 +2599,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
       ext p
       simp only [mem_iUnion, D, mem_ofPred_eq, mem_univ, iff_true]
       obtain ⟨q, hq⟩ := p.property
-      exact ⟨e.symm q, by simpa using hq⟩
+      exact ⟨e.symm q, by simpa only [Equiv.apply_symm_apply] using hq⟩
     have hDzd : ∀ n, ZeroDimensionalSpace (D n) := fun n ↦ by
       by_cases h0 : (e n : ℝ) = 0
       · have _ : Subsingleton (D n) := ⟨fun a b ↦ by
@@ -2604,7 +2613,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
             have := congrArg Prod.snd hb
             rw [b.property, h0] at this; exact this
           rw [← ha, ← hb]
-          simp [fanMap, hta, htb]⟩
+          simp only [fanMap, hta, zero_mul, htb]⟩
         rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
         refine isTopologicalBasis_of_isOpen_of_nhds (fun _ hs ↦ hs.isOpen) ?_
         exact fun x U hxU _ ↦ ⟨univ, isClopen_univ, trivial,
@@ -2613,7 +2622,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
           rcases p.val.val.property with ⟨⟨c, t⟩, hct⟩
           have ht : (t : ℝ) = (e n : ℝ) := (congrArg Prod.snd hct).trans p.property
           have h1 : p.val.val.val.1 = (e n : ℝ) * cantorEmb c := by
-            rw [← hct]; simp [fanMap, ht]
+            rw [← hct]; simp only [fanMap, ht]
           exact ⟨c, by rw [h1, mul_div_cancel_left₀ _ h0]⟩⟩
         have hg : Continuous g :=
           (((continuous_fst.comp (continuous_subtypeVal.comp
@@ -2625,7 +2634,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
           IsInducing.subtypeVal.comp (IsInducing.subtypeVal.comp IsInducing.subtypeVal)
         have hind : IsInducing g := isInducing_of_left_inv hi hg hh fun p ↦ by
           ext
-          · simp [h, g, mul_div_cancel₀ _ h0]
+          · simp only [mul_div_cancel₀ _ h0, h, g]
           · exact p.property.symm
         exact zeroDimensionalSpace_of_isInducing hind
     exact zeroDimensionalSpace_of_countable_isClosed_union D hDc hDcov hDzd
@@ -2637,7 +2646,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
       (⟨p.val.val.1 / p.val.val.2, by
         rcases p.val.property with ⟨⟨c, t⟩, hct⟩
         have h2 : p.val.val.2 = (t : ℝ) := (congrArg Prod.snd hct).symm
-        have ht0 : (t : ℝ) ≠ 0 := fun h ↦ p.property ⟨0, by rw [h2, h]; simp⟩
+        have ht0 : (t : ℝ) ≠ 0 := fun h ↦ p.property ⟨0, by rw [h2, h]; simp only [Rat.cast_zero]⟩
         have h1 : p.val.val.1 = (t : ℝ) * cantorEmb c := (congrArg Prod.fst hct).symm
         exact ⟨c, by rw [h1, h2, mul_div_cancel_left₀ _ ht0]⟩⟩,
        ⟨p.val.val.2, p.property⟩)
@@ -2655,10 +2664,10 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
     have hi : IsInducing (fun p : S₂ ↦ p.val.val) :=
       IsInducing.subtypeVal.comp IsInducing.subtypeVal
     have hind : IsInducing g := isInducing_of_left_inv hi hg hh fun p ↦ by
-      have hne : p.val.val.2 ≠ 0 := fun h0 ↦ p.property ⟨0, by simpa using h0⟩
+      have hne : p.val.val.2 ≠ 0 := fun h0 ↦ p.property ⟨0, by simpa only [Rat.cast_zero] using h0⟩
       ext
-      · simp [h, g, mul_div_cancel₀ _ hne]
-      · simp [h, g]
+      · simp only [mul_div_cancel₀ _ hne, g, h]
+      · simp only [g, h]
     exact zeroDimensionalSpace_of_isInducing hind
   exact dimAtMostOne_of_union_two_zeroDimensional S₁ S₂ hcov
 
@@ -2780,7 +2789,7 @@ private theorem wedge_not_compact_left {X Y : Type} [TopologicalSpace X] [Topolo
     (ClosedPointWedge.isClosed_canonicalBasepoint hY)
   have hkc : IsCompact (Set.univ : Set X) := by
     have := hemb.isCompact_preimage isCompact_univ
-    simpa using this
+    simpa only [Set.preimage_univ] using this
   exact h (isCompact_univ_iff.1 hkc)
 
 /-- TBE-OP-5491: `ClosedPointWedge ℝ CombSpace` is a non-compact, finite-dimensional,
@@ -2996,7 +3005,8 @@ open Classical in
 private noncomputable def baireDist (x y : ℕ → ℕ) : ℝ :=
   if h : x = y then 0 else ((1 / 2 : ℝ) ^ Nat.find (Function.ne_iff.1 h))
 
-private theorem baireDist_self (x : ℕ → ℕ) : baireDist x x = 0 := by simp [baireDist]
+private theorem baireDist_self (x : ℕ → ℕ) : baireDist x x = 0 := by simp only [baireDist,
+    ↓reduceDIte]
 
 private theorem baireDist_nonneg (x y : ℕ → ℕ) : 0 ≤ baireDist x y := by
   unfold baireDist; split_ifs <;> positivity
@@ -3026,7 +3036,7 @@ private theorem baireDist_lt_pow_iff {x y : ℕ → ℕ} (N : ℕ) :
     baireDist x y < (1 / 2 : ℝ) ^ N ↔ ∀ k ≤ N, x k = y k := by
   by_cases h : x = y
   · subst h
-    simp [baireDist_self, pow_pos]
+    simp only [baireDist_self, one_div, inv_pow, inv_pos, Nat.ofNat_pos, pow_pos, implies_true]
   · simp only [baireDist, h, ↓reduceDIte]
     constructor
     · intro hlt k hk
@@ -3073,7 +3083,7 @@ private noncomputable def coneDist : UniformCone (ℕ → ℕ) → UniformCone (
 private theorem coneDist_self (a : UniformCone (ℕ → ℕ)) : coneDist a a = 0 := by
   cases a with
   | none => rfl
-  | some p => simp [coneDist, baireDist_self]
+  | some p => simp only [coneDist, sub_self, abs_zero, min_self, baireDist_self, mul_zero, add_zero]
 
 private theorem coneDist_comm (a b : UniformCone (ℕ → ℕ)) : coneDist a b = coneDist b a := by
   cases a <;> cases b <;> simp [coneDist, abs_sub_comm, min_comm, baireDist_comm]
@@ -3138,10 +3148,10 @@ private theorem coneDist_triangle (a b c : UniformCone (ℕ → ℕ)) :
   cases a with
   | none =>
     cases b with
-    | none => simp [coneDist]
+    | none => simp only [coneDist, zero_add, Std.le_refl]
     | some p =>
       cases c with
-      | none => simp [coneDist]; linarith [p.2.property.1]
+      | none => simp only [coneDist, nonneg_add_self_iff]; linarith [p.2.property.1]
       | some q =>
         simp only [coneDist]
         have h1 : q.2.val ≤ p.2.val + |p.2.val - q.2.val| := by
@@ -3153,7 +3163,7 @@ private theorem coneDist_triangle (a b c : UniformCone (ℕ → ℕ)) :
     cases b with
     | none =>
       cases c with
-      | none => simp [coneDist]
+      | none => simp only [coneDist, add_zero, Std.le_refl]
       | some q =>
         simp only [coneDist]
         have h1 : min p.2.val q.2.val * baireDist p.1 q.1 ≤ min p.2.val q.2.val :=
@@ -3182,11 +3192,13 @@ private theorem abs_height_sub_le_coneDist (a b : UniformCone (ℕ → ℕ)) :
   cases a with
   | none =>
     cases b with
-    | none => simp [coneDist, UniformCone.height]
-    | some q => simp [coneDist, UniformCone.height, abs_of_pos q.2.property.1]
+    | none => simp only [UniformCone.height, sub_self, abs_zero, coneDist, Std.le_refl]
+    | some q => simp only [UniformCone.height, zero_sub, abs_neg, abs_of_pos q.2.property.1,
+        coneDist, Std.le_refl]
   | some p =>
     cases b with
-    | none => simp [coneDist, UniformCone.height, abs_of_pos p.2.property.1]
+    | none => simp only [UniformCone.height, sub_zero, abs_of_pos p.2.property.1, coneDist,
+        Std.le_refl]
     | some q =>
       simp only [coneDist, UniformCone.height]
       linarith [mul_nonneg (le_min p.2.property.1.le q.2.property.1.le)
@@ -3300,7 +3312,7 @@ private theorem coneMetric_complete :
     | some p => exact p.2.property.1.le)
   have hh1 : h ≤ 1 := le_of_tendsto hh (Eventually.of_forall fun k ↦ by
     cases u k with
-    | none => simp [UniformCone.height]
+    | none => simp only [UniformCone.height, zero_le_one]
     | some p => exact p.2.property.2)
   rcases eq_or_lt_of_le hh0 with rfl | hhpos
   · refine ⟨none, ?_⟩
@@ -3349,7 +3361,7 @@ private theorem coneMetric_complete :
             have h3 : (h / 2) * baireDist p.1 q.1 < (h / 2) * (1 / 2 : ℝ) ^ N :=
               lt_of_le_of_lt (mul_le_mul_of_nonneg_right hmin (baireDist_nonneg _ _)) hprod
             exact lt_of_mul_lt_mul_left h3 (half_pos hhpos).le
-          simpa [x, hum, hun] using (baireDist_lt_pow_iff N).1 hbd
+          simpa only [hum, hun, x] using (baireDist_lt_pow_iff N).1 hbd
     choose M hM0 hM using hbaire_cauchy
     let x₀ : ℕ → ℕ := fun k ↦ x (M k) k
     have hx₀ : ∀ N : ℕ, ∀ m ≥ M N, ∀ k ≤ N, x m k = x₀ k := by
@@ -3372,12 +3384,12 @@ private theorem coneMetric_complete :
     | none => rw [hum] at hm0; simp only [UniformCone.height] at hm0; linarith
     | some p =>
       have hcoord : ∀ k ≤ N, p.1 k = x₀ k := by
-        simpa [x, hum] using hx₀ N m hmM
+        simpa only [hum, x] using hx₀ N m hmM
       have hbd : baireDist p.1 x₀ < (1 / 2 : ℝ) ^ N := (baireDist_lt_pow_iff N).2 hcoord
       have hht : |p.2.val - h| < ε / 2 := by
         have := hK m hmK
         rw [hum] at this
-        simpa [UniformCone.height, Real.dist_eq] using this
+        simpa only [gt_iff_lt, UniformCone.height, Real.dist_eq] using this
       have hmle : min p.2.val h ≤ 1 := (min_le_right _ _).trans hh1
       have hmul : min p.2.val h * baireDist p.1 x₀ ≤ baireDist p.1 x₀ :=
         mul_le_of_le_one_left (baireDist_nonneg _ _) hmle

@@ -265,7 +265,7 @@ private theorem not_preconnected : ¬PreconnectedSpace SorgenfreyLine := by
 
 private theorem stronglyTwoHomogeneous : StronglyTwoHomogeneousSpace SorgenfreyLine :=
   stronglyTwoHomogeneousSpace_of_zeroDimensional_homogeneous fun a b ↦
-    ⟨Homeomorph.addRight (b - a), by simp⟩
+    ⟨Homeomorph.addRight (b - a), by simp only [Homeomorph.coe_addRight, add_sub_cancel]⟩
 
 /-- Solution to TBE-OP-5075. -/
 theorem proved : HomeomorphismGroupsRowMUA3x062Strongly2HomogeneousAndNotAdmitsTopologicalH64B678 :=
@@ -452,7 +452,7 @@ private theorem revFn_invol (z : LongLine) : revFn (revFn z) = z := by
   · have hpos : (⊥ : LongRay) < ((OrderDual.ofDual x : OpenLongRay) : LongRay) :=
       (OrderDual.ofDual x : OpenLongRay).property
     change revFn (toLex (Sum.inr ((OrderDual.ofDual x : OpenLongRay) : LongRay))) = _
-    dsimp [revFn]
+    dsimp only [revFn, ofLex_toLex]
     simp only [hpos, ↓reduceDIte]
     rfl
   · by_cases h : ⊥ < y
@@ -467,17 +467,17 @@ private theorem revFn_invol (z : LongLine) : revFn (revFn z) = z := by
 private theorem revFn_anti : ∀ a b : LongLine, a ≤ b ↔ revFn b ≤ revFn a := by
   intro a b
   obtain ⟨x | y, rfl⟩ := toLex.surjective a <;> obtain ⟨x' | y', rfl⟩ := toLex.surjective b
-  · dsimp [revFn]
+  · dsimp only [revFn, ofLex_toLex]
     rw [Sum.Lex.inl_le_inl_iff, Sum.Lex.inr_le_inr_iff]
     rfl
-  · dsimp [revFn]
+  · dsimp only [revFn, ofLex_toLex]
     have h1 : toLex (Sum.inl x : OpenLongRayᵒᵈ ⊕ LongRay) ≤ toLex (Sum.inr y') :=
       Sum.Lex.inl_le_inr _ _
     simp only [h1, true_iff]
     by_cases h : ⊥ < y'
     · simp only [h, ↓reduceDIte]; exact Sum.Lex.inl_le_inr _ _
     · simp only [h, ↓reduceDIte]; exact Sum.Lex.inr_le_inr_iff.2 bot_le
-  · dsimp [revFn]
+  · dsimp only [revFn, ofLex_toLex]
     have h1 : ¬(toLex (Sum.inr y : OpenLongRayᵒᵈ ⊕ LongRay) ≤ toLex (Sum.inl x')) :=
       not_le_of_gt (Sum.Lex.inl_lt_inr _ _)
     simp only [h1, false_iff]
@@ -485,7 +485,7 @@ private theorem revFn_anti : ∀ a b : LongLine, a ≤ b ↔ revFn b ≤ revFn a
     · simp only [h, ↓reduceDIte]; exact not_le_of_gt (Sum.Lex.inl_lt_inr _ _)
     · simp only [h, ↓reduceDIte, Sum.Lex.inr_le_inr_iff]
       exact not_le_of_gt (OrderDual.ofDual x' : OpenLongRay).property
-  · dsimp [revFn]
+  · dsimp only [revFn, ofLex_toLex]
     by_cases hy : ⊥ < y <;> by_cases hy' : ⊥ < y'
     · simp only [hy, hy', ↓reduceDIte, Sum.Lex.inr_le_inr_iff, Sum.Lex.inl_le_inl_iff]
       rfl
@@ -512,7 +512,7 @@ private def revHomeo : LongLine ≃ₜ LongLine :=
     { toFun := fun z ↦ toDual (revFn z)
       invFun := fun z ↦ revFn (ofDual z)
       left_inv := fun z ↦ revFn_invol z
-      right_inv := fun z ↦ by simp [revFn_invol]
+      right_inv := fun z ↦ by simp only [revFn_invol, toDual_ofDual]
       map_rel_iff' := fun {a b} ↦ (revFn_anti a b).symm }
   e.toHomeomorph.trans
     { toEquiv := OrderDual.ofDual
@@ -522,8 +522,8 @@ private def revHomeo : LongLine ≃ₜ LongLine :=
 private def unitSymm : unitInterval ≃ₜ unitInterval where
   toFun t := ⟨1 - (t : ℝ), ⟨by linarith [t.property.2], by linarith [t.property.1]⟩⟩
   invFun t := ⟨1 - (t : ℝ), ⟨by linarith [t.property.2], by linarith [t.property.1]⟩⟩
-  left_inv t := Subtype.ext (by dsimp; ring)
-  right_inv t := Subtype.ext (by dsimp; ring)
+  left_inv t := Subtype.ext (by dsimp only; ring)
+  right_inv t := Subtype.ext (by dsimp only; ring)
   continuous_toFun := Continuous.subtype_mk (continuous_const.sub continuous_subtypeVal) _
   continuous_invFun := Continuous.subtype_mk (continuous_const.sub continuous_subtypeVal) _
 
@@ -547,7 +547,7 @@ private theorem pwLinReal_continuous {u₁ u₂ v₁ v₂ : ℝ} (hu1 : 0 < u₁
   have hA : ContinuousOn (pwLinReal u₁ u₂ v₁ v₂) A := by
     refine (show Continuous (fun t : ℝ ↦ v₁ / u₁ * t) by fun_prop).continuousOn.congr fun t ht ↦ ?_
     have hle : t ≤ u₁ := ht
-    simp [pwLinReal, hle]
+    simp only [pwLinReal, hle, ↓reduceIte]
   have hB : ContinuousOn (pwLinReal u₁ u₂ v₁ v₂) B := by
     refine (show Continuous (fun t : ℝ ↦ v₁ + (v₂ - v₁) / (u₂ - u₁) * (t - u₁))
       by fun_prop).continuousOn.congr fun t ⟨h1, h2⟩ ↦ ?_
@@ -698,8 +698,10 @@ private theorem stronglyTwoHomogeneous_lt {x₁ x₂ y₁ y₂ : LongLine} (hx :
     rcases hends with ⟨h0, h1⟩ | ⟨h0, h1⟩
     · exact ⟨e₀, h0, h1⟩
     · refine ⟨e₀.trans unitSymm, ?_, ?_⟩
-      · ext; simp [unitSymm, h0]
-      · ext; simp [unitSymm, h1]
+      · ext; simp only [unitSymm, Homeomorph.trans_apply, h0, Homeomorph.homeomorph_mk_coe,
+          Equiv.coe_fn_mk, Icc.coe_one, sub_self, Icc.mk_zero, Icc.coe_zero]
+      · ext; simp only [unitSymm, Homeomorph.trans_apply, h1, Homeomorph.homeomorph_mk_coe,
+          Equiv.coe_fn_mk, Icc.coe_zero, sub_zero, Icc.mk_one, Icc.coe_one]
   have he_mono : StrictMono e := by
     intro a b hab
     by_contra hnot
@@ -784,7 +786,7 @@ private theorem stronglyTwoHomogeneous_lt {x₁ x₂ y₁ y₂ : LongLine} (hx :
       by_cases hmem : z ∈ Icc c d
       · have hzc : z = c := le_antisymm hz hmem.1
         subst hzc; dsimp [extFn]; simp only [hmem, ↓reduceDIte]; exact congrArg Subtype.val hgc
-      · dsimp [extFn]; simp only [hmem, ↓reduceDIte]
+      · dsimp only [mem_Icc, id_eq, extFn]; simp only [hmem, ↓reduceDIte]
     have hM : ContinuousOn (extFn g) (Icc c d) := by
       rw [continuousOn_iff_continuous_domRestrict]
       have hdom : (Icc c d).domRestrict (extFn g) = fun w ↦ (g w).val := by
@@ -796,7 +798,7 @@ private theorem stronglyTwoHomogeneous_lt {x₁ x₂ y₁ y₂ : LongLine} (hx :
       by_cases hmem : z ∈ Icc c d
       · have hzd : z = d := le_antisymm hmem.2 hz
         subst hzd; dsimp [extFn]; simp only [hmem, ↓reduceDIte]; exact congrArg Subtype.val hgd
-      · dsimp [extFn]; simp only [hmem, ↓reduceDIte]
+      · dsimp only [mem_Icc, id_eq, extFn]; simp only [hmem, ↓reduceDIte]
     exact continuousOn_univ.1 (hcov ▸
       hL.union_of_isClosed (hM.union_of_isClosed hR isClosed_Icc isClosed_Ici)
         isClosed_Iic (isClosed_Icc.union isClosed_Ici))
@@ -805,14 +807,14 @@ private theorem stronglyTwoHomogeneous_lt {x₁ x₂ y₁ y₂ : LongLine} (hx :
       invFun := extFn ψ.symm
       left_inv := fun z ↦ by
         by_cases hz : z ∈ Icc c d
-        · dsimp [extFn]; simp only [hz, (ψ ⟨z, hz⟩).property, ↓reduceDIte]
+        · dsimp only [mem_Icc, extFn]; simp only [hz, (ψ ⟨z, hz⟩).property, ↓reduceDIte]
           exact congrArg Subtype.val (ψ.symm_apply_apply ⟨z, hz⟩)
-        · dsimp [extFn]; simp only [hz, ↓reduceDIte]
+        · dsimp only [mem_Icc, extFn]; simp only [hz, ↓reduceDIte]
       right_inv := fun z ↦ by
         by_cases hz : z ∈ Icc c d
-        · dsimp [extFn]; simp only [hz, (ψ.symm ⟨z, hz⟩).property, ↓reduceDIte]
+        · dsimp only [mem_Icc, extFn]; simp only [hz, (ψ.symm ⟨z, hz⟩).property, ↓reduceDIte]
           exact congrArg Subtype.val (ψ.apply_symm_apply ⟨z, hz⟩)
-        · dsimp [extFn]; simp only [hz, ↓reduceDIte]
+        · dsimp only [mem_Icc, extFn]; simp only [hz, ↓reduceDIte]
       continuous_toFun := hext_cont ψ hψc hψd
       continuous_invFun := hext_cont ψ.symm hψc' hψd' }
   refine ⟨F, ?_, ?_⟩
@@ -835,7 +837,7 @@ private theorem stronglyTwoHomogeneous : StronglyTwoHomogeneousSpace LongLine :=
   · exact stronglyTwoHomogeneous_lt hxlt hylt
   · have hlt : revHomeo y₁ < revHomeo y₂ := by
       have : revFn y₁ < revFn y₂ := lt_of_le_of_ne ((revFn_anti y₂ y₁).1 hygt.le)
-        (fun heq ↦ hygt.ne' (by have := congrArg revFn heq; simpa [revFn_invol] using this))
+        (fun heq ↦ hygt.ne' (by have := congrArg revFn heq; simpa only [revFn_invol] using this))
       exact this
     obtain ⟨h, h1, h2⟩ := stronglyTwoHomogeneous_lt hxlt hlt
     refine ⟨h.trans revHomeo, ?_, ?_⟩
@@ -843,7 +845,7 @@ private theorem stronglyTwoHomogeneous : StronglyTwoHomogeneousSpace LongLine :=
     · change revFn (h x₂) = y₂; rw [h2]; exact revFn_invol y₂
   · have hlt : revHomeo x₁ < revHomeo x₂ := by
       have : revFn x₁ < revFn x₂ := lt_of_le_of_ne ((revFn_anti x₂ x₁).1 hxgt.le)
-        (fun heq ↦ hxgt.ne' (by have := congrArg revFn heq; simpa [revFn_invol] using this))
+        (fun heq ↦ hxgt.ne' (by have := congrArg revFn heq; simpa only [revFn_invol] using this))
       exact this
     obtain ⟨h, h1, h2⟩ := stronglyTwoHomogeneous_lt hlt hylt
     exact ⟨revHomeo.trans h, by simpa using h1, by simpa using h2⟩

@@ -153,9 +153,13 @@ private theorem flipSpines_apply (x : E) (n : ℕ) :
   unfold flipSpines
   rw [lp.coeFn_add, lp.coeFn_add, Pi.add_apply, Pi.add_apply, lp.coeFn_single, lp.coeFn_single]
   rcases n with _ | _ | k
-  · simp
-  · simp
-  · simp [Equiv.swap_apply_of_ne_of_ne (by omega : k + 2 ≠ 0) (by omega : k + 2 ≠ 1)]
+  · simp only [Pi.single_eq_same, add_sub_cancel, ne_eq, zero_ne_one, not_false_eq_true,
+      Pi.single_eq_of_ne, add_zero, Equiv.swap_apply_left]
+  · simp only [Nat.reduceAdd, zero_add, ne_eq, one_ne_zero, not_false_eq_true, Pi.single_eq_of_ne,
+      add_zero, Pi.single_eq_same, add_sub_cancel, Equiv.swap_apply_right]
+  · simp only [ne_eq, Nat.add_eq_zero_iff, one_ne_zero, and_false, and_self, not_false_eq_true,
+      Pi.single_eq_of_ne, add_zero, Nat.add_eq_right,
+      Equiv.swap_apply_of_ne_of_ne (by omega : k + 2 ≠ 0) (by omega : k + 2 ≠ 1)]
 
 private theorem not_rigid : ¬ RigidSpace Hedgehog := by
   intro hr
@@ -185,7 +189,8 @@ private theorem not_rigid : ¬ RigidSpace Hedgehog := by
   let e : Hedgehog ≃ₜ Hedgehog := ⟨hi.toPerm f, hf, hf⟩
   let p : Hedgehog := ⟨lp.single 1 0 1, fun i ↦ by
     by_cases h : i = 0
-    · subst i; simp
+    · subst i; simp only [lp.single_apply, Pi.single_eq_same, Set.mem_Icc, zero_le_one,
+        Std.le_refl, and_self]
     · rw [lp.single_apply_ne 1 0 _ h]; exact ⟨le_rfl, zero_le_one⟩, fun i j hij ↦ by
     by_cases h : i = 0
     · exact Or.inr (lp.single_apply_ne _ _ _ (hij.symm.trans_eq h))
@@ -193,7 +198,8 @@ private theorem not_rigid : ¬ RigidSpace Hedgehog := by
   have h := congrArg (fun g : Hedgehog ≃ₜ Hedgehog ↦ (g p).val 0) (RigidSpace.out e)
   change flipSpines p.val 0 = p.val 0 at h
   rw [flipSpines_apply] at h
-  simp [p] at h
+  simp only [lp.single_apply, Equiv.swap_apply_left, ne_eq, one_ne_zero, not_false_eq_true,
+      Pi.single_eq_of_ne, Pi.single_eq_same, zero_ne_one, p] at h
 
 private theorem not_embeddable : ¬ EmbeddableInRealLine Hedgehog := by
   intro h
@@ -489,7 +495,8 @@ theorem not_sequential_of_dense {G : Type*} [Group G] [TopologicalSpace G]
   obtain ⟨x, hx⟩ := (isCountablyCompact_univ_iff.mpr ‹CountablyCompactSpace G›)
     |>.exists_accPt_of_infinite (subset_univ univ) infinite_univ
   have ho : IsOpen ({x} : Set G) := by
-    simpa using (Homeomorph.mulLeft (x * d⁻¹)).isOpenMap _ hsingle
+    simpa only [Homeomorph.coe_mulLeft, image_singleton,
+        inv_mul_cancel_right] using (Homeomorph.mulLeft (x * d⁻¹)).isOpenMap _ hsingle
   obtain ⟨y, hy, hne⟩ := accPt_iff_nhds.mp hx.2 _ (ho.mem_nhds rfl)
   exact hne hy.1
 
@@ -656,7 +663,7 @@ theorem proved :
   · let y : WithDiscreteTopology (Set ℝ) := (WithTopology.equiv (Set ℝ) ⊥).symm ∅
     have hopen : IsOpen ({OnePoint.some y} : Set FortTwoToC.Space) := by
       have := (OnePoint.isOpen_image_coe (s := {y})).2 (isOpen_discrete _)
-      simpa [Set.image_singleton] using this
+      simpa only [Set.image_singleton] using this
     rcases isClopen_iff.1 ⟨isClosed_singleton, hopen⟩ with h0 | h1
     · exact (Set.singleton_nonempty _).ne_empty h0
     · have : (OnePoint.infty : FortTwoToC.Space) ∈ ({OnePoint.some y} : Set FortTwoToC.Space) :=
@@ -829,7 +836,7 @@ private theorem continuous_translated_height (a : ℚ) :
   by_cases hx : ∃ i, projection p = rational i
   · obtain ⟨i, hi⟩ := hx
     obtain ⟨j, hj⟩ := rational_surjective ((Denumerable.eqv ℚ).symm i + a)
-    have hij : rational j = rational i + a := by simpa [rational] using hj
+    have hij : rational j = rational i + a := by simpa only [rational, Rat.cast_add] using hj
     have hi' : ContinuousAt (remainder i) (projection p) := hi ▸ continuousAt_remainder i
     have hj' : ContinuousAt (remainder j) (projection p + a) := by
       rw [hi, ← hij]
@@ -870,8 +877,10 @@ private theorem continuous_translate (a : ℚ) :
 public noncomputable def translate (a : ℚ) : Space ≃ₜ Space where
   toFun z := point (projection z + a)
   invFun z := point (projection z + (-a : ℚ))
-  left_inv z := by simp [point_projection]
-  right_inv z := by simp [point_projection]
+  left_inv z := by simp only [projection_point, Rat.cast_neg, add_neg_cancel_right,
+      point_projection]
+  right_inv z := by simp only [Rat.cast_neg, projection_point, neg_add_cancel_right,
+      point_projection]
   continuous_toFun := continuous_translate a
   continuous_invFun := continuous_translate (-a)
 
@@ -881,7 +890,7 @@ public theorem poles_same_orbit (i j : ℕ) :
   refine ⟨translate ((Denumerable.eqv ℚ).symm j - (Denumerable.eqv ℚ).symm i), ?_⟩
   apply projection_injective
   change rational i + ((_ : ℚ) : ℝ) = rational j
-  simp [rational]
+  simp only [rational, Rat.cast_sub, add_sub_cancel]
 
 /-- Translation by one is fixed-point free. -/
 public theorem not_fixedPointProperty : ¬FixedPointProperty Space := by
@@ -988,13 +997,13 @@ private abbrev hi : ℝ := 11 / 4
 private noncomputable def lo (n : ℕ) := topY - a n / 4
 private theorem a_pos (n : ℕ) : 0 < a n := by dsimp [a]; positivity
 private theorem a_small (n : ℕ) : a n ≤ 1 := by
-  dsimp [a]
+  dsimp only [a]
   apply (div_le_iff₀ n.cast_add_one_pos).2
   linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
 private theorem lim_a : Tendsto a atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
 private theorem lim_lo : Tendsto lo atTop (𝓝 topY) := by
   change Tendsto (fun n ↦ topY - a n / 4) atTop _
-  simpa using ((tendsto_const_nhds (x := topY)).sub (lim_a.div_const 4))
+  simpa only [zero_div, sub_zero] using ((tendsto_const_nhds (x := topY)).sub (lim_a.div_const 4))
 private theorem lo_between (n : ℕ) : 2 < lo n ∧ lo n < topY := by
   dsimp [lo, topY]; constructor <;> linarith [a_small n, a_pos n]
 private noncomputable def up (n : ℕ) : ℝ ≃o ℝ :=
@@ -1050,7 +1059,7 @@ private theorem y_cont (n : ℕ) (e : ℝ ≃o ℝ) (hL : ∀ t ≤ lo n, e t = 
   · by_cases hs : height p ∈ Ioo (2 : ℝ) 3
     · apply (e.toHomeomorph.continuous.comp cont_y).continuousAt.congr
       filter_upwards [locally_same n he hs.1 hs.2] with q hq
-      simp [yMap, hq]
+      simp only [Homeomorph.coe_ofClass, comp_apply, yMap, hq, ↓reduceIte]
     · have hh : height p ∉ Icc (lo n) hi := fun h ↦
         hs ⟨(lo_between n).1.trans_le h.1, h.2.trans_lt (by norm_num)⟩
       apply cont_y.continuousAt.congr
@@ -1060,10 +1069,10 @@ private theorem y_cont (n : ℕ) (e : ℝ ≃o ℝ) (hL : ∀ t ≤ lo n, e t = 
         rcases not_and_or.1 hq with h | h
         · exact hL _ (le_of_not_ge h)
         · exact hR _ (le_of_not_ge h)
-      simp [yMap, e']
+      simp only [yMap, e', ite_self]
   · apply cont_y.continuousAt.congr
     filter_upwards [cont_coord.continuousAt (x := p) (isOpen_compl_singleton.mem_nhds he)] with q hq
-    simp [yMap, show coord q ≠ a n from hq]
+    simp only [yMap, show coord q ≠ a n from hq, ↓reduceIte]
 
 private theorem lift_mem (n : ℕ) (e : ℝ ≃o ℝ) (hL : ∀ t ≤ lo n, e t = t) (hR : ∀ t ≥ hi, e t = t)
     (p : X) : (coord p, yMap n e p, last p) ∈ cage := by
@@ -1072,15 +1081,15 @@ private theorem lift_mem (n : ℕ) (e : ℝ ≃o ℝ) (hL : ∀ t ≤ lo n, e t 
   have hxy : coord p = a n ∧ lo n < height p ∧ height p < hi := by
     by_cases he : coord p = a n
     · refine ⟨he, lt_of_not_ge (fun h ↦ hf ?_), lt_of_not_ge (fun h ↦ hf ?_)⟩
-      · simp [yMap, he, hL _ h]
-      · simp [yMap, he, hR _ h]
+      · simp only [yMap, he, ↓reduceIte, hL _ h]
+      · simp only [yMap, he, ↓reduceIte, hR _ h]
     · exact (hf (by simp [yMap, he])).elim
-  have hml : lo n < e (height p) := by simpa [hL _ le_rfl] using e.strictMono hxy.2.1
-  have hmr : e (height p) < hi := by simpa [hR _ le_rfl] using e.strictMono hxy.2.2
+  have hml : lo n < e (height p) := by simpa only [hL _ le_rfl] using e.strictMono hxy.2.1
+  have hmr : e (height p) < hi := by simpa only [hR _ le_rfl] using e.strictMono hxy.2.2
   refine mem_iUnion.2 ⟨n, Or.inl (Or.inl (mem_segA.2 ?_))⟩
   rw [show yMap n e p = e (height p) by simp [yMap, hxy.1]]
   exact ⟨hxy.1, by linarith [(lo_between n).1], by
-    dsimp [hi] at hmr
+    dsimp only [hi] at hmr
     linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)],
     (vertical ((lo_between n).1.trans hxy.2.1) (hxy.2.2.trans (by norm_num))).2⟩
 
@@ -1130,7 +1139,7 @@ private theorem moved_converges {p : X} {k : ℕ → ℕ} {z : ℕ → X} (hk : 
     (not_mem_cage h (hhi.trans_lt (by norm_num))) haxis) hlo
   have he (i : ℕ) : height (lift (k i) (z i)) = (up (k i)).symm (height (z i)) := by
     change yMap _ _ _ = _
-    simp [yMap,(spec i).1]
+    simp only [yMap, (spec i).1, ↓reduceIte]
   have low (i : ℕ) : lo (k i) ≤ height (lift (k i) (z i)) := by
     rw [he]
     simpa only [(down_spec (k i)).2.1 _ le_rfl] using (up (k i)).symm.monotone (spec i).2.1.le
@@ -1167,7 +1176,7 @@ private theorem forward {K U : Set X} (hK : IsCompact K) (hU : IsOpen U) (sub : 
 private noncomputable def point (n : ℕ) : X := by
   refine ⟨(a n, topY, 0), mem_iUnion.2 ⟨n, Or.inl (Or.inl (mem_segA.2 ⟨rfl, ?_, ?_, rfl⟩))⟩⟩
   · norm_num
-  · dsimp [topY]
+  · dsimp only [topY]
     linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
 private theorem tends_point : Tendsto point atTop (𝓝 corner) :=
   tendsto_subtype_rng.2 (lim_a.prodMk_nhds tendsto_const_nhds)
@@ -1194,7 +1203,7 @@ theorem not_continuousAt_symm :
   obtain ⟨n, hn⟩ := he.exists
   have bad := hn (x := point n) (mem_insert_of_mem _ (mem_range_self n))
   change yMap n (up n) (point n) < farY at bad
-  simp [yMap, point, (up_spec n).1] at bad
+  simp only [yMap, point, ↓reduceIte, (up_spec n).1, lt_self_iff_false] at bad
 
 /-- The infinite cage does not have a compact - open topological homeomorphism group. -/
 theorem disproved : ¬ FrontierMined.PartialMatchInfiniteCageHasCompactOpenHomeoGroup :=
@@ -1255,10 +1264,10 @@ def extendFun (ψ : Icc l u ≃o Icc l u) (z : X) : X :=
   if hz : z ∈ Icc l u then (ψ ⟨z, hz⟩).val else z
 
 theorem extendFun_of_mem (ψ : Icc l u ≃o Icc l u) {z : X} (hz : z ∈ Icc l u) :
-    extendFun ψ z = (ψ ⟨z, hz⟩).val := by simp [extendFun, hz]
+    extendFun ψ z = (ψ ⟨z, hz⟩).val := by simp only [extendFun, hz, ↓reduceDIte]
 
 theorem extendFun_of_notMem (ψ : Icc l u ≃o Icc l u) {z : X} (hz : z ∉ Icc l u) :
-    extendFun ψ z = z := by simp [extendFun, hz]
+    extendFun ψ z = z := by simp only [extendFun, hz, ↓reduceDIte]
 
 theorem strictMono_extendFun (ψ : Icc l u ≃o Icc l u) : StrictMono (extendFun ψ) := by
   intro z₁ z₂ h
@@ -1283,7 +1292,7 @@ theorem surjective_extendFun (ψ : Icc l u ≃o Icc l u) : Function.Surjective (
   by_cases hy : y ∈ Icc l u
   · refine ⟨(ψ.symm ⟨y, hy⟩).val, ?_⟩
     rw [extendFun_of_mem ψ (ψ.symm ⟨y, hy⟩).property]
-    simp
+    simp only [Subtype.coe_eta, OrderIso.apply_symm_apply]
   · exact ⟨y, extendFun_of_notMem ψ hy⟩
 
 /-- The order automorphism of `X` extending one of `[l, u]` by the identity. -/
@@ -1355,7 +1364,7 @@ theorem proved : FrontierMined.PartialMatchOpenLongRayHasStronglyLocallyHomogene
   refine ⟨(extend ψ).toHomeomorph, ?_, fun z hz ↦ extend_of_notMem_Ioo ψ hz⟩
   change extendFun ψ a = b
   rw [extendFun_of_mem ψ (hmem ha)]
-  simp [ψ, hg]
+  simp only [OrderIso.trans_apply, hg, OrderIso.symm_apply_apply, ψ]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5689
 

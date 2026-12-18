@@ -97,7 +97,7 @@ instance : Nonempty CompactComplement := ⟨ofReal 0⟩
 the Euclidean topology. -/
 instance : TopologicalSpace CompactComplement where
   IsOpen s := s = ∅ ∨ IsCompact (ofReal ⁻¹' sᶜ)
-  isOpen_univ := Or.inr (by simp)
+  isOpen_univ := Or.inr (by simp only [compl_univ, preimage_empty, finite_empty, Finite.isCompact])
   isOpen_inter s t hs ht := by
     rcases hs with rfl | hs
     · exact Or.inl (empty_inter t)
@@ -117,7 +117,7 @@ instance : TopologicalSpace CompactComplement where
     rw [preimage_compl, isClosed_compl_iff, preimage_sUnion]
     refine isOpen_biUnion fun t ht ↦ ?_
     rcases hS t ht with rfl | htc
-    · simp
+    · simp only [preimage_empty, isOpen_empty]
     · have := htc.isClosed.isOpen_compl
       rwa [← preimage_compl, compl_compl] at this
 
@@ -136,7 +136,7 @@ theorem isClosed_iff {s : Set CompactComplement} :
 theorem continuous_ofReal : Continuous ofReal := by
   refine continuous_def.2 fun s hs ↦ ?_
   rcases isOpen_iff.1 hs with rfl | hs
-  · simp
+  · simp only [preimage_empty, isOpen_empty]
   · have := hs.isClosed.isOpen_compl
     rwa [← preimage_compl, compl_compl] at this
 
@@ -198,7 +198,8 @@ theorem isTopologicalBasis_basicSet :
     exact isOpen_basicSet _ _ _
   set K := ofReal ⁻¹' uᶜ with hKdef
   have hK : IsCompact K := isCompact_compl_of_isOpen hu ⟨x, hxu⟩
-  have hxK : toReal x ∈ Kᶜ := by simpa [hKdef] using hxu
+  have hxK : toReal x ∈ Kᶜ := by simpa only [hKdef, preimage_compl, compl_compl, mem_preimage,
+      ofReal_toReal] using hxu
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hK.isClosed.isOpen_compl (toReal x) hxK
   obtain ⟨lo, hlo⟩ := hK.bddBelow
   obtain ⟨hi, hhi⟩ := hK.bddAbove
@@ -209,7 +210,8 @@ theorem isTopologicalBasis_basicSet :
   · simp only [basicSet, mem_ofPred_eq, mem_union, mem_Icc, not_or, not_and, not_le]
     exact ⟨fun _ ↦ hp₂, fun h ↦ absurd h (not_le.2 hq₁)⟩
   · by_contra hyu
-    have hyK : toReal y ∈ K := by simpa [hKdef] using hyu
+    have hyK : toReal y ∈ K := by simpa only [hKdef, preimage_compl, mem_compl_iff, mem_preimage,
+        ofReal_toReal] using hyu
     have hyb : toReal y ∉ Metric.ball (toReal x) ε := fun h ↦ hball h hyK
     rw [Metric.mem_ball, Real.dist_eq, not_lt] at hyb
     have h₁ := hlo hyK
@@ -234,7 +236,7 @@ theorem tendsto_nhds_of_tendsto_cocompact {α : Type*} {l : Filter α} {f : α �
     Tendsto f l (𝓝 x) := by
   refine tendsto_nhds.2 fun s hs hxs ↦ ?_
   filter_upwards [h (isCompact_compl_of_isOpen hs ⟨x, hxs⟩).compl_mem_cocompact] with a ha
-  simpa using ha
+  simpa only [mem_preimage, preimage_compl, compl_compl, ofReal_toReal] using ha
 
 /-- In the compact complement topology, a sequence that eventually leaves every Euclidean compact
 set converges to every point. -/
@@ -254,25 +256,25 @@ theorem joinedIn_of_forall_ge {U : Set CompactComplement} {x : CompactComplement
     rcases lt_trichotomy s 0 with hs | rfl | hs
     · have : g =ᶠ[𝓝 s] fun _ ↦ x := by
         filter_upwards [Iio_mem_nhds hs] with r hr
-        simp [g, (mem_Iio.1 hr).le]
+        simp only [(mem_Iio.1 hr).le, ↓reduceIte, g]
       exact continuousAt_const.congr this.symm
     · change Tendsto g (𝓝 0) (𝓝 (g 0))
       rw [← nhdsLE_sup_nhdsGT, tendsto_sup]
-      have hg0 : g 0 = x := by simp [g]
+      have hg0 : g 0 = x := by simp only [Std.le_refl, ↓reduceIte, g]
       rw [hg0]
       constructor
       · have : g =ᶠ[𝓝[≤] 0] fun _ ↦ x := by
           filter_upwards [self_mem_nhdsWithin] with r hr
-          simp [g, mem_Iic.1 hr]
+          simp only [mem_Iic.1 hr, ↓reduceIte, g]
         exact tendsto_const_nhds.congr' this.symm
       · refine tendsto_nhds_of_tendsto_cocompact ?_ x
         refine Tendsto.mono_right ?_ atTop_le_cocompact
         refine (tendsto_atTop_add_const_left _ (N - 1) tendsto_inv_nhdsGT_zero).congr' ?_
         filter_upwards [self_mem_nhdsWithin] with r hr
-        simp [g, not_le.2 (mem_Ioi.1 hr)]
+        simp only [not_le.2 (mem_Ioi.1 hr), ↓reduceIte, toReal_ofReal, g]
     · have : (fun r ↦ ofReal (N - 1 + r⁻¹)) =ᶠ[𝓝 s] g := by
         filter_upwards [Ioi_mem_nhds hs] with r hr
-        simp [g, not_le.2 (mem_Ioi.1 hr)]
+        simp only [not_le.2 (mem_Ioi.1 hr), ↓reduceIte, g]
       refine ContinuousAt.congr ?_ this
       exact continuous_ofReal.continuousAt.comp
         (continuousAt_const.add (continuousAt_inv₀ hs.ne'))
@@ -309,7 +311,7 @@ theorem not_ultraconnectedSpace : ¬UltraconnectedSpace CompactComplement := fun
   obtain ⟨z, hz₀, hz₁⟩ := h.closure_inter_closure_nonempty (ofReal 0) (ofReal 1)
   rw [closure_singleton, mem_singleton_iff] at hz₀ hz₁
   have := congrArg toReal (hz₀.symm.trans hz₁)
-  simp at this
+  simp only [toReal_ofReal, zero_ne_one] at this
 
 /-- The compact complement topology is meagre in itself: it is the union of the closed sets
 `[-n, n]`, which have empty interior since a nonempty open set contains all large numbers. -/
@@ -487,7 +489,7 @@ theorem scale_mem {U : Set OverlappingInterval} (hU : IsOpen U) {x : Overlapping
 theorem zero_mem_of_isOpen {U : Set OverlappingInterval} (hU : IsOpen U) (hne : U.Nonempty) :
     zero ∈ U := by
   obtain ⟨x, hx⟩ := hne
-  simpa [scale_zero] using scale_mem hU hx 0
+  simpa only [scale_zero] using scale_mem hU hx 0
 
 /-- The overlapping interval topology is coarser than the Euclidean topology on `[-1, 1]`: the
 identity from the Euclidean interval is continuous. -/
@@ -527,7 +529,7 @@ theorem not_r0Space : ¬R0Space OverlappingInterval := by
   have h₂ : one ⤳ zero := h₁.symm
   have := specializes_iff_forall_open.1 h₂ _ (isOpen_lt (b := 1 / 2) (by norm_num))
     (by simp [zero])
-  simp [one] at this
+  simp only [one_div, one, mem_ofPred_eq, toReal_mk] at this
   norm_num at this
 
 /-- The overlapping interval is compact, being a continuous image of the Euclidean `[-1, 1]`. -/
@@ -830,7 +832,8 @@ theorem fst_eq_zero_of_joinedIn {X : Set (ℝ × ℝ)} (hX0 : ∀ p ∈ X, 0 ≤
     exact hx
   have huniv := IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, h0⟩
   have h1 : (g 1).1 = 0 := (huniv.symm ▸ mem_univ (1 : ℝ) :)
-  simpa [hg_def, Path.extend_one] using h1
+  simpa only [hg_def, mem_Icc, zero_le_one, Std.le_refl, and_self, Path.extend_apply, Icc.mk_one,
+      Path.target] using h1
 
 /-- In a set `X` of the plane whose points have `0 ≤ x`, and whose points with `0 < x` lie on the
 graph of `sin x⁻¹`, two points joined by a path are both on the vertical axis or both off it. -/
@@ -892,7 +895,8 @@ theorem isClosed_setOf_le_or_eq :
   rw [← isOpen_compl_iff]
   convert ho using 1
   ext p
-  simp [sub_eq_zero, not_or, not_le]
+  simp only [mem_compl_iff, mem_ofPred_eq, not_or, not_le, preimage_compl, mem_inter_iff,
+      mem_preimage, mem_singleton_iff, sub_eq_zero]
 
 /-- The closed sine curve is the set of points of the rectangle `[0, 1] × [-1, 1]` with `x ≤ 0`
 or `y = sin x⁻¹`. -/
@@ -1469,16 +1473,21 @@ theorem mem_basic (a : d.Middle) (F : Finset SolomonInterval) : middle a ∈ bas
 
 /-- Middle-point membership in a basic set. -/
 @[simp] theorem middle_mem_basic {a b : d.Middle} {F : Finset SolomonInterval} :
-    middle b ∈ basic a F ↔ b = a := by simp [basic]
+    middle b ∈ basic a F ↔ b = a := by simp only [basic, singleton_union, mem_insert_iff,
+        middle.injEq, mem_image, Set.mem_sdiff, SetLike.mem_coe, reduceCtorEq, and_false,
+        exists_false, or_false]
 
 /-- Isolated-point membership in a basic set. -/
 @[simp] theorem isolated_mem_basic {a : d.Middle} {F : Finset SolomonInterval}
     {x : SolomonInterval} : isolated x ∈ basic a F ↔ x ∈ d.support a ∧ x ∉ F := by
-  simp [basic]
+  simp only [basic, singleton_union, mem_insert_iff, reduceCtorEq, mem_image, Set.mem_sdiff,
+      SetLike.mem_coe, isolated.injEq, exists_eq_right, false_or]
 
 /-- No basic middle neighbourhood contains the apex. -/
 @[simp] theorem apex_notMem_basic {a : d.Middle} {F : Finset SolomonInterval} :
-    apex ∉ basic a F := by simp [basic]
+    apex ∉ basic a F := by simp only [basic, singleton_union, mem_insert_iff, reduceCtorEq,
+        mem_image, Set.mem_sdiff, SetLike.mem_coe, and_false, exists_false, or_self,
+        not_false_eq_true]
 
 /-- Every basic middle neighbourhood is open. -/
 theorem isOpen_basic (a : d.Middle) (F : Finset SolomonInterval) : IsOpen (basic a F) := by
@@ -1514,28 +1523,30 @@ instance t1Space : T1Space (Space d) := by
     | isolated y =>
       apply (finite_singleton y).subset
       intro z hz
-      simpa using not_not.mp hz.2
+      simpa only [mem_singleton_iff, isolated.injEq] using not_not.mp hz.2
     | middle b =>
       convert (finite_empty : (∅ : Set SolomonInterval).Finite) using 1
       ext z
-      simp
+      simp only [preimage_compl, _root_.sdiff_compl, mem_inter_iff, mem_preimage,
+          mem_singleton_iff, reduceCtorEq, and_false, mem_empty_iff_false]
     | apex =>
       convert (finite_empty : (∅ : Set SolomonInterval).Finite) using 1
       ext z
-      simp
+      simp only [preimage_compl, _root_.sdiff_compl, mem_inter_iff, mem_preimage,
+          mem_singleton_iff, reduceCtorEq, and_false, mem_empty_iff_false]
   · intro hx
-    have hx' : x ≠ apex := by simpa [eq_comm] using hx
+    have hx' : x ≠ apex := by simpa only [ne_eq, mem_compl_iff, mem_singleton_iff, eq_comm] using hx
     refine ⟨height x, height_lt_one hx', ?_⟩
     intro y hy
     simpa only [mem_compl_iff, mem_singleton_iff] using
-      (fun h : y = x ↦ by simp [h] at hy : y ≠ x)
+      (fun h : y = x ↦ by simp only [h, lt_self_iff_false] at hy)
 
 /-- Basic middle neighbourhoods are clopen. -/
 theorem isClopen_basic (a : d.Middle) (F : Finset SolomonInterval) : IsClopen (basic a F) := by
   refine ⟨isOpen_compl_iff.mp ?_, isOpen_basic a F⟩
   constructor
   · intro b hb
-    have hba : b ≠ a := by simpa using hb
+    have hba : b ≠ a := by simpa only [ne_eq, mem_compl_iff, middle_mem_basic] using hb
     apply (d.finite_inter b a hba).subset
     intro x hx
     have hx' : isolated x ∈ basic a F := not_not.mp hx.2
@@ -1574,9 +1585,9 @@ instance totallySeparatedSpace : TotallySeparatedSpace (Space d) := by
   by_cases hx : x = apex
   · obtain ⟨V, hV, hyV, hVx⟩ := exists_clopen_subset
       (U := ({x} : Set (Space d))ᶜ)
-      (show y ≠ apex by simpa [hx] using hxy.symm)
+      (show y ≠ apex by simpa only [ne_eq, hx] using hxy.symm)
       isClosed_singleton.isOpen_compl (by simpa [eq_comm] using hxy)
-    exact ⟨Vᶜ, hV.compl, fun h ↦ hVx h rfl, by simpa using hyV⟩
+    exact ⟨Vᶜ, hV.compl, fun h ↦ hVx h rfl, by simpa only [compl_compl] using hyV⟩
   · obtain ⟨V, hV, hxV, hVy⟩ := exists_clopen_subset hx
       isClosed_singleton.isOpen_compl (by simpa using hxy)
     exact ⟨V, hV, hxV, fun h ↦ hVy h rfl⟩
@@ -1632,7 +1643,7 @@ instance completelyRegularSpace : CompletelyRegularSpace (Space d) := by
     have hden : 0 < 1 - t := sub_pos.mpr ht
     refine ⟨g, continuous_projIcc.comp ((continuous_const.sub continuous_height).div_const _),
       ?_, ?_⟩
-    · simp [g, height, projIcc_left]
+    · simp only [height, sub_self, zero_div, projIcc_left, Icc.mk_zero, g]
     · intro y hy
       have hyt : height y ≤ t := le_of_not_gt (fun h ↦ hy (htU y h))
       have hfrac : 1 ≤ (1 - height y) / (1 - t) :=
@@ -1641,7 +1652,7 @@ instance completelyRegularSpace : CompletelyRegularSpace (Space d) := by
   · obtain ⟨V, hV, hxV, hVU⟩ := exists_clopen_subset hx hU hxU
     refine ⟨Vᶜ.indicator (fun _ ↦ (1 : unitInterval)),
       IsClopen.continuous_indicator hV.compl continuous_const, ?_, ?_⟩
-    · simp [hxV]
+    · simp only [mem_compl_iff, hxV, not_true_eq_false, not_false_eq_true, indicator_of_notMem]
     · intro y hy
       exact indicator_of_mem (show y ∈ Vᶜ from fun h ↦ hy (hVU h)) _
 
@@ -1654,7 +1665,8 @@ theorem isClosed_middle_image {A : Set d.Middle}
   · intro a _
     convert (finite_empty : (∅ : Set SolomonInterval).Finite) using 1
     ext x
-    simp
+    simp only [preimage_compl, _root_.sdiff_compl, mem_inter_iff, mem_preimage, mem_image,
+        reduceCtorEq, and_false, exists_false, mem_empty_iff_false]
   · intro _
     obtain ⟨t, ht, hAt⟩ := hA
     refine ⟨t, ht, ?_⟩
@@ -1725,7 +1737,7 @@ theorem exists_restricted_maximal_almostDisjoint {α : Type*} (P : Set α → Pr
       · exact hfin s hs
       · exact hmax.1.2 hs hu hsu
   have htA := hmax.2 hins (subset_insert t A) (mem_insert t A)
-  exact hP t ht (by simpa using hfin t htA)
+  exact hP t ht (by simpa only [Std.le_refl, inf_of_le_left] using hfin t htA)
 
 namespace Solomon
 
@@ -1769,7 +1781,7 @@ def reflect (r x : ℝ) : ℝ := 2 * r - x
 /-- Reflection is injective. -/
 theorem reflect_injective (r : ℝ) : Function.Injective (reflect r) := by
   intro x y hxy
-  dsimp [reflect] at hxy
+  dsimp only [reflect] at hxy
   linarith
 
 /-- A sequence range together with its reflection. -/
@@ -1814,8 +1826,8 @@ theorem LeftSequence.support_bounds {r : SolomonInterval} {s : Set ℝ}
       exact ⟨by linarith, (hmem n).2.le.trans (le_max_left _ _)⟩
     · have hn := (hmem n).2
       have hmono := hu.monotone (Nat.zero_le n)
-      exact ⟨by dsimp [reflect]; linarith [r.property.1],
-        (show reflect r (u n) ≤ 2 * r - u 0 by dsimp [reflect]; linarith).trans
+      exact ⟨by dsimp only [reflect]; linarith [r.property.1],
+        (show reflect r (u n) ≤ 2 * r - u 0 by dsimp only [reflect]; linarith).trans
           (le_max_right _ _)⟩
   exact ⟨fun x hx ↦ ⟨(hbound x hx).1, (hbound x hx).2.trans_lt ht⟩,
     t, ht, fun x hx ↦ (hbound x hx).2⟩
@@ -1850,11 +1862,11 @@ theorem finite_inter_same_level {r : SolomonInterval} {s t : Set ℝ}
   · exact Or.inl ⟨hx, hy⟩
   · have h1 := hleft x hx
     have h2 := hleft' b hb
-    dsimp [reflect] at hab
+    dsimp only [reflect] at hab
     linarith
   · have h1 := hleft a ha
     have h2 := hleft' _ hy
-    dsimp [reflect] at h2
+    dsimp only [reflect] at h2
     linarith
   · have hba := reflect_injective r hab
     subst b
@@ -1874,7 +1886,7 @@ noncomputable def system : SolomonSystem where
       by_cases hr : a.1 = b.1
       · obtain ⟨r, s⟩ := a
         obtain ⟨q, t⟩ := b
-        dsimp at hr
+        dsimp only at hr
         subst q
         have hst : s.val ≠ t.val := by
           intro h

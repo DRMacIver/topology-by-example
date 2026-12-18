@@ -39,7 +39,10 @@
   <p class="nav-heading" id="nav-{{ heading|lower }}">{{ heading }}</p>
   <ul aria-labelledby="nav-{{ heading|lower }}">
   {% for x in items %}
-    {% set here = section == x.section %}
+    {% set here = (page_path == x.path) if x.path in ("problems/bounds.html", "problems/leaderboard.html", "problems/faq.html")
+      else page_path.startswith("problems/resolved/") if x.path == "problems/resolved/index.html"
+      else (page_path.startswith("problems/") and page_path not in ("problems/bounds.html", "problems/leaderboard.html", "problems/faq.html") and not page_path.startswith("problems/resolved/")) if x.path == "problems/index.html"
+      else (page_path.split("/")[0] == x.section) %}
     <li{% if here %} class="here"{% endif %}><a href="{{ root }}{{ x.path }}"{% if here %} aria-current="{{ 'page' if page_path == x.path else 'true' }}"{% endif %}>{{ x.label }}{% if x.count is not none %} <span class="nav-count">{{ x.count }}</span>{% endif %}</a>
     {% if here and x.children %}
       <ul class="nav-sub">{% for href, name in x.children %}<li><a href="{{ root }}{{ href }}"{% if page_path == href %} aria-current="page"{% elif href.endswith('/index.html') and page_path.startswith(href[:-10]) %} aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}</ul>

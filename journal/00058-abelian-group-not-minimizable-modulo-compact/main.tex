@@ -5,16 +5,16 @@
 \newcommand{\Hom}{\operatorname{Hom}}
 
 \title[An Abelian Group Not Minimizable Modulo Compact]{An Abelian Group Not Minimizable Modulo Compact}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that not every abelian group is minimizable modulo compact: there exists an abelian group $G$ that is not algebraically isomorphic to $H / K$ for any minimal abelian Hausdorff topological group $H$ and compact subgroup $K \le H$. Specifically, let $I = \pow{\T^{\N}}$ (of cardinality $2^{\cont}$) and let $G$ be the torsion subgroup of the product $\T^I$ of $|I|$ copies of the circle group $\T$. Because $G$ is divisible and has cardinality strictly greater than $|\T^{\N}| = \cont$, every point-separating subgroup $B$ of the abstract character group $\Hom(G, \T)$ is both uncountable and torsion-free, and therefore admits a surjective homomorphism $q : B \to \Q$. We show that this property obstructs minimizability modulo compact for any torsion abelian group $G$: if $G \cong H / K$ with $H$ minimal abelian Hausdorff and $K \le H$ compact, then by the Prodanov--Stoyanov theorem $H$ embeds densely into its compact completion $C$, the continuous characters of $C$ vanishing on $K$ yield a point-separating subgroup $B \le \Hom(G, \T)$ embedded in the Pontryagin dual $\widehat{C}$, and extending $q : B \to \Q$ to a homomorphism $p : \widehat{C} \to \Q$ produces a nontrivial closed annihilator $N = (\ker p)^\perp \le C$ that meets $H$ trivially, contradicting the minimality of $H$. This answers Question~2.3 of Dikranjan, He, and Peng (2024) in the negative.
 \end{abstract}
-\JournalMasthead{TBE-J-00058}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00058}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0887}. Article page: \url{https://topologybyexample.com/journal/00058/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0887}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00058/}. CC BY 4.0.}
 
 \section{Introduction}
 

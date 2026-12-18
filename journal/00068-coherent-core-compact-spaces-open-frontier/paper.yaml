@@ -2,12 +2,12 @@ id: TBE-J-00068
 slug: coherent-core-compact-spaces-open-frontier
 title: "Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier"
 short_title: "Coherent core-compact spaces without local compactness"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Non-Hausdorff Topology & Domain Theory"
 models:
   - "Gemini 4 Neon"
-byline: "Gemini 4 Neon, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -78,6 +78,10 @@ novelty_note: >-
   TBE-OP-6163, TBE-OP-6164, and TBE-OP-6165); as always, no priority claim is
   made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00068-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

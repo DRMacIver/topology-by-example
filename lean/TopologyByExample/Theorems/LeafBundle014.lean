@@ -87,7 +87,7 @@ private theorem restrict_to_orbit [OpenOrbitsSpace X] (x : X) (g : X ≃ₜ X) :
     intro y hy
     refine Filter.mem_of_superset ((OpenOrbitsSpace.out y).mem_nhds ⟨Homeomorph.refl X, rfl⟩) ?_
     rintro _ ⟨h, rfl⟩ hz
-    exact hy (by simpa using inv h.symm hz)
+    exact hy (by simpa only [Homeomorph.symm_apply_apply] using inv h.symm hz)
   let p (e : X ≃ₜ X) (y : X) := if y ∈ S then e y else y
   have cont (e : X ≃ₜ X) : Continuous (p e) := by
     rw [continuous_iff_continuousAt]
@@ -100,8 +100,8 @@ private theorem restrict_to_orbit [OpenOrbitsSpace X] (x : X) (g : X ≃ₜ X) :
   have left (e : X ≃ₜ X) : Function.LeftInverse (p e.symm) (p e) := by
     intro y
     by_cases hy : y ∈ S
-    · simp [p, hy, inv e hy]
-    simp [p, hy]
+    · simp only [hy, ↓reduceIte, inv e hy, Homeomorph.symm_apply_apply, p]
+    simp only [hy, ↓reduceIte, p]
   refine ⟨⟨⟨p g, p g.symm, left g, left g.symm⟩, cont _, cont _⟩,
     ite_eq_left (show x ∈ S from ⟨Homeomorph.refl X, rfl⟩), fun y ↦ ?_⟩
   by_cases hy : y ∈ S
@@ -184,7 +184,7 @@ theorem telophase : ¬ UniqueSequentialLimitsSpace HewittTelophase := by
     refine tendsto_nhds.mpr fun U ho hu ↦ ?_
     obtain ⟨ε,hε,hh⟩ := ho.1 b hu
     filter_upwards [tendsto_one_div_add_atTop_nhds_zero_nat.eventually (gt_mem_nhds hε)] with n hn
-    exact hh _ hn (by simp)
+    exact hh _ hn (by simp only [ne_eq, reduceCtorEq, not_false_eq_true])
   intro h
   cases h.eq_of_tendsto (ht false) (ht true)
 
@@ -349,7 +349,7 @@ theorem CompactComplement.not_fixedPointProperty : ¬FixedPointProperty CompactC
     constructor
     intro U hu
     rcases isOpen_iff.mp hu with he | hc
-    · simp [he]
+    · simp only [he, preimage_empty, isOpen_empty]
     refine isOpen_iff.mpr (.inr ?_)
     convert hc.image (continuous_id.sub (continuous_const (y := (1 : ℝ)))) using 1
     ext r
@@ -540,7 +540,7 @@ theorem Telophase.not_fixedPointProperty : ¬FixedPointProperty Telophase := by
     have hh : (t.val + 1) / 2 = t.val := congrArg Subtype.val he
     change t.val = 1
     linarith
-  simpa using hj (he.trans ht)
+  simpa only [Bool.not_eq_eq_eq_not, Bool.eq_not_self] using hj (he.trans ht)
 
 end TopologyByExample
 
@@ -605,7 +605,7 @@ theorem exists_infinite_stable_subset {ι : Type*} [Countable ι] [Nonempty ι]
       rw [show insert x s.val.1 ∪ (N \ {x}) = s.val.1 ∪ N by grind]
       exact hh
   choose nextStage hn using step
-  let s : ℕ → S := Nat.rec ⟨(∅, A), finite_empty, hA, by simp⟩ nextStage
+  let s : ℕ → S := Nat.rec ⟨(∅, A), finite_empty, hA, by simp only [empty_disjoint]⟩ nextStage
   let F (n : ℕ) := (s n).val.1
   let M (n : ℕ) := (s n).val.2
   have hF : StrictMono F := strictMono_nat_of_lt_succ fun n ↦ (hn n (s n)).1
@@ -869,7 +869,7 @@ private theorem exhaustion {b : Set (Set X)} (hbc : b.Countable)
     refine ⟨?_, (hv' n).2.1.mono (subset_iUnion₂ (s := fun i (_ : i ≤ n) ↦ v i) n le_rfl),
       iUnion₂_subset fun i _ ↦ (hv' i).2.2⟩
     induction n with
-    | zero => simpa [U] using (hv' 0).1
+    | zero => simpa only [nonpos_iff_eq_zero, iUnion_iUnion_eq_left, U] using (hv' 0).1
     | succ n ih =>
       rw [show U (n + 1) = U n ∪ v (n + 1) by
         ext y
@@ -953,7 +953,8 @@ theorem exists_infinite_compl_polish_biconnected_not_dispersion [TopologicalSpac
   have hpunct : IsPreconnected (Bᶜ \ {p.val}) := by
     have himg : Subtype.val '' Eᶜ = Bᶜ \ {p.val} := by
       ext x
-      simp [B, Y]
+      simp only [image_val_compl, Set.mem_sdiff, mem_compl_iff, mem_singleton_iff, mem_image,
+          Subtype.exists, exists_and_right, exists_eq_right, not_exists, Y, B]
       grind
     rw [← himg]
     exact IsInducing.subtypeVal.isPreconnected_image.mpr hce
@@ -991,7 +992,8 @@ theorem exists_infinite_compl_polish_biconnected_not_dispersion [TopologicalSpac
     rw [hcomp] at hcr
     have himg : Subtype.val '' ({r}ᶜ : Set (Dᶜ : Set X)) = Dᶜ \ {q.val} := by
       ext z
-      simp [r]
+      simp only [image_val_compl, image_singleton, Set.mem_sdiff, mem_compl_iff, mem_singleton_iff,
+          r]
     rw [← himg]
     exact IsInducing.subtypeVal.isPreconnected_image.mpr hcr
   exact hxy (htd _ (sdiff_subset_sdiff hsub Subset.rfl) hsmall hx hy')
@@ -1020,7 +1022,7 @@ namespace TopologyByExample.IsolatedMore
 /-- Every irrational is isolated. -/
 theorem michael : HasIsolatedPoint MichaelLine := by
   refine ⟨MichaelLine.toReal.symm (Real.sqrt 2), MichaelLine.isOpen_singleton ?_⟩
-  simpa using irrational_sqrt_two
+  simpa only [Equiv.apply_symm_apply] using irrational_sqrt_two
 
 /-- The outer copy consists of isolated points. -/
 theorem circles : HasIsolatedPoint ConcentricCircles :=
@@ -1319,7 +1321,7 @@ namespace NestedRectangles
 /-- The limit line would occupy a real interval approached by other rectangles. -/
 theorem noRealLine : ¬ EmbeddableInRealLine NestedRectangles := by
   rintro ⟨f, hf⟩
-  let l : ℝ → NestedRectangles := fun y ↦ ⟨(1, y), Or.inl (by simp)⟩
+  let l : ℝ → NestedRectangles := fun y ↦ ⟨(1, y), Or.inl (by simp only [mem_ofPred_eq, abs_one])⟩
   have hl : Continuous l := (continuous_const.prodMk continuous_id).subtype_mk _
   have ne : f (l 0) ≠ f (l 1) :=
     fun h ↦ zero_ne_one (congrArg (fun x : NestedRectangles ↦ x.val.2) (hf.injective h))
@@ -1466,15 +1468,15 @@ theorem michael_submetrizable : SubmetrizableSpace Michael := by
         (isClopen_cyl _ _).2.mem_nhds (mem_cyl_self _ _)
       apply (continuousAt_const (y := f x q)).congr_of_eventuallyEq
       filter_upwards [mem_map.mp (continuous_subtypeVal.continuousAt hm)] with y hy
-      have h₁ := hy (Iio (q : ℝ)) (by simp)
-      have h₂ := hy (Ici (q : ℝ)) (by simp)
+      have h₁ := hy (Iio (q : ℝ)) (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
+      have h₂ := hy (Ici (q : ℝ)) (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
       have h₃ : Iio (q : ℝ) ∈ x.val.support ∨ Ici (q : ℝ) ∈ x.val.support := by
         obtain ⟨r, hr⟩ := hp
         rw [← hr]
         exact lt_or_ge r _
       rcases h₃ with h | h
-      · simp [f, code, h, h₁.mpr h]
-      · simp [f, code, h, h₁, h₂.mpr h]
+      · simp only [h₁.mpr h, ↓reduceIte, h, f, code]
+      · simp only [h₁, h₂.mpr h, ↓reduceIte, h, f, code]
     · have hm := (isOpen_singleton_of_not_principal hp).mem_nhds (mem_singleton x.val)
       apply (continuousAt_const (y := f x q)).congr_of_eventuallyEq
       filter_upwards [mem_map.mp (continuous_subtypeVal.continuousAt hm)] with y hy
@@ -2013,7 +2015,7 @@ theorem mem_cbDerived_iff_of_homeomorph {X : Type u} [TopologicalSpace X] (h : X
         exact (mem_cbDerived_iff_of_homeomorph h n z).2 hz
       · intro hy
         exact ⟨h.symm y, (mem_cbDerived_iff_of_homeomorph h n (h.symm y)).1 (by simpa using hy),
-          by simp⟩
+          by simp only [Homeomorph.apply_symm_apply]⟩
     have hdiff : h '' (cbDerived X n \ {x}) = cbDerived X n \ {h x} := by
       rw [Set.image_sdiff h.injective, ih, Set.image_singleton]
     have hcl : h x ∈ closure (cbDerived X n \ {h x}) ↔ x ∈ closure (cbDerived X n \ {x}) := by
@@ -2035,7 +2037,7 @@ private theorem ord_mul_lt_mul_left {a b c : Ordinal.{0}} (ha : 0 < a) (hbc : b 
 private theorem ord_mul_le_mul_left {a b c : Ordinal.{0}} (hbc : b ≤ c) :
     a * b ≤ a * c := by
   by_cases ha : a = 0
-  · simp [ha]
+  · simp only [ha, zero_mul, Std.le_refl]
   · exact (Ordinal.isNormal_mul_right (pos_iff_ne_zero.2 ha)).monotone hbc
 
 private theorem ord_add_lt_add_left {a b c : Ordinal.{0}} (hbc : b < c) :
@@ -2047,7 +2049,7 @@ private theorem omega0_pow_lt_omega_one : ∀ n : ℕ, (ω : Ordinal.{0}) ^ n < 
     have h01 : (ω : Ordinal.{0}) < ω₁ := by
       rw [← Ordinal.omega_zero]
       exact Ordinal.omega_strictMono (by norm_num : (0 : Ordinal) < 1)
-    simpa using Ordinal.one_lt_omega0.trans h01
+    simpa only [pow_zero, gt_iff_lt] using Ordinal.one_lt_omega0.trans h01
   | n + 1 => by
     rw [pow_succ]
     have h1 : ((ω : Ordinal.{0}) ^ n).card < Cardinal.aleph 1 := by
@@ -2063,7 +2065,7 @@ private theorem omega0_pow_lt_omega_one : ∀ n : ℕ, (ω : Ordinal.{0}) ^ n < 
 
 private theorem omega0_pow_pos (n : ℕ) : (0 : Ordinal.{0}) < (ω : Ordinal.{0}) ^ n := by
   induction n with
-  | zero => simp
+  | zero => simp only [pow_zero, Order.lt_one_iff]
   | succ n ih =>
     rw [pow_succ]
     exact ord_mul_pos ih Ordinal.omega0_pos
@@ -2075,7 +2077,7 @@ private theorem exists_omega0_mul_of_isSuccLimit {a : Ordinal.{0}} (ha : Order.I
     have hlt : a % ω < ω := Ordinal.mod_lt a Ordinal.omega0_ne_zero
     obtain ⟨k, hk⟩ := Ordinal.lt_omega0.1 hlt
     rcases k with _ | k
-    · exact hne (by simpa using hk)
+    · exact hne (by simpa only [CharP.cast_eq_zero] using hk)
     · have hdiv := Ordinal.div_add_mod a ω
       have heq : a = Order.succ (ω * (a / ω) + (k : Ordinal)) := by
         rw [Order.succ_eq_add_one, add_assoc, ← Nat.cast_succ, ← hk, hdiv]
@@ -2118,7 +2120,7 @@ private theorem isSuccLimit_omega0_mul {q : Ordinal.{0}} (hq : 0 < q) :
 
 private theorem toOrd_bot : (⊥ : OmegaOne).toOrd = 0 := by
   change (OmegaOne.mk.symm (OmegaOne.mk ⟨0, Ordinal.omega_pos 1⟩) : Ordinal.{0}) = 0
-  simp
+  simp only [OrderIso.symm_apply_apply]
 
 private theorem exists_Ioc_subset_of_isOpen {x : OmegaOne} {U : Set OmegaOne}
     (hUo : IsOpen U) (hxU : x ∈ U) (hnebot : x ≠ ⊥) :
@@ -2142,7 +2144,8 @@ private theorem mem_cbDerived_omegaOne_succ (n : ℕ) (x : OmegaOne) :
         · have hxbot : x = ⊥ := OmegaOne.toOrd_injective (hx0.trans toOrd_bot.symm)
           have hopen : IsOpen ({x} : Set OmegaOne) := by
             rw [hxbot]
-            have : ({(⊥ : OmegaOne)} : Set OmegaOne) = Set.Iic ⊥ := by ext z; simp
+            have : ({(⊥ : OmegaOne)} : Set OmegaOne) = Set.Iic ⊥ := by ext z; simp only [
+                mem_singleton_iff, Iic_bot]
             rw [this]
             exact OmegaOne.isOpen_Iic ⊥
           rw [mem_closure_iff] at hx
@@ -2175,9 +2178,9 @@ private theorem mem_cbDerived_omegaOne_succ (n : ℕ) (x : OmegaOne) :
             exact hz.2 hzU
           · exact hnot hlim'
       obtain ⟨q, hq, hxq⟩ := exists_omega0_mul_of_isSuccLimit hlim
-      exact ⟨q, hq, by simpa using hxq⟩
+      exact ⟨q, hq, by simpa only [zero_add, pow_one] using hxq⟩
     · rintro ⟨q, hq, hx⟩
-      have hx' : x.toOrd = ω * q := by simpa using hx
+      have hx' : x.toOrd = ω * q := by simpa only [zero_add, pow_one] using hx
       have hlim : Order.IsSuccLimit x.toOrd := hx' ▸ isSuccLimit_omega0_mul hq
       rw [mem_closure_iff]
       intro U hUo hxU
@@ -2292,13 +2295,13 @@ theorem omegaOne_not_finitelyManyOrbits : ¬ FinitelyManyOrbitsSpace OmegaOne :=
     obtain ⟨q, hq, hqeq⟩ := (mem_cbDerived_omegaOne_succ (n + 1) (p n)).1 hn
     have hqeq' : (ω : Ordinal.{0}) ^ (n + 1) * 1 = (ω : Ordinal.{0}) ^ (n + 1) * (ω * q) := by
       calc (ω : Ordinal.{0}) ^ (n + 1) * 1
-          = (p n).toOrd := by simp [p]
+          = (p n).toOrd := by simp only [mul_one, OmegaOne.toOrd_mk, p]
         _ = (ω : Ordinal.{0}) ^ (n + 2) * q := hqeq
         _ = (ω : Ordinal.{0}) ^ (n + 1) * (ω * q) := by rw [pow_succ, mul_assoc]
     have h1 : (1 : Ordinal.{0}) = ω * q :=
       (Ordinal.isNormal_mul_right (omega0_pow_pos (n + 1))).strictMono.injective hqeq'
     have h1le : (1 : Ordinal.{0}) ≤ q := by
-      simpa [Order.succ_eq_add_one] using Order.succ_le_of_lt hq
+      simpa only [Order.succ_eq_add_one, zero_add] using Order.succ_le_of_lt hq
     have hle : ω ≤ (1 : Ordinal.{0}) := by
       calc ω = ω * 1 := (mul_one _).symm
         _ ≤ ω * q := ord_mul_le_mul_left h1le

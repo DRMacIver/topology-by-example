@@ -75,7 +75,7 @@ private def consOEmb {n : ℕ} (a : ℕ) (w : Fin n ↪o ℕ) (h : ∀ k, a < w 
       | zero => exact absurd hpq (lt_irrefl _)
       | succ j => simpa only [Fin.cons_zero, Fin.cons_succ] using h j
     | succ i => induction q using Fin.cases with
-      | zero => exact absurd hpq (by simp)
+      | zero => exact absurd hpq (by simp only [not_lt_zero, not_false_eq_true])
       | succ j =>
         simp only [Fin.cons_succ]; rw [w.lt_iff_lt]; exact (Fin.succ_lt_succ_iff).mp hpq)
 
@@ -153,7 +153,8 @@ private theorem ramsey_infinite_subset :
     have hantitone : ∀ {i j : ℕ}, i ≤ j → (R j).1 ⊆ (R i).1 := by
       intro i j hij
       induction j with
-      | zero => simp_all
+      | zero => simp_all only [le_inf_iff, Bool.exists_bool, true_and, Subtype.coe_le_coe,
+          nonpos_iff_eq_zero, Std.le_refl]
       | succ k ih =>
         rcases Nat.lt_or_ge i (k + 1) with h | h
         · exact (hnested k).trans (ih (Nat.lt_succ_iff.mp h))
@@ -427,7 +428,8 @@ noncomputable def pairEmbed {α : Type*} [LinearOrder α]
   OrderEmbedding.ofStrictMono ![a, b] (by
     intro p q hpq
     match p, q, hpq with
-    | ⟨0, _⟩, ⟨1, _⟩, _ => simpa using h
+    | ⟨0, _⟩, ⟨1, _⟩, _ => simpa only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, Fin.mk_one,
+        Matrix.cons_val_one, Matrix.cons_val_fin_one, gt_iff_lt] using h
     | ⟨0, _⟩, ⟨0, _⟩, hp => exact absurd hp (lt_irrefl _)
     | ⟨1, _⟩, ⟨1, _⟩, hp => exact absurd hp (lt_irrefl _)
     | ⟨1, _⟩, ⟨0, _⟩, hp =>
@@ -1872,12 +1874,12 @@ def appendLastOE (s : Fin (n + 1) ↪o I) (x : I) (hx : ∀ k, s k < x) :
 /-- `appendLastOE` at a prefix position gives the prefix value. -/
 theorem appendLastOE_castSucc (s : Fin (n + 1) ↪o I) (x : I) (hx : ∀ k, s k < x)
     (k : Fin (n + 1)) : appendLastOE s x hx k.castSucc = s k := by
-  simp [appendLastOE_coe]
+  simp only [appendLastOE_coe, Fin.snoc_castSucc]
 
 /-- `appendLastOE` at the last position gives the appended point. -/
 theorem appendLastOE_last (s : Fin (n + 1) ↪o I) (x : I) (hx : ∀ k, s k < x) :
     appendLastOE s x hx (Fin.last (n + 1)) = x := by
-  simp [appendLastOE_coe]
+  simp only [appendLastOE_coe, Fin.snoc_last]
 
 /-- `appendLastOE` depends only on the underlying points (in particular it is
 proof-irrelevant in the `<`-hypothesis). -/
@@ -2901,7 +2903,8 @@ theorem finiteERBound_beth_le (α : Ordinal.{0}) :
     ∀ N : ℕ, finiteERBound (Cardinal.beth α) N ≤ Cardinal.beth (α + ((2 * N + 2 : ℕ) : Ordinal))
   | 0 => by
     rw [finiteERBound_zero]
-    have h1 : (1 : Ordinal.{0}) ≤ ((2 * 0 + 2 : ℕ) : Ordinal) := by simp
+    have h1 : (1 : Ordinal.{0}) ≤ ((2 * 0 + 2 : ℕ) : Ordinal) := by simp only [mul_zero, zero_add,
+        Nat.cast_ofNat, Nat.one_le_ofNat]
     exact (succ_beth_le α).trans (Cardinal.beth_le_beth.mpr (add_le_add le_rfl h1))
   | 1 => by
     have h0 : finiteERBound (Cardinal.beth α) 0
@@ -3082,7 +3085,8 @@ theorem finiteArityHomogeneousUpTo_two (κ : Cardinal.{0}) (hκ : Cardinal.aleph
   intro I _ _ hI C hC c
   have hD : Cardinal.mk (C 2 × C 1) ≤ κ := by
     calc Cardinal.mk (C 2 × C 1)
-        = Cardinal.mk (C 2) * Cardinal.mk (C 1) := by simp
+        = Cardinal.mk (C 2) * Cardinal.mk (C 1) := by simp only [Cardinal.mk_prod,
+            Cardinal.lift_eq_id, id_eq]
       _ ≤ κ * κ := mul_le_mul' (hC 2) (hC 1)
       _ = κ := Cardinal.mul_eq_self hκ
   have hI' : Order.succ ((2 : Cardinal.{0}) ^ κ) ≤ Cardinal.mk I :=
@@ -3133,7 +3137,7 @@ theorem finiteArityHomogeneousUpTo_step (κ : Cardinal.{0}) (hκ : Cardinal.alep
   have hκlam : κ ≤ lam := (Order.le_succ κ).trans (succ_le_finiteERBound κ (n + 1))
   have hlam : Cardinal.aleph0 ≤ lam := hκ.trans hκlam
   have hI' : Order.succ ((2 : Cardinal.{0}) ^ lam) ≤ Cardinal.mk I := by
-    simpa [hlam_def, finiteERBound_succ_succ] using hI
+    simpa only [hlam_def, Order.succ_le_iff, finiteERBound_succ_succ, ge_iff_le] using hI
   -- End-homogenize the top-arity coloring.
   obtain ⟨f, hf⟩ := exists_endHomogeneous_of_large lam hlam ((hC (n + 2)).trans hκlam) n hI'
     (c (n + 2))
@@ -3155,7 +3159,7 @@ theorem finiteArityHomogeneousUpTo_step (κ : Cardinal.{0}) (hκ : Cardinal.alep
     intro m
     calc Cardinal.mk (C m × Option (C (n + 2)))
         = Cardinal.mk (C m) * (Cardinal.mk (C (n + 2)) + 1) := by
-          simp [Cardinal.mk_option]
+          simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, id_eq, Cardinal.mk_option]
       _ ≤ κ * (κ + 1) := mul_le_mul' (hC m) (add_le_add (hC (n + 2)) le_rfl)
       _ = κ * κ := by rw [Cardinal.add_one_eq hκ]
       _ = κ := Cardinal.mul_eq_self hκ

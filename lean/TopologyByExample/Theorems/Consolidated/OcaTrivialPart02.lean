@@ -296,7 +296,8 @@ point on an initial segment. -/
 lemma exists_initial_cyl_subset {O : Set (Set ℕ)} (hO : IsOpen O) {X₀ : Set ℕ} (hX₀ : X₀ ∈ O) :
     ∃ k, ∀ Y : Set ℕ, Y ∩ Iio k = X₀ ∩ Iio k → Y ∈ O := by
   have hO' : IsOpen (toBool.symm ⁻¹' O) := hO.preimage toBool.symm.continuous
-  have hmem : toBool X₀ ∈ toBool.symm ⁻¹' O := by simpa using hX₀
+  have hmem : toBool X₀ ∈ toBool.symm ⁻¹' O := by simpa only [mem_preimage,
+      Homeomorph.symm_apply_apply] using hX₀
   obtain ⟨I, u, hu, hsub⟩ := isOpen_pi_iff.mp hO' _ hmem
   refine ⟨I.sup id + 1, fun Y hY => ?_⟩
   have : toBool Y ∈ (I : Set ℕ).pi u := by
@@ -304,11 +305,11 @@ lemma exists_initial_cyl_subset {O : Set (Set ℕ)} (hO : IsOpen O) {X₀ : Set 
     have hlt : a < I.sup id + 1 := Nat.lt_succ_of_le (Finset.le_sup (f := id) ha)
     have hiff : a ∈ Y ↔ a ∈ X₀ := by
       have := congrArg (a ∈ ·) hY
-      simpa [hlt] using this
+      simpa only [mem_inter_iff, mem_Iio, hlt, and_true, eq_iff_iff] using this
     have : toBool Y a = toBool X₀ a := by
       simp only [toBool_apply, chi]; exact decide_eq_decide.mpr hiff
     rw [this]; exact (hu a ha).2
-  simpa using hsub this
+  simpa only [mem_preimage, Homeomorph.symm_apply_apply] using hsub this
 
 /-- The set of pairs of partial selectors all of whose finite sets of disagreements have at most
 `N` elements is closed. -/
@@ -351,7 +352,7 @@ lemma continuous_restr (B' : Set ℕ) : Continuous (restr B') := by
   by_cases hm : m ∈ B'
   · simp only [hm, ↓reduceIte]
     exact (continuous_apply m).comp continuous_fst
-  · simpa [restr, hm] using continuous_const
+  · simpa only [hm, ↓reduceIte] using continuous_const
 
 lemma restr_restr (B B' : Set ℕ) (p : (ℕ → Set ℕ) × Set ℕ) :
     restr B' (restr B p) = restr (B ∩ B') p := by
@@ -365,8 +366,8 @@ lemma restr_gw_self {A : Set ℕ} (hA : A ∈ Jca Φ) : restr A (gw Φ A, A) = (
   simp only [restr, inter_self, Prod.mk.injEq, and_true]
   funext m
   by_cases hm : m ∈ A
-  · simp [hm]
-  · simp [hm, (gw_spec hA).2.1 m hm]
+  · simp only [hm, ↓reduceIte]
+  · simp only [hm, ↓reduceIte, (gw_spec hA).2.1 m hm]
 
 /-- DFV's uniformization step, replaced by a compactness argument of our own: from the first
 alternative of the dichotomy, a nonmeagre piece `Xn` and a single selector `h` on a tail
@@ -396,7 +397,7 @@ lemma exists_tail_selector (h1 : SelAlt1 (selF Φ)) (hnm : ¬ IsMeagre (Jca Φ))
     obtain ⟨h1, h2, h3⟩ := hS hl
     simp only [restr, mem_inter_iff] at h1 h2 h3
     refine ⟨h1.1, h2.1, ?_⟩
-    simpa [h1.2, h2.2] using h3
+    simpa only [ne_eq, h1.2, ↓reduceIte, h2.2] using h3
   set G := closure G₀
   have hGR : G ×ˢ G ⊆ R := by
     rw [← closure_prod_eq]
@@ -424,7 +425,7 @@ lemma exists_tail_selector (h1 : SelAlt1 (selF Φ)) (hnm : ¬ IsMeagre (Jca Φ))
   obtain ⟨p, hp, hpY⟩ := hY
   have hq := hrestrG (Ici k) p hp
   have hq2 : (restr (Ici k) p).2 = Ici k := by
-    simp only [restr, hpY]; ext m; simp
+    simp only [restr, hpY]; ext m; simp only [le_sup_right, inf_of_le_right, mem_Ici]
   refine ⟨Xn, N, k, (restr (Ici k) p).1, fun A hA => hA.1, hXn, fun C hC S hS => ?_⟩
   have hCG : (gw Φ C, C) ∈ G := subset_closure ⟨C, hC, C, subset_rfl, (restr_gw_self hC.1).symm⟩
   have := hGR (show (restr (Ici k) p, (gw Φ C, C)) ∈ G ×ˢ G from ⟨hq, hCG⟩) S
@@ -474,7 +475,7 @@ theorem exists_addMap_lift_of (hΦ : LiftedAut Φ) (hInf : InfSubsetLemma)
       (finite_of_card_le (hXb C hC))).subset fun m hm => ?_)
     obtain ⟨hmA, hkm, hne⟩ := hBD hm
     by_cases he : gw Φ A m = gw Φ C m
-    · right; exact ⟨mem_Ici.mpr hkm, hBC hm, by simpa [← he] using hne⟩
+    · right; exact ⟨mem_Ici.mpr hkm, hBC hm, by simpa only [← he, ne_eq] using hne⟩
     · left; exact ⟨hmA, hBC hm, he⟩
   set h' : ℕ → Set ℕ := fun m => if k ≤ m ∧ (h m).Finite then h m else ∅ with hh'
   have hh'f : ∀ m, (h' m).Finite := fun m => by
@@ -632,7 +633,7 @@ def trunc (m : ℕ) (q : Set ℕ × Set ℕ × Set ℕ × Set ℕ) : Set ℕ × 
 lemma trunc_eq_iff {m : ℕ} {q q' : Set ℕ × Set ℕ × Set ℕ × Set ℕ} :
     trunc m q = trunc m q' ↔ q.1 ∩ Iio m = q'.1 ∩ Iio m ∧ q.2.1 ∩ Iio m = q'.2.1 ∩ Iio m ∧
       q.2.2.1 ∩ Iio m = q'.2.2.1 ∩ Iio m ∧ q.2.2.2 ∩ Iio m = q'.2.2.2 ∩ Iio m := by
-  simp [trunc, Prod.ext_iff]
+  simp only [trunc, Prod.ext_iff]
 
 /-- The points with a given pattern below `m` form an open set. -/
 lemma isOpen_trunc_eq (m : ℕ) (x : XJ Φ 𝒥) :
@@ -1089,7 +1090,7 @@ theorem part (hΨ : ApproxHom Ψ) (q : ℕ) :
     (hΨ.inter _ _).trans ((hgΘ X).inter (AlmostEq.refl _))
   have h3 : (D.Θ q ∅ ∪ addMap g X) ∩ Ψ (D.E q) =
       (Ψ (D.U q) ∩ Ψ (D.E q)) ∪ addMap (fun m => g m ∩ Ψ (D.E q)) X := by
-    have hΘ : D.Θ q ∅ = Ψ (D.U q) := by simp [Θ]
+    have hΘ : D.Θ q ∅ = Ψ (D.U q) := by simp only [Θ, empty_subset, inf_of_le_left, sup_of_le_right]
     rw [hΘ, union_inter_distrib_right]
     congr 1
     ext p
@@ -1106,7 +1107,8 @@ theorem part (hΨ : ApproxHom Ψ) (q : ℕ) :
   rw [h1]
   refine h2.trans ?_
   rw [h3]
-  simpa using h4.union (AlmostEq.refl (addMap (fun m => g m ∩ Ψ (D.E q)) X))
+  simpa only [empty_subset,
+      sup_of_le_right] using h4.union (AlmostEq.refl (addMap (fun m => g m ∩ Ψ (D.E q)) X))
 
 /-- The two parities together with the initial segment below `N 2` cover `ℕ`. -/
 lemma split (X : Set ℕ) : X = ((X ∩ D.E 0) ∪ (X ∩ D.E 1)) ∪ (X ∩ Iio (D.N 2)) := by
@@ -1339,7 +1341,7 @@ lemma continuous_union_left (p : Set ℕ) : Continuous fun y : Set ℕ => p ∪ 
 lemma inv_zero : Inv Φ A F 0 ∅ ∅ ∅ where
   sub := empty_subset _
   fin := finite_empty
-  nonempty := by simp
+  nonempty := by simp only [Std.le_refl, inf_of_le_left, empty_subset]
   comeager := univ_mem' fun _ j hj => absurd hj (Nat.not_lt_zero j)
   forced _ _ j hj := absurd hj (Nat.not_lt_zero j)
 
@@ -1380,7 +1382,8 @@ theorem step (hΦ : LiftedHom Φ) (hdisj : Pairwise (Disjoint on A))
         ⋂ j ∈ Iio (n + 1), {z : Cyl (Hi A (n + 1)) d (t ∩ Hi A (n + 1)) |
           F j (p ∪ a ∪ z.val) ∩ Φ (A j) =* Φ ((p ∪ a) ∩ A j)}ᶜ := by
       ext z
-      simp [Rset, NotAE]
+      simp only [Rset, Order.lt_add_one_iff, NotAE, mem_ofPred_eq, mem_Iio, mem_iInter,
+          mem_compl_iff]
     rw [this]
     refine BaireMeasurableSet.biInter (to_countable _) fun j _ => BaireMeasurableSet.compl ?_
     exact baireMeasurableSet_almostEq ((continuous_inter_const _).comp ((hF j).comp
@@ -1519,7 +1522,7 @@ variable {Φ : Set ℕ → Set ℕ}
 /-- Equal prefixes have equal lengths and agreeing entries. -/
 lemma pref_inj {f g : ℕ → Bool} {a b : ℕ} (h : pref f a = pref g b) :
     a = b ∧ ∀ i < a, f i = g i := by
-  have hab : a = b := by simpa using congrArg List.length h
+  have hab : a = b := by simpa only [length_pref] using congrArg List.length h
   subst hab
   exact ⟨rfl, fun i hi => by
     have := congrArg (fun l => l[i]?) h
@@ -1688,7 +1691,7 @@ def blockFamily (F : ℕ → Set ℕ) (hF : ∀ j, (F j).Finite ∧ (F j).Nonemp
   branch_infinite f := by
     intro hfin
     have hinj : Injective fun n => idx (pref f n) := fun a b h => by
-      simpa using congrArg List.length (idx_injective h)
+      simpa only [length_pref] using congrArg List.length (idx_injective h)
     choose x hx using fun n => (hF (idx (pref f n))).2
     have hxinj : Injective x := fun a b h => by
       by_contra hab
@@ -1703,11 +1706,11 @@ theorem not_isMeagre_Jcont (hΦ : LiftedHom Φ) (hT : TreeProp Φ) (hP : Partiti
   obtain ⟨F, hF, hd, hS⟩ := exists_blocks_of_isMeagre _ (fun X hX Y hY => jcont_hered hX hY) hm
   obtain ⟨f, hf⟩ := Jcont_meets_perfect hΦ hT hP (blockFamily F hF hd)
   have hinj : Injective fun n => idx (pref f n) := fun a b h => by
-    simpa using congrArg List.length (idx_injective h)
+    simpa only [length_pref] using congrArg List.length (idx_injective h)
   refine hS (range fun n => idx (pref f n)) (infinite_range_of_injective hinj) ?_
   convert hf using 1
   ext x
-  simp [PerfectTL.branch, blockFamily]
+  simp only [mem_range, iUnion_exists, iUnion_iUnion_eq', mem_iUnion, PerfectTL.branch, blockFamily]
 
 end StepI
 

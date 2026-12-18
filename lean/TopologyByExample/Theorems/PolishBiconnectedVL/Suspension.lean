@@ -61,7 +61,7 @@ theorem res_succ (n : ℕ) (x : Cantor) :
 
 theorem res_lt (n : ℕ) (x : Cantor) : res n x < 2 ^ n := by
   induction n with
-  | zero => simp [res]
+  | zero => simp only [res, Finset.range_zero, Finset.sum_empty, pow_zero, Order.lt_one_iff]
   | succ n ih =>
     rw [res_succ, pow_succ]
     cases x n <;> simp <;> omega
@@ -69,7 +69,8 @@ theorem res_lt (n : ℕ) (x : Cantor) : res n x < 2 ^ n := by
 theorem res_eq_pred_iff (n : ℕ) (x : Cantor) :
     res n x = 2 ^ n - 1 ↔ ∀ i < n, x i = true := by
   induction n with
-  | zero => simp [res]
+  | zero => simp only [res, Finset.range_zero, Finset.sum_empty, pow_zero, tsub_self, not_lt_zero,
+      IsEmpty.forall_iff, implies_true]
   | succ n ih =>
     have hlt := res_lt n x
     have hpow : 0 < 2 ^ n := by positivity
@@ -79,8 +80,8 @@ theorem res_eq_pred_iff (n : ℕ) (x : Cantor) :
       have hxn : x n = true := by
         by_contra hne
         have hxf : x n = false := Bool.eq_false_iff.mpr hne
-        rw [hxf] at h; simp at h; omega
-      rw [hxn] at h; simp at h
+        rw [hxf] at h; simp only [Bool.false_eq_true, ↓reduceIte, add_zero] at h; omega
+      rw [hxn] at h; simp only [↓reduceIte] at h
       have hres : res n x = 2 ^ n - 1 := by omega
       intro i hi
       rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt' | rfl
@@ -89,7 +90,7 @@ theorem res_eq_pred_iff (n : ℕ) (x : Cantor) :
     · intro hall
       have hxn : x n = true := hall n (Nat.lt_succ_self n)
       have hres : res n x = 2 ^ n - 1 := ih.mpr fun i hi ↦ hall i (Nat.lt_succ_of_lt hi)
-      rw [hxn, hres]; simp; omega
+      rw [hxn, hres]; simp only [↓reduceIte]; omega
 
 theorem eq_of_res_eq {x y : Cantor} (h : ∀ n, res n x = res n y) : x = y := by
   funext n
@@ -128,8 +129,8 @@ theorem subOne_addOne (x : Cantor) : subOne (addOne x) = x := by
   by_cases h : ∀ i < k, x i = true
   · have hfalse : ∀ i < k, (if ∀ j < i, x j = true then !x i else x i) = false := fun i hi ↦ by
       have hi' : ∀ j < i, x j = true := fun j hj ↦ h j (hj.trans hi)
-      split_ifs; simp [h i hi]
-    split_ifs; simp
+      split_ifs; simp only [h i hi, Bool.not_true]
+    split_ifs; simp only [Bool.not_not]
   · have hex : ∃ i, i < k ∧ x i ≠ true := by
       by_contra hall
       exact h fun i hi ↦ by_contra fun hne ↦ hall ⟨i, hi, hne⟩
@@ -144,7 +145,7 @@ theorem subOne_addOne (x : Cantor) : subOne (addOne x) = x := by
       have hval := hall m₀ hm₀.1
       have hxf : x m₀ = false := Bool.eq_false_iff.mpr hm₀.2
       split_ifs at hval
-      simp [hxf] at hval
+      simp only [hxf, Bool.not_false, Bool.true_eq_false] at hval
     split_ifs; rfl
 
 theorem addOne_subOne (x : Cantor) : addOne (subOne x) = x := by
@@ -153,8 +154,8 @@ theorem addOne_subOne (x : Cantor) : addOne (subOne x) = x := by
   by_cases h : ∀ i < k, x i = false
   · have htrue : ∀ i < k, (if ∀ j < i, x j = false then !x i else x i) = true := fun i hi ↦ by
       have hi' : ∀ j < i, x j = false := fun j hj ↦ h j (hj.trans hi)
-      split_ifs; simp [h i hi]
-    split_ifs; simp
+      split_ifs; simp only [h i hi, Bool.not_false]
+    split_ifs; simp only [Bool.not_not]
   · have hex : ∃ i, i < k ∧ x i ≠ false := by
       by_contra hall
       exact h fun i hi ↦ by_contra fun hne ↦ hall ⟨i, hi, hne⟩
@@ -170,7 +171,7 @@ theorem addOne_subOne (x : Cantor) : addOne (subOne x) = x := by
       have hxt : x m₀ = true := by
         cases hx : x m₀ with | true => rfl | false => exact False.elim (hm₀.2 hx)
       split_ifs at hval
-      simp [hxt] at hval
+      simp only [hxt, Bool.not_true, Bool.false_eq_true] at hval
     split_ifs; rfl
 
 theorem continuous_addOne : Continuous addOne := by
@@ -266,7 +267,7 @@ theorem odometerPow_sub_one (j : ℤ) (x : Cantor) :
 theorem odometerPow_add (j k : ℤ) (x : Cantor) :
     odometerPow (j + k) x = odometerPow k (odometerPow j x) := by
   induction k using Int.induction_on with
-  | zero => simp
+  | zero => simp only [add_zero, odometerPow_zero]
   | succ k ih =>
     rw [← add_assoc, odometerPow_add_one, odometerPow_add_one, ih]
   | pred k ih =>
@@ -276,7 +277,7 @@ theorem odometerPow_add (j k : ℤ) (x : Cantor) :
 theorem res_addOne (n : ℕ) (x : Cantor) :
     res n (addOne x) = (res n x + 1) % 2 ^ n := by
   induction n with
-  | zero => simp [res]
+  | zero => simp only [res, Finset.range_zero, Finset.sum_empty, zero_add, pow_zero, Nat.mod_self]
   | succ n ih =>
     have hlt := res_lt n x
     have hpow : 0 < 2 ^ n := by positivity
@@ -301,7 +302,7 @@ theorem res_addOne (n : ℕ) (x : Cantor) :
         omega
       have hres' : res n (addOne x) = res n x + 1 := by
         rw [ih, Nat.mod_eq_of_lt hres_lt]
-      have haddn : addOne x n = x n := by simp [addOne, hall]
+      have haddn : addOne x n = x n := by simp only [addOne, hall, ↓reduceIte]
       rw [hres', haddn]
       cases hx : x n
       · simp only [Bool.false_eq_true, ↓reduceIte, add_zero]
@@ -339,7 +340,7 @@ theorem res_addOne_addCircle (n : ℕ) (x : Cantor) :
 theorem res_odometerPow_addCircle (n : ℕ) (j : ℤ) (x : Cantor) :
     mkC n (res n (odometerPow j x) : ℝ) = mkC n ((res n x : ℝ) + j) := by
   induction j using Int.induction_on with
-  | zero => simp
+  | zero => simp only [odometerPow_zero, Int.cast_zero, add_zero]
   | succ k ih =>
     rw [odometerPow_add_one, res_addOne_addCircle, mkC_add, ih, ← mkC_add]
     congr 1; push_cast; ring
@@ -542,7 +543,7 @@ theorem range_openChart :
       · exact h
       · exfalso; apply hu
         change mkC 0 ((res 0 x : ℝ) + 0) = (0 : AddCircle (1 : ℝ))
-        simp [res_zero]; rfl
+        simp only [res_zero, CharP.cast_eq_zero, add_zero, QuotientAddGroup.mk_zero]; rfl
     exact ⟨⟨x, t, htpos, ht1⟩, rfl⟩
 
 theorem isOpenEmbedding_openChart : IsOpenEmbedding openChart := by
@@ -645,7 +646,7 @@ theorem continuous_leafMap_uncurry : Continuous (fun p : ℝ × Cantor ↦ leafM
       · have hfl : ⌊r⌋ = k := Int.floor_eq_iff.mpr ⟨hr1, hlt⟩
         simp only [Ψ, leafMap, gR, hfl]
         congr 1; apply Subtype.ext
-        simp [min_eq_right (by linarith : r - k ≤ 1), max_eq_right (by linarith : 0 ≤ r - k)]
+        simp only [min_eq_right (by linarith : r - k ≤ 1), max_eq_right (by linarith : 0 ≤ r - k)]
       · have hfl : ⌊(k : ℝ) + 1⌋ = k + 1 := by
           rw [← Int.cast_one, ← Int.cast_add, Int.floor_intCast]
         have hsub : (k : ℝ) + 1 - k = 1 := by ring
@@ -678,7 +679,7 @@ theorem continuous_leafMap_uncurry : Continuous (fun p : ℝ × Cantor ↦ leafM
       have hfl : ⌊r⌋ = ⌊s⌋ := Int.floor_eq_iff.mpr ⟨hr1.le, hr2⟩
       simp only [leafMap, g, hfl]
       congr 1; apply Subtype.ext
-      simp [min_eq_right (by linarith : r - ⌊s⌋ ≤ 1), max_eq_right (by linarith : 0 ≤ r - ⌊s⌋)]
+      simp only [min_eq_right (by linarith : r - ⌊s⌋ ≤ 1), max_eq_right (by linarith : 0 ≤ r - ⌊s⌋)]
     exact hg.continuousAt.congr hcongr.symm
 
 theorem continuous_leafMap (x : Cantor) : Continuous (leafMap x) :=
@@ -715,7 +716,7 @@ theorem mem_leaf_iff_orbit (x y : Cantor) (t : Set.Icc (0 : ℝ) 1) :
       have hfl : ⌊(j : ℝ) + t.val⌋ = j :=
         Int.floor_eq_iff.mpr ⟨by linarith [t.property.1], by linarith⟩
       simp only [leafMap, hfl]
-      congr 1; apply Subtype.ext; simp
+      congr 1; apply Subtype.ext; simp only [add_sub_cancel_left]
     · refine ⟨(j : ℝ) + 1, ?_⟩
       have hfl : ⌊(j : ℝ) + 1⌋ = j + 1 := by
         rw [← Int.cast_one, ← Int.cast_add, Int.floor_intCast]
@@ -730,7 +731,7 @@ private theorem res_split {m N : ℕ} (h : m ≤ N) (x : Cantor) :
     res N x = res m x + 2 ^ m * (∑ k ∈ Finset.range (N - m),
       if x (m + k) then 2 ^ k else 0) := by
   induction N, h using Nat.le_induction with
-  | base => simp
+  | base => simp only [tsub_self, Finset.range_zero, Finset.sum_empty, mul_zero, add_zero]
   | succ n hmn ih =>
     rw [res_succ, ih, Nat.succ_sub hmn, Finset.sum_range_succ, mul_add, ← add_assoc]
     congr 1

@@ -114,10 +114,10 @@ private theorem small_expr (hl : #L ≤ 𝔠) : #(Expr L) ≤ 𝔠 := by
   rw [mk_arrow, mk_option, mk_option, lift_id, lift_id]
   have h : #L + 1 + 1 ≤ 𝔠 := by
     have h1 : (1 : Cardinal) ≤ 𝔠 := one_le_aleph0.trans aleph0_le_continuum
-    exact (add_le_add (add_le_add hl h1) h1).trans_eq (by simp)
+    exact (add_le_add (add_le_add hl h1) h1).trans_eq (by simp only [continuum_add_self])
   apply (power_le_power_right h).trans
   exact (power_le_power_left (aleph0_pos.trans_le aleph0_le_continuum).ne'
-    mk_le_aleph0).trans_eq (by simp)
+    mk_le_aleph0).trans_eq (by simp only [continuum_power_aleph0])
 
 private def p : Ultrafilter ℕ := Ultrafilter.of atTop
 
@@ -132,13 +132,13 @@ private def hull [Nonempty L] (a : L → K) : Subgroup K where
   carrier := range (eval a)
   one_mem' := by
     let w := Expr.leaf (Classical.arbitrary L)
-    exact ⟨.div w w, by simp [eval]⟩
+    exact ⟨.div w w, by simp only [eval, div_self']⟩
   inv_mem' := by
     rintro _ ⟨w, rfl⟩
-    exact ⟨.div (.div w w) w, by simp [eval]⟩
+    exact ⟨.div (.div w w) w, by simp only [eval, div_self', one_div]⟩
   mul_mem' := by
     rintro _ _ ⟨v, rfl⟩ ⟨w, rfl⟩
-    exact ⟨.div v (.div (.div w w) w), by simp [eval]⟩
+    exact ⟨.div v (.div (.div w w) w), by simp only [eval, div_self', one_div, div_inv_eq_mul]⟩
 
 /-- Add the centre to a small subgroup closed under limits along a fixed ultrafilter.
 Every element of the result is a product of a small-subgroup element and a central one. -/
@@ -336,7 +336,7 @@ noncomputable def wt : Pt → ℝ≥0
 
 theorem wt_pos (q : Pt) : 0 < wt q := by
   cases q with
-  | base b => simp [wt]
+  | base b => simp only [wt, zero_lt_one]
   | fan x y n p => cases p <;> simp [wt]
 
 /-- Ancestor sets of marks and tips, given the ancestor sets `ax`, `ay` of `x` and `y`. -/
@@ -401,7 +401,7 @@ theorem par_induction {P : Pt → Prop} (h0 : P (.base false))
 
 theorem mem_anc_self (q : Pt) : q ∈ anc q := by
   by_cases hq : q = .base false
-  · subst hq; simp [anc]
+  · subst hq; simp only [anc, Bool.false_eq_true, ↓reduceIte, Finset.mem_singleton]
   · rw [anc_eq hq]; exact Finset.mem_insert_self _ _
 
 theorem root_mem_anc (q : Pt) : Pt.base false ∈ anc q := by
@@ -467,7 +467,8 @@ theorem eq_of_D_eq_zero {p q : Pt} (h : D p q = 0) : p = q := by
 
 noncomputable instance : MetricSpace Pt where
   dist p q := D p q
-  dist_self p := by simp [D]
+  dist_self p := by simp only [D, symmDiff_self, Finset.bot_eq_empty, Finset.sup_empty,
+      bot_eq_zero', NNReal.coe_zero]
   dist_comm p q := by rw [D_comm]
   dist_triangle p q r := by
     have := D_le_max p q r
@@ -745,7 +746,8 @@ theorem mem_cone {s x : List ℕ} : x ∈ cone s ↔ s <:+ x := Iff.rfl
 
 /-- A sequence has finitely many initial segments. -/
 theorem finite_suffixes (x : List ℕ) : {u | u <:+ x}.Finite :=
-  x.tails.toFinset.finite_toSet.subset fun u hu ↦ by simpa [List.mem_tails] using hu
+  x.tails.toFinset.finite_toSet.subset fun u hu ↦ by simpa only [List.coe_toFinset, List.mem_tails,
+      mem_ofPred_eq] using hu
 
 /-- A proper extension of `t` extends a one-step extension of `t`. -/
 theorem exists_cons_suffix {t x : List ℕ} (h : t <:+ x) (hne : x ≠ t) :
@@ -769,7 +771,7 @@ theorem eq_of_cons_suffix {j j' : ℕ} {t x : List ℕ} (h : j :: t <:+ x) (h' :
 /-- `t⌢j` is not an initial segment of `t`. -/
 theorem not_cons_suffix_self (j : ℕ) (t : List ℕ) : ¬ j :: t <:+ t := fun h ↦ by
   have := h.length_le
-  simp at this
+  simp only [List.length_cons, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
 
 /-- The sequences having a forbidden step `u⌢(g (idx u) + 1)`. -/
 def W (g : ℕ → ℕ) : Set (List ℕ) := {x | ∃ u, (g (idx u) + 1) :: u <:+ x}
@@ -785,7 +787,7 @@ theorem nil_mem_U (g : ℕ → ℕ) : [] ∈ U g := by
 /-- `W g` is a union of cones. -/
 theorem W_eq_iUnion (g : ℕ → ℕ) : W g = ⋃ u, cone ((g (idx u) + 1) :: u) := by
   ext x
-  simp [W, cone]
+  simp only [W, mem_ofPred_eq, cone, mem_iUnion]
 
 /-- `W g` is closed under extension. -/
 theorem mem_W_of_suffix {g : ℕ → ℕ} {y x : List ℕ} (hy : y ∈ W g) (h : y <:+ x) : x ∈ W g := by
@@ -826,7 +828,8 @@ theorem subset_down (S : Set (List ℕ)) : S ⊆ down S := fun x hx ↦ ⟨x, hx
 
 /-- Initial segments of a finite set form a finite set. -/
 theorem down_finite {S : Set (List ℕ)} (hS : S.Finite) : (down S).Finite := by
-  have : down S = ⋃ x ∈ S, {u | u <:+ x} := by ext u; simp [down]
+  have : down S = ⋃ x ∈ S, {u | u <:+ x} := by ext u; simp only [down, mem_ofPred_eq, mem_iUnion,
+      exists_prop]
   rw [this]
   exact hS.biUnion fun x _ ↦ finite_suffixes x
 
@@ -874,10 +877,10 @@ def rowFinite : AddSubgroup (ℕ → ℕ → ZMod 2) where
   add_mem' := by
     rintro f g ⟨a, ha⟩ ⟨b, hb⟩
     refine ⟨max a b, fun i hi ↦ ?_⟩
-    simp [ha i (le_of_max_le_left hi), hb i (le_of_max_le_right hi)]
+    simp only [Pi.add_apply, ha i (le_of_max_le_left hi), hb i (le_of_max_le_right hi), add_zero]
   neg_mem' := by
     rintro f ⟨a, ha⟩
-    exact ⟨a, fun i hi ↦ by simp [ha i hi]⟩
+    exact ⟨a, fun i hi ↦ by simp only [Pi.neg_apply, ha i hi, neg_zero]⟩
 
 /-- The group of row-finite `ZMod 2`-matrices. -/
 abbrev Mat : Type := rowFinite
@@ -907,11 +910,11 @@ def boxBasis : AddGroupFilterBasis Mat :=
       rintro _ ⟨m, rfl⟩
       refine ⟨_, ⟨m, rfl⟩, ?_⟩
       rintro _ ⟨f, hf, g, hg, rfl⟩ i j hj
-      simp [hf i j hj, hg i j hj])
+      simp only [AddSubgroup.coe_add, Pi.add_apply, hf i j hj, hg i j hj, add_zero])
     (by
       rintro _ ⟨m, rfl⟩
       refine ⟨_, ⟨m, rfl⟩, fun f hf i j hj ↦ ?_⟩
-      simp [hf i j hj])
+      simp only [NegMemClass.coe_neg, Pi.neg_apply, hf i j hj, neg_zero])
 
 /-- The box topology on `Mat`. -/
 @[instance_reducible]
@@ -927,12 +930,12 @@ theorem nhds_t₁_basis (x : Mat) :
       (fun m ↦ {f : Mat | ∀ i, ∀ j < m i, f.val i j = x.val i j}) := by
   refine (boxBasis.nhds_hasBasis x).to_hasBasis ?_ ?_
   · rintro _ ⟨m, rfl⟩
-    refine ⟨m, trivial, fun f hf ↦ ⟨f - x, fun i j hj ↦ ?_, by simp⟩⟩
-    simp [hf i j hj]
+    refine ⟨m, trivial, fun f hf ↦ ⟨f - x, fun i j hj ↦ ?_, by simp only [add_sub_cancel]⟩⟩
+    simp only [AddSubgroupClass.coe_sub, Pi.sub_apply, hf i j hj, sub_self]
   · intro m _
     refine ⟨boxNbhd m, ⟨m, rfl⟩, ?_⟩
     rintro _ ⟨g, hg, rfl⟩ i j hj
-    simp [hg i j hj]
+    simp only [AddSubgroup.coe_add, Pi.add_apply, hg i j hj, add_zero]
 
 /-- The box topology is Hausdorff. -/
 theorem t2Space_t₁ : @T2Space Mat t₁ := by
@@ -961,11 +964,11 @@ def rowBasis : AddGroupFilterBasis Mat :=
       rintro _ ⟨m, rfl⟩
       refine ⟨_, ⟨m, rfl⟩, ?_⟩
       rintro _ ⟨f, hf, g, hg, rfl⟩ i hi
-      simp [hf i hi, hg i hi])
+      simp only [AddSubgroup.coe_add, Pi.add_apply, hf i hi, hg i hi, add_zero])
     (by
       rintro _ ⟨m, rfl⟩
       refine ⟨_, ⟨m, rfl⟩, fun f hf i hi ↦ ?_⟩
-      simp [hf i hi])
+      simp only [NegMemClass.coe_neg, Pi.neg_apply, hf i hi, neg_zero])
 
 /-- The topology on `Mat` making each summand discrete. -/
 @[instance_reducible]
@@ -981,12 +984,12 @@ theorem nhds_t₂_basis (x : Mat) :
       (fun n ↦ {f : Mat | ∀ i < n, f.val i = x.val i}) := by
   refine (rowBasis.nhds_hasBasis x).to_hasBasis ?_ ?_
   · rintro _ ⟨n, rfl⟩
-    refine ⟨n, trivial, fun f hf ↦ ⟨f - x, fun i hi ↦ ?_, by simp⟩⟩
-    simp [hf i hi]
+    refine ⟨n, trivial, fun f hf ↦ ⟨f - x, fun i hi ↦ ?_, by simp only [add_sub_cancel]⟩⟩
+    simp only [AddSubgroupClass.coe_sub, Pi.sub_apply, hf i hi, sub_self]
   · intro n _
     refine ⟨rowNbhd n, ⟨n, rfl⟩, ?_⟩
     rintro _ ⟨g, hg, rfl⟩ i hi
-    simp [hg i hi]
+    simp only [AddSubgroup.coe_add, Pi.add_apply, hg i hi, add_zero]
 
 /-- `t₂` is Hausdorff. -/
 theorem t2Space_t₂ : @T2Space Mat t₂ := by
@@ -1128,7 +1131,7 @@ theorem eventually_eq_of_tendsto {s : ℕ → Mat} {x : Mat}
     have hle : (if ρ K₀ = ρ K₀ then c K₀ + 1 else 0) ≤ m (ρ K₀) :=
       Finset.le_sup (f := fun K ↦ if ρ K = ρ K₀ then c K + 1 else 0)
         (Finset.mem_range.2 (Nat.lt_succ_of_le (hρ K₀)))
-    exact lt_of_lt_of_le (by simp) hle
+    exact lt_of_lt_of_le (by simp only [↓reduceIte, lt_add_iff_pos_right, Order.lt_one_iff]) hle
   obtain ⟨n, hn⟩ := hC
   filter_upwards [hn, (nhds_t₂_basis x).tendsto_right_iff.1 h₂ n trivial] with k hk hk'
   refine Subtype.ext (funext fun i ↦ ?_)
@@ -1146,7 +1149,7 @@ theorem not_isOpen_singleton_zero : ¬ @IsOpen Mat (t₁ ⊓ t₂) {0} := by
     ⟨n + 1, fun i hi ↦ funext fun j ↦ ite_eq_right fun h ↦ by omega⟩
   have h0 := @hsub ⟨_, hδ⟩ ⟨fun i j hj ↦ ?_, fun i hi ↦ ?_⟩
   · have := congrArg (fun f : Mat ↦ f.val n (m n)) h0
-    simp at this
+    simp only [and_self, ↓reduceIte, ZeroMemClass.coe_zero, Pi.zero_apply, one_ne_zero] at this
   · change (if i = n ∧ j = m n then (1 : ZMod 2) else 0) = 0
     refine ite_eq_right fun h ↦ ?_
     rw [h.1, h.2] at hj
@@ -1224,7 +1227,8 @@ private theorem cubic_irreducible : Irreducible cubic := by
 theorem transfer_zero {r : ℝ} (hr : r ^ 3 + r ^ 2 - 1 = 0) {p : ℤ[X]}
     (hp : aeval r p = 0) {A : Type*} [CommRing A] (x : A)
     (hx : x ^ 3 + x ^ 2 - 1 = 0) : aeval x p = 0 := by
-  have he : aeval r cubic = 0 := by simpa [cubic] using hr
+  have he : aeval r cubic = 0 := by simpa only [cubic, aeval_sub, map_add, map_pow, aeval_X,
+      map_one] using hr
   have hi : IsIntegral ℤ r := ⟨cubic, cubic_monic, he⟩
   obtain ⟨q, hq⟩ := minpoly.isIntegrallyClosed_dvd hi he
   have hqu : IsUnit q := (cubic_irreducible.isUnit_or_isUnit hq).resolve_left
@@ -1234,7 +1238,7 @@ theorem transfer_zero {r : ℝ} (hr : r ^ 3 + r ^ 2 - 1 = 0) {p : ℤ[X]}
     exact (associated_mul_unit_right _ _ hqu).dvd_iff_dvd_left.mp
       (minpoly.isIntegrallyClosed_dvd hi hp)
   obtain ⟨v, rfl⟩ := hd
-  simp [cubic, hx]
+  simp only [cubic, map_mul, aeval_sub, map_add, map_pow, aeval_X, map_one, hx, zero_mul]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp2156
 
@@ -1414,7 +1418,7 @@ lemma valid_trivial (μ : Finset ℕ → ℕ) (hμ : μ ∅ = 0) (n : ℕ) : Val
     intro C hC
     unfold extendBy
     split_ifs with h
-    · simp [wOf]
+    · simp only [wOf, filter_empty, sup_empty, Nat.bot_eq_zero]
     · have : C = ∅ := by
         refine eq_empty_of_forall_notMem fun x hx => h ?_
         have := hC hx
@@ -1459,8 +1463,8 @@ lemma stage_spec (n : ℕ) : IsSubmeasureOn (range n) (stage n) := by
 lemma agree_step (n : ℕ) (t : Task) :
     AgreeOn (range n) (insert n t.1) (stage n) (extendBy (stage n) n (wOf t.2)) := by
   intro C hC _
-  have : n ∉ C := fun h => by simpa using hC h
-  simp [extendBy, this]
+  have : n ∉ C := fun h => by simpa only [mem_range, lt_self_iff_false] using hC h
+  simp only [extendBy, this, ↓reduceIte]
 
 lemma stage_succ_eq {n : ℕ} {X : Finset ℕ} (hX : X ⊆ range n) :
     stage (n + 1) X = stage n X := by
@@ -1477,9 +1481,9 @@ lemma stage_eq_of_le {n m : ℕ} (hnm : n ≤ m) {X : Finset ℕ} (hX : X ⊆ ra
 lemma stage_succ_insert {n : ℕ} {B : Finset ℕ} (hB : B ⊆ (stepTask (stage n) n).1) :
     stage (n + 1) (insert n B) = wOf (stepTask (stage n) n).2 B := by
   have hv := stepTask_valid (stage n) (stage_spec n).1 n
-  have hnB : n ∉ B := fun h => by simpa using hv.1 (hB h)
+  have hnB : n ∉ B := fun h => by simpa only [mem_range, lt_self_iff_false] using hv.1 (hB h)
   rw [stage, amalg_eq_right (stage_spec n) hv.2 (agree_step n _) (insert_subset_insert n hB)]
-  simp [extendBy, erase_insert hnB]
+  simp only [extendBy, mem_insert, true_or, ↓reduceIte, erase_insert hnB]
 
 /-- The universal submeasure: the union of the chain `stage`. -/
 noncomputable def univSubmeasure (X : Finset ℕ) : ℕ :=
@@ -1527,7 +1531,7 @@ theorem univSubmeasure_extension (a : Finset ℕ) (w : Finset ℕ → ℕ)
   set n := Nat.pair k (a.sup id + 1) with hn
   have hna : a ⊆ range n := (subset_range_sup a).trans
     (range_subset_range.2 (Nat.right_le_pair _ _))
-  have hnot : n ∉ a := fun h => by simpa using hna h
+  have hnot : n ∉ a := fun h => by simpa only [mem_range, lt_self_iff_false] using hna h
   have htask : task n.unpair.1 = (a, a.powerset.image fun B => (B, w B)) := by
     rw [hn, Nat.unpair_pair, hk]
   have hvalid : Valid (stage n) n (task n.unpair.1) := by
@@ -1629,7 +1633,8 @@ private lemma long_transitive (x y : Long) : ∃ e : Long ≃o Long, e x = y := 
   rw [Equiv.Perm.ofSubtype_apply_of_mem _ hx]
   have he : e ⟨x, hx⟩ = ⟨y, hy⟩ := by
     apply i.injective
-    simp [e, v]
+    simp only [OrderIso.trans_apply, OrderIso.addRight_apply, add_sub_cancel,
+        OrderIso.symm_apply_apply, e, v]
   exact congrArg Subtype.val he
 
 /-- A point-transitive linear order with a countable coinitial subset in which every
@@ -1713,7 +1718,7 @@ private theorem exists_extension_of_nonempty {M E : Type*} [MetricSpace M]
   let F : ↥(Aᶜ : Set M) → E := fun y => ∑ᶠ i, ρ i y • g ⟨a i, haA i⟩
   have hF : Continuous F := ρ.continuous_finsum_smul fun _ _ _ => continuousAt_const
   let G : M → E := fun x => if h : x ∈ A then g ⟨x, h⟩ else F ⟨x, h⟩
-  refine ⟨G, ?_, fun x => by simp [G, x.property]⟩
+  refine ⟨G, ?_, fun x => by simp only [x.property, ↓reduceDIte, Subtype.coe_eta, G]⟩
   rw [continuous_iff_continuousAt]
   intro x
   by_cases hx : x ∈ A
@@ -1737,7 +1742,7 @@ private theorem exists_extension_of_nonempty {M E : Type*} [MetricSpace M]
       have hfin := ρ.locallyFinite.point_finite y'
       have hsubρ : (Function.support fun i => ρ i y') ⊆ (hfin.toFinset : Set _) := by
         intro i hi
-        simpa using hi
+        simpa only [Function.mem_support, ne_eq, Finite.coe_toFinset, mem_ofPred_eq] using hi
       have hsub : ∀ v : ↥(Aᶜ : Set M) → E,
           (Function.support fun i => ρ i y' • v i) ⊆ (hfin.toFinset : Set _) := by
         intro v i hi
@@ -1754,7 +1759,7 @@ private theorem exists_extension_of_nonempty {M E : Type*} [MetricSpace M]
         intro i _
         rw [norm_smul, Real.norm_of_nonneg (ρ.nonneg i y')]
         rcases eq_or_ne (ρ i y') 0 with h0 | h0
-        · simp [h0]
+        · simp only [h0, zero_mul, Std.le_refl]
         refine mul_le_mul_of_nonneg_left ?_ (ρ.nonneg i y')
         have hyV : y' ∈ V i := hρ i (subset_tsupport _ h0)
         have hyi : dist y (i : M) < infDist (i : M) A / 4 := hyV

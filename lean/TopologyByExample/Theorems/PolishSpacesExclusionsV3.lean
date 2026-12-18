@@ -180,7 +180,7 @@ private theorem exists_nested_unbounded_components
           have hle : m_of U hUfar ≤ M := le_trans (by
             have := Finset.le_sup (f := fun W ↦ if h : W ∈ FarComp n then m_of W h else 0)
               ((hFar_finite n).mem_toFinset.2 hUfar)
-            simpa [hUfar] using this) (le_max_right _ _)
+            simpa only [ge_iff_le, hUfar, ↓reduceDIte] using this) (le_max_right _ _)
           exact hK_mono hle (hm_of U hUfar (mem_connectedComponentIn hx))
     exact hnc (isCompact_univ_iff.1 ((hK_cmp M).of_isClosed_subset isClosed_univ huniv))
   have hparent : ∀ {n m : ℕ}, n ≤ m → ∀ V ∈ UnbComp m, ∃ U ∈ UnbComp n, V ⊆ U := by
@@ -219,7 +219,7 @@ private theorem exists_nested_unbounded_components
       have := Finset.le_sup (f := fun Z ↦
         if h : Z ∈ UnbComp (n + 1) ∧ Z ⊆ U then mb Z h.1 h.2 else n + 1)
         ((hUnb_finite (n + 1)).mem_toFinset.2 hVunb)
-      simpa [hVunb, hVU] using this) (le_max_right _ _)
+      simpa only [ge_iff_le, hVunb, hVU, and_self, ↓reduceDIte] using this) (le_max_right _ _)
     obtain ⟨W', hW'unb, hWW'⟩ := hparent hle W hWunb
     have hW'V : W' ⊆ V := hsub_of_meet (hmb_le V hVunb hVU) hW'unb hVunb ⟨w, hWW' hwW, hWV hwW⟩
     exact hmb_no V hVunb hVU W' hW'unb hW'V
@@ -240,7 +240,7 @@ private theorem exists_nested_unbounded_components
     have hle : mb U hUunb ≤ M := by
       have := Finset.le_sup (f := fun Z ↦ if h : Z ∈ UnbComp 0 then mb Z h else 0)
         ((hUnb_finite 0).mem_toFinset.2 hUunb)
-      simpa [hUunb] using this
+      simpa only [ge_iff_le, hUunb, ↓reduceDIte] using this
     obtain ⟨W', hW'unb, hWW'⟩ := hparent hle W hWunb
     have hW'U : W' ⊆ U := hsub_of_meet (Nat.zero_le _) hW'unb hUunb ⟨w, hWW' hwW, hWU hwW⟩
     exact hmb_no U hUunb W' hW'unb hW'U
@@ -272,9 +272,10 @@ theorem exists_concatenated_ray {x : ℕ → X} (α : ∀ n, Path (x n) (x (n + 
         have h1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.2 h
         linarith
       subst hn0
-      have ht_eq : t = 0 := le_antisymm ht0 (by simpa using hnt)
+      have ht_eq : t = 0 := le_antisymm ht0 (by simpa only [CharP.cast_eq_zero] using hnt)
       subst ht_eq
-      simp [γ]
+      simp only [dite_eq_ite, Std.le_refl, ↓reduceIte, Nat.reduceAdd, CharP.cast_eq_zero, sub_self,
+          mem_Icc, zero_le_one, and_self, Path.extend_apply, Icc.mk_zero, Path.source, γ]
     · push Not at ht0
       simp only [γ, not_le.2 ht0, ↓reduceDIte]
       by_cases hlt : t < (n : ℝ) + 1
@@ -285,7 +286,8 @@ theorem exists_concatenated_ray {x : ℕ → X} (α : ∀ n, Path (x n) (x (n + 
         have h1 : ((n : ℝ) + 1) - ((n + 1 : ℕ) : ℝ) = 0 := by push_cast; ring
         have h2 : ((n : ℝ) + 1) - (n : ℝ) = 1 := by ring
         rw [h1, h2]
-        simp
+        simp only [mem_Icc, Std.le_refl, zero_le_one, and_self, Path.extend_apply, Icc.mk_zero,
+            Path.source, Icc.mk_one, Path.target]
   have hγ_cont : Continuous γ := by
     rw [continuous_iff_continuousAt]
     intro t₀
@@ -303,10 +305,10 @@ theorem exists_concatenated_ray {x : ℕ → X} (α : ∀ n, Path (x n) (x (n + 
       by_cases heq : t₀ = (n : ℝ)
       · cases hn : n with
         | zero =>
-          have ht₀0 : t₀ = 0 := by rw [heq, hn]; simp
+          have ht₀0 : t₀ = 0 := by rw [heq, hn]; simp only [CharP.cast_eq_zero]
           have hcu : ContinuousOn γ (Iic (0 : ℝ) ∪ Icc (0 : ℝ) 1) :=
             (continuousOn_const.congr hγ_Iic).union_of_isClosed
-              (by simpa using hseg 0) isClosed_Iic isClosed_Icc
+              (by simpa only [CharP.cast_eq_zero, zero_add] using hseg 0) isClosed_Iic isClosed_Icc
           have hsub : Iio (1 : ℝ) ⊆ Iic (0 : ℝ) ∪ Icc (0 : ℝ) 1 := fun s hs ↦ by
             by_cases hs0 : s ≤ 0
             · exact Or.inl hs0
@@ -376,7 +378,8 @@ private theorem exists_continuous_exhaustion_fun [NormalSpace X]
     by_contra hlt
     exact hz (hK_mono (le_of_lt (not_le.1 hlt)) hm)
   rw [hg_fin m z hm]
-  calc (n : ℝ) = ∑ _k ∈ Finset.range n, (1 : ℝ) := by simp
+  calc (n : ℝ) = ∑ _k ∈ Finset.range n, (1 : ℝ) := by simp only [Finset.sum_const,
+      Finset.card_range, nsmul_eq_mul, mul_one]
     _ = ∑ k ∈ Finset.range n, φ k z := Finset.sum_congr rfl fun k hk ↦
         (hφ1 k fun h ↦ hz (hK_mono (Finset.mem_range.1 hk) (interior_subset h))).symm
     _ ≤ ∑ k ∈ Finset.range m, φ k z :=
@@ -404,10 +407,10 @@ theorem not_fixedPointProperty_of_locallyCompact_locallyConnected_noncompact
   have hK_mono : Monotone K := fun _ _ h ↦ K₀.subset (Nat.add_le_add_right h n₀)
   have hK_int : ∀ n, K n ⊆ interior (K (n + 1)) := fun n ↦ by
     have : n + 1 + n₀ = (n + n₀) + 1 := by omega
-    rw [show K (n + 1) = K₀ ((n + n₀) + 1) by simp [K, this]]
+    rw [show K (n + 1) = K₀ ((n + n₀) + 1) by simp only [this, K]]
     exact K₀.subset_interior_succ (n + n₀)
   have hK_ne : ∀ n, (K n).Nonempty := fun n ↦
-    ⟨x₀, hK_mono (Nat.zero_le n) (by simpa [K] using hn₀)⟩
+    ⟨x₀, hK_mono (Nat.zero_le n) (by simpa only [zero_add, K] using hn₀)⟩
   have hK_iUnion : (⋃ n, K n) = univ := by
     ext z
     simp only [mem_iUnion, mem_univ, iff_true]
@@ -610,7 +613,8 @@ private def onePointMapOfHomeo {X : Type u} [TopologicalSpace X] (h : X ≃ₜ X
     rw [continuous_def]
     intro U hUo
     by_cases hinf : (∞ : OnePoint X) ∈ U
-    · have hinf_pre : (∞ : OnePoint X) ∈ OnePoint.map h ⁻¹' U := by simpa using hinf
+    · have hinf_pre : (∞ : OnePoint X) ∈ OnePoint.map h ⁻¹' U := by simpa only [mem_preimage,
+        map_infty] using hinf
       rw [OnePoint.isOpen_iff_of_mem hinf_pre]
       have hU' := (OnePoint.isOpen_iff_of_mem hinf).1 hUo
       have hpre : (OnePoint.some : X → OnePoint X) ⁻¹' (OnePoint.map h ⁻¹' U) =
@@ -623,10 +627,11 @@ private def onePointMapOfHomeo {X : Type u} [TopologicalSpace X] (h : X ≃ₜ X
         ext x
         simp only [mem_compl_iff, mem_preimage, mem_image]
         exact ⟨fun hx ↦ ⟨h x, hx, h.symm_apply_apply x⟩,
-          fun ⟨y, hy, hyx⟩ ↦ by simpa [← hyx] using hy⟩
+          fun ⟨y, hy, hyx⟩ ↦ by simpa only [← hyx, Homeomorph.apply_symm_apply] using hy⟩
       rw [hcompl]
       exact hU'.2.image h.symm.continuous
-    · have hinf_pre : (∞ : OnePoint X) ∉ OnePoint.map h ⁻¹' U := by simpa using hinf
+    · have hinf_pre : (∞ : OnePoint X) ∉ OnePoint.map h ⁻¹' U := by simpa only [mem_preimage,
+        map_infty] using hinf
       rw [OnePoint.isOpen_iff_of_notMem hinf_pre]
       have hU' := (OnePoint.isOpen_iff_of_notMem hinf).1 hUo
       have hpre : (OnePoint.some : X → OnePoint X) ⁻¹' (OnePoint.map h ⁻¹' U) =
@@ -743,7 +748,7 @@ private theorem effros_mem_interior_closure {G Y : Type*}
   have hmul_cont : Continuous (fun p : G × G ↦ p.1⁻¹ * p.2) :=
     (continuous_inv.comp continuous_fst).mul continuous_snd
   have hpre : (fun p : G × G ↦ p.1⁻¹ * p.2) ⁻¹' W ∈ 𝓝 ((1 : G), (1 : G)) :=
-    (hWo.preimage hmul_cont).mem_nhds (by simpa using hW1)
+    (hWo.preimage hmul_cont).mem_nhds (by simpa only [mem_preimage, inv_one, mul_one] using hW1)
   rw [nhds_prod_eq] at hpre
   obtain ⟨V₁, hV₁, V₂, hV₂, hV12⟩ := Filter.mem_prod_iff.1 hpre
   let V : Set G := interior V₁ ∩ interior V₂
@@ -759,11 +764,12 @@ private theorem effros_mem_interior_closure {G Y : Type*}
     simp only [mem_iUnion, mem_image, mem_univ, iff_true]
     have hopen : IsOpen ((fun x ↦ x⁻¹ * g) ⁻¹' V) :=
       hVo.preimage (continuous_inv.mul continuous_const)
-    have hgmem : g ∈ (fun x ↦ x⁻¹ * g) ⁻¹' V := by simpa using hV1
+    have hgmem : g ∈ (fun x ↦ x⁻¹ * g) ⁻¹' V := by simpa only [mem_preimage,
+        inv_mul_cancel] using hV1
     obtain ⟨x, hxV, hxD⟩ := hDd.inter_open_nonempty _ hopen ⟨g, hgmem⟩
     rw [hd_range] at hxD
     obtain ⟨k, rfl⟩ := hxD
-    exact ⟨k, (d k)⁻¹ * g, hxV, by simp⟩
+    exact ⟨k, (d k)⁻¹ * g, hxV, by simp only [mul_inv_cancel_left]⟩
   have hOcov : range (fun g ↦ act g y₀) ⊆
       ⋃ k : ℕ, (hhomeo (d k)) '' ((fun h ↦ act h y₀) '' V) := by
     rintro _ ⟨g, rfl⟩
@@ -820,7 +826,7 @@ private theorem effros_nhds_of_transitive {G Z : Type*}
   have hqp_cont : Continuous (fun pq : G × G ↦ pq.1⁻¹ * pq.2) :=
     (continuous_inv.comp continuous_fst).mul continuous_snd
   obtain ⟨r, hrpos, hrU⟩ := Metric.isOpen_iff.1 (hUo.preimage hqp_cont) ((1 : G), (1 : G))
-    (by simpa using hU1)
+    (by simpa only [mem_preimage, inv_one, mul_one] using hU1)
   have hnbhd : ∀ (g : G) (ε : ℝ), 0 < ε →
       ∃ W : Set G, IsOpen W ∧ (1 : G) ∈ W ∧ ∀ h ∈ W, dist (h * g) g < ε := by
     intro g ε hε
@@ -869,7 +875,7 @@ private theorem effros_nhds_of_transitive {G Z : Type*}
     have hq'_act : act q' y = act b (act q y) := hact_mul b q y
     refine ⟨⟨(p', q', W₁), hW₁o, hW₁1, hW₁dist, hq'_act.symm ▸ hmemO'.1.1⟩,
       hWdist a haW, hW'dist b hbW', ?_⟩
-    simpa [q', p', hq'_act] using hmemO'.2
+    simpa only [hq'_act, one_div, inv_pow, mem_ball] using hmemO'.2
   let hs0 : State 0 := ⟨(1, 1, W₀), hW₀o, hW₀1, fun h hh ↦ by
     simpa [W₀, Metric.mem_ball] using hh, by simpa [hact_one] using hyN⟩
   let seq : ∀ n : ℕ, State n := Nat.rec hs0 fun n prev ↦ (hstep n prev).choose
@@ -1139,7 +1145,8 @@ private theorem locallyCompact_boundary_bumping_nondegenerate
     have hx₀_mem : x₀ ∈ (univ : Set X) \ (closure V)ᶜ := ⟨trivial, not_not.2 (subset_closure hx₀V)⟩
     obtain ⟨y₀, hy₀C, hy₀cl⟩ := connectedComponentIn_diff_inter_closure_nonempty
       isPreconnected_univ isCompact_univ hU_open hU_ne hx₀_mem
-    have hdiff : (univ : Set X) \ (closure V)ᶜ = closure V := by ext z; simp
+    have hdiff : (univ : Set X) \ (closure V)ᶜ = closure V := by ext z; simp only [
+        _root_.sdiff_compl, subset_univ, inf_of_le_right]
     rw [hdiff] at hy₀C
     refine ⟨y₀, hy₀C, fun heq ↦ ?_⟩
     subst heq
@@ -1164,7 +1171,8 @@ private theorem locallyCompact_boundary_bumping_nondegenerate
       ⟨trivial, not_not.2 ⟨x₀, subset_closure hx₀V, rfl⟩⟩
     obtain ⟨z, hzC, hzcl⟩ := connectedComponentIn_diff_inter_closure_nonempty
       isPreconnected_univ isCompact_univ hU_open hU_ne hx₀_mem
-    have hdiff : (univ : Set (OnePoint X)) \ KVᶜ = KV := by ext w; simp
+    have hdiff : (univ : Set (OnePoint X)) \ KVᶜ = KV := by ext w; simp only [_root_.sdiff_compl,
+        subset_univ, inf_of_le_right]
     rw [hdiff] at hzC
     have hzKV : z ∈ KV := connectedComponentIn_subset KV (OnePoint.some x₀) hzC
     obtain ⟨y₀, hy₀V, rfl⟩ := hzKV
@@ -1381,7 +1389,8 @@ theorem connected_locallyCompact_polish_cdh_locallyConnected
   have hNinv_nhds : (fun g : G ↦ homeoOfHomeoSub g x₀) '' (Inv.inv '' N) ∈ 𝓝 x₀ := by
     refine effros_nhds_of_transitive (fun g x ↦ homeoOfHomeoSub g x) hact_cont
       homeoOfHomeoSub_one homeoOfHomeoSub_mul htrans x₀ ?_ ⟨1, hN1, inv_one⟩
-    have : Inv.inv '' N = Inv.inv ⁻¹' N := by ext g; simp
+    have : Inv.inv '' N = Inv.inv ⁻¹' N := by ext g; simp only [image_inv_eq_inv, Set.mem_inv,
+        inv_preimage]
     rw [this]
     exact hNo.preimage continuous_inv
   have hW_nhds : V₀ ∩ interior ((fun g : G ↦ homeoOfHomeoSub g x₀) '' (Inv.inv '' N)) ∈ 𝓝 x₀ :=
@@ -1439,12 +1448,12 @@ theorem connected_locallyCompact_polish_cdh_locallyConnected
     rw [not_nonempty_iff_eq_empty] at hemp
     have : x₀ ∈ (⋃ h ∈ hs_set, h '' W₀) := by rw [hs_cov, hcov_all]; trivial
     rw [hemp] at this
-    simp at this
+    simp only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this
   obtain ⟨hseq, hhseq_range⟩ := hs_cnt.exists_eq_range hs_ne
   have hhseq_cov : (⋃ k : ℕ, hseq k '' W₀) = univ := by
     rw [← hcov_all, ← hs_cov, hhseq_range]
     ext z
-    simp
+    simp only [mem_iUnion, mem_image, mem_range, iUnion_exists, iUnion_iUnion_eq']
   -- Build `D₁` containing `x₀` and points `z n ≠ x₀` in arbitrarily small local components of `x₀`.
   obtain ⟨w₀, hw₀ne⟩ := exists_ne x₀
   have hex_zn : ∀ n : ℕ, ∃ z : X, z ≠ x₀ ∧
@@ -1634,12 +1643,13 @@ private theorem isPreconnected_compl_singleton_circle (θ : Circle) :
     · rintro ⟨w, hw, rfl⟩ heq
       apply hw
       change (-θ) * w = θ at heq
-      have h1 : (-θ) * w = (-θ) * (-1 : Circle) := by simpa using heq
+      have h1 : (-θ) * w = (-θ) * (-1 : Circle) := by simpa only [neg_mul, mul_neg, mul_one,
+          neg_neg] using heq
       exact mul_left_cancel h1
     · intro hz
       refine ⟨(-θ)⁻¹ * z, fun heq ↦ hz ?_, by change (-θ) * ((-θ)⁻¹ * z) = z; simp⟩
       have h1 : (-θ) * ((-θ)⁻¹ * z) = (-θ) * (-1 : Circle) := congrArg (fun u ↦ (-θ) * u) heq
-      simpa using h1
+      simpa only [inv_neg, neg_mul, mul_neg, mul_inv_cancel_left, neg_neg, mul_one] using h1
   rw [← himg]
   exact ⟨hbase_ne.image mul, hbase_conn.image mul mul.continuous.continuousOn⟩
 
@@ -2837,7 +2847,7 @@ private theorem isMeager_closure_sdiff_of_comeager_nbhd
     constructor
     · rintro ⟨r, hr, rfl⟩; exact (hO_inv h r).2 hr
     · intro hq
-      exact ⟨(offDiagMap h).symm q, (hO_inv h _).1 (by simp [hq]),
+      exact ⟨(offDiagMap h).symm q, (hO_inv h _).1 (by simp only [Homeomorph.apply_symm_apply, hq]),
         (offDiagMap h).apply_symm_apply q⟩
   let W : Set (OffDiag X) := ⋃ h : X ≃ₜ X, (offDiagMap h) '' M
   have hWo : IsOpen W := isOpen_iUnion fun h ↦ (offDiagMap h).isOpenMap M hMo
@@ -2884,13 +2894,14 @@ private theorem isMeager_closure_sdiff_of_comeager_nbhd
       rw [hs_cov]
       exact mem_iUnion.2 ⟨Homeomorph.refl X, y₀, hy₀M, Subtype.ext rfl⟩
     rw [hemp] at this
-    simp at this
+    simp only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this
   obtain ⟨hseq, hhseq_range⟩ := hs_cnt.exists_eq_range hs_ne
   have hW_eq : W = ⋃ i : ℕ, (offDiagMap (hseq i)) '' M := by
     change (⋃ h : X ≃ₜ X, _) = _
     rw [← hs_cov, hhseq_range]
     ext z
-    simp
+    simp only [mem_range, iUnion_exists, iUnion_iUnion_eq', mem_iUnion, mem_image, Subtype.exists,
+        ne_eq, Prod.exists]
   have hcl_diff_nd : interior (closure (closure O \ W)) = ∅ := by
     rw [(isClosed_closure.sdiff hWo).closure_eq, eq_empty_iff_forall_notMem]
     intro z hz
@@ -3060,10 +3071,10 @@ theorem connected_locallyCompact_polish_cdh_bihomogeneous
     refine ⟨(homeoOfHomeoSub g₁).symm.trans (homeoOfHomeoSub g₂), ?_, ?_⟩
     · have h1x : homeoOfHomeoSub g₁ y₀.val.1 = x := congrArg (fun p : OffDiag X ↦ p.val.1) hg₁
       have h2x : homeoOfHomeoSub g₂ y₀.val.1 = y := congrArg (fun p : OffDiag X ↦ p.val.1) hg₂
-      simp [← h1x, h2x]
+      simp only [← h1x, ne_eq, Homeomorph.trans_apply, Homeomorph.symm_apply_apply, h2x]
     · have h1y : homeoOfHomeoSub g₁ y₀.val.2 = y := congrArg (fun p : OffDiag X ↦ p.val.2) hg₁
       have h2y : homeoOfHomeoSub g₂ y₀.val.2 = x := congrArg (fun p : OffDiag X ↦ p.val.2) hg₂
-      simp [← h1y, h2y]
+      simp only [← h1y, ne_eq, Homeomorph.trans_apply, Homeomorph.symm_apply_apply, h2y]
 
 end UngarBihomogeneous
 

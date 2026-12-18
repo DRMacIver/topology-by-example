@@ -117,7 +117,7 @@ private theorem star [FullyT4Space X] : RefinesClosures X := by
   classical
   intro ι U ho hc x
   obtain ⟨V,hv,hcov,hstar⟩ := FullyT4Space.pointStar_refinement (range U)
-    (by rintro _ ⟨i,rfl⟩; exact ho i) (by simpa using hc)
+    (by rintro _ ⟨i,rfl⟩; exact ho i) (by simpa only [sUnion_range] using hc)
   obtain ⟨W,hw,hcov',hstar'⟩ := FullyT4Space.pointStar_refinement V hv hcov
   obtain ⟨B,hb,hx⟩ := mem_sUnion.mp (hcov'.symm ▸ mem_univ x : x ∈ ⋃₀ W)
   obtain ⟨_,⟨i,rfl⟩,hi⟩ := hstar x
@@ -1138,10 +1138,10 @@ private theorem fixedPointProperty_of_connected_Icc {X : Type*} [TopologicalSpac
   obtain ⟨x₁, hx₁⟩ := hsurj ⟨1, zero_le_one, le_rfl⟩
   have hg0 : 0 ≤ g x₀ := by
     have : (val x₀).val = 0 := congrArg Subtype.val hx₀
-    dsimp [g]; rw [this, sub_zero]; exact (val (f x₀)).property.1
+    dsimp only [g]; rw [this, sub_zero]; exact (val (f x₀)).property.1
   have hg1 : g x₁ ≤ 0 := by
     have : (val x₁).val = 1 := congrArg Subtype.val hx₁
-    dsimp [g]; rw [this]; linarith [(val (f x₁)).property.2]
+    dsimp only [g]; rw [this]; linarith [(val (f x₁)).property.2]
   have h0_mem : (0 : ℝ) ∈ g '' Set.univ := by
     have hpre : IsPreconnected (g '' Set.univ) := isPreconnected_univ.image g hg.continuousOn
     exact hpre.Icc_subset ⟨x₁, mem_univ _, rfl⟩ ⟨x₀, mem_univ _, rfl⟩ ⟨hg1, hg0⟩
@@ -1234,7 +1234,7 @@ private instance instConnectedSpaceRRI : ConnectedSpace RRI := by
   rw [Set.not_nonempty_iff_eq_empty] at hdisj
   have hdisj' : Disjoint U V := by
     rw [Set.disjoint_iff_inter_eq_empty]
-    simpa using hdisj
+    simpa only [subset_univ, inf_of_le_right] using hdisj
   have hVeq : V = Uᶜ := by
     ext x
     constructor
@@ -1321,7 +1321,7 @@ private theorem not_baireSpace_rri : ¬ BaireSpace RRI := by
   have hdense : Dense (⋂ q : ℚ, U q) := dense_iInter_of_isOpen hUo hUd
   have hne : (ratSet ∩ ⋂ q : ℚ, U q).Nonempty :=
     dense_iff_inter_open.1 hdense ratSet rri_isOpen_ratSet
-      ⟨⟨⟨0, le_rfl, zero_le_one⟩⟩, ⟨0, by simp⟩⟩
+      ⟨⟨⟨0, le_rfl, zero_le_one⟩⟩, ⟨0, by simp only [Rat.cast_zero]⟩⟩
   obtain ⟨x, ⟨q, hq⟩, hxU⟩ := hne
   exact (mem_iInter.1 hxU q) hq.symm
 
@@ -1343,7 +1343,7 @@ private theorem not_countablyParacompactSpace_rri : ¬ CountablyParacompactSpace
     ext x
     simp only [mem_sUnion, 𝒰, mem_range, mem_univ, iff_true]
     by_cases h0 : x.val.val = 0
-    · exact ⟨U 0, ⟨0, rfl⟩, ⟨0, by simp [h0]⟩⟩
+    · exact ⟨U 0, ⟨0, rfl⟩, ⟨0, by simp only [Rat.cast_zero, h0]⟩⟩
     · have hpos : 0 < x.val.val := lt_of_le_of_ne x.val.property.1 (Ne.symm h0)
       obtain ⟨k, hk⟩ := exists_nat_gt (1 / x.val.val)
       refine ⟨U (k + 1), ⟨k + 1, rfl⟩, ?_⟩
@@ -1498,7 +1498,7 @@ private instance instConnectedSpaceCI : ConnectedSpace CI := by
   by_contra hdisj
   rw [Set.not_nonempty_iff_eq_empty] at hdisj
   have hdisj' : Disjoint U V := by
-    rw [Set.disjoint_iff_inter_eq_empty]; simpa using hdisj
+    rw [Set.disjoint_iff_inter_eq_empty]; simpa only [subset_univ, inf_of_le_right] using hdisj
   have hVeq : V = Uᶜ := by
     ext x
     constructor

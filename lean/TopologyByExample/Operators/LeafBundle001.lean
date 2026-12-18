@@ -147,7 +147,7 @@ theorem cardinalityAtMostTwoToContinuum_of_injective {X : Type u} {Y : Type v}
   have h3 := h1.trans h2
   rw [Cardinal.lift_power, Cardinal.lift_ofNat, Cardinal.lift_continuum] at h3
   have h4 : Cardinal.lift.{v} #X ≤ Cardinal.lift.{v} ((2 : Cardinal.{u}) ^ 𝔠) := by
-    simpa [Cardinal.lift_power, Cardinal.lift_ofNat, Cardinal.lift_continuum] using h3
+    simpa only [lift_power, lift_ofNat, lift_continuum] using h3
   exact Cardinal.lift_le.1 h4
 
 /-- A disjoint sum has cardinality at most `2^𝔠` iff both summands do. -/
@@ -400,7 +400,8 @@ theorem uniqueSequentialLimitsSpace_of_coherent [T1Space X]
     have : T1Space (AlexandroffDuplicate X) := t1Space_iff.mpr inferInstance
     have hsat (A : Set (AlexandroffDuplicate X)) : IsSaturated A :=
       isSaturated_iff_forall_specLE.mpr fun a ha b hab ↦ by
-        have : a = b := by simpa [SpecLE] using hab
+        have : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+            IsClosed.closure_eq, mem_singleton_iff] using hab
         exact this ▸ ha
     let S := range (outer ∘ u)
     have hc := h.isCompact_inter _ _ h₁.isCompact_insert_range (hsat _)
@@ -672,7 +673,7 @@ theorem locallyInjectivelyPathConnectedSpace_of_duplicate
   have hinv_mem : ∀ p : W, fst p.val ∈ inner ⁻¹' W := fun p ↦ by
     obtain ⟨z, hz⟩ := hsub p.property
     have hp : p.val = inner z := hz.symm
-    simpa [hp] using p.property
+    simpa only [hp, fst_inner, mem_preimage] using p.property
   let e : (inner ⁻¹' W : Set X) ≃ₜ W :=
     { toFun := fun y ↦ ⟨inner y.val, y.property⟩
       invFun := fun p ↦ ⟨fst p.val, hinv_mem p⟩
@@ -681,7 +682,7 @@ theorem locallyInjectivelyPathConnectedSpace_of_duplicate
         ext
         obtain ⟨z, hz⟩ := hsub p.property
         have hp : p.val = inner z := hz.symm
-        simp [hp]
+        simp only [hp, fst_inner]
       continuous_toFun := (continuous_inner.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun := (continuous_fst.comp continuous_subtypeVal).subtype_mk hinv_mem }
   exact (Homeomorph.injectivelyPathConnectedSpace_iff e).mpr hWarc
@@ -706,7 +707,7 @@ theorem countablyTightSpace_iff :
       have h3 : fst '' C ⊆ inner ⁻¹' C := by
         rintro _ ⟨p, hpC, rfl⟩
         obtain ⟨z, _, rfl⟩ := hCA hpC
-        simpa using hpC
+        simpa only [fst_inner, mem_preimage] using hpC
       exact closure_mono h3 (h2 h1)
   · intro h
     classical
@@ -803,7 +804,7 @@ theorem countablyTightSpace_iff :
             fun y hy ↦ hseq_mono ?_ (hidx y hy)⟩
           have hle := Finset.le_sup (f := fun y ↦ if hy : y ∈ F' then idx y hy else 0)
             (hF'fin.mem_toFinset.mpr hy)
-          simpa [hy] using hle
+          simpa only [ge_iff_le, hy, ↓reduceDIte] using hle
         obtain ⟨n, hF'n⟩ := hF'ex
         have hDF'sub : D F' ⊆ C := by
           refine Subset.trans ?_ (subset_iUnion seq (n + 1))
@@ -1048,7 +1049,7 @@ theorem totallyPathDisconnectedSpace_iff :
     refine ⟨fun p q hpq ↦ ?_⟩
     obtain ⟨γ⟩ := hpq
     have hC : IsPreconnected (range γ) := by
-      simpa [image_univ] using isPreconnected_univ.image γ γ.continuous.continuousOn
+      simpa only [image_univ] using isPreconnected_univ.image γ γ.continuous.continuousOn
     induction p using induction with
     | outer x =>
       have hsub : range γ ⊆ {outer x} :=
@@ -1193,7 +1194,7 @@ theorem not_extremallyDisconnected_cofiniteNat :
         simp only [Equiv.symm_apply_apply] at this
         omega)
       (fun k ⟨m, hm⟩ ↦ by
-        have : 2 * k + 1 = m + m := by simpa using hm
+        have : 2 * k + 1 = m + m := by simpa only [Equiv.symm_apply_apply] using hm
         omega)
   obtain ⟨n, hnOdd, hnNot⟩ := (hOddInf.sdiff (hVfin.union hF)).nonempty
   have hnV : n ∈ V := by_contra fun hnv ↦ hnNot (Or.inl hnv)
@@ -1274,7 +1275,8 @@ theorem semiregularSpace_indiscreteIrrationalExtension :
   have hDcdense : Dense Dᶜ := by
     have : Dᶜ = range (Rat.cast : ℚ → ℝ) := by
       ext x
-      simp [D, Irrational]
+      simp only [Irrational, mem_range, not_exists, mem_compl_iff, mem_ofPred_eq, not_forall,
+          Decidable.not_not, D]
     rw [this]
     exact Rat.denseRange_cast
   have hinf_dense : ∀ {S : Set ℝ}, Dense S → ∀ {a b : ℝ}, a < b → (S ∩ Ioo a b).Infinite := by
@@ -1616,8 +1618,8 @@ private theorem lub_pi {D : Set (∀ i, Z i)} {s : ∀ i, Z i} :
       by_cases hji : j = i
       · subst j
         simpa using hz (x i) ⟨x, hx, rfl⟩
-      simpa [hji] using le_pi.mp (h.1 x hx) j
-    simpa using le_pi.mp hu i
+      simpa only [ne_eq, hji, not_false_eq_true, Function.update_of_ne] using le_pi.mp (h.1 x hx) j
+    simpa only [Function.update_self] using le_pi.mp hu i
   intro h
   refine ⟨fun x hx ↦ le_pi.mpr fun i ↦ (h i).1 _ ⟨x, hx, rfl⟩, fun z hz ↦ le_pi.mpr fun i ↦ ?_⟩
   apply (h i).2
@@ -1671,7 +1673,7 @@ private theorem fresh {x : ℕ → X} {U : Set (ℕ → X)} (ho : IsOpen U) (hu 
   obtain ⟨n, hn⟩ := I.finite_toSet.exists_notMem
   refine ⟨n, fun y ↦ hsub fun i hi ↦ ?_⟩
   have : i ≠ n := by rintro rfl; exact hn hi
-  simpa [this] using (hv i hi).2
+  simpa only [ne_eq, this, not_false_eq_true, Function.update_of_ne] using (hv i hi).2
 
 /-- Local closedness of points in a countable power is equivalent to T₁ of the factor. -/
 theorem tdSpace_countablePower_iff : TDSpace (ℕ → X) ↔ T1Space X := by
@@ -1685,12 +1687,12 @@ theorem tdSpace_countablePower_iff : TDSpace (ℕ → X) ↔ T1Space X := by
     apply specializes_pi.mpr
     intro i
     by_cases hi : i = n
-    · subst i; simpa [f] using hxy
-    simpa [hi] using specializes_refl (f i)
+    · subst i; simpa only [Function.update_self] using hxy
+    simpa only [ne_eq, hi, not_false_eq_true, Function.update_of_ne] using specializes_refl (f i)
   have heq : Function.update f n y = f := show Function.update f n y ∈ ({f} : Set (ℕ → X)) by
     rw [he]
     exact ⟨hn _, hspec.mem_closed hc hf.2⟩
-  simpa [f] using congrFun heq.symm n
+  simpa only [Function.update_self] using congrFun heq.symm n
 
 private theorem open_of_scott_power [ScottTopologySpace (ℕ → X)] {U : Set X}
     (h : IsScottOpenSpec U) : IsOpen U := by
@@ -1799,7 +1801,7 @@ private theorem principal_box [CompactSpace X] [UltraconnectedSpace X] (strong :
   · intro h
     rw [he]
     exact isOpen_set_pi I.finite_toSet fun i hi ↦ by
-      simpa [y, show i ∈ I from hi] using ha'' i hi h
+      simpa only [show i ∈ I from hi, ↓reduceDIte, y] using ha'' i hi h
 
 private theorem least_of_cPower (h : CSpace (ℕ → X)) [Nonempty X] :
     ∃ b : X, ∀ x : X, x ⤳ b := by
@@ -1808,7 +1810,8 @@ private theorem least_of_cPower (h : CSpace (ℕ → X)) [Nonempty X] :
   obtain ⟨n, hn⟩ := fresh isOpen_interior hy
   refine ⟨y n, fun x ↦ ?_⟩
   have hh := sat_pi.mp (interior_subset (hn x)) n
-  simpa [saturation_singleton_eq, specLE_iff_specializes] using hh
+  simpa only [saturation_singleton_eq, specLE_iff_specializes, Function.update_self,
+      mem_ofPred_eq] using hh
 
 private theorem compact_ultra_of_cPower (h : CSpace (ℕ → X)) :
     CompactSpace X ∧ UltraconnectedSpace X := by
@@ -1831,8 +1834,9 @@ private theorem proj_sat (y : ℕ → X) :
   intro z hz
   refine ⟨Function.update y 0 z, sat_pi.mpr fun i ↦ ?_, by simp⟩
   by_cases hi : i = 0
-  · subst i; simpa using hz
-  simpa [hi] using mem_saturation_singleton (y i)
+  · subst i; simpa only [Function.update_self] using hz
+  simpa only [ne_eq, hi, not_false_eq_true,
+      Function.update_of_ne] using mem_saturation_singleton (y i)
 
 /-- Countable powers with a base of open principal upper sets. -/
 theorem bSpace_countablePower_iff :
@@ -1963,7 +1967,8 @@ private theorem pullback_cozero {f : X → ℝ} (hf : Continuous f) {A : Set (�
     (ha : IsOpen A) : ∃ g : C((ℕ → X), ℝ), {x | g x ≠ 0} = (fun x ↦ f ∘ x) ⁻¹' A := by
   rcases Aᶜ.eq_empty_or_nonempty with he | hn
   · refine ⟨⟨fun _ ↦ 1, continuous_const⟩, ?_⟩
-    simp [compl_empty_iff.mp he]
+    simp only [ContinuousMap.coe_mk, ne_eq, one_ne_zero, not_false_eq_true, ofPred_true,
+        compl_empty_iff.mp he, preimage_univ]
   have h : Continuous (fun x : ℕ → X ↦ f ∘ x) :=
     continuous_pi fun i ↦ hf.comp (continuous_apply i)
   let : MetricSpace (ℕ → ℝ) := metrizableSpaceMetric (ℕ → ℝ)
@@ -2058,8 +2063,8 @@ private theorem open_of_scott_cPower [CSpace X] [FirstCountableTopology X]
       apply le_pi.mpr
       intro i
       have ht (k) : SpecLE (a i k) (x i) := by
-        simpa [saturation_singleton_eq] using mem_of_mem_nhds (ha' i k)
-      dsimp [z]
+        simpa only [saturation_singleton_eq, mem_ofPred_eq] using mem_of_mem_nhds (ha' i k)
+      dsimp only [z]
       split
       · exact ht _
       exact (hb i).trans (ht _)
@@ -2078,7 +2083,7 @@ private theorem open_of_scott_cPower [CSpace X] [FirstCountableTopology X]
   apply isSaturated_iff_forall_specLE.mp h.1 _ hz
   apply le_pi.mpr
   intro i
-  dsimp [z]
+  dsimp only [z]
   split
   · exact hy' n i ‹_›
   exact hb' i n (by omega)
@@ -2123,8 +2128,8 @@ private theorem scott_update {U : Set (ℕ → X)} (h : IsScottOpenSpec U)
   rw [image_image]
   by_cases hj : j = i
   · subst j
-    simpa using hs
-  simpa [hj] using const_lub hn (x j)
+    simpa only [Function.update_self, image_id'] using hs
+  simpa only [ne_eq, hj, not_false_eq_true, Function.update_of_ne] using const_lub hn (x j)
 
 private theorem scott_update_section [CoreCompactSpace X] [ScottTopologySpace X]
     {U : Set (ℕ → X)} (h : IsScottOpenSpec U) (i : ℕ) (V : Set X) :
@@ -2140,8 +2145,8 @@ private theorem scott_update_section [CoreCompactSpace X] [ScottTopologySpace X]
     rw [image_image]
     by_cases hj : j = i
     · subst j
-      simpa using const_lub hn a
-    simpa [hj] using lub_pi.mp hs j
+      simpa only [Function.update_self] using const_lub hn a
+    simpa only [ne_eq, hj, not_false_eq_true, Function.update_of_ne] using lub_pi.mp hs j
 
 private def pad (b : X) (n : ℕ) (x : ℕ → X) (i : ℕ) := if i < n then x i else b
 
@@ -2149,15 +2154,18 @@ private theorem open_pad [CoreCompactSpace X] [ScottTopologySpace X] (b : X) (n 
     {U : Set (ℕ → X)} (h : IsScottOpenSpec U) : IsOpen (pad b n ⁻¹' U) := by
   induction n generalizing U with
   | zero =>
-    have eq (x : ℕ → X) : pad b 0 x = fun _ ↦ b := by ext i; simp [pad]
+    have eq (x : ℕ → X) : pad b 0 x = fun _ ↦ b := by ext i; simp only [pad, not_lt_zero,
+        ↓reduceIte]
     simp only [show pad b 0 = fun _ _ ↦ b from funext eq]
     by_cases he : (fun _ : ℕ ↦ b) ∈ U <;> simp [preimage, he]
   | succ n ih =>
     have he (x : ℕ → X) : pad b (n + 1) x = Function.update (pad b n x) n (x n) := by
       ext i
       by_cases hi : i = n
-      · subst i; simp [pad]
-      simp [pad, hi, le_iff_lt_or_eq]
+      · subst i; simp only [pad, lt_add_iff_pos_right, Order.lt_one_iff, ↓reduceIte,
+          Function.update_self]
+      simp only [pad, Order.lt_add_one_iff, le_iff_lt_or_eq, hi, or_false, ne_eq,
+          not_false_eq_true, Function.update_of_ne]
     apply isOpen_iff_mem_nhds.mpr
     intro x hx
     let f : X → ℕ → X := Function.update (pad b n x) n
@@ -2189,7 +2197,7 @@ theorem scott_countablePower_of_coreCompact (h : ScottTopologySpace X)
     have hmono {m n} (hmn : m ≤ n) : SpecLE (z m) (z n) := by
       apply le_pi.mpr
       intro i
-      dsimp [z, pad]
+      dsimp only [pad, z]
       split_ifs
       · exact specLE_refl _
       · omega

@@ -112,7 +112,8 @@ def nbhd (S : Set ℝ) (p : ℝ × ℝ) (r : ℝ) : Set (ℝ × ℝ) := disc p r
 /-- The centre lies in its disc of positive radius. -/
 theorem mem_disc_self (p : ℝ × ℝ) {r : ℝ} (hr : 0 < r) : p ∈ disc p r := by
   have : 0 < r ^ 2 := by positivity
-  simpa [disc] using this
+  simpa only [disc, mem_ofPred_eq, sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow, add_zero, gt_iff_lt] using this
 
 /-- The centre lies in its basic neighbourhoods. -/
 theorem mem_nbhd_self (hS0 : (0 : ℝ) ∉ S) (p : ℝ × ℝ) {r : ℝ} (hr : 0 < r) : p ∈ nbhd S p r :=
@@ -330,8 +331,8 @@ theorem joinedIn_segment {F : Set (DeletedDiscPlane S)} {q q' : ℝ × ℝ} (h :
     JoinedIn F (ofPlane q) (ofPlane q') := by
   refine JoinedIn.ofLine (f := line q (q' - q))
     (continuous_line hS0 hS q (sub_ne_zero.2 h.symm)).continuousOn ?_ ?_ ?_
-  · simp [line]
-  · simp [line]
+  · simp only [line, zero_smul, add_zero]
+  · simp only [line, one_smul, add_sub_cancel]
   · rintro _ ⟨t, ht, rfl⟩
     exact hF t ht
 
@@ -378,7 +379,7 @@ theorem isPathConnected_nbhd (p : ℝ × ℝ) {r : ℝ} (hr : 0 < r) :
     have hh2 : h ≤ (r ^ 2 - (z.1 - p.1) ^ 2) / 2 := min_le_right _ _
     have hsq : (z.1 - p.1) ^ 2 + h ^ 2 < r ^ 2 := by nlinarith
     set z' : ℝ × ℝ := (z.1, z.2 + h)
-    have hz'2 : z'.2 ≠ p.2 := by simp [z', hz2, hh.ne']
+    have hz'2 : z'.2 ≠ p.2 := by simp only [hz2, ne_eq, add_eq_left, hh.ne', not_false_eq_true, z']
     have hz' : z' ∈ disc p r := by
       simp only [disc, mem_ofPred_eq, z', hz2, add_sub_cancel_left]
       exact hsq
@@ -429,11 +430,12 @@ theorem subset_closure_nbhd (p : ℝ × ℝ) (r : ℝ) :
   have hmem : (fun t : ℝ ↦ z + t • ((0 : ℝ), (1 : ℝ))) ⁻¹' disc p r ∈ 𝓝 (0 : ℝ) :=
     ((isOpen_disc p r).preimage (by fun_prop)).mem_nhds
       (by simp only [mem_preimage, zero_smul, add_zero]; exact hz)
-  have hz0 : line (S := S) z (0, 1) 0 = ofPlane z := by simp [line]
+  have hz0 : line (S := S) z (0, 1) 0 = ofPlane z := by simp only [line, zero_smul, add_zero]
   have hin : ∀ t : ℝ, t ≠ 0 → (z + t • ((0 : ℝ), (1 : ℝ))) ∈ disc p r →
       (z + t • ((0 : ℝ), (1 : ℝ))).2 ≠ p.2 → line (S := S) z (0, 1) t ∈ ofPlane '' nbhd S p r :=
     fun t _ hd hne ↦ ⟨_, ⟨hd, notMem_deleted_of_ne hne⟩, rfl⟩
-  have h2 : ∀ t : ℝ, (z + t • ((0 : ℝ), (1 : ℝ))).2 = z.2 + t := fun t ↦ by simp
+  have h2 : ∀ t : ℝ, (z + t • ((0 : ℝ), (1 : ℝ))).2 = z.2 + t := fun t ↦ by simp only [
+      Prod.smul_mk, smul_eq_mul, mul_zero, mul_one, Prod.snd_add]
   rcases le_or_gt p.2 z.2 with hle | hlt
   · rw [← hz0]
     refine mem_closure_of_tendsto ((hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi 0))) ?_
@@ -572,7 +574,7 @@ def ofPlane (q : ℝ × ℝ) : HalfDisc := ⟨(q.1, max q.2 0), le_max_right _ _
 
 /-- `ofPlane` is a right inverse of `toPlane` on the closed upper half-plane. -/
 theorem toPlane_ofPlane {q : ℝ × ℝ} (hq : 0 ≤ q.2) : toPlane (ofPlane q) = q := by
-  simp [toPlane, ofPlane, max_eq_left hq]
+  simp only [toPlane, ofPlane, max_eq_left hq, Prod.mk.eta]
 
 /-- `ofPlane` is a left inverse of `toPlane`. -/
 @[simp]
@@ -731,7 +733,8 @@ theorem isOpen_compl_axis : IsOpen axisᶜ := by
   convert isOpen_preimage_toPlane (isOpen_lt continuous_const continuous_snd)
     fun (q : ℝ × ℝ) (hq : 0 < q.2) ↦ hq using 1
   ext p
-  simp [axis, lt_iff_le_and_ne, p.snd_nonneg, eq_comm]
+  simp only [axis, eq_comm, mem_compl_iff, mem_ofPred_eq, lt_iff_le_and_ne, ne_eq,
+      preimage_ofPred_eq, p.snd_nonneg, true_and]
 
 /-- The `x`-axis is closed. -/
 theorem isClosed_axis : IsClosed axis := isOpen_compl_iff.1 isOpen_compl_axis
@@ -758,7 +761,7 @@ theorem continuousAt_ofPlane {q : ℝ × ℝ} (hq : 0 < q.2) : ContinuousAt ofPl
   have h : (ofPlane q).toPlane.2 ≠ 0 := by rw [toPlane_ofPlane hq.le]; exact hq.ne'
   rw [ContinuousAt, nhds_of_ne_zero h, tendsto_comap_iff, toPlane_ofPlane hq.le]
   have hc : Continuous fun q : ℝ × ℝ ↦ (q.1, max q.2 0) := by fun_prop
-  simpa [Function.comp_def, toPlane, ofPlane, max_eq_left hq.le] using hc.tendsto q
+  simpa only [comp_def, toPlane, ofPlane, max_eq_left hq.le, Prod.mk.eta] using hc.tendsto q
 
 /-- The half-disc space is Hausdorff, since its topology is finer than the Euclidean one. -/
 instance t2Space : T2Space HalfDisc :=
@@ -812,7 +815,8 @@ theorem range_ofUpper : range ofUpper = axisᶜ := by
   ext p
   constructor
   · rintro ⟨q, rfl⟩
-    simp [axis, q.property.ne']
+    simp only [axis, mem_compl_iff, mem_ofPred_eq, toPlane_ofUpper, q.property.ne',
+        not_false_eq_true]
   · intro hp
     exact ⟨⟨p.toPlane, lt_of_le_of_ne p.snd_nonneg (Ne.symm hp)⟩, by simp [ofUpper]⟩
 
@@ -843,7 +847,9 @@ theorem denseRange_ofUpper : DenseRange ofUpper := by
     refine (mem_closure_iff_nhds_basis' (hasBasis_nhds_axisPt x)).2 fun r hr ↦ ?_
     refine ⟨ofPlane (x, r / 2), Or.inr (ofPlane_mem_disc (half_pos hr) (by linarith)), ?_⟩
     rw [range_ofUpper]
-    simp [axis, toPlane_ofPlane (show 0 ≤ (x, r / 2).2 from (half_pos hr).le), hr.ne']
+    simp only [axis, mem_compl_iff, mem_ofPred_eq,
+        toPlane_ofPlane (show 0 ≤ (x, r / 2).2 from (half_pos hr).le), div_eq_zero_iff, hr.ne',
+        OfNat.ofNat_ne_zero, or_self, not_false_eq_true]
   · exact subset_closure (range_ofUpper ▸ hp)
 
 /-! ### Separability and first countability -/
@@ -887,7 +893,7 @@ theorem starConvex_planeDisc (x : ℝ) {r : ℝ} (hr : 0 < r) :
   · rcases ha.eq_or_lt with h | h
     · have : b = 1 := by linarith
       subst this
-      simpa using hq2
+      simpa only [sub_self, zero_mul, one_mul, zero_add, gt_iff_lt] using hq2
     · exact add_pos_of_pos_of_nonneg (mul_pos h (half_pos hr)) (mul_nonneg hb hq2.le)
 
 /-- Every half-disc of positive radius is path connected. -/
@@ -912,7 +918,7 @@ theorem isPathConnected_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
   · let γ : Path (axisPt x) (ofPlane (x, r / 2)) :=
       { toFun := fun t ↦ ofPlane (x, r / 2 * t)
         continuous_toFun := (continuous_ofPlane_vertical x).comp (by fun_prop)
-        source' := by simp [axisPt]
+        source' := by simp only [Icc.coe_zero, mul_zero, axisPt]
         target' := by simp }
     refine JoinedIn.symm ⟨γ, fun t ↦ ?_⟩
     change ofPlane (x, r / 2 * (t : ℝ)) ∈ insert (axisPt x) (disc x r)
@@ -931,7 +937,7 @@ theorem isPathConnected_compl_axis : IsPathConnected (ofPlane '' {q : ℝ × ℝ
     simp only [mem_ofPred_eq, Prod.snd_add, Prod.smul_snd, smul_eq_mul] at ha hb ⊢
     rcases hs.eq_or_lt with rfl | hs
     · simp only [zero_add] at hst
-      simp [hst, hb]
+      simp only [zero_mul, hst, one_mul, zero_add, hb]
     · positivity
   exact (hconv.isPathConnected ⟨(0, 1), by simp⟩).image' (continuousOn_ofPlane fun _ h ↦ h)
 
@@ -1031,7 +1037,7 @@ theorem cardinal_axis : #axis = 𝔠 := by
   · rintro ⟨p, hp⟩
     exact Subtype.ext (eq_axisPt hp).symm
   · intro x
-    simp
+    simp only [toPlane_axisPt]
 
 /-- **The `x`-axis is a closed discrete subset of cardinality `𝔠`.** -/
 theorem isClosed_discreteTopology_mk_axis : IsClosed axis ∧ DiscreteTopology axis ∧ #axis = 𝔠 :=

@@ -11,6 +11,8 @@ public import TopologyByExample.Forcing.Layer037
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Theorems.BabelCubeRefinement
+public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # Newly admitted frontier questions
@@ -129,5 +131,29 @@ def BabelCubeSingleFactorCharacterisation : Prop :=
       TopologyByExample.BabelCubeRefinement.DependsOnSingleFiniteFactor X →
       TopologyByExample.FinitePoset.Refinement.AllFactors X →
       Nonempty (X ≃ₜ TopologyByExample.BabelCube)
+
+/-- Uniquely homogeneous biconnected space without a dispersion point [Topology by Example, Lipham
+spaces study (biconnected T1 spaces without a dispersion point); Type A (ZFC)]. Does there exist a
+nondegenerate T1 biconnected space without a dispersion point that is uniquely homogeneous, that
+is, in which for any two points x and y exactly one homeomorphism carries x to y? -/
+def LiphamUniquelyHomogeneous : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X), T1Space X ∧ Nontrivial X ∧
+    TopologyByExample.BiconnectedSpace X ∧ ¬TopologyByExample.HasDispersionPoint X ∧
+    TopologyByExample.UniquelyHomogeneousSpace X
+
+/-- Biconnected Hausdorff Boolean topological group [Topology by Example, Lipham spaces study
+(uniquely homogeneous examples); Type A (ZFC)]. Does there exist a nontrivial Hausdorff
+topological group of exponent 2 (a Boolean group) that is biconnected? -/
+def BiconnectedBooleanGroup : Prop :=
+  ∃ (G : Type) (_ : TopologicalSpace G) (_ : AddCommGroup G), IsTopologicalAddGroup G ∧
+    T2Space G ∧ Nontrivial G ∧ TopologyByExample.BiconnectedSpace G ∧ ∀ x : G, x + x = 0
+
+/-- Countably compact Hausdorff biconnected space without a dispersion point [Topology by Example,
+Lipham spaces study (compactness-type properties); Type A (ZFC)]. Does there exist a nondegenerate
+countably compact Hausdorff biconnected space without a dispersion point? -/
+def LiphamCountablyCompactHausdorff : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X), T2Space X ∧ Nontrivial X ∧
+    TopologyByExample.BiconnectedSpace X ∧ ¬TopologyByExample.HasDispersionPoint X ∧
+    CountablyCompactSpace X
 
 end TopologyByExample.OpenProblems.FrontierMined

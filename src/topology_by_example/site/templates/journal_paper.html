@@ -12,6 +12,11 @@
 <p class="muted">
   {{ site.journal_inline(paper.display_byline, paper.id ~ " byline") }}
 </p>
+{% if paper.contributor_note %}
+<p class="muted">
+  {{ site.journal_inline(paper.contributor_note, paper.id ~ " contributors") }}
+</p>
+{% endif %}
 
 <section aria-labelledby="abstract-h">
   <h2 id="abstract-h">Abstract</h2>

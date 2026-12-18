@@ -78,7 +78,8 @@ private theorem opened {F : Y → Slot X} (h : Continuous F) : IsOpen (live F) :
       contradiction
     · rw [preimage_range]
       exact isOpen_univ
-  have e : live F = F ⁻¹' range full := by ext; simp [live, eq_comm]
+  have e : live F = F ⁻¹' range full := by ext; simp only [live, mem_ofPred_eq, mem_preimage,
+      mem_range, eq_comm]
   exact e.symm ▸ ho.preimage h
 
 private theorem get_cont (c : X) : ContinuousOn (get c) (range full) := by
@@ -90,7 +91,7 @@ private theorem get_cont (c : X) : ContinuousOn (get c) (range full) := by
   · rwa [preimage_image_eq _ (show Function.Injective (full : X → Slot X) from
       fun _ _ h ↦ Slot.full.inj h)]
   ext ⟨_, x, rfl⟩
-  simp [get]
+  simp only [mem_preimage, mem_image, full.injEq, exists_eq_right, domRestrict_apply, get]
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
 private theorem get_eq {F : Y → Slot X} (c : X) {x : Y} (hx : x ∈ live F) :
@@ -166,14 +167,14 @@ private theorem ramp_lo {a b t : I} (hab : a < b) (ht : t ≤ a) : ramp a b t = 
   have h : (t.val - a.val) / (b.val - a.val) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) (sub_nonneg.mpr hab.le)
   ext
-  simp [ramp, projIcc, h]
+  simp only [ramp, projIcc, min_le_iff, h, or_true, sup_of_le_left, Icc.mk_zero, Icc.coe_zero]
 
 private theorem ramp_hi {a b t : I} (hab : a < b) (ht : b ≤ t) : ramp a b t = 1 := by
   have h : 1 ≤ (t.val - a.val) / (b.val - a.val) :=
     (one_le_div (sub_pos.mpr (show a.val < b.val from hab))).mpr
       (sub_le_sub_right (show b.val ≤ t.val from ht) a.val)
   ext
-  simp [ramp, projIcc, min_eq_left h]
+  simp only [ramp, projIcc, min_eq_left h, zero_le_one, sup_of_le_right, Icc.mk_one, Icc.coe_one]
 
 section Build
 
@@ -223,7 +224,7 @@ private lemma extend_cells (s : Family c U n) {b : I} (A : ∀ j : Cell X n, Pie
     have hji : i = j := by
       have h := eq_of_not_disjoint_openCell (j := i) (i := j)
         (Set.not_disjoint_iff.mpr ⟨charMap j v, ⟨w.val, hw, heq⟩, ⟨v.val, hv, rfl⟩⟩)
-      simpa using h
+      simpa only [Sigma.mk.injEq, heq_eq_eq, true_and] using h
     subst i
     have hwv : w = v := Subtype.ext ((RelCWComplex.map n j).injOn
       (by rw [source_eq]; exact hw) (by rw [source_eq]; exact hv) heq)
@@ -523,7 +524,7 @@ private theorem first (hu : IsOpen U) (hc : c ∈ U) (j : Cell X n) {v₀ : Disk
     exact (mem_ball.mp (hsub hv').2).ne (mem_sphere.mp h)
   · intro v h t ht
     rw [eq v h]
-    simp [z, ramp_lo hb ht]
+    simp only [ramp_lo hb ht, Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero, z]
     rfl
   · intro v h
     rw [eq v h]
@@ -748,7 +749,8 @@ theorem exists_outer_base_of_isGδ {Y : Type*} [TopologicalSpace Y] [CompactSpac
       (fun z _ ↦ by
         by_cases hz : z ∈ C
         · exact mem_iUnion.mpr ⟨0, Or.inr (hCO hz)⟩
-        · obtain ⟨n, hn⟩ : ∃ n, z ∉ closure (V n).val := by simpa [C, mem_iInter] using hz
+        · obtain ⟨n, hn⟩ : ∃ n, z ∉ closure (V n).val := by simpa only [mem_iInter, not_forall,
+            C] using hz
           exact mem_iUnion.mpr ⟨n, Or.inl hn⟩)
       (Monotone.directed_le fun a b hab ↦
         union_subset_union_left _ (compl_subset_compl.mpr (hca hab)))
@@ -1083,7 +1085,7 @@ theorem closed_specialization [LocallyRelativelyCompactSpace X] [T0Space X] (a :
   obtain ⟨p, hp⟩ := (hasClosedPoint_of_compactSpace_t0Space
     (X := ↥(closure ({a} : Set X)))).exists_isClosed
   refine ⟨p.val, ?_, specializes_iff_mem_closure.mpr p.property⟩
-  simpa using isClosed_closure.isClosedEmbedding_subtypeVal.isClosedMap _ hp
+  simpa only [image_singleton] using isClosed_closure.isClosedEmbedding_subtypeVal.isClosedMap _ hp
 
 /-- Separate disjoint closed sets by their least open neighbourhoods. -/
 theorem normal_of_collectionwise_alexandrov [CollectionwiseHausdorffSpace X]
@@ -1106,8 +1108,8 @@ theorem normal_of_collectionwise_alexandrov [CollectionwiseHausdorffSpace X]
       · exact ⟨_, hq.isOpen_compl, by ext; simp [D]; grind⟩
       · exact ⟨_, hp.isOpen_compl, by ext; simp [D]; grind⟩
     obtain ⟨U, ho, hu, hu'⟩ := CollectionwiseHausdorffSpace.expand D (hp.union hq) hd
-    let i : D := ⟨p, by simp [D]⟩
-    let j : D := ⟨q, by simp [D]⟩
+    let i : D := ⟨p, by simp only [mem_insert_iff, mem_singleton_iff, true_or, D]⟩
+    let j : D := ⟨q, by simp only [mem_insert_iff, mem_singleton_iff, or_true, D]⟩
     exact disjoint_left.mp (hu' (show i ≠ j from fun e ↦ hn (congrArg Subtype.val e)))
       ((hza.trans hap).mem_open (ho i) (hu i)) ((hzb.trans hbq).mem_open (ho j) (hu j))
 
@@ -1179,8 +1181,8 @@ theorem CollectionwiseHausdorffSpace.t2Space [CollectionwiseHausdorffSpace X] [T
   t2 x y hxy := by
     have hf : ({x, y} : Set X).Finite := (finite_singleton y).insert x
     obtain ⟨U, ho, hu, hd⟩ := CollectionwiseHausdorffSpace.expand _ hf.isClosed hf.isDiscrete
-    let a : ↥({x, y} : Set X) := ⟨x, by simp⟩
-    let b : ↥({x, y} : Set X) := ⟨y, by simp⟩
+    let a : ↥({x, y} : Set X) := ⟨x, by simp only [mem_insert_iff, mem_singleton_iff, true_or]⟩
+    let b : ↥({x, y} : Set X) := ⟨y, by simp only [mem_insert_iff, mem_singleton_iff, or_true]⟩
     exact ⟨U a, U b, ho a, ho b, hu a, hu b, hd (fun h : a = b ↦ hxy (congrArg Subtype.val h))⟩
 
 /-- Countable compactness reduces disjoint expansion to finite sets. -/
@@ -1336,7 +1338,7 @@ theorem AnticompactSpace.hemicompact [h : AnticompactSpace X] [Countable X] :
   obtain ⟨f, hf⟩ := exists_surjective_nat (Finset X)
   refine ⟨fun n ↦ ↑(f n), fun n ↦ (f n).finite_toSet.isCompact, fun K hK ↦ ?_⟩
   obtain ⟨n, hn⟩ := hf (h.finite_of_isCompact K hK).toFinset
-  exact ⟨n, by simp [hn]⟩
+  exact ⟨n, by simp only [hn, Finite.coe_toFinset, Std.le_refl]⟩
 
 /-- On each finite compact test the specialization kernel is open. -/
 theorem AnticompactSpace.locallyFinite [h : AnticompactSpace X] [CompactlyCoherentSpace X] :
@@ -1626,7 +1628,8 @@ theorem HasDispersionPoint.hasCutPoint [h : HasDispersionPoint X] (hs : 3 ≤ #X
     HasCutPoint X := by
   obtain ⟨p, hp⟩ := h.exists_point
   refine { exists_point := ⟨p, fun hc ↦ ?_⟩ }
-  have he : insert p ({p}ᶜ : Set X) = Set.univ := by simp [← Set.singleton_union]
+  have he : insert p ({p}ᶜ : Set X) = Set.univ := by simp only [← singleton_union,
+      sup_compl_eq_top, top_eq_univ]
   rw [← mk_univ, ← he, mk_insert (by simp)] at hs
   have hb := mk_le_one_iff_set_subsingleton.mpr (hp _ Subset.rfl hc)
   exact (by norm_num : ¬ (3 : Cardinal) ≤ 1 + 1) (hs.trans (add_le_add_left hb _))
@@ -2066,10 +2069,10 @@ private theorem pointPlan (h : Wins .point r .history X) :
     | succ n ih => exact ⟨congrArg Nat.succ ih.1, hnext _ ih.2 0⟩
   have hprev (n i : ℕ) (hi : i ≤ n) : step (s n) (g (s n)) i = g (s i) := by
     induction n with
-    | zero => simp [step, (hs 0).1, Nat.eq_zero_of_le_zero hi]
+    | zero => simp only [Nat.eq_zero_of_le_zero hi, (hs 0).1, Function.update_self, step]
     | succ n ih =>
       by_cases e : i = n + 1
-      · simp [step, (hs _).1, e]
+      · simp only [e, (hs _).1, Function.update_self, step]
       unfold step
       rw [(hs (n+1)).1, Function.update_of_ne e]
       exact ih (by omega)
@@ -2139,7 +2142,8 @@ private theorem liftPlan [Nonempty X] (Q : Plan .point r X) (hq : Q.ensures (Cov
   refine ⟨R, ?_⟩
   intro B V hb ht l hl
   cases l with
-  | nil => simp at hl
+  | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+      and_false] at hl
   | cons x l =>
     let C := {p | (p, Q.start) ∈ B}
     let W := {u ∈ V | x ∈ u}
@@ -2152,7 +2156,7 @@ private theorem liftPlan [Nonempty X] (Q : Plan .point r X) (hq : Q.ensures (Cov
         intro q hq'
         obtain ⟨U, hu, hn⟩ := ht (p,q) hq'
         refine ⟨M (p,q) U, fun j hj ↦ ⟨q, U, hj, hu, hn⟩, fun i ↦ ?_⟩
-        simpa [R] using hn (Nat.pair 0 i)
+        simpa only [mem_ofPred_eq, Nat.unpair_pair, ↓reduceIte, R] using hn (Nat.pair 0 i)
       obtain ⟨j, ⟨q, U, hj, hu, hn⟩, hx⟩ := hE {x} ⟨x, rfl⟩
       refine ⟨atPoint U (f (p,q) U j), fun u hmem ↦
         ⟨hu (mem_iUnion₂.mpr ⟨j, hj, hmem⟩), ?_⟩, ?_⟩
@@ -2162,7 +2166,7 @@ private theorem liftPlan [Nonempty X] (Q : Plan .point r X) (hq : Q.ensures (Cov
         intro i
         simpa [C, R, ha] using hn (Nat.pair (a+1) i)
     obtain ⟨u, hu, hu'⟩ := hp C W hb hstep l (by simpa using hl)
-    exact ⟨u, hu.1, by simpa [hu.2] using hu'⟩
+    exact ⟨u, hu.1, by simpa only [List.mem_cons, forall_eq_or_imp, hu.2, true_and] using hu'⟩
 
 private theorem allPlans [Nonempty X] (h : Wins .point r .history X) (n : ℕ) :
     ∃ P : Plan .omega r X, P.ensures (lists n) := by
@@ -2200,7 +2204,7 @@ private theorem visit_eq (P : Plan .omega r X) (U V : ℕ → Move .omega X) (n 
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     cases n with
-    | zero => simp [visit]
+    | zero => simp only [visit]
     | succ n =>
       have ht := Nat.lt_succ_of_le (Nat.unpair_left_le n)
       rw [visit, visit, ih _ ht (fun i hi ↦ h i (hi.trans ht)), h _ ht]
@@ -2237,7 +2241,7 @@ private theorem omega_strategy (h : Wins .point r .history X) :
         have hv := (P t.unpair.1).valid (visit (P t.unpair.1) (play U t.unpair.1) t.unpair.2)
           (play U t.unpair.1 t.unpair.2)
         refine ⟨hv.1.trans ?_, hv.2⟩
-        simp [play, legal, hu t]
+        simp only [Nat.pair_unpair, hu t, ↓reduceDIte, Std.le_refl, play, legal]
       · intro s hs
         let l := (show s.Finite from hs).toFinset.toList
         let n := l.length
@@ -2251,7 +2255,7 @@ private theorem omega_strategy (h : Wins .point r .history X) :
         obtain ⟨u, hu', hsub⟩ := hp n B _ hb hstep l rfl
         obtain ⟨i, hi⟩ := mem_iUnion.mp hu'
         exact ⟨u, mem_iUnion.mpr ⟨Nat.pair n i, by simpa only [Nat.unpair_pair] using hi⟩,
-          fun x hx ↦ hsub x (by simpa [l])⟩
+          fun x hx ↦ hsub x (by simpa only [Finset.mem_toList, Finite.mem_toFinset, l])⟩
   · exact ⟨fun _ _ ↦ ∅, fun _ _ _ _ ↦ rfl, fun U hu ↦ (hd ⟨U 0, hu 0⟩).elim⟩
 
 public section

@@ -112,7 +112,8 @@ private theorem closed_old : IsClosedEmbedding (old : X → Y X) := by
         from fun _ _ h ↦ old.inj h)]
       exact hs.isOpen_compl
     · intro x _
-      simp
+      simp only [mem_compl_iff, mem_image, reduceCtorEq, and_false, exists_false,
+          not_false_eq_true, not_true_eq_false, ofPred_false, countable_empty]
 
 private theorem point_open (x : X) (r : ℝ) : IsOpen ({point x r} : Set (Y X)) :=
   isolated (by simp)
@@ -120,7 +121,8 @@ private theorem point_open (x : X) (r : ℝ) : IsOpen ({point x r} : Set (Y X)) 
 private theorem point_closed (x : X) (r : ℝ) : IsClosed ({point x r} : Set (Y X)) := by
   apply isOpen_compl_iff.mp
   constructor
-  · simp [preimage]
+  · simp only [preimage, mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true,
+      ofPred_true, isOpen_univ]
   · intro y _
     exact (countable_singleton r).mono (by simp [subset_def])
 
@@ -137,7 +139,7 @@ private def proj : Y X → X
 private theorem cont_proj : Continuous (proj : Y X → X) := by
   refine continuous_def.mpr fun U hu ↦ ⟨hu, fun x h ↦ ?_⟩
   change x ∈ U at h
-  simp [proj, h]
+  simp only [mem_preimage, proj, h, not_true_eq_false, ofPred_false, countable_empty]
 
 private instance : SemiregularSpace (Y X) := by
   refine ⟨isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ IsRegularOpen.isOpen h) ?_⟩
@@ -244,7 +246,8 @@ private theorem incoherent : ¬CoherentSpace D := by
   intro h
   have hs (S : Set D) : IsSaturated S := by
     refine isSaturated_iff_forall_specLE.2 fun a ha b hab ↦ ?_
-    have he : a = b := by simpa [SpecLE] using hab
+    have he : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+        IsClosed.closure_eq, mem_singleton_iff] using hab
     exact he ▸ ha
   apply DoubleUltrafilter.not_coherentSpace
   refine ⟨fun A B ha _ hb _ ↦ ?_⟩
@@ -685,9 +688,9 @@ private theorem complete_normal : CompletelyNormalSpace (X A) := by
   constructor
   intro S T hS hT
   rcases S.eq_empty_or_nonempty with rfl|⟨x,hx⟩
-  · simp
+  · simp only [nhdsSet_empty, disjoint_bot_left]
   rcases T.eq_empty_or_nonempty with rfl|⟨y,hy⟩
-  · simp
+  · simp only [nhdsSet_empty, disjoint_bot_right]
   rcases le_total x y with h|h
   · exact (disjoint_left.mp hT hx (closure_mono (singleton_subset_iff.mpr hy)
       (by rw [IsUpper.closure_singleton]; exact h))).elim
@@ -983,7 +986,7 @@ private def shift (x y z : X) : X where
     refine ⟨b ⊓ ((a ⊓ c) + (y.h - x.h)), fun i hi ↦ ?_⟩
     have hs := grid_sub (hi.trans inf_le_right)
     rw [ha _ (hs.trans inf_le_left), hb _ (hi.trans inf_le_left), hc _ (hs.trans inf_le_right)]
-    simp
+    simp only [sub_self, add_zero]
 
 private theorem shift_cont (x y : X) : Continuous (shift x y) := by
   apply continuous_def.mpr
@@ -1001,8 +1004,8 @@ private theorem shift_inv (x y : X) : Function.LeftInverse (shift y x) (shift x 
   apply X.ext
   · dsimp [shift]; abel
   · funext i
-    simp [shift, h]
-  · simp [shift]
+    simp only [shift, h, add_sub_cancel_right, sub_add_cancel]
+  · simp only [shift, add_sub_cancel_right, sub_add_cancel]
 
 private instance : HomogeneousSpace X where
   out x y := by
@@ -1016,8 +1019,8 @@ private instance : HomogeneousSpace X where
     change shift x y x = y
     apply X.ext
     · dsimp [shift]; abel
-    · funext i; simp [shift]
-    · simp [shift]
+    · funext i; simp only [shift, add_sub_cancel, sub_self, zero_add]
+    · simp only [shift, add_sub_cancel, sub_self, zero_add]
 
 private def slice (a : Grid) (r : ℝ) : Set X := {x | a ≤ x.h ∧ x.f a = r}
 
@@ -1184,9 +1187,9 @@ private theorem arcs {Z : Type} [TopologicalSpace Z] [UltraconnectedSpace Z]
       convert hu.preimage p.continuous using 1
       ext t
       by_cases ht : t = 0
-      · simp [ht, g]
+      · simp only [ht, mem_preimage, ↓reduceIte, Path.source, g]
       by_cases ht' : t = 1
-      · simp [ht', g]
+      · simp only [ht', mem_preimage, one_ne_zero, ↓reduceIte, Path.target, g]
       simp only [mem_preimage, g, ite_eq_right ht, ite_eq_right ht']
       exact ⟨(hs _ _).2.mem_open hu, (hs _ _).1.mem_open hu⟩
     refine ⟨⟨⟨g, hg⟩, by simp [g], by simp [g]⟩, ?_⟩
@@ -1618,7 +1621,7 @@ private instance : SequentiallyDiscreteSpace X where
       filter_upwards [hu, DoubleUltrafilter.sequentiallyDiscreteSpace.eventually_eq_of_tendsto
         _ _ hb] with n hn hm
       cases hu : u n with
-      | tip => simp [hu, label] at hn
+      | tip => simp only [label, hu, reduceCtorEq] at hn
       | old y =>
         rw [hu] at hn hm
         exact congrArg old (Prod.ext (Option.some.inj hn) hm)
@@ -1657,7 +1660,8 @@ private theorem incoherent : ¬CoherentSpace X := by
   intro h
   have hs (S : Set X) : IsSaturated S := by
     refine isSaturated_iff_forall_specLE.2 fun a ha b hab ↦ ?_
-    have he : a = b := by simpa [SpecLE] using hab
+    have he : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+        IsClosed.closure_eq, mem_singleton_iff] using hab
     exact he ▸ ha
   apply DoubleUltrafilter.not_coherentSpace
   refine ⟨fun A D ha _ hd _ ↦ ?_⟩

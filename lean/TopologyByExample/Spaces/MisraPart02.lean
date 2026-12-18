@@ -186,7 +186,8 @@ theorem exists_initial_section (e : OmegaOne → OmegaOne) (he : Function.Inject
       change U.boolIndicator (printedTargets e i.2 false) =
         U.boolIndicator (printedTargets e i.2 true)
       cases h : i.2.2.1
-      · simpa [printedTargets, h] using (hp i.2).symm
+      · simpa only [printedTargets, h, Bool.false_eq_true, ↓reduceIte, Bool.not_false,
+          Bool.not_true] using (hp i.2).symm
       · simpa [printedTargets, h] using hp i.2 }
   exact ⟨f, (U.mem_iff_boolIndicator _).1 hx, (U.notMem_iff_boolIndicator _).1 ha⟩
 
@@ -259,8 +260,9 @@ theorem exists_invariant_neighbourhood (e : OmegaOne → OmegaOne) (he : Functio
       ∀ i, printedTargets e i false ∈ U ↔ printedTargets e i true ∈ U := by
     intro i
     cases hi : i.2.1
-    · simpa [printedTargets, hi] using (h i).symm
-    · simpa [printedTargets, hi] using h i
+    · simpa only [printedTargets, hi, Bool.false_eq_true, ↓reduceIte, Bool.not_false,
+        Bool.not_true] using (h i).symm
+    · simpa only [printedTargets, hi, ↓reduceIte] using h i
   cases x with
   | apex s => exact False.elim (hx s rfl)
   | cell s α β =>
@@ -269,7 +271,7 @@ theorem exists_invariant_neighbourhood (e : OmegaOne → OmegaOne) (he : Functio
     have hstrand (d : Option (Bool × OmegaOne)) (γ : OmegaOne) (b : Bool) :
         strand d γ ∈ U ↔ strand d (f b γ) ∈ U := by
       cases d with
-      | none => simp [strand, U]
+      | none => simp only [strand, mem_image, reduceCtorEq, and_false, exists_const, U]
       | some p =>
         rcases p with ⟨t, δ⟩
         simp only [strand, U, mem_image, MisraE0.cell.injEq]
@@ -293,7 +295,9 @@ theorem exists_invariant_neighbourhood (e : OmegaOne → OmegaOne) (he : Functio
         PSpace.isOpen_iInter (fun γ : C ↦ (MisraE0.rowNhd γ)ᶜ)
           (fun γ ↦ (MisraE0.isClosed_rowNhd γ).isOpen_compl)
     have hrow (γ : OmegaOne) : MisraE0.row γ ∈ U ↔ γ ∈ C := by
-      simp [U, MisraE0.rowNhd]
+      simp only [iUnion_coe_set, MisraE0.rowNhd, Bool.exists_bool, singleton_union, mem_iUnion,
+          mem_insert_iff, MisraE0.row.injEq, mem_ofPred_eq, reduceCtorEq, exists_const, or_self,
+          or_false, exists_prop, exists_eq_right', U]
     have hcell (s : Bool) (γ δ : OmegaOne) : MisraE0.cell s γ δ ∈ U ↔ γ ∈ C := by
       cases s <;> simp [U, MisraE0.rowNhd]
     refine ⟨U, ⟨hclosed, isOpen_iUnion (fun γ : C ↦ MisraE0.isOpen_rowNhd γ)⟩,
@@ -305,7 +309,7 @@ theorem exists_invariant_neighbourhood (e : OmegaOne → OmegaOne) (he : Functio
         (hrow β).trans ((hCf b β).symm.trans (hrow (f b β)).symm)
     | some p =>
       rcases p with ⟨s, γ⟩
-      simp [targets, strand, hcell]
+      simp only [targets, strand, Bool.false_eq_true, ↓reduceIte, hcell]
 
 end TopologyByExample.MisraSparse
 end
@@ -349,7 +353,7 @@ theorem exists_limitOrdinal_eq {γ : Ordinal} (hγ : IsSuccLimit γ) :
     simp only [mul_zero] at hδ
     exact hγ.ne_bot hδ
   refine ⟨δ - 1, ?_⟩
-  dsimp [limitOrdinal]
+  dsimp only [limitOrdinal]
   rw [Ordinal.add_sub_cancel_of_le (one_le_iff_pos.2 hδpos)]
   exact hδ.symm
 
@@ -572,11 +576,13 @@ theorem exists_unbounded_initial_section (e : OmegaOne → OmegaOne) (he : Funct
       intro i
       change g (printedTargets e i.2 false) = g (printedTargets e i.2 true)
       cases h : i.2.2.1
-      · simpa [printedTargets, h] using (hp i.2).symm
+      · simpa only [printedTargets, h, Bool.false_eq_true, ↓reduceIte, Bool.not_false,
+          Bool.not_true] using (hp i.2).symm
       · simpa [printedTargets, h] using hp i.2 }
   refine ⟨f, fun n ↦ ⟨MisraE0.cell false (r n) ⊥, ?_⟩⟩
   change g (MisraE0.cell false (r n) ⊥) = n
-  simp [g, h₀, Function.leftInverse_invFun r.injective n]
+  simp only [mem_range, EmbeddingLike.apply_eq_iff_eq, exists_eq, h₀, and_self, ↓reduceIte,
+      Function.leftInverse_invFun r.injective n, g]
 
 /-- A continuous real function on the sparse limit takes every natural-number value. -/
 theorem exists_unbounded_map (e : OmegaOne → OmegaOne) (he : Function.Injective e) :
@@ -619,7 +625,8 @@ theorem MisraE0.isClosed_keep : IsClosed {x : MisraE0 | x.keep} := by
     ext x
     cases x with
     | apex s => cases s <;> simp [MisraE0.keep, MisraE0.apexPart]
-    | row α => simp [MisraE0.keep, MisraE0.apexPart]
+    | row α => simp only [keep, mem_compl_iff, mem_ofPred_eq, not_true_eq_false, apexPart,
+        mem_univ, and_true]
     | cell s α β => cases s <;> simp [MisraE0.keep, MisraE0.apexPart]
   apply isOpen_compl_iff.1
   rw [heq]
@@ -714,16 +721,20 @@ theorem row_mem_interior_closure_preimage {U : Set MisraE0} {α : OmegaOne}
   apply mem_interior_iff_mem_nhds.2
   refine Filter.mem_of_superset (hV.mem_nhds ?_) ?_
   · change MisraE0.row α ∈ MisraE0.rowTail α C
-    simp [MisraE0.rowTail]
+    simp only [MisraE0.rowTail, Bool.exists_bool, singleton_union, mem_insert_iff, mem_ofPred_eq,
+        reduceCtorEq, and_false, exists_const, or_self, or_false]
   · intro x hx
     obtain ⟨x, hxkeep⟩ := x
     cases x with
     | apex s =>
       change MisraE0.apex s ∈ MisraE0.rowTail α C at hx
-      simp [MisraE0.rowTail] at hx
+      simp only [MisraE0.rowTail, Bool.exists_bool, singleton_union, mem_insert_iff, reduceCtorEq,
+          mem_ofPred_eq, and_false, exists_const, or_self] at hx
     | row γ =>
       change MisraE0.row γ ∈ MisraE0.rowTail α C at hx
-      have hγα : γ = α := by simpa [V, MisraE0.rowTail] using hx
+      have hγα : γ = α := by simpa only [MisraE0.rowTail, Bool.exists_bool, singleton_union,
+          mem_insert_iff, MisraE0.row.injEq, mem_ofPred_eq, reduceCtorEq, and_false, exists_const,
+          or_self, or_false] using hx
       subst γ
       exact row_mem_closure_preimage hU
     | cell s γ β =>
@@ -731,7 +742,9 @@ theorem row_mem_interior_closure_preimage {U : Set MisraE0} {α : OmegaOne}
       have hs : s = false := hxkeep
       subst s
       have hcell : γ = α ∧ β ∉ C := by
-        simpa [V, MisraE0.rowTail, and_comm] using hx
+        simpa only [MisraE0.rowTail, and_comm, Bool.exists_bool, singleton_union, mem_insert_iff,
+            reduceCtorEq, mem_ofPred_eq, MisraE0.cell.injEq, true_and, ↓existsAndEq,
+            Bool.false_eq_true, false_and, exists_const, or_false, false_or] using hx
       obtain ⟨rfl, hβ⟩ := hcell
       apply subset_closure
       change MisraE0.cell false γ β ∈ U
@@ -867,7 +880,8 @@ theorem isClosed_row_image (A : Set OmegaOne) : IsClosed (row '' A) := by
   · intro α _ s
     have he : {β | cell s α β ∉ (row '' A)ᶜ} = ∅ := by
       ext β
-      simp
+      simp only [mem_compl_iff, mem_image, reduceCtorEq, and_false, exists_const,
+          not_false_eq_true, not_true_eq_false, ofPred_false, mem_empty_iff_false]
     change {β | cell s α β ∉ (row '' A)ᶜ}.Countable
     rw [he]
     exact countable_empty
@@ -875,7 +889,8 @@ theorem isClosed_row_image (A : Set OmegaOne) : IsClosed (row '' A) := by
     refine ⟨⊥, fun α _ ↦ ?_⟩
     have he : {β | cell s α β ∉ (row '' A)ᶜ} = ∅ := by
       ext β
-      simp
+      simp only [mem_compl_iff, mem_image, reduceCtorEq, and_false, exists_const,
+          not_false_eq_true, not_true_eq_false, ofPred_false, mem_empty_iff_false]
     change {β | cell s α β ∉ (row '' A)ᶜ}.Countable
     rw [he]
     exact countable_empty

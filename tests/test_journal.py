@@ -109,8 +109,9 @@ def test_load_and_discover_journal_papers(tmp_path: Path):
     assert [r.version for r in papers[1].versions] == ["1.1.0", "1.0.0"]
     bib = papers[0].bibtex()
     assert "@article{TBE-J-00001," in bib
-    assert "author  = {{Test Model} and {Ada Example (contributor)}}," in bib
+    assert "author  = {{Test Model}}," in bib
     assert "Ada Example" in bib
+    assert "not involved in authoring the paper" in bib
     assert "TBE-J-00001" in papers[0].plain_citation()
 
 

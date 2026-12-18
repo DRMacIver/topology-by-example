@@ -140,7 +140,7 @@ theorem exists_gDelta_of_maSigmaCentred_not_ch
       (Cardinal.mk_le_mk_of_subset sdiff_subset).trans hQ
     have h1 : #((↥S × ℕ) ⊕ ↥(Q \ S)) ≤ Cardinal.aleph 1 := by
       have hEq : #((↥S × ℕ) ⊕ ↥(Q \ S)) = #S * ℵ₀ + #(Q \ S : Set ℝ) := by
-        simp [Cardinal.mk_sum, Cardinal.mk_prod]
+        simp only [mk_sum, lift_eq_id, mk_prod, id_eq, mk_eq_aleph0]
       rw [hEq]
       have ha1 : ℵ₀ ≤ Cardinal.aleph 1 := Cardinal.aleph0_lt_aleph_one.le
       calc #S * ℵ₀ + #(Q \ S : Set ℝ)
@@ -378,14 +378,14 @@ theorem side_ofDoubleArrow (hQ : Q ⊆ Ioo (0 : ℝ) 1) (z : DoubleArrow) :
     (ofDoubleArrow hQ z).side = false ↔ (ofLex z.val).2 = false ∧ (ofLex z.val).1.val ∈ Q := by
   dsimp only [ofDoubleArrow]
   split_ifs with h
-  · simp [h]
-  · simp [h]
+  · simp only [side_mk, h, and_self]
+  · simp only [side_mkR, Bool.true_eq_false, h]
 
 theorem side_ofDoubleArrow_true (hQ : Q ⊆ Ioo (0 : ℝ) 1) (z : DoubleArrow) :
     (ofDoubleArrow hQ z).side = true ↔ ¬((ofLex z.val).2 = false ∧ (ofLex z.val).1.val ∈ Q) := by
   cases hs : (ofDoubleArrow hQ z).side
-  · simp [(side_ofDoubleArrow hQ z).1 hs]
-  · simp [← side_ofDoubleArrow hQ z, hs]
+  · simp only [Bool.false_eq_true, (side_ofDoubleArrow hQ z).1 hs, and_self, not_true_eq_false]
+  · simp only [← side_ofDoubleArrow hQ z, hs, Bool.true_eq_false, not_false_eq_true]
 
 private lemma da_lt_iff {z w : DoubleArrow} :
     z < w ↔ (ofLex z.val).1.val < (ofLex w.val).1.val ∨
@@ -460,7 +460,7 @@ theorem continuous_ofDoubleArrow (hQ : Q ⊆ Ioo (0 : ℝ) 1) :
               (a.proj = (ofLex z.val).1.val ∧ a.side = false ∧ _)) ↔
             (a.proj < (ofLex z.val).1.val ∨
               (a.proj = (ofLex z.val).1.val ∧ true = false ∧ _))
-          simp [hat]
+          simp only [hat, Bool.true_eq_false, false_and, and_false, or_false]
         exact hEq ▸ isOpen_Ioi
   · by_cases ha0 : a.proj = 0
     · have hEq : ofDoubleArrow hQ ⁻¹' Iio a = ∅ := by
@@ -514,7 +514,7 @@ theorem continuous_ofDoubleArrow (hQ : Q ⊆ Ioo (0 : ℝ) 1) :
             · exact (haQ ⟨hEq ▸ hzQ, hst⟩).elim
           · rintro (h | ⟨_, _, hf⟩)
             · exact Or.inl h
-            · simp at hf
+            · simp only [Bool.false_eq_true] at hf
         exact hEq ▸ isOpen_Iio
 
 theorem surjective_ofDoubleArrow (hQ : Q ⊆ Ioo (0 : ℝ) 1) :
@@ -570,7 +570,7 @@ theorem continuous_proj (hQ : Q ⊆ Ioo (0 : ℝ) 1) : Continuous (proj (Q := Q)
       · have haI : a ∈ Icc (0 : ℝ) 1 := ⟨not_lt.1 ha0, (not_le.1 ha1).le⟩
         have hEq : proj (Q := Q) ⁻¹' Ioi a = Ioi (mkR a haI) := by
           ext z; rw [mem_preimage, mem_Ioi, mem_Ioi, lt_iff]
-          simp [proj_mkR, side_mkR]
+          simp only [proj_mkR, side_mkR, Bool.true_eq_false, false_and, and_false, or_false]
         exact hEq ▸ isOpen_Ioi
   · by_cases ha0 : a ≤ 0
     · have hEq : proj (Q := Q) ⁻¹' Iio a = ∅ := by
@@ -585,7 +585,7 @@ theorem continuous_proj (hQ : Q ⊆ Ioo (0 : ℝ) 1) : Continuous (proj (Q := Q)
         by_cases haQ : a ∈ Q
         · have hEq : proj (Q := Q) ⁻¹' Iio a = Iio (mkL hQ a haQ) := by
             ext z; rw [mem_preimage, mem_Iio, mem_Iio, lt_iff]
-            simp [proj_mkL, side_mkL]
+            simp only [proj_mkL, side_mkL, Bool.false_eq_true, and_false, or_false]
           exact hEq ▸ isOpen_Iio
         · have hEq : proj (Q := Q) ⁻¹' Iio a = Iio (mkR a haI) := by
             ext z; rw [mem_preimage, mem_Iio, mem_Iio, lt_iff, proj_mkR, side_mkR]
@@ -737,10 +737,10 @@ def symmHomeo (hQ : Q ⊆ Ioo (0 : ℝ) 1) (hQsym : ∀ x, x ∈ Q → 1 - x ∈
         constructor
         · intro h
           have h1 := symmMap_strictAnti hQ hQsym h
-          simpa [e, symmMap_involutive hQ hQsym z] using h1
+          simpa only [Involutive.coe_toPerm, gt_iff_lt, symmMap_involutive hQ hQsym z, e] using h1
         · intro h
           have h1 := symmMap_strictAnti hQ hQsym h
-          simpa [e, symmMap_involutive hQ hQsym a] using h1
+          simpa only [Involutive.coe_toPerm, gt_iff_lt, symmMap_involutive hQ hQsym a, e] using h1
       exact hEq ▸ isOpen_Iio
     · have hEq : e ⁻¹' Iio a = Ioi (e a) := by
         ext z
@@ -748,10 +748,10 @@ def symmHomeo (hQ : Q ⊆ Ioo (0 : ℝ) 1) (hQsym : ∀ x, x ∈ Q → 1 - x ∈
         constructor
         · intro h
           have h1 := symmMap_strictAnti hQ hQsym h
-          simpa [e, symmMap_involutive hQ hQsym z] using h1
+          simpa only [Involutive.coe_toPerm, gt_iff_lt, symmMap_involutive hQ hQsym z, e] using h1
         · intro h
           have h1 := symmMap_strictAnti hQ hQsym h
-          simpa [e, symmMap_involutive hQ hQsym a] using h1
+          simpa only [Involutive.coe_toPerm, gt_iff_lt, symmMap_involutive hQ hQsym a, e] using h1
       exact hEq ▸ isOpen_Ioi
   { toEquiv := e
     continuous_toFun := hcont
@@ -810,7 +810,8 @@ theorem not_zeroDimensionalSpace_of_gap (_hQ : Q ⊆ Ioo (0 : ℝ) 1)
     rintro _ ⟨a, rfl | rfl⟩
     · have hEq : emb ⁻¹' Ioi a = {t : Icc (1 / 3 : ℝ) (2 / 3 : ℝ) | a.proj < t.val ∨
           (a.proj = t.val ∧ a.side = false)} := by
-        ext t; rw [mem_preimage, mem_Ioi, lt_iff]; simp [emb, proj_mkR, side_mkR]
+        ext t; rw [mem_preimage, mem_Ioi, lt_iff]; simp only [proj_mkR, side_mkR, and_true,
+            mem_ofPred_eq, emb]
       rw [hEq]
       by_cases ha : a.proj ∈ Ioo (1 / 4 : ℝ) (3 / 4 : ℝ)
       · have hat : a.side = true := side_eq_true_of_notMem (disjoint_right.1 hgap ha)
@@ -820,10 +821,11 @@ theorem not_zeroDimensionalSpace_of_gap (_hQ : Q ⊆ Ioo (0 : ℝ) 1)
           ⟨by linarith [t.property.1], by linarith [t.property.2]⟩
         have hEq' : {t : Icc (1 / 3 : ℝ) (2 / 3 : ℝ) | a.proj < t.val ∨
             (a.proj = t.val ∧ a.side = false)} = Subtype.val ⁻¹' Ioi a.proj := by
-          ext t; simp [hne t]
+          ext t; simp only [mem_ofPred_eq, hne t, false_and, or_false, mem_preimage, mem_Ioi]
         rw [hEq']; exact isOpen_Ioi.preimage continuous_subtypeVal
     · have hEq : emb ⁻¹' Iio a = Subtype.val ⁻¹' Iio a.proj := by
-        ext t; rw [mem_preimage, mem_Iio, lt_iff]; simp [emb, proj_mkR, side_mkR]
+        ext t; rw [mem_preimage, mem_Iio, lt_iff]; simp only [proj_mkR, side_mkR,
+            Bool.true_eq_false, false_and, and_false, or_false, mem_preimage, mem_Iio, emb]
       rw [hEq]; exact isOpen_Iio.preimage continuous_subtypeVal
   have : ConnectedSpace (Icc (1 / 3 : ℝ) (2 / 3 : ℝ)) :=
     Subtype.connectedSpace (isConnected_Icc (by norm_num : (1 / 3 : ℝ) ≤ 2 / 3))
@@ -923,7 +925,8 @@ private theorem countable_of_closed_discrete_of_separable_paracompact {Y : Type*
       exact ⟨x.val, hy ▸ hd y, mem_of_mem_nhds hWnhd⟩
     exact (hWfin.subset hsub).of_finite_image hidx_inj.injOn
   have : Countable D := hDcnt.to_subtype
-  have hLall : (Set.univ : Set L) = ⋃ x : D, {y : L | d y = x} := by ext y; simp
+  have hLall : (Set.univ : Set L) = ⋃ x : D, {y : L | d y = x} := by ext y; simp only [mem_univ,
+      iUnion_coe_set, mem_iUnion, mem_ofPred_eq, exists_eq_subtype_mk_iff, exists_eq']
   have hcnt : (Set.univ : Set L).Countable :=
     hLall ▸ countable_iUnion fun x ↦ (hfib_fin x).countable
   exact countable_coe_iff.1 (countable_univ_iff.1 hcnt)
@@ -1003,7 +1006,7 @@ theorem not_hereditarilyParacompact_and_not_hereditarilySeparable_sq
           simp [q']⟩
     have hφinj : Injective φ := fun q₁ q₂ hEq ↦ Subtype.ext <| by
       have := congrArg (fun z : L ↦ z.val.val.1.proj) hEq
-      simpa [φ] using this
+      simpa only [PartialDoubleArrow.proj_mkR, φ] using this
     have : Countable L := hLcnt.to_subtype
     exact countable_coe_iff.1 (Function.Injective.countable hφinj)
   refine ⟨fun hhp ↦ ?_, fun hhs ↦ ?_⟩
@@ -1070,11 +1073,13 @@ private theorem separated_of_countable_open_covers {Y : Type*} [TopologicalSpace
   · refine isOpen_iUnion fun n ↦ (hUo n).sdiff ?_
     exact isClosed_biUnion_finset (s := Finset.range (n + 1)) (f := fun k ↦ closure (V k))
       (fun _ _ ↦ isClosed_closure) |> fun h ↦ by
-        convert h using 1; ext x; simp
+        convert h using 1; ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range,
+            lt_add_one_iff]
   · refine isOpen_iUnion fun n ↦ (hVo n).sdiff ?_
     exact isClosed_biUnion_finset (s := Finset.range (n + 1)) (f := fun k ↦ closure (U k))
       (fun _ _ ↦ isClosed_closure) |> fun h ↦ by
-        convert h using 1; ext x; simp
+        convert h using 1; ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range,
+            lt_add_one_iff]
   · intro a ha
     obtain ⟨n, han⟩ := mem_iUnion.1 (hAcov ha)
     refine mem_iUnion.2 ⟨n, han, fun hmem ↦ ?_⟩
@@ -1704,7 +1709,7 @@ private lemma monotone_Q2_case_strict_lt {E Emn : Set (ℝ × ℝ)}
   have hev_dist : ∀ᶠ j in atTop, |(p j).2 - b₁Fun (c₁ i)| < δ₁ i := by
     rw [hic₁, hb₁_eq]
     have h0 : Tendsto (fun j ↦ |(p j).2 - y|) atTop (𝓝 0) := by
-      simpa [sub_self] using (hp2t.sub (tendsto_const_nhds (x := y))).abs
+      simpa only [sub_self, abs_zero] using (hp2t.sub (tendsto_const_nhds (x := y))).abs
     exact h0.eventually (gt_mem_nhds (hδ₁pos i))
   have hev_bound : ∀ᶠ j in atTop, u1 j ≤ x := by
     filter_upwards [hq1_le, hev_dist] with j hj1 hj2

@@ -141,7 +141,7 @@ theorem isClosed_insert_zero_aSet : IsClosed (insert 0 aSet) := by
         · exact absurd (mem_iUnion.2 ⟨n, hn⟩) hx
         · linarith [hk'.2, pt_strictAnti.antitone (show k ≤ 2 * k + 1 by omega)]
       · rcases h 0 with ⟨n, hn, -⟩ | hk'
-        · simp at hn
+        · simp only [not_lt_zero] at hn
         · exact hk'.1
   rw [this]
   exact isClosed_iInter fun N ↦ (isClosed_biUnion_finset fun n _ ↦ isClosed_Icc).union isClosed_Icc
@@ -178,7 +178,9 @@ theorem nhds_eq_of_mem {x : DeletedSequenceOfIntervals} (hx : toReal x ∈ aSet)
     𝓝 x = comap toReal (𝓝 (toReal x)) := by
   refine (nhds_inf (t₁ := induced toReal inferInstance) (t₂ := generateFrom _)).trans ?_
   rw [nhds_induced, nhds_generateFrom]
-  simp [hx]
+  simp only [preimage_compl, mem_singleton_iff, mem_ofPred_eq, le_iInf_iff, le_principal_iff,
+      mem_comap, and_imp, ↓forallImpEq, mem_compl_iff, mem_preimage, hx, not_true_eq_false,
+      forall_const, IsEmpty.forall_iff, inf_of_le_left]
 
 theorem nhds_eq_of_notMem {x : DeletedSequenceOfIntervals} (hx : toReal x ∉ aSet) :
     𝓝 x = comap toReal (𝓝[aSetᶜ] (toReal x)) := by
@@ -194,12 +196,13 @@ theorem nhds_basis_of_notMem {x : DeletedSequenceOfIntervals} (hx : toReal x ∉
   exact (nhdsWithin_hasBasis (nhds_basis_Ioo_pos _) _).comap _
 
 theorem toReal_symm_zero_notMem : toReal (toReal.symm 0) ∉ aSet := by
-  simpa using zero_notMem_aSet
+  simpa only [Equiv.apply_symm_apply] using zero_notMem_aSet
 
 /-- The neighbourhoods of `0` are the sets containing some `(-ε, ε) \ A`. -/
 theorem nhds_zero_basis :
     (𝓝 (toReal.symm 0)).HasBasis (0 < ·) fun ε ↦ toReal ⁻¹' (Ioo (-ε) ε \ aSet) := by
-  simpa using nhds_basis_of_notMem toReal_symm_zero_notMem
+  simpa only [preimage_sdiff, Equiv.apply_symm_apply, zero_sub,
+      zero_add] using nhds_basis_of_notMem toReal_symm_zero_notMem
 
 /-- Away from `0`, the topology agrees with the usual topology: the identity from `ℝ` is
 continuous at every `x ≠ 0`. -/
@@ -377,7 +380,8 @@ theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace DeletedSequenceOfInt
   have hclosed : IsClosed {t | g t ≤ 0} := isClosed_le hg continuous_const
   have huniv := IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, by simp [g]⟩
   have h1 : g 1 ≤ 0 := show 1 ∈ {t | g t ≤ 0} from huniv ▸ mem_univ 1
-  have h1' : g 1 = 1 := by simp [g]
+  have h1' : g 1 = 1 := by simp only [mem_Icc, zero_le_one, Std.le_refl, and_self,
+      Path.extend_apply, Icc.mk_one, Path.target, Equiv.apply_symm_apply, g]
   linarith
 
 /-- The space is not countably paracompact. The closed sets `Fₙ = A ∩ [0, a_{2n+1}]` decrease
@@ -450,7 +454,7 @@ theorem not_totallyPathDisconnectedSpace :
   have hj : Joined (toReal.symm 1) (toReal.symm 2) :=
     ⟨{ toFun := fun t ↦ toReal.symm (1 + (t : ℝ))
        continuous_toFun := hcont
-       source' := by simp
+       source' := by simp only [Icc.coe_zero, add_zero]
        target' := by norm_num }⟩
   have := congrArg toReal (h _ _ hj)
   norm_num at this
@@ -522,7 +526,7 @@ theorem semiregularSpace : SemiregularSpace DeletedSequenceOfIntervals := by
   refine ⟨isTopologicalBasis_of_isOpen_of_nhds (fun u (hu : interior (closure u) = u) ↦
     hu ▸ isOpen_interior) fun a u hau hu ↦ ?_⟩
   by_cases ha : toReal a = 0
-  · have ha' : a = toReal.symm 0 := by rw [← ha]; simp
+  · have ha' : a = toReal.symm 0 := by rw [← ha]; simp only [Equiv.symm_apply_apply]
     subst ha'
     obtain ⟨ε, hε, hεu⟩ := nhds_zero_basis.mem_iff.1 (hu.mem_nhds hau)
     refine ⟨_, interior_closure_Ioo_diff hε, ?_, hεu⟩
@@ -544,7 +548,7 @@ theorem semiregularSpace : SemiregularSpace DeletedSequenceOfIntervals := by
       rw [Metric.mem_ball, Real.dist_eq, abs_lt]
       have := min_le_left ε (|toReal a| / 2)
       exact ⟨by linarith [hy.1], by linarith [hy.2]⟩
-    simpa using hεu this
+    simpa only [mem_preimage, Equiv.symm_apply_apply] using hεu this
 
 end DeletedSequenceOfIntervals
 

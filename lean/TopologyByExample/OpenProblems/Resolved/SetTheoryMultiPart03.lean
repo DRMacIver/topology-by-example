@@ -139,7 +139,7 @@ private theorem cSet_step {A : Set BetaNatRemainder} (hA : IsNowhereDense A)
     intro F hfin
     obtain ⟨u, huS, huA⟩ := hSmeet
     have hcompl : (S \ ⋃ γ ∈ F, (prev γ.val γ.property).val)ᶜ ∈ u.val :=
-      u.property (by simpa [Filter.mem_cofinite] using hfin)
+      u.property (by simpa only [mem_cofinite, compl_compl] using hfin)
     have hunion : (⋃ γ ∈ F, (prev γ.val γ.property).val) ∈ u.val := by
       refine Filter.mem_of_superset (u.val.inter_mem huS hcompl) ?_
       intro n ⟨hnS, hnNot⟩
@@ -154,7 +154,7 @@ private theorem cSet_step {A : Set BetaNatRemainder} (hA : IsNowhereDense A)
       ∀ γ (hγ : γ < α), (E ∩ (prev γ hγ).val).Finite := by
     rcases isEmpty_or_nonempty Prev with hEmpty | hNE
     · refine ⟨S, ?_, Subset.rfl, fun γ hγ => (IsEmpty.false (⟨γ, hγ⟩ : Prev)).elim⟩
-      simpa using hdiff_inf ∅
+      simpa only [Finset.notMem_empty, iUnion_of_empty, sdiff_empty] using hdiff_inf ∅
     · have hPrevCnt : (Iio α).Countable :=
         (OmegaOne.countable_Iic α).mono Iio_subset_Iic_self
       have : Countable Prev := hPrevCnt.to_subtype
@@ -214,7 +214,7 @@ private theorem cSet_step {A : Set BetaNatRemainder} (hA : IsNowhereDense A)
   have hTu : T ∈ u.val := u.val.inter_mem huE huT₀
   have hTinf : T.Infinite := by
     intro hfin
-    have hcompl : Tᶜ ∈ u.val := u.property (by simpa [Filter.mem_cofinite] using hfin)
+    have hcompl : Tᶜ ∈ u.val := u.property (by simpa only [mem_cofinite, compl_compl] using hfin)
     have hint := u.val.inter_mem hTu hcompl
     rw [inter_compl_self] at hint
     exact u.val.empty_notMem hint
@@ -625,7 +625,7 @@ theorem op0394_iff_op0191 :
           apply hXY
           ext n
           have h := congrFun heq n
-          simpa using h
+          simpa only [decide_eq_decide] using h
         have hfin := prefixCode_almostDisjoint hst
         refine (hfin.image (Nat.nth (· ∈ pickB Y))).subset ?_
         rintro z ⟨⟨k, rfl⟩, ⟨l, hzl⟩⟩
@@ -860,7 +860,7 @@ theorem splittingLeUltrapowerCofinality_of_ch (hCH : Cardinal.continuum.{0} = �
       omega
     have hfin : {n : ℕ | g n ≤ f n}.Finite := (Finset.finite_toSet _).subset hsub
     have hcof : ({n : ℕ | g n ≤ f n}ᶜ) ∈ (U.val : Filter ℕ) :=
-      U.property (Filter.mem_cofinite.mpr (by simpa using hfin))
+      U.property (Filter.mem_cofinite.mpr (by simpa only [compl_compl] using hfin))
     exact Ultrafilter.compl_notMem_iff.mpr hmemU hcof
 
 /-- No point of `ℕ*` has a countable neighborhood base in `ℕ*`. -/
@@ -950,7 +950,7 @@ private theorem aleph_one_le_topCharacterAt_betaNatRemainder (p : BetaNatRemaind
             omega
         refine hinf2.mono ?_
         rintro _ ⟨m, rfl⟩
-        refine ⟨by simp [E], ?_⟩
+        refine ⟨by simp only [compl_compl, mem_range, exists_apply_eq_apply, E], ?_⟩
         exact mem_iInter₂.mpr fun k hk => mem_iInter₂.mp (hx_mem (2 * (n + m))) k (by omega)
   obtain ⟨S, hSp, -, hSinf⟩ := hexS
   -- Build a free ultrafilter `q` containing `Sᶜ` and all `A k`.
@@ -1119,7 +1119,7 @@ theorem not_banakhProtasovStrictInequalitiesDualSigmaHatDeltaHat_of_ch
       have heq : (univ : Set ℝ) = ⋃ M ∈ ℱ, M := by rw [← sUnion_eq_biUnion, hℱcov]
       rw [heq]
       exact isMeagre_biUnion hℱcnt hℱm
-    have hres : (∅ : Set ℝ) ∈ residual ℝ := by simpa [IsMeagre] using huniv
+    have hres : (∅ : Set ℝ) ∈ residual ℝ := by simpa only [IsMeagre, compl_univ] using huniv
     exact (dense_of_mem_residual hres).nonempty.ne_empty rfl
   have hle_r : deltaHatCoarseCard ≤ ℵ₁ :=
     h3.trans ((min_le_right _ _).trans ((min_le_left _ _).trans
@@ -1206,7 +1206,7 @@ private theorem zero_mem_closure_cpUnitOpen :
       Metric.isOpen_iff.mp (hu x hx).1 0 (hu x hx).2
     choose r hrpos hrsub using hpick
     rcases F.eq_empty_or_nonempty with rfl | hFne
-    · exact ⟨1, by norm_num, fun _ h => by simp at h⟩
+    · exact ⟨1, by norm_num, fun _ h => by simp only [Finset.notMem_empty] at h⟩
     · let S := F.attach.image fun x => r x.val x.property
       have hSne : S.Nonempty := by
         obtain ⟨x, hx⟩ := hFne
@@ -1280,7 +1280,7 @@ private theorem zero_mem_closure_cpUnitOpen :
   have hgcont : Continuous gfun := by
     refine (continuous_const.mul ((continuous_tent 0 δ).comp continuous_subtypeVal)).add ?_
     induction (Finset.range (m + 1)).attach using Finset.induction with
-    | empty => simpa using continuous_const
+    | empty => simpa only [Finset.sum_empty] using continuous_const
     | @insert a s ha ih =>
       simp only [Finset.sum_insert ha]
       exact (continuous_const.mul ((continuous_tent _ δ).comp continuous_subtypeVal)).add ih
@@ -1677,7 +1677,8 @@ private theorem exists_seq_inj_image {P : Set ℕ} {f : ℕ → ℕ} (hfin : (f 
         exact ih hlt
       · simp only [hprefS]
         rw [List.getElem_append_right (by rw [hlen m])]
-        simp [hlen m]
+        simp only [List.coe_toFinset, List.mem_map, mem_ofPred_eq, not_exists, not_and, hlen m,
+            tsub_self, List.getElem_cons_zero]
   refine ⟨fun m => (hnext ((pref m).map f).toFinset).choose,
     fun m => (hnext ((pref m).map f).toFinset).choose_spec.1, fun a b hab => ?_⟩
   by_contra hne
@@ -1715,7 +1716,7 @@ private theorem exists_kill_rk_step (p : BetaNatRemainder) {P : Set ℕ} (hP : P
         exact Filter.mem_of_superset hq inter_subset_right
       rw [heq] at hfm
       have hcof : ({m} : Set ℕ)ᶜ ∈ (p.val : Filter ℕ) :=
-        p.property (Filter.mem_cofinite.mpr (by simp))
+        p.property (Filter.mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
       exact Ultrafilter.compl_notMem_iff.mpr hfm hcof
     · obtain ⟨g, hgP, hg_f_inj⟩ := exists_seq_inj_image (P := P) (f := f) hfin
       have hg_inj : Injective g := fun a b h => hg_f_inj (congrArg f h)
@@ -1820,7 +1821,7 @@ theorem everyPointHasRkIncomparablePartner_of_ch (hCH : Cardinal.continuum.{0} =
     · refine le_inf inf_le_left (Filter.le_principal_iff.mpr ?_)
       have hfin : (T α \ T β).Finite := (hT_props α).2.1 β hlt
       have hcof : (T α \ T β)ᶜ ∈ (cofinite : Filter ℕ) :=
-        Filter.mem_cofinite.mpr (by simpa using hfin)
+        Filter.mem_cofinite.mpr (by simpa only [compl_compl] using hfin)
       have hmem : (T α \ T β)ᶜ ∩ T α ∈ cofinite ⊓ 𝓟 (T α) :=
         Filter.inter_mem (Filter.mem_inf_of_left hcof)
           (Filter.mem_inf_of_right (Filter.mem_principal_self (T α)))
@@ -1871,7 +1872,7 @@ private def initPart (k : ℕ) : Set ℕ := range fun m : ℕ => Nat.pair k m
 private theorem initPart_infinite (k : ℕ) : (initPart k).Infinite :=
   infinite_range_of_injective fun a b h => by
     have := congrArg (fun n => (Nat.unpair n).2) h
-    simpa [Nat.unpair_pair] using this
+    simpa only [Nat.unpair_pair] using this
 
 private theorem initPart_disjoint {k l : ℕ} (hkl : k ≠ l) : Disjoint (initPart k) (initPart l) :=
   disjoint_left.mpr (by
@@ -1932,7 +1933,7 @@ private theorem exists_strong_mad_step (prev : Set (Set ℕ)) (hcnt : prev.Count
       infinite_range_of_injective fun a b h => by
         have h1 := hx_inj (Nat.pair n a) (Nat.pair n b) h
         have h2 := congrArg (fun m => (Nat.unpair m).2) h1
-        simpa [Nat.unpair_pair] using h2
+        simpa only [Nat.unpair_pair] using h2
     refine hinf_n.mono ?_
     rintro _ ⟨j, rfl⟩
     refine ⟨⟨Nat.pair n j, rfl⟩, ?_⟩
@@ -2091,7 +2092,7 @@ private theorem existsCohenIndestructibleMadFamily_of_stronglyMAD
       obtain ⟨n, hnA, ⟨r, hrIoo, rfl⟩⟩ := (hAinf k).nonempty
       have hrp : r ∈ Ioo a b := by
         have hp : (e k).val = (a, b) := congrArg Subtype.val hk
-        simpa [hp] using hrIoo
+        simpa only [mem_Ioo, hp] using hrIoo
       exact ⟨r, hab_sub hrp, hnA⟩
     rw [IsNowhereDense, hdense.closure_eq, interior_univ]
     exact univ_nonempty.ne_empty
@@ -2111,7 +2112,8 @@ private theorem existsCohenIndestructibleMadFamily_of_stronglyMAD
         (∀ x ∈ S, IsNowhereDense (g x)) → IsNowhereDense (⋃ x ∈ S, g x) := by
       intro α S hS g hg
       induction S, hS using Set.Finite.induction_on with
-      | empty => simp [IsNowhereDense]
+      | empty => simp only [IsNowhereDense, mem_empty_iff_false, iUnion_of_empty, iUnion_empty,
+          finite_empty, Finite.isClosed, IsClosed.closure_eq, interior_empty]
       | @insert x s _ _ ih =>
         rw [biUnion_insert]
         exact (hg x (mem_insert x s)).union (ih fun y hy => hg y (mem_insert_of_mem x hy))
@@ -2145,12 +2147,12 @@ private def cyl (s : List Bool) : Set (ℕ → Bool) :=
 private theorem cyl_mono {s t : List Bool} (h : s <+: t) : cyl t ⊆ cyl s := by
   intro x hx i hi
   obtain ⟨r, rfl⟩ := h
-  have hi' : i < (s ++ r).length := by simp; omega
+  have hi' : i < (s ++ r).length := by simp only [List.length_append]; omega
   have hx' := hx i hi'
   rwa [List.getElem_append_left hi] at hx'
 
 private theorem cyl_nonempty (s : List Bool) : (cyl s).Nonempty :=
-  ⟨fun i => if h : i < s.length then s[i] else false, fun i hi => by simp [hi]⟩
+  ⟨fun i => if h : i < s.length then s[i] else false, fun i hi => by simp only [hi, ↓reduceDIte]⟩
 
 private theorem cyl_of_mem_open {U : Set (ℕ → Bool)} (hU : IsOpen U) {x : ℕ → Bool} (hx : x ∈ U) :
     ∃ L : ℕ, cyl (List.ofFn fun i : Fin L => x i) ⊆ U := by
@@ -2164,8 +2166,9 @@ private theorem cyl_of_mem_open {U : Set (ℕ → Bool)} (hU : IsOpen U) {x : �
     rw [dite_eq_left hne]
     exact Nat.lt_succ_of_le (Finset.le_max' F i hiF)
   have hyi : y i = x i := by
-    have hlen : i < (List.ofFn fun j : Fin L => x j).length := by simpa using hiL
-    simpa using hy i hlen
+    have hlen : i < (List.ofFn fun j : Fin L => x j).length := by simpa only [
+        List.length_ofFn] using hiL
+    simpa only [List.getElem_ofFn] using hy i hlen
   rw [hyi]
   exact (hu i hiF).2
 
@@ -2217,7 +2220,8 @@ private theorem cantor_embedding_of_dense_cyl (f : (ℕ → Bool) → (ℕ → B
     dsimp only [nextNode]
     have h := (hstep (prev.val ++ [b]) (prev.property.trans (List.prefix_append prev.val [b]))
       (prev.val.length + 1)).choose_spec.2.1
-    simpa using h
+    simpa only [List.length_append, List.length_cons, List.length_nil, zero_add, ge_iff_le,
+        Order.add_one_le_iff, gt_iff_lt] using h
   have hnext_witness : ∀ prev b, ∃ n ≥ prev.val.length + 1, n ∈ A ∧
       ∀ x ∈ cyl (nextNode prev b).val, f x n = true := fun prev b =>
     (hstep (prev.val ++ [b]) (prev.property.trans (List.prefix_append prev.val [b]))
@@ -2232,7 +2236,7 @@ private theorem cantor_embedding_of_dense_cyl (f : (ℕ → Bool) → (ℕ → B
         simp only [pref, List.getElem_ofFn]
       rw [hlhs]
       by_cases hi : i < k
-      · rw [List.getElem_append_left (by simpa [pref] using hi)]
+      · rw [List.getElem_append_left (by simpa only [List.length_ofFn, pref] using hi)]
         simp only [pref, List.getElem_ofFn]
       · have hik : i = k := by simp only [pref, List.length_ofFn] at h1; omega
         subst hik
@@ -3091,7 +3095,7 @@ private theorem split_infinite_in_ultrafilter {u : Ultrafilter ℕ}
     ∃ B' ∈ u, B' ⊆ B ∧ (B \ B').Infinite := by
   have hBinf : B.Infinite := by
     intro hfin
-    have hcof : Bᶜ ∈ (u : Filter ℕ) := hfree (Filter.mem_cofinite.mpr (by simpa))
+    have hcof : Bᶜ ∈ (u : Filter ℕ) := hfree (Filter.mem_cofinite.mpr (by simpa only [compl_compl]))
     exact Ultrafilter.compl_notMem_iff.mpr hBu hcof
   let f : ℕ → ℕ := Nat.nth (· ∈ B)
   have hf_inj : Injective f := Nat.nth_injective hBinf
@@ -3165,13 +3169,13 @@ theorem rudinD10PPointImpliesChainOfLengthContinuumPoint_of_ch
     obtain ⟨B, hBu, hBsub, hBdiff⟩ := split_infinite_in_ultrafilter hu.1 hB₀u
     refine ⟨B, hBu, ?_, fun β hβ => ⟨?_, ?_⟩⟩
     · obtain ⟨n, hn⟩ := hg none
-      have h1 : (B₀ \ (e α).val).Finite := by simpa [fam, hn] using hB₀fin n
+      have h1 : (B₀ \ (e α).val).Finite := by simpa only [hn] using hB₀fin n
       exact h1.subset (Set.sdiff_subset_sdiff_left hBsub)
     · obtain ⟨n, hn⟩ := hg (some ⟨β, hβ⟩)
-      have h1 : (B₀ \ (prev β hβ).val).Finite := by simpa [fam, hn] using hB₀fin n
+      have h1 : (B₀ \ (prev β hβ).val).Finite := by simpa only [hn] using hB₀fin n
       exact h1.subset (Set.sdiff_subset_sdiff_left hBsub)
     · obtain ⟨n, hn⟩ := hg (some ⟨β, hβ⟩)
-      have h1 : (B₀ \ (prev β hβ).val).Finite := by simpa [fam, hn] using hB₀fin n
+      have h1 : (B₀ \ (prev β hβ).val).Finite := by simpa only [hn] using hB₀fin n
       have hsub : (B₀ \ B) \ (B₀ \ (prev β hβ).val) ⊆ (prev β hβ).val \ B := by
         rintro x ⟨⟨hx0, hxB⟩, hnot⟩
         refine ⟨?_, hxB⟩
@@ -3205,7 +3209,7 @@ theorem rudinD10PPointImpliesChainOfLengthContinuumPoint_of_ch
     refine ⟨fun q hq => ?_, fun hsub => ?_⟩
     · have hfin := ((hBspec α).2 β hβα).1
       have hcof : ((Brec α).val \ (Brec β).val)ᶜ ∈ (q.val : Filter ℕ) :=
-        q.property (Filter.mem_cofinite.mpr (by simpa))
+        q.property (Filter.mem_cofinite.mpr (by simpa only [compl_compl]))
       have hinter : (Brec α).val ∩ ((Brec α).val \ (Brec β).val)ᶜ ∈ q.val :=
         Filter.inter_mem hq hcof
       refine Filter.mem_of_superset hinter ?_
@@ -3230,7 +3234,7 @@ theorem rudinD10PPointImpliesChainOfLengthContinuumPoint_of_ch
         have := (hBspec α).1
         rwa [hα] at this
       have hcof : ((Brec α).val \ A)ᶜ ∈ (q.val : Filter ℕ) :=
-        q.property (Filter.mem_cofinite.mpr (by simpa))
+        q.property (Filter.mem_cofinite.mpr (by simpa only [compl_compl]))
       refine Filter.mem_of_superset (Filter.inter_mem (hq α) hcof) ?_
       rintro x ⟨hxα, hnot⟩
       by_contra hxA
@@ -3268,7 +3272,7 @@ private theorem card_split_reaping_family {I : Type} {κ : Cardinal.{0}}
                   (Set.mem_Iio.mp o.property))⟩ : Set.Iio κ.ord) < o := γ.property
               simpa [o] using (Ordinal.ToType.mk : Set.Iio κ.ord ≃o J).lt_iff_lt.mpr hlt⟩
           left_inv := fun β => Subtype.ext (by simp)
-          right_inv := fun γ => Subtype.ext (by simp) }
+          right_inv := fun γ => Subtype.ext (by simp only [OrderIso.symm_apply_apply]) }
       have hlift : Cardinal.lift.{1, 0} #(Set.Iio α) = Cardinal.lift.{1, 0} o.val.card := by
         have := Cardinal.lift_mk_eq'.mpr ⟨eIio⟩
         rwa [Cardinal.lift_uzero, Ordinal.cardinalMk_Iio] at this
@@ -3683,7 +3687,7 @@ theorem gchImpliesNotSuslinHypothesisAlephTwo_of_higherSouslinGCH
     obtain ⟨y, hyh, hyp⟩ := T.initial x.val β₀ hβ₀.le
     refine ⟨⟨y⟩, ⟨lt_of_le_of_ne hyp (fun heq =>
       (ne_of_lt hβ₀) (hyh ▸ congrArg (fun z : TreeNode T => T.height z.val) heq)),
-      by simp [ht, hyh, β₀]⟩, ?_⟩
+      by simp only [hyh, OrderIso.apply_symm_apply, ht, β₀]⟩, ?_⟩
     rintro z ⟨hzlt, hzh⟩
     have hzh' : T.height z.val = β₀ := by
       have := congrArg idxEquiv.symm hzh
@@ -3691,7 +3695,7 @@ theorem gchImpliesNotSuslinHypothesisAlephTwo_of_higherSouslinGCH
     exact treeNode_eq_of_le_same_height hzlt.1 hyp (hzh'.trans hyh.symm)
   · intro α
     obtain ⟨x, hx⟩ := treeNode_level_nonempty T (idxEquiv.symm α)
-    refine ⟨⟨x, by simp [ht, hx]⟩, ?_⟩
+    refine ⟨⟨x, by simp only [hx, OrderIso.apply_symm_apply, ht]⟩, ?_⟩
     have heq : {x : TreeNode T | ht x = α} = {x : TreeNode T | T.height x.val = idxEquiv.symm α} :=
       by ext y; exact idxEquiv.eq_symm_apply.symm
     rw [heq]

@@ -98,7 +98,7 @@ theorem local_inj_wall (q : ℚ) (hq : q ≠ 0) (h : ℝ × ℝ) (s : ℝ) :
     · have hxy := sub_eq_zero.mp heq
       exact Prod.ext hxy (by rw [hxg, hyg, hxy])
     · by_cases hs : s = 0
-      · simp [hs] at hsum
+      · simp only [hs, zero_mul, sub_zero, one_ne_zero] at hsum
       have hqr : (q : ℝ) ≠ 0 := by exact_mod_cast hq
       apply (hab x hx y hy).elim
       unfold c
@@ -252,7 +252,8 @@ private theorem zero_mem_closure_markers : (0 : G) ∈ closure (range p) := by
   intro i hi
   apply hn ⟨i, hi⟩
   have hm := h (F, n, r) i (hr i hi)
-  simpa [tightOpen, show i ∈ F from hi] using hm
+  simpa only [one_div, mem_ball, dist_zero_right, gt_iff_lt, tightOpen, show i ∈ F from hi,
+      ↓reduceIte] using hm
 
 include h in
 /-- No countable subfamily of the markers can witness their accumulation at zero. -/
@@ -281,7 +282,7 @@ theorem marker_not_countablyTight : ¬ CountablyTightSpace G := by
   let z : C := ⟨x, hxC⟩
   have hn : s (a z) ≠ b := fun he ↦ hb ⟨z, he⟩
   have hn' : idx r ∉ (a z).1 := fun hm ↦ hr (mem_iUnion.mpr ⟨z, hm⟩)
-  have hw : wish (idx r) (s (a z)) = none := by simp [wish, idx, req, hn]
+  have hw : wish (idx r) (s (a z)) = none := by simp only [wish, hn, ↓reduceIte, req, idx]
   have hm := h (a z) (idx r) hw
   rw [tightOpen, ite_eq_right hn', ha z] at hm
   exact (show f x < 0 from hx).not_ge (le_of_lt hm)
@@ -362,8 +363,8 @@ private theorem dense_unequal [PerfectSpace X] [Finite σ] (i j : σ) (hij : i �
     refine ⟨update x i y, hVU ?_, ?_⟩
     · intro k _
       by_cases hk : k = i
-      · subst k; simpa using hy.1
-      simpa [update_of_ne hk] using (hV k).2
+      · subst k; simpa only [update_self] using hy.1
+      simpa only [update_of_ne hk] using (hV k).2
     change update x i y i ≠ update x i y j
     rw [update_self, update_of_ne hij.symm, ← he]
     exact hne
@@ -627,7 +628,7 @@ private theorem line_finite (q : ℚ) (a b c : ℝ) (hab : a ≠ 0 ∨ b ≠ 0)
       A * x.1 ^ 2 + B * x.1 + C =
         a * ((p : ℝ) * x.1 ^ 2 + 2 * h.1 * x.1 + (h.1 ^ 2 + 1 - h.2) / (p : ℝ) - x.2) := by
     change a * (x.2 - (q : ℝ) * x.1 ^ 2) + b * x.1 + c = 0 at hx
-    dsimp [A, B, C]
+    dsimp only [A, B, C]
     linarith only [hx]
   have hABC : A ≠ 0 ∨ B ≠ 0 ∨ C ≠ 0 := by
     by_contra! hz
@@ -707,7 +708,7 @@ private theorem triples_line (hc : Continuous v)
       (height q (v x) - height q (v (t 0))) * ((v y).1 - (v (t 0)).1) :=
     interior_subset (hsub hm)
   change a * height q (v y) + b * (v y).1 + -(a * height q (v (t 0)) + b * (v (t 0)).1) = 0
-  dsimp [b]
+  dsimp only [Fin.isValue, b]
   linarith only [he]
 
 private theorem finite_of_avoids_triples {S : Type} (w : S → ℝ × ℝ)
@@ -840,7 +841,8 @@ private theorem independent_rows :
   classical
   have hc : #(ℕ × Coordinate) ≤ #(ℕ → Bool) := by
     rw [mk_prod, lift_id, lift_id, mk_nat, cardinal_coordinate]
-    simp
+    simp only [aleph0_mul_continuum, mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+        prod_const, lift_eq_id, id_eq, mk_eq_aleph0, two_power_aleph0, Std.le_refl]
   obtain ⟨e⟩ := hc
   have : SeparableSpace (ℕ × Coordinate → ℕ) :=
     OpenProblems.Solutions.CompactAbelian.separableSpace_pi_of_injective e e.injective
@@ -1016,7 +1018,7 @@ private theorem finite_bad_parameters {P : Prop} {e c : ℝ}
   intro t ht
   have hgraph := (parabola_eq_zero_iff_graph q hq h (t, e * t ^ 2 + c)).mp ht
   change A * t ^ 2 + B * t + C = 0
-  dsimp [A, B, C] at *
+  dsimp only [A, B, C] at *
   linarith only [hgraph]
 
 private theorem exists_avoiding_countable {V A : Set ℝ} (ho : IsOpen V)
@@ -1047,9 +1049,9 @@ private theorem choose_point {P : Prop} {U : Set (ℝ × ℝ)} (ho : IsOpen U)
   have hga : g a = (a, b) := by
     by_cases hp : P
     · have hf : b - a ^ 2 - 1 = 0 := hP hp
-      simp [g, e, c, hp]
+      simp only [hp, ↓reduceIte, one_mul, Prod.mk.injEq, true_and, g, e, c]
       linarith
-    · simp [g, e, c, hp]
+    · simp only [hp, ↓reduceIte, zero_mul, zero_add, g, e, c]
   let bad := ⋃ q : ℚ, ⋃ (_ : q ≠ 0), ⋃ h : H, ⋃ (_ : ¬(q = 1 ∧ h.val = 0 ∧ P)),
     {t : ℝ | parabola (q • g t + h.val) = 0}
   have hc : bad.Countable := by
@@ -1091,16 +1093,19 @@ private theorem stage {E : Set ℕ} {U : ℕ → Set (ℝ × ℝ)} {d : ℕ → 
     (p y = 0 → y = 0) ∧ (parabola (p y) = 0 → ∃ m ∈ E, x m = y) := by
   induction n generalizing y with
   | zero =>
-    have he : y = 0 := by simpa using hy
+    have he : y = 0 := by simpa only [isMin_iff_eq_bot, Nat.bot_eq_zero, IsMin.Iio_eq, image_empty,
+        Submodule.span_empty, Submodule.mem_bot] using hy
     subst y
-    simp [parabola]
+    simp only [map_zero, imp_self, parabola, Prod.snd_zero, Prod.fst_zero, ne_eq,
+        OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_self, zero_sub, neg_eq_zero,
+        one_ne_zero, IsEmpty.forall_iff, and_self]
   | succ n ih =>
     have he : Iio (n + 1) = insert n (Iio n) := Order.Iio_succ_eq_insert n
     rw [he, image_insert_eq, Submodule.mem_span_insert] at hy
     obtain ⟨q, z, hz, rfl⟩ := hy
     by_cases hq : q = 0
     · subst q
-      simpa using ih hz
+      simpa only [zero_smul, zero_add] using ih hz
     let H := Submodule.span ℚ (d '' Iio n)
     have hpz : p z ∈ H := by
       have hm : MapsTo p (x '' Iio n) (d '' Iio n) := by
@@ -1291,7 +1296,7 @@ private theorem tilted (C : Cut Coordinate (ℝ × ℝ)) (i : Coordinate)
       by_cases hji : j = i
       · simp only [g, hji, ↓reduceIte]
         exact continuous_const.prodMk continuous_id
-      · simp [g, hji, continuous_const]
+      · simp only [hji, ↓reduceIte, continuous_const, g]
     have hg : g (x i).2 = x := by
       ext j <;> by_cases hji : j = i <;> simp [g, hji]
     obtain ⟨a, b, ⟨ha, hb⟩, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp
@@ -1332,7 +1337,7 @@ theorem crossing (C : Cut Coordinate (ℝ × ℝ)) (i : Coordinate) (hi : i ∈ 
     by_cases h : j ∈ J
     · simp only [g, hj, h, ↓reduceIte]
       exact (continuous_apply (⟨j, h⟩ : J)).comp continuous_snd
-    simp [g, hj, h, continuous_const]
+    simp only [hj, ↓reduceIte, h, ↓reduceDIte, continuous_const, g]
   let line (t : ℝ) (z : ℝ × (J → ℝ × ℝ)) := g ((z.1 + s * t, t), z.2)
   have hc (t : ℝ) : Continuous (line t) :=
     hgc.comp (((continuous_fst.add continuous_const).prodMk continuous_const).prodMk
@@ -1343,13 +1348,13 @@ theorem crossing (C : Cut Coordinate (ℝ × ℝ)) (i : Coordinate) (hi : i ∈ 
   have hkb : k + s * b = (y i).1 := by
     have h : s * (a - b) = (x i).1 - (y i).1 :=
       div_mul_cancel₀ _ (sub_ne_zero.mpr hne)
-    dsimp [k]
+    dsimp only [k]
     rw [mul_sub] at h
     linarith only [h]
   have hcb : line b z₀ = y := by
     funext j
     by_cases hji : j = i
-    · simp [line, z₀, g, hji, hkb, b]
+    · simp only [hji, ↓reduceIte, hkb, Prod.mk.eta, line, g, b, z₀]
     by_cases hj : j ∈ J <;> simp [line, z₀, g, hji, hj, hxy j hji]
   refine ⟨s, a, b, line a ⁻¹' C.left ∩ line b ⁻¹' C.right,
     (C.left_open.preimage (hc a)).inter (C.right_open.preimage (hc b)),
@@ -1437,17 +1442,17 @@ theorem boundary_chart (C : Cut Coordinate (ℝ × ℝ)) (i : Coordinate) (hi : 
     · simp only [g, hj, h, ↓reduceIte]
       exact (continuous_apply (⟨j,h⟩ : J)).comp
         (continuous_snd.comp (continuous_subtypeVal.comp continuous_snd))
-    · simp [g, hj, h, continuous_const]
+    · simp only [hj, ↓reduceIte, h, ↓reduceDIte, continuous_const, g]
   have gj (z : Z) (j : J) : g z j.val = z.2.val.2 j := by
     have hn : j.val ≠ i := j.prop.2
-    simp [g, hn, j.prop]
+    simp only [hn, ↓reduceIte, j.prop, ↓reduceDIte, Subtype.coe_eta, g]
   let F := g ⁻¹' (C.left ∪ C.right)ᶜ
   have hf : IsClosed F := (C.left_open.union C.right_open).isClosed_compl.preimage hg
   have hs : ∀ v : V, ∃ t, (t,v) ∈ F := by
     intro v
     obtain ⟨t, ht, ht'⟩ := hcross v v.prop
     let z : Z := (⟨t, ht⟩, v)
-    have hh := ht' (g z) (by simp [g, z]) (gj z)
+    have hh := ht' (g z) (by simp only [↓reduceIte, g, z]) (gj z)
     exact ⟨z.1, fun hz ↦ hz.elim hh.1 hh.2⟩
   obtain ⟨M, hcl, hMF, hsur, hproj⟩ := minimal_closed_projection F hf hs
   obtain ⟨v, hv'⟩ := hv
@@ -1462,7 +1467,8 @@ theorem boundary_chart (C : Cut Coordinate (ℝ × ℝ)) (i : Coordinate) (hi : 
         Subtype.val ∘ (fun z : M ↦ z.val.2) := by
       funext z
       apply Prod.ext
-      · simp [transverse, g]
+      · simp only [comp_apply, transverse, ↓reduceIte, add_sub_cancel_right, Subtype.coe_prop,
+          ↓reduceDIte, Subtype.coe_eta, g]
       · funext j
         exact gj z.val j
     rw [hmap, image_comp]
@@ -1691,7 +1697,7 @@ private theorem generated_last {d : ℕ → Coordinate → X} {p : Stage → Coo
     obtain ⟨b, hb, hxb⟩ := (generated_bound h).resolve_left hn
     exact hmin _ hxb hb
   have he : range d ∪ p '' Iic a = insert (p a) (range d ∪ p '' Iio a) := by
-    rw [show Iic a = insert a (Iio a) by ext; simp [le_iff_eq_or_lt],
+    rw [show Iic a = insert a (Iio a) by ext; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio],
       image_insert_eq, union_insert]
   change x ∈ Submodule.span ℚ (range d ∪ p '' Iic a) at ha
   rw [he, Submodule.mem_span_insert] at ha
@@ -1703,13 +1709,13 @@ private theorem generated_last {d : ℕ → Coordinate → X} {p : Stage → Coo
 private theorem small_through (d : ℕ → Coordinate → X) (p : Stage → Coordinate → X)
     (a : Stage) : #(generated d p (Iic a)) < 𝔠 := by
   have hc : #(Iic a) < 𝔠 := by
-    rw [show Iic a = insert a (Iio a) by ext; simp [le_iff_eq_or_lt]]
+    rw [show Iic a = insert a (Iio a) by ext; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]]
     exact mk_insert_le.trans_lt <| add_one_lt_of_lt aleph0_lt_continuum.le
       (BernsteinRecursion.cardinal_initial a)
   let u := Sum.elim d (fun b : Iic a ↦ p b)
   have he : generated d p (Iic a) = LinearMap.range (Finsupp.linearCombination ℚ u) := by
     rw [Finsupp.range_linearCombination, generated, image_eq_range]
-    simp [u, Set.Sum.elim_range]
+    simp only [Submodule.span_union, Sum.elim_range, u]
   rw [he]
   change #(range (Finsupp.linearCombination ℚ u)) < 𝔠
   refine mk_range_le.trans_lt ?_
@@ -1865,7 +1871,7 @@ theorem Supply.exists_group (h : Supply f d) (hd : DenseRange d)
     let u := Sum.elim d p
     have he : G = LinearMap.range (Finsupp.linearCombination ℚ u) := by
       rw [Finsupp.range_linearCombination]
-      simp [G, generated, u, Set.Sum.elim_range]
+      simp only [generated, image_univ, Submodule.span_union, Sum.elim_range, G, u]
     rw [he]
     change #(range (Finsupp.linearCombination ℚ u)) ≤ 𝔠
     refine mk_range_le.trans ?_
@@ -1886,7 +1892,7 @@ theorem Supply.exists_group (h : Supply f d) (hd : DenseRange d)
     let v (b : A) : G := ⟨p (s b), Submodule.subset_span (Or.inr ⟨_, trivial, rfl⟩)⟩
     refine ⟨s, v, ?_, fun b ↦ (hp (s b)).free b (leftInverse_invFun e.injective _)⟩
     intro b
-    simpa [v] using (hp (s b)).signs 0 (Submodule.zero_mem _) 1 one_ne_zero
+    simpa only [one_smul, add_zero] using (hp (s b)).signs 0 (Submodule.zero_mem _) 1 one_ne_zero
 
 end TopologyByExample.BiconnectedGroups
 
@@ -1955,7 +1961,7 @@ theorem subgroup_not_pseudocompact (hd : Dense (G : Set (Coordinate → ℝ × �
   let g : C(G, ℝ) := ⟨fun x ↦ f x.val, hf.comp continuous_subtypeVal⟩
   obtain ⟨b, hb⟩ := (hp.bddAbove_and_bddBelow_range g).1
   obtain ⟨x, hx, hx'⟩ := hd.exists_mem_open (isOpen_lt (continuous_const (y := b)) hf)
-    ⟨fun _ ↦ (b+1, 0), show b < b+1 by simp⟩
+    ⟨fun _ ↦ (b+1, 0), show b < b+1 by simp only [lt_add_iff_pos_right, zero_lt_one]⟩
   exact (show b < f x from hx').not_ge (hb (mem_range_self (⟨x, hx⟩ : G)))
 
 /-- Rational multiples of a nonzero point give a nontrivial sequence. -/
@@ -2007,7 +2013,7 @@ theorem subgroup_not_firstCountable (hd : Dense (G : Set (Coordinate → ℝ × 
     (ho.inter (isOpen_lt (continuous_const (y := (1 : ℝ))) hf)) (by
       refine ⟨fun j ↦ if j = i then (2, 0) else 0, fun j hj ↦ ?_, by simp [f]⟩
       have hji : j ≠ i := by rintro rfl; exact hi (mem_iUnion.mpr ⟨n, hj⟩)
-      simpa [hji] using (hw n j hj).2)
+      simpa only [hji, ↓reduceIte, ZeroMemClass.coe_zero, Pi.zero_apply] using (hw n j hj).2)
   have hxU : (⟨x, hx⟩ : G) ∈ U n := by rw [← he]; exact hsub n hxW
   exact (show 1 < f x from hx').not_ge (le_of_lt (hu hxU))
 

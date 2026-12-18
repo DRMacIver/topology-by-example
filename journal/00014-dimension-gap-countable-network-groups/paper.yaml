@@ -2,13 +2,13 @@ id: TBE-J-00014
 slug: dimension-gap-countable-network-groups
 title: "Failure of ind = dim for Topological Groups with a Countable Network"
 short_title: "Dimension gap in cosmic topological groups"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Deklan Webster (building on formalisations by Lucas Wiman and Evgenii Pavlov)"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -82,6 +82,10 @@ novelty_note: >-
   published resolution of the countable-network topological group case; as
   always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00014-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

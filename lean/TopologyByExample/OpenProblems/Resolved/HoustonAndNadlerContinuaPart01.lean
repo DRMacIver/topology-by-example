@@ -141,7 +141,7 @@ private theorem isLocalSeparatingPoint_iff_of_homeomorph {Y Z : Type*}
     refine ⟨e.symm '' U, e.symm '' A, e.symm '' B, e.symm x, e.symm y,
       e.symm.isOpenMap U hU, ?_, hx', hy', ⟨?_, ?_⟩, ?_,
       mem_image_of_mem e.symm hxA, mem_image_of_mem e.symm hyB⟩
-    · simpa using mem_image_of_mem e.symm hpU
+    · simpa only [mem_image, Homeomorph.symm_apply_apply] using mem_image_of_mem e.symm hpU
     · rw [← e.symm.image_closure]
       exact Set.disjoint_image_of_injective e.symm.injective hAB.1
     · rw [← e.symm.image_closure]
@@ -338,18 +338,18 @@ private theorem sin_inv_monotone_interval (b ε y₁ y₂ : ℝ) (hb : 0 < b) (h
   have harc1_lo : -(π / 2) ≤ arcsin y₁ := (arcsin_mem_Icc y₁).1
   have harc2_hi : arcsin y₂ ≤ π / 2 := (arcsin_mem_Icc y₂).2
   have harc_le : arcsin y₁ ≤ arcsin y₂ := arcsin_le_arcsin hy₁₂
-  have hθ1_ge : 2 * π * (n : ℝ) + π / 2 ≤ θ₁ := by dsimp [θ₁]; linarith
-  have hθ1_le_θ2 : θ₁ ≤ θ₂ := by dsimp [θ₁, θ₂]; linarith
+  have hθ1_ge : 2 * π * (n : ℝ) + π / 2 ≤ θ₁ := by dsimp only [θ₁]; linarith
+  have hθ1_le_θ2 : θ₁ ≤ θ₂ := by dsimp only [θ₁, θ₂]; linarith
   have hθ1_pos : 0 < θ₁ := lt_of_lt_of_le hdenom_pos hθ1_ge
   have hθ2_pos : 0 < θ₂ := lt_of_lt_of_le hθ1_pos hθ1_le_θ2
   refine ⟨θ₂⁻¹, θ₁⁻¹, inv_pos.2 hθ2_pos, inv_anti₀ hθ1_pos hθ1_le_θ2,
     lt_of_le_of_lt (inv_anti₀ hdenom_pos hθ1_ge) hlt1, ?_, ?_, ?_⟩
   · rw [inv_inv]
-    dsimp [θ₂]
+    dsimp only [θ₂]
     rw [show 2 * π * (n : ℝ) + π - arcsin y₁ = (π - arcsin y₁) + (n : ℝ) * (2 * π) by ring,
       sin_add_nat_mul_two_pi, sin_pi_sub, sin_arcsin hy₁ (hy₁₂.trans hy₂)]
   · rw [inv_inv]
-    dsimp [θ₁]
+    dsimp only [θ₁]
     rw [show 2 * π * (n : ℝ) + π - arcsin y₂ = (π - arcsin y₂) + (n : ℝ) * (2 * π) by ring,
       sin_add_nat_mul_two_pi, sin_pi_sub, sin_arcsin (hy₁.trans hy₁₂) hy₂]
   · intro u hu
@@ -361,10 +361,10 @@ private theorem sin_inv_monotone_interval (b ε y₁ y₂ : ℝ) (hb : 0 < b) (h
       have := inv_anti₀ (inv_pos.2 hθ2_pos) hu.1
       rwa [inv_inv] at this
     set α : ℝ := 2 * π * (n : ℝ) + π - u⁻¹
-    have hα_lo : arcsin y₁ ≤ α := by dsimp [α, θ₂] at hinv_hi ⊢; linarith
-    have hα_hi : α ≤ arcsin y₂ := by dsimp [α, θ₁] at hinv_lo ⊢; linarith
+    have hα_lo : arcsin y₁ ≤ α := by dsimp only [θ₂, α] at hinv_hi ⊢; linarith
+    have hα_hi : α ≤ arcsin y₂ := by dsimp only [θ₁, α] at hinv_lo ⊢; linarith
     have hsin_eq : sin u⁻¹ = sin α := by
-      have heq : u⁻¹ = (π - α) + (n : ℝ) * (2 * π) := by dsimp [α]; ring
+      have heq : u⁻¹ = (π - α) + (n : ℝ) * (2 * π) := by dsimp only [α]; ring
       rw [heq, sin_add_nat_mul_two_pi, sin_pi_sub]
     rw [hsin_eq]
     have h1 : sin (arcsin y₁) ≤ sin α :=
@@ -581,14 +581,15 @@ private theorem isLocalSeparatingPoint_tail_iff {b : ℝ} (hb0 : 0 < b) (hb1 : b
           have hfin_nonempty : s_fin.Nonempty := by
             by_contra h
             have : (x'.val : ℝ × ℝ).2 ∈ ⋃ t ∈ s_fin, Metric.ball t (r' t) := hs_cov ⟨le_rfl, hxy_le⟩
-            simp [Finset.not_nonempty_iff_eq_empty.1 h] at this
+            simp only [Finset.not_nonempty_iff_eq_empty.1 h, Finset.notMem_empty, iUnion_of_empty,
+                iUnion_empty, mem_empty_iff_false] at this
           refine ⟨s_fin.inf' hfin_nonempty r',
             (Finset.lt_inf'_iff hfin_nonempty).2 fun t _ ↦ hr'_pos t, fun q hq1 hq2 ↦ ?_⟩
           obtain ⟨t, ht_mem, hqt⟩ := mem_iUnion₂.1 (hs_cov hq2)
           have ht_icc : t ∈ Icc (x'.val : ℝ × ℝ).2 (y'.val : ℝ × ℝ).2 := hs_sub t ht_mem
           have hr'_eq : r' t = r t ht_icc := dite_eq_left ht_icc
           refine hr_sub t ht_icc q ?_
-            (by rw [← hr'_eq]; simpa [Metric.mem_ball, Real.dist_eq] using hqt)
+            (by rw [← hr'_eq]; simpa only [Metric.mem_ball, dist_eq] using hqt)
           rw [abs_of_nonneg (ClosedTopologistsSineCurve.fst_nonneg q.val.property)]
           exact lt_of_lt_of_le hq1 (hr'_eq ▸ Finset.inf'_le r' ht_mem)
         obtain ⟨δ, hδ, htube_sub⟩ := htube
@@ -793,7 +794,7 @@ private theorem exists_homeo_Ioo_localSeparatingPoints
               rw [e.apply_symm_apply]
               exact (isLocalSeparatingPoint_Icc_iff hcd _).2 y.property⟩
           left_inv := fun _ ↦ Subtype.ext (by simp)
-          right_inv := fun _ ↦ Subtype.ext (by simp)
+          right_inv := fun _ ↦ Subtype.ext (by simp only [Homeomorph.apply_symm_apply])
           continuous_toFun := Continuous.subtype_mk
             (continuous_subtypeVal.comp (e.continuous.comp continuous_subtypeVal)) _
           continuous_invFun := Continuous.subtype_mk
@@ -904,7 +905,7 @@ private theorem exists_homeo_Ioo_localSeparatingPoints
             rw [e.apply_symm_apply]
             exact (isLocalSeparatingPoint_Icc_iff hab _).2 y.property⟩
         left_inv := fun _ ↦ Subtype.ext (by simp)
-        right_inv := fun _ ↦ Subtype.ext (by simp)
+        right_inv := fun _ ↦ Subtype.ext (by simp only [Homeomorph.apply_symm_apply])
         continuous_toFun := Continuous.subtype_mk
           (continuous_subtypeVal.comp (e.continuous.comp continuous_subtypeVal)) _
         continuous_invFun := Continuous.subtype_mk
@@ -1028,9 +1029,9 @@ theorem testBit_bigOr (m : ℕ → ℕ) (d a b : ℕ) (hd : d.testBit b = true)
     · have ih := testBit_bigOr m d a b hd ha k h
       simp only [bigOr]
       split
-      · simp [Nat.testBit_or, ih]
+      · simp only [Nat.testBit_or, ih, Bool.true_or]
       · exact ih
-    · simp [bigOr, hd, Nat.testBit_or, ha]
+    · simp only [bigOr, hd, ↓reduceIte, Nat.testBit_or, ha, Bool.or_true]
 
 /-- Revision of the mask `acc` of allowed values of the point `y` against the points `z < k`:
 for `z` above `y` keep only the bits of `Ud.getD z 0`, and for `z` below `y` keep only the bits
@@ -1073,7 +1074,8 @@ def search (n : ℕ) (up dn : ℕ → ℕ) (r : ℕ) : ℕ → List ℕ → Bool
 /-- Reading off an entry of a list built from `List.range`. -/
 theorem getD_map_range {g : ℕ → ℕ} {n x : ℕ} (hx : x < n) :
     ((List.range n).map g).getD x 0 = g x := by
-  simp [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hx]
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hx,
+      Option.map_some, Option.getD_some]
 
 section Soundness
 
@@ -1110,10 +1112,10 @@ theorem allows_set {D : List ℕ} (hD : Allows n f D) {x : ℕ} :
   rw [List.getElem?_set]
   split_ifs with h1 h2
   · subst h1
-    simp [Nat.one_shiftLeft, Nat.testBit_two_pow_self]
+    simp only [Nat.one_shiftLeft, Option.getD_some, Nat.testBit_two_pow_self]
   · subst h1
     rw [List.getElem?_eq_none (by omega)] at h
-    simp at h
+    simp only [Option.getD_none, Nat.zero_testBit, Bool.false_eq_true] at h
   · exact h
 
 variable (hf : ∀ x < n, f x < n)
@@ -1146,14 +1148,14 @@ theorem allows_propagate : ∀ (r : ℕ) {D : List ℕ}, Allows n f D →
 masks. -/
 theorem search_sound (r : ℕ) : ∀ (fuel : ℕ) (D : List ℕ), search n up dn r fuel D = true →
     Allows n f D → False
-  | 0, _, h, _ => by simp [search] at h
+  | 0, _, h, _ => by simp only [search, Bool.false_eq_true] at h
   | fuel + 1, D, h, hD => by
     have hP := allows_propagate hf hmono hdn r hD
     simp only [search, Bool.or_eq_true, List.any_eq_true, beq_iff_eq] at h
     rcases h with ⟨x, hx, h0⟩ | h
     · have := hP x (List.mem_range.mp hx)
       rw [h0] at this
-      simp at this
+      simp only [Nat.zero_testBit, Bool.false_eq_true] at this
     · split at h
       · exact absurd h (by decide)
       · next x hfind =>
@@ -1329,7 +1331,7 @@ theorem exists_fixed (f : W → W) (hf : Monotone f) : ∃ x, f x = x := by
       exact hf (a := (pt ⟨x, hx⟩)) (b := (pt ⟨y, hy⟩)) hxy)
     (fun a ha b hb h => dnM_spec ⟨a, ha⟩ ⟨b, hb⟩ h)
     initMasks (fun x hx v hv hvx => initMasks_spec ⟨x, hx⟩ ⟨v, hv⟩ fun h => hvx (by
-      simpa using congrArg Fin.val h)) 30 18 check
+      simpa only using congrArg Fin.val h)) 30 18 check
   rw [hF k hk] at hfix
   exact ⟨(pt ⟨k, hk⟩), Fin.ext hfix⟩
 
@@ -1634,9 +1636,9 @@ theorem disproved : ¬ LelekSimpleClosedCurveSpanEqualsSemiSpan := by
       ← isClosedMap_snd_of_compactSpace.closure_image_eq_of_continuous continuous_snd]
     congr 1
     calc
-      _ = e.symm '' (Prod.fst '' R) := by simp [back, image_image]
+      _ = e.symm '' (Prod.fst '' R) := by simp only [image_image, back]
       _ = e.symm '' (Prod.snd '' R) := by rw [hRproj]
-      _ = _ := by simp [back, image_image]
+      _ = _ := by simp only [image_image, back]
   have hsep : Z ⊆ {p | δ ≤ g p} := by
     apply closure_minimal _ (isClosed_le continuous_const hg)
     rintro _ ⟨p, hp, rfl⟩

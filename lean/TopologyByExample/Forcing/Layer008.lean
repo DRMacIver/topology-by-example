@@ -478,7 +478,7 @@ theorem isCountableIn_upair {x y : ZFSet.{u}} (hx : x ∈ M) (hy : y ∈ M) :
     IsCountableIn M ({x, y} : ZFSet.{u}) := by
   by_cases hxy : x = y
   · subst hxy
-    simpa using isCountableIn_singleton hx
+    simpa only [ZFSet.pair_eq_singleton] using isCountableIn_singleton hx
   · let f := ({ZFSet.pair x (zfNat 0), ZFSet.pair y (zfNat 1)} : ZFSet.{u})
     have hfM : f ∈ M := TransitiveModel.upair_mem
       (TransitiveModel.pair_mem hx
@@ -510,7 +510,7 @@ theorem isCountableIn_union {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
     (hca : IsCountableIn M a) (hcb : IsCountableIn M b) :
     IsCountableIn M (a ∪ b) := by
   have heq : a ∪ b = ZFSet.sUnion ({a, b} : ZFSet.{u}) := by
-    ext z; simp [ZFSet.mem_union]
+    ext z; simp only [ZFSet.mem_union, ZFSet.sUnion_pair]
   rw [heq]
   refine isCountableIn_sUnion_of_isCountableIn (TransitiveModel.upair_mem ha hb)
     (isCountableIn_upair ha hb) fun s hs => ?_
@@ -708,7 +708,7 @@ theorem isFiniteIn_union {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
       ext y; simp only [ZFSet.notMem_empty, iff_false]
       intro hy; obtain ⟨_, _, _, hfS⟩ := hbij
       obtain ⟨x, hx, _⟩ := hfS.2 y hy; exact ZFSet.notMem_empty _ hx
-    have : a ∪ ∅ = a := by ext z; simp
+    have : a ∪ ∅ = a := by ext z; simp only [ZFSet.mem_union, ZFSet.notMem_empty, or_false]
     rw [hb0, this]; exact hfa
   | succ k ih =>
     obtain ⟨f, hfM, hfI, hfS⟩ := hbij
@@ -723,7 +723,7 @@ theorem isFiniteIn_union {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
         ZFSet.mem_singleton]
       by_cases hzx : z = x
       · subst hzx; exact ⟨fun _ => Or.inl rfl, fun _ => Or.inr hxb⟩
-      · simp [hzx]
+      · simp only [hzx, not_false_eq_true, and_true, false_or]
     rw [heq]
     exact isFiniteIn_insert hxM (TransitiveModel.union_mem ha hb'M) hfin'
 
@@ -1184,13 +1184,13 @@ private theorem delta_system_disjoint_case {A : ZFSet.{u}}
       · exfalso
         have hdisj := (hFgood α₂ hα₂).2 α₁ hlt
         rw [apply_eq_of_mem hFFn h₁, apply_eq_of_mem hFFn h₂] at hdisj
-        have : s ∩ s = s := by ext z; simp
+        have : s ∩ s = s := by ext z; simp only [Std.le_refl, ZFSet.inter_eq_left_of_subset]
         exact hNeA s (hBsub (mem_ran.mpr ⟨α₁, h₁⟩)) (this ▸ hdisj)
       · exact heq
       · exfalso
         have hdisj := (hFgood α₁ hα₁).2 α₂ hgt
         rw [apply_eq_of_mem hFFn h₁, apply_eq_of_mem hFFn h₂] at hdisj
-        have : s ∩ s = s := by ext z; simp
+        have : s ∩ s = s := by ext z; simp only [Std.le_refl, ZFSet.inter_eq_left_of_subset]
         exact hNeA s (hBsub (mem_ran.mpr ⟨α₁, h₁⟩)) (this ▸ hdisj)
   have hBunc : ¬ IsCountableIn M B := fun hc =>
     not_isCountableIn_aleph1In (isCountableIn_of_hasInjectionIn aleph1In_mem hBM ⟨F, hFM, hFinj⟩ hc)
@@ -1203,7 +1203,7 @@ private theorem delta_system_disjoint_case {A : ZFSet.{u}}
       (isOrdinal_aleph1In.mem h2) with hlt | rfl | hgt
   · have := (hFgood α₂ h2).2 α₁ hlt
     rw [apply_eq_of_mem hFFn hα₁, apply_eq_of_mem hFFn hα₂] at this
-    have hcomm : s₁ ∩ s₂ = s₂ ∩ s₁ := by ext z; simp [and_comm]
+    have hcomm : s₁ ∩ s₂ = s₂ ∩ s₁ := by ext z; simp only [ZFSet.mem_inter, and_comm]
     rwa [hcomm]
   · exact (hne (hFFn.2 α₁ s₁ s₂ hα₁ hα₂)).elim
   · have := (hFgood α₁ h1).2 α₂ hgt
@@ -1276,9 +1276,9 @@ private theorem delta_system_of_size (k : ℕ) :
           by_cases hzx : z = x
           · subst hzx; exact ⟨fun _ => hx₂, fun _ => hx₁⟩
           · have hmem₁ : z ∈ s₁ \ {x} ↔ z ∈ s₁ := by
-              simp [ZFSet.mem_sdiff, ZFSet.mem_singleton, hzx]
+              simp only [ZFSet.mem_sdiff, ZFSet.mem_singleton, hzx, not_false_eq_true, and_true]
             have hmem₂ : z ∈ s₂ \ {x} ↔ z ∈ s₂ := by
-              simp [ZFSet.mem_sdiff, ZFSet.mem_singleton, hzx]
+              simp only [ZFSet.mem_sdiff, ZFSet.mem_singleton, hzx, not_false_eq_true, and_true]
             rw [← hmem₁, ← hmem₂, ← ht₁, ← ht₂]
       have hA'Unc : ¬ IsCountableIn M A' := fun hc =>
         hAxUnc (isCountableIn_of_hasInjectionIn hAxM hA'M ⟨g, hgM, hgInj⟩ hc)
@@ -1342,9 +1342,11 @@ private theorem delta_system_of_size (k : ℕ) :
             by_cases hzx : z = x
             · subst hzx; exact ⟨fun h => (hxnt₁ h).elim, fun h => (hxnt₂ h).elim⟩
             · have hm₁ : z ∈ insert x (w₁ \ {x}) ↔ z ∈ w₁ \ {x} := by
-                simp [ZFSet.mem_insert_iff, hzx]
+                simp only [ZFSet.mem_insert_iff, hzx, ZFSet.mem_sdiff, ZFSet.mem_singleton,
+                    not_false_eq_true, and_true, false_or]
               have hm₂ : z ∈ insert x (w₂ \ {x}) ↔ z ∈ w₂ \ {x} := by
-                simp [ZFSet.mem_insert_iff, hzx]
+                simp only [ZFSet.mem_insert_iff, hzx, ZFSet.mem_sdiff, ZFSet.mem_singleton,
+                    not_false_eq_true, and_true, false_or]
               rw [← hm₁, ← hm₂, ← hs₁, ← hs₂]
         exact hB'Unc (isCountableIn_of_hasInjectionIn hB'M hBM ⟨h, hhM, hhInj⟩ hc)
       refine ⟨B, hBM, hBsub, hBUnc, insert x r', TransitiveModel.insert_mem hxM hr'M,

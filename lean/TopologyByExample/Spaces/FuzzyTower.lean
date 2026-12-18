@@ -143,7 +143,7 @@ theorem separable : SeparableSpace Space := by
           simp only [beq_iff_eq]
           intro hpn
           exact hn (List.mem_toFinset.mpr (List.mem_map.mpr ⟨p, hp, hpn⟩))
-        simp [hnone] }
+        simp only [hnone] }
   refine ⟨⟨range (fun l ↦ point (mkFinFun l)), countable_range _, fun x ↦ ?_⟩⟩
   rw [mem_closure_iff]
   intro U hUo hxU
@@ -201,13 +201,13 @@ theorem separable : SeparableSpace Space := by
         cases hres : l.find? (fun p ↦ p.1 == n) with
         | none =>
           have := (List.find?_eq_none.mp hres) (n, q_of n hns) hmem
-          simp at this
+          simp only [BEq.rfl, not_true_eq_false] at this
         | some p =>
           have hp_mem := List.mem_of_find?_eq_some hres
-          have hp_eq : p.1 = n := by simpa using List.find?_some hres
+          have hp_eq : p.1 = n := by simpa only [beq_iff_eq] using List.find?_some hres
           have hp_eq' : p = (n, q_of n hns) := by
             obtain ⟨⟨k, hk⟩, _, rfl⟩ := List.mem_map.mp hp_mem
-            dsimp at hp_eq
+            dsimp only at hp_eq
             subst hp_eq
             rfl
           rw [hp_eq']
@@ -223,7 +223,7 @@ theorem separable : SeparableSpace Space := by
       exact hεpos
   have hbits_diff : ∀ p : ℕ ⊕ OmegaOne, dist (bits (mkFinFun l) p) (bits f p) < ε := by
     rintro (n | α)
-    · simpa [bits, Subtype.dist_eq, Real.dist_eq] using hval_diff n
+    · simpa only [bits, Subtype.dist_eq, Real.dist_eq] using hval_diff n
     · classical
       rw [Subtype.dist_eq, Real.dist_eq, abs_lt]
       have hsupp : (mkFinFun l).supp = f.supp := by
@@ -238,7 +238,7 @@ theorem separable : SeparableSpace Space := by
             List.mem_map.mpr ⟨⟨n, hn⟩, Finset.mem_toList.mpr (Finset.mem_attach _ _), rfl⟩, rfl⟩
       let S := f.supp.filter (· ∈ towerSet α)
       have h1 : bits (mkFinFun l) (.inr α) = S.sup (mkFinFun l).val := by
-        simp [bits, S, hsupp]
+        simp only [bits, hsupp, S]
       have h2 : bits f (.inr α) = S.sup f.val := rfl
       rw [h1, h2]
       by_cases hSne : S.Nonempty
@@ -253,7 +253,7 @@ theorem separable : SeparableSpace Space := by
         rw [heq₂] at hle₂ ⊢
         constructor <;> linarith
       · rw [Finset.not_nonempty_iff_eq_empty] at hSne
-        simp [hSne, hεpos]
+        simp only [hSne, Finset.sup_empty, Icc.coe_bot, sub_self, Left.neg_neg_iff, hεpos, and_self]
   refine ⟨point (mkFinFun l), ?_, mem_range_self l⟩
   change bits (mkFinFun l) ∈ W
   apply hFV
@@ -476,7 +476,8 @@ theorem locallyArcConnected : LocallyInjectivelyPathConnectedSpace Space := by
   have hBo : IsOpen B := by
     have heq : B = ⋂ p ∈ F.attach,
         {y : Cube | a p.val p.property < (y p.val : ℝ) ∧ (y p.val : ℝ) < b p.val p.property} := by
-      ext y; simp [B]
+      ext y; simp only [Sum.forall, mem_ofPred_eq, Finset.mem_attach, iInter_true, mem_iInter,
+          Subtype.forall, B]
     rw [heq]
     refine isOpen_biInter_finset fun p _ ↦ ?_
     have hc : Continuous (fun y : Cube ↦ (y p.val : ℝ)) :=
@@ -529,20 +530,20 @@ private theorem cutCube_mem_space (α : WithTop OmegaOne) : cutCube α ∈ Space
     intro β hβ
     obtain ⟨p, _, hp⟩ := Finset.mem_biUnion.mp hβ
     rcases p with n | β'
-    · simp at hp
+    · simp only [Finset.notMem_empty] at hp
     · by_cases h : (β' : WithTop OmegaOne) < α
       · simp only [h, ↓reduceIte, Finset.mem_singleton] at hp
         exact hp ▸ h
-      · simp [h] at hp
+      · simp only [h, ↓reduceIte, Finset.notMem_empty] at hp
   have hI_ge : ∀ γ ∈ I_ge, α ≤ (γ : WithTop OmegaOne) := by
     intro γ hγ
     obtain ⟨p, _, hp⟩ := Finset.mem_biUnion.mp hγ
     rcases p with n | γ'
-    · simp at hp
+    · simp only [Finset.notMem_empty] at hp
     · by_cases h : α ≤ (γ' : WithTop OmegaOne)
       · simp only [h, ↓reduceIte, Finset.mem_singleton] at hp
         exact hp ▸ h
-      · simp [h] at hp
+      · simp only [h, ↓reduceIte, Finset.notMem_empty] at hp
   have hex_n : ∃ n : ℕ, N ≤ n ∧ (∀ β ∈ I_lt, n ∈ towerSet β) ∧ (∀ γ ∈ I_ge, n ∉ towerSet γ) := by
     cases α with
     | top =>
@@ -600,7 +601,7 @@ private theorem cutCube_mem_space (α : WithTop OmegaOne) : cutCube α ∈ Space
   let f : FinFun :=
     { supp := {n}
       val := fun k ↦ if k = n then 1 else 0
-      zero_outside := fun k hk ↦ by simp [Finset.mem_singleton.not.mp hk] }
+      zero_outside := fun k hk ↦ by simp only [Finset.mem_singleton.not.mp hk, ↓reduceIte] }
   refine ⟨bits f, hFV fun p hp ↦ ?_, mem_range_self f⟩
   have heq : bits f p = cutCube α p := by
     rcases p with k | β
@@ -609,14 +610,14 @@ private theorem cutCube_mem_space (α : WithTop OmegaOne) : cutCube α ∈ Space
           Finset.mem_biUnion.mpr ⟨.inl k, hp, Finset.mem_singleton_self _⟩
         exact Nat.lt_of_succ_le (Finset.le_sup (f := id) hmem)
       have hkn : k ≠ n := (lt_of_lt_of_le hklt hnN).ne
-      simp [bits, f, cutCube, hkn]
+      simp only [bits, hkn, ↓reduceIte, cutCube, f]
     · by_cases hβα : (β : WithTop OmegaOne) < α
       · have hβ_mem : β ∈ I_lt := Finset.mem_biUnion.mpr ⟨.inr β, hp, by simp [hβα]⟩
         have hnβ : n ∈ towerSet β := hn_lt β hβ_mem
         rw [bits_inr_eq_sSup]
         simp only [cutCube, hβα, ↓reduceIte]
         apply le_antisymm (show (⨆ n ∈ towerSet β, f.val n) ≤ 1 from unitInterval.le_one _)
-        exact le_iSup₂_of_le n hnβ (by simp [f])
+        exact le_iSup₂_of_le n hnβ (by simp only [↓reduceIte, Std.le_refl, f])
       · have hαβ : α ≤ (β : WithTop OmegaOne) := not_lt.mp hβα
         have hβ_mem : β ∈ I_ge := Finset.mem_biUnion.mpr ⟨.inr β, hp, by simp [hαβ]⟩
         have hnβ : n ∉ towerSet β := hn_ge β hβ_mem
@@ -625,7 +626,7 @@ private theorem cutCube_mem_space (α : WithTop OmegaOne) : cutCube α ∈ Space
         apply le_antisymm _ (show (0 : I) ≤ (⨆ n ∈ towerSet β, f.val n) from unitInterval.nonneg _)
         refine iSup₂_le fun k hk ↦ ?_
         have hkn : k ≠ n := fun h ↦ hnβ (h ▸ hk)
-        simp [f, hkn]
+        simp only [hkn, ↓reduceIte, Std.le_refl, f]
   rw [heq]
   exact (hV p hp).2
 
@@ -651,7 +652,7 @@ theorem not_countablyTight : ¬CountablyTightSpace Space := by
       · rfl
       · have hβS : β ∈ S := Finset.mem_biUnion.mpr ⟨.inr β, hp, Finset.mem_singleton_self _⟩
         have hlt : β < α₀ := lt_of_le_of_lt (Finset.le_sup (f := id) hβS) (Order.lt_succ _)
-        simp [cutCube, WithTop.coe_lt_coe.mpr hlt, WithTop.coe_lt_top]
+        simp only [cutCube, WithTop.coe_lt_coe.mpr hlt, ↓reduceIte, WithTop.coe_lt_top]
     rw [heq]
     exact (hV p hp).2
   obtain ⟨C, hCA, hCcnt, hxC⟩ := hct.out A (cutPt ⊤) hmem
@@ -671,7 +672,7 @@ theorem not_countablyTight : ¬CountablyTightSpace Space := by
   have hzero : y.val (.inr γ) = 0 := by
     rw [hy_eq]
     change cutCube (idx ⟨y, hyC⟩ : WithTop OmegaOne) (.inr γ) = 0
-    simp [cutCube, not_lt.mpr (WithTop.coe_le_coe.mpr hle)]
+    simp only [cutCube, not_lt.mpr (WithTop.coe_le_coe.mpr hle), ↓reduceIte]
   have : (1 / 2 : ℝ) < (0 : ℝ) := by simpa [O, hzero] using hyO
   norm_num at this
 
@@ -695,7 +696,7 @@ private theorem smul_mem_space (c : I) {x : Space} :
           by nlinarith [c.property.1, c.property.2, (f.val n).property.1, (f.val n).property.2]⟩
         zero_outside := fun n hn ↦ by
           apply Subtype.ext
-          simp [f.zero_outside n hn] }
+          simp only [f.zero_outside n hn, Icc.coe_zero, mul_zero] }
     refine ⟨g, funext fun p ↦ ?_⟩
     rcases p with n | α
     · rfl
@@ -715,7 +716,7 @@ private theorem smul_mem_space (c : I) {x : Space} :
         · rw [heq₂]
           exact hle₁
       · rw [Finset.not_nonempty_iff_eq_empty] at hSne
-        simp [S, hSne]
+        simp only [hSne, Finset.sup_empty, Icc.coe_bot, mul_zero, S]
   have himg := image_closure_subset_closure_image hopc (mem_image_of_mem op x.property)
   refine closure_mono ?_ himg
   rintro _ ⟨_, ⟨f, rfl⟩, rfl⟩
@@ -731,7 +732,7 @@ theorem not_completelyNormal : ¬CompletelyNormalSpace Space := by
       ext α
       simp only [topSeg, mem_compl_iff, mem_Ioi, not_lt, mem_Iio]
       cases α with
-      | top => simp
+      | top => simp only [WithTop.coe_bot, le_bot_iff, top_ne_bot, not_top_lt]
       | coe α₀ =>
         exact WithTop.coe_le_coe.trans (Order.lt_succ_iff.symm.trans WithTop.coe_lt_coe.symm)
     rw [← isOpen_compl_iff, hcompl]
@@ -753,7 +754,7 @@ theorem not_completelyNormal : ¬CompletelyNormalSpace Space := by
           ext α
           simp only [mem_compl_iff, mem_Ioi, not_lt, mem_Iio]
           cases α with
-          | top => simp
+          | top => simp only [top_le_iff, WithTop.coe_ne_top, not_top_lt]
           | coe α₀ =>
             exact WithTop.coe_le_coe.trans (Order.lt_succ_iff.symm.trans WithTop.coe_lt_coe.symm)
         rw [← isOpen_compl_iff, hcompl]

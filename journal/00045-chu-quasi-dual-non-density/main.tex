@@ -14,16 +14,16 @@
 \newcommand{\triv}{\mathbf{1}}
 
 \title[Failure of Density in the Chu Quasi-Dual]{Failure of Density of a Topological Group in Its Chu Quasi-Dual}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that there exists a discrete maximally almost periodic (MAP) topological group $G$ for which the image of the canonical evaluation homomorphism $\varepsilon : G \to \Chu{G}$ is not dense in the Chu quasi-dual $\Chu{G}$ equipped with its compact-open topology, and for which $\varepsilon$ does not yield a topological group isomorphism between the Bohr compactifications $bG$ and $b(\Chu{G})$. Specifically, let $G$ be the discrete group of null-homotopic continuous self-maps of the unit three-sphere $S^3$ under pointwise quaternion multiplication. We show that every finite-dimensional unitary representation $\pi$ of $G$ has only finitely many exceptional points on $S^3$ where every neighbourhood fails to have abelian image, and kills all sufficiently small maps supported inside an open set with abelian image via a local two-commutator factorisation. Modifying the identity map of $S^3$ inside a small admissible ball produces a null-homotopic map whose image under $\pi$ is independent of the choice of ball; assembling these values yields a continuous quasi-representation $p \in \Chu{G}$ whose restriction to the compact family of two-dimensional point-evaluation representations recovers $\id_{S^3}$. Since every null-homotopic self-map of $S^3$ sends some point to its antipode and this condition is closed in $C(S^3, S^3)$, $p$ lies outside $\cl{\varepsilon(G)}$. Moreover, preservation of the alternating line in the tensor square of each point-evaluation representation forces restriction to define a continuous homomorphism $\tau : \Chu{G} \to C(S^3, S^3)$, and a continuous circle character on the discrete abelian quotient $C(S^3, S^3)/G$ detects $\id_{S^3}$ while vanishing on $G$, obstructing any compatible isomorphism $bG \cong b(\Chu{G})$. This answers in the negative Questions~3 and~4 of Galindo, Hern\'andez, and Wu (2007), attributed to Poguntke and Wu respectively.
 \end{abstract}
-\JournalMasthead{TBE-J-00045}{1.1.0}{2026-12-17}
+\JournalMasthead{TBE-J-00045}{1.1.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0464} and \TbeOpNum{1151}. Article page: \url{https://topologybyexample.com/journal/00045/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0464} and \TbeOpNum{1151}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00045/}. CC BY 4.0.}
 
 \section{Introduction}
 

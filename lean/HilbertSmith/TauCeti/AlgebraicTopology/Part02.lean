@@ -151,13 +151,15 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
 include hU hV in
 private lemma isOpen_vecCons : ∀ i, IsOpen (![U, V] i) := by
-  simp [Fin.forall_fin_two, hU, hV]
+  simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.forall_fin_two, Fin.isValue,
+      Matrix.cons_val_zero, hU, Matrix.cons_val_one, Matrix.cons_val_fin_one, hV, and_self]
 
 include hUV in
 private lemma iUnion_vecCons : ⋃ i, ![U, V] i = Set.univ := by
   rw [← hUV]
   ext
-  simp [Fin.exists_fin_two]
+  simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Set.mem_iUnion, Fin.exists_fin_two, Fin.isValue,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Set.mem_union]
 
 /-- The Mayer–Vietoris connecting morphism `Hₙ(X) ⟶ Hₘ(U ∩ V)`, where `m + 1 = n`, for an open
 cover of `X` by `U` and `V`. It is the connecting morphism of the Mayer–Vietoris sequence of the
@@ -194,7 +196,8 @@ lemma mayerVietorisδ_toBiprod (n m : ℕ) (h : m + 1 = n := by lia) :
       SSet.mayerVietorisToBiprod R
         (toSSet.map (ofHom (ContinuousMap.inclusion (Set.inter_subset_left (t := V)))))
         (toSSet.map (ofHom (ContinuousMap.inclusion (Set.inter_subset_right (s := U))))) m = 0 := by
-  simp [mayerVietorisδ]
+  simp only [mayerVietorisδ, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Category.assoc,
+      SSet.mayerVietorisδ_toBiprod, comp_zero]
 
 @[reassoc (attr := simp)]
 lemma mayerVietorisFromBiprod_δ (n m : ℕ) (h : m + 1 = n := by lia) :
@@ -282,7 +285,8 @@ lemma mayerVietorisδ_naturality (n m : ℕ) (h : m + 1 = n := by lia) :
           f.hom.continuous.restrict (hfU.inter_inter hfV)⟩)) R m =
       SSet.homologyMap (toSSet.map f) R n ≫ mayerVietorisδ R hU' hV' hUV' n m h := by
   have hf : ∀ i, Set.MapsTo f (![U, V] i) (![U', V'] (id i)) := by
-    simp [Fin.forall_fin_two, hfU, hfV]
+    simp only [Nat.succ_eq_add_one, Nat.reduceAdd, id_eq, Fin.forall_fin_two, Fin.isValue,
+        Matrix.cons_val_zero, hfU, Matrix.cons_val_one, Matrix.cons_val_fin_one, hfV, and_self]
   have hsmall := TauCeti.smallSingularHomologyIso_naturality R ![U, V] (isOpen_vecCons hU hV)
     (iUnion_vecCons hUV) ![U', V'] f id hf (isOpen_vecCons hU' hV') (iUnion_vecCons hUV') n
   have hnat := SSet.mayerVietorisδ_naturality R
@@ -413,8 +417,10 @@ lemma reducedMayerVietorisδ_comp_ι (k : ℕ) :
     reducedMayerVietorisδ R hU hV hUV k ≫ (reducedSingularHomologyι R k).app (of ↥(U ∩ V)) =
       mayerVietorisδ R hU hV hUV (k + 1) k := by
   cases k with
-  | zero => simp [reducedMayerVietorisδ]
-  | succ k => simp [reducedMayerVietorisδ, ← reducedSingularHomologySuccIso_hom]
+  | zero => simp only [Nat.reduceAdd, reducedMayerVietorisδ, reducedSingularHomologyι_zero_app,
+      Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, kernel.lift_ι]
+  | succ k => simp only [reducedMayerVietorisδ, ← reducedSingularHomologySuccIso_hom,
+      Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
 
 /-- **The reduced Mayer–Vietoris connecting morphism is an isomorphism when both open sets are
 acyclic in the adjacent degrees**: if the reduced homology of `U` and of `V` vanishes in degrees
@@ -778,7 +784,7 @@ lemma shortExact_singularChainComplexShortComplex :
 @[no_expose]
 noncomputable def singularHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
     (outerPair.obj T).singularHomology R n ⟶ (innerPair.obj T).singularHomology R m :=
-  (T.shortExact_singularChainComplexShortComplex R).δ n m (by simpa)
+  (T.shortExact_singularChainComplexShortComplex R).δ n m (by simpa only [ComplexShape.down_Rel])
 
 @[reassoc (attr := simp)]
 lemma singularHomologyδ_comp (n m : ℕ) (h : m + 1 = n := by lia) :
@@ -823,7 +829,7 @@ lemma singularHomologyδ_eq_comp_singularHomologyπ (n m : ℕ) (h : m + 1 = n :
   have key := HomologicalComplex.HomologySequence.δ_naturality
     (outerPairToShortComplexMap T R)
     ((outerPair.obj T).shortExact_singularChainComplexShortComplex R)
-    (T.shortExact_singularChainComplexShortComplex R) n m (by simpa)
+    (T.shortExact_singularChainComplexShortComplex R) n m (by simpa only [ComplexShape.down_Rel])
   simp only [outerPairToShortComplexMap_τ₁, outerPairToShortComplexMap_τ₃,
     HomologicalComplex.homologyMap_id, Category.id_comp] at key
   exact key.symm
@@ -840,7 +846,7 @@ lemma singularHomologyδ_naturality {T T' : TopTriple.{w}} (φ : T ⟶ T') (R : 
   HomologicalComplex.HomologySequence.δ_naturality
     (singularChainComplexShortComplexMap φ R)
     (T.shortExact_singularChainComplexShortComplex R)
-    (T'.shortExact_singularChainComplexShortComplex R) n m (by simpa)
+    (T'.shortExact_singularChainComplexShortComplex R) n m (by simpa only [ComplexShape.down_Rel])
 
 /-- The map `H₀(X, B) ⟶ H₀(X, A)` at the end of the long exact sequence of a triple is an
 epimorphism. -/
@@ -913,7 +919,7 @@ private theorem smul_sub_smul_ne_zero_of_ne {E : Type*} [SeminormedAddCommGroup 
   intro h
   have h' : (1 - u) • x = u • p := by rwa [sub_eq_zero] at h
   have habs : |1 - u| = |u| := by
-    simpa [norm_smul, hx, hp, Real.norm_eq_abs] using congrArg norm h'
+    simpa only [norm_smul, Real.norm_eq_abs, hx, mul_one, hp] using congrArg norm h'
   have hu : u = 1 / 2 := by
     have hsquare := congrArg (fun r : ℝ => r ^ 2) habs
     simp only [sq_abs] at hsquare
@@ -959,20 +965,20 @@ private theorem coe_normalizeSegmentToSphere_apply (u : I) (y : Y) :
 private theorem coe_normalizeSegmentToSphere_zero_left (y : Y) :
     ((normalizeSegmentToSphere f g hf hg h0 (0, y) : sphere (0 : E) 1) : E) = normalize (f y) := by
   rw [coe_normalizeSegmentToSphere_apply]
-  simp
+  simp only [Set.Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero]
 
 /-- The segment homotopy ends at the radial projection of `g`. -/
 private theorem coe_normalizeSegmentToSphere_one_left (y : Y) :
     ((normalizeSegmentToSphere f g hf hg h0 (1, y) : sphere (0 : E) 1) : E) = normalize (g y) := by
   rw [coe_normalizeSegmentToSphere_apply]
-  simp
+  simp only [Set.Icc.coe_one, sub_self, zero_smul, one_smul, zero_add]
 
 /-- Where `f` and `g` agree at a unit vector the segment homotopy stays at that vector. -/
 private theorem coe_normalizeSegmentToSphere_apply_of_eq {y : Y} {v : E} (hfy : f y = v)
     (hgy : g y = v) (hv : ‖v‖ = 1) (u : I) :
     ((normalizeSegmentToSphere f g hf hg h0 (u, y) : sphere (0 : E) 1) : E) = v := by
   rw [coe_normalizeSegmentToSphere_apply, hfy, hgy, ← add_smul]
-  simpa using normalize_eq_self_of_norm_eq_one hv
+  simpa only [sub_add_cancel, one_smul] using normalize_eq_self_of_norm_eq_one hv
 
 end Segment
 
@@ -1145,10 +1151,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 antipode. -/
 theorem sphere_eq_pair_of_finrank_eq_one (h : finrank ℝ E = 1) {p : E}
     (hp : p ∈ sphere (0 : E) 1) : sphere (0 : E) 1 = {p, -p} := by
-  have hp' : ‖p‖ = 1 := by simpa using hp
+  have hp' : ‖p‖ = 1 := by simpa only [mem_sphere_iff_norm, sub_zero] using hp
   have hp0 : p ≠ 0 := by
     rintro rfl
-    simp at hp'
+    simp only [norm_zero, zero_ne_one] at hp'
   ext x
   simp only [mem_sphere_zero_iff_norm, Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
@@ -1156,11 +1162,11 @@ theorem sphere_eq_pair_of_finrank_eq_one (h : finrank ℝ E = 1) {p : E}
     obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_ne_zero' p hp0).mp h x
     rw [norm_smul, hp', mul_one, Real.norm_eq_abs] at hx
     rcases (abs_eq zero_le_one).mp hx with rfl | rfl
-    · simp
-    · simp
+    · simp only [one_smul, true_or]
+    · simp only [neg_smul, one_smul, or_true]
   · rintro (rfl | rfl)
     · exact hp'
-    · simpa using hp'
+    · simpa only [norm_neg] using hp'
 
 /-- The unit sphere of a one-dimensional real normed space is finite. -/
 theorem finite_sphere_of_finrank_eq_one (h : finrank ℝ E = 1) : Finite (sphere (0 : E) 1) := by
@@ -1298,7 +1304,9 @@ private def toSphereOrthogonal :
 private lemma coe_toSphereOrthogonal_apply (x : {x : sphere (0 : E) 1 | (x : E) ∉ K}) :
     ((toSphereOrthogonal K x : Kᗮ) : E) =
       normalize (Kᗮ.starProjection ((x : sphere (0 : E) 1) : E)) := by
-  simp [toSphereOrthogonal, NormedSpace.normalize]
+  simp only [toSphereOrthogonal, Set.mem_ofPred_eq, coe_normalizeToSphere_apply,
+      NormedSpace.normalize, ← Submodule.norm_coe, Submodule.coe_orthogonalProjectionOnto_apply,
+      Submodule.starProjection_orthogonal_val, SetLike.val_smul]
 
 /-- The inclusion of the unit sphere of `Kᗮ` into the unit sphere minus `K`. -/
 private def ofSphereOrthogonal :
@@ -1333,7 +1341,7 @@ private def deformation :
   have hmem : ∀ z, normalizeToSphere g hg hg0 z ∈ {x : sphere (0 : E) 1 | (x : E) ∉ K} :=
     fun z h => by
       apply hgK z
-      simpa using K.smul_mem ‖g z‖ h
+      simpa only [coe_normalizeToSphere_apply, norm_smul_normalize] using K.smul_mem ‖g z‖ h
   { toFun z := ⟨_, hmem z⟩
     continuous_toFun := (ContinuousMap.continuous _).subtype_mk hmem
     map_zero_left x := by

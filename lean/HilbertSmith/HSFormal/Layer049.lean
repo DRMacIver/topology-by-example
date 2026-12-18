@@ -116,7 +116,7 @@ variable {X : Type*} [PseudoEMetricSpace X] {C D : ℕ → BasedComplex} {a : �
 
 theorem PropTendsto.transpose {u : ∀ i, Matrix (D i).X (C i).X ℚ} (hu : PropTendsto u a b) :
     PropTendsto (fun i ↦ (u i)ᵀ) b a := by
-  simpa [PropTendsto, prop_transpose] using hu
+  simpa only [PropTendsto, prop_transpose] using hu
 
 theorem PropTendsto.diagonal (v : ∀ i, (C i).X → ℚ) :
     PropTendsto (fun i ↦ Matrix.diagonal (v i)) a a :=
@@ -341,7 +341,7 @@ theorem dualHomotopy_toHomotopy_hom {F G : Hom A B} (K : Htpy F G) (hA : A.DimLE
   by_cases hr : r + 1 = r'
   swap
   · have h₁ := (dualHomotopy (asymptoticObjInvolution π X) N (K.toHomotopy π)).zero r r'
-      (by simpa using hr)
+      (by simpa only [ComplexShape.down_Rel] using hr)
     have h₂ := ((K.dual hA hB).toHomotopy π).zero r r' (by simpa using hr)
     rw [h₁, h₂, zero_comp, comp_zero]
   subst hr
@@ -426,7 +426,7 @@ def dualIsoQuot (A : ControlledSeq Y) (N : ℕ) (hN : A.DimLE N) :
 theorem dualIsoQuot_hom_f (A : ControlledSeq Y) (N : ℕ) (hN : A.DimLE N) (r : ℤ) :
     (dualIsoQuot π A N hN).hom.f r =
       AsymptoticCategory.functor.map ((dualIso π A N hN).hom.f r) := by
-  simp [dualIsoQuot, asymptoticQuotInv_F]
+  simp only [dualComplex_X, Functor.mapHomologicalComplex_obj_X, asymptoticQuotInv_F, dualIsoQuot]
   erw [Iso.trans_hom, HomologicalComplex.comp_f, Iso.symm_hom, InvFunctor.mapDualIso_inv_f,
     Category.id_comp]
   rfl
@@ -504,19 +504,19 @@ theorem supportedIn_id (hN : A.DimLE N) :
 @[reducible] def symPoincareObj (P : A.SymDuality N hN) : SymPoincare (asymptoticObjInvolution π X) N where
   C := A.toComplex π
   p := 𝟙 _
-  p_idem := by simp
+  p_idem := by simp only [Category.comp_id]
   support := supportedIn_id π hN
   φ := dualityMap π hN P.hom
-  φ_kar := by simp
+  φ_kar := by simp only [dualHom_id, Category.comp_id, Category.id_comp]
   symm := isStrictSymm_dualityMap P.symm
   poincare := by
     refine ⟨P.inv.toComplex π ≫ (dualIso π A N hN).inv, by simp, ⟨?_⟩, ⟨?_⟩⟩
     · refine homotopyCongr (P.invHom.toHomotopy π) ?_ (Hom.toComplex_id A)
-      rw [Hom.toComplex_comp]; simp [dualityMap]
+      rw [Hom.toComplex_comp]; simp only [dualityMap, Category.assoc, Iso.inv_hom_id_assoc]
     · refine homotopyCongr (((P.homInv.toHomotopy π).compRight (dualIso π A N hN).inv).compLeft
         (dualIso π A N hN).hom) ?_ ?_
-      · rw [Hom.toComplex_comp]; simp [dualityMap]
-      · simp [Hom.toComplex_id]
+      · rw [Hom.toComplex_comp]; simp only [Category.assoc, dualityMap]
+      · simp only [Hom.toComplex_id, Category.id_comp, Iso.hom_inv_id, dualHom_id]
 
 theorem symPoincareObj_C (P : A.SymDuality N hN) : (P.symPoincareObj π).C = A.toComplex π := rfl
 
@@ -605,8 +605,8 @@ theorem GraphHtpy.dualHomotopy_toHomotopy_hom {F F' : GraphHom π τ A B} (K : G
   by_cases hr : r + 1 = r'
   swap
   · have h₁ := (dualHomotopy (asymptoticObjInvolution π X) N K.toHomotopy).zero r r'
-      (by simpa using hr)
-    have h₂ := (K.dual hA hB).toHomotopy.zero r r' (by simpa using hr)
+      (by simpa only [ComplexShape.down_Rel] using hr)
+    have h₂ := (K.dual hA hB).toHomotopy.zero r r' (by simpa only [ComplexShape.down_Rel] using hr)
     rw [h₁, h₂, zero_comp, comp_zero]
   subst hr
   change (r + 1).negOnePow • AsymptoticObject.transpose (graphHom π τ (fun i j ↦ (K.h i j).h)
@@ -679,7 +679,7 @@ theorem PropTendsto.quot {u : ∀ i, Matrix (D'.C i).X (D.C i).X ℚ}
 
 theorem nearProj_transpose {α : Type*} [DecidableEq α] (P : α → Prop) :
     (nearProj P)ᵀ = nearIncl P := by
-  ext ρ σ; simp [nearProj, nearIncl]
+  ext ρ σ; simp only [nearProj, transpose_apply, of_apply, nearIncl]
 
 theorem nearIncl_transpose {α : Type*} [DecidableEq α] (P : α → Prop) :
     (nearIncl P)ᵀ = nearProj P := by

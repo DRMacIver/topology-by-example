@@ -327,11 +327,13 @@ def alternating (n : ℕ) : ℝ :=
 
 /-- Even terms give the reciprocal sequence. -/
 @[simp] theorem alternating_even (n : ℕ) : alternating (2 * n) = reciprocal n := by
-  simp [alternating]
+  simp only [alternating, Nat.mul_mod_right, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, mul_div_cancel_left₀]
 
 /-- Odd terms give its translate by one. -/
 @[simp] theorem alternating_odd (n : ℕ) : alternating (2 * n + 1) = 1 + reciprocal n := by
-  simp [alternating, Nat.mul_add_div]
+  simp only [alternating, Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte,
+      gt_iff_lt, Order.lt_two_iff, zero_le, Nat.mul_add_div, Nat.reduceDiv, add_zero]
 
 /-- The range is exactly the alternating reciprocal subset. -/
 theorem range_alternating : range alternating = AlternatingReciprocals.subset := by
@@ -382,7 +384,7 @@ theorem alternating_not_tendsto_zero : ¬Tendsto alternating atTop (𝓝 (0 : �
   have hz : Tendsto (fun n ↦ 1 + reciprocal n) atTop (𝓝 (0 : ℝ)) := by
     simpa only [Function.comp_def, alternating_odd] using h.comp ht
   have ho : Tendsto (fun n ↦ 1 + reciprocal n) atTop (𝓝 (1 : ℝ)) := by
-    simpa using tendsto_const_nhds.add tendsto_reciprocal
+    simpa only [add_zero] using tendsto_const_nhds.add tendsto_reciprocal
   have := tendsto_nhds_unique hz ho
   norm_num at this
 
@@ -503,14 +505,15 @@ private theorem second_nonneg {x : ℝ} (hx : x ∈ secondSet) : 0 ≤ x := by
 theorem no_strictMono_image {f : ℝ → ℝ} (hf : StrictMono f) :
     f '' firstSet ≠ secondSet := by
   intro he
-  have hzero : (0 : ℝ) ∈ firstSet := by simp [firstSet]
+  have hzero : (0 : ℝ) ∈ firstSet := by simp only [firstSet, singleton_union, union_singleton,
+      mem_insert_iff, OfNat.zero_ne_ofNat, mem_Icc, Nat.ofNat_nonneg, and_true, true_or, or_true]
   have hmin : f 0 = 0 := by
     have hlo := second_nonneg (he ▸ mem_image_of_mem f hzero)
     obtain ⟨x, hx, hfx⟩ := he.symm ▸ (show (0 : ℝ) ∈ secondSet by simp [secondSet])
     have hhi := hf.monotone (first_bounds hx).1
     rw [hfx] at hhi
     exact le_antisymm hhi hlo
-  have hpos : 0 < f 1 := by simpa [hmin] using hf (show (0 : ℝ) < 1 by norm_num)
+  have hpos : 0 < f 1 := by simpa only [hmin] using hf (show (0 : ℝ) < 1 by norm_num)
   let y : ℝ := min (f 1) 1 / 2
   have hypos : 0 < y := by dsimp [y]; positivity
   have hylt : y < f 1 := by dsimp [y]; linarith [min_le_left (f 1) 1]
@@ -530,14 +533,15 @@ theorem no_strictMono_image {f : ℝ → ℝ} (hf : StrictMono f) :
 theorem no_strictAnti_image {f : ℝ → ℝ} (hf : StrictAnti f) :
     f '' firstSet ≠ secondSet := by
   intro he
-  have hthree : (3 : ℝ) ∈ firstSet := by simp [firstSet]
+  have hthree : (3 : ℝ) ∈ firstSet := by simp only [firstSet, singleton_union, union_singleton,
+      mem_insert_iff, OfNat.ofNat_ne_zero, mem_Icc, Nat.one_le_ofNat, true_and, false_or, true_or]
   have hmin : f 3 = 0 := by
     have hlo := second_nonneg (he ▸ mem_image_of_mem f hthree)
     obtain ⟨x, hx, hfx⟩ := he.symm ▸ (show (0 : ℝ) ∈ secondSet by simp [secondSet])
     have hhi := hf.antitone (first_bounds hx).2
     rw [hfx] at hhi
     exact le_antisymm hhi hlo
-  have hpos : 0 < f 2 := by simpa [hmin] using hf (show (2 : ℝ) < 3 by norm_num)
+  have hpos : 0 < f 2 := by simpa only [hmin] using hf (show (2 : ℝ) < 3 by norm_num)
   let y : ℝ := min (f 2) 1 / 2
   have hypos : 0 < y := by dsimp [y]; positivity
   have hylt : y < f 2 := by dsimp [y]; linarith [min_le_left (f 2) 1]
@@ -675,8 +679,10 @@ theorem closure_intersection_comparison :
     closure (leftOpen ∩ rightOpen) = ∅ ∧
       closure leftOpen ∩ closure rightOpen = {1 / 2} := by
   constructor
-  · simp [open_intersection]
-  · simpa [leftOpen, rightOpen, closure_Ioo] using closed_intersection
+  · simp only [open_intersection, finite_empty, Finite.isClosed, IsClosed.closure_eq]
+  · simpa only [leftOpen, one_div, ne_eq, zero_eq_inv, OfNat.zero_ne_ofNat, not_false_eq_true,
+      closure_Ioo, rightOpen, inv_eq_one, OfNat.ofNat_ne_one, inv_nonneg,
+      Nat.ofNat_nonneg] using closed_intersection
 
 /-- Each of the two adjoining closed intervals is regular closed. -/
 theorem component_closures_interiors :
@@ -686,7 +692,9 @@ theorem component_closures_interiors :
 
 /-- Their singleton intersection is not regular closed. -/
 theorem singleton_not_regularClosed :
-    closure (interior ({1 / 2} : Set ℝ)) ≠ {1 / 2} := by simp
+    closure (interior ({1 / 2} : Set ℝ)) ≠ {1 / 2} := by simp only [one_div, interior_singleton,
+        finite_empty, Finite.isClosed, IsClosed.closure_eq, ne_eq, empty_ne_iff_nonempty,
+        singleton_nonempty]
 
 /-- The interiors of the two closed intervals omit their common midpoint. -/
 theorem interiors_union :
@@ -807,7 +815,7 @@ theorem irrational_not_mem {r : ℝ} (hr : Irrational r) : r ∉ FortSpaces.harm
   rintro (h | ⟨n, hn⟩)
   · exact hr.ne_zero h
   · apply hr.ne_rat (1 / ((n : ℚ) + 1))
-    simpa using hn.symm
+    simpa only [one_div, Rat.cast_inv, Rat.cast_add, Rat.cast_natCast, Rat.cast_one] using hn.symm
 
 /-- Cutting the harmonic set at an irrational number gives a clopen set. -/
 theorem irrational_cut_clopen {r : ℝ} (hr : Irrational r) :
@@ -881,7 +889,8 @@ theorem oddPoint_not_mem_closure (n : ℕ) : oddPoint n ∉ closure (range evenP
 /-- The closure of this open subset is not open. -/
 theorem not_isOpen_closure_evenPoint : ¬IsOpen (closure (range evenPoint)) := by
   intro h
-  have hz : zeroPoint ∈ closure (range evenPoint) := by rw [closure_evenPoint]; simp
+  have hz : zeroPoint ∈ closure (range evenPoint) := by rw [closure_evenPoint]; simp only [
+      mem_insert_iff, mem_range, true_or]
   have he : ∀ᶠ n in atTop, oddPoint n ∈ closure (range evenPoint) :=
     tendsto_oddPoint (h.mem_nhds hz)
   obtain ⟨n, hn⟩ := he.exists
@@ -1060,7 +1069,8 @@ theorem tendsto_compress_nat : Tendsto (fun n : ℕ ↦ compress n) atTop (𝓝 
     field_simp
     ring
   simp_rw [he]
-  simpa using tendsto_const_nhds.sub (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  simpa only [one_div,
+      sub_zero] using tendsto_const_nhds.sub (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
 /-- The integer enumeration is Cauchy for the compressed metric. -/
 theorem metric_cauchy_nat :
@@ -1330,7 +1340,7 @@ theorem real_capped_unit_ball :
     @Metric.ball ℝ (cappedMetric ℝ).toPseudoMetricSpace 0 1 = Ioo (-1) 1 := by
   ext x
   change min (dist x 0) 1 < 1 ↔ -1 < x ∧ x < 1
-  simp [min_lt_iff, abs_lt]
+  simp only [dist_zero_right, Real.norm_eq_abs, min_lt_iff, abs_lt, lt_self_iff_false, or_false]
 
 /-- Its closure, in the same topology, is the usual closed interval. -/
 theorem real_closure_capped_unit_ball :
@@ -1379,7 +1389,7 @@ theorem iteratedMetric_dist_lt_one (n : ℕ) (x y : X) :
 theorem iteratedMetric_dist (n : ℕ) (x y : X) :
     (iteratedMetric X n).dist x y = dist x y / (1 + (n : ℝ) * dist x y) := by
   induction n with
-  | zero => simp
+  | zero => simp only [CharP.cast_eq_zero, zero_mul, add_zero, div_one]
   | succ n ih =>
     change fraction ((iteratedMetric X n).dist x y) = _
     rw [ih]

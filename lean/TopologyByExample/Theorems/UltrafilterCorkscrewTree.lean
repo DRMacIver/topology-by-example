@@ -307,13 +307,16 @@ theorem t1Space [T1Space B] : T1Space (UltrafilterCorkscrewTree B) := by
   refine ⟨?_, fun w ↦ isClosed_copy_preimage_singleton w x⟩
   cases x with
   | base b =>
-    have : base ⁻¹' {base b} = {b} := by ext c; simp [base_injective.eq_iff]
+    have : base ⁻¹' {base b} = {b} := by ext c; simp only [mem_preimage, mem_singleton_iff,
+        base_injective.eq_iff]
     rw [this]; exact isClosed_singleton
   | apex n =>
-    have : (base (B := B)) ⁻¹' {apex n} = ∅ := by ext c; simp
+    have : (base (B := B)) ⁻¹' {apex n} = ∅ := by ext c; simp only [mem_preimage,
+        mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
     rw [this]; exact isClosed_empty
   | child w₀ p₀ =>
-    have : (base (B := B)) ⁻¹' {child w₀ p₀} = ∅ := by ext c; simp
+    have : (base (B := B)) ⁻¹' {child w₀ p₀} = ∅ := by ext c; simp only [mem_preimage,
+        mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
     rw [this]; exact isClosed_empty
 
 /-- Failure of `T25Space` transfers from `B`. -/
@@ -387,7 +390,8 @@ theorem not_hasDispersionPoint : ¬HasDispersionPoint (UltrafilterCorkscrewTree 
     fun x hx hx' ↦ hx (hx' ▸ self_mem_ancestors p)
   set D : Set ℕ := {n : ℕ | .apex n ∈ S}
   have hDfin : Dᶜ.Finite := by
-    have : Dᶜ = apex ⁻¹' ancestors p := by ext n; simp [D, S]
+    have : Dᶜ = apex ⁻¹' ancestors p := by ext n; simp only [mem_compl_iff, mem_ofPred_eq, not_not,
+        mem_preimage, D, S]
     rw [this]
     exact (finite_ancestors p).preimage apex_injective.injOn
   have hD : D ∈ freeU := mem_freeU_of_cofinite hDfin
@@ -565,9 +569,11 @@ private theorem exists_open_sep_child_compl_apex {B₀ : Set ℕ} (hB₀ : B₀ 
     fun z hz ↦ depth_ge_of_mem_descHull (by rintro _ ⟨_, _, rfl⟩; exact le_rfl) hz
   have hw₀U : w₀ ∉ U := fun h ↦ by have := hUdepth w₀ h; omega
   have hU_no_apex (n : ℕ) : .apex n ∉ U := fun h ↦ by
-    have := hUdepth (.apex n) h; simp [depth] at this
+    have := hUdepth (.apex n) h; simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false] at this
   have hU_no_base (b : B) : .base b ∉ U := fun h ↦ by
-    have := hUdepth (.base b) h; simp [depth] at this
+    have := hUdepth (.base b) h; simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false] at this
   have hvU : v ∉ U := by
     intro hv
     rcases mem_descHull_cases hv with ⟨p, hpO₀, rfl⟩ | ⟨w, hw, p, _, rfl⟩
@@ -580,7 +586,7 @@ private theorem exists_open_sep_child_compl_apex {B₀ : Set ℕ} (hB₀ : B₀ 
   have hUo : IsOpen U := by
     rw [isOpen_iff]
     refine ⟨?_, fun w ↦ ?_⟩
-    · have : base ⁻¹' U = ∅ := by ext b; simp [hU_no_base]
+    · have : base ⁻¹' U = ∅ := by ext b; simp only [mem_preimage, hU_no_base, mem_empty_iff_false]
       rw [this]; exact isOpen_empty
     · by_cases hw : w = w₀
       · subst hw
@@ -742,7 +748,7 @@ private theorem exists_open_sep_apex_compl_apex {B₀ : Set ℕ} (hB₀ : B₀ �
   have hUo : IsOpen U := by
     rw [isOpen_iff]
     refine ⟨?_, fun w ↦ ?_⟩
-    · have : base ⁻¹' U = ∅ := by ext b; simp [hU_no_base]
+    · have : base ⁻¹' U = ∅ := by ext b; simp only [mem_preimage, hU_no_base, mem_empty_iff_false]
       rw [this]; exact isOpen_empty
     · by_cases hwU : w ∈ U
       · have heq : copy w ⁻¹' U = slice m Option.none ∪ openLower B₀ := by
@@ -895,7 +901,7 @@ theorem isTotallyDisconnected_compl_apex [TotallyDisconnectedSpace B]
     by_cases hle : w.depth ≤ z.depth
     · exact hsep_of_nonbase hzw hzC hwC hle hnonb
     · have hwnonb : ∀ b : B, w ≠ .base b := by
-        rintro b rfl; simp [depth] at hle
+        rintro b rfl; simp only [depth, zero_le, not_true_eq_false] at hle
       exact hsep_of_nonbase hzw.symm hwC hzC (Nat.le_of_not_ge hle) hwnonb
   obtain ⟨bx, rfl⟩ := hC_base hx
   obtain ⟨by_, rfl⟩ := hC_base hy
@@ -982,9 +988,11 @@ private theorem exists_open_closed_sep_child {F : Set (UltrafilterCorkscrewTree 
   have hw₀U : w₀ ∉ U := fun h ↦ by have := hUdepth w₀ h; omega
   have hw₀K : w₀ ∉ K := fun h ↦ by have := hKdepth w₀ h; omega
   have hK_no_apex (n : ℕ) : .apex n ∉ K := fun h ↦ by
-    have := hKdepth (.apex n) h; simp [depth] at this
+    have := hKdepth (.apex n) h; simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false] at this
   have hK_no_base (b : B) : .base b ∉ K := fun h ↦ by
-    have := hKdepth (.base b) h; simp [depth] at this
+    have := hKdepth (.base b) h; simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false] at this
   have hU_sub_Fc : U ⊆ Fᶜ := by
     intro z hz
     obtain ⟨k, hk⟩ := mem_iUnion.mp hz
@@ -1067,7 +1075,7 @@ private theorem exists_open_closed_sep_child {F : Set (UltrafilterCorkscrewTree 
   have hKc : IsClosed K := by
     rw [isClosed_iff]
     refine ⟨?_, fun w ↦ ?_⟩
-    · have : base ⁻¹' K = ∅ := by ext b; simp [hK_no_base]
+    · have : base ⁻¹' K = ∅ := by ext b; simp only [mem_preimage, hK_no_base, mem_empty_iff_false]
       rw [this]; exact isClosed_empty
     · by_cases hw : w = w₀
       · subst hw
@@ -1262,7 +1270,7 @@ private theorem exists_open_closed_sep_apex {F : Set (UltrafilterCorkscrewTree B
   have hKc : IsClosed K := by
     rw [isClosed_iff]
     refine ⟨?_, fun w ↦ ?_⟩
-    · have : base ⁻¹' K = ∅ := by ext c; simp [hK_no_base]
+    · have : base ⁻¹' K = ∅ := by ext c; simp only [mem_preimage, hK_no_base, mem_empty_iff_false]
       rw [this]; exact isClosed_empty
     · by_cases hwU : w ∈ U
       · have heq : copy w ⁻¹' K = slice m (Option.some (b w)) ∪ tail (N w + 2) := by
@@ -1850,12 +1858,15 @@ theorem depth_ge_of_mem_openDesc {w₀ z : UltrafilterCorkscrewTree B} (hz : z �
 theorem isOpen_openDesc (w₀ : UltrafilterCorkscrewTree B) : IsOpen (openDesc w₀) := by
   have hw₀ : w₀ ∉ openDesc w₀ := fun h ↦ by have := depth_ge_of_mem_openDesc h; omega
   have hno_apex (n : ℕ) : .apex n ∉ openDesc w₀ := fun h ↦ by
-    have := depth_ge_of_mem_openDesc h; simp [depth] at this
+    have := depth_ge_of_mem_openDesc h; simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false] at this
   have hno_base (b : B) : .base b ∉ openDesc w₀ := fun h ↦ by
-    have := depth_ge_of_mem_openDesc h; simp [depth] at this
+    have := depth_ge_of_mem_openDesc h; simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff,
+        one_ne_zero, and_false] at this
   rw [isOpen_iff]
   refine ⟨?_, fun w ↦ ?_⟩
-  · have : base ⁻¹' openDesc w₀ = ∅ := by ext b; simp [hno_base]
+  · have : base ⁻¹' openDesc w₀ = ∅ := by ext b; simp only [mem_preimage, hno_base,
+      mem_empty_iff_false]
     rw [this]; exact isOpen_empty
   · by_cases hww₀ : w = w₀
     · subst hww₀
@@ -2087,7 +2098,7 @@ theorem countablyMetacompactSpace_closedWedge (d n : ℕ) :
           rw [h] at hz
           exact hz
         have hdep := depth_ge_of_mem_openDesc hmem
-        simp [depth] at hdep
+        simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero, and_false] at hdep
       · have hww' : w' = w.val := (child_mem_openDesc_iff_of_depth (hw'.trans w.property.symm) p).mp
           (by simpa [branch, hEq] using hz)
         subst hww'
@@ -2176,7 +2187,7 @@ theorem countablyMetacompactSpace_closedWedge (d n : ℕ) :
           rw [h] at hbr
           exact hbr
         have hdep := depth_ge_of_mem_openDesc hmem
-        simp [depth] at hdep
+        simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero, and_false] at hdep
     · let w' : {w : UltrafilterCorkscrewTree B // w.depth = d} := ⟨w, hwd⟩
       apply Set.Finite.of_finite_image (f := Subtype.val) _ Subtype.val_injective.injOn
       apply (((Set.finite_Iic (N w')).union (Set.finite_singleton i₀)).image v).subset

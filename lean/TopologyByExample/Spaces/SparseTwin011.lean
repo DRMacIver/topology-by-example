@@ -75,7 +75,7 @@ theorem cases {motive : BlankOr K → Prop} (hblank : motive blank)
 
 instance : TopologicalSpace (BlankOr K) where
   IsOpen U := blank ∈ U → Uᶜ.Finite
-  isOpen_univ := fun _ => by simp
+  isOpen_univ := fun _ => by simp only [compl_univ, finite_empty]
   isOpen_inter s t hs ht hst := by
     rw [Set.compl_inter]
     exact (hs hst.1).union (ht hst.2)
@@ -224,7 +224,8 @@ theorem isClopen_eval (φ : Formula α K) :
         if l.2.2 then {x | x l.1 = BlankOr.val l.2.1}
         else {x | x l.1 ≠ BlankOr.val l.2.1} := by
     ext x
-    simp [eval]
+    simp only [eval, ne_eq, Prod.forall, Bool.forall_bool, Bool.false_eq_true, ↓reduceIte,
+        mem_ofPred_eq, SetLike.mem_coe, mem_iUnion, mem_iInter, exists_prop]
   rw [heq]
   refine φ.finite_toSet.isClopen_biUnion fun c _ => c.finite_toSet.isClopen_biInter fun l _ => ?_
   have hcl : IsClopen {x : α → BlankOr K | x l.1 = BlankOr.val l.2.1} :=
@@ -255,7 +256,7 @@ theorem eval_top (x : α → BlankOr K) : (top : Formula α K).eval x :=
 @[simp]
 theorem support_top : (top : Formula α K).support = ∅ := by
   classical
-  simp [top, support]
+  simp only [support, top, Finset.singleton_biUnion, Finset.image_empty]
 
 /-- Every open neighborhood of `x` in `α → BlankOr K` contains a single-conjunction formula
 `{c}` satisfied by `x` and contained in the neighborhood. -/
@@ -273,12 +274,14 @@ theorem exists_clause_subset_of_isOpen {U : Set (α → BlankOr K)} {x : α → 
     rcases BlankOr.exists_basic_clopen_subset (hV a ha).1 (hV a ha).2 with
       ⟨i, hxi, hiV⟩ | ⟨F, hxF, hFV⟩
     · refine ⟨{(a, i, true)}, ?_, ?_⟩
-      · simp [eval, hxi]
+      · simp only [eval, Finset.mem_singleton, ne_eq, Prod.forall, Bool.forall_bool,
+          Bool.false_eq_true, ↓reduceIte, exists_eq_left, Prod.mk.injEq, and_false,
+          IsEmpty.forall_iff, and_true, and_imp, true_and, forall_eq_apply_imp_iff, forall_eq, hxi]
       · intro y hy
         obtain ⟨c', hc', hcl⟩ := hy
         rw [Finset.mem_singleton.mp hc'] at hcl
         have hya : y a = BlankOr.val i := by
-          simpa using hcl (a, i, true) (Finset.mem_singleton_self _)
+          simpa only [↓reduceIte] using hcl (a, i, true) (Finset.mem_singleton_self _)
         exact hiV (hya ▸ mem_singleton _)
     · refine ⟨F.image (fun i => (a, i, false)), ?_, ?_⟩
       · simp only [eval, Finset.mem_singleton, exists_eq_left, Finset.forall_mem_image,
@@ -402,7 +405,8 @@ theorem lambdaCard_power_kappa (hκ : ℵ₀ ≤ κ) : (lambdaCard κ) ^ κ = la
 theorem mk_Iio_level (α : Level κ) : #{β : Level κ // β < α} ≤ κ := by
   have hlt : #{β : Level κ // β < α} < Order.succ κ := by
     have h1 : Ordinal.typein (· < · : Level κ → Level κ → Prop) α < (Order.succ κ).ord := by
-      simpa [Ordinal.type_toType] using Ordinal.typein_lt_type (· < · : Level κ → Level κ → Prop) α
+      simpa only [
+          Ordinal.type_toType] using Ordinal.typein_lt_type (· < · : Level κ → Level κ → Prop) α
     have h2 : (Ordinal.typein (· < · : Level κ → Level κ → Prop) α).card < Order.succ κ :=
       Cardinal.lt_ord.mp h1
     have h3 : (Ordinal.typein (· < · : Level κ → Level κ → Prop) α).card =
@@ -437,7 +441,7 @@ theorem exists_level_gt_of_card_le (hκ : ℵ₀ ≤ κ) {S : Set (Level κ)} (h
       _ ≤ #(⋃ β : S, {γ : Level κ | γ ≤ β.val}) := Cardinal.mk_le_mk_of_subset hcov
       _ ≤ Cardinal.sum (fun β : S => #{γ : Level κ | γ ≤ β.val}) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _β : S => κ) := Cardinal.sum_le_sum _ _ fun β => hIic β.val
-      _ = #S * κ := by simp
+      _ = #S * κ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ κ * κ := by gcongr
       _ = κ := Cardinal.mul_eq_self hκ
   rw [mk_level] at hle
@@ -533,7 +537,7 @@ theorem Row.mkOfLevel_injective_copy {κ : Cardinal.{0}} (α : Level κ)
     Function.Injective (Row.mkOfLevel α ψ hψ) := by
   intro c₁ c₂ h
   have := congrArg Row.copy h
-  simpa [Row.copy_mkOfLevel] using this
+  simpa only [copy_mkOfLevel] using this
 
 theorem Row.formula_mkOfLevel_eval {κ : Cardinal.{0}} (α : Level κ)
     (ψ : ValIdx κ → Formula (Row κ) (ValIdx κ))
@@ -550,11 +554,11 @@ theorem Row.formula_mkOfLevel_eval {κ : Cardinal.{0}} (α : Level κ)
     refine ⟨cl, hcl, fun l hl => ?_⟩
     have hl' := h _ (Finset.mem_image_of_mem _ (Finset.mem_attach cl ⟨l, hl⟩))
     rcases l with ⟨⟨α', r'⟩, j, b⟩
-    simpa [prevToRow] using hl'
+    simpa only [ne_eq, Function.comp_apply, prevToRow] using hl'
   · rintro ⟨cl, hcl, h⟩
     refine ⟨_, ⟨cl, hcl, rfl⟩, fun l' hl' => ?_⟩
     obtain ⟨⟨⟨⟨α', r'⟩, j, b⟩, hl⟩, _, rfl⟩ := Finset.mem_image.mp hl'
-    simpa [prevToRow] using h (⟨α', r'⟩, j, b) hl
+    simpa only [Function.comp_apply, prevToRow, ne_eq] using h (⟨α', r'⟩, j, b) hl
 
 theorem Row.support_mkOfLevel_subset {κ : Cardinal.{0}} (α : Level κ)
     (ψ : ValIdx κ → Formula (Row κ) (ValIdx κ))
@@ -573,7 +577,7 @@ theorem Row.support_mkOfLevel_subset {κ : Cardinal.{0}} (α : Level κ)
   obtain ⟨⟨⟨⟨α', r'⟩, j, b⟩, hl⟩, _, rfl⟩ := Finset.mem_image.mp hl'
   refine ⟨cl, hcl, (⟨α', r'⟩, j, b), hl, ?_⟩
   have h1 := congrArg prevToRow hpEq
-  simpa [prevToRow] using h1
+  simpa only [prevToRow] using h1
 
 /-- The set of immediate dependencies of a row `r`. -/
 noncomputable def Row.deps {κ : Cardinal.{0}} (r : Row κ) : Set (Row κ) :=
@@ -586,10 +590,11 @@ theorem Row.mk_deps_le {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) (r : Row κ) :
         Cardinal.mk_iUnion_le_sum_mk
     _ ≤ Cardinal.sum (fun _i : ValIdx κ => ℵ₀) := Cardinal.sum_le_sum _ _ fun i => by
         have hmk : #((r.formula i).support : Set (Row κ)) =
-            ((r.formula i).support.card : Cardinal.{0}) := by simp
+            ((r.formula i).support.card : Cardinal.{0}) := by simp only [SetLike.coe_sort_coe,
+                mk_fintype, Fintype.card_coe]
         rw [hmk]
         exact le_of_lt Cardinal.natCast_lt_aleph0
-    _ = #(ValIdx κ) * ℵ₀ := by simp
+    _ = #(ValIdx κ) * ℵ₀ := by simp only [sum_const, lift_eq_id, mk_out, id_eq]
     _ = κ * ℵ₀ := by rw [mk_valIdx]
     _ = κ := Cardinal.mul_eq_left hκ hκ Cardinal.aleph0_ne_zero
 
@@ -612,7 +617,7 @@ theorem mk_rowAt_le (hκ : ℵ₀ ≤ κ) (α : Level κ) : #(RowAt κ α) ≤ l
     calc Cardinal.sum (fun β : {β : Level κ // β < α} => #(RowAt κ β.val))
         ≤ Cardinal.sum (fun _β : {β : Level κ // β < α} => lambdaCard κ) :=
           Cardinal.sum_le_sum _ _ fun β => ih β.val β.property
-      _ = #{β : Level κ // β < α} * lambdaCard κ := by simp
+      _ = #{β : Level κ // β < α} * lambdaCard κ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ κ * lambdaCard κ := by gcongr; exact mk_Iio_level κ α
       _ ≤ lambdaCard κ * lambdaCard κ := by gcongr; exact le_of_lt (kappa_lt_lambdaCard κ)
       _ = lambdaCard κ := Cardinal.mul_eq_self hlam
@@ -642,7 +647,7 @@ theorem mk_rowAt_le (hκ : ℵ₀ ≤ κ) (α : Level κ) : #(RowAt κ α) ≤ l
           #(Formula (Σ β : {β : Level κ // β < α}, RowAt κ β.val) (ValIdx κ)))
         ≤ Cardinal.prod (fun _i : ValIdx κ => lambdaCard κ) :=
           Cardinal.prod_le_prod _ _ fun _ => hform
-      _ = (lambdaCard κ) ^ #(ValIdx κ) := by simp
+      _ = (lambdaCard κ) ^ #(ValIdx κ) := by simp only [prod_const, lift_eq_id, id_eq, mk_out]
       _ = (lambdaCard κ) ^ κ := by rw [mk_valIdx]
       _ = lambdaCard κ := lambdaCard_power_kappa κ hκ
   calc Cardinal.prod _ * lambdaCard κ
@@ -656,7 +661,8 @@ theorem mk_row (hκ : ℵ₀ ≤ κ) : #(Row κ) = lambdaCard κ := by
     calc Cardinal.sum (fun α : Level κ => #(RowAt κ α))
         ≤ Cardinal.sum (fun _α : Level κ => lambdaCard κ) :=
           Cardinal.sum_le_sum _ _ fun α => mk_rowAt_le κ hκ α
-      _ = #(Level κ) * lambdaCard κ := by simp
+      _ = #(Level κ) * lambdaCard κ := by simp only [sum_const, lift_eq_id, mk_toType, card_ord,
+          id_eq]
       _ = Order.succ κ * lambdaCard κ := by rw [mk_level]
       _ ≤ lambdaCard κ * lambdaCard κ := by gcongr; exact succ_le_lambdaCard κ
       _ = lambdaCard κ := Cardinal.mul_eq_self hlam
@@ -667,7 +673,7 @@ theorem mk_row (hκ : ℵ₀ ≤ κ) : #(Row κ) = lambdaCard κ := by
     have hpsi : ∀ i : ValIdx κ, ∀ s ∈ (Formula.top : Formula (Row κ) (ValIdx κ)).support,
         s.level < α₀ := by
       intro i s hs
-      simp at hs
+      simp only [Formula.support_top, Finset.notMem_empty] at hs
     rw [← mk_copyIdx κ]
     exact Cardinal.mk_le_of_injective (Row.mkOfLevel_injective_copy α₀ (fun _ => Formula.top) hpsi)
 
@@ -731,7 +737,7 @@ theorem mk_depClosure_le {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) (r : Row κ) 
               Cardinal.mk_iUnion_le_sum_mk
           _ ≤ Cardinal.sum (fun _s : depStep n {r} => κ) :=
               Cardinal.sum_le_sum _ _ fun s => Row.mk_deps_le hκ s.val
-          _ = #(depStep n {r}) * κ := by simp
+          _ = #(depStep n {r}) * κ := by simp only [sum_const, lift_eq_id, id_eq]
           _ ≤ κ * κ := by gcongr
           _ = κ := Cardinal.mul_eq_self hκ
       calc #((depStep n {r} ∪ ⋃ s ∈ depStep n {r}, s.deps) : Set (Row κ))
@@ -741,7 +747,7 @@ theorem mk_depClosure_le {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) (r : Row κ) 
   calc #(depClosure r)
       ≤ Cardinal.sum (fun n : ℕ => #(depStep n {r})) := Cardinal.mk_iUnion_le_sum_mk
     _ ≤ Cardinal.sum (fun _n : ℕ => κ) := Cardinal.sum_le_sum _ _ hstep
-    _ = ℵ₀ * κ := by simp
+    _ = ℵ₀ * κ := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq]
     _ = κ := Cardinal.mul_eq_right hκ hκ Cardinal.aleph0_ne_zero
 
 /-- Extend a partial tuple `x : A → BlankOr (ValIdx κ)` to all of `Row κ` by setting rows
@@ -756,14 +762,14 @@ theorem extendBlank_of_mem {κ : Cardinal.{0}} {A : Set (Row κ)}
     (x : A → BlankOr (ValIdx κ)) {r : Row κ} (hr : r ∈ A) :
     extendBlank x r = x ⟨r, hr⟩ := by
   classical
-  simp [extendBlank, hr]
+  simp only [extendBlank, hr, ↓reduceDIte]
 
 @[simp]
 theorem extendBlank_of_not_mem {κ : Cardinal.{0}} {A : Set (Row κ)}
     (x : A → BlankOr (ValIdx κ)) {r : Row κ} (hr : r ∉ A) :
     extendBlank x r = BlankOr.blank := by
   classical
-  simp [extendBlank, hr]
+  simp only [extendBlank, hr, ↓reduceDIte]
 
 /-- The full space `X = RowSpace κ ⊆ (Row κ → BlankOr (ValIdx κ))`. -/
 abbrev RowSpace (κ : Cardinal.{0}) : Type 0 :=
@@ -838,7 +844,7 @@ def restrictFromFull {κ : Cardinal.{0}} {A : Set (Row κ)} (hA : IsClosedSet A)
     refine (Formula.eval_congr (r.val.formula i) ?_).mp hsat
     intro s hs
     have hsA : s ∈ A := hA r.val r.property (mem_iUnion.mpr ⟨i, hs⟩)
-    simp [extendBlank_of_mem _ hsA]⟩
+    simp only [extendBlank_of_mem _ hsA]⟩
 
 /-- Restrict a point of `XSub κ B` to `XSub κ A` for nested closed sets `A ⊆ B`. -/
 def restrictSub {κ : Cardinal.{0}} {A B : Set (Row κ)} (hA : IsClosedSet A) (hAB : A ⊆ B)
@@ -848,7 +854,7 @@ def restrictSub {κ : Cardinal.{0}} {A B : Set (Row κ)} (hA : IsClosedSet A) (h
     refine (Formula.eval_congr (r.val.formula i) ?_).mp hsat
     intro s hs
     have hsA : s ∈ A := hA r.val r.property (mem_iUnion.mpr ⟨i, hs⟩)
-    simp [extendBlank_of_mem _ hsA, extendBlank_of_mem _ (hAB hsA)]⟩
+    simp only [extendBlank_of_mem _ (hAB hsA), extendBlank_of_mem _ hsA]⟩
 
 theorem continuous_restrictSub {κ : Cardinal.{0}} {A B : Set (Row κ)} (hA : IsClosedSet A)
     (hAB : A ⊆ B) : Continuous (restrictSub hA hAB) := by
@@ -928,7 +934,7 @@ theorem exists_fresh_rows {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {A : Set (Ro
           have hmk : #((ψ i).support : Set (Row κ)) = ((ψ i).support.card : Cardinal.{0}) := by simp
           rw [hmk]
           exact le_of_lt Cardinal.natCast_lt_aleph0
-      _ = #(ValIdx κ) * ℵ₀ := by simp
+      _ = #(ValIdx κ) * ℵ₀ := by simp only [sum_const, lift_eq_id, mk_out, id_eq]
       _ = κ * ℵ₀ := by rw [mk_valIdx]
       _ = κ := Cardinal.mul_eq_left hκ hκ Cardinal.aleph0_ne_zero
   obtain ⟨α, hα⟩ := exists_level_gt_of_card_le κ hκ hS
@@ -1411,7 +1417,7 @@ theorem exists_ne_mem {y : ℕ → Bool} {U : Set (ℕ → Bool)} (hU : IsOpen U
   obtain ⟨j, hj⟩ := (hf.eventually (hU.mem_nhds hy)).exists
   refine ⟨f j, hj, fun h ↦ ?_⟩
   have := congrFun h j
-  simp [f] at this
+  simp only [Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self, f] at this
 
 theorem interior_row (r : WithTop ℕ) : interior (row r) = ∅ := by
   refine eq_empty_of_forall_notMem fun x hx ↦ ?_
@@ -1432,7 +1438,7 @@ theorem interior_row (r : WithTop ℕ) : interior (row r) = ∅ := by
     have := interior_subset (hb hz)
     change ((max m (n + 1) : ℕ) : WithTop ℕ) = r at this
     rw [← hxr, hk] at this
-    have : max m (n + 1) = n := by simpa using this
+    have : max m (n + 1) = n := by simpa only [ENat.some_eq_natCast, Nat.cast_inj] using this
     omega
 
 theorem not_baireSpace : ¬ BaireSpace TwistedCantorLevels := by
@@ -1556,7 +1562,8 @@ lemma factSum_le_two_mul (N : ℕ) : factSum N ≤ 2 * N.factorial := by
     have h : factSum (N + 1) = factSum N + (N + 1).factorial := by
       simp [factSum, sum_range_succ _ (N + 1)]
     rcases N with _ | N
-    · simp [factSum, sum_range_succ]
+    · simp only [factSum, zero_add, Nat.reduceAdd, sum_range_succ, range_one, sum_singleton,
+        Nat.factorial_zero, Nat.factorial_one, mul_one, Std.le_refl]
     · rw [h, Nat.factorial_succ (N + 1)]
       have : 2 * (N + 1).factorial ≤ (N + 1 + 1) * (N + 1).factorial :=
         Nat.mul_le_mul_right _ (by omega)
@@ -1631,7 +1638,7 @@ theorem not_isOmegaBounded_of_addMonoidHom [IsTopologicalAddGroup A] [T2Space A]
   obtain ⟨k, -, hk⟩ := hcl
   refine ⟨φ k, ?_⟩
   rw [← hk]
-  simp [T, hs, hg]
+  simp only [hs, natCast_zsmul, map_add, map_nsmul, hg, Int.nsmul_eq_mul, mul_one, T]
 
 /-- No Hausdorff group topology on a free abelian group `I →₀ ℤ` with `I` nonempty is
 `ω`-bounded. -/
@@ -1842,7 +1849,7 @@ theorem addSubmonoid_isWallace_of_limitProperty
 /-- The coordinatewise nonnegative cone in the free Abelian group `ι →₀ ℤ`. -/
 def positiveCone (ι : Type u) : AddSubmonoid (ι →₀ ℤ) where
   carrier := {x | ∀ i, 0 ≤ x i}
-  zero_mem' i := by simp
+  zero_mem' i := by simp only [Finsupp.coe_zero, Pi.zero_apply, Std.le_refl]
   add_mem' hx hy i := add_nonneg (hx i) (hy i)
 
 theorem single_one_mem_positiveCone (ι : Type u) (i : ι) :
@@ -1851,14 +1858,15 @@ theorem single_one_mem_positiveCone (ι : Type u) (i : ι) :
   intro j
   by_cases hij : i = j
   · subst j
-    simp
+    simp only [Finsupp.single_eq_same, zero_le_one]
   · rw [Finsupp.single_eq_of_ne (Ne.symm hij)]
 
 theorem neg_single_one_not_mem_positiveCone (ι : Type u) (i : ι) :
     -Finsupp.single i (1 : ℤ) ∉ positiveCone ι := by
   intro h
   have hi := h i
-  simp at hi
+  simp only [Finsupp.coe_neg, Pi.neg_apply, Finsupp.single_eq_same, Int.reduceNeg, Int.neg_nonneg,
+      Int.reduceLE] at hi
 
 /-- The formalized Wallace deduction for a free Abelian group: if the topology has the exact
 free-ultrafilter limit property constructed by the paper, its nonnegative cone is a Wallace
@@ -2038,7 +2046,8 @@ theorem prepared_tendsto_basis (C : SeparationPackage I) (c : C.Code) :
   have hinducing : IsInducing C.evaluation := ⟨rfl⟩
   refine hinducing.tendsto_nhds_iff.mpr ?_
   refine tendsto_pi_nhds.2 fun x ↦ ?_
-  simpa [evaluation, Function.comp_def] using C.character_limit c x
+  simpa only [ne_eq, evaluation, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
+      Function.comp_apply] using C.character_limit c x
 
 /-- The package supplies the exact free-ultrafilter limit property used by the cone argument. -/
 theorem positiveCone_hasWallaceLimitProperty (C : SeparationPackage I) :

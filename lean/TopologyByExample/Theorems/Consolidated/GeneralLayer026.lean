@@ -145,7 +145,8 @@ theorem vertex_mem_face (x : Delta s.I) : ∃ i, s.v i ∈ s.face x := by
     fun j => by dsimp only; split_ifs <;> norm_num, by simp⟩
   refine ⟨i, p, fun j hj => ?_, ?_⟩
   · exact ite_eq_right (show j ≠ i from fun h => hi (h ▸ hj))
-  · simp [blend, p, ite_smul]
+  · simp only [blend, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
+      ↓reduceIte, p]
 
 theorem convex_face (x : Delta s.I) : Convex ℝ (s.face x) := by
   rintro _ ⟨y, hy, rfl⟩ _ ⟨z, hz, rfl⟩ a b ha hb hab
@@ -154,7 +155,7 @@ theorem convex_face (x : Delta s.I) : Convex ℝ (s.face x) := by
       rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, y.property.2,
         z.property.2, mul_one, mul_one, hab]⟩
   refine ⟨t, fun i hi => ?_, ?_⟩
-  · simp [t, hy i hi, hz i hi]
+  · simp only [hy i hi, mul_zero, hz i hi, add_zero, t]
   · simp only [blend, t, add_smul, mul_smul, Finset.sum_add_distrib, Finset.smul_sum]
 
 section
@@ -702,10 +703,10 @@ theorem fixedSet_ne_splitSet
     ?_ ?_ ?_
   · rintro _ ⟨k, rfl⟩ y hy
     rw [hZ _ y hy]
-    simp [par]
+    simp only [par, even_two, Even.mul_right, ↓reduceIte]
   · rintro _ ⟨k, rfl⟩ y hy
     rw [hZ _ y hy]
-    simp [par]
+    simp only [par, Nat.not_even_bit1, ↓reduceIte]
   · intro y hy
     exact (hL8 w one_mem_splitSet y hy).1.1 (Sum.inl δ)
 
@@ -721,8 +722,10 @@ theorem not_completeInvariance_omegaOne :
   let φ : (OmegaOne ⊕ OmegaOne → unitInterval) → (OmegaOne → unitInterval) := fun x ↦ x ∘ e
   let ψ : (OmegaOne → unitInterval) → (OmegaOne ⊕ OmegaOne → unitInterval) :=
     fun y ↦ y ∘ e.symm
-  have hψφ : ∀ x, ψ (φ x) = x := fun x ↦ funext fun j ↦ by simp [φ, ψ]
-  have hφψ : ∀ y, φ (ψ y) = y := fun y ↦ funext fun i ↦ by simp [φ, ψ]
+  have hψφ : ∀ x, ψ (φ x) = x := fun x ↦ funext fun j ↦ by simp only [Function.comp_apply,
+      Equiv.apply_symm_apply, ψ, φ]
+  have hφψ : ∀ y, φ (ψ y) = y := fun y ↦ funext fun i ↦ by simp only [Function.comp_apply,
+      Equiv.symm_apply_apply, φ, ψ]
   have hφ : Continuous φ := continuous_pi fun i ↦ continuous_apply (e i)
   have hψ : Continuous ψ := continuous_pi fun j ↦ continuous_apply (e.symm j)
   obtain ⟨f, hf, hfix⟩ := hcip (ψ ⁻¹' splitSet) (isClosed_splitSet.preimage hψ)
@@ -1010,7 +1013,7 @@ theorem tendsto_pushIn (s : I) :
       (𝓝 ((1 - 0) * (s : ℝ) + 0 / 2)) :=
     ((tendsto_const_nhds.sub tendsto_seqA).mul tendsto_const_nhds).add
       (tendsto_seqA.div_const 2)
-  simpa using this
+  simpa only [sub_zero, one_mul, zero_div, add_zero] using this
 
 /-- Every point `mobQ (s, 0)` of the bottom edge lies in the edge set. -/
 theorem mobQ_bottom_mem_edgeSet (s : I) : mobQ (s, 0) ∈ edgeSet := by

@@ -239,7 +239,7 @@ theorem dispersion_point [Nonempty X] [TotallyDisconnectedSpace X] :
           simp only [sheetPt] at h3 h2
           rw [← h2] at h3
           have hqeq : (q : ℝ) = (q' : ℝ) :=
-            mul_right_cancel₀ (by simpa [hz, sheetPt] using hd.ne') h3
+            mul_right_cancel₀ (by simpa only [ne_eq, dist_eq_zero, hz, sheetPt] using hd.ne') h3
           push_cast [q'] at hqeq
           linarith
         have hconn : IsPreconnected (range fun w : KnasterKuratowskiFan ↦
@@ -497,7 +497,8 @@ theorem alexDupCantorSpace_not_t5 : ¬CompletelyNormalSpace AlexDupCantorSpace :
 theorem alexDupCantorSpace_card : #AlexDupCantorSpace = 𝔠 := by
   have : Nonempty AlexandroffDuplicateCantor.Space := AlexandroffDuplicateCantor.nonempty
   apply card_eq_continuum
-  have hC : #(ℕ → Bool) = 𝔠 := by simp [two_power_aleph0]
+  have hC : #(ℕ → Bool) = 𝔠 := by simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+      prod_const, lift_eq_id, id_eq, mk_eq_aleph0, two_power_aleph0]
   change #((ℕ → Bool) × Bool) ≤ 𝔠
   rw [mk_prod, lift_id, lift_id, hC, mk_bool]
   exact mul_le_of_le aleph0_le_continuum le_rfl
@@ -536,30 +537,30 @@ def hdist {κ : Type} : Space κ → Space κ → ℝ
 theorem hdist_self {κ : Type} (p : Space κ) : hdist p p = 0 := by
   cases p with
   | none => rfl
-  | some q => simp [hdist]
+  | some q => simp only [hdist, ↓reduceIte, dist_self]
 
 theorem hdist_comm {κ : Type} (p q : Space κ) : hdist p q = hdist q p := by
   cases p with
   | none => cases q <;> simp [hdist]
   | some a =>
     cases q with
-    | none => simp [hdist]
+    | none => simp only [hdist]
     | some b =>
       simp only [hdist]
       by_cases h : a.1 = b.1
-      · simp [h, dist_comm]
+      · simp only [h, ↓reduceIte, dist_comm]
       · have h' : b.1 ≠ a.1 := Ne.symm h
-        simp [h, h', add_comm]
+        simp only [h, ↓reduceIte, h', add_comm]
 
 theorem hdist_triangle {κ : Type} (p q r : Space κ) :
     hdist p r ≤ hdist p q + hdist q r := by
   cases p with
   | none =>
     cases q with
-    | none => simp [hdist]
+    | none => simp only [hdist, zero_add, Std.le_refl]
     | some b =>
       cases r with
-      | none => simp [hdist]
+      | none => simp only [hdist, nonneg_add_self_iff, dist_nonneg]
       | some c =>
         simp only [hdist]
         by_cases h : b.1 = c.1
@@ -572,14 +573,14 @@ theorem hdist_triangle {κ : Type} (p q r : Space κ) :
     cases q with
     | none =>
       cases r with
-      | none => simp [hdist]
+      | none => simp only [hdist, add_zero, Std.le_refl]
       | some c =>
         simp only [hdist]
         by_cases h : a.1 = c.1
         · simp only [h, ↓reduceIte]
           calc dist a.2.val c.2.val ≤ dist a.2.val base + dist base c.2.val := dist_triangle _ _ _
             _ = dist a.2.val base + dist c.2.val base := by rw [dist_comm base c.2.val]
-        · simp [h]
+        · simp only [h, ↓reduceIte, Std.le_refl]
     | some b =>
       cases r with
       | none =>
@@ -646,10 +647,10 @@ theorem isometry_arm {κ : Type} (i : κ) : Isometry (arm i) := by
   congr 1
   change hdist (arm i x) (arm i y) = dist x y
   by_cases hx : x = base <;> by_cases hy : y = base
-  · subst hx hy; simp [arm, hdist]
-  · subst hx; simp [arm, hy, hdist, dist_comm]
-  · subst hy; simp [arm, hx, hdist]
-  · simp [arm, hx, hy, hdist]
+  · subst hx hy; simp only [hdist, arm, ↓reduceDIte, dist_self]
+  · subst hx; simp only [hdist, arm, ↓reduceDIte, hy, dist_comm]
+  · subst hy; simp only [hdist, arm, hx, ↓reduceDIte]
+  · simp only [hdist, arm, hx, ↓reduceDIte, hy, ↓reduceIte]
 
 private theorem isOpen_arm_punctured {κ : Type} (i : κ) :
     IsOpen {p : Space κ | ∃ x : P, p = some (i, x)} := by
@@ -659,7 +660,7 @@ private theorem isOpen_arm_punctured {κ : Type} (i : κ) :
   rw [Metric.mem_ball] at hq
   change hdist q (some (i, x)) < dist x.val base at hq
   cases q with
-  | none => simp [hdist] at hq
+  | none => simp only [hdist, lt_self_iff_false] at hq
   | some b =>
     simp only [hdist] at hq
     by_cases hbi : b.1 = i
@@ -691,7 +692,9 @@ theorem isTotallyDisconnected_compl_apex {κ : Type} :
             have hUo : IsOpen U := isOpen_arm_punctured a.1
             have hVo : IsOpen V := by
               have heq : V = ⋃ i : {i : κ // i ≠ a.1},
-                  {w : Space κ | ∃ x : P, w = some (i.val, x)} := by ext w; simp [V]
+                  {w : Space κ | ∃ x : P, w = some (i.val, x)} := by ext w; simp only [ne_eq,
+                      Subtype.exists, mem_compl_iff, mem_singleton_iff, Prod.exists, mem_ofPred_eq,
+                      mem_iUnion, exists_prop, V]
               rw [heq]; exact isOpen_iUnion fun i ↦ isOpen_arm_punctured i.val
             have hcov : T ⊆ U ∪ V := fun w hw ↦ by
               cases w with
@@ -744,7 +747,7 @@ theorem hasDispersionPoint {κ : Type} [Nonempty κ] : HasDispersionPoint (Space
       ext p
       simp only [mem_univ, mem_iUnion, mem_range, true_iff]
       cases p with
-      | none => exact ⟨Classical.arbitrary κ, base, by simp [arm]⟩
+      | none => exact ⟨Classical.arbitrary κ, base, by simp only [arm, ↓reduceDIte]⟩
       | some a =>
         refine ⟨a.1, a.2.val, ?_⟩
         unfold arm
@@ -779,7 +782,7 @@ theorem isMeagre {κ : Type} [Nonempty κ] : IsMeagre (univ : Set (Space κ)) :=
       have hr1 : hdist r (some a) < ε := lt_of_lt_of_le hr (min_le_left _ _)
       have hr2 : hdist r (some a) < dist a.2.val base := lt_of_lt_of_le hr (min_le_right _ _)
       cases r with
-      | none => simp [hdist] at hr2
+      | none => simp only [hdist, lt_self_iff_false] at hr2
       | some b =>
         simp only [hdist] at hr1 hr2
         by_cases hba : b.1 = a.1
@@ -804,9 +807,10 @@ theorem isMeagre {κ : Type} [Nonempty κ] : IsMeagre (univ : Set (Space κ)) :=
             (isometry_arm i₀).dist_eq x base
           rw [hd]; exact hx))
         by_cases hxb : x = base
-        · subst hxb; simp [sheet, base, sheetPt, KnasterKuratowski.apexPt]
+        · subst hxb; simp only [sheet, base, sheetPt, KnasterKuratowski.apexPt, Rat.cast_zero,
+            dist_self, mul_zero, mem_ofPred_eq]
         · rcases hmem with hnone | ⟨_, y, hEq, hy⟩
-          · simp [arm, hxb, apex] at hnone
+          · simp only [apex, arm, hxb, ↓reduceDIte, mem_singleton_iff, reduceCtorEq] at hnone
           · simp only [arm, hxb, ↓reduceDIte] at hEq
             have hyx : y.val = x := congrArg (fun u : κ × P ↦ u.2.val) (Option.some.inj hEq.symm)
             exact hyx ▸ hy
@@ -826,7 +830,7 @@ theorem isMeagre {κ : Type} [Nonempty κ] : IsMeagre (univ : Set (Space κ)) :=
           rw [(isometry_arm a.1).dist_eq x a.2.val]
           exact lt_of_lt_of_le hx (min_le_left _ _)))
         rcases hmem with hnone | ⟨_, y, hEq, hy⟩
-        · simp [arm, hxb, apex] at hnone
+        · simp only [apex, arm, hxb, ↓reduceDIte, mem_singleton_iff, reduceCtorEq] at hnone
         · simp only [arm, hxb, ↓reduceDIte] at hEq
           have hyx : y.val = x := congrArg (fun u : κ × P ↦ u.2.val) (Option.some.inj hEq.symm)
           exact hyx ▸ hy
@@ -1031,8 +1035,8 @@ theorem t2 (κ : Type) : T2Space (Space κ) := by
       have hyb2 : y₂ ≠ bPt κ () := fun h ↦ hy₂ ⟨(), h.symm⟩
       refine ⟨ApexWedge.right '' (V₁ \ {bPt κ ()}), ApexWedge.right '' (V₂ \ {bPt κ ()}),
         hopenR _ hV₁' (fun h ↦ h.2 rfl), hopenR _ hV₂' (fun h ↦ h.2 rfl),
-        ⟨y₁, ⟨hy1, hyb⟩, by simp [ApexWedge.right, hy₁]⟩,
-        ⟨y₂, ⟨hy2, hyb2⟩, by simp [ApexWedge.right, hy₂]⟩, disjoint_left.mpr ?_⟩
+        ⟨y₁, ⟨hy1, hyb⟩, by simp only [ApexWedge.right, hy₁, ↓reduceDIte]⟩,
+        ⟨y₂, ⟨hy2, hyb2⟩, by simp only [ApexWedge.right, hy₂, ↓reduceDIte]⟩, disjoint_left.mpr ?_⟩
       rintro _ ⟨u, hu, rfl⟩ ⟨v, hv, hEq⟩
       exact disjoint_left.mp hdisj hu.1 ((ApexWedge.right_injective a_inj (b_inj κ) hEq) ▸ hv.1)
 
@@ -1152,7 +1156,7 @@ theorem firstCountable (κ : Type) : FirstCountableTopology (Space κ) := by
         (Subtype.val : ↥({bPt κ ()}ᶜ : Set (Right κ)) → Right κ)) ⟨y, hyb⟩ =
         ApexWedge.extra y hy := by
       change ApexWedge.right y = ApexWedge.extra y hy
-      simp [ApexWedge.right, hy]
+      simp only [ApexWedge.right, hy, ↓reduceDIte]
     rw [hpt] at hmap
     rw [← hmap]
     infer_instance
@@ -1200,7 +1204,7 @@ theorem hasDispersionPoint {κ : Type} [Nonempty κ] : HasDispersionPoint (Space
     | left x =>
       exact Or.inl ⟨x, fun hx ↦ hp (by rw [mem_singleton_iff.mp hx]; rfl), rfl⟩
     | extra y hy =>
-      exact Or.inr ⟨y, fun h ↦ hy ⟨(), h.symm⟩, by simp [ApexWedge.right, hy]⟩
+      exact Or.inr ⟨y, fun h ↦ hy ⟨(), h.symm⟩, by simp only [ApexWedge.right, hy, ↓reduceDIte]⟩
   have hL : IsTotallyDisconnected ({aPt ()}ᶜ : Set Left) :=
     (SheetQuotient.dispersion_point (X := DoubleArrow × DoubleArrow)).1
   have hR : IsTotallyDisconnected ({bPt κ ()}ᶜ : Set (Right κ)) :=
@@ -1308,7 +1312,7 @@ theorem isMeagre {κ : Type} [Nonempty κ] : IsMeagre (univ : Set (Space κ)) :=
   | extra y hy =>
     refine Or.inl (Or.inr ⟨⟨y, fun h ↦ hy ⟨(), h.symm⟩⟩, trivial, ?_⟩)
     change ApexWedge.right y = ApexWedge.extra y hy
-    simp [ApexWedge.right, hy]
+    simp only [ApexWedge.right, hy, ↓reduceDIte]
 
 theorem not_completelyNormal (κ : Type) : ¬CompletelyNormalSpace (Space κ) := fun _ ↦
   SheetQuotient.doubleArrowSqSpace_not_t5
@@ -1487,7 +1491,7 @@ theorem t1 (κ : Type) : T1Space (Space κ) := by
     by_cases hp : p ∈ range (ApexWedge.left (a := aPt) (b := bPt κ))
     · obtain ⟨x, rfl⟩ := hp
       have heq : ApexWedge.left (a := aPt) (b := bPt κ) ⁻¹' {ApexWedge.left x} = {x} := by
-        ext z; simp
+        ext z; simp only [mem_preimage, mem_singleton_iff, ApexWedge.left.injEq]
       rw [heq]; exact isClosed_singleton
     · have heq : ApexWedge.left (a := aPt) (b := bPt κ) ⁻¹' {p} = ∅ := by
         ext z; simp only [mem_preimage, mem_singleton_iff, mem_empty_iff_false, iff_false]
@@ -1497,7 +1501,8 @@ theorem t1 (κ : Type) : T1Space (Space κ) := by
     by_cases hp : p ∈ range (ApexWedge.right (a := aPt) (b := bPt κ))
     · obtain ⟨y, rfl⟩ := hp
       have heq : ApexWedge.right (a := aPt) (b := bPt κ) ⁻¹' {ApexWedge.right y} = {y} := by
-        ext z; simp [(ApexWedge.right_injective a_inj (b_inj κ)).eq_iff]
+        ext z; simp only [mem_preimage, mem_singleton_iff,
+            (ApexWedge.right_injective a_inj (b_inj κ)).eq_iff]
       rw [heq]; exact isClosed_singleton
     · have heq : ApexWedge.right (a := aPt) (b := bPt κ) ⁻¹' {p} = ∅ := by
         ext z; simp only [mem_preimage, mem_singleton_iff, mem_empty_iff_false, iff_false]
@@ -1620,7 +1625,7 @@ theorem firstCountable (κ : Type) : FirstCountableTopology (Space κ) := by
     have hpt : (ApexWedge.right (a := aPt) (b := bPt κ) ∘
         (Subtype.val : ↥({bPt κ ()}ᶜ : Set (Right κ)) → Right κ)) ⟨y, hyb⟩ =
         ApexWedge.extra y hy := by
-      change ApexWedge.right y = ApexWedge.extra y hy; simp [ApexWedge.right, hy]
+      change ApexWedge.right y = ApexWedge.extra y hy; simp only [ApexWedge.right, hy, ↓reduceDIte]
     rw [hpt] at hmap; rw [← hmap]; infer_instance
 
 theorem hasDispersionPoint {κ : Type} [Nonempty κ] : HasDispersionPoint (Space κ) := by
@@ -1761,7 +1766,7 @@ theorem isMeagre {κ : Type} [Nonempty κ] : IsMeagre (univ : Set (Space κ)) :=
     · exact Or.inl (Or.inl ⟨⟨x, hx⟩, trivial, rfl⟩)
   | extra y hy =>
     refine Or.inl (Or.inr ⟨⟨y, fun h ↦ hy ⟨(), h.symm⟩⟩, trivial, ?_⟩)
-    change ApexWedge.right y = ApexWedge.extra y hy; simp [ApexWedge.right, hy]
+    change ApexWedge.right y = ApexWedge.extra y hy; simp only [ApexWedge.right, hy, ↓reduceDIte]
 
 theorem not_ccc {κ : Type} [Uncountable κ] :
     ¬(∀ T : Set (Set (Space κ)), (∀ s ∈ T, IsOpen s ∧ s.Nonempty) →

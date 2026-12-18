@@ -87,15 +87,16 @@ def cantorSeqHomeo : (ℕ → Bool × Cantor) ≃ₜ Cantor where
   invFun z i := (z (Nat.pair i 0), fun j ↦ z (Nat.pair i (j + 1)))
   left_inv A := by
     ext i
-    · simp [Nat.unpair_pair]
-    · simp [Nat.unpair_pair]
+    · simp only [Nat.unpair_pair, ↓reduceIte]
+    · simp only [Nat.unpair_pair, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte,
+        add_tsub_cancel_right]
   right_inv z := by
     ext n
     dsimp only
     by_cases h : (Nat.unpair n).2 = 0
     · simp only [h, ↓reduceIte]
       have hp : Nat.pair (Nat.unpair n).1 0 = n := by
-        simpa [h] using Nat.pair_unpair n
+        simpa only [h] using Nat.pair_unpair n
       rw [hp]
     · simp only [h, ↓reduceIte]
       have hsucc : (Nat.unpair n).2 - 1 + 1 = (Nat.unpair n).2 :=
@@ -175,7 +176,7 @@ def zfToReal (s : ZFSet.{0}) : Cantor :=
 
 theorem zfToReal_realToZF (x : Cantor) : zfToReal (realToZF x) = x := by
   ext n
-  simp [zfToReal, zfNat_mem_realToZF_iff]
+  simp only [zfToReal, zfNat_mem_realToZF_iff, Bool.decide_eq_true]
 
 theorem realToZF_zfToReal {s : ZFSet.{0}} (hs : s ⊆ ZFSet.omega.{0}) :
     realToZF (zfToReal s) = s := by
@@ -183,7 +184,7 @@ theorem realToZF_zfToReal {s : ZFSet.{0}} (hs : s ⊆ ZFSet.omega.{0}) :
   rw [realToZF, ZFSet.mem_sep]
   constructor
   · rintro ⟨_, n, rfl, h⟩
-    simpa [zfToReal] using h
+    simpa only [zfToReal, decide_eq_true_eq] using h
   · intro hz
     have hzw : z ∈ ZFSet.omega.{0} := hs hz
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hzw
@@ -288,7 +289,7 @@ theorem realize_ltLFormula_lStage_limit {lam : Ordinal.{0}}
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((pair_mem_lOrderSeq le_rfl).mp hXY)
     have hlt : α.rank < lam := by
       have hrk := rank_lt_of_mem_lStage lam α.rank.toZFSet hαT
-      simpa [toZFSet_rank_self] using hrk
+      simpa only [gt_iff_lt, Ordinal.rank_toZFSet] using hrk
     exact (lOrder_end_extension hlt).1 _ hxy
   · intro hmem
     obtain ⟨α, hαlt, hxyα⟩ := (mem_lOrder_limit h0 hns).mp hmem
@@ -340,8 +341,8 @@ theorem measurableSet_realizeNat (φ : ZFFormula) :
   | eq i j =>
     intro ρ
     by_cases h : ρ i = ρ j
-    · simp [RealizeNat, h]
-    · simp [RealizeNat, h]
+    · simp only [RealizeNat, h, ofPred_true, MeasurableSet.univ]
+    · simp only [RealizeNat, h, ofPred_false, MeasurableSet.empty]
   | not φ ih =>
     intro ρ
     exact (ih ρ).compl
@@ -352,7 +353,7 @@ theorem measurableSet_realizeNat (φ : ZFFormula) :
     intro ρ
     have heq : {c : Cantor | RealizeNat (relOfReal c) (.ex φ) ρ} =
         ⋃ x : ℕ, {c : Cantor | RealizeNat (relOfReal c) φ (natEnvCons x ρ)} := by
-      ext c; simp [RealizeNat]
+      ext c; simp only [RealizeNat, mem_ofPred_eq, mem_iUnion]
     rw [heq]
     exact MeasurableSet.iUnion fun x : ℕ ↦ ih (natEnvCons x ρ)
 
@@ -364,16 +365,16 @@ theorem realizeNat_iff_realize {E : ℕ → ℕ → Prop} {π : ℕ → ZFSet.{0
   induction φ with
   | mem i j =>
     intro ρ
-    simp [RealizeNat, Realize, hmem]
+    simp only [RealizeNat, Realize, Function.comp_apply, hmem]
   | eq i j =>
     intro ρ
-    simp [RealizeNat, Realize, hinj.eq_iff]
+    simp only [RealizeNat, Realize, Function.comp_apply, hinj.eq_iff]
   | not φ ih =>
     intro ρ
-    simp [RealizeNat, Realize, ih]
+    simp only [RealizeNat, ih, Realize]
   | and φ ψ ih1 ih2 =>
     intro ρ
-    simp [RealizeNat, Realize, ih1, ih2]
+    simp only [RealizeNat, ih1, ih2, Realize]
   | ex φ ih =>
     intro ρ
     simp only [RealizeNat, Realize, mem_range]
@@ -450,7 +451,7 @@ theorem measurableSet_natNode (n : ℕ) :
     intro u
     have heq : {c : Cantor | natNode (relOfReal c) 0 u} =
         ⋂ v : ℕ, {c : Cantor | relOfReal c v u}ᶜ := by
-      ext c; simp [natNode]
+      ext c; simp only [natNode, mem_ofPred_eq, mem_iInter, mem_compl_iff]
     rw [heq]
     exact MeasurableSet.iInter fun v : ℕ ↦ (isOpen_relOfReal v u).measurableSet.compl
   | succ n ih =>
@@ -458,18 +459,20 @@ theorem measurableSet_natNode (n : ℕ) :
     have heq0 : {c : Cantor | natNode (relOfReal c) (n + 1) u} =
         ⋃ w : ℕ, ({c | natNode (relOfReal c) n w} ∩
           ⋂ v : ℕ, {c : Cantor | relOfReal c v u ↔ relOfReal c v w ∨ v = w}) := by
-      ext c; simp [natNode]
+      ext c; simp only [natNode, mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_iInter]
     rw [heq0]
     refine MeasurableSet.iUnion fun w : ℕ ↦ (ih w).inter (MeasurableSet.iInter fun v : ℕ ↦ ?_)
     have h1 : MeasurableSet {c : Cantor | relOfReal c v u} := (isOpen_relOfReal v u).measurableSet
     have h2 : MeasurableSet {c : Cantor | relOfReal c v w ∨ v = w} := by
       by_cases hv : v = w
-      · simp [hv]
-      · simpa [hv] using (isOpen_relOfReal v w).measurableSet
+      · simp only [hv, or_true, ofPred_true, MeasurableSet.univ]
+      · simpa only [hv, or_false,
+          measurableSet_setOfPred] using (isOpen_relOfReal v w).measurableSet
     have heq : {c : Cantor | relOfReal c v u ↔ relOfReal c v w ∨ v = w} =
         ({c | relOfReal c v u} ∩ {c | relOfReal c v w ∨ v = w}) ∪
         ({c | relOfReal c v u}ᶜ ∩ {c | relOfReal c v w ∨ v = w}ᶜ) := by
-      ext c; simp [iff_iff_and_or_not_and_not]
+      ext c; simp only [iff_iff_and_or_not_and_not, not_or, mem_ofPred_eq, mem_union,
+          mem_inter_iff, mem_compl_iff]
     rw [heq]
     exact (h1.inter h2).union (h1.compl.inter h2.compl)
 
@@ -531,7 +534,7 @@ theorem measurableSet_isRealNode (n : ℕ) :
   refine MeasurableSet.iInter fun u : ℕ ↦ ?_
   have heq : {c : Cantor | relOfReal c u n → ∃ t : ℕ, natNode (relOfReal c) t u} =
       {c | relOfReal c u n}ᶜ ∪ ⋃ t : ℕ, {c | natNode (relOfReal c) t u} := by
-    ext c; simp [imp_iff_not_or]
+    ext c; simp only [imp_iff_not_or, mem_ofPred_eq, mem_union, mem_compl_iff, mem_iUnion]
   rw [heq]
   exact (isOpen_relOfReal u n).measurableSet.compl.union
     (MeasurableSet.iUnion fun t : ℕ ↦ measurableSet_natNode t u)
@@ -545,7 +548,7 @@ theorem measurable_decodeNodeReal (n : ℕ) : Measurable (fun c : Cantor ↦ dec
   have ht : MeasurableSet {c : Cantor | decodeNodeReal c n t = true} := by
     have heq : {c : Cantor | decodeNodeReal c n t = true} =
         ⋃ u : ℕ, ({c | natNode (relOfReal c) t u} ∩ {c | relOfReal c u n}) := by
-      ext c; simp [decodeNodeReal]
+      ext c; simp only [decodeNodeReal, decide_eq_true_eq, mem_ofPred_eq, mem_iUnion, mem_inter_iff]
     rw [heq]
     exact MeasurableSet.iUnion fun u : ℕ ↦
       (measurableSet_natNode t u).inter (isOpen_relOfReal u n).measurableSet
@@ -677,7 +680,8 @@ theorem coanalytic_modelCode : AnalyticSet ModelCodeᶜ := by
     · have heq : {q : Cantor × Cantor |
           (∀ u : ℕ, relOfReal q.2 u i ↔ relOfReal q.2 u j) → i = j} =
           (⋂ u : ℕ, {q : Cantor × Cantor | relOfReal q.2 u i ↔ relOfReal q.2 u j})ᶜ := by
-        ext q; simp [hij]
+        ext q; simp only [hij, imp_false, not_forall, mem_ofPred_eq, compl_iInter, mem_iUnion,
+            mem_compl_iff]
       rw [heq]
       refine (MeasurableSet.iInter fun u : ℕ ↦ ?_).compl
       have ha : MeasurableSet {q : Cantor × Cantor | relOfReal q.2 u i} :=
@@ -687,13 +691,14 @@ theorem coanalytic_modelCode : AnalyticSet ModelCodeᶜ := by
       have hiff : {q : Cantor × Cantor | relOfReal q.2 u i ↔ relOfReal q.2 u j} =
           ({q | relOfReal q.2 u i} ∩ {q | relOfReal q.2 u j}) ∪
           ({q | relOfReal q.2 u i}ᶜ ∩ {q | relOfReal q.2 u j}ᶜ) := by
-        ext q; simp [iff_iff_and_or_not_and_not]
+        ext q; simp only [iff_iff_and_or_not_and_not, mem_ofPred_eq, mem_union, mem_inter_iff,
+            mem_compl_iff]
       rw [hiff]
       exact (ha.inter hb).union (ha.compl.inter hb.compl)
   have h3 : MeasurableSet {q : Cantor × Cantor | ∃ z : ℕ, natNode (relOfReal q.2) 0 z} := by
     have heq : {q : Cantor × Cantor | ∃ z : ℕ, natNode (relOfReal q.2) 0 z} =
         ⋃ z : ℕ, {q : Cantor × Cantor | natNode (relOfReal q.2) 0 z} := by
-      ext q; simp
+      ext q; simp only [mem_ofPred_eq, mem_iUnion]
     rw [heq]
     exact MeasurableSet.iUnion fun z : ℕ ↦ (measurableSet_natNode 0 z).preimage measurable_snd
   have h4 : MeasurableSet {q : Cantor × Cantor | RealizeNat (relOfReal q.2) axL.{0} (fun _ ↦ 0)} :=
@@ -716,7 +721,7 @@ theorem coanalytic_modelCode : AnalyticSet ModelCodeᶜ := by
         RealizeNat (relOfReal q.2) axL.{0} (fun _ ↦ 0) ∧
         isRealNode (relOfReal q.2) 0 ∧
         decodeNodeReal q.2 0 = q.1} := by
-    ext q; simp [ModelCode]
+    ext q; simp only [ModelCode, mem_ofPred_eq, mem_inter_iff]
   rw [hEq]
   exact coanalytic_inter h1 (coanalytic_of_measurableSet hBorel)
 
@@ -750,7 +755,7 @@ theorem modelCode_spec {p c : Cantor} (hc : (p, c) ∈ ModelCode) :
   have hinj : Function.Injective π := collapseNat_injective hWF hExt
   have hmem : ∀ i j, π i ∈ π j ↔ relOfReal c i j := collapseNat_mem_iff hWF hExt
   have hM_range : {z : ZFSet.{0} | z ∈ M} = range π := by
-    ext z; simp [M, collapseSet, ZFSet.mem_range, π]
+    ext z; simp only [collapseSet, ZFSet.mem_range, mem_ofPred_eq, mem_range, M, π]
   have h0M : (∅ : ZFSet.{0}) ∈ M := by
     change (∅ : ZFSet.{0}) ∈ ZFSet.range π
     rw [ZFSet.mem_range]
@@ -779,7 +784,7 @@ theorem modelCode_spec {p c : Cantor} (hc : (p, c) ∈ ModelCode) :
         rw [Equiv.symm_apply_apply]
         exact Subtype.ext hn
       have h1 : Cardinal.mk (Shrink.{0, 1} M) ≤ Cardinal.mk ℕ := Cardinal.mk_le_of_surjective hsurj
-      simpa using h1
+      simpa only [ge_iff_le, Cardinal.mk_eq_aleph0] using h1
     have hcard1 : Cardinal.aleph 1 ≤ ZFSet.card M := by
       have h := zfSet_card_le_of_subset hsub
       rw [Ordinal.card_toZFSet, Ordinal.card_omega] at h
@@ -821,7 +826,7 @@ theorem modelCode_spec {p c : Cantor} (hc : (p, c) ∈ ModelCode) :
     have hρM : ∀ i, (π ∘ natEnvCons n (natEnvCons 0 (fun _ ↦ 0))) i ∈ lStage lam := fun i ↦ by
       rw [← hMeq']; exact ZFSet.mem_range.mpr ⟨_, rfl⟩
     rw [realize_ltLFormula_lStage_limit hLim hOm hρM]
-    simp [natEnvCons, hπ0]
+    simp only [Function.comp_apply, natEnvCons, hπ0]
   refine ⟨?_, ?_, ?_⟩
   · intro n hn
     obtain ⟨hrn, hord⟩ := (hPrev_iff n).mp hn
@@ -937,18 +942,18 @@ theorem exists_modelCode_of_satisfies_axL (hL : Satisfies (Set.univ : Set ZFSet.
     rwa [card_omega] at h
   have hcard_eq : Cardinal.mk (Shrink.{0, 1} (lStage lam)) = Cardinal.mk ℕ := by
     have h1 : ZFSet.card (lStage lam) = Cardinal.aleph0 := le_antisymm hL_cnt hL_inf
-    simpa [ZFSet.card] using h1
+    simpa only [Cardinal.mk_eq_aleph0, ZFSet.card] using h1
   obtain ⟨e1⟩ := Cardinal.eq.mp hcard_eq.symm
   let e₀ : ℕ ≃ {z : ZFSet.{0} // z ∈ lStage lam} := e1.trans (equivShrink (lStage lam)).symm
   have hp_lam : realToZF p ∈ lStage lam := lStage_mono (le_of_lt hα_lt) hpα
   let idx0 : ℕ := e₀.symm ⟨realToZF p, hp_lam⟩
   let e : ℕ ≃ {z : ZFSet.{0} // z ∈ lStage lam} := (Equiv.swap 0 idx0).trans e₀
   have he0 : (e 0).val = realToZF p := by
-    simp [e, idx0]
+    simp only [Equiv.trans_apply, Equiv.swap_apply_left, Equiv.apply_symm_apply, e, idx0]
   let c : Cantor := fun k ↦
     @decide ((e (Nat.unpair k).1).val ∈ (e (Nat.unpair k).2).val) (Classical.propDecidable _)
   have hrel : ∀ i j, relOfReal c i j ↔ (e i).val ∈ (e j).val := fun i j ↦ by
-    simp [relOfReal, c, Nat.unpair_pair]
+    simp only [relOfReal, Nat.unpair_pair, decide_eq_true_eq, c]
   have hWF : WellFounded (relOfReal c) :=
     Subrelation.wf (fun {i j} h ↦ (hrel i j).mp h)
       (InvImage.wf (fun i ↦ (e i).val) ZFSet.mem_wf)
@@ -996,7 +1001,7 @@ theorem exists_modelCode_of_satisfies_axL (hL : Satisfies (Set.univ : Set ZFSet.
     lStage_mono (le_of_lt hOm_lt) empty_mem_lStage_omega
   refine ⟨c, hWF, hExt, ?_, ?_, ?_, ?_⟩
   · refine ⟨e.symm ⟨∅, h0mem⟩, (natNode_iff_collapseNat hWF hExt 0 _).mpr ?_⟩
-    rw [hπ_eq]; simp [zfNat]
+    rw [hπ_eq]; simp only [Equiv.apply_symm_apply, zfNat]
   · rw [realizeNat_iff_realize (collapseNat_injective hWF hExt) (collapseNat_mem_iff hWF hExt),
       hrange]
     exact (realize_of_isSentence isSentence_axL _).mpr (satisfies_axL_lStage_limit hOm_lt hns_lam)
@@ -1157,7 +1162,7 @@ private theorem coanalytic_vidnyanszkySet
                   ∃ n' : ℕ, isPrevRealNode (fc x) n' ∧
                     decodeNodeReal (fc x) n' = decodeNodeReal c' j ∧ A' j = fA x n')) ∧
               (cantorInputHomeo (A', pn, w'), (fA x n).2) ∈ Q'}) := by
-      ext x; simp
+      ext x; simp only [Prod.exists, mem_ofPred_eq, mem_iInter, mem_inter_iff]
     rw [heq_all]
     refine coanalytic_iInter fun n : ℕ ↦ coanalytic_inter ?_ ?_
     · have hprev : MeasurableSet {x : Cantor | isPrevRealNode (fc x) n} :=
@@ -1166,7 +1171,7 @@ private theorem coanalytic_vidnyanszkySet
         measurableSet_eq_fun ((continuous_apply n).comp hfA).measurable measurable_const
       have hset : {x : Cantor | ¬ isPrevRealNode (fc x) n → fA x n = (false, fun _ ↦ false)} =
           {x | isPrevRealNode (fc x) n} ∪ {x | fA x n = (false, fun _ ↦ false)} := by
-        ext x; simp [imp_iff_not_or]
+        ext x; simp only [imp_iff_not_or, not_not, mem_ofPred_eq, mem_union]
       rw [hset]
       exact coanalytic_of_measurableSet (hprev.union heq0)
     · have hprev : MeasurableSet {x : Cantor | isPrevRealNode (fc x) n} :=
@@ -1245,7 +1250,7 @@ private theorem coanalytic_vidnyanszkySet
             have hset : {x : Cantor | ¬ isPrevRealNode (fc' x) j →
                 fA' x j = (false, fun _ ↦ false)} =
                 {x | isPrevRealNode (fc' x) j} ∪ {x | fA' x j = (false, fun _ ↦ false)} := by
-              ext x; simp [imp_iff_not_or]
+              ext x; simp only [imp_iff_not_or, not_not, mem_ofPred_eq, mem_union]
             rw [hset]
             exact hpj.union heqj
           · have hpj : MeasurableSet {x : Cantor | isPrevRealNode (fc' x) j} :=
@@ -1313,7 +1318,8 @@ private theorem range_eq_vidnyanszkySet
     rw [hwk]
     simp only [wOf, Homeomorph.symm_apply_apply, hdec0]
     refine ⟨hcOf_mem p, fun n ↦ ⟨fun hnot ↦ by rw [hAOf p n]; simp [hnot], fun hn ↦ ?_⟩, hQstep⟩
-    have hAn : AOf p n = (true, a (decodeNodeReal (cOf p) n)) := by rw [hAOf p n]; simp [hn]
+    have hAn : AOf p n = (true, a (decodeNodeReal (cOf p) n)) := by rw [hAOf p n]; simp only [hn,
+        ↓reduceDIte]
     rw [hAn]
     refine ⟨rfl, ?_⟩
     let q := decodeNodeReal (cOf p) n
@@ -1334,7 +1340,7 @@ private theorem range_eq_vidnyanszkySet
     obtain ⟨n', hn', hdecn'⟩ := (modelCode_spec (hC_sub (hcOf_mem p))).2.1 r hrp
     refine ⟨n', hn', hdecn', ?_⟩
     rw [hAOf q j, hAOf p n']
-    simp [hj, hn', hdecn', r]
+    simp only [hj, ↓reduceDIte, hn', hdecn', r]
   · intro hx
     obtain ⟨⟨k0, m⟩, hmem⟩ := mem_iUnion.mp hx
     dsimp only [mem_ofPred_eq] at hmem
@@ -1501,15 +1507,16 @@ theorem vidnyanszkyCoanalyticInduction_of_satisfies_axL
     exact ⟨n, by simp [AOf, hn, hdec]⟩
   · intro n v hnv
     by_cases hn : isPrevRealNode (cOf p) n
-    · have hAn : AOf p n = (true, a (decodeNodeReal (cOf p) n)) := by simp [AOf, hn]
+    · have hAn : AOf p n = (true, a (decodeNodeReal (cOf p) n)) := by simp only [dite_eq_ite, hn,
+        ↓reduceIte, AOf]
       rw [hAn] at hnv
       exact ⟨decodeNodeReal (cOf p) n,
         (hlo _ p).mpr ((modelCode_spec (hC_sub (hcOf_mem p))).1 n hn), (Prod.mk.inj hnv).2⟩
-    · have hAn : AOf p n = (false, fun _ ↦ false) := by simp [AOf, hn]
+    · have hAn : AOf p n = (false, fun _ ↦ false) := by simp only [dite_eq_ite, hn, ↓reduceIte, AOf]
       rw [hAn] at hnv
       exact absurd (Prod.mk.inj hnv).1 Bool.false_ne_true
   · have hQstep : (cantorInputHomeo (AOf p, p, cantorStateHomeo (cOf p, AOf p)), a p) ∈ Q' := by
       rw [ha_eq p]; exact hstep_mem _
-    simpa [Q] using (hQ'_sub hQstep).1
+    simpa only [Homeomorph.symm_apply_apply] using (hQ'_sub hQstep).1
 
 end TopologyByExample.DescriptiveSetTheory

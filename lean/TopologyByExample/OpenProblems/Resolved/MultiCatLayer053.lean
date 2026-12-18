@@ -106,7 +106,7 @@ private theorem small_projection {K : Set X} (hKcomp : IsCompact K) :
   have hlohi : lo < hi := by
     have h0 := x₀.property.1
     have h1 := x₀.property.2
-    dsimp [lo, hi]
+    dsimp only [lo, hi]
     simp only [max_lt_iff, lt_min_iff]
     exact ⟨⟨zero_lt_one, by linarith⟩, ⟨by linarith, by linarith⟩⟩
   obtain ⟨c, hloc, hchi⟩ := exists_rat_btwn hlohi
@@ -487,7 +487,7 @@ private instance : NormalSpace Space where
 private theorem open_box {U : Set X} (hu : IsOpen U) :
     IsOpen {p : Space | traceSet p ⊆ U} := by
   constructor
-  · simpa [preimage,traceSet] using hu
+  · simpa only [preimage, traceSet, mem_ofPred_eq, singleton_subset_iff, ofPred_mem_eq] using hu
   intro m hm
   refine ⟨fun x hx ↦ singleton_subset_iff.mpr (hm hx),fun n hn ↦ ?_⟩
   exact Subset.trans (image_mono hn.1) hm
@@ -659,7 +659,7 @@ private theorem inverse_order {g : Mark ≃ Mark}
     (hg : ∀ m n, (g m).below (g n) ↔ m.below n) (m n) :
     (g.symm m).below (g.symm n) ↔ m.below n := by
   rw [← hg]
-  simp
+  simp only [Equiv.apply_symm_apply]
 
 private theorem same_height {g : Mark ≃ Mark}
     (hg : ∀ m n, (g m).below (g n) ↔ m.below n) {b c : Label}
@@ -823,12 +823,12 @@ private instance : MulAction G Face where
     apply Face.ext
     ext ⟨i, g⟩
     change (i, (1 : G)⁻¹ * g) ∈ x.pts ↔ _
-    simp
+    simp only [inv_one, one_mul]
   mul_smul g h x := by
     apply Face.ext
     ext ⟨i, a⟩
     change (i, (g * h)⁻¹ * a) ∈ x.pts ↔ (i, h⁻¹ * (g⁻¹ * a)) ∈ x.pts
-    simp [mul_assoc]
+    simp only [mul_inv_rev, mul_assoc]
 
 private theorem monotone_shift (g : G) : Monotone (fun x : Face ↦ g • x) :=
   fun _ _ h _ ha ↦ h ha
@@ -844,7 +844,7 @@ private theorem free (g : G) (x y : Face) (h : x ≤ y) (k : g • x ≤ y) : g 
   obtain ⟨⟨i, a⟩, ha⟩ := x.ne
   have hg : (i, g * a) ∈ (g • x).pts := by
     change (i, g⁻¹ * (g * a)) ∈ x.pts
-    simpa using ha
+    simpa only [inv_mul_cancel_left] using ha
   exact mul_right_cancel ((y.single i _ _ (k hg) (h ha)).trans (one_mul _).symm)
 
 private theorem cover : IsQuotientCoveringMap q G where
@@ -939,7 +939,7 @@ private theorem up_vertex (g h : G) : up g (v h) = up (g*h) (v 1) := by
   apply Face.ext
   ext ⟨i, a⟩
   change (i, a) ∈ (vertex 0 h).pts ↔ (i, h⁻¹ * a) ∈ (vertex 0 1).pts
-  simp [vertex, inv_mul_eq_one, eq_comm]
+  simp only [vertex, Fin.isValue, mem_singleton_iff, Prod.mk.injEq, eq_comm, inv_mul_eq_one]
 
 private theorem up_base (g : G) : b = π (up g (v 1)) := (cover.map_smul g).symm
 
@@ -977,7 +977,7 @@ private theorem image (g : G) : φ (lift g) = MulOpposite.op g := by
 private theorem square (g : G) (h : g * g = 1) : lift g ^ 2 = 1 := by
   let a := up 1 (v 1)
   let d := up g (v 1)
-  have e : d = up 1 (v g) := by simpa [d] using (up_vertex 1 g).symm
+  have e : d = up 1 (v g) := by simpa only [one_mul] using (up_vertex 1 g).symm
   have e' : a = up g (v g) := by rw [up_vertex, h]
   let p : Path a d := ((walk g).map (up_cont 1)).cast rfl e
   let r : Path d a := ((walk g).map (up_cont g)).cast rfl e'
@@ -1616,8 +1616,8 @@ private abbrev T := AddCircle (1 : ℝ)
 
 private def wind : ℝ →+ (ℕ → T) where
   toFun x n := ((x / ((n : ℝ) + 1) : ℝ) : T)
-  map_zero' := by ext n; simp
-  map_add' x y := by ext n; simp [add_div]
+  map_zero' := by ext n; simp only [zero_div, QuotientAddGroup.mk_zero, Pi.zero_apply]
+  map_add' x y := by ext n; simp only [add_div, QuotientAddGroup.mk_add, Pi.add_apply]
 
 private abbrev G := Multiplicative wind.range
 
@@ -1637,7 +1637,7 @@ private theorem continuous_j : Continuous j := by
 
 private theorem coord_zero (x : ℝ) : coord 0 (j x) = (x : T) := by
   change (((x / ((0 : ℕ) + 1 : ℝ)) : ℝ) : T) = _
-  simp
+  simp only [CharP.cast_eq_zero, zero_add, div_one]
 
 private theorem bijective_j : Function.Bijective j := by
   constructor
@@ -1689,7 +1689,7 @@ private theorem path_lift {x y : ℝ} (p : Path (j x) (j y)) :
   obtain ⟨v, hv, h⟩ := (AddCircle.isCoveringMap_coe (1 : ℝ)).exists_path_lifts u x h₀
   have he : j ∘ v = p := by
     apply unique_lift (continuous_j.comp v.continuous) p.continuous _ 0
-    · simp [h]
+    · simp only [Function.comp_apply, h, Path.source]
     · intro t
       rw [Function.comp_apply, coord_zero]
       exact congrFun hv t
@@ -1790,7 +1790,8 @@ private theorem contractible_group {X : Type} [TopologicalSpace X]
   let p : Path y x :=
     { toFun t := F (t, y)
       continuous_toFun := hf.comp (continuous_id.prodMk continuous_const)
-      source' := by simp [F]
+      source' := by simp only [ContinuousMap.Homotopy.apply_zero, ContinuousMap.id_apply,
+          div_mul_cancel, F]
       target' := by simp [F] }
   exact (show JoinedIn U y x from ⟨p, fun t ↦ hsub ⟨hs trivial,hy⟩⟩).symm
 

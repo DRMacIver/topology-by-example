@@ -1323,7 +1323,7 @@ theorem b3_prod_hasCCC_of_sigmaCentred {M : Set ZFSet.{u}} [TransitiveModel M]
         (TransitiveModel.trans Q.P_mem hq₂Q)
     have hPairFin : IsFiniteIn M ({q₁, q₂} : ZFSet.{u}) := by
       have hEq : ({q₁, q₂} : ZFSet.{u}) = insert q₁ (insert q₂ ∅) := by
-        ext z; simp [ZFSet.mem_insert_iff]
+        ext z; simp only [ZFSet.mem_insert_iff, ZFSet.mem_singleton, insert_empty_eq]
       rw [hEq]
       exact isFiniteIn_insert (TransitiveModel.trans Q.P_mem hq₁Q)
         (TransitiveModel.insert_mem (TransitiveModel.trans Q.P_mem hq₂Q)
@@ -1539,7 +1539,7 @@ private theorem b3_prod_st_formula (M : CTM.{u}) (poset : ForcingPoset M.carrier
       simp only [envCons_zero, envCons_succ, Function.comp_apply]
       exact ⟨fun ⟨pr, hpr, hp⟩ => by
           have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-          simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+          simpa only using this ▸ hpr,
         fun hm => ⟨ZFSet.pair α t, hm,
           (ZFFormula.realize_isPair hTransH (hTransH hσH hm)).mpr (by simp)⟩⟩
     · rw [realize_ball_of_transitive hTransH (by simpa [val_check hH.one_mem] using hSubH h1M)]
@@ -1561,7 +1561,7 @@ private theorem b3_prod_st_formula (M : CTM.{u}) (poset : ForcingPoset M.carrier
           ZFSet.pair α t₁ ∈ val H σ :=
         ⟨fun ⟨pr, hpr, hp⟩ => by
             have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-            simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+            simpa only using this ▸ hpr,
          fun hm => ⟨ZFSet.pair α t₁, hm,
            (ZFFormula.realize_isPair hTransH (hTransH hσH hm)).mpr (by simp)⟩⟩
       have hP2 : (∃ pr ∈ val H σ, Realize (genericExtension M.carrier poset.P H) (isPair 3 1 0)
@@ -1569,7 +1569,7 @@ private theorem b3_prod_st_formula (M : CTM.{u}) (poset : ForcingPoset M.carrier
           ZFSet.pair β t₂ ∈ val H σ :=
         ⟨fun ⟨pr, hpr, hp⟩ => by
             have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-            simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+            simpa only using this ▸ hpr,
          fun hm => ⟨ZFSet.pair β t₂, hm,
            (ZFFormula.realize_isPair hTransH (hTransH hσH hm)).mpr (by simp)⟩⟩
       rw [hP1, hP2]
@@ -2339,7 +2339,7 @@ private theorem b3_fsIter_prod_succ_colour (M : CTM.{u}) {book β : ZFSet.{u}}
       (hSubβ (TransitiveModel.trans h1M hη₂1))
   have hPairFin : IsFiniteIn MGβ ({η₁, η₂} : ZFSet.{u}) := by
     have hE : ({η₁, η₂} : ZFSet.{u}) = insert η₁ (insert η₂ ∅) := by
-      ext z; simp [ZFSet.mem_insert_iff]
+      ext z; simp only [ZFSet.mem_insert_iff, ZFSet.mem_singleton, insert_empty_eq]
     rw [hE]
     exact isFiniteIn_insert (hSubβ (TransitiveModel.trans h1M hη₁1))
       (TransitiveModel.insert_mem (hSubβ (TransitiveModel.trans h1M hη₂1))

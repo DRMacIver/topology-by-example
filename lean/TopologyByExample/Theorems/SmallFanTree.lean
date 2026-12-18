@@ -105,7 +105,7 @@ theorem tendsto_evalAt : Tendsto evalAt (U₀ : Filter A) (𝓝 origin) := by
     rw [(evalAt_true _ _).mpr hi, (origin_true _).mpr h]
   · filter_upwards [show Dᶜ ∈ (U₀ : Filter A) from h] with i hi
     have hi' : i ∉ D := hi
-    simp [evalAt, origin, hi', Ultrafilter.compl_mem_iff_notMem.mp h]
+    simp only [evalAt, hi', decide_false, origin, Ultrafilter.compl_mem_iff_notMem.mp h]
 
 /-- Retain only tests supported by the small cube. -/
 def keep (t : (TestOf A)) : Prop :=
@@ -259,7 +259,7 @@ theorem connected {J : Set A} (hJ : J ∈ U₀) :
     have ha : apex i ∈ S := ⟨trivial,hj⟩
     refine ⟨ha,(V.mem_iff_boolIndicator _).mpr ?_⟩
     rw [← he,← hw',← show f (evalAt i) = f origin from h]
-    simp [f]
+    simp only [point_evalAt, f]
   apply preconnectedSpace_iff_clopen.mpr
   intro V hv
   by_contra! hn
@@ -354,7 +354,8 @@ theorem notFrechet : ¬FrechetUrysohnSpace Model := by
     · exact ⟨0,fun k _ ↦ by simp [a,x,step,feet_eq,hw]⟩
     have hc := (tendsto_feet w shifted).isCompact_insert_range.isClosed
     rw [show (shifted (A := A)).x = origin from rfl,point_origin] at hc
-    have hn : apex i₀ ∉ insert w (range (feet w shifted)) := by simp [Ne.symm hw,feet_eq]
+    have hn : apex i₀ ∉ insert w (range (feet w shifted)) := by simp only [mem_insert_iff,
+        Ne.symm hw, mem_range, feet_eq, reduceCtorEq, exists_const, or_self, not_false_eq_true]
     obtain ⟨b,hb⟩ := eventually_atTop.1
       ((tendsto_subtype_rng.mp ht).eventually (hc.isOpen_compl.eventually_mem hn))
     refine ⟨b,fun k hk he ↦ hb k hk (Or.inr ⟨M k,?_⟩)⟩
@@ -367,7 +368,8 @@ theorem notFrechet : ¬FrechetUrysohnSpace Model := by
       refine ⟨(a (N k)).val,shifted,M k,?_,congrArg Subtype.val (hnm k)⟩
       exact Finset.single_le_sum (f := M) (fun _ _ ↦ Nat.zero_le _)
         (Finset.mem_range.mpr (lt_of_not_ge fun e ↦ hb _ k e rfl)))
-  simp [x,ports,feet_eq] at hn
+  simp only [feet_eq, ne_eq, ports, mem_ofPred_eq, reduceCtorEq, and_false, exists_const,
+      exists_false, x] at hn
 
 omit [FanTests.System A] in
 private theorem big : ℵ₀ ≤ κ := (aleph0_le_mk A).trans Scale.lower
@@ -664,7 +666,7 @@ theorem obstructions {X : Type*} [TopologicalSpace X] {f : Small → X}
     have ht := step_limit (frame.a idx)
     obtain ⟨n,hn⟩ := (h.eventually_eq_of_tendsto _ _ ((he.continuous.tendsto _).comp ht)).exists
     have heq := congrArg Subtype.val (he.injective hn)
-    simp [step,frame,ports,feet_eq] at heq
+    simp only [step, frame, ports, feet_eq, ne_eq, reduceCtorEq] at heq
 
 theorem plainProfile : ¬HasCountableDispersionSet (Plain B) ∧
     ¬FrechetUrysohnSpace (Plain B) ∧ ¬SequentiallyDiscreteSpace (Plain B) :=
@@ -723,7 +725,7 @@ theorem obstructions {X : Type*} [TopologicalSpace X] {f : Tree → X}
   have ht := step_limit (frame.a 0)
   obtain ⟨n,hn⟩ := (h.eventually_eq_of_tendsto _ _ ((he.continuous.tendsto _).comp ht)).exists
   have heq := congrArg Subtype.val (he.injective hn)
-  simp [step,frame,ports,feet_eq] at heq
+  simp only [step, frame, ports, feet_eq, ne_eq, reduceCtorEq] at heq
 
 theorem plainProfile : ¬HasDispersionPoint (Plain B) ∧
     ¬FrechetUrysohnSpace (Plain B) ∧ ¬SequentiallyDiscreteSpace (Plain B) :=

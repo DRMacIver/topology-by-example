@@ -55,7 +55,8 @@ private theorem memℓp_finSuppFun (M : ℕ) (f : Fin M → dyadicValues) :
   rw [memℓp_gen_iff (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal)]
   refine summable_of_ne_finset_zero (s := Finset.range M) fun k hk ↦ ?_
   have hge : ¬ k < M := by rw [Finset.mem_range] at hk; omega
-  simp [finSuppFun, hge]
+  simp only [finSuppFun, hge, ↓reduceDIte, norm_zero, ENNReal.toReal_ofNat, Real.rpow_ofNat, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
 
 private def mkFinSupp (s : Σ M : ℕ, (Fin M → dyadicValues)) : CompleteErdosSpace :=
   ⟨⟨finSuppFun s.1 s.2, memℓp_finSuppFun s.1 s.2⟩, fun k ↦ by
@@ -84,7 +85,7 @@ private theorem finSuppSet_countable : finSuppSet.Countable := by
 
 private theorem finSuppSet_infinite : finSuppSet.Infinite := by
   have h0 (n : ℕ) : (0 : CompleteErdosSpace).val n = 0 := by
-    change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0; simp
+    change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0; simp only [ZeroMemClass.coe_zero, PreLp.zero_apply]
   let seq : ℕ → CompleteErdosSpace := fun n ↦ CompleteErdosSpace.append 0 n 0 (h0 n)
   have hmem : ∀ n, seq n ∈ finSuppSet := fun n ↦ ⟨n + 1, fun k hk ↦ by
     have h1 := CompleteErdosSpace.inclusion_append 0 n 0 (h0 n)
@@ -99,7 +100,8 @@ private theorem finSuppSet_infinite : finSuppSet.Infinite := by
     rw [CompleteErdosSpace.inclusion_append, CompleteErdosSpace.inclusion_append,
       CompleteErdosSpace.inclusion_zero, zero_add, zero_add,
       ErdosSpace.inclusion_single, ErdosSpace.inclusion_single] at h1
-    simp [lp.single_apply, hne] at h1
+    simp only [one_div, pow_zero, Rat.cast_one, lp.single_apply, Pi.single_eq_same, ne_eq, hne,
+        not_false_eq_true, Pi.single_eq_of_ne, one_ne_zero] at h1
   exact (Set.infinite_range_of_injective hinj).mono (by rintro _ ⟨n, rfl⟩; exact hmem n)
 
 theorem finSuppEquiv_exists : Nonempty (ℕ ≃ finSuppSet) := by
@@ -120,7 +122,7 @@ theorem finPt_injective : Function.Injective finPt :=
 theorem exists_finPt_eq_truncate (M : ℕ) (x : CompleteErdosSpace) :
     ∃ n : ℕ, finPt n = CompleteErdosSpace.truncate M x := by
   have hmem : CompleteErdosSpace.truncate M x ∈ finSuppSet :=
-    ⟨M, fun k hk ↦ by simp [CompleteErdosSpace.truncate_apply, not_lt.mpr hk]⟩
+    ⟨M, fun k hk ↦ by simp only [CompleteErdosSpace.truncate_apply, not_lt.mpr hk, ↓reduceIte]⟩
   exact ⟨finSuppEquiv.symm ⟨CompleteErdosSpace.truncate M x, hmem⟩, by simp [finPt]⟩
 
 /-- Separated target norms: `targetNorm n ≥ ‖finPt n‖ + 2` and `|targetNorm m - targetNorm n| ≥ 2`
@@ -171,8 +173,10 @@ private theorem norm_sub_truncate_sq (M : ℕ) (x : CompleteErdosSpace) :
   congr 1; ext k
   change ‖x.val k - (CompleteErdosSpace.truncate M x).val k‖ ^ 2 = _
   by_cases hk : k < M
-  · simp [CompleteErdosSpace.truncate_apply, hk]
-  · simp [CompleteErdosSpace.truncate_apply, hk]
+  · simp only [CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, sub_self, norm_zero, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
+  · simp only [CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, sub_zero, Real.norm_eq_abs,
+      sq_abs]
 
 private theorem tendsto_norm_sub_truncate (x : CompleteErdosSpace) :
     Tendsto (fun M ↦ ‖x.val - (CompleteErdosSpace.truncate M x).val‖) atTop (𝓝 0) := by
@@ -193,12 +197,13 @@ private theorem tendsto_norm_sub_truncate (x : CompleteErdosSpace) :
           ∑' k : ↥(Finset.range n : Set ℕ)ᶜ, ‖x.val k.val‖ ^ 2 := by
         rw [← tsum_subtype_eq_of_support_subset (s := (Finset.range n : Set ℕ)ᶜ)]
         · refine tsum_congr fun k ↦ ?_
-          have hk : ¬ k.val < n := by simpa using k.property
-          simp [hk]
+          have hk : ¬ k.val < n := by simpa only [not_lt, Finset.coe_range, compl_Iio,
+              mem_Ici] using k.property
+          simp only [hk, ↓reduceIte, Real.norm_eq_abs, sq_abs]
         · intro k hk
           simp only [Function.mem_support, ne_eq] at hk
           simp only [mem_compl_iff, Finset.mem_coe, Finset.mem_range]
-          intro hlt; exact hk (by simp [hlt])
+          intro hlt; exact hk (by simp only [hlt, ↓reduceIte])
       rw [htsum_eq]; linarith
     rw [hsplit]
     have hdist : |∑ k ∈ Finset.range n, ‖x.val k‖ ^ 2 - ∑' k, ‖x.val k‖ ^ 2| < ε ^ 2 := by
@@ -248,8 +253,10 @@ private theorem norm_pythagoras (L : ℕ) (x p : CompleteErdosSpace)
   refine tsum_congr fun k ↦ ?_
   change ‖x.val k‖ ^ 2 = ‖p.val k‖ ^ 2 + ‖x.val k - p.val k‖ ^ 2
   by_cases hk : k < L
-  · rw [hpref k hk]; simp
-  · rw [hsupp k (not_lt.mp hk)]; simp
+  · rw [hpref k hk]; simp only [Real.norm_eq_abs, sq_abs, sub_self, norm_zero, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero]
+  · rw [hsupp k (not_lt.mp hk)]; simp only [Real.norm_eq_abs, sq_abs, norm_zero, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero, zero_add]
 
 /-! ### Tame unions of closed `ℓ²`-balls -/
 
@@ -287,7 +294,7 @@ private theorem exists_weak_seq_to_norm (n : ℕ) :
       exists_pow_lt_of_lt_one (lt_min htarget hgap_pos) (by norm_num : (1 / 4 : ℝ) < 1)
     let stepSq : ℝ := ((1 / 2 : ℝ) ^ K) ^ 2
     have hstep_eq : stepSq = (1 / 4 : ℝ) ^ K := by
-      dsimp [stepSq]; rw [← pow_mul, mul_comm, pow_mul]; norm_num
+      dsimp only [stepSq]; rw [← pow_mul, mul_comm, pow_mul]; norm_num
     have hstep_pos : 0 < stepSq := by positivity
     let m : ℕ := Nat.floor (((targetNorm n) ^ 2 - ‖(finPt n).val‖ ^ 2) / stepSq)
     let f : ℕ → ℝ := fun k ↦
@@ -298,7 +305,8 @@ private theorem exists_weak_seq_to_norm (n : ℕ) :
       rw [Finset.mem_range] at hk
       have h1 : ¬ k < M + j := by omega
       have h2 : ¬ k < M + j + m := by omega
-      simp [f, h1, h2]
+      simp only [one_div, inv_pow, h1, ↓reduceIte, h2, norm_zero, ENNReal.toReal_ofNat,
+          Real.rpow_ofNat, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, f]
     let x : CompleteErdosSpace := ⟨⟨f, hf_mem⟩, fun k ↦ by
       change f k ∈ dyadicValues
       dsimp only [f]
@@ -316,26 +324,30 @@ private theorem exists_weak_seq_to_norm (n : ℕ) :
         rw [Finset.mem_range] at hk
         have h1' : ¬ k < M + j := by omega
         have h2' : ¬ k < M + j + m := by omega
-        change ‖f k‖ ^ 2 = 0; simp [f, h1', h2']
+        change ‖f k‖ ^ 2 = 0; simp only [one_div, inv_pow, h1', ↓reduceIte, h2', norm_zero, ne_eq,
+            OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, f]
       have hs2 : ∑' k : ℕ, ‖(finPt n).val k‖ ^ 2 =
           ∑ k ∈ Finset.range (M + j), ‖(finPt n).val k‖ ^ 2 := by
         refine tsum_eq_sum fun k hk ↦ ?_
         rw [Finset.mem_range] at hk
         change ‖(finSuppEquiv n).val.val k‖ ^ 2 = 0
-        rw [hM k (by omega)]; simp
+        rw [hM k (by omega)]; simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+            zero_pow]
       rw [hs1, hs2, Finset.sum_range_add]
       congr 1
       · refine Finset.sum_congr rfl fun k hk ↦ ?_
-        rw [Finset.mem_range] at hk; simp [f, hk]
+        rw [Finset.mem_range] at hk; simp only [one_div, inv_pow, hk, ↓reduceIte, Real.norm_eq_abs,
+            sq_abs, f]
       · calc ∑ k ∈ Finset.range m, ‖f (M + j + k)‖ ^ 2
             = ∑ _k ∈ Finset.range m, stepSq := by
               refine Finset.sum_congr rfl fun k hk ↦ ?_
               rw [Finset.mem_range] at hk
               have h1' : ¬ M + j + k < M + j := by omega
               have h2' : M + j + k < M + j + m := by omega
-              simp [f, h1', h2', stepSq]
-          _ = (m : ℝ) * stepSq := by simp
-    refine ⟨x, fun k hk ↦ by change f k = _; simp [f, hk], ?_⟩
+              simp only [one_div, inv_pow, h1', ↓reduceIte, h2', norm_inv, norm_pow,
+                  Real.norm_ofNat, f, stepSq]
+          _ = (m : ℝ) * stepSq := by simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    refine ⟨x, fun k hk ↦ by change f k = _; simp only [one_div, inv_pow, hk, ↓reduceIte, f], ?_⟩
     have hm_le : (m : ℝ) * stepSq ≤ (targetNorm n) ^ 2 - ‖(finPt n).val‖ ^ 2 := by
       have := Nat.floor_le (div_nonneg htarget.le hstep_pos.le)
       exact (le_div_iff₀ hstep_pos).mp this
@@ -394,7 +406,7 @@ theorem isTameAt_union {p : CompleteErdosSpace} {r : ℝ} {K₁ K₂ : Set Compl
     obtain ⟨N₁, hN₁⟩ := Metric.tendsto_atTop.mp (hc₁ k) ε hε
     obtain ⟨N₂, hN₂⟩ := Metric.tendsto_atTop.mp (hc₂ k) ε hε
     refine ⟨2 * max N₁ N₂, fun j hj ↦ ?_⟩
-    dsimp [q]; split_ifs
+    dsimp only [q]; split_ifs
     · exact hN₁ (j / 2) (by omega)
     · exact hN₂ (j / 2) (by omega)
   · rw [Metric.tendsto_atTop] at hn₁ hn₂ ⊢
@@ -402,7 +414,7 @@ theorem isTameAt_union {p : CompleteErdosSpace} {r : ℝ} {K₁ K₂ : Set Compl
     obtain ⟨N₁, hN₁⟩ := hn₁ ε hε
     obtain ⟨N₂, hN₂⟩ := hn₂ ε hε
     refine ⟨2 * max N₁ N₂, fun j hj ↦ ?_⟩
-    dsimp [q]; split_ifs
+    dsimp only [q]; split_ifs
     · exact hN₁ (j / 2) (by omega)
     · exact hN₂ (j / 2) (by omega)
   · have hnn : ∀ j, 0 ≤ δ j := fun j ↦ by dsimp [δ]; split_ifs <;> [exact h0₁ _; exact h0₂ _]
@@ -427,7 +439,8 @@ theorem isTameAt_union {p : CompleteErdosSpace} {r : ℝ} {K₁ K₂ : Set Compl
       rw [Finset.sum_union hdisjS] at h1
       have hs1 : ∑ i ∈ S₁, δ i ≤ ∑' k, δ₁ k := by
         rw [Finset.sum_image (fun x _ y _ h ↦ by omega)]
-        have : (fun k ↦ δ (2 * k)) = δ₁ := by ext k; simp [δ]
+        have : (fun k ↦ δ (2 * k)) = δ₁ := by ext k; simp only [Nat.mul_mod_right, ↓reduceIte,
+            ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, mul_div_cancel_left₀, δ]
         rw [this]; exact hsum₁.sum_le_tsum _ (fun k _ ↦ h0₁ k)
       have hs2 : ∑ i ∈ S₂, δ i ≤ ∑' k, δ₂ k := by
         rw [Finset.sum_image (fun x _ y _ h ↦ by omega)]
@@ -566,7 +579,7 @@ theorem exists_fatten_tame {p : CompleteErdosSpace} {r : ℝ} {K : Set CompleteE
   have hε_pos : ∀ j, 0 < ε j := fun j ↦ lt_min (by linarith [hlt j]) (by positivity)
   let δ' : ℕ → ℝ := fun j ↦ δ j + ε j
   refine ⟨q, δ', hc, hn, fun j ↦ by linarith [h0 j, hε_pos j],
-    fun j ↦ by have : ε j ≤ (1 / 2 - δ j) / 2 := min_le_left _ _; dsimp [δ']; linarith [hlt j],
+    fun j ↦ by have : ε j ≤ (1 / 2 - δ j) / 2 := min_le_left _ _; dsimp only [δ']; linarith [hlt j],
     ?_, ?_⟩
   · have hgeom : Summable (fun j : ℕ ↦ (1 / 2 : ℝ) ^ j / 4) :=
       (summable_geometric_of_lt_one (by norm_num) (by norm_num)).div_const 4
@@ -684,7 +697,8 @@ instance : T1Space Space := by
   cases x with
   | inl y =>
     refine ⟨?_, fun n _ ↦ ?_⟩
-    · have : Space.inl ⁻¹' ({Space.inl y}ᶜ : Set Space) = {y}ᶜ := by ext z; simp
+    · have : Space.inl ⁻¹' ({Space.inl y}ᶜ : Set Space) = {y}ᶜ := by ext z; simp only [
+        preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, Space.inl.injEq]
       rw [this]; exact isClosed_singleton.isOpen_compl
     · by_cases hn : normE y = targetNorm n
       · have hne : projE y ≠ finPt n := fun h ↦ by
@@ -708,7 +722,8 @@ instance : T1Space Space := by
   | inr m =>
     refine ⟨?_, fun n _ ↦ ?_⟩
     · have : Space.inl ⁻¹' ({Space.inr m}ᶜ : Set Space) = Set.univ := by
-        ext z; simp [mem_compl_iff]
+        ext z; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+            reduceCtorEq, not_false_eq_true, mem_univ]
       rw [this]; exact isOpen_univ
     · exact ⟨0, 1, ∅, one_pos, isTameAt_empty n, fun _ _ _ _ h ↦ by cases h⟩
 
@@ -937,7 +952,7 @@ theorem not_isMeagre_compl_rim : ¬ IsMeagre (rimᶜ : Set Space) := by
   have hmE : IsMeagre (univ : Set E) := by
     have hpre :=
       hm.preimage_of_isOpenMap isOpenEmbedding_inl.continuous isOpenEmbedding_inl.isOpenMap
-    simpa [← hsub] using hpre
+    simpa only [← hsub, preimage_range] using hpre
   exact not_isMeagre_univ_of_baireSpace hmE
 
 theorem not_isMeagre_univ : ¬ IsMeagre (univ : Set Space) :=
@@ -1165,7 +1180,7 @@ private theorem exists_radius_and_truncation (r η' : ℝ) (hη'_pos : 0 < η') 
       _ = ENNReal.ofReal (2 * ∑' k : ℕ, δ (J + k)) := by rw [tsum_mul_left]
       _ ≤ ENNReal.ofReal (η' / 2) := ENNReal.ofReal_le_ofReal (by linarith)
     have hvolI : volume I = ENNReal.ofReal (2 * η') := by
-      dsimp [I]; rw [Real.volume_Ioo]; congr 1; ring
+      dsimp only [I]; rw [Real.volume_Ioo]; congr 1; ring
     have hlt_vol : volume Btail < volume I := by
       rw [hvolI]
       exact hvol_le.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
@@ -1189,9 +1204,9 @@ private theorem exists_radius_and_truncation (r η' : ℝ) (hη'_pos : 0 < η') 
           change (q j).val k - (CompleteErdosSpace.truncate (max L' L₂) (q j)).val k =
             if k < max L' L₂ then 0 else (q j).val k - (CompleteErdosSpace.truncate L' (q j)).val k
           by_cases hk : k < max L' L₂
-          · simp [CompleteErdosSpace.truncate_apply, hk]
+          · simp only [CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, sub_self]
           · have hk' : ¬ k < L' := fun h ↦ hk (lt_of_lt_of_le h (le_max_left _ _))
-            simp [CompleteErdosSpace.truncate_apply, hk, hk']
+            simp only [CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, sub_zero, hk']
         exact hmono.trans_lt (hL'lt j hltm)
       · have := hL₂ (max L' L₂) (le_max_right _ _)
         rwa [Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg _)] at this
@@ -1246,7 +1261,7 @@ theorem clopen_hits_rim {A : Set Space} (hA : IsClopen A) (hne : A.Nonempty) :
     exists_radius_and_truncation (targetNorm n) η' hη'_pos (max M N) q δ h0 hsum
   have hp_supp_L : ∀ k ≥ L, p.val k = 0 := fun k hk ↦ by
     have hkM : ¬ k < M := by have := le_max_left M N; omega
-    simp [p, CompleteErdosSpace.truncate_apply, hkM]
+    simp only [CompleteErdosSpace.truncate_apply, hkM, ↓reduceIte, p]
   obtain ⟨M', hM'⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < ε / 8 by positivity)
     (by norm_num : (1 / 2 : ℝ) < 1)
   have hS_cnt : (ErdosSplit.completeCoordMap ⁻¹' T).Countable :=
@@ -1259,9 +1274,9 @@ theorem clopen_hits_rim {A : Set Space} (hA : IsClopen A) (hne : A.Nonempty) :
   have hφ_prefix : ∀ z k, k < L → (φ z).val k = p.val k := fun z k hk ↦ by
     change p.val k + ErdosSplit.evenTailFun L M' a k + ErdosSplit.oddShiftFun L z.val k = p.val k
     have he : ErdosSplit.evenTailFun L M' a k = 0 := by
-      simp [ErdosSplit.evenTailFun, not_le.mpr hk]
+      simp only [ErdosSplit.evenTailFun, not_le.mpr hk, false_and, ↓reduceIte]
     have ho : ErdosSplit.oddShiftFun L z.val k = 0 := by
-      simp [ErdosSplit.oddShiftFun, not_le.mpr hk]
+      simp only [ErdosSplit.oddShiftFun, not_le.mpr hk, false_and, ↓reduceIte]
     rw [he, ho, add_zero, add_zero]
   let ψ : CompleteErdosSpace → {b : CompleteErdosSpace // ErdosSplit.completeCoordMap b ∉ T} :=
     fun z ↦ ⟨φ z, ha z⟩
@@ -1289,7 +1304,7 @@ theorem clopen_hits_rim {A : Set Space} (hA : IsClopen A) (hne : A.Nonempty) :
       have hy_pref : ∀ k < N, |(projE y).val k - (finPt n).val k| < η := fun k hk ↦ by
         rw [hyproj, hn_eq, hφ_prefix z k (lt_of_lt_of_le hk ((le_max_right M N).trans hL_ge))]
         dsimp only [p]
-        simpa using hη_pos
+        simpa only [CompleteErdosSpace.truncate_apply, sub_self, abs_zero] using hη_pos
       have hy_norm : |normE y - targetNorm n| < η := by
         have hny : normE y = t := by change ‖(projE y).val‖ = t; rw [hyproj, heq]
         rw [hny]
@@ -1317,8 +1332,10 @@ theorem clopen_hits_rim {A : Set Space} (hA : IsClopen A) (hne : A.Nonempty) :
                 ((q j).val k - (CompleteErdosSpace.truncate L (q j)).val k) =
               if k < L then 0 else (φ z).val k - (q j).val k
             by_cases hk : k < L
-            · rw [hφ_prefix z k hk]; simp [CompleteErdosSpace.truncate_apply, hk]
-            · rw [hp_supp_L k (not_lt.mp hk)]; simp [CompleteErdosSpace.truncate_apply, hk]
+            · rw [hφ_prefix z k hk]; simp only [sub_self, CompleteErdosSpace.truncate_apply, hk,
+                ↓reduceIte]
+            · rw [hp_supp_L k (not_lt.mp hk)]; simp only [sub_zero,
+                CompleteErdosSpace.truncate_apply, hk, ↓reduceIte]
           have hrev : ‖(φ z).val - p.val‖ -
               ‖(q j).val - (CompleteErdosSpace.truncate L (q j)).val‖ ≤
               ‖((φ z).val - p.val) -

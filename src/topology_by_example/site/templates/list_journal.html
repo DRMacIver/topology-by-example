@@ -2,7 +2,7 @@
 {% block title %}Journal{% endblock %}
 {% block main %}
 <h1>Topology by Example — Journal</h1>
-<p>Standalone, human-readable mathematical papers reporting novel constructions and flagship open-problem resolutions, each paired with a short contextualising article, complete self-contained proofs in a distributable PDF edition, and links to the underlying Lean 4 formalisations. Papers are written by AI models under human direction, with credit to the human contributor who directed or contributed the solution where applicable, and include explicit literature and novelty notes. Previous versions remain archived alongside the latest release. <a href="{{ root }}journal/topology-by-example.bib">Download full journal BibTeX</a>.</p>
+<p>Standalone, human-readable mathematical papers reporting novel constructions and flagship open-problem resolutions, each paired with a short contextualising article, complete self-contained proofs in a distributable PDF edition, and links to the underlying Lean 4 formalisations. Papers are written by AI models; where a paper builds on a proof or formalisation submitted by a contributor, that contributor is credited in the paper's provenance note, and original proof contributors had no involvement in authoring the paper. Each article includes explicit literature and novelty notes, and previous versions remain archived alongside the latest release. <a href="{{ root }}journal/topology-by-example.bib">Download full journal BibTeX</a>.</p>
 
 <ol class="study-overview">
 {% for paper in site.journal_papers_newest_first %}

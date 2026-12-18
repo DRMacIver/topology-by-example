@@ -19,6 +19,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
+public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.SparseTwin054
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints
@@ -91,15 +92,7 @@ section _Consolidated_002
 /-!
 # Separation axioms for countable dense homogeneous spaces
 
-For the T₁ theorem see M. Hevessy, Countable dense homogeneous spaces
-(Charles University, 2024), Theorem 2.1, crediting B. Fitzpatrick Jr.,
-J. M. S. White and H. X. Zhou. Here we give a different proof.
-
-In a countable dense set, retain the first point of each nonempty open set.
-Every singleton closure in the resulting dense subspace is finite. Countable
-dense homogeneity makes this true in the ambient space. We can therefore
-enlarge a countable dense set by closing all its singletons. Homogeneity
-transfers this closure property to every countable dense set.
+The separable case is proved in Theorems/CdhSeparation.lean.
 
 Under second countability, a dense set meeting each basic frontier only finitely
 many times yields metrizability. First shrink neighbourhoods up to finite errors.
@@ -116,72 +109,6 @@ open Set TopologicalSpace
 open TopologyByExample.OpenProblems.FrontierMined
 
 namespace TopologyByExample.OpenProblems.Solutions.CdhSeparation
-
-variable {X : Type*} [TopologicalSpace X] [SeparableSpace X]
-  [CountableDenseHomogeneousSpace X]
-
-private theorem finite_singleton_closure (x : X) : (closure {x}).Finite := by
-  classical
-  obtain ⟨D, hc, hd⟩ := exists_countable_dense X
-  obtain ⟨r, hr⟩ := Set.countable_iff_exists_injOn.mp hc
-  let E := {y ∈ D | ∀ z ∈ D, z ⤳ y → r y ≤ r z}
-  have hED : E ⊆ D := fun _ hy ↦ hy.1
-  have he : Dense E := by
-    rw [dense_iff_inter_open]
-    intro U hU hn
-    obtain ⟨a, ha, haD⟩ := dense_iff_inter_open.mp hd U hU hn
-    have h : ∃ n, ∃ y ∈ U ∩ D, r y = n := ⟨r a, a, ⟨ha, haD⟩, rfl⟩
-    obtain ⟨y, hy, hy'⟩ := Nat.find_spec h
-    refine ⟨y, hy.1, hy.2, fun z hz hzy ↦ ?_⟩
-    rw [hy']
-    exact Nat.find_min' h ⟨z, ⟨hzy.mem_open hU hy.1, hz⟩, rfl⟩
-  by_contra hi
-  obtain ⟨S, hS, hSc, hSi⟩ := Set.Infinite.exists_subset_countable_infinite hi
-  obtain ⟨f, hf⟩ := CountableDenseHomogeneousSpace.out (insert x (S ∪ D)) E
-    ((hSc.union hc).insert x)
-    (hd.mono fun _ hz ↦ mem_insert_of_mem _ (Or.inr hz)) (hc.mono hED) he
-  have hfx : f x ∈ E := hf ▸ mem_image_of_mem f (mem_insert x (S ∪ D))
-  have hfs : MapsTo f S E := by
-    intro y hy
-    rw [← hf]
-    exact mem_image_of_mem f (mem_insert_of_mem _ (Or.inl hy))
-  have hinj : InjOn (r ∘ f) S :=
-    hr.comp f.injective.injOn (fun _ hy ↦ hED (hfs hy))
-  refine infinite_of_injOn_mapsTo hinj (t := Iic (r (f x))) ?_ hSi (finite_Iic _)
-  intro y hy
-  exact (hfs hy).2 _ hfx.1 ((specializes_iff_mem_closure.mpr (hS hy)).map f.continuous)
-
-/-- Separable countable dense homogeneous spaces have closed singletons. -/
-theorem t1_of_separable_cdh : T1Space X := by
-  obtain ⟨D, hc, hd⟩ := exists_countable_dense X
-  let E := ⋃ z ∈ D, closure ({z} : Set X)
-  have he : E.Countable := hc.biUnion fun z _ ↦ (finite_singleton_closure z).countable
-  have hed : Dense E :=
-    hd.mono fun z hz ↦ mem_biUnion hz (subset_closure (mem_singleton z))
-  refine t1Space_iff_specializes_imp_eq.mpr ?_
-  intro x y hxy
-  let S := insert x (D \ {y})
-  have hs : Dense S := by
-    rw [dense_iff_inter_open]
-    intro U hU hn
-    obtain ⟨a, ha, haD⟩ := dense_iff_inter_open.mp hd U hU hn
-    by_cases h : a = y
-    · subst a
-      exact ⟨x, hxy.mem_open hU ha, mem_insert _ _⟩
-    exact ⟨a, ha, mem_insert_of_mem _ ⟨haD, h⟩⟩
-  obtain ⟨f, hf⟩ := CountableDenseHomogeneousSpace.out S E
-    ((hc.mono (show D \ {y} ⊆ D from fun _ h ↦ h.1)).insert x) hs he hed
-  have hfx : f x ∈ E := hf ▸ mem_image_of_mem f (mem_insert x (D \ {y}))
-  obtain ⟨z, hz, hxz⟩ := mem_iUnion₂.mp hfx
-  have hfy : f y ∈ E :=
-    mem_biUnion hz (specializes_iff_closure_subset.mp
-      (specializes_iff_mem_closure.mpr hxz) (specializes_iff_mem_closure.mp
-        (hxy.map f.continuous)))
-  rw [← hf] at hfy
-  have hy : y ∈ S := (f.injective.mem_set_image.mp hfy)
-  rcases hy with hy | hy
-  · exact hy.symm
-  · exact (hy.2 rfl).elim
 
 /-- TBE-OP-7476. -/
 theorem op7476 : ¬ Curated100Frontier7476 := by
@@ -1294,10 +1221,10 @@ private lemma twoTopChain_not_dSpace : ¬DSpace TwoTopChain := by
   | nat k =>
     have hge : TwoTopChain.le (.nat (k + 1)) (.nat k) :=
       (twoTopChain_specLE_iff _ _).mp (hxub (.nat (k + 1)) ⟨k + 1, rfl⟩)
-    simp [TwoTopChain.le] at hge
-  | a => simp [TwoTopChain.le] at hxb'
-  | b => simp [TwoTopChain.le] at hxa'
-  | top => simp [TwoTopChain.le] at hxa'
+    simp only [TwoTopChain.le, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at hge
+  | a => simp only [TwoTopChain.le] at hxb'
+  | b => simp only [TwoTopChain.le] at hxa'
+  | top => simp only [TwoTopChain.le] at hxa'
 
 private lemma twoTopChain_not_rigidSpace : ¬RigidSpace TwoTopChain := by
   intro hrig
@@ -1320,7 +1247,7 @@ private lemma twoTopChain_not_rigidSpace : ¬RigidSpace TwoTopChain := by
       continuous_invFun := hcont }
   have heq : e = Homeomorph.refl TwoTopChain := hrig.out e
   have : e .a = .a := congrArg (fun f : TwoTopChain ≃ₜ TwoTopChain ↦ f .a) heq
-  simp [e, swap] at this
+  simp only [Homeomorph.homeomorph_mk_coe, reduceCtorEq, e, swap] at this
 
 /-- Resolution of TBE-OP-10803: `TwoTopChain` has the fixed-point property, is not a d-space,
 and is not rigid. -/
@@ -1403,8 +1330,9 @@ private lemma wedgeWithTwoTop_continuous_rR {X : Type} [TopologicalSpace X] {x�
     Continuous (WedgeWithTwoTop.rR (x₀ := x₀)) := by
   refine continuous_def.mpr fun U hU ↦ ⟨?_, fun y hy z hyz ↦ ?_⟩
   · by_cases h0 : TwoTopChain.nat 0 ∈ U
-    · convert isOpen_univ; ext x; simp [h0, WedgeWithTwoTop.rR]
-    · convert isOpen_empty; ext x; simp [h0, WedgeWithTwoTop.rR]
+    · convert isOpen_univ; ext x; simp only [mem_preimage, WedgeWithTwoTop.rR, h0, mem_univ]
+    · convert isOpen_empty; ext x; simp only [mem_preimage, WedgeWithTwoTop.rR, h0,
+        mem_empty_iff_false]
   · have hri : ∀ w : TwoTopChain, WedgeWithTwoTop.rR (WedgeWithTwoTop.iR (x₀ := x₀) w) = w := by
       intro w; cases w with
       | nat n => cases n <;> rfl
@@ -1413,7 +1341,7 @@ private lemma wedgeWithTwoTop_continuous_rR {X : Type} [TopologicalSpace X] {x�
       | top => rfl
     change WedgeWithTwoTop.rR (WedgeWithTwoTop.iR (x₀ := x₀) z) ∈ U
     rw [hri z]
-    have hy' : y ∈ U := by simpa [hri y] using hy
+    have hy' : y ∈ U := by simpa only [mem_preimage, hri y] using hy
     exact hU y hy' z hyz
 
 private lemma wedgeWithTwoTop_fixedPointProperty {X : Type} [TopologicalSpace X] {x₀ : X}
@@ -1425,7 +1353,7 @@ private lemma wedgeWithTwoTop_fixedPointProperty {X : Type} [TopologicalSpace X]
   obtain ⟨x, hx⟩ := hX.out gL hgL
   cases hfx : f (.base x) with
   | base y =>
-    have hyx : y = x := by simpa [gL, hfx, WedgeWithTwoTop.rL] using hx
+    have hyx : y = x := by simpa only [Function.comp_apply, WedgeWithTwoTop.rL, hfx, gL] using hx
     exact ⟨.base x, hyx ▸ hfx⟩
   | step _ | branchA | branchB | top =>
     have hx0 : x = x₀ := by simpa [gL, hfx, WedgeWithTwoTop.rL] using hx.symm
@@ -1459,7 +1387,8 @@ private lemma wedgeWithTwoTop_not_semiregularSpace {X : Type} [TopologicalSpace 
   intro hsr
   have htop_open : IsOpen ({WedgeWithTwoTop.top} : Set (WedgeWithTwoTop X x₀)) := by
     refine ⟨?_, ?_⟩
-    · convert isOpen_empty; ext x; simp
+    · convert isOpen_empty; ext x; simp only [mem_preimage, mem_singleton_iff, reduceCtorEq,
+        mem_empty_iff_false]
     · intro y hy z hyz
       cases y with
       | nat n => cases n <;> cases hy
@@ -1480,7 +1409,8 @@ private lemma wedgeWithTwoTop_not_semiregularSpace {X : Type} [TopologicalSpace 
   have hAtop_open : IsOpen ({WedgeWithTwoTop.branchA, WedgeWithTwoTop.top} :
       Set (WedgeWithTwoTop X x₀)) := by
     refine ⟨?_, ?_⟩
-    · convert isOpen_empty; ext x; simp
+    · convert isOpen_empty; ext x; simp only [mem_preimage, mem_insert_iff, reduceCtorEq,
+        mem_singleton_iff, or_self, mem_empty_iff_false]
     · intro y hy z hyz
       cases y with
       | nat n =>

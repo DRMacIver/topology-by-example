@@ -73,7 +73,7 @@ private theorem outside {s : Set G} (hs : s.Finite) (g : G) :
     ∀ᶠ x in cofinite, x * g ∉ s := by
   have hi : Function.Injective (fun x ↦ x * g) := fun _ _ ↦ mul_right_cancel
   apply hi.tendsto_cofinite.eventually (p := fun x ↦ x ∉ s)
-  simpa [eventually_cofinite] using hs
+  simpa only [eventually_cofinite, not_not, ofPred_mem_eq] using hs
 
 private theorem grow {s P F : Set G} (hs : s.Finite) (hp : P.Finite) (hf : F.Finite)
     (h₁ : 1 ∉ P) (hd : Disjoint s F) (d : G) (h : d ∉ P) (hi : d⁻¹ ∉ P) :
@@ -104,7 +104,7 @@ private theorem grow {s P F : Set G} (hs : s.Finite) (hp : P.Finite) (hf : F.Fin
     refine ⟨?_, fun hx ↦ ⟨hst hx.1, hst hx.2⟩⟩
     rintro ⟨hx, hx'⟩
     rcases hx with rfl | rfl | hx
-    · simp [t, ne, ne', ha] at hx'
+    · simp only [mem_insert_iff, mul_eq_left, ne, mul_right_inj, ne', ha, or_self, t] at hx'
     · rcases hx' with hh | hh | hh
       · exact (ne'' (mul_left_cancel (a := u * d) (by simpa using hh))).elim
       · exact (ne (mul_left_cancel (a := u * d) (by simpa using hh))).elim
@@ -163,7 +163,7 @@ private theorem fresh_successor (hf : F.Finite) (a : Stage F) (d : G)
     · rw [he e h]; exact a.pos e h
   refine ⟨⟨s, P, hs, (a.hp.insert _).insert _, hd, ?_, ?_, positive, ?_⟩,
     ⟨hsub, fun _ h ↦ Or.inr (Or.inr h), he⟩, Or.inl rfl, hn, ?_⟩
-  · simp [P, a.one, Ne.symm hm.1, hm.1]
+  · simp only [mem_insert_iff, Ne.symm hm.1, one_eq_inv, hm.1, a.one, or_self, not_false_eq_true, P]
   · rintro e (rfl | rfl | h)
     · exact Or.inr (Or.inl rfl)
     · exact Or.inl (inv_inv _)
@@ -371,10 +371,13 @@ theorem exists_asymmetric [Countable G] (p q : G) (hp : p ≠ 1) (hp₂ : p * p 
     constructor
     · rintro ⟨(rfl | rfl | rfl), h⟩
       · rfl
-      · simp [s, hp₂, hp, Ne.symm hqp₂] at h
-      · simp [s, h₁, hp, hq] at h
+      · simp only [mem_insert_iff, hp₂, mul_eq_left, hp, mem_singleton_iff, Ne.symm hqp₂, or_self,
+          s] at h
+      · simp only [mem_insert_iff, h₁, mul_eq_right, hq, mem_singleton_iff, mul_eq_left, hp,
+          or_self, s] at h
     · rintro rfl
-      simp [s, pairs]
+      simp only [pairs, mem_insert_iff, mem_singleton_iff, mul_eq_right, mem_ofPred_eq, true_or,
+          one_mul, or_true, and_self, s]
   have hd : Disjoint s B := by
     rw [disjoint_iff_inter_eq_empty]
     have hn : p * q⁻¹ ∉ s := by
@@ -398,7 +401,8 @@ theorem exists_asymmetric [Countable G] (p q : G) (hp : p ≠ 1) (hp₂ : p * p 
   have hu : b * p⁻¹ ∈ pairs S p :=
     ⟨h p (hs (by simp [a, s])), by simpa using hb⟩
   rw [hfix p (show p ∈ P by simp [P]), show pairs a.s p = {1} from he] at hu
-  have hbp : b = p := by simpa using congrArg (· * p) (mem_singleton_iff.mp hu)
+  have hbp : b = p := by simpa only [inv_mul_cancel_right,
+      one_mul] using congrArg (· * p) (mem_singleton_iff.mp hu)
   subst b
   exact disjoint_left.mp hB (h q (hs (by simp [a, s]))) rfl
 
@@ -550,7 +554,7 @@ theorem fc_comm (G : Type*) [CommGroup G] : FC G := by
   intro g
   refine (finite_singleton g).subset ?_
   rintro _ ⟨x, rfl⟩
-  simp [mul_comm _ g, mul_assoc]
+  simp only [mul_comm _ g, mul_assoc, inv_mul_cancel, mul_one, mem_singleton_iff]
 
 private theorem block_inf (h : Labels S) (i : G) : (block S i).Infinite := by
   intro hf
@@ -561,7 +565,7 @@ private theorem block_inf (h : Labels S) (i : G) : (block S i).Infinite := by
 private theorem block_inter (h : Labels S) (hc : FC G) {i j : G} (hne : i ≠ j) :
     (block S i ∩ block S j).Finite := by
   let d := j⁻¹ * i
-  have hd : d ≠ 1 := by simp [d, inv_mul_eq_one, Ne.symm hne]
+  have hd : d ≠ 1 := by simp only [ne_eq, inv_mul_eq_one, Ne.symm hne, not_false_eq_true, d]
   have hf : (⋃ e ∈ range (fun x : G ↦ x⁻¹ * d * x), pairs S e).Finite := by
     apply (hc d).biUnion
     rintro _ ⟨x, rfl⟩
@@ -569,7 +573,7 @@ private theorem block_inter (h : Labels S) (hc : FC G) {i j : G} (hne : i ≠ j)
     intro he
     apply hd
     have := congrArg (fun t ↦ x * t * x⁻¹) he
-    simpa [mul_assoc] using this
+    simpa only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using this
   apply (hf.image (fun x ↦ (⟨i * x⟩ : Point S))).subset
   rintro x ⟨hi, hj⟩
   let u := i⁻¹ * x.val
@@ -610,7 +614,8 @@ theorem hyperconnected (h : Labels S) (hc : FC G) : PreirreducibleSpace (Point S
 omit [Infinite G] in
 private theorem block_small (i : G) : Small (block S i) := by
   refine ⟨{i}, finite_singleton _, ?_⟩
-  simp
+  simp only [mem_singleton_iff, iUnion_iUnion_eq_left, _root_.sdiff_self, bot_eq_empty,
+      finite_empty]
 
 omit [Infinite G] in
 private theorem block_closed (h : Labels S) (hc : FC G) (i : G) :
@@ -646,7 +651,7 @@ theorem map_block_between (h : Labels S) (ht : Labels T) (hc : FC G)
       obtain ⟨y, hy, hy'⟩ := (show f x ∈ A from he.symm ▸ trivial)
       exact f.injective hy' ▸ hy
     exact not_small h hc (hs ▸ block_small i)
-  have hs : Small A := by simpa using (isOpen_iff.mp ha.isOpen_compl).1 hn
+  have hs : Small A := by simpa only [compl_compl] using (isOpen_iff.mp ha.isOpen_compl).1 hn
   have hex : ∃ j, (A ∩ block T j).Infinite := by
     by_contra! hh
     exact hi (by simpa using hs.finite_of_inter (B := A) hh)
@@ -672,7 +677,7 @@ theorem block_injective (h : Labels S) (hc : FC G) : Function.Injective (block S
   intro i j he
   by_contra hn
   apply block_inf h i
-  simpa [← he] using block_inter h hc hn
+  simpa only [← he, Std.le_refl, inf_of_le_left] using block_inter h hc hn
 
 omit [Infinite G] in
 /-- Left multiplication preserves incidence opens. -/
@@ -681,7 +686,7 @@ theorem continuous_left (a : G) :
   let f := fun x : Point S ↦ (⟨a * x.val⟩ : Point S)
   have hf : Function.Injective f := fun _ _ he ↦ Point.ext (mul_left_cancel (congrArg Point.val he))
   have he (x : Point S) (i : G) : f x ∈ block S (a * i) ↔ x ∈ block S i := by
-    simp [f, block, mul_assoc]
+    simp only [block, mul_inv_rev, mul_assoc, mem_ofPred_eq, inv_mul_cancel_left, f]
   refine continuous_def.mpr fun U hu ↦ isOpen_iff.mpr ⟨?_, ?_⟩
   · rintro ⟨x, hx⟩
     obtain ⟨I, hI, hfin⟩ := (isOpen_iff.mp hu).1 ⟨f x, hx⟩
@@ -698,8 +703,8 @@ theorem continuous_left (a : G) :
 def left (S : Set G) (a : G) : Point S ≃ₜ Point S where
   toFun x := ⟨a * x.val⟩
   invFun x := ⟨a⁻¹ * x.val⟩
-  left_inv x := by simp
-  right_inv x := by simp
+  left_inv x := by simp only [inv_mul_cancel_left]
+  right_inv x := by simp only [mul_inv_cancel_left]
   continuous_toFun := continuous_left _
   continuous_invFun := continuous_left _
 
@@ -714,14 +719,15 @@ omit [Infinite G] in
 private theorem shared_count (x y : Point S) :
     (shared x y).ncard = (pairs S (x.val⁻¹ * y.val)).ncard := by
   refine ncard_congr (fun i _ ↦ i⁻¹ * x.val) (fun i hi ↦ ⟨hi.1, ?_⟩) ?_ ?_
-  · simpa [mul_assoc] using (show i⁻¹ * y.val ∈ S from hi.2)
+  · simpa only [mul_assoc, mul_inv_cancel_left] using (show i⁻¹ * y.val ∈ S from hi.2)
   · intro i j _ _ h
     exact inv_injective (mul_right_cancel h)
   · intro u hu
     refine ⟨x.val * u⁻¹, ⟨?_, ?_⟩, ?_⟩
-    · simpa [block, mul_assoc] using hu.1
-    · simpa [block, mul_assoc] using hu.2
-    · simp [mul_assoc]
+    · simpa only [block, mul_inv_rev, inv_inv, mul_assoc, mem_ofPred_eq, inv_mul_cancel,
+        mul_one] using hu.1
+    · simpa only [block, mul_inv_rev, inv_inv, mul_assoc, mem_ofPred_eq] using hu.2
+    · simp only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel, mul_one]
 
 /-- The multiplicity of a difference counts the blocks through the corresponding pair
 of points. It is preserved even when the two label sets differ. -/
@@ -731,7 +737,7 @@ theorem pair_count_eq (h : Labels S) (ht : Labels T) (hc : FC G)
   rw [← shared_count, ← shared_count]
   choose p hp using map_block_between h ht hc f
   have mem (i) (x) : f x ∈ block T (p i) ↔ x ∈ block S i := by
-    rw [← hp]; simp
+    rw [← hp]; simp only [mem_image, EmbeddingLike.apply_eq_iff_eq, exists_eq_right]
   refine ncard_congr (fun i _ ↦ p i) (fun i hi ↦
     ⟨(mem i x).mpr hi.1, (mem i y).mpr hi.2⟩) ?_ ?_
   · intro i j _ _ he
@@ -742,7 +748,7 @@ theorem pair_count_eq (h : Labels S) (ht : Labels T) (hc : FC G)
     have he : p i = j := by
       apply block_injective ht hc
       rw [← hp, ← hi, image_image]
-      simp
+      simp only [Homeomorph.apply_symm_apply, image_id']
     subst j
     exact ⟨i, ⟨(mem i x).mp hj.1, (mem i y).mp hj.2⟩, rfl⟩
 
@@ -769,7 +775,7 @@ theorem preserves (h : Labels S) (hc : FC G) (f : Point S ≃ₜ Point S) (x y :
     (f x).val⁻¹ * (f y).val = x.val⁻¹ * y.val ∨
       (f x).val⁻¹ * (f y).val = (x.val⁻¹ * y.val)⁻¹ := by
   by_cases he : x = y
-  · simp [he]
+  · simp only [he, inv_mul_cancel, inv_one, or_self]
   have hn : (f x).val ≠ (f y).val := fun h ↦ he (f.injective (Point.ext h))
   have hn' : x.val ≠ y.val := fun h ↦ he (Point.ext h)
   apply h.distinguish _ (by simp [inv_mul_eq_one, hn]) _ (by simp [inv_mul_eq_one, hn'])
@@ -816,7 +822,7 @@ public structure Interval where
 public theorem endpoints {x y : Interval} (hl : x.l = y.l) (hr : x.r = y.r) : x = y := by
   cases x
   cases y
-  simp_all
+  simp_all only
 
 public instance : PartialOrder Interval where
   le x y := y.l ≤ x.l ∧ x.r ≤ y.r
@@ -882,8 +888,10 @@ private theorem no_overlap (f : Interval ≃ₜ Interval) {a b : Interval} (hab 
     max_lt (lt_min (f a).lt h₁) (lt_min h₂ (f b).lt)⟩
   have hz₁ : z ≤ f a := ⟨le_max_left .., min_le_left ..⟩
   have hz₂ : z ≤ f b := ⟨le_max_right .., min_le_right ..⟩
-  have ha : f.symm z ≤ a := by simpa using mono_of_homeo f.symm hz₁
-  have hb : f.symm z ≤ b := by simpa using mono_of_homeo f.symm hz₂
+  have ha : f.symm z ≤ a := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hz₁
+  have hb : f.symm z ≤ b := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hz₂
   exact (f.symm z).lt.not_ge (ha.2.trans (hab.trans hb.1))
 
 private theorem pinned (f : Interval ≃ₜ Interval) (x : Interval)
@@ -915,7 +923,7 @@ private theorem enlarges (h : H) (x : Interval) : ∀ᶠ k : H in 𝓝 h, h x �
 private theorem agrees (h : H) (x : Interval) : ∀ᶠ k : H in 𝓝 h, k x = h x := by
   filter_upwards [enlarges h x, enlarges h (leftOf x), enlarges h (rightOf x)] with k hx hl hr
   have pull (z : Interval) (hz : h z ≤ k z) : z ≤ (k.trans h.symm) z := by
-    simpa using mono_of_homeo h.symm hz
+    simpa only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply] using mono_of_homeo h.symm hz
   exact h.symm_apply_eq.mp (pinned (k.trans h.symm) x (pull _ hx) (pull _ hl) (pull _ hr))
 
 private theorem cont_of_agrees {Y : Type} [TopologicalSpace Y] {f : Y → H}

@@ -388,7 +388,7 @@ theorem sball_axisPt (n : ℕ) (x : ℝ) :
     · exact absurd h (lt_irrefl _)
   · rintro (rfl | h)
     · exact Or.inr (Or.inr (Or.inl rfl))
-    · exact Or.inl ⟨by simp, h⟩
+    · exact Or.inl ⟨by simp only, h⟩
 
 theorem sball_mem_nhds (n : ℕ) (p : Butterfly) : sball n p ∈ 𝓝 p := by
   by_cases h : p.toPlane.2 = 0
@@ -425,7 +425,7 @@ theorem exists_sball_subset {p : Butterfly} {U : Set Butterfly} (hU : U ∈ 𝓝
       rw [Metric.mem_ball, dist_comm, Prod.dist_eq]
       have hε1 := inv_succ_le_one n
       refine lt_of_lt_of_le (max_lt ?_ ?_) hn.le
-      · simpa [Real.dist_eq] using h2.1
+      · simpa only [Real.dist_eq, one_div] using h2.1
       · have h0' : p'.toPlane.2 = 0 := h0
         have hy : p.toPlane.2 < 1 / ((n : ℝ) + 1) * |p.toPlane.1 - p'.toPlane.1| := h2.2
         have hx : |p.toPlane.1 - p'.toPlane.1| < 1 / ((n : ℝ) + 1) := h2.1
@@ -437,7 +437,7 @@ theorem exists_sball_subset {p : Butterfly} {U : Set Butterfly} (hU : U ∈ 𝓝
 /-- **The butterfly space is semimetrizable.** -/
 theorem semi_butterfly : Develop.Semi Butterfly :=
   ⟨inferInstance, sball, fun _ _ _ h ↦ sball_symm h, fun p ↦
-    ⟨fun U ↦ ⟨fun hU ↦ by simpa using exists_sball_subset hU,
+    ⟨fun U ↦ ⟨fun hU ↦ by simpa only [true_and] using exists_sball_subset hU,
       fun ⟨n, _, hn⟩ ↦ mem_of_superset (sball_mem_nhds n p) hn⟩⟩⟩
 
 /-! ### Monotone normality -/
@@ -453,7 +453,7 @@ theorem exists_scale {p : Butterfly} {U : Set Butterfly} (hU : IsOpen U) (hp : p
     refine ⟨min ε 1, lt_min hε one_pos, min_le_right _ _, fun _ ↦ ?_, fun h' ↦ ?_⟩
     · simp only [toPlane_axisPt]
       exact (insert_subset_insert (wings_mono (min_le_left _ _))).trans hsub
-    · simp [toPlane_axisPt] at h'
+    · simp only [toPlane_axisPt, lt_self_iff_false] at h'
   · have hpos : 0 < p.toPlane.2 := lt_of_le_of_ne p.snd_nonneg (Ne.symm h)
     have hU' := hU.mem_nhds hp
     rw [nhds_of_pos hpos] at hU'
@@ -498,7 +498,7 @@ theorem mu_open {p : Butterfly} {U : Set Butterfly} (hU : IsOpen U) (hp : p ∈ 
     refine isOpen_preimage_toPlane Metric.isOpen_ball fun q hq ↦ ?_
     have : |q.2 - p.toPlane.2| < sc p U / 2 := by
       have := (Prod.dist_eq (x := q) (y := p.toPlane)) ▸ Metric.mem_ball.mp hq
-      exact lt_of_le_of_lt (le_max_right _ _) (by simpa [Real.dist_eq] using this)
+      exact lt_of_le_of_lt (le_max_right _ _) (by simpa only [max_lt_iff, Real.dist_eq] using this)
     have := (abs_lt.mp this).1
     linarith
 
@@ -602,11 +602,13 @@ theorem mu_cross_axis {x : Butterfly} {U : Set Butterfly} (hU : IsOpen U) (hx : 
   set η := sc (axisPt b) V
   have hza : |z.toPlane.1 - a| < ε / 4 := by
     rcases hz1 with rfl | hz
-    · simpa [toPlane_axisPt] using (by positivity : (0 : ℝ) < ε / 4)
+    · simpa only [toPlane_axisPt, sub_self, abs_zero, Nat.ofNat_pos,
+        div_pos_iff_of_pos_right] using (by positivity : (0 : ℝ) < ε / 4)
     · exact hz.1
   have hzb : |z.toPlane.1 - b| < η / 4 := by
     rcases hz2 with rfl | hz
-    · simpa [toPlane_axisPt] using (by positivity : (0 : ℝ) < η / 4)
+    · simpa only [toPlane_axisPt, sub_self, abs_zero, Nat.ofNat_pos,
+        div_pos_iff_of_pos_right] using (by positivity : (0 : ℝ) < η / 4)
     · exact hz.1
   have hab : |b - a| < ε / 4 + η / 4 := by
     calc |b - a| ≤ |b - z.toPlane.1| + |z.toPlane.1 - a| := abs_sub_le _ _ _
@@ -686,7 +688,8 @@ theorem countableExtent_of_preirreducible_finiteDimensional [PreirreducibleSpace
   have hU (i) : IsOpen (U i) := (hcl (by
     rintro _ ⟨j, _, rfl⟩
     exact (Infinite.natEmbedding D j.val).property)).isOpen_compl
-  have hm (i) : e i ∈ U i := by simp [U]
+  have hm (i) : e i ∈ U i := by simp only [mem_compl_iff, mem_image, mem_singleton_iff,
+      EmbeddingLike.apply_eq_iff_eq, not_and_self, exists_const, not_false_eq_true, U]
   have hc : (⋃ i, U i) = univ := by
     refine eq_univ_of_forall fun x ↦ ?_
     by_cases hx : x ∈ range e
@@ -740,7 +743,7 @@ private theorem ArtinianSpace.subcover_bound [h : ArtinianSpace X] (A : Opens X)
       exact this Finset.univ fun x hx ↦ (hv x hx).imp fun i hi ↦ ⟨Finset.mem_univ _, hi⟩
     intro J
     induction J using Finset.induction_on with
-    | empty => exact fun he ↦ ⟨∅, by simp, he⟩
+    | empty => exact fun he ↦ ⟨∅, by simp only [Finset.card_empty, zero_le], he⟩
     | @insert i J _ ihJ =>
       intro he
       by_cases hi : ∀ x ∈ A, x ∈ U i
@@ -773,11 +776,11 @@ theorem ArtinianSpace.finiteDimensional [ArtinianSpace X] : FiniteDimensionalSpa
   · by_cases h : i ∈ I <;> simp [V, h, ho i]
   · by_cases h : i ∈ I <;> simp [V, h]
   · obtain ⟨i, hI, hx⟩ := hv x trivial
-    exact mem_iUnion.mpr ⟨i, by simpa [V, hI]⟩
+    exact mem_iUnion.mpr ⟨i, by simpa only [hI, ↓reduceIte, V]⟩
   have hsub : {i | x ∈ V i} ⊆ (I : Set (Fin m)) := by
     intro i hx
     by_contra hi
-    simp [V, show i ∉ I from hi] at hx
+    simp only [mem_ite_empty_right, mem_ofPred_eq, show i ∉ I from hi, false_and, V] at hx
   exact (ncard_le_ncard hsub).trans (by simpa using hi.trans (Nat.le_succ n))
 
 end TopologyByExample
@@ -1043,7 +1046,7 @@ theorem not_cluster_infty {x : ℕ → OnePoint ℚ} {q : ℚ}
       rw [he] at hn
       exact lt_irrefl _ hn
     obtain ⟨t, ht⟩ := OnePoint.ne_infty_iff_exists.mp hne
-    simp [u, ← ht]
+    simp only [← ht, OnePoint.elim_some, id_eq, u]
   have hu : Tendsto u atTop (𝓝 q) := by
     apply Rat.isEmbedding_coe_real.tendsto_nhds_iff.mpr
     have ht := (Real.continuousAt_tan.mpr (Real.cos_arctan_pos q).ne').tendsto.comp h
@@ -1214,7 +1217,7 @@ theorem countableKNetwork_openExtension [h : CountableKNetwork X] :
   · have hU' := eq_univ_of_isOpen_of_point_mem hU hp
     refine ⟨{univ}, by simp, finite_singleton _, ?_, ?_⟩
     · simp only [sUnion_singleton, subset_univ]
-    · simp [hU']
+    · simp only [sUnion_singleton, hU', Std.le_refl]
   · have hsub : U ⊆ range σ := by
       rw [range_some]
       intro z hz hzp
@@ -1558,7 +1561,7 @@ theorem kTwoHausdorff_left_of_sum [KTwoHausdorff (X ⊕ Y)] : KTwoHausdorff X :=
     ((continuous_inl (X := X) (Y := Y)).comp hf) ((continuous_inl (X := X) (Y := Y)).comp hg)
   convert h using 2
   ext k
-  simp [Sum.inl_injective.eq_iff]
+  simp only [Function.comp_apply, Sum.inl_injective.eq_iff]
 
 open CompactTests in
 /-- A summand of a `k₂`-Hausdorff sum is `k₂`-Hausdorff. -/
@@ -1569,7 +1572,7 @@ theorem kTwoHausdorff_right_of_sum [KTwoHausdorff (X ⊕ Y)] : KTwoHausdorff Y :
     ((continuous_inr (X := X) (Y := Y)).comp hf) ((continuous_inr (X := X) (Y := Y)).comp hg)
   convert h using 2
   ext k
-  simp [Sum.inr_injective.eq_iff]
+  simp only [Function.comp_apply, Sum.inr_injective.eq_iff]
 
 open CompactTests in
 /-- A disjoint sum is `k₂`-Hausdorff iff both summands are. -/
@@ -1738,7 +1741,7 @@ theorem kOmega_left_of_sum [CompactTests.KOmega false (X ⊕ Y)] :
   obtain ⟨K, hmono, hcomp, -, hcover, hcoh⟩ := CompactTests.KOmega.out (haus := false) (X := X ⊕ Y)
   refine ⟨fun n ↦ Sum.inl ⁻¹' K n, fun m n hmn ↦ preimage_mono (hmono hmn),
     fun n ↦ (IsClosedEmbedding.inl (X := X) (Y := Y)).isCompact_preimage (hcomp n),
-    fun h ↦ by simp at h, ?_, ?_⟩
+    fun h ↦ by simp only [Bool.false_eq_true] at h, ?_, ?_⟩
   · apply eq_univ_of_forall
     intro x
     have : (Sum.inl x : X ⊕ Y) ∈ ⋃ n, K n := by rw [hcover]; trivial
@@ -1861,8 +1864,10 @@ theorem sum_pSpace_reflects_left {X : Type u} {Y : Type v}
         (range (Sum.inl : X → X ⊕ Y)) ∩ ⋂ U ∈ S, (Sum.inl '' U) := by
       ext z
       cases z with
-      | inl x => simp [Sum.inl_injective.mem_set_image]
-      | inr y => simp
+      | inl x => simp only [Sum.inl_injective.mem_set_image, mem_sInter, mem_inter_iff, mem_range,
+          Sum.inl.injEq, exists_eq, mem_iInter, true_and]
+      | inr y => simp only [mem_image, mem_sInter, reduceCtorEq, and_false, exists_false,
+          mem_inter_iff, mem_range, mem_iInter, imp_false, false_and]
     rw [heq]
     refine IsOpenEmbedding.inl.isOpen_range.isGδ.inter ?_
     exact IsGδ.biInter hSc fun U hUS ↦ (IsOpenEmbedding.inl.isOpenMap U (hSo U hUS)).isGδ
@@ -1893,13 +1898,13 @@ private theorem wedgeAt_baireSpace {X : Type u} {Y : Type v}
       Set (WedgeAt X Y x₀ y₀)) := by
     intro W hWo hxW
     rw [WedgeAt.isOpen_iff]
-    refine ⟨by simpa [WedgeAt.inl_injective.preimage_image] using hWo, ?_⟩
-    simp [WedgeAt.inr_preimage_image_inl, hxW]
+    refine ⟨by simpa only [WedgeAt.inl_injective.preimage_image] using hWo, ?_⟩
+    simp only [WedgeAt.inr_preimage_image_inl, hxW, ↓reduceIte, isOpen_empty]
   have hR_open_map : ∀ W : Set Y, IsOpen W → y₀ ∉ W → IsOpen (WedgeAt.inr '' W :
       Set (WedgeAt X Y x₀ y₀)) := by
     intro W hWo hyW
     rw [WedgeAt.isOpen_iff]
-    refine ⟨?_, by simpa [WedgeAt.inr_injective.preimage_image] using hWo⟩
+    refine ⟨?_, by simpa only [WedgeAt.inr_injective.preimage_image] using hWo⟩
     have hpre : WedgeAt.inl ⁻¹' (WedgeAt.inr '' W : Set (WedgeAt X Y x₀ y₀)) = ∅ := by
       ext x
       simp only [mem_preimage, mem_image, mem_empty_iff_false, iff_false, not_exists, not_and]
@@ -1949,7 +1954,7 @@ private theorem wedgeAt_baireSpace {X : Type u} {Y : Type v}
       obtain ⟨_, hv, x, hx0, rfl⟩ := hVL
       exact ⟨⟨x, hx0⟩, hv⟩
     obtain ⟨x, hxV, hxU⟩ := (dense_iff_inter_open.1 hd) _ (hVo.preimage hfL_cont) hVpre_ne
-    exact ⟨fL x, hxV, by simpa using hxU⟩
+    exact ⟨fL x, hxV, by simpa only [mem_iInter, mem_preimage] using hxU⟩
   · by_cases hVR : (V ∩ R).Nonempty
     · have : BaireSpace ({y₀}ᶜ : Set Y) := hy₀.isOpen_compl.baireSpace
       let fR : ({y₀}ᶜ : Set Y) → WedgeAt X Y x₀ y₀ := fun y ↦ WedgeAt.inr y.val
@@ -1977,7 +1982,7 @@ private theorem wedgeAt_baireSpace {X : Type u} {Y : Type v}
         obtain ⟨_, hv, y, hy0, rfl⟩ := hVR
         exact ⟨⟨y, hy0⟩, hv⟩
       obtain ⟨y, hyV, hyU⟩ := (dense_iff_inter_open.1 hd) _ (hVo.preimage hfR_cont) hVpre_ne
-      exact ⟨fR y, hyV, by simpa using hyU⟩
+      exact ⟨fR y, hyV, by simpa only [mem_iInter, mem_preimage] using hyU⟩
     · have hVeq : V = {WedgeAt.glue} := by
         ext z
         cases z with
@@ -2070,7 +2075,7 @@ theorem wedge_countableExtent {X : Type u} {Y : Type v} [TopologicalSpace X] [To
       obtain ⟨x', ⟨hx'U, hx's⟩, hx'ne⟩ := hx _ hU'
       have hmem : e.symm (WedgeAt.inl x') ∈ s := by
         obtain ⟨z, hzs, hz⟩ := hx's
-        simpa [← hz] using hzs
+        simpa only [← hz, Homeomorph.symm_apply_apply] using hzs
       refine ⟨e.symm (WedgeAt.inl x'), ⟨hx'U, hmem⟩, fun heq ↦ ?_⟩
       exact hx'ne (WedgeAt.inl_injective (e.symm.injective heq))
     · obtain ⟨y, hy⟩ := hY _ hR
@@ -2082,7 +2087,7 @@ theorem wedge_countableExtent {X : Type u} {Y : Type v} [TopologicalSpace X] [To
       obtain ⟨y', ⟨hy'U, hy's⟩, hy'ne⟩ := hy _ hU'
       have hmem : e.symm (WedgeAt.inr y') ∈ s := by
         obtain ⟨z, hzs, hz⟩ := hy's
-        simpa [← hz] using hzs
+        simpa only [← hz, Homeomorph.symm_apply_apply] using hzs
       refine ⟨e.symm (WedgeAt.inr y'), ⟨hy'U, hmem⟩, fun heq ↦ ?_⟩
       exact hy'ne (WedgeAt.inr_injective (e.symm.injective heq))
   · exfalso
@@ -2117,12 +2122,13 @@ theorem wedge_closedDiscreteContinuum_reflects {X : Type u} {Y : Type v}
       intro z
       let f : ↥s' → ↥s := fun w ↦ ⟨e.symm w.val, by
         obtain ⟨a, ha, hwa⟩ := w.property
-        simpa [← hwa] using ha⟩
+        simpa only [← hwa, Homeomorph.symm_apply_apply] using ha⟩
       have hfc : Continuous f := (e.symm.continuous.comp continuous_subtypeVal).subtype_mk _
       have hopen : IsOpen ({f z} : Set s) := isOpen_discrete _
       have hpre : f ⁻¹' {f z} = {z} := by
         ext w
-        simp [f, Subtype.ext_iff]
+        simp only [mem_preimage, mem_singleton_iff, Subtype.ext_iff, EmbeddingLike.apply_eq_iff_eq,
+            f]
       exact hpre ▸ hopen.preimage hfc
     have hs'card : (Cardinal.continuum : Cardinal.{max u v}) ≤ #s' := by
       rwa [Cardinal.mk_image_eq e.injective]
@@ -2173,7 +2179,8 @@ theorem wedge_closedDiscreteContinuum_reflects {X : Type u} {Y : Type v}
       have hopen : IsOpen ({f x} : Set s') := isOpen_discrete _
       have hpre : f ⁻¹' {f x} = {x} := by
         ext w
-        simp [f, Subtype.ext_iff, WedgeAt.inl_injective.eq_iff]
+        simp only [mem_preimage, mem_singleton_iff, Subtype.ext_iff, WedgeAt.inl_injective.eq_iff,
+            f]
       exact hpre ▸ hopen.preimage hfc
     · refine Or.inr ⟨sR, hs'cl.preimage WedgeAt.continuous_inr, ?_, hR⟩
       rw [isDiscrete_iff_discreteTopology] at hs'disc ⊢
@@ -2184,7 +2191,8 @@ theorem wedge_closedDiscreteContinuum_reflects {X : Type u} {Y : Type v}
       have hopen : IsOpen ({f y} : Set s') := isOpen_discrete _
       have hpre : f ⁻¹' {f y} = {y} := by
         ext w
-        simp [f, Subtype.ext_iff, WedgeAt.inr_injective.eq_iff]
+        simp only [mem_preimage, mem_singleton_iff, Subtype.ext_iff, WedgeAt.inr_injective.eq_iff,
+            f]
       exact hpre ▸ hopen.preimage hfc
   · exfalso
     have hsub : Subsingleton (ClosedPointWedge X Y) := by
@@ -2198,7 +2206,7 @@ theorem wedge_closedDiscreteContinuum_reflects {X : Type u} {Y : Type v}
     have hle : #s ≤ 1 :=
       Cardinal.mk_le_one_iff_set_subsingleton.2 Set.subsingleton_of_subsingleton
     have h1lt : (1 : Cardinal.{max u v}) < Cardinal.continuum.{max u v} :=
-      lt_of_lt_of_le (by simp [Cardinal.one_lt_aleph0]) Cardinal.aleph0_le_continuum
+      lt_of_lt_of_le (by simp only [one_lt_aleph0]) Cardinal.aleph0_le_continuum
     exact not_lt_of_ge (hscard.trans hle) h1lt
 
 end TopologyByExample

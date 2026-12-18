@@ -2,12 +2,12 @@ id: TBE-J-00037
 slug: no-universal-n-dim-topological-groups
 title: "Non-Existence of Universal $n$-Dimensional Topological Groups"
 short_title: "No universal $n$-dimensional topological groups"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
-byline: "Gemini 4 Neon, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -69,6 +69,10 @@ novelty_note: >-
   at $n = 1$; because the argument is elementary, it may well be folklore, and
   no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00037-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

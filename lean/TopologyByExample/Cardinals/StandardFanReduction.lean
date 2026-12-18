@@ -380,8 +380,8 @@ namespace LargeFans
 def real : Spokes ContinuumSequentialFan ℕ where
   vertex := ContinuumSequentialFan.pt
   pt := ContinuumSequentialFan.leaf
-  ne := by intro _ _; simp
-  inj := by intro _ _ _ _ h; simpa using h
+  ne := by intro _ _; simp only [ne_eq, reduceCtorEq, not_false_eq_true]
+  inj := by intro _ _ _ _ h; simpa only [ContinuumSequentialFan.leaf.injEq] using h
   cases x := by cases x <;> simp
   isOpen_iff := by
     intro U
@@ -409,14 +409,14 @@ def seq : Spokes CoreProductTransfers.ContinuumSequentialFan ℕ := by
   intro U
   rw [isOpen_iff]
   refine ⟨fun ho hv r ↦ ho hv (e r), fun ho hv f ↦ ?_⟩
-  simpa using ho hv (e.symm f)
+  simpa only [Equiv.apply_symm_apply] using ho hv (e.symm f)
 
 open CorePowerTransfers.RealCofiniteFan in
 /-- The cofinite fan indexed by reals. -/
 def cofinite : Spokes CorePowerTransfers.RealCofiniteFan ℝ where
   vertex := vertex
   pt r a := pt a r
-  ne := by intro _ _; simp
+  ne := by intro _ _; simp only [ne_eq, reduceCtorEq, not_false_eq_true]
   inj := fun h ↦ (CorePowerTransfers.RealCofiniteFan.pt.inj h).symm
   cases x := by
     cases x with

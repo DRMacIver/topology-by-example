@@ -123,7 +123,7 @@ theorem proved : FrontierMined.PartialMatchEitherOrHasCompactOpenHomeoGroup := b
       | coe a =>
         have hopen : IsOpen ({(a : OpenExtension A)} : Set (OpenExtension A)) := by
           simpa using OpenExtension.isOpen_image_some (X := A) (isOpen_discrete ({a} : Set A))
-        simpa using (isOpenMap_inl (Y := Bool) _ hopen)
+        simpa only [image_singleton] using (isOpenMap_inl (Y := Bool) _ hopen)
     · simpa using (isOpenMap_inr (X := OpenExtension A) _ (isOpen_discrete ({b} : Set Bool)))
   apply CompactOpenPermutations.of_scattered
   intro K U hK hU sub
@@ -269,7 +269,8 @@ theorem disproved : ¬ FrontierMined.PartialMatchErdosNormExtensionHasHomogeneou
   · exact ofErdos_ne_point e0 (hh.symm.trans hp)
   · have heq := congrArg (fun z : ErdosNormExtension ↦ z.val.1 0) (hh.symm.trans h0)
     change (lp.single 2 (0 : ℕ) (1 : ℝ) : ℓ²(ℕ, ℝ)) 0 = (0 : ℓ²(ℕ, ℝ)) 0 at heq
-    simp [lp.single_apply] at heq
+    simp only [lp.single_apply, Pi.single_eq_same, ZeroMemClass.coe_zero, PreLp.zero_apply,
+        one_ne_zero] at heq
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5605
 
@@ -308,7 +309,7 @@ private theorem continuous_swapAmbientFun : Continuous swapAmbientFun :=
 private theorem swapAmbientFun_invol (p : (ℕ → ℝ) × ℝ) :
     swapAmbientFun (swapAmbientFun p) = p := by
   ext n
-  · simp [swapAmbientFun]
+  · simp only [swapAmbientFun, Equiv.swap_apply_self, Prod.mk.eta]
   · rfl
 
 private noncomputable def swapL2 (x : ℓ²(ℕ, ℝ)) : ℓ²(ℕ, ℝ) :=
@@ -359,7 +360,7 @@ theorem disproved : ¬ FrontierMined.PartialMatchErdosNormExtensionHasRigid := b
       · subst hn
         right
         refine ⟨0, ?_⟩
-        simp
+        simp only [one_div, pow_zero, lp.single_apply, Pi.single_eq_same]
       · left
         simp [lp.single_apply, hn]⟩
   let z0 : ErdosNormExtension := ErdosNormExtension.ofErdos e0
@@ -369,8 +370,10 @@ theorem disproved : ¬ FrontierMined.PartialMatchErdosNormExtensionHasRigid := b
     (ErdosNormExtension.ofErdos e0).val.1 0 at heq
   change (lp.single 2 (0 : ℕ) (1 : ℝ) : ℓ²(ℕ, ℝ)) 1 =
     (lp.single 2 (0 : ℕ) (1 : ℝ) : ℓ²(ℕ, ℝ)) 0 at heq
-  have h0 : (lp.single 2 (0 : ℕ) (1 : ℝ) : ℓ²(ℕ, ℝ)) 0 = 1 := by simp [lp.single_apply]
-  have h1 : (lp.single 2 (0 : ℕ) (1 : ℝ) : ℓ²(ℕ, ℝ)) 1 = 0 := by simp [lp.single_apply]
+  have h0 : (lp.single 2 (0 : ℕ) (1 : ℝ) : ℓ²(ℕ, ℝ)) 0 = 1 := by simp only [lp.single_apply,
+      Pi.single_eq_same]
+  have h1 : (lp.single 2 (0 : ℕ) (1 : ℝ) : ℓ²(ℕ, ℝ)) 1 = 0 := by simp only [lp.single_apply, ne_eq,
+      one_ne_zero, not_false_eq_true, Pi.single_eq_of_ne]
   rw [h0, h1] at heq
   norm_num at heq
 
@@ -578,7 +581,8 @@ theorem proved : FrontierMined.PartialMatchFortissimoSierpinskiHasFinitelyManyOr
   rintro ⟨x⟩
   rcases x with a | _ | _
   · refine ⟨2, Quotient.sound ⟨FortissimoSierpinski.lift (Equiv.swap ⊥ a), ?_⟩⟩
-    simp
+    simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Matrix.cons_val,
+        FortissimoSierpinski.lift_pt, Equiv.swap_apply_left]
   · exact ⟨0, rfl⟩
   · exact ⟨1, rfl⟩
 
@@ -663,7 +667,8 @@ private theorem tr_injective : Function.Injective tr := by
   intro r s hrs
   have h := congrArg (fun g ↦ g (Sum.inl (OpenExtension.some ((WithTopology.equiv ℝ ⊥).symm 0))))
     hrs
-  simpa [tr, OpenExtension.some_inj] using h
+  simpa only [tr, eitherOrHomeomorph_inl_some, discreteRealEquiv_symm_apply, Equiv.coe_addRight,
+      zero_add, Sum.inl.injEq, OpenExtension.some_inj, EmbeddingLike.apply_eq_iff_eq] using h
 
 /-- TBE-OP-5599 fails: the either–or space has uncountably many autohomeomorphisms. -/
 theorem disproved : ¬ FrontierMined.PartialMatchEitherOrHasCountableHomeomorphismGroup := by
@@ -716,9 +721,10 @@ theorem proved : FrontierMined.PartialMatchEitherOrHasFinitelyManyOrbits := by
     | point => exact ⟨0, Homeomorph.refl _, rfl⟩
     | coe w =>
       refine ⟨1, eitherOrHomeomorph (Equiv.swap w₀ w) (Equiv.refl Bool), ?_⟩
-      simp
+      simp only [Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero,
+          eitherOrHomeomorph_inl_some, Equiv.swap_apply_left]
   · refine ⟨2, eitherOrHomeomorph (Equiv.refl _) (Equiv.swap false b), ?_⟩
-    simp
+    simp only [Fin.isValue, Matrix.cons_val, eitherOrHomeomorph_inr, Equiv.swap_apply_left]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5601
 
@@ -765,9 +771,10 @@ def iccPow (s : ℝ) (hs : 0 < s) : unitInterval ≃o unitInterval where
 def lexMap (e : unitInterval ≃o unitInterval) : unitInterval ×ₗ Bool ≃o unitInterval ×ₗ Bool where
   toFun x := toLex (e (ofLex x).1, (ofLex x).2)
   invFun x := toLex (e.symm (ofLex x).1, (ofLex x).2)
-  left_inv x := by simp
-  right_inv x := by simp
-  map_rel_iff' {x y} := by simp [Prod.Lex.le_iff]
+  left_inv x := by simp only [ofLex_toLex, OrderIso.symm_apply_apply, Prod.mk.eta, toLex_ofLex]
+  right_inv x := by simp only [ofLex_toLex, OrderIso.apply_symm_apply, Prod.mk.eta, toLex_ofLex]
+  map_rel_iff' {x y} := by simp only [Equiv.coe_fn_mk, le_iff, ofLex_toLex, OrderIso.lt_iff_lt,
+      EmbeddingLike.apply_eq_iff_eq]
 
 /-- An order automorphism of `[0, 1]` fixes `0`. -/
 theorem orderIso_zero (e : unitInterval ≃o unitInterval) : e 0 = 0 := e.map_bot
@@ -779,16 +786,18 @@ theorem orderIso_one (e : unitInterval ≃o unitInterval) : e 1 = 1 := e.map_top
 def arrowMap (e : unitInterval ≃o unitInterval) : DoubleArrow ≃o DoubleArrow where
   toFun p := ⟨lexMap e p.val, by
     have h0 : lexMap e DoubleArrow.leftEnd = DoubleArrow.leftEnd := by
-      simp [lexMap, orderIso_zero]
+      simp only [lexMap, RelIso.coe_fn_mk, Equiv.coe_fn_mk, ofLex_toLex, orderIso_zero]
     have h1 : lexMap e DoubleArrow.rightEnd = DoubleArrow.rightEnd := by
-      simp [lexMap, orderIso_one]
+      simp only [lexMap, RelIso.coe_fn_mk, Equiv.coe_fn_mk, ofLex_toLex, orderIso_one]
     exact ⟨h0.symm.trans_le ((lexMap e).monotone p.property.1),
       ((lexMap e).monotone p.property.2).trans_eq h1⟩⟩
   invFun p := ⟨(lexMap e).symm p.val, by
     have h0 : (lexMap e).symm DoubleArrow.leftEnd = DoubleArrow.leftEnd := by
-      rw [OrderIso.symm_apply_eq]; simp [lexMap, orderIso_zero]
+      rw [OrderIso.symm_apply_eq]; simp only [lexMap, RelIso.coe_fn_mk, Equiv.coe_fn_mk,
+          ofLex_toLex, orderIso_zero]
     have h1 : (lexMap e).symm DoubleArrow.rightEnd = DoubleArrow.rightEnd := by
-      rw [OrderIso.symm_apply_eq]; simp [lexMap, orderIso_one]
+      rw [OrderIso.symm_apply_eq]; simp only [lexMap, RelIso.coe_fn_mk, Equiv.coe_fn_mk,
+          ofLex_toLex, orderIso_one]
     exact ⟨h0.symm.trans_le ((lexMap e).symm.monotone p.property.1),
       ((lexMap e).symm.monotone p.property.2).trans_eq h1⟩⟩
   left_inv p := Subtype.ext ((lexMap e).symm_apply_apply p.val)

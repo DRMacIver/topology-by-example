@@ -95,11 +95,11 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
   have hC1 : (∀ t ∈ ρ T, Realize M (bex (w1 + 1) (isFunc 0 (two + 2) 1)) (envCons t ρ)) ↔
       ∀ t ∈ ρ T, ∃ α ∈ cardSuccIn M κ, ZFSet.IsFunc α (zfNat.{u} 2) t := by
     refine forall_congr' fun t => imp_congr_right fun ht => ?_
-    rw [realize_bex_of_transitive hT (by simpa using hw1M)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hw1M)]
     simp only [envCons_succ, hw1]
     refine exists_congr fun α => and_congr_right fun hα => ?_
     rw [realize_isFunc hT (hT hκpM hα) (by simpa using h2M) (by simpa using hT hTM ht)]
-    simp [htwo]
+    simp only [envCons_zero, envCons_succ, htwo]
   rw [hC1]
   refine and_congr_right fun hNodes => and_congr_right fun _ =>
     and_congr ?_ (and_congr ?_ (and_congr ?_ ?_))
@@ -109,13 +109,13 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
     obtain ⟨α, hαp, htF⟩ := hNodes t ht
     have hDomSub : dom t ⊆ cardSuccIn M κ := fun β hβ =>
       hκpOrd.isTransitive _ hαp ((dom_eq_of_isFunc htF) ▸ hβ)
-    rw [realize_ball_of_transitive hT (by simpa using hw1M)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hw1M)]
     simp only [envCons_succ, hw1]
     constructor
     · intro h β hβt
       have h1 := h β (hDomSub hβt)
-      rw [realize_imp, realize_memDomF (by simpa using hT hTM ht),
-        realize_bex_of_transitive hT (by simpa using hTM)] at h1
+      rw [realize_imp, realize_memDomF (by simpa only [envCons_succ, envCons_zero] using hT hTM ht),
+        realize_bex_of_transitive hT (by simpa only [envCons_succ] using hTM)] at h1
       obtain ⟨s, hsT, hs⟩ := h1 hβt
       rw [realize_and, realize_ball_of_transitive hT (hT hTM hsT),
         realize_ball_of_transitive hT (by simpa using hT hTM ht)] at hs
@@ -126,7 +126,7 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
           rw [realize_and, realize_mem,
             realize_bex_of_transitive hT (by simpa using hT hκpM (hDomSub hβt))] at hp
           obtain ⟨hpt, γ, hγβ, hγ⟩ := hp
-          rw [realize_bex_of_transitive hT (by simpa using h2M)] at hγ
+          rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using h2M)] at hγ
           obtain ⟨b, hb, hpair⟩ := hγ
           rw [realize_isPair hT (by simpa using hT (hT hTM hsT) hps)] at hpair
           exact ⟨hpt, γ, hγβ, b, htwo ▸ hb, hpair⟩
@@ -140,13 +140,13 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
           exact ⟨b, hb, (realize_isPair hT (by simpa using hT (hT hTM ht) hpt)).mpr hpeq⟩
       exact hEq ▸ hsT
     · intro h β hβp
-      rw [realize_imp, realize_memDomF (by simpa using hT hTM ht),
-        realize_bex_of_transitive hT (by simpa using hTM)]
+      rw [realize_imp, realize_memDomF (by simpa only [envCons_succ, envCons_zero] using hT hTM ht),
+        realize_bex_of_transitive hT (by simpa only [envCons_succ] using hTM)]
       intro hβt
       refine ⟨_, h β hβt, ?_⟩
       have hsM := hT hTM (h β hβt)
       rw [realize_and, realize_ball_of_transitive hT hsM,
-        realize_ball_of_transitive hT (by simpa using hT hTM ht)]
+        realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hT hTM ht)]
       refine ⟨fun p hps => ?_, fun p hpt => ?_⟩
       · simp only [envCons_zero] at hps
         obtain ⟨hpt, γ, hγβ, b, hb, hpeq⟩ := ZFSet.mem_sep.mp hps
@@ -157,7 +157,7 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
         exact ⟨b, hb, (realize_isPair hT (by simpa using hT hsM hps)).mpr hpeq⟩
       · rw [realize_imp, realize_bex_of_transitive hT (by simpa using hT hκpM hβp), realize_mem]
         rintro ⟨γ, hγβ, hγ⟩
-        rw [realize_bex_of_transitive hT (by simpa using h2M)] at hγ
+        rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using h2M)] at hγ
         simp only [envCons_succ, htwo] at hγ
         obtain ⟨b, hb, hpair⟩ := hγ
         rw [realize_isPair hT (by simpa using hT (hT hTM ht) hpt)] at hpair
@@ -168,15 +168,15 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
     refine forall_congr' fun t => imp_congr_right fun ht => ?_
     obtain ⟨α, hαp, htF⟩ := hNodes t ht
     have hDomEq : dom t = α := dom_eq_of_isFunc htF
-    rw [realize_ball_of_transitive hT (by simpa using h2M)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using h2M)]
     simp only [envCons_succ, htwo]
     refine forall_congr' fun b => imp_congr_right fun hb => ?_
-    rw [realize_bex_of_transitive hT (by simpa using hw1M)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hw1M)]
     simp only [envCons_succ, hw1]
     constructor
     · rintro ⟨d, hdp, hdom, hsEx⟩
       rw [realize_and, realize_ball_of_transitive hT (hT hκpM hdp),
-        realize_ball_of_transitive hT (by simpa using hw1M)] at hdom
+        realize_ball_of_transitive hT (by simpa only [envCons_succ] using hw1M)] at hdom
       simp only [envCons_succ, hw1] at hdom
       have hdEq : d = dom t := by
         ext x; constructor
@@ -186,31 +186,31 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
           have h1 := hdom.2 x hxp
           rw [realize_imp, realize_memDomF (by simpa using hT hTM ht), realize_mem] at h1
           exact h1 hxt
-      rw [realize_bex_of_transitive hT (by simpa using hTM)] at hsEx
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hTM)] at hsEx
       obtain ⟨s, hsT, hpair, hsub, hmem⟩ := hsEx
       rw [realize_pairMemF (hT hTM hsT)] at hpair
-      rw [realize_subset hT (by simpa using hT hTM ht)] at hsub
+      rw [realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hT hTM ht)] at hsub
       rw [realize_ball_of_transitive hT (hT hTM hsT)] at hmem
       have hsEq : s = insert (ZFSet.pair (dom t) b) t := by
         ext p; rw [ZFSet.mem_insert_iff]; constructor
         · intro hps
           have h1 := hmem p hps
           rw [realize_or, realize_isPair hT (hT (hT hTM hsT) hps), realize_mem] at h1
-          simpa [hdEq] using h1
+          simpa only [hdEq, envCons_zero, envCons_succ] using h1
         · rintro (rfl | hpt)
-          · exact (by simpa [hdEq] using hpair)
+          · exact (by simpa only [hdEq, envCons_zero, envCons_succ] using hpair)
           · exact hsub hpt
       exact hsEq ▸ hsT
     · intro hIns
       refine ⟨dom t, hDomEq ▸ hαp, ?_, ?_⟩
       · rw [realize_and, realize_ball_of_transitive hT (hT hκpM (hDomEq ▸ hαp)),
-          realize_ball_of_transitive hT (by simpa using hw1M)]
+          realize_ball_of_transitive hT (by simpa only [envCons_succ] using hw1M)]
         refine ⟨fun x hx => (realize_memDomF (by simpa using hT hTM ht)).mpr hx, fun x _ => ?_⟩
         rw [realize_imp, realize_memDomF (by simpa using hT hTM ht), realize_mem]; exact id
-      · rw [realize_bex_of_transitive hT (by simpa using hTM)]
+      · rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hTM)]
         refine ⟨insert (ZFSet.pair (dom t) b) t, hIns, ?_⟩
         rw [realize_and, realize_and, realize_pairMemF (hT hTM hIns),
-          realize_subset hT (by simpa using hT hTM ht),
+          realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hT hTM ht),
           realize_ball_of_transitive hT (hT hTM hIns)]
         refine ⟨ZFSet.mem_insert _ _, fun _ hx => ZFSet.mem_insert_of_mem _ hx, fun p hp => ?_⟩
         rw [realize_or, realize_isPair hT (hT (hT hTM hIns) hp), realize_mem]
@@ -221,8 +221,8 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
     obtain ⟨α, hαp, htF⟩ := hNodes t ht
     rw [realize_ball_of_transitive hT (by simpa using hw1M)]; simp only [envCons_succ, hw1]
     refine forall_congr' fun β => imp_congr_right fun hβp => ?_
-    rw [realize_imp, realize_ball_of_transitive hT (by simpa using hw1M),
-      realize_bex_of_transitive hT (by simpa using hTM)]
+    rw [realize_imp, realize_ball_of_transitive hT (by simpa only [envCons_succ] using hw1M),
+      realize_bex_of_transitive hT (by simpa only [envCons_succ] using hTM)]
     have hPrem : (∀ x ∈ cardSuccIn M κ,
         Realize M ((memDomF 0 2).imp (.mem 0 1)) (envCons x (envCons β (envCons t ρ)))) ↔
         dom t ⊆ β := by
@@ -237,14 +237,14 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
         rw [realize_imp, realize_memDomF (by simpa using hT hTM ht), realize_mem]
         exact fun hx => hsub hx
     rw [show (∀ x ∈ envCons β (envCons t ρ) (w1 + 2), _) ↔ dom t ⊆ β by
-      simpa [hw1] using hPrem]
+      simpa only [envCons_succ, hw1, realize_imp, realize_mem, envCons_zero] using hPrem]
     refine imp_congr_right fun _ => exists_congr fun s => and_congr_right fun hsT => ?_
     obtain ⟨γ, hγp, hsF⟩ := hNodes s hsT
     have hSDomEq : dom s = γ := dom_eq_of_isFunc hsF
     rw [realize_and, realize_and,
       realize_ball_of_transitive hT (hT hκpM hβp),
-      realize_ball_of_transitive hT (by simpa using hw1M),
-      realize_subset hT (by simpa using hT hTM ht)]
+      realize_ball_of_transitive hT (by simpa only [envCons_succ] using hw1M),
+      realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hT hTM ht)]
     rw [← and_assoc]
     refine and_congr ?_ Iff.rfl
     constructor
@@ -252,12 +252,12 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
       ext x; constructor
       · intro hxs
         have hxp : x ∈ cardSuccIn M κ := hκpOrd.isTransitive _ hγp (hSDomEq ▸ hxs)
-        have hx := h2 x (by simpa [hw1] using hxp)
+        have hx := h2 x (by simpa only [envCons_succ, hw1] using hxp)
         rw [realize_imp, realize_memDomF (by simpa using hT hTM hsT), realize_mem] at hx
         exact hx hxs
       · intro hxβ
         have hx := h1 x hxβ
-        rw [realize_memDomF (by simpa using hT hTM hsT)] at hx
+        rw [realize_memDomF (by simpa only [envCons_succ, envCons_zero] using hT hTM hsT)] at hx
         exact hx
     · intro hEq
       refine ⟨fun x hxβ => ?_, fun x _ => ?_⟩
@@ -270,14 +270,14 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
     rw [realize_imp, realize_subset hT hAM]
     refine imp_congr_right fun _ => ?_
     rw [realize_imp, realize_ball_of_transitive hT hAM,
-      realize_hasInjectionF hT hAM (by simpa using hwM)]
+      realize_hasInjectionF hT hAM (by simpa only [envCons_succ] using hwM)]
     simp only [envCons_zero, envCons_succ, hw]
     refine imp_congr_left ?_
     refine forall_congr' fun s => imp_congr_right fun hsA => ?_
-    rw [realize_ball_of_transitive hT (by simpa using hAM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hAM)]
     refine forall_congr' fun t => imp_congr_right fun htA => ?_
     rw [realize_imp, realize_not, realize_eq, realize_not,
-      realize_subset hT (by simpa using hT hAM hsA)]
+      realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hT hAM hsA)]
     simp only [envCons_zero, envCons_succ]
 
 /-- Closed first-order sentence asserting the simultaneous existence of normal binary
@@ -345,12 +345,12 @@ theorem satisfies_existsHigherSouslinTrees123Sentence_iff :
       zfNat 2, h2M, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact (realize_isOmega_iff hT hW).mpr rfl
     · exact (realize_isCardSuccF (by simpa using hW) (by simpa using aleph1In_mem)).mpr rfl
-    · exact (realize_isCardSuccF (by simpa using aleph1In_mem)
-        (by simpa using aleph2In_mem)).mpr rfl
-    · exact (realize_isCardSuccF (by simpa using aleph2In_mem)
-        (by simpa using aleph3In_mem)).mpr rfl
-    · exact (realize_isCardSuccF (by simpa using aleph3In_mem)
-        (by simpa using cardSuccIn_mem aleph3In_mem)).mpr rfl
+    · exact (realize_isCardSuccF (by simpa only [envCons_succ, envCons_zero] using aleph1In_mem)
+        (by simpa only [envCons_succ, envCons_zero] using aleph2In_mem)).mpr rfl
+    · exact (realize_isCardSuccF (by simpa only [envCons_succ, envCons_zero] using aleph2In_mem)
+        (by simpa only [envCons_succ, envCons_zero] using aleph3In_mem)).mpr rfl
+    · exact (realize_isCardSuccF (by simpa only [envCons_succ, envCons_zero] using aleph3In_mem)
+        (by simpa only [envCons_succ, envCons_zero] using cardSuccIn_mem aleph3In_mem)).mpr rfl
     · exact (realize_isTwoF h2M).mpr rfl
     · exact ⟨T1, hT1M,
         (realize_isBinarySouslinTreeF_general (M := M) (w := 5) (w1 := 4) (two := 1) (T := 0)
@@ -513,12 +513,12 @@ theorem small_poset_preserves_cardinals_gt (M : CTM.{u}) (poset : ForcingPoset M
       rw [realize_and, realize_isFunc hTN h0 h1 h2,
         realize_ball_of_transitive hTN h0, IsInjection]
       refine and_congr_right fun _ => forall_congr' fun x₁ => imp_congr_right fun _ => ?_
-      rw [realize_ball_of_transitive hTN (by simpa using h0)]
+      rw [realize_ball_of_transitive hTN (by simpa only [envCons_succ] using h0)]
       refine forall_congr' fun x₂ => imp_congr_right fun _ => ?_
-      rw [realize_ball_of_transitive hTN (by simpa using h1)]
+      rw [realize_ball_of_transitive hTN (by simpa only [envCons_succ] using h1)]
       refine forall_congr' fun y => imp_congr_right fun _ => ?_
-      rw [realize_imp, realize_and, realize_pairMemF (by simpa using h2),
-        realize_pairMemF (by simpa using h2), realize_eq]
+      rw [realize_imp, realize_and, realize_pairMemF (by simpa only [envCons_succ] using h2),
+        realize_pairMemF (by simpa only [envCons_succ] using h2), realize_eq]
       simp only [envCons_zero, envCons_succ, and_imp]
     let σ : ℕ → ZFSet.{u} := fun
       | 0 => check poset.one lam
@@ -641,23 +641,23 @@ private lemma exists_p0_forces_antichain_inj (M : CTM.{u}) (poset : ForcingPoset
       realize_ball_of_transitive hTN h0, realize_ball_of_transitive hTN h0, IsInjection]
     refine and_congr (and_congr_right fun _ => ?_) ?_
     · refine forall_congr' fun x₁ => imp_congr_right fun _ => ?_
-      rw [realize_ball_of_transitive hTN (by simpa using h0)]
+      rw [realize_ball_of_transitive hTN (by simpa only [envCons_succ] using h0)]
       refine forall_congr' fun x₂ => imp_congr_right fun _ => ?_
-      rw [realize_ball_of_transitive hTN (by simpa using h1)]
+      rw [realize_ball_of_transitive hTN (by simpa only [envCons_succ] using h1)]
       refine forall_congr' fun y => imp_congr_right fun _ => ?_
-      rw [realize_imp, realize_and, realize_pairMemF (by simpa using h2),
-        realize_pairMemF (by simpa using h2), realize_eq]
+      rw [realize_imp, realize_and, realize_pairMemF (by simpa only [envCons_succ] using h2),
+        realize_pairMemF (by simpa only [envCons_succ] using h2), realize_eq]
       simp only [envCons_zero, envCons_succ, and_imp]
     · refine forall_congr' fun ξ₁ => imp_congr_right fun _ => ?_
-      rw [realize_ball_of_transitive hTN (by simpa using h0)]
+      rw [realize_ball_of_transitive hTN (by simpa only [envCons_succ] using h0)]
       refine forall_congr' fun ξ₂ => imp_congr_right fun _ => ?_
       rw [realize_imp, realize_not, realize_eq, realize_ball_of_transitive hTN (by simpa using h1)]
       refine imp_congr_right fun _ => forall_congr' fun s₁ => imp_congr_right fun hs₁ => ?_
-      rw [realize_ball_of_transitive hTN (by simpa using h1)]
+      rw [realize_ball_of_transitive hTN (by simpa only [envCons_succ] using h1)]
       refine forall_congr' fun s₂ => imp_congr_right fun _ => ?_
-      rw [realize_imp, realize_and, realize_pairMemF (by simpa using h2),
-        realize_pairMemF (by simpa using h2), realize_not,
-        realize_subset hTN (by simpa using hTN h1 hs₁)]
+      rw [realize_imp, realize_and, realize_pairMemF (by simpa only [envCons_succ] using h2),
+        realize_pairMemF (by simpa only [envCons_succ] using h2), realize_not,
+        realize_subset hTN (by simpa only [envCons_succ, envCons_zero] using hTN h1 hs₁)]
       simp only [envCons_zero, envCons_succ, and_imp]
   let σ : ℕ → ZFSet.{u} := fun
     | 0 => check poset.one lamp
@@ -1728,7 +1728,8 @@ private lemma isHigherSouslinCond_one {M : Set ZFSet.{u}} [TransitiveModel M]
     (mem_binSeqsLtIn hκpM hκpOrd).mpr
       ⟨h0M, ∅, h0κp, fun _ h => (ZFSet.notMem_empty _ h).elim,
         fun _ h => (ZFSet.notMem_empty _ h).elim⟩
-  have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext x; simp [mem_dom]
+  have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext x; simp only [mem_dom, ZFSet.notMem_empty,
+      exists_const]
   have h0κ : (∅ : ZFSet.{u}) ∈ κ := hWκ (zfNat_mem_omega 0)
   have hInj : HasInjectionIn M ({∅} : ZFSet.{u}) κ := by
     refine ⟨{ZFSet.pair ∅ ∅}, TransitiveModel.singleton_mem (TransitiveModel.pair_mem h0M h0M),
@@ -1905,7 +1906,8 @@ def higherSouslinPoset (M : Set ZFSet.{u}) [TransitiveModel M]
     have hCond0 := isHigherSouslinCond_one hκM hκCard hWκ
     have hSingIn : ({∅} : ZFSet.{u}) ∈ TransitiveModel.powersetIn M (binSeqsLtIn M κp) :=
       (TransitiveModel.mem_powersetIn (binSeqsLtIn_mem hκpM)).mpr ⟨hCond0.2.1, hCond0.2.2.1⟩
-    have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext x; simp [mem_dom]
+    have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext x; simp only [mem_dom, ZFSet.notMem_empty,
+        exists_const]
     obtain ⟨hpair, α, hα, t, ht, rfl, hCond⟩ := ZFSet.mem_sep.mp hp
     refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
       ⟨hpair, ZFSet.pair_mem_prod.mpr ⟨hCond0.1, hSingIn⟩⟩,
@@ -5229,15 +5231,15 @@ private lemma exists_p0_forces_max_antichain (M : CTM.{u})
       rw [realize_and, realize_mem, realize_bex_of_transitive hTN (by simpa [ρ] using hGSetN)]
       simp only [envCons_zero, envCons_succ, ρ, genericHigherTree, ZFSet.mem_sep]
       refine and_congr_right fun _ => exists_congr fun p => and_congr_right fun hp => ?_
-      rw [realize_bex_of_transitive hTN (by simpa [ρ] using hSub' hκpM)]
+      rw [realize_bex_of_transitive hTN (by simpa only [envCons_succ] using hSub' hκpM)]
       refine exists_congr fun α => and_congr_right fun hα => ?_
-      rw [realize_bex_of_transitive hTN (by simpa [ρ] using hSub' hPowBinM)]
+      rw [realize_bex_of_transitive hTN (by simpa only [envCons_succ] using hSub' hPowBinM)]
       refine exists_congr fun t => and_congr_right fun ht => ?_
       rw [realize_and, realize_isPair hTN (by simpa [ρ] using hTN hGSetN hp), realize_mem]
       simp only [envCons_zero, envCons_succ]
     dsimp only [φ]
-    rw [realize_and, realize_ball_of_transitive hTN (by simpa [ρ] using hτN),
-      realize_ball_of_transitive hTN (by simpa [ρ] using hSub' hBinM)]
+    rw [realize_and, realize_ball_of_transitive hTN (by simpa only using hτN),
+      realize_ball_of_transitive hTN (by simpa only using hSub' hBinM)]
     refine and_congr ?_ ?_
     · refine forall_congr' fun a => imp_congr_right fun ha =>
         hInTree a (hTN hτN ha)
@@ -5247,21 +5249,21 @@ private lemma exists_p0_forces_max_antichain (M : CTM.{u})
         have huN : u ∈ N := hTN (hSub' hBinM) huBin
         have hImp := h u huBin
         rw [realize_imp, hInTree u huN,
-          realize_bex_of_transitive hTN (by simpa [ρ] using hτN)] at hImp
+          realize_bex_of_transitive hTN (by simpa only [envCons_succ] using hτN)] at hImp
         obtain ⟨a, ha, hOr⟩ := hImp hu
-        rw [realize_or, realize_subset hTN (by simpa using huN),
-          realize_subset hTN (by simpa using hTN hτN ha)] at hOr
-        exact ⟨a, ha, by simpa using hOr⟩
+        rw [realize_or, realize_subset hTN (by simpa only [envCons_succ, envCons_zero] using huN),
+          realize_subset hTN (by simpa only [envCons_zero] using hTN hτN ha)] at hOr
+        exact ⟨a, ha, by simpa only [envCons_succ, envCons_zero] using hOr⟩
       · intro h u huBin
         have huN : u ∈ N := hTN (hSub' hBinM) huBin
         rw [realize_imp, hInTree u huN,
-          realize_bex_of_transitive hTN (by simpa [ρ] using hτN)]
+          realize_bex_of_transitive hTN (by simpa only [envCons_succ] using hτN)]
         intro hu
         obtain ⟨a, ha, hOr⟩ := h u hu
         refine ⟨a, ha, ?_⟩
-        rw [realize_or, realize_subset hTN (by simpa using huN),
-          realize_subset hTN (by simpa using hTN hτN ha)]
-        simpa using hOr
+        rw [realize_or, realize_subset hTN (by simpa only [envCons_succ, envCons_zero] using huN),
+          realize_subset hTN (by simpa only [envCons_zero] using hTN hτN ha)]
+        simpa only [envCons_succ, envCons_zero] using hOr
   let σ : ℕ → ZFSet.{u} := fun
     | 0 => check poset.one κp | 1 => check poset.one PowBin | 2 => check poset.one Bin
     | 3 => gDot poset.P poset.one | 4 => τ | _ => ∅

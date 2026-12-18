@@ -92,8 +92,8 @@ theorem exists_left (t : unitInterval) (ht : 0 < t) {U : Set DoubleArrow}
   obtain ⟨l, hl, hlU⟩ := exists_Ioc_subset_of_mem_nhds hU ⟨upper 0 zero_lt_one, by simpa using ht⟩
   have hpl : proj l < t := by
     induction l using DoubleArrow.induction with
-    | lower s hs => simpa using hl
-    | upper s hs => simpa using hl
+    | lower s hs => simpa only [proj_lower, lower_lt_lower] using hl
+    | upper s hs => simpa only [proj_upper, upper_lt_lower] using hl
   obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn (show ((proj l : ℝ)) < (t : ℝ) from hpl)
   have hr0 : (0 : ℝ) ≤ r := (proj l).property.1.trans hr1.le
   have hr1' : (r : ℝ) ≤ 1 := hr2.le.trans t.property.2
@@ -110,8 +110,8 @@ theorem exists_right (t : unitInterval) (ht : t < 1) {U : Set DoubleArrow}
   obtain ⟨u, hu, huU⟩ := exists_Ico_subset_of_mem_nhds hU ⟨lower 1 zero_lt_one, by simpa using ht⟩
   have hpu : t < proj u := by
     induction u using DoubleArrow.induction with
-    | lower s hs => simpa using hu
-    | upper s hs => simpa using hu
+    | lower s hs => simpa only [proj_lower, upper_lt_lower] using hu
+    | upper s hs => simpa only [proj_upper, upper_lt_upper] using hu
   obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn (show (t : ℝ) < (proj u : ℝ) from hpu)
   have hr0 : (0 : ℝ) ≤ r := t.property.1.trans hr1.le
   have hr1' : (r : ℝ) ≤ 1 := hr2.le.trans (proj u).property.2
@@ -133,8 +133,8 @@ theorem K_countable : K.Countable := by
     if x.2.2 then ((Ici (x.2.1 : ℝ), Iic (x.1 : ℝ)) : Set ℝ × Set ℝ)
     else (Iic (x.1 : ℝ), Ici (x.2.1 : ℝ)))).mono ?_
   rintro P ⟨p, q, -, rfl | rfl⟩
-  · exact ⟨(p, q, false), by simp⟩
-  · exact ⟨(p, q, true), by simp⟩
+  · exact ⟨(p, q, false), by simp only [Bool.false_eq_true, ↓reduceIte]⟩
+  · exact ⟨(p, q, true), by simp only [↓reduceIte]⟩
 
 theorem K_props {P : Set ℝ × Set ℝ} (hP : P ∈ K) :
     IsClosed P.1 ∧ IsClosed P.2 ∧ Disjoint P.1 P.2 := by
@@ -756,7 +756,7 @@ theorem cozeroDim_of_partial_models {n : ℕ}
     change z.val.val (a i) ≠ 0
     rw [← hw]
     change (f i w).val ≠ 0
-    simp [hi]
+    simp only [hi, Icc.coe_one, ne_eq, one_ne_zero, not_false_eq_true]
   obtain ⟨m, P, ps, pc, po⟩ := hd k S so sc
   obtain ⟨h, h1, hpos⟩ := units P (fun i ↦ (ps i).1) pc
   let F (j : Fin m) := stoneCechExtend ((h j).continuous.comp continuousD)
@@ -1321,7 +1321,8 @@ noncomputable def lift (f : CpSpace X) : CpSpace (StoneCech X) := by
 
 /-- The extended coordinate agrees with the compressed value on the original space. -/
 @[simp] theorem lift_unit (f : CpSpace X) (x : X) :
-    (lift f).val (stoneCechUnit x) = compress (f.val x) := by simp [lift]
+    (lift f).val (stoneCechUnit x) = compress (f.val x) := by simp only [lift,
+        stoneCechExtend_stoneCechUnit]
 
 /-- Pointwise absolute value of a real-valued function. -/
 def modulus (f : CpSpace X) : CpSpace X := ⟨fun x ↦ |f.val x|, f.prop.abs⟩
@@ -1333,7 +1334,8 @@ noncomputable def unitLift (g : C(X, I)) : CpSpace (StoneCech X) :=
 
 /-- An interval-valued coordinate keeps its original values under extension. -/
 @[simp] theorem unitLift_unit (g : C(X, I)) (x : X) :
-    (unitLift g).val (stoneCechUnit x) = (g x).val := by simp [unitLift]
+    (unitLift g).val (stoneCechUnit x) = (g x).val := by simp only [unitLift,
+        stoneCechExtend_stoneCechUnit]
 
 /-- The extended values lie in the closed unit interval. -/
 theorem unitLift_mem (g : C(X, I)) (z : StoneCech X) :
@@ -1607,7 +1609,7 @@ theorem edit_of_blends {P K Z J : Type} [TopologicalSpace K]
     obtain ⟨j, jx, jt⟩ := sep (ι x) (ι t) (fun h ↦ eq (inj h).symm)
     refine ⟨mix u w j, by rw [hm, jx]; simp [ux], fun a ha hax ↦ ?_⟩
     rcases Finset.mem_insert.mp ha with rfl | ha
-    · rw [hm, jt]; simp
+    · rw [hm, jt]; simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
     · rw [hm, hu a ha hax]; ring
 
 end TopologyByExample.OpenProblems.Solutions.CoordinateDim0015
@@ -1853,7 +1855,7 @@ private theorem point_bad (P : Set (StoneCech Y)) (disj : ∀ y, stoneCechUnit y
     let t : C(StoneCech Y, I) := ⟨fun z ↦ ⟨s z, sr z⟩, s.continuous.subtype_mk _⟩
     have t1 : t p = 1 := Subtype.ext (s1 (mem_singleton p))
     refine ⟨t, fun h ↦ ?_⟩
-    have h1 := h.2 (by simpa [t1] using hd)
+    have h1 := h.2 (by simpa only [t1, Icc.coe_one, sub_self, Rat.cast_pos] using hd)
     have short := force (rawBlend u v t) (fun y hy ↦ by
       have h0 : t (stoneCechUnit y) = 0 := Subtype.ext (s0 ⟨y, hy, rfl⟩)
       simpa [rawBlend, h0] using hpos)
@@ -1861,7 +1863,8 @@ private theorem point_bad (P : Set (StoneCech Y)) (disj : ∀ y, stoneCechUnit y
     norm_num [h1, low, Real.dist_eq] at short
   · refine ⟨ContinuousMap.const _ 0, fun h ↦ low ?_⟩
     have z : rawBlend u v (ContinuousMap.const _ 0) = u := by
-      apply Subtype.ext; funext y; simp [rawBlend]
+      apply Subtype.ext; funext y; simp only [rawBlend, ContinuousMap.const_zero,
+          ContinuousMap.zero_apply, Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
     simpa only [z] using h.1 (by simpa using hd)
 
 /-- Countably many switches exclude every pair consisting of an actual input point and a
@@ -1965,7 +1968,7 @@ def blendFn (u v : CpSpace X) (j : C × Bool × ℚ × ℚ) : CpSpace X :=
 /-- The pointwise algebra contains every switch interpolation between its members. -/
 lemma blend_mem (h : Compatible A C) (u v : A) (j : C × Bool × ℚ × ℚ) :
     blendFn C u.val v.val j ∈ A := by
-  have h1 : cpConst (X := X) 1 ∈ A := by simpa using h.base.const 1
+  have h1 : cpConst (X := X) 1 ∈ A := by simpa only [Rat.cast_one] using h.base.const 1
   have hj := originalSwitch_mem A C h j
   exact h.base.add _ (h.base.mul _ (h.base.add _ h1 _ (h.base.neg _ hj)) _ u.prop)
     _ (h.base.mul _ hj _ v.prop)
@@ -2059,10 +2062,11 @@ theorem actual_matching_frames {A : Set (CpSpace X)} {B : Set (CpSpace Y)}
     rwa [← hb, e.symm_apply_apply]
   let G (b : B) : A := ⟨_, inv b⟩
   have sec : RightInverse G H := fun b ↦ Subtype.ext (e.apply_symm_apply b.val)
-  let z : B := ⟨cpConst 0, by simpa using bd.base.const 0⟩
-  let two : B := ⟨cpConst 2, by simpa using bd.base.const 2⟩
+  let z : B := ⟨cpConst 0, by simpa only [Rat.cast_zero] using bd.base.const 0⟩
+  let two : B := ⟨cpConst 2, by simpa only [Rat.cast_ofNat] using bd.base.const 2⟩
   let m (k : ℕ) : CpSpace X := cpConst ((k : ℝ) + 2)
-  have mA (k : ℕ) : m k ∈ A := by simpa [m] using ac.base.const ((k : ℚ) + 2)
+  have mA (k : ℕ) : m k ∈ A := by simpa only [Rat.cast_add, Rat.cast_natCast,
+      Rat.cast_ofNat] using ac.base.const ((k : ℚ) + 2)
   let base := cpNeg (G z).val
   let F (k : ℕ) (b : B) : A := ⟨cpMul (m k) (cpAdd (G b).val base),
     ac.base.mul _ (mA k) _ (ac.base.add _ (G b).prop _ (ac.base.neg _ (G z).prop))⟩
@@ -2114,8 +2118,8 @@ theorem from_frames {A : Set (CpSpace X)} {B : Set (CpSpace Y)}
   obtain ⟨R, cl, one, rev, cov⟩ := matching_of_points P Q H F hits
   have : Countable A := ca.to_subtype
   have : Countable B := cb.to_subtype
-  have : Nonempty B := ⟨⟨cpConst 0, by simpa using bd.base.const 0⟩⟩
-  have : Nonempty A := ⟨⟨cpConst 0, by simpa using ac.base.const 0⟩⟩
+  have : Nonempty B := ⟨⟨cpConst 0, by simpa only [Rat.cast_zero] using bd.base.const 0⟩⟩
+  have : Nonempty A := ⟨⟨cpConst 0, by simpa only [Rat.cast_zero] using ac.base.const 0⟩⟩
   obtain ⟨f, sur⟩ := exists_surjective_nat (LCode A × ℕ × LCode B)
   refine ⟨R ∘ f, fun j ↦ cl (f j), fun j ↦ one (f j), fun j ↦ rev (f j), fun y ↦ ?_⟩
   obtain ⟨j, x, hx⟩ := cov (point D y)
@@ -2434,7 +2438,7 @@ theorem witness_families [LindelofSpace X] (e : CpSpace X ≃ₜ CpSpace Y)
     compatible_extra e.symm ⟨∅, countable_empty⟩ (growWitness W) closedW enforce
   refine ⟨A, B, C, D, cnt, ac, bd, ?_, ?_⟩
   · rw [← he, image_image]
-    simp
+    simp only [Homeomorph.apply_symm_apply, image_id']
   · intro u hu v hv k δ b w hw
     apply cl u v (bd.lift_mem u hu) (bd.lift_mem v hv)
     exact mem_iUnion.mpr ⟨k, mem_iUnion.mpr ⟨δ, mem_iUnion.mpr ⟨b, hw⟩⟩⟩
@@ -2693,7 +2697,7 @@ theorem witness_families (κ : Bound) (hd : topLindelofDegree X ≤ κ.val) (e :
       closedW enforce
   refine ⟨A, B, C, D, cnt, ac, bd, ?_, ?_⟩
   · rw [← he, image_image]
-    simp
+    simp only [Homeomorph.apply_symm_apply, image_id']
   · intro u hu v hv k δ b w hw
     apply cl u v (bd.lift_mem u hu) (bd.lift_mem v hv)
     exact mem_iUnion.mpr ⟨k, mem_iUnion.mpr ⟨δ, mem_iUnion.mpr ⟨b, hw⟩⟩⟩

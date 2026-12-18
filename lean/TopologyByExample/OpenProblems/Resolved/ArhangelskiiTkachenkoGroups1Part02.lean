@@ -282,7 +282,7 @@ theorem separableSpace_of_isLeftOmegaNarrow (G : Type*) [Group G] [TopologicalSp
   have hcont : Continuous fun v : G ↦ v * x :=
     hpara.comp (continuous_id.prodMk continuous_const)
   have hW : {v : G | v * x ∈ U} ∈ 𝓝 (1 : G) :=
-    (hU.preimage hcont).mem_nhds (by simpa using hx)
+    (hU.preimage hcont).mem_nhds (by simpa only [mem_preimage, one_mul] using hx)
   obtain ⟨n, -, hn'⟩ := hB.toHasBasis.mem_iff.1 hW
   have hxi : x⁻¹ ∈ ⋃ g ∈ C n, (fun y ↦ g * y) '' interior (B n) := by
     rw [hCcov n]; trivial
@@ -374,8 +374,8 @@ def G : Subgroup (ℝ → C2) where
     refine ⟨c * d, (hc.union hd).subset fun i hi ↦ ?_⟩
     by_contra h
     simp only [mem_union, mem_ofPred_eq, not_or, not_not] at h
-    exact hi (by simp [h.1, h.2])
-  one_mem' := ⟨1, by simp⟩
+    exact hi (by simp only [Pi.mul_apply, h.1, h.2])
+  one_mem' := ⟨1, by simp only [Pi.one_apply, ne_eq, not_true_eq_false, ofPred_false, finite_empty]⟩
   inv_mem' := by
     rintro x ⟨c, hc⟩
     exact ⟨c⁻¹, hc.subset fun i hi ↦ by simpa using hi⟩
@@ -387,7 +387,7 @@ def K (n : ℕ) : Set (ℝ → C2) :=
 theorem isClosed_K (n : ℕ) : IsClosed (K n) := by
   have : K n = ⋃ c, ⋂ s : Finset ℝ, ⋂ (_ : s.card = n + 1), ⋃ i ∈ s, {x | x i = c} := by
     ext x
-    simp [K]
+    simp only [K, mem_ofPred_eq, mem_iUnion, mem_iInter, exists_prop]
   rw [this]
   exact isClosed_iUnion_of_finite fun c ↦ isClosed_iInter fun s ↦ isClosed_iInter fun _ ↦
     isClosed_biUnion_finset fun i _ ↦ isClosed_eq (continuous_apply i) continuous_const
@@ -482,7 +482,7 @@ theorem not_isDeltaTight : ¬ IsDeltaTight G := by
       by_contra hne
       refine (infinite_of_injective_forall_mem (f := fun k : ℕ ↦ ((m + k : ℕ) : ℝ)) ?_ ?_) hc
       · intro a b hab
-        simpa using hab
+        simpa only [Nat.cast_add, add_right_inj, Nat.cast_inj] using hab
       · intro k
         change x.val _ ≠ c
         rw [mem_iInter.1 hxm k]
@@ -576,7 +576,9 @@ theorem exists_kernel_equiv :
     intro p
     have : p = (p.1, 0) + p.2 • ((0 : G), (1 : ℤ)) := by ext <;> simp
     rw [this, map_add, map_zsmul]
-    simp [φ, ha, mul_comm]
+    simp only [Int.zsmul_eq_mul, Prod.smul_mk, smul_zero, mul_one, Prod.mk_add_mk, add_zero,
+        zero_add, Prod.mk.eta, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.inl_apply,
+        ha, mul_comm, φ]
   by_cases hφ0 : ∀ g, φ g = 0
   · -- the case `φ = 0`
     obtain ⟨p, hp⟩ := hsurj 1
@@ -584,7 +586,7 @@ theorem exists_kernel_equiv :
     have ha0 : a ≠ 0 := by rintro h; rw [h, zero_mul] at hp; exact zero_ne_one hp
     refine ⟨AddMonoidHom.inl G ℤ, AddMonoidHom.fst G ℤ, continuous_id.prodMk continuous_const,
       continuous_fst, fun g => ?_, fun g => rfl, fun p hp0 => ?_⟩
-    · rw [hfφ]; simp [hφ0]
+    · rw [hfφ]; simp only [AddMonoidHom.inl_apply, hφ0, mul_zero, add_zero]
     · rw [hfφ, hφ0, zero_add] at hp0
       have h2 : p.2 = 0 := (mul_eq_zero.mp hp0).resolve_left ha0
       ext <;> simp [h2]
@@ -677,7 +679,7 @@ theorem disproved : ¬ At132AbelianCancellationDiscreteInt := by
   rintro ⟨G, H, _, _, _, _, hG, -, hH, -, ⟨F, hF⟩, hne⟩
   apply hne
   let f : G × ℤ →+ ℤ := AddMonoidHom.mk' (fun p => (F p).2) (fun p q => by
-    simp [hF])
+    simp only [hF, Prod.snd_add])
   have hfc : Continuous f := continuous_snd.comp F.continuous
   have hfs : Function.Surjective f := fun n => ⟨F.symm (0, n), by simp [f]⟩
   obtain ⟨Θ, Ψ, hΘ, hΨ, hfΘ, hΨΘ, hΘΨ⟩ := exists_kernel_equiv f hfc hfs
@@ -689,7 +691,8 @@ theorem disproved : ¬ At132AbelianCancellationDiscreteInt := by
   · change Ψ (F.symm ((F (Θ g)).1, 0)) = g
     rw [← hF0 _ (hfΘ g), Homeomorph.symm_apply_apply, hΨΘ]
   · change (F (Θ (Ψ (F.symm (h, 0))))).1 = h
-    have hk : f (F.symm (h, 0)) = 0 := by simp [f]
+    have hk : f (F.symm (h, 0)) = 0 := by simp only [AddMonoidHom.mk'_apply,
+        Homeomorph.apply_symm_apply, f]
     rw [hΘΨ _ hk, Homeomorph.apply_symm_apply]
   · change (F (Θ (g + g'))).1 = (F (Θ g)).1 + (F (Θ g')).1
     rw [map_add, hF]
@@ -918,7 +921,7 @@ theorem sp_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] 
     obtain ⟨hVo, _, ⟨U, hU, rfl⟩, hVU⟩ := hV V hV'
     refine ⟨hVo.preimage e.continuous, U, hU, fun x hx => ?_⟩
     have := hVU hx
-    simpa using this
+    simpa only [mem_preimage, Homeomorph.symm_apply_apply] using this
   · rw [sUnion_image, ← preimage_iUnion₂, ← sUnion_eq_biUnion, hVc, preimage_univ]
   · rintro _ ⟨V, hV', rfl⟩
     refine ((hsf V hV').image (fun V => e ⁻¹' V)).subset ?_
@@ -1225,7 +1228,7 @@ theorem four_pow_add_four_pow_ne (i j k : ℕ) : 4 ^ i + 4 ^ j ≠ 4 ^ k := by
       _ = 4 ^ (i + e + 1) := h
       _ = 4 ^ i * (4 * 4 ^ e) := by ring
   rcases d with _ | d
-  · simp at h'; omega
+  · simp only [pow_zero, Nat.reduceAdd] at h'; omega
   · rw [pow_succ] at h'; omega
 
 /-- The map `n ↦ 4ⁿ` from `ℕ` into the multiplicative group of integers. -/
@@ -1236,7 +1239,8 @@ theorem four_injective : Function.Injective four := by
   intro m n h
   have h' : ((4 ^ m : ℕ) : ℤ) = ((4 ^ n : ℕ) : ℤ) := by
     have := congrArg Multiplicative.toAdd h
-    simpa [four] using this
+    simpa only [Nat.cast_pow, Nat.cast_ofNat, Nat.ofNat_pos, ne_eq, OfNat.ofNat_ne_one,
+        not_false_eq_true, pow_right_inj₀, four, toAdd_ofAdd] using this
   exact Nat.pow_right_injective (by norm_num : 2 ≤ 4) (by exact_mod_cast h')
 
 /-- The ultrafilter `p`: the image of a free ultrafilter on `ℕ` under `n ↦ 4ⁿ`. -/
@@ -1467,7 +1471,7 @@ theorem isHomogeneousSpace_of_homeomorph {X Y : Type*} [TopologicalSpace X] [Top
 /-- A topological group is homogeneous. -/
 theorem isHomogeneousSpace_of_group (M : Type*) [Group M] [TopologicalSpace M]
     [IsTopologicalGroup M] : IsHomogeneousSpace M := fun x y =>
-  ⟨Homeomorph.mulLeft (y * x⁻¹), by simp [Homeomorph.coe_mulLeft]⟩
+  ⟨Homeomorph.mulLeft (y * x⁻¹), by simp only [Homeomorph.coe_mulLeft, inv_mul_cancel_right]⟩
 
 /-- A discrete space is homogeneous. -/
 theorem isHomogeneousSpace_of_discrete (X : Type*) [TopologicalSpace X] [DiscreteTopology X] :
@@ -1537,7 +1541,7 @@ theorem exists_of_locallyFinite {X : Type*} [TopologicalSpace X] [T1Space X] (e 
       constructor
       · intro h
         by_contra hne
-        exact h m (by simp [hne])
+        exact h m (by simp only [ne_eq, hne, ↓reduceIte, mem_singleton_iff])
       · intro h k
         split_ifs with hk
         · exact notMem_empty _
@@ -1569,7 +1573,7 @@ theorem proved : ArhangelskiiTkachenkoGroups1.At142PuncturedGroupClosedSeparable
   · -- `G` is discrete.
     have : DiscreteTopology G := discreteTopology_of_isOpen_singleton_one hiso
     have : Infinite {x : G // x ≠ 1} :=
-      Set.infinite_coe_iff.2 (by simpa using (finite_singleton (1 : G)).infinite_compl)
+      Set.infinite_coe_iff.2 (by simpa only using (finite_singleton (1 : G)).infinite_compl)
     let a := Infinite.natEmbedding {x : G // x ≠ 1}
     refine exists_of_locallyFinite 1 (fun n => (a n).val) (fun n => (a n).property) fun p _ =>
       ⟨{p}, isOpen_discrete _ |>.mem_nhds rfl, Set.Subsingleton.finite ?_⟩
@@ -1590,7 +1594,7 @@ theorem proved : ArhangelskiiTkachenkoGroups1.At142PuncturedGroupClosedSeparable
   have hHc : IsClosed (Hs : Set G) := hHs ▸ isClosed_iInter hVc
   have hgH : g ∉ Hs := fun h => by
     have : g * 1 ∈ ({g}ᶜ : Set G) := hV0 (mul_mem_mul (mem_iInter.1 h 0) (hV1 0))
-    simp at this
+    simp only [mul_one, mem_compl_iff, mem_singleton_iff, not_true_eq_false] at this
   by_cases hHfin : (Hs : Set G).Finite
   · -- The neighbourhood intersection is finite.
     have hU0 : ((Hs : Set G) \ {1})ᶜ ∈ 𝓝 (1 : G) :=
@@ -1600,7 +1604,7 @@ theorem proved : ArhangelskiiTkachenkoGroups1.At142PuncturedGroupClosedSeparable
       fun n => by cases n <;> simp [hU0, hVn]
     have hW1 : ∀ n, (1 : G) ∈ W n := fun n => mem_of_mem_nhds (hWn n)
     have hWsub : ∀ n, W (n + 1) ⊆ W n ∩ V n := fun n x hx =>
-      (hWs n) (by simpa using mul_mem_mul hx (hW1 _))
+      (hWs n) (by simpa only [mul_one] using mul_mem_mul hx (hW1 _))
     have hWanti : Antitone W := antitone_nat_of_succ_le fun n => fun x hx => (hWsub n hx).1
     have hWinter : ∀ x, (∀ n, x ∈ W n) → x = 1 := by
       intro x hx
@@ -1716,7 +1720,7 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 private theorem open_inter (hX : IsPSpace X) {I : Type} {s : Set I} (hc : s.Countable)
     (U : I → Set X) (ho : ∀ i, IsOpen (U i)) : IsOpen (⋂ i ∈ s, U i) := by
   rcases s.eq_empty_or_nonempty with rfl | hn
-  · simp
+  · simp only [mem_empty_iff_false, iInter_of_empty, iInter_univ, isOpen_univ]
   have : Nonempty s := hn.to_subtype
   have : Countable s := hc.to_subtype
   obtain ⟨f, hf⟩ := exists_surjective_nat s
@@ -2064,10 +2068,10 @@ def bounded (I : Type) : Subgroup (Avoid I) where
     refine ⟨m + n, fun i => ?_⟩
     simp only [mul_apply, Nat.cast_add]
     exact (abs_add_le _ _).trans (add_le_add (hm i) (hn i))
-  one_mem' := ⟨0, by simp⟩
+  one_mem' := ⟨0, by simp only [one_apply, abs_zero, CharP.cast_eq_zero, Std.le_refl, implies_true]⟩
   inv_mem' := by
     rintro x ⟨n, hn⟩
-    exact ⟨n, fun i => by simpa using hn i⟩
+    exact ⟨n, fun i => by simpa only [inv_apply, abs_neg] using hn i⟩
 
 /-- The bounded functions are dense in `Avoid I`. -/
 theorem dense_bounded : Dense (bounded I : Set (Avoid I)) := by
@@ -2376,7 +2380,7 @@ variable {X : Type*} [TopologicalSpace X]
 theorem isOpen_biInter_of_isPSpace (hP : IsPSpace X) {ι : Type*} {s : Set ι} (hs : s.Countable)
     {f : ι → Set X} (hf : ∀ i ∈ s, IsOpen (f i)) : IsOpen (⋂ i ∈ s, f i) := by
   rcases s.eq_empty_or_nonempty with rfl | hne
-  · simp
+  · simp only [mem_empty_iff_false, iInter_of_empty, iInter_univ, isOpen_univ]
   obtain ⟨e, rfl⟩ := hs.exists_eq_range hne
   rw [biInter_range]
   exact hP _ fun n ↦ hf _ (mem_range_self n)
@@ -2398,7 +2402,7 @@ theorem exists_openSubgroup_subset (hP : IsPSpace G) {V : Set G} (hV : V ∈ �
     refine ⟨⟨O ∩ O⁻¹, inter_mem (hOo.mem_nhds hO1) (inv_mem_nhds_one G (hOo.mem_nhds hO1))⟩,
       hOo.inter hOo.inv, ?_, ?_⟩
     · rintro x ⟨hx, hx'⟩
-      exact ⟨hx', by simpa using hx⟩
+      exact ⟨hx', by simpa only [Set.mem_inv, inv_inv] using hx⟩
     · rintro x ⟨hx, -⟩ y ⟨hy, -⟩
       exact hmul x (hOV hx) y (hOV hy)
   choose nx hnx using key
@@ -2461,11 +2465,11 @@ theorem exists_split_omega1 : ∃ A : Set Omega1, ¬ A.Countable ∧ ¬ Aᶜ.Cou
   obtain ⟨e⟩ : Nonempty (Omega1 ⊕ Omega1 ≃ Omega1) :=
     Cardinal.eq.1 ((Cardinal.add_def _ _).symm.trans (add_eq_self hinf))
   refine ⟨range (e ∘ Sum.inl), fun h ↦ huncount ?_, fun h ↦ huncount ?_⟩
-  · simpa [preimage_range] using h.preimage (e.injective.comp Sum.inl_injective)
+  · simpa only [preimage_range] using h.preimage (e.injective.comp Sum.inl_injective)
   · have h2 : range (e ∘ Sum.inr) ⊆ (range (e ∘ Sum.inl))ᶜ := by
       rintro _ ⟨b, rfl⟩ ⟨a, ha⟩
       exact Sum.inl_ne_inr (e.injective ha)
-    simpa [preimage_range] using (h.mono h2).preimage (e.injective.comp Sum.inr_injective)
+    simpa only [preimage_range] using (h.mono h2).preimage (e.injective.comp Sum.inr_injective)
 
 /-- A non-discrete `T₁` Lindelöf `P`-group is not extremally disconnected: some open set has a
 closure that is not open. -/
@@ -2493,7 +2497,7 @@ theorem exists_isOpen_not_isOpen_closure [T1Space G] [LindelofSpace G] (hP : IsP
   let D : Omega1 → Subgroup G := fun α ↦ ⨅ (β : Omega1) (_ : β < α), seq β
   have mem_D : ∀ α x, x ∈ D α ↔ ∀ β < α, x ∈ seq β := by
     intro α x
-    simp [D, Subgroup.mem_iInf]
+    simp only [Subgroup.mem_iInf, D]
   have D_open : ∀ α, IsOpen (D α : Set G) := by
     intro α
     have hD : (D α : Set G) = ⋂ β ∈ Iio α, (seq β : Set G) := by
@@ -2534,7 +2538,8 @@ theorem exists_isOpen_not_isOpen_closure [T1Space G] [LindelofSpace G] (hP : IsP
     intro α x k hx hk
     refine ⟨(mem_D α _).2 fun β hβ ↦ (seq β).mul_mem ((mem_D α x).1 hx.1 β hβ) (K_mem hk β),
       fun h ↦ hx.2 ?_⟩
-    simpa using (seq α).mul_mem h ((seq α).inv_mem (K_mem hk α))
+    simpa only [SetLike.mem_coe,
+        mul_inv_cancel_right] using (seq α).mul_mem h ((seq α).inv_mem (K_mem hk α))
   have K_inv : ∀ {k}, k ∈ K → k⁻¹ ∈ K := fun hk ↦ mem_iInter.2 fun α ↦ (seq α).inv_mem (K_mem hk α)
   -- An open set containing `K` contains all but countably many of the `Q α`.
   have hbad : ∀ O : Set G, IsOpen O → K ⊆ O → {α | ¬ Q α ⊆ O}.Countable := by
@@ -2579,11 +2584,11 @@ theorem exists_isOpen_not_isOpen_closure [T1Space G] [LindelofSpace G] (hP : IsP
     obtain ⟨w, hw, k, hk, rfl⟩ := hαW hy
     refine ⟨w, hw, ?_⟩
     have := U_sat (mem_iUnion₂.2 ⟨α, hαA, hy⟩) (K_inv hk)
-    simpa using this
+    simpa only [mul_inv_cancel_right] using this
   have K_sub : K ⊆ closure U := by
     intro k hk
     have := map_mem_closure (continuous_id.mul continuous_const) one_mem fun x hx ↦ U_sat hx hk
-    simpa using this
+    simpa only [Pi.mul_apply, id_eq, one_mul] using this
   obtain ⟨α, hαA, hαU⟩ := exists_good Aᶜ hAc (closure U) hcl K_sub
   obtain ⟨y, hy⟩ := Q_nonempty α
   obtain ⟨z, hzQ, hzU⟩ := mem_closure_iff.1 (hαU hy) (Q α) (Q_open α) hy
@@ -2648,7 +2653,7 @@ theorem disproved : ¬ At445NonDiscreteLindelofPGroupMaximalNoIsolatedStrongerTo
     have h := (continuous_const_mul x).isOpen_preimage _ hx
     convert h using 1
     ext y
-    simp
+    simp only [mem_singleton_iff, preimage_mul_left_singleton, inv_mul_cancel]
   obtain ⟨U, hUo, hU⟩ := exists_isOpen_not_isOpen_closure hP hnd
   obtain ⟨t', hlt, ht'⟩ := exists_lt_forall_not_isOpen_singleton hiso hUo hU
   obtain ⟨x, hx⟩ := hmax t' hlt
@@ -2870,7 +2875,7 @@ theorem countable_of_pairwiseDisjoint [AddCommGroup Z] [Countable Z]
     intro k hk
     have h := congrFun (hi.2.trans hjT'.2.symm) ⟨k, hk⟩
     simp only at h
-    simp [d, h]
+    simp only [Pi.sub_apply, h, sub_self, d]
   set t : ↥(F i) → Z := fun k ↦ d k
   have hgt : ∀ k : ↥(F i), g t k = d k :=
     hg t ⟨d, H.sub_mem (x i).property (x j).property, fun _ ↦ rfl⟩
@@ -2878,7 +2883,7 @@ theorem countable_of_pairwiseDisjoint [AddCommGroup Z] [Countable Z]
   have hyi : y ∈ i := (hxF i hi𝒰).2 y fun k hk ↦ by
     change (x j).val k + g t k = (x i).val k
     rw [hgt ⟨k, hk⟩]
-    simp [d]
+    simp only [Pi.sub_apply, add_sub_cancel, d]
   have hyj : y ∈ j := (hxF j hj𝒰).2 y fun k hk ↦ by
     change (x j).val k + g t k = (x j).val k
     suffices g t k = 0 by rw [this, add_zero]
@@ -2971,7 +2976,7 @@ theorem disproved : ¬At326OpenHomParaLocallyCompactKernelLocallyPerfect := by
     · rintro ⟨hp, hpc⟩
       refine ⟨⟨p, hp⟩, ?_, rfl⟩
       simp only [mem_preimage, mem_singleton_iff, Subtype.mk.injEq, sum_apply]
-      simp [hpc]
+      simp only [hpc, toAdd_ofAdd, add_zero]
   rw [e] at hK
   exact hK
 
@@ -3086,7 +3091,7 @@ theorem isOpen_biInter_of_isPSpace {X ι : Type*} [TopologicalSpace X] (hP : IsP
     {r : Set ι} (hr : r.Countable) {f : ι → Set X} (hf : ∀ i ∈ r, IsOpen (f i)) :
     IsOpen (⋂ i ∈ r, f i) := by
   rcases r.eq_empty_or_nonempty with rfl | hne
-  · simp
+  · simp only [mem_empty_iff_false, iInter_of_empty, iInter_univ, isOpen_univ]
   obtain ⟨g, rfl⟩ := hr.exists_eq_range hne
   rw [biInter_range]
   exact hP _ fun n ↦ hf _ (mem_range_self n)
@@ -3102,7 +3107,7 @@ theorem exists_open_disjoint_translate [T2Space G] {x : G} (hx : x ≠ 1) :
     ∃ V : Set G, IsOpen V ∧ (1 : G) ∈ V ∧ ∀ v ∈ V, x * v ∉ V := by
   obtain ⟨A, B, hA, hB, hxA, h1B, hAB⟩ := t2_separation hx
   refine ⟨B ∩ (x * ·) ⁻¹' A, hB.inter (hA.preimage (continuous_mul_left' hG x)),
-    ⟨h1B, by simpa using hxA⟩, fun v hv h ↦ ?_⟩
+    ⟨h1B, by simpa only [mem_preimage, mul_one] using hxA⟩, fun v hv h ↦ ?_⟩
   exact Set.disjoint_left.1 hAB hv.2 h.1
 
 /-- For every `x ≠ 1` there is an open neighbourhood `W` of `1` such that `x * (a * b) ≠ 1`
@@ -3133,7 +3138,7 @@ theorem exists_inv_subset [T2Space G] [LindelofSpace G] (hP : IsPSpace G) {U : S
   by_contra hwU
   obtain ⟨x, hxr, hx⟩ := mem_iUnion₂.1 (hcover hwU)
   apply hW x _ hx w (mem_iInter₂.1 hw x hxr)
-  simp [mul_assoc]
+  simp only [mul_assoc, inv_mul_cancel, mul_one, mul_inv_cancel]
 
 /-- **Sanchis–Tkachenko.** A Hausdorff paratopological group that is a Lindelöf `P`-space is a
 topological group. -/
@@ -3141,13 +3146,14 @@ theorem isTopologicalGroup [T2Space G] [LindelofSpace G] (hP : IsPSpace G) :
     IsTopologicalGroup G := by
   have : ContinuousMul G := ⟨hG⟩
   have hleft : ∀ x₀ : G, 𝓝 x₀ = map (fun x ↦ x₀ * x) (𝓝 1) := fun x₀ ↦ by
-    simpa using ((Homeomorph.mulLeft x₀).map_nhds_eq 1).symm
+    simpa only [Homeomorph.coe_mulLeft, mul_one] using ((Homeomorph.mulLeft x₀).map_nhds_eq 1).symm
   have hright : ∀ x₀ : G, 𝓝 x₀ = map (fun x ↦ x * x₀) (𝓝 1) := fun x₀ ↦ by
-    simpa using ((Homeomorph.mulRight x₀).map_nhds_eq 1).symm
+    simpa only [Homeomorph.coe_mulRight,
+        one_mul] using ((Homeomorph.mulRight x₀).map_nhds_eq 1).symm
   refine IsTopologicalGroup.of_nhds_one' ?_ ?_ hleft hright
   · rw [← nhds_prod_eq]
     change Tendsto (fun p : G × G ↦ p.1 * p.2) _ _
-    simpa using hG.tendsto ((1 : G), (1 : G))
+    simpa only [mul_one] using hG.tendsto ((1 : G), (1 : G))
   · intro U hU
     obtain ⟨W, hW, hWU⟩ := exists_inv_subset hG hP hU
     exact mem_map.2 (mem_of_superset hW fun w hw ↦ hWU w hw)
@@ -3213,7 +3219,7 @@ private theorem locCompact_smallBounds {I : Type} [Infinite I] {S : Set (I → �
     let j : B := ⟨V, hV⟩
     have hclose : IsCompact (closure (u j)) :=
       hC.of_isClosed_subset isClosed_closure (closure_minimal hsub hC.isClosed)
-    exact ⟨j, by simpa [K, hclose] using (subset_closure hw : x ∈ closure (u j))⟩
+    exact ⟨j, by simpa only [hclose, ↓reduceIte, K] using (subset_closure hw : x ∈ closure (u j))⟩
   choose b hb using fun (j : B) (i : I) => (hc j).bddAbove_image
     (f := fun x : S => |x.val i|) ((continuous_apply i).comp continuous_subtypeVal).abs.continuousOn
   apply smallBounds_of_index hsize b
@@ -3247,7 +3253,7 @@ private theorem smallBounds_proper {I : Type} [Infinite I] {A : Set (I → ℝ)}
     zero_mem' := ⟨[], fun i => by simp [bound]⟩
     neg_mem' := by
       rintro x ⟨w, hw⟩
-      exact ⟨w, by simpa using hw⟩
+      exact ⟨w, by simpa only [Pi.neg_apply, abs_neg] using hw⟩
     add_mem' := by
       rintro x y ⟨s, hs⟩ ⟨t, ht⟩
       refine ⟨s ++ t, fun i => ?_⟩
@@ -3261,7 +3267,7 @@ private theorem smallBounds_proper {I : Type} [Infinite I] {A : Set (I → ℝ)}
     rintro ⟨w, hw⟩
     let i := e.symm w
     have he : e i = w := e.apply_symm_apply _
-    have hnon : 0 ≤ g i := by dsimp [g]; positivity
+    have hnon : 0 ≤ g i := by dsimp only [g]; positivity
     have hh := hw i
     rw [abs_of_nonneg hnon] at hh
     simp only [g, he] at hh
@@ -3437,7 +3443,8 @@ private def part {I : Type} (m : S I ↪ I) (v : S I) (b : Bool) : S I := by
   have hv : v.val i = 0 := by
     by_contra hzero
     exact hn (Or.inr hzero)
-  simp [a, hv, hne] at hi
+  simp only [ne_eq, mem_ofPred_eq, hv, neg_zero, ite_self, max_self, hne, ↓reduceIte, sub_self,
+      not_true_eq_false, a] at hi
 
 private theorem neg_part {I : Type} (m : S I ↪ I) (v : S I) (b : Bool) (i : I) :
     (part m v b).val i < 0 ↔ i = m v := by
@@ -3447,7 +3454,7 @@ private theorem neg_part {I : Type} (m : S I ↪ I) (v : S I) (b : Bool) (i : I)
     cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;>
       rw [sub_neg, max_lt_iff] <;> constructor <;>
       linarith [le_abs_self (v.val (m v)), neg_le_abs (v.val (m v)), abs_nonneg (v.val (m v))]
-  · simp [part, h, not_lt_of_ge (le_max_right _ (0 : ℝ))]
+  · simp only [ne_eq, part, h, ↓reduceIte, sub_zero, not_lt_of_ge (le_max_right _ (0 : ℝ))]
 
 private def pieces {I : Type} (m : S I ↪ I) : Set (S I) :=
   {x | ∃ v b, part m v b = x}
@@ -3515,7 +3522,7 @@ theorem continuum_eq_alephOne_of_generators
     have hs : {j | f j ≠ 0} ⊆ {i} := fun j hj => by
       change j = i
       by_contra hne
-      simp [f, hne] at hj
+      simp only [ne_eq, ite_eq_right_iff, not_imp, mem_ofPred_eq, hne, false_and, f] at hj
     have hv := hgen (K.toAddSubgroup.comap ev) (fun a ha =>
       Subfield.subset_closure (mem_range_self (⟨a, ha⟩ : A))) ⟨f, (countable_singleton i).mono hs⟩
     change f i ∈ K at hv
@@ -3605,7 +3612,7 @@ theorem necessary (h : At468SigmaProductRealsOmegaOneLocallyCompactGeneratingSub
   let H : AddSubgroup (I → ℝ) := {
     carrier := {x | ∃ w, ∀ n, |x (e n)| ≤ B w n}
     zero_mem' := ⟨[], by simp [B]⟩
-    neg_mem' := by rintro x ⟨w, hw⟩; exact ⟨w, by simpa using hw⟩
+    neg_mem' := by rintro x ⟨w, hw⟩; exact ⟨w, by simpa only [Pi.neg_apply, abs_neg] using hw⟩
     add_mem' := by
       rintro x y ⟨u, hu⟩ ⟨v, hv⟩
       refine ⟨u ++ v, fun n ↦ ?_⟩
@@ -3620,7 +3627,7 @@ theorem necessary (h : At468SigmaProductRealsOmegaOneLocallyCompactGeneratingSub
   refine ⟨bound, fun g ↦ ?_⟩
   let x (i : I) := if h : ∃ n, e n = i then (g h.choose : ℝ) else 0
   have hx (n : ℕ) : x (e n) = g n := by
-    simp [x]
+    simp only [EmbeddingLike.apply_eq_iff_eq, exists_eq, ↓reduceDIte, Classical.choose_eq, x]
   have count : {i | x i ≠ 0}.Countable := (countable_range e).mono (by
     intro i hi
     by_contra hn
@@ -3866,7 +3873,7 @@ theorem not_injective_S {H : Type} [Group H] [TopologicalSpace H] [IsTopological
     have hO : φ ⁻¹' {f ⟨central, hc⟩}ᶜ ∈ 𝓝 ((1 : S), (1 : S)) :=
       hφ.continuousAt.preimage_mem_nhds (isOpen_compl_singleton.mem_nhds h1)
     have hb1 : (𝓝 (1 : RavskyGroup)).HasBasis (fun _ => True) tail := by
-      simpa using hasTailBasis 1
+      simpa only [one_mul, image_id'] using hasTailBasis 1
     have hbS : (𝓝 (1 : S)).HasBasis (fun _ => True) (fun n => Subtype.val ⁻¹' tail n) := by
       rw [nhds_subtype]; exact hb1.comap _
     rw [nhds_prod_eq] at hO
@@ -3980,7 +3987,7 @@ theorem homeomorph_isTopologicalGroup_false {I G : Type*} [Nonempty I] [Group G]
       rintro (k | k) hk
       · exact hx k (Or.inl hk)
       · exact hy k (Or.inr hk))
-    simpa using this
+    simpa only [Sum.elim_inl, Sum.elim_inr] using this
   have hE : ∀ i, ∃ E : Set I, E.Countable ∧ ∀ x x' : I → ℝₗ, (∀ j ∈ E, x j = x' j) →
       n x i = n x' i := by
     intro i
@@ -4016,8 +4023,9 @@ theorem homeomorph_isTopologicalGroup_false {I G : Type*} [Nonempty I] [Group G]
     by_cases h : i ∈ A
     · simp only [s, h, dite_true]; exact continuous_apply _
     · simp only [s, h, dite_false]; exact continuous_const
-  have hps : ∀ y, p (s y) = y := fun y => funext fun a => by simp [p, s, a.prop]
-  have hsp : ∀ x, ∀ j ∈ A, s (p x) j = x j := fun x j hj => by simp [p, s, hj]
+  have hps : ∀ y, p (s y) = y := fun y => funext fun a => by simp only [a.prop, ↓reduceDIte,
+      Subtype.coe_eta, p, s]
+  have hsp : ∀ x, ∀ j ∈ A, s (p x) j = x j := fun x j hj => by simp only [hj, ↓reduceDIte, s, p]
   have hpm : ∀ x x' y y', p x = p x' → p y = p y' → p (m x y) = p (m x' y') := by
     intro x x' y y' hx hy
     funext a
@@ -4041,16 +4049,17 @@ theorem homeomorph_isTopologicalGroup_false {I G : Type*} [Nonempty I] [Group G]
       rw [← hps a, ← hps b, ← hps c]
       calc mul (mul (p (s a)) (p (s b))) (p (s c)) = p (m (m (s a) (s b)) (s c)) := by
             rw [hmulp, hmulp]
-        _ = p (m (s a) (m (s b) (s c))) := by simp [m, mul_assoc]
+        _ = p (m (s a) (m (s b) (s c))) := by simp only [Homeomorph.apply_symm_apply, mul_assoc, m]
         _ = _ := by rw [hmulp, hmulp]
     · intro a
       rw [← hps a]
       calc mul (p (e.symm 1)) (p (s a)) = p (m (e.symm 1) (s a)) := by rw [hmulp]
-        _ = p (s a) := by simp [m]
+        _ = p (s a) := by simp only [Homeomorph.apply_symm_apply, one_mul,
+            Homeomorph.symm_apply_apply, m]
     · intro a
       rw [← hps a]
       calc mul (inv (p (s a))) (p (s a)) = p (m (n (s a)) (s a)) := by rw [hmulp, hinvp]
-        _ = p (e.symm 1) := by simp [m, n]
+        _ = p (e.symm 1) := by simp only [Homeomorph.apply_symm_apply, inv_mul_cancel, m, n]
   -- the diagonal copy of `ℝₗ`
   have hemb : Topology.IsEmbedding (fun t : ℝₗ => fun _ : A => t) :=
     Function.LeftInverse.isEmbedding (f := fun y : A → ℝₗ => y ⟨i₀, hi₀⟩) (fun _ => rfl)
@@ -4276,7 +4285,7 @@ theorem one_le_dist_single {i j : ℝ} (hij : i ≠ j) :
   have h := lp.norm_apply_le_norm ENNReal.top_ne_zero
     ((lp.single ∞ i (1 : ℝ) : LInfty) - lp.single ∞ j 1) i
   rw [lp.coeFn_sub, Pi.sub_apply, lp.single_apply_self, lp.single_apply_ne ∞ j _ hij] at h
-  simpa using h
+  simpa only [ge_iff_le, sub_zero, norm_one] using h
 
 /-- `ℓ^∞(ℝ)` is not separable. -/
 theorem not_separableSpace_lInfty : ¬ SeparableSpace LInfty := by
@@ -4289,7 +4298,7 @@ theorem not_separableSpace_lInfty : ¬ SeparableSpace LInfty := by
     refine Metric.ball_disjoint_ball ?_
     have := one_le_dist_single hij
     linarith
-  exact Cardinal.not_countable_real (by simpa using hc)
+  exact Cardinal.not_countable_real (by simpa only using hc)
 
 /-- The witness group: `ℓ^∞(ℝ)` written multiplicatively. -/
 abbrev G : Type := Multiplicative LInfty
@@ -4399,7 +4408,7 @@ private theorem tendsto_clamp {I : Type} (x : I → ℝ) :
   apply tendsto_const_nhds.congr'
   filter_upwards [eventually_ge_atTop m] with n hn
   have h := abs_le.mp (hm.trans (Nat.cast_le.mpr hn))
-  simp [clamp, min_eq_left h.2, max_eq_right h.1]
+  simp only [clamp, min_eq_left h.2, max_eq_right h.1]
 
 /-- A continuous real function on any power of the real line depends on countably many
 coordinates, including at unbounded elements of the product. -/

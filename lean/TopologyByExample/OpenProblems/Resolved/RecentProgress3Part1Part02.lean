@@ -119,7 +119,7 @@ noncomputable def price (U : Set G) (x : G) :=
   sInf (offers U x)
 
 private theorem offers_nonempty (hU : 1 ∈ U) (x : G) : (offers U x).Nonempty :=
-  ⟨_, 0, by simpa, rfl⟩
+  ⟨_, 0, by simpa only [nonpos_iff_eq_zero, forall_eq, pow_zero], rfl⟩
 
 private theorem offers_nonneg (U : Set G) (x : G) : 0 ∈ lowerBounds (offers U x) := by
   rintro _ ⟨n, _, rfl⟩
@@ -143,7 +143,7 @@ theorem le (x : G) (n : ℕ) (h : ∀ j ≤ n, x ^ j ∈ U) :
 theorem pow_mem (hU : 1 ∈ U) (x : G) (j : ℕ) (h : j * price U x < 1) :
     x ^ j ∈ U := by
   by_cases hj : j = 0
-  · simpa [hj]
+  · simpa only [hj, pow_zero]
   have hp : 0 < (j : ℝ) := by positivity
   obtain ⟨_, ⟨n, hn, rfl⟩, ht⟩ := exists_lt_of_csInf_lt (offers_nonempty hU x)
     ((lt_div_iff₀' hp).mpr h)
@@ -160,7 +160,8 @@ theorem exists_compact_power_subset [T2Space G] [LocallyCompactSpace G] (n : ℕ
     induction n generalizing A with
     | zero =>
       refine ⟨univ, univ_mem, ?_⟩
-      simpa using (singleton_subset_iff.mpr (mem_of_mem_nhds ha))
+      simpa only [pow_zero, one_subset,
+          singleton_subset_iff] using (singleton_subset_iff.mpr (mem_of_mem_nhds ha))
     | succ n ih =>
       obtain ⟨D, ho, hd, hl⟩ := exists_open_nhds_one_mul_subset ha
       obtain ⟨B, hb, he⟩ := ih (ho.mem_nhds hd)
@@ -249,7 +250,7 @@ variable {G : Type} [Group G] [TopologicalSpace G] {L : EscapeLength G} {u : Fil
 theorem conj_bound (L : EscapeLength G) (g : G) :
     ∃ C : ℝ, 0 < C ∧ ∀ x, L (g⁻¹ * x * g) ≤ C * L x := by
   obtain ⟨C, hc, h⟩ := L.conj {g⁻¹} isCompact_singleton
-  exact ⟨C, hc, fun x => by simpa using h g⁻¹ rfl x⟩
+  exact ⟨C, hc, fun x => by simpa only [inv_inv] using h g⁻¹ rfl x⟩
 
 /-- Change variables by conjugation on paths. -/
 def twist (g : G) (p : Path L u) : Path L u where
@@ -324,7 +325,7 @@ def representation (L : EscapeLength G) (u : Filter G) :
     intro p
     change value (act L u (g * h) F) p = value (act L u g (act L u h F)) p
     rw [value_act, value_act, value_act]
-    exact value_congr F (Eventually.of_forall fun i => by simp [twist, mul_assoc])
+    exact value_congr F (Eventually.of_forall fun i => by simp only [twist, mul_inv_rev, mul_assoc])
 
 theorem value_representation (g : G) (F : dual L u) (p : Path L u) :
     value (representation L u g F) p = value F (twist g p) := value_act g F p
@@ -333,7 +334,7 @@ theorem path_small (hu : u ≤ 𝓝 (1 : G)) (p : Path L u) :
     Tendsto (fun i => L (p.val i)) u (𝓝 0) := by
   have h : Tendsto L.val u (𝓝 0) := L.one ▸ (L.continuous.tendsto 1).mono_left hu
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le'
-    tendsto_const_nhds (by simpa using h.const_mul p.radius)
+    tendsto_const_nhds (by simpa only [mul_zero] using h.const_mul p.radius)
     (Eventually.of_forall fun i => L.nonneg _) p.bound
 
 private theorem norm_change (hu : u ≤ 𝓝 (1 : G)) {C r : ℝ} (hc : 0 < C) (hr : 0 < r)
@@ -350,7 +351,7 @@ private theorem norm_change (hu : u ≤ 𝓝 (1 : G)) {C r : ℝ} (hc : 0 < C) (
   by_cases he : g = 1
   · subst g
     have ht : value F (twist (1 : G) p) = value F p :=
-      value_congr F (Eventually.of_forall fun i => by simp [twist])
+      value_congr F (Eventually.of_forall fun i => by simp only [twist, inv_one, one_mul, mul_one])
     rw [ht, sub_self, norm_zero]
     exact mul_nonneg p.pos.le (mul_nonneg hp (norm_nonneg _))
   let q : Path L u :=
@@ -364,7 +365,7 @@ private theorem norm_change (hu : u ≤ 𝓝 (1 : G)) {C r : ℝ} (hc : 0 < C) (
         rw [mul_assoc (C * L g)]
         exact e.trans (mul_le_mul_of_nonneg_left hi hp) }
   have eq := value_mul F q p (twist g p) (Eventually.of_forall fun i => by
-    simp [q, twist])
+    simp only [twist, inv_mul_cancel_right, q])
   rw [eq, add_sub_cancel_right]
   refine (value_bound F q).trans_eq ?_
   change C * L g * p.radius * ‖F‖ = _
@@ -378,11 +379,12 @@ private theorem continuous_of_bound [IsTopologicalGroup G] {D : Type} [NormedRin
   have atOne : Tendsto f (𝓝 1) (𝓝 1) := by
     apply tendsto_iff_norm_sub_tendsto_zero.mpr
     exact squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) h
-      (by simpa using hL.const_mul C)
+      (by simpa only [mul_zero] using hL.const_mul C)
   rw [continuous_iff_continuousAt]
   intro g
   have t : Tendsto (fun x => g⁻¹ * x) (𝓝 g) (𝓝 1) := by
-    simpa [Pi.mul_def] using ((continuous_const (y := g⁻¹)).mul continuous_id).tendsto g
+    simpa only [Pi.mul_def, id_eq, Pi.mul_apply,
+        inv_mul_cancel] using ((continuous_const (y := g⁻¹)).mul continuous_id).tendsto g
   have ht := (tendsto_const_nhds (x := f g)).mul (atOne.comp t)
   simp only [Function.comp_def, ← map_mul, mul_inv_cancel_left] at ht
   simpa only [ContinuousAt, mul_one] using ht
@@ -682,7 +684,7 @@ private theorem eigenbasis {T : E →ₗ[ℂ] E}
     change ⟪v, w⟫_ℂ = 0
     by_contra h
     rw [mem_eigenspace_iff] at hv hw
-    have he := scalar v (by rintro rfl; simp at h) hv
+    have he := scalar v (by rintro rfl; simp only [inner_zero_left, not_true_eq_false] at h) hv
     have h' := ht v w
     rw [hv, hw, inner_smul_left, inner_smul_right, ← mul_assoc] at h'
     have h'' : conj μ * ν = 1 := mul_right_cancel₀ h (h'.trans (one_mul _).symm)
@@ -760,7 +762,8 @@ private theorem perm_conj (x : unitaryGroup ι ℂ) {d : ι → ℂ}
   unfold Equiv.Perm.permMatrix
   rw [PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv]
   ext i j
-  simp [Matrix.diagonal_apply, show (Equiv.symm σ⁻¹) j = σ j from rfl]
+  simp only [submatrix_apply, id_eq, show (Equiv.symm σ⁻¹) j = σ j from rfl, diagonal_apply,
+      EmbeddingLike.apply_eq_iff_eq]
 
 private theorem inverse_diagonal (x : unitaryGroup ι ℂ) {d : ι → ℂ}
     (hd : x.val = Matrix.diagonal d) :
@@ -777,7 +780,7 @@ private theorem norm_one_diagonal (x : unitaryGroup ι ℂ) {d : ι → ℂ}
     (hd : x.val = Matrix.diagonal d) (i : ι) : conj (d i) * d i = 1 := by
   have h : (x⁻¹).val * x.val = 1 := by rw [← Submonoid.coe_mul, inv_mul_cancel, Submonoid.coe_one]
   rw [inverse_diagonal x hd, hd, Matrix.diagonal_mul_diagonal] at h
-  simpa using congrArg (fun A : Matrix ι ι ℂ => A i i) h
+  simpa only [diagonal_apply_eq, one_apply_eq] using congrArg (fun A : Matrix ι ι ℂ => A i i) h
 
 private theorem shift (x : unitaryGroup ι ℂ) {d : ι → ℂ}
     (hd : x.val = Matrix.diagonal d) (N : Subgroup (unitaryGroup ι ℂ)) (hn : N.Normal)
@@ -824,7 +827,7 @@ private theorem compress (x : unitaryGroup ι ℂ) {d : ι → ℂ}
     rw [he j hj]
     by_cases hji : j = i
     · subst j
-      simpa [hi] using hbi
+      simpa only [hi, ↓reduceIte, Finset.mem_insert, or_false] using hbi
     · simp only [hbj j hji hj, mul_ite, one_mul, Finset.mem_insert, hji, false_or]
 
 private def torus (l : ι) : Subgroup (unitaryGroup ι ℂ) where
@@ -861,7 +864,8 @@ private theorem torus_closed (l : ι) : IsClosed (torus l : Set (unitaryGroup ι
     ext u
     constructor
     · rintro ⟨d, hd, he⟩
-      simpa [hd] using he
+      simpa only [ne_eq, mem_inter_iff, mem_ofPred_eq, hd, diag_diagonal, diagonal_apply_eq,
+          true_and] using he
     · rintro ⟨hu, he⟩
       exact ⟨_, hu, he⟩
   rw [he]
@@ -922,12 +926,14 @@ private theorem pad_separates (u : unitaryGroup ι ℂ)
   obtain ⟨d, hd, he⟩ := hu
   change Matrix.fromBlocks u.val 0 0 (1 : Matrix Bool Bool ℂ) = Matrix.diagonal d at hd
   have h1 : d (.inr false) = 1 := by
-    simpa using congrArg (fun M => M (.inr false) (.inr false)) hd.symm
+    simpa only [diagonal_apply_eq, fromBlocks_apply₂₂,
+        one_apply_eq] using congrArg (fun M => M (.inr false) (.inr false)) hd.symm
   apply Subtype.ext
   ext i j
   have h := congrArg (fun M => M (.inl i) (.inl j)) hd
   have hi := (he (.inl i) (.inr false) (by simp) (by simp)).trans h1
-  simpa [Matrix.diagonal_apply, Matrix.one_apply, hi] using h
+  simpa only [OneMemClass.coe_one, Matrix.one_apply, fromBlocks_apply₁₁, diagonal_apply,
+      Sum.inl.injEq, hi] using h
 
 /-- Every countably compact Hausdorff group is a closed subgroup of
 a countably compact totally minimal group. -/
@@ -1172,7 +1178,7 @@ theorem exists_extends_forall_mem (hmono : ∀ α β : ℕ → ℕ, (∀ n, α n
   choose f hf hzf using hex
   let g : ℕ → ℕ := fun i ↦
     if i < m then h i else max (h i) ((Finset.range (i + 1)).sup fun k ↦ f k i)
-  refine ⟨g, extends_pre_iff.2 fun i hi ↦ by simp [g, hi],
+  refine ⟨g, extends_pre_iff.2 fun i hi ↦ by simp only [hi, ↓reduceIte, g],
     fun n hmn ↦ hmono _ _ (fun i ↦ ?_) (hzf n)⟩
   simp only [g]
   split_ifs with hi
@@ -1204,7 +1210,7 @@ theorem closure_subset_bigC (hA : ∀ α, IsCompact (A α) ∧ ∀ p ∈ A α, p
   obtain ⟨g, hg, hsg⟩ := exists_extends_forall_mem hmono (fun n ↦ s (n - m)) hz m
   have hsub : range s ⊆ A g := by
     rintro _ ⟨j, rfl⟩
-    simpa using hsg (j + m) (Nat.le_add_left m j)
+    simpa only [add_tsub_cancel_right] using hsg (j + m) (Nat.le_add_left m j)
   exact ((hA g).1.isClosed.closure_subset_iff.2 hsub).trans (subset_bigK hg)
 
 end Enlarge
@@ -1720,7 +1726,7 @@ theorem exists_gDense_succ {D : Set OmegaOne} {r : OmegaOne → Bool} (hD : D.Co
   obtain ⟨s, hs0, hs⟩ := exists_seq_of_step _ _ (D, r) ⟨hD, Ext.refl D r⟩ hstep
   obtain ⟨Dω, rω, hDω, hext⟩ := exists_ext_of_chain (fun k ↦ (s k).1) (fun k ↦ (s k).2)
     (fun k ↦ (hs k).1.1) (fun k ↦ (hs k).2.1)
-  obtain ⟨x, hxK, hxc⟩ := h Dω rω hDω (by simpa [hs0] using hext 0)
+  obtain ⟨x, hxK, hxc⟩ := h Dω rω hDω (by simpa only [hs0] using hext 0)
   rw [cubeK_pre_eq_iUnion] at hxK
   obtain ⟨k, hk⟩ := mem_iUnion.1 hxK
   have hx : x ∈ cubeK K (pre (Function.update g n k) (n + 1)) ∩
@@ -1738,7 +1744,7 @@ theorem exists_bigAbove_caseC
   have hC' : ∀ H : Finset (OmegaOne × Bool) → ℕ → ℕ, ∃ g : ℕ → ℕ, ∀ p, H p ≤ᶠ[atTop] g := by
     intro H
     obtain ⟨g, hg⟩ := hC (H ∘ e.symm)
-    exact ⟨g, fun p ↦ by simpa using hg (e p)⟩
+    exact ⟨g, fun p ↦ by simpa only [Function.comp_apply, Equiv.symm_apply_apply] using hg (e p)⟩
   -- The tree argument.
   let St := (ℕ → ℕ) × Set OmegaOne × (OmegaOne → Bool)
   have h0 : GDense (cubeK K (pre 0 0)) D₀ r₀ := by
@@ -1770,12 +1776,12 @@ theorem exists_bigAbove_caseC
       Extends f (pre h n) ∧ (K f ∩ cyl D r ∩ box (fstSet p) (sndFun p)).Nonempty := by
     intro p hp n
     have he : Ext D r (D ∪ fstSet p) fun γ ↦ if γ ∈ D then r γ else sndFun p γ :=
-      ⟨subset_union_left, fun γ hγ ↦ by simp [hγ]⟩
+      ⟨subset_union_left, fun γ hγ ↦ by simp only [hγ, ↓reduceIte]⟩
     obtain ⟨x, hxK, hxc⟩ := hG n _ _ (hD.union (fstSet p).countable_toSet) he
     obtain ⟨f, hf, hxf⟩ := mem_iUnion₂.1 hxK
     refine ⟨f, hf, x, ⟨hxf, he.cyl_subset hxc⟩, fun α hα ↦ ?_⟩
     have hαD : α ∉ D := fun h' ↦ absurd (hp α hα) (not_le.2 (hδ α h'))
-    simpa [hαD] using hxc α (Or.inr hα)
+    simpa only [hαD, ↓reduceIte] using hxc α (Or.inr hα)
   choose F hFext hFne using hwit
   let H : Finset (OmegaOne × Bool) → ℕ → ℕ := fun p ↦
     if hp : ∀ α ∈ fstSet p, δ ≤ α then
@@ -2004,9 +2010,9 @@ theorem isTotallyMinimalGroup : IsTotallyMinimalGroup PlaneMotion :=
 /-- The translations form a subgroup of `PlaneMotion`. -/
 def translations : Subgroup PlaneMotion where
   carrier := {g | g.r = 1}
-  mul_mem' {a b} ha hb := by simp_all
+  mul_mem' {a b} ha hb := by simp_all only [mem_ofPred_eq, mul_r, mul_one]
   one_mem' := rfl
-  inv_mem' {a} ha := by simp_all
+  inv_mem' {a} ha := by simp_all only [mem_ofPred_eq, inv_r, inv_one]
 
 /-- The plane motion group `ℂ ⋊ 𝕋` is metabelian. -/
 theorem isMetabelianGroup : RecentProgress3Part1.IsMetabelianGroup PlaneMotion := by
@@ -2029,7 +2035,7 @@ theorem isMetabelianGroup : RecentProgress3Part1.IsMetabelianGroup PlaneMotion :
     change a * b * a⁻¹ * b⁻¹ = 1
     ext <;> simp [ha', hb']
   intro x hx
-  simpa using this hx
+  simpa only [mem_singleton_iff, Subgroup.mem_bot] using this hx
 
 /-- The plane motion group `ℂ ⋊ 𝕋` is solvable. -/
 theorem isSolvableGroup : RecentProgress3Part1.IsSolvableGroup PlaneMotion :=
@@ -2155,7 +2161,8 @@ private abbrev Hilbert := lp (fun _ : ℝ => ℝ) 2
 
 private lemma support_countable (v : Hilbert) : (Function.support fun i => v i).Countable := by
   have h := (lp.memℓp v).summable (by norm_num)
-  simpa [Function.support] using h.countable_support
+  simpa only [Function.support, ne_eq, Real.norm_eq_abs, ENNReal.toReal_ofNat, Real.rpow_ofNat,
+      sq_abs, OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff] using h.countable_support
 
 private lemma reducing_reflection (S : Finset Hilbert) (T : Finset (Hilbert →L[ℝ] Hilbert)) :
     ∃ e : Hilbert ≃ₗᵢ[ℝ] Hilbert, (∀ v ∈ S, e v = v) ∧
@@ -2213,7 +2220,7 @@ private lemma reducing_reflection (S : Finset Hilbert) (T : Finset (Hilbert →L
       rw [orthogonal_closure]
       intro x hx
       exact (mem_orthogonal_singleton_iff_inner_left.mp (hin hx))
-    exact ⟨z, by simp [z, lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)],
+    exact ⟨z, by simp only [lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2), norm_one, z],
       hneg z ho⟩
 
 /-- The operator-norm affine group of the real Hilbert space indexed by the reals admits a
@@ -2309,7 +2316,7 @@ private theorem difference_injective : Injective difference := by
   have he : x.val.val 0 = y.val.val 0 := by
     have eqi := congrFun h i
     change x.val.val i * (x.val.val 0)⁻¹ = y.val.val i * (y.val.val 0)⁻¹ at eqi
-    simpa [hxi, hyi] using eqi
+    simpa only [hxi, one_mul, hyi, inv_inj] using eqi
   apply Subtype.ext
   apply Subtype.ext
   funext j
@@ -2329,7 +2336,7 @@ private def mask (F : Finset ℝ) : group := by
 private def reflect : group :=
   ⟨fun _ ↦ t, by
     change {i : ℝ | t ∉ vertex}.Countable
-    simp [show t ∈ vertex from Or.inr rfl]⟩
+    simp only [show t ∈ vertex from Or.inr rfl, not_true_eq_false, ofPred_false, countable_empty]⟩
 
 private def test (F : Finset ℝ) : derived :=
   ⟨reflect * mask F * reflect⁻¹ * (mask F)⁻¹,
@@ -2801,7 +2808,7 @@ private theorem bounded_limit (u : Ultrafilter G) (f : G → ℂ) (r : ℝ)
       simpa only [Ultrafilter.coe_map, eventually_map, Metric.mem_closedBall, dist_zero_right]
         using hf)
   rw [Ultrafilter.coe_map] at h
-  exact ⟨a, h, by simpa using ha⟩
+  exact ⟨a, h, by simpa only [Metric.mem_closedBall, dist_zero_right] using ha⟩
 
 private theorem separation (u : Ultrafilter G) (hu : (u : Filter G) ≤ 𝓝 (1 : G))
     (hp : ∀ᶠ i in (u : Filter G), 0 < L i)
@@ -2832,7 +2839,7 @@ private theorem separation (u : Ultrafilter G) (hu : (u : Filter G) ≤ 𝓝 (1 
       b w = b x + b y := by
     have zero : Tendsto (fun i => ‖B w i - B x i - B y i‖) (u : Filter G) (𝓝 0) := by
       have hz : Tendsto (fun i => C * x.radius * L (y.val i)) (u : Filter G) (𝓝 0) :=
-        by simpa using (path_small hu y).const_mul (C * x.radius)
+        by simpa only [mul_zero] using (path_small hu y).const_mul (C * x.radius)
       refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hz
       filter_upwards [hw, hp, x.bound] with i hwi hi hxi
       simp only [B, ← sub_div, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hi,
@@ -2852,9 +2859,9 @@ private theorem separation (u : Ultrafilter G) (hu : (u : Filter G) ≤ 𝓝 (1 
       le_div_iff₀ hip, mul_assoc]
     exact (mul_le_mul_of_nonneg_left hi.le hc.le).trans (hf i)
   refine ⟨F, fun eq => ?_⟩
-  have e := value_mul F d q p (Eventually.of_forall fun i => by simp [d])
+  have e := value_mul F d q p (Eventually.of_forall fun i => by simp only [inv_mul_cancel_right, d])
   rw [eq, hF d] at e
-  have eb : b d = 0 := by simpa using e.symm
+  have eb : b d = 0 := by simpa only [add_eq_right] using e.symm
   rw [eb, norm_zero] at hb'
   exact (mul_pos hc hε).not_ge hb'
 
@@ -2948,7 +2955,7 @@ private theorem compact_separate [CompactSpace G] [T2Space G] (hd : Detectors)
   · intro x hx
     obtain ⟨W, hw, _, N, _, hc, hN, hn, h⟩ := hd x (fun e => hx (e.symm ▸ hv))
     exact ⟨(N : Set G)ᶜ, mem_nhdsWithin_of_mem_nhds (hc.isOpen_compl.mem_nhds hN),
-      N, hc, by simp, W, hw, hn, h⟩
+      N, hc, by simp only [compl_compl, Std.le_refl], W, hw, hn, h⟩
 
 private theorem compact_mul {N : Subgroup G} (hc : IsCompact (N : Set G))
     {U : Set G} (ho : IsOpen U) (hn : (N : Set G) ⊆ U) :
@@ -3115,7 +3122,7 @@ private theorem exists_bump {U : Set G} (hn : U ∈ 𝓝 (1 : G)) (d : G → ℝ
       · rintro ⟨y, hy⟩
         exact ⟨_, hy, y, y.property, inv_mul_cancel_right _ _⟩
       · rintro ⟨z, hz, y, hy, rfl⟩
-        exact ⟨⟨y, hy⟩, by simpa [F] using (show r < u z from hz)⟩
+        exact ⟨⟨y, hy⟩, by simpa only [mul_inv_cancel_right, F] using (show r < u z from hz)⟩
     rw [he]
     exact isOpen_interior.mul_left
   · intro x hx
@@ -3172,7 +3179,7 @@ theorem exists_test_vectors (hU : IsCompact U) (hn : U ∈ 𝓝 (1 : G)) (hs : U
       ENNReal.toReal_pos (μ.measure_pos_of_mem_nhds (interior_mem_nhds.mpr hn)).ne' hfin
     apply norm_pos_iff.mp
     rw [show η = _ from rfl, norm_indicatorConstLp (by norm_num) ENNReal.ofNat_ne_top]
-    exact mul_pos (by simp) (Real.rpow_pos_of_pos hp _)
+    exact mul_pos (by simp only [norm_one, zero_lt_one]) (Real.rpow_pos_of_pos hp _)
   let I : Lp ℂ 2 μ := indicatorConstLp 2 (compact_set_pow hU 3).measurableSet
     (compact_set_pow hU 3).measure_lt_top.ne (1 : ℂ)
   have hI : ⇑I =ᵐ[μ] (U ^ 3).indicator (fun _ => (1 : ℂ)) := indicatorConstLp_coeFn
@@ -3220,8 +3227,9 @@ theorem exists_test_vectors (hU : IsCompact U) (hn : U ∈ 𝓝 (1 : G)) (hs : U
         have hzero' : F (g⁻¹ * x) = 0 := by
           by_contra e
           apply h
-          simpa [← pow_succ'] using mul_mem_mul hg (hF _ e)
-        simp [h, hzero, hzero']
+          simpa only [← pow_succ', Nat.reduceAdd, mul_inv_cancel_left] using mul_mem_mul hg (hF _ e)
+        simp only [hzero', hzero, sub_self, norm_zero, h, not_false_eq_true, indicator_of_notMem,
+            mul_zero, Std.le_refl]
       rw [mul_comm (d g)] at hh
       exact hh.trans (mul_le_mul_of_nonneg_right (by linarith [norm_nonneg I]) (hd.nonneg g))
     · have h := norm_sub_le (translation μ g v) v
@@ -3858,7 +3866,7 @@ theorem false_of_closureData [CompactSpace X] [T2Space X] (h𝓕 : IsGood x 𝓕
       obtain ⟨f, hf, hpf⟩ := mem_iUnion₂.1 hK
       rw [extends_pre_iff] at hf
       refine ⟨(fun i ↦ max (f i) (q.1 i), (y₁, y₂)), fun i ↦ (hq i).trans (le_max_right _ _),
-        fun i hi ↦ by simp [hf i hi], fun i ↦ le_max_right _ _,
+        fun i hi ↦ by simp only [hf i hi, max_self], fun i ↦ le_max_right _ _,
         hmono _ _ (fun i ↦ le_max_left _ _) hpf, ⟨h₁.1, h₁.2.1, h₁.2.2⟩,
         ⟨h₂.1, h₂.2.1, h₂.2.2⟩⟩)
   let g : ℕ → ℕ → ℕ := fun n ↦ (s n).1
@@ -4133,7 +4141,7 @@ theorem isSequentiallyCompleteGroup :
   have hz : CauchySeq fun n ↦ (s n).z := by
     refine Metric.cauchySeq_iff.2 fun ε hε ↦ ?_
     obtain ⟨N, hN⟩ := hs {g | ‖g.z‖ < ε} (isOpen_lt (by fun_prop) continuous_const)
-      (by simpa using hε)
+      (by simpa only [mem_ofPred_eq, one_z, norm_zero, gt_iff_lt] using hε)
     refine ⟨N, fun m hm n hn ↦ ?_⟩
     have h := (hN n hn m hm).1
     simp only [mem_ofPred_eq, inv_mul_z, norm_mul, norm_inv, Circle.norm_coe, inv_one,

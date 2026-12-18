@@ -62,12 +62,12 @@ theorem rectangleLink_inter_nonempty {δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η)
     · by_contra! h
       have hij : (j : ℝ) + 2 ≤ i := by exact_mod_cast h
       have hmul := mul_le_mul_of_nonneg_left hij hδ.le
-      dsimp at hxi hxj
+      dsimp only at hxi hxj
       nlinarith [hxi.1, hxj.2]
     · by_contra! h
       have hji : (i : ℝ) + 2 ≤ j := by exact_mod_cast h
       have hmul := mul_le_mul_of_nonneg_left hji hδ.le
-      dsimp at hxi hxj
+      dsimp only at hxi hxj
       nlinarith [hxj.1, hxi.2]
   · rintro ⟨hij, hji⟩
     have hij' : (i : ℝ) ≤ j + 1 := by exact_mod_cast hij
@@ -108,11 +108,11 @@ theorem exists_nearby_rectangle_center (n : ℕ) {δ x : ℝ} (hδ : 0 < δ)
   let t := x / δ + 1 / 2
   have ht : 0 ≤ t := by
     have hx₀ := hx.1
-    dsimp [t]
+    dsimp only [t]
     positivity
   have hupper : t < n + 1 := by
     have h : x / δ ≤ n := (div_le_iff₀ hδ).mpr (by nlinarith [hx.2])
-    dsimp [t]
+    dsimp only [t]
     nlinarith
   have hi : ⌊t⌋₊ < n + 1 := (Nat.floor_lt ht).mpr (by exact_mod_cast hupper)
   refine ⟨⟨⌊t⌋₊, hi⟩, ?_⟩
@@ -120,7 +120,7 @@ theorem exists_nearby_rectangle_center (n : ℕ) {δ x : ℝ} (hδ : 0 < δ)
   have h₂ := Nat.lt_floor_add_one t
   have hmul₁ := mul_le_mul_of_nonneg_left h₁ hδ.le
   have hmul₂ := mul_lt_mul_of_pos_left h₂ hδ
-  have he : δ * t = x + δ / 2 := by dsimp [t]; field_simp
+  have he : δ * t = x + δ / 2 := by dsimp only [t]; field_simp
   apply abs_le.mpr
   constructor <;> dsimp <;> nlinarith
 
@@ -131,7 +131,7 @@ theorem rectangle_subset_support (n : ℕ) {δ η : ℝ} (hδ : 0 < δ) (hη : 0
   obtain ⟨i, hi⟩ := exists_nearby_rectangle_center n hδ hx
   refine mem_iUnion.mpr ⟨i, ?_⟩
   have hi' := abs_le.mp hi
-  exact ⟨⟨by dsimp; linarith [hi'.1], by dsimp; linarith [hi'.2]⟩, hy⟩
+  exact ⟨⟨by dsimp only; linarith [hi'.1], by dsimp only; linarith [hi'.2]⟩, hy⟩
 
 /-- Straight rectangular chains have a finite explicit mesh bound. -/
 theorem rectangleChain_hasMesh (n : ℕ) {δ η : ℝ} (hδ : 0 < δ) (hη : 0 < η) :
@@ -293,7 +293,7 @@ theorem nested_subcontinua_of_metricCrooked {K : Set Y} (C : ℕ → OpenChain Y
   have hnear : (∃ a ∈ A, dist a y < min r s) ∨ ∃ b ∈ B, dist b x < min r s := by
     rcases le_total i j with hij | hji
     · exact hCn.near_endpoint hA hB hAC hBC hAB hij hxA hxi hyB hyj
-    · exact (hCn.near_endpoint hB hA hBC hAC (by simpa [inter_comm] using hAB)
+    · exact (hCn.near_endpoint hB hA hBC hAC (by simpa only [inter_comm] using hAB)
         hji hyB hyj hxA hxi).symm
   rcases hnear with ⟨a, haA, ha⟩ | ⟨b, hbB, hb⟩
   · exact hsball (ha.trans_le (min_le_right r s)) haA
@@ -313,7 +313,7 @@ theorem indecomposable_subcontinuum_of_metricCrooked {K : Set Y} (C : ℕ → Op
   · have hdis : Disjoint A B := disjoint_iff_inter_eq_empty.mpr hempty
     have hsplit := (isPreconnected_iff_subset_of_disjoint_closed.mp hS)
       A B hAcompact.isClosed hBcompact.isClosed (by rw [hunion])
-      (by simp [hempty])
+      (by simp only [hempty, empty_subset, inf_of_le_right])
     exact hsplit.imp (fun h ↦ h.antisymm hAS) (fun h ↦ h.antisymm hBS)
   · rcases nested_subcontinua_of_metricCrooked C hcover hcrooked
       hAcompact hA hBcompact hB (hAS.trans hSK) (hBS.trans hSK) hnonempty with h | h
@@ -364,10 +364,10 @@ theorem CrookedWalk.planeChain_closure_bounds {n : ℕ} (w : CrookedWalk n) (hn 
   have hL₁ : (1 : ℝ) ≤ w.length := by exact_mod_cast w.length_pos hn
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   let δ := 1 / (w.length : ℝ)
-  have hδ : 0 < δ := by dsimp [δ]; positivity
-  have hδL : δ * w.length = 1 := by dsimp [δ]; field_simp
+  have hδ : 0 < δ := by dsimp only [δ]; positivity
+  have hδL : δ * w.length = 1 := by dsimp only [δ]; field_simp
   have hLδ : (w.length : ℝ) * δ = 1 := by nlinarith
-  have hδ₁ : δ ≤ 1 := by dsimp [δ]; exact (div_le_one hL).mpr hL₁
+  have hδ₁ : δ ≤ 1 := by dsimp only [δ]; exact (div_le_one hL).mpr hL₁
   have hi : i.val ≤ w.length := by omega
   have hi' : (i.val : ℝ) ≤ w.length := by exact_mod_cast hi
   change z ∈ closure ((traversalChart w.normalized w.continuous_normalized ε hε.ne') ''
@@ -388,7 +388,7 @@ theorem CrookedWalk.planeChain_closure_bounds {n : ℕ} (w : CrookedWalk n) (hn 
   have hhorizontal' := abs_le.mp hhorizontal
   have hp := w.normalized_mem hn t
   have htbound : -1 ≤ t ∧ t ≤ 2 := by
-    dsimp at ht
+    dsimp only at ht
     constructor <;> nlinarith [ht.1, ht.2, hcenter.1, hcenter.2]
   dsimp only [traversalChart]
   constructor
@@ -500,7 +500,7 @@ theorem exists_crooked_plane_refinement (N : ℕ) (hN : 0 < N) {H ρ : ℝ}
         D.MetricCrooked ρ := by
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   let q := min ((1 / (N : ℝ)) / 16) (ρ / 16)
-  have hq : 0 < q := by dsimp [q]; positivity
+  have hq : 0 < q := by dsimp only [q]; positivity
   have hqN : q ≤ (1 / (N : ℝ)) / 16 := min_le_left _ _
   have hqρ : q ≤ ρ / 16 := min_le_right _ _
   obtain ⟨m, hm⟩ := exists_nat_one_div_lt hq
@@ -508,9 +508,9 @@ theorem exists_crooked_plane_refinement (N : ℕ) (hN : 0 < N) {H ρ : ℝ}
   have hn : 0 < n := Nat.succ_pos m
   have hnsmall : 1 / (n : ℝ) < q := by simpa [n] using hm
   let ε := min H ρ / (4 * (2 + q))
-  have hε : 0 < ε := by dsimp [ε]; positivity
+  have hε : 0 < ε := by dsimp only [ε]; positivity
   have heq : ε * (2 + q) = min H ρ / 4 := by
-    dsimp [ε]
+    dsimp only [ε]
     field_simp
   have hthin : ε * (2 + q) < H := by
     rw [heq]

@@ -275,7 +275,7 @@ theorem exists_antichain_map_of_splitting {α : Type u} [MetricSpace α] [Comple
   have hdiam : VanishingDiam A := by
     intro x
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu
-    · simp
+    · simp only [zero_le, Filter.eventually_atTop, implies_true, exists_const]
     rw [Filter.eventually_atTop]
     refine ⟨1, fun m hm => ?_⟩
     obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
@@ -349,8 +349,8 @@ theorem exists_countable_exceptions_of_splits
     else {x | ¬ P i x}
   have hS : ∀ i, (S i).Countable := fun i => by
     by_cases h : ({x | P i x} : Set X).Countable
-    · simp [S, h]
-    · simpa [S, h] using (hsplit i).resolve_left h
+    · simp only [dite_eq_ite, h, ↓reduceIte, S]
+    · simpa only [dite_eq_ite, h, ↓reduceIte, S] using (hsplit i).resolve_left h
   -- off the countable side, the predicate takes the other value
   have hoff : ∀ i, ∀ x ∉ S i, ∀ y ∉ S i, (P i x ↔ P i y) := fun i x hx y hy => by
     by_cases h : ({x | P i x} : Set X).Countable
@@ -508,9 +508,9 @@ theorem analyticSet_relNbhd {G : Set (α × α)} (hG : AnalyticSet G)
   ext x
   constructor
   · rintro ⟨y, hyC, he⟩
-    exact ⟨(x, y), ⟨by simpa using he, hyC⟩, rfl⟩
+    exact ⟨(x, y), ⟨by simpa only [mem_union, mem_preimage, Prod.swap_prod_mk] using he, hyC⟩, rfl⟩
   · rintro ⟨⟨x', y⟩, ⟨he, hyC⟩, rfl⟩
-    exact ⟨y, hyC, by simpa using he⟩
+    exact ⟨y, hyC, by simpa only [mem_union, mem_preimage, Prod.swap_prod_mk] using he⟩
 
 variable [MeasurableSpace α] [BorelSpace α]
 
@@ -588,7 +588,7 @@ theorem SmallFam.iUnion_of_forall {G : Set (α × α)} {ι : Type*} {Ψ : ℕ �
   rintro φ hφ
   obtain ⟨n, hn⟩ := mem_iUnion.mp hφ
   obtain ⟨i, k, hik⟩ := hcap n φ hn
-  exact ⟨i, Nat.pair n k, by simpa [Nat.unpair_pair] using hik⟩
+  exact ⟨i, Nat.pair n k, by simpa only [Nat.unpair_pair] using hik⟩
 
 /-- **Positivity pigeonhole**: a non-small family covered by countably many pieces has a
 non-small piece. Used to refine positive families by vertex-value and witness-prefix
@@ -666,12 +666,12 @@ theorem SmallFam.union {G : Set (α × α)} {ι : Type*} {Φ₁ Φ₂ : Set (ι 
     simp only [mem_union, mem_iUnion]
     constructor
     · rintro (h | h)
-      · exact ⟨0, by simpa⟩
-      · exact ⟨1, by simpa⟩
+      · exact ⟨0, by simpa only [↓reduceIte]⟩
+      · exact ⟨1, by simpa only [one_ne_zero, ↓reduceIte]⟩
     · rintro ⟨n, hn⟩
       by_cases h : n = 0
-      · exact Or.inl (by simpa [h] using hn)
-      · exact Or.inr (by simpa [h] using hn)
+      · exact Or.inl (by simpa only [h, ↓reduceIte] using hn)
+      · exact Or.inr (by simpa only [h, ↓reduceIte] using hn)
   rw [hcov]
   exact SmallFam.iUnion_of_forall fun n => by
     by_cases h : n = 0 <;> simp [h, h₁, h₂]
@@ -724,7 +724,7 @@ theorem not_smallFam_comb_cross [Countable ι] (hG : AnalyticSet G)
     refine hΦa.inter_measurableSet ?_
     have h : {φ : ι → α | ∀ u, φ u ∉ B} = ⋂ u, (fun φ : ι → α => φ u) ⁻¹' Bᶜ := by
       ext φ
-      simp
+      simp only [mem_ofPred_eq, preimage_compl, mem_iInter, mem_compl_iff, mem_preimage]
     rw [h]
     exact MeasurableSet.iInter fun u => measurable_pi_apply u hBm.compl
   -- Φ' is positive
@@ -890,7 +890,8 @@ theorem isOpen_wordCylinder (w : List Bool) : IsOpen (wordCylinder w) := by
   have h : wordCylinder w =
       ⋂ n ∈ Finset.range w.length, {y : ℕ → Bool | y n = w.getD n false} := by
     ext y
-    simp [mem_wordCylinder_iff]
+    simp only [mem_wordCylinder_iff, List.getD_eq_getElem?_getD, Finset.mem_range, mem_iInter,
+        mem_ofPred_eq]
   rw [h]
   refine isOpen_biInter_finset fun n _ => ?_
   have hpre : {y : ℕ → Bool | y n = w.getD n false} =
@@ -927,7 +928,7 @@ theorem image_prependWord_cylinder (w : List Bool) (x : ℕ → Bool) (n : ℕ) 
       intro i hi
       have h := PiNat.mem_cylinder_iff.mp hz (i + w.length) (by omega)
       rw [prependWord_apply_of_le (by omega)] at h
-      simpa using h
+      simpa only [add_tsub_cancel_right] using h
     · rcases lt_or_ge i w.length with hiw | hiw
       · rw [prependWord_apply_of_lt hiw]
         have h := PiNat.mem_cylinder_iff.mp hz i (by omega)
@@ -952,7 +953,7 @@ def wordOf (x : ℕ → Bool) (n : ℕ) : List Bool := List.ofFn fun i : Fin n =
 theorem getD_wordOf {x : ℕ → Bool} {n i : ℕ} (h : i < n) :
     (wordOf x n).getD i false = x i := by
   rw [List.getD_eq_getElem _ _ (by simpa using h)]
-  simp [wordOf]
+  simp only [wordOf, List.getElem_ofFn]
 
 theorem wordCylinder_wordOf (x : ℕ → Bool) (n : ℕ) :
     wordCylinder (wordOf x n) = PiNat.cylinder x n := by
@@ -989,7 +990,7 @@ def SparseWords (S : Set (List Bool)) : Prop :=
 def wordEnum (n : ℕ) : List Bool := (Encodable.decode (α := List Bool) n).getD []
 
 theorem wordEnum_encode (w : List Bool) : wordEnum (Encodable.encode w) = w := by
-  simp [wordEnum, Encodable.encodek]
+  simp only [wordEnum, Encodable.encodek, Option.getD_some]
 
 /-- Pad a word with `false` up to length `n`. -/
 def padTo (w : List Bool) (n : ℕ) : List Bool := w ++ List.replicate (n - w.length) false
@@ -1186,7 +1187,7 @@ theorem snoc_apply_mk_of_lt {n : ℕ} (u : Fin n → Bool) (i : Bool) {j : ℕ} 
     (hj' : j < n + 1) : (Fin.snoc u i : Fin (n + 1) → Bool) ⟨j, hj'⟩ = u ⟨j, hj⟩ := by
   have h : (⟨j, hj'⟩ : Fin (n + 1)) = Fin.castSucc ⟨j, hj⟩ := by
     ext
-    simp
+    simp only [Fin.castSucc_mk]
   rw [h, Fin.snoc_castSucc]
 
 /-- Coercion-tame access below the last position. -/
@@ -1198,7 +1199,7 @@ theorem snoc_apply_lt {n : ℕ} (u : Fin n → Bool) (i : Bool) (j : Fin (n + 1)
 /-- Coercion-tame access at the last position. -/
 theorem snoc_apply_eq {n : ℕ} (u : Fin n → Bool) (i : Bool) (j : Fin (n + 1))
     (hj : (j : ℕ) = n) : (Fin.snoc u i : Fin (n + 1) → Bool) j = i := by
-  have h : j = Fin.last n := Fin.ext (by simpa using hj)
+  have h : j = Fin.last n := Fin.ext (by simpa only [Fin.val_last] using hj)
   rw [h, Fin.snoc_last]
 
 /-- The level-`n` restriction of an infinite branch. -/
@@ -1281,13 +1282,13 @@ theorem lvlEdgeAt_succ_elim {m n : ℕ} {u v : Fin (n + 1) → Bool}
     exact ⟨heq, hu false u (fun j hj => (hword j hj).1) (fun j hj => (hcross j hj).1),
       hu true v (fun j hj => (hword j hj).2) (fun j hj => (hcross j hj).2)⟩
   · right
-    refine ⟨by omega, htail (Fin.last n) (by simp [Fin.val_last]; omega), by omega, ?_, ?_, ?_⟩
+    refine ⟨by omega, htail (Fin.last n) (by simp only [Fin.val_last]; omega), by omega, ?_, ?_, ?_⟩
     · intro j hjm
-      exact hword (Fin.castSucc j) (by simpa using hjm)
+      exact hword (Fin.castSucc j) (by simpa only [Fin.val_castSucc] using hjm)
     · intro j hjm
-      exact hcross (Fin.castSucc j) (by simpa using hjm)
+      exact hcross (Fin.castSucc j) (by simpa only [Fin.val_castSucc] using hjm)
     · intro j hjm
-      exact htail (Fin.castSucc j) (by simpa using hjm)
+      exact htail (Fin.castSucc j) (by simpa only [Fin.val_castSucc] using hjm)
 
 /-- The `snoc` of a level edge by a common last bit is a level edge. -/
 theorem lvlEdgeAt_snoc {m n : ℕ} {u v : Fin n → Bool} (h : LvlEdgeAt m n u v) (i : Bool) :
@@ -1347,8 +1348,8 @@ theorem gsGraph_oriented {y z : ℕ → Bool} (h : GSGraph canonicalS y z) :
   obtain ⟨s, hs, i, x, hy, hz⟩ := h
   obtain ⟨m, rfl⟩ := hs
   cases i
-  · exact ⟨m, x, Or.inl ⟨hy, by simpa using hz⟩⟩
-  · exact ⟨m, x, Or.inr ⟨hy, by simpa using hz⟩⟩
+  · exact ⟨m, x, Or.inl ⟨hy, by simpa only [Bool.not_false] using hz⟩⟩
+  · exact ⟨m, x, Or.inr ⟨hy, by simpa only [Bool.not_true] using hz⟩⟩
 
 /-! ### Witness words in Baire space -/
 
@@ -1363,7 +1364,7 @@ theorem prepw_apply_of_le {c : List ℕ} {j : ℕ} (h : c.length ≤ j) (w : ℕ
     prepw c w j = w (j - c.length) := ite_eq_right (not_lt.mpr h)
 
 theorem prepw_nil (w : ℕ → ℕ) : prepw [] w = w :=
-  funext fun j => by simp [prepw]
+  funext fun j => by simp only [prepw, List.length_nil, not_lt_zero, ↓reduceIte, tsub_zero]
 
 theorem continuous_prepw (c : List ℕ) : Continuous (prepw c) := by
   refine continuous_pi fun j => ?_
@@ -1387,7 +1388,8 @@ theorem prepw_append_head (c : List ℕ) (w : ℕ → ℕ) :
   · subst h
     rw [prepw_apply_of_lt (by simp), prepw_apply_of_le le_rfl,
       List.getD_append_right _ _ _ _ le_rfl]
-    simp
+    simp only [tsub_self, List.getD_eq_getElem?_getD, List.length_cons, List.length_nil, zero_add,
+        Order.lt_one_iff, getElem?_pos, List.getElem_cons_zero, Option.getD_some]
   · rw [prepw_apply_of_le (by simp; omega), prepw_apply_of_le (by omega)]
     simp only [List.length_append, List.length_singleton]
     congr 1
@@ -1507,7 +1509,7 @@ theorem exists_shrink {G : Set (α × α)} {ι : Type*} [Finite ι] [Nonempty α
   have hΨm : MeasurableSet (Ψ c) := by
     have h : Ψ c = ⋂ u, (fun φ : ι → α => φ u) ⁻¹' O (c u) := by
       ext φ
-      simp [hΨ]
+      simp only [hΨ, mem_ofPred_eq, mem_iInter, mem_preimage]
     rw [h]
     exact MeasurableSet.iInter fun u => measurable_pi_apply u (hOm (c u))
   refine ⟨Φ ∩ Ψ c, inter_subset_left, hana.inter_measurableSet hΨm, hc, ?_⟩
@@ -1588,8 +1590,8 @@ omit [MetricSpace α] [CompleteSpace α] [SecondCountableTopology α] [Measurabl
 theorem combFun_vals (n : ℕ) (φ₀ φ₁ : (Fin n → Bool) → α) (v : Fin (n + 1) → Bool) :
     (∃ i, combFun n φ₀ φ₁ v = φ₀ i) ∨ (∃ i, combFun n φ₀ φ₁ v = φ₁ i) := by
   cases hv : v (Fin.last n)
-  · exact Or.inl ⟨Fin.init v, by simp [combFun, hv]⟩
-  · exact Or.inr ⟨Fin.init v, by simp [combFun, hv]⟩
+  · exact Or.inl ⟨Fin.init v, by simp only [combFun, hv, Bool.false_eq_true, ↓reduceIte]⟩
+  · exact Or.inr ⟨Fin.init v, by simp only [combFun, hv, ↓reduceIte]⟩
 
 omit [MetricSpace α] [CompleteSpace α] [SecondCountableTopology α] [MeasurableSpace α]
   [BorelSpace α] in
@@ -1606,13 +1608,13 @@ theorem continuous_combFun (n : ℕ) :
   · have h : (fun p : ((Fin n → Bool) → α) × ((Fin n → Bool) → α) =>
         combFun n p.1 p.2 v) = fun p => p.1 (Fin.init v) := by
       funext p
-      simp [combFun, hv]
+      simp only [combFun, hv, Bool.false_eq_true, ↓reduceIte]
     rw [h]
     exact (continuous_apply _).comp continuous_fst
   · have h : (fun p : ((Fin n → Bool) → α) × ((Fin n → Bool) → α) =>
         combFun n p.1 p.2 v) = fun p => p.2 (Fin.init v) := by
       funext p
-      simp [combFun, hv]
+      simp only [combFun, hv, ↓reduceIte]
     rw [h]
     exact (continuous_apply _).comp continuous_snd
 
@@ -1701,8 +1703,8 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
         ?_ ?_
       · rintro ψ ⟨φ₀, h₀, φ₁, h₁, -, rfl⟩ v
         cases hv : v (Fin.last n)
-        · exact ⟨φ₀, h₀, by simp [combFun, hv]⟩
-        · exact ⟨φ₁, h₁, by simp [combFun, hv]⟩
+        · exact ⟨φ₀, h₀, by simp only [combFun, hv, Bool.false_eq_true, ↓reduceIte]⟩
+        · exact ⟨φ₁, h₁, by simp only [combFun, hv, ↓reduceIte]⟩
       · rintro ψ ⟨φ₀, h₀, φ₁, h₁, hcr, rfl⟩ m u v hedge
         rcases lvlEdgeAt_succ_elim hedge with ⟨heq, hu, hv⟩ | ⟨hle, hlast, hpar⟩
         · -- the fresh cross pair
@@ -1711,12 +1713,12 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
           have hne : (precw n S.cw (u, v)) = [] := by
             apply precw_of_last_ne
             rw [hu, hv, Fin.snoc_last, Fin.snoc_last]
-            simp
+            simp only [Bool.false_eq_true, not_false_eq_true]
           rw [hne]
           have hval : (combFun n φ₀ φ₁ u, combFun n φ₀ φ₁ v) =
               (φ₀ (cvert m n), φ₁ (cvert m n)) := by
             rw [hu, hv, combFun_snoc, combFun_snoc]
-            simp
+            simp only [Bool.false_eq_true, ↓reduceIte]
           obtain ⟨w, hw⟩ := hrange.symm ▸ hcr
           exact ⟨w, by rw [prepw_nil, hval]; exact hw⟩
         · -- an inherited pair
@@ -1724,8 +1726,8 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
           obtain ⟨w, hw⟩ := S.witness m _ _ hpar (if u (Fin.last n) then φ₁ else φ₀)
             (by
               cases hu : u (Fin.last n)
-              · simpa [hu] using h₀
-              · simpa [hu] using h₁)
+              · simpa only [Bool.false_eq_true, ↓reduceIte] using h₀
+              · simpa only [↓reduceIte] using h₁)
           refine ⟨w, hw.trans ?_⟩
           have hcv : combFun n φ₀ φ₁ v = (if u (Fin.last n) then φ₁ else φ₀) (Fin.init v) := by
             show (if v (Fin.last n) then φ₁ else φ₀) (Fin.init v) = _
@@ -1738,8 +1740,8 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
         (not_smallFam_comb_pairs S.positive _ (combFun_vals n)) ?_ ?_
       · rintro ψ ⟨φ₀, h₀, φ₁, h₁, rfl⟩ v
         cases hv : v (Fin.last n)
-        · exact ⟨φ₀, h₀, by simp [combFun, hv]⟩
-        · exact ⟨φ₁, h₁, by simp [combFun, hv]⟩
+        · exact ⟨φ₀, h₀, by simp only [combFun, hv, Bool.false_eq_true, ↓reduceIte]⟩
+        · exact ⟨φ₁, h₁, by simp only [combFun, hv, ↓reduceIte]⟩
       · rintro ψ ⟨φ₀, h₀, φ₁, h₁, rfl⟩ m u v hedge
         rcases lvlEdgeAt_succ_elim hedge with ⟨heq, -, -⟩ | ⟨hle, hlast, hpar⟩
         · exact absurd ⟨m, heq⟩ hcross
@@ -1747,8 +1749,8 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
           obtain ⟨w, hw⟩ := S.witness m _ _ hpar (if u (Fin.last n) then φ₁ else φ₀)
             (by
               cases hu : u (Fin.last n)
-              · simpa [hu] using h₀
-              · simpa [hu] using h₁)
+              · simpa only [Bool.false_eq_true, ↓reduceIte] using h₀
+              · simpa only [↓reduceIte] using h₁)
           refine ⟨w, hw.trans ?_⟩
           have hcv : combFun n φ₀ φ₁ v = (if u (Fin.last n) then φ₁ else φ₀) (Fin.init v) := by
             show (if v (Fin.last n) then φ₁ else φ₀) (Fin.init v) = _
@@ -1830,7 +1832,7 @@ theorem exists_gsGraph_hom [Nonempty α] (hG : AnalyticSet G) (hg : Continuous g
     intro x n
     funext j
     show x ↑(Fin.castSucc j) = x ↑j
-    simp
+    simp only [Fin.val_castSucc]
   have hstep : ∀ x n, dist (a x n) (a x (n + 1)) ≤ (1 / 2) ^ n := by
     intro x n
     obtain ⟨φ, hφ, heq⟩ := (hspec n).1 (φseq (n + 1)) (hφseq (n + 1)) (restr (n + 1) x)
@@ -1839,12 +1841,12 @@ theorem exists_gsGraph_hom [Nonempty α] (hG : AnalyticSet G) (hg : Continuous g
     exact (S n).close _ (hφseq n) _ hφ _
   have hcauchy : ∀ x, CauchySeq (a x) := fun x =>
     cauchySeq_of_le_geometric (1 / 2) 1 (by norm_num)
-      (fun n => by simpa using hstep x n)
+      (fun n => by simpa only [one_div, inv_pow, one_mul] using hstep x n)
   choose φlim hφlim using fun x => cauchySeq_tendsto_of_complete (hcauchy x)
   have hdlim : ∀ x n, dist (a x n) (φlim x) ≤ (1 / 2) ^ n * 2 := by
     intro x n
     have h := dist_le_of_le_geometric_of_tendsto (1 / 2) 1 (by norm_num)
-      (fun k => by simpa using hstep x k) (hφlim x) n
+      (fun k => by simpa only [one_div, inv_pow, one_mul] using hstep x k) (hφlim x) n
     calc dist (a x n) (φlim x) ≤ 1 * (1 / 2) ^ n / (1 - 1 / 2) := h
       _ = (1 / 2) ^ n * 2 := by ring
   refine ⟨φlim, ?_, ?_⟩
@@ -1890,7 +1892,8 @@ theorem exists_gsGraph_hom [Nonempty α] (hG : AnalyticSet G) (hg : Continuous g
         rw [hy', hz',
           prependWord_apply_of_le (by simp [length_canonicalWord]; omega),
           prependWord_apply_of_le (by simp [length_canonicalWord]; omega)]
-        simp [length_canonicalWord]
+        simp only [List.length_append, length_canonicalWord, List.length_cons, List.length_nil,
+            zero_add]
       -- the witness-word chain
       set c : ℕ → List ℕ := fun n => (S n).cw (restr n y', restr n z') with hc
       have hchain : ∀ n, L₀ ≤ n → c n <+: c (n + 1) := by
@@ -2061,13 +2064,13 @@ def kbEncode (x : List ℕ) : List ℕ∞ := x.map (fun a : ℕ => (a : ℕ∞))
 
 theorem kbEncode_injective : Function.Injective kbEncode := by
   intro x y h
-  have := List.append_inj_left' h (by simp)
+  have := List.append_inj_left' h (by simp only [List.length_cons, List.length_nil, zero_add])
   exact (List.map_injective_iff (f := fun a : ℕ => (a : ℕ∞))).mpr
     (fun _ _ hab => ENat.natCast_inj.mp hab) this
 
 private theorem kbEncode_append (p r : List ℕ) :
     kbEncode (p ++ r) = p.map (fun a : ℕ => (a : ℕ∞)) ++ kbEncode r := by
-  simp [kbEncode]
+  simp only [kbEncode, List.map_append, List.append_assoc]
 
 /-- The Kleene–Brouwer order: proper extensions come first, then leftmost-first differences. -/
 def KBLT (x y : List ℕ) : Prop := kbEncode x < kbEncode y
@@ -2094,7 +2097,7 @@ theorem kbLT_iff (T : tree ℕ) (x y : ↥T) :
 theorem kbEncode_lt_of_properPrefix {x y : List ℕ} (h : ProperPrefix x y) :
     kbEncode y < kbEncode x := by
   obtain ⟨⟨t, rfl⟩, hne⟩ := h
-  have ht : t ≠ [] := by rintro rfl; exact hne (by simp)
+  have ht : t ≠ [] := by rintro rfl; exact hne (by simp only [List.append_nil])
   obtain ⟨a, t', rfl⟩ := List.exists_cons_of_ne_nil ht
   simp only [kbEncode, List.map_append, List.map_cons, List.append_assoc, List.cons_append]
   show List.Lex (· < ·) _ _
@@ -2128,7 +2131,8 @@ private theorem exists_cons_of_kbHead_eq_coe (r : List ℕ) (a : ℕ) (h : kbHea
   cases r with
   | nil => exact absurd h (by simp [kbHead, kbEncode])
   | cons b r' =>
-    have hb : (b : ℕ∞) = a := by simpa [kbHead, kbEncode] using h
+    have hb : (b : ℕ∞) = a := by simpa only [Nat.cast_inj, kbHead, kbEncode, List.map_cons,
+        List.cons_append, List.headD_eq_head?_getD, List.head?_cons, Option.getD_some] using h
     have hba : b = a := ENat.natCast_inj.mp hb
     exact ⟨r', by rw [hba]⟩
 
@@ -2258,7 +2262,7 @@ theorem hasInfiniteBranch_iff_exists_seq (T : tree ℕ) :
     refine ⟨fun i ↦ (f (i + 1)).getD i 0, fun n ↦ ?_⟩
     have heq : List.ofFn (fun i : Fin n ↦ (f (i + 1)).getD i 0) = (f n).take n := by
       refine List.ext_getElem (by simp [hlen n]) fun i h₁ h₂ ↦ ?_
-      have hi : i < n := by simpa using h₁
+      have hi : i < n := by simpa only [List.getD_eq_getElem?_getD, List.length_ofFn] using h₁
       have hi' : i < (f (i + 1)).length := lt_of_lt_of_le (Nat.lt_succ_self i) (hlen (i + 1))
       simp only [List.getElem_ofFn, List.getElem_take, List.getD_eq_getElem?_getD,
         List.getElem?_eq_getElem hi', Option.getD_some]
@@ -2269,7 +2273,8 @@ theorem hasInfiniteBranch_iff_exists_seq (T : tree ℕ) :
     refine ⟨fun n ↦ List.ofFn (fun i : Fin n ↦ z i), hz, fun n ↦ ⟨?_, fun h ↦ ?_⟩⟩
     · simp only [List.ofFn_succ_last]
       exact List.prefix_append _ _
-    · simpa using congrArg List.length h
+    · simpa only [List.length_ofFn, List.ofFn_succ, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+        Fin.val_succ, List.length_cons, Nat.left_eq_add, one_ne_zero] using congrArg List.length h
 
 /-! ## Comparing heights -/
 
@@ -2408,7 +2413,7 @@ private theorem fstList_pairList (s : List ℕ) (y : ℕ → ℕ) : fstList (pai
   List.ext_getElem (by simp [fstList, pairList]) fun i _ _ ↦ by simp [fstList, pairList]
 
 private theorem sndAgrees_pairList (s : List ℕ) (y : ℕ → ℕ) : SndAgrees (pairList s y) y :=
-  fun i _ ↦ by simp [pairList]
+  fun i _ ↦ by simp only [pairList, List.getElem_mapIdx, Nat.unpair_pair]
 
 /-- Pairing with a fixed sequence preserves proper prefixes. -/
 private theorem properPrefix_pairList {s t : List ℕ} (y : ℕ → ℕ) (h : ProperPrefix s t) :
@@ -2419,7 +2424,7 @@ private theorem properPrefix_pairList {s t : List ℕ} (y : ℕ → ℕ) (h : Pr
   have hlen := congrArg List.length heq
   simp only [pairList, List.length_mapIdx, List.length_append] at hlen
   have hr : r = [] := List.eq_nil_of_length_eq_zero (by omega)
-  simp [hr]
+  simp only [hr, List.append_nil]
 
 /-! ## The witness tree -/
 
@@ -2434,7 +2439,7 @@ private theorem witnessNodes_prefix {f : (ℕ → ℕ) → X} {T : X → tree �
   refine ⟨y, fun i hi ↦ ?_, Tree.mem_of_prefix ?_ hmem⟩
   · have := hy i (by simp; omega)
     rwa [List.getElem_append_left hi] at this
-  · simp [fstList]
+  · simp only [fstList, List.map_append, List.map_cons, List.map_nil, List.prefix_append]
 
 /-- The witness tree ("tree of attempts") of `T` along `f`. -/
 private def witnessTree (f : (ℕ → ℕ) → X) (T : X → tree ℕ) : tree ℕ :=
@@ -2457,9 +2462,9 @@ private theorem wellFounded_witnessTree [TopologicalSpace X] {f : (ℕ → ℕ) 
   -- a witness `w n` at every stage `n`
   choose w hw hmem using fun n ↦ mem_witnessTree.mp (hz n)
   have hfst : ∀ n, fstList (List.ofFn fun i : Fin n ↦ z i) = List.ofFn fun i : Fin n ↦ x i :=
-    fun n ↦ by simp [fstList, hx, List.map_ofFn, Function.comp_def]
+    fun n ↦ by simp only [fstList, List.map_ofFn, Function.comp_def, hx]
   have hagree : ∀ n i, i < n → w n i = y i := fun n i hi ↦ by
-    have := hw n i (by simpa using hi)
+    have := hw n i (by simpa only [List.length_ofFn] using hi)
     simp only [List.getElem_ofFn] at this
     exact this.symm
   -- the witnesses converge to `y` in Baire space
@@ -2646,7 +2651,7 @@ theorem isMeagre_of_isMeagre_sections [SecondCountableTopology Y]
   obtain ⟨p₀, hp₀⟩ := hW_ne
   -- A nonempty open box inside W
   obtain ⟨G, H, hG, hH, hxG, hyH, hGH⟩ :=
-    isOpen_prod_iff.mp hW_open p₀.1 p₀.2 (by simpa using hp₀)
+    isOpen_prod_iff.mp hW_open p₀.1 p₀.2 (by simpa only [Prod.mk.eta] using hp₀)
   -- Pick x₁ ∈ G whose section of the symmetric difference is meager
   obtain ⟨x₁, hx₁G, hx₁⟩ :=
     (dense_of_mem_residual (residual_isMeagre_section hM)).inter_open_nonempty G hG ⟨p₀.1, hxG⟩
@@ -2733,7 +2738,7 @@ attribute [local instance] cantorCompleteSpace
 lemma isClosed_cylinder (x : ℕ → Bool) (n : ℕ) : IsClosed (cylinder x n) := by
   have h : cylinder x n = ⋂ i ∈ Finset.range n, {y : ℕ → Bool | y i = x i} := by
     ext y
-    simp [PiNat.mem_cylinder_iff]
+    simp only [mem_cylinder_iff, Finset.mem_range, mem_iInter, mem_ofPred_eq]
   rw [h]
   exact isClosed_biInter fun i _ => isClosed_eq (continuous_apply i) continuous_const
 
@@ -2841,9 +2846,11 @@ def boolLists : ℕ → Finset (List Bool)
   | n + 1 => (boolLists n).biUnion fun l => {false :: l, true :: l}
 
 lemma mem_boolLists_of_length : ∀ {n : ℕ} {l : List Bool}, l.length = n → l ∈ boolLists n
-  | 0, [], _ => by simp [boolLists]
-  | 0, _ :: _, h => by simp at h
-  | _ + 1, [], h => by simp at h
+  | 0, [], _ => by simp only [boolLists, Finset.mem_singleton]
+  | 0, _ :: _, h => by simp only [List.length_cons, Nat.add_eq_zero_iff, List.length_eq_zero_iff,
+      one_ne_zero, and_false] at h
+  | _ + 1, [], h => by simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff,
+      one_ne_zero, and_false] at h
   | n + 1, b :: l', h => by
     have hl' : l' ∈ boolLists n := mem_boolLists_of_length (Nat.succ_injective h)
     show b :: l' ∈ (boolLists n).biUnion fun l => {false :: l, true :: l}
@@ -2903,7 +2910,8 @@ lemma exists_step (hUo : ∀ k, IsOpen (U k)) (hUd : ∀ k, Dense (U k)) (S : St
   refine ⟨⟨Q, ?_, ?_⟩, hrefines⟩
   · -- depth
     rintro (_ | ⟨b, l'⟩) hl
-    · simp at hl
+    · simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at hl
     · have hl' : l'.length = m := Nat.succ_injective hl
       have h2 := (hQref (b :: l')).1
       rw [show (presplit S (b :: l')).2 = (S.f l').2 + 1 from rfl] at h2
@@ -3331,7 +3339,7 @@ theorem CantorScheme.hasCantorAntichainOn {α : Type u} [PseudoMetricSpace α]
     (hcross : ∀ l : List Bool, ∀ x ∈ A (false :: l), ∀ y ∈ A (true :: l), ¬ r.r x y) :
     HasCantorAntichainOn r (A []) := by
   obtain ⟨f, hcont, -, hmem, hineq⟩ := CantorScheme.exists_antichain_map r hlim hdiam hcross
-  exact ⟨f, hcont, fun a => by simpa using hmem a 0, hineq⟩
+  exact ⟨f, hcont, fun a => by simpa only [PiNat.res_zero] using hmem a 0, hineq⟩
 
 /-- `CantorScheme.exists_antichain_map_of_splitting` in antichain vocabulary. -/
 theorem CantorScheme.hasCantorAntichainOn_of_splitting {α : Type u} [MetricSpace α]
@@ -3501,7 +3509,7 @@ def stab (s : Finset ℕ) (σ₀ : Equiv.Perm ℕ) : Set (Equiv.Perm ℕ) := {σ
 /-- Each finite pointwise stabilizer is clopen. -/
 theorem isClopen_stab (s : Finset ℕ) (σ₀ : Equiv.Perm ℕ) : IsClopen (stab s σ₀) := by
   have : stab s σ₀ = ⋂ i ∈ s, {σ : Equiv.Perm ℕ | σ i = σ₀ i} := by
-    ext σ; simp [stab]
+    ext σ; simp only [stab, Set.mem_ofPred_eq, Set.mem_iInter]
   rw [this]
   exact isClopen_biInter_finset fun i _ =>
     (isClopen_discrete {σ₀ i}).preimage (continuous_apply_perm i)
@@ -3545,10 +3553,10 @@ theorem hasBasis_nhds (σ₀ : Equiv.Perm ℕ) :
     refine ⟨fun i hi => hσ i (Finset.mem_union_left _ hi), fun j hj => ?_⟩
     have hk : σ (σ₀⁻¹ j) = σ₀ (σ₀⁻¹ j) :=
       hσ (σ₀⁻¹ j) (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hj))
-    have hj' : σ (σ₀⁻¹ j) = j := by rw [hk]; simp
+    have hj' : σ (σ₀⁻¹ j) = j := by rw [hk]; simp only [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
     show σ⁻¹ j = σ₀⁻¹ j
     have h := congrArg (fun x => σ⁻¹ x) hj'
-    simpa using h.symm
+    simpa only [Equiv.Perm.coe_inv, Equiv.symm_apply_apply] using h.symm
   · rintro s -
     refine ⟨(s, ∅), ⟨trivial, trivial⟩, ?_⟩
     intro σ hσ
@@ -3610,7 +3618,7 @@ theorem continuous_mul : Continuous fun p : Equiv.Perm ℕ × Equiv.Perm ℕ => 
 theorem continuous_inv : Continuous fun σ : Equiv.Perm ℕ => σ⁻¹ := by
   rw [isInducing_embed.continuous_iff]
   have h : embed ∘ (fun σ : Equiv.Perm ℕ => σ⁻¹) = Prod.swap ∘ embed := by
-    funext σ; simp [embed, Function.comp]
+    funext σ; simp only [Function.comp, embed, Equiv.Perm.coe_inv, inv_inv, Prod.swap_prod_mk]
   rw [h]
   exact continuous_swap.comp continuous_embed
 
@@ -3744,7 +3752,7 @@ private theorem false_of_bounded_antichain (T : ThinRankAnalysis r A)
     let d : ℕ → Bool := fun n => !(g n n)
     obtain ⟨n, hn⟩ := hg d
     have hdiag := congrFun hn n
-    simp [d] at hdiag
+    simp only [Bool.eq_not_self, d] at hdiag
   exact huncount hcount
 
 /-- **No Cantor antichain.**  Pass to the Cantor subcopy the analysis supplies, on which the ranks
@@ -4004,7 +4012,7 @@ theorem toStructure_encodeViaEquiv_eq {M : Type*} [L.Structure M] {α : Type*}
     · intro h
       rw [Equiv.inducedStructure_RelMap] at h
       rw [relMap_toStructure, encodeViaEquiv, ofStructure]
-      simp [h]
+      simp only [Equiv.inducedStructure_RelMap, h, decide_true]
 
 /-- The encoded structure via an equivalence satisfies the same sentences. -/
 theorem encodeViaEquiv_models {M : Type w} [L.Structure M] {α : Type w}
@@ -4064,7 +4072,7 @@ instance {α : Type*} : MeasurableSpace (StructureSpaceOn L α) := MeasurableSpa
 theorem measurableSet_relHoldsOn {α : Type*} (q : RelQueryOn L α) :
     MeasurableSet {c : StructureSpaceOn L α | c q = true} := by
   have : {c : StructureSpaceOn L α | c q = true} = (fun c => c q) ⁻¹' {true} := by
-    ext c; simp
+    ext c; simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
   rw [this]
   exact (measurable_pi_apply q) (measurableSet_singleton true)
 
@@ -4079,7 +4087,7 @@ These are the basic cylinder sets generating the σ-algebra. -/
 theorem measurableSet_relHolds (q : RelQuery L) :
     MeasurableSet {c : StructureSpace L | c q = true} := by
   have : {c : StructureSpace L | c q = true} = (fun c => c q) ⁻¹' {true} := by
-    ext c; simp
+    ext c; simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
   rw [this]
   exact (measurable_pi_apply q) (measurableSet_singleton true)
 
@@ -4127,7 +4135,7 @@ instance {α : Type*} : TopologicalSpace (StructureSpaceOn L α) := Pi.topologic
 theorem isClopen_relHoldsOn {α : Type*} (q : RelQueryOn L α) :
     IsClopen {c : StructureSpaceOn L α | c q = true} := by
   have : {c : StructureSpaceOn L α | c q = true} = (fun c => c q) ⁻¹' {true} := by
-    ext c; simp
+    ext c; simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
   rw [this]
   exact (isClopen_discrete {true}).preimage (continuous_apply q)
 
@@ -4141,7 +4149,7 @@ clopen in discrete `Bool`. -/
 theorem isClopen_relHolds (q : RelQuery L) :
     IsClopen {c : StructureSpace L | c q = true} := by
   have : {c : StructureSpace L | c q = true} = (fun c => c q) ⁻¹' {true} := by
-    ext c; simp
+    ext c; simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
   rw [this]
   exact (isClopen_discrete {true}).preimage (continuous_apply q)
 
@@ -4406,11 +4414,11 @@ theorem isClosed_range_queryCode : IsClosed (Set.range (queryCode (L := L))) := 
   by_cases h : n ∈ Set.range (queryEmbedding (L := L))
   · have : {x : ℕ → Bool | n ∈ Set.range (queryEmbedding (L := L)) ∨ x n = false}
         = Set.univ := by
-      ext x; simp [h]
+      ext x; simp only [h, true_or, ofPred_true, mem_univ]
     rw [this]; exact isClosed_univ
   · have : {x : ℕ → Bool | n ∈ Set.range (queryEmbedding (L := L)) ∨ x n = false}
         = {x : ℕ → Bool | x n = false} := by
-      ext x; simp [h]
+      ext x; simp only [h, false_or, mem_ofPred_eq]
     rw [this]
     exact isClosed_eq (continuous_apply n) continuous_const
 
@@ -4582,7 +4590,8 @@ def ModelsOfOn (φ : L.Sentenceω) : Set (StructureSpaceOn L α) :=
 private theorem modelsOfBoundedOn_falsum {β : Type u'} {n : ℕ}
     (v : β → α) (xs : Fin n → α) :
     ModelsOfBoundedOn (L := L) (α := α) BoundedFormulaω.falsum v xs = ∅ := by
-  ext c; simp [ModelsOfBoundedOn]
+  ext c; simp only [ModelsOfBoundedOn, BoundedFormulaInf.realize_falsum, Set.ofPred_false,
+      Set.mem_empty_iff_false]
 
 private theorem modelsOfBoundedOn_imp {β : Type u'} {n : ℕ}
     (φ ψ : L.BoundedFormulaω β n) (v : β → α) (xs : Fin n → α) :
@@ -4627,14 +4636,14 @@ theorem modelsOfBoundedOn_measurableSet [Countable α]
       ext c
       simp only [Set.mem_ofPred_eq, ModelsOfBoundedOn, Set.mem_univ, iff_true]
       let := StructureSpaceOn.toStructure c
-      simp [BoundedFormulaω.Realize, Term.realize, h]
+      simp only [BoundedFormulaω.Realize, BoundedFormulaInf.realize_equal, Term.realize, h]
     · convert MeasurableSet.empty (α := StructureSpaceOn L α)
       ext c
       simp only [Set.mem_ofPred_eq, ModelsOfBoundedOn, Set.mem_empty_iff_false, iff_false]
       intro hc
       apply h
       let := StructureSpaceOn.toStructure c
-      simp [BoundedFormulaω.Realize, Term.realize] at hc
+      simp only [BoundedFormulaω.Realize, BoundedFormulaInf.realize_equal, Term.realize] at hc
       exact hc
   | @rel _ l R ts =>
     choose xs' hxs' using fun i => Term.eq_var_of_isRelational (ts i)
@@ -4645,7 +4654,7 @@ theorem modelsOfBoundedOn_measurableSet [Countable α]
       intro c
       let := StructureSpaceOn.toStructure c
       funext i
-      simp [hxs' i, Term.realize_var, tup]
+      simp only [hxs' i, Term.realize_var, tup]
     convert measurableSet_relHoldsOn (L := L) ⟨⟨l, R⟩, tup⟩ using 1
     ext c
     simp only [Set.mem_ofPred_eq, ModelsOfBoundedOn]
@@ -4755,7 +4764,8 @@ omit [Countable (Σ l, L.Relations l)] in
 private theorem modelsOfBounded_falsum {α : Type u'} {n : ℕ}
     (v : α → ℕ) (xs : Fin n → ℕ) :
     ModelsOfBounded (L := L) BoundedFormulaω.falsum v xs = ∅ := by
-  ext c; simp [ModelsOfBounded]
+  ext c; simp only [ModelsOfBounded, BoundedFormulaInf.realize_falsum, Set.ofPred_false,
+      Set.mem_empty_iff_false]
 
 omit [Countable (Σ l, L.Relations l)] in
 private theorem modelsOfBounded_imp {α : Type u'} {n : ℕ}
@@ -4807,14 +4817,14 @@ theorem modelsOfBounded_measurableSet
       ext c
       simp only [Set.mem_ofPred_eq, ModelsOfBounded, Set.mem_univ, iff_true]
       let := c.toStructure
-      simp [BoundedFormulaω.Realize, Term.realize, h]
+      simp only [BoundedFormulaω.Realize, BoundedFormulaInf.realize_equal, Term.realize, h]
     · convert MeasurableSet.empty (α := StructureSpace L)
       ext c
       simp only [Set.mem_ofPred_eq, ModelsOfBounded, Set.mem_empty_iff_false, iff_false]
       intro hc
       apply h
       let := c.toStructure
-      simp [BoundedFormulaω.Realize, Term.realize] at hc
+      simp only [BoundedFormulaω.Realize, BoundedFormulaInf.realize_equal, Term.realize] at hc
       exact hc
   | @rel _ l R ts =>
     -- Each term ts i is a variable; extract the variable index for each i
@@ -4830,7 +4840,7 @@ theorem modelsOfBounded_measurableSet
       intro c
       let := c.toStructure
       funext i
-      simp [hxs' i, Term.realize_var, tup]
+      simp only [hxs' i, Term.realize_var, tup]
     convert measurableSet_relHolds (L := L) ⟨⟨l, R⟩, tup⟩ using 1
     ext c
     simp only [Set.mem_ofPred_eq, ModelsOfBounded]
@@ -4981,7 +4991,7 @@ private theorem sameAtomicType_measurableSet
         @Structure.RelMap L ℕ p.1.toStructure _ R (a ∘ f) ↔
         @Structure.RelMap L ℕ p.2.toStructure _ R (b ∘ f)} =
       {p | p.1 ⟨⟨_, R⟩, a ∘ f⟩ = true ↔ p.2 ⟨⟨_, R⟩, b ∘ f⟩ = true} := by
-      ext p; simp
+      ext p; simp only [StructureSpace.relMap_toStructure, Bool.coe_iff_coe, Set.mem_ofPred_eq]
     rw [hset]
     -- The iff-set decomposes as (both true) ∪ (both false)
     have hdecomp : {p : StructurePairSpace L |
@@ -5239,7 +5249,7 @@ instance : MulAction (Equiv.Perm ℕ) (StructureSpace L) where
   one_smul c := by
     funext q
     show c ⟨q.1, ⇑(1 : Equiv.Perm ℕ)⁻¹ ∘ q.2⟩ = c q
-    simp
+    simp only [inv_one, Equiv.Perm.coe_one, CompTriple.comp_eq]
     rfl
   mul_smul σ τ c := by
     funext q
@@ -5341,7 +5351,7 @@ The base measurable space is explicit so specializing never triggers recursive i
 @[reducible] def MeasurableSpace.smulInvariant (G : Type*) {X : Type*} [SMul G X]
     (m : MeasurableSpace X) : MeasurableSpace X where
   MeasurableSet' B := MeasurableSet[m] B ∧ ∀ (g : G) (x : X), x ∈ B ↔ g • x ∈ B
-  measurableSet_empty := ⟨m.measurableSet_empty, fun _ _ => by simp⟩
+  measurableSet_empty := ⟨m.measurableSet_empty, fun _ _ => by simp only [Set.mem_empty_iff_false]⟩
   measurableSet_compl _ hB := ⟨hB.1.compl, fun g x => by
     simp only [Set.mem_compl_iff, not_iff_not]; exact hB.2 g x⟩
   measurableSet_iUnion _ hf := ⟨MeasurableSet.iUnion fun n => (hf n).1, fun g x => by
@@ -5373,7 +5383,7 @@ theorem ActionInvariant.iUnion {f : ℕ → Set (StructureSpace L)}
   exact ⟨fun ⟨n, hn⟩ => ⟨n, (h n σ c).mp hn⟩, fun ⟨n, hn⟩ => ⟨n, (h n σ c).mpr hn⟩⟩
 
 theorem actionInvariant_empty : ActionInvariant (∅ : Set (StructureSpace L)) :=
-  fun _ _ => by simp
+  fun _ _ => by simp only [Set.mem_empty_iff_false]
 
 variable [L.IsRelational]
 
@@ -5389,7 +5399,7 @@ theorem IsomorphismInvariant.iUnion {f : ℕ → Set (StructureSpace L)}
   exact ⟨fun ⟨n, hn⟩ => ⟨n, (h n c d hcd).mp hn⟩, fun ⟨n, hn⟩ => ⟨n, (h n c d hcd).mpr hn⟩⟩
 
 theorem isomorphismInvariant_empty : IsomorphismInvariant (∅ : Set (StructureSpace L)) :=
-  fun _ _ _ => by simp
+  fun _ _ _ => by simp only [Set.mem_empty_iff_false]
 
 /-! ## The two named invariant σ-algebras -/
 

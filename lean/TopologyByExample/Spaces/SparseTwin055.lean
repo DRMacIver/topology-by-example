@@ -78,7 +78,7 @@ public structure X where
 private theorem extX {x y : X} (h : x.n = y.n) (h' : x.r = y.r) : x = y := by
   cases x
   cases y
-  simp_all
+  simp_all only
 
 public instance : PartialOrder X where
   le x y := (x.n = y.n ∧ x.r ≤ y.r) ∨ (x.n < y.n ∧ x.r + cost (y.n - x.n) ≤ y.r)
@@ -125,8 +125,8 @@ private theorem cover_grade {x y : X} (h : Cover x y) : x.n < y.n := by
   rcases h.1 with ⟨hn, hr⟩ | ⟨hn, _⟩
   · have hlt : x.r < y.r := lt_of_le_of_ne hr fun he => h.2.1 (extX hn he)
     let z : X := ⟨x.n, (x.r + y.r)/2⟩
-    have hxz : x ≤ z := Or.inl ⟨rfl, by dsimp [z]; linarith⟩
-    have hzy : z ≤ y := Or.inl ⟨hn, by dsimp [z]; linarith⟩
+    have hxz : x ≤ z := Or.inl ⟨rfl, by dsimp only [z]; linarith⟩
+    have hzy : z ≤ y := Or.inl ⟨hn, by dsimp only [z]; linarith⟩
     rcases h.2.2 z hxz hzy with he | he <;>
       have := congrArg X.r he <;> dsimp [z] at this <;> linarith
   · exact hn
@@ -134,11 +134,13 @@ private theorem cover_grade {x y : X} (h : Cover x y) : x.n < y.n := by
 private theorem map_cover (f : X ≃ₜ X) {x y : X} (h : Cover x y) : Cover (f x) (f y) := by
   refine ⟨mono_of_homeo f h.1, f.injective.ne h.2.1, ?_⟩
   intro z hxz hzy
-  have h₁ : x ≤ f.symm z := by simpa using mono_of_homeo f.symm hxz
-  have h₂ : f.symm z ≤ y := by simpa using mono_of_homeo f.symm hzy
+  have h₁ : x ≤ f.symm z := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hxz
+  have h₂ : f.symm z ≤ y := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hzy
   rcases h.2.2 _ h₁ h₂ with h | h
-  · exact Or.inl (by simpa using congrArg f h)
-  · exact Or.inr (by simpa using congrArg f h)
+  · exact Or.inl (by simpa only [Homeomorph.apply_symm_apply] using congrArg f h)
+  · exact Or.inr (by simpa only [Homeomorph.apply_symm_apply] using congrArg f h)
 
 /-- Comparable points on different levels bound a cover, a homeomorphism invariant. -/
 private theorem diff_grade (f : X ≃ₜ X) {x y : X} (h : x ≤ y) (hn : x.n < y.n) :
@@ -156,7 +158,7 @@ private theorem same_grade (f : X ≃ₜ X) {x y : X} (hn : x.n = y.n) : (f x).n
     apply le_antisymm (grades (mono_of_homeo f h))
     by_contra! hlt
     have hh := diff_grade f.symm (mono_of_homeo f h) hlt
-    simp [he] at hh
+    simp only [Homeomorph.symm_apply_apply, he, lt_self_iff_false] at hh
   rcases le_total x.r y.r with hr | hr
   · exact aux hn (Or.inl ⟨hn, hr⟩)
   · exact (aux hn.symm (Or.inl ⟨hn.symm, hr⟩)).symm
@@ -170,7 +172,7 @@ private theorem level_mono (f : X ≃ₜ X) : StrictMono (level f) := by
   intro m n h
   let a : X := ⟨m, 0⟩
   let b : X := ⟨n, cost (n - m)⟩
-  have hab : a ≤ b := Or.inr ⟨h, by simp [a, b]⟩
+  have hab : a ≤ b := Or.inr ⟨h, by simp only [zero_add, Std.le_refl, b, a]⟩
   simpa only [map_grade f] using diff_grade f hab h
 
 private def levels (f : X ≃ₜ X) : ℤ ≃o ℤ where
@@ -178,10 +180,10 @@ private def levels (f : X ≃ₜ X) : ℤ ≃o ℤ where
   invFun := level f.symm
   left_inv n := by
     have h := map_grade f.symm (f ⟨n, 0⟩)
-    simpa [level] using h.symm
+    simpa only [level, Homeomorph.symm_apply_apply] using h.symm
   right_inv n := by
     have h := map_grade f (f.symm ⟨n, 0⟩)
-    simpa [level] using h.symm
+    simpa only [level, Homeomorph.apply_symm_apply] using h.symm
   map_rel_iff' := (level_mono f).le_iff_le
 
 private def base := (⟨0, 0⟩ : X)
@@ -198,7 +200,7 @@ private theorem fix_height (f : X ≃ₜ X) (hf : f base = base) (x : X) : (f x)
   | succ n _ ih => rw [add, ih]
   | pred n _ ih =>
     have hh := add (n - 1)
-    simp at hh
+    simp only [sub_add_cancel] at hh
     omega
 
 private theorem boundary_eq {x y : X} (hc : Cover x y) : x.r + cost (y.n - x.n) = y.r := by
@@ -227,14 +229,15 @@ private theorem transport (f : X ≃ₜ X) (hf : f base = base) (n k : ℤ) (r :
 private theorem rows_eq (f : X ≃ₜ X) (hf : f base = base) (n : ℤ) : row f n = row f 0 := by
   have add (n : ℤ) : row f (n + 1) = row f n := by
     funext r
-    simpa [cost] using (transport f hf n 1 r (by decide)).symm
+    simpa only [cost, Int.cast_one, sub_self, neg_zero, zero_mul, zero_div,
+        add_zero] using (transport f hf n 1 r (by decide)).symm
   induction n using Int.inductionOn' with
   | b => exact 0
   | zero => rfl
   | succ n _ ih => rw [add, ih]
   | pred n _ ih =>
     have h := add (n - 1)
-    simp at h
+    simp only [sub_add_cancel] at h
     exact h.symm.trans ih
 
 private theorem row_cont (f : X ≃ₜ X) (hf : f base = base) : Continuous (row f 0) := by
@@ -261,7 +264,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
   let g := row f 0
   let H : AddSubgroup ℝ := {
     carrier := {d | ∀ t, g (t + d) = g t + d}
-    zero_mem' := by simp
+    zero_mem' := by simp only [mem_ofPred_eq, add_zero, implies_true]
     add_mem' := by
       intro d e hd he t
       change g (t + (d + e)) = g t + (d + e)
@@ -269,7 +272,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
     neg_mem' := by
       intro d hd t
       have hh := hd (t + -d)
-      simp at hh
+      simp only [neg_add_cancel_right] at hh
       linarith }
   have hc (k : ℤ) (hk : 0 < k) : cost k ∈ H := by
     intro t
@@ -289,7 +292,7 @@ private theorem fix_row (f : X ≃ₜ X) (hf : f base = base) : row f 0 = id := 
   intro t ht
   have hh := (show ∀ r, g (r + t) = g r + t from ht) 0
   have hg : g 0 = 0 := congrArg X.r hf
-  simpa [hg, g] using hh
+  simpa only [id_eq, zero_add, hg] using hh
 
 private theorem fixes (f : X ≃ₜ X) (hf : f base = base) (x : X) : f x = x := by
   apply extX (fix_height f hf x)
@@ -306,9 +309,9 @@ private def shiftF (n : ℤ) (r : ℝ) (x : X) : X := ⟨x.n + n, x.r + r⟩
 private theorem shift_mono (n : ℤ) (r : ℝ) : Monotone (shiftF n r) := by
   intro x y h
   rcases h with ⟨hn, hr⟩ | ⟨hn, hr⟩
-  · exact Or.inl ⟨by simp [shiftF, hn], by dsimp [shiftF]; linarith⟩
-  · refine Or.inr ⟨by dsimp [shiftF]; omega, ?_⟩
-    dsimp [shiftF]
+  · exact Or.inl ⟨by simp only [shiftF, hn], by dsimp only [shiftF]; linarith⟩
+  · refine Or.inr ⟨by dsimp only [shiftF]; omega, ?_⟩
+    dsimp only [shiftF]
     rw [show y.n + n - (x.n + n) = y.n - x.n by omega]
     linarith
 
@@ -353,7 +356,8 @@ public theorem not_countableHomeomorphismGroup : ¬ CountableHomeomorphismGroup 
   let := h.out
   have hinj : Injective (fun r : ℝ => shift 0 r) := by
     intro r s he
-    simpa [shift, shiftF, base] using congrArg (fun g : X ≃ₜ X => (g base).r) he
+    simpa only [shift, neg_zero, base, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, shiftF,
+        add_zero, zero_add] using congrArg (fun g : X ≃ₜ X => (g base).r) he
   exact (not_countable (α := ℝ)) hinj.countable
 
 /-- A countable cofinal set meets every nonempty open upper set. -/
@@ -370,8 +374,8 @@ public theorem hyperconnected : PreirreducibleSpace X where
     rintro U V hu hv ⟨x, -, hx⟩ ⟨y, -, hy⟩
     let n := max x.n y.n + 1
     let z : X := ⟨n, max (x.r + cost (n - x.n)) (y.r + cost (n - y.n))⟩
-    have hxz : x ≤ z := Or.inr ⟨by dsimp [z, n]; omega, le_max_left _ _⟩
-    have hyz : y ≤ z := Or.inr ⟨by dsimp [z, n]; omega, le_max_right _ _⟩
+    have hxz : x ≤ z := Or.inr ⟨by dsimp only [z, n]; omega, le_max_left _ _⟩
+    have hyz : y ≤ z := Or.inr ⟨by dsimp only [z, n]; omega, le_max_right _ _⟩
     exact ⟨z, trivial, Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hu hxz hx,
       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hv hyz hy⟩
 
@@ -383,9 +387,9 @@ public theorem ultraconnected : UltraconnectedSpace X := by
   let z : X := ⟨n, min (x.r - cost (x.n - n)) (y.r - cost (y.n - n))⟩
   refine ⟨z, Topology.IsUpperSet.specializes_iff_le.mpr (Or.inr ⟨?_, ?_⟩),
     Topology.IsUpperSet.specializes_iff_le.mpr (Or.inr ⟨?_, ?_⟩)⟩
-  · dsimp [z, n]; omega
+  · dsimp only [z, n]; omega
   · exact le_sub_iff_add_le.mp (min_le_left _ _)
-  · dsimp [z, n]; omega
+  · dsimp only [z, n]; omega
   exact le_sub_iff_add_le.mp (min_le_right _ _)
 
 /-- The unique homeomorphisms sending the origin to prescribed points are translations,
@@ -403,7 +407,7 @@ public theorem abelian : AbelianHomeomorphismGroup X where
 public theorem exists_translation (r : ℝ) :
     ∃ f : X ≃ₜ X, ∀ x, f x = ⟨x.n, x.r + r⟩ := by
   refine ⟨shift 0 r, fun x ↦ ?_⟩
-  simp [shift, shiftF]
+  simp only [shift, neg_zero, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, shiftF, add_zero]
 
 end TopologyByExample.Spaces.RealLayeredSpace
 
@@ -479,9 +483,9 @@ private theorem rigid {p q : C → C} (hp : Injective p) (hq : Bijective q)
     have hh := step 0 3 (Or.inl rfl)
     rw [h₀] at hh
     rcases hh with hh | hh
-    · exact ⟨1, Or.inl rfl, by simpa using hh⟩
-    · exact ⟨-1, Or.inr rfl, by simpa using hh⟩
-  have h0 : p 0 = ε * 0 := by simpa using h₀
+    · exact ⟨1, Or.inl rfl, by simpa only [Fin.isValue, one_mul, zero_add] using hh⟩
+    · exact ⟨-1, Or.inr rfl, by simpa only [Fin.isValue, neg_mul, one_mul, zero_sub] using hh⟩
+  have h0 : p 0 = ε * 0 := by simpa only [Fin.isValue, mul_zero] using h₀
   have h6 := next 0 3 6 rfl rfl ε hε h0 hp3
   have h1 := next 3 6 1 rfl rfl ε hε hp3 h6
   have h4 := next 6 1 4 rfl rfl ε hε h6 h1
@@ -491,12 +495,12 @@ private theorem rigid {p q : C → C} (hp : Injective p) (hq : Bijective q)
   have hpε (i : C) : p i = ε * i := by fin_cases i <;> assumption
   have hpi (i : C) : p i = i := by
     rcases hε with rfl | rfl
-    · simpa using hpε i
+    · simpa only [Fin.isValue, one_mul] using hpε i
     · exfalso
       have impossible : ∀ j : C, ¬ ∀ t : C, E (-t) j ↔ E t 0 := by decide
       apply impossible (q 0)
       intro t
-      simpa [hpε] using he t 0
+      simpa only [Fin.isValue, hpε, neg_mul, one_mul] using he t 0
   refine ⟨hpi, fun j => ?_⟩
   have sep : ∀ a b : C, (∀ t : C, E t a ↔ E t b) → a = b := by decide
   exact sep _ _ (fun t => by simpa only [hpi] using he t j)
@@ -513,7 +517,7 @@ public structure X where
 private theorem extX {x y : X} (h : x.n = y.n) (h' : x.i = y.i) : x = y := by
   cases x
   cases y
-  simp_all
+  simp_all only
 
 public instance : PartialOrder X where
   le x y := x = y ∨ (y.n = x.n + 1 ∧ E x.i y.i) ∨ x.n + 1 < y.n
@@ -554,7 +558,7 @@ private theorem cover_iff (x y : X) : Cover x y ↔ y.n = x.n + 1 ∧ E x.i y.i 
       have hzy : z ≤ y := by
         by_cases hn : y.n = z.n + 1
         · exact Or.inr (Or.inl ⟨hn, hk'⟩)
-        · exact Or.inr (Or.inr (by dsimp [z] at *; omega))
+        · exact Or.inr (Or.inr (by dsimp only [z] at *; omega))
       rcases hnear z hxz hzy with h | h <;> have := congrArg X.n h <;> dsimp [z] at this <;> omega
   · rintro ⟨hn, he⟩
     refine ⟨Or.inr (Or.inl ⟨hn, he⟩), fun h => by have := congrArg X.n h; omega, ?_⟩
@@ -568,11 +572,13 @@ private theorem cover_iff (x y : X) : Cover x y ↔ y.n = x.n + 1 ∧ E x.i y.i 
 private theorem map_cover (f : X ≃ₜ X) {x y : X} (h : Cover x y) : Cover (f x) (f y) := by
   refine ⟨mono_of_homeo f h.1, f.injective.ne h.2.1, ?_⟩
   intro z hxz hzy
-  have h₁ : x ≤ f.symm z := by simpa using mono_of_homeo f.symm hxz
-  have h₂ : f.symm z ≤ y := by simpa using mono_of_homeo f.symm hzy
+  have h₁ : x ≤ f.symm z := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hxz
+  have h₂ : f.symm z ≤ y := by simpa only [
+      Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hzy
   rcases h.2.2 _ h₁ h₂ with h | h
-  · exact Or.inl (by simpa using congrArg f h)
-  · exact Or.inr (by simpa using congrArg f h)
+  · exact Or.inl (by simpa only [Homeomorph.apply_symm_apply] using congrArg f h)
+  · exact Or.inr (by simpa only [Homeomorph.apply_symm_apply] using congrArg f h)
 
 /-- Images of points on one level share a level, because they share an upper cover. -/
 private theorem level (f : X ≃ₜ X) (n : ℤ) (i : C) : (f ⟨n, i⟩).n = (f ⟨n, 0⟩).n := by
@@ -595,7 +601,7 @@ private theorem height (f : X ≃ₜ X) (hf : f ⟨0, 0⟩ = ⟨0, 0⟩) (x : X)
   | succ n _ ih => rw [add, ih]
   | pred n _ ih =>
     have h := add (n - 1)
-    simp at h
+    simp only [sub_add_cancel, Fin.isValue] at h
     omega
 
 private theorem hcard (f : X ≃ₜ X) (hf : f ⟨0, 0⟩ = ⟨0, 0⟩) (n : ℤ) :
@@ -614,7 +620,7 @@ private theorem edges (f : X ≃ₜ X) (hf : f ⟨0, 0⟩ = ⟨0, 0⟩) (n : ℤ
   · intro h
     have hn : (f b).n = (f a).n + 1 := by rw [height f hf _, height f hf _]
     have hc := map_cover f.symm ((cover_iff _ _).mpr ⟨hn, h⟩)
-    have hc' : Cover a b := by simpa using hc
+    have hc' : Cover a b := by simpa only [Homeomorph.symm_apply_apply] using hc
     exact ((cover_iff _ _).mp hc').2
   · intro h
     exact ((cover_iff _ _).mp (map_cover f ((cover_iff a b).mpr ⟨rfl, h⟩))).2
@@ -633,7 +639,7 @@ private theorem fixes (f : X ≃ₜ X) (hf : f ⟨0, 0⟩ = ⟨0, 0⟩) : ∀ x,
   | pred n _ hn =>
     have he (i j : C) : E (f ⟨n, i⟩).i (f ⟨n - 1, j⟩).i ↔ E i j := by
       rw [E_comm (f ⟨n, i⟩).i _, E_comm i]
-      simpa using edges f hf (n - 1) j i
+      simpa only [sub_add_cancel] using edges f hf (n - 1) j i
     exact (rigid (hcard f hf n).injective (hcard f hf (n - 1)) he (hn 0)).2
 
 private theorem cont_of_mono {f : X → X} (hf : Monotone f) : Continuous f :=
@@ -646,14 +652,14 @@ private theorem shift_mono (d : ℤ) : Monotone (shiftF d) := by
   intro a b h
   rcases h with rfl | ⟨h, h'⟩ | h
   · exact le_rfl
-  · exact Or.inr (Or.inl ⟨by dsimp [shiftF]; omega, h'⟩)
-  · exact Or.inr (Or.inr (by dsimp [shiftF]; omega))
+  · exact Or.inr (Or.inl ⟨by dsimp only [shiftF]; omega, h'⟩)
+  · exact Or.inr (Or.inr (by dsimp only [shiftF]; omega))
 
 private def shift (d : ℤ) : X ≃ₜ X where
   toFun := shiftF d
   invFun := shiftF (-d)
-  left_inv x := extX (by simp [shiftF]) rfl
-  right_inv x := extX (by simp [shiftF]) rfl
+  left_inv x := extX (by simp only [shiftF, add_neg_cancel_right]) rfl
+  right_inv x := extX (by simp only [shiftF, neg_add_cancel_right]) rfl
   continuous_toFun := cont_of_mono (shift_mono _)
   continuous_invFun := cont_of_mono (shift_mono _)
 
@@ -665,7 +671,7 @@ private theorem twist_mono (d : C) : Monotone (twistF d) := by
   · exact le_rfl
   · refine Or.inr (Or.inl ⟨hn, ?_⟩)
     have hh : (twistF d x).i + (twistF d y).i = x.i + y.i := by
-      dsimp [twistF]
+      dsimp only [twistF]
       simp only [hn, Int.even_add_one]
       by_cases h : Even x.n <;> simp [h] <;> abel
     simpa only [E, hh] using h'
@@ -726,8 +732,8 @@ public theorem hyperconnected : PreirreducibleSpace X where
     let z : X := ⟨max x.n y.n + 2, 0⟩
     refine ⟨z, trivial, Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hu ?_ hx,
       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hv ?_ hy⟩
-    · exact Or.inr (Or.inr (by dsimp [z]; omega))
-    exact Or.inr (Or.inr (by dsimp [z]; omega))
+    · exact Or.inr (Or.inr (by dsimp only [Fin.isValue, z]; omega))
+    exact Or.inr (Or.inr (by dsimp only [Fin.isValue, z]; omega))
 
 /-- Any two points have a common lower bound two levels below the lower one. -/
 public theorem ultraconnected : UltraconnectedSpace X := by

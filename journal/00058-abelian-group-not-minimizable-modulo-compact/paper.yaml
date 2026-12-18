@@ -2,13 +2,13 @@ id: TBE-J-00058
 slug: abelian-group-not-minimizable-modulo-compact
 title: "An Abelian Group Not Minimizable Modulo Compact"
 short_title: "An abelian group not minimizable modulo compact"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -55,6 +55,10 @@ novelty_note: >-
   searches through 2026 located no prior published resolution of Question 2.3;
   as always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00058-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

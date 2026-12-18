@@ -269,7 +269,8 @@ theorem realize {K : Set G} (hk : IsCompact K) (hn : K.Nonempty)
   have hc (j : S) : IsClosed (C j) := isClosed_eq (hq j) continuous_const
   have hf (u : Finset S) : (K ∩ ⋂ i ∈ u, C i).Nonempty := by
     rcases u.eq_empty_or_nonempty with rfl | h
-    · simpa using hn
+    · simpa only [Finset.notMem_empty, iInter_of_empty, iInter_univ, subset_univ,
+        inf_of_le_left] using hn
     obtain ⟨x, hx, he⟩ := hp (u.max' h)
     exact ⟨x, hx, mem_iInter₂.mpr fun j hj => he j (u.le_max' j hj)⟩
   obtain ⟨x, hx, hx'⟩ := hk.inter_iInter_nonempty C hc hf
@@ -292,15 +293,15 @@ theorem continuous_truncate {D : I → Type} [∀ i, MetricSpace (D i)]
   · simpa [h] using
       (show Continuous (fun p : Param e => p.val j) from
         (continuous_apply j).comp continuous_subtypeVal)
-  · simpa [h] using (continuous_const : Continuous fun _ : Param e => e j)
+  · simpa only [h, ↓reduceIte] using (continuous_const : Continuous fun _ : Param e => e j)
 
 theorem truncate_congr {D : I → Type} (e : ∀ i, D i) (i : I) (p t : Param e)
     (h : ∀ j < i, p.val j = t.val j) : truncate e i p = truncate e i t := by
   apply Subtype.ext
   funext j
   by_cases hj : j < i
-  · simp [truncate, hj, h j hj]
-  · simp [truncate, hj]
+  · simp only [ne_eq, truncate, hj, ↓reduceIte, h j hj]
+  · simp only [ne_eq, truncate, hj, ↓reduceIte]
 
 variable [IsTopologicalGroup G] [CompactSpace G] [∀ i, CompactSpace (M i)]
 
@@ -329,7 +330,7 @@ private theorem choose_next (hq : ∀ i, Continuous (q i))
       filter_upwards [(hU.preimage ht).mem_nhds hv] with z hz
       refine ⟨z * k, hz, funext fun j => ?_⟩
       have hj : q j y = q j x := congrFun he j
-      simp [b, k, hj]
+      simp only [map_mul, map_inv, hj, inv_mul_cancel, mul_one, b, k]
     have he : {p | ∃ m ∈ U, R p m} = a ⁻¹' (b '' Wᶜ)ᶜ := by
       ext p
       constructor
@@ -396,10 +397,10 @@ theorem triangular [WellFoundedLT I] (hq : ∀ i, Continuous (q i))
       unfold value
       rw [hg', hk', hs]
     · have hr : truncate e j (truncate e i p) = truncate e j p :=
-        truncate_congr e j _ _ fun l hl => by simp [truncate, hl.trans hji]
+        truncate_congr e j _ _ fun l hl => by simp only [ne_eq, truncate, hl.trans hji, ↓reduceIte]
       have he : q j g = s j (truncate e j (truncate e i p)) *
           ((truncate e i p).val j).val := hg ⟨j, hji⟩
-      have hp : (truncate e i p).val j = p.val j := by simp [truncate, hji]
+      have hp : (truncate e i p).val j = p.val j := by simp only [ne_eq, truncate, hji, ↓reduceIte]
       rw [he, hr, hp, hk j hji, mul_one]
   have full (p) : ∃ g, ∀ j, q j g = value p j := by
     obtain ⟨g, -, hg⟩ := realize q isCompact_univ univ_nonempty hq univ
@@ -462,7 +463,7 @@ private theorem inverse_continuous {K H : Type} [Group K] [TopologicalSpace K]
     have conj := R.mul_mem (R.mul_mem mem hn) (R.inv_mem mem)
     change (f z * 1 * (f z)⁻¹, a * n * a⁻¹) ∈ R at conj
     change (1, a * n * a⁻¹) ∈ R
-    simpa using conj
+    simpa only [mul_one, mul_inv_cancel] using conj
   have onG (g : G) : g.val ∈ N → g = 1 := by
     intro hg
     let q (w : H × G) := (w.1, w.2.val)
@@ -586,11 +587,11 @@ theorem append_lt_append_iff : ∀ (u v w w' : List Bool), ¬ u <+: v → ¬ v <
 def pre (f : ℕ → Bool) (k : ℕ) : List Bool := (List.range k).map f
 
 @[simp] theorem length_pre (f : ℕ → Bool) (k : ℕ) : (pre f k).length = k := by
-  simp [pre]
+  simp only [pre, List.length_map, List.length_range]
 
 theorem getElem_pre (f : ℕ → Bool) {k i : ℕ} (hi : i < (pre f k).length) :
     (pre f k)[i] = f i := by
-  simp [pre]
+  simp only [pre, List.getElem_map, List.getElem_range]
 
 theorem pre_prefix (f : ℕ → Bool) {k l : ℕ} (h : k ≤ l) : pre f k <+: pre f l := by
   rw [List.prefix_iff_eq_take, length_pre, pre, pre, ← List.map_take, List.take_range,
@@ -619,7 +620,7 @@ theorem pre_lt_pre_iff {f g : ℕ → Bool} {m k l : ℕ} (hm : f m ≠ g m) (hk
 
 theorem pre_injective (f : ℕ → Bool) : Function.Injective (pre f) := by
   intro k l h
-  simpa using congrArg List.length h
+  simpa only [length_pre] using congrArg List.length h
 
 /-! ### The tournament on the tree -/
 
@@ -630,7 +631,7 @@ def tree (u v : List Bool) : Prop :=
 
 theorem tree_of_comparable {u v : List Bool} (h : u <+: v ∨ v <+: u) :
     tree u v ↔ tau u.length v.length := by
-  simp [tree, h]
+  simp only [tree, h, true_and, not_true_eq_false, false_and, or_false]
 
 theorem tree_of_incomparable {u v : List Bool} (h : ¬ (u <+: v ∨ v <+: u)) :
     tree u v ↔ u < v := by
@@ -667,7 +668,7 @@ theorem isTournament_tt : IsTournament tt := fun _ _ hab =>
   isTournament_tree _ _ (fun h => hab (code.symm.injective h))
 
 theorem tt_code (u v : List Bool) : tt (code u) (code v) ↔ tree u v := by
-  simp [tt]
+  simp only [tt, Equiv.symm_apply_apply]
 
 /-- The coded nodes of the branch `f`. -/
 noncomputable def node (f : ℕ → Bool) (k : ℕ) : ℕ := code (pre f k)
@@ -683,7 +684,7 @@ theorem inter_node_finite {f g : ℕ → Bool} (hfg : f ≠ g) (K K' : Set ℕ) 
   rintro _ ⟨⟨k, -, rfl⟩, ⟨l, -, hl⟩⟩
   refine ⟨k, ?_, rfl⟩
   have hpre : pre g l = pre f k := code.injective hl
-  have hkl : l = k := by simpa using congrArg List.length hpre
+  have hkl : l = k := by simpa only [length_pre] using congrArg List.length hpre
   subst hkl
   by_contra hmk
   exact not_pre_prefix (l := l) hm (not_le.mp hmk) (hpre ▸ List.prefix_refl (pre g l))
@@ -719,7 +720,7 @@ with every node. -/
 theorem aligned_node (f : ℕ → Bool) {K : Set ℕ} (hK : Aligned tau K) (a : ℕ) :
     {x ∈ node f '' K | ¬ tt a x}.Finite ∨ {x ∈ node f '' K | ¬ tt x a}.Finite := by
   set u := code.symm a with hu
-  have ha : a = code u := by simp [hu]
+  have ha : a = code u := by simp only [hu, Equiv.apply_symm_apply]
   -- reduce to positions
   have himg : ∀ p : ℕ → Prop, {k ∈ K | p k}.Finite →
       {x ∈ node f '' K | ∃ k ∈ K, x = node f k ∧ p k}.Finite := by
@@ -778,7 +779,7 @@ theorem aligned_node (f : ℕ → Bool) {K : Set ℕ} (hK : Aligned tau K) (a : 
       rw [tree_of_incomparable (hfar k hkj')]
       obtain ⟨w, hw⟩ := hdecomp k hkj'
       rw [hw]
-      simpa using (append_lt_append_iff u (pre f j) [] w hinc hinc').mpr hlt
+      simpa only [List.append_nil] using (append_lt_append_iff u (pre f j) [] w hinc hinc').mpr hlt
     · exact absurd heq hon
     · refine Or.inr ((finite_Iic j).subset ?_)
       intro k hk
@@ -789,7 +790,7 @@ theorem aligned_node (f : ℕ → Bool) {K : Set ℕ} (hK : Aligned tau K) (a : 
       rw [tree_of_incomparable hfar']
       obtain ⟨w, hw⟩ := hdecomp k hkj'
       rw [hw]
-      simpa using (append_lt_append_iff (pre f j) u w [] hinc' hinc).mpr hgt
+      simpa only [List.append_nil] using (append_lt_append_iff (pre f j) u w [] hinc' hinc).mpr hgt
 
 /-! ### Coding linear orders by branches -/
 
@@ -1067,7 +1068,8 @@ def hatBasis (hι : DenseCoarse ι) : GroupFilterBasis (Perm X) where
     obtain ⟨W, hW, hWV⟩ := exists_nhds_one_mul_mul_inv hV
     refine ⟨_, ⟨W, hW, rfl⟩, ?_⟩
     rintro _ ⟨a, ha, b, hb, rfl⟩
-    simpa using mul_mul_inv_mem_closure_image ι hWV ha hb (one_mem_closure_image ι hW)
+    simpa only [inv_one,
+        mul_one] using mul_mul_inv_mem_closure_image ι hWV ha hb (one_mem_closure_image ι hW)
   inv' := by
     rintro _ ⟨V, hV, rfl⟩
     obtain ⟨W, hW, hWV⟩ := exists_nhds_one_mul_mul_inv hV
@@ -1125,7 +1127,8 @@ instance hatKernel_normal (hι : DenseCoarse ι) : (hatKernel hι).Normal where
 theorem isClosed_hatKernel (hι : DenseCoarse ι) : IsClosed (hatKernel hι : Set (Perm X)) := by
   have : (hatKernel hι : Set (Perm X)) = ⋂ U ∈ hatSets ι, U := by
     ext p
-    simp [hatKernel]
+    simp only [hatKernel, Subgroup.coe_set_mk, Submonoid.coe_set_mk, Subsemigroup.coe_set_mk,
+        mem_ofPred_eq, mem_iInter]
   rw [this]
   refine isClosed_biInter ?_
   rintro _ ⟨V, _, rfl⟩
@@ -1162,7 +1165,7 @@ theorem stab_mem_nhds [Infinite X] (hι : DenseCoarse ι) (x : X) :
     · exact h
     obtain ⟨y, hy⟩ := Infinite.exists_notMem_finset ({x} : Finset X)
     obtain ⟨g, hg⟩ := hι.dense (swap x y) {x}
-    have hgx : ι g x = y := by simpa using hg x (Finset.mem_singleton_self x)
+    have hgx : ι g x = y := by simpa only [swap_apply_left] using hg x (Finset.mem_singleton_self x)
     have hg1 := eq_one_of_mem_hatKernel hι (h ▸ Subgroup.mem_top (ι g))
     rw [hg1, map_one, Perm.one_apply] at hgx
     exact absurd hgx.symm (by simpa using hy)
@@ -1262,7 +1265,7 @@ theorem normal_eq_bot_or_eq_top_of_dense (hΓ : IsPointwiseDense Γ) {N : Subgro
       have : {s : Perm X | ∀ m ∈ (M : Set (Perm X)), s * m * s⁻¹ ∈ (M : Set _)} =
           ⋂ m ∈ (M : Set (Perm X)), (fun s => s * m * s⁻¹) ⁻¹' M := by
         ext
-        simp
+        simp only [SetLike.mem_coe, mem_ofPred_eq, mem_iInter, mem_preimage]
       rw [this]
       exact isClosed_biInter fun m _ => (N.map Γ.subtype).isClosed_topologicalClosure.preimage
         (show Continuous fun s : Perm X => s * m * s⁻¹ by fun_prop)
@@ -1297,7 +1300,7 @@ theorem isTotallyMinimalGroup_of_dense (hΓ : IsPointwiseDense Γ) : IsTotallyMi
   have hker : IsClosed (φ.ker : Set Γ) := by
     have : (φ.ker : Set Γ) = φ ⁻¹' {1} := by
       ext
-      simp [MonoidHom.mem_ker]
+      simp only [SetLike.mem_coe, MonoidHom.mem_ker, mem_preimage, mem_singleton_iff]
     rw [this]
     exact isClosed_singleton.preimage hφ
   rcases normal_eq_bot_or_eq_top_of_dense hΓ hker with h | h

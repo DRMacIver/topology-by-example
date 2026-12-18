@@ -101,7 +101,7 @@ private theorem hereditary [SigmaCompactSpace X] : HereditarilySeparableSpace X 
   apply isSeparable_univ_iff.mp
   let K (n : ℕ) := (Subtype.val : S → X) ⁻¹' compactCovering X n
   have he : (univ : Set S) = ⋃ n, K n := by
-    simp [K, ← preimage_iUnion, iUnion_compactCovering]
+    simp only [← preimage_iUnion, iUnion_compactCovering, preimage_univ, K]
   rw [he]
   apply isSeparable_iUnion.mpr
   intro n
@@ -321,11 +321,11 @@ private def q (p : ℝ × B) : X B := by
 
 private theorem q_irr {r : ℝ} (hr : Irrational r) (b : B) :
     q (r, b) = other |r| (irr_abs hr) (abs_pos.mpr hr.ne_zero) b := by
-  simp [q, hr]
+  simp only [q, hr, ↓reduceDIte]
 
 private theorem q_rat {r : ℝ} (hr : ¬Irrational r) (b : B) :
     q (r, b) = rat r hr := by
-  simp [q, hr]
+  simp only [q, hr, ↓reduceDIte]
 
 private def height : X B → ℝ
   | rat r _ => |r|
@@ -398,11 +398,11 @@ private theorem through [Nontrivial B] (x y : X B) :
       · refine ⟨-r, ?_⟩
         unfold line
         rw [ite_eq_left (by linarith), q_irr hr.neg]
-        simp [abs_of_pos hp]
+        simp only [abs_neg, abs_of_pos hp]
       · refine ⟨r, ?_⟩
         unfold line
         rw [ite_eq_right hp.not_ge, q_irr hr]
-        simp [abs_of_pos hp]
+        simp only [abs_of_pos hp]
   by_cases h : label x = label y
   · obtain ⟨c, hc⟩ := exists_ne (label x)
     exact ⟨label x, c, hc.symm, on_line _ _ x (.inl rfl), on_line _ _ y (.inl h.symm)⟩
@@ -415,8 +415,8 @@ private instance [Nontrivial B] : InjectivelyPathConnectedSpace (X B) where
     let p : Path (line b c r) (line b c s) := {
       toFun t := line b c (r + t.val * (s - r))
       continuous_toFun := (cont_line b c).comp (by fun_prop)
-      source' := by simp
-      target' := by simp }
+      source' := by simp only [Icc.coe_zero, zero_mul, add_zero]
+      target' := by simp only [Icc.coe_one, one_mul, add_sub_cancel] }
     exact ⟨p, fun _ _ e ↦ Subtype.ext (mul_right_cancel₀ hrs
       (add_left_cancel (line_inj hbc e)))⟩
 
@@ -427,7 +427,7 @@ private theorem fiber {r : ℝ} (hr : Irrational r) (hp : 0 < r) :
   · have he : (other r hr hp : B → X B) = fun b ↦ q (r, b) := by
       ext b
       rw [q_irr hr]
-      simp [abs_of_pos hp]
+      simp only [abs_of_pos hp]
     rw [he]
     exact cont_q.comp (continuous_const.prodMk continuous_id)
   · intro S hs
@@ -435,7 +435,8 @@ private theorem fiber {r : ℝ} (hr : Irrational r) (hp : 0 < r) :
     have he : q ⁻¹' (other r hr hp '' S) = {p : ℝ × B | |p.1| = r} ∩ Prod.snd ⁻¹' S := by
       ext ⟨t, b⟩
       by_cases ht : Irrational t
-      · simp [q_irr ht, eq_comm, and_comm]
+      · simp only [mem_preimage, q_irr ht, mem_image, other.injEq, eq_comm, and_comm, ↓existsAndEq,
+          true_and, mem_inter_iff, mem_ofPred_eq]
       · have hn : |t| ≠ r := by
           intro e
           rw [← e] at hr
@@ -443,7 +444,8 @@ private theorem fiber {r : ℝ} (hr : Irrational r) (hp : 0 < r) :
           · exact ht (by rwa [abs_of_nonneg h] at hr)
           · rw [abs_of_nonpos h] at hr
             exact ht hr.of_neg
-        simp [q_rat ht, hn]
+        simp only [mem_preimage, q_rat ht, mem_image, reduceCtorEq, and_false, exists_false,
+            mem_inter_iff, mem_ofPred_eq, hn, false_and]
     rw [he]
     exact (isClosed_eq continuous_fst.abs continuous_const).inter (hs.preimage continuous_snd)
 
@@ -494,15 +496,15 @@ private instance [T1Space B] : T1Space (X B) where
   t1 x := by
     cases x with
     | other r hr hp b =>
-      simpa using (fiber hr hp).isClosedMap {b} isClosed_singleton
+      simpa only [image_singleton] using (fiber hr hp).isClosedMap { b } isClosed_singleton
     | rat r hr =>
       apply isClosed_coinduced.mpr
       have he : q ⁻¹' ({rat r hr} : Set (X B)) = {p : ℝ × B | p.1 = r} := by
         ext ⟨s, b⟩
         by_cases h : Irrational s
         · have hn : s ≠ r := fun e ↦ hr (e ▸ h)
-          simp [q_irr h, hn]
-        · simp [q_rat h]
+          simp only [mem_preimage, q_irr h, mem_singleton_iff, reduceCtorEq, mem_ofPred_eq, hn]
+        · simp only [mem_preimage, q_rat h, mem_singleton_iff, rat.injEq, mem_ofPred_eq]
       rw [he]
       exact isClosed_eq continuous_fst continuous_const
 
@@ -1281,7 +1283,7 @@ private lemma exists_inj_loop_in_box {a b c d : ℝ} (hab : a < b) (hcd : c < d)
   have hfx_bounds : ∀ t : I, a ≤ fx t.val ∧ fx t.val ≤ b := fun t ↦ by
     have ht0 : 0 ≤ t.val := t.property.1
     have ht1 : t.val ≤ 1 := t.property.2
-    dsimp [fx]
+    dsimp only [one_div, fx]
     split_ifs with h1 h2
     · constructor <;> nlinarith
     · exact hx1_mem
@@ -1289,7 +1291,7 @@ private lemma exists_inj_loop_in_box {a b c d : ℝ} (hab : a < b) (hcd : c < d)
   have hfy_bounds : ∀ t : I, c ≤ fy t.val ∧ fy t.val ≤ d := fun t ↦ by
     have ht0 : 0 ≤ t.val := t.property.1
     have ht1 : t.val ≤ 1 := t.property.2
-    dsimp [fy]
+    dsimp only [one_div, fy]
     split_ifs with h1 h2
     · exact hp2
     · constructor <;> nlinarith
@@ -1324,9 +1326,10 @@ private lemma exists_inj_loop_in_box {a b c d : ℝ} (hab : a < b) (hcd : c < d)
     source' := by
       ext
       · change fx 0 = p.1.val
-        simp [fx]
+        simp only [one_div, inv_nonneg, Nat.ofNat_nonneg, ↓reduceIte, mul_zero, zero_mul, add_zero,
+            fx]
       · change fy 0 = p.2.val
-        simp [fy]
+        simp only [one_div, inv_nonneg, Nat.ofNat_nonneg, ↓reduceIte, fy]
     target' := by
       ext
       · change fx 1 = p.1.val
@@ -1404,8 +1407,8 @@ private lemma injectivelyPathConnected_box_prod {A : Set (I × I)} {B : Set Part
       toFun := fun t ↦ ⟨(γ t, if t = 0 then y₁ else if t = 1 then y₂ else ppnNone),
         hAbox (γ t) (hγbox t).1 (hγbox t).2.1 (hγbox t).2.2.1 (hγbox t).2.2.2, hbridge_mem t⟩
       continuous_toFun := (γ.continuous.prodMk hbridge_cont).subtype_mk _
-      source' := Subtype.ext (Prod.ext γ.source (by simp))
-      target' := Subtype.ext (Prod.ext γ.target (by simp))
+      source' := Subtype.ext (Prod.ext γ.source (by simp only [↓reduceIte]))
+      target' := Subtype.ext (Prod.ext γ.target (by simp only [one_ne_zero, ↓reduceIte]))
     }, ?_⟩
     intro s t heq
     have h1 : γ s = γ t := congrArg (fun z : (A ×ˢ B : Set SqPPN) ↦ z.val.1) heq
@@ -1489,8 +1492,8 @@ private lemma injectivelyPathConnected_box_prod {A : Set (I × I)} {B : Set Part
       toFun := fun t ↦ ⟨(seg t, if t = 0 then y₁ else if t = 1 then y₂ else ppnNone),
         hseg_mem t, hbridge_mem t⟩
       continuous_toFun := (seg.continuous.prodMk hbridge_cont).subtype_mk _
-      source' := Subtype.ext (Prod.ext seg.source (by simp))
-      target' := Subtype.ext (Prod.ext seg.target (by simp))
+      source' := Subtype.ext (Prod.ext seg.source (by simp only [↓reduceIte]))
+      target' := Subtype.ext (Prod.ext seg.target (by simp only [one_ne_zero, ↓reduceIte]))
     }, fun s t heq ↦ hseg_inj (congrArg (fun z : (A ×ˢ B : Set SqPPN) ↦ z.val.1) heq)⟩
 
 private lemma sqppn_injectivelyPathConnected : InjectivelyPathConnectedSpace SqPPN := by
@@ -1551,20 +1554,20 @@ private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConn
     let δ₁ : ℝ := min (q₁.1.val - (p.1.val - ε₁ / 2)) ((p.1.val + ε₁ / 2) - q₁.1.val) / 2
     let δ₂ : ℝ := min (q₁.2.val - (p.2.val - ε₂ / 2)) ((p.2.val + ε₂ / 2) - q₁.2.val) / 2
     have hδ₁ : 0 < δ₁ := by
-      dsimp [δ₁]; apply half_pos; exact lt_min (by linarith [hq11.1]) (by linarith [hq11.2])
+      dsimp only [δ₁]; apply half_pos; exact lt_min (by linarith [hq11.1]) (by linarith [hq11.2])
     have hδ₂ : 0 < δ₂ := by
-      dsimp [δ₂]; apply half_pos; exact lt_min (by linarith [hq12.1]) (by linarith [hq12.2])
+      dsimp only [δ₂]; apply half_pos; exact lt_min (by linarith [hq12.1]) (by linarith [hq12.2])
     let a' : ℝ := max 0 (q₁.1.val - δ₁)
     let b' : ℝ := min 1 (q₁.1.val + δ₁)
     let c' : ℝ := max 0 (q₁.2.val - δ₂)
     let d' : ℝ := min 1 (q₁.2.val + δ₂)
     have ha'b' : a' < b' := by
-      dsimp [a', b']; simp only [max_lt_iff, lt_min_iff]
+      dsimp only [a', b']; simp only [max_lt_iff, lt_min_iff]
       have h0 : (0 : ℝ) ≤ q₁.1.val := q₁.1.property.1
       have h1 : q₁.1.val ≤ (1 : ℝ) := q₁.1.property.2
       exact ⟨⟨zero_lt_one, by linarith⟩, ⟨by linarith, by linarith⟩⟩
     have hc'd' : c' < d' := by
-      dsimp [c', d']; simp only [max_lt_iff, lt_min_iff]
+      dsimp only [c', d']; simp only [max_lt_iff, lt_min_iff]
       have h0 : (0 : ℝ) ≤ q₁.2.val := q₁.2.property.1
       have h1 : q₁.2.val ≤ (1 : ℝ) := q₁.2.property.2
       exact ⟨⟨zero_lt_one, by linarith⟩, ⟨by linarith, by linarith⟩⟩
@@ -1591,8 +1594,8 @@ private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConn
       toFun := fun t ↦ ⟨(γ t, if t = 0 then z₁ else if t = 1 then z₂ else ppnNone),
         hγmem t, hbridge_mem t⟩
       continuous_toFun := (γ.continuous.prodMk hbridge_cont).subtype_mk _
-      source' := Subtype.ext (Prod.ext γ.source (by simp))
-      target' := Subtype.ext (Prod.ext γ.target (by simp))
+      source' := Subtype.ext (Prod.ext γ.source (by simp only [↓reduceIte]))
+      target' := Subtype.ext (Prod.ext γ.target (by simp only [one_ne_zero, ↓reduceIte]))
     }, ?_⟩
     intro s t heq
     have h1 : γ s = γ t := congrArg (fun w : ((S₁ ×ˢ S₂) ×ˢ B : Set SqPPN) ↦ w.val.1) heq
@@ -1650,7 +1653,7 @@ private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConn
           0 ≤ u → u ≤ 1 → lo < (1 - u) * x + u * y ∧ (1 - u) * x + u * y < hi := by
         intro lo hi x y u hx1 hx2 hy1 hy2 hu0 hu1
         by_cases hu : u = 0
-        · subst hu; simpa using ⟨hx1, hx2⟩
+        · subst hu; simpa only [sub_zero, one_mul, zero_mul, add_zero] using ⟨hx1, hx2⟩
         · have hupos : 0 < u := lt_of_le_of_ne hu0 (Ne.symm hu)
           exact ⟨by nlinarith, by nlinarith⟩
       exact ⟨hcvx h11.1 h11.2 h21.1 h21.2 t.property.1 t.property.2,
@@ -1679,8 +1682,8 @@ private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConn
       toFun := fun t ↦ ⟨(seg t, if t = 0 then z₁ else if t = 1 then z₂ else ppnNone),
         hseg_mem t, hbridge_mem t⟩
       continuous_toFun := (seg.continuous.prodMk hbridge_cont).subtype_mk _
-      source' := Subtype.ext (Prod.ext seg.source (by simp))
-      target' := Subtype.ext (Prod.ext seg.target (by simp))
+      source' := Subtype.ext (Prod.ext seg.source (by simp only [↓reduceIte]))
+      target' := Subtype.ext (Prod.ext seg.target (by simp only [one_ne_zero, ↓reduceIte]))
     }, fun s t heq ↦ hseg_inj (congrArg (fun w : ((S₁ ×ˢ S₂) ×ˢ B : Set SqPPN) ↦ w.val.1) heq)⟩
 
 /-! ### Solutions to TBE-OP-10593, 10935, 10936, 11052, 11056 -/

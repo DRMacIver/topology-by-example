@@ -6,16 +6,16 @@
 \newcommand{\err}{\operatorname{err}}
 
 \title[Whyburn $C_p(X)$ of Uncountable Tightness]{A Whyburn Function Space $C_p(X)$ of Uncountable Tightness}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We construct in $\ZFC$ a Tychonoff space $X$ whose pointwise function space $\Cp{X}$ is a Whyburn (AP) space yet fails to have countable tightness. This answers in the negative Question~4.4 of Bella and Yaschenko (1999), reprinted as Open Problem~4.2.1 in Volume~2 of Tkachuk's $C_p$-theory problem book (2014). Starting from a bounding scale $\{h_\alpha : \alpha < \bnum\}$ of strictly increasing functions $\N \to \N$, we adjoin a limit point to each column of a countable grid $\N \times \N$ together with an ordinal spine of length $\bnum$, declaring each cell, each column with its limit, and each initial segment of the spine together with the cells on or below its graph to be clopen. The spine witnesses that $X$ is not Lindel\"of, so $\Cp{X}$ fails countable tightness. To show that $\Cp{X}$ is Whyburn, we approximate any $z \in \cl{A} \setminus A$ by a countable union of closed subsets $B_k \subseteq A$ controlling $z$ on growing finite parts of the grid and column limits while covering all $k$-tuples of spine levels. Unboundedness of the scale couples tails of the spine to tails of the column limits, allowing a diagonalisation and transfinite thinning onto separated transition intervals that keeps each $B_k$ closed and prevents any extraneous accumulation point outside $\bigcup_k B_k$.
 \end{abstract}
-\JournalMasthead{TBE-J-00055}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00055}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0639}. Article page: \url{https://topologybyexample.com/journal/00055/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0639}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00055/}. CC BY 4.0.}
 
 \section{Introduction}
 

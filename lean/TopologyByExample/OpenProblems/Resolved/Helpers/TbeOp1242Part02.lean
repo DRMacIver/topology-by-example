@@ -296,7 +296,7 @@ theorem exists_mem_K_annulus_not_mem_circle {c : RatCircleIdx} {x p : ℂ} {K : 
     have hw : dist w x = ρ := hw
     have hwS := hcon w hwK (by rw [hw]; exact hρ.1) (by rw [hw]; exact hρ.2)
     rcases le_total 0 (circleCoord c.centre x w).im with h | h
-    · exact Or.inl ⟨w, ⟨⟨hwK, hwS⟩, by simpa using h⟩, hw⟩
+    · exact Or.inl ⟨w, ⟨⟨hwK, hwS⟩, by simpa only [one_mul, mem_ofPred_eq] using h⟩, hw⟩
     · exact Or.inr ⟨w, ⟨⟨hwK, hwS⟩, by simpa using h⟩, hw⟩
   obtain ⟨ρ₁, ρ₂, hρ, hsub, hC⟩ := exists_Ioo_subset_of_subset_union hrR (hclosed (-1)) hcov
   obtain ⟨hrρ, hρR⟩ := (Ioo_subset_Ioo_iff hρ).1 hsub
@@ -743,10 +743,10 @@ theorem normal_finite_shrinking' [NormalSpace X] {m : ℕ} (U : Fin m → Set X)
       · by_cases hji : j = i₀ <;> simp [W', hji, hV₀o, hWo j]
       · refine eq_univ_of_forall fun x ↦ ?_
         by_cases hxF : x ∈ F
-        · exact mem_iUnion.2 ⟨i₀, by simp [W', hFV₀ hxF]⟩
+        · exact mem_iUnion.2 ⟨i₀, by simp only [↓reduceIte, hFV₀ hxF, W']⟩
         · simp only [F, mem_compl_iff, not_not] at hxF
           obtain ⟨j, hji, hj⟩ := mem_iUnion₂.1 hxF
-          exact mem_iUnion.2 ⟨j, by simp [W', hji, hj]⟩
+          exact mem_iUnion.2 ⟨j, by simp only [hji, ↓reduceIte, hj, W']⟩
       · intro j hjlt
         by_cases hji : j = i₀
         · subst hji
@@ -759,7 +759,7 @@ theorem normal_finite_shrinking' [NormalSpace X] {m : ℕ} (U : Fin m → Set X)
         have hji : j ≠ i₀ := fun h ↦ by
           have : j.val = k := congrArg Fin.val h
           omega
-        simp [W', hji, hWge j (Nat.le_of_succ_le hjge)]
+        simp only [hji, ↓reduceIte, hWge j (Nat.le_of_succ_le hjge), W']
   obtain ⟨W, hWo, hWcov, hWlt, _⟩ := hstep m le_rfl
   exact ⟨W, hWo, fun i ↦ hWlt i i.isLt, hWcov⟩
 
@@ -871,7 +871,7 @@ theorem coveringDimLe_one_of_closed_disjoint [CompletelyNormalSpace X] [Lindelof
       exact hxF (mem_iUnion.2 ⟨i, by rw [(hWo i).frontier_eq]; exact ⟨hxi, hxW⟩⟩)
     · simp only [mem_iUnion, not_exists]
       intro j hji hxj
-      have := hmin j (by simp [T, hxj])
+      have := hmin j (by simp only [Finset.mem_filter, Finset.mem_univ, hxj, and_self, T])
       exact absurd hji (not_lt.2 this)
   refine ⟨Fin k ⊕ Fin k, inferInstance, Sum.elim H fun i ↦ O i ∩ U i, ?_, ?_, ?_⟩
   · rintro (i | i)
@@ -1497,16 +1497,16 @@ theorem thmOne (K C : Set ℂ) (hK : IsCompact K) (hKc : IsConnected K) (hKn : K
       · exact Or.inl h
       · exact Or.inr ⟨T.fst_mem_E_of_mem_Tseg hp, hgT p hp h⟩
     · rintro _ ⟨t, rfl⟩
-      simpa [T.idx_d] using T.seg_subset_Tseg t
+      simpa only [T.idx_d] using T.seg_subset_Tseg t
     · rintro _ ⟨t, rfl⟩
-      simpa [T.idx_d, hgd] using lft_le_mid t
+      simpa only [T.idx_d, hgd] using lft_le_mid t
     · rintro _ ⟨t, rfl⟩
-      simpa [T.idx_d, hgd] using mid_le_rgt t
+      simpa only [hgd, T.idx_d] using mid_le_rgt t
     · rintro _ ⟨t, rfl⟩ n
       exact ⟨_, rfl⟩
     · rintro _ ⟨t, rfl⟩ n h
-      have := congrArg List.length (T.d_injective (by simpa [T.idx_d] using h))
-      simp at this
+      have := congrArg List.length (T.d_injective (by simpa only [T.idx_d] using h))
+      simp only [List.length_cons, Nat.add_eq_left, one_ne_zero] at this
     · rintro _ ⟨t, rfl⟩ n
       have hn : Even (2 * n) := even_two_mul n
       simp only [T.idx_d, hgd]
@@ -1515,7 +1515,7 @@ theorem thmOne (K C : Set ℂ) (hK : IsCompact K) (hKc : IsConnected K) (hKn : K
       have hn : ¬ Even (2 * n + 1) := Nat.not_even_iff_odd.2 (odd_two_mul_add_one n)
       simp only [T.idx_d, hgd]
       exact ⟨lft_cons_odd hn t, rgt_cons_odd hn t⟩
-    · simpa [T.idx_d, hgd] using mid_lt_rgt []
+    · simpa only [hgd, T.idx_d] using mid_lt_rgt []
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1242
 

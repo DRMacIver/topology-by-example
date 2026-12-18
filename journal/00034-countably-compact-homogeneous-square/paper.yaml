@@ -2,13 +2,13 @@ id: TBE-J-00034
 slug: countably-compact-homogeneous-square
 title: "A $\\mathsf{ZFC}$ Countably Compact Homogeneous Space Whose Square Is Not Pseudocompact"
 short_title: "Countably compact homogeneous non-pseudocompact square"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Compacta & Homogeneity"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -59,6 +59,10 @@ novelty_note: >-
   2026 located no prior published $\mathsf{ZFC}$ resolution of Questions 1B.3,
   1B.4(b), or 1B.6; as always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00034-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

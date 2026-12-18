@@ -137,8 +137,8 @@ theorem not_cozero : ¬CozeroComplementedSpace Space := by
   refine ⟨coordinateLine x n t, hs ?_, fun hy ↦ ?_⟩
   · intro i
     by_cases hi : i = n
-    · simpa [coordinateLine, hi] using ht
-    · simpa [coordinateLine, hi] using hv i
+    · simpa only [hi, coordinateLine, Function.update_self] using ht
+    · simpa only [coordinateLine, ne_eq, hi, not_false_eq_true, Function.update_of_ne] using hv i
   · exact (not_lt.mpr (show 0 ≤ t by simpa [coordinateLine] using hy n)) hlt
 
 end BoxRealPower
@@ -292,7 +292,7 @@ theorem spectrum : ¬CountableEndomorphisms (PrimeSpectrum ℤ) := by
   apply continuous_def.mpr
   intro U hU
   rcases SpecIntSpace.isOpen_iff.mp hU with rfl | ⟨hg, hfin⟩
-  · simp
+  · simp only [preimage_empty, isOpen_empty]
   refine SpecIntSpace.isOpen_iff.mpr (.inr ⟨?_, hfin.subset ?_⟩)
   · rw [mem_preimage, (hf ⟨none⟩).elim id id]
     exact hg
@@ -323,7 +323,7 @@ theorem ultrafilter (F : Ultrafilter ℕ) : ¬CountableEndomorphisms (Ultrafilte
   · apply UltrafilterTopology.isOpen_iff.mpr
     exact .inl (mem_of_superset (inter_mem h hm) fun x hx ↦ by
       rw [mem_preimage, hf x hx.2]; exact hx.1)
-  simp
+  simp only [preimage_empty, isOpen_empty]
 
 
 
@@ -522,7 +522,8 @@ private def node (x : Vertices) : PartialEquiv (Fin 0 → ℝ) Wedge where
   map_source' _ _ := rfl
   map_target' _ _ := by
     rw [mem_ball_zero_iff]
-    simp [Pi.norm_def]
+    simp only [Pi.norm_def, Finset.univ_eq_empty, Finset.sup_eq_bot_of_isEmpty, bot_eq_zero',
+        NNReal.coe_zero, zero_lt_one]
   left_inv' v _ := by ext i; exact i.elim0
   right_inv' _ hx := hx.symm
 
@@ -779,7 +780,7 @@ private theorem indiscrete_open_iff {A : Type*} (s : Set (WithTopology A ⊤)) :
       exact iff_true_intro (h x (WithTopology.toTopology ⊤ y) hx)
     · left
       simp only [not_nonempty_iff_eq_empty] at hn
-      simp [hn]
+      simp only [hn, preimage_empty]
 
 /-- A partition space is the topological sum of its indiscrete blocks. -/
 def blockHomeomorph (f : X → I) : (Σ i, Block f i) ≃ₜ WithTopology X (topology f) :=
@@ -1354,8 +1355,9 @@ theorem CocountableReal.double_radial :
   have h₂ : Tendsto (fun i ↦ (f i).2) L (𝓝 x.2) := by
     refine tendsto_nhds.mpr fun U ho hu ↦ ?_
     rcases (IndiscreteTopology.isOpen_iff _).mp ho with h | h
-    · simp_all
-    · simp_all
+    · simp_all only [nonempty_subtype, Subtype.forall, isOpen_empty, mem_empty_iff_false]
+    · simp_all only [nonempty_subtype, Subtype.forall, isOpen_univ, mem_univ, preimage_univ,
+        univ_mem]
   have h₁ : Tendsto (fun i ↦ (f i).1) L (𝓝 x.1) := by
     rw [show (fun i ↦ (f i).1) = Subtype.val from funext he]
     exact ht
@@ -1591,7 +1593,7 @@ theorem isClosed_deGrootDual_iff {X : Type*} (t : TopologicalSpace X) (F : Set X
   · rintro ⟨ℱ, hℱ, hEq⟩
     refine ⟨ℱ, hℱ, ?_⟩
     rw [← compl_compl F, hEq, compl_iUnion₂]
-    simp
+    simp only [compl_compl]
   · rintro ⟨ℱ, hℱ, rfl⟩
     exact ⟨ℱ, hℱ, by simp⟩
 
@@ -1722,9 +1724,9 @@ def tau : TopologicalSpace YSpace where
   isOpen_univ := Or.inr ⟨mem_univ _, fun 𝒰 _ ↦ ⟨by simp, Filter.univ_mem⟩⟩
   isOpen_inter U V hU hV := by
     rcases hU with rfl | ⟨hzU, hU⟩
-    · left; simp
+    · left; simp only [empty_subset, inf_of_le_left]
     rcases hV with rfl | ⟨hzV, hV⟩
-    · left; simp
+    · left; simp only [empty_subset, inf_of_le_right]
     right
     refine ⟨⟨hzU, hzV⟩, fun 𝒰 ⟨n, hnU, hnV⟩ ↦ ?_⟩
     obtain ⟨hfinU, hDU⟩ := hU 𝒰 ⟨n, hnU⟩
@@ -1769,7 +1771,8 @@ theorem isOpen_compl_singleton {q : YSpace} (hq : q ≠ z) : @IsOpen YSpace tau 
   refine Or.inr ⟨hq.symm, fun 𝒰 _ ↦ ⟨?_, ?_⟩⟩
   · cases q with
     | z => exact absurd rfl hq
-    | nat m => simp
+    | nat m => simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true,
+        not_true_eq_false, ofPred_false, finite_empty]
     | grp 𝒱 m =>
       refine (finite_singleton m).subset fun k hk ↦ ?_
       simp only [mem_ofPred_eq, mem_compl_iff, mem_singleton_iff, not_not] at hk
@@ -1779,11 +1782,12 @@ theorem isOpen_compl_singleton {q : YSpace} (hq : q ≠ z) : @IsOpen YSpace tau 
     | nat m =>
       exact mem_freeUltra_of_cofinite 𝒰 (by
         have : ({n : ℕ | nat n ∉ ({nat m} : Set YSpace)})ᶜ = {m} := by
-          ext k; simp
+          ext k; simp only [mem_singleton_iff, nat.injEq, compl_ne_eq_singleton]
         simp [mem_compl_iff])
     | grp 𝒱 m =>
       have : {n : ℕ | nat n ∈ ({grp 𝒱 m}ᶜ : Set YSpace)} = univ := by
-        ext k; simp
+        ext k; simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true,
+            ofPred_true, mem_univ]
       rw [this]
       exact Filter.univ_mem
 
@@ -1892,7 +1896,7 @@ theorem mem_compactSaturated_tau_iff (K : Set YSpace) :
           have : Fintype.card (Fin k) ≤ Fintype.card Sfin :=
             Fintype.card_le_of_injective (fun j ↦ ⟨u j, huS j⟩)
               (fun j₁ j₂ h ↦ hu_inj (congrArg Subtype.val h))
-          simpa using this
+          simpa only [ge_iff_le, Fintype.card_fin, Fintype.card_coe] using this
         omega
       obtain ⟨j₀, hj₀⟩ := hex_j
       have hcompl_mem : ∀ 𝒰 ∈ Sfin, (A j₀)ᶜ ∈ 𝒰.val := fun 𝒰 h𝒰 ↦
@@ -1994,7 +1998,7 @@ theorem mem_compactSaturated_tau_iff (K : Set YSpace) :
       · obtain ⟨i₀, hi₀⟩ := mem_iUnion.mp (hcov (Or.inl rfl))
         refine ⟨{i₀}, fun y hy ↦ ?_⟩
         rcases hy with rfl | ⟨hyK, n, rfl⟩
-        · simpa using hi₀
+        · simpa only [Finset.mem_singleton, iUnion_iUnion_eq_left] using hi₀
         · exact absurd ⟨n, hyK⟩ hhit
 
 /-- Lemma 7 of Yokoyama: `τ^d`-open sets. -/
@@ -2010,14 +2014,15 @@ theorem isOpen_tau_dual_iff (U : Set YSpace) :
     by_cases hFe : ℱ = ∅
     · left
       rw [hFe] at hEq
-      have : Uᶜ = univ := by simpa using hEq
-      simpa using congrArg compl this
+      have : Uᶜ = univ := by simpa only [compl_univ_iff, mem_empty_iff_false, iInter_of_empty,
+          iInter_univ] using hEq
+      simpa only [compl_compl, compl_univ] using congrArg compl this
     obtain ⟨K₀, hK₀⟩ := ne_empty_iff_nonempty.mp hFe
     by_cases hK₀e : ∃ K ∈ ℱ, K = ∅
     · right; left
       obtain ⟨K, hK, rfl⟩ := hK₀e
       have : Uᶜ = ∅ := eq_empty_of_subset_empty (hEq ▸ biInter_subset_of_mem hK)
-      simpa using congrArg compl this
+      simpa only [compl_compl, compl_empty] using congrArg compl this
     right; right
     push Not at hK₀e
     have hK₀prop := (mem_compactSaturated_tau_iff K₀).mp (hℱ K₀ hK₀) |>.resolve_left
@@ -2144,7 +2149,7 @@ theorem isOpen_rho_iff (U : Set YSpace) :
         intro K hK
         rw [hAll K hK]
         trivial
-      simpa using congrArg compl this
+      simpa only [compl_compl, compl_univ] using congrArg compl this
     push Not at hAll
     obtain ⟨K₀, hK₀, hK₀ne⟩ := hAll
     have hK₀prop := (hPhi K₀).mp (hℱ K₀ hK₀) |>.resolve_left hK₀ne
@@ -2176,7 +2181,8 @@ theorem isOpen_M_iff (U : Set YSpace) :
     obtain ⟨n, hn⟩ := (infinite_univ.sdiff (hgrp 𝒰)).nonempty
     have hD : {n : ℕ | nat n ∈ U} ∈ 𝒰.val := (htau'.2 𝒰 ⟨n, not_not.mp hn.2⟩).2
     have hEmpty : ({n : ℕ | nat n ∉ U} ∩ {n : ℕ | nat n ∈ U}) ∈ 𝒰.val := Filter.inter_mem h𝒰 hD
-    have : ({n : ℕ | nat n ∉ U} ∩ {n : ℕ | nat n ∈ U}) = ∅ := by ext m; simp
+    have : ({n : ℕ | nat n ∉ U} ∩ {n : ℕ | nat n ∈ U}) = ∅ := by ext m; simp only [mem_inter_iff,
+        mem_ofPred_eq, not_and_self, mem_empty_iff_false]
     rw [this] at hEmpty
     exact 𝒰.val.empty_notMem hEmpty
   · rintro (rfl | ⟨hzU, hnat, hgrp⟩)
@@ -2223,11 +2229,14 @@ theorem isClosed_ZUnionNat_in_M_dual :
         refine ⟨Ne.symm hyz, ?_, fun 𝒰 ↦ ?_⟩
         · cases y with
           | z => exact absurd rfl hyz
-          | nat m => simp
-          | grp _ _ => simp
+          | nat m => simp only [mem_compl_iff, mem_singleton_iff, nat.injEq, Decidable.not_not,
+              ofPred_eq_eq_singleton, finite_singleton]
+          | grp _ _ => simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq,
+              not_false_eq_true, not_true_eq_false, ofPred_false, finite_empty]
         · cases y with
           | z => exact absurd rfl hyz
-          | nat _ => simp
+          | nat _ => simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true,
+              not_true_eq_false, ofPred_false, finite_empty]
           | grp 𝒱 m =>
             refine (finite_singleton m).subset fun k hk ↦ ?_
             simp only [mem_ofPred_eq, mem_compl_iff, mem_singleton_iff, not_not] at hk
@@ -2251,7 +2260,8 @@ theorem not_isClosed_ZUnionNat_in_tau_ddd :
       rw [isOpen_rho_iff]
       right
       refine ⟨fun ⟨_, _, h⟩ ↦ (by cases h), fun 𝒰 ↦ ?_⟩
-      simp [V]
+      simp only [mem_compl_iff, mem_image, mem_singleton_iff, reduceCtorEq, and_false,
+          exists_const, not_false_eq_true, not_true_eq_false, ofPred_false, finite_empty, V]
     have hcov : K ⊆ ⋃ p : ℕ, V p := by
       intro y _
       cases y with
@@ -2265,7 +2275,8 @@ theorem not_isClosed_ZUnionNat_in_tau_ddd :
     exact hpq ⟨p, fun hEq ↦ hp.2 (hEq ▸ hqt), rfl⟩
   by_cases hFe : ℱ = ∅
   · rw [hFe] at hEq
-    have hUniv : ZUnionNat = univ := by simpa using hEq
+    have hUniv : ZUnionNat = univ := by simpa only [mem_empty_iff_false, iInter_of_empty,
+        iInter_univ] using hEq
     obtain ⟨𝒰₀⟩ := freeUltra_nonempty
     have hmem : grp 𝒰₀ 0 ∈ ZUnionNat := hUniv ▸ mem_univ _
     rcases hmem with h | ⟨_, h⟩ <;> cases h

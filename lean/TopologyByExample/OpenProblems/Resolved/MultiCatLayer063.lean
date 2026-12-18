@@ -144,7 +144,7 @@ theorem omegaFull_of_dense_isCofinallyPolish [T35Space X] {D : Set (CpUnitInterv
       have hval : Subtype.val '' (g ⁻¹' V) = O ∩ D := by
         rw [← hOV]
         ext x
-        simp [and_comm]
+        simp only [Subtype.image_preimage_coe, mem_inter_iff, and_comm]
       obtain ⟨p, hp⟩ := hVn
       obtain ⟨d, rfl⟩ := hgs p
       rw [himg, hval]
@@ -250,13 +250,14 @@ private theorem surjective_flatten : Surjective (flatten (D := D)) := by
     (by simpa using ht.neg.max (tendsto_const_nhds (x := (0 : ℝ))))
   refine ⟨(a, M, fun b ↦ cond b v w), Subtype.ext (funext fun x ↦ ?_)⟩
   induction x using OnePoint.rec with
-  | infty => simp [flatten, a]
+  | infty => simp only [flatten, cond_eq_ite, ↓reduceIte, Bool.false_eq_true, decode_infty,
+      sub_self, mul_zero, add_zero, a]
   | coe d =>
     change a + M * (decode v d - decode w d) = f.val d
     rw [hv, hw]
     have hh : max (h d) 0 - max (-h d) 0 = h d := by by_cases h0 : 0 ≤ h d <;> grind
     rw [hh]
-    dsimp [h, g]
+    dsimp only [h, g]
     field_simp
     ring
 
@@ -313,8 +314,9 @@ theorem cp_surjection :
     let f : CpSpace (ℕ × K) := ⟨fun x ↦ (F (idx.symm x.1)).val x.2,
       continuous_prod_of_discrete_left.mpr (fun j ↦ (F (idx.symm j)).property)⟩
     refine ⟨f, Prod.ext ?_ (Prod.ext ?_ ?_)⟩
-    · simp [P, f, F, Sum.elim]
-    · simp [P, f, F, Sum.elim]
+    · simp only [cond_eq_ite, Equiv.symm_apply_apply, Sum.elim, ↓reduceIte, F, f, P]
+    · simp only [cond_eq_ite, Equiv.symm_apply_apply, Sum.elim, Bool.false_eq_true, ↓reduceIte, F,
+        f, P]
     · funext b n
       apply (congrArg Φ ?_).trans (hw b n)
       exact Subtype.ext (funext fun k ↦ by simp [sec, f, F, Sum.elim])

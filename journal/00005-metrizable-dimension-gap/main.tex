@@ -2,16 +2,16 @@
 \input{preamble.tex}
 
 \title[Metrizable Spaces with Arbitrary Dimension Gap]{Metrizable Spaces with $\ind(X) = 0$ and Arbitrary Finite $\dim(X) = \Ind(X) = n$}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Lucas Wiman}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 For every positive integer $n$, we construct in $\ZFC$ a metrizable space $X_n$ with small inductive dimension $\ind(X_n) = 0$ and covering and large inductive dimensions $\dim(X_n) = \Ind(X_n) = n$. Starting from the unit $n$-cube $\I^n$, we lift along $2n$ separated sequences of open supports---two per coordinate---whose relatively clopen cuts separate points of $\I^n$ and within each sequence satisfy $\bd U_i \cap \cl{U_j} = \emptyset$ for all $i < j$. Each lifting step adjoins countably many labels from a metrizable zero-dimensional sequence space $C = W^\N$ together with $\ell^1(C)$-valued recording vectors whose norms vanish precisely outside the corresponding open support, making individual label sheets clopen over each support. A diagonal subset $B \subseteq C$ constructed in $\ZFC$ avoids every base-indexed family of closed relations in $C \times C^\N$; combined with the separation of frontiers from later closures, this yields a continuous ambient section avoiding any closed obstacle disjoint from the lifted space, preserving the lower bound $\dim(X_n) \ge \dim(\I^n) = n$. Simultaneously, the lift preserves a cover of $\I^n$ by $n + 1$ subspaces embeddable in countable powers of discrete spaces, yielding the matching upper bound $\dim(X_n) \le \Ind(X_n) \le n$. Taking $n = 2$ gives a $\ZFC$ metrizable space with $\dim(X) - \ind(X) > 1$, settling the longstanding dimension-gap problems of Roy, Pol, and Kulesza.
 \end{abstract}
-\JournalMasthead{TBE-J-00005}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00005}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof by GPT-6, contributed by Lucas Wiman (\texttt{lucaswiman}). Settles \TbeOp{0030} and \TbeOp{0084}. Article page: \url{https://topologybyexample.com/journal/00005/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof by GPT-6, contributed by Lucas Wiman (\texttt{lucaswiman}). Settles \TbeOp{0030} and \TbeOp{0084}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00005/}. CC BY 4.0.}
 
 \section{Introduction}
 

@@ -106,7 +106,8 @@ theorem isClosed_singleton_dup : IsClosed ({dup} : Set SierpinskiCircle) := by
   refine ⟨?_, fun h ↦ (h rfl).elim⟩
   have hpre : of ⁻¹' ({dup}ᶜ : Set SierpinskiCircle) = univ := by
     ext z
-    simp
+    simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq,
+        not_false_eq_true, mem_univ]
   rw [hpre]
   exact isOpen_univ
 
@@ -257,7 +258,7 @@ instance completelyNormalSpace : CompletelyNormalSpace SierpinskiCircle := by
 private theorem circle_exp_pi : Circle.exp π = -1 := by
   apply Subtype.ext
   rw [Circle.coe_exp, Complex.exp_mul_I]
-  simp
+  simp only [Complex.cos_pi, Complex.sin_pi, zero_mul, add_zero, Circle.coe_neg, Circle.coe_one]
 
 /-- Helper: `Circle.exp θ₁ = Circle.exp θ₂` iff `θ₁ - θ₂` is an integer multiple of `2π`. -/
 private theorem circle_exp_eq_exp_iff {θ₁ θ₂ : ℝ} :
@@ -265,7 +266,7 @@ private theorem circle_exp_eq_exp_iff {θ₁ θ₂ : ℝ} :
   constructor
   · intro h
     have hc : Complex.exp (θ₁ * Complex.I) = Complex.exp (θ₂ * Complex.I) := by
-      simpa [Circle.coe_exp] using congrArg (fun z : Circle ↦ (z : ℂ)) h
+      simpa only [Circle.coe_exp] using congrArg (fun z : Circle ↦ (z : ℂ)) h
     rw [Complex.exp_eq_exp_iff_exists_int] at hc
     obtain ⟨k, hk⟩ := hc
     refine ⟨k, ?_⟩
@@ -324,7 +325,7 @@ private theorem exists_path_from_dup_of_circle (α : unitInterval → Circle) (h
       exact hα_inj (of_injective h)
   exact ⟨{ toFun := g
            continuous_toFun := hg_cont
-           source' := by simp [g]
+           source' := by simp only [Icc.coe_eq_zero, ↓reduceIte, g]
            target' := by simp [g] }, hg_inj⟩
 
 /-- Helper: injective path in `SierpinskiCircle` from `dup` to `of (-1)` going around `Circle`. -/
@@ -335,14 +336,14 @@ private theorem exists_path_dup_of_neg_one :
     Circle.exp.continuous.comp (continuous_const.add (continuous_const.mul continuous_subtypeVal))
   have hα0 : α 0 = -1 := by
     change Circle.exp (π + 2 * π * 0) = -1
-    simpa using circle_exp_pi
+    simpa only [mul_zero, add_zero] using circle_exp_pi
   have hα1 : α 1 = -1 := by
     change Circle.exp (π + 2 * π * 1) = -1
     apply Subtype.ext
     rw [Circle.coe_exp, show (π + 2 * π * 1 : ℝ) = π + 2 * π by ring]
     push_cast
     rw [add_mul, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one, Complex.exp_mul_I]
-    simp
+    simp only [Complex.cos_pi, Complex.sin_pi, zero_mul, add_zero]
   let g : unitInterval → SierpinskiCircle := fun t ↦ if t.val = 0 then dup else of (α t)
   have hg_cont : Continuous g := by
     rw [continuous_def]
@@ -402,7 +403,7 @@ private theorem exists_path_dup_of_neg_one :
       exact Subtype.ext (mul_left_cancel₀ hpi (by linarith))
   exact ⟨{ toFun := g
            continuous_toFun := hg_cont
-           source' := by simp [g]
+           source' := by simp only [Icc.coe_eq_zero, ↓reduceIte, g]
            target' := by simp [g, hα1] }, hg_inj⟩
 
 /-- Helper: injective path in `Circle` between any two distinct points. -/
@@ -420,7 +421,8 @@ private theorem circle_exists_injective_path (z₁ z₂ : Circle) (hne : z₁ �
     have hnorm : ‖(w : ℂ)‖ = 1 := Circle.norm_coe w
     have hEq := Complex.norm_mul_exp_arg_mul_I (w : ℂ)
     rw [hnorm, show Complex.arg (w : ℂ) = 0 from h0] at hEq
-    simpa using hEq.symm
+    simpa only [Circle.coe_one, Complex.ofReal_one, Complex.ofReal_zero, zero_mul,
+        Complex.exp_zero, mul_one] using hEq.symm
   have hθ_mem : θ ∈ Ioc (-π) π := Complex.arg_mem_Ioc (w : ℂ)
   have hexp_w : Circle.exp θ = w := by
     apply Subtype.ext
@@ -428,7 +430,7 @@ private theorem circle_exists_injective_path (z₁ z₂ : Circle) (hne : z₁ �
     have hnorm : ‖(w : ℂ)‖ = 1 := Circle.norm_coe w
     have hEq := Complex.norm_mul_exp_arg_mul_I (w : ℂ)
     rw [hnorm] at hEq
-    simpa [θ] using hEq
+    simpa only [Complex.ofReal_one, one_mul] using hEq
   let f : unitInterval → Circle := fun t ↦ z₁ * Circle.exp (t.val * θ)
   have hf_cont : Continuous f :=
     continuous_const.mul (Circle.exp.continuous.comp (continuous_subtypeVal.mul continuous_const))
@@ -466,7 +468,7 @@ private theorem circle_exists_injective_path (z₁ z₂ : Circle) (hne : z₁ �
       · exact (hθ_ne h0).elim)
   exact ⟨{ toFun := f
            continuous_toFun := hf_cont
-           source' := by simp [f]
+           source' := by simp only [Icc.coe_zero, zero_mul, Circle.exp_zero, mul_one, f]
            target' := by simp [f, hexp_w, w] }, hf_inj⟩
 
 /-- `SierpinskiCircle` is injectively path connected. -/
@@ -584,8 +586,10 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
   have hf_cont : Continuous f :=
     Complex.continuous_im.comp
       (continuous_subtypeVal.comp (continuous_retract.comp (γ.continuous.comp continuous_projIcc)))
-  have hf0 : f 0 = 0 := by simp [f, γ.source]
-  have hf1 : f 1 = 0 := by simp [f, γ.target]
+  have hf0 : f 0 = 0 := by simp only [projIcc_left, Icc.mk_zero, γ.source, retract_dup,
+      Circle.coe_neg, Circle.coe_one, Complex.neg_im, Complex.one_im, neg_zero, f]
+  have hf1 : f 1 = 0 := by simp only [projIcc_right, Icc.mk_one, γ.target, retract_of,
+      Circle.coe_neg, Circle.coe_one, Complex.neg_im, Complex.one_im, neg_zero, f]
   let mid : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
   have hmid0 : mid ≠ 0 := by intro e; have := congrArg Subtype.val e; norm_num [mid] at this
   have hmid1 : mid ≠ 1 := by intro e; have := congrArg Subtype.val e; norm_num [mid] at this
@@ -653,8 +657,10 @@ theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace SierpinskiCircle :
     ⟨fun w ↦ ((retract w : Circle) : ℂ).re,
       Complex.continuous_re.comp (continuous_subtypeVal.comp continuous_retract)⟩
   have heq := h.apply_eq_apply f dup (of 1)
-  have h1 : f dup = -1 := by simp [f]
-  have h2 : f (of 1) = 1 := by simp [f]
+  have h1 : f dup = -1 := by simp only [ContinuousMap.coe_mk, retract_dup, Circle.coe_neg,
+      Circle.coe_one, Complex.neg_re, Complex.one_re, f]
+  have h2 : f (of 1) = 1 := by simp only [ContinuousMap.coe_mk, retract_of, Circle.coe_one,
+      Complex.one_re, f]
   linarith
 
 end SierpinskiCircle

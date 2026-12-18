@@ -60,7 +60,7 @@ private theorem cantor_exists_ne_of_isOpen {W : Set (ℕ → Bool)} (hWo : IsOpe
     have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
     simpa [c', hiN] using (hUo i hi).2
   · have := congrFun h N
-    simp [c'] at this
+    simp only [Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self, c'] at this
 
 /-- Every nonempty open subset of `ℕ → Bool` is infinite. -/
 private theorem cantor_infinite_of_isOpen {W : Set (ℕ → Bool)} (hWo : IsOpen W)
@@ -117,7 +117,7 @@ private theorem preconnectedSpace_of_stronglyConnected {X : Type*} [TopologicalS
     refine eq_univ_of_forall fun x ↦ ?_
     have heq := StronglyConnectedSpace.apply_eq_apply f x x₀
     by_contra hx
-    simp [f, hx, hx₀] at heq
+    simp only [ContinuousMap.coe_mk, hx, ↓reduceIte, hx₀, zero_ne_one, f] at heq
 
 end CantorHelpers
 
@@ -159,7 +159,7 @@ instance instTopologicalSpace : TopologicalSpace DispersionCantorChain where
     refine ⟨fun m ↦ ?_, fun ⟨U, hUS, hapU⟩ ↦ ?_, fun n c ⟨U, hUS, hcU⟩ ↦ ?_⟩
     · have heq : {c : ℕ → Bool | layer m c ∈ ⋃₀ S} =
           ⋃ U ∈ S, {c : ℕ → Bool | layer m c ∈ U} := by
-        ext c; simp
+        ext c; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [heq]
       exact isOpen_biUnion fun U hUS ↦ (hS U hUS).1 m
     · exact ((hS U hUS).2.1 hapU).subset fun c hc hcU ↦ hc ⟨U, hUS, hcU⟩
@@ -197,7 +197,8 @@ instance t1Space : T1Space DispersionCantorChain := by
   | apex =>
     refine ⟨fun m ↦ by
         have heq : {c : ℕ → Bool | layer m c ∈ ({apex}ᶜ : Set DispersionCantorChain)} = univ := by
-          ext c; simp
+          ext c; simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true,
+              ofPred_true, mem_univ]
         rw [heq]; exact isOpen_univ,
       fun h ↦ (h rfl).elim,
       fun n c _ ↦ ⟨univ, isOpen_univ, mem_univ c, fun _ _ _ ↦ ⟨by simp, by simp⟩⟩⟩
@@ -207,11 +208,12 @@ instance t1Space : T1Space DispersionCantorChain := by
       · subst hmk
         have heq : {c : ℕ → Bool | layer m c ∈ ({layer m c₀}ᶜ : Set DispersionCantorChain)} =
             {c₀}ᶜ := by
-          ext c; simp
+          ext c; simp only [mem_compl_iff, mem_singleton_iff, layer.injEq, true_and, mem_ofPred_eq]
         rw [heq]; exact isClosed_singleton.isOpen_compl
       · have heq : {c : ℕ → Bool | layer m c ∈ ({layer k c₀}ᶜ : Set DispersionCantorChain)} =
             univ := by
-          ext c; simp [hmk]
+          ext c; simp only [mem_compl_iff, mem_singleton_iff, layer.injEq, hmk, false_and,
+              not_false_eq_true, ofPred_true, mem_univ]
         rw [heq]; exact isOpen_univ
     · refine (finite_singleton c₀).subset fun c hc ↦ ?_
       simp only [mem_ofPred_eq, mem_compl_iff, mem_singleton_iff, not_not, layer.injEq] at hc
@@ -235,10 +237,12 @@ theorem isOpen_apexStar : IsOpen apexStar := by
   · by_cases hm : m = 0
     · subst hm
       have heq : {c : ℕ → Bool | layer 0 c ∈ apexStar} = univ := by
-        ext c; simp [apexStar]
+        ext c; simp only [apexStar, mem_ofPred_eq, reduceCtorEq, layer.injEq, true_and, exists_eq',
+            or_true, ofPred_true, mem_univ]
       rw [heq]; exact isOpen_univ
     · have heq : {c : ℕ → Bool | layer m c ∈ apexStar} = ∅ := by
-        ext c; simp [apexStar, hm]
+        ext c; simp only [apexStar, mem_ofPred_eq, reduceCtorEq, layer.injEq, hm, false_and,
+            exists_const, or_self, ofPred_false, mem_empty_iff_false]
       rw [heq]; exact isOpen_empty
   · exact finite_empty.subset fun c hc ↦ (hc (Or.inr ⟨c, rfl⟩)).elim
   · rcases hc with h | ⟨_, h⟩
@@ -255,7 +259,8 @@ theorem isOpen_evenLayer (n : ℕ) : IsOpen (evenLayer n) := by
   · by_cases hm : m = 2 * n
     · subst hm
       have heq : {c : ℕ → Bool | layer (2 * n) c ∈ evenLayer n} = univ := by
-        ext c; simp [evenLayer]
+        ext c; simp only [evenLayer, mem_range, layer.injEq, true_and, exists_eq, ofPred_true,
+            mem_univ]
       rw [heq]; exact isOpen_univ
     · have heq : {c : ℕ → Bool | layer m c ∈ evenLayer n} = ∅ := by
         ext c
@@ -494,7 +499,7 @@ instance stronglyConnectedSpace : StronglyConnectedSpace DispersionCantorChain :
       rcases Nat.even_or_odd m with ⟨k, rfl⟩ | ⟨k, rfl⟩
       · have heq : k + k + 1 = 2 * k + 1 := by ring
         rw [heq, hstep_left k c]
-        simpa [show k + k = 2 * k by ring] using ih c
+        simpa only [show k + k = 2 * k by ring] using ih c
       · have heq : 2 * k + 1 + 1 = 2 * k + 2 := by ring
         rw [heq, hstep_right k c]
         exact ih c
@@ -644,7 +649,10 @@ theorem isTotallyDisconnected_compl_apex :
         · by_cases h1 : m = 2 * k + 1
           · subst h1
             have heq : {c : ℕ → Bool | layer (2 * k + 1) c ∈ U} = univ := by
-              ext c; simp [U]
+              ext c; simp only [ne_eq, mem_ofPred_eq, layer.injEq, Nat.add_left_cancel_iff,
+                  true_and, exists_eq', Nat.add_eq_left, one_ne_zero, false_and,
+                  OfNat.one_ne_ofNat, or_self, and_false, exists_const, or_false, ofPred_true,
+                  mem_univ, U]
             rw [heq]; exact isOpen_univ
           · by_cases h2 : m = 2 * k ∨ m = 2 * k + 2
             · have heq : {c : ℕ → Bool | layer m c ∈ U} = {c₀}ᶜ := by
@@ -723,7 +731,7 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace DispersionCantorChai
     · by_cases hm : m = 0
       · subst hm
         have heq : {c : ℕ → Bool | layer 0 c ∈ layer 0 '' W} = W := by
-          ext c; simp
+          ext c; simp only [mem_image, layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
         rw [heq]; exact hWo
       · have heq : {c : ℕ → Bool | layer m c ∈ layer 0 '' W} = ∅ := by
           ext c
@@ -902,7 +910,7 @@ instance instTopologicalSpace : TopologicalSpace UltrafilterCantorChain where
       fun m ↦ ?_, fun c ⟨U, hUS, hcU⟩ ↦ ?_, fun n c ⟨U, hUS, hcU⟩ ↦ ?_⟩
     · have heq : {c : ℕ → Bool | layer m c ∈ ⋃₀ S} =
           ⋃ U ∈ S, {c : ℕ → Bool | layer m c ∈ U} := by
-        ext c; simp
+        ext c; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [heq]
       exact isOpen_biUnion fun U hUS ↦ (hS U hUS).2.2.1 m
     · obtain ⟨hu, W, hWo, hcW, hW⟩ := (hS U hUS).2.2.2.1 c hcU
@@ -948,7 +956,8 @@ instance t1Space : T1Space UltrafilterCantorChain := by
       Filter.mem_of_superset Filter.univ_mem fun _ _ h ↦ by cases h
     refine ⟨fun _ ↦ hnat, fun h ↦ (h rfl).elim, fun m ↦ by
         have heq : {c : ℕ → Bool | layer m c ∈ ({infty}ᶜ : Set UltrafilterCantorChain)} = univ := by
-          ext c; simp
+          ext c; simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true,
+              ofPred_true, mem_univ]
         rw [heq]; exact isOpen_univ,
       fun c _ ↦ ⟨hnat, univ, isOpen_univ, mem_univ c, fun _ _ _ ↦ by simp⟩,
       fun _ c _ ↦ ⟨univ, isOpen_univ, mem_univ c, fun _ _ _ ↦ ⟨by simp, by simp⟩⟩⟩
@@ -963,7 +972,8 @@ instance t1Space : T1Space UltrafilterCantorChain := by
     refine ⟨fun _ ↦ hnat, fun _ ↦ hcof, fun m ↦ by
         have heq : {c : ℕ → Bool | layer m c ∈ ({nat k₀}ᶜ : Set UltrafilterCantorChain)} =
             univ := by
-          ext c; simp
+          ext c; simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true,
+              ofPred_true, mem_univ]
         rw [heq]; exact isOpen_univ,
       fun c _ ↦ ⟨hnat, univ, isOpen_univ, mem_univ c, fun _ _ _ ↦ by simp⟩,
       fun _ c _ ↦ ⟨univ, isOpen_univ, mem_univ c, fun _ _ _ ↦ ⟨by simp, by simp⟩⟩⟩
@@ -976,11 +986,12 @@ instance t1Space : T1Space UltrafilterCantorChain := by
       · subst hm
         have heq : {c : ℕ → Bool | layer m c ∈ ({layer m c₀}ᶜ : Set UltrafilterCantorChain)} =
             {c₀}ᶜ := by
-          ext c; simp
+          ext c; simp only [mem_compl_iff, mem_singleton_iff, layer.injEq, true_and, mem_ofPred_eq]
         rw [heq]; exact isClosed_singleton.isOpen_compl
       · have heq : {c : ℕ → Bool | layer m c ∈ ({layer k₀ c₀}ᶜ : Set UltrafilterCantorChain)} =
             univ := by
-          ext c; simp [hm]
+          ext c; simp only [mem_compl_iff, mem_singleton_iff, layer.injEq, hm, false_and,
+              not_false_eq_true, ofPred_true, mem_univ]
         rw [heq]; exact isOpen_univ
     · refine ⟨hnat, ?_⟩
       by_cases hcc : c = c₀
@@ -1000,7 +1011,8 @@ theorem isOpen_natRange : IsOpen (range nat) := by
   refine ⟨fun _ ↦ Filter.mem_of_superset Filter.univ_mem fun k _ ↦ ⟨k, rfl⟩,
     (fun ⟨_, h⟩ ↦ by cases h),
     fun m ↦ by
-      have heq : {c : ℕ → Bool | layer m c ∈ range nat} = ∅ := by ext c; simp
+      have heq : {c : ℕ → Bool | layer m c ∈ range nat} = ∅ := by ext c; simp only [mem_range,
+          reduceCtorEq, exists_const, ofPred_false, mem_empty_iff_false]
       rw [heq]; exact isOpen_empty,
     (fun _ ⟨_, h⟩ ↦ by cases h),
     (fun _ _ ⟨_, h⟩ ↦ by cases h)⟩
@@ -1010,7 +1022,9 @@ theorem isOpen_inftyNat : IsOpen (insert infty (range nat)) := by
   refine ⟨fun _ ↦ Filter.mem_of_superset Filter.univ_mem fun k _ ↦ Or.inr ⟨k, rfl⟩,
     fun _ ↦ finite_empty.subset fun k hk ↦ (hk (Or.inr ⟨k, rfl⟩)).elim,
     fun m ↦ by
-      have heq : {c : ℕ → Bool | layer m c ∈ insert infty (range nat)} = ∅ := by ext c; simp
+      have heq : {c : ℕ → Bool | layer m c ∈ insert infty (range nat)} = ∅ := by ext c; simp only [
+          mem_insert_iff, reduceCtorEq, mem_range, exists_const, or_self, ofPred_false,
+          mem_empty_iff_false]
       rw [heq]; exact isOpen_empty,
     (fun _ h ↦ by rcases h with h | ⟨_, h⟩ <;> cases h),
     (fun _ _ h ↦ by rcases h with h | ⟨_, h⟩ <;> cases h)⟩
@@ -1389,10 +1403,10 @@ instance stronglyConnectedSpace : StronglyConnectedSpace UltrafilterCantorChain 
         rcases Nat.even_or_odd m with ⟨k, rfl⟩ | ⟨k, rfl⟩
         · have heq : k + k + 1 + 1 = 2 * k + 2 := by ring
           rw [heq, hstep_left k c]
-          simpa [show k + k + 1 = 2 * k + 1 by ring] using ih c
+          simpa only [show k + k + 1 = 2 * k + 1 by ring] using ih c
         · have heq : 2 * k + 1 + 1 + 1 = 2 * k + 3 := by ring
           rw [heq, hstep_right k c]
-          simpa [show 2 * k + 1 + 1 = 2 * k + 2 by ring] using ih c
+          simpa only [show 2 * k + 1 + 1 = 2 * k + 2 by ring] using ih c
   have hall : ∀ z : UltrafilterCantorChain, f z = f (nat 0) := fun z ↦ by
     cases z with
     | infty => exact hinfty
@@ -1458,7 +1472,9 @@ private theorem isOpen_layer0_punctured (c₀ : ℕ → Bool) {A : Set ℕ}
       · cases h)⟩
   · cases m with
     | zero =>
-      have heq : {c : ℕ → Bool | layer 0 c ∈ U} = univ := by ext c; simp [U]
+      have heq : {c : ℕ → Bool | layer 0 c ∈ U} = univ := by ext c; simp only [ne_eq, mem_union,
+          mem_ofPred_eq, layer.injEq, true_and, exists_eq', zero_ne_one, false_and, and_false,
+          exists_const, or_false, mem_image, reduceCtorEq, ofPred_true, mem_univ, U]
       rw [heq]; exact isOpen_univ
     | succ m =>
       cases m with
@@ -1504,7 +1520,10 @@ private theorem isOpen_evenLayer_punctured (k : ℕ) (c₀ : ℕ → Bool) :
     fun n c hc ↦ ?_⟩
   · by_cases h1 : m = 2 * k + 2
     · subst h1
-      have heq' : {c : ℕ → Bool | layer (2 * k + 2) c ∈ U} = univ := by ext c; simp [U]
+      have heq' : {c : ℕ → Bool | layer (2 * k + 2) c ∈ U} = univ := by ext c; simp only [ne_eq,
+          mem_ofPred_eq, layer.injEq, Nat.add_left_cancel_iff, true_and, exists_eq',
+          OfNat.ofNat_ne_one, false_and, Nat.reduceEqDiff, or_self, and_false, exists_const,
+          or_false, ofPred_true, mem_univ, U]
       rw [heq']; exact isOpen_univ
     · by_cases h2 : m = 2 * k + 1 ∨ m = 2 * k + 3
       · have heq' : {c : ℕ → Bool | layer m c ∈ U} = {c₀}ᶜ := by
@@ -1585,7 +1604,9 @@ private theorem nat_trace_mem_hyperfilter {S : Set UltrafilterCantorChain}
         (fun ⟨_, _, h⟩ ↦ by cases h),
         fun m ↦ by
           have heq : {c : ℕ → Bool | layer m c ∈ U} = ∅ := by
-            ext c; simp [U]
+            ext c; simp only [union_singleton, image_insert_eq, mem_insert_iff, reduceCtorEq,
+                mem_image, mem_ofPred_eq, and_false, exists_const, or_self, ofPred_false,
+                mem_empty_iff_false, U]
           rw [heq]; exact isOpen_empty,
         (fun _ ⟨_, _, h⟩ ↦ by cases h),
         (fun _ _ ⟨_, _, h⟩ ↦ by cases h)⟩
@@ -1742,7 +1763,8 @@ theorem not_hasDispersionPoint : ¬HasDispersionPoint UltrafilterCantorChain := 
     have hinf : ({k : ℕ | nat k ≠ p}).Infinite := by
       cases p with
       | nat m =>
-        have heq : {k : ℕ | nat k ≠ nat m} = ({m}ᶜ : Set ℕ) := by ext k; simp
+        have heq : {k : ℕ | nat k ≠ nat m} = ({m}ᶜ : Set ℕ) := by ext k; simp only [ne_eq,
+            nat.injEq, mem_ofPred_eq, mem_compl_iff, mem_singleton_iff]
         rw [heq]; exact (finite_singleton m).infinite_compl
       | infty => exact infinite_univ.mono fun k _ h ↦ by cases h
       | layer _ _ => exact infinite_univ.mono fun k _ h ↦ by cases h
@@ -1774,7 +1796,8 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace UltrafilterCantorCha
       (fun _ _ ⟨_, _, h⟩ ↦ by have := (layer.inj h).1; omega)⟩
     by_cases hm : m = 1
     · subst hm
-      have heq : {c : ℕ → Bool | layer 1 c ∈ layer 1 '' W} = W := by ext c; simp
+      have heq : {c : ℕ → Bool | layer 1 c ∈ layer 1 '' W} = W := by ext c; simp only [mem_image,
+          layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
       rw [heq]; exact hWo
     · have heq : {c : ℕ → Bool | layer m c ∈ layer 1 '' W} = ∅ := by
         ext c

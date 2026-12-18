@@ -563,10 +563,10 @@ theorem continuous_proj : Continuous (proj (X := X) (S := S) (Y := Y) (p₀ := p
     exact hz⟩⟩
   by_cases hsU : s.val ∈ U
   · have hEq : stalkEmb (p₀ := p₀) s ⁻¹' (proj (p₀ := p₀) ⁻¹' U) = Set.univ := by
-      ext y; simp [hsU]
+      ext y; simp only [mem_preimage, proj_stalkEmb, hsU, mem_univ]
     rw [hEq]; exact isOpen_univ
   · have hEq : stalkEmb (p₀ := p₀) s ⁻¹' (proj (p₀ := p₀) ⁻¹' U) = ∅ := by
-      ext y; simp [hsU]
+      ext y; simp only [mem_preimage, proj_stalkEmb, hsU, mem_empty_iff_false]
     rw [hEq]; exact isOpen_empty
 
 /-- `stalkEmb s : Y → StalkDuplicate X S Y p₀` is continuous. -/
@@ -619,7 +619,8 @@ theorem isOpen_baseNhd [T1Space X] {U : Set X} (hUo : IsOpen U) (s : S) (hsU : s
       by_cases hs'U : s'.val ∈ U
       · have hEq : stalkEmb (p₀ := p₀) s' ⁻¹' baseNhd (p₀ := p₀) U s V = Set.univ := by
           ext y
-          simp [baseNhd, hs'U, hne]
+          simp only [baseNhd, ne_eq, preimage_ofPred_eq, proj_stalkEmb, hs'U, hne,
+              not_false_eq_true, and_self, true_or, ofPred_true, mem_univ]
         rw [hEq]; exact isOpen_univ
       · have hEq : stalkEmb (p₀ := p₀) s' ⁻¹' baseNhd (p₀ := p₀) U s V = ∅ := by
           ext y
@@ -657,7 +658,7 @@ theorem isClosedEmbedding_stalkEmb [T1Space X] (s : S) :
   · have hEq : range (stalkEmb (X := X) (S := S) (Y := Y) (p₀ := p₀) s) = proj ⁻¹' {s.val} := by
       ext z
       constructor
-      · rintro ⟨y, rfl⟩; simp
+      · rintro ⟨y, rfl⟩; simp only [mem_preimage, proj_stalkEmb, mem_singleton_iff]
       · intro hz
         cases z with
         | inl x =>
@@ -1042,11 +1043,11 @@ theorem not_hasNontrivialConvergentSequence [T1Space X]
     have hzmem : ∃ y₀ : Y, stalkEmb s y₀ = z := by
       cases hz : z with
       | inl x =>
-        have hx : x = s.val := by simp [s, hz]
+        have hx : x = s.val := by simp only [hz, ne_eq, proj_inl, s]
         exact ⟨p₀, by rw [stalkEmb_base, ← hx]⟩
       | inr r =>
         rcases r with ⟨sr, yr⟩
-        have hrs : sr = s := Subtype.ext (by simp [s, hz, proj_inr])
+        have hrs : sr = s := Subtype.ext (by simp only [hz, ne_eq, proj_inr, s])
         subst hrs
         exact ⟨yr.val, stalkEmb_of_ne s yr.property⟩
     obtain ⟨y₀, hy₀⟩ := hzmem
@@ -1164,7 +1165,7 @@ theorem weightAtMostContinuum {X Y : Type} [TopologicalSpace X] [TopologicalSpac
     have hB₃' : #B₃' ≤ 𝔠 := by
       have hB₃ : #B₃ ≤ 𝔠 := by
         calc #B₃ ≤ #(BX × S × BY) := Cardinal.mk_range_le
-          _ = #BX * (#S * #BY) := by simp [Cardinal.mk_prod]
+          _ = #BX * (#S * #BY) := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, id_eq]
           _ ≤ 𝔠 * (𝔠 * 𝔠) := mul_le_mul' hBXc (mul_le_mul' hScard hBYc)
           _ = 𝔠 := by
             rw [Cardinal.mul_eq_self Cardinal.aleph0_le_continuum,
@@ -1272,7 +1273,7 @@ private theorem exists_stalk_sep [CompletelyNormalSpace Y] [T1Space Y]
         by rw [hBemp_of hnoB], by simp [hnoA.1], by simp [hnoB.1], fun _ ↦ rfl, fun _ ↦ rfl⟩
     · let VB : Set Y := if s.val ∈ B₀ then Set.univ else ({p₀}ᶜ : Set Y)
       refine ⟨∅, VB, isOpen_empty, ?_, empty_disjoint _, by rw [hAemp_of hnoA], ?_,
-        by simp [hnoA.1], ?_, fun h ↦ (hnoB h).elim, fun _ ↦ rfl⟩
+        by simp only [mem_empty_iff_false, hnoA.1], ?_, fun h ↦ (hnoB h).elim, fun _ ↦ rfl⟩
       · dsimp only [VB]; split_ifs
         · exact isOpen_univ
         · exact isClosed_singleton.isOpen_compl
@@ -1288,7 +1289,7 @@ private theorem exists_stalk_sep [CompletelyNormalSpace Y] [T1Space Y]
   · by_cases hnoB : s.val ∉ B₀ ∧ s.val ∉ B₁
     · let VA : Set Y := if s.val ∈ A₀ then Set.univ else ({p₀}ᶜ : Set Y)
       refine ⟨VA, ∅, ?_, isOpen_empty, disjoint_empty _, ?_, by rw [hBemp_of hnoB],
-        ?_, by simp [hnoB.1], fun _ ↦ rfl, fun h ↦ (hnoA h).elim⟩
+        ?_, by simp only [mem_empty_iff_false, hnoB.1], fun _ ↦ rfl, fun h ↦ (hnoA h).elim⟩
       · dsimp only [VA]; split_ifs
         · exact isOpen_univ
         · exact isClosed_singleton.isOpen_compl
@@ -1348,14 +1349,14 @@ private theorem exists_stalk_sep [CompletelyNormalSpace Y] [T1Space Y]
           change stalkEmb s p₀ ∈ A
           rw [stalkEmb_base]
           exact hsA₀
-        · simp [hsA₀]
+        · simp only [Set.mem_sdiff, mem_singleton_iff, not_true_eq_false, and_false, hsA₀]
       · dsimp only [VB]
         split_ifs with hsB₀
         · refine iff_of_true (hBsub ?_) hsB₀
           change stalkEmb s p₀ ∈ B
           rw [stalkEmb_base]
           exact hsB₀
-        · simp [hsB₀]
+        · simp only [Set.mem_sdiff, mem_singleton_iff, not_true_eq_false, and_false, hsB₀]
 
 /-- Helper for `completelyNormalSpace`: openness of each assembled separating neighbourhood. -/
 private theorem isOpen_sepNhd [T1Space X] {A₀ B₁ : Set X} {Ga : A₀ → Set X} {VA : S → Set Y}
@@ -2254,7 +2255,8 @@ private theorem rep_finset_sup (G : GoodRep Y) (t : Finset (Clopens Y))
     refine ⟨G.bot_mem, ?_, ?_⟩
     · simpa only [Finset.sup_empty, Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
         almostSubset_iff, sdiff_empty] using G.rep_bot
-    · simp [almostSubset_iff]
+    · simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Finset.sup_empty,
+        almostSubset_iff, empty_sdiff, finite_empty]
   | insert a s ha ih =>
     have has : a ∈ G.subalg := ht a (Finset.mem_insert_self a s)
     have hss : ∀ b ∈ s, b ∈ G.subalg := fun b hb ↦ ht b (Finset.mem_insert_of_mem hb)
@@ -2262,7 +2264,8 @@ private theorem rep_finset_sup (G : GoodRep Y) (t : Finset (Clopens Y))
     rw [Finset.sup_insert]
     refine ⟨G.sup_mem has hs_mem, ?_⟩
     have hU : (⋃ b ∈ insert a s, G.rep b) = G.rep a ∪ ⋃ b ∈ s, G.rep b := by
-      ext n; simp
+      ext n; simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left, mem_union, mem_iUnion,
+          exists_prop]
     rw [hU]
     exact almostEq_trans (G.rep_sup has hs_mem) (almostEq_union (almostEq_refl _) hs_eq)
 
@@ -2289,10 +2292,10 @@ private def base [Nonempty Y] : GoodRep Y where
     · exact Or.inl compl_top
   inf_mem := by
     rintro a b (rfl | rfl) (rfl | rfl)
-    · exact Or.inl (by simp)
-    · exact Or.inl (by simp)
-    · exact Or.inl (by simp)
-    · exact Or.inr (by simp)
+    · exact Or.inl (by simp only [Std.le_refl, inf_of_le_left])
+    · exact Or.inl (by simp only [le_top, inf_of_le_left])
+    · exact Or.inl (by simp only [le_top, inf_of_le_right])
+    · exact Or.inr (by simp only [Std.le_refl, inf_of_le_left, mem_singleton_iff])
   rep a := by
     classical
     exact if a = ⊤ then Set.univ else ∅
@@ -2302,8 +2305,8 @@ private def base [Nonempty Y] : GoodRep Y where
       have hx : Classical.arbitrary Y ∈ (⊤ : Clopens Y) := trivial
       rw [← h] at hx
       exact hx
-    simp [hne]
-  rep_top := by classical simp
+    simp only [hne, ↓reduceIte, finite_empty]
+  rep_top := by classical simp only [↓reduceIte, compl_univ, finite_empty]
   rep_compl := by
     classical
     have hne : (⊥ : Clopens Y) ≠ ⊤ := fun h ↦ by
@@ -2311,8 +2314,8 @@ private def base [Nonempty Y] : GoodRep Y where
       rw [← h] at hx
       exact hx
     rintro a (rfl | rfl)
-    · simp [hne, almostEq_refl]
-    · simp [hne, almostEq_refl]
+    · simp only [compl_bot, ↓reduceIte, hne, compl_empty, almostEq_refl]
+    · simp only [compl_top, hne, ↓reduceIte, compl_univ, almostEq_refl]
   rep_inf := by
     classical
     have hne : (⊥ : Clopens Y) ≠ ⊤ := fun h ↦ by
@@ -2324,7 +2327,7 @@ private def base [Nonempty Y] : GoodRep Y where
     classical
     rintro a (rfl | rfl) hne
     · exact (hne rfl).elim
-    · simp [infinite_univ]
+    · simp only [↓reduceIte, infinite_univ]
 
 /-- Directed union of a chain of partial representations indexed by `Iio α` (`α : StageOrd`). -/
 private def unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → GoodRep Y)
@@ -2394,10 +2397,10 @@ private def unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → Goo
         rcases hpair ha hb with ⟨β, hβa, hβb⟩ | ⟨ha0, hb0⟩
         · exact Or.inr (mem_iUnion.2 ⟨β, (F β.val β.property).inf_mem hβa hβb⟩)
         · rcases ha0 with rfl | rfl <;> rcases hb0 with rfl | rfl
-          · exact Or.inl (Or.inl (by simp))
-          · exact Or.inl (Or.inl (by simp))
-          · exact Or.inl (Or.inl (by simp))
-          · exact Or.inl (Or.inr (by simp))
+          · exact Or.inl (Or.inl (by simp only [Std.le_refl, inf_of_le_left]))
+          · exact Or.inl (Or.inl (by simp only [le_top, inf_of_le_left]))
+          · exact Or.inl (Or.inl (by simp only [le_top, inf_of_le_right]))
+          · exact Or.inl (Or.inr (by simp only [Std.le_refl, inf_of_le_left, mem_singleton_iff]))
       rep := repU
       rep_bot := by
         by_cases h : ∃ β : Iio α, (⊥ : Clopens Y) ∈ (F β.val β.property).subalg
@@ -2406,7 +2409,7 @@ private def unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → Goo
           exact (F β.val β.property).rep_bot
         · dsimp only [repU]
           rw [dite_eq_right_of_eq_false (eq_false h)]
-          simp [hneBT]
+          simp only [hneBT, ↓reduceIte, finite_empty]
       rep_top := by
         by_cases h : ∃ β : Iio α, (⊤ : Clopens Y) ∈ (F β.val β.property).subalg
         · obtain ⟨β, hβ⟩ := h
@@ -2414,7 +2417,7 @@ private def unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → Goo
           exact (F β.val β.property).rep_top
         · dsimp only [repU]
           rw [dite_eq_right_of_eq_false (eq_false h)]
-          simp
+          simp only [↓reduceIte, compl_univ, finite_empty]
       rep_compl := by
         intro a ha
         by_cases h : ∃ β : Iio α, a ∈ (F β.val β.property).subalg
@@ -2471,7 +2474,7 @@ private def unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → Goo
           · exact (hane rfl).elim
           · dsimp only [repU]
             rw [dite_eq_right_of_eq_false (eq_false h)]
-            simp [infinite_univ] }
+            simp only [↓reduceIte, infinite_univ] }
 
 private theorem extends_unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → GoodRep Y)
     (hmono : ∀ (γ β : StageOrd) (hγ : γ < α) (hβ : β < α), γ ≤ β → (F γ hγ).Extends (F β hβ))
@@ -2517,7 +2520,7 @@ private theorem exists_sep_for_clopen (G : GoodRep Y) (c : Clopens Y) (hcnot : c
   have : Countable SG := (G.countable.mono (s₁ := SG) fun _ h ↦ h.1).to_subtype
   have : Nonempty SU := ⟨⟨⊥, G.bot_mem, bot_le⟩⟩
   have : Nonempty SV := ⟨⟨⊥, G.bot_mem, bot_le⟩⟩
-  have : Nonempty SE := ⟨⟨⊤, G.top_mem, by simpa using hcbot⟩⟩
+  have : Nonempty SE := ⟨⟨⊤, G.top_mem, by simpa only [le_top, inf_of_le_right, ne_eq] using hcbot⟩⟩
   have : Nonempty SG := ⟨⟨⊤, G.top_mem, by simp [compl_eq_bot, hctop]⟩⟩
   obtain ⟨eU, heU⟩ := exists_surjective_nat SU
   obtain ⟨eV, heV⟩ := exists_surjective_nat SV
@@ -2797,7 +2800,8 @@ private theorem exists_extendOne (G : GoodRep Y) (c : Clopens Y)
       change rep' a = G.rep a
       dsimp only [rep']
       exact dite_eq_left_of_eq_true (eq_true ha)⟩, hc_mem, fun _ ↦ ?_⟩
-    have hcEq : c = (⊤ ⊓ c) ⊔ (⊥ ⊓ cᶜ) := by simp
+    have hcEq : c = (⊤ ⊓ c) ⊔ (⊥ ⊓ cᶜ) := by simp only [le_top, inf_of_le_right, bot_le,
+        inf_of_le_left, sup_of_le_left]
     have hrepC : AlmostEq (G'.rep c) S := by
       have h1 := hrep'_eq G.top_mem G.bot_mem
       rw [← hcEq] at h1
@@ -2855,7 +2859,7 @@ private theorem exists_extendSplit [CompactSpace Y] [T2Space Y] [ZeroDimensional
       have : Nonempty F := ⟨⟨⊤, hF_top⟩⟩
       have hK_ne : (⋂ a ∈ F, (a : Set Y)).Nonempty := by
         have hEq : (⋂ a ∈ F, (a : Set Y)) = ⋂ a : F, (a.val : Set Y) := by
-          ext y; simp
+          ext y; simp only [mem_iInter, SetLike.mem_coe, iInter_coe_set]
         rw [hEq]
         refine IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
           (fun a : F ↦ (a.val : Set Y)) ?_ ?_ (fun a ↦ a.val.isClopen.isClosed.isCompact)
@@ -3009,10 +3013,10 @@ theorem exists_splittingRep {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [T2
       let h1 := GoodRep.exists_extendOne G₀ (enumClop α) ∅ ∅ (by simp) (by simp) (by simp)
         (fun a ha hne ↦ by
           have hane : a ≠ ⊥ := fun h ↦ hne (by rw [h, bot_inf_eq])
-          simpa using G₀.faithful ha hane)
+          simpa only [sdiff_empty] using G₀.faithful ha hane)
         (fun b hb hne ↦ by
           have hbne : b ≠ ⊥ := fun h ↦ hne (by rw [h, bot_inf_eq])
-          simpa using G₀.faithful hb hbne)
+          simpa only [sdiff_empty] using G₀.faithful hb hbne)
       let G₁ : GoodRep Y := Classical.choose h1
       let h2 := GoodRep.exists_extendSplit hNoG G₁ (enumNat α)
       Classical.choose h2
@@ -3039,10 +3043,10 @@ theorem exists_splittingRep {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [T2
       let h1 := GoodRep.exists_extendOne G₀ (enumClop α) ∅ ∅ (by simp) (by simp) (by simp)
         (fun a ha hne ↦ by
           have hane : a ≠ ⊥ := fun h ↦ hne (by rw [h, bot_inf_eq])
-          simpa using G₀.faithful ha hane)
+          simpa only [sdiff_empty] using G₀.faithful ha hane)
         (fun b hb hne ↦ by
           have hbne : b ≠ ⊥ := fun h ↦ hne (by rw [h, bot_inf_eq])
-          simpa using G₀.faithful hb hbne)
+          simpa only [sdiff_empty] using G₀.faithful hb hbne)
       let G₁ : GoodRep Y := Classical.choose h1
       have hG₁ : G₀.Extends G₁ ∧ enumClop α ∈ G₁.subalg :=
         ⟨(Classical.choose_spec h1).1, (Classical.choose_spec h1).2.1⟩
@@ -3135,7 +3139,8 @@ theorem SplittingRep.rep_finset_sup_sub {Y : Type} [TopologicalSpace Y] (R : Spl
       almostSubset_iff, sdiff_empty] using R.rep_bot
   | insert a s ha ih =>
     rw [Finset.sup_insert]
-    have hU : (⋃ c ∈ insert a s, R.rep c) = R.rep a ∪ ⋃ c ∈ s, R.rep c := by ext n; simp
+    have hU : (⋃ c ∈ insert a s, R.rep c) = R.rep a ∪ ⋃ c ∈ s, R.rep c := by ext n; simp only [
+        Finset.mem_insert, iUnion_iUnion_eq_or_left, mem_union, mem_iUnion, exists_prop]
     rw [hU]
     have h1 := R.rep_sup_sub a (s.sup id)
     exact h1.trans (ih.subset fun n ⟨hn1, hn2⟩ ↦ by
@@ -3558,7 +3563,9 @@ theorem not_containsBetaNat [CompactSpace Y] [T2Space Y] [ZeroDimensionalSpace Y
       exact disjoint_left.1 (hUdisj hne) (hugU g₁) (hEq' ▸ hugU g₂)
     have hle : 𝔠 ≤ ℵ₀ := by
       have : Countable D := hDcnt.to_subtype
-      calc 𝔠 = #(ℕ → Bool) := by simp [Cardinal.two_power_aleph0]
+      calc 𝔠 = #(ℕ → Bool) := by simp only [Cardinal.mk_pi, Cardinal.mk_fintype, Fintype.card_bool,
+          Nat.cast_ofNat, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0,
+          Cardinal.two_power_aleph0]
         _ ≤ #D := Cardinal.mk_le_of_injective hinj
         _ ≤ ℵ₀ := Cardinal.mk_le_aleph0
     exact Cardinal.aleph0_lt_continuum.not_ge hle
@@ -4247,7 +4254,7 @@ private theorem isClopen_limBlock {h : Diamond} {lam : OrdStage} (hlim : IsSuccL
     have hEq : {p : OrdEfimovL h | p.ord ∈ limBlock lam hlim (k + 1)} =
         {p : OrdEfimovL h | p.ord ≤ cofSeq lam hlim (k + 1)} \
         {p : OrdEfimovL h | p.ord ≤ cofSeq lam hlim k} := by
-      ext p; simp [limBlock, and_comm]
+      ext p; simp only [limBlock, mem_Ioc, and_comm, mem_ofPred_eq, Set.mem_sdiff, not_le]
     rw [hEq]
     exact (isClopen_Iic _).diff (isClopen_Iic _)
 
@@ -4324,7 +4331,7 @@ private theorem isClopen_eq_of_not_limit {h : Diamond} {α : OrdStage} (hnot : �
   by_cases hbot : α = ⊥
   · subst hbot
     have hEq : {p : OrdEfimovL h | p.ord = ⊥} = {p : OrdEfimovL h | p.ord ≤ ⊥} := by
-      ext p; simp [le_bot_iff]
+      ext p; simp only [mem_ofPred_eq, le_bot_iff]
     rw [hEq]; exact isClopen_Iic ⊥
   · have hnotmin : ¬IsMin α := fun hmin ↦ hbot (le_antisymm (hmin bot_le) bot_le)
     have hex : ∃ β, CovBy β α := by
@@ -4480,7 +4487,7 @@ private theorem isCompact_Iic {h : Diamond} (α : OrdStage) :
       by_cases hbot : α = ⊥
       · subst hbot
         have hEq : {p : OrdEfimovL h | p.ord ≤ ⊥} = {p : OrdEfimovL h | p.ord = ⊥} := by
-          ext p; simp [le_bot_iff]
+          ext p; simp only [le_bot_iff, mem_ofPred_eq]
         rw [hEq]; exact hsliceK
       · have hnotmin : ¬IsMin α := fun hmin ↦ hbot (le_antisymm (hmin bot_le) bot_le)
         have hex : ∃ β, CovBy β α := by
@@ -4897,7 +4904,8 @@ theorem weightAtMostContinuum {h : Diamond} : WeightAtMostContinuum (Space h) :=
       calc #B₂ ≤ #({α : OrdStage // IsSuccLimit α} × Clopens (FedorchukKernel.Space h) ×
               Finset ℕ) := Cardinal.mk_range_le
         _ = #{α : OrdStage // IsSuccLimit α} * (#(Clopens (FedorchukKernel.Space h)) *
-              #(Finset ℕ)) := by simp [Cardinal.mk_prod]
+              #(Finset ℕ)) := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, id_eq,
+                  Cardinal.mk_eq_aleph0]
         _ ≤ 𝔠 * (𝔠 * 𝔠) := mul_le_mul' ((Cardinal.mk_subtype_le _).trans hord)
             (mul_le_mul' hclop hfin)
         _ = 𝔠 := by
@@ -5055,7 +5063,7 @@ theorem noIsolatedPoints {h : Diamond} : ∀ z : Space h, ¬IsOpen ({z} : Set (S
   | coe p =>
     apply OrdEfimovL.noIsolatedPoints h p
     have hEq : ({p} : Set (OrdEfimovL h)) = OnePoint.some ⁻¹' {OnePoint.some p} := by
-      ext q; simp [OnePoint.coe_injective.eq_iff]
+      ext q; simp only [mem_singleton_iff, mem_preimage, OnePoint.coe_injective.eq_iff]
     rw [hEq]
     exact hzo.preimage OnePoint.continuous_coe
 
@@ -5290,8 +5298,8 @@ theorem not_containsBetaNat_pointedCone {h : Diamond} {Y : Type} [TopologicalSpa
     hincl_cont.isClosedEmbedding fun a b hEq ↦ by
       cases a <;> cases b
       · rfl
-      · simp [incl] at hEq
-      · simp [incl] at hEq
+      · simp only [ne_eq, reduceCtorEq, incl] at hEq
+      · simp only [ne_eq, reduceCtorEq, incl] at hEq
       · have hp := Option.some.inj hEq
         exact congrArg Option.some (Prod.ext (Subtype.ext (Prod.mk.inj hp).1) (Prod.mk.inj hp).2)
   have hsub : range e ⊆ range incl := by
@@ -5303,7 +5311,7 @@ theorem not_containsBetaNat_pointedCone {h : Diamond} {Y : Type} [TopologicalSpa
           cases h2 : p.1 with
           | none => exact Or.inr rfl
           | some q =>
-            have hqμ : q.ord ≤ μ := (hμ ⟨q, ⟨n, by simp [coord, h1, h2]; rfl⟩, rfl⟩).le
+            have hqμ : q.ord ≤ μ := (hμ ⟨q, ⟨n, by simp only [ne_eq, h1, h2, coord]; rfl⟩, rfl⟩).le
             exact Or.inl ⟨q, hqμ, rfl⟩
         exact ⟨some (⟨p.1, hpM⟩, p.2), rfl⟩
     have hpre : (Set.univ : Set (Ultrafilter ℕ)) ⊆ e ⁻¹' range incl := by
@@ -5368,8 +5376,8 @@ theorem not_containsBetaNat_ad_pointedCone {h : Diamond} {Y : Type} [Topological
     hincl_cont.isClosedEmbedding fun a b hEq ↦ by
       cases a <;> cases b
       · rfl
-      · simp [incl] at hEq
-      · simp [incl] at hEq
+      · simp only [ne_eq, reduceCtorEq, incl] at hEq
+      · simp only [ne_eq, reduceCtorEq, incl] at hEq
       · have hp := Option.some.inj hEq
         have h1 := Prod.mk.inj hp
         have h1' : (inclAD _).1 = (inclAD _).1 ∧ (inclAD _).2 = (inclAD _).2 :=
@@ -5385,7 +5393,7 @@ theorem not_containsBetaNat_ad_pointedCone {h : Diamond} {Y : Type} [Topological
           cases h2 : AlexandroffDuplicate.fst p.1 with
           | none => exact Or.inr rfl
           | some q =>
-            have hqμ : q.ord ≤ μ := (hμ ⟨q, ⟨n, by simp [coord, h1, h2]; rfl⟩, rfl⟩).le
+            have hqμ : q.ord ≤ μ := (hμ ⟨q, ⟨n, by simp only [ne_eq, h1, h2, coord]; rfl⟩, rfl⟩).le
             exact Or.inl ⟨q, hqμ, rfl⟩
         exact ⟨some ((⟨p.1.1, hpM⟩, p.1.2), p.2), rfl⟩
     have hpre : (Set.univ : Set (Ultrafilter ℕ)) ⊆ e ⁻¹' range incl := by

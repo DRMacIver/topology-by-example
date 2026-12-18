@@ -2,14 +2,14 @@ id: TBE-J-00053
 slug: countability-invariance-iterated-cp
 title: "Countability and Infinite Cardinality Are Preserved by Homeomorphisms of $C_p(C_p(X))$"
 short_title: "Countability and cardinality from $C_p(C_p(X))$"
-version: "1.1.0"
+version: "1.1.1"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
   - "Claude Opus 5.5"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -65,6 +65,10 @@ novelty_note: >-
   homeomorphism questions; we make no priority claim and present a complete,
   self-contained proof.
 versions:
+  - version: "1.1.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00053-v1.1.1.pdf"
   - version: "1.1.0"
     date: "2026-12-17"
     summary: "Added Open questions section linking TBE-OP-11255 and TBE-OP-11256."

@@ -132,13 +132,16 @@ theorem norm_evenTail_le (N M : ℕ) (a : ℕ → Bool) :
               ((1 / 2 : ℝ) ^ 2) ^ (M + (k - N) / 2) := by
             rw [← pow_mul]; congr 1; omega
           rw [h1, show ((1 / 2 : ℝ) ^ 2) = (1 / 4 : ℝ) by norm_num, pow_add]
-        · simp
+        · simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, one_div,
+            inv_pow, inv_pos, Nat.ofNat_pos, pow_pos, mul_nonneg_iff_of_pos_left, inv_nonneg,
+            Nat.ofNat_nonneg, pow_nonneg]
       · have hnotr : k ∉ range g := by
           rintro ⟨j, rfl⟩
           exact hk ⟨by dsimp [g]; omega, by dsimp [g]; omega⟩
         rw [Function.extend_apply' _ _ _ hnotr]
         change ‖evenTailFun N M a k‖ ^ 2 ≤ 0
-        simp [evenTailFun, hk]
+        simp only [evenTailFun, hk, ↓reduceIte, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, zero_pow, Std.le_refl]
     have hgeom : Summable (fun j : ℕ ↦ (1 / 4 : ℝ) ^ M * (1 / 4 : ℝ) ^ j) :=
       (summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left _
     have hs1 : Summable (fun k : ℕ ↦ ‖evenTail N M a k‖ ^ 2) := by
@@ -185,7 +188,7 @@ private theorem oddShiftFun_eq_extend (N : ℕ) (z : lp (fun _ : ℕ ↦ ℝ) 2)
       rintro ⟨j, rfl⟩
       exact hk ⟨by dsimp [g]; omega, by dsimp [g]; omega⟩
     rw [Function.extend_apply' _ _ _ hnotr]
-    simp [oddShiftFun, hk]
+    simp only [oddShiftFun, hk, ↓reduceIte]
 
 theorem memℓp_oddShiftFun (N : ℕ) (z : lp (fun _ : ℕ ↦ ℝ) 2) :
     Memℓp (oddShiftFun N z) 2 := by
@@ -204,7 +207,7 @@ theorem memℓp_oddShiftFun (N : ℕ) (z : lp (fun _ : ℕ ↦ ℝ) 2) :
     · obtain ⟨j, rfl⟩ := hk
       rw [hg.extend_apply, hg.extend_apply]
     · rw [Function.extend_apply' _ _ _ hk, Function.extend_apply' _ _ _ hk]
-      simp
+      simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
   rw [heq]
   rw [← hg.summable_iff (fun k hk ↦ Function.extend_apply' (fun j ↦ ‖z j‖ ^ 2) (fun _ ↦ 0) k hk)]
   simpa only [Function.comp_def, hg.extend_apply] using hzs
@@ -230,7 +233,7 @@ theorem norm_oddShift (N : ℕ) (z : lp (fun _ : ℕ ↦ ℝ) 2) : ‖oddShift N
       · obtain ⟨j, rfl⟩ := hk
         rw [hg.extend_apply, hg.extend_apply]
       · rw [Function.extend_apply' _ _ _ hk, Function.extend_apply' _ _ _ hk]
-        simp
+        simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
     rw [heq, ← hg.tsum_eq (fun k hk ↦ by
       by_contra hnot
       exact hk (Function.extend_apply' (fun j ↦ ‖z j‖ ^ 2) (fun _ ↦ 0) k hnot))]
@@ -247,7 +250,7 @@ private theorem oddShift_sub (N : ℕ) (z₁ z₂ : lp (fun _ : ℕ ↦ ℝ) 2) 
 theorem oddShift_zero (N : ℕ) : oddShift N 0 = 0 := by
   apply lp.ext; funext k
   change oddShiftFun N 0 k = 0
-  simp [oddShiftFun]
+  simp only [oddShiftFun, ZeroMemClass.coe_zero, PreLp.zero_apply, ite_self]
 
 /-- Splicing a prefix `p` (supported on `< N`), an even dyadic tail `a`, and an odd tail `z`
 into `ErdosSpace`. -/
@@ -256,15 +259,17 @@ def spliceErdos (N M : ℕ) (p : ErdosSpace) (hp : ∀ k ≥ N, ErdosSpace.inclu
   ⟨ErdosSpace.inclusion p + evenTail N M a + oddShift N z.val, fun k ↦ by
     change ∃ q : ℚ, ErdosSpace.inclusion p k + evenTailFun N M a k + oddShiftFun N z.val k = (q : ℝ)
     by_cases hk : k < N
-    · have he : evenTailFun N M a k = 0 := by simp [evenTailFun, not_le.mpr hk]
-      have ho : oddShiftFun N z.val k = 0 := by simp [oddShiftFun, not_le.mpr hk]
+    · have he : evenTailFun N M a k = 0 := by simp only [evenTailFun, not_le.mpr hk, false_and,
+        ↓reduceIte]
+      have ho : oddShiftFun N z.val k = 0 := by simp only [oddShiftFun, not_le.mpr hk, false_and,
+          ↓reduceIte]
       rw [he, ho, add_zero, add_zero]
       exact p.property k
     · have hp0 : ErdosSpace.inclusion p k = 0 := hp k (not_lt.mp hk)
       rw [hp0, zero_add]
       by_cases heven : (k - N) % 2 = 0
       · have ho : oddShiftFun N z.val k = 0 := by
-          simp [oddShiftFun, heven]
+          simp only [oddShiftFun, heven, zero_ne_one, and_false, ↓reduceIte]
         rw [ho, add_zero]
         simp only [evenTailFun, ite_eq_left (And.intro (not_lt.mp hk) heven)]
         split_ifs
@@ -272,7 +277,7 @@ def spliceErdos (N M : ℕ) (p : ErdosSpace) (hp : ∀ k ≥ N, ErdosSpace.inclu
         · exact ⟨0, by simp⟩
       · have hodd : (k - N) % 2 = 1 := by omega
         have he : evenTailFun N M a k = 0 := by
-          simp [evenTailFun, heven]
+          simp only [evenTailFun, heven, and_false, ↓reduceIte]
         rw [he, zero_add]
         simp only [oddShiftFun, ite_eq_left (And.intro (not_lt.mp hk) hodd)]
         rcases z.property ((k - N) / 2) with h0 | ⟨m, hm⟩
@@ -312,9 +317,10 @@ theorem spliceErdos_disjoint (N M : ℕ) (p : ErdosSpace)
     hdiv] at hk
   cases h₁ : a₁ j <;> cases h₂ : a₂ j
   · exact hj (h₁.trans h₂.symm)
-  · simp [h₁, h₂] at hk
+  · simp only [h₁, Bool.false_eq_true, ↓reduceIte, h₂, one_div, inv_pow, zero_eq_inv] at hk
     linarith [show (0 : ℝ) < (2 : ℝ) ^ (j + M) by positivity]
-  · simp [h₁, h₂] at hk
+  · simp only [h₁, ↓reduceIte, one_div, inv_pow, h₂, Bool.false_eq_true, inv_eq_zero,
+      pow_eq_zero_iff', OfNat.ofNat_ne_zero, ne_eq, Nat.add_eq_zero_iff, not_and, false_and] at hk
   · exact hj (h₁.trans h₂.symm)
 
 /-- Splicing a truncated prefix `p` of `CompleteErdosSpace`, an even dyadic tail `a`, and an odd
@@ -324,21 +330,25 @@ def spliceComplete (N M : ℕ) (p : CompleteErdosSpace) (hp : ∀ k ≥ N, p.val
   ⟨p.val + evenTail N M a + oddShift N z.val, fun k ↦ by
     change p.val k + evenTailFun N M a k + oddShiftFun N z.val k ∈ dyadicValues
     by_cases hk : k < N
-    · have he : evenTailFun N M a k = 0 := by simp [evenTailFun, not_le.mpr hk]
-      have ho : oddShiftFun N z.val k = 0 := by simp [oddShiftFun, not_le.mpr hk]
+    · have he : evenTailFun N M a k = 0 := by simp only [evenTailFun, not_le.mpr hk, false_and,
+        ↓reduceIte]
+      have ho : oddShiftFun N z.val k = 0 := by simp only [oddShiftFun, not_le.mpr hk, false_and,
+          ↓reduceIte]
       rw [he, ho, add_zero, add_zero]
       exact p.property k
     · have hp0 : p.val k = 0 := hp k (not_lt.mp hk)
       rw [hp0, zero_add]
       by_cases heven : (k - N) % 2 = 0
-      · have ho : oddShiftFun N z.val k = 0 := by simp [oddShiftFun, heven]
+      · have ho : oddShiftFun N z.val k = 0 := by simp only [oddShiftFun, heven, zero_ne_one,
+          and_false, ↓reduceIte]
         rw [ho, add_zero]
         simp only [evenTailFun, ite_eq_left (And.intro (not_lt.mp hk) heven)]
         split_ifs
         · exact Or.inr ⟨(k - N) / 2 + M, rfl⟩
         · exact Or.inl rfl
       · have hodd : (k - N) % 2 = 1 := by omega
-        have he : evenTailFun N M a k = 0 := by simp [evenTailFun, heven]
+        have he : evenTailFun N M a k = 0 := by simp only [evenTailFun, heven, and_false,
+            ↓reduceIte]
         rw [he, zero_add]
         simp only [oddShiftFun, ite_eq_left (And.intro (not_lt.mp hk) hodd)]
         exact z.property ((k - N) / 2)⟩
@@ -373,9 +383,10 @@ theorem spliceComplete_disjoint (N M : ℕ) (p : CompleteErdosSpace)
     hdiv] at hk
   cases h₁ : a₁ j <;> cases h₂ : a₂ j
   · exact hj (h₁.trans h₂.symm)
-  · simp [h₁, h₂] at hk
+  · simp only [h₁, Bool.false_eq_true, ↓reduceIte, h₂, one_div, inv_pow, zero_eq_inv] at hk
     linarith [show (0 : ℝ) < (2 : ℝ) ^ (j + M) by positivity]
-  · simp [h₁, h₂] at hk
+  · simp only [h₁, ↓reduceIte, one_div, inv_pow, h₂, Bool.false_eq_true, inv_eq_zero,
+      pow_eq_zero_iff', OfNat.ofNat_ne_zero, ne_eq, Nat.add_eq_zero_iff, not_and, false_and] at hk
   · exact hj (h₁.trans h₂.symm)
 
 theorem exists_avoiding_bool {X : Type*} {S : Set X} (hS : S.Countable)
@@ -421,7 +432,8 @@ theorem erdos_slice_no_bounded_clopen {S : Set ErdosSpace} (hS : S.Countable)
       lp.coeFn_sum, Finset.sum_apply]
     refine Finset.sum_eq_zero fun i hi ↦ ?_
     have hlt : i < N := Finset.mem_range.mp hi
-    simp [lp.single_apply, show k ≠ i by omega]
+    simp only [ErdosSpace.coordinate_cast, lp.single_apply, ne_eq, show k ≠ i by omega,
+        not_false_eq_true, Pi.single_eq_of_ne]
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < ε / 4 by linarith)
     (by norm_num : (1 / 2 : ℝ) < 1)
   obtain ⟨a, ha⟩ := exists_avoiding_bool hS (spliceErdos N M p hp_supp)
@@ -482,7 +494,7 @@ theorem completeErdos_slice_no_bounded_clopen {S : Set CompleteErdosSpace} (hS :
   let p : CompleteErdosSpace := CompleteErdosSpace.truncate N x₀
   have hp_dist : dist p x₀ < ε / 2 := Metric.mem_ball.mp (hN N le_rfl)
   have hp_supp : ∀ k ≥ N, p.val k = 0 := fun k hk ↦ by
-    simp [p, CompleteErdosSpace.truncate_apply, not_lt.mpr hk]
+    simp only [CompleteErdosSpace.truncate_apply, not_lt.mpr hk, ↓reduceIte, p]
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < ε / 4 by linarith)
     (by norm_num : (1 / 2 : ℝ) < 1)
   obtain ⟨a, ha⟩ := exists_avoiding_bool hS (spliceComplete N M p hp_supp)
@@ -543,7 +555,8 @@ theorem erdos_open_uncountable (U : Set ErdosSpace) (hU : IsOpen U) (hne : U.Non
       lp.coeFn_sum, Finset.sum_apply]
     refine Finset.sum_eq_zero fun i hi ↦ ?_
     have hlt : i < N := Finset.mem_range.mp hi
-    simp [lp.single_apply, show k ≠ i by omega]
+    simp only [ErdosSpace.coordinate_cast, lp.single_apply, ne_eq, show k ≠ i by omega,
+        not_false_eq_true, Pi.single_eq_of_ne]
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < ε / 4 by linarith)
     (by norm_num : (1 / 2 : ℝ) < 1)
   obtain ⟨a, ha⟩ := exists_avoiding_bool hcnt (spliceErdos N M p hp_supp)
@@ -573,7 +586,7 @@ theorem completeErdos_open_uncountable (U : Set CompleteErdosSpace) (hU : IsOpen
   let p : CompleteErdosSpace := CompleteErdosSpace.truncate N x₀
   have hp_dist : dist p x₀ < ε / 2 := Metric.mem_ball.mp (hN N le_rfl)
   have hp_supp : ∀ k ≥ N, p.val k = 0 := fun k hk ↦ by
-    simp [p, CompleteErdosSpace.truncate_apply, not_lt.mpr hk]
+    simp only [CompleteErdosSpace.truncate_apply, not_lt.mpr hk, ↓reduceIte, p]
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < ε / 4 by linarith)
     (by norm_num : (1 / 2 : ℝ) < 1)
   obtain ⟨a, ha⟩ := exists_avoiding_bool hcnt (spliceComplete N M p hp_supp)
@@ -664,7 +677,10 @@ theorem containsBetaNat : ContainsBetaNat Erdos := by
     erdosCoordMap_finite_fibres erdos_open_uncountable seq 0 hlim fun n h ↦ ?_
   have heq : seq n = 0 := erdosCoordMap_injective h
   have h1 := congrArg (fun x : ErdosSpace ↦ ErdosSpace.inclusion x n) heq
-  simp [seq, ErdosSpace.inclusion_single] at h1
+  simp only [one_div, inv_pow, ErdosSpace.inclusion_single, Rat.cast_inv, Rat.cast_pow,
+      Rat.cast_ofNat, lp.single_apply, Pi.single_eq_same, ErdosSpace.inclusion_zero,
+      ZeroMemClass.coe_zero, PreLp.zero_apply, inv_eq_zero, pow_eq_zero_iff', OfNat.ofNat_ne_zero,
+      ne_eq, false_and, seq] at h1
 
 theorem not_completelyNormalSpace : ¬ CompletelyNormalSpace Erdos :=
   letI := containsBetaNat
@@ -701,7 +717,8 @@ theorem not_zeroDimensionalSpace : ¬ ZeroDimensionalSpace Erdos := by
     erdosCoordMap_finite_fibres erdos_open_uncountable 0
   let B₁ : Set Erdos := SplitIter.proj ratSeqBasis erdosCoordMap ⁻¹' Metric.ball 0 1
   have hB₁_open : IsOpen B₁ := Metric.isOpen_ball.preimage (SplitIter.proj _ _).continuous
-  have hx₀B₁ : x₀ ∈ B₁ := by change SplitIter.proj _ _ x₀ ∈ Metric.ball 0 1; rw [hx₀]; simp
+  have hx₀B₁ : x₀ ∈ B₁ := by change SplitIter.proj _ _ x₀ ∈ Metric.ball 0 1; rw [hx₀]; simp only [
+      Metric.mem_ball, dist_self, zero_lt_one]
   obtain ⟨A, hA_cl, hx₀A, hAB₁⟩ := exists_isClopen_mem_of_isOpen hB₁_open hx₀B₁
   obtain ⟨T, hTcnt, W, hW_cl, hW_iff⟩ := SplitIter.clopen_factors_off_countable
     ratSeqBasis erdosCoordMap erdosCoordMap_finite_fibres erdos_open_uncountable hA_cl
@@ -709,7 +726,8 @@ theorem not_zeroDimensionalSpace : ¬ ZeroDimensionalSpace Erdos := by
     erdosCoordMap_finite_fibres erdos_open_uncountable hTcnt
   obtain ⟨y, hyA, hyT⟩ := hd.inter_open_nonempty A hA_cl.isOpen ⟨x₀, hx₀A⟩
   have hST_cnt : (erdosCoordMap ⁻¹' T).Countable := by
-    have : erdosCoordMap ⁻¹' T = ⋃ c ∈ T, erdosCoordMap ⁻¹' {c} := by ext z; simp
+    have : erdosCoordMap ⁻¹' T = ⋃ c ∈ T, erdosCoordMap ⁻¹' {c} := by ext z; simp only [
+        mem_preimage, biUnion_preimage_singleton]
     rw [this]
     exact hTcnt.biUnion fun c _ ↦ (erdosCoordMap_finite_fibres c).countable
   refine erdos_slice_no_bounded_clopen hST_cnt
@@ -773,7 +791,8 @@ theorem no_small_clopen (C : Set Erdos) (hC : IsClopen C) (hne : C.Nonempty)
     rw [hW'_eq]
     exact hW_cl.isClosed.inter (isClosed_Iic.preimage (continuous_norm.comp continuous_subtypeVal))
   have hST_cnt : (erdosCoordMap ⁻¹' T).Countable := by
-    have : erdosCoordMap ⁻¹' T = ⋃ c ∈ T, erdosCoordMap ⁻¹' {c} := by ext z; simp
+    have : erdosCoordMap ⁻¹' T = ⋃ c ∈ T, erdosCoordMap ⁻¹' {c} := by ext z; simp only [
+        mem_preimage, biUnion_preimage_singleton]
     rw [this]
     exact hTcnt.biUnion fun c _ ↦ (erdosCoordMap_finite_fibres c).countable
   exact erdos_slice_no_bounded_clopen hST_cnt
@@ -819,7 +838,7 @@ instance : Nonempty CompleteErdos :=
 
 instance : Nontrivial CompleteErdos := by
   have h0 (n : ℕ) : (0 : CompleteErdosSpace).val n = 0 := by
-    change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0; simp
+    change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0; simp only [ZeroMemClass.coe_zero, PreLp.zero_apply]
   let p : CompleteErdosSpace := CompleteErdosSpace.append 0 0 0 (h0 0)
   obtain ⟨x, hx⟩ := SplitIter.proj_surjective dyadicSeqBasis completeCoordMap
     completeCoordMap_finite_fibres completeErdos_open_uncountable 0
@@ -831,7 +850,9 @@ instance : Nontrivial CompleteErdos := by
   dsimp only [p] at h1
   rw [CompleteErdosSpace.inclusion_append, CompleteErdosSpace.inclusion_zero, zero_add] at h1
   have h2 := congrArg (fun z : ErdosSpace ↦ ErdosSpace.inclusion z 0) h1
-  simp [ErdosSpace.inclusion_single] at h2
+  simp only [ErdosSpace.inclusion_zero, ZeroMemClass.coe_zero, PreLp.zero_apply, one_div, pow_zero,
+      ErdosSpace.inclusion_single, Rat.cast_one, lp.single_apply, Pi.single_eq_same,
+      zero_ne_one] at h2
 
 instance : SeparableSpace CompleteErdos :=
   SplitIter.separableSpace dyadicSeqBasis completeCoordMap
@@ -848,7 +869,7 @@ instance : BaireSpace CompleteErdos :=
 theorem containsBetaNat : ContainsBetaNat CompleteErdos := by
   have h0 (n : ℕ) : (0 : CompleteErdosSpace).val n = 0 := by
     change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0
-    simp
+    simp only [ZeroMemClass.coe_zero, PreLp.zero_apply]
   let seq : ℕ → CompleteErdosSpace := fun n ↦
     CompleteErdosSpace.append 0 n n (h0 n)
   have hlim : Tendsto seq atTop (𝓝 (0 : CompleteErdosSpace)) := by
@@ -872,7 +893,10 @@ theorem containsBetaNat : ContainsBetaNat CompleteErdos := by
   dsimp only [seq] at h1
   rw [CompleteErdosSpace.inclusion_append, CompleteErdosSpace.inclusion_zero, zero_add] at h1
   have h2 := congrArg (fun x : ErdosSpace ↦ ErdosSpace.inclusion x n) h1
-  simp [ErdosSpace.inclusion_single] at h2
+  simp only [one_div, inv_pow, ErdosSpace.inclusion_single, Rat.cast_inv, Rat.cast_pow,
+      Rat.cast_ofNat, lp.single_apply, Pi.single_eq_same, ErdosSpace.inclusion_zero,
+      ZeroMemClass.coe_zero, PreLp.zero_apply, inv_eq_zero, pow_eq_zero_iff', OfNat.ofNat_ne_zero,
+      ne_eq, false_and] at h2
 
 theorem card_le : #CompleteErdos ≤ 2 ^ 𝔠 :=
   SplitIter.card_le_two_power_continuum dyadicSeqBasis completeCoordMap
@@ -938,7 +962,8 @@ theorem no_small_clopen (C : Set CompleteErdos) (hC : IsClopen C) (hne : C.Nonem
     rw [hW'_eq]
     exact hW_cl.isClosed.inter (isClosed_Iic.preimage hfnorm_cont)
   have hST_cnt : (completeCoordMap ⁻¹' T).Countable := by
-    have : completeCoordMap ⁻¹' T = ⋃ c ∈ T, completeCoordMap ⁻¹' {c} := by ext z; simp
+    have : completeCoordMap ⁻¹' T = ⋃ c ∈ T, completeCoordMap ⁻¹' {c} := by ext z; simp only [
+        mem_preimage, biUnion_preimage_singleton]
     rw [this]
     exact hTcnt.biUnion fun c _ ↦ (completeCoordMap_finite_fibres c).countable
   exact completeErdos_slice_no_bounded_clopen hST_cnt

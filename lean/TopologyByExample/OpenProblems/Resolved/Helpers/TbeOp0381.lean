@@ -607,8 +607,8 @@ theorem isTopologicalBasis : IsTopologicalBasis (basis W : Set (Set (RudinSpace 
               Finset.subset_union_left (le_max_left _ _)
           · exact box_mono inter_subset_right Finset.subset_union_right
               Finset.subset_union_right (le_max_right _ _)
-        · simp at hz₂
-      · simp at hz₁
+        · simp only [mem_singleton_iff, reduceCtorEq] at hz₂
+      · simp only [mem_singleton_iff, reduceCtorEq] at hz₁
     · exact ⟨{iso y h g t}, Or.inr ⟨y, h, g, t, rfl⟩, rfl,
         singleton_subset_iff.2 ⟨hz₁, hz₂⟩⟩
   sUnion_eq := by
@@ -629,7 +629,7 @@ theorem mem_nhds_pt {i : I} {x : X} {O : Set (RudinSpace I X W)} :
     · simp only [mem_box_pt] at hx
       obtain ⟨rfl, hx⟩ := hx
       exact ⟨U, Φ, N, k, ha, hx, hsub⟩
-    · simp at hx
+    · simp only [mem_singleton_iff, reduceCtorEq] at hx
   · rintro ⟨U, Φ, N, k, ha, hx, hsub⟩
     exact ⟨_, box_mem_basis ha, by simpa using hx, hsub⟩
 
@@ -648,13 +648,13 @@ theorem continuous_pt (i : I) : Continuous (fun x : X ↦ (pt i x : RudinSpace I
     · subst hji
       convert ha.1 using 1
       ext x
-      simp
+      simp only [mem_preimage, mem_box_pt, true_and]
     · convert isOpen_empty using 1
       ext x
-      simp [hji]
+      simp only [mem_preimage, mem_box_pt, hji, false_and, mem_empty_iff_false]
   · convert isOpen_empty using 1
     ext x
-    simp
+    simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
 
 /-- Rudin's space is `T₁` when `X` is. -/
 instance t1Space [T1Space X] : T1Space (RudinSpace I X W) := by
@@ -665,8 +665,9 @@ instance t1Space [T1Space X] : T1Space (RudinSpace I X W) := by
       · subst hij
         have hab : a ≠ b := fun hab ↦ hne (hab ▸ rfl)
         refine ⟨box W i {b}ᶜ ∅ ∅ 0, isOpen_box ⟨isOpen_compl_singleton, by simp⟩, ?_, ?_⟩
-        · simpa using hab
-        · simp
+        · simpa only [mem_box_pt, mem_compl_iff, mem_singleton_iff, true_and, ne_eq] using hab
+        · simp only [mem_box_pt, mem_compl_iff, mem_singleton_iff, not_true_eq_false, and_false,
+            not_false_eq_true]
       · exact ⟨box W i univ ∅ ∅ 0, isOpen_box adm_univ, by simp, by simp [Ne.symm hij]⟩
     · exact ⟨box W i univ ∅ ∅ (t + 1), isOpen_box adm_univ, by simp, by simp⟩
   · exact ⟨{iso y h g t}, isOpen_singleton_iso y h g t, rfl, fun h' ↦ hne h'.symm⟩
@@ -696,7 +697,7 @@ theorem isDiscreteFamily_copy : OpenProblems.IsDiscreteFamily (copy W : I → Se
   · refine ⟨box W i univ ∅ ∅ 0, isOpen_box adm_univ, by simp, ?_⟩
     have key : ∀ j, (box W i univ ∅ ∅ 0 ∩ copy W j).Nonempty → j = i := by
       rintro j ⟨_, hw, x', rfl⟩
-      simpa using hw
+      simpa only [mem_box_pt, mem_univ, and_true] using hw
     exact fun j j' hj hj' ↦ (key j hj).trans (key j' hj').symm
   · refine ⟨{iso y h g t}, isOpen_singleton_iso y h g t, rfl, ?_⟩
     rintro j j' ⟨_, rfl, x', hx'⟩
@@ -733,7 +734,7 @@ theorem exists_open_side {A B : Set (RudinSpace I X W)} (hAB : Disjoint A B) (hB
     exact fun w hw ↦ hw.2
   · rintro (⟨i, x⟩ | ⟨y, h, g, t⟩) hw
     · refine Or.inl (mem_iUnion.2 ⟨i, mem_iUnion.2 ⟨x, mem_iUnion.2 ⟨hw, ?_⟩⟩⟩)
-      simp [(hU i x hw).2.1, hAT i x hw]
+      simp only [mem_box_pt, mem_inter_iff, (hU i x hw).2.1, hAT i x hw, and_self]
     · exact Or.inr ⟨hw, y, h, g, t, rfl⟩
   · rintro w (hw | hw)
     · simp only [mem_iUnion] at hw
@@ -761,10 +762,10 @@ instance normalSpace [NormalSpace X] : NormalSpace (RudinSpace I X W) := by
   choose U V hU hV hAU hBV hUV using hsep
   let c : I × X → Bool := fun q ↦ decide (q.2 ∈ U q.1)
   obtain ⟨OA, hOA, hAOA, hwA⟩ := exists_open_side (W := W) hAB hB U hU
-    (fun i x hx ↦ hAU i hx) c true (fun i x hx ↦ by simp [c, hx])
+    (fun i x hx ↦ hAU i hx) c true (fun i x hx ↦ by simp only [hx, decide_true, c])
   obtain ⟨OB, hOB, hBOB, hwB⟩ := exists_open_side (W := W) hAB.symm hA V hV
     (fun i x hx ↦ hBV i hx) c false
-    (fun i x hx ↦ by simp [c, (hUV i).notMem_of_mem_right hx])
+    (fun i x hx ↦ by simp only [(hUV i).notMem_of_mem_right hx, decide_false, c])
   refine ⟨OA, OB, hOA, hOB, hAOA, hBOB, Set.disjoint_left.2 fun w h₁ h₂ ↦ ?_⟩
   rcases hwA w h₁ with ⟨hA', -⟩ | ⟨hnB, hA'⟩ <;> rcases hwB w h₂ with ⟨hB', -⟩ | ⟨hnA, hB'⟩
   · exact hAB.notMem_of_mem_left hA' hB'
@@ -865,7 +866,7 @@ theorem isScreenable [Nonempty X] (hscr : OpenProblems.IsScreenable X)
       refine mem_iUnion.2 ⟨Nat.pair m n + 1, mem_sUnion.2 ⟨S i m n V, ?_, ?_⟩⟩
       · simp only [Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel, Nat.unpair_pair]
         exact ⟨i, V, hV, rfl⟩
-      · simp [S, hxV, hxn]
+      · simp only [mem_box_pt, mem_inter_iff, hxV, hxn, and_self, S]
     · refine mem_iUnion.2 ⟨0, mem_sUnion.2 ⟨{iso y h g t}, ?_, rfl⟩⟩
       simp only [ite_true]
       exact ⟨y, h, g, t, rfl⟩
@@ -1086,7 +1087,7 @@ theorem exists_ne_agree_of_card_le {ι κ : Type*} (p : ι → κ → Bool) (n :
       rintro i ⟨hi, hc⟩
       have h0 := hF i hi
       rw [Nat.le_zero, Finset.card_eq_zero] at h0
-      simp [h0] at hc
+      simp only [h0, Finset.notMem_empty] at hc
     exact ⟨i, hi, j, hj, hij, fun c hc hcj ↦ absurd hcj (hd c hc)⟩
   | succ n ih =>
     intro F J hJ hF
@@ -1160,12 +1161,12 @@ theorem not_isCollectionwiseNormal (hWm : Monotone W)
     exact ⟨hzU i x, fun c hc ↦ by simp [hc], fun n hn ↦ by simp [hn], le_max_left _ _⟩)
   have hwj : w ∈ O j := hUO j (zf j M) (by
     simp only [w, mem_box_iso]
-    refine ⟨hxj ▸ (hzf j M).2, fun c hc ↦ ?_, fun n hn ↦ by simp [hdisjN n hn],
+    refine ⟨hxj ▸ (hzf j M).2, fun c hc ↦ ?_, fun n hn ↦ by simp only [hdisjN n hn, ↓reduceIte],
       le_max_right _ _⟩
     by_cases hci : c ∈ Φ i x
     · simp only [hci, ite_true]
       exact hag c (Finset.mem_union_left _ hci) (Finset.mem_union_right _ hc)
-    · simp [hci])
+    · simp only [hci, ↓reduceIte])
   exact disjoint_left.1 (hdisj hij) hwi hwj
 
 end RudinSpace
@@ -1336,10 +1337,10 @@ theorem exists_nbhd_subset_of_mem_subbase {s : Set I} {u : Set (C × ℕ)}
       F.nbhd t K x ⊆ u := by
   classical
   rcases hu with (⟨y, rfl⟩ | ⟨n, rfl⟩) | hu
-  · refine ⟨∅, {y}, by simp, ?_, ?_⟩
-    · simpa using hx
+  · refine ⟨∅, {y}, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true], ?_, ?_⟩
+    · simpa only [Finset.mem_singleton, mem_compl_iff, mem_singleton_iff] using hx
     · rintro z ⟨-, -, hz⟩
-      simpa using hz
+      simpa only [mem_compl_iff, mem_singleton_iff, Finset.coe_singleton] using hz
   · refine ⟨∅, ∅, by simp, by simp, ?_⟩
     rintro z ⟨-, hz, -⟩
     exact lt_of_le_of_lt (Nat.le_of_lt_succ hz) hx
@@ -1407,12 +1408,12 @@ theorem isOpen_target_below {η : I} (hA : F.Active η) (x : C × ℕ) :
   · rw [hr] at hopen
     simp only [target, hr]
     split_ifs
-    · exact hopen S₁ (by simp [Request.members])
-    · exact hopen S₀ (by simp [Request.members])
+    · exact hopen S₁ (by simp only [Request.members, mem_insert_iff, mem_singleton_iff, or_true])
+    · exact hopen S₀ (by simp only [Request.members, mem_insert_iff, mem_singleton_iff, true_or])
   · rw [hr] at hopen
     simp only [target, hr]
     split
-    · exact hopen _ (by simp [Request.members])
+    · exact hopen _ (by simp only [Request.members, mem_range, exists_apply_eq_apply])
     · exact @isOpen_univ _ (F.below η)
 
 /-- One step of the completion: enlarging `t` and `K` so that the greatest bad stage is no
@@ -1601,12 +1602,12 @@ theorem mem_piece_of_pref_eq {ξ : I} {x y : C × ℕ}
       left
       refine ⟨?_, hy⟩
       change decide (pref req ctrl ξ y.1 = some (Sum.inl true)) = true
-      simp [hp]
+      simp only [hp, decide_true]
     · simp only [hx, ite_false] at hy ⊢
       simp only [hx, decide_false] at hp
       rintro (⟨h1, -⟩ | h2)
       · change decide (pref req ctrl ξ y.1 = some (Sum.inl true)) = true at h1
-        simp [hp] at h1
+        simp only [hp, Option.some.injEq, Sum.inl.injEq, Bool.false_eq_true, decide_false] at h1
       · exact h2 hy
   · rename_i n S heq
     rw [heq] at hy hp
@@ -1764,7 +1765,7 @@ theorem exists_recurrent_ord_toType {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) (h
     ((Cardinal.mk_le_aleph0 (α := Unit)).trans_lt hcof) fun _ ↦ a
   have hlt (i : κ.ord.ToType) : e (i, b) < d := by
     by_contra hle
-    exact h (e (i, b)) ((hd ()).trans_le (not_lt.1 hle)) (by simp)
+    exact h (e (i, b)) ((hd ()).trans_le (not_lt.1 hle)) (by simp only [Equiv.symm_apply_apply])
   let g : κ.ord.ToType → Iio d := fun i ↦ ⟨e (i, b), hlt i⟩
   have hg : Function.Injective g := by
     intro i j hij
@@ -1818,7 +1819,7 @@ theorem traceFixed_subset_range : TraceFixed ⊆ range decodeTrace := by
   have hsub {S : Set (Col × ℕ)} (hS : ∀ x ∈ S, x.1 ∈ A) : S ⊆ range (Prod.map e id) := by
     intro x hx
     obtain ⟨i, hi⟩ := he (hS x hx)
-    exact ⟨(i, x.2), by simp [hi]⟩
+    exact ⟨(i, x.2), by simp only [Prod.map_apply, hi, id_eq, Prod.mk.eta]⟩
   cases r with
   | pair S₀ S₁ =>
     simp only [trace, Request.pair.injEq] at h
@@ -1903,7 +1904,7 @@ theorem mem_ctrlTable_iff {c : Ctrl Col} (hc : GoodCtrl c) (r : Request Col) (v 
       ∃ hr : r ∈ TraceFixed, ((⟨r, hr⟩, v) : TraceFixed × (Bool ⊕ Col)) ∈ ctrlTable c := by
   constructor
   · intro h
-    exact ⟨⟨c.A, hc.1, hc.2.2 r (by simp [h])⟩, h⟩
+    exact ⟨⟨c.A, hc.1, hc.2.2 r (by simp only [h, ne_eq, reduceCtorEq, not_false_eq_true])⟩, h⟩
   · rintro ⟨_, h⟩
     exact h
 
@@ -2117,7 +2118,7 @@ space. -/
 theorem piece_eq_univ_of_height_le {ξ : I} {n : ℕ} {S : C → Set (C × ℕ)}
     (h : F.req ξ = .seq n S) {x : C × ℕ} (hx : n ≤ x.2) : F.piece ξ x = univ := by
   have hn : F.seqIndex ξ n S x = none := by
-    simp [seqIndex, not_lt.2 hx]
+    simp only [seqIndex, not_lt.2 hx, false_and, ↓reduceDIte]
   unfold piece
   rw [h]
   simp only [hn]
@@ -2509,7 +2510,7 @@ variable {C I : Type}
 theorem trace_trace (A : Set C) (r : Request C) : trace A (trace A r) = trace A r := by
   classical
   cases r with
-  | pair S₀ S₁ => simp [trace]
+  | pair S₀ S₁ => simp only [trace, inf_le_right, inf_of_le_left]
   | seq n S =>
     simp only [trace]
     congr 1
@@ -2542,7 +2543,7 @@ theorem Frame.mem_piece_iff_side (F : Frame C I) {ξ : I} (h : F.IsPair ξ) (x y
   obtain ⟨S₀, S₁, hr⟩ := h
   simp only [Frame.piece, Frame.side, hr]
   by_cases hx : x ∈ F.pairPiece ξ S₀ S₁
-  · simp [hx]
+  · simp only [hx, ↓reduceIte, iff_true]
   · simp only [hx, ite_false, iff_false]
     rfl
 
@@ -2606,7 +2607,7 @@ theorem exists_eq_top_of_extend {X I : Type*} [Nonempty X] [LinearOrder I] (r : 
   have hchain : ∀ c, IsChain le c → ∃ ub, ∀ a ∈ c, le a ub := by
     intro c hc
     rcases c.eq_empty_or_nonempty with hce | hne
-    · exact ⟨Classical.arbitrary X, fun a ha ↦ by simp [hce] at ha⟩
+    · exact ⟨Classical.arbitrary X, fun a ha ↦ by simp only [hce, mem_empty_iff_false] at ha⟩
     -- two distinct elements of the chain are related
     have hrel : ∀ a ∈ c, ∀ b ∈ c, a ≠ b → r a b ∨ r b a := by
       intro a ha b hb hab
@@ -2847,7 +2848,7 @@ private theorem inter_cols_ne {S S' : Set (C × ℕ)} {y : C × ℕ} (hy : ¬ (y
   intro h
   apply hy
   have := Set.ext_iff.1 h y
-  simpa [hA] using this
+  simpa only [mem_inter_iff, mem_ofPred_eq, hA, and_true] using this
 
 omit [LinearOrder C] in
 /-- Two different sets differ at some point. -/
@@ -2871,15 +2872,15 @@ theorem exists_trace_ne (r r' : Request C) :
         · obtain ⟨y, hy⟩ := exists_not_iff_of_ne h₁
           refine ⟨{y.1}, fun _ A hA heq ↦ ?_⟩
           simp only [trace, Request.pair.injEq] at heq
-          exact inter_cols_ne hy (hA (by simp)) heq.2
+          exact inter_cols_ne hy (hA (by simp only [Finset.coe_singleton, mem_singleton_iff])) heq.2
       · obtain ⟨y, hy⟩ := exists_not_iff_of_ne h₀
         refine ⟨{y.1}, fun _ A hA heq ↦ ?_⟩
         simp only [trace, Request.pair.injEq] at heq
-        exact inter_cols_ne hy (hA (by simp)) heq.1
-    | seq n S => exact ⟨∅, fun _ A _ heq ↦ by simp [trace] at heq⟩
+        exact inter_cols_ne hy (hA (by simp only [Finset.coe_singleton, mem_singleton_iff])) heq.1
+    | seq n S => exact ⟨∅, fun _ A _ heq ↦ by simp only [trace, reduceCtorEq] at heq⟩
   | seq n S =>
     cases r' with
-    | pair S₀ S₁ => exact ⟨∅, fun _ A _ heq ↦ by simp [trace] at heq⟩
+    | pair S₀ S₁ => exact ⟨∅, fun _ A _ heq ↦ by simp only [trace, reduceCtorEq] at heq⟩
     | seq n' S' =>
       by_cases hn : n = n'
       · subst hn
@@ -2893,7 +2894,7 @@ theorem exists_trace_ne (r r' : Request C) :
           have := congrFun heq ρ
           simp only [hρA, ite_true] at this
           exact inter_cols_ne hy (hA (by simp)) this
-      · exact ⟨∅, fun _ A _ heq ↦ by simp [trace, hn] at heq⟩
+      · exact ⟨∅, fun _ A _ heq ↦ by simp only [trace, Request.seq.injEq, hn, false_and] at heq⟩
 
 /-- A finite set of columns on which the traces of two different requests differ. -/
 def traceWit (r r' : Request C) : Finset C := (exists_trace_ne r r').choose
@@ -3037,8 +3038,8 @@ theorem countable_opC (k : ℕ) (u : Finset (I ⊕ C)) : (D.opC k u).Countable :
   refine u.toLeft.powerset.countable_toSet.biUnion fun s _ ↦
     s.powerset.countable_toSet.biUnion fun s₁ _ ↦ ?_
   by_cases h : (D.fam s s₁ k).Countable
-  · simpa [h] using h.image Sum.inr
-  · simp [h]
+  · simpa only [h, iUnion_true] using h.image Sum.inr
+  · simp only [h, iUnion_of_empty, countable_empty]
 
 /-- Operation (e) has countable values. -/
 theorem countable_opE (MI : Set I) (k : ℕ) (u : Finset (I ⊕ C)) :
@@ -3077,7 +3078,7 @@ omit [WellFoundedLT C] [WellFoundedLT I] in
 private theorem subset_toLeft_image (s : Finset I) :
     s ⊆ (s.image (Sum.inl : I → I ⊕ C)).toLeft := by
   intro ξ hξ
-  simp [hξ]
+  simp only [Finset.mem_toLeft, Finset.mem_image, Sum.inl.injEq, exists_eq_right, hξ]
 
 omit [WellFoundedLT C] [WellFoundedLT I] in
 /-- Closure under operation (d). -/
@@ -3101,7 +3102,8 @@ theorem opB_closed {X : Set (I ⊕ C)}
     (hB : ∀ k (u : Finset (I ⊕ C)), (u : Set _) ⊆ X → D.opB k u ⊆ X)
     {α : C} (hα : Sum.inr α ∈ X) (k : ℕ) :
     (∀ ξ ∈ D.t (α, k), Sum.inl ξ ∈ X) ∧ ∀ y ∈ D.K (α, k), Sum.inr y.1 ∈ X := by
-  have hu : (({Sum.inr α} : Finset (I ⊕ C)) : Set (I ⊕ C)) ⊆ X := by simpa using hα
+  have hu : (({Sum.inr α} : Finset (I ⊕ C)) : Set (I ⊕ C)) ⊆ X := by simpa only [
+      Finset.coe_singleton, singleton_subset_iff] using hα
   refine ⟨fun ξ hξ ↦ hB k _ hu ?_, fun y hy ↦ hB k _ hu ?_⟩
   · simp only [opB, mem_iUnion]
     exact ⟨α, by simp, Or.inl ⟨ξ, hξ, rfl⟩⟩
@@ -3169,7 +3171,7 @@ theorem exists_reflect_step {MI NI : Set I} {MC NC : Set C} (hMI : MI.Countable)
   have hsMI : ∀ ξ ∈ s, ξ ∈ MI := fun ξ hξ ↦ (Finset.mem_filter.1 hξ).2.2
   have hs₁ : s₁ ⊆ s := Finset.filter_subset _ _
   have hβΦ : β ∈ D.Phi s s₁ k := fun ξ hξ ↦
-    ⟨(Finset.mem_filter.1 hξ).1, by simp [s₁, hξ, F]⟩
+    ⟨(Finset.mem_filter.1 hξ).1, by simp only [Finset.mem_filter, hξ, true_and, s₁, F]⟩
   have hβpetal : Disjoint (D.petal s k β) MI := by
     rw [disjoint_left]
     rintro ξ ⟨ht, hp, hns⟩ hm
@@ -3203,7 +3205,7 @@ theorem exists_reflect_step {MI NI : Set I} {MC NC : Set C} (hMI : MI.Countable)
   · intro ξ hξM hp ht
     have hξs : ξ ∈ s := Finset.mem_filter.2 ⟨ht, hp, hξM⟩
     rw [(hαΦ ξ hξs).2]
-    simp [s₁, hξs, F]
+    simp only [Finset.mem_filter, hξs, true_and, s₁, F]
   · intro ξ ht hp hH'
     by_contra hn
     have hns : ξ ∉ s := fun h ↦ hn (hsMI ξ h)
@@ -3242,7 +3244,7 @@ theorem reflect_of_step {MI NI : Set I} {NC : Set C} (c₀ : C)
   have hNI : ∀ n, ∀ ξ ∈ (recState next D.t F.height n).1, ξ ∈ NI := by
     intro n
     induction n with
-    | zero => simp [recState]
+    | zero => simp only [recState, Finset.notMem_empty, IsEmpty.forall_iff, implies_true]
     | succ n ih =>
       rw [recState_succ]
       intro ξ hξ

@@ -49,13 +49,13 @@ def verticalHomeomorph (f g : C(ℝ, ℝ)) (hfg : ∀ x, f x < g x) : (ℝ × �
   left_inv p := by
     apply Prod.ext
     · rfl
-    · dsimp
+    · dsimp only
       field_simp [ne_of_gt (sub_pos.mpr (hfg p.1))]
       ring
   right_inv p := by
     apply Prod.ext
     · rfl
-    · dsimp
+    · dsimp only
       field_simp [ne_of_gt (sub_pos.mpr (hfg p.1))]
       ring
   continuous_toFun := by fun_prop
@@ -138,13 +138,14 @@ theorem separatingSet_graphCurve (f g : C(ℝ, ℝ)) (hfg : ∀ x, f x < g x)
 theorem lower_mem_graphCurve (f g : C(ℝ, ℝ)) (hfg : ∀ x, f x < g x)
     {a b x : ℝ} (hx : x ∈ Icc a b) : (x, f x) ∈ graphCurve f g hfg a b := by
   refine ⟨(x, 0), mem_rectangleFrame_iff.mpr ⟨hx, by norm_num, Or.inr (Or.inr (Or.inl rfl))⟩, ?_⟩
-  simp [verticalHomeomorph]
+  simp only [verticalHomeomorph, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, mul_zero, add_zero]
 
 /-- The upper graph belongs to the curve throughout the horizontal interval. -/
 theorem upper_mem_graphCurve (f g : C(ℝ, ℝ)) (hfg : ∀ x, f x < g x)
     {a b x : ℝ} (hx : x ∈ Icc a b) : (x, g x) ∈ graphCurve f g hfg a b := by
   refine ⟨(x, 1), mem_rectangleFrame_iff.mpr ⟨hx, by norm_num, Or.inr (Or.inr (Or.inr rfl))⟩, ?_⟩
-  simp [verticalHomeomorph]
+  simp only [verticalHomeomorph, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, mul_one,
+      add_sub_cancel]
 
 /-- The curve stays between its defining graphs and inside its horizontal interval. -/
 theorem graphCurve_bounds (f g : C(ℝ, ℝ)) (hfg : ∀ x, f x < g x)
@@ -315,7 +316,8 @@ theorem iUnion_starCell {f : ℕ → X → ℝ} (h0 : ∀ n x, 0 ≤ f n x) (h1 
   have hc0pos : c0 ≠ 0 := by
     intro h
     have : x ∈ levelSet f 0 := h ▸ hc0
-    simp [levelSet] at this
+    simp only [levelSet, Finset.range_zero, Finset.notMem_empty, CharP.cast_eq_zero, zero_mul,
+        isEmpty_Prop, not_false_eq_true, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at this
   obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hc0pos
   have hnot : x ∉ levelSet f j := Nat.find_min hex (by omega)
   have hc0' : x ∈ levelSet f (j + 1) := by rw [hj] at hc0; exact hc0
@@ -340,7 +342,7 @@ theorem stronglyParacompactSpace_of_regular_lindelof [RegularSpace X] [LindelofS
   intro U ho hc
   rcases isEmpty_or_nonempty X with hX | hX
   · refine ⟨fun _ => ∅, fun n => ⟨by simp, ?_, by simp⟩, by simp⟩
-    simp [eq_empty_of_isEmpty (univ : Set X)]
+    simp only [sUnion_empty, eq_empty_of_isEmpty (univ : Set X)]
   -- local data: functions equal to one near a point and supported in a member
   have key : ∀ x : X, ∃ (g : X → ℝ) (W u : Set X), u ∈ U ∧ Continuous g ∧
       (∀ y, 0 ≤ g y ∧ g y ≤ 1) ∧ IsOpen W ∧ x ∈ W ∧ (∀ y ∈ W, g y = 1) ∧
@@ -783,7 +785,7 @@ theorem locallyRelativelyCompact_of_shrinking [CoreCompactSpace X] [ShrinkingSpa
     exact ⟨V, ⟨hV, hVU⟩, hxV⟩)
   obtain ⟨u, hu, hau⟩ := hcov a
   refine ⟨W u, (hW u hu).1, hau, isCompact_of_wayBelowOpen hu.2 (hW u hu).2 ?_⟩
-  simp [sdiff_eq]
+  simp only [sdiff_eq, subset_univ, inf_of_le_right, isOpen_compl_iff, isClosed_closure]
 
 /-- Two points of the closure of a point are comparable in the specialisation order, in a
 completely normal space. -/
@@ -955,7 +957,7 @@ theorem exists_cofinal_fiber (g : OmegaOne → OmegaOne) (hg : ∀ x, IsLim x �
   choose s hs1 hs2 using hstep
   let a : ℕ → OmegaOne := fun n ↦ s^[n] ⊥
   have ha : ∀ n, a n < a (n + 1) := fun n ↦ by
-    simpa [a, Function.iterate_succ_apply'] using hs1 (a n)
+    simpa only [Function.iterate_succ_apply', a] using hs1 (a n)
   have hbdd : BddAbove (range a) := bddAbove_of_countable (countable_range a)
   set α : OmegaOne := ⨆ n, a n with hα
   have hle : ∀ n, a n ≤ α := fun n ↦ le_ciSup hbdd n
@@ -993,7 +995,7 @@ theorem exists_closed_shrinking (U : Set (Set OmegaOne)) (hUo : ∀ u ∈ U, IsO
     exact ⟨x, ⟨hx, hgx⟩, hbx⟩
   have hIic : IsClosed (Iic c) := isClosed_Iic
   have hIoi : IsClosed (Ioi c) := by
-    have : Ioi c = (Iic c)ᶜ := by ext; simp
+    have : Ioi c = (Iic c)ᶜ := by ext; simp only [mem_Ioi, compl_Iic]
     rw [this]
     exact (isOpen_Iic c).isClosed_compl
   -- the compact initial segment
@@ -1025,9 +1027,11 @@ theorem exists_closed_shrinking (U : Set (Set OmegaOne)) (hUo : ∀ u ∈ U, IsO
       refine ⟨fun u ↦ {x | u = u₀ ∧ c < x}, fun u hu ↦ ?_, fun x hx ↦ ⟨u₀, hu₀, rfl, hx⟩⟩
       by_cases hu₀' : u = u₀
       · subst hu₀'
-        have heq : (fun u_1 ↦ {x : OmegaOne | u_1 = u ∧ c < x}) u = Ioi c := by ext; simp
+        have heq : (fun u_1 ↦ {x : OmegaOne | u_1 = u ∧ c < x}) u = Ioi c := by ext; simp only [
+            true_and, mem_ofPred_eq, mem_Ioi]
         exact ⟨by rw [heq]; exact hIoi, fun x hx ↦ hsub hx.2⟩
-      · simp [hu₀']
+      · simp only [hu₀', false_and, ofPred_false, finite_empty, Finite.isClosed, empty_subset,
+          and_self]
     · -- the least limit assigned to each member
       push Not at hb
       choose! bb hbb using hb

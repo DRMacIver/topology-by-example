@@ -13,4 +13,6 @@ crate-type = ["cdylib"]
 pyo3 = { version = "0.30", features = ["extension-module"] }
 serde.workspace = true
 serde_json.workspace = true
+tbe-kernels = { path = "../tbe-kernels" }
+tbe-site = { path = "../tbe-site" }
 tbe-query-core = { path = "../tbe-query-core" }

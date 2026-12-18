@@ -381,7 +381,7 @@ theorem discDataA (hc : c0 ∈ F) (hF : IsClosed F) (hne : F.Nonempty) : DiscDat
       (continuous_cis.comp (continuous_spd F))).prodMk continuous_const
   centre := by
     rw [(spd_eq_zero_iff hF hne c0).2 hc]
-    simp [DeltaA, c0, gam_zero]
+    simp only [DeltaA, c0, Prod.fst_zero, zero_mul, gam_zero, Prod.mk_eq_zero, and_self]
   boundary _ _ _ := rfl
   mem p _ := Or.inl ⟨by
     change ‖(p : E).1 * cis (spd F p)‖ ≤ 1
@@ -398,7 +398,7 @@ theorem fixed_caseA : {p : X | fX (discDataA hc hF hne) p = p} = F := by
       constructor
       · intro h
         have := congrArg (fun q : X ↦ (q : E).1) h
-        simpa [fX_disc_val _ hp, DeltaA] using this
+        simpa only [fX_disc_val _ hp, DeltaA] using this
       · intro h
         refine Subtype.ext (Prod.ext ?_ ?_)
         · rw [fX_disc_val _ hp]; exact h
@@ -648,7 +648,8 @@ theorem notMem_of_norm_lt {p : X} (hp : (p : E).2 = 0) (hr : ‖(p : E).1‖ < 2
   intro hpF
   have h1 := infDist_le_dist_of_mem hpF (x := c0)
   rw [dist_of_snd (by simp [c0]) hp] at h1
-  have : ‖(c0 : E).1 - (p : E).1‖ = ‖(p : E).1‖ := by simp [c0]
+  have : ‖(c0 : E).1 - (p : E).1‖ = ‖(p : E).1‖ := by simp only [c0, Prod.fst_zero, zero_sub,
+      norm_neg]
   linarith [two_eps_le (F := F)]
 
 theorem kap_eq_zero {r : ℝ} (hr : eps F ≤ r) : kap F r = 0 := by
@@ -664,7 +665,7 @@ theorem kap_of_le {r : ℝ} (hr : r ≤ eps F) : kap F r = 1 - r / eps F := by
 theorem lam_eq_zero {r : ℝ} (hr : r ≤ eps F) : lam F r = 0 := by
   have := eps_pos hc hF hne
   have h : r / eps F - 1 ≤ 0 := by rw [sub_nonpos, div_le_one this]; exact hr
-  unfold lam; rw [max_eq_right h]; simp
+  unfold lam; rw [max_eq_right h]; simp only [zero_le_one, inf_of_le_left]
 
 theorem lam_eq_one {r : ℝ} (hr : 2 * eps F ≤ r) : lam F r = 1 := by
   have := eps_pos hc hF hne
@@ -719,15 +720,16 @@ theorem discDataB : DiscData F (DeltaB F) where
     exact ((Complex.continuous_ofReal.comp (continuous_lam.comp hn)).mul hz).mul
       (continuous_cis.comp (continuous_spd F))
   centre := by
-    have h0 : ‖(c0 : E).1‖ = 0 := by simp [c0]
+    have h0 : ‖(c0 : E).1‖ = 0 := by simp only [c0, Prod.fst_zero, norm_zero]
     simp only [DeltaB, h0, kap_of_le hc hF hne (eps_pos hc hF hne).le,
       lam_eq_zero hc hF hne (eps_pos hc hF hne).le]
-    simp [c0]
+    simp only [c0, zero_div, sub_zero, mul_one, Complex.ofReal_zero, Prod.fst_zero, mul_zero,
+        zero_mul, add_eq_left, Prod.mk_eq_zero, and_self]
   boundary p _ h1 := by
     have he := eps_le (F := F)
     simp only [DeltaB, h1, kap_eq_zero hc hF hne (by linarith : eps F ≤ 1),
       lam_eq_one hc hF hne (by linarith : 2 * eps F ≤ 1)]
-    simp [gam_zero]
+    simp only [mul_zero, gam_zero, Complex.ofReal_one, one_mul, zero_add]
   mem p hp := by
     rcases le_total ‖(p : E).1‖ (eps F) with h | h
     · simp only [DeltaB, lam_eq_zero hc hF hne h]
@@ -752,7 +754,7 @@ theorem fB_inner {p : X} (hp : (p : E).2 = 0) (hr : ‖(p : E).1‖ ≤ eps F) :
   refine Subtype.ext ?_
   rw [fX_disc_val _ hp, gX_val hu]
   simp only [DeltaB, lam_eq_zero hc hF hne hr, kap_of_le hc hF hne hr]
-  simp
+  simp only [Complex.ofReal_zero, zero_mul, add_eq_left, Prod.mk_eq_zero, and_self]
 
 /-- The map outside the small disc. -/
 theorem fB_outer {p : X} (hp : (p : E).2 = 0) (hr : eps F ≤ ‖(p : E).1‖) :
@@ -788,7 +790,7 @@ theorem fixed_caseB : {p : X | fX (discDataB hc hF hne) p = p} = F := by
           rw [← kap_of_le hc hF hne h1]; exact mul_nonneg (spd_nonneg F c0) (le_max_right _ _)
         have h0 := eq_c0_of_snd hp hu hfix.symm
         rw [h0, gX_zero] at hfix
-        have hr0 : r = 0 := by rw [hr_def, ← hfix]; simp [c0]
+        have hr0 : r = 0 := by rw [hr_def, ← hfix]; simp only [c0, Prod.fst_zero, norm_zero]
         rw [hr0, zero_div, sub_zero, mul_one] at h0
         exact ha.ne' h0
       · have hn := congrArg (fun q : X ↦ ‖(q : E).1‖) hfix
@@ -811,7 +813,7 @@ theorem fixed_caseB : {p : X | fX (discDataB hc hF hne) p = p} = F := by
         refine Subtype.ext (Prod.ext ?_ ?_)
         · rw [fB_outer hc hF hne hp (by linarith), hl, (spd_eq_zero_iff hF hne p).2 hpF,
             cis_zero]
-          simp
+          simp only [Complex.ofReal_one, one_mul, mul_one]
         · rw [fB_outer_snd hc hF hne hp (by linarith), hp]
   · rw [fX_gX_eq_iff _ ht, spd_eq_zero_iff hF hne]
 
@@ -835,8 +837,9 @@ theorem surjective_caseB : Function.Surjective (fX (discDataB hc hF hne)) := by
       have hρ1 : ρ' ≤ 1 := norm_le_one y
       let h : ℝ → ℝ := fun r ↦ lam F r * r
       have hh : Continuous h := continuous_lam.mul continuous_id
-      have hh0 : h (eps F) = 0 := by simp [h, lam_eq_zero hc hF hne le_rfl]
-      have hh1 : h 1 = 1 := by simp [h, lam_eq_one hc hF hne (by linarith : 2 * eps F ≤ 1)]
+      have hh0 : h (eps F) = 0 := by simp only [lam_eq_zero hc hF hne le_rfl, zero_mul, h]
+      have hh1 : h 1 = 1 := by simp only [mul_one,
+          lam_eq_one hc hF hne (by linarith : 2 * eps F ≤ 1), h]
       obtain ⟨r, ⟨hr0, hr1⟩, hrρ⟩ := intermediate_value_Icc (by linarith : eps F ≤ 1)
         hh.continuousOn (show ρ' ∈ Icc (h (eps F)) (h 1) by rw [hh0, hh1]; exact ⟨hρ0.le, hρ1⟩)
       have hr' : eps F < r := by
@@ -938,7 +941,7 @@ theorem fibres_caseB (y : X) :
           rw [norm_fB_outer hc hF hne hp h1.le, hy0] at hn
           have := lam_pos hc hF hne h1
           have : 0 < lam F ‖(p : E).1‖ * ‖(p : E).1‖ := mul_pos this (he.trans h1)
-          have h0 : ‖(c0 : E).1‖ = 0 := by simp [c0]
+          have h0 : ‖(c0 : E).1‖ = 0 := by simp only [c0, Prod.fst_zero, norm_zero]
           rw [h0] at hn; linarith
       · rintro ⟨hp, h1⟩
         rw [fB_inner hc hF hne hp h1.le, h1, div_self he.ne', sub_self, mul_zero, gX_zero, hy0]

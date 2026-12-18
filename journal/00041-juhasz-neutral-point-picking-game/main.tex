@@ -13,16 +13,16 @@
 \newcommand{\ext}[2]{#1^\frown\langle #2\rangle}
 
 \title[A ZFC Hausdorff Space with an Undetermined Point-Picking Game]{A $\ZFC$ Hausdorff Space with an Undetermined Open-Point Picking Game}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra, contributed by Evgenii Pavlov}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We construct in $\ZFC$ a countable Hausdorff space $X$ in which neither player has a winning strategy in the Berner--Juh\'asz open-point picking game $G_\omega^P(X)$, where $\Open$ plays nonempty open sets and $\Point$ picks points from them with the goal of avoiding a dense set. The underlying set is the countable binary tree $\Tree$, equipped first with a Hausdorff base $\{U_i : i \in \N\}$ each of whose members contains arbitrarily high whole levels of the tree, and then refined by declaring the complements of a continuum-sized family $B \subseteq \Cantor$ of branches (together with finite-height truncations) to be open. Whenever $B$ is uncountable, every countable family of nonempty open sets is met by a single nondense branch $L(b)$ ($b \in B$), which defeats every strategy for $\Open$ on a countable space. To defeat every strategy for $\Point$, we code $\Point$'s reply ranges as trees of dense subsets of $\Tree$ and construct $B$ by a transfinite recursion of length $\cont$. At each stage $\alpha < \cont$, fewer than $\cont$ branches have been chosen; constructing a binary tree of finite legal plays whose large available-move sets are separated into pairwise incomparable words leaves only finitely many exceptional paths per density test, producing a legal play whose density is preserved at all later stages by excluding countably many branches. This settles affirmatively in $\ZFC$ Istv\'an Juh\'asz's problem from \emph{Problems from Topology Proceedings} (Pearl 2003, Contributed Problems~Y1).
 \end{abstract}
-\JournalMasthead{TBE-J-00041}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00041}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Evgenii Pavlov. Settles \TbeOp{0624}. Article page: \url{https://topologybyexample.com/journal/00041/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Evgenii Pavlov. Settles \TbeOp{0624}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00041/}. CC BY 4.0.}
 
 \section{Introduction}
 

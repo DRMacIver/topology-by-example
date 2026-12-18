@@ -2,7 +2,7 @@ id: TBE-J-00051
 slug: nyikos-classic-problem-i-related-2
 title: "Countable $\\pi$-Character or $\\beta\\mathbb{N} \\setminus \\mathbb{N}$ in Compact Hausdorff Spaces: Equivalence with $\\mathsf{CH}$"
 short_title: "Countable $\\pi$-character or $\\mathbb{N}^*$ in compacta"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Stone–Čech Remainders & Ultrafilters"
 models:
@@ -11,7 +11,7 @@ models:
   - "GPT-6.3 Astra"
   - "Claude Fable 5.2"
   - "Claude Opus"
-byline: "Gemini 4 Neon, original Lean 4 proofs by GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2, and Claude Opus, contributed by Deklan Webster and Lucas Wiman"
+byline: "Written by Gemini 4 Neon, based on original Lean 4 proofs by GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2, and Claude Opus"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -78,6 +78,10 @@ novelty_note: >-
   direction and a direct almost-disjoint-family weight obstruction on
   $2^{\omega_1}$ for the $\neg\mathsf{CH}$ direction.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00051-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

@@ -160,7 +160,7 @@ def coc (p q : P) : K := Finsupp.bilinearCombination K K (kernel p) q.1
 
 @[simp] theorem kernel_zero : kernel 0 = 0 := by ext; simp [kernel]
 @[simp] theorem kernel_add (p q : P) : kernel (p + q) = kernel p + kernel q := by
-  ext; simp [kernel]; abel
+  ext; simp only [kernel, Prod.fst_add, map_add, Prod.snd_add, Pi.add_apply, Finsupp.coe_add]; abel
 
 @[simp] theorem coc_zero_left (p : P) : coc 0 p = 0 := by simp [coc]
 @[simp] theorem coc_zero_right (p : P) : coc p 0 = 0 := by simp [coc]
@@ -168,7 +168,7 @@ def coc (p q : P) : K := Finsupp.bilinearCombination K K (kernel p) q.1
   unfold coc
   rw [kernel_add, map_add]; rfl
 @[simp] theorem coc_add_right (p q r : P) : coc p (q + r) = coc p q + coc p r := by
-  simp [coc]
+  simp only [coc, Finsupp.bilinearCombination_apply, Prod.fst_add, map_add]
 @[simp] theorem coc_neg_left (p q : P) : coc (-p) q = -coc p q := by
   apply eq_neg_of_add_eq_zero_left
   rw [← coc_add_left, neg_add_cancel, coc_zero_left]
@@ -219,20 +219,25 @@ theorem marker_ne : marker ≠ 1 := by
   exact one_ne_zero (congrArg G.z h)
 
 @[simp] theorem coc_a (i j : I) : coc (a i).p (a j).p = triangular i j := by
-  simp [coc, kernel, a]
+  simp only [coc, kernel, a, Finsupp.linearCombination_single, one_smul, Pi.zero_apply,
+      Finsupp.coe_zero, Finsupp.bilinearCombination_apply, Pi.add_apply, add_zero, smul_eq_mul,
+      one_mul]
 
 theorem a_invol (i : I) : a i * a i = 1 := by
   apply G.ext
   · apply Prod.ext
     · change Finsupp.single i (1 : K) + Finsupp.single i 1 = 0
       rw [← Finsupp.single_add, show (1 : K)+1 = 0 by decide, Finsupp.single_zero]
-    · simp [a]
-  · simp [triangular, a, coc, kernel]
+    · simp only [a, mul_p, Prod.mk_add_mk, add_zero, one_p, Prod.snd_zero]
+  · simp only [a, mul_z, add_zero, coc, kernel, Finsupp.linearCombination_single, one_smul,
+      Pi.zero_apply, Finsupp.coe_zero, Finsupp.bilinearCombination_apply, Pi.add_apply, triangular,
+      lt_self_iff_false, and_false, ↓reduceIte, smul_eq_mul, mul_zero, one_z]
 
 theorem one_not_mem : 1 ∉ A := by
   rintro ⟨i, h⟩
   have e := congrArg (fun (x : G) => x.p.1 i) h
-  simp [a] at e
+  simp only [a, Finsupp.single_eq_same, one_p, Prod.fst_zero, Finsupp.coe_zero, Pi.zero_apply,
+      one_ne_zero] at e
 
 theorem row_pair {n i j : ℕ} (h : i < j) :
     a (n, i) * a (n, j) = marker * (a (n, j) * a (n, i)) := by
@@ -302,9 +307,9 @@ private theorem avoid {I : Type} (B : I → Set X) (s : Set I) (hs : s.Finite)
     (F : Set X) (hF : F.Finite) : ∃ x : X, ∀ i ∈ s, x ∉ F + B i := by
   classical
   induction s, hs using Set.Finite.induction_on generalizing F with
-  | empty => simp
+  | empty => simp only [mem_empty_iff_false, IsEmpty.forall_iff, implies_true, exists_const]
   | @insert i s hi hs ih =>
-    obtain ⟨a, ha⟩ := h i (by simp) F hF
+    obtain ⟨a, ha⟩ := h i (by simp only [mem_insert_iff, true_or]) F hF
     obtain ⟨x, hx⟩ := ih (fun j hj => h j (mem_insert_of_mem _ hj))
       (F ∪ ({a} + F)) (hF.union ((finite_singleton a).add hF))
     by_cases hx' : x ∈ F + B i
@@ -313,7 +318,7 @@ private theorem avoid {I : Type} (B : I → Set X) (s : Set I) (hs : s.Finite)
       · exact ha x hx'
       · rintro ⟨u, hu, v, hv, he⟩
         exact hx j hj ⟨a + u, Or.inr ⟨a, rfl, u, hu, rfl⟩, v, hv,
-          by dsimp at he ⊢; rw [add_assoc, he]; abel⟩
+          by dsimp only at he ⊢; rw [add_assoc, he]; abel⟩
     · refine ⟨x, ?_⟩
       rintro j (rfl|hj)
       · exact hx'
@@ -335,7 +340,7 @@ private lemma sparse (W : Set X) (k : ℤ)
   apply ha
   refine ⟨_, ⟨_, ⟨t', ht', _, ⟨u', hu', rfl⟩, rfl⟩, _, ⟨t, ht, _, ⟨u, hu, rfl⟩, rfl⟩, rfl⟩,
     _, ⟨_, hv, _, hv', rfl⟩, ?_⟩
-  dsimp
+  dsimp only
   rw [show a = u + v - (u' + v') by rw [he]; abel, smul_sub, smul_add, smul_add]
   abel
 
@@ -392,15 +397,15 @@ private lemma box_padding {x : ℕ → X} {r n m : ℕ} {f : ℕ → ℤ} (hf : 
       (∑ i ∈ Finset.range n, f i • x i) =
       ∑ i ∈ Finset.range m, g i • x i := by
   refine ⟨fun i => if i < n then f i else 0, fun i => ?_, ?_, ?_⟩
-  · dsimp
+  · dsimp only
     split
     · exact hf i
-    · simp
-  · exact Finset.sum_congr rfl fun i hi => by simp [Finset.mem_range.mp hi]
+    · simp only [abs_zero, zero_mul, Nat.ofNat_nonneg, pow_nonneg]
+  · exact Finset.sum_congr rfl fun i hi => by simp only [Finset.mem_range.mp hi, ↓reduceIte]
   · simp only [ite_smul, zero_smul, ← Finset.sum_filter]
     congr 1
     ext i
-    simp
+    simp only [Finset.mem_range, Finset.mem_filter, iff_and_self]
     omega
 
 private lemma box_sub {x : ℕ → X} {r : ℕ} {y z : X}
@@ -421,9 +426,10 @@ private lemma box_mem (x : ℕ → X) {r i : ℕ} (hi : r ≤ i) : x i ∈ box x
   refine ⟨i+1, fun j => if i = j then 1 else 0, fun j => ?_, ?_⟩
   · by_cases hj : i = j
     · subst j
-      simpa using pow_le_pow_right₀ (by decide : (1 : ℤ) ≤ 2) hi
-    · simp [hj]
-  · simp [ite_smul]
+      simpa only [↓reduceIte, abs_one, one_mul] using pow_le_pow_right₀ (by decide : (1 : ℤ) ≤ 2) hi
+    · simp only [hj, ↓reduceIte, abs_zero, zero_mul, Nat.ofNat_nonneg, pow_nonneg]
+  · simp only [ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_range,
+      lt_add_iff_pos_right, Order.lt_one_iff, ↓reduceIte]
 
 private lemma box_zero (x : ℕ → X) (r : ℕ) : 0 ∈ box x r :=
   ⟨0, fun _ => 0, fun _ => by simp, by simp⟩
@@ -440,20 +446,23 @@ private lemma box_escape (W : ℕ → Set X) (H : ℕ → AddSubgroup X)
   · intro n m hm hnm
     have ho : ¬ (∀ y : X, (1 : ℤ) • y ∈ H j₀) := by
       intro ha
-      exact hn (top_unique fun y _ => by simpa using ha y)
+      exact hn (top_unique fun y _ => by simpa only [one_smul] using ha y)
     have he := hx m j₀ hm 1 (by simpa using one_le_pow₀ (n := m) (by decide : (1 : ℤ) ≤ 2))
       ho (fun i => if n = i then -1 else 0) (by
         intro i
         split
-        · simpa using one_le_pow₀ (n := i) (by decide : (1 : ℤ) ≤ 2)
-        · simp)
-    simpa [ite_smul, hnm, sub_eq_neg_add] using he
+        · simpa only [Int.reduceNeg, abs_neg,
+            abs_one] using one_le_pow₀ (n := i) (by decide : (1 : ℤ) ≤ 2)
+        · simp only [abs_zero, Nat.ofNat_nonneg, pow_nonneg])
+    simpa only [sub_eq_neg_add, Int.reduceNeg, ite_smul, neg_smul, one_smul, zero_smul,
+        Finset.sum_ite_eq, Finset.mem_range, hnm, ↓reduceIte] using he
   · intro j m f hf
     have hbound (i : ℕ) : |f i| ≤ 2 ^ i := by
       have ho : (1 : ℤ) ≤ 2^j := one_le_pow₀ (by decide)
       exact (le_mul_of_one_le_right (abs_nonneg _) ho).trans (hf i)
     induction m with
-    | zero => simp
+    | zero => simp only [Finset.range_zero, Finset.sum_empty, nonpos_iff_eq_zero, forall_eq,
+        zero_mem, implies_true]
     | succ m ih =>
       rw [Finset.sum_range_succ]
       intro he
@@ -466,7 +475,7 @@ private lemma box_escape (W : ℕ → Set X) (H : ℕ → AddSubgroup X)
           exact (H j).add_mem (ih hh m le_rfl) (hall (x m))
         · exact ih hh n (Nat.le_of_lt_succ hlt)
       · exfalso
-        have hne : f m ≠ 0 := fun heq => hall fun y => by simp [heq]
+        have hne : f m ≠ 0 := fun heq => hall fun y => by simp only [heq, zero_smul, zero_mem]
         have hn1 : 1 ≤ |f m| := by have := abs_pos.mpr hne; omega
         have hj : j ≤ m := by
           by_contra! hlt
@@ -507,12 +516,12 @@ private lemma box_prefix {x : ℕ → X} {j : ℕ} {W : Set X} {H : AddSubgroup 
     using hmem) m (le_max_left m n) using 1
   apply Finset.sum_congr rfl
   intro i hi
-  simp [short_zero hv ((Finset.mem_range.mp hi).trans_le (le_max_left _ _))]
+  simp only [short_zero hv ((Finset.mem_range.mp hi).trans_le (le_max_left _ _)), sub_zero]
 
 private lemma box_add {x : ℕ → X} {r : ℕ} {y z : X}
     (hy : y ∈ box x (r + 2)) (hz : z ∈ box x (r + 2)) : y + z ∈ box x r := by
   have h := box_sub (box_anti x (Nat.le_succ _) hy) (box_sub (box_zero x _) hz)
-  simpa using h
+  simpa only [zero_sub, sub_neg_eq_add] using h
 
 private lemma t2_of_sep [TopologicalSpace X] [IsTopologicalAddGroup X]
     (h : ∀ x : X, (∀ U ∈ 𝓝 (0 : X), x ∈ U) → x = 0) : T2Space X := by
@@ -520,9 +529,10 @@ private lemma t2_of_sep [TopologicalSpace X] [IsTopologicalAddGroup X]
   rw [← closure_subset_iff_isClosed]
   intro x hx
   have hs : (0 : X) ⤳ x := specializes_iff_mem_closure.mpr hx
-  have h' : (-x) ⤳ (0 : X) := by simpa using hs.add (specializes_refl (-x))
+  have h' : (-x) ⤳ (0 : X) := by simpa only [zero_add,
+      add_neg_cancel] using hs.add (specializes_refl (-x))
   have hh := h (-x) fun U hU => mem_of_mem_nhds (h' hU)
-  simpa using hh
+  simpa only [mem_singleton_iff, neg_eq_zero] using hh
 
 private lemma near_sub [TopologicalSpace X] [IsTopologicalAddGroup X] (x : X)
     {W : Set X} (hW : W ∈ 𝓝 (0 : X)) :
@@ -565,7 +575,7 @@ private def basic (x : ℕ → X) (r : ℕ) (U : Set X) (V : Set (B X)) :=
     · change b (y + y') ∈ V
       rw [map_add]
       exact hc _ hb _ hb'
-    · dsimp
+    · dsimp only
       abel
   · rintro _ ⟨r, U, V, hU, hV, rfl⟩
     have hc (Y : Type) [AddCommGroup Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y] :
@@ -573,11 +583,11 @@ private def basic (x : ℕ → X) (r : ℕ) (U : Set X) (V : Set (B X)) :=
     refine ⟨_, ⟨r+1, _, _, hc X hU, hc (B X) hV, rfl⟩, ?_⟩
     rintro _ ⟨u, hu, y, ⟨hy, hb⟩, rfl⟩
     refine ⟨-u, hu, -y, ⟨?_, ?_⟩, ?_⟩
-    · simpa using box_sub (box_zero x _) hy
+    · simpa only [zero_sub] using box_sub (box_zero x _) hy
     · change b (-y) ∈ V
       rw [map_neg]
       exact hb
-    · dsimp
+    · dsimp only
       abel
 
 private lemma weaker (x : ℕ → X) : t ≤ (basis x).topology := by
@@ -586,7 +596,8 @@ private lemma weaker (x : ℕ → X) : t ≤ (basis x).topology := by
   obtain ⟨_, ⟨r, U, V, hU, hV, rfl⟩, h⟩ := ((basis x).nhds_hasBasis z).mem_iff.mp hS
   have ht : (fun u => z + u) '' U ∈ 𝓝 z := by
     rw [← add_zero z, ← map_add_left_nhds]
-    simpa using image_mem_map (m := fun u => z + u) hU
+    simpa only [map_add_left_nhds, add_zero,
+        image_add_left] using image_mem_map (m := fun u => z + u) hU
   refine mem_of_superset ht ((image_mono ?_).trans h)
   intro u hu
   refine ⟨u, hu, 0, ⟨box_zero x r, ?_⟩, add_zero _⟩
@@ -621,7 +632,8 @@ private lemma nearby (x : ℕ → X) (z : X)
     {U : Set X} (hU : U ∈ 𝓝 z) {V : Set (B X)} (hV : V ∈ 𝓝 0) :
     ∃ y ∈ U, y ∈ box x r ∧ b y ∈ V := by
   have ht : Tendsto (fun u : X => z - u) (𝓝 0) (𝓝 z) := by
-    simpa using (continuous_const (y := z) |>.tendsto (0 : X)).sub (tendsto_id (x := 𝓝 0))
+    simpa only [id_eq,
+        sub_zero] using (continuous_const (y := z) |>.tendsto (0 : X)).sub (tendsto_id (x := 𝓝 0))
   have h : basic x r ((fun u => z - u) ⁻¹' U) V ∈ basis x := ⟨r, _, _, ht hU, hV, rfl⟩
   obtain ⟨u, hu, y, ⟨hy, hb⟩, he⟩ := hz _ ((basis x).mem_nhds_zero h)
   change z - u ∈ U at hu
@@ -912,7 +924,7 @@ instance instContinuousMul : ContinuousMul (Semireg X) := by
     have := map_mem_closure₂ (f := fun a b : X => a * b) continuous_mul
       (interior_subset ha) (interior_subset hb) (u := closure O)
       fun a ha b hb => interior_subset (huv (mk_mem_prod ha hb))
-    simpa using this
+    simpa only [isClosed_closure, IsClosed.closure_eq] using this
   exact interior_maximal hsub hopen (mul_mem_mul hp.1 hp.2)
 
 /-- **Ravsky's theorem**, second half: the semiregularization of a paratopological group is a
@@ -925,7 +937,7 @@ instance instRegularSpace : RegularSpace (Semireg X) := by
       𝓝 ((1, 1) : X × X) := by
     refine (by fun_prop : Continuous fun p : X × X => x' * p.1 * p.2).continuousAt.preimage_mem_nhds
       ?_
-    simpa using isOpen_interior.mem_nhds hxO
+    simpa only [mul_one, interior_mem_nhds] using isOpen_interior.mem_nhds hxO
   obtain ⟨u, v, hu, h1u, hv, h1v, huv⟩ := mem_nhds_prod_iff'.1 hpre
   set V := u ∩ v
   have hV : IsOpen V := hu.inter hv
@@ -944,7 +956,7 @@ instance instRegularSpace : RegularSpace (Semireg X) := by
       (t := closure O) (by
         rintro _ ⟨a, ha, rfl⟩
         exact interior_subset (huv (mk_mem_prod ha.1 hw.2)))
-    simpa using this
+    simpa only [isClosed_closure, IsClosed.closure_eq] using this
   exact interior_maximal hsub (isOpenMap_mul_left _ V hV) ⟨1, ⟨h1u, h1v⟩, mul_one _⟩
 
 end Group
@@ -1122,8 +1134,8 @@ namespace JSSFactor
 /-- Every `ℵ_k` with `k` finite is a regular cardinal. -/
 theorem isRegular (k : ℕ) : (ℵ_ (k : Ordinal.{0})).IsRegular := by
   cases k with
-  | zero => simpa using isRegular_aleph0
-  | succ n => simpa using isRegular_aleph_add_one (n : Ordinal)
+  | zero => simpa only [CharP.cast_eq_zero, aleph_zero] using isRegular_aleph0
+  | succ n => simpa only [Nat.cast_add, Nat.cast_one] using isRegular_aleph_add_one (n : Ordinal)
 
 /-- The factor `ω_k` has cardinality `ℵ_k`. -/
 theorem mk_eq (k : ℕ) : #(JSSFactor k) = ℵ_ (k : Ordinal.{0}) :=
@@ -1232,7 +1244,7 @@ instance : T35Space JSSSpace where
 
 instance : Nonempty JSSSpace :=
   ⟨fun k => Classical.choose (JSSFactor.exists_strict_upper_bound (∅ : Set (JSSFactor k))
-    (by simpa using aleph0_pos.trans_le (aleph0_le_aleph _)))⟩
+    (by simpa only [mk_eq_zero] using aleph0_pos.trans_le (aleph0_le_aleph _)))⟩
 
 /-- The Juhász–Soukup–Szentmiklóssy space has no point-countable `π`-base. -/
 theorem not_hasPointCountablePiBase :
@@ -1319,11 +1331,12 @@ theorem not_hasPointCountablePiBase :
     intro k
     refine mk_image_le.trans_lt ?_
     cases k with
-    | zero => simpa using aleph0_pos
+    | zero => simpa only [not_lt_zero, and_false, ofPred_false, mk_eq_zero, CharP.cast_eq_zero,
+        aleph_zero] using aleph0_pos
     | succ n =>
       have : {U ∈ P | N U < n + 1} = {U ∈ P | N U ≤ n} := by
         ext U
-        simp
+        simp only [Order.lt_add_one_iff, mem_ofPred_eq]
       rw [this]
       exact (hcount n).trans_lt (aleph_lt_aleph.2 (by exact_mod_cast n.lt_succ_self))
   let h : JSSSpace := fun k => Classical.choose (JSSFactor.exists_strict_upper_bound _ (hlt k))
@@ -1415,7 +1428,7 @@ theorem exists_clopen_separating [T1Space X] [ZeroDimensionalSpace X] [Countable
   refine ⟨fun n => V (e n), fun n => hV _, fun a b hab => ?_⟩
   obtain ⟨n, hn⟩ := he (a, b)
   refine ⟨n, ?_⟩
-  simpa [hn] using hVsep (a, b) hab
+  simpa only [hn] using hVsep (a, b) hab
 
 /-- Given clopen sets separating points and a continuous involution `t` without fixed points
 on a `t`-invariant open set `O`, there is an open `D ⊆ O` containing exactly one point of each
@@ -1456,7 +1469,7 @@ theorem exists_half {C : ℕ → Set X} (hC : ∀ n, IsClopen (C n))
   refine ⟨D, ?_, fun y hy => hy.1, ?_⟩
   · have hD : D = ⋃ k, O ∩ ((⋂ j ∈ Iio k, {y | ¬ dif j y}) ∩ ({y | dif k y} ∩ C k)) := by
       ext y
-      simp [D]
+      simp only [mem_ofPred_eq, mem_Iio, mem_iUnion, mem_inter_iff, mem_iInter, exists_and_left, D]
     rw [hD]
     refine isOpen_iUnion fun k => hO.inter (IsOpen.inter ?_ ((hdif_clopen k).isOpen.inter
       (hC k).isOpen))
@@ -1497,11 +1510,12 @@ def reflection (x : G) : C(G, G) :=
 
 /-- The reflection is an involution. -/
 theorem reflection_reflection (x y : G) : reflection x (reflection x y) = y := by
-  simp [mul_assoc]
+  simp only [reflection_apply, mul_assoc, mul_inv_rev, inv_inv, mul_inv_cancel_left,
+      inv_mul_cancel, mul_one]
 
 /-- The reflection through `x` fixes `x`. -/
 theorem reflection_self (x : G) : reflection x x = x := by
-  simp
+  simp only [reflection_apply, mul_inv_cancel, one_mul]
 
 /-- In a group without elements of order `2`, the reflection through `x` fixes only `x`. -/
 theorem eq_of_reflection_eq (hG : ∀ g : G, g * g = 1 → g = 1) {x y : G}
@@ -1530,7 +1544,7 @@ theorem exists_isSplit [T2Space G] [Countable G] (hG : ∀ g : G, g * g = 1 → 
   obtain ⟨B, hB, hxB, hBP⟩ := isTopologicalBasis_isClopen.exists_subset_of_mem_open hx hP
   let U := B ∩ t ⁻¹' B
   have hU : IsClopen U := hB.inter (hB.preimage t.continuous)
-  have htU : ∀ y ∈ U, t y ∈ U := fun y hy => ⟨hy.2, by simpa [htt] using hy.1⟩
+  have htU : ∀ y ∈ U, t y ∈ U := fun y hy => ⟨hy.2, by simpa only [mem_preimage, htt] using hy.1⟩
   obtain ⟨D, hD, hDO, hDiff⟩ := exists_half hC hsep t htt (hU.isOpen.sdiff isClosed_singleton)
     (fun y hy => ⟨htU y hy.1, fun h => hy.2 (by
       rw [mem_singleton_iff] at h ⊢
@@ -1728,8 +1742,8 @@ theorem cardinal_code_le : #Code ≤ continuum := by
     obtain ⟨rfl, rfl, rfl⟩ := h
     rfl
   have h1 : #(ℕ → ℝ) = continuum := by
-    simp [Cardinal.mk_real, Cardinal.continuum_power_aleph0]
-  have hfin : #(Finset (ℕ × ℚ × ℚ)) = ℵ₀ := by simp
+    simp only [mk_pi, mk_real, prod_const, lift_eq_id, id_eq, mk_eq_aleph0, continuum_power_aleph0]
+  have hfin : #(Finset (ℕ × ℚ × ℚ)) = ℵ₀ := by simp only [mk_eq_aleph0]
   have h2 : #(ℕ → Set (Finset (ℕ × ℚ × ℚ))) = continuum := by
     simp only [Cardinal.mk_pi, Cardinal.mk_set, hfin, Cardinal.prod_const, Cardinal.lift_id,
       Cardinal.mk_nat, Cardinal.two_power_aleph0, Cardinal.continuum_power_aleph0]
@@ -1739,7 +1753,7 @@ theorem cardinal_code_le : #Code ≤ continuum := by
         #{S : Set (ℕ → Bool) // MeasurableSet S}) := by simp only [Cardinal.mk_prod, lift_id]
     _ ≤ continuum * (continuum * continuum) := by
         rw [h1, h2]; gcongr; exact cardinal_measurableSet_cantor_le
-    _ = continuum := by simp
+    _ = continuum := by simp only [continuum_mul_self]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp3190
 
@@ -1792,7 +1806,7 @@ theorem noFpfExt_sound (le : ℕ → ℕ → Bool) (es : List ℕ) (f : ℕ → 
     (hmono : ∀ x ∈ es, ∀ y ∈ es, le x y = true → le (f x) (f y) = true) :
     ∀ (order : List ℕ) (asg : List (ℕ × ℕ)), NoFpfExt le es order asg = true →
       (∀ x ∈ order, x ∈ es) → (∀ p ∈ asg, p.1 ∈ es ∧ f p.1 = p.2) → ∃ x ∈ es, f x = x
-  | [], _, h, _, _ => by simp [NoFpfExt] at h
+  | [], _, h, _, _ => by simp only [NoFpfExt, Bool.false_eq_true] at h
   | x :: rest, asg, h, hord, hasg => by
     have hx : x ∈ es := hord x List.mem_cons_self
     have hv := List.all_eq_true.mp h (f x) (hmaps x hx)
@@ -1854,7 +1868,7 @@ theorem fixedPoint_of_noFpfExt {X : Type*} [PartialOrder X] (code : X → ℕ)
       obtain ⟨y, rfl⟩ := hpt m hm
       rw [hF, hF, ← hle]
       exact hf ((hle x y).mpr hnm))
-    es [] hchk (fun _ h => h) (by simp)
+    es [] hchk (fun _ h => h) (by simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true])
   obtain ⟨x, rfl⟩ := hpt n hn
   rw [hF] at hfix
   exact ⟨x, Subtype.ext (hcode hfix)⟩

@@ -2,12 +2,12 @@ id: TBE-J-00069
 slug: box-product-real-line-covering-hierarchy
 title: "The Intermediate Covering Hierarchy of the Countable Box Product $\\square\\mathbb{R}^\\omega$"
 short_title: "Covering hierarchy of the countable real box product"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "General & Set-Theoretic Topology"
 models:
   - "Gemini 4 Neon"
-byline: "Gemini 4 Neon, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon"
 contributors:
   - name: "David R. MacIver"
     role: "Directed the project"
@@ -90,6 +90,10 @@ novelty_note: >-
   and located no $\mathsf{ZFC}$ resolution or consistent countermodel for any
   of the six covering and normality properties of $\square\mathbb{R}^\omega$.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00069-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

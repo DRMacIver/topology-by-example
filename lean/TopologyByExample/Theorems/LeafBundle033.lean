@@ -635,7 +635,7 @@ theorem exists_clopen_nhds_enumeration_of_ch [CompactSpace X]
   obtain ⟨A, hA⟩ := exists_clopen_enumeration_of_ch hCH hw
   let C (a : OmegaOne) : Clopens X := if p ∈ A a then A a else ⊤
   refine ⟨C, fun a ↦ ?_, ?_⟩
-  · dsimp [C]
+  · dsimp only [C]
     split_ifs with h
     · exact h
     · exact mem_univ _
@@ -713,7 +713,7 @@ theorem exists_step (hS : CountableSeparation X) (hG : InfiniteGdeltaInterior X)
     apply IsGδ.inter _ isClosed_closure.isOpen_compl.isGδ
     apply IsGδ.inter
     · exact (C a).isOpen.isGδ.inter (IsGδ.iInter_of_isOpen fun b ↦ (C b.val).isOpen)
-    · dsimp [U]
+    · dsimp only [U]
       rw [compl_iUnion]
       exact IsGδ.iInter_of_isOpen fun n ↦ (A n).isClopen.compl.isOpen
   have hpH : p ∈ H := by
@@ -983,7 +983,7 @@ theorem preimage_image_of_saturated {F C : Set X} (hs : F ⊆ C ∨ F ⊆ Cᶜ) 
       rw [← preimage_infty F]
       change collapse F y = ∞
       rw [he]
-      simp [collapse, hx]
+      simp only [collapse, hx, ↓reduceDIte]
     exact hs.elim (fun h ↦ h hx) (fun h ↦ (h hyF hy).elim)
   · have he' : collapse F y = ((⟨x, hx⟩ : ↥(Fᶜ)) : Space F) := by
       simpa only [collapse, dite_eq_right hx] using he
@@ -1027,17 +1027,19 @@ theorem exists_saturated_separator [CompactSpace X] [T2Space X] [ZeroDimensional
   · refine ⟨C, hAC, hBC, Or.inl ?_⟩
     intro x hx
     apply hAC
-    simpa [collapse, hx] using hiA
+    simpa only [preimage_iUnion, mem_iUnion, mem_preimage, collapse, hx, ↓reduceDIte,
+        SetLike.mem_coe] using hiA
   by_cases hiB : ∞ ∈ ⋃ n, (B n : Set (Space F))
   · refine ⟨C, hAC, hBC, Or.inr ?_⟩
     intro x hx
     apply hBC
-    simpa [collapse, hx] using hiB
+    simpa only [preimage_iUnion, mem_iUnion, mem_preimage, collapse, hx, ↓reduceDIte,
+        SetLike.mem_coe] using hiB
   obtain ⟨W, hFW, hW⟩ := hp.exists_clopen_avoiding hF.isCompact (fun n ↦ A' n ⊔ B' n) (by
     intro n
     apply disjoint_left.mpr
     intro x hx hxn
-    have hc : collapse F x = ∞ := by simp [collapse, hx]
+    have hc : collapse F x = ∞ := by simp only [collapse, hx, ↓reduceDIte]
     rcases hxn with hn | hn
     · apply hiA
       exact mem_iUnion.mpr ⟨n, by simpa only [A', Clopens.coe_mk, mem_preimage, hc] using hn⟩
@@ -1212,7 +1214,7 @@ def homeomorphQuotient [CompactSpace X] [T2Space X] {F : Set X}
         rw [← preimage_infty F]
         change collapse F y = ∞
         rw [← hab]
-        simp [collapse, hx]
+        simp only [collapse, hx, ↓reduceDIte]
       exact Collapse.mk_eq_mk_of_mem hx hy
     · have he : y = x := (collapse_eq_coe_iff F y ⟨x, hx⟩).mp
         (hab.symm.trans (collapse_compl F ⟨x, hx⟩))
@@ -1830,7 +1832,8 @@ theorem completeMetricBiconnected_cardinalityContinuum
           Cardinal.sum (fun i ↦ #(Conj5Complete.Piece hCH i))
               ≤ Cardinal.sum (fun _ : Conj5Complete.Copies hCH ↦ 𝔠) :=
             Cardinal.sum_le_sum _ _ hpiece
-          _ = #(Conj5Complete.Copies hCH) * 𝔠 := by simp
+          _ = #(Conj5Complete.Copies hCH) * 𝔠 := by simp only [sum_const, lift_eq_id, mk_prod,
+              id_eq]
       _ ≤ 𝔠 * 𝔠 := mul_le_mul_left hcopies 𝔠
       _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
   have hnc : ¬ Countable (CompleteMetricBiconnected.Space hCH) := by
@@ -1855,22 +1858,22 @@ theorem firstCountableCorsonNonEberlein_cardinalityContinuum :
             refine Or.inl ⟨by rw [hs.1, ht.1], ?_⟩
             refine ⟨t.val.2.drop s.val.2.length, ?_⟩
             apply List.ext_getElem
-            · simp [hlen]
+            · simp only [List.length_append, List.length_drop, hlen, add_tsub_cancel_of_le]
             · intro i hi1 hi2
               by_cases hi : i < s.val.2.length
               · rw [List.getElem_append_left hi, hs.2 i hi, ht.2 i (lt_of_lt_of_le hi hlen)]
               · rw [List.getElem_append_right (not_lt.1 hi)]
-                simp [Nat.add_sub_of_le (not_lt.1 hi)]
+                simp only [List.getElem_drop, Nat.add_sub_of_le (not_lt.1 hi)]
           · right
             refine Or.inl ⟨by rw [hs.1, ht.1], ?_⟩
             refine ⟨s.val.2.drop t.val.2.length, ?_⟩
             apply List.ext_getElem
-            · simp [hlen]
+            · simp only [List.length_append, List.length_drop, hlen, add_tsub_cancel_of_le]
             · intro i hi1 hi2
               by_cases hi : i < t.val.2.length
               · rw [List.getElem_append_left hi, ht.2 i hi, hs.2 i (lt_of_lt_of_le hi hlen)]
               · rw [List.getElem_append_right (not_lt.1 hi)]
-                simp [Nat.add_sub_of_le (not_lt.1 hi)]
+                simp only [List.getElem_drop, Nat.add_sub_of_le (not_lt.1 hi)]
         · intro s t ht hst
           simp only [decide_eq_true_eq] at ht ⊢
           rcases hst with ⟨h1, r, hr⟩ | ⟨hsub, hne, _⟩
@@ -1883,7 +1886,8 @@ theorem firstCountableCorsonNonEberlein_cardinalityContinuum :
             exact ht.2 i hi'
           · exfalso
             exact hne (Set.subset_empty_iff.1 (ht.1 ▸ hsub.1) |>.trans ht.1.symm)
-        · simp [FirstCountableCorsonNonEberlein.root]
+        · simp only [FirstCountableCorsonNonEberlein.root, List.length_nil, not_lt_zero,
+            IsEmpty.forall_iff, implies_true, and_self, decide_true]
         · intro t ht
           simp only [decide_eq_true_eq] at ht
           cases hbn : b t.val.2.length
@@ -1899,7 +1903,8 @@ theorem firstCountableCorsonNonEberlein_cardinalityContinuum :
                   List.length_singleton] at hi
                 omega
               subst hi_eq
-              simp [FirstCountableCorsonNonEberlein.leftChild, hbn]
+              simp only [FirstCountableCorsonNonEberlein.leftChild, Std.le_refl,
+                  List.getElem_append_right, tsub_self, List.getElem_cons_zero, hbn]
           · right
             dsimp only
             rw [decide_eq_true_eq]
@@ -2064,8 +2069,8 @@ theorem kunenChCorsonDiagQuotProdSeq_cardinalityContinuum
             invFun := fun x ↦ if hx : x = x₀ then Sum.inr () else Sum.inl ⟨x, hx⟩
             left_inv := by
               rintro (⟨x, hx⟩ | ⟨⟩)
-              · simp [hx]
-              · simp
+              · simp only [ne_eq, Sum.elim_inl, hx, ↓reduceDIte]
+              · simp only [ne_eq, Sum.elim_inr, ↓reduceDIte]
             right_inv := by
               intro x; by_cases hx : x = x₀ <;> simp [hx] }
         rw [← Cardinal.mk_congr e, Cardinal.mk_sum, Cardinal.mk_punit]
@@ -2175,8 +2180,9 @@ theorem measureAlgebraTwoToC_not_cardinalityAtMostTwoToC :
           intro ω hω
           have hiω : ω i = f i := hω i hi
           cases hfi : f i
-          · simp [MeasureAlgebraTwoToC.cyl, hiω, hfi]
-          · simp [MeasureAlgebraTwoToC.cyl, hiω, hfi]
+          · simp only [Bool.false_eq_true, ↓reduceIte, MeasureAlgebraTwoToC.cyl, mem_compl_iff,
+              mem_ofPred_eq, hiω, hfi, not_false_eq_true]
+          · simp only [↓reduceIte, MeasureAlgebraTwoToC.cyl, mem_ofPred_eq, hiω, hfi]
         have hle : MeasureAlgebraTwoToC.MeasureAlg.le a (lit f i) := by
           cases hfi : f i
           · simp only [lit, hfi, Bool.false_eq_true, ite_false]
@@ -2186,12 +2192,13 @@ theorem measureAlgebraTwoToC_not_cardinalityAtMostTwoToC :
                 (MeasureAlgebraTwoToC.measurableSet_cyl i).compl)
             rw [MeasureAlgebraTwoToC.MeasureAlg.le_iff_measure_diff_eq_zero]
             have hemp : S \ (MeasureAlgebraTwoToC.cyl i)ᶜ = ∅ :=
-              Set.sdiff_eq_empty.2 fun ω hω ↦ by simpa [hfi] using hsub hω
+              Set.sdiff_eq_empty.2 fun ω hω ↦ by simpa only [mem_compl_iff, hfi,
+                  Bool.false_eq_true, ↓reduceIte] using hsub hω
             rw [hemp, MeasureTheory.measure_empty]
           · simp only [lit, hfi, ite_true]
             rw [MeasureAlgebraTwoToC.MeasureAlg.le_iff_measure_diff_eq_zero]
             have hemp : S \ MeasureAlgebraTwoToC.cyl i = ∅ :=
-              Set.sdiff_eq_empty.2 fun ω hω ↦ by simpa [hfi] using hsub hω
+              Set.sdiff_eq_empty.2 fun ω hω ↦ by simpa only [hfi, ↓reduceIte] using hsub hω
             rw [hemp, MeasureTheory.measure_empty]
         exact MeasureAlgebraTwoToC.clopen_mono hle hφ
       · intro F
@@ -2417,7 +2424,7 @@ theorem todorcevicCorsonCompact_cardinalityContinuum :
           exact hst.trans ht⟩
     have hemb : Injective emb := by
       intro r₁ r₂ hEq
-      have h1 : (emb r₁).val (singletonT r₁) = true := by simp [emb]
+      have h1 : (emb r₁).val (singletonT r₁) = true := by simp only [Std.le_refl, decide_true, emb]
       have h2 : (emb r₂).val (singletonT r₁) = true := by rw [← hEq]; exact h1
       simp only [emb, decide_eq_true_eq] at h2
       have hmem : ((0 : ℝ), r₁) ∈ ({((0 : ℝ), r₂)} : Set (ℝ × ℝ)) := h2.1 (mem_singleton _)
@@ -2469,13 +2476,13 @@ theorem vanMillPolBaireSpace_cardinalityContinuum :
             funext fun n ↦ Equiv.symm_apply_apply _ _
           dsimp only [Sum.elim_inl]
           rw [dite_eq_left (by rwa [hg])]
-          simp
+          simp only [Equiv.symm_apply_apply]
         · have hg : (fun n ↦ OpenProblems.Solutions.StationaryBaire.DOmega.toOmega.symm
               (OpenProblems.Solutions.StationaryBaire.DOmega.toOmega (f n))) = f :=
             funext fun n ↦ Equiv.symm_apply_apply _ _
           dsimp only [Sum.elim_inr]
           rw [dite_eq_right (by rw [hg]; exact hf)]
-          simp
+          simp only [Equiv.symm_apply_apply]
       right_inv := by
         intro f
         dsimp only
@@ -2537,14 +2544,14 @@ theorem cofiniteTopology_admitsHSpace {α : Type*} [Infinite α] :
   have l : M.comp ((ContinuousMap.const X e).prodMk (ContinuousMap.id X)) = ContinuousMap.id X := by
     ext1 x
     change m (e, x) = x
-    simp [m]
+    simp only [↓reduceIte, m]
   have r : M.comp ((ContinuousMap.id X).prodMk (ContinuousMap.const X e)) = ContinuousMap.id X := by
     ext1 x
     change m (x, e) = x
     by_cases h : x = e <;> simp [m, h]
   exact ⟨⟨{ hmul := M
             e := e
-            hmul_e_e := by change m (e, e) = e; simp [m]
+            hmul_e_e := by change m (e, e) = e; simp only [↓reduceIte, m]
             eHmul := by rw [l]; exact HomotopyRel.refl _ _
             hmulE := by rw [r]; exact HomotopyRel.refl _ _ }⟩⟩
 

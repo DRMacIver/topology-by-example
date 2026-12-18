@@ -102,7 +102,7 @@ theorem countable_heights : heights.Countable := (countable_range _).insert 0
 
 /-- The apex `(0, 1)` lies on every segment. -/
 theorem apex_mem_segment (m : ℕ) : ((0, 1) : ℝ × ℝ) ∈ segment m :=
-  ⟨le_rfl, by positivity, by simp⟩
+  ⟨le_rfl, by positivity, by simp only [zero_div, sub_zero]⟩
 
 /-- The apex lies in the space. -/
 theorem apex_mem : ((0, 1) : ℝ × ℝ) ∈ nestedAngles :=
@@ -206,7 +206,7 @@ theorem isPathConnected_segment (m : ℕ) : IsPathConnected (segment m) :=
 /-- Each half-line is path connected. -/
 theorem isPathConnected_halfLine (m : ℕ) : IsPathConnected (halfLine m) := by
   have h : halfLine m = Iic ((m : ℝ) + 1) ×ˢ {1 / ((m : ℝ) + 2)} := by
-    ext p; simp [halfLine]
+    ext p; simp only [halfLine, one_div, mem_ofPred_eq, mem_prod, mem_Iic, mem_singleton_iff]
   rw [h]
   exact ((convex_Iic _).prod (convex_singleton _)).isPathConnected
     ⟨(0, _), show (0 : ℝ) ≤ (m : ℝ) + 1 by positivity, rfl⟩
@@ -360,10 +360,10 @@ theorem not_joined_origin_apex : ¬Joined origin apex := by
       (mem_image_of_mem g hs) (mem_image_of_mem g (Metric.mem_ball_self hε))
     exact this.trans ht
   have hzero : g 0 = (0, 0) := by simp only [hg_def, Path.extend_zero]; rfl
-  have huniv := IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, by simp [hzero]⟩
+  have huniv := IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, by simp only [mem_ofPred_eq, hzero]⟩
   have h1 : (1 : ℝ) ∈ {t | (g t).2 = 0} := huniv.symm ▸ mem_univ _
   have hone : g 1 = (0, 1) := by simp only [hg_def, Path.extend_one]; rfl
-  simp [hone] at h1
+  simp only [mem_ofPred_eq, hone, one_ne_zero] at h1
 
 /-- The nested angles are not path connected. -/
 theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace NestedAngles := fun h ↦
@@ -537,7 +537,7 @@ theorem tendsto_halfWidth : Tendsto halfWidth atTop (𝓝 1) := by
     have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 1)
     refine this.congr fun n ↦ ?_
     simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]; ring
-  simpa using h2.const_sub 1
+  simpa only [one_div, sub_zero] using h2.const_sub 1
 
 /-- The possible absolute values of abscissae of points on vertical sides or lines. -/
 noncomputable def widths : Set ℝ := insert 1 (range halfWidth)
@@ -562,12 +562,12 @@ theorem nestedRectangles_eq : nestedRectangles =
     mem_range]
   constructor
   · rintro (h | ⟨n, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩)
-    · exact Or.inl ⟨Or.inl h, by rw [h]; simp⟩
+    · exact Or.inl ⟨Or.inl h, by rw [h]; simp only [sub_self, mul_zero, zero_le_one]⟩
     · refine Or.inl ⟨Or.inr ⟨n, h1.symm⟩, ?_⟩
       rw [h1, one_sub_halfWidth]
       have : |p.2| * (1 / ((n : ℝ) + 2)) ≤ ((n : ℝ) + 1) * (1 / ((n : ℝ) + 2)) :=
         mul_le_mul_of_nonneg_right h2 (by positivity)
-      simpa [halfWidth, div_eq_mul_one_div ((n : ℝ) + 1)] using this
+      simpa only [one_div, halfWidth, div_eq_mul_one_div ((n : ℝ) + 1), ge_iff_le] using this
     · refine Or.inr ⟨⟨n, h1.symm⟩, ?_⟩
       rw [h1]
       have h3 : |p.1| * ((n : ℝ) + 2) ≤ halfWidth n * ((n : ℝ) + 2) :=
@@ -620,7 +620,7 @@ theorem side_mem (n : ℕ) : ((halfWidth n, 0) : ℝ × ℝ) ∈ nestedRectangle
   Or.inr (mem_iUnion.2 ⟨n, Or.inl ⟨abs_of_pos (halfWidth_pos n), by rw [abs_zero]; positivity⟩⟩)
 
 /-- The point `(1, 0)` of the space. -/
-def one : NestedRectangles := ⟨(1, 0), Or.inl (by simp)⟩
+def one : NestedRectangles := ⟨(1, 0), Or.inl (by simp only [mem_ofPred_eq, abs_one])⟩
 
 /-- The space is nonempty. -/
 instance : Nonempty NestedRectangles := ⟨one⟩
@@ -845,15 +845,15 @@ theorem cases (p : SimplifiedArensSquare) :
 theorem bounds_of_ne {p : SimplifiedArensSquare} (h : p.toPlane.2 ≠ 0) :
     0 < p.toPlane.1 ∧ p.toPlane.1 < 1 ∧ 0 < p.toPlane.2 ∧ p.toPlane.2 < 1 := by
   rcases p.cases with rfl | rfl | h'
-  · simp at h
-  · simp at h
+  · simp only [toPlane_left, ne_eq, not_true_eq_false] at h
+  · simp only [toPlane_right, ne_eq, not_true_eq_false] at h
   · exact h'
 
 /-- The heights are nonnegative. -/
 theorem snd_nonneg (p : SimplifiedArensSquare) : 0 ≤ p.toPlane.2 := by
   rcases p.cases with rfl | rfl | h
-  · simp
-  · simp
+  · simp only [toPlane_left, Std.le_refl]
+  · simp only [toPlane_right, Std.le_refl]
   · exact h.2.2.1.le
 
 /-- The horizontal distance is at most the distance. -/
@@ -892,7 +892,7 @@ theorem mem_basic_self (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) : z
   rcases z.cases with rfl | rfl | h
   · rw [basic_left]; exact .inl rfl
   · rw [basic_right]; exact .inl rfl
-  · rw [basic_of_ne h.2.2.1.ne']; exact ⟨by simpa using hε, h.2.2.1.ne'⟩
+  · rw [basic_of_ne h.2.2.1.ne']; exact ⟨by simpa only [dist_self] using hε, h.2.2.1.ne'⟩
 
 /-- The basic neighbourhoods shrink with the radius. -/
 theorem basic_mono (z : SimplifiedArensSquare) {δ ε : ℝ} (h : δ ≤ ε) : basic z δ ⊆ basic z ε := by
@@ -980,12 +980,12 @@ theorem continuous_snd : Continuous fun p : SimplifiedArensSquare ↦ p.toPlane.
   rcases z.cases with rfl | rfl | hz
   · rw [basic_left] at hq
     rcases hq with rfl | hq
-    · simpa
+    · simpa only [toPlane_left, sub_self, abs_zero]
     · change |q.toPlane.2 - left.toPlane.2| < ε
       rw [toPlane_left, sub_zero, abs_of_nonneg q.snd_nonneg]; exact hq.2.1
   · rw [basic_right] at hq
     rcases hq with rfl | hq
-    · simpa
+    · simpa only [toPlane_right, sub_self, abs_zero]
     · change |q.toPlane.2 - right.toPlane.2| < ε
       rw [toPlane_right, sub_zero, abs_of_nonneg q.snd_nonneg]; exact hq.2.1
   · rw [basic_of_ne hz.2.2.1.ne'] at hq
@@ -1010,7 +1010,7 @@ theorem ofPlane_image : ofPlane '' simplifiedArensSet = univ :=
 
 /-- `toPlane` of `ofPlane` on the set. -/
 theorem toPlane_ofPlane {p : ℝ × ℝ} (hp : p ∈ simplifiedArensSet) : (ofPlane p).toPlane = p := by
-  simp [ofPlane, toPlane, hp]
+  simp only [toPlane, ofPlane, hp, ↓reduceDIte]
 
 /-- **The identity map from the Euclidean topology is continuous**: every basic neighbourhood
 contains the points of the set in a Euclidean ball. -/
@@ -1180,7 +1180,7 @@ disjoint closures. -/
 theorem not_t25Space : ¬T25Space SimplifiedArensSquare := fun _ ↦ by
   have hne : left ≠ right := fun h ↦ by
     have := congrArg toPlane h
-    simp at this
+    simp only [toPlane_left, toPlane_right, Prod.mk.injEq, zero_ne_one, and_true] at this
   obtain ⟨s, hs, t, ht, hst⟩ := exists_nhds_disjoint_closure hne
   exact (closure_inter_closure_nonempty hs ht).ne_empty hst.inter_eq
 
@@ -1293,8 +1293,8 @@ theorem combo_mem {z q : ℝ × ℝ} (hz : 0 < z.1 ∧ z.1 < 1 ∧ 0 < z.2 ∧ z
 theorem toPlane_bounds (q : SimplifiedArensSquare) :
     0 ≤ q.toPlane.1 ∧ q.toPlane.1 ≤ 1 ∧ 0 ≤ q.toPlane.2 ∧ q.toPlane.2 < 1 := by
   rcases q.cases with rfl | rfl | h
-  · simp
-  · simp
+  · simp only [toPlane_left, Std.le_refl, zero_le_one, zero_lt_one, and_self]
+  · simp only [toPlane_right, zero_le_one, Std.le_refl, zero_lt_one, and_self]
   · exact ⟨h.1.le, h.2.1.le, h.2.2.1.le, h.2.2.2⟩
 
 /-- **The simplified Arens square is path connected**: the underlying set is star-shaped about
@@ -1334,9 +1334,9 @@ theorem starConvex_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) :
     · rw [← add_smul, hab, one_smul]; exact mem_image_of_mem _ (mem_basic_self _ hε)
     have hp0 := bounds_of_ne h0
     have hx : (a • left.toPlane + b • p.toPlane).1 = b * p.toPlane.1 := by
-      rw [combo_fst]; simp
+      rw [combo_fst]; simp only [toPlane_left, mul_zero, zero_add]
     have hy : (a • left.toPlane + b • p.toPlane).2 = b * p.toPlane.2 := by
-      rw [combo_snd]; simp
+      rw [combo_snd]; simp only [toPlane_left, mul_zero, zero_add]
     have hmem : a • left.toPlane + b • p.toPlane ∈ simplifiedArensSet := by
       refine .inr (.inr ?_)
       rw [hx, hy]
@@ -1352,9 +1352,9 @@ theorem starConvex_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) :
     · rw [← add_smul, hab, one_smul]; exact mem_image_of_mem _ (mem_basic_self _ hε)
     have hp0 := bounds_of_ne h0
     have hx : (a • right.toPlane + b • p.toPlane).1 = a + b * p.toPlane.1 := by
-      rw [combo_fst]; simp
+      rw [combo_fst]; simp only [toPlane_right, mul_one]
     have hy : (a • right.toPlane + b • p.toPlane).2 = b * p.toPlane.2 := by
-      rw [combo_snd]; simp
+      rw [combo_snd]; simp only [toPlane_right, mul_zero, zero_add]
     have hmem : a • right.toPlane + b • p.toPlane ∈ simplifiedArensSet := by
       refine .inr (.inr ?_)
       rw [hx, hy]
@@ -1831,7 +1831,8 @@ theorem isPathConnected_spoke (n : ℕ) : IsPathConnected (spoke n) :=
 /-- A point of the wheel other than the origin lies on a spoke. -/
 theorem exists_mem_spoke {p : ℝ × ℝ} (hp : p ∈ wheel) (h : 0 < sqNorm p) : ∃ n, p ∈ spoke n := by
   rcases hp with rfl | hp
-  · simp [sqNorm] at h
+  · simp only [sqNorm, Prod.fst_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+      Prod.snd_zero, add_zero, lt_self_iff_false] at h
   · exact mem_iUnion.1 hp
 
 /-- The direction `p / ‖p‖` of a nonzero point. -/
@@ -2007,7 +2008,8 @@ theorem not_joined_hub : ¬Joined (ptW 0 1 ⟨half_pow_le_one 0, le_rfl⟩) hub 
   have hone : g 1 = 0 := by simp only [hg_def, Path.extend_one]; rfl
   have := sqNorm_pos_of_mem_spoke (show g 1 ∈ spoke 0 from h1)
   rw [hone] at this
-  simp [sqNorm] at this
+  simp only [sqNorm, Prod.fst_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+      Prod.snd_zero, add_zero, lt_self_iff_false] at this
 
 /-- The wheel with detached spokes is not path connected. -/
 theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace WheelDetachedSpokes := fun h ↦
@@ -2049,7 +2051,8 @@ theorem isNowhereDense_hub : IsNowhereDense ({hub} : Set WheelDetachedSpokes) :=
   · have := sqNorm_pos_of_mem_spoke (n := M) ⟨_, ⟨le_rfl, half_pow_le_one M⟩, rfl⟩
     rw [mem_singleton_iff] at h
     rw [show pt M ((1 / 2) ^ (M + 1)) = 0 from congrArg Subtype.val h] at this
-    simp [sqNorm] at this
+    simp only [sqNorm, Prod.fst_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+        Prod.snd_zero, add_zero, lt_self_iff_false] at this
   · simp only [ptW, hub, dist_zero_right]
     calc ‖pt M ((1 / 2) ^ (M + 1))‖
         ≤ ((1 : ℝ) / 2) ^ (M + 1) := by

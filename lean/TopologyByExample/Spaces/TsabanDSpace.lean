@@ -91,7 +91,7 @@ def TupleBelow {m : ℕ} (α : Ω) (s : Fin m → Ω) : Prop :=
 
 theorem isOpen_cyl {m : ℕ} (b : Fin m → Bool) (s : Fin m → Ω) : IsOpen (cyl b s) := by
   have h : cyl b s = ⋂ i : Fin m, (fun x : Cantor ↦ x (s i)) ⁻¹' {b i} := by
-    ext x; simp [cyl]
+    ext x; simp only [cyl, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
   rw [h]
   exact isOpen_iInter_of_finite fun i ↦ (isOpen_discrete _).preimage (continuous_apply (s i))
 
@@ -101,20 +101,20 @@ theorem isOpen_cylUnion {m : ℕ} (b : Fin m → Bool) (F : Set (Fin m → Ω)) 
 
 theorem trunc_mem_powBelow (γ : Ω) (x : Cantor) : trunc γ x ∈ PowBelow γ := by
   intro i hi
-  simp [trunc, not_lt.mpr hi]
+  simp only [trunc, not_lt.mpr hi, ↓reduceIte]
 
 theorem trunc_eq_of_mem_powBelow {γ : Ω} {x : Cantor} (hx : x ∈ PowBelow γ) :
     trunc γ x = x := by
   ext i
   by_cases hi : i < γ
-  · simp [trunc, hi]
-  · simp [trunc, hi, hx i (le_of_not_gt hi)]
+  · simp only [trunc, hi, ↓reduceIte]
+  · simp only [trunc, hi, ↓reduceIte, hx i (le_of_not_gt hi)]
 
 theorem mem_cyl_trunc_iff {m : ℕ} {b : Fin m → Bool} {s : Fin m → Ω} {γ : Ω}
     (hs : TupleBelow γ s) {x : Cantor} :
     trunc γ x ∈ cyl b s ↔ x ∈ cyl b s := by
   simp only [cyl, mem_ofPred_eq, trunc]
-  exact forall_congr' fun i ↦ by simp [hs i]
+  exact forall_congr' fun i ↦ by simp only [hs i, ↓reduceIte]
 
 /-- `PowBelow α` is homeomorphic to `Iio α → Bool`, hence second-countable. -/
 instance instSecondCountablePowBelow (α : Ω) : SecondCountableTopology (PowBelow α) := by
@@ -125,12 +125,12 @@ instance instSecondCountablePowBelow (α : Ω) : SecondCountableTopology (PowBel
       left_inv := fun ⟨x, hx⟩ ↦ by
         ext i
         by_cases h : i < α
-        · simp [h]
-        · simp [h, hx i (le_of_not_gt h)]
+        · simp only [h, ↓reduceDIte]
+        · simp only [h, ↓reduceDIte, hx i (le_of_not_gt h)]
       right_inv := fun f ↦ by
         ext ⟨i, hi⟩
         have hlt : i < α := hi
-        simp [hlt]
+        simp only [hlt, ↓reduceDIte]
       continuous_toFun := continuous_pi fun i ↦ (continuous_apply i.val).comp continuous_subtypeVal
       continuous_invFun := Continuous.subtype_mk (continuous_pi fun i ↦ by
         by_cases h : i < α
@@ -150,7 +150,7 @@ private theorem isTopologicalBasis_basicCyl :
   refine isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
   · rintro _ ⟨S, c, rfl⟩
     have h : basicCyl S c = ⋂ i ∈ S, (fun x : Cantor ↦ x i) ⁻¹' {c i} := by
-      ext x; simp [basicCyl]
+      ext x; simp only [basicCyl, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
     rw [h]
     exact isOpen_biInter_finset fun i _ ↦ (isOpen_discrete _).preimage (continuous_apply i)
   · intro x U hx hU
@@ -236,7 +236,7 @@ theorem hereditarilyLindelof_of_disjoint_families (X : Set Cantor)
   · -- Positive petal size `m > 0`.
     have hm_pos : 0 < m := Nat.pos_of_ne_zero hm
     have hcard_eq : ∀ α ∈ T', (S α \ R).card = m := fun α hα ↦ by
-      simpa [label] using congrArg (fun p ↦ p.2.1) hα.2
+      simpa only [label] using congrArg (fun p ↦ p.2.1) hα.2
     let tup : T' → (Fin m → Ω) := fun α ↦
       fun i ↦ ((S α.val \ R).orderEmbOfFin rfl) (Fin.cast (hcard_eq α.val α.property).symm i)
     have htup_mono : ∀ α : T', StrictMono (tup α) := fun α i j hij ↦
@@ -333,7 +333,7 @@ theorem exists_selection (α : Ω) (I : Set Ω) (hI : ∀ i ∈ I, i < α)
     refine infinite_of_injective_forall_mem (f := fun j : ℕ ↦ Nat.pair a j)
       (fun j₁ j₂ h ↦ by simpa using congrArg (fun z ↦ (Nat.unpair z).2) h) ?_
     intro j
-    simp [seq, ha]
+    simp only [mem_ofPred_eq, Nat.unpair_pair, ha, seq]
   -- Recursively choose `s k ∈ F (seq k).1` disjoint from `I` and from all earlier `range (s j)`.
   have step : ∀ (k : ℕ) (used : Finset Ω),
       ∃ s ∈ F (seq k).1, Disjoint (range s) I ∧ Disjoint (range s) (used : Set Ω) := by
@@ -407,7 +407,7 @@ theorem exists_selection (α : Ω) (I : Set Ω) (hI : ∀ i ∈ I, i < α)
     exact (hFbelow _ (s k) (hs_mem k) i).not_ge (hEq ▸ hξ)
   · -- `∀ i ∈ I, x i = true`
     intro ξ hξ
-    simp [x, hξ]
+    simp only [Bool.decide_or, hξ, decide_true, Bool.true_or, x]
   · -- For every `n` and `b`, `{t ∈ F n | x ∈ cyl b t}` is infinite.
     intro n b
     let K : Set ℕ := {k : ℕ | seq k = ⟨n, b⟩}
@@ -649,7 +649,8 @@ theorem not_vanDouwenDSpace_of_contains_closed_discrete (x : Ω → Cantor)
     · change p.val (idx p) = false
       rw [← hidx p]
       exact hx_below (idx p) (idx p) le_rfl
-    · have h : N p = (fun q : range x ↦ q.val (idx p)) ⁻¹' {false} := by ext q; simp [N]
+    · have h : N p = (fun q : range x ↦ q.val (idx p)) ⁻¹' {false} := by ext q; simp only [
+        mem_ofPred_eq, mem_preimage, mem_singleton_iff, N]
       rw [h]
       exact (isOpen_discrete _).preimage ((continuous_apply (idx p)).comp continuous_subtypeVal)
   intro hD
@@ -1145,7 +1146,7 @@ theorem hereditarilyLindelof_X : HereditarilyLindelofSpace D.X := by
     let S : Set (PowBelow α) := (Subtype.val : PowBelow α → Cantor) ⁻¹' cylUnion b B
     have hSL : IsLindelof S := isLindelof_iff_lindelofSpace.mpr inferInstance
     have himg : Subtype.val '' S = PowBelow α ∩ cylUnion b B := by
-      ext y; simp [S]
+      ext y; simp only [Subtype.image_preimage_coe, mem_inter_iff, S]
     rw [← himg]
     exact hSL.image continuous_subtypeVal
   obtain ⟨B₁, hB₁cnt, hB₁cov⟩ :=
@@ -1226,7 +1227,8 @@ theorem not_vanDouwenDSpace_X : ¬ VanDouwenDSpace D.X := by
         exact mem_iUnion.mpr ⟨i, hiI⟩
       exact (finite_iUnion hfin_i).subset hsub
     have hgood_inf : {n : ℕ | Disjoint (range (s n)) I}.Infinite :=
-      (infinite_univ.sdiff hbad_fin).mono fun n hn ↦ by simpa using hn.2
+      (infinite_univ.sdiff hbad_fin).mono fun n hn ↦ by simpa only [mem_ofPred_eq,
+          not_not] using hn.2
     exact (hgood_inf.image hs_inj.injOn).mono (by
       rintro _ ⟨n, hn, rfl⟩
       exact ⟨hsF n, hn⟩)

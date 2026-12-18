@@ -125,7 +125,7 @@ def _format_text_entry(
     hist = describe_history_and_significance(entry, cit)
     lines = [
         f"{entry.id} — {entry.title}",
-        f"  Importance {entry.tier} | Difficulty {entry.difficulty} | {entry.points} points | "
+        f"  Bounty {entry.points:,} points | Importance {entry.tier} | Difficulty {entry.difficulty} | "
         f"{entry.logical_type} | {entry.provenance_label} | Status: {entry.status.upper()}",
         *([f"  Assessment: {entry.difficulty_reason}"] if entry.difficulty_reason else []),
         f"  Domain: {entry.domain_label} ({entry.domain})",
@@ -156,7 +156,7 @@ def _format_text_entry(
             f"[{a.lean_declaration}]"
         )
     if entry.is_half_solved:
-        lines.append(f"  Remaining: {entry.remaining_points} of {entry.rating} points (half solved; still open)")
+        lines.append(f"  Remaining: {entry.remaining_points:,} of {entry.rating:,} bounty points (half solved; still open)")
     if entry.is_merged:
         lines.append(f"  Merged:    equivalent to {entry.merged_into}; survivor {entry.survivor} "
                      f"({entry.survivor_state})")

@@ -79,16 +79,21 @@ def unionπX (r : ℤ) : (Glue.U (σU B) X Y).X r ⟶ X.D.X r :=
 
 @[reassoc]
 lemma ιW_f_unionπX (r : ℤ) : (Glue.ιW (σU B) X Y).f r ≫ unionπX X Y r = 𝟙 _ := by
-  simp [unionπX, Glue.ιW]
+  simp only [homotopyCofiber_X, Glue.ιW, comp_f, sumComplex_X, sumInl_f,
+      BinaryBiproduct.bicone_inl, inr_f, unionπX, sumFst_f, BinaryBiproduct.bicone_fst, assoc,
+      inrX_sndX_assoc, BinaryBicone.inl_fst]
 
 lemma ιY_f_unionπX (r : ℤ) : (Glue.ιY (σU B) X Y).f r ≫ unionπX X Y r = 0 := by
-  simp [unionπX, Glue.ιY]
+  simp only [homotopyCofiber_X, Glue.ιY, comp_f, sumComplex_X, sumInr_f,
+      BinaryBiproduct.bicone_inr, inr_f, unionπX, sumFst_f, BinaryBiproduct.bicone_fst, assoc,
+      inrX_sndX_assoc, BinaryBicone.inr_fst]
 
 @[reassoc (attr := simp)]
 lemma K'_hom_unionπX (i k : ℤ) : (Glue.K' (σU B) X Y).hom i k ≫ unionπX X Y k = 0 := by
   by_cases h : (ComplexShape.down ℤ).Rel k i
   · rw [Glue.K'_hom, inrCompHomotopy_hom _ _ _ _ h]
-    simp [unionπX]
+    simp only [homotopyCofiber_X, unionπX, sumComplex_X, sumFst_f, BinaryBiproduct.bicone_fst,
+        inlX_sndX_assoc, zero_comp]
   · rw [Glue.K'_hom, (inrCompHomotopy _ _).zero _ _ h, zero_comp]
 
 @[reassoc (attr := simp)]
@@ -99,7 +104,11 @@ lemma star_unionπX_star_K'_hom (i k : ℤ) :
 /-- The cross term `G` of the union structure has zero `D_X`-block. -/
 lemma block_G (i k : ℤ) :
     J.star (unionπX X Y (N - i)) ≫ (Glue.G (σU B) X Y).hom i k ≫ unionπX X Y k = 0 := by
-  simp [Glue.G, conjHomotopy]
+  simp only [homotopyCofiber_X, Glue.G, conjHomotopy, Homotopy.comp_hom, dualComplex_X,
+      dualHomotopy_hom, neg_comp, neg_f_apply, comp_f, comp_neg, Linear.units_smul_comp,
+      dualHom_neg, dualHom_f, Homotopy.refl_hom, zero_comp, zero_add, neg_neg, add_comp, assoc,
+      K'_hom_unionπX, comp_zero, add_zero, Linear.comp_units_smul, star_unionπX_star_K'_hom_assoc,
+      smul_zero, neg_zero]
 
 lemma block_HW (i k : ℤ) : J.star (unionπX X Y (N - i)) ≫ (Glue.HW (σU B) X Y).hom i k ≫
     unionπX X Y k = X.δφ.hom i k := by
@@ -110,7 +119,9 @@ lemma block_HW (i k : ℤ) : J.star (unionπX X Y (N - i)) ≫ (Glue.HW (σU B) 
 
 lemma block_HY (i k : ℤ) : J.star (unionπX X Y (N - i)) ≫ (Glue.HY (σU B) X Y).hom i k ≫
     unionπX X Y k = 0 := by
-  simp [Glue.HY, ιY_f_unionπX]
+  simp only [homotopyCofiber_X, SymPoincare.neg_C, SymPoincare.neg_φ, Glue.HY,
+      Homotopy.compLeft_hom, dualComplex_X, dualHom_f, Homotopy.compRight_hom, assoc, ιY_f_unionπX,
+      comp_zero]
 
 /-- The `D_X`-block of the non-symmetrized union structure is `δφ_X`. -/
 lemma block_Hns (i k : ℤ) : J.star (unionπX X Y (N - i)) ≫ (Glue.Hns (σU B) X Y).hom i k ≫
@@ -132,7 +143,7 @@ def blockFam (π : ∀ k, C.X k ⟶ D.X k) (h : ∀ i k, (dualComplex J N C).X i
 
 lemma fam_eqToHom (π : ∀ k, C.X k ⟶ D.X k) {a b : ℤ} (h : a = b) :
     π a ≫ eqToHom (congrArg D.X h) = eqToHom (congrArg C.X h) ≫ π b := by
-  subst h; simp
+  subst h; simp only [eqToHom_refl, comp_id, id_comp]
 
 lemma blockFam_transpose (π : ∀ k, C.X k ⟶ D.X k) (h : ∀ i k, (dualComplex J N C).X i ⟶ C.X k) :
     blockFam π (transposeHomFamily J N h) = transposeHomFamily J N (blockFam π h) := by
@@ -145,11 +156,12 @@ lemma blockFam_smul_add [Linear ℚ V] (π : ∀ k, C.X k ⟶ D.X k) (q : ℚ)
     (h h' : ∀ i k, (dualComplex J N C).X i ⟶ C.X k) :
     blockFam π (q • (h + h')) = q • (blockFam π h + blockFam π h') := by
   funext i k
-  simp [blockFam, comp_add, add_comp, Linear.comp_smul, Linear.smul_comp, smul_add]
+  simp only [dualComplex_X, blockFam, Pi.smul_apply, Pi.add_apply, smul_add, add_comp,
+      Linear.smul_comp, comp_add, Linear.comp_smul]
 
 lemma star_fam_XIsoOfEq (π : ∀ k, C.X k ⟶ D.X k) {a b : ℤ} (h : a = b) :
     J.star (π a) ≫ (C.XIsoOfEq h).hom = (D.XIsoOfEq h).hom ≫ J.star (π b) := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 end BlockFam
 
@@ -195,11 +207,14 @@ lemma ιW_f_pU_f (r : ℤ) : (Glue.ιW (σU B) X Y).f r ≫ (Glue.pU (σU B) X Y
 @[reassoc]
 lemma pU_f_unionπX (r : ℤ) :
     (Glue.pU (σU B) X Y).f r ≫ unionπX X Y r = unionπX X Y r ≫ X.pD.f r := by
-  simp [unionπX, Glue.pS]
+  simp only [homotopyCofiber_X, unionπX, sumComplex_X, sumFst_f, BinaryBiproduct.bicone_fst,
+      coneMap_f_sndX_assoc, Glue.pS, add_f_apply, comp_f, sumInl_f, BinaryBiproduct.bicone_inl,
+      sumSnd_f, BinaryBiproduct.bicone_snd, sumInr_f, BinaryBiproduct.bicone_inr, add_comp, assoc,
+      BinaryBicone.inl_fst, comp_id, BinaryBicone.inr_fst, comp_zero, add_zero]
 
 /-- The union idempotent splits into its `B`-, `D_X`- and `D_Y`-parts. -/
 lemma pU_f_decomp (r : ℤ) : (Glue.pU (σU B) X Y).f r =
-    (fstX (Glue.u (σU B) X Y) r (r - 1) (by simp) ≫
+    (fstX (Glue.u (σU B) X Y) r (r - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel]) ≫
         (B.p.f (r - 1) ≫ inlX (Glue.u (σU B) X Y) (r - 1) r (by simp)) :
           (Glue.U (σU B) X Y).X r ⟶ (Glue.U (σU B) X Y).X r) +
       unionπX X Y r ≫ X.pD.f r ≫ (Glue.ιW (σU B) X Y).f r +
@@ -207,7 +222,7 @@ lemma pU_f_decomp (r : ℤ) : (Glue.pU (σU B) X Y).f r =
         (Y.pD.f r ≫ (Glue.ιY (σU B) X Y).f r) :
           (Glue.U (σU B) X Y).X r ⟶ (Glue.U (σU B) X Y).X r) := by
   conv_lhs => rw [← id_comp ((Glue.pU (σU B) X Y).f r),
-    cone.id_X (Glue.u (σU B) X Y) r (r - 1) (by simp)]
+    cone.id_X (Glue.u (σU B) X Y) r (r - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel])]
   simp only [add_comp, assoc, inlX_coneMap_f, inrX_coneMap_f, unionπX, Glue.ιW, Glue.ιY,
     Glue.pS, comp_f, add_f_apply, sumFst_f, sumSnd_f, sumInl_f, sumInr_f, inr_f, comp_add]
   abel
@@ -231,9 +246,9 @@ lemma factorsThrough_idem_cross {X Y : A.cz} (f : X ⟶ Y) :
     diag_comp_apply, comp_diag_apply]
   by_cases hv : v < 0
   · by_cases hw : w < 0
-    · simp [hv, hw]
-    · rw [hb w v (by rw [lt_abs]; omega)]; simp
-  · simp [hv]
+    · simp only [hv, ↓reduceIte, id_comp, hw, comp_id, sub_self]
+    · rw [hb w v (by rw [lt_abs]; omega)]; simp only [comp_zero, zero_comp, sub_self]
+  · simp only [hv, ↓reduceIte, zero_comp, sub_self]
 
 /-- A map from the negative part of `X` to the nonnegative part of `Y` factors through a bounded
 object (its entries live in the rows `[0, b]`). -/
@@ -468,7 +483,10 @@ def unionGermπ : (lowGerm A).mapC (X.union Y).C ⟶ (lowGerm A).mapC X.D where
       simp only [homotopyCofiber_d, unionπX, d_sndX_assoc _ _ _ h, add_comp,
         assoc]
       rw [(sumFst (Glue.bS X Y)).comm r r']
-      simp
+      simp only [homotopyCofiber_X, sumFst_f, BinaryBiproduct.bicone_fst,
+          BinaryBiproduct.bicone_inl, BinaryBicone.inl_fst, comp_id, BinaryBiproduct.bicone_snd,
+          BinaryBiproduct.bicone_inr, BinaryBicone.inr_fst, comp_zero, add_zero, sumComplex_X,
+          add_comp, assoc]
     rw [show (X.union Y).C.d r r' = (Glue.U (σU B) X Y).d r r' from rfl, e, Functor.map_add,
       lowGerm_map_comp_eq_zero _ _ (isZero_lowGerm_obj_of_bdd (hB r')),
       zero_add]
@@ -577,11 +595,11 @@ namespace TriadOn
 abbrev _root_.HSFormal.LTheory.SymPoincare.zconeIdem {A : InvCat} {N : ℤ} (Q : SymPoincare A.inv N) :
     zcone Q.C ⟶ zcone Q.C :=
   coneMap Q.p (0 : (HomologicalComplex.zero : ChainComplex A ℤ) ⟶ HomologicalComplex.zero)
-    (by simp)
+    (by simp only [comp_zero])
 
 lemma _root_.HSFormal.LTheory.SymPoincare.zconeIdem_idem {A : InvCat} {N : ℤ}
     (Q : SymPoincare A.inv N) : Q.zconeIdem ≫ Q.zconeIdem = Q.zconeIdem :=
-  coneMap_idem _ Q.p_idem (by simp)
+  coneMap_idem _ Q.p_idem (by simp only [comp_zero])
 
 /-- The left vertical map of the ladder, `-(±φ_Q) : (Cone(Q ⟶ 0))^{N+2-*} ⟶ Σ⁻¹Cone(Q ⟶ 0)`. -/
 def _root_.HSFormal.LTheory.SymPoincare.zconeDual {A : InvCat} {N : ℤ} (Q : SymPoincare A.inv (N + 1)) :
@@ -593,7 +611,9 @@ lemma _root_.HSFormal.LTheory.SymPoincare.zconeDual_f {A : InvCat} {N : ℤ}
     Q.zconeDual.f r = (r + 1).negOnePow • A.inv.star (inlX (0 : Q.C ⟶ HomologicalComplex.zero) (N + 1 - r)
       (N + 1 + 1 - r) (down_rel_sub (N + 1) r)) ≫ Q.φ.f r ≫
         inlX (0 : Q.C ⟶ HomologicalComplex.zero) r (r + 1) (down_rel_succ r) := by
-  simp [SymPoincare.zconeDual, Int.negOnePow_succ]
+  simp only [dualComplex_X, homotopyCofiber_X, desusp_X, SymPoincare.zconeDual, neg_f_apply,
+      comp_f, zconeDualIso_hom_f, zconeDualIsoX_hom, zconeIso_hom_f, Linear.units_smul_comp,
+      Int.negOnePow_succ, Units.neg_smul]
 
 lemma _root_.HSFormal.LTheory.SymPoincare.zconeDualIso_conj {A : InvCat} {N : ℤ}
     (Q : SymPoincare A.inv (N + 1)) :
@@ -609,7 +629,8 @@ lemma _root_.HSFormal.LTheory.SymPoincare.zconeIso_conj {A : InvCat} {N : ℤ}
     (Q : SymPoincare A.inv N) :
     (zconeIso Q.C).inv ≫ Q.p ≫ (zconeIso Q.C).hom = desuspMap Q.zconeIdem := by
   ext r
-  simp [coneFst, coneMap_f _ (r + 1) r (down_rel_succ r)]
+  simp only [desusp_X, homotopyCofiber_X, zconeIso_inv, coneFst, comp_f, zconeIso_hom_f,
+      desuspMap_f, coneMap_f _ (r + 1) r (down_rel_succ r), zero_f, zero_comp, comp_zero, add_zero]
 
 lemma _root_.HSFormal.LTheory.SymPoincare.isKarEquiv_zconeDual {A : InvCat} {N : ℤ}
     (Q : SymPoincare A.inv (N + 1)) :
@@ -617,7 +638,7 @@ lemma _root_.HSFormal.LTheory.SymPoincare.isKarEquiv_zconeDual {A : InvCat} {N :
   have h := ((isPoincare_iff.mp Q.poincare).conjIso
     (zconeDualIso Q.C A.inv (N + 1)).symm).conjIsoRight (zconeIso Q.C)
   simp only [Iso.symm_inv, Iso.symm_hom, Q.zconeDualIso_conj, Q.zconeIso_conj] at h
-  exact h.neg.of_eq (by simp [SymPoincare.zconeDual])
+  exact h.neg.of_eq (by simp only [assoc, SymPoincare.zconeDual])
 
 lemma _root_.HSFormal.LTheory.SymPoincare.zconeDual_kar {A : InvCat} {N : ℤ}
     (Q : SymPoincare A.inv (N + 1)) :
@@ -647,13 +668,17 @@ abbrev Bu : RawSym A.inv (N + 1) := (RawSym.ofSymPoincare Q).sum (T.Zr hW).neg T
 def jU : sumComplex T.bT ⟶ T.MD := sumFst T.bT ≫ T.i₀' + sumSnd T.bT ≫ T.i₁'
 
 @[reassoc (attr := simp)]
-lemma sumInl_jU : sumInl T.bT ≫ T.jU = T.i₀' := by simp [jU]
+lemma sumInl_jU : sumInl T.bT ≫ T.jU = T.i₀' := by simp only [jU, comp_add, sumInl_sumFst_assoc,
+    sumInl_sumSnd_assoc, zero_comp, add_zero]
 
 @[reassoc (attr := simp)]
-lemma sumInr_jU : sumInr T.bT ≫ T.jU = T.i₁' := by simp [jU]
+lemma sumInr_jU : sumInr T.bT ≫ T.jU = T.i₁' := by simp only [jU, comp_add, sumInr_sumFst_assoc,
+    zero_comp, sumInr_sumSnd_assoc, zero_add]
 
 lemma Zr_φ_f (r : ℤ) : (T.Zr hW).φ.f r = T.R (N + 1 - r) r (by omega) ≫ T.pZ.f r := by
-  simp [RelRawPair.rawClosed, relTop_δφZ]
+  simp only [RelRawPair.rawClosed, relBdRaw_pD, dualComplex_X, relBdRaw_D_X,
+      PairData.ofClosedZero_D, homotopyCofiber_X, RelRawPair.topHom_f, relBdRaw_j, relBdRaw_δφ,
+      relTop_δφZ, desusp_X, desuspMap_f]
 
 /-- **The triad cycle of the trace vanishes**: `j (φ_Q ⊕ -φ_Z) j^* = 0`. -/
 lemma jU_cycle : dualHom A.inv (N + 1) T.jU ≫ (T.Bu hW).φ ≫ T.jU = 0 := by
@@ -674,7 +699,10 @@ lemma jU_cycle : dualHom A.inv (N + 1) T.jU ≫ (T.Bu hW).φ ≫ T.jU = 0 := by
 lemma p_i₀' : Q.p ≫ T.i₀' = T.i₀' := T.pD_i₀'
 
 lemma jU_kar : (T.Bu hW).p ≫ T.jU ≫ T.pM = T.jU := by
-  simp [Bu, jU, add_comp, comp_add]
+  simp only [Bu, RawSym.sum_p, RawSym.ofSymPoincare_C, RawSym.neg_C, RelRawPair.rawClosed_C,
+      RawSym.ofSymPoincare_p, RawSym.neg_p, RelRawPair.rawClosed_p, relBdRaw_pD, jU, add_comp,
+      assoc, i₀'_pM, i₁'_pM, comp_add, sumInl_sumFst_assoc, p_i₀', sumInr_sumFst_assoc, zero_comp,
+      comp_zero, add_zero, sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, pZ_i₁', zero_add]
 
 /-- The relative structure `0` of the trace. -/
 @[implicit_reducible]
@@ -689,7 +717,7 @@ def ιU : cone T.i₁' ⟶ cone T.jU := coneMap (sumInr T.bT) (𝟙 T.MD) (by si
 
 /-- `Cone(j) ⟶ Cone(Q ⟶ 0)`, induced by `Q ⊕ Z ⟶ Q`. -/
 @[implicit_reducible]
-def πU : cone T.jU ⟶ zcone Q.C := coneMap (sumFst T.bT) 0 (by simp)
+def πU : cone T.jU ⟶ zcone Q.C := coneMap (sumFst T.bT) 0 (by simp only [comp_zero])
 
 /-- The idempotent `(p_Q ⊕ p_Z) ⊕ p_M` of `Cone(j)`. -/
 abbrev eU : cone T.jU ⟶ cone T.jU :=
@@ -707,7 +735,9 @@ def splitU : DegreewiseSplit T.ιU T.πU where
     apply ext_from_X T.i₁' (n - 1) n (down_rel_pred n) <;> simp [ιU]
   sq n := by
     apply ext_from_X (0 : Q.C ⟶ HomologicalComplex.zero) (n - 1) n (down_rel_pred n)
-    · simp [πU]
+    · simp only [homotopyCofiber_X, desusp_X, PairData.ofClosedZero_D, BinaryBiproduct.bicone_inl,
+        πU, assoc, inlX_coneMap_f, sumComplex_X, sumFst_f, BinaryBiproduct.bicone_fst,
+        BinaryBicone.inl_fst_assoc, zcone_fstX_inlX, comp_id]
     · exact (isZero_zero A).eq_of_src _ _
   total n := by
     apply ext_from_X T.jU (n - 1) n (down_rel_pred n)
@@ -717,7 +747,11 @@ def splitU : DegreewiseSplit T.ιU T.πU where
         BinaryBiproduct.bicone_inl, BinaryBiproduct.bicone_inr]
       rw [← assoc, ← assoc, ← add_comp, add_comm (biprod.snd ≫ biprod.inr), biprod.total]
       exact (id_comp _).trans (comp_id _).symm
-    · simp [ιU, πU]
+    · simp only [desusp_X, PairData.ofClosedZero_D, homotopyCofiber_X, sumComplex_X,
+        BinaryBiproduct.bicone_snd, ιU, add_comp, assoc, inlX_coneMap_f, sumInr_f,
+        BinaryBiproduct.bicone_inr, inrX_coneMap_f, id_f, id_comp, πU, BinaryBiproduct.bicone_inl,
+        coneMap_f_fstX_assoc, sumFst_f, BinaryBiproduct.bicone_fst, comp_add, inrX_fstX_assoc,
+        zero_comp, inrX_sndX_assoc, zero_add, add_zero, comp_id]
 
 lemma eMT_ιU : T.eMT ≫ T.ιU = T.ιU ≫ T.eU hW := by
   rw [ιU, coneMap_comp, coneMap_comp]
@@ -745,20 +779,28 @@ lemma star_biprod_fst_inr (X Y : A) :
 
 @[reassoc (attr := simp)]
 lemma inl_jU_f (r : ℤ) : (biprod.inl : Q.C.X r ⟶ Q.C.X r ⊞ T.ZD.X r) ≫ T.jU.f r = T.i₀'.f r := by
-  simp [jU]
+  simp only [desusp_X, PairData.ofClosedZero_D, homotopyCofiber_X, jU, add_f_apply, sumComplex_X,
+      comp_f, sumFst_f, BinaryBiproduct.bicone_fst, i₀'_f, PairData.ofClosedZero_pD, sumSnd_f,
+      BinaryBiproduct.bicone_snd, desuspMap_f, comp_add, BinaryBicone.inl_fst_assoc,
+      BinaryBicone.inl_snd_assoc, zero_comp, add_zero]
 
 @[reassoc (attr := simp)]
 lemma inr_jU_f (r : ℤ) : (biprod.inr : T.ZD.X r ⟶ Q.C.X r ⊞ T.ZD.X r) ≫ T.jU.f r = T.i₁'.f r := by
-  simp [jU]
+  simp only [desusp_X, PairData.ofClosedZero_D, homotopyCofiber_X, jU, add_f_apply, sumComplex_X,
+      comp_f, sumFst_f, BinaryBiproduct.bicone_fst, i₀'_f, PairData.ofClosedZero_pD, sumSnd_f,
+      BinaryBiproduct.bicone_snd, desuspMap_f, comp_add, BinaryBicone.inr_fst_assoc, zero_comp,
+      BinaryBicone.inr_snd_assoc, zero_add]
 
 @[reassoc (attr := simp)]
 lemma i₀'_f_fstX (r : ℤ) : T.i₀'.f r ≫ fstX T.ΦW (r + 1) r (down_rel_succ r) = 0 := by
-  simp
+  simp only [PairData.ofClosedZero_D, dualComplex_X, desusp_X, homotopyCofiber_X, i₀'_f,
+      PairData.ofClosedZero_pD, assoc, inrX_fstX, comp_zero]
 
 @[reassoc (attr := simp)]
 lemma i₁'_f_fstX (r : ℤ) : T.i₁'.f r ≫ fstX T.ΦW (r + 1) r (down_rel_succ r) =
     fstX T.Φ (r + 1) r (down_rel_succ r) ≫ (dualHom A.inv (N + 1 + 1) T.pE).f r := by
-  simp [desuspMap_f]
+  simp only [desusp_X, PairData.ofClosedZero_D, homotopyCofiber_X, dualComplex_X, desuspMap_f,
+      coneMap_f_fstX, dualHom_f]
 
 @[reassoc (attr := simp)]
 lemma φ_f_p_f (r : ℤ) : Q.φ.f r ≫ Q.p.f r = Q.φ.f r := by
@@ -766,14 +808,18 @@ lemma φ_f_p_f (r : ℤ) : Q.φ.f r ≫ Q.p.f r = Q.φ.f r := by
 
 @[simp]
 lemma relTop_δφU (r : ℤ) : relTop (T.δφU hW) r = 0 := by
-  simp [relTop, δφU, Homotopy.ofEq]
+  simp only [desusp_X, PairData.ofClosedZero_D, homotopyCofiber_X, relTop, RawSym.sum_φ,
+      RawSym.ofSymPoincare_C, RawSym.neg_C, RelRawPair.rawClosed_C, RawSym.ofSymPoincare_φ,
+      RawSym.neg_φ, RelRawPair.rawClosed_φ, δφU, Homotopy.ofEq, Pi.zero_apply, comp_zero]
 
 @[reassoc]
 lemma R_fstX (s k : ℤ) (h : s + k = N + 1) :
     T.R s k h ≫ fstX T.Φ (k + 1) k (down_rel_succ k) =
       (k + 1).negOnePow • (A.inv.star (inrX T.Φ (s + 1)) ≫ A.inv.star (inrX T.i₀ (s + 1)) ≫
         (T.E.XIsoOfEq (by omega : s + 1 = N + 1 + 1 - k)).hom) := by
-  simp [R]
+  simp only [desusp_X, PairData.ofClosedZero_D, homotopyCofiber_X, dualComplex_X, R,
+      PairData.ofClosedZero_j, PairData.relTop_ofClosedZero, add_comp, Linear.units_smul_comp,
+      assoc, inlX_fstX, comp_id, inrX_fstX, comp_zero, add_zero, smul_zero]
 
 @[reassoc]
 lemma relTop_δφZ_fstX (r : ℤ) : relTop T.δφZ r ≫ fstX T.Φ (r + 1) r (down_rel_succ r) =
@@ -786,30 +832,54 @@ lemma relTop_δφZ_fstX (r : ℤ) : relTop T.δφZ r ≫ fstX T.Φ (r + 1) r (do
 lemma square_leftU : dualHom A.inv (N + 1 + 1) T.πU ≫ relDuality (T.δφU hW) =
     Q.zconeDual ≫ desuspMap (inr T.ΦW) := by
   ext r
-  simp [relDuality_f, πU, SymPoincare.zconeDual_f, jU]
+  simp only [dualComplex_X, homotopyCofiber_X, desusp_X, PairData.ofClosedZero_D, jU, πU,
+      RawSym.sum_φ, RawSym.ofSymPoincare_C, RawSym.neg_C, RelRawPair.rawClosed_C,
+      RawSym.ofSymPoincare_φ, RawSym.neg_φ, RelRawPair.rawClosed_φ, comp_f, dualHom_f,
+      relDuality_f, relTop_δφU, comp_zero, sumComplex_X, neg_comp, comp_neg, add_f_apply,
+      relBdRaw_D_X, sumInl_f, BinaryBiproduct.bicone_inl, neg_f_apply, sumInr_f,
+      BinaryBiproduct.bicone_inr, RelRawPair.topHom_f, relBdRaw_j, relBdRaw_δφ, sumFst_f,
+      BinaryBiproduct.bicone_fst, i₀'_f, PairData.ofClosedZero_pD, sumSnd_f,
+      BinaryBiproduct.bicone_snd, desuspMap_f, comp_add, add_comp, assoc,
+      BinaryBicone.inl_fst_assoc, φ_f_p_f_assoc, BinaryBicone.inr_fst_assoc, zero_comp, neg_zero,
+      add_zero, BinaryBicone.inl_snd_assoc, BinaryBicone.inr_snd_assoc, zero_add, smul_add,
+      smul_neg, Linear.comp_units_smul, star_coneMap_f_star_inlX_assoc, star_biprod_fst_inl_assoc,
+      star_biprod_fst_inr_assoc, smul_zero, SymPoincare.zconeDual_f, inr_f, Linear.units_smul_comp]
 
 lemma iT_ιU_f (r : ℤ) : T.iT.f (N + 1 + 1 - r) ≫ T.ιU.f (N + 1 + 1 - r) =
     T.pE.f _ ≫ (T.E.XIsoOfEq (by omega : N + 1 + 1 - r = N + 1 - r + 1)).hom ≫
       inrX T.i₀ (N + 1 - r + 1) ≫ inrX T.Φ (N + 1 - r + 1) ≫ biprod.inr ≫
         inlX T.jU (N + 1 - r) (N + 1 + 1 - r) (down_rel_sub (N + 1) r) := by
   rw [iT_f, T.ιT_eq _ _ (N + 1 - r) _ (by omega)]
-  simp [ιT, ιU]
+  simp only [homotopyCofiber_X, ιT, PairData.ofClosedZero_D, ιU, assoc, inlX_coneMap_f, desusp_X,
+      sumComplex_X, sumInr_f, BinaryBiproduct.bicone_inr]
 
 lemma square_rightU : dualHom A.inv (N + 1 + 1) T.ιU ≫ (-dualHom A.inv (N + 1 + 1) T.iT) =
     relDuality (T.δφU hW) ≫ coneFst T.ΦW := by
   ext r
   have e : (dualHom A.inv (N + 1 + 1) T.ιU ≫ (-dualHom A.inv (N + 1 + 1) T.iT)).f r =
       -A.inv.star (T.iT.f (N + 1 + 1 - r) ≫ T.ιU.f (N + 1 + 1 - r)) := by
-    simp [A.inv.star_comp]
+    simp only [dualComplex_X, homotopyCofiber_X, comp_neg, neg_f_apply, comp_f, dualHom_f,
+        A.inv.star_comp]
   rw [e, T.iT_ιU_f]
-  simp [relDuality_f, coneFst, relTop_δφZ_fstX_assoc, A.inv.star_comp, jU]
+  simp only [jU, dualComplex_X, homotopyCofiber_X, PairData.ofClosedZero_D, A.inv.star_comp, assoc,
+      BoundaryConstruction.star_XIsoOfEq_hom, RawSym.sum_φ, RawSym.ofSymPoincare_C, RawSym.neg_C,
+      RelRawPair.rawClosed_C, RawSym.ofSymPoincare_φ, RawSym.neg_φ, RelRawPair.rawClosed_φ,
+      coneFst, comp_f, desusp_X, relDuality_f, relTop_δφU, comp_zero, sumComplex_X, neg_comp,
+      comp_neg, add_f_apply, dualHom_f, relBdRaw_D_X, sumInl_f, BinaryBiproduct.bicone_inl,
+      neg_f_apply, sumInr_f, BinaryBiproduct.bicone_inr, RelRawPair.topHom_f, relBdRaw_j,
+      relBdRaw_δφ, sumFst_f, BinaryBiproduct.bicone_fst, i₀'_f, PairData.ofClosedZero_pD, sumSnd_f,
+      BinaryBiproduct.bicone_snd, desuspMap_f, comp_add, add_comp, BinaryBicone.inl_fst_assoc,
+      φ_f_p_f_assoc, BinaryBicone.inr_fst_assoc, zero_comp, neg_zero, add_zero,
+      BinaryBicone.inl_snd_assoc, BinaryBicone.inr_snd_assoc, zero_add, smul_add, smul_neg,
+      Linear.units_smul_comp, inrX_fstX, smul_zero, coneMap_f_fstX, relTop_δφZ_fstX_assoc,
+      star_pE_f_idem, Linear.comp_units_smul, units_smul_units_smul_self]
 
 /-! #### Poincaré duality of the trace pair -/
 
 lemma Bu_p_jU : (T.Bu hW).p ≫ T.jU = T.jU ≫ T.pM :=
   comm_of_kar (T.Bu hW).p_idem T.pM_idem (T.jU_kar hW)
 
-lemma jU_pM : T.jU ≫ T.pM = T.jU := by simp [jU]
+lemma jU_pM : T.jU ≫ T.pM = T.jU := by simp only [jU, add_comp, assoc, i₀'_pM, i₁'_pM]
 
 /-- **Wall's two-out-of-three for the trace**: the relative duality `Ψ : Cone(j)^{N+2-*} ⟶ M` of
 the trace pair `j : Q ⊕ -Z ⟶ M` is a Kar equivalence. -/
@@ -848,11 +918,18 @@ def unionRaw : RawPair A.inv (N + 1) where
   j := T.jU
   j_kar := T.jU_kar hW
   δφ := T.δφU hW
-  δφ_kar r r' := by simp [δφU, Homotopy.ofEq]
+  δφ_kar r r' := by simp only [dualComplex_X, desusp_X, PairData.ofClosedZero_D, homotopyCofiber_X,
+      dualHom_f, desuspMap_f, PairData.ofClosedZero_pD, RawSym.sum_φ, RawSym.ofSymPoincare_C,
+      RawSym.neg_C, RelRawPair.rawClosed_C, RawSym.ofSymPoincare_φ, RawSym.neg_φ,
+      RelRawPair.rawClosed_φ, δφU, Homotopy.ofEq, Pi.zero_apply, zero_comp, comp_zero]
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     funext r r'
-    simp [δφU, Homotopy.ofEq, transposeHomFamily]
+    simp only [dualComplex_X, desusp_X, PairData.ofClosedZero_D, homotopyCofiber_X,
+        transposeHomFamily, RawSym.sum_φ, RawSym.ofSymPoincare_C, RawSym.neg_C,
+        RelRawPair.rawClosed_C, RawSym.ofSymPoincare_φ, RawSym.neg_φ, RelRawPair.rawClosed_φ, δφU,
+        Homotopy.ofEq, Pi.zero_apply, StrictInvolution.star_zero, bidual_hom_f,
+        Linear.comp_units_smul, zero_comp, smul_zero]
   poincare := T.isKarEquiv_unionRaw hW
 
 @[simp] lemma unionRaw_p : (T.unionRaw hW).p = (T.Bu hW).p := rfl

@@ -518,7 +518,7 @@ private theorem small {I : Set ℝ} (hI : IsConnected I)
   have q := p.positive
   have hmid : m ∈ Icc x y := by unfold m; constructor <;> linarith
   have hsub : z ∈ Icc x y := by
-    dsimp [a,m,d] at hu hv
+    dsimp only [a, m, d] at hu hv
     constructor
     · apply le_of_mul_le_mul_left _ q
       linarith [mul_le_mul_of_nonneg_left hxy q.le]
@@ -734,7 +734,7 @@ theorem ray_double (t : ℝ) : gmap (ray t) = ray (2 * t) := by
 
 theorem ray_even (k : ℤ) : ray (2 * k) ∈ E := by
   change fold (2 * k / width 0) = 0
-  simp [width_zero, fold_intCast_mul_two]
+  simp only [width_zero, div_one, fold_intCast_mul_two]
 
 theorem ray_ne_e {t : ℝ} (ht : 0 < t) : ray t ≠ e := by
   obtain ⟨i, hi⟩ := exists_width_gt t
@@ -742,7 +742,7 @@ theorem ray_ne_e {t : ℝ} (ht : 0 < t) : ray t ≠ e := by
   have h' := congrArg (coord i) h
   rw [coord_ray, saw_eq_self ⟨ht.le, hi.le⟩] at h'
   change t = width i * (0 : ℝ) at h'
-  exact ht.ne' (by simpa using h')
+  exact ht.ne' (by simpa only [mul_zero] using h')
 
 private theorem exists_ray_arc {t : ℝ} (ht : 0 ≤ t) :
     ∃ (s : unitInterval) (a : A), arc s a = ray t := by

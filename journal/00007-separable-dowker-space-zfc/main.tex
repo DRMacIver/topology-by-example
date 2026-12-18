@@ -5,16 +5,16 @@
 \newcommand{\code}{\operatorname{code}}
 
 \title[A Separable Dowker Space in \texorpdfstring{$\ZFC$}{ZFC}]{A Separable Dowker Space in \texorpdfstring{$\ZFC$}{ZFC}}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra, contributed by Deklan Webster; walk-space core formalised by Lucas Wiman}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that there exists a separable Dowker space---a separable, normal $T_1$ space that is not countably paracompact---answering a long-standing question of M.\ E.\ Rudin and P.\ Szeptycki. First, we establish a general extension theorem: whenever a $T_1$, non-countably-paracompact space $X$ admits a family of at most $\cont$ subsets such that every pair of disjoint closed sets in $X$ is separated on one side by a clopen member of the family, one can adjoin a countable dense set of isolated points indexed by finite binary patterns to obtain a separable Dowker space containing $X$ as a closed subspace. Second, we supply such a base space and clopen separating family in $\ZFC$ by splitting on the Continuum Hypothesis, building on two constructions of R.\ R.\ Carvalho and V.\ de O.\ Rodrigues (December 2026). When $\cont = \aleph_1$, an ordinal trace construction on $\omega_1 \times \N$ yields a non-countably-paracompact space in which every pair of disjoint closed sets is separated on one side by a countable clopen set. When $\cont \ge \aleph_2$, the closed core of the minimal-walk space on $\omega_2 \times \Z$ is a non-countably-paracompact space in which every pair of disjoint closed sets is separated on one side by a countable union of basic clopen sets drawn from a base of size $\aleph_2 \le \cont$.
 \end{abstract}
-\JournalMasthead{TBE-J-00007}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00007}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; separable Dowker space proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Deklan Webster; walk-space core formalised by Lucas Wiman (with Claude Fable 5.2 and Claude Opus). Settles \TbeOp{0067}. Article page: \url{https://topologybyexample.com/journal/00007/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); separable Dowker space proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Deklan Webster; walk-space core formalised by Lucas Wiman (with Claude Fable 5.2 and Claude Opus). Settles \TbeOp{0067}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00007/}. CC BY 4.0.}
 
 \section{Introduction}
 

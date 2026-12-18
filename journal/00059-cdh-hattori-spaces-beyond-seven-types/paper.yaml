@@ -2,7 +2,7 @@ id: TBE-J-00059
 slug: cdh-hattori-spaces-beyond-seven-types
 title: "Countably Dense Homogeneous Hattori Spaces Beyond the Seven Classical Types"
 short_title: "CDH Hattori spaces beyond the seven types"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "General Topology"
 models:
@@ -11,7 +11,7 @@ models:
   - "Claude Opus 5.5"
   - "Claude Fable 5.2"
   - "Claude Opus"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster (building on earlier formalisation by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman)"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra and Claude Opus 5.5"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -78,6 +78,10 @@ novelty_note: >-
   to Question 2.13 or Conjecture 2.22; we make no priority claim and present the
   complete, self-contained $\mathsf{ZFC}$ proof.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00059-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

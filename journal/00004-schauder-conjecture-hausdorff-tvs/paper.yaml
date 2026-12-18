@@ -2,14 +2,14 @@ id: TBE-J-00004
 slug: schauder-conjecture-hausdorff-tvs
 title: "Schauder's Conjecture for General Hausdorff Topological Vector Spaces"
 short_title: "Schauder's conjecture for Hausdorff topological vector spaces"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Functional Analysis & Fixed-Point Theory"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus 5.5"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra and Claude Opus 5.5"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -73,6 +73,10 @@ novelty_note: >-
   present exposition was written by Gemini 4 Neon. No priority is claimed
   beyond the checked literature.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00004-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

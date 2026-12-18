@@ -166,11 +166,11 @@ theorem exists_cayley (T : H →L[ℝ] H) (hs : T.adjoint = -T) (ht : ‖T‖ < 
       (∀ x, T x = 0 → U.val x = x) ∧
       ∀ A : H →L[ℝ] H, ‖A * U.val - U.val * A‖ ≤ 2 * ‖A * T - T * A‖ := by
   let M := Units.oneSub T ht
-  let P := Units.oneSub (-T) (by simpa using ht)
+  let P := Units.oneSub (-T) (by simpa only [norm_neg] using ht)
   let U := P * M⁻¹
   have hm : M.val = 1 - T := rfl
   have hp : P.val = 1 + T := by change 1 - -T = _; abel
-  have hu : U.val * M.val = P.val := by simp [U]
+  have hu : U.val * M.val = P.val := by simp only [Units.val_mul, Units.inv_mul_cancel_right, U]
   have hmi (x : H) : M.val (M.inv x) = x := by
     exact DFunLike.congr_fun M.val_inv x
   have ho (x : H) : ⟪x,T x⟫ = 0 := by
@@ -187,7 +187,7 @@ theorem exists_cayley (T : H →L[ℝ] H) (hs : T.adjoint = -T) (ht : ‖T‖ < 
     change ‖P.val (M.inv x)‖ = _
     rw [he,hmi]
   have hun : ‖U.val‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    (fun x => by simp [hi])
+    (fun x => by simp only [hi, one_mul, Std.le_refl])
   have hmin : ‖M.inv‖ ≤ 1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro x
@@ -214,15 +214,15 @@ theorem exists_cayley (T : H →L[ℝ] H) (hs : T.adjoint = -T) (ht : ‖T‖ < 
   · intro x hx
     have e := DFunLike.congr_fun hu x
     change U.val (M.val x) = P.val x at e
-    simpa [hm,hp,hx] using e
+    simpa only [hm, sub_apply, one_apply_eq_self, hx, sub_zero, hp, add_apply, add_zero] using e
   · intro A
     have e : (A * U.val - U.val * A) * M.val = (1 + U.val) * (A * T - T * A) := by
-      have e' : U.val * (1 - T) = 1 + T := by simpa [← hm,← hp] using hu
+      have e' : U.val * (1 - T) = 1 + T := by simpa only [← hm, ← hp] using hu
       calc
         _ = A * (U.val * M.val) - U.val * A * M.val := by noncomm_ring
         _ = A * (1 + T) - U.val * A * (1 - T) := by rw [hu,hp,hm]
         _ = (1 + U.val) * (A * T - T * A) + ((1 + T) - U.val * (1 - T)) * A := by noncomm_ring
-        _ = _ := by rw [e']; simp
+        _ = _ := by rw [e']; simp only [sub_self, zero_mul, add_zero]
     have h : A * U.val - U.val * A = (1 + U.val) * (A * T - T * A) * M.inv := by
       rw [← e, mul_assoc, M.val_inv, mul_one]
     rw [h]
@@ -328,17 +328,20 @@ lemma cutoff_fixed (hK : Monotone K) {N : ℕ} (hN : 0 < N) {v : H} (hv : v ∈ 
   rw [sum_apply]
   have hh (r : ℕ) : (K r).starProjection v = v :=
     (K r).starProjection_eq_self_iff.mpr (hK (Nat.zero_le _) hv)
-  simp [hh, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, Nat.ne_of_gt hN]
+  simp only [hh, Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, ne_eq,
+      Nat.cast_eq_zero, Nat.ne_of_gt hN, not_false_eq_true, inv_mul_cancel₀, one_smul]
 
 lemma norm_cutoff_le (N : ℕ) : ‖cutoff K N‖ ≤ 1 := by
   rcases N.eq_zero_or_pos with rfl|hN
-  · simp [cutoff]
+  · simp only [cutoff, CharP.cast_eq_zero, inv_zero, Finset.range_zero, Finset.sum_empty,
+      smul_zero, norm_zero, zero_le_one]
   rw [cutoff, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   calc
     _ ≤ (N : ℝ)⁻¹ * ∑ _r ∈ Finset.range N, (1 : ℝ) := by
       gcongr
       exact (norm_sum_le ..).trans (Finset.sum_le_sum (fun r _ => (K r).starProjection_norm_le))
-    _ = _ := by simp [Nat.ne_of_gt hN]
+    _ = _ := by simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, ne_eq,
+        Nat.cast_eq_zero, Nat.ne_of_gt hN, not_false_eq_true, inv_mul_cancel₀]
 
 include hComplete in
 lemma cutoff_selfAdjoint (N : ℕ) : IsSelfAdjoint (cutoff K N) := by
@@ -492,7 +495,8 @@ lemma left_proj : (u.toContinuousLinearMap ∘L u.toContinuousLinearMap.adjoint)
   exact coisometry_on_range (C.range_le ⟨x,rfl⟩)
 
 lemma right_proj : C.op ∘L (u.toContinuousLinearMap ∘L u.toContinuousLinearMap.adjoint) = C.op := by
-  simpa [C.sa] using congrArg ContinuousLinearMap.adjoint C.left_proj
+  simpa only [adjoint_comp, C.sa,
+      adjoint_adjoint] using congrArg ContinuousLinearMap.adjoint C.left_proj
 
 lemma lift_bound : ‖C.lift‖ ≤ 1 := by
   simpa using (opNorm_comp_le C.op u.toContinuousLinearMap).trans <|
@@ -534,7 +538,7 @@ noncomputable abbrev transport : H →L[ℝ] H := Q.lift ∘L P.lift.adjoint
 lemma norm_transport : ‖transport P Q‖ ≤ 1 := by
   apply (opNorm_comp_le ..).trans
   rw [ContinuousLinearMap.adjoint.norm_map]
-  simpa using mul_le_mul Q.lift_bound P.lift_bound (norm_nonneg _) zero_le_one
+  simpa only [mul_one] using mul_le_mul Q.lift_bound P.lift_bound (norm_nonneg _) zero_le_one
 
 lemma transport_commutator (A : H →L[ℝ] H) :
     ‖A * transport P Q - transport P Q * A‖ ≤ ‖A * Q.op - Q.op * A‖ +
@@ -550,13 +554,15 @@ lemma transport_commutator (A : H →L[ℝ] H) :
       (A ∘L Ql - Ql ∘L Aq) ∘L Pr + (Ql ∘L (Aq-Ap)) ∘L Pr -
         Ql ∘L (Pr ∘L A - Ap ∘L Pr) := by
     ext x
-    simp [Aq, Ap, Ql, Pr, transport, sub_apply]
+    simp only [transport, adjoint_comp, sub_apply, mul_apply_eq_comp, comp_apply,
+        LinearIsometry.coe_toContinuousLinearMap, sub_comp, comp_sub, sub_add_sub_cancel,
+        sub_sub_sub_cancel_right, Ql, Aq, Pr, Ap]
   rw [e]
   have rightBound (B : Model d →L[ℝ] H) : ‖B ∘L Pr‖ ≤ ‖B‖ := (opNorm_comp_le ..).trans
-    (by simpa using mul_le_mul_of_nonneg_left hP (norm_nonneg B))
+    (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hP (norm_nonneg B))
   have leftBound (B : Model d →L[ℝ] Model d) :
       ‖Ql ∘L B‖ ≤ ‖B‖ := (opNorm_comp_le ..).trans
-        (by simpa using mul_le_mul_of_nonneg_right Q.lift_bound (norm_nonneg B))
+        (by simpa only [one_mul] using mul_le_mul_of_nonneg_right Q.lift_bound (norm_nonneg B))
   exact (norm_sub_le ..).trans <| add_le_add
     ((norm_add_le ..).trans <| add_le_add ((rightBound _).trans (Q.intertwine A))
       ((rightBound _).trans (leftBound _)))
@@ -564,7 +570,8 @@ lemma transport_commutator (A : H →L[ℝ] H) :
       (norm_nonneg (Pr ∘L A - Ap ∘L Pr))).trans (by rw [one_mul]; exact P.intertwine_adj A)))
 
 
-lemma transport_adjoint : (transport P Q).adjoint = transport Q P := by simp [transport]
+lemma transport_adjoint : (transport P Q).adjoint = transport Q P := by simp only [transport,
+    adjoint_comp, adjoint_adjoint]
 
 /-- The difference of the two opposite transfers, giving a skew-adjoint operator. -/
 noncomputable abbrev skewPair : H →L[ℝ] H := transport P Q - transport Q P
@@ -667,15 +674,15 @@ theorem rotation (hd : ¬ FiniteDimensional ℝ H) (F : Finset (H →L[ℝ] H)) 
     rcases Finset.mem_union.mp h with h|h
     · exact Finset.mem_union_right _ (Finset.mem_image_of_mem _ h)
     · obtain ⟨B,hB,rfl⟩ := Finset.mem_image.mp h
-      simpa using inc hB
+      simpa only [adjoint_adjoint] using inc hB
   let C : ℝ := 1 + ∑ A ∈ G, ‖A‖
   have hC1 : 1 ≤ C := by
-    dsimp [C]
+    dsimp only [C]
     exact le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => norm_nonneg _)
   have hbound (A) (hA : A ∈ G) : ‖A‖ ≤ C := by
     have h := Finset.single_le_sum (f := fun A : H →L[ℝ] H => ‖A‖)
       (fun B _ => norm_nonneg B) hA
-    dsimp [C]; linarith
+    dsimp only [C]; linarith
   obtain ⟨N,hN,hr⟩ := large_radius (zero_le_one.trans hC1) hδ
   obtain ⟨f,hf,ho⟩ := exists_balls hd G V N
   let K n := ball G (f n)

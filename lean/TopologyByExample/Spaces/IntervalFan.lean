@@ -122,7 +122,7 @@ def congr (e : X ≃ₜ Y) : IntervalFan X ≃ₜ IntervalFan Y where
 omit [TopologicalSpace X] in
 private theorem vertex_injective : Injective (vertex (X := X)) := by
   intro x y h
-  simpa [vertex] using h
+  simpa only [vertex, point.injEq, and_true] using h
 
 /-- The base embeds as a closed subspace. -/
 theorem closedEmbedding : IsClosedEmbedding (vertex (X := X)) := by
@@ -151,7 +151,7 @@ theorem pathConnected : PathConnectedSpace (IntervalFan X) := by
         continuous_toFun := (continuous_edge x).comp (continuous_id.max continuous_const)
         source' := by
           rw [max_eq_right (show 0 ≤ t from unitInterval.nonneg t)]
-          simp [edge, ht]
+          simp only [edge, ht, ↓reduceDIte]
         target' := by
           rw [max_eq_left (show t ≤ 1 from unitInterval.le_one t), edge_one] }
       exact ⟨p⟩
@@ -161,8 +161,8 @@ private theorem closed_apex : IsClosed ({apex} : Set (IntervalFan X)) := by
   have he : ({apex} : Set (IntervalFan X)) = height ⁻¹' {1} := by
     ext p
     cases p with
-    | apex => simp [height]
-    | point x t h => simp [height, h]
+    | apex => simp only [mem_singleton_iff, mem_preimage, height]
+    | point x t h => simp only [mem_singleton_iff, reduceCtorEq, mem_preimage, height, h]
   rw [he]
   exact isClosed_singleton.preimage continuous_height
 
@@ -208,9 +208,12 @@ private theorem prescribed {a b : Set I} (ha : IsClosed a) (hb : IsClosed b)
     · exact fun _ ht ↦ ⟨hs (.inl ht), fun he ↦ he.2 (.inl ht)⟩
     · have he : 0 ∈ s ∪ c p ↔ p :=
         ⟨fun h ↦ h.elim hsp And.right, fun h ↦ .inr ⟨rfl, h⟩⟩
-      simp [D, he, and_iff_right_of_imp (fun h ↦ hs (he.mpr h))]
-    · have he : 1 ∈ s ∪ c p ↔ 1 ∈ s := by simp [c]
-      simp [D, he, and_iff_right_of_imp (fun h ↦ hs (he.mpr h))]
+      simp only [Set.mem_sdiff, mem_insert_iff, mem_singleton_iff, zero_ne_one, or_false, he,
+          true_and, not_not, and_iff_right_of_imp (fun h ↦ hs (he.mpr h)), D]
+    · have he : 1 ∈ s ∪ c p ↔ 1 ∈ s := by simp only [mem_union, mem_ofPred_eq, one_ne_zero,
+        false_and, or_false, c]
+      simp only [Set.mem_sdiff, mem_insert_iff, one_ne_zero, mem_singleton_iff, or_true, he,
+          true_and, not_not, and_iff_right_of_imp (fun h ↦ hs (he.mpr h)), D]
   obtain ⟨r, hr, hro, har, hrp, hr1⟩ := adjust hu au hp
   obtain ⟨s, hs, hso, hbs, hsq, hs1⟩ := adjust hv bv hq
   exact ⟨r, s, hro, hso, har, hbs, duv.mono hr hs, hrp, hsq, hr1, hs1⟩
@@ -231,7 +234,7 @@ private theorem assemble_open {P : Prop} {u : X → Set I} {U : Set X} (hu : IsO
     · subst t
       rw [mem_preimage, edge_one]
       exact (h₁ x).symm
-    simp [edge, ht, assemble]
+    simp only [assemble, ne_eq, preimage_ofPred_eq, edge, mem_ofPred_eq, ht, ↓reduceDIte]
 
 omit [TopologicalSpace X] in
 private theorem assemble_sub {A : Set (IntervalFan X)} {u : X → Set I}
@@ -270,7 +273,8 @@ private theorem label_cont (x : X) : ContinuousOn (label x) ({apex}ᶜ) := by
   refine open_iff.mpr ⟨?_, fun y ↦ ?_⟩
   · convert hu using 1
     ext y
-    simp [vertex, label]
+    simp only [preimage_inter, preimage_compl, mem_inter_iff, mem_compl_iff, mem_preimage, vertex,
+        mem_singleton_iff, reduceCtorEq, not_false_eq_true, label, true_and]
   · by_cases h : y ∈ U
     · convert (isClosed_singleton (x := (1 : I))).isOpen_compl using 1
       ext t
@@ -287,7 +291,8 @@ theorem local_edge {f : Y → IntervalFan X} (hf : Continuous f) {z : Y} {x : X}
     ∀ᶠ w in 𝓝 z, f w = edge x (height (f w)) := by
   let W := f ⁻¹' ({apex}ᶜ)
   have ho : IsOpen W := closed_apex.isOpen_compl.preimage hf
-  have hz : z ∈ W := by simp [W, he]
+  have hz : z ∈ W := by simp only [preimage_compl, mem_compl_iff, mem_preimage, he,
+      mem_singleton_iff, reduceCtorEq, not_false_eq_true, W]
   filter_upwards [(ho.pathComponentIn z).mem_nhds (mem_pathComponentIn_self hz)] with w hw
   have hj : JoinedIn W z w := hw
   have hl : ContinuousOn (label x ∘ f) W :=
@@ -295,12 +300,12 @@ theorem local_edge {f : Y → IntervalFan X} (hf : Continuous f) {z : Y} {x : X}
   have h := TotallyPathDisconnectedSpace.eq_of_joined _ _ (hj.map hl).joined
   simp only [comp_apply, he, label] at h
   cases e : f w with
-  | apex => simp [height]
+  | apex => simp only [height, edge_one]
   | point y s hs =>
     rw [e] at h
     have : x = y := h
     subst y
-    simp [height, edge, hs]
+    simp only [edge, height, hs, ↓reduceDIte]
 
 /-- Project to one interval by sending the rest of the fan to its terminal point. -/
 def project (x : X) : IntervalFan X → I := by
@@ -323,7 +328,7 @@ theorem project_cont (x : X) {f : Y → IntervalFan X} (hf : Continuous f) :
   cases e : f z with
   | apex =>
     have h : Tendsto (height ∘ f) (𝓝 z) (𝓝 1) := by
-      simpa [e, height] using ((continuous_height.comp hf).tendsto z)
+      simpa only [comp_apply, height, e] using ((continuous_height.comp hf).tendsto z)
     have hu : Tendsto (project x ∘ f) (𝓝 z) (𝓝 1) := by
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le h tendsto_const_nhds ?_
         (fun w ↦ unitInterval.le_one _)
@@ -333,15 +338,15 @@ theorem project_cont (x : X) {f : Y → IntervalFan X} (hf : Continuous f) :
       | apex => exact le_rfl
       | point y t ht =>
         by_cases he : y = x
-        · simp [project, height, he]
+        · simp only [height, project, he, ↓reduceIte, Std.le_refl]
         simp only [project, height, ite_eq_right he]
         exact unitInterval.le_one t
-    simpa [ContinuousAt, e, project] using hu
+    simpa only [ContinuousAt, comp_apply, project, e] using hu
   | point y t ht =>
     have hp : Continuous (fun s : I ↦ project x (edge y s)) := by
       by_cases he : y = x
-      · simpa [project_edge, he] using (continuous_id' (X := I))
-      simp [project_edge, he, continuous_const]
+      · simpa only [he, project_edge, ↓reduceIte] using (continuous_id' (X := I))
+      simp only [project_edge, he, ↓reduceIte, continuous_const]
     refine (hp.comp (continuous_height.comp hf)).continuousAt.congr_of_eventuallyEq ?_
     filter_upwards [local_edge hf e] with w hw
     exact congrArg (project x) hw
@@ -362,17 +367,17 @@ theorem fixedPointProperty : FixedPointProperty (IntervalFan X) := by
     have hne : s ≠ 1 := by
       intro h
       subst s
-      simp [he, project, ht] at hs
+      simp only [project, edge_one, he, ↓reduceIte, ht] at hs
     refine ⟨edge x s, ?_⟩
     cases h : f (edge x s) with
-    | apex => simp [h, project, Ne.symm hne] at hs
+    | apex => simp only [project, h, Ne.symm hne] at hs
     | point y r hr =>
       by_cases hy : y = x
       · subst y
-        simp [h, project] at hs
+        simp only [project, h, ↓reduceIte] at hs
         subst r
-        simp [edge, hne]
-      simp [h, project, hy, Ne.symm hne] at hs
+        simp only [edge, hne, ↓reduceDIte]
+      simp only [project, h, hy, ↓reduceIte, Ne.symm hne] at hs
 
 
 private def slide (s : I) : IntervalFan X → IntervalFan X
@@ -396,13 +401,17 @@ private theorem invariant {U : Set (IntervalFan X)} (hu : IsOpen U) (ha : apex �
     refine open_iff.mpr ⟨?_, fun x ↦ ?_⟩
     · convert (isOpen_empty (X := X)) using 1
       ext y
-      simp [V, vertex, height]
+      simp only [height, ne_eq, Subtype.forall, mem_Icc, forall_and_index, preimage_ofPred_eq,
+          vertex, not_true_eq_false, false_and, ofPred_false, mem_empty_iff_false, V]
     · have hr : Continuous (fun p : I × I ↦ edge x (max p.2 p.1)) :=
         (continuous_edge x).comp (continuous_snd.max continuous_fst)
       convert (isClosed_singleton (x := (0 : I))).isOpen_compl.inter
         (isClosedMap_fst_of_compactSpace _ (hu.isClosed_compl.preimage hr)).isOpen_compl using 1
       ext t
-      simp [mem_image, V, slide_edge]
+      simp only [ne_eq, Subtype.forall, mem_Icc, forall_and_index, preimage_ofPred_eq, height_edge,
+          slide_edge, mem_ofPred_eq, preimage_compl, mem_inter_iff, mem_compl_iff,
+          mem_singleton_iff, mem_image, mem_preimage, Prod.exists, exists_and_right,
+          Subtype.exists, exists_eq_right, not_exists, not_not, V]
   filter_upwards [ho.mem_nhds (show apex ∈ V from ⟨one_ne_zero, fun _ ↦ ha⟩)] with p hp
   exact hp.2
 
@@ -418,7 +427,7 @@ private theorem slide_cont {f : Y → IntervalFan X} (hf : Continuous f) :
     rw [he] at hu
     obtain ⟨V, hv, ho, ha⟩ := mem_nhds_iff.mp hu
     have ht : Tendsto (f ∘ Prod.snd) (𝓝 (s, z)) (𝓝 apex) := by
-      simpa [he] using (hf.comp (continuous_snd (X := I))).tendsto (s, z)
+      simpa only [comp_apply, he] using (hf.comp (continuous_snd (X := I))).tendsto (s, z)
     filter_upwards [ht.eventually (invariant ho ha)] with p hp
     exact hv (hp p.1)
   | point x t ht =>
@@ -437,7 +446,7 @@ theorem nullhomotopic (f : C(Y, IntervalFan X)) : f.Nullhomotopic := by
     | apex => rfl
     | point x t h =>
       rw [slide, max_eq_right (show 0 ≤ t from unitInterval.nonneg t)]
-      simp [edge, h]
+      simp only [edge, h, ↓reduceDIte]
   intro z
   change slide 1 (f z) = apex
   cases f z with
@@ -461,12 +470,12 @@ private theorem sphere_lpc (n : ℕ) : LocallyPathConnectedSpace (EuclSphere n) 
   have hi : LeftInverse f g := by
     intro z
     apply Subtype.ext
-    simp [f, g, mem_sphere_zero_iff_norm.mp z.property]
+    simp only [mem_sphere_zero_iff_norm.mp z.property, inv_one, one_smul, g, f]
   have hq : IsQuotientMap f := by
     refine ⟨isCoinducing_iff.mpr ?_, hi.surjective⟩
     intro S
     refine ⟨fun h ↦ ?_, fun h ↦ h.preimage hf⟩
-    simpa [preimage_preimage, hi _] using h.preimage hg
+    simpa only [preimage_preimage, hi _, preimage_id'] using h.preimage hg
   exact hq.locallyPathConnectedSpace
 
 /-- The fan over a totally path disconnected space is weakly contractible. -/

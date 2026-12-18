@@ -157,7 +157,8 @@ theorem card_keys_baseRange_le (F : BaseCells D₀ l → ExtOrd) :
               · rw [hb]; exact zero_le_one
               · rw [ht]; exact zero_le_one
               · rw [hv]; exact le_rfl
-          _ = (Finset.univ : Finset (BaseCells D₀ l)).card := by simp
+          _ = (Finset.univ : Finset (BaseCells D₀ l)).card := by simp only [Finset.sum_const,
+              Finset.card_univ, Nat.nsmul_eq_mul, mul_one]
     _ = Fintype.card (BaseCells D₀ l) := Finset.card_univ
 
 /-- The coded values lie in the alphabet at grade `l` once the block bound exceeds the number of
@@ -565,8 +566,8 @@ theorem one_le_lv (t : Fam sem₀ I M P) : 1 ≤ lv sem₀ I M P t := by
 
 theorem lv_le (t : Fam sem₀ I M P) : lv sem₀ I M P t ≤ M + 2 := by
   rcases t with _ | _ | i
-  · simp [lv]
-  · simp [lv]
+  · simp only [lv, Sum.elim_inl, le_add_iff_nonneg_left, zero_le]
+  · simp only [lv, Sum.elim_inr, Sum.elim_inl, le_add_iff_nonneg_left, zero_le]
   · simp only [lv, Sum.elim_inr]; omega
 
 variable (hAk : ∀ k, 1 ≤ k → k ≤ M + 2 → (A, k) ∈ Plan.gradedPlan D₀.plan)
@@ -936,7 +937,7 @@ theorem locality_one_one {j : Fin (famCard sem₀ I M P)} {m : Member₁ sem₀ 
     rw [h1, h2, grade_belowNew_new sem₀ I M P hAk, stepSuppressor_of_le (hj''.trans hl1'.le)]
     rcases hm'' : MEM j'' with m'' | m''
     · exact min_levelCap_eq 1 I m.F m.γ m'.F m'.γ m''.F m''.γ
-    · simp
+    · simp only [bot_le, inf_of_le_left, id_eq]
 
 /-! ## Locality at a level-one controller, from a level-two row -/
 
@@ -1112,7 +1113,7 @@ theorem locality_two_two {j : Fin (famCard sem₀ I M P)} {m : Member sem₀ I 2
         (Sum.inr m'')
     · exact min_levelCap_eq 2 I (fullVec sem₀ I P hI m) m.γ (fullVec sem₀ I P hI m') m'.γ
         (fullVec sem₀ I P hI m'') m''.γ
-    · simp
+    · simp only [bot_le, inf_of_le_left, id_eq]
 
 /-! ## Locality from a mute row -/
 
@@ -1125,7 +1126,7 @@ theorem locality_mute {j : Fin (famCard sem₀ I M P)} {i : Fin M} (hm : MEM j =
     rw [addFull.addFullSem_E_new, newRow_mute sem₀ I M P hI hm]
   refine ⟨fun _ => ⊤, fun _ => ⊥, fun _ _ _ => le_refl ⊤, fun _ => rfl, rfl, monotone_const,
     fun _ _ _ _ _ => (extVisibilityReplace_bot _ _).symm, fun d => ?_⟩
-  simp [hrow]
+  simp only [cell_eq, hrow, bot_le, inf_of_le_right, le_top, inf_of_le_left]
 
 end VaughtConjecture.Knight
 

@@ -48,7 +48,8 @@ theorem realPowerBasis (I : Type) [Infinite I] :
   let box (s : Finset (I × C)) : Set (I → ℝ) := {x | ∀ p ∈ s, x p.1 ∈ p.2.val}
   refine ⟨range box, isTopologicalBasis_of_isOpen_of_nhds ?_ ?_, mk_range_le.trans ?_⟩
   · rintro _ ⟨s, rfl⟩
-    have heq : box s = ⋂ p ∈ s, (fun x : I → ℝ ↦ x p.1) ⁻¹' p.2.val := by ext; simp [box]
+    have heq : box s = ⋂ p ∈ s, (fun x : I → ℝ ↦ x p.1) ⁻¹' p.2.val := by ext; simp only [
+        Prod.forall, Subtype.forall, mem_ofPred_eq, mem_iInter, mem_preimage, box]
     rw [heq]
     exact isOpen_biInter_finset fun p _ ↦
       (isOpen_of_mem_countableBasis p.2.property).preimage (continuous_apply p.1)
@@ -239,10 +240,10 @@ theorem Ind.decide (hI : Ind h c F Ψ) (A : Set J) :
         rw [Finset.coe_union]; exact union_subset hE (hE'.trans sdiff_subset))
       (fun φ ↦ if φ ∈ E then v φ else v' φ) _ hX'
     have hxP : x ∈ pattern h c E v := fun φ hφ ↦ by
-      simpa [hφ] using hxp φ (Finset.mem_union_left _ hφ)
+      simpa only [hφ, ↓reduceIte] using hxp φ (Finset.mem_union_left _ hφ)
     refine ⟨x, hx hxP, fun φ hφ ↦ ?_⟩
     have hφE : φ ∉ E := fun h' ↦ (hE' hφ).2 h'
-    simpa [hφE] using hxp φ (Finset.mem_union_right _ hφ)
+    simpa only [hφE, ↓reduceIte] using hxp φ (Finset.mem_union_right _ hφ)
 
 /-- The members of `G` attached to all pairs of distinct points of a finite set. -/
 def pairMeet (G : J → J → Set J) (t : Finset J) : Set J :=
@@ -253,14 +254,14 @@ theorem pairMeet_mem {G : J → J → Set J} (hG : ∀ a b, G a b ∈ F) (t : Fi
     pairMeet G t ∈ F := by
   classical
   have : pairMeet G t = ⋂ a ∈ t, ⋂ b ∈ t, {x | a ≠ b → x ∈ G a b} := by
-    ext x; simp [pairMeet]
+    ext x; simp only [pairMeet, ne_eq, mem_ofPred_eq, mem_iInter]
   rw [this, biInter_finset_mem]
   intro a _
   rw [biInter_finset_mem]
   intro b _
   by_cases hab : a = b
-  · simp [hab]
-  · simpa [hab] using hG a b
+  · simp only [hab, ne_eq, not_true_eq_false, IsEmpty.forall_iff, ofPred_true, univ_mem]
+  · simpa only [ne_eq, hab, not_false_eq_true, forall_const, ofPred_mem_eq] using hG a b
 
 /-- **Pairwise refinement** (a pairwise form of Kunen 1972, Lemma 3.6): spending one function
 whose values are finite subsets of `J`, a family of members of `F` indexed by pairs is refined by
@@ -288,10 +289,10 @@ theorem Ind.refine {h : Φ → M → Finset J} {c : J → M} {F : Filter J} {Ψ 
     obtain ⟨x, ⟨hx₁, hxP⟩, hxp⟩ := hI (insert φ₀ E)
       (by rw [Finset.coe_insert]; exact insert_subset hφ₀ (hE.trans sdiff_subset))
       (fun φ ↦ if φ = φ₀ then t else v φ) _ (inter_mem hX₁ (pairMeet_mem hG t))
-    have h₀ : h φ₀ (c x) = t := by simpa using hxp φ₀ (Finset.mem_insert_self _ _)
+    have h₀ : h φ₀ (c x) = t := by simpa only [↓reduceIte] using hxp φ₀ (Finset.mem_insert_self _ _)
     refine ⟨x, ⟨hx₁, ht ⟨h₀.ge, by rw [h₀]; exact hxP⟩⟩, fun φ hφ ↦ ?_⟩
     have hne : φ ≠ φ₀ := fun h' ↦ (hE hφ).2 h'
-    simpa [hne] using hxp φ (Finset.mem_insert_of_mem hφ)
+    simpa only [hne, ↓reduceIte] using hxp φ (Finset.mem_insert_of_mem hφ)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0375
 
@@ -334,9 +335,11 @@ private def vertex (i : ℕ) : ℝ × ℝ := (i, 0)
 private def arc (i k : ℕ) (t : I) : ℝ × ℝ :=
   (i + t.val, k * (t.val * (1 - t.val)))
 
-private theorem arc_zero (i k : ℕ) : arc i k 0 = vertex i := by simp [arc, vertex]
+private theorem arc_zero (i k : ℕ) : arc i k 0 = vertex i := by simp only [arc, Icc.coe_zero,
+    add_zero, sub_zero, mul_one, mul_zero, vertex]
 
-private theorem arc_one (i k : ℕ) : arc i k 1 = vertex (i + 1) := by simp [arc, vertex]
+private theorem arc_one (i k : ℕ) : arc i k 1 = vertex (i + 1) := by simp only [arc, Icc.coe_one,
+    sub_self, mul_zero, vertex, Nat.cast_add, Nat.cast_one]
 
 private theorem continuous_arc (i k : ℕ) : Continuous (arc i k) :=
   (continuous_const.add continuous_subtypeVal).prodMk
@@ -399,7 +402,7 @@ instance (n : ℕ) : ConnectedSpace (graph n) := by
 instance (n : ℕ) : Nontrivial (graph n) := by
   refine ⟨⟨⟨vertex 0, vertex_mem (by omega)⟩, ⟨vertex 1, vertex_mem (by omega)⟩, fun h ↦ ?_⟩⟩
   have : vertex 0 = vertex 1 := congrArg Subtype.val h
-  simp [vertex] at this
+  simp only [vertex, CharP.cast_eq_zero, Nat.cast_one, Prod.mk.injEq, zero_ne_one, and_true] at this
 
 private theorem small_interval {U : Set I} (hU : U ∈ 𝓝 (0 : I)) :
     ∃ b : I, b ∈ Ioo (0 : I) 1 ∧ Icc 0 b ⊆ U := by
@@ -443,7 +446,7 @@ private theorem triod {G U : Set (ℝ × ℝ)} {p : ℝ × ℝ} (hU : IsOpen U) 
   have hex : ∃ r : ℝ, r ≠ p.1 ∧
       (p.1 ≤ r ∧ r ≤ a k ∨ a k ≤ r ∧ r ≤ p.1) ∧
       (p.1 ≤ r ∧ r ≤ a l ∨ a l ≤ r ∧ r ≤ p.1) := by
-    have he' : a k < p.1 ↔ a l < p.1 := by simpa using he
+    have he' : a k < p.1 ↔ a l < p.1 := by simpa only [decide_eq_decide] using he
     rcases (hne k).lt_or_gt with hlt | hgt
     · have hm := max_lt hlt (he'.mp hlt)
       exact ⟨_, hm.ne, .inr ⟨le_max_left .., hm.le⟩, .inr ⟨le_max_right .., hm.le⟩⟩
@@ -592,10 +595,10 @@ private theorem integer_fiber {p : ℝ × ℝ} (hp : p ∈ graph m) {j : ℕ} (h
   refine Prod.ext he ?_
   rcases (show j = i.val ∨ j = i.val + 1 by omega) with rfl | rfl
   · have hz : t.val = 0 := by linarith
-    simp [arc, vertex, hz]
+    simp only [arc, hz, add_zero, sub_zero, mul_one, mul_zero, vertex]
   · rw [Nat.cast_add_one] at he
     have ho : t.val = 1 := by linarith
-    simp [arc, vertex, ho]
+    simp only [arc, ho, sub_self, mul_zero, vertex, Nat.cast_add, Nat.cast_one]
 
 private theorem half_fiber {p : ℝ × ℝ} (hp : p ∈ graph m) {j : ℕ}
     (he : p.1 = (j : ℝ) + 1 / 2) :
@@ -627,7 +630,7 @@ private theorem consecutive (hf : ContinuousOn f (graph n)) (ht : MapsTo f (grap
     have h3 := three_le n i
     have he : (⟨0, by omega⟩ : Fin (width n i)) = ⟨1, by omega⟩ :=
       hginj ((hconst _).trans (hconst _).symm)
-    simp at he
+    simp only [Fin.mk.injEq, zero_ne_one] at he
   refine ⟨hadj, ?_⟩
   obtain ⟨g, hg, hginj⟩ := crossing hf ht hi h (r := ((min a b : ℕ) : ℝ) + 1 / 2) (by
     rw [ha, hb]
@@ -644,7 +647,7 @@ private theorem consecutive (hf : ContinuousOn f (graph n)) (ht : MapsTo f (grap
     intro x y he
     apply hginj
     exact Prod.ext ((hg x).2.trans (hg y).2.symm) (by rw [hk x, hk y, he])
-  simpa using Fintype.card_le_of_injective k hki
+  simpa only [ge_iff_le, Fintype.card_fin] using Fintype.card_le_of_injective k hki
 
 private theorem equal_length (c : ℕ → ℕ) (hb : ∀ i ≤ n + 3, c i ≤ m + 3)
     (hi : InjOn c (Iic (n + 3)))
@@ -749,7 +752,7 @@ theorem exists_joint_limit {Y : Type} [TopologicalSpace Y] [LindelofSpace Y] (f 
     apply frequently_mem_iff_neBot.mp
     intro h
     have hc := mem_cocountable.mp (show Kᶜ ∈ cocountable from h)
-    have hc' : K.Countable := by simpa using hc
+    have hc' : K.Countable := by simpa only [compl_compl] using hc
     norm_num [K] at hc'
   have : CountableInterFilter (cocountable : Filter ℝ) := by
     exact ⟨fun s hs h => mem_cocountable.mpr (by
@@ -917,12 +920,14 @@ theorem cantorImage_of_split [CompactSpace K] [Infinite K]
     induction n generalizing s with
     | zero =>
       apply continuous_if
-      · simp [(ha s).frontier_eq]
+      · simp only [ofPred_mem_eq, (ha s).frontier_eq, mem_empty_iff_false, Bool.true_eq_false,
+          imp_self, implies_true]
       · exact continuous_const.continuousOn
       · exact continuous_const.continuousOn
     | succ n ih =>
       apply continuous_if
-      · simp [(ha s).frontier_eq]
+      · simp only [ofPred_mem_eq, (ha s).frontier_eq, mem_empty_iff_false, Bool.ite_false_right,
+          Bool.and_true, IsEmpty.forall_iff, implies_true]
       · exact (ih (L s)).continuousOn
       · exact (ih (R s)).continuousOn
   refine ⟨fun x n ↦ code n root x, continuous_pi fun n ↦ cont n root, ?_⟩
@@ -942,7 +947,7 @@ theorem cantorImage_of_split [CompactSpace K] [Infinite K]
     · simpa [hb] using (show x ∈ a (p n) by simpa [p, hb, L] using hh)
     · have hnot : x ∉ a (p n) := (show x ∈ (p n).val \ a (p n) by
           simpa [p, hb, R] using hh).2
-      simp [hnot, hb]
+      simp only [hnot, hb, Bool.false_eq_true]
   have bit (k n : ℕ) : code k (p n) x = b (n+k) := by
     induction k generalizing n with
     | zero => cases hb : b n <;> simp [code, side, hb]
@@ -1403,7 +1408,7 @@ theorem approx_mem_splitSet (δ : OmegaOne) (m : ℕ) : approx δ m ∈ splitSet
 
 /-- The approximating point `approx δ m` has `0` at the free coordinate `seq δ m`. -/
 theorem approx_inr_seq (δ : OmegaOne) (m : ℕ) : approx δ m (Sum.inr (seq δ m)) = 0 := by
-  simp [approx]
+  simp only [approx, Sum.elim_inr, ↓reduceIte]
 
 /-- On each coordinate of rank below `δ`, the approximating points are eventually `1`. -/
 theorem eventually_approx_eq_one {δ : OmegaOne} (hδ : ∃ s, IsCof δ s)
@@ -1682,7 +1687,7 @@ theorem lindelofSpace (hS : ∀ g : ℕ → ℕ, {σ ∈ S | ∀ n, σ n ≤ g n
     · refine ⟨σ, ⟨hσ, fun n => ?_⟩, hσz⟩
       have := hg n _ hz
       rw [← hσz] at this
-      simpa using this
+      simpa only [ge_iff_le, Nat.cast_le] using this
   refine ⟨(fun j => i j.val) '' r ∪ i '' B, (hr.image _).union (hB.image _), fun z _ => ?_⟩
   by_cases hzQ : z.val ∈ Q
   · exact mem_biUnion (Or.inr (mem_image_of_mem i hzQ)) (hi z)

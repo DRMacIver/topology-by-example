@@ -2,14 +2,14 @@ id: TBE-J-00019
 slug: michael-selection-f-spaces
 title: "Failure of Michael's Selection Theorem in Every Non-Locally-Convex F-Space"
 short_title: "Failure of Michael's selection theorem in non-locally-convex F-spaces"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Functional Analysis & Selection Theory"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus 5.5"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra and Claude Opus 5.5"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -77,6 +77,10 @@ novelty_note: >-
   located no prior published resolution of these problems; as always, no
   priority claim is made beyond the checked literature.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00019-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

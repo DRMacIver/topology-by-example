@@ -62,6 +62,53 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   member of a family; `<id> --new-family --name "…"` a new family in `staging/families/<id>/`, which moves into
   `content/families/` with its first member.
 
+## Ambient surveys, redundant values and conditional row witnesses
+
+Three small read-only tools, each a thin wrapper of a module in `src/topology_by_example/` whose
+classification functions are pure (tested on synthetic data). Their output is a lead, never a result.
+
+`tools/ambient_survey.py` (`topology_by_example.ambient_survey`) surveys the literals over an
+*ambient*, a list of literals assumed of every space: `--slice ID` takes a slice's `ambient` list,
+`--ambient [~]PROP` adds literals (repeatable). The *free* properties are those outside the ambient and
+`--exclude PROP` with both literals consistent with it (SAT over the content's implications,
+`frontier.Theory`, status at least `--status`, default `lean`). Witnesses are the content spaces with the
+ambient, their rows derived under `axiom_closure` of `--assume AXIOM` (content axiom ids, also given to the
+SAT theory), plus `OPID(space)` for every content space with `--operator OPID` (rows that fail or are
+contradictory are skipped). Each free literal is witnessed (naming a witness), refuted or open; with
+`--pairs`, so is each pair of literals of distinct free properties, and the report adds the *hubs* (the
+literals in the most open pairs that no witness can fill, every witness refuting one of the two literals)
+and the witnesses that could fill the most open pairs. `--json FILE` writes everything; `--targets DIR`
+writes `targets-<witness>.txt` per witness (`--target-witness NAME` to restrict): its unknown free cells
+ranked by how many open pairs (or, without `--pairs`, open units) settling that cell would close. On the
+Lipham slice (excluding below-measurable, p-space, locally-orderable and countable-endomorphisms; assuming
+diamond, gch, diamond-for-stationary-systems and vidnyanszky-coanalytic-induction; with
+`--operator ultrafilter-attachment`) a units run takes about 7 s and a pairs run about 11 s (427 witnesses,
+199 free properties, about 61,000 witnessed and 13,100 open pairs). Tests: `tests/test_ambient_survey.py`.
+
+`tools/redundant_values.py` (`topology_by_example.redundant_values`) reports stored values that the rest
+of the stored content derives. It is a report, not a gate: whether such a value stays is a content
+decision (`content.md`). Candidates are the
+true/false value files of the given spaces, of every space (`--all`), or added, modified or untracked under
+`content/spaces/` relative to a git ref (`--changed-since REF`; `index.md`, `results/` and other values are
+ignored). Each is removed from the loaded content, the space's row is derived again (ZFC plus the space's
+own `requires`) and the value is reported, with the deriving theorem, when the derivation gives the same
+value at a status at least as strong as the stored one. By default each value is tested alone, so two values
+that derive each other are both listed; `--greedy` removes each redundant value before testing the next, so
+the reported set can be deleted together (in space and property order). `--json FILE`; the exit status is
+1 when anything is reported, for use in scripts. The tool never edits `content/`. Tests: `tests/test_redundant_values.py`.
+
+`tools/conditional_row_witnesses.py` (`topology_by_example.conditional_row_witnesses`) complements
+`solution_witness_search.py`, which looks only for ZFC witnesses: for every generated row problem
+(`reconstruction.generated_targets`) that is open or half solved (`open_problems.load_open_problems_catalogue`
+states), it lists the content spaces (and `OPID(space)` with `--operator`) whose row has every literal of
+the row, with the axioms each needs (`content.space_requirements`; with `--assume AXIOM` rows are also tried
+under those axioms, and a witness found only so is marked as needing all of them). The report separates ZFC
+witnesses (full-resolution candidates) from conditional ones (half-award candidates, which also need a
+consistency certificate for the axioms), for open and for half-solved problems; half-solved problems with
+only conditional witnesses (usually the half award's own witness) are counted, and listed with `--verbose`.
+`--json FILE` writes every witness. The problem's Lean statement must still be proved. Tests:
+`tests/test_conditional_row_witnesses.py`.
+
 ## Enumeration and frontier tooling (exploratory)
 
 `python -m topology_by_example.enumerate` projects pi-Base's theory onto a property set with a
@@ -280,6 +327,31 @@ transitive axiom requirements. Frontier closure applies the same validation
 before seed pruning, respecting its explicitly assumed axioms. The evaluator
 alone is not an expression validator. Tests cover malformed recipes, conditional
 named constructions, unknown values, caps and canonical re-evaluation.
+
+## Rust kernels
+
+Two hot inner loops of the Python package run in Rust (`rust/tbe-kernels`, a pure Rust crate,
+exposed through the PyO3 module `topology_by_example._query` built from `rust/tbe-query-py`; `uv
+sync` rebuilds it when a Rust source changes, by `[tool.uv] cache-keys` in `pyproject.toml`). Each
+reproduces a Python reference implementation exactly, which stays in the package, is selected by
+a module flag, and is what the tests compare the kernel with:
+
+- **Derivation propagation** (`content._combine`, flag `content.NATIVE_PROPAGATION`;
+  reference `_unit_propagate` and `_preferred_derivations`). Each `_combine_cache` entry numbers
+  its clauses once into a `_query.ClauseSet` (picklable, for spawned render workers); a call
+  passes the facts and gets back each derived value's status and clause in unit-propagation order,
+  from which Python builds the `Derivation`s of the row. `tests/test_native_propagation.py`
+  compares the two on random clause sets made to tie often, on the toy content and (integration)
+  on every row of the real content.
+- **Page scan for the site check** (`site/check.scan_text`, flag `check.NATIVE_SCAN`; reference
+  `html.parser` with `check._PageAndResources`). The scanner covers a conservative subset of
+  HTML and returns None (the page is parsed by `html.parser`) wherever `html.parser`'s behaviour is
+  subtle or differs between Python versions; character references are decoded by Python's own
+  functions. `tests/test_site_scan.py` compares the two on snippets and random markup, and
+  `tests/test_site_data.py` on a sample of the real site's pages (none may be handed back).
+
+A change to either must keep the reference and the kernel in step (`cargo test -p tbe-kernels`
+for the Rust unit tests).
 
 ## Tests
 

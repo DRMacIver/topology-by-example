@@ -272,8 +272,10 @@ variable {ι : Type*}
 
 private noncomputable def loop (t : unitInterval) := Circle.exp (2 * π * t.val)
 
-private theorem loop_zero : loop 0 = 1 := by simp [loop]
-private theorem loop_one : loop 1 = 1 := by simp [loop]
+private theorem loop_zero : loop 0 = 1 := by simp only [loop, Icc.coe_zero, mul_zero,
+    Circle.exp_zero]
+private theorem loop_one : loop 1 = 1 := by simp only [loop, Icc.coe_one, mul_one,
+    Circle.exp_two_pi]
 
 private theorem continuous_loop : Continuous loop := by unfold loop; fun_prop
 
@@ -307,7 +309,7 @@ private theorem arc_between_origins (i j : ι) (hij : i ≠ j) :
         simpa [f, h, Function.comp_def, chart_apply] using mk_eq_mk_of_ne hn i j
     · apply ((continuous_chart i).comp continuous_loop).continuousAt.congr_of_eventuallyEq
       filter_upwards [isOpen_ne.mem_nhds h1] with s hs
-      simp [f, hs]
+      simp only [chart_apply, hs, ↓reduceIte, Function.comp_apply, f]
   let p : Path (origin i) (origin j) :=
     ⟨⟨f, hf⟩, by simp [f, loop_zero, chart_apply, origin], by simp [f]⟩
   refine ⟨p, fun s t he ↦ ?_⟩
@@ -317,12 +319,12 @@ private theorem arc_between_origins (i j : ι) (hij : i ≠ j) :
     by_contra hn
     have ht : t ≠ 1 := Ne.symm hn
     have hr : (origin j : WithOrigins Circle 1 ι) ∈ range (chart i) :=
-      ⟨loop t, by simpa [f, ht] using he.symm⟩
+      ⟨loop t, by simpa only [chart_apply, ht, ↓reduceIte, f] using he.symm⟩
     exact hij (origin_mem_range_chart_iff.mp hr).symm
   · by_cases ht : t = 1
     · subst t
       have hr : (origin j : WithOrigins Circle 1 ι) ∈ range (chart i) :=
-        ⟨loop s, by simpa [f, hs] using he⟩
+        ⟨loop s, by simpa only [chart_apply, hs, ↓reduceIte, f] using he⟩
       exact (hij (origin_mem_range_chart_iff.mp hr).symm).elim
     · exact loop_injective_except_one hs ht (chart_injective i (by simpa [f, hs, ht] using he))
 
@@ -391,13 +393,13 @@ instance : Countable Space := by
     intro a b h
     cases a <;> cases b <;> simp_all [f])
 
-instance : Nontrivial Space := ⟨old top, tip, by simp⟩
+instance : Nontrivial Space := ⟨old top, tip, by simp only [ne_eq, reduceCtorEq, not_false_eq_true]⟩
 
 /-- The nth sequence of roots. -/
 def ray (n k : ℕ) : Space := old (pt (Nat.pair n k) [])
 
 private theorem ray_inj (n m i j : ℕ) (h : ray n i = ray m j) : n = m ∧ i = j := by
-  simpa [ray, Nat.pair_eq_pair] using h
+  simpa only [ray, old.injEq, pt.injEq, Nat.cast_inj, Nat.pair_eq_pair, and_true] using h
 
 instance : TopologicalSpace Space where
   IsOpen U := IsOpen (old ⁻¹' U) ∧ (tip ∈ U → ∀ n, ∀ᶠ k in atTop, ray n k ∈ U)
@@ -516,17 +518,27 @@ theorem not_alphaFour : ¬ Alpha.Space .four Space := by
     · apply Kannan.open_iff.mpr
       constructor
       · intro i x _
-        exact Eventually.of_forall fun a ↦ by simp [U, ray]
+        exact Eventually.of_forall fun a ↦ by simp only [ray, preimage_compl, mem_compl_iff,
+            mem_preimage, mem_insert_iff, old.injEq, reduceCtorEq, mem_range, pt.injEq,
+            List.nil_eq, and_false, exists_const, or_self, not_false_eq_true, U]
       · intro i _ x _ _ s
         apply Eventually.of_forall
         intro b y hy
-        have h : y ≠ [] := fun e ↦ by simpa [e] using hy.length_le
-        simp [U, ray, Ne.symm h]
+        have h : y ≠ [] := fun e ↦ by simpa only [List.length_cons, e, List.length_nil,
+            nonpos_iff_eq_zero, Nat.add_eq_zero_iff, List.length_eq_zero_iff, one_ne_zero,
+            and_false] using hy.length_le
+        simp only [ray, preimage_compl, mem_compl_iff, mem_preimage, mem_insert_iff, old.injEq,
+            reduceCtorEq, mem_range, pt.injEq, Ne.symm h, and_false, exists_const, or_self,
+            not_false_eq_true, U]
       · intro _
         filter_upwards [eventually_lt_atBot (0 : ℤ)] with i hi x
-        simp [U, ray]
+        simp only [ray, preimage_compl, mem_compl_iff, mem_preimage, mem_insert_iff, old.injEq,
+            reduceCtorEq, mem_range, pt.injEq, List.nil_eq, exists_and_right, false_or, not_and,
+            forall_exists_index, U]
         grind
-      · simp [U]
+      · simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_insert_iff, mem_range, true_or,
+          not_true_eq_false, old.injEq, reduceCtorEq, false_or, not_exists, eventually_atTop,
+          IsEmpty.forall_iff, U]
     intro _ n
     filter_upwards [eventually_gt_atTop (d n)] with k hk
     rintro (he | ⟨m, he⟩)
@@ -541,7 +553,8 @@ theorem not_coherent : ¬ CoherentSpace Space := by
   intro h
   have hsat (A : Set Space) : IsSaturated A :=
     isSaturated_iff_forall_specLE.mpr fun a ha b hab ↦ by
-      have : a = b := by simpa [SpecLE] using hab
+      have : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+          IsClosed.closure_eq, mem_singleton_iff] using hab
       exact this ▸ ha
   have hc := h.isCompact_inter _ _ (ray_tip 0).isCompact_insert_range (hsat _)
     (ray_top 0).isCompact_insert_range (hsat _)
@@ -714,7 +727,8 @@ private theorem warsawCircle_simplex_misses_tail {n : ℕ}
       (seg u).weights i =
         (1 - (u : ℝ)) * t₀.weights i + (u : ℝ) * (t (φ k)).weights i := by
     intro u i
-    simp [seg, StdSimplex.weights_convexCombPair, unitInterval.coe_symm_eq]
+    simp only [unitInterval.coe_symm_eq, StdSimplex.weights_convexCombPair, Finsupp.coe_add,
+        Finsupp.coe_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul, seg]
   have hseg_cont : Continuous seg := by
     rw [e.continuous_iff]
     refine continuous_pi fun i ↦ ?_
@@ -736,7 +750,7 @@ private theorem warsawCircle_simplex_misses_tail {n : ℕ}
     rw [hsub, abs_mul, abs_of_nonneg (unitInterval.nonneg u)]
     have hle : |(t (φ k)).weights i - t₀.weights i| < r := by
       have hi := (dist_pi_lt_iff hr0).1 hdist i
-      simpa [Real.dist_eq] using hi
+      simpa only [gt_iff_lt, Real.dist_eq] using hi
     calc (u : ℝ) * |(t (φ k)).weights i - t₀.weights i|
         ≤ 1 * |(t (φ k)).weights i - t₀.weights i| :=
           mul_le_mul_of_nonneg_right (unitInterval.le_one u) (abs_nonneg _)
@@ -747,18 +761,18 @@ private theorem warsawCircle_simplex_misses_tail {n : ℕ}
     ext i
     change (seg 0).weights i = t₀.weights i
     rw [hseg_w 0 i]
-    simp
+    simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
   have hseg1 : seg 1 = t (φ k) := by
     apply e.injective
     ext i
     change (seg 1).weights i = (t (φ k)).weights i
     rw [hseg_w 1 i]
-    simp
+    simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
   have hjoined : JoinedIn (SineCurves.warsawCircle ∩ Ubox) (s t₀).val (s (t (φ k))).val :=
     ⟨{ toFun := fun u ↦ (s (seg u)).val
        continuous_toFun := (continuous_subtypeVal.comp s.continuous).comp hseg_cont
-       source' := by simp [hseg0]
-       target' := by simp [hseg1] }, hseg_mem⟩
+       source' := by simp only [hseg0]
+       target' := by simp only [hseg1] }, hseg_mem⟩
   have hX0 : ∀ p ∈ SineCurves.warsawCircle ∩ Ubox, 0 ≤ p.1 := by
     rintro p ⟨hpW, -⟩
     have hp : p ∈ SineCurves.graph ∪ SineCurves.warsawArc := WarsawCircle.warsawCircle_eq ▸ hpW
@@ -874,7 +888,7 @@ private theorem injective_warsawTruncParam {δ : ℝ} :
     obtain ⟨⟨_, hx1⟩, hy⟩ := SineCurves.of_mem_graph hgr
     have hne1 : r.val.val.1 ≠ 1 := by
       intro h1
-      have hy1 : r.val.val.2 = Real.sin 1 := by simpa [h1] using hy
+      have hy1 : r.val.val.2 = Real.sin 1 := by simpa only [h1, inv_one] using hy
       exact hr (Or.inr ⟨h1, by rw [hy1]; exact ⟨by linarith [Real.neg_one_le_sin 1], le_rfl⟩⟩)
     have hlt1 : r.val.val.1 < 1 := hx1.lt_of_ne hne1
     simp only [warsawTruncParam, hr, ↓reduceIte]
@@ -953,9 +967,9 @@ private def warsawTruncHomeo {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) :
           ring
         · push Not at h3
           let x : ℝ := 5 + Real.sin 1 - u
-          have hxδ : δ ≤ x := by dsimp [x]; linarith
+          have hxδ : δ ≤ x := by dsimp only [x]; linarith
           have hx0 : 0 < x := hδ0.trans_le hxδ
-          have hx1 : x < 1 := by dsimp [x]; linarith
+          have hx1 : x < 1 := by dsimp only [x]; linarith
           have hgr : (x, Real.sin x⁻¹) ∈ SineCurves.graph :=
             SineCurves.mk_mem_graph ⟨hx0, hx1.le⟩
           have htr : (⟨(x, Real.sin x⁻¹), Or.inl (Or.inl hgr)⟩ : WarsawCircle) ∈
@@ -1092,7 +1106,10 @@ private theorem circle_lift_unique (f₁ f₂ : C(unitInterval, ℝ))
     obtain ⟨k, hk⟩ := h1c
     refine ⟨k, ?_⟩
     have him := congrArg Complex.im hk
-    simpa [Complex.mul_im, Complex.I_im, Complex.I_re] using him.symm
+    simpa only [Complex.mul_im, Complex.intCast_re, Complex.mul_re, Complex.re_ofNat,
+        Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, mul_zero, sub_zero, Complex.I_im,
+        mul_one, zero_mul, add_zero, Complex.I_re, Complex.intCast_im, sub_self,
+        Complex.ofReal_sub, Complex.sub_re, Complex.sub_im] using him.symm
   have hconn : _root_.IsPreconnected ((fun t ↦ f₁ t - f₂ t) '' univ) :=
     isPreconnected_univ.image _ (f₁.continuous.sub f₂.continuous).continuousOn
   have hsub : ((fun t ↦ f₁ t - f₂ t) '' univ).Subsingleton := by
@@ -1117,7 +1134,7 @@ private theorem circle_lift_unique (f₁ f₂ : C(unitInterval, ℝ))
 has strictly positive real part. -/
 private theorem circle_div_re_pos {z₁ z₂ : Circle} (hd : dist (z₁ : ℂ) (z₂ : ℂ) < 1) :
     0 < ((z₁ / z₂ : Circle) : ℂ).re := by
-  have hlt : ‖(z₁ : ℂ) - (z₂ : ℂ)‖ < 1 := by simpa [dist_eq_norm] using hd
+  have hlt : ‖(z₁ : ℂ) - (z₂ : ℂ)‖ < 1 := by simpa only [dist_eq_norm] using hd
   have hsq : ‖(z₁ : ℂ) - (z₂ : ℂ)‖ ^ 2 < 1 := by nlinarith [norm_nonneg ((z₁ : ℂ) - (z₂ : ℂ))]
   have h1 : Complex.normSq (z₁ : ℂ) = 1 := Circle.normSq_coe z₁
   have h2 : Complex.normSq (z₂ : ℂ) = 1 := Circle.normSq_coe z₂
@@ -1126,7 +1143,7 @@ private theorem circle_div_re_pos {z₁ z₂ : Circle} (hd : dist (z₁ : ℂ) (
   have hre : ((z₁ / z₂ : Circle) : ℂ).re =
       (z₁ : ℂ).re * (z₂ : ℂ).re + (z₁ : ℂ).im * (z₂ : ℂ).im := by
     rw [hdiv]
-    simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
+    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, mul_neg, sub_neg_eq_add]
   have hns : Complex.normSq ((z₁ : ℂ) - (z₂ : ℂ)) = ‖(z₁ : ℂ) - (z₂ : ℂ)‖ ^ 2 :=
     Complex.normSq_eq_norm_sq _
   rw [Complex.normSq_apply] at h1 h2 hns
@@ -1177,7 +1194,7 @@ private theorem homotopy_tube_mesh {X : Type*} [TopologicalSpace X]
   have ht_in : t ∈ Metric.ball u (r u) := by
     apply huball
     rw [Metric.mem_ball, dist_comm]
-    exact hst.trans_lt (by simpa [M] using hN)
+    exact hst.trans_lt (by simpa only [Nat.cast_add, Nat.cast_one, one_div, M] using hN)
   have hxWu : x ∈ W u := mem_iInter₂.1 hxV u huT
   have h1 := hball u s hs_in x hxWu
   have h2 := hball u t ht_in x hxWu
@@ -1257,7 +1274,9 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [TopologicalSpace
     have h1 : liftFormula M hM x 1 = θ₀ := by
       have hmax1 : ∀ (k : ℕ) (hk : k ≤ M), max (pt M hM k hk) 1 = 1 := fun k hk ↦
         max_eq_right (unitInterval.le_one _)
-      simp [liftFormula, hmax1, Complex.arg_one]
+      simp only [Circle.coe_div, hmax1, ContinuousMap.Homotopy.apply_one,
+          ContinuousMap.const_apply, ne_eq, Circle.coe_ne_zero, not_false_eq_true, div_self,
+          Complex.arg_one, Finset.sum_const_zero, add_zero, liftFormula]
     have hexp : ∀ t : unitInterval, Circle.exp (liftFormula M hM x t) = H (t, x) := by
       intro t
       have hterm_exp : ∀ k : Fin M,
@@ -1272,7 +1291,7 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [TopologicalSpace
         apply Circle.ext
         change Complex.exp (Complex.arg (w : ℂ) * Complex.I) = (w : ℂ)
         have hpolar := Complex.norm_mul_exp_arg_mul_I (w : ℂ)
-        simpa [Circle.norm_coe w] using hpolar
+        simpa only [Circle.norm_coe w, Complex.ofReal_one, one_mul] using hpolar
       have hprod : ∀ m (hm : m ≤ M),
           Circle.exp (∑ k ∈ Finset.univ.filter (fun k : Fin M ↦ k.val < m),
             Complex.arg
@@ -1283,7 +1302,8 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [TopologicalSpace
         induction m with
         | zero =>
           intro _
-          have hemp : Finset.univ.filter (fun k : Fin M ↦ k.val < 0) = ∅ := by ext k; simp
+          have hemp : Finset.univ.filter (fun k : Fin M ↦ k.val < 0) = ∅ := by ext k; simp only [
+              not_lt_zero, Finset.filter_false, Finset.notMem_empty]
           rw [hemp, Finset.sum_empty, Circle.exp_zero, div_self']
         | succ m ih =>
           intro hm
@@ -1294,13 +1314,15 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [TopologicalSpace
             simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
               Fin.ext_iff, km]
             omega
-          have hnotmem : km ∉ Finset.univ.filter (fun k : Fin M ↦ k.val < m) := by simp [km]
+          have hnotmem : km ∉ Finset.univ.filter (fun k : Fin M ↦ k.val < m) := by simp only [
+              Finset.mem_filter, Finset.mem_univ, lt_self_iff_false, and_false, not_false_eq_true,
+              km]
           rw [hins, Finset.sum_insert hnotmem, Circle.exp_add, hterm_exp km,
             ih (Nat.le_of_succ_le hm)]
           rw [mul_comm, div_mul_div_cancel]
       have hall : Finset.univ.filter (fun k : Fin M ↦ k.val < M) = Finset.univ := by ext k; simp
       have hpt0 : max (pt M hM 0 (Nat.zero_le M)) t = t :=
-        max_eq_right (by simp [pt])
+        max_eq_right (by simp only [CharP.cast_eq_zero, zero_div, Icc.mk_zero, zero_le, pt])
       have hptM : max (pt M hM M le_rfl) t = 1 := by
         have hM1 : pt M hM M le_rfl = 1 :=
           Subtype.ext (div_self (Nat.cast_ne_zero.2 hM.ne'))
@@ -1430,8 +1452,13 @@ private theorem warsawCircle_nhds_contains_graph_and_arc {N : Set WarsawCircle}
       have hs1 : proj1 s = u := by
         apply Subtype.ext
         change s.weights 1 = (u : ℝ)
-        simp [s, StdSimplex.weights_convexCombPair]
-      have hEq : sSimplex s = (γ u).val := by simp [sSimplex, hs1]
+        simp only [unitInterval.coe_symm_eq, Fin.isValue, StdSimplex.weights_convexCombPair,
+            StdSimplex.weights_single, Finsupp.smul_single, smul_eq_mul, mul_one,
+            Finsupp.single_sub, Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply,
+            ne_eq, one_ne_zero, not_false_eq_true, Finsupp.single_eq_of_ne, sub_self,
+            Finsupp.single_eq_same, zero_add, s]
+      have hEq : sSimplex s = (γ u).val := by simp only [ContinuousMap.comp_apply, hs1,
+          Path.coe_toContinuousMap, ContinuousMap.coe_mk, sSimplex]
       rw [← hEq]
       exact hmiss s
     have hδ_le_x₀ : δ ≤ x₀ := by
@@ -1522,7 +1549,9 @@ private theorem const_of_exp_eq_one {X : Type*} [TopologicalSpace X] {S : Set X}
     obtain ⟨k, hk⟩ := h1
     have hreal : h p = (k : ℝ) * (2 * Real.pi) := by
       have him := congrArg Complex.im hk
-      simpa [Complex.mul_im, Complex.I_im, Complex.I_re] using him
+      simpa only [Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one, Complex.ofReal_im,
+          Complex.I_re, mul_zero, add_zero, Complex.intCast_re, Complex.mul_re, Complex.re_ofNat,
+          Complex.im_ofNat, sub_zero, zero_mul, Complex.intCast_im, sub_self] using him
     exact ⟨k, hreal.symm⟩
   have hconn : _root_.IsPreconnected (h '' S) := hSc.image h hh.continuousOn
   have hsub : (h '' S).Subsingleton := by
@@ -1582,7 +1611,7 @@ theorem warsawCircle_not_weakLocalContractible :
       · exact (hx0.ne' h0).elim
       · have : p.val.2 = -2 := hm2; linarith
       · have hx : p.val.1 = 1 := h1
-        have hy1 : p.val.2 = Real.sin 1 := by simpa [hx] using hy
+        have hy1 : p.val.2 = Real.sin 1 := by simpa only [hx, inv_one] using hy
         have hθ : θarc p.val = -Real.pi := by
           dsimp only [θarc]
           rw [hx, hy1, sub_self, zero_mul, zero_sub, one_mul, div_self hsin_pos.ne']
@@ -1590,7 +1619,8 @@ theorem warsawCircle_not_weakLocalContractible :
         change Circle.exp (Real.pi * p.val.1) = Circle.exp (θarc p.val)
         rw [hx, mul_one, hθ]
         apply Circle.ext
-        simp [Circle.coe_exp, Complex.exp_pi_mul_I]
+        simp only [Circle.coe_exp, Complex.exp_pi_mul_I, Circle.exp_neg, Circle.coe_inv, inv_neg,
+            inv_one]
     · have hx : p.val.1 = 0 := hp1
       have hmin : min (p.val.2 + 1) 0 = 0 := min_eq_right (by linarith [hp2.1])
       have hθ : θarc p.val = 0 := by dsimp only [θarc]; rw [hx, hmin]; ring
@@ -1614,7 +1644,7 @@ theorem warsawCircle_not_weakLocalContractible :
   obtain ⟨G, hGlift⟩ := exists_lift_circle_of_contractible gN
   let p₁ : WarsawCircle :=
     ⟨(1, Real.sin 1),
-      Or.inl (Or.inl (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
+      Or.inl (Or.inl (by simpa only [inv_one] using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
   have hp₁N : p₁ ∈ N := hgraph_sub p₁ (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩)
   let p₀N : N := ⟨p₀, hp₀N⟩
   let p₁N : N := ⟨p₁, hp₁N⟩
@@ -1696,7 +1726,8 @@ theorem warsawCircle_not_weakLocalContractible :
       · simp only [gFun, hC, ↓reduceIte, div_self']) hp₀S₂ hp₁S₂
   have hθ0 : θarc p₀.val = 0 := by
     change (Real.pi / 3) * ((1 - 0) * min (0 + 1) 0 - 2 * 0 - 0 * (0 + 2) / (Real.sin 1 + 2)) = 0
-    simp
+    simp only [sub_zero, zero_add, zero_le_one, inf_of_le_right, mul_zero, sub_self, zero_mul,
+        zero_div]
   have hθ1 : θarc p₁.val = -Real.pi := by
     change (Real.pi / 3) * ((1 - 1) * min (Real.sin 1 + 1) 0 - 2 * 1 -
       1 * (Real.sin 1 + 2) / (Real.sin 1 + 2)) = -Real.pi

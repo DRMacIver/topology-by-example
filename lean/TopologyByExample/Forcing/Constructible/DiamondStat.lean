@@ -1614,7 +1614,7 @@ private theorem diamondStat_skolemClub_bound (hProp : SatisfiesAxLProp M)
         ext x; rw [ZFSet.mem_union]
         exact ⟨fun h => h.elim (fun hx => (hκOrd.mem hβκ).isTransitive _ hlt hx) id, Or.inr⟩
       rw [hEq]; exact hβκ
-    · have hEq : γ₁ ∪ β = β := by ext x; simp [heq]
+    · have hEq : γ₁ ∪ β = β := by ext x; simp only [heq, ZFSet.mem_union, or_self]
       rw [hEq]; exact hβκ
     · have hEq : γ₁ ∪ β = γ₁ := by
         ext x; rw [ZFSet.mem_union]
@@ -1793,7 +1793,7 @@ private theorem diamondStat_skolemClub_stepRec (hProp : SatisfiesAxLProp M)
       · have h1nM : ¬ ∃ y' ∈ M, StepCond (ρ 0) (ρ 1) y' := fun ⟨y, _, hy⟩ => h1 ⟨y, hy⟩
         simp only [h1, ↓reduceDIte, h1nM, not_false_eq_true, true_and]
         exact ⟨fun h => h.elim (fun hy => (h1 ⟨_, hy⟩).elim) id, Or.inr⟩
-  refine ⟨G, hGM, hGDef, by simp [G], fun k r γ hU hPair hκ hN => ?_⟩
+  refine ⟨G, hGM, hGDef, by simp only [↓reduceIte, G], fun k r γ hU hPair hκ hN => ?_⟩
   have hStep : StepCond (zfNat.{u} (k + 1)) r γ :=
     ⟨zfNat_mem_omega (k + 1), zfNat k, ZFSet.mem_insert _ _, rfl, apply r (zfNat k),
       mem_ran.mpr ⟨zfNat k, hPair⟩, hPair, hU, hκ, hN⟩
@@ -2025,7 +2025,7 @@ private theorem diamondStat_skolemClub_closed
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (hjOrd.isTransitive _ hlt hzi))))),
         fun _ h => h⟩
     · exact ⟨i, fun _ h => h, fun z hz => by
-        have : j.val = i.val := heq.symm; simpa [Y, this] using hz⟩
+        have : j.val = i.val := heq.symm; simpa only [this, Y] using hz⟩
     · exact ⟨i, fun _ h => h, fun z hz => by
         simp only [Y, base, ZFSet.mem_insert_iff] at hz ⊢
         rcases hz with rfl | rfl | rfl | rfl | rfl | hzj
@@ -2338,12 +2338,12 @@ private theorem diamondStat_collapse_eval {lam β : Ordinal.{u}}
   have hπPairEq : ∀ {a b : ZFSet.{u}}, a ∈ H → b ∈ H →
       π (ZFSet.pair a b) = ZFSet.pair (π a) (π b) := fun ha hb =>
     mostowskiCollapse_pair hLamLim hImg ha hb
-  have hκH : κ ∈ H := hBaseH (by simp)
-  have hSH : S ∈ H := hBaseH (by simp)
-  have hgH : g ∈ H := hBaseH (by simp)
-  have hf₀H : f₀ ∈ H := hBaseH (by simp)
-  have hC₀H : C₀ ∈ H := hBaseH (by simp)
-  have hαH : α ⊆ H := fun z hz => hBaseH (by simp [hz])
+  have hκH : κ ∈ H := hBaseH (by simp only [ZFSet.mem_insert_iff, true_or])
+  have hSH : S ∈ H := hBaseH (by simp only [ZFSet.mem_insert_iff, true_or, or_true])
+  have hgH : g ∈ H := hBaseH (by simp only [ZFSet.mem_insert_iff, true_or, or_true])
+  have hf₀H : f₀ ∈ H := hBaseH (by simp only [ZFSet.mem_insert_iff, true_or, or_true])
+  have hC₀H : C₀ ∈ H := hBaseH (by simp only [ZFSet.mem_insert_iff, true_or, or_true])
+  have hαH : α ⊆ H := fun z hz => hBaseH (by simp only [ZFSet.mem_insert_iff, hz, or_true])
   have hαOrd : ZFSet.IsOrdinal α := hκOrd.mem hακ
   have hFixα : ∀ z ∈ α, π z = z := mostowskiCollapse_eq_self_of_transitive hαH hαOrd.isTransitive
   have hπκ : π κ = α := by

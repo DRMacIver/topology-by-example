@@ -717,7 +717,7 @@ theorem isInfiniteSubOmega_inter_cohenReal1 (M : CTM.{u}) {G : Set ZFSet.{u}}
               rw [ZFSet.mem_union]; exact ⟨fun h => h.elim
                 (fun hz => (isOrdinal_omega.mem hnW).isTransitive _ hlt hz) id, Or.inr⟩
             rw [hEq]; exact hnW
-          · have hEq : K ∪ K = K := ZFSet.ext fun z => by simp
+          · have hEq : K ∪ K = K := ZFSet.ext fun z => by simp only [ZFSet.mem_union, or_self]
             rw [hEq]; exact hKW
           · have hEq : K ∪ n = K := ZFSet.ext fun z => by
               rw [ZFSet.mem_union]; exact ⟨fun h => h.elim id
@@ -735,7 +735,7 @@ theorem isInfiniteSubOmega_inter_cohenReal1 (M : CTM.{u}) {G : Set ZFSet.{u}}
               rw [ZFSet.mem_union]; exact ⟨fun h => h.elim
                 (fun hz => (isOrdinal_omega.mem hn'W).isTransitive _ hlt hz) id, Or.inr⟩
             change n' ∈ insert (K ∪ n') (K ∪ n'); rw [hE]; exact ZFSet.mem_insert _ _
-          · have hE : K ∪ K = K := ZFSet.ext fun z => by simp
+          · have hE : K ∪ K = K := ZFSet.ext fun z => by simp only [ZFSet.mem_union, or_self]
             change K ∈ insert (K ∪ K) (K ∪ K); rw [hE]; exact ZFSet.mem_insert _ _
           · exact ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr (Or.inl hgt))
     obtain ⟨K, hKW, hNK, hKBound⟩ := hInd k le_rfl
@@ -3472,7 +3472,7 @@ theorem nsv_lemma22_ground_combinatorics {B W pStar qMap : ZFSet.{u}}
           (fun h => (h1Ord.mem hμ1).isTransitive _ hlt h) id,
           fun hx => ZFSet.mem_union.mpr (Or.inr hx)⟩
         rw [hEq]; exact hμ1
-      · have hEq : β₁ ∪ β₁ = β₁ := ZFSet.ext fun x => by simp
+      · have hEq : β₁ ∪ β₁ = β₁ := ZFSet.ext fun x => by simp only [ZFSet.mem_union, or_self]
         rw [hEq]; exact hβ₁1
       · have hEq : β₁ ∪ μ = β₁ := ZFSet.ext fun x => ⟨fun hx => (ZFSet.mem_union.mp hx).elim
           id (fun h => (h1Ord.mem hβ₁1).isTransitive _ hgt h),
@@ -3584,7 +3584,7 @@ private theorem realize_nsvInCohenF {M : Set ZFSet.{u}} [TransitiveModel M]
     have hxM := hT hprM hx
     rw [realize_bex_of_transitive hT hxM] at h2
     obtain ⟨u, hu, h3⟩ := h2
-    rw [realize_and, realize_isPair hT (by simpa using hprM),
+    rw [realize_and, realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hprM),
       realize_isPair hT (hT hxM hu)] at h3
     simp only [envCons_zero, envCons_succ] at h3
     exact h3.2 ▸ h3.1 ▸ hpr
@@ -3596,7 +3596,7 @@ private theorem realize_nsvInCohenF {M : Set ZFSet.{u}} [TransitiveModel M]
     have hxM := hT hprM (ZFSet.mem_pair.mpr (Or.inl rfl))
     rw [realize_bex_of_transitive hT hxM]
     refine ⟨ZFSet.pair (ρ z0) (ρ n), ZFSet.mem_singleton.mpr rfl, ?_⟩
-    rw [realize_and, realize_isPair hT (by simpa using hprM),
+    rw [realize_and, realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hprM),
       realize_isPair hT (hT hxM (ZFSet.mem_singleton.mpr rfl))]
     exact ⟨rfl, rfl⟩
 
@@ -3618,7 +3618,7 @@ private theorem realize_nsvPairPairMemF {M : Set ZFSet.{u}} [TransitiveModel M]
     have hwM := hT hprM hw
     rw [realize_bex_of_transitive hT hwM] at h2
     obtain ⟨u, hu, h3⟩ := h2
-    rw [realize_and, realize_isPair hT (by simpa using hprM),
+    rw [realize_and, realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hprM),
       realize_isPair hT (hT hwM hu)] at h3
     simp only [envCons_zero, envCons_succ] at h3
     exact h3.2 ▸ h3.1 ▸ hpr
@@ -3630,7 +3630,7 @@ private theorem realize_nsvPairPairMemF {M : Set ZFSet.{u}} [TransitiveModel M]
     have hwM := hT hprM (ZFSet.mem_pair.mpr (Or.inl rfl))
     rw [realize_bex_of_transitive hT hwM]
     refine ⟨ZFSet.pair (ρ x) (ρ y), ZFSet.mem_singleton.mpr rfl, ?_⟩
-    rw [realize_and, realize_isPair hT (by simpa using hprM),
+    rw [realize_and, realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hprM),
       realize_isPair hT (hT hwM (ZFSet.mem_singleton.mpr rfl))]
     exact ⟨rfl, rfl⟩
 
@@ -3663,37 +3663,37 @@ private theorem realize_nsvAntiF {M : Set ZFSet.{u}} [TransitiveModel M]
   refine and_congr_right fun _ => and_congr ?_ ?_
   · rw [realize_ball_of_transitive hT h1]
     refine forall_congr' fun γ => imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using h2)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using h2)]
     refine forall_congr' fun q => imp_congr_right fun _ => ?_
-    rw [realize_imp, realize_pairMemF (by simpa using h0)]
+    rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using h0)]
     refine imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using h8)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using h8)]
     refine forall_congr' fun S => imp_congr_right fun hS => ?_
-    rw [realize_imp, realize_pairMemF (by simpa using h3)]
+    rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using h3)]
     refine imp_congr_right fun _ => ?_
     rw [realize_ball_of_transitive hT (hT h8 hS)]
     refine forall_congr' fun n => imp_congr_right fun _ => ?_
-    rw [realize_not, realize_nsvInCohenF (by simpa using h5)]
+    rw [realize_not, realize_nsvInCohenF (by simpa only [envCons_succ] using h5)]
     simp only [envCons_zero, envCons_succ]
   · rw [realize_ball_of_transitive hT h1]
     refine forall_congr' fun γ₁ => imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using h1)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using h1)]
     refine forall_congr' fun γ₂ => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_not, realize_eq]
     refine imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using h2)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using h2)]
     refine forall_congr' fun q₁ => imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using h2)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using h2)]
     refine forall_congr' fun q₂ => imp_congr_right fun _ => ?_
-    rw [realize_imp, realize_and, realize_pairMemF (by simpa using h0),
-      realize_pairMemF (by simpa using h0)]
+    rw [realize_imp, realize_and, realize_pairMemF (by simpa only [envCons_succ] using h0),
+      realize_pairMemF (by simpa only [envCons_succ] using h0)]
     refine imp_congr_right fun _ => ?_
-    rw [realize_bex_of_transitive hT (by simpa using h8)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using h8)]
     refine exists_congr fun S => and_congr_right fun hS => ?_
-    rw [realize_and, realize_nsvPairPairMemF (by simpa using h4),
+    rw [realize_and, realize_nsvPairPairMemF (by simpa only [envCons_succ] using h4),
       realize_bex_of_transitive hT (hT h8 hS)]
     refine and_congr_right fun _ => exists_congr fun n => and_congr_right fun _ => ?_
-    rw [realize_nsvInCohenF (by simpa using h5)]
+    rw [realize_nsvInCohenF (by simpa only [envCons_succ] using h5)]
     simp only [envCons_zero, envCons_succ]
 
 /-- Helper: `cohenPoset M (zfNat 1)` is countable in `M`. -/
@@ -4162,13 +4162,13 @@ theorem nsvProdPoset_hasCCC (M₀ : CTM.{u})
   have hRealM₁ : Realize M₁.carrier ZFFormula.nsvAntiF (val Gc ∘ ρN) := by
     have hGSetM₁ : genericSet poset Gc ∈ M₁.carrier :=
       genericSet_mem_genericExtension poset hGcFilt
-    rw [realize_nsvAntiF (by simpa [ρN, hτVal] using hfM₁')
-      (by simpa [ρN, val_check hOneGc] using hSub h1M₀)
-      (by simpa [ρN, val_check hOneGc] using hSub hRawM₀)
-      (by simpa [ρN, val_check hOneGc] using hSub hBadM₀)
-      (by simpa [ρN, val_check hOneGc] using hSub hCrossM₀)
-      (by simpa [ρN, val_gDot hGcFilt] using hGSetM₁)
-      (by simpa [ρN, val_check hOneGc] using hSub hPW₀)]
+    rw [realize_nsvAntiF (by simpa only [Function.comp_apply, hτVal, ρN] using hfM₁')
+      (by simpa only [Function.comp_apply, val_check hOneGc, ρN] using hSub h1M₀)
+      (by simpa only [Function.comp_apply, val_check hOneGc, ρN] using hSub hRawM₀)
+      (by simpa only [Function.comp_apply, val_check hOneGc, ρN] using hSub hBadM₀)
+      (by simpa only [Function.comp_apply, val_check hOneGc, ρN] using hSub hCrossM₀)
+      (by simpa only [Function.comp_apply, val_gDot hGcFilt, ρN] using hGSetM₁)
+      (by simpa only [Function.comp_apply, val_check hOneGc, ρN] using hSub hPW₀)]
     simp only [Function.comp_apply, ρN, hτVal, val_check hOneGc, val_gDot hGcFilt]
     refine ⟨hfFuncRaw, fun γ _ q hqR hγq S _ hqS n hnS ⟨p, hpG, h1p⟩ => ?_,
       fun γ₁ hγ₁ γ₂ hγ₂ hne q₁ hq₁R q₂ hq₂R ⟨h1, h2⟩ => ?_⟩
@@ -4216,13 +4216,13 @@ theorem nsvProdPoset_hasCCC (M₀ : CTM.{u})
     have hR : Realize MH.carrier ZFFormula.nsvAntiF (val H ∘ ρN) :=
       (truth_lemma hH ZFFormula.nsvAntiF hρM hρN).mpr ⟨p₀, hp₀H, hp₀Forc⟩
     have hValM : val H τf ∈ MH.carrier := ⟨τf, hτM, hτN, rfl⟩
-    rw [realize_nsvAntiF (by simpa [ρN] using hValM)
-      (by simpa [ρN, val_check hOneH] using hSubH h1M₀)
-      (by simpa [ρN, val_check hOneH] using hSubH hRawM₀)
-      (by simpa [ρN, val_check hOneH] using hSubH hBadM₀)
-      (by simpa [ρN, val_check hOneH] using hSubH hCrossM₀)
-      (by simpa [ρN, val_gDot hHFilt] using hGSetMH)
-      (by simpa [ρN, val_check hOneH] using hSubH hPW₀)] at hR
+    rw [realize_nsvAntiF (by simpa only [Function.comp_apply, ρN] using hValM)
+      (by simpa only [Function.comp_apply, val_check hOneH, ρN] using hSubH h1M₀)
+      (by simpa only [Function.comp_apply, val_check hOneH, ρN] using hSubH hRawM₀)
+      (by simpa only [Function.comp_apply, val_check hOneH, ρN] using hSubH hBadM₀)
+      (by simpa only [Function.comp_apply, val_check hOneH, ρN] using hSubH hCrossM₀)
+      (by simpa only [Function.comp_apply, val_gDot hHFilt, ρN] using hGSetMH)
+      (by simpa only [Function.comp_apply, val_check hOneH, ρN] using hSubH hPW₀)] at hR
     simp only [Function.comp_apply, ρN, val_check hOneH, val_gDot hHFilt] at hR
     refine ⟨hR.1, fun γ hγ q hqR hγq n hnBad hnc => ?_,
       fun γ₁ hγ₁ γ₂ hγ₂ hne q₁ hq₁R q₂ hq₂R h1 h2 => ?_⟩

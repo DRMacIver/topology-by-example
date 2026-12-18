@@ -205,15 +205,15 @@ theorem exists_mul_of_continuous_hom_exp (φ : ℝ → Circle) (hφ : Continuous
     rw [add_zero] at this
     exact left_eq_mul.mp this |>.symm ▸ rfl
   obtain ⟨L, ⟨hL0, hL⟩, huniq⟩ := Circle.isCoveringMap_exp.existsUnique_continuousMap_lifts
-    ⟨φ, hφ⟩ 0 0 (by simp [h0])
+    ⟨φ, hφ⟩ 0 0 (by simp only [Circle.exp_zero, ContinuousMap.coe_mk, h0])
   have hLt : ∀ t, Circle.exp (L t) = φ t := fun t => congrFun hL t
   have hLadd : ∀ s t, L (s + t) = L s + L t := by
     intro s t
     let L' : C(ℝ, ℝ) := ⟨fun t => L (s + t) - L s, by fun_prop⟩
-    have hL' : L' = L := huniq L' ⟨by simp [L'], by
+    have hL' : L' = L := huniq L' ⟨by simp only [ContinuousMap.coe_mk, add_zero, sub_self, L'], by
       funext t
       simp only [Function.comp_apply, ContinuousMap.coe_mk, L', Circle.exp_sub, hLt, hadd]
-      simp⟩
+      simp only [mul_div_cancel_left]⟩
     have := congrArg (fun F : C(ℝ, ℝ) => F t) hL'
     simp only [ContinuousMap.coe_mk, L'] at this
     linarith
@@ -228,10 +228,10 @@ theorem exists_mul_of_continuous_hom_exp (φ : ℝ → Circle) (hφ : Continuous
 theorem exists_zpow_of_circle_char (ψ : ContinuousMonoidHom Circle Circle) :
     ∃ n : ℤ, ∀ z, ψ z = z ^ n := by
   obtain ⟨c, hc⟩ := exists_mul_of_continuous_hom_exp (fun t => ψ (Circle.exp t))
-    (by fun_prop) (fun s t => by simp [Circle.exp_add])
+    (by fun_prop) (fun s t => by simp only [Circle.exp_add, map_mul])
   have h2π : Circle.exp (c * (2 * π)) = 1 := by
     rw [← hc]
-    simp
+    simp only [Circle.exp_two_pi, map_one]
   obtain ⟨n, hn⟩ := Circle.exp_eq_one.mp h2π
   have hcn : c = n := by
     have hπ : (2 * π) ≠ 0 := by positivity
@@ -292,7 +292,7 @@ theorem exists_zpow_of_circleRoots_hom {p : ℕ} (hp : p ≠ 0) (ψ : circleRoot
   obtain ⟨k, hk⟩ := exists_eq_circleRootGen_zpow hp hζ
   refine ⟨k, fun z => ?_⟩
   obtain ⟨m, hm⟩ := exists_eq_circleRootGen_zpow hp (mem_circleRoots.mp z.property)
-  have hz : z = ζ ^ m := Subtype.ext (by simpa [ζ] using hm)
+  have hz : z = ζ ^ m := Subtype.ext (by simpa only [SubgroupClass.coe_zpow, ζ] using hm)
   rw [hz, map_zpow, hk, Subgroup.coe_zpow, ← zpow_mul, ← zpow_mul, mul_comm]
 
 /-! ### Characters of products -/
@@ -322,12 +322,14 @@ theorem exists_finset_char_pi {A H : Type*} [DecidableEq A] [CommGroup H] [Topol
   set P := ∏ a ∈ F, Pi.mulSingle a (x a) with hP
   have hy : ∀ a ∈ F, (P⁻¹ * x) a = 1 := by
     intro a ha
-    simp [hP, Finset.prod_apply, Pi.mulSingle_apply, ha]
+    simp only [hP, Pi.mul_apply, Pi.inv_apply, Finset.prod_apply, Pi.mulSingle_apply,
+        Finset.prod_ite_eq, ha, ↓reduceIte, inv_mul_cancel]
   have : x = P * (P⁻¹ * x) := by group
   rw [this, map_mul, hker _ hy, mul_one, hP, map_prod]
   refine Finset.prod_congr rfl fun a ha => ?_
   congr 2
-  simp [Finset.prod_apply, Pi.mulSingle_apply, ha]
+  simp only [Pi.mul_apply, Finset.prod_apply, Pi.mulSingle_apply, Finset.prod_ite_eq, ha,
+      ↓reduceIte, Pi.inv_apply, inv_mul_cancel, mul_one]
 
 /-- If every continuous character of `H` is a power of a fixed character `ι`, then every
 continuous character of `A → H` is `x ↦ ∏ a ∈ F, ι (x a) ^ n a` for a finite set `F` of
@@ -564,9 +566,11 @@ theorem isClosedMap_layer (n : ℤ) : IsClosedMap (layer (Y := Y) n) := by
   · rw [preimage_layer_image]
     split <;> first | assumption | exact isClosed_empty
   · intro m hm y
-    simp [show n ≠ m by omega]
+    simp only [mem_image, layer.injEq, show n ≠ m by omega, false_and, and_false, exists_false,
+        not_false_eq_true]
   · intro m hm y
-    simp [show n ≠ m by omega]
+    simp only [mem_image, layer.injEq, show n ≠ m by omega, false_and, and_false, exists_false,
+        not_false_eq_true]
 
 /-- The upper tail starting at a specified level. -/
 def upper (N : ℤ) : Set (Raw Y) := {p | match p with
@@ -594,8 +598,10 @@ theorem isClopen_lower (N : ℤ) : IsClopen (lower (Y := Y) N) := by
   have he : lower (Y := Y) N = (upper (N+1))ᶜ := by
     ext x
     cases x with
-    | neg => simp [upper, lower]
-    | pos => simp [upper, lower]
+    | neg => simp only [lower, mem_ofPred_eq, upper, Order.add_one_le_iff, mem_compl_iff,
+        not_false_eq_true]
+    | pos => simp only [lower, mem_ofPred_eq, upper, Order.add_one_le_iff, mem_compl_iff,
+        not_true_eq_false]
     | layer n y => change n ≤ N ↔ ¬N+1 ≤ n; omega
   rw [he]
   exact (isClopen_upper _).compl
@@ -630,7 +636,7 @@ instance [T1Space Y] : T1Space (Raw Y) := by
   · exact isClosed_iff.mpr ⟨fun _ ↦ by simp [preimage], by simp,
       fun _ ↦ ⟨0, by simp⟩⟩
   · exact isClosed_iff.mpr ⟨fun _ ↦ by simp [preimage], fun _ ↦ ⟨0, by simp⟩, by simp⟩
-  · simpa using isClosedMap_layer n {y} isClosed_singleton
+  · simpa only [image_singleton] using isClosedMap_layer n { y } isClosed_singleton
 
 end Raw
 
@@ -675,7 +681,7 @@ theorem surjective_quotient : Function.Surjective d.quotient := by
     · refine ⟨.layer (2*k) y, ?_⟩
       rcases h with h | h <;> simp [quotient, chart, slot, h]
       omega
-    · exact ⟨.layer k y, by simp [quotient, chart, slot, not_or.mp h]⟩
+    · exact ⟨.layer k y, by simp only [quotient, chart, slot, not_or.mp h, ↓reduceIte]⟩
 
 noncomputable instance : TopologicalSpace (Space d) := .coinduced d.quotient inferInstance
 
@@ -697,7 +703,7 @@ theorem nearby {m n : ℤ} {y : Y} (h : d.slot m y = d.slot n y) :
 theorem closed_equal_slots (m n : ℤ) : IsClosed {y | d.slot m y = d.slot n y} := by
   classical
   by_cases he : m = n
-  · simp [he]
+  · simp only [he, ofPred_true, isClosed_univ]
   have hset : {y | d.slot m y = d.slot n y} =
       (if m/2 = n/2 then d.H else ∅) ∪ (if (m+1)/2 = (n+1)/2 then d.K else ∅) := by
     ext y
@@ -774,7 +780,7 @@ instance [T1Space Y] : T1Space (Space d) := by
   constructor
   intro x
   obtain ⟨z, rfl⟩ := d.surjective_quotient x
-  simpa using d.isClosedMap {z} isClosed_singleton
+  simpa only [image_singleton] using d.isClosedMap { z } isClosed_singleton
 
 instance [RegularSpace Y] : RegularSpace (Space d) := by
   apply RegularSpace.of_exists_mem_nhds_isClosed_subset
@@ -805,11 +811,12 @@ theorem isOpen_chart_image {O : Set Y} (hO : IsOpen O) (hH : Disjoint O d.H)
       have h1 := disjoint_left.mp hH hz
       have h2 := disjoint_left.mp hK hz
       simp only [slot, h1, h2, ↓reduceIte] at hs
-      simpa [hs] using hz
+      simpa only [hs, ↓reduceIte] using hz
     · by_cases hm : m = n
       · subst m
-        simpa using fun h : y ∈ O ↦ (mem_image_of_mem (d.chart n) h)
-      · simp [hm]
+        simpa only [↓reduceIte, mem_preimage,
+            mem_image] using fun h : y ∈ O ↦ (mem_image_of_mem (d.chart n) h)
+      · simp only [hm, ↓reduceIte, mem_empty_iff_false, mem_preimage, mem_image, IsEmpty.forall_iff]
   rw [he]
   split <;> first | exact hO | exact isOpen_empty
 
@@ -895,12 +902,12 @@ def fundamentalGroupoidEquivOfHomeomorph (e : X ≃ₜ Y) :
       rw [← FundamentalGroupoid.map_comp, ← FundamentalGroupoid.map_id]
       congr 1
       ext
-      simp)
+      simp only [ContinuousMap.id_apply, Homeomorph.symm_comp_toContinuousMap])
     (eqToIso <| by
       rw [← FundamentalGroupoid.map_comp, ← FundamentalGroupoid.map_id]
       congr 1
       ext
-      simp)
+      simp only [Homeomorph.toContinuousMap_comp_symm, ContinuousMap.id_apply])
 
 /-- A homeomorphism induces an isomorphism of fundamental groups. -/
 def fundamentalGroupMulEquivOfHomeomorph (e : X ≃ₜ Y) (x : X) :
@@ -1013,8 +1020,8 @@ theorem tendsto_inner_self_of_coordinates_norm {ι : Type*} {l : Filter ι}
   apply Metric.tendsto_nhds.mpr
   intro ε hε
   let M : ℝ := ‖x‖ + 1
-  have hM : 0 < M := by dsimp [M]; positivity
-  have hb : ∀ᶠ i in l, ‖f i‖ < M := hn.eventually_lt_const (by dsimp [M]; linarith)
+  have hM : 0 < M := by dsimp only [M]; positivity
+  have hb : ∀ᶠ i in l, ‖f i‖ < M := hn.eventually_lt_const (by dsimp only [M]; linarith)
   have hδ : 0 < ε / (4 * M) := by positivity
   obtain ⟨n, hn'⟩ := (Metric.tendsto_atTop.mp hv) (ε / (4 * M)) hδ
   have htail : M * ‖x - v n‖ < ε / 4 := by
@@ -1032,7 +1039,7 @@ theorem tendsto_inner_self_of_coordinates_norm {ι : Type*} {l : Filter ι}
   have hright : dist (inner ℝ x (v n)) (inner ℝ x x) < ε / 4 := by
     rw [dist_comm, dist_eq_norm, ← inner_sub_right]
     exact (norm_inner_le_norm x (x - v n)).trans_lt
-      ((mul_le_mul_of_nonneg_right (by dsimp [M]; linarith : ‖x‖ ≤ M)
+      ((mul_le_mul_of_nonneg_right (by dsimp only [M]; linarith : ‖x‖ ≤ M)
         (norm_nonneg _)).trans_lt htail)
   have htri := dist_triangle (inner ℝ (f i) x) (inner ℝ (f i) (v n)) (inner ℝ x x)
   have htri' := dist_triangle (inner ℝ (f i) (v n)) (inner ℝ x (v n)) (inner ℝ x x)
@@ -1141,7 +1148,7 @@ def cubeScale (a : ℝ) (t : I^N) : I^N :=
 @[simp]
 theorem cubeScale_one (t : I^N) : cubeScale 1 t = t := by
   ext i
-  simp [cubeScale]
+  simp only [cubeScale, one_div, div_one, add_sub_cancel, projIcc_val]
 
 /-- Rescaling is jointly continuous in a nonzero ratio and the point. -/
 theorem Continuous.cubeScale {Y : Type*} [TopologicalSpace Y] {a : Y → ℝ} {t : Y → I^N}
@@ -1267,9 +1274,13 @@ theorem genLoopTransport_homotopic (γ : Path x y) {p q : GenLoop N X x}
            continuous_toFun := continuous_shell (P := fun z ↦ K z)
               (B := fun z ↦ γ (projIcc 0 1 zero_le_one (2 * z.2 - 1))) (a := fun _ ↦ 1 / 2)
               K.continuous (by fun_prop) continuous_const (fun _ ↦ by norm_num)
-              fun s t ht ↦ by simp [K.eq_fst s ht, GenLoop.boundary p t ht]
-           map_zero_left := fun t ↦ by simp [genLoopTransport_apply]
-           map_one_left := fun t ↦ by simp [genLoopTransport_apply]
+              fun s t ht ↦ by simp only [K.eq_fst s ht, GenLoop.coe_coe, GenLoop.boundary p t ht,
+                  one_div, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, mul_inv_cancel₀,
+                  sub_self, projIcc_left, Icc.mk_zero, Path.source]
+           map_zero_left := fun t ↦ by simp only [one_div, ContinuousMap.HomotopyWith.apply_zero,
+               GenLoop.coe_coe, genLoopTransport_apply]
+           map_one_left := fun t ↦ by simp only [one_div, ContinuousMap.HomotopyWith.apply_one,
+               GenLoop.coe_coe, genLoopTransport_apply]
            prop' := fun s t ht ↦ by norm_num [genLoopTransport_apply, cubeRadius_eq_one ht] }⟩
 
 /-- A generalized loop `f` at `x` and a generalized loop `g` at `y` are *freely homotopic along*
@@ -1299,7 +1310,9 @@ theorem homotopic_genLoopTransport {c : Path x y} {f : GenLoop N X x} {g : GenLo
               (B := fun z ↦ c (projIcc 0 1 zero_le_one (2 * z.2 - 1)))
               (a := fun s ↦ 1 - (s : ℝ) / 2) (by fun_prop) (by fun_prop) (by fun_prop)
               (fun s ↦ by linarith [unitInterval.le_one s]) fun s t ht ↦ ?_
-            map_zero_left := fun t ↦ by simp [cubeRadius_le_one]
+            map_zero_left := fun t ↦ by simp only [Icc.coe_zero, zero_div, sub_zero,
+                cubeRadius_le_one, ↓reduceIte, symm_zero, cubeScale_one,
+                ContinuousMap.Homotopy.apply_one, GenLoop.coe_coe]
             map_one_left := fun t ↦ by norm_num [genLoopTransport_apply]
             prop' := fun s t ht ↦ ?_ }⟩
   · have : 2 * (1 - (s : ℝ) / 2) - 1 = (σ s : ℝ) := by rw [coe_symm_eq]; ring
@@ -1311,7 +1324,7 @@ theorem homotopic_genLoopTransport {c : Path x y} {f : GenLoop N X x} {g : GenLo
     · have h0 : (s : ℝ) = 0 := le_antisymm (by linarith) (unitInterval.nonneg s)
       obtain rfl : s = 0 := Subtype.ext h0
       rw [hF _ _ (cubeScale_mem_boundary (by norm_num) (by simp [cubeRadius_eq_one ht]))]
-      simp
+      simp only [symm_zero, Path.target]
     · norm_num
 
 omit [Fintype N] in
@@ -1323,7 +1336,7 @@ theorem transAt [DecidableEq N] (i : N) {c : Path x y} {f f' : GenLoop N X x}
   obtain ⟨F, hF⟩ := h
   obtain ⟨F', hF'⟩ := h'
   have hb : ∀ (t : I^N) (u : I), (u = 0 ∨ u = 1) → Function.update t i u ∈ Cube.boundary N :=
-    fun t u hu ↦ ⟨i, by simpa using hu⟩
+    fun t u hu ↦ ⟨i, by simpa only [Function.update_self] using hu⟩
   refine ⟨{ toFun := fun z ↦ if (z.2 i : ℝ) ≤ 1 / 2 then
                 F (z.1, Function.update z.2 i (projIcc 0 1 zero_le_one (2 * z.2 i)))
               else F' (z.1, Function.update z.2 i (projIcc 0 1 zero_le_one (2 * z.2 i - 1)))
@@ -1367,10 +1380,11 @@ theorem freelyHomotopicAlong_genLoopTransport (γ : Path x y) (p : GenLoop N X x
               (B := fun z ↦ γ (projIcc 0 1 zero_le_one (2 * z.2 - 2 + z.1)))
               (a := fun s ↦ 1 - (s : ℝ) / 2) (by fun_prop) (by fun_prop) (by fun_prop)
               (fun s ↦ by linarith [unitInterval.le_one s]) fun s t ht ↦ ?_
-            map_zero_left := fun t ↦ by simp [cubeRadius_le_one]
+            map_zero_left := fun t ↦ by simp only [Icc.coe_zero, zero_div, sub_zero,
+                cubeRadius_le_one, ↓reduceIte, cubeScale_one, GenLoop.coe_coe]
             map_one_left := fun t ↦ ?_ }, fun s t ht ↦ ?_⟩
   · have : 2 * (1 - (s : ℝ) / 2) - 2 + s = 0 := by ring
-    simp [this, GenLoop.boundary p t ht]
+    simp only [GenLoop.boundary p t ht, this, projIcc_left, Icc.mk_zero, Path.source]
   · have : ∀ r : ℝ, 2 * r - 2 + 1 = 2 * r - 1 := fun r ↦ by ring
     norm_num [genLoopTransport_apply, this]
   · change (if cubeRadius t ≤ 1 - (s : ℝ) / 2 then p (cubeScale (1 - (s : ℝ) / 2) t)
@@ -1380,8 +1394,8 @@ theorem freelyHomotopicAlong_genLoopTransport (γ : Path x y) (p : GenLoop N X x
     · have h0 : (s : ℝ) = 0 := le_antisymm (by linarith) (unitInterval.nonneg s)
       obtain rfl : s = 0 := Subtype.ext h0
       rw [GenLoop.boundary p _ (cubeScale_mem_boundary (by norm_num)
-        (by simp [cubeRadius_eq_one ht]))]
-      simp
+        (by simp only [Icc.coe_zero, zero_div, sub_zero, cubeRadius_eq_one ht, Std.le_refl]))]
+      simp only [Path.source]
     · norm_num
 
 end Transport
@@ -1542,7 +1556,7 @@ theorem compactSpace_iff : CompactSpace (SeparationQuotient X) ↔ CompactSpace 
   refine ⟨fun _ ↦ ⟨?_⟩, fun _ ↦ ⟨?_⟩⟩
   · rw [isInducing_mk.isCompact_iff, Set.image_univ, range_mk]
     exact isCompact_univ
-  · simpa [range_mk] using (isCompact_univ (X := X)).image continuous_mk
+  · simpa only [Set.image_univ, range_mk] using (isCompact_univ (X := X)).image continuous_mk
 
 /-- The separation quotient of a compact space is compact. -/
 instance instCompactSpace [CompactSpace X] : CompactSpace (SeparationQuotient X) :=

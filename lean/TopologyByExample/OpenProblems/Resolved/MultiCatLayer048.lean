@@ -230,8 +230,10 @@ noncomputable section
 
 private def wave (x : ℝ) := |2 * Int.fract x⁻¹ - 1|
 
-private theorem wave_zero : wave 0 = 1 := by simp [wave]
-private theorem wave_one : wave 1 = 1 := by simp [wave]
+private theorem wave_zero : wave 0 = 1 := by simp only [wave, inv_zero, Int.fract_zero, mul_zero,
+    zero_sub, abs_neg, abs_one]
+private theorem wave_one : wave 1 = 1 := by simp only [wave, inv_one, Int.fract_one, mul_zero,
+    zero_sub, abs_neg, abs_one]
 
 private theorem wave_cont {x : ℝ} (hx : x ≠ 0) : ContinuousAt wave x := by
   have hc : Continuous (fun t : ℝ ↦ |2 * Int.fract t - 1|) :=
@@ -306,12 +308,14 @@ private theorem crest (x : ℝ) (hx : x ≠ 0) : ∃ u ∈ uIcc 0 x, u ≠ 0 ∧
     refine ⟨-(n : ℝ)⁻¹, ?_, neg_ne_zero.mpr (by positivity), ?_⟩
     · rw [uIcc_of_ge h.le]
       constructor <;> linarith [inv_pos.mpr hn']
-    · simp [wave, Int.fract_neg_eq_zero.mpr (Int.fract_natCast n : Int.fract (n : ℝ) = 0)]
+    · simp only [wave, inv_neg, inv_inv,
+        Int.fract_neg_eq_zero.mpr (Int.fract_natCast n : Int.fract (n : ℝ) = 0), mul_zero,
+        zero_sub, abs_neg, abs_one]
   · rw [abs_of_pos h] at hu
     refine ⟨(n : ℝ)⁻¹, ?_, by positivity, ?_⟩
     · rw [uIcc_of_le h.le]
       exact ⟨(inv_pos.mpr hn').le, hu.le⟩
-    · simp [wave]
+    · simp only [wave, inv_inv, Int.fract_natCast, mul_zero, zero_sub, abs_neg, abs_one]
 
 private theorem recover {t : ℝ} {U : Set (ℕ → ℝ)} (ho : IsOpen U) (ht : orbit t ∈ U) :
     ∃ N ∈ 𝓝 t, ∀ b ∈ N, ∃ z ∈ uIcc t b, orbit z ∈ U ∧ (b ≠ t → z ≠ t) := by
@@ -434,14 +438,14 @@ private def point (p : P) (t : ℝ) : Cone :=
 
 private def tip := point 0 0
 
-private theorem at_zero (p : P) : point p 0 = tip := by simp [point, tip]
+private theorem at_zero (p : P) : point p 0 = tip := by simp only [point, ↓reduceIte, tip]
 
 private theorem point_eq (x : Cone) : point x.p x.t = x := by
   cases x with
   | mk p t h =>
     by_cases he : t = 0
-    · simp [point, he, h he]
-    · simp [point, he]
+    · simp only [point, he, ↓reduceIte, h he]
+    · simp only [point, he, ↓reduceIte]
 
 private def bit (x : Cone) (i n : ℕ) : ℝ := if x.p i = n then x.t else 0
 
@@ -464,7 +468,7 @@ private theorem emb : IsEmbedding code := by
     by_contra hn
     have h : bit x i (y.p i) = bit y i (y.p i) :=
       congrFun (congrFun (congrArg Prod.snd he) i) _
-    simp [bit, hn] at h
+    simp only [bit, hn, ↓reduceIte] at h
     exact hz h.symm
   exact (point_eq x).symm.trans (by rw [hp, ht, point_eq])
 
@@ -563,7 +567,8 @@ private theorem move_ne (x : Cone) : move x ≠ x := by
   · rw [ht, wave_zero] at he
     exact one_ne_zero he
   have hp := congrFun (congrArg Cone.p h) (band x.t)
-  simp [move, point, shift, he, ht] at hp
+  simp only [move, point, he, ht, ↓reduceIte, shift, lt_self_iff_false, Nat.add_eq_left,
+      one_ne_zero] at hp
 
 
 private theorem cont_wave : Continuous (fun x : Cone ↦ wave x.t) := cont_orbit 1
@@ -572,7 +577,7 @@ private theorem move_bit (i n : ℕ) : Continuous (fun x ↦ bit (move x) i n) :
   refine continuous_iff_continuousAt.mpr fun x ↦ ?_
   by_cases hw : wave x.t = 0
   · have hu : Tendsto (fun y : Cone ↦ wave y.t) (𝓝 x) (𝓝 0) := hw ▸ cont_wave.continuousAt
-    have hx : bit (move x) i n = 0 := by simp [move, bit_point, hw]
+    have hx : bit (move x) i n = 0 := by simp only [move, hw, bit_point, ite_self]
     rw [ContinuousAt, hx]
     refine squeeze_zero' (Eventually.of_forall fun y ↦ ?_)
       (Eventually.of_forall fun y ↦ ?_) hu
@@ -586,11 +591,11 @@ private theorem move_bit (i n : ℕ) : Continuous (fun x ↦ bit (move x) i n) :
     · have hh : ∀ᶠ t in 𝓝 x.t, t ≠ 0 → i < band t := ht.symm ▸ band_large i
       filter_upwards [cont_t.continuousAt.eventually hh] with y hy
       by_cases h : y.t = 0
-      · simp [target, ht, h]
-      · simp [target, ht, h, shift, hy h]
+      · simp only [h, ↓reduceIte, Pi.zero_apply, ht, target]
+      · simp only [h, ↓reduceIte, shift, hy h, ht, Pi.zero_apply, target]
     · filter_upwards [label_stable ht i, cont_t.continuousAt.eventually_ne ht,
         cont_t.continuousAt.eventually (band_stable ht hw)] with y hy hn hb
-      simp [target, hn, ht, shift, hb, hy]
+      simp only [hn, ↓reduceIte, shift, hb, hy, ht, target]
   have hc : Continuous (fun y : Cone ↦ if target x i = n then wave y.t else 0) := by
     split <;> first | exact cont_wave | exact continuous_const
   refine hc.continuousAt.congr_of_eventuallyEq ?_
@@ -678,7 +683,7 @@ private theorem shift_fiber (k : ℕ) (p : P) : {q | shift k q = p}.Countable :=
     by_cases hn : n < k
     · exact congrFun he ⟨n, hn⟩
     · have hm := congrFun ((show shift k a = p from ha).trans (Eq.symm hb)) n
-      simpa [shift, hn] using hm
+      simpa only [shift, hn, ↓reduceIte, Nat.add_right_cancel_iff] using hm
   exact countable_of_injective_of_countable_image hi (to_countable _)
 
 private theorem thin_image {S : Set Cone} (hs : Thin S) : Thin (move '' S) := by
@@ -693,7 +698,7 @@ private theorem thin_image {S : Set Cone} (hs : Thin S) : Thin (move '' S) := by
     exact Or.inl (congrArg move htip)
   by_cases hw : wave x.t = 0
   · exact Or.inr (.inl (by rw [move, hw, at_zero]))
-  have hp : shift (band x.t) x.p = p := by simpa [move, point, hw, h] using he
+  have hp : shift (band x.t) x.p = p := by simpa only [move, point, hw, ↓reduceIte, h] using he
   exact Or.inr (.inr ⟨x, mem_iUnion.mpr ⟨band x.t, mem_iUnion₂.mpr
     ⟨x.p, hp, hx, rfl⟩⟩, rfl⟩)
 
@@ -713,7 +718,7 @@ private theorem selection : ∃ S, Thin S ∧ Hits S ∧ Dense S ∧ tip ∈ S �
   have hsub : T ⊆ S := fun x hx ↦ mem_iUnion.mpr ⟨0, x, hx, rfl⟩
   have he (n : ℕ) : Thin (E n) := by
     induction n with
-    | zero => simpa [E] using ht
+    | zero => simpa only [iterate_zero, id_eq, image_id_eq, E] using ht
     | succ n ih =>
       have he' : E (n + 1) = move '' E n := by
         simp only [E, image_image, iterate_succ_apply']
@@ -1517,8 +1522,8 @@ private theorem card_le_two_pow_continuum_of_secondCountable_t0 {X : Type}
     | basic s hs =>
       have hmem : (⟨s, hs⟩ : B) ∈ f x ↔ (⟨s, hs⟩ : B) ∈ f y := by rw [hxy]
       exact hmem
-    | univ => simp
-    | inter _ _ _ _ ih1 ih2 => simp [ih1, ih2]
+    | univ => simp only [mem_univ]
+    | inter _ _ _ _ ih1 ih2 => simp only [mem_inter_iff, ih1, ih2]
     | sUnion _ _ ih =>
       simp only [mem_sUnion]
       exact exists_congr fun t ↦ and_congr_right fun ht ↦ ih t ht

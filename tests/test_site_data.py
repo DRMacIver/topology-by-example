@@ -50,6 +50,36 @@ def space_html(built, sid: str) -> str:
 
 
 @pytest.mark.integration
+def test_native_scan_matches_html_parser(built):
+    """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
+    (its reference) on the real pages, without handing any back (a sample: every 20th page)."""
+    from topology_by_example.site import check
+
+    for path in sorted(built.out.rglob("*.html"))[::20]:
+        text = path.read_text(encoding="utf-8")
+        page = check._native_parse(text, True)
+        assert page is not None, path
+        assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
+
+
+@pytest.mark.integration
+def test_native_pages_match_python(built, monkeypatch):
+    """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
+    reference implementations render (a sample of every kind of page, and of the Lean pages)."""
+    from topology_by_example.site import render
+
+    site = built.site
+    monkeypatch.setattr(site_build, "NATIVE_HIGHLIGHT", False)
+    monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
+    monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
+    specs = site.page_specs()
+    sample = specs[::40] + [s for s in specs if s[1] == "lean_module.html"][::25]
+    assert len(sample) > 400
+    for path, template, args in sample:
+        assert (built.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+
+
+@pytest.mark.integration
 def test_links_resolve(built):
     # The builder checked every page of this output (it fails on any problem).
     assert built.checked_pages == sum(1 for _ in built.out.rglob("*.html")) > 1000
@@ -436,7 +466,7 @@ def _is_open_problems_desk_page(rel: Path) -> bool:
     if len(rel.parts) >= 3 and rel.parts[1] in ("domain", "resolved"):
         return True
     name = rel.name
-    return name in ("index.html", "leaderboard.html", "faq.html") or name.startswith("tbe-op-")
+    return name in ("index.html", "leaderboard.html", "bounds.html", "faq.html") or name.startswith("tbe-op-")
 
 def _reader_text(html: str) -> str:
     """The visible text of a page's main content, without its References section."""
@@ -650,6 +680,7 @@ def test_cardinal_functions(built):
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
     assert t.unfloored["nonzero-sign-triples"].parameters == (26, 26, 8, 6, 12, 6)
     assert t.unfloored["antipodal-sign-triples"].parameters == (13, 13, 4, 3, 6, 3)
+    assert t.unfloored["two-pole-antipodal-sign-triples"].parameters == (15, 15, 4, 2, 6, 2)
     assert t.unfloored["sign-triple-symmetry-quotient"].parameters == (2197, 2197, 64, 27, 648, 27)
     for sid, raw in t.unfloored.items():
         assert set(raw.values) == set(t.functions)

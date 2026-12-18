@@ -188,7 +188,8 @@ def coverProdSplit (R : Type) [CommRing R] {T Z : Type} [TopologicalSpace T]
       have hδeq : mayerVietorisBoundary R hU hV hUV n z = eUV n (a, b) := by
         rw [← hab, LinearEquiv.apply_symm_apply]
       have hb0 : b = 0 := by
-        have hq : qMap z = b := by simp [qMap, hab]
+        have hq : qMap z = b := by simp only [LinearMap.coe_comp, LinearMap.coe_snd,
+            LinearEquiv.coe_toLinearMap, Function.comp_apply, hab, qMap]
         rw [← hq, hq0]
       have hin0 : mayerVietorisIn R U V n (eUV n (a, b)) = 0 := by
         rw [← hδeq]
@@ -196,7 +197,7 @@ def coverProdSplit (R : Type) [CommRing R] {T Z : Type} [TopologicalSpace T]
       have ha0 : a = 0 := by
         have hf := congrArg (fun p ↦ eU n p.1) hin0
         rw [hmvIn_fst n a b] at hf
-        simpa using hf
+        simpa only [Prod.fst_zero, map_zero] using hf
       rw [hδeq, ha0, hb0]
       exact map_zero (eUV n)
     obtain ⟨⟨u, v⟩, huv⟩ := (mayerVietoris_exact_right R hU hV hUV n z).mp hδ0
@@ -284,16 +285,18 @@ def packRows (n : ℕ) : List ℕ → ℕ
 theorem packRows_bit {n i j : ℕ} {xs : List ℕ} (hi : i < n) (hj : j < xs.length) :
     (packRows n xs).testBit (i + j * n) = xs[j].testBit i := by
   induction xs generalizing j with
-  | nil => simp at hj
+  | nil => simp only [List.length_nil, not_lt_zero] at hj
   | cons x xs ih =>
     rw [packRows, Nat.testBit_or, Nat.testBit_mod_two_pow, Nat.testBit_shiftLeft]
     cases j with
-    | zero => simp [hi, hi.not_ge]
+    | zero => simp only [zero_mul, add_zero, hi, decide_true, Bool.true_and, ge_iff_le, hi.not_ge,
+        decide_false, Bool.false_and, Bool.or_false, List.getElem_cons_zero]
     | succ j =>
       have hj' : j < xs.length := Nat.lt_of_succ_lt_succ hj
       rw [Nat.succ_mul, ← Nat.add_assoc]
       have h : n ≤ i + j * n + n := by omega
-      simp [h, h.not_gt, ih hj']
+      simp only [h.not_gt, decide_false, Bool.false_and, ge_iff_le, h, decide_true,
+          add_tsub_cancel_right, ih hj', Bool.true_and, Bool.false_or, List.getElem_cons_succ]
 
 /-- Compare the original and relabelled order matrices one column at a time. -/
 def columnsOK (c : Code) (g : List ℕ) (reflect : Bool) : Bool :=
@@ -315,14 +318,16 @@ private theorem columns_sound {r : Bool} (hg : c.isMapList g = true)
       bit c.rows[j] i = ((r || bit c.rows[j] i) && bit (c.row (g.getD j 0)) g[i]) := by
     have hi' : i < c.n := hg.1 ▸ hi
     have hv := Nat.blt_eq.mp (allIdx_eq_true.mp hg.2 i hi)
-    have hm : j < (List.replicate c.n 1).length := by simpa using (show j < c.n from hj)
+    have hm : j < (List.replicate c.n 1).length := by simpa only [
+        List.length_replicate] using (show j < c.n from hj)
     have hb : j < (g.map c.row).length := by
       rw [List.length_map, hg.1]
       exact hj
     have eq := Nat.eq_of_beq_eq_true (allIdx_eq_true.mp hc i hi)
     have eq' := congrArg (fun m : ℕ ↦ m.testBit (j * c.n)) eq
     have mask : (packRows c.n (List.replicate c.n 1)).testBit (j * c.n) = true := by
-      simpa using packRows_bit (show 0 < c.n by omega) hm
+      simpa only [zero_add, List.getElem_replicate, Nat.testBit_zero, Nat.mod_succ,
+          decide_true] using packRows_bit (show 0 < c.n by omega) hm
     rw [bit_eq_testBit, bit_eq_testBit, List.getD_eq_getElem _ _ (show j < g.length by
       rw [hg.1]; exact hj)]
     cases r <;> simpa only [Bool.false_eq_true, ↓reduceIte, Bool.true_or, Bool.false_or,
@@ -341,7 +346,8 @@ private theorem columns_sound {r : Bool} (hg : c.isMapList g = true)
     apply allIdx_eq_true.mpr
     intro i hi
     rw [Nat.zero_add, Nat.zero_add, he j hj i hi]
-    simp
+    simp only [bit_eq_testBit, Bool.true_or, List.getD_eq_getElem?_getD, Bool.true_and,
+        Bool.or_not_self]
 
 theorem columnsOK_sound (hg : c.isMapList g = true) (hc : c.columnsOK g true = true) :
     c.monotoneList g = true ∧ c.reflectsList g = true :=
@@ -406,9 +412,10 @@ theorem upsOK_of_transposeOK {ups : List ℕ} (h : c.transposeOK ups = true) :
   have hi' : i < c.n := h.1 ▸ hi
   obtain ⟨hu, he⟩ := h.2 i hi
   by_cases hj : j < c.n
-  · have hm : j < (List.replicate c.n 1).length := by simpa
+  · have hm : j < (List.replicate c.n 1).length := by simpa only [List.length_replicate]
     have mask : (packRows (c.n + 1) (List.replicate c.n 1)).testBit (j * (c.n + 1)) = true := by
-      simpa using packRows_bit (Nat.zero_lt_succ c.n) hm
+      simpa only [Nat.succ_eq_add_one, zero_add, List.getElem_replicate, Nat.testBit_zero,
+          Nat.mod_succ, decide_true] using packRows_bit (Nat.zero_lt_succ c.n) hm
     have hj' : j < c.rows.length := hj
     have eq := congrArg (fun a : ℕ ↦ a.testBit (j * (c.n + 1))) he
     rw [Nat.testBit_and, Nat.testBit_and, mask, Bool.and_true, Bool.and_true,
@@ -464,12 +471,14 @@ theorem embedCheck_of_packed {c k : Code} {g : List ℕ} {t : ℕ}
       bit k.rows[j] i = bit (c.row (g.getD j 0)) g[i] := by
     have hi' : i < c.n := lt_of_lt_of_le (hlen ▸ hi : i < k.n) hle
     have hv := Nat.blt_eq.mp (allIdx_eq_true.mp hlt i hi)
-    have hm : j < (List.replicate k.n 1).length := by simpa using (show j < k.n from hj)
+    have hm : j < (List.replicate k.n 1).length := by simpa only [
+        List.length_replicate] using (show j < k.n from hj)
     have hb : j < (g.map c.row).length := by rw [List.length_map, hlen]; exact hj
     have eq := Nat.eq_of_beq_eq_true (allIdx_eq_true.mp hc i hi)
     have eq' := congrArg (fun m : ℕ ↦ m.testBit (j * c.n)) eq
     have mask : (packRows c.n (List.replicate k.n 1)).testBit (j * c.n) = true := by
-      simpa using packRows_bit (show 0 < c.n by omega) hm
+      simpa only [zero_add, List.getElem_replicate, Nat.testBit_zero, Nat.mod_succ,
+          decide_true] using packRows_bit (show 0 < c.n by omega) hm
     rw [bit_eq_testBit, bit_eq_testBit, List.getD_eq_getElem _ _ (show j < g.length by
       rw [hlen]; exact hj)]
     simpa only [Nat.testBit_and, mask, Bool.and_true, Nat.testBit_shiftRight, Nat.zero_add,
@@ -554,7 +563,7 @@ private theorem sameSide {a : X ⊕ X} {x : X} (h : a ≤ inl x ∨ inl x ≤ a)
     ∃ y, a = inl y := by
   cases a with
   | inl y => exact ⟨y, rfl⟩
-  | inr y => simp at h
+  | inr y => simp only [not_inr_le_inl, not_inl_le_inr, or_self] at h
 
 private theorem fixed (he : PreservesOrder e) (hr : OrderRigid X)
     {a b : X} (hab : e (inl a) = inl b) : b = a := by
@@ -650,7 +659,8 @@ theorem isUpperSet_of_upperMask {m : ℕ} (h : c.upperMask m = true) :
   apply (hx y).resolve_right
   intro hy
   have ht := congrArg (fun n : ℕ ↦ n.testBit x.val) hy
-  simp [hxm, show (c.row y.val).testBit x.val = true from hxy] at ht
+  simp only [Nat.testBit_and, hxm, show (c.row y.val).testBit x.val = true from hxy, Bool.and_self,
+      Nat.zero_testBit, Bool.true_eq_false] at ht
 
 end TopologyByExample.FinitePoset.Code
 
@@ -952,8 +962,10 @@ def congr (φ : α ≃ β) (hφ : ∀ a b, (φ a ≤ φ b ∨ φ b ≤ φ a) ↔
   toFun := congrFun φ hφ
   invFun := congrFun φ.symm fun a b ↦ by
     simpa only [Equiv.apply_symm_apply] using (hφ (φ.symm a) (φ.symm b)).symm
-  left_inv w := Subtype.ext <| funext fun a ↦ by simp [congrFun]
-  right_inv w := Subtype.ext <| funext fun b ↦ by simp [congrFun]
+  left_inv w := Subtype.ext <| funext fun a ↦ by simp only [congrFun, Equiv.symm_symm,
+      Equiv.symm_apply_apply]
+  right_inv w := Subtype.ext <| funext fun b ↦ by simp only [congrFun, Equiv.symm_symm,
+      Equiv.apply_symm_apply]
   continuous_toFun := continuous_congrFun φ hφ
   continuous_invFun := continuous_congrFun _ _
 
@@ -1028,7 +1040,7 @@ theorem orderFixedPointProperty_of_anti (h : OrderFixedPointProperty α) :
   intro f hf
   obtain ⟨a, ha⟩ := h (fun a ↦ φ.symm (f (φ a))) fun a b hab ↦
     (symm_le_symm_iff_of_anti φ hφ _ _).mpr (hf _ _ ((hφ b a).mpr hab))
-  exact ⟨φ a, by simpa using congrArg φ ha⟩
+  exact ⟨φ a, by simpa only [Equiv.apply_symm_apply] using congrArg φ ha⟩
 
 theorem preservesOrder_conjPerm {e : Equiv.Perm β} (he : PreservesOrder e) :
     PreservesOrder (conjPerm φ e) := fun a b ↦ by
@@ -1044,7 +1056,7 @@ theorem orderAutomorphismFixedPointProperty_of_anti
 theorem orderRigid_of_anti (h : OrderRigid α) : OrderRigid β := by
   intro e he b
   have := (conjPerm_apply_eq_iff φ e (φ.symm b)).mp (h _ (preservesOrder_conjPerm φ hφ he) _)
-  simpa using this
+  simpa only [Equiv.apply_symm_apply] using this
 
 theorem orderAutomorphismsCommute_of_anti (h : OrderAutomorphismsCommute α) :
     OrderAutomorphismsCommute β := by
@@ -1200,7 +1212,7 @@ def edgeSegment (a b : α) (hab : a ≤ b) (t : I) : Realization α :=
         (if e = b then (t : ℝ) else 0)) : e = a ∨ e = b := by
       by_contra h
       push Not at h
-      simp [h.1, h.2] at he
+      simp only [h.1, ↓reduceIte, h.2, add_zero, lt_self_iff_false] at he
     rcases key c hc with rfl | rfl <;> rcases key d hd with rfl | rfl <;> simp [hab]⟩
 
 open scoped Classical in
@@ -1211,17 +1223,17 @@ theorem edgeSegment_weight (a b : α) (hab : a ≤ b) (t : I) (c : α) :
 theorem edgeSegment_weight_left {a b : α} (hab : a < b) (t : I) :
     (edgeSegment a b hab.le t).weight a = 1 - t := by
   classical
-  simp [edgeSegment_weight, hab.ne]
+  simp only [edgeSegment_weight, ↓reduceIte, hab.ne, add_zero]
 
 theorem edgeSegment_weight_right {a b : α} (hab : a < b) (t : I) :
     (edgeSegment a b hab.le t).weight b = t := by
   classical
-  simp [edgeSegment_weight, hab.ne']
+  simp only [edgeSegment_weight, hab.ne', ↓reduceIte, zero_add]
 
 theorem edgeSegment_weight_of_ne {a b c : α} (hab : a ≤ b) (t : I) (ha : c ≠ a) (hb : c ≠ b) :
     (edgeSegment a b hab t).weight c = 0 := by
   classical
-  simp [edgeSegment_weight, ha, hb]
+  simp only [edgeSegment_weight, ha, ↓reduceIte, hb, add_zero]
 
 theorem ext_weight {w w' : Realization α} (h : ∀ c, w.weight c = w'.weight c) : w = w' :=
   Subtype.ext (funext h)
@@ -1229,12 +1241,12 @@ theorem ext_weight {w w' : Realization α} (h : ∀ c, w.weight c = w'.weight c)
 theorem edgeSegment_zero (a b : α) (hab : a ≤ b) : edgeSegment a b hab 0 = vertex a := by
   classical
   refine ext_weight fun c ↦ ?_
-  simp [edgeSegment_weight]
+  simp only [edgeSegment_weight, Icc.coe_zero, sub_zero, ite_self, add_zero, vertex_weight]
 
 theorem edgeSegment_one (a b : α) (hab : a ≤ b) : edgeSegment a b hab 1 = vertex b := by
   classical
   refine ext_weight fun c ↦ ?_
-  simp [edgeSegment_weight]
+  simp only [edgeSegment_weight, Icc.coe_one, sub_self, ite_self, zero_add, vertex_weight]
 
 theorem edgeSegment_congr {a b a' b' : α} (ha : a = a') (hb : b = b') (h : a ≤ b)
     (h' : a' ≤ b') (t : I) : edgeSegment a b h t = edgeSegment a' b' h' t := by
@@ -1285,11 +1297,11 @@ theorem continuous_orderGraphMap : Continuous (orderGraphMap (α := α)) := by
 
 theorem vertex_weight_self (a : α) : (vertex a).weight a = 1 := by
   classical
-  simp
+  simp only [vertex_weight, ↓reduceIte]
 
 theorem vertex_weight_of_ne {a c : α} (h : c ≠ a) : (vertex a).weight c = 0 := by
   classical
-  simp [h]
+  simp only [vertex_weight, h, ↓reduceIte]
 
 theorem vertex_injective : Function.Injective (vertex (α := α)) := by
   intro a b h
@@ -1857,10 +1869,11 @@ theorem not_subsingleton_groupHomology_odd {G : Type} [CommGroup G] [Fintype G] 
   obtain ⟨a, ha⟩ := (Rep.FiniteCyclicGroup.groupHomologyπOdd_eq_zero_iff A g hg k hk
     ⟨_, hker⟩).mp (Subsingleton.elim _ _)
   have hn : A.ρ.norm a = Fintype.card G • a := by
-    simp [A, Representation.norm]
+    simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply,
+        Representation.trivial_apply, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, A]
   rw [hn] at ha
   have h2 := congrArg ULift.down ha
-  simp at h2
+  simp only [nsmul_eq_mul] at h2
   have hd : (Fintype.card G : ℤ) ∣ 1 := ⟨_, h2.symm⟩
   have h1 := Int.eq_one_of_dvd_one (by positivity) hd
   omega
@@ -1896,7 +1909,7 @@ theorem not_subsingleton_singularHomology_intermediateCover {X : Type} [Topologi
   let g' : H := ⟨g, Subgroup.mem_zpowers g⟩
   have hgen : ∀ x : H, x ∈ Subgroup.zpowers g' := by
     rintro ⟨_, n, rfl⟩
-    exact ⟨n, Subtype.ext (by simp [g'])⟩
+    exact ⟨n, Subtype.ext (by simp only [SubgroupClass.coe_zpow, g'])⟩
   have hcard : 1 < Fintype.card H :=
     Fintype.one_lt_card_iff_nontrivial.mpr ⟨⟨g', 1, fun h ↦ hg1 (congrArg Subtype.val h)⟩⟩
   exact not_subsingleton_singularHomology_odd_of_cyclicCover
@@ -2034,7 +2047,8 @@ theorem NoSpecializationChain.subtype {X : Type*} [TopologicalSpace X] {k : ℕ}
 theorem noSpecializationChain_card (X : Type*) [TopologicalSpace X] [Finite X] :
     NoSpecializationChain X (Nat.card X) := fun c hc _ ↦ by
   have := Nat.card_le_card_of_injective c hc
-  simp at this
+  simp only [Nat.card_eq_fintype_card, Fintype.card_fin, add_le_iff_nonpos_right,
+      nonpos_iff_eq_zero, one_ne_zero] at this
 
 /-- A map injective near every point reflects chains of specializations. -/
 theorem NoSpecializationChain.of_locallyInjective {Y X : Type*} [TopologicalSpace Y]
@@ -2064,7 +2078,7 @@ private theorem exists_min_openCover {Y : Type u} [TopologicalSpace Y]
   by_cases h : y = b
   · subst y
     exact Or.inl (mem_Ici.mpr le_rfl)
-  · exact Or.inr (by simpa using h)
+  · exact Or.inr (by simpa only [mem_compl_iff, mem_singleton_iff] using h)
 
 /-- Removing the bottom of the open star of a point shortens every chain. -/
 private theorem noSpecializationChain_star {Y : Type u} [TopologicalSpace Y] [T0Space Y]
@@ -2534,12 +2548,12 @@ private theorem homology_induction_iUnion {ι : Type*}
     (hpart : ∀ i ∈ t, P (part i)) : P (⋃ i ∈ t, part i) := by
   classical
   induction t using Finset.induction_on with
-  | empty => simpa using hzero
+  | empty => simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty] using hzero
   | @insert i t hi ih =>
     let A : Set X := part i
     let B : Set X := ⋃ j ∈ t, part j
     let W : Set X := ⋃ j ∈ insert i t, part j
-    have heq : W = A ∪ B := by simp [W, A, B, Finset.set_biUnion_insert]
+    have heq : W = A ∪ B := by simp only [Finset.set_biUnion_insert, W, A, B]
     have ha : A ⊆ W := heq.symm ▸ subset_union_left
     have hb : B ⊆ W := heq.symm ▸ subset_union_right
     have hAB : Disjoint A B := Set.disjoint_left.mpr fun x hx hy ↦ by
@@ -2581,7 +2595,7 @@ theorem singularHomology_of_forall_isClopen {ι : Type*} [Finite ι] (R : Type) 
     (fun S ↦ P (SingularHomology R S n)) hzero (fun hA hB ⟨e⟩ ↦ hstep hA hB e)
     (fun i _ ↦ h i)
   have hcover : (⋃ i ∈ (Finset.univ : Finset ι), U i) = univ :=
-    eq_univ_of_forall fun x ↦ by simpa using hcov x
+    eq_univ_of_forall fun x ↦ by simpa only [Finset.mem_univ, iUnion_true, mem_iUnion] using hcov x
   rw [hcover] at huv
   exact hequiv huv (Homeomorph.singularHomologyEquiv R (Homeomorph.Set.univ X) n)
 
@@ -2600,7 +2614,7 @@ theorem singularHomologyMap_subsetIncl_injective (R : Type) [CommRing R] {U : Se
       singularHomologyMap R (clopenRetraction hU x) n) a =
     (singularHomologyMap R (subsetIncl U) n ≫ singularHomologyMap R (clopenRetraction hU x) n) b
     at h
-  simpa [he] using h
+  simpa only [he, ModuleCat.hom_id, LinearMap.id_coe, id_eq] using h
 
 /-- Torsion-freeness of an additive group, in the form used by `TorsionFreeHomologySpace`. -/
 def AddTorsionFree' (M : Type*) [AddCommGroup M] : Prop :=
@@ -2801,7 +2815,8 @@ def wordRow32 (w : ℕ) : Slices.Row 32 := fun i ↦ w.testBit i
 /-- Every word of the list encodes a realised row. -/
 def AllRealised32 (l : List ℕ) : Prop := ∀ w ∈ l, wordRow32 w ∈ realisedRows
 
-theorem AllRealised32.nil : AllRealised32 [] := by simp [AllRealised32]
+theorem AllRealised32.nil : AllRealised32 [] := by simp only [AllRealised32, List.not_mem_nil,
+    IsEmpty.forall_iff, implies_true]
 
 theorem AllRealised32.cons {w : ℕ} {l : List ℕ} (hw : wordRow32 w ∈ realisedRows)
     (hl : AllRealised32 l) : AllRealised32 (w :: l) :=
@@ -3153,7 +3168,7 @@ theorem agrees_of_piecesOK {ups : List ℕ} {ps : List Piece} (h : c.piecesOK up
       exact Bool.false_ne_true hj
   have hcov' (x : c.Space) : ∃ i, x ∈ U i := by
     obtain ⟨i, hi, h⟩ := hcov x
-    exact ⟨⟨i, hi⟩, by simpa [U] using h⟩
+    exact ⟨⟨i, hi⟩, by simpa only [Fin.getElem_fin, SetLike.mem_coe, mem_maskSet, U] using h⟩
   have hag (i : Fin ps.length) : ps[i].values.Agrees (U i) := by
     obtain ⟨e⟩ := nonempty_homotopyEquiv_of_pieceCheck hups (hcheck i).1.2 (hcheck i).2
     exact ps[i].data.agrees.of_homotopyEquiv e
@@ -3263,7 +3278,7 @@ theorem realisesWord32_of_realisesWord {u w : ℕ} (h : c.RealisesWord u)
   have hbit (j : ℕ) (hj : j < 22) : u.testBit j = w.testBit j := by
     have := congrArg (fun m ↦ m.testBit j) hlow
     simp only [Nat.testBit_mod_two_pow] at this
-    simpa [hj] using this
+    simpa only [hj, decide_true, Bool.true_and] using this
   have hp (j : ℕ) (hj : j < 22) : (projected ⟨j, by omega⟩).holds c.Space ↔
       w.testBit j = true := by
     rw [← hbit j hj]

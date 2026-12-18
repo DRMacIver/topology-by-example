@@ -266,7 +266,8 @@ theorem principal_apply (t s : T) : (principal t).val s = true ↔ s ≤ t := by
 /-- Evaluating `strictPrincipal t` at `s`. -/
 theorem strictPrincipal_apply (t s : T) : (strictPrincipal t).val s = true ↔ s ≤ t ∧ s ≠ t := by
   classical
-  simp [strictPrincipal]
+  simp only [strictPrincipal, ne_eq, Bool.decide_and, decide_not, Bool.and_eq_true,
+      decide_eq_true_eq, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not]
 
 /-- `principal t` and `strictPrincipal t` agree at every coordinate `u ≠ t`. -/
 theorem principal_eq_strictPrincipal_of_ne {t u : T} (hu : u ≠ t) :
@@ -367,14 +368,14 @@ private theorem isolated {b : Space} (hb : b ∉ range path) : IsOpen ({b} : Set
   · have he : {blank} = cyl blank {base} := by
       ext x
       exact ⟨fun h ↦ by rw [mem_singleton_iff.mp h]; exact fun _ _ ↦ rfl,
-        fun h ↦ blank_eq (Bool.eq_false_iff.mp (h base (by simp)))⟩
+        fun h ↦ blank_eq (Bool.eq_false_iff.mp (h base (by simp only [Finset.mem_singleton])))⟩
     rw [he]
     exact isOpen_cyl _ _
   · have he : {principal t} = cyl (principal t) {t, leftChild t, rightChild t} := by
       ext x
       refine ⟨fun h ↦ by rw [mem_singleton_iff.mp h]; exact fun _ _ ↦ rfl, fun h ↦ ?_⟩
       apply top_eq
-      · rw [h t (by simp), principal_apply]
+      · rw [h t (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or]), principal_apply]
       · rw [h _ (by simp), ne_eq, principal_apply]; exact (lt_leftChild t).not_ge
       · rw [h _ (by simp), ne_eq, principal_apply]; exact (lt_rightChild t).not_ge
     rw [he]
@@ -588,10 +589,13 @@ def vertex (b : Space) : Tree :=
     · by_cases hs : b.val s = true
       · by_cases ht : b.val t = true
         · exact Or.inr (Or.inr (b.property.1 s t hs ht))
-        · simp [ht]
-      · simp [hs]
+        · simp only [ite_eq_right_iff, one_ne_zero, imp_false, Bool.not_eq_true, ht,
+            Bool.false_eq_true, ↓reduceIte, true_or, or_true]
+      · simp only [hs, Bool.false_eq_true, ↓reduceIte, ite_eq_right_iff, one_ne_zero, imp_false,
+          Bool.not_eq_true, true_or]
     · by_cases ht : b.val t = true
-      · simp [b.property.2 s t ht h.le]
+      · simp only [ite_eq_right_iff, one_ne_zero, imp_false, Bool.not_eq_true,
+          b.property.2 s t ht h.le, ↓reduceIte, or_true]
       · simp [ht]⟩
 
 theorem vertex_emb : IsClosedEmbedding vertex := by
@@ -636,7 +640,8 @@ def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree :=
 theorem edge_cont (t : T) : Continuous (edge t) := by
   refine Continuous.subtype_mk (continuous_pi fun s ↦ ?_) _
   by_cases h : s = t
-  · simpa [h] using (continuous_subtypeVal : Continuous (@Subtype.val ℝ (· ∈ Icc 0 1)))
+  · simpa only [h,
+      ↓reduceIte] using (continuous_subtypeVal : Continuous (@Subtype.val ℝ (· ∈ Icc 0 1)))
   · simp only [h, ↓reduceIte, continuous_const]
 
 private abbrev I := Set.Icc (0 : ℝ) 1
@@ -651,7 +656,8 @@ private theorem edge_zero (t : T) : edge t 0 = vertex (strictPrincipal t) := by
   ext s
   by_cases h : s = t
   · subst s
-    simp [edge_self, vertex, strictPrincipal_apply]
+    simp only [edge_self, Icc.coe_zero, vertex, strictPrincipal_apply, ne_eq, Std.le_refl,
+        not_true_eq_false, and_false, ↓reduceIte]
   · rw [edge_other h]
     simp only [vertex, principal_eq_strictPrincipal_of_ne h]
 
@@ -677,7 +683,8 @@ private theorem on_arc {x : Tree} {t : T} (h : x ∈ arc t) :
     rw [edge_self]
   rw [edge_other he]
   by_cases hs : s ≤ t
-  · simp [vertex, principal_apply, hs, (x.property.2.2 s t (lt_of_le_of_ne hs he)).resolve_left h.1]
+  · simp only [(x.property.2.2 s t (lt_of_le_of_ne hs he)).resolve_left h.1, vertex,
+      principal_apply, hs, ↓reduceIte]
   · have hz : x.val s = 0 := by
       by_contra hn
       have hts := (((x.property.2.1 s t).resolve_left hn).resolve_left h.1).resolve_left hs
@@ -1259,7 +1266,7 @@ private theorem sup_extend {f : ℕ → ℕ → ℝ} (hb : ∀ j n, f j n ∈ Ic
       ⟨1, forall_mem_range.mpr fun i ↦ (hb i n).2⟩) j
   obtain ⟨g, hg, he⟩ := extend_slow (slow_sup hb hs hu) fun n ↦
     ⟨(hb 0 n).1.trans (hle 0 n), ciSup_le fun j ↦ (hb j n).2⟩
-  exact ⟨g, hg, fun j n ↦ by rw [he]; exact hle j n, fun n hn ↦ by simp [he, hn]⟩
+  exact ⟨g, hg, fun j n ↦ by rw [he]; exact hle j n, fun n hn ↦ by simp only [he, hn, ciSup_const]⟩
 
 private def tent (a : ℕ → ℕ) (j n : ℕ) : ℝ :=
   max 0 (1 - |(n : ℝ) - a ((2 * j) ^ 2)| / (j + 1))
@@ -1294,12 +1301,12 @@ private theorem no_increasing {a : ℕ → ℕ} (ha : StrictMono a) {x : Space}
     intro ε hε
     filter_upwards [eventually_ge_atTop (j + 1 + a ((2 * j) ^ 2))] with n hn
     rw [tent_zero (.inl (Nat.le_succ_of_le hn)), tent_zero (.inl hn)]
-    simpa
+    simpa only [sub_self, abs_zero]
   obtain ⟨g, hg, hle, hz⟩ := sup_extend hb hs (tent_step a)
   have h := (hg.tendsto x).comp ht
   have he : 1 ≤ g x := by
     apply ge_of_tendsto (h.comp (tendsto_atTop_mono (f := id)
-      (g := fun j : ℕ ↦ (2 * j) ^ 2) (fun j ↦ by dsimp; nlinarith) tendsto_id))
+      (g := fun j : ℕ ↦ (2 * j) ^ 2) (fun j ↦ by dsimp only [id_eq]; nlinarith) tendsto_id))
     exact Eventually.of_forall fun j ↦ by
       have hj := hle j (a ((2 * j) ^ 2))
       unfold tent at hj
@@ -1307,14 +1314,14 @@ private theorem no_increasing {a : ℕ → ℕ} (ha : StrictMono a) {x : Space}
       exact hj
   have ho : g x = 0 := by
     apply tendsto_nhds_unique (h.comp (tendsto_atTop_mono (f := id)
-      (g := fun i : ℕ ↦ (2 * i + 1) ^ 2) (fun i ↦ by dsimp; nlinarith) tendsto_id))
+      (g := fun i : ℕ ↦ (2 * i + 1) ^ 2) (fun i ↦ by dsimp only [id_eq]; nlinarith) tendsto_id))
     apply tendsto_const_nhds.congr'
     refine Eventually.of_forall fun i ↦ (hz _ fun j ↦ tent_zero ?_).symm
     rcases le_or_gt j i with hji | hji
     · left
-      exact (ha.add_le_nat _ _).trans (ha.monotone (by dsimp; nlinarith))
+      exact (ha.add_le_nat _ _).trans (ha.monotone (by dsimp only; nlinarith))
     · right
-      exact (ha.add_le_nat _ _).trans (ha.monotone (by dsimp; nlinarith))
+      exact (ha.add_le_nat _ _).trans (ha.monotone (by dsimp only; nlinarith))
   linarith
 
 private theorem separate_sequence {x : ℕ → Space} {p : Space} (hi : Injective x)
@@ -1397,7 +1404,7 @@ private theorem no_remainder {x : ℕ → Space} {p : Space} (hi : Injective x)
   have h := (hg.tendsto p).comp ht
   have h1 : 1 ≤ g p := by
     apply ge_of_tendsto (h.comp (tendsto_atTop_mono (f := id)
-      (g := fun j : ℕ ↦ 2 * j) (fun j ↦ by dsimp; omega) tendsto_id))
+      (g := fun j : ℕ ↦ 2 * j) (fun j ↦ by dsimp only [id_eq]; omega) tendsto_id))
     refine Eventually.of_forall fun j ↦ ?_
     obtain ⟨N, hN⟩ := eventually_atTop.mp (heq j)
     have hcl := ((finite_Iio N).image ray).isClosed.isOpen_compl.inter_closure
@@ -1412,7 +1419,7 @@ private theorem no_remainder {x : ℕ → Space} {p : Space} (hi : Injective x)
     rwa [show b j (x (2 * j)) = 1 from hb1 j (mem_singleton _)] at hval
   have h0 : g p = 0 := by
     apply tendsto_nhds_unique (h.comp (tendsto_atTop_mono (f := id)
-      (g := fun j : ℕ ↦ 2 * j + 1) (fun j ↦ by dsimp; omega) tendsto_id))
+      (g := fun j : ℕ ↦ 2 * j + 1) (fun j ↦ by dsimp only [id_eq]; omega) tendsto_id))
     apply tendsto_const_nhds.congr'
     refine Eventually.of_forall fun j ↦ Eq.symm ?_
     have hcl := (isOpen_lt hu (continuous_const (y := 0))).inter_closure
@@ -1432,7 +1439,7 @@ theorem no_sequence : ¬ HasNontrivialConvergentSequence Space := by
     choose a ha using hmem
     have hia : Injective a := fun i j hij ↦ hφ.injective (hi (by rw [← ha, ← ha, hij]))
     obtain ⟨ψ, hψ, hm⟩ := strictMono_subseq_of_tendsto_atTop
-      (show Tendsto a atTop atTop by simpa [Nat.cofinite_eq_atTop] using hia.tendsto_cofinite)
+      (show Tendsto a atTop atTop by simpa only [Nat.cofinite_eq_atTop] using hia.tendsto_cofinite)
     apply no_increasing hm (x := p)
     exact ((ht.comp hφ.tendsto_atTop).comp hψ.tendsto_atTop).congr'
       (Eventually.of_forall fun i ↦ (ha (ψ i)).symm)
@@ -1465,7 +1472,8 @@ theorem not_zeroDimensional : ¬ ZeroDimensionalSpace Space := by
   | succ n hn ih =>
     by_contra hout
     have he := hN n (hM.trans hn)
-    simp [ih, hout] at he
+    simp only [comp_apply, hout, not_false_eq_true, indicator_of_notMem, ih, indicator_of_mem,
+        zero_sub, abs_neg, abs_one, lt_self_iff_false] at he
 
 open FrontierMined
 
@@ -1520,7 +1528,8 @@ public theorem branch_reduction {hs : Bool} (h : BranchModel hs) :
   obtain ⟨hp, X, t, hc, ht, hi, ⟨e⟩, hz, hs, hct, hn, hh⟩ := h
   have hcard : CardinalityAtMostContinuum X := by
     apply (Cardinal.mk_le_of_injective e.injective).trans
-    simpa [mk_arrow, OmegaOne] using hp.le
+    simpa only [OmegaOne, mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const,
+        lift_eq_id, id_eq, mk_toType, Ordinal.card_omega] using hp.le
   have hns : ¬ SeqCompactSpace X := fun _ ↦
     hn (seqCompact_infinite_hasNontrivialConvergentSequence (not_finite_iff_infinite.mpr hi))
   exact ⟨⟨X, t, hc, ht, hcard, hct, hns, hz, hs⟩, ⟨X, t, hc, ht, hcard, hct, hns⟩,
@@ -1702,7 +1711,7 @@ private theorem sample (he : CompactExpansion X) {F : Set X} (hc : IsClosed F)
     obtain ⟨U, ho, hu⟩ := hd.isInducing.isOpen_iff.mp (isOpen_discrete ({i} : Set ℕ))
     refine ⟨U, ho, show i ∈ d ⁻¹' U from hu.symm ▸ mem_singleton i, fun j hj ↦ ?_⟩
     exact show j ∈ ({i} : Set ℕ) from hu ▸ (show j ∈ d ⁻¹' U from hj)
-  obtain ⟨V, hv, hk⟩ := he (by simp) d hd'
+  obtain ⟨V, hv, hk⟩ := he (by simp only [mk_eq_aleph0, aleph0_le_aleph]) d hd'
   choose a ha using fun i ↦ mem_closure_iff.mp (hs (e i).property) (V i) (hv i).1 (hv i).2
   refine ⟨range a, range_subset_iff.mpr fun i ↦ (ha i).2, countable_range a, ?_⟩
   by_contra hn
@@ -1883,7 +1892,7 @@ theorem radial_of_expansion (he : CompactExpansion X) (hl : CountableSampleLimit
   let e : I ≃ s := Classical.choice (Cardinal.eq.mp hi)
   have small (i : I) : #(Iic i) < #s := by
     have hio : #(Iio i) < #s := by simpa [I] using mk_Iio_lt i (by simp [I])
-    rw [show Iic i = insert i (Iio i) by ext; simp [le_iff_eq_or_lt]]
+    rw [show Iic i = insert i (Iio i) by ext; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]]
     exact mk_insert_le.trans_lt (add_lt_of_lt hinf.le hio (one_lt_aleph0.trans hinf))
   let L (i : I) := ⋃₀ ((fun j ↦ (e j).val) '' Iic i)
   have hL (i : I) : x ∉ closure (L i) := by
@@ -1901,7 +1910,7 @@ theorem radial_of_expansion (he : CompactExpansion X) (hl : CountableSampleLimit
       (isClosed_iInter hcc)) (inter_subset_left (t := ⋂ i, C i)) hin
     have hd' (z : D) : ∃ i, z.val ∈ (e i).val := by
       obtain ⟨a, ha, hz⟩ := mem_sUnion.mp (hd z.property)
-      exact ⟨e.symm ⟨a, ha⟩, by simpa using hz⟩
+      exact ⟨e.symm ⟨a, ha⟩, by simpa only [Equiv.apply_symm_apply] using hz⟩
     choose f hf using hd'
     by_cases hbd : BddAbove (range f)
     · obtain ⟨i, hi⟩ := hbd
@@ -1918,7 +1927,7 @@ theorem radial_of_expansion (he : CompactExpansion X) (hl : CountableSampleLimit
     obtain ⟨i, hi⟩ := e.surjective ⟨a, ha⟩
     obtain ⟨_, ⟨w, rfl⟩, hw⟩ := not_bddAbove_iff.mp hbd i
     exact mem_iUnion.mpr ⟨w, subset_closure (mem_sUnion.mpr
-      ⟨_, mem_image_of_mem _ (show i ∈ Iic (f w) from hw.le), by simpa [hi] using ha'⟩)⟩
+      ⟨_, mem_image_of_mem _ (show i ∈ Iic (f w) from hw.le), by simpa only [hi] using ha'⟩)⟩
   obtain ⟨T, ht, htc, hts⟩ := exists_mem_nhds_isClosed_subset
     (show (F \ {x})ᶜ ∈ 𝓝 x from hfin.sdiff.isClosed.isOpen_compl.mem_nhds (by simp))
   let W (i : I) := C i ∩ T

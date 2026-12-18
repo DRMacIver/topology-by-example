@@ -2,7 +2,7 @@ id: TBE-J-00033
 slug: undetermined-point-picking-games
 title: "Undetermined Point-Picking Games $G_1(\\mathcal{D}, \\mathcal{D})$ in $\\mathsf{ZFC}$"
 short_title: "Undetermined point-picking games in ZFC"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Selection Principles & Games"
 models:
@@ -10,7 +10,7 @@ models:
   - "GPT-6"
   - "Claude Fable 5.2"
   - "Claude Opus"
-byline: "Gemini 4 Neon, original game-undeterminacy proof by GPT-6, contributed by Evgenii Pavlov (building on the formalisation of Dow's space by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman)"
+byline: "Written by Gemini 4 Neon, based on original game-undeterminacy proof by GPT-6"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -73,6 +73,10 @@ novelty_note: >-
   on any other regular $T_1$ crowded space in $\mathsf{ZFC}$; as always, no
   priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00033-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

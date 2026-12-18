@@ -138,7 +138,8 @@ namespace Basic
 
 /-- A natural number is zero on the unit circle `ℝ/ℤ`. -/
 theorem natCast_coe (n : ℕ) : ((n : ℝ) : UnitAddCircle) = 0 := by
-  have : ((n : ℝ) : UnitAddCircle) = ((n • (1 : ℝ) : ℝ) : UnitAddCircle) := by simp
+  have : ((n : ℝ) : UnitAddCircle) = ((n • (1 : ℝ) : ℝ) : UnitAddCircle) := by simp only [
+      nsmul_eq_mul, mul_one]
   rw [this, AddCircle.coe_nsmul, AddCircle.coe_period, smul_zero]
 
 /-- The real number `1` is zero on the unit circle `ℝ/ℤ`. -/
@@ -153,7 +154,7 @@ theorem outer_mem {φ : ℝ} (h : 1 ≤ φ) : outer φ ∈ XSet := by
   have hφ : 0 < φ := by linarith
   refine Or.inl (Or.inr (Or.inl ⟨show 0 < 1 / φ by positivity, ?_, Or.inl ?_⟩))
   · simp only [outer]; exact (div_le_one hφ).2 h
-  · simp [outer]
+  · simp only [outer, one_div, div_inv_eq_mul, one_mul]
 
 /-- The inner spiral lies in `X`. -/
 theorem inner_mem {φ : ℝ} (h : 1 ≤ φ) : inner φ ∈ XSet := by
@@ -163,7 +164,7 @@ theorem inner_mem {φ : ℝ} (h : 1 ≤ φ) : inner φ ∈ XSet := by
     exact neg_le_neg ((div_le_one hφ).2 h)
   · change -1 / φ < 0
     rw [neg_div, neg_neg_iff_pos]; positivity
-  · simp [inner, neg_div]
+  · simp only [inner, neg_div, one_div, inv_neg, inv_inv, neg_neg]
 
 /-- The limit circle `R = {s = 0}` lies in `X`. -/
 theorem circ_zero_mem (φ : ℝ) : circ 0 φ ∈ XSet := Or.inl (Or.inl rfl)
@@ -173,7 +174,7 @@ theorem circ_inv_nat_mem {n : ℕ} (hn : 1 ≤ n) (φ : ℝ) : circ (1 / n) φ �
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have h0 : (0 : ℝ) < n := by linarith
   refine Or.inl (Or.inr (Or.inl ⟨show (0 : ℝ) < 1 / n by positivity, ?_,
-    Or.inr ⟨n, by simp [circ]⟩⟩))
+    Or.inr ⟨n, by simp only [circ, one_div, div_inv_eq_mul, one_mul]⟩⟩))
   simp only [circ]; exact (div_le_one h0).2 hn'
 
 /-- The joining segment `Λ` lies in `X`. -/
@@ -181,7 +182,7 @@ theorem lam_mem {s : ℝ} (h1 : 1 ≤ s) (h3 : s ≤ 3) : ((0 : UnitAddCircle), 
   Or.inr (Or.inl ⟨rfl, h1, h3⟩)
 
 /-- `τ` is an involution. -/
-theorem tau_tau (p : E) : tau (tau p) = p := by simp [tau]
+theorem tau_tau (p : E) : tau (tau p) = p := by simp only [tau, sub_sub_cancel, Prod.mk.eta]
 
 /-- `τ` maps `X` into itself. -/
 theorem tau_mem {p : E} (hp : p ∈ XSet) : tau p ∈ XSet := by
@@ -218,7 +219,7 @@ def tauX : X ≃ᵢ X where
 /-- The first copy lies in the band `|s| ≤ 1`. -/
 theorem abs_sc_le_of_inY {p : E} (h : InY p) : |p.2| ≤ 1 := by
   rcases h with h | ⟨h0, h1, -⟩ | ⟨h0, h1, -⟩
-  · simp [h]
+  · simp only [h, abs_zero, zero_le_one]
   · rw [abs_of_pos h0]; exact h1
   · rw [abs_of_neg h1]; linarith
 
@@ -273,7 +274,9 @@ theorem setOf_inY_eq : {p : E | InY p} = {p : E | |p.2| ≤ 1} \ YGap := by
       refine Or.inr (Or.inr ⟨by linarith, hs, ?_⟩)
       by_contra h
       exact h2 (Or.inr ⟨hs, h⟩)
-  · simp
+  · simp only [lt_self_iff_false, zero_le_one, div_zero, QuotientAddGroup.mk_zero, true_and,
+      false_and, Left.neg_nonpos_iff, and_false, or_self, or_false, abs_zero, ne_eq, mem_range,
+      Nat.cast_eq_zero, exists_eq, not_true_eq_false, and_self, not_false_eq_true]
   · rw [abs_of_pos hs]
     constructor
     · rintro (h | ⟨-, h1, h2⟩ | ⟨-, h, -⟩)
@@ -337,12 +340,12 @@ namespace Basic
 
 /-- Shifting the outer spiral parameter by a whole number of turns. -/
 theorem outer_eq_add_nat (t : ℝ) (m : ℕ) : outer (t + m) = ((t : UnitAddCircle), 1 / (t + m)) := by
-  simp [outer, natCast_coe]
+  simp only [outer, QuotientAddGroup.mk_add, natCast_coe, add_zero, one_div]
 
 /-- Shifting the inner spiral parameter by a whole number of turns. -/
 theorem inner_eq_add_nat (t : ℝ) (m : ℕ) :
     inner (t + m) = ((t : UnitAddCircle), -(1 / (t + m))) := by
-  simp [inner, natCast_coe, neg_div]
+  simp only [inner, QuotientAddGroup.mk_add, natCast_coe, add_zero, neg_div, one_div]
 
 /-- `t + m → ∞` as `m → ∞`. -/
 theorem tendsto_add_nat (t : ℝ) : Tendsto (fun m : ℕ => t + (m : ℝ)) atTop atTop :=
@@ -401,7 +404,8 @@ def coreSet : Set E := (outer '' Ici 1 ∪ range (circ 0)) ∪ (inner '' Ici 1 �
 def halfSet : Set E := ⋃ m : ℕ, coreSet ∪ range (circ (1 / ((m : ℝ) + 1)))
 
 /-- The outer spiral starts at `q_1 = (0, 1)`. -/
-theorem outer_one : outer 1 = ((0 : UnitAddCircle), 1) := by simp [outer, one_coe]
+theorem outer_one : outer 1 = ((0 : UnitAddCircle), 1) := by simp only [outer, one_coe, ne_eq,
+    one_ne_zero, not_false_eq_true, div_self]
 
 /-- The spirals, `R` and `Λ` form a connected set. -/
 theorem isPreconnected_coreSet : IsPreconnected coreSet := by
@@ -433,11 +437,11 @@ theorem isPreconnected_halfSet : IsPreconnected halfSet := by
   refine isPreconnected_coreSet.union (outer ((m : ℝ) + 1)) ?_ ⟨(m : ℝ) + 1, ?_⟩
     (isPreconnected_range ((AddCircle.continuous_mk' 1).prodMk continuous_const))
   · exact Or.inl (Or.inl (Or.inl ⟨(m : ℝ) + 1, by simp, rfl⟩))
-  · simp [circ, outer]
+  · simp only [circ, AddSubgroup.mem_zmultiples, QuotientAddGroup.mk_add_of_mem, one_div, outer]
 
 /-- `τ q_1 = (0, 3)`. -/
 theorem tau_one : tau ((0 : UnitAddCircle), 1) = ((0 : UnitAddCircle), 3) := by
-  simp [tau]; norm_num
+  simp only [tau, Prod.mk.injEq, true_and]; norm_num
 
 /-- The first copy with `Λ`, together with its mirror image, is connected. -/
 theorem isPreconnected_halfSet_union : IsPreconnected (halfSet ∪ tau '' halfSet) := by
@@ -458,7 +462,7 @@ theorem halfSet_subset_XSet : halfSet ⊆ XSet := by
   · exact circ_zero_mem φ
   · exact lam_mem h1 h3
   · have := circ_inv_nat_mem (n := m + 1) (by omega) φ
-    simpa using this
+    simpa only [one_div, Nat.cast_add, Nat.cast_one] using this
 
 /-- Every point of the first copy lies in `halfSet`. -/
 theorem mem_halfSet_of_inY {p : E} (h : InY p) : p ∈ halfSet := by
@@ -477,7 +481,7 @@ theorem mem_halfSet_of_inY {p : E} (h : InY p) : p ∈ halfSet := by
       rintro rfl; norm_num at hn1)
     refine mem_iUnion.2 ⟨k, Or.inr ⟨φ, ?_⟩⟩
     have : s = 1 / ((k : ℝ) + 1) := by rw [← Nat.cast_succ, ← hn, one_div_one_div]
-    simp [circ, this]
+    simp only [circ, one_div, this]
   · dsimp only at hs h1 h
     refine coreSet_subset_halfSet (Or.inl (Or.inr (Or.inl ⟨-1 / s, ?_, ?_⟩)))
     · rw [mem_Ici, le_div_iff_of_neg hs]; linarith
@@ -590,12 +594,12 @@ lemma continuous_ang : Continuous ang := continuous_fst.comp continuous_subtypeV
 
 /-- Adding an integer does not change a point of the circle. -/
 lemma coe_add_int (t : ℝ) (k : ℤ) : ((t + k : ℝ) : UnitAddCircle) = t := by
-  simp
+  simp only [AddSubgroup.intCast_mem_zmultiples_one, QuotientAddGroup.mk_add_of_mem]
 
 /-- The distance on the circle is at most the distance of any lifts. -/
 lemma dist_coe_le (a b : ℝ) : dist (a : UnitAddCircle) (b : UnitAddCircle) ≤ |a - b| := by
   rw [dist_eq_norm, ← AddCircle.coe_sub, UnitAddCircle.norm_eq]
-  simpa using round_le (a - b) 0
+  simpa only [Int.cast_zero, sub_zero] using round_le (a - b) 0
 
 /-- Two points of the circle at distance `< δ` have lifts differing by an integer up to `δ`. -/
 lemma exists_int_of_dist_lt {a b δ : ℝ} (h : dist (a : UnitAddCircle) (b : UnitAddCircle) < δ) :
@@ -848,7 +852,7 @@ theorem le_one_of_inY {p : E} (h : InY p) : p.2 ≤ 1 := by
 /-- On the unit circle, the distance of two angles is at most the distance of their lifts. -/
 theorem dist_coe_le (a b : ℝ) : dist (a : UnitAddCircle) (b : UnitAddCircle) ≤ |a - b| := by
   rw [dist_eq_norm, ← AddCircle.coe_sub, UnitAddCircle.norm_eq]
-  simpa using round_le (a - b) 0
+  simpa only [Int.cast_zero, sub_zero] using round_le (a - b) 0
 
 /-- Every angle has a lift whose distance from a given real number is the distance of the
 angles. -/
@@ -857,7 +861,7 @@ theorem exists_lift (θ : UnitAddCircle) (a : ℝ) :
   obtain ⟨u, hu⟩ := QuotientAddGroup.mk_surjective (θ - (a : UnitAddCircle))
   have hu' : (u : UnitAddCircle) = θ - (a : UnitAddCircle) := hu
   have h0 : (((round u : ℤ) : ℝ) : UnitAddCircle) = 0 :=
-    (AddCircle.coe_eq_zero_iff 1).2 ⟨round u, by simp⟩
+    (AddCircle.coe_eq_zero_iff 1).2 ⟨round u, by simp only [zsmul_eq_mul, mul_one]⟩
   refine ⟨a + (u - round u), ?_, ?_⟩
   · rw [AddCircle.coe_add, AddCircle.coe_sub, h0, sub_zero, hu', add_sub_cancel]
   · rw [dist_eq_norm, ← hu', UnitAddCircle.norm_eq, add_sub_cancel_left]
@@ -895,7 +899,7 @@ theorem outer_mem {φ : ℝ} (h : φ ∈ Ici (1 : ℝ)) : outer φ ∈ XSet := b
   · simp only [outer]
     rw [div_le_one (by linarith)]
     exact h1
-  · simp [outer]
+  · simp only [outer, one_div, div_inv_eq_mul, one_mul]
 
 /-- Points of the inner spiral lie in `X`. -/
 theorem inner_mem {φ : ℝ} (h : φ ∈ Ici (1 : ℝ)) : inner φ ∈ XSet := by
@@ -1052,7 +1056,7 @@ theorem kind_circ {x : X} (h0 : 0 < sc x) (h1 : sc x ≤ 1) {ε : ℝ} (hε : 0 
       exact nat_eq_of_abs_lt this
     have hsy : sc y = sc x := by
       have h' : 1 / sc y = 1 / sc x := by rw [hm, hn, hmn]
-      simpa using h'
+      simpa only [one_div, inv_inj] using h'
     obtain ⟨t, ht, htd⟩ := exists_lift (ang y) tx
     refine hP t (mem_univ _) ?_ y (Prod.ext ht.symm hsy)
     rw [htd, htx', dist_comm]
@@ -1249,7 +1253,8 @@ lemma isClosed_angle_eq {U : Set ℝ} (hU : IsOpen U) {f : ℝ → ℝ} (hf : Co
   rw [← isOpen_compl_iff]
   convert ho using 1
   ext q
-  simp [Set.diagonal]
+  simp only [mem_compl_iff, mem_ofPred_eq, not_or, not_not, diagonal, preimage_compl,
+      preimage_ofPred_eq, mem_inter_iff, mem_preimage]
 
 /-- The closed tail of the spiral `φ ↦ (φ, c/φ)` from `φ₀`. -/
 def tail (c φ₀ : ℝ) : Set E := closure (spiral c '' Ici φ₀)
@@ -1282,7 +1287,7 @@ lemma tail_one_subset {φ₀ : ℝ} (h : 1 ≤ φ₀) : tail 1 φ₀ ⊆ XSet :=
       (continuousOn_const.div continuousOn_id fun _ hs => ne_of_gt hs))
     rintro _ ⟨φ, hφ, rfl⟩
     right
-    simp [spiral]
+    simp only [spiral, one_div, div_inv_eq_mul, one_mul]
   have hS : tail 1 φ₀ ⊆ {q : E | 0 ≤ q.2} := by
     refine closure_minimal ?_ (isClosed_le continuous_const continuous_snd)
     rintro _ ⟨φ, hφ, rfl⟩
@@ -1613,7 +1618,7 @@ lemma caseC {K : Set X} {a b : ℝ} (hba : b - a < 1)
   refine ⟨δ, hδ0, fun y hy => ?_⟩
   have hsy : |y.val.2| < δ := by
     have h1 := abs_sc_sub_le_dist x y
-    have h2 : sc x = 0 := by simp [sc, hxt]
+    have h2 : sc x = 0 := by simp only [sc, hxt]
     rw [h2, zero_sub, abs_neg] at h1
     exact lt_of_le_of_lt h1 hy
   have hang : dist y.val.1 (t₀ : UnitAddCircle) < δ := by
@@ -1802,12 +1807,12 @@ theorem coe_add_nat (x : ℝ) (n : ℕ) : ((x + n : ℝ) : UnitAddCircle) = x :=
   rw [AddCircle.coe_add]
   simp only [add_eq_left]
   rw [AddCircle.coe_eq_zero_iff]
-  exact ⟨n, by simp⟩
+  exact ⟨n, by simp only [zsmul_eq_mul, Int.cast_natCast, mul_one]⟩
 
 /-- The circle distance is at most the real distance. -/
 theorem dist_coe_le (x y : ℝ) : dist (x : UnitAddCircle) (y : UnitAddCircle) ≤ |x - y| := by
   rw [dist_eq_norm, ← AddCircle.coe_sub, UnitAddCircle.norm_eq]
-  simpa using round_le (x - y) 0
+  simpa only [Int.cast_zero, sub_zero] using round_le (x - y) 0
 
 /-! ### Points of `X` with `s < 0` -/
 
@@ -1830,7 +1835,7 @@ theorem ang_eq_of_sc_neg {p : X} (hp : p.val.2 < 0) :
 
 /-- `τ` is an involution. -/
 theorem tau_tau (p : E) : tau (tau p) = p := by
-  simp [tau]
+  simp only [tau, sub_sub_cancel, Prod.mk.eta]
 
 /-- `τ` maps `X` to itself. -/
 theorem tau_mem {p : E} (hp : p ∈ XSet) : tau p ∈ XSet := by
@@ -1891,7 +1896,7 @@ theorem outer_mem' {φ : ℝ} (hφ : 1 ≤ φ) : outer φ ∈ XSet := by
   refine ⟨by simp only [outer]; positivity, ?_, Or.inl ?_⟩
   · simp only [outer]
     rw [div_le_one h0]; exact hφ
-  · simp [outer]
+  · simp only [outer, one_div, div_inv_eq_mul, one_mul]
 
 /-- The inner spiral (from `φ = 1` on) lies in `X`. -/
 theorem inner_mem' {φ : ℝ} (hφ : 1 ≤ φ) : inner φ ∈ XSet := by
@@ -1991,8 +1996,10 @@ theorem aPt_zero (n : ℕ) : aPt n 0 = bPt n 0 := by
   · simp only [aPt, bPt, outer, circ, Set.Icc.coe_zero, add_zero]
     have := coe_add_nat 0 (n + 1)
     push_cast at this
-    simpa using this
-  · simp [aPt, bPt, outer, circ]
+    simpa only [AddSubgroup.mem_zmultiples, QuotientAddGroup.mk_add_of_mem,
+        QuotientAddGroup.mk_zero, QuotientAddGroup.eq_zero_iff, zero_add] using this
+  · simp only [aPt, outer, Icc.coe_zero, add_zero, AddSubgroup.mem_zmultiples,
+      QuotientAddGroup.mk_add_of_mem, one_div, bPt, circ, QuotientAddGroup.mk_zero]
 
 /-- `A_{n+1}` and `B_{n+2}` meet at `t = 1`. -/
 theorem aPt_one (n : ℕ) : aPt n 1 = bPt (n + 1) 1 := by
@@ -2018,8 +2025,11 @@ theorem isConnected_chain : IsConnected chain := by
 /-- The chain meets `Λ × {0}` at `(q_1, 0)`. -/
 theorem bPt_zero_zero : bPt 0 0 = lPt 1 := by
   refine Prod.ext (Subtype.ext (Prod.ext ?_ ?_)) rfl
-  · simp [bPt, lPt, circ]
-  · simp [bPt, lPt, circ, projIcc]
+  · simp only [bPt, circ, Icc.coe_zero, QuotientAddGroup.mk_zero, CharP.cast_eq_zero, zero_add,
+      ne_eq, one_ne_zero, not_false_eq_true, div_self, lPt, projIcc_left]
+  · simp only [bPt, circ, Icc.coe_zero, QuotientAddGroup.mk_zero, CharP.cast_eq_zero, zero_add,
+      ne_eq, one_ne_zero, not_false_eq_true, div_self, lPt, projIcc, Nat.one_le_ofNat,
+      inf_of_le_right, max_self]
 
 /-- The union of the chain, the segment and the mirrored chain is connected. -/
 theorem isConnected_Gset : IsConnected Gset := by
@@ -2031,7 +2041,9 @@ theorem isConnected_Gset : IsConnected Gset := by
   · right
     refine ⟨3, ?_⟩
     refine Prod.ext (Subtype.ext (Prod.ext ?_ ?_)) rfl
-    · simp [bPt, lPt, circ, tauXf, tau]
+    · simp only [lPt, projIcc_right, bPt, circ, Icc.coe_zero, QuotientAddGroup.mk_zero,
+        CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true, div_self, tauP_apply,
+        tauXf, tau]
     · simp [bPt, lPt, circ, tauXf, tau, projIcc]; norm_num
   · exact mem_image_of_mem _ (mem_iUnion.2 ⟨0, Or.inr (mem_range_self _)⟩)
 
@@ -2238,7 +2250,7 @@ theorem metricKelleyAt_of_isometryEquiv {α : Type*} [MetricSpace α] (e : α �
   · intro k hk
     obtain ⟨l, hl, hd⟩ := mem_thickening_iff.1 (hLK.2 ⟨k, hk, rfl⟩)
     exact mem_thickening_iff.2 ⟨e.symm l, ⟨l, hl, rfl⟩, by
-      rw [← e.dist_eq]; simpa using hd⟩
+      rw [← e.dist_eq]; simpa only [IsometryEquiv.apply_symm_apply] using hd⟩
 
 /-- Kelley's condition (metric form) at points with `s ≤ 2`. -/
 theorem metricKelleyAt_of_sc_le_two {K : Set X} (hKc : IsClosed K) (hK : IsConnected K)

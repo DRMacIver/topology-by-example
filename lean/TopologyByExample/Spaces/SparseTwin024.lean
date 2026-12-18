@@ -71,12 +71,12 @@ complement. -/
 @[instance_reducible]
 def coTop : TopologicalSpace ℚ where
   IsOpen := IsCoOpen
-  isOpen_univ := Or.inr ⟨isOpen_univ, by simp⟩
+  isOpen_univ := Or.inr ⟨isOpen_univ, by simp only [compl_univ, finite_empty, Finite.isCompact]⟩
   isOpen_inter U V hU hV := by
     rcases hU with hU | hU
-    · exact Or.inl (by simp [hU])
+    · exact Or.inl (by simp only [hU, empty_subset, inf_of_le_left])
     rcases hV with hV | hV
-    · exact Or.inl (by simp [hV])
+    · exact Or.inl (by simp only [hV, empty_subset, inf_of_le_right])
     exact Or.inr ⟨hU.1.inter hV.1, by rw [compl_inter]; exact hU.2.union hV.2⟩
   isOpen_sUnion := isCoOpen_sUnion
 
@@ -104,7 +104,7 @@ theorem isOpen_usual {U : Set CQ} (hU : IsOpen U) : IsOpen (toCQ ⁻¹' U) := by
 /-- Preimages under homeomorphisms of the rationals preserve `IsCoOpen`. -/
 theorem isCoOpen_preimage (h : ℚ ≃ₜ ℚ) {W : Set ℚ} (hW : IsCoOpen W) : IsCoOpen (h ⁻¹' W) := by
   rcases hW with hW | hW
-  · exact Or.inl (by simp [hW])
+  · exact Or.inl (by simp only [hW, preimage_empty])
   · refine Or.inr ⟨hW.1.preimage h.continuous, ?_⟩
     rw [← preimage_compl, h.isCompact_preimage]
     exact hW.2
@@ -117,8 +117,8 @@ theorem continuous_of_homeomorph (h : ℚ ≃ₜ ℚ) : Continuous (fun x : CQ �
 def lift (h : ℚ ≃ₜ ℚ) : CQ ≃ₜ CQ where
   toFun x := toCQ (h x.val)
   invFun x := toCQ (h.symm x.val)
-  left_inv x := by simp
-  right_inv x := by simp
+  left_inv x := by simp only [Homeomorph.symm_apply_apply]
+  right_inv x := by simp only [Homeomorph.apply_symm_apply]
   continuous_toFun := continuous_of_homeomorph h
   continuous_invFun := continuous_of_homeomorph h.symm
 
@@ -126,7 +126,7 @@ def lift (h : ℚ ≃ₜ ℚ) : CQ ≃ₜ CQ where
 theorem homogeneousSpace : HomogeneousSpace CQ :=
   ⟨fun x y ↦ ⟨lift (Homeomorph.addRight (y.val - x.val)), by
     change toCQ (x.val + (y.val - x.val)) = y
-    simp⟩⟩
+    simp only [add_sub_cancel]⟩⟩
 
 /-- The witness is compact. -/
 instance : CompactSpace CQ := by
@@ -137,7 +137,7 @@ instance : CompactSpace CQ := by
     (notMem_empty _)
   have h₀ := (hU i₀).resolve_left hne
   obtain ⟨t, ht⟩ := h₀.2.elim_finite_subcover (fun i ↦ toCQ ⁻¹' U i) (fun i ↦ isOpen_usual (hU i))
-    (fun x _ ↦ by simpa using hcov (mem_univ (toCQ x)))
+    (fun x _ ↦ by simpa only [mem_iUnion, mem_preimage] using hcov (mem_univ (toCQ x)))
   refine ⟨insert i₀ t, fun x _ ↦ ?_⟩
   by_cases hx : x.val ∈ toCQ ⁻¹' U i₀
   · exact mem_biUnion (Finset.mem_insert_self _ _) hx
@@ -149,9 +149,11 @@ theorem not_locallyCompactSpace : ¬ LocallyCompactSpace CQ := by
   intro hlc
   have hn : ({toCQ 1}ᶜ : Set CQ) ∈ 𝓝 (toCQ 0) := by
     refine IsOpen.mem_nhds (Or.inr ⟨?_, ?_⟩) (by simp)
-    · have : toCQ ⁻¹' ({toCQ 1}ᶜ : Set CQ) = {(1 : ℚ)}ᶜ := by ext; simp
+    · have : toCQ ⁻¹' ({toCQ 1}ᶜ : Set CQ) = {(1 : ℚ)}ᶜ := by ext; simp only [preimage_compl,
+        mem_compl_iff, mem_preimage, mem_singleton_iff, toCQ.injEq]
       rw [this]; exact isOpen_compl_singleton
-    · have : (toCQ ⁻¹' ({toCQ 1}ᶜ : Set CQ))ᶜ = {(1 : ℚ)} := by ext; simp
+    · have : (toCQ ⁻¹' ({toCQ 1}ᶜ : Set CQ))ᶜ = {(1 : ℚ)} := by ext; simp only [preimage_compl,
+        compl_compl, mem_preimage, mem_singleton_iff, toCQ.injEq]
       rw [this]; exact isCompact_singleton
   obtain ⟨s, hs, hsn, hsc⟩ := local_compact_nhds hn
   obtain ⟨V, hVs, hVo, hV0⟩ := mem_nhds_iff.1 hs
@@ -175,7 +177,8 @@ theorem not_locallyCompactSpace : ¬ LocallyCompactSpace CQ := by
   set C : Set ℚ := insert 1 (range fun n ↦ q (n + N))
   have hC : IsCompact C := hT.isCompact_insert_range
   have hW : IsOpen (toCQ '' C)ᶜ := by
-    have : toCQ ⁻¹' (toCQ '' C)ᶜ = Cᶜ := by ext; simp
+    have : toCQ ⁻¹' (toCQ '' C)ᶜ = Cᶜ := by ext; simp only [preimage_compl, mem_compl_iff,
+        mem_preimage, mem_image, toCQ.injEq, exists_eq_right]
     exact Or.inr ⟨this ▸ hC.isClosed.isOpen_compl, by rw [this, compl_compl]; exact hC⟩
   have hyW : y ∈ (toCQ '' C)ᶜ := by
     rintro ⟨x, (h | ⟨n, rfl⟩), rfl⟩
@@ -256,9 +259,9 @@ theorem P_disjoint_Q : Disjoint P Q := by
   simp only [Int.cast_mul, Int.cast_pow, h4, one_pow, mul_one] at h
   exact absurd h (by decide)
 
-theorem one_mem_P : (1 : ℤ) ∈ P := ⟨0, by simp⟩
+theorem one_mem_P : (1 : ℤ) ∈ P := ⟨0, by simp only [pow_zero]⟩
 
-theorem two_mem_Q : (2 : ℤ) ∈ Q := ⟨0, by simp⟩
+theorem two_mem_Q : (2 : ℤ) ∈ Q := ⟨0, by simp only [pow_zero, mul_one]⟩
 
 theorem pos_of_mem_D {x : ℤ} (hx : x ∈ D) : 0 < x := by
   obtain ⟨p, rfl⟩ := hx
@@ -325,7 +328,7 @@ theorem disjoint_a_g (k : ℤ) : Disjoint (a k) (g k) :=
 theorem finite_a_inter_g (j k : ℤ) : (a j ∩ g k).Finite := by
   by_cases h : j = k
   · subst h
-    simp [(disjoint_a_g j).inter_eq]
+    simp only [(disjoint_a_g j).inter_eq, finite_empty]
   · exact (finite_D_inter h).subset fun _ hx => ⟨P_subset_D hx.1, Q_subset_D hx.2⟩
 
 theorem infinite_a (k : ℤ) : (a k).Infinite := by
@@ -333,14 +336,14 @@ theorem infinite_a (k : ℤ) : (a k).Infinite := by
   · intro m n hmn
     exact pow_right_injective₀ (by norm_num : (0 : ℤ) < 4) (by norm_num) (by simpa using hmn)
   · intro n
-    exact ⟨n, by simp⟩
+    exact ⟨n, by simp only [add_sub_cancel_left]⟩
 
 theorem infinite_g (k : ℤ) : (g k).Infinite := by
   refine Set.infinite_of_injective_forall_mem (f := fun n : ℕ => k + 2 * (4 : ℤ) ^ n) ?_ ?_
   · intro m n hmn
     exact pow_right_injective₀ (by norm_num : (0 : ℤ) < 4) (by norm_num) (by simpa using hmn)
   · intro n
-    exact ⟨n, by simp⟩
+    exact ⟨n, by simp only [add_sub_cancel_left]⟩
 
 theorem self_not_mem_G (k : ℤ) : k ∉ G k := by
   rintro ((h | h) | h)
@@ -398,19 +401,19 @@ theorem isCl_sInter (S : Set (Set ℤ)) (hS : S ⊆ {C | IsCl C}) : IsCl (⋂₀
   · intro k hk
     refine Set.subset_sInter fun C hC => ?_
     rcases hS hC with h | h
-    · simp [h]
+    · simp only [h, subset_univ]
     · exact h.2.1 k (hk.mono (inter_subset_inter_left _ (Set.sInter_subset_of_mem hC)))
   · intro k hk
     refine Set.subset_sInter fun C hC => ?_
     rcases hS hC with h | h
-    · simp [h]
+    · simp only [h, subset_univ]
     · exact h.2.2 k (hk.mono (inter_subset_inter_left _ (Set.sInter_subset_of_mem hC)))
 
 theorem isCl_union {C E : Set ℤ} (hC : IsCl C) (hE : IsCl E) : IsCl (C ∪ E) := by
   rcases hC with rfl | hC
-  · simp [IsCl]
+  · simp only [IsCl, subset_univ, sup_of_le_left, true_or]
   rcases hE with rfl | hE
-  · simp [IsCl]
+  · simp only [IsCl, subset_univ, sup_of_le_right, true_or]
   refine Or.inr ⟨?_, ?_, ?_⟩
   · obtain ⟨F, A, B, h⟩ := hC.1
     obtain ⟨F', A', B', h'⟩ := hE.1
@@ -513,7 +516,7 @@ theorem isCompact_of_forall {S : Set Space}
   obtain ⟨p, hp⟩ : S.Nonempty := by
     by_contra h
     rw [Set.not_nonempty_iff_eq_empty] at h
-    exact hf.ne (by simpa [h] using hfS)
+    exact hf.ne (by simpa only [h, principal_empty, le_bot_iff] using hfS)
   refine ⟨p, hp, clusterPt_iff_nonempty.2 fun U hU V hV => ?_⟩
   obtain ⟨W, hWU, hWo, hpW⟩ := mem_nhds_iff.1 hU
   have hfinW : (Wᶜ ∩ S).Finite := by
@@ -610,7 +613,7 @@ def translate (s : ℤ) : Space ≃ₜ Space where
   left_inv x := show val x + s - s = val x by ring
   right_inv x := show val x - s + s = val x by ring
   continuous_toFun := continuous_add_right s
-  continuous_invFun := by simpa [sub_eq_add_neg] using continuous_add_right (-s)
+  continuous_invFun := by simpa only [sub_eq_add_neg] using continuous_add_right (-s)
 
 theorem val_translate (s : ℤ) (x : Space) : val (translate s x) = val x + s := rfl
 
@@ -674,12 +677,12 @@ def apex : Pt := ⟨0, zero_mem⟩
 
 /-- The cone is closed under nonnegative scalings. -/
 theorem smul_mem {c : ℝ} (hc : 0 ≤ c) {p : E} (hp : p ∈ K) : c • p ∈ K := by
-  refine ⟨by simpa using mul_nonneg hc hp.1, fun n ↦ ?_⟩
+  refine ⟨by simpa only [Prod.smul_fst, smul_eq_mul] using mul_nonneg hc hp.1, fun n ↦ ?_⟩
   rcases hp.2 n with h | h
   · left
-    simp [h]
+    simp only [Prod.smul_snd, Pi.smul_apply, h, smul_eq_mul, mul_zero]
   · right
-    simp [h]
+    simp only [Prod.smul_snd, Pi.smul_apply, h, smul_eq_mul, Prod.smul_fst]
 
 /-- A point of the cone is the apex exactly when its height is zero. -/
 theorem eq_apex_iff (p : Pt) : p = apex ↔ (p : E).1 = 0 := by
@@ -753,18 +756,20 @@ theorem exists_move {p q : Pt} (hp : p ≠ apex) (hq : q ≠ apex) :
   · have hlp : l * (p : E).1 = (q : E).1 := by rw [hl]; field_simp
     refine Subtype.ext (Prod.ext ?_ (funext fun n ↦ ?_))
     · change (l • (p : E)).1 = _
-      simpa using hlp
+      simpa only [Prod.smul_fst, smul_eq_mul] using hlp
     · change (bif d n then (l • (p : E)).1 - (l • (p : E)).2 n else (l • (p : E)).2 n) = _
       simp only [Prod.smul_fst, Prod.smul_snd, Pi.smul_apply, smul_eq_mul, hlp]
       by_cases hd : l * (p : E).2 n = (q : E).2 n
-      · simp [d, hd]
+      · simp only [ne_eq, decide_not, hd, decide_true, Bool.not_true, cond_eq_ite,
+          Bool.false_eq_true, ↓reduceIte, d]
       · simp only [d, ne_eq, hd, not_false_eq_true, decide_true, Bool.cond_true]
         rcases p.property.2 n with h1 | h1 <;> rcases q.property.2 n with h2 | h2 <;>
           simp only [h1, h2, mul_zero, hlp] at hd ⊢ <;> simp_all
   · refine Subtype.ext ?_
     change flip d (l • (0 : E)) = 0
     refine Prod.ext (by simp [flip]) (funext fun n ↦ ?_)
-    simp [flip]
+    simp only [flip, smul_zero, Prod.fst_zero, Prod.snd_zero, Pi.zero_apply, sub_self, cond_eq_ite,
+        ite_self]
 
 /-- Sequences with infinitely many apex and infinitely many other coordinates. -/
 def X : Set (ℕ → Pt) := {z | {n | z n = apex}.Infinite ∧ {n | z n ≠ apex}.Infinite}
@@ -793,8 +798,8 @@ theorem exists_coord {z w : ℕ → Pt} (hzw : ∀ n, z n = apex ↔ w n = apex)
 def permHomeo (π : ℕ ≃ ℕ) : (ℕ → Pt) ≃ₜ (ℕ → Pt) where
   toFun z := z ∘ π
   invFun z := z ∘ π.symm
-  left_inv z := funext fun n ↦ by simp
-  right_inv z := funext fun n ↦ by simp
+  left_inv z := funext fun n ↦ by simp only [Function.comp_apply, Equiv.apply_symm_apply]
+  right_inv z := funext fun n ↦ by simp only [Function.comp_apply, Equiv.symm_apply_apply]
   continuous_toFun := continuous_pi fun n ↦ continuous_apply (π n)
   continuous_invFun := continuous_pi fun n ↦ continuous_apply (π.symm n)
 
@@ -867,9 +872,11 @@ theorem alt_mem {p : Pt} (hp : p ≠ apex) : alt p ∈ X := by
     fun a b h ↦ by simpa using h).mono ?_,
     (infinite_range_of_injective (f := fun k : ℕ ↦ 2 * k) fun a b h ↦ by simpa using h).mono ?_⟩
   · rintro _ ⟨k, rfl⟩
-    simp [alt, Nat.add_mod]
+    simp only [alt, ite_eq_right_iff, mem_ofPred_eq, Nat.add_mod, Nat.mul_mod_right, Nat.mod_succ,
+        zero_add, one_ne_zero, IsEmpty.forall_iff]
   · rintro _ ⟨k, rfl⟩
-    simpa [alt] using hp
+    simpa only [alt, ne_eq, ite_eq_right_iff, not_imp, mem_ofPred_eq, Nat.mul_mod_right,
+        true_and] using hp
 
 /-- The base point of the space. -/
 def base : Space := ⟨alt one, alt_mem (ne_apex_of_fst rfl)⟩
@@ -1000,7 +1007,7 @@ theorem tendsto_alt : Tendsto (fun m ↦ (⟨alt (oneAt m), alt_mem (ne_apex_of_
       tendsto_pi_nhds.mpr fun k ↦ ?_⟩)
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop k] with m hm
-    simp [one, oneAt, hm.ne]
+    simp only [one, Pi.zero_apply, oneAt, hm.ne, ↓reduceIte]
   · simp only [alt, hn, ↓reduceIte, base]
     exact tendsto_const_nhds
 
@@ -1013,7 +1020,7 @@ theorem not_locallyPathConnectedSpace : ¬ LocallyPathConnectedSpace Space := by
       continuous_subtypeVal)))
   have hbW : base ∈ W := by
     change (0 : ℝ) < ((alt one 0 : Pt) : E).1
-    simp [alt, one]
+    simp only [alt, Nat.zero_mod, ↓reduceIte, one, zero_lt_one]
   obtain ⟨V, ⟨hVn, hVpc⟩, hVW⟩ := (hlpc.path_connected_basis base).mem_iff.mp
     (hWo.mem_nhds hbW)
   obtain ⟨m, hm⟩ := (tendsto_alt.eventually hVn).exists
@@ -1027,7 +1034,8 @@ theorem not_locallyPathConnectedSpace : ¬ LocallyPathConnectedSpace Space := by
       ((continuous_fst.comp hc).div_const 2)
   have hf0 : f 0 < 0 := by
     simp only [f, Path.source]
-    simp [base, alt, one]
+    simp only [base, one, alt, Nat.zero_mod, ↓reduceIte, Pi.zero_apply, one_div, zero_sub,
+        Left.neg_neg_iff, inv_pos, Nat.ofNat_pos]
   have hf1 : 0 < f 1 := by
     simp only [f, Path.target]
     norm_num [alt, oneAt]
@@ -1077,7 +1085,8 @@ theorem exists_agree_notMem (d : ℕ → Bool) (N : ℕ) {K : Set (ℕ → Bool)
   refine ⟨fun i ↦ if i < N then d i else !(k (i - N) i), fun i hi ↦ by simp [hi], fun hz ↦ ?_⟩
   obtain ⟨j, hj⟩ : _ ∈ range k := hk ▸ mem_insert_of_mem _ hz
   have := congrFun hj (N + j)
-  simp at this
+  simp only [add_lt_iff_neg_left, not_lt_zero, ↓reduceIte, add_tsub_cancel_left,
+      Bool.eq_not_self] at this
 
 /-- Every open set of `ℕ → Bool` contains a cylinder around each of its points. -/
 theorem exists_cylinder {U : Set (ℕ → Bool)} (hU : IsOpen U) {x : ℕ → Bool} (hx : x ∈ U) :
@@ -1112,7 +1121,7 @@ theorem isTopologicalBasis : IsTopologicalBasis basis := by
     · rintro y ⟨⟨h1, h2⟩, h3⟩
       exact ⟨⟨h1, fun h ↦ h3 (Or.inl h)⟩, ⟨h2, fun h ↦ h3 (Or.inr h)⟩⟩
   · refine eq_univ_of_forall fun x ↦ mem_sUnion.2 ⟨univ, ⟨univ, isOpen_univ, ∅,
-      countable_empty, by simp⟩, mem_univ x⟩
+      countable_empty, by simp only [preimage_univ, sdiff_empty]⟩, mem_univ x⟩
 
 /-- An open set of the Cantor topology minus a countable set is open. -/
 theorem isOpen_basic {U : Set (ℕ → Bool)} (hU : IsOpen U) {K : Set Space} (hK : K.Countable) :
@@ -1121,7 +1130,7 @@ theorem isOpen_basic {U : Set (ℕ → Bool)} (hU : IsOpen U) {K : Set Space} (h
 
 /-- The topology is finer than the Cantor topology. -/
 theorem continuous_toC : Continuous toC :=
-  continuous_def.2 fun U hU ↦ by simpa using isOpen_basic hU countable_empty
+  continuous_def.2 fun U hU ↦ by simpa only [sdiff_empty] using isOpen_basic hU countable_empty
 
 /-- Every neighbourhood of `x` contains a cylinder around `x` minus a countable set. -/
 theorem exists_nhd {V : Set Space} (hV : IsOpen V) {x : Space} (hx : x ∈ V) :
@@ -1148,7 +1157,7 @@ def translate (a : ℕ → Bool) (z : Space) : Space := ofC fun n ↦ xor (toC z
 /-- Translating twice by the same sequence is the identity. -/
 theorem translate_translate (a : ℕ → Bool) (z : Space) : translate a (translate a z) = z := by
   funext n
-  simp [translate, toC, ofC]
+  simp only [translate, ofC, toC, Bool.bne_self_right]
 
 /-- Translations are continuous. -/
 theorem continuous_translate (a : ℕ → Bool) : Continuous (translate a) := by
@@ -1176,7 +1185,8 @@ def translateHomeomorph (a : ℕ → Bool) : Space ≃ₜ Space where
 theorem homogeneousSpace : HomogeneousSpace Space := by
   refine ⟨fun x y ↦ ⟨translateHomeomorph fun n ↦ xor (toC x n) (toC y n), ?_⟩⟩
   funext n
-  simp [translateHomeomorph, translate, toC, ofC]
+  simp only [translateHomeomorph, toC, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, translate,
+      ofC, Bool.bne_self_left]
 
 /-- The space is not regular. -/
 theorem not_regularSpace : ¬ RegularSpace Space := by
@@ -1187,7 +1197,8 @@ theorem not_regularSpace : ¬ RegularSpace Space := by
   have hx₀ : x₀ ∉ D := by
     rintro ⟨l, hl⟩
     have := congrFun hl l.length
-    simp [x₀, ofC] at this
+    simp only [ofC, List.getD_eq_getElem?_getD, lt_self_iff_false, not_false_eq_true, getElem?_neg,
+        Option.getD_none, Bool.false_eq_true, x₀] at this
   have hD : IsClosed D := by
     have h := isOpen_basic isOpen_univ hDc
     rw [preimage_univ, ← compl_eq_univ_sdiff] at h
@@ -1203,7 +1214,8 @@ theorem not_regularSpace : ¬ RegularSpace Space := by
   have hzV : ofC z ∈ V := by
     refine hNV _ (fun i hi ↦ ?_) fun h ↦ hzK ⟨ofC z, Or.inl h, rfl⟩
     rw [show toC (ofC z) i = z i from rfl, hz i (lt_max_of_lt_left hi)]
-    simp [d, x₀, toC, ofC, hi]
+    simp only [toC, ofC, List.getD_eq_getElem?_getD, List.length_replicate, hi, getElem?_pos,
+        List.getElem_replicate, Option.getD_some, d, x₀]
   have hzU : ofC z ∈ U := by
     refine hMU _ (fun i hi ↦ ?_) fun h ↦ hzK ⟨ofC z, Or.inr h, rfl⟩
     exact hz i (lt_max_of_lt_right hi)
@@ -1268,7 +1280,7 @@ private noncomputable def zero : Hedgehog :=
 private noncomputable def spine (i : ℕ) (t : unitInterval) : Hedgehog :=
   ⟨lp.single 1 i (t : ℝ), fun j ↦ by
     by_cases h : j = i
-    · subst j; simp
+    · subst j; simp only [lp.single_apply, Pi.single_eq_same, Subtype.coe_prop]
     · rw [lp.single_apply_ne 1 i _ h]; exact ⟨le_rfl, zero_le_one⟩, fun j k hjk ↦ by
     by_cases hj : j = i
     · exact Or.inr (lp.single_apply_ne _ _ _ (hjk.symm.trans_eq hj))
@@ -1329,7 +1341,7 @@ private theorem preconnected_center_ball {r : ℝ} (hr : 0 < r) :
     ext x; constructor
     · intro hx
       obtain ⟨i, t, rfl⟩ := exists_spine x
-      exact mem_iUnion.2 ⟨i, t, by simpa [J, mem_ball, radius] using hx, rfl⟩
+      exact mem_iUnion.2 ⟨i, t, by simpa only [mem_ofPred_eq, mem_ball, radius, J] using hx, rfl⟩
     · intro hx
       obtain ⟨i, t, ht, rfl⟩ := mem_iUnion.1 hx
       rw [mem_ball, radius]; exact ht
@@ -1376,7 +1388,7 @@ public theorem not_compact : ¬ CompactSpace Hedgehog := by
   obtain ⟨hjs, hjU⟩ := mem_iUnion.1 hj
   have hne : j ≠ i := fun he ↦ hi (he ▸ hjs)
   rcases hjU with hb | hp
-  · simp [mem_ball, radius] at hb
+  · simp only [mem_ball, radius, Icc.coe_one, lt_self_iff_false] at hb
   · have he : proj j (spine i 1) = 0 :=
       Subtype.ext (lp.single_apply_ne (E := fun _ : ℕ ↦ ℝ) 1 i _ hne)
     exact (lt_irrefl (0 : unitInterval)) (he ▸ hp)
@@ -1517,7 +1529,7 @@ theorem translateFun_flip (h : Space) (n : ℕ) (x : Space) :
 theorem translateFun_involutive (h : Space) : Function.Involutive (translateFun h) := by
   intro x
   funext k
-  simp [translateFun]
+  simp only [translateFun, Bool.bne_self_right]
 
 /-- Termwise addition of a fixed sequence is continuous. -/
 theorem continuous_translateFun (h : Space) : Continuous (translateFun h) := by

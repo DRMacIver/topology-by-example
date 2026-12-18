@@ -108,7 +108,7 @@ theorem sequential [SequentialSpace X] [UniqueSequentialLimitsSpace X]
     (h : Cardinals.density X ≤ 𝔠) : #X ≤ 𝔠 := by
   classical
   rcases isEmpty_or_nonempty X with hX | hX
-  · simp
+  · simp only [mk_eq_zero, zero_le]
   obtain ⟨S, hd, hs⟩ := Cardinals.exists_dense_mk_le_density X
   choose! l hl using fun (u : ℕ → X) (hu : ∃ p : X, Tendsto u atTop (𝓝 p)) ↦ hu
   obtain ⟨D, hsd, hc, hf⟩ := close_countable S (hs.trans h) (fun u _ ↦ l u)
@@ -168,7 +168,7 @@ subspace if the size of the space exceeds the continuum. -/
 theorem spread (h : ∀ x : X, IsGδ ({x} : Set X)) [CountableSpread X] : #X ≤ 𝔠 := by
   classical
   rcases isEmpty_or_nonempty X with hX | hX
-  · simp
+  · simp only [mk_eq_zero, zero_le]
   by_contra hn
   obtain ⟨U, ho, hx, hs⟩ := open_sequence h
   choose! k hk using hs
@@ -223,7 +223,8 @@ private theorem thin (B : X → ℕ → Set X)
     exact (hs hy).2 (subset_closure ⟨_, hmem, hy⟩)
   have hn : A.Nonempty := by
     by_contra! h
-    simpa [h] using hne.mono hc
+    simpa only [h, sUnion_empty, isClosed_empty, IsClosed.closure_eq,
+        Set.not_nonempty_empty] using hne.mono hc
   obtain ⟨f, rfl⟩ := hA.exists_eq_range hn
   choose p hp using fun n ↦ (ha (mem_range_self (f := f) n)).2
   refine ⟨p, ?_⟩
@@ -237,7 +238,7 @@ theorem piCharacter [RegularSpace X]
       S.Countable) (h : ∀ x : X, IsGδ ({x} : Set X)) [CountablePiCharacter X] : #X ≤ 𝔠 := by
   classical
   rcases isEmpty_or_nonempty X with hX | hX
-  · simp
+  · simp only [mk_eq_zero, zero_le]
   have hex (x : X) : ∃ B : ℕ → Set X, Sapirovskii.IsLocalPiBase x (range B) := by
     obtain ⟨B, hb, hc⟩ := CountablePiCharacter.out x
     obtain ⟨U, hu, -⟩ := hb.2 univ isOpen_univ (mem_univ x)
@@ -328,7 +329,7 @@ theorem not_closed_retracts (h : ¬ Finite X) : ¬ ClosedRetracts X := by
     refine (hf.insert x).subset fun a ha ↦ ?_
     by_cases he : a = x
     · exact Or.inl he
-    · exact Or.inr (by simpa [f, he] using ha)
+    · exact Or.inr (by simpa only [mem_compl_iff, mem_preimage, he, ↓reduceIte, f] using ha)
   apply not_closed_compl h x
   refine hr.out _ f hc (fun z ↦ ?_) (fun z hz ↦ ite_eq_right (show z ≠ x from hz))
   change f z ≠ x
@@ -440,7 +441,7 @@ private theorem below_chain (u : ℕ → X) (C : Set Indices) (hc : IsChain (ref
   have hmin (F : Finset (Set ℕ)) (hf : ↑F ⊆ range g) :
       ∃ s : C, ∀ a ∈ F, s.val.val ⊆* a := by
     induction F using Finset.induction_on with
-    | empty => exact ⟨f 0, by simp⟩
+    | empty => exact ⟨f 0, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
     | @insert a F _ ih =>
       obtain ⟨n, rfl⟩ := hf (Finset.mem_insert_self a F)
       obtain ⟨s, hs⟩ := ih (fun _ h ↦ hf (Finset.mem_insert_of_mem h))
@@ -636,11 +637,11 @@ private theorem retract {F : Set X → Set C(X, ℝ)} (hm : Monotone F)
   have hex (x : X) : ∃ y ∈ closure A, agrees (F A) x y := by
     let I := {T : Finset X // ↑T ⊆ A}
     let K (T : I) := closure A ∩ {y | agrees (F T.val) x y}
-    let z : I := ⟨∅, by simp⟩
+    let z : I := ⟨∅, by simp only [Finset.coe_empty, empty_subset]⟩
     have : Nonempty I := ⟨z⟩
     have hc (T : I) : IsClosed (K T) := by
       have he : {y | agrees (F T.val) x y} =
-          ⋂ f ∈ F T.val, {y | f x = f y} := by ext y; simp [agrees]
+          ⋂ f ∈ F T.val, {y | f x = f y} := by ext y; simp only [agrees, mem_ofPred_eq, mem_iInter]
       unfold K
       rw [he]
       exact isClosed_closure.inter (isClosed_biInter fun f _ ↦
@@ -764,7 +765,7 @@ private theorem before_finite (ha : Monotone A) (hz : ∀ i, Z ⊆ A i)
     rcases hu with rfl | ⟨k, hk, rfl⟩
     · exact ⟨A j, .inr ⟨j, hj, rfl⟩, subset_rfl, hz _⟩
     exact ⟨A (max j k), .inr ⟨_, max_lt hj hk, rfl⟩, ha (le_max_left _ _), ha (le_max_right _ _)⟩
-  have he : ⋃₀ D = before A Z i := by simp [D, before]
+  have he : ⋃₀ D = before A Z i := by simp only [sUnion_insert, sUnion_image, mem_Iio, before, D]
   obtain ⟨_, (rfl | ⟨j, hj, rfl⟩), h⟩ :=
     DirectedOn.exists_mem_subset_of_finite_of_subset_sUnion (insert_nonempty _ _) hd
       T.finite_toSet (he.symm ▸ ht)
@@ -808,8 +809,10 @@ private theorem count_changes [FrechetUrysohnSpace X] (hm : Monotone F)
     | ind i ih =>
       exact step _ _ ((q i).mem x) (fun j hj f hf ↦ (q i).eq x f (hm
         (show A j ⊆ before A Z i from fun _ h ↦ .inr (mem_iUnion₂.mpr ⟨j,hj,h⟩)) hf)) ih
-  have hu : (⋃ i, A i) ⊆ Z ∪ ⋃ j ∈ (univ : Set I), A j := by simp
-  simpa [B] using step univ x (closure_mono hu hx) (fun _ _ _ _ ↦ rfl) (fun i _ ↦ hi i)
+  have hu : (⋃ i, A i) ⊆ Z ∪ ⋃ j ∈ (univ : Set I), A j := by simp only [mem_univ, iUnion_true,
+      le_sup_right]
+  simpa only [ne_eq, subset_univ,
+      inf_of_le_left] using step univ x (closure_mono hu hx) (fun _ _ _ _ ↦ rfl) (fun i _ ↦ hi i)
 
 private theorem sparse_union [FrechetUrysohnSpace X] (hm : Monotone F)
     (hs : ∀ S, separates (F S) (closure S))
@@ -903,7 +906,7 @@ private theorem corson [FrechetUrysohnSpace X] (s : Scheme X) : CorsonCompactSpa
             ((add_one_eq h₃).trans_lt (max_lt h₁ hlt))
         exact (hb _).trans_lt (max_lt (mk_image_le.trans_lt h₂) hlt)
       have hz' : (F Z).Countable := hc _ (le_aleph0_iff_set_countable.mp
-        ((hb ∅).trans (by simp)))
+        ((hb ∅).trans (by simp only [mk_eq_zero, zero_le, sup_of_le_right, Std.le_refl])))
       have hg' (i) : Good W (before A Z i) := by
         intro T ht
         rcases before_finite ha hz i ht with h | ⟨j, hj, h⟩
@@ -1016,8 +1019,8 @@ theorem proximal [h : ProximalSpace X] : CorsonCompactSpace X := by
     SetRel.symm _ (hσ n).1.1
   obtain ⟨w, hw⟩ := hwin z (fun n ↦ ht n _ ⟨x, hz n, (hσ (n+1)).1.2⟩) x
     (fun n ↦ ht n _ ⟨x, hz n, refl_mem_uniformity (hm n _)⟩)
-  have even : StrictMono (fun n : ℕ ↦ 2*n) := fun _ _ h ↦ by dsimp; omega
-  have odd : StrictMono (fun n : ℕ ↦ 2*n+1) := fun _ _ h ↦ by dsimp; omega
+  have even : StrictMono (fun n : ℕ ↦ 2*n) := fun _ _ h ↦ by dsimp only; omega
+  have odd : StrictMono (fun n : ℕ ↦ 2*n+1) := fun _ _ h ↦ by dsimp only; omega
   have hwK := hkc.mem_of_tendsto (hw.comp even.tendsto_atTop) (Eventually.of_forall fun n ↦
     show z (2*n) ∈ K by simpa [z, W] using (hσ (2*n)).2)
   have hwL := hlc.mem_of_tendsto (hw.comp odd.tendsto_atTop) (Eventually.of_forall fun n ↦
@@ -1066,7 +1069,8 @@ private theorem two_values [CountableEndomorphisms X] [Infinite X] {a b : X}
   · exact fun s ↦ hc _ fun x ↦ by split <;> simp
   · intro s t e
     ext x
-    simpa [hne.symm] using congrArg (fun f : X → X ↦ f x = a) e
+    simpa only [ite_eq_left_iff, hne.symm, imp_false, Decidable.not_not,
+        eq_iff_iff] using congrArg (fun f : X → X ↦ f x = a) e
 
 private theorem separated [CountableEndomorphisms X] [Infinite X] : T0Space X := by
   apply (t0Space_iff_inseparable X).mpr
@@ -1156,7 +1160,7 @@ theorem regular [CountableEndomorphisms X] [RegularSpace X] : Finite X := by
     intro x
     by_cases h : x = p
     · subst x
-      have hf : f s p = p := by simp [f]
+      have hf : f s p = p := by simp only [Subtype.exists, exists_and_right, ite_self, f]
       rw [ContinuousAt, hf]
       exact fun W hw ↦ mem_map.mpr (mem_of_superset hw fun y hy ↦ by
         change f s y ∈ W
@@ -1175,7 +1179,8 @@ theorem regular [CountableEndomorphisms X] [RegularSpace X] : Finite X := by
     ext i
     obtain ⟨x, hx⟩ := i.property
     have hne : x ≠ p := fun he ↦ hpU i (he ▸ hx.1)
-    simpa [heq s i hx, heq t i hx, hne] using congrArg (fun g : X → X ↦ g x = p) h
+    simpa only [heq s i hx, ite_eq_left_iff, hne, imp_false, Decidable.not_not, heq t i hx,
+        eq_iff_iff] using congrArg (fun g : X → X ↦ g x = p) h
 
 private theorem chain [CountableEndomorphisms X] (r : X → X → Prop)
     (tr : ∀ {x y z}, r x y → r y z → r x z)
@@ -1283,7 +1288,7 @@ theorem alexandrov [CountableEndomorphisms X] [AlexandrovDiscrete X] : Finite X 
           refine ⟨?_, fun hi ↦ ⟨i, hi, specializes_rfl⟩⟩
           rintro ⟨j, hj, hij⟩
           exact (he _ _ hij).symm ▸ hj
-        simp [f, H, hne.symm]
+        simp only [H, ite_eq_left_iff, hne.symm, imp_false, Decidable.not_not, f]
       intro s t e
       ext i
       rw [← hf s i, ← hf t i, e]
@@ -1980,7 +1985,7 @@ private theorem compact_iff_omega [AnticompactSpace X] (U : Set (Set X)) :
 
 private theorem legal_iff_omega [AnticompactSpace X] (U : Set (Set X)) :
     Legal .compact U ↔ Legal .omega U := by
-  simp [Legal, compact_iff_omega]
+  simp only [Legal, ne_eq, reduceCtorEq, not_false_eq_true, forall_const, compact_iff_omega]
 
 /-- In an anticompact space the two countable subcover problems coincide. -/
 theorem kLindelof_of_anticompact [AnticompactSpace X] (h : CountableSubcover .omega X) :
@@ -2096,7 +2101,7 @@ private theorem control (K : Set X) (hr : relative K) (n : ℕ) (U : Set (Set X)
     obtain ⟨u, hu, -⟩ := hc ∅ finite_empty
     refine ⟨{u}, singleton_subset_iff.mpr hu, finite_singleton _, univ, subset_univ _,
       fun _ ↦ isOpen_univ, fun l hl _ ↦ ⟨u, rfl, ?_⟩⟩
-    simp [List.length_eq_zero_iff.mp hl]
+    simp only [List.length_eq_zero_iff.mp hl, List.not_mem_nil, IsEmpty.forall_iff, implies_true]
   | succ n ih =>
     have h (x : X) : Covers .omega {u ∈ U | x ∈ u} := by
       intro s hs
@@ -2125,10 +2130,11 @@ private theorem control (K : Set X) (hr : relative K) (n : ℕ) (U : Set (Set X)
       subset_inter hfa (subset_iInter₂ fun i _ ↦ hw i), fun hk ↦
         (isOpen_biUnion fun i _ ↦ hj i).inter (ha.isOpen_biInter fun i _ ↦ hopen i hk), ?_⟩
     rintro (_ | ⟨x, l⟩) hl hs
-    · simp at hl
-    obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (hs x (by simp)).1
+    · simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at hl
+    obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (hs x (by simp only [List.mem_cons, true_or])).1
     obtain ⟨u, hu, hux⟩ := hctrl i l (by simpa using hl) fun y hy ↦
-      mem_iInter₂.mp (hs y (by simp [hy])).2 i hi
+      mem_iInter₂.mp (hs y (by simp only [List.mem_cons, hy, or_true])).2 i hi
     refine ⟨u, mem_iUnion₂.mpr ⟨i, hi, hu⟩, fun y hy ↦ ?_⟩
     rcases List.mem_cons.mp hy with rfl | hy
     · exact mem_iInter₂.mp hxi u hu
@@ -2201,10 +2207,10 @@ theorem markovK_of_anticompact [AnticompactSpace X] (h : Wins .point .fin .curre
   choose f hf' using fun x ↦ mem_iUnion.mp (hs.symm ▸ mem_univ x : x ∈ ⋃ i, s i)
   obtain ⟨n, hn⟩ := (ha.image f).bddAbove
   let l := ha.toFinset.toList
-  have hl (x : X) : x ∈ l ↔ x ∈ A := by simp [l]
+  have hl (x : X) : x ∈ l ↔ x ∈ A := by simp only [Finset.mem_toList, Finite.mem_toFinset, l]
   obtain ⟨u, hu', hx⟩ := hc (n, l.length) _ (hu (Nat.pair n l.length)) l rfl fun x hxl ↦
     mem_iUnion₂.mpr ⟨f x, hn (mem_image_of_mem f ((hl x).mp hxl)), hf' x⟩
-  exact ⟨u, mem_iUnion.mpr ⟨Nat.pair n l.length, by simpa using hu'⟩,
+  exact ⟨u, mem_iUnion.mpr ⟨Nat.pair n l.length, by simpa only [Nat.unpair_pair] using hu'⟩,
     fun x hxa ↦ hx x ((hl x).mpr hxa)⟩
 
 end TopologyByExample.CoverGames

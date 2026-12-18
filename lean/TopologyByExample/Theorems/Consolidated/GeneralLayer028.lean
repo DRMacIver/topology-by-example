@@ -58,7 +58,7 @@ theorem exists_thinning (L : OmegaOne → Finset OmegaOne) :
   obtain ⟨α, -, hα⟩ := OmegaOne.exists_gt_and_forall_gt γ₀ fun m ↦ C (γ m)
   have hx : ∀ m, ∃ x ∈ L α, γ m < x ∧ x ≤ γ (m + 1) := fun m ↦ by
     obtain ⟨x, hx, h1, h2⟩ := hBC (γ m) α (hα m)
-    exact ⟨x, hx, h1, by simpa [γ, Function.iterate_succ_apply'] using h2⟩
+    exact ⟨x, hx, h1, by simpa only [Function.iterate_succ_apply', γ] using h2⟩
   choose x hxL hx1 hx2 using hx
   have hmono : StrictMono x := strictMono_nat_of_lt_succ fun m ↦ (hx2 m).trans_lt (hx1 (m + 1))
   exact (Set.infinite_range_of_injective hmono.injective).not_finite
@@ -122,12 +122,12 @@ private theorem exists_neighbor {n : ℕ} (hn : 2 ≤ n) (v w : Vertex n) (hw : 
     cases w with
     | none =>
       have hk : k = 0 := hw
-      exact ⟨⟨1, by omega⟩, by simp [neighbor, hk]⟩
+      exact ⟨⟨1, by omega⟩, by simp only [neighbor, one_ne_zero, ↓reduceIte, hk]⟩
     | some w =>
       obtain ⟨i, l⟩ := w
       obtain ⟨rfl, h | h⟩ := hw
-      · exact ⟨⟨0, by omega⟩, by simp [neighbor, h]⟩
-      · exact ⟨⟨1, by omega⟩, by simp [neighbor, ← h]⟩
+      · exact ⟨⟨0, by omega⟩, by simp only [neighbor, ↓reduceIte, h]⟩
+      · exact ⟨⟨1, by omega⟩, by simp only [neighbor, one_ne_zero, ↓reduceIte, ← h]⟩
 
 /-- The differently marked endpoints of an (n + 1)-star cannot all map to distinct neighbors
 of the image of its hub in the n-od. This is the initial obstruction in Lemma 7.4. -/
@@ -138,7 +138,7 @@ theorem no_star_cover {n : ℕ} (hn : 2 ≤ n) (hub : Vertex n) (ends : Fin (n +
   choose slot h using fun i ↦ exists_neighbor hn hub (ends i) (edges i)
   have hi : Injective slot := fun i j he ↦ hinj ((h i).symm.trans ((congrArg _ he).trans (h j)))
   have hcard := Fintype.card_le_of_injective _ hi
-  simp at hcard
+  simp only [Fintype.card_fin, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at hcard
 
 end TopologyByExample.OpenProblems.Solutions.IngramStar
 
@@ -178,7 +178,7 @@ def Compat (s : ℕ → Row) (k n : ℕ) : Prop := ∃ w : Word, ∀ j ≤ k, s 
 theorem compat_zero (s : ℕ → Row) (n : ℕ) : Compat s 0 n := by
   refine ⟨s 0 n, ?_⟩
   rintro j hj
-  simp [Nat.eq_zero_of_le_zero hj]
+  simp only [Nat.eq_zero_of_le_zero hj, List.prefix_rfl]
 
 /-- Choose the extension of the longest compatible initial segment tested at this coordinate. -/
 noncomputable def diag (s : ℕ → Row) (n : ℕ) : Word := by
@@ -220,7 +220,8 @@ theorem row_eq (a : OmegaOne) : row a = step a (fun b _ ↦ row b) :=
 /-- The ordinal indexing a row occurs in each of its words. -/
 theorem mem_row (a : OmegaOne) (n : ℕ) : a ∈ row a n := by
   rw [row_eq]
-  simp [step]
+  simp only [step, nonempty_subtype, mem_Iio, List.mem_append, List.mem_dite_nil_right,
+      List.mem_cons, List.not_mem_nil, or_false, or_true]
 
 /-- Earlier rows eventually give prefixes of every later row. -/
 theorem eventually_prefix (b : OmegaOne) : ∀ a < b, ∀ᶠ n in atTop, row a n <+: row b n := by
@@ -240,14 +241,14 @@ theorem eventually_prefix (b : OmegaOne) : ∀ a < b, ∀ᶠ n in atTop, row a n
         (Finset.mem_image.mpr ⟨(i : ℕ),Finset.mem_range.mpr i.isLt,rfl⟩)
       rcases hi.lt_or_eq with h|h
       · exact ih top.val top.property _ h
-      · exact Filter.Eventually.of_forall (fun _ ↦ by simp [s,h])
+      · exact Filter.Eventually.of_forall (fun _ ↦ by simp only [h, List.prefix_rfl, s])
     filter_upwards [eventually_ge_atTop j, (Filter.eventually_all).mpr hit] with n jn h
     have ok : Compat s j n := ⟨row top.val n,fun i hi ↦ h ⟨i,Nat.lt_succ_of_le hi⟩⟩
     have hh := (diag_spec s j n jn ok).trans (List.prefix_append _ [b])
     change row (enumerate b j).val n <+: _ at hh
     rw [hj] at hh
     conv_rhs => rw [row_eq b]
-    simpa [step, show Nonempty (Iio b) from inferInstance, s] using hh
+    simpa only [step, show Nonempty (Iio b) from inferInstance, ↓reduceDIte] using hh
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0532.Tower
 
@@ -292,12 +293,13 @@ theorem realize_relation [CompactSpace X] (K : Set (X × X)) (hK : IsCompact K)
     (s := (univ : Set (X × X))) univ_nonempty
     (continuous_fst.dist continuous_snd).continuousOn
   let r := dist p.1 p.2 + 1
-  have hr : 0 < r := by dsimp [r]; positivity
+  have hr : 0 < r := by dsimp only [r]; positivity
   have hbound (x y : X) : dist x y < r :=
     ((show dist x y ≤ dist p.1 p.2 from hmax (mem_univ (x, y)))).trans_lt (by dsimp [r]; linarith)
   have hden (x : X) (k : K) : 0 < dist x k.val.1 + dist x k.val.2 := by
     rcases eq_or_ne x k.val.1 with eq | ne
-    · simpa [eq] using dist_pos.mpr (hdiag k.val k.property)
+    · simpa only [eq, dist_self, zero_add, dist_pos,
+        ne_eq] using dist_pos.mpr (hdiag k.val k.property)
     · exact add_pos_of_pos_of_nonneg (dist_pos.mpr ne) dist_nonneg
   let u : C(X × K, ℝ) := {
     toFun := fun q =>
@@ -312,11 +314,12 @@ theorem realize_relation [CompactSpace X] (K : Set (X × X)) (hK : IsCompact K)
       ((div_le_one (hden x k)).2 (le_add_of_nonneg_right dist_nonneg))
   have uz (x : X) (k : K) : u (x, k) = 0 ↔ x = k.val.1 := by
     change r * (dist x k.val.1 / _) = 0 ↔ _
-    simp [hr.ne', (hden x k).ne']
+    simp only [mul_eq_zero, hr.ne', div_eq_zero_iff, dist_eq_zero, (hden x k).ne', or_false,
+        false_or]
   have ur (x : X) (k : K) : u (x, k) = r ↔ x = k.val.2 := by
     change r * (dist x k.val.1 / _) = r ↔ _
     rw [mul_eq_left₀ hr.ne', div_eq_one_iff_eq (hden x k).ne']
-    simp
+    simp only [left_eq_add, dist_eq_zero]
   let g (x : X) := (x, u.curry x)
   let e : X ≃ₜ range g := (isEmbedding_graph u.curry.continuous).toHomeomorph
   refine ⟨range g, inferInstance, e, r, hr, fun x y => ?_⟩
@@ -428,8 +431,8 @@ theorem nsmul_coe_eq_zero_and_ne {z : ℝ} {p : ℕ} (hp : p.Prime)
   constructor
   · rw [← AddCircle.coe_nsmul, nsmul_eq_mul, AddCircle.coe_eq_zero_iff]
     rcases hz with hz | hz
-    · exact ⟨1, by simp [hz]⟩
-    · exact ⟨-1, by simp [hz]⟩
+    · exact ⟨1, by simp only [one_smul, hz]⟩
+    · exact ⟨-1, by simp only [Int.reduceNeg, neg_smul, one_smul, hz]⟩
   · intro h0
     obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp h0
     simp only [zsmul_eq_mul, mul_one] at hn
@@ -440,7 +443,7 @@ theorem nsmul_coe_eq_zero_and_ne {z : ℝ} {p : ℕ} (hp : p.Prime)
       · right; exact_mod_cast hz
     have habs : p * n.natAbs = 1 := by
       have h' : ((p : ℤ) * n).natAbs = 1 := by rcases hint with h | h <;> simp [h]
-      simpa [Int.natAbs_mul] using h'
+      simpa only [mul_eq_one, Int.natAbs_mul, Int.natAbs_natCast] using h'
     exact hp.one_lt.ne' (Nat.eq_one_of_mul_eq_one_right habs)
 
 /-- Every nontrivial closed subgroup of the circle contains a nonzero element killed by a
@@ -477,7 +480,7 @@ theorem exists_prime_nsmul_eq_zero_circle (H : AddSubgroup Circ) (hc : IsClosed 
     have hk2 : 2 ≤ k.natAbs := by
       by_contra hlt
       push Not at hlt
-      have hk0 : k ≠ 0 := by rintro rfl; simp at hk
+      have hk0 : k ≠ 0 := by rintro rfl; simp only [Int.cast_zero, zero_mul, one_ne_zero] at hk
       have hk1 : k.natAbs = 1 := by omega
       rcases Int.natAbs_eq_iff.mp hk1 with h | h <;> subst h
       · apply hy0; apply Subtype.ext
@@ -489,23 +492,24 @@ theorem exists_prime_nsmul_eq_zero_circle (H : AddSubgroup Circ) (hc : IsClosed 
         rw [AddCircle.coe_eq_zero_iff]
         exact ⟨-m, by
           have : a = -1 := by push_cast at hk; linarith
-          simp [hm, this]⟩
+          simp only [neg_smul, zsmul_eq_mul, mul_one, hm, this, mul_neg]⟩
     set p := k.natAbs.minFac
     have hp : p.Prime := Nat.minFac_prime (by omega)
     obtain ⟨q, hq⟩ := Nat.minFac_dvd k.natAbs
     refine ⟨(q : ℤ) * a, ?_, p, hp, ?_⟩
     · have : ((q : ℤ) • a) ∈ P := P.zsmul_mem haP q
-      simpa [zsmul_eq_mul] using this
+      simpa only [Int.cast_natCast, zsmul_eq_mul] using this
     · have hkq : (k.natAbs : ℝ) = p * q := by exact_mod_cast hq
       rcases Int.natAbs_eq k with h | h
       · left
         have : (k : ℝ) = (k.natAbs : ℝ) := by
-          rw [h]; simp
+          rw [h]; simp only [Nat.cast_natAbs, Int.cast_abs, Int.cast_eq, abs_abs]
         calc (p : ℝ) * ((q : ℤ) * a) = (p * q) * a := by push_cast; ring
           _ = 1 := by rw [← hkq, ← this]; linarith
       · right
         have : (k : ℝ) = -(k.natAbs : ℝ) := by
-          rw [h]; simp
+          rw [h]; simp only [Nat.cast_natAbs, Int.cast_abs, Int.cast_eq, Int.cast_neg,
+              Int.natAbs_neg, abs_abs]
         calc (p : ℝ) * ((q : ℤ) * a) = (p * q) * a := by push_cast; ring
           _ = -1 := by rw [← hkq, show (k.natAbs : ℝ) = -k by linarith, neg_mul, ← hk]
 
@@ -527,7 +531,7 @@ theorem exists_prime_nsmul_eq_zero_pi : ∀ (n : ℕ) (H : AddSubgroup (Fin n �
       have hsingle : Pi.single 0 (h 0) = h := by
         funext i
         refine Fin.cases ?_ (fun j => ?_) i
-        · simp
+        · simp only [Pi.single_eq_same]
         · rw [Pi.single_eq_of_ne (Fin.succ_ne_zero j)]
           exact (congrFun ht j).symm
       have hH₀ : H₀ ≠ ⊥ := by
@@ -594,7 +598,7 @@ theorem exists_coe_eq_abs_eq_norm (x : UnitAddCircle) :
   obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective x
   refine ⟨s - round s, ?_, ?_⟩
   · have h : ((round s : ℝ) : UnitAddCircle) = 0 :=
-      (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).2 ⟨round s, by simp⟩
+      (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).2 ⟨round s, by simp only [zsmul_eq_mul, mul_one]⟩
     change ((s - round s : ℝ) : UnitAddCircle) = (s : UnitAddCircle)
     rw [AddCircle.coe_sub, h, sub_zero]
   · change |s - round s| = ‖((s : ℝ) : UnitAddCircle)‖
@@ -607,17 +611,18 @@ theorem norm_zsmul_eq_of_le {n : ℤ} {x : UnitAddCircle} (h : |(n : ℝ)| * ‖
   rw [← ht] at h ⊢
   rw [← AddCircle.coe_zsmul, zsmul_eq_mul, ← abs_mul]
   refine (AddCircle.norm_coe_eq_abs_iff (p := (1 : ℝ)) one_ne_zero).2 ?_
-  rw [abs_mul]; simpa using h
+  rw [abs_mul]; simpa only [abs_one, one_div] using h
 
 /-- On the unit circle, `‖k • x‖ = k * ‖x‖` when `k * ‖x‖ ≤ 1 / 2`. -/
 theorem norm_nsmul_eq_of_le {k : ℕ} {x : UnitAddCircle} (h : (k : ℝ) * ‖x‖ ≤ 1 / 2) :
     ‖k • x‖ = k * ‖x‖ := by
-  have h' : |((k : ℤ) : ℝ)| * ‖x‖ ≤ 1 / 2 := by simpa using h
-  simpa using norm_zsmul_eq_of_le h'
+  have h' : |((k : ℤ) : ℝ)| * ‖x‖ ≤ 1 / 2 := by simpa only [Int.cast_natCast, Nat.abs_cast,
+      one_div] using h
+  simpa only [natCast_zsmul, Int.cast_natCast, Nat.abs_cast] using norm_zsmul_eq_of_le h'
 
 /-- The upper bound `‖n • x‖ ≤ |n| * ‖x‖`. -/
 theorem norm_zsmul_le_abs (n : ℤ) (x : UnitAddCircle) : ‖n • x‖ ≤ |(n : ℝ)| * ‖x‖ := by
-  simpa [Int.norm_eq_abs] using norm_zsmul_le n x
+  simpa only [Int.norm_eq_abs] using norm_zsmul_le n x
 
 /-- For `c ≠ 0`, the `c`-torsion of the unit circle is countable. -/
 theorem countable_zsmul_eq_zero {c : ℤ} (hc : c ≠ 0) :
@@ -640,7 +645,7 @@ theorem zsmul_eq_zero_of_tendsto {u : ℕ → ℤ} {c : ℤ} {x : UnitAddCircle}
     c • x = 0 := by
   refine norm_le_zero_iff.1 (le_of_forall_pos_le_add fun ε hε => ?_)
   have hev : ∀ᶠ n in atTop, ‖u n • x‖ < ε := by
-    simpa [dist_zero_right] using (Metric.tendsto_nhds.1 hx) ε hε
+    simpa only [eventually_atTop, dist_zero_right] using (Metric.tendsto_nhds.1 hx) ε hε
   obtain ⟨n, hn, hn'⟩ := ((Nat.frequently_atTop_iff_infinite.2 hc).and_eventually hev).exists
   rw [zero_add, ← hn]
   exact hn'.le
@@ -685,7 +690,7 @@ private def radius (t : ℝ) := min t (1 - t)
 private theorem radius_le (t : ℝ) : radius t ≤ 1 / 2 := by
   have := min_le_left t (1 - t)
   have := min_le_right t (1 - t)
-  dsimp [radius]
+  dsimp only [radius]
   linarith
 
 private theorem continuous_radius : Continuous radius := by unfold radius; fun_prop
@@ -699,22 +704,24 @@ private def arc (s a : ℝ) : C₁ := if a = 1 / 2 then 0 else ↑(clipped s a)
 private theorem arc_left {s a : ℝ} (h : s ≤ leftEnd a) : arc s a = 0 := by
   have hr : (s - leftEnd a) / (1 - 2 * a) ^ 2 ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr h) (sq_nonneg _)
-  simp [arc, clipped, max_eq_left ((min_le_right _ _).trans hr)]
+  simp only [arc, one_div, clipped, max_eq_left ((min_le_right _ _).trans hr),
+      QuotientAddGroup.mk_zero, ite_self]
 
 private theorem arc_right {s a : ℝ} (h : 1 - a ≤ s) : arc s a = 0 := by
   by_cases ha : a = 1 / 2
-  · simp [arc, ha]
+  · simp only [arc, ha, one_div, ↓reduceIte]
   have hp := sq_pos_of_ne_zero (show 1 - 2 * a ≠ 0 by intro H; apply ha; linarith)
   have hr : 1 ≤ (s - leftEnd a) / (1 - 2 * a) ^ 2 := by
     apply (le_div_iff₀ hp).2
-    dsimp [leftEnd]
+    dsimp only [leftEnd]
     linarith
   rw [arc, ite_eq_right ha, clipped, min_eq_left hr, max_eq_right zero_le_one]
   exact AddCircle.coe_period 1
 
 private theorem continuous_arc_left (a : ℝ) : Continuous (arc · a) := by
   by_cases h : a = 1 / 2
-  · simpa [arc, h] using (continuous_const : Continuous fun _ : ℝ ↦ (0 : C₁))
+  · simpa only [arc, h, one_div,
+      ↓reduceIte] using (continuous_const : Continuous fun _ : ℝ ↦ (0 : C₁))
   simp only [arc, ite_eq_right h, clipped]
   apply (AddCircle.continuous_mk' 1).comp
   fun_prop
@@ -728,7 +735,7 @@ private theorem arc_center (s : ℝ) :
     apply arc_left
     have hm := mul_nonneg (sub_nonneg.mpr (show (1 / 4 : ℝ) ≤ a from ha.le))
       (sub_nonneg.mpr (show a ≤ (1 / 2 : ℝ) from hb))
-    dsimp [leftEnd]
+    dsimp only [leftEnd]
     nlinarith
   · have h₁ : 1 - s < 1 / 2 := by linarith
     filter_upwards [eventually_nhdsWithin_of_eventually_nhds (lt_mem_nhds h₁)] with a ha
@@ -755,7 +762,8 @@ private theorem continuous_arc_radius (s : ℝ) : Continuous (fun t ↦ arc s (r
     fun_prop (disch := positivity)
 
 private theorem arc_base (s : ℝ) (hs : s ∈ Icc 0 1) : arc s 0 = ↑s := by
-  simp [arc, clipped, leftEnd, min_eq_right hs.2, max_eq_right hs.1]
+  simp only [arc, one_div, zero_eq_inv, OfNat.zero_ne_ofNat, ↓reduceIte, clipped, leftEnd,
+      sub_zero, mul_zero, one_pow, sub_self, div_one, min_eq_right hs.2, max_eq_right hs.1]
 
 private theorem arc_outside {s t : ℝ} (ht : t ∈ Icc 0 1)
     (h : radius s ≤ radius t) : arc s (radius t) = 0 := by
@@ -763,7 +771,7 @@ private theorem arc_outside {s t : ℝ} (ht : t ∈ Icc 0 1)
   have ha : 0 ≤ a := le_min ht.1 (sub_nonneg.mpr ht.2)
   have hb : a ≤ 1 / 2 := radius_le _
   have hleft : a ≤ leftEnd a := by
-    dsimp [leftEnd]
+    dsimp only [leftEnd]
     nlinarith [mul_nonneg ha (sub_nonneg.mpr hb)]
   rcases le_or_gt s (1 - s) with hs | hs
   · change min s (1 - s) ≤ a at h
@@ -883,13 +891,13 @@ def extVal (M : ℕ → ℕ → ℚ) (L : List (ℕ × ℚ)) (j : ℕ) : ℚ :=
 
 lemma extVal_le_one (M : ℕ → ℕ → ℚ) (L : List (ℕ × ℚ)) (j : ℕ) : extVal M L j ≤ 1 := by
   induction L with
-  | nil => simp [extVal]
+  | nil => simp only [extVal, List.foldr_nil, Std.le_refl]
   | cons p L ih => simp only [extVal, List.foldr_cons] at *; exact (min_le_left _ _).trans ih
 
 lemma extVal_le (M : ℕ → ℕ → ℚ) {L : List (ℕ × ℚ)} {p : ℕ × ℚ} (hp : p ∈ L) (j : ℕ) :
     extVal M L j ≤ p.2 + M p.1 j := by
   induction L with
-  | nil => simp at hp
+  | nil => simp only [List.not_mem_nil] at hp
   | cons r L ih =>
     simp only [extVal, List.foldr_cons] at *
     rcases List.mem_cons.1 hp with rfl | hp
@@ -899,7 +907,7 @@ lemma extVal_le (M : ℕ → ℕ → ℚ) {L : List (ℕ × ℚ)} {p : ℕ × �
 lemma extVal_cases (M : ℕ → ℕ → ℚ) (L : List (ℕ × ℚ)) (j : ℕ) :
     extVal M L j = 1 ∨ ∃ p ∈ L, extVal M L j = p.2 + M p.1 j := by
   induction L with
-  | nil => simp [extVal]
+  | nil => simp only [extVal, List.foldr_nil, List.not_mem_nil, false_and, exists_const, or_false]
   | cons r L ih =>
     simp only [extVal, List.foldr_cons] at *
     rcases min_choice (List.foldr (fun p acc ↦ min acc (p.2 + M p.1 j)) 1 L)
@@ -977,15 +985,16 @@ lemma newRow_katetov {n : ℕ} {M : ℕ → ℕ → ℚ} (h : IsGood n M) {i j :
   · refine ⟨by linarith [h.nonneg hj hi], by linarith [h.2.2.2.2 i hi j hj], by norm_num, le_rfl⟩
 
 lemma mat_succ_of_lt {n i j : ℕ} (hi : i < n) (hj : j < n) : mat (n + 1) i j = mat n i j := by
-  simp [mat, hi, hj]
+  simp only [mat, hi, hj, and_self, ↓reduceIte]
 
-lemma mat_succ_self (n : ℕ) : mat (n + 1) n n = 0 := by simp [mat]
+lemma mat_succ_self (n : ℕ) : mat (n + 1) n n = 0 := by simp only [mat, lt_self_iff_false,
+    and_self, ↓reduceIte]
 
 lemma mat_succ_left {n j : ℕ} (hj : j < n) : mat (n + 1) n j = newRow n (mat n) j := by
-  simp [mat, hj.ne']
+  simp only [mat, lt_self_iff_false, false_and, ↓reduceIte, hj.ne']
 
 lemma mat_succ_right {n i : ℕ} (hi : i < n) : mat (n + 1) i n = newRow n (mat n) i := by
-  simp [mat, hi.ne]
+  simp only [mat, lt_self_iff_false, and_false, ↓reduceIte, hi.ne]
 
 lemma isGood_mat (n : ℕ) : IsGood n (mat n) := by
   induction n with
@@ -1066,14 +1075,14 @@ lemma dQ_good : (∀ i, dQ i i = 0) ∧ (∀ i j, dQ i j = dQ j i) ∧
 lemma realise {n : ℕ} (hv : Valid n (mat n) (req n)) {p : ℕ × ℚ} (hp : p ∈ req n) :
     dQ n p.1 = p.2 := by
   obtain ⟨-, hL, hK⟩ := hv
-  have hv' : Valid n (mat n) (req n) := ⟨by rintro h; simp [h] at hp, hL, hK⟩
+  have hv' : Valid n (mat n) (req n) := ⟨by rintro h; simp only [h, List.not_mem_nil] at hp, hL, hK⟩
   rw [← mat_eq_dQ (n := n + 1) (by omega) (by have := (hL p hp).1; omega),
     mat_succ_left (hL p hp).1, newRow]
   simp only [hv', ↓reduceIte]
   apply le_antisymm
   · have := extVal_le (mat n) hp p.1
     rw [(isGood_mat n).1 _ (hL p hp).1] at this
-    simpa using this
+    simpa only [ge_iff_le, add_zero] using this
   · rcases extVal_cases (mat n) (req n) p.1 with h | ⟨p', hp', h⟩
     · rw [h]; exact (hL p hp).2.2
     · rw [h]
@@ -1091,14 +1100,15 @@ theorem exists_realise (L : List (ℕ × ℚ)) (hne : L ≠ []) (hval : ∀ p �
     simp only [B]
     clear hK hval hne
     induction L with
-    | nil => simp at hp
+    | nil => simp only [List.not_mem_nil] at hp
     | cons r L ih =>
       simp only [List.foldr_cons]
       rcases List.mem_cons.1 hp with rfl | hp
       · exact lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_right _ _)
       · exact lt_of_lt_of_le (ih hp) (le_max_left _ _)
   set n := Nat.pair (Encodable.encode L) B
-  have hreq : req n = L := by simp [req, n, Nat.unpair_pair]
+  have hreq : req n = L := by simp only [req, Nat.unpair_pair, Encodable.encodek, Option.getD_some,
+      n]
   have hBn : B ≤ n := Nat.right_le_pair _ _
   refine ⟨n, fun p hp ↦ ?_⟩
   have hv : Valid n (mat n) (req n) := by
@@ -1168,7 +1178,7 @@ lemma approx_realise (G : Finset ℕ) (g : ℕ → ℝ)
     have : gl a - η > 0 := by simp only [gl]; nlinarith
     linarith [h1.1]
   by_cases hG : G = ∅
-  · exact ⟨0, by simp [hG]⟩
+  · exact ⟨0, by simp only [hG, notMem_empty, IsEmpty.forall_iff, implies_true]⟩
   have hd1 : ∀ a b, (dQ a b : ℝ) ≤ 1 := fun a b ↦ by exact_mod_cast dQ_good.2.2.2.2 a b
   have hd0 : ∀ a b, (0 : ℝ) ≤ dQ a b := fun a b ↦ by
     have := dQ_good.2.2.1 a b a; rw [dQ_good.1, dQ_good.2.1 b a] at this
@@ -1180,7 +1190,7 @@ lemma approx_realise (G : Finset ℕ) (g : ℕ → ℝ)
   obtain ⟨n, hn⟩ := exists_realise L (by
       intro h
       apply hG
-      simpa [L] using h)
+      simpa only [List.map_eq_nil_iff, toList_eq_nil, L] using h)
     (fun p hp ↦ by
       obtain ⟨ha, hpr⟩ := hmemL p hp
       rw [hpr]
@@ -1206,7 +1216,7 @@ lemma approx_realise (G : Finset ℕ) (g : ℕ → ℝ)
       have hgb := h01 p'.1 hb
       by_cases hab : p.1 = p'.1
       · rw [hab, dQ_good.1]
-        refine ⟨by simp, ?_⟩
+        refine ⟨by simp only [sub_self, abs_zero, Std.le_refl], ?_⟩
         exact_mod_cast (by linarith [hrpos _ hb] : (0 : ℝ) ≤ r p'.1 + r p'.1)
       have hmab := hm p.1 ha p'.1 hb hab
       constructor
@@ -1269,7 +1279,7 @@ lemma kext_eq (hK : IsKat F h) {a : X} (ha : a ∈ F) : kext F hF h a = h a := b
   apply le_antisymm
   · refine min_le_of_right_le ?_
     refine (inf'_le _ ha).trans ?_
-    simp
+    simp only [dist_self, add_zero, Std.le_refl]
   · refine le_min (hK.2 a ha).2 (le_inf' _ _ fun b hb ↦ ?_)
     have := (hK.1 a ha b hb).1
     rw [abs_le] at this
@@ -1348,7 +1358,8 @@ lemma step_UU {F : Finset UU} (hF : F.Nonempty) {f : UU → ℝ} (hK : IsKat F f
   have hKH : IsKat H h := by
     refine ⟨fun a ha b hb ↦ ?_, fun a ha ↦ ?_⟩
     · by_cases haz : a = zU <;> by_cases hbz : b = zU
-      · subst haz; subst hbz; simp [h, hε'0]
+      · subst haz; subst hbz; simp only [↓reduceIte, sub_self, abs_zero, dist_self, Std.le_refl,
+          nonneg_add_self_iff, hε'0, and_self, h]
       · subst haz; simp only [h, hbz, ↓reduceIte]; exact hpair b (hmemF b hb hbz)
       · subst hbz; simp only [h, haz, ↓reduceIte]
         rw [abs_sub_comm, dist_comm, add_comm]; exact hpair a (hmemF a ha haz)
@@ -1366,8 +1377,8 @@ lemma step_UU {F : Finset UU} (hF : F.Nonempty) {f : UU → ℝ} (hK : IsKat F f
       have := (hpair zU ha).1
       rw [dist_self] at this
       exact le_antisymm (by linarith [abs_le.1 this]) (by linarith [abs_le.1 this])
-    · simp [h, haz]
-  have hkz : k zU = ε' := by rw [hk, kext_eq hKH (mem_insert_self _ _)]; simp [h]
+    · simp only [haz, ↓reduceIte, h]
+  have hkz : k zU = ε' := by rw [hk, kext_eq hKH (mem_insert_self _ _)]; simp only [↓reduceIte, h]
   -- approximants
   set δ := ε / 8 with hδe
   have hδ : 0 < δ := by positivity
@@ -1408,7 +1419,7 @@ lemma step_UU {F : Finset UU} (hF : F.Nonempty) {f : UU → ℝ} (hK : IsKat F f
 theorem hasExt_UU : HasExt UU := by
   intro F f hK
   rcases F.eq_empty_or_nonempty with rfl | hF
-  · exact ⟨cU 0, by simp⟩
+  · exact ⟨cU 0, by simp only [notMem_empty, IsEmpty.forall_iff, implies_true]⟩
   have P0 : ∀ a ∈ F, |dist (cU 0) a - f a| ≤ (1 / 2) ^ 0 := by
     intro a ha
     rw [pow_zero, abs_le]
@@ -1470,7 +1481,7 @@ def put {V : Type} (p : V) (i : Fin 3) (a : V) : Nodes p := by
   exact if h : a = p then none else some (i, ⟨a, h⟩)
 
 @[simp] theorem put_root {V : Type} (p : V) (i : Fin 3) : put p i p = none := by
-  simp [put]
+  simp only [put, ↓reduceDIte, ne_eq]
 
 /-- Forget the branch. -/
 def fold {V : Type} (p : V) : Nodes p → V
@@ -1486,7 +1497,7 @@ theorem put_eq {V : Type} {p a b : V} {i j : Fin 3} :
   classical
   constructor
   · intro h
-    have he : a = b := by simpa using congrArg (fold p) h
+    have he : a = b := by simpa only [fold_put] using congrArg (fold p) h
     subst b
     refine ⟨rfl, ?_⟩
     by_cases ha : a = p
@@ -1680,7 +1691,7 @@ theorem isOpen_cone (s : ℚ) (x : Carrier) : IsOpen[topS s] {y | rel s x y} :=
 
 /-- Points over the origin have level `1`. -/
 theorem lev_of_proj_eq_zero {x : Carrier} (h : proj x = 0) : lev x = 1 := by
-  simp [lev, h]
+  simp only [lev, h, Prod.fst_zero, lt_self_iff_false, ↓reduceIte]
 
 /-- Two distinct functionals of the family agreeing on two points force the points to coincide. -/
 theorem proj_eq_of_phi_eq {s r : ℚ} (hsr : s ≠ r) {p q : ℚ × ℚ} (hs : phi s p = phi s q)
@@ -1699,7 +1710,8 @@ theorem eq_of_rel_rel {s r : ℚ} (hsr : s ≠ r) {x y : Carrier} (hs : rel s x 
     x = y := by
   have hp : proj x = proj y := proj_eq_of_phi_eq hsr hs.1 hr.1
   by_cases h0 : proj x = 0
-  · have hφ : phi s (proj x) = 0 := by simp [phi, h0]
+  · have hφ : phi s (proj x) = 0 := by simp only [phi, h0, Prod.snd_zero, Prod.fst_zero, mul_zero,
+      sub_self]
     rcases hs.2 with h | h | h | h
     · exact absurd hφ h
     · rw [lev_of_proj_eq_zero h0, lev_of_proj_eq_zero (hp ▸ h0)] at h
@@ -1735,7 +1747,7 @@ noncomputable def pt (s r a b : ℚ) : Carrier :=
 
 /-- The value of `phi r` at `pt s r a b` is `a`. -/
 theorem phi_r_pt {s r : ℚ} (a b : ℚ) : phi r (proj (pt s r a b)) = a := by
-  simp [pt, proj, phi]
+  simp only [phi, proj, pt, add_sub_cancel_right]
 
 /-- The value of `phi s` at `pt s r a b` is `b`. -/
 theorem phi_s_pt {s r : ℚ} (hsr : s ≠ r) (a b : ℚ) : phi s (proj (pt s r a b)) = b := by
@@ -1769,7 +1781,7 @@ theorem pt_mem_of_mem {s r : ℚ} (hsr : s ≠ r) {U : Set Carrier} (hUs : IsOpe
     have h0 := proj_eq_zero_of_phi hsr h.1 h.2
     let w : Carrier := Sum.inl (1, s)
     have hw : w ∈ U := by
-      refine hUs ⟨by rw [h.1]; simp [phi, w, proj], Or.inr (Or.inl ?_)⟩ hx
+      refine hUs ⟨by rw [h.1]; simp only [phi, proj, mul_one, sub_self, w], Or.inr (Or.inl ?_)⟩ hx
       rw [lev_of_proj_eq_zero h0]
       norm_num [lev, w, proj]
     refine key w hw (Or.inr ?_)

@@ -2,13 +2,13 @@ id: TBE-J-00003
 slug: covering-dimension-t-equivalence
 title: "Preservation of Covering Dimension Under t-Equivalence"
 short_title: "Covering dimension under t-equivalence"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -59,6 +59,10 @@ novelty_note: >-
   prior proof of the general $t$-equivalence theorem was located in our checks;
   as always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00003-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

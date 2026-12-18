@@ -2,14 +2,14 @@ id: TBE-J-00024
 slug: spread-hl-squares-cp
 title: "Spread and Hereditary Lindelöf Degree of Squares $C_p(X) \\times C_p(X)$"
 short_title: "Spread and hereditary Lindelöf degree of $C_p(X) \\times C_p(X)$"
-version: "1.0.1"
+version: "1.0.2"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus 5.5"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra and Claude Opus 5.5"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -79,6 +79,10 @@ novelty_note: >-
   $s(C_p(X) \times C_p(X)) = s(C_p(X))$; as always, no priority claim is made
   beyond the checked references.
 versions:
+  - version: "1.0.2"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00024-v1.0.2.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Added links to follow-up open problems TBE-OP-11242 and TBE-OP-11243 (countable case)."

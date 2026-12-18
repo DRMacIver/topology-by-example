@@ -270,7 +270,7 @@ theorem bihomogeneous_of_compact_homogeneous_stronglyLocallyHomogeneous
     obtain ⟨⟨U, hU, hy⟩, hxU⟩ := hx
     let A := Uᶜ ∩ f ⁻¹' U
     have hA : IsClopen A := hU.compl.inter (hU.preimage f.continuous)
-    have hxA : x ∈ A := ⟨hxU, by simpa [hf] using hy⟩
+    have hxA : x ∈ A := ⟨hxU, by simpa only [mem_preimage, hf] using hy⟩
     have hd : ∀ z ∈ A, f z ∉ A := fun _ hz he ↦ he.1 hz.2
     let k := clopenSwap f A hA hd
     have hk : k x = y := (clopenSwap_apply_of_mem _ _ _ _ hxA).trans hf
@@ -369,7 +369,7 @@ private theorem admitsGroup_of_sharp_action {X : Type*} [MetricSpace X] [Compact
     rintro _ ⟨g, hg, rfl⟩
     have hv := hu.preimage (continuous_mul_const g)
     have hn := effros_nhds_of_transitive act continuous_homeoPairs_act
-      (fun _ ↦ rfl) (fun _ _ _ ↦ rfl) trans (act g x) hv (by simpa)
+      (fun _ ↦ rfl) (fun _ _ _ ↦ rfl) trans (act g x) hv (by simpa only [Set.mem_preimage, one_mul])
     apply Filter.mem_of_superset hn
     rintro _ ⟨f, hf, rfl⟩
     exact ⟨f * g, hf, rfl⟩
@@ -838,16 +838,18 @@ namespace CompactUltrafilterDoubledCantor
 private theorem isOpen_range_nat : IsOpen (range nat) := by
   rw [isOpen_iff]
   refine ⟨fun _ ↦ ?_, (fun ⟨_, h⟩ ↦ by cases h), ?_, (fun _ ⟨_, h⟩ ↦ by cases h)⟩
-  · have : {n : ℕ | nat n ∈ range nat} = univ := by ext n; simp
+  · have : {n : ℕ | nat n ∈ range nat} = univ := by ext n; simp only [mem_range, nat.injEq,
+      exists_eq, ofPred_true, mem_univ]
     rw [this]; exact Filter.univ_mem
-  · have : base ⁻¹' range nat = ∅ := by ext c; simp
+  · have : base ⁻¹' range nat = ∅ := by ext c; simp only [mem_preimage, mem_range, reduceCtorEq,
+      exists_const, mem_empty_iff_false]
     rw [this]; exact isOpen_empty
 
 private theorem isOpen_range_base : IsOpen (range base) := by
   rw [isOpen_iff]
   refine ⟨(fun ⟨_, _, h⟩ ↦ by cases h), (fun ⟨_, h⟩ ↦ by cases h), ?_,
     (fun _ ⟨_, h⟩ ↦ by cases h)⟩
-  have : base ⁻¹' range base = univ := by ext c; simp
+  have : base ⁻¹' range base = univ := by ext c; simp only [preimage_range, mem_univ]
   rw [this]; exact isOpen_univ
 
 private theorem isOpenEmbedding_base : IsOpenEmbedding base := by
@@ -870,7 +872,7 @@ theorem separableSpace : SeparableSpace CompactUltrafilterDoubledCantor := by
   | infty =>
     have hcof : ({n : ℕ | nat n ∈ U}ᶜ : Set ℕ).Finite := hUo.2.1 hxU
     obtain ⟨n, hn⟩ := hcof.infinite_compl.nonempty
-    exact ⟨nat n, by simpa using hn, Or.inl ⟨n, rfl⟩⟩
+    exact ⟨nat n, by simpa only [compl_compl, mem_ofPred_eq] using hn, Or.inl ⟨n, rfl⟩⟩
   | base c =>
     obtain ⟨d, hdD, hdb⟩ := hDdense.exists_mem_open hUo.2.2.1 ⟨c, hxU⟩
     exact ⟨base d, hdb, Or.inr ⟨d, hdD, rfl⟩⟩
@@ -889,7 +891,7 @@ theorem not_firstCountableTopology : ¬FirstCountableTopology CompactUltrafilter
   have hinf (k : ℕ) : {n : ℕ | nat n ∈ U k}.Infinite := by
     intro hfin
     have hcompl : ({n : ℕ | nat n ∈ U k}ᶜ : Set ℕ) ∈ (hyperfilter ℕ : Filter ℕ) :=
-      hyperfilter_le_cofinite (mem_cofinite.mpr (by simpa using hfin))
+      hyperfilter_le_cofinite (mem_cofinite.mpr (by simpa only [compl_compl] using hfin))
     obtain ⟨n, hn1, hn2⟩ := Filter.nonempty_of_mem (Filter.inter_mem (hmem k) hcompl)
     exact hn2 hn1
   have hchoose : ∃ a : ℕ → ℕ, (∀ k, nat (a k) ∈ U k) ∧ (∀ k, a k ≠ 0) ∧ StrictMono a := by
@@ -928,10 +930,13 @@ theorem not_firstCountableTopology : ¬FirstCountableTopology CompactUltrafilter
   have hWo : IsOpen W := by
     rw [isOpen_iff]
     refine ⟨fun _ ↦ ?_, (fun ⟨_, _, h⟩ ↦ by cases h), ?_, (fun _ ⟨_, _, h⟩ ↦ by cases h)⟩
-    · have : {n : ℕ | nat n ∈ W} = T ∪ {0} := by ext n; simp [W]
+    · have : {n : ℕ | nat n ∈ W} = T ∪ {0} := by ext n; simp only [union_singleton,
+        image_insert_eq, mem_insert_iff, nat.injEq, mem_image, exists_eq_right, mem_ofPred_eq, W]
       rw [this]
       exact Filter.mem_of_superset hTmem subset_union_left
-    · have : base ⁻¹' W = ∅ := by ext c; simp [W]
+    · have : base ⁻¹' W = ∅ := by ext c; simp only [union_singleton, image_insert_eq, mem_preimage,
+        mem_insert_iff, reduceCtorEq, mem_image, and_false, exists_const, or_self,
+        mem_empty_iff_false, W]
       rw [this]; exact isOpen_empty
   have hWnhds : W ∈ 𝓝 (nat 0) := hWo.mem_nhds ⟨0, Or.inr rfl, rfl⟩
   obtain ⟨k, hksub⟩ := hUbasis.mem_iff.mp hWnhds
@@ -959,7 +964,7 @@ theorem not_baireSpace : ¬BaireSpace CompactUltrafilterDoubledCantor := by
     · subst hx
       have hUmem := hUo.1 ⟨m, hxU⟩
       have hne : ({m}ᶜ : Set ℕ) ∈ (hyperfilter ℕ : Filter ℕ) :=
-        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp))
+        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
       obtain ⟨k, hkU, hkm⟩ := Filter.nonempty_of_mem (Filter.inter_mem hUmem hne)
       exact ⟨nat k, hkU, fun h ↦ hkm (nat.inj h)⟩
     · exact ⟨x, hxU, hx⟩
@@ -987,7 +992,9 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet CompactUltrafilter
     have hUo : IsOpen U := by
       rw [isOpen_iff]
       refine ⟨fun _ ↦ ?_, fun hinf ↦ ?_, ?_, fun c hc ↦ ?_⟩
-      · have : {n : ℕ | nat n ∈ U} = univ := by ext n; simp [U]
+      · have : {n : ℕ | nat n ∈ U} = univ := by ext n; simp only [mem_union, mem_image,
+          reduceCtorEq, and_false, exists_const, or_self, mem_range, nat.injEq, exists_eq, or_true,
+          ofPred_true, mem_univ, U]
         rw [this]; exact Filter.univ_mem
       · rcases hinf with (⟨_, _, h⟩ | ⟨_, _, h⟩) | ⟨_, h⟩ <;> cases h
       · have : base ⁻¹' U = W := by
@@ -1007,7 +1014,9 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet CompactUltrafilter
           · cases h
         refine ⟨W, hWo, hcW, fun c' hc' ↦ Or.inl (Or.inr ⟨c', hc', rfl⟩),
           fun c' hc' _ ↦ Or.inl (Or.inl ⟨c', hc', rfl⟩), ?_⟩
-        have : {n : ℕ | nat n ∈ U} = univ := by ext n; simp [U]
+        have : {n : ℕ | nat n ∈ U} = univ := by ext n; simp only [mem_union, mem_image,
+            reduceCtorEq, and_false, exists_const, or_self, mem_range, nat.injEq, exists_eq,
+            or_true, ofPred_true, mem_univ, U]
         rw [this]; exact Filter.univ_mem
     have hpre : proj ⁻¹' W = Subtype.val ⁻¹' U := by
       ext ⟨x, hx⟩
@@ -1073,7 +1082,7 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet CompactUltrafilter
         have hceq : c = c₀ := by
           rw [← hpc]
           have : proj ⟨dup c, hzv ▸ hSD hzS⟩ = c := rfl
-          simpa [hzv] using this.symm
+          simpa only [hzv] using this.symm
         exact congrArg dup hceq
   rcases hcases with hbase | hdup
   · exact (hbase x hx).trans (hbase y hy).symm
@@ -1104,7 +1113,7 @@ private theorem hasT2Nbhd_iff (x : CompactUltrafilterDoubledCantor) :
     | nat n =>
       have hUmem := hUo.1 ⟨n, hxU⟩
       have hne : ({n}ᶜ : Set ℕ) ∈ (hyperfilter ℕ : Filter ℕ) :=
-        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp))
+        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
       obtain ⟨m, hmU, hmn⟩ := Filter.nonempty_of_mem (Filter.inter_mem hUmem hne)
       exact (not_t2_of_nat_pair hUo hxU hmU (Ne.symm hmn) hT2).elim
     | infty =>
@@ -1117,7 +1126,7 @@ private theorem hasT2Nbhd_iff (x : CompactUltrafilterDoubledCantor) :
       obtain ⟨_, _, _, _, _, hu⟩ := hUo.2.2.2 c hxU
       obtain ⟨n, hnU⟩ := Filter.nonempty_of_mem hu
       have hne : ({n}ᶜ : Set ℕ) ∈ (hyperfilter ℕ : Filter ℕ) :=
-        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp))
+        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
       obtain ⟨m, hmU, hmn⟩ := Filter.nonempty_of_mem (Filter.inter_mem hu hne)
       exact (not_t2_of_nat_pair hUo hnU hmU (Ne.symm hmn) hT2).elim
   · rintro ⟨c, rfl⟩
@@ -1136,7 +1145,7 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace CompactUltrafilterDoubledCanto
     let : T2Space U := hT2
     let f : (e '' U : Set _) → U := fun y ↦ ⟨e.symm y.val, by
       obtain ⟨x, hxU, hxe⟩ := y.property
-      simpa [← hxe] using hxU⟩
+      simpa only [← hxe, Homeomorph.symm_apply_apply] using hxU⟩
     exact T2Space.of_injective_continuous (f := f)
       (fun a b hab ↦ Subtype.ext (e.symm.injective (congrArg Subtype.val hab)))
       ((e.symm.continuous.comp continuous_subtypeVal).subtype_mk _)
@@ -1164,19 +1173,26 @@ private theorem closure_range_base :
     let c' : ℕ → Bool := Function.update c N (!c N)
     have hc'W : c' ∈ W := hsub fun i hi ↦ by
       have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
-      simpa [c', hiN] using (hVo i hi).2
-    have hne : c' ≠ c := fun h ↦ by have := congrFun h N; simp [c'] at this
+      simpa only [ne_eq, hiN, not_false_eq_true, Function.update_of_ne, c'] using (hVo i hi).2
+    have hne : c' ≠ c := fun h ↦ by have := congrFun h N; simp only [Function.update_self,
+        Bool.not_eq_eq_eq_not, Bool.eq_not_self, c'] at this
     exact ⟨base c', hbase c' hc'W hne, c', rfl⟩
   | infty =>
     simp only [mem_union, mem_range, reduceCtorEq, exists_false, or_self, iff_false, not_forall]
     refine ⟨{infty} ∪ range nat, ?_, Or.inl rfl, ?_⟩
     · rw [isOpen_iff]
       refine ⟨fun _ ↦ ?_, fun _ ↦ ?_, ?_, fun _ h ↦ ?_⟩
-      · have : {n : ℕ | nat n ∈ ({infty} ∪ range nat : Set _)} = univ := by ext n; simp
+      · have : {n : ℕ | nat n ∈ ({infty} ∪ range nat : Set _)} = univ := by ext n; simp only [
+          singleton_union, mem_insert_iff, reduceCtorEq, mem_range, nat.injEq, exists_eq, or_true,
+          ofPred_true, mem_univ]
         rw [this]; exact Filter.univ_mem
-      · have : {n : ℕ | nat n ∉ ({infty} ∪ range nat : Set _)} = ∅ := by ext n; simp
+      · have : {n : ℕ | nat n ∉ ({infty} ∪ range nat : Set _)} = ∅ := by ext n; simp only [
+          singleton_union, mem_insert_iff, reduceCtorEq, mem_range, nat.injEq, exists_eq, or_true,
+          not_true_eq_false, ofPred_false, mem_empty_iff_false]
         rw [this]; exact finite_empty
-      · have : base ⁻¹' ({infty} ∪ range nat : Set _) = ∅ := by ext c; simp
+      · have : base ⁻¹' ({infty} ∪ range nat : Set _) = ∅ := by ext c; simp only [singleton_union,
+          mem_preimage, mem_insert_iff, reduceCtorEq, mem_range, exists_const, or_self,
+          mem_empty_iff_false]
         rw [this]; exact isOpen_empty
       · rcases h with h | ⟨_, h⟩ <;> cases h
     · rintro ⟨_, (h1 | ⟨_, h1⟩), ⟨_, h2⟩⟩ <;> rw [← h2] at h1 <;> cases h1
@@ -1203,7 +1219,7 @@ theorem not_countableDenseHomogeneousSpace :
     | infty =>
       have hcof : ({n : ℕ | nat n ∈ U}ᶜ : Set ℕ).Finite := hUo.2.1 hxU
       obtain ⟨n, hn⟩ := hcof.infinite_compl.nonempty
-      exact ⟨nat n, by simpa using hn, Or.inl ⟨n, rfl⟩⟩
+      exact ⟨nat n, by simpa only [compl_compl, mem_ofPred_eq] using hn, Or.inl ⟨n, rfl⟩⟩
     | base c =>
       obtain ⟨q, hqQ, hqb⟩ := hQdense.exists_mem_open hUo.2.2.1 ⟨c, hxU⟩
       exact ⟨base q, hqb, Or.inr ⟨q, hqQ, rfl⟩⟩
@@ -1302,7 +1318,7 @@ totally disconnected. -/
 theorem hasCountableDispersionSet [TotallyDisconnectedSpace B] :
     HasCountableDispersionSet (UltrafilterCorkscrewTree B) := by
   refine ⟨range apex, countable_range apex, ?_⟩
-  have heq : (range (apex (B := B)))ᶜ = (apex '' (univ : Set ℕ))ᶜ := by simp
+  have heq : (range (apex (B := B)))ᶜ = (apex '' (univ : Set ℕ))ᶜ := by simp only [image_univ]
   rw [heq]
   exact isTotallyDisconnected_compl_apex (B := B) (B₀ := univ) Filter.univ_mem
 
@@ -1317,7 +1333,7 @@ theorem not_firstCountableTopology :
     have hpre : IsOpen (copy (.apex 0 : UltrafilterCorkscrewTree B) ⁻¹' V) :=
       hVo.preimage (continuous_copy _)
     have htop : topPt 0 ∈ copy (.apex 0 : UltrafilterCorkscrewTree B) ⁻¹' V := by
-      simpa [mem_preimage, copy_topPt] using h0V
+      simpa only [mem_preimage, copy_topPt] using h0V
     obtain ⟨b, hb⟩ := exists_slice_subset_of_isOpen hpre htop
     exact ⟨b, hb.trans (preimage_mono hVU)⟩
   choose b hb using hslice
@@ -1329,7 +1345,7 @@ theorem not_firstCountableTopology :
     rw [isClosed_iff]
     refine ⟨?_, fun w ↦ isClosed_copy_preimage_singleton w x⟩
     have : base ⁻¹' ({x} : Set (UltrafilterCorkscrewTree B)) = ∅ := by
-      ext b'; simp [x]
+      ext b'; simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, mem_empty_iff_false, x]
     rw [this]; exact isClosed_empty
   have hWnhds : ({x}ᶜ : Set (UltrafilterCorkscrewTree B)) ∈ 𝓝 (.apex 0) :=
     hclosed.isOpen_compl.mem_nhds hx_ne.symm
@@ -1340,7 +1356,7 @@ theorem not_firstCountableTopology :
     exact WithTop.coe_lt_coe.mpr (hc m)
   have hx_mem : x ∈ U m := by
     have := hb m hp_mem
-    simpa [mem_preimage, copy_ord, x] using this
+    simpa only [ne_eq, mem_preimage, copy_ord] using this
   exact hmsub hx_mem rfl
 
 /-- `UltrafilterCorkscrewTree B` is not separable. -/
@@ -1365,8 +1381,10 @@ theorem not_separableSpace : ¬SeparableSpace (UltrafilterCorkscrewTree B) := by
           (∀ {w' : UltrafilterCorkscrewTree B}, w'.depth = 1 → z ∈ openDesc w' → w = w') := by
       intro z
       induction z with
-      | apex n => intro w _ h; have := depth_ge_of_mem_openDesc h; simp [depth] at this
-      | base b => intro w _ h; have := depth_ge_of_mem_openDesc h; simp [depth] at this
+      | apex n => intro w _ h; have := depth_ge_of_mem_openDesc h; simp only [depth,
+          nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero, and_false] at this
+      | base b => intro w _ h; have := depth_ge_of_mem_openDesc h; simp only [depth,
+          nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero, and_false] at this
       | child u r ih =>
         intro w hw hu w' hw' hu'
         by_cases hdu : u.depth = 1
@@ -1488,12 +1506,13 @@ theorem not_baireSpace : ¬BaireSpace (UltrafilterCorkscrewTree B) := by
   have hUopen (n : ℕ) : IsOpen (U n) := by
     cases n with
     | zero =>
-      have : U 0 = univ := by ext x; simp [U]
+      have : U 0 = univ := by ext x; simp only [zero_le, ofPred_true, mem_univ, U]
       rw [this]; exact isOpen_univ
     | succ m =>
       rw [isOpen_iff]
       refine ⟨?_, fun w ↦ ?_⟩
-      · have : base ⁻¹' U (m + 1) = ∅ := by ext b; simp [U, depth]
+      · have : base ⁻¹' U (m + 1) = ∅ := by ext b; simp only [Order.add_one_le_iff,
+          preimage_ofPred_eq, depth, not_lt_zero, ofPred_false, mem_empty_iff_false, U]
         rw [this]; exact isOpen_empty
       · by_cases hw : m + 1 ≤ w.depth
         · have heq : copy w ⁻¹' U (m + 1) = (topPts univ)ᶜ := by
@@ -1501,7 +1520,7 @@ theorem not_baireSpace : ¬BaireSpace (UltrafilterCorkscrewTree B) := by
             constructor
             · rintro (⟨rfl, _⟩ | ⟨k, _, hk⟩ | ⟨p, rfl, _⟩)
               · rintro ⟨k, -, h⟩; exact topPt_ne_neg k h
-              · simp [U, depth] at hk
+              · simp only [Order.add_one_le_iff, mem_ofPred_eq, depth, not_lt_zero, U] at hk
               · rintro ⟨k, -, h⟩; exact p.property.2 k h.symm
             · intro hz
               rcases halfCorkscrew_cases z with rfl | ⟨k, rfl⟩ | ⟨p, rfl⟩
@@ -1515,7 +1534,7 @@ theorem not_baireSpace : ¬BaireSpace (UltrafilterCorkscrewTree B) := by
               constructor
               · rintro (⟨_, h⟩ | ⟨k, _, h⟩ | ⟨p, rfl, _⟩)
                 · exact (hw h).elim
-                · simp [U, depth] at h
+                · simp only [Order.add_one_le_iff, mem_ofPred_eq, depth, not_lt_zero, U] at h
                 · rintro (h | ⟨k, -, hk⟩)
                   · exact p.property.1 h
                   · exact p.property.2 k hk.symm
@@ -1530,7 +1549,7 @@ theorem not_baireSpace : ¬BaireSpace (UltrafilterCorkscrewTree B) := by
               simp only [mem_empty_iff_false, iff_false]
               rintro (⟨_, h⟩ | ⟨k, _, h⟩ | ⟨p, _, h⟩)
               · exact hw h
-              · simp [U, depth] at h
+              · simp only [Order.add_one_le_iff, mem_ofPred_eq, depth, not_lt_zero, U] at h
               · simp [U, depth] at h; omega
             rw [heq]; exact isOpen_empty
   have hUdense (n : ℕ) : Dense (U n) := by
@@ -1543,7 +1562,8 @@ theorem not_baireSpace : ¬BaireSpace (UltrafilterCorkscrewTree B) := by
       | succ k ih =>
         obtain ⟨x, hxV, hxk⟩ := ih
         have hpre : IsOpen (copy x ⁻¹' V) := hVo.preimage (continuous_copy x)
-        have hneg : HalfCorkscrew.neg ∈ copy x ⁻¹' V := by simpa [mem_preimage, copy_neg] using hxV
+        have hneg : HalfCorkscrew.neg ∈ copy x ⁻¹' V := by simpa only [mem_preimage,
+            copy_neg] using hxV
         obtain ⟨N, -, hNsub⟩ := exists_tail_subset_of_isOpen hpre hneg
         let z : HalfCorkscrew := chart (N + 2) (UltrafilterPlank.mkNat (↑(⊥ : OmegaOne)) 0)
         have hz_tail : z ∈ tail N :=
@@ -1555,12 +1575,13 @@ theorem not_baireSpace : ¬BaireSpace (UltrafilterCorkscrewTree B) := by
           have hpK : UltrafilterPlank.mkNat (↑(⊥ : OmegaOne)) 0 ∉ UltrafilterPlank.K := fun hK ↦
             OnePoint.coe_ne_infty ⊥ hK
           obtain ⟨hs, _⟩ := HalfCorkscrew.point.inj h
-          simp [HalfCorkscrew.slot, hpH, hpK] at hs
+          simp only [slot, hpH, ↓reduceIte, hpK, Nat.zero_div, zero_add, Nat.reduceDiv, ite_self,
+              Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false] at hs
         let p : HalfCorkscrew.Ord := ⟨z, hz_ne_neg, hz_ne_top⟩
         have hxmem : .child x p ∈ V := by
           rw [← copy_ord x p]
           exact hNsub hz_tail
-        exact ⟨.child x p, hxmem, by simp [depth]; omega⟩
+        exact ⟨.child x p, hxmem, by simp only [depth, add_le_add_iff_right]; omega⟩
     obtain ⟨x, hxV, hxn⟩ := hstep n
     exact ⟨x, hxV, hxn⟩
   have hbd := hb.baire_property U hUopen hUdense
@@ -1578,9 +1599,9 @@ omit [TopologicalSpace B] in
 private theorem collapse_copy (w : UltrafilterCorkscrewTree B) (x : HalfCorkscrew) :
     collapse (copy w x) = copy (collapse w) x := by
   rcases halfCorkscrew_cases x with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-  · simp
-  · simp [collapse]
-  · simp [collapse]
+  · simp only [copy_neg]
+  · simp only [copy_topPt, collapse]
+  · simp only [ne_eq, copy_ord, collapse]
 
 private theorem continuous_collapse : Continuous (collapse (B := B)) := by
   classical
@@ -1593,7 +1614,7 @@ private theorem continuous_collapse : Continuous (collapse (B := B)) := by
       ext b; by_cases h : (.base () : UltrafilterCorkscrewTree PUnit) ∈ U <;> simp [collapse, h]
     rw [this]; split_ifs <;> [exact isOpen_univ; exact isOpen_empty]
   · have : copy w ⁻¹' (collapse ⁻¹' U) = copy (collapse w) ⁻¹' U := by
-      ext x; simp [collapse_copy]
+      ext x; simp only [mem_preimage, collapse_copy]
     rw [this]; exact hUo.2 (collapse w)
 
 /-- If `B` is not Urysohn (`¬T25Space B`), then `UltrafilterCorkscrewTree B` is not homogeneous. -/
@@ -1626,7 +1647,8 @@ theorem not_homogeneousSpace_of_not_t25Space (hB : ¬T25Space B) :
   let f : UltrafilterCorkscrewTree B → UltrafilterCorkscrewTree PUnit := collapse ∘ e
   have hf : Continuous f := continuous_collapse.comp e.continuous
   have hV' : f ⁻¹' V ∈ 𝓝 x := by
-    have : f x = collapse (.apex 0 : UltrafilterCorkscrewTree B) := by simp [f, he]
+    have : f x = collapse (.apex 0 : UltrafilterCorkscrewTree B) := by simp only [
+        Function.comp_apply, he, f]
     exact hf.continuousAt.preimage_mem_nhds (this ▸ hV)
   have hU' : f ⁻¹' U ∈ 𝓝 y := hf.continuousAt.preimage_mem_nhds hU
   apply hnosep (f ⁻¹' V) hV' (f ⁻¹' U) hU'
@@ -1829,7 +1851,7 @@ theorem cuts (D : Set X) (g : X → ℝ) (hg : Continuous g)
     exact hm ⟨(hl' (i+1)).le, hr' (i+1)⟩
   have h0 : r < 1/4 := by
     have hh : r < ((1/4 : ℚ) : ℝ) := hu' 0
-    simpa using hh
+    simpa only [one_div, gt_iff_lt, Rat.cast_inv, Rat.cast_ofNat] using hh
   obtain ⟨x, hx, hgx⟩ := hr r ⟨hl' 0, h0⟩ hirr
   refine ⟨s, x, rfl, fun _ ↦ rfl, fun i h ↦ ?_⟩
   rcases h with (h | h) | h
@@ -1849,8 +1871,8 @@ private theorem irr {D : Set X} {g : X → ℝ} (hg : Continuous g) (hd : IsClos
   change (x ∉ D ∨ (q : ℝ) ≤ g x) ↔ x ∉ D ∨ (q : ℝ) < g x
   by_cases h : x ∈ D
   · have hn : (q : ℝ) ≠ g x := fun he ↦ hi x h ⟨q, he⟩
-    simp [h, le_iff_lt_or_eq, hn]
-  simp [h]
+    simp only [h, not_true_eq_false, le_iff_lt_or_eq, hn, or_false, false_or]
+  simp only [h, not_false_eq_true, true_or]
 
 open IndiscreteExtension in
 theorem indiscrete_rational : ¬Wins .point .fin .sequence IndiscreteRationalExtension := by
@@ -1953,7 +1975,7 @@ theorem metacompactSpace : MetacompactSpace (MichaelLine × (ℕ → ℕ)) := by
   let : DiscreteTopology I := discreteTopology_iff_isOpen_singleton.mpr fun x ↦ by
     have he : ({x} : Set I) = Subtype.val ⁻¹' ({(x : MichaelLine)} : Set MichaelLine) := by
       ext y
-      simp [Subtype.ext_iff]
+      simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
     rw [he]
     exact (MichaelLine.isOpen_singleton x.property).preimage continuous_subtypeVal
   let D : Set (MichaelLine × (ℕ → ℕ)) := I ×ˢ univ
@@ -2533,7 +2555,7 @@ theorem sigma_vector : RealVectorTopologySpace (sigmaGroup Γ) := by
       change {i | (c • x) i ≠ 0}.Countable
       apply hs.mono
       intro i hi
-      exact fun hx ↦ hi (by simp [hx])⟩
+      exact fun hx ↦ hi (by simp only [Pi.smul_apply, hx, smul_eq_mul, mul_zero])⟩
   change RealVectorTopologySpace M
   exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
 
@@ -2567,7 +2589,7 @@ private theorem compact_limit : IsCountablyCompact (sigmaCube Γ) := by
     · simpa [A, h] using hn i
     have he : (x n).val i = 0 :=
       by_contra fun he ↦ h (mem_iUnion.mpr ⟨n, he⟩)
-    simp [A, h, he]
+    simp only [h, ↓reduceIte, he, mem_singleton_iff, A]
   obtain ⟨y, hy, hcl⟩ := isCountablyCompact_iff_seq_clusterPt.mp hv.isCountablyCompact x hseq
   refine ⟨y, fun i ↦ ?_, hcl⟩
   have hm : y.val i ∈ A i := hy i
@@ -2595,7 +2617,7 @@ theorem sigma_cube_properties [Uncountable Γ] :
     apply Set.not_countable_univ (α := Γ)
     apply hs.mono
     intro i _
-    exact fun e ↦ hn i (show x.val i < 1 by simp [e])
+    exact fun e ↦ hn i (show x.val i < 1 by simp only [e, zero_lt_one])
   obtain ⟨s, hs⟩ := hc.elim_finite_subcover U (fun i ↦ isOpen_lt (hev i) continuous_const) hcov
   let x : sigmaGroup Γ :=
     ⟨fun i ↦ if i ∈ s then 1 else 0, show {i | (if i ∈ s then (1 : ℝ) else 0) ≠ 0}.Countable from
@@ -2605,7 +2627,7 @@ theorem sigma_cube_properties [Uncountable Γ] :
     intro i
     by_cases h : i ∈ s <;> simp [x, h]
   obtain ⟨i, hi, he⟩ := mem_iUnion₂.mp (hs hx)
-  simp [x, U, hi] at he
+  simp only [mem_ofPred_eq, hi, ↓reduceIte, lt_self_iff_false, U, x] at he
 
 /-- An uncountable Σ-product of real lines is not Dieudonné complete. -/
 theorem sigma_not_dieudonne [Uncountable Γ] : ¬ DieudonneCompleteSpace (sigmaGroup Γ) := by

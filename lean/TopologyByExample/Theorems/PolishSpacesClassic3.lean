@@ -57,10 +57,16 @@ private theorem not_rigid_of_two_open_singletons {X : Type*} [TopologicalSpace X
         (W \ {a, b}) ∪ (if b ∈ W then {a} else ∅) ∪ (if a ∈ W then {b} else ∅) := by
       ext z
       by_cases hza : z = a
-      · subst hza; simp [hab]
+      · subst hza; simp only [mem_preimage, Equiv.swap_apply_left, mem_union, Set.mem_sdiff,
+          mem_insert_iff, mem_singleton_iff, hab, or_false, not_true_eq_false, and_false,
+          mem_ite_empty_right, and_true, false_or]
       · by_cases hzb : z = b
-        · subst hzb; simp [hab.symm]
-        · simp [Equiv.swap_apply_of_ne_of_ne hza hzb, hza, hzb]
+        · subst hzb; simp only [mem_preimage, Equiv.swap_apply_right, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hab.symm, mem_singleton_iff, or_true, not_true_eq_false, and_false,
+            mem_ite_empty_right, or_self, and_true, false_or]
+        · simp only [mem_preimage, Equiv.swap_apply_of_ne_of_ne hza hzb, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hza, mem_singleton_iff, hzb, or_self, not_false_eq_true, and_true,
+            mem_ite_empty_right, and_false, or_false]
     rw [hpre]
     have h1 : IsOpen (W \ {a, b}) := hWo.sdiff (isClosed_singleton.union isClosed_singleton)
     have h2 : IsOpen (if b ∈ W then ({a} : Set X) else ∅) := by
@@ -71,7 +77,7 @@ private theorem not_rigid_of_two_open_singletons {X : Type*} [TopologicalSpace X
   let swap : X ≃ₜ X :=
     { toEquiv := Equiv.swap a b
       continuous_toFun := hcont
-      continuous_invFun := by simpa [Equiv.symm_swap] using hcont }
+      continuous_invFun := by simpa only [Equiv.invFun_as_coe, Equiv.symm_swap] using hcont }
   have hrid := RigidSpace.out swap
   have hfix : swap a = a := by rw [hrid]; rfl
   exact hab (by simpa [swap] using hfix.symm)
@@ -99,7 +105,8 @@ private theorem not_contractible_of_retract_circle {X : Type*} [TopologicalSpace
       toFun := fun p ↦ r (H (p.1, i p.2))
       continuous_toFun := r.continuous.comp
         (H.continuous.comp (continuous_fst.prodMk (i.continuous.comp continuous_snd)))
-      map_zero_left := fun z ↦ by simpa using hri z
+      map_zero_left := fun z ↦ by simpa only [ContinuousMap.Homotopy.apply_zero,
+          ContinuousMap.id_apply] using hri z
       map_one_left := fun z ↦ by simp }⟩⟩
   exact (contractible_iff_id_nullhomotopic Circle).2 hid
 
@@ -112,13 +119,13 @@ private theorem no_nat_sq_add_sq_eq_three_mul_sq :
   by_contra hc0
   have hmod3 : a % 3 = 0 ∧ b % 3 = 0 := by
     have hrem : (a * a + b * b) % 3 = 0 := by
-      have : a * a + b * b = 3 * (c * c) := by simpa [pow_two] using hab
+      have : a * a + b * b = 3 * (c * c) := by simpa only [pow_two] using hab
       omega
     have ha3 : a % 3 < 3 := Nat.mod_lt a (by decide)
     have hb3 : b % 3 < 3 := Nat.mod_lt b (by decide)
     have hmul : ((a % 3) * (a % 3) + (b % 3) * (b % 3)) % 3 = 0 := by
       rw [Nat.add_mod, Nat.mul_mod a a, Nat.mul_mod b b] at hrem
-      simpa [Nat.add_mod, Nat.mul_mod] using hrem
+      simpa only [Nat.add_mod, Nat.mul_mod, dvd_refl, Nat.mod_mod_of_dvd] using hrem
     rcases (by omega : a % 3 = 0 ∨ a % 3 = 1 ∨ a % 3 = 2) with ha | ha | ha <;>
       rcases (by omega : b % 3 = 0 ∨ b % 3 = 1 ∨ b % 3 = 2) with hb | hb | hb <;>
       simp_all
@@ -129,7 +136,7 @@ private theorem no_nat_sq_add_sq_eq_three_mul_sq :
     omega
   have hc3 : c % 3 = 0 := by
     have hrem : (c * c) % 3 = 0 := by
-      have : c * c = 3 * (a' ^ 2 + b' ^ 2) := by simpa [pow_two] using hc2
+      have : c * c = 3 * (a' ^ 2 + b' ^ 2) := by simpa only [pow_two] using hc2
       omega
     have hlt : c % 3 < 3 := Nat.mod_lt c (by decide)
     have hmul : ((c % 3) * (c % 3)) % 3 = 0 := by
@@ -143,7 +150,7 @@ private theorem no_nat_sq_add_sq_eq_three_mul_sq :
     omega
   have hc'lt : c' < 3 * c' := by omega
   have hc'0 : c' = 0 := ih c' hc'lt a' b' hnext
-  exact hc0 (by simp [hc'0])
+  exact hc0 (by simp only [hc'0, mul_zero])
 
 /-- No rational pair `(p, q)` satisfies `p^2 + q^2 = 3`. -/
 private theorem no_rat_sq_add_sq_eq_three (p q : ℚ) :
@@ -244,11 +251,11 @@ private theorem countableDimensionalSpace_of_embedding_plane {X : Type*} [Topolo
         (hf.comp Topology.IsEmbedding.subtypeVal) hQcd hQcd (by rintro _ ⟨x, rfl⟩; exact x.property)
     | 1 =>
       exact zeroDimensional_of_embedding_plane_dense_compl (A := Q) (B := Qᶜ)
-        (hf.comp Topology.IsEmbedding.subtypeVal) hQcd (by simpa using hQd)
+        (hf.comp Topology.IsEmbedding.subtypeVal) hQcd (by simpa only [compl_compl] using hQd)
         (by rintro _ ⟨x, rfl⟩; exact x.property)
     | 2 =>
       exact zeroDimensional_of_embedding_plane_dense_compl (A := Qᶜ) (B := Q)
-        (hf.comp Topology.IsEmbedding.subtypeVal) (by simpa using hQd) hQcd
+        (hf.comp Topology.IsEmbedding.subtypeVal) (by simpa only [compl_compl] using hQd) hQcd
         (by rintro _ ⟨x, rfl⟩; exact x.property)
     | n + 3 =>
       exact zeroDimensional_of_embedding_plane_dense_compl (A := Qᶜ) (B := Qᶜ)
@@ -359,7 +366,7 @@ private theorem indecomposable_compact_not_hasCountableDispersionSet {X : Type*}
   have hmeagre : IsMeagre (⋃ d ∈ D, composant d) := by
     have _ : Countable D := hDc.to_subtype
     have heq : (⋃ d ∈ D, composant d) = ⋃ d : D, composant d.val := by
-      ext z; simp
+      ext z; simp only [mem_iUnion, exists_prop, iUnion_coe_set]
     rw [heq]
     refine isMeagre_iUnion fun d ↦ ?_
     rw [composant_eq_iUnion]
@@ -464,7 +471,7 @@ private theorem discreteRationalExtension_not_isOpen_sqrtTwo :
       𝓝 (DiscreteExtension.toReal.symm (√2)) := ho.mem_nhds rfl
   rw [DiscreteExtension.nhds_of_notMem hnotmem, mem_comap] at hnhds
   obtain ⟨U, hU, hUsub⟩ := hnhds
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (by simpa using hU : U ∈ 𝓝 (√2))
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (by simpa only [Equiv.apply_symm_apply] using hU)
   have hpt : √2 + ε / 2 ∈ U := hball (by
     rw [Metric.mem_ball, Real.dist_eq, show √2 + ε / 2 - √2 = ε / 2 by ring,
       abs_of_pos (half_pos hε)]
@@ -522,7 +529,7 @@ theorem discreteRationalExtension_not_countableDenseHomogeneous :
   have hs2 : s2 ∈ h '' Q := hh.symm ▸ mem_insert s2 Q
   obtain ⟨q, hqQ, hqeq⟩ := hs2
   have hqo : IsOpen ({q} : Set DiscreteRationalExtension) := DiscreteExtension.isOpen_singleton hqQ
-  have himg : h '' {q} = {s2} := by simp [hqeq]
+  have himg : h '' {q} = {s2} := by simp only [image_singleton, hqeq]
   exact discreteRationalExtension_not_isOpen_sqrtTwo (himg ▸ h.isOpenMap _ hqo)
 
 /-- The discrete rational extension is not rigid (swapping the isolated points `0` and `1` is a
@@ -533,8 +540,8 @@ theorem discreteRationalExtension_not_rigid : ¬RigidSpace DiscreteRationalExten
     have := congrArg (DiscreteExtension.toReal (D := range ((↑) : ℚ → ℝ))) h
     norm_num at this
   exact not_rigid_of_two_open_singletons hne
-    (DiscreteExtension.isOpen_singleton ⟨0, by simp⟩)
-    (DiscreteExtension.isOpen_singleton ⟨1, by simp⟩)
+    (DiscreteExtension.isOpen_singleton ⟨0, by simp only [Rat.cast_zero, Equiv.apply_symm_apply]⟩)
+    (DiscreteExtension.isOpen_singleton ⟨1, by simp only [Rat.cast_one, Equiv.apply_symm_apply]⟩)
 
 /-- The discrete rational extension does not have the fixed-point property. -/
 theorem discreteRationalExtension_not_fixedPointProperty :
@@ -634,15 +641,17 @@ theorem irrationalCoordinatePlane_not_contractible :
     have h2 : p.val.2 = 0 := congrArg Complex.im hp
     rcases p.property with hirr | hirr
     · rw [h1] at hirr
-      exact hirr ⟨0, by simp⟩
+      exact hirr ⟨0, by simp only [Rat.cast_zero]⟩
     · rw [h2] at hirr
-      exact hirr ⟨0, by simp⟩
+      exact hirr ⟨0, by simp only [Rat.cast_zero]⟩
   have hnorm_ne : ∀ p : IrrationalCoordinatePlane, (‖toC p‖ : ℂ) ≠ 0 := fun p ↦
     Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 (htoC_ne p))
   have hr_mem : ∀ p : IrrationalCoordinatePlane,
       toC p / (‖toC p‖ : ℂ) ∈ Submonoid.unitSphere ℂ := by
     intro p
-    simp [Submonoid.unitSphere, norm_ne_zero_iff.2 (htoC_ne p)]
+    simp only [Submonoid.unitSphere, Submonoid.mem_mk, Subsemigroup.mem_mk, mem_sphere_iff_norm,
+        sub_zero, Complex.norm_div, Complex.norm_real, norm_norm, ne_eq,
+        norm_ne_zero_iff.2 (htoC_ne p), not_false_eq_true, div_self]
   let r : C(IrrationalCoordinatePlane, Circle) :=
     { toFun := fun p ↦ ⟨toC p / (‖toC p‖ : ℂ), hr_mem p⟩
       continuous_toFun :=
@@ -654,9 +663,9 @@ theorem irrationalCoordinatePlane_not_contractible :
   have htoC_i : toC (i z) = (√3 : ℂ) * (z : ℂ) := by
     apply Complex.ext
     · change √3 * (z : ℂ).re = ((√3 : ℂ) * (z : ℂ)).re
-      simp
+      simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
     · change √3 * (z : ℂ).im = ((√3 : ℂ) * (z : ℂ)).im
-      simp
+      simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
   have hnorm_i : ‖toC (i z)‖ = √3 := by
     rw [htoC_i, norm_mul, Complex.norm_real, Real.norm_eq_abs,
       abs_of_nonneg (Real.sqrt_nonneg 3), Circle.norm_coe, mul_one]
@@ -669,7 +678,7 @@ private def irrationalCoordinatePlaneShift :
     IrrationalCoordinatePlane ≃ₜ IrrationalCoordinatePlane where
   toFun p := ⟨(p.val.1 + 1, p.val.2), by
     rcases p.property with h | h
-    · exact Or.inl (by simpa using h.add_intCast 1)
+    · exact Or.inl (by simpa only [Int.cast_one] using h.add_intCast 1)
     · exact Or.inr h⟩
   invFun p := ⟨(p.val.1 - 1, p.val.2), by
     rcases p.property with h | h
@@ -698,7 +707,7 @@ theorem irrationalCoordinatePlane_not_fixedPointProperty :
   obtain ⟨p, hp⟩ := FixedPointProperty.out irrationalCoordinatePlaneShift
     irrationalCoordinatePlaneShift.continuous
   have h1 := congrArg (fun q : IrrationalCoordinatePlane ↦ q.val.1) hp
-  dsimp [irrationalCoordinatePlaneShift] at h1
+  dsimp only [irrationalCoordinatePlaneShift, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk] at h1
   linarith
 
 /-- The irrational-coordinate plane is not rigid. -/
@@ -708,7 +717,7 @@ theorem irrationalCoordinatePlane_not_rigid : ¬RigidSpace IrrationalCoordinateP
   obtain ⟨p⟩ := (inferInstance : Nonempty IrrationalCoordinatePlane)
   have hfix : irrationalCoordinatePlaneShift p = p := by rw [hrid]; rfl
   have h1 := congrArg (fun q : IrrationalCoordinatePlane ↦ q.val.1) hfix
-  dsimp [irrationalCoordinatePlaneShift] at h1
+  dsimp only [irrationalCoordinatePlaneShift, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk] at h1
   linarith
 
 /-- The irrational-coordinate plane has no countable dispersion set (every countable subset misses
@@ -787,7 +796,8 @@ theorem rationalTangentDisc_not_hasIsolatedPoint : ¬HasIsolatedPoint RationalTa
   have _ : Subsingleton RationalTangentDisc := connected_t1_hasIsolatedPoint_subsingleton
   have heq := congrArg (fun p : RationalTangentDisc ↦ p.val.toPlane.1)
     (Subsingleton.elim (RationalTangentDisc.ofRat 0) (RationalTangentDisc.ofRat 1))
-  simp [RationalTangentDisc.ofRat, RationalTangentDisc.val] at heq
+  simp only [RationalTangentDisc.val, RationalTangentDisc.ofRat, Rat.cast_zero,
+      Niemytzki.toPlane_axisPt, Rat.cast_one, zero_ne_one] at heq
 
 /-- The rational tangent disc topology is not punctiform. -/
 theorem rationalTangentDisc_not_punctiform : ¬PunctiformSpace RationalTangentDisc := by
@@ -801,7 +811,8 @@ theorem rationalTangentDisc_not_punctiform : ¬PunctiformSpace RationalTangentDi
     (isPreconnected_Icc.image f hf.continuousOn)
   have heq := congrArg (fun p : RationalTangentDisc ↦ p.val.toPlane.2)
     (hsub ⟨1, ⟨le_rfl, by norm_num⟩, rfl⟩ ⟨2, ⟨by norm_num, le_rfl⟩, rfl⟩)
-  simp [f, RationalTangentDisc.ofHalfPlane, RationalTangentDisc.val] at heq
+  simp only [RationalTangentDisc.val, RationalTangentDisc.ofHalfPlane, max_self,
+      Niemytzki.toPlane_ofUpper, Nat.one_le_ofNat, sup_of_le_left, OfNat.one_ne_ofNat, f] at heq
 
 /-- Straight-line contraction of the rational tangent disc space to `(0, 1)`. -/
 theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc := by
@@ -820,13 +831,13 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
     have ht0 : 0 ≤ (x.1 : ℝ) := unitInterval.nonneg x.1
     have ht1 : 0 ≤ 1 - (x.1 : ℝ) := sub_nonneg.2 (unitInterval.le_one x.1)
     have hy0 : 0 ≤ x.2.val.toPlane.2 := x.2.val.snd_nonneg
-    dsimp [raw]
+    dsimp only [raw]
     positivity
   have hraw_mem : ∀ x : unitInterval × RationalTangentDisc,
       Niemytzki.ofPlane (raw x) ∈ RationalTangentDisc.carrier := fun x ↦ by
     rcases (unitInterval.nonneg x.1).eq_or_lt with ht0 | htpos
     · have hraw0 : raw x = x.2.val.toPlane := by
-        dsimp [raw]
+        dsimp only [raw]
         rw [← ht0]
         ext <;> ring
       rw [hraw0, Niemytzki.ofPlane_toPlane]
@@ -835,7 +846,7 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
       rw [Niemytzki.toPlane_ofPlane (hraw_nonneg x)]
       have ht1 : 0 ≤ 1 - (x.1 : ℝ) := sub_nonneg.2 (unitInterval.le_one x.1)
       have hy0 : 0 ≤ x.2.val.toPlane.2 := x.2.val.snd_nonneg
-      dsimp [raw]
+      dsimp only [raw]
       nlinarith
   let Hfun : unitInterval × RationalTangentDisc → RationalTangentDisc :=
     fun x ↦ ⟨Niemytzki.ofPlane (raw x), hraw_mem x⟩
@@ -858,11 +869,11 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
         have ht_nn : 0 ≤ (t : ℝ) := unitInterval.nonneg t
         have ht1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.2 (unitInterval.le_one t)
         have hy0 : 0 ≤ p.val.toPlane.2 := p.val.snd_nonneg
-        dsimp [raw] at hpos
+        dsimp only [raw] at hpos
         nlinarith
       have hp0 : p.val.toPlane.2 = 0 := by
         have hy0 : 0 ≤ p.val.toPlane.2 := p.val.snd_nonneg
-        dsimp [raw] at hpos
+        dsimp only [raw] at hpos
         rw [ht0] at hpos
         nlinarith
       obtain ⟨q, hqp⟩ := RationalTangentDisc.exists_rat_of_mem_carrier p.val_mem hp0
@@ -901,7 +912,7 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
         · left
           apply Niemytzki.toPlane_injective
           rw [Niemytzki.toPlane_ofPlane (hraw_nonneg (t', p')), Niemytzki.toPlane_axisPt]
-          dsimp [raw]
+          dsimp only [raw]
           rw [← ht'z, hp'ax, Niemytzki.toPlane_axisPt]
           ext <;> ring
         · right
@@ -954,14 +965,14 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
         apply Niemytzki.toPlane_injective
         change (Niemytzki.ofPlane (raw (0, p))).toPlane = p.val.toPlane
         rw [Niemytzki.toPlane_ofPlane (hraw_nonneg (0, p))]
-        dsimp [raw]
+        dsimp only [Icc.coe_zero, raw]
         ext <;> simp
       map_one_left := fun p ↦ by
         apply RationalTangentDisc.val_injective
         apply Niemytzki.toPlane_injective
         change (Niemytzki.ofPlane (raw (1, p))).toPlane = p₀.val.toPlane
         rw [Niemytzki.toPlane_ofPlane (hraw_nonneg (1, p))]
-        dsimp [raw, p₀, RationalTangentDisc.ofHalfPlane, RationalTangentDisc.val]
+        dsimp only [RationalTangentDisc.val, Icc.coe_one, RationalTangentDisc.ofHalfPlane, raw, p₀]
         rw [Niemytzki.toPlane_ofUpper]
         ext <;> simp }⟩⟩
   exact (contractible_iff_id_nullhomotopic RationalTangentDisc).2 hid
@@ -1098,7 +1109,8 @@ theorem rationalTangentDisc_not_rigid : ¬RigidSpace RationalTangentDisc := by
         (RationalTangentDisc.ofRat 0).val.toPlane.2) :=
     Niemytzki.toPlane_ofPlane (q := _) (RationalTangentDisc.ofRat 0).val.snd_nonneg
   rw [hsh] at h1
-  simp [RationalTangentDisc.ofRat, RationalTangentDisc.val] at h1
+  simp only [RationalTangentDisc.val, RationalTangentDisc.ofRat, Rat.cast_zero,
+      Niemytzki.toPlane_axisPt, Rat.cast_one, zero_add, one_ne_zero] at h1
 
 /-- The rational tangent disc topology is not homogeneous. -/
 theorem rationalTangentDisc_not_homogeneous : ¬HomogeneousSpace RationalTangentDisc := by
@@ -1134,10 +1146,12 @@ theorem rationalTangentDisc_not_hasCountableDispersionSet :
   have hsub : range f ⊆ Dᶜ := by
     rintro _ ⟨t, rfl⟩ htD
     refine hx ⟨f t, htD, ?_⟩
-    simp [f, RationalTangentDisc.ofHalfPlane, RationalTangentDisc.val]
+    simp only [RationalTangentDisc.val, RationalTangentDisc.ofHalfPlane, Niemytzki.toPlane_ofUpper,
+        f]
   have heq := congrArg (fun p : RationalTangentDisc ↦ p.val.toPlane.2)
     (hDtd (range f) hsub (isPreconnected_range hf) ⟨1, rfl⟩ ⟨2, rfl⟩)
-  simp [f, RationalTangentDisc.ofHalfPlane, RationalTangentDisc.val] at heq
+  simp only [RationalTangentDisc.val, RationalTangentDisc.ofHalfPlane, max_self,
+      Niemytzki.toPlane_ofUpper, Nat.one_le_ofNat, sup_of_le_left, OfNat.one_ne_ofNat, f] at heq
 
 /-- The rational tangent disc topology does not embed into the real line. -/
 theorem rationalTangentDisc_not_embeddableInRealLine :
@@ -1395,7 +1409,7 @@ theorem dispersionDouble_not_rigid : ¬RigidSpace DispersionDouble.Space := by
   obtain ⟨x, hx⟩ := Infinite.exists_notMem_finset ({DispersionDouble.apex, DispersionDouble.join} :
     Finset DispersionDouble.Seed)
   have hx_ne : x ≠ DispersionDouble.apex ∧ x ≠ DispersionDouble.join := by
-    simpa [Finset.mem_insert, Finset.mem_singleton, not_or] using hx
+    simpa only [ne_eq, Finset.mem_insert, Finset.mem_singleton, not_or] using hx
   have hdisp_ne : DispersionDouble.displacement x ≠ 0 := fun h ↦ by
     rcases (DispersionDouble.displacement_eq_zero_iff x).1 h with rfl | rfl
     · exact hx_ne.1 rfl
@@ -1404,7 +1418,8 @@ theorem dispersionDouble_not_rigid : ¬RigidSpace DispersionDouble.Space := by
   have hfix : dispersionDoubleFlip (DispersionDouble.upper x) = DispersionDouble.upper x := by
     rw [hrid]; rfl
   have h2 := congrArg (fun z : DispersionDouble.Space ↦ z.val.2) hfix
-  dsimp [dispersionDoubleFlip, DispersionDouble.upper] at h2
+  dsimp only [dispersionDoubleFlip, DispersionDouble.upper, Homeomorph.homeomorph_mk_coe,
+      Equiv.coe_fn_mk] at h2
   exact hdisp_ne (by linarith)
 
 /-- The two-point double of the complete Erdős dispersion space is not contractible. -/
@@ -1502,7 +1517,8 @@ theorem bucketHandle_not_homogeneous : ¬HomogeneousSpace BucketHandle.Space := 
   have hπ_inj : InjOn π K := fun x hx y hy hxy ↦ hn hx hy (Subtype.ext hxy)
   have hπ_z0 : π z₀ = 0 := by
     change ((BucketHandle.arcMap 0).val n : ℝ) = 0
-    simp [BucketHandle.arcMap, SequentialInverseLimit.lift, BucketHandle.arcCoordinate]
+    simp only [BucketHandle.arcMap, SequentialInverseLimit.lift, BucketHandle.arcCoordinate,
+        ContinuousMap.coe_mk, Icc.coe_zero, zero_div, Icc.mk_zero]
   have hKdiff_conn : IsPreconnected (K \ {z₀}) := by
     have hπ_ge : ∀ x ∈ K, 0 ≤ π x := fun x _ ↦ unitInterval.nonneg (x.val n)
     have himg_conn : IsPreconnected (π '' (K \ {z₀})) := by
@@ -1544,9 +1560,9 @@ theorem bucketHandle_not_homogeneous : ¬HomogeneousSpace BucketHandle.Space := 
       simp only [mem_image, Set.mem_sdiff, K]
       constructor
       · rintro ⟨y, ⟨⟨w, hwA, rfl⟩, hyz⟩, rfl⟩
-        refine ⟨by simpa using hwA, fun hwx ↦ hyz ?_⟩
+        refine ⟨by simpa only [Homeomorph.symm_apply_apply] using hwA, fun hwx ↦ hyz ?_⟩
         rw [← hh]
-        have : w = z₁ := by simpa using hwx
+        have : w = z₁ := by simpa only [Homeomorph.symm_apply_apply, mem_singleton_iff] using hwx
         rw [this]
         rfl
       · rintro ⟨hxA, hxz⟩
@@ -1764,7 +1780,7 @@ theorem completeMetricBiconnected_not_rigid
     rintro ⟨i, x⟩ ⟨j, y⟩
     by_cases hij : i = j
     · subst hij
-      simp [MetricAmalgam.preDist_same]
+      simp only [MetricAmalgam.preDist_same]
     · have hσne : σ i ≠ σ j := fun h ↦ hij (hσ_inj h)
       rw [MetricAmalgam.preDist_ne _ hσne, MetricAmalgam.preDist_ne _ hij]
       rfl
@@ -1782,7 +1798,7 @@ theorem completeMetricBiconnected_not_rigid
     rintro ⟨i, x⟩ ⟨j, y⟩
     by_cases hij : i = j
     · subst hij
-      simp [MetricAmalgam.preDist_same]
+      simp only [MetricAmalgam.preDist_same]
     · have hσne : σinv i ≠ σinv j := fun h ↦ hij (by
         have h' : (i.1, i.2 - 1) = (j.1, j.2 - 1) := h
         rcases Prod.mk.inj h' with ⟨h1, h2⟩

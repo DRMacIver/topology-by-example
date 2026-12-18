@@ -116,7 +116,8 @@ omit [MetricSpace X] in
 private theorem touches.ne {f g : X → Y} {s t : Set X} (h : touches f s t g) :
     s.Nonempty := by
   by_contra! he
-  simp [touches, he] at h
+  simp only [touches, he, image_empty, isClosed_empty, IsClosed.closure_eq, interior_empty,
+      empty_subset, inf_of_le_left, Set.not_nonempty_empty] at h
 
 private theorem meet [CompleteSpace X] [T2Space Y] {f g : X → Y}
     (hf : Continuous f) (hg : Continuous g)
@@ -162,7 +163,7 @@ private theorem open_closure (h : ∀ U ∈ 𝓝 (1 : G), closure (φ '' U) ∈ 
       simpa using hV.mem_nhds hx)
   have hf : Tendsto (fun y => y * (φ x)⁻¹) (𝓝 (φ x)) (𝓝 (1 : H)) := by
     have hg : Continuous (fun y => y * (φ x)⁻¹) := continuous_id.mul continuous_const
-    simpa using hg.tendsto (φ x)
+    simpa only [mul_inv_cancel] using hg.tendsto (φ x)
   apply mem_interior_iff_mem_nhds.mpr
   refine Filter.mem_of_superset (hf (h _ hu)) ?_
   intro y hy
@@ -170,7 +171,7 @@ private theorem open_closure (h : ∀ U ∈ 𝓝 (1 : G), closure (φ '' U) ∈ 
   have hsub : MapsTo (fun w => w * φ x) (φ '' ((fun y => y * x) ⁻¹' V)) (φ '' V) := by
     rintro _ ⟨z, hz, rfl⟩
     exact ⟨_, hz, map_mul φ z x⟩
-  simpa using hsub.closure hg (show y * (φ x)⁻¹ ∈ _ from hy)
+  simpa only [inv_mul_cancel_right] using hsub.closure hg (show y * (φ x)⁻¹ ∈ _ from hy)
 
 /-- A continuous homomorphism from a Polish group with dense image and with
 neighbourhoods contained in the closures of identity-neighbourhood images
@@ -216,7 +217,7 @@ public theorem quotient (hc : Continuous φ) (hd : DenseRange φ)
       (continuous_id.mul continuous_const).continuousAt.preimage_mem_nhds (by simpa)
     have hf : Tendsto (fun y => y * (φ x)⁻¹) (𝓝 (φ x)) (𝓝 (1 : H)) := by
       have hg : Continuous (fun y => y * (φ x)⁻¹) := continuous_id.mul continuous_const
-      simpa using hg.tendsto (φ x)
+      simpa only [mul_inv_cancel] using hg.tendsto (φ x)
     refine Filter.mem_of_superset (hf (h₁ _ hu)) ?_
     rintro y ⟨z, hz, he⟩
     exact ⟨_, hz, by rw [map_mul, he, inv_mul_cancel_right]⟩
@@ -307,7 +308,7 @@ private theorem RightC.mul {f g : I → G} {l : Filter I} [l.NeBot]
   obtain ⟨i, hi⟩ := Filter.nonempty_of_mem hs
   have hconj : Tendsto (fun z => f i * z * (f i)⁻¹) (𝓝 (1 : G)) (𝓝 1) := by
     have ht : Continuous (fun z : G => f i * z * (f i)⁻¹) := by fun_prop
-    simpa using (ht.tendsto (1 : G))
+    simpa only [mul_one, mul_inv_cancel] using (ht.tendsto (1 : G))
   obtain ⟨t, ht, hg'⟩ := hg _ (hconj hw)
   refine ⟨s ∩ t, inter_mem hs ht, ?_⟩
   intro x hx y hy
@@ -364,7 +365,7 @@ private theorem raikov_polish [PolishSpace G] {f : I → G} {l : Filter I} [l.Ne
     intro i hi
     have hmem : (f i * (f k)⁻¹) * (f k * z) ∈ Metric.ball y ε :=
       hsw (a := (f i * (f k)⁻¹, f k*z)) ⟨ht' _ hi _ hk', hz⟩
-    simpa [mul_assoc] using hmem
+    simpa only [gt_iff_lt, mul_assoc, inv_mul_cancel_left, Metric.mem_ball] using hmem
   obtain ⟨x, hx⟩ := (dense_iInter_of_isOpen_nat (fun n =>
     isOpen_interior (s := A (1 / ((n : ℝ)+1)))) (fun n => hd _ (by positivity))).nonempty
   have hc : Cauchy (l.map fun i => f i * x) := by
@@ -491,11 +492,11 @@ public theorem completion (G : Type) [Group G] [TopologicalSpace G] [IsTopologic
     · intro U hU
       obtain ⟨s, hs, h⟩ := hr (φ ⁻¹' U) (hφ.continuousAt.preimage_mem_nhds (by simpa))
       refine ⟨s, hs, fun a ha b hb => ?_⟩
-      simpa using h a ha b hb
+      simpa only [id_eq, mem_preimage, map_mul, map_inv] using h a ha b hb
     intro U hU
     obtain ⟨s, hs, h⟩ := hl (φ ⁻¹' U) (hφ.continuousAt.preimage_mem_nhds (by simpa))
     refine ⟨s, hs, fun a ha b hb => ?_⟩
-    simpa using h a ha b hb
+    simpa only [inv_inv, id_eq, mem_preimage, map_mul, map_inv] using h a ha b hb
   have hψ (x y : Completion G) : hd.extend φ (x*y) = hd.extend φ x * hd.extend φ y := by
     refine Completion.induction_on₂ x y (isClosed_eq (by fun_prop) (by fun_prop)) ?_
     intro a b
@@ -731,7 +732,7 @@ theorem mass_smul (r : ℝ) (x : ℕ → ℝ) (m : ℕ) :
     Finset.mul_sum]
 
 theorem mass_neg (x : ℕ → ℝ) (m : ℕ) : mass (-x) m = mass x m := by
-  simp [mass]
+  simp only [mass, Pi.neg_apply, abs_neg]
 
 /-- The underlying algebraic submodule of real sequences. -/
 def sequences : Submodule ℝ (ℕ → ℝ) where
@@ -786,7 +787,8 @@ theorem size_smul (r : ℝ) (x : Space) : size (r • x) ≤ Real.sqrt |r| * siz
 
 theorem size_zero : size 0 = 0 := by
   have hc : coord 0 = 0 := rfl
-  simp [size, hc, mass]
+  simp only [size, mass, hc, Pi.zero_apply, abs_zero, Real.sqrt_zero, Finset.sum_const_zero,
+      ciSup_const]
 
 instance : MetricSpace Space where
   dist x y := size (x - y)
@@ -1228,7 +1230,7 @@ private theorem cross_symm {R : A → A → Prop} {p q : A → Fin 3} (h : cross
 private theorem edge_diff (p q r : A → Fin 3) (a b : A)
     (hab : p a ≠ q b ∧ p b ≠ q a) (hbc : q a ≠ r b ∧ q b ≠ r a) :
     edge p q a b - edge q r a b = -2 * step (p a) (r a) - -2 * step (p b) (r b) := by
-  dsimp [edge]
+  dsimp only [edge, Int.reduceNeg]
   linarith [two_steps _ _ _ hab.1 hbc.2, two_steps _ _ _ hab.2 hbc.1,
     step_antisymm (p b) (q a), step_antisymm (q b) (r a)]
 
@@ -1491,7 +1493,7 @@ theorem exists_nice_refine {W : Type u} [LinearOrder W] [SuccOrder W] [NoMaxOrde
     fun _ ↦ Sum.map_injective.2 ⟨Function.injective_id, Subtype.val_injective⟩
   have hAcard : ∀ α, #(A α) = ν + #(Iio α) := by
     intro α
-    simp [A, mk_sum]
+    simp only [mk_sum, lift_eq_id, mk_toType, card_ord, id_eq, A]
   have hA : ∀ α, #(F (succ α)) ≤ #(A α) := by
     intro α
     rw [hAcard]
@@ -1679,7 +1681,7 @@ theorem regular_step {ν κ : Cardinal.{u}} (hν : ℵ₀ ≤ ν) (hνκ : ν < 
           (le_total a b).elim (fun h ↦ le_antisymm h (hb h)) fun h ↦ le_antisymm (ha h) h
       have h2 : (⨆ α : {α : κ.ord.ToType | IsMin α}, #((seq n).val α.val)) ≤ ν := by
         refine ciSup_le' fun α ↦ ((seq n).property.card α).trans ?_
-        simp [α.property.Iio_eq]
+        simp only [mem_ofPred_eq, α.property.Iio_eq, mk_eq_zero, add_zero, Std.le_refl]
       calc _ ≤ 1 * ν := mul_le_mul' h1 h2
         _ = ν := one_mul ν
     have := mk_iUnion_le_lift (fun n : ℕ ↦ ⋃ α ∈ {α : κ.ord.ToType | IsMin α}, (seq n).val α)

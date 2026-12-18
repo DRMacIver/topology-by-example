@@ -62,7 +62,8 @@ private theorem isOpen_range_cubeMk (n : ℕ) : IsOpen (range (cubeMk n)) := by
   · subst hk
     convert isOpen_univ
     ext x
-    simp [cubeMk]
+    simp only [mem_preimage, mem_range, cubeMk, Sigma.mk.injEq, heq_eq_eq, true_and, exists_eq,
+        mem_univ]
   · convert isOpen_empty
     ext x
     simp only [mem_preimage, mem_range, mem_empty_iff_false, iff_false, cubeMk]
@@ -141,21 +142,25 @@ private def vPathX (p q : Fin 2 → I) (s : I) : Path p q where
     fin_cases i
     · change ((if ht : ((0 : I) : ℝ) ≤ 1 / 2 then _ else _ : I) : ℝ) = (p 0 : ℝ)
       rw [dite_eq_left hle]
-      simp
+      simp only [Fin.zero_eta, Fin.isValue, ↓reduceIte, Icc.coe_zero, mul_zero, sub_zero, one_mul,
+          zero_mul, add_zero, Subtype.coe_eta]
     · change ((if ht : ((0 : I) : ℝ) ≤ 1 / 2 then _ else _ : I) : ℝ) = (p 1 : ℝ)
       rw [dite_eq_left hle]
-      simp
+      simp only [Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte, Icc.coe_zero, mul_zero,
+          sub_zero, one_mul, zero_mul, add_zero, Subtype.coe_eta]
   target' := by
     ext i
     have hnle : ¬((1 : I) : ℝ) ≤ 1 / 2 := by norm_num
     fin_cases i
     · change ((if ht : ((1 : I) : ℝ) ≤ 1 / 2 then _ else _ : I) : ℝ) = (q 0 : ℝ)
       rw [dite_eq_right hnle]
-      simp
+      simp only [Fin.zero_eta, Fin.isValue, ↓reduceIte, Icc.coe_one, mul_one, sub_self, zero_mul,
+          zero_add]
       ring
     · change ((if ht : ((1 : I) : ℝ) ≤ 1 / 2 then _ else _ : I) : ℝ) = (q 1 : ℝ)
       rw [dite_eq_right hnle]
-      simp
+      simp only [Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte, Icc.coe_one, mul_one, sub_self,
+          zero_mul, zero_add]
       ring
 
 /-- Two `vPathX` curves for distinct heights `s₁ ≠ s₂` meet only at their endpoints `p` and `q`
@@ -187,12 +192,12 @@ private theorem vPathX_inter_eq {p q : Fin 2 → I} (hpq : p 0 ≠ q 0) {s₁ s�
         (1 - 2 * (t₁ : ℝ)) * (p 1 : ℝ) + 2 * (t₁ : ℝ) * (s₁ : ℝ) := by
       change ((if _ : (t₁ : ℝ) ≤ 1 / 2 then _ else _ : I) : ℝ) = _
       rw [dite_eq_left hle]
-      simp
+      simp only [Fin.isValue, one_ne_zero, ↓reduceIte]
     have hv2 : ((vPathX p q s₂ t₂ 1 : I) : ℝ) =
         (1 - 2 * (t₂ : ℝ)) * (p 1 : ℝ) + 2 * (t₂ : ℝ) * (s₂ : ℝ) := by
       change ((if _ : (t₂ : ℝ) ≤ 1 / 2 then _ else _ : I) : ℝ) = _
       rw [dite_eq_left hle2]
-      simp
+      simp only [Fin.isValue, one_ne_zero, ↓reduceIte]
     rw [hv1, hv2, ← ht] at h1
     have ht0 : (t₁ : ℝ) = 0 := by
       have : 2 * (t₁ : ℝ) * ((s₁ : ℝ) - (s₂ : ℝ)) = 0 := by linarith
@@ -207,12 +212,12 @@ private theorem vPathX_inter_eq {p q : Fin 2 → I} (hpq : p 0 ≠ q 0) {s₁ s�
         (2 - 2 * (t₁ : ℝ)) * (s₁ : ℝ) + (2 * (t₁ : ℝ) - 1) * (q 1 : ℝ) := by
       change ((if _ : (t₁ : ℝ) ≤ 1 / 2 then _ else _ : I) : ℝ) = _
       rw [dite_eq_right hle]
-      simp
+      simp only [Fin.isValue, one_ne_zero, ↓reduceIte]
     have hv2 : ((vPathX p q s₂ t₂ 1 : I) : ℝ) =
         (2 - 2 * (t₂ : ℝ)) * (s₂ : ℝ) + (2 * (t₂ : ℝ) - 1) * (q 1 : ℝ) := by
       change ((if _ : (t₂ : ℝ) ≤ 1 / 2 then _ else _ : I) : ℝ) = _
       rw [dite_eq_right hle2]
-      simp
+      simp only [Fin.isValue, one_ne_zero, ↓reduceIte]
     rw [hv1, hv2, ← ht] at h1
     have ht1 : (t₁ : ℝ) = 1 := by
       have : (2 - 2 * (t₁ : ℝ)) * ((s₁ : ℝ) - (s₂ : ℝ)) = 0 := by linarith
@@ -260,8 +265,8 @@ private theorem exists_path_disjoint_countable_square {p q : Fin 2 → I} (hpq :
     let swap : (Fin 2 → I) ≃ₜ (Fin 2 → I) :=
       { toFun := fun f i ↦ f (Equiv.swap (0 : Fin 2) 1 i)
         invFun := fun f i ↦ f (Equiv.swap (0 : Fin 2) 1 i)
-        left_inv := fun f ↦ funext fun i ↦ by simp
-        right_inv := fun f ↦ funext fun i ↦ by simp
+        left_inv := fun f ↦ funext fun i ↦ by simp only [Fin.isValue, Equiv.swap_apply_self]
+        right_inv := fun f ↦ funext fun i ↦ by simp only [Fin.isValue, Equiv.swap_apply_self]
         continuous_toFun := continuous_pi fun i ↦ continuous_apply _
         continuous_invFun := continuous_pi fun i ↦ continuous_apply _ }
     have hswap0 : swap p 0 ≠ swap q 0 := by simpa [swap] using h1
@@ -366,10 +371,11 @@ private theorem cubePiece_zeroDimensional (k : ℕ) (b : Fin k → Bool) :
     if b i then {t : I | (t : ℝ) ∈ Q} else {t : I | (t : ℝ) ∉ Q}
   have hSzd : ∀ i, ZeroDimensionalSpace (S i) := fun i ↦ by
     cases hbi : b i
-    · have hEq : S i = {t : I | (t : ℝ) ∉ Q} := by simp [S, hbi]
+    · have hEq : S i = {t : I | (t : ℝ) ∉ Q} := by simp only [hbi, Bool.false_eq_true, ↓reduceIte,
+        S]
       rw [hEq]
       exact zeroDimensional_subspace_unitInterval hQc_dense_compl fun _ h ↦ h
-    · have hEq : S i = {t : I | (t : ℝ) ∈ Q} := by simp [S, hbi]
+    · have hEq : S i = {t : I | (t : ℝ) ∈ Q} := by simp only [hbi, ↓reduceIte, S]
       rw [hEq]
       exact zeroDimensional_subspace_unitInterval hQ_dense_compl fun _ h ↦ h
   have _ : ∀ i, ZeroDimensionalSpace (S i) := hSzd
@@ -458,7 +464,7 @@ private def onePointCongr (e : DisjointCubes ≃ₜ DisjointCubes) : CompactCube
         · intro hx
           exact ⟨g x, hx, g.symm_apply_apply x⟩
         · rintro ⟨y, hy, rfl⟩
-          simpa using hy
+          simpa only [Homeomorph.apply_symm_apply] using hy
       rw [hpre_c]
       exact hcmp.image g.symm.continuous
     · rw [hpre]
@@ -469,11 +475,11 @@ private def onePointCongr (e : DisjointCubes ≃ₜ DisjointCubes) : CompactCube
       left_inv := fun x ↦ by
         induction x using OnePoint.rec with
         | infty => rfl
-        | coe y => simp
+        | coe y => simp only [OnePoint.map_some, Homeomorph.symm_apply_apply]
       right_inv := fun x ↦ by
         induction x using OnePoint.rec with
         | infty => rfl
-        | coe y => simp
+        | coe y => simp only [OnePoint.map_some, Homeomorph.apply_symm_apply]
       continuous_toFun := hcont e
       continuous_invFun := hcont e.symm }
 
@@ -515,7 +521,7 @@ private theorem isClopen_range_compactCubeMk (n : ℕ) : IsClopen (range (compac
   refine ⟨(isClosedEmbedding_cube n).isClosed_range, ?_⟩
   have heq : range (compactCubeMk n) = OnePoint.some '' range (cubeMk n) := by
     ext y
-    simp [compactCubeMk, cubeMk]
+    simp only [mem_range, compactCubeMk, mem_image, cubeMk, exists_exists_eq_and]
   rw [heq]
   exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_range_cubeMk n)
 
@@ -605,7 +611,7 @@ theorem not_hasIsolatedPoint : ¬HasIsolatedPoint CompactCubes := by
       have h := (OnePoint.isOpen_def.1 hxo).1 (mem_singleton _)
       convert h
       ext z
-      simp
+      simp only [mem_univ, OnePoint.coe_preimage_infty, compl_empty]
     obtain ⟨m, hm⟩ := isCompact_subset_initSeg hcmp
     exact lt_irrefl m (hm (mem_univ ⟨m, fun _ ↦ 0⟩))
   | coe z =>
@@ -623,7 +629,7 @@ theorem not_hasIsolatedPoint : ¬HasIsolatedPoint CompactCubes := by
       constructor
       · intro h
         have := congrFun h 0
-        simpa using this
+        simpa only [update_self] using this
       · intro h
         rw [h, Function.update_eq_self]
     have hopen0 : IsOpen ({y 0} : Set I) := by
@@ -750,7 +756,7 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace CompactCubes := by
     mem_singleton_iff.1 (hsub ⟨compactCubeMk 0 (fun _ ↦ 1), ⟨fun _ ↦ 1, rfl⟩, rfl⟩)
   have h01 : compactCubeMk 0 (fun _ ↦ 1) = compactCubeMk 0 (fun _ ↦ 0) := by
     have := congrArg e h1
-    simpa [he] using this
+    simpa only [Nat.reduceAdd, Homeomorph.apply_symm_apply, he] using this
   exact zero_ne_one (congrFun ((isClosedEmbedding_cube 0).injective h01) 0).symm
 
 /-- `CompactCubes` is not rigid (flipping `[0, 1]` on the `n = 0` summand is a nontrivial
@@ -763,7 +769,7 @@ theorem not_rigidSpace : ¬RigidSpace CompactCubes := by
   have hflip_inv : ∀ x, flipDisj (flipDisj x) = x := by
     rintro ⟨_ | n, x⟩
     · refine Sigma.ext rfl (heq_of_eq (funext fun i ↦ ?_))
-      simp [flipDisj]
+      simp only [symm_symm, flipDisj]
     · rfl
   have hflip_cont : Continuous flipDisj := by
     refine continuous_sigma fun n ↦ ?_
@@ -919,7 +925,8 @@ theorem not_nowhereLocallyCompactSpace : ¬NowhereLocallyCompactSpace DisjointCu
 theorem not_hasIsolatedPoint : ¬HasIsolatedPoint DisjointCubes := by
   rintro ⟨x, hxo⟩
   have hopen : IsOpen ({OnePoint.some x} : Set CompactCubes) := by
-    have heq : ({OnePoint.some x} : Set CompactCubes) = OnePoint.some '' {x} := by simp
+    have heq : ({OnePoint.some x} : Set CompactCubes) = OnePoint.some '' {x} := by simp only [
+        image_singleton]
     rw [heq]
     exact OnePoint.isOpenEmbedding_coe.isOpenMap _ hxo
   exact CompactCubes.not_hasIsolatedPoint ⟨OnePoint.some x, hopen⟩
@@ -968,7 +975,8 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet DisjointCube
       OnePoint.some '' Dᶜ := by
     ext x
     induction x using OnePoint.rec with
-    | infty => simp [OnePoint.coe_ne_infty]
+    | infty => simp only [mem_compl_iff, mem_insert_iff, mem_image, OnePoint.coe_ne_infty,
+        and_false, exists_const, or_false, not_true_eq_false]
     | coe y =>
       simp only [mem_compl_iff, mem_insert_iff, mem_image, OnePoint.coe_ne_infty, false_or]
       constructor
@@ -1048,7 +1056,8 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace DisjointCubes := by
         continuous_subtypeVal.comp (continuous_apply (0 : Fin 1))
       convert (isOpen_Iio (a := (1 / 2 : ℝ))).preimage hcont0
       ext x
-      simp [U, cubeMk]
+      simp only [Nat.reduceAdd, cubeMk, Fin.isValue, one_div, mem_preimage, mem_image,
+          mem_ofPred_eq, Sigma.mk.injEq, heq_eq_eq, true_and, exists_eq_right, mem_Iio, U]
     · convert isOpen_empty
       ext x
       simp only [mem_preimage, mem_image, mem_empty_iff_false, iff_false, U, cubeMk]
@@ -1061,7 +1070,8 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace DisjointCubes := by
         continuous_subtypeVal.comp (continuous_apply (0 : Fin 1))
       convert (isOpen_Ioi (a := (1 / 2 : ℝ))).preimage hcont0
       ext x
-      simp [V, cubeMk]
+      simp only [Nat.reduceAdd, cubeMk, one_div, Fin.isValue, mem_preimage, mem_image,
+          mem_ofPred_eq, Sigma.mk.injEq, heq_eq_eq, true_and, exists_eq_right, mem_Ioi, V]
     · convert isOpen_empty
       ext x
       simp only [mem_preimage, mem_image, mem_empty_iff_false, iff_false, V, cubeMk]
@@ -1104,7 +1114,7 @@ theorem not_rigidSpace : ¬RigidSpace DisjointCubes := by
   have hflip_inv : ∀ x, flipDisj (flipDisj x) = x := by
     rintro ⟨_ | n, x⟩
     · refine Sigma.ext rfl (heq_of_eq (funext fun i ↦ ?_))
-      simp [flipDisj]
+      simp only [symm_symm, flipDisj]
     · rfl
   have hflip_cont : Continuous flipDisj := by
     refine continuous_sigma fun n ↦ ?_

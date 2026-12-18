@@ -2,14 +2,14 @@ id: TBE-J-00055
 slug: whyburn-cp-uncountable-tightness
 title: "A Whyburn Function Space $C_p(X)$ of Uncountable Tightness"
 short_title: "Whyburn $C_p(X)$ of uncountable tightness"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
   - "Claude Opus 5.5"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -60,6 +60,10 @@ novelty_note: >-
   the literature checked and present this self-contained $\mathsf{ZFC}$
   construction and proof.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00055-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

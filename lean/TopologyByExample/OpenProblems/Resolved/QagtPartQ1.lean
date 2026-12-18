@@ -107,10 +107,10 @@ private theorem exists_cell [Fintype ι] {Y : Set (ι → ℝ)} (ε : ℝ) (x : 
       x ∈ cell Y ε ((r.val : ℝ) / (Fintype.card ι + 1 : ℕ)) k := by
   classical
   let N := Fintype.card ι + 1
-  have hN : 0 < (N : ℝ) := by dsimp [N]; positivity
+  have hN : 0 < (N : ℝ) := by dsimp only [N]; positivity
   let shift (r : Fin N) : ℝ := (r.val : ℝ) / N
   have hshift (r : Fin N) : shift r ∈ Ico (0 : ℝ) 1 :=
-    ⟨by dsimp [shift]; positivity, (div_lt_one hN).mpr (by exact_mod_cast r.isLt)⟩
+    ⟨by dsimp only [shift]; positivity, (div_lt_one hN).mpr (by exact_mod_cast r.isLt)⟩
   change ∃ r : Fin N, ∃ k : ι → ℤ, x ∈ cell Y ε (shift r) k
   by_contra! h
   have hbad (r : Fin N) :
@@ -135,7 +135,7 @@ private theorem exists_cell [Fintype ι] {Y : Set (ι → ℝ)} (ε : ℝ) (x : 
     apply Fin.ext
     exact_mod_cast ((div_left_inj₀ hN.ne').mp heq)
   have hcard := Fintype.card_le_of_injective i hinj
-  simp [N] at hcard
+  simp only [Fintype.card_fin, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero, N] at hcard
 
 /-- A compact subspace of a finite product of real lines has property C. -/
 theorem propertyC [Finite ι] (Y : Set (ι → ℝ)) [CompactSpace Y] : QagtPartQ1.IsCSpace ↥Y := by
@@ -612,7 +612,7 @@ theorem exists_open_extension_of_isLWid {L : Type} [TopologicalSpace L] {X : Typ
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · have hX : IsEmpty X := ⟨fun x => by
       have hx : x ∈ ⋃ i, U i := hcov ▸ mem_univ x
-      simp at hx⟩
+      simp only [iUnion_of_empty, mem_empty_iff_false] at hx⟩
     refine ⟨univ, isOpen_univ, subset_univ _, fun x => isEmptyElim x.val, ?_,
       fun x => isEmptyElim x⟩
     exact continuous_def.2 fun s _ => by
@@ -763,7 +763,9 @@ theorem sUnion_cover : ⋃₀ cover = univ := by
 
 /-- The Cantor space has cardinality `𝔠`. -/
 theorem mk_C : #C = 𝔠 := by
-  simp [C, Cardinal.two_power_aleph0]
+  simp only [C, Cardinal.mk_pi, Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+      Cardinal.prod_const, Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0,
+      Cardinal.two_power_aleph0]
 
 /-- No subfamily of `cover` of cardinality at most `𝔠` covers `X`. -/
 theorem not_small_subcover (𝒱 : Set (Set X)) (h𝒱 : 𝒱 ⊆ cover) (hcard : #𝒱 ≤ 𝔠) :
@@ -777,7 +779,7 @@ theorem not_small_subcover (𝒱 : Set (Set X)) (h𝒱 : 𝒱 ⊆ cover) (hcard 
   let g : 𝒱 ⊕ 𝒱 → Set C := Sum.elim (fun V => (f V).1) (fun V => (f V).2)
   have hJ : #(range g) ≤ #C := by
     calc #(range g) ≤ #(𝒱 ⊕ 𝒱) := Cardinal.mk_range_le
-      _ = #𝒱 + #𝒱 := Cardinal.mk_sum _ _ |>.trans (by simp)
+      _ = #𝒱 + #𝒱 := Cardinal.mk_sum _ _ |>.trans (by simp only [Cardinal.lift_eq_id, id_eq])
       _ ≤ 𝔠 + 𝔠 := add_le_add hcard hcard
       _ = #C := by rw [Cardinal.continuum_add_self, mk_C]
   obtain ⟨e⟩ := Cardinal.le_def _ _ |>.mp hJ
@@ -1376,7 +1378,7 @@ theorem exists_cofinal_Iio_mk_le_aleph_one (hlt : ∀ c : X, IsOpen (Iio c))
   have hb : ∀ x, ∃ y, x < p → x < y ∧ y < p := by
     intro x
     by_cases hx : x < p
-    · obtain ⟨a, ha, hxa⟩ := hub {x} (by simpa using hx)
+    · obtain ⟨a, ha, hxa⟩ := hub {x} (by simpa only [singleton_subset_iff, mem_Iio] using hx)
         (by simpa using (aleph0_lt_aleph_one.trans' one_lt_aleph0).le)
       exact ⟨a, fun _ => ⟨hxa x rfl, ha⟩⟩
     · exact ⟨x, fun h => (hx h).elim⟩
@@ -1615,7 +1617,7 @@ lemma triodRadius_eq_zero_iff (p : ↥SimpleTriod) : triodRadius p = 0 ↔ p = t
     have h2 : |p.val.2| = 0 := by linarith [abs_nonneg p.val.1, abs_nonneg p.val.2]
     exact Subtype.ext (Prod.ext (abs_eq_zero.mp h1) (abs_eq_zero.mp h2))
   · rintro rfl
-    simp [triodRadius, triodCenter]
+    simp only [triodRadius, mem_ofPred_eq, triodCenter, abs_zero, add_zero]
 
 lemma triodRadius_pos_of_ne_center {p : ↥SimpleTriod} (hp : p ≠ triodCenter) :
     0 < triodRadius p :=
@@ -1638,15 +1640,18 @@ lemma triod_branch_eq_and_radius_eq {p q : ↥SimpleTriod} (hp : p ≠ triodCent
       hp (Subtype.ext (Prod.ext h.symm hp2))
     have hqneg : q.val.1 < 0 := lt_of_le_of_ne hq1 fun h ↦
       hq (Subtype.ext (Prod.ext h hq2))
-    simp [triodBranch, hppos, hqneg, not_lt.mpr (le_of_lt hqneg)] at hb
+    simp only [triodBranch, mem_ofPred_eq, hppos, ↓reduceIte, Fin.isValue,
+        not_lt.mpr (le_of_lt hqneg), hqneg, zero_ne_one] at hb
   · have hppos : 0 < p.val.1 := lt_of_le_of_ne hp1 fun h ↦
       hp (Subtype.ext (Prod.ext h.symm hp2))
-    simp [triodBranch, hppos, hq1] at hb
+    simp only [triodBranch, mem_ofPred_eq, hppos, ↓reduceIte, Fin.isValue, hq1, lt_self_iff_false,
+        Fin.reduceEq] at hb
   · have hpneg : p.val.1 < 0 := lt_of_le_of_ne hp1 fun h ↦
       hp (Subtype.ext (Prod.ext h hp2))
     have hqpos : 0 < q.val.1 := lt_of_le_of_ne hq1 fun h ↦
       hq (Subtype.ext (Prod.ext h.symm hq2))
-    simp [triodBranch, hpneg, hqpos, not_lt.mpr (le_of_lt hpneg)] at hb
+    simp only [triodBranch, mem_ofPred_eq, not_lt.mpr (le_of_lt hpneg), ↓reduceIte, hpneg,
+        Fin.isValue, hqpos, one_ne_zero] at hb
   · have : p.val.1 = q.val.1 := by
       simp only [triodRadius, hp2, hq2, abs_zero, add_zero, abs_of_nonpos hp1,
         abs_of_nonpos hq1] at hr
@@ -1654,13 +1659,16 @@ lemma triod_branch_eq_and_radius_eq {p q : ↥SimpleTriod} (hp : p ≠ triodCent
     exact Subtype.ext (Prod.ext this (hp2.trans hq2.symm))
   · have hpneg : p.val.1 < 0 := lt_of_le_of_ne hp1 fun h ↦
       hp (Subtype.ext (Prod.ext h hp2))
-    simp [triodBranch, hpneg, not_lt.mpr (le_of_lt hpneg), hq1] at hb
+    simp only [triodBranch, mem_ofPred_eq, not_lt.mpr (le_of_lt hpneg), ↓reduceIte, hpneg,
+        Fin.isValue, hq1, lt_self_iff_false, Fin.reduceEq] at hb
   · have hqpos : 0 < q.val.1 := lt_of_le_of_ne hq1 fun h ↦
       hq (Subtype.ext (Prod.ext h.symm hq2))
-    simp [triodBranch, hp1, hqpos] at hb
+    simp only [triodBranch, mem_ofPred_eq, hp1, lt_self_iff_false, ↓reduceIte, Fin.isValue, hqpos,
+        Fin.reduceEq] at hb
   · have hqneg : q.val.1 < 0 := lt_of_le_of_ne hq1 fun h ↦
       hq (Subtype.ext (Prod.ext h hq2))
-    simp [triodBranch, hp1, hqneg, not_lt.mpr (le_of_lt hqneg)] at hb
+    simp only [triodBranch, mem_ofPred_eq, hp1, lt_self_iff_false, ↓reduceIte, Fin.isValue,
+        not_lt.mpr (le_of_lt hqneg), hqneg, Fin.reduceEq] at hb
   · have : p.val.2 = q.val.2 := by
       simp only [triodRadius, hp1, hq1, abs_zero, zero_add, abs_of_nonneg hp2,
         abs_of_nonneg hq2] at hr
@@ -1685,18 +1693,19 @@ lemma isOpen_triod_outer (b : Fin 3) {r : ℝ} (hr : 0 < r) :
         · intro hlt
           have hpos : 0 < p.val.1 := lt_trans hr hlt
           refine ⟨fun h ↦ by simp [h, triodCenter] at hpos, ?_, ?_⟩
-          · simp [hpos]
-          · simp [h2, abs_of_nonneg h1, hlt]
+          · simp only [hpos, ↓reduceIte, Fin.isValue, Fin.zero_eta]
+          · simp only [abs_of_nonneg h1, mem_ofPred_eq, h2, abs_zero, add_zero, hlt]
       · constructor
         · rintro ⟨hne, hb, _⟩
           have hneg : p.val.1 < 0 := lt_of_le_of_ne h1 fun h ↦
             hne (Subtype.ext (Prod.ext h h2))
-          simp [not_lt.mpr h1, hneg] at hb
+          simp only [not_lt.mpr h1, ↓reduceIte, hneg, Fin.isValue, Fin.zero_eta, one_ne_zero] at hb
         · intro hlt
           linarith
       · constructor
         · rintro ⟨_, hb, _⟩
-          simp [h1] at hb
+          simp only [h1, lt_self_iff_false, ↓reduceIte, Fin.isValue, Fin.zero_eta,
+              Fin.reduceEq] at hb
         · intro hlt
           linarith
     · simp only [mem_ofPred_eq, mem_preimage, triodBranch, triodRadius]
@@ -1705,7 +1714,7 @@ lemma isOpen_triod_outer (b : Fin 3) {r : ℝ} (hr : 0 < r) :
         · rintro ⟨hne, hb, _⟩
           have hpos : 0 < p.val.1 := lt_of_le_of_ne h1 fun h ↦
             hne (Subtype.ext (Prod.ext h.symm h2))
-          simp [hpos] at hb
+          simp only [hpos, ↓reduceIte, Fin.isValue, Fin.mk_one, zero_ne_one] at hb
         · intro hlt
           linarith
       · constructor
@@ -1715,11 +1724,11 @@ lemma isOpen_triod_outer (b : Fin 3) {r : ℝ} (hr : 0 < r) :
         · intro hlt
           have hneg : p.val.1 < 0 := by linarith
           refine ⟨fun h ↦ by simp [h, triodCenter] at hneg, ?_, ?_⟩
-          · simp [not_lt.mpr (le_of_lt hneg), hneg]
-          · simp [h2, abs_of_nonpos h1]; linarith
+          · simp only [not_lt.mpr (le_of_lt hneg), ↓reduceIte, hneg, Fin.isValue, Fin.mk_one]
+          · simp only [abs_of_nonpos h1, mem_ofPred_eq, h2, abs_zero, add_zero]; linarith
       · constructor
         · rintro ⟨_, hb, _⟩
-          simp [h1] at hb
+          simp only [h1, lt_self_iff_false, ↓reduceIte, Fin.isValue, Fin.mk_one, Fin.reduceEq] at hb
         · intro hlt
           linarith
     · simp only [mem_ofPred_eq, mem_preimage, triodBranch, triodRadius]
@@ -1728,14 +1737,15 @@ lemma isOpen_triod_outer (b : Fin 3) {r : ℝ} (hr : 0 < r) :
         · rintro ⟨hne, hb, _⟩
           have hpos : 0 < p.val.1 := lt_of_le_of_ne h1 fun h ↦
             hne (Subtype.ext (Prod.ext h.symm h2))
-          simp [hpos] at hb
+          simp only [hpos, ↓reduceIte, Fin.isValue, Fin.reduceFinMk, Fin.reduceEq] at hb
         · intro hlt
           linarith
       · constructor
         · rintro ⟨hne, hb, _⟩
           have hneg : p.val.1 < 0 := lt_of_le_of_ne h1 fun h ↦
             hne (Subtype.ext (Prod.ext h h2))
-          simp [not_lt.mpr h1, hneg] at hb
+          simp only [not_lt.mpr h1, ↓reduceIte, hneg, Fin.isValue, Fin.reduceFinMk,
+              Fin.reduceEq] at hb
         · intro hlt
           linarith
       · constructor
@@ -1745,8 +1755,8 @@ lemma isOpen_triod_outer (b : Fin 3) {r : ℝ} (hr : 0 < r) :
         · intro hlt
           have hpos : 0 < p.val.2 := lt_trans hr hlt
           refine ⟨fun h ↦ by simp [h, triodCenter] at hpos, ?_, ?_⟩
-          · simp [h1]
-          · simp [h1, abs_of_nonneg h2, hlt]
+          · simp only [h1, lt_self_iff_false, ↓reduceIte, Fin.isValue, Fin.reduceFinMk]
+          · simp only [h1, abs_zero, abs_of_nonneg h2, mem_ofPred_eq, zero_add, hlt]
   rw [heq]
   fin_cases b
   · exact (isOpen_lt continuous_const continuous_fst).preimage continuous_subtypeVal
@@ -1770,7 +1780,7 @@ lemma isOpen_triod_inner (b : Fin 3) {r : ℝ} (hr : 0 < r) :
           · by_contra hge
             push Not at hge
             have hpos : 0 < p.val.1 := lt_of_lt_of_le hr hge
-            exact hb (by simp [hpos])
+            exact hb (by simp only [hpos, ↓reduceIte, Fin.isValue, Fin.zero_eta])
           · simp only [h2, abs_zero, add_zero, abs_of_nonneg h1] at hrad
             exact hrad
         · intro hlt
@@ -1797,11 +1807,11 @@ lemma isOpen_triod_inner (b : Fin 3) {r : ℝ} (hr : 0 < r) :
             exact Or.inr (Or.inl (by simp [hpos]))
       · constructor
         · rintro (rfl | hb | hrad)
-          · simp [triodCenter]; linarith
+          · simp only [triodCenter, mem_ofPred_eq, Left.neg_neg_iff]; linarith
           · by_contra hle
             push Not at hle
             have hneg : p.val.1 < 0 := by linarith
-            exact hb (by simp [not_lt.mpr h1, hneg])
+            exact hb (by simp only [not_lt.mpr h1, ↓reduceIte, hneg, Fin.isValue, Fin.mk_one])
           · simp only [h2, abs_zero, add_zero, abs_of_nonpos h1] at hrad
             linarith
         · intro hlt
@@ -1859,10 +1869,11 @@ lemma isOpen_triod_branch (b : Fin 3) :
       · constructor
         · intro ⟨hne, hb⟩
           have hneg : p.val.1 < 0 := lt_of_le_of_ne h1 fun h ↦ hne (Subtype.ext (Prod.ext h h2))
-          simp [not_lt.mpr h1, hneg] at hb
+          simp only [not_lt.mpr h1, ↓reduceIte, hneg, Fin.isValue, Fin.zero_eta, one_ne_zero] at hb
         · intro hlt; linarith
       · constructor
-        · intro ⟨_, hb⟩; simp [h1] at hb
+        · intro ⟨_, hb⟩; simp only [h1, lt_self_iff_false, ↓reduceIte, Fin.isValue, Fin.zero_eta,
+            Fin.reduceEq] at hb
         · intro hlt; linarith
     · simp only [mem_ofPred_eq, mem_preimage, triodBranch]
       rcases p.property with ⟨h1, _, h2⟩ | ⟨_, h1, h2⟩ | ⟨h1, h2, _⟩
@@ -1870,16 +1881,17 @@ lemma isOpen_triod_branch (b : Fin 3) :
         · intro ⟨hne, hb⟩
           have hpos : 0 < p.val.1 := lt_of_le_of_ne h1 fun h ↦
             hne (Subtype.ext (Prod.ext h.symm h2))
-          simp [hpos] at hb
+          simp only [hpos, ↓reduceIte, Fin.isValue, Fin.mk_one, zero_ne_one] at hb
         · intro hlt; linarith
       · constructor
         · intro ⟨hne, _⟩
           exact lt_of_le_of_ne h1 fun h ↦ hne (Subtype.ext (Prod.ext h h2))
         · intro hlt
-          exact ⟨fun h ↦ by simp [h, triodCenter] at hlt,
-            by simp [not_lt.mpr (le_of_lt hlt), hlt]⟩
+          exact ⟨fun h ↦ by simp only [h, triodCenter, mem_ofPred_eq, lt_self_iff_false] at hlt,
+            by simp only [not_lt.mpr (le_of_lt hlt), ↓reduceIte, hlt, Fin.isValue, Fin.mk_one]⟩
       · constructor
-        · intro ⟨_, hb⟩; simp [h1] at hb
+        · intro ⟨_, hb⟩; simp only [h1, lt_self_iff_false, ↓reduceIte, Fin.isValue, Fin.mk_one,
+            Fin.reduceEq] at hb
         · intro hlt; linarith
     · simp only [mem_ofPred_eq, mem_preimage, triodBranch]
       rcases p.property with ⟨h1, _, h2⟩ | ⟨_, h1, h2⟩ | ⟨h1, h2, _⟩
@@ -1887,12 +1899,13 @@ lemma isOpen_triod_branch (b : Fin 3) :
         · intro ⟨hne, hb⟩
           have hpos : 0 < p.val.1 := lt_of_le_of_ne h1 fun h ↦
             hne (Subtype.ext (Prod.ext h.symm h2))
-          simp [hpos] at hb
+          simp only [hpos, ↓reduceIte, Fin.isValue, Fin.reduceFinMk, Fin.reduceEq] at hb
         · intro hlt; linarith
       · constructor
         · intro ⟨hne, hb⟩
           have hneg : p.val.1 < 0 := lt_of_le_of_ne h1 fun h ↦ hne (Subtype.ext (Prod.ext h h2))
-          simp [not_lt.mpr h1, hneg] at hb
+          simp only [not_lt.mpr h1, ↓reduceIte, hneg, Fin.isValue, Fin.reduceFinMk,
+              Fin.reduceEq] at hb
         · intro hlt; linarith
       · constructor
         · intro ⟨hne, _⟩
@@ -1993,7 +2006,7 @@ lemma triod_four_points_separation (y : Fin 4 → ↥SimpleTriod) (hy : Injectiv
       have hnotInj : ¬ Injective (fun i : Fin 4 ↦ triodBranch (y i)) := by
         intro hinj
         have := Fintype.card_le_of_injective _ hinj
-        simp at this
+        simp only [Fintype.card_fin, Nat.reduceLeDiff] at this
       rw [Injective] at hnotInj
       push Not at hnotInj
       obtain ⟨i, j, heq, hne⟩ := hnotInj
@@ -2387,11 +2400,11 @@ lemma exists_nonCutPoint_in_cutSide {X : Type} [TopologicalSpace X]
       rcases htot p.property q.property with hpq | hqp
       · refine ⟨q, ?_, subset_rfl⟩
         rcases hpq with h | hsub
-        · simp [h]
+        · simp only [h, union_singleton, ge_iff_le, Std.le_refl]
         · exact hsub.trans subset_union_left
       · refine ⟨p, subset_rfl, ?_⟩
         rcases hqp with h | hsub
-        · simp [h]
+        · simp only [h, union_singleton, ge_iff_le, Std.le_refl]
         · exact hsub.trans subset_union_left
     obtain ⟨e, heInter⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
       (fun p : C ↦ p.val.val.2 ∪ {p.val.val.1}) hdir
@@ -2631,11 +2644,11 @@ lemma exists_homeomorph_unitInterval_of_orderTopology {K : Type} [TopologicalSpa
   have hf_a : fReal a = 0 := by
     have : (fun n : ℕ ↦ w n * hfn n a) = fun _ ↦ 0 := funext fun n ↦ by
       rw [hzero n a (haMin _), mul_zero]
-    simp [fReal, this]
+    simp only [this, tsum_zero, fReal]
   have hf_b : fReal b = 1 := by
     have : (fun n : ℕ ↦ w n * hfn n b) = w := funext fun n ↦ by
       rw [hone n b (hbMax _), mul_one]
-    simp [fReal, this, hw_tsum]
+    simp only [this, hw_tsum, fReal]
   have hf_range : ∀ x : K, fReal x ∈ unitInterval := fun x ↦ by
     refine ⟨tsum_nonneg fun n ↦ mul_nonneg (le_of_lt (hw_pos n)) (hrange n x).1, ?_⟩
     rw [← hw_tsum]
@@ -3386,7 +3399,7 @@ lemma threeTipData_frontier_single {X : Type} [TopologicalSpace X]
       have hTdir : Directed (· ⊇ ·) (fun x ↦ T x ∩ (G₁ ∪ G₂)ᶜ) := by
         intro a b
         by_cases hab : a.val = b.val
-        · exact ⟨b, by simp [T, hab], subset_rfl⟩
+        · exact ⟨b, by simp only [ne_eq, hab, compl_sup, ge_iff_le, Std.le_refl, T], subset_rfl⟩
         · rcases d.hUtip_total a.property.1 a.property.2 b.property.1 b.property.2 hab
               with hlt | hgt
           · exact ⟨b, inter_subset_inter_left _ (sdiff_subset_sdiff_right
@@ -3894,7 +3907,7 @@ lemma branchNbhd_disjoint_of_ne {α β : ℕ → Bool} (hne : α ≠ β) :
   · have hlist : prefixList α m₁ = prefixList β m₂ := CantorTreePsi.node.inj h₂
     have hlen : m₁ = m₂ := by
       have := congrArg List.length hlist
-      simpa [length_prefixList] using this
+      simpa only [length_prefixList] using this
     subst hlen
     exact hn (prefixList_eq_imp hlist (Nat.lt_of_succ_le hm₁))
 
@@ -3924,7 +3937,7 @@ lemma isClosed_singleton_node (s : List Bool) :
   · have hlist : prefixList α m = s := CantorTreePsi.node.inj hmem
     have hlen : m = s.length := by
       have := congrArg List.length hlist
-      simpa [length_prefixList] using this
+      simpa only [length_prefixList] using this
     omega
 
 lemma isOpen_branchNbhd (α : ℕ → Bool) (k : ℕ) : IsOpen (branchNbhd α k) := by
@@ -3952,7 +3965,7 @@ lemma isClosed_branchNbhd (α : ℕ → Bool) (k : ℕ) : IsClosed (branchNbhd �
     · have hlist : prefixList α r = prefixList β r' := CantorTreePsi.node.inj h
       have hlen : r = r' := by
         have := congrArg List.length hlist
-        simpa [length_prefixList] using this
+        simpa only [length_prefixList] using this
       subst hlen
       exact Set.disjoint_left.mp hdisj (Or.inr ⟨r, hr', rfl⟩) (Or.inr ⟨r, hr', hlist.symm ▸ rfl⟩)
 
@@ -4052,7 +4065,7 @@ lemma iInter_psiDiagOpen :
         · cases h
         · have hlen : s.length = m := by
             have := congrArg List.length (CantorTreePsi.node.inj h)
-            simpa [length_prefixList] using this
+            simpa only [length_prefixList] using this
           omega
     | branch α =>
       rcases hall 0 with hnode | hbr
@@ -4078,7 +4091,7 @@ lemma iInter_psiDiagOpen :
             · cases h
             · have hlen : t.length = m := by
                 have := congrArg List.length (CantorTreePsi.node.inj h)
-                simpa [length_prefixList] using this
+                simpa only [length_prefixList] using this
               omega
   · rintro rfl k
     cases x with
@@ -4133,7 +4146,7 @@ lemma isPerfectMap_fst : IsPerfectMap (Prod.fst : CounterX → CantorTreePsi) :=
   have hpre : (Prod.fst : CounterX → CantorTreePsi) ⁻¹' {y} =
       ({y} : Set CantorTreePsi) ×ˢ univ := by
     ext ⟨a, t⟩
-    simp
+    simp only [mem_preimage, mem_singleton_iff, mem_prod, mem_univ, and_true]
   rw [hpre]
   exact isCompact_singleton.prod isCompact_univ
 
@@ -4199,7 +4212,7 @@ lemma not_hasUniformBaseAtNonIsolated_counterX : ¬ HasUniformBaseAtNonIsolated 
     push Not at hall
     have hcov : (univ : Set (ℕ → Bool)) = ⋃ s₀ : List Bool, {α : ℕ → Bool | s α = s₀} := by
       ext α
-      simp [s]
+      simp only [mem_univ, mem_iUnion, mem_ofPred_eq, exists_eq', s]
     have hcount : (univ : Set (ℕ → Bool)).Countable := by
       rw [hcov]
       exact countable_iUnion fun s₀ ↦ (hall s₀).countable
