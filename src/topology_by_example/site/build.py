@@ -4524,11 +4524,17 @@ class Site:
 
         target_n_props = max(sb.n_props for _, sb in snaps_sb)
         js_points = []
+        # History is in integration order. A branch can bring in snapshots
+        # captured before the latest main snapshot. Draw these as a vertical
+        # step, retaining their capture times and every measured value.
+        plot_ts = ""
         for snap, sb in snaps_sb:
+            plot_ts = max(plot_ts, snap.effective_timestamp)
             pad = max(0, target_n_props - sb.n_props)
             js_points.append(
                 {
-                    "ts": snap.effective_timestamp,
+                    "ts": plot_ts,
+                    "captured": snap.effective_timestamp,
                     "label": snap.label,
                     "n": sb.n_props,
                     "pad": pad,
