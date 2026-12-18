@@ -188,6 +188,7 @@ public import TopologyByExample.Forcing.Layer039
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Proper.Laver
 public import TopologyByExample.Forcing.Soundness
+public import TopologyByExample.Operators.AlphaTransfers
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
 public import TopologyByExample.Operators.BernsteinBouquet
@@ -292,6 +293,7 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.AlexandroffPlank
+public import TopologyByExample.Spaces.AlphaBranches
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.AlternatingLine
 public import TopologyByExample.Spaces.AntipodalSequences
@@ -920,6 +922,7 @@ public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RankExtensionOrdinalTrace
 public import TopologyByExample.Spaces.RationalAffinePlaneHomeomorphisms
+public import TopologyByExample.Spaces.RationalAlpha
 public import TopologyByExample.Spaces.RationalAttachment
 public import TopologyByExample.Spaces.RationalBouquet
 public import TopologyByExample.Spaces.RationalComb
