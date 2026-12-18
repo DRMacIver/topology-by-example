@@ -614,6 +614,7 @@ def main():
     parser.add_argument("sections", nargs="*")
     parser.add_argument("--only")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--study-inputs-json", type=Path, default=None)
     args = parser.parse_args()
     for part in args.sections:
         if part not in sections:
@@ -634,14 +635,18 @@ def main():
         print(json.dumps(checks, ensure_ascii=False))
         return
     if not args.sections and not args.only:
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            fut_snap = pool.submit(
-                subprocess.check_output,
-                ["lake", "env", "lean", "--run", "../tools/study_inputs.lean"],
-                cwd=LEAN_DIR,
-            )
+        if args.study_inputs_json is not None:
             run_checks(checks, modules(cw))
-            snapshots = fut_snap.result()
+            snapshots = args.study_inputs_json.read_bytes()
+        else:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                fut_snap = pool.submit(
+                    subprocess.check_output,
+                    ["lake", "env", "lean", "--run", "../tools/study_inputs.lean"],
+                    cwd=LEAN_DIR,
+                )
+                run_checks(checks, modules(cw))
+                snapshots = fut_snap.result()
         check_dense(c, json.loads(snapshots))
     else:
         run_checks(checks, modules(cw))
