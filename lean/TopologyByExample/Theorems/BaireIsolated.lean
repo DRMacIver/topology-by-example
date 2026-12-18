@@ -9,7 +9,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.PiBases
-import TopologyByExample.Theorems.SparseTwin021
+import TopologyByExample.Theorems.CountableBaireOrbits
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -50,19 +50,10 @@ theorem TDSpace.isNowhereDense_singleton [TDSpace X] {x : X} (h : ¬ IsOpen ({x}
 /-- In a locally countable T_D space every open set missing the isolated points is meagre. -/
 theorem TDSpace.isMeagre_of_no_isolated [TDSpace X] [LocallyCountableSpace X]
     {U : Set X} (ho : IsOpen U) (h : ∀ x ∈ U, ¬ IsOpen ({x} : Set X)) : IsMeagre U := by
-  let S := {V : Set X | IsOpen V ∧ V.Countable ∧ V ⊆ U}
-  have hm : IsMeagre (⋃₀ S) := by
-    refine isMeagre_sUnion_open S (fun _ hv ↦ hv.1) ?_
-    intro V hv
-    rw [← biUnion_of_singleton V]
-    exact isMeagre_biUnion hv.2.1 fun x hx ↦
-      (TDSpace.isNowhereDense_singleton (h x (hv.2.2 hx))).isMeagre
-  apply hm.mono
-  intro x hx
-  obtain ⟨s, hs, hc⟩ := LocallyCountableSpace.out x
-  exact mem_sUnion.mpr ⟨U ∩ interior s, ⟨ho.inter isOpen_interior,
-    hc.mono (inter_subset_right.trans interior_subset), inter_subset_left⟩,
-    hx, mem_interior_iff_mem_nhds.mpr hs⟩
+  by_contra hm
+  obtain ⟨x, hx, hi⟩ := LocallyCountableSpace.exists_mem_interior_closure_singleton ho hm
+  exact (show (interior (closure ({x} : Set X))).Nonempty from ⟨x, hi⟩).ne_empty
+    (TDSpace.isNowhereDense_singleton (h x hx))
 
 /-- A locally countable T_D space of second category has an isolated point. -/
 theorem TDSpace.isolated_of_secondCategory_locallyCountable [TDSpace X] [LocallyCountableSpace X]
