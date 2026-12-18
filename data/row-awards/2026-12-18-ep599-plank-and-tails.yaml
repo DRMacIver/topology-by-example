@@ -1,0 +1,16 @@
+id: 2026-12-18-ep599-plank-and-tails
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-finite-remainders
+head_snapshot: 2026-12-18-ep599-plank-and-tails
+delta_bits_mature: 0.174189
+delta_bits_cooldown: 0.0
+points: 522
+waived: false
+notes: >-
+  Dimension and refinements in dispersion tails and the Thomas plank,
+  local connectedness at a cofinite point, and finite support extensions.
