@@ -2068,6 +2068,8 @@ public import TopologyByExample.Theorems.SharpBouquet
 public import TopologyByExample.Theorems.ShrinkingObstructions
 public import TopologyByExample.Theorems.SierpinskiProduct
 public import TopologyByExample.Theorems.SierpinskiProductDispersion
+public import TopologyByExample.Theorems.VectorRecognition
+public import TopologyByExample.Theorems.VectorQuotient
 public import TopologyByExample.Theorems.SierpinskiRationals
 public import TopologyByExample.Theorems.SigmaCompactDispersion
 public import TopologyByExample.Theorems.SigmaCompactHereditarySeparable
