@@ -638,10 +638,13 @@ private theorem malykhin_prev_ok (α : TopologyByExample.OmegaOne)
   · push Not at hEmpty
     exact malykhin_base_isAdmissible.2 _ ⟨F, hEmpty, rfl⟩
 
-/-- Under CH (`𝔠 = ℵ₁`), there exists a non-discrete extremally disconnected Hausdorff
-topological group (`TBE-OP-0005`, Malykhin 1975). -/
-theorem arhangelskiiExtremallyDisconnectedGroup_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁) :
-    SetTheoreticFlagship.ArhangelskiiExtremallyDisconnectedGroup := by
+/-- Keep the countable Boolean structure of the Malykhin witness for further uses.
+The strengthened conclusion was extracted by Codex (OpenAI, GPT-6) under the direction
+of Evgenii Pavlov from the original Antigravity formalization below. -/
+theorem countableBooleanED_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ (G : Type) (_ : CommGroup G) (_ : TopologicalSpace G),
+      IsTopologicalGroup G ∧ T2Space G ∧ ExtremallyDisconnected G ∧ ¬ DiscreteTopology G ∧
+      Countable G ∧ ∀ x : G, x * x = 1 := by
   classical
   have hmk : #(Set MalykhinG × TopologyByExample.OmegaOne) = #TopologyByExample.OmegaOne := by
     have hset : #(Set MalykhinG) = 𝔠 := by
@@ -816,7 +819,15 @@ theorem arhangelskiiExtremallyDisconnectedGroup_of_ch (hch : (𝔠 : Cardinal.{0
           have := hHspec.2 y hyH hy1
           rwa [hαV] at this
         exact subset_closure hyV
-  exact ⟨MalykhinG, inferInstance, subgrpTop ℱinf, hgrp, ht2, hed, hnd⟩
+  exact ⟨MalykhinG, inferInstance, subgrpTop ℱinf, hgrp, ht2, hed, hnd,
+    inferInstance, malykhinG_mul_self⟩
+
+/-- Under CH (`𝔠 = ℵ₁`), there exists a non-discrete extremally disconnected Hausdorff
+topological group (`TBE-OP-0005`, Malykhin 1975). -/
+theorem arhangelskiiExtremallyDisconnectedGroup_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    SetTheoreticFlagship.ArhangelskiiExtremallyDisconnectedGroup := by
+  obtain ⟨G, g, t, ht, h₂, he, hn, _, _⟩ := countableBooleanED_of_ch hch
+  exact ⟨G, g.toGroup, t, ht, h₂, he, hn⟩
 
 /-- Under CH (`𝔠 = ℵ₁`), there exists a non-discrete regular `T₁` extremally disconnected
 paratopological group (`TBE-OP-1568`, from Malykhin 1975). -/
