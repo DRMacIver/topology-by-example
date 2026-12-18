@@ -1641,6 +1641,11 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteCoverDimension
 public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
+public import TopologyByExample.Theorems.DispersionCompact
+public import TopologyByExample.Theorems.DispersionSupport
+public import TopologyByExample.Theorems.DispersionHomotopyTests
+public import TopologyByExample.Theorems.DispersionHomologyTests
+public import TopologyByExample.Theorems.DispersionHomotopyQuotient
 public import TopologyByExample.Theorems.DispersionCore
 public import TopologyByExample.Theorems.DispersionCovers
 public import TopologyByExample.Theorems.DispersionDensity
