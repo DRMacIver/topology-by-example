@@ -86,7 +86,8 @@ diamond, gch, diamond-for-stationary-systems and vidnyanszky-coanalytic-inductio
 199 free properties, about 61,000 witnessed and 13,100 open pairs). Tests: `tests/test_ambient_survey.py`.
 
 `tools/redundant_values.py` (`topology_by_example.redundant_values`) reports stored values that the rest
-of the stored content derives (derived values are never stored, `content.md`). Candidates are the
+of the stored content derives. It is a report, not a gate: whether such a value stays is a content
+decision (`content.md`). Candidates are the
 true/false value files of the given spaces, of every space (`--all`), or added, modified or untracked under
 `content/spaces/` relative to a git ref (`--changed-since REF`; `index.md`, `results/` and other values are
 ignored). Each is removed from the loaded content, the space's row is derived again (ZFC plus the space's
@@ -94,7 +95,7 @@ own `requires`) and the value is reported, with the deriving theorem, when the d
 value at a status at least as strong as the stored one. By default each value is tested alone, so two values
 that derive each other are both listed; `--greedy` removes each redundant value before testing the next, so
 the reported set can be deleted together (in space and property order). `--json FILE`; the exit status is
-1 when anything is redundant. The tool never edits `content/`. Tests: `tests/test_redundant_values.py`.
+1 when anything is reported, for use in scripts. The tool never edits `content/`. Tests: `tests/test_redundant_values.py`.
 
 `tools/conditional_row_witnesses.py` (`topology_by_example.conditional_row_witnesses`) complements
 `solution_witness_search.py`, which looks only for ZFC witnesses: for every generated row problem
