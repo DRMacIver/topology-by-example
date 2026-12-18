@@ -1493,6 +1493,8 @@ public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
 public import TopologyByExample.Theorems.Consolidated.VanMill
 public import TopologyByExample.Theorems.Consolidated.WeakDimension
 public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
+public import TopologyByExample.Theorems.ContinuumExtent
+public import TopologyByExample.Theorems.ContinuumOrigins
 public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Theorems.CoordinateCardinalities
