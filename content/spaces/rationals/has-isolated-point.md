@@ -3,9 +3,9 @@ value: false
 status: lean
 lean: TopologyByExample.Rationals.not_hasIsolatedPoint
 ---
-Let $q \in \mathbb{Q}$. Every ball $B(q, r)$ with $r > 0$ contains the rational
-$q + r/2 \ne q$, so no ball around $q$ lies in $\{q\}$, and $\{q\}$ is not open.
-$\blacksquare$
+Let $q \in \mathbb{Q}$ and $r>0$. Choose a rational $s$ with $0<s<r$.
+Then $q+s$ is a rational point of $B(q,r)$ distinct from $q$.
+Thus $\{q\}$ is not open. $\blacksquare$
 
 Since $\mathbb{Q}$ is nonempty, it is therefore not scattered, by the theorem that
 [a scattered space with no isolated point is empty](../../theorems/scattered-no-isolated-point-implies-subsingleton.md).

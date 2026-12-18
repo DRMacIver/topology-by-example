@@ -823,6 +823,10 @@ public import TopologyByExample.Theorems.CurveRankCyclic
 public import TopologyByExample.Theorems.CurveRankEuler
 public import TopologyByExample.Theorems.CurveRankLoops
 public import TopologyByExample.Theorems.CurveRankTest
+public import TopologyByExample.Theorems.DispersionCosets
+public import TopologyByExample.Theorems.DispersionCosetsIff
+public import TopologyByExample.Theorems.DispersionCosetsProduct
+public import TopologyByExample.Theorems.DispersionCosetsSection
 public import TopologyByExample.Theorems.FiniteGraphProfile
 public import TopologyByExample.Theorems.GraphEars
 public import TopologyByExample.Theorems.GraphPatches
