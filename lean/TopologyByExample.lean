@@ -110,6 +110,7 @@ public import TopologyByExample.Cardinals.TinyBundle007
 public import TopologyByExample.Cardinals.TinyBundle008
 public import TopologyByExample.Cardinals.TinyBundle009
 public import TopologyByExample.Cardinals.TinyBundle010
+public import TopologyByExample.Cardinals.TwoPole
 public import TopologyByExample.Core
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
@@ -201,6 +202,7 @@ public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DecoratedSuspension
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
@@ -223,7 +225,9 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.SumExtendedTransfers
 public import TopologyByExample.Operators.TiltedKnasterBouquet
+public import TopologyByExample.Operators.TwoPoleTransfers
 public import TopologyByExample.Operators.UniformAttachment
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
@@ -1611,6 +1615,7 @@ public import TopologyByExample.Theorems.HewittBaseCondensation
 public import TopologyByExample.Theorems.HewittCondensationObstructions
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HewittTPDCondensation
+public import TopologyByExample.Theorems.HighLeverageImplications
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
@@ -1904,6 +1909,7 @@ public import TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.SecondCountableDispersion
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
+public import TopologyByExample.Theorems.SemilatticeSeedCompletions
 public import TopologyByExample.Theorems.SemimetrizableProperties
 public import TopologyByExample.Theorems.SeparableHereditarilyParacompact
 public import TopologyByExample.Theorems.SeparatedFamilyLocal
