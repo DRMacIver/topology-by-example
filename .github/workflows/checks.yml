@@ -1599,7 +1599,7 @@ jobs:
             if [ -f /tmp/awards-payload.json ]; then
               aw_args+=(--use-payload /tmp/awards-payload.json)
             fi
-            TBX_CHECK_WORKERS=3 .venv/bin/python tools/check_awards.py ${aw_args[@]+"${aw_args[@]}"}
+            TBX_CHECK_WORKERS=2 .venv/bin/python tools/check_awards.py ${aw_args[@]+"${aw_args[@]}"}
             if [ "$COLD" = "true" ]; then
               echo "=== Running merge-post lint (merge roots) ==="
               python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-post > /tmp/merge-lint.txt
