@@ -3,22 +3,32 @@
 The numbering is the order in [count.py](count.py), starting at one.
 There are $2^{32}=4,294,967,296$ total assignments.
 
-**Over 1% are simultaneously realisable** under the consistent hypothesis
-$2^{\aleph_1}=\mathfrak c$. The [construction argument](constructions.md)
-gives 45,227,056 different assignments, or 1.05302%. This is an informal
-mathematical lower bound. The [count](constructions.py) uses both direct
-union enumeration and model counting. The examples and the argument
-combining them are research notes, outside the formal catalogue.
+**All assignments on 17 of the properties occur**, while at most
+**2,187,288,576** full assignments can occur (about **50.92678%**).
+Lean proves both statements and the stronger upper bound of
+**1,552,120,832** under CH (about **36.13813%**). Of the assignments
+excluded by the 25 unconditional restrictions, **93.45%** are already
+excluded by those using at most four coordinates.
 
-The upper bound from the Lean-backed implications is **50.92678%**.
-Under CH it is **36.13813%**. These are exact counts for the projected
-theories and upper bounds on realisability. The CH count bounds how many
+The [proof guide](formalisation/research.md) separates the results by
+what still needs verification.
+
+| Lower bound on full assignments | Hypotheses and verification |
+| ---: | --- |
+| 131,072 | Unconditional Lean theorem from 17 independent coordinates |
+| 797,342 | External count using the catalogue and disjoint sums |
+| 33,857,152 (0.78830%) | Informal ZFC construction, with 40 inputs still needed by the Lean proof |
+| 45,227,056 (1.05302%) | Informal construction under $2^{\aleph_1}=\mathfrak c$, with 42 inputs still needed |
+
+The [construction argument](constructions.md) aims to realise the last
+family simultaneously in a single model. Lean checks both large counts,
+the topological argument combining the inputs and nine of the 51 terms.
+The two large lower bounds remain conditional in Lean.
+
+The upper bounds are exact counts for the projected theories.
+The CH count bounds how many
 individual assignments could have ZFC existence proofs, assuming
 consistency. The larger upper bound applies to existence in *some* model.
-The lower bound above uses one model for the entire family. A separate,
-unconditional subfamily of the construction gives **33,857,152**
-assignments (0.78830%). A smaller construction using only the catalogue
-as input is given below.
 The interval between the bounds remains wide.
 
 ## How much do long clauses do?
@@ -132,7 +142,9 @@ neutral space and one space reversing each of the 16 coordinates other
 than 28. Add the desired summands. For 28 true start with the unit
 interval and use the witnesses checked to preserve it as a component.
 For 28 false double the sum. This is independence on a projection, with
-the remaining coordinates allowed to vary.
+the remaining coordinates allowed to vary. The
+[Lean proof](../../lean/TopologyByExample/Theorems/ProjectionFree.lean)
+supplies its own witnesses, which need not be the first ones printed by the program.
 
 ## Reproduction
 

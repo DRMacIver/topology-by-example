@@ -1,9 +1,11 @@
 # More than one assignment in a hundred
 
 This is an **informal construction argument**. It uses the definitions in
-`content/properties` and the numbering in [count.py](count.py). The examples,
-the argument combining them and the count here have not been formalised in
-Lean. They are separate from the checked theorem records.
+`content/properties` and the numbering in [count.py](count.py).
+The [Lean proofs](formalisation/research.md) cover both counts, the combination
+argument and nine of the 51 terms. They use two components for the Euler
+correction and sometimes different examples for the same term. The remaining
+individual constructions below still require formalisation.
 
 Work throughout in a single model with
 [$2^{\aleph_1}=\mathfrak c$](../../content/axioms/continuum-power-aleph-one.md).
