@@ -221,7 +221,8 @@ theorem not_lindelofSpace : ¬LindelofSpace (Space X p₀) := by
   intro hl
   let U : OmegaOne → Set (Space X p₀) := fun α ↦ insert (Space.twin α) (range Space.of)
   have hUo : ∀ α, IsOpen (U α) := fun α ↦ by
-    simpa [U, ← image_univ] using isOpen_twin_nbhd (X := X) (p₀ := p₀) (α := α) isOpen_univ trivial
+    simpa only [ne_eq, ← image_univ, preimage_univ,
+        U] using isOpen_twin_nbhd (X := X) (p₀ := p₀) (α := α) isOpen_univ trivial
   have hcov : Set.univ ⊆ ⋃ α : OmegaOne, U α := fun y _ ↦ by
     cases y with
     | of x => exact mem_iUnion.mpr ⟨⊥, Or.inr ⟨x, rfl⟩⟩
@@ -242,7 +243,8 @@ theorem not_paracompactSpace (hni : ¬IsOpen ({p₀} : Set X)) :
   intro hp
   let U : OmegaOne → Set (Space X p₀) := fun α ↦ insert (Space.twin α) (range Space.of)
   have hUo : ∀ α, IsOpen (U α) := fun α ↦ by
-    simpa [U, ← image_univ] using isOpen_twin_nbhd (X := X) (p₀ := p₀) (α := α) isOpen_univ trivial
+    simpa only [ne_eq, ← image_univ, preimage_univ,
+        U] using isOpen_twin_nbhd (X := X) (p₀ := p₀) (α := α) isOpen_univ trivial
   have hcov : ⋃ α : OmegaOne, U α = Set.univ := by
     ext y; simp only [mem_iUnion, mem_univ, iff_true]
     cases y with
@@ -609,9 +611,10 @@ theorem not_countableDenseHomogeneousSpace (hCH : continuum.{0} = aleph 1) :
     (hD₂c.image _) (e.symm.surjective.denseRange.dense_image e.symm.continuous hD₂d)
   refine ⟨(e.symm.trans h).trans e, ?_⟩
   have hcomp : ((e.symm.trans h).trans e : _ → _) '' D₁ = e '' (h '' (e.symm '' D₁)) := by
-    ext z; simp [Homeomorph.trans_apply]
+    ext z; simp only [Homeomorph.trans_apply, mem_image, exists_exists_and_eq_and]
   rw [hcomp, hh]
-  ext y; simp
+  ext y; simp only [mem_image, exists_exists_and_eq_and, Homeomorph.apply_symm_apply,
+      exists_eq_right]
 
 private theorem preconnected_core (hCH : continuum.{0} = aleph 1) :
     PreconnectedSpace (MultiPoint.Space (baireMillerSet hCH) (basePt hCH)) := by
@@ -638,7 +641,7 @@ private theorem preconnected_core (hCH : continuum.{0} = aleph 1) :
     by_contra hemp
     rw [Set.not_nonempty_iff_eq_empty] at hemp
     have hdisj : Disjoint U V := by
-      rw [Set.disjoint_iff_inter_eq_empty]; simpa [univ_inter] using hemp
+      rw [Set.disjoint_iff_inter_eq_empty]; simpa only [subset_univ, inf_of_le_right] using hemp
     have hnot_both_twin : ¬((∃ α, .twin α ∈ U) ∧ (∃ β, .twin β ∈ V)) := by
       rintro ⟨⟨α, hαU⟩, ⟨β, hβV⟩⟩
       obtain ⟨W₁, hW₁o, hpW₁, hW₁s⟩ := hUo.2 α hαU
@@ -861,8 +864,8 @@ private theorem connected_and_biconnected_core (hCH : continuum.{0} = aleph 1) :
     have hemb_inj : Function.Injective emb := fun a b hab ↦ by
       by_cases ha : a = p₀ <;> by_cases hb : b = p₀
       · exact ha.trans hb.symm
-      · simp [emb, ha, hb] at hab
-      · simp [emb, ha, hb] at hab
+      · simp only [ne_eq, ha, ↓reduceDIte, hb, reduceCtorEq, emb] at hab
+      · simp only [ne_eq, ha, ↓reduceDIte, hb, reduceCtorEq, emb] at hab
       · simp only [emb, ha, hb, ↓reduceDIte] at hab
         exact congrArg Subtype.val (of_injective hab)
     have hXnodisp : ¬HasDispersionPoint X := by
@@ -1207,7 +1210,8 @@ theorem not_t1Space : ¬ T1Space Space := by
   let e : Edge := mkEdge hxy
   let z : Space := Space.arc e ⟨1 / 2, by norm_num, by norm_num⟩
   have hopen : IsOpen ({z}ᶜ : Set Space) := isClosed_singleton.isOpen_compl
-  have hxmem : Space.base x ∈ ({z}ᶜ : Set Space) := fun h ↦ by simp [z] at h
+  have hxmem : Space.base x ∈ ({z}ᶜ : Set Space) := fun h ↦ by simp only [one_div,
+      mem_singleton_iff, reduceCtorEq, z] at h
   have hsub := hopen.2.2 x hxmem e (Sym2.mem_mk_left x y)
   exact hsub ⟨⟨1 / 2, by norm_num, by norm_num⟩, rfl⟩ rfl
 
@@ -1248,12 +1252,12 @@ instance fSpace : FSpace Space := by
       have hfx : f y ≠ 0 := by rw [continuous_real_const f y x₀]; exact hx₀
       exact Set.disjoint_left.1 hdisj hfx hgy
     have hemp : {y : Space | g y ≠ 0} = ∅ := by
-      ext y; simp [hgf y]
+      ext y; simp only [ne_eq, mem_ofPred_eq, hgf y, not_true_eq_false, mem_empty_iff_false]
     rw [hemp, closure_empty]
     exact disjoint_empty _
   · push Not at hf
     have hemp : {y : Space | f y ≠ 0} = ∅ := by
-      ext y; simp [hf y]
+      ext y; simp only [ne_eq, mem_ofPred_eq, hf y, not_true_eq_false, mem_empty_iff_false]
     rw [hemp, closure_empty]
     exact empty_disjoint _
 
@@ -1290,11 +1294,11 @@ private theorem path_trans_injective {X : Type*} [TopologicalSpace X] {a b c : X
   have h1 : ∀ (u : I) (hu : u.val ≤ 1 / 2), (p₁.trans p₂) u = p₁ ⟨2 * u.val,
       ⟨by linarith [u.prop.1], by linarith⟩⟩ := fun u hu ↦ by
     have hu' : u.val ≤ 2⁻¹ := by linarith
-    simp [Path.trans_apply, hu']
+    simp only [Path.trans_apply, one_div, hu', ↓reduceDIte]
   have h2 : ∀ (u : I) (hu : ¬ u.val ≤ 1 / 2), (p₁.trans p₂) u = p₂ ⟨2 * u.val - 1,
       ⟨by linarith, by linarith [u.prop.2]⟩⟩ := fun u hu ↦ by
     have hu' : ¬ u.val ≤ 2⁻¹ := by linarith
-    simp [Path.trans_apply, hu']
+    simp only [Path.trans_apply, one_div, hu', ↓reduceDIte]
   by_cases hs : s.val ≤ 1 / 2 <;> by_cases ht : t.val ≤ 1 / 2
   · rw [h1 s hs, h1 t ht] at hst
     have := congrArg Subtype.val (hp₁ hst)
@@ -1329,17 +1333,17 @@ private noncomputable def edgePathFun {x y : Ultrafilter ℕ} (hxy : x ≠ y) (t
     lt_of_le_of_ne t.prop.2 (fun h ↦ ht1 (Subtype.ext h))⟩
 
 private theorem edgePathFun_zero {x y : Ultrafilter ℕ} (hxy : x ≠ y) :
-    edgePathFun hxy 0 = Space.base x := by simp [edgePathFun]
+    edgePathFun hxy 0 = Space.base x := by simp only [edgePathFun, ↓reduceDIte]
 
 private theorem edgePathFun_one {x y : Ultrafilter ℕ} (hxy : x ≠ y) :
-    edgePathFun hxy 1 = Space.base y := by simp [edgePathFun, one_ne_zero]
+    edgePathFun hxy 1 = Space.base y := by simp only [edgePathFun, one_ne_zero, ↓reduceDIte]
 
 private theorem edgePathFun_interior {x y : Ultrafilter ℕ} (hxy : x ≠ y) {t : I}
     (ht0 : t ≠ 0) (ht1 : t ≠ 1) :
     edgePathFun hxy t = Space.arc (mkEdge hxy) ⟨t.val,
       lt_of_le_of_ne t.prop.1 (fun h ↦ ht0 (Subtype.ext h.symm)),
       lt_of_le_of_ne t.prop.2 (fun h ↦ ht1 (Subtype.ext h))⟩ := by
-  simp [edgePathFun, ht0, ht1]
+  simp only [edgePathFun, ht0, ↓reduceDIte, ht1]
 
 /-- An injective path in `Space` from `Space.base x` to `Space.base y` through
 `edgeSet (mkEdge hxy)`. -/
@@ -1365,9 +1369,9 @@ private noncomputable def edgePath {x y : Ultrafilter ℕ} (hxy : x ≠ y) :
         ext t
         simp only [mem_preimage, mem_compl_iff, mem_singleton_iff]
         by_cases ht0 : t = 0
-        · rw [ht0, edgePathFun_zero]; simp [hx, zero_ne_one]
+        · rw [ht0, edgePathFun_zero]; simp only [hx, zero_ne_one, not_false_eq_true]
         · by_cases ht1 : t = 1
-          · rw [ht1, edgePathFun_one]; simp [hy]
+          · rw [ht1, edgePathFun_one]; simp only [hy, not_true_eq_false]
           · rw [edgePathFun_interior hxy ht0 ht1]; exact iff_of_true (hedge ⟨_, rfl⟩) ht1
     · by_cases hy : Space.base y ∈ U
       · have hedge : edgeSet e ⊆ U := hU.2.2 y hy e (Sym2.mem_mk_right x y)
@@ -1375,9 +1379,9 @@ private noncomputable def edgePath {x y : Ultrafilter ℕ} (hxy : x ≠ y) :
         ext t
         simp only [mem_preimage, mem_compl_iff, mem_singleton_iff]
         by_cases ht0 : t = 0
-        · rw [ht0, edgePathFun_zero]; simp [hx]
+        · rw [ht0, edgePathFun_zero]; simp only [hx, not_true_eq_false]
         · by_cases ht1 : t = 1
-          · rw [ht1, edgePathFun_one]; simp [hy, one_ne_zero]
+          · rw [ht1, edgePathFun_one]; simp only [hy, one_ne_zero, not_false_eq_true]
           · rw [edgePathFun_interior hxy ht0 ht1]; exact iff_of_true (hedge ⟨_, rfl⟩) ht0
       · rcases (U ∩ edgeSet e).eq_empty_or_nonempty with hemp | hne
         · convert isOpen_empty
@@ -1416,13 +1420,15 @@ private noncomputable def edgePath {x y : Ultrafilter ℕ} (hxy : x ≠ y) :
           simp only [mem_preimage, mem_compl_iff, F, mem_union, mem_insert_iff,
             mem_singleton_iff, Set.mem_sdiff, not_or, not_and, not_not]
           by_cases ht0 : t = 0
-          · rw [ht0, edgePathFun_zero]; simp [hx]
+          · rw [ht0, edgePathFun_zero]; simp only [hx, not_true_eq_false, zero_ne_one,
+              not_false_eq_true, and_true, imp_false, false_and]
           · by_cases ht1 : t = 1
-            · rw [ht1, edgePathFun_one]; simp [hy]
+            · rw [ht1, edgePathFun_one]; simp only [hy, one_ne_zero, not_false_eq_true,
+                not_true_eq_false, and_false, imp_false, false_and]
             · rw [edgePathFun_interior hxy ht0 ht1]
               have hmem : ∀ u : Ioo (0 : ℝ) 1, Space.arc (mkEdge hxy) u ∈ edgeSet e :=
                 fun u ↦ ⟨u, rfl⟩
-              simp [ht0, ht1, hmem]
+              simp only [ht0, not_false_eq_true, ht1, and_self, hmem, forall_const, true_and]
   source' := edgePathFun_zero hxy
   target' := edgePathFun_one hxy
 
@@ -1460,19 +1466,19 @@ private noncomputable def halfEdgePathFun (x : Ultrafilter ℕ) (e : Edge) (s : 
     exact ⟨mul_pos s.prop.1 ht0', by nlinarith [s.prop.1, s.prop.2, t.prop.2]⟩⟩
 
 private theorem halfEdgePathFun_zero (x : Ultrafilter ℕ) (e : Edge) (s : Ioo (0 : ℝ) 1) :
-    halfEdgePathFun x e s 0 = Space.base x := by simp [halfEdgePathFun]
+    halfEdgePathFun x e s 0 = Space.base x := by simp only [halfEdgePathFun, ↓reduceDIte]
 
 private theorem halfEdgePathFun_one (x : Ultrafilter ℕ) (e : Edge) (s : Ioo (0 : ℝ) 1) :
     halfEdgePathFun x e s 1 = Space.arc e s := by
   simp only [halfEdgePathFun, one_ne_zero, ↓reduceDIte]
-  congr 1; ext; simp
+  congr 1; ext; simp only [Icc.coe_one, mul_one]
 
 private theorem halfEdgePathFun_pos (x : Ultrafilter ℕ) (e : Edge) (s : Ioo (0 : ℝ) 1) {t : I}
     (ht0 : t ≠ 0) :
     halfEdgePathFun x e s t = Space.arc e ⟨s.val * t.val, by
       have ht0' : 0 < t.val := lt_of_le_of_ne t.prop.1 (fun h ↦ ht0 (Subtype.ext h.symm))
       exact ⟨mul_pos s.prop.1 ht0', by nlinarith [s.prop.1, s.prop.2, t.prop.2]⟩⟩ := by
-  simp [halfEdgePathFun, ht0]
+  simp only [halfEdgePathFun, ht0, ↓reduceDIte]
 
 /-- An injective path in `Space` from `Space.base x` to `Space.arc e s`. -/
 private noncomputable def halfEdgePath {x : Ultrafilter ℕ} {e : Edge} (hxe : x ∈ e.val)
@@ -1519,10 +1525,10 @@ private noncomputable def halfEdgePath {x : Ultrafilter ℕ} {e : Edge} (hxe : x
         simp only [mem_preimage, mem_compl_iff, F, mem_union, mem_singleton_iff, Set.mem_sdiff,
           not_or, not_and, not_not]
         by_cases ht0 : t = 0
-        · rw [ht0, halfEdgePathFun_zero]; simp [hx]
+        · rw [ht0, halfEdgePathFun_zero]; simp only [hx, not_true_eq_false, imp_false, false_and]
         · rw [halfEdgePathFun_pos x e s ht0]
           have hmem : ∀ u : Ioo (0 : ℝ) 1, Space.arc e u ∈ edgeSet e := fun u ↦ ⟨u, rfl⟩
-          simp [ht0, hmem]
+          simp only [ht0, not_false_eq_true, hmem, forall_const, true_and]
   source' := halfEdgePathFun_zero x e s
   target' := halfEdgePathFun_one x e s
 
@@ -1626,10 +1632,10 @@ private theorem injectivelyPathConnectedSpace_cofinite_edge {e : Edge} {U : Set 
         have hsub : (g ⁻¹' (Subtype.val ⁻¹' O))ᶜ ⊆ g ⁻¹' (Subtype.val ⁻¹' (edgeSet e \ O)) :=
           fun s hs ↦ ⟨hU (g s).prop, hs⟩
         exact (hfinO.preimage (Subtype.val_injective.comp hginj).injOn).subset hsub
-      exact by simpa using hcompl.isClosed.isOpen_compl
+      exact by simpa only [compl_compl] using hcompl.isClosed.isOpen_compl
   refine ⟨⟨⟨g, hgcont⟩, ?_, ?_⟩, hginj⟩
-  · simp [g]
-  · simp [g, one_ne_zero]
+  · simp only [↓reduceDIte, g]
+  · simp only [one_ne_zero, ↓reduceDIte, g]
 
 private theorem edgePath_mem_basicOpen {V : Set (Ultrafilter ℕ)} {x y : Ultrafilter ℕ}
     (hxy : x ≠ y) (hx : x ∈ V) (hy : y ∈ V) (t : I) : edgePath hxy t ∈ basicOpen V := by

@@ -85,7 +85,7 @@ theorem fiber_bound {G Y : Type} [CommGroup G] (S : Set G) (f : S → Y) (N : Su
     have hr : (⟨f a, mem_range_self a⟩ : range f) = ⟨f b, mem_range_self b⟩ := Subtype.ext he
     rw [hr] at hs
     exact Subtype.ext (div_left_inj.mp hs)
-  simpa using mk_le_of_injective inj
+  simpa only [ge_iff_le, mk_prod, lift_eq_id, id_eq] using mk_le_of_injective inj
 
 /-- Some prime-torsion layer is large at a cardinal of uncountable cofinality. -/
 theorem large_prime {G : Type} [CommGroup G] {κ : Cardinal} (hg : #G = κ)
@@ -100,7 +100,7 @@ theorem large_prime {G : Type} [CommGroup G] {κ : Cardinal} (hg : #G = κ)
       simp only [mem_preimage, mem_singleton_iff, notMem_empty, iff_false]
       have ho := (ht z).orderOf_pos
       omega
-    have hx : κ ≤ 0 := by simpa [he] using hn
+    have hx : κ ≤ 0 := by simpa only [nonpos_iff_eq_zero, he, mk_eq_zero] using hn
     exact (Cardinal.aleph0_pos.trans hκ).not_ge hx
   have hex : ∃ n : ℕ, 0 < n ∧ κ ≤ #(layer G n) :=
     ⟨n, hpos, hn.trans (mk_le_mk_of_subset fun x hx ↦ by
@@ -113,7 +113,8 @@ theorem large_prime {G : Type} [CommGroup G] {κ : Cardinal} (hg : #G = κ)
   have hn2 : 2 ≤ n := by
     by_contra! h
     have hn1 : n = 1 := by omega
-    have hu : (layer G n : Set G) = {1} := by ext x; simp [layer, hn1]
+    have hu : (layer G n : Set G) = {1} := by ext x; simp only [layer, hn1, SetLike.mem_coe,
+        MonoidHom.mem_ker, powMonoidHom_apply, pow_one, mem_singleton_iff]
     change κ ≤ #(layer G n : Set G) at hlarge
     rw [hu, mk_singleton] at hlarge
     exact (one_lt_aleph0.trans hκ).not_ge hlarge
@@ -225,11 +226,13 @@ def copy (p : ℕ × ℕ) : C(Cube, Cube) :=
 
 private theorem zero_coord (p : ℕ × ℕ) (x : Cube) (n : ℕ) (hn : p.2 ≤ n) :
     copy p x (3 * n) = 0 := by
-  simp [copy, show ¬ 3 * n < 3 * p.2 by omega]
+  simp only [copy, ContinuousMap.coe_mk, show ¬3 * n < 3 * p.2 by omega, ↓reduceIte,
+      Nat.mul_mod_right]
 
 private theorem tag_coord (p : ℕ × ℕ) (x : Cube) (n : ℕ) (hn : p.2 ≤ n) :
     copy p x (3 * n + 1) = tag p := by
-  simp [copy, show ¬ 3 * n + 1 < 3 * p.2 by omega, Nat.add_mod]
+  simp only [copy, ContinuousMap.coe_mk, show ¬3 * n + 1 < 3 * p.2 by omega, ↓reduceIte,
+      Nat.add_mod, Nat.mul_mod_right, Nat.one_mod, zero_add, one_ne_zero]
 
 /-- The input coordinates in the tail recover the original point. -/
 theorem isClosedEmbedding_copy (p : ℕ × ℕ) : IsClosedEmbedding (copy p) := by
@@ -239,7 +242,8 @@ theorem isClosedEmbedding_copy (p : ℕ × ℕ) : IsClosedEmbedding (copy p) := 
   have hi := congrFun h (3 * (p.2 + i) + 2)
   have htail : ¬ 3 * (p.2 + i) + 2 < 3 * p.2 := by omega
   have hindex : (3 * (p.2 + i) + 2) / 3 - p.2 = i := by omega
-  simpa [copy, htail, Nat.add_mod, hindex] using hi
+  simpa only [copy, ContinuousMap.coe_mk, htail, ↓reduceIte, Nat.add_mod, Nat.mul_mod_right,
+      Nat.mod_succ, zero_add, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, hindex] using hi
 
 /-- A tag in a common tail distinguishes each pair of images. -/
 theorem pairwiseDisjoint_range_copy :
@@ -260,7 +264,7 @@ theorem denseRange_copy : DenseRange copy := by
     apply mem_closure_of_tendsto (f := fun n ↦ copy (a, n)) (tendsto_of_eq_prefix _ _ ?_)
     · exact Eventually.of_forall fun n ↦ mem_range_self (a, n)
     · intro n j hj x
-      simp [copy, show j < 3 * n by omega]
+      simp only [copy, ContinuousMap.coe_mk, show j < 3 * n by omega, ↓reduceIte]
   exact closure_minimal imb isClosed_closure (hb f)
 
 private def setTailOne (n : ℕ) : C(Cube, Cube) :=
@@ -276,7 +280,8 @@ private theorem setTailOne_notMem_range (n : ℕ) (x : Cube) (p : ℕ × ℕ) :
   have h := congrFun hy (3 * m)
   rw [zero_coord _ _ _ (le_max_right ..)] at h
   have hm : n ≤ m := le_max_left ..
-  simp [setTailOne, show ¬ 3 * m < n by omega] at h
+  simp only [setTailOne, ContinuousMap.coe_mk, show ¬3 * m < n by omega, ↓reduceIte,
+      zero_ne_one] at h
 
 /-- Uniform convergence to the identity on the compact cube gives approximations subordinate
 to each open cover. -/
@@ -298,7 +303,8 @@ theorem isZSet_range_copy (p : ℕ × ℕ) : IsZSet (range (copy p)) := by
   refine ⟨(isClosedEmbedding_copy p).isClosed_range, ?_⟩
   intro U hU hc
   have ht : Tendsto setTailOne atTop (𝓝 (ContinuousMap.id Cube)) :=
-    tendsto_of_eq_prefix _ _ fun n j hj x ↦ by simp [setTailOne, hj]
+    tendsto_of_eq_prefix _ _ fun n j hj x ↦ by simp only [setTailOne, ContinuousMap.coe_mk, hj,
+        ↓reduceIte, ContinuousMap.id_apply]
   obtain ⟨n, hn⟩ := exists_close_to_id ht hU hc
   exact ⟨setTailOne n, (setTailOne n).continuous, fun x ↦ setTailOne_notMem_range n x p, hn⟩
 
@@ -317,7 +323,7 @@ theorem dense_remainder : Dense remainder := by
   · intro j
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop j] with n hn
-    simp [setTailOne, hn]
+    simp only [setTailOne, ContinuousMap.coe_mk, hn, ↓reduceIte]
 
 private def ones : remainder := ⟨fun _ ↦ 1, mem_iInter.mpr fun p ↦ by
   rintro ⟨x, hx⟩
@@ -334,7 +340,7 @@ theorem contractibleSpace_remainder : ContractibleSpace remainder := by
     map_zero_left := ?_
     map_one_left := ?_ }⟩⟩
   · by_cases ht : z.1 = 0
-    · simp [ht]
+    · simp only [ht, zero_le, sup_of_le_right, Subtype.coe_prop]
     · apply mem_iInter.mpr
       intro p
       rintro ⟨x, hx⟩
@@ -395,7 +401,7 @@ abbrev SphereProduct := (i : ℕ) → Sphere (2 ^ i)
 private theorem exists_nonzero_coord {d : ℕ} (x : Sphere d) : ∃ i, x.val i ≠ 0 := by
   by_contra! h
   have hs := x.property
-  simp [h] at hs
+  simp only [h, abs_zero, Finset.sum_const_zero, zero_ne_one] at hs
 
 private theorem antipode_ne {d : ℕ} (x : Sphere d) : antipode x ≠ x := by
   intro he
@@ -566,8 +572,9 @@ private theorem spin_extendBlock {n : ℕ} (x : Block n) (e : ℕ → Bool)
     spin e (extendBlock x) = extendBlock (turn (fun i ↦ e i.val) x) := by
   funext i
   by_cases hi : i < n
-  · simp [spin, turn, extendBlock, hi]
-  · simp [spin, extendBlock, hi, he i (Nat.le_of_not_gt hi)]
+  · simp only [spin, extendBlock, hi, ↓reduceDIte, turn]
+  · simp only [spin, he i (Nat.le_of_not_gt hi), Bool.false_eq_true, ↓reduceIte, extendBlock, hi,
+      ↓reduceDIte]
 
 /-- If every finite block has a constant orbit, every continuous real-valued map on the
 infinite product has one as well. -/
@@ -910,7 +917,7 @@ theorem isFreeUltrafilter_of_map {p : Ultrafilter ℕ} {f : ℕ → ℕ}
   · exact hp
   · exfalso
     have hmem : ({f n}ᶜ : Set ℕ) ∈ (Filter.cofinite : Filter ℕ) := by
-      simp [Filter.mem_cofinite]
+      simp only [mem_cofinite, compl_compl, finite_singleton]
     have := h hmem
     rw [Ultrafilter.map_pure, Ultrafilter.mem_coe, Ultrafilter.mem_pure] at this
     exact this rfl
@@ -952,7 +959,7 @@ theorem exists_isPSequential_of_mk_le_continuum (X : Type) [TopologicalSpace X]
   have hCne : C.Nonempty := by
     by_contra h
     rw [not_nonempty_iff_eq_empty] at h
-    simp [h] at hxC
+    simp only [h, isClosed_empty, IsClosed.closure_eq, mem_empty_iff_false] at hxC
   obtain ⟨s, rfl⟩ := hCc.exists_eq_range hCne
   let j : J := ⟨(s, x), hxC⟩
   obtain ⟨f, hf⟩ := hp (some j)
@@ -1029,7 +1036,8 @@ theorem discreteTopology_of_min_condition {Y : Type*} [MetricSpace Y] {n : ℕ}
       intro hzA
       have hg := hgap z hz (hT z hzA) hxT hzx
       linarith [dist_nonneg (x := z) (y := x)]
-    have hxZ : x ∉ insert z A := by simp [hzx.symm, hxA]
+    have hxZ : x ∉ insert z A := by simp only [Finset.mem_insert, hzx.symm, hxA, or_self,
+        not_false_eq_true]
     have hcard : (insert z A).card = n + 2 := by rw [Finset.card_insert_of_notMem hzA, hAcard]
     obtain ⟨a, ha, b, hb, hab, hbound⟩ := h x (insert z A) hxZ hcard
     have hd : dist a b ≤ dist z x := by
@@ -1372,8 +1380,12 @@ theorem largeInductiveDimLe_sum {n : ℕ} (hi : LargeInductiveDimLe n X)
       · exact Or.inr ⟨y, hfb h, rfl⟩
     rw [isOpenMap_inl.preimage_frontier_eq_frontier_preimage continuous_inl,
       isOpenMap_inr.preimage_frontier_eq_frontier_preimage continuous_inr]
-    have hal : (inl : X → X ⊕ Y) ⁻¹' (inl '' A ∪ inr '' B) = A := by ext; simp
-    have hbr : (inr : Y → X ⊕ Y) ⁻¹' (inl '' A ∪ inr '' B) = B := by ext; simp
+    have hal : (inl : X → X ⊕ Y) ⁻¹' (inl '' A ∪ inr '' B) = A := by ext; simp only [
+        preimage_union, preimage_inl_image_inr, empty_subset, sup_of_le_left, mem_preimage,
+        mem_image, inl.injEq, exists_eq_right]
+    have hbr : (inr : Y → X ⊕ Y) ⁻¹' (inl '' A ∪ inr '' B) = B := by ext; simp only [
+        preimage_union, preimage_inr_image_inl, empty_subset, sup_of_le_right, mem_preimage,
+        mem_image, inr.injEq, exists_eq_right]
     rw [hal, hbr]
     exact ih hxa hyb
 
@@ -1466,7 +1478,8 @@ private theorem discrete_not_continuous : ¬ IsContinuousDCPO (Maps ℕ) := by
     f hub le_rfl
   have hi := h i
   change (if i < i then 0 else (g.val i).val + 1) ≤ (g.val i).val at hi
-  simp at hi
+  simp only [lt_self_iff_false, ↓reduceIte, add_le_iff_nonpos_right, nonpos_iff_eq_zero,
+      one_ne_zero] at hi
 
 /-- The reverse natural number chain passes all compact core-compact tests, but fails the
 countable discrete test in the compact-test implication from Lawson and Mislove's Problem 532. -/
@@ -1666,7 +1679,7 @@ private theorem countablyCompact_span (I : Set Idx) (hI : #(Iᶜ : Set Idx) < �
       rw [Finset.mem_singleton.mp (Finsupp.support_single_subset ht)]
       exact not_not.mp hρ
     · change iota hconv htf _ = _
-      simp [iota]
+      simp only [iota, Finsupp.linearCombination_single, one_smul]
   · intro U hU
     have hmem := mapClusterPt_iff_frequently.mp (mapClusterPt_task hconv htf he) U hU
     have hne := ((iota_injective hconv htf).comp hv').tendsto_cofinite.eventually
@@ -1716,7 +1729,7 @@ private theorem no_free (X : Type) [TopologicalSpace X] [Nonempty X]
       · intro t ht
         rwa [Finset.mem_singleton.mp (Finsupp.support_single_subset ht)]
       · change iota hconv htf _ = a
-        simp [iota, a]
+        simp only [iota, Finsupp.linearCombination_single, one_smul, a]
     obtain ⟨ψ, ⟨hψ, hψi⟩, _⟩ := hfree (Multiplicative S) inferInstance
       (inferInstanceAs (T2Space S))
       (countablyCompact_span hconv htf I hI) (fun _ => Multiplicative.ofAdd ⟨a, ha⟩)
@@ -1755,7 +1768,7 @@ private theorem no_free (X : Type) [TopologicalSpace X] [Nonempty X]
     have hsing : (Finsupp.single b (m : ℤ) : Free) = Finsupp.single b (n : ℤ) := by
       apply iota_injective hconv htf
       simpa only [iota, Finsupp.linearCombination_single] using hmul
-    simpa using congrArg (fun v : Free => v b) hsing
+    simpa only [Finsupp.single_eq_same, Nat.cast_inj] using congrArg (fun v : Free => v b) hsing
   exact (continuum_le_mk_clusterPts hseq hinj).not_gt
     ((Cardinal.mk_subtype_le _).trans_lt hsmall)
 
@@ -1824,7 +1837,8 @@ theorem open_short : IsOpen short :=
 
 theorem one_mem_short : (1 : Circle) ∈ short := by
   have hp : 0 < π / 4 := by positivity
-  simp [short, Complex.one_mem_slitPlane, hp]
+  simp only [short, mem_Ioo, mem_ofPred_eq, Circle.coe_one, Complex.one_mem_slitPlane,
+      Complex.arg_one, Left.neg_neg_iff, hp, and_self]
 
 theorem at_ends : Circle.exp (-π) = Circle.exp π := by
   convert Circle.exp_sub_two_pi π using 2
@@ -1948,7 +1962,7 @@ private theorem bounded_word {I D : Type} [LinearOrder I] [CommGroup D] (f : I �
   | one => exact Or.inl rfl
   | mul a b _ _ ha hb =>
     rcases ha with rfl | ⟨i, hi, hai⟩
-    · simpa using hb
+    · simpa only [one_mul] using hb
     rcases hb with rfl | ⟨j, hj, hbj⟩
     · simpa using Or.inr ⟨i, hi, hai⟩
     rcases le_total i j with h | h
@@ -1958,7 +1972,7 @@ private theorem bounded_word {I D : Type} [LinearOrder I] [CommGroup D] (f : I �
         (image_mono (Iic_subset_Iic.mpr h)) hbj)⟩
   | inv a _ ha =>
     rcases ha with rfl | ⟨i, hi, hai⟩
-    · simp
+    · simp only [inv_one, one_mem, and_true, true_or]
     · exact Or.inr ⟨i, hi, Subgroup.inv_mem _ hai⟩
 
 private theorem choose_dense {I G D : Type} [LinearOrder I] [WellFoundedLT I]
@@ -2106,7 +2120,7 @@ theorem common_stage (f g : SolenoidSpace m → Circle) (hf : Continuous f) (hg 
       (open_short.preimage ((hg.comp continuous_fst).div' (hg.comp continuous_snd)))
   have hi (p : SolenoidSpace m × SolenoidSpace m) (h : ∀ n, p ∈ A n) : p ∈ U := by
     have he : p.1 = p.2 := Subtype.ext (funext h)
-    simp [U, he, one_mem_short]
+    simp only [mem_ofPred_eq, he, div_self', one_mem_short, and_self, U]
   obtain ⟨n, -, hn⟩ := GraphSeq.closed_stage A hc hd hu hi 0
   exact ⟨n, fun x y ↦ @hn (x, y)⟩
 
@@ -2127,7 +2141,8 @@ theorem exists_winding (hm : ∀ k, 2 ≤ m k) (n : ℕ) :
       ((continuous_id.mul continuous_const).div_const _)).subtype_mk he
   · intro t
     change s t n = _
-    simp [s, (hd n).ne']
+    simp only [isUnit_iff_ne_zero, ne_eq, (hd n).ne', not_false_eq_true,
+        IsUnit.mul_div_cancel_right, s]
 
 /-- Any two maps of a solenoid to the circle have an integral relation modulo
 functions with real angles. -/
@@ -2332,7 +2347,7 @@ theorem proper_triod_of_triod {X : Type} [MetricSpace X] (h : IsTriod X) :
   let S := connectedComponentIn (closure U) x
   have hxF := subset_closure hxU
   have hSk : IsCompact S := by
-    dsimp [S]
+    dsimp only [S]
     rw [connectedComponentIn_eq_image hxF]
     have := isCompact_iff_compactSpace.1 (isClosed_closure (s := U)).isCompact
     exact isClosed_connectedComponent.isCompact.image continuous_subtypeVal

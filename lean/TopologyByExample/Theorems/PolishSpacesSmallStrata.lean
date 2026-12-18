@@ -2496,7 +2496,7 @@ theorem twoClosedRaysAndInterval_not_hasIsolatedPoint :
       constructor <;> linarith)
     rw [hUeq] at hr'
     have := congrArg Subtype.val hr'
-    dsimp [r'] at this
+    dsimp only [r'] at this
     linarith
   rcases x with (r | t) | r
   · exact hray r (by
@@ -2987,7 +2987,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
   let rad : ℝ × ℝ → ℝ × ℝ := fun p ↦ (p.1 / normInf p, p.2 / normInf p)
   have hrad_norm : ∀ p : ℝ × ℝ, p ≠ (0, 0) → normInf (rad p) = 1 := fun p hp ↦ by
     have hpos : 0 < normInf p := hnorm_pos p hp
-    dsimp [rad, normInf]
+    dsimp only [normInf, rad]
     rw [abs_div, abs_div, abs_of_pos hpos]
     rw [show max (|p.1| / max |p.1| |p.2|) (|p.2| / max |p.1| |p.2|) =
         max |p.1| |p.2| / max |p.1| |p.2| from by
@@ -3005,7 +3005,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
       ((continuous_snd.comp hHcont).div hnorm_cont
         fun x ↦ (hnorm_pos _ (hHne x.1 x.2)).ne')
   have hG0 : ∀ u : SquareBdy, G (0, u) = u.val := fun u ↦ by
-    dsimp [G, rad]
+    dsimp only [G, rad]
     rw [hH0 u]
     have h1 : normInf u.val = 1 := u.property
     simp only [h1, div_one, Prod.mk.eta]
@@ -3133,7 +3133,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
   let F : SquareDisc → SquareDisc := fun p ↦
     ⟨(-(R p).1, -(R p).2), by
       have h := hR_norm p
-      dsimp [normInf] at h
+      dsimp only [normInf] at h
       simp [abs_neg, h]⟩
   have hF_cont : Continuous F :=
     ((continuous_fst.comp hR_cont).neg.prodMk (continuous_snd.comp hR_cont).neg).subtype_mk _
@@ -3142,7 +3142,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
   have hp_norm : normInf p.val = 1 := by
     rw [← hRp_eq]
     have h := hR_norm p
-    dsimp [normInf] at h ⊢
+    dsimp only [normInf] at h ⊢
     simpa only [abs_neg] using h
   have hRp_self : R p = p.val := hR_bdy p hp_norm
   rw [hRp_self] at hRp_eq
@@ -3226,13 +3226,13 @@ private theorem closedHalfPlane_boundary_loops (x : ℝ) :
         ((continuous_subtypeVal.comp continuous_fst).mul continuous_const)
   refine ⟨H, hHcont, fun t u ↦ ⟨hVU ?_, ?_⟩, fun u ↦ ?_, c, fun u ↦ ?_⟩
   · refine ⟨⟨?_, ?_⟩, ?_⟩
-    · have h1 := (hfm u).1.1.1; dsimp [H]
+    · have h1 := (hfm u).1.1.1; dsimp only [H]
       have ht0 : 0 ≤ (t : ℝ) := t.property.1
       have ht1 : (t : ℝ) ≤ 1 := t.property.2
       rcases eq_or_lt_of_le ht0 with ht0' | ht0'
       · rw [← ht0']; linarith
       · nlinarith [h1, hε, ht0', ht1]
-    · have h2 := (hfm u).1.1.2; dsimp [H]
+    · have h2 := (hfm u).1.1.2; dsimp only [H]
       have ht0 : 0 ≤ (t : ℝ) := t.property.1
       have ht1 : (t : ℝ) ≤ 1 := t.property.2
       rcases eq_or_lt_of_le ht0 with ht0' | ht0'
@@ -3252,7 +3252,7 @@ private theorem closedHalfPlane_boundary_loops (x : ℝ) :
       exact (hfm u).2 (by simpa [ht', this] using heq)
     · have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht0)
       have h2 := congrArg (fun q : ℝ × Set.Ico (0 : ℝ) 1 ↦ (q.2 : ℝ)) heq
-      dsimp [H] at h2
+      dsimp only [Ico.mk_zero, Ico.coe_zero, H] at h2
       nlinarith [t.property.2, (f u).2.property.1]
   · ext <;> simp [H]
   · ext <;> simp [H, c]
@@ -3324,15 +3324,15 @@ private theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : �
   refine ⟨H', hH'cont, fun t u heq ↦ ?_, fun u ↦ ?_, (((c.1 - x) / δ), ((c.2 : ℝ) - (y : ℝ)) / δ),
     fun u ↦ by simp [H', hH1 u]⟩
   · have h1 : (H (t, u)).1 = x := by
-      have := congrArg Prod.fst heq; dsimp [H'] at this
+      have := congrArg Prod.fst heq; dsimp only [H'] at this
       have := (div_eq_zero_iff.1 this).resolve_right hδ.ne'; linarith
     have h2 : ((H (t, u)).2 : ℝ) = (y : ℝ) := by
-      have := congrArg Prod.snd heq; dsimp [H'] at this
+      have := congrArg Prod.snd heq; dsimp only [H'] at this
       have := (div_eq_zero_iff.1 this).resolve_right hδ.ne'; linarith
     exact (hHmem t u).2 (Prod.ext h1 (Subtype.ext h2))
-  · dsimp [H']
+  · dsimp only [H']
     rw [hH0 u]
-    dsimp [f]
+    dsimp only [f]
     ext <;> field_simp [hδ.ne'] <;> ring
 
 /-- `ℝ × Set.Ico (0 : ℝ) 1` is not homogeneous. -/

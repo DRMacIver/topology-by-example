@@ -1366,7 +1366,7 @@ theorem nontrivial : Nontrivial (RigidAttachment K d) := by
       Or.inr ⟨0, rfl, isSubtreePoint_subEdgePt (mem_ancestors_self _) (edgeLen_pos _) le_rfl⟩⟩
   refine ⟨⟨a, b, fun h ↦ ?_⟩⟩
   have hval := congrArg (fun x : RigidAttachment K d ↦ (x.val.2 (stemEdge 0) : ℝ)) h
-  dsimp [a, b, baseIncl] at hval
+  dsimp only [baseIncl, Pi.zero_apply, Icc.coe_zero, a, b] at hval
   rw [subEdgePt_self 0 (stemEdge 0) (stemEdge_ne_zero 0)] at hval
   linarith [edgeLen_pos (stemEdge 0)]
 
@@ -1936,7 +1936,7 @@ private theorem fixedPointProperty_of_closed_wedge {Y : Type*} [TopologicalSpace
   have hpB : p ∈ B := (hinter.symm ▸ mem_singleton p).2
   let rAfun : Y → Y := fun y ↦ if y ∈ A then y else p
   have hrA_mem : ∀ y, rAfun y ∈ A := fun y ↦ by
-    dsimp [rAfun]
+    dsimp only [rAfun]
     split_ifs with h
     · exact h
     · exact hpA
@@ -1953,7 +1953,7 @@ private theorem fixedPointProperty_of_closed_wedge {Y : Type*} [TopologicalSpace
     exact h1.union_of_isClosed h2 hAc hBc
   let rBfun : Y → Y := fun y ↦ if y ∈ B then y else p
   have hrB_mem : ∀ y, rBfun y ∈ B := fun y ↦ by
-    dsimp [rBfun]
+    dsimp only [rBfun]
     split_ifs with h
     · exact h
     · exact hpB

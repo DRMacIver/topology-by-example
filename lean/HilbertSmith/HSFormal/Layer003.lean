@@ -85,13 +85,13 @@ variable [HasBinaryBiproducts P]
   shape i j hij := dite_eq_right fun h ↦ hij h.symm
   d_comp_d' i j k hij hjk := by
     rw [dite_eq_left hij.symm, dite_eq_left hjk.symm]
-    simp
+    simp only [assoc, BinaryBicone.inr_fst_assoc, zero_comp, comp_zero]
 
 variable (X : ChainComplex P ℤ)
 
 lemma splitCone_d (j : ℤ) :
     (splitCone X).d (j + 1) j = (biprod.fst ≫ biprod.inr : X.X (j + 1) ⊞ _ ⟶ X.X j ⊞ _) := by
-  simp [splitCone]
+  simp only [splitCone, ↓reduceDIte, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 /-- The contraction of `splitCone X`. -/
 noncomputable def splitCone.contraction : Homotopy (𝟙 (splitCone X)) 0 where
@@ -170,10 +170,11 @@ def dualMap {X Y : 𝒦} (f : X ⟶ Y) : 𝔻.obj (op Y) ⟶ 𝔻.obj (op X) := 
 @[reassoc (attr := simp)]
 lemma dualMap_comp {X Y Z : 𝒦} (f : X ⟶ Y) (g : Y ⟶ Z) :
     dualMap 𝔻 (f ≫ g) = dualMap 𝔻 g ≫ dualMap 𝔻 f := by
-  simp [dualMap]
+  simp only [dualMap, op_comp, Functor.map_comp]
 
 @[simp]
-lemma dualMap_id (X : 𝒦) : dualMap 𝔻 (𝟙 X) = 𝟙 _ := by simp [dualMap]
+lemma dualMap_id (X : 𝒦) : dualMap 𝔻 (𝟙 X) = 𝟙 _ := by simp only [dualMap, op_id,
+    CategoryTheory.Functor.map_id]
 
 variable (ε : 𝔻.rightOp ⋙ 𝔻 ⟶ 𝟭 𝒦)
 
@@ -193,7 +194,7 @@ variable (𝔻) [Preadditive 𝒦] [𝔻.Additive]
 
 /-- `f ↦ f^*` as an additive map. -/
 def dualMapHom (X Y : 𝒦) : (X ⟶ Y) →+ (𝔻.obj (op Y) ⟶ 𝔻.obj (op X)) :=
-  AddMonoidHom.mk' (dualMap 𝔻) fun f g ↦ by simp [dualMap]
+  AddMonoidHom.mk' (dualMap 𝔻) fun f g ↦ by simp only [dualMap, op_add, Functor.map_add]
 
 @[simp]
 lemma dualMap_add {X Y : 𝒦} (f g : X ⟶ Y) : dualMap 𝔻 (f + g) = dualMap 𝔻 f + dualMap 𝔻 g :=
@@ -211,7 +212,7 @@ variable {𝔻}
 
 lemma transpose_sum {X : 𝒦} {ι : Type*} (s : Finset ι) (φ : ι → (𝔻.obj (op X) ⟶ X)) :
     transpose 𝔻 ε (∑ i ∈ s, φ i) = ∑ i ∈ s, transpose 𝔻 ε (φ i) := by
-  simp [transpose, sum_comp]
+  simp only [transpose, dualMap_sum, sum_comp]
 
 variable [Linear ℚ 𝒦]
 
@@ -222,7 +223,7 @@ lemma dualMap_smul {X Y : 𝒦} (c : ℚ) (f : X ⟶ Y) : dualMap 𝔻 (c • f)
 @[simp]
 lemma transpose_smul {X : 𝒦} (c : ℚ) (φ : 𝔻.obj (op X) ⟶ X) :
     transpose 𝔻 ε (c • φ) = c • transpose 𝔻 ε φ := by
-  simp [transpose]
+  simp only [transpose, dualMap_smul, Linear.smul_comp]
 
 end Duality
 
@@ -330,7 +331,7 @@ instance [IsIso φ] : IsIso (graphForm (G := G) 𝔻 φ) := by
   · ext a b
     simp only [sum_comp, assoc, graphForm_π, comp_sum, dualMap_π_comp_dualMap_ι_assoc, ite_comp,
       id_comp, zero_comp, comp_ite, comp_zero, IsIso.inv_hom_id, comp_id, ι_π_graph]
-    simp [Finset.sum_ite_eq, eq_comm]
+    simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, eq_comm]
 
 /-- `Φ = φ ⊗ 1` is symmetric when `φ` is. -/
 theorem transpose_graphForm (ε : 𝔻.rightOp ⋙ 𝔻 ⟶ 𝟭 𝒦) :
@@ -359,7 +360,7 @@ def graphRow : graph G X ⟶ X := biproduct.desc fun b ↦ (A b).asHom
 omit [Group G] in
 @[reassoc (attr := simp)]
 lemma ι_graphRow (b : G) : biproduct.ι _ b ≫ graphRow A = (A b).asHom := by
-  simp [graphRow]
+  simp only [graphRow, biproduct.ι_desc]
 
 variable [Fintype G] [Linear ℚ 𝒦]
 
@@ -372,7 +373,7 @@ def graphCol : X ⟶ graph G X := (order G)⁻¹ • biproduct.lift fun a ↦ (A
 
 @[reassoc (attr := simp)]
 lemma graphCol_π (a : G) : graphCol A ≫ biproduct.π _ a = (order G)⁻¹ • (A a⁻¹).asHom := by
-  simp [graphCol]
+  simp only [graphCol, Linear.smul_comp, biproduct.lift_π]
 
 /-- Manuscript (5.3): the entry of `E` from sheet `b` to sheet `a` is `q⁻¹ A_{a⁻¹b}`. -/
 theorem ι_graphIdem_π (a b : G) :
@@ -381,12 +382,13 @@ theorem ι_graphIdem_π (a b : G) :
   simp only [graphIdem, sheetwise, rightTranslation, Linear.comp_smul, Linear.smul_comp,
     sum_comp, comp_sum, assoc, biproduct.ι_map_assoc, biproduct.ι_desc_assoc, ι_π_graph]
   rw [Finset.sum_eq_single (a⁻¹ * b)]
-  · simp
+  · simp only [mul_inv_rev, inv_inv, mul_inv_cancel_left, ↓reduceIte, comp_id]
   · intro g _ hg
     rw [ite_eq_right, comp_zero]
     rintro rfl
     exact hg (by simp [mul_assoc])
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, mul_inv_rev, inv_inv, mul_inv_cancel_left,
+      ↓reduceIte, comp_id, IsEmpty.forall_iff]
 
 section Map
 
@@ -485,12 +487,13 @@ theorem graphCol_comp_leftTranslation (g : G) :
   simp only [graphCol, leftTranslation, Linear.smul_comp, assoc, Linear.comp_smul,
     biproduct.lift_desc_assoc, sum_comp, biproduct.lift_π, ι_π_graph]
   rw [Finset.sum_eq_single (g⁻¹ * a), ite_eq_left (by simp), comp_id, act_comp]
-  · simp
+  · simp only [mul_inv_rev, inv_inv, map_mul, End.mul_asHom]
   · intro b _ hb
     rw [ite_eq_right, comp_zero]
     rintro rfl
     exact hb (by simp)
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, mul_inv_rev, inv_inv, map_mul, End.mul_asHom,
+      mul_inv_cancel_left, ↓reduceIte, comp_id, IsEmpty.forall_iff]
 
 /-- `E` commutes with the strict left action, so it is an equivariant idempotent. -/
 theorem leftTranslation_comp_graphIdem (g : G) :
@@ -804,7 +807,8 @@ theorem padicClosedSubgroup_le_firstPower (H : AddSubgroup ℤ_[p])
     apply hproper
     rw [hn]
     ext x
-    simp [padicPowerSubgroup]
+    simp only [padicPowerSubgroup, pow_zero, Ideal.span_singleton_one, Submodule.top_toAddSubgroup,
+        AddSubgroup.mem_top]
   | succ n =>
     rw [hn]
     intro x hx

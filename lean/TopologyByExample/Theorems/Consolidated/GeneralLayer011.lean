@@ -79,7 +79,8 @@ theorem Small.union {α : Type} {S T : Set α} (hs : Small κ S) (ht : Small κ 
 /-- Images of pairs of elements from bounded families satisfy the same bound. -/
 theorem Small.image2 {α β γ : Type} {S : Set α} {T : Set β} (hs : Small κ S) (ht : Small κ T)
     (f : α → β → γ) : Small κ (image2 f S T) := by
-  have eq : Set.image2 f S T = ⋃ a : S, f a.val '' T := by ext; simp [mem_image2]
+  have eq : Set.image2 f S T = ⋃ a : S, f a.val '' T := by ext; simp only [mem_image2,
+      iUnion_coe_set, mem_iUnion, mem_image, exists_prop]
   rw [eq]
   exact Small.iUnion κ _ hs (fun a => Small.image κ ht (f a.val))
 
@@ -312,7 +313,7 @@ theorem completeSpace_fineUniformSpace_of_paracompact_t2 (Y : Type*) [t : Topolo
     have hx0 : φ i x = 0 := Function.notMem_support.mp hnot.1
     have hy0 : φ i y = 0 := Function.notMem_support.mp hnot.2
     exact hi (hx0.trans hy0.symm)
-  have hd_self : ∀ x, d x x = 0 := fun x ↦ by simp [d]
+  have hd_self : ∀ x, d x x = 0 := fun x ↦ by simp only [sub_self, abs_zero, finsum_zero, d]
   have hd_symm : ∀ x y, d x y = d y x := fun x y ↦ by simp only [d, abs_sub_comm]
   have hd_tri : ∀ x y z, d x z ≤ d x y + d y z := fun x y z ↦ by
     dsimp only [d]
@@ -329,7 +330,8 @@ theorem completeSpace_fineUniformSpace_of_paracompact_t2 (Y : Type*) [t : Topolo
     obtain ⟨F, hN⟩ := φ.exists_finset_nhds x₀
     have hcontF : Continuous (fun y : Y ↦ ∑ i ∈ F, |φ i x₀ - φ i y|) := by
       fun_prop
-    have h0 : (∑ i ∈ F, |φ i x₀ - φ i x₀|) < ε := by simpa using hε
+    have h0 : (∑ i ∈ F, |φ i x₀ - φ i x₀|) < ε := by simpa only [sub_self, abs_zero,
+        Finset.sum_const_zero] using hε
     have hNH : {y : Y | (∑ i ∈ F, |φ i x₀ - φ i y|) < ε} ∈ 𝓝 x₀ :=
       (isOpen_Iio.preimage hcontF).mem_nhds h0
     have hx₀_supp : Function.support (fun i : Y ↦ φ i x₀) ⊆ (F : Set Y) :=
@@ -365,7 +367,7 @@ theorem completeSpace_fineUniformSpace_of_paracompact_t2 (Y : Type*) [t : Topolo
     rw [← hsum1]
     have hle : ∑ i ∈ F, φ i x₀ ≤ ∑ i ∈ F, |φ i x₀ - φ i y₀| := by
       refine Finset.sum_le_sum fun i hiF ↦ ?_
-      have hy0 : φ i y₀ = 0 := by simpa using mem_iInter₂.mp hy₀zero i hiF
+      have hy0 : φ i y₀ = 0 := by simpa only [mem_ofPred_eq] using mem_iInter₂.mp hy₀zero i hiF
       rw [hy0, sub_zero, abs_of_nonneg (φ.nonneg i x₀)]
     refine hle.trans ?_
     dsimp only [d]
@@ -404,7 +406,7 @@ theorem completeSpace_fineUniformSpace_of_submetrizable (X : Type*) [t : Topolog
     exact continuous_id_of_le hle
   have hℱM : @Cauchy X (@fineUniformSpace X tM) ℱ := by
     have := @Cauchy.map X X (@fineUniformSpace X t) (@fineUniformSpace X tM) ℱ id hℱ hid_uc
-    simpa [Filter.map_id] using this
+    simpa only [map_id] using this
   obtain ⟨x₀, hx₀M⟩ := @CompleteSpace.complete X (@fineUniformSpace X tM) hCompM ℱ hℱM
   rw [htM_eq] at hx₀M
   suffices hclust : @ClusterPt X t x₀ ℱ by
@@ -535,9 +537,9 @@ theorem exists_bounded_pseudometric_of_mem_uniformity {X : Type*} [u : UniformSp
   let ρ : X → X → ℝ := fun x y ↦ min (@dist X I.toDist x y / δ) 1
   refine ⟨ρ, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro x
-    simp [ρ]
+    simp only [dist_self, zero_div, zero_le_one, inf_of_le_left, ρ]
   · intro x y
-    simp [ρ, @dist_comm X I x y]
+    simp only [@dist_comm X I x y, ρ]
   · intro x y z
     dsimp only [ρ]
     by_cases h1 : @dist X I.toDist x y / δ ≤ 1
@@ -676,8 +678,8 @@ theorem exists_extended_pseudometric {G : Type*} [TopologicalSpace G]
             split_ifs with h
             · rw [hχ_zero x (fun hw ↦ hx (subset_closure hw)), zero_mul]
             · rfl
-          simp [h1, h2]
-        simp [rhoTilde, hzero]
+          simp only [h1, h2, sub_self, abs_zero]
+        simp only [hzero, ciSup_const, rhoTilde]
       exact h0.trans_lt hε
   · intro a b haW₁ hbW₁
     have h1 := le_ciSup (hrhoTilde_bdd a.val b.val) ⟨b.val, hbW₁⟩
@@ -715,7 +717,7 @@ theorem completeSpace_fineUniformSpace_of_locally_dieudonne_group (G : Type*) [G
   have hV4U : ∀ a ∈ V, ∀ b ∈ V, ∀ c ∈ V, ∀ d ∈ V, a * b * c * d ∈ U := fun a ha b hb c hc d hd ↦ by
     have hab : a * b ∈ V₁ := hV₂mul (Set.mul_mem_mul ha.1 hb.1)
     have hcd : c * d ∈ V₁ := hV₂mul (Set.mul_mem_mul hc.1 hd.1)
-    simpa [mul_assoc] using hV₁mul (Set.mul_mem_mul hab hcd)
+    simpa only [mul_assoc] using hV₁mul (Set.mul_mem_mul hab hcd)
   let W₁ : Set G := V
   let W₂ : Set G := {g : G | ∃ a ∈ V, ∃ b ∈ V, ∃ c ∈ V, g = a * b * c}
   have hclosureW₁_sub : closure W₁ ⊆ {g : G | ∃ a ∈ V, ∃ b ∈ V, g = a * b} := by
@@ -794,7 +796,7 @@ theorem completeSpace_fineUniformSpace_of_locally_dieudonne_group (G : Type*) [G
         _ = 0 := hd₀_self x
     have hge : 0 ≤ ⨅ w : closure W₁, d₀ w.val x := le_ciInf fun w ↦ (hd₀_bnd w.val x).1
     have h0 : ⨅ w : closure W₁, d₀ w.val x = 0 := le_antisymm hle hge
-    simp [χ, h0]
+    simp only [h0, sub_zero, zero_le_one, sup_of_le_right, χ]
   have hχ_zero : ∀ x, x ∉ W₂ → χ x = 0 := fun x hx ↦ by
     have hge : 1 ≤ ⨅ w : closure W₁, d₀ w.val x := by
       refine le_ciInf fun w ↦ ?_
@@ -803,7 +805,7 @@ theorem completeSpace_fineUniformSpace_of_locally_dieudonne_group (G : Type*) [G
       have hmemV : x * w.val⁻¹ ∈ V := hd₀_sep w.val x hlt
       have : x ∈ W₂ := by
         have := hV_closureW₁_sub_W₂ (x * w.val⁻¹) hmemV w.val w.property
-        simpa [mul_assoc] using this
+        simpa only [mul_assoc, inv_mul_cancel, mul_one] using this
       exact hx this
     dsimp only [χ]
     exact max_eq_left (by linarith)
@@ -855,7 +857,7 @@ theorem completeSpace_fineUniformSpace_of_locally_dieudonne_group (G : Type*) [G
   have hmul := (continuous_mul_const g₀).tendsto x₀.val
   have hcomp : Tendsto ((· * g₀) ∘ (· * g₀⁻¹)) ℱ (𝓝 (x₀.val * g₀)) := hmul.comp h𝒢_conv
   have hfeq : ((· * g₀) ∘ (· * g₀⁻¹) : G → G) = id := by
-    ext x; simp
+    ext x; simp only [comp_apply, inv_mul_cancel_right, id_eq]
   rwa [hfeq] at hcomp
 
 end TopologyByExample.OpenProblems.Solutions.DieudonneComplete
@@ -1058,7 +1060,8 @@ local instance : IsProbabilityMeasure gaussianMeasure :=
 /-- A nondegenerate half-open interval has positive Gaussian measure. -/
 theorem gaussianMeasure_Ico_pos {a b : ℝₗ} (h : a < b) : 0 < gaussianMeasure (Ico a b) := by
   have hv : (volume : Measure ℝ) (Ico (toReal a) (toReal b)) ≠ 0 := by
-    rw [Real.volume_Ico]; simpa using (toReal_lt_toReal.2 h)
+    rw [Real.volume_Ico]; simpa only [ne_eq, ENNReal.ofReal_eq_zero, tsub_le_iff_right, zero_add,
+        toReal_le_toReal, not_le, toReal_lt_toReal] using (toReal_lt_toReal.2 h)
   exact pos_iff_ne_zero.2 fun h0 => hv (gaussianReal_absolutelyContinuous' 0 one_ne_zero h0)
 
 /-- A basic cylinder has positive measure for the product of Gaussian measures. -/
@@ -1525,7 +1528,8 @@ theorem isOpenMap_mk : IsOpenMap mk := QuotientAddGroup.isOpenMap_coe
 
 /-- A point of the Sorgenfrey line maps to `0` exactly when it is an integer. -/
 theorem mk_eq_zero_iff {x : ℝₗ} : mk x = 0 ↔ ∃ k : ℤ, (k : ℝₗ) = x := by
-  simp [mk, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_zmultiples_iff]
+  simp only [mk, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_zmultiples_iff, zsmul_eq_mul,
+      mul_one]
 
 /-- Addition on the Sorgenfrey circle is jointly continuous. -/
 instance instContinuousAdd : ContinuousAdd SorgenfreyCircle where
@@ -1635,7 +1639,7 @@ theorem exists_isOpen_inter_antidiag (d : SorgenfreyCircle × SorgenfreyCircle)
   rintro ⟨_, _⟩ ⟨⟨⟨x, ⟨hx1, hx2⟩, rfl⟩, ⟨y, ⟨hy1, hy2⟩, rfl⟩⟩, hxy⟩
   have h0 : mk (x + y) = 0 := by
     change (mk x + mk y) = 0 at hxy
-    simpa [mk] using hxy
+    simpa only [mk, QuotientAddGroup.mk_add] using hxy
   obtain ⟨k, hk⟩ := mk_eq_zero_iff.1 h0
   have hk0 : (0 : ℝₗ) ≤ k := by rw [hk]; linarith
   have hk1 : (k : ℝₗ) < 1 := by rw [hk]; linarith
@@ -1646,7 +1650,7 @@ theorem exists_isOpen_inter_antidiag (d : SorgenfreyCircle × SorgenfreyCircle)
   rw [hk', Int.cast_zero] at hk
   have hxa : x = a := by linarith
   have hya : y = -a := by linarith
-  simp [hxa, hya]
+  simp only [QuotientAddGroup.mk_neg, hxa, hya, mem_singleton_iff]
 
 end SorgenfreyCircle
 

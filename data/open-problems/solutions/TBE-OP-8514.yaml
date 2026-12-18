@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8514
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ClosedExtensionFixedPoint.op8514"
+points: 10
+notes: >-
+  Take the closed extension of the initial-segment refinement of a Cantor
+  subspace indexed by the countable ordinals. Hereditary separability and
+  failure of Lindelöfness persist. A self-map moving the new point into
+  the original T₁ space is constant, so every continuous self-map has a
+  fixed point.

@@ -53,7 +53,7 @@ theorem mem_slitPlane_of_norm_sub_one_lt_one {w : ℂ} (hw : ‖w - 1‖ < 1) :
     w ∈ Complex.slitPlane := by
   left
   have hre : |w.re - 1| ≤ ‖w - 1‖ := by
-    simpa [Complex.sub_re, Complex.one_re] using Complex.abs_re_le_norm (w - 1)
+    simpa only [Complex.sub_re, Complex.one_re] using Complex.abs_re_le_norm (w - 1)
   linarith [(abs_le.mp (hre.trans hw.le)).1, abs_lt.mp (hre.trans_lt hw)]
 
 /-- Points in the open unit disk around `1` are nonzero. -/
@@ -93,7 +93,8 @@ theorem exists_continuous_log_homotopy {X : Type*} [MetricSpace X] [CompactSpace
       refine ⟨g₁, fun x ↦ ?_⟩
       have hstep : step (n - 0) (Nat.sub_le n 0) = 1 := by
         apply Subtype.ext
-        simp [step]
+        simp only [tsub_zero, ne_eq, Nat.cast_eq_zero, reduceCtorEq, not_false_eq_true, div_self,
+            Icc.coe_one, step]
       rw [hstep]
       exact hg₁ x
     | succ j ih =>
@@ -117,9 +118,9 @@ theorem exists_continuous_log_homotopy {X : Type*} [MetricSpace X] [CompactSpace
             field_simp [hn_pos.ne']
             ring
           rw [hsub, abs_neg, abs_of_pos (one_div_pos.mpr hn_pos)]
-          simpa [n] using hN
+          simpa only [Nat.cast_add, Nat.cast_one, one_div, gt_iff_lt, n] using hN
         have hHdist : ‖H (x, step k hk) - H (x, step (n - j) (Nat.sub_le n j))‖ < m := by
-          simpa [dist_eq_norm] using hδH hdist
+          simpa only [dist_eq_norm] using hδH hdist
         have hden : m ≤ ‖H (x, step (n - j) (Nat.sub_le n j))‖ :=
           hp₀ (mem_univ (x, step (n - j) (Nat.sub_le n j)))
         have hne : H (x, step (n - j) (Nat.sub_le n j)) ≠ 0 := hH _
@@ -151,7 +152,7 @@ theorem exists_continuous_log_homotopy {X : Type*} [MetricSpace X] [CompactSpace
   refine ⟨g₀, fun x ↦ ?_⟩
   have hstep0 : step (n - n) (Nat.sub_le n n) = 0 := by
     apply Subtype.ext
-    simp [step]
+    simp only [tsub_self, CharP.cast_eq_zero, zero_div, Icc.coe_zero, step]
   rw [← hstep0]
   exact hg₀ x
 
@@ -179,7 +180,7 @@ theorem not_exists_continuous_log_circle :
       Complex.intCast_re, Complex.intCast_im, mul_one, zero_mul, mul_zero, add_zero,
       sub_zero] at him
     have hpi : 2 * Real.pi ≠ 0 := by positivity
-    dsimp [u]
+    dsimp only [u]
     rw [him]
     field_simp [hpi]
   have hu_eq : u 0 = u (2 * Real.pi) := by
@@ -215,14 +216,14 @@ theorem not_exists_continuous_log_circle :
       have hk2 : k < k₁ + 1 := Int.cast_lt.mp (by exact_mod_cast hlt')
       omega
   have hφ_eq : φ (2 * Real.pi) = φ 0 := by
-    dsimp [φ]
+    dsimp only [φ]
     congr 1
     apply Subtype.ext
     change Complex.exp (((2 * Real.pi : ℝ) : ℂ) * Complex.I) =
       Complex.exp (((0 : ℝ) : ℂ) * Complex.I)
     push_cast
-    simp [Complex.exp_two_pi_mul_I]
-  dsimp [u] at hu_eq
+    simp only [Complex.exp_two_pi_mul_I, zero_mul, Complex.exp_zero]
+  dsimp only [u] at hu_eq
   rw [hφ_eq] at hu_eq
   have hpi : 2 * Real.pi ≠ 0 := by positivity
   have h0 : (φ 0).im - 0 = (φ 0).im - 2 * Real.pi := by
@@ -256,7 +257,8 @@ theorem exists_path_compl_of_not_separatesPoints {F : Set ℂ} (hFc : IsClosed F
     have hcomp_open : IsOpen ((Subtype.val : ↥Fᶜ → ℂ) ⁻¹' (Fᶜ \ W)) := by
       have heq : (Subtype.val : ↥Fᶜ → ℂ) ⁻¹' (Fᶜ \ W) = ((Subtype.val : ↥Fᶜ → ℂ) ⁻¹' W)ᶜ := by
         ext ⟨z, hz⟩
-        simp
+        simp only [preimage_sdiff, preimage_compl, Subtype.preimage_coe_compl', compl_empty,
+            Set.mem_sdiff, mem_univ, mem_preimage, true_and, mem_compl_iff]
       rw [heq]
       exact hWcl.isOpen_compl
     have him : Subtype.val '' ((Subtype.val : ↥Fᶜ → ℂ) ⁻¹' (Fᶜ \ W)) = Fᶜ \ W := by
@@ -342,7 +344,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
   have hclU_sub : closure U ⊆ Vᶜ := closure_minimal (disjoint_left.mp hdis) hV.isClosed_compl
   have hclU_eq : ∀ z ∈ closure U, h z = (z - a) / (z - b) := by
     intro z hz
-    dsimp [h]
+    dsimp only [h]
     split_ifs with hzU
     · rfl
     · have hzF : z ∈ F := by
@@ -362,7 +364,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
   have hcont_Uc : ContinuousOn h Uᶜ := by
     refine ContinuousOn.congr (Complex.continuous_exp.comp gtilde.continuous).continuousOn ?_
     intro z hz
-    dsimp [h]
+    dsimp only [Function.comp_apply, h]
     exact ite_eq_right (fun hU' ↦ False.elim (hz hU'))
   have hh_cont : Continuous h := by
     rw [← continuousOn_univ]
@@ -376,7 +378,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
     exact hcont_clU.union_of_isClosed hcont_Uc isClosed_closure hU.isClosed_compl
   have hh_ne : ∀ z : ℂ, z ≠ a → h z ≠ 0 := by
     intro z hza
-    dsimp [h]
+    dsimp only [ne_eq, h]
     split_ifs with hzU
     · apply div_ne_zero (sub_ne_zero.mpr hza)
       exact sub_ne_zero.mpr (fun he ↦ disjoint_left.mp hdis hzU (he ▸ hbV))
@@ -387,22 +389,22 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
     have hab_pos : 0 < ‖a - b‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hab)
     have hR1 : 0 < R + 1 := by linarith
     have : 0 < min (min (R + 1) ‖a - b‖) δ := lt_min (lt_min hR1 hab_pos) hδ
-    dsimp [ε]
+    dsimp only [ε]
     linarith
   have hε_R1 : ε < R + 1 := by
     have h1 : min (min (R + 1) ‖a - b‖) δ ≤ R + 1 :=
       (min_le_left _ _).trans (min_le_left _ _)
-    dsimp [ε]
+    dsimp only [ε]
     linarith
   have hε_ab : ε < ‖a - b‖ := by
     have h1 : min (min (R + 1) ‖a - b‖) δ ≤ ‖a - b‖ :=
       (min_le_left _ _).trans (min_le_right _ _)
     have hab_pos : 0 < ‖a - b‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hab)
-    dsimp [ε]
+    dsimp only [ε]
     linarith
   have hε_δ : ε < δ := by
     have h1 : min (min (R + 1) ‖a - b‖) δ ≤ δ := min_le_right _ _
-    dsimp [ε]
+    dsimp only [ε]
     linarith
   let rad : I → ℝ := fun t ↦ (1 - (t : ℝ)) * ε + (t : ℝ) * (R + 1)
   have hrad_cont : Continuous rad := by
@@ -412,7 +414,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
     intro t
     have ht0 : 0 ≤ (t : ℝ) := t.property.1
     have ht1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.property.2
-    dsimp [rad]
+    dsimp only [rad]
     nlinarith
   let H : C(Circle × I, ℂ) :=
     ⟨fun p ↦ h (a + (rad p.2 : ℂ) * (p.1 : ℂ)), by
@@ -435,7 +437,8 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
       gtilde.continuous.comp (continuous_const.add (continuous_const.mul continuous_subtypeVal))⟩
   have hg₁ : ∀ w : Circle, Complex.exp (g₁ w) = H (w, 1) := by
     intro w
-    have hrad1 : rad 1 = R + 1 := by simp [rad]
+    have hrad1 : rad 1 = R + 1 := by simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add,
+        rad]
     change Complex.exp (gtilde (a + ((R + 1 : ℝ) : ℂ) * (w : ℂ))) =
       h (a + (rad 1 : ℂ) * (w : ℂ))
     rw [hrad1]
@@ -447,13 +450,14 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
       linarith
     have hnotU : a + ((R + 1 : ℝ) : ℂ) * (w : ℂ) ∉ U :=
       fun hU' ↦ disjoint_left.mp hdis hU' hmemV
-    dsimp [h]
+    dsimp only [Complex.ofReal_add, Complex.ofReal_one, h]
     exact (ite_eq_right (fun hU' ↦ False.elim (hnotU hU'))).symm
   obtain ⟨g₀, hg₀⟩ := exists_continuous_log_homotopy H hH_ne g₁ hg₁
   have hg₀_eq : ∀ w : Circle,
       Complex.exp (g₀ w) = ((ε : ℂ) * (w : ℂ)) / (a - b + (ε : ℂ) * (w : ℂ)) := by
     intro w
-    have hrad0 : rad 0 = ε := by simp [rad]
+    have hrad0 : rad 0 = ε := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+        rad]
     have hmemU : a + (ε : ℂ) * (w : ℂ) ∈ U := by
       apply hδU
       rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real,
@@ -462,7 +466,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
     have hspec := hg₀ w
     change Complex.exp (g₀ w) = h (a + (rad 0 : ℂ) * (w : ℂ)) at hspec
     rw [hrad0] at hspec
-    dsimp [h] at hspec
+    dsimp only [h] at hspec
     rw [ite_eq_left hmemU] at hspec
     rw [hspec]
     congr 1 <;> ring
@@ -471,7 +475,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
     intro w
     have hab_ne : a - b ≠ 0 := sub_ne_zero.mpr hab
     have heq : qfun w - 1 = ((ε : ℂ) * (w : ℂ)) / (a - b) := by
-      dsimp [qfun]
+      dsimp only [qfun]
       field_simp [hab_ne]
       ring
     rw [heq, norm_div, norm_mul, Complex.norm_real, Real.norm_of_nonneg hε_pos.le,
@@ -500,8 +504,8 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
     have hq_ne := ne_zero_of_norm_sub_one_lt_one (hq_norm w)
     intro h0
     apply hq_ne
-    simp [qfun, h0]
-  dsimp [qfun]
+    simp only [h0, zero_div, qfun]
+  dsimp only [qfun]
   field_simp [hab_ne, hε_ne, hden_ne]
 
 /-- If `(z - a) / (z - b)` has a continuous logarithm on a compact planar set `F`, then
@@ -536,9 +540,10 @@ theorem not_separatesPoints_of_exists_log {F : Set ℂ} (hFc : IsCompact F)
       change R < ‖z - a‖
       change R' < ‖z - b‖ at hz
       have htri : ‖z - b‖ ≤ ‖z - a‖ + ‖a - b‖ := by
-        simpa [sub_eq_add_neg, add_assoc] using norm_add_le (z - a) (a - b)
+        simpa only [sub_eq_add_neg, add_assoc,
+            neg_add_cancel_left] using norm_add_le (z - a) (a - b)
       rw [norm_sub_rev a b] at htri
-      dsimp [R'] at hz
+      dsimp only [R'] at hz
       linarith
     let gneg : C(F, ℂ) := ⟨fun z ↦ -g z, g.continuous.neg⟩
     have hgneg : ∀ z : F, Complex.exp (gneg z) = ((z : ℂ) - b) / ((z : ℂ) - a) := by
@@ -600,7 +605,7 @@ theorem exists_connectedComponent_separatesPoints {F : Set ℂ} (hFc : IsCompact
       intro z hz
       have hgz : gtilde z = gC ⟨(z : ℂ), ⟨z, hz, rfl⟩⟩ := hgtilde ⟨z, hz⟩
       have hq1 : q z = 1 := by
-        dsimp [q]
+        dsimp only [q]
         rw [hgz, Complex.exp_neg, hgC ⟨(z : ℂ), ⟨z, hz, rfl⟩⟩]
         exact mul_inv_cancel₀ (div_ne_zero
           (sub_ne_zero.mpr (fun he ↦ haF (he ▸ z.property)))
@@ -639,7 +644,7 @@ theorem exists_connectedComponent_separatesPoints {F : Set ℂ} (hFc : IsCompact
     change Complex.exp (if z ∈ V then gtilde z + Complex.log (q z) else 0) = _
     rw [ite_eq_left hzV, Complex.exp_add,
       Complex.exp_log (ne_zero_of_norm_sub_one_lt_one (hVW hzV))]
-    dsimp [q]
+    dsimp only [q]
     rw [Complex.exp_neg]
     have hexp_ne : Complex.exp (gtilde z) ≠ 0 := Complex.exp_ne_zero _
     field_simp [hexp_ne]

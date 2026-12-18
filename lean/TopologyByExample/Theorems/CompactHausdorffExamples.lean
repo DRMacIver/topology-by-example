@@ -156,11 +156,11 @@ theorem onePoint_countable_discrete_linearlyOrderable
         left_inv := fun z ↦ by
           cases z with
           | infty => rfl
-          | coe x => simp [eX.symm_apply_apply]
+          | coe x => simp only [Nat.cast_id, eX.symm_apply_apply]
         right_inv := fun w ↦ by
           cases w with
           | top => rfl
-          | coe n => simp [eX.apply_symm_apply]
+          | coe n => simp only [eX.apply_symm_apply, ENat.some_eq_natCast]
         continuous_toFun := by
           rw [continuous_def]
           intro U hUo
@@ -179,7 +179,7 @@ theorem onePoint_countable_discrete_linearlyOrderable
                 simp only [mem_compl_iff, mem_preimage, mem_image, mem_ofPred_eq]
                 constructor
                 · intro hx; exact ⟨eX x, hx, eX.symm_apply_apply x⟩
-                · rintro ⟨n, hn, rfl⟩; simpa [eX.apply_symm_apply] using hn
+                · rintro ⟨n, hn, rfl⟩; simpa only [eX.apply_symm_apply] using hn
               rw [heq]
               exact (hUfin htop).image _
             exact hfin'.isCompact
@@ -202,7 +202,7 @@ theorem onePoint_countable_discrete_linearlyOrderable
             simp only [mem_ofPred_eq, mem_preimage, mem_image, mem_compl_iff]
             constructor
             · intro hn; exact ⟨eX.symm n, hn, eX.apply_symm_apply n⟩
-            · rintro ⟨x, hx, rfl⟩; simpa [eX.symm_apply_apply] using hx
+            · rintro ⟨x, hx, rfl⟩; simpa only [Nat.cast_id, eX.symm_apply_apply] using hx
           rw [heq]
           exact hfinX.image _ }
     exact (Homeomorph.linearlyOrderable_iff e).2 ⟨inferInstance, inferInstance⟩
@@ -1444,13 +1444,13 @@ theorem uncountablePetalBouquet_eberleinCompact :
           have hlt : b.val < ε / 2 := by
             by_contra hge
             exact hw ⟨⟨a, b⟩, ⟨b, not_lt.1 hge, rfl⟩, rfl⟩
-          have hval : e (OnePoint.some ⟨a, b⟩) a = b.val := by simp [e]
+          have hval : e (OnePoint.some ⟨a, b⟩) a = b.val := by simp only [↓reduceIte, e]
           change e (OnePoint.some ⟨a, b⟩) a ∈ U
           rw [hval]
           refine hball ?_
           rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos b.property.1]
           linarith
-        · have hval : e (OnePoint.some ⟨a, b⟩) γ = 0 := by simp [e, ha]
+        · have hval : e (OnePoint.some ⟨a, b⟩) γ = 0 := by simp only [ha, ↓reduceIte, e]
           change e (OnePoint.some ⟨a, b⟩) γ ∈ U
           rw [hval]
           exact h0U

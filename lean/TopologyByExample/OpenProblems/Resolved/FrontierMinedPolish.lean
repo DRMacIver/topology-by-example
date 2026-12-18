@@ -2474,7 +2474,7 @@ private theorem prefixCone_continuous (N : ℕ) (x : CompleteErdosSpace) :
       have hlt : 1 + R < 1 + ‖u.val‖ := (inv_lt_inv₀ hu_pos hR).mp hw
       have hrep := CompleteErdosSpace.norm_le_replacePrefix N x u
       have hnorm : ε⁻¹ < ‖(CompleteErdosSpace.replacePrefix N x u).val‖ := by
-        dsimp [R] at hlt
+        dsimp only [R] at hlt
         linarith
       have hpos1 : 0 < 1 + ‖(CompleteErdosSpace.replacePrefix N x u).val‖ := by positivity
       have hinv : (1 + ‖(CompleteErdosSpace.replacePrefix N x u).val‖)⁻¹ < (ε⁻¹)⁻¹ :=

@@ -163,7 +163,7 @@ theorem cylImage_eq_iUnion (h : (ℕ → ℕ) → Y) (s : List ℕ) :
 omit [TopologicalSpace Y] in
 /-- The image of the cylinder of the empty sequence is the whole range. -/
 theorem cylImage_nil (h : (ℕ → ℕ) → Y) : cylImage h [] = range h := by
-  simp [cylImage, res_zero]
+  simp only [cylImage, List.length_nil, res_zero, ofPred_true, image_univ]
 
 /-- The range of a continuous map from the Baire space `ℕ → ℕ` to a second-countable Hausdorff
 space is Baire measurable. -/
@@ -441,10 +441,12 @@ def pathReverse (p : C(I, X)) : C(I, X) :=
 theorem pathReverse_apply (p : C(I, X)) (t : I) : pathReverse p t = p (σ t) := rfl
 
 /-- The reverse of a path starts at its end point. -/
-theorem pathReverse_zero (p : C(I, X)) : pathReverse p 0 = p 1 := by simp
+theorem pathReverse_zero (p : C(I, X)) : pathReverse p 0 = p 1 := by simp only [pathReverse_apply,
+    symm_zero]
 
 /-- The reverse of a path ends at its starting point. -/
-theorem pathReverse_one (p : C(I, X)) : pathReverse p 1 = p 0 := by simp
+theorem pathReverse_one (p : C(I, X)) : pathReverse p 1 = p 0 := by simp only [pathReverse_apply,
+    symm_one]
 
 open scoped Classical in
 /-- The concatenation of two paths: `p` run at double speed on `[0, 1/2]`, then `q` on `[1/2, 1]`,
@@ -548,14 +550,14 @@ theorem exists_modulus_of_isCompact {L : Set C(I, X)} (hL : IsCompact L) {ε : �
     (hL.prod isCompact_univ).image (by fun_prop)
   have hDU : D ⊆ Φ ⁻¹' Iio ε := by
     rintro _ ⟨z, -, rfl⟩
-    simp [hΦ, hε]
+    simp only [hΦ, mem_preimage, dist_self, mem_Iio, hε]
   obtain ⟨δ, hδ, hsub⟩ := hD.exists_thickening_subset_open (isOpen_Iio.preimage hΦc) hDU
   refine ⟨δ, hδ, fun f hf s t hst ↦ ?_⟩
   have hmem : ((f, s, t) : C(I, X) × I × I) ∈ thickening δ D := by
     rw [mem_thickening_iff]
     refine ⟨(f, s, s), ⟨(f, s), ⟨hf, mem_univ _⟩, rfl⟩, ?_⟩
     simp only [Prod.dist_eq, dist_self]
-    simpa [dist_comm] using hst
+    simpa only [dist_comm, dist_nonneg, sup_of_le_right] using hst
   exact (hsub hmem).le
 
 /-- A compact set `K` of pairs of paths `(p, q)`, with `p` starting at a fixed point `x₀` and
@@ -580,13 +582,14 @@ theorem upc_of_isCompact_pairs {X : Type*} [MetricSpace X] (x₀ : X)
     obtain ⟨w, hw, rfl⟩ := hsurj y
     obtain ⟨hz0, hz1⟩ := hK0 z hz
     obtain ⟨hw0, hw1⟩ := hK0 w hw
-    have e1 : z.2 1 = pathReverse z.1 0 := by simp [hz1]
-    have e2 : w.1 1 = pathReverse w.2 0 := by simp [hw1]
+    have e1 : z.2 1 = pathReverse z.1 0 := by simp only [pathReverse_apply, symm_zero, hz1]
+    have e2 : w.1 1 = pathReverse w.2 0 := by simp only [hw1, pathReverse_apply, symm_zero]
     have e3 : pathConcat z.2 (pathReverse z.1) 1 = pathConcat w.1 (pathReverse w.2) 0 := by
-      rw [pathConcat_one e1, pathConcat_zero e2]; simp [hz0, hw0]
+      rw [pathConcat_one e1, pathConcat_zero e2]; simp only [pathReverse_apply, symm_one, hz0, hw0]
     refine ⟨path z w, ⟨z, hz, w, hw, rfl⟩, ?_, ?_⟩
     · simp only [path]; rw [pathConcat_zero e3, pathConcat_zero e1]
-    · simp only [path]; rw [pathConcat_one e3, pathConcat_one e2]; simp
+    · simp only [path]; rw [pathConcat_one e3, pathConcat_one e2]; simp only [pathReverse_apply,
+        symm_one]
   · intro ε hε
     set L : Set C(I, X) := Prod.fst '' K ∪ Prod.snd '' K
     have hL : IsCompact L := (hK.image continuous_fst).union (hK.image continuous_snd)
@@ -597,10 +600,10 @@ theorem upc_of_isCompact_pairs {X : Type*} [MetricSpace X] (x₀ : X)
     rintro f ⟨z, hz, w, hw, rfl⟩ k s t hks hsk hkt htk
     obtain ⟨hz0, hz1⟩ := hK0 z hz
     obtain ⟨hw0, hw1⟩ := hK0 w hw
-    have e1 : z.2 1 = pathReverse z.1 0 := by simp [hz1]
-    have e2 : w.1 1 = pathReverse w.2 0 := by simp [hw1]
+    have e1 : z.2 1 = pathReverse z.1 0 := by simp only [pathReverse_apply, symm_zero, hz1]
+    have e2 : w.1 1 = pathReverse w.2 0 := by simp only [hw1, pathReverse_apply, symm_zero]
     have e3 : pathConcat z.2 (pathReverse z.1) 1 = pathConcat w.1 (pathReverse w.2) 0 := by
-      rw [pathConcat_one e1, pathConcat_zero e2]; simp [hz0, hw0]
+      rw [pathConcat_one e1, pathConcat_zero e2]; simp only [pathReverse_apply, symm_one, hz0, hw0]
     have mz1 : HasModulus (ε / 8) δ z.1 := hmod _ (Or.inl ⟨z, hz, rfl⟩)
     have mz2 : HasModulus (ε / 8) δ z.2 := hmod _ (Or.inr ⟨z, hz, rfl⟩)
     have mw1 : HasModulus (ε / 8) δ w.1 := hmod _ (Or.inl ⟨w, hw, rfl⟩)
@@ -683,7 +686,7 @@ def qInt (A : Set Y) : Set Y :=
 /-- A point lies in the quasi-interior of `A` iff some open `U ∋ y` has `U \ A` meagre. -/
 theorem mem_qInt {A : Set Y} {y : Y} :
     y ∈ qInt A ↔ ∃ U, IsOpen U ∧ IsMeagre (U \ A) ∧ y ∈ U := by
-  simp [qInt, and_assoc]
+  simp only [qInt, mem_sUnion, mem_ofPred_eq, and_assoc]
 
 /-- An open set `U` with `U \ A` meagre lies in the quasi-interior of `A`. -/
 theorem subset_qInt {A U : Set Y} (hU : IsOpen U) (hUA : IsMeagre (U \ A)) : U ⊆ qInt A :=
@@ -740,7 +743,8 @@ private theorem image_qInt_subset (h : Y ≃ₜ Y') (A : Set Y) : h '' qInt A �
 theorem _root_.Homeomorph.image_qInt (h : Y ≃ₜ Y') (A : Set Y) : h '' qInt A = qInt (h '' A) := by
   refine (image_qInt_subset h A).antisymm ?_
   have h1 := image_qInt_subset h.symm (h '' A)
-  have hA : h.symm '' (h '' A) = A := by ext; simp
+  have hA : h.symm '' (h '' A) = A := by ext; simp only [mem_image, exists_exists_and_eq_and,
+      Homeomorph.symm_apply_apply, exists_eq_right]
   rw [hA] at h1
   calc qInt (h '' A) = h '' (h.symm '' qInt (h '' A)) := (h.image_symm_image _).symm
     _ ⊆ h '' qInt A := image_mono h1
@@ -930,7 +934,7 @@ theorem goodPairs_dest_surjective [PathConnectedSpace X] (x₀ x : X) :
     exists_isQIWithin_pair (baireMeasurableSet_dest_image x₀)
       (baireMeasurableSet_dest_image x) isOpen_univ isOpen_univ hne
   refine ⟨(p, q), ⟨hp, hpq, hpQ, ?_⟩, hq⟩
-  simpa [show q 0 = x from hq] using hqQ
+  simpa only [show q 0 = x from hq] using hqQ
 
 /-- The destination of the second path is open at every good pair (Prajs, Proposition 2.6). -/
 theorem goodPairs_dest_nhds (hX : ∀ x y : X, ∃ h : X ≃ₜ X, h x = y) (x₀ : X)
@@ -951,7 +955,8 @@ theorem goodPairs_dest_nhds (hX : ∀ x y : X, ∃ h : X ≃ₜ X, h x = y) (x�
   refine Filter.mem_of_superset (ball_mem_nhds c hδ) fun c' hc' ↦ ?_
   obtain ⟨h, hhc, hhη⟩ := hδh c' (mem_ball.1 hc')
   set r : C(I, X) := h.toContinuousMap.comp q with hr
-  have hr0 : r 0 = c' := by simp [hr, ← hc, hhc]
+  have hr0 : r 0 = c' := by simp only [hr, ContinuousMap.comp_apply, ← hc,
+      Homeomorph.coe_toContinuousMap, hhc]
   have hrq : dist r q < η := (ContinuousMap.dist_lt_iff hη).2 fun t ↦ hhη (q t)
   have hrW : dest r ∈ W := hη₀W (by
     change dist (h (q 1)) (q 1) < η₀
@@ -963,7 +968,7 @@ theorem goodPairs_dest_nhds (hX : ∀ x y : X, ∃ h : X ≃ₜ X, h x = y) (x�
       (ContinuousMap.continuous_postcomp _).continuousOn ?_ h ?_ rfl hqQ
     · intro s hs
       simp only [pathsFrom, mem_ofPred_eq] at hs ⊢
-      simp [hs, hhc]
+      simp only [ContinuousMap.comp_apply, hs, Homeomorph.coe_toContinuousMap, hhc]
     · intro s _
       rfl
   have hrV : dest r ∈ qInt (dest '' (ball r (ε / 2) ∩ pathsFrom c')) :=

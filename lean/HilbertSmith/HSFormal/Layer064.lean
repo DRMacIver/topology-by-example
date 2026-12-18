@@ -67,11 +67,13 @@ variable {V W : Type*} [Category V] [Preadditive V] [Category W] [Preadditive W]
 
 lemma dualComplex_mapC_d (C : ChainComplex V ℤ) (r r' : ℤ) :
     (dualComplex J' N (Φ.mapC C)).d r r' = Φ.F.map ((dualComplex J N C).d r r') := by
-  simp [Φ.map_star]
+  simp only [dualComplex_X, Functor.mapHomologicalComplex_obj_X,
+      Functor.mapHomologicalComplex_obj_d, Functor.map_units_smul, Φ.map_star]
 
 lemma dualHom_mapH_f {C D : ChainComplex V ℤ} (f : C ⟶ D) (r : ℤ) :
     (dualHom J' N (Φ.mapH f)).f r = Φ.F.map ((dualHom J N f).f r) := by
-  simp [Φ.map_star]
+  simp only [dualComplex_X, Functor.mapHomologicalComplex_obj_X, dualHom_f,
+      Functor.mapHomologicalComplex_map_f, Φ.map_star]
 
 end InvFunctor
 
@@ -98,13 +100,14 @@ variable {G Q}
 
 lemma permChar_eq_zero {g : G} (h : ∀ q : Q, g • q ≠ q) : permChar G Q g = 0 := by
   classical
-  simp [permChar, trace_ofMulAction, h]
+  simp only [permChar, trace_ofMulAction, h, ↓reduceIte, Finset.sum_const_zero, Rat.cast_zero]
 
 end PermChar
 
 lemma permChar_unit : permChar Unit Unit = 1 := by
   funext g
-  simp [permChar, trace_ofMulAction]
+  simp only [permChar, trace_ofMulAction, Finset.univ_unique, PUnit.default_eq_unit, smul_eq_mul,
+      ↓reduceIte, Finset.sum_const, Finset.card_singleton, one_smul, Rat.cast_one, Pi.one_apply]
 
 namespace TensorData
 
@@ -126,7 +129,8 @@ def mat {m n : ℕ} (f : Matrix (Fin n × S) (Fin m × S) ℚ) :
 lemma mat_apply {m n : ℕ} (f : Matrix (Fin n × S) (Fin m × S) ℚ) (b' : Fin (D.r n) × S')
     (b : Fin (D.r m) × S') :
     D.mat f b' b = if (D.e n b').1 = (D.e m b).1 then f (D.e n b').2 (D.e m b).2 else 0 := by
-  simp [mat, Matrix.one_apply]
+  simp only [mat, Matrix.submatrix_apply, Matrix.kroneckerMap_apply, Matrix.one_apply, ite_mul,
+      one_mul, zero_mul]
 
 lemma mat_transpose {m n : ℕ} (f : Matrix (Fin n × S) (Fin m × S) ℚ) :
     D.mat fᵀ = (D.mat f)ᵀ := by
@@ -141,7 +145,7 @@ lemma mat_add {m n : ℕ} (f g : Matrix (Fin n × S) (Fin m × S) ℚ) :
 
 lemma mat_zero {m n : ℕ} : D.mat (0 : Matrix (Fin n × S) (Fin m × S) ℚ) = 0 := by
   ext
-  simp [mat_apply]
+  simp only [mat_apply, Matrix.zero_apply, ite_self]
 
 variable [Fintype S] [Fintype S'] [Fintype Q]
 
@@ -204,7 +208,8 @@ lemma inj_symm_apply (X : PermRep G S) (q q' : Q) (v : X.Sp) (a) :
 lemma sum_e (X : PermRep G S) (φ : (D.functor.F.obj X).Idx → ℚ) :
     ∑ b, φ b = ∑ q, ∑ a, φ ((D.e X.rank).symm (q, a)) := by
   rw [← Fintype.sum_prod_type']
-  exact Fintype.sum_equiv (D.e X.rank) _ _ fun b ↦ by simp
+  exact Fintype.sum_equiv (D.e X.rank) _ _ fun b ↦ by simp only [Prod.mk.eta,
+      Equiv.symm_apply_apply]
 
 lemma toLin_map_inj {X Y : PermRep G S} (f : X ⟶ Y) (q : Q) (v : X.Sp) :
     toLin (D.functor.F.map f) (D.inj X q v) = D.inj Y q (toLin f v) := by
@@ -231,7 +236,7 @@ lemma proj_toLin_map {X Y : PermRep G S} (f : X ⟶ Y) (q : Q) (w : (D.functor.F
   simp only [Equiv.apply_symm_apply, mat_apply]
   rw [Finset.sum_eq_single q (fun q' _ h ↦ Finset.sum_eq_zero fun a _ ↦ by
     rw [ite_eq_right (Ne.symm h), zero_mul]) (by simp)]
-  simp
+  simp only [↓reduceIte]
   rfl
 
 lemma proj_inj (X : PermRep G S) (q q' : Q) (v : X.Sp) :
@@ -389,7 +394,9 @@ def toTensor : (P.map D.functor).middle m →ₗ[ℚ] P.middle m ⊗[ℚ] Monoid
 
 lemma toTensor_apply (u : (P.map D.functor).middle m) :
     D.toTensor m P u = ∑ q, D.middleProj m P q u ⊗ₜ MonoidAlgebra.single q 1 := by
-  simp [toTensor]
+  simp only [toTensor, SymPoincare.map_C, dualComplex_X, Functor.mapHomologicalComplex_obj_X,
+      SymPoincare.map_p, LinearMap.coe_sum, LinearMap.coe_comp, Finset.sum_apply,
+      Function.comp_apply, LinearMap.flip_apply, TensorProduct.mk_apply]
 
 lemma toTensor_middleInj (q : Q) (u : P.middle m) :
     D.toTensor m P (D.middleInj m P q u) = u ⊗ₜ MonoidAlgebra.single q 1 := by
@@ -405,7 +412,9 @@ lemma toTensor_isometry (hm : m = N - m) (u v : (P.map D.functor).middle m) :
   refine Finset.sum_congr rfl fun q _ ↦ ?_
   rw [Finset.sum_eq_single q (fun q' _ h ↦ by
     simp [MonoidAlgebra.coeff_single, Finsupp.single_apply, h]) (by simp)]
-  simp [MonoidAlgebra.coeff_single, Finsupp.single_apply]
+  simp only [BilinForm.tensorDistrib_tmul, permForm_apply, MonoidAlgebra.coeff_single,
+      Finsupp.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ,
+      ↓reduceIte, smul_eq_mul, one_mul]
 
 lemma toTensor_middleRep (g : G) (u : (P.map D.functor).middle m) :
     D.toTensor m P ((P.map D.functor).middleRep m g u) =
@@ -421,7 +430,8 @@ lemma toTensor_bijective (hm : m = N - m) : Function.Bijective (D.toTensor m P) 
       ((TensorProduct.span_tmul_eq_top ℚ _ _).symm.le.trans (Submodule.span_le.mpr ?_)))⟩
   rintro _ ⟨u, w, rfl⟩
   induction w using MonoidAlgebra.induction_linear with
-  | zero => simp
+  | zero => simp only [SymPoincare.map_C, dualComplex_X, Functor.mapHomologicalComplex_obj_X,
+      SymPoincare.map_p, TensorProduct.tmul_zero, SetLike.mem_coe, zero_mem]
   | add w w' hw hw' => rw [TensorProduct.tmul_add]; exact add_mem hw hw'
   | single q a =>
     refine ⟨a • D.middleInj m P q u, ?_⟩
@@ -463,9 +473,9 @@ def TensorData.free (G Q : Type) [Group G] [MulAction G Q] [Fintype Q] :
   e n :=
     { toFun b := (b.2 • ((tensorIdx Q n).symm b.1).2, ((tensorIdx Q n).symm b.1).1, b.2)
       invFun a := (tensorIdx Q n (a.2.1, a.2.2⁻¹ • a.1), a.2.2)
-      left_inv b := by simp
+      left_inv b := by simp only [inv_smul_smul, Prod.mk.eta, Equiv.apply_symm_apply]
       right_inv a := by simp }
-  e_smul n g k s := by simp [mul_smul]
+  e_smul n g k s := by simp only [smul_eq_mul, Equiv.coe_fn_mk, mul_smul]
 
 /-- The reindexing `ℚ^{n} ⊗ ℚ^S = ℚ^{n |S|}` behind forgetting the group (`forgetCoord`). -/
 def TensorData.flatten (S : Type) [Fintype S] : TensorData Unit S Unit Unit where
@@ -531,7 +541,9 @@ theorem prime_dvd_sigHom_of_nu_pow_eq_zero [Fintype G] {m : ℤ} {hm : m = N - m
   rw [hx, map_zero] at h
   refine prime_dvd_sigHom hp hG (g := g)
     (character_vanishes_of_prime_power_annihilation p s hp (signHom m hm he (f x) g) ?_)
-  simpa [hχ] using (congrFun h g).symm
+  simpa only [mul_eq_zero, pow_eq_zero_iff', Nat.cast_eq_zero, ne_eq, AddMonoidHom.coe_comp,
+      Function.comp_apply, Pi.mul_apply, Pi.pow_apply, Pi.sub_apply, Pi.natCast_apply, hχ,
+      sub_zero, Pi.zero_apply] using (congrFun h g).symm
 
 end PermRep
 
@@ -633,9 +645,9 @@ lemma restrict_forgetQG_factorFS (i : ℕ) :
   refine PermRep.hom_ext (Matrix.ext fun b' b ↦ ?_)
   change ((f.hom.1 i).submatrix (forgetCoord N.obj i) (forgetCoord M.obj i)) b' b =
     (TensorData.flatten (G i)).mat (f.hom.1 i) b' b
-  simp [TensorData.mat, TensorData.flatten, forgetCoord]
+  simp only [forgetCoord, Equiv.coe_trans, TensorData.mat, TensorData.flatten]
   erw [Matrix.submatrix_apply, Matrix.submatrix_apply]
-  simp [Matrix.kroneckerMap_apply]
+  simp only [Matrix.kroneckerMap_apply, Matrix.one_apply_eq, one_mul]
   rfl
 
 /-! ### Signatures of the factors -/
@@ -744,7 +756,7 @@ theorem SignTail_one (x : 𝕃.L (asymptoticInvCat π PUnit) 4) :
   obtain ⟨y, rfl⟩ := 𝕃.toPoint_surjective₄ π x
   rw [SignTail_toPoint, σtail_toPoint, ← Tail.germEquiv_mk, AddEquiv.symm_apply_apply,
     Tail.map_mk, Tail.map_mk]
-  simp [signAt_apply_one]
+  simp only [Pi.evalAddMonoidHom_apply, signAt_apply_one, Int.coe_castAddHom]
 
 /-- **`SignTail_tensor`**: for a functor `Ψ` on `V_G` lifting to `τ ⊗ −` on `∏ᵢ Free(ℚ[Gᵢ])`
 (e.g. `AsymptoticCategory.tensorInv`, `toPoint_tensorInv`), `Sign(τ ⊗ x) = χ_τ · Sign(x)`. -/

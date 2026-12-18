@@ -320,7 +320,7 @@ theorem fixed_point_unit_cube (f : C(@unit_cube n, @unit_cube n)) : ∃ x, f x =
 /-- The cubical fixed-point theorem stated with mathlib's `Function.IsFixedPt` vocabulary. -/
 theorem fixed_point_unit_cube_isFixedPt (f : C(@unit_cube n, @unit_cube n)) :
     ∃ x, Function.IsFixedPt f x := by
-  simpa [Function.IsFixedPt] using fixed_point_unit_cube f
+  simpa only [Function.IsFixedPt, Subtype.exists] using fixed_point_unit_cube f
 
 end HSFormal.Brouwer
 
@@ -382,7 +382,7 @@ lemma add_smul_sub_notMem (hC : Convex ℝ C) (hx : x ∈ C) (hCb : C ⊆ ball x
     x + ((1 - t) * (ρ / ‖z - x‖) + t) • (z - x) ∉ C := by
   have hzx : z ≠ x := fun h => hz (h ▸ hx)
   have hn : 0 < ‖z - x‖ := norm_pos_iff.2 (sub_ne_zero.2 hzx)
-  have hρ : 0 < ρ := by simpa using (hCb hx)
+  have hρ : 0 < ρ := by simpa only [mem_ball, dist_self] using (hCb hx)
   set a := ρ / ‖z - x‖ with ha_def
   have ha : 0 < a := div_pos hρ hn
   set l := (1 - t) * a + t with hl_def
@@ -391,7 +391,7 @@ lemma add_smul_sub_notMem (hC : Convex ℝ C) (hx : x ∈ C) (hCb : C ⊆ ball x
   rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul] at hpb
   have hl0 : 0 < l := by
     rcases eq_or_lt_of_le ht0 with h | h
-    · rw [hl_def, ← h]; simpa using ha
+    · rw [hl_def, ← h]; simpa only [sub_zero, one_mul, add_zero] using ha
     · have : 0 ≤ (1 - t) * a := mul_nonneg (by linarith) ha.le
       linarith
   rw [Real.norm_of_nonneg hl0.le] at hpb
@@ -425,7 +425,7 @@ lemma norm_sub_pos_of_notMem (hx : x ∈ C) {z : E} (hz : z ∉ C) : 0 < ‖z - 
 
 omit [NormedSpace ℝ E] in
 lemma pos_of_subset_ball (hx : x ∈ C) (hCb : C ⊆ ball x ρ) : 0 < ρ := by
-  simpa using hCb hx
+  simpa only [mem_ball, dist_self] using hCb hx
 
 variable (C x ρ) in
 /-- `u ↦ x + ρ u`, from the unit sphere into the complement of `C ⊆ ball x ρ`. -/
@@ -470,9 +470,11 @@ noncomputable def complConvexHomotopyEquiv (hC : Convex ℝ C) (hx : x ∈ C)
               map_zero_left := fun z => ?_
               map_one_left := fun z => ?_ }⟩
     · apply Subtype.ext
-      simp [sphereToCompl, complToSphere, smul_smul, div_eq_mul_inv]
+      simp only [Set.Icc.coe_zero, sub_zero, div_eq_mul_inv, one_mul, add_zero, sphereToCompl,
+          complToSphere, ContinuousMap.comp_apply, ContinuousMap.coe_mk, smul_smul]
     · apply Subtype.ext
-      simp
+      simp only [Set.Icc.coe_one, sub_self, zero_mul, zero_add, one_smul, add_sub_cancel,
+          ContinuousMap.id_apply]
 
 end SphereEquiv
 
@@ -496,7 +498,7 @@ theorem isZero_relH_zero (X : TopCat.{0}) [PathConnectedSpace X] {L : Set X}
   have hf : Epi f := by
     have : Epi (f ≫ P.fst.singularHomology₀ε (coef R)) := by rw [hfε]; exact hεA
     have h2 : f = (f ≫ P.fst.singularHomology₀ε (coef R)) ≫ inv (P.fst.singularHomology₀ε (coef R)) := by
-      simp
+      simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id]
     rw [h2]; exact epi_comp _ _
   have hπ : P.singularHomologyπ (coef R) 0 = 0 :=
     zero_of_epi_comp f (show f ≫ P.singularHomologyπ (coef R) 0 = 0 from

@@ -45,7 +45,7 @@ def ballToBoxFun (n : ℕ) (w : EuclideanSpace ℝ (Fin n)) : Fin n → ℝ :=
 lemma boxToBallFun_norm (n : ℕ) (v : Fin n → ℝ) :
     ‖boxToBallFun n v‖ = ‖v‖ := by
   by_cases hv : v = 0
-  · simp [boxToBallFun, hv]
+  · simp only [boxToBallFun, hv, ↓reduceIte, norm_zero]
   · have h2 : ‖WithLp.toLp 2 v‖ ≠ 0 := by
       intro h0
       apply hv
@@ -59,7 +59,7 @@ lemma boxToBallFun_norm (n : ℕ) (v : Fin n → ℝ) :
 lemma ballToBoxFun_norm (n : ℕ) (w : EuclideanSpace ℝ (Fin n)) :
     ‖ballToBoxFun n w‖ = ‖w‖ := by
   by_cases hw : w = 0
-  · simp [ballToBoxFun, hw]
+  · simp only [ballToBoxFun, hw, ↓reduceIte, norm_zero]
   · have hinf : ‖WithLp.ofLp w‖ ≠ 0 := by
       intro h0
       apply hw
@@ -73,7 +73,7 @@ lemma ballToBoxFun_norm (n : ℕ) (w : EuclideanSpace ℝ (Fin n)) :
 lemma ballToBoxFun_boxToBallFun (n : ℕ) (v : Fin n → ℝ) :
     ballToBoxFun n (boxToBallFun n v) = v := by
   by_cases hv : v = 0
-  · simp [boxToBallFun, ballToBoxFun, hv]
+  · simp only [ballToBoxFun, boxToBallFun, hv, ↓reduceIte]
   · have hposInf : 0 < ‖v‖ := norm_pos_iff.mpr hv
     have h2ne : ‖WithLp.toLp 2 v‖ ≠ 0 := by
       intro h0
@@ -86,7 +86,7 @@ lemma ballToBoxFun_boxToBallFun (n : ℕ) (v : Fin n → ℝ) :
       exact hposInf.ne this
     have hc : 0 < ‖v‖ / ‖WithLp.toLp 2 v‖ := div_pos hposInf hpos2
     have hof : WithLp.ofLp (boxToBallFun n v) = (‖v‖ / ‖WithLp.toLp 2 v‖) • v := by
-      simp [boxToBallFun, hv]
+      simp only [boxToBallFun, hv, ↓reduceIte, WithLp.ofLp_smul]
     have hof_norm : ‖WithLp.ofLp (boxToBallFun n v)‖ = (‖v‖ / ‖WithLp.toLp 2 v‖) * ‖v‖ := by
       rw [hof, norm_smul, Real.norm_eq_abs, abs_of_pos hc]
     simp only [ballToBoxFun, hne, ↓reduceIte, boxToBallFun_norm]
@@ -99,7 +99,7 @@ lemma ballToBoxFun_boxToBallFun (n : ℕ) (v : Fin n → ℝ) :
 lemma boxToBallFun_ballToBoxFun (n : ℕ) (w : EuclideanSpace ℝ (Fin n)) :
     boxToBallFun n (ballToBoxFun n w) = w := by
   by_cases hw : w = 0
-  · simp [boxToBallFun, ballToBoxFun, hw]
+  · simp only [boxToBallFun, ballToBoxFun, hw, ↓reduceIte]
   · have hpos2 : 0 < ‖w‖ := norm_pos_iff.mpr hw
     have hinfNe : ‖WithLp.ofLp w‖ ≠ 0 := by
       intro h0
@@ -112,7 +112,7 @@ lemma boxToBallFun_ballToBoxFun (n : ℕ) (w : EuclideanSpace ℝ (Fin n)) :
       exact hpos2.ne this
     have hc : 0 < ‖w‖ / ‖WithLp.ofLp w‖ := div_pos hpos2 hposInf
     have hto : WithLp.toLp 2 (ballToBoxFun n w) = (‖w‖ / ‖WithLp.ofLp w‖) • w := by
-      simp [ballToBoxFun, hw]
+      simp only [ballToBoxFun, hw, ↓reduceIte, WithLp.toLp_smul, WithLp.toLp_ofLp]
     have hto_norm : ‖WithLp.toLp 2 (ballToBoxFun n w)‖ = (‖w‖ / ‖WithLp.ofLp w‖) * ‖w‖ := by
       rw [hto, norm_smul, Real.norm_eq_abs, abs_of_pos hc]
     simp only [boxToBallFun, hne, ↓reduceIte, ballToBoxFun_norm]
@@ -130,9 +130,9 @@ lemma continuous_boxToBallFun (n : ℕ) : Continuous (boxToBallFun n) := by
     rw [Metric.continuousAt_iff]
     intro ε hε
     refine ⟨ε, hε, fun x hx ↦ ?_⟩
-    have h0 : boxToBallFun n 0 = 0 := by simp [boxToBallFun]
+    have h0 : boxToBallFun n 0 = 0 := by simp only [boxToBallFun, ↓reduceIte]
     rw [h0, dist_zero_right, boxToBallFun_norm]
-    simpa [dist_zero_right] using hx
+    simpa only [gt_iff_lt, dist_zero_right] using hx
   · have h2 : ‖WithLp.toLp 2 v‖ ≠ 0 := fun h0 ↦
       hv (congrArg WithLp.ofLp (norm_eq_zero.mp h0))
     have hcont : ContinuousAt (fun x : Fin n → ℝ ↦
@@ -142,7 +142,7 @@ lemma continuous_boxToBallFun (n : ℕ) : Continuous (boxToBallFun n) := by
       exact ((continuous_norm.continuousAt.div (hto.norm.continuousAt) h2).smul hto.continuousAt)
     refine hcont.congr ?_
     filter_upwards [isOpen_ne.mem_nhds hv] with x hx
-    simp [boxToBallFun, hx]
+    simp only [boxToBallFun, hx, ↓reduceIte]
 
 /-- `ballToBoxFun` is continuous. -/
 lemma continuous_ballToBoxFun (n : ℕ) : Continuous (ballToBoxFun n) := by
@@ -153,9 +153,9 @@ lemma continuous_ballToBoxFun (n : ℕ) : Continuous (ballToBoxFun n) := by
     rw [Metric.continuousAt_iff]
     intro ε hε
     refine ⟨ε, hε, fun x hx ↦ ?_⟩
-    have h0 : ballToBoxFun n 0 = 0 := by simp [ballToBoxFun]
+    have h0 : ballToBoxFun n 0 = 0 := by simp only [ballToBoxFun, ↓reduceIte]
     rw [h0, dist_zero_right, ballToBoxFun_norm]
-    simpa [dist_zero_right] using hx
+    simpa only [gt_iff_lt, dist_zero_right] using hx
   · have hinf : ‖WithLp.ofLp w‖ ≠ 0 := fun h0 ↦
       hw ((WithLp.equiv 2 (Fin n → ℝ)).injective (norm_eq_zero.mp h0))
     have hcont : ContinuousAt (fun x : EuclideanSpace ℝ (Fin n) ↦
@@ -165,7 +165,7 @@ lemma continuous_ballToBoxFun (n : ℕ) : Continuous (ballToBoxFun n) := by
       exact ((continuous_norm.continuousAt.div (hof.norm.continuousAt) hinf).smul hof.continuousAt)
     refine hcont.congr ?_
     filter_upwards [isOpen_ne.mem_nhds hw] with x hx
-    simp [ballToBoxFun, hx]
+    simp only [ballToBoxFun, hx, ↓reduceIte]
 
 /-- Norm-preserving homeomorphism `(Fin n → ℝ) ≃ₜ EuclideanSpace ℝ (Fin n)`. -/
 def boxToBallHomeomorph (n : ℕ) : (Fin n → ℝ) ≃ₜ EuclideanSpace ℝ (Fin n) where
@@ -218,7 +218,7 @@ lemma sphereBallMapAux_mem (n : ℕ) (w : EuclideanSpace ℝ (Fin n)) :
   have h1r : 0 ≤ 1 - r ^ 2 := by nlinarith
   have hnorm_u : ‖if ‖w‖ ≤ 1 then w else ‖w‖⁻¹ • w‖ = r := by
     by_cases hw : ‖w‖ ≤ 1
-    · simp [hw, r]
+    · simp only [hw, ↓reduceIte, inf_of_le_right, r]
     · have hw1 : 1 < ‖w‖ := lt_of_not_ge hw
       have hw0 : ‖w‖ ≠ 0 := by linarith
       simp only [hw, ↓reduceIte, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hw0, r,
@@ -262,8 +262,9 @@ lemma continuousOn_euclSphereCellMap (n : ℕ) :
   have hval : ContinuousOn (fun v : Fin n → ℝ ↦ (euclSphereCellMap n v).val)
       (Metric.closedBall 0 1) := by
     refine (hcont.comp (boxToBallHomeomorph n).continuous).continuousOn.congr fun v hv ↦ ?_
-    have hv1 : ‖v‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_zero_right] using hv
-    simp [euclSphereCellMap, sphereBallMapAux, hv1]
+    have hv1 : ‖v‖ ≤ 1 := by simpa only [mem_closedBall, dist_zero_right] using hv
+    simp only [euclSphereCellMap, sphereBallMapAux, boxToBallHomeomorph_norm, hv1, inf_of_le_right,
+        ↓reduceIte, Function.comp_apply]
   exact continuousOn_iff_continuous_domRestrict.mpr
     ((continuousOn_iff_continuous_domRestrict.mp hval).subtype_mk _)
 
@@ -288,10 +289,10 @@ lemma euclSphere_last_eq_neg_one_iff {n : ℕ} (x : EuclSphere n) :
     apply Subtype.ext
     ext k
     refine Fin.lastCases ?_ (fun j ↦ ?_) k
-    · simp [euclSphereSouthPole, hlast]
-    · simp [euclSphereSouthPole, hzero j]
+    · simp only [hlast, euclSphereSouthPole, Fin.snoc_last]
+    · simp only [hzero j, euclSphereSouthPole, Fin.snoc_castSucc]
   · rintro rfl
-    simp [euclSphereSouthPole]
+    simp only [euclSphereSouthPole, Fin.snoc_last]
 
 /-- Any point of `EuclSphere n` other than the south pole has last coordinate `> -1`. -/
 lemma euclSphere_neg_one_lt_last {n : ℕ} {x : EuclSphere n}
@@ -315,7 +316,7 @@ def euclSphereCellPartialEquiv (n : ℕ) :
   map_source' v hv := by
     have hv1 : ‖boxToBallHomeomorph n v‖ < 1 := by
       rw [boxToBallHomeomorph_norm]
-      simpa [Metric.mem_ball, dist_zero_right] using hv
+      simpa only [mem_ball, dist_zero_right] using hv
     intro heq
     have hlast := (euclSphere_last_eq_neg_one_iff _).mpr heq
     simp only [euclSphereCellMap, sphereBallMapAux, Fin.snoc_last, min_eq_right hv1.le] at hlast
@@ -339,7 +340,7 @@ def euclSphereCellPartialEquiv (n : ℕ) :
   left_inv' v hv := by
     have hv1 : ‖boxToBallHomeomorph n v‖ < 1 := by
       rw [boxToBallHomeomorph_norm]
-      simpa [Metric.mem_ball, dist_zero_right] using hv
+      simpa only [mem_ball, dist_zero_right] using hv
     set w := boxToBallHomeomorph n v
     have h1w : 0 < 1 - ‖w‖ ^ 2 := by nlinarith [norm_nonneg w]
     have hsqrt : Real.sqrt (2 * (1 + (1 - 2 * ‖w‖ ^ 2))) = 2 * Real.sqrt (1 - ‖w‖ ^ 2) := by
@@ -378,7 +379,7 @@ def euclSphereCellPartialEquiv (n : ℕ) :
     apply Subtype.ext
     ext k
     have hbtb : boxToBallHomeomorph n (euclSphereCellInv n x) = w := by
-      simp [euclSphereCellInv, w]
+      simp only [euclSphereCellInv, Nat.ofNat_nonneg, Real.sqrt_mul, Homeomorph.apply_symm_apply, w]
     simp only [euclSphereCellMap, hbtb, sphereBallMapAux, min_eq_right hw1, hw1, ↓reduceIte]
     refine Fin.lastCases ?_ (fun j ↦ ?_) k
     · simp only [Fin.snoc_last]; linarith
@@ -390,12 +391,14 @@ lemma euclSphereCellMap_eq_southPole_of_mem_sphere {n : ℕ} {v : Fin n → ℝ}
     euclSphereCellMap n v = euclSphereSouthPole n := by
   have hv1 : ‖boxToBallHomeomorph n v‖ = 1 := by
     rw [boxToBallHomeomorph_norm]
-    simpa [Metric.mem_sphere, dist_zero_right] using hv
+    simpa only [mem_sphere_iff_norm, sub_zero] using hv
   apply Subtype.ext
   ext k
   refine Fin.lastCases ?_ (fun j ↦ ?_) k
   · simp [euclSphereCellMap, sphereBallMapAux, euclSphereSouthPole, hv1]; norm_num
-  · simp [euclSphereCellMap, sphereBallMapAux, euclSphereSouthPole, hv1]
+  · simp only [euclSphereCellMap, sphereBallMapAux, hv1, min_self, one_pow, sub_self,
+      Real.sqrt_zero, mul_zero, Std.le_refl, ↓reduceIte, zero_mul, mul_one, Fin.snoc_castSucc,
+      euclSphereSouthPole]
 
 /-- Explicit 2-cell CW-complex structure on `EuclSphere n` (`n ≥ 1`): one `0`-cell
 `{euclSphereSouthPole n}` and one `n`-cell `EuclSphere n \ {euclSphereSouthPole n}`. -/
@@ -412,7 +415,8 @@ def euclSphereCWComplex (n : ℕ) (hn : 1 ≤ n) :
       map_source' := fun _ _ ↦ rfl
       map_target' := fun _ _ ↦ by
         rw [Metric.mem_ball, dist_zero_right]
-        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp [Pi.norm_def]
+        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+            Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
         linarith
       left_inv' := fun v _ ↦ by ext i; exact i.elim0
       right_inv' := fun x hx ↦ hx.symm }
@@ -420,10 +424,10 @@ def euclSphereCWComplex (n : ℕ) (hn : 1 ≤ n) :
     if h0 : k = 0 then h0 ▸ map0
     else if hkn : k = n then hkn ▸ euclSphereCellPartialEquiv n
     else False.elim (c.down.elim h0 hkn)
-  have hmap0 : ∀ c : Cell 0, mapCell 0 c = map0 := fun _ ↦ by simp [mapCell]
+  have hmap0 : ∀ c : Cell 0, mapCell 0 c = map0 := fun _ ↦ by simp only [↓reduceDIte, mapCell]
   have hmapn : ∀ c : Cell n, mapCell n c = euclSphereCellPartialEquiv n := fun _ ↦ by
     have hn0 : n ≠ 0 := by omega
-    simp [mapCell, hn0]
+    simp only [hn0, ↓reduceDIte, mapCell]
   exact Topology.CWComplex.mk
     (cell := Cell)
     (map := mapCell)
@@ -475,7 +479,8 @@ def euclSphereCWComplex (n : ℕ) (hn : 1 ≤ n) :
       rcases c.down with rfl | rfl
       · refine ⟨fun _ ↦ ∅, fun v hv ↦ ?_⟩
         rw [Metric.mem_sphere, dist_zero_right] at hv
-        have : ‖v‖ = 0 := by simp [Pi.norm_def]
+        have : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+            Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
         linarith
       · let c0 : Cell 0 := PLift.up (Or.inl rfl)
         refine ⟨fun m ↦ if hm : m = 0 then {hm ▸ c0} else ∅, fun v hv ↦ ?_⟩
@@ -538,7 +543,8 @@ lemma torsionFree_of_linearEquiv_int {M : Type*} [AddCommGroup M] [Module ℤ M]
   rw [map_zero]
   have hmul : (k : ℤ) * e x = 0 := by
     have := congrArg e hkx
-    simpa [map_nsmul] using this
+    simpa only [mul_eq_zero, Int.natCast_eq_zero, EmbeddingLike.map_eq_zero_iff, map_nsmul,
+        Int.nsmul_eq_mul, map_zero] using this
   exact (mul_eq_zero.mp hmul).resolve_left (Nat.cast_ne_zero.mpr hk)
 
 
@@ -596,7 +602,8 @@ theorem circle_finitelyGeneratedFundamentalGroup :
       rw [Subgroup.eq_top_iff']
       intro g
       have : g = (Multiplicative.ofAdd (1 : ℤ)) ^ (Multiplicative.toAdd g) := by
-        apply Multiplicative.toAdd.injective; simp
+        apply Multiplicative.toAdd.injective; simp only [toAdd_zpow, toAdd_ofAdd, Int.zsmul_eq_mul,
+            mul_one]
       rw [this]
       exact Subgroup.zpow_mem _ (Subgroup.subset_closure (Set.mem_singleton _)) _
     exact Group.fg_of_surjective (f := e.symm.toMonoidHom) e.symm.surjective⟩
@@ -671,7 +678,8 @@ theorem circle_eulerCharacteristicZero : EulerCharacteristicZeroSpace Circle := 
       rw [(singularHomologyCircleEquiv ℚ).1.finrank_eq, Module.finrank_self]
     have h1 : Module.finrank ℚ (SingularHomology ℚ Circle 1) = 1 := by
       rw [(singularHomologyCircleEquiv ℚ).2.1.finrank_eq, Module.finrank_self]
-    simp [Finset.sum_range_succ, h0, h1]
+    simp only [Int.reduceNeg, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
+        pow_zero, h0, Nat.cast_one, mul_one, pow_one, h1, add_neg_cancel]
 
 end CircleLandmarks
 

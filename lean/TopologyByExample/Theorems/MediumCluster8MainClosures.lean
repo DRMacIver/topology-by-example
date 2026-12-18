@@ -3039,13 +3039,13 @@ private theorem exists_closed_discrete_solomon (t : ℝ) (ht : t < 1) :
     have hu_ls : Solomon.LeftSequence r (range u) := by
       refine ⟨u, ?_, ?_, ?_, rfl⟩
       · intro m n hmn
-        dsimp [u]
+        dsimp only [u]
         have hlt : d / ((n : ℝ) + 2) < d / ((m : ℝ) + 2) :=
           div_lt_div_of_pos_left hd_pos (by positivity)
             (by exact_mod_cast Nat.add_lt_add_right hmn 2)
         linarith
       · intro n
-        dsimp [u]
+        dsimp only [u]
         have hpos : 0 < d / ((n : ℝ) + 2) := by positivity
         have hlt : d / ((n : ℝ) + 2) < d := div_lt_self hd_pos (by linarith)
         exact ⟨by linarith, by linarith⟩
@@ -3072,10 +3072,10 @@ private theorem exists_closed_discrete_solomon (t : ℝ) (ht : t < 1) :
       have hpos : (0 : ℝ) < 1 - t' := by linarith
       have h2 : (2 : ℝ) < 2 * ((n : ℝ) + 2) := by linarith
       constructor
-      · dsimp [g]
+      · dsimp only [g]
         have : (0 : ℝ) < (1 - t') / (2 * ((n : ℝ) + 2)) := by positivity
         linarith
-      · dsimp [g]
+      · dsimp only [g]
         have hlt_div : (1 - t') / (2 * ((n : ℝ) + 2)) < (1 - t') / 2 :=
           div_lt_div_of_pos_left hpos (by positivity) h2
         linarith

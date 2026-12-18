@@ -889,7 +889,7 @@ theorem upair_mem_heredCardLtIn {θ x y : ZFSet.{u}} (hθM : θ ∈ M)
 theorem singleton_mem_heredCardLtIn {θ x : ZFSet.{u}} (hθM : θ ∈ M)
     (hθReg : IsRegularCardinalIn M θ) (hWθ : ZFSet.omega.{u} ∈ θ)
     (hx : x ∈ heredCardLtIn M θ) : ({x} : ZFSet.{u}) ∈ heredCardLtIn M θ := by
-  simpa using upair_mem_heredCardLtIn hθM hθReg hWθ hx hx
+  simpa only [ZFSet.pair_eq_singleton] using upair_mem_heredCardLtIn hθM hθReg hWθ hx hx
 
 theorem pair_mem_heredCardLtIn {θ x y : ZFSet.{u}} (hθM : θ ∈ M)
     (hθReg : IsRegularCardinalIn M θ) (hWθ : ZFSet.omega.{u} ∈ θ)
@@ -917,7 +917,7 @@ theorem union_mem_heredCardLtIn {θ x y : ZFSet.{u}} (hθM : θ ∈ M)
     (hx : x ∈ heredCardLtIn M θ) (hy : y ∈ heredCardLtIn M θ) :
     x ∪ y ∈ heredCardLtIn M θ := by
   have : x ∪ y = ZFSet.sUnion ({x, y} : ZFSet.{u}) := by
-    ext z; simp [ZFSet.mem_union]
+    ext z; simp only [ZFSet.mem_union, ZFSet.sUnion_pair]
   rw [this]
   exact sUnion_mem_heredCardLtIn hθM hθReg hWθ (upair_mem_heredCardLtIn hθM hθReg hWθ hx hy)
 
@@ -1280,7 +1280,8 @@ theorem definable3_formLayerStep : Definable3 M (fun n r y => y = formLayerStep 
       · exact ZFSet.mem_union.mpr (Or.inr (ZFSet.pair_mem_prod.mpr
           ⟨ZFSet.mem_singleton.mpr rfl, ZFSet.pair_mem_prod.mpr
             ⟨ZFSet.mem_sUnion.mpr ⟨L₁, hL₁, hc₁⟩, ZFSet.mem_sUnion.mpr ⟨L₂, hL₂, hc₂⟩⟩⟩))
-  · simp [h0, hsucc]
+  · simp only [h0, false_and, ne_eq, not_false_eq_true, hsucc, mem_ran, forall_exists_index,
+      and_false, true_and, false_or]
 
 /-- The `n`-th syntactic depth layer of `codedFormulas`. -/
 def formLayer (n : ℕ) : ZFSet.{u} :=
@@ -1291,7 +1292,7 @@ theorem formLayer_zero :
       (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) := by
   unfold formLayer
   rw [wfRec_eq, formLayerStep]
-  simp [zfNat]
+  simp only [zfNat, ↓reduceIte, insert_empty_eq]
 
 theorem formLayer_succ (n : ℕ) :
     formLayer.{u} (n + 1) =
@@ -1304,7 +1305,7 @@ theorem formLayer_succ (n : ℕ) :
     ZFSet.notMem_empty (zfNat.{u} n) (h ▸ ZFSet.mem_insert _ _)
   have hsucc : ∃ k ∈ zfNat.{u} (n + 1), zfNat.{u} (n + 1) = insert k k :=
     ⟨zfNat.{u} n, ZFSet.mem_insert _ _, rfl⟩
-  simp [hne, hsucc]
+  simp only [hne, ↓reduceIte, hsucc]
 
 theorem formLayer_mono {m n : ℕ} (hmn : m ≤ n) : formLayer.{u} m ⊆ formLayer.{u} n := by
   induction hmn with
@@ -1361,9 +1362,12 @@ theorem mem_formLayer_iff (n : ℕ) {c : ZFSet.{u}} :
       | eq a b =>
         exact ⟨zfNat 1, ZFSet.mem_pair.mpr (Or.inr rfl), _,
           ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega a, zfNat_mem_omega b⟩, rfl⟩
-      | not _ => simp [formDepthNat] at hd
-      | and _ _ => simp [formDepthNat] at hd
-      | ex _ => simp [formDepthNat] at hd
+      | not _ => simp only [formDepthNat, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hd
+      | and _ _ => simp only [formDepthNat, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, sup_eq_zero,
+          one_ne_zero, and_false] at hd
+      | ex _ => simp only [formDepthNat, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hd
   | succ n ih =>
     rw [formLayer_succ']
     simp only [ZFSet.mem_union, ZFSet.mem_prod, ZFSet.mem_pair, ZFSet.mem_singleton]
@@ -1673,9 +1677,12 @@ theorem satRel_mem {A : ZFSet.{u}} (hAM : A ∈ M) : satRel A ∈ M := by
           exact ⟨zfNat a, zfNat_mem_omega a, zfNat b, zfNat_mem_omega b,
             envOfFinSeq s a, hEvalMem hsF a, envOfFinSeq s b, hEvalMem hsF b,
             (isEvalAt_iff hsF a _).mpr rfl, (isEvalAt_iff hsF b _).mpr rfl, Or.inr ⟨rfl, hreal⟩⟩
-        | not _ => simp [formDepthNat] at hd
-        | and _ _ => simp [formDepthNat] at hd
-        | ex _ => simp [formDepthNat] at hd
+        | not _ => simp only [formDepthNat, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+            and_false] at hd
+        | and _ _ => simp only [formDepthNat, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, sup_eq_zero,
+            one_ne_zero, and_false] at hd
+        | ex _ => simp only [formDepthNat, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+            and_false] at hd
     | succ n ih =>
       intro p
       rw [wfRec_eq]

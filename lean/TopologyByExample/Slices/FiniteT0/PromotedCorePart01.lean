@@ -188,7 +188,8 @@ def coverProdSplit (R : Type) [CommRing R] {T Z : Type} [TopologicalSpace T]
       have hδeq : mayerVietorisBoundary R hU hV hUV n z = eUV n (a, b) := by
         rw [← hab, LinearEquiv.apply_symm_apply]
       have hb0 : b = 0 := by
-        have hq : qMap z = b := by simp [qMap, hab]
+        have hq : qMap z = b := by simp only [LinearMap.coe_comp, LinearMap.coe_snd,
+            LinearEquiv.coe_toLinearMap, Function.comp_apply, hab, qMap]
         rw [← hq, hq0]
       have hin0 : mayerVietorisIn R U V n (eUV n (a, b)) = 0 := by
         rw [← hδeq]
@@ -288,12 +289,14 @@ theorem packRows_bit {n i j : ℕ} {xs : List ℕ} (hi : i < n) (hj : j < xs.len
   | cons x xs ih =>
     rw [packRows, Nat.testBit_or, Nat.testBit_mod_two_pow, Nat.testBit_shiftLeft]
     cases j with
-    | zero => simp [hi, hi.not_ge]
+    | zero => simp only [zero_mul, add_zero, hi, decide_true, Bool.true_and, ge_iff_le, hi.not_ge,
+        decide_false, Bool.false_and, Bool.or_false, List.getElem_cons_zero]
     | succ j =>
       have hj' : j < xs.length := Nat.lt_of_succ_lt_succ hj
       rw [Nat.succ_mul, ← Nat.add_assoc]
       have h : n ≤ i + j * n + n := by omega
-      simp [h, h.not_gt, ih hj']
+      simp only [h.not_gt, decide_false, Bool.false_and, ge_iff_le, h, decide_true,
+          add_tsub_cancel_right, ih hj', Bool.true_and, Bool.false_or, List.getElem_cons_succ]
 
 /-- Compare the original and relabelled order matrices one column at a time. -/
 def columnsOK (c : Code) (g : List ℕ) (reflect : Bool) : Bool :=
@@ -315,14 +318,16 @@ private theorem columns_sound {r : Bool} (hg : c.isMapList g = true)
       bit c.rows[j] i = ((r || bit c.rows[j] i) && bit (c.row (g.getD j 0)) g[i]) := by
     have hi' : i < c.n := hg.1 ▸ hi
     have hv := Nat.blt_eq.mp (allIdx_eq_true.mp hg.2 i hi)
-    have hm : j < (List.replicate c.n 1).length := by simpa using (show j < c.n from hj)
+    have hm : j < (List.replicate c.n 1).length := by simpa only [
+        List.length_replicate] using (show j < c.n from hj)
     have hb : j < (g.map c.row).length := by
       rw [List.length_map, hg.1]
       exact hj
     have eq := Nat.eq_of_beq_eq_true (allIdx_eq_true.mp hc i hi)
     have eq' := congrArg (fun m : ℕ ↦ m.testBit (j * c.n)) eq
     have mask : (packRows c.n (List.replicate c.n 1)).testBit (j * c.n) = true := by
-      simpa using packRows_bit (show 0 < c.n by omega) hm
+      simpa only [zero_add, List.getElem_replicate, Nat.testBit_zero, Nat.mod_succ,
+          decide_true] using packRows_bit (show 0 < c.n by omega) hm
     rw [bit_eq_testBit, bit_eq_testBit, List.getD_eq_getElem _ _ (show j < g.length by
       rw [hg.1]; exact hj)]
     cases r <;> simpa only [Bool.false_eq_true, ↓reduceIte, Bool.true_or, Bool.false_or,
@@ -341,7 +346,8 @@ private theorem columns_sound {r : Bool} (hg : c.isMapList g = true)
     apply allIdx_eq_true.mpr
     intro i hi
     rw [Nat.zero_add, Nat.zero_add, he j hj i hi]
-    simp
+    simp only [bit_eq_testBit, Bool.true_or, List.getD_eq_getElem?_getD, Bool.true_and,
+        Bool.or_not_self]
 
 theorem columnsOK_sound (hg : c.isMapList g = true) (hc : c.columnsOK g true = true) :
     c.monotoneList g = true ∧ c.reflectsList g = true :=
@@ -408,7 +414,8 @@ theorem upsOK_of_transposeOK {ups : List ℕ} (h : c.transposeOK ups = true) :
   by_cases hj : j < c.n
   · have hm : j < (List.replicate c.n 1).length := by simpa only [List.length_replicate]
     have mask : (packRows (c.n + 1) (List.replicate c.n 1)).testBit (j * (c.n + 1)) = true := by
-      simpa using packRows_bit (Nat.zero_lt_succ c.n) hm
+      simpa only [Nat.succ_eq_add_one, zero_add, List.getElem_replicate, Nat.testBit_zero,
+          Nat.mod_succ, decide_true] using packRows_bit (Nat.zero_lt_succ c.n) hm
     have hj' : j < c.rows.length := hj
     have eq := congrArg (fun a : ℕ ↦ a.testBit (j * (c.n + 1))) he
     rw [Nat.testBit_and, Nat.testBit_and, mask, Bool.and_true, Bool.and_true,
@@ -464,12 +471,14 @@ theorem embedCheck_of_packed {c k : Code} {g : List ℕ} {t : ℕ}
       bit k.rows[j] i = bit (c.row (g.getD j 0)) g[i] := by
     have hi' : i < c.n := lt_of_lt_of_le (hlen ▸ hi : i < k.n) hle
     have hv := Nat.blt_eq.mp (allIdx_eq_true.mp hlt i hi)
-    have hm : j < (List.replicate k.n 1).length := by simpa using (show j < k.n from hj)
+    have hm : j < (List.replicate k.n 1).length := by simpa only [
+        List.length_replicate] using (show j < k.n from hj)
     have hb : j < (g.map c.row).length := by rw [List.length_map, hlen]; exact hj
     have eq := Nat.eq_of_beq_eq_true (allIdx_eq_true.mp hc i hi)
     have eq' := congrArg (fun m : ℕ ↦ m.testBit (j * c.n)) eq
     have mask : (packRows c.n (List.replicate k.n 1)).testBit (j * c.n) = true := by
-      simpa using packRows_bit (show 0 < c.n by omega) hm
+      simpa only [zero_add, List.getElem_replicate, Nat.testBit_zero, Nat.mod_succ,
+          decide_true] using packRows_bit (show 0 < c.n by omega) hm
     rw [bit_eq_testBit, bit_eq_testBit, List.getD_eq_getElem _ _ (show j < g.length by
       rw [hlen]; exact hj)]
     simpa only [Nat.testBit_and, mask, Bool.and_true, Nat.testBit_shiftRight, Nat.zero_add,
@@ -650,7 +659,8 @@ theorem isUpperSet_of_upperMask {m : ℕ} (h : c.upperMask m = true) :
   apply (hx y).resolve_right
   intro hy
   have ht := congrArg (fun n : ℕ ↦ n.testBit x.val) hy
-  simp [hxm, show (c.row y.val).testBit x.val = true from hxy] at ht
+  simp only [Nat.testBit_and, hxm, show (c.row y.val).testBit x.val = true from hxy, Bool.and_self,
+      Nat.zero_testBit, Bool.true_eq_false] at ht
 
 end TopologyByExample.FinitePoset.Code
 
@@ -952,8 +962,10 @@ def congr (φ : α ≃ β) (hφ : ∀ a b, (φ a ≤ φ b ∨ φ b ≤ φ a) ↔
   toFun := congrFun φ hφ
   invFun := congrFun φ.symm fun a b ↦ by
     simpa only [Equiv.apply_symm_apply] using (hφ (φ.symm a) (φ.symm b)).symm
-  left_inv w := Subtype.ext <| funext fun a ↦ by simp [congrFun]
-  right_inv w := Subtype.ext <| funext fun b ↦ by simp [congrFun]
+  left_inv w := Subtype.ext <| funext fun a ↦ by simp only [congrFun, Equiv.symm_symm,
+      Equiv.symm_apply_apply]
+  right_inv w := Subtype.ext <| funext fun b ↦ by simp only [congrFun, Equiv.symm_symm,
+      Equiv.apply_symm_apply]
   continuous_toFun := continuous_congrFun φ hφ
   continuous_invFun := continuous_congrFun _ _
 
@@ -1857,7 +1869,8 @@ theorem not_subsingleton_groupHomology_odd {G : Type} [CommGroup G] [Fintype G] 
   obtain ⟨a, ha⟩ := (Rep.FiniteCyclicGroup.groupHomologyπOdd_eq_zero_iff A g hg k hk
     ⟨_, hker⟩).mp (Subsingleton.elim _ _)
   have hn : A.ρ.norm a = Fintype.card G • a := by
-    simp [A, Representation.norm]
+    simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply,
+        Representation.trivial_apply, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, A]
   rw [hn] at ha
   have h2 := congrArg ULift.down ha
   simp only [nsmul_eq_mul] at h2
@@ -2034,7 +2047,8 @@ theorem NoSpecializationChain.subtype {X : Type*} [TopologicalSpace X] {k : ℕ}
 theorem noSpecializationChain_card (X : Type*) [TopologicalSpace X] [Finite X] :
     NoSpecializationChain X (Nat.card X) := fun c hc _ ↦ by
   have := Nat.card_le_card_of_injective c hc
-  simp at this
+  simp only [Nat.card_eq_fintype_card, Fintype.card_fin, add_le_iff_nonpos_right,
+      nonpos_iff_eq_zero, one_ne_zero] at this
 
 /-- A map injective near every point reflects chains of specializations. -/
 theorem NoSpecializationChain.of_locallyInjective {Y X : Type*} [TopologicalSpace Y]
@@ -2801,7 +2815,8 @@ def wordRow32 (w : ℕ) : Slices.Row 32 := fun i ↦ w.testBit i
 /-- Every word of the list encodes a realised row. -/
 def AllRealised32 (l : List ℕ) : Prop := ∀ w ∈ l, wordRow32 w ∈ realisedRows
 
-theorem AllRealised32.nil : AllRealised32 [] := by simp [AllRealised32]
+theorem AllRealised32.nil : AllRealised32 [] := by simp only [AllRealised32, List.not_mem_nil,
+    IsEmpty.forall_iff, implies_true]
 
 theorem AllRealised32.cons {w : ℕ} {l : List ℕ} (hw : wordRow32 w ∈ realisedRows)
     (hl : AllRealised32 l) : AllRealised32 (w :: l) :=

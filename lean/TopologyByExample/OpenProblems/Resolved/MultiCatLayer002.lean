@@ -216,11 +216,13 @@ instance : FixedPointProperty CocountableParticularPoint := by
         (countable_singleton _)
     have hpre : IsOpen (f ⁻¹' ({cppSome a}ᶜ)) := hopen.preimage hf
     have hnot : cppNone ∉ f ⁻¹' ({cppSome a}ᶜ) := by
-      simp [hfn]
+      simp only [preimage_compl, mem_compl_iff, mem_preimage, hfn, mem_singleton_iff,
+          not_true_eq_false, not_false_eq_true]
     rcases hpre with hemp | ⟨hn, _⟩
     · refine ⟨cppSome a, ?_⟩
       by_contra hne
-      have hmem : cppSome a ∈ f ⁻¹' ({cppSome a}ᶜ) := by simpa using hne
+      have hmem : cppSome a ∈ f ⁻¹' ({cppSome a}ᶜ) := by simpa only [preimage_compl, mem_compl_iff,
+          mem_preimage, mem_singleton_iff] using hne
       rw [hemp] at hmem
       exact hmem
     · exact absurd hn hnot
@@ -305,7 +307,7 @@ private lemma rp2cpp_not_kcSquare : ¬KCSquare RP2CPP := fun h ↦ by
     h.kc.isClosed_of_isCompact _ isCompact_singleton
   have hpre : (fun z : RP2CPP ↦ (z, z)) ⁻¹' {((rp2Pt, cppNone), (rp2Pt, cppNone))} =
       {(rp2Pt, cppNone)} := by
-    ext z; simp [Prod.ext_iff]
+    ext z; simp only [mem_preimage, mem_singleton_iff, Prod.ext_iff, and_self]
   have hcl' : IsClosed ({(rp2Pt, cppNone)} : Set RP2CPP) := by
     rw [← hpre]; exact hcl.preimage (continuous_id.prodMk continuous_id)
   exact rp2cpp_not_isClosed_singleton_none rp2Pt hcl'
@@ -342,7 +344,7 @@ private lemma rp2cpp_isClosed_singleton_some (a : Set (Set ℝ)) :
   have h : ({(rp2Pt, cppSome a)} : Set RP2CPP) =
       ({rp2Pt} : Set RealProjectivePlane) ×ˢ ({cppSome a} : Set CocountableParticularPoint) := by
     ext ⟨x, y⟩
-    simp [Prod.ext_iff]
+    simp only [mem_singleton_iff, Prod.ext_iff, singleton_prod_singleton]
   rw [h]
   exact isClosed_singleton.prod (cpp_isClosed_singleton_some a)
 
@@ -877,7 +879,7 @@ private lemma rp2cpp_not_weight_le_c : ¬WeightAtMostContinuum RP2CPP := by
               ≤ Cardinal.sum (fun _ : ℱ ↦ (ℵ₀ : Cardinal)) :=
                 Cardinal.sum_le_sum _ _ fun U ↦
                   Cardinal.mk_le_aleph0_iff.mpr (hslice_cnt U.val U.property).to_subtype
-            _ = #ℱ * ℵ₀ := by simp [Cardinal.sum_const]
+            _ = #ℱ * ℵ₀ := by simp only [Cardinal.sum_const, Cardinal.lift_eq_id, id_eq]
       _ ≤ Cardinal.continuum * Cardinal.continuum :=
           mul_le_mul' hℱcard (le_of_lt Cardinal.aleph0_lt_continuum)
       _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum

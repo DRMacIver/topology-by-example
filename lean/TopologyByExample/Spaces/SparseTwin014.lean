@@ -1781,7 +1781,7 @@ theorem exists_uniform_frequency_set (m : ℕ) {η : ℝ} (hη : 0 < η) :
             ‖(c.sum fun a z ↦ z • UnitAddTorus.mFourier a) x - (f x : ℂ)‖ < η := by
   let δ : ℝ := η / 2
   have hδ : 0 < δ := by
-    dsimp [δ]
+    dsimp only [δ]
     positivity
   let A := closure (oneLipschitzHalfRangeFamily m)
   have hA : IsCompact A := isCompact_closure_oneLipschitzHalfRangeFamily m
@@ -1791,7 +1791,7 @@ theorem exists_uniform_frequency_set (m : ℕ) {η : ℝ} (hη : 0 < η) :
   obtain ⟨c, hcS, hc⟩ := hS f hfA
   refine ⟨c, hcS, fun x ↦ ?_⟩
   have htwo : 2 * δ = η := by
-    dsimp [δ]
+    dsimp only [δ]
     ring
   simpa only [htwo] using hc x
 
@@ -2063,7 +2063,7 @@ theorem exists_uniform_kronecker_bound (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
   classical
   let δ : ℝ := ε / 8
   have hδ : 0 < δ := by
-    dsimp [δ]
+    dsimp only [δ]
     positivity
   obtain ⟨S, hS⟩ := exists_finite_frequency_approximation m hδ
   let q : ℕ := max 1 (S.sup intVectorHeight)
@@ -2079,7 +2079,7 @@ theorem exists_uniform_kronecker_bound (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
     infDist_integerAnnihilator_lt_of_finite_relations hδ hS R t hfinite
   have hdistlt : Metric.infDist t (integerAnnihilator R) < ε := by
     apply hdist.trans_lt
-    dsimp [δ]
+    dsimp only [δ]
     linarith
   have hnonempty : (integerAnnihilator R : Set (UnitAddTorus (Fin m))).Nonempty :=
     ⟨0, (integerAnnihilator R).zero_mem⟩

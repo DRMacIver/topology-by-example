@@ -165,7 +165,7 @@ theorem countablyMetacompactSpace : CountablyMetacompactSpace RatNiemytzki := by
   rcases U.eq_empty_or_nonempty with rfl | hUne
   · exfalso
     have h := hU ▸ mem_univ (axisPt 0)
-    simp at h
+    simp only [sUnion_empty, mem_empty_iff_false] at h
   obtain ⟨u, hu⟩ := hUc.exists_eq_range hUne
   have hu_mem (n : ℕ) : u n ∈ U := hu ▸ mem_range_self n
   have hu_open (n : ℕ) : IsOpen (u n) := hUo _ (hu_mem n)
@@ -455,7 +455,8 @@ private theorem ideal_values_le (f : C(RatNiemytzkiCorkscrew, ℝ)) : f .pos ≤
     induction k with
     | zero =>
       refine ⟨fun _ ↦ Set.univ, fun _ ↦ ⟨isOpen_univ, dense_univ⟩, fun x _ ↦ ?_⟩
-      simpa using (hN₁ N₁ le_rfl (RatNiemytzki.axisPt x)).le
+      simpa only [CharP.cast_eq_zero, add_zero,
+          mem_ofPred_eq] using (hN₁ N₁ le_rfl (RatNiemytzki.axisPt x)).le
     | succ k ih =>
       obtain ⟨U, hU, hUsub⟩ := ih
       let g : C(RatNiemytzki, ℝ) :=
@@ -566,11 +567,11 @@ theorem heightMap_chart (n : ℤ) (p : RatNiemytzki) :
   change min p.val.toPlane.2 1 / ((|ratNiemytzkiGluing.slot n p| : ℝ) + 1) = _
   by_cases hpH : p ∈ ratNiemytzkiGluing.H
   · obtain ⟨x, -, rfl⟩ := hpH
-    simp
+    simp only [RatNiemytzki.toPlane_axisPt, zero_le_one, inf_of_le_left, zero_div]
   · by_cases hpK : p ∈ ratNiemytzkiGluing.K
     · obtain ⟨x, -, rfl⟩ := hpK
-      simp
-    · simp [DoubleJones.Data.slot, hpH, hpK]
+      simp only [RatNiemytzki.toPlane_axisPt, zero_le_one, inf_of_le_left, zero_div]
+    · simp only [DoubleJones.Data.slot, hpH, ↓reduceIte, hpK]
 
 theorem continuous_heightMap : Continuous heightMap := by
   refine continuous_def.mpr fun U hU ↦ ratNiemytzkiGluing.isOpen_iff.mpr ⟨fun n ↦ ?_, ?_, ?_⟩
@@ -632,7 +633,7 @@ theorem countable_range_heightMap : (range heightMap).Countable := by
     | pos => exact Or.inl rfl
     | point k p =>
       by_cases h0 : p.val.toPlane.2 = 0
-      · left; simp [heightMap, h0]
+      · left; simp only [heightMap, h0, zero_le_one, inf_of_le_left, zero_div]
       · right
         have hpup : p ∈ RatNiemytzki.upperRat :=
           lt_of_le_of_ne p.val.snd_nonneg (Ne.symm h0)
@@ -643,7 +644,7 @@ theorem countable_range_heightMap : (range heightMap).Countable := by
           have hnK : p ∉ ratNiemytzkiGluing.K := by
             rintro ⟨x, -, rfl⟩
             exact h0 (by simp [RatNiemytzki.toPlane_axisPt])
-          simp [DoubleJones.Data.chart, DoubleJones.Data.slot, hnH, hnK]
+          simp only [DoubleJones.Data.chart, DoubleJones.Data.slot, hnH, ↓reduceIte, hnK]
         exact mem_iUnion.mpr ⟨k, DoubleJones.Space.point k p, ⟨p, hpup, hslot⟩, rfl⟩
   exact ((countable_iUnion fun _ ↦
     (RatNiemytzki.countable_upperRat.image _).image _).insert 0).mono hsub
@@ -674,18 +675,18 @@ private theorem axis_isolated_in_heightZero (k : ℤ) (r : ℝ) :
         rintro ⟨t, -, rfl⟩
         exact Niemytzki.notMem_disc_of_mem_axis
           (by simp [RatNiemytzki.axisPt, Niemytzki.axis]) hqd
-      simp [DoubleJones.Data.slot, hnH, hnK]
+      simp only [DoubleJones.Data.slot, hnH, ↓reduceIte, hnK]
     have hslot_axis : ratNiemytzkiGluing.slot j (RatNiemytzki.axisPt r) = k →
         j = 2 * k - 1 ∨ j = 2 * k ∨ j = 2 * k + 1 := by
       intro hs
       by_cases hrB : r ∈ BernsteinNiemytzkiCorkscrew.bernstein
       · have hH : RatNiemytzki.axisPt r ∈ ratNiemytzkiGluing.H := ⟨r, hrB, rfl⟩
-        simp [DoubleJones.Data.slot, hH] at hs
+        simp only [DoubleJones.Data.slot, hH, ↓reduceIte] at hs
         omega
       · have hK : RatNiemytzki.axisPt r ∈ ratNiemytzkiGluing.K := ⟨r, hrB, rfl⟩
         have hnH : RatNiemytzki.axisPt r ∉ ratNiemytzkiGluing.H :=
           disjoint_right.mp ratNiemytzkiGluing.disjoint hK
-        simp [DoubleJones.Data.slot, hnH, hK] at hs
+        simp only [DoubleJones.Data.slot, hnH, ↓reduceIte, hK] at hs
         omega
     by_cases hj : j = 2 * k - 1 ∨ j = 2 * k ∨ j = 2 * k + 1
     · by_cases hs : ratNiemytzkiGluing.slot j (RatNiemytzki.axisPt r) = k
@@ -849,7 +850,7 @@ instance instTotallyDisconnectedSpace : TotallyDisconnectedSpace RatNiemytzkiCor
             have hnK : p ∉ ratNiemytzkiGluing.K := by
               rintro ⟨r, -, rfl⟩
               exact h0 (by simp [RatNiemytzki.toPlane_axisPt])
-            simp [DoubleJones.Data.chart, DoubleJones.Data.slot, hnH, hnK]
+            simp only [DoubleJones.Data.chart, DoubleJones.Data.slot, hnH, ↓reduceIte, hnK]
           exact mem_iUnion.mpr ⟨k, p, hpup, hslot⟩
       exact (countable_iUnion fun _ ↦ RatNiemytzki.countable_upperRat.image _).mono hsub
     have hsP : s ⊆ P := fun z hz ↦ by change heightMap z ≠ 0; rwa [hconst z hz]

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1295
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LinearDiagonal.op1295"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  For any uncountable family of pairs in the deleted square, the linearly
+  Lindelöf property gives a point of that square in every closed tail of
+  a sequence of distinct pairs indexed by omega-one. A closed neighbourhood
+  away from the diagonal captures uncountably many pairs. The CH theorem
+  of Juhász and Szentmiklóssy for TBE-OP-0041 now gives metrizability.
+  This is only the positive consistency direction.

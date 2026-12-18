@@ -181,7 +181,7 @@ theorem isOpen_basic (E : Set ℕ) : IsOpen (basic E) :=
 /-- The complement of a basic set is basic. -/
 theorem compl_basic (E : Set ℕ) : (basic E)ᶜ = basic Eᶜ := by
   ext x
-  simp [basic, Ultrafilter.compl_mem_iff_notMem]
+  simp only [basic, mem_compl_iff, mem_ofPred_eq, Ultrafilter.compl_mem_iff_notMem]
 
 /-- Every neighbourhood of a point of the remainder contains a basic neighbourhood. -/
 theorem exists_basic_subset {x : Rem} {U : Set Rem} (hU : U ∈ 𝓝 x) :
@@ -1186,7 +1186,8 @@ theorem seqCompactSpace : SeqCompactSpace G := by
     simp only [Function.comp_apply, add_assoc]
     have : one + one = (0 : G) := by
       ext i
-      simp [one]
+      simp only [one, Fin.isValue, AddSubgroup.coe_add, Pi.add_apply, Fin.reduceAdd,
+          Fin.coe_ofNat_eq_mod, Nat.zero_mod, ZeroMemClass.coe_zero, Pi.zero_apply]
     rw [this, add_zero]
 
 /-- The constant function `1` lies in the closure of the finitely supported functions. -/
@@ -1201,7 +1202,7 @@ theorem one_mem_closure : one ∈ closure {x : G | (supp (x : ℝ → Fin 2)).Fi
     by_contra h
     exact hi (by simp [f, show i ∉ J from h])
   refine ⟨⟨f, show f ∈ G from Or.inl hf.countable⟩, hJ fun i hi ↦ ?_, hf⟩
-  have : f i = 1 := by simp [f, show i ∈ J from hi]
+  have : f i = 1 := by simp only [Fin.isValue, show i ∈ J from hi, ↓reduceIte, f]
   change f i ∈ u i
   rw [this]
   exact (hu i hi).2
@@ -2006,7 +2007,7 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
   by_cases hs : (s : ℝ) = 1
   · have hs1 : s = 1 := Subtype.ext hs
     subst hs1
-    have hval : rayFun y m 1 = ∞ := by simp [rayFun]
+    have hval : rayFun y m 1 = ∞ := by simp only [rayFun, Icc.coe_one, ↓reduceIte]
     rw [ContinuousAt, hval]
     refine (hasBasis_nhds_infty).tendsto_right_iff.2 fun C ⟨_, hCk⟩ ↦ ?_
     obtain ⟨B, hB⟩ := (hCk.image (continuous_apply m)).bddAbove
@@ -2018,7 +2019,8 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
     filter_upwards [(continuous_subtypeVal.tendsto (1 : I)).eventually (lt_mem_nhds hc)]
       with s hs'
     by_cases h1 : (s : ℝ) = 1
-    · simp [rayFun, h1]
+    · simp only [union_singleton, rayFun, h1, ↓reduceIte, mem_insert_iff, mem_image, mem_compl_iff,
+        coe_ne_infty, and_false, exists_const, or_false]
     · refine Or.inl ⟨ray y m (stretch s), fun hC ↦ ?_, by simp [rayFun, h1]⟩
       have hle := hB ⟨_, hC, rfl⟩
       simp only [ray_apply_self] at hle
@@ -2034,7 +2036,7 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
       (isClosed_singleton.preimage continuous_subtypeVal).isOpen_compl
     have heq : (fun t : I ↦ (↑(ray y m (stretch t)) : OnePoint E)) =ᶠ[𝓝 s] rayFun y m := by
       filter_upwards [hopen.mem_nhds hs] with t ht
-      simp [rayFun, ht]
+      simp only [rayFun, ht, ↓reduceIte]
     refine ContinuousAt.congr ?_ heq
     refine continuous_coe.continuousAt.comp ((continuous_ray y m).continuousAt.comp ?_)
     exact continuousAt_subtypeVal.div (continuousAt_const.sub continuousAt_subtypeVal)
@@ -2044,17 +2046,18 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
 noncomputable def rayPath (y : E) (m : ℕ) : Path (↑y : OnePoint E) ∞ where
   toFun := rayFun y m
   continuous_toFun := continuous_rayFun y m
-  source' := by simp [rayFun, ray, stretch]
-  target' := by simp [rayFun]
+  source' := by simp only [rayFun, Icc.coe_zero, zero_ne_one, ↓reduceIte, ray, stretch, sub_zero,
+      div_one, add_zero, Function.update_eq_self]
+  target' := by simp only [rayFun, Icc.coe_one, ↓reduceIte]
 
 theorem rayFun_eq_infty {y : E} {m : ℕ} {s : I} : rayFun y m s = ∞ ↔ s = 1 := by
   constructor
   · intro h
     by_contra hs
     have hs' : (s : ℝ) ≠ 1 := fun h' ↦ hs (Subtype.ext h')
-    simp [rayFun, hs'] at h
+    simp only [rayFun, hs', ↓reduceIte, coe_ne_infty] at h
   · rintro rfl
-    simp [rayFun]
+    simp only [rayFun, Icc.coe_one, ↓reduceIte]
 
 theorem rayPath_injective (y : E) (m : ℕ) : Function.Injective (rayPath y m) := by
   intro s t hst
@@ -2088,10 +2091,10 @@ theorem rayFun_mem {U : Set (OnePoint E)} (hU : ∞ ∈ U) {y : E} {J : Set ℕ}
     (hJ : ∀ z : E, (∀ i ∈ J, z i = y i) → z ∉ (((↑) : E → OnePoint E) ⁻¹' U)ᶜ) {m : ℕ}
     (hm : m ∉ J) (s : I) : rayFun y m s ∈ U := by
   by_cases hs : (s : ℝ) = 1
-  · simpa [rayFun, hs] using hU
+  · simpa only [rayFun, hs, ↓reduceIte] using hU
   · simp only [rayFun, hs, ite_false]
     have := hJ (ray y m (stretch s)) fun i hi ↦ ray_apply_of_ne (fun (h : i = m) ↦ hm (h ▸ hi)) _
-    simpa using this
+    simpa only [mem_compl_iff, mem_preimage, not_not] using this
 
 /-! ### The space -/
 
@@ -2175,7 +2178,7 @@ theorem injectivelyPathConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ
   let γ : Path (↑a : OnePoint E) ↑b :=
     { toFun := fun s ↦ ↑(a + (s : ℝ) • (b - a))
       continuous_toFun := continuous_coe.comp (by fun_prop)
-      source' := by simp
+      source' := by simp only [Icc.coe_zero, zero_smul, add_zero]
       target' := by simp }
   refine ⟨toSub γ (fun s ↦ ⟨_, fun i hi ↦ ?_, rfl⟩), toSub_injective _ ?_⟩
   · simpa using (convex_ball (x i) (ε i)).add_smul_sub_mem (ha i hi) (hb i hi) s.property
@@ -2214,7 +2217,7 @@ theorem not_t2Space : ¬ T2Space (OnePoint E) := by
     rw [Pi.single_eq_of_ne (fun (h : i = n) ↦ hn (h ▸ hi))]
     exact mem_of_mem_nhds (ht i)
   have := hB ⟨_, hmem, rfl⟩
-  simp at this
+  simp only [Pi.single_eq_same, add_le_iff_nonpos_right] at this
   linarith
 
 /-- TBE-OP-8692 has a positive answer. -/
@@ -2278,9 +2281,9 @@ theorem sp_zero (n : ℕ) : sp n 0 = 0 := by
   apply Complex.ext <;> simp [sp]
 
 theorem sp_inj {n m : ℕ} {t s : ℝ} (ht : 0 < t) (h : sp n t = sp m s) : n = m ∧ t = s := by
-  have hre : t = s := by simpa using congrArg Complex.re h
+  have hre : t = s := by simpa only [sp_re] using congrArg Complex.re h
   subst hre
-  have him : t / (n + 1) = t / (m + 1) := by simpa using congrArg Complex.im h
+  have him : t / (n + 1) = t / (m + 1) := by simpa only [sp_im] using congrArg Complex.im h
   rw [div_eq_div_iff (by positivity) (by positivity)] at him
   have : (n : ℝ) = m := by nlinarith
   exact ⟨by exact_mod_cast this, rfl⟩
@@ -2394,7 +2397,8 @@ theorem exists_origin {U : Set H} (hU : IsOpen U) (hx : o ∈ U) :
   have hstar : StarConvex ℝ 0 (Subtype.val '' Metric.ball o ε) := by
     intro y hy c d _ hd hcd
     obtain ⟨w, hw, rfl⟩ := hy
-    have he : c • (0 : ℂ) + d • w.val = d • w.val := by simp
+    have he : c • (0 : ℂ) + d • w.val = d • w.val := by simp only [smul_zero, Complex.real_smul,
+        zero_add]
     rw [he]
     refine ⟨⟨d • w.val, smul_mem w.property hd (by linarith)⟩, ?_, rfl⟩
     rw [Metric.mem_ball, Subtype.dist_eq] at hw ⊢
@@ -2573,7 +2577,7 @@ theorem g_injOn (n : ℕ) : InjOn (g n) (Icc 0 1) := by
       rw [g_eq_infty_iff.2 (not_lt.1 hv'), g_eq_infty_iff] at h
       linarith
     rw [g_of_lt hu.1 hu1, g_of_lt hv.1 hv1, coe_eq_coe, Subtype.mk.injEq] at h
-    simpa using congrArg Complex.re h
+    simpa only [sp_re] using congrArg Complex.re h
   · rw [g_one, eq_comm, g_eq_infty_iff] at h
     exact le_antisymm hv.2 h |>.symm
 
@@ -3240,7 +3244,7 @@ def H : AddSubgroup (ℝ → ZMod 2) where
       have key : ∀ a : ZMod 2, -a = a := by decide
       ext i
       exact key _
-    simpa [this] using hf
+    simpa only [this, mem_ofPred_eq] using hf
 
 /-- A sequence of vectors whose supports lie in a countable set has a convergent subsequence,
 whose limit is supported in that set. -/
@@ -3320,7 +3324,7 @@ theorem one_mem_closure : one ∈ closure finSupp := by
     exact hi (by simp [a, h])
   refine ⟨⟨a, Or.inl (hI.subset hsupp).countable⟩, hut ?_, hI.subset hsupp⟩
   refine hIs fun i hi ↦ ?_
-  have h1 : a i = 1 := by simp [a, hi]
+  have h1 : a i = 1 := by simp only [hi, ↓reduceIte, a]
   change a i ∈ s i
   rw [h1]
   exact mem_of_mem_nhds (hs i)
@@ -3492,7 +3496,7 @@ theorem seqCompactSpace : SeqCompactSpace H := by
         by_contra h
         exact hi (mem_iUnion.2 ⟨ψ (φ k), h⟩)
       have h2 : b (ψ (φ k)) = c := hψc (φ k)
-      simp [a, hi, h1, h2]
+      simp only [comp_apply, h1, h2, hi, ↓reduceDIte, a]
     simp only [comp_apply] at hval ⊢
     simp only [hval]
     exact tendsto_const_nhds

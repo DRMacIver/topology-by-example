@@ -87,8 +87,8 @@ theorem countable_tailClass (a : Seq) : (tailClass a).Countable := by
   obtain ⟨n, hn⟩ := eventually_atTop.1 hx
   refine mem_iUnion.2 ⟨n, fun i ↦ x i, funext fun i ↦ ?_⟩
   by_cases hi : i < n
-  · simp [patch, hi]
-  · simp [patch, hi, hn i (le_of_not_gt hi)]
+  · simp only [hi, ↓reduceDIte, patch]
+  · simp only [hi, ↓reduceDIte, hn i (le_of_not_gt hi), patch]
 
 /-- Membership of the constructed space is preserved by eventual equality. -/
 theorem mem_carrier_of_eventuallyEq {x y : Seq} (hy : y ∈ Carrier) (h : x =ᶠ[atTop] y) :
@@ -105,10 +105,10 @@ private theorem scale_injective : Function.Injective scale := by
   intro a b h
   rcases lt_trichotomy a b with hab | he | hba
   · obtain ⟨n, hn⟩ := (scale_lt hab).exists
-    simp [h] at hn
+    simp only [h, lt_self_iff_false] at hn
   · exact he
   · obtain ⟨n, hn⟩ := (scale_lt hba).exists
-    simp [h] at hn
+    simp only [h, lt_self_iff_false] at hn
 
 /-- The constructed space is uncountable. -/
 theorem uncountable_carrier : Uncountable Carrier :=
@@ -135,7 +135,7 @@ private theorem low_gdelta (b : OmegaOne) : IsGδ {x : Carrier | index x < b} :=
     by_contra! h
     have hle : ∀ᶠ n in atTop, scale b n ≤ scale (index x) n := by
       rcases h.eq_or_lt with h | h
-      · simp [h]
+      · simp only [h, Std.le_refl, eventually_atTop, implies_true, exists_const]
       · exact (scale_lt h).mono fun _ hn ↦ hn.le
     obtain ⟨k, hk⟩ := eventually_atTop.1 (hle.and (index_spec x))
     obtain ⟨n, hn, hl⟩ := hx k
@@ -370,7 +370,7 @@ theorem mem_nbhd_iff {m : ℕ} {z w : KuleszaSpace} :
 theorem nbhd_eq_biInter (m : ℕ) (z : KuleszaSpace) :
     nbhd m z = ⋂ i ∈ Finset.range m, (fun w : KuleszaSpace ↦ w.val i) ⁻¹' nbhdCoord m z i := by
   ext w
-  simp [mem_nbhd_iff]
+  simp only [mem_nbhd_iff, Finset.mem_range, mem_iInter, mem_preimage]
 
 /-- A half-open interval `(a, b]` of `ω₁` is clopen. -/
 theorem OmegaOne.isClopen_Ioc (a b : OmegaOne) : IsClopen (Ioc a b) := by
@@ -661,7 +661,7 @@ theorem cnt_le_succ (hC : IsLadder C) {α β : I} (h : α < β) (s : Bool) :
       · exact Or.inr ⟨hx, hlt⟩
       · exact Or.inl rfl
     exact (ncard_le_ncard this ((hC.finite_lt α β h).insert α)).trans (ncard_insert_le _ _)
-  · simp [cnt]
+  · simp only [cnt, ↓reduceIte, le_add_iff_nonneg_right, zero_le]
 
 omit [WellFoundedLT I] in
 /-- If no point of `C β` lies in `[ξ, α)`, the counts below `ξ` and below `α` agree (strictly), and
@@ -681,8 +681,8 @@ theorem cnt_eq_of_gap (s : Bool) {α β ξ : I} (hξα : ξ < α)
       refine ⟨hc, le_of_not_gt fun hξc ↦ ?_⟩
       exact absurd (hgap c hc hξc.le) (not_le.2 hcα)
   cases s
-  · simp [cnt, h2]
-  · simp [cnt, h1]
+  · simp only [cnt, Bool.false_eq_true, ↓reduceIte, h2]
+  · simp only [cnt, ↓reduceIte, h1]
 
 omit [WellFoundedLT I] in
 /-- In a ladder, the points with at most `n` predecessors in the ladder form a finite set. -/
@@ -736,7 +736,7 @@ theorem finite_rho_ne (s : Bool) (hC : IsLadder C) (β : I) :
   intro α hαβ
   rcases hαβ.lt_or_eq with hlt | rfl
   swap
-  · simp
+  · simp only [ne_eq, not_true_eq_false, and_false, ofPred_false, finite_empty]
   set F := C β ∩ Iio α
   have hF : F.Finite := hC.finite_lt α β hlt
   set m := F.ncard
@@ -848,13 +848,13 @@ def IsLim (β : OmegaOne) : Prop := (Iio β).Nonempty ∧ ∀ α < β, ∃ γ, �
 
 theorem toOrd_bot : toOrd (⊥ : OmegaOne) = 0 := by
   change toOrd (mk ⟨0, _⟩) = 0
-  simp
+  simp only [toOrd_mk]
 
 /-- An ordinal below `ω₁`, as an element of `OmegaOne`. -/
 noncomputable def ofOrd (o : Ordinal.{0}) (h : o < ω₁) : OmegaOne := mk ⟨o, h⟩
 
 @[simp] theorem toOrd_ofOrd (o : Ordinal.{0}) (h : o < ω₁) : toOrd (ofOrd o h) = o := by
-  simp [ofOrd]
+  simp only [ofOrd, toOrd_mk]
 
 theorem isLim_of_isSuccLimit {β : OmegaOne} (h : IsSuccLimit (toOrd β)) : IsLim β := by
   refine ⟨⟨⊥, ?_⟩, fun α hα ↦ ?_⟩
@@ -1156,14 +1156,14 @@ theorem ladP_lt {β : OmegaOne} (hβ : IsLim β) {m : ℕ} (hm : m = 0 ∨ ω �
 theorem ladP_lt_succ (β : OmegaOne) (m n : ℕ) : ladP β m n < ladP β m (n + 1) := by
   rcases lt_or_ge (n + 1) m with h | h
   · have h' : n < m := by omega
-    have e1 : ladP β m (n + 1) = nat (n + 1) := by simp [ladP, h]
+    have e1 : ladP β m (n + 1) = nat (n + 1) := by simp only [ladP, h, ↓reduceIte]
     have e0 : ladP β m n = nat n := by
       cases n with
-      | zero => simp [ladP, h']
-      | succ k => simp [ladP, h']
+      | zero => simp only [ladP, h', ↓reduceIte]
+      | succ k => simp only [ladP, h', ↓reduceIte]
     rw [e1, e0]; exact nat_strictMono (Nat.lt_succ_self n)
   · have e1 : ladP β m (n + 1) = succ (max (ladP β m n) (enumIio β (n + 1 - m))) := by
-      simp [ladP, not_lt.2 h]
+      simp only [ladP, not_lt.2 h, ↓reduceIte]
     rw [e1]; exact (le_max_left _ _).trans_lt (lt_succ _)
 
 theorem lt_ladP {β : OmegaOne} (m j : ℕ) : enumIio β j < ladP β m (j + m) := by
@@ -1171,7 +1171,8 @@ theorem lt_ladP {β : OmegaOne} (m j : ℕ) : enumIio β j < ladP β m (j + m) :
   · have hj : j = 0 := by omega
     have hm : m = 0 := by omega
     subst hj hm
-    simp [ladP]
+    simp only [ladP, lt_self_iff_false, ↓reduceIte, lt_succ_iff_not_isMax, not_isMax,
+        not_false_eq_true]
   · obtain ⟨k, hk⟩ : ∃ k, j + m = k + 1 := ⟨j + m - 1, by omega⟩
     rw [hk]
     have hnot : ¬ k + 1 < m := by omega
@@ -1181,8 +1182,8 @@ theorem lt_ladP {β : OmegaOne} (m j : ℕ) : enumIio β j < ladP β m (j + m) :
 
 theorem ladP_eq_nat (β : OmegaOne) {m n : ℕ} (h : n < m) : ladP β m n = nat n := by
   cases n with
-  | zero => simp [ladP, h]
-  | succ k => simp [ladP, h]
+  | zero => simp only [ladP, h, ↓reduceIte]
+  | succ k => simp only [ladP, h, ↓reduceIte]
 
 /-! ### The ladder at a limit -/
 
@@ -1243,7 +1244,7 @@ theorem C_bot : C ⊥ = ∅ := by
 theorem C_subset (β : OmegaOne) : C β ⊆ Iio β := by
   rcases bot_or_covBy_or_isLim β with rfl | ⟨α, h⟩ | hl
   · rw [C_bot]; exact empty_subset _
-  · rw [C_of_covBy h]; simpa using h.lt
+  · rw [C_of_covBy h]; simpa only [singleton_subset_iff, mem_Iio] using h.lt
   · rw [C_of_isLim hl]; rintro _ ⟨n, rfl⟩; exact lad_lt hl n
 
 theorem isLadder_C : IsLadder C where
@@ -1256,7 +1257,7 @@ theorem isLadder_C : IsLadder C where
       exact ⟨lad β n, by rw [C_of_isLim hl]; exact mem_range_self n, hn.le⟩
   finite_lt α β h := by
     rcases bot_or_covBy_or_isLim β with rfl | ⟨γ, hγ⟩ | hl
-    · rw [C_bot]; simp
+    · rw [C_bot]; simp only [empty_subset, inf_of_le_left, finite_empty]
     · rw [C_of_covBy hγ]; exact (finite_singleton γ).subset inter_subset_left
     · obtain ⟨N, hN⟩ := exists_lt_lad h
       rw [C_of_isLim hl]
@@ -1275,7 +1276,7 @@ theorem ncard_inter_Iio_lad {γ : OmegaOne} (hγ : IsLim γ) (k : ℕ) :
     · rintro ⟨⟨n, rfl⟩, hn⟩; exact ⟨n, hmono.lt_iff_lt.1 hn, rfl⟩
     · rintro ⟨n, hn, rfl⟩; exact ⟨mem_range_self n, hmono hn⟩
   rw [h, ncard_image_of_injective _ hmono.injective, ncard_eq_toFinset_card']
-  simp
+  simp only [toFinset_Iio, Nat.card_Iio]
 
 /-- The points of `C γ` up to and including the `k`-th point are the first `k + 1` points. -/
 theorem ncard_inter_Iic_lad {γ : OmegaOne} (hγ : IsLim γ) (k : ℕ) :
@@ -1431,7 +1432,7 @@ def Below (x y : Node) : Prop := x.1 < y.1 ∧ res y x.1 = x
 
 theorem ev_mk (x : Node) (ξ : Iio x.1) : ev x ξ.val = x.2 ξ := by
   have h : ξ.val < x.1 := ξ.property
-  simp [ev, h]
+  simp only [ev, h, ↓reduceDIte, Subtype.coe_eta]
 
 theorem node_ext {x y : Node} (h1 : x.1 = y.1) (h2 : ∀ ξ < x.1, ev x ξ = ev y ξ) : x = y := by
   obtain ⟨γ, f⟩ := x
@@ -1444,7 +1445,7 @@ theorem node_ext {x y : Node} (h1 : x.1 = y.1) (h2 : ∀ ξ < x.1, ev x ξ = ev 
   rwa [ev_mk ⟨γ, f⟩ ξ, ev_mk ⟨γ, g⟩ ξ] at this
 
 theorem ev_res (x : Node) {μ ξ : OmegaOne} (h : ξ < μ) : ev (res x μ) ξ = ev x ξ := by
-  simp [ev, res, h]
+  simp only [ev, res, h, ↓reduceDIte]
 
 theorem ev_of_below {x y : Node} (h : Below x y) (ξ : OmegaOne) (hξ : ξ < x.1) :
     ev x ξ = ev y ξ := by
@@ -1452,7 +1453,7 @@ theorem ev_of_below {x y : Node} (h : Below x y) (ξ : OmegaOne) (hξ : ξ < x.1
   exact ev_res y hξ
 
 theorem ev_nd {δ γ ξ : OmegaOne} (h : ξ < γ) : ev (nd s δ γ) ξ = rho s C ξ δ := by
-  simp [ev, nd, h]
+  simp only [ev, nd, h, ↓reduceDIte]
 
 theorem ev_of_mem_T {x : Node} (hx : x ∈ T s) :
     ∃ δ, x.1 ≤ δ ∧ ∀ ξ < x.1, ev x ξ = rho s C ξ δ := by
@@ -1629,7 +1630,7 @@ theorem code_eq (x : Node) :
     code s x = if _ : tag s x ≠ 0 ∧ (nxt s x).1 < x.1 then tag s x :: code s (nxt s x) else [] :=
   (InvImage.wf (fun x : Node ↦ x.1) wellFounded_lt).fix_eq _ x
 
-theorem tag_bot {x : Node} (h : x.1 = ⊥) : tag s x = 0 := by simp [tag, h]
+theorem tag_bot {x : Node} (h : x.1 = ⊥) : tag s x = 0 := by simp only [tag, h, ↓reduceIte]
 
 theorem code_bot {x : Node} (h : x.1 = ⊥) : code s x = [] := by
   rw [code_eq, dite_eq_right (fun h' ↦ h'.1 (tag_bot s h))]
@@ -1669,8 +1670,8 @@ theorem nxt_ne {x y : Node} (hx : x ∈ T s) (hy : y ∈ T s) (hxy : Below x y) 
     rcases bot_or_covBy_or_isLim y.1 with h | ⟨β, hβ⟩ | hly
     · exact hyb h
     · have hey : ∃ α, α ⋖ y.1 := ⟨β, hβ⟩
-      have hpx : (nxt s x).1 = pr x.1 := by simp [nxt, hb, hex, res]
-      have hpy : (nxt s y).1 = pr y.1 := by simp [nxt, hyb, hey, res]
+      have hpx : (nxt s x).1 = pr x.1 := by simp only [nxt, hb, ↓reduceIte, hex, res]
+      have hpy : (nxt s y).1 = pr y.1 := by simp only [nxt, hyb, ↓reduceIte, hey, res]
       have hc1 := pr_covBy hex
       have hc2 := pr_covBy hey
       rw [hpx, hpy] at hlev
@@ -1706,7 +1707,7 @@ theorem nxt_ne {x y : Node} (hx : x ∈ T s) (hy : y ∈ T s) (hxy : Below x y) 
         have ty : tag s y = Nat.pair 1 (ιD s (μD s y) (dataD s y)) + 1 := by
           simp [tag, hyb, hney, hDy]
         have hμx : (nxt s x).1 = μD s x := by simp [nxt, hb, hnex, hDx, res]
-        have hμy : (nxt s y).1 = μD s y := by simp [nxt, hyb, hney, hDy, res]
+        have hμy : (nxt s y).1 = μD s y := by simp only [nxt, hyb, ↓reduceIte, hney, hDy, res]
         have hμ : μD s x = μD s y := hμx.symm.trans (hlev.trans hμy)
         rw [tx, ty, add_left_inj, Nat.pair_eq_pair] at htag
         have hbx := bnd_spec s hx hlx
@@ -1741,7 +1742,7 @@ theorem nxt_ne {x y : Node} (hx : x ∈ T s) (hy : y ∈ T s) (hxy : Below x y) 
         have tx : tag s x = Nat.pair 2 (ιN s (F₀ x.1) x) + 1 := by simp [tag, hb, hnex, hDx]
         have ty : tag s y = Nat.pair 2 (ιN s (F₀ y.1) y) + 1 := by simp [tag, hyb, hney, hDy]
         have hμx : (nxt s x).1 = F₀ x.1 := by simp [nxt, hb, hnex, hDx, res]
-        have hμy : (nxt s y).1 = F₀ y.1 := by simp [nxt, hyb, hney, hDy, res]
+        have hμy : (nxt s y).1 = F₀ y.1 := by simp only [nxt, hyb, ↓reduceIte, hney, hDy, res]
         have hμ : F₀ x.1 = F₀ y.1 := hμx.symm.trans (hlev.trans hμy)
         rw [tx, ty, add_left_inj, Nat.pair_eq_pair] at htag
         have memx : x ∈ SN s (F₀ y.1) := ⟨hx, hlx, hDx, hμ⟩

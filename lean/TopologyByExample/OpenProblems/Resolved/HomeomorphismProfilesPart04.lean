@@ -119,7 +119,8 @@ private theorem two_mem_pick1_iff (A : Finset (Fin 4)) : (2 : Fin 4) ∈ pick1 A
   unfold pick1; split_ifs <;> simp_all
 
 private theorem one_mem_meet2 (A B : Finset (Fin 4)) : (1 : Fin 4) ∈ meet2 A B := by
-  simp [meet2]
+  simp only [meet2, Fin.isValue, Finset.singleton_union, Finset.insert_union, Finset.union_assoc,
+      Finset.mem_insert, Finset.mem_union, true_or]
 
 private theorem not_isContactSing_meet2 (A B : Finset (Fin 4)) : ¬isContactSing (meet2 A B) := by
   have h1 := one_mem_meet2 A B
@@ -469,7 +470,8 @@ private theorem step_close (H : RegularGraphData) (st : H.State) (z x : H.G) (S 
   classical
   let pre : Finset H.G := S.image (· * z) ∪ T.image (· * x)
   obtain ⟨st0, hext0, hpre, hval0⟩ := H.step_ensure st pre
-  have hmatch0 : MatchDominates st0.val z x T := by simpa [MatchDominates, hval0] using hmatch
+  have hmatch0 : MatchDominates st0.val z x T := by simpa only [MatchDominates, hval0,
+      Fin.isValue] using hmatch
   let U : Finset H.G := S ∪ T
   obtain ⟨w, hdisj, hres, hnoE⟩ := H.avoid_pt st0.dom U
   let P : Finset H.G := U.image (· * w)
@@ -1795,7 +1797,8 @@ private theorem int_aut_dichotomy (f : IntG ≃ IntG)
       induction n using Nat.strong_induction_on with
       | ind n ih =>
         match n with
-        | 0 => simpa using hf0
+        | 0 => simpa only [CharP.cast_eq_zero, neg_zero, ofAdd_zero, mul_zero,
+            toAdd_eq_zero] using hf0
         | 1 => simpa only [Nat.cast_one, Int.reduceNeg, ofAdd_neg, mul_one] using hneg1
         | k + 2 =>
           have hk1 := ih (k + 1) (by omega)
@@ -1839,7 +1842,8 @@ private def intGraphData : RegularGraphData where
   instCount := inferInstance
   instInf := inferInstance
   IsGen := intIsGen
-  one_not_gen := by simp [intIsGen]
+  one_not_gen := by simp only [intIsGen, toAdd_one, zero_ne_one, Int.reduceNeg, zero_eq_neg,
+      one_ne_zero, or_self, not_false_eq_true]
   gen_inv := fun g hg ↦ by
     rcases hg with h | h <;> [right; left] <;> simp [toAdd_inv, h]
   gen_conj := fun g p ↦ by simp only [intIsGen, inv_mul_cancel_comm, Int.reduceNeg]
@@ -1862,7 +1866,8 @@ private def intGraphData : RegularGraphData where
         | succ k ih =>
           have he : intIsGen ((Multiplicative.ofAdd (-(k : ℤ)))⁻¹ *
               Multiplicative.ofAdd (-((k + 1 : ℕ) : ℤ))) := by
-            right; simp
+            right; simp only [ofAdd_neg, inv_inv, Nat.cast_add, Nat.cast_one, neg_add_rev,
+                Int.reduceNeg, ofAdd_add, mul_inv_cancel_comm_assoc, toAdd_inv, toAdd_ofAdd]
           exact (hP _ _ he).symm.trans ih
       intro n
       obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
@@ -2126,7 +2131,8 @@ private theorem card_treeNbrs (n : ℕ) : (treeNbrs n).card = 5 * n + 10 := by
   rw [treeNbrs, Finset.card_union_of_disjoint hdisj, Nat.card_Ico]
   cases n with
   | zero =>
-    simp [childStart]
+    simp only [childStart, ↓reduceIte, Nat.reduceAdd, Nat.add_one_sub_one, Finset.range_zero,
+        Finset.filter_empty, Finset.card_empty, add_zero, mul_zero, zero_add]
   | succ k =>
     obtain ⟨p, hp⟩ := exists_parent (Nat.succ_pos k)
     have hfilt : (Finset.range (k + 1)).filter (fun q ↦ isChild q (k + 1)) = {p} := by
@@ -2216,14 +2222,16 @@ private theorem z2e_inj {i j : ℕ} (h : z2e i = z2e j) : i = j := by
 private theorem z2_pair_ne_zero {i j : ℕ} (hij : i ≠ j) : z2e i + z2e j ≠ 0 := by
   intro h
   have := congrArg (fun v : Z2A ↦ v i) h
-  simp [z2e, Finsupp.single_eq_same, single_ne hij.symm] at this
+  simp only [z2e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, single_ne hij.symm,
+      add_zero, Finsupp.coe_zero, Pi.zero_apply, one_ne_zero] at this
 
 private theorem z2_pair_ne_single {i j k : ℕ} (hij : i ≠ j) : z2e i + z2e j ≠ z2e k := by
   intro h
   by_cases hik : i = k
   · subst hik
     have := congrArg (fun v : Z2A ↦ v j) h
-    simp [z2e, Finsupp.single_eq_same, single_ne hij] at this
+    simp only [z2e, Finsupp.coe_add, Pi.add_apply, single_ne hij, Finsupp.single_eq_same, zero_add,
+        one_ne_zero] at this
   · have := congrArg (fun v : Z2A ↦ v i) h
     simp [z2e, Finsupp.single_eq_same, single_ne hij.symm,
       single_ne (Ne.symm hik)] at this
@@ -2240,13 +2248,16 @@ private theorem z2_pair_eq_pair {i j a b : ℕ} (hij : i ≠ j) (hab : a ≠ b)
   · subst hia
     by_cases hjb : j = b
     · exact Or.inl ⟨rfl, hjb⟩
-    · simp [z2e, single_ne hij, single_ne (Ne.symm hjb)] at hj
+    · simp only [z2e, Finsupp.coe_add, Pi.add_apply, single_ne hij, single_ne (Ne.symm hjb),
+        add_zero, zero_ne_one] at hj
   · by_cases hib : i = b
     · subst hib
       by_cases hja : j = a
       · exact Or.inr ⟨rfl, hja⟩
-      · simp [z2e, single_ne (Ne.symm hja), single_ne hij] at hj
-    · simp [z2e, single_ne (Ne.symm hia), single_ne (Ne.symm hib)] at hi
+      · simp only [z2e, Finsupp.coe_add, Pi.add_apply, single_ne (Ne.symm hja), single_ne hij,
+          add_zero, zero_ne_one] at hj
+    · simp only [z2e, Finsupp.coe_add, Pi.add_apply, single_ne (Ne.symm hia),
+        single_ne (Ne.symm hib), add_zero, zero_ne_one] at hi
 
 private def z2IsGenA (v : Z2A) : Prop :=
   (∃ n : ℕ, v = z2e n) ∨ (∃ i j : ℕ, treeAdj i j ∧ v = z2e i + z2e j)
@@ -2809,19 +2820,24 @@ private theorem z3_cn_pair_one_shared {c d : ZMod 3} (hc : c ≠ 0) (hd : d ≠ 
       have hy_v : (z3e p e + z3e q e) y = d := by
         rw [← hk]; simp [z3e, Finsupp.single_eq_same, single_ne hyz.symm]
       have hz_v : (z3e p e + z3e q e) z = -d := by
-        rw [← hk]; simp [z3e, Finsupp.single_eq_same, single_ne hyz]
+        rw [← hk]; simp only [z3e, Finsupp.single_neg, Finsupp.coe_add, Finsupp.coe_neg,
+            Pi.add_apply, single_ne hyz, Pi.neg_apply, Finsupp.single_eq_same, zero_add]
       have he1 : e = d := by
         by_cases hyp : y = p
-        · subst hyp; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne.symm] using hy_v
+        · subst hyp; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+            single_ne hpq_ne.symm, add_zero] using hy_v
         · by_cases hyq : y = q
-          · subst hyq; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne] using hy_v
+          · subst hyq; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hpq_ne,
+              Finsupp.single_eq_same, zero_add] using hy_v
           · exact (hd <| by
               simpa [z3e, single_ne (Ne.symm hyp), single_ne (Ne.symm hyq)] using hy_v.symm).elim
       have he2 : e = -d := by
         by_cases hzp : z = p
-        · subst hzp; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne.symm] using hz_v
+        · subst hzp; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+            single_ne hpq_ne.symm, add_zero] using hz_v
         · by_cases hzq : z = q
-          · subst hzq; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne] using hz_v
+          · subst hzq; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hpq_ne,
+              Finsupp.single_eq_same, zero_add] using hz_v
           · exact (hd <| by
               simpa [z3e, single_ne (Ne.symm hzp), single_ne (Ne.symm hzq)] using hz_v).elim
       have hdn : d ≠ -d := by rcases z3_nonzero_cases hd with rfl | rfl <;> decide
@@ -2875,21 +2891,30 @@ private theorem z3_cn_pair_card_le {i j : ℕ} {c : ZMod 3} (hij : treeAdj i j) 
                 single_ne (Ne.symm hkm)] using h0
         · have hpq_ne : p ≠ q := treeAdj_ne hpq
           have hk_v : (z3e p a + z3e q a) k = d - c := by
-            rw [← hm]; simp [z3e, Finsupp.single_eq_same, single_ne hij_ne.symm]
+            rw [← hm]; simp only [z3e, Finsupp.single_sub, Finsupp.single_neg, Finsupp.coe_add,
+                Finsupp.coe_sub, Finsupp.coe_neg, Pi.add_apply, Pi.sub_apply,
+                Finsupp.single_eq_same, Pi.neg_apply, single_ne hij_ne.symm, neg_zero, add_zero]
           have hj_v : (z3e p a + z3e q a) j = -c := by
-            rw [← hm]; simp [z3e, Finsupp.single_eq_same, single_ne hij_ne]
+            rw [← hm]; simp only [z3e, Finsupp.single_sub, Finsupp.single_neg, Finsupp.coe_add,
+                Finsupp.coe_sub, Finsupp.coe_neg, Pi.add_apply, Pi.sub_apply, single_ne hij_ne,
+                sub_self, Pi.neg_apply, Finsupp.single_eq_same, zero_add]
           have ha1 : a = d - c := by
             by_cases hkp : k = p
-            · subst hkp; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne.symm] using hk_v
+            · subst hkp; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+                single_ne hpq_ne.symm, add_zero] using hk_v
             · by_cases hkq : k = q
-              · subst hkq; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne] using hk_v
-              · simp [z3e, single_ne (Ne.symm hkp), single_ne (Ne.symm hkq)] at hk_v
+              · subst hkq; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hpq_ne,
+                  Finsupp.single_eq_same, zero_add] using hk_v
+              · simp only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne (Ne.symm hkp),
+                  single_ne (Ne.symm hkq), add_zero] at hk_v
                 exact (hdc' hk_v.symm).elim
           have ha2 : a = -c := by
             by_cases hjp : j = p
-            · subst hjp; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne.symm] using hj_v
+            · subst hjp; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+                single_ne hpq_ne.symm, add_zero] using hj_v
             · by_cases hjq : j = q
-              · subst hjq; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne] using hj_v
+              · subst hjq; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hpq_ne,
+                  Finsupp.single_eq_same, zero_add] using hj_v
               · exact (hc <| by
                   simpa [z3e, single_ne (Ne.symm hjp), single_ne (Ne.symm hjq)] using hj_v).elim
           exact hne_val (ha1.symm.trans ha2)
@@ -2914,21 +2939,30 @@ private theorem z3_cn_pair_card_le {i j : ℕ} {c : ZMod 3} (hij : treeAdj i j) 
                                single_ne (Ne.symm hkm)] using h0)
           · have hpq_ne : p ≠ q := treeAdj_ne hpq
             have hk_v : (z3e p a + z3e q a) k = d - c := by
-              rw [← hm]; simp [z3e, Finsupp.single_eq_same, single_ne hij_ne]
+              rw [← hm]; simp only [z3e, Finsupp.single_sub, Finsupp.single_neg, Finsupp.coe_add,
+                  Finsupp.coe_sub, Finsupp.coe_neg, Pi.add_apply, Pi.sub_apply,
+                  Finsupp.single_eq_same, Pi.neg_apply, single_ne hij_ne, neg_zero, add_zero]
             have hi_v : (z3e p a + z3e q a) i = -c := by
-              rw [← hm]; simp [z3e, Finsupp.single_eq_same, single_ne hij_ne.symm]
+              rw [← hm]; simp only [z3e, Finsupp.single_sub, Finsupp.single_neg, Finsupp.coe_add,
+                  Finsupp.coe_sub, Finsupp.coe_neg, Pi.add_apply, Pi.sub_apply,
+                  single_ne hij_ne.symm, sub_self, Pi.neg_apply, Finsupp.single_eq_same, zero_add]
             have ha1 : a = d - c := by
               by_cases hkp : k = p
-              · subst hkp; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne.symm] using hk_v
+              · subst hkp; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+                  single_ne hpq_ne.symm, add_zero] using hk_v
               · by_cases hkq : k = q
-                · subst hkq; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne] using hk_v
-                · simp [z3e, single_ne (Ne.symm hkp), single_ne (Ne.symm hkq)] at hk_v
+                · subst hkq; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hpq_ne,
+                    Finsupp.single_eq_same, zero_add] using hk_v
+                · simp only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne (Ne.symm hkp),
+                    single_ne (Ne.symm hkq), add_zero] at hk_v
                   exact (hdc' hk_v.symm).elim
             have ha2 : a = -c := by
               by_cases hip : i = p
-              · subst hip; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne.symm] using hi_v
+              · subst hip; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+                  single_ne hpq_ne.symm, add_zero] using hi_v
               · by_cases hiq : i = q
-                · subst hiq; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne] using hi_v
+                · subst hiq; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hpq_ne,
+                    Finsupp.single_eq_same, zero_add] using hi_v
                 · exact (hc <| by
                     simpa [z3e, single_ne (Ne.symm hip), single_ne (Ne.symm hiq)] using hi_v).elim
             exact hne_val (ha1.symm.trans ha2)
@@ -3071,7 +3105,8 @@ private theorem z3_aut_on_basis (f : Z3A ≃ Z3A)
         · subst hik
           have h0 := congrArg (fun v : Z3A ↦ v j) hk
           have h20 : (2 : ZMod 3) = 0 := by
-            simpa [z3e, Finsupp.single_eq_same, single_ne hij_ne] using h0
+            simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hij_ne,
+                Finsupp.single_eq_same, zero_add] using h0
           exact absurd h20 (by decide)
         · have h0 := congrArg (fun v : Z3A ↦ v i) hk
           simp [z3e, Finsupp.single_eq_same, single_ne hij_ne.symm,
@@ -3085,17 +3120,23 @@ private theorem z3_aut_on_basis (f : Z3A ≃ Z3A)
               Finsupp.single_eq_same, zero_add]
         have ha1 : a = 1 := by
           by_cases hip : i = p
-          · subst hip; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne.symm] using hi_v
+          · subst hip; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+              single_ne hpq_ne.symm, add_zero] using hi_v
           · by_cases hiq : i = q
-            · subst hiq; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne] using hi_v
-            · simp [z3e, single_ne (Ne.symm hip), single_ne (Ne.symm hiq)] at hi_v
+            · subst hiq; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hpq_ne,
+                Finsupp.single_eq_same, zero_add] using hi_v
+            · simp only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne (Ne.symm hip),
+                single_ne (Ne.symm hiq), add_zero, zero_ne_one] at hi_v
         have ha2 : a = 2 := by
           by_cases hjp : j = p
-          · subst hjp; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne.symm] using hj_v
+          · subst hjp; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+              single_ne hpq_ne.symm, add_zero] using hj_v
           · by_cases hjq : j = q
-            · subst hjq; simpa [z3e, Finsupp.single_eq_same, single_ne hpq_ne] using hj_v
+            · subst hjq; simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne hpq_ne,
+                Finsupp.single_eq_same, zero_add] using hj_v
             · have h02 : (0 : ZMod 3) = 2 := by
-                simpa [z3e, single_ne (Ne.symm hjp), single_ne (Ne.symm hjq)] using hj_v
+                simpa only [z3e, Finsupp.coe_add, Pi.add_apply, single_ne (Ne.symm hjp),
+                    single_ne (Ne.symm hjq), add_zero] using hj_v
               exact absurd h02 (by decide)
         exact absurd (ha1.symm.trans ha2) (by decide)
     obtain ⟨di, hdi, hfi⟩ := hmap_pm i 1 h1ne
@@ -3216,7 +3257,8 @@ private theorem z3_aut_dichotomy (f : Z3G ≃ Z3G)
       have h3 : x + (z3e n 1 + z3e n 1) = x + 0 := by rwa [← add_assoc, add_zero]
       exact add_left_cancel h3
     have h0 := congrArg (fun v : Z3A ↦ v n) hz
-    have h1 : (1 : ZMod 3) + 1 = 0 := by simpa [z3e] using h0
+    have h1 : (1 : ZMod 3) + 1 = 0 := by simpa only [z3e, Finsupp.coe_add, Pi.add_apply,
+        Finsupp.single_eq_same, Finsupp.coe_zero, Pi.zero_apply] using h0
     exact absurd h1 (by decide)
   have hz3_two : ∀ n : ℕ, Finsupp.single n (2 : ZMod 3) = z3e n 1 + z3e n 1 := fun n ↦ by
     ext k; simp only [Finsupp.add_apply, z3e, Finsupp.single_apply]; split_ifs <;> decide
@@ -3320,17 +3362,23 @@ private theorem z3_discont_step (D : Finset Z3G) :
   refine ⟨a, b, fun t ↦ mul_comm t a, fun t ↦ mul_comm t b, ?_, Set.notMem_empty _, ?_, ?_⟩
   · intro hm
     have h0 := hD_zero (a * b) hm N (le_refl N)
-    simp [a, b, aA, bA, z3e, toAdd_mul, Finsupp.single_eq_same, Finsupp.single_eq_of_ne] at h0
+    simp only [ofAdd_add, z3e, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add, Pi.add_apply,
+        Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero, not_false_eq_true,
+        Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, a, b, aA, bA] at h0
   · intro d hd
     have hdN : Multiplicative.toAdd d N = 0 := hD_zero d hd N (le_refl N)
     have hdN3 : Multiplicative.toAdd d (N + 3) = 0 := hD_zero d hd (N + 3) (by omega)
     refine ⟨?_, ?_, Set.notMem_empty _, Set.notMem_empty _, ?_, ?_, ?_⟩
     · intro hm
       have h0 := hD_zero (a * d) hm N (le_refl N)
-      simp [a, aA, z3e, toAdd_mul, hdN, Finsupp.single_eq_same, Finsupp.single_eq_of_ne] at h0
+      simp only [ofAdd_add, z3e, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add, Pi.add_apply,
+          Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero, not_false_eq_true,
+          Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, hdN, a, aA] at h0
     · intro hm
       have h0 := hD_zero (b * d) hm (N + 3) (by omega)
-      simp [b, bA, z3e, toAdd_mul, hdN3, Finsupp.single_eq_same, Finsupp.single_eq_of_ne] at h0
+      simp only [ofAdd_add, z3e, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add, Pi.add_apply,
+          Finsupp.single_eq_same, ne_eq, Nat.add_left_cancel_iff, Nat.reduceEqDiff,
+          not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, hdN3, one_ne_zero, b, bA] at h0
     · intro heq
       have h0 := congrArg (fun g : Z3G ↦ Multiplicative.toAdd g (N + 3)) heq
       simp [a, b, aA, bA, z3e, toAdd_mul, hdN3, Finsupp.single_eq_same,
@@ -3764,7 +3812,8 @@ private theorem s3z2_cn_single_card (n : ℕ) :
       have hq2' : z2IsGenA (Multiplicative.toAdd q.2 + z2e n) := by
         rcases hq2 with ⟨_, h⟩ | ⟨ht, _⟩
         · simpa only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, hneg2, toAdd_ofAdd] using h
-        · simp [hq1_1, isTransp] at ht
+        · simp only [isTransp, Prod.fst_mul, Prod.fst_inv, hq1_1, inv_one, mul_one, ne_eq,
+            not_true_eq_false, and_true] at ht
       have hmem : Multiplicative.toAdd q.2 ∈
           ((treeNbrs n).image z2e ∪ (treeNbrs n).image (fun m ↦ z2e n + z2e m) : Finset Z2A) := by
         rw [← Finset.mem_coe, ← z2_cn_single n]
@@ -3972,7 +4021,8 @@ private theorem s3z2_cn_other_le_two {p : S3Z2G} (hp : s3z2IsGen p)
         · have hq2' : z2IsGenA (Multiplicative.toAdd q.2 + (z2e i + z2e j)) := by
             rcases hq2 with ⟨_, h⟩ | ⟨ht2, _⟩
             · simpa only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, hneg2, hij'] using h
-            · simp [hq1_1, hp1, isTransp] at ht2
+            · simp only [isTransp, Prod.fst_mul, Prod.fst_inv, hq1_1, inv_one, hp1, mul_one, ne_eq,
+                not_true_eq_false, and_true] at ht2
           have hmem : Multiplicative.toAdd q.2 ∈ ({z2e i, z2e j} : Finset Z2A) := by
             rw [← Finset.mem_coe, ← z2_cn_pair hij]
             exact ⟨hq1_2, hq2'⟩
@@ -4166,8 +4216,10 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
         absurd (z2e_inj (Multiplicative.ofAdd.injective h)) (by decide)
       rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair]
       · simp only [ne_eq, Prod.mk.injEq, h12, and_false, not_false_eq_true]
-      · simp [hσ.1.symm]
-      · simp [hσ.1.symm, h12]
+      · simp only [Finset.mem_insert, Prod.mk.injEq, hσ.1.symm, EmbeddingLike.apply_eq_iff_eq,
+          false_and, Finset.mem_singleton, and_true, or_self, not_false_eq_true]
+      · simp only [Finset.mem_insert, Prod.mk.injEq, h12, and_false, hσ.1.symm, and_true,
+          Finset.mem_singleton, and_self, or_self, not_false_eq_true]
     rw [s3z2_cn_transp hσ, Set.ncard_coe_finset, h4] at hcard_eq
     by_cases hT : ∃ τ : S3, isTransp τ ∧ g (σ, 1) = (τ, 1)
     · exact hT
@@ -4213,11 +4265,13 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
             (σ, Multiplicative.ofAdd w) * (1, Multiplicative.ofAdd (z2e n)) := by
           ext
           · simp only [Prod.mk_mul_mk, mul_one]
-          · simp [z2e, add_comm]
+          · simp only [add_comm, ofAdd_add, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add, Pi.add_apply,
+              z2e, Prod.mk_mul_mk, mul_one]
         rw [hmul, hshift_e, ih, mul_assoc]
         ext
         · simp only [Prod.mk_mul_mk, mul_one, Prod.fst_mul, ofAdd_add]
-        · simp [z2e, add_comm]
+        · simp only [z2e, Prod.mk_mul_mk, mul_one, Prod.snd_mul, toAdd_mul, toAdd_ofAdd, add_comm,
+            Finsupp.coe_add, Pi.add_apply, ofAdd_add]
     simpa only [ofAdd_toAdd] using hA (Multiplicative.toAdd v)
   have hs3_pres : ∀ σ : S3, (f (σ, 1)).2 = 1 := by
     have hstep_t : ∀ (σ τ : S3), isTransp τ → (f (σ, 1)).2 = 1 → (f (σ * τ, 1)).2 = 1 := by
@@ -4277,7 +4331,9 @@ private theorem s3z2_avoid_pair (D : Finset S3Z2G) (x y : S3Z2G) :
           (Finset.le_sup (f := fun p : S3Z2G ↦ (Multiplicative.toAdd p.2).support.sup id)
             (by simp : x ∈ ({x, y} : Finset S3Z2G)))
       omega
-    simp [w, wA, z2e, toAdd_mul, hx0, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
+    simp only [z2e, ofAdd_add, Prod.snd_mul, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add, Pi.add_apply,
+        Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero, not_false_eq_true,
+        Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, hx0, w, wA]
   have hyN : Multiplicative.toAdd (w * y).2 N = 1 := by
     have hy0 : Multiplicative.toAdd y.2 N = 0 := by
       by_contra h
@@ -4286,7 +4342,9 @@ private theorem s3z2_avoid_pair (D : Finset S3Z2G) (x y : S3Z2G) :
           (Finset.le_sup (f := fun p : S3Z2G ↦ (Multiplicative.toAdd p.2).support.sup id)
             (by simp : y ∈ ({x, y} : Finset S3Z2G)))
       omega
-    simp [w, wA, z2e, toAdd_mul, hy0, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
+    simp only [z2e, ofAdd_add, Prod.snd_mul, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add, Pi.add_apply,
+        Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero, not_false_eq_true,
+        Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, hy0, w, wA]
   refine ⟨w, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro hm
     have hle : N ≤ s3z2MaxCoord D :=
@@ -4370,7 +4428,9 @@ private theorem s3z2_discont_step (D : Finset S3Z2G) :
         single_ne (show N + 1 ≠ k by omega), single_ne (show N + 2 ≠ k by omega)]
     exact h0 h1
   have habN : Multiplicative.toAdd (a * b).2 N = 1 := by
-    simp [a, b, aA, bA, z2e, toAdd_mul, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
+    simp only [z2e, ofAdd_add, Prod.mk_mul_mk, mul_one, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add,
+        Pi.add_apply, Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero,
+        not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, a, aA, b, bA]
   refine ⟨a, b, fun t ↦ Prod.ext (by simp [a]) (mul_comm t.2 _),
     fun t ↦ Prod.ext (by simp [b]) (mul_comm t.2 _), ?_, ?_, ?_, ?_⟩
   · intro hm
@@ -4382,9 +4442,13 @@ private theorem s3z2_discont_step (D : Finset S3Z2G) :
     have hdN : Multiplicative.toAdd d.2 N = 0 := hD_zero d hd N (le_refl N)
     have hdN3 : Multiplicative.toAdd d.2 (N + 3) = 0 := hD_zero d hd (N + 3) (by omega)
     have hadN : Multiplicative.toAdd (a * d).2 N = 1 := by
-      simp [a, aA, z2e, toAdd_mul, hdN, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
+      simp only [z2e, ofAdd_add, Prod.snd_mul, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add,
+          Pi.add_apply, Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero,
+          not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, hdN, a, aA]
     have hbdN3 : Multiplicative.toAdd (b * d).2 (N + 3) = 1 := by
-      simp [b, bA, z2e, toAdd_mul, hdN3, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
+      simp only [z2e, ofAdd_add, Prod.snd_mul, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add,
+          Pi.add_apply, Finsupp.single_eq_same, ne_eq, Nat.add_left_cancel_iff, Nat.reduceEqDiff,
+          not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, hdN3, b, bA]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro hm; have h0 := hD_zero (a * d) hm N (le_refl N)
       rw [hadN] at h0; exact absurd h0 (by decide)
@@ -4488,7 +4552,8 @@ private def s3z2GraphData : RegularGraphData where
           have he : s3z2IsGen ((σ, Multiplicative.ofAdd w)⁻¹ *
               (σ, Multiplicative.ofAdd (Finsupp.single n 1 + w))) := by
             left; refine ⟨by simp, Or.inl ⟨n, ?_⟩⟩
-            simp [z2e]
+            simp only [Prod.inv_mk, ofAdd_add, Prod.mk_mul_mk, inv_mul_cancel,
+                inv_mul_cancel_comm_assoc, toAdd_ofAdd, z2e]
           exact (hP _ _ he).symm.trans ih
       simpa only [ofAdd_toAdd] using hA (Multiplicative.toAdd v)
     have hs3 : ∀ σ : S3, P (σ, 1) ↔ P (1, 1) := by
@@ -4517,7 +4582,10 @@ private def s3z2GraphData : RegularGraphData where
           (Finset.le_sup (f := id) (Finsupp.mem_support_iff.mpr h)).trans
             (Finset.le_sup (f := fun p : S3Z2G ↦ (Multiplicative.toAdd p.2).support.sup id) ht)
         omega
-      simp [w, wA, z2e, toAdd_mul, ht0, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
+      simp only [z2e, ofAdd_add, Prod.snd_mul, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add,
+          Pi.add_apply, ht0, Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero,
+          not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, zero_add, w,
+          wA]
     refine ⟨w, ?_, ?_, ?_⟩
     · intro t ht hm
       have hle : N ≤ s3z2MaxCoord D :=
@@ -4572,7 +4640,10 @@ private def s3z2GraphData : RegularGraphData where
           (Finset.le_sup (f := id) (Finsupp.mem_support_iff.mpr h)).trans
             (Finset.le_sup (f := fun p : S3Z2G ↦ (Multiplicative.toAdd p.2).support.sup id) ht)
         omega
-      simp [w, wA, z2e, toAdd_mul, ht0, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
+      simp only [z2e, ofAdd_add, Prod.snd_mul, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add,
+          Pi.add_apply, ht0, Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero,
+          not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, zero_add, w,
+          wA]
     refine ⟨w, {(α.val σ₀, Multiplicative.ofAdd wA)}, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro t ht hm
       have hle : N ≤ s3z2MaxCoord D :=
@@ -4602,7 +4673,9 @@ private def s3z2GraphData : RegularGraphData where
     · intro v hv hm
       obtain rfl := Finset.mem_singleton.mp hv
       have hN : Multiplicative.toAdd (Multiplicative.ofAdd wA) N = 1 := by
-        simp [wA, z2e, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
+        simp only [z2e, ofAdd_add, toAdd_mul, toAdd_ofAdd, Finsupp.coe_add, Pi.add_apply,
+            Finsupp.single_eq_same, ne_eq, Nat.left_eq_add, one_ne_zero, not_false_eq_true,
+            Finsupp.single_eq_of_ne, add_zero, OfNat.ofNat_ne_zero, wA]
       have hle : N ≤ s3z2MaxCoord D :=
         (Finset.le_sup (f := id) (Finsupp.mem_support_iff.mpr (by rw [hN]; decide))).trans
           (Finset.le_sup (f := fun p : S3Z2G ↦ (Multiplicative.toAdd p.2).support.sup id) hm)
@@ -4715,7 +4788,8 @@ private theorem s3Int_cn_zstep (s : ℤ) (hs : s = 1 ∨ s = -1) :
       refine ⟨Or.inr ⟨hσ, Or.inl rfl⟩, Or.inr ⟨by simpa [hσinv] using hσ, ?_⟩⟩
       rcases hs with rfl | rfl
       · right; left; simp only [Prod.inv_mk, inv_one, Prod.mk_mul_mk, mul_one, one_mul, toAdd_ofAdd]
-      · right; right; simp
+      · right; right; simp only [Prod.inv_mk, inv_one, Int.reduceNeg, ofAdd_neg, Prod.mk_mul_mk,
+          mul_one, one_mul, toAdd_inv, toAdd_ofAdd]
     · have hσinv : σ⁻¹ = σ := inv_eq_of_mul_eq_one_right hσ.2
       refine ⟨Or.inr ⟨hσ, ?_⟩, Or.inr ⟨by simpa [hσinv] using hσ, Or.inl (by simp)⟩⟩
       rcases hs with rfl | rfl
@@ -4789,8 +4863,10 @@ private theorem s3Int_cn_transp_card {σ : S3} (hσ : isTransp σ) :
         reduceCtorEq] at h0
   rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair]
   · simp only [Int.reduceNeg, ofAdd_neg, ne_eq, Prod.mk.injEq, h1m, and_false, not_false_eq_true]
-  · simp [hσ.1.symm]
-  · simp [hσ.1.symm, h1m]
+  · simp only [Int.reduceNeg, ofAdd_neg, Finset.mem_insert, Prod.mk.injEq, hσ.1.symm, false_and,
+      Finset.mem_singleton, and_true, or_self, not_false_eq_true]
+  · simp only [Int.reduceNeg, ofAdd_neg, Finset.mem_insert, Prod.mk.injEq, h1m, and_false,
+      hσ.1.symm, and_true, Finset.mem_singleton, and_self, or_self, not_false_eq_true]
 
 private theorem s3Int_cn_diag_le_two {σ : S3} (hσ : isTransp σ) {s : ℤ} (hs : s = 1 ∨ s = -1) :
     ({q : S3IntG | s3IntIsGen q ∧ s3IntIsGen (q⁻¹ * (σ, Multiplicative.ofAdd s))}).ncard ≤ 2 := by
@@ -4956,7 +5032,8 @@ private theorem int_inj_step_linear (gZ : IntG → IntG) (hgZ_inj : Injective gZ
       induction n using Nat.strong_induction_on with
       | ind n ih =>
         match n with
-        | 0 => simpa using hgZ0
+        | 0 => simpa only [CharP.cast_eq_zero, neg_zero, ofAdd_zero, mul_zero,
+            toAdd_eq_zero] using hgZ0
         | 1 => simpa only [Nat.cast_one, Int.reduceNeg, ofAdd_neg, mul_one] using hneg1
         | k + 2 =>
           have hk1 := ih (k + 1) (by omega)

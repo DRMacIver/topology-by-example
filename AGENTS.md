@@ -27,7 +27,8 @@ derived from them (`docs/agents/design.md`).
   patched from another source** or "corrected"; suspected errors go in the layer's README errata, and differences
   between our content and a source are pinned with a note in `data/crosswalks/content--sources/differences.yaml`.
 - **Results are proved in Lean before they are listed.** The published site shows only Lean-verified results;
-  nothing is marked `proved` without a complete proof, and derived values are never stored (`docs/agents/content.md`).
+  nothing is marked `proved` without a complete proof. A stored value may also be derivable when it carries its own
+  checked proof (`docs/agents/content.md`).
 - **Every journal paper must be formalised.** Follow the claim-by-claim verification and independent
   review in [journal/README.md](journal/README.md) before publication or revision, including surveys.
   Reuse the compiled library and formalise any missing steps or stronger claims before release.
@@ -266,21 +267,22 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
 
 ## Git
 
-- Work normally lands on `main` via a branch and pull request (`gh pr create` + `gh pr merge --auto`, using
-  `--merge` to preserve commit ancestry for stacked PRs, or `--squash` / `--rebase`) so the Checks jobs
-  ("Python (tests, content, generated Lean up to date)" and "Lean (lake build --wfail, lake lint)") run on the
-  PR. Note that the repository ruleset on `main` is disabled so automated workflows (such as
-  `.github/workflows/bounds-snapshot.yml`) and explicitly requested direct fixes can push to `main` directly.
+- Work normally lands on `main` via a branch and pull request (`gh pr create`), waiting for the Checks jobs
+  ("Python (tests, content, generated Lean up to date)" and "Lean (lake build --wfail, lake lint)") to go
+  green and then merging manually (`gh pr merge <PR> --merge` to preserve commit ancestry for stacked PRs,
+  or `--squash` / `--rebase`). Because the repository ruleset / branch protection on `main` is disabled (so
+  automated workflows such as `.github/workflows/bounds-snapshot.yml` and explicitly requested direct fixes
+  can push to `main`), **do not** use `gh pr merge --auto` — without branch protection it merges immediately
+  instead of waiting for CI.
 - Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
 - Open a pull request for `main` at verified checkpoints: `lake build --wfail` and `lake lint`
   (a clean build only in the cases of `docs/agents/lean.md`), `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
-- **CI never blocks further goal work after local verification.** After opening the pull request with
-  auto-merge, release the
+- **CI never blocks further goal work after local verification.** After opening the pull request, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural
-  checkpoints (handbacks, later pushes, final handoff), without a blocking watch or idle polling
-  loop. Investigate failures and pause only work that depends on the failed result; unrelated
+  checkpoints (handbacks, later pushes, final handoff) without a blocking watch or idle polling
+  loop, and merge manually with `gh pr merge` once Checks are green. Investigate failures and pause only work that depends on the failed result; unrelated
   work continues. Record the commit/run links and last observed status honestly, including
   pending at handoff. Batch plan-only follow-ups into the next substantial pull request rather than
   triggering fresh full CI for each instruction edit.

@@ -86,11 +86,11 @@ private theorem exists_continuous_supported_in_disjoint [CompletelyRegularSpace 
     refine ⟨⟨fun y ↦ 1 - (f y : ℝ), continuous_const.sub (continuous_subtypeVal.comp hf)⟩,
       fun y ↦ ⟨sub_nonneg.2 (f y).property.2, sub_le_self 1 (f y).property.1⟩, ?_, ?_⟩
     · change 1 - (f (x n) : ℝ) = 1
-      rw [hfx]; simp
+      rw [hfx]; simp only [Icc.coe_zero, sub_zero]
     · intro y hy
       change 1 - (f y : ℝ) = 0
       have h1 : f y = 1 := hfU hy
-      rw [h1]; simp
+      rw [h1]; simp only [Icc.coe_one, sub_self]
   choose g hg_bd hgx hg0 using hsep
   let term : ℕ → X → ℝ := fun n y ↦ if n ∈ A then ((1 / 2 : ℝ) ^ n) * g n y else 0
   have hterm_cont : ∀ n, Continuous (term n) := fun n ↦ by
@@ -128,7 +128,7 @@ private theorem exists_continuous_supported_in_disjoint [CompletelyRegularSpace 
       intro k
       by_cases hkn : k = n
       · subst hkn
-        simp [term, hnA, hgx k]
+        simp only [one_div, inv_pow, hnA, ↓reduceIte, hgx k, mul_one, term]
       · rw [ite_eq_right_iff.2 (fun h ↦ False.elim (hkn h))]
         dsimp only [term]
         split_ifs
@@ -585,7 +585,7 @@ theorem not_countablyTight_ultrafilter_nat : ¬ CountablyTightSpace (Ultrafilter
         have heq : tower botΩ = Set.univ := by
           dsimp only [tower]
           rw [WellFounded.fix_eq]
-          simp
+          simp only [↓reduceDIte]
         rw [heq]
         exact ⟨infinite_univ, fun β hβ ↦ False.elim (not_lt_of_ge (hbot_le β) hβ)⟩
       · by_cases hsucc : ∃ β, α = succΩ β
@@ -618,7 +618,8 @@ theorem not_countablyTight_ultrafilter_nat : ¬ CountablyTightSpace (Ultrafilter
           have hfin : ∀ F : Finset (Set ℕ), (F : Set (Set ℕ)) ⊆ C → (⋂ s ∈ F, s).Infinite := by
             intro F hFC
             by_cases hFe : F = ∅
-            · subst hFe; simpa using infinite_univ
+            · subst hFe; simpa only [Finset.notMem_empty, iInter_of_empty,
+                iInter_univ] using infinite_univ
             · have hchoose : ∀ s : F, ∃ β : Set.Iio α, tower β.val = s.val := fun s ↦ hFC s.property
               choose idx hidx using hchoose
               let G : Finset (Set.Iio α) := Finset.univ.image idx
@@ -705,7 +706,8 @@ theorem not_countablyTight_ultrafilter_nat : ¬ CountablyTightSpace (Ultrafilter
   obtain ⟨β, hβ⟩ := hbound
   have hbasic_cl : IsClosed {v : Ultrafilter ℕ | tower β ∈ v} := by
     have hEq : {v : Ultrafilter ℕ | tower β ∈ v} = {v : Ultrafilter ℕ | (tower β)ᶜ ∈ v}ᶜ := by
-      ext v; simp [Ultrafilter.compl_mem_iff_notMem]
+      ext v; simp only [mem_ofPred_eq, Ultrafilter.compl_mem_iff_notMem, mem_compl_iff,
+          Decidable.not_not]
     rw [hEq]
     exact (ultrafilter_isOpen_basic _).isClosed_compl
   have hp_in : tower β ∈ p := by
@@ -892,7 +894,7 @@ private theorem cantorCube_ccc (ι : Type u) :
                   have h2 := hx₁ (i, b) hF₁.2
                   rw [hpi] at h1
                   exact h1.symm.trans h2
-                rw [hpi, hp_snd]; simp [y']
+                rw [hpi, hp_snd]; simp only [update_self, y']
               · have hpne : p ≠ (i, b) := fun h ↦ hpi (congrArg Prod.fst h)
                 simpa [y', hpi] using hy₁ p (Finset.mem_erase.2 ⟨hpne, hp⟩)
             have hy'₂ : y' ∈ cyl F₂ := by
@@ -904,7 +906,7 @@ private theorem cantorCube_ccc (ι : Type u) :
                   have h2 := hx₂ (i, b) hF₂.2
                   rw [hpi] at h1
                   exact h1.symm.trans h2
-                rw [hpi, hp_snd]; simp [y']
+                rw [hpi, hp_snd]; simp only [update_self, y']
               · have hpne : p ≠ (i, b) := fun h ↦ hpi (congrArg Prod.fst h)
                 simpa [y', hpi] using hy₂ p (Finset.mem_erase.2 ⟨hpne, hp⟩)
             exact (disjoint_left.1 (hdisj hF₁.1 hF₂.1 hFne)) hy'₁ hy'₂
@@ -939,7 +941,8 @@ private theorem cantorCube_ccc (ι : Type u) :
     exact (hdisj s₁.property s₂.property hsne).mono (hFsub s₁) (hFsub s₂)
   have hrange_cnt : (range F).Countable := by
     have hdecomp : range F = ⋃ k : ℕ, {G ∈ range F | G.card = k} := by
-      ext G; simp
+      ext G; simp only [mem_range, Subtype.exists, mem_iUnion, mem_ofPred_eq, exists_and_left,
+          ↓existsAndEq, and_true]
     rw [hdecomp]
     refine Set.countable_iUnion fun k ↦ hcyl_ind k _ (fun G ⟨⟨s, hs⟩, hcard⟩ ↦ ⟨hcard, hs ▸ hFne s⟩)
       (hC_disj.subset fun _ h ↦ h.1)
@@ -1018,7 +1021,7 @@ theorem dyadic_weightAtMostContinuum_separable [hd : DyadicSpace X]
         {b : ι → Bool | ∀ i ∈ F a.val a.property, b i = a.val i}
       have hCopen : ∀ a : ↥(f ⁻¹' closure p.fst.val), IsOpen (C a) := fun a ↦ by
         have hEq : C a = ⋂ i ∈ F a.val a.property, (fun b : ι → Bool ↦ b i) ⁻¹' {a.val i} := by
-          ext b; simp [C]
+          ext b; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, C]
         rw [hEq]
         exact isOpen_biInter_finset fun i _ ↦ (isOpen_discrete _).preimage (continuous_apply i)
       obtain ⟨t, ht⟩ := hK1.elim_finite_subcover C hCopen
@@ -1100,7 +1103,8 @@ theorem dyadic_weightAtMostContinuum_separable [hd : DyadicSpace X]
             Cardinal.sum (fun p : B × B ↦ Cardinal.mk (Fset p : Set ι))
                 ≤ Cardinal.sum (fun _ : B × B ↦ (Cardinal.aleph0 : Cardinal.{u})) :=
                   Cardinal.sum_le_sum _ _ fun p ↦ (Fset p).finite_toSet.countable.le_aleph0
-            _ = Cardinal.mk (B × B) * Cardinal.aleph0 := by simp
+            _ = Cardinal.mk (B × B) * Cardinal.aleph0 := by simp only [Cardinal.sum_const,
+                Cardinal.lift_eq_id, Cardinal.mk_prod, id_eq]
         _ ≤ Cardinal.continuum * Cardinal.continuum :=
           mul_le_mul' hBB Cardinal.aleph0_lt_continuum.le
         _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
@@ -1334,7 +1338,7 @@ theorem corsonCompact_frechetUrysohn [h : CorsonCompactSpace X] : FrechetUrysohn
       exact isOpen_lt hc continuous_const
     have hxU : x ∈ U := mem_iInter₂.2 fun γ _ ↦ by
       have hpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := one_div_pos.2 (Nat.cast_add_one_pos n)
-      simpa [g] using hpos
+      simpa only [one_div, mem_ofPred_eq, sub_self, abs_zero, inv_pos, gt_iff_lt, g] using hpos
     obtain ⟨y, hyU, hyA⟩ := mem_closure_iff.1 hx U hUo hxU
     exact ⟨y, hyA, mem_iInter₂.1 hyU⟩
   let StepState : (n : ℕ) → Type u := fun n ↦ {f : Fin (n + 1) → X // ∀ i, f i ∈ A}

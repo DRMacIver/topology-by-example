@@ -97,7 +97,7 @@ def ofPlane (q : ℝ × ℝ) : Butterfly := ⟨(q.1, max q.2 0), le_max_right _ 
 
 /-- `ofPlane` is a right inverse of `toPlane` on the closed upper half-plane. -/
 theorem toPlane_ofPlane {q : ℝ × ℝ} (hq : 0 ≤ q.2) : toPlane (ofPlane q) = q := by
-  simp [toPlane, ofPlane, max_eq_left hq]
+  simp only [toPlane, ofPlane, max_eq_left hq, Prod.mk.eta]
 
 /-- `ofPlane` is a left inverse of `toPlane`. -/
 @[simp]
@@ -136,7 +136,8 @@ theorem isOpen_planeWings (x ε : ℝ) : IsOpen (planeWings x ε) :=
 
 /-- The centre `(x, 0)` is not in the bow-tie at `(x, 0)`. -/
 theorem axisPt_notMem_wings (x ε : ℝ) : axisPt x ∉ wings x ε := by
-  simp [wings]
+  simp only [wings, mem_ofPred_eq, toPlane_axisPt, sub_self, abs_zero, mul_zero, lt_self_iff_false,
+      and_false, not_false_eq_true]
 
 /-- A point of the bow-tie at `(x, 0)` has first coordinate different from `x`. -/
 theorem fst_ne_of_mem_wings {x ε : ℝ} {p : Butterfly} (hp : p ∈ wings x ε) :
@@ -323,7 +324,7 @@ theorem continuousAt_ofPlane {q : ℝ × ℝ} (hq : 0 < q.2) : ContinuousAt ofPl
   have h : (ofPlane q).toPlane.2 ≠ 0 := by rw [toPlane_ofPlane hq.le]; exact hq.ne'
   rw [ContinuousAt, nhds_of_ne_zero h, tendsto_comap_iff, toPlane_ofPlane hq.le]
   have hc : Continuous fun q : ℝ × ℝ ↦ (q.1, max q.2 0) := by fun_prop
-  simpa [Function.comp_def, toPlane, ofPlane, max_eq_left hq.le] using hc.tendsto q
+  simpa only [comp_def, toPlane, ofPlane, max_eq_left hq.le, Prod.mk.eta] using hc.tendsto q
 
 /-- `ofPlane` is continuous on the open upper half-plane. -/
 theorem continuousOn_ofPlane {V : Set (ℝ × ℝ)} (hV : ∀ q ∈ V, 0 < q.2) : ContinuousOn ofPlane V :=
@@ -338,8 +339,8 @@ theorem continuous_axisPt : Continuous axisPt := by
   rcases eq_or_ne a x with rfl | hax
   · exact mem_insert _ _
   · refine Or.inr ⟨?_, ?_⟩
-    · simpa [Real.dist_eq] using ha
-    · simpa using mul_pos hε (abs_pos.2 (sub_ne_zero.2 hax))
+    · simpa only [toPlane_axisPt, Metric.mem_ball, Real.dist_eq] using ha
+    · simpa only [toPlane_axisPt] using mul_pos hε (abs_pos.2 (sub_ne_zero.2 hax))
 
 /-! ### The open upper half-plane -/
 
@@ -480,7 +481,8 @@ instance regularSpace : RegularSpace Butterfly := by
       (closedBowTie_subset x hε).trans hεs⟩
     · refine mem_of_superset ((hasBasis_nhds_axisPt x).mem_of_mem (half_pos hε)) ?_
       rintro q (rfl | ⟨h1, h2⟩)
-      · simpa using (half_pos hε).le
+      · simpa only [preimage_ofPred_eq, mem_ofPred_eq, toPlane_axisPt, sub_self, abs_zero,
+          mul_zero, Std.le_refl, and_true] using (half_pos hε).le
       · exact ⟨h1.le, h2.le⟩
     · exact (isClosed_le (continuous_fst.sub continuous_const).abs continuous_const).inter
         (isClosed_le continuous_snd
@@ -501,11 +503,12 @@ instance regularSpace : RegularSpace Butterfly := by
 def arc (x a b t : ℝ) : Butterfly := ofPlane (x + t * (a - x), t ^ 2 * b)
 
 /-- The arc starts at `(x, 0)`. -/
-theorem arc_zero (x a b : ℝ) : arc x a b 0 = axisPt x := by simp [arc, axisPt]
+theorem arc_zero (x a b : ℝ) : arc x a b 0 = axisPt x := by simp only [arc, zero_mul, add_zero,
+    ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, axisPt]
 
 /-- The arc ends at `(a, b)`. -/
 theorem arc_one (x : ℝ) (p : Butterfly) : arc x p.toPlane.1 p.toPlane.2 1 = p := by
-  simp [arc]
+  simp only [arc, one_mul, add_sub_cancel, one_pow, Prod.mk.eta, ofPlane_toPlane]
 
 /-- The arc is continuous when it lies on the `x`-axis (`b = 0`) or leaves `(x, 0)` obliquely
 (`a ≠ x`). -/
@@ -514,13 +517,13 @@ theorem continuous_arc {x a b : ℝ} (hb : 0 ≤ b) (hab : b = 0 ∨ a ≠ x) :
   rcases hab with rfl | hax
   · have : arc x a 0 = fun t ↦ axisPt (x + t * (a - x)) := by
       ext t
-      simp [arc, axisPt]
+      simp only [arc, mul_zero, axisPt]
     rw [this]
     exact continuous_axisPt.comp (by fun_prop)
   rcases hb.eq_or_lt with rfl | hb
   · have : arc x a 0 = fun t ↦ axisPt (x + t * (a - x)) := by
       ext t
-      simp [arc, axisPt]
+      simp only [arc, mul_zero, axisPt]
     rw [this]
     exact continuous_axisPt.comp (by fun_prop)
   refine continuous_iff_continuousAt.2 fun t ↦ ?_
@@ -557,7 +560,7 @@ theorem arc_mem {x ε : ℝ} {p : Butterfly} (hp : p ∈ insert (axisPt x) (wing
   rcases hp with rfl | hp
   · left
     rw [toPlane_axisPt]
-    simp [arc, axisPt]
+    simp only [arc, sub_self, mul_zero, add_zero, axisPt]
   rcases ht0.eq_or_lt with rfl | ht
   · exact Or.inl (arc_zero _ _ _)
   right
@@ -579,7 +582,7 @@ theorem isPathConnected_insert_wings (x ε : ℝ) :
   refine ⟨axisPt x, mem_insert _ _, fun {p} hp ↦ ?_⟩
   have hab : p.toPlane.2 = 0 ∨ p.toPlane.1 ≠ x := by
     rcases hp with rfl | hp
-    · simp
+    · simp only [toPlane_axisPt, ne_eq, not_true_eq_false, or_false]
     · exact Or.inr fun h ↦ (fst_ne_of_mem_wings hp).ne' (by simp [h])
   let γ : Path (axisPt x) p :=
     { toFun := fun t ↦ arc x p.toPlane.1 p.toPlane.2 t
@@ -595,7 +598,7 @@ theorem isPathConnected_upper : IsPathConnected (ofPlane '' {q : ℝ × ℝ | 0 
     simp only [mem_ofPred_eq, Prod.snd_add, Prod.smul_snd, smul_eq_mul] at ha hb ⊢
     rcases hs.eq_or_lt with rfl | hs
     · simp only [zero_add] at hst
-      simp [hst, hb]
+      simp only [zero_mul, hst, one_mul, zero_add, hb]
     · positivity
   exact (hconv.isPathConnected ⟨(0, 1), by simp⟩).image' (continuousOn_ofPlane fun _ h ↦ h)
 
@@ -747,7 +750,7 @@ theorem isClosed_verticalRay (c : ℝ) :
     have key : ∀ ε, 0 < ε → (x = c ∨ ε ≤ |c - x|) →
         insert (axisPt x) (wings x ε) ⊆ {p : Butterfly | p.toPlane.1 = c ∧ 0 < p.toPlane.2}ᶜ := by
       rintro ε - hε q (rfl | ⟨h1, h2⟩) ⟨hq1, hq2⟩
-      · simp at hq2
+      · simp only [toPlane_axisPt, lt_self_iff_false] at hq2
       · rw [hq1] at h1 h2
         rcases hε with rfl | hε
         · simp only [sub_self, abs_zero, mul_zero] at h2

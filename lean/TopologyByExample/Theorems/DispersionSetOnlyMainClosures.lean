@@ -505,8 +505,8 @@ theorem continuumCube_not_hasCountableDispersionSet :
     (fun a t x ↦ if x = 0 then a else t)
     (fun a ↦ continuous_pi fun x ↦ by split_ifs; exacts [continuous_const, continuous_id]) ?_
   rintro ⟨a₁, t₁⟩ ⟨a₂, t₂⟩ h
-  have h0 : a₁ = a₂ := by simpa using congrFun h 0
-  have h1 : t₁ = t₂ := by simpa using congrFun h 1
+  have h0 : a₁ = a₂ := by simpa only [↓reduceIte] using congrFun h 0
+  have h1 : t₁ = t₂ := by simpa only [one_ne_zero, ↓reduceIte] using congrFun h 1
   exact Prod.ext h0 h1
 
 /-- The deleted diameter topology has no countable dispersion set. -/
@@ -563,7 +563,7 @@ theorem filippovDisk_not_hasCountableDispersionSet (hCH : continuum.{0} = aleph 
       rintro ⟨z, hz⟩
       rw [Metric.mem_sphere, dist_zero_right] at hz
       refine ⟨Complex.arg z, Subtype.ext ?_⟩
-      simpa [hz] using Complex.norm_mul_exp_arg_mul_I z
+      simpa only [hz, Complex.ofReal_one, one_mul] using Complex.norm_mul_exp_arg_mul_I z
     have hcont : Continuous (fun θ : ℝ ↦ (⟨Complex.exp (θ * Complex.I), by
         simp [Complex.norm_exp_ofReal_mul_I]⟩ :
         FilippovDiskConstructions.S1)) :=
@@ -581,12 +581,12 @@ theorem filippovDisk_not_hasCountableDispersionSet (hCH : continuum.{0} = aleph 
   rintro ⟨p₁, u₁⟩ ⟨p₂, u₂⟩ h
   have hp : (p₁ : ℂ) = p₂ := by
     have := congrArg (fun z ↦ (FilippovDiskConstructions.proj z : ℂ)) h
-    simpa [FilippovDiskConstructions.proj, FilippovDiskConstructions.liftOn] using this
+    simpa only [FilippovDiskConstructions.proj, FilippovDiskConstructions.liftOn] using this
   have hp' : p₁ = p₂ := Subtype.ext hp
   subst hp'
   have hu : u₁ = u₂ := by
     have := congrArg (fun z ↦ z.val.2 p₁) h
-    simpa [FilippovDiskConstructions.liftOn] using this
+    simpa only [FilippovDiskConstructions.liftOn, ↓reduceDIte] using this
   exact Prod.ext rfl hu
 
 /-- Eventually-zero real sequences have no countable dispersion set. -/
@@ -698,7 +698,8 @@ theorem radialMetric_not_hasCountableDispersionSet :
   let dir (θ : ι) : ℂ := Complex.exp (θ.val * Complex.I)
   have hcoll : ∀ θ : ι, RadialMetric.Coll (dir θ) ((2 : ℝ) * dir θ) := by
     intro θ
-    simp [RadialMetric.Coll]
+    simp only [RadialMetric.Coll, Complex.ofReal_ofNat, Complex.mul_im, Complex.re_ofNat,
+        Complex.im_ofNat, zero_mul, add_zero, Complex.mul_re, sub_zero]
     ring
   refine not_hasCountableDispersionSet_of_family_maps (ι := ι) (T := I)
     (fun θ t ↦ RadialMetric.toRad (RadialMetric.seg (dir θ) ((2 : ℝ) * dir θ) (t : ℝ)))
@@ -717,7 +718,7 @@ theorem radialMetric_not_hasCountableDispersionSet :
   have hnorm : ‖((1 + (t₁ : ℝ) : ℝ) : ℂ) * dir θ₁‖ = ‖((1 + (t₂ : ℝ) : ℝ) : ℂ) * dir θ₂‖ :=
     congrArg norm hv
   have hdir_norm : ∀ θ : ι, ‖dir θ‖ = 1 := fun θ ↦ by
-    simp [dir, Complex.norm_exp_ofReal_mul_I]
+    simp only [Complex.norm_exp_ofReal_mul_I, dir]
   rw [norm_mul, norm_mul, hdir_norm, hdir_norm, mul_one, mul_one,
     Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_pos (by linarith [t₁.property.1]), abs_of_pos (by linarith [t₂.property.1])] at hnorm
@@ -729,7 +730,7 @@ theorem radialMetric_not_hasCountableDispersionSet :
     mul_left_cancel₀ hpos hv
   have hcos : Real.cos θ₁.val = Real.cos θ₂.val := by
     have := congrArg Complex.re hexp
-    simpa [Complex.exp_ofReal_mul_I_re] using this
+    simpa only [Complex.exp_ofReal_mul_I_re] using this
   have hθ : θ₁ = θ₂ := by
     apply Subtype.ext
     exact Real.injOn_cos
@@ -775,7 +776,8 @@ theorem simplifiedArensSquare_not_hasCountableDispersionSet :
   rintro ⟨x₁, t₁⟩ ⟨x₂, t₂⟩ h
   have hv := congrArg SimplifiedArensSquare.toPlane h
   have hto : ∀ x t, (SimplifiedArensSquare.ofPlane (g x t)).toPlane = g x t := fun x t ↦ by
-    simp [SimplifiedArensSquare.ofPlane, SimplifiedArensSquare.toPlane, hg_mem x t]
+    simp only [SimplifiedArensSquare.toPlane, SimplifiedArensSquare.ofPlane, hg_mem x t,
+        ↓reduceDIte]
   rw [hto, hto] at hv
   have h1 : x₁ = x₂ := Subtype.ext (congrArg Prod.fst hv)
   have h2 : ((t₁ : ℝ) + 1) / 4 = ((t₂ : ℝ) + 1) / 4 := congrArg Prod.snd hv
@@ -844,7 +846,7 @@ theorem wheelWithoutHub_not_hasCountableDispersionSet :
     exact not_le_of_gt Cardinal.aleph0_lt_continuum
   let u (θ : ι) : ℂ := Complex.exp (θ.val * Complex.I)
   have hu_norm : ∀ θ : ι, ‖u θ‖ = 1 := fun θ ↦ by
-    simp [u, Complex.norm_exp_ofReal_mul_I]
+    simp only [Complex.norm_exp_ofReal_mul_I, u]
   let f (θ : ι) (t : I) : WheelWithoutHub :=
     ⟨(((t : ℝ) + 1) / 3 : ℝ) • u θ, by
       rw [norm_smul, hu_norm, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith [t.property.1])]
@@ -1023,7 +1025,8 @@ theorem bernsteinConnectedSet_not_hasCountableDispersionSet :
     have hh : 0 < r / 2 := half_pos hr
     obtain ⟨y, hy⟩ := (NormedSpace.sphere_nonempty (x := x) (r := r / 2)).mpr hh.le
     have hxy : x ≠ y := by
-      intro he; subst y; have : (0 : ℝ) = r / 2 := by simpa using hy
+      intro he; subst y; have : (0 : ℝ) = r / 2 := by simpa only [mem_sphere_iff_norm, sub_self,
+          norm_zero] using hy
       linarith
     have hnt : (Metric.closedBall x (r / 2)).Nontrivial :=
       ⟨x, Metric.mem_closedBall_self hh.le, y, Metric.sphere_subset_closedBall hy, hxy⟩
@@ -1173,8 +1176,8 @@ theorem bouquet_hasCountableDispersionSet {ι : Type*} [Countable ι] :
           push Not at hne
           exact h01 ⟨lt_of_le_of_ne h0 (Ne.symm hne.1), lt_of_le_of_ne h1 hne.2⟩
         rcases h0_or_1 with h0 | h1
-        · simp [toCircle, h0]
-        · simp [toCircle, h1, Circle.exp_two_pi]
+        · simp only [Circle.coe_one, h0, mul_zero, Circle.exp_zero, toCircle]
+        · simp only [Circle.coe_one, h1, mul_one, Circle.exp_two_pi, toCircle]
     rw [hcomp]
     exact Circle.exp.continuous.comp (continuous_const.mul continuous_subtypeVal)
   have htoCircle_inj : ∀ i, InjOn toCircle (Bouquet.openPetal i) := by
@@ -1187,7 +1190,10 @@ theorem bouquet_hasCountableDispersionSet {ι : Type*} [Countable ι] :
       obtain ⟨k, hk⟩ := h1
       refine ⟨k, ?_⟩
       have him := congrArg Complex.im hk
-      simp at him
+      simp only [Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.mul_im, Complex.mul_re,
+          Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, mul_zero,
+          sub_zero, zero_mul, add_zero, Complex.I_im, mul_one, Complex.I_re, Complex.add_im,
+          Complex.intCast_re, Complex.intCast_im, sub_self] at him
       linarith
     obtain ⟨k, hk⟩ := hsub
     have hpi : (2 : ℝ) * Real.pi ≠ 0 := by positivity [Real.pi_pos]
@@ -1279,7 +1285,7 @@ theorem countableStar_hasCountableDispersionSet :
           ext t
           simp only [mem_preimage, U, mem_ofPred_eq, CWStar.spoke]
           split_ifs with h0
-          · simp [h0]
+          · simp only [exists_const, h0, lt_self_iff_false]
           · constructor
             · rintro ⟨_, _⟩; exact lt_of_le_of_ne t.property.1 (Ne.symm h0)
             · intro _; exact ⟨_, rfl⟩
@@ -1310,7 +1316,7 @@ theorem countableStar_hasCountableDispersionSet :
           ext t
           simp only [mem_preimage, V, mem_ofPred_eq, CWStar.spoke]
           split_ifs with h0
-          · simp [h0]
+          · simp only [ne_eq, and_false, exists_const, h0, lt_self_iff_false]
           · constructor
             · intro _; exact lt_of_le_of_ne t.property.1 (Ne.symm h0)
             · intro _; exact ⟨j, _, hij, rfl⟩
@@ -1345,7 +1351,7 @@ theorem countableStar_hasCountableDispersionSet :
         ext t
         simp only [mem_preimage, CWStar.spoke, proj]
         split_ifs with h0
-        · simp [h0]
+        · simp only [h0]
         · rfl
       rw [hcomp]
       exact hW.preimage continuous_subtypeVal
@@ -1371,10 +1377,13 @@ theorem countableMetricHedgehog_hasCountableDispersionSet :
       fun p ↦ ⟨lp.single 1 p.1 (p.2.val : ℝ), by
         refine ⟨fun i ↦ ?_, fun i j hij ↦ ?_⟩
         · by_cases hi : i = p.1
-          · subst hi; simp [p.2.property.1.le, p.2.property.2]
-          · simp [lp.single_apply, hi]
+          · subst hi; simp only [lp.single_apply, Pi.single_eq_same, mem_Icc, p.2.property.1.le,
+              p.2.property.2, and_self]
+          · simp only [lp.single_apply, ne_eq, hi, not_false_eq_true, Pi.single_eq_of_ne, mem_Icc,
+              Std.le_refl, zero_le_one, and_self]
         · by_cases hi : i = p.1
-          · subst hi; right; simp [lp.single_apply, hij.symm]
+          · subst hi; right; simp only [lp.single_apply, ne_eq, hij.symm, not_false_eq_true,
+              Pi.single_eq_of_ne]
           · left; simp [lp.single_apply, hi]⟩
     have hsub : D ⊆ {⟨0, ⟨fun _ ↦ ⟨le_rfl, zero_le_one⟩, fun _ _ _ ↦ Or.inl rfl⟩⟩} ∪ range g := by
       intro x ⟨q, hq⟩
@@ -1399,7 +1408,7 @@ theorem countableMetricHedgehog_hasCountableDispersionSet :
         have hqpos : (0 : ℝ) < q := by linarith
         have hqle : (q : ℝ) ≤ 1 := by linarith [(x.property.1 i).2]
         refine ⟨(i, ⟨q, hqpos, hqle⟩), Subtype.ext ?_⟩
-        dsimp [g]
+        dsimp only [mem_ofPred_eq, ne_eq, g]
         rw [hx_eq, ← hnorm_eq, hq]
     exact ((countable_singleton _).union (countable_range g)).mono hsub
   refine ⟨D, hDc, ?_⟩
@@ -1479,8 +1488,8 @@ theorem tadpole_hasCountableDispersionSet : HasCountableDispersionSet Tadpole :=
             push Not at hne
             exact h01 ⟨lt_of_le_of_ne h0 (Ne.symm hne.1), lt_of_le_of_ne h1 hne.2⟩
           rcases h0_or_1 with h0 | h1
-          · simp [toCircle, h0]
-          · simp [toCircle, h1, Circle.exp_two_pi]
+          · simp only [Circle.coe_one, h0, mul_zero, Circle.exp_zero, toCircle]
+          · simp only [Circle.coe_one, h1, mul_one, Circle.exp_two_pi, toCircle]
       rw [hcomp]
       exact Circle.exp.continuous.comp (continuous_const.mul continuous_subtypeVal)
     · have hcomp : toCircle ∘ Tadpole.stem = fun _ : I ↦ (1 : Circle) := by
@@ -1530,7 +1539,7 @@ theorem tadpole_hasCountableDispersionSet : HasCountableDispersionSet Tadpole :=
         split_ifs with h0
         · rfl
         · have ht0 : t.val = 0 := le_antisymm (not_lt.mp h0) t.property.1
-          simp [stemCoord, ht0]
+          simp only [ht0, stemCoord]
       rw [hcomp]; exact continuous_subtypeVal
   let D : Set Tadpole :=
     {Tadpole.branch} ∪
@@ -1624,8 +1633,8 @@ theorem infiniteCage_hasCountableDispersionSet :
       (continuous_fst.comp (continuous_snd.comp continuous_subtypeVal)).continuousOn
     have hIcc : Icc (min y₁ y₂) (max y₁ y₂) ⊆ (fun z : InfiniteCage ↦ z.val.2.1) '' s := by
       rcases lt_or_gt_of_ne hne with hlt | hlt
-      · simpa [min_eq_left hlt.le, max_eq_right hlt.le] using hconn_y.Icc_subset hy₁ hy₂
-      · simpa [min_eq_right hlt.le, max_eq_left hlt.le] using hconn_y.Icc_subset hy₂ hy₁
+      · simpa only [min_eq_left hlt.le, max_eq_right hlt.le] using hconn_y.Icc_subset hy₁ hy₂
+      · simpa only [min_eq_right hlt.le, max_eq_left hlt.le] using hconn_y.Icc_subset hy₂ hy₁
     have hlt : min y₁ y₂ < max y₁ y₂ := lt_of_le_of_ne min_le_max (by
       intro heq
       rcases lt_or_gt_of_ne hne with h | h <;>
@@ -1665,8 +1674,8 @@ theorem infiniteCage_hasCountableDispersionSet :
       (continuous_fst.comp continuous_subtypeVal).continuousOn
     have hIcc : Icc (min x₁ x₂) (max x₁ x₂) ⊆ (fun z : InfiniteCage ↦ z.val.1) '' s := by
       rcases lt_or_gt_of_ne hne with hlt | hlt
-      · simpa [min_eq_left hlt.le, max_eq_right hlt.le] using hconn_x.Icc_subset hx₁ hx₂
-      · simpa [min_eq_right hlt.le, max_eq_left hlt.le] using hconn_x.Icc_subset hx₂ hx₁
+      · simpa only [min_eq_left hlt.le, max_eq_right hlt.le] using hconn_x.Icc_subset hx₁ hx₂
+      · simpa only [min_eq_right hlt.le, max_eq_left hlt.le] using hconn_x.Icc_subset hx₂ hx₁
     have hlt : min x₁ x₂ < max x₁ x₂ := lt_of_le_of_ne min_le_max (by
       intro heq
       rcases lt_or_gt_of_ne hne with h | h <;>
@@ -1740,7 +1749,7 @@ theorem nestedAngles_hasCountableDispersionSet :
     isTotallyDisconnected_compl_rat ?_ ?_
   · have heq : (fun p : NestedAngles ↦ p.val.1) ⁻¹' range ((↑) : ℚ → ℝ) =
         ⋃ q : ℚ, (fun p : NestedAngles ↦ p.val.1) ⁻¹' {(q : ℝ)} := by
-      ext p; simp [eq_comm]
+      ext p; simp only [mem_preimage, mem_range, eq_comm, mem_iUnion, mem_singleton_iff]
     rw [heq]
     exact countable_iUnion fun q ↦ hfib_countable q
   · intro x _ s hs hconn a ha b hb
@@ -1770,8 +1779,8 @@ theorem nestedRectangles_hasCountableDispersionSet :
       (continuous_snd.comp continuous_subtypeVal).continuousOn
     have hIcc : Icc (min y₁ y₂) (max y₁ y₂) ⊆ (fun z : NestedRectangles ↦ z.val.2) '' s := by
       rcases lt_or_gt_of_ne hne with hlt | hlt
-      · simpa [min_eq_left hlt.le, max_eq_right hlt.le] using hconn_y.Icc_subset hy₁ hy₂
-      · simpa [min_eq_right hlt.le, max_eq_left hlt.le] using hconn_y.Icc_subset hy₂ hy₁
+      · simpa only [min_eq_left hlt.le, max_eq_right hlt.le] using hconn_y.Icc_subset hy₁ hy₂
+      · simpa only [min_eq_right hlt.le, max_eq_left hlt.le] using hconn_y.Icc_subset hy₂ hy₁
     have hlt : min y₁ y₂ < max y₁ y₂ := lt_of_le_of_ne min_le_max (by
       intro heq
       rcases lt_or_gt_of_ne hne with h | h <;>
@@ -1818,8 +1827,8 @@ theorem nestedRectangles_hasCountableDispersionSet :
       (continuous_fst.comp continuous_subtypeVal).continuousOn
     have hIcc : Icc (min x₁ x₂) (max x₁ x₂) ⊆ (fun z : NestedRectangles ↦ z.val.1) '' s := by
       rcases lt_or_gt_of_ne hne with hlt | hlt
-      · simpa [min_eq_left hlt.le, max_eq_right hlt.le] using hconn_x.Icc_subset hx₁ hx₂
-      · simpa [min_eq_right hlt.le, max_eq_left hlt.le] using hconn_x.Icc_subset hx₂ hx₁
+      · simpa only [min_eq_left hlt.le, max_eq_right hlt.le] using hconn_x.Icc_subset hx₁ hx₂
+      · simpa only [min_eq_right hlt.le, max_eq_left hlt.le] using hconn_x.Icc_subset hx₂ hx₁
     have hlt : min x₁ x₂ < max x₁ x₂ := lt_of_le_of_ne min_le_max (by
       intro heq
       rcases lt_or_gt_of_ne hne with h | h <;>

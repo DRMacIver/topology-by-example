@@ -217,7 +217,7 @@ theorem slope_eq_of_isPreconnected {s : Set (ℝ × ℝ)} (hs : IsPreconnected s
     rw [closedInfiniteBroom_eq] at hr'
     obtain ⟨⟨t, a⟩, ⟨-, ha⟩, rfl⟩ := hr'
     have ht : t ≠ 0 := (hpos _ hr).ne'
-    simpa [spread, mul_div_cancel_left₀ _ ht] using ha
+    simpa only [spread, mul_div_cancel_left₀ _ ht] using ha
   have hcont : ContinuousOn (fun r : ℝ × ℝ ↦ r.2 / r.1) s :=
     continuous_snd.continuousOn.div continuous_fst.continuousOn fun r hr ↦ (hpos r hr).ne'
   exact CombSpace.countable_teeth.isTotallyDisconnected _ himg (hs.image _ hcont)
@@ -549,7 +549,8 @@ theorem mem_circle_iff {n : ℕ} {p : ℝ × ℝ} :
 
 /-- The origin lies on every circle. -/
 theorem zero_mem_circle (n : ℕ) : ((0 : ℝ), (0 : ℝ)) ∈ circle n := by
-  simp [circle]
+  simp only [circle, mem_ofPred_eq, zero_sub, even_two, Even.neg_pow, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, add_zero]
 
 /-- The origin lies on the earring. -/
 theorem zero_mem_earring : ((0 : ℝ), (0 : ℝ)) ∈ earring := mem_iUnion.2 ⟨0, zero_mem_circle 0⟩
@@ -575,7 +576,8 @@ theorem continuous_arc_uncurry (σ : ℝ) : Continuous fun q : ℝ × ℝ ↦ ar
   fun_prop
 
 /-- At abscissa `0` both half-circles are at the origin. -/
-theorem arc_zero (s σ : ℝ) : arc s σ 0 = (0, 0) := by simp [arc]
+theorem arc_zero (s σ : ℝ) : arc s σ 0 = (0, 0) := by simp only [arc, mul_zero, ne_eq,
+    OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_self, Real.sqrt_zero]
 
 /-- For `x ∈ [0, 2 r]` and `σ = ±1`, the point `arc r σ x` lies on the circle of radius `r`. -/
 theorem arc_mem_circle {n : ℕ} {σ x : ℝ} (hσ : σ = 1 ∨ σ = -1) (hx : x ∈ Icc 0 (2 * radius n)) :
@@ -591,9 +593,10 @@ theorem exists_arc {n : ℕ} {p : ℝ × ℝ} (hp : p ∈ circle n) :
   have h : 2 * radius n * p.1 - p.1 ^ 2 = p.2 ^ 2 := by rw [mem_circle_iff] at hp; linarith
   rcases le_total 0 p.2 with h2 | h2
   · refine ⟨1, Or.inl rfl, Prod.ext rfl ?_⟩
-    simp [arc, h, Real.sqrt_sq h2]
+    simp only [arc, h, Real.sqrt_sq h2, one_mul, Prod.mk.eta]
   · refine ⟨-1, Or.inr rfl, Prod.ext rfl ?_⟩
-    simp [arc, h, Real.sqrt_sq_eq_abs, abs_of_nonpos h2]
+    simp only [arc, h, Real.sqrt_sq_eq_abs, abs_of_nonpos h2, mul_neg, neg_mul, one_mul, neg_neg,
+        Prod.mk.eta]
 
 /-- A point of the `n`-th circle is joined to the origin, inside the part of the earring to the
 left of any line `x = δ` that the point lies to the left of, along a half of its circle. -/

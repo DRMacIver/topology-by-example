@@ -493,7 +493,7 @@ theorem good_stage (a : OmegaOne) : Good (ev (stage a)) := by
 theorem good_all : Good (ev allStages) := by
   have he : allStages = ⋃ a ∈ (univ : Set OmegaOne), stage a := by
     ext f
-    simp [allStages]
+    simp only [allStages, mem_iUnion, mem_univ, iUnion_true]
   rw [he]
   exact good_union univ (fun i _ ↦ good_stage i)
 
@@ -537,7 +537,7 @@ private theorem alternating (w : ℕ → Hilbert × I) (z : Hilbert × I)
     have heq : P.domRestrict f = fun y : P ↦ (⟨g y, hg y⟩ : I) := by
       ext y
       change (f y.val).val = g y
-      simp [f, y.property]
+      simp only [y.property, ↓reduceDIte, Subtype.coe_eta, f]
     rw [heq]
     exact g.continuous.subtype_mk _
   · have h : w (2*n+1) ∈ P := fun h ↦ hne _ (congrArg Prod.fst h)
@@ -625,7 +625,7 @@ private theorem observe (a : OmegaOne) (g : Test (Space (past a))) :
   have hv : Continuous v := read_cont _ _
   refine ⟨v, hv, fun x hx ↦ ?_⟩
   let S := range (point allStages)
-  have hd : Dense S := by simpa [S] using dense_point good_all dense_univ
+  have hd : Dense S := by simpa only [image_univ] using dense_point good_all dense_univ
   have : (𝓝[S] x).NeBot := mem_closure_iff_nhdsWithin_neBot.mp (hd x)
   have hh := (g.cont (view a x) (.inl hx)).comp ((view_cont a).continuousAt (x := x))
   apply tendsto_nhds_unique (hv.continuousAt.continuousWithinAt (s := S) (x := x))
@@ -1363,14 +1363,16 @@ theorem mem_of_separating {A : Type} [CommGroup A] [TopologicalSpace A]
       rw [hF]
       split_ifs with h
       · rw [Finset.prod_eq_single_of_mem none h]
-        · simp
+        · simp only [Pi.mulSingle_eq_same, ContinuousMonoidHom.id_toFun]
         · intro b _ hb
-          simp [hb]
+          simp only [ne_eq, hb, not_false_eq_true, Pi.mulSingle_eq_of_ne,
+              ContinuousMonoidHom.id_toFun, one_zpow]
       · rw [Finset.prod_eq_one]
-        · simp
+        · simp only [zpow_ofNat, pow_zero]
         · intro b hb
           have : b ≠ none := fun e => h (e ▸ hb)
-          simp [this]
+          simp only [ne_eq, this, not_false_eq_true, Pi.mulSingle_eq_of_ne,
+              ContinuousMonoidHom.id_toFun, one_zpow]
     exact ⟨_, ⟨ψ, hψ, key⟩, key⟩
   -- the exponent `1` occurs
   have h1 : (1 : ℤ) ∈ D := by
@@ -1379,16 +1381,16 @@ theorem mem_of_separating {A : Type} [CommGroup A] [TopologicalSpace A]
       obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp (hgen ⟨e, he⟩)
       refine ⟨k, ?_⟩
       have := congrArg Subtype.val hk
-      simpa [mul_comm] using this.symm
+      simpa only [mul_comm, AddSubgroupClass.coe_zsmul, Int.zsmul_eq_mul] using this.symm
     by_cases hd1 : d.natAbs = 1
     · rcases Int.natAbs_eq_iff.mp hd1 with h | h
-      · simpa [h] using hd
+      · simpa only [h, Nat.cast_one] using hd
       · have := D.neg_mem hd
-        simpa [h] using this
+        simpa only [h, Nat.cast_one, Int.reduceNeg, neg_neg] using this
     · let p : ℕ := if d = 0 then 2 else d.natAbs
       have hp1 : 1 < p := by
         by_cases h0 : d = 0
-        · simp [p, h0]
+        · simp only [h0, ↓reduceIte, Order.lt_two_iff, Std.le_refl, p]
         · simp only [p, h0, ite_false]
           have := Int.natAbs_pos.mpr h0
           omega
@@ -1396,7 +1398,7 @@ theorem mem_of_separating {A : Type} [CommGroup A] [TopologicalSpace A]
       have hζ : ζ ≠ 1 := circleRootGen_ne_one hp1
       have hζd : ζ ^ d = 1 := by
         by_cases h0 : d = 0
-        · simp [h0]
+        · simp only [h0, zpow_ofNat, pow_zero]
         · have hm : ζ ^ p = 1 := (mem_circleRoots).mp (circleRootGen_mem (by omega))
           simp only [p, h0, ite_false] at hm
           rcases Int.natAbs_eq d with h | h
@@ -1451,7 +1453,7 @@ theorem exists_closed_firstCountable_subgroup {A : Type} [CommGroup A] [Topologi
   obtain ⟨ρ, hρ⟩ := CharacterModule.exists_character_apply_ne_zero_of_ne_zero hne
   let M : Subgroup Γ :=
     { carrier := {χ | ρ (Additive.ofMul χ) = 0}
-      one_mem' := by simp
+      one_mem' := by simp only [mem_ofPred_eq, ofMul_one, map_zero]
       mul_mem' := by
         intro x y hx hy
         simp only [mem_ofPred_eq] at hx hy ⊢
@@ -1466,7 +1468,8 @@ theorem exists_closed_firstCountable_subgroup {A : Type} [CommGroup A] [Topologi
       mul_mem' := fun hx hy χ hχ => by rw [map_mul, hx χ hχ, hy χ hχ, one_mul]
       inv_mem' := fun hx χ hχ => by rw [map_inv, hx χ hχ, inv_one] }
   have hC : IsClosed (C : Set A) := by
-    have : (C : Set A) = ⋂ χ ∈ M, {x | χ x = 1} := by ext; simp [C]
+    have : (C : Set A) = ⋂ χ ∈ M, {x | χ x = 1} := by ext; simp only [Subgroup.coe_set_mk,
+        Submonoid.coe_set_mk, Subsemigroup.coe_set_mk, mem_ofPred_eq, mem_iInter, C]
     rw [this]
     exact isClosed_biInter fun χ _ => isClosed_eq χ.continuous continuous_const
   refine ⟨C, hC, ?_, ?_⟩

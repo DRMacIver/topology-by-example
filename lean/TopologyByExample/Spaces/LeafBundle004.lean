@@ -118,7 +118,8 @@ theorem isClosed_singleton_base (a : ℝ) : IsClosed ({base a} : Set Cocountable
   refine ⟨?_, fun _ _ ↦ Eventually.of_forall fun _ h ↦ by simp at h⟩
   have heq : {b : ℝ | base b ∉ ({base a} : Set CocountableColumnSpace)ᶜ} = {a} := by
     ext b
-    simp
+    simp only [mem_compl_iff, mem_singleton_iff, base.injEq, Decidable.not_not,
+        ofPred_eq_eq_singleton]
   rw [heq]
   exact countable_singleton a
 
@@ -152,7 +153,7 @@ theorem semiregularSpace : SemiregularSpace CocountableColumnSpace := by
       refine ⟨?_, fun b hb ↦ ?_⟩
       · have heq : {b : ℝ | base b ∉ W} = {b : ℝ | base b ∉ U} := by
           ext b
-          simp [W]
+          simp only [mem_ofPred_eq, and_true, W]
         rw [heq]
         exact hC
       · exact (htail b hb.1).mono fun n hn ↦ ⟨hn, hb.1⟩
@@ -187,7 +188,7 @@ private theorem isOpen_avoidSet {C : Set ℝ} (hC : C.Countable) : IsOpen (avoid
   refine ⟨?_, fun b hb ↦ Eventually.of_forall fun _ ↦ hb⟩
   have heq : {b : ℝ | base b ∉ avoidSet C} = C := by
     ext b
-    simp [avoidSet]
+    simp only [avoidSet, mem_ofPred_eq, not_not, ofPred_mem_eq]
   rw [heq]
   exact hC
 
@@ -213,7 +214,8 @@ private theorem isCompact_base_finite {s : Set CocountableColumnSpace} (hs : IsC
     refine ⟨?_, fun _ _ ↦ Eventually.of_forall fun _ ↦ trivial⟩
     have heq : {b : ℝ | base b ∉ U k} = A \ {f k} := by
       ext b
-      simp [U]
+      simp only [Set.mem_sdiff, mem_singleton_iff, not_and, Decidable.not_not, mem_ofPred_eq,
+          not_imp, U]
     rw [heq]
     exact hA.mono sdiff_subset
   have hcov : s ⊆ ⋃ k, U k := by
@@ -305,7 +307,7 @@ private theorem isCompact_outside_finite {s : Set CocountableColumnSpace} (hs : 
       exact absurd hbC hVi
     | some y =>
       refine ⟨some y, hi, ?_⟩
-      simpa [V] using hVi.symm
+      simpa only using hVi.symm
   exact (infinite_range_of_injective hg_inj) hfin
 
 /-- The cocountable column space has KC square. -/
@@ -322,7 +324,7 @@ theorem kcSquare : KCSquare CocountableColumnSpace := by
     refine ⟨?_, fun b hb ↦ ?_⟩
     · have heq : {b : ℝ | base b ∉ sᶜ} = {b : ℝ | base b ∈ s} := by
         ext b
-        simp
+        simp only [mem_compl_iff, not_not, mem_ofPred_eq]
       rw [heq]
       exact hFfin.countable
     · have hsub : {n : ℕ | col b n ∈ s} ⊆
@@ -526,13 +528,14 @@ theorem not_closedRetracts : ¬ ClosedRetracts CocountableColumnSpace := by
     cases x with
     | base b =>
       have hb0 : b ≠ 0 := hx
-      simp [f, hb0]
+      simp only [hb0, ↓reduceIte, id_eq, f]
     | col b n =>
       have hb0 : b ≠ 0 := hx
-      simp [f, hb0]
+      simp only [hb0, ↓reduceIte, id_eq, f]
   have hAclosed : IsClosed A := h.out A f hf_cont hf_mem hf_eqOn
   have hAcompl_open : IsOpen Aᶜ := hAclosed.isOpen_compl
-  have h0Acompl : base 0 ∈ Aᶜ := by simp [A]
+  have h0Acompl : base 0 ∈ Aᶜ := by simp only [ne_eq, mem_compl_iff, mem_ofPred_eq,
+      not_true_eq_false, not_false_eq_true, A]
   have hcnt := (isOpen_iff.mp hAcompl_open ⟨0, h0Acompl⟩).1
   have hnot : ({0} ∪ {b : ℝ | base b ∉ Aᶜ}) ≠ univ := by
     intro heq
@@ -591,7 +594,8 @@ instance : Infinite Space :=
 
 instance : TopologicalSpace Space where
   IsOpen U := IsOpen (Space.mk ⁻¹' U) ∧ (U.Nonempty → Uᶜ.Finite)
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [preimage_univ, isOpen_univ, univ_nonempty, compl_univ, finite_empty,
+      imp_self, and_self]
   isOpen_inter U V hu hv := by
     refine ⟨hu.1.inter hv.1, fun h ↦ ?_⟩
     rw [compl_inter]
@@ -672,7 +676,8 @@ private theorem constant_branch {Z : Type*} [TopologicalSpace Z] [PathConnectedS
     intro V hV
     have he : (fun z ↦ label (f z).val) ⁻¹' V = f ⁻¹' off V := by
       ext x
-      simp [off, hf]
+      simp only [mem_preimage, off, ne_eq, preimage_ofPred_eq, hf, not_false_eq_true, true_and,
+          mem_ofPred_eq]
     rw [he]
     exact (off_open hV).preimage f.continuous
   exact TotallyPathDisconnectedSpace.eq_of_joined _ _ ((PathConnectedSpace.joined z w).map hc)
@@ -824,7 +829,7 @@ instance : Nontrivial CofiniteWhiskers := ⟨root 0, isolated 0 0, by simp⟩
 
 instance : TopologicalSpace CofiniteWhiskers where
   IsOpen U := ∀ n, root n ∈ U → root ⁻¹' U ∈ cofinite ∧ isolated n ⁻¹' U ∈ cofinite
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [mem_univ, preimage_univ, univ_mem, and_self, imp_self, implies_true]
   isOpen_inter U V hu hv n hn :=
     ⟨inter_mem (hu n hn.1).1 (hv n hn.2).1, inter_mem (hu n hn.1).2 (hv n hn.2).2⟩
   isOpen_sUnion S hs n hn := by
@@ -852,7 +857,8 @@ instance : SemiHausdorffSpace CofiniteWhiskers where
       have ho : IsOpen U := by
         intro n h
         have hne : n ≠ j := h
-        simp [preimage, U, branch, hne]
+        simp only [preimage, branch, ne_eq, mem_ofPred_eq, mem_cofinite, compl_ne_eq_singleton,
+            finite_singleton, hne, not_false_eq_true, ofPred_true, univ_mem, and_self, U]
       refine ⟨_, isRegularOpen_interior_closure U,
         interior_maximal subset_closure ho
           (show root i ∈ U from fun he ↦ hn (congrArg root he)), ?_⟩
@@ -868,14 +874,15 @@ instance : SemiHausdorffSpace CofiniteWhiskers where
 
 private theorem compact_root (S : Set ℕ) : IsCompact (root '' S) := by
   rcases S.eq_empty_or_nonempty with rfl | ⟨n, hn⟩
-  · simp
+  · simp only [image_empty, finite_empty, Finite.isCompact]
   have ht : Tendsto root cofinite (𝓝 (root n)) := by
     intro U hu
     obtain ⟨V, hv, ho, hx⟩ := mem_nhds_iff.mp hu
     exact mem_of_superset (ho n hx).1 (preimage_mono hv)
   have hc := (ht.comp (Subtype.val_injective (p := (· ∈ S))).tendsto_cofinite
     ).isCompact_insert_range_of_cofinite
-  simpa [range_comp, insert_eq_of_mem (mem_image_of_mem root hn)] using hc
+  simpa only [range_comp, Subtype.range_coe_subtype, ofPred_mem_eq,
+      insert_eq_of_mem (mem_image_of_mem root hn)] using hc
 
 /-- Cofinite subsets of the core give a counterexample to well-filteredness. -/
 theorem not_wellFilteredSpace : ¬WellFilteredSpace CofiniteWhiskers := by
@@ -958,7 +965,7 @@ namespace TopologyByExample.LayerPsi
 def value (n : ℕ) : ℝ := (Nat.unpair n).2 / ((Nat.unpair n).1 + (1 : ℝ))
 
 private theorem pair_value (d k : ℕ) : value (Nat.pair d k) = k / (d + (1 : ℝ)) := by
-  simp [value]
+  simp only [value, Nat.unpair_pair]
 
 /-- Binary colourings which put opposite colours at the two ends of each finite row. -/
 def Colour := {f : ℕ → Bool // ∀ d, f (Nat.pair d 0) = true ∧
@@ -1019,7 +1026,8 @@ theorem track_exists (f : Colour) : Nonempty (Track f) := by
     have h := hs.add ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp
       (hd.comp hφ.tendsto_atTop))
     rw [add_zero] at h
-    exact h.congr fun n ↦ by simp [s, t, pair_value, add_div]
+    exact h.congr fun n ↦ by simp only [pair_value, Function.comp_apply, one_div, Nat.cast_add,
+        Nat.cast_one, add_div, s, t]
   exact ⟨φ, hφ, s ∘ φ, t ∘ φ, fun _ ↦ by simp [s, t, d],
     fun n ↦ by simpa [s, t] using hk (φ n), fun _ ↦ hc _, x, hs, ht⟩
 
@@ -1151,7 +1159,7 @@ theorem not_strong : ¬ StronglyZeroDimensionalSpace Space := by
   let f : Colour := ⟨fun n ↦ decide (nat n ∈ U), fun d ↦ by
     refine ⟨decide_eq_true (ha ?_), decide_eq_false (hb ?_)⟩
     · change value (Nat.pair d 0) = 0
-      simp [pair_value]
+      simp only [pair_value, CharP.cast_eq_zero, zero_div]
     change value (Nat.pair d (d + 1)) - 1 = 0
     rw [pair_value, Nat.cast_add, Nat.cast_one, div_self (by positivity), sub_self]⟩
   let p : family := ⟨points f, f, rfl⟩
@@ -1399,11 +1407,16 @@ theorem isOpen_colTail (N : ℕ) : IsOpen (colTail N) := by
     · cases h1
       refine ⟨?_, ?_⟩
       · have : {k | Space.colPriv m k ∉ colTail N} = ∅ := by
-          ext k; simp [colTail, colSet, hm']
-        simp [this]
+          ext k; simp only [colTail, ge_iff_le, colSet, mem_ofPred_eq, reduceCtorEq,
+              Space.colPriv.injEq, exists_and_left, ↓existsAndEq, and_true, exists_const, or_false,
+              false_or, exists_eq_right', hm', or_true, not_true_eq_false, ofPred_false,
+              mem_empty_iff_false]
+        simp only [this, finite_empty]
       · have : {n | Space.diag m n ∉ colTail N} = ∅ := by
-          ext n; simp [colTail, colSet, hm']
-        simp [this]
+          ext n; simp only [colTail, ge_iff_le, colSet, mem_ofPred_eq, reduceCtorEq, exists_const,
+              Space.diag.injEq, exists_and_left, ↓existsAndEq, and_true, false_or,
+              exists_eq_right', hm', or_true, not_true_eq_false, ofPred_false, mem_empty_iff_false]
+        simp only [this, finite_empty]
     · cases hk
     · cases hn
   · rcases hn with h | ⟨m', -, h1 | ⟨k, hk⟩ | ⟨n', hn'⟩⟩ <;> cases ‹_›
@@ -1417,11 +1430,16 @@ theorem isOpen_rowTail (N : ℕ) : IsOpen (rowTail N) := by
     · cases h1
       refine ⟨?_, ?_⟩
       · have : {k | Space.rowPriv n k ∉ rowTail N} = ∅ := by
-          ext k; simp [rowTail, rowSet, hn']
-        simp [this]
+          ext k; simp only [rowTail, ge_iff_le, rowSet, mem_ofPred_eq, reduceCtorEq,
+              Space.rowPriv.injEq, exists_and_left, ↓existsAndEq, and_true, exists_const, or_false,
+              false_or, exists_eq_right', hn', or_true, not_true_eq_false, ofPred_false,
+              mem_empty_iff_false]
+        simp only [this, finite_empty]
       · have : {m | Space.diag m n ∉ rowTail N} = ∅ := by
-          ext m; simp [rowTail, rowSet, hn']
-        simp [this]
+          ext m; simp only [rowTail, ge_iff_le, rowSet, mem_ofPred_eq, reduceCtorEq, exists_const,
+              Space.diag.injEq, exists_and_right, ↓existsAndEq, true_and, false_or,
+              exists_eq_right', hn', or_true, not_true_eq_false, ofPred_false, mem_empty_iff_false]
+        simp only [this, finite_empty]
     · cases hk
     · cases hm
   · rcases h with h | ⟨n', -, h1 | ⟨k, hk⟩ | ⟨m', hm'⟩⟩ <;> cases ‹_›
@@ -1841,7 +1859,8 @@ theorem not_weakHausdorffSpace : ¬ WeakHausdorffSpace Space := by
         exact ((Finset.finite_toSet (Finset.range N)).isCompact.image
           OnePoint.continuous_coe).isClosed
       have hVmem : (OnePoint.infty : OnePoint ℕ) ∈ V := by
-        simp [V]
+        simp only [Finset.coe_range, mem_compl_iff, mem_image, mem_Iio, OnePoint.coe_ne_infty,
+            and_false, exists_const, not_false_eq_true, V]
       filter_upwards [hVopen.mem_nhds hVmem] with y hy
       cases y with
       | infty => exact hUc
@@ -2035,7 +2054,7 @@ private def liftMap (n : ℕ) (f : Level n → J) (x : Space) : J :=
 
 private theorem atLevel (n : ℕ) (f : Level n → J) (x : Level n) :
     liftMap n f (inc n x) = f x := by
-  simp [liftMap, inc, Nat.leRecOn_self]
+  simp only [liftMap, inc, Std.le_refl, ↓reduceDIte, Nat.leRecOn_self]
 
 private theorem lift_cont (n : ℕ) (f : Level n → J) :
     ContinuousOn (liftMap n f) (tail n) := by

@@ -1034,7 +1034,7 @@ theorem exists_orderEmb_tailIndiscernible_ΓEMlocal (s₀ : LocalStage) (M : Typ
   refine ⟨N, ?_⟩
   intro u v hu hv hu_deep hv_deep
   -- Arity transport: `(c i).1 = n`.
-  have hnEq : (c i).1 = n := by simp [c, hi]
+  have hnEq : (c i).1 = n := by simp only [hi, c]
   let uC : Fin (c i).1 ↪o ℕ := hnEq ▸ OrderEmbedding.ofStrictMono u hu
   let vC : Fin (c i).1 ↪o ℕ := hnEq ▸ OrderEmbedding.ofStrictMono v hv
   have huCdeep : ∀ k, N ≤ uC k := by intro k; simp only [uC]; cases hnEq; exact hu_deep k
@@ -1087,14 +1087,14 @@ theorem IsLomega1omegaIndiscernibleOnTail.tailTemplateOfSeq_comp_truth_iff
       le_trans (le_trans (le_max_left _ _) (hu_deep k)) g.strictMono.le_apply
     have hreal : φ.Realize (Empty.elim : Empty → M) (a ∘ (⇑g ∘ u)) := by
       have hu' := hN' u hu_mono fun k => le_trans (le_max_right _ _) (hu_deep k)
-      simpa [Function.comp_assoc] using hu'
+      simpa only [Function.comp_assoc] using hu'
     exact (hN (⇑g ∘ u) hgu_mono hgu_deep).mpr hreal
   · intro htruth
     refine ⟨N, fun u hu_mono hu_deep => ?_⟩
     have hgu_mono : StrictMono (⇑g ∘ u) := g.strictMono.comp hu_mono
     have hgu_deep : ∀ k, N ≤ (⇑g ∘ u) k := fun k => le_trans (hu_deep k) g.strictMono.le_apply
     have hu' := (hN (⇑g ∘ u) hgu_mono hgu_deep).mp htruth
-    simpa [Function.comp_assoc] using hu'
+    simpa only [Function.comp_assoc] using hu'
 
 /-- Templates that agree on a family generate the same restricted template theory. Transports
 `templateTheoryOn` (hence `templateTheoryOfSeq`) across the subsequence agreement of the previous
@@ -2185,7 +2185,7 @@ theorem henkinConstsIn_mapLanguage {α : Type} {n : ℕ} (τ : (L''[[J]]).Bounde
   -- at its whnf'd sum type, so the equation is not type-correct at `implicit` transparency.
   obtain ⟨rfl, heq2⟩ := Sigma.mk.inj_iff.mp heq
   have heq3 : ((L''[[J]]).lhomWithConstants ℕ).onFunction f = Sum.inr m := eq_of_heq heq2
-  simp at heq3
+  simp only [lhomWithConstants_onFunction, reduceCtorEq] at heq3
 
 /-- The Henkin inclusion preserves the skeleton (`J`) constant support: the expansion `J`-constants
 of a lifted formula are exactly the `J`-constants of the original. -/
@@ -2999,7 +2999,8 @@ theorem craig_interpolation_relational_countable [L.IsRelational]
   have hroot : InsepAt (r₁.functionsIn ∩ r₂.functionsIn) (r₁.relationsIn ∩ r₂.relationsIn) ∅
       {BoundedFormulaω.mapLanguage g r₁} {(BoundedFormulaω.mapLanguage g r₂).not} := by
     rintro ⟨σ, hbf, hbr, hsupp, hΓσ, hΔσ⟩
-    have hsupp0 : sentenceJConsts (L' := L) (J := ℕ) σ ⊆ ∅ := by simpa using hsupp
+    have hsupp0 : sentenceJConsts (L' := L) (J := ℕ) σ ⊆ ∅ := by simpa only [Set.subset_empty_iff,
+        Finset.coe_empty] using hsupp
     have hΓmap : Theoryω.Entails (BoundedFormulaω.mapLanguage g '' {r₁}) σ := by
       rwa [Set.image_singleton]
     have hΔmap : Theoryω.Entails (BoundedFormulaω.mapLanguage g '' {r₂.not}) σ.not := by

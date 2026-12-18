@@ -473,7 +473,7 @@ private theorem coords {x : X} {i : L} (hx : pos x i ≠ 0) :
 
 private theorem full_arm (a : A) (h : ∀ i, loss a i < 1) (i : L) :
     Icc (0 : ℝ) (tip a i) ⊆ arm i ⁻¹' (pos '' pts a) := by
-  have hp (j : L) : 0 < tip a j := by simpa [loss] using h j
+  have hp (j : L) : 0 < tip a j := by simpa only [loss, sub_lt_self_iff] using h j
   obtain ⟨j, hj⟩ := exists_ne i
   obtain ⟨x, hx, hx'⟩ := (tip_max a j).1
   obtain ⟨y, hy, hy'⟩ := (tip_max a i).1
@@ -532,7 +532,7 @@ theorem limit_exists (d : V) (h : ∀ i, d i ∈ Icc (0 : ℝ) 1) :
     refine ⟨g 0 ⟨0, h0 0⟩, mem_iInter.mpr fun i => ⟨⟨0, h0 i⟩, ?_⟩⟩
     apply Subtype.ext
     change ((0 : ℝ), arm i 0) = (0, arm 0 0)
-    simp [arm]
+    simp only [arm, Pi.single_zero, Fin.isValue]
   have ne : K.Nonempty := hn.mono ((iInter_subset _ 0).trans (subset_iUnion _ 0))
   let a : A := ⟨⟨⟨K, isCompact_iUnion fun i => (hs i).1⟩, ne⟩,
     ne, isPreconnected_iUnion hn fun i => (hs i).2⟩
@@ -549,14 +549,14 @@ theorem limit_exists (d : V) (h : ∀ i, d i ∈ Icc (0 : ℝ) 1) :
         change arm j t i ≤ 1 - d i
         by_cases hij : i = j
         · subst j
-          simpa [arm] using t.property.2
+          simpa only [arm, Pi.single_eq_same] using t.property.2
         · rw [arm, Pi.single_eq_of_ne hij]
           exact hp i
       · let t : ↥(s i) := ⟨1 - d i, hp i, le_rfl⟩
         refine (tip_max a i).2 ⟨g i t, mem_iUnion.mpr ⟨i, t, rfl⟩, ?_⟩
         change arm i (1 - d i) i = 1 - d i
-        simp [arm]
-    simp [loss, he]
+        simp only [arm, Pi.single_eq_same]
+    simp only [loss, he, sub_sub_cancel]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0928
 
@@ -623,8 +623,9 @@ private theorem spoke_inter {i j : L} (h : i ≠ j) :
   ext v
   constructor
   · rintro ⟨⟨u, rfl⟩, t, e⟩
-    have h0 : (0 : ℝ) = u := by simpa [spoke, arm, h] using congrFun e i
-    simp [spoke, arm, ← h0]
+    have h0 : (0 : ℝ) = u := by simpa only [spoke, arm, ne_eq, h, not_false_eq_true,
+        Pi.single_eq_of_ne, Pi.single_eq_same] using congrFun e i
+    simp only [spoke, arm, ← h0, Pi.single_zero, mem_singleton_iff]
   · rintro rfl
     exact ⟨⟨0, by simp [spoke, arm]⟩, ⟨0, by simp [spoke, arm]⟩⟩
 

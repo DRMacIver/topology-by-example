@@ -237,7 +237,7 @@ private theorem exists_constant_split_left {G₁ Y₁ G₂ Y₂ : Type}
       exact (eo.symm.monotone (show ((eo (a₁, y)).1, (eo (b₁, y)).2) ≤
         ((eo (a₂, y)).1, (eo (b₂, y)).2) from ⟨h1.1, h2.2⟩)).1
     · intro g
-      simp [Φ]
+      simp only [Prod.mk.eta, Homeomorph.symm_apply_apply, Φ]
     · intro a b c d
       have hab : e (Φ y (a, b), y) = ((e (a, y)).1, (e (b, y)).2) := by
         rw [← hΦ_slice y a b, e.apply_symm_apply]
@@ -271,9 +271,9 @@ private theorem exists_constant_split_left {G₁ Y₁ G₂ Y₂ : Type}
   let A : Type := {g : G₁ // ∃ x : G₁, s (x, g₀) = g}
   let B : Type := {g : G₁ // ∃ x : G₁, s (g₀, x) = g}
   have hleft : ∀ x y : G₁, s (s (x, y), g₀) = s (x, g₀) := fun x y ↦ by
-    simpa [hs.2.1] using hs.2.2 x y g₀ g₀
+    simpa only [hs.2.1] using hs.2.2 x y g₀ g₀
   have hright : ∀ x y : G₁, s (g₀, s (x, y)) = s (g₀, y) := fun x y ↦ by
-    simpa [hs.2.1] using hs.2.2 g₀ g₀ x y
+    simpa only [hs.2.1] using hs.2.2 g₀ g₀ x y
   have hinv : ∀ x : G₁, s (s (x, g₀), s (g₀, x)) = x := fun x ↦
     (hs.2.2 x g₀ g₀ x).trans (hs.2.1 x)
   let oG₁ : G₁ ≃o A × B :=
@@ -295,7 +295,7 @@ private theorem exists_constant_split_left {G₁ Y₁ G₂ Y₂ : Type}
         · rintro ⟨h1, h2⟩
           have h3 : s (s (x, g₀), s (g₀, x)) ≤ s (s (y, g₀), s (g₀, y)) :=
             hs.1 (Prod.mk_le_mk.mpr ⟨h1, h2⟩)
-          simpa [hinv] using h3
+          simpa only [ge_iff_le, hinv] using h3
         · intro hxy
           exact ⟨hs.1 (Prod.mk_le_mk.mpr ⟨hxy, le_rfl⟩),
             hs.1 (Prod.mk_le_mk.mpr ⟨le_rfl, hxy⟩)⟩ }
@@ -357,7 +357,7 @@ private theorem exists_constant_split_left {G₁ Y₁ G₂ Y₂ : Type}
       obtain ⟨_, u, rfl⟩ := b
       exact hs.2.2 (s (x₁, g₀)) (s (g₀, u)) (s (x₂, g₀)) (s (g₀, u))
     rw [hval] at hstep
-    simpa using congrArg Prod.snd hstep
+    simpa only using congrArg Prod.snd hstep
 
 /-- A continuous family of bijections from `A` to a finite T₀ space `A'` indexed by a connected
 space `Y` is constant. -/
@@ -457,15 +457,15 @@ theorem topological_strict_refinement_connected {G₁ Y₁ G₂ Y₂ : Type}
       · calc (E.symm ((p₂.1.1, p₁.1.2), p₂.2)).1
             = (E.symm ((p₂.1.1, p₂.1.2), p₂.2)).1 := hEinv_c p₂.1.1 p₁.1.2 p₂.1.2 p₂.2
           _ = (E.symm p₂).1 := rfl
-          _ = (a₂, b₀) := by simp [p₂]
+          _ = (a₂, b₀) := by simp only [Homeomorph.symm_apply_apply, p₂]
       · calc (E.symm ((p₂.1.1, p₁.1.2), p₂.2)).2
             = (E.symm ((p₁.1.1, p₁.1.2), p₂.2)).2 := hEinv_a' p₂.1.1 p₁.1.1 p₁.1.2 p₂.2
           _ = (E.symm ((p₁.1.1, p₁.1.2), p₁.2)).2 := by rw [← hw]
           _ = (E.symm p₁).2 := rfl
-          _ = y := by simp [p₁]
+          _ = y := by simp only [Homeomorph.symm_apply_apply, p₁]
     have hEeq : ((p₂.1.1, p₁.1.2), p₂.2) = p₂ := by
       have := congrArg E hcheck
-      simpa [p₂] using this
+      simpa only [Homeomorph.apply_symm_apply] using this
     exact congrArg (fun q ↦ q.1.2) hEeq
   -- Symmetrically, the `B`-coordinate of `E.symm ((a', c), w)` depends only on `w`.
   have hB_indep : ∀ (a'₁ a'₂ : A') (c₁ c₂ : C) (w : Y₂),
@@ -480,15 +480,15 @@ theorem topological_strict_refinement_connected {G₁ Y₁ G₂ Y₂ : Type}
       · calc (E ((q₂.1.1, q₁.1.2), q₂.2)).1
             = (E ((q₂.1.1, q₂.1.2), q₂.2)).1 := hE_b q₂.1.1 q₁.1.2 q₂.1.2 q₂.2
           _ = (E q₂).1 := rfl
-          _ = (a'₂, c₀) := by simp [q₂]
+          _ = (a'₂, c₀) := by simp only [Homeomorph.apply_symm_apply, q₂]
       · calc (E ((q₂.1.1, q₁.1.2), q₂.2)).2
             = (E ((q₁.1.1, q₁.1.2), q₂.2)).2 := hE_a q₂.1.1 q₁.1.1 q₁.1.2 q₂.2
           _ = (E ((q₁.1.1, q₁.1.2), q₁.2)).2 := by rw [← hy]
           _ = (E q₁).2 := rfl
-          _ = w := by simp [q₁]
+          _ = w := by simp only [Homeomorph.apply_symm_apply, q₁]
     have hEeq : ((q₂.1.1, q₁.1.2), q₂.2) = q₂ := by
       have := congrArg E.symm hcheck
-      simpa [q₂] using this
+      simpa only [Homeomorph.symm_apply_apply] using this
     exact congrArg (fun q ↦ q.1.2) hEeq
   -- Define the extracted coordinate maps.
   let pC : Y₁ → C := fun y ↦ (E ((a₀, b₀), y)).1.2
@@ -528,7 +528,7 @@ theorem topological_strict_refinement_connected {G₁ Y₁ G₂ Y₂ : Type}
         = (E ((a₀, q.1.2), q.2)).2 := by rw [hb]
       _ = (E ((q.1.1, q.1.2), q.2)).2 := hE_a a₀ q.1.1 q.1.2 q.2
       _ = (E q).2 := rfl
-      _ = w := by simp [q]
+      _ = w := by simp only [Homeomorph.apply_symm_apply, q]
   -- Constancy of `a ↦ (E ((a, b₀), y)).1.1` as a map `Y₁ → (A → A')`.
   let fA' : Y₁ → (A → A') := fun y a ↦ (E ((a, b₀), y)).1.1
   have hfA'_bij : ∀ y : Y₁, Bijective (fA' y) := by
@@ -540,7 +540,7 @@ theorem topological_strict_refinement_connected {G₁ Y₁ G₂ Y₂ : Type}
       have hw : w = (E ((a, b₀), y)).2 := hE_a a₀ a b₀ y
       change (E.symm (((E ((a, b₀), y)).1.1, pC y), w)).1.1 = a
       rw [hc, hw]
-      simp
+      simp only [Prod.mk.eta, Homeomorph.symm_apply_apply]
     · let q := E.symm ((a', pC y), w)
       have hb : q.1.2 = b₀ := by
         calc q.1.2 = qB w := (hB_indep a'₀ a' c₀ (pC y) w).symm
@@ -552,7 +552,7 @@ theorem topological_strict_refinement_connected {G₁ Y₁ G₂ Y₂ : Type}
         ext <;> simp [inv, q, hb, hy]
       change (E ((inv a', b₀), y)).1.1 = a'
       rw [hq]
-      simp [q]
+      simp only [Homeomorph.apply_symm_apply, q]
   have hfA'_cont : Continuous fA' :=
     continuous_pi fun a ↦
       continuous_fst.comp (continuous_fst.comp
@@ -597,7 +597,8 @@ theorem topological_strict_refinement_connected {G₁ Y₁ G₂ Y₂ : Type}
           _ = α (hG₁ g).1 := congrFun (hfA'_const y) (hG₁ g).1
       · exact hC_indep (hG₁ g).1 a₀ (hG₁ g).2 b₀ y
     have hE2 : hG₂ (e (g, y)).1 = (E (hG₁ g, y)).1 := by
-      simp [E]
+      simp only [Homeomorph.trans_apply, Homeomorph.coe_prodCongr, Homeomorph.refl_apply,
+          Prod.map_apply, Homeomorph.symm_apply_apply, id_eq, Prod.map_fst, E]
     have h3 : (e (g, y)).1 = hG₂.symm (α (hG₁ g).1, pC y) := by
       rw [← hE1, ← hE2, hG₂.symm_apply_apply]
     exact h3
@@ -691,13 +692,13 @@ theorem dependsOnSingleFiniteFactor_iff_dependsOnFiniteFactor_of_connected (X : 
         rw [hV₂eq]
         have hfx := hfac₂ (e₁ x)
         simp only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply] at hfx
-        simp [hfx]
+        simp only [mem_preimage, mem_prod, hfx, mem_univ, and_true, Homeomorph.trans_apply]
       · obtain ⟨V₁, hV₁o, hV₁eq⟩ := hG₁ W hWT
         refine ⟨p₁ ⁻¹' V₁, hV₁o.preimage hp₁, ?_⟩
         ext x
         rw [hV₁eq]
         have hfx := hfac₁ (e₁ x)
-        simp [hfx]
+        simp only [mem_preimage, mem_prod, hfx, mem_univ, and_true, Homeomorph.trans_apply]
   · intro h U hUc hUo
     obtain ⟨G, _, _, _, Y, _, e, hG⟩ := h {U} (by simp [hUc, hUo])
     obtain ⟨V, hVo, hVeq⟩ := hG U (Finset.mem_singleton_self U)
@@ -830,7 +831,7 @@ theorem dependsOnSingleFiniteFactor_connectedComponent {X : Type} [TopologicalSp
   simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true]
   have hf : (eC z).1.val = (e z.val).1 := rfl
   rw [hf, hVeq]
-  simp
+  simp only [mem_preimage, mem_prod, mem_univ, and_true]
 
 /-- In any second-countable spectral space `X` satisfying `DependsOnSingleFiniteFactor` and
 `AllFactors`, every connected component of `X` is homeomorphic to `ConnectedBabelCube` and no
@@ -872,7 +873,8 @@ theorem connectedComponent_homeomorph_connectedBabelCube_of_single (X : Type) [T
     have hsurj : Surjective ((Prod.snd ∘ e) ∘ (Subtype.val : connectedComponent x → X)) :=
       fun y ↦ by
       have hm : e.symm (v₀, y) ∈ connectedComponent x := by
-        rw [hVeq]; simp [hv₀]
+        rw [hVeq]; simp only [mem_preimage, Homeomorph.apply_symm_apply, mem_prod, hv₀, mem_univ,
+            and_self]
       exact ⟨⟨e.symm (v₀, y), hm⟩, by simp⟩
     have : PreconnectedSpace (connectedComponent x) := hconnC.toPreconnectedSpace
     exact @ConnectedSpace.mk _ _
@@ -1110,7 +1112,7 @@ theorem connectedBabelCube_exists_fin_homeomorph_of_isCompact_isOpen
           exact h2 ▸ ha
       rw [hcompl]
       exact (Set.toFinite _).isClosed_biUnion fun a _ ↦ isClosed_connectedComponent
-    simpa using hcomp.isOpen_compl
+    simpa only [compl_compl] using hcomp.isOpen_compl
   let eFinTop : ConnectedComponents (A : Type) ≃ₜ Fin n := Homeomorph.ofDiscrete eFin
   let eSigmaProd : (Σ _ : ConnectedComponents (A : Type), ConnectedBabelCube) ≃ₜ
       ConnectedComponents (A : Type) × ConnectedBabelCube :=
@@ -1128,7 +1130,7 @@ theorem connectedBabelCube_exists_fin_homeomorph_of_isCompact_isOpen
             ⋃ c : ConnectedComponents (A : Type),
               ({c} : Set (ConnectedComponents (A : Type))) ×ˢ (Sigma.mk c ⁻¹' U) := by
           ext ⟨c, x⟩
-          simp
+          simp only [mem_preimage, mem_iUnion, mem_prod, mem_singleton_iff, exists_eq_left']
         rw [hpre]
         exact isOpen_iUnion fun c ↦ (isOpen_discrete _).prod (hU c) }
   let eAprod : A × ConnectedBabelCube ≃ₜ Fin n × ConnectedBabelCube :=
@@ -1180,10 +1182,10 @@ theorem connectedBabelCube_exists_disconnected_isCompact_isOpen :
   let x₂ : ConnectedBabelCube := fun k ↦ if h : k = jV then h ▸ eV .right else z k
   have hx₁ : x₁ ∈ U₁ := by
     change eV.symm (x₁ jV) = VPoset.left
-    simp [x₁]
+    simp only [dite_eq_ite, ↓reduceIte, Homeomorph.symm_apply_apply, x₁]
   have hx₂ : x₂ ∈ U₂ := by
     change eV.symm (x₂ jV) = VPoset.right
-    simp [x₂]
+    simp only [dite_eq_ite, ↓reduceIte, Homeomorph.symm_apply_apply, x₂]
   have hnotpre : ¬ IsPreconnected K := by
     intro hpre
     have hinter := hpre U₁ U₂ hU₁o hU₂o Subset.rfl ⟨x₁, Or.inl hx₁, hx₁⟩ ⟨x₂, Or.inr hx₂, hx₂⟩
@@ -1195,7 +1197,7 @@ theorem connectedBabelCube_exists_disconnected_isCompact_isOpen :
     rintro ⟨e⟩
     have hKconn : PreconnectedSpace K :=
       @PreconnectedSpace.mk _ _ <| by
-        simpa [e.symm.surjective.range_eq] using isPreconnected_range e.symm.continuous
+        simpa only [e.symm.surjective.range_eq] using isPreconnected_range e.symm.continuous
     exact hnotpre (isPreconnected_iff_preconnectedSpace.mpr hKconn)
   exact ⟨K, hKc, hKo, ⟨x₁, Or.inl hx₁⟩, hnotpre, hnothe⟩
 
@@ -1242,7 +1244,8 @@ private theorem exists_dense_and_nondense_compact_open_pi {ι : Type} (F : ι �
   have hU₁ne : U₁.Nonempty := ⟨Function.update z iS (eS c1), by simp [U₁, fS]⟩
   have hU₁proper : U₁ ≠ Set.univ := fun h ↦ by
     have hm : Function.update z iS (eS c0) ∈ U₁ := by rw [h]; trivial
-    have h01 : c0 = c1 := by simpa [U₁, fS] using hm
+    have h01 : c0 = c1 := by simpa only [mem_preimage, update_self, Homeomorph.symm_apply_apply,
+        mem_singleton_iff, U₁, fS] using hm
     exact hc01 h01
   have hU₁dense : Dense U₁ := by
     rw [dense_iff_inter_open]
@@ -1254,8 +1257,8 @@ private theorem exists_dense_and_nondense_compact_open_pi {ι : Type} (F : ι �
         simp only [y, Function.update_self]
         have hs : c1 ⤳ eS.symm (x i) :=
           Topology.IsUpperSet.specializes_iff_le.mpr (hc_le1 _)
-        simpa using eS.isInducing.specializes_iff.mpr hs
-      · simp [y, hi, specializes_rfl]
+        simpa only [Homeomorph.apply_symm_apply] using eS.isInducing.specializes_iff.mpr hs
+      · simp only [ne_eq, hi, not_false_eq_true, update_of_ne, specializes_rfl, y]
     exact ⟨y, hspec.mem_open hWo hxW, by simp [U₁, fS, y]⟩
   let fV : (∀ i, F i) → VPoset := fun x ↦ eV.symm (x iV)
   have hfV : Continuous fV := eV.symm.continuous.comp (continuous_apply iV)
@@ -1361,13 +1364,13 @@ private theorem exists_infinite_specializes_chain_normalForm {ι : Type} (F : ι
       simp only [f, dite_true]
       by_cases hm : k < m
       · have hn : k < n := lt_of_lt_of_le hm hmn
-        simp [hm, hn, specializes_rfl]
+        simp only [hn, ↓reduceIte, hm, specializes_rfl]
       · by_cases hn : k < n
         · simp only [hm, hn, ↓reduceIte]
           have hs : c1 ⤳ c0 :=
             Topology.IsUpperSet.specializes_iff_le.mpr (Fin.zero_le (1 : Fin 2))
           exact eS.isInducing.specializes_iff.mpr hs
-        · simp [hm, hn, specializes_rfl]
+        · simp only [hn, ↓reduceIte, hm, specializes_rfl]
     · simp [f, hi, specializes_rfl]
 
 /-- `ConnectedBabelCube` contains an infinite strictly ascending specialisation chain

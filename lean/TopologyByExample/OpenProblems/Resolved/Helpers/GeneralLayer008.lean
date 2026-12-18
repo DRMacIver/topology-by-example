@@ -88,7 +88,7 @@ theorem closed_matching_cover [T35Space X] [T35Space Y]
   intro y
   obtain ⟨k, S, ctrl, lab⟩ := forward H hH (G (zeroFn Y))
     (fun z ↦ congrArg (fun f : CpSpace Y ↦ f.val z) (hs (zeroFn Y))) y
-  have hz (x : X) : (rescale G k (zeroFn Y)).val x = 0 := by simp [rescale]
+  have hz (x : X) : (rescale G k (zeroFn Y)).val x = 0 := by simp only [rescale, sub_self, mul_zero]
   choose n T rev labels using fun x : S ↦
     forward (rescale G k) (continuous_rescale G hG k) (zeroFn Y) hz x.val
   let A : Set Y := ⋃ x : S, ↑(T x)
@@ -101,7 +101,7 @@ theorem closed_matching_cover [T35Space X] [T35Space Y]
       continuous_const.mul (continuous_const.sub (continuous_subtypeVal.comp hv))⟩
     have hg (z : Y) (zh : z ∈ A) : g.val z = 0 := by
       have h : v z = 1 := hA (by simpa only [compl_compl] using zh)
-      simp [g, h]
+      simp only [h, Icc.coe_one, sub_self, mul_zero, g]
     have bound := ctrl (G g) (fun x hx ↦ by
       let i : S := ⟨x, hx⟩
       have hb := rev i g (fun z hz ↦ by
@@ -113,7 +113,7 @@ theorem closed_matching_cover [T35Space X] [T35Space Y]
       rw [abs_mul, abs_of_pos (by positivity : 0 < (k : ℝ) + 2)] at hb
       rw [Real.dist_eq, lt_div_iff₀ (by positivity)]
       by_cases he : |(G g).val x - (G (zeroFn Y)).val x| = 0
-      · simp [he]
+      · simp only [he, zero_mul, zero_lt_one]
       · have hp := lt_of_le_of_ne (abs_nonneg _) (Ne.symm he)
         nlinarith)
     rw [hs g] at bound
@@ -364,7 +364,7 @@ variable {K : ι → Set X} (D : Strata K)
 
 /-- The union of each level is closed. -/
 theorem closed_level (m : ℕ) : IsClosed (⋃ P, D.d m P) := by
-  simpa using closed_union_of_discrete (D.discrete m) (D.closed m) univ
+  simpa only [mem_univ, iUnion_true] using closed_union_of_discrete (D.discrete m) (D.closed m) univ
 
 /-- On each level, membership in any fixed `K i` is locally constant. -/
 theorem local_subset {m : ℕ} {x : X} (hx : x ∈ ⋃ P, D.d m P) {i : ι} (hi : x ∈ K i) :
@@ -474,11 +474,11 @@ theorem finite_fibre_graphSet [CompactSpace Y] [T2Space Y] (h : CpSpace X ≃ₜ
   set g : CpSpace Y := ⟨fun z => (h (cpZero X)).val z + φ z,
     (h (cpZero X)).property.add φ.continuous⟩
   have hg : g ∈ h '' U := hsub g fun z hz => by
-    simpa [g, hφ0 hz] using mem_of_mem_nhds (ht z)
+    simpa only [hφ0 hz, Pi.zero_apply, add_zero, g] using mem_of_mem_nhds (ht z)
   obtain ⟨f, hfU, hfg⟩ := hg
   have hle := hy f hfU
   rw [hfg] at hle
-  simp [g, hφ1 (mem_singleton y)] at hle
+  simp only [hφ1 (mem_singleton y), Pi.one_apply, add_sub_cancel_left, abs_one, one_div, g] at hle
   norm_num at hle
 
 /-- The projections of the sets `G n m` cover `Y`: continuity of `h`. -/
@@ -800,8 +800,10 @@ def tau (j k : ℕ) : Prop :=
 theorem isTournament_tau : IsTournament tau := by
   intro j k hjk
   rcases lt_or_gt_of_ne hjk with h | h
-  · simp [tau, h, h.not_gt]
-  · simp [tau, h, h.not_gt]
+  · simp only [tau, h, Nat.mem_bitIndices, true_and, h.not_gt, Bool.not_eq_true, false_and,
+      or_false, false_or, Bool.not_eq_false]
+  · simp only [tau, h.not_gt, Nat.mem_bitIndices, false_and, h, Bool.not_eq_true, true_and,
+      false_or, or_false]
 
 /-- `T` is universal on `M`: the extension property of the random tournament, inside `M`. -/
 def Univ (T : ℕ → ℕ → Prop) (M : Set ℕ) : Prop :=
@@ -1434,7 +1436,7 @@ theorem solenoid_ne_bot : solenoid ≠ ⊥ := by
 /-- An element of the solenoid has its `j`-th coordinate killed by `2 ^ (j + 1)`. -/
 theorem pow_nsmul_eq_zero_of_mem_solenoid {x : ℕ → Circ} (hx : x ∈ solenoid) :
     ∀ j, 2 ^ (j + 1) • x j = 0
-  | 0 => by simpa using hx.1
+  | 0 => by simpa only [zero_add, pow_one] using hx.1
   | j + 1 => by
     rw [pow_succ', mul_nsmul, hx.2 j]
     exact pow_nsmul_eq_zero_of_mem_solenoid hx j
@@ -1552,7 +1554,7 @@ theorem vert_mem_U {n : ℕ} {x z : ℕ → α} (hz : Z x + 1 = Z z) (ha : Agree
 theorem Z_of_mem_U {n : ℕ} {x : ℕ → α} {q : (ℕ → α) × (ℕ → α)} (hq : q ∈ U Z n x) :
     Z x - 1 ≤ Z q.1 ∧ Z q.1 ≤ Z x ∧ Z x ≤ Z q.2 ∧ Z q.2 ≤ Z x + 1 := by
   rcases hq with rfl | ⟨h1, h2, -⟩ | ⟨h1, h2, -⟩
-  · simp
+  · simp only [tsub_le_iff_right, le_add_iff_nonneg_right, zero_le_one, Std.le_refl, and_self]
   · rw [h1]; omega
   · rw [h1]; omega
 
@@ -1588,11 +1590,11 @@ def Umc (n : ℕ) : Set ((ℕ → α) × (ℕ → α)) := {q | ∃ x, Z x < -(n 
 variable {Z}
 
 /-- The basic neighbourhoods of a diagonal point. -/
-theorem Bc_diag (n : ℕ) (x : ℕ → α) : Bc Z n (x, x) = U Z n x := by simp [Bc]
+theorem Bc_diag (n : ℕ) (x : ℕ → α) : Bc Z n (x, x) = U Z n x := by simp only [Bc, ↓reduceIte]
 
 /-- Off-diagonal points are isolated. -/
 theorem Bc_off {n : ℕ} {q : (ℕ → α) × (ℕ → α)} (h : q.1 ≠ q.2) : Bc Z n q = {q} := by
-  simp [Bc, h]
+  simp only [Bc, h, ↓reduceIte]
 
 /-- A diagonal point of `U n x` is `(x, x)`. -/
 theorem eq_of_mem_U_diag {n : ℕ} {x : ℕ → α} {t : (ℕ → α) × (ℕ → α)} (ht : t ∈ U Z n x)
@@ -1638,7 +1640,7 @@ noncomputable def nd : NbhdData ((ℕ → α) × (ℕ → α)) where
     by_cases hs : s.1 = s.2
     · simp only [Bc, hs, ite_true]
       exact U_anti h _
-    · simp [Bc, hs]
+    · simp only [Bc, hs, ↓reduceIte, Std.le_refl]
   B_open := fun n s t ht => ⟨n, Bc_of_mem ht⟩
   B_reg := fun s n => by
     refine ⟨n, fun t ht => ?_⟩

@@ -76,11 +76,11 @@ def hom (a b : ℤ) (hab : a + 1 = b) (ρ : D.X a ⟶ D.X b) (i j : ℤ)
 variable {a b : ℤ} {hab : a + 1 = b} {ρ : D.X a ⟶ D.X b}
 
 lemma hom_self (h : (ComplexShape.down ℤ).Rel b a) : hom a b hab ρ a b h = ρ := by
-  simp [hom]
+  simp only [hom, ↓reduceDIte, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 lemma hom_ne {i j : ℤ} (h : (ComplexShape.down ℤ).Rel j i) (hi : i ≠ a) :
     hom a b hab ρ i j h = 0 := by
-  simp [hom, hi]
+  simp only [hom, hi, ↓reduceDIte]
 
 variable (hab ρ) in
 /-- The null-homotopic map `N = d ρ + ρ d`. -/
@@ -246,7 +246,8 @@ lemma bdW₀_kar (r r' : ℤ) : (dualHom J N X.p).f r ≫ (X.bdW₀ e).hom r r' 
   have h₁ (i : ℤ) : X.p.f i ≫ X.p.f i = X.p.f i := idem_f X.p_idem i
   have h₂ : J.star (X.p.f (N - r)) ≫ J.star (X.p.f (N - r)) = J.star (X.p.f (N - r)) := by
     rw [← J.star_comp, h₁]
-  simp [bdW₀, h₁, reassoc_of% h₂]
+  simp only [dualComplex_X, dualHom_f, bdW₀, karHomotopy_hom, homotopyCongr_hom, assoc, h₁,
+      reassoc_of% h₂]
 
 /-- The symmetrized Kar homotopy `W : (gf) φ (gf)^* ≃ φ` on the boundary. -/
 def bdW : Homotopy (dualHom J N (e.f ≫ e.g) ≫ X.φ ≫ e.f ≫ e.g) X.φ :=
@@ -287,7 +288,7 @@ variable [HasFiniteBiproducts V]
 lemma isKarEquiv_transportBd (hp' : p' ≫ p' = p') (hj : p' ≫ (e.g ≫ X.j) ≫ X.pD = e.g ≫ X.j) :
     IsKarEquiv (dualHom J (N + 1) (coneMap p' X.pD (comm_of_kar hp' X.pD_idem hj))) X.pD
       (relDuality (X.transportBdδφ e)) := by
-  have hc : e.g ≫ X.j = (e.g ≫ X.j) ≫ X.pD := by simp
+  have hc : e.g ≫ X.j = (e.g ≫ X.j) ≫ X.pD := by simp only [assoc, j_comp_pD]
   have hC := isKarEquiv_coneMap hp' X.pD_idem X.p_idem X.pD_idem hj X.j_kar e.g_kar
     (by simp) hc e.symm.isKarEquiv (KarHtpyEquiv.refl X.pD_idem).isKarEquiv
   have hl (r r' : ℤ) : (dualHom J N X.pD).f r ≫ (X.transportBdδφ e).hom r r' =
@@ -300,7 +301,11 @@ lemma isKarEquiv_transportBd (hp' : p' ≫ p' = p') (hj : p' ≫ (e.g ≫ X.j) �
   have hid : dualHom J (N + 1) (coneMap _ _ hc) ≫ relDuality (X.transportBdδφ e) =
       relDuality (X.transportBdδφ₀ e) := by
     ext r
-    simp [star_coneMap_f hc _ _ (down_rel_sub N r), star_comp_relTop _ hl]
+    simp only [dualComplex_X, homotopyCofiber_X, comp_f, dualHom_f,
+        star_coneMap_f hc _ _ (down_rel_sub N r), relDuality_f, assoc, comp_add, add_comp,
+        cone.star_fstX_inrX_assoc, zero_comp, comp_zero, cone.star_sndX_inrX_assoc,
+        star_comp_relTop _ hl, zero_add, Linear.comp_units_smul, cone.star_fstX_inlX_assoc,
+        cone.star_sndX_inlX_assoc, add_zero, dualHom_comp, add_left_inj]
     rfl
   have hΨ := X.poincare.of_homotopy (homotopyCongr (transportRelDualityHomotopy (X.bdW e)
     (X.transportBdδφ₀ e) X.δφ fun _ _ ↦ rfl).symm rfl hid.symm)
@@ -323,7 +328,7 @@ def transportBd (hp' : p' ≫ p' = p') (hs : SupportedIn p' 0 N) : SymPair J N w
   pD_idem := X.pD_idem
   support := X.support
   j := e.g ≫ X.j
-  j_kar := by simp
+  j_kar := by simp only [bdTransport_C, bdTransport_p, assoc, j_comp_pD, KarHtpyEquiv.pg_assoc]
   δφ := X.transportBdδφ e
   δφ_kar := X.transportBdδφ_kar e
   symm := X.isSymmHomotopy_transportBdδφ e
@@ -355,11 +360,13 @@ def rawBoundaryPair (h : SupportedIn X.p 0 (N + 1)) : RawPair J N where
   j := X.bdJ
   j_kar := X.bdJ_kar
   δφ := X.bdRel
-  δφ_kar r r' := by simp [bdRel, Homotopy.ofEq]
+  δφ_kar r r' := by simp only [dualComplex_X, dualHom_f, StrictInvolution.star_star, bdRel,
+      Homotopy.ofEq, Pi.zero_apply, zero_comp, comp_zero]
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     funext r r'
-    simp [bdRel, Homotopy.ofEq, transposeHomFamily]
+    simp only [dualComplex_X, transposeHomFamily, bdRel, Homotopy.ofEq, Pi.zero_apply,
+        StrictInvolution.star_zero, bidual_hom_f, Linear.comp_units_smul, zero_comp, smul_zero]
   poincare := X.isKarEquiv_relDuality
 
 variable [Linear ℚ V] [HasFiniteBiproducts V]
@@ -442,7 +449,8 @@ def preimH (g : (Φ.mapHomologicalComplex _).obj X ⟶ (Φ.mapHomologicalComplex
 @[simp]
 lemma map_preimH (g : (Φ.mapHomologicalComplex _).obj X ⟶ (Φ.mapHomologicalComplex _).obj Y) :
     (Φ.mapHomologicalComplex _).map (preimH hΦ g) = g := by
-  ext n; simp
+  ext n; simp only [Functor.mapHomologicalComplex_obj_X, Functor.mapHomologicalComplex_map_f,
+      preimH_f, Functor.FullyFaithful.map_preimage]
 
 include hΦ in
 lemma mapH_injective {f f' : X ⟶ Y}
@@ -480,13 +488,13 @@ variable (X : ChainComplex V ℤ) (e : X ⟶ X)
 lemma mapH_dualHom_comp_hom :
     Ψ.mapH (dualHom J N e) ≫ (Ψ.mapDualIso N X).hom =
       (Ψ.mapDualIso N X).hom ≫ dualHom J' N (Ψ.mapH e) := by
-  rw [Ψ.dualHom_mapH]; simp
+  rw [Ψ.dualHom_mapH]; simp only [Iso.hom_inv_id_assoc]
 
 @[reassoc]
 lemma inv_comp_mapH_dualHom :
     (Ψ.mapDualIso N X).inv ≫ Ψ.mapH (dualHom J N e) =
       dualHom J' N (Ψ.mapH e) ≫ (Ψ.mapDualIso N X).inv := by
-  rw [Ψ.dualHom_mapH]; simp
+  rw [Ψ.dualHom_mapH]; simp only [assoc, Iso.hom_inv_id, comp_id]
 
 variable {X} (φ : dualComplex J' N (Ψ.mapC X) ⟶ Ψ.mapC X)
 
@@ -520,9 +528,9 @@ def preimPoincare (he : e ≫ e = e) (hs : SupportedIn e 0 N)
         (Ψ.mapDualIso N X).hom) ?_ ?_)⟩⟩
     · simp only [Functor.map_comp, map_preimH, assoc, inv_comp_mapH_dualHom]
       rw [← assoc (Ψ.mapH e), ← assoc (Ψ.mapH e ≫ ψ), assoc (Ψ.mapH e), hψ]
-    · simp
-    · simp
-    · rw [Ψ.dualHom_mapH]; simp
+    · simp only [Functor.map_comp, map_preimH, assoc, Iso.inv_hom_id_assoc]
+    · simp only [assoc, Functor.map_comp, map_preimH]
+    · rw [Ψ.dualHom_mapH]; simp only [assoc, Iso.hom_inv_id, comp_id, Iso.hom_inv_id_assoc]
 
 lemma map_preimPoincare_φ (he : e ≫ e = e) (hs : SupportedIn e 0 N)
     (hkar : dualHom J' N (Ψ.mapH e) ≫ φ ≫ Ψ.mapH e = φ) (hsymm : IsStrictSymm J' N φ)
@@ -556,12 +564,14 @@ def mapConeInv : cone ((Φ.mapHomologicalComplex _).map j) ⟶
 lemma inlX_mapConeInv (i k : ℤ) (hk : (ComplexShape.down ℤ).Rel i k) :
     inlX ((Φ.mapHomologicalComplex _).map j) k i hk ≫ (mapConeInv Φ j).f i =
       Φ.map (inlX j k i hk) := by
-  simp [mapConeInv, homotopyCongr, inrCompHomotopy_hom _ _ _ _ hk]
+  simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, mapConeInv, homotopyCongr,
+      inlX_desc_f, Functor.mapHomotopy_hom, inrCompHomotopy_hom _ _ _ _ hk]
 
 @[reassoc (attr := simp)]
 lemma inrX_mapConeInv (i : ℤ) :
     inrX ((Φ.mapHomologicalComplex _).map j) i ≫ (mapConeInv Φ j).f i = Φ.map (inrX j i) := by
-  simp [mapConeInv]
+  simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, mapConeInv, inrX_desc_f,
+      Functor.mapHomologicalComplex_map_f, inr_f]
 
 /-- The inverse components of `mapConeInv`. -/
 def mapConeX (i : ℤ) : Φ.obj ((cone j).X i) ⟶ (cone ((Φ.mapHomologicalComplex _).map j)).X i :=
@@ -641,7 +651,7 @@ def compressC : ChainComplex V ℤ where
   d_comp_d' i j k _ _ := by
     simp only [assoc]
     rw [← p.comm_assoc]
-    simp
+    simp only [d_comp_d, comp_zero]
 
 /-- `p d` vanishes unless both degrees lie in the support of `p`. -/
 lemma p_f_comp_d_eq_zero {p : D ⟶ D} {lo hi : ℤ} (hs : SupportedIn p lo hi) {i j : ℤ}
@@ -688,14 +698,16 @@ def fromCompress : compressC p ⟶ D where
   comm' i j _ := by simp only [compressC_d, assoc, ← p.comm, idem_f_assoc hp]
 
 @[reassoc (attr := simp)]
-lemma p_comp_toCompress : p ≫ toCompress hp = toCompress hp := by ext n; simp [idem_f hp]
+lemma p_comp_toCompress : p ≫ toCompress hp = toCompress hp := by ext n; simp only [compressC_X,
+    comp_f, toCompress_f, idem_f hp]
 
 @[reassoc (attr := simp)]
-lemma fromCompress_comp_p : fromCompress hp ≫ p = fromCompress hp := by ext n; simp [idem_f hp]
+lemma fromCompress_comp_p : fromCompress hp ≫ p = fromCompress hp := by ext n; simp only [
+    compressC_X, comp_f, fromCompress_f, idem_f hp]
 
 @[reassoc (attr := simp)]
 lemma toCompress_comp_fromCompress : toCompress hp ≫ fromCompress hp = p := by
-  ext n; simp [idem_f hp]
+  ext n; simp only [comp_f, compressC_X, toCompress_f, fromCompress_f, idem_f hp]
 
 end Compress
 
@@ -740,7 +752,7 @@ theorem contractibleMod_of_homotopy {D : ChainComplex A ℤ} {p : D ⟶ D} (hp :
       rw [h₂, Functor.map_add, Functor.map_comp, Functor.map_comp, map_liftQuotHom,
         map_liftQuotHom]
       exact h₁
-    simpa [e₀] using (F.proj_map_eq_iff _ _).mp key
+    simpa only [sub_f_apply, e₀] using (F.proj_map_eq_iff _ _).mp key
   refine ⟨p ≫ e₀ ≫ p, by simp only [assoc, hp, reassoc_of% hp], fun r ↦ ?_,
     ⟨homotopyCongr ((H₀.compRight p).compLeft p) rfl (by simp [hp])⟩⟩
   rw [comp_f, comp_f, ← assoc]
@@ -788,7 +800,8 @@ theorem exists_domination {D : ChainComplex A ℤ} {p : D ⟶ D} (hp : p ≫ p =
   obtain ⟨c, hc⟩ := F.exists_cascade_absorb hi
     (fun i j h ↦ by simp [hs i (Or.inr h)]) ec (fun r ↦ by rw [hec]; exact heU r)
   have hK : ∀ i j, ¬ (lo ≤ i ∧ i ≤ hi ∧ lo ≤ j ∧ j ≤ hi) → c.ePart.d i j = 0 :=
-    fun i j h ↦ by simp [p_f_comp_d_eq_zero hs h]
+    fun i j h ↦ by simp only [Cascade.ePart_X, compressC_X, compressC_d, p_f_comp_d_eq_zero hs h,
+        zero_comp, comp_zero]
   let q := degIndicator c.ePart lo hi hK
   have hq : q ≫ q = q := degIndicator_idem _ _ _ _
   have hfq : c.factor ec hc ≫ q = c.factor ec hc := by
@@ -801,7 +814,7 @@ theorem exists_domination {D : ChainComplex A ℤ} {p : D ⟶ D} (hp : p ≫ p =
   have hir : (toCompress hp ≫ c.factor ec hc) ≫ q ≫ c.ι ≫ fromCompress hp = e := by
     simp only [assoc]
     rw [reassoc_of% hfq, Cascade.factor_ι_assoc]
-    simp [ec, he]
+    simp only [assoc, toCompress_comp_fromCompress, toCompress_comp_fromCompress_assoc, he, ec]
   exact ⟨{ K := c.ePart
            mem := c.ePart_mem
            q := q
@@ -918,7 +931,7 @@ theorem _root_.HSFormal.LTheory.SymPoincare.exists_sub (P : SymPoincare A.inv N)
       (SymPoincare.HomotopyIsometry.ofIso (Iso.refl _)
         ((Category.id_comp _).trans (Category.comp_id _).symm) ?_)⟩⟩
   rw [FFLift.map_preimPoincare_φ]
-  simp [P']
+  simp only [SymPoincare.transport_φ, SymPoincare.map_C, SymPoincare.transport_C, Iso.refl_hom, P']
   erw [dualHom_id, Category.id_comp, Category.comp_id]
 
 /-! ### Boundaries: cones of equivalences modulo `U` -/
@@ -957,9 +970,10 @@ lemma isKarEquiv_mapH_of_isPoincare {C : ChainComplex A ℤ} {p : C ⟶ C}
   have h' := (isPoincare_iff.mp h).conjIso (F.projI.mapDualIso N C).symm
   have e₁ : (F.projI.mapDualIso N C).symm.inv ≫ dualHom F.quot.inv N (F.projI.mapH p) ≫
       (F.projI.mapDualIso N C).symm.hom = F.projI.mapH (dualHom A.inv N p) := by
-    rw [F.projI.dualHom_mapH]; simp
+    rw [F.projI.dualHom_mapH]; simp only [Iso.symm_inv, Iso.symm_hom, assoc, Iso.hom_inv_id,
+        comp_id, Iso.hom_inv_id_assoc]
   have e₂ : (F.projI.mapDualIso N C).symm.inv ≫ F.projI.mapDual φ = F.projI.mapH φ := by
-    rw [F.projI.mapDual_eq]; simp
+    rw [F.projI.mapDual_eq]; simp only [Iso.symm_inv, Iso.hom_inv_id_assoc]
   rwa [e₁, e₂] at h'
 
 /-- **The boundary `∂C = Σ⁻¹Cone(φ)` is contractible modulo `U`** if `φ : (C^{N+1-*}, p^*) ⟶

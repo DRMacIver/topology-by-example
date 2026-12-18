@@ -34,8 +34,8 @@ private theorem shortcut (g : I → X) (h : ∀ x : X,
     Continuous (fun t : I ↦ if t = 0 then x else g t)) : ContractibleSpace X := by
   refine (contractible_iff_id_nullhomotopic X).mpr ⟨g 1, ⟨{
     toFun := fun p ↦ if p.1 = 0 then p.2 else g p.1
-    map_zero_left := by simp
-    map_one_left := by simp
+    map_zero_left := by simp only [↓reduceIte, ContinuousMap.id_apply, implies_true]
+    map_one_left := by simp only [one_ne_zero, ↓reduceIte, ContinuousMap.const_apply, implies_true]
     continuous_toFun := ?_ }⟩⟩
   refine continuous_def.mpr fun U ho ↦ isOpen_iff_mem_nhds.mpr fun ⟨t,x⟩ hx ↦ ?_
   change (if t = 0 then x else g t) ∈ U at hx
@@ -102,7 +102,7 @@ theorem compactComplement : ContractibleSpace CompactComplement := by
       (continuous_subtypeVal.continuousAt.inv₀ (show t.val ≠ 0 from
         fun he ↦ h (Subtype.ext he)))) ?_
     filter_upwards [isClosed_singleton.isOpen_compl.mem_nhds h] with y hy
-    simp [show y ≠ 0 from hy]
+    simp only [comp_apply, Pi.inv_apply, show y ≠ 0 from hy, ↓reduceIte]
 
 open InterlockingInterval in
 /-- An initial segment lies in every nonempty open set. -/
@@ -128,13 +128,17 @@ theorem interlocking : ContractibleSpace InterlockingInterval := by
     ext t
     by_cases h : t = 0
     · subst t
-      simp [hx, hn]
+      simp only [mem_preimage, ↓reduceIte, hx, mem_ofPred_eq, Icc.coe_zero, zero_div, inv_pos,
+          Nat.cast_pos, hn]
     simpa only [mem_preimage, mem_ofPred_eq, ite_eq_right h] using he t h
   · convert ht.inter (isClosed_singleton (x := (0 : I))).isOpen_compl using 1
     ext t
     by_cases h : t = 0
-    · simp [h, hx]
-    simp [h, he t h]
+    · simp only [h, mem_preimage, ↓reduceIte, hx, mem_inter_iff, mem_ofPred_eq, Icc.coe_zero,
+        zero_div, inv_pos, Nat.cast_pos, mem_compl_iff, mem_singleton_iff, not_true_eq_false,
+        and_false]
+    simp only [mem_preimage, h, ↓reduceIte, he t h, mem_inter_iff, mem_ofPred_eq, mem_compl_iff,
+        mem_singleton_iff, not_false_eq_true, and_true]
 
 /-- Specialization pointwise gives a homotopy. -/
 theorem jump {f g : C(X, Y)} (h : ∀ x, f x ⤳ g x) : f.Homotopic g := by
@@ -145,7 +149,8 @@ theorem jump {f g : C(X, Y)} (h : ∀ x, f x ⤳ g x) : f.Homotopic g := by
     toFun := S.piecewise (g ∘ Prod.snd) (f ∘ Prod.snd)
     continuous_toFun := hc.continuous_piecewise_of_specializes (g.continuous.comp continuous_snd)
       (f.continuous.comp continuous_snd) fun z ↦ h z.2
-    map_zero_left := fun x ↦ by simp [S, Set.piecewise]
+    map_zero_left := fun x ↦ by simp only [piecewise, mem_preimage, mem_singleton_iff, zero_ne_one,
+        ↓reduceIte, comp_apply, S]
     map_one_left := fun x ↦ by simp [S, Set.piecewise] }⟩
 
 open DivisorTopology in
@@ -167,7 +172,8 @@ theorem cube : ContractibleSpace ContinuumCube := by
     toFun := fun p i ↦ unitInterval.symm p.1 * p.2 i
     continuous_toFun := continuous_pi fun i ↦ (unitInterval.continuous_symm.comp
       continuous_fst).mul ((continuous_apply i).comp continuous_snd)
-    map_zero_left := by simp
+    map_zero_left := by simp only [unitInterval.symm_zero, one_mul, ContinuousMap.id_apply,
+        implies_true]
     map_one_left := by simp }⟩⟩
 
 /-- Monotone functions form a convex set in the pointwise topology. -/
@@ -229,7 +235,9 @@ theorem radialInterval : ContractibleSpace RadialInterval := by
     have he : uncurry (fun x t ↦ G (lineMap u x) t) =
         fun p : ℝ × I ↦ lineMap u ((unitInterval.symm p.2).val * p.1) := by
       ext p
-      simp [uncurry, G, F, lineMap, mul_assoc]
+      simp only [uncurry, lineMap, unitInterval.coe_symm_eq, Complex.ofReal_sub,
+          Complex.ofReal_one, Equiv.symm_apply_apply, ContinuousMap.coe_mk, Complex.ofReal_mul,
+          mul_assoc, G, F]
     simp only [comp_apply, he]
     exact (continuous_lineMap hu).comp (((continuous_subtypeVal.comp
       unitInterval.continuous_symm).comp continuous_snd).mul continuous_fst)
@@ -237,7 +245,9 @@ theorem radialInterval : ContractibleSpace RadialInterval := by
     toFun := fun p ↦ G p.2 p.1
     continuous_toFun := (ContinuousMap.continuous_uncurry_of_continuous
       (⟨G, hg⟩ : C(RadialInterval, C(I, RadialInterval)))).comp continuous_swap
-    map_zero_left := fun x ↦ by simp [G, F, lineMap]
+    map_zero_left := fun x ↦ by simp only [lineMap, unitInterval.coe_symm_eq, Complex.ofReal_sub,
+        Complex.ofReal_one, ContinuousMap.coe_mk, Icc.coe_zero, Complex.ofReal_zero, sub_zero,
+        one_mul, Equiv.apply_symm_apply, ContinuousMap.id_apply, G, F]
     map_one_left := fun x ↦ by simp [G, F, lineMap] }⟩⟩
 
 open RadialMetric in
@@ -251,8 +261,11 @@ theorem radialMetric : ContractibleSpace RadialMetric := by
       continuous_fst).ofReal).mul (continuous_symm_toRad.comp continuous_snd)
   refine (contractible_iff_id_nullhomotopic _).mpr ⟨toRad 0, ⟨{
     toFun := fun p ↦ toRad (F p)
-    map_zero_left := fun x ↦ by simp [F]
-    map_one_left := fun x ↦ by simp [F]
+    map_zero_left := fun x ↦ by simp only [unitInterval.coe_symm_eq, Complex.ofReal_sub,
+        Complex.ofReal_one, Icc.coe_zero, Complex.ofReal_zero, sub_zero, one_mul,
+        Equiv.apply_symm_apply, ContinuousMap.id_apply, F]
+    map_one_left := fun x ↦ by simp only [unitInterval.coe_symm_eq, Complex.ofReal_sub,
+        Complex.ofReal_one, Icc.coe_one, sub_self, zero_mul, ContinuousMap.const_apply, F]
     continuous_toFun := ?_ }⟩⟩
   apply continuous_iff_continuousAt.mpr
   intro p
@@ -298,7 +311,7 @@ theorem niemytzki : ContractibleSpace Niemytzki := by
     subst t
     obtain ⟨x, rfl⟩ : ∃ x, q = axisPt x := ⟨_, eq_axisPt h2⟩
     have he : (ofPlane ∘ F) (0, axisPt x) = axisPt x := by
-      simp [F, axisPt]
+      simp only [axisPt, comp_apply, Icc.coe_zero, add_zero, Prod.mk.eta, ofPlane_toPlane, F]
     rw [ContinuousAt, he]
     refine (hasBasis_nhds_axisPt x).tendsto_right_iff.mpr fun r hr ↦ ?_
     have hδ := (hasBasis_nhds_axisPt x).mem_of_mem (show 0 < r/4 by positivity)
@@ -328,12 +341,14 @@ theorem niemytzki : ContractibleSpace Niemytzki := by
     ContinuousMap.Homotopic.trans (g := G) ⟨{
       toFun := ofPlane ∘ F
       continuous_toFun := hc
-      map_zero_left := fun x ↦ by simp [F]
+      map_zero_left := fun x ↦ by simp only [comp_apply, Icc.coe_zero, add_zero, Prod.mk.eta,
+          ofPlane_toPlane, ContinuousMap.id_apply, F]
       map_one_left := fun _ ↦ rfl }⟩ ⟨{
       toFun := fun p ↦ ofPlane ((unitInterval.symm p.1).val * p.2.toPlane.1,
         (unitInterval.symm p.1).val * p.2.toPlane.2 + 1)
       continuous_toFun := ?_
-      map_zero_left := fun x ↦ by simp [G, F]
+      map_zero_left := fun x ↦ by simp only [unitInterval.symm_zero, Icc.coe_one, one_mul,
+          ContinuousMap.coe_mk, G, F]
       map_one_left := fun x ↦ by simp }⟩⟩
   let k : I × Niemytzki → ℝ := fun p ↦ (unitInterval.symm p.1).val
   have hk : Continuous k := continuous_subtypeVal.comp (unitInterval.continuous_symm.comp
@@ -393,10 +408,12 @@ theorem khalimsky : ContractibleSpace KhalimskyLine := by
     if p.1 = 0 then p.2 else clip p.2 (zig (r p.1))
   refine (contractible_iff_id_nullhomotopic _).mpr ⟨⟨0⟩, ⟨{
     toFun := F
-    map_zero_left := by simp [F]
+    map_zero_left := by simp only [↓reduceIte, ContinuousMap.id_apply, implies_true, F]
     map_one_left := fun x ↦ by
       apply KhalimskyLine.toInt_injective
-      simp [F, clip, zig, r]
+      simp only [clip, zig, Int.floor_sub_one, Int.ceil_sub_one, neg_add_rev, neg_sub, one_ne_zero,
+          ↓reduceIte, Icc.coe_one, inv_one, Int.ceil_one, sub_self, Int.floor_one, add_zero,
+          inf_le_left, sup_of_le_left, ContinuousMap.const_apply, F, r]
     continuous_toFun := ?_ }⟩⟩
   apply continuous_iff_continuousAt.mpr
   intro p

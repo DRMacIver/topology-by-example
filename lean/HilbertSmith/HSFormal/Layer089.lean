@@ -217,13 +217,14 @@ def glueHom (a b : ℤ) (hab : (ComplexShape.down ℤ).Rel b a) : D.thom.bdC.X a
 
 lemma glueHom_succ (a : ℤ) (h : (ComplexShape.down ℤ).Rel (a + 1) a) :
     D.glueHom a (a + 1) h = sndX D.thom.φ (a + 1) ≫ (D.σ (a + 1)).ιE := by
-  simp [glueHom]
+  simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, glueHom, SplitCx.quot_X, XIsoOfEq_rfl,
+      Iso.refl_hom, comp_id]
 
 lemma d_glueHom_aux (i m : ℤ) (hm : m = i) :
     homotopyCofiber.d D.thom.φ (i + 1) m ≫ sndX D.thom.φ m ≫ (D.σ m).ιE ≫
       (P.C.XIsoOfEq hm).hom =
     homotopyCofiber.d D.thom.φ (i + 1) i ≫ sndX D.thom.φ i ≫ (D.σ i).ιE := by
-  subst hm; simp
+  subst hm; simp only [thom_C, thom_φ, SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 /-- **The gluing homotopy** `j⁺ ι_S ≃ j₀ q^* φ : ∂T ⟶ C` (`j₀ = coneFst`, the projection to
 `T^{N+1-*}`), by `(α, c) ↦ ι_E c`.  It makes `Cone((j⁺, j₀))` map to `C`, the comparison of the
@@ -238,7 +239,8 @@ def glueHomotopy :
       have e₁ : D.thom.bdC.d i (i - 1) ≫ D.glueHom (i - 1) i (by simp) =
           -(homotopyCofiber.d D.thom.φ (i + 1) i ≫ sndX D.thom.φ i ≫ (D.σ i).ιE) := by
         rw [← D.d_glueHom_aux i (i - 1 + 1) (by omega)]
-        simp [glueHom]
+        simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, homotopyCofiber_d, glueHom,
+            SplitCx.quot_X, neg_comp]
       rw [e₁]
       apply ext_from_X D.thom.φ i (i + 1) (by simp)
       · simp only [comp_f, jPlus_f, jPlusF, SplitCx.fromSub_f, comp_add, add_comp, assoc,
@@ -455,7 +457,9 @@ omit [HasFiniteBiproducts V] in
 include hp hq in
 lemma bicone_idem : (b.fst ≫ p ≫ b.inl + b.snd ≫ q ≫ b.inr) ≫
     (b.fst ≫ p ≫ b.inl + b.snd ≫ q ≫ b.inr) = b.fst ≫ p ≫ b.inl + b.snd ≫ q ≫ b.inr := by
-  simp [add_comp, comp_add, reassoc_of% hp, reassoc_of% hq]
+  simp only [comp_add, add_comp, assoc, BinaryBicone.inl_fst_assoc, reassoc_of% hp,
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, reassoc_of% hq, zero_add]
 
 /-- The Kar object `(b.pt, b.fst ≫ p ≫ b.inl + b.snd ≫ q ≫ b.inr)` of a bicone. -/
 @[simps, implicit_reducible]
@@ -469,10 +473,14 @@ def biconeKarBicone : BinaryBicone (⟨X, p, hp⟩ : Karoubi V) ⟨Y, q, hq⟩ w
   snd := ⟨b.snd ≫ q, by rw [biconeKar_p]; simp [add_comp, hq]⟩
   inl := ⟨p ≫ b.inl, by rw [biconeKar_p]; simp [comp_add, reassoc_of% hp]⟩
   inr := ⟨q ≫ b.inr, by rw [biconeKar_p]; simp [comp_add, reassoc_of% hq]⟩
-  inl_fst := by ext; simp [hp]
-  inl_snd := by ext; simp
-  inr_fst := by ext; simp
-  inr_snd := by ext; simp [hq]
+  inl_fst := by ext; simp only [biconeKar_X, Karoubi.comp_f, assoc, BinaryBicone.inl_fst_assoc, hp,
+      Karoubi.id_f]
+  inl_snd := by ext; simp only [biconeKar_X, Karoubi.comp_f, assoc, BinaryBicone.inl_snd_assoc,
+      zero_comp, comp_zero, zero_def]
+  inr_fst := by ext; simp only [biconeKar_X, Karoubi.comp_f, assoc, BinaryBicone.inr_fst_assoc,
+      zero_comp, comp_zero, zero_def]
+  inr_snd := by ext; simp only [biconeKar_X, Karoubi.comp_f, assoc, BinaryBicone.inr_snd_assoc, hq,
+      Karoubi.id_f]
 
 omit [HasFiniteBiproducts V] in
 lemma biconeKarBicone_total :
@@ -480,7 +488,7 @@ lemma biconeKarBicone_total :
       (biconeKarBicone b hp hq).snd ≫ (biconeKarBicone b hp hq).inr = 𝟙 _ := by
   ext
   change (b.fst ≫ p) ≫ (p ≫ b.inl) + (b.snd ≫ q) ≫ (q ≫ b.inr) = b.fst ≫ p ≫ b.inl + b.snd ≫ q ≫ b.inr
-  simp [reassoc_of% hp, reassoc_of% hq]
+  simp only [assoc, reassoc_of% hp, reassoc_of% hq]
 
 /-- **Sums along bicones**: `(b.pt, b.fst p b.inl + b.snd q b.inr) ≅ (X, p) ⊞ (Y, q)` in
 `Karoubi V`, for any bicone `b` (no totality is needed: the idempotent cuts out the sum). -/
@@ -531,8 +539,8 @@ def karoubiMap (Φ : V ⥤ W) : Karoubi V ⥤ Karoubi W where
   map {P Q} f := ⟨Φ.map f.f, by
     change Φ.map P.p ≫ Φ.map f.f ≫ Φ.map Q.p = _
     rw [← Φ.map_comp, ← Φ.map_comp, f.comm]⟩
-  map_id P := by ext; simp
-  map_comp f g := by ext; simp
+  map_id P := by ext; simp only [Karoubi.id_f]
+  map_comp f g := by ext; simp only [Karoubi.comp_f, Functor.map_comp]
 
 instance (Φ : V ⥤ W) [Φ.Additive] : (karoubiMap Φ).Additive where
   map_add {_ _ f g} := by ext; exact Φ.map_add
@@ -542,8 +550,10 @@ def karoubiMapToKaroubiIso (Φ : V ⥤ W) (F : V) :
     (karoubiMap Φ).obj ((toKaroubi V).obj F) ≅ (toKaroubi W).obj (Φ.obj F) where
   hom := ⟨𝟙 _, by change Φ.map (𝟙 F) ≫ 𝟙 _ ≫ 𝟙 _ = _; simp⟩
   inv := ⟨𝟙 _, by change 𝟙 _ ≫ 𝟙 _ ≫ Φ.map (𝟙 F) = _; simp⟩
-  hom_inv_id := by ext; change 𝟙 _ ≫ 𝟙 _ = Φ.map (𝟙 F); simp
-  inv_hom_id := by ext; simp
+  hom_inv_id := by ext; change 𝟙 _ ≫ 𝟙 _ = Φ.map (𝟙 F); simp only [comp_id,
+      CategoryTheory.Functor.map_id]
+  inv_hom_id := by ext; simp only [toKaroubi_obj_X, karoubiMap_obj_X, Karoubi.comp_f, comp_id,
+      Karoubi.id_f, toKaroubi_obj_p]
 
 /-- **Additive functors preserve stable isomorphism.** -/
 lemma StablyIso.map (Φ : V ⥤ W) [Φ.Additive] {P Q : Karoubi V} (h : StablyIso P Q) :

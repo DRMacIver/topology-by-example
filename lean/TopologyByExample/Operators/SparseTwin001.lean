@@ -167,8 +167,10 @@ theorem point_ne_some (x : X) : point ≠ (x : ClosedExtension X) :=
 theorem range_some : range (some : X → ClosedExtension X) = {point}ᶜ := by
   ext z
   cases z with
-  | point => simp
-  | coe x => simp
+  | point => simp only [mem_range, some_ne_point, exists_false, mem_compl_iff, mem_singleton_iff,
+      not_true_eq_false]
+  | coe x => simp only [mem_range, some_inj, exists_eq, mem_compl_iff, mem_singleton_iff,
+      some_ne_point, not_false_eq_true]
 
 /-- The closed extension is the inclusion of `X` with the new point inserted. -/
 theorem insert_point_range_some : insert point (range (some : X → ClosedExtension X)) = univ := by
@@ -178,7 +180,7 @@ theorem insert_point_range_some : insert point (range (some : X → ClosedExtens
 @[simp]
 theorem preimage_some_insert_point (s : Set (ClosedExtension X)) :
     some ⁻¹' insert point s = some ⁻¹' s := by
-  ext; simp
+  ext; simp only [mem_preimage, mem_insert_iff, some_ne_point, false_or]
 
 /-- The trace on `X` of the image of a set of `X` is the set. -/
 @[simp]
@@ -222,7 +224,7 @@ theorem isOpen_insert_point_image {U : Set X} (hU : IsOpen U) :
 
 /-- The new point is open. -/
 theorem isOpen_singleton_point : IsOpen ({point} : Set (ClosedExtension X)) := by
-  simpa using isOpen_insert_point_image (X := X) isOpen_empty
+  simpa only [image_empty, insert_empty_eq] using isOpen_insert_point_image (X := X) isOpen_empty
 
 /-- The neighbourhoods of the new point are the sets containing it. -/
 theorem nhds_point : 𝓝 (point : ClosedExtension X) = pure point :=
@@ -385,7 +387,7 @@ instance [WeaklyLocallyCompactSpace X] : WeaklyLocallyCompactSpace (ClosedExtens
       obtain ⟨K, hK, hKx⟩ := exists_compact_mem_nhds x
       refine ⟨insert point (some '' K), (hK.image continuous_some).insert _,
         mem_nhds_some.2 ⟨?_, mem_insert _ _⟩⟩
-      simpa using hKx
+      simpa only [preimage_some_insert_point, preimage_some_image_some] using hKx
 
 /-- The closed extension of `X` is weakly locally compact if and only if `X` is. -/
 theorem weaklyLocallyCompactSpace_iff :
@@ -860,8 +862,10 @@ theorem point_ne_some (x : X) : point ≠ (x : OpenExtension X) :=
 theorem range_some : range (some : X → OpenExtension X) = {point}ᶜ := by
   ext z
   cases z with
-  | point => simp
-  | coe x => simp
+  | point => simp only [mem_range, some_ne_point, exists_false, mem_compl_iff, mem_singleton_iff,
+      not_true_eq_false]
+  | coe x => simp only [mem_range, some_inj, exists_eq, mem_compl_iff, mem_singleton_iff,
+      some_ne_point, not_false_eq_true]
 
 /-- The trace on `X` of the image of a set of `X` is the set. -/
 @[simp]
@@ -928,7 +932,7 @@ theorem isOpen_image_some {U : Set X} (hU : IsOpen U) :
 
 /-- The points of `X` form an open set. -/
 theorem isOpen_range_some : IsOpen (range (some : X → OpenExtension X)) := by
-  simpa using isOpen_image_some (X := X) isOpen_univ
+  simpa only [image_univ] using isOpen_image_some (X := X) isOpen_univ
 
 /-- The new point is closed. -/
 theorem isClosed_singleton_point : IsClosed ({point} : Set (OpenExtension X)) := by
@@ -1278,9 +1282,9 @@ sets both miss the new point, which lies in the closure of each, so they are sep
 instance [CompletelyNormalSpace X] : CompletelyNormalSpace (OpenExtension X) := by
   refine ⟨fun s t hst hts ↦ ?_⟩
   rcases s.eq_empty_or_nonempty with rfl | hs
-  · simp
+  · simp only [nhdsSet_empty, disjoint_bot_left]
   rcases t.eq_empty_or_nonempty with rfl | ht
-  · simp
+  · simp only [nhdsSet_empty, disjoint_bot_right]
   have hps : point ∉ s := fun h ↦ disjoint_left.1 hts h (point_mem_closure ht)
   have hpt : point ∉ t := fun h ↦ disjoint_left.1 hst (point_mem_closure hs) h
   have hcl (u : Set (OpenExtension X)) : closure (some ⁻¹' u) = some ⁻¹' closure u :=
@@ -1337,7 +1341,7 @@ theorem not_isMeagre_univ_iff [Nonempty X] :
     fun h ↦ ?_⟩
   have h₁ := isEmbedding_some.isInducing.isMeagre_image h
   rw [image_univ, range_some] at h₁
-  simpa using isNowhereDense_singleton_point.isMeagre.union h₁
+  simpa only [sup_compl_eq_top, top_eq_univ] using isNowhereDense_singleton_point.isMeagre.union h₁
 
 /-- If `X` is of second category in itself, so is its open extension: `X` is then nonempty, since
 the empty set is meagre. -/

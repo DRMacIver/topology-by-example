@@ -350,7 +350,8 @@ theorem effros_mem_interior_closure {G Y : Type*}
     simp only [mem_iUnion, mem_image, mem_univ, iff_true]
     have hopen : IsOpen ((fun x ↦ x⁻¹ * g) ⁻¹' V) :=
       hVo.preimage (continuous_inv.mul continuous_const)
-    have hgmem : g ∈ (fun x ↦ x⁻¹ * g) ⁻¹' V := by simpa using hV1
+    have hgmem : g ∈ (fun x ↦ x⁻¹ * g) ⁻¹' V := by simpa only [mem_preimage,
+        inv_mul_cancel] using hV1
     obtain ⟨x, hxV, hxD⟩ := hDd.inter_open_nonempty _ hopen ⟨g, hgmem⟩
     rw [hd_range] at hxD
     obtain ⟨k, rfl⟩ := hxD
@@ -460,7 +461,7 @@ theorem effros_nhds_of_transitive {G Z : Type*}
     have hq'_act : act q' y = act b (act q y) := hact_mul b q y
     refine ⟨⟨(p', q', W₁), hW₁o, hW₁1, hW₁dist, hq'_act.symm ▸ hmemO'.1.1⟩,
       hWdist a haW, hW'dist b hbW', ?_⟩
-    simpa [q', p', hq'_act] using hmemO'.2
+    simpa only [hq'_act, one_div, inv_pow, mem_ball] using hmemO'.2
   let hs0 : State 0 := ⟨(1, 1, W₀), hW₀o, hW₀1, fun h hh ↦ by
     simpa [W₀, Metric.mem_ball] using hh, by simpa [hact_one] using hyN⟩
   let seq : ∀ n : ℕ, State n := Nat.rec hs0 fun n prev ↦ (hstep n prev).choose
@@ -717,7 +718,8 @@ theorem boundingNumber_le_dominatingNumber : boundingNumber ≤ dominatingNumber
 /-- The dominating number does not exceed the continuum. -/
 theorem dominatingNumber_le_continuum : dominatingNumber ≤ continuum := by
   have h := isDominating_univ.dominatingNumber_le
-  simpa using h
+  simpa only [ge_iff_le, mk_univ, mk_pi, mk_eq_aleph0, prod_const, lift_eq_id, id_eq,
+      aleph0_power_aleph0] using h
 
 /-- The bounding number does not exceed the continuum. -/
 theorem boundingNumber_le_continuum : boundingNumber ≤ continuum :=
@@ -937,7 +939,7 @@ theorem SigmaLC.iUnion {ι : Type*} [Countable ι] {S : ι → Set X} (h : ∀ i
     SigmaLC (⋃ i, S i) := by
   choose F hF hFS using h
   rcases isEmpty_or_nonempty ι with hι | hι
-  · simpa using (sigmaLC_empty : SigmaLC (∅ : Set X))
+  · simpa only [iUnion_of_empty] using (sigmaLC_empty : SigmaLC (∅ : Set X))
   · obtain ⟨g, hg⟩ := exists_surjective_nat (ι × ℕ)
     refine ⟨fun n => F (g n).1 (g n).2, fun n => hF _ _, ?_⟩
     ext x
@@ -963,7 +965,7 @@ theorem SigmaLC.inter_isClosed {S C : Set X} (h : SigmaLC S) (hC : IsClosed C) :
 /-- A closed subset of a σ-locally compact set is σ-locally compact. -/
 theorem SigmaLC.mono_isClosed {S C : Set X} (h : SigmaLC S) (hC : IsClosed C) (hCS : C ⊆ S) :
     SigmaLC C := by
-  simpa [inter_eq_right.2 hCS] using h.inter_isClosed hC
+  simpa only [inter_eq_right.2 hCS] using h.inter_isClosed hC
 
 end Topological
 
@@ -1124,7 +1126,7 @@ theorem rational_injective : Function.Injective rational := by
 /-- Every rational number occurs among the poles. -/
 theorem rational_surjective (q : ℚ) : ∃ n, rational n = q := by
   refine ⟨Denumerable.eqv ℚ q, ?_⟩
-  simp [rational]
+  simp only [rational, Equiv.symm_apply_apply]
 
 /-- All weights are strictly positive. -/
 theorem weight_pos (n : ℕ) : 0 < weight n := by
@@ -1175,7 +1177,7 @@ theorem oscillation_eq_term_add_remainder (n : ℕ) (x : ℝ) :
 theorem continuousAt_remainder (n : ℕ) : ContinuousAt (remainder n) (rational n) := by
   have hb (k : ℕ) (x : ℝ) : ‖if k = n then 0 else term k x‖ ≤ weight k := by
     split_ifs
-    · simpa using (weight_pos k).le
+    · simpa only [norm_zero] using (weight_pos k).le
     · exact norm_term_le k x
   have hu := tendstoUniformly_tsum summable_weight hb
   apply hu.tendsto_of_eventually_tendsto
@@ -1196,7 +1198,7 @@ theorem continuousAt_remainder (n : ℕ) : ContinuousAt (remainder n) (rational 
 /-- The value at a pole is the value of the continuous remainder there. -/
 theorem oscillation_at_pole (n : ℕ) : oscillation (rational n) = remainder n (rational n) := by
   rw [oscillation_eq_term_add_remainder n]
-  simp [term]
+  simp only [term, sub_self, inv_zero, Real.sin_zero, mul_zero, zero_add]
 
 end TopologyByExample.OscillatoryGraph
 
@@ -1255,7 +1257,7 @@ theorem tendsto_oscillation_add_zeroStep (n : ℕ) :
     Tendsto (fun k ↦ oscillation (rational n + zeroStep k)) atTop
       (𝓝 (oscillation (rational n))) := by
   have hx : Tendsto (fun k ↦ rational n + zeroStep k) atTop (𝓝 (rational n)) := by
-    simpa using tendsto_const_nhds.add tendsto_zeroStep
+    simpa only [add_zero] using tendsto_const_nhds.add tendsto_zeroStep
   have hr := (continuousAt_remainder n).tendsto.comp hx
   rw [← oscillation_at_pole] at hr
   exact hr.congr fun k ↦ by
@@ -1267,7 +1269,7 @@ theorem tendsto_oscillation_sub_zeroStep (n : ℕ) :
     Tendsto (fun k ↦ oscillation (rational n - zeroStep k)) atTop
       (𝓝 (oscillation (rational n))) := by
   have hx : Tendsto (fun k ↦ rational n - zeroStep k) atTop (𝓝 (rational n)) := by
-    simpa using tendsto_const_nhds.sub tendsto_zeroStep
+    simpa only [sub_zero] using tendsto_const_nhds.sub tendsto_zeroStep
   have hr := (continuousAt_remainder n).tendsto.comp hx
   rw [← oscillation_at_pole] at hr
   exact hr.congr fun k ↦ by
@@ -1282,10 +1284,10 @@ theorem right_approach (x : ℝ) : ∃ u : ℕ → ℝ,
   · obtain ⟨n, rfl⟩ := hx
     refine ⟨fun k ↦ rational n + zeroStep k, fun k ↦ lt_add_of_pos_right _ (zeroStep_pos k),
       ?_, tendsto_oscillation_add_zeroStep n⟩
-    simpa using tendsto_const_nhds.add tendsto_zeroStep
+    simpa only [add_zero] using tendsto_const_nhds.add tendsto_zeroStep
   · have hc := continuousAt_oscillation (not_exists.mp hx)
     have ht : Tendsto (fun k ↦ x + zeroStep k) atTop (𝓝 x) := by
-      simpa using tendsto_const_nhds.add tendsto_zeroStep
+      simpa only [add_zero] using tendsto_const_nhds.add tendsto_zeroStep
     exact ⟨fun k ↦ x + zeroStep k, fun k ↦ lt_add_of_pos_right _ (zeroStep_pos k),
       ht, hc.tendsto.comp ht⟩
 
@@ -1297,10 +1299,10 @@ theorem left_approach (x : ℝ) : ∃ u : ℕ → ℝ,
   · obtain ⟨n, rfl⟩ := hx
     refine ⟨fun k ↦ rational n - zeroStep k, fun k ↦ sub_lt_self _ (zeroStep_pos k),
       ?_, tendsto_oscillation_sub_zeroStep n⟩
-    simpa using tendsto_const_nhds.sub tendsto_zeroStep
+    simpa only [sub_zero] using tendsto_const_nhds.sub tendsto_zeroStep
   · have hc := continuousAt_oscillation (not_exists.mp hx)
     have ht : Tendsto (fun k ↦ x - zeroStep k) atTop (𝓝 x) := by
-      simpa using tendsto_const_nhds.sub tendsto_zeroStep
+      simpa only [sub_zero] using tendsto_const_nhds.sub tendsto_zeroStep
     exact ⟨fun k ↦ x - zeroStep k, fun k ↦ sub_lt_self _ (zeroStep_pos k),
       ht, hc.tendsto.comp ht⟩
 
@@ -1316,14 +1318,15 @@ theorem tendsto_highStep : Tendsto highStep atTop (𝓝 0) := by
 /-- The singular summand equals its positive weight on the second sequence. -/
 theorem term_add_highStep (n k : ℕ) :
     term n (rational n + highStep k) = weight n := by
-  simp [term, highStep, Real.sin_add_nat_mul_two_pi, Real.sin_pi_div_two]
+  simp only [term, highStep, add_sub_cancel_left, inv_inv, Real.sin_add_nat_mul_two_pi,
+      Real.sin_pi_div_two, mul_one]
 
 /-- The second sequence has a different vertical limit. -/
 theorem tendsto_oscillation_add_highStep (n : ℕ) :
     Tendsto (fun k ↦ oscillation (rational n + highStep k)) atTop
       (𝓝 (weight n + oscillation (rational n))) := by
   have hx : Tendsto (fun k ↦ rational n + highStep k) atTop (𝓝 (rational n)) := by
-    simpa using tendsto_const_nhds.add tendsto_highStep
+    simpa only [add_zero] using tendsto_const_nhds.add tendsto_highStep
   have hr := (tendsto_const_nhds (x := weight n)).add
     ((continuousAt_remainder n).tendsto.comp hx)
   rw [← oscillation_at_pole] at hr
@@ -1336,7 +1339,7 @@ theorem not_continuousAt_oscillation_pole (n : ℕ) :
     ¬ContinuousAt oscillation (rational n) := by
   intro h
   have hx : Tendsto (fun k ↦ rational n + highStep k) atTop (𝓝 (rational n)) := by
-    simpa using tendsto_const_nhds.add tendsto_highStep
+    simpa only [add_zero] using tendsto_const_nhds.add tendsto_highStep
   have he := tendsto_nhds_unique (h.tendsto.comp hx) (tendsto_oscillation_add_highStep n)
   have := weight_pos n
   linarith
@@ -1384,10 +1387,12 @@ def copy (b : B) (y : Y) : W := by
   exact if h : y ∈ P then spine (attach b ⟨y, h⟩) else bulk b ⟨y, h⟩
 
 @[simp] theorem copy_port (b : B) (p : P) :
-    copy (attach := attach) b p.val = spine (attach b p) := by simp [copy, p.property]
+    copy (attach := attach) b p.val = spine (attach b p) := by simp only [copy, p.property,
+        ↓reduceDIte, Subtype.coe_eta]
 
 @[simp] theorem copy_nonport (b : B) (y : ↥Pᶜ) :
-    copy (attach := attach) b y.val = bulk b y := by simp [copy, show y.val ∉ P from y.property]
+    copy (attach := attach) b y.val = bulk b y := by simp only [copy,
+        show y.val ∉ P from y.property, ↓reduceDIte, Subtype.coe_eta]
 
 variable [TopologicalSpace Z] [TopologicalSpace Y]
 
@@ -1453,7 +1458,7 @@ theorem isOpen_range_bulk (hP : IsClosed P) (b : B) :
   constructor
   · convert isOpen_empty (X := Z) using 1
     ext z
-    simp
+    simp only [mem_preimage, mem_range, reduceCtorEq, exists_false, mem_empty_iff_false]
   · intro d
     by_cases h : d = b
     · subst d
@@ -1477,7 +1482,7 @@ theorem t1Space [T1Space Z] [T1Space Y] (hP : ∀ s ⊆ P, IsClosed s) : T1Space
       constructor
       · convert isClosed_empty (X := Z) using 1
         ext z
-        simp
+        simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
       · intro d
         by_cases he : d = b
         · subst d
@@ -1485,8 +1490,9 @@ theorem t1Space [T1Space Z] [T1Space Y] (hP : ∀ s ⊆ P, IsClosed s) : T1Space
           ext t
           by_cases ht : t ∈ P
           · have hn : t ≠ y.val := fun h ↦ y.property (h ▸ ht)
-            simp [copy, ht, hn]
-          · simp [copy, ht, Subtype.ext_iff]
+            simp only [mem_preimage, copy, ht, ↓reduceDIte, mem_singleton_iff, reduceCtorEq, hn]
+          · simp only [mem_preimage, copy, ht, ↓reduceDIte, mem_singleton_iff, bulk.injEq,
+              Subtype.ext_iff, true_and]
         · convert isClosed_empty (X := Y) using 1
           ext t
           by_cases ht : t ∈ P <;> simp [copy, ht, he]
@@ -1630,12 +1636,14 @@ theorem injective_seq {c : ℝ} (hc : 0 < c) :
 /-- The points `1 + t i` have norm at least `1`. -/
 theorem one_le_norm_one_add_mul_I (t : ℝ) : 1 ≤ ‖(1 + t * I : ℂ)‖ := by
   have := Complex.abs_re_le_norm (1 + t * I)
-  simpa using this
+  simpa only [ge_iff_le, add_re, one_re, mul_re, ofReal_re, I_re, mul_zero, ofReal_im, I_im,
+      mul_one, sub_self, add_zero, abs_one] using this
 
 /-- The points `1 + t i`, for real `t`, are distinct. -/
 theorem injective_one_add_mul_I : Function.Injective fun t : ℝ ↦ (1 + t * I : ℂ) := fun s t h ↦ by
   have := congrArg Complex.im h
-  simpa using this
+  simpa only [add_im, one_im, mul_im, ofReal_re, I_im, mul_one, ofReal_im, I_re, mul_zero,
+      add_zero, zero_add] using this
 
 end Complex
 
@@ -2015,9 +2023,9 @@ be nonempty. -/
 theorem completelyNormalSpace_of_isUpperSet : CompletelyNormalSpace α := by
   refine ⟨fun s t hs ht ↦ ?_⟩
   rcases s.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
-  · simp
+  · simp only [nhdsSet_empty, disjoint_bot_left]
   rcases t.eq_empty_or_nonempty with rfl | ⟨y, hy⟩
-  · simp
+  · simp only [nhdsSet_empty, disjoint_bot_right]
   exfalso
   rcases le_total x y with h | h
   · have hxt : x ∈ closure t := closure_mono (singleton_subset_iff.2 hy)

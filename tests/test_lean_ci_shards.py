@@ -539,3 +539,20 @@ def test_silos_ready_and_stop_if_wave(tmp_path: Path, monkeypatch):
         )
         == 1
     )
+
+
+def test_lean_worker_job_never_uses_venv():
+    """lean-worker jobs unpack only the minimal Lean bundle and have no .venv."""
+    import yaml
+
+    wf = yaml.safe_load((REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    worker_steps = wf["jobs"]["lean-worker"]["steps"]
+    for step in worker_steps:
+        run = step.get("run", "")
+        assert ".venv" not in run, f"lean-worker step {step.get('name')!r} must not invoke .venv"
+        assert "--dump-payload" not in run, (
+            f"lean-worker step {step.get('name')!r} must not dump check payloads"
+        )
+    # Confirm the Merge job's wave-1 step does pre-compute the payloads.
+    lean_steps = {s.get("id"): s.get("run", "") for s in wf["jobs"]["lean"]["steps"]}
+    assert "--dump-payload" in lean_steps["m_w1"]

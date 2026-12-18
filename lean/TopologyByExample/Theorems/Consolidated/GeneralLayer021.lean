@@ -80,7 +80,7 @@ theorem isClosed_A (t₀ : TopologicalSpace G) (ht : @IsTopologicalGroup G t₀ 
     simp only [he, ↓reduceDIte, unique he.choose_spec h, Finsupp.single_eq_same, t]
   have miss (i : I) (hi : i ∈ x.p.1.support) : t i.1 i.2 = 0 := by
     rcases i with ⟨n, j⟩
-    dsimp [t]
+    dsimp only [t]
     split_ifs with h
     · have hne : j ≠ h.choose := by
         rintro rfl

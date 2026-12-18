@@ -239,11 +239,11 @@ theorem perfectlyNormalSpace_prod_unitInterval {X : Type*} [TopologicalSpace X]
                 hnotO (hOeq ▸ mem_iUnion.2 ⟨enum n, hxU, htW⟩)
               have hg0 : g n t = 0 :=
                 le_antisymm (not_lt.1 ((hgeq n t).not.2 htNotW)) (hgrange n t).1
-              simp [hg0]
+              simp only [hg0, mul_zero]
             · have hf0 : f n x = 0 := by
                 have hnotpos : ¬0 < f n x := fun h ↦ hxU (by rw [hfeq n]; exact h)
                 exact le_antisymm (not_lt.1 hnotpos) (hfrange n x).1
-              simp [hf0]
+              simp only [hf0, zero_mul, mul_zero]
           rw [hfun0, tsum_zero]
         linarith
   have hnorm : NormalSpace (X × unitInterval) := ⟨fun A B hAc hBc hAB ↦ by
@@ -627,7 +627,8 @@ theorem cardinalityAtMostContinuum : CardinalityAtMostContinuum (Space hMA hNCH)
     have h1 : #(List Bool) ≤ 𝔠 :=
       (Cardinal.mk_le_aleph0 (α := List Bool)).trans Cardinal.aleph0_lt_continuum.le
     have h2 : #cantorQ ≤ 𝔠 := cantorQ_card.le.trans Cardinal.aleph_one_le_continuum
-    simpa using Cardinal.add_le_of_le Cardinal.aleph0_lt_continuum.le h1 h2
+    simpa only [Cardinal.lift_eq_id, Cardinal.mk_eq_aleph0, id_eq,
+        ge_iff_le] using Cardinal.add_le_of_le Cardinal.aleph0_lt_continuum.le h1 h2
   have hI : #(Set.Ioc (0 : ℝ) 1) ≤ 𝔠 := by
     have hle : #(Set.Ioc (0 : ℝ) 1) ≤ #ℝ := Cardinal.mk_set_le _
     rwa [Cardinal.mk_real] at hle
@@ -680,13 +681,14 @@ private theorem isClosedEmbedding_sliceOne :
       exact continuous_id.prodMk continuous_const
     · intro U hUo
       refine ⟨U ×ˢ Set.univ, hUo.prod isOpen_univ, ?_⟩
-      ext x; simp
+      ext x; simp only [Ioc.mk_one, mem_univ, mk_preimage_prod_left]
   refine ⟨hemb, ?_⟩
   have hrange : range (fun x : MrowkaQSet cantorQ ↦
       (x, (⟨1, by norm_num, le_rfl⟩ : Set.Ioc (0 : ℝ) 1))) =
       Prod.snd ⁻¹' {(⟨1, by norm_num, le_rfl⟩ : Set.Ioc (0 : ℝ) 1)} := by
     ext ⟨x, t⟩
-    simp [eq_comm]
+    simp only [Ioc.mk_one, mem_range, eq_comm, Prod.mk.injEq, exists_and_right, ↓existsAndEq,
+        true_and, mem_preimage, mem_singleton_iff]
   rw [hrange]
   exact isClosed_singleton.preimage continuous_snd
 
@@ -728,7 +730,7 @@ theorem not_hereditarilySeparableSpace : ¬HereditarilySeparableSpace (Space hMA
   have hHS_M : HereditarilySeparableSpace (MrowkaQSet cantorQ) := ⟨fun S ↦ by
     have hemb : IsEmbedding (fun x : S ↦ f x.val) := hf.comp IsEmbedding.subtypeVal
     have hEq : range (fun x : S ↦ f x.val) = f '' S := by
-      ext y; simp [Subtype.exists]
+      ext y; simp only [mem_range, Subtype.exists, exists_prop, mem_image]
     have : SeparableSpace (f '' S : Set (Space hMA hNCH)) := hHS.out (f '' S)
     exact (Homeomorph.separableSpace_iff (hemb.toHomeomorph.trans (Homeomorph.setCongr hEq))).2
       inferInstance⟩
@@ -831,22 +833,22 @@ private theorem perfectSpace_unitInterval : PerfectSpace unitInterval := by
   · let c' : unitInterval := ⟨(c : ℝ) + δ, by linarith [c.property.1], by linarith⟩
     have hc'ball : c' ∈ Metric.ball c ε := by
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      have : (c' : ℝ) - (c : ℝ) = δ := by simp [c']
+      have : (c' : ℝ) - (c : ℝ) = δ := by simp only [add_sub_cancel_left, c']
       rw [this, abs_of_pos hδpos]
       exact hδlt
     have heq : c' = c := mem_singleton_iff.1 (hball hc'ball)
     have hval : (c' : ℝ) = (c : ℝ) := congrArg Subtype.val heq
-    simp [c'] at hval
+    simp only [add_eq_left, c'] at hval
     linarith
   · let c' : unitInterval := ⟨(c : ℝ) - δ, by linarith, by linarith [c.property.2]⟩
     have hc'ball : c' ∈ Metric.ball c ε := by
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      have : (c' : ℝ) - (c : ℝ) = -δ := by simp [c']
+      have : (c' : ℝ) - (c : ℝ) = -δ := by simp only [sub_sub_cancel_left, c']
       rw [this, abs_neg, abs_of_pos hδpos]
       exact hδlt
     have heq : c' = c := mem_singleton_iff.1 (hball hc'ball)
     have hval : (c' : ℝ) = (c : ℝ) := congrArg Subtype.val heq
-    simp [c'] at hval
+    simp only [sub_eq_self, c'] at hval
     linarith
 
 private theorem cardinal_unitInterval : #unitInterval = 𝔠 :=
@@ -1009,7 +1011,7 @@ private def restrictBelow (α : OmegaOne) (N : OmegaOne → ℕ → Set OmegaOne
 
 private theorem restrictBelow_of_lt {α : OmegaOne} {N : OmegaOne → ℕ → Set OmegaOne}
     {β : OmegaOne} (hβ : β < α) (k : ℕ) : restrictBelow α N β k = N β k := by
-  simp [restrictBelow, hβ]
+  simp only [restrictBelow, hβ, ↓reduceIte]
 
 private theorem restrictBelow_congr {α : OmegaOne} {N₁ N₂ : OmegaOne → ℕ → Set OmegaOne}
     (heq : ∀ β < α, ∀ k, N₁ β k = N₂ β k) :
@@ -1289,7 +1291,7 @@ private theorem stagePiece_proj_ring (hCH : Cardinal.continuum.{0} = Cardinal.al
       Metric.closedBall (luzinMap hCH α) (stageRad hCH α (n + 1)) := by
   unfold stagePiece
   rcases hc : stageChoice hCH α n with _ | ⟨p, m₁, q⟩
-  · simp
+  · simp only [image_empty, empty_subset]
   · have hs := (stageChoice_spec hCH α n).1 p m₁ q hc
     rcases hs with ⟨hm₁, hpR, -, -, hpBall, -, hr₁_p, -, -, hr₁_gap⟩
     have hplt : p < α := mem_Iio.1 hpR.2
@@ -1331,7 +1333,7 @@ private theorem nhd_eq_stageNhd (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1
   unfold stageNhd
   have hres : restrictBelow α (fun β m ↦ if β < α then nhd hCH β m else {β}) =
       restrictBelow α (nhd hCH) :=
-    restrictBelow_congr fun β hβ m ↦ by simp [hβ]
+    restrictBelow_congr fun β hβ m ↦ by simp only [hβ, ↓reduceIte]
   rw [hres]
 
 private theorem stagePiece_nhd_eq (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1)
@@ -1365,7 +1367,7 @@ private theorem validLe_all (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) (�
     intro n
     rw [stagePiece_nhd_eq]
     rcases hc : stageChoice hCH α n with _ | ⟨p, m₁, q⟩
-    · simp
+    · simp only [image_empty, finite_empty, Finite.isClosed]
     · have hs := (stageChoice_spec hCH α n).1 p m₁ q hc
       exact hv.closed_image p (mem_Iio.1 hs.2.1.2) m₁
   have hproj_α : ∀ k, ∀ γ ∈ nhd hCH α k,
@@ -1556,7 +1558,7 @@ theorem two_sided_hit (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1)
   obtain ⟨j, hj⟩ := enumLe_surjective α ⟨γ, mem_Iic.2 hγα⟩
   let n : ℕ := Nat.pair j k
   have hkn : k ≤ n := Nat.right_le_pair j k
-  have hunp : (Nat.unpair n).1 = j := by simp [n, Nat.unpair_pair]
+  have hunp : (Nat.unpair n).1 = j := by simp only [Nat.unpair_pair, n]
   have hγeq : (enumLe α (Nat.unpair n).1).val = γ := by rw [hunp, hj]
   have hcan : CanPick hCH α (enumLe α (Nat.unpair n).1).val (stageRad hCH α n) := by
     rw [hγeq]
@@ -1704,7 +1706,7 @@ theorem isCompact_nhdBase (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1)
     dsimp only [piece]
     rw [stagePiece_nhd_eq]
     rcases hc : stageChoice hCH α n with _ | ⟨p, m₁, q⟩
-    · simp
+    · simp only [image_empty, finite_empty, Finite.isCompact]
     · have hs := (stageChoice_spec hCH α n).1 p m₁ q hc
       exact ih p (mem_Iio.1 hs.2.1.2) m₁
   have hfin_union : IsCompact (⋃ n ∈ Finset.Ico k (max k m), piece n) :=
@@ -1817,7 +1819,7 @@ theorem hereditarilySeparableSpace_base (hCH : Cardinal.continuum.{0} = Cardinal
       rw [hγ, inter_eq_left]
       exact hβ.trans (Iio_subset_Iio hβx)
     have hImgEq : luzinMap hCH '' (guess hCH γ ∩ Iio x.idx) = f '' A := by
-      rw [hEq]; ext c; simp [A₀, f, projBase]
+      rw [hEq]; ext c; simp only [mem_image, exists_exists_and_eq_and, projBase, A₀, f]
     have hcl : luzinMap hCH x.idx ∈ closure (luzinMap hCH '' (guess hCH γ ∩ Iio x.idx)) := by
       rw [hImgEq, himg]
       exact hST (mem_image_of_mem f hxS)
@@ -1946,7 +1948,7 @@ theorem completelyNormalSpace_base (hCH : Cardinal.continuum.{0} = Cardinal.alep
             rw [hγ, inter_eq_left]
             exact hβ.trans (Iio_subset_Iio hβx)
           have hImgEq : luzinMap hCH '' (guess hCH γ ∩ Iio x.idx) = projBase hCH '' E := by
-            rw [hEq]; ext c; simp [E_idx, projBase]
+            rw [hEq]; ext c; simp only [mem_image, exists_exists_and_eq_and, projBase, E_idx]
           have hcl : luzinMap hCH x.idx ∈ closure (luzinMap hCH '' (guess hCH γ ∩ Iio x.idx)) := by
             rwa [hImgEq]
           have hxclE : x ∈ closure E := by
@@ -1964,7 +1966,7 @@ theorem completelyNormalSpace_base (hCH : Cardinal.continuum.{0} = Cardinal.alep
     · intro n
       have hmem : U n ∈ 𝒰 := hUeq ▸ mem_range_self n
       rcases hmem with hEmp | (⟨⟨x, _⟩, hEq⟩ | ⟨S, hS, hEq⟩)
-      · rw [hEmp]; simp
+      · rw [hEmp]; simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, empty_disjoint]
       · rw [← hEq, (isClosed_nhdBase hCH x.val (k x)).closure_eq]
         exact hk x
       · rw [← hEq, Set.disjoint_left]
@@ -2041,7 +2043,7 @@ theorem perfectlyNormalSpace_base (hCH : Cardinal.continuum.{0} = Cardinal.aleph
           rw [hγ, inter_eq_left]
           exact hβ.trans (Iio_subset_Iio hβx)
         have hImgEq : luzinMap hCH '' (guess hCH γ ∩ Iio x.idx) = projBase hCH '' E := by
-          rw [hEq]; ext c; simp [E_idx, projBase]
+          rw [hEq]; ext c; simp only [mem_image, exists_exists_and_eq_and, projBase, E_idx]
         have hcl : luzinMap hCH x.idx ∈ closure (luzinMap hCH '' (guess hCH γ ∩ Iio x.idx)) := by
           rwa [hImgEq]
         have hxclE : x ∈ closure E := by
@@ -2078,7 +2080,7 @@ theorem subtract_eq_empty (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) {c :
     (hc : c ∉ range (projBase hCH)) : subtract hCH c = ∅ := by
   classical
   have hne : ¬∃ x : Base hCH, projBase hCH x = c := hc
-  simp [subtract, hne]
+  simp only [subtract, hne, ↓reduceDIte]
 
 /-- `subtract hCH c` is clopen in `Base hCH`. -/
 theorem isClopen_subtract (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) (c : unitInterval) :
@@ -2330,12 +2332,13 @@ private theorem isClosedEmbedding_sliceOne :
       exact continuous_id.prodMk continuous_const
     · intro U hUo
       refine ⟨U ×ˢ Set.univ, hUo.prod isOpen_univ, ?_⟩
-      ext x; simp
+      ext x; simp only [Ioc.mk_one, mem_univ, mk_preimage_prod_left]
   refine ⟨hemb, ?_⟩
   have hrange : range (fun x : Base hCH ↦
       (x, (⟨1, by norm_num, le_rfl⟩ : Set.Ioc (0 : ℝ) 1))) =
       Prod.snd ⁻¹' {(⟨1, by norm_num, le_rfl⟩ : Set.Ioc (0 : ℝ) 1)} := by
-    ext ⟨x, t⟩; simp [eq_comm]
+    ext ⟨x, t⟩; simp only [Ioc.mk_one, mem_range, eq_comm, Prod.mk.injEq, exists_and_right,
+        ↓existsAndEq, true_and, mem_preimage, mem_singleton_iff]
   rw [hrange]
   exact isClosed_singleton.preimage continuous_snd
 
@@ -2552,7 +2555,7 @@ private theorem continuous_proj (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1
   intro U hUo
   refine ⟨?_, fun c hc ↦ ?_⟩
   · have hEq : inlPt ⁻¹' (proj hCH ⁻¹' U) = (projBase hCH ⁻¹' U) ×ˢ Set.univ := by
-      ext ⟨x, t⟩; simp [inlPt, proj]
+      ext ⟨x, t⟩; simp only [mem_preimage, inlPt, proj, mem_prod, mem_univ, and_true]
     rw [hEq]
     exact (hUo.preimage (continuous_projBase hCH)).prod isOpen_univ
   · obtain ⟨ε, hεpos, hεsub⟩ := Metric.isOpen_iff.1 hUo c hc
@@ -3028,7 +3031,7 @@ private theorem exists_closed_proj_cover_countable_inter
         rw [hγ, inter_eq_left]
         exact hβ.trans (Iio_subset_Iio hβα)
       have hImgEq : luzinMap hCH '' (guess hCH γ ∩ Iio α) = projBase hCH '' E := by
-        rw [hEq]; ext d; simp [E_idx, projBase]
+        rw [hEq]; ext d; simp only [mem_image, exists_exists_and_eq_and, projBase, E_idx]
       have hcl : luzinMap hCH α ∈ closure (luzinMap hCH '' (guess hCH γ ∩ Iio α)) := by
         rwa [hImgEq]
       have hInCl : inrPt (projBase hCH ⟨α⟩) ∈ closure A₁ := by
@@ -3118,7 +3121,7 @@ private theorem openSeparated_inl_inr (hCH : Cardinal.continuum.{0} = Cardinal.a
   have hVA : ∀ n, Disjoint (closure (V n)) A₁ := fun n ↦ by
     have hmem : V n ∈ 𝒱 := hVeq ▸ mem_range_self n
     rcases hmem with hEmp | (⟨W, hW, hEq⟩ | ⟨c, hEq⟩)
-    · rw [hEmp]; simp
+    · rw [hEmp]; simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, empty_disjoint]
     · rw [← hEq, Set.disjoint_left]
       intro z hzcl hzA
       rw [← hAeq] at hzA
@@ -3189,7 +3192,7 @@ private theorem openSeparated_inl_inr (hCH : Cardinal.continuum.{0} = Cardinal.a
   have hUB : ∀ n, Disjoint (closure (U n)) B₀ := fun n ↦ by
     have hmem : U n ∈ 𝒰 := hUeq ▸ mem_range_self n
     rcases hmem with hEmp | ((⟨⟨c, m⟩, hEq⟩ | ⟨W, hW, hEq⟩) | ⟨⟨α, m⟩, hEq⟩)
-    · rw [hEmp]; simp
+    · rw [hEmp]; simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, empty_disjoint]
     · rw [← hEq, Set.disjoint_left]
       intro z hzcl hzB
       obtain ⟨p, hp⟩ :=
@@ -3300,7 +3303,7 @@ private theorem isEmbedding_baseSliceOne :
       exact continuous_id.prodMk continuous_const
     · intro U hUo
       refine ⟨U ×ˢ Set.univ, hUo.prod isOpen_univ, ?_⟩
-      ext x; simp
+      ext x; simp only [Ioc.mk_one, mem_univ, mk_preimage_prod_left]
   exact isOpenEmbedding_inlPt.isEmbedding.comp h1
 
 private theorem not_hereditarilyLindelofSpace : ¬HereditarilyLindelofSpace (Space hCH) := by

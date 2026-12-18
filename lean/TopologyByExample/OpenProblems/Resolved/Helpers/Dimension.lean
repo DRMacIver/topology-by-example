@@ -98,8 +98,8 @@ where
       (h : ∀ l, p l → IsOpen (s l)) : IsOpen (⋂ (l : Fin m) (_ : p l), s l) :=
     isOpen_iInter_of_finite fun l => by
       by_cases hl : p l
-      · simpa [hl] using h l hl
-      · simp [hl]
+      · simpa only [hl, iInter_true] using h l hl
+      · simp only [hl, iInter_of_empty, isOpen_univ]
 
 /-- A strongly zero-dimensional space has cozero covering dimension `0`. -/
 theorem cozeroCoveringDimLe_zero_of_stronglyZeroDimensional (h : StronglyZeroDimensional X) :
@@ -146,7 +146,7 @@ theorem cozeroCoveringDimLe_zero_of_stronglyZeroDimensional (h : StronglyZeroDim
   · intro p
     have : {j : Fin m | p ∈ Ψ ⁻¹' {j}} = {Ψ p} := by
       ext j
-      simp [eq_comm]
+      simp only [mem_preimage, mem_singleton_iff, eq_comm, ofPred_eq_eq_singleton]
     rw [this, ncard_singleton]
 
 /-- A space of cozero covering dimension `0` is strongly zero-dimensional. -/
@@ -186,7 +186,7 @@ theorem stronglyZeroDimensional_of_cozeroCoveringDimLe_zero (h : CozeroCoveringD
     by_contra hp
     simp only [mem_iUnion, mem_ofPred_eq, not_exists, not_not] at hp
     have := hsum p
-    simp [hp] at this
+    simp only [hp, Finset.sum_const_zero, zero_ne_one] at this
   obtain ⟨m, V, hV, hVcov, hVord⟩ := h k (fun i => {p | (G i p : ℝ) ≠ 0})
     (fun i => isOpen_ne_fun (continuous_subtypeVal.comp (hGc i)) continuous_const) hGcov
   -- the refinement is pairwise disjoint
@@ -220,7 +220,7 @@ theorem stronglyZeroDimensional_of_cozeroCoveringDimLe_zero (h : CozeroCoveringD
     simp only [mem_ofPred_eq, G, stoneCechExtend_stoneCechUnit, g, h'] at this
     intro hfx
     apply this
-    simp [hfx]
+    simp only [hfx, abs_zero, zero_div]
   · rw [← preimage_iUnion, hVcov, preimage_univ]
 
 /-- The cozero covering dimension of `X` is `0` exactly when `X` is strongly zero-dimensional. -/
@@ -448,7 +448,8 @@ theorem StronglyZeroDimensional.of_retract {X : Type u} {Y : Type v} [Topologica
   · obtain ⟨i, hi⟩ := (hV j).2
     refine ⟨i, fun y hy => ?_⟩
     have := hi hy
-    simpa [hrs] using this
+    simpa only [ne_eq, mem_ofPred_eq, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+        hrs] using this
   · rw [← preimage_iUnion, hVcov, preimage_univ]
 
 section Groups
@@ -531,7 +532,7 @@ theorem stronglyZeroDimensional_of_isRFactorizableGroup [NonarchimedeanGroup G]
       have hp : y⁻¹ * x ∈ (O i m : Set G) := hPle m i m le_rfl hy
       have hp' : x⁻¹ * y ∈ (O i m : Set G) := by
         have := (O i m).inv_mem hp
-        simpa using this
+        simpa only [SetLike.mem_coe, mul_inv_rev, inv_inv, OpenSubgroup.mem_toSubgroup] using this
       have hw : π i (x⁻¹ * y) ∈ W i m := hOsub i m hp'
       have := hm hw
       simp only [mem_preimage, mem_ofPred_eq, map_mul, map_inv, mul_inv_cancel_left] at this
@@ -715,7 +716,7 @@ theorem continuous_wageFun : Continuous (wageFun d) := by
     have hd1 : ∀ᶠ p : Refined d × d.A in 𝓝 (y', x'),
         cdist ((toRefined d).symm p.1) x < δ / 2 := by
       have h := hfst.eventually (eventually_cdist_lt y (half_pos hδ))
-      simpa [← hxy] using h
+      simpa only [← hxy] using h
     have hd2 : ∀ᶠ p : Refined d × d.A in 𝓝 (y', x'), cdist p.2.val x < δ / 2 :=
       hsnd.eventually (eventually_cdist_lt x (half_pos hδ))
     filter_upwards [hs, hd1, hd2] with p hps hp1 hp2
@@ -765,7 +766,7 @@ theorem not_exists_isClopen_separating :
   classical
   let diag : ∀ x, x ∈ d.A → Refined d × d.A := fun x hx => (toRefined d x, ⟨x, hx⟩)
   have hdiag : ∀ x (hx : x ∈ d.A), wageFun d (diag x hx) = sup01 x := by
-    intro x hx; simp [diag, wageFun, hfun_self]
+    intro x hx; simp only [wageFun, Equiv.symm_apply_apply, hfun_self, diag]
   set U := {x | ∃ hx : x ∈ d.A, diag x hx ∈ V} with hUdef
   set U' := {x | ∃ hx : x ∈ d.A, diag x hx ∉ V} with hU'def
   have hev : ∀ x (hx : x ∈ d.A) (O : Set (Refined d × d.A)), IsOpen O → diag x hx ∈ O →
@@ -984,7 +985,7 @@ theorem nonarchimedeanGroup_partTopology :
   obtain ⟨I, hIf, hIP, hIU⟩ := mem_nhds_one_partTopology.1 hU
   let H : Subgroup (FreeBoolean X) := ⨅ s ∈ I, partitionSubgroup s
   have hH : (H : Set (FreeBoolean X)) = ⋂ s ∈ I, (partitionSubgroup s : Set _) := by
-    simp [H]
+    simp only [Subgroup.coe_iInf, H]
   have hmem : (H : Set (FreeBoolean X)) ∈ 𝓝 (1 : FreeBoolean X) :=
     mem_nhds_one_partTopology.2 ⟨I, hIf, hIP, hH.ge⟩
   exact ⟨⟨H, Subgroup.isOpen_of_mem_nhds H hmem⟩, hH ▸ hIU⟩
@@ -1325,7 +1326,7 @@ def supportSubgroup (S : Set (ℕ → Bool)) : Subgroup CantorFreeBoolean where
   one_mem' := by
     intro x hx
     change x ∈ support (1 : FreeBoolean (ℕ → Bool)) at hx
-    simp at hx
+    simp only [support_one, Finset.notMem_empty] at hx
   mul_mem' := by
     intro g h hg hh x hx
     have := (mem_support_mul (g := (g : FreeBoolean (ℕ → Bool))) (h := h) (x := x)).1 hx
@@ -1498,7 +1499,7 @@ theorem exists_finset_cover_of_finiteIndex {G : Type u} [Group G] (H : Subgroup 
   obtain ⟨h, hh⟩ := QuotientGroup.mk_out_eq_mul H x
   refine mem_iUnion₂.2 ⟨(x : G ⧸ H).out, Finset.mem_image_of_mem _ (Finset.mem_univ _),
     h⁻¹, inv_mem h.property, ?_⟩
-  simp [hh]
+  simp only [hh, mul_inv_cancel_right]
 
 /-- A topological group with a finite-index base is precompact. -/
 theorem HasFiniteIndexBase.isPrecompactGroup {G : Type u} [Group G] [TopologicalSpace G]

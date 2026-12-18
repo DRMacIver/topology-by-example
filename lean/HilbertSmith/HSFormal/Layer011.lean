@@ -54,12 +54,17 @@ noncomputable def dilC : X ⟶ splitCone X where
     obtain rfl : i = j + 1 := hij.symm
     rw [splitCone_d]
     apply biprod.hom_ext
-    · simp
+    · simp only [add_left_inj, biprod.lift_fst_assoc, neg_comp, assoc, BinaryBicone.inr_fst,
+        comp_zero, neg_zero, biprod.lift_fst, comp_neg, HomologicalComplex.d_comp_d_assoc,
+        zero_comp]
     · by_cases hj : j = l + 1
       · subst hj
-        simp
+        simp only [add_eq_left, one_ne_zero, ↓reduceIte, biprod.lift_fst_assoc, neg_comp, assoc,
+            BinaryBicone.inr_snd, comp_id, ComplexShape.down_Rel, not_false_eq_true,
+            HomologicalComplex.shape, zero_comp, neg_zero, biprod.lift_snd, comp_neg]
       · rw [X.shape (j + 1) (l + 1) (fun h ↦ hj (by simp at h; omega))]
-        simp [hj]
+        simp only [zero_comp, neg_zero, add_left_inj, biprod.lift_fst_assoc, hj, ↓reduceIte, assoc,
+            biprod.lift_snd, comp_zero]
 
 /-- The component `splitCone X ⟶ X` of the dilation. -/
 noncomputable def dilB : splitCone X ⟶ X where
@@ -70,8 +75,10 @@ noncomputable def dilB : splitCone X ⟶ X where
     apply biprod.hom_ext'
     · by_cases hj : j = l + 1
       · subst hj
-        simp
-      · simp [hj, show j + 1 ≠ l + 1 + 1 by omega]
+        simp only [↓reduceIte, add_eq_left, one_ne_zero, biprod.inl_desc_assoc, id_comp,
+            left_eq_add, assoc, biprod.inr_desc, BinaryBicone.inl_fst_assoc]
+      · simp only [show j + 1 ≠ l + 1 + 1 by omega, ↓reduceIte, add_left_inj,
+          biprod.inl_desc_assoc, zero_comp, hj, assoc, biprod.inr_desc, comp_zero]
     · split_ifs <;> simp
 
 variable (e) in
@@ -84,12 +91,17 @@ noncomputable def dilD : splitCone X ⟶ splitCone X where
     rw [splitCone_d]
     apply biprod.hom_ext'
     · apply biprod.hom_ext
-      · simp
+      · simp only [add_left_inj, biprod.map_fst_assoc, BinaryBicone.inl_fst_assoc, assoc,
+          BinaryBicone.inr_fst, comp_zero, biprod.inr_map]
       · by_cases hj : j = l + 1
         · subst hj
-          simp
-        · simp [hj, show j + 1 ≠ l + 1 + 1 by omega]
-    · simp
+          simp only [↓reduceIte, add_eq_left, one_ne_zero, biprod.map_fst_assoc, sub_comp, id_comp,
+              comp_sub, BinaryBicone.inl_fst_assoc, BinaryBicone.inr_snd, assoc, comp_id,
+              left_eq_add, biprod.inr_map]
+        · simp only [show j + 1 ≠ l + 1 + 1 by omega, ↓reduceIte, add_left_inj,
+            biprod.map_fst_assoc, zero_comp, comp_zero, hj, assoc, biprod.inr_map]
+    · simp only [add_left_inj, biprod.map_fst_assoc, BinaryBicone.inr_fst_assoc, zero_comp, assoc,
+        biprod.inr_map]
 
 variable {h l}
 
@@ -112,20 +124,35 @@ lemma dilB_comp_dilC_add : dilB l ≫ dilC h l + dilD e l ≫ dilD e l = dilD e 
   apply biprod.hom_ext' <;> apply biprod.hom_ext
   · by_cases hn : n = l + 1 + 1
     · subst hn
-      simpa using dil_key hh
-    · simp [hn]
+      simpa only [↓reduceIte, add_eq_left, one_ne_zero, comp_add, biprod.inl_desc_assoc, id_comp,
+          biprod.inl_map_assoc, biprod.inl_map, sub_comp, comp_sub, add_comp, biprod.lift_fst,
+          BinaryBicone.inl_fst, assoc, comp_id, comp_neg] using dil_key hh
+    · simp only [hn, ↓reduceIte, comp_add, biprod.inl_desc_assoc, zero_comp, biprod.inl_map_assoc,
+        biprod.inl_map, comp_zero, add_zero]
   · by_cases hn : n = l + 1 + 1
     · subst hn
-      simp
-    · simp [hn]
+      simp only [↓reduceIte, add_eq_left, one_ne_zero, comp_add, biprod.inl_desc_assoc, id_comp,
+          biprod.inl_map_assoc, biprod.inl_map, sub_comp, comp_sub, add_comp, biprod.lift_snd,
+          BinaryBicone.inl_snd, assoc, comp_zero, sub_self, add_zero]
+    · simp only [hn, ↓reduceIte, comp_add, biprod.inl_desc_assoc, zero_comp, biprod.inl_map_assoc,
+        biprod.inl_map, comp_zero, add_zero]
   · by_cases hn : n = l + 1
     · subst hn
-      simp
-    · simp [hn]
+      simp only [left_eq_add, one_ne_zero, ↓reduceIte, ComplexShape.down_Rel, add_eq_left,
+          not_false_eq_true, HomologicalComplex.shape, zero_comp, neg_zero, comp_add,
+          biprod.inr_desc_assoc, biprod.inr_map_assoc, biprod.inr_map, sub_comp, id_comp, comp_sub,
+          add_comp, assoc, biprod.lift_fst, comp_zero, BinaryBicone.inr_fst, sub_self, add_zero]
+    · simp only [hn, ↓reduceIte, comp_add, biprod.inr_desc_assoc, zero_comp, biprod.inr_map_assoc,
+        biprod.inr_map, comp_zero, add_zero]
   · by_cases hn : n = l + 1
     · subst hn
-      simpa using dil_key hh
-    · simp [hn]
+      simpa only [left_eq_add, one_ne_zero, ↓reduceIte, ComplexShape.down_Rel, add_eq_left,
+          not_false_eq_true, HomologicalComplex.shape, zero_comp, neg_zero, comp_add,
+          biprod.inr_desc_assoc, biprod.inr_map_assoc, biprod.inr_map, sub_comp, id_comp, comp_sub,
+          add_comp, assoc, biprod.lift_snd, comp_neg, BinaryBicone.inr_snd,
+          comp_id] using dil_key hh
+    · simp only [hn, ↓reduceIte, comp_add, biprod.inr_desc_assoc, zero_comp, biprod.inr_map_assoc,
+        biprod.inr_map, comp_zero, add_zero]
 
 end
 
@@ -135,12 +162,16 @@ lemma dilB_comp_add : dilB l ≫ e + dilD e l ≫ dilB l = dilB l := by
   apply biprod.hom_ext'
   · by_cases hn : n = l + 1 + 1
     · subst hn
-      simp
-    · simp [hn]
+      simp only [↓reduceIte, add_eq_left, one_ne_zero, comp_add, biprod.inl_desc_assoc, id_comp,
+          biprod.inl_map_assoc, biprod.inl_desc, comp_id, add_sub_cancel]
+    · simp only [hn, ↓reduceIte, comp_add, biprod.inl_desc_assoc, zero_comp, biprod.inl_map_assoc,
+        biprod.inl_desc, comp_zero, add_zero]
   · by_cases hn : n = l + 1
     · subst hn
-      simp [e.comm]
-    · simp [hn]
+      simp only [left_eq_add, one_ne_zero, ↓reduceIte, comp_add, biprod.inr_desc_assoc,
+          biprod.inr_map_assoc, biprod.inr_desc, sub_comp, id_comp, e.comm, add_sub_cancel]
+    · simp only [hn, ↓reduceIte, comp_add, biprod.inr_desc_assoc, zero_comp, biprod.inr_map_assoc,
+        biprod.inr_desc, comp_zero, add_zero]
 
 /-- The homotopy `h` with its component in degree `l + 1` removed. -/
 def dilH₁ : ∀ i j, X.X i ⟶ X.X j := fun i j ↦ if i = l + 1 then 0 else h.hom i j
@@ -154,14 +185,16 @@ lemma comp_add_dilC_comp : e ≫ e + dilC h l ≫ dilB l =
   rw [← HomologicalComplex.comp_f, comm_succ h m]
   by_cases hm : m = l
   · subst hm
-    simp
+    simp only [ComplexShape.down_Rel, add_eq_left, one_ne_zero, not_false_eq_true,
+        HomologicalComplex.shape, zero_comp, neg_zero, left_eq_add, ↓reduceIte, comp_zero,
+        neg_comp, zero_add, add_zero]
     abel
   · by_cases hm' : m = l + 1
     · subst hm'
-      simp
+      simp only [↓reduceIte, comp_id, add_eq_left, one_ne_zero, comp_zero, add_zero, zero_add]
       abel
     · rw [X.shape (m + 1) (l + 1) (by simp; omega)]
-      simp [hm, hm']
+      simp only [zero_comp, neg_zero, add_left_inj, hm', ↓reduceIte, comp_zero, hm, add_zero]
       abel
 
 section
@@ -185,16 +218,29 @@ lemma comp_dilC_add : e ≫ dilC h l + dilC h l ≫ dilD e l =
     · subst hm
       have key := congrArg (X.d (l + 1 + 1) (l + 1) ≫ ·) hKI
       simp only [comp_sub, HomologicalComplex.d_comp_d_assoc, zero_comp, sub_eq_zero] at key
-      simp [key]
+      simp only [add_eq_left, one_ne_zero, ↓reduceIte, add_comp, assoc, biprod.lift_fst, comp_neg,
+          HomologicalComplex.Hom.comm_assoc, biprod.map_fst, comp_sub, comp_id,
+          biprod.lift_fst_assoc, neg_comp, key, sub_neg_eq_add, neg_add_cancel_comm_assoc,
+          ↓reduceDIte, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, id_comp,
+          BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inr_fst]
     · rw [X.shape (m + 1) (l + 1) (by simp; omega)]
-      simp
+      simp only [zero_comp, neg_zero, add_left_inj, add_comp, assoc, biprod.lift_fst, comp_zero,
+          biprod.map_fst, biprod.lift_fst_assoc, add_zero, ↓reduceDIte,
+          HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, id_comp, BinaryBicone.inr_fst_assoc,
+          BinaryBicone.inr_fst]
   · by_cases hm : m = l
     · subst hm
-      simp
+      simp only [ComplexShape.down_Rel, add_eq_left, one_ne_zero, not_false_eq_true,
+          HomologicalComplex.shape, zero_comp, neg_zero, ↓reduceIte, left_eq_add, add_comp, assoc,
+          biprod.lift_snd, comp_neg, biprod.map_snd, comp_sub, comp_id, biprod.lift_snd_assoc,
+          neg_comp, sub_neg_eq_add, ↓reduceDIte, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
+          id_comp, BinaryBicone.inr_fst_assoc, comp_zero, add_zero, BinaryBicone.inr_snd]
       rw [← hKI]
       abel
     · rw [hY m (m + 1) (Or.inl hm)]
-      simp [hm]
+      simp only [add_left_inj, hm, ↓reduceIte, add_comp, assoc, biprod.lift_snd, comp_zero,
+          biprod.map_snd, add_zero, zero_comp, ↓reduceDIte, HomologicalComplex.XIsoOfEq_rfl,
+          Iso.refl_hom, id_comp, BinaryBicone.inr_fst_assoc]
 
 variable (h l) in
 /-- The dilation of `e`, an endomorphism of `X ⊞ splitCone X`. -/
@@ -208,10 +254,18 @@ lemma dilε_comp_dilε : dilε h l ≫ dilε h l = dilε h l + biprod.fst ≫
     (Homotopy.nullHomotopicMap (dilH₁ (h := h) (l := l)) ≫ biprod.inl +
       Homotopy.nullHomotopicMap (dilH₂ Y) ≫ biprod.inr) := by
   apply biprod.hom_ext' <;> apply biprod.hom_ext
-  · simpa [dilε] using comp_add_dilC_comp
-  · simpa [dilε] using comp_dilC_add Y hY hKI
-  · simpa [dilε] using dilB_comp_add
-  · simpa [dilε] using dilB_comp_dilC_add hh
+  · simpa only [dilε, biprod.inl_desc_assoc, biprod.lift_desc, add_comp, assoc, biprod.lift_fst,
+      comp_add, biprod.inl_desc, BinaryBicone.inl_fst_assoc, BinaryBicone.inl_fst, comp_id,
+      BinaryBicone.inr_fst, comp_zero, add_zero] using comp_add_dilC_comp
+  · simpa only [dilε, biprod.inl_desc_assoc, biprod.lift_desc, add_comp, assoc, biprod.lift_snd,
+      comp_add, biprod.inl_desc, BinaryBicone.inl_fst_assoc, BinaryBicone.inl_snd, comp_zero,
+      BinaryBicone.inr_snd, comp_id, zero_add] using comp_dilC_add Y hY hKI
+  · simpa only [dilε, biprod.inr_desc_assoc, biprod.lift_desc, add_comp, assoc, biprod.lift_fst,
+      comp_add, biprod.inr_desc, BinaryBicone.inr_fst_assoc, zero_comp,
+      add_zero] using dilB_comp_add
+  · simpa only [dilε, biprod.inr_desc_assoc, biprod.lift_desc, add_comp, assoc, biprod.lift_snd,
+      comp_add, biprod.inr_desc, BinaryBicone.inr_fst_assoc, zero_comp,
+      add_zero] using dilB_comp_dilC_add hh
 
 /-- The homotopy `ε ≫ ε ≃ ε` of the dilation. -/
 noncomputable def dilHomotopy : Homotopy (dilε h l ≫ dilε h l) (dilε h l) :=
@@ -225,7 +279,9 @@ noncomputable def dilHomotopy : Homotopy (dilε h l ≫ dilε h l) (dilε h l) :
 
 lemma dilHomotopy_hom_eq_zero (i j : ℤ) (h₁ : dilH₁ (h := h) (l := l) i j = 0) (h₂ : Y i j = 0) :
     (dilHomotopy Y hY hKI hh).hom i j = 0 := by
-  simp [dilHomotopy, h₁, dilH₂, h₂]
+  simp only [dilHomotopy, Homotopy.trans_hom, Homotopy.ofEq_hom, Pi.zero_apply, Homotopy.add_hom,
+      Homotopy.refl_hom, Homotopy.compLeft_hom, Homotopy.compRight_hom, Homotopy.nullHomotopy_hom,
+      h₁, zero_comp, dilH₂, h₂, add_zero, comp_zero]
 
 end
 
@@ -296,7 +352,7 @@ lemma qsum_neg {A B : P} (a : A ⟶ A) (b : B ⟶ B) (φ : A ⟶ B) :
 
 @[simp]
 lemma qsum_zero {A B : P} (a : A ⟶ A) (b : B ⟶ B) : qsum a b 0 = 0 := by
-  simp [qsum]
+  simp only [qsum, comp_zero, add_zero, zero_comp, sub_self]
 
 variable {X : ChainComplex P ℤ} (e : X ⟶ X)
 
@@ -304,7 +360,8 @@ variable {X : ChainComplex P ℤ} (e : X ⟶ X)
 def improve : X ⟶ X := e ≫ e + e ≫ e - e
 
 lemma improve_f (n : ℤ) : (improve e).f n = e.f n ≫ e.f n + e.f n ≫ e.f n - e.f n := by
-  simp [improve]
+  simp only [improve, HomologicalComplex.sub_f_apply, HomologicalComplex.add_f_apply,
+      HomologicalComplex.comp_f]
 
 variable {e} (h : Homotopy (e ≫ e) e)
 
@@ -324,7 +381,7 @@ lemma improveHomotopy_hom (i j : ℤ) : (improveHomotopy h).hom i j =
 
 lemma improveHomotopy_hom_eq_zero (i j : ℤ) (h0 : h.hom i j = 0) :
     (improveHomotopy h).hom i j = 0 := by
-  simp [improveHomotopy_hom, h0]
+  simp only [improveHomotopy_hom, h0, comp_zero, zero_comp, add_zero, sub_self]
 
 include h in
 lemma quotient_map_improve : (HomotopyCategory.quotient P _).map (improve e) =
@@ -340,12 +397,12 @@ def improveY (l : ℤ) : ∀ i j, X.X i ⟶ X.X (j + 1) := fun i j ↦
 lemma improveY_eq_zero (l i j : ℤ) (hij : i ≠ l ∨ j ≠ l + 1) : improveY h l i j = 0 := by
   rcases hij with hi | hj
   · rw [improveY, h.zero i (l + 1) (by simp; omega)]
-    simp
+    simp only [zero_comp, qsum_zero, neg_zero]
   · rw [improveY, h.zero (l + 1) (j + 1) (by simp; omega)]
-    simp
+    simp only [comp_zero, qsum_zero, neg_zero]
 
 lemma improveY_eq_zero_of_hom (l i j : ℤ) (h0 : h.hom i (l + 1) = 0) : improveY h l i j = 0 := by
-  simp [improveY, h0]
+  simp only [improveY, h0, zero_comp, qsum_zero, neg_zero]
 
 lemma improve_comm (l : ℤ) (hh : h.hom (l + 1 + 1) (l + 1 + 1 + 1) = 0) :
     (improveHomotopy h).hom (l + 1) (l + 1 + 1) ≫ (improve e).f (l + 1 + 1) -
@@ -422,7 +479,7 @@ variable (p b) in
 def fixed : Submodule R (∀ w, V w) := LinearMap.ker (act p b - LinearMap.id)
 
 lemma mem_fixed {x : ∀ w, V w} : x ∈ fixed p b ↔ act p b x = x := by
-  simp [fixed, sub_eq_zero]
+  simp only [fixed, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.id_coe, id_eq, sub_eq_zero]
 
 variable (p b) in
 /-- The interval family `P[u, v] = 𝕍_{[u,v]} ∩ ker (p̂ - 1)`. -/
@@ -530,7 +587,8 @@ noncomputable def eproj (v : ℤ) : (∀ w, V w) →ₗ[R] (∀ w, V w) :=
     Submodule.projectionOnto _ _ (exists_isCompl (Dw p b v)).choose_spec
 
 lemma eproj_mem (v : ℤ) (x : ∀ w, V w) : eproj p b v x ∈ Dw p b v := by
-  simp [eproj]
+  simp only [eproj, LinearMap.coe_comp, Submodule.coe_subtype, Function.comp_apply,
+      Submodule.coe_projectionOnto_apply, Submodule.projection_apply_mem]
 
 lemma eproj_of_mem {v : ℤ} {y : ∀ w, V w} (hy : y ∈ Dw p b v) : eproj p b v y = y := by
   exact congrArg Subtype.val

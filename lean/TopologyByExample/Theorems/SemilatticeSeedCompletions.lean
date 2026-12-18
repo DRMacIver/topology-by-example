@@ -109,12 +109,14 @@ private theorem not_cozeroComplementedSpace_onePoint_discrete {X : Type*} [Topol
           rw [OnePoint.isOpen_iff_of_mem (by simp)]
           refine ⟨isClosed_discrete _, ?_⟩
           have : (OnePoint.some ⁻¹' (OnePoint.some '' F)ᶜ : Set X)ᶜ = F := by
-            ext x; simp
+            ext x; simp only [preimage_compl, compl_compl, mem_preimage, mem_image,
+                OnePoint.some_eq_iff, exists_eq_right]
           rw [this]
           exact hFfin.isCompact
         refine Filter.mem_of_superset (hopen.mem_nhds (by simp)) fun w hw ↦ ?_
         cases w with
-        | infty => simpa [f] using hε
+        | infty => simpa only [one_div, dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, abs_zero,
+            gt_iff_lt, f] using hε
         | coe x =>
           change dist (f (OnePoint.some x)) (f OnePoint.infty) < ε
           simp only [Real.dist_eq, f, sub_zero]
@@ -129,7 +131,7 @@ private theorem not_cozeroComplementedSpace_onePoint_discrete {X : Type*} [Topol
             have h2 : (N : ℝ) ≤ ((Classical.choose hx : ℕ) : ℝ) + 1 := by
               exact_mod_cast (hge.trans (Nat.le_succ _))
             nlinarith
-          · simpa using hε
+          · simpa only [abs_zero, gt_iff_lt] using hε
       | coe x =>
         have hsing : IsOpen ({(x : OnePoint X)} : Set (OnePoint X)) := by
           simpa using OnePoint.isOpen_image_coe.mpr (isOpen_discrete ({x} : Set X))
@@ -141,7 +143,8 @@ private theorem not_cozeroComplementedSpace_onePoint_discrete {X : Type*} [Topol
     have hzero : f ⁻¹' {0} = Uᶜ := by
       ext z
       cases z with
-      | infty => simp [U, f]
+      | infty => simp only [one_div, mem_preimage, mem_singleton_iff, mem_compl_iff, mem_range,
+          OnePoint.coe_ne_infty, exists_const, not_false_eq_true, f, U]
       | coe x =>
         simp only [U, mem_compl_iff, mem_range, OnePoint.coe_eq_coe, mem_preimage,
           mem_singleton_iff, f]
@@ -199,7 +202,8 @@ private theorem not_cozeroComplementedSpace_onePoint_discrete {X : Type*} [Topol
       have hlt : |g (x : OnePoint X)| < 1 / ((n : ℝ) + 1) := hWsub hmem
       linarith [show (1 : ℝ) / ((n : ℝ) + 1) ≤ |g (x : OnePoint X)| from hx]
     have hUcount : (OnePoint.some ⁻¹' U : Set X).Countable := by
-      have : OnePoint.some ⁻¹' U = range e := by ext x; simp [U]
+      have : OnePoint.some ⁻¹' U = range e := by ext x; simp only [mem_preimage, mem_range,
+          OnePoint.some_eq_iff, U]
       rw [this]; exact countable_range e
     have hall : (univ : Set X).Countable := by
       refine (hUcount.union hcount).mono fun x _ ↦ ?_
@@ -402,7 +406,7 @@ private theorem exists_tail_subset_of_finite_open_cover_omegaOne {m : ℕ}
   cases m with
   | zero =>
     have : (⊥ : OmegaOne) ∈ (⋃ i : Fin 0, U i) := hUcov.symm ▸ mem_univ _
-    simp at this
+    simp only [iUnion_of_empty, mem_empty_iff_false] at this
   | succ m =>
     let seq : ℕ → OmegaOne := Nat.rec ⊥ fun n a ↦
       Classical.choose (hstep ⟨n % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩ a)
@@ -450,15 +454,15 @@ private theorem zeroDimensional_left_plank (γ : OmegaOne) :
     by_cases hbot : a = ⊥
     · refine ⟨{⊥}, ⟨isClosed_singleton, ?_⟩, hbot, singleton_subset_iff.mpr (hbot ▸ haU)⟩
       have heq : ({⊥} : Set OmegaOne) = Iio (Order.succ ⊥) := by
-        ext x; simp
+        ext x; simp only [mem_singleton_iff, Order.Iio_succ, Iic_bot]
       rw [heq]; exact isOpen_Iio
     · obtain ⟨b, hba, hIoc⟩ := exists_Ioc_subset_of_mem_nhds hnhds ⟨⊥, bot_lt_iff_ne_bot.mpr hbot⟩
       refine ⟨Ioc b a, ⟨?_, ?_⟩, ⟨hba, le_rfl⟩, hIoc⟩
       · have heq : Ioc b a = Ici (Order.succ b) ∩ Iic a := by
-          ext x; simp
+          ext x; simp only [mem_Ioc, Order.Ici_succ, mem_inter_iff, mem_Ioi, mem_Iic]
         rw [heq]; exact isClosed_Ici.inter isClosed_Iic
       · have heq : Ioc b a = Ioo b (Order.succ a) := by
-          ext x; simp
+          ext x; simp only [mem_Ioc, Order.Ioo_succ_right]
         rw [heq]; exact isOpen_Ioo
   have hclopen_nat : ∀ (k : OnePoint ℕ) (W : Set (OnePoint ℕ)), IsOpen W → k ∈ W →
       ∃ V : Set (OnePoint ℕ), IsClopen V ∧ k ∈ V ∧ V ⊆ W := by
@@ -479,7 +483,8 @@ private theorem zeroDimensional_left_plank (γ : OmegaOne) :
         rw [OnePoint.isOpen_iff_of_mem (by simp [V])]
         refine ⟨isClosed_discrete _, ?_⟩
         have : (OnePoint.some ⁻¹' V : Set ℕ)ᶜ = (OnePoint.some ⁻¹' W : Set ℕ)ᶜ := by
-          ext n; simp [V]
+          ext n; simp only [preimage_compl, compl_compl, mem_preimage, mem_image, mem_compl_iff,
+              OnePoint.some_eq_iff, exists_eq_right, V]
         rw [this]; exact hfin.isCompact
       refine ⟨V, ⟨hVcl, hVop⟩, by simp [V], fun z hz ↦ ?_⟩
       cases z with
@@ -494,7 +499,7 @@ private theorem zeroDimensional_left_plank (γ : OmegaOne) :
     obtain ⟨W', hW'o, rfl⟩ := isOpen_induced_iff.mp hWo
     obtain ⟨A, B, hAo, hBo, hxA, hxB, hAB⟩ := isOpen_prod_iff.mp hW'o x.val.val.1 x.val.val.2 hxU
     obtain ⟨a, ha_eq, _⟩ := x.property
-    have haA : a ∈ OnePoint.some ⁻¹' A := by simpa [ha_eq] using hxA
+    have haA : a ∈ OnePoint.some ⁻¹' A := by simpa only [mem_preimage, ha_eq] using hxA
     obtain ⟨V₁, hV₁cl, haV₁, hV₁A⟩ := hclopen_ord a _ (hAo.preimage OnePoint.continuous_coe) haA
     obtain ⟨V₂, hV₂cl, hxV₂, hV₂B⟩ := hclopen_nat x.val.val.2 B hBo hxB
     let V : Set {p : DeletedTychonoffPlank // p ∈ L} :=
@@ -503,7 +508,8 @@ private theorem zeroDimensional_left_plank (γ : OmegaOne) :
       have hK : IsCompact (V₁ ∩ Iic γ) := (OmegaOne.isCompact_Iic γ).of_isClosed_subset
         (hV₁cl.isClosed.inter isClosed_Iic) inter_subset_right
       have hIic_open : IsOpen (Iic γ : Set OmegaOne) := by
-        have heq : (Iic γ : Set OmegaOne) = Iio (Order.succ γ) := by ext z; simp
+        have heq : (Iic γ : Set OmegaOne) = Iio (Order.succ γ) := by ext z; simp only [mem_Iic,
+            Order.Iio_succ]
         rw [heq]; exact isOpen_Iio
       exact ⟨(hK.image OnePoint.continuous_coe).isClosed,
         OnePoint.isOpen_image_coe.mpr (hV₁cl.isOpen.inter hIic_open)⟩
@@ -559,7 +565,8 @@ theorem deletedTychonoffPlank_finiteDimensionalSpace :
   let L : Set DeletedTychonoffPlank := {p | ∃ a : OmegaOne, p.val.1 = a ∧ a ≤ γ}
   have hL_clopen : IsClopen L := by
     have hIic : IsClopen (Iic γ : Set OmegaOne) := ⟨isClosed_Iic, by
-      have heq : (Iic γ : Set OmegaOne) = Iio (Order.succ γ) := by ext a; simp
+      have heq : (Iic γ : Set OmegaOne) = Iio (Order.succ γ) := by ext a; simp only [mem_Iic,
+          Order.Iio_succ]
       rw [heq]; exact isOpen_Iio⟩
     have hK : IsCompact (Iic γ : Set OmegaOne) := OmegaOne.isCompact_Iic γ
     have hL_eq : L = (fun p : DeletedTychonoffPlank ↦ p.val.1) ⁻¹' (OnePoint.some '' Iic γ) := by
@@ -702,7 +709,8 @@ theorem particularPointCountable_not_finiteDimensionalSpace :
     | coe k =>
       by_cases hk : k < n + 2
       · refine mem_iUnion.mpr ⟨⟨k, by omega⟩, ?_⟩
-        simp [U, hk]
+        simp only [singleton_union, hk, ↓reduceIte, mem_insert_iff, ClosedExtension.some_ne_point,
+            mem_singleton_iff, or_true, U]
       · refine mem_iUnion.mpr ⟨⟨n + 2, by omega⟩, ?_⟩
         simp only [U, lt_irrefl, ↓reduceIte, mem_union, mem_singleton_iff, mem_ofPred_eq]
         exact Or.inr ⟨k, rfl, not_lt.mp hk⟩
@@ -728,7 +736,7 @@ theorem particularPointCountable_not_finiteDimensionalSpace :
     let f : Fin (n + 2) → Fin (n + 3) := fun i ↦ ⟨i.val, by omega⟩
     have hf : Injective f := fun a b h ↦ by
       apply Fin.ext
-      simpa [f] using congrArg Fin.val h
+      simpa only [f] using congrArg Fin.val h
     have hsub : range f ⊆ {i : Fin (n + 3) | ClosedExtension.point ∈ V i} := by
       rintro _ ⟨i, rfl⟩; exact hmem i
     have hrc : (range f).ncard = n + 2 := by
@@ -771,7 +779,7 @@ theorem rationalSequence_not_finiteDimensionalSpace :
     have hQlt : #Q < 𝔠 := Cardinal.mk_le_aleph0.trans_lt Cardinal.aleph0_lt_continuum
     have hsum : #Q + #Irr = 𝔠 := by
       have hcompl : Irr = Qᶜ := by
-        ext x; simp [Q, Irr]
+        ext x; simp only [mem_ofPred_eq, mem_compl_iff, Decidable.not_not, Irr, Q]
       rw [hcompl]
       have heq : (Q ⊕ (Qᶜ : Set RationalSequence)) ≃ ℝ :=
         (Equiv.Set.sumCompl Q).trans RationalSequence.toReal
@@ -1137,7 +1145,7 @@ private theorem continuous_planeToCircleTailed : Continuous planeToCircleTailed 
 private theorem injective_planeToCircleTailed : Injective planeToCircleTailed := by
   rintro ⟨x₁, y₁⟩ ⟨x₂, y₂⟩ h
   have h1 : Circle.exp (Real.arctan x₁) = Circle.exp (Real.arctan x₂) := by
-    simpa [planeToCircleTailed] using congrArg Prod.fst h
+    simpa only [planeToCircleTailed, one_div] using congrArg Prod.fst h
   have h2 := congrArg Prod.snd h
   have hθ : Real.arctan x₁ = Real.arctan x₂ := by
     have hce : Complex.exp (Real.arctan x₁ * Complex.I) =
@@ -1163,7 +1171,7 @@ private theorem injective_planeToCircleTailed : Injective planeToCircleTailed :=
         nlinarith
       · have : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hpos
         nlinarith
-    rw [hk0] at hreal; simpa using hreal
+    rw [hk0] at hreal; simpa only [Real.arctan_inj, Int.cast_zero, zero_mul, add_zero] using hreal
   have hx : x₁ = x₂ := Real.arctan_injective hθ
   have hstem : Injective (tailedBouquet.edge 0) :=
     (CWComplexes.FinGraph.isEmbedding_edge (G := tailedBouquet) (e := 0) (by decide)).injective
@@ -1254,11 +1262,11 @@ private theorem exists_wellOrdered_cover_Ico (a : ℝ) (b : ℝ → ℝ) (hb : �
     Ordinal.limitRecOn α a
       (fun _ prev ↦ if prev < a + 1 then min (a + 1) (b prev) else a + 1)
       (fun o _ prev ↦ sSup (range fun β : Iio o ↦ prev β.val β.property))
-  have hf_zero : f 0 = a := by simp [f]
+  have hf_zero : f 0 = a := by simp only [Ordinal.limitRecOn_zero, f]
   have hf_succ : ∀ α, f (Order.succ α) = if f α < a + 1 then min (a + 1) (b (f α)) else a + 1 :=
-    fun α ↦ by simp [f]
+    fun α ↦ by simp only [Order.succ_eq_add_one, Ordinal.limitRecOn_add_one, f]
   have hf_limit : ∀ o, Order.IsSuccLimit o → f o = sSup (range fun β : Iio o ↦ f β.val) :=
-    fun o ho ↦ by simp [f, Ordinal.limitRecOn_limit _ _ _ _ ho]
+    fun o ho ↦ by simp only [Ordinal.limitRecOn_limit _ _ _ _ ho, f]
   have hf_le_top : ∀ α, f α ≤ a + 1 := by
     intro α
     induction α using Ordinal.limitRecOn with
@@ -1475,14 +1483,14 @@ theorem cofinitePowerSetReals_not_weightAtMostContinuum :
       exact Cardinal.mk_le_mk_of_subset hcov
     refine h1.trans ?_
     have hcov_eq : (⋃ U ∈ Bne, Uᶜ) = ⋃ U : Bne, (U.valᶜ : Set (CofiniteTopology (Set ℝ))) := by
-      ext z; simp
+      ext z; simp only [mem_iUnion, mem_compl_iff, exists_prop, iUnion_coe_set]
     rw [hcov_eq]
     calc #(⋃ U : Bne, (U.valᶜ : Set (CofiniteTopology (Set ℝ))))
         ≤ Cardinal.sum (fun U : Bne ↦ #(U.valᶜ : Set (CofiniteTopology (Set ℝ)))) :=
           Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : Bne ↦ ℵ₀) :=
           Cardinal.sum_le_sum _ _ fun U ↦ (hfin U.val U.property).countable.le_aleph0
-      _ = #Bne * ℵ₀ := by simp
+      _ = #Bne * ℵ₀ := by simp only [Cardinal.sum_const, Cardinal.lift_eq_id, id_eq]
   have hBne_le : #Bne ≤ 𝔠 :=
     (Cardinal.mk_le_mk_of_subset (s := Bne) (t := B) fun _ h ↦ h.1).trans hBcard
   have hcard : #(CofiniteTopology (Set ℝ)) ≤ 𝔠 := by
@@ -1638,7 +1646,8 @@ private theorem card_le_aleph_one_of_countable_Iic {α : Type} [LinearOrder α]
         ≤ Cardinal.sum (fun β : OmegaOne ↦ #(Iic (g β))) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : OmegaOne ↦ ℵ₀) :=
           Cardinal.sum_le_sum _ _ fun β ↦ (hIic (g β)).le_aleph0
-      _ = #OmegaOne * ℵ₀ := by simp
+      _ = #OmegaOne * ℵ₀ := by simp only [Cardinal.sum_const, Cardinal.lift_eq_id, id_eq,
+          Cardinal.aleph0_le_mk, Cardinal.mul_aleph0_eq]
       _ = ℵ₁ * ℵ₀ := by rw [hω₁]
       _ = ℵ₁ := Cardinal.mul_eq_left (le_of_lt Cardinal.aleph0_lt_aleph_one)
           (le_of_lt Cardinal.aleph0_lt_aleph_one) Cardinal.aleph0_ne_zero
@@ -1799,7 +1808,8 @@ private theorem cofiniteLeftRayRat_homeo_mono (h : CofiniteLeftRayRat ≃ₜ Cof
       exact hmax (mem_image_of_mem h (show w ≤ b from (show w < b from hw).le))
     have : IsCompact (Iio b : Set CofiniteLeftRayRat) := by
       have heq : h.symm '' (h '' Iio b) = Iio b := by
-        ext w; simp
+        ext w; simp only [mem_image, mem_Iio, exists_exists_and_eq_and,
+            Homeomorph.symm_apply_apply, exists_eq_right]
       rw [← heq]
       exact hIio_img.image h.symm.continuous
     exact hIio_not this

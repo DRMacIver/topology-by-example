@@ -1206,7 +1206,8 @@ noncomputable def tauD (y : E4) : ℝ := (1 - y.1 + (y.2.1 + 3) / 2) / 2
 /-- The parameter of a point of the arm `B`. -/
 noncomputable def tauB (y : E4) : ℝ := (y.1 - 1 + (y.2.1 + 3) / 2) / 2
 
-private theorem tauV_armV (c t : ℝ) : tauV (armV c t) = t := by simp [tauV, armV]
+private theorem tauV_armV (c t : ℝ) : tauV (armV c t) = t := by simp only [tauV, armV,
+    neg_add_cancel_comm, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, mul_div_cancel_left₀]
 
 private theorem tauD_armDp (t : ℝ) : tauD (armDp t) = t := by
   simp only [tauD, armDp]
@@ -1720,13 +1721,15 @@ theorem chainPos_eq_bounds {m : ℕ} (hm : 1 ≤ m) {w w' : ℝ} (hw : w ∈ W) 
   · split_ifs at h <;> omega
   · split_ifs at h <;> omega
   · obtain rfl : n = n' := by split_ifs at h <;> omega
-    simp
+    simp only [sub_self, abs_zero, one_div, Nat.ofNat_pos, mul_nonneg_iff_of_pos_left, inv_nonneg,
+        Nat.cast_nonneg, and_self]
   · exfalso; split_ifs at h <;> omega
   · split_ifs at h <;> omega
   · split_ifs at h <;> omega
   · exfalso; split_ifs at h <;> omega
   · obtain rfl : n = n' := by split_ifs at h <;> omega
-    simp
+    simp only [sub_self, abs_zero, one_div, Nat.ofNat_pos, mul_nonneg_iff_of_pos_left, inv_nonneg,
+        Nat.cast_nonneg, and_self]
 
 /-- Pages at consecutive positions `j, j + 1` with `j` even (glued at `a = 2`) have close
 `qz`. -/
@@ -1745,9 +1748,11 @@ theorem chainPos_succ_even_bound {m : ℕ} (hm : 1 ≤ m) {w w' : ℝ} (hw : w �
     | (exfalso; split_ifs at h he <;> omega)
     | exact abs_sub_le_two (far_bounds hm hw hf).2 (far_bounds hm hw' hf').2
   · obtain rfl : n = n' := by split_ifs at h he <;> omega
-    simp [qz, abs_wP, abs_wN]
+    simp only [qz, abs_wP, one_div, abs_wN, sub_self, abs_zero, Nat.ofNat_pos,
+        mul_nonneg_iff_of_pos_left, inv_nonneg, Nat.cast_nonneg]
   · obtain rfl : n = n' := by split_ifs at h he <;> omega
-    simp [qz, abs_wP, abs_wN]
+    simp only [qz, abs_wN, one_div, abs_wP, sub_self, abs_zero, Nat.ofNat_pos,
+        mul_nonneg_iff_of_pos_left, inv_nonneg, Nat.cast_nonneg]
 
 /-- Pages at consecutive positions `j, j + 1` with `j` odd (glued at `a = 0`) have close
 `pz`. -/
@@ -1773,10 +1778,12 @@ theorem chainPos_succ_odd_bound {m : ℕ} (hm : 1 ≤ m) {w w' : ℝ} (hw : w �
     exact abs_sub_le_two (h1.trans (near_bound hm hnm)) h2
   · obtain ⟨i, rfl, rfl⟩ : ∃ i, n = 2 * i + 1 ∧ n' = 2 * i + 2 := by
       split_ifs at h ho <;> first | (exfalso; omega) | exact ⟨n / 2, by omega, by omega⟩
-    simp [pz_wP_pair]
+    simp only [pz_wP_pair, sub_self, abs_zero, one_div, Nat.ofNat_pos, mul_nonneg_iff_of_pos_left,
+        inv_nonneg, Nat.cast_nonneg]
   · obtain ⟨i, rfl, rfl⟩ : ∃ i, n = 2 * i + 2 ∧ n' = 2 * i + 3 := by
       split_ifs at h ho <;> first | (exfalso; omega) | exact ⟨n / 2 - 1, by omega, by omega⟩
-    simp [pz_wN_pair]
+    simp only [pz_wN_pair, sub_self, abs_zero, one_div, Nat.ofNat_pos, mul_nonneg_iff_of_pos_left,
+        inv_nonneg, Nat.cast_nonneg]
 
 /-! ### Distances in the booklet -/
 

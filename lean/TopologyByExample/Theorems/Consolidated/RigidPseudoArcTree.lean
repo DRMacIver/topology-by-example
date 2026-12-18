@@ -77,8 +77,8 @@ theorem preconnected_puncture_of_nested {X : Type*} [TopologicalSpace X] [T1Spac
       intro z hz
       by_cases hzC : z ∈ C
       · have he : z = p := hCap ⟨hzC, hz⟩
-        simp [f, he]
-      · simp [f, hzC]
+        simp only [he, ite_self, f]
+      · simp only [hzC, ↓reduceIte, f]
     have heq : range f = C := by
       ext z
       constructor
@@ -123,7 +123,7 @@ theorem isClosed_compatible [T2Space P] (o : P) (parent : ℕ → ℕ) (attachme
       (⋂ n, ⋂ m, ⋂ (_ : n ≠ 0), ⋂ (_ : m ≠ 0), ⋂ (_ : n ≠ m),
         ⋂ (_ : parent n = parent m), ({x : ℕ → P | x n = o} ∪ {x : ℕ → P | x m = o})) := by
     ext x
-    simp [Compatible]
+    simp only [Compatible, ne_eq, mem_ofPred_eq, mem_inter_iff, mem_iInter, mem_union]
   rw [he]
   exact (isClosed_iInter fun n ↦ isClosed_iInter fun _ ↦
     (isClosed_eq (continuous_apply n) continuous_const).union
@@ -167,7 +167,7 @@ def trunc (hparent : ∀ n ≠ 0, parent n < n) (N : ℕ) (x : Attached o parent
     · by_cases hM : m < N
       · simpa [y, hN, hM] using x.property.2 n m hn hm hnm hp
       · simp [y, hM]
-    · simp [y, hN]
+    · simp only [hN, ↓reduceIte, ite_eq_right_iff, true_or, y]
 
 /-- Every fixed coordinate eventually agrees exactly with the original tuple. -/
 theorem tendsto_trunc (hparent : ∀ n ≠ 0, parent n < n) (x : Attached o parent attachment) :
@@ -187,7 +187,7 @@ omit [TopologicalSpace P] in
 theorem trunc_mem_finiteStage (hparent : ∀ n ≠ 0, parent n < n) (N : ℕ)
     (x : Attached o parent attachment) : trunc hparent N x ∈ finiteStage N := by
   intro n hn
-  simp [trunc, hn.not_gt]
+  simp only [trunc, hn.not_gt, ↓reduceIte]
 
 omit [TopologicalSpace P] in
 /-- Truncation fixes the retained stage pointwise. -/
@@ -196,8 +196,8 @@ theorem trunc_eq_self (hparent : ∀ n ≠ 0, parent n < n) {N : ℕ}
   apply Subtype.ext
   funext n
   by_cases h : n < N
-  · simp [trunc, h]
-  · simp [trunc, h, hx n (le_of_not_gt h)]
+  · simp only [trunc, h, ↓reduceIte]
+  · simp only [trunc, h, ↓reduceIte, hx n (le_of_not_gt h)]
 
 omit [TopologicalSpace P] in
 /-- An earlier truncation absorbs a later one. -/
@@ -207,8 +207,8 @@ theorem trunc_trunc (hparent : ∀ n ≠ 0, parent n < n) {N M : ℕ} (hNM : N �
   apply Subtype.ext
   funext n
   by_cases hn : n < N
-  · simp [trunc, hn, hn.trans_le hNM]
-  · simp [trunc, hn]
+  · simp only [trunc, hn, ↓reduceIte, hn.trans_le hNM]
+  · simp only [trunc, hn, ↓reduceIte]
 
 omit [TopologicalSpace P] in
 /-- The retained stages increase with the cutoff. -/
@@ -253,7 +253,8 @@ private theorem continuous_varyLast (hparent : ∀ n ≠ 0, parent n < n) {n : �
     change Continuous (fun t : P ↦ Function.update x.val n t n)
     simp only [Function.update_self]
     exact continuous_id
-  · simpa [varyLast, he] using (continuous_const : Continuous (fun _ : P ↦ x.val i))
+  · simpa only [ne_eq, he, not_false_eq_true,
+      Function.update_of_ne] using (continuous_const : Continuous (fun _ : P ↦ x.val i))
 
 omit [TopologicalSpace P] in
 private theorem varyLast_mem_stage (hparent : ∀ n ≠ 0, parent n < n) {n : ℕ}
@@ -279,7 +280,7 @@ private theorem varyLast_self (hparent : ∀ n ≠ 0, parent n < n) {n : ℕ}
     {x : Attached o parent attachment} (hx : x ∈ finiteStage (n + 1)) (hxn : x.val n ≠ o) :
     varyLast hparent hx hxn (x.val n) = x := by
   apply Subtype.ext
-  simp [varyLast]
+  simp only [varyLast, Function.update_eq_self, Subtype.coe_eta]
 
 omit [TopologicalSpace P] in
 private theorem varyLast_base (hparent : ∀ n ≠ 0, parent n < n) {n : ℕ}
@@ -288,9 +289,11 @@ private theorem varyLast_base (hparent : ∀ n ≠ 0, parent n < n) {n : ℕ}
   apply Subtype.ext
   funext i
   rcases lt_trichotomy i n with hi | rfl | hi
-  · simp [varyLast, trunc, hi, hi.ne]
-  · simp [varyLast, trunc]
-  · simp [varyLast, trunc, hi.ne', hi.not_gt, hx i hi]
+  · simp only [varyLast, ne_eq, hi.ne, not_false_eq_true, Function.update_of_ne, trunc, hi,
+      ↓reduceIte]
+  · simp only [varyLast, Function.update_self, trunc, lt_self_iff_false, ↓reduceIte]
+  · simp only [varyLast, ne_eq, hi.ne', not_false_eq_true, Function.update_of_ne, hx i hi, trunc,
+      hi.not_gt, ↓reduceIte]
 
 /-- Retraction to a finite stage preserves preconnectedness when taking the inverse image of a
 preconnected part of that stage. -/
@@ -437,7 +440,8 @@ theorem relativeClosed (d : FiniteComponentPartition S ι) (i : ι) :
   obtain ⟨F, hF, he⟩ := d.closed_in i
   have he' : (Subtype.val ⁻¹' d.part i : Set S) = Subtype.val ⁻¹' F := by
     ext x
-    simp [he]
+    simp only [he, preimage_inter, Subtype.coe_preimage_self, subset_univ, inf_of_le_right,
+        mem_preimage]
   rw [he']
   exact hF.preimage continuous_subtypeVal
 
@@ -448,7 +452,7 @@ noncomputable def componentsEquiv [Finite ι] (d : FiniteComponentPartition S ι
   let U (i : ι) : Set S := Subtype.val ⁻¹' d.part i
   have hUdisj : Pairwise (Disjoint on U) := fun _ _ hij ↦ (d.disjoint hij).preimage _
   have hUcov : ⋃ i, U i = univ := by
-    simp [U, ← preimage_iUnion, d.cover]
+    simp only [← preimage_iUnion, d.cover, Subtype.coe_preimage_self, U]
   have hUconn (i : ι) : IsConnected (U i) := by
     have he : Subtype.val '' U i = d.part i := by
       rw [Subtype.image_preimage_val, inter_eq_right.mpr (d.part_subset i)]
@@ -671,7 +675,7 @@ private theorem punctureCount_eq_one_of_not_mem {c : X} {n : ℕ}
     simp only [Finset.mem_filter, Finset.mem_Ioo, Finset.notMem_empty, iff_false]
     rintro ⟨⟨hi, hin⟩, he⟩
     exact hc (he ▸ s.stage_mono hi (Nat.le_of_lt_succ hin) (s.attach_mem hi.ne').1)
-  simp [punctureCount, he]
+  simp only [punctureCount, he, Finset.card_empty, add_zero]
 
 /-- There exists a finite connected partition of a punctured retained stage. -/
 theorem puncturePartition_nonempty {N : ℕ} (hN : 0 < N) {c : X}
@@ -680,7 +684,9 @@ theorem puncturePartition_nonempty {N : ℕ} (hN : 0 < N) {c : X}
   classical
   induction N, hN using Nat.le_induction with
   | base =>
-    have hr : s.punctureCount c 1 = 1 := by simp [punctureCount]
+    have hr : s.punctureCount c 1 = 1 := by simp only [punctureCount, Nat.add_eq_left,
+        Finset.card_eq_zero, Finset.filter_eq_empty_iff, Finset.mem_Ioo, Order.lt_one_iff, and_imp,
+        ↓forallImpEq, lt_self_iff_false, forall_const, IsEmpty.forall_iff]
     rw [s.stage_one, hr]
     exact ⟨FiniteComponentPartition.singleton (s.piece_puncture 0 c)⟩
   | succ n hn ih =>
@@ -922,10 +928,10 @@ def childEquiv (i k : ℕ) :
         exact Nat.add_lt_add_left j.isLt _)
     refine ⟨n, ?_, ?_, ?_⟩
     · have := lt_start (Nat.pair i k)
-      dsimp [n]
+      dsimp only [ne_eq, n]
       omega
-    · simp [parent, hb]
-    · simp [attachment, markIndex, hb]
+    · simp only [parent, hb, Nat.unpair_pair]
+    · simp only [attachment, markIndex, hb, Nat.unpair_pair]
   invFun n := by
     have hb := block_eq_pair n.property.2.1 n.property.2.2
     have h := (block_bounds n.property.1).2
@@ -1202,9 +1208,10 @@ private theorem pieceSeq_above {n i : ℕ} (h : n < i) (t : P) :
   | ind n ih =>
     rw [pieceSeq]
     split
-    · simp [h.ne']
+    · simp only [ne_eq, h.ne', not_false_eq_true, update_of_ne]
     · rename_i hn
-      simpa [h.ne'] using ih _ (hp n hn) ((hp n hn).trans h) (attachment n)
+      simpa only [ne_eq, h.ne', not_false_eq_true,
+          update_of_ne] using ih _ (hp n hn) ((hp n hn).trans h) (attachment n)
 
 /-- The ancestor coordinates satisfy compatibility. -/
 theorem pieceSeq_compatible (n : ℕ) (t : P) :
@@ -1225,13 +1232,13 @@ theorem pieceSeq_compatible (n : ℕ) (t : P) :
         by_cases hin : i = n
         · subst i
           right
-          simp [update_of_ne (hp n hi).ne, pieceSeq_self]
+          simp only [update_of_ne (hp n hi).ne, pieceSeq_self]
         · by_cases hpi : parent i = n
           · left
             rw [update_of_ne hin]
             apply pieceSeq_above hp
             exact (hp n hn).trans (hpi ▸ hp i hi)
-          · simpa [hin, hpi] using hx.1 i hi
+          · simpa only [ne_eq, hin, not_false_eq_true, update_of_ne, hpi] using hx.1 i hi
       · intro i j hi hj hij hs
         by_cases hin : i = n
         · subst i
@@ -1245,7 +1252,8 @@ theorem pieceSeq_compatible (n : ℕ) (t : P) :
             rw [update_of_ne hin]
             apply pieceSeq_above hp
             exact hs ▸ hp i hi
-          · simpa [hin, hjn] using hx.2 i j hi hj hij hs
+          · simpa only [ne_eq, hin, not_false_eq_true, update_of_ne,
+              hjn] using hx.2 i j hi hj hij hs
 
 /-- Parametrization of the copy at node `n`. -/
 noncomputable def stagePiece (hp : ∀ n ≠ 0, parent n < n) (o : P) (attachment : ℕ → P)
@@ -1419,7 +1427,8 @@ theorem continuous_stagePiece (n : ℕ) : Continuous (stagePiece hp o attachment
     exact continuous_id
   · by_cases hn : n = 0
     · subst n
-      simpa [pieceSeq, h] using (continuous_const : Continuous (fun _ : P ↦ o))
+      simpa only [pieceSeq, ↓reduceDIte, ne_eq, h, not_false_eq_true,
+          update_of_ne] using (continuous_const : Continuous (fun _ : P ↦ o))
     · have he (t : P) : pieceSeq hp o attachment n t i =
           pieceSeq hp o attachment (parent n) (attachment n) i := by
         rw [pieceSeq, dite_eq_right hn, update_of_ne h]
@@ -1445,7 +1454,7 @@ theorem dense_iUnion_stagePiece (ha : ∀ n ≠ 0, attachment n ≠ o) :
           (subset_iUnion (fun i ↦ range (stagePiece hp o attachment i)) m)
   apply hsubset n hn
   intro i hi
-  simp [trunc, hi.not_gt]
+  simp only [trunc, hi.not_gt, ↓reduceIte]
 
 omit hp in
 /-- A stage is closed because it is cut out by coordinate equations. -/
@@ -1454,7 +1463,7 @@ theorem isClosed_finiteStage [T1Space P] (n : ℕ) :
   have he : finiteStage (o := o) (parent := parent) (attachment := attachment) n =
       ⋂ i, ⋂ (_ : n ≤ i), {x | x.val i ∈ ({o} : Set P)} := by
     ext
-    simp [finiteStage]
+    simp only [finiteStage, mem_ofPred_eq, mem_singleton_iff, mem_iInter]
   rw [he]
   exact isClosed_iInter fun i ↦ isClosed_iInter fun _ ↦
     isClosed_singleton.preimage ((continuous_apply i).comp continuous_subtypeVal)
@@ -1505,8 +1514,8 @@ theorem fibre_of_no_late_attachment (hp : ∀ n ≠ 0, parent n < n)
     · have hjo : x.val j = o := by
         by_contra hn
         exact Nat.find_min hex (show j < Nat.find hex from hji) ⟨hj, hn⟩
-      simp [trunc, hji, hjo]
-    · simp [trunc, hji]
+      simp only [trunc, hji, ↓reduceIte, hjo]
+    · simp only [trunc, hji, ↓reduceIte]
   have he : trunc hp i x = c := by
     calc
       trunc hp i x = trunc hp N (trunc hp i x) := (trunc_eq_self hp hy).symm

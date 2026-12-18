@@ -70,7 +70,7 @@ point lies outside `K`. -/
 theorem sel_eq_left_iff {φ : Pt × Pt → Pt} (hφ : IsWeakSelectionMap φ) {u w : Pt}
     (hu : u ∉ K) (hw : w ∈ K) : φ (u, w) = u ↔ φ (u, w) ∉ K := by
   rcases hφ.2 u w with h | h <;> rw [h]
-  · simp [hu]
+  · simp only [hu, not_false_eq_true]
   · simp only [hw, not_true_eq_false, iff_false]
     rintro rfl
     exact hu hw
@@ -84,9 +84,9 @@ theorem eventually_sel_iff {φ : Pt × Pt → Pt} (hφ : IsWeakSelectionMap φ) 
   set G : Set Pt := {x | x ∈ K ↔ φ (Pt.p, v) ∈ K}
   have hG : IsOpen G := by
     by_cases h : φ (Pt.p, v) ∈ K
-    · have : G = K := by ext x; simp [G, h]
+    · have : G = K := by ext x; simp only [h, iff_true, ofPred_mem_eq, G]
       exact this ▸ isOpen_K
-    · have : G = Kᶜ := by ext x; simp [G, h]
+    · have : G = Kᶜ := by ext x; simp only [h, iff_false, mem_ofPred_eq, mem_compl_iff, G]
       exact this ▸ isOpen_compl_K
   have hO : φ ⁻¹' G ∩ Kᶜ ×ˢ K ∈ 𝓝 (Pt.p, v) :=
     ((hG.preimage hc).inter (isOpen_compl_K.prod isOpen_K)).mem_nhds
@@ -121,7 +121,8 @@ theorem not_isDsSpace_of_isCompact (hK : IsCompact K) : ¬ IsDsSpace Pt := by
     intro y
     rw [h]
     by_cases hpy : φ (Pt.p, y) = Pt.p
-    · have : S y = {z | z ≠ y ∧ φ (z, y) = z} := by ext z; simp [S, hpy]
+    · have : S y = {z | z ≠ y ∧ φ (z, y) = z} := by ext z; simp only [ne_eq, hpy, iff_true,
+        mem_ofPred_eq, S]
       rw [this]
       exact TopologicalSpace.GenerateOpen.basic _ (Or.inl ⟨y, rfl⟩)
     · have : S y = {z | z ≠ y ∧ φ (y, z) = y} := by
@@ -130,8 +131,8 @@ theorem not_isDsSpace_of_isCompact (hK : IsCompact K) : ¬ IsDsSpace Pt := by
         intro hzy
         rw [hφ.1 y z]
         rcases hφ.2 z y with h' | h' <;> rw [h']
-        · simpa using hzy
-        · simpa using Ne.symm hzy
+        · simpa only [not_true_eq_false, false_iff] using hzy
+        · simpa only [iff_true, ne_eq] using Ne.symm hzy
       rw [this]
       exact TopologicalSpace.GenerateOpen.basic _ (Or.inr ⟨y, rfl⟩)
   set W : Finset (List Bool) → Set Pt := fun J => U ∩ ⋂ t ∈ J, S (Pt.str t)
@@ -624,9 +625,9 @@ lemma join_families {I : Type} (e : (ℕ ⊕ I) ≃ ℕ) (b : ℝ) (u : ℕ → 
     · exact Or.inr ⟨a, by simpa [w] using hn, rfl⟩
   refine ⟨OnePoint.continuousMapMkDiscrete w b hw, rfl, fun n => ?_, fun a => ?_⟩
   · change w (e (.inl n)) = _
-    simp [w]
+    simp only [Function.comp_apply, Equiv.symm_apply_apply, Sum.elim_inl, w]
   · change w (e (.inr a)) = _
-    simp [w]
+    simp only [Function.comp_apply, Equiv.symm_apply_apply, Sum.elim_inr, w]
 
 lemma branch_tendsto (s : Set A) (f : C(OnePoint (Psi A), ℝ)) :
     Tendsto (fun b : s => f ↑(Psi.inr b.val)) cofinite (𝓝 (f ∞)) := by
@@ -657,10 +658,12 @@ lemma Coordinates.embed_surj (d : Coordinates A s) (f : C(OnePoint (Psi A), ℝ)
     · rw [d.q_other a ha, hj, hf a ha]
   -- Subtracting this baseline leaves a convergent sequence of isolated coordinates.
   let r := f - j.comp d.q + ContinuousMap.const _ (f ∞)
-  have hr : r ∞ = f ∞ := by simp [r, d.q_inf, hj]
+  have hr : r ∞ = f ∞ := by simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply,
+      ContinuousMap.comp_apply, d.q_inf, hj, sub_self, ContinuousMap.const_apply, zero_add, r]
   have hr' (a : A) : r ↑(Psi.inr a) = r ∞ := by
     rw [hr]
-    simp [r, hbase]
+    simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply, ContinuousMap.comp_apply, hbase,
+        sub_self, ContinuousMap.const_apply, zero_add, r]
   have ht := isolated_tendsto r hr'
   rw [hr] at ht
   obtain ⟨g, hg, hgn, hgb⟩ := join_families d.e (f ∞) _ _ ht (branch_tendsto s f)
@@ -671,7 +674,7 @@ lemma Coordinates.embed_surj (d : Coordinates A s) (f : C(OnePoint (Psi A), ℝ)
   refine ⟨g, fun x => ?_⟩
   rw [d.embed_apply, hq, hg]
   cases x with
-  | infty => simp [d.p_inf, d.q_inf, hg, hj]
+  | infty => simp only [d.p_inf, hg, d.q_inf, hj, add_sub_cancel_right]
   | coe y =>
     rcases y with ⟨n | a⟩
     · change f (natPt A n) = g (d.p (natPt A n)) + j (d.q (natPt A n)) - f ∞
@@ -822,14 +825,14 @@ lemma patch_nat (hA : CardinalCharacteristics.IsAlmostDisjointFamily A) (b : A) 
       · exact Psi.inl_injective he ▸ hm
     · exact fun hn => ⟨Psi.inl n, Or.inr ⟨n, ⟨hn, by simp⟩, rfl⟩, rfl⟩
   classical
-  simp [patch, Set.indicator_apply, hmem]
+  simp only [patch, clopenInd_apply, indicator_apply, hmem]
 
 lemma patch_infty (hA : CardinalCharacteristics.IsAlmostDisjointFamily A) (b : A) :
     patch hA b ∞ = 0 := by
   have h : ∞ ∉ clopenAd b ∅ := by
     rintro ⟨x, _, hx⟩
     exact OnePoint.coe_ne_infty x hx
-  simp [patch, h]
+  simp only [patch, clopenInd_apply, h, not_false_eq_true, indicator_of_notMem]
 
 def spike (A : Set (Set ℕ)) (n : ℕ) : C(OnePoint (Psi A), ℝ) :=
   clopenInd {natPt A n} (isClopen_singleton_natPt n)
@@ -838,7 +841,8 @@ lemma spike_branch (a : A) (n : ℕ) : spike A n ↑(Psi.inr a) = spike A n ∞ 
   have h : (↑(Psi.inr a) : OnePoint (Psi A)) ≠ natPt A n :=
     fun he => Psi.inr_ne_inl a n (OnePoint.coe_injective he)
   have h' : (∞ : OnePoint (Psi A)) ≠ natPt A n := (OnePoint.coe_ne_infty _).symm
-  simp [spike, h, h']
+  simp only [spike, clopenInd_apply, mem_singleton_iff, h, not_false_eq_true, indicator_of_notMem,
+      h']
 
 /-! ### The operator matrix, centered at infinity -/
 
@@ -1047,7 +1051,7 @@ theorem uncountable_tests (M : ℕ → ℕ → ℝ) : ¬ {i : Stage | (tests i).
   intro h
   have sub : range (fun b : ℕ → Bool ↦ tests.symm (M, b)) ⊆ {i : Stage | (tests i).1 = M} := by
     rintro _ ⟨b, rfl⟩
-    simp
+    simp only [mem_ofPred_eq, Equiv.apply_symm_apply]
   have h' := (h.mono sub).to_subtype
   have hr := mk_le_aleph0_iff.mpr h'
   rw [mk_range_eq (f := fun b : ℕ → Bool ↦ tests.symm (M, b)) (by
@@ -1230,15 +1234,19 @@ private theorem uniform_prefix (h : BoundedRows M)
   have hy : y ∈ testSet M D δ m := interior_subset (hsub (PiNat.mem_cylinder_iff.mpr
     fun n hn ↦ ite_eq_left (show n < N from hn.trans_le (le_max_right _ _))))
   have he (n : ℕ) (hn : n ∈ B) : y n = true := by
-    simp [y, not_lt.mpr (show N ≤ n from (hB hn).2), hn]
+    simp only [not_lt.mpr (show N ≤ n from (hB hn).2), ↓reduceIte, hn, decide_true, y]
   have hm : mask D y = mask D z ∩ Iio N ∪ B := by
     ext n
     by_cases hn : n < N
     · have hnb : n ∉ B := fun h' ↦ hn.not_ge (hB h').2
-      simp [mask, y, hn, hnb]
+      simp only [mask, Bool.ite_eq_true_distrib, decide_eq_true_eq, mem_ofPred_eq, hn, ↓reduceIte,
+          mem_union, mem_inter_iff, mem_Iio, and_true, hnb, or_false, y]
     · by_cases hb : n ∈ B
-      · simp [mask, y, hn, hb, (hB hb).1]
-      · simp [mask, y, hn, hb]
+      · simp only [mask, Bool.ite_eq_true_distrib, decide_eq_true_eq, mem_ofPred_eq, (hB hb).1, hn,
+          ↓reduceIte, hb, and_self, mem_union, mem_inter_iff, true_and, mem_Iio, and_false,
+          or_true, y]
+      · simp only [mask, Bool.ite_eq_true_distrib, decide_eq_true_eq, mem_ofPred_eq, hn,
+          ↓reduceIte, hb, and_false, mem_union, mem_inter_iff, mem_Iio, or_self, y]
   rw [← hm]
   exact ((hy k (hB hk).1 l (hB hl).1 ((le_max_left _ _).trans (hB hk).2)
     ((le_max_left _ _).trans (hB hl).2)).resolve_left (not_not.mpr (he k hk))).resolve_left
@@ -1632,7 +1640,7 @@ private def pattern (a : Label) (n : ℕ) : Finset ℕ := by
 private theorem mem_pattern (a : Label) (n k : ℕ) :
     k ∈ pattern a n ↔ k < n ∧ k ∈ bits a := by
   classical
-  simp [pattern]
+  simp only [pattern, Finset.mem_filter, Finset.mem_range]
 
 private def cylinder (n : ℕ) (p : Finset ℕ) : Hyp := by
   classical
@@ -1642,7 +1650,7 @@ private def cylinder (n : ℕ) (p : Finset ℕ) : Hyp := by
   · intro _
     refine ⟨1, zero_lt_one, ?_⟩
     rintro _ hx ⟨a, rfl, _⟩
-    simp [height, weight] at hx
+    simp only [height, weight, one_div, pow_zero, lt_self_iff_false] at hx
   · exact ⟨node 0 (p : Set ℕ), (p : Set ℕ), rfl, fun _ _ ↦ Iff.rfl⟩
 
 private theorem mem_own_cylinder (a : Label) (n : ℕ) :
@@ -1873,13 +1881,13 @@ private theorem finite_translate_cover {H : Type*} [Group H] [TopologicalSpace H
     have hmem := hV (show (p⁻¹ * y, (g n)⁻¹ * y) ∈ V ×ˢ V from ⟨hpy, hny⟩)
     refine ⟨n, hkn, ?_⟩
     change p⁻¹ * y * ((g n)⁻¹ * y)⁻¹ ∈ W at hmem
-    simpa [mul_assoc] using hmem
+    simpa only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] using hmem
   obtain ⟨n, _, hn⟩ := hits 0
   obtain ⟨m, hm, hm'⟩ := hits (n + 1)
   apply hg n m hm
   have hmem := hW (show (p⁻¹ * g n, p⁻¹ * g m) ∈ W ×ˢ W from ⟨hn, hm'⟩)
   change (p⁻¹ * g n)⁻¹ * (p⁻¹ * g m) ∈ U at hmem
-  simpa [mul_assoc] using hmem
+  simpa only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] using hmem
 
 /-- The closure of a feebly compact subgroup of a regular T₁ paratopological group
 is closed under multiplication and inversion. -/
@@ -2154,7 +2162,8 @@ private theorem pair_matching (B : V → Set ℕ) (M : Mat)
       simp only [V, mk_arrow, mk_nat, mk_bool, lift_id, aleph0_power_aleph0, two_power_aleph0,
         le_refl]
     refine ⟨fun i ↦ (e i, e i), fun _ _ hn ↦ (hn h).elim, fun i j hij ↦ ?_⟩
-    simpa [vertices] using e.injective.ne hij
+    simpa only [vertices, mem_singleton_iff, insert_eq_of_mem, disjoint_singleton_left,
+        EmbeddingLike.apply_eq_iff_eq, ne_eq] using e.injective.ne hij
   rcases borel_matching _ hm with ⟨s, hs, hc⟩ | ⟨g, hg, hd⟩
   · apply False.elim
     apply h

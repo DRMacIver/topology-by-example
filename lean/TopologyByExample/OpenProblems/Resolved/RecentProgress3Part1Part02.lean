@@ -2010,9 +2010,9 @@ theorem isTotallyMinimalGroup : IsTotallyMinimalGroup PlaneMotion :=
 /-- The translations form a subgroup of `PlaneMotion`. -/
 def translations : Subgroup PlaneMotion where
   carrier := {g | g.r = 1}
-  mul_mem' {a b} ha hb := by simp_all
+  mul_mem' {a b} ha hb := by simp_all only [mem_ofPred_eq, mul_r, mul_one]
   one_mem' := rfl
-  inv_mem' {a} ha := by simp_all
+  inv_mem' {a} ha := by simp_all only [mem_ofPred_eq, inv_r, inv_one]
 
 /-- The plane motion group `ℂ ⋊ 𝕋` is metabelian. -/
 theorem isMetabelianGroup : RecentProgress3Part1.IsMetabelianGroup PlaneMotion := by

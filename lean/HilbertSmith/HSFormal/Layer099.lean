@@ -315,7 +315,8 @@ def kZ : B.C ⟶ Z.D := Z.j
 
 omit [HasBinaryBiproducts V] [HasFiniteBiproducts V] in
 lemma sum_neg_φ : (B.neg.sum B.neg.neg b).φ = (Q b).neg.φ := by
-  simp [SymPoincare.sum]
+  simp only [SymPoincare.sum, SymPoincare.neg_C, SymPoincare.neg_p, SymPoincare.neg_φ, neg_comp,
+      comp_neg, neg_neg, neg_add_rev]
   abel
 
 omit [HasFiniteBiproducts V] in
@@ -407,7 +408,9 @@ lemma kZ_pD_f (r : ℤ) : (kZ Z).f r ≫ Z.pD.f r = (kZ Z).f r := by rw [← com
 omit [HasBinaryBiproducts V] [HasFiniteBiproducts V] [Linear ℚ V] in
 @[reassoc]
 lemma Qp_cJ : (Q b).p ≫ cJ b = cJ b := by
-  simp [cJ, add_comp, comp_add]
+  simp only [SymPoincare.neg_C, cJ, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
+      SymPoincare.p_idem, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
 
 omit [Linear ℚ V] in
 lemma w_comm : (Q b).p ≫ w Z X = w Z X ≫ pSW Z X := by
@@ -433,12 +436,14 @@ def fold : PairSum.D Z (Zn Z) ⟶ Z.D := (sumFst (PairSum.bD Z (Zn Z)) + sndD Z)
 omit [HasFiniteBiproducts V] [Linear ℚ V] in
 @[reassoc (attr := simp)]
 lemma inl_fold : sumInl (PairSum.bD Z (Zn Z)) ≫ fold Z = Z.pD := by
-  simp [fold, sndD]
+  simp only [fold, sndD, add_comp, comp_add, sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp,
+      add_zero]
 
 omit [HasFiniteBiproducts V] [Linear ℚ V] in
 @[reassoc (attr := simp)]
 lemma inr_fold : sumInr (PairSum.bD Z (Zn Z)) ≫ fold Z = Z.pD := by
-  simp [fold, sndD]
+  simp only [fold, sndD, add_comp, comp_add, sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc,
+      zero_add]
 
 omit [HasFiniteBiproducts V] [Linear ℚ V] in
 @[reassoc (attr := simp)]
@@ -453,7 +458,8 @@ lemma inr_fold_f (r : ℤ) : (sumInr (PairSum.bD Z (Zn Z))).f r ≫ (fold Z).f r
 omit [Linear ℚ V] in
 lemma j_fold : (uturn b Z).j ≫ fold Z = cJ b ≫ kZ Z := by
   have h : B.p ≫ Z.j = Z.j := Z.p_comp_j
-  simp [uturn, PairSum.j, cJ, kZ, add_comp, h]
+  simp only [SymPoincare.neg_C, uturn, PairSum.j, Double.Xn_j, SymPoincare.sum_φ,
+      SymPoincare.neg_φ, add_comp, assoc, inl_fold, PairOn.j_comp_pD, inr_fold, cJ, kZ, h]
 
 /-- `(y, e₁, e₂) ↦ (p y, fold(e₁, e₂))`. -/
 def na : Glue.S X (uturn b Z) ⟶ SW Z X :=
@@ -501,7 +507,12 @@ omit [Linear ℚ V] in
 lemma pS_na : Glue.pS X (uturn b Z) ≫ na Z X ≫ pSW Z X = na Z X := by
   ext r : 1
   apply biprod.hom_ext'
-  · simp [Glue.pS, na, pSW]
+  · simp only [sumComplex_X, Glue.pS, na, pSW, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
+      PairOn.pD_idem'_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+      sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add, add_f_apply, comp_f, sumFst_f,
+      BinaryBiproduct.bicone_fst, sumInl_f, BinaryBiproduct.bicone_inl, sumSnd_f,
+      BinaryBiproduct.bicone_snd, sumInr_f, BinaryBiproduct.bicone_inr, BinaryBicone.inl_fst_assoc,
+      BinaryBicone.inl_snd_assoc]
   · simp only [Glue.pS, na, pSW, comp_f, add_f_apply, comp_add, add_comp, assoc]
     apply biprod.hom_ext' <;>
       simp [uturn, fold, sndD, PairSum.pD, comp_add, add_comp]
@@ -548,20 +559,24 @@ abbrev ιZ : Z.D ⟶ W' Z X := sumInr (bW Z X) ≫ inr (w Z X)
 omit [Linear ℚ V] in
 lemma ιW_fa : Glue.ιW (σ (Q b)) X (uturn b Z) ≫ fa Z X = X.pD ≫ ιX Z X := by
   rw [Glue.ιW, assoc, fa, Glue.inr_coneMap, ← assoc, na]
-  simp
+  simp only [comp_add, sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero,
+      SymPoincare.neg_C, assoc]
 
 lemma ιW_fb : Glue.ιW (σ (Q b)) X (cyl b) ≫ fb Z X = X.pD ≫ ιX Z X := by
   rw [Glue.ιW, assoc, fb, Glue.inr_coneMap, ← assoc, nb]
-  simp
+  simp only [comp_add, sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero,
+      SymPoincare.neg_C, assoc]
 
 omit [Linear ℚ V] in
 lemma ιY_fa : Glue.ιY (σ (Q b)) X (uturn b Z) ≫ fa Z X = fold Z ≫ ιZ Z X := by
   rw [Glue.ιY, assoc, fa, Glue.inr_coneMap, ← assoc, na]
-  simp
+  simp only [comp_add, sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_add,
+      SymPoincare.neg_C, assoc]
 
 lemma ιY_fb : Glue.ιY (σ (Q b)) X (cyl b) ≫ fb Z X = kZ Z ≫ ιZ Z X := by
   rw [Glue.ιY, assoc, fb, Glue.inr_coneMap, ← assoc, nb]
-  simp
+  simp only [comp_add, sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_add,
+      SymPoincare.neg_C, assoc]
 
 omit [Linear ℚ V] in
 lemma β'_fa : Glue.β' (σ (Q b)) X (uturn b Z) ≫ fa Z X = Glue.β (σ (Q b)) X ≫ ιX Z X := by
@@ -734,10 +749,12 @@ abbrev bd : SymPoincare J (N + 1) := (Ua Z X).sum (Ub X).neg (bb Z X)
 def jj : (bd Z X).C ⟶ W' Z X := sumFst (bb Z X) ≫ fa Z X + sumSnd (bb Z X) ≫ fb Z X
 
 @[reassoc (attr := simp)]
-lemma inl_jj : sumInl (bb Z X) ≫ jj Z X = fa Z X := by simp [jj]
+lemma inl_jj : sumInl (bb Z X) ≫ jj Z X = fa Z X := by simp only [SymPoincare.neg_C, jj, comp_add,
+    sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero]
 
 @[reassoc (attr := simp)]
-lemma inr_jj : sumInr (bb Z X) ≫ jj Z X = fb Z X := by simp [jj]
+lemma inr_jj : sumInr (bb Z X) ≫ jj Z X = fb Z X := by simp only [SymPoincare.neg_C, jj, comp_add,
+    sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_add]
 
 lemma jj_kar : (bd Z X).p ≫ jj Z X ≫ pW Z X = jj Z X := by
   have ha := fa_kar Z X

@@ -187,7 +187,7 @@ theorem euler [Finite Y] [T0Space Y] : eulerNumber (circle4Code.Space × Y) = 0 
       rw [Finset.sum_range_add, Finset.sum_range_add _ 1 N, add_sub_assoc,
         ← Finset.sum_sub_distrib]
       congr 1
-      · simp [h0]
+      · simp only [Finset.range_one, Int.reduceNeg, Finset.sum_singleton, pow_zero, h0, one_mul]
       refine Finset.sum_congr rfl fun n _ ↦ ?_
       rw [h1, Nat.cast_add, mul_add, pow_add]
       ring
@@ -455,7 +455,8 @@ theorem euler [Finite Y] [T0Space Y] :
       unfold ratEulerSum
       rw [Finset.sum_range_add, Finset.sum_range_add _ 2 N]
       have init : ratEulerSum (sphereCode.Space × Y) 2 = ratEulerSum Y 2 := by
-        simp [ratEulerSum, Finset.sum_range_succ, h0, h1]
+        simp only [ratEulerSum, Int.reduceNeg, Finset.sum_range_succ, Finset.range_one,
+            Finset.sum_singleton, pow_zero, h0, one_mul, pow_one, h1, neg_mul]
       rw [show (∑ n ∈ Finset.range 2, (-1 : ℤ) ^ n *
         (finrank ℚ (SingularHomology ℚ (sphereCode.Space × Y) n) : ℤ)) = _ from init,
         add_assoc, ← Finset.sum_add_distrib]
@@ -1090,10 +1091,13 @@ theorem wedge_of_masks {m n : ℕ} (p : c.Space)
   apply Wedge.isOpenWedge_of_isUpperSet (isUpperSet_of_upperMask hu) (isUpperSet_of_upperMask hv)
   · ext x
     have hx : x ∈ c.maskSet (m ||| n) := by rw [hcov, maskSet_full]; exact Finset.mem_univ _
-    simpa [mem_maskSet] using hx
+    simpa only [mem_union, SetLike.mem_coe, mem_maskSet, mem_univ, iff_true, Nat.testBit_or,
+        Bool.or_eq_true] using hx
   · ext x
-    have hx : x ∈ c.maskSet (m &&& n) ↔ x = p := by rw [hpt, maskSet_two_pow]; simp
-    simpa [mem_maskSet] using hx
+    have hx : x ∈ c.maskSet (m &&& n) ↔ x = p := by rw [hpt, maskSet_two_pow]; simp only [
+        Finset.mem_singleton]
+    simpa only [mem_inter_iff, SetLike.mem_coe, mem_maskSet, mem_singleton_iff, Nat.testBit_and,
+        Bool.and_eq_true] using hx
 
 end Code
 
@@ -1698,7 +1702,7 @@ open PerfectWedge
       change v = y ∨ u = x at h
       by_cases hv : v = y
       · subst v
-        simp [l]
+        simp only [↓reduceIte, Sum.elim_inl, l]
       · obtain rfl := h.resolve_left hv
         simp [hv, r]⟩
   { carrier := axes x y
@@ -1776,7 +1780,7 @@ theorem attachSide {X : Type} [PartialOrder X] [TopologicalSpace X] [Topology.Is
   have := t0Space_of_isUpperSet (α := X)
   obtain ⟨ht, hd, A, B, p, h, ⟨f⟩, ⟨g⟩⟩ := axes_data hx b.anchor.property a.wide
   refine ⟨ht, ?_, by rw [euler h f g, a.number, b.number], hd⟩
-  simpa using agreesRight h f g a.homotopy b.aspherical b.first b.torsion
+  simpa only [Bool.and_self] using agreesRight h f g a.homotopy b.aspherical b.first b.torsion
 
 /-- Attach two copies at exchanged maximal points and exchange the copies. -/
 @[expose] def Free.attachPair (a : Free l m perfect) (b : Side r n perfect) :
@@ -2086,7 +2090,8 @@ theorem not_finite_of_nonabelian (h : IsOpenWedge A B p)
       rcases hz with rfl | rfl
       · exact fun ⟨x, hx⟩ ↦ ha' hx.symm
       · exact fun ⟨x, hx⟩ ↦ hb' hx.symm
-    · simp
+    · simp only [ne_eq, List.map_cons, List.map_nil, List.isChain_cons_cons, Bool.false_eq_true,
+        not_false_eq_true, List.IsChain.singleton, and_self]
   exact listProd_pow_ne_one (m := []) (fun _ ↦ injective_of_subsingleton _) red
     Bool.false_ne_true (orderOf_pos _).ne' (pow_orderOf_eq_one _)
 

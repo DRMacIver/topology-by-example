@@ -91,7 +91,7 @@ theorem torus_not_coveringDimLe_one : ¬CoveringDimLe (Circle × Circle) 1 := by
       have hba : |(a : ℝ) - (b : ℝ)| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
       rw [show (a : ℝ) - (b : ℝ) = (k : ℝ) * (2 * Real.pi) by linarith] at hba
       linarith
-    rw [hk0] at hk; exact by simpa using hk
+    rw [hk0] at hk; exact by simpa only [Int.cast_zero, zero_mul, add_zero] using hk
   have hf_inj : Function.Injective f := fun p q hpq ↦ by
     rcases Prod.mk.inj hpq with ⟨h0, h1⟩
     funext i; fin_cases i
@@ -160,7 +160,9 @@ theorem torus_eulerCharacteristicZero : EulerCharacteristicZeroSpace (Circle × 
       rw [(singularHomologyTorusEquiv ℚ).2.1.finrank_eq, Module.finrank_prod, Module.finrank_self]
     have h2 : Module.finrank ℚ (SingularHomology ℚ (Circle × Circle) 2) = 1 := by
       rw [(singularHomologyTorusEquiv ℚ).2.2.1.finrank_eq, Module.finrank_self]
-    simp [Finset.sum_range_succ, h0, h1, h2]
+    simp only [Int.reduceNeg, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
+        pow_zero, h0, Nat.cast_one, mul_one, pow_one, h1, Nat.cast_ofNat, neg_mul, one_mul,
+        Int.reduceAdd, even_two, Even.neg_pow, one_pow, h2, neg_add_cancel]
 
 end TorusLandmarks
 
@@ -250,9 +252,11 @@ theorem sphere_not_eulerCharacteristicZero : ¬EulerCharacteristicZeroSpace (Euc
     apply Finset.sum_subset (Finset.range_mono hN3)
     intro n _ hn3
     rw [Finset.mem_range, not_lt] at hn3
-    simp [hzero_ge3 n hn3]
+    simp only [Int.reduceNeg, hzero_ge3 n hn3, CharP.cast_eq_zero, mul_zero]
   rw [hsplit] at hsum
-  simp [Finset.sum_range_succ, h0, h1, h2] at hsum
+  simp only [Int.reduceNeg, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
+      pow_zero, h0, Nat.cast_one, mul_one, pow_one, h1, CharP.cast_eq_zero, mul_zero, add_zero,
+      even_two, Even.neg_pow, one_pow, h2, Int.reduceAdd, OfNat.ofNat_ne_zero] at hsum
 
 /-- The 2-sphere `S²` does not have covering dimension at most `1`. -/
 theorem sphere_not_coveringDimLe_one : ¬CoveringDimLe (EuclSphere 2) 1 :=
@@ -476,7 +480,9 @@ theorem threeSphere_eulerCharacteristicZero : EulerCharacteristicZeroSpace Three
         exact Module.finrank_zero_of_subsingleton
       have h3 : Module.finrank ℚ (SingularHomology ℚ (EuclSphere 3) 3) = 1 := by
         rw [(singularHomologySphere3Equiv ℚ).2.2.2.1.finrank_eq, Module.finrank_self]
-      simp [Finset.sum_range_succ, h0, h1, h2, h3]
+      simp only [Int.reduceNeg, Finset.sum_range_succ, Finset.range_one, Finset.sum_singleton,
+          pow_zero, h0, Nat.cast_one, mul_one, pow_one, h1, CharP.cast_eq_zero, mul_zero, add_zero,
+          even_two, Even.neg_pow, one_pow, h2, Int.reducePow, h3, add_neg_cancel]
   exact eulerCharacteristicZeroSpace_of_homeomorph threeSphereHomeomorphEuclSphere3.symm
 
 /-- The 3-sphere `S³` does not have covering dimension at most `1`. -/
@@ -540,7 +546,9 @@ theorem realProjectiveThreeSpace_nontrivial : Nontrivial RealProjectiveThreeSpac
       rfl
     have hsq : ‖Quaternion.linearIsometryEquivTuple (⟨0, 1, 0, 0⟩ : Quaternion ℝ)‖ ^ 2 = 1 := by
       rw [hval, PiLp.norm_sq_eq_of_L2, Fin.sum_univ_four]
-      simp
+      simp only [Fin.isValue, Matrix.cons_val_zero, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
+          not_false_eq_true, zero_pow, Matrix.cons_val_one, norm_one, one_pow, zero_add,
+          Matrix.cons_val, add_zero]
     nlinarith [norm_nonneg (Quaternion.linearIsometryEquivTuple (⟨0, 1, 0, 0⟩ : Quaternion ℝ))]⟩
   refine ⟨⟨threeSphereToRP3 1, threeSphereToRP3 qi, fun h ↦ ?_⟩⟩
   rcases (threeSphereToRP3_eq_iff 1 qi).mp h with h1 | h2

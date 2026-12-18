@@ -111,10 +111,12 @@ instance : T1Space X where
     rw [← isOpen_compl_iff, open_iff]
     cases x with
     | added =>
-      have he : old ⁻¹' ({added} : Set X)ᶜ = Set.univ := by ext; simp
+      have he : old ⁻¹' ({added} : Set X)ᶜ = Set.univ := by ext; simp only [preimage_compl,
+          mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq, not_false_eq_true, mem_univ]
       exact ⟨he.symm ▸ isOpen_univ, fun h ↦ (h rfl).elim⟩
     | old x =>
-      have he : old ⁻¹' ({old x} : Set X)ᶜ = {x}ᶜ := by ext; simp
+      have he : old ⁻¹' ({old x} : Set X)ᶜ = {x}ᶜ := by ext; simp only [preimage_compl,
+          mem_compl_iff, mem_preimage, mem_singleton_iff, old.injEq]
       refine ⟨he.symm ▸ isClosed_singleton.isOpen_compl, fun _ ↦
         ⟨_, towards x, fun i hi z hz h ↦ ?_⟩⟩
       exact hi (old.inj (show old z = old x from h) ▸ hz)
@@ -224,7 +226,7 @@ theorem notKC : ¬ KCSpace X := by
   obtain ⟨S, hs, hsub⟩ := (Branch.nhds k r _).mp (ho.mem_nhds hr)
   have hn : ¬ (Set.univ : Set I) ⊆ S := by
     intro h
-    have : #I ≤ #S := by simpa using mk_le_mk_of_subset h
+    have : #I ≤ #S := by simpa only [mk_univ] using mk_le_mk_of_subset h
     exact hs.not_ge ((BranchCard.bound _).trans this)
   obtain ⟨i, _, hi⟩ := not_subset.mp hn
   have hx : Branch.pt k [i] ∈ Branch.basic k r S :=
@@ -407,10 +409,12 @@ instance : T1Space X where
     rw [← isOpen_compl_iff, open_iff]
     cases x with
     | added =>
-      have he : old ⁻¹' ({added} : Set X)ᶜ = univ := by ext; simp
+      have he : old ⁻¹' ({added} : Set X)ᶜ = univ := by ext; simp only [preimage_compl,
+          mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq, not_false_eq_true, mem_univ]
       exact ⟨he.symm ▸ isOpen_univ, fun h ↦ (h rfl).elim⟩
     | old x =>
-      have he : old ⁻¹' ({old x} : Set X)ᶜ = {x}ᶜ := by ext; simp
+      have he : old ⁻¹' ({old x} : Set X)ᶜ = {x}ᶜ := by ext; simp only [preimage_compl,
+          mem_compl_iff, mem_preimage, mem_singleton_iff, old.injEq]
       exact ⟨he.symm ▸ isClosed_singleton.isOpen_compl, fun _ ↦
         avoids (old_inj.comp (child_injective.comp even_inj)) (old x)⟩
 
@@ -476,7 +480,8 @@ private theorem odd_unique {z : X} (h : Tendsto (old ∘ child ∘ odd) atTop (�
       have hn : 2 * n = 2 * m + 1 := (Infinite.natEmbedding BranchCard.I).injective he
       omega)
     let V := insert added (old '' U)
-    have he : old ⁻¹' V = U := by ext; simp [V]
+    have he : old ⁻¹' V = U := by ext; simp only [mem_preimage, mem_insert_iff, reduceCtorEq,
+        mem_image, old.injEq, exists_eq_right, false_or, V]
     have ho : IsOpen V := by
       rw [open_iff, he]
       exact ⟨hu, fun _ ↦ Eventually.of_forall fun n ↦ Or.inr ⟨_, hU n, rfl⟩⟩
@@ -558,7 +563,8 @@ theorem notCoherent : ¬ CoherentSpace X := by
   intro h
   have hs (A : Set X) : IsSaturated A :=
     isSaturated_iff_forall_specLE.mpr fun a ha b hab ↦ by
-      have he : a = b := by simpa [SpecLE] using hab
+      have he : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+          IsClosed.closure_eq, mem_singleton_iff] using hab
       exact he ▸ ha
   have hc := h.isCompact_inter _ _ even_first.isCompact_insert_range (hs _)
     even_second.isCompact_insert_range (hs _)
@@ -750,7 +756,7 @@ instance [Nonempty X] : Nontrivial (Y X b) := by
 def along (X : Type) [TopologicalSpace X] (b : Bool) : Filter X :=
   if b then
     { sets := {s | IsNowhereDense sᶜ}
-      univ_sets := by simp [isNowhereDense_empty]
+      univ_sets := by simp only [mem_ofPred_eq, compl_univ, isNowhereDense_empty]
       sets_of_superset := fun h hst ↦ IsNowhereDense.mono (compl_subset_compl.mpr hst) h
       inter_sets := fun h k ↦ by
         simp only [mem_ofPred_eq, compl_inter]
@@ -778,7 +784,7 @@ theorem embedding (X : Type) [TopologicalSpace X] (b : Bool) :
     (continuous_def.mpr fun _ h ↦ h.1) (incl_injective b) ?_
   intro U hU
   refine ⟨(preimage_image_eq U (incl_injective b)).symm ▸ hU, ?_⟩
-  simp [apex, incl]
+  simp only [incl, apex, mem_image, reduceCtorEq, and_false, exists_false, IsEmpty.forall_iff]
 
 private theorem tendsto_incl :
     Tendsto (incl false) cofinite (𝓝 (apex X false)) :=
@@ -849,7 +855,7 @@ theorem not_kc_false [Nonempty X] : ¬KCSpace (Y X false) := by
   have hpre := (embedding X false).continuous.isOpen_preimage _ ho
   have he : incl false ⁻¹' {incl false x} = {x} := by
     ext
-    simp [(incl_injective false).eq_iff]
+    simp only [mem_preimage, mem_singleton_iff, (incl_injective false).eq_iff]
   rw [he] at hpre
   exact Base.noIso (X := X) ⟨x, hpre⟩
 
@@ -1269,7 +1275,7 @@ theorem crowded_extension (b : Bool) : ∀ x : Dispersion.Y Tree b, ¬IsOpen ({x
   intro x hx
   have h := (isClopen_iff.mp (show IsClopen ({x} : Set (Dispersion.Y Tree b)) from
     ⟨isClosed_singleton, hx⟩))
-  simp at h
+  simp only [singleton_nonempty, Nonempty.ne_empty, singleton_ne_univ, or_self] at h
 
 /-- Neither one-point extension of the tree is totally disconnected. -/
 theorem not_totallyDisconnectedSpace_extension (b : Bool) :

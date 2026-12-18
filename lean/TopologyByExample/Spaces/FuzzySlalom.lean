@@ -305,7 +305,8 @@ theorem locallyArcConnected : LocallyInjectivelyPathConnectedSpace Space := by
   have hBo : IsOpen B := by
     have heq : B = ⋂ p ∈ F.attach,
         {y : Cube | a p.val p.property < (y p.val : ℝ) ∧ (y p.val : ℝ) < b p.val p.property} := by
-      ext y; simp [B]
+      ext y; simp only [Sum.forall, Prod.forall, mem_ofPred_eq, Finset.mem_attach, iInter_true,
+          mem_iInter, Subtype.forall, B]
     rw [heq]
     refine isOpen_biInter_finset fun p _ ↦ ?_
     have hc : Continuous (fun y : Cube ↦ (y p.val : ℝ)) :=
@@ -511,7 +512,8 @@ private theorem exists_rational_in_open (U : Set Space) (ho : IsOpen U) (hne : U
       · linarith [min_le_right (1 : ℝ) ((f.val p : ℝ) + ε / 4)]
     · refine ⟨0, le_rfl, zero_le_one, ?_, fun _ ↦ rfl⟩
       rw [f.zero_outside p.1 p.2 hp]
-      simp [hεpos]
+      simp only [Rat.cast_zero, Icc.coe_zero, sub_self, abs_zero, hεpos, div_pos_iff_of_pos_left,
+          Nat.ofNat_pos]
   choose q_of hq0 hq1 hqdiff hqzero using hrat
   let g : FuzzySmall :=
     { supp := f.supp
@@ -608,7 +610,7 @@ theorem exists_countable_coloring :
   have hsupp : ∀ k < N s, (f s).supp.val k = (f t).supp.val k := by
     intro k hk
     have h1 := congrArg (Finset.image Prod.fst) (hset k hk)
-    simpa [Finset.image_image, Function.comp_def, Finset.image_id'] using h1
+    simpa only [Finset.image_image, Function.comp_def, Finset.image_id'] using h1
   have hag : Agrees (f s) (f t) (N s) := by
     intro k hk i
     by_cases hi : i ∈ (f s).supp.val k
@@ -790,7 +792,7 @@ theorem card_eq : #Space = 𝔠 := by
       { supp := ⟨fun n ↦ if n = 1 then {0} else ∅,
           fun n ↦ by
             by_cases hn : n = 1
-            · subst hn; simp
+            · subst hn; simp only [↓reduceIte, Finset.card_singleton, Std.le_refl]
             · simp [hn],
           fun k ↦ by
             filter_upwards [eventually_ge_atTop 2] with n hn

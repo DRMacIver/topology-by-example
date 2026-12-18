@@ -119,7 +119,7 @@ open Cardinal
 natural `n` — the room the Marker `α`-schedule uses to absorb per-fragment ladder costs. -/
 theorem add_natCast_lt_omega_one {α : Ordinal.{0}} (hα : α < Ordinal.omega 1) :
     ∀ n : ℕ, α + (n : Ordinal) < Ordinal.omega 1
-  | 0 => by simpa using hα
+  | 0 => by simpa only [CharP.cast_eq_zero, add_zero] using hα
   | (n + 1) => by
     have hn : α + (n : Ordinal) < Ordinal.omega 1 := add_natCast_lt_omega_one hα n
     have : α + ((n + 1 : ℕ) : Ordinal) = Order.succ (α + (n : Ordinal)) := by
@@ -149,7 +149,8 @@ theorem exists_markerSupport_factor {J : Type u} [LinearOrder J]
     exists_orderEmbedding_factor (S.orderEmbOfFin rfl) (tup p) (hmem p)
   refine ⟨S.card, S.orderEmbOfFin rfl, r, hr, ?_⟩
   rw [hrange]
-  simp [hS]
+  simp only [hS, Finset.coe_biUnion, Finset.coe_univ, Set.mem_univ, Finset.coe_image,
+      Set.image_univ, Set.iUnion_true]
 
 /-- **The Marker-stage Erdős–Rado certification.** A finite fragment of an `L'[[J]]`
 constant theory, presented by its index data `(fml p, tup p)`, pulls back along the support
@@ -764,7 +765,8 @@ variable {L'' : Language.{0, 0}} {J : Type}
 theorem expJConstsIn_not {α : Type} {n : ℕ} (φ : ((L''[[J]])[[ℕ]]).BoundedFormulaω α n) :
     expJConstsIn (L'' := L'') φ.not = expJConstsIn (L'' := L'') φ := by
   ext j
-  simp [expJConstsIn, BoundedFormulaω.functionsIn]
+  simp only [expJConstsIn, BoundedFormulaω.functionsIn, Set.empty_subset, sup_of_le_left,
+      Set.mem_ofPred_eq]
 
 /-- A conjunction component's skeleton support is contained in the conjunction's. -/
 theorem expJConstsIn_component_iInf {α : Type} {n : ℕ}
@@ -1116,7 +1118,7 @@ theorem exists_factor_tuple {D₀ D : Type} [LinearOrder D₀] [LinearOrder D]
     hwrange
   refine ⟨fun i => e' (s i), e'.strictMono.comp s.strictMono, fun i => ⟨s i, rfl⟩, fun i => ?_⟩
   have hi := DFunLike.congr_fun hs i
-  simpa [RelEmbedding.trans_apply] using hi
+  simpa only [RelEmbedding.trans_apply, OrderEmbedding.coe_ofStrictMono] using hi
 
 /-- **The re-homogenization engine.** From a certificate body of `F` at a level `α` exceeding
 the target `α₀` by the finite ladder cost `2·|S|+2`, a covering branch family whose members
@@ -1306,7 +1308,7 @@ omit [LinearOrder J] in
 theorem functionsIn_ex {α : Type} {m : ℕ}
     (φ : ((L''[[J]])[[ℕ]]).BoundedFormulaω α (m + 1)) :
     BoundedFormulaω.functionsIn φ.ex = BoundedFormulaω.functionsIn φ := by
-  simp [BoundedFormulaω.functionsIn]
+  simp only [BoundedFormulaω.functionsIn, Set.empty_subset, sup_of_le_left]
 
 omit [LinearOrder J] in
 theorem expJConstsIn_ex (φ : ((L''[[J]])[[ℕ]]).BoundedFormulaω Empty 1) :
@@ -3236,7 +3238,8 @@ theorem locConstantsToVars_varFinset_subset (t : Λ[[J]].Term Empty) :
   | @func l f ts ih =>
     rcases l with _ | l
     · rcases f with f' | c
-      · simp [Term.constantsToVars, Term.varFinset]
+      · simp only [Term.constantsToVars, Term.varFinset, Finset.univ_eq_empty,
+          Finset.biUnion_empty, Finset.empty_subset]
       · simp only [Term.constantsToVars, locJSupport, locJConstOf, Term.varFinset]; rfl
     · rcases f with f' | c
       · simp only [Term.constantsToVars, Term.varFinset, locJSupport,

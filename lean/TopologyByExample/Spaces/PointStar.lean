@@ -152,7 +152,7 @@ def project (i : ℕ × X) : PointStar X → X
 omit [TopologicalSpace X] in
 /-- Projecting an included point recovers it. -/
 @[simp] theorem project_self (i : ℕ × X) (x : X) : project i (branch i x) = x := by
-  simp [project]
+  simp only [project, ↓reduceIte]
 
 /-- Projection onto a branch, bundled as a continuous map. -/
 def retract (i : ℕ × X) : C(PointStar X, X) := by
@@ -169,8 +169,8 @@ def retract (i : ℕ × X) : C(PointStar X, X) := by
     change i.2 ∈ U
     by_cases h : j = i
     · subst j
-      simpa using hj
-    simpa [project, h] using hj
+      simpa only [project_self] using hj
+    simpa only [project, h, ↓reduceIte] using hj
 
 /-- Every branch is a retract. -/
 theorem leftInverse (i : ℕ × X) : LeftInverse (retract i) (inc i) := project_self i
@@ -185,7 +185,8 @@ theorem pathConnected [h : PathPreconnectedSpace X] : PathConnectedSpace (PointS
       toFun := ({1} : Set I).piecewise (fun _ ↦ branch i i.2) (fun _ ↦ hub)
       continuous_toFun := isClosed_singleton.continuous_piecewise_of_specializes
         continuous_const continuous_const fun _ ↦ jump i
-      source' := by simp
+      source' := by simp only [mem_singleton_iff, zero_ne_one, not_false_eq_true,
+          piecewise_eq_of_notMem]
       target' := by simp }
     exact Joined.trans ⟨p⟩ ((h.joined _ _).map (inc i).continuous)
   exact ⟨inferInstance, fun x y ↦ (hmain x).symm.trans (hmain y)⟩
@@ -197,10 +198,12 @@ private theorem branch_closed [T1Space X] (i : ℕ × X) (x : X) :
   · subst j
     convert (isClosed_singleton (x := x)).isOpen_compl using 1
     ext
-    simp
+    simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, branch.injEq,
+        true_and]
   convert isOpen_univ using 1
   ext
-  simp [he]
+  simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, branch.injEq, he,
+      false_and, not_false_eq_true, mem_univ]
 
 /-- The fixed-point property passes to the star of a T₁ space. -/
 theorem fixedPoint [T1Space X] [h : FixedPointProperty X] :
@@ -230,7 +233,7 @@ theorem fixedPoint [T1Space X] [h : FixedPointProperty X] :
       · subst j
         rw [project_self] at hy
         rw [hy]
-      simp [project, hej, Ne.symm h] at hy
+      simp only [project, hej, ↓reduceIte, Ne.symm h] at hy
 
 
 /-- The open spoke consisting of one branch and the hub. -/
@@ -238,17 +241,18 @@ def spoke (i : ℕ × X) : Set (PointStar X) := insert hub (range (branch i))
 
 omit [TopologicalSpace X] in
 private theorem mem_spoke (i j : ℕ × X) (x : X) : branch i x ∈ spoke j ↔ i = j := by
-  simp [spoke, eq_comm]
+  simp only [spoke, mem_insert_iff, reduceCtorEq, mem_range, eq_comm, branch.injEq,
+      exists_and_left, ↓existsAndEq, and_true, false_or]
 
 private theorem open_spoke (i : ℕ × X) : IsOpen (spoke i) := by
   refine ⟨fun j ↦ ?_, fun _ _ ↦ mem_insert _ _⟩
   by_cases he : j = i
   · convert isOpen_univ using 1
     ext
-    simp [mem_spoke, he]
+    simp only [he, mem_preimage, mem_spoke, mem_univ]
   convert isOpen_empty using 1
   ext
-  simp [mem_spoke, he]
+  simp only [mem_preimage, mem_spoke, he, mem_empty_iff_false]
 
 private theorem single_vanish (R : Type) [CommRing R] (n : ℕ)
     (h : Subsingleton (SingularHomology R X n)) (i : ℕ × X) :
@@ -300,14 +304,15 @@ private def region (F : Finset (ℕ × X)) : Set (PointStar X) :=
 omit [TopologicalSpace X] in
 private theorem mem_region (F : Finset (ℕ × X)) (i : ℕ × X) (x : X) :
     branch i x ∈ region F ↔ i ∈ F := by
-  simp [region, mem_spoke]
+  simp only [region, mem_insert_iff, reduceCtorEq, mem_iUnion, mem_spoke, exists_prop,
+      exists_eq_right', false_or]
 
 private theorem open_region (F : Finset (ℕ × X)) : IsOpen (region F) := by
   have h : IsOpen ({hub} : Set (PointStar X)) := by
     refine ⟨fun i ↦ ?_, fun _ _ ↦ rfl⟩
     convert isOpen_empty using 1
     ext
-    simp
+    simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
   exact h.union (isOpen_biUnion fun i _ ↦ open_spoke i)
 
 private theorem finite_vanish (R : Type) [CommRing R] (n : ℕ)
@@ -322,8 +327,10 @@ private theorem finite_vanish (R : Type) [CommRing R] (n : ℕ)
     have he : region (insert i F) = spoke i ∪ region F := by
       ext z
       cases z with
-      | hub => simp [spoke, region]
-      | branch j y => simp [mem_region, mem_spoke]
+      | hub => simp only [region, Finset.mem_insert, spoke, iUnion_iUnion_eq_or_left, mem_union,
+          mem_insert_iff, mem_range, reduceCtorEq, exists_false, or_false, mem_iUnion, exists_prop,
+          and_true, Prod.exists, true_or, insert_eq_of_mem, union_insert]
+      | branch j y => simp only [mem_region, Finset.mem_insert, mem_union, mem_spoke]
     rw [he]
     let r : (spoke i ∪ region F : Set (PointStar X)) → PointStar X := Subtype.val
     have hr : IsEmbedding r := IsEmbedding.subtypeVal
@@ -407,7 +414,7 @@ private theorem projection_zero (R : Type) [CommRing R] (n : ℕ) {F : Finset (�
     | branch j x =>
       rw [hz'] at hz
       have hji : j ≠ i := fun h ↦ hi (h ▸ (mem_region F j x).mp hz)
-      simp [project, hji]
+      simp only [project, hji, ↓reduceIte]
   have ht : Subsingleton (SingularHomology R ({i.2} : Set X) (n + 1)) :=
     CWComplexes.contractible_singularHomology_subsingleton R (by omega)
   change singularHomologyMap R (retract i) _ (singularHomologyMap R c _ y) = 0

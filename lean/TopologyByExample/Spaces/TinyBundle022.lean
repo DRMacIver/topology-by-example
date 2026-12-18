@@ -127,7 +127,7 @@ theorem tendsto_label {S : Set Model} (w : Model) (s : Trial)
   exact hf.seqContinuous ht'
 
 theorem at_origin (w : Model) : point w FanTests.origin = w := by
-  simp [point, FanTests.origin_good, FanTests.evalAt_ne]
+  simp only [point, FanTests.origin_good, ↓reduceDIte, FanTests.evalAt_ne, exists_false]
 
 theorem at_evalAt (w : Model) (i : ι) : point w (FanTests.evalAt i) = apex i := by
   have h : ∃ j, FanTests.evalAt j = FanTests.evalAt i := ⟨i, rfl⟩
@@ -403,7 +403,7 @@ private theorem window_open {r : ℝ} (hr : r < dist p q) (x : Model) :
     apply block_open
     · intro k
       by_cases he : k = j
-      · simp [he]
+      · simp only [he, true_or, ofPred_true, isOpen_univ]
       · simpa only [he, false_or, ofPred_mem_eq] using open_far r
     · intro _
       obtain ⟨e, he, hsub⟩ := Metric.isOpen_iff.mp (open_far r) foot hr
@@ -496,7 +496,7 @@ private theorem choose_strip {b : ℕ → Set Tip} (hb : IsTopologicalBasis (ran
     | some n =>
       have h : N ≤ n := by
         by_contra h
-        simp [zone, h] at hz
+        simp only [zone, h, ↓reduceIte, mem_empty_iff_false] at hz
       exact hn n h u (hsub hu).2
   · obtain ⟨_, ⟨m, rfl⟩, hm, hsub⟩ := hb.exists_subset_of_mem_open
       (show t ∈ port w s j ⁻¹' U from hx) (hu.1 _ _ _)
@@ -621,15 +621,15 @@ private theorem closed_block {w : Model} {s : Trial} {B : Option ℕ → Set Tip
   · intro u a j
     simp only [preimage, mem_compl_iff, eq]
     by_cases h : u = w ∧ a = s
-    · simpa [h.1,h.2, compl_def] using (ho j).isOpen_compl
-    · simp [← and_assoc, h]
+    · simpa only [h.1, h.2, true_and, compl_def] using (ho j).isOpen_compl
+    · simp only [← and_assoc, h, false_and, not_false_eq_true, ofPred_true, isOpen_univ]
   · intro u a h
     refine ⟨1,one_pos,?_⟩
     by_cases e : u = w ∧ a = s
     · obtain ⟨rfl,rfl⟩ := e
       filter_upwards [ht (fun hm ↦ h ((eq _ _ _ _).mpr ⟨rfl,rfl,hm⟩))] with n hn
       intro t _ hh
-      simpa [hn] using ((eq _ _ _ _).mp hh).2.2
+      simpa only [hn, mem_empty_iff_false] using ((eq _ _ _ _).mp hh).2.2
     · exact Eventually.of_forall fun _ _ _ hh ↦
         e ⟨((eq _ _ _ _).mp hh).1, ((eq _ _ _ _).mp hh).2.1⟩
 
@@ -649,8 +649,9 @@ private theorem fits_rows {w : Model} {s : Trial} {j : Option ℕ} {t : Tip}
   have hfar : t ∈ far d := half_lt_self (dist_pos.mpr t.property)
   have hp : IsOpen {z : Tip | z = foot → t = foot} := by
     by_cases h : t = foot
-    · simp [h]
-    · simpa [h,compl_def] using (isClosed_singleton (x := foot)).isOpen_compl
+    · simp only [h, implies_true, ofPred_true, isOpen_univ]
+    · simpa only [h, imp_false, compl_def,
+        mem_singleton_iff] using (isClosed_singleton (x := foot)).isOpen_compl
   obtain ⟨a,ha,hs⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
     ((hv.inter ((open_far d).inter hp)).mem_nhds
       (show t ∈ _ from ⟨hm,hfar,fun h ↦ h⟩))
@@ -665,7 +666,7 @@ private theorem fits_rows {w : Model} {s : Trial} {j : Option ℕ} {t : Tip}
     have e := (hs (ball_subset_closedBall hh.2)).2.2 rfl
     refine ⟨a,ha,?_⟩
     filter_upwards [ht hh.1 e] with n hn
-    simp [S,hn,e]
+    simp only [e, hn, ↓reduceIte, Std.le_refl, S]
   · intro k
     unfold S
     split <;> simp [isClosed_closedBall]
@@ -674,7 +675,7 @@ private theorem fits_rows {w : Model} {s : Trial} {j : Option ℕ} {t : Tip}
       by_contra! hn
       exact h (by simp [S, hn.1, hn.2, ha.le])
     filter_upwards [hf he] with n hn
-    simp [S,hn]
+    simp only [hn, ↓reduceIte, S]
   · rintro _ ⟨k,z,hz,rfl⟩
     simp only [S,mem_ite_empty_right] at hz
     exact ⟨k,z,by simpa [S,hz.1] using (ball_subset_closedBall hz.2),rfl⟩
@@ -707,10 +708,11 @@ private theorem small_closed {x : Model} {U : Set Model} (hx : x ∈ U)
         ?_ (hu.1.1 w s j) hx (fun k hk z hz ↦ by rwa [mem_singleton_iff.mp hk])
       intro _
       cases j with
-      | none => simp
+      | none => simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true, eventually_atTop,
+          implies_true, exists_const]
       | some n =>
         filter_upwards [eventually_gt_atTop n] with m hm
-        simp [hm.ne']
+        simp only [mem_singleton_iff, Option.some.injEq, hm.ne', not_false_eq_true]
 
 instance : RegularSpace Model := by
   apply RegularSpace.of_exists_mem_nhds_isClosed_subset
@@ -755,8 +757,8 @@ instance : T1Space Model where
           · rintro rfl
             exact ⟨j,t,by simp [B],rfl⟩
           · rintro ⟨k,z,hz,rfl⟩
-            simp [B] at hz
-            simp [hz.1,hz.2]
+            simp only [mem_ite_empty_right, mem_singleton_iff, B] at hz
+            simp only [hz.1, hz.2, mem_singleton_iff]
         rw [he]
         apply closed_block
         · intro k
@@ -764,10 +766,11 @@ instance : T1Space Model where
           split <;> simp
         · intro _
           cases j with
-          | none => simp [B]
+          | none => simp only [reduceCtorEq, ↓reduceIte, eventually_atTop, implies_true,
+              exists_const, B]
           | some n =>
             filter_upwards [eventually_gt_atTop n] with m hm
-            simp [B,hm.ne']
+            simp only [Option.some.injEq, hm.ne', ↓reduceIte, B]
       · intro u a k _ z hz hh
         cases mem_singleton_iff.mp hh
         exact lt_irrefl _ hz

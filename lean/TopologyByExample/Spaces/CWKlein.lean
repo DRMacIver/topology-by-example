@@ -46,7 +46,8 @@ private def motion (t a b : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
 private lemma equivariant (t a b : ℝ) (g : Deck) (p : ℝ × ℝ) :
     motion t a b (g • p) = g • motion t a b p := by
   have h : (-1 : ℝ) ^ g.y = (σ g.y : ℝ) := by
-    simp [σ, neg_one_zpow_eq_ite, Int.even_iff, apply_ite Int.cast]
+    simp only [neg_one_zpow_eq_ite, Int.even_iff, EuclideanDomain.mod_eq_zero, σ, Int.reduceNeg,
+        apply_ite Int.cast, Int.cast_one, Int.cast_neg]
   simp only [motion, action]
   rw [show (2 * (g.y : ℝ) + p.2 - t) * π / 2 =
     (p.2 - t) * π / 2 + g.y * π by ring, cos_add_int_mul_pi, h]
@@ -92,7 +93,7 @@ theorem homogeneous : HomogeneousSpace CWKleinBottle := by
   obtain ⟨r,rfl⟩ := cover.surjective y
   refine ⟨move p.2 (r.1 - p.1) (r.2 - p.2), ?_⟩
   change q (motion p.2 (r.1 - p.1) (r.2 - p.2) p) = q r
-  simp [motion]
+  simp only [motion, sub_self, zero_mul, zero_div, cos_zero, mul_one, add_sub_cancel, Prod.mk.eta]
 
 private theorem move_one (z : CWKleinBottle) : move 0 0 1 z ≠ z := by
   intro hz
@@ -129,7 +130,7 @@ theorem vertical_motion :
   · intro z
     obtain ⟨p, rfl⟩ := cover.surjective z
     change q (motion 0 0 0 p) = q p
-    simp [motion]
+    simp only [motion, sub_zero, zero_mul, add_zero, Prod.mk.eta]
 
 end TopologyByExample.CWKleinBottle
 
@@ -187,13 +188,13 @@ private def parity : Deck →* Multiplicative (ZMod 2) where
   toFun g := Multiplicative.ofAdd (g.x : ZMod 2)
   map_one' := by
     change Multiplicative.ofAdd (((1 : Deck).x : ℤ) : ZMod 2) = Multiplicative.ofAdd 0
-    simp
+    simp only [x_one, Int.cast_zero, ofAdd_zero]
   map_mul' g h := by
     have hs : (σ g.y : ZMod 2) = 1 := by
       rcases σ_cases g.y with he | he <;> rw [he] <;> decide
     change Multiplicative.ofAdd (((g*h).x : ℤ) : ZMod 2) =
       Multiplicative.ofAdd ((g.x : ZMod 2) + h.x)
-    simp [hs]
+    simp only [x_mul, Int.cast_add, Int.cast_mul, hs, one_mul, ofAdd_add]
 
 private theorem translation_square {A : Type*} [CommGroup A] (f : Deck →* A) :
     f a ^ 2 = 1 := by
@@ -217,7 +218,7 @@ theorem first_homology_torsion : ∃ x : SingularHomology ℤ CWKleinBottle 1, x
     change parity (e (e.symm a)) = 1 at hx
     rw [MulEquiv.apply_symm_apply] at hx
     have hy : ((1 : ℤ) : ZMod 2) = 0 := congrArg Multiplicative.toAdd hx
-    simp at hy
+    simp only [Int.cast_one, one_ne_zero] at hy
   have hne : h (f a) ≠ 1 := fun he ↦ hn (h.injective (he.trans h.map_one.symm))
   refine ⟨(h (f a)).toAdd, fun he ↦ hne (congrArg Multiplicative.ofAdd he), ?_⟩
   have hp := congrArg h (translation_square f)
@@ -341,13 +342,14 @@ private lemma edge_lower (i : Cell 1) {x : ℝ} (hx : x ∈ Icc (-1 : ℝ) 1) :
     refine ⟨0, by decide, vertex, 0, mem_ball_self zero_lt_one, ?_⟩
     cases i with
     | horizontal => exact (q_horizontal _).symm
-    | vertical => simp [point, q_vertical, q_horizontal]
+    | vertical => simp only [point, q_vertical, neg_neg, q_horizontal]
   exact ⟨1, by decide, i, _, (in_ball _).mpr fun _ ↦ ⟨ha,hb⟩, rfl⟩
 
 private lemma edge_sphere {v : Fin 1 → ℝ} (h : v ∈ sphere 0 1) : v 0 = -1 ∨ v 0 = 1 := by
   rw [mem_sphere, dist_zero_right] at h
   have hh := (pi_norm_le_iff_of_nonneg (show (0 : ℝ) ≤ 1 by norm_num)).mp h.le 0
-  have hn : ¬ v ∈ ball 0 1 := by simp [mem_ball, h]
+  have hn : ¬ v ∈ ball 0 1 := by simp only [mem_ball, dist_zero_right, h, lt_self_iff_false,
+      not_false_eq_true]
   rw [in_ball, Fin.forall_fin_one] at hn
   rw [Real.norm_eq_abs, abs_le] at hh
   grind
@@ -369,7 +371,8 @@ private lemma boundary_lower (i : Cell n) (v : Fin n → ℝ) (h : v ∈ sphere 
     rw [mem_sphere, dist_zero_right] at h
     have hv (j : Fin 2) : v j ∈ Icc (-1 : ℝ) 1 :=
       abs_le.mp ((pi_norm_le_iff_of_nonneg zero_le_one).mp h.le j)
-    have hn : ¬ v ∈ ball 0 1 := by simp [mem_ball, h]
+    have hn : ¬ v ∈ ball 0 1 := by simp only [mem_ball, dist_zero_right, h, lt_self_iff_false,
+        not_false_eq_true]
     rw [in_ball, Fin.forall_fin_two] at hn
     have hc : v 0 = -1 ∨ v 0 = 1 ∨ v 1 = -1 ∨ v 1 = 1 := by
       have := hv 0

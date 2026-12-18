@@ -60,12 +60,16 @@ private theorem isClopen_sum_union {A : Set X} {B : Set Y} (hA : IsClopen A) (hB
   refine ⟨?_, ?_⟩
   · rw [isClosed_sum_iff]
     constructor
-    · convert hA.isClosed; ext x; simp
-    · convert hB.isClosed; ext y; simp
+    · convert hA.isClosed; ext x; simp only [preimage_union, preimage_inl_image_inr, empty_subset,
+        sup_of_le_left, mem_preimage, mem_image, inl.injEq, exists_eq_right]
+    · convert hB.isClosed; ext y; simp only [preimage_union, preimage_inr_image_inl, empty_subset,
+        sup_of_le_right, mem_preimage, mem_image, inr.injEq, exists_eq_right]
   · rw [isOpen_sum_iff]
     constructor
-    · convert hA.isOpen; ext x; simp
-    · convert hB.isOpen; ext y; simp
+    · convert hA.isOpen; ext x; simp only [preimage_union, preimage_inl_image_inr, empty_subset,
+        sup_of_le_left, mem_preimage, mem_image, inl.injEq, exists_eq_right]
+    · convert hB.isOpen; ext y; simp only [preimage_union, preimage_inr_image_inl, empty_subset,
+        sup_of_le_right, mem_preimage, mem_image, inr.injEq, exists_eq_right]
 
 private theorem isCompact_preimage_inl {K : Set (X ⊕ Y)} (hK : IsCompact K) :
     IsCompact (inl ⁻¹' K) :=
@@ -228,8 +232,8 @@ theorem zeroSetFSpace_sum_iff :
     · rw [disjoint_left]
       rintro z (⟨_, hx, rfl⟩ | ⟨_, hy, rfl⟩) (⟨_, hx', h2⟩ | ⟨_, hy', h2⟩)
       · cases inl_injective h2; exact disjoint_left.mp hABX hx hx'
-      · simp at h2
-      · simp at h2
+      · simp only [reduceCtorEq] at h2
+      · simp only [reduceCtorEq] at h2
       · cases inr_injective h2; exact disjoint_left.mp hABY hy hy'
 
 private theorem ultrametrizable_of_embedding [h : UltrametrizableSpace Y]
@@ -261,7 +265,7 @@ theorem ultrametrizableSpace_sum_iff :
       · exact le_min (@dist_nonneg Y mY.toPseudoMetricSpace y y') zero_le_one
     have hd_ultra : ∀ a b c, d a c ≤ max (d a b) (d b c) := by
       rintro (x | y) (x' | y') (x'' | y'')
-      · dsimp [d]
+      · dsimp only [d]
         calc min (mX.dist x x'') 1
             ≤ min (max (mX.dist x x') (mX.dist x' x'')) 1 := min_le_min_right 1 (huX x x' x'')
           _ = max (min (mX.dist x x') 1) (min (mX.dist x' x'') 1) := min_max_distrib_right _ _ _
@@ -271,7 +275,7 @@ theorem ultrametrizableSpace_sum_iff :
       · dsimp [d]; exact le_max_left _ _
       · dsimp [d]; exact le_trans (min_le_right _ _) (by norm_num)
       · dsimp [d]; exact le_max_right _ _
-      · dsimp [d]
+      · dsimp only [d]
         calc min (mY.dist y y'') 1
             ≤ min (max (mY.dist y y') (mY.dist y' y'')) 1 := min_le_min_right 1 (huY y y' y'')
           _ = max (min (mY.dist y y') 1) (min (mY.dist y' y'') 1) := min_max_distrib_right _ _ _
@@ -340,15 +344,15 @@ theorem ultrametrizableSpace_sum_iff :
         rintro (x | y) (x' | y') h
         · have h0 : mX.dist x x' = 0 := by
             rcases le_or_gt (mX.dist x x') 1 with h1 | h1
-            · simpa [d, min_eq_left h1] using h
-            · simp [d, min_eq_right h1.le] at h
+            · simpa only [dist_eq_zero, min_eq_left h1, d] using h
+            · simp only [min_eq_right h1.le, one_ne_zero, d] at h
           exact congrArg inl (@eq_of_dist_eq_zero X mX _ _ h0)
         · norm_num [d] at h
         · norm_num [d] at h
         · have h0 : mY.dist y y' = 0 := by
             rcases le_or_gt (mY.dist y y') 1 with h1 | h1
-            · simpa [d, min_eq_left h1] using h
-            · simp [d, min_eq_right h1.le] at h
+            · simpa only [dist_eq_zero, min_eq_left h1, d] using h
+            · simp only [min_eq_right h1.le, one_ne_zero, d] at h
           exact congrArg inr (@eq_of_dist_eq_zero Y mY _ _ h0))
     exact ⟨m, rfl, hd_ultra⟩
 
@@ -408,8 +412,8 @@ theorem semiHausdorffSpace_sum_iff :
       | inl x' =>
         obtain ⟨U, hU, hx, hx'⟩ := hX.out (ne_of_apply_ne inl hne)
         refine ⟨inl '' U, isRegularOpen_sum_iff.2 ⟨?_, ?_⟩, mem_image_of_mem _ hx, by simpa⟩
-        · simp [preimage_image_eq _ inl_injective, hU]
-        · simp [isRegularOpen_empty]
+        · simp only [preimage_image_eq _ inl_injective, hU]
+        · simp only [preimage_inr_image_inl, isRegularOpen_empty]
       | inr y =>
         exact ⟨range inl, by rw [IsRegularOpen, IsClosedEmbedding.inl.isClosed_range.closure_eq,
           IsOpenEmbedding.inl.isOpen_range.interior_eq], mem_range_self x, by simp⟩
@@ -421,8 +425,8 @@ theorem semiHausdorffSpace_sum_iff :
       | inr y' =>
         obtain ⟨V, hV, hy, hy'⟩ := hY.out (ne_of_apply_ne inr hne)
         refine ⟨inr '' V, isRegularOpen_sum_iff.2 ⟨?_, ?_⟩, mem_image_of_mem _ hy, by simpa⟩
-        · simp [isRegularOpen_empty]
-        · simp [preimage_image_eq _ inr_injective, hV]
+        · simp only [preimage_inl_image_inr, isRegularOpen_empty]
+        · simp only [preimage_image_eq _ inr_injective, hV]
 
 /-- A disjoint sum is pseudonormal if and only if both summands are. -/
 theorem pseudonormalSpace_sum_iff :
@@ -462,7 +466,7 @@ theorem collectionwiseNormalSpace_sum_iff :
         · refine ⟨range inr, IsOpenEmbedding.inr.isOpen_range, mem_range_self y, ?_⟩
           rintro ⟨_, sx, _, rfl⟩ _ hs _
           obtain ⟨_, ⟨_, rfl⟩, ⟨_, _, h2⟩⟩ := hs
-          simp at h2
+          simp only [reduceCtorEq] at h2
       obtain ⟨U, hUo, hSU, hUp⟩ := h.expand ((inl '' ·) '' S)
         (by rintro _ ⟨s, hs, rfl⟩; exact IsClosedEmbedding.inl.isClosedMap _ (hSc s hs)) hdisc
       refine ⟨fun s ↦ inl ⁻¹' U ⟨inl '' s.val, mem_image_of_mem _ s.property⟩,
@@ -475,7 +479,7 @@ theorem collectionwiseNormalSpace_sum_iff :
         · refine ⟨range inl, IsOpenEmbedding.inl.isOpen_range, mem_range_self x, ?_⟩
           rintro ⟨_, sy, _, rfl⟩ _ hs _
           obtain ⟨_, ⟨_, rfl⟩, ⟨_, _, h2⟩⟩ := hs
-          simp at h2
+          simp only [reduceCtorEq] at h2
         · obtain ⟨U, hUo, hyU, hU⟩ := hSd y
           refine ⟨inr '' U, IsOpenEmbedding.inr.isOpenMap _ hUo, mem_image_of_mem _ hyU, ?_⟩
           rintro ⟨_, sy, hsy, rfl⟩ ⟨_, ty, hty, rfl⟩ hs ht
@@ -558,8 +562,8 @@ theorem collectionwiseNormalSpace_sum_iff :
         · exact False.elim hx'
         · exact False.elim hx
         · exact False.elim hx
-      · simp at h2
-      · simp at h2
+      · simp only [reduceCtorEq] at h2
+      · simp only [reduceCtorEq] at h2
       · cases inr_injective h2
         dsimp only [VY] at hy hy'
         split_ifs at hy hy' with hsY htY
@@ -595,12 +599,12 @@ theorem shrinkingSpace_sum_iff :
         refine ⟨hWo.preimage continuous_inl, ?_⟩
         rw [← IsOpenEmbedding.inl.isOpenMap.preimage_closure_eq_closure_preimage continuous_inl]
         intro x hx
-        simpa [preimage_image_eq _ inl_injective] using hWcl hx
+        simpa only [mem_image, inl.injEq, exists_eq_right] using hWcl hx
       · obtain ⟨v, hv, hxv⟩ := hWc (inl x)
         rcases hv with rfl | ⟨u, hu, rfl⟩
         · exfalso
           have : inl x ∈ range (inr : Y → X ⊕ Y) := (hW _ (Or.inl rfl)).2 (subset_closure hxv)
-          simp at this
+          simp only [mem_range, reduceCtorEq, exists_false] at this
         · exact ⟨u, hu, hxv⟩
     · let U' : Set (Set (X ⊕ Y)) := insert (range inl) ((inr '' ·) '' U)
       have hU'o : ∀ u ∈ U', IsOpen u := by
@@ -619,12 +623,12 @@ theorem shrinkingSpace_sum_iff :
         refine ⟨hWo.preimage continuous_inr, ?_⟩
         rw [← IsOpenEmbedding.inr.isOpenMap.preimage_closure_eq_closure_preimage continuous_inr]
         intro y hy
-        simpa [preimage_image_eq _ inr_injective] using hWcl hy
+        simpa only [mem_image, inr.injEq, exists_eq_right] using hWcl hy
       · obtain ⟨v, hv, hyv⟩ := hWc (inr y)
         rcases hv with rfl | ⟨u, hu, rfl⟩
         · exfalso
           have : inr y ∈ range (inl : X → X ⊕ Y) := (hW _ (Or.inl rfl)).2 (subset_closure hyv)
-          simp at this
+          simp only [mem_range, reduceCtorEq, exists_false] at this
         · exact ⟨u, hu, hyv⟩
   · rintro ⟨hX, hY⟩
     refine ⟨fun U hUo hUc ↦ ?_⟩
@@ -669,10 +673,12 @@ theorem gDeltaPoints_sum_iff :
   constructor
   · intro h
     refine ⟨fun x ↦ ?_, fun y ↦ ?_⟩
-    · have heq : (inl : X → X ⊕ Y) ⁻¹' {inl x} = {x} := by ext a; simp
+    · have heq : (inl : X → X ⊕ Y) ⁻¹' {inl x} = {x} := by ext a; simp only [mem_preimage,
+        mem_singleton_iff, inl.injEq]
       rw [← heq]
       exact (h (inl x)).preimage continuous_inl
-    · have heq : (inr : Y → X ⊕ Y) ⁻¹' {inr y} = {y} := by ext b; simp
+    · have heq : (inr : Y → X ⊕ Y) ⁻¹' {inr y} = {y} := by ext b; simp only [mem_preimage,
+        mem_singleton_iff, inr.injEq]
       rw [← heq]
       exact (h (inr y)).preimage continuous_inr
   · rintro ⟨hX, hY⟩ (x | y)
@@ -690,11 +696,13 @@ theorem gDeltaDiagonal_sum_iff :
   · intro h
     refine ⟨?_, ?_⟩
     · have heq : Prod.map (inl : X → X ⊕ Y) inl ⁻¹' diagonal (X ⊕ Y) = diagonal X := by
-        ext ⟨a, b⟩; simp [diagonal]
+        ext ⟨a, b⟩; simp only [diagonal, preimage_ofPred_eq, Prod.map_fst, Prod.map_snd, inl.injEq,
+            mem_ofPred_eq]
       rw [← heq]
       exact h.preimage (continuous_inl.prodMap continuous_inl)
     · have heq : Prod.map (inr : Y → X ⊕ Y) inr ⁻¹' diagonal (X ⊕ Y) = diagonal Y := by
-        ext ⟨a, b⟩; simp [diagonal]
+        ext ⟨a, b⟩; simp only [diagonal, preimage_ofPred_eq, Prod.map_fst, Prod.map_snd, inr.injEq,
+            mem_ofPred_eq]
       rw [← heq]
       exact h.preimage (continuous_inr.prodMap continuous_inr)
   · rintro ⟨hX, hY⟩
@@ -716,11 +724,15 @@ theorem gDeltaDiagonal_sum_iff :
               cases inl_injective h2a
               cases inl_injective h2b
               exact h1
-            · simp at h2
+            · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at h2
           have : (a, b) ∈ diagonal X := hUX.symm ▸ hab
           exact congrArg inl this
-      · simp [diagonal]
-      · simp [diagonal]
+      · simp only [diagonal, mem_ofPred_eq, reduceCtorEq, mem_iInter, mem_union, mem_image,
+          Prod.exists, Prod.map_apply, Prod.mk.injEq, inl.injEq, and_false, exists_false,
+          inr.injEq, false_and, or_self, forall_const]
+      · simp only [diagonal, mem_ofPred_eq, reduceCtorEq, mem_iInter, mem_union, mem_image,
+          Prod.exists, Prod.map_apply, Prod.mk.injEq, inl.injEq, false_and, and_false,
+          exists_false, inr.injEq, or_self, forall_const]
       · constructor
         · intro h
           have hab : (a, b) ∈ ⋂ k, V k := hVY ▸ (inr_injective h : (a, b) ∈ diagonal Y)
@@ -728,7 +740,7 @@ theorem gDeltaDiagonal_sum_iff :
         · intro h
           have hab : (a, b) ∈ ⋂ n, V n := mem_iInter.mpr fun n ↦ by
             rcases mem_iInter.mp h n with ⟨⟨_, _⟩, _, h2⟩ | ⟨⟨a', b'⟩, h1, h2⟩
-            · simp at h2
+            · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at h2
             · obtain ⟨h2a, h2b⟩ := Prod.mk.inj h2
               cases inr_injective h2a
               cases inr_injective h2b
@@ -763,13 +775,13 @@ theorem cardinalityLessThanTwoPowContinuum_sum_iff :
       Cardinal.mk X < 2 ^ Cardinal.continuum := by
     have : Cardinal.lift.{v} ((2 : Cardinal.{u}) ^ Cardinal.continuum) =
         (2 : Cardinal.{max u v}) ^ Cardinal.continuum := by
-      simp [Cardinal.lift_power, Cardinal.lift_continuum]
+      simp only [Cardinal.lift_power, Cardinal.lift_ofNat, Cardinal.lift_continuum]
     rw [← this, Cardinal.lift_lt]
   have hlY : Cardinal.lift.{u} (Cardinal.mk Y) < 2 ^ Cardinal.continuum ↔
       Cardinal.mk Y < 2 ^ Cardinal.continuum := by
     have : Cardinal.lift.{u} ((2 : Cardinal.{v}) ^ Cardinal.continuum) =
         (2 : Cardinal.{max u v}) ^ Cardinal.continuum := by
-      simp [Cardinal.lift_power, Cardinal.lift_continuum]
+      simp only [Cardinal.lift_power, Cardinal.lift_ofNat, Cardinal.lift_continuum]
     rw [← this, Cardinal.lift_lt]
   rw [Cardinal.mk_sum, ← hlX, ← hlY]
   exact ⟨fun h ↦ ⟨(le_add_right le_rfl).trans_lt h,
@@ -790,7 +802,8 @@ theorem quasiSober_sum_iff : QuasiSober (X ⊕ Y) ↔ QuasiSober X ∧ QuasiSobe
       have h1 : inl ⁻¹' closure {inl x} = inl ⁻¹' (inl '' S) := congrArg (inl ⁻¹' ·) hz
       rw [preimage_image_eq _ inl_injective,
         IsOpenEmbedding.inl.isOpenMap.preimage_closure_eq_closure_preimage continuous_inl] at h1
-      have h2 : (inl : X → X ⊕ Y) ⁻¹' {inl x} = {x} := by ext a; simp
+      have h2 : (inl : X → X ⊕ Y) ⁻¹' {inl x} = {x} := by ext a; simp only [mem_preimage,
+          mem_singleton_iff, inl.injEq]
       rwa [h2] at h1
     · obtain ⟨z, hz⟩ := h.sober (hSirr.image inr continuous_inr.continuousOn)
         (IsClosedEmbedding.inr.isClosedMap _ hScl)
@@ -801,7 +814,8 @@ theorem quasiSober_sum_iff : QuasiSober (X ⊕ Y) ↔ QuasiSober X ∧ QuasiSobe
       have h1 : inr ⁻¹' closure {inr y} = inr ⁻¹' (inr '' S) := congrArg (inr ⁻¹' ·) hz
       rw [preimage_image_eq _ inr_injective,
         IsOpenEmbedding.inr.isOpenMap.preimage_closure_eq_closure_preimage continuous_inr] at h1
-      have h2 : (inr : Y → X ⊕ Y) ⁻¹' {inr y} = {y} := by ext b; simp
+      have h2 : (inr : Y → X ⊕ Y) ⁻¹' {inr y} = {y} := by ext b; simp only [mem_preimage,
+          mem_singleton_iff, inr.injEq]
       rwa [h2] at h1
   · rintro ⟨hX, hY⟩
     refine ⟨fun {S} hSirr hScl ↦ ?_⟩
@@ -880,7 +894,7 @@ theorem cechCompleteSpace_sum_iff :
           have h1 : range (inr : Y → X ⊕ Y) ∈
               ((f.map inl : Ultrafilter (X ⊕ Y)) : Filter (X ⊕ Y)) :=
             hle (IsOpenEmbedding.inr.isOpen_range.mem_nhds (mem_range_self y))
-          simp at h1
+          simp only [Ultrafilter.coe_map, mem_map, preimage_inl_range_inr, empty_notMem] at h1
       cases z with
       | inl x =>
         refine ⟨x, ?_⟩
@@ -888,7 +902,8 @@ theorem cechCompleteSpace_sum_iff :
         intro s hs
         have h1 : inl '' s ∈ ((f.map inl : Ultrafilter (X ⊕ Y)) : Filter (X ⊕ Y)) :=
           hz (image_mem_map hs)
-        simpa [Ultrafilter.mem_coe, preimage_image_eq _ inl_injective] using h1
+        simpa only [Ultrafilter.mem_coe, Ultrafilter.coe_map, mem_map,
+            preimage_image_eq _ inl_injective] using h1
       | inr y =>
         exact absurd (mem_of_mem_nhds hmem) (by simp)
     · obtain ⟨z, hz⟩ := hUc (f.map inr) fun n ↦ by
@@ -899,14 +914,15 @@ theorem cechCompleteSpace_sum_iff :
         have h1 : range (inl : X → X ⊕ Y) ∈
             ((f.map inr : Ultrafilter (X ⊕ Y)) : Filter (X ⊕ Y)) :=
           hz (IsOpenEmbedding.inl.isOpen_range.mem_nhds (mem_range_self x))
-        simp at h1
+        simp only [Ultrafilter.coe_map, mem_map, preimage_inr_range_inl, empty_notMem] at h1
       | inr y =>
         refine ⟨y, ?_⟩
         rw [nhds_inr] at hz
         intro s hs
         have h1 : inr '' s ∈ ((f.map inr : Ultrafilter (X ⊕ Y)) : Filter (X ⊕ Y)) :=
           hz (image_mem_map hs)
-        simpa [Ultrafilter.mem_coe, preimage_image_eq _ inr_injective] using h1
+        simpa only [Ultrafilter.mem_coe, Ultrafilter.coe_map, mem_map,
+            preimage_image_eq _ inr_injective] using h1
   · rintro ⟨hX, hY⟩
     have : T35Space X := hX.t35
     have : T35Space Y := hY.t35
@@ -939,7 +955,7 @@ theorem cechCompleteSpace_sum_iff :
           cases z with
           | inl a =>
             refine ⟨a, hg (mem_comap.mpr ⟨inl '' UX n a, hz, ?_⟩)⟩
-            simp [preimage_image_eq _ inl_injective]
+            simp only [preimage_image_eq _ inl_injective, Std.le_refl]
           | inr b =>
             exfalso
             obtain ⟨w, hw1, hw2⟩ := Ultrafilter.nonempty_of_mem (f.inter_mem hz hL)
@@ -972,7 +988,7 @@ theorem cechCompleteSpace_sum_iff :
             exact absurd (h1.trans h2.symm) (by simp)
           | inr b =>
             refine ⟨b, hg (mem_comap.mpr ⟨inr '' UY n b, hz, ?_⟩)⟩
-            simp [preimage_image_eq _ inr_injective]
+            simp only [preimage_image_eq _ inr_injective, Std.le_refl]
         refine ⟨inr y, ?_⟩
         rw [← hmap, nhds_inr]
         exact map_mono hy
@@ -992,7 +1008,7 @@ private theorem openRefinement_inl_restrict {U : Set (Set X)} {V : Set (Set (X �
   · rintro _ ⟨v, ⟨hv, z, hzv, x, rfl⟩, rfl⟩
     obtain ⟨u, hu, hvu⟩ := hV.refines v hv
     rcases hu with rfl | ⟨w, hw, rfl⟩
-    · exfalso; have := hvu hzv; simp at this
+    · exfalso; have := hvu hzv; simp only [mem_range, reduceCtorEq, exists_false] at this
     · exact ⟨w, hw, fun a ha ↦ by simpa [preimage_image_eq _ inl_injective] using hvu ha⟩
 
 private theorem openRefinement_inr_restrict {U : Set (Set Y)} {V : Set (Set (X ⊕ Y))}
@@ -1008,7 +1024,7 @@ private theorem openRefinement_inr_restrict {U : Set (Set Y)} {V : Set (Set (X �
   · rintro _ ⟨v, ⟨hv, z, hzv, y, rfl⟩, rfl⟩
     obtain ⟨u, hu, hvu⟩ := hV.refines v hv
     rcases hu with rfl | ⟨w, hw, rfl⟩
-    · exfalso; have := hvu hzv; simp at this
+    · exfalso; have := hvu hzv; simp only [mem_range, reduceCtorEq, exists_false] at this
     · exact ⟨w, hw, fun b hb ↦ by simpa [preimage_image_eq _ inr_injective] using hvu hb⟩
 
 private theorem openRefinement_sum_combine {U : Set (Set (X ⊕ Y))}
@@ -1108,14 +1124,14 @@ private theorem mem_combine_inl_subset (VX : Set (Set X)) (VY : Set (Set Y)) (x 
   · obtain ⟨x', hx', heq⟩ := hx
     cases inl_injective heq
     exact ⟨v, ⟨hv, hx'⟩, rfl⟩
-  · simp at hx
+  · simp only [mem_image, reduceCtorEq, and_false, exists_false] at hx
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
 private theorem mem_combine_inr_subset (VX : Set (Set X)) (VY : Set (Set Y)) (y : Y) :
     {w ∈ (inl '' ·) '' VX ∪ (inr '' ·) '' VY | inr y ∈ w} ⊆
       (inr '' ·) '' {v ∈ VY | y ∈ v} := by
   rintro _ ⟨(⟨v, _, rfl⟩ | ⟨v, hv, rfl⟩), hy⟩
-  · simp at hy
+  · simp only [mem_image, reduceCtorEq, and_false, exists_false] at hy
   · obtain ⟨y', hy', heq⟩ := hy
     cases inr_injective heq
     exact ⟨v, ⟨hv, hy'⟩, rfl⟩
@@ -1218,13 +1234,13 @@ theorem paraLindelofSpace_sum_iff :
         (htc.image (inl '' ·)).mono ?_⟩
       rintro _ ⟨(⟨v, hv, rfl⟩ | ⟨v, _, rfl⟩), _, ⟨a, ha, rfl⟩, ⟨a', ha', heq⟩⟩
       · cases inl_injective heq; exact ⟨v, ⟨hv, a, ha, ha'⟩, rfl⟩
-      · simp at heq
+      · simp only [reduceCtorEq] at heq
     | inr y =>
       obtain ⟨t, ht, htc⟩ := hVY y
       refine ⟨inr '' t, IsOpenEmbedding.inr.isOpenMap.image_mem_nhds ht,
         (htc.image (inr '' ·)).mono ?_⟩
       rintro _ ⟨(⟨v, _, rfl⟩ | ⟨v, hv, rfl⟩), _, ⟨b, hb, rfl⟩, ⟨b', hb', heq⟩⟩
-      · simp at heq
+      · simp only [reduceCtorEq] at heq
       · cases inr_injective heq; exact ⟨v, ⟨hv, b, hb, hb'⟩, rfl⟩
 
 /-- A disjoint sum is strongly paracompact if and only if both summands are. -/
@@ -1249,10 +1265,10 @@ theorem stronglyParacompactSpace_sum_iff :
     · refine ((hVX t₀ ht₀).image (inl '' ·)).subset ?_
       rintro _ ⟨(⟨v, hv, rfl⟩ | ⟨v, _, rfl⟩), _, ⟨a, ha, rfl⟩, ⟨a', ha', heq⟩⟩
       · cases inl_injective heq; exact ⟨v, ⟨hv, a, ha, ha'⟩, rfl⟩
-      · simp at heq
+      · simp only [reduceCtorEq] at heq
     · refine ((hVY t₀ ht₀).image (inr '' ·)).subset ?_
       rintro _ ⟨(⟨v, _, rfl⟩ | ⟨v, hv, rfl⟩), _, ⟨b, hb, rfl⟩, ⟨b', hb', heq⟩⟩
-      · simp at heq
+      · simp only [reduceCtorEq] at heq
       · cases inr_injective heq; exact ⟨v, ⟨hv, b, hb, hb'⟩, rfl⟩
 
 /-- A disjoint sum is weakly Lindelöf if and only if both summands are. -/
@@ -1284,7 +1300,7 @@ theorem weaklyLindelofSpace_sum_iff :
         obtain ⟨a, haW, rfl⟩ := hzW
         obtain ⟨v, hvV, hav⟩ := mem_sUnion.mp hzV
         rcases hVU hvV with rfl | ⟨u, hu, rfl⟩
-        · simp at hav
+        · simp only [mem_range, reduceCtorEq, exists_false] at hav
         · obtain ⟨a', ha'u, heq⟩ := hav
           cases inl_injective heq
           exact ⟨a, haW, mem_sUnion.mpr ⟨u, ⟨hu, hvV⟩, ha'u⟩⟩
@@ -1311,7 +1327,7 @@ theorem weaklyLindelofSpace_sum_iff :
         obtain ⟨b, hbW, rfl⟩ := hzW
         obtain ⟨v, hvV, hbv⟩ := mem_sUnion.mp hzV
         rcases hVU hvV with rfl | ⟨u, hu, rfl⟩
-        · simp at hbv
+        · simp only [mem_range, reduceCtorEq, exists_false] at hbv
         · obtain ⟨b', hb'u, heq⟩ := hbv
           cases inr_injective heq
           exact ⟨b, hbW, mem_sUnion.mpr ⟨u, ⟨hu, hvV⟩, hb'u⟩⟩
@@ -1389,11 +1405,11 @@ theorem connectedQuasicomponents_sum_iff :
   · intro h
     refine ⟨⟨fun {x x'} hx' ↦ ?_⟩, ⟨fun {y y'} hy' ↦ ?_⟩⟩
     · have hnot : inl x' ∉ connectedComponent (inl x : X ⊕ Y) := by
-        rw [hcomp_inl]; simpa
+        rw [hcomp_inl]; simpa only [mem_image, inl.injEq, exists_eq_right]
       obtain ⟨s, hs, hx, hx's⟩ := h.out hnot
       exact ⟨inl ⁻¹' s, hs.preimage continuous_inl, hx, hx's⟩
     · have hnot : inr y' ∉ connectedComponent (inr y : X ⊕ Y) := by
-        rw [hcomp_inr]; simpa
+        rw [hcomp_inr]; simpa only [mem_image, inr.injEq, exists_eq_right]
       obtain ⟨s, hs, hy, hy's⟩ := h.out hnot
       exact ⟨inr ⁻¹' s, hs.preimage continuous_inr, hy, hy's⟩
   · rintro ⟨hX, hY⟩
@@ -1810,7 +1826,7 @@ private theorem locallyFinite_sum_combine {BX : Set (Set X)} {BY : Set (Set Y)}
         (b.val ∩ inl '' t).Nonempty} ⊆ φ '' {b : BX | (b.val ∩ t).Nonempty} := by
       rintro _ ⟨⟨w, (⟨v, hv, rfl⟩ | ⟨v, _, rfl⟩)⟩, ⟨_, ⟨a, ha, rfl⟩, ⟨a', ha', heq⟩⟩, rfl⟩
       · cases inl_injective heq; exact ⟨⟨v, hv⟩, ⟨a, ha, ha'⟩, rfl⟩
-      · simp at heq
+      · simp only [reduceCtorEq] at heq
     exact ((htf.image φ).subset hsub).of_finite_image Subtype.val_injective.injOn
   · obtain ⟨t, ht, htf⟩ := hBY y
     refine ⟨inr '' t, IsOpenEmbedding.inr.isOpenMap.image_mem_nhds ht, ?_⟩
@@ -1818,7 +1834,7 @@ private theorem locallyFinite_sum_combine {BX : Set (Set X)} {BY : Set (Set Y)}
     have hsub : Subtype.val '' {b : (((inl '' ·) '' BX ∪ (inr '' ·) '' BY : Set (Set (X ⊕ Y)))) |
         (b.val ∩ inr '' t).Nonempty} ⊆ φ '' {b : BY | (b.val ∩ t).Nonempty} := by
       rintro _ ⟨⟨w, (⟨v, _, rfl⟩ | ⟨v, hv, rfl⟩)⟩, ⟨_, ⟨b, hb, rfl⟩, ⟨b', hb', heq⟩⟩, rfl⟩
-      · simp at heq
+      · simp only [reduceCtorEq] at heq
       · cases inr_injective heq; exact ⟨⟨v, hv⟩, ⟨b, hb, hb'⟩, rfl⟩
     exact ((htf.image φ).subset hsub).of_finite_image Subtype.val_injective.injOn
 
@@ -1902,8 +1918,8 @@ theorem semimetrizable_sum_iff :
     · rintro n (x | y) (x' | y') h
       · obtain ⟨a, ha, heq⟩ := h; cases inl_injective heq
         exact mem_image_of_mem _ (hBXsym n x x' ha)
-      · simp [B] at h
-      · simp [B] at h
+      · simp only [mem_image, reduceCtorEq, and_false, exists_false, B] at h
+      · simp only [mem_image, reduceCtorEq, and_false, exists_false, B] at h
       · obtain ⟨b, hb, heq⟩ := h; cases inr_injective heq
         exact mem_image_of_mem _ (hBYsym n y y' hb)
     · rintro (x | y)
@@ -1988,7 +2004,7 @@ theorem kOmega_sum_iff (b : Bool) :
             rwa [heq]
         rw [← h2]
         exact hclosed.isClosedEmbedding_subtypeVal.isClosedMap _ h1
-      simpa [preimage_image_eq _ inl_injective] using hcl.preimage continuous_inl
+      simpa only [preimage_image_eq _ inl_injective] using hcl.preimage continuous_inl
     · have : T2Space (K n) := hKh hb n
       exact (IsEmbedding.inr.restrictPreimage (K n)).t2Space
     · have hcl : IsClosed (inr '' B : Set (X ⊕ Y)) := by
@@ -2026,7 +2042,7 @@ theorem kOmega_sum_iff (b : Bool) :
             rwa [heq]
         rw [← h2]
         exact hclosed.isClosedEmbedding_subtypeVal.isClosedMap _ h1
-      simpa [preimage_image_eq _ inr_injective] using hcl.preimage continuous_inr
+      simpa only [preimage_image_eq _ inr_injective] using hcl.preimage continuous_inr
   · rintro ⟨⟨KX, hKXmono, hKXc, hKXh, hKXcov, hKXdet⟩,
       ⟨KY, hKYmono, hKYc, hKYh, hKYcov, hKYdet⟩⟩
     refine ⟨fun n ↦ inl '' KX n ∪ inr '' KY n,
@@ -2037,8 +2053,10 @@ theorem kOmega_sum_iff (b : Bool) :
       have : T2Space (KY n) := hKYh hb n
       refine ⟨fun a b hne ↦ ?_⟩
       rcases a with ⟨x | y, ha⟩ <;> rcases b with ⟨x' | y', hb'⟩
-      · have hx : x ∈ KX n := by simpa using ha
-        have hx' : x' ∈ KX n := by simpa using hb'
+      · have hx : x ∈ KX n := by simpa only [mem_union, mem_image, inl.injEq, exists_eq_right,
+          reduceCtorEq, and_false, exists_false, or_false] using ha
+        have hx' : x' ∈ KX n := by simpa only [mem_union, mem_image, inl.injEq, exists_eq_right,
+            reduceCtorEq, and_false, exists_false, or_false] using hb'
         have hnex : (⟨x, hx⟩ : KX n) ≠ ⟨x', hx'⟩ := fun h ↦
           hne (Subtype.ext (congrArg (fun p : KX n ↦ inl p.val) h))
         obtain ⟨u, v, huo, hvo, hxu, hx'v, huv⟩ := t2_separation hnex
@@ -2052,7 +2070,8 @@ theorem kOmega_sum_iff (b : Bool) :
         rw [disjoint_left]
         rintro ⟨z, hz⟩ ⟨a, haU, h1⟩ ⟨a', ha'V, h2⟩
         cases h1; cases inl_injective h2
-        have haK : a ∈ KX n := by simpa using hz
+        have haK : a ∈ KX n := by simpa only [mem_union, mem_image, inl.injEq, exists_eq_right,
+            reduceCtorEq, and_false, exists_false, or_false] using hz
         exact disjoint_left.mp huv (show (⟨a, haK⟩ : KX n) ∈ Subtype.val ⁻¹' U from haU) ha'V
       · refine ⟨Subtype.val ⁻¹' range inl, Subtype.val ⁻¹' range inr,
           IsOpenEmbedding.inl.isOpen_range.preimage continuous_subtypeVal,
@@ -2064,8 +2083,10 @@ theorem kOmega_sum_iff (b : Bool) :
           IsOpenEmbedding.inl.isOpen_range.preimage continuous_subtypeVal,
           mem_range_self y, mem_range_self x',
           isCompl_range_inl_range_inr.disjoint.symm.preimage Subtype.val⟩
-      · have hy : y ∈ KY n := by simpa using ha
-        have hy' : y' ∈ KY n := by simpa using hb'
+      · have hy : y ∈ KY n := by simpa only [mem_union, mem_image, reduceCtorEq, and_false,
+          exists_false, inr.injEq, exists_eq_right, false_or] using ha
+        have hy' : y' ∈ KY n := by simpa only [mem_union, mem_image, reduceCtorEq, and_false,
+            exists_false, inr.injEq, exists_eq_right, false_or] using hb'
         have hney : (⟨y, hy⟩ : KY n) ≠ ⟨y', hy'⟩ := fun h ↦
           hne (Subtype.ext (congrArg (fun p : KY n ↦ inr p.val) h))
         obtain ⟨u, v, huo, hvo, hyu, hy'v, huv⟩ := t2_separation hney
@@ -2079,7 +2100,8 @@ theorem kOmega_sum_iff (b : Bool) :
         rw [disjoint_left]
         rintro ⟨z, hz⟩ ⟨b, hbU, h1⟩ ⟨b', hb'V, h2⟩
         cases h1; cases inr_injective h2
-        have hbK : b ∈ KY n := by simpa using hz
+        have hbK : b ∈ KY n := by simpa only [mem_union, mem_image, reduceCtorEq, and_false,
+            exists_false, inr.injEq, exists_eq_right, false_or] using hz
         exact disjoint_left.mp huv (show (⟨b, hbK⟩ : KY n) ∈ Subtype.val ⁻¹' U from hbU) hb'V
     · ext (x | y)
       · simp only [mem_iUnion, mem_union, mem_image, reduceCtorEq, and_false, exists_false,
@@ -2150,7 +2172,7 @@ theorem compactlyCoherentSpace_sum_iff :
             rwa [inl_injective (Classical.choose_spec (mem_range_self x))]
         rw [← h2]
         exact hclosed.isClosedEmbedding_subtypeVal.isClosedMap _ h1
-      simpa [preimage_image_eq _ inl_injective] using hcl.preimage continuous_inl
+      simpa only [preimage_image_eq _ inl_injective] using hcl.preimage continuous_inl
     · have hcl : IsClosed (inr '' B : Set (X ⊕ Y)) := by
         refine (CompactlyCoherentSpace.isClosed_iff _).mpr fun K hK ↦ ?_
         let f : K → X ⊕ Y := Subtype.val
@@ -2182,7 +2204,7 @@ theorem compactlyCoherentSpace_sum_iff :
             rwa [inr_injective (Classical.choose_spec (mem_range_self y))]
         rw [← h2]
         exact hclosed.isClosedEmbedding_subtypeVal.isClosedMap _ h1
-      simpa [preimage_image_eq _ inr_injective] using hcl.preimage continuous_inr
+      simpa only [preimage_image_eq _ inr_injective] using hcl.preimage continuous_inr
   · rintro ⟨_, _⟩
     refine CompactlyCoherentSpace.of_isClosed fun A hA ↦ ?_
     rw [isClosed_sum_iff]
@@ -2225,7 +2247,7 @@ theorem compactlyGeneratedSpace_sum_iff {X Y : Type u} [TopologicalSpace X] [Top
               ((Classical.choose_spec (⟨x, hfk⟩ : f k ∈ range inl)).trans hfk.symm)]
         rw [← h2]
         exact hK1.isClosedEmbedding_subtypeVal.isClosedMap _ h1
-      simpa [preimage_image_eq _ inl_injective] using hcl.preimage continuous_inl
+      simpa only [preimage_image_eq _ inl_injective] using hcl.preimage continuous_inl
     · have hcl : IsClosed (inr '' B : Set (X ⊕ Y)) := by
         refine CompactlyGeneratedSpace.isClosed' fun K _ _ _ f hf ↦ ?_
         have hK1 : IsClosed (f ⁻¹' range inr) := IsClosedEmbedding.inr.isClosed_range.preimage hf
@@ -2248,7 +2270,7 @@ theorem compactlyGeneratedSpace_sum_iff {X Y : Type u} [TopologicalSpace X] [Top
               ((Classical.choose_spec (⟨y, hfk⟩ : f k ∈ range inr)).trans hfk.symm)]
         rw [← h2]
         exact hK1.isClosedEmbedding_subtypeVal.isClosedMap _ h1
-      simpa [preimage_image_eq _ inr_injective] using hcl.preimage continuous_inr
+      simpa only [preimage_image_eq _ inr_injective] using hcl.preimage continuous_inr
   · rintro ⟨_, _⟩
     refine compactlyGeneratedSpace_of_isClosed fun A hA ↦ ?_
     rw [isClosed_sum_iff]
@@ -2265,12 +2287,12 @@ theorem weakHausdorffSpace_sum_iff {X Y : Type u} [TopologicalSpace X] [Topologi
     refine ⟨⟨fun K _ _ _ g hg ↦ ?_⟩, ⟨fun K _ _ _ g hg ↦ ?_⟩⟩
     · have hcl := WeakHausdorffSpace.isClosed_range (X := X ⊕ Y) (continuous_inl.comp hg)
       have heq : (inl : X → X ⊕ Y) ⁻¹' range (inl ∘ g) = range g := by
-        ext x; simp [range_comp, preimage_image_eq _ inl_injective]
+        ext x; simp only [range_comp, preimage_image_eq _ inl_injective, mem_range]
       rw [← heq]
       exact hcl.preimage continuous_inl
     · have hcl := WeakHausdorffSpace.isClosed_range (X := X ⊕ Y) (continuous_inr.comp hg)
       have heq : (inr : Y → X ⊕ Y) ⁻¹' range (inr ∘ g) = range g := by
-        ext y; simp [range_comp, preimage_image_eq _ inr_injective]
+        ext y; simp only [range_comp, preimage_image_eq _ inr_injective, mem_range]
       rw [← heq]
       exact hcl.preimage continuous_inr
   · rintro ⟨_, _⟩
@@ -2341,7 +2363,7 @@ theorem wSpace_sum_iff : WSpace (X ⊕ Y) ↔ WSpace X ∧ WSpace Y := by
       choose a ha_eq ha_mem using hmem
       have hseq : s = inl ∘ a := funext ha_eq
       have hproj : ∀ n, proj ∘ past s n = past a n := fun n ↦ by
-        ext i; simp [past, proj, ha_eq]
+        ext i; simp only [Function.comp_apply, past, ha_eq, elim_inl, id_eq, proj]
       have hconv : Tendsto a atTop (𝓝 x) := hw a fun n ↦ hproj n ▸ ha_mem n
       rw [hseq]
       exact (continuous_inl.tendsto x).comp hconv
@@ -2355,7 +2377,7 @@ theorem wSpace_sum_iff : WSpace (X ⊕ Y) ↔ WSpace X ∧ WSpace Y := by
       choose b hb_eq hb_mem using hmem
       have hseq : s = inr ∘ b := funext hb_eq
       have hproj : ∀ n, proj ∘ past s n = past b n := fun n ↦ by
-        ext i; simp [past, proj, hb_eq]
+        ext i; simp only [Function.comp_apply, past, hb_eq, elim_inr, id_eq, proj]
       have hconv : Tendsto b atTop (𝓝 y) := hw b fun n ↦ hproj n ▸ hb_mem n
       rw [hseq]
       exact (continuous_inr.tendsto y).comp hconv
@@ -2393,7 +2415,7 @@ theorem embedsInWGroup_sum_iff {X Y : Type u} [TopologicalSpace X] [TopologicalS
       intro h
       have h1 : (1 : Equiv.Perm Bool) false = Equiv.swap false true false :=
         congrArg (fun p : K ↦ p.down false) h
-      simp at h1
+      simp only [Equiv.Perm.coe_one, id_eq, Equiv.swap_apply_left, Bool.false_eq_true] at h1
     refine IsEmbedding.mk (isInducing_iff_nhds.2 fun z ↦ ?_) ?_
     · cases z with
       | inl x =>
@@ -2484,9 +2506,9 @@ private def sumUniformSpace (uX : UniformSpace X) (uY : UniformSpace Y) : Unifor
           · rcases hbc with ⟨⟨x2', x3⟩, hx23, h2⟩ | ⟨⟨y2', y3⟩, _, h2⟩
             · cases h1; cases h2
               exact hcompX (show (x1, x3) ∈ SetRel.comp tX tX from ⟨x2, hx12, hx23⟩)
-            · cases h1; simp at h2
+            · cases h1; simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, false_and] at h2
           · rcases hbc with ⟨⟨x2', x3⟩, _, h2⟩ | ⟨⟨y2', y3⟩, hy23, h2⟩
-            · cases h1; simp at h2
+            · cases h1; simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, false_and] at h2
             · cases h1; cases h2
               exact hcompY (show (y1, y3) ∈ SetRel.comp tY tY from ⟨y2, hy12, hy23⟩) }
 
@@ -2514,7 +2536,7 @@ private theorem sumUniformSpace_toTopologicalSpace {uX : UniformSpace X} {uY : U
         Filter.map (Prod.map inr inr) (@uniformity Y uY) at hV
       have hV' : Prod.map inl inl ⁻¹' V ∈ @uniformity X uX ∧
           Prod.map inr inr ⁻¹' V ∈ @uniformity Y uY := by
-        simpa [Filter.mem_sup, Filter.mem_map] using hV
+        simpa only [mem_sup, mem_map] using hV
       refine ⟨Prod.map inl inl ⁻¹' V, hV'.1, fun x' hx' ↦ hVU hx'⟩
     · rintro ⟨VX, hVX, hVXU⟩
       refine ⟨Prod.map inl inl '' VX ∪ Prod.map inr inr '' univ, ?_, ?_⟩
@@ -2527,7 +2549,7 @@ private theorem sumUniformSpace_toTopologicalSpace {uX : UniformSpace X} {uY : U
       · rintro (x' | y') h
         · rcases h with ⟨⟨a, b⟩, hab, heq⟩ | ⟨⟨_, _⟩, _, heq⟩
           · cases heq; exact hVXU hab
-          · simp at heq
+          · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at heq
         · rcases h with ⟨⟨_, _⟩, _, heq⟩ | ⟨⟨_, _⟩, _, heq⟩ <;> simp at heq
   have hnhdsY : ∀ y : Y, U ∈ @nhds (X ⊕ Y) uSum.toTopologicalSpace (inr y) ↔
       inr ⁻¹' U ∈ @nhds Y uY.toTopologicalSpace y := by
@@ -2539,7 +2561,7 @@ private theorem sumUniformSpace_toTopologicalSpace {uX : UniformSpace X} {uY : U
         Filter.map (Prod.map inr inr) (@uniformity Y uY) at hV
       have hV' : Prod.map inl inl ⁻¹' V ∈ @uniformity X uX ∧
           Prod.map inr inr ⁻¹' V ∈ @uniformity Y uY := by
-        simpa [Filter.mem_sup, Filter.mem_map] using hV
+        simpa only [mem_sup, mem_map] using hV
       refine ⟨Prod.map inr inr ⁻¹' V, hV'.2, fun y' hy' ↦ hVU hy'⟩
     · rintro ⟨VY, hVY, hVYU⟩
       refine ⟨Prod.map inl inl '' univ ∪ Prod.map inr inr '' VY, ?_, ?_⟩
@@ -2552,7 +2574,7 @@ private theorem sumUniformSpace_toTopologicalSpace {uX : UniformSpace X} {uY : U
       · rintro (x' | y') h
         · rcases h with ⟨⟨_, _⟩, _, heq⟩ | ⟨⟨_, _⟩, _, heq⟩ <;> simp at heq
         · rcases h with ⟨⟨_, _⟩, _, heq⟩ | ⟨⟨a, b⟩, hab, heq⟩
-          · simp at heq
+          · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at heq
           · cases heq; exact hVYU hab
   constructor
   · intro h
@@ -2635,12 +2657,12 @@ theorem proximalSpace_sum_iff :
             obtain ⟨x, hx⟩ := ih
             rcases hsame _ _ n (past s n) (hs n) with ⟨_, x', _, h2⟩ | ⟨_, _, h1, _⟩
             · exact ⟨x', h2⟩
-            · rw [hx] at h1; simp at h1
+            · rw [hx] at h1; simp only [reduceCtorEq] at h1
         choose a ha using hall
         have hzL : ∃ zx, z = inl zx := by
           rcases hsame _ _ 0 (past s 0) (hz 0) with ⟨_, zx, _, h2⟩ | ⟨_, _, h1, _⟩
           · exact ⟨zx, h2⟩
-          · rw [h0] at h1; simp at h1
+          · rw [h0] at h1; simp only [reduceCtorEq] at h1
         obtain ⟨zx, rfl⟩ := hzL
         have hstepX : ∀ n, (a n, a (n + 1)) ∈ DX n (past a n) := by
           intro n
@@ -2652,18 +2674,18 @@ theorem proximalSpace_sum_iff :
             · cases heq
               have hf : past a 0 = finZeroElim := by ext i; exact Fin.elim0 i
               rwa [hf]
-            · simp at heq
+            · simp only [Prod.map_apply, zero_add, Prod.mk.injEq, reduceCtorEq, and_self] at heq
           | succ n =>
             dsimp only [D] at hsn
             have hpast0 : past s (n + 1) ⟨0, Nat.zero_lt_succ n⟩ = inl x₀ := by
-              simp [past, h0]
+              simp only [past, h0]
             rw [hpast0] at hsn
             rcases hsn with ⟨⟨x1, x2⟩, h12, heq⟩ | ⟨⟨_, _⟩, _, heq⟩
             · cases heq
               have hf : (fun i : Fin (n + 1) ↦ Sum.elim id (fun _ ↦ x₀) (past s (n + 1) i)) =
-                  past a (n + 1) := by ext i; simp [past, ha]
+                  past a (n + 1) := by ext i; simp only [past, ha, elim_inl, id_eq]
               rwa [hf] at h12
-            · simp at heq
+            · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at heq
         have hzX : ∀ n, (a n, zx) ∈ DX n (past a n) := by
           intro n
           have hzn := hz n
@@ -2674,18 +2696,18 @@ theorem proximalSpace_sum_iff :
             · cases heq
               have hf : past a 0 = finZeroElim := by ext i; exact Fin.elim0 i
               rwa [hf]
-            · simp at heq
+            · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at heq
           | succ n =>
             dsimp only [D] at hzn
             have hpast0 : past s (n + 1) ⟨0, Nat.zero_lt_succ n⟩ = inl x₀ := by
-              simp [past, h0]
+              simp only [past, h0]
             rw [hpast0] at hzn
             rcases hzn with ⟨⟨x1, x2⟩, h12, heq⟩ | ⟨⟨_, _⟩, _, heq⟩
             · cases heq
               have hf : (fun i : Fin (n + 1) ↦ Sum.elim id (fun _ ↦ x₀) (past s (n + 1) i)) =
-                  past a (n + 1) := by ext i; simp [past, ha]
+                  past a (n + 1) := by ext i; simp only [past, ha, elim_inl, id_eq]
               rwa [hf] at h12
-            · simp at heq
+            · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at heq
         obtain ⟨x, hx⟩ := hwX a hstepX zx hzX
         refine ⟨inl x, ?_⟩
         have hseq : s = inl ∘ a := funext ha
@@ -2698,12 +2720,12 @@ theorem proximalSpace_sum_iff :
           | succ n ih =>
             obtain ⟨y, hy⟩ := ih
             rcases hsame _ _ n (past s n) (hs n) with ⟨_, _, h1, _⟩ | ⟨_, y', _, h2⟩
-            · rw [hy] at h1; simp at h1
+            · rw [hy] at h1; simp only [reduceCtorEq] at h1
             · exact ⟨y', h2⟩
         choose b hb using hall
         have hzR : ∃ zy, z = inr zy := by
           rcases hsame _ _ 0 (past s 0) (hz 0) with ⟨_, _, h1, _⟩ | ⟨_, zy, _, h2⟩
-          · rw [h0] at h1; simp at h1
+          · rw [h0] at h1; simp only [reduceCtorEq] at h1
           · exact ⟨zy, h2⟩
         obtain ⟨zy, rfl⟩ := hzR
         have hstepY : ∀ n, (b n, b (n + 1)) ∈ DY n (past b n) := by
@@ -2713,20 +2735,20 @@ theorem proximalSpace_sum_iff :
           cases n with
           | zero =>
             rcases hsn with ⟨⟨_, _⟩, _, heq⟩ | ⟨⟨y1, y2⟩, h12, heq⟩
-            · simp at heq
+            · simp only [Prod.map_apply, zero_add, Prod.mk.injEq, reduceCtorEq, and_self] at heq
             · cases heq
               have hf : past b 0 = finZeroElim := by ext i; exact Fin.elim0 i
               rwa [hf]
           | succ n =>
             dsimp only [D] at hsn
             have hpast0 : past s (n + 1) ⟨0, Nat.zero_lt_succ n⟩ = inr y₀ := by
-              simp [past, h0]
+              simp only [past, h0]
             rw [hpast0] at hsn
             rcases hsn with ⟨⟨_, _⟩, _, heq⟩ | ⟨⟨y1, y2⟩, h12, heq⟩
-            · simp at heq
+            · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at heq
             · cases heq
               have hf : (fun i : Fin (n + 1) ↦ Sum.elim (fun _ ↦ y₀) id (past s (n + 1) i)) =
-                  past b (n + 1) := by ext i; simp [past, hb]
+                  past b (n + 1) := by ext i; simp only [past, hb, elim_inr, id_eq]
               rwa [hf] at h12
         have hzY : ∀ n, (b n, zy) ∈ DY n (past b n) := by
           intro n
@@ -2735,20 +2757,20 @@ theorem proximalSpace_sum_iff :
           cases n with
           | zero =>
             rcases hzn with ⟨⟨_, _⟩, _, heq⟩ | ⟨⟨y1, y2⟩, h12, heq⟩
-            · simp at heq
+            · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at heq
             · cases heq
               have hf : past b 0 = finZeroElim := by ext i; exact Fin.elim0 i
               rwa [hf]
           | succ n =>
             dsimp only [D] at hzn
             have hpast0 : past s (n + 1) ⟨0, Nat.zero_lt_succ n⟩ = inr y₀ := by
-              simp [past, h0]
+              simp only [past, h0]
             rw [hpast0] at hzn
             rcases hzn with ⟨⟨_, _⟩, _, heq⟩ | ⟨⟨y1, y2⟩, h12, heq⟩
-            · simp at heq
+            · simp only [Prod.map_apply, Prod.mk.injEq, reduceCtorEq, and_self] at heq
             · cases heq
               have hf : (fun i : Fin (n + 1) ↦ Sum.elim (fun _ ↦ y₀) id (past s (n + 1) i)) =
-                  past b (n + 1) := by ext i; simp [past, hb]
+                  past b (n + 1) := by ext i; simp only [past, hb, elim_inr, id_eq]
               rwa [hf] at h12
         obtain ⟨y, hy⟩ := hwY b hstepY zy hzY
         refine ⟨inr y, ?_⟩

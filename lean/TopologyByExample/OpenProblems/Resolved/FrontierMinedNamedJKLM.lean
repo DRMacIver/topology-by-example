@@ -79,17 +79,17 @@ theorem exists_supported_interval_move {L y x R : ℝ} (hL : L < y) (hy : y < x)
   have hleft (t : ℝ) (ht : t ≤ L) : f t = t := by
     apply max_eq_left
     apply (min_le_left _ _).trans
-    dsimp [A]
+    dsimp only [A]
     nlinarith [mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 ht) (sub_nonneg.2 ha.le)]
   have hright (t : ℝ) (ht : R ≤ t) : f t = t := by
     apply max_eq_left
     apply (min_le_right _ _).trans
-    dsimp [B]
+    dsimp only [B]
     nlinarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 ht) (sub_nonpos.2 hb.le)]
   have hyx : f y = x := by
     have eA : A y = x := by dsimp [A, a]; field_simp; ring
     have eB : B y = x := by dsimp [B, b]; field_simp; ring
-    simp [f, eA, eB, hy.le]
+    simp only [eA, eB, min_self, hy.le, sup_of_le_right, f]
   have honto : Surjective f := by
     intro z
     let u := min L z
@@ -111,7 +111,7 @@ private theorem cont_lift (e : ℝ ≃o ℝ) {L : ℝ} (hL : 0 < L) (hfix : ∀ 
   · have hm := continuous_toReal.continuousAt (x := z) (Iio_mem_nhds (hz ▸ hL))
     apply continuousAt_id.congr
     filter_upwards [hm] with v hv
-    simp [hfix (toReal v) (le_of_lt hv)]
+    simp only [id_eq, hfix (toReal v) (le_of_lt hv), Equiv.symm_apply_apply]
   · have he : e (toReal z) ≠ 0 := fun h ↦ hz (e.injective (h.trans (hfix 0 hL.le).symm))
     have hc : Continuous (fun u : KTopology ↦ e (toReal u)) :=
       e.toHomeomorph.continuous.comp continuous_toReal
@@ -128,7 +128,7 @@ private theorem center_pos (m : ℕ) : 0 < center m := inv_pos.2 m.cast_add_one_
 private theorem center_mem (m : ℕ) : center m ∈ kSet := inv_natCast_add_one_mem_kSet m
 private theorem center_tends : Tendsto center atTop (𝓝 0) := by
   change Tendsto (fun n : ℕ ↦ ((n : ℝ) + 1)⁻¹) atTop (𝓝 0)
-  simpa [one_div] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+  simpa only [one_div] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
 
 private theorem has_radius (m : ℕ) : ∃ r : ℝ, 0 < r ∧ r < center m ∧
     ∀ y, |y - center m| ≤ r → y ∈ kSet → y = center m := by
@@ -161,7 +161,7 @@ private theorem marked_avoids (m : ℕ) : marked m ∉ kSet := by
   apply (mark_lt m).1.ne'
   apply rad_only m _ _ h
   rw [abs_le]
-  dsimp [marked]
+  dsimp only [marked]
   constructor <;> linarith [rad_pos m]
 private theorem R_tends : Tendsto endR atTop (𝓝 0) := by
   have h := center_tends.add center_tends
@@ -191,9 +191,10 @@ private noncomputable def back (m n : ℕ) := (move m n).symm (center m)
 private theorem L_tends (m : ℕ) : Tendsto (endL m) atTop (𝓝 (center m)) := by
   have h := (center_tends.comp (tendsto_add_atTop_nat 1)).const_mul (rad m)
   have hg : Tendsto (fun n : ℕ ↦ rad m / (n + 2 : ℝ)) atTop (𝓝 0) := by
-    simpa [center, div_eq_mul_inv, Nat.cast_add, add_assoc, one_add_one_eq_two] using h
+    simpa only [div_eq_mul_inv, comp_apply, center, Nat.cast_add, Nat.cast_one, add_assoc,
+        one_add_one_eq_two, mul_zero] using h
   change Tendsto (fun n : ℕ ↦ center m - rad m / (n + 2 : ℝ)) atTop _
-  simpa using ((tendsto_const_nhds (x := center m)).sub hg)
+  simpa only [sub_zero] using ((tendsto_const_nhds (x := center m)).sub hg)
 private theorem back_tends (m : ℕ) : Tendsto (back m) atTop (𝓝 (center m)) := by
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le (L_tends m) tendsto_const_nhds
   · intro n
@@ -248,9 +249,9 @@ private theorem forward {C U : Set KTopology} (hC : IsCompact C) (hU : IsOpen U)
   intro z hz
   change toReal.symm (move m n (toReal z)) ∈ U
   by_cases hl : toReal z ≤ endL m n
-  · simpa [fixesL m n _ hl] using sub hz
+  · simpa only [fixesL m n _ hl, Equiv.symm_apply_apply] using sub hz
   by_cases hr : endR m ≤ toReal z
-  · simpa [fixesR m n _ hr] using sub hz
+  · simpa only [fixesR m n _ hr, Equiv.symm_apply_apply] using sub hz
   have hlow := lt_of_not_ge hl
   have hhigh := lt_of_not_ge hr
   have hml : endL m n < move m n (toReal z) := by
@@ -346,7 +347,7 @@ private lemma iso_left {a c a' c' : X} (hac : a ≤ c) (hac' : a' ≤ c')
   apply le_antisymm
   · have h := e.monotone (show (⟨a, le_rfl, hac⟩ : Icc a c) ≤ e.symm ⟨a', le_rfl, hac'⟩
       from (e.symm _).property.1)
-    simpa using (Subtype.coe_le_coe.2 h)
+    simpa only [ge_iff_le, OrderIso.apply_symm_apply] using (Subtype.coe_le_coe.2 h)
   · exact (e _).property.1
 
 private lemma iso_right {a c a' c' : X} (hac : a ≤ c) (hac' : a' ≤ c')
@@ -355,7 +356,7 @@ private lemma iso_right {a c a' c' : X} (hac : a ≤ c) (hac' : a' ≤ c')
   · exact (e _).property.2
   · have h := e.monotone (show e.symm ⟨c', hac', le_rfl⟩ ≤ (⟨c, hac, le_rfl⟩ : Icc a c)
       from (e.symm _).property.2)
-    simpa using (Subtype.coe_le_coe.2 h)
+    simpa only [ge_iff_le, OrderIso.apply_symm_apply] using (Subtype.coe_le_coe.2 h)
 
 /-- Glue the identity below `a`, `e₁` on `[a, c]`, `e₂` on `[c, b]` and the identity above
 `b`. -/
@@ -368,13 +369,13 @@ private noncomputable def moveFun {a c d b : X} (e₁ : Icc a c ≃o Icc a d)
 variable {a c d b : X} (e₁ : Icc a c ≃o Icc a d) (e₂ : Icc c b ≃o Icc d b)
 
 private lemma moveFun_of_le {z : X} (hz : z ≤ a) : moveFun e₁ e₂ z = z := by
-  simp [moveFun, hz]
+  simp only [moveFun, hz, ↓reduceDIte]
 
 private lemma moveFun_of_ge (hcb : c < b) (hdb : d < b) {z : X} (hz : b ≤ z) :
     moveFun e₁ e₂ z = z := by
   unfold moveFun
   by_cases h₁ : z ≤ a
-  · simp [h₁]
+  · simp only [h₁, ↓reduceDIte]
   by_cases h₂ : z ≤ c
   · exact absurd (hcb.trans_le hz) (not_lt.2 h₂)
   by_cases h₃ : z ≤ b
@@ -382,7 +383,7 @@ private lemma moveFun_of_ge (hcb : c < b) (hdb : d < b) {z : X} (hz : b ≤ z) :
     subst hzb
     simp only [h₁, h₂, h₃, dite_false, dite_true]
     exact iso_right (hcb.le) (hdb.le) e₂
-  · simp [h₁, h₂, h₃]
+  · simp only [h₁, ↓reduceDIte, h₂, h₃]
 
 private lemma moveFun_mem₁ (hac : a < c) (had : a < d) (z : Icc a c) : moveFun e₁ e₂ z = e₁ z := by
   unfold moveFun
@@ -392,7 +393,7 @@ private lemma moveFun_mem₁ (hac : a < c) (had : a < d) (z : Icc a c) : moveFun
     subst this
     simp only [le_refl, dite_true]
     exact (iso_left hac.le had.le e₁).symm
-  · simp [h₁, z.property.2]
+  · simp only [h₁, ↓reduceDIte, z.property.2, Subtype.coe_eta]
 
 private lemma moveFun_mem₂ (hac : a < c) (hcb : c < b) (had : a < d) (hdb : d < b)
     (z : Icc c b) : moveFun e₁ e₂ z = e₂ z := by
@@ -404,7 +405,7 @@ private lemma moveFun_mem₂ (hac : a < c) (hcb : c < b) (had : a < d) (hdb : d 
       moveFun_mem₁ e₁ e₂ hac had, iso_right hac.le had.le e₁, iso_left hcb.le hdb.le e₂]
   · unfold moveFun
     have h₁ : ¬ (z : X) ≤ a := fun h ↦ h₂ (h.trans hac.le)
-    simp [h₁, h₂, z.property.2]
+    simp only [h₁, ↓reduceDIte, h₂, z.property.2, Subtype.coe_eta]
 
 private lemma strictMono_moveFun (hac : a < c) (hcb : c < b) (had : a < d) (hdb : d < b) :
     StrictMono (moveFun e₁ e₂) := by
@@ -498,12 +499,13 @@ noncomputable def rev (x : LongLine) : LongLine :=
 theorem rev_inl (p : OpenLongRay) : rev (toLex (inl (toDual p))) = toLex (inr (p : LongRay)) := rfl
 
 /-- The reversal fixes `0`. -/
-theorem rev_inr_bot : rev (toLex (inr ⊥)) = toLex (inr ⊥) := by simp [rev]
+theorem rev_inr_bot : rev (toLex (inr ⊥)) = toLex (inr ⊥) := by simp only [rev, ofLex_toLex,
+    ↓reduceDIte]
 
 /-- The reversal on the right half. -/
 theorem rev_inr {q : LongRay} (h : q ≠ ⊥) :
     rev (toLex (inr q)) = toLex (inl (toDual (⟨q, bot_lt_iff_ne_bot.2 h⟩ : OpenLongRay))) := by
-  simp [rev, h]
+  simp only [rev, ofLex_toLex, h, ↓reduceDIte]
 
 /-- The reversal is an involution. -/
 theorem rev_rev (x : LongLine) : rev (rev x) = x := by
@@ -632,12 +634,14 @@ private theorem rotate_far (m n : ℕ) : rotate m n (far n) = middle m := by
 
 private theorem rotate_middle (m n : ℕ) : rotate m n (middle m) = near m n := by
   classical
-  simp [rotate, far, middle, near]
+  simp only [rotate, far, middle, near, Equiv.trans_apply, Equiv.swap_apply_right,
+      Equiv.swap_apply_left]
 
 private theorem rotate_other {m n : ℕ} {x : MetricFan}
     (h₁ : x ≠ far n) (h₂ : x ≠ middle m) (h₃ : x ≠ near m n) : rotate m n x = x := by
   classical
-  simp [rotate, Equiv.swap_apply_of_ne_of_ne, h₁, h₂, h₃]
+  simp only [rotate, Equiv.trans_apply, ne_eq, h₁, not_false_eq_true, h₂,
+      Equiv.swap_apply_of_ne_of_ne, h₃]
 
 private theorem continuous_of_fixes_tail {f : MetricFan → MetricFan} (M : ℕ)
     (hv : f vertex = vertex) (hf : ∀ m n, M ≤ m → f (pt m n) = pt m n) : Continuous f := by
@@ -825,7 +829,8 @@ private noncomputable def swapIrratHomeo {a b : MichaelLine}
         exact fun _ hs ↦ mem_of_mem_nhds hs
       · have hU : IsOpen ({a, b}ᶜ : Set MichaelLine) :=
           (isClosed_singleton.union isClosed_singleton).isOpen_compl
-        have hxU : x ∈ ({a, b}ᶜ : Set MichaelLine) := by simp [hxa, hxb]
+        have hxU : x ∈ ({a, b}ᶜ : Set MichaelLine) := by simp only [mem_compl_iff, mem_insert_iff,
+            hxa, mem_singleton_iff, hxb, or_self, not_false_eq_true]
         have hEq : (Equiv.swap a b : MichaelLine → MichaelLine) =ᶠ[𝓝 x] id :=
           Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy ↦ by
             simp only [mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or] at hy
@@ -843,7 +848,7 @@ private def baireHomeo (f : ℕ → ℕ) : (ℕ → ℕ) ≃ₜ (ℕ → ℕ) wh
   toEquiv :=
     { toFun := fun g n ↦ Equiv.swap 0 (f n) (g n)
       invFun := fun g n ↦ Equiv.swap 0 (f n) (g n)
-      left_inv := fun g ↦ by funext n; simp
+      left_inv := fun g ↦ by funext n; simp only [Equiv.swap_apply_self]
       right_inv := fun g ↦ by funext n; simp }
   continuous_toFun := continuous_pi fun n ↦
     continuous_of_discreteTopology.comp (continuous_apply n)
@@ -874,7 +879,7 @@ theorem proved : FrontierMined.PartialMatchMichaelLineTimesIrrationalsHasFinitel
     apply Prod.ext
     · apply toReal.injective
       change toReal (toReal.symm (toReal (toReal.symm 0) + (q : ℝ))) = toReal x
-      simp [hq]
+      simp only [Equiv.apply_symm_apply, hq, zero_add, Equiv.symm_apply_apply]
     · funext n
       exact Equiv.swap_apply_left 0 (f n)
 
@@ -1004,7 +1009,7 @@ theorem disproved : ¬FrontierMined.PartialMatchModifiedTelophaseHasBihomogeneou
     have hr : k (top true) ≠ emb 0 := hk ▸ k.injective.ne (top_injective.ne (by decide))
     rcases eq_top_or_eq_emb (k (top true)) with ⟨j, hj⟩ | ⟨x, hx⟩
     · rw [hj] at h
-      simp at h
+      simp only [coord_top, coord_emb, ENNReal.coe_zero, ENNReal.top_ne_zero] at h
     · rw [hx] at h hr
       simp only [coord_emb, ENNReal.coe_inj] at h
       exact hr (h ▸ rfl)
@@ -1189,7 +1194,8 @@ open TopologyByExample.OpenProblems.Solutions.PointInvariantHomogeneity
 theorem not_isOpen_singleton_zero :
     ¬IsOpen ({MichaelLine.toReal.symm 0} : Set MichaelLine) := by
   intro h
-  have hz : ¬Irrational (MichaelLine.toReal (MichaelLine.toReal.symm 0)) := by simp
+  have hz : ¬Irrational (MichaelLine.toReal (MichaelLine.toReal.symm 0)) := by simp only [
+      Equiv.apply_symm_apply, not_irrational_zero, not_false_eq_true]
   obtain ⟨t, ht, hts⟩ :=
     (MichaelLine.mem_nhds_of_not_irrational hz).1 (h.mem_nhds rfl)
   rw [Equiv.apply_symm_apply, Metric.mem_nhds_iff] at ht
@@ -1328,7 +1334,8 @@ theorem disproved : ¬FrontierMined.PartialMatchMisraE0HasOpenOrbits := by
     have h2 : {γ | cell false ⊥ γ ∉ ({row ⊥} : Set TopologyByExample.MisraE0)}.Countable :=
       hopen.1 ⊥ rfl false
     refine Set.not_countable_univ (h2.mono fun γ _ ↦ ?_)
-    simp
+    simp only [Set.mem_singleton_iff, reduceCtorEq, not_false_eq_true, Set.ofPred_true,
+        Set.mem_univ]
   refine Set.not_countable_univ (hL.mono fun β _ ↦ hall β)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5664
@@ -1411,10 +1418,12 @@ theorem proved : FrontierMined.PartialMatchModifiedFortHasFinitelyManyOrbits := 
   induction x with
   | coe x =>
     refine ⟨0, modifiedFortHomeomorph (Equiv.swap 0 x) (Equiv.refl Bool), ?_⟩
-    simp
+    simp only [Fin.isValue, Matrix.cons_val_zero, modifiedFortHomeomorph_some,
+        Equiv.swap_apply_left]
   | infty b =>
     refine ⟨1, modifiedFortHomeomorph (Equiv.refl ℝ) (Equiv.swap false b), ?_⟩
-    simp
+    simp only [Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+        modifiedFortHomeomorph_infty, Equiv.swap_apply_left]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5668
 
@@ -1454,7 +1463,7 @@ theorem disproved : ¬ FrontierMined.PartialMatchModifiedFortHasHomeomorphismFix
   induction x with
   | coe x =>
     rw [modifiedFortHomeomorph_some, ModifiedFort.some_inj] at hx
-    simp at hx
+    simp only [Equiv.coe_addRight, add_eq_left, one_ne_zero] at hx
   | infty b =>
     rw [modifiedFortHomeomorph_infty, ModifiedFort.infty_inj] at hx
     cases b <;> simp at hx

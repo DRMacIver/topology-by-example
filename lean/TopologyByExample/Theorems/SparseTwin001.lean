@@ -53,7 +53,7 @@ theorem countablyParacompactSpace_of_alexandrovDiscrete_locallyRelativelyCompact
   refine ⟨fun U hUc hUo hUcov ↦ ?_⟩
   rcases eq_empty_or_nonempty U with rfl | hUne
   · refine ⟨∅, fun _ h ↦ h.elim, ?_, fun x ↦ ⟨univ, univ_mem, toFinite _⟩, fun _ h ↦ h.elim⟩
-    simpa using hUcov
+    simpa only [sUnion_empty] using hUcov
   obtain ⟨u, hu_range⟩ := hUc.exists_eq_range hUne
   have hu_mem : ∀ n : ℕ, u n ∈ U := fun n ↦ hu_range ▸ mem_range_self n
   have hu_open : ∀ n : ℕ, IsOpen (u n) := fun n ↦ hUo (u n) (hu_mem n)
@@ -208,7 +208,7 @@ theorem baireSpace_of_completelyRegular [CompletelyRegularSpace X] [Pseudocompac
   have hle : term m (x m) ≤ F (x m) :=
     single_le_finsum m ((hlf.point_finite (x m)).subset fun n hn => hn)
       fun n => mul_nonneg n.cast_nonneg (hhnn n _)
-  have hterm : term m (x m) = m := by simp [term, hhx]
+  have hterm : term m (x m) = m := by simp only [hhx, mul_one, term]
   have hFM : F (x m) ≤ M := hM ⟨x m, rfl⟩
   have : (m : ℝ) ≤ M := hterm ▸ hle.trans hFM
   have : ((⌈M⌉₊ : ℕ) : ℝ) + 1 ≤ M := by exact_mod_cast this
@@ -713,7 +713,7 @@ theorem Branch.refines_of_lt {W : Set X} (f : Branch W) {k n : ℕ} (hkn : k < n
   | zero => exact (Nat.not_lt_zero k hkn).elim
   | succ m ih =>
     have hstep : RefinesOneToOne (f.node (m + 1)).family (f.node m).family := by
-      simpa [f.compat m] using (f.node (m + 1)).refines_parent
+      simpa only [f.compat m] using (f.node (m + 1)).refines_parent
     rcases Nat.lt_succ_iff_lt_or_eq.mp hkn with hlt | rfl
     · exact hstep.trans (ih hlt)
     · exact hstep
@@ -753,13 +753,13 @@ theorem Branch.essDisjoint_at_first_diff {W : Set X} {f g : Branch W} (hne : f �
     rcases hf : f.node (m + 1) with ⟨tf, vf⟩
     rcases hg : g.node (m + 1) with ⟨tg, vg⟩
     rw [hf, hg] at hparent hneS
-    dsimp at hparent
+    dsimp only at hparent
     subst hparent
     have hne_val : vf.val ≠ vg.val := fun h ↦ hneS (congrArg (Sigma.mk tf) (Subtype.ext h))
     have hdisj := maxFamily_pairwise
       (fun 𝒱 ↦ IsAdmissible W 𝒱 ∧ RefinesOneToOne 𝒱 (Node.family tf)) (fun _ h ↦ h.1) vf.property
       vg.property hne_val
-    simpa [Node.family, NodePair, hf, hg] using hdisj
+    simpa only [Node.family, NodePair] using hdisj
 
 /-- The underlying type of the Simon–Tironi extension. -/
 abbrev Extension (W : Set X) : Type := X ⊕ Branch W
@@ -795,10 +795,12 @@ theorem isTopologicalBasis_extensionBasis (W : Set X) :
     | inl x =>
       have hopen : ∀ S ∈ ExtensionBasis W, IsOpen (Sum.inl ⁻¹' S : Set X) := by
         rintro S (⟨U, hU, rfl⟩ | ⟨n, t, K, _, rfl⟩)
-        · simpa [preimage_image_eq _ Sum.inl_injective] using hU
+        · simpa only [preimage_image_eq _ Sum.inl_injective] using hU
         · have heq : Sum.inl ⁻¹' basicOpen t K = ⋃₀ (t.family \ K) := by
             ext z
-            simp [basicOpen, mem_sUnion]
+            simp only [basicOpen, preimage_union, preimage_inl_image_inr, empty_subset,
+                sup_of_le_left, mem_preimage, mem_image, mem_sUnion, Set.mem_sdiff, Sum.inl.injEq,
+                exists_eq_right]
           rw [heq]
           exact isOpen_sUnion fun U hU ↦ (t.admissible.2.2.1 U hU.1).1
       let U : Set X := (Sum.inl ⁻¹' S₁) ∩ (Sum.inl ⁻¹' S₂)

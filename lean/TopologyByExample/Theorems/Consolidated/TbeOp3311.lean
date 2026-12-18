@@ -267,7 +267,8 @@ theorem exists_denseIn_aux {T : Type*} (κ : ℕ → T) (C : Finset T) :
   induction C using Finset.induction_on with
   | empty =>
     intro a b hab h
-    simpa using h a b le_rfl hab le_rfl
+    simpa only [exists_and_left, Finset.notMem_empty, Set.mem_Ioo, false_and, Set.ofPred_false,
+        Set.finite_empty, Set.Finite.not_infinite] using h a b le_rfl hab le_rfl
   | insert t₀ C _ ih =>
     intro a b hab h
     by_cases hd : DenseIn κ t₀ a b
@@ -776,7 +777,7 @@ variable {u : Ultrafilter ℕ} (C : Cond u)
 
 /-- The empty set is good. -/
 theorem good_empty : C.Good ∅ := by
-  intro β hβ; simp at hβ
+  intro β hβ; simp only [Finset.notMem_empty] at hβ
 
 variable {C}
 
@@ -876,8 +877,8 @@ theorem image_snoc {m : ℕ} (t : Fin m → ℕ) (β : ℕ) :
   constructor
   · rintro ⟨j, rfl⟩
     refine Fin.lastCases ?_ (fun i => ?_) j
-    · simp
-    · simp
+    · simp only [Fin.snoc_last, true_or]
+    · simp only [Fin.snoc_castSucc, exists_apply_eq_apply, or_true]
   · rintro (rfl | ⟨j, rfl⟩)
     · exact ⟨Fin.last m, by simp⟩
     · exact ⟨j.castSucc, by simp⟩
@@ -905,10 +906,10 @@ theorem GoodTup.snoc {m : ℕ} {t : Fin m → ℕ} {β : ℕ} (h : C.GoodTup t) 
   · intro i j hij
     refine Fin.lastCases (fun hij => ?_) (fun j hij => ?_) j hij
     · refine Fin.lastCases (fun hij => absurd hij (lt_irrefl _)) (fun i _ => ?_) i hij
-      simpa using hlt i
+      simpa only [Fin.snoc_castSucc, Fin.snoc_last] using hlt i
     · refine Fin.lastCases (fun hij => ?_) (fun i hij => ?_) i hij
       · exact absurd hij (not_lt.2 (Fin.le_last _))
-      · simpa using h.1 (Fin.castSucc_lt_castSucc_iff.1 hij)
+      · simpa only [Fin.snoc_castSucc] using h.1 (Fin.castSucc_lt_castSucc_iff.1 hij)
   · rw [image_snoc]
     refine h.2.insert_of_lt (fun x hx => ?_) hβ
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hx
@@ -1007,16 +1008,16 @@ theorem hat_smul {m : ℕ} (c : K) (w : (Fin (m + 1) → ℕ) → E) (t : Fin m 
 /-- `hatQ` is additive. -/
 theorem hatQ_add {m : ℕ} (w w' : (Fin (m + 1) → ℕ) → E) (t : Fin m → ℕ) :
     hatQ K u (w + w') t = hatQ K u w t + hatQ K u w' t := by
-  simp [hatQ, hat_add]
+  simp only [hatQ, hat_add, Submodule.mkQ_apply, Submodule.Quotient.mk_add]
 
 /-- `hatQ` commutes with scalars. -/
 theorem hatQ_smul {m : ℕ} (c : K) (w : (Fin (m + 1) → ℕ) → E) (t : Fin m → ℕ) :
     hatQ K u (c • w) t = c • hatQ K u w t := by
-  simp [hatQ, hat_smul]
+  simp only [hatQ, hat_smul, map_smul, Submodule.mkQ_apply]
 
 /-- The hat of the zero sequence is zero. -/
 theorem hatQ_zero {m : ℕ} (t : Fin m → ℕ) : hatQ K u (0 : (Fin (m + 1) → ℕ) → E) t = 0 := by
-  simpa using hatQ_smul (K := K) u (0 : K) (0 : (Fin (m + 1) → ℕ) → E) t
+  simpa only [smul_zero, zero_smul] using hatQ_smul (K := K) u (0 : K) (0 : (Fin (m + 1) → ℕ) → E) t
 
 /-- Two sequences have the same hat in `Q` at `t` iff their difference at `snoc t β` is
 eventually a constant. -/
@@ -1076,13 +1077,13 @@ def snocIdx {W : Set (Seq E)} {σ τ : Set ℕ} (β : ℕ) (hβ : β ∈ τ) (hl
     · intro i j hij
       refine Fin.lastCases (fun hij => ?_) (fun j hij => ?_) j hij
       · refine Fin.lastCases (fun hij => absurd hij (lt_irrefl _)) (fun i _ => ?_) i hij
-        simpa using hlt _ (q.property.2.2 i)
+        simpa only [Fin.snoc_castSucc, Fin.snoc_last] using hlt _ (q.property.2.2 i)
       · refine Fin.lastCases (fun hij => ?_) (fun i hij => ?_) i hij
         · exact absurd hij (not_lt.2 (Fin.le_last _))
-        · simpa using q.property.2.1 (Fin.castSucc_lt_castSucc_iff.1 hij)
+        · simpa only [Fin.snoc_castSucc] using q.property.2.1 (Fin.castSucc_lt_castSucc_iff.1 hij)
     · intro j
       refine Fin.lastCases ?_ (fun i => ?_) j
-      · simpa using hβ
+      · simpa only [Fin.snoc_last] using hβ
       · simpa using hsub (q.property.2.2 i)⟩
 
 omit [AddCommGroup E] in
@@ -1099,10 +1100,10 @@ theorem snocIdx_eq_snocIdx {W : Set (Seq E)} {σ τ : Set ℕ} {β β' : ℕ} {h
   obtain rfl : m = m' := by omega
   obtain rfl := eq_of_heq hw
   have ht := eq_of_heq ht
-  have h1 : β = β' := by simpa [snocIdx] using congrFun ht (Fin.last m)
+  have h1 : β = β' := by simpa only [snocIdx, Fin.snoc_last] using congrFun ht (Fin.last m)
   have h2 : t = t' := by
     funext j
-    simpa [snocIdx] using congrFun ht j.castSucc
+    simpa only [snocIdx, Fin.snoc_castSucc] using congrFun ht j.castSucc
   subst h1 h2
   exact ⟨rfl, rfl⟩
 
@@ -1137,8 +1138,10 @@ theorem linearIndependent_hatFam (hu : (u : Filter ℕ) ≤ cofinite) {C : Cond 
   have hσ₂ : C.Good σ₂ := hσ₁.insert_of_lt hltβ' hβ'C
   have hsub₁ : (σ : Set ℕ) ⊆ σ₂ := fun x hx => by
     simp only [Finset.coe_insert, σ₂, σ₁]; exact Or.inr (Or.inr hx)
-  have hmem₁ : β ∈ (σ₂ : Set ℕ) := by simp [σ₂, σ₁]
-  have hmem₂ : β' ∈ (σ₂ : Set ℕ) := by simp [σ₂]
+  have hmem₁ : β ∈ (σ₂ : Set ℕ) := by simp only [Finset.coe_insert, Set.mem_insert_iff,
+      SetLike.mem_coe, true_or, or_true, σ₂, σ₁]
+  have hmem₂ : β' ∈ (σ₂ : Set ℕ) := by simp only [Finset.coe_insert, Set.mem_insert_iff,
+      SetLike.mem_coe, true_or, σ₂]
   have hlt₂ : ∀ x ∈ (σ : Set ℕ), x < β' :=
     fun x hx => hltβ' x (Finset.mem_insert_of_mem hx)
   have hne : β ≠ β' := (hltβ' β (Finset.mem_insert_self _ _)).ne
@@ -1382,12 +1385,12 @@ theorem eventually_linearIndependent_insert [Finite K] {W : Set (Seq E)} (hW : W
   have hsplit : ∀ β, ∑ i, g i • v β i =
       (∑ o, g (Sum.inl o) • fam W (τ : Set ℕ) o) + ∑ q, g (Sum.inr q) • F q β := by
     intro β
-    simp [v, Fintype.sum_sum_type]
+    simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, v]
   set z := ∑ o, g (Sum.inl o) • fam W (τ : Set ℕ) o with hz
   have hN : ∀ q, g (Sum.inr q) = 0 := by
     have hfun : (fun β => ∑ q, g (Sum.inr q) • F q β) = ∑ q, g (Sum.inr q) • F q := by
       ext β
-      simp [Finset.sum_apply]
+      simp only [Finset.sum_apply, Pi.smul_apply]
     have hgerm : (∑ q, g (Sum.inr q) • hat u q.val.2.1 q.val.2.2) = constL K u (-z) := by
       have : (∑ q, g (Sum.inr q) • hat u q.val.2.1 q.val.2.2) =
           germL K u (fun β => ∑ q, g (Sum.inr q) • F q β) := by
@@ -1422,7 +1425,7 @@ theorem linearIndependent_fam_empty {W : Set (Seq E)}
       FamIdx W ((∅ : Finset ℕ) : Set ℕ))) ?_ hzero
   rintro ⟨⟨⟨k, w⟩, α⟩, hW, -, hmem⟩
   cases k with
-  | succ m => simpa using hmem 0
+  | succ m => simpa only [Subtype.exists, Finset.coe_empty, Set.mem_empty_iff_false] using hmem 0
   | zero =>
     have hw : (fun _ => w α) = w := funext fun x => congrArg w (Subsingleton.elim _ _)
     refine ⟨⟨w α, by simpa [zeroVecs, hw] using hW⟩, ?_⟩
@@ -1560,18 +1563,20 @@ theorem strictMono_snocLast {m n : ℕ} {ι : Fin m → Fin n} (hι : StrictMono
   intro i j hij
   refine Fin.lastCases (fun hij => ?_) (fun j hij => ?_) j hij
   · refine Fin.lastCases (fun hij => absurd hij (lt_irrefl _)) (fun i _ => ?_) i hij
-    simp [snocLast, Fin.castSucc_lt_last]
+    simp only [snocLast, Fin.snoc_castSucc, Function.comp_apply, Fin.snoc_last,
+        Fin.castSucc_lt_last]
   · refine Fin.lastCases (fun hij => ?_) (fun i hij => ?_) i hij
     · exact absurd hij (not_lt.2 (Fin.le_last _))
-    · simpa [snocLast] using hι (Fin.castSucc_lt_castSucc_iff.1 hij)
+    · simpa only [snocLast, Fin.snoc_castSucc, Function.comp_apply,
+        Fin.castSucc_lt_castSucc_iff] using hι (Fin.castSucc_lt_castSucc_iff.1 hij)
 
 /-- Composing an extended tuple with `snocLast ι` extends the composite. -/
 theorem snoc_comp_snocLast {m n : ℕ} (ι : Fin m → Fin n) (t : Fin n → ℕ) (β : ℕ) :
     (Fin.snoc t β : Fin (n + 1) → ℕ) ∘ snocLast ι = Fin.snoc (t ∘ ι) β := by
   funext i
   refine Fin.lastCases ?_ (fun i => ?_) i
-  · simp [snocLast]
-  · simp [snocLast]
+  · simp only [snocLast, Function.comp_apply, Fin.snoc_last]
+  · simp only [snocLast, Function.comp_apply, Fin.snoc_castSucc]
 
 /-- Linear combinations of simple derived sequences of the hat of a system are hats of linear
 combinations of simple derived sequences of the system. -/
@@ -1949,7 +1954,7 @@ theorem esum_ne_zero {α : Fin 4 → ℕ} (hα : StrictMono α) : esum α ≠ 0 
   rw [Finsupp.single_eq_of_ne (hα.injective.ne (by decide)),
     Finsupp.single_eq_of_ne (hα.injective.ne (by decide)),
     Finsupp.single_eq_of_ne (hα.injective.ne (by decide))] at this
-  simp at this
+  simp only [add_zero, one_ne_zero] at this
 
 /-- Continuity of `f` at `0` in terms of colourings. -/
 theorem paired_of_continuous {f : (ℕ →₀ ZMod 2) → (ℕ →₀ ZMod 3)}

@@ -1070,7 +1070,7 @@ theorem open_allowed {U : Set (AlexandroffDuplicate X)} (hU : IsOpen U) (j : X �
   obtain ⟨W, hW, hsub⟩ := mem_nhds_inner_iff.mp (hU.mem_nhds h.1)
   let T : Set L := if outer x ∈ U then univ else {j x}ᶜ
   have hT : T ∈ 𝓝 t := by
-    dsimp [T]
+    dsimp only [T]
     split
     · exact Filter.univ_mem
     · exact isOpen_compl_singleton.mem_nhds (fun eq ↦ ‹outer x ∉ U› (h.2 eq.symm))

@@ -434,17 +434,17 @@ theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Whee
     have hθm : θ m ∈ Icc (0 : ℝ) Real.pi := by
       refine ⟨by positivity, ?_⟩
       have h1 : θ m ≤ 1 / 3 := by
-        dsimp [θ]
+        dsimp only [θ]
         exact one_div_le_one_div_of_le (by norm_num) (by linarith [Nat.cast_nonneg (α := ℝ) m])
       linarith [Real.two_le_pi]
     have hθn : θ n ∈ Icc (0 : ℝ) Real.pi := by
       refine ⟨by positivity, ?_⟩
       have h1 : θ n ≤ 1 / 3 := by
-        dsimp [θ]
+        dsimp only [θ]
         exact one_div_le_one_div_of_le (by norm_num) (by linarith [Nat.cast_nonneg (α := ℝ) n])
       linarith [Real.two_le_pi]
     have hθeq : θ m = θ n := Real.injOn_cos hθm hθn hre
-    dsimp [θ] at hθeq
+    dsimp only [θ] at hθeq
     have hcast : (m : ℝ) = (n : ℝ) := by
       have h1 : (m : ℝ) + 3 = (n : ℝ) + 3 := inv_injective (by simpa [one_div] using hθeq)
       linarith
@@ -453,7 +453,7 @@ theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Whee
   have hr_bounds : ∀ n, 2 / 3 ≤ r n ∧ r n < 1 := fun n ↦ by
     have hpos : 0 < θ n := by dsimp [θ]; positivity
     have hle : θ n ≤ 1 / 3 := by
-      dsimp [θ]
+      dsimp only [θ]
       exact one_div_le_one_div_of_le (by norm_num) (by linarith [Nat.cast_nonneg (α := ℝ) n])
     exact ⟨by dsimp [r]; linarith, by dsimp [r]; linarith⟩
   let p : ℕ → WheelWithoutHub := fun n ↦ ⟨(r n) • u n, by
@@ -608,7 +608,7 @@ theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Whee
     rw [rayPowerFun_of_mem (hu_norm n) hα_pos hq_ray, hq_norm]
     have hpow : (1 / 4 : ℝ) ^ α = r n := by
       rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 1 / 4)]
-      dsimp [α]
+      dsimp only [α]
       rw [mul_div_cancel₀ _ hlog_q_neg.ne, Real.exp_log hrn_pos]
     rw [hpow]
   have hsymm_eq : h.symm (p n) = q := by
@@ -1174,7 +1174,7 @@ theorem topologistsSineCurve_not_compactOpenHomeoGroup :
   have hdb : d < b :=
     one_div_lt_one_div_of_lt (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
   have hb_lt_δ : b < δ := by
-    dsimp [b]
+    dsimp only [b]
     rw [div_lt_iff₀ (by linarith)]
     have h1 : 1 / δ < M - 3 * Real.pi / 8 := by linarith [Real.pi_pos]
     have h2 := mul_lt_mul_of_pos_right h1 hδ
@@ -1313,7 +1313,7 @@ theorem topologistsSineCurve_not_compactOpenHomeoGroup :
   rw [hsymm_eq] at hsymm_mem
   have hlt_half : |Real.sin p⁻¹| < 1 / 2 := hsymm_mem
   have hsin_peak : |Real.sin p⁻¹| = 1 := by
-    dsimp [p]
+    dsimp only [p]
     simp only [one_div, inv_inv]
     rw [show M + Real.pi / 2 = Real.pi / 2 + ((N + 1 : ℕ) : ℝ) * Real.pi by
       dsimp [M]; push_cast; ring, Real.sin_add_nat_mul_pi, Real.sin_pi_div_two]
@@ -1669,13 +1669,13 @@ theorem nestedAngles_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup NestedA
   let q₁ : NestedAngles := segPt k 1 zero_le_one (by linarith [Nat.cast_nonneg (α := ℝ) k])
   have hhq₁ : h q₁ = pSeq m := by
     have hq₁_mem : q₁.val ∈ segment k ∧ q₁.val.1 ≤ 2 := by
-      dsimp [q₁, segPt]
+      dsimp only [segPt, q₁]
       exact ⟨⟨zero_le_one, by linarith [Nat.cast_nonneg (α := ℝ) k], rfl⟩, by norm_num⟩
     have hφ1 : φ 1 = v' := bumpFun_at_mid zero_lt_one
     apply Subtype.ext
     rw [show (h q₁).val = (segHomeoFun k hk2 φ hφ_maps q₁).val from rfl,
       segHomeoFun_of_mem hk2 φ hφ_maps hq₁_mem]
-    dsimp [q₁, segPt, pSeq]
+    dsimp only [segPt, q₁, pSeq]
     rw [hφ1]
   have hsymm_eq : h.symm (pSeq m) = q₁ := by
     rw [← hhq₁, Homeomorph.symm_apply_apply]

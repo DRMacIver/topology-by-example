@@ -471,7 +471,7 @@ theorem selfVis_ofOrd_iff {α : Ordinal.{0}} {k : ℕ} : SelfVis k (ofOrd α) �
 /-- The limit part of a limit part is itself. -/
 theorem limitPart_idem (α : Ordinal.{0}) : limitPart (limitPart α) = limitPart α := by
   have := limitPart_limitPart_add_nat α 0
-  simpa using this
+  simpa only [Nat.cast_zero, add_zero] using this
 
 /-- Two ordinals with the same limit part compare by their finite parts. -/
 theorem le_of_finitePart_le {α β : Ordinal.{0}} (hl : limitPart α = limitPart β)
@@ -709,7 +709,7 @@ theorem key_add_le_next {κ κ' : Ordinal.{0}} (hκ : κ ∈ keys l S) (hκ' : �
   · -- a later `ω`-block dominates any finite offset
     have h1 : keyOrd l v = limitPart (keyOrd l v) := by
       conv_lhs => rw [← limitPart_add_finitePart (keyOrd l v)]
-      rw [h0]; simp
+      rw [h0]; simp only [Nat.cast_zero, add_zero]
     rw [h1]
     exact (limitPart_add_nat_le_of_lt hlt l).trans (limitPart_le _)
   · -- same `ω`-block: `κ'` is a large value, `κ` the block key
@@ -719,13 +719,16 @@ theorem key_add_le_next {κ κ' : Ordinal.{0}} (hκ : κ ∈ keys l S) (hκ' : �
     · exfalso
       -- both are block keys of the same block: equal
       have e1 : keyOrd l v = limitPart (keyOrd l v) := by
-        conv_lhs => rw [← limitPart_add_finitePart (keyOrd l v)]; rw [h0]; simp
+        conv_lhs => rw [← limitPart_add_finitePart (keyOrd l v)]; rw [h0]; simp only [
+            Nat.cast_zero, add_zero]
       have e2 : keyOrd l v' = limitPart (keyOrd l v') := by
-        conv_lhs => rw [← limitPart_add_finitePart (keyOrd l v')]; rw [h0']; simp
+        conv_lhs => rw [← limitPart_add_finitePart (keyOrd l v')]; rw [h0']; simp only [
+            Nat.cast_zero, add_zero]
       rw [e1, e2, heq] at h
       exact lt_irrefl _ h
     · have e1 : keyOrd l v = limitPart (keyOrd l v) := by
-        conv_lhs => rw [← limitPart_add_finitePart (keyOrd l v)]; rw [h0]; simp
+        conv_lhs => rw [← limitPart_add_finitePart (keyOrd l v)]; rw [h0]; simp only [
+            Nat.cast_zero, add_zero]
       rw [e1, heq]
       conv_rhs => rw [← limitPart_add_finitePart (keyOrd l v')]
       exact add_le_add le_rfl (by exact_mod_cast hl'.le)
@@ -746,7 +749,7 @@ theorem key_add_l_le {v : Ordinal.{0}} {g : Ordinal.{0}} (hv : v ≤ g) (hg : l 
     (h0 : finitePart (keyOrd l v) = 0) : keyOrd l v + l ≤ g := by
   have e1 : keyOrd l v = limitPart v := by
     conv_lhs => rw [← limitPart_add_finitePart (keyOrd l v)]
-    rw [h0, limitPart_keyOrd]; simp
+    rw [h0, limitPart_keyOrd]; simp only [Nat.cast_zero, add_zero]
   rw [e1]
   rcases lt_or_ge (limitPart v) (limitPart g) with hlt | hge
   · exact (limitPart_add_nat_le_of_lt hlt l).trans (limitPart_le g)
@@ -933,14 +936,14 @@ visibility replacement at threshold `k`. -/
 theorem shift_evr_of_le (hγ : SelfVis l γ) {k : ℕ} (hk : k ≤ l) (x : ExtOrd) {i : ℕ} (hi : i ≤ k) :
     shift l S γ (extVisibilityReplace x k i) = extVisibilityReplace (shift l S γ x) k i := by
   rcases ExtOrd.cases x with rfl | rfl | ⟨α, rfl⟩
-  · simp [shift_bot]
+  · simp only [extVisibilityReplace_bot, shift_bot]
   · rw [extVisibilityReplace_top, shift_top]
     exact (evr_eq_self_of_selfVis (hγ.mono hk) i).symm
   · rw [extVisibilityReplace_ofOrd, shift_ofOrd, shift_ofOrd, blockIdx_visibilityReplace]
     split_ifs with h
     · exact (evr_eq_self_of_selfVis (hγ.mono hk) i).symm
     · rcases hkA : keyAt l S (blockIdx α) with _ | κ
-      · simp
+      · simp only [extVisibilityReplace_bot]
       · simp only
         rw [extVisibilityReplace_ofOrd, ofOrd_inj, finitePart_visibilityReplace]
         have hκ := keyAt_mem l S hkA
@@ -975,7 +978,7 @@ theorem shift_evr_of_le (hγ : SelfVis l γ) {k : ℕ} (hk : k ≤ l) (x : ExtOr
 theorem shift_evr_of_bot (x : ExtOrd) (k i : ℕ) (h : shift l S γ x = ⊥) :
     shift l S γ (extVisibilityReplace x k i) = ⊥ := by
   rcases ExtOrd.cases x with rfl | rfl | ⟨α, rfl⟩
-  · simp [shift_bot]
+  · simp only [extVisibilityReplace_bot, shift_bot]
   · rw [extVisibilityReplace_top]; exact h
   · rw [extVisibilityReplace_ofOrd, shift_ofOrd, blockIdx_visibilityReplace]
     rw [shift_ofOrd] at h
@@ -1001,7 +1004,7 @@ theorem transformsTo_of_shift {D : Type*} (grade : D → ℕ) (hγ : SelfVis l �
     dsimp only
     split_ifs with h
     · exact (hρ.mono h).symm
-    · simp
+    · simp only [extVisibilityReplace_bot]
   · intro α k hle i hi
     by_cases hk : k ≤ l
     · exact shift_evr_of_le l S γ hγ hk α hi
@@ -1009,7 +1012,7 @@ theorem transformsTo_of_shift {D : Type*} (grade : D → ℕ) (hγ : SelfVis l �
       rw [ite_eq_right hk] at hle
       have h0 : shift l S γ α = ⊥ := le_bot_iff.mp hle
       rw [shift_evr_of_bot l S γ α k i h0, h0]
-      simp
+      simp only [extVisibilityReplace_bot]
 
 end Recoding
 
@@ -1520,11 +1523,11 @@ private theorem add_omega0_le_of_nonsucc
     {μ ν : Ordinal} (hν : IsNonSuccessor ν) (hμν : μ < ν) :
     μ + Ordinal.omega0 ≤ ν := by
   rcases hν with rfl | hLimit
-  · simp at hμν
+  · simp only [not_lt_zero] at hμν
   · have hFinite : ∀ k : ℕ, μ + (k : Ordinal) < ν := by
       intro k
       induction k with
-      | zero => simpa using hμν
+      | zero => simpa only [Nat.cast_zero, add_zero] using hμν
       | succ k ih =>
           have hStep : μ + ((k + 1 : ℕ) : Ordinal) =
               Order.succ (μ + (k : Ordinal)) := by
@@ -2493,11 +2496,11 @@ def stepSuppressor (j : ℕ) (c : ExtOrd) (i : ℕ) : ExtOrd := if i ≤ j then 
 
 theorem stepSuppressor_of_le {j : ℕ} {c : ExtOrd} {i : ℕ} (h : i ≤ j) :
     stepSuppressor j c i = c := by
-  simp [stepSuppressor, h]
+  simp only [stepSuppressor, h, ↓reduceIte]
 
 theorem stepSuppressor_of_lt {j : ℕ} {c : ExtOrd} {i : ℕ} (h : j < i) :
     stepSuppressor j c i = ⊥ := by
-  simp [stepSuppressor, not_le.mpr h]
+  simp only [stepSuppressor, not_le.mpr h, ↓reduceIte]
 
 /-- The step suppressor is antitone. -/
 theorem stepSuppressor_anti (j : ℕ) (c : ExtOrd) {n m : ℕ} (hnm : n < m) :

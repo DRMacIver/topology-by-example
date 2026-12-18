@@ -266,7 +266,8 @@ theorem principal_apply (t s : T) : (principal t).val s = true ↔ s ≤ t := by
 /-- Evaluating `strictPrincipal t` at `s`. -/
 theorem strictPrincipal_apply (t s : T) : (strictPrincipal t).val s = true ↔ s ≤ t ∧ s ≠ t := by
   classical
-  simp [strictPrincipal]
+  simp only [strictPrincipal, ne_eq, Bool.decide_and, decide_not, Bool.and_eq_true,
+      decide_eq_true_eq, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not]
 
 /-- `principal t` and `strictPrincipal t` agree at every coordinate `u ≠ t`. -/
 theorem principal_eq_strictPrincipal_of_ne {t u : T} (hu : u ≠ t) :
@@ -588,10 +589,13 @@ def vertex (b : Space) : Tree :=
     · by_cases hs : b.val s = true
       · by_cases ht : b.val t = true
         · exact Or.inr (Or.inr (b.property.1 s t hs ht))
-        · simp [ht]
-      · simp [hs]
+        · simp only [ite_eq_right_iff, one_ne_zero, imp_false, Bool.not_eq_true, ht,
+            Bool.false_eq_true, ↓reduceIte, true_or, or_true]
+      · simp only [hs, Bool.false_eq_true, ↓reduceIte, ite_eq_right_iff, one_ne_zero, imp_false,
+          Bool.not_eq_true, true_or]
     · by_cases ht : b.val t = true
-      · simp [b.property.2 s t ht h.le]
+      · simp only [ite_eq_right_iff, one_ne_zero, imp_false, Bool.not_eq_true,
+          b.property.2 s t ht h.le, ↓reduceIte, or_true]
       · simp [ht]⟩
 
 theorem vertex_emb : IsClosedEmbedding vertex := by
@@ -636,7 +640,8 @@ def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree :=
 theorem edge_cont (t : T) : Continuous (edge t) := by
   refine Continuous.subtype_mk (continuous_pi fun s ↦ ?_) _
   by_cases h : s = t
-  · simpa [h] using (continuous_subtypeVal : Continuous (@Subtype.val ℝ (· ∈ Icc 0 1)))
+  · simpa only [h,
+      ↓reduceIte] using (continuous_subtypeVal : Continuous (@Subtype.val ℝ (· ∈ Icc 0 1)))
   · simp only [h, ↓reduceIte, continuous_const]
 
 private abbrev I := Set.Icc (0 : ℝ) 1
@@ -651,7 +656,8 @@ private theorem edge_zero (t : T) : edge t 0 = vertex (strictPrincipal t) := by
   ext s
   by_cases h : s = t
   · subst s
-    simp [edge_self, vertex, strictPrincipal_apply]
+    simp only [edge_self, Icc.coe_zero, vertex, strictPrincipal_apply, ne_eq, Std.le_refl,
+        not_true_eq_false, and_false, ↓reduceIte]
   · rw [edge_other h]
     simp only [vertex, principal_eq_strictPrincipal_of_ne h]
 
@@ -677,7 +683,8 @@ private theorem on_arc {x : Tree} {t : T} (h : x ∈ arc t) :
     rw [edge_self]
   rw [edge_other he]
   by_cases hs : s ≤ t
-  · simp [vertex, principal_apply, hs, (x.property.2.2 s t (lt_of_le_of_ne hs he)).resolve_left h.1]
+  · simp only [(x.property.2.2 s t (lt_of_le_of_ne hs he)).resolve_left h.1, vertex,
+      principal_apply, hs, ↓reduceIte]
   · have hz : x.val s = 0 := by
       by_contra hn
       have hts := (((x.property.2.1 s t).resolve_left hn).resolve_left h.1).resolve_left hs
@@ -1294,7 +1301,7 @@ private theorem no_increasing {a : ℕ → ℕ} (ha : StrictMono a) {x : Space}
     intro ε hε
     filter_upwards [eventually_ge_atTop (j + 1 + a ((2 * j) ^ 2))] with n hn
     rw [tent_zero (.inl (Nat.le_succ_of_le hn)), tent_zero (.inl hn)]
-    simpa
+    simpa only [sub_self, abs_zero]
   obtain ⟨g, hg, hle, hz⟩ := sup_extend hb hs (tent_step a)
   have h := (hg.tendsto x).comp ht
   have he : 1 ≤ g x := by
@@ -1465,7 +1472,8 @@ theorem not_zeroDimensional : ¬ ZeroDimensionalSpace Space := by
   | succ n hn ih =>
     by_contra hout
     have he := hN n (hM.trans hn)
-    simp [ih, hout] at he
+    simp only [comp_apply, hout, not_false_eq_true, indicator_of_notMem, ih, indicator_of_mem,
+        zero_sub, abs_neg, abs_one, lt_self_iff_false] at he
 
 open FrontierMined
 
@@ -1520,7 +1528,8 @@ public theorem branch_reduction {hs : Bool} (h : BranchModel hs) :
   obtain ⟨hp, X, t, hc, ht, hi, ⟨e⟩, hz, hs, hct, hn, hh⟩ := h
   have hcard : CardinalityAtMostContinuum X := by
     apply (Cardinal.mk_le_of_injective e.injective).trans
-    simpa [mk_arrow, OmegaOne] using hp.le
+    simpa only [OmegaOne, mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const,
+        lift_eq_id, id_eq, mk_toType, Ordinal.card_omega] using hp.le
   have hns : ¬ SeqCompactSpace X := fun _ ↦
     hn (seqCompact_infinite_hasNontrivialConvergentSequence (not_finite_iff_infinite.mpr hi))
   exact ⟨⟨X, t, hc, ht, hcard, hct, hns, hz, hs⟩, ⟨X, t, hc, ht, hcard, hct, hns⟩,

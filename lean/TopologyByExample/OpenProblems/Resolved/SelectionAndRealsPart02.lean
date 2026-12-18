@@ -116,7 +116,7 @@ private lemma cyl_antitone_prefix {s t : List Bool} (h : s <+: t) : cyl t ⊆ cy
   obtain ⟨u, rfl⟩ := h
   intro x hx i hi
   have hi' : i < (s ++ u).length := by simp; omega
-  simpa [List.getElem_append_left hi] using hx i hi'
+  simpa only [List.getElem_append_left hi] using hx i hi'
 
 private lemma prefix_takeSeq_of_mem_cyl {s : List Bool} {x : Cantor} {n : ℕ}
     (hx : x ∈ cyl s) (hn : s.length ≤ n) : s <+: takeSeq x n := by
@@ -416,7 +416,7 @@ private lemma isNowhereDense_val_image {F : Set Cantor} (hFc : IsClosed F)
       have hbx : blk x 0 L = k := by
         rw [← hblk_r₀, blk_eq_iff]
         intro i hi
-        simpa using (PiNat.mem_cylinder_iff.1 hx) i hi
+        simpa only [zero_add] using (PiNat.mem_cylinder_iff.1 hx) i hi
       have hexp := isExp_val x L
       rw [hbx] at hexp
       have hval_mem : val x ∈ Icc (r - ε / 2) (r + ε / 2) := by
@@ -446,7 +446,7 @@ private lemma covNdC_le_covMeagre : covNdC ≤ covMeagre := by
     obtain ⟨S, hSn, hSc, hsub⟩ := isMeagre_iff_countable_union_isNowhereDense.1 hm
     rcases S.eq_empty_or_nonempty with rfl | hSne
     · refine ⟨fun _ => ∅, fun _ => ⟨isClosed_empty, isNowhereDense_empty⟩, ?_⟩
-      simpa using hsub
+      simpa only [iUnion_empty, subset_empty_iff, sUnion_empty] using hsub
     · obtain ⟨g, hg⟩ := hSc.exists_eq_range hSne
       refine ⟨fun n => closure (g n), fun n => ?_, ?_⟩
       · have hgn : g n ∈ S := hg ▸ mem_range_self n
@@ -550,7 +550,7 @@ private lemma walk_fst_antitone {P : Type} [Preorder P] (e : ℕ → P) (p₀ : 
     dsimp only
     by_cases hle : e (walk e p₀ x n).2 ≤ (walk e p₀ x n).1
     · rw [@decide_eq_true _ (Classical.propDecidable _) hle]
-      simpa using hle
+      simpa only [↓reduceIte] using hle
     · rw [@decide_eq_false _ (Classical.propDecidable _) hle]
       simp only [Bool.false_eq_true, ↓reduceIte, Std.le_refl]
 
@@ -599,13 +599,14 @@ private lemma exists_antitone_meets_dense {P : Type} [Preorder P] [Nonempty P] [
       simp only [Bool.ite_true_right, Bool.or_false, Bool.ite_true_left, hi, ↓reduceIte, w]
     have hwL : walk e p₀ w L = walk e p₀ x L :=
       walk_congr e p₀ L (fun i hi => by simp [w, hi])
-    have hwL_true : w L = true := by simp [w]
+    have hwL_true : w L = true := by simp only [Bool.ite_true_right, Bool.or_false,
+        Bool.ite_true_left, lt_self_iff_false, ↓reduceIte, decide_true, Bool.true_or, w]
     have hwL1 : walk e p₀ w (L + 1) = (p', 0) := by
       rw [walk_succ_true e p₀ w L hwL_true, hwL]
     have hw_run : ∀ k ≤ m, walk e p₀ w (L + 1 + k) = (p', k) := by
       intro k hk
       induction k with
-      | zero => simpa using hwL1
+      | zero => simpa only [add_zero] using hwL1
       | succ k ih =>
         have hstep : L + 1 + (k + 1) = (L + 1 + k) + 1 := by omega
         have hw_false : w (L + 1 + k) = false := by
@@ -619,7 +620,7 @@ private lemma exists_antitone_meets_dense {P : Type} [Preorder P] [Nonempty P] [
       rw [walk_succ_true e p₀ w (L + 1 + m) hw_true, hw_run m le_rfl]
       dsimp only
       rw [@decide_eq_true _ (Classical.propDecidable _) hqp']
-      simpa using hqD
+      simpa only [↓reduceIte] using hqD
     exact ⟨w, hcyl_sub hw_cyl, ⟨L + 1 + m + 1, hw_hit⟩⟩
   have hF_prop : ∀ j, IsClosed (E j)ᶜ ∧ IsNowhereDense (E j)ᶜ := by
     intro j
@@ -630,7 +631,7 @@ private lemma exists_antitone_meets_dense {P : Type} [Preorder P] [Nonempty P] [
   refine ⟨fun n => (walk e p₀ x n).1, walk_fst_antitone e p₀ x, fun j => ?_⟩
   have hxE : x ∈ E j := by
     have := hx j
-    simpa using this
+    simpa only [mem_compl_iff, Decidable.not_not] using this
   exact hxE
 
 /-! ### Step 1 & Step 3: Good closed subsets of Cantor space (Miller Lemma 3) -/
@@ -660,7 +661,7 @@ private instance instPreorderCylPos (Q : Set Cantor) (s : List Bool) :
 private instance instCountableCylPos (Q : Set Cantor) (s : List Bool) :
     Countable (CylPos Q s) :=
   Function.Injective.countable (f := CylPos.word) fun a b h => by
-    cases a; cases b; simp_all
+    cases a; cases b; simp_all only
 
 /-- Step 1: fewer than `covNdC` members of `C` cannot cover any nonempty cylinder trace in a
 good set `Q`. -/
@@ -750,7 +751,7 @@ private instance instNonemptyFinPos (x : ℕ → Cantor) : Nonempty (FinPos x) :
 
 private instance instCountableFinPos (x : ℕ → Cantor) : Countable (FinPos x) :=
   Function.Injective.countable (f := fun p : FinPos x => (p.elems, p.depth)) fun a b h => by
-    cases a; cases b; simp_all
+    cases a; cases b; simp_all only [Prod.mk.injEq]
 
 /-- Step 3 (Miller Lemma 3): given a monotone countable exhaustion `I = ⋃ n, I n` with each
 `#(I n) < covNdC`, any good `Q` contains a good `P ⊆ Q` disjoint from `⋃ i ∈ J, C i` for any
@@ -969,7 +970,7 @@ public theorem disproved : ¬ CofCovMeagreCanBeCountable := by
         have hinj : Function.Injective
             (fun y : (μ n).out => (⟨n, y⟩ : Σ k : ℕ, (μ k).out)) := by
           intro a b h
-          simpa using h
+          simpa only [Sigma.mk.injEq, heq_eq_eq, true_and] using h
         exact Cardinal.mk_le_of_injective hinj
   have hI_le : #I ≤ #(Σ n : ℕ, (μ n).out) := by
     change #ℱ ≤ _

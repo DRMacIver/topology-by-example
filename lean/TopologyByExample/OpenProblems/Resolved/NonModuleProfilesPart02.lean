@@ -285,17 +285,17 @@ private lemma rationalComb_isMeagre : IsMeagre (univ : Set RationalComb) := by
                by linarith [min_le_right (1 : ℝ) (p.val.2 + ε / 2)]⟩
       let x : ℝ := if p.val.1 = 0 then min (ε / 2) 1 else p.val.1
       have hxpos : 0 < x := by
-        dsimp [x]
+        dsimp only [x]
         split_ifs with h0
         · exact lt_min (half_pos hεpos) zero_lt_one
         · exact lt_of_le_of_ne p.property.1.1 (Ne.symm h0)
       have hx1 : x ≤ 1 := by
-        dsimp [x]
+        dsimp only [x]
         split_ifs
         · exact min_le_right _ _
         · exact p.property.1.2
       have hxdiff : |x - p.val.1| < ε := by
-        dsimp [x]
+        dsimp only [x]
         split_ifs with h0
         · rw [h0, sub_zero, abs_of_pos (lt_min (half_pos hεpos) zero_lt_one)]
           exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hεpos)
@@ -368,7 +368,7 @@ private lemma rationalComb_not_pseudocompactSpace : ¬ PseudocompactSpace Ration
     apply irrational_sqrt_two
     refine ⟨2 * q, ?_⟩
     push_cast
-    dsimp [y_irr] at hq
+    dsimp only [y_irr] at hq
     linarith
   let denom : RationalComb → ℝ := fun p => (p.val.1 - 1) ^ 2 + (p.val.2 - y_irr) ^ 2
   have hdenom_pos : ∀ p : RationalComb, 0 < denom p := by
@@ -392,7 +392,7 @@ private lemma rationalComb_not_pseudocompactSpace : ¬ PseudocompactSpace Ration
   rcases PseudocompactSpace.bddAbove_range ⟨g, hg_cont⟩ with ⟨M, hM⟩
   let δ : ℝ := min (min y_irr (1 - y_irr)) (1 / (max M 1 + 1))
   have hδ_pos : 0 < δ := by
-    dsimp [δ]
+    dsimp only [δ]
     apply lt_min
     · exact lt_min hy_irr_pos (by linarith)
     · positivity
@@ -416,7 +416,7 @@ private lemma rationalComb_not_pseudocompactSpace : ¬ PseudocompactSpace Ration
         linarith [le_max_right M (1 : ℝ)]))
     nlinarith
   have hgp_gt : max M 1 + 1 < g p := by
-    dsimp [g]
+    dsimp only [g]
     rw [← one_div, lt_div_iff₀ (hdenom_pos p)]
     have hmul : denom p * (max M 1 + 1) < 1 :=
       (lt_div_iff₀ (by positivity : (0 : ℝ) < max M 1 + 1)).mp hden_lt

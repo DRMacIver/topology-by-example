@@ -90,17 +90,19 @@ private theorem density_nonneg (S : Set D) (n : ℕ) : 0 ≤ density S n := by
 private theorem Sparse.union {S T : Set D} (hS : Sparse S) (hT : Sparse T) :
     Sparse (S ∪ T) := by
   have h : Tendsto (fun n ↦ density S n + density T n) atTop (𝓝 0) := by
-    simpa using Tendsto.add hS hT
+    simpa only [add_zero] using Tendsto.add hS hT
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h
     (density_nonneg _) (fun n ↦ ?_)
-  have he : sec (S ∪ T) n = sec S n ∪ sec T n := by ext; simp [sec]
+  have he : sec (S ∪ T) n = sec S n ∪ sec T n := by ext; simp only [sec, mem_union,
+      Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
   unfold density
   rw [he, ← add_div]
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast Finset.card_union_le _ _
 
 private theorem Sparse.empty : Sparse ∅ := by
-  have he : density ∅ = fun _ ↦ 0 := by ext; simp [density, sec]
+  have he : density ∅ = fun _ ↦ 0 := by ext; simp only [density, sec, mem_empty_iff_false,
+      Finset.filter_false, Finset.card_empty, CharP.cast_eq_zero, zero_div]
   rw [Sparse, he]
   exact tendsto_const_nhds
 
@@ -108,13 +110,14 @@ private theorem Sparse.biUnion {ι : Type} (F : Finset ι) (S : ι → Set D)
     (h : ∀ i, Sparse (S i)) : Sparse (⋃ i ∈ F, S i) := by
   classical
   induction F using Finset.induction_on with
-  | empty => simpa using Sparse.empty
-  | insert i s _ ih => simpa using (h i).union ih
+  | empty => simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty] using Sparse.empty
+  | insert i s _ ih => simpa only [Finset.mem_insert, iUnion_iUnion_eq_or_left] using (h i).union ih
 
 private theorem Sparse.level (n : ℕ) : Sparse {d | d.1 = n} := by
   refine Tendsto.congr' (f₁ := fun _ ↦ 0) ?_ tendsto_const_nhds
   filter_upwards [eventually_gt_atTop n] with k hk
-  simp [density, sec, hk.ne']
+  simp only [density, sec, mem_ofPred_eq, hk.ne', Finset.filter_false, Finset.card_empty,
+      CharP.cast_eq_zero, zero_div]
 
 private theorem Sparse.selector (S : Set D) (h : ∀ n, (sec S n).card ≤ 1) : Sparse S := by
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
@@ -178,7 +181,7 @@ private theorem profile_cont : Continuous profile := by
   intro S
   apply (continuous_bool_rng true).mpr
   have he : (fun p ↦ profile p S) ⁻¹' {true} = {p : P | S.val ∈ p} := by
-    ext p; simp [profile]
+    ext p; simp only [profile, mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_ofPred_eq]
   rw [he]
   exact ⟨ultrafilter_isClosed_basic _, ultrafilter_isOpen_basic _⟩
 
@@ -265,7 +268,8 @@ private theorem finite_points (d : ℕ → D) :
     · exact frequently_iff_seq_forall.mpr ⟨f, hmono.tendsto_atTop, fun i ↦ mem_range_self i⟩
   · rw [tendsto_atTop] at ht
     obtain ⟨n, hn⟩ := not_forall.mp ht
-    have he : ∃ᶠ i in atTop, (d i).1 < n := by simpa [Filter.Frequently] using hn
+    have he : ∃ᶠ i in atTop, (d i).1 < n := by simpa only [Filter.Frequently, not_lt,
+        eventually_atTop, not_exists, not_forall, not_imp, not_le] using hn
     have hf : ∃ᶠ i in atTop, ∃ j : Fin n, (d i).1 = j.val :=
       he.mono fun i hi ↦ ⟨⟨_, hi⟩, rfl⟩
     obtain ⟨j, hj⟩ := frequently_exists.mp hf
@@ -281,7 +285,7 @@ private theorem capture (p : ℕ → P) (hs : ∀ i, ∃ S, Sparse S ∧ S ∈ p
     refine ⟨S, hS, hf.frequently ?_⟩
     exact he.mono fun i hi ↦ (hd i).mono fun t ht ↦ ht.symm ▸ hi
   · have hh : ∀ᶠ i in atTop, Tendsto Sigma.fst (p i : Filter D) atTop := by
-      simpa using hl
+      simpa only [eventually_atTop, not_frequently, not_not] using hl
     choose S hS hmem using hs
     obtain ⟨T, hT, hd⟩ := diagonal S hS
     refine ⟨T, hT, Eventually.frequently ?_⟩
@@ -342,7 +346,8 @@ private def lift (n : ℕ) (r : R) : Q := r.map (Prod.mk n)
 
 private theorem lift_level (n : ℕ) (r : R) : (lift n r).map Prod.fst = pure n := by
   apply Ultrafilter.coe_injective
-  simp [lift, Ultrafilter.coe_map, Function.comp_def, Filter.map_const]
+  simp only [lift, Ultrafilter.map_map, comp_def, Ultrafilter.coe_map, Filter.map_const,
+      Ultrafilter.coe_pure]
 
 private theorem lift_inj : Injective (fun x : L ↦ lift x.1 x.2) := by
   rintro ⟨n, r⟩ ⟨m, s⟩ h
@@ -502,7 +507,8 @@ private theorem mean_bound {n : ℕ} (v : J n → ℝ) (M : ℝ) (hv : ∀ j, |v
   unfold mean
   rw [abs_div, abs_of_pos (show (0 : ℝ) < n + 1 by positivity), div_le_iff₀ (by positivity)]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  simpa [J, mul_comm] using (Finset.sum_le_sum (s := Finset.univ) fun j _ ↦ hv j)
+  simpa only [J, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add,
+      Nat.cast_one, mul_comm] using (Finset.sum_le_sum (s := Finset.univ) fun j _ ↦ hv j)
 
 private theorem mean_near {n : ℕ} {v : J n → ℝ} {a M ε : ℝ} {S : Set D}
     (hε : 0 < ε) (hM : ∀ j, |v j| ≤ M) (ha : |a| ≤ M)
@@ -510,14 +516,16 @@ private theorem mean_near {n : ℕ} {v : J n → ℝ} {a M ε : ℝ} {S : Set D}
     (hsmall : 2 * M * density S n < ε / 2) : |mean v - a| < ε := by
   have hn : 0 < (n + 1 : ℝ) := by positivity
   have h : mean v - a = (∑ j, (v j - a)) / (n + 1 : ℝ) := by
-    simp [mean, Finset.sum_sub_distrib, J, sub_div, mul_div_cancel_left₀ _ hn.ne']
+    simp only [mean, J, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul, Nat.cast_add, Nat.cast_one, sub_div,
+        mul_div_cancel_left₀ _ hn.ne']
   rw [h, abs_div, abs_of_pos hn, div_lt_iff₀ hn]
   refine (Finset.abs_sum_le_sum_abs _ _).trans_lt ?_
   have hsum : ∀ j, |v j - a| ≤ ε / 2 + 2 * M * (if j ∈ sec S n then 1 else 0) := by
     intro j
     split
     · exact (abs_sub _ _).trans (by linarith [hM j])
-    · next hj => simpa using (hclose j hj).le
+    · next hj => simpa only [mul_zero, add_zero] using (hclose j hj).le
   refine (Finset.sum_le_sum (fun j _ ↦ hsum j)).trans_lt ?_
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_boole]
   simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, J, Fintype.card_fin,
@@ -535,13 +543,13 @@ private theorem ext_add (f g : Z → ℝ) (w : W) :
     extFn (fun z ↦ f z + g z) w = extFn f w + extFn g w := by
   rcases w with z | ⟨n, r⟩
   · rfl
-  · simp [extFn, mean, Finset.sum_add_distrib, add_div]
+  · simp only [extFn, mean, Finset.sum_add_distrib, add_div]
 
 private theorem ext_mul (c : ℝ) (f : Z → ℝ) (w : W) :
     extFn (fun z ↦ c * f z) w = c * extFn f w := by
   rcases w with z | ⟨n, r⟩
   · rfl
-  · simp [extFn, mean, ← Finset.mul_sum, mul_div_assoc]
+  · simp only [extFn, mean, ← Finset.mul_sum, mul_div_assoc]
 
 private theorem ext_bound (f : Z → ℝ) (M : ℝ) (hf : ∀ z, |f z| ≤ M) (w : W) :
     |extFn f w| ≤ M := by
@@ -592,7 +600,8 @@ private theorem sample_control (f : Z → ℝ) (hf : Continuous f) (q : Q)
   have hnot : (⟨n, j⟩ : D) ∉ i.val := by
     intro hm
     exact hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _, mem_iUnion₂_of_mem hi hm⟩)
-  have he : (sample n r j).val.2 i = zero i := by simp [sample, profile, zero, hnot]
+  have he : (sample n r j).val.2 i = zero i := by simp only [sample, profile, Ultrafilter.mem_pure,
+      hnot, decide_false, zero]
   rw [he]
   exact mem_of_mem_nhds (ht i)
 
@@ -605,7 +614,7 @@ private theorem at_center (f : Z → ℝ) (hf : Continuous f) (q : Q)
   obtain ⟨M, hM⟩ := hcompact.bddAbove
   have hb (z : Z) : |f z| ≤ M := hM (mem_image_of_mem _ (mem_univ z))
   have ht : Tendsto (fun n ↦ 2 * M * density S n) atTop (𝓝 0) := by
-    simpa using Tendsto.const_mul (2 * M) hS
+    simpa only [mul_zero] using Tendsto.const_mul (2 * M) hS
   let A := {b : B | 2 * M * density S b.1 < ε / 2}
   have ha : A ∈ q := hh.eventually (ht.eventually (gt_mem_nhds (by positivity)))
   filter_upwards [hV, (ultrafilter_isOpen_basic A).mem_nhds ha] with p hp hpa n r he
@@ -653,7 +662,7 @@ private theorem graph_center (m : ℕ → ℕ) (p : R) (hp : (p : Filter ℕ) �
   let q := p.map u
   have hq : high q := by
     change map Prod.fst (q : Filter B) ≤ atTop
-    simp [q, Ultrafilter.coe_map, u, Function.comp_def, hp]
+    simp only [Ultrafilter.coe_map, map_map, comp_def, map_id', hp, q, u]
   have ht : thin (range u) := by
     intro n
     apply (finite_singleton (m n)).subset
@@ -673,7 +682,8 @@ private theorem vanish (h : W → ℝ) (hc : Continuous h) (hz : ∀ z, h (old z
   rw [coclosed_iff]
   by_contra hn
   have hf : ∃ᶠ n in atTop, ∃ r : R, ε ≤ |h (extra (n, r))| := by
-    simpa [Real.dist_eq, Function.comp_def] using not_eventually.mp hn
+    simpa only [comp_apply, dist_zero_right, Real.norm_eq_abs, not_forall,
+        not_lt] using not_eventually.mp hn
   have hp : ∃ᶠ n in atTop, ∃ t : ℕ, ε/2 < |h (extra (n, pure t))| := by
     refine hf.mono ?_
     rintro n ⟨r, hr⟩
@@ -707,7 +717,8 @@ private theorem lift_zero (h : L → ℝ) (hc : Continuous h)
     let T := ⋃ i ∈ Finset.range N, fiber i
     have hclosed : IsClosed T :=
       isClosed_biUnion_finset fun i _ ↦ (fiber_compact i).isClosed
-    have hz : old z ∉ T := by simp [T, fiber]
+    have hz : old z ∉ T := by simp only [Finset.mem_range, fiber, mem_iUnion, mem_range,
+        reduceCtorEq, exists_const, exists_false, not_false_eq_true, T]
     filter_upwards [hclosed.isOpen_compl.mem_nhds hz] with w hw x he
     subst w
     have hl : N ≤ x.1 := by

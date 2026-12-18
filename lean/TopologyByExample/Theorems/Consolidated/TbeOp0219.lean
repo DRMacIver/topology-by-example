@@ -79,7 +79,8 @@ theorem IsClosedDiscrete.isClosed_and_isDiscrete {D : Set X} (h : IsClosedDiscre
   exact (hod.subset ⟨hyo, hyD, hyx⟩ :)
 
 theorem isClosedDiscrete_empty : IsClosedDiscrete (∅ : Set X) := by
-  intro x; simp
+  intro x; simp only [mem_empty_iff_false, not_false_eq_true, sdiff_singleton_eq_self,
+      isClosed_empty, IsClosed.closure_eq]
 
 theorem IsClosedDiscrete.mono {D E : Set X} (h : IsClosedDiscrete D) (hED : E ⊆ D) :
     IsClosedDiscrete E :=
@@ -94,7 +95,8 @@ theorem IsClosedDiscrete.union {D E : Set X} (hD : IsClosedDiscrete D)
 theorem isClosedDiscrete_singleton [T1Space X] (r : X) : IsClosedDiscrete ({r} : Set X) := by
   intro x hx
   by_cases hrx : r = x
-  · subst hrx; simp at hx
+  · subst hrx; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty, Finite.isClosed,
+      IsClosed.closure_eq, mem_empty_iff_false] at hx
   · have : ({r} : Set X) \ {x} = {r} := by
       ext y; simp only [Set.mem_sdiff, mem_singleton_iff]; constructor
       · exact fun h => h.1
@@ -162,12 +164,13 @@ theorem IsBroom.closure [∀ i, TopologicalSpace (X i)] [∀ i, T1Space (X i)] {
     {P : Set (∀ i, X i)}
     (h : IsBroom S P) : IsBroom S (_root_.closure P) := by
   rcases P.eq_empty_or_nonempty with rfl | ⟨p₀, hp₀⟩
-  · simp [IsBroom]
+  · simp only [IsBroom, finite_empty, Finite.isClosed, IsClosed.closure_eq, mem_empty_iff_false,
+      IsEmpty.forall_iff, implies_true]
   have hsub : _root_.closure P ⊆ {q | ∀ i ∈ S, q i = p₀ i} := by
     apply closure_minimal
     · exact fun q hq i hi => h q hq p₀ hp₀ i hi
     · have : {q : ∀ i, X i | ∀ i ∈ S, q i = p₀ i} = ⋂ i ∈ S, (fun q => q i) ⁻¹' {p₀ i} := by
-        ext q; simp
+        ext q; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
       rw [this]
       exact isClosed_biInter fun i _ => isClosed_singleton.preimage (continuous_apply i)
   intro p hp q hq i hi
@@ -277,7 +280,7 @@ theorem reverse_induction [∀ i, T1Space (X i)]
     rw [hbroom M q hq (p M) (hp M) i (lt_of_lt_of_le hi (hkn M)), hagree M i]
     exact lt_of_lt_of_le hi (hkn M)
   refine (s M).not_correct ⟨{r}, singleton_subset_iff.2 (hrP M), isClosedDiscrete_singleton r, ?_⟩
-  simpa using hcov
+  simpa only [mem_singleton_iff, iUnion_iUnion_eq_left] using hcov
 
 end ReverseInduction
 
@@ -348,7 +351,7 @@ theorem exists_side_lt {c : ℝₗ} (hc : 0 < c) : ∃ n, side n < c :=
 theorem isOpen_setOf_forall_finset (A : Finset ℕ) {p : ℕ → ℝₗ → Prop}
     (h : ∀ i, IsOpen {a | p i a}) : IsOpen {y : SPow | ∀ i ∈ A, p i (y i)} := by
   have : {y : SPow | ∀ i ∈ A, p i (y i)} = ⋂ i ∈ A, (fun y : SPow => y i) ⁻¹' {a | p i a} := by
-    ext y; simp
+    ext y; simp only [mem_ofPred_eq, preimage_ofPred_eq, mem_iInter]
   rw [this]
   exact isOpen_biInter_finset fun i _ => (h i).preimage (continuous_apply i)
 
@@ -362,7 +365,7 @@ theorem mem_box_self (q : SPow) (M : ℕ) : q ∈ box q M :=
 
 theorem isOpen_box (q : SPow) (M : ℕ) : IsOpen (box q M) := by
   have : box q M = {y : SPow | ∀ i ∈ Finset.range M, y i ∈ Ico (q i) (q i + side M)} := by
-    ext y; simp [box]
+    ext y; simp only [box, mem_ofPred_eq, Finset.mem_range, mem_Ico]
   rw [this]
   exact isOpen_setOf_forall_finset _ fun i => isOpen_Ico _ _
 
@@ -448,7 +451,8 @@ theorem Rel.trans {B C : Finset ℕ} {x y z : SPow} (h : Rel A B x y) (h' : Rel 
     · exact lt_of_le_of_lt (h.le i hi) ((h' i hi).2 hC)
 
 theorem rel_empty_iff {x y : SPow} : Rel A ∅ x y ↔ Lt A x y := by
-  simp [Rel, Lt]
+  simp only [Rel, Finset.notMem_empty, IsEmpty.forall_iff, not_false_eq_true, forall_const,
+      true_and, Lt]
 
 /-- `Le` refines to `Rel` with `B` the set of coordinates of equality. -/
 theorem Le.rel {x y : SPow} (h : Le A x y) :
@@ -479,8 +483,9 @@ theorem below_mem_nhds {B : Finset ℕ} {r p : SPow} (hp : Rel A B r p) :
   refine (isOpen_setOf_forall_finset A (p := fun i a => i ∉ B → a < p i) fun i => ?_).mem_nhds
     fun i hi hiB => (hp i hi).2 hiB
   by_cases hiB : i ∈ B
-  · simp [hiB]
-  · have : {a : ℝₗ | i ∉ B → a < p i} = Iio (p i) := by ext a; simp [hiB]
+  · simp only [hiB, not_true_eq_false, IsEmpty.forall_iff, ofPred_true, isOpen_univ]
+  · have : {a : ℝₗ | i ∉ B → a < p i} = Iio (p i) := by ext a; simp only [hiB, not_false_eq_true,
+      forall_const, mem_ofPred_eq, mem_Iio]
     rw [this]; exact isOpen_Iio
 
 /-- If `r` is in the closure of every tail `⋃ β > β₀, S β`, then for one `B ⊆ A` it is in the
@@ -624,7 +629,7 @@ def Z : Set SPow := {p | ∀ i ∈ K.A, K.f i ≤ p i ∧ p i < K.f i + side K.m
 
 theorem isClopen_Z : IsClopen K.Z := by
   have : K.Z = ⋂ i ∈ K.A, (fun y : SPow => y i) ⁻¹' Ico (K.f i) (K.f i + side K.m) := by
-    ext y; simp [Z]
+    ext y; simp only [Z, mem_ofPred_eq, mem_iInter, mem_preimage, mem_Ico]
   rw [this]
   refine ⟨isClosed_biInter fun i _ => (isClopen_Ico _ _).isClosed.preimage (continuous_apply i),
     isOpen_biInter_finset fun i _ => (isOpen_Ico _ _).preimage (continuous_apply i)⟩
@@ -647,7 +652,7 @@ variable {K}
 
 theorem isOpen_crown (T : Set SPow) : IsOpen (K.crown T) := by
   have : K.crown T = K.Z ∩ ⋃ t ∈ T, {y | Lt K.A t y} := by
-    ext y; simp [crown]
+    ext y; simp only [crown, mem_ofPred_eq, mem_inter_iff, mem_iUnion, exists_prop]
   rw [this]
   exact K.isOpen_Z.inter (isOpen_biUnion fun t _ => isOpen_lt_left t)
 
@@ -751,7 +756,7 @@ theorem Sat.closure {C : Set SPow} (hC : K.Sat C) : K.Sat (closure C) := by
   obtain ⟨M, hM⟩ := exists_box_subset hs
   obtain ⟨c, hcb, hcC⟩ := hy _ (box_mem_nhds y M)
   let c' : SPow := fun i => if i ∈ K.A then c i else y' i
-  have hc' : c' ∈ C := hC c hcC c' fun i hi => by simp [c', hi]
+  have hc' : c' ∈ C := hC c hcC c' fun i hi => by simp only [hi, ↓reduceIte, c']
   refine ⟨c', hM fun i hi => ?_, hc'⟩
   by_cases hiA : i ∈ K.A
   · simp only [c', hiA, ite_true]; rw [← he i hiA]; exact hcb i hi
@@ -822,7 +827,7 @@ theorem exists_countable_lt_cover (A : Finset ℕ) (Q : Set SPow) :
   have hU : ∀ p, IsOpen (U p) := by
     intro p
     have : U p = ⋂ i ∈ A, (fun z : ℕ → ℝ => z i) ⁻¹' Ioi (toReal ((p : SPow) i)) := by
-      ext z; simp [U]
+      ext z; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_Ioi, U]
     rw [this]
     exact isOpen_biInter_finset fun i _ => isOpen_Ioi.preimage (continuous_apply i)
   obtain ⟨T, hT, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable U hU
@@ -834,7 +839,8 @@ theorem exists_countable_lt_cover (A : Finset ℕ) (Q : Set SPow) :
   obtain ⟨p, hpT, hp⟩ := mem_iUnion₂.1 hz
   exact ⟨p, ⟨p, hpT, rfl⟩, fun i hi => toReal_lt_toReal.1 (hp i hi)⟩
 
-theorem rho_self (A : Finset ℕ) (x : SPow) : rho A x x = 0 := by simp [rho]
+theorem rho_self (A : Finset ℕ) (x : SPow) : rho A x x = 0 := by simp only [rho, sub_self,
+    abs_zero, Finset.sum_const_zero]
 
 namespace Cube
 
@@ -893,7 +899,7 @@ theorem exists_next {Q : Set SPow} (hQZ : Q ⊆ K.Z) (hc : Q ⊆ K.crown Q) {p :
       intro k hk k' hk' he
       exact hbad_unique (J k) k k' (hJbad k hk) (he ▸ hJbad k' hk')
     have := Finset.card_le_card_of_injOn J hmaps hinj
-    simp at this
+    simp only [Finset.card_range, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
   obtain ⟨k, -, hk⟩ := hgood
   refine ⟨v k, (v k).property, (hv_le k).trans_lt ht'p, fun j hj hle => ?_, fun s hs hsq => ?_⟩
   · by_contra hnlt; exact hk j hj ⟨hle, hnlt⟩
@@ -1080,7 +1086,7 @@ theorem mem_closure_inter_of_mem_nhds {X : Type*} [TopologicalSpace X] {Y V : Se
 
 theorem isClosed_eqOn (A : Finset ℕ) (x : SPow) : IsClosed {y : SPow | EqOn A y x} := by
   have : {y : SPow | EqOn A y x} = ⋂ i ∈ A, (fun y : SPow => y i) ⁻¹' {x i} := by
-    ext y; simp [EqOn]
+    ext y; simp only [EqOn, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
   rw [this]
   exact isClosed_biInter fun i _ => isClosed_singleton.preimage (continuous_apply i)
 
@@ -1294,7 +1300,7 @@ theorem lemma_5_4 {N : SPow → Set SPow} {P : Set SPow} (hP : IsClosed P) {l : 
     ∃ F, IsClosedDiscrete F ∧ F ⊆ closure (T ∩ K.edge T) ∧ T ∩ K.edge T ⊆ ⋃ f ∈ F, N f := by
   classical
   let nrm : Finset ℕ → SPow → SPow := fun B w i => if i ∈ B then w i else 0
-  have hnrm : ∀ B w, EqOn B (nrm B w) w := by intro B w i hi; simp [nrm, hi]
+  have hnrm : ∀ B w, EqOn B (nrm B w) w := by intro B w i hi; simp only [hi, ↓reduceIte, nrm]
   choose! H hHcd hHsub hHcov using fun B (hBA : B ⊆ K.A) (hB : B.Nonempty) w =>
     lemma_6_5 hP hIH hl hAm hTP hTb hTN hBA hB w
   let 𝓑 := K.A.powerset.filter Finset.Nonempty
@@ -1384,7 +1390,7 @@ theorem lemma_5_4 {N : SPow → Set SPow} {P : Set SPow} (hP : IsClosed P) {l : 
       have h2 := (hpC i (hBA hiB)).1 (hBsub hiB)
       simp only [nrm, hiB, ite_true] at h1 ⊢
       rw [← h1, h2]
-    · simp [nrm, hiB]
+    · simp only [hiB, ↓reduceIte, nrm]
   rw [← hnr]
   exact hpw
 
@@ -1690,7 +1696,7 @@ theorem gridCube_eq_of_mem {A : Finset ℕ} {m : ℕ} {p y : SPow} (hy : y ∈ (
       constructor
       · exact h.1
       · linarith [h.2]
-    · simp [gridIdx, hi]
+    · simp only [gridIdx, hi, ↓reduceIte]
   simp only [gridCube, hidx]
 
 end Grid

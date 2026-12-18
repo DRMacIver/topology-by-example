@@ -157,7 +157,7 @@ private theorem approximate (f : CpSpace X) (S T : Finset X) (z w : CpSpace X) (
   have hb (S z r) : IsOpen (B S z r) := isOpen_iInter_of_finite fun t =>
     isOpen_lt ((continuous_eval_const t.val).dist continuous_const) continuous_const
   have he (S z r g) : g ∈ B S z r ↔ ∀ t ∈ S, dist (g t) (z.val t) < r := by
-    simp [B]
+    simp only [mem_iInter, mem_ofPred_eq, Subtype.forall, B]
   let g : C(X, ℝ) := ⟨f.val, f.prop⟩
   obtain ⟨i, hi⟩ := (denseRange_denseSeq C(X, ℝ)).exists_mem_open ((hb S z r).inter (hb T w d))
     ⟨g, (he ..).mpr hs, (he ..).mpr ht⟩
@@ -177,19 +177,22 @@ private theorem label [DecidableEq X] [T35Space X] (H : CpSpace X → CpSpace Y)
   obtain ⟨T, d, hd, hT⟩ := tube (f := w)
     ((isOpen_lt (continuous_const (y := (b:ℝ))) hc).mem_nhds hb')
   let A := (S ∪ T).erase x
-  have hno : x ∈ (A : Set X)ᶜ := by simp [A]
+  have hno : x ∈ (A : Set X)ᶜ := by simp only [Finset.coe_erase, Finset.coe_union, mem_compl_iff,
+      Set.mem_sdiff, mem_union, SetLike.mem_coe, mem_singleton_iff, not_true_eq_false, and_false,
+      not_false_eq_true, A]
   obtain ⟨φ, hφ, hx₀, hφ₁⟩ :=
     CompletelyRegularSpace.completely_regular_isOpen x _ A.finite_toSet.isClosed.isOpen_compl hno
   let l : CpSpace X := ⟨fun t => w.val t+(1-(φ t).val)*(z.val x-w.val x),
     w.prop.add ((continuous_const.sub (continuous_subtypeVal.comp hφ)).mul continuous_const)⟩
-  have lx : l.val x = z.val x := by simp [l, hx₀]
+  have lx : l.val x = z.val x := by simp only [hx₀, Icc.coe_zero, sub_zero, one_mul,
+      add_sub_cancel, l]
   have la (t) (ht : t ∈ A) : l.val t = w.val t := by
     have hv := hφ₁ (show t ∈ ((A : Set X)ᶜ)ᶜ by simpa using ht)
-    simp [l, hv]
+    simp only [hv, Pi.one_apply, Icc.coe_one, sub_self, zero_mul, add_zero, l]
   obtain ⟨i, hi, hT'⟩ := approximate l S (T.erase x) z w r d (by
     intro t ht
     by_cases he : t = x
-    · subst t; simpa [lx] using hr
+    · subst t; simpa only [lx, dist_self] using hr
     · rw [la t (Finset.mem_erase.mpr ⟨he, Finset.mem_union_left T ht⟩)]
       exact hw t (Finset.mem_erase.mpr ⟨he, ht⟩)) (by
     intro t ht
@@ -293,7 +296,7 @@ private theorem cp_cylinder {X : Type*} [TopologicalSpace X] [Nonempty X]
   have hO : IsOpen O := isOpen_iInter_of_finite fun i => ((hW _ (e.symm i).property).1).preimage
     (continuous_apply i.succ)
   have hp : f.val ∘ p ∈ O := mem_iInter.mpr fun i => by
-    simpa [p, comp_def] using (hW _ (e.symm i).property).2
+    simpa only [comp_def, mem_preimage, Fin.cons_succ, p] using (hW _ (e.symm i).property).2
   obtain ⟨b, ⟨j, rfl⟩, hj, hbo⟩ := (hb n).exists_subset_of_mem_open hp hO
   refine ⟨n, j, p, hj, fun g hg => hs ?_⟩
   intro x hx
@@ -595,7 +598,7 @@ theorem not_isCountablyDenseHomogeneous {L M : Type*} [TopologicalSpace L] [Topo
     · obtain ⟨x, hx⟩ := hzW
       let φ : L × (ℕ → L ⊕ M) → ℕ → L ⊕ M := fun q ↦ update q.2 0 (Sum.inl q.1)
       have hφ : Continuous φ := continuous_snd.update 0 (continuous_inl.comp continuous_fst)
-      have hφz : φ (x, z) = z := by simp [φ, hx]
+      have hφz : φ (x, z) = z := by simp only [hx, update_eq_self, φ]
       obtain ⟨U₁, U₂, hU₁, hU₂, hxU₁, hzU₂, hsub⟩ :=
         isOpen_prod_iff.1 (hU.preimage hφ) x z (by rw [mem_preimage, hφz]; exact hzU)
       obtain ⟨k, hk⟩ := hB U₁ hU₁ ⟨x, hxU₁⟩
@@ -632,7 +635,7 @@ theorem not_isCountablyDenseHomogeneous {L M : Type*} [TopologicalSpace L] [Topo
     obtain ⟨j, hj⟩ := ht.exists_mem_open hV ⟨z, hzV⟩
     refine ⟨(j, n), ?_⟩
     rintro _ ⟨b, rfl⟩
-    exact hVO _ hj _ fun i hi ↦ by simp [c, hi]
+    exact hVO _ hj _ fun i hi ↦ by simp only [hi, ↓reduceIte, c]
   obtain ⟨S, hSc, hSd⟩ := exists_countable_dense (ℕ → Bool)
   let E := ⋃ p, c p '' S
   have hEc : E.Countable := countable_iUnion fun p ↦ hSc.image _
@@ -651,7 +654,7 @@ theorem not_isCountablyDenseHomogeneous {L M : Type*} [TopologicalSpace L] [Topo
       ((continuous_apply 0).comp (h.continuous.comp (hc p)))
   have hgW : ∀ b, h (c p b) 0 = Sum.inl (g b) := fun b ↦ by
     obtain ⟨x, hx⟩ := hp (mem_range_self b)
-    simp [g, ← hx]
+    simp only [← hx, Sum.elim_inl, id_eq, g]
   have := (hcount g hg).to_subtype
   obtain ⟨⟨a₀, ha₀⟩, hG⟩ := nonempty_interior_of_iUnion_of_closed
     (f := fun q : range g ↦ g ⁻¹' {q.val}) (fun q ↦ isClosed_singleton.preimage hg)
@@ -662,7 +665,7 @@ theorem not_isCountablyDenseHomogeneous {L M : Type*} [TopologicalSpace L] [Topo
     obtain ⟨n, V, -, hxV, hVG⟩ := exists_cylinder isOpen_interior hxG
     refine ⟨update x n (!x n), hVG x hxV _ fun i hi ↦ update_of_ne hi.ne _ _, fun hx ↦ ?_⟩
     have := congrFun (mem_singleton_iff.1 hx) n
-    simp at this
+    simp only [update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self] at this
   obtain ⟨y, ⟨hyG, hyx⟩, hyS⟩ :=
     hSd.inter_open_nonempty _ (isOpen_interior.sdiff isClosed_singleton) hGx
   have hgx : g x = a₀ := interior_subset hxG
@@ -749,7 +752,7 @@ theorem topTightness_le_of_kClosedClosed {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ �
   have hK : IsKClosed κ A' := by
     intro C hCA' hC
     have hc : ∀ c : C, ∃ B : Set Z, (B ⊆ A ∧ #B ≤ κ) ∧ (c : Z) ∈ closure B := fun c => by
-      simpa [hA'] using hCA' c.property
+      simpa only [hA', mem_ofPred_eq, mem_iUnion, exists_prop] using hCA' c.property
     choose B hB hcB using hc
     have hU : #(⋃ c, B c) ≤ κ := by
       refine (mk_iUnion_le B).trans ?_
@@ -762,10 +765,11 @@ theorem topTightness_le_of_kClosedClosed {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ �
     have hUA : (⋃ c, B c) ⊆ A := iUnion_subset fun c => (hB c).1
     intro z hz
     have hz' : z ∈ closure (⋃ c, B c) := by
-      simpa [closure_closure] using closure_mono hCU hz
+      simpa only [iUnion_coe_set, isClosed_closure, IsClosed.closure_eq] using closure_mono hCU hz
     exact mem_biUnion (x := ⋃ c, B c) ⟨hUA, hU⟩ hz'
   have hx' : x ∈ A' := (h A' hK).closure_subset (closure_mono hAA' hx)
-  obtain ⟨B, ⟨hBA, hB⟩, hxB⟩ := by simpa [hA'] using hx'
+  obtain ⟨B, ⟨hBA, hB⟩, hxB⟩ := by simpa only [hA', mem_ofPred_eq, mem_iUnion,
+      exists_prop] using hx'
   exact ⟨B, hBA, hB, hxB⟩
 
 /-- `κ`-closedness is preserved by preimages under continuous maps. -/
@@ -832,7 +836,7 @@ theorem kClosedClosed_pi_fin {κ : Cardinal.{u}} {X : Type u} [TopologicalSpace 
         refine Fin.cases ?_ (fun j => ?_) i
         · simp only [Fin.cons_zero]
           exact continuous_id
-        · simpa using continuous_const
+        · simpa only [Fin.cons_succ] using continuous_const
     convert isClosed_image_preimage_of_kClosedClosed hc hX hA using 1
     ext v
     constructor
@@ -958,7 +962,8 @@ theorem continuous_eval (x : X) : Continuous fun f : CpSpace X ↦ f.val x :=
 theorem isOpen_cbox (b : Finset (X × ℚ × ℚ)) : IsOpen (cbox b) := by
   have : cbox b = ⋂ t ∈ b, (fun f : CpSpace X ↦ f.val t.1) ⁻¹'
       Ioo ((t.2.1 : ℚ) : ℝ) ((t.2.2 : ℚ) : ℝ) := by
-    ext f; simp [cbox]
+    ext f; simp only [cbox, Prod.forall, Subtype.forall, mem_ofPred_eq, mem_iInter, mem_preimage,
+        mem_Ioo]
   rw [this]
   exact isOpen_biInter_finset fun t _ ↦ isOpen_Ioo.preimage (continuous_eval t.1)
 
@@ -1153,7 +1158,7 @@ theorem mem_of_cons_mem_Tl {u : P} {L : List P} (hu : u ∉ U) (h : u :: L ∈ T
     u :: L ∈ A := by
   obtain ⟨β, c, hβ, hc, he⟩ := h
   cases β with
-  | nil => simpa using he ▸ hc
+  | nil => simpa only using he ▸ hc
   | cons b β =>
     simp only [List.cons_append, List.cons.injEq] at he
     exact absurd (he.1 ▸ hβ b (by simp)) hu
@@ -1339,14 +1344,14 @@ theorem exists_not_mem_N {ℓ ℓ' : List P} (h : ℓ ≠ ℓ') : ∃ n, ℓ' �
     | cons s w =>
       refine ⟨0, ?_⟩
       rintro ⟨β, c, -, ⟨v, -, rfl⟩, he⟩
-      simp at he
+      simp only [List.nil_eq, List.append_eq_nil_iff, reduceCtorEq, and_false] at he
   | cons s' w' =>
     obtain ⟨n1, hn1, hn1'⟩ := D.eventually s'
     cases ℓ with
     | nil =>
       refine ⟨n1, fun hm => ?_⟩
       rcases mem_of_cons_mem_Tl hn1 hm with he | ⟨t, x, ht, he⟩
-      · simp at he
+      · simp only [ofPred_eq_eq_singleton, mem_singleton_iff, reduceCtorEq] at he
       · simp only [List.cons.injEq] at he
         exact hn1' (he.1 ▸ ht)
     | cons s w =>
@@ -1514,7 +1519,7 @@ theorem dev (ℓ : List P) (n : ℕ) : ∃ m, ∀ ℓ', ℓ ∈ D.N m ℓ' → D
     | nil => exact subset_rfl
     | cons s w =>
       obtain ⟨v, -, he⟩ := hc
-      simp at he
+      simp only [List.nil_eq, reduceCtorEq] at he
   | cons s w =>
     obtain ⟨k0, hk0, hk0'⟩ := D.eventually s
     obtain ⟨md, hmd⟩ := D.B_dev s n
@@ -1523,7 +1528,7 @@ theorem dev (ℓ : List P) (n : ℕ) : ∃ m, ∀ ℓ', ℓ ∈ D.N m ℓ' → D
     cases ℓ' with
     | nil =>
       rcases h' with he | ⟨t, x, ht, he⟩
-      · simp at he
+      · simp only [ofPred_eq_eq_singleton, mem_singleton_iff, reduceCtorEq] at he
       · simp only [List.cons.injEq] at he
         exact absurd (Um_le (by omega) (he.1 ▸ ht)) hk0'
     | cons s' w' =>

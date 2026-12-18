@@ -379,9 +379,10 @@ instance connectedSpace : ConnectedSpace (CofiniteChain α) := by
       intro b
       cases b
       · convert hcl.isClosed.isOpen_compl
-        ext x; simp [f]
+        ext x; simp only [mem_preimage, mem_singleton_iff, decide_eq_false_iff_not, mem_compl_iff,
+            f]
       · convert hcl.isOpen
-        ext x; simp [f]
+        ext x; simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq, f]
     have hglue : ∀ n : ℤ, f (glue n) = f (glue 0) := by
       intro n
       induction n using Int.induction_on with
@@ -633,7 +634,8 @@ theorem not_biconnectedSpace : ¬BiconnectedSpace (CofiniteChain α) := by
     have hQ_pc (m : ℕ) : IsPreconnected (Q m) := by
       induction m with
       | zero =>
-        have hstep : Q 0 = (A0 ∪ {glue 1}) ∪ R 0 := by ext x; simp [Q]
+        have hstep : Q 0 = (A0 ∪ {glue 1}) ∪ R 0 := by ext x; simp only [union_singleton,
+            nonpos_iff_eq_zero, iUnion_iUnion_eq_left, mem_union, mem_insert_iff, Q]
         rw [hstep]
         exact hA0_glue1.union (glue 1) (Or.inr rfl) (Or.inl (by simp)) (hR_pc 0)
       | succ m ih =>
@@ -834,11 +836,11 @@ private def linkArc (n : ℤ) (x y : CofiniteRealChain)
       split_ifs at htU with ht0 ht1
       · rcases hx with rfl | rfl | ⟨r, rfl⟩
         · exact (hUo.1 n htU).2
-        · simpa using (hUo.1 (n + 1) htU).1
+        · simpa only [add_sub_cancel_right] using (hUo.1 (n + 1) htU).1
         · exact hUo.2 n r htU
       · rcases hy with rfl | rfl | ⟨r, rfl⟩
         · exact (hUo.1 n htU).2
-        · simpa using (hUo.1 (n + 1) htU).1
+        · simpa only [add_sub_cancel_right] using (hUo.1 (n + 1) htU).1
         · exact hUo.2 n r htU
       · exact hUo.2 n _ htU
     by_cases hne : (f ⁻¹' U).Nonempty
@@ -858,14 +860,14 @@ private def linkArc (n : ℤ) (x y : CofiniteRealChain)
           · exact Or.inl (Or.inr ht1)
           · right
             change link n (M + (t : ℝ)) ∉ U
-            have hft : f t = link n (M + (t : ℝ)) := by simp [f, ht0, ht1]
+            have hft : f t = link n (M + (t : ℝ)) := by simp only [ht0, ↓reduceIte, ht1, f]
             exact hft ▸ ht
       exact isClosed_compl_iff.mp hcompl_fin.isClosed
     · rw [not_nonempty_iff_eq_empty.mp hne]
       exact isOpen_empty
   refine ⟨⟨⟨f, hf_cont⟩, by simp [f], by simp [f]⟩, hf_inj, fun t ht0 ht1 ↦ ?_⟩
   change f t = _
-  simp [f, ht0, ht1]
+  simp only [ht0, ↓reduceIte, ht1, f]
 
 /-- An injective arc from `glue n` to `glue (n + k)` staying inside links `[n, n + k - 1]`. -/
 private theorem exists_arc_glue_add (n : ℤ) (k : ℕ) (hk : 0 < k) :

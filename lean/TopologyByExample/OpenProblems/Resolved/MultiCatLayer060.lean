@@ -128,7 +128,7 @@ private theorem step_diff (i j : I) :
   change (if lo i < hi j then (1:ℝ) else 0) - (if lo i < lo j then 1 else 0) = _
   by_cases h : i=j
   · subst j
-    simp [(gap i).lt]
+    simp only [(gap i).lt, ↓reduceIte, lt_self_iff_false, sub_zero]
   · have hl := label_inj.ne h
     rcases lt_or_gt_of_ne hl with hh|hh <;> simp [lo, hi, hh, hh.le, hh.not_gt, hh.not_ge, h]
 
@@ -152,11 +152,11 @@ theorem double_surjection :
   rw [← Finset.sum_sub_distrib]
   simp_rw [← mul_sub, step_diff, mul_ite, mul_one, mul_zero]
   by_cases hd : d ∈ T
-  · simpa [hd] using clip_shift (y.val d)
+  · simpa only [ne_eq, Finset.sum_ite_eq', hd, ↓reduceIte] using clip_shift (y.val d)
   · have hy : y.val d = 0 := by
       by_contra h
       exact hd (y.property.mem_toFinset.mpr h)
-    simp [hd, hy, clip_zero (by norm_num : (0:ℝ) ≤ 1)]
+    simp only [ne_eq, Finset.sum_ite_eq', hd, ↓reduceIte, clip_zero (by norm_num : (0 : ℝ) ≤ 1), hy]
 
 /-- Tkachuk's perfectly normal compact example question. -/
 theorem not_perfect_countableNetwork :
@@ -293,9 +293,10 @@ private theorem avoids_batch (b : Batch n) (u : F) :
     rw [Pi.basisFun_apply, ← inv_mul_cancel₀ hn, ← smul_eq_mul, Pi.single_smul']
     exact V.smul_mem t⁻¹ (hle (ht i))
   have hdim : Module.finrank F V ≤ n := by
-    simpa [Set.finrank, V] using (finrank_range_le_card (R := F) b)
+    simpa only [Set.finrank, Fintype.card_fin] using (finrank_range_le_card (R := F) b)
   rw [he, finrank_top] at hdim
-  simp [Vec] at hdim
+  simp only [Vec, Module.finrank_fintype_fun_eq_card, Fintype.card_fin, add_le_iff_nonpos_right,
+      nonpos_iff_eq_zero, one_ne_zero] at hdim
 
 /-- Split each coordinate uniquely into its old and new contributions. -/
 private theorem avoids_sup (A B : AddSubgroup (Vec n)) (ha : Avoids A) (hb : Avoids B)
@@ -376,7 +377,8 @@ private theorem exists_vectors (n : ℕ) (hn : 0 < n) :
           rw [← AddSubgroup.closure_union, union_comm]
           congr 1
           ext
-          simp
+          simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left, mem_union, mem_iUnion,
+              exists_prop]
         rw [he]
         obtain ⟨L, hr, hl, hc⟩ := hu i
         apply avoids_sup _ _ ih (avoids_batch (b i) (r i)) L _ hr
@@ -416,7 +418,7 @@ private theorem project_exists :
       ∀ x : ℝ → F, (support x).Countable → f x = 0 := by
   let P : Submodule F (ℝ → F) := {
     carrier := {x | (support x).Countable}
-    zero_mem' := by simp
+    zero_mem' := by simp only [mem_ofPred_eq, support_zero, countable_empty]
     add_mem' := fun {x y} hx hy ↦ (Set.Countable.union hx hy).mono (support_add x y)
     smul_mem' := by
       intro a x hx
@@ -426,7 +428,8 @@ private theorem project_exists :
       rw [Pi.smul_apply, show x i = 0 from h, smul_zero] }
   have h1 : (1 : ℝ → F) ∉ P := by
     change ¬ (support (1 : ℝ → F)).Countable
-    simpa [support] using (not_countable_univ (α := ℝ))
+    simpa only [support, Pi.one_apply, ne_eq, one_ne_zero, not_false_eq_true,
+        ofPred_true] using (not_countable_univ (α := ℝ))
   obtain ⟨f, hf, hp⟩ := Submodule.exists_le_ker_of_notMem h1
   refine ⟨(f 1)⁻¹ • f, ?_, ?_⟩
   · exact inv_mul_cancel₀ hf
@@ -557,18 +560,19 @@ private theorem total_power (f : (ℝ → F) →ₗ[F] F) (V : AddSubgroup (Vec 
 
 private noncomputable def diag (n : ℕ) : A →* (Fin (n + 1) → K n) where
   toFun x i p := if p.2 = i then x else 1
-  map_one' := by funext i p; simp
+  map_one' := by funext i p; simp only [ite_self, Pi.one_apply]
   map_mul' := by intro x y; funext i p; simp; split <;> simp
 
 private theorem diag_eval (f : (ℝ → F) →ₗ[F] F) (hf : f 1 = 1) (a : A) (i : Fin (n + 1)) :
     ev f (diag n a i) = Pi.single i (a.toAdd : F) := by
   funext j
   have hc (c : F) : f (fun _ ↦ c) = c := by
-    have he : (fun _ : ℝ ↦ c) = c • (1 : ℝ → F) := by ext; simp
+    have he : (fun _ : ℝ ↦ c) = c • (1 : ℝ → F) := by ext; simp only [Pi.smul_apply, Pi.one_apply,
+        smul_eq_mul, mul_one]
     rw [he, map_smul, hf, smul_eq_mul, mul_one]
   rw [Pi.single_apply]
   by_cases h : j = i
-  · simp [diag, ev, h, hc]
+  · simp only [ev, diag, h, MonoidHom.coe_mk, OneHom.coe_mk, ↓reduceIte, hc]
   · simp only [ev, diag, MonoidHom.coe_mk, OneHom.coe_mk, h, ↓reduceIte, toAdd_one,
       PadicInt.coe_zero]
     exact hc 0
@@ -583,8 +587,10 @@ private theorem nonminimal {D : Type} [Group D] [TopologicalSpace D]
   have hc' : Continuous (diag n) := by
     refine continuous_pi fun i ↦ continuous_pi fun p ↦ ?_
     by_cases h : p.2 = i
-    · simpa [diag, h, Function.id_def] using (continuous_id : Continuous (id : A → A))
-    · simpa [diag, h] using (continuous_const : Continuous (fun _ : A ↦ (1 : A)))
+    · simpa only [diag, MonoidHom.coe_mk, OneHom.coe_mk, h, ↓reduceIte,
+        Function.id_def] using (continuous_id : Continuous (id : A → A))
+    · simpa only [diag, MonoidHom.coe_mk, OneHom.coe_mk, h,
+        ↓reduceIte] using (continuous_const : Continuous (fun _ : A ↦ (1 : A)))
   have hN : IsClosed ((diag n).range : Set (Fin (n + 1) → K n)) := (isCompact_range hc').isClosed
   have hn : (diag n).range ≠ ⊥ := by
     obtain ⟨a, ha⟩ := exists_ne (1 : A)
@@ -792,7 +798,7 @@ public theorem exists_isClosedEmbedding_onePoint_nat {X : Type*} [TopologicalSpa
     exact hF _
   have hbound (n : ℕ) : dist (s n) a ≤ dist y₀ a / 2 ^ n := by
     induction n with
-    | zero => simp [s]
+    | zero => simp only [ne_eq, iterate_zero, id_eq, pow_zero, div_one, Std.le_refl, s]
     | succ n ih =>
       rw [pow_succ, ← div_div]
       exact (hsucc n).le.trans (div_le_div_of_nonneg_right ih zero_le_two)

@@ -224,7 +224,8 @@ theorem ccc_pi_I (κ : Type) :
     exact (hSd s₁.property s₂.property (Subtype.coe_ne_coe.2 hsne)).mono (hfSub s₁) (hfSub s₂)
   have hrange_cnt : (range f).Countable := by
     have hcov : range f = ⋃ k : ℕ, {F ∈ range f | F.card = k} := by
-      ext F; simp
+      ext F; simp only [mem_range, Subtype.exists, mem_iUnion, mem_ofPred_eq, exists_and_left,
+          ↓existsAndEq, and_true]
     rw [hcov]
     refine countable_iUnion fun k ↦ hcyl_ind k {F ∈ range f | F.card = k} ?_ ?_
     · rintro _ ⟨⟨s, rfl⟩, hcard⟩; exact ⟨hcard, hfFunc s⟩
@@ -260,7 +261,8 @@ private theorem ccc_pow_BigA (n : ℕ) :
   intro S hSo hSd
   let g : S → Set (κ → I) := fun s ↦ e.symm ⁻¹' s.val
   have hg_inj : Function.Injective g := fun s₁ s₂ heq ↦ Subtype.ext <| by
-    ext x; have := Set.ext_iff.1 heq (e x); simpa [g] using this
+    ext x; have := Set.ext_iff.1 heq (e x); simpa only [mem_preimage, Homeomorph.symm_apply_apply,
+        g] using this
   have hrc := ccc_pi_I κ (range g)
     (by
       rintro _ ⟨s, rfl⟩
@@ -292,13 +294,13 @@ theorem continuous_bcut (P : Set OmegaOne) : Continuous (bcut P) := by
   · simpa [hi, Function.comp_def] using
       (continuous_apply i (A := fun _ : OmegaOne ↦ BigBlock)).comp
         (continuous_snd (X := BigBlock))
-  · simp [hi, continuous_const]
+  · simp only [hi, ↓reduceIte, continuous_const]
 
 theorem bcut_bcut (h : Q ⊆ P) (x : BigA) : bcut Q (bcut P x) = bcut Q x := by
   refine Prod.ext rfl (funext fun i ↦ ?_)
   by_cases hi : i ∈ Q
-  · simp [bcut, hi, h hi]
-  · simp [bcut, hi]
+  · simp only [bcut, hi, ↓reduceIte, h hi]
+  · simp only [bcut, hi, ↓reduceIte]
 
 /-- The compact prefix determined by `f` on `P`. -/
 def BK (f : BigRule) (P : Set OmegaOne) : Set BigA :=
@@ -370,9 +372,9 @@ private theorem bseparate (p q : BK f P)
   funext i
   by_cases hi : i ∈ P
   · have he := congrArg (fun p : BK f (Iic i) ↦ p.val.2 i) (e ⟨i, hi⟩)
-    simpa [brestrict, bcut] using he
+    simpa only [brestrict, bcut, mem_Iic, ContinuousMap.coe_mk, Std.le_refl, ↓reduceIte] using he
   · rw [← bfixed f p, ← bfixed f q]
-    simp [bcut, hi]
+    simp only [bcut, hi, ↓reduceIte]
 
 private theorem bdistinguish {U V : Set (BK f P)} (hu : IsCompact U) (hv : IsCompact V)
     (hd : Disjoint U V) :
@@ -486,19 +488,19 @@ private theorem bappend_rich {X : Type} [TopologicalSpace X] (g : BigA → X)
   have hc : Continuous replace := by
     refine continuous_fst.prodMk (continuous_pi fun j ↦ ?_)
     by_cases e : j = i
-    · subst j; simp [continuous_const]
+    · subst j; simp only [update_self, continuous_const]
     · simpa [Function.update_of_ne e, Function.comp_def] using
         (continuous_apply j (A := fun _ : OmegaOne ↦ BigBlock)).comp
           (continuous_snd (X := BigBlock))
-  have eq : replace q = p := by simp [replace, q]
+  have eq : replace q = p := by simp only [update_idem, update_eq_self, Prod.mk.eta, replace, q]
   have he (z : BigA) : g (replace z) = g z := by
     rw [← ind (replace z), ← ind z]
     congr 1
     refine Prod.ext rfl (funext fun j ↦ ?_)
     by_cases e : j = i
-    · subst j; simp [bcut]
-    · simp [bcut, replace, e]
-  have ht : q.2 i = t := by simp [q]
+    · subst j; simp only [bcut, mem_Iio, lt_self_iff_false, ↓reduceIte]
+    · simp only [bcut, mem_Iio, ne_eq, e, not_false_eq_true, update_of_ne, replace]
+  have ht : q.2 i = t := by simp only [update_self, q]
   refine ⟨q, mem_interior_iff_mem_nhds.mpr ?_⟩
   have hm := (hc.tendsto q) (isOpen_interior.mem_nhds (eq.symm ▸ hp :
     replace q ∈ interior (g ⁻¹' interior V)))
@@ -588,9 +590,9 @@ private theorem brecursion :
   by_cases e : j < i
   · have h : f j (bcut (Iio i) x) = f j x := by
       rw [he, he j x, bcut_bcut (Iio_subset_Iio e.le)]
-      simp [bcut, e]
-    simpa [bprior, bparam, bcut, e] using h
-  · simp [bprior, bparam, bcut, e]
+      simp only [bcut, mem_Iio, e, ↓reduceIte]
+    simpa only [bprior, bparam, bcut, mem_Iio, e, ↓reduceIte] using h
+  · simp only [bprior, bparam, bcut, mem_Iio, e, ↓reduceIte]
 
 /-- At stage `i`, every converging sequence is eventually fixed on all previous blocks. -/
 def BStops (i : OmegaOne) : Prop :=
@@ -647,19 +649,20 @@ private theorem bsuccessor (i : OmegaOne) (h : BGood f (Iio i))
     rw [hold, hu']
     refine Prod.ext rfl (funext fun j ↦ ?_)
     rcases lt_trichotomy j i with hj | rfl | hj
-    · simp [Function.update_of_ne hj.ne, bparam, bcut, hj, hj.le]
-    · simp [bparam, bcut]
-    · simp [Function.update_of_ne hj.ne', bparam, bcut, hj.not_ge, hj.not_gt]
+    · simp only [bparam, bcut, mem_Iio, Function.update_of_ne hj.ne, hj, ↓reduceIte, mem_Iic, hj.le]
+    · simp only [bparam, bcut, mem_Iio, update_self, mem_Iic, Std.le_refl, ↓reduceIte]
+    · simp only [bparam, bcut, mem_Iio, Function.update_of_ne hj.ne', hj.not_gt, ↓reduceIte,
+        mem_Iic, hj.not_ge]
   obtain ⟨H, hH, hd⟩ := brealise f hc hi hu he
   have key (y : Y) : bcut (Iio i) (H y).val = (old y).val := by
     rw [hH]
     conv_rhs => rw [← bfixed f (old y)]
     refine Prod.ext rfl (funext fun j ↦ ?_)
     by_cases hj : j = i
-    · subst j; simp [bcut]
-    · simp [bcut, e, hj]
+    · subst j; simp only [bcut, mem_Iio, lt_self_iff_false, ↓reduceIte]
+    · simp only [bcut, mem_Iio, ne_eq, hj, not_false_eq_true, update_of_ne, e]
   have key' (p : BK f (Iic i)) : bcut (Iio i) p.val = (old (H.symm p)).val := by
-    simpa using key (H.symm p)
+    simpa only [Homeomorph.apply_symm_apply] using key (H.symm p)
   refine ⟨⟨H.surjective.connectedSpace H.continuous, H.symm.isOpenEmbedding.locallyConnectedSpace,
     ?_, hd⟩, ?_, ?_⟩
   · intro j hj x
@@ -779,14 +782,14 @@ theorem ccc_pow (n : ℕ) :
     have hOo : IsOpen O := by
       have : O = ⋂ k : Fin n, (fun x : Fin n → BigA ↦ x k) ⁻¹'
           interior (bparam rules univ ⁻¹' (if k ∈ J then W k else univ)) := by
-        ext x; simp [O]
+        ext x; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, O]
       rw [this]
       exact isOpen_iInter_of_finite fun k ↦ isOpen_interior.preimage (continuous_apply k)
     exact Filter.mem_of_superset (hOo.mem_nhds hp) fun x hx ↦ hJW fun k hk ↦ by
       have hxk : x k ∈ bparam rules univ ⁻¹' (if k ∈ J then W k else univ) :=
         interior_subset (hx k)
       have hkJ : k ∈ J := Finset.mem_coe.1 hk
-      simpa [hkJ, g] using hxk
+      simpa only [hkJ, ↓reduceIte, mem_preimage, g] using hxk
   let h : S → Set (Fin n → BigA) := fun s ↦ interior (g ⁻¹' s.val)
   have hh_open : ∀ u ∈ range h, IsOpen u ∧ u.Nonempty := by
     rintro _ ⟨s, rfl⟩
@@ -821,7 +824,8 @@ theorem ccc :
   let e : (Fin 1 → Space) ≃ₜ Space := Homeomorph.funUnique (Fin 1) Space
   let g : S → Set (Fin 1 → Space) := fun s ↦ e ⁻¹' s.val
   have hg_inj : Function.Injective g := fun s₁ s₂ heq ↦ Subtype.ext <| by
-    ext x; have := Set.ext_iff.1 heq (e.symm x); simpa [g] using this
+    ext x; have := Set.ext_iff.1 heq (e.symm x); simpa only [mem_preimage,
+        Homeomorph.apply_symm_apply, g] using this
   have hrc := ccc_pow 1 (range g)
     (by
       rintro _ ⟨s, rfl⟩
@@ -851,7 +855,7 @@ private theorem separate_seq (u : ℕ → Space) :
   have h1 := congrArg (fun x : BigA ↦ x.1) h
   refine Subtype.ext (Prod.ext h1 (hj (n, m) ?_))
   have hl : j (n, m) < i := lt_of_le_of_lt (hk (mem_range_self _)) hi
-  simpa [bcut, hl] using congrArg (fun p : BigA ↦ p.2 (j (n, m))) h
+  simpa only [bcut, mem_Iio, hl, ↓reduceIte] using congrArg (fun p : BigA ↦ p.2 (j (n, m))) h
 
 private def bproject (i : OmegaOne) : C(Space, BK rules (Iic i)) :=
   brestrict rules (subset_univ _)

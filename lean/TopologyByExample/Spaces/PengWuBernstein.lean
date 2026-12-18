@@ -94,7 +94,7 @@ private theorem isOpen_box (l : BoxCode) : IsOpen (box l) := by
   have heq : box l = ⋂ p ∈ l.toFinset,
       {x : PengWuVec.Meagre | (p.2.1 : ℝ) < embed x p.1 ∧ embed x p.1 < (p.2.2 : ℝ)} := by
     ext x
-    simp [box]
+    simp only [box, mem_iInter, mem_ofPred_eq, Prod.forall, Sum.forall, List.mem_toFinset]
   rw [heq]
   refine isOpen_biInter_finset fun p _ ↦ ?_
   have hc : Continuous (fun x : PengWuVec.Meagre ↦ embed x p.1) :=
@@ -221,7 +221,7 @@ theorem mk_bigClosed_prod_omega_eq : #(BigClosed × OmegaOne) = 𝔠 := by
       refine (isCompact_range ?_).isClosed
       exact continuous_const.prodMk ((continuous_pi fun n ↦ by
         by_cases hn : n = 0
-        · simpa [hn] using continuous_const
+        · simpa only [hn, ↓reduceIte] using continuous_const
         · simpa [hn] using continuous_subtypeVal).prodMk continuous_const)
     have hslice_card (r : ℝ) : #(slice r) = 𝔠 := by
       apply le_antisymm ((mk_set_le (slice r)).trans PengWuVec.meagre_card_eq.le)
@@ -231,7 +231,7 @@ theorem mk_bigClosed_prod_omega_eq : #(BigClosed × OmegaOne) = 𝔠 := by
         (⟨(0, fun n ↦ if n = 0 then r else (t : ℝ), 0), mem_range_self t⟩ : slice r)) ?_
       intro s t heq
       have h1 := congrFun (congrArg (fun z : PengWuVec.Meagre ↦ z.2.1) (congrArg Subtype.val heq)) 1
-      simpa using Subtype.ext h1
+      simpa only using Subtype.ext h1
     let emb : ℝ → BigClosed × Ω := fun r ↦ (⟨slice r, hslice_closed r, hslice_card r⟩, ⊥)
     have hinj : Function.Injective emb := by
       intro r₁ r₂ heq
@@ -240,7 +240,8 @@ theorem mk_bigClosed_prod_omega_eq : #(BigClosed × OmegaOne) = 𝔠 := by
           (0 : PengWuVec.FinSupp)) ∈ slice r₂ :=
         hset ▸ ⟨0, rfl⟩
       obtain ⟨t, ht⟩ := hmem
-      simpa using (congrFun (congrArg (fun z : PengWuVec.Meagre ↦ z.2.1) ht) 0).symm
+      simpa only [
+          ↓reduceIte] using (congrFun (congrArg (fun z : PengWuVec.Meagre ↦ z.2.1) ht) 0).symm
     simpa only [mk_real] using mk_le_of_injective hinj
 
 /-- Bijection between `BernsteinRecursion.Index` and `BigClosed × OmegaOne`. -/
@@ -309,13 +310,13 @@ private theorem card_closed_interval_sub {U : Set PengWuVec.Meagre} (hU : IsOpen
         rcases List.mem_cons.mp hp with rfl | hpt
         · exact le_max_left _ _
         · exact (ih hpt).trans (le_max_right _ _)
-    simp [heq] at hle
+    simp only [heq, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at hle
   let γ : unitInterval → PengWuVec.Meagre := fun t ↦
     (x.1, fun n ↦ if n = N then (t : ℝ) else x.2.1 n, x.2.2)
   have hγc : Continuous γ :=
     continuous_const.prodMk ((continuous_pi fun n ↦ by
       by_cases hn : n = N
-      · simpa [hn] using continuous_subtypeVal
+      · simpa only [hn, ↓reduceIte] using continuous_subtypeVal
       · simpa [hn] using continuous_const).prodMk continuous_const)
   have hγsub : range γ ⊆ U := by
     rintro _ ⟨t, rfl⟩
@@ -329,7 +330,7 @@ private theorem card_closed_interval_sub {U : Set PengWuVec.Meagre} (hU : IsOpen
         cases r with
         | inl n =>
           have hn : n ≠ N := fun h ↦ hN p hp (hc.trans (by rw [h]))
-          simp [embed, γ, hn]
+          simp only [embed, hn, ↓reduceIte, γ]
         | inr n => rfl
     rw [hval]
     exact hxl p hp
@@ -427,7 +428,7 @@ theorem not_firstCountable : ¬FirstCountableTopology Space := by
     intro y
     let h := Homeomorph.addRight (y - x.val)
     have hmap : Filter.map h (𝓝 x.val) = 𝓝 y := by
-      have : h x.val = y := by simp [h]
+      have : h x.val = y := by simp only [Homeomorph.coe_addRight, add_sub_cancel, h]
       rw [← this, h.map_nhds_eq]
     rw [← hmap]
     infer_instance
@@ -469,7 +470,7 @@ theorem isMeagre : IsMeagre (univ : Set Space) := by
   refine isMeagre_iUnion fun N ↦ ?_
   have hcl : IsClosed (C N) := by
     have heq : C N = ⋂ (n : ℕ) (_ : n ≥ N), {x : Space | x.val.2.2.val n = 0} := by
-      ext x; simp [C]
+      ext x; simp only [ge_iff_le, mem_ofPred_eq, mem_iInter, C]
     rw [heq]
     exact isClosed_iInter fun n ↦ isClosed_iInter fun _ ↦
       isClosed_eq ((continuous_apply n).comp (continuous_subtypeVal.comp
@@ -492,7 +493,7 @@ theorem isMeagre : IsMeagre (univ : Set Space) := by
         rcases List.mem_cons.mp hp with rfl | hpt
         · exact le_max_left _ _
         · exact (ih hpt).trans (le_max_right _ _)
-    simp [heq] at hle
+    simp only [heq, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at hle
   let g : ℕ → ℝ := fun n ↦ if n = m then 1 else x.val.2.2.val n
   have hgmem : g ∈ PengWuVec.finSupp := by
     obtain ⟨K, hK⟩ := x.val.2.2.property
@@ -517,7 +518,7 @@ theorem isMeagre : IsMeagre (univ : Set Space) := by
         | inl n => rfl
         | inr n =>
           have hn : n ≠ m := fun h ↦ hm p hp (hc.trans (by rw [h]))
-          simp [embed, g, hn]
+          simp only [embed, hn, ↓reduceIte, g]
     rw [hval]
     exact hxl p hp
   obtain ⟨z, ⟨hzbox, hzm⟩, hzC⟩ := dense_iff_inter_open.mp dense_carrier V hVo hVne
@@ -623,7 +624,7 @@ private theorem isPreconnected_box_inter_sdiff (l : BoxCode) {D : Set PengWuVec.
     intro e he heq
     have hle : (match e.1 with | .inr (.inl n) => n + 1 | _ => 0) ≤ N₀ := hfold l e he
     have hNle : N₀ ≤ m := by dsimp only [m]; split_ifs <;> omega
-    have hlt : m + 1 ≤ N₀ := by simpa [heq] using hle
+    have hlt : m + 1 ≤ N₀ := by simpa only [Order.add_one_le_iff, heq] using hle
     omega
   let φ : unitInterval × unitInterval → PengWuVec.Meagre := fun st ↦
     let s : ℝ := st.1
@@ -657,14 +658,16 @@ private theorem isPreconnected_box_inter_sdiff (l : BoxCode) {D : Set PengWuVec.
         (1 - s) * embed p e.1 + s * embed q e.1 := by
       cases hc : e.1 with
       | inl α =>
-        simp [embed, φ, Submodule.coe_add, smul_eq_mul]
+        simp only [embed, Submodule.coe_add, SetLike.val_smul, Pi.add_apply, Pi.smul_apply,
+            smul_eq_mul, φ]
       | inr r =>
         cases r with
         | inl n =>
           have hn : n ≠ m := fun h ↦ hm_free e he (hc.trans (by rw [h]))
-          simp [embed, φ, hn]
+          simp only [embed, hn, ↓reduceIte, add_zero, φ]
         | inr n =>
-          simp [embed, φ, Submodule.coe_add, smul_eq_mul]
+          simp only [embed, Submodule.coe_add, SetLike.val_smul, Pi.add_apply, Pi.smul_apply,
+              smul_eq_mul, φ]
     rw [hval]
     have hp' := hpbox e he
     have hq' := hqbox e he
@@ -684,14 +687,16 @@ private theorem isPreconnected_box_inter_sdiff (l : BoxCode) {D : Set PengWuVec.
     have hψc : Continuous ψ := hφc.comp (continuous_id.prodMk continuous_const)
     have hψ0 : ψ 0 = p := by
       refine Prod.ext ?_ (Prod.ext ?_ ?_)
-      · simp [ψ, φ]
-      · funext n; simp [ψ, φ]
-      · simp [ψ, φ]
+      · simp only [Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero, φ, ψ]
+      · funext n; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, mul_zero,
+          mul_one, ite_self, φ, ψ]
+      · simp only [Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero, φ, ψ]
     have hψ1 : ψ 1 = q := by
       refine Prod.ext ?_ (Prod.ext ?_ ?_)
-      · simp [ψ, φ]
-      · funext n; simp [ψ, φ]
-      · simp [ψ, φ]
+      · simp only [Icc.coe_one, sub_self, zero_smul, one_smul, zero_add, φ, ψ]
+      · funext n; simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, mul_one, mul_zero,
+          ite_self, add_zero, φ, ψ]
+      · simp only [Icc.coe_one, sub_self, zero_smul, one_smul, zero_add, φ, ψ]
     by_contra hno
     push Not at hno
     have hsub : range ψ ⊆ O₁ ∪ O₂ := by
@@ -725,14 +730,16 @@ private theorem isPreconnected_box_inter_sdiff (l : BoxCode) {D : Set PengWuVec.
       intro t
       cases hc : c₀ with
       | inl α =>
-        simp [embed, φ, Submodule.coe_add, smul_eq_mul]
+        simp only [embed, Submodule.coe_add, SetLike.val_smul, Pi.add_apply, Pi.smul_apply,
+            smul_eq_mul, φ]
       | inr r =>
         cases r with
         | inl n =>
           have hn : n ≠ m := fun h ↦ hm_ne_c₀ (by rw [hc, h])
-          simp [embed, φ, hn]
+          simp only [embed, hn, ↓reduceIte, add_zero, φ]
         | inr n =>
-          simp [embed, φ, Submodule.coe_add, smul_eq_mul]
+          simp only [embed, Submodule.coe_add, SetLike.val_smul, Pi.add_apply, Pi.smul_apply,
+              smul_eq_mul, φ]
     rw [hlin t₁, hlin t₂] at hc₀_eq
     have hs_eq : (s_of t₁ : ℝ) = (s_of t₂ : ℝ) := by
       have hdiff : ((s_of t₁ : ℝ) - (s_of t₂ : ℝ)) * (embed q c₀ - embed p c₀) = 0 := by linarith
@@ -765,7 +772,8 @@ private theorem isPreconnected_box_inter_sdiff (l : BoxCode) {D : Set PengWuVec.
 theorem connected : ConnectedSpace Space := by
   refine connectedSpace_iff_univ.mpr ⟨univ_nonempty, ?_⟩
   have hpre := isPreconnected_box_inter_sdiff [] countable_empty
-  have heq : box [] ∩ (carrier \ ∅) = carrier := by simp [box]
+  have heq : box [] ∩ (carrier \ ∅) = carrier := by simp only [box, List.not_mem_nil,
+      iInter_of_empty, iInter_univ, sdiff_empty, subset_univ, inf_of_le_right]
   rw [heq] at hpre
   exact IsInducing.subtypeVal.isPreconnected_image.mp (by simpa [Subtype.range_coe] using hpre)
 
@@ -783,7 +791,7 @@ theorem locallyConnected : LocallyConnectedSpace Space := by
     (preimage_mono hsub).trans hVU⟩
   have hpre := isPreconnected_box_inter_sdiff l countable_empty
   have heq : Subtype.val '' (Subtype.val ⁻¹' box l : Set Space) = box l ∩ (carrier \ ∅) := by
-    ext z; simp [and_comm]
+    ext z; simp only [Subtype.image_preimage_coe, mem_inter_iff, sdiff_empty, and_comm]
   exact IsInducing.subtypeVal.isPreconnected_image.mp (heq ▸ hpre)
 
 /-- `Space` has cardinality continuum. -/
@@ -840,7 +848,8 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet Space := by
     have huniv : (univ : Set Space) = D ∪ S := (union_compl_self D).symm
     have hcnt : (univ : Set Space).Countable :=
       huniv ▸ hDc.union hSsub.countable
-    simpa [mk_univ] using Cardinal.le_aleph0_iff_set_countable.mpr hcnt
+    simpa only [le_aleph0_iff_subtype_countable, ofPred_mem_eq,
+        mk_univ] using Cardinal.le_aleph0_iff_set_countable.mpr hcnt
   exact aleph0_lt_continuum.not_ge (card_eq ▸ hle)
 
 end TopologyByExample.PengWuBernstein

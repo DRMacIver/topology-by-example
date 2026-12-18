@@ -118,7 +118,7 @@ def embedN (n : ℕ) (v : Fin n → ℝ) : RealDirectSum :=
 lemma embedN_apply (n : ℕ) (v : Fin n → ℝ) (k : ℕ) :
     embedN n v k = if h : k < n then v ⟨k, h⟩ else 0 := by
   classical
-  dsimp [embedN]
+  dsimp only [embedN]
   rw [finset_sum_apply]
   by_cases h : k < n
   · simp only [h, ↓reduceDIte]
@@ -1269,7 +1269,7 @@ private def cubicalMapCell (d : ℕ) (c : CubicalCell d) :
       rw [hck] at hxk
       dsimp only at hxk
       change |2 * (x k - ((c.val k).baseInt : ℝ)) - 1| < 1
-      rw [hck]; dsimp [CellCode.baseInt]
+      rw [hck]; dsimp only [CellCode.baseInt]
       exact abs_lt.mpr ⟨by linarith [hxk.1, hxk.2], by linarith [hxk.1, hxk.2]⟩
   left_inv' := fun v _ ↦ by
     ext i
@@ -1340,7 +1340,7 @@ private lemma cubicalClosed_eq (d : ℕ) (c : CubicalCell d) :
         rw [hck] at hxk
         dsimp only at hxk
         change |2 * (x k - ((c.val k).baseInt : ℝ)) - 1| ≤ 1
-        rw [hck]; dsimp [CellCode.baseInt]
+        rw [hck]; dsimp only [CellCode.baseInt]
         exact abs_le.mpr ⟨by linarith [hxk.1, hxk.2], by linarith [hxk.1, hxk.2]⟩
     · ext k
       change cubicalToPt d c (cubicalInvPt d c x) k = x k

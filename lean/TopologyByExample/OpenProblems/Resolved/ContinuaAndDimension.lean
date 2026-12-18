@@ -454,7 +454,7 @@ theorem sheet_clopen [T1Space C] (n : ℕ) {c : C} (hc : c ∉ B) :
       by_cases h : s.label B n u = c
       · rw [h, lp.single_apply_self, s.nz, eq_self, and_true]
       · rw [lp.single_apply_ne _ _ _ (Ne.symm h)]
-        simp [h]
+        simp only [h, and_false, ne_eq, not_true_eq_false]
     rw [he]
     exact isClosed_singleton.isOpen_compl.preimage hg
   · have he : {u : s.model B | s.base B u ∈ s.U n ∧ s.label B n u = c} =
@@ -614,7 +614,8 @@ theorem coords_inj : Function.Injective coords := by
 theorem shifted_edge (a : Phase) (h : unitInterval) :
     shifted (edge a, h) = coords (edge (a + (((h : ℝ) - 2 / 3 : ℝ) : Phase))) := by
   change (0 / (1 + 0 * δ _), a + (δ _ : Phase)) = _
-  rw [δ_edge]; simp [coords, H, θ, edge]
+  rw [δ_edge]; simp only [zero_mul, add_zero, div_one, QuotientAddGroup.mk_sub, coords, H, edge,
+      Icc.coe_zero, θ]
 theorem shifted_ray (t : ℝ) (ht : 0 ≤ t) (h : unitInterval) :
     ∃ (u : ℝ) (hu : 0 ≤ u), u = max 0 (t + (h : ℝ) - 2 / 3) ∧
         shifted (ray t ht, h) = coords (ray u hu) := by
@@ -865,7 +866,7 @@ of the square. -/
 def rayEquiv : ℝ≥0 ≃ₜ ↥(diskᶜ) where
   toFun t := ⟨ray t, range_ray ▸ mem_range_self t⟩
   invFun x := Real.toNNReal ((x.val.val.1 : ℝ)⁻¹ - 1)
-  left_inv t := by ext; simp [ray, rayHeight]
+  left_inv t := by ext; simp only [ray, rayHeight, inv_inv, add_sub_cancel_right, Real.toNNReal_coe]
   right_inv := by
     intro x
     obtain ⟨t, ht⟩ : x.val ∈ range ray := range_ray.symm ▸ (show x.val ∈ diskᶜ from x.property)
@@ -873,7 +874,7 @@ def rayEquiv : ℝ≥0 ≃ₜ ↥(diskᶜ) where
     change ray (Real.toNNReal ((x.val.val.1 : ℝ)⁻¹ - 1)) = x.val
     rw [← ht]
     congr 1
-    ext; simp [ray, rayHeight]
+    ext; simp only [ray, rayHeight, inv_inv, add_sub_cancel_right, Real.toNNReal_coe]
   continuous_toFun := continuous_ray.subtype_mk _
   continuous_invFun := by
     apply continuous_real_toNNReal.comp
@@ -1159,7 +1160,7 @@ private theorem next_label (ha : Avoids (X × Z) B) {F : Set (Ambient X C × Z)}
     by_cases hx : u.1 ∈ frontier (s.U n)
     · simp only [R, hx, true_and]
       exact hf.preimage ((s.continuous_fill B a hx).prodMk continuous_const)
-    · simp [R, hx]
+    · simp only [hx, false_and, ofPred_false, isClosed_empty, R]
   obtain ⟨c, hc, h⟩ := ha R hR fun u c k hp hb ↦
     disjoint_left.mp hm hp.2 ⟨⟨s.allowed_fill B a hp.1 hb k, rfl⟩, mem_univ _⟩
   exact ⟨⟨c, hc⟩, fun x hx t k hk ↦ h (x, t) k ⟨hx, hk⟩⟩
@@ -1890,7 +1891,7 @@ theorem hit_phase (p : S × unitInterval) (hp : 0 < (p.2 : ℝ)) (a : Phase) :
     _ ≤ |v - w.val| := phase_dist ..
     _ ≤ _ := by
       rw [abs_of_nonpos (sub_nonpos.mpr (min_le_right ..))]
-      dsimp [v, L]
+      dsimp only [L, v]
       rcases le_total (2 * Real.pi * (1 - (p.2 : ℝ))) w.val with hh|hh <;>
           simp only [min_eq_left, min_eq_right, hh] <;>
         nlinarith [p.2.property.1, Real.pi_pos]
@@ -1905,7 +1906,9 @@ theorem parametric_compact_family {B Z : Type} [TopologicalSpace B] [Topological
     ext b
     change (V b).val ⊆ U ↔ b ∉ Prod.fst '' ((Function.uncurry g) ⁻¹' Uᶜ)
     rw [hh]
-    simp [range_subset_iff, Set.mem_image, Prod.exists, Function.uncurry]
+    simp only [range_subset_iff, Subtype.forall, mem_Icc, forall_and_index, preimage_compl,
+        mem_image, mem_compl_iff, mem_preimage, Function.uncurry, Prod.exists, exists_and_right,
+        Subtype.exists, exists_eq_right, not_exists, not_not]
   · have h1 := isOpenMap_fst _ (hU.preimage hg)
     convert h1 using 1
     ext b
@@ -2081,10 +2084,12 @@ lemma circSq_injective : Injective circSq := by
   apply Circle.ext
   apply Complex.ext
   · have h := congrArg (fun s : Sq => (s 0 : ℝ)) huv
-    simp [circSq, mid] at h
+    simp only [circSq, Fin.isValue, ↓reduceIte, mid, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+        div_left_inj₀, add_left_inj] at h
     linarith
   · have h := congrArg (fun s : Sq => (s 1 : ℝ)) huv
-    simp [circSq, mid] at h
+    simp only [circSq, Fin.isValue, one_ne_zero, ↓reduceIte, mid, ne_eq, OfNat.ofNat_ne_zero,
+        not_false_eq_true, div_left_inj₀, add_left_inj] at h
     linarith
 
 /-- A real angle in radians as an element of the additive circle of period one. -/
@@ -2200,7 +2205,8 @@ theorem projected_forward (p : S × unitInterval) :
 
 theorem offset_zero_le (h s : unitInterval) : offset h 0 ≤ offset h s := by
   change max _ _ + _ * (0 : ℝ) ≤ max _ _ + _ * (s : ℝ)
-  simpa using mul_nonneg (L_nonneg h) s.property.1
+  simpa only [mul_zero, add_zero,
+      le_add_iff_nonneg_right] using mul_nonneg (L_nonneg h) s.property.1
 
 theorem H_trace_le_zero (p : S × unitInterval) (s : unitInterval) :
     H (trace p s) ≤ H (trace p 0) := by
@@ -2259,7 +2265,7 @@ theorem forward_fibers (p q : S × unitInterval) :
         linarith
   · rintro (rfl|⟨hp, hq⟩)
     · rfl
-    · simp [forward, hp, hq]
+    · simp only [forward, hp, ↓reduceIte, hq]
 
 end
 end TopologyByExample.OpenProblems.Solutions.Knaster54.Winding
@@ -2305,7 +2311,7 @@ theorem back_den {z r : ℝ} (hz : 0 ≤ z) (hp : 0 < r) :
     exact le_max_left ..
   unfold backShift
   by_cases h : z = 0
-  · simp [h]
+  · simp only [h, zero_mul, sub_zero, zero_lt_one, zero_le_one, and_self]
   · constructor <;> nlinarith [lt_of_le_of_ne hz (Ne.symm h)]
 theorem backH_mem {z r : ℝ} (hz : 0 ≤ z) (hp : 0 < r) : backH z r ∈ unitInterval :=
   ⟨div_nonneg hz (back_den hz hp).1.le, (div_le_one (back_den hz hp).1).mpr (back_den hz hp).2⟩
@@ -2557,7 +2563,7 @@ def turns : Phase ≃ₜ UnitAddCircle := AddCircle.homeomorphAddCircle _ _ (by 
 
 lemma turns_coe (s : ℝ) : turns (s : Phase) = turn s := by
   rw [turns, AddCircle.homeomorphAddCircle_apply_mk]
-  simp [turn, div_eq_mul_inv]
+  simp only [mul_inv_rev, mul_one, turn, div_eq_mul_inv]
 
 /-- Conversion from the spiral model's phase to its angle in the square. The embedding adds one
 radian before converting to turns. -/
@@ -2749,7 +2755,7 @@ def high (K : Hyp X) : ℝ := sSup (ht '' K.val.val)
 
 lemma high_greatest (K : Hyp X) : IsGreatest (ht '' K.val.val) (high K) := by
   obtain ⟨x, hx⟩ := (K.property.1.image continuous_ht).exists_isGreatest (K.val.property.2.image ht)
-  simpa [high, hx.csSup_eq] using hx
+  simpa only [high, hx.csSup_eq] using hx
 
 lemma high_nn (K : Hyp X) : 0 ≤ high K := by
   obtain ⟨x, _, hx⟩ := (high_greatest K).1
@@ -3071,7 +3077,7 @@ lemma high_j (p : S × unitInterval) (hp : p.2 ≠ 0) :
     rfl
   have ht0 : (Winding.offset p.2 0 : ℝ) = (p.2 : ℝ)⁻¹ - 1 := by
     rw [Winding.offset_pos_height _ _ hpos]
-    simp
+    simp only [Icc.coe_zero, mul_zero, add_zero]
   have hg : IsGreatest (ht '' (j p).val.val) (Winding.H (Winding.trace p 0)) := by
     change IsGreatest (ht '' (fromSpiral '' (Winding.forward p).val.val)) _
     rw [Winding.forward, ite_eq_right hp]

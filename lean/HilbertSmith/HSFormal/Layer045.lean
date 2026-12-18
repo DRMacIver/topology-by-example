@@ -102,7 +102,7 @@ def karTruncFrom (hp : p ≫ p = p) : karTrunc p hp ⟶ C where
 
 @[reassoc (attr := simp)]
 lemma karTruncTo_comp_from (hp : p ≫ p = p) : karTruncTo p hp ≫ karTruncFrom p hp = p := by
-  ext r; simp [f_idem p hp]
+  ext r; simp only [comp_f, karTrunc_X, karTruncTo_f, karTruncFrom_f, f_idem p hp]
 
 variable (C) (lo hi : ℤ) (hC : ∀ i j, ¬ (lo ≤ i ∧ i ≤ hi ∧ lo ≤ j ∧ j ≤ hi) → C.d i j = 0)
 
@@ -113,8 +113,8 @@ def degTrunc : C ⟶ C where
   f r := if lo ≤ r ∧ r ≤ hi then 𝟙 _ else 0
   comm' i j _ := by
     by_cases h : lo ≤ i ∧ i ≤ hi ∧ lo ≤ j ∧ j ≤ hi
-    · simp [h.1, h.2.1, h.2.2.1, h.2.2.2]
-    · rw [hC i j h]; simp
+    · simp only [h.1, h.2.1, and_self, ↓reduceIte, id_comp, h.2.2.1, h.2.2.2, comp_id]
+    · rw [hC i j h]; simp only [comp_zero, zero_comp]
 
 variable {C lo hi}
 
@@ -224,7 +224,11 @@ lemma dualHom_coneMap_comp_relDuality_comp (n : D ⟶ D') (h : pB ≫ j' = j ≫
     rw [relTop, relTop]; simp only [assoc]
     rw [star_f_XIsoOfEq_assoc, ← hH (r - 1) r, dualHom_f]
   ext r
-  simp [star_coneMap_f h _ _ (down_rel_sub N r), hφ', hj', hT]
+  simp only [dualComplex_X, homotopyCofiber_X, comp_f, dualHom_f,
+      star_coneMap_f h _ _ (down_rel_sub N r), relDuality_f, add_comp, assoc,
+      Linear.units_smul_comp, hj', comp_add, cone.star_fstX_inrX_assoc, zero_comp, comp_zero,
+      cone.star_sndX_inrX_assoc, hT, zero_add, Linear.comp_units_smul, cone.star_fstX_inlX_assoc,
+      hφ', cone.star_sndX_inlX_assoc, add_zero]
 
 omit [HasBinaryBiproducts V] in
 lemma isKarEquiv_of_strict {X Y : ChainComplex V ℤ} {e : X ⟶ X} {e' : Y ⟶ Y} (u : X ⟶ Y)
@@ -364,18 +368,20 @@ theorem exists_quotPoincare (P : SymPoincare F.quot.inv N)
       Functor.mapHomologicalComplex_map_f, hτ]
     split_ifs with h
     · rw [hp r h.1 h.2]; erw [comp_id, id_comp]; exact iso_hom_inv_f e r
-    · rw [hp0 r h]; simp
+    · rw [hp0 r h]; simp only [Functor.mapHomologicalComplex_obj_X, karTrunc_X, comp_zero,
+        zero_comp]
   have hgf : (karTruncTo P.p P.p_idem ≫ e.inv) ≫ e.hom ≫ karTruncFrom P.p P.p_idem = P.p := by
-    ext r; simp
+    ext r; simp only [assoc, Iso.inv_hom_id_assoc, karTruncTo_comp_from]
   have hpf : F.projF.mapH τ ≫ e.hom ≫ karTruncFrom P.p P.p_idem =
       e.hom ≫ karTruncFrom P.p P.p_idem := by
     ext r
     simp only [comp_f, karTruncFrom_f, InvFunctor.mapH, Functor.mapHomologicalComplex_map_f, hτ]
     split_ifs with h
     · erw [id_comp]
-    · rw [hp0 r h]; simp
+    · rw [hp0 r h]; simp only [Functor.mapHomologicalComplex_obj_X, karTrunc_X, comp_zero]
   have hgp : P.p ≫ karTruncTo P.p P.p_idem ≫ e.inv = karTruncTo P.p P.p_idem ≫ e.inv := by
-    ext r; simp [reassoc_of% f_idem P.p P.p_idem]
+    ext r; simp only [Functor.mapHomologicalComplex_obj_X, comp_f, karTrunc_X, karTruncTo_f,
+        reassoc_of% f_idem P.p P.p_idem]
   have hconj' : dualHom F.quot.inv N (e.hom ≫ karTruncFrom P.p P.p_idem) ≫
       F.projF.mapDual φ'' ≫ e.hom ≫ karTruncFrom P.p P.p_idem = P.φ := by
     rw [dualHom_comp]
@@ -422,7 +428,7 @@ theorem SymLift.exists_cascade_with (L : F.SymLift N) (Q : ∀ r, Splitting (L.X
   · by_cases h : r = r' + 1
     · subst h; exact (hc r').1.2
     · rw [L.shape r r' (by simp; omega), SymLift.dualD, L.shape (N - r') (N - r) (by simp; omega)]
-      simp
+      simp only [comp_zero, StrictInvolution.star_zero, smul_zero, zero_comp, sub_self]
 
 section Extend
 
@@ -626,7 +632,9 @@ variable {F} {D : ChainComplex F.quot ℤ} (h : ∀ r r', D.X (N - r) ⟶ D.X r'
 
 lemma liftFamily_eq_zero {r r' : ℤ} (h₁ : h r r' = 0) (h₂ : h (N - r') (N - r) = 0) :
     F.liftFamily D h r r' = 0 := by
-  simp [liftFamily, transposeHomFamily, liftFam, F.liftQuotHom_zero h₁, F.liftQuotHom_zero h₂]
+  simp only [dualComplex_X, zeroCx_X, liftFamily, one_div, Pi.smul_apply, Pi.add_apply, liftFam,
+      F.liftQuotHom_zero h₁, transposeHomFamily, F.liftQuotHom_zero h₂, StrictInvolution.star_zero,
+      bidual_hom_f, Linear.comp_units_smul, zero_comp, smul_zero, add_zero]
 
 lemma liftFamily_shape (hh : ∀ r r', ¬ (ComplexShape.down ℤ).Rel r' r → h r r' = 0) (r r' : ℤ)
     (hr : ¬ (ComplexShape.down ℤ).Rel r' r) : F.liftFamily D h r r' = 0 :=
@@ -863,9 +871,10 @@ theorem exists_quotPair (hL : ∀ r, 0 ≤ r → r ≤ N → L.p.f r = 𝟙 _) (
       Functor.mapHomologicalComplex_map_f, hτ]
     split_ifs with h
     · rw [hpD r h.1 h.2]; erw [comp_id, id_comp]; exact iso_hom_inv_f e r
-    · rw [hp0 r h]; simp
+    · rw [hp0 r h]; simp only [Functor.mapHomologicalComplex_obj_X, karTrunc_X, comp_zero,
+        zero_comp]
   have hgf : (karTruncTo pD pD_idem ≫ e.inv) ≫ e.hom ≫ karTruncFrom pD pD_idem = pD := by
-    ext r; simp
+    ext r; simp only [assoc, Iso.inv_hom_id_assoc, karTruncTo_comp_from]
   have hfk : F.projF.mapH τ ≫ (e.hom ≫ karTruncFrom pD pD_idem) ≫ pD =
       e.hom ≫ karTruncFrom pD pD_idem := by
     ext r
@@ -873,7 +882,7 @@ theorem exists_quotPair (hL : ∀ r, 0 ≤ r → r ≤ N → L.p.f r = 𝟙 _) (
       assoc, f_idem pD pD_idem]
     split_ifs with h
     · erw [id_comp]
-    · rw [hp0 r h]; simp
+    · rw [hp0 r h]; simp only [Functor.mapHomologicalComplex_obj_X, karTrunc_X, comp_zero]
   have hj' : F.projF.mapH j'' ≫ e.hom ≫ karTruncFrom pD pD_idem = j := by
     rw [← assoc, hj, assoc, karTruncTo_comp_from, hjp]
   have hconj' : ∀ r r', (dualHom F.quot.inv N (e.hom ≫ karTruncFrom pD pD_idem)).f r ≫
@@ -896,7 +905,7 @@ theorem exists_quotPair (hL : ∀ r, 0 ≤ r → r ≤ N → L.p.f r = 𝟙 _) (
         · rw [dualHom_f, degTrunc_f_of_mem hd'' h.1, degTrunc_f_of_mem hd'' h.2]
           erw [A.inv.star_id]
           rw [id_comp, comp_id]
-        · rw [hHr r r' (by tauto)]; simp
+        · rw [hHr r r' (by tauto)]; simp only [dualComplex_X, dualHom_f, zero_comp, comp_zero]
       symm := hsym
       poincare := isKarEquiv_relDuality_of_strict L.toQuot.p_idem pD_idem
         (by rw [← Functor.map_comp, degTrunc_idem hd'']) j_kar

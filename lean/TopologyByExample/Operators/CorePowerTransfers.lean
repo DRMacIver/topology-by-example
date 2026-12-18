@@ -68,7 +68,7 @@ private theorem isEmbedding_prod_to_pi_nat :
     ((continuous_apply 0).prodMk (continuous_apply 1))
     (continuous_pi fun n ↦ by
       by_cases h0 : n = 0
-      · simpa [h0] using continuous_fst
+      · simpa only [h0, ↓reduceIte] using continuous_fst
       · simpa [h0] using continuous_snd)
 
 /-- Countable tightness passes to subspaces (more generally, along inducing maps). -/
@@ -87,7 +87,7 @@ theorem countablyTightSpace_of_isInducing {e : X → Y} (he : IsInducing e)
     exact hgA y hy
   · have hBeq : B = range (fun y : C ↦ g y.val y.property) := by
       ext a
-      simp [B]
+      simp only [mem_ofPred_eq, mem_range, Subtype.exists, B]
     rw [hBeq]
     have : Countable C := hCc.to_subtype
     exact countable_range _
@@ -107,7 +107,7 @@ theorem frechetUrysohnSpace_of_isInducing {e : X → Y} (he : IsInducing e)
   choose a haA hae using hmem
   refine ⟨a, haA, ?_⟩
   rw [he.tendsto_nhds_iff]
-  simpa [Function.comp_def, hae] using hux
+  simpa only [comp_def, hae] using hux
 
 /-- Sequentiality passes to continuous retracts. -/
 theorem sequentialSpace_of_retract {e : X → Y} {r : Y → X}
@@ -120,7 +120,7 @@ theorem sequentialSpace_of_retract {e : X → Y} {r : Y → X}
   have hclosed : IsClosed (r ⁻¹' s) := hpre.isClosed
   have hseq : e ⁻¹' (r ⁻¹' s) = s := by
     ext x
-    simp [hre x]
+    simp only [mem_preimage, hre x]
   rw [← hseq]
   exact hclosed.preimage he
 
@@ -316,12 +316,12 @@ theorem semiregularSpace_of_pi_nat [h : SemiregularSpace (ℕ → X)] : Semiregu
     obtain ⟨I, t, ht, hItW⟩ := isOpen_pi_iff.1 hWo (Function.const ℕ x) hxW
     let t0 : Set X := if 0 ∈ I then t 0 else U
     have ht0o : IsOpen t0 := by
-      dsimp [t0]
+      dsimp only [t0]
       split_ifs with h0
       · exact (ht 0 h0).1
       · exact hUo
     have hxt0 : x ∈ t0 := by
-      dsimp [t0]
+      dsimp only [t0]
       split_ifs with h0
       · exact (ht 0 h0).2
       · exact hxU
@@ -753,7 +753,7 @@ theorem not_locallyInjectivelyPathConnectedSpace_indiscretePair :
     calc
       #V ≤ #(WithTopology Bool ⊤) := Cardinal.mk_subtype_le _
       _ = #Bool := Cardinal.mk_congr (WithTopology.equiv Bool ⊤)
-      _ = 2 := by simp
+      _ = 2 := by simp only [Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat]
   have hI : #(unitInterval) = Cardinal.continuum :=
     Cardinal.mk_Icc_real (by norm_num : (0 : ℝ) < 1)
   rw [hI] at hcard
@@ -789,19 +789,20 @@ theorem locallyInjectivelyPathConnectedSpace_pi_nat_indiscretePair :
     have hcard : #(unitInterval) = #(ℕ → WithTopology Bool ⊤) := by
       rw [Cardinal.mk_Icc_real (by norm_num : (0 : ℝ) < 1), Cardinal.mk_pi,
         Cardinal.prod_const, Cardinal.mk_congr (WithTopology.equiv Bool ⊤)]
-      simp [Cardinal.two_power_aleph0]
+      simp only [Cardinal.lift_eq_id, Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+          id_eq, Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
     obtain ⟨e⟩ := Cardinal.eq.1 hcard
     let e1 : unitInterval ≃ (ℕ → WithTopology Bool ⊤) :=
       e.trans (Equiv.swap (e 0) x)
-    have he10 : e1 0 = x := by simp [e1]
+    have he10 : e1 0 = x := by simp only [Equiv.trans_apply, Equiv.swap_apply_left, e1]
     have hne : e1 1 ≠ x := fun h ↦ by
       have : (1 : unitInterval) = 0 := e1.injective (h.trans he10.symm)
       exact one_ne_zero (congrArg Subtype.val this)
     let e2 : unitInterval ≃ (ℕ → WithTopology Bool ⊤) :=
       e1.trans (Equiv.swap (e1 1) y)
     have he20 : e2 0 = x := by
-      simp [e2, he10, Equiv.swap_apply_of_ne_of_ne hne.symm hxy]
-    have he21 : e2 1 = y := by simp [e2]
+      simp only [Equiv.trans_apply, he10, Equiv.swap_apply_of_ne_of_ne hne.symm hxy, e2]
+    have he21 : e2 1 = y := by simp only [Equiv.trans_apply, Equiv.swap_apply_left, e2]
     have he2c : Continuous e2 := continuous_def.2 fun s hs ↦ by
       rcases (IndiscreteTopology.isOpen_iff s).1 hs with rfl | rfl <;> simp
     exact ⟨⟨⟨e2, he2c⟩, he20, he21⟩, e2.injective⟩
@@ -857,7 +858,7 @@ theorem not_countablyMetacompactSpace_pi_nat_novakCofiniteExtension :
     (r := fun f ↦ (f 0, f 1))
     (continuous_pi fun n ↦ by
       by_cases h0 : n = 0
-      · simpa [h0] using continuous_fst
+      · simpa only [h0, ↓reduceIte] using continuous_fst
       · simpa [h0] using continuous_snd)
     ((continuous_apply 0).prodMk (continuous_apply 1))
     (fun ⟨_, _⟩ ↦ by simp)
@@ -881,7 +882,7 @@ theorem not_kcSpace_pi_nat_opcSequentialFan :
   obtain ⟨n, hn⟩ := (Set.infinite_univ.sdiff hNfin).nonempty
   have h1 : (OnePoint.some (SequentialFan.pt N n) : OnePoint SequentialFan) ∈ U := hN N n le_rfl
   have h2 : (OnePoint.some (SequentialFan.pt N n) : OnePoint SequentialFan) ∈ V := by
-    simpa using hn.2
+    simpa only [mem_preimage, mem_ofPred_eq, not_not] using hn.2
   exact Set.disjoint_left.1 hdisj h1 h2
 
 /-- The countable power of the van Mill–Pol Baire space is meagre (not of second category). -/
@@ -903,7 +904,8 @@ theorem isMeagre_univ_pi_nat_vanMillPolBaireSpace :
     {x | ∀ k, ∃ a, x k = Sum.inl a}
   have hAllL_closed : IsClosed AllL := by
     have : AllL = ⋂ k, (fun x : ℕ → OpenProblemFrontierSpaces.VanMillPolBaireSpace ↦ x k) ⁻¹'
-        range Sum.inl := by ext x; simp [AllL, eq_comm]
+        range Sum.inl := by ext x; simp only [Subtype.exists, mem_ofPred_eq, mem_iInter,
+            mem_preimage, mem_range, eq_comm, AllL]
     rw [this]
     exact isClosed_iInter fun k ↦ isClosed_range_inl.preimage (continuous_apply k)
   have hAllL_nd : IsNowhereDense AllL := by
@@ -918,12 +920,13 @@ theorem isMeagre_univ_pi_nat_vanMillPolBaireSpace :
       have hne : i ≠ k := fun h ↦ hkI (h ▸ hi)
       simpa [x', hne] using (ht i hi).2)
     obtain ⟨a, ha⟩ := hx' k
-    simp [x', pR] at ha
+    simp only [update_self, reduceCtorEq, x', pR] at ha
   let AllR : Set (ℕ → OpenProblemFrontierSpaces.VanMillPolBaireSpace) :=
     {x | ∀ k, ∃ b, x k = Sum.inr b}
   have hAllR_closed : IsClosed AllR := by
     have : AllR = ⋂ k, (fun x : ℕ → OpenProblemFrontierSpaces.VanMillPolBaireSpace ↦ x k) ⁻¹'
-        range Sum.inr := by ext x; simp [AllR, eq_comm]
+        range Sum.inr := by ext x; simp only [Subtype.exists, mem_compl_iff, mem_ofPred_eq,
+            mem_iInter, mem_preimage, mem_range, eq_comm, AllR]
     rw [this]
     exact isClosed_iInter fun k ↦ isClosed_range_inr.preimage (continuous_apply k)
   have hAllR_nd : IsNowhereDense AllR := by
@@ -938,7 +941,7 @@ theorem isMeagre_univ_pi_nat_vanMillPolBaireSpace :
       have hne : i ≠ k := fun h ↦ hkI (h ▸ hi)
       simpa [x', hne] using (ht i hi).2)
     obtain ⟨b, hb⟩ := hx' k
-    simp [x', pL] at hb
+    simp only [update_self, reduceCtorEq, x', pL] at hb
   let Piece (i j n : ℕ) : Set (ℕ → OpenProblemFrontierSpaces.VanMillPolBaireSpace) :=
     {x | ∃ (a : OpenProblems.Solutions.StationaryBaire.SupSpace B)
            (b : OpenProblems.Solutions.StationaryBaire.SupSpace Bᶜ),
@@ -1018,8 +1021,9 @@ theorem isMeagre_univ_pi_nat_vanMillPolBaireSpace :
         · simp only [y, Function.update_of_ne hkj, Function.update_of_ne hki]
           exact (ht k hk').2
     obtain ⟨a'', b'', ha'', hb'', hnot⟩ := interior_subset (hIt hyI)
-    have h1 : y i = Sum.inl a' := by simp [y, hij]
-    have h2 : y j = Sum.inr b' := by simp [y]
+    have h1 : y i = Sum.inl a' := by simp only [ne_eq, hij, not_false_eq_true, update_of_ne,
+        update_self, y]
+    have h2 : y j = Sum.inr b' := by simp only [update_self, y]
     have ha_eq : a' = a'' := Sum.inl_injective (h1.symm.trans ha'')
     have hb_eq : b' = b'' := Sum.inr_injective (h2.symm.trans hb'')
     exact hnot (ha_eq ▸ hb_eq ▸ hmemD)
@@ -1096,7 +1100,7 @@ theorem not_frechetUrysohnSpace_pi_nat_sequentialFan :
     (continuous_snd.tendsto _).comp huv
   have hm_compact : IsCompact (range (fun i ↦ (u i).1) ∪ {SequentialFan.vertex}) := by
     have h1 := hu1.isCompact_insert_range
-    simpa [union_singleton] using h1
+    simpa only [union_singleton] using h1
   obtain ⟨M, hM⟩ := SequentialFan.exists_spine_bound_of_isCompact hm_compact
   have hn_inf : (range n).Infinite := by
     intro hfin
@@ -1109,8 +1113,8 @@ theorem not_frechetUrysohnSpace_pi_nat_sequentialFan :
       rw [SequentialFan.isOpen_iff]
       intro _ a
       refine (hKfin.preimage (f := SequentialFan.pt a) fun _ _ _ _ h ↦ ?_).subset
-        fun n hn ↦ by simpa using hn
-      dsimp [SequentialFan.pt] at h
+        fun n hn ↦ by simpa only [mem_preimage, mem_compl_iff, not_not, mem_ofPred_eq] using hn
+      dsimp only [SequentialFan.pt] at h
       exact (Prod.mk.inj (Option.some_injective _ h)).2
     have hvK : SequentialFan.vertex ∈ (Kᶜ : Set SequentialFan) := by
       intro hv
@@ -1118,7 +1122,7 @@ theorem not_frechetUrysohnSpace_pi_nat_sequentialFan :
       obtain ⟨_, -, _, -, h⟩ := hv
       cases h
     obtain ⟨N, hN⟩ := eventually_atTop.1 (hu1.eventually (hUopen.mem_nhds hvK))
-    have hN1 : (u N).1 = SequentialFan.pt (m N) (n N) := by simp [hu_eq N]
+    have hN1 : (u N).1 = SequentialFan.pt (m N) (n N) := by simp only [hu_eq N]
     have hmN : m N < M :=
       SequentialFan.pt_mem_initialSpines.1 (hM (Or.inl ⟨N, hN1⟩))
     apply hN N le_rfl
@@ -1127,11 +1131,11 @@ theorem not_frechetUrysohnSpace_pi_nat_sequentialFan :
       mem_iUnion₂.2 ⟨n N, hfin.mem_toFinset.2 (mem_range_self N), rfl⟩⟩
   have h2_compact : IsCompact (range (fun i ↦ (u i).2) ∪ {SequentialFan.vertex}) := by
     have h2 := hu2.isCompact_insert_range
-    simpa [union_singleton] using h2
+    simpa only [union_singleton] using h2
   obtain ⟨N0, hN0⟩ := SequentialFan.exists_spine_bound_of_isCompact h2_compact
   have hsub : range n ⊆ (Finset.range N0 : Set ℕ) := by
     rintro _ ⟨i, rfl⟩
-    have hi2 : (u i).2 = SequentialFan.pt (n i) (k i) := by simp [hu_eq i]
+    have hi2 : (u i).2 = SequentialFan.pt (n i) (k i) := by simp only [hu_eq i]
     exact Finset.mem_range.2 (SequentialFan.pt_mem_initialSpines.1 (hN0 (Or.inl ⟨i, hi2⟩)))
   exact hn_inf ((Finset.finite_toSet _).subset hsub)
 
@@ -1148,7 +1152,7 @@ namespace RealCofiniteFan
 
 instance : TopologicalSpace RealCofiniteFan where
   IsOpen U := vertex ∈ U → ∀ y : ℝ, {x : ℝ | pt x y ∉ U}.Finite
-  isOpen_univ _ _ := by simp
+  isOpen_univ _ _ := by simp only [mem_univ, not_true_eq_false, ofPred_false, finite_empty]
   isOpen_inter U V hU hV hv y := by
     have hsub : {x : ℝ | pt x y ∉ U ∩ V} ⊆ {x : ℝ | pt x y ∉ U} ∪ {x : ℝ | pt x y ∉ V} := by
       intro x hx
@@ -1185,7 +1189,7 @@ instance frechetUrysohnSpace : FrechetUrysohnSpace RealCofiniteFan := by
         push Not at hfin
         apply hnotopen
         intro _ y
-        simpa using hfin y
+        simpa only [mem_compl_iff, not_not] using hfin y
       obtain ⟨y, hy⟩ := hinf
       have : Infinite {x : ℝ // pt x y ∈ A} := hy.to_subtype
       let e := Infinite.natEmbedding {x : ℝ // pt x y ∈ A}

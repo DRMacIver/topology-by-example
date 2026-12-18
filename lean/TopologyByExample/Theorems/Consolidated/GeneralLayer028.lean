@@ -690,7 +690,7 @@ private def radius (t : ℝ) := min t (1 - t)
 private theorem radius_le (t : ℝ) : radius t ≤ 1 / 2 := by
   have := min_le_left t (1 - t)
   have := min_le_right t (1 - t)
-  dsimp [radius]
+  dsimp only [radius]
   linarith
 
 private theorem continuous_radius : Continuous radius := by unfold radius; fun_prop
@@ -713,7 +713,7 @@ private theorem arc_right {s a : ℝ} (h : 1 - a ≤ s) : arc s a = 0 := by
   have hp := sq_pos_of_ne_zero (show 1 - 2 * a ≠ 0 by intro H; apply ha; linarith)
   have hr : 1 ≤ (s - leftEnd a) / (1 - 2 * a) ^ 2 := by
     apply (le_div_iff₀ hp).2
-    dsimp [leftEnd]
+    dsimp only [leftEnd]
     linarith
   rw [arc, ite_eq_right ha, clipped, min_eq_left hr, max_eq_right zero_le_one]
   exact AddCircle.coe_period 1
@@ -735,7 +735,7 @@ private theorem arc_center (s : ℝ) :
     apply arc_left
     have hm := mul_nonneg (sub_nonneg.mpr (show (1 / 4 : ℝ) ≤ a from ha.le))
       (sub_nonneg.mpr (show a ≤ (1 / 2 : ℝ) from hb))
-    dsimp [leftEnd]
+    dsimp only [leftEnd]
     nlinarith
   · have h₁ : 1 - s < 1 / 2 := by linarith
     filter_upwards [eventually_nhdsWithin_of_eventually_nhds (lt_mem_nhds h₁)] with a ha
@@ -771,7 +771,7 @@ private theorem arc_outside {s t : ℝ} (ht : t ∈ Icc 0 1)
   have ha : 0 ≤ a := le_min ht.1 (sub_nonneg.mpr ht.2)
   have hb : a ≤ 1 / 2 := radius_le _
   have hleft : a ≤ leftEnd a := by
-    dsimp [leftEnd]
+    dsimp only [leftEnd]
     nlinarith [mul_nonneg ha (sub_nonneg.mpr hb)]
   rcases le_or_gt s (1 - s) with hs | hs
   · change min s (1 - s) ≤ a at h
