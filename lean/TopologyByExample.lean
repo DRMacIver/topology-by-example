@@ -1979,7 +1979,9 @@ public import TopologyByExample.Theorems.ProjectionFanGroupArms
 public import TopologyByExample.Theorems.ProjectionFanGroupCompact
 public import TopologyByExample.Theorems.ProjectionFanLocal
 public import TopologyByExample.Theorems.ProjectionFanMetric
+public import TopologyByExample.Theorems.ProjectionFanRigid
 public import TopologyByExample.Theorems.ProjectionFanSize
+public import TopologyByExample.Theorems.ProjectionFanUniform
 public import TopologyByExample.Theorems.ProjectionFree
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionGroups
