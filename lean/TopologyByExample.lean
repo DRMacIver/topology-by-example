@@ -980,6 +980,7 @@ public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SharedUltrafilter
+public import TopologyByExample.Spaces.SharedUnbounded
 public import TopologyByExample.Spaces.SheetQuotient
 public import TopologyByExample.Spaces.SheetWedge
 public import TopologyByExample.Spaces.ShrinkingBouquet
@@ -1264,6 +1265,7 @@ public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.CofinitePairs
+public import TopologyByExample.Theorems.CofiniteRow
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
@@ -1874,10 +1876,16 @@ public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RearrangementNumber.RiemannBaire
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RightAttachment
+public import TopologyByExample.Theorems.RightCompact
+public import TopologyByExample.Theorems.RightDispersion
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.RightRegular
+public import TopologyByExample.Theorems.RightSequence
+public import TopologyByExample.Theorems.RightSize
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidEnvelopeProperties
 public import TopologyByExample.Theorems.RigidRetraction
@@ -1921,6 +1929,7 @@ public import TopologyByExample.Theorems.SequentiallyDiscretePSpace
 public import TopologyByExample.Theorems.SharedBase
 public import TopologyByExample.Theorems.SharedCompact
 public import TopologyByExample.Theorems.SharedExtension
+public import TopologyByExample.Theorems.SharedLimits
 public import TopologyByExample.Theorems.SharedNoncoherent
 public import TopologyByExample.Theorems.SharedSequences
 public import TopologyByExample.Theorems.SharpBouquet
@@ -2045,6 +2054,8 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SubmetrizableCccCard
 public import TopologyByExample.Theorems.SubmetrizableRadial
 public import TopologyByExample.Theorems.SupportLocal
+public import TopologyByExample.Theorems.SupportMore
+public import TopologyByExample.Theorems.SupportTrace
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.SwingleMillerMainClosures
