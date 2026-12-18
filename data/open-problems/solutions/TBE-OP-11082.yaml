@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11082
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.HighArcs.op11082"
+points: 20
+notes: >-
+  Split one point of the hyperconnected space with a finite-support tail into
+  two origins. Each chart is open, so local arc connectedness persists. Every
+  pair of nonempty opens still meets away from the origins. The origins have
+  identical punctured neighbourhood filters. An embedding of the unit interval
+  joining them would make its two endpoint punctured neighbourhood filters
+  identical, which is impossible.
