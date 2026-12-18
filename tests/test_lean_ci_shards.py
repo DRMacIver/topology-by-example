@@ -732,3 +732,188 @@ def test_catalogue_incremental_state_partition(tmp_path: Path, monkeypatch):
     )
     cat.main()
     assert final_seen == ["C-1", "C-3"]
+
+
+def test_diff_touches_public_interface_distinguishes_proof_vs_interface():
+    shards = _load_shards_module()
+    base_src = "\n".join([
+        "module",
+        "public import Mathlib.Data.Nat.Basic",
+        "",
+        "public section",
+        "",
+        "/-- A sample docstring. -/",
+        "theorem foo",
+        "    (n : Nat) :",
+        "    n = n := by",
+        "  simp only []",
+        "  rfl",
+        "",
+        "def bar (n : Nat) : Nat :=",
+        "  n + 1",
+        "",
+        "private theorem helper : True := by",
+        "  trivial",
+        "",
+        "end",
+    ]) + "\n"
+
+    # 1. Proof-body-only tactic edit (lines 10-11, strictly after `:= by`) -> False.
+    proof_diff = "\n".join([
+        "@@ -10,2 +10,2 @@ theorem foo",
+        "-  simp",
+        "+  simp only []",
+        "+  rfl",
+    ])
+    assert shards._diff_touches_public_interface(proof_diff, base_src) is False
+
+    # 2. Pure deletion inside theorem proof body -> False.
+    del_diff = "\n".join([
+        "@@ -11,1 +10,0 @@ theorem foo",
+        "-  have h : True := trivial",
+    ])
+    assert shards._diff_touches_public_interface(del_diff, base_src) is False
+
+    # 3. Comment-only edit -> False.
+    comment_diff = "\n".join([
+        "@@ -9,0 +10,1 @@ theorem foo",
+        "+  -- explain step",
+    ])
+    assert shards._diff_touches_public_interface(comment_diff, base_src) is False
+
+    # 4. Removing `private` from a theorem (PR #1002 pattern) -> True.
+    unpriv_src = base_src.replace("private theorem helper", "theorem helper")
+    unpriv_diff = "\n".join([
+        "@@ -16,1 +16,1 @@",
+        "-private theorem helper : True := by",
+        "+theorem helper : True := by",
+    ])
+    assert shards._diff_touches_public_interface(unpriv_diff, unpriv_src) is True
+
+    # 5. Editing a multi-line theorem signature (before `:= by`) -> True.
+    sig_diff = "\n".join([
+        "@@ -8,1 +8,1 @@ theorem foo",
+        "-    (m : Nat) :",
+        "+    (n : Nat) :",
+    ])
+    assert shards._diff_touches_public_interface(sig_diff, base_src) is True
+
+    # 6. Editing an indented `def` body -> True.
+    def_diff = "\n".join([
+        "@@ -14,1 +14,1 @@ def bar",
+        "-  n + 2",
+        "+  n + 1",
+    ])
+    assert shards._diff_touches_public_interface(def_diff, base_src) is True
+
+    # 7. Editing a docstring -> True.
+    doc_diff = "\n".join([
+        "@@ -6,1 +6,1 @@",
+        "-/-- Old docstring. -/",
+        "+/-- A sample docstring. -/",
+    ])
+    assert shards._diff_touches_public_interface(doc_diff, base_src) is True
+
+
+def test_estimate_warm_rebuild_fanout_and_proof_only(tmp_path: Path):
+    import subprocess
+
+    shards = _load_shards_module()
+    repo = tmp_path / "repo"
+    lean_dir = repo / "lean"
+    pkg = lean_dir / "Demo"
+    pkg.mkdir(parents=True)
+
+    (lean_dir / "lakefile.toml").write_text(
+        'name = "Demo"\ndefaultTargets = ["Demo"]\n\n[[lean_lib]]\nname = "Demo"\nglobs = ["Demo.+"]\n',
+        encoding="utf-8",
+    )
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\nprivate theorem hidden : True := by\n  trivial\n\n"
+        "theorem pubThm : True := by\n  trivial\n\nend\n",
+        encoding="utf-8",
+    )
+    (pkg / "ImportAllUser.lean").write_text(
+        "module\nimport all Demo.Core\npublic section\ntheorem u : True := by\n  trivial\nend\n",
+        encoding="utf-8",
+    )
+    for i in range(6):
+        (pkg / f"Leaf{i}.lean").write_text(
+            f"module\npublic import Demo.Core\npublic section\ntheorem l{i} : True := by\n  trivial\nend\n",
+            encoding="utf-8",
+        )
+    (pkg / "NonModule.lean").write_text(
+        "theorem nm : True := by\n  trivial\n",
+        encoding="utf-8",
+    )
+    (pkg / "NonModuleUser.lean").write_text(
+        "import Demo.NonModule\ntheorem nmu : True := by\n  trivial\n",
+        encoding="utf-8",
+    )
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+    git("init", "-q")
+    git("config", "user.email", "test@example.com")
+    git("config", "user.name", "Test")
+    git("add", ".")
+    git("commit", "-q", "-m", "base")
+    base_sha = git("rev-parse", "HEAD")
+
+    timings_path = tmp_path / "timings.json"
+    timings_path.write_text(
+        json.dumps({f"Demo.Leaf{i}": 10.0 for i in range(6)} | {"Demo.Core": 5.0}),
+        encoding="utf-8",
+    )
+
+    # 1. No Lean changes -> warm (0 direct, 0 impacted).
+    res0 = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    assert res0["cold"] is False
+    assert res0["direct_files"] == 0
+    assert res0["impacted_modules"] == 0
+
+    # 2. Proof-body-only edit to Demo.Core -> does NOT fan out to Leaf0..Leaf5,
+    #    only rebuilds Demo.Core + its direct `import all` caller ImportAllUser.
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\nprivate theorem hidden : True := by\n  exact True.intro\n\n"
+        "theorem pubThm : True := by\n  exact True.intro\n\nend\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "proof-only")
+    res_proof = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    assert res_proof["cold"] is False
+    assert res_proof["direct_files"] == 1
+    assert res_proof["impacted_modules"] == 2  # Core + ImportAllUser, NOT Leaf0..Leaf5
+
+    # 3. Exposing `private theorem hidden` -> invalidates all 7 downstream modules -> cold!
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\ntheorem hidden : True := by\n  exact True.intro\n\n"
+        "theorem pubThm : True := by\n  exact True.intro\n\nend\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "expose-public")
+    res_pub = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    assert res_pub["cold"] is True
+    assert res_pub["interface_modules"] == 1
+    assert res_pub["impacted_modules"] == 8  # Core + ImportAllUser + Leaf0..Leaf5
+    assert res_pub["top_fanout"][0] == {"module": "Demo.Core", "downstream": 7}
+
+    # 4. Proof edit in a non-`module` file conservatively invalidates downstream importers.
+    head_before_nm = git("rev-parse", "HEAD")
+    (pkg / "NonModule.lean").write_text(
+        "theorem nm : True := by\n  exact True.intro\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "non-module-edit")
+    res_nm = shards.estimate_warm_rebuild(
+        lean_dir, head_before_nm, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    assert res_nm["interface_modules"] == 1
+    assert res_nm["impacted_modules"] == 2  # NonModule + NonModuleUser
