@@ -575,8 +575,8 @@ def HereditarilyConcentratedImpliesContinuousImageOfNuSet : Prop :=
 (Bartoszyński–Tsaban) [tsaban-2011-selection-survey, Problem 12.7, p. 20;
 pearl-2007-open-problems-ii, Ch. 9 (Tsaban), Problem 12.7, p. 105; Type A (ZFC)]. For every
 nonmeagre `X ⊆ ℕ → ℕ` and dominating `Y ⊆ ℕ → ℕ`, does there exist a Borel set
-`H ⊆ (ℕ → ℕ) × (ℕ → ℕ)` such that every meagre `M ⊆ ℕ → ℕ` lies in `{y | (x, y) ∈ H}` for some
-`x ∈ X ∪ Y`? -/
+`H ⊆ (ℕ → ℕ) × (ℕ → ℕ)` with meagre vertical sections `H_x = {y | (x, y) ∈ H}` such that every
+meagre `M ⊆ ℕ → ℕ` lies in `H_x` for some `x ∈ X ∪ Y`? -/
 def NonMeagrePlusDominatingUniversalBorelMeagre : Prop :=
   let isBorel (H : Set ((ℕ → ℕ) × (ℕ → ℕ))) : Prop :=
     ∀ 𝒮 : Set (Set ((ℕ → ℕ) × (ℕ → ℕ))),
@@ -584,6 +584,7 @@ def NonMeagrePlusDominatingUniversalBorelMeagre : Prop :=
       (∀ f : ℕ → Set ((ℕ → ℕ) × (ℕ → ℕ)), (∀ n, f n ∈ 𝒮) → (⋃ n, f n) ∈ 𝒮) → H ∈ 𝒮
   ∀ X Y : Set (ℕ → ℕ), ¬ IsMeagre X → IsDominating Y →
     ∃ H : Set ((ℕ → ℕ) × (ℕ → ℕ)), isBorel H ∧
+      (∀ x : ℕ → ℕ, IsMeagre {y : ℕ → ℕ | (x, y) ∈ H}) ∧
       ∀ M : Set (ℕ → ℕ), IsMeagre M → ∃ x ∈ X ∪ Y, M ⊆ {y : ℕ → ℕ | (x, y) ∈ H}
 
 /-! ### 5. Cardinality Thresholds and Additivity Numbers of Selection Classes -/

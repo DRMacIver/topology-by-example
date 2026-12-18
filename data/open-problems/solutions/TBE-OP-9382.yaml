@@ -1,12 +1,25 @@
 problem_id: TBE-OP-9382
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_9382"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent_not under ch (proved via ch-cardinality-less-than-c-implies-countable, countable-unique-sequential-limits-implies-well-filtered)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_9382"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent_not under ch (proved via ch-cardinality-less-than-c-implies-countable, countable-unique-sequential-limits-implies-well-filtered)."
+    points: 5
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op9382"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 5
+    notes: >-
+      When CH fails, use the compact-complement topology on the countable ordinals. Sequences and candidate limits lie in compact initial intervals, so limits remain unique. The coherent locally compact T1 copy is not KC and therefore cannot be well-filtered.

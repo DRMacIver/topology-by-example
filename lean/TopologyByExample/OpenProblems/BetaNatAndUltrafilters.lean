@@ -442,27 +442,27 @@ def EveryPointHasRkIncomparablePartner : Prop :=
   ∀ p : BetaNatRemainder, ∃ q : BetaNatRemainder,
     ¬ IsRudinKeislerBelow p.val q.val ∧ ¬ IsRudinKeislerBelow q.val p.val
 
-/-- Strictly decreasing `ω₁`-chain of copies of `βℕ` with one-point intersection under `¬CH`
-[hart-van-mill-2025, Question 58, p. 18; Type B (Consistency)]. Under `¬CH`, can `ℕ*` contain a
-strictly decreasing `ω₁`-chain of topological copies of `βℕ` whose intersection is a singleton? -/
+/-- Strictly decreasing `ω₁`-chain of copies of `βℕ` with one-point intersection
+[hart-van-mill-2025, Question 58, p. 18; Type A (ZFC)]. The case of length `ω₁`: does `ℕ*`
+contain a strictly decreasing `ω₁`-chain of topological copies of `βℕ` whose intersection is a
+singleton? -/
 def DecreasingOmega1ChainBetaNatOnePointIntersection : Prop :=
-  Cardinal.continuum.{0} ≠ (ℵ₁ : Cardinal.{0}) ∧
-    ∃ K : OrdinalCombinatorics.OmegaOne → Set BetaNatRemainder,
-      (∀ α, Nonempty (K α ≃ₜ Ultrafilter ℕ)) ∧
-      (∀ α β, α < β → K β ⊂ K α) ∧
-      ∃ p : BetaNatRemainder, ⋂ α, K α = {p}
+  ∃ K : OrdinalCombinatorics.OmegaOne → Set BetaNatRemainder,
+    (∀ α, Nonempty (K α ≃ₜ Ultrafilter ℕ)) ∧
+    (∀ α β, α < β → K β ⊂ K α) ∧
+    ∃ p : BetaNatRemainder, ⋂ α, K α = {p}
 
 /-- Unbounded Rudin–Frolík chain of cardinality `𝔠` without CH [hart-van-mill-2025, Question 60,
-p. 19; Type A (ZFC)]. Under `¬CH`, does there exist an unbounded chain of cardinality `𝔠` of
-pairwise non-RF-equivalent points in the Rudin–Frolík order on `ℕ*`? -/
+p. 19; Type A (ZFC)]. Under `¬CH`, does there exist an unbounded chain of order type `𝔠` in the
+Rudin–Frolík order on `ℕ*`, that is, a strictly RF-increasing sequence indexed by the initial
+ordinal of `𝔠` with no RF upper bound? -/
 def UnboundedRfChainOfLengthContinuumWithoutCh : Prop :=
   let rfLe (p q : BetaNatRemainder) : Prop :=
     ∃ f : Ultrafilter ℕ → Ultrafilter ℕ, IsEmbedding f ∧ f p.val = q.val
   Cardinal.continuum.{0} ≠ (ℵ₁ : Cardinal.{0}) →
-    ∃ C : Set BetaNatRemainder, #C = (𝔠 : Cardinal.{0}) ∧
-      (∀ p ∈ C, ∀ q ∈ C, p ≠ q →
-        (rfLe p q ∧ ¬ rfLe q p) ∨ (rfLe q p ∧ ¬ rfLe p q)) ∧
-      ¬ ∃ u : BetaNatRemainder, ∀ p ∈ C, rfLe p u
+    ∃ e : (Cardinal.continuum.{0}).ord.ToType → BetaNatRemainder,
+      (∀ α β, α < β → rfLe (e α) (e β) ∧ ¬ rfLe (e β) (e α)) ∧
+      ¬ ∃ u : BetaNatRemainder, ∀ α, rfLe (e α) u
 
 /-- Every finite partial order embeds in the Rudin–Keisler order [hart-van-mill-2025, Question 61,
 p. 19; Type A (ZFC)]. Does every finite partially ordered set embed order-isomorphically into the
@@ -686,12 +686,14 @@ def CharacterInversionUniformUltrafilters : Prop :=
 /-- Ultrapower of `ℝ` strictly larger than its Archimedean quotient [hart-van-mill-2025,
 Question 66, p. 20; Type A (ZFC)]. Does there exist an infinite cardinal `κ` and a uniform
 ultrafilter `p ∈ U(κ)` such that `|ℝ^κ / p|` exceeds the cardinality of its quotient by
-Archimedean equivalence? -/
+Archimedean equivalence, and that quotient has cardinality `𝔠`? -/
 def UltrapowerRealsExceedsArchimedeanQuotient : Prop :=
   ∃ (κ : Type) (p : Ultrafilter κ), Infinite κ ∧ (∀ A : Set κ, A ∈ p → #A = #κ) ∧
     #{C : Set (κ → ℝ) | ∃ f : κ → ℝ, C = {g : κ → ℝ |
         ∃ n : ℕ, {i : κ | |f i| ≤ (n : ℝ) * |g i| ∧ |g i| ≤ (n : ℝ) * |f i|} ∈ p}} <
-      #{C : Set (κ → ℝ) | ∃ f : κ → ℝ, C = {g : κ → ℝ | {i : κ | f i = g i} ∈ p}}
+      #{C : Set (κ → ℝ) | ∃ f : κ → ℝ, C = {g : κ → ℝ | {i : κ | f i = g i} ∈ p}} ∧
+    #{C : Set (κ → ℝ) | ∃ f : κ → ℝ, C = {g : κ → ℝ |
+        ∃ n : ℕ, {i : κ | |f i| ≤ (n : ℝ) * |g i| ∧ |g i| ≤ (n : ℝ) * |f i|} ∈ p}} = 𝔠
 
 /-- `C*`-embedded bi-Bernstein set in `U(ω₁)` [hart-van-mill-2025, Question 67, p. 20;
 Type A (ZFC)]. Does `U(ω₁)` contain a `C*`-embedded bi-Bernstein subset (a subset such that

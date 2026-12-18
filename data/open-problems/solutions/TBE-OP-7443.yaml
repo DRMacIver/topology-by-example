@@ -1,0 +1,17 @@
+problem_id: TBE-OP-7443
+resolution: equivalent
+equivalent_to: TBE-OP-7308
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.SequentialPushout.op7443_iff_op7308"
+points: 30
+notes: >-
+  In a sequentially discrete space, failure of KC for the square gives
+  an infinite compact subspace. Glue two copies along a countably infinite
+  subset of that subspace. The fold has finite fibres, preserving sequential
+  discreteness. The two compact images have noncompact intersection, ruling
+  out coherence. KC for the square implies KC, which implies coherence.
+  The gluing preserves cardinality continuum.

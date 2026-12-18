@@ -2419,27 +2419,41 @@ def SecondCountableGroupActionCompactSecondCountableOrbitSpace : Prop :=
     Topology.IsQuotientMap q → (∀ x y : X, q x = q y ↔ ∃ g : G, act g x = y) →
     T2Space Q → SecondCountableTopology Q → SecondCountableTopology X
 
+/-- Arhangel'skii--Tkachenko (2008), Ch. 10, §10.3, Open Problem 10.3.2, p. 722, with a `T₁`
+orbit space: Second-countability of a compact G-space with second-countable G and `T₁`
+second-countable X/G. If a second-countable Hausdorff topological group G acts continuously on a
+compact Hausdorff space X such that the orbit space X/G is `T₁` and second-countable, must X have
+a countable base? This is the book's question under its convention that all spaces are `T₁`;
+`SecondCountableGroupActionCompactSecondCountableOrbitSpace` asks it for a Hausdorff orbit space. -/
+def SecondCountableGroupActionCompactT1SecondCountableOrbitSpace : Prop :=
+  ∀ (G X Q : Type) [Group G] [TopologicalSpace G] [TopologicalSpace X] [TopologicalSpace Q]
+    (act : G → X → X) (q : X → Q),
+    IsTopologicalGroup G → T2Space G → SecondCountableTopology G →
+    CompactSpace X → T2Space X → IsGAction act →
+    Topology.IsQuotientMap q → (∀ x y : X, q x = q y ↔ ∃ g : G, act g x = y) →
+    T1Space Q → SecondCountableTopology Q → SecondCountableTopology X
+
 /-- Arhangel'skii--Tkachenko (2008), Ch. 10, §10.3, Open Problem 10.3.3 (Dugundji case), p. 722:
 Dugundji compactness of a compact G-space for omega-narrow G and second-countable X/G. If an
 omega-narrow Hausdorff topological group G acts continuously on a compact Hausdorff space X such
-that the orbit space X/G is Hausdorff and second-countable, must X be a Dugundji compactum? -/
+that the orbit space X/G is `T₁` and second-countable, must X be a Dugundji compactum? -/
 def OmegaNarrowGroupActionCompactSecondCountableOrbitsDugundji : Prop :=
   ∀ (G X Q : Type) [Group G] [TopologicalSpace G] [TopologicalSpace X] [TopologicalSpace Q]
     (act : G → X → X) (q : X → Q),
     IsOmegaNarrowGroup G → T2Space G → CompactSpace X → T2Space X → IsGAction act →
     Topology.IsQuotientMap q → (∀ x y : X, q x = q y ↔ ∃ g : G, act g x = y) →
-    T2Space Q → SecondCountableTopology Q → IsDugundjiCompact X
+    T1Space Q → SecondCountableTopology Q → IsDugundjiCompact X
 
 /-- Arhangel'skii--Tkachenko (2008), Ch. 10, §10.3, Open Problem 10.3.3 (dyadic case), p. 722:
 Dyadicity of a compact G-space for omega-narrow G and second-countable X/G. If an omega-narrow
 Hausdorff topological group G acts continuously on a compact Hausdorff space X such that the orbit
-space X/G is Hausdorff and second-countable, must X be a dyadic compactum? -/
+space X/G is `T₁` and second-countable, must X be a dyadic compactum? -/
 def OmegaNarrowGroupActionCompactSecondCountableOrbitsDyadic : Prop :=
   ∀ (G X Q : Type) [Group G] [TopologicalSpace G] [TopologicalSpace X] [TopologicalSpace Q]
     (act : G → X → X) (q : X → Q),
     IsOmegaNarrowGroup G → T2Space G → CompactSpace X → T2Space X → IsGAction act →
     Topology.IsQuotientMap q → (∀ x y : X, q x = q y ↔ ∃ g : G, act g x = y) →
-    T2Space Q → SecondCountableTopology Q → DyadicSpace X
+    T1Space Q → SecondCountableTopology Q → DyadicSpace X
 
 /-- Arhangel'skii--Tkachenko (2008), Ch. 10, §10.3, Open Problem 10.3.4 (Tychonoff Dugundji case),
 p. 722: Compact G_delta-subsets of Tychonoff paratopological groups are Dugundji. Is every compact

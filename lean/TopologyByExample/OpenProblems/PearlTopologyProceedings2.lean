@@ -1196,10 +1196,11 @@ def ArhangelskiiS14T1SpaceRegularCondensationSameSpread : Prop :=
 
 /-- Consistency of `c(X)⁺` always being a precaliber [pearl-2003-topology-proceedings-problems,
 Arhangel'skii Survey, From §1.5, p. 124; Type C (Consistency)]. Is it consistent with ZFC that for
-every topological space `X`, the successor cardinal `c(X)⁺` is a precaliber of `X`? -/
+every topological space `X`, the successor cardinal `c(X)⁺` is a precaliber of `X`? As usual for
+cardinal functions, the cellularity is taken to be at least `ℵ₀`, so `c(X)⁺ ≥ ℵ₁`. -/
 def ArhangelskiiS15SuccCellularityAlwaysPrecaliber : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (κ : Type),
-    #κ = Order.succ (topCellularity X) → HasPrecaliber X κ
+    #κ = Order.succ (max ℵ₀ (topCellularity X)) → HasPrecaliber X κ
 
 /-- Does `2^{ℵ₀} < 2^{ℵ₁}` imply an L-space with a point-countable base?
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §1.6, p. 125;
@@ -1620,11 +1621,12 @@ def Chattanooga2NormalKSpaceNotCollectionwiseNormal : Prop :=
 
 /-- Lutzer's embedding problem for GO-spaces with a `σ`-discrete dense subspace
 [pearl-2003-topology-proceedings-problems, Chattanooga 1996, Problem 4, p. 153; Type A (ZFC)]. Can
-every generalized ordered (GO) space with a `σ`-discrete dense subspace be embedded in a perfectly
-normal LOTS? -/
+every perfect generalized ordered (GO) space with a `σ`-discrete dense subspace be embedded in a
+perfectly normal LOTS? The GO-space is assumed perfectly normal, since perfect normality is
+hereditary and so is necessary for such an embedding. -/
 def Chattanooga4GoSpaceSigmaDiscreteDenseEmbedsPerfectLots : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    IsGOSpace X →
+    IsGOSpace X → PerfectlyNormalSpace X →
     (∃ D : ℕ → Set X, (∀ n, IsDiscrete (D n)) ∧ Dense (⋃ n, D n)) →
     ∃ (Y : Type) (_ : TopologicalSpace Y) (e : X → Y),
       IsLots Y ∧ PerfectlyNormalSpace Y ∧ IsEmbedding e
@@ -2095,14 +2097,17 @@ def Lewis32BellamyInverseLimitRp2EssentialBondingFpp : Prop :=
 /-- Almost continuous retraction problem for nonseparating plane continua with dense arc components
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 33, p. 169; Type A (ZFC)]. If `X` is a
 nonseparating plane continuum with every arc component dense, must `X` be an almost continuous
-retract of a closed disk containing it? -/
+retract of a closed disk `D` containing it? The retraction `r : D → X` is almost continuous as a
+map into `D`: every open neighbourhood of its graph in `D × D` contains the graph of a continuous
+map `D → D`. -/
 def Lewis33NonseparatingPlaneDenseArcComponentsAlmostContRetract : Prop :=
   ∀ X : Set (ℝ × ℝ), IsNonseparatingPlaneContinuum X →
     (∀ x : ↥X, Dense {y : ↥X | y = x ∨
       ∃ e : unitInterval → ↥X, IsEmbedding e ∧ e 0 = x ∧ e 1 = y}) →
-    ∀ D : Set (ℝ × ℝ), X ⊆ D →
+    ∀ D : Set (ℝ × ℝ), ∀ hXD : X ⊆ D,
       Nonempty (↥D ≃ₜ {p : ℝ × ℝ // p.1 ^ 2 + p.2 ^ 2 ≤ 1}) →
-      ∃ r : ↥D → ↥X, IsAlmostContinuous r ∧ ∀ x : ↥X, ∀ hx : x.val ∈ D, r ⟨x.val, hx⟩ = x
+      ∃ r : ↥D → ↥X, IsAlmostContinuous (fun d : ↥D => Set.inclusion hXD (r d)) ∧
+        ∀ x : ↥X, r (Set.inclusion hXD x) = x
 
 /-- Bellamy's commuting-map fixed-point problem on tree-like continua
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 34, p. 169; Type A (ZFC)]. If a continuous
@@ -2827,13 +2832,15 @@ def Lewis163CookMinimalPositiveSpanMonotoneImagePositiveSpan : Prop :=
 /-- Cook's nested simple closed curves span problem in the plane
 [pearl-2003-topology-proceedings-problems, Lewis, Problem 164 (UHPB 173), p. 181; Type A (ZFC)].
 Do there exist two simple closed curves `J, K ⊆ ℝ²` such that `K` lies in the bounded
-complementary domain of `J` and the span of `K` exceeds the span of `J`? -/
+complementary domain of `J` and the span of `K` exceeds the span of `J`? Spans are computed in
+the Euclidean metric of the plane. -/
 def Lewis164CookNestedSimpleClosedCurvesSpanExceedsOuter : Prop :=
-  ∃ J K : Set (ℝ × ℝ),
+  ∃ J K : Set (EuclideanSpace ℝ (Fin 2)),
     Nonempty (↥J ≃ₜ Circle) ∧ Nonempty (↥K ≃ₜ Circle) ∧
-    (∃ U : Set (ℝ × ℝ), IsOpen U ∧ IsConnected U ∧ U ⊆ Jᶜ ∧
-      (∀ V : Set (ℝ × ℝ), IsOpen V → IsConnected V → U ⊆ V → V ⊆ Jᶜ → V = U) ∧
-      (∃ R : ℝ, ∀ p ∈ U, dist p ((0 : ℝ), (0 : ℝ)) < R) ∧ K ⊆ U) ∧
+    (∃ U : Set (EuclideanSpace ℝ (Fin 2)), IsOpen U ∧ IsConnected U ∧ U ⊆ Jᶜ ∧
+      (∀ V : Set (EuclideanSpace ℝ (Fin 2)), IsOpen V → IsConnected V → U ⊆ V → V ⊆ Jᶜ →
+        V = U) ∧
+      (∃ R : ℝ, ∀ p ∈ U, ‖p‖ < R) ∧ K ⊆ U) ∧
     ∃ ε : ℝ, 0 < ε ∧
       (∃ Z : Set (↥K × ↥K), IsCompact Z ∧ IsConnected Z ∧ Z.Nonempty ∧
         Prod.fst '' Z = Prod.snd '' Z ∧ ∀ p ∈ Z, ε ≤ dist p.1 p.2) ∧

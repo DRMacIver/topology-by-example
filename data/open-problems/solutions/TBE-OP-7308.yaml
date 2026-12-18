@@ -1,0 +1,16 @@
+problem_id: TBE-OP-7308
+resolution: equivalent
+equivalent_to: TBE-OP-7194
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OpenOverlap.op7308_iff_op7194"
+points: 30
+notes: >-
+  An infinite compact saturated set without injective convergent sequences
+  cannot be Noetherian. Glue two copies of the ambient space along an open
+  set meeting it in a noncompact subset. The resulting compact saturated
+  sheets have noncompact intersection, ruling out coherence.
+  An injection and the surjection from the disjoint sum preserve cardinality continuum.
