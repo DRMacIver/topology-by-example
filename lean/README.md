@@ -748,6 +748,11 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/SelectorLadder.lean` constructs a countable scattered Fréchet–Urysohn space with connected neighbourhoods but no path to its tip.
 - `TopologyByExample/Spaces/CofiniteSpokes.lean` constructs a coherent T₁ space with compact open neighbourhoods and a point with no compact closed neighbourhood.
 - `TopologyByExample/Spaces/KirchPrivateTree.lean` gives a coherent product using the Kirch space.
+- `TopologyByExample/Spaces/UltrafilterBlockTree.lean` uses a free ultrafilter in place of the cofinite filter on each block.
+- `TopologyByExample/Spaces/CompactChainFan.lean` with `CompactChainFanConnected`, `CompactChainFanCover` and `CompactChainFanLimits` studies fans of chains. `CompactChainFanCofinite` and `CompactChainFanRational` give two choices of block.
+- `TopologyByExample/Spaces/DyadicBouquet.lean` joins countably many dyadic trees with a common neighbourhood condition.
+- `TopologyByExample/Spaces/CompactLeafLimit.lean` adds a limit at infinity to the rational duplicate.
+- `TopologyByExample/Theorems/DispersionCompact.lean` proves focal point criteria for countable biconnected spaces.
 - `TopologyByExample/Spaces/RayTip.lean` adjoins a limit to the isolated vertices of a Khalimsky ray.
 - `TopologyByExample/Spaces/GolombFanCells.lean` and `GolombFan.lean` build a fan over the Golomb plane.
 - `TopologyByExample/Theorems/LeafLimit.lean` gives a topology with a limit of private leaves.

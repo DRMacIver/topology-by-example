@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.DispersionPoint
 
 /-!
-# Covers of the tree of cofinite blocks
+# Covers and connected partitions of trees of filter blocks
 
 A point belongs to only finitely many cones of descendants. In contrast,
 every open set meeting a child block meets each open neighbourhood of
@@ -26,23 +26,25 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.CofiniteTree
 
-private def origin : Space := []
+variable {F : Filter ℕ}
 
-private def ancestors : List (Bool × ℕ) → Set (Space × Bool)
+private def origin : Tree F := []
+
+private def ancestors : List (Bool × ℕ) → Set (Tree F × Bool)
   | [] => ∅
   | (b, _) :: x => insert (x, b) (ancestors x)
 
-private def cone (i : Space × Bool) : Set Space := {z | i ∈ ancestors z}
+private def cone (i : Tree F × Bool) : Set (Tree F) := {z | i ∈ ancestors z}
 
-private theorem cone_child (i : Space × Bool) (x : Space) (b : Bool) (n : ℕ) :
+private theorem cone_child (i : Tree F × Bool) (x : Tree F) (b : Bool) (n : ℕ) :
     child x b n ∈ cone i ↔ i = (x, b) ∨ x ∈ cone i := Iff.rfl
 
-private theorem cone_open (i : Space × Bool) : IsOpen (cone i) := by
+private theorem cone_open (i : Tree F × Bool) : IsOpen (cone i) := by
   rintro x b ⟨z, rfl | ⟨n, rfl⟩, hz⟩
   · exact Eventually.of_forall fun _ ↦ Or.inr hz
   exact Eventually.of_forall fun _ ↦ hz
 
-private theorem ancestors_finite (x : List (Bool × ℕ)) : (ancestors x).Finite := by
+private theorem ancestors_finite (x : List (Bool × ℕ)) : (ancestors (F := atTop) x).Finite := by
   induction x with
   | nil => exact finite_empty
   | cons p x ih => exact ih.insert (x, p.1)
@@ -57,7 +59,8 @@ instance : MetacompactSpace Space := by
   classical
   constructor
   intro U ho hc
-  obtain ⟨W, hw, hr⟩ := mem_sUnion.mp (hc.symm ▸ mem_univ origin : origin ∈ ⋃₀ U)
+  let o : Space := origin
+  obtain ⟨W, hw, hr⟩ := mem_sUnion.mp (hc.symm ▸ mem_univ o : o ∈ ⋃₀ U)
   have localCover (i : Space × Bool) : ∃ F : Set (Set Space), F.Finite ∧ F ⊆ U ∧
       range (child i.1 i.2) ⊆ ⋃₀ F := by
     obtain ⟨F, hf, hfin, hs⟩ := (compact_siblings i).elim_finite_subcover_image
@@ -94,15 +97,22 @@ instance : MetacompactSpace Space := by
   obtain ⟨i, u, hu, rfl⟩ := mem_iUnion.mp hv
   exact ⟨u, hs i hu, inter_subset_left⟩
 
-private def marker (n : ℕ) := child (child origin false n) false 0
+local notation "root" => (origin (F := F))
+
+private def marker (n : ℕ) : Tree F := child (child root false n) false 0
+
+section
+
+variable [F.NeBot]
 
 /-- A locally finite refinement cannot cover markers above all the children of one block. -/
-theorem not_countablyParacompact : ¬ CountablyParacompactSpace Space := by
+theorem tree_not_countablyParacompact [Fact (F ≤ atTop)] :
+    ¬ CountablyParacompactSpace (Tree F) := by
   intro h
-  let U := fun k : ℕ ↦ {z | ∀ n, z = marker n → n < k}
+  let U := fun k : ℕ ↦ {z : Tree F | ∀ n, z = marker n → n < k}
   have ho (k) : IsOpen (U k) := by
     intro x b _
-    refine (eventually_gt_atTop 0).mono fun i hi n he ↦ ?_
+    refine ((eventually_gt_atTop 0).filter_mono (Fact.out : F ≤ atTop)).mono fun i hi n he ↦ ?_
     exact (hi.ne (child_inj.mp he).2.2.symm).elim
   have hc : ⋃₀ range U = univ := by
     apply eq_univ_of_forall
@@ -115,24 +125,25 @@ theorem not_countablyParacompact : ¬ CountablyParacompactSpace Space := by
     exact mem_sUnion.mpr ⟨_, mem_range_self 0, fun n he ↦ (hz ⟨n, he⟩).elim⟩
   obtain ⟨V, hv, hcov, hf, hr⟩ := h.locallyFinite_refinement _ (countable_range U)
     (forall_mem_range.mpr ho) hc
-  obtain ⟨W, hw, hfin⟩ := hf origin
+  obtain ⟨W, hw, hfin⟩ := hf root
   obtain ⟨O, hs, hop, hx⟩ := mem_nhds_iff.mp hw
-  have he := hop origin false ⟨origin, self_mem_block _ _, hx⟩
+  have he := hop root false ⟨root, self_mem_block _ _, hx⟩
   choose k hk using fun v : V ↦ show ∃ i, v.val ⊆ U i from by
     obtain ⟨_, ⟨i, rfl⟩, hsub⟩ := hr _ v.property
     exact ⟨i, hsub⟩
   obtain ⟨N, hn⟩ := (hfin.image k).bddAbove
-  obtain ⟨n, hno, hge⟩ := (he.and (eventually_ge_atTop N)).exists
+  obtain ⟨n, hno, hge⟩ := (he.and ((eventually_ge_atTop N).filter_mono
+    (Fact.out : F ≤ atTop))).exists
   obtain ⟨v, hvm, hm⟩ := mem_sUnion.mp (hcov.symm ▸ mem_univ (marker n) : marker n ∈ ⋃₀ V)
-  let y := child origin false n
+  let y := child root false n
   obtain ⟨i, hi, hi'⟩ := ((hv v hvm y false ⟨marker n, child_mem_block _ _ _, hm⟩).and
     (hop y false ⟨y, self_mem_block _ _, hno⟩)).exists
   have hle : k ⟨v, hvm⟩ ≤ N := hn ⟨⟨v, hvm⟩, ⟨_, hi, hs hi'⟩, rfl⟩
   exact (not_lt_of_ge (hle.trans hge)) (hk ⟨v, hvm⟩ hm n rfl)
 
-private theorem cone_side (b : Bool) {A B : Set Space} (ha : IsOpen A) (hb : IsOpen B)
-    (hc : cone (origin, b) ⊆ A ∪ B) (hd : ¬ (cone (origin, b) ∩ (A ∩ B)).Nonempty)
-    (h : child origin b 0 ∈ A) : cone (origin, b) ⊆ A := by
+private theorem cone_side (b : Bool) {A B : Set (Tree F)} (ha : IsOpen A) (hb : IsOpen B)
+    (hc : cone (root, b) ⊆ A ∪ B) (hd : ¬ (cone (root, b) ∩ (A ∩ B)).Nonempty)
+    (h : child root b 0 ∈ A) : cone (root, b) ⊆ A := by
   intro z
   change List (Bool × ℕ) at z
   induction z with
@@ -142,7 +153,7 @@ private theorem cone_side (b : Bool) {A B : Set Space} (ha : IsOpen A) (hb : IsO
     intro hz
     refine (hc hz).resolve_right fun hzb ↦ ?_
     have hm : (block x c ∩ A).Nonempty := by
-      rcases (cone_child (origin, b) x c n).mp hz with he | hx
+      rcases (cone_child (root, b) x c n).mp hz with he | hx
       · rw [← (Prod.mk.inj he).1, ← (Prod.mk.inj he).2]
         exact ⟨_, child_mem_block _ _ _, h⟩
       exact ⟨_, self_mem_block x c, ih hx⟩
@@ -150,52 +161,62 @@ private theorem cone_side (b : Bool) {A B : Set Space} (ha : IsOpen A) (hb : IsO
       (hb x c ⟨child x c n, child_mem_block x c n, hzb⟩)).exists
     exact hd ⟨child x c k, hz, hk⟩
 
-private theorem cone_preconnected (b : Bool) : IsPreconnected (cone (origin, b)) := by
+private theorem cone_preconnected (b : Bool) : IsPreconnected (cone (root, b)) := by
   rintro A B ha hb hc ⟨u, hu, hua⟩ ⟨v, hv, hvb⟩
   by_contra hd
-  rcases hc (show child origin b 0 ∈ cone (origin, b) from Or.inl rfl) with h | h
+  rcases hc (show child root b 0 ∈ cone (root, b) from Or.inl rfl) with h | h
   · exact hd ⟨v, hv, cone_side b ha hb hc hd h hv, hvb⟩
   have hsub := cone_side b hb ha (by rwa [union_comm]) (by rwa [inter_comm B A]) h
   exact hd ⟨u, hu, hua, hsub hu⟩
 
-private theorem split_cones : (cone (origin, false))ᶜ = insert origin (cone (origin, true)) := by
+omit [F.NeBot] in
+private theorem split_cones : (cone (root, false))ᶜ = insert root (cone (root, true)) := by
   ext z
   change List (Bool × ℕ) at z
   induction z with
   | nil => exact iff_of_true (fun h ↦ h) (Or.inl rfl)
   | cons p x ih =>
     rcases p with ⟨b, n⟩
-    change Space at x
-    have hn : child x b n ≠ origin := fun h ↦ List.cons_ne_nil _ _ h
-    change child x b n ∈ (cone (origin, false))ᶜ ↔
-      child x b n ∈ insert origin (cone (origin, true))
+    change (Tree F) at x
+    have hn : child x b n ≠ root := fun h ↦ List.cons_ne_nil _ _ h
+    change child x b n ∈ (cone (root, false))ᶜ ↔
+      child x b n ∈ insert root (cone (root, true))
     rw [mem_compl_iff, mem_insert_iff, or_iff_right hn, cone_child, cone_child]
-    by_cases hx : x = origin
+    by_cases hx : x = root
     · subst x
-      have h (c : Bool) : origin ∉ cone (origin, c) := fun h ↦ h
+      have h (c : Bool) : root ∉ cone (root, c) := fun h ↦ h
       cases b <;> simp [h]
     rw [mem_compl_iff, mem_insert_iff, or_iff_right hx] at ih
     simpa [Ne.symm hx] using ih
 
 /-- Split the tree at the root and keep the root on one side. -/
-theorem not_biconnected : ¬ BiconnectedSpace Space := by
+theorem tree_not_biconnected : ¬ BiconnectedSpace (Tree F) := by
   intro h
-  have hr : origin ∈ closure (cone (origin, true)) := by
+  have hr : root ∈ closure (cone (root, true)) := by
     refine mem_closure_iff.mpr fun U ho hu ↦ ?_
-    obtain ⟨n, hn⟩ := (ho origin true ⟨origin, self_mem_block _ _, hu⟩).exists
-    exact ⟨child origin true n, hn, Or.inl rfl⟩
-  have hc : IsPreconnected (cone (origin, false))ᶜ := by
+    obtain ⟨n, hn⟩ := (ho root true ⟨root, self_mem_block _ _, hu⟩).exists
+    exact ⟨child root true n, hn, Or.inl rfl⟩
+  have hc : IsPreconnected (cone (root, false))ᶜ := by
     rw [split_cones]
     exact (cone_preconnected true).subset_closure (subset_insert _ _)
       (insert_subset hr subset_closure)
-  have many (b : Bool) : ¬ (cone (origin, b)).Subsingleton := by
+  have many (b : Bool) : ¬ (cone (root, b)).Subsingleton := by
     intro hs
-    have he := hs (show child origin b 0 ∈ cone (origin, b) from Or.inl rfl)
-      (show child origin b 1 ∈ cone (origin, b) from Or.inl rfl)
+    have he := hs (show child root b 0 ∈ cone (root, b) from Or.inl rfl)
+      (show child root b 1 ∈ cone (root, b) from Or.inl rfl)
     simp at he
   have hh := (h.partition_subsingleton _ _ (cone_preconnected false) hc disjoint_compl_right
     (union_compl_self _)).resolve_left (many false)
   rw [split_cones] at hh
   exact many true fun _ ha _ hb ↦ hh (Or.inr ha) (Or.inr hb)
+
+end
+
+/-- The tree of cofinite blocks is not countably paracompact. -/
+theorem not_countablyParacompact : ¬ CountablyParacompactSpace Space :=
+  tree_not_countablyParacompact
+
+/-- The tree of cofinite blocks splits into two infinite connected pieces. -/
+theorem not_biconnected : ¬ BiconnectedSpace Space := tree_not_biconnected
 
 end TopologyByExample.CofiniteTree

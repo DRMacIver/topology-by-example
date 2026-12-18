@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.CofiniteTree
 
 /-!
-# A connected regular open basis for the tree of cofinite blocks
+# A connected regular open basis for trees of filter blocks
 
 Start at a point and its siblings in an open set, then move down
 through children in that set. Closure adds only points in blocks meeting the piece.
@@ -23,16 +23,18 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.CofiniteTree
 
-private inductive Reach (x : Space) (U : Set Space) : Space → Prop
+variable {F : Filter ℕ}
+
+private inductive Reach (x : Tree F) (U : Set (Tree F)) : Tree F → Prop
   | start : Reach x U x
-  | sibling (y : Space) (b : Bool) (i j : ℕ) (he : x = child y b i) (hj : child y b j ∈ U) :
+  | sibling (y : Tree F) (b : Bool) (i j : ℕ) (he : x = child y b i) (hj : child y b j ∈ U) :
       Reach x U (child y b j)
-  | down {y : Space} (b : Bool) (i : ℕ) (hy : Reach x U y) (hi : child y b i ∈ U) :
+  | down {y : Tree F} (b : Bool) (i : ℕ) (hy : Reach x U y) (hi : child y b i ∈ U) :
       Reach x U (child y b i)
 
-private def piece (x : Space) (U : Set Space) : Set Space := {z | Reach x U z}
+private def piece (x : Tree F) (U : Set (Tree F)) : Set (Tree F) := {z | Reach x U z}
 
-variable {x y : Space} {U : Set Space} {b : Bool} {n : ℕ}
+variable {x y : Tree F} {U : Set (Tree F)} {b : Bool} {n : ℕ}
 
 private theorem piece_subset (hx : x ∈ U) : piece x U ⊆ U := by
   intro z hz
@@ -41,7 +43,7 @@ private theorem piece_subset (hx : x ∈ U) : piece x U ⊆ U := by
   | sibling _ _ _ _ _ h => exact h
   | down _ _ _ h => exact h
 
-private theorem parent_or {z : Space} (h : z ∈ piece x U) :
+private theorem parent_or {z : Tree F} (h : z ∈ piece x U) :
     ∀ y b n, z = child y b n → y ∈ piece x U ∨ ∃ i, x = child y b i := by
   cases h with
   | start => exact fun _ _ n he ↦ Or.inr ⟨n, he⟩
@@ -66,12 +68,12 @@ private theorem open_piece (ho : IsOpen U) (hx : x ∈ U) : IsOpen (piece x U) :
   · exact Reach.down b n hy hn
   exact Reach.sibling y b i n hi hn
 
-private def parent (x : Space) : Space := List.tail x
+private def parent (x : Tree F) : Tree F := List.tail x
 
-private def touched (x : Space) (U : Set Space) (y : Space) (b : Bool) : Prop :=
+private def touched (x : Tree F) (U : Set (Tree F)) (y : Tree F) (b : Bool) : Prop :=
   y ∈ piece x U ∨ ∃ i, x = child y b i
 
-private def envelope (x : Space) (U : Set Space) : Set Space :=
+private def envelope (x : Tree F) (U : Set (Tree F)) : Set (Tree F) :=
   insert (parent x) (piece x U ∪ {z | ∃ y b n, z = child y b n ∧ touched x U y b})
 
 private theorem block_subset (h : touched x U y b) : block y b ⊆ envelope x U := by
@@ -88,12 +90,18 @@ private theorem touched_of_child (hne : child y b n ≠ parent x)
   obtain ⟨rfl, rfl, rfl⟩ := child_inj.mp he
   exact ht
 
-private theorem closure_piece (x : Space) (U : Set Space) :
+section
+
+variable [Fact (F ≤ atTop)]
+
+private theorem closure_piece (x : Tree F) (U : Set (Tree F)) :
     closure (piece x U) ⊆ envelope x U := by
   refine closure_minimal (fun _ h ↦ Or.inr (Or.inl h)) (isOpen_compl_iff.mp ?_)
   rintro y b ⟨z, hz, h⟩
   exact (eventually_ne y b (parent x)).mono fun _ hn hc ↦
     h (block_subset (touched_of_child hn hc) hz)
+
+variable [F.NeBot]
 
 private theorem regular_piece (ho : IsOpen U) (hx : x ∈ U) : IsRegularOpen (piece x U) := by
   refine Subset.antisymm ?_ (interior_maximal subset_closure (open_piece ho hx))
@@ -109,15 +117,19 @@ private theorem regular_piece (ho : IsOpen U) (hx : x ∈ U) : IsRegularOpen (pi
   · exact h
   cases (child_inj.mp (hi.symm.trans hj)).2.1
 
-instance : SemiregularSpace Space := by
+instance : SemiregularSpace (Tree F) := by
   refine semiregularSpace_iff_isRegularOpen.mpr
     (isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.isOpen) ?_)
   exact fun x U hx ho ↦ ⟨_, regular_piece ho hx, Reach.start, piece_subset hx⟩
 
-private theorem piece_side {A B : Set Space} (ho : IsOpen (piece x U))
+end
+
+variable [F.NeBot]
+
+private theorem piece_side {A B : Set (Tree F)} (ho : IsOpen (piece x U))
     (ha : IsOpen A) (hb : IsOpen B) (hc : piece x U ⊆ A ∪ B)
     (hd : ¬ (piece x U ∩ (A ∩ B)).Nonempty) (hx : x ∈ A) : piece x U ⊆ A := by
-  have step (y : Space) (b : Bool) {u v : Space} (hu : u ∈ block y b) (hv : v ∈ block y b)
+  have step (y : Tree F) (b : Bool) {u v : Tree F} (hu : u ∈ block y b) (hv : v ∈ block y b)
       (hua : u ∈ A) (hvp : v ∈ piece x U) : v ∈ A := by
     refine (hc hvp).resolve_right fun hvb ↦ ?_
     obtain ⟨i, hi⟩ := ((ho y b ⟨v, hv, hvp⟩).and
@@ -143,20 +155,20 @@ private theorem piece_preconnected (ho : IsOpen U) (hx : x ∈ U) :
     (by rwa [inter_comm B A]) hxB
   exact hd ⟨u, hu, hua, hsub hu⟩
 
-instance : LocallyConnectedSpace Space := by
+instance : LocallyConnectedSpace (Tree F) := by
   refine locallyConnectedSpace_iff_connected_subsets.mpr fun x U hu ↦ ?_
   obtain ⟨V, hv, ho, hx⟩ := mem_nhds_iff.mp hu
   exact ⟨_, (open_piece ho hx).mem_nhds Reach.start, piece_preconnected ho hx,
     (piece_subset hx).trans hv⟩
 
-instance : PreconnectedSpace Space := by
-  have he : piece ([] : List (Bool × ℕ)) univ = univ := by
+instance : PreconnectedSpace (Tree F) := by
+  have he : piece (F := F) [] univ = univ := by
     apply eq_univ_of_forall
     intro z
     change List (Bool × ℕ) at z
     induction z with
     | nil => exact Reach.start
     | cons a z ih => exact Reach.down a.1 a.2 ih trivial
-  exact ⟨he ▸ piece_preconnected isOpen_univ (mem_univ ([] : Space))⟩
+  exact ⟨he ▸ piece_preconnected isOpen_univ (mem_univ ([] : Tree F))⟩
 
 end TopologyByExample.CofiniteTree

@@ -414,6 +414,12 @@ public import TopologyByExample.Spaces.CombCylinderFixedPoint
 public import TopologyByExample.Spaces.CombFort
 public import TopologyByExample.Spaces.CombFortRigid
 public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.CompactChainFan
+public import TopologyByExample.Spaces.CompactChainFanCofinite
+public import TopologyByExample.Spaces.CompactChainFanConnected
+public import TopologyByExample.Spaces.CompactChainFanCover
+public import TopologyByExample.Spaces.CompactChainFanLimits
+public import TopologyByExample.Spaces.CompactChainFanRational
 public import TopologyByExample.Spaces.CompactChainSpaces
 public import TopologyByExample.Spaces.CompactDoublePowerStar
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
@@ -447,6 +453,7 @@ public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
+public import TopologyByExample.Spaces.CompactLeafLimit
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
@@ -536,6 +543,7 @@ public import TopologyByExample.Spaces.DowVanMillEDDowker.PSpaceLift
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuncanSpaceHomeomorphisms
 public import TopologyByExample.Spaces.DuplicateBranchSpace
+public import TopologyByExample.Spaces.DyadicBouquet
 public import TopologyByExample.Spaces.DyadicCofinite
 public import TopologyByExample.Spaces.DyadicCompact
 public import TopologyByExample.Spaces.DyadicCover
@@ -1171,6 +1179,7 @@ public import TopologyByExample.Spaces.UltraCopies
 public import TopologyByExample.Spaces.UltraLine
 public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.UltrafilterBlockTree
 public import TopologyByExample.Spaces.UltrafilterChain
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
@@ -1577,6 +1586,7 @@ public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
+public import TopologyByExample.Theorems.DispersionCompact
 public import TopologyByExample.Theorems.DispersionCore
 public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
