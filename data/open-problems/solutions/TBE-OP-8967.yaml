@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8967
+resolution: disproved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EDGroupTests.op8967
+points: 10
+notes: >-
+  A copy of beta N still embeds in the Hausdorff quotient. Its compact
+  image would be finite by Reznichenko's theorem, using the existing
+  HomogeneousED formalization by Lucas Wiman.
