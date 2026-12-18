@@ -1282,6 +1282,7 @@ public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChainBases
+public import TopologyByExample.Theorems.ChenDimension
 public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
@@ -1946,6 +1947,7 @@ public import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
 public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScottBridge
+public import TopologyByExample.Theorems.ScottChains
 public import TopologyByExample.Theorems.ScottPairs
 public import TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.SecondCountableDispersion
