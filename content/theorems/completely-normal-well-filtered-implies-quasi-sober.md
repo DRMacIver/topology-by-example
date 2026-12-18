@@ -14,7 +14,7 @@ Every [completely normal](../properties/completely-normal.md)
 
 ## Proof
 
-Let $F$ be an irreducible closed set. Its points are totally ordered
+Let $F$ be a nonempty irreducible closed set. Its points are totally ordered
 by the specialisation preorder up to topological indistinguishability.
 Indeed, incomparable points would have disjoint neighbourhoods by
 complete normality, contradicting irreducibility.
