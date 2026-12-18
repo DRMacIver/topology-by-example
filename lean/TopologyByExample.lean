@@ -806,6 +806,13 @@ public import TopologyByExample.Spaces.MarkedRationalFan
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
+public import TopologyByExample.Spaces.MengerRecognition
+public import TopologyByExample.Spaces.MengerRecognitionDimension
+public import TopologyByExample.Spaces.MengerRecognitionProperties
+public import TopologyByExample.Spaces.MengerRecognitionCutPoints
+public import TopologyByExample.Spaces.PeanoRecognitionMenger
+public import TopologyByExample.Spaces.PeanoRecognitionPlane
+public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
