@@ -47,10 +47,23 @@ ELEMENTARY_RULES = FIRST_NINE | {
     "weakly-lindelof-locally-countable-implies-separable",
     "weakly-lindelof-weakly-locally-compact-network-implies-separable",
 }
-# SHA-256 of sorted property names and sorted clauses before adding the original four results.
+SHATTER_44 = {
+    "connected-core-compact-para-lindelof-implies-lindelof",
+    "core-compact-pseudonormal-closed-point-implies-not-nowhere-locally-compact",
+    "core-compact-pseudonormal-t0-meta-lindelof-countably-metacompact-implies-locally-relatively-compact",
+    "core-compact-pseudonormal-t0-submetacompact-implies-locally-relatively-compact",
+    "core-compact-pseudonormal-van-douwen-d-space-implies-locally-relatively-compact",
+    "pseudonormal-t0-meta-lindelof-countably-metacompact-connected-locally-injectively-path-connected-implies-injectively-path-connected",
+    "pseudonormal-t0-submetacompact-connected-locally-injectively-path-connected-implies-injectively-path-connected",
+    "pseudonormal-van-douwen-d-space-connected-locally-injectively-path-connected-implies-injectively-path-connected",
+    "semi-hausdorff-density-at-most-c-implies-below-measurable",
+    "t0-semiregular-density-at-most-c-implies-below-measurable",
+}
+# SHA-256 of sorted property names and sorted clauses before the relevant additions.
 SAVED = {
     "a4d86878cc455541850ca567dbc30ab88637930e0521352e4190d8f5021c0897": "cube.json",
     "dac49160380e48c9c83ecd195662c0ae9e1f2d3a70029e95f717fbeca5e3158a": "cube-c10162590.json",
+    "c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0": "cube-26f2d88f3.json",
 }
 
 
@@ -120,6 +133,15 @@ def survivors(n, fixed, extra):
     return count << (n - len(fixed) - len(relevant))
 
 
+def surviving_dimension(n, fixed, extra):
+    """Largest subcube left inside a fixed cube, or None if it was eliminated."""
+    remaining = [tuple(x for x in c if -x not in fixed)
+                 for c in extra if fixed.isdisjoint(c)]
+    # Only formerly free literals remain, so each new selector costs one dimension.
+    additional = next(maxima(n, remaining), None)
+    return None if additional is None else n - len(fixed) - len(additional)
+
+
 def union_count(n, cubes, extra):
     """Count the union under extra constraints by subtracting its complement."""
     if len(cubes) == 1:
@@ -132,7 +154,7 @@ def union_count(n, cubes, extra):
 
 def replay(content, theory, after, args):
     # Recompute the characterisation clauses as well as the explicit implications.
-    rules = ELEMENTARY_RULES if args.elementary else RULES
+    rules = args.rules or RULES
     old = replace(content, theorems={k: v for k, v in content.theorems.items() if k not in rules})
     before = clauses(extract_theory_cnf(old), args.all_contexts)
     digest = hashlib.sha256(json.dumps([theory.all_props, before]).encode()).hexdigest()
@@ -153,15 +175,18 @@ def replay(content, theory, after, args):
     print("Properties in pattern order:", *(theory.all_props[i - 1] for i in support))
     cubes = list(maxima(n, before, None if args.census else support))
     dim = n - len(cubes[0])
-    results, counts = {}, Counter()
+    results, counts, dimensions = {}, Counter(), {}
     for fixed in cubes:
         pattern = "".join("+" if i in fixed else "-" if -i in fixed else "?" for i in support)
         counts[pattern] += 1
         if pattern not in results:
             results[pattern] = Fraction(survivors(n, fixed, extra), 2**dim)
+            if args.census and results[pattern]:
+                dimensions[pattern] = surviving_dimension(n, fixed, extra)
     print("Before:", len(before), "clauses, maximum dimension", dim)
     for pattern, fraction in sorted(results.items()):
-        print(pattern, fraction, f"({counts[pattern]} cubes)" if args.census else "")
+        print(pattern, fraction, f"({counts[pattern]} cubes)" if args.census else "",
+              f"largest subcube dimension {dimensions[pattern]}" if pattern in dimensions else "")
     print("Largest fraction left:", max(results.values()))
     if args.census:
         histogram = Counter()
@@ -174,7 +199,7 @@ def replay(content, theory, after, args):
         print("Always free:", n - len(set().union(*fixed_sets)))
         print("Union before and after:", union_count(n, cubes, []), union_count(n, cubes, extra))
     if args.global_count:
-        if args.elementary:
+        if rules == ELEMENTARY_RULES:
             omit = ELEMENTARY_RULES - FIRST_NINE
             first = replace(content, theorems={k: v for k, v in content.theorems.items() if k not in omit})
             middle = clauses(extract_theory_cnf(first), args.all_contexts)
@@ -193,9 +218,13 @@ def replay(content, theory, after, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--replay", action="store_true", help="measure the four rules on this checkout")
-    parser.add_argument("--elementary", action="store_true",
-                        help="replay the twenty elementary exclusions instead of the original four")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--replay", dest="rules", action="store_const", const=RULES,
+                      help="measure the four rules on this checkout")
+    mode.add_argument("--elementary", dest="rules", action="store_const", const=ELEMENTARY_RULES,
+                      help="replay the twenty elementary exclusions instead of the original four")
+    mode.add_argument("--shatter-44", dest="rules", action="store_const", const=SHATTER_44,
+                      help="replay the ten implications targeting the remaining 44-dimensional cubes")
     parser.add_argument("--census", action="store_true", help="replay and count all original cubes")
     parser.add_argument("--global-count", action="store_true",
                         help="replay and count the entire theory before and after (needs pyganak)")
@@ -209,7 +238,7 @@ def main():
         parser.error("\n".join(content.problems))
     theory = extract_theory_cnf(content)
     after = clauses(theory, args.all_contexts)
-    if args.replay or args.elementary or args.census or args.global_count:
+    if args.rules or args.census or args.global_count:
         replay(content, theory, after, args)
     fixed = next(maxima(theory.nvars, after), None)
     if fixed is None:

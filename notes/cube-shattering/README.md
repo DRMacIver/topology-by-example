@@ -7,7 +7,8 @@ dimension to **44**. A repeat on `c10162590` below illustrates why the
 dimension can also stay put after a large reduction.
 
 The [elementary exclusions](#elementary-exclusions) below remove a further
-**5.82%** of the profiles left after the repeat.
+**5.82%** of the profiles left after the repeat. A [later experiment](#shattering-the-remaining-44-dimensional-cubes)
+cuts every remaining maximum cube and brings the maximum down to **43**.
 
 All experiments use all 305 properties. Every count is an external
 computation on the Lean-verified implications and clauses induced by
@@ -159,6 +160,67 @@ Counting overlaps once, the union drops from 2,504,824,927,027,200 to
 The eleven follow-up implications leave that union unchanged but exclude
 another 1,373,039,912,415,514,743 profiles elsewhere.
 
+## Shattering the remaining 44-dimensional cubes
+
+On `26f2d88f3`, after eleven further implications, the 18,899 ZFC clauses
+admit 960 maximum cubes. We chose [one with para-Lindelöfness free](cube-26f2d88f3.json).
+Its 24 positive and 237 negative literals already satisfy every clause.
+The space is connected, T₀ and submetacompact. It is neither Lindelöf
+nor locally relatively compact.
+
+Ten implications reduce to just four constraints on this cube.
+
+* [Connected core-compact para-Lindelöf spaces are Lindelöf](../../content/theorems/connected-core-compact-para-lindelof-implies-lindelof.md).
+  Take a locally countable refinement by nonempty open sets way below
+  members of the original cover. Each meets only countably many others.
+  Since the intersection graph is connected, the refinement is countable.
+  Thus core-compactness rules out para-Lindelöfness here.
+* [Pseudonormality and core-compactness give local relative compactness](../../content/theorems/core-compact-pseudonormal-t0-submetacompact-implies-locally-relatively-compact.md)
+  under the fixed hypotheses. Each point specialises to a closed point,
+  where one can shrink an open neighbourhood to one with compact closure.
+  Thus core-compactness also rules out pseudonormality.
+* [Pseudonormality makes local injective path connectedness imply its global form](../../content/theorems/pseudonormal-t0-submetacompact-connected-locally-injectively-path-connected-implies-injectively-path-connected.md)
+  here. The key to splicing paths is that the pairs of points with
+  intersecting closures form a closed subset of the square. To see this,
+  separate a closed specialisation of the first point from the closure
+  of the second, then a closed specialisation of the second from the
+  closure of the first neighbourhood.
+* [Semiregularity and density at most the continuum force cardinality below every measurable cardinal](../../content/theorems/t0-semiregular-density-at-most-c-implies-below-measurable.md).
+  The regular opens distinguish points and are determined by their traces
+  on a dense set. The bound follows by taking power sets twice.
+
+On the first five coordinates, core-compactness leaves four choices
+for the two path properties and forces both other properties false.
+Without core-compactness there are eight choices when pseudonormality
+fails and six when it holds. The last constraint independently allows
+seven of eight triples. Thus the surviving fraction is
+$(4+8+6)/32\cdot 7/8=63/128$. This excludes **8,933,531,975,680**
+of $2^{44}$ assignments, or **50.78125%**.
+
+The first, third and fourth constraints use disjoint coordinates, so a
+surviving subcube must fix at least three more properties. Fixing
+core-compactness, pseudonormality and semiregularity false suffices.
+The fixed assignment therefore still has SAT extensions. Whether any
+of them is realised by a space remains open in this experiment.
+
+The other implications use the same arguments with alternative sources
+of closed points or regular open sets. All ten are individually necessary
+in the full theory, as witnessed by SAT assignments violating each one
+while satisfying the other nine and all the old clauses.
+
+| Former maxima | Fraction left in each | Largest subcube left |
+| ---: | ---: | ---: |
+| 240 | $63/128$ | 41 |
+| 480 | $77/128$ | 42 |
+| 240 | $637/1024$ | 42 |
+
+The maximum dimension is now **43**, so no current maximum is contained
+in any of the old maxima. Counting overlaps once, their union falls from
+1,669,883,284,684,800 to 945,180,031,057,920 profiles, a loss of **43.40%**.
+Across all 305 properties the full ZFC count before operator reductions
+falls from 35,381,245,975,625,434,334 to 34,751,598,602,649,724,520,
+a loss of **629,647,372,975,709,814** profiles (**1.78%**).
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -169,6 +231,7 @@ uv run python notes/cube-shattering/search.py --replay
 uv run python notes/cube-shattering/search.py --census
 uv run python notes/cube-shattering/search.py --census --all-contexts
 uv run python notes/cube-shattering/search.py --elementary --census
+uv run python notes/cube-shattering/search.py --shatter-44 --census
 ```
 
 The default prints one maximum cube for the current checkout. The replay
@@ -181,6 +244,9 @@ script uses the checkout's own loader. Use `--elementary` with the content
 at `6f2288a14` to remove and restore the twenty follow-up implications
 instead. Its baseline fingerprint is
 `fc28cd9424aee05d5a15a71f8fbd3d3c4f48a44ef8537e16bda45f6c37b0cd3f`.
+Use `--shatter-44` with the content at `fe03a41cf`. The baseline
+fingerprint is
+`c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
@@ -192,7 +258,9 @@ checked directly against every input clause.
 Replay blocks successive patterns of fixed and free choices on the
 properties in the selected clauses until the optimum worsens or the search is
 exhausted. It counts the remaining assignments by enumerating only the
-affected free bits. The census blocks whole cubes instead. To count
+affected free bits. The census blocks whole cubes instead. It also
+minimises the number of additional fixed literals needed to satisfy the
+new clauses inside each surviving pattern. To count
 their union, start with the literals common to all of them and subtract
 the count satisfying the negation of every cube. Repeat with the
 extra clauses imposed in both counts.
