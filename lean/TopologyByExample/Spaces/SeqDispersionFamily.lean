@@ -1063,8 +1063,8 @@ private theorem erdos_exists_norm_zero : ∃ x : Erdos, erdosNorm x = 0 := by
             simp only [evenTailFun]
             split_ifs
             · exact ⟨(1 / 2 : ℚ) ^ ((k - N) / 2 + M), by push_cast; rfl⟩
-            · exact ⟨0, by simp⟩
-            · exact ⟨0, by simp⟩⟩
+            · exact ⟨0, by simp only [Rat.cast_zero]⟩
+            · exact ⟨0, by simp only [Rat.cast_zero]⟩⟩
       obtain ⟨a, ha⟩ := exists_avoiding_bool hcnt g fun {a₁ a₂} hne _ _ heq ↦ by
         obtain ⟨j, hj⟩ := Function.ne_iff.mp hne
         have hk := congrArg (fun z : ErdosSpace ↦ ErdosSpace.inclusion z (N + 2 * j)) heq

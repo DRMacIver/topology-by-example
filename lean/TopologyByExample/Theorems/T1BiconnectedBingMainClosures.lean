@@ -1932,7 +1932,7 @@ theorem not_semiregularSpace : ¬SemiregularSpace DispersionCantorChain := by
       let c₁ := Function.update c₀ N (!c₀ N)
       have hc₁ : c₁ = c₀ := mem_singleton_iff.mp (hsub fun i hi ↦ by
         have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
-        simpa [c₁, hiN] using (hUo' i hi).2)
+        simpa only [ne_eq, hiN, not_false_eq_true, Function.update_of_ne, c₁] using (hUo' i hi).2)
       have := congrFun hc₁ N; simp only [Function.update_self, Bool.not_eq_eq_eq_not,
           Bool.eq_not_self, c₁] at this
     obtain ⟨c, hcW, hcV⟩ := (hinf.sdiff hfin).nonempty
@@ -2163,9 +2163,9 @@ theorem frechetUrysohnSpace : FrechetUrysohnSpace AttachedDispersionCantorChain 
           have hptnot : point p ∉ A := fun h ↦ hpt ⟨h, rfl⟩
           have hUo' : IsOpen (retract p ⁻¹' U) := hUo.preimage (continuous_retract p)
           obtain ⟨w, hwU, hwA⟩ := mem_closure_iff.mp hz _ hUo'
-            (by simpa [pa_retract_base] using hxU)
+            (by simpa only [mem_preimage, pa_retract_base] using hxU)
           rcases eq_base_or_point p w with ⟨y, rfl⟩ | rfl
-          · exact ⟨y, by simpa [pa_retract_base] using hwU, hwA⟩
+          · exact ⟨y, by simpa only [mem_preimage, pa_retract_base] using hwU, hwA⟩
           · exact (hptnot hwA).elim
         · have hUo' : IsOpen (retract p ⁻¹' (U \ {p})) :=
             (hUo.sdiff isClosed_singleton).preimage (continuous_retract p)
@@ -2255,10 +2255,10 @@ theorem locallyCompactSpace : LocallyCompactSpace AttachedDispersionCantorChain 
       have hKnhds : K ∈ 𝓝 (base p p) := by
         obtain ⟨V, hVK₀, hVo, hpV⟩ := mem_nhds_iff.mp hK₀nhds
         refine mem_nhds_iff.mpr ⟨retract p ⁻¹' V, ?_, hVo.preimage (continuous_retract p),
-          by simpa [pa_retract_base] using hpV⟩
+          by simpa only [mem_preimage, pa_retract_base] using hpV⟩
         intro w hw
         rcases eq_base_or_point p w with ⟨y, rfl⟩ | rfl
-        · exact Or.inr ⟨y, hVK₀ (by simpa [pa_retract_base] using hw), rfl⟩
+        · exact Or.inr ⟨y, hVK₀ (by simpa only [mem_preimage, pa_retract_base] using hw), rfl⟩
         · exact Or.inl rfl
       refine ⟨K, hKnhds, ?_, hKcomp⟩
       rintro _ (rfl | ⟨y, hyK₀, rfl⟩)
@@ -2296,7 +2296,7 @@ theorem locallyRelativelyCompactSpace :
   · obtain ⟨U, hUo, hxU, hclU⟩ :=
       LocallyRelativelyCompactSpace.exists_isOpen_isCompact_closure x
     refine ⟨retract p ⁻¹' U, hUo.preimage (continuous_retract p),
-      by simpa [pa_retract_base] using hxU, ?_⟩
+      by simpa only [mem_preimage, pa_retract_base] using hxU, ?_⟩
     have hcl_eq : retract p ⁻¹' (insert p (closure U)) =
         insert (point p) (base p '' insert p (closure U)) := by
       ext w
@@ -2316,7 +2316,7 @@ theorem locallyRelativelyCompactSpace :
   · obtain ⟨U, hUo, hpU, hclU⟩ :=
       LocallyRelativelyCompactSpace.exists_isOpen_isCompact_closure p
     refine ⟨retract p ⁻¹' U, hUo.preimage (continuous_retract p),
-      by simpa [pa_retract_point] using hpU, ?_⟩
+      by simpa only [mem_preimage, pa_retract_point] using hpU, ?_⟩
     have hcl_eq : retract p ⁻¹' closure U = insert (point p) (base p '' closure U) := by
       ext w
       rcases eq_base_or_point p w with ⟨y, rfl⟩ | rfl
@@ -2361,7 +2361,7 @@ theorem secondCategory : ¬IsMeagre (univ : Set AttachedDispersionCantorChain) :
       · simp only [mem_image, Function.comp_apply, mem_preimage, pa_retract_point]
         constructor
         · rintro ⟨_, _, h⟩; exact (pa_point_ne_base p _ h.symm).elim
-        · rintro ⟨_, _, h⟩; dsimp [p] at h; cases h
+        · rintro ⟨_, _, h⟩; dsimp only [p] at h; cases h
     rw [heq]
     exact (hemb0.isOpenMap W hWo).preimage (continuous_retract p)
   exact not_isMeagre_univ_of_open_baire hemb
@@ -3290,7 +3290,7 @@ theorem not_sequentialSpace : ¬SequentialSpace UltrafilterCantorChain := by
       rcases hj with h0 | hjA
       · rcases huS (n + N₀) with h1 | ⟨_, h2⟩
         · rw [ha_eq n, h0] at h1; cases h1
-        · exact h2 (by simp [ha_eq n, h0])
+        · exact h2 (by simp only [ha_eq n, h0, mem_singleton_iff])
       · exact hnotA hjA
     | layer m c =>
       cases m with
@@ -3581,7 +3581,7 @@ private theorem ultrafilterDouble_not_sequentialSpace (U : Type*) [TopologicalSp
       have hja : j = a n := by cases heq; rfl
       subst hja
       rcases hj with h0 | hjA
-      · exact (huS n).2 (by simp [ha_eq n, h0])
+      · exact (huS n).2 (by simp only [ha_eq n, h0, mem_singleton_iff])
       · exact hnotA hjA
     | base v =>
       obtain ⟨n, hn⟩ := Filter.Eventually.exists

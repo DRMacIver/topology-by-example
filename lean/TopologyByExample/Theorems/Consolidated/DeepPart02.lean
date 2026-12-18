@@ -208,9 +208,9 @@ theorem not_normalSpace_prod_of_countablyCompact_dense {K : Type*} [TopologicalS
       obtain ⟨V₀, hV₀V, hV₀o, hzV₀⟩ := mem_nhds_iff.1 hVz
       refine ⟨U₀, V₀, hU₀o, hV₀o, hx₀U₀, hzV₀, fun x hx w hw ↦ ?_⟩
       have h1 : |f (x, w) - f (x₀, z)| < ε / 4 := by
-        simpa [Real.dist_eq] using hUV ⟨hU₀U hx, hV₀V hw⟩
+        simpa only [Real.dist_eq, mem_ofPred_eq] using hUV ⟨hU₀U hx, hV₀V hw⟩
       have h2 : |f (x₀, w) - f (x₀, z)| < ε / 4 := by
-        simpa [Real.dist_eq] using hUV ⟨hU₀U hx₀U₀, hV₀V hw⟩
+        simpa only [Real.dist_eq, mem_ofPred_eq] using hUV ⟨hU₀U hx₀U₀, hV₀V hw⟩
       have htri : |f (x, w) - f (x₀, w)| ≤ |f (x, w) - f (x₀, z)| + |f (x₀, w) - f (x₀, z)| := by
         have := abs_sub_le (f (x, w)) (f (x₀, z)) (f (x₀, w))
         simpa only [ge_iff_le, abs_sub_comm (f (x₀, z)) (f (x₀, w))] using this
@@ -328,7 +328,7 @@ theorem isOpen_tailNbhd (α : OmegaOne) : IsOpen (tailNbhd α) := by
 theorem isOpenEmbedding_finite : IsOpenEmbedding finite :=
   IsOpenEmbedding.of_continuous_injective_isOpenMap
     (continuous_def.2 fun _ hU ↦ hU.1) finite_injective
-    fun U hU ↦ ⟨by simpa [preimage_image_eq _ finite_injective] using hU,
+    fun U hU ↦ ⟨by simpa only [preimage_image_eq _ finite_injective] using hU,
       fun ⟨_, _, h⟩ ↦ by cases h⟩
 
 /-- The canonical bijection to the one-point compactification of `LongRay × unitInterval`. -/
@@ -367,7 +367,7 @@ theorem continuous_toOnePoint : Continuous toOnePoint := by
           OnePoint (LongRay × unitInterval)) ⁻¹' U)ᶜ) := by
       rcases (Prod.fst '' ((OnePoint.some : LongRay × unitInterval →
           OnePoint (LongRay × unitInterval)) ⁻¹' U)ᶜ).eq_empty_or_nonempty with hemp | hne
-      · exact ⟨⊥, by simp [hemp]⟩
+      · exact ⟨⊥, by simp only [hemp, upperBounds_empty, mem_univ]⟩
       · obtain ⟨x, -, hx⟩ := hproj.exists_isMaxOn hne continuousOn_id
         exact ⟨x, fun y hy ↦ hx hy⟩
     obtain ⟨M, hM⟩ := hbdd
@@ -559,7 +559,7 @@ theorem locallyPathConnectedSpace_longRay : LocallyPathConnectedSpace LongRay :=
       simp only [image_univ, mem_range, Function.comp_def]
       constructor
       · rintro ⟨t, rfl⟩; exact (e.symm t).property
-      · intro hx; exact ⟨e ⟨x, hx⟩, by simp⟩
+      · intro hx; exact ⟨e ⟨x, hx⟩, by simp only [Homeomorph.symm_apply_apply]⟩
     rwa [hrange] at h1
   refine ⟨fun x ↦ ⟨fun U ↦ ?_⟩⟩
   constructor
@@ -616,7 +616,7 @@ theorem locallyPathConnectedSpace_Ioc : LocallyPathConnectedSpace (Ioc (0 : ℝ)
           (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
             (continuous_subtypeVal.mul continuous_const)) _
         source' := by ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, γFun]
-        target' := by ext; simp [γFun] }
+        target' := by ext; simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, γFun] }
     refine ⟨γ, fun t ↦ ?_⟩
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] at hy ⊢
     change |((1 - (t : ℝ)) * x + (t : ℝ) * y) - x| < ε
@@ -857,7 +857,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace LongConeOnePoint :
                 simp only [γFun, h1, ↓reduceDIte]
                 congr 1
                 refine Prod.ext rfl (Subtype.ext ?_)
-                simp }
+                simp only [Icc.coe_one, one_mul] }
           refine ⟨γ, fun s ↦ ?_⟩
           by_cases hs : (s : ℝ) = 0
           · change γFun s ∈ W
@@ -1051,7 +1051,7 @@ theorem ideal_values_eq {M : Type*} [MetricSpace M] {f : Space → M} (hf : Cont
     induction n using Int.induction_on with
     | zero => rfl
     | succ k ih => exact (hstep k).symm.trans ih
-    | pred k ih => exact (hstep (-(k : ℤ) - 1)).trans (by simpa using ih)
+    | pred k ih => exact (hstep (-(k : ℤ) - 1)).trans (by simpa only [sub_add_cancel] using ih)
   have hpos : Tendsto (fun n : ℤ ↦ f (gluing.chart n (diagonal (a n)))) atTop (𝓝 (f .pos)) :=
     (hf.tendsto .pos).comp (gluing.tendsto_pos fun n ↦ diagonal (a n))
   have hneg : Tendsto (fun n : ℤ ↦ f (gluing.chart n (diagonal (a n)))) atBot (𝓝 (f .neg)) :=
@@ -1129,7 +1129,7 @@ theorem exists_upper_bound {κ : SmallCard} (hκ : κ.IsRegular) {ι : Type*}
     ∃ b : κ.ord.ToType, ∀ i, f i ≤ b := by
   have hlt : #(range f) < κ := by
     have h1 := Cardinal.mk_range_le_lift (f := f)
-    exact Cardinal.lift_lt.1 (h1.trans_lt (by simpa using hcard))
+    exact Cardinal.lift_lt.1 (h1.trans_lt (by simpa only [Cardinal.lift_uzero] using hcard))
   have hcof : Order.cof κ.ord.ToType = κ := (Ordinal.cof_toType _).trans hκ.cof_ord
   by_contra hnb
   have hcofinal : IsCofinal (range f) := fun a ↦ by
@@ -1452,7 +1452,7 @@ theorem isOpen_bdyBall (a r ε : ℝ) : IsOpen (bdyBall a r ε) := by
 theorem isOpenEmbedding_upper : IsOpenEmbedding upper :=
   IsOpenEmbedding.of_continuous_injective_isOpenMap
     (continuous_def.2 fun _ hU ↦ hU.1) upper_injective
-    fun U hU ↦ ⟨by simpa [preimage_image_eq _ upper_injective] using hU,
+    fun U hU ↦ ⟨by simpa only [preimage_image_eq _ upper_injective] using hU,
       fun _ _ ⟨_, _, h⟩ ↦ by cases h⟩
 
 /-- The chart `chart a : ℝ × Ici (0 : ℝ) → PrueferHalfPlane` is continuous. -/
@@ -1519,8 +1519,8 @@ theorem t2Space : T2Space PrueferHalfPlane := by
         isOpenEmbedding_upper.isOpenMap _ (isOpen_Ioi.preimage
           (continuous_subtypeVal.comp continuous_snd)),
         isOpen_bdyBall _ _ _, mem_image_of_mem _ (by
-          change ε < (p.2 : ℝ); have hp2 : (0 : ℝ) < p.2 := p.2.property; dsimp [ε]; linarith),
-        ⟨rfl, by simp [hε]⟩, disjoint_left.2 ?_⟩
+          change ε < (p.2 : ℝ); have hp2 : (0 : ℝ) < p.2 := p.2.property; dsimp only [ε]; linarith),
+        ⟨rfl, by simp only [sub_self, abs_zero, hε]⟩, disjoint_left.2 ?_⟩
       rintro _ ⟨w, hw, rfl⟩ hbw
       exact not_lt_of_ge hbw.1.le hw
   | bdy p =>
@@ -1532,8 +1532,8 @@ theorem t2Space : T2Space PrueferHalfPlane := by
         isOpen_bdyBall _ _ _,
         isOpenEmbedding_upper.isOpenMap _ (isOpen_Ioi.preimage
           (continuous_subtypeVal.comp continuous_snd)),
-        ⟨rfl, by simp [hε]⟩, mem_image_of_mem _ (by
-          change ε < (q.2 : ℝ); have hq2 : (0 : ℝ) < q.2 := q.2.property; dsimp [ε]; linarith),
+        ⟨rfl, by simp only [sub_self, abs_zero, hε]⟩, mem_image_of_mem _ (by
+          change ε < (q.2 : ℝ); have hq2 : (0 : ℝ) < q.2 := q.2.property; dsimp only [ε]; linarith),
         disjoint_left.2 ?_⟩
       rintro _ hbp ⟨w, hw, rfl⟩
       exact not_lt_of_ge hbp.1.le hw
@@ -1690,7 +1690,7 @@ theorem denseRange_upper : DenseRange upper := by
     have hy : 0 < y := half_pos hε
     let p : ℝ × Ioi (0 : ℝ) := (q.1 + q.2 * y, ⟨y, hy⟩)
     refine ⟨upper p, hsub ?_, mem_range_self p⟩
-    refine ⟨by dsimp [p, y]; linarith, ?_⟩
+    refine ⟨by dsimp only [p, y]; linarith, ?_⟩
     have hdiv : (q.1 + q.2 * y - q.1) / y = q.2 := by
       rw [add_sub_cancel_left, mul_div_cancel_right₀ _ (ne_of_gt hy)]
     dsimp only [p]
@@ -1721,7 +1721,7 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace PrueferHalfPlane := by
         simp only [mem_preimage, mem_compl_iff, mem_univ, iff_true]
         rintro ⟨a, h⟩; cases h
       rw [heq]; exact isOpen_univ
-    · have hr0 : r ≠ 0 := fun h ↦ hr ⟨a, by simp [h]⟩
+    · have hr0 : r ≠ 0 := fun h ↦ hr ⟨a, by simp only [h]⟩
       refine ⟨|r|, abs_pos.2 hr0, fun z hz hmem ↦ ?_⟩
       obtain ⟨b, rfl⟩ := hmem
       have : |(0 : ℝ) - r| < |r| := hz.2
@@ -1734,7 +1734,7 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace PrueferHalfPlane := by
       have hba : b = a := hb.1
       subst hba; rfl
     · rintro rfl
-      exact ⟨⟨rfl, by simp⟩, ⟨a, rfl⟩⟩
+      exact ⟨⟨rfl, by simp only [sub_self, abs_zero, zero_lt_one]⟩, ⟨a, rfl⟩⟩
   obtain ⟨K, hKcomp, hKcov⟩ := hsc.isSigmaCompact_univ
   have hfin : ∀ n, (K n ∩ D).Finite := fun n ↦ by
     have hKc : IsCompact (K n ∩ D) := (hKcomp n).inter_right hDc
@@ -1742,7 +1742,7 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace PrueferHalfPlane := by
       (fun a ↦ isOpen_bdyBall a 0 1)
       (fun z hz ↦ by
         obtain ⟨a, rfl⟩ := hz.2
-        exact mem_iUnion.2 ⟨a, ⟨rfl, by simp⟩⟩)
+        exact mem_iUnion.2 ⟨a, ⟨rfl, by simp only [sub_self, abs_zero, zero_lt_one]⟩⟩)
     refine (t.finite_toSet.image fun a : ℝ ↦ bdy (a, (0 : ℝ))).subset ?_
     intro z hz
     obtain ⟨a, ha, hza⟩ := mem_iUnion₂.1 (ht hz)
@@ -1786,7 +1786,7 @@ private theorem isEmbedding_stoneCechUnit : IsEmbedding (stoneCechUnit : HalfLin
     have hopen : ∀ x ∈ U, ∃ V : Set BetaHalf, IsOpen V ∧
         stoneCechUnit x ∈ V ∧ stoneCechUnit ⁻¹' V ⊆ U := fun x hx ↦ by
       obtain ⟨f, hf, hfx, hfc⟩ := CompletelyRegularSpace.completely_regular x Uᶜ
-        hU.isClosed_compl (by simpa using hx)
+        hU.isClosed_compl (by simpa only [mem_compl_iff, not_not] using hx)
       let F : BetaHalf → unitInterval := stoneCechExtend hf
       refine ⟨F ⁻¹' Iio (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval),
         isOpen_Iio.preimage (continuous_stoneCechExtend hf), ?_, ?_⟩
@@ -1812,7 +1812,7 @@ private theorem isEmbedding_stoneCechUnit : IsEmbedding (stoneCechUnit : HalfLin
   · intro x y hxy
     by_contra hne
     obtain ⟨f, hf, hfx, hfy⟩ := CompletelyRegularSpace.completely_regular x {y}
-      isClosed_singleton (by simpa using hne)
+      isClosed_singleton (by simpa only [mem_singleton_iff] using hne)
     have h1 := congrArg (stoneCechExtend hf) hxy
     have hx' : stoneCechExtend hf (stoneCechUnit x) = f x :=
       congrFun (stoneCechExtend_extends hf) x
@@ -1986,7 +1986,7 @@ theorem not_tendsto_remPt_of_injective {u : ℕ → BetaHalf} (_hinj : Injective
     wlog hlt : i < j generalizing i j
     · exact (this hij.symm (lt_of_le_of_ne (not_lt.1 hlt) hij.symm)).symm
     have hd := ((seqAux j).property.2 ⟨i, Nat.lt_succ_of_lt hlt⟩ (Fin.last j)
-      (by simpa [Fin.lt_def] using hlt)).2
+      (by simpa only [Fin.lt_def, Fin.val_last] using hlt)).2
     rwa [hseqAux_eq hlt.le] at hd
   let F₀ : Set HalfLine := ⋃ k : ℕ, stoneCechUnit ⁻¹' closure (U (2 * k))
   let F₁ : Set HalfLine := ⋃ k : ℕ, stoneCechUnit ⁻¹' closure (U (2 * k + 1))
@@ -2553,7 +2553,7 @@ theorem locallyConnectedSpace_carrier : LocallyConnectedSpace carrier := by
     change a i hi < (1 - (r : ℝ)) * (x.val i : ℝ) + (r : ℝ) * (y.val i : ℝ) ∧
         (1 - (r : ℝ)) * (x.val i : ℝ) + (r : ℝ) * (y.val i : ℝ) < b i hi
     by_cases hr : (r : ℝ) = 0
-    · simpa [hr] using ⟨hx1, hx2⟩
+    · simpa only [hr, sub_zero, one_mul, zero_mul, add_zero] using ⟨hx1, hx2⟩
     · have hrpos : (0 : ℝ) < r := lt_of_le_of_ne h2 (Ne.symm hr)
       exact ⟨by nlinarith, by nlinarith⟩
   · rintro ⟨W, ⟨hWo, hxW, -⟩, hWU⟩
@@ -2897,7 +2897,7 @@ theorem preconnectedSpace : PreconnectedSpace AlteredContinuumCube := by
             by nlinarith [t.property.2, (f i).property.1, (f i).property.2]⟩⟩
           continuous_toFun := continuous_pi fun i ↦ Continuous.subtype_mk (by continuity) _
           source' := by ext i; simp only [Icc.coe_zero, zero_mul]
-          target' := by ext i; simp }
+          target' := by ext i; simp only [Icc.coe_one, one_mul] }
       refine ⟨γ, fun t ↦ hf.mono fun i hi ↦ fun h0 ↦ hi (by ext; simp [γ, h0])⟩
     exact hpc.isConnected.isPreconnected
   have hKcov : sigmaSet ⊆ U₁ ∪ U₂ := fun f hf ↦ by

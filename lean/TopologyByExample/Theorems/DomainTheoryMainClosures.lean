@@ -58,7 +58,7 @@ private theorem joined_of_specLE {X : Type*} [TopologicalSpace X] {x y : X} (hxy
           ext t; simp only [mem_preimage, mem_empty_iff_false, iff_false, f]
           split_ifs <;> assumption
         rw [hEq]; exact isOpen_empty
-  exact ⟨⟨⟨f, hf⟩, by simp [f], by simp [f]⟩⟩
+  exact ⟨⟨⟨f, hf⟩, by simp only [↓reduceIte, f], by simp only [one_ne_zero, ↓reduceIte, f]⟩⟩
 
 /-- Any two points related by the specialisation order form a preconnected pair. -/
 private theorem isPreconnected_pair_of_specLE {X : Type*} [TopologicalSpace X] {x y : X}
@@ -390,7 +390,7 @@ theorem natTwoTopsAlexSpace_pathPreconnectedSpace : PathPreconnectedSpace NatTwo
       joined_of_specLE (NatTwoTopsAlexSpace.specLE_iff.2 (by
         cases hzv : z.val with
         | inr b =>
-          exact Or.inr (Or.inl ⟨rfl, by simp [hzv]⟩)
+          exact Or.inr (Or.inl ⟨rfl, by simp only [hzv, Sum.isRight_inr]⟩)
         | inl n =>
           exact Or.inr (Or.inr ⟨0, n, rfl, hzv, Nat.zero_le n⟩)))
     exact (h0 x).symm.trans (h0 y)
@@ -437,7 +437,7 @@ theorem nonCoherentAlexandrovSpace_stronglyConnectedSpace :
       | inl b =>
         have hspec : Specializes ⟨Sum.inr 0⟩ z :=
           specLE_iff_specializes.1 (NonCoherentAlexandrovSpace.specLE_iff.2
-            (Or.inr ⟨by simp [hzv], rfl⟩))
+            (Or.inr ⟨by simp only [hzv, Sum.isLeft_inl], rfl⟩))
         exact (specializes_iff_eq.1 (hspec.map f.continuous)).symm
       | inr n =>
         have h1 : f ⟨Sum.inl false⟩ = f ⟨Sum.inr n⟩ :=
@@ -552,7 +552,7 @@ theorem nonCoherentAlexandrovSpace_not_semiregularSpace :
       have h0V : (⟨Sum.inr 0⟩ : NonCoherentAlexandrovSpace) ∈ V :=
         hVopen _ hFV _ (Or.inr ⟨rfl, rfl⟩)
       exact closure_mono (singleton_subset_iff.2 h0V)
-        (NonCoherentAlexandrovSpace.specLE_iff.2 (Or.inr ⟨by simp [hxv], rfl⟩))
+        (NonCoherentAlexandrovSpace.specLE_iff.2 (Or.inr ⟨by simp only [hxv, Sum.isLeft_inl], rfl⟩))
   have hVuniv : V = univ := by rw [← hVreg, hclV, interior_univ]
   exact hVU (hVuniv.symm ▸ mem_univ (⟨Sum.inl true⟩ : NonCoherentAlexandrovSpace)) rfl
 
@@ -1106,7 +1106,7 @@ theorem cantorTwoOriginsSpace_not_semiregularSpace :
   have h2int : (⟨none⟩ : CantorTwoOriginsSpace) ∈ interior (closure V) :=
     mem_interior.2 ⟨CantorTwoOriginsSpace.ι₂ '' W, hcl_sub,
       CantorTwoOriginsSpace.isOpenMap_ι₂ W hW, ⟨CantorTwoOriginsSpace.zeroSeq, h0V, by
-        classical simp [CantorTwoOriginsSpace.ι₂]⟩⟩
+        classical simp only [CantorTwoOriginsSpace.ι₂, ↓reduceIte]⟩⟩
   rw [hVreg] at h2int
   obtain ⟨f, hf⟩ := hVsub h2int
   exact Option.some_ne_none f (congrArg CantorTwoOriginsSpace.val hf)
@@ -1161,7 +1161,7 @@ private theorem adnn_exists_mem_not_closed {F : Set AlmostDisjointNoetherianNat}
   let L : Finset ℕ := (hfin.image fun x : AlmostDisjointNoetherianNat ↦ x.val.length).toFinset
   obtain ⟨n, hn, hpn⟩ := hp (L.sup id + 1)
   let x : AlmostDisjointNoetherianNat := ⟨List.ofFn fun i : Fin n ↦ g i⟩
-  refine ⟨x, by simpa [x] using hpn, fun hx ↦ ?_⟩
+  refine ⟨x, by simpa only [List.length_ofFn, x] using hpn, fun hx ↦ ?_⟩
   have hxmem : x ∈ AlmostDisjointNoetherianNat.branch g ∩
       (F ∪ ⋃ f ∈ S, AlmostDisjointNoetherianNat.branch f) := ⟨⟨n, rfl⟩, hx⟩
   have hlen_mem : x.val.length ∈ L :=
@@ -1243,7 +1243,7 @@ theorem almostDisjointNoetherianNat_not_biconnectedSpace :
     simp only [List.length_nil, List.length_cons, zero_add, Nat.reduceAdd,
         OfNat.zero_ne_ofNat] at this
   · have hEq := h2 (show (⟨[false]⟩ : AlmostDisjointNoetherianNat) ∈ S₂ by
-        rintro ⟨k, hk⟩; simp at hk; omega)
+        rintro ⟨k, hk⟩; simp only [List.length_cons, List.length_nil, zero_add] at hk; omega)
       (show (⟨[false, false, false]⟩ : AlmostDisjointNoetherianNat) ∈ S₂ by
         rintro ⟨k, hk⟩; simp at hk; omega)
     have := congrArg (fun z : AlmostDisjointNoetherianNat ↦ z.val.length) hEq
@@ -1339,7 +1339,7 @@ private theorem adnn_exists_antichain {s : Set AlmostDisjointNoetherianNat}
             have ht'0 : t' = [] := by
               cases t' with
               | nil => rfl
-              | cons _ _ => simp at hlen2; omega
+              | cons _ _ => simp only [List.length_cons] at hlen2; omega
             subst ht'0
             have hsame : y.val = (seq (k + 1)).val :=
               hle.eq_of_length (by rw [hlen2, hlen3]; simp)
@@ -1516,22 +1516,22 @@ theorem almostDisjointNoetherianNat_frechetUrysohnSpace :
                   rw [← hm, ← hk]
                   refine ⟨List.ofFn fun r : Fin (k - m) ↦ f (m + r.val), ?_⟩
                   apply List.ext_getElem
-                  · simp; omega
+                  · simp only [List.length_append, List.length_ofFn]; omega
                   · intro r hr1 hr2
                     by_cases hrm : r < m
                     · rw [List.getElem_append_left (by simp [hrm])]; simp
-                    · rw [List.getElem_append_right (by simp; omega)]
+                    · rw [List.getElem_append_right (by simp only [List.length_ofFn]; omega)]
                       simp only [List.length_ofFn, List.getElem_ofFn,
                           Nat.add_sub_cancel' (not_lt.1 hrm)]
                 · right
                   rw [← hm, ← hk]
                   refine ⟨List.ofFn fun r : Fin (m - k) ↦ f (k + r.val), ?_⟩
                   apply List.ext_getElem
-                  · simp; omega
+                  · simp only [List.length_append, List.length_ofFn]; omega
                   · intro r hr1 hr2
                     by_cases hrk : r < k
                     · rw [List.getElem_append_left (by simp [hrk])]; simp
-                    · rw [List.getElem_append_right (by simp; omega)]
+                    · rw [List.getElem_append_right (by simp only [List.length_ofFn]; omega)]
                       simp only [List.length_ofFn, List.getElem_ofFn,
                           Nat.add_sub_cancel' (not_lt.1 hrk)]
               rcases lt_or_gt_of_ne hne with hlt | hgt
@@ -1794,7 +1794,7 @@ theorem omegaOneTwoCopiesAlexSpace_not_hasCountableDispersionSet :
         have hinj : Function.Injective (fun α : OmegaOne ↦
             (⟨(α, false)⟩ : OmegaOneTwoCopiesAlexSpace)) := fun _ _ hEq ↦
           congrArg (fun z : OmegaOneTwoCopiesAlexSpace ↦ z.val.1) hEq
-        simpa [preimage_range] using h.preimage hinj)))
+        simpa only [preimage_range] using h.preimage hinj)))
     (by
       rintro _ ⟨α, rfl⟩ _ ⟨β, rfl⟩
       rcases lt_trichotomy α β with h | rfl | h
@@ -2053,7 +2053,7 @@ theorem twoOmegaOneTopScottSpace_not_hasCountableDispersionSet :
         have hinj : Function.Injective (fun α : OmegaOne ↦
             (⟨Sum.inl (α, false)⟩ : TwoOmegaOneTopScottSpace)) := fun _ _ hEq ↦
           congrArg Prod.fst (Sum.inl.inj (congrArg TwoOmegaOneTopScottSpace.val hEq))
-        simpa [preimage_range] using h.preimage hinj)))
+        simpa only [preimage_range] using h.preimage hinj)))
     (by
       rintro _ ⟨α, rfl⟩ _ ⟨β, rfl⟩
       rcases le_total α β with h | h
@@ -3144,7 +3144,7 @@ theorem hofmannLawsonSpace_not_normalSpace : ¬NormalSpace HofmannLawsonSpace :=
         (isOpen_lt continuous_const (continuous_subtypeVal.comp
           (continuous_fst.comp HofmannLawsonSpace.isEmbedding_val.continuous))), hgt⟩
     · let δ := (1 / 2 + p.val.1.val - p.val.2.val.val) / 2
-      have hδpos : 0 < δ := by dsimp [δ]; linarith
+      have hδpos : 0 < δ := by dsimp only [δ]; linarith
       let W : Set HofmannLawsonSpace :=
         {q | p.val.1.val - δ < q.val.1.val ∧ q.val.2.val.val < 1 / 2 + p.val.1.val - δ}
       refine ⟨W, fun q ⟨hq1, hq2⟩ ⟨_, hge⟩ ↦ by linarith,
@@ -3152,7 +3152,7 @@ theorem hofmannLawsonSpace_not_normalSpace : ¬NormalSpace HofmannLawsonSpace :=
           (continuous_fst.comp HofmannLawsonSpace.isEmbedding_val.continuous))).inter
           ((LowerOpenUnit.isOpen_lt _).preimage
             (continuous_snd.comp HofmannLawsonSpace.isEmbedding_val.continuous)),
-        ⟨by linarith, by dsimp [δ]; linarith⟩⟩
+        ⟨by linarith, by dsimp only [δ]; linarith⟩⟩
   have hF₂cl : IsClosed F₂ := by
     have hcl2 : IsClosed {p : HofmannLawsonSpace | (1 / 2 : ℝ) ≤ p.val.2.val.val} := by
       have hEq : {p : HofmannLawsonSpace | (1 / 2 : ℝ) ≤ p.val.2.val.val} =
@@ -3182,9 +3182,9 @@ theorem hofmannLawsonSpace_not_normalSpace : ¬NormalSpace HofmannLawsonSpace :=
   let x : ℝ := 1 / 2 - min (ε / 2) (1 / 4)
   have hx_lt : x < 1 / 2 := by
     have : 0 < min (ε / 2) (1 / 4) := lt_min (by linarith) (by norm_num)
-    dsimp [x]; linarith
+    dsimp only [x]; linarith
   have hx01 : x ∈ Set.Icc (0 : ℝ) 1 :=
-    ⟨by have := min_le_right (ε / 2) (1 / 4 : ℝ); dsimp [x]; linarith, by linarith⟩
+    ⟨by have := min_le_right (ε / 2) (1 / 4 : ℝ); dsimp only [x]; linarith, by linarith⟩
   have hxA : (⟨x, hx01⟩ : Set.Icc (0 : ℝ) 1) ∈ A := hεsub (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, abs_lt]
     have hle : min (ε / 2) (1 / 4 : ℝ) ≤ ε / 2 := min_le_left _ _

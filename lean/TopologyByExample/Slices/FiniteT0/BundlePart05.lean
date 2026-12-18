@@ -2651,7 +2651,7 @@ def mapOfList {g : List ℕ} (hg : c.isMapList g = true) (x : c.Space) : c.Space
     have hx : x.val < g.length := hg.1 ▸ x.lt
     have := allIdx_eq_true.mp hg.2 x.val hx
     rw [List.getD_eq_getElem _ _ hx]
-    simpa using this⟩
+    simpa only [gt_iff_lt, Nat.blt_eq] using this⟩
 
 theorem monotone_mapOfList {g : List ℕ} (hg : c.isMapList g = true)
     (hm : c.monotoneList g = true) (a b : c.Space) (hab : a ≤ b) :

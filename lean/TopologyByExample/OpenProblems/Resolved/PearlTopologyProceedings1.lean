@@ -261,7 +261,7 @@ private theorem exists_treeStone_of_fip {ℱ : Set ROTree}
     · refine ⟨gen, hgen_mem, fun s hs => (hce ⟨s, hs⟩).elim⟩
   have hM := hMmax.prop
   have hMtop : (⊤ : ROTree) ∈ M := by
-    have hgen_top : (⊤ : ROTree) ∈ gen := ⟨∅, by simp, le_top⟩
+    have hgen_top : (⊤ : ROTree) ∈ gen := ⟨∅, by simp only [Finset.coe_empty, empty_subset], le_top⟩
     by_cases hne : M.Nonempty
     · obtain ⟨a, ha⟩ := hne; exact hM.2.2.2 a ⊤ ha le_top
     · have hMsub : M ⊆ gen := fun x hx => (hne ⟨x, hx⟩).elim
@@ -289,7 +289,7 @@ private theorem exists_treeStone_of_fip {ℱ : Set ROTree}
       have hle : m ≤ xᶜ := le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr hmx)
       exact hxc (hM.2.2.2 m xᶜ hm hle)
   have hMnotboth : ∀ x : ROTree, ¬ (x ∈ M ∧ xᶜ ∈ M) := fun x ⟨h1, h2⟩ =>
-    hM.2.1 (by simpa [inf_compl_eq_bot] using hM.2.2.1 x xᶜ h1 h2)
+    hM.2.1 (by simpa only [inf_compl_self] using hM.2.2.1 x xᶜ h1 h2)
   refine ⟨⟨fun x => decide (x ∈ M), ?_, ?_, ?_, ?_⟩, fun A hA => by simp [hM.1 hA]⟩
   · simp only [hM.2.1, decide_false]
   · simp only [hMtop, decide_true]
@@ -2621,7 +2621,7 @@ private theorem compact_max {P : Type} [PartialOrder P] [TopologicalSpace P] [Cl
     intro J
     have aux : ∃ w ∈ c, ∀ p ∈ J, p.val ≤ w := by
       induction J using Finset.induction_on with
-      | empty => exact ⟨z, hz, by simp⟩
+      | empty => exact ⟨z, hz, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
       | @insert i J _ ih =>
         obtain ⟨v, hv, hv'⟩ := ih
         obtain ⟨w, hw, h1, h2⟩ := hch.directedOn i.val i.property v hv
@@ -3230,11 +3230,11 @@ theorem exists_guard (x : Point) (v : Vertex) (h : v ∉ support x.val) :
         · exact hy hz
       exact (face_of_mem hm).exclude (fun he => h (Or.inl he)) hk hw hj
         (by simp [A]) (by simp [A]) (by simp [A]) (by simp)
-  · refine ⟨∅, by simp [cylinder], ?_⟩
+  · refine ⟨∅, by simp only [cylinder, Finset.coe_empty, empty_subset, ofPred_true, mem_univ], ?_⟩
     intro y _ hy
     have hm : y ∈ cylinder {v} := by simpa only [cylinder, Finset.coe_singleton,
         singleton_subset_iff, mem_ofPred_eq] using hy
-    exact hf ((face_of_mem hm).valid v (by simp)).2.1
+    exact hf ((face_of_mem hm).valid v (by simp only [Finset.mem_singleton])).2.1
 
 /-! ### The topology and separation -/
 
@@ -3285,7 +3285,7 @@ instance : T1Space Point := by
       exact hm' hm
   obtain ⟨z, hz, hz'⟩ := not_subset.mp h
   exact ⟨cylinder {z}, isOpen_cylinder _, by simpa [cylinder] using hz,
-    by simpa [cylinder] using hz'⟩
+    by simpa only [cylinder, Finset.coe_singleton, singleton_subset_iff, mem_ofPred_eq] using hz'⟩
 
 instance : CompletelyRegularSpace Point where
   completely_regular x K hK hx := by
@@ -3519,7 +3519,7 @@ theorem cubeFamily_of_surjection {ι : Type} {K : Set X} (hK : IsClosed K)
   have hi : Injective U := by
     intro i j he
     obtain ⟨x, hx⟩ := hs fun k ↦ decide (i = k)
-    have hxi : x.val ∈ U i := (hu i x).mpr (by simp [hx])
+    have hxi : x.val ∈ U i := (hu i x).mpr (by simp only [hx, decide_true])
     have hxj := (hu j x).mp (he ▸ hxi)
     simpa only [hx, decide_eq_true_eq] using hxj
   refine ⟨range U, ⟨?_, K, hK, ?_, ?_⟩, lift_inj.mp (mk_range_eq_of_injective hi)⟩
@@ -3529,12 +3529,12 @@ theorem cubeFamily_of_surjection {ι : Type} {K : Set X} (hK : IsClosed K)
     obtain ⟨V, hV, hmem⟩ := isOpen_induced_iff.mp (hop i false)
     refine ⟨V, hV, fun x hx ↦ ?_⟩
     have hv : x ∈ V ↔ f ⟨x, hx⟩ i = false := Set.ext_iff.mp hmem ⟨x, hx⟩
-    exact hv.trans (by simpa using not_congr (hu i ⟨x, hx⟩).symm)
+    exact hv.trans (by simpa only [Bool.not_eq_true] using not_congr (hu i ⟨x, hx⟩).symm)
   · intro A _
     obtain ⟨x, hx⟩ := hs fun i ↦ decide (U i ∈ A)
     refine ⟨x, x.property, ?_⟩
     rintro _ ⟨i, rfl⟩
-    exact (hu i x).trans (by simp [hx])
+    exact (hu i x).trans (by simp only [hx, decide_eq_true_eq])
 
 /-- A closed subspace mapping onto a cube carries a dyadic system in the ambient space. -/
 private theorem dyadic_of_surjection {ι : Type} {K : Set X} (hK : IsClosed K)
@@ -3771,7 +3771,7 @@ private lemma exists_clopen_disjoint_image [Nontrivial X] [T2Space X] [ZeroDimen
   obtain ⟨h, hxy⟩ := hHom x y
   obtain ⟨U, V, hU, hV, hxU, hyV, hUV⟩ := t2_separation (Ne.symm hyx)
   have hW_open : IsOpen (U ∩ h ⁻¹' V) := hU.inter (hV.preimage h.continuous)
-  have hxW : x ∈ U ∩ h ⁻¹' V := ⟨hxU, by simpa [hxy] using hyV⟩
+  have hxW : x ∈ U ∩ h ⁻¹' V := ⟨hxU, by simpa only [mem_preimage, hxy] using hyV⟩
   obtain ⟨C, hC_clopen, hxC, hCW⟩ := exists_isClopen_mem_of_isOpen hW_open hxW
   refine ⟨C, h, hC_clopen, hxC, ?_⟩
   rw [Set.disjoint_left]
@@ -4124,7 +4124,7 @@ private theorem complement {α : Type} {k r} (e : α ≃ Point k r) {i j : Fin k
     · exact (isOpen_top_iff U).mpr (Or.inl h)
     apply (isOpen_top_iff U).mpr ∘ Or.inr
     have h := all_of_both hij (e.symm ⁻¹' U)
-      (fun x hx y hxy => hU.1 _ hx _ (by simpa using hxy))
+      (fun x hx y hxy => hU.1 _ hx _ (by simpa only [Equiv.apply_symm_apply] using hxy))
       (fun x hx y hxy => hU.2 _ hx _ (by simpa using hxy)) (hne.preimage e.symm.surjective)
     exact eq_univ_of_forall fun x => by
       have := eq_univ_iff_forall.mp h (e x)
@@ -4169,7 +4169,7 @@ theorem proved : PearlTopologyProceedings1.PearlNewClassicWatsonLinearLowerBound
       rw [point_card]
       exact Nat.div_add_mod n 10)).symm
     refine ⟨k, topology e, ?_, t0 e, fun _ _ => complement e⟩
-    have hk : n ≤ 20 * k := by dsimp [k]; omega
+    have hk : n ≤ 20 * k := by dsimp only [k]; omega
     have : (n : ℝ) ≤ 20 * (k : ℝ) := by exact_mod_cast hk
     linarith
 
@@ -4263,7 +4263,7 @@ theorem disproved : ¬ PearlTopologyProceedings1.PearlH15ExpansiveGageExtendsToF
     (by simp [d]) (by intro a b; unfold d; split_ifs <;> norm_num)
     (by intro a b; unfold d; split_ifs <;> simp_all [eq_comm])
     (by intro a b c; unfold d; split_ifs <;> simp_all)
-    (fun ε hε => (hU _).2 fun x => by simp [d, hε])
+    (fun ε hε => (hU _).2 fun x => by simp only [d, mem_ofPred_eq, ↓reduceIte, zero_div, hε])
     true false (by norm_num [d])
   · norm_num [d] at key
   · rintro p rfl
@@ -4274,11 +4274,11 @@ theorem disproved : ¬ PearlTopologyProceedings1.PearlH15ExpansiveGageExtendsToF
     constructor
     · intro hE
       refine ⟨{d}, 1 / 2, by norm_num, by simp, fun q hq => ?_⟩
-      have := hq d (by simp)
+      have := hq d (by simp only [Finset.mem_singleton])
       obtain ⟨a, b⟩ := q
       by_cases hab : a = b
       · subst hab; exact hE a
-      · simp [d, hab] at this; norm_num at this
+      · simp only [d, hab, ↓reduceIte, one_div] at this; norm_num at this
     · rintro ⟨F, ε, hε, hF, hsub⟩ x
       refine hsub fun p hp => ?_
       have := hF p hp
@@ -4290,7 +4290,7 @@ theorem disproved : ¬ PearlTopologyProceedings1.PearlH15ExpansiveGageExtendsToF
     subst hp
     by_cases hxy' : x = y
     · subst hxy'; simp only [d, ↓reduceIte, Std.le_refl]
-    · simp [d, hxy'] at hxy; norm_num at hxy
+    · simp only [d, hxy', ↓reduceIte, one_div] at hxy; norm_num at hxy
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4340
 

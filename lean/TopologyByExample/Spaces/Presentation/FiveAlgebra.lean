@@ -50,7 +50,7 @@ private theorem finite_of_representatives (x t : G) (ht : t ^ 10 = 1) (hx : x ^ 
     | mul_inv_cancel y _ b hb ih =>
       have hpow (n : ℕ) : y * b ^ n ∈ A := by
         induction n with
-        | zero => simpa using ih
+        | zero => simpa only [pow_zero, mul_one] using ih
         | succ n hn => rw [pow_succ, ← mul_assoc]; exact mul _ hn b hb
       obtain ⟨n, hn⟩ : ∃ n : ℕ, b ^ (n + 1) = 1 := by
         rcases hb with rfl | rfl
@@ -156,7 +156,7 @@ theorem finite_pair (x t : G) (h : t ^ 5 = x ^ 2) (hc : (t⁻¹ * x) ^ 3 = x ^ 2
     · exact ⟨5, u * (t⁻¹) ^ 2, by simp [S], by rw [← mul_assoc (t ^ 5), hu.eq]; group⟩
     · exact ⟨0, u * t⁻¹, by simp [S], by group⟩
     · exact ⟨0, u, by simp [S], by group⟩
-    · refine ⟨9, w, by simp [S], ?_⟩
+    · refine ⟨9, w, by simp only [inv_pow, mem_insert_iff, mem_singleton_iff, or_true, S], ?_⟩
       calc
         _ = t⁻¹ * (t * w * t) := by group
         _ = _ := by rw [hw, hi]

@@ -115,7 +115,7 @@ private theorem locallyInjectivelyPathConnectedSpace_of_onePoint {X : Type*} [To
     have hq_cont : Continuous qfun := by
       rw [continuous_induced_rng]
       exact OnePoint.isOpenEmbedding_coe.isInducing.continuous_iff.mpr
-        (by simpa [Function.comp_def, hq_coe] using continuous_subtypeVal.comp p.continuous)
+        (by simpa only [Function.comp_def, hq_coe] using continuous_subtypeVal.comp p.continuous)
     refine ⟨{
       toFun := qfun
       continuous_toFun := hq_cont
@@ -631,14 +631,14 @@ private theorem exists_arc_to_infty_in_cork {B : Type} [TopologicalSpace B]
             (Continuous.subtype_mk (continuous_subtypeVal.mul continuous_const) _))))
       source' := by
         have h0 : (⟨(0 : ℝ) * (t₀ : ℝ), h_scale_mem 0⟩ : unitInterval) = 0 :=
-          Subtype.ext (by simp)
+          Subtype.ext (by simp only [zero_mul, Icc.coe_zero])
         change OnePoint.some (copy attach i (α ⟨(0 : ℝ) * (t₀ : ℝ), h_scale_mem 0⟩)) =
           OnePoint.some x
         rw [h0, α.source]
         exact congrArg OnePoint.some hanch
       target' := by
         have h1 : (⟨(1 : ℝ) * (t₀ : ℝ), h_scale_mem 1⟩ : unitInterval) = t₀ :=
-          Subtype.ext (by simp)
+          Subtype.ext (by simp only [one_mul])
         change OnePoint.some (copy attach i (α ⟨(1 : ℝ) * (t₀ : ℝ), h_scale_mem 1⟩)) =
           OnePoint.some (corkRay attach i M r₀)
         rw [h1]
@@ -783,7 +783,7 @@ private theorem exists_anchor_baseCondensation {B : Type} (x : HewittBaseCondens
     ∃ i : B ⊕ ℝ, anchor (pairs B) i true = x :=
   ⟨(pairs B).symm (x.toRaw, x.toRaw), Condensed.ext (by
     change ((pairs B) ((pairs B).symm (x.toRaw, x.toRaw))).1 = x.toRaw
-    simp)⟩
+    simp only [Equiv.apply_symm_apply])⟩
 
 end HewittBaseCondensation
 
@@ -1116,7 +1116,7 @@ private theorem exists_distinct_cork_anchors {x y : HewittTelophase} (hne : x �
     let iy := starEnum.symm ⟨y.toRaw, fun h ↦ hyf (Condensed.ext h),
       fun h ↦ hyt (Condensed.ext h), fun h ↦ hya (Condensed.ext h)⟩
     have hiy_anch : anchor starAttach iy true = y := Condensed.ext (by
-      change (starEnum iy).val = y.toRaw; simp [iy])
+      change (starEnum iy).val = y.toRaw; simp only [ne_eq, Equiv.apply_symm_apply, iy])
     obtain ⟨ix, hix⟩ : ∃ ix : TelophaseBase ⊕ ℝ, ix ≠ iy := by
       by_cases h0 : (Sum.inr (0 : ℝ) : TelophaseBase ⊕ ℝ) = iy
       · exact ⟨.inr 1, fun h ↦ zero_ne_one (Sum.inr.inj (h.trans h0.symm)).symm⟩
@@ -1125,7 +1125,7 @@ private theorem exists_distinct_cork_anchors {x y : HewittTelophase} (hne : x �
   · let ix := starEnum.symm ⟨x.toRaw, fun h ↦ hxf (Condensed.ext h),
       fun h ↦ hxt (Condensed.ext h), fun h ↦ hxa (Condensed.ext h)⟩
     have hix_anch : anchor starAttach ix true = x := Condensed.ext (by
-      change (starEnum ix).val = x.toRaw; simp [ix])
+      change (starEnum ix).val = x.toRaw; simp only [ne_eq, Equiv.apply_symm_apply, ix])
     by_cases hya : y = anchorPt
     · subst hya
       obtain ⟨iy, hiy⟩ : ∃ iy : TelophaseBase ⊕ ℝ, iy ≠ ix := by
@@ -1136,7 +1136,7 @@ private theorem exists_distinct_cork_anchors {x y : HewittTelophase} (hne : x �
     · let iy := starEnum.symm ⟨y.toRaw, fun h ↦ hyf (Condensed.ext h),
         fun h ↦ hyt (Condensed.ext h), fun h ↦ hya (Condensed.ext h)⟩
       have hiy_anch : anchor starAttach iy true = y := Condensed.ext (by
-        change (starEnum iy).val = y.toRaw; simp [iy])
+        change (starEnum iy).val = y.toRaw; simp only [ne_eq, Equiv.apply_symm_apply, iy])
       have hixy : ix ≠ iy := fun h ↦
         hne (hix_anch.symm.trans ((congrArg (fun i ↦ anchor starAttach i true) h).trans hiy_anch))
       exact ⟨ix, iy, true, true, hixy, hix_anch, hiy_anch⟩
@@ -1635,10 +1635,10 @@ theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OpcH
     rw [γ.target]; exact ⟨_, Reached.baseSeed _ rfl, rfl⟩
   obtain ⟨a₁, ha₁, hγ₁⟩ := exists_hit_pos_of_origin_to_gt false γ.continuous t₁.property.1
     hIcc₁ (s := s) hs_half (p₁ := .origin false) (p₂ := p₁) h0r ⟨x₁, hp₁r, hx₁e⟩
-    (Or.inl ⟨by simpa [proj] using hs_pos, hs_lt₁⟩)
+    (Or.inl ⟨by simpa only [proj, Icc.coe_zero] using hs_pos, hs_lt₁⟩)
   obtain ⟨a₂, ha₂, hγ₂⟩ := exists_hit_pos_of_origin_to_gt true γ.continuous t₂.property.2
     hIcc₂ (s := s) hs_half (p₁ := p₂) (p₂ := .origin true) ⟨x₂, hp₂r, hx₂e⟩ h1r
-    (Or.inr ⟨hs_lt₂, by simpa [proj] using hs_pos⟩)
+    (Or.inr ⟨hs_lt₂, by simpa only [proj, Icc.coe_zero] using hs_pos⟩)
   have ha_lt : a₁ < a₂ := by
     have ht12 : t₁ < t₂ := Subtype.mk_lt_mk.mpr (by linarith)
     exact (ha₁.2.trans ht12).trans ha₂.1

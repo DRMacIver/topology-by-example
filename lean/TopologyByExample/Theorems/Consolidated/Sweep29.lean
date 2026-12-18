@@ -130,7 +130,7 @@ theorem homeomorph_apex (h : Point ≃ₜ Point) : h apex = apex := by
   rcases hx : h apex with _ | _ | ⟨i, j⟩
   · rfl
   · rw [← homeomorph_infinity h] at hx
-    exact absurd (h.injective hx) (by simp)
+    exact absurd (h.injective hx) (by simp only [reduceCtorEq, not_false_eq_true])
   · apply absurd _ not_isOpen_singleton_apex
     have : h ⁻¹' {cell i j} = {apex} := by
       ext y
@@ -144,9 +144,9 @@ points of the half grid out of it is continuous. -/
 theorem continuous_of_equiv (e : Point ≃ Point) (ha : e apex = apex) (hi : e infinity = infinity)
     (hfin : {x | x ∈ half ∧ e x ∉ half}.Finite) : Continuous e := by
   refine continuous_def.2 fun U hU ↦ ⟨fun hiU ↦ ?_, fun haU ↦ ?_⟩
-  · have := (hU.1 (by simpa [hi] using hiU)).preimage e.injective.injOn
+  · have := (hU.1 (by simpa only [mem_preimage, hi] using hiU)).preimage e.injective.injOn
     simpa only [preimage_compl] using this
-  · have h1 := (hU.2 (by simpa [ha] using haU)).preimage e.injective.injOn
+  · have h1 := (hU.2 (by simpa only [mem_preimage, ha] using haU)).preimage e.injective.injOn
     refine (h1.union hfin).subset fun x ⟨hxh, hxU⟩ ↦ ?_
     by_cases hex : e x ∈ half
     · exact Or.inl ⟨hex, hxU⟩
@@ -570,7 +570,7 @@ theorem compactUncountableStar_not_separableSpace : ¬SeparableSpace CompactUnco
 
 /-- The deleted rational Bernstein–Niemytzki corkscrew is nonempty. -/
 theorem deletedRatNiemytzkiCorkscrew_nonempty : Nonempty DeletedRatNiemytzkiCorkscrew :=
-  ⟨⟨.pos, by simp⟩⟩
+  ⟨⟨.pos, by simp only [Set.mem_compl_iff, Set.mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩⟩
 
 /-- A product with the two-point indiscrete space is not $T_0$. -/
 theorem not_t0Space_prod_indiscreteBool {X : Type} [TopologicalSpace X] [Nonempty X] :
@@ -629,7 +629,7 @@ theorem tendsto_indicator_singleton :
     Tendsto (fun n : ℕ ↦ fun k : ℕ ↦ decide (k = n)) atTop (nhds fun _ ↦ false) := by
   refine tendsto_pi_nhds.2 fun k ↦ ?_
   rw [nhds_discrete, tendsto_pure]
-  exact eventually_atTop.2 ⟨k + 1, fun n hn ↦ by simp; omega⟩
+  exact eventually_atTop.2 ⟨k + 1, fun n hn ↦ by simp only [decide_eq_false_iff_not]; omega⟩
 
 /-- The indicator functions of singletons in `ℕ → Bool` differ from the constant `false`. -/
 theorem indicator_singleton_ne (n : ℕ) : (fun k : ℕ ↦ decide (k = n)) ≠ fun _ ↦ false :=
@@ -852,7 +852,7 @@ private def S₂ : Set IrrationalCoordinatePlane :=
 private theorem zeroDimensional_S₁ : ZeroDimensionalSpace S₁ :=
   zeroDimensional_of_embedding_plane (A := Qᶜ) (B := Qᶜ)
     (Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal)
-    (by simpa using dense_Q) (by simpa using dense_Q)
+    (by simpa only [compl_compl] using dense_Q) (by simpa only [compl_compl] using dense_Q)
     (by rintro _ ⟨x, rfl⟩; exact x.property)
 
 /-- The closed pieces of `S₂`: a rational first coordinate (even indices) or a rational second
@@ -895,7 +895,7 @@ private theorem zeroDimensional_piece (n : ℕ) : ZeroDimensionalSpace (piece n)
       (Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal)
   by_cases hn : n % 2 = 0
   · refine zeroDimensional_of_embedding_plane (A := {r}) (B := Qᶜ) hemb
-      (dense_compl_singleton r) (by simpa using dense_Q) ?_
+      (dense_compl_singleton r) (by simpa only [compl_compl] using dense_Q) ?_
     rintro _ ⟨p, rfl⟩
     have hp : p.val.val.val.1 = r := by
       have := p.property
@@ -906,7 +906,7 @@ private theorem zeroDimensional_piece (n : ℕ) : ZeroDimensionalSpace (piece n)
     · exact h
     · exact absurd (hp ▸ hrQ) h
   · refine zeroDimensional_of_embedding_plane (A := Qᶜ) (B := {r}) hemb
-      (by simpa using dense_Q) (dense_compl_singleton r) ?_
+      (by simpa only [compl_compl] using dense_Q) (dense_compl_singleton r) ?_
     rintro _ ⟨p, rfl⟩
     have hp : p.val.val.val.2 = r := by
       have := p.property
@@ -1456,13 +1456,13 @@ private theorem exists_isotopy (y : ℕ → I) : ∃ Φ : I × (ℕ → I) → (
       exact ⟨z, by simp only [hz, hGF]⟩
   · have hP0 : P (0, z) = z := funext fun k ↦ Subtype.ext (by
       rw [tentI_val (by norm_num) le_rfl (by simp)]
-      simp [tent])
+      simp only [tent, Icc.coe_zero, one_div, zero_mul, add_zero])
     simp only [hP0]
     simpa only [hF0] using hGF 0 z
   · have hP1 : P (1, fun _ ↦ half) = y' := funext fun k ↦ Subtype.ext (by
       rw [tentI_val (by norm_num) le_rfl (by simpa using hs 1 k)]
       change tent (1 / 2) (((1 : I) : ℝ) * ((y' k : ℝ) - 1 / 2)) (1 / 2) = y' k
-      rw [tent_half]; simp)
+      rw [tent_half]; simp only [one_div, Icc.coe_one, one_mul, add_sub_cancel])
     simp only [hP1, y', hGF]
 
 /-! ### Small supported homeomorphisms at the centre -/
@@ -1647,7 +1647,7 @@ private theorem localBump_center (U : Set (ℕ → I)) (hU : IsOpen U) (hc : (fu
               (cut_eq_zero hε hj), mul_zero]
           rw [hsg0, Function.update_eq_self_iff]
           apply Subtype.ext
-          rw [tentI_val hε hε2 (by simpa using hε), tent_zero_left]
+          rw [tentI_val hε hε2 (by simpa only [abs_zero] using hε), tent_zero_left]
       · simp only [hi, ↓reduceDIte, Homeomorph.refl_apply, id_eq, S]
     have : ∀ n, H n z = z := fun n ↦ by
       induction n with
@@ -1820,7 +1820,7 @@ theorem prop_preconnectedSpace : PreconnectedSpace Prop :=
     · left
       by_contra hne
       have hc := key Uᶜ hU.isClosed.isOpen_compl hf
-      exact hne (by simpa using hc)
+      exact hne (by simpa only [compl_univ_iff] using hc)
 
 /-- The Sierpiński space is not `T₁`. -/
 theorem prop_not_t1Space : ¬T1Space Prop := by
@@ -1990,13 +1990,13 @@ theorem homogeneous : HomogeneousSpace Sp := by
   refine ⟨fun x y ↦ ?_⟩
   rcases x with a | a <;> rcases y with b | b
   · obtain ⟨h, hh⟩ := hZ a b
-    exact ⟨sumMapLeft h, by simp [hh]⟩
+    exact ⟨sumMapLeft h, by simp only [sumMapLeft_inl, hh]⟩
   · obtain ⟨h, hh⟩ := hZ a b
     exact ⟨(sumMapLeft h).trans s, by simp [s, hh]⟩
   · obtain ⟨h, hh⟩ := hZ a b
     exact ⟨(sumMapRight h).trans s, by simp [s, hh]⟩
   · obtain ⟨h, hh⟩ := hZ a b
-    exact ⟨sumMapRight h, by simp [hh]⟩
+    exact ⟨sumMapRight h, by simp only [sumMapRight_inr, hh]⟩
 
 /-- `ℤᵘ ⊕ ℤᵘ` is not connected. -/
 theorem not_preconnected : ¬PreconnectedSpace Sp := not_preconnectedSpace_sum

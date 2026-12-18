@@ -122,7 +122,7 @@ theorem false_of_section12 {Ld Ls LG L1 : Type*} [AddCommGroup Ld] [AddCommGroup
     (h10_4 : U 𝔡 = 𝔪) (h11_5 : IsSignTail (σ1 (Δ1 𝔪))) (h6_3 : ∀ a, σG a ∈ divTail p) :
     False :=
   notMem_divTail_of_isSignTail hp h11_5 <| by
-    simpa [htrace, h11_2, h10_4] using h6_3 (ΔT 𝔡)
+    simpa only [htrace, h11_2, h10_4] using h6_3 (ΔT 𝔡)
 
 /-! ### Part 2: control data and categories -/
 
@@ -509,7 +509,7 @@ def ScalarSignatureOne (σ : FibreSignature) (germ : ManifoldGerm) : Prop :=
 theorem not_isSignTail_zero : ¬ IsSignTail (0 : Tail) := fun h ↦ by
   obtain ⟨i, hi⟩ :=
     (isSignTail_coe.mp (show IsSignTail ((fun _ : ℕ ↦ (0 : ℤ)) : Tail) from h)).exists
-  simp at hi
+  simp only [isUnit_zero_iff, zero_ne_one] at hi
 
 /-- The zero fibre signature satisfies the transfer step trivially. -/
 theorem transferDivisibility_zero : TransferDivisibility 0 :=
@@ -529,7 +529,7 @@ theorem not_pinchSignature_zero (germ : ManifoldGerm) : ¬ PinchSignature 0 germ
 theorem not_pinchSignature_zero_germ (σ : FibreSignature) : ¬ PinchSignature σ 0 := fun h ↦ by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   obtain ⟨cd⟩ := (inferInstance : Nonempty (ControlData 2))
-  exact not_isSignTail_zero (by simpa using h cd)
+  exact not_isSignTail_zero (by simpa only [Pi.zero_apply, map_zero] using h cd)
 
 /-! ### Part 4: the glue -/
 
@@ -679,7 +679,7 @@ lemma mul_eq_zero_of_rank {α β : Type*} {M : prodFreeQG G} {i : ℕ} (hM : M.r
     (a : Matrix α (Fin (M.rank i) × G i) ℚ) (b : Matrix (Fin (M.rank i) × G i) β ℚ) :
     a * b = 0 := by
   have : IsEmpty (Fin (M.rank i) × G i) := ⟨fun x ↦ by have := x.1.2; omega⟩
-  ext; simp [Matrix.mul_apply]
+  ext; simp only [Matrix.mul_apply, Finset.univ_eq_empty, Finset.sum_empty, Matrix.zero_apply]
 
 variable (G) in
 /-- Objects of `∏ᵢ Free(ℚ[Gᵢ])` of finite support contained in `T`. -/

@@ -1874,7 +1874,7 @@ theorem IsSelective.diagonalSelection {U : Ultrafilter ℕ} (hU : IsSelective U)
     by_contra hma
     exact (not_lt_of_ge (ht n m ⟨hm.1, hma⟩)) (hKt n hn.2 m hm.2 hnm)
   · intro A _
-    refine ⟨{p}, by simp, ?_⟩
+    refine ⟨{p}, by simp only [Ultrafilter.mem_pure, mem_singleton_iff], ?_⟩
     intro n hn m hm hnm
     simp only [mem_singleton_iff] at hn hm
     omega

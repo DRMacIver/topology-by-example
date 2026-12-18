@@ -265,8 +265,8 @@ private theorem exists_path_disjoint_countable_square {p q : Fin 2 → I} (hpq :
     let swap : (Fin 2 → I) ≃ₜ (Fin 2 → I) :=
       { toFun := fun f i ↦ f (Equiv.swap (0 : Fin 2) 1 i)
         invFun := fun f i ↦ f (Equiv.swap (0 : Fin 2) 1 i)
-        left_inv := fun f ↦ funext fun i ↦ by simp
-        right_inv := fun f ↦ funext fun i ↦ by simp
+        left_inv := fun f ↦ funext fun i ↦ by simp only [Fin.isValue, Equiv.swap_apply_self]
+        right_inv := fun f ↦ funext fun i ↦ by simp only [Fin.isValue, Equiv.swap_apply_self]
         continuous_toFun := continuous_pi fun i ↦ continuous_apply _
         continuous_invFun := continuous_pi fun i ↦ continuous_apply _ }
     have hswap0 : swap p 0 ≠ swap q 0 := by simpa [swap] using h1

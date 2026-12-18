@@ -1191,7 +1191,7 @@ theorem disproved : ¬ SpmAndArxivSurveys.XuZhaoKBSobReflectiveInTopK := by
       omega
     obtain ⟨c, hc, hcne⟩ : ∃ c : YPt, (c = .t1 ∨ c = .t2) ∧ c ≠ fb x₀ := by
       by_cases h : fb x₀ = .t1
-      · exact ⟨.t2, Or.inr rfl, by simp [h]⟩
+      · exact ⟨.t2, Or.inr rfl, by simp only [h, ne_eq, reduceCtorEq, not_false_eq_true]⟩
       · exact ⟨.t1, Or.inl rfl, Ne.symm h⟩
     have hext : competitor fb x₀ c ∘ μ = PPt.toY .t3 := by
       funext p
@@ -1272,7 +1272,7 @@ theorem retract_homeomorph {ℋ : ∀ (Y : Type), TopologicalSpace Y → Prop} {
     rw [show f (μ a) = e a from congrFun hfμ a, hre]
   have hgc : Continuous g := hr.comp hfc
   have h₁ : μ ∘ g = id := (huniv R hR μ hμc).unique
-    ⟨hμc.comp hgc, funext fun a ↦ by simp [hgμ]⟩ ⟨continuous_id, rfl⟩
+    ⟨hμc.comp hgc, funext fun a ↦ by simp only [Function.comp_apply, hgμ]⟩ ⟨continuous_id, rfl⟩
   exact ⟨⟨⟨μ, g, hgμ, fun x ↦ congrFun h₁ x⟩, hμc, hgc⟩⟩
 
 /-- **TBE-OP-3104** fails: van Douwen's space has no reflection into the co-sober spaces. -/
@@ -1540,7 +1540,7 @@ theorem IsStrongDSpace.of_homeomorph {X Y : Type*} [TopologicalSpace X] [Topolog
     (by
       intro a ha b hb
       obtain ⟨c, hc, hac, hbc⟩ := hdir _ ha _ hb
-      refine ⟨e.symm c, by simpa using hc, ?_, ?_⟩
+      refine ⟨e.symm c, by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hc, ?_, ?_⟩
       · rwa [h2]
       · rwa [h2])
     (hU.preimage e.continuous)
@@ -1644,7 +1644,7 @@ theorem ch_hurewicz_onto_cantor : SpmAndArxivSurveys.SpmChTotallyImperfectHurewi
   · intro c
     obtain ⟨a, rfl⟩ := hx c
     obtain ⟨y, hy⟩ := hsur a
-    exact ⟨e ⟨(x a, y), hy⟩, by simp⟩
+    exact ⟨e ⟨(x a, y), hy⟩, by simp only [Homeomorph.symm_apply_apply]⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1772
 
@@ -1845,8 +1845,8 @@ theorem not_locallyCompactSpace_of_forall_cover (x : X)
   obtain ⟨s, hs, -, hsc⟩ := hl.local_compact_nhds x univ Filter.univ_mem
   obtain ⟨𝒰, h𝒰o, h𝒰, hno⟩ := h (interior s) isOpen_interior (mem_interior_iff_mem_nhds.2 hs)
   obtain ⟨ℱ, hℱ, hfin, hsℱ⟩ := hsc.elim_finite_subcover_image (c := id) h𝒰o
-    (by simpa [← sUnion_eq_biUnion] using (subset_univ s).trans h𝒰)
-  exact hno ℱ hℱ hfin (interior_subset.trans (by simpa [← sUnion_eq_biUnion] using hsℱ))
+    (by simpa only [id_eq, ← sUnion_eq_biUnion] using (subset_univ s).trans h𝒰)
+  exact hno ℱ hℱ hfin (interior_subset.trans (by simpa only [id_eq, ← sUnion_eq_biUnion] using hsℱ))
 
 end General
 

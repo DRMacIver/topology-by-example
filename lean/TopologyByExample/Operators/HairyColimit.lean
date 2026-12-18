@@ -458,7 +458,7 @@ theorem hairy_completelyNormal {Y F : Type*} [TopologicalSpace Y] [TopologicalSp
     · exact hnotV (subset_closure hV1)
     · obtain ⟨w₁, hw1, htU⟩ := mem_iUnion.mp hU2
       obtain ⟨w₂, hw2, htV⟩ := mem_iUnion.mp hV2
-      dsimp at hw1 hw2
+      dsimp only at hw1 hw2
       subst hw1; subst hw2
       exact disjoint_left.mp (hUVw_disj w) htU htV
 
@@ -609,7 +609,7 @@ theorem hairy_totallyPathDisconnected {Y F : Type*} [TopologicalSpace Y] [Topolo
         rw [heq]
         exact γ.continuous
       source' := by simp only [Path.source]
-      target' := by simp }
+      target' := by simp only [Path.target] }
   have ht : t₁ = t₂ := TotallyPathDisconnectedSpace.eq_of_joined t₁ t₂ ⟨γF⟩
   exact Hairy.ext rfl ht
 
@@ -701,7 +701,7 @@ def stageSuccHomeomorph {Y F : Type*} [TopologicalSpace Y] [TopologicalSpace F] 
   continuous_toFun := continuous_induced_dom
   continuous_invFun := continuous_induced_rng.mpr (by
     change Continuous (splitStage f₀ N ∘ (splitStage f₀ N).symm)
-    simpa using continuous_id)
+    simpa only [Equiv.self_comp_symm] using continuous_id)
 
 instance instStageT2 {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
     [T2Space Y] [T2Space F] (f₀ : F) (N : ℕ) : T2Space (Stage Y F f₀ N) := by
@@ -1452,7 +1452,7 @@ theorem not_ccc {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
     (by rintro _ ⟨y₁, rfl⟩ _ ⟨y₂, rfl⟩ hne; exact hfam_disj y₁ y₂ fun h ↦ hne (congrArg fam h))
   exact hunc (Set.countable_univ_iff.mp (by
     have hpre : (fam ⁻¹' range fam).Countable := hcnt.preimage hfam_inj
-    simpa [preimage_range] using hpre))
+    simpa only [preimage_range] using hpre))
 
 theorem connectedSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
     [CompactSpace Y] [CompactSpace F] [T2Space Y] [T2Space F]

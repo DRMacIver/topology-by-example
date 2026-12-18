@@ -582,7 +582,7 @@ private theorem half_not_integer : (1 / 2 : ℝ) ∉ integerPoints := by
 open Collapse in
 /-- Removing the collapsed integers separates positive from negative representatives. -/
 theorem bouquet : HasCutPoint CountableBouquet := by
-  have h0 : (0 : ℝ) ∈ integerPoints := ⟨0, by simp⟩
+  have h0 : (0 : ℝ) ∈ integerPoints := ⟨0, by simp only [Int.cast_zero]⟩
   let f := Collapse.mk integerPoints
   let U := integerPointsᶜ ∩ Iio 0
   let V := integerPointsᶜ ∩ Ioi 0
@@ -592,7 +592,7 @@ theorem bouquet : HasCutPoint CountableBouquet := by
     isOpen_Ioi) (fun _ hx hn ↦ (hx.1 hn).elim)
   have hn : -(1 / 2 : ℝ) ∉ integerPoints := by
     rintro ⟨z, hz⟩
-    exact half_not_integer ⟨-z, by simp [hz]⟩
+    exact half_not_integer ⟨-z, by simp only [Int.cast_neg, hz, one_div, neg_neg]⟩
   refine ⟨f 0, split hu hv ?_ ?_ ?_ ?_⟩
   · intro x hx
     obtain ⟨z, rfl⟩ := surjective_mk x
@@ -750,7 +750,7 @@ theorem metric : CutPointSpace RadialMetric where
     obtain ⟨z, rfl⟩ := toRad.surjective p
     obtain ⟨u, hu, hz⟩ : ∃ u : ℂ, ‖u‖ = 1 ∧ ‖z‖ • u = z := by
       by_cases he : z = 0
-      · exact ⟨1, norm_one, by simp [he]⟩
+      · exact ⟨1, norm_one, by simp only [he, norm_zero, zero_smul]⟩
       refine ⟨‖z‖⁻¹ • z, ?_, smul_inv_smul₀ (norm_ne_zero_iff.mpr he) _⟩
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity),
         inv_mul_cancel₀ (norm_ne_zero_iff.mpr he)]

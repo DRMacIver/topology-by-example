@@ -423,10 +423,10 @@ theorem toComplex_d (A : ControlledSeq X) (r r' : ℤ) :
 def δφ : Homotopy (dualHom (asymptoticObjInvolution π X) P.N ((P.jHom).toComplex π) ≫
     dualityMap π P.hBd P.bdHom ≫ (P.jHom).toComplex π) 0 where
   hom r r' := P.topHom π r r'
-  zero r r' h := P.topHom_eq_zero π (by simpa using h)
+  zero r r' h := P.topHom_eq_zero π (by simpa only [ne_eq, ComplexShape.down_Rel] using h)
   comm r := by
     rw [dNext_eq _ (show (ComplexShape.down ℤ).Rel r (r - 1) by simp),
-      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp)]
+      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp only [ComplexShape.down_Rel])]
     simp only [HomologicalComplex.comp_f, HomologicalComplex.zero_f, add_zero, dualHom_f,
       dualityMap_f, Hom.toComplex_f, asymptoticObjInvolution_star, transpose_hom,
       Linear.units_smul_comp]
@@ -869,7 +869,7 @@ structure CubeCutSteps {p : ℕ} (cd : ControlData p) where
       (𝕃.map ((supportKaroubiFiltration (scalarHom cd.Cp) cd.cubeFlag.P).incl ≫
         forgetControl (scalarHom cd.Cp) (RoundSphere cd.n)) 4
         (projSep 𝕃 cd.cubeFlag.hP cd.cubeFlag.hQ cd.cubeFlag.PY cd.cubeFlag.QY cd.cubeFlag.YPQ
-          cd.cubeFlag.PQ 4 (𝕃.castDeg _ (by simp) (x 0)))))
+          cd.cubeFlag.PQ 4 (𝕃.castDeg _ (by simp only [CharP.cast_eq_zero, zero_add]) (x 0)))))
 
 /-- **`PinchSignature` from the cut steps** (Lemma 11.2, (11.4)–(11.5)): for the fibre signature
 of the cube flag, `σ(Δ_1[𝔪_id])` is `±` the value on the last class. -/

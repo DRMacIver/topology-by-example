@@ -1040,7 +1040,7 @@ theorem orderFixedPointProperty_of_anti (h : OrderFixedPointProperty α) :
   intro f hf
   obtain ⟨a, ha⟩ := h (fun a ↦ φ.symm (f (φ a))) fun a b hab ↦
     (symm_le_symm_iff_of_anti φ hφ _ _).mpr (hf _ _ ((hφ b a).mpr hab))
-  exact ⟨φ a, by simpa using congrArg φ ha⟩
+  exact ⟨φ a, by simpa only [Equiv.apply_symm_apply] using congrArg φ ha⟩
 
 theorem preservesOrder_conjPerm {e : Equiv.Perm β} (he : PreservesOrder e) :
     PreservesOrder (conjPerm φ e) := fun a b ↦ by
@@ -1909,7 +1909,7 @@ theorem not_subsingleton_singularHomology_intermediateCover {X : Type} [Topologi
   let g' : H := ⟨g, Subgroup.mem_zpowers g⟩
   have hgen : ∀ x : H, x ∈ Subgroup.zpowers g' := by
     rintro ⟨_, n, rfl⟩
-    exact ⟨n, Subtype.ext (by simp [g'])⟩
+    exact ⟨n, Subtype.ext (by simp only [SubgroupClass.coe_zpow, g'])⟩
   have hcard : 1 < Fintype.card H :=
     Fintype.one_lt_card_iff_nontrivial.mpr ⟨⟨g', 1, fun h ↦ hg1 (congrArg Subtype.val h)⟩⟩
   exact not_subsingleton_singularHomology_odd_of_cyclicCover
@@ -2078,7 +2078,7 @@ private theorem exists_min_openCover {Y : Type u} [TopologicalSpace Y]
   by_cases h : y = b
   · subst y
     exact Or.inl (mem_Ici.mpr le_rfl)
-  · exact Or.inr (by simpa using h)
+  · exact Or.inr (by simpa only [mem_compl_iff, mem_singleton_iff] using h)
 
 /-- Removing the bottom of the open star of a point shortens every chain. -/
 private theorem noSpecializationChain_star {Y : Type u} [TopologicalSpace Y] [T0Space Y]
@@ -3168,7 +3168,7 @@ theorem agrees_of_piecesOK {ups : List ℕ} {ps : List Piece} (h : c.piecesOK up
       exact Bool.false_ne_true hj
   have hcov' (x : c.Space) : ∃ i, x ∈ U i := by
     obtain ⟨i, hi, h⟩ := hcov x
-    exact ⟨⟨i, hi⟩, by simpa [U] using h⟩
+    exact ⟨⟨i, hi⟩, by simpa only [Fin.getElem_fin, SetLike.mem_coe, mem_maskSet, U] using h⟩
   have hag (i : Fin ps.length) : ps[i].values.Agrees (U i) := by
     obtain ⟨e⟩ := nonempty_homotopyEquiv_of_pieceCheck hups (hcheck i).1.2 (hcheck i).2
     exact ps[i].data.agrees.of_homotopyEquiv e

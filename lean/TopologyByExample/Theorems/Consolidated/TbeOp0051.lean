@@ -194,7 +194,7 @@ private theorem exists_split
   have hfr : ∃ᶠ n in F, y n ∈ Oᶜ := by
     rw [Filter.Frequently]
     intro h
-    exact hUev (h.mono fun n hn => hOU (by simpa using hn))
+    exact hUev (h.mono fun n hn => hOU (by simpa only [mem_compl_iff, not_not] using hn))
   rw [frequently_iff_neBot] at hfr
   set G' := F ⊓ 𝓟 {n | y n ∈ Oᶜ}
   obtain ⟨q, -, hq⟩ :=
@@ -506,7 +506,7 @@ theorem exists_stageSeq_eq_notMem (h : Seq) {Y : Set Kap} (hY : #Y < 𝔠) :
     rw [Cardinal.mk_range_eq f hf, mk_continuumIndex] at this
     exact lt_irrefl _ this
   obtain ⟨_, ⟨β, rfl⟩, hβ⟩ := Set.not_subset.mp hrange
-  exact ⟨f β, hβ, by simp [stageSeq, f, hγ]⟩
+  exact ⟨f β, hβ, by simp only [stageSeq, Equiv.apply_symm_apply, hγ, f]⟩
 
 theorem exists_stageSeq_eq (h : Seq) (β : Kap) : ∃ α, β < α ∧ stageSeq α = h := by
   obtain ⟨α, hα, he⟩ := exists_stageSeq_eq_notMem h (mk_Iic_kap_lt β)
@@ -1281,7 +1281,7 @@ theorem mk_chosen_Iio_lt (r : Kap → Option Kap) (α : Kap) : #(chosen r (Set.I
   have hsub : chosen r (Set.Iio α) ⊆
       Set.range (fun ν : Set.Iio α => genIdx ((r ν).getD ν)) := by
     rintro x ⟨ν, hν, σ, hσ, rfl⟩
-    exact ⟨⟨ν, hν⟩, by simp [hσ]⟩
+    exact ⟨⟨ν, hν⟩, by simp only [hσ, Option.getD_some]⟩
   exact (Cardinal.mk_le_mk_of_subset hsub).trans_lt
     (Cardinal.mk_range_le.trans_lt (mk_Iio_kap_lt α))
 
@@ -1329,7 +1329,7 @@ theorem finite_subset_chosen {r : Kap → Option Kap} {S : Set Kap} {F : Finset 
     ↑F ⊆ Set.range badIdx ∨ ∃ ν ∈ S, ↑F ⊆ Ihist r ν := by
   classical
   induction F using Finset.induction_on with
-  | empty => exact Or.inl (by simp)
+  | empty => exact Or.inl (by simp only [Finset.coe_empty, Set.empty_subset])
   | insert x F _ ih =>
     rw [Finset.coe_insert, Set.insert_subset_iff] at hF
     rw [Finset.coe_insert]

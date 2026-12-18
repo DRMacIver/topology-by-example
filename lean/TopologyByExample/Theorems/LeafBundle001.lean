@@ -319,12 +319,12 @@ private theorem arc_between_origins (i j : ι) (hij : i ≠ j) :
     by_contra hn
     have ht : t ≠ 1 := Ne.symm hn
     have hr : (origin j : WithOrigins Circle 1 ι) ∈ range (chart i) :=
-      ⟨loop t, by simpa [f, ht] using he.symm⟩
+      ⟨loop t, by simpa only [chart_apply, ht, ↓reduceIte, f] using he.symm⟩
     exact hij (origin_mem_range_chart_iff.mp hr).symm
   · by_cases ht : t = 1
     · subst t
       have hr : (origin j : WithOrigins Circle 1 ι) ∈ range (chart i) :=
-        ⟨loop s, by simpa [f, hs] using he⟩
+        ⟨loop s, by simpa only [chart_apply, hs, ↓reduceIte, f] using he⟩
       exact (hij (origin_mem_range_chart_iff.mp hr).symm).elim
     · exact loop_injective_except_one hs ht (chart_injective i (by simpa [f, hs, ht] using he))
 
@@ -393,7 +393,7 @@ instance : Countable Space := by
     intro a b h
     cases a <;> cases b <;> simp_all [f])
 
-instance : Nontrivial Space := ⟨old top, tip, by simp⟩
+instance : Nontrivial Space := ⟨old top, tip, by simp only [ne_eq, reduceCtorEq, not_false_eq_true]⟩
 
 /-- The nth sequence of roots. -/
 def ray (n k : ℕ) : Space := old (pt (Nat.pair n k) [])
@@ -772,7 +772,7 @@ private theorem warsawCircle_simplex_misses_tail {n : ℕ}
     ⟨{ toFun := fun u ↦ (s (seg u)).val
        continuous_toFun := (continuous_subtypeVal.comp s.continuous).comp hseg_cont
        source' := by simp only [hseg0]
-       target' := by simp [hseg1] }, hseg_mem⟩
+       target' := by simp only [hseg1] }, hseg_mem⟩
   have hX0 : ∀ p ∈ SineCurves.warsawCircle ∩ Ubox, 0 ≤ p.1 := by
     rintro p ⟨hpW, -⟩
     have hp : p ∈ SineCurves.graph ∪ SineCurves.warsawArc := WarsawCircle.warsawCircle_eq ▸ hpW
@@ -967,9 +967,9 @@ private def warsawTruncHomeo {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) :
           ring
         · push Not at h3
           let x : ℝ := 5 + Real.sin 1 - u
-          have hxδ : δ ≤ x := by dsimp [x]; linarith
+          have hxδ : δ ≤ x := by dsimp only [x]; linarith
           have hx0 : 0 < x := hδ0.trans_le hxδ
-          have hx1 : x < 1 := by dsimp [x]; linarith
+          have hx1 : x < 1 := by dsimp only [x]; linarith
           have hgr : (x, Real.sin x⁻¹) ∈ SineCurves.graph :=
             SineCurves.mk_mem_graph ⟨hx0, hx1.le⟩
           have htr : (⟨(x, Real.sin x⁻¹), Or.inl (Or.inl hgr)⟩ : WarsawCircle) ∈
@@ -1194,7 +1194,7 @@ private theorem homotopy_tube_mesh {X : Type*} [TopologicalSpace X]
   have ht_in : t ∈ Metric.ball u (r u) := by
     apply huball
     rw [Metric.mem_ball, dist_comm]
-    exact hst.trans_lt (by simpa [M] using hN)
+    exact hst.trans_lt (by simpa only [Nat.cast_add, Nat.cast_one, one_div, M] using hN)
   have hxWu : x ∈ W u := mem_iInter₂.1 hxV u huT
   have h1 := hball u s hs_in x hxWu
   have h2 := hball u t ht_in x hxWu
@@ -1322,7 +1322,7 @@ private theorem exists_lift_circle_of_contractible {X : Type*} [TopologicalSpace
           rw [mul_comm, div_mul_div_cancel]
       have hall : Finset.univ.filter (fun k : Fin M ↦ k.val < M) = Finset.univ := by ext k; simp
       have hpt0 : max (pt M hM 0 (Nat.zero_le M)) t = t :=
-        max_eq_right (by simp [pt])
+        max_eq_right (by simp only [CharP.cast_eq_zero, zero_div, Icc.mk_zero, zero_le, pt])
       have hptM : max (pt M hM M le_rfl) t = 1 := by
         have hM1 : pt M hM M le_rfl = 1 :=
           Subtype.ext (div_self (Nat.cast_ne_zero.2 hM.ne'))
@@ -1644,7 +1644,7 @@ theorem warsawCircle_not_weakLocalContractible :
   obtain ⟨G, hGlift⟩ := exists_lift_circle_of_contractible gN
   let p₁ : WarsawCircle :=
     ⟨(1, Real.sin 1),
-      Or.inl (Or.inl (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
+      Or.inl (Or.inl (by simpa only [inv_one] using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
   have hp₁N : p₁ ∈ N := hgraph_sub p₁ (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩)
   let p₀N : N := ⟨p₀, hp₀N⟩
   let p₁N : N := ⟨p₁, hp₁N⟩

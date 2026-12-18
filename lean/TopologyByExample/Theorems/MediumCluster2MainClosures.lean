@@ -48,7 +48,7 @@ namespace TopologyByExample
 private theorem not_mem_hyperfilter_of_finite {α : Type*} [Infinite α] {s : Set α}
     (hs : s.Finite) (h : s ∈ (hyperfilter α : Filter α)) : False := by
   have hc : sᶜ ∈ (hyperfilter α : Filter α) :=
-    hyperfilter_le_cofinite (mem_cofinite.mpr (by simpa using hs))
+    hyperfilter_le_cofinite (mem_cofinite.mpr (by simpa only [compl_compl] using hs))
   have hempty : (∅ : Set α) ∈ (hyperfilter α : Filter α) := by
     simpa only [empty_notMem, inf_compl_self, bot_eq_empty] using Filter.inter_mem h hc
   exact Filter.empty_notMem _ hempty
@@ -179,7 +179,7 @@ theorem limitPointCompact : ∀ s : Set Interval, s.Infinite → ∃ x, AccPt x 
   intro s hs
   obtain ⟨y, hy⟩ := hs.nonempty
   let x : Interval := ⟨y.l, (y.l + y.r) / 2, by linarith [y.lt]⟩
-  have hxy : x ≤ y := ⟨le_rfl, by dsimp [x]; linarith [y.lt]⟩
+  have hxy : x ≤ y := ⟨le_rfl, by dsimp only [x]; linarith [y.lt]⟩
   have hne : y ≠ x := by
     intro h
     have hr := congrArg Interval.r h
@@ -250,7 +250,7 @@ theorem not_anticompactSpace : ¬AnticompactSpace Interval := by
   let f : ℕ → Interval := fun n ↦ ⟨0, (n : ℚ) + 1, by positivity⟩
   have hfin_range : (range f).Finite := hfin.subset <| by
     rintro _ ⟨n, rfl⟩
-    exact ⟨le_rfl, by dsimp [x₀, f]; linarith⟩
+    exact ⟨le_rfl, by dsimp only [x₀, f]; linarith⟩
   have hinj : Function.Injective f := by
     intro m n hmn
     have hr := congrArg Interval.r hmn
@@ -975,7 +975,7 @@ theorem not_coherentSpace : ¬CoherentSpace CompactUltrafilterDoubledCantor := b
       obtain ⟨W, hWo, hcW, _, hbW, _⟩ := hUo.2.2.2 c₀ hdup
       exact Filter.mem_of_superset (hWo.mem_nhds hcW) fun c' hc'W ↦ by
         by_cases he : c' = c₀
-        · subst he; simpa [f] using hdup
+        · subst he; simpa only [mem_preimage, ↓reduceIte, f] using hdup
         · simpa [f, he] using hbW c' hc'W he
     · rw [ContinuousAt, tendsto_nhds]
       intro U hUo hcU
@@ -1000,9 +1000,9 @@ theorem not_coherentSpace : ¬CoherentSpace CompactUltrafilterDoubledCantor := b
       by_cases hcc : c = c₀
       · simp only [hcc, ↓reduceIte, reduceCtorEq, f] at hc'
       · simp only [f, hcc, ↓reduceIte] at hc'
-        exact ⟨c, hcc, by simp [f, hcc]⟩
+        exact ⟨c, hcc, by simp only [hcc, ↓reduceIte, f]⟩
     · rintro ⟨c, hcc, rfl⟩
-      exact ⟨⟨c, by simp [f, hcc]⟩, ⟨c, rfl⟩⟩
+      exact ⟨⟨c, by simp only [hcc, ↓reduceIte, f]⟩, ⟨c, rfl⟩⟩
   rw [hEq] at hinter
   have hcomp_compl : IsCompact ({c₀}ᶜ : Set (ℕ → Bool)) :=
     (isOpenEmbedding_base.isInducing.isCompact_iff).mpr hinter
@@ -1215,7 +1215,7 @@ theorem scatteredSpace : ScatteredSpace Space := by
     have hne : (score '' S).Nonempty := hS.image score
     have hbdd : BddAbove (score '' S) := ⟨3, by
       rintro _ ⟨q, _, rfl⟩
-      exact (Finset.card_le_univ _).trans (by simp)⟩
+      exact (Finset.card_le_univ _).trans (by simp only [Fintype.card_fin, Std.le_refl])⟩
     obtain ⟨p, hpS, hpEq⟩ := Nat.sSup_mem hne hbdd
     exact ⟨p, hpS, fun q hq ↦ hpEq.symm ▸ le_csSup hbdd ⟨q, hq, rfl⟩⟩
   let J : Finset (Fin 3) := Finset.univ.filter fun i : Fin 3 ↦ p.val i ≠ ∞
@@ -1265,7 +1265,7 @@ theorem metacompactSpace : MetacompactSpace Space := by
     simp only [mem_image, mem_ofPred_eq, S]
     constructor
     · rintro ⟨q, hq, rfl⟩; exact hq
-    · intro hp; exact ⟨⟨p, i, hp ▸ by simp⟩, hp, rfl⟩
+    · intro hp; exact ⟨⟨p, i, hp ▸ by simp only [ne_eq, coe_ne_infty, not_false_eq_true]⟩, hp, rfl⟩
   have hsubcov (i : Fin 3) (a : DiscreteReal) :
       ∃ F : Finset (Set Space), (∀ u ∈ F, u ∈ U) ∧ S i a ⊆ ⋃ u ∈ F, u := by
     obtain ⟨F, hFU, hFfin, hFcov⟩ := (hSc i a).elim_finite_subcover_image
@@ -1666,7 +1666,7 @@ theorem frechetUrysohnSpace : FrechetUrysohnSpace Space := by
   let toProd (q : Space) : OnePoint DiscreteReal × OnePoint DiscreteReal := (q.val j₁, q.val j₂)
   let fromProd (xy : OnePoint DiscreteReal × OnePoint DiscreteReal) : Space :=
     ⟨fun k ↦ if k = i₀ then p.val i₀ else if k = j₁ then xy.1 else xy.2,
-     i₀, by simp [hi₀]⟩
+     i₀, by simp only [↓reduceIte, ne_eq, hi₀, not_false_eq_true]⟩
   have hfrom_cont : Continuous fromProd := by
     refine Continuous.subtype_mk (continuous_pi fun k ↦ ?_) _
     split_ifs
@@ -2309,7 +2309,7 @@ theorem sigmaCompactSpace : SigmaCompactSpace HeDcpo := by
   ext x
   simp only [mem_iUnion, mem_univ, iff_true]
   obtain ⟨n, hn⟩ := exists_nat_gt (-x.ht)
-  refine ⟨n, W_subset_K _ _ ⟨?_, fun _ hw ↦ by simp at hw⟩⟩
+  refine ⟨n, W_subset_K _ _ ⟨?_, fun _ hw ↦ by simp only [Finset.notMem_empty] at hw⟩⟩
   linarith
 
 /-- `HeDcpo` is limit point compact. -/
@@ -2673,7 +2673,7 @@ private theorem cardinal_eq_ambient (d : Diamond) : #(Space d) = #(Fedorchuk.Spa
         | none => by simp only [↓reduceDIte]
         | some ⟨y, hy⟩ => by
             have hne : y ≠ point d := hy
-            simp [hne] }
+            simp only [hne, ↓reduceDIte] }
   have hsum : #(Fedorchuk.Space d) = #(Space d) + 1 := by
     rw [Cardinal.mk_congr e, Cardinal.mk_option]
   have hinfS : ℵ₀ ≤ #(Space d) := by
@@ -3455,7 +3455,7 @@ theorem not_frechetUrysohnSpace_of_not_discrete [T2Space X] (hnd : ¬DiscreteTop
     exact hnd (discreteTopology_iff_isOpen_singleton.mpr hall)
   obtain ⟨w₀, hw₀ne⟩ : ∃ w₀ : X, w₀ ≠ x := by
     by_contra hall; push Not at hall
-    exact hx (by convert isOpen_univ; ext y; simp [hall y])
+    exact hx (by convert isOpen_univ; ext y; simp only [hall y, mem_singleton_iff, mem_univ])
   let S : Set (CompleteArcSpace X) :=
     {q | ∃ (z : X) (hzne : z ≠ w₀) (t : OpenI), z ≠ x ∧ q = edgePt ⟨(z, w₀), hzne⟩ t}
   have hxcl : vertex x ∈ closure S := by
@@ -3757,7 +3757,7 @@ theorem not_hasCountableDispersionSet_of_uncountable [Uncountable X] :
       · rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
         simp only [add_sub_cancel_left, sub_self, abs_zero, abs_of_pos (half_pos hr)]
         exact max_lt (half_lt_self hr) hr
-      · have := congrArg Prod.fst hEq; dsimp at this; linarith
+      · have := congrArg Prod.fst hEq; dsimp only [ne_eq] at this; linarith
     obtain ⟨w, hwO, hwC⟩ := BernsteinPlane.dense_carrier.inter_open_nonempty O hOo hOne
     exact ⟨⟨w, hwC⟩, hwO.1, fun hEq ↦ hwO.2 (congrArg Subtype.val hEq)⟩
   have hz0 : z ≠ p₀ := fun hEq ↦ by
@@ -3806,7 +3806,7 @@ theorem isMeagre_univ [Nontrivial X] : IsMeagre (univ : Set (CompleteBernsteinSp
         rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
         simp only [add_sub_cancel_left, sub_self, abs_zero, abs_of_pos (half_pos hr)]
         exact max_lt (half_lt_self hr) hr,
-        fun hEq ↦ by have := congrArg Prod.fst hEq; dsimp at this; linarith⟩
+        fun hEq ↦ by have := congrArg Prod.fst hEq; dsimp only at this; linarith⟩
       obtain ⟨w, hwO, hwC⟩ := BernsteinPlane.dense_carrier.inter_open_nonempty O hOo hOne
       have hw0 : (⟨w, hwC⟩ : Bernstein) ≠ p₀ := fun hEq ↦ hwO.2 (congrArg Subtype.val hEq)
       have hw1 : (⟨w, hwC⟩ : Bernstein) ≠ p₁ := fun hEq ↦ by
@@ -3852,7 +3852,7 @@ theorem isMeagre_univ [Nontrivial X] : IsMeagre (univ : Set (CompleteBernsteinSp
             rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
             simp only [add_sub_cancel_left, sub_self, abs_zero, abs_of_pos (half_pos hr)]
             exact max_lt (half_lt_self hr) hr,
-            fun hEq ↦ by have := congrArg Prod.fst hEq; dsimp at this; linarith⟩
+            fun hEq ↦ by have := congrArg Prod.fst hEq; dsimp only at this; linarith⟩
           obtain ⟨w, hwO, hwC⟩ := BernsteinPlane.dense_carrier.inter_open_nonempty O hOo hOne
           have hw0 : (⟨w, hwC⟩ : Bernstein) ≠ p₀ := fun hEq ↦ hwO.2 (congrArg Subtype.val hEq)
           have hw1 : (⟨w, hwC⟩ : Bernstein) ≠ p₁ := fun hEq ↦ by
@@ -3927,7 +3927,7 @@ theorem not_sequentiallyDiscreteSpace [Nontrivial X] :
       rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
       simp only [add_sub_cancel_left, sub_self, abs_zero, abs_of_pos (half_pos hr)]
       exact max_lt (half_lt_self hr) hr,
-      fun hEq ↦ by have := congrArg Prod.fst hEq; dsimp at this; linarith⟩
+      fun hEq ↦ by have := congrArg Prod.fst hEq; dsimp only [ne_eq] at this; linarith⟩
     obtain ⟨w, hwO, hwC⟩ := BernsteinPlane.dense_carrier.inter_open_nonempty O hOo hOne
     have hw0 : (⟨w, hwC⟩ : Bernstein) ≠ p₀ := fun hEq ↦ by
       have h1 : w = p₀.val := congrArg Subtype.val hEq
@@ -4041,7 +4041,7 @@ private theorem exists_openB_near_p₀ (ε : ℝ) (hε : 0 < ε) :
     rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
     simp only [add_sub_cancel_left, sub_self, abs_zero, abs_of_pos (half_pos hr)]
     exact max_lt (half_lt_self hr) hr,
-    fun hEq ↦ by have := congrArg Prod.fst hEq; dsimp at this; linarith⟩
+    fun hEq ↦ by have := congrArg Prod.fst hEq; dsimp only at this; linarith⟩
   obtain ⟨w, hwO, hwC⟩ := BernsteinPlane.dense_carrier.inter_open_nonempty O hOo hOne
   have hw0 : (⟨w, hwC⟩ : Bernstein) ≠ p₀ := fun hEq ↦ hwO.2 (congrArg Subtype.val hEq)
   have hw1 : (⟨w, hwC⟩ : Bernstein) ≠ p₁ := fun hEq ↦ by
@@ -4180,7 +4180,7 @@ theorem not_frechetUrysohnSpace_of_not_discrete [T2Space X] (hnd : ¬DiscreteTop
     exact hnd (discreteTopology_iff_isOpen_singleton.mpr hall)
   obtain ⟨w₀, hw₀ne⟩ : ∃ w₀ : X, w₀ ≠ x := by
     by_contra hall; push Not at hall
-    exact hx (by convert isOpen_univ; ext y; simp [hall y])
+    exact hx (by convert isOpen_univ; ext y; simp only [hall y, mem_singleton_iff, mem_univ])
   let S : Set (CompleteBernsteinSpace X) :=
     {q | ∃ (z : X) (hzne : z ≠ w₀) (s : OpenB), z ≠ x ∧ q = edgePt ⟨(z, w₀), hzne⟩ s}
   have hxcl : vertex x ∈ closure S := by
@@ -5358,12 +5358,12 @@ private theorem firstCountableTopology_circleDoubledSequence :
           · have hkm : k = m := by
               have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
               have h1 := Circle.exp_injOn_Icc hlt
-                ⟨by dsimp [seqAngle]; positivity,
+                ⟨by dsimp only [seqAngle]; positivity,
                  by dsimp only [seqAngle]
                     have : (1 : ℝ) / ((k : ℝ) + 4) ≤ 1 / 4 :=
                       one_div_le_one_div_of_le (by norm_num) (by linarith)
                     linarith⟩
-                ⟨by dsimp [seqAngle]; positivity,
+                ⟨by dsimp only [seqAngle]; positivity,
                  by dsimp only [seqAngle]
                     have : (1 : ℝ) / ((m : ℝ) + 4) ≤ 1 / 4 :=
                       one_div_le_one_div_of_le (by norm_num) (by linarith)
@@ -5458,12 +5458,12 @@ theorem not_coherentSpace : ¬CoherentSpace HewittStarDoubledCircle := by
     intro n hEq
     have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
     have h1 := Circle.exp_injOn_Icc hlt
-      ⟨by dsimp [θ, seqAngle]; positivity,
+      ⟨by dsimp only [seqAngle, θ]; positivity,
        by dsimp only [seqAngle, θ]
           have : (1 : ℝ) / ((n : ℝ) + 100) ≤ 1 / 100 :=
             one_div_le_one_div_of_le (by norm_num) (by linarith)
           linarith⟩
-      ⟨by dsimp [seqAngle]; norm_num, by dsimp [seqAngle]; norm_num⟩ hEq
+      ⟨by dsimp only [seqAngle]; norm_num, by dsimp only [seqAngle]; norm_num⟩ hEq
     dsimp only [θ] at h1
     have : (0 : ℝ) < 1 / ((n : ℝ) + 100) := by positivity
     linarith
@@ -5528,9 +5528,9 @@ theorem isMeagre_univ : IsMeagre (univ : Set HewittStarDoubledCircle) := by
           have h :=
             tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ) |>.comp (tendsto_add_atTop_nat 9)
           refine h.congr fun n ↦ ?_
-          dsimp; push_cast; ring_nf
+          dsimp only [Function.comp_apply]; push_cast; ring_nf
         exact Circle.exp.continuous.tendsto Real.pi |>.comp
-          (by simpa using tendsto_const_nhds.add h0)
+          (by simpa only [one_div, add_zero] using tendsto_const_nhds.add h0)
       have hpi : Circle.exp Real.pi = (-1 : Circle) := by
         apply Subtype.ext
         rw [Circle.coe_exp, Complex.exp_pi_mul_I]
@@ -5557,9 +5557,9 @@ theorem isMeagre_univ : IsMeagre (univ : Set HewittStarDoubledCircle) := by
       have hpos : 0 < (seqPt m : ℂ).re := by
         rw [seqPt, Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
         apply Real.cos_pos_of_mem_Ioo
-        have h1 : (0 : ℝ) < seqAngle m := by dsimp [seqAngle]; positivity
+        have h1 : (0 : ℝ) < seqAngle m := by dsimp only [seqAngle]; positivity
         have h2 : seqAngle m ≤ 1 / 4 := by
-          dsimp [seqAngle]; exact one_div_le_one_div_of_le (by norm_num) (by linarith)
+          dsimp only [seqAngle]; exact one_div_le_one_div_of_le (by norm_num) (by linarith)
         constructor <;> linarith [Real.two_le_pi]
       norm_num at hre
       linarith
@@ -5647,9 +5647,9 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace HewittStarDoubledCircle 
     have hpos : 0 < (seqPt n : ℂ).re := by
       rw [seqPt, Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
       apply Real.cos_pos_of_mem_Ioo
-      have h1 : (0 : ℝ) < seqAngle n := by dsimp [seqAngle]; positivity
+      have h1 : (0 : ℝ) < seqAngle n := by dsimp only [seqAngle]; positivity
       have h2 : seqAngle n ≤ 1 / 4 := by
-        dsimp [seqAngle]; exact one_div_le_one_div_of_le (by norm_num) (by linarith)
+        dsimp only [seqAngle]; exact one_div_le_one_div_of_le (by norm_num) (by linarith)
       constructor <;> linarith [Real.two_le_pi]
     norm_num at hre; linarith
   have hseq_ne_star (n : ℕ) : seq n ≠ pt (1 : Circle) := fun h ↦ by
@@ -5658,19 +5658,19 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace HewittStarDoubledCircle 
       simpa only [Circle.exp_zero, proj, seqPt, seq] using this
     have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
     have h2 := Circle.exp_injOn_Icc hlt
-      ⟨by dsimp [seqAngle]; positivity,
+      ⟨by dsimp only [seqAngle]; positivity,
        by dsimp only [seqAngle]
           have : (1 : ℝ) / ((n : ℝ) + 4) ≤ 1 / 4 :=
             one_div_le_one_div_of_le (by norm_num) (by linarith)
           linarith⟩
       ⟨le_rfl, zero_le_one⟩ h1
-    have : (0 : ℝ) < seqAngle n := by dsimp [seqAngle]; positivity
+    have : (0 : ℝ) < seqAngle n := by dsimp only [seqAngle]; positivity
     linarith
   have hseq_lim : Tendsto seq atTop (𝓝 (pt (1 : Circle))) := by
     have h0 : Tendsto seqAngle atTop (𝓝 (0 : ℝ)) := by
       have h := tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ) |>.comp (tendsto_add_atTop_nat 3)
       refine h.congr fun n ↦ ?_
-      dsimp [seqAngle]; push_cast; ring_nf
+      dsimp only [Function.comp_apply, seqAngle]; push_cast; ring_nf
     have h1 : Tendsto seqPt atTop (𝓝 (1 : Circle)) := by
       change Tendsto (fun n ↦ Circle.exp (seqAngle n)) atTop (𝓝 (1 : Circle))
       simpa only [Function.comp_def,

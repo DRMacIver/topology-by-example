@@ -57,7 +57,7 @@ private lemma homeomorph_support_props {X : Type*} [TopologicalSpace X] {U : Set
     (∀ z ∉ U, h.symm z = z) ∧ (∀ z ∈ U, h z ∈ U) ∧ (∀ z ∈ U, h.symm z ∈ U) := by
   have hsymm : ∀ z ∉ U, h.symm z = z := fun z hz ↦ by
     have := hsupp z hz
-    exact h.injective (by simpa using this.symm)
+    exact h.injective (by simpa only [Homeomorph.apply_symm_apply] using this.symm)
   refine ⟨hsymm, fun z hz ↦ by_contra fun hhz ↦ ?_, fun z hz ↦ by_contra fun hhz ↦ ?_⟩
   · have : h (h z) = h z := hsupp (h z) hhz
     exact hhz ((h.injective this).symm ▸ hz)
@@ -269,7 +269,7 @@ private lemma cdh_step_even {X : Type*} [MetricSpace X] {D₁ D₂ : Set X}
       fun y hy ↦ ⟨Finset.mem_insert_of_mem hy, by
         have hxA : s.H.symm y ∈ s.A := by rw [s.hmap, s.H.apply_symm_apply]; exact hy
         have hEq : H' (s.H.symm y) = y := by rw [hfix _ hxA, s.H.apply_symm_apply]
-        exact H'.injective (by simp [hEq])⟩,
+        exact H'.injective (by simp only [Homeomorph.apply_symm_apply, hEq])⟩,
       fun x ↦ (hd1 x).le, fun y ↦ (hd2 y).le⟩
 
 /-- Odd back-and-forth step: absorb `b ∈ D₂` into the matched codomain `B`. -/
@@ -291,11 +291,11 @@ private lemma cdh_step_odd {X : Type*} [MetricSpace X] {D₁ D₂ : Set X}
   · obtain ⟨Hrev, a, haD₁, hHb, hfix, hd1, hd2⟩ :=
       cdh_step_extend hbump s.H.symm s.B hD₁d hmem (by positivity : (0 : ℝ) < (1 / 2 : ℝ) ^ k)
     let H' : X ≃ₜ X := Hrev.symm
-    have hHa : H' a = b := Hrev.injective (by simp [H', hHb])
+    have hHa : H' a = b := Hrev.injective (by simp only [Homeomorph.apply_symm_apply, hHb, H'])
     have hfixA : ∀ x ∈ s.A, H' x = s.H x := fun x hxA ↦ by
       have hyB : s.H x ∈ s.B := (s.hmap x).1 hxA
       have h1 : Hrev (s.H x) = x := by rw [hfix (s.H x) hyB, s.H.symm_apply_apply]
-      exact Hrev.injective (by simp [H', h1])
+      exact Hrev.injective (by simp only [Homeomorph.apply_symm_apply, h1, H'])
     refine ⟨⟨H', insert a s.A, insert b s.B,
       fun x hx ↦ by
         rcases Finset.mem_insert.1 hx with rfl | hxA
@@ -544,7 +544,7 @@ private def normedBumpHomeomorph {E : Type*} [NormedAddCommGroup E] [NormedSpace
     refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun z w ↦ ?_⟩
     rw [dist_eq_norm, dist_eq_norm]
     have heq : T y z - T y w = -(radialBump x₀ r z • v - radialBump x₀ r w • v) := by
-      dsimp [T]; abel
+      dsimp only [T]; abel
     rw [heq, norm_neg]
     exact hlip_pert z w
   have _ : Nonempty E := ⟨x₀⟩
@@ -556,7 +556,7 @@ private def normedBumpHomeomorph {E : Type*} [NormedAddCommGroup E] [NormedSpace
   have hleft : ∀ z : E, g (f z) = z := fun z ↦ by
     have hfix : IsFixedPt (T (f z)) z := by
       change f z - radialBump x₀ r z • v = z
-      dsimp [f]; abel
+      dsimp only [f]; abel
     exact ((hT_contr (f z)).fixedPoint_unique hfix).symm
   have hf_cont : Continuous f :=
     continuous_id.add ((continuous_radialBump x₀ r).smul continuous_const)
@@ -938,7 +938,7 @@ theorem torus_countableDenseHomogeneous : CountableDenseHomogeneousSpace (Circle
     simpa only [Prod.mk_one_one, mul_one] using hp₀U
   obtain ⟨V₀, hV₀o, h1V₀, hV₀U₀, hV₀bump⟩ := torus_local_bump_one U₀ hU₀o h1U₀
   refine ⟨trans '' V₀, trans.isOpenMap _ hV₀o,
-    ⟨(1, 1), h1V₀, by change p₀ * (1, 1) = p₀; simp [Prod.mk_one_one]⟩,
+    ⟨(1, 1), h1V₀, by change p₀ * (1, 1) = p₀; simp only [Prod.mk_one_one, mul_one]⟩,
     by rintro _ ⟨z, hz, rfl⟩; exact hV₀U₀ hz, fun y ⟨y₀, hy₀, hy⟩ ↦ ?_⟩
   subst hy
   obtain ⟨h₀, hh₀1, hh₀supp⟩ := hV₀bump y₀ hy₀
@@ -1447,7 +1447,7 @@ theorem contractibleSpace : ContractibleSpace HilbertCubeWithTail := by
       ⟨(unitInterval.symm sp.1 * sp.2.val.1, fun n ↦ unitInterval.symm sp.1 * sp.2.val.2 n), by
         rcases sp.2.property with h1 | h2
         · left; simp only [h1, mul_zero]
-        · right; funext n; simp [h2]⟩
+        · right; funext n; simp only [h2, Pi.zero_apply, mul_zero]⟩
     continuous_toFun := by
       refine Continuous.subtype_mk ?_ _
       refine ((unitInterval.continuous_symm.comp continuous_fst).mul
@@ -1480,7 +1480,7 @@ private lemma isPreconnected_basicBox_origin {p : HilbertCubeWithTail} (ht0 : p.
       { toFun := fun s ↦ ⟨(s * q.val.1, fun n ↦ s * q.val.2 n), by
           rcases q.property with h1 | h2
           · left; simp only [h1, mul_zero]
-          · right; funext n; simp [h2]⟩
+          · right; funext n; simp only [h2, Pi.zero_apply, mul_zero]⟩
         continuous_toFun := by
           refine Continuous.subtype_mk ?_ _
           exact (continuous_id.mul continuous_const).prodMk
@@ -1492,7 +1492,7 @@ private lemma isPreconnected_basicBox_origin {p : HilbertCubeWithTail} (ht0 : p.
         target' := by
           apply Subtype.ext; apply Prod.ext
           · simp only [one_mul]
-          · funext n; simp }
+          · funext n; simp only [one_mul] }
     refine ⟨γ, fun s ↦ ⟨?_, fun i hi ↦ ?_⟩⟩
     · change (s * q.val.1 : unitInterval) ∈ Metric.ball p.val.1 ε₀
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, ht0]
@@ -1746,7 +1746,7 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet HilbertCubeW
       · simp only [hn, ↓reduceIte]; exact continuous_id)
   have hsub : range γ ⊆ Dᶜ := by
     rintro _ ⟨s, rfl⟩ hmem
-    exact ha ⟨γ s, hmem, by simp [π₀, γ, inCube]⟩
+    exact ha ⟨γ s, hmem, by simp only [inCube, ↓reduceIte, π₀, γ]⟩
   have hss : (range γ).Subsingleton := hDtd _ hsub (isPreconnected_range hγ_cont)
   have h01 := hss ⟨0, rfl⟩ ⟨1, rfl⟩
   have hcoord : (0 : unitInterval) = 1 := by
@@ -1766,7 +1766,7 @@ theorem not_rigidSpace : ¬RigidSpace HilbertCubeWithTail := by
     ⟨(p.val.1, fun n ↦ p.val.2 (σ n)), by
       rcases p.property with h1 | h2
       · exact Or.inl h1
-      · right; funext n; simp [h2]⟩
+      · right; funext n; simp only [h2, Pi.zero_apply]⟩
   have hf_invol : ∀ p, f (f p) = p := fun p ↦ by
     apply Subtype.ext; apply Prod.ext
     · rfl
@@ -1876,7 +1876,7 @@ private lemma notMem_cutPoints_inTail_one :
       { toFun := fun s ↦ ⟨(s * q.val.1, fun n ↦ s * q.val.2 n), by
           rcases q.property with h1 | h2
           · left; simp only [h1, mul_zero]
-          · right; funext n; simp [h2]⟩
+          · right; funext n; simp only [h2, Pi.zero_apply, mul_zero]⟩
         continuous_toFun := by
           refine Continuous.subtype_mk ?_ _
           exact (continuous_id.mul continuous_const).prodMk
@@ -2045,7 +2045,7 @@ theorem not_countableDenseHomogeneousSpace :
       have hδle : δ ≤ 1 / 2 := min_le_right _ _
       let t : unitInterval := ⟨1 - δ, by linarith, by linarith⟩
       refine ⟨inTail t, ?_, mem_cutPoints_inTail (fun h ↦ by
-        have := congrArg Subtype.val h; dsimp [t] at this; linarith)⟩
+        have := congrArg Subtype.val h; dsimp only [Icc.coe_one, t] at this; linarith)⟩
       apply hε
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
       change |(1 - δ) - 1| < ε

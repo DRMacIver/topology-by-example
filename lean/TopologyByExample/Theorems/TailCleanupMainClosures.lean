@@ -400,7 +400,7 @@ theorem twoLimitLattice_not_locallyCompactSpace : ¬LocallyCompactSpace TwoLimit
   -- Pick `n` larger than all second coordinates appearing in `F`
   let n₀ : ℕ := (F.biUnion fun i ↦ match i with | none => ∅ | some (_, n) => {n}).sup id + 1
   have hptK : TwoLimitLattice.pt N n₀ ∈ K :=
-    hNK (by simp [TwoLimitLattice.limNhd, TwoLimitLattice.coord])
+    hNK (by simp only [TwoLimitLattice.limNhd, TwoLimitLattice.coord, mem_ofPred_eq, Std.le_refl])
   obtain ⟨i, hiF, hiMem⟩ := mem_iUnion₂.mp (hFcov hptK)
   cases i with
   | none =>
@@ -505,7 +505,7 @@ theorem convergentRows_not_biconnectedSpace : ¬BiconnectedSpace ConvergentRows.
     obtain ⟨n, hn⟩ := hU x hxU
     obtain ⟨m, hm⟩ := hV y hyV
     let k := 2 * (max n m)
-    refine ⟨.cell k 0, by simp [s, isEven, k], ?_, ?_⟩
+    refine ⟨.cell k 0, by simp only [mem_ofPred_eq, Nat.mul_mod_right, s, isEven, k], ?_, ?_⟩
     · exact hn (Or.inr (Or.inl ⟨k, 0, by omega, rfl⟩))
     · exact hm (Or.inr (Or.inl ⟨k, 0, by omega, rfl⟩))
   have ht : IsPreconnected t := isPreconnected_of_inter_open fun U V hU hV ⟨x, _, hxU⟩
@@ -520,7 +520,7 @@ theorem convergentRows_not_biconnectedSpace : ¬BiconnectedSpace ConvergentRows.
   have hunion : s ∪ t = univ := by ext x; simp only [mem_union, mem_ofPred_eq, em, mem_univ, s, t]
   rcases hb.partition_subsingleton s t hs ht hdisj hunion with hsub | hsub
   · have := hsub (show ConvergentRows.Point.cell 0 0 ∈ s by simp [s, isEven])
-      (show ConvergentRows.Point.cell 0 1 ∈ s by simp [s, isEven])
+      (show ConvergentRows.Point.cell 0 1 ∈ s by simp only [mem_ofPred_eq, Nat.zero_mod, s, isEven])
     simp only [ConvergentRows.Point.cell.injEq, zero_ne_one, and_false] at this
   · have := hsub (show ConvergentRows.Point.cell 1 0 ∈ t by simp [t, isEven])
       (show ConvergentRows.Point.cell 1 1 ∈ t by simp [t, isEven])
@@ -1165,7 +1165,7 @@ theorem compactComplement_locallyCompactSpace : LocallyCompactSpace CompactCompl
       intro y hyK
       by_contra hyV
       apply hyK
-      refine ⟨CompactComplement.toReal y, ⟨?_, ?_⟩, by simp⟩
+      refine ⟨CompactComplement.toReal y, ⟨?_, ?_⟩, by simp only [CompactComplement.ofReal_toReal]⟩
       · have hdist : dist (CompactComplement.toReal y) r ≤ M := hM (by simpa using hyV)
         exact Metric.mem_ball.mpr (by linarith)
       · intro hcl
@@ -1279,7 +1279,7 @@ theorem overlappingInterval_locallyCompactSpace : LocallyCompactSpace Overlappin
       induction G, hGfin using Set.Finite.induction_on with
       | empty =>
         intro _ _
-        refine ⟨-2, 2, by norm_num, by norm_num, ?_, ?_, by simp⟩
+        refine ⟨-2, 2, by norm_num, by norm_num, ?_, ?_, by simp only [sInter_empty, subset_univ]⟩
         · linarith [(OverlappingInterval.toReal_mem x).1]
         · linarith [(OverlappingInterval.toReal_mem x).2]
       | @insert s G hsG _ ih =>

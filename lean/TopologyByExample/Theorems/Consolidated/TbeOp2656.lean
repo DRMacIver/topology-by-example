@@ -199,7 +199,7 @@ theorem cofinite_free {g : Motion} {i : Bool} (hd : den g i 0 ≠ 0)
   by_cases he : g = 1
   · simp only [he, den_one, ne_eq, one_ne_zero, not_false_eq_true, not_true_eq_false, frac_one,
       imp_self, and_self, eventually_cofinite, ofPred_false, finite_empty]
-  have hn : num g i 0 ≠ 0 := fun h ↦ hg he (by simp [frac, h])
+  have hn : num g i 0 ≠ 0 := fun h ↦ hg he (by simp only [frac, h, zero_div])
   let p := C ((g.1 i).val 0 0) * X + C ((g.1 i).val 0 1) -
     X * (C ((g.1 i).val 1 0) * X + C ((g.1 i).val 1 1))
   filter_upwards [cofinite_regular hd, avoid_poly p (by simpa [p, num] using hn)] with x hx hx'
@@ -482,7 +482,7 @@ def Ray (a : ℂ → Motion) (i : Bool) (y : ℂ) : Prop :=
 theorem Ray.const (g : Motion) (i : Bool) (h : den g i 0 ≠ 0) :
     Ray (fun _ ↦ g) i (frac g i 0) :=
   ⟨C (num g i 0), C (den g i 0), by simpa using h, by simp [frac, h],
-    fun _ _ ↦ ⟨1, one_ne_zero, by simp, by simp⟩⟩
+    fun _ _ ↦ ⟨1, one_ne_zero, by simp only [eval_C, mul_one], by simp only [eval_C, mul_one]⟩⟩
 
 theorem Ray.old {a : ℂ → Motion} {i : Bool} {y : ℂ} (h : Ray a i y) (g : Motion)
     (hd : den g i y ≠ 0) : Ray (fun t ↦ g * a t) i (frac g i y) := by
@@ -901,7 +901,7 @@ theorem formula_slice (h : Good H) (hH : #H < 𝔠) (hB : #B < 𝔠)
     exact mul_lt_of_lt aleph0_lt_continuum.le hH (mk_le_aleph0.trans_lt aleph0_lt_continuum)
   have hvS (u : ℂ) (hu : Fresh H B (!i) u) : v u ∈ S := by
     obtain ⟨t, ht⟩ := hp _ (hmem u hu)
-    exact ⟨t, by simp [v, ht, formula_coord, f]⟩
+    exact ⟨t, by simp only [formula_coord, ht, ↓reduceIte, v, f]⟩
   have he := (h.large_fresh hH hB (!i)).eq_of_small_range (hx _) (hy _) hv hS hvS
   have hx' : f (x (!i)) = x := by
     funext j
@@ -1145,7 +1145,7 @@ theorem small_bans (f : Index → Move) (i : Index) : #(bans f (Iio i)) < 𝔠 :
   have hs : bans f (Iio i) ⊆ (fun j ↦ (f j).2.getD 0) '' Iio i := by
     rintro x ⟨j, hj, hx⟩
     change (f j).2 = some x at hx
-    exact ⟨j, hj, by simp [hx]⟩
+    exact ⟨j, hj, by simp only [hx, Option.getD_some]⟩
   exact (mk_le_mk_of_subset hs).trans_lt (mk_image_le.trans_lt (small_initial i))
 
 theorem groupAt_step (f : Index → Move) (i : Index) :

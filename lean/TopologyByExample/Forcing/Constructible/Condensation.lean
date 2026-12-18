@@ -1775,10 +1775,10 @@ private theorem isFormOrder_agree_ran_formationSeq {g x o : ZFSet.{u}}
         rcases htag with ⟨h1, _⟩ | ⟨h1, _⟩
         · cases φ <;> try (exfalso; exact zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1)
           have := codeFormula_injective (ZFSet.pair_inj.mp h1).2
-          subst this; simp [formDepthNat] at hφd; omega
+          subst this; simp only [formDepthNat] at hφd; omega
         · cases φ <;> try (exfalso; exact zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1)
           have := codeFormula_injective (ZFSet.pair_inj.mp h1).2
-          subst this; simp [formDepthNat] at hφd; omega
+          subst this; simp only [formDepthNat] at hφd; omega
       exact ⟨_, codeFormula_mem_codedFormulas χ₁, _, codeFormula_mem_codedFormulas χ₂, htag,
         pair_mem_formOrder.mpr ((ih _ hdlt χ₁ χ₂ rfl haG hbG).mp hord)⟩
     · rintro ⟨a, haC, b, hbC, htag, hord⟩
@@ -1790,7 +1790,7 @@ private theorem isFormOrder_agree_ran_formationSeq {g x o : ZFSet.{u}}
         have hdlt : formDepthNat χ₁ < d := by
           cases φ <;> try (exfalso; exact zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1)
           have := codeFormula_injective (ZFSet.pair_inj.mp h1).2
-          subst this; simp [formDepthNat] at hφd; omega
+          subst this; simp only [formDepthNat] at hφd; omega
         exact ⟨_, haG, _, hbG, Or.inl ⟨h1, h2⟩,
           (ih _ hdlt χ₁ χ₂ rfl haG hbG).mpr (pair_mem_formOrder.mp hord)⟩
       · have haG := hSubCl.2.1 χ₁ (by rw [codeFormula, ← h1]; exact hφG)
@@ -1798,7 +1798,7 @@ private theorem isFormOrder_agree_ran_formationSeq {g x o : ZFSet.{u}}
         have hdlt : formDepthNat χ₁ < d := by
           cases φ <;> try (exfalso; exact zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1)
           have := codeFormula_injective (ZFSet.pair_inj.mp h1).2
-          subst this; simp [formDepthNat] at hφd; omega
+          subst this; simp only [formDepthNat] at hφd; omega
         exact ⟨_, haG, _, hbG, Or.inr ⟨h1, h2⟩,
           (ih _ hdlt χ₁ χ₂ rfl haG hbG).mpr (pair_mem_formOrder.mp hord)⟩
   · constructor
@@ -1811,7 +1811,7 @@ private theorem isFormOrder_agree_ran_formationSeq {g x o : ZFSet.{u}}
         cases φ <;> try (exfalso; exact zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1)
         obtain ⟨e1, e2⟩ := ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h1).2
         rw [codeFormula_injective e1, codeFormula_injective e2] at hφd
-        simp [formDepthNat] at hφd; omega
+        simp only [formDepthNat] at hφd; omega
       refine ⟨_, codeFormula_mem_codedFormulas χ₁, _, codeFormula_mem_codedFormulas χ₂,
         _, codeFormula_mem_codedFormulas η₁, _, codeFormula_mem_codedFormulas η₂, h1, h2, ?_⟩
       rcases hord with hL | ⟨heq, hR⟩
@@ -1828,7 +1828,7 @@ private theorem isFormOrder_agree_ran_formationSeq {g x o : ZFSet.{u}}
         cases φ <;> try (exfalso; exact zfNat_ne_of_ne (by decide) (ZFSet.pair_inj.mp h1).1)
         obtain ⟨e1, e2⟩ := ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h1).2
         rw [codeFormula_injective e1, codeFormula_injective e2] at hφd
-        simp [formDepthNat] at hφd; omega
+        simp only [formDepthNat] at hφd; omega
       refine ⟨_, ha₁G, _, ha₂G, _, hb₁G, _, hb₂G, h1, h2, ?_⟩
       rcases hord with hL | ⟨heq, hR⟩
       · exact Or.inl ((ih _ hdlt1.1 χ₁ η₁ rfl ha₁G hb₁G).mpr (pair_mem_formOrder.mp hL))
@@ -2884,7 +2884,7 @@ theorem isLOrderSeq_lOrderSeq {T : Set ZFSet.{u}} {α : Ordinal.{u}}
     exact isDefPowersetOrder_iff.mpr (lOrder_succ β.rank)
   · obtain ⟨γ, hγα, rfl⟩ := (hIns μ).mp hμ
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((pair_mem_lOrderSeq hγα).mp hXY)
-    have h0 : γ ≠ 0 := fun h => hLim.2.1 (by simp [h])
+    have h0 : γ ≠ 0 := fun h => hLim.2.1 (by simp only [h, Ordinal.toZFSet_zero])
     have hns : ∀ δ, γ ≠ Order.succ δ := fun δ h => by
       have hδmem : δ.toZFSet ∈ γ.toZFSet :=
         Ordinal.toZFSet_mem_toZFSet_iff.mpr (h ▸ Order.lt_succ δ)
@@ -3552,7 +3552,7 @@ private theorem lt_ordSup {ι : Type*} [Small.{u} ι] (f : ι → Ordinal.{u}) (
     f i < ordSup f := by
   have hmem : (f i).toZFSet ∈
       ZFSet.range (fun j : Shrink.{u} ι => (f ((equivShrink ι).symm j)).toZFSet) :=
-    ZFSet.mem_range.mpr ⟨equivShrink ι i, by simp⟩
+    ZFSet.mem_range.mpr ⟨equivShrink ι i, by simp only [Equiv.symm_apply_apply]⟩
   simpa only [ordSup, ZFSet.rank_range, Ordinal.rank_toZFSet, Order.succ_eq_add_one,
       Ordinal.lt_iSup_iff, Order.lt_add_one_iff] using ZFSet.rank_lt_of_mem hmem
 
@@ -4076,7 +4076,7 @@ private theorem exists_global_partialIso_in_L {δ : Ordinal.{u}} {a : ZFSet.{u}}
               ext z; rw [ZFSet.mem_sep]; exact ⟨fun h => ⟨hSub h, h⟩, And.right⟩
             rw [hEq]
             exact ⟨Order.succ γ, sep_mem_lStage_succ_of_pureDelta0 (PureDelta0.mem_ran 0 1) [U]
-              (by simpa using hUγ)⟩
+              (by simpa only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] using hUγ)⟩
           obtain ⟨φξ, hφξ⟩ := (PureDelta0.bex.{u} 1 (PureDelta0.pair_mem 0 1 3)).toPureFormula
           obtain ⟨ξ, hξL, hξ⟩ := separation_constructibleClass φξ (envOfList [predW, U])
             (fun i => by rcases i with _ | _ | i <;> [exact hpredWL; exact hUL; exact h0L]) hRanL
@@ -4103,7 +4103,7 @@ private theorem exists_global_partialIso_in_L {δ : Ordinal.{u}} {a : ZFSet.{u}}
                    exact hpredWL; exact hUL; exact h0L]
               rw [hφξ constructibleClass.{u} isTransitiveClass_constructibleClass _ hρL]
               exact ⟨y, by simpa [envOfList] using (hpredIff y).mpr ⟨hya, hyw⟩,
-                by simpa [envOfList] using hyz⟩
+                by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hyz⟩
           let pNew := insert (ZFSet.pair w.val ξ) U
           have hpNewL : pNew ∈ constructibleClass.{u} :=
             insert_mem_of_closed hUp hUn
@@ -4215,7 +4215,7 @@ private theorem choice_constructibleClass {a : ZFSet.{u}} (ha : a ∈ constructi
       ext z; rw [ZFSet.mem_sep]; exact ⟨fun h => ⟨hSub h, h⟩, And.right⟩
     rw [hEq]
     exact ⟨Order.succ γ, sep_mem_lStage_succ_of_pureDelta0 (PureDelta0.mem_ran 0 1) [g]
-      (by simpa using hgγ)⟩
+      (by simpa only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] using hgγ)⟩
   have hαOrd : ZFSet.IsOrdinal α := by
     rw [ZFSet.isOrdinal_iff_forall_mem_isOrdinal]
     refine ⟨fun u hu z hzu => ?_, fun u hu => ?_⟩
@@ -4709,7 +4709,7 @@ theorem exists_ctm_axL : ∃ M : CTM.{u}, Satisfies M.carrier axL.{u} := by
     have hmk : #S = Cardinal.aleph0 := by simpa only [Cardinal.lift_uzero,
         Cardinal.lift_aleph0] using hcard
     exact Set.countable_iff_exists_injective.mp
-      (by simpa using Cardinal.le_aleph0_iff_set_countable.mp hmk.le)
+      (by simpa only using Cardinal.le_aleph0_iff_set_countable.mp hmk.le)
   let Sc : Set ZFSet.{u} := Subtype.val '' (S : Set LObj.{u})
   let M : Set ZFSet.{u} := mostowskiCollapse Sc '' Sc
   have hTM : TransitiveModel M := transitiveModel_mostowskiCollapse_L S

@@ -197,7 +197,7 @@ private theorem ref_add_continuous (I : IdealRef) (a : G) :
       (Ref.val '' ((fun z : Ref I ↦ (⟨z.val + a⟩ : Ref I)) ⁻¹' U))
       ⊆ (fun y ↦ y + (-a)) '' (V \ (Ref.val '' U)) := by
     intro y hy
-    refine ⟨y + a, ⟨hy.1, ?_⟩, by simp⟩
+    refine ⟨y + a, ⟨hy.1, ?_⟩, by simp only [add_neg_cancel_right]⟩
     rintro ⟨z, hzU, hzy⟩
     apply hy.2
     refine ⟨⟨y⟩, ?_, rfl⟩
@@ -208,8 +208,8 @@ private theorem ref_add_continuous (I : IdealRef) (a : G) :
 private def refAddRight (I : IdealRef) (a : G) : Ref I ≃ₜ Ref I where
   toFun x := ⟨x.val + a⟩
   invFun x := ⟨x.val + (-a)⟩
-  left_inv x := Ref.ext' (by simp)
-  right_inv x := Ref.ext' (by simp)
+  left_inv x := Ref.ext' (by simp only [add_neg_cancel_right])
+  right_inv x := Ref.ext' (by simp only [neg_add_cancel_right])
   continuous_toFun := ref_add_continuous I a
   continuous_invFun := ref_add_continuous I (-a)
 
@@ -1051,7 +1051,7 @@ private theorem exists_cb_compact (k : ℕ) :
     obtain ⟨q, hqne, hq0, hq_tend, hdisj_ball, hp_not_ball⟩ := exists_geom_seq_balls p ε hε
     have hq_pos : ∀ n, 0 < dist (q n) p := fun n ↦ dist_pos.mpr (hqne n)
     let rad : ℕ → ℝ := fun n ↦ dist (q n) p / 3
-    have hrad_pos : ∀ n, 0 < rad n := fun n ↦ by dsimp [rad]; linarith [hq_pos n]
+    have hrad_pos : ∀ n, 0 < rad n := fun n ↦ by dsimp only [rad]; linarith [hq_pos n]
     choose K hKball hKcomp hKcnt hKk hKk1 using fun n ↦ ih (q n) (rad n) (hrad_pos n)
     let Ktot : Set G := insert p (⋃ n, K n)
     have hKtot_ball : Ktot ⊆ Metric.ball p ε := by
@@ -1372,7 +1372,7 @@ private theorem triple_torsion (I : IdealRef) : TorsionHomeomorphismGroup (Tripl
         ((e : Triple (Ref I) → Triple (Ref I))^[6] (i, x)) := by
     rw [← Function.iterate_add_apply]
   rw [h12, hc x, hc ⟨x.val + c⟩]
-  exact Prod.ext rfl (Ref.ext' (by simp [add_assoc, VanMill.boolean]))
+  exact Prod.ext rfl (Ref.ext' (by simp only [add_assoc, VanMill.boolean, add_zero, id_eq]))
 
 private theorem triple_not_abelian (I : IdealRef) :
     ¬ AbelianHomeomorphismGroup (Triple (Ref I)) := by
@@ -1610,10 +1610,10 @@ private theorem spectrum_homeo_fiber (e : Spectrum ≃ₜ Spectrum) :
     let gn : Ref (I_cb m) → Ref (I_cb n) := fun y ↦ cast (by rw [hsub' y]) (e.symm ⟨m, y⟩).2
     have hfn_eq : ∀ x, specMk m (fn x) = e ⟨n, x⟩ := by
       intro x
-      exact Sigma.ext (hsub x).symm (by simp [fn])
+      exact Sigma.ext (hsub x).symm (by simp only [cast_heq, fn])
     have hgn_eq : ∀ y, specMk n (gn y) = e.symm ⟨m, y⟩ := by
       intro y
-      exact Sigma.ext (hsub' y).symm (by simp [gn])
+      exact Sigma.ext (hsub' y).symm (by simp only [cast_heq, gn])
     have hcont_f : Continuous fn := by
       rw [(isEmbedding_specMk m).continuous_iff]
       have hEq : (specMk m ∘ fn) = fun x ↦ e (specMk n x) := funext hfn_eq
@@ -1652,9 +1652,9 @@ private theorem spectrum_homeo_fiber (e : Spectrum ≃ₜ Spectrum) :
   let fn : Ref (I_cb n) → Ref (I_cb n) := fun x ↦ cast (by rw [hsub x]) (e ⟨n, x⟩).2
   let gn : Ref (I_cb n) → Ref (I_cb n) := fun y ↦ cast (by rw [hsub' y]) (e.symm ⟨n, y⟩).2
   have hfn_eq : ∀ x, specMk n (fn x) = e ⟨n, x⟩ := fun x ↦
-    Sigma.ext (hsub x).symm (by simp [fn])
+    Sigma.ext (hsub x).symm (by simp only [cast_heq, fn])
   have hgn_eq : ∀ y, specMk n (gn y) = e.symm ⟨n, y⟩ := fun y ↦
-    Sigma.ext (hsub' y).symm (by simp [gn])
+    Sigma.ext (hsub' y).symm (by simp only [cast_heq, gn])
   let fhomeo : Ref (I_cb n) ≃ₜ Ref (I_cb n) :=
     { toFun := fn
       invFun := gn
@@ -1703,8 +1703,8 @@ private theorem spectrum_torsion : TorsionHomeomorphismGroup Spectrum := by
 private def spectrumShift (a : ℕ → G) : Spectrum ≃ₜ Spectrum where
   toFun p := ⟨p.1, ⟨p.2.val + a p.1⟩⟩
   invFun p := ⟨p.1, ⟨p.2.val + (-a p.1)⟩⟩
-  left_inv p := congrArg (Sigma.mk p.1) (Ref.ext' (by simp))
-  right_inv p := congrArg (Sigma.mk p.1) (Ref.ext' (by simp))
+  left_inv p := congrArg (Sigma.mk p.1) (Ref.ext' (by simp only [add_neg_cancel_right]))
+  right_inv p := congrArg (Sigma.mk p.1) (Ref.ext' (by simp only [neg_add_cancel_right]))
   continuous_toFun := continuous_sigma fun n ↦
     continuous_sigmaMk.comp (ref_add_continuous (I_cb n) (a n))
   continuous_invFun := continuous_sigma fun n ↦

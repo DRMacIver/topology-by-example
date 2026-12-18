@@ -1154,7 +1154,7 @@ private theorem isPreconnected_upper (e : ℕ) {c : ℝ} (hc0 : 0 ≤ c) (hc1 : 
         apply ext_coord; intro d
         change edgeCoord e ((1 - (1 : ℝ)) * coord x e + (1 : ℝ) * edgeLen e) d =
           edgeCoord e (edgeLen e) d
-        simp }
+        simp only [sub_self, zero_mul, one_mul, zero_add] }
   refine ⟨γ1.trans γ2, ?_⟩
   rintro z ⟨t, rfl⟩
   simp only [Path.trans_apply]
@@ -1175,7 +1175,7 @@ private theorem isPreconnected_lower (e : ℕ) {c : ℝ} :
       continuous_toFun := continuous_geodesic.comp
         (Continuous.prodMk (by fun_prop) continuous_const)
       source' := by simp only [Icc.coe_zero, sub_zero, one_mul, geodesic_totalLen]
-      target' := by simp [geodesic_zero] }
+      target' := by simp only [Icc.coe_one, sub_self, zero_mul, geodesic_zero] }
   refine ⟨γ, ?_⟩
   rintro z ⟨t, rfl⟩
   exact lt_of_le_of_lt (coord_geodesic_le _ x e) hx
@@ -1215,7 +1215,7 @@ private theorem isPreconnected_lower_open (e : ℕ) {c : ℝ} (hc : 0 < c) :
         target' := by
           apply ext_coord; intro d
           change edgeCoord 0 ((1 - (1 : ℝ)) * coord x 0 + (1 : ℝ) * bval) d = edgeCoord 0 bval d
-          simp }
+          simp only [sub_self, zero_mul, one_mul, zero_add] }
     have hγ1 : ∀ s : I, γ1 s ≠ rootPt ∧ coord (γ1 s) 0 < c := fun s ↦ by
       have heq : coord (γ1 s) 0 = coord x 0 := coord_geodesic_zero_convex_eq x s
       exact ⟨fun h ↦ by rw [h, coord_rootPt] at heq; linarith, heq.symm ▸ hxc⟩
@@ -1253,7 +1253,7 @@ private theorem isPreconnected_lower_open (e : ℕ) {c : ℝ} (hc : 0 < c) :
         target' := by
           apply ext_coord; intro d
           change edgeCoord 0 ((1 - (1 : ℝ)) * coord x 0 + (1 : ℝ) * 1) d = edgeCoord 0 1 d
-          simp }
+          simp only [sub_self, zero_mul, mul_one, zero_add] }
     have hγ1 : ∀ s : I, γ1 s ≠ rootPt ∧ coord (γ1 s) e < c := fun s ↦ by
       have heq0 : coord (γ1 s) 0 = coord x 0 := coord_geodesic_zero_convex_eq x s
       exact ⟨fun h ↦ by rw [h, coord_rootPt] at heq0; linarith,
@@ -1511,7 +1511,7 @@ private theorem isPreconnected_open_of_no_geodesic {y : RigidDendrite} {e : ℕ}
       target' := by
         apply ext_coord; intro d
         change edgeCoord 0 ((1 - (1 : ℝ)) * coord x 0 + (1 : ℝ) * 1) d = edgeCoord 0 1 d
-        simp }
+        simp only [sub_self, zero_mul, mul_one, zero_add] }
   have hγ1 : ∀ s : I, γ1 s ≠ rootPt ∧ γ1 s ≠ y := fun s ↦ by
     have heq0 : coord (γ1 s) 0 = coord x 0 := coord_geodesic_zero_convex_eq x s
     exact ⟨fun h ↦ by rw [h, coord_rootPt] at heq0; linarith, hno x hxy _⟩
@@ -1541,7 +1541,7 @@ private theorem isPreconnected_compl_of_no_geodesic {y : RigidDendrite}
       continuous_toFun := continuous_geodesic.comp
         (Continuous.prodMk (by fun_prop) continuous_const)
       source' := by simp only [Icc.coe_zero, sub_zero, one_mul, geodesic_totalLen]
-      target' := by simp [geodesic_zero] }
+      target' := by simp only [Icc.coe_one, sub_self, zero_mul, geodesic_zero] }
   exact ⟨γ, fun z ⟨t, ht⟩ ↦ ht ▸ hno x hx _⟩
 
 /-- For an interior non-branch point `y = edgePoint e (coord y e)` with `0 < coord y e < edgeLen e`,
@@ -1712,7 +1712,7 @@ private theorem nonBranchPoint_complement_le_two {y : RigidDendrite} (hy : y ∉
             exact isPreconnected_lower_open 0 zero_lt_one
           · exact isPreconnected_open_of_no_geodesic he0 he_pos hno_geodesic
         exact ⟨⟨fun _ ↦ {y}ᶜ, fun _ ↦ isPreconnected_compl_of_no_geodesic hno_geodesic,
-            by ext x; simp⟩,
+            by ext x; simp only [mem_iUnion, mem_compl_iff, mem_singleton_iff, exists_const]⟩,
           fun _ ↦ ⟨fun _ ↦ {x | x ≠ rootPt ∧ x ≠ y}, fun _ ↦ hconn_open, by ext x; simp⟩⟩
       · have hres := interior_nonBranch_complement_le_two hy he_pos
           (lt_of_le_of_ne (coord_le_len y e) htip) hy_eq
@@ -1744,7 +1744,7 @@ private theorem nonBranchPoint_complement_le_two {y : RigidDendrite} (hy : y ∉
       exact ⟨⟨fun _ ↦ {y}ᶜ, fun _ ↦ isPreconnected_compl_of_no_geodesic hinf_chain, by ext x; simp⟩,
         fun _ ↦ ⟨fun _ ↦ {x | x ≠ rootPt ∧ x ≠ y},
           fun _ ↦ isPreconnected_open_of_no_geodesic he1gt.ne' he1_pos hinf_chain,
-          by ext x; simp⟩⟩
+          by ext x; simp only [ne_eq, mem_iUnion, mem_ofPred_eq, exists_const]⟩⟩
 
 /-- Every open neighborhood of `x` in `RigidDendrite` contains a finite box
 `{y | ∀ e ∈ F, |coord y e - coord x e| < ε}`. -/
@@ -2299,7 +2299,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace RigidDendrite := by
           target' := by
             apply ext_coord; intro d
             change edgeCoord e₀ ((1 - (1 : ℝ)) * coord y e₀ + (1 : ℝ) * a) d = edgeCoord e₀ a d
-            simp }
+            simp only [sub_self, zero_mul, one_mul, zero_add] }
       have hγ1 : ∀ s : I, γ1 s ∈ V := fun s ↦ by
         have heq := coord_geodesic_convex_eq y e₀ s
         refine ⟨?_, ?_, fun c hc ↦ lt_of_le_of_lt (coord_geodesic_le _ y c) (hyG c hc)⟩
@@ -2367,7 +2367,7 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet RigidDendrite := b
       else rootPt
     refine (countable_range g).mono ?_
     rintro p ⟨e, j, k, h, rfl⟩
-    exact ⟨⟨e, j, k⟩, by simp [g, h]⟩
+    exact ⟨⟨e, j, k⟩, by simp only [h, ↓reduceDIte, g]⟩
   refine ⟨D, hDc, fun S hSD hSconn x hx y hy ↦ ?_⟩
   by_contra hxy
   have hex : ∃ e : ℕ, coord x e ≠ coord y e := by
@@ -2459,7 +2459,7 @@ theorem rigidSpace : RigidSpace RigidDendrite := by
       ext ⟨y, hy⟩
       simp only [U', mem_iUnion, mem_preimage, mem_image, mem_univ, iff_true]
       have hpre : h.symm y ∈ ({branchPoint k}ᶜ : Set RigidDendrite) := fun heq ↦
-        hy (by simpa using congrArg h heq)
+        hy (by simpa only [mem_singleton_iff, Homeomorph.apply_symm_apply] using congrArg h heq)
       obtain ⟨i, hi⟩ := mem_iUnion.1 (hUkcov.symm ▸ hpre)
       exact ⟨i, h.symm y, hi, h.apply_symm_apply y⟩
     have hmem : h (branchPoint k) ∈ range branchPoint := by
@@ -3019,7 +3019,7 @@ theorem rigidSpace : RigidSpace OpenRigidDendrite := by
       have hpre : (h.symm y).val ∈ ({branchPoint k}ᶜ : Set RigidDendrite) := fun heq ↦
         hy (by
           have : h.symm y = openBranchPoint k := Subtype.ext heq
-          simpa using congrArg h this)
+          simpa only [mem_singleton_iff, Homeomorph.apply_symm_apply] using congrArg h this)
       obtain ⟨i, hi⟩ := mem_iUnion.1 (hUkcov.symm ▸ hpre)
       exact ⟨i, h.symm y, hi, h.apply_symm_apply y⟩
     have hmem : (h (openBranchPoint k)).val ∈ range branchPoint := by

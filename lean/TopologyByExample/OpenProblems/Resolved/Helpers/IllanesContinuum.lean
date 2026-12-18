@@ -156,13 +156,13 @@ namespace TopologyByExample.OpenProblems.Solutions.IllanesContinuum
 
 /-- Integers vanish on the circle. -/
 theorem coe_intCast_eq_zero (n : ℤ) : ((n : ℝ) : Circ) = 0 := by
-  rw [AddCircle.coe_eq_zero_iff]; exact ⟨n, by simp⟩
+  rw [AddCircle.coe_eq_zero_iff]; exact ⟨n, by simp only [zsmul_eq_mul, mul_one]⟩
 
 /-- Two reals with the same image on the circle differ by an integer. -/
 theorem exists_int_of_coe_eq {a b : ℝ} (h : (a : Circ) = b) : ∃ n : ℤ, b - a = n := by
   have : ((b - a : ℝ) : Circ) = 0 := by rw [AddCircle.coe_sub, h, sub_self]
   obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff 1).1 this
-  exact ⟨n, by simpa using hn.symm⟩
+  exact ⟨n, by simpa only [zsmul_eq_mul, mul_one] using hn.symm⟩
 
 /-- No integer lies strictly between `0` and `1`. -/
 theorem not_int_of_mem_Ioo {x : ℝ} (h0 : 0 < x) (h1 : x < 1) (n : ℤ) : x ≠ n := by
@@ -298,7 +298,7 @@ theorem eq_univ_of_oneSide {A : Set Circ} {u v : Circ} (huv : u ≠ v) (hu : One
   have hcpos : 0 < c := by
     refine lt_of_le_of_ne hc0 ?_
     rintro rfl
-    exact huv (by simp)
+    exact huv (by simp only [QuotientAddGroup.mk_zero, add_zero])
   have hδc : ‖u - (u + (c : Circ))‖ ≤ c := by
     rw [sub_add_cancel_left, norm_neg]
     simpa only [abs_of_pos hcpos] using norm_coe_le_abs c
@@ -489,7 +489,7 @@ theorem exists_mapClusterPt_of_tendsto {α β : Type*} [TopologicalSpace α] [Co
     (hL : Tendsto L atTop (𝓝 L₀)) {p : ℕ → α} (hp : ∀ k, g (p k) = L k) :
     ∃ p₀, MapClusterPt p₀ atTop p ∧ g p₀ = L₀ := by
   obtain ⟨p₀, -, hp₀⟩ := isCompact_univ.exists_mapClusterPt (f := atTop) (u := p)
-    (by simp)
+    (by simp only [principal_univ, le_top])
   refine ⟨p₀, hp₀, ?_⟩
   have h1 : MapClusterPt (g p₀) atTop L := by
     have := hp₀.continuousAt_comp hg.continuousAt
@@ -550,13 +550,13 @@ theorem tri_nonneg (s : ℝ) : 0 ≤ tri s := by
 theorem tri_le_one (s : ℝ) : tri s ≤ 1 := by
   unfold tri
   have := AddCircle.norm_le_half_period (1 : ℝ) (x := ((s / 2 : ℝ) : Circ)) one_ne_zero
-  simp at this; linarith
+  simp only [abs_one, one_div] at this; linarith
 
 theorem tri_even (k : ℤ) {y : ℝ} (h₀ : 0 ≤ y) (h₁ : y ≤ 1) : tri (2 * k + y) = y := by
   unfold tri
   have : ((((2 * k + y) / 2 : ℝ)) : Circ) = ((y / 2 : ℝ) : Circ) := by
     rw [show (2 * (k : ℝ) + y) / 2 = y / 2 + (k : ℝ) by ring]
-    simp
+    simp only [AddSubgroup.intCast_mem_zmultiples_one, QuotientAddGroup.mk_add_of_mem]
   rw [this, (AddCircle.norm_coe_eq_abs_iff (1 : ℝ) one_ne_zero).2 (by
     rw [abs_of_nonneg (by linarith)]; norm_num; linarith), abs_of_nonneg (by linarith)]
   ring
@@ -706,7 +706,7 @@ theorem isClosed_XSet : IsClosed XSet := by
       hU.inter_closure ⟨by simp only [mem_ofPred_eq]; linarith, hp⟩
     refine hFX (closure_minimal ?_ hF hpc)
     rintro q ⟨hq, (⟨θ, rfl⟩ | hq')⟩
-    · simp [σE] at hq; linarith
+    · simp only [σE, mem_ofPred_eq] at hq; linarith
     · obtain ⟨n, s, hs, rfl⟩ := mem_iUnion.1 hq'
       have hs : 0 ≤ s := hs
       simp only [mem_ofPred_eq, P, hgt] at hq
@@ -715,7 +715,7 @@ theorem isClosed_XSet : IsClosed XSet := by
         rw [lt_div_iff₀ hc0]
         rw [lt_div_iff₀ (by positivity)] at hq
         linarith
-      refine mem_iUnion₂.2 ⟨n, Finset.mem_range.2 ?_, s, ⟨hs, ?_⟩, by simp [max_eq_left hs]⟩
+      refine mem_iUnion₂.2 ⟨n, Finset.mem_range.2 ?_, s, ⟨hs, ?_⟩, by simp only [max_eq_left hs]⟩
       · have : (n : ℝ) < ⌈1 / c⌉₊ := by
           have := Nat.le_ceil (1 / c)
           nlinarith
@@ -1278,7 +1278,7 @@ theorem local_arc_circle {x y : X} (hx : x ∈ SX) (hy : y ∈ SX) :
       ((AddCircle.continuous_mk' 1).comp (continuous_id.mul continuous_const)))
   refine ⟨f '' Icc 0 1, isCompact_Icc.image hf, (isConnected_Icc zero_le_one).image _
     hf.continuousOn, ⟨0, ⟨le_refl _, zero_le_one⟩, by simp [f]⟩,
-    ⟨1, ⟨zero_le_one, le_refl _⟩, by simp [f, had]⟩, ?_⟩
+    ⟨1, ⟨zero_le_one, le_refl _⟩, by simp only [one_mul, had, f]⟩, ?_⟩
   rintro _ ⟨s, ⟨hs0, hs1⟩, rfl⟩
   rw [mem_closedBall, dist_σ, dist_σ, add_sub_cancel_left, norm_sub_rev, ← hd]
   refine (norm_coe_le_abs _).trans ?_
@@ -1906,7 +1906,7 @@ theorem exists_w (hG : IsSurj g) (q₀ : Circ) (n : ℕ) :
       (𝓝 ({σ q₀} : NonemptyCompacts X)) :=
     (NonemptyCompacts.isometry_singleton.continuous.tendsto _).comp hq
   choose p hp using fun m => hG.surj ({q m} : NonemptyCompacts X)
-    (by simpa using isConnected_singleton)
+    (by simpa only [NonemptyCompacts.coe_singleton] using isConnected_singleton)
   obtain ⟨w, hcl, hw⟩ := exists_mapClusterPt_of_tendsto hG.cont hT hp
   have hqR : ∀ m, q m ∈ RX n := fun m =>
     ⟨_, by simp only [mem_Ici]; positivity, rfl⟩

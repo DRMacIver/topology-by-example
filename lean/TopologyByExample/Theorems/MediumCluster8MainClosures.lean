@@ -1476,9 +1476,9 @@ private theorem cdt_not_secondCategory {B : Type} [TopologicalSpace B] [T1Space 
           by_cases hH : y ∈ TychonoffCorkscrew.gluing.H
           · exact ⟨2 * k, by simp [DoubleJones.Data.slot, hH]⟩
           · by_cases hK : y ∈ TychonoffCorkscrew.gluing.K
-            · exact ⟨2 * k, by simp [DoubleJones.Data.slot, hH, hK]; omega⟩
-            · exact ⟨k, by simp [DoubleJones.Data.slot, hH, hK]⟩
-        exact Or.inr ⟨m, ⟨p, y⟩, by simp [bandMap, copy, DoubleJones.Data.chart, hm]⟩
+            · exact ⟨2 * k, by simp only [DoubleJones.Data.slot, hH, ↓reduceIte, hK]; omega⟩
+            · exact ⟨k, by simp only [DoubleJones.Data.slot, hH, ↓reduceIte, hK]⟩
+        exact Or.inr ⟨m, ⟨p, y⟩, by simp only [bandMap, copy, DoubleJones.Data.chart, hm]⟩
   rw [huniv]
   let hy0 : DeletedTychonoffPlank :=
     DeletedTychonoffPlank.mkCoe (⊥ : OmegaOne) ((0 : ℕ) : OnePoint ℕ)
@@ -1788,7 +1788,7 @@ private theorem cdt_semiregularSpace {B : Type} [TopologicalSpace B] :
             · exact hS₀o
             · exact isOpen_empty)
           (fun w ↦ (hTneg w).2) (fun w ↦ (hTpos w).2))
-        (Reached.corkSeed w₀ k₀ y₀ (by simp [seedOp, target, htS₀]))
+        (Reached.corkSeed w₀ k₀ y₀ (by simp only [↓reduceIte, htS₀, seedOp, target]))
         (grow_mono id Subset.rfl
           (fun w ↦ by
             dsimp only [seedOp, seedCl]
@@ -2322,7 +2322,7 @@ theorem frechetUrysohnSpace : FrechetUrysohnSpace TopologyByExample.CollapsedBer
               by_contra hz
               exact (Collapse.eq_of_mk_eq_mk_of_notMem hEq.symm hz ▸ hwA) |> fun h ↦ hz h
             have hne : (closure (Collapse.mk A ⁻¹' S) ∩ A).Nonempty := ⟨w, hw, hwA⟩
-            exact Or.inr (by simp [hne, hzA])
+            exact Or.inr (by simp only [hne, ↓reduceIte, hzA])
           · exact Or.inl (Collapse.eq_of_mk_eq_mk_of_notMem hEq hwA ▸ hw)
         · rintro (hz | hz)
           · exact ⟨z, hz, rfl⟩
@@ -2693,7 +2693,7 @@ theorem extremallyDisconnected : ExtremallyDisconnected TopologyByExample.Double
         have hW' : W ∩ WithOrigins.chart (p := p) (I := Bool) i ⁻¹' U ∈ 𝓝 p :=
           inter_mem (hWo.mem_nhds hpW)
             ((hUo.preimage (WithOrigins.continuous_chart i)).mem_nhds
-              (by simpa [WithOrigins.chart_apply] using hqU))
+              (by simpa only [mem_preimage, WithOrigins.chart_apply] using hqU))
         have hne : (W ∩ WithOrigins.chart (p := p) (I := Bool) i ⁻¹' U ∩ {p}ᶜ).Nonempty := by
           have hmem : W ∩ WithOrigins.chart (p := p) (I := Bool) i ⁻¹' U ∈ 𝓝[≠] p :=
             mem_nhdsWithin_of_mem_nhds hW'
@@ -2989,14 +2989,14 @@ private theorem exists_closed_discrete_solomon (t : ℝ) (ht : t < 1) :
   let t' : ℝ := (max t 0 + 1) / 2
   have ht'_pos : 0 < t' := by
     have : 0 ≤ max t 0 := le_max_right t 0
-    dsimp [t']; linarith
+    dsimp only [t']; linarith
   have ht'_lt : t' < 1 := by
     have : max t 0 < 1 := max_lt ht (by norm_num)
-    dsimp [t']; linarith
+    dsimp only [t']; linarith
   have ht_lt' : t < t' := by
     have : t ≤ max t 0 := le_max_left t 0
     have : max t 0 < 1 := max_lt ht (by norm_num)
-    dsimp [t']; linarith
+    dsimp only [t']; linarith
   let D : Set SolomonScattered :=
     {x | ∃ a : Solomon.system.Middle, x = middle a ∧ t' < (a.1 : ℝ) ∧ (a.1 : ℝ) < (t' + 1) / 2}
   have hDcl : IsClosed D := by
@@ -3062,7 +3062,7 @@ private theorem exists_closed_discrete_solomon (t : ℝ) (ht : t < 1) :
     have hg_inj : Function.Injective g := by
       intro m n h
       have h1 : (1 - t') / (2 * ((m : ℝ) + 2)) = (1 - t') / (2 * ((n : ℝ) + 2)) := by
-        dsimp [g] at h; linarith
+        dsimp only [g] at h; linarith
       have hpos : (0 : ℝ) < 1 - t' := by linarith
       have h2 : 2 * ((m : ℝ) + 2) = 2 * ((n : ℝ) + 2) := by
         have := (div_eq_div_iff (by positivity) (by positivity)).mp h1
@@ -3172,7 +3172,7 @@ theorem not_semiregularSpace : ¬SemiregularSpace DispersionTailSolomonScattered
     ({DispersionTail.lim (SolomonSystem.Space.apex : SolomonScattered)}ᶜ)
   have hUo : IsOpen U := by
     refine ⟨fun r hr ↦ ?_, fun _ _ _ h ↦ by cases h⟩
-    have hne : r ≠ SolomonSystem.Space.apex := fun h ↦ hr (by simp [h])
+    have hne : r ≠ SolomonSystem.Space.apex := fun h ↦ hr (by simp only [h, mem_singleton_iff])
     obtain ⟨V, W, hVo, hWo, hrV, hapW, hdisj⟩ := t2_separation hne
     refine ⟨V, hVo, hrV, fun r' hr' hEq ↦ ?_, 0, fun _ _ _ _ h ↦ by cases h⟩
     have : r' = SolomonSystem.Space.apex := by cases hEq; rfl
@@ -4069,7 +4069,7 @@ theorem not_countablyParacompactSpace :
     rw [← Cardinal.mk_real]
     exact Cardinal.mk_le_of_injective
       (f := fun x : ℝ ↦ (⟨Niemytzki.axisPt x, show (Niemytzki.axisPt x).toPlane.2 = 0 by
-        simp [Niemytzki.toPlane_axisPt]⟩ : Niemytzki.axis))
+        simp only [Niemytzki.toPlane_axisPt]⟩ : Niemytzki.axis))
       fun x y h ↦ BernsteinNiemytzkiCorkscrew.axisPt_injective (congrArg Subtype.val h)
   exact Niemytzki.isClosed_axis.not_countablyParacompactSpace_of_continuum_le_mk hcard hN
 
@@ -4099,7 +4099,7 @@ theorem not_metacompactSpace :
     obtain ⟨u, huU, hvu⟩ := hVref v hvV
     rcases huU with rfl | ⟨z, rfl⟩
     · exact (hvu hxv (show (Niemytzki.axisPt x).toPlane.2 = 0 by
-        simp [Niemytzki.toPlane_axisPt])).elim
+        simp only [Niemytzki.toPlane_axisPt])).elim
     · have hxz : x = z := by
         rcases hvu hxv with hEq | hdisc
         · exact BernsteinNiemytzkiCorkscrew.axisPt_injective hEq
@@ -4283,8 +4283,8 @@ theorem not_secondCategory :
         by_cases hH : y ∈ BernsteinNiemytzkiCorkscrew.gluing.H
         · exact ⟨2 * k, by simp [DoubleJones.Data.slot, hH]⟩
         · by_cases hK : y ∈ BernsteinNiemytzkiCorkscrew.gluing.K
-          · exact ⟨2 * k, by simp [DoubleJones.Data.slot, hH, hK]; omega⟩
-          · exact ⟨k, by simp [DoubleJones.Data.slot, hH, hK]⟩
+          · exact ⟨2 * k, by simp only [Data.slot, hH, ↓reduceIte, hK]; omega⟩
+          · exact ⟨k, by simp only [Data.slot, hH, ↓reduceIte, hK]⟩
       refine Or.inr ⟨m, ⟨i, y⟩, Condensed.ext ?_⟩
       simp only [bandMap, copy, Data.chart, hm, h]
   rw [huniv]
@@ -4407,8 +4407,8 @@ theorem not_secondCategory :
       change bandMap TopologyByExample.HewittStarIndiscreteLoop.starAttach n ⟨i₀, y⟩ ∈ V
       rw [hEq]; exact hpx
     let j := TopologyByExample.HewittStarIndiscreteLoop.starEnum.symm
-      (0, ⟨z.toRaw, fun h ↦ by simp [z, bandMap, copy, DoubleJones.Data.chart] at h,
-        fun h ↦ by simp [z, bandMap, copy, DoubleJones.Data.chart] at h⟩)
+      (0, ⟨z.toRaw, fun h ↦ by simp only [bandMap, copy, Data.chart, reduceCtorEq, z] at h,
+        fun h ↦ by simp only [bandMap, copy, Data.chart, reduceCtorEq, z] at h⟩)
     have hpos_eq : copy TopologyByExample.HewittStarIndiscreteLoop.starAttach j .pos = z := by
       apply Condensed.ext
       change (TopologyByExample.HewittStarIndiscreteLoop.starEnum j).2.val = z.toRaw
@@ -4780,7 +4780,7 @@ theorem secondCategory :
   exact (univ_nonempty (α := WeakPPointDeletion)).ne_empty
     (eq_empty_of_forall_notMem fun x _ ↦ by
       have := hdense x
-      simp at this)
+      simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, mem_empty_iff_false] at this)
 
 /-- `CollapsedSpine.Compactification` is not extremally disconnected. -/
 theorem not_extremallyDisconnected :

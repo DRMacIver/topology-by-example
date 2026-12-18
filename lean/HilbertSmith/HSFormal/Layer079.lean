@@ -698,7 +698,7 @@ section Interval
 variable (m : ℕ)
 
 theorem fin_last_ne_castSucc (e : Fin (m + 1)) : Fin.last (m + 1) ≠ e.castSucc := fun h ↦ by
-  have := congrArg Fin.val h; simp at this; omega
+  have := congrArg Fin.val h; simp only [Fin.val_last, Fin.val_castSucc] at this; omega
 
 theorem fin_last_eq_succ_iff (e : Fin (m + 1)) : Fin.last (m + 1) = e.succ ↔ e = Fin.last m := by
   rw [Fin.ext_iff, Fin.ext_iff]; simp only [Fin.val_last, Fin.val_succ, Nat.add_right_cancel_iff,

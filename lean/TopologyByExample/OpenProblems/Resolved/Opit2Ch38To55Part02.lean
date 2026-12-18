@@ -201,7 +201,7 @@ private noncomputable def sierpConv (w : Ultrafilter ENNReal) (v : ENNReal) : EN
   v - xi w
 
 private theorem isApproachConvergence_sierpConv : IsApproachConvergence sierpConv := by
-  refine ⟨fun x ↦ by simp [sierpConv, xi_pure], fun Ψ u m x hjoin ↦ ?_⟩
+  refine ⟨fun x ↦ by simp only [sierpConv, xi_pure, tsub_self], fun Ψ u m x hjoin ↦ ?_⟩
   have hlift : xi u - xi m ≤ approachLift sierpConv Ψ u := by
     rw [tsub_le_iff_right]
     refine ennreal_le_of_forall_lt fun r hr ↦ ?_
@@ -227,7 +227,7 @@ private theorem isApproachConvergence_sierpConv : IsApproachConvergence sierpCon
         ENNReal.half_lt_self (tsub_pos_of_lt hgt).ne'
           (ne_top_of_lt (lt_of_le_of_lt tsub_le_self hr))
       have heq : approachLift sierpConv Ψ u + s = (approachLift sierpConv Ψ u + xi m) + δ := by
-        dsimp [s]; ring
+        dsimp only [s]; ring
       rw [heq]
       calc (approachLift sierpConv Ψ u + xi m) + δ
           < (approachLift sierpConv Ψ u + xi m) + (r - (approachLift sierpConv Ψ u + xi m)) :=
@@ -254,7 +254,7 @@ private noncomputable def singleConv {α : Type} (p : Ultrafilter α) (r : ENNRe
 private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α) (r : ENNReal) :
     IsApproachConvergence (singleConv p r) := by
   classical
-  refine ⟨fun z ↦ by simp [singleConv], fun Ψ u m z hjoin ↦ ?_⟩
+  refine ⟨fun z ↦ by simp only [singleConv, ↓reduceIte], fun Ψ u m z hjoin ↦ ?_⟩
   by_cases hm : m = pure z
   · simp only [singleConv, hm, ↓reduceIte, zero_le]
   by_cases hu : u = pure z
@@ -292,7 +292,7 @@ private theorem isApproachConvergence_singleConv {α : Type} (p : Ultrafilter α
           exact (hne_pure (hmp.symm.trans hmp')).elim
         · -- `{p.map some} ∈ Ψ`:
           refine le_iSup₂_of_le ({p.map some} : Set _) h2 (le_iSup₂_of_le ({none} : Set _)
-            (by simp) (le_iInf₂ fun v y ↦ ?_))
+            (by simp only [Ultrafilter.mem_pure, mem_singleton_iff]) (le_iInf₂ fun v y ↦ ?_))
           rw [mem_singleton_iff.1 v.property, mem_singleton_iff.1 y.property]
           simp only [singleConv, hne_pure, ↓reduceIte, and_self, Std.le_refl]
       · have hcompl : ({pure none, p.map some} : Set (Ultrafilter (Option α)))ᶜ ∈ Ψ :=
@@ -524,7 +524,7 @@ private theorem exists_preimage_prod_some {E X : Type} (q' : Ultrafilter (Option
         rw [hproj]; exact Ultrafilter.mem_map.2 (p.sets_of_superset p.univ_sets fun e _ ↦ ⟨e, rfl⟩))
     refine q'.sets_of_superset h1 ?_
     rintro ⟨z, x⟩ ⟨e, he⟩
-    exact ⟨(e, x), by simp [he]⟩
+    exact ⟨(e, x), by simp only [he]⟩
   let retract : Option E × X → E × X := fun pair ↦ (pair.1.getD e₀, pair.2)
   let q : Ultrafilter (E × X) := q'.map retract
   have hq : q.map (fun pair ↦ (some pair.1, pair.2)) = q' := by
@@ -902,7 +902,7 @@ private theorem mul_at_one (h₀ : γ 0 = 1) (hc : ∀ n, IsClosedMap (words γ 
     rintro _ rfl
     exact ⟨fun _ => 0, by simp [words]⟩, by
     rintro _ rfl _ rfl
-    simpa using hw⟩
+    simpa only [mul_one] using hw⟩
   let P : ∀ n, Stage γ W n := Nat.rec start fun n S => (enlarge hf h₀ hc hW n S).choose
   have hstep (n : ℕ) : (P n).carrier ⊆ (P (n + 1)).carrier ∧
       ∀ t, words γ (n + 1) t ∈ (P n).carrier →
@@ -1337,7 +1337,7 @@ lemma finite_reflection_tests (b : ℕ → H) (hb : Orthonormal ℂ b) (F : Fins
       ∀ v ∈ F, dist ((flip (b i) * g * flip (b i) * g⁻¹) v) v < r := by
   classical
   let c := r / 4
-  have hc : 0 < c := by dsimp [c]; positivity
+  have hc : 0 < c := by dsimp only [c]; positivity
   obtain ⟨N,hN⟩ := exists_nat_gt ((2 * ∑ v ∈ F, ‖v‖^2) / c^2)
   refine ⟨N, fun g => ?_⟩
   let q (i : ℕ) (v : H) := ‖inner ℂ (b i) v‖^2 + ‖inner ℂ (b i) (g⁻¹ v)‖^2
@@ -1360,7 +1360,7 @@ lemma finite_reflection_tests (b : ℕ → H) (hb : Orthonormal ℂ b) (F : Fins
   obtain ⟨i,hi,he⟩ := hex
   refine ⟨⟨i,Finset.mem_range.mp hi⟩,fun v hv => (comm_test (hb.1 i) g v).trans_lt ?_⟩
   have hq : q i v < c^2 :=
-    (Finset.single_le_sum (f := q i) (fun j _ => by dsimp [q]; positivity) hv).trans_lt he
+    (Finset.single_le_sum (f := q i) (fun j _ => by dsimp only [q]; positivity) hv).trans_lt he
   dsimp only [q] at hq
   have a : ‖inner ℂ (b i) v‖ < c := by nlinarith [sq_nonneg ‖inner ℂ (b i) (g⁻¹ v)‖]
   have a' : ‖inner ℂ (b i) (g⁻¹ v)‖ < c := by nlinarith [sq_nonneg ‖inner ℂ (b i) v‖]
@@ -1475,7 +1475,7 @@ namespace TopologyByExample.OpenProblems.Solutions.AbelianZariski
 theorem exists_const_mul_zpow {G : Type*} [CommGroup G] (w : List (G ⊕ Bool)) :
     ∃ (c : G) (n : ℤ), ∀ x, evalWord w x = c * x ^ n := by
   induction w with
-  | nil => exact ⟨1, 0, by simp⟩
+  | nil => exact ⟨1, 0, by simp only [evalWord_nil, zpow_ofNat, pow_zero, mul_one, implies_true]⟩
   | cons l w ih =>
     obtain ⟨c, n, h⟩ := ih
     cases l with
@@ -1618,7 +1618,7 @@ noncomputable def gnsLinIsoOp (g : Multiplicative G) : LinIsoOp (GNSSpace φ) :=
   ⟨gnsRep φ g.toAdd, fun x y => map_add _ x y, fun c x => map_smul _ c x,
     ⟨fun x y hxy => by
       have := congrArg (gnsRep φ (-g.toAdd)) hxy
-      simpa [← gnsRep_add_apply, gnsRep_zero_apply] using this,
+      simpa only [← gnsRep_add_apply, neg_add_cancel, gnsRep_zero_apply] using this,
     fun x => ⟨gnsRep φ (-g.toAdd) x, by rw [← gnsRep_add_apply, add_neg_cancel,
       gnsRep_zero_apply]⟩⟩,
     norm_gnsRep_apply φ _⟩
@@ -1855,7 +1855,7 @@ theorem supported_commutator_factorization {U : Set ThreeSphere} (hU : IsOpen U)
     (fun x ↦ q x * star (phase (q x))) (hq.mul hph.star)
     (fun x ↦ by rw [norm_mul, Quaternion.norm_star, norm_phase (hp x)]
                 exact (mul_one _).trans (norm_eq_of_mem_sphere (h.toMap x)))
-    (fun x ↦ pos_residual (hp x)) (fun x hx ↦ by simp [hq₁ x hx, phase_one])
+    (fun x ↦ pos_residual (hp x)) (fun x hx ↦ by simp only [hq₁ x hx, phase_one, star_one, mul_one])
     (fun x ↦ residual_axis (q x))
   obtain ⟨c, d, hc, hd, hcd⟩ := supported_commutator isClosed_closure hU hs axisJ
     (fun x ↦ phase (q x)) hph (fun x ↦ norm_phase (hp x))
@@ -2175,7 +2175,7 @@ theorem exists_good (π : FinUnitaryRep G n) (s : Finset ThreeSphere)
     · intro i j hij
       rw [← mat_mul, ← mat_mul,
         supported_commute (hd i.property j.property (fun e ↦ hij (Subtype.ext e))) (ha i) (hb j)]
-  exact hs.not_ge (by simpa using hi.fintype_card_le_finrank)
+  exact hs.not_ge (by simpa only [Fintype.card_coe] using hi.fintype_card_le_finrank)
 
 /-- Every representation has only finitely many exceptional points. -/
 theorem finite_exceptional (π : FinUnitaryRep G n) : (exceptional π).Finite := by
@@ -2571,14 +2571,14 @@ theorem action_spec : Opit2Ch38To55.IsGAction act ∧
   · rintro ⟨p, s⟩ ⟨q, t⟩
     constructor
     · rintro (rfl : p = q)
-      exact ⟨t * s⁻¹, by simp [act]⟩
+      exact ⟨t * s⁻¹, by simp only [act, inv_mul_cancel_right]⟩
     · rintro ⟨g, e⟩
       exact (show (act g ⟨p, s⟩).place = q from congrArg Total.place e)
 
 private theorem finite_nhds {I : Type} [TopologicalSpace I] [DiscreteTopology I] (i : I) :
     ({(i : OnePoint I)} : Set (OnePoint I)) ∈ 𝓝 (i : OnePoint I) := by
   apply IsOpen.mem_nhds _ (mem_singleton _)
-  simpa using OnePoint.isOpenMap_coe _ (isOpen_discrete ({i} : Set I))
+  simpa only [image_singleton] using OnePoint.isOpenMap_coe _ (isOpen_discrete ({ i } : Set I))
 
 private theorem node_at (r : ℕ) (c : Col) (l : Level) :
     ∀ᶠ p in 𝓝 (Place.node r c l), p = .node r c l := by
@@ -3876,7 +3876,7 @@ private theorem decompose (hb : ∀ x : G, x * x = 1) {γ : I → G}
     generalize γ 1 = g at hmem ⊢
     induction hmem using Subgroup.closure_induction with
     | mem x hx => exact ⟨1, fun _ => ⟨x, hx⟩, by simp⟩
-    | one => exact ⟨0, Fin.elim0, by simp⟩
+    | one => exact ⟨0, Fin.elim0, by simp only [Finset.univ_eq_empty, Finset.prod_empty]⟩
     | mul x y _ _ ihx ihy =>
       obtain ⟨n, a, ha⟩ := ihx
       obtain ⟨m, b, hb'⟩ := ihy
@@ -4161,7 +4161,7 @@ private theorem get_shift (L : Displacement (UnitarySOT H)) {ε : ℝ} (hε : 0 
   refine ⟨(P s)⁻¹ * P t, r, i, h, by simp [r, m, hit, his], ?_, ?_⟩
   · intro j x
     have hj : rot (m s) (rot r j) = rot (m t) j := by
-      simp [rot, r]; omega
+      simp only [rot, Pi.sub_apply, Equiv.coe_fn_mk, Prod.mk.injEq, true_and, r]; omega
     rw [UnitarySOT.mul_apply, hp, ← hj, ← hp, inv_apply_self]
   · intro y hy
     rw [UnitarySOT.mul_apply, hP' t y hy]
@@ -4219,7 +4219,7 @@ private theorem commutator (i : ℕ) (r : ℕ → ℤ) (hr : r i = 1)
         rw [hk, ha]
         simp only [Std.le_refl, and_self, ↓reduceIte, hk', Int.reduceNeg, Int.neg_nonneg,
             Int.reduceLE, and_false, UnitarySOT.one_apply, f]
-      · rw [hg _ (block_orth e (by simpa using hk) _)]
+      · rw [hg _ (block_orth e (by simpa only [ne_eq, Prod.mk.injEq, true_and] using hk) _)]
         have hiff : 0 ≤ k + 1 ↔ 0 ≤ k := by omega
         simp only [hiff, true_and, f]
     · rw [hg _ (block_orth e (by simp [rot, h]) _)]

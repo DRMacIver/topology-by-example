@@ -1088,7 +1088,7 @@ private noncomputable def gammaN_homeomorph_of_compactOpen {Γ : Type u} [Topolo
         | nat n => simp only [(eN n).property, ↓reduceDIte, Subtype.coe_eta, Equiv.symm_apply_apply]
         | idx α =>
           have hnotM : ordPt α ∉ M := (eRem.symm α).property
-          simp [ordPt, hnotM] }
+          simp only [hnotM, ↓reduceDIte, Subtype.coe_eta, Homeomorph.apply_symm_apply, ordPt] }
   let gSet : WithBot OmegaOne → Set Γ
     | ⊥ => ∅
     | (γ : OmegaOne) => K γ
@@ -1299,7 +1299,7 @@ theorem seqCompactSpace_of_compactSpace_t2_sequentialSpace {X : Type u} [Topolog
         exact ⟨fun ⟨h1, h2⟩ ↦ h1 h2, fun h ↦ ⟨fun _ ↦ h, h ▸ ha⟩⟩
       have hU_ex : ∀ a : ↥(range f), ∃ U : Set X, IsOpen U ∧ U ∩ range f = {a.val} := fun a ↦ by
         rcases hsing_open a.val a.property with h | h
-        · exact ⟨{a.val}, h, by simp [a.property]⟩
+        · exact ⟨{a.val}, h, by simp only [singleton_subset_iff, a.property, inf_of_le_left]⟩
         · exact h
       choose U hUo hUeq using hU_ex
       obtain ⟨t, ht⟩ := hrange_comp.elim_finite_subcover U hUo fun x hx ↦
@@ -1452,7 +1452,7 @@ private lemma accSet_biUnion_finset {Y : Type u} [TopologicalSpace Y] (d : ℕ �
     simp only [Finset.notMem_empty, iUnion_false, iUnion_empty, mem_empty_iff_false, iff_false]
     intro hy
     have hinf := hy Set.univ isOpen_univ (mem_univ y)
-    exact hinf (by simp)
+    exact hinf (by simp only [mem_empty_iff_false, mem_univ, and_true, ofPred_false, finite_empty])
   | insert a s ha ih =>
     have h1 : (⋃ i ∈ insert a s, S i) = S a ∪ ⋃ i ∈ s, S i := by
       ext n; simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left, mem_union, mem_iUnion,
@@ -1762,7 +1762,7 @@ private lemma exists_seq_tendsto_limitClub_succ (β : OmegaOne) :
       · rw [Ordinal.add_sub_cancel_of_le hle, max_eq_right hle]
       · rw [Ordinal.sub_eq_zero_iff_le.2 hle, add_zero, max_eq_left hle]
     have h3 : max (limitClub β).toOrd δ.toOrd < (limitClub β).toOrd + Ordinal.omega0 :=
-      max_lt (by simp [Ordinal.omega0_pos]) hδord
+      max_lt (by simp only [lt_add_iff_pos_right, Ordinal.omega0_pos]) hδord
     exact h3.not_ge (h1.trans h2)
   obtain ⟨N, hN⟩ := Ordinal.lt_omega0.1 hsub_lt
   filter_upwards [eventually_ge_atTop N] with n hn

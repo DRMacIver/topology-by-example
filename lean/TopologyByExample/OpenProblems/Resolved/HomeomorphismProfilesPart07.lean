@@ -96,7 +96,7 @@ private theorem singleGen_zero (s : ℝ) : singleGen s 0 = 0 := by
 
 private theorem continuous_stepGen (q : ℚ) : Continuous (stepGen q) := by
   refine continuous_pi fun r ↦ ?_
-  dsimp [stepGen]
+  dsimp only [stepGen]
   split_ifs
   · exact continuous_id
   · exact continuous_const
@@ -206,7 +206,7 @@ private theorem mem_closure_iff_list_sum {G : Type*} [AddCommGroup G]
     refine AddSubgroup.closure_induction
       (p := fun y _ ↦ ∃ L : List G, (∀ g ∈ L, g ∈ S) ∧ L.sum = y) ?_ ?_ ?_ ?_ hx
     · intro y hy; exact ⟨[y], by simp [hy], by simp⟩
-    · exact ⟨[], by simp, rfl⟩
+    · exact ⟨[], by simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true], rfl⟩
     · rintro y z _ _ ⟨Ly, hLy, rfl⟩ ⟨Lz, hLz, rfl⟩
       exact ⟨Ly ++ Lz, fun g hg ↦ (List.mem_append.mp hg).elim (hLy g) (hLz g), by simp⟩
     · rintro y _ ⟨Ly, hLy, rfl⟩
@@ -217,13 +217,13 @@ private theorem mem_closure_iff_list_sum {G : Type*} [AddCommGroup G]
     | nil => exact AddSubgroup.zero_mem _
     | cons a t ih =>
       exact AddSubgroup.add_mem _ (AddSubgroup.subset_closure (hL a (by simp)))
-        (ih fun g hg ↦ hL g (by simp [hg]))
+        (ih fun g hg ↦ hL g (by simp only [List.mem_cons, hg, or_true]))
 
 private theorem card_A_le : #A ≤ 𝔠 := by
   have h1 : #(range (fun p : ℚ × F ↦ stepGen p.1 p.2)) ≤ 𝔠 := by
     calc #(range (fun p : ℚ × F ↦ stepGen p.1 p.2)) ≤ #(ℚ × F) := mk_range_le
       _ = #ℚ * #F := by rw [mk_prod, lift_id, lift_id]
-      _ ≤ ℵ₀ * 𝔠 := mul_le_mul' (by simp) f_card_le_continuum
+      _ ≤ ℵ₀ * 𝔠 := mul_le_mul' (by simp only [mk_eq_aleph0, Std.le_refl]) f_card_le_continuum
       _ = 𝔠 := Cardinal.mul_eq_right aleph0_le_continuum aleph0_le_continuum (by simp)
   have h2 : #(range (fun p : ℝ × F ↦ singleGen p.1 p.2)) ≤ 𝔠 := by
     calc #(range (fun p : ℝ × F ↦ singleGen p.1 p.2)) ≤ #(ℝ × F) := mk_range_le
@@ -368,8 +368,8 @@ private theorem exists_path_with_locally_const (a b : A) :
     | nil =>
       exact ⟨∅, fun _ _ _ ↦ Eventually.of_forall fun _ ↦ rfl⟩
     | cons g rest ih =>
-      obtain ⟨E1, hE1⟩ := ih (fun x hx ↦ hM x (by simp [hx]))
-      obtain ⟨γ, E2, _, _, h1, hloc⟩ := hterm g (hM g (by simp))
+      obtain ⟨E1, hE1⟩ := ih (fun x hx ↦ hM x (by simp only [List.mem_cons, hx, or_true]))
+      obtain ⟨γ, E2, _, _, h1, hloc⟩ := hterm g (hM g (by simp only [List.mem_cons, true_or]))
       refine ⟨E1 ∪ E2, fun s hsq hsE ↦ ?_⟩
       have hs1 : s ∉ (E1 : Set ℝ) := fun h ↦ hsE (Finset.mem_coe.mpr (Finset.mem_union_left E2 h))
       have hs2 : s ∉ (E2 : Set ℝ) := fun h ↦ hsE (Finset.mem_coe.mpr (Finset.mem_union_right E1 h))
@@ -390,8 +390,8 @@ private theorem exists_path_with_locally_const (a b : A) :
     | cons g rest ih =>
       obtain ⟨γ1, E1, hc1, h01, h11, hloc1⟩ := hterm g (hM g (by simp))
       obtain ⟨γ2, E2, hc2, h02, h12, hloc2⟩ := ih (fun x hx ↦ hM x (by simp [hx]))
-      refine ⟨fun t ↦ γ1 t + γ2 t, E1 ∪ E2, hc1.add hc2, by simp [h01, h02],
-        by simp [h11, h12], fun t s hsq hsE ↦ ?_⟩
+      refine ⟨fun t ↦ γ1 t + γ2 t, E1 ∪ E2, hc1.add hc2, by simp only [h01, h02, add_zero],
+        by simp only [AddSubgroup.coe_add, h11, h12, List.sum_cons], fun t s hsq hsE ↦ ?_⟩
       have hs1 : s ∉ (E1 : Set ℝ) := fun h ↦ hsE (Finset.mem_coe.mpr (Finset.mem_union_left E2 h))
       have hs2 : s ∉ (E2 : Set ℝ) := fun h ↦ hsE (Finset.mem_coe.mpr (Finset.mem_union_right E1 h))
       filter_upwards [hloc1 t s hsq hs1, hloc2 t s hsq hs2] with r hr1 hr2
@@ -521,7 +521,7 @@ private theorem separator_card_eq_continuum {S : Set A} (hS : S ⊆ D0A)
       rw [Real.dist_eq]
       simp only [add_sub_cancel_left, abs_of_pos (half_pos hδpos), half_lt_self_iff, r]
       linarith
-    have hrne : r ≠ s₁.val := by dsimp [r]; linarith
+    have hrne : r ≠ s₁.val := by dsimp only [ne_eq, r]; linarith
     obtain ⟨hr1, hr2, hr3, hr4⟩ := hδ hrdist
     have hs1_eq : (Φ s₁).val.val s₁.val = (Φ s₂).val.val s₁.val :=
       congrFun (congrArg (fun x : ↥(closure S ∩ closure (D0A \ S) : Set A) ↦ x.val.val) hEq) s₁.val
@@ -1852,7 +1852,7 @@ private theorem exists_cdh_obstruction_sets (r : ℝ) :
   refine ⟨(K : Set (H r)), insert p (K : Set (H r)), hKcnt, hKdense, hKcnt.insert p,
     hKdense.mono (subset_insert _ _), fun a heq ↦ ?_⟩
   have h0in : a ∈ insert p (K : Set (H r)) := by
-    rw [← heq]; exact ⟨0, K.zero_mem, by simp⟩
+    rw [← heq]; exact ⟨0, K.zero_mem, by simp only [zero_add]⟩
   have huin : u + a ∈ insert p (K : Set (H r)) := by
     rw [← heq]; exact ⟨u, huK, rfl⟩
   have haK : a ∈ K := by
@@ -1910,7 +1910,7 @@ private theorem sig_not_cdh_of_countable {ι : Type} {idx : ι → ℝ} (hidx : 
   constructor
   · rintro ⟨x, hxE1, rfl⟩
     have hmem : (⟨i₀, x + a i₀⟩ : Sig ι idx) ∈ sigTrans a '' D1 :=
-      ⟨⟨i₀, x⟩, mem_iUnion.mpr ⟨i₀, x, by simpa using hxE1, rfl⟩, rfl⟩
+      ⟨⟨i₀, x⟩, mem_iUnion.mpr ⟨i₀, x, by simpa only [↓reduceDIte] using hxE1, rfl⟩, rfl⟩
     obtain ⟨j, z, hz, hmk⟩ := mem_iUnion.mp (hiff.mp hmem)
     have hj : j = i₀ := (Sigma.mk.inj hmk).1
     subst hj
@@ -1929,7 +1929,7 @@ private theorem sig_not_cdh_of_countable {ι : Type} {idx : ι → ℝ} (hidx : 
     subst hk
     have hzx : z = x := eq_of_heq (Sigma.mk.inj hmk2).2
     rw [← hzx] at hxy
-    exact ⟨z, by simpa using hz, hxy⟩
+    exact ⟨z, by simpa only [↓reduceDIte] using hz, hxy⟩
 
 /-! #### Triple copy `Tri := Fin 3 × H 0` (breaks commutativity while preserving torsion & COHG) -/
 

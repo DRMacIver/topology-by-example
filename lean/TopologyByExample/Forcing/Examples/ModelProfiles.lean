@@ -980,7 +980,7 @@ theorem isCountableIn_funsIn_two_of_isFiniteIn {d : ZFSet.{u}}
     have hPM (a b c s : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
         ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ s) :=
       (PureDelta0.bex s (hPP (a + 1) (b + 1) (c + 1) 0)).of_iff fun ρ =>
-        ⟨fun ⟨z, hz, heq⟩ => by simpa [envCons_zero, envCons_succ] using heq ▸ hz,
+        ⟨fun ⟨z, hz, heq⟩ => by simpa only using heq ▸ hz,
          fun h => ⟨_, h, rfl⟩⟩
     -- Env: `0=pr, 1=Fd, 2=posD.P, 3=d, 4=2, 5=∅`
     have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
@@ -1699,7 +1699,7 @@ theorem cohenPoset_preserves_binarySouslinTree (M : CTM.{u}) {κ T : ZFSet.{u}}
       simp only [envCons_zero, envCons_succ, Function.comp_apply]
       exact ⟨fun ⟨pr, hpr, hp⟩ => by
           have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-          simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+          simpa only using this ▸ hpr,
         fun hmem => ⟨ZFSet.pair α t, hmem,
           (ZFFormula.realize_isPair hTransH (hTransH hσH hmem)).mpr (by simp)⟩⟩
     · rw [realize_ball_of_transitive hTransH (by simpa [val_check hH.one_mem] using h1H)]
@@ -1724,7 +1724,7 @@ theorem cohenPoset_preserves_binarySouslinTree (M : CTM.{u}) {κ T : ZFSet.{u}}
           ZFSet.pair α t₁ ∈ val H σ :=
         ⟨fun ⟨pr, hpr, hp⟩ => by
             have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-            simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+            simpa only using this ▸ hpr,
          fun hm => ⟨ZFSet.pair α t₁, hm,
             (ZFFormula.realize_isPair hTransH (hTransH hσH hm)).mpr (by simp)⟩⟩
       have hPair2 : (∃ pr ∈ val H σ,
@@ -1735,7 +1735,7 @@ theorem cohenPoset_preserves_binarySouslinTree (M : CTM.{u}) {κ T : ZFSet.{u}}
           ZFSet.pair β t₂ ∈ val H σ :=
         ⟨fun ⟨pr, hpr, hp⟩ => by
             have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-            simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+            simpa only using this ▸ hpr,
          fun hm => ⟨ZFSet.pair β t₂, hm,
             (ZFFormula.realize_isPair hTransH (hTransH hσH hm)).mpr (by simp)⟩⟩
       simp only [hPair1, hPair2]
@@ -3128,7 +3128,7 @@ private theorem hasInjectionIn_finSubsetsIn_aleph1 {A : ZFSet.{u}} (hAM : A ∈ 
   have hPM (a b c s : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ s) :=
     (PureDelta0.bex s (hPP (a + 1) (b + 1) (c + 1) 0)).of_iff fun ρ =>
-      ⟨fun ⟨z, hz, heq⟩ => by simpa [envCons_zero, envCons_succ] using heq ▸ hz,
+      ⟨fun ⟨z, hz, heq⟩ => by simpa only using heq ▸ hz,
        fun h => ⟨_, h, rfl⟩⟩
   let Φ := ZFSet.sep (fun pr => ∃ s ∈ finSubsetsIn M A, ∃ p ∈ posA.P, pr = ZFSet.pair s p ∧
       (∀ x ∈ s, ZFSet.pair (ZFSet.pair x ∅) (zfNat.{u} 1) ∈ p) ∧
@@ -3263,7 +3263,7 @@ private theorem limAleph1In_mem : limAleph1In M ∈ M := by
   have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ρ 0 ≠ ∅ ∧ ∀ β ∈ ρ 0, ∃ γ ∈ ρ 0, γ = insert β β) :=
     (PureDelta0.isEmpty 0).not.and (PureDelta0.ball 0 (PureDelta0.bex 1 (PureDelta0.isSucc 1 0)))
-  have hD1 := hRaw.toDefinable1 (M := M) [] (fun _ h => by simp at h)
+  have hD1 := hRaw.toDefinable1 (M := M) [] (fun _ h => by simp only [List.not_mem_nil] at h)
   have hEq : limAleph1In M = ZFSet.sep (fun α => α ≠ ∅ ∧ ∀ β ∈ α, ∃ γ ∈ α, γ = insert β β)
       (aleph1In M) := by
     ext α; simp only [limAleph1In, ZFSet.mem_sep, IsLimitOrdinal]

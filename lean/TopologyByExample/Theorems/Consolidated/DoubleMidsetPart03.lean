@@ -1586,7 +1586,7 @@ theorem edge_param_from {ℓ : Set T} (hℓ : IsEdge ℓ) {v : T} (hv : v ∈ �
   rcases hv' with rfl | hv'
   · exact ⟨γ, hγ, rfl, rfl⟩
   · rw [mem_singleton_iff] at hv'; subst hv'
-    refine ⟨_, hγ.symm, ?_, by simp⟩
+    refine ⟨_, hγ.symm, ?_, by simp only [sub_zero]⟩
     rw [image_symm_Icc]; simp only [sub_self, sub_zero]
 
 /-- Along an edge, the distance from a tip is strictly monotone. -/
@@ -2606,19 +2606,19 @@ theorem not_hasDMP_of_unbranched (hnb : ∀ v : T, ¬ IsBranchPoint v) : ¬ HasD
         sphere ((fun t => γ (1 - t)) (1 - ξ)) r := by
       rw [image_symm_Icc]; simpa only [sub_sub_cancel, image_subset_iff] using hIs
     obtain ⟨-, ⟨hZo, hmatch⟩, ⟨hZsub, -⟩⟩ :=
-      lemma_7_3 hT hDMP (hℓ'.symm ▸ hℓ) hγ'.arc.1 hγ'.arc.2 rfl (by simpa using h0)
+      lemma_7_3 hT hDMP (hℓ'.symm ▸ hℓ) hγ'.arc.1 hγ'.arc.2 rfl (by simpa only [sub_self] using h0)
         (σ := 1 - σ) (σ' := 1 - σ') (ξ := 1 - ξ) (by linarith) (by linarith) (by linarith)
         (by linarith [hξ.1]) hr hIs'
     obtain ⟨a', ha'Z, ha'e⟩ := hmatch (γ s) ⟨1 - s, ⟨by linarith, by linarith⟩, by simp⟩
     obtain ⟨-, ⟨t', ht', rfl⟩⟩ := hZsub ha'Z
     obtain ⟨σ₁, σ₂, h1', h2', h3', h4', hsub⟩ := good_of_open hγ'.arc hZo ht'.1 ht'.2 ha'Z
     refine ⟨1 - t', ⟨1 - σ₂, 1 - σ₁, by linarith, by linarith, by linarith, by linarith, ?_⟩,
-      by simpa using ha'e⟩
+      by simpa only [sub_self] using ha'e⟩
     intro z hz
     have hz' : z ∈ (fun t => γ (1 - t)) '' Icc σ₁ σ₂ := by
       rw [image_symm_Icc]; exact hz
     have := (hZsub (hsub hz')).1
-    exact mem_sphere.2 (by simpa using this)
+    exact mem_sphere.2 (by simpa only [sub_sub_cancel, mem_sphere] using this)
   -- a first good point on the left
   have hstart : ∃ s₀, GL s₀ := by
     have hεξ : ε ≠ ξ := fun h => hxSph (by rw [← h]; exact hsph (Or.inl haU))

@@ -72,7 +72,7 @@ private theorem exists_cut {ι : Type*} [Finite ι] [Nonempty ι] (f t : ι → 
   let _ := Fintype.ofFinite ι
   obtain ⟨a, -, ha⟩ := Finset.univ.exists_min_image f Finset.univ_nonempty
   let M := Finset.univ.filter (fun i => f i = f a)
-  have haM : a ∈ M := by simp [M]
+  have haM : a ∈ M := by simp only [Finset.mem_filter, Finset.mem_univ, and_self, M]
   obtain ⟨u, hu, hut⟩ := M.exists_max_image t ⟨a, haM⟩
   have he : f u = f a := (Finset.mem_filter.mp hu).2
   refine ⟨u, fun i => he ▸ ha i (Finset.mem_univ _), fun i hi => hut i ?_⟩
@@ -94,7 +94,7 @@ theorem exists_velocity {ι L : Type*} [Finite ι] [Nonempty ι] [Fintype L]
   let ranks (s : ℝ) : Finset (Bool × L) :=
     Finset.univ.filter (fun z => if z.1 then s ≤ t (u z.2) else s < t (u z.2))
   let v (s : ℝ) : ℝ := if s = 1 then 0 else 2 ^ (ranks s).card
-  refine ⟨v, by simp [v], ?_, ?_, ?_⟩
+  refine ⟨v, by simp only [↓reduceIte, v], ?_, ?_, ?_⟩
   · intro s
     by_cases hs : s = 1
     · simp only [hs, ↓reduceIte, Std.le_refl, Nat.ofNat_nonneg, pow_nonneg, and_self, v]
@@ -226,7 +226,7 @@ theorem dist_attained (u v : J → ℝ) : ∃ j, |u j - v j| = dist u v := by
   · obtain ⟨j, hj⟩ := ((dist_pi_eq_iff h).mp (rfl : dist u v = _)).1
     exact ⟨j, hj⟩
   · obtain rfl := dist_eq_zero.mp (le_antisymm (not_lt.mp h) dist_nonneg)
-    exact ⟨Classical.arbitrary J, by simp⟩
+    exact ⟨Classical.arbitrary J, by simp only [sub_self, abs_zero, dist_self]⟩
 
 /-- The horizontal vector before its two signs are introduced. -/
 def horizontal (l : ℝ) (t : I) (x : J → ℝ) : J → ℝ := fun j ↦ l * radius t * x j
@@ -369,7 +369,7 @@ theorem latitude_eq_iff (n : ℕ) (p q : I × Round n) :
   constructor
   · intro h
     have hlevel : level t = level s := congrArg (fun v : Round (n + 1) => v.val 0) h
-    have ht : t = s := Subtype.ext (by dsimp [level] at hlevel; linarith)
+    have ht : t = s := Subtype.ext (by dsimp only [level] at hlevel; linarith)
     subst s
     refine ⟨rfl, ?_⟩
     by_cases hw : width t = 0
@@ -402,7 +402,7 @@ theorem surjective_latitude (n : ℕ) : Function.Surjective (latitude n) := by
   rw [hcons, norm_eq_of_mem_sphere u] at hz
   let t : I := ⟨(z + 1) / 2, by
     constructor <;> nlinarith [sq_nonneg ‖w‖, sq_nonneg (z - 1), sq_nonneg (z + 1)]⟩
-  have ht : level t = z := by dsimp [level, t]; ring
+  have ht : level t = z := by dsimp only [level, t]; ring
   have hw : width t = ‖w‖ := by
     have hs := sq_width t
     rw [ht] at hs
@@ -411,7 +411,7 @@ theorem surjective_latitude (n : ℕ) : Function.Surjective (latitude n) := by
   have ex : ∃ x : Round n, width t • x.val = w := by
     by_cases h0 : w = 0
     · let b : Vec (n + 1) := EuclideanSpace.single 0 1
-      refine ⟨⟨b, by simp [b]⟩, ?_⟩
+      refine ⟨⟨b, by simp only [mem_sphere_iff_norm, sub_zero, PiLp.norm_single, norm_one, b]⟩, ?_⟩
       rw [hw, h0, norm_zero, zero_smul]
     · have hn := norm_ne_zero_iff.mpr h0
       refine ⟨⟨‖w‖⁻¹ • w, ?_⟩, ?_⟩
@@ -539,7 +539,7 @@ theorem shrink_circle_latitude {a : Type} (t : a → I) (x : a → base) (D : �
   have hp : 0 < h := hh
   have hsmall' : h < D := hsmall
   obtain ⟨s', hmove, hr⟩ := lower_radius (t i) (u := 256 * h) (by positivity)
-    (by dsimp [circleWeight] at hdiam; linarith)
+    (by dsimp only [circleWeight] at hdiam; linarith)
   let q (k : a) : susp circleWeight base :=
     ⟨liftPoint circleWeight s' (x k).val, ⟨s', (x k).val, (x k).property, rfl⟩⟩
   refine ⟨q, fun k => ?_, fun k m => ?_⟩
@@ -551,7 +551,7 @@ theorem shrink_circle_latitude {a : Type} (t : a → I) (x : a → base) (D : �
       linarith
     · simp only [hk, mul_one]
       rw [show circleWeight * (radius (t i) - 256 * h) - circleWeight * radius (t i) = -h by
-        dsimp [circleWeight]; ring, abs_neg, abs_of_pos hp]
+        dsimp only [circleWeight]; ring, abs_neg, abs_of_pos hp]
       linarith
   · change dist (liftPoint circleWeight s' (x k).val) (liftPoint circleWeight s' (x m).val) ≤ D - h
     rw [same_height _ (by norm_num [circleWeight]), dist_unit, hr]
@@ -711,7 +711,7 @@ theorem shrink_by_motion {l B : ℝ} (hB : 1 ≤ B) (t : a → I) (x : a → S) 
   have step (u z : a) (hlt : t u < t z) (huz : dist (p u) (p z) = D) :
       dist (q u) (q z) ≤ D - h := by
     have hov := mul_le_mul_of_nonneg_left (hw2 u z hlt huz) (show 0 ≤ B by linarith)
-    have hvuz : 2 * v (t z) ≤ v (t u) := by dsimp [v]; linarith
+    have hvuz : 2 * v (t z) ≤ v (t u) := by dsimp only [v]; linarith
     have hlow := hvlow (t u) (ne_of_lt (hlt.trans_le (t z).property.2))
     have htu : (T u : ℝ) < T z := by
       rw [show (T u : ℝ) = _ from e u, show (T z : ℝ) = _ from e z]
@@ -908,7 +908,7 @@ def suspHomeo {J : Type} [Finite J] [Nonempty J] {l : ℝ} (hl : 0 < l)
           (continuous_subtypeVal.comp (H.symm.continuous.comp continuous_snd))
   have sf : Surjective f := by
     rintro ⟨_, t, x, hx, rfl⟩
-    exact ⟨(t, H ⟨x, hx⟩), Subtype.ext (by simp [f])⟩
+    exact ⟨(t, H ⟨x, hx⟩), Subtype.ext (by simp only [Homeomorph.symm_apply_apply, f])⟩
   have hker (p q : I × Round n) : f p = f q ↔ latitude n p = latitude n q := by
     rw [← Subtype.coe_inj, latitude_eq_iff]
     change liftPoint l _ _ = liftPoint l _ _ ↔ _
@@ -1087,7 +1087,7 @@ private theorem move_one_group (hS : BoundedCoords S) {C l D : ℝ} (hC : 0 ≤ 
   have hcoef : 0 < c := mul_pos hl hr'
   let k := (1 + 8 * l * w) / c
   have hk : 0 < k := div_pos (by positivity) hcoef
-  have hck : c * k = 1 + 8 * l * w := by dsimp [k]; field_simp
+  have hck : c * k = 1 + 8 * l * w := by dsimp only [k]; field_simp
   have hd' (i j : a) : dist (u i) (u j) ≤ D / c := by
     apply (le_div_iff₀ hcoef).2
     rw [mul_comm]
@@ -1153,7 +1153,7 @@ theorem shrinks_susp {C l : ℝ} (hC : 0 ≤ C) (hS : BoundedCoords S)
     filter_upwards [move_one_group hS hC hg hl hl' hD s.val (v s.val) (hv _)
       (fun h ↦ h ▸ hv1) (hslow _) (fun i ↦ x (idx i)) hd''] with h hh
     rcases hh with ⟨y, hy, heq⟩
-    exact ⟨y, fun i hi ↦ by simpa [idx, hi] using hy i, fun i j _ _ ↦ heq i j⟩
+    exact ⟨y, fun i hi ↦ by simpa only [hi, ↓reduceIte, idx] using hy i, fun i j _ _ ↦ heq i j⟩
   filter_upwards [Filter.eventually_all.mpr hg'] with h hh
   choose g hmove hdiam using hh
   let s (i : a) : range t := ⟨t i, mem_range_self _⟩

@@ -650,7 +650,7 @@ private theorem extend_omitting {X : Type} [TopologicalSpace X] [NormalSpace X]
   have hmem (x : K) : f x ∈ range chart := by
     have hne : e.symm (f x) ≠ ∞ := fun h ↦ hq x x.property (by rw [← he, ← h]; simp)
     obtain ⟨t, ht⟩ := OnePoint.ne_infty_iff_exists.mp hne
-    exact ⟨t, by simp [chart, ht]⟩
+    exact ⟨t, by simp only [ht, Homeomorph.apply_symm_apply, chart]⟩
   let lift : C(K, ℝ) :=
     ⟨fun x ↦ hem.toHomeomorph.symm ⟨f x, hmem x⟩,
       hem.toHomeomorph.symm.continuous.comp (continuousOn_iff_continuous_domRestrict.1 hf
@@ -801,12 +801,12 @@ theorem radial_cont : Continuous (fun z : S × unitInterval ↦ radial z.1 z.2) 
 theorem radial_repr (y : Y) : ∃ (s : S) (u : unitInterval), radial s u = y := by
   obtain ⟨x, hx, s, hs, e⟩ := mem_Lc.1 y.property
   exact ⟨⟨s, hs⟩, ⟨x+1, by constructor <;> linarith [hx.1, hx.2]⟩,
-    Subtype.ext (by simpa [radial] using e)⟩
+    Subtype.ext (by simpa only [radial, add_sub_cancel_right] using e)⟩
 def ht (y : Y) : unitInterval :=
   ⟨y.val.1 + 1, by obtain ⟨a, b, _⟩ := L_bounds y.property; constructor <;> linarith⟩
 theorem ht_cont : Continuous ht := Continuous.subtype_mk (by fun_prop) _
 @[simp] theorem ht_radial (s : S) (u : unitInterval) : ht (radial s u) = u :=
-  Subtype.ext (by simp [ht, radial])
+  Subtype.ext (by simp only [ht, radial, pt_fst, sub_add_cancel, Subtype.coe_eta])
 theorem slope_bound (s : S) : 0 ≤ s.val ∧ s.val ≤ 1 := by
   refine ⟨S_nonneg s.property, ?_⟩
   rcases s.property with h | ⟨n, h⟩
@@ -887,7 +887,7 @@ theorem metric_at_rooted {K : Set Y} (hc : IsClosed K) (hk : IsConnected K) (hv 
   refine ⟨K ∪ E, hc.union (isCompact_range hs).isClosed, hk.union ⟨v, hv, h0⟩ he,
     Or.inr h1, ?_, ?_⟩
   · rintro z (h | ⟨j, rfl⟩)
-    · exact mem_thickening_iff.2 ⟨z, h, by simpa using hε⟩
+    · exact mem_thickening_iff.2 ⟨z, h, by simpa only [dist_self, gt_iff_lt] using hε⟩
     · have hz := (ray_ord hc.isCompact hk.2 s).out
           (show 0 ∈ radial s ⁻¹' K by simpa using hv) hx
           (show j*a ∈ Icc 0 a from ⟨(j*a).property.1,
@@ -895,7 +895,7 @@ theorem metric_at_rooted {K : Set Y} (hc : IsClosed K) (hk : IsConnected K) (hv 
       exact mem_thickening_iff.2 ⟨radial s (j*a), hz, (scale_dist t s b a j).trans_lt
         (by rwa [dist_comm])⟩
   · intro z hz
-    exact mem_thickening_iff.2 ⟨z, Or.inl hz, by simpa using hε⟩
+    exact mem_thickening_iff.2 ⟨z, Or.inl hz, by simpa only [dist_self, gt_iff_lt] using hε⟩
 
 theorem metric_at_unrooted {K : Set Y} (hc : IsClosed K) (hk : IsConnected K) (hv : v ∉ K)
     {s : S} {a : unitInterval} (hx : radial s a ∈ K) :
@@ -905,7 +905,7 @@ theorem metric_at_unrooted {K : Set Y} (hc : IsClosed K) (hk : IsConnected K) (h
   let sl (y : Y) := y.val.2 / (1+y.val.1)
   have hsl : ContinuousAt sl x := (continuous_snd.comp continuous_subtypeVal).continuousAt.div
     (continuous_const.add (continuous_fst.comp continuous_subtypeVal)).continuousAt (by
-      simpa [x, radial, pt] using ha)
+      simpa only [radial, pt, add_sub_cancel, ne_eq, Icc.coe_eq_zero, x] using ha)
   have eqsl (s : S) (c : unitInterval) (hc : c.val ≠ 0) : sl (radial s c) = s.val := by
     simp only [radial, pt, add_sub_cancel, ne_eq, hc, not_false_eq_true, mul_div_cancel_left₀, sl]
   intro ε hε
@@ -1457,7 +1457,7 @@ theorem proved : PearlTopologyProceedings1.PearlO10RefinableMapPreservesAnrExten
     apply hth (mem_cthickening_of_dist_le _ (v x) _ _ (mem_range_self _) ?_)
     simpa only [dist_self_add_left, mem_closedBall, dist_zero_right] using hDb x
   refine ⟨fun x ↦ ρ ⟨v x + D x, hW x⟩, hρ.comp ((hv.add hD).subtype_mk _), fun x ↦ ?_⟩
-  have hh : v x.val + D x.val = e (f x) := by rw [hDF]; dsimp [d]; abel
+  have hh : v x.val + D x.val = e (f x) := by rw [hDF]; dsimp only [d]; abel
   exact (congrArg ρ (Subtype.ext hh)).trans (hfix _)
 end
 
@@ -1609,7 +1609,7 @@ private theorem denseTails (label : ℕ → B) (hl : ∀ t N, ∃ m ≥ N, label
   let C := closure (orbit label '' Ici N)
   have hL (i : ℕ) : l i ∈ C := by
     let m := N + i + 1
-    have h : N < m := by dsimp [m]; omega
+    have h : N < m := by dsimp only [m]; omega
     apply subset_closure
     refine ⟨Nat.pair N m, (Nat.left_le_pair N m), ?_⟩
     simp only [orbit_pair, h, ↓reduceIte, add_tsub_cancel_right, add_tsub_cancel_left, m]
@@ -1648,7 +1648,7 @@ private theorem asymptotic (label : ℕ → B) :
         rw [he, orbit_pair, ite_eq_left h, hk]
         simpa only [show ∀ i, g (l (i + 1)) = l i from fun _ ↦ rfl, dist_self] using hε
       · have he : Nat.pair u v + 1 = Nat.pair v 0 := by
-          simp [Nat.pair, huv]; omega
+          simp only [Nat.pair, huv, ↓reduceIte, not_lt_zero, add_zero]; omega
         have hk : v - 1 - u = 0 := by omega
         rw [he, orbit_pair, ite_eq_right (Nat.not_lt_zero _), Nat.sub_zero, hk]
         exact (dist_comm q _ ▸ hR v (le_trans (le_max_right ..) (max_eq_right huv.le ▸ hb)) :
@@ -1695,7 +1695,7 @@ private theorem open_block (j : ℕ) : IsOpenMap (r j) := by
   exact isOpenMap_inr.comp (OnePoint.isOpenMap_coe.comp hm)
 
 private theorem open_nat (j : ℕ) : IsOpen ({(j : B)} : Set B) := by
-  simpa using OnePoint.isOpenMap_coe {j} (isOpen_discrete _)
+  simpa only [image_singleton] using OnePoint.isOpenMap_coe { j } (isOpen_discrete _)
 
 private theorem isolated_not_first {a : A} (ha : IsOpen ({a} : Set A)) : a ∉ D 1 := by
   rw [show (1 : Ordinal) = Order.succ 0 from by norm_num [Order.succ_eq_add_one], deriv_succ]
@@ -1705,11 +1705,11 @@ private theorem isolated_not_first {a : A} (ha : IsOpen ({a} : Set A)) : a ∉ D
 
 private theorem left_not_first (j : ℕ) : l j ∉ D 1 := by
   apply isolated_not_first
-  simpa [l] using isOpenMap_inl ({(j : B)} : Set B) (open_nat j)
+  simpa only [l, image_singleton] using isOpenMap_inl ({(j : B)} : Set B) (open_nat j)
 
 private theorem right_not_first (j k : ℕ) : r j k ∉ D 1 := by
   apply isolated_not_first
-  simpa using open_block j ({(k : B)} : Set B) (open_nat k)
+  simpa only [image_singleton] using open_block j ({(k : B)} : Set B) (open_nat k)
 
 private theorem second_exclusion {x : A} {U : Set A} (ho : IsOpen U) (hx : x ∈ U)
     (hs : ∀ y ∈ U, y ∈ D 1 → y = x) : x ∉ D 2 := by
@@ -1754,7 +1754,7 @@ private theorem tip_mem_first (j : ℕ) : r j ∞ ∈ D 1 := by
   refine ⟨by simp [D], mem_closure_of_tendsto ((hcont.tendsto _).comp limNat) ?_⟩
   apply Eventually.of_forall
   intro k
-  refine ⟨by simp [D], ?_⟩
+  refine ⟨by simp only [D, iteratedDerivedSet_zero, comp_apply, mem_univ], ?_⟩
   intro h
   exact OnePoint.coe_ne_infty k
     (congrArg Prod.snd (OnePoint.coe_injective (Sum.inr_injective h)))
@@ -1784,7 +1784,7 @@ public theorem disproved :
   let label (m : ℕ) := d m.unpair.1
   have hl (t : B) (N : ℕ) : ∃ m ≥ N, label m = t := by
     obtain ⟨k, rfl⟩ := hd t
-    exact ⟨Nat.pair k N, Nat.right_le_pair .., by simp [label]⟩
+    exact ⟨Nat.pair k N, Nat.right_le_pair .., by simp only [Nat.unpair_pair, label]⟩
   obtain ⟨s, T, hbase, hacc, hT, hshift, hmap⟩ :=
     generatingSequence continuous_g (denseTails label hl) (asymptotic label)
   apply p_not_second

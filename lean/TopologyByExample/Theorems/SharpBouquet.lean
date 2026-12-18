@@ -101,7 +101,7 @@ instance firstCountable {J : Type} {U : Ultrafilter J} {Y : Type} [TopologicalSp
               have him : i.val = m := by
                 by_contra hne
                 exact hz.2 ⟨hi2 ▸ i.property, hi2 ▸ hne⟩
-              have ha : a = R.f m := hi1.symm.trans (by simp [him])
+              have ha : a = R.f m := hi1.symm.trans (by simp only [comp_apply, him])
               exact ha ▸ hU_mem n
           · intro ha
             exact Or.inl ⟨a, ha, rfl⟩
@@ -546,7 +546,7 @@ theorem closure_collar_subset {U : Set Y} {V : Set B}
       · exact Or.inr hzP
       · obtain ⟨d, hd, a, ha, he⟩ := hz
         obtain ⟨rfl, rfl⟩ := sameCopy B p₀ p₁ loose he hzP
-        exact Or.inl (by simp [hd, ha])
+        exact Or.inl (by simp only [hd, ↓reduceIte, ha])
     have hy' : y ∈ closure (if b ∈ V then U else ∅ : Set Y) := by
       have h := closure_mono hsub hmem
       rw [closure_union, (hP P Subset.rfl).closure_eq] at h
@@ -1038,7 +1038,7 @@ private theorem paracompactSpace_port_step [RegularSpace Y]
         ∃ O O' : Set Y, IsOpen O ∧ IsOpen O' ∧ p₁.point.val ∈ O' ∧
           closure O' ⊆ O ∧ O ⊆ E p₁.point ∧ copy B p₀ p₁ true b '' O ⊆ u i := by
       have hmem : p₁.point.val ∈ (copy B p₀ p₁ true b ⁻¹' u i) ∩ E p₁.point :=
-        ⟨by simpa [copy_shared] using hi, hpE p₁.point⟩
+        ⟨by simpa only [mem_preimage, copy_shared] using hi, hpE p₁.point⟩
       have hopen : IsOpen ((copy B p₀ p₁ true b ⁻¹' u i) ∩ E p₁.point) :=
         ((hu i).1 b).inter (hEo p₁.point)
       obtain ⟨O', hO'o, hpO', hO'cl⟩ := regular_shrink hopen hmem
@@ -1842,7 +1842,7 @@ private theorem perfectlyNormal_loose_piece [RegularSpace Y]
           ∃ O' : Set Y, IsOpen O' ∧ p₁.point.val ∈ O' ∧
             closure O' ⊆ (copy B p₀ p₁ true b ⁻¹' W) ∩ E p₁.point :=
         regular_shrink ((hWo.1 b).inter (hEo p₁.point))
-          ⟨by simpa [copy_shared] using hmem, hpE p₁.point⟩
+          ⟨by simpa only [mem_preimage, copy_shared] using hmem, hpE p₁.point⟩
       choose Ob' hOb'o hpOb' hOb'cl using hcopy
       let L₁ : Set (Space B p₀ p₁ true) :=
         insert (shared B p₀ p₁ true p₁)

@@ -833,7 +833,7 @@ theorem not_locallyCountable : ¬LocallyCountableSpace PostOfficeMetric := by
   apply Cardinal.Real.Ioo_countable_iff.mp
   apply (hc.image (fun x ↦ (toPO.symm x).re)).mono
   intro t ht
-  refine ⟨toPO t, hb ?_, by simp⟩
+  refine ⟨toPO t, hb ?_, by simp only [Equiv.symm_apply_apply, Complex.ofReal_re]⟩
   rw [Metric.mem_ball, dist_zero, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht.1]
   exact ht.2
 
@@ -1041,7 +1041,7 @@ private theorem deleted {S : Set ℝ} (h₀ : 0 ∉ S)
     (subset_closure_nbhd h₀ hS _ _ ⟨z, hd, rfl⟩))
   have he' : w = z := congrArg toPlane he
   subst w
-  exact hw.2 ⟨rfl, by simpa [z, q] using hp a ha⟩
+  exact hw.2 ⟨rfl, by simpa only [toPlane_ofPlane, sub_zero, q, z] using hp a ha⟩
 
 /-- Every neighbourhood contains points with locally unavoidable deleted diameters. -/
 theorem diameter : ¬LocallyMetrizableSpace DeletedDiameter :=
@@ -1147,7 +1147,7 @@ theorem strong_parallel : ¬LocallyOrderableSpace StrongParallelLine := by
   obtain ⟨w, hw, -, -, hw'⟩ := exists_upper_mem_Ioc (max_lt hb h₁)
   refine ⟨upper w hw, ht ⟨(le_max_left _ _).trans_lt hw'.1, hw'.2⟩,
     hV ⟨⟨(le_max_right _ _).trans hw'.1.le, hw'.2.trans_lt ?_⟩, upper_mem_upperLine⟩⟩
-  exact DoubleArrow.lt_of_proj_lt (by simpa using hzu)
+  exact DoubleArrow.lt_of_proj_lt (by simpa only [DoubleArrow.proj_lower] using hzu)
 
 open FortissimoCardinalities Cardinal in
 /-- A neighbourhood would still have cardinality aleph two, too large for
@@ -1363,7 +1363,7 @@ private theorem fort_order : LocallyOrderableSpace (Fortissimo OmegaOne) := by
   · intro x
     cases x with
     | point => exact .inl rfl
-    | coe x => exact .inr ⟨e.symm x, by simp⟩
+    | coe x => exact .inr ⟨e.symm x, by simp only [Equiv.apply_symm_apply]⟩
   · intro i
     apply Fortissimo.mem_nhds_point_iff.mpr
     refine ⟨fun a h ↦ (by cases h), ?_⟩
@@ -1554,7 +1554,7 @@ private theorem order_on {s : Set X} (p : X) (f : X → Y) (hf : Continuous f) (
     intro A ha
     obtain ⟨U, hu, hsub⟩ := mem_comap.mp ha
     by_cases h : x.val = p
-    · rw [show g x = f p by simp [g, h]]
+    · rw [show g x = f p by simp only [Function.comp_apply, h, g]]
       rw [h] at hu
       obtain ⟨V, hv, hv'⟩ := special (h ▸ x.property) U hu
       exact mem_comap.mpr ⟨V, hv, fun z hz ↦ hsub (hv' z z.property hz)⟩
@@ -1809,7 +1809,7 @@ theorem nested : ¬ LocallyOrderableSpace NestedRectangles := by
   intro h
   let g : ℕ → NestedRectangles := fun n ↦ ⟨(halfWidth n, t), .inr <|
     mem_iUnion.mpr ⟨n, .inl ⟨abs_of_pos (halfWidth_pos n),
-      (abs_lt.mpr ht).le.trans (by simp)⟩⟩⟩
+      (abs_lt.mpr ht).le.trans (by simp only [le_add_iff_nonneg_left, Nat.cast_nonneg])⟩⟩⟩
   have hg : Tendsto g atTop (𝓝 (f t)) :=
     tendsto_subtype_rng.mpr (tendsto_halfWidth.prodMk_nhds tendsto_const_nhds)
   obtain ⟨n, u, hu⟩ := (hg.eventually (eventually_mem_set.mpr h)).exists
@@ -1925,7 +1925,7 @@ private theorem exists_injective_path_splice [NormalSpace X]
     obtain ⟨⟨t', s'⟩, hts'F, ht'eq⟩ := ht₀_mem
     have : t' = 0 := ht'eq.trans ht₀_zero
     subst this
-    exact hstart s' (by simpa [F] using hts'F)
+    exact hstart s' (by simpa only [mem_ofPred_eq, Path.source, F] using hts'F)
   let S₂ : Set I := {s : I | (t₀, s) ∈ F}
   have hS₂_ne : S₂.Nonempty := by
     obtain ⟨⟨t', s'⟩, hts'F, ht'eq⟩ := ht₀_mem
@@ -1938,7 +1938,7 @@ private theorem exists_injective_path_splice [NormalSpace X]
   have hs₀_lt : s₀.val < 1 := by
     by_contra hge
     have hs₀_one : s₀ = 1 := Subtype.ext (le_antisymm s₀.property.2 (not_lt.mp hge))
-    exact hend t₀ (by simpa [F, S₂, hs₀_one] using hs₀_mem)
+    exact hend t₀ (by simpa only [mem_ofPred_eq, hs₀_one, Path.target, S₂, F] using hs₀_mem)
   obtain ⟨z, hzα, hzβ⟩ := hs₀_mem
   have h_left_mem : ∀ u : I, u.val < 1 / 2 → 2 * u.val * t₀.val ∈ Icc (0 : ℝ) 1 := by
     intro u hu
@@ -2091,12 +2091,12 @@ private theorem exists_injective_path_splice [NormalSpace X]
   · have h0 : (0 : I).val < 1 / 2 := by norm_num
     simp only [g, dite_eq_left h0]
     convert α.source using 2
-    exact Subtype.ext (by simp)
+    exact Subtype.ext (by simp only [Icc.coe_zero, mul_zero, zero_mul])
   · have h1n : ¬(1 : I).val < 1 / 2 := by norm_num
     have h1p : 1 / 2 < (1 : I).val := by norm_num
     simp only [g, dite_eq_right h1n, dite_eq_left h1p]
     convert β.target using 2
-    exact Subtype.ext (by simp; ring)
+    exact Subtype.ext (by simp only [Icc.coe_one, mul_one]; ring)
 
 /-- In a normal locally arc-connected space, `ArcRel` is transitive. -/
 private theorem arcRel_trans [NormalSpace X] [LocallyInjectivelyPathConnectedSpace X] {x w w' : X}
@@ -2128,7 +2128,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyInjectivelyPathConnectedSpa
     have hs₀_lt : s₀.val < 1 := by
       by_contra hge
       have hs₀_one : s₀ = 1 := Subtype.ext (le_antisymm s₀.property.2 (not_lt.mp hge))
-      exact hcl (by simpa [S₀, hs₀_one] using hs₀_mem)
+      exact hcl (by simpa only [hs₀_one, mem_ofPred_eq, Path.target, S₀] using hs₀_mem)
     obtain ⟨z₀, hz₀x, hz₀β⟩ := hs₀_mem
     have hUx_open : IsOpen (f ⁻¹' Iio (1 / 3 : ℝ)) := isOpen_Iio.preimage f.continuous
     have hz₀_in : z₀ ∈ f ⁻¹' Iio (1 / 3 : ℝ) := by
@@ -2209,7 +2209,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyInjectivelyPathConnectedSpa
       have ht₁_pos : (0 : ℝ) < t₁.val := by
         by_contra hle
         have ht₁_zero : t₁ = 0 := Subtype.ext (le_antisymm (not_lt.mp hle) t₁.property.1)
-        exact hcl (by simpa [T₁, ht₁_zero] using ht₁_mem)
+        exact hcl (by simpa only [ht₁_zero, mem_ofPred_eq, Path.source, T₁] using ht₁_mem)
       obtain ⟨z₁, hz₁α, hz₁w'⟩ := ht₁_mem
       have hUw'_open : IsOpen (f ⁻¹' Ioi (2 / 3 : ℝ)) := isOpen_Ioi.preimage f.continuous
       have hz₁_in : z₁ ∈ f ⁻¹' Ioi (2 / 3 : ℝ) := by
@@ -2425,8 +2425,8 @@ theorem injectivelyPathConnectedSpace_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < 
   let γ : Path (⟨axisPt x, mem_insert _ _⟩ : S) ⟨ofPlane (x, r), mem_insert_of_mem _ hc⟩ :=
     { toFun := fun t ↦ ⟨f t, hm t⟩
       continuous_toFun := hf.subtype_mk _
-      source' := Subtype.ext (by simp [f, axisPt])
-      target' := Subtype.ext (by simp [f]) }
+      source' := Subtype.ext (by simp only [Icc.coe_zero, mul_zero, axisPt, f])
+      target' := Subtype.ext (by simp only [Icc.coe_one, mul_one, f]) }
   intro _
   refine ⟨γ, fun s t h ↦ Subtype.ext ?_⟩
   have he := congrArg (fun w : S ↦ w.val.toPlane.2) h

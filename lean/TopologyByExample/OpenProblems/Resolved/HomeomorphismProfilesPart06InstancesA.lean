@@ -99,7 +99,7 @@ private theorem int_line_iso (g : ℤ ≃ ℤ) (hg0 : g 0 = 0)
     have hpos : ∀ k : ℕ, φ (k : ℤ) = (k : ℤ) ∧ φ ((k + 1 : ℕ) : ℤ) = ((k + 1 : ℕ) : ℤ) := by
       intro k
       induction k with
-      | zero => exact ⟨h0, by simpa using h1⟩
+      | zero => exact ⟨h0, by simpa only [zero_add, Nat.cast_one] using h1⟩
       | succ k ih =>
         refine ⟨ih.2, ?_⟩
         have := hstep_pos ((k + 1 : ℕ) : ℤ) ih.2 (by simpa using ih.1)
@@ -150,7 +150,7 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
     { toFun := fun n ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd n))
       invFun := fun n ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd n))
       left_inv := fun n ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
-      right_inv := fun n ↦ by simp }
+      right_inv := fun n ↦ by simp only [ofAdd_toAdd, Equiv.apply_symm_apply, toAdd_ofAdd] }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hg_touch : ∀ x y z : ℤ,
       zTouch (Multiplicative.ofAdd (g x)) (Multiplicative.ofAdd (g y))
@@ -211,9 +211,9 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
       · intro w hw
         simp only [Finset.mem_filter, Finset.mem_Icc] at hw ⊢
         have hwx := (hφ x (φ.symm w)).mp
-          (by simpa using ⟨hw.2.1.symm, hw.2.2.2.1⟩)
+          (by simpa only [Equiv.apply_symm_apply, ne_eq] using ⟨hw.2.1.symm, hw.2.2.2.1⟩)
         have hwy := (hφ y (φ.symm w)).mp
-          (by simpa using ⟨hw.2.2.1.symm, hw.2.2.2.2⟩)
+          (by simpa only [Equiv.apply_symm_apply, ne_eq] using ⟨hw.2.2.1.symm, hw.2.2.2.2⟩)
         have hwx_le := abs_le.mp hwx.2
         exact ⟨⟨by omega, by omega⟩, hwx.1.symm, hwy.1.symm, hwx.2, hwy.2⟩
       · intro u hu
@@ -229,7 +229,7 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
     have hinv : ∀ a b, (g.symm a ≠ g.symm b ∧ |g.symm b - g.symm a| ≤ 3) ↔
         (a ≠ b ∧ |b - a| ≤ 3) :=
       fun a b ↦ by simpa using (hg_pair (g.symm a) (g.symm b)).symm
-    simpa using fwd g.symm hinv (g x) (g y) h
+    simpa only [Equiv.symm_apply_apply] using fwd g.symm hinv (g x) (g y) h
   rcases int_line_iso g hg0 hg_adj with hid | hneg
   · ext x
     simpa [g] using hid (Multiplicative.toAdd x)
@@ -347,7 +347,7 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
       have := hfar t₁ ht₁ d hd
       omega
     · have hpair := (zTouch_pair_iff (Multiplicative.toAdd (t * w)) (Multiplicative.toAdd d₁)).mp
-        ⟨Multiplicative.toAdd d₂, by simpa using htouch⟩
+        ⟨Multiplicative.toAdd d₂, by simpa only [toAdd_mul, ofAdd_add, ofAdd_toAdd] using htouch⟩
       have habs := abs_le.mp hpair.2
       have := hfar t ht d₁ hd₁
       omega
@@ -428,7 +428,7 @@ private theorem b2_triple_cards {n j : ℕ} :
   have hlt := lt_two_mul_kIdx n j
   obtain ⟨h1, h2, h3⟩ := @b2_triple_supp n j
   rw [h1, h2, h3]
-  refine ⟨by simp, ?_, ?_⟩
+  refine ⟨by simp only [Finset.card_singleton], ?_, ?_⟩
   · rw [Finset.card_pair (by omega)]
   · rw [Finset.card_insert_of_notMem (by simp; omega), Finset.card_pair (by omega)]
 
@@ -535,7 +535,7 @@ private theorem b2_deg_en (n : ℕ) :
     · intro hw
       rcases Finset.mem_union.mp hw with h1 | h2
       · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp h1
-        exact ⟨0, n, j, Finset.mem_range.mp hj, by simp⟩
+        exact ⟨0, n, j, Finset.mem_range.mp hj, by simp only [zero_add]⟩
       · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp h2
         refine ⟨e2 n, n, j, Finset.mem_range.mp hj, ?_⟩
         rw [b2_add_self, Finset.insert_comm]
@@ -553,7 +553,7 @@ private theorem b2_deg_en (n : ℕ) :
           exact this
         rcases hg with rfl | rfl
         · exact Finset.mem_union_left _ (Finset.mem_image.mpr
-            ⟨j, Finset.mem_range.mpr hj, by simp⟩)
+            ⟨j, Finset.mem_range.mpr hj, by simp only [zero_add]⟩)
         · exact Finset.mem_union_right _ (Finset.mem_image.mpr
             ⟨j, Finset.mem_range.mpr hj, rfl⟩)
       · exfalso
@@ -677,7 +677,7 @@ private theorem b2_deg_other {v : B2} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
             rw [hlhs, zero_add] at this
             exact this.symm
           simp only [hw, hg, Finset.mem_insert, Finset.mem_singleton, or_true]
-  · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp⟩
+  · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp only [Finset.card_empty, zero_le]⟩
 
 private theorem b2Edge_ne {u v w : B2} (h : b2Edge u v w) : u ≠ v ∧ u ≠ w ∧ v ≠ w := by
   obtain ⟨a, n, j, _, heq⟩ := h
@@ -731,7 +731,7 @@ public theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
     { toFun := fun x ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd x))
       invFun := fun x ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd x))
       left_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
-      right_inv := fun x ↦ by simp }
+      right_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.apply_symm_apply, toAdd_ofAdd] }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hEdge_trans : ∀ d u v w : B2, b2Edge (d + u) (d + v) (d + w) ↔ b2Edge u v w := by
     intro d u v w
@@ -775,7 +775,7 @@ public theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
       obtain ⟨T, hT, hTle⟩ := b2_deg_other hv0 hne1
       obtain ⟨hS, hScard⟩ := b2_deg_en n
       exact not_card_witness_le φ hφ_edge (fun w hw ↦ (hS w).mp hw)
-        (fun w hw ↦ hT w (by simpa [hφ0, v] using hw)) (by omega)
+        (fun w hw ↦ hT w (by simpa only [hφ0, v] using hw)) (by omega)
     obtain ⟨m, hm⟩ := b2_eq_e2_of_card_one hv1
     have hcard_eq : 2 * (n + 3) = 2 * (m + 3) := by
       obtain ⟨hSn, hcn⟩ := b2_deg_en n
@@ -1123,19 +1123,19 @@ private theorem b3_pair_cases {g u v w : B3} {n j : ℕ} (hne : u ≠ v)
   rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl
   · exact (hne rfl).elim
   · left
-    refine ⟨by simp [B], rfl, rfl, ?_⟩
+    refine ⟨by simp only [add_sub_cancel_left, B], rfl, rfl, ?_⟩
     rcases hC with h | h | h
     · exact (hneAC h.symm).elim
     · exact (hneBC h.symm).elim
     · exact h.symm
   · right; right; left
-    refine ⟨by simp [C, add_assoc], rfl, rfl, ?_⟩
+    refine ⟨by simp only [add_assoc, add_sub_cancel_left, C], rfl, rfl, ?_⟩
     rcases hB with h | h | h
     · exact (hneAB h.symm).elim
     · exact (hneBC h).elim
     · exact h.symm
   · right; left
-    refine ⟨by simp [B], rfl, rfl, ?_⟩
+    refine ⟨by simp only [sub_add_cancel_left, B], rfl, rfl, ?_⟩
     rcases hC with h | h | h
     · exact (hneBC h.symm).elim
     · exact (hneAC h.symm).elim
@@ -1175,7 +1175,7 @@ private theorem b3_deg_en (n : ℕ) :
     constructor
     · intro hw
       obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hw
-      exact ⟨0, n, j, Finset.mem_range.mp hj, by simp⟩
+      exact ⟨0, n, j, Finset.mem_range.mp hj, by simp only [zero_add]⟩
     · rintro ⟨g, m, j, hj, heq⟩
       rcases b3_pair_cases hne heq with ⟨hdiff, hg, _, rfl⟩ | ⟨hdiff, _, _, _⟩ |
         ⟨hdiff, _, _, _⟩ | ⟨hdiff, _, _, _⟩ | ⟨hdiff, _, _, _⟩ | ⟨hdiff, _, _, _⟩
@@ -1462,7 +1462,7 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
           rw [hlhs, zero_sub] at this
           exact this
         simp only [neg_add_rev, hw, hg, Finset.mem_insert, Finset.mem_singleton, or_true]
-  · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp⟩
+  · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp only [Finset.card_empty, zero_le]⟩
 
 private theorem b3Edge_ne {u v w : B3} (h : b3Edge u v w) : u ≠ v ∧ u ≠ w ∧ v ≠ w := by
   obtain ⟨a, n, j, _, heq⟩ := h
@@ -1491,7 +1491,7 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
     { toFun := fun x ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd x))
       invFun := fun x ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd x))
       left_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
-      right_inv := fun x ↦ by simp }
+      right_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.apply_symm_apply, toAdd_ofAdd] }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hEdge_trans : ∀ d u v w : B3, b3Edge (d + u) (d + v) (d + w) ↔ b3Edge u v w := by
     intro d u v w
@@ -1585,7 +1585,7 @@ public theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
       obtain ⟨T, hT, hTle⟩ := b3_deg_other hv0 hne1
       obtain ⟨hS, hScard⟩ := b3_deg_en n
       exact not_card_witness_le φ hφ_edge (fun w hw ↦ (hS w).mp hw)
-        (fun w hw ↦ hT w (by simpa [hφ0, v] using hw)) (by omega)
+        (fun w hw ↦ hT w (by simpa only [hφ0, v] using hw)) (by omega)
     obtain ⟨m, hm | hm⟩ := b3_eq_single_of_card_one hv1
     · have hcard_eq : n + 3 = m + 3 := by
         obtain ⟨hSn, hcn⟩ := b3_deg_en n

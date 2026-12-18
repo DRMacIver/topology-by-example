@@ -325,7 +325,7 @@ with an additional sequence of isolated points. -/
 abbrev Words := block.Space
 
 instance : Nonempty block.Letter :=
-  ⟨⟨vertex (0, 0), fun _ ↦ by simp [block]⟩⟩
+  ⟨⟨vertex (0, 0), fun _ ↦ by simp only [block, ne_eq, reduceCtorEq, not_false_eq_true]⟩⟩
 
 /-- The incidence chain gives a regular Hausdorff space of words. -/
 theorem regular : RegularSpace Words ∧ T2Space Words := block.regular
@@ -423,7 +423,7 @@ theorem deletedFortCube_not_firstCountable : ¬FirstCountableTopology Space := b
       exact continuous_const
   exact FortSpaces.not_firstCountableTopology (X := DiscreteReal)
     (IsEmbedding.of_leftInverse (f := fun p : Space ↦ p.val 0) (g := f)
-      (by intro t; simp [f])
+      (by intro t; simp only [Fin.isValue, ↓reduceIte, f])
       ((continuous_apply _).comp continuous_subtypeVal) hf).firstCountableTopology
 
 open MooreLSpace
@@ -483,7 +483,7 @@ private theorem moore_not_compact (z : Ω → UnitAddCircle) (c : Ω → Ω → 
       simp only [p, embed, point] at hx
       split at hx
       · exact hn _ hx
-      · exact hn 0 (by simpa using hx)
+      · exact hn 0 (by simpa only [zero_nsmul, zero_eq_neg] using hx)
     let a : Fin 1 → Ω := fun _ ↦ α
     obtain ⟨N, hN⟩ := uniformKronecker 1 (z ∘ a) (hz.comp _ (Function.injective_of_subsingleton a))
       _ (hclosed.isOpen_compl.preimage (continuous_apply (0 : Fin 1))) ⟨fun _ ↦ -z α, hmiss⟩
@@ -822,7 +822,7 @@ private theorem common (g : Fin m → ℝ → Vertex) (hg : ∀ i r, (g i r).1 =
   obtain ⟨t, ht⟩ := outside (countable_iUnion fun i ↦ hc i (r i))
   let S := range (fun i ↦ g i (r i))
   let p : Leaf := ⟨0, Finset.univ.sup (fun i ↦ d i (r i)), S, fun _ ↦ t⟩
-  refine ⟨⟨leaf p, fun _ ↦ by simp⟩, fun i ↦ ?_⟩
+  refine ⟨⟨leaf p, fun _ ↦ by simp only [ne_eq, reduceCtorEq, not_false_eq_true]⟩, fun i ↦ ?_⟩
   rw [← he]
   refine hs i (r i) ⟨?_, Finset.le_sup (f := fun i ↦ d i (r i)) (Finset.mem_univ i),
     mem_range_self i, disjoint_left.mpr ?_, fun h ↦ ht (mem_iUnion.mpr ⟨i, h⟩)⟩
@@ -1048,7 +1048,7 @@ private theorem small_or_all (f : C(Space, Space)) (z : Space) :
   push Not at h
   obtain ⟨x, hx⟩ := h
   have ho := op.mp ((closed z).isOpen_compl.preimage f.continuous)
-  simpa using Or.inl (b := ∀ x, f x ∈ down z) (ho.1 ⟨x, hx⟩)
+  simpa only [preimage_compl, compl_compl] using Or.inl (b := ∀ x, f x ∈ down z) (ho.1 ⟨x, hx⟩)
 
 /-- If some fibre is infinite the map is constant off a finite set. -/
 theorem almost_constant (f : C(Space, Space)) (z : Space)
@@ -2282,7 +2282,7 @@ private theorem isClosedEmbedding_trans {X : Type*} [TopologicalSpace X] {a b c 
       have hEq := h₁.injective hst
       exact Subtype.ext (by
         have := congrArg Subtype.val hEq
-        dsimp at this
+        dsimp only at this
         linarith)
     · simp only [Path.trans_apply, hs, ht, ↓reduceDIte] at hst
       obtain ⟨hs1, ht0⟩ := hmeet _ _ hst
@@ -2298,7 +2298,7 @@ private theorem isClosedEmbedding_trans {X : Type*} [TopologicalSpace X] {a b c 
       have hEq := h₂.injective hst
       exact Subtype.ext (by
         have := congrArg Subtype.val hEq
-        dsimp at this
+        dsimp only at this
         linarith)
   refine IsClosedEmbedding.of_continuous_injective_isClosedMap (γ₁.trans γ₂).continuous hinj ?_
   intro F hF
@@ -2335,13 +2335,13 @@ private theorem isClosedEmbedding_trans {X : Type*} [TopologicalSpace X] {a b c 
       refine ⟨φ₁ t, ⟨t, ⟨htF, htle⟩, rfl⟩, ?_⟩
       simp only [Path.trans_apply, htle', ↓reduceDIte]
       congr 1
-      exact Subtype.ext (by dsimp [φ₁]; exact min_eq_right (by linarith))
+      exact Subtype.ext (by dsimp only [φ₁]; exact min_eq_right (by linarith))
     · rintro ⟨_, ⟨t, ⟨htF, htle⟩, rfl⟩, rfl⟩
       have htle' : (t : ℝ) ≤ 1 / 2 := htle
       refine ⟨t, ⟨htF, htle⟩, ?_⟩
       simp only [Path.trans_apply, htle', ↓reduceDIte]
       congr 1
-      exact Subtype.ext (by dsimp [φ₁]; exact (min_eq_right (by linarith)).symm)
+      exact Subtype.ext (by dsimp only [φ₁]; exact (min_eq_right (by linarith)).symm)
   have himg₂ : (γ₁.trans γ₂) '' F₂ = γ₂ '' (φ₂ '' F₂) := by
     ext x
     simp only [mem_image]
@@ -2352,24 +2352,24 @@ private theorem isClosedEmbedding_trans {X : Type*} [TopologicalSpace X] {a b c 
       · have hhalf : (t : ℝ) = 1 / 2 := le_antisymm hlt htge
         simp only [Path.trans_apply, hlt, ↓reduceDIte]
         have h1 : (⟨2 * (t : ℝ), by linarith [t.property.1], by linarith⟩ : I) = 1 :=
-          Subtype.ext (by dsimp; linarith)
-        have h2 : φ₂ t = 0 := Subtype.ext (by dsimp [φ₂]; rw [hhalf]; norm_num)
+          Subtype.ext (by dsimp only [Icc.coe_one]; linarith)
+        have h2 : φ₂ t = 0 := Subtype.ext (by dsimp only [Icc.coe_zero, φ₂]; rw [hhalf]; norm_num)
         rw [h1, h2, γ₁.target, γ₂.source]
       · simp only [Path.trans_apply, hlt, ↓reduceDIte]
         congr 1
-        exact Subtype.ext (by dsimp [φ₂]; exact max_eq_right (by linarith))
+        exact Subtype.ext (by dsimp only [φ₂]; exact max_eq_right (by linarith))
     · rintro ⟨_, ⟨t, ⟨htF, htge⟩, rfl⟩, rfl⟩
       refine ⟨t, ⟨htF, htge⟩, ?_⟩
       by_cases hlt : (t : ℝ) ≤ 1 / 2
       · have hhalf : (t : ℝ) = 1 / 2 := le_antisymm hlt htge
         simp only [Path.trans_apply, hlt, ↓reduceDIte]
         have h1 : (⟨2 * (t : ℝ), by linarith [t.property.1], by linarith⟩ : I) = 1 :=
-          Subtype.ext (by dsimp; linarith)
-        have h2 : φ₂ t = 0 := Subtype.ext (by dsimp [φ₂]; rw [hhalf]; norm_num)
+          Subtype.ext (by dsimp only [Icc.coe_one]; linarith)
+        have h2 : φ₂ t = 0 := Subtype.ext (by dsimp only [Icc.coe_zero, φ₂]; rw [hhalf]; norm_num)
         rw [h1, h2, γ₁.target, γ₂.source]
       · simp only [Path.trans_apply, hlt, ↓reduceDIte]
         congr 1
-        exact Subtype.ext (by dsimp [φ₂]; exact (max_eq_right (by linarith)).symm)
+        exact Subtype.ext (by dsimp only [φ₂]; exact (max_eq_right (by linarith)).symm)
   rw [hF_eq, image_union, himg₁, himg₂]
   exact (h₁.isClosedMap _ (hF₁_comp.image hφ₁_cont).isClosed).union
     (h₂.isClosedMap _ (hF₂_comp.image hφ₂_cont).isClosed)
@@ -2422,7 +2422,7 @@ private theorem exists_closedArc_colEnd_origin_Q :
           lt_div_iff₀ hspos]
         have h1 : ((N : ℝ) + 2) * (s : ℝ) < ((N : ℝ) + 2) * δ :=
           mul_lt_mul_of_pos_left hs' hpos
-        have h2 : ((N : ℝ) + 2) * δ = 1 := by dsimp [δ]; field_simp
+        have h2 : ((N : ℝ) + 2) * δ = 1 := by dsimp only [δ]; field_simp
         linarith
     · let g : I → TwoEndedQuadrant := fun s ↦
         TwoEndedQuadrant.pt (Real.toNNReal ((1 - (s : ℝ)) / (s : ℝ)), 0)
@@ -2589,7 +2589,7 @@ private theorem exists_closedArc_spine {s t : I} (hst : s ≠ t) :
   have hseg_inj : Function.Injective seg := by
     intro u v huv
     have h1 := congrArg Subtype.val huv
-    dsimp [seg] at h1
+    dsimp only [seg] at h1
     have h2 : ((u : ℝ) - (v : ℝ)) * ((t : ℝ) - (s : ℝ)) = 0 := by linarith
     have hts : (t : ℝ) - (s : ℝ) ≠ 0 := sub_ne_zero.mpr (fun h ↦ hst (Subtype.ext h.symm))
     exact Subtype.ext (sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_right hts))

@@ -96,7 +96,7 @@ theorem r3_hc {S : Set X} (hS : ∀ h : H, h • S = S) (hc : K.WnA.LabelsNear S
   · rw [dite_eq_left hκ] at h
     have hκσ : κ = σ := by
       by_contra hne
-      exact h (by simp [projHom, hne])
+      exact h (by simp only [projHom, of_apply, hne, ↓reduceIte])
     subst hκσ
     rw [max_self]
     exact le_iSup_of_le (⟨κ, hκ⟩ : (K.WnA.C i).X) le_rfl
@@ -123,7 +123,7 @@ abbrev psiM (i : ℕ) : Matrix (K.W.C i).X (K.W.C i).X ℚ := (K.ψ.f i).f
 theorem hom_sub {A B : ControlledSeq X} (u v : ∀ i, Matrix (B.C i).X (A.C i).X ℚ) (hu hv)
     (r r' : ℤ) : hom π (fun i ↦ u i - v i) (hu.sub hv) r r' = hom π u hu r r' - hom π v hv r r' := by
   rw [sub_eq_add_neg, ← neg_one_smul ℚ (hom π v hv r r'), smul_hom, ← hom_add]
-  exact hom_congr (funext fun i ↦ by simp [sub_eq_add_neg]) _ _ _ _
+  exact hom_congr (funext fun i ↦ by simp only [sub_eq_add_neg, neg_smul, one_smul]) _ _ _ _
 
 /-- The cap defect `i T i^* - ψ` of the A-side on all cells. -/
 theorem capDefect_apply (i : ℕ) (κ σ : (K.W.C i).X) :
@@ -213,7 +213,7 @@ theorem r3_hcap (hψ : IsKarEquiv (𝟙 _) (𝟙 _) (dualityMap π K.hW K.ψ))
   rw [capDefect_apply] at hM
   split_ifs at hM with hκσ
   · exact absurd rfl hM
-  have hψ0 : (K.ψ.f i).f κ σ ≠ 0 := fun h0 ↦ hM (by simp [psiM, h0])
+  have hψ0 : (K.ψ.f i).f κ σ ≠ 0 := fun h0 ↦ hM (by simp only [psiM, dual_C, h0, neg_zero])
   have hp := edist_le_prop (source := K.W.label i) (target := K.W.label i) hψ0
   set c := ⨆ τ, infEDist (K.WnA.label i τ) S
   set p := prop (K.ψ.f i).f ((K.W.dual (K.N + 1) K.hW).label i) (K.W.label i)
@@ -643,7 +643,7 @@ def htpy {C D : ChainComplex A ℤ} {f f' : C ⟶ D} (Hf : Homotopy f f') :
 
 lemma map_supportedIn {C : ChainComplex A ℤ} {p : C ⟶ C} {lo hi : ℤ}
     (hp : SupportedIn p lo hi) : SupportedIn (H.map p) lo (hi + 1) := fun r hr ↦ by
-  apply ext_from_X (H.g C) (r - 1) r (by simp)
+  apply ext_from_X (H.g C) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, inlX_map,
       hp (r - 1) (by omega), Functor.map_zero, zero_comp, comp_zero]
   · simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, inrX_map, hp r (by omega),

@@ -138,7 +138,7 @@ theorem not_isDsSpace_of_isCompact (hK : IsCompact K) : ¬ IsDsSpace Pt := by
   set W : Finset (List Bool) → Set Pt := fun J => U ∩ ⋂ t ∈ J, S (Pt.str t)
   have hW : ∀ J, W J ∈ 𝓝 Pt.p := fun J =>
     inter_mem hU <| (biInter_finset_mem J).2 fun t _ =>
-      (hSopen _).mem_nhds ⟨by simp, Iff.rfl⟩
+      (hSopen _).mem_nhds ⟨by simp only [ne_eq, reduceCtorEq, not_false_eq_true], Iff.rfl⟩
   have hWanti : ∀ {J J'}, J ⊆ J' → W J' ⊆ W J := fun hJ =>
     inter_subset_inter_right _ (biInter_subset_biInter_left hJ)
   set G : Filter Pt := ⨅ J, 𝓟 (W J)
@@ -283,7 +283,7 @@ theorem isTopologicalGroup_of_separable {G : Type*} [Group G] [TopologicalSpace 
   have hsq := stronglyQuasicontinuousAt_of_hasOpenAccumulation (f := fun x y : G => y * x) hG
     (fun y => continuous_const_mul y) (fun x => continuous_mul_const x) a 1
   obtain ⟨U', hU'o, hU'ne, hU'A, V', hV', hUV⟩ :=
-    hsq A (hA.mem_nhds ha) A (by simpa using hA.mem_nhds ha)
+    hsq A (hA.mem_nhds ha) A (by simpa only [one_mul] using hA.mem_nhds ha)
   refine ⟨U', interior V', hU'o, hU'ne, hU'A, isOpen_interior,
     mem_interior_iff_mem_nhds.2 hV', ?_⟩
   rintro _ ⟨v, hv, u, hu, rfl⟩
@@ -1487,7 +1487,7 @@ private theorem finite_distances {F : H} (h : tip ∉ F.val) (x : X) :
 private theorem exists_nearest (x : X) (F : H) :
     ∃ y ∈ F.val, ∀ z ∈ F.val, dist x y ≤ dist x z := by
   by_cases hx : x ∈ F.val
-  · exact ⟨x, hx, fun z _ ↦ by simp⟩
+  · exact ⟨x, hx, fun z _ ↦ by simp only [dist_self, dist_nonneg]⟩
   by_cases ht : tip ∈ F.val
   · refine ⟨tip, ht, fun z hz ↦ ?_⟩
     rw [dist_tip]
@@ -1553,7 +1553,7 @@ theorem wijsman_le_ball_levels :
       · intro h y hy
         by_contra hn
         obtain ⟨i, hi⟩ := mem_iUnion.mp (hballs ▸ (show y ∈ Uᶜ from hn))
-        exact (h i y hy).not_ge (by simpa [dist_comm] using hi)
+        exact (h i y hy).not_ge (by simpa only [dist_comm, mem_ofPred_eq] using hi)
     rw [heq]
     exact isOpen_iInter_of_finite fun i ↦ open_miss_ball (c i) (r i)
 
@@ -1655,7 +1655,7 @@ private def cylinder (n : ℕ) (p : Finset ℕ) : Hyp := by
 
 private theorem mem_own_cylinder (a : Label) (n : ℕ) :
     node 0 a ∈ (cylinder n (pattern a n)).val :=
-  ⟨a, rfl, fun k hk ↦ by simp [mem_pattern, hk]⟩
+  ⟨a, rfl, fun k hk ↦ by simp only [mem_pattern, hk, true_and]⟩
 
 private theorem eventually_omit (a : Label) {x : X} (hx : x ≠ node 0 a) :
     ∀ᶠ n : ℕ in atTop, x ∉ (cylinder n (pattern a n)).val := by
@@ -1671,7 +1671,7 @@ private theorem eventually_omit (a : Label) {x : X} (hx : x ≠ node 0 a) :
       filter_upwards [eventually_gt_atTop k] with n hkn
       rintro ⟨c, he, h⟩
       obtain rfl := (Point.node.inj he).2
-      exact hk ((h k hkn).trans (by simp [mem_pattern, hkn]))
+      exact hk ((h k hkn).trans (by simp only [mem_pattern, hkn, true_and]))
     · refine Eventually.of_forall fun _ ⟨_, he, _⟩ ↦ hm (Point.node.inj he).1
 
 private def singletonHyp (a : Label) : Hyp :=
@@ -1723,7 +1723,7 @@ private theorem no_selection :
   have : Countable R := (countable_range _).to_subtype
   apply not_countable (α := Label)
   exact Function.Injective.countable (f := fun a ↦ (⟨node 0 a, hsur a⟩ : R))
-    (by intro a c e; simpa using congrArg Subtype.val e)
+    (by intro a c e; simpa only [node.injEq, true_and] using congrArg Subtype.val e)
 
 /-- The Ball hyperspaces of two compatible metrics differ in whether they admit a selector. -/
 theorem proved : GutevBallSelectionDependsOnCompatibleMetric :=
@@ -1868,7 +1868,7 @@ private theorem finite_translate_cover {H : Type*} [Group H] [TopologicalSpace H
       exact ⟨x, trivial, hx⟩
   have h₁ : Continuous (fun p : H × H => p.1⁻¹ * p.2) := continuous_fst.inv.mul continuous_snd
   obtain ⟨W, hWo, hW1, hW⟩ := exists_nhds_square
-    (h₁.tendsto' ((1 : H), 1) 1 (by simp) hU)
+    (h₁.tendsto' ((1 : H), 1) 1 (by simp only [inv_one, mul_one]) hU)
   have h₂ : Continuous (fun p : H × H => p.1 * p.2⁻¹) := continuous_fst.mul continuous_snd.inv
   obtain ⟨V, hVo, hV1, hV⟩ := exists_nhds_square
     (h₂.tendsto' ((1 : H), 1) 1 (by simp) (hWo.mem_nhds hW1))
@@ -2215,7 +2215,7 @@ theorem construct (B : (ℕ → ℕ) → Set ℕ) (hi : ∀ x, (B x).Infinite)
     intro i j he
     by_contra hn
     have hfin := hdis hn
-    exact hbi j (by simpa [he] using hfin)
+    exact hbi j (by simpa only [he, Std.le_refl, inf_of_le_left] using hfin)
   refine ⟨range b, ⟨?_, ?_⟩, ?_, ?_⟩
   · rintro _ ⟨i, rfl⟩
     exact hbi i

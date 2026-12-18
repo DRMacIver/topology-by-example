@@ -87,7 +87,7 @@ private theorem restrict_to_orbit [OpenOrbitsSpace X] (x : X) (g : X ≃ₜ X) :
     intro y hy
     refine Filter.mem_of_superset ((OpenOrbitsSpace.out y).mem_nhds ⟨Homeomorph.refl X, rfl⟩) ?_
     rintro _ ⟨h, rfl⟩ hz
-    exact hy (by simpa using inv h.symm hz)
+    exact hy (by simpa only [Homeomorph.symm_apply_apply] using inv h.symm hz)
   let p (e : X ≃ₜ X) (y : X) := if y ∈ S then e y else y
   have cont (e : X ≃ₜ X) : Continuous (p e) := by
     rw [continuous_iff_continuousAt]
@@ -184,7 +184,7 @@ theorem telophase : ¬ UniqueSequentialLimitsSpace HewittTelophase := by
     refine tendsto_nhds.mpr fun U ho hu ↦ ?_
     obtain ⟨ε,hε,hh⟩ := ho.1 b hu
     filter_upwards [tendsto_one_div_add_atTop_nhds_zero_nat.eventually (gt_mem_nhds hε)] with n hn
-    exact hh _ hn (by simp)
+    exact hh _ hn (by simp only [ne_eq, reduceCtorEq, not_false_eq_true])
   intro h
   cases h.eq_of_tendsto (ht false) (ht true)
 
@@ -605,7 +605,7 @@ theorem exists_infinite_stable_subset {ι : Type*} [Countable ι] [Nonempty ι]
       rw [show insert x s.val.1 ∪ (N \ {x}) = s.val.1 ∪ N by grind]
       exact hh
   choose nextStage hn using step
-  let s : ℕ → S := Nat.rec ⟨(∅, A), finite_empty, hA, by simp⟩ nextStage
+  let s : ℕ → S := Nat.rec ⟨(∅, A), finite_empty, hA, by simp only [empty_disjoint]⟩ nextStage
   let F (n : ℕ) := (s n).val.1
   let M (n : ℕ) := (s n).val.2
   have hF : StrictMono F := strictMono_nat_of_lt_succ fun n ↦ (hn n (s n)).1
@@ -1321,7 +1321,7 @@ namespace NestedRectangles
 /-- The limit line would occupy a real interval approached by other rectangles. -/
 theorem noRealLine : ¬ EmbeddableInRealLine NestedRectangles := by
   rintro ⟨f, hf⟩
-  let l : ℝ → NestedRectangles := fun y ↦ ⟨(1, y), Or.inl (by simp)⟩
+  let l : ℝ → NestedRectangles := fun y ↦ ⟨(1, y), Or.inl (by simp only [mem_ofPred_eq, abs_one])⟩
   have hl : Continuous l := (continuous_const.prodMk continuous_id).subtype_mk _
   have ne : f (l 0) ≠ f (l 1) :=
     fun h ↦ zero_ne_one (congrArg (fun x : NestedRectangles ↦ x.val.2) (hf.injective h))
@@ -1468,8 +1468,8 @@ theorem michael_submetrizable : SubmetrizableSpace Michael := by
         (isClopen_cyl _ _).2.mem_nhds (mem_cyl_self _ _)
       apply (continuousAt_const (y := f x q)).congr_of_eventuallyEq
       filter_upwards [mem_map.mp (continuous_subtypeVal.continuousAt hm)] with y hy
-      have h₁ := hy (Iio (q : ℝ)) (by simp)
-      have h₂ := hy (Ici (q : ℝ)) (by simp)
+      have h₁ := hy (Iio (q : ℝ)) (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
+      have h₂ := hy (Ici (q : ℝ)) (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
       have h₃ : Iio (q : ℝ) ∈ x.val.support ∨ Ici (q : ℝ) ∈ x.val.support := by
         obtain ⟨r, hr⟩ := hp
         rw [← hr]
@@ -2015,7 +2015,7 @@ theorem mem_cbDerived_iff_of_homeomorph {X : Type u} [TopologicalSpace X] (h : X
         exact (mem_cbDerived_iff_of_homeomorph h n z).2 hz
       · intro hy
         exact ⟨h.symm y, (mem_cbDerived_iff_of_homeomorph h n (h.symm y)).1 (by simpa using hy),
-          by simp⟩
+          by simp only [Homeomorph.apply_symm_apply]⟩
     have hdiff : h '' (cbDerived X n \ {x}) = cbDerived X n \ {h x} := by
       rw [Set.image_sdiff h.injective, ih, Set.image_singleton]
     have hcl : h x ∈ closure (cbDerived X n \ {h x}) ↔ x ∈ closure (cbDerived X n \ {x}) := by
@@ -2077,7 +2077,7 @@ private theorem exists_omega0_mul_of_isSuccLimit {a : Ordinal.{0}} (ha : Order.I
     have hlt : a % ω < ω := Ordinal.mod_lt a Ordinal.omega0_ne_zero
     obtain ⟨k, hk⟩ := Ordinal.lt_omega0.1 hlt
     rcases k with _ | k
-    · exact hne (by simpa using hk)
+    · exact hne (by simpa only [CharP.cast_eq_zero] using hk)
     · have hdiv := Ordinal.div_add_mod a ω
       have heq : a = Order.succ (ω * (a / ω) + (k : Ordinal)) := by
         rw [Order.succ_eq_add_one, add_assoc, ← Nat.cast_succ, ← hk, hdiv]
@@ -2178,7 +2178,7 @@ private theorem mem_cbDerived_omegaOne_succ (n : ℕ) (x : OmegaOne) :
             exact hz.2 hzU
           · exact hnot hlim'
       obtain ⟨q, hq, hxq⟩ := exists_omega0_mul_of_isSuccLimit hlim
-      exact ⟨q, hq, by simpa using hxq⟩
+      exact ⟨q, hq, by simpa only [zero_add, pow_one] using hxq⟩
     · rintro ⟨q, hq, hx⟩
       have hx' : x.toOrd = ω * q := by simpa only [zero_add, pow_one] using hx
       have hlim : Order.IsSuccLimit x.toOrd := hx' ▸ isSuccLimit_omega0_mul hq

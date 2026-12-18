@@ -944,11 +944,11 @@ private theorem cells_mapsTo (n : ℕ) (i : cellType n) :
     refine ⟨fun m ↦ match m with | 0 => {()} | _ + 1 => ∅, fun v hv ↦ ?_⟩
     have hv1 := mem_sphere_zero_iff_norm.mp hv
     have h1 : |v 0| = 1 := le_antisymm
-      (by simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
+      (by simpa only [Fin.isValue, Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
       (by
         rw [← hv1]
         exact (pi_norm_le_iff_of_nonneg (abs_nonneg _)).mpr fun i ↦ by
-          fin_cases i; simp [Real.norm_eq_abs])
+          fin_cases i; simp only [Fin.zero_eta, Fin.isValue, Real.norm_eq_abs, Std.le_refl])
     refine Set.mem_iUnion₂.mpr ⟨0, Nat.zero_lt_one,
       Set.mem_iUnion₂.mpr ⟨(), Finset.mem_singleton_self (), ?_⟩⟩
     have h0_mem : (0 : Fin 0 → ℝ) ∈ Metric.closedBall (0 : Fin 0 → ℝ) 1 :=
@@ -990,7 +990,7 @@ private theorem cells_mapsTo (n : ℕ) (i : cellType n) :
     · refine Set.mem_iUnion₂.mpr ⟨1, by omega,
         Set.mem_iUnion₂.mpr ⟨false, by simp, ?_⟩⟩
       rcases (abs_eq zero_le_one).mp h0 with hp0 | hn0
-      · refine ⟨fun _ ↦ -v 1, hball1 (-v 1) (by simpa using hle1), ?_⟩
+      · refine ⟨fun _ ↦ -v 1, hball1 (-v 1) (by simpa only [Fin.isValue, abs_neg] using hle1), ?_⟩
         change mk (0, rescale (-v 1)) = mk (rescale (v 0), rescale (v 1))
         exact mk_eq_iff.mpr ⟨⟨-1, 1⟩, by
           ext
@@ -1180,7 +1180,7 @@ theorem homogeneousSpace : HomogeneousSpace KleinBottle :=
     congr 1
     apply Prod.ext
     · ring
-    · simp⟩
+    · simp only [add_neg_cancel, mul_zero, Real.cos_zero, mul_one, add_sub_cancel]⟩
 
 end KleinBottle
 

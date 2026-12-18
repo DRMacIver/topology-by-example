@@ -928,7 +928,7 @@ private def space : Set T := {z | thin a z.1 ∧ thin b z.2 ∧ ∀ i j, z.1 i �
 
 private theorem closed_all {Z ι : Type} [TopologicalSpace Z] {p : ι → Z → Prop}
     (h : ∀ i, IsClosed {z | p i z}) : IsClosed {z | ∀ i, p i z} := by
-  rw [show {z | ∀ i, p i z} = ⋂ i, {z | p i z} by ext; simp]
+  rw [show {z | ∀ i, p i z} = ⋂ i, {z | p i z} by ext; simp only [mem_ofPred_eq, mem_iInter]]
   exact isClosed_iInter h
 
 private theorem closed_thin (c : X) : IsClosed {f | thin c f} := by
@@ -950,7 +950,7 @@ private instance : CompactSpace space := by
   refine closed_all (fun i ↦ closed_all fun j ↦ ?_)
   rw [show {z : T | z.1 i ≠ a → z.2 j ≠ b → rel i j ∧ z.1 i = z.2 j} =
     {z | z.1 i = a} ∪ {z | z.2 j = b} ∪ ({_z : T | rel i j} ∩ {z | z.1 i = z.2 j}) by
-      ext; simp; tauto]
+      ext; simp only [ne_eq, mem_ofPred_eq, mem_union, mem_inter_iff]; tauto]
   have hf : Continuous fun z : T ↦ z.1 i := (continuous_apply i).comp continuous_fst
   have hg : Continuous fun z : T ↦ z.2 j := (continuous_apply j).comp continuous_snd
   have ht : IsClosed {_z : T | rel i j} := by by_cases h : rel i j <;> simp [h]
@@ -967,7 +967,7 @@ private noncomputable def spike (c : X) (i : P) (x : X) (k : P) :=
 
 private theorem idx {c x : X} {i j : P} (h : spike c i x j ≠ c) : j = i := by
   by_contra hn
-  exact h (by simp [spike,hn])
+  exact h (by simp only [spike, hn, ↓reduceIte])
 
 private theorem thin_spike (c : X) (i : P) (x : X) : thin c (spike c i x) :=
   fun _ _ h k ↦ (idx h).trans (idx k).symm
@@ -1013,13 +1013,13 @@ private theorem row_inj {x} (hx : x ≠ a) : Function.Injective (fun i ↦ row i
   intro i j h
   apply idx (c := a) (x := x)
   have he := congrArg (fun z : space ↦ z.val.1 i) h
-  simpa [row] using (show (row j x).val.1 i ≠ a from he ▸ (by simpa [row] using hx))
+  simpa only [ne_eq, row] using (show (row j x).val.1 i ≠ a from he ▸ (by simpa? [row] using hx))
 
 private theorem col_inj {x} (hx : x ≠ b) : Function.Injective (fun j ↦ col j x) := by
   intro i j h
   apply idx (c := b) (x := x)
   have he := congrArg (fun z : space ↦ z.val.2 i) h
-  simpa [col] using (show (col j x).val.2 i ≠ b from he ▸ (by simpa [col] using hx))
+  simpa only [ne_eq, col] using (show (col j x).val.2 i ≠ b from he ▸ (by simpa? [col] using hx))
 
 private theorem cell {e : Edge} {z : space} :
     z ∈ line e '' inner ↔ z.val.1 e.val.1 ≠ a ∧ z.val.2 e.val.2 ≠ b := by
@@ -1172,7 +1172,7 @@ private noncomputable def compactFrame : Frame space where
       (h.isOpenMap _ (cell_open e)) (mem_image_of_mem _ (mem_image_of_mem _ hx))
     apply no_gdelta _ hz
     rw [show ({h (line e w)} : Set space) = h.symm ⁻¹' {line e w} by
-      ext u; simp [h.symm_apply_eq]]
+      ext u; simp only [mem_singleton_iff, mem_preimage, h.symm_apply_eq]]
     exact (cell_gdelta _ _ hw).preimage h.symm.continuous
   dense z := by
     by_cases h : ∃ e, z ∈ line e '' inner
@@ -1220,7 +1220,7 @@ private instance : CorsonCompactSpace space := by
       (countable_range fun n : ℕ ↦ (false,j,n))).mono ?_
     rintro ⟨_ | _,k,n⟩ h
     · exact .inr ⟨n,by rw [hj k (fun hk ↦ h (by simp [code,hk]))]⟩
-    · exact .inl ⟨n,by rw [hi k (fun hk ↦ h (by simp [code,hk]))]⟩
+    · exact .inl ⟨n,by rw [hi k (fun hk ↦ h (by simp only [code, ↓reduceIte, hk, sub_self]))]⟩
 
 
 private theorem no_card : ¬#space ≤ 2 ^ 𝔠 :=
@@ -1238,7 +1238,7 @@ private theorem no_perfect : ¬PerfectlyNormalSpace space := by
   exact no_gdelta _ (approach.1 (Classical.arbitrary P) a ab) isClosed_singleton.isGδ
 
 private def cross (i j : J) : Edge :=
-  ⟨(.inl i,.inr (j : WithTop J)),by simp [rel]⟩
+  ⟨(.inl i,.inr (j : WithTop J)),by simp only [rel, Sum.not_inl_le_inr, not_false_eq_true]⟩
 
 private theorem no_ccc : ¬∀ U : Set (Set space), (∀ u ∈ U, IsOpen u ∧ u.Nonempty) →
     U.PairwiseDisjoint id → U.Countable := by
@@ -1346,7 +1346,7 @@ private theorem closed_good {Z : Type} [TopologicalSpace Z] {r : Z → ℝ} {f :
   · by_cases h : i = j
     · simp only [h, ne_eq, implies_true, ofPred_true, isClosed_univ]
     rw [show {z | f z i ≠ 0 → f z j ≠ 0 → i = j} = {z | f z i = 0} ∪ {z | f z j = 0}
-      by ext; simp [h]; tauto]
+      by ext; simp only [ne_eq, h, imp_false, Decidable.not_not, mem_ofPred_eq, mem_union]; tauto]
     exact (isClosed_eq ((eval_cont i).comp hf) continuous_const).union
       (isClosed_eq ((eval_cont j).comp hf) continuous_const)
 

@@ -93,7 +93,7 @@ def SymPair.liftSub (X : SymPair A.inv N) (hp : X.bd.p = 𝟙 _) (hpD : X.pD = �
   δφ_kar r r' := ObjectProperty.hom_ext _ (by
     have := X.δφ_kar r r'
     rw [hpD, dualHom_id] at this
-    simp)
+    simp only [dualComplex_X, dualHom_id, id_f, comp_id, id_comp])
   symm := by
     have hs := X.symm
     rw [IsSymmHomotopy, transposeHomotopy_hom] at hs ⊢
@@ -341,7 +341,7 @@ theorem exists_trivializingCover [CompactSpace X] (hfree : ∀ (h : H) (x : X), 
   · refine Set.eq_univ_of_forall fun y ↦ ?_
     obtain ⟨x, hx, hy⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ y))
     obtain ⟨k, hk⟩ : ∃ k : Fin t.card, (t.equivFin.symm k : X) = x :=
-      ⟨t.equivFin ⟨x, hx⟩, by simp⟩
+      ⟨t.equivFin ⟨x, hx⟩, by simp only [Equiv.symm_apply_apply]⟩
     refine Set.mem_iUnion.2 ⟨⟨k, k.2.trans (Nat.lt_succ_self _)⟩, ?_⟩
     have hpt : pt ⟨k, k.2.trans (Nat.lt_succ_self _)⟩ = some x := by
       simp only [pt, dite_eq_left k.2]
@@ -416,7 +416,7 @@ theorem theorem_6_3 {p : ℕ} [hp : Fact p.Prime] (cd : ControlData p) (Γ : Tai
     have hdvd := Subgroup.card_dvd_of_surjective (Γ.surjective i)
     rw [cd.card_Cp, hn] at hdvd
     obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := Nat.exists_eq_add_one.mpr <| Nat.pos_of_ne_zero fun h0 ↦
-      hp.out.one_lt.ne' (Nat.dvd_one.mp (by simpa [h0] using hdvd))
+      hp.out.one_lt.ne' (Nat.dvd_one.mp (by simpa only [Nat.dvd_one, h0, pow_zero] using hdvd))
     exact ⟨k, by rw [← Nat.card_eq_fintype_card, hn]⟩
   choose k hk using hcard
   have hgen (i : ℕ) : ∃ g : Γ.G i, Γ.π i g ≠ 1 := by

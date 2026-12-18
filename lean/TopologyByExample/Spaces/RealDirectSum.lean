@@ -237,7 +237,7 @@ lemma isOpen_openBox (x₀ : RealDirectSum) (ε : ℕ → ℝ) : IsOpen (openBox
         simpa only [gt_iff_lt, embedN_apply, hnot, ↓reduceDIte, zero_sub, abs_neg] using this
     · rintro ⟨h1, h2⟩ k
       by_cases hk : k < n
-      · simpa [embedN_apply, hk] using h1 ⟨k, hk⟩
+      · simpa only [embedN_apply, hk, ↓reduceDIte] using h1 ⟨k, hk⟩
       · have := h2 k (by omega)
         simpa only [embedN_apply, hk, ↓reduceDIte, zero_sub, abs_neg, gt_iff_lt] using this
   rw [heq]
@@ -513,7 +513,7 @@ theorem continuous_smul : Continuous (fun p : ℝ × RealDirectSum ↦ p.1 • p
     calc |t| * |x k - x₀ k|
         ≤ (|t₀| + 2) * |x k - x₀ k| := mul_le_mul_of_nonneg_right ht_abs.le (abs_nonneg _)
       _ < (|t₀| + 2) * η k := mul_lt_mul_of_pos_left hxk hpos
-      _ = ε k / 2 := by dsimp [η]; field_simp
+      _ = ε k / 2 := by dsimp only [η]; field_simp
   have hterm2 : |t - t₀| * |x₀ k| < ε k / 2 := by
     by_cases hk : k < M
     · calc |t - t₀| * |x₀ k| ≤ δ * |x₀ k| := mul_le_mul_of_nonneg_right ht.le (abs_nonneg _)
@@ -578,7 +578,7 @@ theorem admitsTopologicalGroupStructure : AdmitsTopologicalGroupStructure RealDi
 
 /-- `RealDirectSum` is homogeneous (translations are autohomeomorphisms). -/
 theorem homogeneousSpace : HomogeneousSpace RealDirectSum :=
-  ⟨fun x y ↦ ⟨Homeomorph.addRight (y - x), by simp⟩⟩
+  ⟨fun x y ↦ ⟨Homeomorph.addRight (y - x), by simp only [Homeomorph.coe_addRight, add_sub_cancel]⟩⟩
 
 /-- `RealDirectSum` is separable: finitely supported rational sequences are countable and dense. -/
 theorem separableSpace : SeparableSpace RealDirectSum := by
@@ -1042,9 +1042,9 @@ private lemma exists_homeo_zero_to_of_mem_openBox {ε : ℕ → ℝ} (hεpos : �
   classical
   have ha_lt : ∀ k, |a k| < ε k := fun k ↦ by simpa only [zero_apply, sub_zero] using ha k
   let r : ℕ → ℝ := fun k ↦ (|a k| + ε k) / 2
-  have hrpos : ∀ k, 0 < r k := fun k ↦ by dsimp [r]; linarith [abs_nonneg (a k), hεpos k]
-  have hrlt : ∀ k, r k < ε k := fun k ↦ by dsimp [r]; linarith [ha_lt k]
-  have har : ∀ k, |a k| ≤ r k := fun k ↦ by dsimp [r]; linarith [ha_lt k]
+  have hrpos : ∀ k, 0 < r k := fun k ↦ by dsimp only [r]; linarith [abs_nonneg (a k), hεpos k]
+  have hrlt : ∀ k, r k < ε k := fun k ↦ by dsimp only [r]; linarith [ha_lt k]
+  have har : ∀ k, |a k| ≤ r k := fun k ↦ by dsimp only [r]; linarith [ha_lt k]
   let N : ℕ := (a : ℕ →₀ ℝ).support.sup id + 1
   have haN : ∀ k, N ≤ k → a k = 0 := fun k hk ↦ by
     by_contra hne
@@ -1106,8 +1106,8 @@ theorem stronglyLocallyHomogeneousSpace : StronglyLocallyHomogeneousSpace RealDi
   obtain ⟨ε, hεpos, hbox⟩ := exists_openBox_subset hW₀o h0W₀
   let U : Set RealDirectSum := (fun z ↦ z - x₀) ⁻¹' openBox 0 ε
   refine ⟨U, (isOpen_openBox 0 ε).preimage (continuous_id.sub continuous_const),
-    by simpa [U] using mem_openBox_self 0 hεpos,
-    fun z hz ↦ by simpa [W₀] using hbox hz,
+    by simpa only [mem_preimage, sub_self, U] using mem_openBox_self 0 hεpos,
+    fun z hz ↦ by simpa only [mem_preimage, sub_add_cancel, W₀] using hbox hz,
     fun a haU b hbU ↦ ?_⟩
   obtain ⟨ha, ha0, hafix⟩ := exists_homeo_zero_to_of_mem_openBox hεpos haU
   obtain ⟨hb, hb0, hbfix⟩ := exists_homeo_zero_to_of_mem_openBox hεpos hbU
@@ -1206,7 +1206,7 @@ private lemma cubicalToPt_apply (d : ℕ) (c : CubicalCell d) (v : Fin d → ℝ
     rw [hsum0, add_zero]; rfl
   | inr z =>
     have hmem : k ∈ activeDims c.val :=
-      (mem_activeDims_iff c.val k).mpr (by simp [hck, CellCode.isOpenCell])
+      (mem_activeDims_iff c.val k).mpr (by simp only [CellCode.isOpenCell, hck])
     simp only [hmem, ↓reduceDIte]
     rw [Finset.sum_eq_single (e.symm ⟨k, hmem⟩)]
     · have heq : ((activeDims c.val).orderIsoOfFin c.property (e.symm ⟨k, hmem⟩)).val = k :=
@@ -1248,7 +1248,7 @@ private def cubicalMapCell (d : ℕ) (c : CubicalCell d) :
     | inl z => rfl
     | inr z =>
       have hmem : k ∈ activeDims c.val :=
-        (mem_activeDims_iff c.val k).mpr (by simp [hck, CellCode.isOpenCell])
+        (mem_activeDims_iff c.val k).mpr (by simp only [CellCode.isOpenCell, hck])
       simp only [hmem, ↓reduceDIte]
       have hvi : |v (((activeDims c.val).orderIsoOfFin c.property).symm ⟨k, hmem⟩)| < 1 := by
         have := (Metric.mem_ball.mp hv)
@@ -1294,13 +1294,13 @@ private def cubicalMapCell (d : ℕ) (c : CubicalCell d) :
     | inl z => rw [hck] at hxk; exact hxk.symm
     | inr z =>
       have hkmem : k ∈ activeDims c.val :=
-        (mem_activeDims_iff c.val k).mpr (by simp [hck, CellCode.isOpenCell])
+        (mem_activeDims_iff c.val k).mpr (by simp only [CellCode.isOpenCell, hck])
       simp only [hkmem, ↓reduceDIte]
       let e := (activeDims c.val).orderIsoOfFin c.property
       have heq : (e (e.symm ⟨k, hkmem⟩)).val = k := congrArg Subtype.val (e.apply_symm_apply _)
       change (z : ℝ) + ((2 * (x (e (e.symm ⟨k, hkmem⟩)).val -
           ((c.val (e (e.symm ⟨k, hkmem⟩)).val).baseInt : ℝ)) - 1) + 1) / 2 = x k
-      rw [heq, hck]; dsimp [CellCode.baseInt]; ring
+      rw [heq, hck]; dsimp only [CellCode.baseInt]; ring
 
 private lemma cubicalClosed_eq (d : ℕ) (c : CubicalCell d) :
     cubicalMapCell d c '' Metric.closedBall 0 1 =
@@ -1318,7 +1318,7 @@ private lemma cubicalClosed_eq (d : ℕ) (c : CubicalCell d) :
     | inl z => rfl
     | inr z =>
       have hmem : k ∈ activeDims c.val :=
-        (mem_activeDims_iff c.val k).mpr (by simp [hck, CellCode.isOpenCell])
+        (mem_activeDims_iff c.val k).mpr (by simp only [CellCode.isOpenCell, hck])
       simp only [hmem, ↓reduceDIte]
       have hvi : |v (((activeDims c.val).orderIsoOfFin c.property).symm ⟨k, hmem⟩)| ≤ 1 := by
         have := Metric.mem_closedBall.mp hv
@@ -1350,13 +1350,13 @@ private lemma cubicalClosed_eq (d : ℕ) (c : CubicalCell d) :
       | inl z => rw [hck] at hxk; exact hxk.symm
       | inr z =>
         have hkmem : k ∈ activeDims c.val :=
-          (mem_activeDims_iff c.val k).mpr (by simp [hck, CellCode.isOpenCell])
+          (mem_activeDims_iff c.val k).mpr (by simp only [CellCode.isOpenCell, hck])
         simp only [hkmem, ↓reduceDIte]
         let e := (activeDims c.val).orderIsoOfFin c.property
         have heq : (e (e.symm ⟨k, hkmem⟩)).val = k := congrArg Subtype.val (e.apply_symm_apply _)
         change (z : ℝ) + ((2 * (x (e (e.symm ⟨k, hkmem⟩)).val -
             ((c.val (e (e.symm ⟨k, hkmem⟩)).val).baseInt : ℝ)) - 1) + 1) / 2 = x k
-        rw [heq, hck]; dsimp [CellCode.baseInt]; ring
+        rw [heq, hck]; dsimp only [CellCode.baseInt]; ring
 
 open Classical in
 private def cubicalCodeOf (x : RealDirectSum) : ℕ →₀ CellCode :=
@@ -1365,7 +1365,7 @@ private def cubicalCodeOf (x : RealDirectSum) : ℕ →₀ CellCode :=
     (fun k hk ↦ by
       by_contra hnot
       have hx0 : x k = 0 := not_not.mp (mt mem_supp_iff.mpr hnot)
-      have hex : ∃ z : ℤ, x k = z := ⟨0, by simp [hx0]⟩
+      have hex : ∃ z : ℤ, x k = z := ⟨0, by simp only [hx0, Int.cast_zero]⟩
       have hch : hex.choose = 0 := by exact_mod_cast hex.choose_spec.symm.trans hx0
       apply hk
       simp only [hex, ↓reduceDIte, hch]
@@ -1437,7 +1437,7 @@ private lemma cubical_mapsTo (d : ℕ) (c : CubicalCell d) :
         by_contra hnot
         have h0 : c.val k = 0 := Finsupp.notMem_support_iff.mp hnot
         have hnotA : k ∉ activeDims c.val := fun ha ↦ hnot (Finset.mem_filter.mp ha).1
-        exact hk (by simp [hnotA, h0]))
+        exact hk (by simp only [hnotA, ↓reduceDIte, h0]))
   let J (m : ℕ) : Finset (CubicalCell m) :=
     Finset.univ.biUnion fun f : activeDims c.val → Fin 3 ↦
       if hm : (activeDims (faceCode f)).card = m then {⟨faceCode f, hm⟩} else ∅
@@ -1557,7 +1557,7 @@ private lemma cubical_mapsTo (d : ℕ) (c : CubicalCell d) :
     cases hck : c.val k with
     | inl z => rfl
     | inr z =>
-      exact (hk ((mem_activeDims_iff c.val k).mpr (by simp [hck, CellCode.isOpenCell]))).elim
+      exact (hk ((mem_activeDims_iff c.val k).mpr (by simp only [CellCode.isOpenCell, hck]))).elim
 
 private lemma cubical_closed (A : Set RealDirectSum)
     (hA : ∀ n (j : CubicalCell n), IsClosed (A ∩ cubicalMapCell n j '' Metric.closedBall 0 1)) :
@@ -1582,7 +1582,7 @@ private lemma cubical_closed (A : Set RealDirectSum)
       (fun k ↦ if hk : k < n then Sum.inr (z ⟨k, hk⟩) else Sum.inl 0)
       (fun k hk ↦ Finset.mem_range.mpr (by
         by_contra hge
-        exact hk (by simp [hge]; rfl)))
+        exact hk (by simp only [hge, ↓reduceDIte]; rfl)))
   have hcube_active : ∀ z : Fin n → ℤ, (activeDims (cubeCode z)).card = n := fun z ↦ by
     have heq : activeDims (cubeCode z) = Finset.range n := by
       ext k

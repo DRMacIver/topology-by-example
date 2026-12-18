@@ -577,7 +577,7 @@ theorem not_gruenhageFirstCountableBasis_of_diamond (h : OrdinalCombinatorics.Di
     have hS₁u : ¬ S₁.Countable := fun hc => hL <| by
       have hsub : T ∩ Iio (q : ℝ) ⊆ (fun x : S => (e x).val) '' (Subtype.val ⁻¹' S₁) := by
         rintro y ⟨hyT, hyq⟩
-        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp⟩
+        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp only [Homeomorph.apply_symm_apply]⟩
         refine ⟨e.symm ⟨y, hyT⟩, ?_, rfl⟩
         change (e (e.symm ⟨y, hyT⟩)).val < (q : ℝ)
         simpa only [Homeomorph.apply_symm_apply, mem_Iio] using hyq
@@ -585,7 +585,7 @@ theorem not_gruenhageFirstCountableBasis_of_diamond (h : OrdinalCombinatorics.Di
     have hS₂u : ¬ S₂.Countable := fun hc => hR <| by
       have hsub : T ∩ Ioi (q : ℝ) ⊆ (fun x : S => (e x).val) '' (Subtype.val ⁻¹' S₂) := by
         rintro y ⟨hyT, hyq⟩
-        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp⟩
+        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp only [Homeomorph.apply_symm_apply]⟩
         refine ⟨e.symm ⟨y, hyT⟩, ?_, rfl⟩
         change (q : ℝ) < (e (e.symm ⟨y, hyT⟩)).val
         simpa only [Homeomorph.apply_symm_apply, mem_Ioi] using hyq
@@ -621,7 +621,7 @@ theorem not_gruenhageFirstCountableBasis_of_diamond (h : OrdinalCombinatorics.Di
       have hsub : Treal ∩ Ioi (q : ℝ) ⊆
           (fun x : S => SorgenfreyLine.toReal (e x).val) '' (Subtype.val ⁻¹' S₁) := by
         rintro _ ⟨⟨y, hyT, rfl⟩, hyq⟩
-        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp⟩
+        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp only [Homeomorph.apply_symm_apply]⟩
         refine ⟨e.symm ⟨y, hyT⟩, ?_, rfl⟩
         change qS ≤ (e (e.symm ⟨y, hyT⟩)).val
         rw [e.apply_symm_apply, ← SorgenfreyLine.toReal_le_toReal]
@@ -631,7 +631,7 @@ theorem not_gruenhageFirstCountableBasis_of_diamond (h : OrdinalCombinatorics.Di
       have hsub : Treal ∩ Iio (q : ℝ) ⊆
           (fun x : S => SorgenfreyLine.toReal (e x).val) '' (Subtype.val ⁻¹' S₂) := by
         rintro _ ⟨⟨y, hyT, rfl⟩, hyq⟩
-        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp⟩
+        refine ⟨e.symm ⟨y, hyT⟩, ?_, by simp only [Homeomorph.apply_symm_apply]⟩
         refine ⟨e.symm ⟨y, hyT⟩, ?_, rfl⟩
         change (e (e.symm ⟨y, hyT⟩)).val < qS
         rw [e.apply_symm_apply, ← SorgenfreyLine.toReal_lt_toReal]
@@ -1198,7 +1198,7 @@ private theorem dense_compl_singleton (g : Baire) : Dense ({g}ᶜ : Set Baire) :
   intro W hW ⟨f, hf⟩
   obtain ⟨m, hm⟩ := exists_cyl_subset hW hf
   let h : Baire := fun i => if i < m then f i else g i + 1
-  refine ⟨h, hm fun i hi => by simp [h, hi], ?_⟩
+  refine ⟨h, hm fun i hi => by simp only [hi, ↓reduceIte, h], ?_⟩
   intro heq
   have := congrFun heq m
   simp only [lt_self_iff_false, ↓reduceIte, Nat.add_eq_left, one_ne_zero, h] at this
@@ -1318,7 +1318,7 @@ private theorem exists_concentrated_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁
   have hOpenQ_le : #OpenQ ≤ #Omega1 := by
     have h1 : #OpenQ ≤ #{U : Set Cantor // IsOpen U} :=
       Cardinal.mk_le_of_injective (f := fun U : OpenQ => (⟨U.val, U.property.1⟩ : {U // IsOpen U}))
-        (fun U₁ U₂ h => Subtype.ext (by simpa using h))
+        (fun U₁ U₂ h => Subtype.ext (by simpa only [Subtype.mk.injEq] using h))
     exact h1.trans (mk_opens_cantor_le_continuum.trans (by rw [hCH, mk_Omega1]))
   obtain ⟨ιinj⟩ : Nonempty (OpenQ ↪ Omega1) := by rwa [← Cardinal.le_def]
   let enumU : Omega1 → OpenQ := Function.invFun ιinj
@@ -1506,11 +1506,11 @@ private theorem not_lindelof_prod_baire (f : Omega1 → Baire) :
       rintro ⟨x', y'⟩ ⟨h1, h2⟩ ⟨α, heq⟩
       have h1' : encode (f α) ∈ U := by
         have := congrArg Prod.fst heq
-        dsimp at this
+        dsimp only at this
         simpa only [← this, mem_preimage, toCantor] using h1
       have h2' : encode (f α) ∈ V := by
         have := congrArg Prod.snd heq
-        dsimp at this
+        dsimp only at this
         simpa only [← this, mem_preimage] using h2
       exact disjoint_left.mp hdisj h1' h2'
     · have hne : y ≠ f α := fun heq => hxy ⟨α, Prod.ext rfl heq.symm⟩
@@ -1690,7 +1690,7 @@ private theorem exists_infinite_subset_ad (ℬ : Set (Set ℕ)) (hℬ : ℬ.Coun
         cases n with
         | zero => omega
         | succ m =>
-          exact (hxstep m).2.2 i hlt (by simpa [hi] using hnb)
+          exact (hxstep m).2.2 i hlt (by simpa only [hi] using hnb)
       exact ((finite_Iic i).image x).subset hsub
   · have hℬempty : ℬ = ∅ := not_nonempty_iff_eq_empty.mp hne
     have hXinf : X.Infinite := by
@@ -1721,7 +1721,7 @@ theorem completely_separable_mad_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
     have hsub : {a : Set ℕ | ∃ β : Omega1, ∃ h : β < α, prev β h = some a} ⊆
         (fun x : Set.Iio α => (prev x.val x.property).getD ∅) '' univ := by
       rintro a ⟨β, hβα, hprev⟩
-      exact ⟨⟨β, hβα⟩, trivial, by simp [hprev]⟩
+      exact ⟨⟨β, hβα⟩, trivial, by simp only [hprev, Option.getD_some]⟩
     exact (countable_univ.image _).mono hsub
   let step : ∀ α : Omega1, (∀ β : Omega1, β < α → Option (Set ℕ)) → Option (Set ℕ) :=
     fun α prev =>
@@ -1969,7 +1969,7 @@ theorem exists_enum (α : OmegaOne) : ∃ s : ℕ → Option OmegaOne,
     exact hη'
   · intro η hη
     obtain ⟨k, hk⟩ := hu (some ⟨η, hη⟩)
-    exact ⟨k, by simp [hk]⟩
+    exact ⟨k, by simp only [hk, Option.map_some]⟩
 
 /-- An enumeration of `Iio α` (with `none` allowed). -/
 noncomputable def enum (α : OmegaOne) : ℕ → Option OmegaOne := Classical.choose (exists_enum α)
@@ -2010,7 +2010,7 @@ theorem gset_inter_finite (a : OmegaOne → Set ℕ) {α η : OmegaOne} (h : η 
   obtain ⟨k, hk⟩ := exists_enum_eq h
   refine (finite_Iio (g k)).subset ?_
   rintro x ⟨hx, hxη⟩
-  exact hx k (by simp [cset, hk, hxη])
+  exact hx k (by simp only [cset, hk, Option.elim_some, hxη])
 
 /-! ### The invariant and the successor step -/
 
@@ -2070,7 +2070,7 @@ theorem exists_step_core (b : OmegaOne → Set ℕ) (ξ : OmegaOne) (hb : Inv dd
   have Ex_cover : ∀ F : Finset OmegaOne, (∀ η ∈ F, η < ξ) → ∃ m, F ⊆ Ex m := by
     intro F hF
     induction F using Finset.induction_on with
-    | empty => exact ⟨0, by simp⟩
+    | empty => exact ⟨0, by simp only [Finset.empty_subset]⟩
     | insert η F hηF ih =>
       obtain ⟨m, hm⟩ := ih fun x hx => hF x (Finset.mem_insert_of_mem hx)
       obtain ⟨k, hk⟩ := exists_enum_eq (hF η (Finset.mem_insert_self _ _))
@@ -2158,7 +2158,7 @@ theorem exists_step_core (b : OmegaOne → Set ℕ) (ξ : OmegaOne) (hb : Inv dd
   have hSad : ∀ η < ξ, (S ∩ b η).Finite := by
     intro η hη
     by_cases hρη : ρ ≤ η
-    · obtain ⟨N, hN⟩ := Ex_cover {η} (by simpa using hη)
+    · obtain ⟨N, hN⟩ := Ex_cover {η} (by simpa only [Finset.mem_singleton, forall_eq] using hη)
       refine ((Finset.range N).finite_toSet.biUnion
         fun n _ => block_finite (dd ρ) (j n)).subset ?_
       rintro x ⟨hxS, hxη⟩
@@ -2467,7 +2467,7 @@ private theorem realize (e : ι ↪ Set ℕ) (s : Finset ι) (p : ι → Prop) (
     have hkt : k j i ∈ t := Finset.mem_image.mpr ⟨(j, i), Finset.mem_product.mpr ⟨hjs, hi⟩, rfl⟩
     have hji := hk j i (by
       have := Finset.ext_iff.mp he (k j i)
-      simpa [f, trace, hkt] using this)
+      simpa only [trace, Finset.mem_filter, hkt, true_and, f] using this)
     exact hji ▸ hp
   · exact fun hp ↦ Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨hi, hp⟩, rfl⟩
 
@@ -3085,7 +3085,7 @@ def Presents [TopologicalSpace G] (l : G ≃ X) (U R : ZFSet.{0}) : Prop :=
   ∀ A : Set G, IsOpen A ↔ ∀ x ∈ A, ∃ a ∈ U, patch l R a x ⊆ A
 
 theorem label_surj (l : G ≃ X) {z : ZFSet.{0}} (hz : z ∈ X) :
-    ∃ x, (l x).val = z := ⟨l.symm ⟨z, hz⟩, by simp⟩
+    ∃ x, (l x).val = z := ⟨l.symm ⟨z, hz⟩, by simp only [Equiv.apply_symm_apply]⟩
 
 theorem label_inj (l : G ≃ X) {x y : G} (h : (l x).val = (l y).val) : x = y :=
   l.injective (Subtype.ext h)
@@ -3284,7 +3284,7 @@ private theorem near_gt (s : System) (h : η < δ) : Near s δ (fun ξ ↦ η < 
 private theorem near_avoid (s : System) (h : η ≠ δ) : Near s δ (fun ξ ↦ ξ ∉ s.A η) := by
   rcases lt_or_gt_of_ne h with h | h
   · exact (near_gt s h).mono fun _ hx ha ↦ hx.asymm (s.below η ha)
-  · exact fun hd ↦ ⟨⊥, hd, {η}, by simpa using h,
+  · exact fun hd ↦ ⟨⊥, hd, {η}, by simpa only [Finset.mem_singleton, forall_eq] using h,
       fun _ _ _ hF ↦ hF η (Finset.mem_singleton_self _)⟩
 
 private theorem near_avoid_finite {T : Set Ω} (ht : T.Finite) (hd : δ ∉ T) (s : System) :
@@ -3463,7 +3463,7 @@ private theorem mk_point_le (s : System) : #(Point s) ≤ 𝔠 := by
   calc
     _ ≤ #(Ω × ℕ) := mk_le_of_injective (f := fun p ↦ (p.o, p.n)) (by
       rintro ⟨_, _⟩ ⟨_, _⟩ h
-      simpa using h)
+      simpa only [Point.mk.injEq, Prod.mk.injEq] using h)
     _ ≤ 𝔠 := by
       rw [mk_prod, lift_id, lift_id, mk_omega, mk_nat]
       exact (mul_le_mul' aleph_one_le_continuum aleph0_le_continuum).trans_eq continuum_mul_self

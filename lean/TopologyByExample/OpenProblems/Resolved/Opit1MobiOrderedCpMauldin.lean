@@ -1000,7 +1000,7 @@ theorem topTightness_eq_one [T1Space X] [Finite X] [Nonempty X] : topTightness X
 
 /-- An empty space has tightness `0`. -/
 theorem topTightness_eq_zero [IsEmpty X] : topTightness X = 0 :=
-  le_antisymm (topTightness_le_iff.2 fun _ x => isEmptyElim x) (by simp)
+  le_antisymm (topTightness_le_iff.2 fun _ x => isEmptyElim x) (by simp only [zero_le])
 
 /-- If `X` is empty and `C_p(X) ≃ₜ C_p(Y)`, then `Y` is empty. -/
 theorem isEmpty_of_homeomorph [IsEmpty X] (h : CpSpace X ≃ₜ CpSpace Y) : IsEmpty Y := by
@@ -1227,7 +1227,7 @@ noncomputable def restrictC0 {X : Type*} [TopologicalSpace X] (x₀ : X) (s : �
     (hlim : Tendsto s cofinite (𝓝 x₀)) (f : CpSpace X) : C0 :=
   ⟨fun p => f.val (s p) - f.val x₀, by
     have := ((f.property.tendsto x₀).comp hlim).sub_const (f.val x₀)
-    simpa [c0Set] using this⟩
+    simpa only [c0Set, mem_ofPred_eq, comp_apply, sub_self] using this⟩
 
 /-- The normalised restriction map `restrictC0` is continuous. -/
 theorem continuous_restrictC0 {X : Type*} [TopologicalSpace X] (x₀ : X) (s : ℕ × ℕ → X)

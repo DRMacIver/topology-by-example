@@ -72,7 +72,7 @@ private theorem approx : carrier ⊆ closure parents := by
     (mem_image_of_mem _ (denseRange_denseSeq _ z)))
   rintro _ ⟨_, ⟨n, rfl⟩, rfl⟩
   obtain ⟨⟨a, l⟩, rfl⟩ := hw
-  exact ⟨(a, l ++ [n]), by simp [List.foldl_append]⟩
+  exact ⟨(a, l ++ [n]), by simp only [List.foldl_append, List.foldl_cons, List.foldl_nil]⟩
 
 private instance : T1Space T := SeqBridgeTree.t1Space
 
@@ -234,10 +234,10 @@ private theorem high (U : Set T) (ho : IsOpen U) (x : T) (hx : x ∈ carrier) (h
     obtain ⟨y, hy, hc, hn⟩ := ih
     have hl : IsOpen {w : T | n ≤ depth w} := by
       cases n with
-      | zero => simp
+      | zero => simp only [zero_le, ofPred_true, isOpen_univ]
       | succ m =>
         convert (closedDepth m).isOpen_compl using 1
-        ext; simp
+        ext; simp only [Order.add_one_le_iff, mem_ofPred_eq, mem_compl_iff, not_le]
     obtain ⟨z, ⟨hz, hm⟩, hp⟩ := mem_closure_iff.mp (approx hc) _ (ho.inter hl) ⟨hy, hn⟩
     obtain ⟨r, hr, _⟩ := exists_child_in_open_sdiff ho hz isClosed_empty (notMem_empty neg)
     exact ⟨child z r, hr, copy_ord z r ▸ included hp r.val, Nat.succ_le_succ hm⟩
@@ -304,7 +304,7 @@ private theorem approx : forest ⊆ closure parents := by
     (mem_image_of_mem _ (denseRange_denseSeq _ z)))
   rintro _ ⟨_, ⟨n, rfl⟩, rfl⟩
   obtain ⟨⟨a, l⟩, rfl⟩ := hw
-  exact ⟨(a, l ++ [n]), by simp [List.foldl_append]⟩
+  exact ⟨(a, l ++ [n]), by simp only [List.foldl_append, List.foldl_cons, List.foldl_nil]⟩
 
 private instance : T1Space T := SeqBridgeTree.t1Space
 
@@ -463,7 +463,7 @@ instance : BiconnectedSpace Space := by
   have hf : Continuous f := continuous_subtypeVal.subtype_mk _
   rcases isClopen_iff.mp (hV.preimage hf) with he | he
   · exact (show ⟨x.val, px⟩ ∉ f ⁻¹' V by rw [he]; simp) hx
-  · exact hy (show ⟨y.val, py⟩ ∈ f ⁻¹' V by rw [he]; simp)
+  · exact hy (show ⟨y.val, py⟩ ∈ f ⁻¹' V by rw [he]; simp only [mem_univ])
 
 theorem not_hasDispersionPoint : ¬ HasDispersionPoint Space := by
   intro h
@@ -748,7 +748,7 @@ theorem second {X : Type*} [TopologicalSpace X] [T1Space C] [PreconnectedSpace C
       (singleton_nonempty y).ne_empty
     exact nontrivial_univ.not_subset_singleton (subset_of_eq hu.symm)
   intro ha
-  exact hm (by simpa using hn.isMeagre.union ha)
+  exact hm (by simpa only [sup_compl_eq_top, top_eq_univ] using hn.isMeagre.union ha)
 
 theorem lindelof_of_prod {X : Type*} [TopologicalSpace X] [Nonempty X]
     [LindelofSpace (C × X)] : LindelofSpace (PortProduct.Space (ports C) X) := by
@@ -1064,7 +1064,7 @@ private theorem isOpen_singleton_inl_unit (X : Type*) [TopologicalSpace X] :
   rw [isOpen_sum_iff]
   refine ⟨isOpen_discrete _, ?_⟩
   convert isOpen_empty
-  ext x; simp
+  ext x; simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
 
 private theorem seqDiscrete_unitSum {X : Type*} [TopologicalSpace X]
     [SequentiallyDiscreteSpace X] : SequentiallyDiscreteSpace (Unit ⊕ X) := by
@@ -1122,7 +1122,7 @@ private theorem ccc_unitSum {X : Type*} [TopologicalSpace X]
     intro a ha b hb heq
     ext z
     cases z with
-    | inl u => cases u; simp [ha.2, hb.2]
+    | inl u => cases u; simp only [ha.2, hb.2]
     | inr x => exact Set.ext_iff.mp heq x
   have hS₁_cnt : S₁.Countable := by
     have : Countable T := hT_cnt.to_subtype

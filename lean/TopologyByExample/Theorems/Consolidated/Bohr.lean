@@ -804,7 +804,7 @@ private theorem preserve (u : Stage k) {q : ℤ} (hq : 0 < q) (ho : Odd q)
     (u.extend q hq c).separates s := by
   intro x
   rcases hs x with ⟨h,e⟩ | ⟨h,e⟩
-  · exact Or.inl ⟨larger u.pos h, by simpa [extend,h] using e⟩
+  · exact Or.inl ⟨larger u.pos h, by simpa only [extend, h, ne_eq, add_left_inj] using e⟩
   right
   refine ⟨larger u.pos ?_, ?_⟩
   · obtain ⟨t,ht⟩ := ho
@@ -945,7 +945,7 @@ private theorem red_lift (x : Tor d) : ∃ v : Vec d, red v = x ∧ ‖v‖ ≤ 
     change (t : UnitAddCircle) = x i at ht
     refine ⟨t - round t, ?_, by rw [← ht, UnitAddCircle.norm_eq]⟩
     have hz : ((round t : ℝ) : UnitAddCircle) = 0 :=
-      (AddCircle.coe_eq_zero_iff _).mpr ⟨round t, by simp⟩
+      (AddCircle.coe_eq_zero_iff _).mpr ⟨round t, by simp only [zsmul_eq_mul, mul_one]⟩
     rw [AddCircle.coe_sub, hz, sub_zero, ht]
   choose v hv1 hv2 using hv
   exact ⟨v, funext hv1, (pi_norm_le_iff_of_nonneg (norm_nonneg x)).mpr fun i => by
@@ -1275,7 +1275,7 @@ private theorem good_union [DecidableEq X] {U V : Finset X} {r : ℕ}
   intro x y hx hy he
   have hxy : Adj R x y := Or.inr (Or.inl he)
   by_cases hux : Near R r U x <;> by_cases huy : Near R r U y
-  · simpa [hux, huy] using hf x y hux huy he
+  · simpa only [huy, ↓reduceIte, hux] using hf x y hux huy he
   · exact (sep hux ((split y hy).resolve_left huy) hxy).elim
   · exact (sep huy ((split x hx).resolve_left hux) hxy.symm).elim
   · simpa [hux, huy] using hg x y ((split x hx).resolve_left hux)
@@ -1358,9 +1358,9 @@ private theorem cover (R : X → X → Prop) (n k r : ℕ)
       | succ i => simpa only [Fin.cons_succ] using hc i
     intro x hx
     by_cases h : x ∈ V
-    · exact ⟨0, by simpa⟩
+    · exact ⟨0, by simpa only [Fin.cons_zero]⟩
     obtain ⟨i, hi⟩ := hh _ (Finset.mem_sdiff.mpr ⟨hx, h⟩)
-    exact ⟨i.succ, by simpa using hi⟩
+    exact ⟨i.succ, by simpa only [Fin.cons_succ] using hi⟩
 
 private theorem weight (R : X → X → Prop) (r : ℕ) (hr : 0 < r) (U : Finset X) :
     ∃ w : X → ℝ, (∀ x, w x ∈ Icc (0 : ℝ) 1) ∧ (∀ x ∈ U, w x = 1) ∧
@@ -1702,10 +1702,10 @@ public theorem waves_flip {M L : ℕ} (hM : 0 < M) (x y : Fin M → UnitAddCircl
   let g (i : Fin M) : ℝ := if i ∈ F then 2 else 0
   have hle (i : Fin M) (_ : i ∈ univ) : |f i| ≤ g i + 1/(M:ℝ) := by
     by_cases hi : i ∈ F
-    · rw [show g i = 2 by simp [g,hi]]
+    · rw [show g i = 2 by simp only [hi, ↓reduceIte, g]]
       refine (abs_add_le _ _).trans ?_
       linarith [wave_lim (x i) (c i),wave_lim (y i) (c i), show 0 < 1/(M:ℝ) by positivity]
-    rw [show g i = 0 by simp [g,hi],zero_add]
+    rw [show g i = 0 by simp only [hi, ↓reduceIte, g],zero_add]
     exact (wave_flip _ _ _).trans (hxy i hi)
   unfold waves
   rw [← sum_add_distrib]
@@ -1820,7 +1820,7 @@ private theorem detour (hs : ∀ x y, R x y → R y x)
     refine ⟨b, mem_filter.mpr ⟨mem_univ _,Or.inr he⟩, mem_image.mpr ⟨insert b {a},?_,rfl⟩⟩
     rw [walks]
     exact mem_biUnion.mpr ⟨a,mem_filter.mpr ⟨mem_univ _,Or.inr (hs _ _ he)⟩,
-      mem_image.mpr ⟨{a},by simp [walks],rfl⟩⟩
+      mem_image.mpr ⟨{a},by simp only [walks, mem_singleton],rfl⟩⟩
   | succ m ih =>
     have hx : x ∈ s := by
       rw [walks] at hw
@@ -1879,7 +1879,7 @@ public theorem connected_sets {X : Type} [Fintype X] (R : X → X → Prop) {D T
         | succ j ih =>
           rw [walks]
           exact mem_biUnion.mpr ⟨a,mem_filter.mpr ⟨mem_univ _,Or.inl rfl⟩,
-            mem_image.mpr ⟨_,ih,by simp⟩⟩
+            mem_image.mpr ⟨_,ih,by simp only [mem_singleton, insert_eq_of_mem]⟩⟩
       exact loop _
     | succ j _ ih =>
       obtain ⟨s,hw,hc,ha,hh⟩ := ih (by omega)
@@ -2640,15 +2640,15 @@ private theorem letter_split (S : Finset G) (s : G) {x : Letter G}
   have h0 : (0 : Letter G) ∈ letters S := (mem_letters _ _).mpr (.inl rfl)
   rw [mem_letters] at hx
   rcases hx with rfl|⟨a,ha,rfl⟩|⟨a,ha,rfl⟩
-  · exact ⟨0,h0,0,by decide,by decide,by simp⟩
+  · exact ⟨0,h0,0,by decide,by decide,by simp only [zero_smul, add_zero]⟩
   · rcases mem_insert.mp ha with rfl|ha
-    · exact ⟨0,h0,1,by decide,by decide,by simp⟩
+    · exact ⟨0,h0,1,by decide,by decide,by simp only [one_smul, zero_add]⟩
     · exact ⟨_,(mem_letters _ _).mpr (.inr (.inl ⟨a,ha,rfl⟩)),0,
-        by decide,by decide,by simp⟩
+        by decide,by decide,by simp only [zero_smul, add_zero]⟩
   · rcases mem_insert.mp ha with rfl|ha
     · exact ⟨0,h0,-1,by decide,by decide,by simp⟩
     · exact ⟨_,(mem_letters _ _).mpr (.inr (.inr ⟨a,ha,rfl⟩)),0,
-        by decide,by decide,by simp⟩
+        by decide,by decide,by simp only [Prod.neg_mk, zero_smul, add_zero]⟩
 
 
 private theorem word_split (S : Finset G) (s : G) {x : Letter G} {g : ℕ}
@@ -2728,7 +2728,7 @@ private theorem labels {x y : G} (h : Reach (fun x y => y - x ∈ S) r x y) :
   induction r generalizing y with
   | zero =>
     have e : x = y := h
-    exact ⟨0,by simp [words,e]⟩
+    exact ⟨0,by simp only [words, e, sub_self, mem_singleton, Prod.mk_eq_zero, and_self]⟩
   | succ r ih =>
     obtain ⟨z,hz,hzy⟩ := h
     obtain ⟨t,ht⟩ := ih hz
@@ -2737,7 +2737,7 @@ private theorem labels {x y : G} (h : Reach (fun x y => y - x ∈ S) r x y) :
         ⟨_,ht,0,(mem_letters _ _).mpr (.inl rfl), (add_zero _).symm⟩⟩
     · refine ⟨t+1, (mem_words _ _ _).mpr
         ⟨_,ht,(y-z,1),(mem_letters _ _).mpr (.inr (.inl ⟨_,hy,rfl⟩)), ?_⟩⟩
-      exact Prod.ext (by simp) rfl
+      exact Prod.ext (by simp only [Prod.mk_add_mk, sub_add_sub_cancel']) rfl
     · refine ⟨t-1, (mem_words _ _ _).mpr
         ⟨_,ht,-(z-y,1),(mem_letters _ _).mpr (.inr (.inr ⟨_,hy,rfl⟩)), ?_⟩⟩
       exact Prod.ext (by simp) (sub_eq_add_neg _ _)

@@ -201,7 +201,7 @@ lemma δφ_eq : dualHom J N (sumInl (bD X Z)) ≫ (dualHom J N X.j ≫ P.φ ≫ 
 def δφ : Homotopy (dualHom J N (j X Z b) ≫ (P.sum Q b).φ ≫ j X Z b) 0 :=
   homotopyCongr (((X.δφ.compRight (sumInl (bD X Z))).compLeft (dualHom J N (sumInl (bD X Z)))).add
     ((Z.δφ.compRight (sumInr (bD X Z))).compLeft (dualHom J N (sumInr (bD X Z))))) δφ_eq
-    (by simp)
+    (by simp only [zero_comp, comp_zero, add_zero])
 
 lemma δφ_hom (r r' : ℤ) : (δφ X Z b).hom r r' =
     ((X.δφ.compRight (sumInl (bD X Z))).compLeft (dualHom J N (sumInl (bD X Z)))).hom r r' +
@@ -252,7 +252,7 @@ def splitTop : KarSplit Z.coneIdem (cS X Z b) X.coneIdem (i₀ X Z b) (q₀ X Z 
     (by simp only [q₀, coneMap_comp]; exact coneMap_ext' _ _ (by simp) (by simp))
     (by
       simp only [i₀, q₀, coneMap_comp, ← coneMap_add]
-      exact coneMap_ext' _ _ (by simp; abel) (by simp [pD]; abel))
+      exact coneMap_ext' _ _ (by simp only [assoc]; abel) (by simp only [assoc, pD]; abel))
 
 /-- The degreewise split sequence `0 ⟶ D_X ⟶ D ⟶ D_Z ⟶ 0`. -/
 def splitBot : KarSplit X.pD (pD X Z) Z.pD (sumInl (bD X Z)) (sumSnd (bD X Z)) :=

@@ -85,7 +85,7 @@ lemma of_eq (h : IsKarEquiv e e' f) (hf : f = f') : IsKarEquiv e e' f' := hf ▸
 lemma neg (h : IsKarEquiv e e' f) : IsKarEquiv e e' (-f) := by
   obtain ⟨g, hg, ⟨H₁⟩, ⟨H₂⟩⟩ := h
   exact ⟨-g, by simp [hg], ⟨homotopyCongr H₁ (by simp) rfl⟩,
-    ⟨homotopyCongr H₂ (by simp) rfl⟩⟩
+    ⟨homotopyCongr H₂ (by simp only [comp_neg, neg_comp, neg_neg]) rfl⟩⟩
 
 lemma comp {g : Y ⟶ Z} (hf : IsKarEquiv e e' f) (hg : IsKarEquiv e' e'' g) (he : e ≫ e = e)
     (he' : e' ≫ e' = e') (he'' : e'' ≫ e'' = e'') : IsKarEquiv e e'' (f ≫ g) := by
@@ -95,11 +95,11 @@ lemma comp {g : Y ⟶ Z} (hf : IsKarEquiv e e' f) (hg : IsKarEquiv e' e'' g) (he
   have h₂ : e' ≫ f' = f' := by rw [← hf', ← assoc, he']
   have h₃ : g' ≫ e' = g' := by rw [← hg']; simp only [assoc, he']
   have h₄ : e'' ≫ g' = g' := by rw [← hg', ← assoc, he'']
-  refine ⟨g' ≫ f', by simp [reassoc_of% h₄, h₁], ⟨?_⟩, ⟨?_⟩⟩
+  refine ⟨g' ≫ f', by simp only [assoc, h₁, reassoc_of% h₄], ⟨?_⟩, ⟨?_⟩⟩
   · exact (homotopyCongr ((Homotopy.refl g').comp (F₁.comp (Homotopy.refl g))) (by simp)
-      (by simp [reassoc_of% h₃])).trans G₁
+      (by simp only [reassoc_of% h₃])).trans G₁
   · exact (homotopyCongr ((Homotopy.refl f).comp (G₂.comp (Homotopy.refl f'))) (by simp)
-      (by simp [h₂])).trans F₂
+      (by simp only [h₂])).trans F₂
 
 /-- Transport along an isomorphism of the source. -/
 lemma conjIso (h : IsKarEquiv e e' f) {X' : ChainComplex V ℤ} (α : X ≅ X') :
@@ -294,7 +294,7 @@ variable {J} {j} {j' : B' ⟶ D'} {j'' : B'' ⟶ D''}
 def coneMap (m : B ⟶ B') (n : D ⟶ D') (h : m ≫ j' = j ≫ n) : cone j ⟶ cone j' :=
   desc j (n ≫ inr j')
     (homotopyCongr ((inrCompHomotopy j' down_exists_rel).compLeft m) (by rw [reassoc_of% h])
-      (by simp))
+      (by simp only [comp_zero]))
 
 section coneMap
 
@@ -358,7 +358,7 @@ variable (j j') in
 /-- For a chain map `t : D ⟶ B'`, `h(x, c) = (0, t x)` is a null-homotopy of
 `diag(j ≫ t, t ≫ j') : Cone(j) ⟶ Cone(j')`. -/
 def coneNullHomotopy (t : D ⟶ B') :
-    Homotopy (coneMap (j := j) (j' := j') (j ≫ t) (t ≫ j') (by simp)) 0 where
+    Homotopy (coneMap (j := j) (j' := j') (j ≫ t) (t ≫ j') (by simp only [assoc])) 0 where
   hom i i' :=
     if hi : (ComplexShape.down ℤ).Rel i' i then sndX j i ≫ t.f i ≫ inlX j' i i' hi else 0
   zero i i' hi := dite_eq_right hi

@@ -709,7 +709,7 @@ def finSupp : Submodule ℝ (ℕ → ℝ) where
         add_zero]
   smul_mem' := by
     rintro c f ⟨N, hN⟩
-    exact ⟨N, fun i hi ↦ by simp [hN i hi]⟩
+    exact ⟨N, fun i hi ↦ by simp only [Pi.smul_apply, hN i hi, smul_eq_mul, mul_zero]⟩
 
 /-- The `n`-th unit vector lies in `finSupp`. -/
 theorem single_mem (n : ℕ) : (Pi.single n 1 : ℕ → ℝ) ∈ finSupp :=
@@ -1114,7 +1114,7 @@ theorem existsStable [HereditarilyLindelofSpace X] (x : ℕ → X) :
   -- an infinite set below every member of `m`, with a strictly smaller cluster set
   have hD : ∃ D : Set ℕ, D.Infinite ∧ ∀ A ∈ m, AlmostSub D A ∧ clu x D ⊂ clu x A := by
     rcases eq_empty_or_nonempty m with hm0 | hmne
-    · exact ⟨univ, infinite_univ, fun A hA => by simp [hm0] at hA⟩
+    · exact ⟨univ, infinite_univ, fun A hA => by simp only [hm0, mem_empty_iff_false] at hA⟩
     have : Nonempty m := hmne.to_subtype
     obtain ⟨k, hk⟩ := eq_closed_inter_nat (fun A : m => clu x A) (fun A => isClosedClu x A)
     by_cases hmin : ∃ A0 ∈ m, clu x A0 ⊆ ⋂ A : m, clu x A
@@ -2417,7 +2417,7 @@ noncomputable def approx (IJ : Finset (List Bool) × Finset (ℕ → Bool)) : Sp
 theorem approxMemA (IJ : Finset (List Bool) × Finset (ℕ → Bool)) : approx IJ ∈ bigA := by
   refine (IJ.2.finite_toSet).subset fun s hs => ?_
   by_contra h
-  exact hs (indicator_of_mem (by simpa using h) _)
+  exact hs (indicator_of_mem (by simpa only [mem_compl_iff, SetLike.mem_coe] using h) _)
 
 /-- The approximants converge to `zero`. -/
 theorem tendstoApprox : Tendsto approx atTop (𝓝 zero) := by
@@ -4077,7 +4077,7 @@ theorem dense_farVectors : Dense farVectors := by
         simp only [h0, ite_false, ite_true, sub_zero]
         rw [abs_of_pos (by exact_mod_cast hb1)]
         exact hb2
-      · simpa [h0, hiN] using hr i
+      · simpa only [h0, ↓reduceIte, hiN] using hr i
     · simp only [hi, ite_false, hx0 i (by omega), sub_zero, abs_zero]
       exact hε i
   · rw [hd]
@@ -4268,7 +4268,7 @@ theorem arcFromPoint_injective (y : Y) : Injective (arcFromPoint y) := by
 theorem continuous_arcFromPoint (y : Y) : Continuous (arcFromPoint y) := by
   refine continuous_iff_continuousAt.2 fun t ↦ ?_
   by_cases ht : (t : ℝ) = 0
-  · exact continuousAt_of_eq_point (by simp [arcFromPoint, ht])
+  · exact continuousAt_of_eq_point (by simp only [arcFromPoint, ht, ↓reduceIte])
   · refine continuousAt_of_eventuallyEq (g := fun s : I ↦ (y.1, CofiniteTopology.of
       (CofiniteTopology.of.symm y.2 + 1 + (-1) * (s : ℝ))))
       (continuous_const.prodMk (continuous_affine _ _ (by norm_num))) ?_

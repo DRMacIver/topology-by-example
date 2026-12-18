@@ -139,7 +139,7 @@ private theorem cSet_step {A : Set BetaNatRemainder} (hA : IsNowhereDense A)
     intro F hfin
     obtain ⟨u, huS, huA⟩ := hSmeet
     have hcompl : (S \ ⋃ γ ∈ F, (prev γ.val γ.property).val)ᶜ ∈ u.val :=
-      u.property (by simpa [Filter.mem_cofinite] using hfin)
+      u.property (by simpa only [mem_cofinite, compl_compl] using hfin)
     have hunion : (⋃ γ ∈ F, (prev γ.val γ.property).val) ∈ u.val := by
       refine Filter.mem_of_superset (u.val.inter_mem huS hcompl) ?_
       intro n ⟨hnS, hnNot⟩
@@ -214,7 +214,7 @@ private theorem cSet_step {A : Set BetaNatRemainder} (hA : IsNowhereDense A)
   have hTu : T ∈ u.val := u.val.inter_mem huE huT₀
   have hTinf : T.Infinite := by
     intro hfin
-    have hcompl : Tᶜ ∈ u.val := u.property (by simpa [Filter.mem_cofinite] using hfin)
+    have hcompl : Tᶜ ∈ u.val := u.property (by simpa only [mem_cofinite, compl_compl] using hfin)
     have hint := u.val.inter_mem hTu hcompl
     rw [inter_compl_self] at hint
     exact u.val.empty_notMem hint
@@ -860,7 +860,7 @@ theorem splittingLeUltrapowerCofinality_of_ch (hCH : Cardinal.continuum.{0} = �
       omega
     have hfin : {n : ℕ | g n ≤ f n}.Finite := (Finset.finite_toSet _).subset hsub
     have hcof : ({n : ℕ | g n ≤ f n}ᶜ) ∈ (U.val : Filter ℕ) :=
-      U.property (Filter.mem_cofinite.mpr (by simpa using hfin))
+      U.property (Filter.mem_cofinite.mpr (by simpa only [compl_compl] using hfin))
     exact Ultrafilter.compl_notMem_iff.mpr hmemU hcof
 
 /-- No point of `ℕ*` has a countable neighborhood base in `ℕ*`. -/
@@ -950,7 +950,7 @@ private theorem aleph_one_le_topCharacterAt_betaNatRemainder (p : BetaNatRemaind
             omega
         refine hinf2.mono ?_
         rintro _ ⟨m, rfl⟩
-        refine ⟨by simp [E], ?_⟩
+        refine ⟨by simp only [compl_compl, mem_range, exists_apply_eq_apply, E], ?_⟩
         exact mem_iInter₂.mpr fun k hk => mem_iInter₂.mp (hx_mem (2 * (n + m))) k (by omega)
   obtain ⟨S, hSp, -, hSinf⟩ := hexS
   -- Build a free ultrafilter `q` containing `Sᶜ` and all `A k`.
@@ -1206,7 +1206,7 @@ private theorem zero_mem_closure_cpUnitOpen :
       Metric.isOpen_iff.mp (hu x hx).1 0 (hu x hx).2
     choose r hrpos hrsub using hpick
     rcases F.eq_empty_or_nonempty with rfl | hFne
-    · exact ⟨1, by norm_num, fun _ h => by simp at h⟩
+    · exact ⟨1, by norm_num, fun _ h => by simp only [Finset.notMem_empty] at h⟩
     · let S := F.attach.image fun x => r x.val x.property
       have hSne : S.Nonempty := by
         obtain ⟨x, hx⟩ := hFne
@@ -1716,7 +1716,7 @@ private theorem exists_kill_rk_step (p : BetaNatRemainder) {P : Set ℕ} (hP : P
         exact Filter.mem_of_superset hq inter_subset_right
       rw [heq] at hfm
       have hcof : ({m} : Set ℕ)ᶜ ∈ (p.val : Filter ℕ) :=
-        p.property (Filter.mem_cofinite.mpr (by simp))
+        p.property (Filter.mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
       exact Ultrafilter.compl_notMem_iff.mpr hfm hcof
     · obtain ⟨g, hgP, hg_f_inj⟩ := exists_seq_inj_image (P := P) (f := f) hfin
       have hg_inj : Injective g := fun a b h => hg_f_inj (congrArg f h)
@@ -1821,7 +1821,7 @@ theorem everyPointHasRkIncomparablePartner_of_ch (hCH : Cardinal.continuum.{0} =
     · refine le_inf inf_le_left (Filter.le_principal_iff.mpr ?_)
       have hfin : (T α \ T β).Finite := (hT_props α).2.1 β hlt
       have hcof : (T α \ T β)ᶜ ∈ (cofinite : Filter ℕ) :=
-        Filter.mem_cofinite.mpr (by simpa using hfin)
+        Filter.mem_cofinite.mpr (by simpa only [compl_compl] using hfin)
       have hmem : (T α \ T β)ᶜ ∩ T α ∈ cofinite ⊓ 𝓟 (T α) :=
         Filter.inter_mem (Filter.mem_inf_of_left hcof)
           (Filter.mem_inf_of_right (Filter.mem_principal_self (T α)))
@@ -2147,12 +2147,12 @@ private def cyl (s : List Bool) : Set (ℕ → Bool) :=
 private theorem cyl_mono {s t : List Bool} (h : s <+: t) : cyl t ⊆ cyl s := by
   intro x hx i hi
   obtain ⟨r, rfl⟩ := h
-  have hi' : i < (s ++ r).length := by simp; omega
+  have hi' : i < (s ++ r).length := by simp only [List.length_append]; omega
   have hx' := hx i hi'
   rwa [List.getElem_append_left hi] at hx'
 
 private theorem cyl_nonempty (s : List Bool) : (cyl s).Nonempty :=
-  ⟨fun i => if h : i < s.length then s[i] else false, fun i hi => by simp [hi]⟩
+  ⟨fun i => if h : i < s.length then s[i] else false, fun i hi => by simp only [hi, ↓reduceDIte]⟩
 
 private theorem cyl_of_mem_open {U : Set (ℕ → Bool)} (hU : IsOpen U) {x : ℕ → Bool} (hx : x ∈ U) :
     ∃ L : ℕ, cyl (List.ofFn fun i : Fin L => x i) ⊆ U := by
@@ -2236,7 +2236,7 @@ private theorem cantor_embedding_of_dense_cyl (f : (ℕ → Bool) → (ℕ → B
         simp only [pref, List.getElem_ofFn]
       rw [hlhs]
       by_cases hi : i < k
-      · rw [List.getElem_append_left (by simpa [pref] using hi)]
+      · rw [List.getElem_append_left (by simpa only [List.length_ofFn, pref] using hi)]
         simp only [pref, List.getElem_ofFn]
       · have hik : i = k := by simp only [pref, List.length_ofFn] at h1; omega
         subst hik
@@ -3095,7 +3095,7 @@ private theorem split_infinite_in_ultrafilter {u : Ultrafilter ℕ}
     ∃ B' ∈ u, B' ⊆ B ∧ (B \ B').Infinite := by
   have hBinf : B.Infinite := by
     intro hfin
-    have hcof : Bᶜ ∈ (u : Filter ℕ) := hfree (Filter.mem_cofinite.mpr (by simpa))
+    have hcof : Bᶜ ∈ (u : Filter ℕ) := hfree (Filter.mem_cofinite.mpr (by simpa only [compl_compl]))
     exact Ultrafilter.compl_notMem_iff.mpr hBu hcof
   let f : ℕ → ℕ := Nat.nth (· ∈ B)
   have hf_inj : Injective f := Nat.nth_injective hBinf
@@ -3209,7 +3209,7 @@ theorem rudinD10PPointImpliesChainOfLengthContinuumPoint_of_ch
     refine ⟨fun q hq => ?_, fun hsub => ?_⟩
     · have hfin := ((hBspec α).2 β hβα).1
       have hcof : ((Brec α).val \ (Brec β).val)ᶜ ∈ (q.val : Filter ℕ) :=
-        q.property (Filter.mem_cofinite.mpr (by simpa))
+        q.property (Filter.mem_cofinite.mpr (by simpa only [compl_compl]))
       have hinter : (Brec α).val ∩ ((Brec α).val \ (Brec β).val)ᶜ ∈ q.val :=
         Filter.inter_mem hq hcof
       refine Filter.mem_of_superset hinter ?_
@@ -3234,7 +3234,7 @@ theorem rudinD10PPointImpliesChainOfLengthContinuumPoint_of_ch
         have := (hBspec α).1
         rwa [hα] at this
       have hcof : ((Brec α).val \ A)ᶜ ∈ (q.val : Filter ℕ) :=
-        q.property (Filter.mem_cofinite.mpr (by simpa))
+        q.property (Filter.mem_cofinite.mpr (by simpa only [compl_compl]))
       refine Filter.mem_of_superset (Filter.inter_mem (hq α) hcof) ?_
       rintro x ⟨hxα, hnot⟩
       by_contra hxA
@@ -3272,7 +3272,7 @@ private theorem card_split_reaping_family {I : Type} {κ : Cardinal.{0}}
                   (Set.mem_Iio.mp o.property))⟩ : Set.Iio κ.ord) < o := γ.property
               simpa [o] using (Ordinal.ToType.mk : Set.Iio κ.ord ≃o J).lt_iff_lt.mpr hlt⟩
           left_inv := fun β => Subtype.ext (by simp)
-          right_inv := fun γ => Subtype.ext (by simp) }
+          right_inv := fun γ => Subtype.ext (by simp only [OrderIso.symm_apply_apply]) }
       have hlift : Cardinal.lift.{1, 0} #(Set.Iio α) = Cardinal.lift.{1, 0} o.val.card := by
         have := Cardinal.lift_mk_eq'.mpr ⟨eIio⟩
         rwa [Cardinal.lift_uzero, Ordinal.cardinalMk_Iio] at this
@@ -3687,7 +3687,7 @@ theorem gchImpliesNotSuslinHypothesisAlephTwo_of_higherSouslinGCH
     obtain ⟨y, hyh, hyp⟩ := T.initial x.val β₀ hβ₀.le
     refine ⟨⟨y⟩, ⟨lt_of_le_of_ne hyp (fun heq =>
       (ne_of_lt hβ₀) (hyh ▸ congrArg (fun z : TreeNode T => T.height z.val) heq)),
-      by simp [ht, hyh, β₀]⟩, ?_⟩
+      by simp only [hyh, OrderIso.apply_symm_apply, ht, β₀]⟩, ?_⟩
     rintro z ⟨hzlt, hzh⟩
     have hzh' : T.height z.val = β₀ := by
       have := congrArg idxEquiv.symm hzh
@@ -3695,7 +3695,7 @@ theorem gchImpliesNotSuslinHypothesisAlephTwo_of_higherSouslinGCH
     exact treeNode_eq_of_le_same_height hzlt.1 hyp (hzh'.trans hyh.symm)
   · intro α
     obtain ⟨x, hx⟩ := treeNode_level_nonempty T (idxEquiv.symm α)
-    refine ⟨⟨x, by simp [ht, hx]⟩, ?_⟩
+    refine ⟨⟨x, by simp only [hx, OrderIso.apply_symm_apply, ht]⟩, ?_⟩
     have heq : {x : TreeNode T | ht x = α} = {x : TreeNode T | T.height x.val = idxEquiv.symm α} :=
       by ext y; exact idxEquiv.eq_symm_apply.symm
     rw [heq]

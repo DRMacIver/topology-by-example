@@ -276,7 +276,7 @@ def Wd : Homotopy (bd Z X).φ (phiD Z X) :=
       ((((unionPhiTHomotopy X (cyl b)).compRight (sumInr (bb Z X))).compLeft
         (dualHom J (N + 1) (sumInr (bb Z X)))).smul (-1 : ℤ)))
     (by simp [SymPoincare.neg])
-    (by simp [phiD, sub_eq_add_neg])
+    (by simp only [SymPoincare.neg_C, Int.reduceNeg, neg_smul, one_smul, phiD, sub_eq_add_neg])
 
 lemma jj_Wd_jj (r r' : ℤ) :
     (dualHom J (N + 1) (jj Z X)).f r ≫ (Wd Z X).hom r r' ≫ (jj Z X).f r' = 0 := by

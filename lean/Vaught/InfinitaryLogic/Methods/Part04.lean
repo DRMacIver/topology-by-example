@@ -469,12 +469,12 @@ theorem BoundedFormulaω.mapLanguage_eq_iSup {L₁ L₂ : Language.{0, 0}} {g : 
         = BoundedFormulaω.iSup φs := h
     injection h' with h1 h2
     exact (congrFun h2 i).symm
-  | falsum => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | equal t₁ t₂ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | rel R ts => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | imp φ₁ φ₂ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | all φ₀ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | iInf ψs => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
+  | falsum => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | equal t₁ t₂ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | rel R ts => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | imp φ₁ φ₂ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | all φ₀ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | iInf ψs => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
 
 /-- Constructor inversion for `mapLanguage` at `⋀`. -/
 theorem BoundedFormulaω.mapLanguage_eq_iInf {L₁ L₂ : Language.{0, 0}} {g : L₁ →ᴸ L₂}
@@ -489,12 +489,12 @@ theorem BoundedFormulaω.mapLanguage_eq_iInf {L₁ L₂ : Language.{0, 0}} {g : 
         = BoundedFormulaω.iInf φs := h
     injection h' with h1 h2
     exact (congrFun h2 i).symm
-  | falsum => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | equal t₁ t₂ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | rel R ts => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | imp φ₁ φ₂ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | all φ₀ => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
-  | iSup ψs => exact absurd h (by simp [BoundedFormulaω.mapLanguage])
+  | falsum => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | equal t₁ t₂ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | rel R ts => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | imp φ₁ φ₂ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | all φ₀ => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
+  | iSup ψs => exact absurd h (by simp only [mapLanguage, reduceCtorEq, not_false_eq_true])
 
 /-- **Components of colimit-family disjunctions stay in the colimit family**: a `⋁` in
 `ΓlocalColim` is the colimit image of a staged `⋁` (constructor inversion), whose components
@@ -2147,7 +2147,7 @@ theorem markerHenkinConsistent_empty
     markerStage_homogeneous (L' := L'') M hM β hβ (J := J)
       (m := 0) (ar := Fin.elim0) (fun p => p.elim0) (fun p => p.elim0)
   exact ⟨β, le_refl β, hβ, e, fun σ _ _ => ⟨fun _ => Classical.arbitrary M, fun τ hτ =>
-      by simp at hτ⟩⟩
+      by simp only [Finset.coe_empty, Set.mem_empty_iff_false] at hτ⟩⟩
 
 end EmptyBase
 
@@ -2229,7 +2229,7 @@ theorem sentenceJConsts_templateSentence {n : ℕ} (ψ : L''.BoundedFormulaω Em
     obtain ⟨⟨k, f⟩, -, heq⟩ := hbody
     obtain ⟨rfl, heq2⟩ := Sigma.mk.inj_iff.mp heq
     have heq3 : (L''.lhomWithConstants J).onFunction f = Sum.inr j := eq_of_heq heq2
-    exact absurd heq3 (by simp)
+    exact absurd heq3 (by simp only [lhomWithConstants_onFunction, reduceCtorEq, not_false_eq_true])
   · simp only [Set.mem_iUnion, Term.functionsIn, Set.iUnion_of_empty,
       Set.mem_insert_iff, Set.mem_empty_iff_false, or_false] at hconst
     obtain ⟨i, hi⟩ := hconst
@@ -2868,7 +2868,7 @@ theorem schemaCompletionTheory_tuple_uniform
       have hneg := hw₂ (schemaLift ψ v).not (by
         rw [Finset.mem_coe]
         change (schemaLift ψ v).not ∈ {schemaLift ψ u, (schemaLift ψ v).not}
-        simp)
+        simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
       rw [schemaLift, realizeWith_templateSentence] at hpos
       rw [realizeWith_not, schemaLift, realizeWith_templateSentence] at hneg
       apply hneg
@@ -3921,7 +3921,7 @@ theorem pcClass_subset_of_invariant_superset {B W : Set (StructureSpace L)} (sid
           rcases hbit (@numMap L ℕ Mstar (i : ℕ)) with h0 | h1
           · exact h0
           · exact absurd ((fBit_eq_queryCode homega hcode hdef (i : ℕ)).mp h1)
-              (by rw [hq]; simp)
+              (by rw [hq]; simp only [Bool.false_eq_true, not_false_eq_true])
       · show (if (i : ℕ) < m then _
               else @gMap L ℕ Mstar (@numMap L ℕ Mstar ((i : ℕ) - m)))
             = (if h : (i : ℕ) < m then _

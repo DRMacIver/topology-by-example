@@ -799,7 +799,7 @@ theorem continuous_coneMap : Continuous (coneMap : X × unitInterval → Uniform
     have hopen : IsOpen {p : X × unitInterval | (p.2 : ℝ) < ε} :=
       isOpen_lt (continuous_subtypeVal.comp continuous_snd) continuous_const
     refine Filter.mem_of_superset (hopen.mem_nhds (by simpa [hq0] using hε)) fun p hp ↦ ?_
-    exact hsub (by simpa [height_coneMap] using hp)
+    exact hsub (by simpa only [mem_ofPred_eq, height_coneMap] using hp)
 
 omit [TopologicalSpace X] in
 theorem surjective_coneMap [Nonempty X] :
@@ -808,7 +808,7 @@ theorem surjective_coneMap [Nonempty X] :
   cases z with
   | none =>
     obtain ⟨x⟩ := ‹Nonempty X›
-    exact ⟨(x, 0), by simp [coneMap, apex]; rfl⟩
+    exact ⟨(x, 0), by simp only [coneMap, Icc.coe_zero, lt_self_iff_false, ↓reduceDIte, apex]; rfl⟩
   | some p =>
     refine ⟨(p.1, ⟨(p.2 : ℝ), p.2.property.1.le, p.2.property.2⟩), ?_⟩
     have h : 0 < ((⟨(p.2 : ℝ), p.2.property.1.le, p.2.property.2⟩ : unitInterval) : ℝ) :=
@@ -888,7 +888,7 @@ theorem metacompactSpace_of_open_of_compact_compl
       · exact Or.inl hw
       · obtain ⟨y, hyv, hyx⟩ := hxw
         have hy : y = (⟨x, hx⟩ : O) := Subtype.ext hyx
-        exact Or.inr ⟨v, ⟨⟨v, hv⟩, by simpa [hy] using hyv, rfl⟩, rfl⟩
+        exact Or.inr ⟨v, ⟨⟨v, hv⟩, by simpa only [mem_ofPred_eq, hy] using hyv, rfl⟩, rfl⟩
     · apply hCf.subset
       rintro _ ⟨⟨w, hw⟩, hxw, rfl⟩
       rcases hw with hw | ⟨v, hv, rfl⟩
@@ -1200,7 +1200,7 @@ theorem countablyMetacompactSpace {v : Ultrafilter ℕ} (hv : (v : Filter ℕ) �
     refine ⟨fun ⟨hy, hyp⟩ ↦ Subtype.ext ((eq_of_mem_of_notMem_range_pure hv hy hyp).trans hrx),
       ?_⟩
     rintro rfl
-    exact ⟨by simp [← hrx, range_code_mem], hx⟩
+    exact ⟨by simp only [preimage_ofPred_eq, mem_ofPred_eq, ← hrx, range_code_mem], hx⟩
   · apply (countable_range (nat v)).mono
     intro x hx
     have hx' : x.val ∈ range pure := not_not.mp hx
@@ -1252,7 +1252,7 @@ theorem lindelof_square (h : CountableSubcover .omega X) : LindelofSpace (X × X
     obtain ⟨t, ht, hst, ht'⟩ := SelectionPrinciples.exists_open_uniform_power hs.toFinset
       (hw.preimage hp) (fun f h ↦ hf ⟨hs.mem_toFinset.mp (h false trivial),
         hs.mem_toFinset.mp (h true trivial)⟩)
-    refine ⟨t, ⟨ht, F, ?_⟩, by simpa using hst⟩
+    refine ⟨t, ⟨ht, F, ?_⟩, by simpa only [Finite.coe_toFinset] using hst⟩
     rintro ⟨x, y⟩ ⟨hx, hy⟩
     exact ht' (a := fun b ↦ if b then y else x) (fun b _ ↦ by cases b <;> assumption)
   by_cases hu : univ ∈ A
@@ -1421,7 +1421,7 @@ theorem metacompactSpace_inf_generateFrom_singleton_of_hereditary
       · exact Or.inl ⟨⟨v, hv⟩, hxv, rfl⟩
       · obtain ⟨y, hyc, hyx⟩ := hxv
         have hy : y = (⟨x, hx⟩ : D) := Subtype.ext hyx
-        exact Or.inr ⟨c, ⟨⟨c, hc⟩, by simpa [hy] using hyc, rfl⟩, rfl⟩
+        exact Or.inr ⟨c, ⟨⟨c, hc⟩, by simpa only [mem_ofPred_eq, hy] using hyc, rfl⟩, rfl⟩
     · apply ((hBf x).image Subtype.val).subset
       rintro _ ⟨⟨v, hv⟩, hxv, rfl⟩
       rcases hv with hv | ⟨c, hc, rfl⟩
@@ -1609,7 +1609,7 @@ theorem eq_of_axisPt_mem {x y : ℝ} {r : ℝ} (h : axisPt x ∈ insert (axisPt 
   rcases h with h | h
   · have := congrArg (fun p : Niemytzki ↦ p.toPlane.1) h
     simpa only [toPlane_axisPt] using this
-  · exact absurd h (notMem_disc_of_mem_axis (by simp [axis, toPlane_axisPt]))
+  · exact absurd h (notMem_disc_of_mem_axis (by simp only [axis, mem_ofPred_eq, toPlane_axisPt]))
 
 /-- The point `(c, t)` lies in the tangent disc of radius `r` at `x` when
 `(c - x)² + t² < 2 r t`. -/
@@ -1845,7 +1845,7 @@ theorem dense_image_rationalTail (n : ℕ) : Dense (toReal '' rationalTail n) :=
     (finite_Iio n).preimage Encodable.encode_injective.injOn
   apply (Rat.denseRange_cast.sdiff_finite (hfinite.image ((↑) : ℚ → ℝ))).mono
   rintro y ⟨⟨q, rfl⟩, hq⟩
-  refine ⟨toReal.symm (q : ℝ), ⟨q, ?_, rfl⟩, by simp⟩
+  refine ⟨toReal.symm (q : ℝ), ⟨q, ?_, rfl⟩, by simp only [Equiv.apply_symm_apply]⟩
   change n ≤ Encodable.encode q
   by_contra hn
   exact hq ⟨q, lt_of_not_ge hn, rfl⟩

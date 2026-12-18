@@ -1452,7 +1452,7 @@ theorem boundary_chart (C : Cut Coordinate (ℝ × ℝ)) (i : Coordinate) (hi : 
     intro v
     obtain ⟨t, ht, ht'⟩ := hcross v v.prop
     let z : Z := (⟨t, ht⟩, v)
-    have hh := ht' (g z) (by simp [g, z]) (gj z)
+    have hh := ht' (g z) (by simp only [↓reduceIte, g, z]) (gj z)
     exact ⟨z.1, fun hz ↦ hz.elim hh.1 hh.2⟩
   obtain ⟨M, hcl, hMF, hsur, hproj⟩ := minimal_closed_projection F hf hs
   obtain ⟨v, hv'⟩ := hv
@@ -1697,7 +1697,7 @@ private theorem generated_last {d : ℕ → Coordinate → X} {p : Stage → Coo
     obtain ⟨b, hb, hxb⟩ := (generated_bound h).resolve_left hn
     exact hmin _ hxb hb
   have he : range d ∪ p '' Iic a = insert (p a) (range d ∪ p '' Iio a) := by
-    rw [show Iic a = insert a (Iio a) by ext; simp [le_iff_eq_or_lt],
+    rw [show Iic a = insert a (Iio a) by ext; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio],
       image_insert_eq, union_insert]
   change x ∈ Submodule.span ℚ (range d ∪ p '' Iic a) at ha
   rw [he, Submodule.mem_span_insert] at ha
@@ -1709,7 +1709,7 @@ private theorem generated_last {d : ℕ → Coordinate → X} {p : Stage → Coo
 private theorem small_through (d : ℕ → Coordinate → X) (p : Stage → Coordinate → X)
     (a : Stage) : #(generated d p (Iic a)) < 𝔠 := by
   have hc : #(Iic a) < 𝔠 := by
-    rw [show Iic a = insert a (Iio a) by ext; simp [le_iff_eq_or_lt]]
+    rw [show Iic a = insert a (Iio a) by ext; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]]
     exact mk_insert_le.trans_lt <| add_one_lt_of_lt aleph0_lt_continuum.le
       (BernsteinRecursion.cardinal_initial a)
   let u := Sum.elim d (fun b : Iic a ↦ p b)
@@ -1961,7 +1961,7 @@ theorem subgroup_not_pseudocompact (hd : Dense (G : Set (Coordinate → ℝ × �
   let g : C(G, ℝ) := ⟨fun x ↦ f x.val, hf.comp continuous_subtypeVal⟩
   obtain ⟨b, hb⟩ := (hp.bddAbove_and_bddBelow_range g).1
   obtain ⟨x, hx, hx'⟩ := hd.exists_mem_open (isOpen_lt (continuous_const (y := b)) hf)
-    ⟨fun _ ↦ (b+1, 0), show b < b+1 by simp⟩
+    ⟨fun _ ↦ (b+1, 0), show b < b+1 by simp only [lt_add_iff_pos_right, zero_lt_one]⟩
   exact (show b < f x from hx').not_ge (hb (mem_range_self (⟨x, hx⟩ : G)))
 
 /-- Rational multiples of a nonzero point give a nontrivial sequence. -/
@@ -2013,7 +2013,7 @@ theorem subgroup_not_firstCountable (hd : Dense (G : Set (Coordinate → ℝ × 
     (ho.inter (isOpen_lt (continuous_const (y := (1 : ℝ))) hf)) (by
       refine ⟨fun j ↦ if j = i then (2, 0) else 0, fun j hj ↦ ?_, by simp [f]⟩
       have hji : j ≠ i := by rintro rfl; exact hi (mem_iUnion.mpr ⟨n, hj⟩)
-      simpa [hji] using (hw n j hj).2)
+      simpa only [hji, ↓reduceIte, ZeroMemClass.coe_zero, Pi.zero_apply] using (hw n j hj).2)
   have hxU : (⟨x, hx⟩ : G) ∈ U n := by rw [← he]; exact hsub n hxW
   exact (show 1 < f x from hx').not_ge (le_of_lt (hu hxU))
 

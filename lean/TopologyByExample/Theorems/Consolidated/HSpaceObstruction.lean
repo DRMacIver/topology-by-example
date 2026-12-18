@@ -467,7 +467,7 @@ private theorem eulerData_compactCW {X : Type} [TopologicalSpace X]
       exact ⟨0, 0, fun K _ ↦ eulerData_empty K _⟩
   have hall : carrier Finset.univ = univ := by
     rw [show carrier Finset.univ = ⋃ (n : ℕ) (i : hCW.cell n), cwOpenCell n i by
-      simp [carrier, Set.iUnion_sigma]]
+      simp only [iUnion_sigma, Finset.mem_univ, iUnion_true, carrier]]
     exact CWComplex.iUnion_openCell_eq_complex
   obtain ⟨N, χ, hdata⟩ := haux Finset.univ (hall.symm ▸ isClosed_univ)
   let e := (Homeomorph.setCongr hall).trans (Homeomorph.Set.univ X)
@@ -935,13 +935,13 @@ theorem sum_parts (x : Total K X) :
     obtain ⟨t, ht⟩ := hy
     exact ⟨s ∪ t, fun u hu ↦ by
       rw [Finset.union_subset_iff] at hu
-      simp [Finset.sum_add_distrib, hs u hu.1, ht u hu.2]⟩
+      simp only [map_add, Finset.sum_add_distrib, hs u hu.1, ht u hu.2]⟩
   | smul r a ha =>
     obtain ⟨s, hs⟩ := ha
-    exact ⟨s, fun u hu ↦ by simp [← Finset.smul_sum, hs u hu]⟩
+    exact ⟨s, fun u hu ↦ by simp only [map_smul, ← Finset.smul_sum, hs u hu]⟩
   | single n f =>
     refine ⟨{n}, fun u hu ↦ ?_⟩
-    rw [Finset.sum_eq_single_of_mem n (hu (by simp)), part_gen]
+    rw [Finset.sum_eq_single_of_mem n (hu (by simp only [Finset.mem_singleton])), part_gen]
     exact fun m _ h ↦ part_gen_of_ne (Ne.symm h) f
 
 end TopologyByExample.OpenProblems.Solutions.HSpaceObstruction
@@ -1424,7 +1424,7 @@ theorem scalar_homotopy (F : Total K X →ₗ[K] Total K Y →ₗ[K] K)
     simp only [parity_bd, map_neg, hPbd, neg_zero]
   let G := F.comp t + (LinearMap.lcomp K K u).comp (F.comp (P.comp parity))
   refine ⟨G, fun x y ↦ ?_⟩
-  have hy := hz (P x) (y - u (bd y)) (hP x) (by simp [hu])
+  have hy := hz (P x) (y - u (bd y)) (hP x) (by simp only [map_sub, hu, sub_self])
   rw [map_sub, sub_eq_zero] at hy
   have hsign : F (bd (T x)) y + F (t (parity x)) (bd y) = 0 := by
     simpa [T] using h (T x) y
@@ -1705,7 +1705,7 @@ theorem primitive [PathConnectedSpace X] (k : ℕ) (hk : 0 < k)
         mul_one, sub_self, c]
     have hh := (aug_hc_zero c).mp haug
     obtain ⟨b, hb'⟩ := rep_hc 0 c hb hc0
-    exact ⟨b, by simpa [hh] using hb'⟩
+    exact ⟨b, by simpa only [hh, map_zero, sub_zero] using hb'⟩
   have hunit_left (x y : Total K X) (hy : bd y = 0) :
       a (M (part 0 x) y) = aug x * a y := by
     obtain ⟨b, hb⟩ := hzero x
@@ -1844,7 +1844,7 @@ its input boundary vanishes everywhere. -/
 theorem Op.vanish (F : Op K X j)
     (h : ∀ m n f g, diff (F.app f g) (top m) (top n) = 0 → F.values m n f g = 0)
     (f : C(A, X)) (g : C(B, X)) (x : Total K A) (y : Total K B) : F.app f g x y = 0 := by
-  let Z : Op K X j := ⟨fun _ _ ↦ 0, by intros; simp⟩
+  let Z : Op K X j := ⟨fun _ _ ↦ 0, by intros; simp only [LinearMap.zero_apply, map_zero]⟩
   have hz (d : ℕ) : ∀ m n, m + n = d → ∀ u v, F.values m n u v = 0 := by
     induction d using Nat.strong_induction_on with
     | ind d ih =>
@@ -2276,7 +2276,7 @@ theorem chain_op (j : Target) (s : K) (u : Total K X →ₗ[K] Total K X →ₗ[
       ∀ {A B : Type} [TopologicalSpace A] [TopologicalSpace B] (f : C(A, X))
         (g : C(B, X)) (x : Total K A) (y : Total K B),
         aug (T.app f g x y) = u (push f x) (push g y) := by
-  let Z : Op K X j := ⟨fun _ _ ↦ 0, by intros; simp⟩
+  let Z : Op K X j := ⟨fun _ _ ↦ 0, by intros; simp only [LinearMap.zero_apply, map_zero]⟩
   obtain ⟨H, hd, ha⟩ := lift_op Z s u (by intros; simp [Z, diff_apply]) (by intros; simp [Z, hu])
   refine ⟨H, ?_, ha⟩
   intro A B _ _ f g x y
@@ -2296,7 +2296,7 @@ theorem null_op (T : Op K X j) (s : K) (hs : s * s = 1) (hd : ChainRule T s)
     rw [← map_add, ← diff_apply]
     have h := aug_bd (T.app i i a b)
     rw [hd, map_smul, smul_eq_mul] at h
-    exact (mul_eq_zero.mp h).resolve_left (fun h0 ↦ by simp [h0] at hs)
+    exact (mul_eq_zero.mp h).resolve_left (fun h0 ↦ by simp only [h0, mul_zero, zero_ne_one] at hs)
   obtain ⟨G, hG⟩ := scalar_homotopy F hf hz
   have haug (a b : Total K X) :
       aug (T.app i i a b) + -s * diff (s • G) a b = 0 := by

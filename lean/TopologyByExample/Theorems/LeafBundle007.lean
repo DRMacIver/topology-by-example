@@ -291,7 +291,7 @@ theorem preconnected [Infinite X] [PreconnectedSpace X] :
 /-- An isolated old point stays isolated. -/
 theorem isolated [HasIsolatedPoint X] : HasIsolatedPoint (CofinitePoint X) := by
   obtain ⟨x, hx⟩ := HasIsolatedPoint.exists_isOpen_singleton (X := X)
-  exact ⟨base x, by simpa using openEmbedding.isOpenMap _ hx⟩
+  exact ⟨base x, by simpa only [image_singleton] using openEmbedding.isOpenMap _ hx⟩
 
 /-- In the infinite case every isolated point comes from the old space. -/
 theorem reflectIsolated [Infinite X] (h : HasIsolatedPoint (CofinitePoint X)) :
@@ -386,7 +386,7 @@ Thus there is no clopen piece avoiding the new point. -/
 theorem preconnected_of_no_isolated [T1Space X] (h : ¬ HasIsolatedPoint X) :
     PreconnectedSpace (CofinitePoint X) := by
   have empty (S : Set (CofinitePoint X)) (hs : IsClopen S) (hp : point ∉ S) : S = ∅ := by
-    have hf : S.Finite := by simpa using hs.compl.isOpen.2 hp
+    have hf : S.Finite := by simpa only [compl_compl] using hs.compl.isOpen.2 hp
     have : T1Space (CofinitePoint X) := t1Space_iff.mpr inferInstance
     apply eq_empty_iff_forall_notMem.mpr
     rintro (_ | x) hx
@@ -1039,8 +1039,8 @@ private theorem isOpenEmbedding_circleChart (n : ℕ) : IsOpenEmbedding (circleC
   obtain ⟨m, hm⟩ := mem_iUnion.mp z.property
   have hclose := hz.2.1
   rw [mem_ball, inversion_fst hm hz.1, Real.dist_eq, abs_lt] at hclose
-  have hm' : (m : ℝ) < n + 1 := by dsimp [c] at hclose; linarith
-  have hn' : (n : ℝ) < m + 1 := by dsimp [c] at hclose; linarith
+  have hm' : (m : ℝ) < n + 1 := by dsimp only [c] at hclose; linarith
+  have hn' : (n : ℝ) < m + 1 := by dsimp only [c] at hclose; linarith
   have hm'' : m < n + 1 := by exact_mod_cast hm'
   have hn'' : n < m + 1 := by exact_mod_cast hn'
   have : m = n := by omega
@@ -1064,7 +1064,7 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
     intro y hy
     have hscale : 2 * δ ≤ ε ^ 2 := by
       have := min_le_right ε (ε ^ 2 / 2)
-      dsimp [δ]
+      dsimp only [δ]
       linarith
     exact hVU (hball (dist_zero_lt y.property hε (min_le_left _ _) hscale hy))
   · obtain ⟨n, hn⟩ := mem_iUnion.mp p.property
@@ -1445,7 +1445,7 @@ private theorem exists_ray_disjoint_compact [T2Space E] (hnlc : ¬ LocallyCompac
       · subst hy0
         exact ⟨(0, c₀ - p), ⟨⟨le_rfl, zero_le_one⟩, ⟨c₀, hc₀, rfl⟩⟩, zero_smul ℝ _⟩
       · obtain ⟨s, hs0, hsC⟩ := hcon y hy0
-        have hsC' : s • y ∈ C' := ⟨p + s • y, hsC, by simp⟩
+        have hsC' : s • y ∈ C' := ⟨p + s • y, hsC, by simp only [add_sub_cancel_left]⟩
         have hspos : 0 < s := by
           rcases lt_or_eq_of_le hs0 with h | h
           · exact h
@@ -1493,18 +1493,18 @@ private theorem eventually_ray_not_mem_compact [T2Space E] {p v : E} (hv : v ≠
     have hδ₀ : 0 < δ₀ := (Finset.lt_inf'_iff hFe).mpr fun x _ ↦ hδ x.val x.property
     refine ⟨1 / δ₀, one_div_pos.mpr hδ₀, fun s hs hmem ↦ ?_⟩
     have hspos : 0 < s := (one_div_pos.mpr hδ₀).trans hs
-    have hmem' : s • v ∈ K' := ⟨p + s • v, hmem, by simp⟩
+    have hmem' : s • v ∈ K' := ⟨p + s • v, hmem, by simp only [add_sub_cancel_left]⟩
     obtain ⟨x, hxF, hxW'⟩ := mem_iUnion₂.mp (hcov hmem')
     have hinv_lt : |s⁻¹| < δ x.val := by
       rw [abs_of_pos (inv_pos.mpr hspos)]
-      calc s⁻¹ < δ₀ := (inv_lt_comm₀ hspos hδ₀).mpr (by simpa [one_div] using hs)
+      calc s⁻¹ < δ₀ := (inv_lt_comm₀ hspos hδ₀).mpr (by simpa only [one_div] using hs)
         _ ≤ δ x.val := Finset.inf'_le (fun y : K' ↦ δ y.val) hxF
     have hne := hW x.val x.property s⁻¹ hinv_lt (s • v) hxW'
     rw [smul_smul, inv_mul_cancel₀ hspos.ne', one_smul] at hne
     exact hne rfl
   · rw [Finset.not_nonempty_iff_eq_empty] at hFe
     refine ⟨1, zero_lt_one, fun s _ hmem ↦ ?_⟩
-    have hmem' : s • v ∈ K' := ⟨p + s • v, hmem, by simp⟩
+    have hmem' : s • v ∈ K' := ⟨p + s • v, hmem, by simp only [add_sub_cancel_left]⟩
     have := hcov hmem'
     simp only [hFe, Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at this
 
@@ -2265,7 +2265,7 @@ private theorem replaceSource_injective {x y : X} (p : Path x y)
   by_cases ht : t = 0
   · subst t
     simp only [hs, ↓reduceIte, some_ne_point] at h
-  exact hp (some_injective (by simpa [hs, ht] using h))
+  exact hp (some_injective (by simpa only [some_inj, hs, ↓reduceIte, ht] using h))
 
 private theorem exists_injective_path_from_point [InjectivelyPathConnectedSpace X] [Nontrivial X]
     (x : X) : ∃ p : Path point (some x), Function.Injective p := by

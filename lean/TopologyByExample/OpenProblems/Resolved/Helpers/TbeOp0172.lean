@@ -1619,7 +1619,7 @@ theorem sheet_nonempty (i : B.V) : (C.sheet f i).Nonempty := by
   obtain ⟨v, hv⟩ := f.onto i
   obtain ⟨u, hu⟩ := (C.r n).onto v
   obtain ⟨x, hx⟩ := C.seq.proj_onto n u
-  exact ⟨x, by change x.val n = u at hx; simp [sheet, hx, hu, hv]⟩
+  exact ⟨x, by change x.val n = u at hx; simp only [sheet, mem_ofPred_eq, hx, hu, hv]⟩
 
 theorem sheet_clopen (i : B.V) : IsClopen (C.sheet f i) := by
   let U := {v : (C.seq.obj n).V | f (C.r n v) = i}
@@ -2814,7 +2814,7 @@ theorem angle_clopen {W : Type} [TopologicalSpace W] {v : W → ℝ}
   let a := v x - π
   let b := v x + π
   have h : v x ∈ Ioo a b := ⟨sub_lt_self _ pi_pos, lt_add_of_pos_right _ pi_pos⟩
-  have hi := Circle.exp_injOn_Ico (a := a) (b := b) (by dsimp [a, b]; linarith)
+  have hi := Circle.exp_injOn_Ico (a := a) (b := b) (by dsimp only [b, a]; linarith)
   filter_upwards [(isOpen_Ioo.preimage hv).mem_nhds h] with y hy
   exact hi (Ioo_subset_Ico_self hy) (Ioo_subset_Ico_self h) ((he y).trans (he x).symm)
 

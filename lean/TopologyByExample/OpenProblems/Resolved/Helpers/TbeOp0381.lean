@@ -762,10 +762,10 @@ instance normalSpace [NormalSpace X] : NormalSpace (RudinSpace I X W) := by
   choose U V hU hV hAU hBV hUV using hsep
   let c : I × X → Bool := fun q ↦ decide (q.2 ∈ U q.1)
   obtain ⟨OA, hOA, hAOA, hwA⟩ := exists_open_side (W := W) hAB hB U hU
-    (fun i x hx ↦ hAU i hx) c true (fun i x hx ↦ by simp [c, hx])
+    (fun i x hx ↦ hAU i hx) c true (fun i x hx ↦ by simp only [hx, decide_true, c])
   obtain ⟨OB, hOB, hBOB, hwB⟩ := exists_open_side (W := W) hAB.symm hA V hV
     (fun i x hx ↦ hBV i hx) c false
-    (fun i x hx ↦ by simp [c, (hUV i).notMem_of_mem_right hx])
+    (fun i x hx ↦ by simp only [(hUV i).notMem_of_mem_right hx, decide_false, c])
   refine ⟨OA, OB, hOA, hOB, hAOA, hBOB, Set.disjoint_left.2 fun w h₁ h₂ ↦ ?_⟩
   rcases hwA w h₁ with ⟨hA', -⟩ | ⟨hnB, hA'⟩ <;> rcases hwB w h₂ with ⟨hB', -⟩ | ⟨hnA, hB'⟩
   · exact hAB.notMem_of_mem_left hA' hB'
@@ -1161,12 +1161,12 @@ theorem not_isCollectionwiseNormal (hWm : Monotone W)
     exact ⟨hzU i x, fun c hc ↦ by simp [hc], fun n hn ↦ by simp [hn], le_max_left _ _⟩)
   have hwj : w ∈ O j := hUO j (zf j M) (by
     simp only [w, mem_box_iso]
-    refine ⟨hxj ▸ (hzf j M).2, fun c hc ↦ ?_, fun n hn ↦ by simp [hdisjN n hn],
+    refine ⟨hxj ▸ (hzf j M).2, fun c hc ↦ ?_, fun n hn ↦ by simp only [hdisjN n hn, ↓reduceIte],
       le_max_right _ _⟩
     by_cases hci : c ∈ Φ i x
     · simp only [hci, ite_true]
       exact hag c (Finset.mem_union_left _ hci) (Finset.mem_union_right _ hc)
-    · simp [hci])
+    · simp only [hci, ↓reduceIte])
   exact disjoint_left.1 (hdisj hij) hwi hwj
 
 end RudinSpace
@@ -1337,7 +1337,7 @@ theorem exists_nbhd_subset_of_mem_subbase {s : Set I} {u : Set (C × ℕ)}
       F.nbhd t K x ⊆ u := by
   classical
   rcases hu with (⟨y, rfl⟩ | ⟨n, rfl⟩) | hu
-  · refine ⟨∅, {y}, by simp, ?_, ?_⟩
+  · refine ⟨∅, {y}, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true], ?_, ?_⟩
     · simpa only [Finset.mem_singleton, mem_compl_iff, mem_singleton_iff] using hx
     · rintro z ⟨-, -, hz⟩
       simpa only [mem_compl_iff, mem_singleton_iff, Finset.coe_singleton] using hz
@@ -1408,12 +1408,12 @@ theorem isOpen_target_below {η : I} (hA : F.Active η) (x : C × ℕ) :
   · rw [hr] at hopen
     simp only [target, hr]
     split_ifs
-    · exact hopen S₁ (by simp [Request.members])
-    · exact hopen S₀ (by simp [Request.members])
+    · exact hopen S₁ (by simp only [Request.members, mem_insert_iff, mem_singleton_iff, or_true])
+    · exact hopen S₀ (by simp only [Request.members, mem_insert_iff, mem_singleton_iff, true_or])
   · rw [hr] at hopen
     simp only [target, hr]
     split
-    · exact hopen _ (by simp [Request.members])
+    · exact hopen _ (by simp only [Request.members, mem_range, exists_apply_eq_apply])
     · exact @isOpen_univ _ (F.below η)
 
 /-- One step of the completion: enlarging `t` and `K` so that the greatest bad stage is no
@@ -1765,7 +1765,7 @@ theorem exists_recurrent_ord_toType {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) (h
     ((Cardinal.mk_le_aleph0 (α := Unit)).trans_lt hcof) fun _ ↦ a
   have hlt (i : κ.ord.ToType) : e (i, b) < d := by
     by_contra hle
-    exact h (e (i, b)) ((hd ()).trans_le (not_lt.1 hle)) (by simp)
+    exact h (e (i, b)) ((hd ()).trans_le (not_lt.1 hle)) (by simp only [Equiv.symm_apply_apply])
   let g : κ.ord.ToType → Iio d := fun i ↦ ⟨e (i, b), hlt i⟩
   have hg : Function.Injective g := by
     intro i j hij
@@ -1819,7 +1819,7 @@ theorem traceFixed_subset_range : TraceFixed ⊆ range decodeTrace := by
   have hsub {S : Set (Col × ℕ)} (hS : ∀ x ∈ S, x.1 ∈ A) : S ⊆ range (Prod.map e id) := by
     intro x hx
     obtain ⟨i, hi⟩ := he (hS x hx)
-    exact ⟨(i, x.2), by simp [hi]⟩
+    exact ⟨(i, x.2), by simp only [Prod.map_apply, hi, id_eq, Prod.mk.eta]⟩
   cases r with
   | pair S₀ S₁ =>
     simp only [trace, Request.pair.injEq] at h
@@ -1904,7 +1904,7 @@ theorem mem_ctrlTable_iff {c : Ctrl Col} (hc : GoodCtrl c) (r : Request Col) (v 
       ∃ hr : r ∈ TraceFixed, ((⟨r, hr⟩, v) : TraceFixed × (Bool ⊕ Col)) ∈ ctrlTable c := by
   constructor
   · intro h
-    exact ⟨⟨c.A, hc.1, hc.2.2 r (by simp [h])⟩, h⟩
+    exact ⟨⟨c.A, hc.1, hc.2.2 r (by simp only [h, ne_eq, reduceCtorEq, not_false_eq_true])⟩, h⟩
   · rintro ⟨_, h⟩
     exact h
 
@@ -2607,7 +2607,7 @@ theorem exists_eq_top_of_extend {X I : Type*} [Nonempty X] [LinearOrder I] (r : 
   have hchain : ∀ c, IsChain le c → ∃ ub, ∀ a ∈ c, le a ub := by
     intro c hc
     rcases c.eq_empty_or_nonempty with hce | hne
-    · exact ⟨Classical.arbitrary X, fun a ha ↦ by simp [hce] at ha⟩
+    · exact ⟨Classical.arbitrary X, fun a ha ↦ by simp only [hce, mem_empty_iff_false] at ha⟩
     -- two distinct elements of the chain are related
     have hrel : ∀ a ∈ c, ∀ b ∈ c, a ≠ b → r a b ∨ r b a := by
       intro a ha b hb hab
@@ -2872,15 +2872,15 @@ theorem exists_trace_ne (r r' : Request C) :
         · obtain ⟨y, hy⟩ := exists_not_iff_of_ne h₁
           refine ⟨{y.1}, fun _ A hA heq ↦ ?_⟩
           simp only [trace, Request.pair.injEq] at heq
-          exact inter_cols_ne hy (hA (by simp)) heq.2
+          exact inter_cols_ne hy (hA (by simp only [Finset.coe_singleton, mem_singleton_iff])) heq.2
       · obtain ⟨y, hy⟩ := exists_not_iff_of_ne h₀
         refine ⟨{y.1}, fun _ A hA heq ↦ ?_⟩
         simp only [trace, Request.pair.injEq] at heq
-        exact inter_cols_ne hy (hA (by simp)) heq.1
-    | seq n S => exact ⟨∅, fun _ A _ heq ↦ by simp [trace] at heq⟩
+        exact inter_cols_ne hy (hA (by simp only [Finset.coe_singleton, mem_singleton_iff])) heq.1
+    | seq n S => exact ⟨∅, fun _ A _ heq ↦ by simp only [trace, reduceCtorEq] at heq⟩
   | seq n S =>
     cases r' with
-    | pair S₀ S₁ => exact ⟨∅, fun _ A _ heq ↦ by simp [trace] at heq⟩
+    | pair S₀ S₁ => exact ⟨∅, fun _ A _ heq ↦ by simp only [trace, reduceCtorEq] at heq⟩
     | seq n' S' =>
       by_cases hn : n = n'
       · subst hn
@@ -2894,7 +2894,7 @@ theorem exists_trace_ne (r r' : Request C) :
           have := congrFun heq ρ
           simp only [hρA, ite_true] at this
           exact inter_cols_ne hy (hA (by simp)) this
-      · exact ⟨∅, fun _ A _ heq ↦ by simp [trace, hn] at heq⟩
+      · exact ⟨∅, fun _ A _ heq ↦ by simp only [trace, Request.seq.injEq, hn, false_and] at heq⟩
 
 /-- A finite set of columns on which the traces of two different requests differ. -/
 def traceWit (r r' : Request C) : Finset C := (exists_trace_ne r r').choose
@@ -3171,7 +3171,7 @@ theorem exists_reflect_step {MI NI : Set I} {MC NC : Set C} (hMI : MI.Countable)
   have hsMI : ∀ ξ ∈ s, ξ ∈ MI := fun ξ hξ ↦ (Finset.mem_filter.1 hξ).2.2
   have hs₁ : s₁ ⊆ s := Finset.filter_subset _ _
   have hβΦ : β ∈ D.Phi s s₁ k := fun ξ hξ ↦
-    ⟨(Finset.mem_filter.1 hξ).1, by simp [s₁, hξ, F]⟩
+    ⟨(Finset.mem_filter.1 hξ).1, by simp only [Finset.mem_filter, hξ, true_and, s₁, F]⟩
   have hβpetal : Disjoint (D.petal s k β) MI := by
     rw [disjoint_left]
     rintro ξ ⟨ht, hp, hns⟩ hm

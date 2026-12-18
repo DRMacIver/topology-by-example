@@ -122,7 +122,7 @@ theorem finPt_injective : Function.Injective finPt :=
 theorem exists_finPt_eq_truncate (M : ℕ) (x : CompleteErdosSpace) :
     ∃ n : ℕ, finPt n = CompleteErdosSpace.truncate M x := by
   have hmem : CompleteErdosSpace.truncate M x ∈ finSuppSet :=
-    ⟨M, fun k hk ↦ by simp [CompleteErdosSpace.truncate_apply, not_lt.mpr hk]⟩
+    ⟨M, fun k hk ↦ by simp only [CompleteErdosSpace.truncate_apply, not_lt.mpr hk, ↓reduceIte]⟩
   exact ⟨finSuppEquiv.symm ⟨CompleteErdosSpace.truncate M x, hmem⟩, by simp [finPt]⟩
 
 /-- Separated target norms: `targetNorm n ≥ ‖finPt n‖ + 2` and `|targetNorm m - targetNorm n| ≥ 2`
@@ -203,7 +203,7 @@ private theorem tendsto_norm_sub_truncate (x : CompleteErdosSpace) :
         · intro k hk
           simp only [Function.mem_support, ne_eq] at hk
           simp only [mem_compl_iff, Finset.mem_coe, Finset.mem_range]
-          intro hlt; exact hk (by simp [hlt])
+          intro hlt; exact hk (by simp only [hlt, ↓reduceIte])
       rw [htsum_eq]; linarith
     rw [hsplit]
     have hdist : |∑ k ∈ Finset.range n, ‖x.val k‖ ^ 2 - ∑' k, ‖x.val k‖ ^ 2| < ε ^ 2 := by
@@ -294,7 +294,7 @@ private theorem exists_weak_seq_to_norm (n : ℕ) :
       exists_pow_lt_of_lt_one (lt_min htarget hgap_pos) (by norm_num : (1 / 4 : ℝ) < 1)
     let stepSq : ℝ := ((1 / 2 : ℝ) ^ K) ^ 2
     have hstep_eq : stepSq = (1 / 4 : ℝ) ^ K := by
-      dsimp [stepSq]; rw [← pow_mul, mul_comm, pow_mul]; norm_num
+      dsimp only [stepSq]; rw [← pow_mul, mul_comm, pow_mul]; norm_num
     have hstep_pos : 0 < stepSq := by positivity
     let m : ℕ := Nat.floor (((targetNorm n) ^ 2 - ‖(finPt n).val‖ ^ 2) / stepSq)
     let f : ℕ → ℝ := fun k ↦
@@ -347,7 +347,7 @@ private theorem exists_weak_seq_to_norm (n : ℕ) :
               simp only [one_div, inv_pow, h1', ↓reduceIte, h2', norm_inv, norm_pow,
                   Real.norm_ofNat, f, stepSq]
           _ = (m : ℝ) * stepSq := by simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-    refine ⟨x, fun k hk ↦ by change f k = _; simp [f, hk], ?_⟩
+    refine ⟨x, fun k hk ↦ by change f k = _; simp only [one_div, inv_pow, hk, ↓reduceIte, f], ?_⟩
     have hm_le : (m : ℝ) * stepSq ≤ (targetNorm n) ^ 2 - ‖(finPt n).val‖ ^ 2 := by
       have := Nat.floor_le (div_nonneg htarget.le hstep_pos.le)
       exact (le_div_iff₀ hstep_pos).mp this
@@ -406,7 +406,7 @@ theorem isTameAt_union {p : CompleteErdosSpace} {r : ℝ} {K₁ K₂ : Set Compl
     obtain ⟨N₁, hN₁⟩ := Metric.tendsto_atTop.mp (hc₁ k) ε hε
     obtain ⟨N₂, hN₂⟩ := Metric.tendsto_atTop.mp (hc₂ k) ε hε
     refine ⟨2 * max N₁ N₂, fun j hj ↦ ?_⟩
-    dsimp [q]; split_ifs
+    dsimp only [q]; split_ifs
     · exact hN₁ (j / 2) (by omega)
     · exact hN₂ (j / 2) (by omega)
   · rw [Metric.tendsto_atTop] at hn₁ hn₂ ⊢
@@ -414,7 +414,7 @@ theorem isTameAt_union {p : CompleteErdosSpace} {r : ℝ} {K₁ K₂ : Set Compl
     obtain ⟨N₁, hN₁⟩ := hn₁ ε hε
     obtain ⟨N₂, hN₂⟩ := hn₂ ε hε
     refine ⟨2 * max N₁ N₂, fun j hj ↦ ?_⟩
-    dsimp [q]; split_ifs
+    dsimp only [q]; split_ifs
     · exact hN₁ (j / 2) (by omega)
     · exact hN₂ (j / 2) (by omega)
   · have hnn : ∀ j, 0 ≤ δ j := fun j ↦ by dsimp [δ]; split_ifs <;> [exact h0₁ _; exact h0₂ _]
@@ -579,7 +579,7 @@ theorem exists_fatten_tame {p : CompleteErdosSpace} {r : ℝ} {K : Set CompleteE
   have hε_pos : ∀ j, 0 < ε j := fun j ↦ lt_min (by linarith [hlt j]) (by positivity)
   let δ' : ℕ → ℝ := fun j ↦ δ j + ε j
   refine ⟨q, δ', hc, hn, fun j ↦ by linarith [h0 j, hε_pos j],
-    fun j ↦ by have : ε j ≤ (1 / 2 - δ j) / 2 := min_le_left _ _; dsimp [δ']; linarith [hlt j],
+    fun j ↦ by have : ε j ≤ (1 / 2 - δ j) / 2 := min_le_left _ _; dsimp only [δ']; linarith [hlt j],
     ?_, ?_⟩
   · have hgeom : Summable (fun j : ℕ ↦ (1 / 2 : ℝ) ^ j / 4) :=
       (summable_geometric_of_lt_one (by norm_num) (by norm_num)).div_const 4
@@ -1180,7 +1180,7 @@ private theorem exists_radius_and_truncation (r η' : ℝ) (hη'_pos : 0 < η') 
       _ = ENNReal.ofReal (2 * ∑' k : ℕ, δ (J + k)) := by rw [tsum_mul_left]
       _ ≤ ENNReal.ofReal (η' / 2) := ENNReal.ofReal_le_ofReal (by linarith)
     have hvolI : volume I = ENNReal.ofReal (2 * η') := by
-      dsimp [I]; rw [Real.volume_Ioo]; congr 1; ring
+      dsimp only [I]; rw [Real.volume_Ioo]; congr 1; ring
     have hlt_vol : volume Btail < volume I := by
       rw [hvolI]
       exact hvol_le.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))

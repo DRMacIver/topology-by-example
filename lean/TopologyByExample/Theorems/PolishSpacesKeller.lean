@@ -1388,9 +1388,9 @@ private theorem exists_isotopy_to_pseudoInterior_metric {Q : Type} [MetricSpace 
       (hFQ_cont.comp (continuous_fst.prodMk (e.symm.continuous.comp continuous_snd))),
     e.continuous.comp
       (hGQ_cont.comp (continuous_fst.prodMk (e.symm.continuous.comp continuous_snd))),
-    fun t x ↦ by simp [F, G, hleftQ],
+    fun t x ↦ by simp only [Homeomorph.symm_apply_apply, hleftQ, Homeomorph.apply_symm_apply, G, F],
     fun t y ↦ by simp [F, G, hrightQ],
-    fun x ↦ by simp [F, hzeroQ],
+    fun x ↦ by simp only [hzeroQ, Homeomorph.apply_symm_apply, F],
     fun n ↦ by
       change 0 < (e (FQ (1, pQ)) n : ℝ) ∧ (e (FQ (1, pQ)) n : ℝ) < 1
       rw [hlim_coord n pQ]; exact (hspec n).2.2.2.1,
@@ -1531,7 +1531,7 @@ private def swapUnitInterval (u v : I) (hu : 0 < (u : ℝ) ∧ (u : ℝ) < 1)
     (hv : 0 < (v : ℝ) ∧ (v : ℝ) < 1) :
     { h : I ≃ₜ I // h u = v ∧ h v = u } := by
   by_cases huv : u = v
-  · exact ⟨Homeomorph.refl I, by simp [huv]⟩
+  · exact ⟨Homeomorph.refl I, by simp only [huv, Homeomorph.refl_apply, id_eq, and_self]⟩
   · have hmk : ∀ (a b : I), 0 < (a : ℝ) → (a : ℝ) < (b : ℝ) → (b : ℝ) < 1 →
         { h : I ≃ₜ I // h a = b ∧ h b = a } := fun a b ha0 hab hb1 ↦
       let f : I → I := fun x ↦
@@ -1730,10 +1730,10 @@ private lemma exists_isotopy_center_to (y : ℕ → I) :
   refine ⟨Ψ, Ψinv,
     hHinv_cont.comp (continuous_fst.prodMk hL_cont),
     hLinv_cont.comp (continuous_fst.prodMk hH_cont),
-    fun t z ↦ by simp [Ψ, Ψinv, hH_right, hL_left],
-    fun t z ↦ by simp [Ψ, Ψinv, hL_right, hH_left],
-    fun z ↦ by simp [Ψ, hL_zero, hHinv_zero],
-    by simp [Ψ, hL_one, w, hH_left]⟩
+    fun t z ↦ by simp only [hH_right, hL_left, Ψinv, Ψ],
+    fun t z ↦ by simp only [hL_right, hH_left, Ψ, Ψinv],
+    fun z ↦ by simp only [hHinv_zero, hL_zero, Ψ],
+    by simp only [hL_one, hH_left, Ψ, w]⟩
 
 /-- Local Banach-perturbation bump homeomorphism on a finite cube `Fin N → unitInterval` centered
 at `(1/2, ..., 1/2)` and supported inside the open `L∞`-ball of radius `r ≤ 1 / 4`. -/
@@ -1776,7 +1776,7 @@ private lemma finCube_bump {N : ℕ} {r : ℝ} (hr0 : 0 < r) (hr4 : r ≤ 1 / 4)
   have hT_contr : ∀ w, ContractingWith (1 / 2 : ℝ≥0) (T w) := fun w ↦ by
     refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun z₁ z₂ ↦ ?_⟩
     rw [dist_eq_norm, dist_eq_norm]
-    have heq : T w z₁ - T w z₂ = -(bump z₁ • v - bump z₂ • v) := by dsimp [T]; abel
+    have heq : T w z₁ - T w z₂ = -(bump z₁ • v - bump z₂ • v) := by dsimp only [T]; abel
     rw [heq, norm_neg]
     exact hbump_lip z₁ z₂
   let gE : (Fin N → ℝ) → (Fin N → ℝ) := fun w ↦ (hT_contr w).fixedPoint (T w)
@@ -1785,7 +1785,7 @@ private lemma finCube_bump {N : ℕ} {r : ℝ} (hr0 : 0 < r) (hr4 : r ≤ 1 / 4)
     change gE w + bump (gE w) • v = w
     exact (eq_add_of_sub_eq hfix).symm
   have hleftE : ∀ z, gE (fE z) = z := fun z ↦ by
-    have hfix : IsFixedPt (T (fE z)) z := by change fE z - bump z • v = z; dsimp [fE]; abel
+    have hfix : IsFixedPt (T (fE z)) z := by change fE z - bump z • v = z; dsimp only [fE]; abel
     exact ((hT_contr (fE z)).fixedPoint_unique hfix).symm
   have hfE_cont : Continuous fE := continuous_id.add (hbump_cont.smul continuous_const)
   have hgE_cont : Continuous gE := by

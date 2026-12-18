@@ -1364,8 +1364,8 @@ theorem arc_eq_seg {p : ℂ} (hp : p ≠ 0) : arc o (toRI p) = seg p := by
   apply subset_antisymm
   · refine sInter_subset_of_mem
       ⟨isPreconnected_Icc.image _ (continuous_lineMap hp).continuousOn,
-        ⟨0, ⟨le_rfl, zero_le_one⟩, by simp [lineMap, o]⟩,
-        ⟨1, ⟨zero_le_one, le_rfl⟩, by simp [lineMap]⟩⟩
+        ⟨0, ⟨le_rfl, zero_le_one⟩, by simp only [lineMap, Complex.ofReal_zero, zero_mul, o]⟩,
+        ⟨1, ⟨zero_le_one, le_rfl⟩, by simp only [lineMap, Complex.ofReal_one, one_mul]⟩⟩
   rintro _ ⟨c, hc, rfl⟩
   refine mem_sInter.mpr fun C ⟨hC, h0, h1⟩ ↦ ?_
   rcases hc.1.eq_or_lt with rfl | hc0
@@ -1382,7 +1382,7 @@ theorem arc_eq_seg {p : ℂ} (hp : p ≠ 0) : arc o (toRI p) = seg p := by
       rcases (mem_Ici.mp ht).eq_or_lt with rfl | hlt
       · exact hz (hty ▸ hy)
       · exact hyA ⟨t, hlt, hty⟩)
-    ⟨toRI p, h1, 1, hc1, by simp [lineMap]⟩
+    ⟨toRI p, h1, 1, hc1, by simp only [lineMap, Complex.ofReal_one, one_mul]⟩
     ⟨o, h0, fun ⟨t, ht, hto⟩ ↦ by
       have : (t : ℂ) * p = 0 := toRI.injective hto
       rcases mul_eq_zero.mp this with h | h
@@ -1432,7 +1432,7 @@ theorem homeo_o (h : RadialInterval ≃ₜ RadialInterval) : h o = o := by
 theorem toC_ne_zero_of_homeo (h : RadialInterval ≃ₜ RadialInterval) {p : ℂ} (hp : p ≠ 0) :
     toC (h (toRI p)) ≠ 0 := fun h0 ↦ by
   rw [toC_eq_zero, ← homeo_o h] at h0
-  exact hp (by simpa [o] using h.injective h0)
+  exact hp (by simpa only [o, EmbeddingLike.apply_eq_iff_eq] using h.injective h0)
 
 theorem image_seg_subset (h : RadialInterval ≃ₜ RadialInterval) {p : ℂ} (hp : p ≠ 0) :
     h '' seg p ⊆ seg (toC (h (toRI p))) := by
@@ -1515,7 +1515,7 @@ theorem exists_cover {K : Set RadialInterval} (hK : IsCompact K) :
     obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hp
     obtain ⟨w, _, hw0, rfl⟩ := hD.mem_toFinset.mp hd
     exact mul_ne_zero (by exact_mod_cast hM.ne')
-      (div_ne_zero hw0 (by simpa using hw0))
+      (div_ne_zero hw0 (by simpa only [ne_eq, Complex.ofReal_eq_zero, norm_eq_zero] using hw0))
   by_cases h0 : toC z = 0
   · refine mem_iUnion₂.mpr ⟨M, Finset.mem_insert_self _ _, mem_seg.mpr ⟨0, ?_, ?_⟩⟩
     · exact ⟨le_rfl, zero_le_one⟩
@@ -1587,7 +1587,7 @@ theorem exists_subset_image {K : Set RadialInterval} (hK : IsCompact K)
     obtain ⟨c, hc, hce⟩ := mem_seg.mp hmem
     have hc0 : c ≠ 0 := by
       rintro rfl
-      exact hq p hp (by simpa [q] using hce.symm)
+      exact hq p hp (by simpa only [Complex.ofReal_zero, zero_mul, q] using hce.symm)
     have hc1 : c ≠ 1 := by
       rintro rfl
       have : h₀ (toRI (2 * p)) = h₀ (toRI p) := by
@@ -2615,7 +2615,7 @@ theorem op6001 : ¬ CompactOpenQuestions.CompactOpenGroupNiemytzkiPlane := fun h
 /-- TBE-OP-6005: the rational tangent disc topology. -/
 theorem op6005 : ¬ CompactOpenQuestions.CompactOpenGroupRationalTangentDisc :=
   not_compactOpenHomeoGroup (S := RationalTangentDisc.carrier) (fun _ hp ↦ Or.inl hp)
-    (Or.inr ⟨0, by simp [toPlane_axisPt]⟩)
+    (Or.inr ⟨0, by simp only [Rat.cast_zero, toPlane_axisPt]⟩)
 
 end TopologyByExample.OpenProblems.Solutions.NiemytzkiCompactOpen
 
@@ -2679,7 +2679,7 @@ theorem FixedOff.one_le (hf : FixedOff φ A B) (hA : 1 ≤ A) {t : ℝ} (ht : 1 
 noncomputable def pt (t : ℝ) : ℝ × ℝ := (t⁻¹, sin t)
 
 theorem pt_mem {t : ℝ} (ht : 1 ≤ t) : pt t ∈ sineCurve :=
-  Or.inr ⟨t⁻¹, ⟨inv_pos.2 (by linarith), inv_le_one_of_one_le₀ ht⟩, by simp [pt]⟩
+  Or.inr ⟨t⁻¹, ⟨inv_pos.2 (by linarith), inv_le_one_of_one_le₀ ht⟩, by simp only [inv_inv, pt]⟩
 
 theorem fst_mem_Ioc {p : TopologistsSineCurve} (h : 0 < p.val.1) : p.val.1 ∈ Ioc 0 1 :=
   (of_mem_graph (mem_graph_of_pos p.property h)).1
@@ -3522,7 +3522,7 @@ theorem continuous_of_forall {Y : Type*} [TopologicalSpace Y] {f : BiconnectedBr
 
 theorem continuous_lift (s : PortHomeo) : Continuous (lift (B := B) s) := by
   classical
-  refine continuous_of_forall (by simpa [Function.comp_def, lift] using continuous_base)
+  refine continuous_of_forall (by simpa only [Function.comp_def, lift] using continuous_base)
     fun w ↦ ?_
   have : lift s ∘ copy w = copy (lift s w) ∘ fun x ↦ if w = root then s.toHomeo x else x :=
     funext fun x ↦ lift_copy s w x

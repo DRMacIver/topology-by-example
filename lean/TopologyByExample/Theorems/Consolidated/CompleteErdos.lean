@@ -306,8 +306,8 @@ theorem eventually_encode_decode {ι : Type*} {l : Filter ι} {s : ι → Levels
       filter_upwards [ih, h k] with j hj hk
       simp only [before, used, hj.1, hj.2, hk, and_self]
   have H := (acc n).and (h n)
-  exact ⟨H.mono fun j hj ↦ by simp [encode, hj.1.1, hj.2],
-    H.mono fun j hj ↦ by simp [decode, hj.1.2, hj.2]⟩
+  exact ⟨H.mono fun j hj ↦ by simp only [encode, hj.1.1, hj.2],
+    H.mono fun j hj ↦ by simp only [decode, hj.1.2, hj.2]⟩
 
 end TopologyByExample.OpenProblems.Solutions.ErdosCoding
 
@@ -415,7 +415,7 @@ private theorem term_col (s : ℕ → Finset ℕ) (hd : Pairwise fun k l ↦ Dis
       summable_of_ne_finset_zero (s := {k}) fun l hl ↦
         term_col_eq s hd hk l (Finset.notMem_singleton.1 hl)
     have hterm : (∑' l, term s l i) = c i ^ 2 :=
-      (tsum_eq_single k (term_col_eq s hd hk)).trans (by simp [term, hk, hmem hk])
+      (tsum_eq_single k (term_col_eq s hd hk)).trans (by simp only [term, hk, ↓reduceIte, hmem hk])
     exact hterm ▸ hs.hasSum
   · have hnone : ∀ k, i ∉ s k := not_exists.1 hi
     simp only [term, hnone, ↓reduceIte, hzero i hnone, ne_eq, OfNat.ofNat_ne_zero,
@@ -610,7 +610,7 @@ private theorem uniformExtensions : PolishSpaces.UniformCDHExtensions BooleanErd
   let M : ℕ := B.sup fun y ↦ if h : y ∈ B then (hdiff y h).choose else 0
   let U : Set BooleanErdosModel := {z | ∀ i ≤ M, z.val i = x₀.val i}
   let gap : ℝ := 1 / (↑M + 1)
-  have hgap : 0 < gap := by dsimp [gap]; positivity
+  have hgap : 0 < gap := by dsimp only [gap]; positivity
   have hU_sep {z₁ z₂ : BooleanErdosModel} (hd : dist z₁ z₂ < gap) :
       z₁ ∈ U ↔ z₂ ∈ U := by
     have heq : ∀ i ≤ M, z₁.val i = z₂.val i := fun i hi ↦
@@ -876,7 +876,7 @@ private theorem forward_card (x : CompleteErdos) (k : ℕ) :
 
 private def packedPoint (x : CompleteErdos) : CompleteErdos :=
   realize (forwardLevels x) (pack_disjoint _) ((summable_energy x).congr
-    fun k ↦ by simp [energy, forward_card])
+    fun k ↦ by simp only [energy, forward_card])
 
 private theorem level_packed (x : CompleteErdos) : level (packedPoint x) = forwardLevels x :=
   level_realize ..
@@ -903,7 +903,7 @@ private theorem back_card (b : BooleanErdosModel) (k : ℕ) :
 
 private def back (b : BooleanErdosModel) : CompleteErdos :=
   realize (backLevels b) (decode_disjoint _) ((summable_energy (forget b)).congr
-    fun k ↦ by simp [energy, back_card])
+    fun k ↦ by simp only [energy, back_card])
 
 private theorem level_back (b : BooleanErdosModel) : level (back b) = backLevels b :=
   level_realize ..

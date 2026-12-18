@@ -460,10 +460,10 @@ private theorem move_frame {A D E : Submodule ℂ H} [CompleteSpace A]
       Room (D ⊔ E)ᗮ (fun n ↦ (b⁻¹ * g * a) (p n)) := by
   obtain ⟨x, hm, ho, cross⟩ := alternating ha g
   have hx := room_of_subseq hm ho (fun i ↦ 4 * i) (fun i ↦ 4 * i + 2)
-    (by intro i j h; dsimp at h; omega) (by intro i j h; dsimp at h; omega)
+    (by intro i j h; dsimp only at h; omega) (by intro i j h; dsimp only at h; omega)
     (by intro i j; omega)
   have hy := room_of_subseq hm ho (fun i ↦ 2 * i + 1) (fun i ↦ 2 * i)
-    (by intro i j h; dsimp at h; omega) (by intro i j h; dsimp at h; omega)
+    (by intro i j h; dsimp only at h; omega) (by intro i j h; dsimp only at h; omega)
     (by intro i j; omega)
   obtain ⟨a, hap, ha'⟩ := match_room hp hx
   obtain ⟨b, hbp, hb'⟩ := match_room hp hy
@@ -479,11 +479,11 @@ private theorem move_frame {A D E : Submodule ℂ H} [CompleteSpace A]
     rw [hbp]
     exact cross _ _ (by omega)
   have hn : Orthonormal ℂ t :=
-    ((ho.comp (fun i ↦ 2 * i) (by intro i j h; dsimp at h; omega)).comp_linearIsometryEquiv
+    ((ho.comp (fun i ↦ 2 * i) (by intro i j h; dsimp only at h; omega)).comp_linearIsometryEquiv
       (toLIE g)).comp_linearIsometryEquiv (toLIE b).symm
   refine ⟨a, b, ha', hb', ?_⟩
   have ht' := room_of_subseq ht hn (fun i ↦ 2 * i) (fun i ↦ 2 * i + 1)
-    (by intro i j h; dsimp at h; omega) (by intro i j h; dsimp at h; omega)
+    (by intro i j h; dsimp only at h; omega) (by intro i j h; dsimp only at h; omega)
     (by intro i j; omega)
   convert ht' using 1
   funext i
@@ -514,7 +514,7 @@ public theorem generate_stabilizer (A D E : Submodule ℂ H) (hA : IsClosed (A :
       (r j).property.2 _ (p i).property⟩
   have hz := room_of_subseq (A := R) (x := fun i ↦ (r i : H)) (fun i ↦ (r i).property) ho
     (fun i ↦ 2 * i) (fun i ↦ 2 * i + 1)
-    (by intro i j h; dsimp at h; omega) (by intro i j h; dsimp at h; omega)
+    (by intro i j h; dsimp only at h; omega) (by intro i j h; dsimp only at h; omega)
     (by intro i j; omega)
   have hrb : R ≤ (D ⊔ E)ᗮ := fun _ hx ↦ perp_sup hx.2
     ((Submodule.mem_orthogonal' _ _).mpr fun _ hy ↦ hE hy _ hx.1)
@@ -1093,7 +1093,7 @@ private def trivRep : FinUnitaryRep G 1 :=
   ⟨⟨fun _ ↦ ⟨fun _ _ ↦ 1, by simp⟩,
     continuous_of_discreteTopology⟩, by
       funext i j
-      simp [matId, Subsingleton.elim i j],
+      simp only [RCLike.star_def, ContinuousMap.coe_mk, Subsingleton.elim i j, matId, ↓reduceIte],
     fun g h ↦ by funext i j; simp [matMul]⟩
 
 private theorem trivRep_apply (p : ChuQuasiDual G) : (p.val 1 trivRep).val 0 0 = 1 := by
@@ -1149,7 +1149,7 @@ private theorem plusTriv_apply (p : ChuQuasiDual G) (π : FinUnitaryRep G n) :
         simp only [pad, RCLike.star_def, Fin.lastCases_castSucc, Fin.lastCases_last]
       · fin_cases i
         change pad (π.val g).val (Fin.last n) j.castSucc = 0
-        simp [pad])
+        simp only [pad, RCLike.star_def, Fin.lastCases_last, Fin.lastCases_castSucc])
   funext i j
   cases i using Fin.lastCases <;> cases j using Fin.lastCases <;> simp only [pad,
     Fin.lastCases_last, Fin.lastCases_castSucc]
@@ -1641,7 +1641,7 @@ private theorem pullback_basis (a : G) (ha : Dense {g : G | ∃ k : ℤ, g = a ^
   · intro n d D hD
     have hv : (fun g : G ↦ g / a ^ d) ⁻¹' (V n).val ∈ 𝓝 (a ^ d) :=
       (continuous_id.div_const _).continuousAt.preimage_mem_nhds
-        (by simpa using (V n).property.1)
+        (by simpa only [id_eq, div_self'] using (V n).property.1)
     obtain ⟨_, hk, k, hkd, rfl⟩ := mem_closure_iff_nhds.mp (dense_powers_of_bohr a ha hc hD
       (a ^ d)) _ hv
     exact ⟨k, hkd, show a ^ (k - d) ∈ (V n).val by rw [zpow_sub, ← div_eq_mul_inv]; exact hk⟩
@@ -1654,7 +1654,7 @@ theorem witness_of_glasner (h : GlasnerMonotheticMapNotExtremelyAmenable) : Inte
   obtain ⟨S, hs, W, hw, hne, hmiss⟩ := h
   obtain ⟨_, ⟨d, rfl⟩, hd⟩ := ha.exists_mem_open hw hne
   have hv : (fun g : G ↦ g * a ^ d) ⁻¹' W ∈ 𝓝 1 :=
-    (hw.preimage (continuous_mul_const _)).mem_nhds (by simpa using hd)
+    (hw.preimage (continuous_mul_const _)).mem_nhds (by simpa only [mem_preimage, one_mul] using hd)
   obtain ⟨U, hu, hsub⟩ := pullback_basis a ha hc (injective_powers a ha hc hn) hv
   refine ⟨U, S, d, hu, hs, fun x hx y hy hxy ↦ hmiss ⟨a ^ (x - y), ?_, x - y,
     ⟨x, hx, y, hy, rfl⟩, rfl⟩⟩
@@ -1961,7 +1961,7 @@ theorem isBoundedGroup : IsBoundedGroup IntervalGroup := by
       rw [abs_sub_comm] at h
       push_cast
       linarith
-  have htN : t N = 1 := Subtype.ext (by simp [t, div_self hNpos.ne'])
+  have htN : t N = 1 := Subtype.ext (by simp only [div_self hNpos.ne', min_self, Icc.coe_one, t])
   simpa only [ge_iff_le, htN, chain_one, inv_inv] using key N
 
 /-! ### Failure of functional balance -/
@@ -2335,7 +2335,7 @@ theorem overlap (L : Displacement (UnitarySOT H)) {ε : ℝ} (hε : 0 < ε)
     exact ⟨(a _).property, fun y hy => Submodule.mem_orthogonal_singleton_iff_inner_left.mp (hd hy)⟩
   have h' := a.orthonormal.comp_linearIsometry A.subtypeₗᵢ
   refine ⟨D, E, Submodule.isClosed_topologicalClosure _, hD, hE, hdim,
-    inf_of_seq (v := e) (h'.comp (fun i => 2 * i) (by intro i j h; dsimp at h; omega)) _ he,
+    inf_of_seq (v := e) (h'.comp (fun i => 2 * i) (by intro i j h; dsimp only at h; omega)) _ he,
     inf_of_seq (v := r) (h'.comp (fun i => 2 * i + 1) (by intro i j h; dsimp at h; omega)) _ hr, ?_⟩
   have hw (n : ℕ) : w (b n) ∈ D ⊔ E := by
     have hps (i) : (P s)⁻¹ (c i) = c (flip s i) := by
@@ -2408,7 +2408,7 @@ theorem discrete_of_phases (W : Set (UnitarySOT H)) (hW : W ∈ 𝓝 1)
     exact fun v => (ha n v).le
   obtain ⟨z,_,φ,hφ,hz⟩ := (isCompact_closedBall _ _).tendsto_subseq hball
   let C := 1 + ∑ v ∈ F, ‖v‖
-  have hC : 0 < C := by dsimp [C]; positivity
+  have hC : 0 < C := by dsimp only [C]; positivity
   obtain ⟨k,hk⟩ := Metric.cauchySeq_iff.mp hz.cauchySeq (r/C) (div_pos hr hC)
   let m := φ k
   let n := φ (k+1)
@@ -2611,7 +2611,7 @@ theorem not_isReflexivelyRep_of_continuousMap {G : Type} [Group G] [TopologicalS
         simp only [List.pairwise_cons, List.mem_cons, forall_eq_or_imp] at hpw
         obtain ⟨⟨h12, _⟩, h2r, hpwr⟩ := hpw
         obtain ⟨ih0, ih1⟩ := ih rest n₂ hrest hpwr fun n hn => (h2r n hn).le
-        have m1 := hmono x (hM n₁ (by simp))
+        have m1 := hmono x (hM n₁ (by simp only [List.mem_cons, true_or]))
         have m2 := hmono x h12.le
         simp only at m1 m2
         simp only [altWord, wordProd_cons_cons, hmul, ContinuousMap.add_apply, hia, hib]
@@ -2646,8 +2646,8 @@ theorem not_isReflexivelyRep_of_continuousMap {G : Type} [Group G] [TopologicalS
   set ms := ns.take k with hms
   set ls := ns.drop k with hls
   have hns : ns = ms ++ ls := (List.take_append_drop k ns).symm
-  have hmslen : ms.length = k := by simp [hms, hlen]; omega
-  have hlslen : ls.length = k := by simp [hls, hlen]; omega
+  have hmslen : ms.length = k := by simp only [hms, List.length_take, hlen, inf_eq_left]; omega
+  have hlslen : ls.length = k := by simp only [hls, List.length_drop, hlen]; omega
   have hpw' := hpw
   rw [hns, List.pairwise_append] at hpw'
   obtain ⟨-, -, hcross⟩ := hpw'
@@ -2677,7 +2677,7 @@ theorem not_isReflexivelyRep_of_continuousMap {G : Type} [Group G] [TopologicalS
       rw [List.map_congr_left (g := fun _ => (0 : ℝ)) fun n hn => by simp [hms0 n hn]]
       simp only [List.map_const', List.sum_replicate, nsmul_zero]
     have hs2 : (ls.map fun n => c * f n x).sum = k * c := by
-      rw [List.map_congr_left (g := fun _ => c) fun n hn => by simp [hls1 n hn]]
+      rw [List.map_congr_left (g := fun _ => c) fun n hn => by simp only [hls1 n hn, mul_one]]
       simp only [List.map_const', hlslen, List.sum_replicate, nsmul_eq_mul]
     rw [hs1, hs2, hc]
     field_simp
@@ -3711,7 +3711,7 @@ one-point compactification vanishing at infinity. -/
 def cZeroIndicator (n : ℕ) : C(OnePoint ℕ, ℝ) :=
   OnePoint.continuousMapMkNat (fun i => if i < n then 1 else 0) 0
     (tendsto_const_nhds.congr' ((eventually_ge_atTop n).mono fun i hi => by
-      simp [not_lt.2 hi]))
+      simp only [not_lt.2 hi, ↓reduceIte]))
 
 @[simp] theorem cZeroIndicator_some (n i : ℕ) :
     cZeroIndicator n (i : OnePoint ℕ) = if i < n then 1 else 0 := rfl

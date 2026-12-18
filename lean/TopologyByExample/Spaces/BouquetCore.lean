@@ -174,7 +174,7 @@ private lemma isReducedWord_replicate_flatten {ι : Type*} {w : List (ι × Bool
       | nil => rw [hw'] at hp; simp only [List.getLast?_nil, reduceCtorEq] at hp
       | cons hd tl =>
         rw [hw', List.cons_append] at hq
-        exact hcyc p q hp (by simpa [hw'] using hq)
+        exact hcyc p q hp (by simpa only [hw', List.head?_cons, Option.some.injEq] using hq)
 
 /-- Every free group `FreeGroup ι` is torsion-free. -/
 theorem freeGroup_torsionFree {ι : Type*} (g : FreeGroup ι) (n : ℕ) (hn : n ≠ 0)
@@ -387,7 +387,7 @@ def freeGroupAbelianizationEquiv (ι : Type*) :
   let invFun : Multiplicative (ι →₀ ℤ) →* Group.Abelianization (FreeGroup ι) :=
     { toFun := fun x ↦ Additive.toMul (invAdd (Multiplicative.toAdd x))
       map_one' := by simp only [toAdd_one, map_zero, toMul_zero]
-      map_mul' := fun a b ↦ by simp }
+      map_mul' := fun a b ↦ by simp only [toAdd_mul, map_add, toMul_add] }
   refine
     { toFun := toFun
       invFun := invFun
@@ -447,7 +447,7 @@ def freeGroupAbelianizationEquiv (ι : Type*) :
                   Group.Abelianization.lift_apply_of, FreeGroup.lift_apply_of, toFun]
           rw [h2]
           change n • Finsupp.single i (1 : ℤ) = Finsupp.single i n
-          simp }
+          simp only [Finsupp.smul_single, Int.zsmul_eq_mul, mul_one] }
 
 /-- Multiplying a free-group element on the right by a generator either appends `(i, true)` or
 cancels a trailing `(i, false)`. -/
@@ -485,7 +485,7 @@ private lemma freeGroup_mul_of_toWord {ι : Type*} [DecidableEq ι] (g : FreeGro
         have hq' : q = (i, true) := by simpa only [List.head?_cons, Option.some.injEq] using hq.symm
         rw [hp', hq']
         rintro ⟨h1, h2⟩
-        exact hlast (Prod.ext h1 (by simpa using h2))
+        exact hlast (Prod.ext h1 (by simpa only [Bool.not_true] using h2))
       have happ_red : IsReducedWord (g.toWord ++ [(i, true)]) :=
         isReducedWord_append hred trivial hmid
       rw [FreeGroup.toWord_mul, FreeGroup.toWord_of, reduce_eq_of_isReducedWord happ_red]
@@ -726,7 +726,7 @@ lemma circle_exp_two_pi_ne_one {r : ℝ} (h0 : 0 < r) (h1 : r < 1) :
     exact mul_left_cancel₀ hpi.ne' this
   rw [hrm] at h0 h1
   have hm0 : (0 : ℤ) < m := Int.cast_pos.mp h0
-  have hm1 : m < (1 : ℤ) := Int.cast_lt.mp (by simpa using h1)
+  have hm1 : m < (1 : ℤ) := Int.cast_lt.mp (by simpa only [Int.cast_one] using h1)
   omega
 
 lemma circle_exp_two_pi_injOn :
@@ -740,7 +740,7 @@ lemma circle_exp_two_pi_injOn :
     exact mul_left_cancel₀ hpi.ne' this
   have hlt1 : (m : ℝ) < 1 := by linarith [hr₁.2, hr₂.1]
   have hgt : (-1 : ℝ) < (m : ℝ) := by linarith [hr₁.1, hr₂.2]
-  have hm1 : m < 1 := Int.cast_lt.mp (by simpa using hlt1)
+  have hm1 : m < 1 := Int.cast_lt.mp (by simpa only [Int.cast_one] using hlt1)
   have hm2 : -1 < m := Int.cast_lt.mp (by simpa using hgt)
   have hm0 : m = 0 := by omega
   subst hm0
@@ -797,7 +797,7 @@ lemma unitToCircle_eq_iff {t₁ t₂ : I} :
       exact mul_left_cancel₀ hpi.ne' this
     have hle1 : (m : ℝ) ≤ 1 := by linarith [t₁.property.2, t₂.property.1]
     have hge : (-1 : ℝ) ≤ (m : ℝ) := by linarith [t₁.property.1, t₂.property.2]
-    have hm1 : m ≤ 1 := Int.cast_le.mp (by simpa using hle1)
+    have hm1 : m ≤ 1 := Int.cast_le.mp (by simpa only [Int.cast_one] using hle1)
     have hm2 : -1 ≤ m := Int.cast_le.mp (by simpa using hge)
     have hcases : m = -1 ∨ m = 0 ∨ m = 1 := by omega
     rcases hcases with rfl | rfl | rfl
@@ -1573,7 +1573,7 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap (proj (ι := ι)) (Fr
             · intro h
               simp only [proj, Bouquet.pt.injEq] at h
               rcases h with ⟨rfl, rfl⟩
-              exact ⟨g₁ * g₂⁻¹, by simp [smul_edgePt]⟩
+              exact ⟨g₁ * g₂⁻¹, by simp only [smul_edgePt, inv_mul_cancel_right]⟩
             · rintro ⟨h, hh⟩
               simp only [smul_edgePt, edgePt.injEq] at hh
               rcases hh with ⟨_, rfl, rfl⟩

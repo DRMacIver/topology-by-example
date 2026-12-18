@@ -164,7 +164,7 @@ def permOf (h : R.check P = true) (l : ℕ) : Equiv.Perm (Fin R.deg) where
   toFun i := ⟨R.act l i, act_lt h l i.isLt⟩
   invFun i := ⟨R.act (inv l) i, act_lt h (inv l) i.isLt⟩
   left_inv i := Fin.ext (act_inv_act h l i.isLt)
-  right_inv i := Fin.ext (by simpa [inv_inv] using act_inv_act h (inv l) i.isLt)
+  right_inv i := Fin.ext (by simpa only [inv_inv] using act_inv_act h (inv l) i.isLt)
 
 theorem permOf_apply (h : R.check P = true) (l : ℕ) (i : Fin R.deg) :
     (permOf h l i).val = R.act l i.val := rfl
@@ -340,7 +340,7 @@ def hom (h : R.check P = true) : P.Group →* Multiplicative ℤ :=
       rintro _ ⟨r, hr, rfl⟩
       rw [lift_evalWord h]
       simp only [check, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
-      simp [h.2 r hr])
+      simp only [h.2 r hr, ofAdd_zero])
 
 theorem hom_elem (h : R.check P = true) (w : List ℕ) :
     hom h (P.elem w) = Multiplicative.ofAdd (R.wordWeight w) :=
@@ -441,7 +441,7 @@ theorem letterMat_mul_inv (h : R.check P = true) (l : ℕ) :
   by_cases hl : l / 2 < R.fwd.length
   · have hl2 : l / 2 < R.bwd.length := by omega
     have := h3 (R.fwd[l / 2], R.bwd[l / 2]) (List.mem_iff_getElem.2 ⟨l / 2, by simp; omega,
-      by simp⟩)
+      by simp only [List.getElem_zip]⟩)
     simp only [blt_true hl, Bool.cond_true,
       List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hl, List.getElem?_eq_getElem hl2,
       Option.getD_some]
@@ -451,7 +451,7 @@ theorem letterMat_mul_inv (h : R.check P = true) (l : ℕ) :
     · have h2' : inv l % 2 = 0 := by unfold inv; omega
       simp only [h2, cond_eq_ite, Nat.beq_eq, one_ne_zero, ↓reduceIte, h2', Nat.beq_refl, this.2]
   · have hb : Nat.blt (l / 2) R.fwd.length = false :=
-      Bool.eq_false_iff.2 (by simpa [Nat.blt_eq] using hl)
+      Bool.eq_false_iff.2 (by simpa only [ne_eq, Nat.blt_eq, not_lt] using hl)
     simp only [hb, Bool.cond_false]
     rfl
 
@@ -2550,7 +2550,7 @@ def homotopyEquivGlueClosedRetraction {A B : Set X}
   have h₁ (x : X) : H (1, x) ∈ B := by
     by_cases hx : x ∈ B
     · rwa [hHB _ hx]
-    · have ha : x ∈ A := ((show x ∈ A ∪ B by simp [hAB]).resolve_right hx)
+    · have ha : x ∈ A := ((show x ∈ A ∪ B by simp only [hAB, mem_univ]).resolve_right hx)
       rw [hHA _ ha, D.apply_one]
       exact (r ⟨x, ha⟩).property.2
   let R : C(X, B) :=
@@ -2923,7 +2923,7 @@ def toSupported (s : Set α) [Fintype s] (w : ↑(supported s)) : Realization s 
     refine Finset.sum_congr rfl fun a _ ↦ ?_
     by_cases ha : a ∈ s
     · simp only [ha, ↓reduceIte]
-    · simp [ha, w.property a ha], fun _ _ ↦ w.val.weight_comparable⟩
+    · simp only [ha, ↓reduceIte, w.property a ha], fun _ _ ↦ w.val.weight_comparable⟩
 
 /-- The order realization of an induced subposet is the subspace of the original
 realization supported on its vertices. -/
@@ -3037,7 +3037,7 @@ def normalizeSupported {s : Set α} (w : Realization α) (h : 0 < vertexMass s w
   · intro a b ha hb
     have key (u : α) (hu : 0 < g u) : 0 < w.weight u := by
       by_cases hs : u ∈ s
-      · exact (div_pos_iff_of_pos_right h).1 (by simpa [g, hs] using hu)
+      · exact (div_pos_iff_of_pos_right h).1 (by simpa only [hs, ↓reduceIte, g] using hu)
       · simp only [hs, ↓reduceIte, lt_self_iff_false, g] at hu
     exact w.weight_comparable (key _ ha) (key _ hb)
   · intro a ha
@@ -3669,7 +3669,7 @@ open scoped Classical in
 def supportedVertex {s : Set α} {a : α} (ha : a ∈ s) : ↑(supported s) :=
   ⟨vertex a, fun b hb ↦ by
     have hne : b ≠ a := fun e ↦ hb (e.symm ▸ ha)
-    simp [vertex_weight, hne]⟩
+    simp only [vertex_weight, hne, ↓reduceIte]⟩
 
 open scoped Classical in
 /-- A point supported on a singleton is its vertex. -/
@@ -3714,7 +3714,7 @@ def homotopyEquivDeleteOfContractibleLink (a : α) [Fintype ↑(({a} : Set α)�
     constructor
     · rintro ⟨hw, hw'⟩ b hb
       by_cases hba : b = a
-      · exact hw' b (by simpa using hba)
+      · exact hw' b (by simpa only [mem_compl_iff, mem_singleton_iff, Decidable.not_not] using hba)
       · exact hw b (by simp [s, hb, hba])
     · intro hw
       refine ⟨fun b hb ↦ hw b (fun hbl ↦ hb (Or.inl hbl)), fun b hb ↦ ?_⟩

@@ -52,7 +52,7 @@ theorem exists_isOpenEmbedding_real_circle (x : Circle) :
     ∃ e : ℝ → Circle, IsOpenEmbedding e ∧ e 0 = x := by
   obtain ⟨φ⟩ := Circle.nonempty_onePoint_real_homeomorph
   let c : Circle := x * (φ ((0 : ℝ) : OnePoint ℝ))⁻¹
-  refine ⟨fun t ↦ c * φ ((t : ℝ) : OnePoint ℝ), ?_, by simp [c]⟩
+  refine ⟨fun t ↦ c * φ ((t : ℝ) : OnePoint ℝ), ?_, by simp only [inv_mul_cancel_right, c]⟩
   exact (Homeomorph.mulLeft c).isOpenEmbedding.comp
     (φ.isOpenEmbedding.comp OnePoint.isOpenEmbedding_coe)
 
@@ -762,7 +762,7 @@ theorem broom : SemiSimple InfiniteBroom := by
       rcases (p t).property with h | h
       · obtain ⟨n, _, he⟩ := mem_bristles.mp h
         exact .inr ⟨n, by simp [s, he, (ho t).ne']⟩
-      exact .inl (by simp [s, show (p t).val.2 = 0 from h.2])
+      exact .inl (by simp only [show (p t).val.2 = 0 from h.2, zero_div, s])
     have he := ht.isTotallyDisconnected _ (Subset.refl _) (isPreconnected_range hs)
     apply project p continuous_subtypeVal.fst
     intro a b h
@@ -834,7 +834,7 @@ theorem nested : SemiSimple NestedRectangles := by
     exact h ▸ halfWidth_pos n
   have flip (a : ℝ) : ∃ b : ℝ, |b| = 1 ∧ 0 ≤ b*a := by
     rcases le_total 0 a with h | h
-    · exact ⟨1, by simp, by simpa⟩
+    · exact ⟨1, by simp only [abs_one], by simpa only [one_mul]⟩
     exact ⟨-1, by simp, by simpa⟩
   obtain ⟨s, hs, hs'⟩ := flip x.val.1
   obtain ⟨t, ht, ht'⟩ := flip (y x.val.2)
@@ -855,7 +855,7 @@ theorem nested : SemiSimple NestedRectangles := by
   have hv : -level (p u) < A (p v) ∧ -level (p u) < B (p v) := by rw [← h']; exact h v
   obtain ⟨h₁,h₂⟩ := corner (hm u) ((hm v).trans h') (h u).1 (h u).2 hv.1 hv.2 huv
   exact Subtype.ext (Prod.ext (mul_left_cancel₀ (show s ≠ 0 by intro h; simp [h] at hs) h₁)
-    (hi (mul_left_cancel₀ (show t ≠ 0 by intro h; simp [h] at ht) h₂)))
+    (hi (mul_left_cancel₀ (show t ≠ 0 by intro h; simp only [h, abs_zero, zero_ne_one] at ht) h₂)))
 
 open SineCurves
 
@@ -1544,7 +1544,7 @@ theorem hasIsolatedPoint_wedge_of_ultraconnected [UltraconnectedSpace Y] [Nontri
     rw [mem_singleton_iff] at hz hz'
     exact hy' (hz'.symm.trans (hz.trans hyy))
   have hopen : IsOpen (WedgeAt.inr '' ({y} : Set Y) : Set (WedgeAt X Y x₀ y₀)) :=
-    WedgeAt.isOpen_image_inr_of_notMem hy (by simpa using hne.symm)
+    WedgeAt.isOpen_image_inr_of_notMem hy (by simpa only [mem_singleton_iff, ne_eq] using hne.symm)
   refine (Homeomorph.hasIsolatedPoint_iff (equivWedgeAt (X := X) (Y := Y))).mpr
     ⟨⟨WedgeAt.inr y, ?_⟩⟩
   simpa only [image_singleton] using hopen
@@ -1566,7 +1566,7 @@ theorem hasIsolatedPoint_wedge_of_ultraconnected_left [UltraconnectedSpace X] [N
     rw [mem_singleton_iff] at hz hz'
     exact hx' (hz'.symm.trans (hz.trans hxx))
   have hopen : IsOpen (WedgeAt.inl '' ({x} : Set X) : Set (WedgeAt X Y x₀ y₀)) :=
-    WedgeAt.isOpen_image_inl_of_notMem hx (by simpa using hne.symm)
+    WedgeAt.isOpen_image_inl_of_notMem hx (by simpa only [mem_singleton_iff, ne_eq] using hne.symm)
   refine (Homeomorph.hasIsolatedPoint_iff (equivWedgeAt (X := X) (Y := Y))).mpr
     ⟨⟨WedgeAt.inl x, ?_⟩⟩
   simpa only [image_singleton] using hopen

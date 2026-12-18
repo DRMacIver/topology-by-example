@@ -70,7 +70,7 @@ theorem PixleyRoy.character_eq_aleph0 {X : Type} [TopologicalSpace X]
     refine ⟨fun n ↦ (f n).val, fun n ↦ hopen (f n).val (f n).property, fun U hU hxU ↦ ?_⟩
     obtain ⟨b, hb, hbU⟩ := hbase U hU hxU
     obtain ⟨n, hn⟩ := hf ⟨b, hb⟩
-    exact ⟨n, by simpa [hn] using hbU⟩
+    exact ⟨n, by simpa only [hn] using hbU⟩
   choose B hBopen hBbase using hfc
   let U : ℕ → Set X := fun n ↦ ⋃ x ∈ F.toFinset, ⋂ k ≤ n, B x k
   have hUopen : ∀ n, IsOpen (U n) := fun n ↦
@@ -406,7 +406,7 @@ theorem lindelofDegree_eq_aleph0 (hL : lindelofDegree Y = (ℵ₀ : Cardinal.{0}
   have hMct : #M ≤ (ℵ₀ : Cardinal.{0}) := by
     have hsub : M ⊆ ⋃ n : ℕ, (fun y ↦ (n + N, y)) '' {y : Y | ofPair (n + N, y) ∉ u₀} := by
       rintro ⟨n, y⟩ ⟨hn, hnot⟩
-      refine mem_iUnion.mpr ⟨n - N, y, ?_, by simp [Nat.sub_add_cancel hn]⟩
+      refine mem_iUnion.mpr ⟨n - N, y, ?_, by simp only [Nat.sub_add_cancel hn]⟩
       simpa only [Nat.sub_add_cancel hn, mem_ofPred_eq] using hnot
     calc
       #M ≤ #(⋃ n : ℕ, (fun y ↦ (n + N, y)) '' {y : Y | ofPair (n + N, y) ∉ u₀}) :=
@@ -514,7 +514,7 @@ theorem character_eq [Infinite Y] [T1Space Y]
         · exact hapex
         · by_contra hnot
           have hmem : z ∈ (hN m hm).toFinset := (Set.Finite.mem_toFinset _).mpr hnot
-          exact hz (by simp [g, hm, hmem])
+          exact hz (by simp only [ge_iff_le, hm, ↓reduceDIte, hmem, g])
       have hcardB : #ℬ ≤ card Y := by
         have hfin : #(Finset Y) = #Y := Cardinal.mk_finset_of_infinite Y
         calc
@@ -587,7 +587,7 @@ theorem character_eq [Infinite Y] [T1Space Y]
       have hne : (Sᶜ : Set Y).Nonempty := by
         by_contra hemp
         rw [Set.not_nonempty_iff_eq_empty, Set.compl_empty_iff] at hemp
-        exact absurd (hemp ▸ hSlt) (by simp)
+        exact absurd (hemp ▸ hSlt) (by simp only [mk_univ, lt_self_iff_false, not_false_eq_true])
       obtain ⟨y, hy⟩ := hne
       refine ⟨y, fun b hbn ↦ ?_⟩
       by_contra hnot
@@ -910,7 +910,7 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
           _ = max #(sigCantDenseSet κ) #((sigCantDenseSet κ)ᶜ : Set (Base κ)) := by
             rw [Cardinal.add_eq_max hge, max_self]
       exact not_lt.mpr (hadd ▸ this) hmax
-  exact (hEeq ▸ hEle).trans (by simpa using hJmk)
+  exact (hEeq ▸ hEle).trans (by simpa only [lift_eq_id, id_eq] using hJmk)
 
 theorem character_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     character (KatetovDenseSig κ) = (2 : Cardinal.{0}) ^ κ := by
@@ -1692,7 +1692,7 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
   have hleJ : #((indepSet (∅ : Set ((2 : Cardinal.{0}) ^ κ).out))ᶜ : Set _) ≤ #J :=
     Cardinal.mk_le_of_injective (f := fun i ↦ (⟨some i, hmust i⟩ : J)) fun _ _ h ↦
       Option.some_injective _ (congrArg Subtype.val h)
-  exact (hcomp.trans hleJ).trans (by simpa using hJmk)
+  exact (hcomp.trans hleJ).trans (by simpa only [lift_eq_id, id_eq] using hJmk)
 
 theorem character_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     character (SepFilterSig κ) = (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ) := by
@@ -1823,7 +1823,7 @@ theorem bethOmega_lt_pow_aleph0 : bethOmega < bethOmega ^ (ℵ₀ : Cardinal.{0}
     have hne : (Aᶜ : Set S).Nonempty := by
       by_contra hemp
       rw [Set.not_nonempty_iff_eq_empty, Set.compl_empty_iff] at hemp
-      exact absurd (hemp ▸ hAlt) (by simp)
+      exact absurd (hemp ▸ hAlt) (by simp only [mk_univ, lt_self_iff_false, not_false_eq_true])
     obtain ⟨y, hy⟩ := hne
     exact ⟨y, fun x hEq ↦ hy ⟨x, hEq⟩⟩
   choose f hf using hex
@@ -2678,7 +2678,7 @@ theorem exists_countable_coinitial {α : Type} [LinearOrder α] [WellFoundedLT �
   · intro f hfA
     by_cases hfa : f = a
     · subst hfa
-      exact ⟨a, by simp [C, hfA], lexLe_refl a⟩
+      exact ⟨a, by simp only [hfA, ↓reduceIte, mem_insert_iff, mem_range, true_or, C], lexLe_refl a⟩
     · have hex : ∃ n : ℕ, f n ≠ a n := by
         by_contra hall; push Not at hall; exact hfa (funext hall)
       let k := Nat.find hex

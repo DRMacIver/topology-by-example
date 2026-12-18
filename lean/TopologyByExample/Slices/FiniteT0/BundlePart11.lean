@@ -948,7 +948,7 @@ theorem mem_range_zero {C : Cert} {T : ℕ} (h : C.Sound c T)
   have hT : 0 < T := by
     by_contra hT
     have := isEmpty_chain h (L := 0) (by omega)
-    exact isEmptyElim (⟨∅, by simp, rfl⟩ : Chain c.Space 0)
+    exact isEmptyElim (⟨∅, by simp only [Finset.coe_empty, IsChain.empty], rfl⟩ : Chain c.Space 0)
   have hid := congr($(identity_zero (R := R) C (h.rows _ hT)) x)
   simp only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.id_coe,
     id_eq, list_sum_apply] at hid
@@ -1296,7 +1296,7 @@ theorem not_torsionFreeHomologySpace_of_cert {C : Cert} {T : ℕ} (h : C.Sound c
     rw [Submodule.Quotient.mk_eq_zero] at this
     obtain ⟨y, hy⟩ := this
     have := hunit ⟨y, (toCycles_val k y).symm.trans (congrArg Subtype.val hy)⟩
-    exact hv (by simpa [Int.isUnit_iff] using this)
+    exact hv (by simpa only [Int.reduceNeg, Int.cast_eq, Int.isUnit_iff] using this)
   have hv0 : v ≠ 0 := (Block.sound_pair (h.blocks _ hB)).1
   refine hx0 (htf.out (k + 1) x v.natAbs (Int.natAbs_ne_zero.mpr hv0) ?_)
   have hmk : v.natAbs • w ∈ LinearMap.range (K.sc' (k + 2) (k + 1) k).moduleCatToCycles := by
@@ -1597,7 +1597,7 @@ theorem HomologyValues.agrees_ofCert {c : Code} {C : Cert} {T : ℕ} (h : C.Soun
       simp only [ofCert, Bool.not_eq_true', List.any_eq_false] at hv
       refine ⟨subsingleton_singularHomology_one_of_cert h (fun a ha ↦ ?_)
         fun v a b hB ↦ ?_⟩
-      · exact hv _ ha (by simp [Block.badAt])
+      · exact hv _ ha (by simp only [Block.badAt, Nat.beq_refl])
       · by_contra hu
         refine hv _ hB ?_
         simp only [Block.badAt, Block.unitZ, Nat.beq_refl, Bool.true_and, Bool.not_eq_true',

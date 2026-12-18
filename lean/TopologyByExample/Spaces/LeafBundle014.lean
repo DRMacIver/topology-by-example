@@ -69,7 +69,7 @@ private theorem coord (i : ℕ) : Test (fun x ↦ x.coord i) :=
   ⟨fun _ _ _ _ ↦ rfl, i + 1, fun _ _ h ↦ h _ (Nat.lt_succ_self i)⟩
 
 private theorem const (r : ℝ) : Test (fun _ ↦ r) :=
-  ⟨fun _ _ _ _ ↦ by simp, 0, fun _ _ _ ↦ rfl⟩
+  ⟨fun _ _ _ _ ↦ by simp only [sub_self, mul_zero, add_zero], 0, fun _ _ _ ↦ rfl⟩
 
 private theorem Test.add {f g : Space → ℝ} (hf : Test f) (hg : Test g) :
     Test (fun x ↦ f x + g x) := by
@@ -85,7 +85,7 @@ instance : T1Space Space := by
   intro x hx
   obtain ⟨i, hi⟩ := Function.ne_iff.mp (show x.coord ≠ a.coord from fun h ↦ hx (Space.ext h))
   refine ⟨_, ?_, op ((coord i).add (const (-a.coord i))), by
-    simpa [sub_eq_add_neg] using (sub_ne_zero.mpr hi)⟩
+    simpa only [ne_eq, mem_ofPred_eq, sub_eq_add_neg] using (sub_ne_zero.mpr hi)⟩
   intro y hy he
   have h : y = a := he
   subst y
@@ -160,7 +160,7 @@ def seq (n : ℕ) : Space :=
 instance : Nontrivial Space :=
   ⟨line 0, line 1, fun he ↦ by
     have := congrArg (fun x ↦ x.coord 0) he
-    simp [line] at this⟩
+    simp only [line, ite_self, ↓reduceIte, zero_ne_one] at this⟩
 
 private theorem on_line {f : Space → ℝ} (hf : Test f) (t : ℝ) :
     f (line t) = f (line 0) + t * (f (line 1) - f (line 0)) := by
@@ -190,7 +190,7 @@ theorem tendsto_seq (t : ℝ) : Tendsto seq atTop (𝓝 (line t)) := by
   obtain ⟨N, hN⟩ := hf.bounded
   filter_upwards [he, eventually_ge_atTop N] with n hn hn'
   change f (seq n) ≠ 0
-  rw [hN (seq n) (line n) (fun i hi ↦ by simp [seq, show i ≠ n + 1 by omega])]
+  rw [hN (seq n) (line n) (fun i hi ↦ by simp only [seq, show i ≠ n + 1 by omega, ↓reduceIte])]
   exact hn
 
 private theorem coord_mem (n m : ℕ) : (seq m).coord (n + 1) ≠ 0 ↔ n = m := by
@@ -762,7 +762,7 @@ private theorem arithmetic (F : Index → Index)
   have e (x y : ℤ) : F (x, y) = (u x, v y) :=
     Prod.ext (h₁ _ (x, 0) rfl) (h₂ _ (0, y) rfl)
   have eq (x y : ℤ) : u x + v y = u (x + y) + v 0 := by
-    simpa only [e] using h₃ (x, y) (x + y, 0) (by simp)
+    simpa only [e] using h₃ (x, y) (x + y, 0) (by simp only [add_zero])
   have eq' (y : ℤ) : u 0 + v y = u y + v 0 := by simpa only [zero_add] using eq 0 y
   let A : ℤ →+ ℤ :=
     { toFun := fun x ↦ u x - u 0
@@ -1245,7 +1245,7 @@ instance : TopologicalSpace Space where
     · intro x hx
       obtain ⟨f, hf, he⟩ := hu.1 x hx.1
       obtain ⟨g, hg, hg'⟩ := hv.1 x hx.2
-      exact ⟨_, hf.mul hg, by simp [he, hg']⟩
+      exact ⟨_, hf.mul hg, by simp only [he, hg', mul_one]⟩
     intro h N
     obtain ⟨f, hf, he, m, hm⟩ := hu.2 (h.mono inter_subset_left) N
     obtain ⟨g, hg, hg', n, hn⟩ := hv.2 (h.mono inter_subset_right) N
@@ -1300,7 +1300,7 @@ private theorem continuous_shift {f : Space → ℝ} (hf : Poly f) (v : Space) (
   obtain ⟨n, hn⟩ := v.bound
   obtain ⟨g, hg, he, M, hM⟩ := hu.2 ⟨h x, hx⟩ (max n N)
   have he' (y : Space) : g y = g (h y) := he y (h y) (fun i hi ↦ by
-    simp [h, shift, hn i (by omega)])
+    simp only [shift, hn i (by omega), mul_zero, add_zero, h])
   refine ⟨g, ⟨hg.1, fun y hy ↦ (he' y).trans (hg.2 (h y) hy)⟩,
     fun y z heq ↦ he y z (fun i hi ↦ heq i (by omega)), M, fun y hy ↦ ?_⟩
   exact hM y (fun i hi ↦ hy i (by omega))
@@ -1337,9 +1337,9 @@ theorem move {U : Set Space} (hu : IsOpen U) {a b : Space} (ha : a ∈ U) (hb : 
   let N := max (max m n) (max r s)
   obtain ⟨k, hk, hdep, M, hblock⟩ := hu.2 ⟨a, ha⟩ N
   let w : Space := ⟨fun i ↦ if N ≤ i ∧ i < M then 1 else 0, M, fun i hi ↦ by
-    simp [not_lt.mpr hi]⟩
+    simp only [not_lt.mpr hi, and_false, ↓reduceIte]⟩
   let d : Space := ⟨fun i ↦ b.coord i - a.coord i, N, fun i hi ↦ by
-    simp [hr i (by omega), hs i (by omega)]⟩
+    simp only [hs i (by omega), hr i (by omega), sub_self]⟩
   have hi (x t) : f (shift x w t) = f x :=
     hm _ _ fun i hi ↦ by simp only [shift, mul_ite, mul_one, mul_zero, show ¬N ≤ i by omega,
         false_and, ↓reduceIte, add_zero, w]
@@ -1387,12 +1387,12 @@ theorem slh : StronglyLocallyHomogeneousSpace Space :=
 
 /-- The first coordinate axis. -/
 def line (t : ℝ) : Space := ⟨fun i ↦ if i = 0 then t else 0, 1,
-  fun i hi ↦ by simp [show i ≠ 0 by omega]⟩
+  fun i hi ↦ by simp only [show i ≠ 0 by omega, ↓reduceIte]⟩
 
 /-- A sequence with a perturbation in each odd coordinate. -/
 def seq (n : ℕ) : Space := ⟨fun i ↦ if i = 2 * n + 1 then 1 else (line n).coord i,
   2 * n + 2, fun i hi ↦ by
-    simp [line, show i ≠ 2 * n + 1 by omega, show i ≠ 0 by omega]⟩
+    simp only [show i ≠ 2 * n + 1 by omega, ↓reduceIte, line, show i ≠ 0 by omega]⟩
 
 private theorem distinct : line 0 ≠ line 1 := by
   intro he
@@ -1404,19 +1404,19 @@ instance : Nontrivial Space := ⟨_, _, distinct⟩
 private theorem Poly.restrict {f : Space → ℝ} (hf : Poly f) :
     ∃ p : Polynomial ℝ, ∀ t, f (line t) = p.eval t := by
   induction hf with
-  | const r => exact ⟨Polynomial.C r, fun _ ↦ by simp⟩
+  | const r => exact ⟨Polynomial.C r, fun _ ↦ by simp only [Polynomial.eval_C]⟩
   | coord i =>
     by_cases h : i = 0
-    · exact ⟨Polynomial.X, fun _ ↦ by simp [line, h]⟩
-    exact ⟨0, fun _ ↦ by simp [line, h]⟩
+    · exact ⟨Polynomial.X, fun _ ↦ by simp only [line, h, ↓reduceIte, Polynomial.eval_X]⟩
+    exact ⟨0, fun _ ↦ by simp only [line, h, ↓reduceIte, Polynomial.eval_zero]⟩
   | add _ _ ih ig =>
     obtain ⟨p, hp⟩ := ih
     obtain ⟨q, hq⟩ := ig
-    exact ⟨p + q, fun t ↦ by simp [hp, hq]⟩
+    exact ⟨p + q, fun t ↦ by simp only [hp, hq, Polynomial.eval_add]⟩
   | mul _ _ ih ig =>
     obtain ⟨p, hp⟩ := ih
     obtain ⟨q, hq⟩ := ig
-    exact ⟨p * q, fun t ↦ by simp [hp, hq]⟩
+    exact ⟨p * q, fun t ↦ by simp only [hp, hq, Polynomial.eval_mul]⟩
 
 /-- All points of the line are limits of the sequence. -/
 theorem tendsto_seq (t : ℝ) : Tendsto seq atTop (𝓝 (line t)) := by
@@ -1435,7 +1435,7 @@ theorem tendsto_seq (t : ℝ) : Tendsto seq atTop (𝓝 (line t)) := by
   refine eventually_atTop.mpr ⟨max N (m + 1), fun n hn ↦ hv ?_⟩
   by_contra h
   have he' := hf.2 (seq n) h
-  rw [hN (seq n) (line n) (fun i hi ↦ by simp [seq, show i ≠ 2 * n + 1 by omega]),
+  rw [hN (seq n) (line n) (fun i hi ↦ by simp only [seq, show i ≠ 2 * n + 1 by omega, ↓reduceIte]),
     hp] at he'
   exact (show m < n by omega).not_ge (hm (show n ∈ {n : ℕ | p.IsRoot (n : ℝ)} from he'))
 
@@ -2183,7 +2183,7 @@ private theorem op (i) : IsOpen (patch i) := by
   rintro (j | ⟨j, k⟩ | f) h
   · refine ⟨0, ?_⟩
     rintro _ hv m rfl
-    exact h m (hv.resolve_right (by simp [linked]))
+    exact h m (hv.resolve_right (by simp only [linked, not_false_eq_true]))
   · refine ⟨k+1, ?_⟩
     rintro _ hv m rfl
     simp only [ball, linked, Order.add_one_le_iff, mem_ofPred_eq, reduceCtorEq, lt_self_iff_false,
@@ -2292,7 +2292,7 @@ private theorem below_edge {x : Space} {k : ℕ} {b : Bool} (h : edge k b ∈ do
 private theorem edge_of_vertices {x : Space} {m n : ℕ} (hm : vertex m ∈ down x)
     (hn : vertex n ∈ down x) (he : m < n) : ∃ b, x = edge m b ∧ target m b = n := by
   cases x with
-  | vertex k => simp [down] at hm hn; omega
+  | vertex k => simp only [down, mem_singleton_iff, vertex.injEq] at hm hn; omega
   | limit => simp only [down, mem_singleton_iff, reduceCtorEq] at hm
   | edge k b =>
     simp only [down, mem_insert_iff, mem_singleton_iff, vertex.injEq, false_or,
@@ -2363,7 +2363,7 @@ private theorem no_constant (hf : (range f).Infinite) (a : ℕ)
   let m := a + 3 * ((k - a) / 3)
   have hm : ht (f (vertex m)) ≤ M := by
     rw [show f (vertex m) = f (vertex a) from he _]
-    exact hM (mem_image_of_mem _ (by simp))
+    exact hM (mem_image_of_mem _ (by simp only [mem_Iic, le_add_iff_nonneg_right, zero_le]))
   have e : k = m ∨ k = m + 1 ∨ k = m + 1+1 := by unfold m; omega
   have := next m
   have := next (m + 1)
@@ -2422,7 +2422,7 @@ private theorem transfer {p q : Space} (hp : p ≠ limit) (hq : q ≠ limit)
 private theorem inside {a b : Space} (h : linked a b) (he : lab a = 3) : b ∈ down a := by
   obtain ⟨z, ha, hb⟩ := h
   cases a with
-  | vertex k => simp [lab] at he; omega
+  | vertex k => simp only [lab] at he; omega
   | limit => contradiction
   | edge k c => exact below_edge ha ▸ hb
 

@@ -268,7 +268,7 @@ instance : Nontrivial Space :=
   ⟨e (fun _ ↦ true), 0, fun h ↦ by
     have he := congrArg (fun x : Space ↦ x.val.1 ⟨0, pref (fun _ ↦ true) 0⟩) h
     change mass (fun _ ↦ true) ⟨0, pref (fun _ ↦ true) 0⟩ = 0 at he
-    simp [mass] at he⟩
+    simp only [mass, ↓reduceIte, one_ne_zero] at he⟩
 
 private theorem e_cont {t : Branch} (ht : t ∉ range label) : ContinuousAt e t := by
   apply tendsto_subtype_rng.mpr
@@ -287,7 +287,7 @@ private theorem cont_read (n : ℕ) :
       ((isOpen_discrete {_}).eventually_mem rfl)
   have h : Continuous (fun z : Space × Branch ↦ read z.1 p.2 n) :=
     (continuous_apply _).comp (continuous_subtypeVal.comp continuous_fst).fst
-  exact (h.tendsto p).congr' (he.mono fun z hz ↦ by simp [read, hz])
+  exact (h.tendsto p).congr' (he.mono fun z hz ↦ by simp only [read, hz])
 
 private theorem trace (x : Space) (i : Index) (n : ℕ) : x.val.2 i n = read x (label i) n := by
   obtain ⟨x, hx⟩ := x
@@ -341,7 +341,7 @@ private theorem cozero : IsCozero obstacle := by
       ((pref_cont _).comp continuous_snd).continuousAt.eventually
         ((isOpen_discrete {_}).eventually_mem rfl)
     exact (((continuous_apply ⟨n, pref p.2 n⟩).comp continuous_fst).tendsto p).congr'
-      (he.mono fun z hz ↦ by simp [hz])
+      (he.mono fun z hz ↦ by simp only [Function.comp_apply, hz])
   have hz := isZeroSet_of_closed_perfectlyNormal (isClosedMap_fst_of_compactSpace _ hf)
   unfold IsCozero obstacle
   rw [compl_compl]
@@ -410,7 +410,7 @@ private theorem shift_mem {x : Space} {t : Branch} (hg : Good x t) (n : ℕ) :
       push Not at h
       exact pref_eq.mpr fun i hi ↦ h i (Nat.le_of_lt_succ hi)
     have hu' := hu (n + 1)
-    rw [shift_read, show read x u (n + 1) = read x t (n + 1) by simp [read, hp]] at hu'
+    rw [shift_read, show read x u (n + 1) = read x t (n + 1) by simp only [read, hp]] at hu'
     simp only [mass, ← hp, ite_eq_right (flip_ne t n), ite_true] at hu'
     linarith [(hg (n + 1)).2]
 
@@ -884,7 +884,7 @@ theorem ev_not_compact [T1Space V] [Nontrivial V] :
   have hi : Injective (ev (V := V)) := by
     intro i j h
     by_contra hn
-    exact hab (by simpa [ev, g, Ne.symm hn] using congrFun h (g i))
+    exact hab (by simpa only [ev, ↓reduceIte, Ne.symm hn, g] using congrFun h (g i))
   have hd : IsDiscrete (range (ev (V := V))) := by
     apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
     rintro _ ⟨i, rfl⟩
@@ -897,7 +897,7 @@ theorem ev_not_compact [T1Space V] [Nontrivial V] :
       · exact congrArg ev he
       exact False.elim (hx (ite_eq_right he))
     rintro rfl
-    exact ⟨by change g i i ≠ b; simpa [g] using hab, mem_range_self _⟩
+    exact ⟨by change g i i ≠ b; simpa only [↓reduceIte, ne_eq, g] using hab, mem_range_self _⟩
   exact fun hk ↦ infinite_range_of_injective hi (hk.finite hd)
 
 variable {B : Type} [TopologicalSpace B]
@@ -946,10 +946,10 @@ private theorem copied {x : B} (i j : Bool) :
     obtain rfl : y = x := congrArg Double.base hy
     by_cases h : y ∈ S
     · exact Or.inr h
-    exact Or.inl (by simpa [copy,h] using congrArg Double.side hy.symm)
+    exact Or.inl (by simpa only [copy, h, ↓reduceIte] using congrArg Double.side hy.symm)
   rintro (rfl | h)
   · exact mem_range_self _
-  exact ⟨x, Double.ext rfl (by simp [copy,h])⟩
+  exact ⟨x, Double.ext rfl (by simp only [copy, h, ↓reduceIte])⟩
 
 /-- A gluing locus meeting every compact Hausdorff image finitely
 preserves weak Hausdorffness on doubling. -/
@@ -1260,7 +1260,7 @@ theorem project_cont (a : LimitStage) : Continuous (project a) := by
           exact isOpen_univ
         have : Space.mk b ⁻¹' U = ∅ := Set.eq_empty_of_forall_notMem fun x ↦ by
           change Space.mk b x ∉ U
-          simpa [U,h] using he
+          simpa only [mem_ofPred_eq, h, ↓reduceDIte, U] using he
         rw [this]
         exact isOpen_empty
       · simpa [Set.preimage, U] using hw
@@ -1274,14 +1274,14 @@ theorem project_cont (a : LimitStage) : Continuous (project a) := by
       · obtain ⟨d,hd,he⟩ := left_block a b h
         have hi : eval (idx a ⟨b.val,h⟩) ∈ W := by simpa [U,h] using hy
         refine ⟨⟨d,hd⟩, Eventually.of_forall fun _ c hc _ t ↦ ?_⟩
-        simp [U,c.property.trans h,he c.val c.property hc,hi]
+        simp only [mem_ofPred_eq, c.property.trans h, ↓reduceDIte, he c.val c.property hc, hi, U]
       · obtain rfl : b = a := Subtype.ext he
         have hw' : y ∈ W := by simpa [U] using hy
         refine ⟨⟨⊥,b.property.bot_lt⟩, mem_of_superset (hw.mem_nhds hw') ?_⟩
         rintro _ hv c _ rfl t
         simpa [U,show c.val < b.val from c.property] using hv
       exact ⟨⟨a.val,h⟩, Eventually.of_forall fun _ c hc _ _ ↦ by
-        simp [U,hc.not_gt,hc.ne']⟩
+        simp only [mem_ofPred_eq, hc.not_gt, ↓reduceDIte, hc.ne', IsEmpty.forall_iff, U]⟩
     obtain ⟨b,hb⟩ := exists_gt a.val
     refine ⟨b,fun x hx ↦ ?_⟩
     have h : a.val < x.rank := hb.trans_le hx
@@ -2319,7 +2319,7 @@ private theorem test {a : LimitStage} (L : Ladder a.val) (x : Stage)
         rcases point.injective.mem_set_image.mp hy with h|h|h
         · exact hs.2 (Or.inl h)
         · exact hs.2 (Or.inr h)
-        exact h.2 (by simp [← he])
+        exact h.2 (by simp only [← he, Equiv.symm_apply_apply, mem_singleton_iff])
       intro hy
       by_contra h
       apply hy
@@ -2520,7 +2520,7 @@ theorem retractions (f : Space → Space) (hf : Continuous f)
       apply (hc.biUnion (fun z _ ↦ hk z)).mono
       exact fun x _ ↦ mem_iUnion₂.mpr ⟨f x, mem_range_self _, rfl⟩
     exact uncountable_of_isStationary IsStationary.univ (by
-      simpa using hu.preimage point.injective)
+      simpa only [preimage_univ] using hu.preimage point.injective)
   right
   funext z
   obtain ⟨x,rfl⟩ := point.surjective z

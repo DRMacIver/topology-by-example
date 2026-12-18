@@ -58,10 +58,10 @@ theorem adjacent_ranges_inter (hH : d.H.Nonempty) (hK : d.K.Nonempty) (n : ℤ) 
   by_cases hn : n % 2 = 0
   · obtain ⟨y, hy⟩ := hH
     exact ⟨d.chart n y, mem_range_self y, y, by
-      simpa using (d.chart_add_one_of_even hn hy).symm⟩
+      simpa only [Order.succ_eq_add_one] using (d.chart_add_one_of_even hn hy).symm⟩
   · obtain ⟨y, hy⟩ := hK
     exact ⟨d.chart n y, mem_range_self y, y, by
-      simpa using (d.chart_add_one_of_odd hn hy).symm⟩
+      simpa only [Order.succ_eq_add_one] using (d.chart_add_one_of_odd hn hy).symm⟩
 
 /-- The lower ideal singleton is always closed in the double Jones space. -/
 theorem isClosed_singleton_neg : IsClosed ({Space.neg} : Set (Space d)) := by
@@ -148,14 +148,14 @@ theorem upperTail_mem_nhds (N : ℤ) : d.upperTail N ∈ 𝓝 (Space.pos : Space
               subst k
               split_ifs at hz with hp
               · by_cases hzH : z ∈ d.H
-                · simp [slot, hzH] at hs; omega
+                · simp only [slot, hzH, ↓reduceIte] at hs; omega
                 · by_cases hzK : z ∈ d.K
                   · exact hz hzK
                   · simp only [slot, hzH, ↓reduceIte, hzK, add_eq_left, one_ne_zero] at hs
               · by_cases hzH : z ∈ d.H
                 · exact hz hzH
                 · by_cases hzK : z ∈ d.K
-                  · simp [slot, hzH, hzK] at hs; omega
+                  · simp only [slot, hzH, ↓reduceIte, hzK] at hs; omega
                   · simp only [slot, hzH, ↓reduceIte, hzK, add_eq_left, one_ne_zero] at hs
           rw [he]; exact isOpen_empty
     · rintro (h | h | ⟨z, _, h⟩)
@@ -231,10 +231,10 @@ theorem lowerTail_mem_nhds (N : ℤ) : d.lowerTail N ∈ 𝓝 (Space.neg : Space
               · by_cases hzH : z ∈ d.H
                 · exact hz hzH
                 · by_cases hzK : z ∈ d.K
-                  · simp [slot, hzH, hzK] at hs; omega
+                  · simp only [slot, hzH, ↓reduceIte, hzK, sub_add_cancel] at hs; omega
                   · simp only [slot, hzH, ↓reduceIte, hzK, sub_eq_self, one_ne_zero] at hs
               · by_cases hzH : z ∈ d.H
-                · simp [slot, hzH] at hs; omega
+                · simp only [slot, hzH, ↓reduceIte] at hs; omega
                 · by_cases hzK : z ∈ d.K
                   · exact hz hzK
                   · simp only [slot, hzH, ↓reduceIte, hzK, sub_eq_self, one_ne_zero] at hs
@@ -447,7 +447,7 @@ theorem isPathConnected_upperTail [PathConnectedSpace Y]
     refine continuous_iff_continuousAt.mpr fun t ↦ ?_
     rcases (unitInterval.le_one t).eq_or_lt with ht1 | ht1
     · have ht_eq : t = 1 := Subtype.ext ht1
-      rw [ContinuousAt, show ray t = .pos by simp [ray, ht_eq]]
+      rw [ContinuousAt, show ray t = .pos by simp only [ht_eq, ↓reduceIte, ray]]
       refine tendsto_nhds.mpr fun U hU hpos ↦ ?_
       obtain ⟨L, hL⟩ := (d.isOpen_iff.mp hU).2.2 hpos
       let K : ℕ := Int.toNat (L - M)
@@ -500,7 +500,7 @@ theorem isPathConnected_upperTail [PathConnectedSpace Y]
       source' := by simp only [zero_ne_one, ↓reduceIte, Icc.coe_zero, sub_zero, div_one,
           Nat.floor_zero, CharP.cast_eq_zero, sub_self, projIcc_left, Icc.mk_zero, ray, zig,
           startPt]
-      target' := by simp [ray] }
+      target' := by simp only [↓reduceIte, ray] }
   have hray_mem (t : unitInterval) : rayPath t ∈ d.upperTail M := by
     change ray t ∈ d.upperTail M
     dsimp only [ray]
@@ -577,7 +577,7 @@ theorem isPathConnected_lowerTail [PathConnectedSpace Y]
     refine continuous_iff_continuousAt.mpr fun t ↦ ?_
     rcases (unitInterval.le_one t).eq_or_lt with ht1 | ht1
     · have ht_eq : t = 1 := Subtype.ext ht1
-      rw [ContinuousAt, show ray t = .neg by simp [ray, ht_eq]]
+      rw [ContinuousAt, show ray t = .neg by simp only [ht_eq, ↓reduceIte, ray]]
       refine tendsto_nhds.mpr fun U hU hneg ↦ ?_
       obtain ⟨L, hL⟩ := (d.isOpen_iff.mp hU).2.1 hneg
       let K : ℕ := Int.toNat (M - L)
@@ -630,7 +630,7 @@ theorem isPathConnected_lowerTail [PathConnectedSpace Y]
       source' := by simp only [zero_ne_one, ↓reduceIte, Icc.coe_zero, sub_zero, div_one,
           Nat.floor_zero, CharP.cast_eq_zero, sub_self, projIcc_left, Icc.mk_zero, ray, zig,
           startPt]
-      target' := by simp [ray] }
+      target' := by simp only [↓reduceIte, ray] }
   have hray_mem (t : unitInterval) : rayPath t ∈ d.lowerTail M := by
     change ray t ∈ d.lowerTail M
     dsimp only [ray]
@@ -716,16 +716,16 @@ private theorem isOpen_pair_chart_H {m : ℤ} (hm : m % 2 = 0) {V : Set Y}
         have hzK : z ∉ d.K := disjoint_left.mp hK hz
         have hkm : k = m ∨ k = m + 1 := by
           by_cases hzH : z ∈ d.H
-          · simp [slot, hzH] at hs; omega
-          · simp [slot, hzH, hzK] at hs; omega
+          · simp only [slot, hzH, ↓reduceIte] at hs; omega
+          · simp only [slot, hzH, ↓reduceIte, hzK] at hs; omega
         simpa only [hkm, ↓reduceIte] using hz
       · obtain ⟨hs, hzy⟩ := Space.point.inj heq
         subst hzy
         have hzK : z ∉ d.K := disjoint_left.mp hK hz
         have hkm : k = m ∨ k = m + 1 := by
           by_cases hzH : z ∈ d.H
-          · simp [slot, hzH] at hs; omega
-          · simp [slot, hzH, hzK] at hs; omega
+          · simp only [slot, hzH, ↓reduceIte] at hs; omega
+          · simp only [slot, hzH, ↓reduceIte, hzK] at hs; omega
         simpa only [hkm, ↓reduceIte] using hz
     · split_ifs with hk
       · intro hy
@@ -754,16 +754,16 @@ private theorem isOpen_pair_chart_K {m : ℤ} (hm : m % 2 ≠ 0) {V : Set Y}
         have hzH : z ∉ d.H := disjoint_left.mp hH hz
         have hkm : k = m ∨ k = m + 1 := by
           by_cases hzK : z ∈ d.K
-          · simp [slot, hzH, hzK] at hs; omega
-          · simp [slot, hzH, hzK] at hs; omega
+          · simp only [slot, hzH, ↓reduceIte, hzK] at hs; omega
+          · simp only [slot, hzH, ↓reduceIte, hzK] at hs; omega
         simpa only [hkm, ↓reduceIte] using hz
       · obtain ⟨hs, hzy⟩ := Space.point.inj heq
         subst hzy
         have hzH : z ∉ d.H := disjoint_left.mp hH hz
         have hkm : k = m ∨ k = m + 1 := by
           by_cases hzK : z ∈ d.K
-          · simp [slot, hzH, hzK] at hs; omega
-          · simp [slot, hzH, hzK] at hs; omega
+          · simp only [slot, hzH, ↓reduceIte, hzK] at hs; omega
+          · simp only [slot, hzH, ↓reduceIte, hzK] at hs; omega
         simpa only [hkm, ↓reduceIte] using hz
     · split_ifs with hk
       · intro hy

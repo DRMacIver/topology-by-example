@@ -3282,7 +3282,7 @@ theorem exists_equiv_of_embedCheck {k : Code} {emb : List ℕ} {t : ℕ}
     rw [List.getD_eq_getElem _ _ ha]
     refine ⟨hlt' _ ha, ?_⟩
     rw [← hor, testBit_orIdx]
-    exact ⟨a.val, ha, by simp⟩
+    exact ⟨a.val, ha, by simp only [Nat.testBit_two_pow_self]⟩
   let f : k.Space → c.maskSet t := fun a ↦
     ⟨⟨emb.getD a.val 0, (hmem a).1⟩, mem_maskSet.mpr (hmem a).2⟩
   have hf (a b : k.Space) : f a ≤ f b ↔ a ≤ b := by
@@ -3358,7 +3358,7 @@ theorem not_admitsHSpaceStructure_of_check {ups : List ℕ} (hups : c.upsOK ups 
   refine not_admitsHSpaceStructure_of_dismantles (dismantles_univ hups hd)
     (hasNoBeatPointIn_of_coreCheck hups hc) fun q _ hq ↦ ?_
   rw [noIsolated, allIdx_points (P := fun q : c.Space ↦ c.isolated ups t q.val = false)
-    fun q ↦ by simp] at hn
+    fun q ↦ by simp only [Bool.not_eq_eq_eq_not, Bool.not_true]] at hn
   rw [← isolated_iff hups, hn q] at hq
   exact Bool.false_ne_true hq
 
@@ -3472,7 +3472,7 @@ theorem eq_of_le_of_fixedPointFree [Finite α]
       exact (hbelow d hpd x (hxy.lt_of_ne hxd)).trans hpc.le
     rwa [Equiv.swap_apply_of_ne_of_ne hyc hyd]
   have hτ : PreservesOrder (Equiv.swap c d) := fun x y ↦
-    ⟨fun h ↦ by simpa using hmono _ _ h, hmono x y⟩
+    ⟨fun h ↦ by simpa only [Equiv.swap_apply_self] using hmono _ _ h, hmono x y⟩
   have hσc : σ c = d := by
     by_contra h
     have hc := hcomm σ (Equiv.swap c d) hσ hτ c
@@ -3706,7 +3706,7 @@ theorem toNat_lt (φ : α → α) {i : ℕ} (hi : i < P.n) : P.toNat e φ i < P.
 
 omit [PartialOrder α] in
 theorem exists_eq_of_lt {i : ℕ} (hi : i < P.n) : ∃ a : α, (e a : ℕ) = i :=
-  ⟨e.symm ⟨i, hi⟩, by simp⟩
+  ⟨e.symm ⟨i, hi⟩, by simp only [Equiv.apply_symm_apply]⟩
 
 /-- With a model, the relation between points is that of `α`, transported. -/
 theorem rel_iff (he : P.IsModel e) (a b : α) : P.Rel (e a) (e b) ↔ a ≤ b := (he a b).symm

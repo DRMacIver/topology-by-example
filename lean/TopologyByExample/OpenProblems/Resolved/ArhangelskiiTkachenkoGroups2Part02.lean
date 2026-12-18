@@ -195,7 +195,7 @@ theorem IsRFactorizableParatop.of_isQuotientMap (hG : IsRFactorizableParatop G) 
   -- Points of `G` with the same image in `H` have the same image in `K ⧸ S`.
   have hwd : ∀ x y : G, q x = q y → (π x : K ⧸ S) = π y := by
     intro x y hxy
-    refine QuotientGroup.eq.2 ⟨x⁻¹ * y, ?_, by simp⟩
+    refine QuotientGroup.eq.2 ⟨x⁻¹ * y, ?_, by simp only [map_mul, map_inv]⟩
     rw [SetLike.mem_coe, MonoidHom.mem_ker, map_mul, map_inv, hxy, inv_mul_cancel]
   have hqs := hq.surjective
   let φfun : H → K ⧸ S := fun h => (π (Function.surjInv hqs h) : K ⧸ S)
@@ -329,7 +329,7 @@ private theorem separates {M : Type} [MetricSpace M] (f : Total twist → M)
   · have bad := congrArg (fun s : Sheet ↦ s false) (he.mp h)
     simp only [twist, h, ↓reduceIte, Equiv.swap_apply_left, Equiv.Perm.coe_one, id_eq,
         Bool.true_eq_false] at bad
-  · exact h (he.mpr (by simp [twist, h]))
+  · exact h (he.mpr (by simp only [twist, h, ↓reduceIte]))
 
 private theorem not_submetrizable : ¬ SubmetrizableSpace (Total twist) := by
   intro h
@@ -366,7 +366,7 @@ theorem disproved : ¬ CompactMetricGroupActionSubmetrizableOrbitSpace := by
   · rintro ⟨x, g⟩ ⟨y, h⟩
     constructor
     · rintro (rfl : x = y)
-      exact ⟨h * g⁻¹, by simp [translate]⟩
+      exact ⟨h * g⁻¹, by simp only [translate, inv_mul_cancel_right]⟩
     · rintro ⟨a, he⟩
       have hxy := congrArg (Total.place (tw := twist)) he
       exact hxy
@@ -896,7 +896,7 @@ private theorem continuous_curve (t : TopologicalSpace (L ≃ᵢ L)) [IsTopologi
   intro b
   let d := b - a
   obtain ⟨g, hg⟩ := curve_translate d
-  have hab : b - d = a := by dsimp [d]; ring
+  have hab : b - d = a := by dsimp only [d]; ring
   have hshift : Tendsto (fun y : ℝ ↦ y - d) (𝓝 b) (𝓝 a) := by
     rw [← hab]
     exact (continuous_id.sub continuous_const).tendsto b
@@ -1740,7 +1740,7 @@ private theorem pad [Nonempty Y] {a : Y →₀ ℤ} {N : ℕ} (hc : a.support.ca
     if h : i ∈ range e then h.choose.val else Classical.arbitrary Y
   let r : Fin N → Coeff N := fun i ↦
     if h : i ∈ range e then ⟨a h.choose.val, abs_le.mp (ha _ h.choose.property)⟩
-    else ⟨0, by simp⟩
+    else ⟨0, by simp only [mem_Icc, Left.neg_nonpos_iff, Nat.cast_nonneg, and_self]⟩
   refine ⟨v, r, fun f ↦ ?_⟩
   unfold dot
   rw [← Finset.sum_attach]
@@ -1845,7 +1845,7 @@ private theorem test {I : Type} [Finite I] (y : ℕ → Y) (z : I → ℕ → Y)
     · exact hs t ht h
   obtain ⟨g, hg, hz, hone⟩ :=
     CompletelyRegularSpace.completely_regular (point y p) A ha.isClosed hy
-  refine ⟨fun t ↦ 1 - (g t : ℝ), by fun_prop, by simp [hz], ?_, ?_⟩
+  refine ⟨fun t ↦ 1 - (g t : ℝ), by fun_prop, by simp only [hz, Icc.coe_zero, sub_zero], ?_, ?_⟩
   · intro i hi
     have e : g (point (z i) p) = 1 := hone (.inl ⟨mem_range_self i, hi⟩)
     simp only [e, Icc.coe_one, sub_self]

@@ -763,7 +763,7 @@ def transportBdδφ₀ :
 /-- The relative structure of the transported pair, on `j' = g j`. -/
 def transportBdδφ : Homotopy (dualHom J N (e.g ≫ X.j) ≫ (dualHom J N e.f ≫ X.bd.φ ≫ e.f) ≫
     e.g ≫ X.j) 0 :=
-  homotopyCongr (X.transportBdδφ₀ e) (by simp) rfl
+  homotopyCongr (X.transportBdδφ₀ e) (by simp only [dualHom_comp, assoc]) rfl
 
 lemma transportBdδφ_hom : (X.transportBdδφ e).hom =
     (fun r r' ↦ (dualHom J N X.j).f r ≫ (X.bdW e).hom r r' ≫ X.j.f r') + X.δφ.hom := rfl
@@ -788,7 +788,7 @@ lemma isKarEquiv_transportBd (hp' : p' ≫ p' = p') (hj : p' ≫ (e.g ≫ X.j) �
       (relDuality (X.transportBdδφ e)) := by
   have hc : e.g ≫ X.j = (e.g ≫ X.j) ≫ X.pD := by simp only [assoc, j_comp_pD]
   have hC := isKarEquiv_coneMap hp' X.pD_idem X.bd.p_idem X.pD_idem hj X.j_kar e.g_kar
-    (by simp) hc e.symm.isKarEquiv (KarHtpyEquiv.refl X.pD_idem).isKarEquiv
+    (by simp only [pD_idem]) hc e.symm.isKarEquiv (KarHtpyEquiv.refl X.pD_idem).isKarEquiv
   have hl (r r' : ℤ) : (dualHom J N X.pD).f r ≫ (X.transportBdδφ e).hom r r' =
       (X.transportBdδφ e).hom r r' := by
     conv_lhs => rw [← X.transportBdδφ_kar e]

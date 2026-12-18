@@ -830,7 +830,7 @@ private lemma continuous_on_open_iff {U' : Set (CountableWedge X x₀)} (hU' : I
       · rintro ⟨w, hwU, hgw, hwx⟩
         refine ⟨x, ?_, ?_, rfl⟩
         · simpa only [hwx] using hwU
-        · simpa [hwx] using hgw
+        · simpa only [hwx] using hgw
       · rintro ⟨y, hyU, hgy, rfl⟩
         exact ⟨inc n y, hyU, hgy, rfl⟩
     have hpre : g ⁻¹' S = Subtype.val ⁻¹' (Subtype.val '' (g ⁻¹' S)) :=
@@ -1115,7 +1115,7 @@ private def stageVHomotopyEquiv :
     | branch n x =>
       by_cases hn : n = N
       · simp only [HV_amb, hn, ↓reduceDIte]
-        exact ⟨by simpa [hn] using hwS, by simpa [stageV, hn] using hwV⟩
+        exact ⟨by simpa only [hn] using hwS, by simpa only [stageV, hn, mem_preimage] using hwV⟩
       · simp only [HV_amb, hn, ↓reduceDIte]
         have hlt : n < N + 1 := hwS
         refine ⟨mem_stage_inc_of_lt hlt _, ?_⟩
@@ -1931,7 +1931,7 @@ private theorem project_loop (i : ℕ × X) (p : Path i.2 i.2) :
       continuous_const continuous_const fun _ ↦ jump i
     source' := by simp only [mem_singleton_iff, zero_ne_one, not_false_eq_true,
         piecewise_eq_of_notMem]
-    target' := by simp [inc] }
+    target' := by simp only [mem_singleton_iff, piecewise_eq_of_mem, inc, ContinuousMap.coe_mk] }
   let q := (s.trans (p.map (inc i).continuous)).trans s.symm
   refine ⟨q, ?_⟩
   let f := retract i

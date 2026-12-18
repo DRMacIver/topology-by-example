@@ -674,7 +674,7 @@ theorem euclSphere_not_aspherical (n : ℕ) (hn : 2 ≤ n) : ¬AsphericalSpace (
     · calc (1 : ℝ) = |toBox u i| := by
             rcases hi with hi | hi
             · simp only [hi, Icc.coe_zero, mul_zero, zero_sub, abs_neg, abs_one, toBox]
-            · simp [toBox, hi]; norm_num
+            · simp only [hi, Icc.coe_one, mul_one, toBox]; norm_num
         _ = ‖toBox u i‖ := (Real.norm_eq_abs _).symm
         _ ≤ ‖toBox u‖ := norm_le_pi_norm (toBox u) i
   have hq_surj : Surjective q := by
@@ -686,12 +686,12 @@ theorem euclSphere_not_aspherical (n : ℕ) (hn : 2 ≤ n) : ¬AsphericalSpace (
     · set v := euclSphereCellInv n x
       have hv : v ∈ Metric.ball (0 : Fin n → ℝ) 1 := (euclSphereCellPartialEquiv n).map_target hx
       have hv_lt : ∀ i : Fin n, |v i| < 1 := fun i ↦
-        lt_of_le_of_lt (norm_le_pi_norm v i) (by simpa [Metric.mem_ball, dist_zero_right] using hv)
+        lt_of_le_of_lt (norm_le_pi_norm v i) (by simpa only [mem_ball, dist_zero_right] using hv)
       let u : Fin n → I := fun i ↦
         ⟨(v i + 1) / 2, by linarith [(abs_lt.mp (hv_lt i)).1],
           by linarith [(abs_lt.mp (hv_lt i)).2]⟩
       refine ⟨u, ?_⟩
-      have htu : toBox u = v := by ext i; dsimp [toBox, u]; ring
+      have htu : toBox u = v := by ext i; dsimp only [toBox, u]; ring
       change euclSphereCellMap n (toBox u) = x
       rw [htu]
       exact (euclSphereCellPartialEquiv n).right_inv hx
@@ -894,8 +894,8 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
           t.property.1 t.property.2⟩
       continuous_toFun :=
         δ.continuous.comp ((continuous_const.mul continuous_subtypeVal).subtype_mk _)
-      source' := (congrArg δ (Subtype.ext (by simp))).trans δ.source
-      target' := congrArg δ (Subtype.ext (by simp [pt])) }
+      source' := (congrArg δ (Subtype.ext (by simp only [Icc.coe_zero, mul_zero]))).trans δ.source
+      target' := congrArg δ (Subtype.ext (by simp only [Icc.coe_one, mul_one, pt])) }
   have hind : ∀ (m : ℕ) (hm : m ≤ N),
       (⟦pref m hm⟧ : Path.Homotopic.Quotient x₀ (δ (pt m hm))) = ⟦α (δ (pt m hm))⟧ := by
     intro m
@@ -922,7 +922,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
               linarith [t.property.2]) (Nat.cast_nonneg N)⟩
           continuous_toFun := δ.continuous.comp
             (((continuous_const.add continuous_subtypeVal).div_const _).subtype_mk _)
-          source' := congrArg δ (Subtype.ext (by simp [pt]))
+          source' := congrArg δ (Subtype.ext (by simp only [Icc.coe_zero, add_zero, pt]))
           target' := congrArg δ (Subtype.ext (by simp [pt, Nat.cast_add])) }
       have hreparam : (⟦pref (m + 1) hm⟧ : Path.Homotopic.Quotient x₀ (δ (pt (m + 1) hm))) =
           Path.Homotopic.Quotient.trans ⟦pref m hm'⟧ ⟦seg⟧ := by
@@ -942,8 +942,8 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
                 (div_le_one_of_le₀ (Nat.cast_le.mpr hm') (Nat.cast_nonneg N))
                 t.property.1 t.property.2⟩
             continuous_toFun := (continuous_const.mul continuous_subtypeVal).subtype_mk _
-            source' := Subtype.ext (by simp)
-            target' := Subtype.ext (by simp [pt]) }
+            source' := Subtype.ext (by simp only [Icc.coe_zero, mul_zero])
+            target' := Subtype.ext (by simp only [Icc.coe_one, mul_one, pt]) }
         let φ₃ : Path (pt m hm') (pt (m + 1) hm) :=
           { toFun := fun t ↦ ⟨((m : ℝ) + (t : ℝ)) / (N : ℝ),
               div_nonneg (add_nonneg (Nat.cast_nonneg m) t.property.1) (Nat.cast_nonneg N),
@@ -952,8 +952,8 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
                 linarith [t.property.2]) (Nat.cast_nonneg N)⟩
             continuous_toFun :=
               ((continuous_const.add continuous_subtypeVal).div_const _).subtype_mk _
-            source' := Subtype.ext (by simp [pt])
-            target' := Subtype.ext (by simp [pt, Nat.cast_add]) }
+            source' := Subtype.ext (by simp only [Icc.coe_zero, add_zero, pt])
+            target' := Subtype.ext (by simp only [Icc.coe_one, Nat.cast_add, Nat.cast_one, pt]) }
         have : ContractibleSpace I :=
           (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0, left_mem_Icc.mpr zero_le_one⟩
         have : SimplyConnectedSpace I := SimplyConnectedSpace.ofContractible I
@@ -1256,7 +1256,7 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
       let S : Finset (Fin (n + 1)) := Finset.univ.filter fun j : Fin (n + 1) ↦ j.val < k
       have hSsum : ∑ i : Fin k, (x.val ⟨i.val, by omega⟩) ^ 2 = ∑ j ∈ S, (x.val j) ^ 2 :=
         Finset.sum_bij (fun (i : Fin k) _ ↦ (⟨i.val, by omega⟩ : Fin (n + 1)))
-          (fun i _ ↦ by simp [S])
+          (fun i _ ↦ by simp only [Finset.mem_filter, Finset.mem_univ, Fin.is_lt, and_self, S])
           (fun _ _ _ _ h ↦ Fin.ext (congrArg (Fin.val : Fin (n + 1) → ℕ) h))
           (fun j hj ↦ by
             simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hj
@@ -1312,7 +1312,7 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
       · have hlt : x₀.val ⟨k, by omega⟩ < 0 := lt_of_le_of_ne (not_lt.mp hpos) hxk_ne
         change 0 < (if 0 < x₀.val ⟨k, by omega⟩ then x₀
           else ⟨-x₀.val, by simp [mem_sphere_zero_iff_norm.mp x₀.property]⟩).val ⟨k, by omega⟩
-        simp [hpos]; linarith
+        simp only [hpos, ↓reduceIte, PiLp.neg_apply, Left.neg_pos_iff]; linarith
     have hgt_zero : ∀ j : Fin (n + 1), k < j.val → x.val j = 0 := fun j hj ↦ by
       have hz := hp_zero j hj
       rw [← hqx, hM_q] at hz
@@ -1334,7 +1334,7 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
       let S : Finset (Fin (n + 1)) := Finset.univ.filter fun j : Fin (n + 1) ↦ j.val < k
       have hSsum : ∑ i : Fin k, (x.val ⟨i.val, by omega⟩) ^ 2 = ∑ j ∈ S, (x.val j) ^ 2 :=
         Finset.sum_bij (fun (i : Fin k) _ ↦ (⟨i.val, by omega⟩ : Fin (n + 1)))
-          (fun i _ ↦ by simp [S])
+          (fun i _ ↦ by simp only [Finset.mem_filter, Finset.mem_univ, Fin.is_lt, and_self, S])
           (fun _ _ _ _ h ↦ Fin.ext (congrArg (Fin.val : Fin (n + 1) → ℕ) h))
           (fun j hj ↦ by
             simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hj
@@ -1695,7 +1695,7 @@ private lemma circleStdLoop_generates_pi1 :
     exact ⟨(Path.Homotopy.refl circleStdLoop).cast (Path.ext (funext fun t ↦ by
       change Circle.exp (2 * Real.pi * (t : ℝ)) =
         Circle.exp ((1 : ℤ) • ((t : ℝ) * (2 * Real.pi)) + 0)
-      congr 1; simp [mul_comm])) rfl⟩
+      congr 1; simp only [mul_comm, one_smul, add_zero])) rfl⟩
   intro g
   let w := AddCircle.windingNumberIso (p := 2 * Real.pi) (0 : AddCircle (2 * Real.pi)) (φ.symm g)
   refine ⟨Multiplicative.toAdd w, ?_⟩
@@ -1936,7 +1936,7 @@ def rp2OpenUHomeomorph : (rp2OpenU : Set RealProjectivePlane) ≃ₜ EuclideanSp
   invFun y := ⟨Projectivization.mk ℝ !₂[y 0, y 1, 1] (by
       intro h0
       have h2 := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) h0
-      simp at h2), by
+      simp only [Fin.isValue, Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at h2), by
     change 0 < RealProjectivePlane.proj _ 2 2
     rw [RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix]
     have hpos : 0 < ‖(!₂[y 0, y 1, 1] : EuclideanSpace ℝ (Fin 3))‖ ^ 2 := by
@@ -1945,7 +1945,7 @@ def rp2OpenUHomeomorph : (rp2OpenU : Set RealProjectivePlane) ≃ₜ EuclideanSp
         have h2 := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) h0
         simp only [Fin.isValue, Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at h2
       exact sq_pos_of_pos (norm_pos_iff.mpr hne)
-    simp [hpos]⟩
+    simp only [Fin.isValue, Matrix.cons_val, mul_one, one_div, inv_pos, hpos]⟩
   left_inv p := by
     apply Subtype.ext
     rcases p with ⟨p, hp⟩
@@ -2424,7 +2424,7 @@ def circleToRP2Inter : C(Circle, (rp2OpenU ∩ rp2OpenV : Set RealProjectivePlan
   ⟨fun z ↦ ⟨Projectivization.mk ℝ !₂[(z : ℂ).re, (z : ℂ).im, 1] (by
       intro h0
       have h2 := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) h0
-      simp at h2), by
+      simp only [Fin.isValue, Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at h2), by
     have hnorm : ‖(!₂[(z : ℂ).re, (z : ℂ).im, 1] : EuclideanSpace ℝ (Fin 3))‖ ^ 2 = 2 := by
       rw [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_three]
       have hsq : (z : ℂ).re ^ 2 + (z : ℂ).im ^ 2 = 1 := by
@@ -3133,7 +3133,7 @@ noncomputable def rp3OpenVToRP2 :
   have hqV_surj : ∀ p : (rp3OpenV : Set RealProjectiveThreeSpace), ∃ x : S3V, qRP3 x.val = p.val :=
     fun p ↦ by
       obtain ⟨x, hx⟩ := surjective_qRP3 p.val
-      exact ⟨⟨x, by simp [S3V, hx]⟩, hx⟩
+      exact ⟨⟨x, by simp only [mem_preimage, hx, Subtype.coe_prop, S3V]⟩, hx⟩
   let f (p : (rp3OpenV : Set RealProjectiveThreeSpace)) : RealProjectivePlane :=
     let x := (hqV_surj p).choose
     Projectivization.mk ℝ !₂[x.val.val 0, x.val.val 1, x.val.val 2]
@@ -3866,7 +3866,7 @@ lemma pi1_zmod2_properties {X : Type} [TopologicalSpace X] [PathConnectedSpace X
     let g : FundamentalGroup X x₀ := e.symm (Multiplicative.ofAdd (1 : ZMod 2))
     have hg_ne : g ≠ 1 := fun h0 ↦ h1ne0 (by
       have := congrArg e h0
-      simp [g] at this)
+      simp only [MulEquiv.apply_symm_apply, map_one, ofAdd_eq_one, one_ne_zero, g] at this)
     have hg_sq : g ^ 2 = 1 := by
       apply e.injective
       rw [map_pow, map_one]
@@ -4097,11 +4097,11 @@ theorem unitInterval_cwComplexSpace : CWComplexSpace I := by
         ⟨fun m ↦ match m with | 0 => {false, true} | _ + 1 => ∅, fun v hv ↦ by
           have hv1 := mem_sphere_zero_iff_norm.mp hv
           have h1 : |v 0| = 1 := le_antisymm
-            (by simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
+            (by simpa only [Fin.isValue, Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
             (by
               rw [← hv1]
               exact (pi_norm_le_iff_of_nonneg (abs_nonneg _)).mpr fun i ↦ by
-                fin_cases i; simp [Real.norm_eq_abs])
+                fin_cases i; simp only [Fin.zero_eta, Fin.isValue, Real.norm_eq_abs, Std.le_refl])
           have hmem : v ∈ Metric.closedBall (0 : Fin 1 → ℝ) 1 := Metric.sphere_subset_closedBall hv
           refine Set.mem_iUnion₂.mpr ⟨0, Nat.zero_lt_one, ?_⟩
           rcases (abs_eq zero_le_one).mp h1 with hpos | hneg
@@ -4115,7 +4115,7 @@ theorem unitInterval_cwComplexSpace : CWComplexSpace I := by
             rw [unitIntervalCell1_apply_of_mem hmem, hneg]; norm_num⟩)
     (closed' := fun A _ hA ↦ by
       have h1 : IsClosed (A ∩ f1 '' Metric.closedBall 0 1) := hA 1 ()
-      simpa [hf1_closed] using h1)
+      simpa only [hf1_closed, subset_univ, inf_of_le_left] using h1)
     (union' := by
       ext x
       simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
@@ -4175,7 +4175,7 @@ def realCell1Map (n : ℤ) : PartialEquiv (Fin 1 → ℝ) ℝ where
     intro i; fin_cases i
     rw [Real.norm_eq_abs, abs_lt]
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
-  left_inv' v _ := by ext i; fin_cases i; dsimp; ring
+  left_inv' v _ := by ext i; fin_cases i; dsimp only [Fin.isValue, Fin.zero_eta]; ring
   right_inv' x _ := by ring
 
 private lemma realCell1Map_image_closedBall (n : ℤ) :
@@ -4189,7 +4189,7 @@ private lemma realCell1Map_image_closedBall (n : ℤ) :
     rcases abs_le.mp h1 with ⟨hl, hr⟩
     exact ⟨by dsimp [realCell1Map]; linarith, by dsimp [realCell1Map]; linarith⟩
   · intro hx
-    refine ⟨fun _ ↦ 2 * (x - (n : ℝ)) - 1, ?_, by dsimp [realCell1Map]; ring⟩
+    refine ⟨fun _ ↦ 2 * (x - (n : ℝ)) - 1, ?_, by dsimp only [realCell1Map, Fin.isValue]; ring⟩
     rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg zero_le_one]
     intro i; fin_cases i
     rw [Real.norm_eq_abs, abs_le]
@@ -4271,18 +4271,18 @@ theorem realLine_cwComplexSpace : CWComplexSpace ℝ := by
         ⟨fun m ↦ match m with | 0 => {k, k + 1} | _ + 1 => ∅, fun v hv ↦ by
           have hv1 := mem_sphere_zero_iff_norm.mp hv
           have h1 : |v 0| = 1 := le_antisymm
-            (by simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
+            (by simpa only [Fin.isValue, Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
             (by
               rw [← hv1]
               exact (pi_norm_le_iff_of_nonneg (abs_nonneg _)).mpr fun i ↦ by
-                fin_cases i; simp [Real.norm_eq_abs])
+                fin_cases i; simp only [Fin.zero_eta, Fin.isValue, Real.norm_eq_abs, Std.le_refl])
           refine Set.mem_iUnion₂.mpr ⟨0, Nat.zero_lt_one, ?_⟩
           rcases (abs_eq zero_le_one).mp h1 with hpos | hneg
           · refine Set.mem_iUnion₂.mpr
               ⟨k + 1, by simp, ⟨0, Metric.mem_closedBall_self zero_le_one, ?_⟩⟩
-            dsimp [f0, realCell1Map]; push_cast; linarith
+            dsimp only [realCell1Map, Fin.isValue, f0]; push_cast; linarith
           · refine Set.mem_iUnion₂.mpr ⟨k, by simp, ⟨0, Metric.mem_closedBall_self zero_le_one, ?_⟩⟩
-            dsimp [f0, realCell1Map]; linarith⟩)
+            dsimp only [realCell1Map, Fin.isValue, f0]; linarith⟩)
     (closed' := fun A _ hA ↦ by
       rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
       intro x hx
@@ -4451,11 +4451,11 @@ theorem ici_cwComplexSpace : CWComplexSpace (Set.Ici (0 : ℝ)) := by
         ⟨fun m ↦ match m with | 0 => {k, k + 1} | _ + 1 => ∅, fun v hv ↦ by
           have hv1 := mem_sphere_zero_iff_norm.mp hv
           have h1 : |v 0| = 1 := le_antisymm
-            (by simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
+            (by simpa only [Fin.isValue, Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
             (by
               rw [← hv1]
               exact (pi_norm_le_iff_of_nonneg (abs_nonneg _)).mpr fun i ↦ by
-                fin_cases i; simp [Real.norm_eq_abs])
+                fin_cases i; simp only [Fin.zero_eta, Fin.isValue, Real.norm_eq_abs, Std.le_refl])
           have hnn : 0 ≤ (k : ℝ) + (v 0 + 1) / 2 := by
             rcases (abs_eq zero_le_one).mp h1 with hpos | hneg <;>
               linarith [Nat.cast_nonneg (α := ℝ) k]

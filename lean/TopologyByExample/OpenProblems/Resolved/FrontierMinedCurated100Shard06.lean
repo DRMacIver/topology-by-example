@@ -866,7 +866,7 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
     by_cases h1 : (s : ℝ) = 1
     · simp only [union_singleton, rayFun, h1, ↓reduceIte, mem_insert_iff, mem_image, mem_compl_iff,
         coe_ne_infty, and_false, exists_const, or_false]
-    · refine Or.inl ⟨ray y m (stretch s), fun hC ↦ ?_, by simp [rayFun, h1]⟩
+    · refine Or.inl ⟨ray y m (stretch s), fun hC ↦ ?_, by simp only [rayFun, h1, ↓reduceIte]⟩
       have hle := hB ⟨_, hC, rfl⟩
       simp only [ray_apply_self] at hle
       have hs1 : (s : ℝ) < 1 := lt_of_le_of_ne s.property.2 h1
@@ -1421,7 +1421,7 @@ theorem continuousAtOfOne {t : I} (ht : ¬ (t : ℝ) < 1) (x : OnePoint Y) :
   have ht1 : (t : ℝ) = 1 := le_antisymm t.property.2 (not_lt.1 ht)
   have hev : ∀ᶠ p : I × OnePoint Y in 𝓝 (t, x), (b : ℝ) / (1 + b) < (p.1 : ℝ) :=
     ((continuous_subtypeVal.comp continuous_fst).tendsto (t, x)).eventually
-      (lt_mem_nhds (by simpa [ht1] using hb1))
+      (lt_mem_nhds (by simpa only [Function.comp_apply, ht1] using hb1))
   filter_upwards [hev] with p hp
   rintro ⟨k, hk, hkp⟩
   obtain ⟨s, z⟩ := p
@@ -1933,17 +1933,17 @@ theorem homogeneous : HomogeneousSpace Space := by
   have hinv : ∀ r : Space, shift (-c) d (shift c d r) = r := by
     intro r
     change ((r : I × F).1 + c + -c, flip d (flip d (r : I × F).2)) = r
-    refine Prod.ext (by simp) (funext fun s => ?_)
+    refine Prod.ext (by simp only [add_neg_cancel_right]) (funext fun s => ?_)
     simp only [flip, Bool.bne_self_right]
   have hinv' : ∀ r : Space, shift c d (shift (-c) d r) = r := by
     intro r
     change ((r : I × F).1 + -c + c, flip d (flip d (r : I × F).2)) = r
-    refine Prod.ext (by simp) (funext fun s => ?_)
+    refine Prod.ext (by simp only [neg_add_cancel_right]) (funext fun s => ?_)
     simp only [flip, Bool.bne_self_right]
   refine ⟨⟨⟨shift c d, shift (-c) d, hinv, hinv'⟩, continuousShift c d, continuousShift (-c) d⟩,
     ?_⟩
   change ((p : I × F).1 + c, flip d (p : I × F).2) = q
-  refine Prod.ext (by simp [c]) (funext fun s => ?_)
+  refine Prod.ext (by simp only [add_sub_cancel, c]) (funext fun s => ?_)
   simp only [d, flip]
   cases (p : I × F).2 s <;> cases (q : I × F).2 s <;> rfl
 
@@ -2871,11 +2871,11 @@ def H : AddSubgroup (I → Fin 2) where
     exact hi (by simp only [Pi.add_apply, hc.1, hc.2, ind_add_ind])
   neg_mem' := by
     rintro x ⟨S, hS⟩
-    exact ⟨S, by simpa [neg_fin2] using hS⟩
+    exact ⟨S, by simpa only [Pi.neg_apply, neg_fin2, ne_eq] using hS⟩
 
 /-- Countably supported vectors lie in `H`. -/
 theorem mem_H_of_countable {x : I → Fin 2} (hx : {i | x i ≠ 0}.Countable) : x ∈ H :=
-  ⟨∅, by simpa [ind] using hx⟩
+  ⟨∅, by simpa only [ind, Finset.notMem_empty, ↓reduceIte, Fin.isValue, ne_eq] using hx⟩
 
 /-- Basic neighbourhoods in `H` are determined by finitely many coordinates. -/
 theorem exists_finset_of_isOpen {U : Set H} (hU : IsOpen U) {h : H} (hh : h ∈ U) :
@@ -2905,7 +2905,7 @@ theorem exists_bound (f : C(H, ℝ)) : ∃ M : ℝ, ∀ h, |f h| ≤ M := by
   let hl : I → Fin 2 := fun i ↦ if hi : i ∈ C then yl ⟨i, hi⟩ else 0
   have hlH : hl ∈ H := mem_H_of_countable (hC.mono fun i hi ↦ by
     by_contra hiC
-    exact hi (by simp [hl, hiC]))
+    exact hi (by simp only [Fin.isValue, hiC, ↓reduceDIte, hl]))
   set h₀ : H := ⟨hl, hlH⟩
   obtain ⟨D₀, hD₀⟩ := exists_finset_of_isOpen (U := {g : H | |f g| < |f h₀| + 1})
     (isOpen_lt (continuous_abs.comp f.continuous) continuous_const)
@@ -2927,7 +2927,7 @@ theorem exists_bound (f : C(H, ℝ)) : ∃ M : ℝ, ∀ h, |f h| ≤ M := by
   have hzH : z ∈ H := mem_H_of_countable (((D₀ ∪ D n).countable_toSet).mono fun i hi ↦ by
     by_contra hiD
     simp only [Finset.coe_union, mem_union, Finset.mem_coe, not_or] at hiD
-    exact hi (by simp [z, hiD.1, hiD.2]))
+    exact hi (by simp only [Fin.isValue, hiD.1, ↓reduceIte, hiD.2, z]))
   have h1 : |f ⟨z, hzH⟩| < |f h₀| + 1 := hD₀ ⟨z, hzH⟩ fun i hi ↦ by simp only [Fin.isValue, hi,
       ↓reduceIte, z, h₀]
   have h2 : (n : ℝ) < |f ⟨z, hzH⟩| := hD n ⟨z, hzH⟩ fun i hi ↦ by

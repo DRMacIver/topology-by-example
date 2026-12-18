@@ -1070,33 +1070,33 @@ theorem realize_isRawForcingPosetF {iP ile ione : ℕ} {ρ : ℕ → ZFSet.{u}}
   unfold IsRawForcingPoset
   refine and_congr Iff.rfl (and_congr ?_ (and_congr ?_ (and_congr ?_ ?_)))
   · refine forall_congr' fun pr => imp_congr_right fun hpr => ?_
-    rw [realize_bex_of_transitive hT (by simpa using hPM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     constructor
     · rintro ⟨a, ha, h2⟩
-      rw [realize_bex_of_transitive hT (by simpa using hPM)] at h2
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)] at h2
       obtain ⟨b, hb, hp⟩ := h2
-      rw [realize_isPair hT (by simpa using hT hLeM hpr)] at hp
+      rw [realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hT hLeM hpr)] at hp
       simp only [envCons_zero, envCons_succ] at hp
       exact hp ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
     · intro hprod
       obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hprod
       refine ⟨a, ha, ?_⟩
-      rw [realize_bex_of_transitive hT (by simpa using hPM)]
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
       refine ⟨b, hb, ?_⟩
-      rw [realize_isPair hT (by simpa using hT hLeM hpr)]
+      rw [realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hT hLeM hpr)]
       rfl
   · refine forall_congr' fun p => imp_congr_right fun _ => ?_
-    rw [realize_pairMemF (by simpa using hLeM)]; rfl
+    rw [realize_pairMemF (by simpa only [envCons_succ] using hLeM)]; rfl
   · refine forall_congr' fun p => imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     refine forall_congr' fun q => imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     refine forall_congr' fun r => imp_congr_right fun _ => ?_
-    rw [realize_imp, realize_imp, realize_pairMemF (by simpa using hLeM),
+    rw [realize_imp, realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hLeM),
       realize_pairMemF (by simpa using hLeM), realize_pairMemF (by simpa using hLeM)]
     rfl
   · refine forall_congr' fun p => imp_congr_right fun _ => ?_
-    rw [realize_pairMemF (by simpa using hLeM)]; rfl
+    rw [realize_pairMemF (by simpa only [envCons_succ] using hLeM)]; rfl
 
 /-- Universe-independent first-order formula expressing `v_FS = finSeqs v_A`
 (assuming `ρ iw = ZFSet.omega`). -/
@@ -1117,27 +1117,27 @@ theorem realize_isFinSeqsF {iw iA iFS : ℕ} {ρ : ℕ → ZFSet.{u}}
       have h1 := h s (hT hFSM hs)
       rw [realize_iff, realize_mem] at h1
       have h2 := h1.mp hs
-      rw [realize_bex_of_transitive hT (by simpa using hwM)] at h2
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hwM)] at h2
       obtain ⟨m, hm, hmF⟩ := h2
       rw [realize_isFunc hT (by simpa using hT hwM hm) (by simpa using hAM)
-        (by simpa using hT hFSM hs)] at hmF
+        (by simpa only [envCons_succ, envCons_zero] using hT hFSM hs)] at hmF
       exact ⟨m, hw ▸ hm, hmF⟩
     · rintro ⟨m, hmW, hsF⟩
       have hsM : s ∈ M := hT (finSeqs_mem_of_mem hAM) (mem_finSeqs.mpr ⟨m, hmW, hsF⟩)
       have h1 := h s hsM
       rw [realize_iff, realize_mem] at h1
       refine h1.mpr ?_
-      rw [realize_bex_of_transitive hT (by simpa using hwM)]
-      refine ⟨m, by simpa [hw] using hmW, ?_⟩
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hwM)]
+      refine ⟨m, by simpa only [envCons_succ, hw] using hmW, ?_⟩
       rw [realize_isFunc hT (by simpa using hT hwM (by simpa [hw] using hmW)) (by simpa using hAM)
-        (by simpa using hsM)]
+        (by simpa only [envCons_succ, envCons_zero] using hsM)]
       exact hsF
   · intro hEq s hsM
     rw [realize_iff, realize_mem, realize_bex_of_transitive hT (by simpa using hwM)]
     simp only [envCons_zero, envCons_succ, hEq, mem_finSeqs, hw]
     refine exists_congr fun m => and_congr_right fun hm => ?_
     rw [realize_isFunc hT (by simpa using hT TransitiveModel.omega_mem hm) (by simpa using hAM)
-      (by simpa using hsM)]
+      (by simpa only [envCons_succ, envCons_zero] using hsM)]
     rfl
 
 /-- Universe-independent first-order formula expressing `v_u = v_a ∪ v_b`. -/
@@ -1184,38 +1184,38 @@ theorem realize_isNGenericF_iff (poset : ForcingPoset M) {iP ile iN iq : ℕ} {�
   refine and_congr Iff.rfl (forall_congr' fun D => imp_congr_right fun hDN => ?_)
   have hDM := hT hNM hDN
   rw [realize_imp, realize_and, realize_subset hT hDM,
-    realize_ball_of_transitive hT (by simpa using hPM),
-    realize_ball_of_transitive hT (by simpa using hPM)]
+    realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM),
+    realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
   simp only [envCons_zero, envCons_succ, hP]
   have hDenseIff : (∀ u ∈ poset.P, Realize M (bex 1 (pairMemF 0 1 (ile + 3)))
       (envCons u (envCons D ρ))) ↔ poset.IsDense D := by
     refine forall_congr' fun u => imp_congr_right fun _ => ?_
-    rw [realize_bex_of_transitive hT (by simpa using hDM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hDM)]
     refine exists_congr fun d => and_congr_right fun _ => ?_
-    rw [realize_pairMemF (by simpa using hLeM)]
+    rw [realize_pairMemF (by simpa only [envCons_succ] using hLeM)]
     simp only [envCons_zero, envCons_succ, hLe]; rfl
   rw [hDenseIff]
   refine ⟨fun h hDSub hDDense r hrq => ?_, fun h ⟨hDSub, hDDense⟩ r _ => ?_⟩
   · have h1 := h ⟨hDSub, hDDense⟩ r hrq.mem_left
-    rw [realize_imp, realize_pairMemF (by simpa using hLeM)] at h1
+    rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hLeM)] at h1
     simp only [envCons_zero, envCons_succ, hLe] at h1
     have h2 := h1 hrq
-    rw [realize_bex_of_transitive hT (by simpa using hDM)] at h2
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hDM)] at h2
     obtain ⟨a, haD, haN, hw⟩ := h2
-    rw [realize_bex_of_transitive hT (by simpa using hPM)] at hw
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hw
     obtain ⟨w, hwP, hw1, hw2⟩ := hw
     rw [realize_pairMemF (by simpa using hLeM)] at hw1 hw2
     simp only [envCons_zero, envCons_succ, hP, hLe] at hwP hw1 hw2
     exact ⟨a, ZFSet.mem_inter.mpr ⟨haD, haN⟩, w, hwP, hw1, hw2⟩
-  · rw [realize_imp, realize_pairMemF (by simpa using hLeM)]
+  · rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hLeM)]
     simp only [envCons_zero, envCons_succ, hLe]
     intro hrq'
     obtain ⟨a, haDN, w, hwP, hwr, hwa⟩ := h hDSub hDDense r hrq'
     obtain ⟨haD, haN⟩ := ZFSet.mem_inter.mp haDN
-    rw [realize_bex_of_transitive hT (by simpa using hDM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hDM)]
     refine ⟨a, haD, haN, ?_⟩
-    rw [realize_bex_of_transitive hT (by simpa using hPM)]
-    refine ⟨w, by simpa [hP] using hwP, ?_, ?_⟩
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
+    refine ⟨w, by simpa only [envCons_succ, hP] using hwP, ?_, ?_⟩
     · rw [realize_pairMemF (by simpa using hLeM)]; simpa [hLe, ForcingPoset.Le] using hwr
     · rw [realize_pairMemF (by simpa using hLeM)]; simpa [hLe, ForcingPoset.Le] using hwa
 
@@ -1266,12 +1266,12 @@ theorem realize_isClubProperWitnessF (poset : ForcingPoset M)
       have hpa := pair_apply_mem hgFn (hgDom.symm ▸ hs)
       have hyM : apply (ρ ig) s ∈ M := apply_mem hgM hsM
       have h1 := h (apply (ρ ig) s) hyM
-      rw [realize_imp, realize_pairMemF (by simpa using hgM), realize_and,
+      rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hgM), realize_and,
         realize_subset hT hyM, realize_hasInjectionF hT hyM (by simpa using hwM)] at h1
       simp only [envCons_zero, envCons_succ, hμ, hw] at h1
       exact h1 hpa
     · intro ⟨hSub, hCnt⟩ y hyM
-      rw [realize_imp, realize_pairMemF (by simpa using hgM), realize_and,
+      rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hgM), realize_and,
         realize_subset hT hyM, realize_hasInjectionF hT hyM (by simpa using hwM)]
       simp only [envCons_zero, envCons_succ, hμ, hw]
       intro hsy
@@ -1279,9 +1279,9 @@ theorem realize_isClubProperWitnessF (poset : ForcingPoset M)
       exact hyEq ▸ ⟨hSub, hCnt⟩
   · refine forall_congr' fun X => imp_congr_right fun hXM => ?_
     rw [realize_imp, realize_and, realize_subset hT hXM,
-      realize_hasInjectionF hT hXM (by simpa using hwM),
-      realize_imp, realize_ball_of_transitive hT (by simpa using hFSM),
-      realize_ball_of_transitive hT (by simpa using hPM), and_imp]
+      realize_hasInjectionF hT hXM (by simpa only [envCons_succ] using hwM),
+      realize_imp, realize_ball_of_transitive hT (by simpa only [envCons_succ] using hFSM),
+      realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM), and_imp]
     simp only [envCons_zero, envCons_succ, hμ, hw, hFS, hP]
     refine imp_congr_right fun hXSub => imp_congr_right fun _ => ?_
     have hClIff : (∀ s ∈ finSeqs (poset.P ∪ TransitiveModel.powersetIn M poset.P),
@@ -1307,7 +1307,7 @@ theorem realize_isClubProperWitnessF (poset : ForcingPoset M)
           rw [realize_isFunc hT (hT hwM (hw.symm ▸ hmW)) hXM hsM]
           exact hsF
         have h2 := h1 hPrem (apply (ρ ig) s) (apply_mem hgM hsM)
-        rw [realize_imp, realize_pairMemF (by simpa using hgM),
+        rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hgM),
           realize_subset hT (apply_mem hgM hsM)] at h2
         exact h2 (pair_apply_mem hgFn (hgDom.symm ▸ hsFS))
       · intro h s hsFS
@@ -1325,7 +1325,7 @@ theorem realize_isClubProperWitnessF (poset : ForcingPoset M)
     rw [realize_imp, realize_mem, realize_bex_of_transitive hT (by simpa using hPM)]
     simp only [envCons_zero, envCons_succ, hP]
     refine imp_congr_right fun _ => exists_congr fun q => and_congr_right fun _ => ?_
-    rw [realize_and, realize_pairMemF (by simpa using hLeM),
+    rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hLeM),
       realize_isNGenericF_iff poset (by simpa using hP) (by simpa using hLe) (by simpa using hXM)]
     simp only [envCons_zero, envCons_succ, hLe]; rfl
 
@@ -1356,7 +1356,7 @@ theorem realize_isProperPosetF {iP ile ione : ℕ} {ρ : ℕ → ZFSet.{u}}
     subst hwEq
     rw [realize_ex] at hEx
     obtain ⟨powP, hpowM, hpowEq, hEx⟩ := hEx
-    rw [realize_isPowersetF (by simpa using hPM) hpowM] at hpowEq
+    rw [realize_isPowersetF (by simpa only [envCons_succ] using hPM) hpowM] at hpowEq
     simp only [envCons_zero, envCons_succ] at hpowEq; subst hpowEq
     rw [realize_ex] at hEx
     obtain ⟨μ, hμM, hμEq, hEx⟩ := hEx
@@ -1382,7 +1382,7 @@ theorem realize_isProperPosetF {iP ile ione : ℕ} {ρ : ℕ → ZFSet.{u}}
     refine ⟨hRaw, ?_⟩
     rw [realize_ex]; refine ⟨ZFSet.omega, hW, (realize_isOmega_iff hT hW).mpr rfl, ?_⟩
     rw [realize_ex]; refine ⟨TransitiveModel.powersetIn M (ρ iP), hPowM,
-      (realize_isPowersetF (by simpa using hPM) hPowM).mpr rfl, ?_⟩
+      (realize_isPowersetF (by simpa only [envCons_succ] using hPM) hPowM).mpr rfl, ?_⟩
     rw [realize_ex]; refine ⟨ρ iP ∪ TransitiveModel.powersetIn M (ρ iP), hμM,
       (realize_isUnionF (by simpa using hPM) (by simpa using hPowM) hμM).mpr rfl, ?_⟩
     rw [realize_ex]; refine ⟨finSeqs (ρ iP ∪ TransitiveModel.powersetIn M (ρ iP)), hFSM,
@@ -1418,7 +1418,7 @@ theorem satisfies_pfaSentence : Satisfies M pfaSentence ↔ PFAIn M := by
   · rintro ⟨w, hwM, hwOm, w1, hw1M, hw1Eq, hAll⟩
     have hwEq : w = ZFSet.omega.{u} := (realize_isOmega_iff hT hwM).mp hwOm
     subst hwEq
-    rw [realize_isCardSuccF (by simpa using hW) hw1M] at hw1Eq
+    rw [realize_isCardSuccF (by simpa only [envCons_succ, envCons_zero] using hW) hw1M] at hw1Eq
     simp only [envCons_zero, envCons_succ] at hw1Eq
     have hw1 : w1 = aleph1In M := hw1Eq
     subst hw1
@@ -1445,10 +1445,10 @@ theorem satisfies_pfaSentence : Satisfies M pfaSentence ↔ PFAIn M := by
             (envCons (aleph1In M) (envCons ZFSet.omega fun _ => ∅))))))) := fun D hD => by
       rw [realize_ball_of_transitive hT (by simpa using poset.P_mem)]
       intro u huP
-      rw [realize_bex_of_transitive hT (by simpa using hT h𝒟M hD)]
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hT h𝒟M hD)]
       obtain ⟨d, hdD, hdu⟩ := h𝒟Dense D hD u huP
       refine ⟨d, hdD, ?_⟩
-      rw [realize_pairMemF (by simpa using poset.le_mem)]
+      rw [realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using poset.le_mem)]
       exact hdu
     obtain ⟨H, hHM, hHSub, hOneH, hUp, hDir, hMeet⟩ := h2' ⟨h𝒟Inj, hDReal⟩
     rw [realize_subset hT hHM] at hHSub
@@ -1476,7 +1476,7 @@ theorem satisfies_pfaSentence : Satisfies M pfaSentence ↔ PFAIn M := by
     rw [realize_all]; intro P hPM
     rw [realize_all]; intro le hLeM
     rw [realize_all]; intro one hOneM
-    rw [realize_imp, realize_isProperPosetF (by simpa using hPM)
+    rw [realize_imp, realize_isProperPosetF (by simpa only [envCons_succ, envCons_zero] using hPM)
       (by simpa using hLeM) (by simpa using hOneM)]
     rintro ⟨hRaw, hProp⟩
     rw [realize_all]; intro 𝒟 h𝒟M
@@ -1490,28 +1490,28 @@ theorem satisfies_pfaSentence : Satisfies M pfaSentence ↔ PFAIn M := by
       have h2 := h1 u huP
       rw [realize_bex_of_transitive hT (by simpa using hT h𝒟M hD)] at h2
       obtain ⟨d, hdD, hdu⟩ := h2
-      rw [realize_pairMemF (by simpa using hLeM)] at hdu
+      rw [realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hLeM)] at hdu
       exact ⟨d, hdD, hdu⟩
     obtain ⟨H, hHM, hHSub, hOneH, hUp, hDir, hMeet⟩ := hPFA poset hProp 𝒟 h𝒟M h𝒟Inj h𝒟Dense
     refine ⟨H, hHM, (realize_subset hT hHM).mpr hHSub, hOneH, ?_, ?_, ?_⟩
     · rw [realize_ball_of_transitive hT hHM]
       intro p hpH
-      rw [realize_ball_of_transitive hT (by simpa using hPM)]
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hPM)]
       intro q hqP
-      rw [realize_imp, realize_pairMemF (by simpa using hLeM)]
+      rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hLeM)]
       exact fun hpq => hUp p hpH q hqP hpq
     · rw [realize_ball_of_transitive hT hHM]
       intro p hpH
-      rw [realize_ball_of_transitive hT (by simpa using hHM)]
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hHM)]
       intro q hqH
-      rw [realize_bex_of_transitive hT (by simpa using hHM)]
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hHM)]
       obtain ⟨r, hrH, hr1, hr2⟩ := hDir p hpH q hqH
       refine ⟨r, hrH, ?_, ?_⟩
-      · rw [realize_pairMemF (by simpa using hLeM)]; exact hr1
-      · rw [realize_pairMemF (by simpa using hLeM)]; exact hr2
-    · rw [realize_ball_of_transitive hT (by simpa using h𝒟M)]
+      · rw [realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hLeM)]; exact hr1
+      · rw [realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hLeM)]; exact hr2
+    · rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using h𝒟M)]
       intro D hD𝒟
-      rw [realize_bex_of_transitive hT (by simpa using hHM)]
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hHM)]
       exact hMeet D hD𝒟
 
 /-! ### Universe-Independent First-Order Forcing Relation `ZFFormula.forcesF` -/
@@ -1543,9 +1543,9 @@ theorem realize_isNameF {M : Set ZFSet.{u}} [TransitiveModel M]
         have h2 := h1 z hzx
         rw [realize_bex_of_transitive hT (by simpa using hTM)] at h2
         obtain ⟨σ, hσT, h3⟩ := h2
-        rw [realize_bex_of_transitive hT (by simpa using hPM)] at h3
+        rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)] at h3
         obtain ⟨p, hpP, hEq⟩ := h3
-        rw [realize_isPair hT (by simpa using hzM)] at hEq
+        rw [realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hzM)] at hEq
         simp only [envCons_zero, envCons_succ] at hEq
         refine ⟨σ, p, hEq, hpP, ih σ.rank ?_ σ hσT rfl⟩
         rw [← hr]
@@ -1571,11 +1571,11 @@ theorem realize_isNameF {M : Set ZFSet.{u}} [TransitiveModel M]
         ((isTransitive_tc {ρ iτ}).mem_trans (ZFSet.mem_pair.mpr (Or.inl rfl))
           ((isTransitive_tc {ρ iτ}).mem_trans hzx hxTc))
     have hσT : σ ∈ T := ZFSet.mem_sep.mpr ⟨hσTc, hσName⟩
-    rw [realize_bex_of_transitive hT (by simpa using hTM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hTM)]
     refine ⟨σ, hσT, ?_⟩
-    rw [realize_bex_of_transitive hT (by simpa using hPM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     refine ⟨p, hpP, ?_⟩
-    rw [realize_isPair hT (by simpa using hzM)]
+    rw [realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hzM)]
     rfl
 
 /-- One symmetric half of `ForcesEqStep` as a universe-independent `ZFFormula`. -/
@@ -1617,32 +1617,32 @@ private theorem realize_forcesEqHalfF {M : Set ZFSet.{u}} [TransitiveModel M]
   rw [realize_ball_of_transitive hT hDaM]
   refine forall_congr' fun π => by
     rw [hDa]; refine imp_congr_right fun hπ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     refine forall_congr' fun s => by
       simp only [envCons_succ, hP]; refine imp_congr_right fun _ => ?_
-      rw [realize_imp, realize_pairMemF (by simpa using hAM)]
+      rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hAM)]
       refine imp_congr_right fun _ => ?_
-      rw [realize_ball_of_transitive hT (by simpa using hPM)]
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
       refine forall_congr' fun q => by
         simp only [envCons_succ, hP]; refine imp_congr_right fun _ => ?_
-        rw [realize_imp, realize_pairMemF (by simpa using hLeM),
-          realize_imp, realize_pairMemF (by simpa using hLeM)]
+        rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hLeM),
+          realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hLeM)]
         simp only [envCons_zero, envCons_succ, hLe]
         refine imp_congr_right fun _ => imp_congr_right fun _ => ?_
-        rw [realize_bex_of_transitive hT (by simpa using hPM)]
+        rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
         refine exists_congr fun r => by
           simp only [envCons_succ, hP]; refine and_congr_right fun _ => ?_
-          rw [realize_and, realize_pairMemF (by simpa using hLeM)]
+          rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hLeM)]
           simp only [envCons_zero, envCons_succ, hLe]
           refine and_congr_right fun _ => ?_
-          rw [realize_bex_of_transitive hT (by simpa using hDbM)]
+          rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hDbM)]
           refine exists_congr fun η => by
             simp only [envCons_succ, hDb]; refine and_congr_right fun hη => ?_
-            rw [realize_bex_of_transitive hT (by simpa using hPM)]
+            rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
             refine exists_congr fun t => by
               simp only [envCons_succ, hP]; refine and_congr_right fun _ => ?_
-              rw [realize_and, realize_pairMemF (by simpa using hBM),
-                realize_and, realize_pairMemF (by simpa using hLeM), realize_ex]
+              rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hBM),
+                realize_and, realize_pairMemF (by simpa only [envCons_succ] using hLeM), realize_ex]
               simp only [envCons_zero, envCons_succ, hLe]
               refine and_congr_right fun _ => and_congr_right fun _ => ?_
               have hπM : π ∈ M := hT hDaM (hDa.symm ▸ hπ)
@@ -1653,9 +1653,9 @@ private theorem realize_forcesEqHalfF {M : Set ZFSet.{u}} [TransitiveModel M]
               · rintro ⟨c, hcM, hcP, w, hwM, hcw, hrw⟩
                 have hcEq : c = (if swap then ZFSet.pair η π else ZFSet.pair π η) := by
                   cases swap
-                  · exact (realize_isPair hT (by simpa using hcM)).mp hcP
-                  · exact (realize_isPair hT (by simpa using hcM)).mp hcP
-                rw [realize_pairMemF (by simpa using hFM)] at hcw
+                  · exact (realize_isPair hT (by simpa only [envCons_zero] using hcM)).mp hcP
+                  · exact (realize_isPair hT (by simpa only [envCons_zero] using hcM)).mp hcP
+                rw [realize_pairMemF (by simpa only [envCons_succ] using hFM)] at hcw
                 simp only [envCons_zero, envCons_succ, hcEq] at hcw hrw
                 rw [← apply_eq_of_mem hFnF hcw] at hrw
                 exact hrw
@@ -1665,7 +1665,7 @@ private theorem realize_forcesEqHalfF {M : Set ZFSet.{u}} [TransitiveModel M]
                 · cases swap
                   · exact (realize_isPair hT (by simpa [c] using hcEqM)).mpr rfl
                   · exact (realize_isPair hT (by simpa [c] using hcEqM)).mpr rfl
-                · rw [realize_pairMemF (by simpa using hFM)]
+                · rw [realize_pairMemF (by simpa only [envCons_succ] using hFM)]
                   exact pair_apply_mem hFnF (hDomF π hπ η hη)
 
 /-- First-order formula expressing `ForcesEqStep`. -/
@@ -1698,7 +1698,7 @@ theorem realize_isForcesEqApproxF {M : Set ZFSet.{u}} [TransitiveModel M]
   refine and_congr_right fun hFnF => ?_
   constructor
   · rintro ⟨dF, hdFM, hdF, hPairs, hAll⟩
-    rw [realize_isDomF (by simpa using hFM) hdFM, eq_comm] at hdF
+    rw [realize_isDomF (by simpa only [envCons_succ] using hFM) hdFM, eq_comm] at hdF
     simp only [envCons_zero, envCons_succ] at hdF
     subst hdF
     refine ⟨fun z hz => ?_, fun a b hab => ?_⟩
@@ -1718,8 +1718,8 @@ theorem realize_isForcesEqApproxF {M : Set ZFSet.{u}} [TransitiveModel M]
       rw [realize_isDomF (by simpa using haM) hdaM, eq_comm] at hda
       rw [realize_isDomF (by simpa using hbM) hdbM, eq_comm] at hdb
       simp only [envCons_zero, envCons_succ] at hda hdb
-      rw [realize_isPair hT (by simpa using hcM)] at hc
-      rw [realize_pairMemF (by simpa using hFM)] at hcw
+      rw [realize_isPair hT (by simpa only [envCons_zero] using hcM)] at hc
+      rw [realize_pairMemF (by simpa only [envCons_succ] using hFM)] at hcw
       have hwEq : w = apply (ρ iF) (ZFSet.pair a b) := by
         simp only [envCons_zero, envCons_succ] at hc hcw
         subst hc; exact (apply_eq_of_mem hFnF hcw).symm
@@ -1769,7 +1769,7 @@ theorem realize_isForcesEqApproxF {M : Set ZFSet.{u}} [TransitiveModel M]
       exact ⟨a, haM, b, hbM, (realize_isPair hT (by simpa using hT hdFM hz)).mpr rfl⟩
     · rw [realize_all]; intro a haM
       rw [realize_all]; intro b hbM
-      rw [realize_imp, realize_pairMemF (by simpa using hdFM)]
+      rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hdFM)]
       intro hab
       obtain ⟨hCl, hStep⟩ := hDom a b hab
       have hdaM : dom a ∈ M := dom_mem haM
@@ -1778,12 +1778,12 @@ theorem realize_isForcesEqApproxF {M : Set ZFSet.{u}} [TransitiveModel M]
       have hwM : apply (ρ iF) (ZFSet.pair a b) ∈ M := apply_mem hFM hcM
       refine ⟨dom a, hdaM, (realize_isDomF (by simpa using haM) hdaM).mpr rfl,
         dom b, hdbM, (realize_isDomF (by simpa using hbM) hdbM).mpr rfl,
-        ZFSet.pair a b, hcM, (realize_isPair hT (by simpa using hcM)).mpr rfl,
+        ZFSet.pair a b, hcM, (realize_isPair hT (by simpa only [envCons_zero] using hcM)).mpr rfl,
         apply (ρ iF) (ZFSet.pair a b), hwM,
         (realize_pairMemF (by simpa using hFM)).mpr (pair_apply_mem hFnF hab), ?_, ?_⟩
-      · rw [realize_ball_of_transitive hT (by simpa using hdaM)]
+      · rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hdaM)]
         intro π hπ
-        rw [realize_ball_of_transitive hT (by simpa using hdbM)]
+        rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hdbM)]
         intro η hη
         exact (realize_pairMemF (by simpa using hdFM)).mpr (hCl π hπ η hη)
       · rw [realize_all]; intro p _
@@ -1821,10 +1821,10 @@ theorem realize_forcesEqF {M : Set ZFSet.{u}} [TransitiveModel M]
   rw [realize_ex]
   constructor
   · rintro ⟨F, hFM, hAp, c, hcM, hc, w, _, hcw, hpw⟩
-    have hAp' := (realize_isForcesEqApproxF poset (by simpa using hP)
-      (by simpa using hLe) hFM).mp hAp
+    have hAp' := (realize_isForcesEqApproxF poset (by simpa only [envCons_succ] using hP)
+      (by simpa only [envCons_succ] using hLe) hFM).mp hAp
     have hcEq : c = ZFSet.pair (ρ iσ) (ρ iτ) := (realize_isPair hT (by simpa using hcM)).mp hc
-    rw [realize_pairMemF (by simpa using hFM)] at hcw
+    rw [realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hFM)] at hcw
     simp only [Realize, envCons_zero, envCons_succ, hcEq] at hcw hpw
     have hdom : ZFSet.pair (ρ iσ) (ρ iτ) ∈ dom F := mem_dom.mpr ⟨w, hcw⟩
     rw [← apply_eq_of_mem hAp'.1 hcw] at hpw
@@ -1864,47 +1864,47 @@ theorem realize_forcesMemF {M : Set ZFSet.{u}} [TransitiveModel M]
   refine and_congr_right fun _ => ?_
   constructor
   · rintro ⟨dτ, hdτM, hdτ, hall⟩
-    rw [realize_isDomF (by simpa using hτM) hdτM, eq_comm] at hdτ
+    rw [realize_isDomF (by simpa only [envCons_succ] using hτM) hdτM, eq_comm] at hdτ
     simp only [envCons_zero, envCons_succ] at hdτ
     subst hdτ
-    rw [realize_ball_of_transitive hT (by simpa using hPM)] at hall
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hall
     intro q hq hqp
-    have h1 := hall q (by simpa [hP] using hq)
-    rw [realize_imp, realize_pairMemF (by simpa using hLeM)] at h1
-    have h2 := h1 (by simpa [ForcingPoset.Le, hLe] using hqp)
-    rw [realize_bex_of_transitive hT (by simpa using hPM)] at h2
+    have h1 := hall q (by simpa only [envCons_succ, hP] using hq)
+    rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hLeM)] at h1
+    have h2 := h1 (by simpa only [envCons_succ, hLe, envCons_zero, ForcingPoset.Le] using hqp)
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)] at h2
     obtain ⟨r, hr, hrq, h3⟩ := h2
-    rw [realize_pairMemF (by simpa using hLeM)] at hrq
-    rw [realize_bex_of_transitive hT (by simpa using hdτM)] at h3
+    rw [realize_pairMemF (by simpa only [envCons_succ] using hLeM)] at hrq
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hdτM)] at h3
     obtain ⟨η, hη, h4⟩ := h3
-    rw [realize_bex_of_transitive hT (by simpa using hPM)] at h4
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)] at h4
     obtain ⟨t, ht, hηt, hrt, hEq⟩ := h4
-    rw [realize_pairMemF (by simpa using hτM)] at hηt
-    rw [realize_pairMemF (by simpa using hLeM)] at hrt
+    rw [realize_pairMemF (by simpa only [envCons_succ] using hτM)] at hηt
+    rw [realize_pairMemF (by simpa only [envCons_succ] using hLeM)] at hrt
     rw [realize_forcesEqF poset (by simpa using hP) (by simpa using hLe)
-      (by simpa using hσM) (hT hdτM hη)] at hEq
+      (by simpa only [envCons_succ] using hσM) (hT hdτM hη)] at hEq
     exact ⟨r, by simpa [hP] using hr, by simpa [ForcingPoset.Le, hLe] using hrq, η, t, hηt,
       by simpa [hP] using ht, by simpa [ForcingPoset.Le, hLe] using hrt, hEq⟩
   · intro hall
     have hdτM : dom (ρ iτ) ∈ M := dom_mem hτM
     refine ⟨dom (ρ iτ), hdτM, (realize_isDomF (by simpa using hτM) hdτM).mpr rfl, ?_⟩
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     intro q hq
-    rw [realize_imp, realize_pairMemF (by simpa using hLeM)]
+    rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ] using hLeM)]
     intro hqp
     obtain ⟨r, hr, hrq, η, t, hηt, ht, hrt, hEq⟩ :=
       hall q (by simpa [hP] using hq) (by simpa [ForcingPoset.Le, hLe] using hqp)
     have hη : η ∈ dom (ρ iτ) := mem_dom.mpr ⟨t, hηt⟩
-    rw [realize_bex_of_transitive hT (by simpa using hPM)]
-    refine ⟨r, by simpa [hP] using hr,
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
+    refine ⟨r, by simpa only [envCons_succ, hP] using hr,
       (realize_pairMemF (by simpa using hLeM)).mpr (by simpa [ForcingPoset.Le, hLe] using hrq), ?_⟩
-    rw [realize_bex_of_transitive hT (by simpa using hdτM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hdτM)]
     refine ⟨η, hη, ?_⟩
-    rw [realize_bex_of_transitive hT (by simpa using hPM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     refine ⟨t, by simpa [hP] using ht, (realize_pairMemF (by simpa using hτM)).mpr hηt,
       (realize_pairMemF (by simpa using hLeM)).mpr (by simpa [ForcingPoset.Le, hLe] using hrt), ?_⟩
     exact (realize_forcesEqF poset (by simpa using hP) (by simpa using hLe)
-      (by simpa using hσM) (hT hdτM hη)).mpr hEq
+      (by simpa only [envCons_succ] using hσM) (hT hdτM hη)).mpr hEq
 
 /-- Universe-independent first-order forcing formula `forcesF φ`:
 with `ρ 0 = P`, `ρ 1 = le`, `ρ 2 = p`, `ρ (n + 3) = σ_n`, expresses `Forces poset φ p σ`. -/
@@ -1955,7 +1955,7 @@ theorem realize_forcesF {M : Set ZFSet.{u}} [TransitiveModel M]
     refine and_congr_right fun _ => forall_congr' fun q => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_pairMemF (by simpa using poset.le_mem)]
     refine imp_congr_right fun _ => ?_
-    rw [realize_bex_of_transitive hT (by simpa using poset.P_mem)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using poset.P_mem)]
     refine exists_congr fun r => and_congr_right fun _ => ?_
     rw [realize_and, realize_pairMemF (by simpa using poset.le_mem), realize_ex]
     refine and_congr_right fun _ => exists_congr fun τ => and_congr_right fun hτM => ?_

@@ -173,7 +173,7 @@ private theorem shorten_closed_row [NormalSpace X] {m : ℕ} (hm : 2 ≤ m)
     let V (F : Set X) :=
       if F = A then O (r A) ∩ U else
       if F = B then O (r A) ∩ (closure U)ᶜ else O (r F)
-    have hVA : V A = O (r A) ∩ U := by simp [V]
+    have hVA : V A = O (r A) ∩ U := by simp only [↓reduceIte, V]
     have hVB : V B = O (r A) ∩ (closure U)ᶜ := by simp [V, hAB.symm]
     have hq (F : Set X) (hF : F ∈ Φ) : q F ∈ P := by
       by_cases he : F = B
@@ -253,7 +253,7 @@ private theorem shorten_closed_row [NormalSpace X] {m : ℕ} (hm : 2 ≤ m)
                 (fun he ↦ hAC (hri hAP hCP he))) hxF ((hO.1 _ (mem_image_of_mem r hCP)).2 hxRC)
           exact mem_iUnion₂.mpr ⟨B, hB, hVB.symm ▸ And.intro hxF hxC⟩
       · have hFB : F ≠ B := fun he ↦ hF.2 (mem_singleton_iff.mpr he)
-        exact mem_iUnion₂.mpr ⟨F, hF.1, by simpa [V, hFA, hFB] using hxF⟩
+        exact mem_iUnion₂.mpr ⟨F, hF.1, by simpa only [hFA, ↓reduceIte, hFB, V] using hxF⟩
 
 /-- Expansion of sequences of closed systems of bounded size. The predicate on the
 set of active rows allows both requiring every row to be nonempty and requiring
@@ -486,7 +486,7 @@ theorem unbounded_iInter {I : Type*} [Countable I] (S : I → Set Index)
   cases isEmpty_or_nonempty I with
   | inl _ =>
     obtain ⟨α, hα⟩ := exists_gt γ
-    exact ⟨α, by simp, hα⟩
+    exact ⟨α, by simp only [iInter_of_empty, mem_univ], hα⟩
   | inr _ =>
     obtain ⟨f, hf⟩ := exists_surjective_nat I
     have hT : ∀ (k : ℕ) (α : Index), ∃ j ∈ S (f k.unpair.1) ∩ Ioi γ, α < j := by
@@ -559,7 +559,7 @@ theorem exists_nhds_fix (hid : ∀ x, m (x, x) = x) {c k : Index}
     rw [hyj'] at hy
     exact eq_succ_of_index_mem_basic hy
   refine ⟨U' ∩ (fun x ↦ m (pt α, x)) ⁻¹' U', hU'o.inter (hU'o.preimage (hm _)),
-    ⟨hαU', by simpa [hid] using hαU'⟩, fun a ha ↦ ?_⟩
+    ⟨hαU', by simpa only [mem_preimage, hid] using hαU'⟩, fun a ha ↦ ?_⟩
   have hb : m (pt α, nd a) ∈ U' := ha.2
   by_cases hY : m (pt α, nd a) ∈ range pt
   · obtain ⟨j, hj⟩ := hY
@@ -1385,7 +1385,7 @@ private lemma graph_closed (s : Selector) : IsClosed (graph s) := by
   refine ⟨univ, univ_mem, {s}, ?_⟩
   rintro t i _ hi ⟨u, he⟩
   cases he
-  exact hi s (by simp) rfl
+  exact hi s (by simp only [Finset.mem_singleton]) rfl
 
 private lemma compact_finite {K : Set X} (hK : IsCompact K) : K.Finite := by
   classical
@@ -1617,7 +1617,7 @@ variable {X : Type} [TopologicalSpace X]
 
 /-- The whole space is an ICO set. -/
 theorem isIcoSet_univ : IsIcoSet (univ : Set X) :=
-  ⟨isOpen_univ, fun Q hQ _ ↦ by simpa using hQ⟩
+  ⟨isOpen_univ, fun Q hQ _ ↦ by simpa only [subset_univ, inf_of_le_right] using hQ⟩
 
 /-- The empty set is an ICO set. -/
 theorem isIcoSet_empty : IsIcoSet (∅ : Set X) :=
@@ -1803,7 +1803,7 @@ theorem isCompact_D (U : Set X) : IsCompact (D U) := by
   ext y
   exact ⟨fun hy ↦ ⟨⟨y.val, y.prop⟩, hy, rfl⟩, by rintro ⟨h, hh, rfl⟩; exact hh⟩
 
-instance : CompactSpace (Sp X) := ⟨by simpa [D_univ] using isCompact_D (univ : Set X)⟩
+instance : CompactSpace (Sp X) := ⟨by simpa only [D_univ] using isCompact_D (univ : Set X)⟩
 
 /-- Every compact open set of the spectrum is a basic set `D U` with `U` an ICO set. -/
 theorem exists_eq_D {O : Set (Sp X)} (hc : IsCompact O) (ho : IsOpen O) :
@@ -2130,7 +2130,7 @@ def sierpTop : TopologicalSpace Bool where
 @[instance_reducible]
 def specZTop : TopologicalSpace (Option ℕ) where
   IsOpen U := U = ∅ ∨ (none ∈ U ∧ Uᶜ.Finite)
-  isOpen_univ := Or.inr ⟨trivial, by simp⟩
+  isOpen_univ := Or.inr ⟨trivial, by simp only [compl_univ, finite_empty]⟩
   isOpen_inter U V hU hV := by
     rcases hU with rfl | ⟨hn1, hf1⟩
     · exact Or.inl (empty_inter V)
@@ -2219,7 +2219,7 @@ lemma isCompact_of_isOpen_specZ {S : Set (Option ℕ)} (hSo : @IsOpen (Option �
   rw [isCompact_iff_finite_subcover]
   intro ι U hUo hScov
   rcases hSo with rfl | ⟨hnS, _⟩
-  · exact ⟨∅, by simp⟩
+  · exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
   · obtain ⟨i₀, hi₀⟩ := mem_iUnion.mp (hScov hnS)
     have hU₀fin : (U i₀)ᶜ.Finite := by
       rcases hUo i₀ with h | ⟨_, hfin⟩
@@ -2303,7 +2303,7 @@ theorem disproved : ¬ Opit2Ch57To70.BstEveryTopSpaceJacspectralifiable := by
       have heq : f ⁻¹' {some 0} = {false} := by
         ext b; cases b <;> simp [f]
       rw [heq, ← isOpen_compl_iff]
-      exact Or.inr (by simp)
+      exact Or.inr (by simp only [Bool.compl_singleton, Bool.not_false, mem_singleton_iff])
     | succ k =>
       have heq : f ⁻¹' {some (k + 1)} = ∅ := by
         ext b; cases b <;> simp [f]
@@ -2552,7 +2552,7 @@ private theorem exists_change {U : Set (ℕ → Bool)} (hu : IsOpen U)
   obtain ⟨_, ⟨G, F, _, rfl⟩, hz, hs⟩ := (isTopologicalBasis_pi (X := fun _ : ℕ ↦ Bool)
     fun _ ↦ isTopologicalBasis_opens).exists_subset_of_mem_open hzero hu
   obtain ⟨n, hn⟩ := F.exists_notMem
-  refine ⟨fun k ↦ decide (k = n), hs ?_, n, by simp⟩
+  refine ⟨fun k ↦ decide (k = n), hs ?_, n, by simp only [decide_true]⟩
   intro i hi
   have hne : i ≠ n := fun he ↦ hn (he ▸ hi)
   simpa only [hne, decide_false] using hz i hi
@@ -3518,7 +3518,7 @@ theorem isNormal (D : Type) [Finite D] [Nonempty D] :
     · intro _
       exact ⟨fun z ↦ isEmptyElim (z.val.2 0)⟩
     · rintro ⟨x⟩
-      exact ⟨⟨(fun _ ↦ {x}, fun _ ↦ x), fun _ _ ↦ by simp⟩⟩
+      exact ⟨⟨(fun _ ↦ {x}, fun _ ↦ x), fun _ _ ↦ by simp only [NonemptyCompacts.mem_singleton]⟩⟩
   · intro X _ _ _ ι A hA
     ext w
     rw [mem_range_inclusion (isClosed_iInter hA), mem_iInter]

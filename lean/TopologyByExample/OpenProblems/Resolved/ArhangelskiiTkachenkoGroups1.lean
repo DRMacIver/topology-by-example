@@ -747,7 +747,7 @@ private def bounded : Subgroup T where
         hb i ((le_max_right a b).trans_lt hi), mul_one]
   inv_mem' := by
     rintro x ⟨a, ha⟩
-    exact ⟨a, fun i hi => by simp [ha i hi]⟩
+    exact ⟨a, fun i hi => by simp only [Pi.inv_apply, ha i hi, inv_one]⟩
 
 private abbrev S := ↥bounded
 
@@ -1089,7 +1089,7 @@ private theorem dot_comm (u v : V) : dot u v = dot v u := by
     rw [dot_add_left, dot_add_right, ih]
     congr 1
     unfold dot
-    rw [Finsupp.sum_single_index (by simp)]
+    rw [Finsupp.sum_single_index (by simp only [zero_mul])]
     by_cases hi : i ∈ v.support
     · simp only [Finsupp.sum, Finsupp.single_apply, mul_comm, ite_mul, zero_mul, Finset.sum_ite_eq,
         hi, ↓reduceIte]
@@ -1295,7 +1295,7 @@ theorem not_isCompact_fibre_closure {U : Set (ℝₗ × ℝₗ)} (hU : IsOpen U)
     fun a _ b _ h => (Prod.ext_iff.1 h).1
   have hmaps : MapsTo (fun t : ℝₗ => (t, δ / 2 - t)) (Icc 0 (δ / 2))
       {p ∈ closure U | p.1 + p.2 = δ / 2} := fun t ht =>
-    ⟨subset_closure (hsub (mem_Ico_prod_of_mem_Icc hcδ ht)), by simp⟩
+    ⟨subset_closure (hsub (mem_Ico_prod_of_mem_Icc hcδ ht)), by simp only [add_sub_cancel]⟩
   exact (Icc_infinite hc) (Finite.of_finite_image (hfin.subset (hmaps.image_subset)) hinj)
 
 /-- The segment of an antidiagonal used in `not_paracompactSpace_closure` has cardinality `𝔠`. -/
@@ -1440,7 +1440,7 @@ private def idx {I : Type} (hI : #I = ℵ₁) : I ≃ J := by
   simp only [J, Cardinal.mk_option, Cardinal.mk_prod, Cardinal.mk_bool, hO, Cardinal.lift_id]
   have hle : ℵ₀ ≤ ℵ₁ := aleph0_lt_aleph_one.le
   have twole : (2 : Cardinal.{0}) ≤ ℵ₁ := by
-    exact le_trans (by simp : (2 : Cardinal.{0}) ≤ ℵ₀) hle
+    exact le_trans (by simp only [ofNat_le_aleph0]) hle
   rw [Cardinal.mul_eq_right hle twole (by norm_num),
     Cardinal.add_eq_left hle (Cardinal.one_le_aleph0.trans hle)]
 
@@ -1821,7 +1821,7 @@ private theorem open_lower : IsOpenMap lower := by
   obtain ⟨A, hA, B, hB, hAB⟩ := Filter.mem_prod_iff.mp (hc (hU.mem_nhds hx))
   obtain ⟨n, hn⟩ := Filter.nonempty_of_mem hA
   obtain ⟨b, hb, hbB⟩ := (SorgenfreyLine.nhds_basis_Ico 0).mem_iff.mp hB
-  refine ⟨lower x + b, by simpa using hb, fun y hy ↦ ?_⟩
+  refine ⟨lower x + b, by simpa only [gt_iff_lt, lt_add_iff_pos_right] using hb, fun y hy ↦ ?_⟩
   have hd : y - lower x ∈ Ico 0 b := ⟨sub_nonneg.mpr hy.1, by linarith [hy.2]⟩
   refine ⟨x + spike (n, y - lower x), hAB ⟨hn, hbB hd⟩, ?_⟩
   rw [map_add]
@@ -2073,7 +2073,7 @@ private theorem ball_isolates (k j : ℤ) (h : embedZ k ∈ B (embedZ j) 2) : k 
 
 private theorem embedding : IsEmbedding embedZ := by
   have hi : Injective embedZ := fun a b he =>
-    ball_isolates a b (he ▸ (by intro i; simp))
+    ball_isolates a b (he ▸ (by intro i; simp only [sub_self, ZMod.val_zero, mul_zero, zero_le]))
   refine ⟨isInducing_iff_nhds.mpr (fun k => ?_), hi⟩
   rw [nhds_discrete]
   apply le_antisymm
@@ -2097,15 +2097,15 @@ private theorem close (k n : ℕ) (hn : n ≤ k) : embedZ (a k) ∈ B p n := by
   · have hd : (q i : ℤ) ∣ z := by
       have hh := dvd_mul_of_dvd_right (congrA h) (-sign i)
       convert hh using 1
-      dsimp [z]
+      dsimp only [z]
       rw [←e i]
       ring
     simp only [(ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr hd, ZMod.val_zero, mul_zero, zero_le]
   · have hs := monoSize (show k < i by omega)
     have bound : - (size k : ℤ) ≤ sign i * a k ∧ sign i * a k ≤ size k := by
       by_cases h₁ : Even i <;> by_cases h₂ : Even k <;> simp [a, sign, h₁,h₂]
-    have h0 : 0 ≤ z := by dsimp [z]; omega
-    have hmax : z ≤ 2 * size i := by dsimp [z]; omega
+    have h0 : 0 ≤ z := by dsimp only [z]; omega
+    have hmax : z ≤ 2 * size i := by dsimp only [z]; omega
     have hi := growing i
     have hv : z < q i := by unfold q; push_cast; nlinarith [Nat.le_mul_self (size i)]
     have hv' : ((z : ZMod (q i)).val : ℤ) = z := by
@@ -2270,9 +2270,9 @@ private theorem emb_inc (ι : ℤ →+ H) (hi : IsEmbedding ι) : IsEmbedding (i
       exact ⟨(0,t), ⟨h0,ht⟩, rfl⟩
   · intro s t e
     obtain ⟨n,hn,hr⟩ := (same ι (0,s) (0,t)).mp e
-    have hz : n = 0 := hi.injective (by simpa using hn)
+    have hz : n = 0 := hi.injective (by simpa only [map_zero, sub_self] using hn)
     subst n
-    exact sub_eq_zero.mp (by simpa using hr.symm)
+    exact sub_eq_zero.mp (by simpa only [Int.cast_zero] using hr.symm)
 
 omit [TopologicalSpace H] [ContinuousAdd H] in
 private theorem preimage_inc (ι : ℤ →+ H) :
@@ -2281,7 +2281,7 @@ private theorem preimage_inc (ι : ℤ →+ H) :
   constructor
   · rintro ⟨t, ht⟩
     obtain ⟨n,hn,-⟩ := (same ι (h,0) (0,t)).mp ht.symm
-    exact ⟨n, by simpa using hn⟩
+    exact ⟨n, by simpa only [sub_zero] using hn⟩
   · rintro ⟨n,rfl⟩
     refine ⟨-(n : ℝₗ), Eq.symm ((same ι _ _).mpr ⟨n, ?_, ?_⟩)⟩ <;> simp
 
@@ -2692,7 +2692,7 @@ public theorem disproved : ¬ At425CountablyCompactGroupDenseCountablyTightSubsp
   have hub : #{s : Set D // IsClopen s} ≤ 2 ^ 𝔠 := by
     refine (clopen_bound hi hr he).trans ?_
     rw [mk_set]
-    exact power_le_power_left (by simp) hE
+    exact power_le_power_left (by simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true]) hE
   apply (cantor (#Index)).not_ge
   rw [← mk_set]
   refine (many_clopens hr).trans ?_
@@ -3614,7 +3614,7 @@ theorem exists_accPt_of_pseudocompact {X : Type*} [TopologicalSpace X]
   have hsupp : ∀ n, Function.support (g n) ⊆ B n := by
     intro n x hx
     by_contra h
-    exact hx (by simp [hg, hfB n x h])
+    exact hx (by simp only [hg, hfB n x h, mul_zero])
   have hglf : LocallyFinite fun n => Function.support (g n) := hlf.subset hsupp
   have hcont : Continuous fun x => ∑ᶠ n, g n x :=
     continuous_finsum (fun n => by fun_prop) hglf
@@ -3640,7 +3640,7 @@ theorem exists_open_inv_mul_subset [ContinuousMul G] [CompletelyRegularSpace G] 
   obtain ⟨V, hV, hVC⟩ : ∃ V ∈ 𝓝 (1 : G), ∀ x ∈ V, ∀ y ∈ V, x * y ∈ C := by
     have : (fun p : G × G => p.1 * p.2) ⁻¹' C ∈ 𝓝 (1 : G) ×ˢ 𝓝 1 := by
       rw [← nhds_prod_eq]
-      exact (continuous_mul.tendsto ((1 : G), (1 : G))) (by simpa using hC)
+      exact (continuous_mul.tendsto ((1 : G), (1 : G))) (by simpa only [mul_one] using hC)
     obtain ⟨t, ht, hts⟩ := mem_prod_self_iff.1 this
     exact ⟨t, ht, fun x hx y hy => hts (mk_mem_prod hx hy)⟩
   by_contra! H
@@ -3653,7 +3653,7 @@ theorem exists_open_inv_mul_subset [ContinuousMul G] [CompletelyRegularSpace G] 
     have hD : S ∩ {x | a⁻¹ * x ∈ V} ∈ 𝓝 a := by
       refine inter_mem (hS.mem_nhds ha) ?_
       have : Tendsto (fun x => a⁻¹ * x) (𝓝 a) (𝓝 1) := by
-        exact (continuous_const_mul a⁻¹).tendsto' a 1 (by simp)
+        exact (continuous_const_mul a⁻¹).tendsto' a 1 (by simp only [inv_mul_cancel])
       exact this hV
     obtain ⟨t, ht, htc, htD⟩ := exists_mem_nhds_isClosed_subset hD
     refine ⟨interior t, S ∩ {x | a⁻¹ * x ∈ C}ᶜ, isOpen_interior,
@@ -3702,7 +3702,7 @@ theorem exists_open_inv_mul_subset [ContinuousMul G] [CompletelyRegularSpace G] 
     exact ⟨x, hxO, hanti hm (hBS _ _ _ hxB)⟩
   have hO : {x | (p : G)⁻¹ * x ∈ V} ∈ 𝓝 (p : G) := by
     have : Tendsto (fun x => (p : G)⁻¹ * x) (𝓝 (p : G)) (𝓝 1) := by
-      exact (continuous_const_mul (p : G)⁻¹).tendsto' (p : G) 1 (by simp)
+      exact (continuous_const_mul (p : G)⁻¹).tendsto' (p : G) 1 (by simp only [inv_mul_cancel])
     exact this hV
   obtain ⟨m, -, x, hxO, hxB⟩ := hpG _ hO 0
   exact hTB _ _ _ _ (hpcl m) x hxB hxO
@@ -3717,7 +3717,7 @@ theorem isTopologicalGroup_of_locallyPseudocompact [ContinuousMul G] [Completely
     obtain ⟨W, hWo, ⟨w, hw⟩, hW⟩ := exists_open_inv_mul_subset hK hC hCc
     have hN : {x | w * x ∈ W} ∈ 𝓝 (1 : G) := by
       have : Tendsto (fun x => w * x) (𝓝 1) (𝓝 w) := by
-        exact (continuous_const_mul w).tendsto' 1 w (by simp)
+        exact (continuous_const_mul w).tendsto' 1 w (by simp only [mul_one])
       exact this (hWo.mem_nhds hw)
     refine mem_map.2 <| mem_of_superset hN fun x hx => hCU ?_
     have := hW _ hx _ hw
@@ -3728,7 +3728,7 @@ theorem isTopologicalGroup_of_locallyPseudocompact [ContinuousMul G] [Completely
         mul_one] using ((Homeomorph.mulLeft y).map_nhds_eq (1 : G)).symm
   rw [ContinuousAt, hy, tendsto_map'_iff]
   have hr : Tendsto (fun z : G => z * y⁻¹) (𝓝 1) (𝓝 y⁻¹) := by
-    exact (continuous_mul_const y⁻¹).tendsto' 1 y⁻¹ (by simp)
+    exact (continuous_mul_const y⁻¹).tendsto' 1 y⁻¹ (by simp only [one_mul])
   refine (hr.comp hinv1).congr fun z => ?_
   simp only [Function.comp, mul_inv_rev]
 
@@ -3774,7 +3774,7 @@ private theorem capture (hG : IsPrecompactGroup G) (p : Ultrafilter G)
   obtain ⟨x, hx⟩ := hne
   let V := (fun a : G => x * a) ⁻¹' O
   have hv : IsOpen V := ho.preimage (continuous_const.mul continuous_id)
-  obtain ⟨F, hF⟩ := hG.2 V hv (by simpa [V] using hx)
+  obtain ⟨F, hF⟩ := hG.2 V hv (by simpa only [mem_preimage, mul_one, V] using hx)
   have hm : (⋃ g ∈ (F : Set G), (fun a : G => g * a) '' V) ∈ p := by
     change (⋃ g ∈ F, (fun a : G => g * a) '' V) ∈ p
     rw [hF]
@@ -3790,7 +3790,7 @@ private theorem right_small (hG : IsPrecompactGroup G) (p : Ultrafilter G)
     ∃ A ∈ p, ∀ a ∈ A, ∀ b ∈ A, a * b⁻¹ ∈ W := by
   have ht : Continuous (fun z : G × G => z.1⁻¹ * z.2) := continuous_fst.inv.mul continuous_snd
   obtain ⟨U, V, hU, h1U, hV, h1V, hUV⟩ := mem_nhds_prod_iff'.mp
-    (ht.continuousAt (x := (1, 1)) (by simpa using hw))
+    (ht.continuousAt (x := (1, 1)) (by simpa only [inv_one, mul_one] using hw))
   obtain ⟨c, hh⟩ := capture hG (p.map (fun a => a⁻¹)) (hU.inter hV) ⟨1, h1U, h1V⟩
   let A := {a : G | c⁻¹ * a⁻¹ ∈ U ∩ V}
   refine ⟨A, hh, fun a ha b hb => ?_⟩
@@ -3809,14 +3809,14 @@ theorem dense_boundedRegion (hG : IsPrecompactGroup G) (p : Ultrafilter G)
   intro O ho hn
   obtain ⟨y, hy⟩ := capture hG p (ho.preimage continuous_inv) (by
     obtain ⟨x, hx⟩ := hn
-    exact ⟨x⁻¹, by simpa using hx⟩)
+    exact ⟨x⁻¹, by simpa only [inv_preimage, Set.mem_inv, inv_inv] using hx⟩)
   have hy' : ∀ᶠ a in p, a⁻¹ * y ∈ O := by
     filter_upwards [hy] with a ha
     simpa only [inv_preimage, Set.mem_inv, mul_inv_rev, inv_inv] using ha
   let M := |f y| + 1
   have ht : Continuous (fun v : G × G => |f (v.1 * v.2)|) := (hf.comp continuous_mul).abs
   have hnhood : {v : G × G | |f (v.1 * v.2)| < M} ∈ 𝓝 (1, y) :=
-    ht.continuousAt (Iio_mem_nhds (by simp [M]))
+    ht.continuousAt (Iio_mem_nhds (by simp only [one_mul, lt_add_iff_pos_right, zero_lt_one, M]))
   obtain ⟨W, V, hW, h1, hV, hyv, hWV⟩ := mem_nhds_prod_iff'.mp hnhood
   obtain ⟨A, hA, hsmall⟩ := right_small hG p (hW.mem_nhds h1)
   have hA' : ∀ᶠ a in p, a ∈ A := hA
@@ -3829,7 +3829,7 @@ theorem dense_boundedRegion (hG : IsPrecompactGroup G) (p : Ultrafilter G)
   refine ⟨M, ?_⟩
   filter_upwards [hA] with a ha
   have h := hWV (a := (a * b⁻¹, b * z)) ⟨hsmall a ha b hb, hz⟩
-  exact le_of_lt (by simpa [mul_assoc] using h)
+  exact le_of_lt (by simpa only [mem_ofPred_eq, mul_assoc, inv_mul_cancel_left] using h)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1121
 
@@ -3917,7 +3917,7 @@ theorem not_isLindelof_univ : ¬ IsLindelof (univ : Set Punctured) := by
     ofAdd_one_ne_one (by simpa [g] using congrFun h j)
   obtain ⟨i, hi, hix⟩ := mem_iUnion₂.1 (hcov (mem_univ ⟨Pi.mulSingle j g, hx⟩))
   have hij : i ≠ j := fun h ↦ hj (h ▸ hi)
-  exact hix (by simp [hij])
+  exact hix (by simp only [ne_eq, hij, not_false_eq_true, Pi.mulSingle_eq_of_ne])
 
 /-- The punctured cube `(ℤ/2)^ℝ \ {1}` is not homeomorphic to any topological group. -/
 theorem not_homeomorph_group (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
@@ -4137,10 +4137,10 @@ theorem exists_open_nhds (hp : p * p = p) {A : Set G} (hA : A ∈ p) (x : G) :
     ∃ V : Set G, @IsOpen G (τ p) V ∧ x ∈ V ∧ ∀ y ∈ V, y = x ∨ x⁻¹ * y ∈ A := by
   have hU : @IsOpen G (τ p) (insert 1 (star p A)) := by
     rintro y (rfl | hy)
-    · exact mem_of_superset (star_mem hp hA) fun h hh => Or.inr (by simpa using hh)
+    · exact mem_of_superset (star_mem hp hA) fun h hh => Or.inr (by simpa only [one_mul] using hh)
     · exact mem_of_superset (translate_star_mem hp hy) fun h hh => Or.inr hh
   refine ⟨{ y | x⁻¹ * y ∈ insert 1 (star p A) }, isOpen_preimage_mul_left p hU _,
-    by simp, fun y hy => ?_⟩
+    by simp only [mem_insert_iff, mem_ofPred_eq, inv_mul_cancel, true_or], fun y hy => ?_⟩
   rcases hy with hy | hy
   · exact Or.inl (inv_mul_eq_one.1 hy).symm
   · exact Or.inr (star_subset A hy)
@@ -4159,7 +4159,7 @@ theorem extremallyDisconnected (hp : p * p = p) : @ExtremallyDisconnected G (τ 
       obtain ⟨y, hyV, hyU⟩ := mem_closure_iff.1 hx V hVo hxV
       rcases hV y hyV with rfl | hy
       · exact hx'.1 hyU
-      · exact hy (by simpa using hyU)
+      · exact hy (by simpa only [mem_ofPred_eq, mul_inv_cancel_left] using hyU)
     · rintro x (hx | hx)
       · exact subset_closure hx
       · refine mem_closure_iff.2 fun V hVo hxV => ?_
@@ -4186,7 +4186,7 @@ def finitary : Subgroup (Equiv.Perm ℕ) where
     refine (Set.Finite.union hf hg).subset fun a ha => ?_
     by_contra h
     simp only [mem_union, mem_ofPred_eq, not_or, not_not] at h
-    exact ha (by simp [Equiv.Perm.mul_apply, h.1, h.2])
+    exact ha (by simp only [Equiv.Perm.mul_apply, h.2, h.1])
   inv_mem' {f} hf := by
     refine hf.subset fun a ha => ?_
     intro h
@@ -4331,7 +4331,7 @@ theorem isClosed_K : IsClosed K := by
 /-- The filter of sets `B` such that `D F \ B` is not sparse for some finite `F`. -/
 def φ : Filter FinPerm where
   sets := { B | ∃ F : Finset ℕ, ¬ Sparse (D F \ B) }
-  univ_sets := ⟨∅, by simpa using not_sparse_empty⟩
+  univ_sets := ⟨∅, by simpa only [sdiff_univ] using not_sparse_empty⟩
   sets_of_superset := by
     rintro B B' ⟨F, hF⟩ hBB'
     exact ⟨F, fun h => hF (h.mono (sdiff_subset_sdiff_right hBB'))⟩
@@ -4348,7 +4348,7 @@ instance : φ.NeBot := by
   refine ⟨fun h => ?_⟩
   have : (∅ : Set FinPerm) ∈ φ := h ▸ Filter.mem_bot
   obtain ⟨F, hF⟩ := this
-  exact hF (by simpa using sparse_D F)
+  exact hF (by simpa only [sdiff_empty] using sparse_D F)
 
 theorem K_nonempty : K.Nonempty := by
   refine ⟨Ultrafilter.of φ, fun F => Ultrafilter.of_le φ ⟨F, by simpa using not_sparse_empty⟩,

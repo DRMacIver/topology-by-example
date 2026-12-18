@@ -188,11 +188,11 @@ theorem critical_sequence {M : Cardinal.{0}} (hM : ℵ₀ ^ ℵ₀ ≤ M) (hbad 
       funext i
       exact congrArg (fun q : Σ a : I, ℕ → Iio a => (q.2 i).val) hfg
     apply hbh.not_ge
-    calc m ^ ℵ₀ = #(ℕ → I) := by simp [hI]
+    calc m ^ ℵ₀ = #(ℕ → I) := by simp only [mk_pi, hI, prod_const, lift_eq_id, id_eq, mk_eq_aleph0]
          _ ≤ _ := mk_le_of_injective inj
          _ = _ := mk_sigma _
          _ ≤ _ := sum_le_sum _ (fun _ : I => M) fun a => by simpa using hmin (hi a)
-         _ = m * M := by simp [hI,sum_const]
+         _ = m * M := by simp only [sum_const, lift_eq_id, hI, id_eq]
          _ ≤ M * M := by gcongr
          _ = _ := mul_eq_self (hm.le.trans hmM)
   obtain ⟨f,hf⟩ := exists_cofin
@@ -369,12 +369,12 @@ theorem pack_product_power {M : Cardinal} (hi : ℵ₀ ≤ M) (hA : ∀ i, Nonem
   have hR : #R ≤ M := by
     calc #R = prod (fun p : r => #(ℕ → A p.val)) := mk_pi _
          _ ≤ _ := prod_le_prod _ (fun _ : r => M) fun p => by simpa using hf p.val
-         _ = M ^ #r := by simp
+         _ = M ^ #r := by simp only [prod_const, lift_eq_id, id_eq]
          _ ≤ M := pow_le hi (lt_aleph0_of_finite _)
   calc
     _ = #(ℕ → ∀ i, A i) := by simp only [mk_pi, prod_const, lift_eq_id, id_eq, mk_eq_aleph0]
     _ ≤ _ := mk_le_of_injective inj
-    _ = #R * #Q := by simp
+    _ = #R * #Q := by simp only [mk_prod, lift_eq_id, id_eq]
     _ ≤ M * M := by gcongr
     _ = _ := mul_eq_self hi
 
@@ -387,7 +387,7 @@ theorem cofinal_truncation {m d e : Cardinal.{0}} (hm : ℵ₀ ≤ m) (hbad : m 
   have hJ : #J = m := mk_ord_toType _
   have : NoMaxOrder J := Cardinal.noMaxOrder hm
   have hi (a : J) : #(Iio a) < m :=
-    (mk_Iio_lt a (by simp [J])).trans_eq hJ
+    (mk_Iio_lt a (by simp only [mk_toType, card_ord, Ordinal.type_toType, J])).trans_eq hJ
   have hc (a : J) : #(Iic a) < m := by
     obtain ⟨b,hab⟩ := exists_gt a
     exact (mk_le_mk_of_subset (Iic_subset_Iio.mpr hab)).trans_lt (hi _)
@@ -405,11 +405,11 @@ theorem cofinal_truncation {m d e : Cardinal.{0}} (hm : ℵ₀ ≤ m) (hbad : m 
       funext i
       exact congrArg (fun q : Σ a : J, d.out → Iio a => (q.2 i).val) e
     apply hbad.not_ge
-    calc m ^ d = #(d.out → J) := by simp [hJ]
+    calc m ^ d = #(d.out → J) := by simp only [mk_pi, hJ, prod_const, lift_eq_id, id_eq, mk_out]
          _ ≤ _ := mk_le_of_injective inj
          _ = _ := mk_sigma _
          _ ≤ _ := sum_le_sum _ (fun _ : J => m) fun a => by simpa using hd _ (hi a)
-         _ = m * m := by simp [hJ,sum_const]
+         _ = m * m := by simp only [sum_const, lift_eq_id, hJ, id_eq]
          _ = m := mul_eq_self hm
   obtain ⟨f,hf⟩ := ex
   let enc (v : e.out → J) (j : d.out) (i : e.out) : Iic (f j) :=
@@ -426,7 +426,7 @@ theorem cofinal_truncation {m d e : Cardinal.{0}} (hm : ℵ₀ ≤ m) (hbad : m 
        _ ≤ _ := mk_le_of_injective inj
        _ = _ := mk_pi _
        _ ≤ _ := prod_le_prod _ (fun _ : d.out => m) fun j => by simpa using he _ (hc (f j))
-       _ = _ := by simp
+       _ = _ := by simp only [prod_const, lift_eq_id, id_eq, mk_out]
 
 /-- The smallest base whose d-th power reaches b. -/
 noncomputable def root (b d : Cardinal.{0}) := sInf {c | b ≤ c ^ d}
@@ -758,7 +758,7 @@ theorem partial_fiber_bound {B T : Set (O X)} {P : Set X} (hb : RefinesOff B P) 
         have hh := congrArg (fun p : Set P × (∀ v : T, Piece T v) => y ∈ (p.2 b).val.val) h
         exact (show y ∈ (traces B T w b).val.val from (Eq.to_iff hh).mp ⟨hy.2,haw hy.1⟩).2
     exact Subset.antisymm (sub u w he) (sub w u he.symm)
-  exact (mk_le_of_injective inj).trans_eq (by simp)
+  exact (mk_le_of_injective inj).trans_eq (by simp only [mk_prod, lift_eq_id, mk_set, id_eq, mk_pi])
 
 theorem piece_product_le_open (B : Set (O X)) (T : admissible B) :
     prod (fun v : T.val => #(Piece T.val v)) ≤ #{U : Set X | IsOpen U} := by

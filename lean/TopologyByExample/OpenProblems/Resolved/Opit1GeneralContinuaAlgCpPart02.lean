@@ -120,8 +120,8 @@ theorem large_prime {G : Type} [CommGroup G] {κ : Cardinal} (hg : #G = κ)
     exact (one_lt_aleph0.trans hκ).not_ge hlarge
   by_contra hp
   obtain ⟨a, b, ha, hb, he⟩ := (Nat.not_prime_iff_exists_mul_eq hn2).mp hp
-  have hap : 0 < a := by by_contra! hh; simp [Nat.eq_zero_of_le_zero hh] at he; omega
-  have hbp : 0 < b := by by_contra! hh; simp [Nat.eq_zero_of_le_zero hh] at he; omega
+  have hap : 0 < a := by by_contra! hh; simp only [Nat.eq_zero_of_le_zero hh, zero_mul] at he; omega
+  have hbp : 0 < b := by by_contra! hh; simp only [Nat.eq_zero_of_le_zero hh, mul_zero] at he; omega
   have haS : #(layer G a) < κ := lt_of_not_ge fun h ↦
     (Nat.find_min hex ha) ⟨hap, h⟩
   have hbS : #(layer G b) < κ := lt_of_not_ge fun h ↦
@@ -328,7 +328,7 @@ theorem dense_remainder : Dense remainder := by
 private def ones : remainder := ⟨fun _ ↦ 1, mem_iInter.mpr fun p ↦ by
   rintro ⟨x, hx⟩
   have h := congrFun hx (3 * p.2)
-  simp [zero_coord p x p.2 le_rfl] at h⟩
+  simp only [zero_coord p x p.2 le_rfl, zero_ne_one] at h⟩
 
 /-- Taking the coordinatewise maximum with the homotopy parameter contracts the remainder
 to the point with all coordinates equal to one. -/
@@ -563,7 +563,7 @@ private theorem continuous_extendBlock (n : ℕ) :
   apply continuous_pi
   intro i
   by_cases h : i < n
-  · simpa [extendBlock, h] using (continuous_apply (⟨i, h⟩ : Fin n))
+  · simpa only [extendBlock, h, ↓reduceDIte] using (continuous_apply (⟨i, h⟩ : Fin n))
   · simpa [extendBlock, h] using
       (continuous_const : Continuous fun _ : Block n ↦ (default : Sphere (2 ^ i)))
 
@@ -1113,7 +1113,7 @@ private theorem small_open (hc : IsCoreCompactSpace X) {x : X} {U : Set X} (hU :
   obtain ⟨V, ho, hv, _, hrel⟩ := hc x U hU hx
   refine ⟨V, ho, hv, fun {I} _ A hA hd hcov => ?_⟩
   obtain ⟨E, hE, hVE⟩ := hrel (range A) (forall_mem_range.mpr hA)
-    (by simpa [sUnion_range] using hcov)
+    (by simpa only [sUnion_range] using hcov)
   choose i hi using fun W : E => hE W.val W.property
   obtain ⟨k, hk⟩ := hd.finite_le i
   refine ⟨k, fun y hy => ?_⟩
@@ -1182,7 +1182,7 @@ private theorem step_way [CompactSpace X] (hc : IsCoreCompactSpace X)
         by_cases hz : z ∈ V <;> simp [g, hz, hkn, hmn]
       rw [h]
       exact isOpen_empty
-  refine ⟨⟨g, hg⟩, ?_, by simp [g, hxV, k]⟩
+  refine ⟨⟨g, hg⟩, ?_, by simp only [hxV, ↓reduceIte, g, k]⟩
   intro D hn hd s hs hl
   have := hn.coe_sort
   obtain ⟨a, ha, hma⟩ := const_way f hm D hn hd s hs hl
@@ -1244,7 +1244,7 @@ private theorem layers_of_divisible {D : Type} [CommGroup D] {p : ℕ} (hp : p.P
     (ht : ∀ x : D, IsOfFinOrder x) (hs : Surjective (fun x : D ↦ x ^ p)) : HasLayers D p := by
   have hpow (k : ℕ) : Surjective (fun x : D ↦ x ^ p ^ k) := by
     induction k with
-    | zero => exact fun y ↦ ⟨y, by simp⟩
+    | zero => exact fun y ↦ ⟨y, by simp only [pow_zero, pow_one]⟩
     | succ k ih =>
       intro y
       obtain ⟨a, ha⟩ := ih y
@@ -1694,7 +1694,7 @@ private theorem mem_singleton_span (b : Idx) (y : H)
       y ∈ (supported I).map (iota hconv htf).toAddMonoidHom) :
     y ∈ (supported {b}).map (iota hconv htf).toAddMonoidHom := by
   obtain ⟨v, _, rfl⟩ := AddSubgroup.mem_map.mp
-    (hy univ (by simp [Cardinal.continuum_pos]) (mem_univ _))
+    (hy univ (by simp only [compl_univ, Cardinal.mk_eq_zero, Cardinal.continuum_pos]) (mem_univ _))
   refine AddSubgroup.mem_map.mpr ⟨v, mem_supported.mpr ?_, rfl⟩
   intro t ht
   by_contra htb
@@ -1964,7 +1964,7 @@ private theorem bounded_word {I D : Type} [LinearOrder I] [CommGroup D] (f : I �
     rcases ha with rfl | ⟨i, hi, hai⟩
     · simpa only [one_mul] using hb
     rcases hb with rfl | ⟨j, hj, hbj⟩
-    · simpa using Or.inr ⟨i, hi, hai⟩
+    · simpa only [mul_one] using Or.inr ⟨i, hi, hai⟩
     rcases le_total i j with h | h
     · exact Or.inr ⟨j, hj, Subgroup.mul_mem _ (Subgroup.closure_mono
         (image_mono (Iic_subset_Iic.mpr h)) hai) hbj⟩

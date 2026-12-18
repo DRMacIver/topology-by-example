@@ -377,7 +377,7 @@ theorem preirreducibleSpace_iff :
     rw [univ_inter] at hUne hVne ⊢
     obtain ⟨w, -, hwU, hwV⟩ := h (inl '' U) (inl '' V) (isOpenEmbedding_inl.isOpenMap U hUo)
       (isOpenEmbedding_inl.isOpenMap V hVo) (by simpa using hUne.image inl)
-      (by simpa using hVne.image inl)
+      (by simpa only [subset_univ, inf_of_le_right, image_nonempty] using hVne.image inl)
     obtain ⟨x, hxU, rfl⟩ := hwU
     obtain ⟨y, hyV, hyx⟩ := hwV
     exact ⟨x, hxU, inl_injective hyx ▸ hyV⟩
@@ -870,14 +870,14 @@ theorem coherentSpace_prod_indiscrete_iff :
         ext x; simp only [mem_image, mem_prod, mem_univ, and_true, Prod.exists, exists_const,
             exists_eq_right]
       rw [himg]
-      exact ⟨hK₁s, by ext ⟨x, b⟩; simp⟩
+      exact ⟨hK₁s, by ext ⟨x, b⟩; simp only [mem_prod, mem_univ, and_true, mem_preimage]⟩
     have h2s : IsSaturated (K₂ ×ˢ (univ : Set (WithTopology Bool ⊤))) := by
       rw [hsat_iff]
       have himg : Prod.fst '' (K₂ ×ˢ (univ : Set (WithTopology Bool ⊤))) = K₂ := by
         ext x; simp only [mem_image, mem_prod, mem_univ, and_true, Prod.exists, exists_const,
             exists_eq_right]
       rw [himg]
-      exact ⟨hK₂s, by ext ⟨x, b⟩; simp⟩
+      exact ⟨hK₂s, by ext ⟨x, b⟩; simp only [mem_prod, mem_univ, and_true, mem_preimage]⟩
     have hinter := (h _ _ h1c h1s h2c h2s).image continuous_fst
     have himg : Prod.fst '' ((K₁ ×ˢ (univ : Set (WithTopology Bool ⊤))) ∩
         (K₂ ×ˢ (univ : Set (WithTopology Bool ⊤)))) = K₁ ∩ K₂ := by
@@ -1257,7 +1257,7 @@ theorem separableSpace_of_homeomorph (e : X ≃ₜ Y) (h : SeparableSpace X) :
   rw [dense_iff_inter_open]
   intro U hUo ⟨y, hyU⟩
   obtain ⟨x, hxU, hxD⟩ := hDd.inter_open_nonempty (e ⁻¹' U) (hUo.preimage e.continuous)
-    ⟨e.symm y, by simpa using hyU⟩
+    ⟨e.symm y, by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hyU⟩
   exact ⟨e x, hxU, x, hxD, rfl⟩
 
 /-- Homeomorphism invariance of `FrechetUrysohnSpace`. -/
@@ -2076,7 +2076,7 @@ theorem not_ccc_condensed {B : Type} [TopologicalSpace B]
   have hW_mem : ∀ i, (⟨.cork i 0 (Niemytzki.axisPt 0)⟩ :
       HewittBaseCondensation.Condensed B attach) ∈ W i := fun i ↦
     HewittBaseCondensation.Reached.corkSeed i 0 (Niemytzki.axisPt 0)
-      (by simp [U₀, p₀, hp₀U₁, hp₀U₂])
+      (by simp only [↓reduceIte, mem_inter_iff, hp₀U₁, hp₀U₂, and_self, U₀, p₀])
   have hW_disj : ∀ i₁ i₂, i₁ ≠ i₂ → Disjoint (W i₁) (W i₂) := fun i₁ i₂ hne ↦ by
     rw [disjoint_left]
     refine HewittBaseCondensation.grow_subset (U := (W i₂)ᶜ) (fun _ h ↦ h.elim)

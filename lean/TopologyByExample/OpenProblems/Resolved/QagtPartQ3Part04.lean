@@ -353,7 +353,7 @@ private theorem common_flip {J : Type} (x : J → E) (hj : #J < 𝔠) :
       le_aleph0_iff_set_countable.mpr (finite_moves (x j)).countable) aleph0_lt_continuum
   obtain ⟨i, _, hi⟩ := Set.not_subset.mp
     (show ¬ (univ : Set ℝ) ⊆ ⋃ j, s j from fun h ↦
-      hsmall.not_ge (by simpa [mk_real] using mk_le_mk_of_subset h))
+      hsmall.not_ge (by simpa only [mk_univ, mk_real] using mk_le_mk_of_subset h))
   obtain ⟨b, hb, hi'⟩ := flipped_nonzero i
   let z := algebraMap E F b
   have hz : z ≠ 0 := (map_ne_zero (algebraMap E F)).mpr hb
@@ -551,7 +551,7 @@ private theorem large_failure (f : Proj) (hf : f 1 = 1)
     have heq : t * b = (2 : Z₂) ^ t.valuation := by
       calc
         t * b = (↑(PadicInt.unitCoeff ht) * (2 : Z₂) ^ t.valuation) * b := by
-          exact congrArg (· * b) (by simpa using PadicInt.unitCoeff_spec ht)
+          exact congrArg (· * b) (by simpa only [Nat.cast_ofNat] using PadicInt.unitCoeff_spec ht)
         _ = _ := by rw [mul_right_comm]; simp only [Units.mul_inv, one_mul, b]
     have hm : f (cast (line a b)) ∈ W := by
       rw [ha]
@@ -823,7 +823,7 @@ theorem G_injective : Function.Injective fun t : Fin (c + 1) => G m c t := by
   have key : ∀ t t' : Fin (c + 1), G m c t = G m c t' → (t : ℕ) ≤ t' := by
     intro t t' h
     by_contra hlt
-    have hmem : r ⟨t', by omega⟩ ∈ G m c t := r_mem_G.2 (by simp; omega)
+    have hmem : r ⟨t', by omega⟩ ∈ G m c t := r_mem_G.2 (by simp only [Fin.val_fin_lt]; omega)
     rw [h, r_mem_G] at hmem
     exact lt_irrefl _ hmem
   intro t t' h
@@ -848,7 +848,7 @@ theorem shape_iff (hm : 1 ≤ m) {F : Set (Tail m c)} (hF : IsClosed F) :
           by_contra hne
           exact hp i (by
             have := Fin.val_lt_last hne
-            simpa using this) hi
+            simpa only [gt_iff_lt] using this) hi
         · rintro rfl
           exact hlast
       | q j =>
@@ -1157,7 +1157,7 @@ private theorem large : ∃ v : I → G, Injective v := by
   intro i j h
   have e : w i = w j := congrArg (fun x : G ↦ x.toAdd.val) h
   by_contra hij
-  exact hn (by simpa [w, Ne.symm hij] using congrFun e i)
+  exact hn (by simpa only [↓reduceIte, Ne.symm hij, w] using congrFun e i)
 
 private theorem all_torsion (g : G) : ∃ n : ℕ, n ≠ 0 ∧ g ^ n = 1 := by
   obtain ⟨n, hn, hz⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp
@@ -2958,7 +2958,7 @@ private theorem not_banakh : ¬ HasBanakhProp Y := by
     have hl : Tendsto (fun n => -(bound n)) atTop (𝓝 0) := by simpa only [neg_zero] using hδ.neg
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hl hδ
     · filter_upwards [hout x] with n hn
-      simp [g, piecewise, hn, clip]
+      simp only [piecewise, hn, ↓reduceIte, le_sup_left, clip, g]
     · filter_upwards [hout x] with n hn
       simpa [g, piecewise, hn, clip] using (bound_pos n).le
   obtain ⟨n, hn⟩ := habsorb _ ht.isCompact_insert_range
@@ -3771,10 +3771,10 @@ theorem cert_spec {f : Profile A} (hf : C.Ret f) :
   split_ifs with h h'
   · obtain ⟨g, hg, i, hi⟩ := Classical.choose_spec h
     obtain rfl := WithBot.coe_inj.1 hg
-    exact ⟨fun h0 ↦ C.e_ne_top i (hi ▸ h0), fun _ ↦ ⟨i, hi⟩, fun h ↦ by simp at h⟩
+    exact ⟨fun h0 ↦ C.e_ne_top i (hi ▸ h0), fun _ ↦ ⟨i, hi⟩, fun h ↦ by simp only at h⟩
   · obtain ⟨n, hn, hk⟩ := Classical.choose_spec h'
     have hn' := WithBot.coe_inj.1 hn
-    refine ⟨?_, fun h ↦ by simp at h, fun _ ↦ ⟨_, n, rfl, hn', hk⟩⟩
+    refine ⟨?_, fun h ↦ by simp only at h, fun _ ↦ ⟨_, n, rfl, hn', hk⟩⟩
     have hv := C.row_priv (Classical.choose h') n
     rw [← hn'] at hv
     change f.val (priv _) ≠ ⊤

@@ -1281,7 +1281,7 @@ theorem exists_edge [PathConnectedSpace X] (x₀ : X)
     ∃ e : (TopCat.toSSet.obj (TopCat.of X)) _⦋0 + 1⦌,
       fc 0 e = v ∧ fc 1 e = pt (basePt (X := TopCat.of X) x₀) 0 := by
   obtain ⟨y, rfl⟩ : ∃ y : X, basePt (X := TopCat.of X) y = v :=
-    ⟨TopCat.toSSetObj₀Equiv v, by simp [basePt]⟩
+    ⟨TopCat.toSSetObj₀Equiv v, by simp only [basePt, Equiv.symm_apply_apply]⟩
   let γ := PathConnectedSpace.somePath x₀ y
   have hw (z : StdSimplex ℝ (Fin 2)) : z.weights 1 ∈ unitInterval := by
     have h := sum_weights z

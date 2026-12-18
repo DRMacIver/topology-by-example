@@ -289,7 +289,7 @@ theorem schedule_cofinal (d : Data B) (a : Stage B) : ∃ b, a < b ∧ schedule 
   have hsub : range (fun c : Stage B ↦ e.symm (c, d)) ⊆ Iic a := by
     rintro _ ⟨c, rfl⟩
     by_contra hlt
-    exact hc _ (lt_of_not_ge hlt) (by simp [schedule, e])
+    exact hc _ (lt_of_not_ge hlt) (by simp only [schedule, Equiv.apply_symm_apply, e])
   have hinj : Function.Injective fun c : Stage B ↦ e.symm (c, d) := by
     intro c c' h
     simpa only [Prod.mk.injEq, and_true] using e.symm.injective h
@@ -1385,7 +1385,7 @@ theorem exists_swap_mul_swap_mem {N : Subgroup (Perm X)} [hN : N.Normal] (hne : 
     rw [swap_inv] at this
     have := N.mul_mem hhN this
     simpa only [mul_assoc] using this
-  have hca' : h c ≠ a := fun e => hcb' (by rw [← e]; simp)
+  have hca' : h c ≠ a := fun e => hcb' (by rw [← e]; simp only [coe_inv, symm_apply_apply])
   have hcb'' : h c ≠ h a := fun e => hca (h.injective e)
   by_cases hfix : h c = c
   · rw [hfix] at hk
@@ -1421,9 +1421,9 @@ theorem exists_mem_agreeSet {N : Subgroup (Perm X)} [hN : N.Normal] (hne : N ≠
     Finset.mem_union_right _ hx
   let H : Subgroup (Perm S) := N.comap (ofSubtype : Perm S →* Perm X)
   have hHn : H.Normal := hN.comap _
-  let a' : S := ⟨a, hS a (by simp)⟩
-  let b' : S := ⟨b, hS b (by simp)⟩
-  let c' : S := ⟨c, hS c (by simp)⟩
+  let a' : S := ⟨a, hS a (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])⟩
+  let b' : S := ⟨b, hS b (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or, or_true])⟩
+  let c' : S := ⟨c, hS c (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or, or_true])⟩
   have h3 : (swap a' b' * swap a' c').IsThreeCycle :=
     isThreeCycle_swap_mul_swap_same (fun e => hab (congrArg Subtype.val e))
       (fun e => hac (congrArg Subtype.val e)) (fun e => hbc (congrArg Subtype.val e))
@@ -1451,7 +1451,7 @@ theorem exists_mem_agreeSet {N : Subgroup (Perm X)} [hN : N.Normal] (hne : N ≠
     simp only [ψ₀, extendSubtype_apply_of_mem e s hs]
     rfl
   let e₁' : S := ⟨e₁, hS e₁ (by simp)⟩
-  let e₂' : S := ⟨e₂, hS e₂ (by simp)⟩
+  let e₂' : S := ⟨e₂, hS e₂ (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])⟩
   have he₁₂ : e₁' ≠ e₂' := fun h => he₂ (by simp [show e₂ = e₁ from (congrArg Subtype.val h).symm])
   have hfix : ∀ s : S, (s : X) ∈ F → swap e₁' e₂' (ψ₀ s) = ψ₀ s := by
     intro s hs
@@ -2045,7 +2045,7 @@ private theorem isProbability_value (x : VaughanSpace) : IsProbability (value x)
 /-- The point mass records the clopen neighbourhoods of a Vaughan-space point. -/
 def dirac (x : VaughanSpace) : Space :=
   ⟨value x, mem_iUnion.mpr ⟨VaughanSpace.rank x, isProbability_value x,
-    value_mem _ _ (by simp [mem_cut])⟩⟩
+    value_mem _ _ (by simp only [mem_cut, Std.le_refl])⟩⟩
 
 private theorem continuous_dirac : Continuous dirac := by
   classical

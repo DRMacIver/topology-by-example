@@ -949,7 +949,7 @@ theorem disjoint_lift {U V : Set X} (hd : Disjoint U V) :
   rw [Set.disjoint_left]
   rintro (x | ⟨i, t⟩) hL hR
   · exact Set.disjoint_left.mp hd (by simpa [liftLeft, tube] using hL)
-      (by simpa [liftRight, tube] using hR)
+      (by simpa only [liftRight, tube, ne_eq, mem_ofPred_eq] using hR)
   · rcases hL with (hLt | hLa) | hLb
     · rcases hLt with ⟨haU, hbU⟩ | ⟨haU, htP⟩ | ⟨hbU, htQ⟩
       · rcases hR with ⟨haV, _⟩ | ⟨haV, _⟩ | ⟨hbV, _⟩

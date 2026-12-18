@@ -299,7 +299,7 @@ def restrict (e' : S.D ⟶ S.D) (h₁ : e' ≫ e' = e') (h₃ : e' ≫ S.e = e')
   p_r := by simp only [p_r_assoc]
   r_e := by rw [assoc, h₁]
   ιr := homotopyCongr ((S.ιr.compRight e').compLeft e') (by simp) (by rw [reassoc_of% h₃, h₁])
-  rι := (homotopyCongr ((T.symm.compRight S.ι).compLeft S.r) (by simp [reassoc_of% h₁])
+  rι := (homotopyCongr ((T.symm.compRight S.ι).compLeft S.r) (by simp only [assoc, reassoc_of% h₁])
     (by simp)).trans S.rι
 
 /-- The image under a duality-preserving functor. -/
@@ -334,7 +334,7 @@ def transport {C' : ChainComplex V ℤ} {p' E' : C' ⟶ C'} (θ : C ≅ C')
       rw [← cancel_epi θ.hom, θ.hom_inv_id_assoc, reassoc_of% hp, θ.hom_inv_id, comp_id]
     rw [reassoc_of% this, S.p_r]
   r_e := by simp only [assoc, r_e]
-  ιr := homotopyCongr S.ιr (by simp) rfl
+  ιr := homotopyCongr S.ιr (by simp only [assoc, Iso.hom_inv_id_assoc]) rfl
   rι := homotopyCongr ((S.rι.compLeft θ.inv).compRight θ.hom) (by simp) (by rw [hE, assoc])
 
 end KarSplitting
@@ -520,7 +520,7 @@ theorem exists_splitting [HasBinaryBiproducts V] (hp : p ≫ p = p) (hE : p ≫ 
     ∃ S : KarSplitting p E, SupportedIn S.e lo hi := by
   have hpE : p ≫ E = E := by rw [← hE, reassoc_of% hp]
   have hEp : E ≫ p = E := by rw [← hE]; simp only [assoc, hp]
-  let H := karHomotopy idem (p := p) (q := p) (by simp [reassoc_of% hpE, hEp]) hE
+  let H := karHomotopy idem (p := p) (q := p) (by simp only [assoc, hEp, reassoc_of% hpE]) hE
   have hH : ∀ i j, (i < lo ∨ lo + ((hi - lo + 1).toNat : ℕ) ≤ i) → H.hom i j = 0 := by
     intro i j hij
     have h := Int.self_le_toNat (hi - lo + 1)

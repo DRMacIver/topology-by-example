@@ -2467,13 +2467,13 @@ theorem morleySeed_indiscernibleOn {M : Type*} [L.Structure M] (φ : L.Sentence�
           Term.realize_var]
         intro heq
         exact ha (s 0) (s 1) (ne_of_lt (hs (show (0 : Fin 2) < 1 by decide)))
-          (by simpa using heq))
+          (by simpa only [Fin.isValue, Sum.elim_inr, Function.comp_apply] using heq))
       (by
         simp only [disEqFormula, BoundedFormulaω.realize_not, BoundedFormulaω.realize_equal,
           Term.realize_var]
         intro heq
         exact ha (t 0) (t 1) (ne_of_lt (ht (show (0 : Fin 2) < 1 by decide)))
-          (by simpa using heq))
+          (by simpa only [Fin.isValue, Sum.elim_inr, Function.comp_apply] using heq))
   | k + 2, hk =>
     cases hk
     rw [show (a ∘ s : Fin 0 → M) = Fin.elim0 from funext fun p => p.elim0,
@@ -4784,7 +4784,7 @@ theorem negall_inst_mem {φ : L[[ℕ]].BoundedFormulaω Empty 1} (c) (h : φ.all
 theorem countable_relations_each [Countable (Σ l, L.Relations l)] (l : ℕ) :
     Countable (L.Relations l) :=
   Function.Injective.countable (f := fun r => (⟨l, r⟩ : Σ l, L.Relations l))
-    (fun _ _ h => by simpa using h)
+    (fun _ _ h => by simpa only [Sigma.mk.injEq, heq_eq_eq, true_and] using h)
 
 theorem seed_countable [Countable (Σ l, L.Relations l)] : (seed r₁ r₂).Countable := by
   refine Set.Countable.union (Set.Countable.union ?_ ?_) ?_
@@ -4851,7 +4851,7 @@ theorem ReachFrom.of_uStep {S : Set L[[ℕ]].Sentenceω} {q p : L[[ℕ]].Sentenc
   · exact Option.some_injective _ h ▸ hq.negiSup_comp _
   · exact Option.some_injective _ h ▸ hq.all_inst _
   · exact Option.some_injective _ h ▸ hq.negall_inst _
-  · exact absurd h (by simp)
+  · exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
 
 /-- **The path characterization**: `ReachFrom S` is exactly what is reachable from `S` by
 finitely many coded steps. -/

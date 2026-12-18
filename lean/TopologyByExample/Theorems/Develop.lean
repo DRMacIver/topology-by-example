@@ -187,7 +187,7 @@ private theorem distance {Z : Type*} (B : ℕ → Z → Set Z) (hr : ∀ n x, x 
     simp only [d, dite_eq_right he, dite_eq_right (Ne.symm he), heq]
   · intro x y
     by_cases he : x = y
-    · simp [d, he]
+    · simp only [one_div, he, ↓reduceDIte, d]
     · simp only [d, dite_eq_right he, iff_false_intro he]
       simp only [iff_false]
       positivity
@@ -758,12 +758,12 @@ theorem indiscrete : Developable IndiscreteRationalExtension := by
     apply hv
     change f x ∈ interior (f.symm ⁻¹' U)
     exact mem_interior_iff_mem_nhds.mpr (mem_of_superset hs fun y hy ↦
-      hsu (show f.symm y ∈ f ⁻¹' s by simpa using hy))
+      hsu (show f.symm y ∈ f ⁻¹' s by simpa only [mem_preimage, Equiv.apply_symm_apply] using hy))
   have he : U = f ⁻¹' V ∪ (U \ f ⁻¹' V) := by
     have h : f ⁻¹' V ⊆ U := fun x hx ↦ by
       change f x ∈ interior (f.symm ⁻¹' U) at hx
       have hy : f x ∈ f.symm ⁻¹' U := interior_subset hx
-      simpa using hy
+      simpa only [mem_preimage, Equiv.symm_apply_apply] using hy
     exact (union_sdiff_self.trans (union_eq_self_of_subset_left h)).symm
   have hg : IsGδ Uᶜ := by
     rw [he, compl_union, ← preimage_compl]

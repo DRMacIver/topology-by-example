@@ -178,7 +178,7 @@ theorem row_refines {S : Set Site} (hm : IsMeagre S) : ∃ a : Code, row a ⊆ S
     rw [sInter_range, mem_iInter]
     exact fun i ↦ ha i ((mem_iInter.mp hx) i)
   · have he : T = ∅ := Set.not_nonempty_iff_eq_empty.mp hne
-    exact ⟨0, fun x _ ↦ hs (by simp [he])⟩
+    exact ⟨0, fun x _ ↦ hs (by simp only [he, sInter_empty, mem_univ])⟩
 
 /-- Membership in a coded set is jointly Borel. -/
 theorem row_measurable : MeasurableSet {p : Code × Site | p.2 ∈ row p.1} := by
@@ -269,7 +269,7 @@ lemma IsNhdsChain.closure_succ_subset {c : ℕ → Set K} (hc : IsNhdsChain c) (
   intro x hx
   obtain ⟨y, hy1, hy2⟩ := mem_closure_iff.1 hx ((fun y => x⁻¹ * y) ⁻¹' c (j + 1))
     ((hc (j + 1)).1.preimage (continuous_const.mul continuous_id))
-    (by simpa using (hc (j + 1)).2.1)
+    (by simpa only [mem_preimage, inv_mul_cancel] using (hc (j + 1)).2.1)
   have := (hc j).2.2.2 y hy2 _ ((hc (j + 1)).2.2.1 _ hy1)
   simpa only [mul_inv_rev, inv_inv, mul_inv_cancel_left] using this
 
@@ -278,9 +278,9 @@ lemma exists_half {U : Set K} (hU : IsOpen U) (h1 : (1 : K) ∈ U) :
     ∃ V : Set K, IsOpen V ∧ (1 : K) ∈ V ∧ (∀ x ∈ V, x⁻¹ ∈ V) ∧
       ∀ a ∈ V, ∀ b ∈ V, a * b ∈ U := by
   obtain ⟨V, hVo, hV1, hVU⟩ := exists_open_nhds_one_mul_subset (hU.mem_nhds h1)
-  refine ⟨V ∩ V⁻¹, hVo.inter hVo.inv, ⟨hV1, by simpa using hV1⟩, ?_, ?_⟩
+  refine ⟨V ∩ V⁻¹, hVo.inter hVo.inv, ⟨hV1, by simpa only [mem_inv, inv_one] using hV1⟩, ?_, ?_⟩
   · rintro x ⟨hx, hx'⟩
-    exact ⟨hx', by simpa using hx⟩
+    exact ⟨hx', by simpa only [mem_inv, inv_inv] using hx⟩
   · rintro a ⟨ha, -⟩ b ⟨hb, -⟩
     exact hVU (Set.mul_mem_mul ha hb)
 
@@ -342,7 +342,7 @@ lemma exists_countable_select {ι : Type*} (X : ι → Set K) {c : ℕ → Set K
     have hk : ∃ i, ∃ x ∈ X i, k⁻¹ * x ∈ c (j + 1) := ⟨i, a, ha, hka⟩
     obtain ⟨hx, hkx⟩ := hk.choose_spec.choose_spec
     refine ⟨hk.choose, mem_iUnion.2 ⟨j, mem_iUnion₂.2 ⟨k, hkt, ?_⟩⟩,
-      a⁻¹ * hk.choose_spec.choose, ?_, by simpa using hx⟩
+      a⁻¹ * hk.choose_spec.choose, ?_, by simpa only [mul_inv_cancel_left] using hx⟩
     · simp only [hk, ↓reduceDIte, mem_singleton_iff, S]
     · have := (hc j).2.2.2 _ ((hc (j + 1)).2.2.1 _ hka) _ hkx
       simpa only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] using this
@@ -623,7 +623,7 @@ private theorem eventually_off {a t : ℝ} (ht : t ≠ a) :
 private theorem one_point {a : ℝ} (ha : Irrational a) (u : ℝ) :
     ∃ f : ℝ → ℝ, Continuous f ∧ (∀ q : ℚ, ∃ r : ℚ, f q = r) ∧ f a = u := by
   let w (n : ℕ) : ℝ := (1/2 : ℝ)^n
-  have pos (n : ℕ) : 0 < w n := by dsimp [w]; positivity
+  have pos (n : ℕ) : 0 < w n := by dsimp only [w]; positivity
   choose r low high using fun n ↦ exists_rat_btwn (sub_lt_self u (pos n))
   let c (n : ℕ) : ℚ := r (n+1) - r n
   have hw : Summable w := summable_geometric_of_norm_lt_one (by norm_num)
@@ -637,7 +637,7 @@ private theorem one_point {a : ℝ} (ha : Irrational a) (u : ℝ) :
     change ‖(c n : ℝ) * bump a n t‖ ≤ _
     rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (bounds a n t).1]
     exact (mul_le_of_le_one_right (abs_nonneg _) (bounds a n t).2).trans (hbound n)
-  have cont (n : ℕ) : Continuous (term n) := by dsimp [term,bump]; fun_prop
+  have cont (n : ℕ) : Continuous (term n) := by dsimp only [bump, term]; fun_prop
   refine ⟨fun t ↦ (r 0 : ℝ) + ∑' n, term n t,
     continuous_const.add (continuous_tsum cont weight est),
     fun q ↦ ?_, ?_⟩
@@ -678,7 +678,7 @@ public theorem exists_pair {a b : ℝ} (ha : Irrational a) (hb : Irrational b) (
     obtain ⟨j, hj⟩ := bump_rat b m q
     obtain ⟨k, hk⟩ := rf q
     obtain ⟨l, hl⟩ := rg q
-    exact ⟨i*k+j*l, by simp [hi,hj,hk,hl]⟩
+    exact ⟨i*k+j*l, by simp only [hi, hk, hj, hl, Rat.cast_add, Rat.cast_mul]⟩
   · simp only [bump_self, hfa, one_mul, hm m le_rfl, zero_mul, add_zero]
   · simp only [hn n le_rfl, zero_mul, bump_self, hgb, one_mul, zero_add]
 
@@ -742,7 +742,7 @@ theorem surjective_blue : Function.Surjective blue := by
   refine ⟨⟨u.val, hu.1, by linarith [hu.2]⟩, ?_⟩
   change (↑(5 / 16 + u.val : ℝ) : AddCircle (1 : ℝ)) = x
   rw [AddCircle.coe_add, show (↑u.val : AddCircle (1 : ℝ)) = z from AddCircle.coe_equivIco]
-  dsimp [z]
+  dsimp only [z]
   abel
 
 private theorem displacement (t : unitInterval) :
@@ -1173,7 +1173,7 @@ lemma bit_greedy (r : ℝ) (n : ℕ) :
   by_cases hc : ⌊2 * ((2 : ℝ) ^ n * r)⌋ = 2 * ⌊(2 : ℝ) ^ n * r⌋
   · simp only [hc, ne_eq, not_true_eq_false, decide_false, Bool.false_eq_true, ↓reduceIte,
       CharP.cast_eq_zero, sub_self]
-  · simp [hc]; omega
+  · simp only [ne_eq, hc, not_false_eq_true, decide_true, ↓reduceIte, Nat.cast_one]; omega
 
 lemma blk_greedy {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (n : ℕ) :
     (blk (greedy r) 0 n : ℤ) = ⌊(2 : ℝ) ^ n * r⌋ := by
@@ -1885,7 +1885,7 @@ theorem isClosed_poleGraph (S : Set ℂ) : IsClosed (range (fun x : S ↦ coord 
       have h (a : ↥(Sᶜ)) : (v none - a.val) * v (some a) = 1 := mem_iInter.mp hv a
       have hmem : v none ∈ S := by
         by_contra hn
-        simpa using h ⟨v none, hn⟩
+        simpa only [sub_self, zero_mul, zero_ne_one] using h ⟨v none, hn⟩
       refine ⟨⟨v none, hmem⟩, funext fun i ↦ ?_⟩
       cases i with
       | none => rfl

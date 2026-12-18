@@ -79,12 +79,12 @@ private def bairePos (f : ℕ → ℕ) : ℕ → ℕ
   | n + 1 => bairePos f n + f (n + 1) + 2
 
 private theorem bairePos_strictMono (f : ℕ → ℕ) : StrictMono (bairePos f) :=
-  strictMono_nat_of_lt_succ fun n => by simp [bairePos]; omega
+  strictMono_nat_of_lt_succ fun n => by simp only [bairePos]; omega
 
 private theorem bairePos_ge (f : ℕ → ℕ) (n : ℕ) : n + 1 ≤ bairePos f n := by
   induction n with
   | zero => simp only [zero_add, bairePos, le_add_iff_nonneg_left, zero_le]
-  | succ n ih => simp [bairePos]; omega
+  | succ n ih => simp only [bairePos, add_le_add_iff_right]; omega
 
 private theorem bairePos_eq_of_eq_le {f g : ℕ → ℕ} {n : ℕ}
     (h : ∀ j ≤ n, f j = g j) : ∀ j ≤ n, bairePos f j = bairePos g j := by
@@ -191,7 +191,7 @@ private theorem baireEmb_sep_of_ne {f g : ℕ → ℕ} {n : ℕ}
       cases hj : j with
       | zero =>
         rw [hj] at hfg
-        simp [bairePos]; omega
+        simp only [bairePos, Order.lt_add_one_iff, Order.add_one_le_iff]; omega
       | succ j' =>
         rw [hj] at hfg
         have hlt' : j' < j := hj ▸ Nat.lt_succ_self j'
@@ -204,7 +204,7 @@ private theorem baireEmb_sep_of_ne {f g : ℕ → ℕ} {n : ℕ}
       cases hj : j with
       | zero =>
         rw [hj] at hgf
-        simp [bairePos]; omega
+        simp only [bairePos, Order.lt_add_one_iff, Order.add_one_le_iff]; omega
       | succ j' =>
         rw [hj] at hgf
         have hlt' : j' < j := hj ▸ Nat.lt_succ_self j'
@@ -344,7 +344,7 @@ private theorem isMengerSpace_iUnion_nat (X : ℕ → Set ℝ) (hX : ∀ k, IsMe
         split_ifs with hm
         · subst hm; exact ⟨finite_singleton _, singleton_subset_iff.mpr hU₀⟩
         · exact ⟨finite_empty, empty_subset _⟩
-      · refine ⟨m₀, U₀, by simp, hcov x⟩
+      · refine ⟨m₀, U₀, by simp only [↓reduceIte, mem_singleton_iff], hcov x⟩
     · push Not at hfull
       let 𝒱 : ℕ → Set (Set (X k)) := fun m => (fun U : Set Z => incl ⁻¹' U) '' 𝒰 (Nat.pair k m)
       have h𝒱cov : ∀ m : ℕ, 𝒱 m ∈ openCovers (X k) := by
@@ -763,7 +763,7 @@ private theorem gammaSpace_eventually_mem {X : Type*} [TopologicalSpace X] (hX :
     have hcov : ∀ x : X, ∃ W ∈ 𝒲 n, x ∈ W := by
       intro x
       obtain ⟨W, hW, hsub⟩ := hfin_cov {x}
-      exact ⟨W, hW, hsub (by simp)⟩
+      exact ⟨W, hW, hsub (by simp only [Finset.coe_singleton, mem_singleton_iff])⟩
     have hnot_univ : univ ∉ 𝒲 n := by
       rintro ⟨U, hUmem, hUeq⟩
       have h0 : U ⟨0, Nat.zero_lt_succ n⟩ = univ := by
@@ -858,7 +858,7 @@ private theorem restrict_omegaCover_avoid_full {X Z : Type*} [TopologicalSpace X
   have hcov : ∀ x : X, ∃ V ∈ (fun U : Set Z => incl ⁻¹' U) '' (A \ B), x ∈ V := by
     intro x
     obtain ⟨V, hV, hsub⟩ := hfin_cov {x}
-    exact ⟨V, hV, hsub (by simp)⟩
+    exact ⟨V, hV, hsub (by simp only [Finset.coe_singleton, mem_singleton_iff])⟩
   have hnot_univ : univ ∉ (fun U : Set Z => incl ⁻¹' U) '' (A \ B) := by
     rintro ⟨U, ⟨hUA, hUnotB⟩, hUuniv⟩
     apply hUnotB
@@ -1693,7 +1693,7 @@ private theorem exists_countable_sub_omegaCover {X : Type} [TopologicalSpace X]
     · let e := F.equivFin
       obtain ⟨U, hUk, hUcov⟩ := h𝒱cov F.card (fun i => (e.symm i).val)
       refine ⟨U, mem_insert_of_mem _ (mem_iUnion.mpr ⟨F.card, hUk⟩), fun x hx => ?_⟩
-      simpa using hUcov (e ⟨x, hx⟩)
+      simpa only [Equiv.symm_apply_apply] using hUcov (e ⟨x, hx⟩)
 
 /-- Under CH (`𝔠 = ℵ₁`), sequences of sequences of open sets in `ℕ → Bool` have cardinality
 at most `#W1 = ℵ₁`. -/
@@ -1960,12 +1960,12 @@ private theorem isGammaSpace_of_homeomorph {X Y : Type} [TopologicalSpace X] [To
       fun _ ⟨n, hn⟩ => hn ▸ (h𝒰 n).1.isOpen _ (hUmem n)⟩
     obtain ⟨_, ⟨n, rfl⟩, hy⟩ := hVgam.1.covers (e.symm y)
     rw [← hUeq n] at hy
-    exact ⟨U n, ⟨n, rfl⟩, by simpa using hy⟩
+    exact ⟨U n, ⟨n, rfl⟩, by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hy⟩
   · refine ⟨⟨⟨U 0, ⟨0, rfl⟩⟩, fun y => ?_, fun h => by
         obtain ⟨n, hn⟩ := h; exact (h𝒰 n).1.not_univ (hn ▸ hUmem n)⟩, ?_, fun y => ?_⟩
     · obtain ⟨_, ⟨n, rfl⟩, hy⟩ := hVgam.1.covers (e.symm y)
       rw [← hUeq n] at hy
-      exact ⟨U n, ⟨n, rfl⟩, by simpa using hy⟩
+      exact ⟨U n, ⟨n, rfl⟩, by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hy⟩
     · have hpre_img : (fun W : Set Y => e ⁻¹' W) '' range U = range V := by
         ext W; constructor
         · rintro ⟨_, ⟨n, rfl⟩, rfl⟩; exact ⟨n, (hUeq n).symm⟩
@@ -2076,7 +2076,7 @@ private theorem s1GammaGamma_thin_step {X : Type} [TopologicalSpace X] [T1Space 
   · let bound (j : ℕ) : ℕ :=
       if h : (⋃ y ∈ Y, {k : ℕ | y ∉ U j k}).Nonempty then
         ((hYfin.biUnion fun y _ => hUgam j y).toFinset.max'
-          (by simpa [Set.Finite.mem_toFinset] using h)) + 1
+          (by simpa only [Finite.toFinset_nonempty, nonempty_iUnion, exists_prop] using h)) + 1
       else 0
     refine ⟨fun j s => bound j + s, fun j a b hab => Nat.add_lt_add_left hab _,
       fun y hyY => ⟨0, fun j _ s => ?_⟩⟩
@@ -2491,7 +2491,7 @@ private theorem not_s1GammaGamma_real : ¬ SelectionS1 (gammaCovers ℝ) (gammaC
     · exact Bool.false_ne_true ((hx₁.1 k₂ hgt).symm.trans hx₂.2)
   have hF_ne : ∀ n k, (F n k).Nonempty := by
     intro n k
-    refine ⟨fun i => decide (i = pairNat n k), fun m hm => ?_, by simp⟩
+    refine ⟨fun i => decide (i = pairNat n k), fun m hm => ?_, by simp only [decide_true]⟩
     simp only [decide_eq_false_iff_not]
     intro heq
     have := (pairNat_injective heq).2
@@ -3194,7 +3194,7 @@ private theorem borelSfin_of_sierpinski {X : Set ℝ} (hX : IsSierpinskiInHalf X
       (fun f hf => by
         choose B hBm hBeq using hf
         refine ⟨⋃ n, B n, MeasurableSet.iUnion hBm, ?_⟩
-        ext x; simp [hBeq])
+        ext x; simp only [hBeq, mem_iUnion, mem_preimage, preimage_iUnion])
   have hEnum : ∀ n : ℕ, ∃ U : ℕ → Set ↥X, (∀ k, U k ∈ 𝒰 n) ∧ (⋃ k, U k) = Set.univ := fun n => by
     have : Countable (𝒰 n) := (h𝒰 n).2.1.to_subtype
     have : Nonempty (𝒰 n) := (h𝒰 n).1.nonempty.to_subtype
@@ -3668,7 +3668,7 @@ theorem cofCovNullLessThanCofAddNull_not_of_ch (hch : (𝔠 : Cardinal.{0}) = �
             (fun n => (if n = 0 then x + ε / 4 else 0) - (if n = 0 then x - ε / 4 else 0)) =
             ε / 2 := by
           rw [Finset.sum_eq_single 0]
-          · simp; ring
+          · simp only [↓reduceIte, add_sub_sub_cancel]; ring
           · intro b _ hb; simp only [hb, ↓reduceIte, sub_self]
           · intro h0; exact (h0 (Finset.mem_range.mpr (Nat.zero_lt_succ m))).elim
         linarith
@@ -3975,7 +3975,7 @@ theorem isMengerSpace_iff_wins {X : Type*} [TopologicalSpace X] :
       push Not at hp
       obtain ⟨i, hi⟩ := hp
       refine ⟨fun n ↦ if n = i then {univ} else ∅, fun n ↦ ?_, fun s _ ↦
-        ⟨univ, mem_iUnion.mpr ⟨i, by simp⟩, subset_univ s⟩⟩
+        ⟨univ, mem_iUnion.mpr ⟨i, by simp only [↓reduceIte, mem_singleton_iff]⟩, subset_univ s⟩⟩
       by_cases hn : n = i
       · subst n
         simpa only [↓reduceIte, singleton_subset_iff, finite_singleton, and_true] using hi
@@ -4240,7 +4240,7 @@ theorem exists_seq_of_eventually {Z : Set (ℝ × ℝ)} {h : ℕ → ℕ} {ε : 
   have hG := hGspec k hk
   obtain ⟨w, hw, h₁, h₂⟩ := mem_iUnion₂.1 (hG.2 hz)
   obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.1 (Finset.mem_toList.2 hw)
-  refine ⟨i, lt_of_lt_of_le (by simpa using hi) hG.1, ?_⟩
+  refine ⟨i, lt_of_lt_of_le (by simpa only [length_toList] using hi) hG.1, ?_⟩
   rw [List.getD_eq_getElem _ _ hi]
   exact ⟨h₁, h₂⟩
 

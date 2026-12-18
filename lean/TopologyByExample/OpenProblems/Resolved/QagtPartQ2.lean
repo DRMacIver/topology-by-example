@@ -190,7 +190,7 @@ theorem not_isMonotonicallySokolovSpace (hY : Obstruction Y) :
     intro x
     by_contra hx
     obtain ⟨M, hM, hzM, hMU⟩ := hnet _ (mem_range_self x) {y | α ≤ idx y}
-      (by simpa [compl_ofPred, not_lt] using (hcl α).isOpen_compl)
+      (by simpa only [compl_ofPred, not_lt] using (hcl α).isOpen_compl)
       (not_lt.mp hx)
     rw [hN] at hM
     obtain ⟨n, hn⟩ := mem_iUnion.mp hM
@@ -410,7 +410,7 @@ theorem separableSpace_of_forall_not_obstruction [RegularSpace X]
     (countable_of_discrete hno ?_))
   rintro _ ⟨η, hη, rfl⟩
   have hO : IsOpen (interior (K (g η)) ∩ {y | idx (g η) ≤ idx y}) :=
-    isOpen_interior.inter (by simpa [compl_ofPred, not_lt] using (hcl _).isOpen_compl)
+    isOpen_interior.inter (by simpa only [compl_ofPred, not_lt] using (hcl _).isOpen_compl)
   obtain ⟨U, hU, hUO⟩ := isOpen_induced_iff.mp hO
   have hgO : ∀ θ, g θ ∈ interior (K (g η)) ∩ {y | idx (g η) ≤ idx y} ↔ (g θ : X) ∈ U :=
     fun θ => by rw [← hUO]; rfl
@@ -685,7 +685,7 @@ private lemma coordEnt_mem_uniformity (F : Finset OmegaOne) :
   rw [show coordEnt F = ⋂ α ∈ (F : Set OmegaOne),
       (fun p : CantorCube × CantorCube => (p.1 α, p.2 α)) ⁻¹' {q : Bool × Bool | q.1 = q.2} by
     ext ⟨u, v⟩
-    simp [coordEnt]]
+    simp only [coordEnt, mem_ofPred_eq, SetLike.mem_coe, preimage_ofPred_eq, mem_iInter]]
   exact (biInter_mem F.finite_toSet).2 fun α _ =>
     mem_iInf_of_mem α (preimage_mem_comap (mem_principal_self _))
 
@@ -774,12 +774,12 @@ private lemma isClosed_image_stoneSet (b : ℕ) :
     refine ⟨coordEnt {α₁, α₂}, coordEnt_mem_uniformity _, fun y hy => ?_⟩
     rintro ⟨g, hg, rfl⟩
     have hg₁ : g α₁ = k := by
-      have h := hy k α₁ (by simp)
+      have h := hy k α₁ (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
       rw [hxf] at h
       have h' : k = g α₁ := by simpa only [emb, h₁, decide_true, true_eq_decide_iff] using h
       exact h'.symm
     have hg₂ : g α₂ = k := by
-      have h := hy k α₂ (by simp)
+      have h := hy k α₂ (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
       rw [hxf] at h
       have h' : k = g α₂ := by simpa only [emb, h₂, decide_true, true_eq_decide_iff] using h
       exact h'.symm
@@ -789,7 +789,7 @@ private lemma isClosed_image_stoneSet (b : ℕ) :
     refine ⟨coordEnt {α}, coordEnt_mem_uniformity _, fun y hy => ?_⟩
     rintro ⟨g, _, rfl⟩
     rcases hα (g α) with ⟨n, hn⟩
-    exact hn (hy n α (by simp))
+    exact hn (hy n α (by simp only [Finset.mem_singleton]))
 
 private lemma disjoint_image_stoneSets :
     Disjoint (emb '' stoneSet 0) (emb '' stoneSet 1) := by
@@ -1172,7 +1172,7 @@ theorem Spaced.inj (f : Spaced I X) : Injective f.pt := by
   obtain ⟨ε, hε, h⟩ := f.sep
   intro i j hij
   by_contra ne
-  exact hε.not_ge (by simpa [hij] using h ne)
+  exact hε.not_ge (by simpa only [hij, dist_self] using h ne)
 
 /-- Every subset of the indexed family is closed in the ambient space. -/
 theorem Spaced.closed (f : Spaced I X) (A : Set I) : IsClosed (f.pt '' A) := by
@@ -1542,7 +1542,7 @@ theorem connectedSpace_box [∀ i, Nonempty (X i)]
 /-- The Kirch space has two distinct points. -/
 instance : Nontrivial KirchSpace :=
   ⟨⟨ArithProgSpace.mk 1 one_pos, ArithProgSpace.mk 2 two_pos, fun h ↦ by
-    simpa using congrArg ArithProgSpace.val h⟩⟩
+    simpa only [ArithProgSpace.val_mk, OfNat.one_ne_ofNat] using congrArg ArithProgSpace.val h⟩⟩
 
 /-- **TBE-OP-1056** holds: the box product of countably many copies of the Kirch space is a
 connected infinite box product of nontrivial connected Hausdorff spaces. -/
@@ -1808,13 +1808,13 @@ lemma isIdealOnNat_universalIdeal : IsIdealOnNat universalIdeal := by
       · simpa only [Fin.append_right] using hg' j
     · rintro n (hn | hn)
       · rcases hA hn with h | h
-        · exact Or.inl (by simp [h])
+        · exact Or.inl (by simp only [Finset.coe_union, mem_union, h, SetLike.mem_coe, true_or])
         · obtain ⟨j, hj⟩ := mem_iUnion.1 h
-          exact Or.inr (mem_iUnion.2 ⟨Fin.castAdd k' j, by simpa using hj⟩)
+          exact Or.inr (mem_iUnion.2 ⟨Fin.castAdd k' j, by simpa only [Fin.append_left] using hj⟩)
       · rcases hB hn with h | h
-        · exact Or.inl (by simp [h])
+        · exact Or.inl (by simp only [Finset.coe_union, mem_union, SetLike.mem_coe, h, or_true])
         · obtain ⟨j, hj⟩ := mem_iUnion.1 h
-          exact Or.inr (mem_iUnion.2 ⟨Fin.natAdd k j, by simpa using hj⟩)
+          exact Or.inr (mem_iUnion.2 ⟨Fin.natAdd k j, by simpa only [Fin.append_right] using hj⟩)
   · intro n
     exact ⟨{n}, 0, Fin.elim0, fun j => j.elim0, by simp⟩
   · rintro ⟨H, k, g, hg, hU⟩
@@ -2156,7 +2156,7 @@ private theorem nonmetric : ¬ MetrizableSpace Point := by
     have hc' : Sum.inr c ∉ F n := hc
     have ha : k ≠ .inl r := fun e ↦ hr' (e ▸ hk)
     have hb : k ≠ .inr c := fun e ↦ hc' (e ▸ hk)
-    simp [obs,keys,ha,hb])
+    simp only [obs, keys, Finset.mem_insert, ha, Finset.mem_singleton, hb, or_self, ↓reduceIte])
   have he := congrArg Label.val (hn hmem)
   simp only [code, obs, keys, Finset.mem_insert, Finset.mem_singleton, reduceCtorEq, or_false,
       ↓reduceIte, Finset.notMem_empty] at he
@@ -2203,7 +2203,7 @@ private theorem winning : QagtPartQ2.ProximalPlayerAWins Point := by
         have h := mem_iInter.mp (legal n) (⟨j,by omega⟩ : Fin n)
         exact (mem_iInter₂.mp h k hj).symm.trans ih
     · exact ⟨.inf, Eventually.of_forall fun n ↦ by
-        simp [obs, show k ∉ keys (x n) from fun hk ↦ h ⟨n,hk⟩]⟩
+        simp only [obs, show k ∉ keys (x n) from fun hk ↦ h ⟨n, hk⟩, ↓reduceIte]⟩
   choose p hp using ev
   by_cases h : ∃ k, p k ≠ .inf
   · obtain ⟨k,hk⟩ := h
@@ -2276,7 +2276,7 @@ theorem open_hits {O : Set Y} (hO : IsOpen O) :
   refine ⟨{F | infDist y F.val < r}, ?_, isOpen_lt (coordinate y) continuous_const, ?_⟩
   · intro F hF
     obtain ⟨z, hz, hz'⟩ := (infDist_lt_iff F.property.2).mp hF
-    exact ⟨z, hz, hrO (by simpa [mem_ball, dist_comm] using hz')⟩
+    exact ⟨z, hz, hrO (by simpa only [mem_ball, dist_comm] using hz')⟩
   · simpa only [mem_ofPred_eq, infDist_zero_of_mem hy, gt_iff_lt] using hr
 
 /-- Finite hit conditions and buffered lower distance bounds inside a neighborhood. -/
@@ -2330,10 +2330,10 @@ theorem window_exists {A : VietorisHyperspace Y} {U : Set (VietorisHyperspace Y)
   · intro S hS
     simp only [needs, Finset.mem_insert, Finset.mem_image, Finset.mem_univ, true_and] at hS
     rcases hS with rfl | ⟨i, rfl⟩
-    · exact ⟨isOpen_univ, by simpa using A.property.2⟩
+    · exact ⟨isOpen_univ, by simpa only [subset_univ, inf_of_le_left] using A.property.2⟩
     · obtain ⟨z, hz, hz'⟩ := (infDist_lt_iff A.property.2).mp
         (show v i < v i + r i / 2 by linarith [hr i])
-      exact ⟨isOpen_ball, z, hz, by simpa [O, mem_ball, dist_comm] using hz'⟩
+      exact ⟨isOpen_ball, z, hz, by simpa only [mem_ball, dist_comm, O] using hz'⟩
   · exact isOpen_iInter_of_finite fun i ↦ isOpen_lt continuous_const (coordinate (i : Y))
   · exact mem_iInter.mpr fun i ↦ show v i - r i / 2 < v i by linarith [hr i]
   · exact isClosed_iInter fun i ↦ isClosed_le continuous_const (continuous_const.dist continuous_id)
@@ -2411,7 +2411,7 @@ private def Legal {X : Type} [TopologicalSpace X] (σ : Strategy X) (m : ℕ →
 
 private def radius (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 
-private theorem radius_pos (n : ℕ) : 0 < radius n := by dsimp [radius]; positivity
+private theorem radius_pos (n : ℕ) : 0 < radius n := by dsimp only [radius]; positivity
 
 private structure Level {X : Type} [MetricSpace X] (σ : Strategy X) (n : ℕ) where
   m : X → ℕ → Move X
@@ -3120,7 +3120,7 @@ theorem not_isDugundjiCompact_image : ¬ IsDugundjiCompact (q '' F) := by
       ((continuous_apply (Sum.inl i)).comp hrc)) (by
         change (r _ : Q) (Sum.inl i) = u
         rw [hfix _ (ha i)]
-        simp)
+        simp only [Pi.mulSingle_eq_same])
     exact ⟨S, hS⟩
   have hT : ∀ j : ℝ, ∃ T : Finset (ℝ ⊕ ℝ), ∀ x : Q,
       (∀ s ∈ T, x s = (Pi.mulSingle (Sum.inr j) u : Q) s) → (r x : Q) (Sum.inr j) = u := by
@@ -3129,7 +3129,7 @@ theorem not_isDugundjiCompact_image : ¬ IsDugundjiCompact (q '' F) := by
       ((continuous_apply (Sum.inr j)).comp hrc)) (by
         change (r _ : Q) (Sum.inr j) = u
         rw [hfix _ (hb j)]
-        simp)
+        simp only [Pi.mulSingle_eq_same])
     exact ⟨S, hS⟩
   choose S hS using hS
   choose T hT using hT
@@ -3374,7 +3374,7 @@ lemma t35Space_omegaMod [CompactSpace K] [T2Space K] [ScatteredSpace K] :
       · split_ifs
         · exact (@isOpen_compl_iff K H (omegaModTopology K)).mpr hHcl.1
         · exact @isOpen_empty K (omegaModTopology K)
-    refine ⟨f, hfcont, by simp [f, hxH], fun y hyF ↦ ?_⟩
+    refine ⟨f, hfcont, by simp only [hxH, ↓reduceIte, f], fun y hyF ↦ ?_⟩
     have hyH : y ∉ H := fun hy ↦ hsub hy hyF
     simp only [hyH, ↓reduceIte, Pi.one_apply, f]
   exact @T35Space.mk K (omegaModTopology K) hT0 hCR
@@ -3650,7 +3650,7 @@ lemma exists_clopen_partition_of_finite [CompactSpace K] [T2Space K] [ScatteredS
   have hpA : ∀ i, p i ∈ A := fun i ↦ hAfin.mem_toFinset.mp (e i).prop
   have hpinj : Function.Injective p := fun i j h ↦ e.injective (Subtype.ext h)
   have hpsurj : ∀ a ∈ A, ∃ i, p i = a := fun a ha ↦
-    ⟨e.symm ⟨a, hAfin.mem_toFinset.mpr ha⟩, by simp [p]⟩
+    ⟨e.symm ⟨a, hAfin.mem_toFinset.mpr ha⟩, by simp only [Equiv.apply_symm_apply, p]⟩
   have hchoose : ∀ i : Fin (n + 1), ∃ U : Set K, IsClopen U ∧ p i ∈ U ∧ U ⊆ S ∧
       ∀ j : Fin (n + 1), j ≠ i → p j ∉ U := by
     intro i
@@ -3680,8 +3680,8 @@ lemma exists_clopen_partition_of_finite [CompactSpace K] [T2Space K] [ScatteredS
     rw [Set.disjoint_left]
     intro x hxi hxj
     rcases lt_or_gt_of_ne hij with hlt | hgt
-    · exact hxj.2 (mem_iUnion.mpr ⟨i, by simp [hlt, hxi.1]⟩)
-    · exact hxi.2 (mem_iUnion.mpr ⟨j, by simp [hgt, hxj.1]⟩)
+    · exact hxj.2 (mem_iUnion.mpr ⟨i, by simp only [hlt, ↓reduceIte, hxi.1]⟩)
+    · exact hxi.2 (mem_iUnion.mpr ⟨j, by simp only [hgt, ↓reduceIte, hxj.1]⟩)
   let R : Set K := S \ ⋃ i : Fin (n + 1), Q i
   have hRcl : IsClopen R := hS.diff (isClopen_iUnion_of_finite hQcl)
   let P : Fin (n + 1) → Set K := fun i ↦ if i = 0 then Q 0 ∪ R else Q i
@@ -3857,7 +3857,7 @@ lemma sliceFamily_countable {S : Set K} {p : K} {W : Set K → ℕ → Set K}
       obtain ⟨L', hL'⟩ := ih fun r hr ↦ hL r (List.mem_cons_of_mem q hr)
       exact ⟨(⟨q.1, (hL q List.mem_cons_self).1⟩, q.2) :: L', by simp [hL']⟩
   obtain ⟨L', hL'⟩ := hL_ex
-  exact ⟨((⟨F, hFℱ⟩, k), L'), by simp [g, hL']⟩
+  exact ⟨((⟨F, hFℱ⟩, k), L'), by simp only [hL', g]⟩
 
 omit tK in
 lemma sliceFamily_mono {S : Set K} {p : K} {W : Set K → ℕ → Set K}
@@ -3876,7 +3876,7 @@ lemma sliceFamily_iUnion {S : Set K} {p : K} {W : Set K → ℕ → Set K}
     obtain ⟨n₀, hn₀⟩ := mem_iUnion.mp hF
     have hL_bound : ∃ N : ℕ, ∀ q ∈ L, q.1 ∈ ℱ N := by
       induction L with
-      | nil => exact ⟨0, by simp⟩
+      | nil => exact ⟨0, by simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true]⟩
       | cons q qs ih =>
         obtain ⟨N₁, hN₁⟩ := mem_iUnion.mp (hL q List.mem_cons_self).1
         obtain ⟨N₂, hN₂⟩ := ih fun r hr ↦ hL r (List.mem_cons_of_mem q hr)
@@ -4170,7 +4170,7 @@ lemma hasMonoSokolovData_of_isClopen [CompactSpace K] [T2Space K] [ScatteredSpac
     · rw [Set.not_nonempty_iff_eq_empty] at hSne
       subst hSne
       refine ⟨fun _ x ↦ x, fun _ ↦ ∅, ?_, fun _ _ _ _ _ _ _ ↦ subset_rfl,
-        fun _ _ _ ↦ by simp⟩
+        fun _ _ _ ↦ by simp only [iUnion_empty]⟩
       intro _ _ _
       exact ⟨fun _ h ↦ h.elim, fun _ h ↦ h.elim, fun _ h ↦ h.elim,
         fun _ _ _ h ↦ h.2.elim, countable_empty, fun _ h ↦ h.elim⟩

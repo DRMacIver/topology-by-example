@@ -118,7 +118,7 @@ private theorem toward_lt (y x : X k) :
   refine lt_of_le_of_lt (mk_le_one_iff_set_subsingleton.mpr ?_)
     (one_lt_aleph0.trans (bound k y))
   intro i hi j hj
-  have he := List.suffix_of_suffix_length_le hi hj (by simp)
+  have he := List.suffix_of_suffix_length_le hi hj (by simp only [List.length_cons, Std.le_refl])
   exact (List.cons.inj (he.eq_of_length (by simp))).1
 
 /-- A pruned subtree is closed even for arbitrarily many deleted branches. -/
@@ -1636,7 +1636,7 @@ theorem triangular_reindex
     · rintro ⟨a, rfl⟩
       exact ⟨e.symm a, rfl⟩
     · rintro ⟨a, rfl⟩
-      exact ⟨e a, by simp [s]⟩
+      exact ⟨e a, by simp only [Function.comp_apply, Equiv.symm_apply_apply, s]⟩
   · intro α
     have hα : (index (e.symm α) : I) = α := by
       exact Subtype.ext_iff.mp (e.apply_symm_apply α)

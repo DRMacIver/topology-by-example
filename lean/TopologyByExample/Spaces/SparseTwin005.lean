@@ -97,7 +97,7 @@ instance : Nonempty CompactComplement := ⟨ofReal 0⟩
 the Euclidean topology. -/
 instance : TopologicalSpace CompactComplement where
   IsOpen s := s = ∅ ∨ IsCompact (ofReal ⁻¹' sᶜ)
-  isOpen_univ := Or.inr (by simp)
+  isOpen_univ := Or.inr (by simp only [compl_univ, preimage_empty, finite_empty, Finite.isCompact])
   isOpen_inter s t hs ht := by
     rcases hs with rfl | hs
     · exact Or.inl (empty_inter t)
@@ -1539,7 +1539,7 @@ instance t1Space : T1Space (Space d) := by
     refine ⟨height x, height_lt_one hx', ?_⟩
     intro y hy
     simpa only [mem_compl_iff, mem_singleton_iff] using
-      (fun h : y = x ↦ by simp [h] at hy : y ≠ x)
+      (fun h : y = x ↦ by simp only [h, lt_self_iff_false] at hy)
 
 /-- Basic middle neighbourhoods are clopen. -/
 theorem isClopen_basic (a : d.Middle) (F : Finset SolomonInterval) : IsClopen (basic a F) := by
@@ -1585,9 +1585,9 @@ instance totallySeparatedSpace : TotallySeparatedSpace (Space d) := by
   by_cases hx : x = apex
   · obtain ⟨V, hV, hyV, hVx⟩ := exists_clopen_subset
       (U := ({x} : Set (Space d))ᶜ)
-      (show y ≠ apex by simpa [hx] using hxy.symm)
+      (show y ≠ apex by simpa only [ne_eq, hx] using hxy.symm)
       isClosed_singleton.isOpen_compl (by simpa [eq_comm] using hxy)
-    exact ⟨Vᶜ, hV.compl, fun h ↦ hVx h rfl, by simpa using hyV⟩
+    exact ⟨Vᶜ, hV.compl, fun h ↦ hVx h rfl, by simpa only [compl_compl] using hyV⟩
   · obtain ⟨V, hV, hxV, hVy⟩ := exists_clopen_subset hx
       isClosed_singleton.isOpen_compl (by simpa using hxy)
     exact ⟨V, hV, hxV, fun h ↦ hVy h rfl⟩
@@ -1737,7 +1737,7 @@ theorem exists_restricted_maximal_almostDisjoint {α : Type*} (P : Set α → Pr
       · exact hfin s hs
       · exact hmax.1.2 hs hu hsu
   have htA := hmax.2 hins (subset_insert t A) (mem_insert t A)
-  exact hP t ht (by simpa using hfin t htA)
+  exact hP t ht (by simpa only [Std.le_refl, inf_of_le_left] using hfin t htA)
 
 namespace Solomon
 
@@ -1826,8 +1826,8 @@ theorem LeftSequence.support_bounds {r : SolomonInterval} {s : Set ℝ}
       exact ⟨by linarith, (hmem n).2.le.trans (le_max_left _ _)⟩
     · have hn := (hmem n).2
       have hmono := hu.monotone (Nat.zero_le n)
-      exact ⟨by dsimp [reflect]; linarith [r.property.1],
-        (show reflect r (u n) ≤ 2 * r - u 0 by dsimp [reflect]; linarith).trans
+      exact ⟨by dsimp only [reflect]; linarith [r.property.1],
+        (show reflect r (u n) ≤ 2 * r - u 0 by dsimp only [reflect]; linarith).trans
           (le_max_right _ _)⟩
   exact ⟨fun x hx ↦ ⟨(hbound x hx).1, (hbound x hx).2.trans_lt ht⟩,
     t, ht, fun x hx ↦ (hbound x hx).2⟩

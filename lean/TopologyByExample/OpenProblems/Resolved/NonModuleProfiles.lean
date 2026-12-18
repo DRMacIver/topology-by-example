@@ -490,7 +490,7 @@ lemma exists_coneCollar_subset [CompactSpace X] [Nonempty X] {U : Set (Cone X)}
     by_contra h
     rw [Finset.not_nonempty_iff_eq_empty] at h
     have hx := hFcov (mem_univ (Classical.arbitrary X))
-    simp [h] at hx) ε
+    simp only [h, Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at hx) ε
   have hδ : 0 < δ := (Finset.lt_inf'_iff _).mpr fun x _ ↦ hε x
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt hδ
   refine ⟨n, ?_⟩
@@ -585,11 +585,11 @@ lemma preconnectedSpace_cone [Nonempty X] : PreconnectedSpace (Cone X) := by
       continuous_toFun := continuous_coneMk.comp
         (continuous_const.prodMk ((continuous_subtypeVal.mul continuous_const).subtype_mk _))
       source' := by
-        have h0 : mulI 0 = 0 := Subtype.ext (by simp [mulI])
+        have h0 : mulI 0 = 0 := Subtype.ext (by simp only [Icc.coe_zero, zero_mul, mulI])
         simpa only [h0] using coneMk_zero_eq x
       target' := by
-        have h1 : mulI 1 = t := Subtype.ext (by simp [mulI])
-        simp [h1] }⟩
+        have h1 : mulI 1 = t := Subtype.ext (by simp only [Icc.coe_one, one_mul, mulI])
+        simp only [h1] }⟩
   have hpc : PathConnectedSpace (Cone X) :=
     { nonempty := ⟨coneApex⟩
       joined := fun x y ↦ (hjoin x).symm.trans (hjoin y) }
@@ -707,7 +707,7 @@ private theorem op5809_imp_op5808 :
   have hXne : Nonempty X := by
     by_contra h
     rw [not_nonempty_iff] at h
-    exact hcard (by simp)
+    exact hcard (by simp only [Cardinal.mk_eq_zero, zero_le])
   have hXnt : Nontrivial X := by
     by_contra h
     rw [not_nontrivial_iff_subsingleton] at h
@@ -816,7 +816,7 @@ private theorem op5809_imp_op5808 :
     obtain ⟨U, ⟨hUcl, hx₁U⟩, hUsub⟩ :=
       (zeroDimensionalSpace_iff_nhds_hasBasis_isClopen.mp hZD (Sum.inl x₁)).mem_iff.mp
       ((isClosed_singleton (x := Sum.inl x₂)).isOpen_compl.mem_nhds
-        (by simpa using hne))
+        (by simpa only [mem_compl_iff, mem_singleton_iff, Sum.inl.injEq, ne_eq] using hne))
     let V : Set X := Sum.inl ⁻¹' U
     have hVcl : IsClopen V := hUcl.preimage continuous_inl
     rcases (preconnectedSpace_iff_clopen.mp hconn) V hVcl with hV0 | hV1
@@ -832,7 +832,7 @@ private theorem op5809_imp_op5808 :
       exact this
     · have : Sum.inr () ∈ range (Sum.inl : X → X ⊕ Unit) := h1 ▸ mem_univ _
       rcases this with ⟨_, h⟩
-      exact absurd h (by simp)
+      exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
 
 /-- Backward implication `TBE-OP-5808 → TBE-OP-5809` via the topological cone `Cone X`. -/
 private theorem op5808_imp_op5809 :
@@ -848,7 +848,7 @@ private theorem op5808_imp_op5809 :
   have : Nonempty X := by
     by_contra h
     rw [not_nonempty_iff] at h
-    exact hcard (by simp)
+    exact hcard (by simp only [Cardinal.mk_eq_zero, zero_le])
   have : T2Space (Cone X) := t2Space_cone
   have : SeqCompactSpace (X × I) := seqCompactSpace_prod
   refine ⟨Cone X, inferInstance, compactSpace_cone, t2Space_cone, ?_,
@@ -1293,7 +1293,7 @@ private theorem not_zeroDim_and_not_preconnected_sum_unit {X : Type*} [Topologic
     obtain ⟨U, ⟨hUcl, hx₁U⟩, hUsub⟩ :=
       (zeroDimensionalSpace_iff_nhds_hasBasis_isClopen.mp hZD (Sum.inl x₁)).mem_iff.mp
       ((isClosed_singleton (x := Sum.inl x₂)).isOpen_compl.mem_nhds
-        (by simpa using hne))
+        (by simpa only [mem_compl_iff, mem_singleton_iff, Sum.inl.injEq, ne_eq] using hne))
     let V : Set X := Sum.inl ⁻¹' U
     have hVcl : IsClopen V := hUcl.preimage continuous_inl
     rcases (preconnectedSpace_iff_clopen.mp hconn) V hVcl with hV0 | hV1
@@ -1309,7 +1309,7 @@ private theorem not_zeroDim_and_not_preconnected_sum_unit {X : Type*} [Topologic
       exact this
     · have : Sum.inr () ∈ range (Sum.inl : X → X ⊕ Unit) := h1 ▸ mem_univ _
       rcases this with ⟨_, h⟩
-      exact absurd h (by simp)
+      exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
 
 /-- Any type with cardinality `> 𝔠` is nontrivial. -/
 private theorem nontrivial_of_not_card_le_continuum {X : Type} (hcard : ¬(#X ≤ 𝔠)) :
@@ -1452,7 +1452,7 @@ private lemma exists_coneCollar_subset [CompactSpace X] [Nonempty X] {U : Set (C
     by_contra h
     rw [Finset.not_nonempty_iff_eq_empty] at h
     have hx := hFcov (mem_univ (Classical.arbitrary X))
-    simp [h] at hx) ε
+    simp only [h, Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at hx) ε
   have hδ : 0 < δ := (Finset.lt_inf'_iff _).mpr fun x _ ↦ hε x
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt hδ
   refine ⟨n, ?_⟩
@@ -1547,11 +1547,11 @@ private lemma preconnectedSpace_cone [Nonempty X] : PreconnectedSpace (Cone X) :
       continuous_toFun := continuous_coneMk.comp
         (continuous_const.prodMk ((continuous_subtypeVal.mul continuous_const).subtype_mk _))
       source' := by
-        have h0 : mulI 0 = 0 := Subtype.ext (by simp [mulI])
+        have h0 : mulI 0 = 0 := Subtype.ext (by simp only [Icc.coe_zero, zero_mul, mulI])
         simpa only [h0] using coneMk_zero_eq x
       target' := by
-        have h1 : mulI 1 = t := Subtype.ext (by simp [mulI])
-        simp [h1] }⟩
+        have h1 : mulI 1 = t := Subtype.ext (by simp only [Icc.coe_one, one_mul, mulI])
+        simp only [h1] }⟩
   have hpc : PathConnectedSpace (Cone X) :=
     { nonempty := ⟨coneApex⟩
       joined := fun x y ↦ (hjoin x).symm.trans (hjoin y) }
@@ -1873,7 +1873,7 @@ namespace NatCofinite
 
 private instance instTop : TopologicalSpace NatCofinite where
   IsOpen U := U = ∅ ∨ Uᶜ.Finite
-  isOpen_univ := Or.inr (by simp)
+  isOpen_univ := Or.inr (by simp only [compl_univ, finite_empty])
   isOpen_inter U V hU hV := by
     rcases hU with rfl | hUf
     · exact Or.inl (empty_inter V)
@@ -1898,7 +1898,7 @@ private lemma t1Space_nc : T1Space NatCofinite := by
 private lemma tdSpace_nc : TDSpace NatCofinite := by
   have : T1Space NatCofinite := t1Space_nc
   refine ⟨fun x ↦ ?_⟩
-  exact ⟨univ, {x}, isOpen_univ, isClosed_singleton, by simp⟩
+  exact ⟨univ, {x}, isOpen_univ, isClosed_singleton, by simp only [subset_univ, inf_of_le_right]⟩
 
 private lemma dSpace_nc : DSpace NatCofinite := by
   have : T1Space NatCofinite := t1Space_nc
@@ -1934,7 +1934,7 @@ private lemma isCompact_any (S : Set NatCofinite) : IsCompact S := by
       exact mem_biUnion hmem (hf x hxd)
   · rw [Set.not_nonempty_iff_eq_empty] at hSne
     subst hSne
-    exact ⟨∅, by simp⟩
+    exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
 
 private lemma coreCompact_nc : CoreCompactSpace NatCofinite :=
   ⟨fun U hUo x hxU ↦ ⟨U, hUo, hxU, subset_rfl, fun 𝒰 h𝒰o hcov ↦ by
@@ -1954,7 +1954,7 @@ private lemma coherentSpace_nc : CoherentSpace NatCofinite :=
 private lemma not_baireSpace_nc : ¬BaireSpace NatCofinite := by
   intro hB
   let U : ℕ → Set NatCofinite := fun n ↦ ({⟨n⟩} : Set NatCofinite)ᶜ
-  have hUo : ∀ n, IsOpen (U n) := fun n ↦ Or.inr (by simp [U])
+  have hUo : ∀ n, IsOpen (U n) := fun n ↦ Or.inr (by simp only [compl_compl, finite_singleton, U])
   have hUdense : ∀ n, Dense (U n) := fun n ↦ by
     rw [dense_iff_inter_open]
     intro V hVo ⟨x, hxV⟩
@@ -2222,7 +2222,7 @@ private lemma scottTopology_left_of_sum (hS : ScottTopologySpace (X ⊕ Y)) :
     ScottTopologySpace X := by
   refine ⟨fun U ↦ ?_⟩
   have h1 : IsOpen (Sum.inl '' U : Set (X ⊕ Y)) ↔ IsOpen U :=
-    ⟨fun h ↦ by simpa [preimage_image_eq _ Sum.inl_injective] using h.preimage continuous_inl,
+    ⟨fun h ↦ by simpa only [preimage_image_eq _ Sum.inl_injective] using h.preimage continuous_inl,
      isOpenMap_inl U⟩
   have h2 : IsScottOpenSpec (Sum.inl '' U : Set (X ⊕ Y)) ↔ IsScottOpenSpec U := by
     constructor
@@ -3658,7 +3658,7 @@ theorem sequentiallyDiscrete_ultrafilterNat : SequentiallyDiscreteSpace (Ultrafi
     · exact Set.disjoint_left.mp (hS_disj _ _ hgt) haS hj
   · have hmem : ∀ᶠ m in atTop, Eᶜ ∈ u m := hup ((ultrafilter_isOpen_basic Eᶜ).mem_nhds hEcp)
     obtain ⟨M, hM⟩ := Filter.eventually_atTop.mp hmem
-    have hge : M ≤ k (2 * M) := le_trans (by dsimp; omega) (hk_strict.id_le (2 * M))
+    have hge : M ≤ k (2 * M) := le_trans (by dsimp only [id_eq]; omega) (hk_strict.id_le (2 * M))
     have hEcu : Eᶜ ∈ u (k (2 * M)) := hM (k (2 * M)) hge
     have hSu : S (2 * M) ∈ u (k (2 * M)) := (seq (2 * M)).prop.1
     obtain ⟨a, haEc, haS⟩ := (u (k (2 * M))).nonempty_of_mem (Filter.inter_mem hEcu hSu)
@@ -3783,7 +3783,7 @@ lemma sequentiallyDiscrete_tail : SequentiallyDiscreteSpace BetaNatCocountableTa
     have hCcnt : C.Countable := by
       have hsub : C ⊆ range (fun n : ℕ ↦ match u n with | Sum.inr s => s | Sum.inl _ => r) := by
         rintro s ⟨_, n, hn⟩
-        exact ⟨n, by simp [hn]⟩
+        exact ⟨n, by simp only [hn]⟩
       exact (countable_range _).mono hsub
     let U : Set BetaNatCocountableTail := Sum.inr '' Cᶜ
     have hUo : IsOpen U := Or.inr ⟨by
@@ -3805,7 +3805,7 @@ lemma sequentiallyDiscrete_tail : SequentiallyDiscreteSpace BetaNatCocountableTa
     let C : Set ℝ := {s : ℝ | ∃ n : ℕ, u n = Sum.inr s}
     have hCcnt : C.Countable := by
       have hsub : C ⊆ range (fun n : ℕ ↦ match u n with | Sum.inr s => s | Sum.inl _ => (0 : ℝ)) :=
-        by rintro s ⟨n, hn⟩; exact ⟨n, by simp [hn]⟩
+        by rintro s ⟨n, hn⟩; exact ⟨n, by simp only [hn]⟩
       exact (countable_range _).mono hsub
     let U : Set BetaNatCocountableTail := (Sum.inr '' C)ᶜ
     have hUo : IsOpen U := Or.inr ⟨by
@@ -3851,7 +3851,7 @@ lemma sequentiallyDiscrete_tail : SequentiallyDiscreteSpace BetaNatCocountableTa
       rw [hv_eq n] at hn
       rcases hn with ⟨q, hqW, hqp⟩ | ⟨r, hr⟩
       · exact (Sum.inl_injective hqp) ▸ hqW
-      · exact absurd hr (by simp)
+      · exact absurd hr (by simp only [reduceCtorEq, not_false_eq_true])
     obtain ⟨M, hM⟩ := Filter.eventually_atTop.mp
       (SequentiallyDiscreteSpace.eventually_eq_of_tendsto v p hvp)
     rw [Filter.eventually_atTop]

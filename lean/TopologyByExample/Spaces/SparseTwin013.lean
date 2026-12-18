@@ -112,7 +112,7 @@ instance instTopologicalSpace : TopologicalSpace Space where
 theorem isOpen_singleton_iso (k : ℕ) (d : Fin k → Bool) (S : Finset Cantor) :
     IsOpen ({Space.iso k d S} : Set Space) := by
   intro y hy
-  exact absurd hy (by simp)
+  exact absurd hy (by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true])
 
 theorem isClosed_singleton_iso (k : ℕ) (d : Fin k → Bool) (S : Finset Cantor) :
     IsClosed ({Space.iso k d S} : Set Space) := by
@@ -788,7 +788,7 @@ theorem base_coord_zero {j w : Word} (h : w.length ≤ j.length) : base w j = 0 
     change base w j + axis w (scale w * attach k) j = 0
     have hj : j ≠ w := fun he ↦ by subst j; simp only [List.length_cons, add_le_iff_nonpos_right,
         nonpos_iff_eq_zero, one_ne_zero] at h
-    rw [ih (by simpa using (Nat.le_of_succ_le h)), axis_other _ _ hj, add_zero]
+    rw [ih (by simpa only using (Nat.le_of_succ_le h)), axis_other _ _ hj, add_zero]
 
 @[simp] theorem edge_self (w : Word) (s : ℝ) : edge w s w = scale w * s := by
   change base w w + axis w _ w = _
@@ -1338,7 +1338,7 @@ lemma finite_Iic_cnode (r : Row) (k : ℕ) : (Iic (cnode r k)).Finite := by
   refine ((finite_Iic k).image (cnode r)).subset ?_
   intro z hz
   cases z with
-  | top r' => exact absurd (top_le_iff.1 hz) (by simp)
+  | top r' => exact absurd (top_le_iff.1 hz) (by simp only [reduceCtorEq, not_false_eq_true])
   | cnode q j => obtain ⟨rfl, hj⟩ := hz; exact ⟨j, hj, rfl⟩
   | tnode q b l => exact hz.elim
 
@@ -1358,7 +1358,7 @@ lemma finite_Iic_tnode (r : Row) (a : ℕ) (l : List ℕ) : (Iic (tnode r a l)).
   refine (finite_tn r (a :: l)).subset ?_
   intro z hz
   cases z with
-  | top r' => exact absurd (top_le_iff.1 hz) (by simp)
+  | top r' => exact absurd (top_le_iff.1 hz) (by simp only [reduceCtorEq, not_false_eq_true])
   | cnode q j => exact hz.elim
   | tnode q b l' => obtain ⟨rfl, h⟩ := hz; exact tnode_mem_tn h
 
@@ -1531,12 +1531,12 @@ lemma rowOf_eq_of_le_node {z y : Pt} (hy : ∀ r, y ≠ top r) (h : z ≤ y) : z
   | top r => exact absurd rfl (hy r)
   | cnode r k =>
     cases z with
-    | top _ => exact absurd (top_le_iff.1 h) (by simp)
+    | top _ => exact absurd (top_le_iff.1 h) (by simp only [reduceCtorEq, not_false_eq_true])
     | cnode q j => exact h.1
     | tnode _ _ _ => exact h.elim
   | tnode r a l =>
     cases z with
-    | top _ => exact absurd (top_le_iff.1 h) (by simp)
+    | top _ => exact absurd (top_le_iff.1 h) (by simp only [reduceCtorEq, not_false_eq_true])
     | cnode _ _ => exact h.elim
     | tnode q b l' => exact h.1
 
@@ -1577,7 +1577,7 @@ lemma le_top_of_cnode {q : Row} {k : ℕ} {z w : Pt} (hcw : cnode q k ≤ w) (hz
   | cnode q' k' =>
     obtain ⟨rfl, -⟩ := hcw
     cases z with
-    | top _ => exact absurd (top_le_iff.1 hzw) (by simp)
+    | top _ => exact absurd (top_le_iff.1 hzw) (by simp only [reduceCtorEq, not_false_eq_true])
     | cnode q'' j => obtain ⟨rfl, -⟩ := hzw; exact Or.inl rfl
     | tnode _ _ _ => exact hzw.elim
   | tnode _ _ _ => exact hcw.elim
@@ -1619,7 +1619,7 @@ lemma le_top_of_tnode {q : Row} {a : ℕ} {l : List ℕ} {z w : Pt} (htw : tnode
   | tnode q' a' l' =>
     obtain ⟨rfl, -⟩ := htw
     cases z with
-    | top _ => exact absurd (top_le_iff.1 hzw) (by simp)
+    | top _ => exact absurd (top_le_iff.1 hzw) (by simp only [reduceCtorEq, not_false_eq_true])
     | cnode _ _ => exact hzw.elim
     | tnode q'' b l'' => obtain ⟨rfl, -⟩ := hzw; exact Or.inl rfl
 
@@ -1651,7 +1651,7 @@ lemma exists_mem_forall_mem_left (S : Finset Pt) (hS : ∀ z ∈ S, ∃ X ∈ d,
   induction S using Finset.induction_on with
   | empty =>
     obtain ⟨X, hX⟩ := hne
-    exact ⟨X, hX, by simp⟩
+    exact ⟨X, hX, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
   | insert z S _ ih =>
     obtain ⟨Z₁, hZ₁, h₁⟩ := ih fun y hy ↦ hS y (Finset.mem_insert_of_mem hy)
     obtain ⟨X, hX, hz⟩ := hS z (Finset.mem_insert_self z S)
@@ -1696,10 +1696,10 @@ lemma exists_rows {Z : DedekindCut Pt} (hZ : Z ∈ A) (hT : ∀ r, top r ∉ Z.l
         · exact Finset.mem_union_left _ (rowOf_mem_infRows h)
         · exact Finset.mem_union_right _ (rowOf_mem_infRows h)
     · push Not at h₂
-      exact ⟨{w₂.rowOf}, by simp, fun z hz ↦ by
+      exact ⟨{w₂.rowOf}, by simp only [Finset.card_singleton, Nat.one_le_ofNat], fun z hz ↦ by
         rw [Finset.mem_singleton]; exact rowOf_eq_of_le_node h₂ (mem_left_iff.1 hz _ hw₂)⟩
   · push Not at h₁
-    exact ⟨{w₁.rowOf}, by simp, fun z hz ↦ by
+    exact ⟨{w₁.rowOf}, by simp only [Finset.card_singleton, Nat.one_le_ofNat], fun z hz ↦ by
       rw [Finset.mem_singleton]; exact rowOf_eq_of_le_node h₁ (mem_left_iff.1 hz _ hw₁)⟩
 
 /-- **Directed families are bounded** (after Miao–Xi–Li–Zhao, Lemma 4.4): a nonempty directed
@@ -1889,7 +1889,7 @@ theorem subset_reg {A : Set Q} (hA : IsOpen A) : A ⊆ (reg A).val :=
   hA.subset_interior_iff.2 subset_closure
 
 /-- The whole space, as a regular open set. -/
-def top : RegOpen Q := ⟨univ, by simp⟩
+def top : RegOpen Q := ⟨univ, by simp only [isClosed_univ, IsClosed.closure_eq, interior_univ]⟩
 
 /-- The meet of two regular open sets is their intersection. -/
 def inf (U V : RegOpen Q) : RegOpen Q :=

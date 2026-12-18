@@ -2220,7 +2220,7 @@ private theorem oca_finPoset_pigeonhole_box {X B y A : ZFSet.{u}}
   let idA := ZFSet.sep (fun p => ∃ F ∈ A, p = ZFSet.pair F F) (ZFSet.prod A A)
   have hidAM : idA ∈ M := by
     have hD1 := (PureDelta0.bex 1 (PureDelta0.isPair 0 0 1)).toDefinable1 (M :=
-        M) [A] (by simp [hAM])
+        M) [A] (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq, hAM])
     exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
       simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero])
       (TransitiveModel.prod_mem hAM hAM)
@@ -6589,7 +6589,7 @@ private theorem realize_oca_stage_local_clique {N : Set ZFSet.{u}} [TransitiveMo
   have h1M : aleph1In N ∈ N := aleph1In_mem
   have hFSM : finSeqs ZFSet.omega.{u} ∈ N := finSeqs_mem_of_mem hW
   intro ρ _ _
-  rw [realize_ball_of_transitive hT (by simpa [ρ] using hUM)]
+  rw [realize_ball_of_transitive hT (by simpa only [envOfList_cons, envCons_zero, ρ] using hUM)]
   refine forall_congr' fun ξ => imp_congr_right fun hξU => ?_
   rw [realize_all]
   have hξp := pair_apply_mem (isFunction_of_isFunc heFinF)
@@ -6613,7 +6613,7 @@ private theorem realize_oca_stage_local_clique {N : Set ZFSet.{u}} [TransitiveMo
           (∀ pr ∈ s, ZFSet.pair a pr ∈ E_X) ∧ (∀ pr ∈ t, ZFSet.pair b pr ∈ E_X))) := by
     rw [realize_ball_of_transitive hT hSM]
     refine forall_congr' fun a => imp_congr_right fun _ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using hSM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hSM)]
     refine forall_congr' fun b => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_not, realize_eq, realize_and]
     refine imp_congr Iff.rfl (and_congr ?_ ?_)
@@ -6634,7 +6634,7 @@ private theorem realize_oca_stage_local_clique {N : Set ZFSet.{u}} [TransitiveMo
           refine ⟨ZFSet.pair n m₁, TransitiveModel.pair_mem (hT hW hn) (hT hW hm₁), ?_⟩
           rw [realize_and, realize_isPair hT (TransitiveModel.pair_mem (hT hW hn) (hT hW hm₁)),
             realize_pairMemF (by simpa [ρ] using hXM)]
-          exact ⟨rfl, by simpa [ρ] using hIn⟩
+          exact ⟨rfl, by simpa only [envOfList_cons, envCons_succ, envCons_zero, ρ] using hIn⟩
       · constructor
         · rintro ⟨p, hpM, hp⟩
           rw [realize_and, realize_isPair hT hpM, realize_pairMemF (by simpa [ρ] using hXM)] at hp
@@ -6644,14 +6644,14 @@ private theorem realize_oca_stage_local_clique {N : Set ZFSet.{u}} [TransitiveMo
           refine ⟨ZFSet.pair n m₂, TransitiveModel.pair_mem (hT hW hn) (hT hW hm₂), ?_⟩
           rw [realize_and, realize_isPair hT (TransitiveModel.pair_mem (hT hW hn) (hT hW hm₂)),
             realize_pairMemF (by simpa [ρ] using hXM)]
-          exact ⟨rfl, by simpa [ρ] using hIn⟩
+          exact ⟨rfl, by simpa only [envOfList_cons, envCons_succ, envCons_zero, ρ] using hIn⟩
     · rw [realize_bex_of_transitive hT (by simpa [ρ] using hFSM)]
       refine exists_congr fun s => and_congr_right fun hs => ?_
       rw [realize_bex_of_transitive hT (by simpa [ρ] using hFSM)]
       refine exists_congr fun t => and_congr_right fun ht => ?_
       rw [realize_and, realize_pairMemF (by simpa [ρ] using hBM), realize_and,
-        realize_ball_of_transitive hT (by simpa using hT hFSM hs),
-        realize_ball_of_transitive hT (by simpa using hT hFSM ht)]
+        realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hT hFSM hs),
+        realize_ball_of_transitive hT (by simpa only [envCons_zero] using hT hFSM ht)]
       refine and_congr Iff.rfl (and_congr
         (forall_congr' fun pr => imp_congr_right fun _ => by
           rw [realize_pairMemF (by simpa [ρ] using hXM)]; rfl)
@@ -6724,7 +6724,7 @@ private theorem realize_oca_stage_local_formula {N : Set ZFSet.{u}} [TransitiveM
       · intro h0
         refine ⟨∅, h01, ?_⟩
         rw [realize_and, realize_ball_of_transitive hT (TransitiveModel.empty_mem N),
-          realize_pairMemF (by simpa [ρ] using hRM)]
+          realize_pairMemF (by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hRM)]
         exact ⟨fun w hw => (ZFSet.notMem_empty w hw).elim, by simpa using h0⟩
     · rw [realize_ball_of_transitive hT (by simpa [ρ] using h1M)]
       refine forall_congr' fun η => imp_congr_right fun _ => ?_
@@ -6748,7 +6748,7 @@ private theorem realize_oca_stage_local_formula {N : Set ZFSet.{u}} [TransitiveM
     simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
     refine imp_congr Iff.rfl (not_congr (exists_congr fun c => and_congr_right fun _ => ?_))
     rw [realize_and, realize_pairMemF (by simpa [ρ] using hRM),
-      realize_pairMemF (by simpa [ρ] using hRM)]
+      realize_pairMemF (by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hRM)]
     rfl
   · rw [realize_ball_of_transitive hT (by simpa [ρ] using h1M)]
     refine forall_congr' fun ξ => imp_congr_right fun hξ1 => ?_
@@ -6770,12 +6770,12 @@ private theorem realize_oca_stage_local_formula {N : Set ZFSet.{u}} [TransitiveM
       have h2 := h1 (by simpa [ρ] using hηp) (apply eFin ξ) hS2M
       rw [realize_imp, realize_pairMemF (by simpa [ρ] using heFinM),
         realize_subset hT (by simpa using hS1M)] at h2
-      exact h2 (by simpa [ρ] using hξp)
+      exact h2 (by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hξp)
     · intro hSub S₁ hS₁M
       rw [realize_imp, realize_pairMemF (by simpa [ρ] using heFinM), realize_all]
       intro hηS₁ S₂ hS₂M
       rw [realize_imp, realize_pairMemF (by simpa [ρ] using heFinM),
-        realize_subset hT (by simpa using hS₁M)]
+        realize_subset hT (by simpa only [envOfList_cons, envCons_succ, envCons_zero] using hS₁M)]
       intro hξS₂
       have h1 := apply_eq_of_mem (isFunction_of_isFunc heFinF) (by simpa [ρ] using hηS₁)
       have h2 := apply_eq_of_mem (isFunction_of_isFunc heFinF) (by simpa [ρ] using hξS₂)
@@ -8236,8 +8236,8 @@ private theorem realize_oca_outer_formula {N : Set ZFSet.{u}} [TransitiveModel N
     · intro hIn
       refine ⟨ZFSet.pair (σ nI) (σ mI), TransitiveModel.pair_mem hn hm, ?_⟩
       rw [realize_and, realize_isPair hT (TransitiveModel.pair_mem hn hm),
-        realize_pairMemF (by simpa using hex)]
-      exact ⟨rfl, by simpa using hIn⟩
+        realize_pairMemF (by simpa only [envCons_succ] using hex)]
+      exact ⟨rfl, by simpa only [envCons_succ, envCons_zero] using hIn⟩
   unfold oca_outer_formula
   simp only [realize_and]
   refine and_congr ?_ (and_congr ?_ ?_)
@@ -8252,7 +8252,7 @@ private theorem realize_oca_outer_formula {N : Set ZFSet.{u}} [TransitiveModel N
       (by simpa [ρ] using hEXM), realize_ball_of_transitive hT (by simpa [ρ] using hW)]
     refine and_congr (by rfl) (forall_congr' fun m' => imp_congr_right fun hm' => ?_)
     rw [realize_imp, hPair3 _ (by simpa using hT hW hn) (by simpa using hT hW hm')
-      (by simpa [ρ] using hEXM), realize_eq]
+      (by simpa only [envOfList_cons, envCons_succ, envCons_zero, ρ] using hEXM), realize_eq]
     rfl
   · -- `isSymmB`
     rw [realize_ball_of_transitive hT (by simpa [ρ] using hFSM)]
@@ -8260,7 +8260,7 @@ private theorem realize_oca_outer_formula {N : Set ZFSet.{u}} [TransitiveModel N
     rw [realize_ball_of_transitive hT (by simpa [ρ] using hFSM)]
     refine forall_congr' fun t => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_pairMemF (by simpa [ρ] using hBM),
-      realize_pairMemF (by simpa [ρ] using hBM)]
+      realize_pairMemF (by simpa only [envOfList_cons, envCons_succ, envCons_zero, ρ] using hBM)]
     rfl
   · -- `notSig`
     rw [realize_ex]
@@ -8281,7 +8281,7 @@ private theorem realize_oca_outer_formula {N : Set ZFSet.{u}} [TransitiveModel N
         hPair3 _ (by simpa using hT hW hn) (by simpa using hT hW hm) (by simpa [ρ] using hEXM)]
       rfl
     · refine forall_congr' fun a => imp_congr_right fun _ => ?_
-      rw [realize_bex_of_transitive hT (by simpa using hXM)]
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hXM)]
       refine exists_congr fun x => and_congr_right fun hxX => ?_
       rw [realize_ball_of_transitive hT (by simpa [ρ] using hW)]
       refine forall_congr' fun n => imp_congr_right fun hn => ?_

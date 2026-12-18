@@ -1297,7 +1297,7 @@ theorem op4947_iff_op6547 :
         | right y =>
           change fwd (WedgeAt.inr (sH2 y.val)) = WedgeAt.right y
           dsimp only [fwd]
-          rw [WedgeAt.paste_inr _ _ (by simp [hsglue])]
+          rw [WedgeAt.paste_inr _ _ (by simp only [WedgeAt.inl_base, hsglue, WedgeAt.inr_base])]
           have hss : sH2 (sH2 y.val) = y.val := by
             change sH2 (sH2.symm y.val) = y.val
             exact sH2.apply_symm_apply y.val
@@ -1478,7 +1478,7 @@ private theorem locallyConnectedSpace_of_extremallyDisconnected_sequential {X : 
       obtain ⟨C, hC𝒞, hunNotC⟩ := hexC
       refine ⟨n, W ∩ C, le_max_left N M, hunW, ?_, inter_subset_left, fun h ↦ hunNotC h.2⟩
       exact ⟨inter_subset_left.trans hW𝒞.1, hW𝒞.2.1.inter hC𝒞.2.1,
-        (by simpa [preimage_inter] using hW𝒞.2.2.1.inter hC𝒞.2.2.1), ⟨hW𝒞.2.2.2, hC𝒞.2.2.2⟩⟩
+        (by simpa only [preimage_inter] using hW𝒞.2.2.1.inter hC𝒞.2.2.1), ⟨hW𝒞.2.2.2, hC𝒞.2.2.2⟩⟩
     choose stepN stepW hstep_ge hstep_mem hstep_𝒞 hstep_sub hstep_not using hstep
     let build : ℕ → {p : ℕ × Set X // p.2 ∈ 𝒞} :=
       Nat.rec ⟨(0, U₀), hU₀𝒞⟩ fun _ prev ↦
@@ -1538,14 +1538,14 @@ private theorem locallyConnectedSpace_of_extremallyDisconnected_sequential {X : 
       have hsub : Tendsto (fun j ↦ u (n (2 * j))) atTop (𝓝 z) :=
         huz.comp (hn_strict.tendsto_atTop.comp
           (StrictMono.tendsto_atTop (show StrictMono (fun j : ℕ ↦ 2 * j) from
-            fun _ _ h ↦ by dsimp; omega)))
+            fun _ _ h ↦ by dsimp only; omega)))
       exact mem_closure_of_tendsto hsub (Eventually.of_forall fun j ↦
         mem_iUnion.mpr ⟨j, hun_mem (2 * j)⟩)
     have hzO : z ∈ closure O := by
       have hsub : Tendsto (fun j ↦ u (n (2 * j + 1))) atTop (𝓝 z) :=
         huz.comp (hn_strict.tendsto_atTop.comp
           (StrictMono.tendsto_atTop (show StrictMono (fun j : ℕ ↦ 2 * j + 1) from
-            fun _ _ h ↦ by dsimp; omega)))
+            fun _ _ h ↦ by dsimp only; omega)))
       exact mem_closure_of_tendsto hsub (Eventually.of_forall fun j ↦
         mem_iUnion.mpr ⟨j, hun_mem (2 * j + 1)⟩)
     have hclEo : IsOpen (closure E) := ExtremallyDisconnected.open_closure E hEo
@@ -1897,7 +1897,7 @@ theorem not_op9508 : ¬Curated100Frontier9508 := by
     obtain ⟨h, hhH, rfl⟩ := huMin
     have hxMinU : x ∈ minOpen (x * h) := by
       rw [hmin_eq (x * h)]
-      exact ⟨h⁻¹, hHinv h hhH, by simp⟩
+      exact ⟨h⁻¹, hHinv h hhH, by simp only [mul_inv_cancel_right]⟩
     exact minOpen_subset_of_isOpen hUo huU hxMinU
   rw [hcl_eq]
   exact hUo
@@ -1990,7 +1990,7 @@ private theorem card_le_continuum_of_t2_hereditarilyLindelof {X : Type} [Topolog
           exact Set.disjoint_left.mp (hUV (e n)) (hyU n) hyVz
         · rintro rfl n; exact hxU (e n)
       · rw [Set.not_nonempty_iff_eq_empty, compl_empty_iff] at hne
-        exact ⟨fun _ ↦ Set.univ, fun _ ↦ ⟨isOpen_univ, trivial⟩, by simp [hne]⟩
+        exact ⟨fun _ ↦ Set.univ, fun _ ↦ ⟨isOpen_univ, trivial⟩, by simp only [iInter_univ, hne]⟩
     choose V hVo hVeq using hgdelta
     -- Step 2: Hodel's `ω₁`-closure `A : OmegaOne → Set X` seeded with `x₀` and `#(A α) ≤ 𝔠`.
     let step : Set X → Set X := fun S ↦
@@ -2166,7 +2166,7 @@ private def GenericCofinite : Type := Option SuperCont
 
 private instance : TopologicalSpace GenericCofinite where
   IsOpen U := U = ∅ ∨ (none ∈ U ∧ Uᶜ.Finite)
-  isOpen_univ := Or.inr ⟨trivial, by simp⟩
+  isOpen_univ := Or.inr ⟨trivial, by simp only [compl_univ, finite_empty]⟩
   isOpen_inter U V hU hV := by
     rcases hU with rfl | ⟨hU0, hUf⟩
     · exact Or.inl (empty_inter _)
@@ -2246,7 +2246,7 @@ private def freeUltra : Ultrafilter SuperCont :=
   Ultrafilter.of (Filter.cofinite : Filter SuperCont)
 
 private lemma freeUltra_compl_singleton (x : SuperCont) : ({x}ᶜ : Set SuperCont) ∈ freeUltra :=
-  Ultrafilter.of_le Filter.cofinite (by simp [Filter.mem_cofinite])
+  Ultrafilter.of_le Filter.cofinite (by simp only [mem_cofinite, compl_compl, finite_singleton])
 
 private instance : TopologicalSpace FreeUltrafilterSpace where
   IsOpen U := U = ∅ ∨ U ∈ freeUltra
@@ -2720,9 +2720,9 @@ lemma uniqueSequentialLimitsSpace : UniqueSequentialLimitsSpace TwoApexStar := b
         exact hbb (h1.symm.trans h2)
       | mid r =>
         rw [hu] at h1
-        exact h1 ⟨n, by simp [coord, hu]⟩
+        exact h1 ⟨n, by simp only [Function.comp_apply, hu, coord]⟩
       | arm b' r t =>
-        have hrC : r ∈ C := ⟨n, by simp [coord, hu]⟩
+        have hrC : r ∈ C := ⟨n, by simp only [Function.comp_apply, hu, coord]⟩
         rw [hu] at h1 h2
         rcases h1 with ⟨hb'1, hrn | _⟩ | ⟨_, hrn, _⟩
         · exact hrn hrC
@@ -3240,16 +3240,16 @@ lemma uniqueSequentialLimits_doubledOmegaOne : UniqueSequentialLimitsSpace Doubl
         have h1' : c' = c₁ := by
           rcases h1 with h | ⟨_, _, h⟩
           · exact Sum.inr_injective h
-          · exact absurd h (by simp)
+          · exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
         have h2' : c' = c₂ := by
           rcases h2 with h | ⟨_, _, h⟩
           · exact Sum.inr_injective h
-          · exact absurd h (by simp)
+          · exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
         exact hcc (h1'.symm.trans h2')
       | inl α =>
         rw [hu] at h1
         rcases h1 with h | ⟨α', hα', hEq⟩
-        · exact absurd h (by simp)
+        · exact absurd h (by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true])
         · have hαeq : α' = α := Sum.inl_injective hEq
           have hlt : α < β := by simpa only [hu, pick] using hβ n
           exact lt_asymm (hαeq ▸ hα') hlt
@@ -3260,7 +3260,7 @@ lemma uniqueSequentialLimits_doubledOmegaOne : UniqueSequentialLimitsSpace Doubl
       rw [Set.disjoint_left]
       rintro x hx1 ⟨γ, hγ, rfl⟩
       rcases hx1 with h | ⟨γ', hγ', hEq⟩
-      · exact absurd h (by simp)
+      · exact absurd h (by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true])
       · have hγeq : γ' = γ := Sum.inl_injective hEq
         have hlt : β < γ := hγeq ▸ hγ'
         exact lt_asymm hlt hγ
@@ -3273,7 +3273,7 @@ lemma uniqueSequentialLimits_doubledOmegaOne : UniqueSequentialLimitsSpace Doubl
       rw [Set.disjoint_left]
       rintro x ⟨γ, hγ, rfl⟩ hx2
       rcases hx2 with h | ⟨γ', hγ', hEq⟩
-      · exact absurd h (by simp)
+      · exact absurd h (by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true])
       · have hγeq : γ' = γ := Sum.inl_injective hEq
         have hlt : β < γ := hγeq ▸ hγ'
         exact lt_asymm hlt hγ
@@ -3496,7 +3496,7 @@ lemma simplyConnected_dCone : SimplyConnectedSpace DoubledOmegaOneCone := by
       map_zero_left := fun z ↦ by
         obtain ⟨⟨y, t⟩, rfl⟩ := Quotient.mk_surjective z
         change dConeMk (y, scale 0 t) = dConeMk (y, t)
-        have : scale 0 t = t := Subtype.ext (by simp [scale])
+        have : scale 0 t = t := Subtype.ext (by simp only [Icc.coe_zero, sub_zero, one_mul, scale])
         rw [this]
       map_one_left := fun z ↦ by
         obtain ⟨⟨y, t⟩, rfl⟩ := Quotient.mk_surjective z
@@ -3567,7 +3567,7 @@ lemma not_kc_dCone : ¬KCSpace DoubledOmegaOneCone := by
     · have hy_eq : y = Sum.inr true := congrArg Prod.fst h
       subst hy_eq
       rcases hy with ⟨_, h'⟩ | h'
-      · exact absurd h' (by simp)
+      · exact absurd h' (by simp only [reduceCtorEq, not_false_eq_true])
       · exact absurd (Sum.inr_injective (mem_singleton_iff.mp h')) (by decide)
     · exact absurd h10 one_ne_zero
   have hmem_cl : dConeMk (Sum.inr true, 1) ∈ closure K := by

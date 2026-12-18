@@ -267,7 +267,7 @@ def extendHomeomorph (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
   toEquiv := extendEquiv e
   continuous_toFun := continuous_extendEquiv hU hK hKU e hfix
   continuous_invFun := continuous_extendEquiv hU hK hKU e.symm fun x hx ↦ by
-    exact e.injective (by simpa using (hfix x hx).symm)
+    exact e.injective (by simpa only [Homeomorph.apply_symm_apply] using (hfix x hx).symm)
 
 /-- The extension agrees with the original map on the subspace. -/
 @[simp] theorem extendHomeomorph_apply_mem (hU : IsOpen U) (hK : IsClosed K)
@@ -1140,7 +1140,7 @@ theorem exists_kappa_closed {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (op : ι �
       mk_kappaIter_le hκ op hι hop hS _
   have hk : ∃ k, (F : Set α) ⊆ kappaIter op S k := by
     induction F using Finset.induction_on with
-    | empty => exact ⟨0, by simp⟩
+    | empty => exact ⟨0, by simp only [Finset.coe_empty, empty_subset]⟩
     | insert a F _ ih =>
       obtain ⟨j, hj⟩ := mem_iUnion.1 (hF (Finset.mem_coe.2 (Finset.mem_insert_self a F)))
       obtain ⟨k, hk⟩ := ih fun x hx ↦ hF (by simp [hx])
@@ -1335,7 +1335,7 @@ variable {x₀ : X}
 theorem orbit_valid (hp : Spec K ε p) (hx₀ : x₀ ∈ K) (f : ℕ → ℕ) (n : ℕ) :
     (orbit ε p x₀ f n).1 ∈ K ∧ 0 < (orbit ε p x₀ f n).2 ∧ (orbit ε p x₀ f n).2 ≤ (1 / 2) ^ n := by
   induction n with
-  | zero => exact ⟨hx₀, one_pos, by simp [orbit]⟩
+  | zero => exact ⟨hx₀, one_pos, by simp only [orbit, one_div, pow_zero, Std.le_refl]⟩
   | succ n ih =>
     obtain ⟨h1, h2, h3⟩ := step_valid hp ih.1 ih.2.1 (f n)
     refine ⟨h1, h2, h3.trans ?_⟩
@@ -1605,11 +1605,11 @@ theorem nonempty_iInter (B : ℕ → Box ι) (h : Antitone (fun n ↦ (B n).carr
         (fun n ↦ by
           obtain ⟨y, hy⟩ := (B (n + m)).core_nonempty.mono (B (n + m)).core_subset
           exact ⟨y i, hy i⟩)
-        (by simpa using hc) (fun n ↦ (B (n + m)).isClosed_coord i)
+        (by simpa only [zero_add] using hc) (fun n ↦ (B (n + m)).isClosed_coord i)
       refine ⟨x, mem_iInter.mpr fun n ↦ ha (Nat.le_add_right n m) ?_⟩
       exact mem_iInter.mp hx n
     · refine ⟨0, mem_iInter.mpr fun n ↦ ?_⟩
-      simp [Box.coord, show i ∉ (B n).support from fun hn ↦ hi ⟨n, hn⟩]
+      simp only [Box.coord, show i ∉ (B n).support from fun hn ↦ hi ⟨n, hn⟩, ↓reduceIte, mem_univ]
   choose x hx using hcoord
   exact ⟨x, mem_iInter.mpr fun n i ↦ mem_iInter.mp (hx i) n⟩
 
@@ -1706,7 +1706,7 @@ theorem almostSubset_iff : s ⊆* t ↔ (s \ t).Finite :=
 /-- Almost inclusion is eventual inclusion along the cofinite filter. -/
 theorem almostSubset_iff_eventuallyLE : s ⊆* t ↔ s ≤ᶠ[cofinite] t := by
   rw [EventuallySubset, eventually_cofinite, almostSubset_iff]
-  exact Iff.of_eq (congrArg _ (ext fun x ↦ by simp [Set.mem_sdiff]))
+  exact Iff.of_eq (congrArg _ (ext fun x ↦ by simp only [Set.mem_sdiff, not_imp, mem_ofPred_eq]))
 
 /-- `s` fails to be almost contained in `t` iff `s \ t` is infinite. -/
 theorem not_almostSubset_iff : ¬s ⊆* t ↔ (s \ t).Infinite :=
@@ -2010,12 +2010,12 @@ theorem exists_isTower_toType : ∃ o : Ordinal.{0}, ∃ T : o.ToType → Set �
     · exact ((seq_spec (h q)).2 p hlt).2 (by simp [hpq])
     · exact ((seq_spec (h p)).2 q hlt).2 (by simp [hpq])
   have hex : {o | ¬HasPseudoIntersection (seq '' Iio o)}.Nonempty :=
-    ⟨hex'.choose, by simpa using hex'.choose_spec⟩
+    ⟨hex'.choose, by simpa only [mem_ofPred_eq] using hex'.choose_spec⟩
   set o := wellFounded_lt.min _ hex
   have ho : ¬HasPseudoIntersection (seq '' Iio o) := by simpa using wellFounded_lt.min_mem _ hex
   have hlt (p) (hp : p < o) : HasPseudoIntersection (seq '' Iio p) := by
     by_contra h
-    exact wellFounded_lt.not_lt_min _ (x := p) (by simpa using h) hp
+    exact wellFounded_lt.not_lt_min _ (x := p) (by simpa only [mem_ofPred_eq] using h) hp
   have key {i j : o.ToType} (hij : i < j) :
       seq (ToType.mk.symm j) ⊆* seq (ToType.mk.symm i) ∧
         (seq (ToType.mk.symm i) \ seq (ToType.mk.symm j)).Infinite :=
@@ -2029,7 +2029,7 @@ theorem exists_isTower_toType : ∃ o : Ordinal.{0}, ∃ T : o.ToType → Set �
   · by_contra! H
     refine ho ⟨S, hS, ?_⟩
     rintro _ ⟨p, hp, rfl⟩
-    simpa using H (ToType.mk ⟨p, hp⟩)
+    simpa only [OrderIso.symm_apply_apply] using H (ToType.mk ⟨p, hp⟩)
 
 end TopologyByExample
 

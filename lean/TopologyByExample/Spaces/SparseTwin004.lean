@@ -365,7 +365,7 @@ theorem isOpen_lt_x {t : ℝ} (h1 : t ≤ 3 / 4) (h2 : 1 / 2 ≤ t ∨ t ≤ 1 /
   rcases hA.mem z.val z.property with h | h | ⟨hx0, hx1, hy0, hy1⟩
   · simp [h] at hz; linarith
   · refine ⟨1, one_pos, fun r hr ↦ ?_⟩
-    rw [h, basic_right (by simp) (by simp; norm_num)] at hr
+    rw [h, basic_right (by simp) (by simp only [one_div, not_lt]; norm_num)] at hr
     rcases hr with hr | hr
     · simp only [mem_ofPred_eq, hr, x_mk]; linarith
     · exact h1.trans_lt hr.1
@@ -508,7 +508,7 @@ theorem not_hasIsolatedPoint : ¬HasIsolatedPoint A := by
       (d := min ε 1) (by norm_num) (by norm_num) le_rfl le_rfl (lt_min hε one_pos)
       (min_le_right _ _)
     refine ⟨u, ?_, fun hu ↦ ?_⟩
-    · rw [h, basic_right (by simp) (by simp; norm_num)]
+    · rw [h, basic_right (by simp) (by simp only [one_div, not_lt]; norm_num)]
       exact .inr ⟨h1, by rw [abs_lt]; constructor <;> linarith [min_le_left ε 1]⟩
     · rw [hu, h] at h3; simp only [y_mk, lt_self_iff_false] at h3
   · by_cases hx : z.val.x = 1 / 2
@@ -676,7 +676,7 @@ theorem exists_mem_basic_right {δ d : ℝ} (hd : 0 < d) (hdδ : d ≤ δ) (hd1 
   obtain ⟨u, h1, -, h3, h4, -, -⟩ := hA.exists_pick (a := 3 / 4) (b := 1) (c := 0) (d := d)
     (by norm_num) (by norm_num) le_rfl le_rfl hd hd1
   refine ⟨u, ?_, h4⟩
-  rw [basic_right (by simp) (by simp; norm_num)]
+  rw [basic_right (by simp) (by simp only [one_div, not_lt]; norm_num)]
   exact .inr ⟨h1, abs_lt.2 ⟨by linarith, by linarith⟩⟩
 
 /-- The interior of the closure of the basic neighbourhood of radius `ε / 2` lies in the basic
@@ -723,13 +723,13 @@ theorem interior_closure_basic_subset (z : A) {ε : ℝ} (hε : 0 < ε) (h8 : ε
   · -- The right corner.
     have hB : ∀ q ∈ closure B, 3 / 4 ≤ q.val.x := fun q hq ↦ closure_minimal (fun p hp ↦ by
       change p.val ∈ basic z.val (ε / 2) at hp
-      rw [hz, basic_right (by simp) (by simp; norm_num)] at hp
+      rw [hz, basic_right (by simp) (by simp only [one_div, not_lt]; norm_num)] at hp
       rcases hp with hp | hp
-      · simp [hp]; norm_num
+      · simp only [mem_ofPred_eq, hp]; norm_num
       · exact hp.1.le) hA.isClosed_le_x_three_quarters hq
     have hBy := closure_subset_band (S := B) (c := 0) (r := ε / 2) fun p hp ↦ by
       change p.val ∈ basic z.val (ε / 2) at hp
-      rw [hz, basic_right (by simp) (by simp; norm_num)] at hp
+      rw [hz, basic_right (by simp) (by simp only [one_div, not_lt]; norm_num)] at hp
       rcases hp with hp | hp
       · rw [hp, y_mk, sub_zero, abs_zero]; positivity
       · simpa only [sub_zero] using hp.2.le
@@ -747,7 +747,7 @@ theorem interior_closure_basic_subset (z : A) {ε : ℝ} (hε : 0 < ε) (h8 : ε
           (by linarith [le_max_right 0 (3 / 4 - δ)]) (by linarith)
         linarith [hB u (hu u hu1)]
       change w.val ∈ basic z.val ε
-      rw [hz, basic_right (by simp) (by simp; norm_num)]
+      rw [hz, basic_right (by simp) (by simp only [one_div, not_lt]; norm_num)]
       have := hBy w hwc
       exact .inr ⟨hlt, by rw [sub_zero] at this; linarith⟩
   by_cases hzx : z.val.x = 1 / 2
@@ -916,7 +916,7 @@ theorem mem_closure_basic_right (u : A) (hux : u.val.x = 3 / 4) (hu0 : 0 < u.val
     ((min_le_right _ _).trans (min_le_right _ _))
   refine ⟨v, hv, ?_⟩
   change v.val ∈ basic (ArensPlane.mk 1 0) δ
-  rw [basic_right (by simp) (by simp; norm_num)]
+  rw [basic_right (by simp) (by simp only [one_div, not_lt]; norm_num)]
   exact .inr ⟨h1, abs_lt.2 ⟨by linarith [le_max_left 0 (u.val.y - η)],
     h4.trans_le (min_le_left _ _)⟩⟩
 
@@ -1018,7 +1018,7 @@ theorem eq_of_continuous_corners
     intro z
     obtain ⟨δ, hδ, h⟩ := (hasBasis_nhds_sub z).mem_iff.1
       (hf.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds (f z) hε))
-    exact ⟨δ, hδ, fun q hq ↦ by simpa [Real.dist_eq] using h hq⟩
+    exact ⟨δ, hδ, fun q hq ↦ by simpa only [mem_preimage, Metric.mem_ball, Real.dist_eq] using h hq⟩
   -- A point of a closure of a set on which `f` is within `ε` of `c` has `f` within `ε` of `c`.
   have hcl : ∀ (S : Set A) (c : ℝ), (∀ q ∈ S, |f q - c| < ε) → ∀ q ∈ closure S,
       |f q - c| ≤ ε := fun S c h q hq ↦ closure_minimal (fun p hp ↦ (h p hp).le)
@@ -1108,7 +1108,7 @@ theorem exists_closure_disjoint_corners :
     · exact hp.1.le) hA.isClosed_x_le_quarter hq
   have h2 := closure_minimal (fun p hp ↦ by
     change p.val ∈ basic (ArensPlane.mk 1 0) 1 at hp
-    rw [basic_right (by simp) (by simp; norm_num)] at hp
+    rw [basic_right (by simp) (by simp only [one_div, not_lt]; norm_num)] at hp
     rcases hp with hp | hp
     · change 3 / 4 ≤ p.val.x; rw [hp]; norm_num
     · exact hp.1.le) hA.isClosed_le_x_three_quarters hq'
@@ -1692,7 +1692,7 @@ def Good (U : Set Pt) : Prop :=
 instance : TopologicalSpace Pt where
   IsOpen := Good
   isOpen_univ := ⟨fun _ _ _ _ ↦ mem_univ _, fun _ _ _ ↦ mem_univ _, fun _ ↦ by
-    simp [missing]⟩
+    simp only [missing, mem_univ, not_true_eq_false, ofPred_false, countable_empty]⟩
   isOpen_inter U V hU hV := by
     refine ⟨fun m n h hmn ↦ ⟨hU.1 m n h.1 hmn, hV.1 m n h.2 hmn⟩,
       fun n r h ↦ ⟨hU.2.1 n r h.1, hV.2.1 n r h.2⟩, fun ⟨n, hn⟩ ↦ ?_⟩

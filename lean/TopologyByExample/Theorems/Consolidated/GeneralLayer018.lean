@@ -375,7 +375,7 @@ instance : NoMaxOrder L := by
   have h1 : 1 < Order.cof L := by
     rw [cof_L]; exact one_lt_aleph0.trans_le (aleph0_le_aleph _)
   have := (Order.one_lt_cof_iff).1 h1
-  exact ⟨fun a => by simpa using exists_not_le a⟩
+  exact ⟨fun a => by simpa only [not_le] using exists_not_le a⟩
 
 /-- A countable subset of `ω₂` is bounded above. -/
 theorem bddAbove_of_countable {s : Set L} (hs : s.Countable) : BddAbove s :=
@@ -466,7 +466,7 @@ theorem dense_compl_B (ξ : OmegaOne) : Dense (B ξ)ᶜ := by
     intro β β' h
     by_cases h' : β' < β₀
     · simp only [h.trans_lt h', ↓reduceIte, h', x.property h]
-    · simp [h']⟩
+    · simp only [h', ↓reduceIte, le_top]⟩
   refine mem_closure_of_tendsto (f := z) (b := atTop) (tendsto_X fun β => ?_) ?_
   · refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop β] with β₀ hβ₀
@@ -494,7 +494,7 @@ theorem isPSet_A (α : L) : IsPSet (A α) := by
   have hinter : ⋂ γ, D γ = A α := by
     ext x
     simp only [mem_iInter, A, mem_ofPred_eq, D]
-    refine ⟨fun h => ?_, fun h γ => by simp [h]⟩
+    refine ⟨fun h => ?_, fun h γ => by simp only [h, le_top]⟩
     by_contra hne
     obtain ⟨s, hs⟩ := WithTop.ne_top_iff_exists.1 hne
     have := h (succ s)
@@ -1109,7 +1109,7 @@ private theorem near_open (D : K → Set K) (hd : ∀ y, y ∈ D y ∧ IsOpen (D
         change atom z = a + atom z at hz
         exact add_right_cancel (show a + atom z = 0 + atom z by simpa using hz.symm)
       subst a
-      exact Eventually.of_forall fun t => Or.inl ⟨t, by simp [shift]⟩
+      exact Eventually.of_forall fun t => Or.inl ⟨t, by simp only [shift, zero_add]⟩
     · have hax : a x < 0 := by
         have h := congrArg (fun b : K →₀ ℤ => b x) hz
         change atom z x = shift a x x at h

@@ -245,8 +245,8 @@ theorem primeIdeal_countable : Countable (PrimeSpectrum ℤ) := by
 theorem interlocking_not_countable : ¬ Countable InterlockingInterval := by
   intro h
   let f : Ioo (0 : ℝ) 1 → InterlockingInterval :=
-    fun x => InterlockingInterval.mk x 0 (by simpa using x.property.1)
-      (by simpa using x.property.2)
+    fun x => InterlockingInterval.mk x 0 (by simpa only [CharP.cast_eq_zero] using x.property.1)
+      (by simpa only [CharP.cast_eq_zero, zero_add] using x.property.2)
   have hf : Function.Injective f := by
     intro x y hxy
     exact Subtype.ext (congrArg InterlockingInterval.toReal hxy)
@@ -380,10 +380,10 @@ private theorem via_levels {I : Type*} [LinearOrder I] [WellFoundedLT I] [OrderT
     by_contra hi
     obtain ⟨a, ha⟩ := ht _ hi
     obtain ⟨w, hw⟩ := e.surjective (n, a)
-    have hwU : w ∈ U := hn (Or.inr (Or.inr (Or.inl (by simp [l, hw]))))
+    have hwU : w ∈ U := hn (Or.inr (Or.inr (Or.inl (by simp only [hw, Std.le_refl, l]))))
     obtain ⟨m, hm⟩ := h w hwU
     obtain ⟨_, ⟨y, hy, rfl⟩, hR⟩ := ha m
-    exact hy (hm (Or.inr (Or.inr (Or.inr (Or.inl (by simpa [c, hw] using hR))))))
+    exact hy (hm (Or.inr (Or.inr (Or.inr (Or.inl (by simpa only [hw, c] using hR))))))
   refine Set.Finite.of_injOn (f := e) ?_ e.injective.injOn ((finite_Iio n).prod hf)
   exact fun y hy ↦ ⟨lt_of_not_ge fun h ↦ hy (hn (Or.inr (Or.inr (Or.inl h)))),
     mem_image_of_mem _ hy⟩
@@ -421,7 +421,7 @@ theorem finite_of_closedRetracts [h : ClosedRetracts X] : Finite X := by
     · exact Or.inl h
     exact Or.inr (show y ∉ U from fun hu ↦ hy (by simpa [f, h] using hu))
   have he := h.out {a}ᶜ f hc (by intro x; by_cases hh : x = a <;> simp [f, hh, hab.symm])
-    (fun x hx ↦ by simp [f, show x ≠ a from hx])
+    (fun x hx ↦ by simp only [show x ≠ a from hx, ↓reduceIte, id_eq, f])
   have ho : IsOpen ({a} : Set X) := by simpa only [compl_compl] using he.isOpen_compl
   have hf := (HasCofiniteTopology.out _).mp ho (singleton_nonempty a)
   exact infinite_univ ((hf.union (finite_singleton a)).subset (by simp))
@@ -1043,7 +1043,7 @@ private theorem irr (α : Ω) : Irrational (theta α) := by
 private theorem phase (α : Ω) :
     ∃ p : ℕ, 0 < p ∧ ∃ n : ℤ, 3/8 < theta α * p + n ∧ theta α * p + n < 5/8 := by
   have hd : Dense (AddSubgroup.closure ({theta α,1} : Set ℝ) : Set ℝ) :=
-    dense_addSubgroupClosure_pair_iff.mpr (by simpa using irr α)
+    dense_addSubgroupClosure_pair_iff.mpr (by simpa only [div_one] using irr α)
   obtain ⟨x,hx,hl,hu⟩ := hd.exists_between (show (3 : ℝ)/8 < 5/8 by norm_num)
   obtain ⟨m,n,rfl⟩ := AddSubgroup.mem_closure_pair.mp hx
   simp only [zsmul_eq_mul,mul_one] at hl hu
@@ -1267,7 +1267,7 @@ theorem reflection (he : CoherentFTO e) (L : Ω → Ω → Finset Ω)
   · intro a ham had ν
     let p : Param k := (γ, θ, 0, fun i ↦ restr e γ (a i), restr e γ γ, ∅)
     have hv : ParamValid e p := ⟨fun i ↦ restr_mem_range .., restr_mem_range ..,
-      by simp [p]⟩
+      by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true, p]⟩
     have hu := ha δ h₁ p hv (max_lt hγ hθ) ⟨a, ham, had, fun _ ↦ rfl⟩
     obtain ⟨τ, ⟨a', ha', hτ, hr⟩, ht⟩ := not_bddAbove_iff.mp hu ν
     exact ⟨a', ha', fun i ↦ ht.trans_le (hτ i), fun i _ hx ↦ eq_of_restr_eq (hr i) hx⟩
@@ -1478,7 +1478,7 @@ theorem pair_prototype (e : Ω → Ω → ℕ) (L : Ω → Ω → Finset Ω)
     exact last _
   have heq : oscList (e a) (e (v 0)) ((L δ (v 0)).sort (· ≤ ·)) =
       oscList (e (u 0 0)) (e (v 0)) ((L δ (v 0)).sort (· ≤ ·)) :=
-    oscList_congr (fun z hz ↦ agree 0 z (by simpa using hz)) (fun _ _ ↦ rfl)
+    oscList_congr (fun z hz ↦ agree 0 z (by simpa only [Finset.mem_sort] using hz)) (fun _ _ ↦ rfl)
   rw [heq]
   exact ho (Fin.last p) 0
 
@@ -1567,7 +1567,7 @@ theorem wave_hits (y : ℝ) {r : ℝ} (hr : 0 < r) : ∃ x ∈ Ioo 0 r, wave x =
     (continuous_id.mul continuous_sin).continuousOn hy
   have ht' : r⁻¹ < t := ((le_max_left _ _).trans_lt ha).trans_le ht.1
   have hp := (inv_pos.mpr hr).trans ht'
-  exact ⟨t⁻¹, ⟨inv_pos.mpr hp, (inv_lt_comm₀ hp hr).mpr ht'⟩, by simpa [wave] using h⟩
+  exact ⟨t⁻¹, ⟨inv_pos.mpr hp, (inv_lt_comm₀ hp hr).mpr ht'⟩, by simpa only [wave, inv_inv] using h⟩
 
 /-- The periodic extension of the wave from the fundamental interval. -/
 def pulse (x : ℝ) := wave (Int.fract x)
@@ -1602,7 +1602,7 @@ theorem approximate (n : Fin (l + 1) → ℤ) (hn : n 0 ≠ 0) (s : Fin (l + 1) 
   have hg : ContinuousAt g 0 := by
     refine tendsto_finsetSum _ fun j _ ↦ tendsto_const_nhds.mul ?_
     have hh : ContinuousAt (fun t ↦ t - s 0 + s j.succ) (0 : ℝ) := by fun_prop
-    exact (continuousAt_pulse (by simpa using hs j)).comp hh
+    exact (continuousAt_pulse (by simpa only [zero_sub, ne_eq] using hs j)).comp hh
   have hev : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ j : Fin l, Int.fract (t - s 0 + s j.succ) ≠ 0 := by
     refine eventually_all.mpr fun j ↦ ?_
     have hh : ContinuousAt (fun t ↦ t - s 0 + s j.succ) (0 : ℝ) := by fun_prop
@@ -1611,7 +1611,7 @@ theorem approximate (n : Fin (l + 1) → ℤ) (hn : n 0 ≠ 0) (s : Fin (l + 1) 
       from fun he ↦ h' (Int.fract_eq_zero_iff.mpr ⟨_, he.symm⟩))
     exact (hf.tendsto.comp hh.tendsto).eventually (isOpen_ne.mem_nhds h')
   have hv : ∀ᶠ t in 𝓝 (0 : ℝ), y - g 0 + g t ∈ U :=
-    (tendsto_const_nhds.add hg).eventually (ho.mem_nhds (by simpa using hy))
+    (tendsto_const_nhds.add hg).eventually (ho.mem_nhds (by simpa only [sub_add_cancel] using hy))
   obtain ⟨r, hr, hr'⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp
     (mem_nhdsWithin_of_mem_nhds (hev.and hv))
   obtain ⟨t, ht, ht'⟩ := wave_hits ((y - g 0) / n 0) (lt_min (show 0 < r from hr) one_pos)
@@ -1900,7 +1900,7 @@ private theorem clean (h : ¬HereditarilyLindelofSpace Space) :
     rw [he]
     unfold evaluate H D
     rw [Finset.sum_filter_of_ne, Finset.sum_sdiff (hRG ξ hξ)]
-    exact fun j _ hn hj ↦ hn (by rw [hj]; simp)
+    exact fun j _ hn hj ↦ hn (by rw [hj]; simp only [Int.cast_zero, zero_mul])
   obtain ⟨g, h₂⟩ := exists_not_bddAbove_fiber h₁ fun ξ (j : R) ↦ f ξ j
   let S₂ := S₁ ∩ (fun ξ (j : R) ↦ f ξ j) ⁻¹' {g}
   obtain ⟨ζ, hζ⟩ := nonempty_of_not_bddAbove h₂
@@ -1917,7 +1917,7 @@ private theorem clean (h : ¬HereditarilyLindelofSpace Space) :
     intro ξ hξ η hη
     apply injective_of_rightSeparated hx hsep
     exact Subtype.ext (funext fun α ↦ by
-      simp [he' ξ hξ.1, he' η hη.1, hξ.2, hη.2, evaluate])
+      simp only [he' ξ hξ.1, evaluate, hξ.2, Finset.sum_empty, zero_add, he' η hη.1, hη.2])
   let S₃ := S₂ \ {ξ ∈ S₂ | H ξ = ∅}
   have h₃ : ¬BddAbove S₃ := not_bddAbove_diff h₂ bad.countable
   have fail (γ) : (S₃ ∩ {ξ | ¬∀ α ∈ D ξ, γ < α}).Countable := by
@@ -2407,7 +2407,7 @@ theorem corkscrew : ¬ScatteredSpace DeletedRatNiemytzkiCorkscrew := by
     apply continuous_iff_continuousAt.mpr
     intro q
     exact (Niemytzki.continuousAt_ofPlane (q := ((q : ℝ), ((1 : ℚ) : ℝ)))
-      (by simp)).comp (f := fun z : ℚ => ((z : ℝ), ((1 : ℚ) : ℝ)))
+      (by simp only [Rat.cast_one, zero_lt_one])).comp (f := fun z : ℚ => ((z : ℝ), ((1 : ℚ) : ℝ)))
         (continuous_ratCast.prodMk continuous_const).continuousAt
   let f : ℚ → DeletedRatNiemytzkiCorkscrew := fun q =>
     ⟨ratNiemytzkiGluing.chart 0 (r q), by intro he; cases he⟩
@@ -2494,7 +2494,7 @@ theorem nestedRectangles : CardinalityContinuum NestedRectangles := by
   unfold CardinalityContinuum
   apply le_antisymm
   · exact (mk_subtype_le _).trans_eq (by simp [mk_prod, mk_real, continuum_mul_self])
-  · let f : ℝ → NestedRectangles := fun y => ⟨(1,y), Or.inl (by simp)⟩
+  · let f : ℝ → NestedRectangles := fun y => ⟨(1,y), Or.inl (by simp only [mem_ofPred_eq, abs_one])⟩
     simpa only [mk_real] using mk_le_of_injective (f := f)
       (fun a b h => congrArg (fun x : NestedRectangles => x.val.2) h)
 

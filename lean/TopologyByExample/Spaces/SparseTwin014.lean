@@ -276,7 +276,7 @@ def H : AddSubgroup (ℝ → ZMod 2) where
     refine ⟨c + d, (hc.union hd).mono fun x hx ↦ ?_⟩
     by_contra h
     simp only [mem_union, mem_ofPred_eq, not_or, not_not] at h
-    exact hx (by simp [h.1, h.2])
+    exact hx (by simp only [Pi.add_apply, h.1, h.2])
   neg_mem' := by
     rintro f ⟨c, hc⟩
     exact ⟨-c, hc.mono fun x hx ↦ fun h ↦ hx (by simpa using congrArg Neg.neg h)⟩
@@ -308,14 +308,14 @@ instance : SeqCompactSpace H := by
   let g : ℝ → ZMod 2 := fun x ↦ if h : x ∈ S then a ⟨x, h⟩ else c₀
   have hg : g ∈ H := ⟨c₀, hS.mono fun x hx ↦ by
     by_contra h
-    exact hx (by simp [g, h])⟩
+    exact hx (by simp only [h, ↓reduceDIte, g])⟩
   refine ⟨⟨g, hg⟩, trivial, ψ ∘ φ, hψ.comp hφ, tendsto_H.2 fun x ↦ ?_⟩
   by_cases hx : x ∈ S
   · have := tendsto_pi_nhds.1 ha ⟨x, hx⟩
     simpa [g, hx] using this
   · have hconst : ∀ n, (u (ψ (φ n)) : ℝ → ZMod 2) x = c₀ := fun n ↦ by
       by_contra h
-      exact hx (mem_iUnion.2 ⟨φ n, by simpa [hcψ] using h⟩)
+      exact hx (mem_iUnion.2 ⟨φ n, by simpa only [hcψ, ne_eq, mem_ofPred_eq] using h⟩)
     have hgx : g x = c₀ := by simp only [hx, ↓reduceDIte, g]
     change Tendsto (fun n ↦ (u (ψ (φ n)) : ℝ → ZMod 2) x) atTop (𝓝 (g x))
     simp only [hconst, hgx]
@@ -331,7 +331,7 @@ theorem isSeqClosed_C : IsSeqClosed C := by
   intro u p hu hp
   refine (countable_iUnion hu).mono fun x hx ↦ ?_
   obtain ⟨n, hn⟩ := (eventually_eq_of_tendsto (tendsto_H.1 hp x)).exists
-  exact mem_iUnion.2 ⟨n, by simpa [hn] using hx⟩
+  exact mem_iUnion.2 ⟨n, by simpa only [ne_eq, mem_ofPred_eq, hn] using hx⟩
 
 theorem one_notMem_C : one ∉ C := by
   intro h
@@ -347,7 +347,7 @@ theorem one_mem_closure_C : one ∈ closure C := by
   let f : ℝ → ZMod 2 := fun x ↦ if x ∈ I then 1 else 0
   have hfin : {x | f x ≠ 0}.Countable := I.countable_toSet.mono fun x hx ↦ by
     by_contra h
-    exact hx (by simp [f, show x ∉ I from h])
+    exact hx (by simp only [show x ∉ I from h, ↓reduceIte, f])
   refine ⟨⟨f, 0, hfin⟩, hIt fun x hx ↦ ?_, hfin⟩
   have : f x = 1 := by simp only [Finset.mem_coe.1 hx, ↓reduceIte, f]
   change f x ∈ w x
@@ -560,7 +560,7 @@ private theorem advance (f : ℕ → Filter D) (h : ∀ i, Reserve (f i) S) (hs 
     · refine ⟨{d | ¬read r d}, ?_, ?_⟩
       · simpa only [iff_false] using (h j).force hr False
       · simpa only [preimage, mem_ofPred_eq, compl_ofPred, Decidable.not_not] using ht
-    · exact ⟨{d | read r d}, by simpa using (h j).force hr True, ht⟩
+    · exact ⟨{d | read r d}, by simpa only [iff_true] using (h j).force hr True, ht⟩
   let u k := if k = i then f i ⊓ 𝓟 (g ⁻¹' B)ᶜ else if k = j then f j ⊓ 𝓟 B else f k
   have hi : u i = f i ⊓ 𝓟 (g ⁻¹' B)ᶜ := by simp only [↓reduceIte, u]
   have hj : u j = f j ⊓ 𝓟 B := by simp only [Ne.symm hij, ↓reduceIte, u]
@@ -587,7 +587,7 @@ private theorem advance (f : ℕ → Filter D) (h : ∀ i, Reserve (f i) S) (hs 
     · subst k; rw [hi]; exact ha.weaken (by grind)
     by_cases hkj : k = j
     · subst k; rw [hj]; exact hb.weaken (by grind)
-    rw [show u k = f k by simp [u, hk, hkj]]
+    rw [show u k = f k by simp only [hk, ↓reduceIte, hkj, u]]
     exact (h k).weaken subset_union_left
 
 private def used {ι : Type} (v : ι → Stage) : Set Bit :=
@@ -1927,7 +1927,7 @@ private theorem integral_fourierPolynomial_translate {m : ℕ}
   simp_rw [ContinuousMap.sum_apply]
   rw [Finsupp.sum_of_support_subset c (s := c.support) Subset.rfl _ (by
     intro a _ha
-    simp [filteredFourierTerm])]
+    simp only [filteredFourierTerm, zero_mul, ite_self])]
   rw [MeasureTheory.integral_finsetSum c.support]
   · apply Finset.sum_congr rfl
     intro a ha
@@ -1987,7 +1987,7 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ} (
     rw [← QuotientAddGroup.norm_mk (S := integerAnnihilator R),
       ← QuotientAddGroup.norm_mk (S := integerAnnihilator R)]
     congr 1
-    exact (QuotientAddGroup.eq_iff_sub_mem).mpr (by simp [h.property])
+    exact (QuotientAddGroup.eq_iff_sub_mem).mpr (by simp only [add_sub_cancel_left, h.property])
   have hdistZero : ∀ h : integerAnnihilator R,
       annihilatorDistance R h.val = 0 := by
     intro h
@@ -2024,10 +2024,10 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ} (
         (by simpa [hdistInvariant h] using (hc (t + h.val)).le))
   have hI0 : ‖I0‖ ≤ 2 * δ := by
     rw [show I0 = ∫ h : integerAnnihilator R, P h.val - 0
-        ∂(annihilatorHaarMeasure R) by simp [I0]]
+        ∂(annihilatorHaarMeasure R) by simp only [sub_zero, I0]]
     simpa using MeasureTheory.norm_integral_le_of_norm_le_const
       (μ := annihilatorHaarMeasure R) (Eventually.of_forall fun h ↦ by
-        simpa [hdistZero h] using (hc h.val).le)
+        simpa only [hdistZero h, Complex.ofReal_zero, sub_zero] using (hc h.val).le)
   have hII : It = I0 := haverage
   have hnorm : ‖(annihilatorDistance R t : ℂ)‖ ≤ 4 * δ := by
     calc
@@ -2040,7 +2040,7 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ} (
           _ = ‖It - (annihilatorDistance R t : ℂ)‖ + ‖It‖ := by
             rw [norm_sub_rev]
       _ ≤ 2 * δ + 2 * δ := by
-        exact add_le_add hIt (by simpa [hII] using hI0)
+        exact add_le_add hIt (by simpa only [hII] using hI0)
       _ = 4 * δ := by ring
   simpa [annihilatorDistance_apply, Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg Metric.infDist_nonneg] using hnorm

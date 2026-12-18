@@ -380,8 +380,8 @@ theorem knasterBouquet_cardinal_eq_continuum {D : Type} [TopologicalSpace D] [No
     have hcont : Continuous (apexBump (D := D) (d0 / 2)) := continuous_apexBump hr0 hr1
     have hsub : Icc (0 : ℝ) 1 ⊆ apexBump (D := D) (d0 / 2) '' univ := by
       have himg := hconn.image _ hcont.continuousOn
-      refine himg.Icc_subset ⟨apex, mem_univ _, by simp [apexBump]⟩
-        ⟨base d, mem_univ _, by simp [apexBump]⟩
+      refine himg.Icc_subset ⟨apex, mem_univ _, by simp only [apexBump]⟩
+        ⟨base d, mem_univ _, by simp only [apexBump]⟩
     calc Cardinal.continuum
         = #(Icc (0 : ℝ) 1) := (Cardinal.mk_Icc_real zero_lt_one).symm
       _ ≤ #(apexBump (D := D) (d0 / 2) '' univ) := Cardinal.mk_le_mk_of_subset hsub
@@ -1254,7 +1254,7 @@ theorem hewittCondensedCorkscrew_not_hasCountableDispersionSet :
       (hUcount.image _).union hDcount
     have hcount_Space : Countable Space :=
       countable_univ_iff.mp (by
-        simpa [preimage_range] using (hcount_rhs.mono hsub).preimage hg_inj)
+        simpa only [preimage_range] using (hcount_rhs.mono hsub).preimage hg_inj)
     have hle : #Space ≤ ℵ₀ := Cardinal.mk_le_aleph0
     rw [HewittCondensedCorkscrew.cardinality] at hle
     exact Cardinal.aleph0_lt_aleph_one.not_ge hle
@@ -1278,7 +1278,7 @@ theorem hewittCondensedCorkscrew_not_hasCountableDispersionSet :
     have hUV : Disjoint U V := Set.disjoint_iff_inter_eq_empty.mpr (by simpa using hdisj)
     have hV_uncount : ¬V.Countable := hopen_uncount V hV (by simpa using hneV)
     have hbad_count : (Space.index '' D).Countable := hDcount.image Space.index
-    obtain ⟨u, huU⟩ := (by simpa using hneU : U.Nonempty)
+    obtain ⟨u, huU⟩ := (by simpa only [subset_univ, inf_of_le_right] using hneU)
     let f : V → OmegaOne := fun v ↦ pairs.symm (u.val, v.val.val)
     have hf_inj : Injective f := fun v₁ v₂ h ↦
       Subtype.ext (Subtype.ext (Prod.mk.inj (pairs.symm.injective h)).2)
@@ -1333,7 +1333,7 @@ theorem hewittCondensedCorkscrew_not_hasCountableDispersionSet :
         rw [this]; exact isOpen_empty
     have heq := TychonoffCorkscrew.ideal_values_eq (hg_cont.comp hc_cont)
     have hpos : g (c .pos) = 0 := by
-      have hcu : c .pos = u := Subtype.ext (by simp [c, i, f, copy])
+      have hcu : c .pos = u := Subtype.ext (by simp only [copy, Equiv.apply_symm_apply, i, f, c])
       rw [hcu]
       change (if u ∈ V then (1 : ℝ) else 0) = 0
       exact ite_eq_right_iff.mpr fun h ↦ (Set.disjoint_left.mp hUV huU h).elim
@@ -1479,7 +1479,7 @@ theorem tychonoffCubeOmegaOne_not_hasCountableDispersionSet :
         rw [this]; exact continuous_const
   have hg_sub : range g ⊆ Dᶜ := by
     rintro _ ⟨t, rfl⟩ hmem
-    exact hx₀ ⟨g t, hmem, by simp [g]⟩
+    exact hx₀ ⟨g t, hmem, by simp only [↓reduceIte, g]⟩
   have hconn : IsPreconnected (range g) := by
     simpa only [image_univ] using isPreconnected_univ.image g hg_cont.continuousOn
   have hsub := hDtd (range g) hg_sub hconn
@@ -1933,7 +1933,7 @@ private theorem connectedEberleinComb_isPathConnected_baseBox
       ⟨y.base, ⟨(t : ℝ) * (y.height : ℝ),
         mul_nonneg t.property.1 y.height.property.1,
         (mul_le_mul_of_nonneg_right t.property.2 y.height.property.1).trans
-          (by simpa using y.height.property.2)⟩⟩
+          (by simpa only [one_mul] using y.height.property.2)⟩⟩
     have hcont : Continuous γ := by
       rw [isEmbedding_emb.continuous_iff]
       refine continuous_pi fun o ↦ ?_
@@ -2378,9 +2378,9 @@ theorem ultrafilterCofinite_not_pseudocompactSpace : ¬PseudocompactSpace Ultraf
   obtain ⟨A, hAnot, hAinf⟩ : ∃ A : Set ℕ, A ∉ hyperfilter ℕ ∧ A.Infinite := by
     rcases hnot_both with hE | hO
     · exact ⟨E, hE, (Set.infinite_range_of_injective (f := fun k : ℕ ↦ 2 * k)
-        (fun a b h ↦ by dsimp at h; omega)).mono (by rintro _ ⟨k, rfl⟩; exact ⟨k, by ring⟩)⟩
+        (fun a b h ↦ by dsimp only at h; omega)).mono (by rintro _ ⟨k, rfl⟩; exact ⟨k, by ring⟩)⟩
     · exact ⟨O, hO, (Set.infinite_range_of_injective (f := fun k : ℕ ↦ 2 * k + 1)
-        (fun a b h ↦ by dsimp at h; omega)).mono (by rintro _ ⟨k, rfl⟩; exact ⟨k, rfl⟩)⟩
+        (fun a b h ↦ by dsimp only at h; omega)).mono (by rintro _ ⟨k, rfl⟩; exact ⟨k, rfl⟩)⟩
   have _ : Infinite A := hAinf.to_subtype
   let e : ℕ ↪ A := Infinite.natEmbedding A
   let f : UltrafilterCofinite → ℝ := fun x ↦
@@ -2535,12 +2535,12 @@ theorem hartModifiedCocountable_kcSpace : KCSpace HartModifiedCocountable := by
   refine ⟨fun K hK ↦ ?_⟩
   rw [← isOpen_compl_iff, isOpen_iff]
   intro _
-  refine ⟨by simpa using countable_of_isCompact hK, ?_⟩
+  refine ⟨by simpa only [compl_compl] using countable_of_isCompact hK, ?_⟩
   rw [preimage_compl, isOpen_compl_iff]
   have hclosed_right : IsClosed (range right) := by
     rw [← isOpen_compl_iff, isOpen_iff]
     intro _
-    exact ⟨by simpa using countable_range right, by
+    exact ⟨by simpa only [compl_compl] using countable_range right, by
       have : right ⁻¹' (range right)ᶜ = ∅ := by ext a; simp
       rw [this]; exact isOpen_empty⟩
   have hKright : IsCompact (K ∩ range right) := hK.inter_right hclosed_right
@@ -2654,7 +2654,7 @@ theorem hartModifiedCocountable_kcSquare : KCSquare HartModifiedCocountable := b
         have hcr : IsClosed (range right) := by
           rw [← isOpen_compl_iff, isOpen_iff]
           intro _
-          exact ⟨by simpa using countable_range right, by
+          exact ⟨by simpa only [compl_compl] using countable_range right, by
             have : right ⁻¹' (range right)ᶜ = ∅ := by ext z; simp
             rw [this]; exact isOpen_empty⟩
         exact hcr.prod hcr
@@ -2758,7 +2758,7 @@ theorem hartModifiedCocountable_not_countablyTightSpace :
   obtain ⟨B, hBsub, hBcount, hinfB⟩ := hCT.out (range left) (right OnePoint.infty) hcl
   have hBc_open : IsOpen Bᶜ := by
     rw [isOpen_iff]; intro _
-    refine ⟨by simpa using hBcount, ?_⟩
+    refine ⟨by simpa only [compl_compl] using hBcount, ?_⟩
     have : right ⁻¹' Bᶜ = (Set.univ : Set (OnePoint ℕ)) := eq_univ_of_forall fun a ha ↦ by
       obtain ⟨r, hr⟩ := hBsub ha; cases hr
     rw [this]; exact isOpen_univ
@@ -3756,8 +3756,8 @@ theorem gapGrid_limitPointCompact : ∀ s : Set GapGrid.X, s.Infinite → ∃ x,
   intro s hs
   obtain ⟨y, hy⟩ := hs.nonempty
   let x : GapGrid.X := ⟨y.i - 1, y.j⟩
-  have hxy : x ≤ y := ⟨by dsimp [x]; omega, Or.inl rfl⟩
-  have hne : y ≠ x := fun h ↦ by have := congrArg GapGrid.X.i h; dsimp [x] at this; omega
+  have hxy : x ≤ y := ⟨by dsimp only [x]; omega, Or.inl rfl⟩
+  have hne : y ≠ x := fun h ↦ by have := congrArg GapGrid.X.i h; dsimp only [x] at this; omega
   refine ⟨x, ?_⟩
   rw [accPt_iff_nhds]
   intro U hU
@@ -3822,19 +3822,19 @@ theorem gapGrid_coherentSpace : CoherentSpace GapGrid.X where
                 ⟨le_max_right _ _, Or.inl rfl⟩⟩, hxi, Or.inl h2.symm⟩
             · have ha2 : a.j + 2 ≤ x.j := hax.2.resolve_left (Ne.symm h1)
               have hb2 : b.j + 2 ≤ x.j := hbx.2.resolve_left (Ne.symm h2)
-              have hm0 : m₀ ≤ x.j := by dsimp [m₀]; omega
+              have hm0 : m₀ ≤ x.j := by dsimp only [m₀]; omega
               by_cases h3 : x.j = m₀ + 1
               · refine mem_iUnion₂.mpr ⟨⟨i₀, m₀ + 1⟩, ⟨by simp [cands],
-                  ⟨le_max_left _ _, Or.inr (by dsimp [m₀]; omega)⟩,
-                  ⟨le_max_right _ _, Or.inr (by dsimp [m₀]; omega)⟩⟩,
+                  ⟨le_max_left _ _, Or.inr (by dsimp only [m₀]; omega)⟩,
+                  ⟨le_max_right _ _, Or.inr (by dsimp only [m₀]; omega)⟩⟩,
                   hxi, Or.inl h3.symm⟩
               · refine mem_iUnion₂.mpr ⟨⟨i₀, m₀⟩, ⟨by simp [cands],
-                  ⟨le_max_left _ _, Or.inr (by dsimp [m₀]; omega)⟩,
-                  ⟨le_max_right _ _, Or.inr (by dsimp [m₀]; omega)⟩⟩,
+                  ⟨le_max_left _ _, Or.inr (by dsimp only [m₀]; omega)⟩,
+                  ⟨le_max_right _ _, Or.inr (by dsimp only [m₀]; omega)⟩⟩,
                   hxi, ?_⟩
                 by_cases h4 : m₀ = x.j
                 · exact Or.inl h4
-                · exact Or.inr (by dsimp [m₀]; omega)
+                · exact Or.inr (by dsimp only [m₀]; omega)
         · exact iUnion₂_subset fun c ⟨_, hca, hcb⟩ x hcx ↦
             ⟨mem_Ici.mpr ((mem_Ici.mp hca).trans (mem_Ici.mp hcx)),
               mem_Ici.mpr ((mem_Ici.mp hcb).trans (mem_Ici.mp hcx))⟩
@@ -3852,8 +3852,8 @@ intersection of their closures. -/
 theorem gapGrid_ultraconnectedSpace : UltraconnectedSpace GapGrid.X where
   closure_inter_closure_nonempty x y := by
     let z : GapGrid.X := ⟨min x.i y.i, min x.j y.j - 2⟩
-    have hzx : z ≤ x := ⟨min_le_left _ _, Or.inr (by dsimp [z]; omega)⟩
-    have hzy : z ≤ y := ⟨min_le_right _ _, Or.inr (by dsimp [z]; omega)⟩
+    have hzx : z ≤ x := ⟨min_le_left _ _, Or.inr (by dsimp only [z]; omega)⟩
+    have hzy : z ≤ y := ⟨min_le_right _ _, Or.inr (by dsimp only [z]; omega)⟩
     refine ⟨z, ?_, ?_⟩
     · rw [mem_closure_iff]
       intro U hU hzU
@@ -3904,16 +3904,16 @@ theorem gapGrid_not_biconnectedSpace : ¬BiconnectedSpace GapGrid.X := by
   have hAconn : IsPreconnected A := by
     intro U V hU hV _ ⟨x, hxA, hxU⟩ ⟨y, hyA, hyV⟩
     let z : GapGrid.X := ⟨max x.i y.i, max x.j y.j + 2⟩
-    have hxz : x ≤ z := ⟨le_max_left _ _, Or.inr (by dsimp [z]; omega)⟩
-    have hyz : y ≤ z := ⟨le_max_right _ _, Or.inr (by dsimp [z]; omega)⟩
+    have hxz : x ≤ z := ⟨le_max_left _ _, Or.inr (by dsimp only [z]; omega)⟩
+    have hyz : y ≤ z := ⟨le_max_right _ _, Or.inr (by dsimp only [z]; omega)⟩
     exact ⟨z, show (0 : ℤ) ≤ max x.i y.i from le_trans hxA (le_max_left _ _),
       (Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hU) hxz hxU,
       (Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hV) hyz hyV⟩
   have hBconn : IsPreconnected B := by
     intro U V hU hV _ ⟨x, hxB, hxU⟩ ⟨y, hyB, hyV⟩
     let z : GapGrid.X := ⟨max x.i y.i, max x.j y.j + 2⟩
-    have hxz : x ≤ z := ⟨le_max_left _ _, Or.inr (by dsimp [z]; omega)⟩
-    have hyz : y ≤ z := ⟨le_max_right _ _, Or.inr (by dsimp [z]; omega)⟩
+    have hxz : x ≤ z := ⟨le_max_left _ _, Or.inr (by dsimp only [z]; omega)⟩
+    have hyz : y ≤ z := ⟨le_max_right _ _, Or.inr (by dsimp only [z]; omega)⟩
     exact ⟨z, show max x.i y.i < 0 from max_lt hxB hyB,
       (Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hU) hxz hxU,
       (Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hV) hyz hyV⟩
@@ -3940,7 +3940,7 @@ theorem gapGrid_not_countablyMetacompactSpace : ¬CountablyMetacompactSpace GapG
       have hxi : x.i ≤ y.i := hxy.1
       exact le_trans (show -(n : ℤ) ≤ x.i from hx) hxi
   have hUuniv : ⋃₀ range U = Set.univ := eq_univ_of_forall fun x ↦
-    ⟨U x.i.natAbs, mem_range_self _, by dsimp [U]; omega⟩
+    ⟨U x.i.natAbs, mem_range_self _, by dsimp only [mem_ofPred_eq, U]; omega⟩
   obtain ⟨V, hVopen, hVuniv, hVpf, hVref⟩ := hcm.pointFinite_refinement (range U)
     (countable_range U) (by rintro _ ⟨n, rfl⟩; exact hUopen n) hUuniv
   have hpick (k : ℕ) : ∃ v : V, (⟨-(k : ℤ), 0⟩ : GapGrid.X) ∈ (v : Set GapGrid.X) := by
@@ -4163,7 +4163,7 @@ private theorem manyChainsTop_isClosed_singleton_pt0 (m : ℕ) :
     IsClosed ({pt m 0} : Set ManyChainsTop) := by
   rw [← isOpen_compl_iff]
   refine ⟨fun x hx y hxy hy ↦ ?_, fun _ n ↦ ⟨1, fun h ↦ by
-    have := Option.some.inj h; simp at this⟩⟩
+    have := Option.some.inj h; simp only [Prod.mk.injEq, one_ne_zero, and_false] at this⟩⟩
   subst hy
   rcases manyChainsTop_pt_or_top x with rfl | ⟨m', k', rfl⟩
   · exact False.elim hxy
@@ -4589,7 +4589,7 @@ private theorem codedCylinderSpace_root_meets {U V : Set CodedCylinderSpace.Poin
   let p : Paths := fun i ↦ if h : i < x.depth then x.bits ⟨i, h⟩ else false
   have hpx : p ∈ supp x := ⟨fun i ↦ by simp [p], Or.inr (Or.inl (by
     have h : x.depth ≤ pos x := Nat.left_le_pair _ _
-    simp [p, not_lt.mpr h]))⟩
+    simp only [not_lt.mpr h, ↓reduceDIte, p]))⟩
   have hpr : p ∈ supp root := ⟨fun i ↦ Fin.elim0 i, Or.inl rfl⟩
   obtain ⟨m, hm⟩ := deep_in_nhds hpr (hu.mem_nhds hr)
   obtain ⟨n, hn⟩ := deep_in_nhds hpx (hv.mem_nhds hx)
@@ -4607,7 +4607,7 @@ private theorem codedCylinderSpace_root_meets {U V : Set CodedCylinderSpace.Poin
   have hpos_ge : x.depth ≤ pos (word p d') :=
     (le_trans (le_max_right _ _) hd'_gt.le).trans (Nat.left_le_pair d' _)
   have hpy : p ∈ supp (word p d') :=
-    ⟨fun _ ↦ rfl, Or.inr (Or.inl (by simp [p, not_lt.mpr hpos_ge]))⟩
+    ⟨fun _ ↦ rfl, Or.inr (Or.inl (by simp only [not_lt.mpr hpos_ge, ↓reduceDIte, p]))⟩
   have hht : height (word p d') = q := by simp only [height, word, hlabel']
   refine ⟨word p d',
     hm _ (lt_of_le_of_lt ((le_max_left m n).trans (le_max_left _ _)) hd'_gt) hpy
@@ -4652,7 +4652,7 @@ theorem codedCylinderSpace_not_biconnectedSpace : ¬BiconnectedSpace CodedCylind
     have hht : height (word p0 d) = q := by simp [height, word, hlabel]
     refine ⟨word p0 d, ⟨fun h ↦ by
       have := congrArg CodedCylinderSpace.Point.depth h
-      simp [word, root] at this; omega, hp0_supp d⟩,
+      simp only [word, root] at this; omega, hp0_supp d⟩,
       hm _ (lt_of_le_of_lt (le_max_left m n) hd_gt) (hp0_supp d)
         (hht ▸ (sub_lt_self _ zero_lt_one).le.trans (min_le_left _ _)),
       hn _ (lt_of_le_of_lt (le_max_right m n) hd_gt) (hp0_supp d)
@@ -4668,7 +4668,7 @@ theorem codedCylinderSpace_not_biconnectedSpace : ¬BiconnectedSpace CodedCylind
         let p : Paths := fun i ↦ if h : i < z.depth then z.bits ⟨i, h⟩ else false
         have hpz : p ∈ supp z := ⟨fun i ↦ by simp [p], Or.inr (Or.inl (by
           have h : z.depth ≤ pos z := Nat.left_le_pair _ _
-          simp [p, not_lt.mpr h]))⟩
+          simp only [not_lt.mpr h, ↓reduceDIte, p]))⟩
         have hpne : p ≠ p0 := fun h ↦ hp0not (h ▸ hpz)
         have hdiff : ∃ i < z.depth, p i ≠ p0 i := by
           by_contra hall
@@ -4689,7 +4689,7 @@ theorem codedCylinderSpace_not_biconnectedSpace : ¬BiconnectedSpace CodedCylind
         have hpos_ge : z.depth ≤ pos (word p d) :=
           (le_trans (le_max_right _ _) hd_gt.le).trans (Nat.left_le_pair d _)
         have hpw : p ∈ supp (word p d) :=
-          ⟨fun _ ↦ rfl, Or.inr (Or.inl (by simp [p, not_lt.mpr hpos_ge]))⟩
+          ⟨fun _ ↦ rfl, Or.inr (Or.inl (by simp only [not_lt.mpr hpos_ge, ↓reduceDIte, p]))⟩
         have hht : height (word p d) = q := by simp only [height, word, hlabel]
         refine ⟨word p d, fun hA ↦ ?_,
           hm _ (lt_of_le_of_lt ((le_max_left m n).trans (le_max_left _ _)) hd_gt) hpw
@@ -4929,7 +4929,7 @@ theorem bellLadder_not_weaklyLocallyCompactSpace :
   classical
   let s_a : Finset D := s.filter (· ∈ domainAt a)
   exact ha a le_rfl s_a ((graph_positive s a s_a).mpr fun d hd ↦ by
-    simp [s_a, hd])
+    simp only [decide_not, Finset.mem_filter, hd, and_true, s_a])
 
 /-- `BellLadder.BoundedSpace` is not perfectly normal: the closed set of limit cuts over
 `graph ∅` is not a `G_δ` set. -/
@@ -5008,7 +5008,7 @@ theorem bellLadder_not_perfectlyNormalSpace : ¬PerfectlyNormalSpace BoundedSpac
               ((continuous_apply (Sum.inr (a, ∅) : Index)).comp continuous_subtypeVal)
           exact h1.inter h2
         have hmem : c a ∈ U := by
-          refine ⟨?_, by simp [c, cut]⟩
+          refine ⟨?_, by simp only [cut, lt_self_iff_false, ↓reduceIte, c]⟩
           simp only [c, cut, ite_eq_left hba]
           exact (graph_positive ∅ b ∅).mpr fun _ _ ↦ rfl
         refine mem_of_superset (hUopen.mem_nhds hmem) ?_

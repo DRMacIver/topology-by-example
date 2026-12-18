@@ -893,7 +893,7 @@ theorem not_countableChainCondition :
       rintro _ ⟨α₁, rfl⟩ _ ⟨α₂, rfl⟩ hne
       exact disjoint_singleton.2 fun heq ↦ hne (congrArg singleton heq))
   have huniv : (Set.univ : Set OmegaOne).Countable :=
-    countable_of_injective_of_countable_image hU_inj.injOn (by simpa using hcnt)
+    countable_of_injective_of_countable_image hU_inj.injOn (by simpa only [image_univ] using hcnt)
   exact not_countable_univ huniv
 
 /-- `βD(ω₁)` contains a copy of `βℕ`. -/
@@ -1049,8 +1049,8 @@ theorem induction {motive : Space L → Prop} (lower : ∀ x hx, motive (lower L
   obtain ⟨q, hq⟩ := p
   obtain ⟨⟨x, b⟩, rfl⟩ := toLex.surjective q
   cases b
-  · exact lower x (by simpa using ((mem_iff L).1 hq).1)
-  · exact upper x (by simpa using ((mem_iff L).1 hq).2)
+  · exact lower x (by simpa only [Bool.false_eq_true, or_false] using ((mem_iff L).1 hq).1)
+  · exact upper x (by simpa only [Bool.true_eq_false, or_false] using ((mem_iff L).1 hq).2)
 
 /-- The projection `(x, b) ↦ x` from the Suslin double arrow onto `Base L`. -/
 def proj (p : Space L) : Base L := (ofLex (p : Base L ×ₗ Bool)).1
@@ -1965,19 +1965,19 @@ private theorem exists_open_convex_tree_of_nowhere_separable {X : Type u} [Linea
     rcases mem_Icc_min_max_or (b := y) hz1 hz2 with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact hyC z h1 h2
     · rcases le_total y y' with hyy' | hy'y
-      · exact hJW (hJconn.out hyJ hy' ⟨by simpa [min_eq_left hyy'] using h1,
-          by simpa [max_eq_right hyy'] using h2⟩)
-      · exact hJW (hJconn.out hy' hyJ ⟨by simpa [min_eq_right hy'y] using h1,
-          by simpa [max_eq_left hy'y] using h2⟩)
+      · exact hJW (hJconn.out hyJ hy' ⟨by simpa only [min_eq_left hyy'] using h1,
+          by simpa only [max_eq_right hyy'] using h2⟩)
+      · exact hJW (hJconn.out hy' hyJ ⟨by simpa only [min_eq_right hy'y] using h1,
+          by simpa only [max_eq_left hy'y] using h2⟩)
   have htree : ∀ {β α : OmegaOne}, β < α → (C α ∩ C β).Nonempty → C α ⊆ C β := by
     rintro β α hlt ⟨w, hwα, hwβ⟩ y hyα z hz1 hz2
     rcases mem_Icc_min_max_or (b := w) hz1 hz2 with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact hwβ z h1 h2
     · rcases le_total w y with hwy | hyw
       · exact hW_anti hlt.le (hCW α ((hC_ordConn α).out hwα hyα
-          ⟨by simpa [min_eq_left hwy] using h1, by simpa [max_eq_right hwy] using h2⟩))
+          ⟨by simpa only [min_eq_left hwy] using h1, by simpa only [max_eq_right hwy] using h2⟩))
       · exact hW_anti hlt.le (hCW α ((hC_ordConn α).out hyα hwα
-          ⟨by simpa [min_eq_right hyw] using h1, by simpa [max_eq_left hyw] using h2⟩))
+          ⟨by simpa only [min_eq_right hyw] using h1, by simpa only [max_eq_left hyw] using h2⟩))
   exact ⟨p, C, hCo, hpC, hC_ordConn, fun hlt hmem ↦ hp_notW hlt (hCW _ hmem), htree⟩
 
 /-- **`MA(ℵ₁)` excludes Suslin lines and Suslin compacta**: under `MA(ℵ₁)`, every linearly

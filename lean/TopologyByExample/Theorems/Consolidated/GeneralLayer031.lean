@@ -160,7 +160,7 @@ def coc (p q : P) : K := Finsupp.bilinearCombination K K (kernel p) q.1
 
 @[simp] theorem kernel_zero : kernel 0 = 0 := by ext; simp [kernel]
 @[simp] theorem kernel_add (p q : P) : kernel (p + q) = kernel p + kernel q := by
-  ext; simp [kernel]; abel
+  ext; simp only [kernel, Prod.fst_add, map_add, Prod.snd_add, Pi.add_apply, Finsupp.coe_add]; abel
 
 @[simp] theorem coc_zero_left (p : P) : coc 0 p = 0 := by simp [coc]
 @[simp] theorem coc_zero_right (p : P) : coc p 0 = 0 := by simp [coc]
@@ -309,7 +309,7 @@ private theorem avoid {I : Type} (B : I → Set X) (s : Set I) (hs : s.Finite)
   induction s, hs using Set.Finite.induction_on generalizing F with
   | empty => simp only [mem_empty_iff_false, IsEmpty.forall_iff, implies_true, exists_const]
   | @insert i s hi hs ih =>
-    obtain ⟨a, ha⟩ := h i (by simp) F hF
+    obtain ⟨a, ha⟩ := h i (by simp only [mem_insert_iff, true_or]) F hF
     obtain ⟨x, hx⟩ := ih (fun j hj => h j (mem_insert_of_mem _ hj))
       (F ∪ ({a} + F)) (hF.union ((finite_singleton a).add hF))
     by_cases hx' : x ∈ F + B i
@@ -318,7 +318,7 @@ private theorem avoid {I : Type} (B : I → Set X) (s : Set I) (hs : s.Finite)
       · exact ha x hx'
       · rintro ⟨u, hu, v, hv, he⟩
         exact hx j hj ⟨a + u, Or.inr ⟨a, rfl, u, hu, rfl⟩, v, hv,
-          by dsimp at he ⊢; rw [add_assoc, he]; abel⟩
+          by dsimp only at he ⊢; rw [add_assoc, he]; abel⟩
     · refine ⟨x, ?_⟩
       rintro j (rfl|hj)
       · exact hx'
@@ -446,14 +446,14 @@ private lemma box_escape (W : ℕ → Set X) (H : ℕ → AddSubgroup X)
   · intro n m hm hnm
     have ho : ¬ (∀ y : X, (1 : ℤ) • y ∈ H j₀) := by
       intro ha
-      exact hn (top_unique fun y _ => by simpa using ha y)
+      exact hn (top_unique fun y _ => by simpa only [one_smul] using ha y)
     have he := hx m j₀ hm 1 (by simpa using one_le_pow₀ (n := m) (by decide : (1 : ℤ) ≤ 2))
       ho (fun i => if n = i then -1 else 0) (by
         intro i
         split
         · simpa only [Int.reduceNeg, abs_neg,
             abs_one] using one_le_pow₀ (n := i) (by decide : (1 : ℤ) ≤ 2)
-        · simp)
+        · simp only [abs_zero, Nat.ofNat_nonneg, pow_nonneg])
     simpa only [sub_eq_neg_add, Int.reduceNeg, ite_smul, neg_smul, one_smul, zero_smul,
         Finset.sum_ite_eq, Finset.mem_range, hnm, ↓reduceIte] using he
   · intro j m f hf
@@ -575,7 +575,7 @@ private def basic (x : ℕ → X) (r : ℕ) (U : Set X) (V : Set (B X)) :=
     · change b (y + y') ∈ V
       rw [map_add]
       exact hc _ hb _ hb'
-    · dsimp
+    · dsimp only
       abel
   · rintro _ ⟨r, U, V, hU, hV, rfl⟩
     have hc (Y : Type) [AddCommGroup Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y] :
@@ -1244,7 +1244,7 @@ instance : T35Space JSSSpace where
 
 instance : Nonempty JSSSpace :=
   ⟨fun k => Classical.choose (JSSFactor.exists_strict_upper_bound (∅ : Set (JSSFactor k))
-    (by simpa using aleph0_pos.trans_le (aleph0_le_aleph _)))⟩
+    (by simpa only [mk_eq_zero] using aleph0_pos.trans_le (aleph0_le_aleph _)))⟩
 
 /-- The Juhász–Soukup–Szentmiklóssy space has no point-countable `π`-base. -/
 theorem not_hasPointCountablePiBase :
@@ -1544,7 +1544,7 @@ theorem exists_isSplit [T2Space G] [Countable G] (hG : ∀ g : G, g * g = 1 → 
   obtain ⟨B, hB, hxB, hBP⟩ := isTopologicalBasis_isClopen.exists_subset_of_mem_open hx hP
   let U := B ∩ t ⁻¹' B
   have hU : IsClopen U := hB.inter (hB.preimage t.continuous)
-  have htU : ∀ y ∈ U, t y ∈ U := fun y hy => ⟨hy.2, by simpa [htt] using hy.1⟩
+  have htU : ∀ y ∈ U, t y ∈ U := fun y hy => ⟨hy.2, by simpa only [mem_preimage, htt] using hy.1⟩
   obtain ⟨D, hD, hDO, hDiff⟩ := exists_half hC hsep t htt (hU.isOpen.sdiff isClosed_singleton)
     (fun y hy => ⟨htU y hy.1, fun h => hy.2 (by
       rw [mem_singleton_iff] at h ⊢
@@ -1868,7 +1868,7 @@ theorem fixedPoint_of_noFpfExt {X : Type*} [PartialOrder X] (code : X → ℕ)
       obtain ⟨y, rfl⟩ := hpt m hm
       rw [hF, hF, ← hle]
       exact hf ((hle x y).mpr hnm))
-    es [] hchk (fun _ h => h) (by simp)
+    es [] hchk (fun _ h => h) (by simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true])
   obtain ⟨x, rfl⟩ := hpt n hn
   rw [hF] at hfix
   exact ⟨x, Subtype.ext (hcode hfix)⟩

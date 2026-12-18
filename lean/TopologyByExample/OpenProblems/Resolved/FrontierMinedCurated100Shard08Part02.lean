@@ -343,7 +343,7 @@ private theorem simplyConnected_X : @SimplyConnectedSpace X instTopX := by
         toFun := fun t ↦ defRetract (t, none)
         continuous_toFun := continuous_defRetract.comp (continuous_id.prodMk continuous_const)
         source' := by simp only [defRetract, ↓reduceIte]
-        target' := by simp [defRetract] }⟩
+        target' := by simp only [defRetract, one_ne_zero, ↓reduceIte] }⟩
   have hpc : PathConnectedSpace X :=
     ⟨⟨some x₀⟩, fun y z ↦ (hjoin y).symm.trans (hjoin z)⟩
   have hloop : ∀ γ : Path (some x₀) (some x₀), γ.Homotopic (Path.refl (some x₀)) := fun γ ↦ by
@@ -636,7 +636,7 @@ def line : ℚ × Bool → Set grid
 /-- The rational grid is not a Baire space. -/
 theorem notBaireSpace : ¬ BaireSpace grid := by
   intro hB
-  have hne : Nonempty grid := ⟨⟨(0, 0), Or.inl ⟨0, by simp⟩⟩⟩
+  have hne : Nonempty grid := ⟨⟨(0, 0), Or.inl ⟨0, by simp only [Rat.cast_zero]⟩⟩⟩
   have hclosed : ∀ i, IsClosed (line i) := by
     rintro ⟨q, _ | _⟩
     · exact isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const
@@ -658,14 +658,14 @@ theorem notBaireSpace : ¬ BaireSpace grid := by
   obtain ⟨q, _ | _⟩ := i
   · obtain ⟨s, hs⟩ := hrat y.val.1
     have hz : ((s : ℝ), y.val.2 + ε / 2) ∈ ball y.val ε :=
-      memBall.2 ⟨hs, by simpa using habs⟩
+      memBall.2 ⟨hs, by simpa only [add_sub_cancel_left] using habs⟩
     have := hsub (show (⟨_, Or.inl ⟨s, rfl⟩⟩ : grid) ∈ Subtype.val ⁻¹' ball y.val ε from hz)
     have hyq : y.val.2 = q := hsub (mem_ball_self hε)
     change y.val.2 + ε / 2 = q at this
     linarith
   · obtain ⟨s, hs⟩ := hrat y.val.2
     have hz : (y.val.1 + ε / 2, (s : ℝ)) ∈ ball y.val ε :=
-      memBall.2 ⟨by simpa using habs, hs⟩
+      memBall.2 ⟨by simpa only [add_sub_cancel_left] using habs, hs⟩
     have := hsub (show (⟨_, Or.inr ⟨s, rfl⟩⟩ : grid) ∈ Subtype.val ⁻¹' ball y.val ε from hz)
     have hyq : y.val.1 = q := hsub (mem_ball_self hε)
     change y.val.1 + ε / 2 = q at this
@@ -878,7 +878,7 @@ theorem curated100Frontier11038 :
     have := congrFun (congrArg Subtype.val h) (a, 0)
     simp only [inj, update_eq_self, update_self, reduceCtorEq, a, b] at this
   obtain ⟨f, hf, hfa, hfb⟩ := hcr.completely_regular (inj a a) {inj a b} isClosed_singleton
-    (by simpa using hne)
+    (by simpa only [mem_singleton_iff, ne_eq] using hne)
   have := TychonoffCorkscrew.ideal_values_eq (hf.comp (continuous_inj a))
   simp only [comp_apply] at this
   have hb : f (inj a b) = 1 := hfb rfl
@@ -1298,8 +1298,8 @@ private theorem subPath_trans_homotopic {a b : X} (γ : Path a b) (s₀ s₁ s�
       have h21 : (s₂ : ℝ) ≤ 1 := s₂.property.2
       have hp0_0 : 0 ≤ p0 := by dsimp [p0]; split_ifs <;> nlinarith
       have hp0_1 : p0 ≤ 1 := by dsimp [p0]; split_ifs <;> nlinarith
-      have hp1_0 : 0 ≤ p1 := by dsimp [p1]; nlinarith
-      have hp1_1 : p1 ≤ 1 := by dsimp [p1]; nlinarith
+      have hp1_0 : 0 ≤ p1 := by dsimp only [p1]; nlinarith
+      have hp1_1 : p1 ≤ 1 := by dsimp only [p1]; nlinarith
       constructor <;> nlinarith⟩
   have hcont : Continuous reparam := by
     refine Continuous.subtype_mk ?_ _
@@ -1331,11 +1331,11 @@ private theorem subPath_trans_homotopic {a b : X} (γ : Path a b) (s₀ s₁ s�
     rcases ht with rfl | rfl
     · change γ (reparam (r, 0)) = ((subPath γ s₀ s₁).trans (subPath γ s₁ s₂)) 0
       rw [Path.source]
-      dsimp [reparam, subPath]
+      dsimp only [one_div, Icc.coe_zero, inv_nonneg, Nat.ofNat_nonneg, reparam]
       exact congrArg γ (Subtype.ext (by simp; ring))
     · change γ (reparam (r, 1)) = ((subPath γ s₀ s₁).trans (subPath γ s₁ s₂)) 1
       rw [Path.target]
-      dsimp [reparam, subPath]
+      dsimp only [one_div, Icc.coe_one, reparam]
       exact congrArg γ (Subtype.ext (by
         change (1 - (r : ℝ)) * (if (1 : ℝ) ≤ 1 / 2 then _ else _) + _ = _
         split_ifs
@@ -1419,7 +1419,7 @@ private theorem simplyConnected_X : SimplyConnectedSpace X := by
                 have h10 := (pt (k + 1) hk).property.1; have h11 := (pt (k + 1) hk).property.2
                 constructor <;> nlinarith⟩ : unitInterval) ∈ Metric.ball (pt k hk') δ := by
             rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-            dsimp [pt]
+            dsimp only [pt]
             have hNposR : (0 : ℝ) < N := Nat.cast_pos.2 hNpos
             have hdiff : ((1 - (t : ℝ)) * ((k : ℝ) / N) + (t : ℝ) * (((k + 1 : ℕ) : ℝ) / N)) -
                 (k : ℝ) / N = (t : ℝ) / N := by
@@ -1440,7 +1440,7 @@ private theorem simplyConnected_X : SimplyConnectedSpace X := by
             refine loop_homotopic_refl_of_subset (U := V0) loopSeg fun t ↦ ?_
             have h0 : γ (pt k hk') ∈ V0 := by simpa [seg, subPath] using hi 0
             have h1 : γ (pt (k + 1) hk) ∈ V0 := by simpa [seg, subPath] using hi 1
-            dsimp [loopSeg]
+            dsimp only [loopSeg]
             rw [Path.trans_apply]
             split_ifs
             · exact canonPath_mem_V0 h0 _
@@ -1492,7 +1492,7 @@ private theorem simplyConnected_X : SimplyConnectedSpace X := by
       · dsimp only [subPath, Icc.coe_zero, Path.cast, Path.coe_mk', ContinuousMap.coe_mk]
         have h1 : (pt N le_rfl : ℝ) = 1 := by simp only [ne_eq, Nat.cast_ne_zero.2 hNpos.ne',
             not_false_eq_true, div_self, pt]
-        exact congrArg γ (Subtype.ext (by simp [h1]))
+        exact congrArg γ (Subtype.ext (by simp only [mul_zero, h1, mul_one, zero_add]))
       · change canonPath (γ (pt N le_rfl)) _ = Path.refl x0 _
         rw [hγN]; rfl
     rw [hEq] at hNind
@@ -2009,7 +2009,7 @@ private def rel (p q : X) : Prop :=
   p.1 ≤ q.1 ∧ ∃ k : ℤ, (q.2 - p.2) * (2 : ℚ) ^ q.1 = (k : ℚ)
 
 private theorem rel_refl (p : X) : rel p p :=
-  ⟨le_rfl, 0, by simp⟩
+  ⟨le_rfl, 0, by simp only [sub_self, zero_mul, Int.cast_zero]⟩
 
 private theorem rel_trans {p q r : X} (hpq : rel p q) (hqr : rel q r) : rel p r := by
   refine ⟨hpq.1.trans hqr.1, ?_⟩
@@ -2243,7 +2243,7 @@ theorem starConvex_S : StarConvex ℝ 0 S := by
   simp only [smul_zero, zero_add]
   rcases hp with h | ⟨q, hq⟩
   · exact Or.inl (by simpa using mul_nonpos_of_nonneg_of_nonpos hb h)
-  · exact Or.inr ⟨q, by simp [hq]; ring⟩
+  · exact Or.inr ⟨q, by simp only [Prod.smul_fst, hq, smul_eq_mul, Prod.smul_snd]; ring⟩
 
 /-- `S` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace S
@@ -2633,8 +2633,8 @@ private theorem homogeneousSpace_X : @HomogeneousSpace X instTopX := by
   refine ⟨
     { toFun := fun f ↦ f + c
       invFun := fun f ↦ f - c
-      left_inv := fun f ↦ by ext i; dsimp; ring
-      right_inv := fun f ↦ by ext i; dsimp; ring
+      left_inv := fun f ↦ by ext i; dsimp only [Pi.sub_apply, Pi.add_apply]; ring
+      right_inv := fun f ↦ by ext i; dsimp only [Pi.add_apply, Pi.sub_apply]; ring
       continuous_toFun := continuous_def.2 fun U hU f g hf hle ↦
         hU hf (fun i ↦ Int.add_le_add_right (hle i) (c i))
       continuous_invFun := continuous_def.2 fun U hU f g hf hle ↦
@@ -2902,16 +2902,16 @@ private theorem not_injectivelyPathConnected_tail {Y : Type*} [TopologicalSpace 
   have ht0 : p t0 ∈ V := h0_mem
   have ht1 : p t1 ∈ V := hball (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-    dsimp [t1]; rw [sub_zero, abs_of_pos (by linarith)]; linarith)
+    dsimp only [Icc.coe_zero, t1]; rw [sub_zero, abs_of_pos (by linarith)]; linarith)
   have ht2 : p t2 ∈ V := hball (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-    dsimp [t2]; rw [sub_zero, abs_of_pos hδpos]; exact hδltε)
+    dsimp only [Icc.coe_zero, t2]; rw [sub_zero, abs_of_pos hδpos]; exact hδltε)
   have h01 : t0 ≠ t1 := fun h ↦ by
-    have := congrArg Subtype.val h; dsimp [t0, t1] at this; linarith
+    have := congrArg Subtype.val h; dsimp only [Icc.coe_zero, t0, t1] at this; linarith
   have h02 : t0 ≠ t2 := fun h ↦ by
-    have := congrArg Subtype.val h; dsimp [t0, t2] at this; linarith
+    have := congrArg Subtype.val h; dsimp only [Icc.coe_zero, t0, t2] at this; linarith
   have h12 : t1 ≠ t2 := fun h ↦ by
-    have := congrArg Subtype.val h; dsimp [t1, t2] at this; linarith
+    have := congrArg Subtype.val h; dsimp only [t1, t2] at this; linarith
   rcases ht0 with h0 | h0 <;> rcases ht1 with h1 | h1 <;> rcases ht2 with h2 | h2
   · exact h01 (hp_inj (h0.trans h1.symm))
   · exact h01 (hp_inj (h0.trans h1.symm))
@@ -3379,7 +3379,7 @@ private theorem p_le_cofinite : (p : Filter ℕ) ≤ cofinite := Ultrafilter.of_
 
 private local instance instTopX : TopologicalSpace X where
   IsOpen U := Sum.inr ⁻¹' U = ∅ ∨ ((Sum.inr ⁻¹' U)ᶜ.Countable ∧ Sum.inl ⁻¹' U ∈ p)
-  isOpen_univ := Or.inr ⟨by simp, univ_mem⟩
+  isOpen_univ := Or.inr ⟨by simp only [preimage_univ, compl_univ, countable_empty], univ_mem⟩
   isOpen_inter U V hU hV := by
     rcases hU with hU | ⟨hUc, hUp⟩
     · left; rw [preimage_inter, hU, empty_inter]
@@ -4215,7 +4215,7 @@ theorem of_cofinite_notMem_range_pure :
     Ultrafilter.of (cofinite : Filter ℕ) ∉ range (pure : ℕ → Ultrafilter ℕ) := by
   rintro ⟨n, hn⟩
   have h1 : ({n}ᶜ : Set ℕ) ∈ Ultrafilter.of (cofinite : Filter ℕ) :=
-    Ultrafilter.of_le _ (mem_cofinite.mpr (by simp))
+    Ultrafilter.of_le _ (mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
   rw [← hn] at h1
   exact (Ultrafilter.mem_pure.mp h1) rfl
 

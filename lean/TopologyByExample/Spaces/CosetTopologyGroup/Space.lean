@@ -125,7 +125,7 @@ theorem joint_swap {f g : (ℕ → A) →+ A}
     Function.Surjective (fun v : ℕ → A => (g v, f v)) := by
   rintro ⟨x, y⟩
   obtain ⟨v, hv⟩ := h (y, x)
-  exact ⟨v, by simpa [Prod.ext_iff, and_comm] using hv⟩
+  exact ⟨v, by simpa only [Prod.ext_iff, and_comm] using hv⟩
 
 theorem joint_inl_inr (i k : ℕ) :
     Function.Surjective (fun v : ℕ → A => (L.ell (.inl i) v, L.ell (.inr k) v)) := by
@@ -490,7 +490,7 @@ theorem exists_basic_of_isTauClosed {s : Set (ι → A)} (hs : S.IsTauClosed s) 
   obtain ⟨F, N, ⟨B, hB, rfl⟩, hN, rfl⟩ := hs
   rcases B.eq_empty_or_nonempty with hB0 | ⟨b, hb⟩
   · subst hB0
-    exact absurd (by simp) hne
+    exact absurd (by simp only [sInter_empty, subset_univ, sup_of_le_left]) hne
   · exact ⟨b, N, hB b hb, hN, union_subset_union_left _ (sInter_subset_of_mem hb)⟩
 
 theorem t1 [Infinite ι] [Nontrivial A] : T1Space (Tau S) := by
@@ -815,9 +815,9 @@ theorem sub_of_isTriple {X Y Z : ℕ ⊕ ℕ} (hXY : X ≠ Y) (hXZ : X ≠ Z) (h
     intro W hW
     rw [hs] at hW
     simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using hW
-  have hX := hmem X (by simp)
-  have hY := hmem Y (by simp)
-  have hZ := hmem Z (by simp)
+  have hX := hmem X (by simp only [mem_insert_iff, mem_singleton_iff, true_or])
+  have hY := hmem Y (by simp only [mem_insert_iff, mem_singleton_iff, true_or, or_true])
+  have hZ := hmem Z (by simp only [mem_insert_iff, mem_singleton_iff, or_true])
   have hk : ∀ v : ℕ → A, L.ell (.inr k) v = v i + L.lab k (v j) := by
     intro v; simp only [ell_inr, he]
   rcases hX with rfl | rfl | rfl <;> rcases hY with rfl | rfl | rfl <;>
@@ -939,7 +939,7 @@ theorem coset_infinite [Infinite A] [Nontrivial Gen] (X : Gen) (c : ι → A) :
   convert Set.infinite_univ (α := A)
   refine eq_univ_of_forall fun a => ?_
   obtain ⟨v, hv, hw⟩ := S.exists_ell_eq hY.symm (-S.ell X c) a
-  exact ⟨v, by simp [mem_coset, map_add, hv], hw⟩
+  exact ⟨v, by simp only [mem_coset, map_add, hv, neg_add_cancel], hw⟩
 
 omit [DiscreteTopology A] in
 theorem coset_eq_preimage (X : Gen) (c : ι → A) :
@@ -958,7 +958,7 @@ theorem isClosed_coset_tau (X : Gen) (c : ι → A) : IsClosed (X := Tau S) (S.c
     ⟨S.coset X c, ∅, ⟨{S.coset X c}, ?_, (sInter_singleton _).symm⟩, isNowhereDense_empty,
       (union_empty _).symm⟩
   simp only [mem_singleton_iff, forall_eq]
-  exact ⟨{(X, c)}, by simp⟩
+  exact ⟨{(X, c)}, by simp only [Finset.mem_singleton, iUnion_iUnion_eq_left]⟩
 
 /-- A τ-closed set avoiding a point lies in a basic ρ-closed set avoiding it, up to a nowhere
 dense set. -/
@@ -1100,7 +1100,7 @@ theorem subset_coset_or_singleton {B : Set (ι → A)} (hB : IsClosed (X := Tau 
         · exact Or.inr ⟨hv, hvy⟩)
     rcases this with h | h
     · exact Subset.antisymm h (singleton_subset_iff.mpr hy)
-    · exact absurd (h hy).2 (by simp)
+    · exact absurd (h hy).2 (by simp only [mem_singleton_iff, not_true_eq_false, not_false_eq_true])
   · left
     obtain ⟨p, -, rfl⟩ := Finset.mem_image.mp hz
     exact ⟨p.1, p.2, hBz⟩
@@ -1162,7 +1162,7 @@ theorem IsMaxIrr.image {B : Set (Tau S)} (hB : S.IsMaxIrr B) (f : Tau S ≃ₜ T
       (hi'.image _ f.symm.continuous.continuousOn) (hsymm ▸ hpre B' hne')
       (hsymm ▸ image_subset_iff.mp hsub')
     intro y hy
-    exact ⟨f.symm y, this ⟨y, hy, rfl⟩, by simp⟩
+    exact ⟨f.symm y, this ⟨y, hy, rfl⟩, by simp only [Homeomorph.apply_symm_apply]⟩
 
 omit [DiscreteTopology A] in
 theorem mem_coset_iff_of_mem {Y : Gen} {d p q : ι → A} (hq : q ∈ S.coset Y d) :
@@ -1537,7 +1537,7 @@ theorem coords (hb : ∀ a : A, a + a = 0) (f : (ℕ → A) → (ℕ → A))
     · have := (hE (.inl i) (Pi.single i b) (Pi.single i a)).2 (by simpa [hg] using hab)
       simpa only [ell_inl, Pi.single_eq_same] using this
     · obtain ⟨v, hv⟩ := hf.2 (Pi.single i y)
-      exact ⟨v i, by rw [← hcoord, hv]; simp⟩
+      exact ⟨v i, by rw [← hcoord, hv]; simp only [Pi.single_eq_same]⟩
   -- the edge relation
   have hK : ∀ k a b a' b', a + L.lab k b = a' + L.lab k b' →
       g (L.edge k).1 a + L.lab k (g (L.edge k).2 b) =
@@ -1556,13 +1556,13 @@ theorem coords (hb : ∀ a : A, a + a = 0) (f : (ℕ → A) → (ℕ → A))
     simpa only [ell_inr, hcoord, hu1, hu2] using this
   have hlab : ∀ k x, L.lab k (g (L.edge k).2 x) = g (L.edge k).1 (L.lab k x) := by
     intro k x
-    have := hK k (L.lab k x) 0 0 x (by simp)
+    have := hK k (L.lab k x) 0 0 x (by simp only [map_zero, add_zero, zero_add])
     simpa only [hg0, zero_add, map_zero, add_zero] using this.symm
   -- additivity at the first endpoint of every edge
   have hadd1 : ∀ k a b, g (L.edge k).1 (a + b) = g (L.edge k).1 a + g (L.edge k).1 b := by
     intro k a b
     obtain ⟨y, rfl⟩ := (L.lab k).surjective b
-    have := hK k (a + L.lab k y) 0 a y (by simp)
+    have := hK k (a + L.lab k y) 0 a y (by simp only [map_zero, add_zero])
     rw [hg0, map_zero, add_zero, hlab] at this
     exact this
   have hadd : ∀ i a b, g i (a + b) = g i a + g i b := by

@@ -715,7 +715,7 @@ theorem first_of_group_pi [h : AdmitsTopologicalGroupStructure X] [CountablePiCh
     have hf : Continuous (fun p : X × X ↦ x * (p.1⁻¹ * p.2)) :=
       continuous_const.mul (continuous_fst.inv.mul continuous_snd)
     have hm := hf.continuousAt (x := ((1 : X), 1)) |>.preimage_mem_nhds
-      (t := U) (by simpa using hu)
+      (t := U) (by simpa only [inv_one, mul_one] using hu)
     obtain ⟨P, hp, Q, hq, hpq⟩ := mem_nhds_prod_iff.mp hm
     obtain ⟨R, hr, hro, hr1⟩ := mem_nhds_iff.mp (inter_mem hp hq)
     obtain ⟨V, hv, hs⟩ := hb R hro hr1
@@ -725,7 +725,7 @@ theorem first_of_group_pi [h : AdmitsTopologicalGroupStructure X] [CountablePiCh
   · rintro ⟨V, -, hs⟩
     have hop : IsOpen (W V) :=
       ((isOpenMap_mul_left x).comp (isOpenMap_mul_left (a V)⁻¹)) _ (ho _ V.property).1
-    exact mem_of_superset (hop.mem_nhds ⟨a V, ha V, by simp⟩) hs
+    exact mem_of_superset (hop.mem_nhds ⟨a V, ha V, by simp only [inv_mul_cancel, mul_one]⟩) hs
 
 end TopologyByExample
 
@@ -1842,16 +1842,16 @@ private theorem star_arc {s : Set X} {x : X} (hs : StarConvex ℝ x s) (hx : x �
   let S : Set X := {x, a.val, b.val}
   let E := Submodule.span ℝ S
   have : FiniteDimensional ℝ E := FiniteDimensional.span_of_finite ℝ
-    (show S.Finite from by simp [S])
+    (show S.Finite from by simp only [finite_insert, finite_singleton, S])
   let e := (Module.finBasis ℝ E).equivFun.symm
   let f := E.subtype.comp e.toLinearMap
   have hf : Continuous f := f.continuous_of_finiteDimensional
   have hi : Function.Injective f := Subtype.val_injective.comp e.injective
   have lift (z : X) (hz : z ∈ S) : ∃ w, f w = z :=
     ⟨e.symm ⟨z, Submodule.subset_span hz⟩, congrArg Subtype.val (e.apply_symm_apply _)⟩
-  obtain ⟨u, hu⟩ := lift x (by simp [S])
-  obtain ⟨v, hv⟩ := lift a (by simp [S])
-  obtain ⟨w, hw⟩ := lift b (by simp [S])
+  obtain ⟨u, hu⟩ := lift x (by simp only [mem_insert_iff, mem_singleton_iff, true_or, S])
+  obtain ⟨v, hv⟩ := lift a (by simp only [mem_insert_iff, mem_singleton_iff, true_or, or_true, S])
+  obtain ⟨w, hw⟩ := lift b (by simp only [mem_insert_iff, mem_singleton_iff, or_true, S])
   let T := f ⁻¹' s
   have ht : StarConvex ℝ u T := StarConvex.linear_preimage f (by rwa [hu])
   have : PathConnectedSpace T := isPathConnected_iff_pathConnectedSpace.mp
@@ -1969,8 +1969,8 @@ private theorem joined_of_weak (h : WeakContractible X) (x y : X) : Joined x y :
   let v : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
   have hv : ‖v‖ = 1 := by simp only [EuclideanSpace.single, Fin.isValue, PiLp.norm_single,
       norm_one, v]
-  let a : S := ⟨v, by simpa [S, Metric.mem_sphere] using hv⟩
-  let b : S := ⟨-v, by simpa [S, Metric.mem_sphere] using hv⟩
+  let a : S := ⟨v, by simpa only [mem_sphere_iff_norm, sub_zero, S] using hv⟩
+  let b : S := ⟨-v, by simpa only [mem_sphere_iff_norm, sub_zero, norm_neg, S] using hv⟩
   have hfin : S.Finite := by
     apply (Set.toFinite ({v, -v} : Set (EuclideanSpace ℝ (Fin 1)))).subset
     intro z hz
@@ -2129,7 +2129,7 @@ private theorem extend [FiniteDimensional ℝ E] {n : ℕ} (hn : Module.finrank 
   have eq := DFunLike.congr_fun (hq.lift_comp g hg) (1, x)
   have hx : q (1, x) = ⟨x.val, sphere_subset_closedBall x.property⟩ := by
     apply Subtype.ext
-    simp [q]
+    simp only [coe_mk, Icc.coe_one, one_smul, q]
   rw [comp_apply, hx] at eq
   simpa [g, dir_inv] using eq
 

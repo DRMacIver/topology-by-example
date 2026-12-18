@@ -377,7 +377,7 @@ theorem not_countableDenseHomogeneousSpace_pi [Countable ι] [∀ i, Finite (Z i
     · simp only [hi, ite_true]
       exact mem_of_mem_nhds (ht i)
     · by_contra hiI
-      exact hi (by simp [hiI])
+      exact hi (by simp only [hiI, ↓reduceIte])
   obtain ⟨m, hm⟩ := exists_forall_closed (Z := Z)
   obtain ⟨M, hM⟩ := exists_infinite_specializes_ne h
   obtain ⟨e, he⟩ := hC.out (D m) (D M) (hcount m) (hdense m) (hcount M) (hdense M)
@@ -442,8 +442,8 @@ theorem not_biconnectedSpace_pi [∀ i, Nonempty (Z i)] {j k : ι} (hjk : j ≠ 
       exact hAB
     · simp only [pt, update_of_ne hik, update_of_ne hij]
       rfl
-  have h1 : ∀ v v', pt A v ≠ pt B v' := fun v v' h ↦ hne (by simpa [hj] using congrFun h j)
-  have h2 : ∀ u u', pt u C ≠ pt u' D := fun u u' h ↦ hCD (by simpa [hk] using congrFun h k)
+  have h1 : ∀ v v', pt A v ≠ pt B v' := fun v v' h ↦ hne (by simpa only [hj] using congrFun h j)
+  have h2 : ∀ u u', pt u C ≠ pt u' D := fun u u' h ↦ hCD (by simpa only [hk] using congrFun h k)
   refine not_biconnected_of_specialization_pairs (hspec C) (hspec D) ?_
   simp only [List.nodup_cons, List.mem_cons, h1, h2, List.not_mem_nil, or_self, not_false_eq_true,
       List.nodup_nil, and_self]
@@ -817,7 +817,7 @@ theorem exists_path_pi_gadgets [Countable ι] [∀ i, PathConnectedSpace (Z i)] 
       split_ifs <;> first | rfl | (exfalso; linarith)
     by_cases hS : i ∈ S
     · simp only [g, hi, hi', hS, dite_eq_right, not_false_eq_true, ite_true]
-      exact (p i).extend_of_one_le (by simp; norm_num)
+      exact (p i).extend_of_one_le (by simp only [Icc.coe_one, mul_one]; norm_num)
     · simp only [hi, ↓reduceDIte, hi', hS, ↓reduceIte, Path.target, g]
   refine ⟨⟨⟨fun t i ↦ g i t, continuous_pi hg⟩, funext h0, funext h1⟩, ?_, ?_, ?_, ?_⟩
   · -- the ends
@@ -956,7 +956,7 @@ theorem exists_isEmbedding_path_pi [Countable ι] [∀ i, PathConnectedSpace (Z 
       have hs2' : γ s k ⤳ x k := mem_nhdsKer_singleton.1 hs2
       have hlt : (s : ℝ) < 2 / 3 := by
         by_contra! h
-        rw [hS1 k (by simp [S]) s h] at hs2'
+        rw [hS1 k (by simp only [mem_insert_iff, mem_singleton_iff, or_true, S]) s h] at hs2'
         exact hk hs2'
       have hsε : (s : ℝ) < min ε (1 / 3) := by
         by_contra! h
@@ -979,7 +979,7 @@ theorem exists_isEmbedding_path_pi [Countable ι] [∀ i, PathConnectedSpace (Z 
       have hs2' : γ s j ⤳ y j := mem_nhdsKer_singleton.1 hs2
       have hgt : 1 / 3 < (s : ℝ) := by
         by_contra! h
-        rw [hS0 j (by simp [S]) s h] at hs2'
+        rw [hS0 j (by simp only [mem_insert_iff, mem_singleton_iff, true_or, S]) s h] at hs2'
         exact hj hs2'
       have hsε : 1 - min ε (1 / 3) < (s : ℝ) := by
         by_contra! h
@@ -1428,7 +1428,7 @@ theorem isOpen_singleton_site (n : ℤ) : IsOpen {site n} := by
   have ho : IsOpen ({mkCoe ⊥ (0 : ℕ)} : Set DeletedTychonoffPlank) := by
     simpa only [image_singleton] using DeletedTychonoffPlank.isOpenEmbedding_mkCoe_zero.isOpenMap _
       (SuccOrder.isOpen_singleton_bot (α := OmegaOne))
-  rw [show {site n} = gluing.chart n '' {mkCoe ⊥ (0 : ℕ)} from by simp [site]]
+  rw [show {site n} = gluing.chart n '' {mkCoe ⊥ (0 : ℕ)} from by simp only [site, image_singleton]]
   exact gluing.isOpen_chart_image ho (disjoint_left.mpr fun _ h ↦ h ▸ OnePoint.coe_ne_infty 0)
     (disjoint_left.mpr fun _ h ↦ h ▸ OnePoint.coe_ne_infty ⊥) n
 
@@ -1469,8 +1469,8 @@ private noncomputable def tails : Tails := Classical.choice (by
   let A (b : Bool) := (if b then R else L) \ {site 0}
   have hm (b : Bool) : tip b ∈ A b := by
     cases b
-    · exact ⟨hL, by simp [site_eq, tip]⟩
-    · exact ⟨hR, by simp [site_eq, tip]⟩
+    · exact ⟨hL, by simp only [site_eq, tip, mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩
+    · exact ⟨hR, by simp only [site_eq, tip, mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩
   have hu {b c : Bool} {t : TychonoffCorkscrew.Space} (hb : t ∈ A b) (hc : t ∈ A c) : b = c := by
     cases b <;> cases c <;> first | rfl | exact (disjoint_left.mp hd hb.1 hc.1).elim |
       exact (disjoint_left.mp hd hc.1 hb.1).elim

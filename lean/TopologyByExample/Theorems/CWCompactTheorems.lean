@@ -93,7 +93,7 @@ theorem continuous_prod_of_cellAttach {W : Type*} {Y : Type u} {Z : Type*}
         have hv : ca.φ ⟨v.val, Metric.ball_subset_closedBall v.property⟩ = y := by
           rw [← ca.eBall_eq v]
           exact congrArg Subtype.val (ca.eBall.apply_symm_apply ⟨y, hyA⟩)
-        exact ⟨(w, ⟨v.val, Metric.ball_subset_closedBall v.property⟩), by simpa [hv] using hfy,
+        exact ⟨(w, ⟨v.val, Metric.ball_subset_closedBall v.property⟩), by simpa only [hv] using hfy,
           Prod.ext rfl hv⟩
     · rintro (⟨⟨w', a⟩, hfa, hEq'⟩ | ⟨⟨w', v⟩, hfv, hEq'⟩)
       · rcases Prod.mk.inj hEq' with ⟨rfl, rfl⟩; exact hfa
@@ -263,7 +263,7 @@ def puncturedBallHomotopyEquivSphere (k : ℕ) :
       map_one_left := fun v ↦ by
         apply Subtype.ext; apply Subtype.ext
         change scale (1, v) • v.val.val = v.val.val
-        simp [scale] }
+        simp only [one_div, ne_eq, Icc.coe_one, sub_self, zero_mul, zero_add, one_smul, scale] }
   exact
     { toFun := toFun
       invFun := invFun
@@ -799,7 +799,7 @@ def CellAttach.puncturedHomotopyEquiv {Y : Type u} [TopologicalSpace Y] [T2Space
         simp only [unitInterval.symm_zero, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
             Subtype.coe_eta, invFun, toFun]
       map_one_left := fun u ↦ by
-        simpa using h0 u }⟩
+        simpa only [unitInterval.symm_one, ContinuousMap.id_apply] using h0 u }⟩
     right_inv := by
       have hcomp : toFun.comp invFun = ContinuousMap.id A := by
         ext a
@@ -1305,7 +1305,7 @@ theorem singularHomology_zero_torsionFree {X : Type u} [TopologicalSpace X]
   have hΦ_range : LinearMap.range (concreteBoundary ℤ X 0) ≤ LinearMap.ker Φ := by
     rintro _ ⟨c, rfl⟩
     rw [LinearMap.mem_ker]
-    refine Finsupp.induction_linear c (by simp) (fun a b ha hb ↦ by
+    refine Finsupp.induction_linear c (by simp only [Nat.reduceAdd, map_zero]) (fun a b ha hb ↦ by
       rw [map_add, map_add, ha, hb, add_zero]) fun s r ↦ ?_
     rw [concreteBoundary_zero_single, map_sub]
     have h0 : Φ (Finsupp.single (constSimplex 0 (s (.single 1))) r) =
@@ -1716,7 +1716,7 @@ private theorem goodU_of_isUVFactored {Y : Type u} [TopologicalSpace Y] {U V : S
               ∃ h : v₁ = u₂, p₂.trans q₁ = h ▸ Path.Homotopic.Quotient.refl v₁ := by
             rcases hp₂ with ⟨rfl, rfl⟩ | hp₂V
             · rcases hq₁ with ⟨rfl, rfl⟩ | hq₁V
-              · exact Or.inr ⟨rfl, by simp⟩
+              · exact Or.inr ⟨rfl, by simp only [Path.Homotopic.Quotient.trans_refl]⟩
               · exact Or.inl (GoodU.ofV _ hv₁ hu₂ (by simpa using hq₁V))
             · exact Or.inl (GoodU.ofV _ hv₁ hu₂ (optV_trans_inV hp₂V hq₁))
           rcases hmid with hmidG | ⟨rfl, hmidR⟩
@@ -1887,7 +1887,7 @@ private theorem isUVFactored_of_openCover {Y : Type u} [TopologicalSpace Y] {U V
       intro hj
       have h0 : pt 0 hj = 0 := Subtype.ext (by simp [pt])
       have hconst : ∀ t : unitInterval, pathSubinterval γ 0 (pt 0 hj) t = γ 0 := fun t ↦
-        congrArg γ (Subtype.ext (by simp [h0]))
+        congrArg γ (Subtype.ext (by simp only [Icc.coe_zero, mul_zero, h0, add_zero]))
       have hmem : γ 0 ∈ U ∨ γ 0 ∈ V := by
         have : γ 0 ∈ U ∪ V := by rw [hUV]; trivial
         exact this

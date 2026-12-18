@@ -285,7 +285,7 @@ private theorem isPreconnected_circle_sdiff_singleton (p : Circle) :
       have hk_pos : (0 : ℝ) < (k : ℝ) := by nlinarith [Real.pi_pos]
       have hk_lt : (k : ℝ) < 1 := by nlinarith [Real.pi_pos]
       have hk1 : (0 : ℤ) < k := Int.cast_pos.1 hk_pos
-      have hk2 : k < (1 : ℤ) := Int.cast_lt.1 (by simpa using hk_lt)
+      have hk2 : k < (1 : ℤ) := Int.cast_lt.1 (by simpa only [Int.cast_one] using hk_lt)
       omega
     · rintro ⟨_, hne⟩
       obtain ⟨φ, rfl⟩ := Circle.exp_surjective z
@@ -1290,11 +1290,11 @@ theorem compactUncountableStar_hereditarilyParacompact :
       simp only [mem_iUnion, mem_sUnion, mem_univ, iff_true]
       by_cases hs0 : s ∈ u₀
       · obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec ⟨u₀, mem_insert _ _⟩
-        exact ⟨n, u₀, by simp [V, congrArg Subtype.val hn], hs0⟩
+        exact ⟨n, u₀, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hs0⟩
       · obtain ⟨u, huUsub, hsu⟩ := mem_sUnion.1 (hUsub_cov' (hrem_sub hs0))
         obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec
           ⟨u, mem_insert_of_mem _ huUsub⟩
-        exact ⟨n, u, by simp [V, congrArg Subtype.val hn], hsu⟩
+        exact ⟨n, u, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hsu⟩
     · intro n s
       refine ⟨Set.univ, Filter.univ_mem, ?_⟩
       exact ((Set.finite_singleton
@@ -1714,11 +1714,11 @@ private theorem uncountablePetalBouquet_subspace_paracompact_of_mem_infty
     simp only [mem_iUnion, mem_sUnion, mem_univ, iff_true]
     by_cases hs0 : s ∈ u₀
     · obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec ⟨u₀, mem_insert _ _⟩
-      exact ⟨n, u₀, by simp [V, congrArg Subtype.val hn], hs0⟩
+      exact ⟨n, u₀, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hs0⟩
     · obtain ⟨u, huUsub, hsu⟩ := mem_sUnion.1 (hUsub_cov' (hrem_sub hs0))
       obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec
         ⟨u, mem_insert_of_mem _ huUsub⟩
-      exact ⟨n, u, by simp [V, congrArg Subtype.val hn], hsu⟩
+      exact ⟨n, u, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hsu⟩
   · intro n s
     refine ⟨Set.univ, Filter.univ_mem, ?_⟩
     exact ((Set.finite_singleton

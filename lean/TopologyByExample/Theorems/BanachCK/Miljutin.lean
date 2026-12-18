@@ -401,7 +401,7 @@ variable {W}
 def onePointCompose (p : C(W, ℝ) × C₀(ℕ, C(W, ℝ))) : C(OnePoint ℕ × W, ℝ) :=
   ContinuousMap.uncurry (OnePoint.continuousMapMkDiscrete (fun n : ℕ => p.1 + p.2 n) p.1 (by
     have h := (tendsto_const_nhds (x := p.1)).add (C0.tendsto_cofinite p.2)
-    simpa using h))
+    simpa only [add_zero] using h))
 
 @[simp] theorem onePointCompose_infty (p : C(W, ℝ) × C₀(ℕ, C(W, ℝ))) (w : W) :
     onePointCompose p (∞, w) = p.1 w := rfl
@@ -1135,7 +1135,7 @@ def stageOp (n : ℕ) : C(ℕ → Fin 3, ℝ) →L[ℝ] C(ℕ → unitInterval, 
       refine (ContinuousMap.norm_le _ (norm_nonneg _)).2 fun t => ?_
       rw [Real.norm_eq_abs]
       exact abs_sum_stage_mul_le n _ (G := f) fun a _ => by
-        simpa using f.norm_coe_le_norm (extend a))
+        simpa only [Real.norm_eq_abs] using f.norm_coe_le_norm (extend a))
 
 theorem stageOp_apply (n : ℕ) (f : C(ℕ → Fin 3, ℝ)) (t : ℕ → unitInterval) :
     stageOp n f t = ∑ a : Fin n → Fin 3, stage n (extend a) (fun i => (t i : ℝ)) * f (extend a) :=
@@ -1368,9 +1368,9 @@ def avgOp : C(ℕ → Fin 3, ℝ) →L[ℝ] C(ℕ → unitInterval, ℝ) :=
   LinearMap.mkContinuous
     { toFun := avgFun
       map_add' := fun f g => tendsto_nhds_unique (tendsto_stageOp (f + g))
-        (by simpa using (tendsto_stageOp f).add (tendsto_stageOp g))
+        (by simpa only [map_add] using (tendsto_stageOp f).add (tendsto_stageOp g))
       map_smul' := fun c f => tendsto_nhds_unique (tendsto_stageOp (c • f))
-        (by simpa using (tendsto_stageOp f).const_smul c) } 1
+        (by simpa only [map_smul, RingHom.id_apply] using (tendsto_stageOp f).const_smul c) } 1
     (fun f => by rw [one_mul]; exact norm_avgFun_le f)
 
 theorem avgOp_apply (f : C(ℕ → Fin 3, ℝ)) : avgOp f = avgFun f := rfl

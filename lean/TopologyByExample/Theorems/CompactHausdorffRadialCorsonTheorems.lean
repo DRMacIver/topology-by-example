@@ -118,7 +118,7 @@ theorem corsonCompact_weightAtMostContinuum_cardAtMostContinuum {X : Type u} [To
           fun n γ r h ↦ ?_⟩
         · obtain ⟨k, hk⟩ := hs ⟨γ, hγ⟩
           have hval : (s k).val = γ := congrArg Subtype.val hk
-          exact ⟨ULift.up k, by simp [hval]⟩
+          exact ⟨ULift.up k, by simp only [hval]⟩
         · simp only [Option.some.injEq, Prod.mk.injEq] at h
           rcases h with ⟨h1, h2⟩
           subst h1
@@ -240,7 +240,7 @@ theorem t2_radial_separable_cardAtMostContinuum {X : Type u} [TopologicalSpace X
         let := hSlin
         have hSmem : ∀ s : S, ∃ n : ℕ, s.val ∈ ({(enum n).val} : Set X) := fun s ↦ by
           obtain ⟨n, hn⟩ := henum ⟨s.val, hSD s.property⟩
-          exact ⟨n, by simp [congrArg Subtype.val hn]⟩
+          exact ⟨n, by simp only [congrArg Subtype.val hn, mem_singleton_iff]⟩
         have hxnot : ∀ n : ℕ, x ∉ closure ({(enum n).val} : Set X) := fun n hx ↦ by
           rw [closure_singleton, mem_singleton_iff] at hx
           exact hxD (hx ▸ (enum n).property)
@@ -1368,12 +1368,12 @@ theorem corsonCompact_linearlyOrderable_metrizable {X : Type u} [TopologicalSpac
             by_contra hnot
             rcases not_or.1 hnot with ⟨h1, h2⟩
             rw [mem_ofPred_eq, not_not] at h1 h2
-            exact hi (by simp [eGF, h1, h2])
+            exact hi (by simp only [h1, mul_zero, h2, add_zero, eGF])
           | inr q =>
             right
             by_contra hne
             have hpq : p ≠ q := fun h ↦ hne (mem_singleton_iff.2 (congrArg Sum.inr h.symm))
-            exact hi (by simp [eGF, hpq])
+            exact hi (by simp only [hpq, ↓reduceIte, eGF])
         exact ((((hsupp p.val.1).union (hsupp p.val.2)).image Sum.inl).union
           (countable_singleton _)).mono hsub
     have hCorsonGF : CorsonCompactSpace (GapFilled X) :=
@@ -1791,7 +1791,7 @@ theorem dyadic_not_weightAtMostContinuum_containsBetaNat {X : Type u} [Topologic
     have hAne : A.Nonempty := by
       by_contra h
       rw [not_nonempty_iff_eq_empty.1 h] at hAgt
-      exact hAgt (by simp)
+      exact hAgt (by simp only [mk_eq_zero, zero_le])
     let α₀ : Stage (𝔠 : Cardinal.{u}) := wellFounded_lt.min A hAne
     have hα₀A : α₀ ∈ A := wellFounded_lt.min_mem A hAne
     let A' : Set (Stage (𝔠 : Cardinal.{u})) := A \ {α₀}
@@ -1902,7 +1902,7 @@ theorem dyadic_not_weightAtMostContinuum_containsBetaNat {X : Type u} [Topologic
         rcases Bool.eq_false_or_eq_true (t₂ b) with h2 | h2
       · exact hne (h1.trans h2.symm)
       · have hm₁ : f (φ t₁) ∈ f '' {z | ∀ i ∈ F b.val, z i = u b.val i} :=
-          ⟨φ t₁, fun i hi ↦ by simpa [h1] using hφ_agree t₁ b i hi, rfl⟩
+          ⟨φ t₁, fun i hi ↦ by simpa only [h1, ↓reduceIte] using hφ_agree t₁ b i hi, rfl⟩
         have hm₂ : f (φ t₂) ∈ f '' {z | ∀ i ∈ F b.val, z i = v b.val i} :=
           ⟨φ t₂, fun i hi ↦ by simpa [h2] using hφ_agree t₂ b i hi, rfl⟩
         rw [hEq] at hm₁
@@ -1910,7 +1910,7 @@ theorem dyadic_not_weightAtMostContinuum_containsBetaNat {X : Type u} [Topologic
       · have hm₁ : f (φ t₁) ∈ f '' {z | ∀ i ∈ F b.val, z i = v b.val i} :=
           ⟨φ t₁, fun i hi ↦ by simpa [h1] using hφ_agree t₁ b i hi, rfl⟩
         have hm₂ : f (φ t₂) ∈ f '' {z | ∀ i ∈ F b.val, z i = u b.val i} :=
-          ⟨φ t₂, fun i hi ↦ by simpa [h2] using hφ_agree t₂ b i hi, rfl⟩
+          ⟨φ t₂, fun i hi ↦ by simpa only [h2, ↓reduceIte] using hφ_agree t₂ b i hi, rfl⟩
         rw [hEq] at hm₁
         exact (disjoint_left.1 hdisj) hm₂ hm₁
       · exact hne (h1.trans h2.symm)
@@ -2162,8 +2162,8 @@ private theorem exists_strictMono_nat_of_infinite {α : Type u} [LinearOrder α]
       have hle : st.val i ≤ a := st.property.2.1 i a ha_mem.1 fun j _ ↦ hne j
       exact lt_of_le_of_ne hle (hne i)
     ⟨Fin.snoc st.val a,
-      ⟨fun i ↦ Fin.lastCases (by simpa [Fin.snoc_last] using ha_mem.1)
-          (fun j ↦ by simpa [Fin.snoc_castSucc] using st.property.1 j) i,
+      ⟨fun i ↦ Fin.lastCases (by simpa only [ne_eq, Fin.snoc_last] using ha_mem.1)
+          (fun j ↦ by simpa only [ne_eq, Fin.snoc_castSucc] using st.property.1 j) i,
         fun i b hb ↦ by
           refine Fin.lastCases (fun hprev ↦ ?_) (fun j hprev ↦ ?_) i
           · simp only [Fin.snoc_last]
@@ -2211,7 +2211,7 @@ private theorem exists_strictMono_nat_of_infinite {α : Type u} [LinearOrder α]
   have h2 : (build (n + 2)).val ⟨n + 1, by omega⟩ = f (n + 1) := hf_prefix (by omega)
   rw [← h1, ← h2]
   exact (build (n + 2)).property.2.2 (show (⟨n, by omega⟩ : Fin (n + 2)) < ⟨n + 1, by omega⟩ by
-    simp [Fin.lt_def])
+    simp only [Fin.lt_def, lt_add_iff_pos_right, lt_one_iff])
 
 /-- Countable base case of Alster's refinement lemma: a countable family of clopen sets has a
 pairwise disjoint (hence point-finite) clopen refinement with the same union. -/
@@ -2731,7 +2731,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
         by_contra hnot
         rcases not_or.1 hnot with ⟨h1, h2⟩
         rw [mem_ofPred_eq, not_not] at h1 h2
-        exact hγ (by simp [g, h1, h2])
+        exact hγ (by simp only [h1, h2, sub_self, g])
     -- For each `(γ, n)`, build a clopen Eberlein compact `W (γ, n) ⊆ {y : K | g y γ ≠ 0}`
     -- covering `{y : K | 1 / (n + 1) ≤ |g y γ|}`.
     have hWex : ∀ p : Γ × ℕ, ∃ W : Set K, IsClopen W ∧ EberleinCompactSpace W ∧
@@ -3107,8 +3107,8 @@ private theorem compact_t2_countablyTight_exists_countable_piBase
           constructor
           · intro h
             refine ⟨fun β hβ ↦ ?_, fun γ hγ ↦ ?_⟩
-            · simpa using h _ (Or.inl ⟨⟨β, hβ⟩, rfl⟩)
-            · simpa using h _ (Or.inr ⟨⟨γ, hγ⟩, rfl⟩)
+            · simpa only [Bool.false_eq_true, ↓reduceIte] using h _ (Or.inl ⟨⟨β, hβ⟩, rfl⟩)
+            · simpa only [↓reduceIte] using h _ (Or.inr ⟨⟨γ, hγ⟩, rfl⟩)
           · rintro ⟨h1, h2⟩ q (⟨⟨β, hβ⟩, rfl⟩ | ⟨⟨γ, hγ⟩, rfl⟩)
             · simpa only [Bool.false_eq_true, ↓reduceIte] using h1 β hβ
             · simpa only [↓reduceIte] using h2 γ hγ
@@ -3409,7 +3409,7 @@ private theorem regular_ccc_countablePiBase_exists_dense [RegularSpace X]
         exact ⟨ULift.up k, by rwa [congrArg Subtype.val hk]⟩
     · have h𝒞e : 𝒞 = ∅ := not_nonempty_iff_eq_empty.1 h𝒞ne
       subst h𝒞e
-      exact ⟨fun _ ↦ none, by simp⟩
+      exact ⟨fun _ ↦ none, by simp only [iUnion_empty, sUnion_empty]⟩
   obtain ⟨f, hfEq⟩ := hf_ex
   have hnot_univ : closure (⋃₀ 𝒞) ≠ Set.univ := by
     intro huniv
@@ -3521,7 +3521,7 @@ private theorem regular_ccc_countablePiBase_weightAtMostContinuum [RegularSpace 
           exact ⟨ULift.up k, by rwa [congrArg Subtype.val hk]⟩
       · have h𝒞e : 𝒞 = ∅ := not_nonempty_iff_eq_empty.1 h𝒞ne
         subst h𝒞e
-        exact ⟨fun _ ↦ none, by simp⟩
+        exact ⟨fun _ ↦ none, by simp only [iUnion_empty, sUnion_empty]⟩
     obtain ⟨f, hfEq⟩ := hf_ex
     refine ⟨regOpen f, ⟨f, rfl⟩, ?_, ?_⟩
     · change x ∈ interior (closure _)

@@ -91,7 +91,7 @@ theorem isTopologicalBasis :
     · rwa [Set.pi_inter_distrib]
     · rw [Set.pi_inter_distrib]
   · refine Set.eq_univ_of_forall fun x =>
-      ⟨Set.pi univ fun _ => univ, ⟨_, fun _ => isOpen_univ, rfl⟩, by simp⟩
+      ⟨Set.pi univ fun _ => univ, ⟨_, fun _ => isOpen_univ, rfl⟩, by simp only [pi_univ, mem_univ]⟩
 
 /-- Neighbourhoods in the box topology: every neighbourhood of `x` contains a box of open sets
 containing `x`. -/
@@ -822,7 +822,7 @@ def cone (j : ℤ) (m : ℕ) : Set ℤ := {x | j ≤ x ∧ (2 : ℤ) ^ m ∣ x -
 instance : TopologicalSpace ConeInt :=
   TopologicalSpace.generateFrom (range fun p : ℤ × ℕ ↦ cone p.1 p.2)
 
-theorem mem_cone_self (j : ℤ) (m : ℕ) : j ∈ cone j m := ⟨le_rfl, by simp⟩
+theorem mem_cone_self (j : ℤ) (m : ℕ) : j ∈ cone j m := ⟨le_rfl, by simp only [sub_self, dvd_zero]⟩
 
 theorem isOpen_cone (j : ℤ) (m : ℕ) : IsOpen (X := ConeInt) (cone j m) :=
   TopologicalSpace.isOpen_generateFrom_of_mem ⟨(j, m), rfl⟩
@@ -1753,12 +1753,12 @@ theorem exists_pinned_hit (T : Set (X × ℝ)) (hT : Dense T) (f : C(X, ℝ))
   classical
   by_cases hp : ∃ p ∈ F, p.1 ∈ U
   · obtain ⟨p, hpF, hpU⟩ := hp
-    exact ⟨f, p, hFT p hpF, hpU, hF p hpF, by simpa using hε, hF⟩
+    exact ⟨f, p, hFT p hpF, hpU, hF p hpF, by simpa only [dist_self] using hε, hF⟩
   · let V : Set (X × ℝ) := {p | p.1 ∈ U ∧ dist p.2 (f p.1) < ε}
     have hVo : IsOpen V := (hU.preimage continuous_fst).inter
       (isOpen_lt (continuous_snd.dist (f.continuous.comp continuous_fst)) continuous_const)
     obtain ⟨x, hx⟩ := hUne
-    have hVne : V.Nonempty := ⟨(x, f x), hx, by simpa using hε⟩
+    have hVne : V.Nonempty := ⟨(x, f x), hx, by simpa only [dist_self] using hε⟩
     obtain ⟨p, hpV, hpT⟩ := hT.inter_open_nonempty V hVo hVne
     have hnew : ∀ q ∈ F, q.1 ≠ p.1 := by
       intro q hq he
@@ -1787,7 +1787,7 @@ theorem exists_pinned_avoid (f : C(X, ℝ)) (F : Finset (X × ℝ))
   classical
   by_cases hx : ∃ p ∈ F, p.1 = q.1
   · obtain ⟨p, hp, hpx⟩ := hx
-    refine ⟨f, by simpa using hε, ?_, hF⟩
+    refine ⟨f, by simpa only [dist_self] using hε, ?_, hF⟩
     intro he
     have hpy : p.2 = q.2 := (hF p hp).symm.trans (hpx ▸ he)
     exact hq ((Prod.ext hpx hpy) ▸ hp)

@@ -530,11 +530,11 @@ private theorem prefix_append_singleton_of_strict {w₁ w₂ : List Bool} (hpre 
     (hne : w₁ ≠ w₂) : w₁ ++ [false] <+: w₂ ∨ w₁ ++ [true] <+: w₂ := by
   obtain ⟨r, rfl⟩ := hpre
   cases r with
-  | nil => exact False.elim (hne (by simp))
+  | nil => exact False.elim (hne (by simp only [List.append_nil]))
   | cons b t =>
     cases b
-    · left; exact ⟨t, by simp⟩
-    · right; exact ⟨t, by simp⟩
+    · left; exact ⟨t, by simp only [List.append_assoc, List.cons_append, List.nil_append]⟩
+    · right; exact ⟨t, by simp only [List.append_assoc, List.cons_append, List.nil_append]⟩
 
 /-- Every strict extension of `t` extends either `leftChild t` or `rightChild t`. -/
 private theorem lt_imp_left_or_right_le {t u : T} (h : t < u) :
@@ -1005,7 +1005,7 @@ private theorem exists_lub_of_upperBound_max {x : Space} {u₀ : T}
         · exact hcu β (htS.symm ▸ hβ)
       have hle := le_extendSet t β hβA (fun a ha ↦ hβgt a (hts ha)) hpref
       have hw_eq : extendSet t.val.1 t.property.1 t.property.2 β hβA = w :=
-        Subtype.ext (Prod.ext (by simp [extendSet, w, htS]) rfl)
+        Subtype.ext (Prod.ext (by simp only [extendSet, htS, w]) rfl)
       rw [hw_eq] at hle
       exact lt_of_le_of_ne hle fun hEq ↦ hβ.1.2 (by
         have : β ∈ t.val.1 := (congrArg (fun z : T ↦ z.val.1) hEq).symm ▸ mem_insert _ _
@@ -1023,7 +1023,7 @@ private theorem exists_lub_of_upperBound_max {x : Space} {u₀ : T}
           · exact hcu β (ht₀S.symm ▸ hβ)
         have hle := le_extendSet t₀ β hβA (fun a ha ↦ hβgt a (ht₀S ▸ ha)) hpref0
         have hw_eq : extendSet t₀.val.1 t₀.property.1 t₀.property.2 β hβA = w :=
-          Subtype.ext (Prod.ext (by simp [extendSet, w, ht₀S]) rfl)
+          Subtype.ext (Prod.ext (by simp only [extendSet, ht₀S, w]) rfl)
         rw [hw_eq] at hle
         exact lt_of_le_of_ne hle fun hEq ↦ hβ.1.2 (by
           have : β ∈ t₀.val.1 := (congrArg (fun z : T ↦ z.val.1) hEq).symm ▸ mem_insert _ _
@@ -2190,14 +2190,14 @@ private theorem slice_path_comparable {W : Set Space} {L₁ : Set T} {tOf : L₁
         let g : Fin ((b - a) + 1) → L₁ := fun j ↦ f ⟨a + j.val, by omega⟩
         have hg := ih (b - a) hlen g fun j ↦ by
           have hj1 : g j.castSucc = f (⟨a + j.val, by omega⟩ : Fin (m + 2)).castSucc :=
-            congrArg f (Fin.ext (by dsimp))
+            congrArg f (Fin.ext (by dsimp only [Fin.val_castSucc, Fin.castSucc_mk]))
           have hj2 : g j.succ = f (⟨a + j.val, by omega⟩ : Fin (m + 2)).succ :=
-            congrArg f (Fin.ext (by dsimp; omega))
+            congrArg f (Fin.ext (by dsimp only [Fin.val_succ, Fin.succ_mk]; omega))
           rw [hj1, hj2]
           exact hf ⟨a + j.val, by omega⟩
         have h0 : g 0 = f ⟨a, by omega⟩ := congrArg f (Fin.ext (Nat.add_zero a))
         have hlast : g (Fin.last (b - a)) = f ⟨b, by omega⟩ :=
-          congrArg f (Fin.ext (by dsimp; omega))
+          congrArg f (Fin.ext (by dsimp only [Fin.val_last]; omega))
         rwa [h0, hlast] at hg
       have hmid_lt : ∀ (i : ℕ) (hi1 : 0 < i) (hi2 : i < m + 2),
           (f ⟨i, by omega⟩).val < (f 0).val ∧
@@ -2268,9 +2268,9 @@ private theorem disjointify_slices {W : Set Space} {L₁ : Set T} {tL : L₁ →
     · simpa only [Fin.rev_last] using h0
     · have hi := hf ⟨n - 1 - i.val, by omega⟩
       have h1 : (⟨n - 1 - i.val, by omega⟩ : Fin n).castSucc = i.succ.rev := by
-        apply Fin.ext; dsimp [Fin.rev]; omega
+        apply Fin.ext; dsimp only [Fin.castSucc_mk, Fin.rev, Fin.val_succ]; omega
       have h2 : (⟨n - 1 - i.val, by omega⟩ : Fin n).succ = i.castSucc.rev := by
-        apply Fin.ext; dsimp [Fin.rev]; omega
+        apply Fin.ext; dsimp only [Fin.succ_mk, Fin.rev, Fin.val_castSucc]; omega
       rw [h1, h2] at hi
       obtain ⟨D, hD1, hD2⟩ := hi
       exact ⟨D, hD2, hD1⟩
@@ -2280,14 +2280,14 @@ private theorem disjointify_slices {W : Set Space} {L₁ : Set T} {tL : L₁ →
       if hi : i.val ≤ n then f ⟨i.val, by omega⟩ else g ⟨i.val - n, by omega⟩
     refine ⟨n + m, h, ?_, ?_, fun i ↦ ?_⟩
     · simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod, zero_le, ↓reduceDIte, Fin.zero_eta, hf0, h]
-    · dsimp [h]
+    · dsimp only [Fin.val_last, add_le_iff_nonpos_right, nonpos_iff_eq_zero, h]
       split_ifs with hi
       · have hm0 : m = 0 := by omega
         subst hm0
         have hlast : (⟨n + 0, by omega⟩ : Fin (n + 1)) = Fin.last n := Fin.ext (Nat.add_zero n)
         rw [hlast, hfn, ← hg0]
         exact hgm
-      · convert hgm using 2; apply Fin.ext; dsimp; omega
+      · convert hgm using 2; apply Fin.ext; dsimp only [Fin.val_last]; omega
     · dsimp only [h]
       by_cases h1 : i.val < n
       · have hle1 : i.val ≤ n := h1.le
@@ -2303,7 +2303,7 @@ private theorem disjointify_slices {W : Set Space} {L₁ : Set T} {tL : L₁ →
             rw [this, hfn, hg0]
           have hmpos : 0 < m := by omega
           have hg1 : (⟨i.val + 1 - n, by omega⟩ : Fin (m + 1)) = (⟨0, hmpos⟩ : Fin m).succ := by
-            apply Fin.ext; dsimp; omega
+            apply Fin.ext; dsimp only [Fin.succ_mk, Nat.reduceAdd]; omega
           rw [hfn', hg1]
           exact hge ⟨0, hmpos⟩
         · have hle1 : ¬(i.val ≤ n) := by omega
@@ -2312,7 +2312,7 @@ private theorem disjointify_slices {W : Set Space} {L₁ : Set T} {tL : L₁ →
           have h1' : (⟨i.val - n, by omega⟩ : Fin (m + 1)) =
               (⟨i.val - n, by omega⟩ : Fin m).castSucc := rfl
           have h2' : (⟨i.val + 1 - n, by omega⟩ : Fin (m + 1)) =
-              (⟨i.val - n, by omega⟩ : Fin m).succ := Fin.ext (by dsimp; omega)
+              (⟨i.val - n, by omega⟩ : Fin m).succ := Fin.ext (by dsimp only [Fin.succ_mk]; omega)
           rw [h1', h2']
           exact hge ⟨i.val - n, by omega⟩
   let compSet : L₁ → Set L₁ := fun w₀ ↦ { w : L₁ | Conn w₀ w }

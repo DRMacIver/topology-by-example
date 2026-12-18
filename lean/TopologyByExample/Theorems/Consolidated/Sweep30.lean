@@ -1504,14 +1504,14 @@ private theorem homeo_snd (h : Pt ≃ₜ Pt) (x : Pt) : (h x).i = x.i := by
     constructor
     · intro hm y hy; exact hm (h y) ((homeo_lt_iff h y x).2 hy)
     · intro hm y hy
-      have := (homeo_lt_iff h (h.symm y) x).1 (by simpa using hy)
+      have := (homeo_lt_iff h (h.symm y) x).1 (by simpa only [Homeomorph.apply_symm_apply] using hy)
       exact hm (h.symm y) this
   have hmax : (h x).i = 2 ↔ x.i = 2 := by
     rw [← isMax_iff, ← isMax_iff]
     constructor
     · intro hm y hy; exact hm (h y) ((homeo_lt_iff h x y).2 hy)
     · intro hm y hy
-      have := (homeo_lt_iff h x (h.symm y)).1 (by simpa using hy)
+      have := (homeo_lt_iff h x (h.symm y)).1 (by simpa only [Homeomorph.apply_symm_apply] using hy)
       exact hm (h.symm y) this
   have hlt1 : (h x).i.val < 3 := (h x).i.isLt
   have hlt2 : x.i.val < 3 := x.i.isLt
@@ -1527,24 +1527,24 @@ private theorem homeo_snd (h : Pt ≃ₜ Pt) (x : Pt) : (h x).i = x.i := by
 def shift (k : ℤ) : Pt ≃ₜ Pt where
   toFun x := ⟨x.n + k, x.i⟩
   invFun x := ⟨x.n - k, x.i⟩
-  left_inv x := Pt.ext (by simp) rfl
-  right_inv x := Pt.ext (by simp) rfl
+  left_inv x := Pt.ext (by simp only [add_sub_cancel_right]) rfl
+  right_inv x := Pt.ext (by simp only [sub_add_cancel]) rfl
   continuous_toFun := by
     refine continuous_def.2 fun U hU ↦ Topology.IsUpperSet.isOpen_iff_isUpperSet.2 ?_
     intro x y hle hx
     refine (Topology.IsUpperSet.isOpen_iff_isUpperSet.1 hU) ?_ hx
     rcases hle with rfl | ⟨h1, h2⟩ | ⟨h1, h2, h3⟩
     · exact le_rfl
-    · exact Or.inr (Or.inl ⟨by dsimp; omega, h2⟩)
-    · exact Or.inr (Or.inr ⟨by dsimp; omega, h2, h3⟩)
+    · exact Or.inr (Or.inl ⟨by dsimp only; omega, h2⟩)
+    · exact Or.inr (Or.inr ⟨by dsimp only; omega, h2, h3⟩)
   continuous_invFun := by
     refine continuous_def.2 fun U hU ↦ Topology.IsUpperSet.isOpen_iff_isUpperSet.2 ?_
     intro x y hle hx
     refine (Topology.IsUpperSet.isOpen_iff_isUpperSet.1 hU) ?_ hx
     rcases hle with rfl | ⟨h1, h2⟩ | ⟨h1, h2, h3⟩
     · exact le_rfl
-    · exact Or.inr (Or.inl ⟨by dsimp; omega, h2⟩)
-    · exact Or.inr (Or.inr ⟨by dsimp; omega, h2, h3⟩)
+    · exact Or.inr (Or.inl ⟨by dsimp only; omega, h2⟩)
+    · exact Or.inr (Or.inr ⟨by dsimp only; omega, h2, h3⟩)
 
 /-- Every autohomeomorphism of `ZigzagChain.Pt` is a translation `shift k`. -/
 theorem eq_shift (h : Pt ≃ₜ Pt) : ∃ k : ℤ, h = shift k := by
@@ -1593,7 +1593,7 @@ theorem eq_shift (h : Pt ≃ₜ Pt) : ∃ k : ℤ, h = shift k := by
     have hi0 : (h ⟨n, 0⟩).i = 0 := homeo_snd h ⟨n, 0⟩
     have hi2 : (h ⟨n + 1, 2⟩).i = 2 := homeo_snd h ⟨n + 1, 2⟩
     have hne : h ⟨n + 1, 2⟩ ≠ h ⟨n, 2⟩ := fun heq ↦ by
-      have := congrArg Pt.n (h.injective heq); dsimp at this; omega
+      have := congrArg Pt.n (h.injective heq); dsimp only [Fin.isValue] at this; omega
     have hn2' : (h ⟨n + 1, 2⟩).n = n + 1 + k := by
       rcases hle with heq | ⟨h1, _⟩ | ⟨h1, _, _⟩
       · have := congrArg Pt.i heq; rw [hi0, hi2] at this; exact absurd this (by decide)
@@ -1608,7 +1608,7 @@ theorem eq_shift (h : Pt ≃ₜ Pt) : ∃ k : ℤ, h = shift k := by
     have hi0 : (h ⟨n, 0⟩).i = 0 := homeo_snd h ⟨n, 0⟩
     have hi2 : (h ⟨n + 1, 2⟩).i = 2 := homeo_snd h ⟨n + 1, 2⟩
     have hne : h ⟨n, 0⟩ ≠ h ⟨n + 1, 0⟩ := fun heq ↦ by
-      have := congrArg Pt.n (h.injective heq); dsimp at this; omega
+      have := congrArg Pt.n (h.injective heq); dsimp only [Fin.isValue] at this; omega
     rcases hle with heq | ⟨h1, _⟩ | ⟨h1, _, _⟩
     · have := congrArg Pt.i heq; rw [hi0, hi2] at this; exact absurd this (by decide)
     · exfalso
@@ -1619,7 +1619,7 @@ theorem eq_shift (h : Pt ≃ₜ Pt) : ∃ k : ℤ, h = shift k := by
     | zero => simp only [Fin.isValue, zero_add, k]
     | succ m ih => exact hstep_up m ih
     | pred m ih =>
-      have := hstep_dn (-(m : ℤ) - 1) (by simpa [sub_add_cancel] using ih)
+      have := hstep_dn (-(m : ℤ) - 1) (by simpa only [sub_add_cancel, Fin.isValue] using ih)
       simpa only [Fin.isValue] using this
   refine ⟨k, ?_⟩
   ext ⟨n, i⟩
@@ -1924,9 +1924,9 @@ theorem preconnected : PreconnectedSpace Sp := by
               by_cases ht : (t : ℝ) = 0
               · exact Or.inl ⟨by dsimp; rw [ht]; linarith, by dsimp; rw [ht]; simp⟩
               · have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht)
-                refine Or.inr ⟨n, k, hn1, hk1, hkn, by dsimp; nlinarith,
-                  by dsimp; nlinarith [t.property.2], ?_⟩
-                dsimp; rw [hy]; ring⟩
+                refine Or.inr ⟨n, k, hn1, hk1, hkn, by dsimp only; nlinarith,
+                  by dsimp only; nlinarith [t.property.2], ?_⟩
+                dsimp only; rw [hy]; ring⟩
             continuous_toFun := by fun_prop
             source' := by ext <;> simp
             target' := by ext <;> simp }
@@ -1967,8 +1967,8 @@ private theorem swapHair_mem (p : ℝ × ℝ) (hp : inComb p) : inComb (swapHair
           dsimp only [swapHairFn]
           simp only [hcond, and_self, ↓reduceIte]; simp only [hy1, ↓reduceIte]
         rw [hfeq]
-        exact Or.inr ⟨2, 2, by omega, by omega, by omega, by simpa using hnx2,
-          by simpa using hx42, by norm_num⟩
+        exact Or.inr ⟨2, 2, by omega, by omega, by omega, by simpa only [Nat.cast_ofNat] using hnx2,
+          by simpa only [Nat.cast_ofNat, one_div] using hx42, by norm_num⟩
       · have hy2 : y = x - 2 := by
           have : y = ((2 : ℝ) / 2) * (x - 2) := by simpa only [ne_eq, OfNat.ofNat_ne_zero,
               not_false_eq_true, div_self, one_mul, Nat.cast_ofNat] using hy2k
@@ -1978,8 +1978,8 @@ private theorem swapHair_mem (p : ℝ × ℝ) (hp : inComb p) : inComb (swapHair
           dsimp only [swapHairFn]
           simp only [hcond, and_self, ↓reduceIte]; simp only [hne, ↓reduceIte]
         rw [hfeq]
-        exact Or.inr ⟨2, 1, by omega, by omega, by omega, by simpa using hnx2,
-          by simpa using hx42, by norm_num⟩
+        exact Or.inr ⟨2, 1, by omega, by omega, by omega, by simpa only [Nat.cast_ofNat] using hnx2,
+          by simpa only [Nat.cast_ofNat, one_div] using hx42, by norm_num⟩
     · have hnot : ¬(2 < x ∧ x ≤ (2 : ℝ) + 1 / 4 ∧ 0 < y) := by
         intro hc
         rcases (show n ≤ 1 ∨ 3 ≤ n by omega) with hle | hge
@@ -2076,10 +2076,10 @@ theorem not_rigid : ¬RigidSpace Sp := by
         by_cases h2 : n = 2
         · subst h2
           rcases (show k = 1 ∨ k = 2 by omega) with rfl | rfl
-          · left; exact ⟨by linarith [show (2 : ℝ) < x by simpa using hnx],
+          · left; exact ⟨by linarith [show (2 : ℝ) < x by simpa only [Nat.cast_ofNat] using hnx],
               by simpa using hx4, by simpa using hy⟩
           · right; left; exact ⟨by linarith [show (2 : ℝ) < x by simpa using hnx],
-              by simpa using hx4,
+              by simpa only [one_div, Nat.cast_ofNat] using hx4,
               by
                 have h22 : y = ((2 : ℝ) / 2) * (x - 2) := by simpa only [ne_eq,
                     OfNat.ofNat_ne_zero, not_false_eq_true, div_self, one_mul,
@@ -2188,7 +2188,7 @@ private theorem combPiece_hair {n k : ℕ} (hn : 1 ≤ n) (hk1 : 1 ≤ k) (hkn :
     exact ⟨by linarith, by linarith⟩
   have hnotlt : ¬x < (n : ℝ) := not_lt.2 hnx.le
   simp only [combPiece, hnotlt, ↓reduceIte, hx4, hpos, and_self, hratio, hfl]
-  exact Fin.ext (by dsimp; omega)
+  exact Fin.ext (by dsimp only; omega)
 
 private theorem comb_gt_of_not_lt {n : ℕ} (p : {p : Sp // p ≠ spinePt n})
     (hnotlt : ¬p.val.val.1 < (n : ℝ)) : (n : ℝ) < p.val.val.1 := by
@@ -2342,15 +2342,15 @@ private def combRep (n : ℕ) (hn : 1 ≤ n) (i : Fin (n + 2)) : {p : Sp // p �
   have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
   if h0 : i.val = 0 then
     ⟨⟨(0, 0), Or.inl ⟨le_rfl, rfl⟩⟩, fun h ↦ by
-      have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩
+      have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩
   else if h1 : i.val = 1 then
     ⟨⟨((n : ℝ) + 1 / 2, 0), Or.inl ⟨by linarith, rfl⟩⟩, fun h ↦ by
-      have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩
+      have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩
   else
     let k := i.val - 1
     ⟨⟨((n : ℝ) + 1 / 4, ((k : ℝ) / (n : ℝ)) * (1 / 4)),
-      Or.inr ⟨n, k, hn, by omega, by omega, by linarith, le_rfl, by dsimp; ring⟩⟩, fun h ↦ by
-      have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩
+      Or.inr ⟨n, k, hn, by omega, by omega, by linarith, le_rfl, by dsimp only; ring⟩⟩, fun h ↦ by
+      have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩
 
 private theorem combPiece_combRep (n : ℕ) (hn : 1 ≤ n) (i : Fin (n + 2)) :
     combPiece n hn (combRep n hn i) = i := by
@@ -2369,10 +2369,10 @@ private theorem combPiece_combRep (n : ℕ) (hn : 1 ≤ n) (i : Fin (n + 2)) :
     · simp only [combRep, h0, h1, ↓reduceDIte]
       have heq := combPiece_hair hn (k := i.val - 1) (by omega) (by omega)
         ⟨⟨((n : ℝ) + 1 / 4, (((i.val - 1 : ℕ) : ℝ) / (n : ℝ)) * (1 / 4)),
-          Or.inr ⟨n, i.val - 1, hn, by omega, by omega, by linarith, le_rfl, by dsimp; ring⟩⟩,
+          Or.inr ⟨n, i.val - 1, hn, by omega, by omega, by linarith, le_rfl, by dsimp only; ring⟩⟩,
           fun h ↦ by have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩
-        (by linarith) le_rfl (by dsimp; ring)
-      rw [heq]; exact Fin.ext (by dsimp; omega)
+        (by linarith) le_rfl (by dsimp only [ne_eq]; ring)
+      rw [heq]; exact Fin.ext (by dsimp only; omega)
 
 private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ spinePt n}) :
     Joined p (combRep n hn (combPiece n hn p)) := by
@@ -2394,14 +2394,14 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
       hlt, ↓reduceIte, Fin.zero_eta]
     rw [hp0]
     have hrep0 : combRep n hn ⟨0, by omega⟩ = ⟨⟨(0, 0), Or.inl ⟨le_rfl, rfl⟩⟩, fun h ↦ by
-      have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ := by
+      have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩ := by
       simp only [ne_eq, combRep, ↓reduceDIte]
     rw [hrep0]
     have joinBase0 : ∀ (r : ℝ) (hr0 : 0 ≤ r) (hrn : r < (n : ℝ)),
         Joined (⟨⟨(r, 0), Or.inl ⟨hr0, rfl⟩⟩, fun h ↦ by
-          have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ : Xn)
+          have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩ : Xn)
           ⟨⟨(0, 0), Or.inl ⟨le_rfl, rfl⟩⟩, fun h ↦ by
-            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ := by
+            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩ := by
       intro r hr0 hrn
       apply joinSeg
       intro t
@@ -2413,7 +2413,7 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
     · dsimp only at hx0 hy0
       have hpt : (⟨⟨(x, y), Or.inl ⟨hx0, hy0⟩⟩, hne⟩ : Xn) =
           ⟨⟨(x, 0), Or.inl ⟨hx0, rfl⟩⟩, fun h ↦ by
-            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ :=
+            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩ :=
         Subtype.ext (Subtype.ext (Prod.ext rfl hy0))
       rw [hpt]; exact joinBase0 x hx0 hlt
     · dsimp only at hmx hx4 hy
@@ -2421,7 +2421,7 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
       have hm0 : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
       have hj1 : Joined (⟨⟨(x, y), Or.inr ⟨m, k, hm1, hk1, hkm, hmx, hx4, hy⟩⟩, hne⟩ : Xn)
           ⟨⟨((m : ℝ), 0), Or.inl ⟨hm0, rfl⟩⟩, fun h ↦ by
-            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ := by
+            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩ := by
         apply joinSeg
         intro t
         have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.property.1
@@ -2432,7 +2432,7 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
           · right
             have hlt1 : (t : ℝ) < 1 := lt_of_le_of_ne ht1 ht
             refine ⟨m, k, hm1, hk1, hkm, by dsimp; nlinarith, by dsimp; nlinarith, ?_⟩
-            dsimp; rw [hy]; ring
+            dsimp only [ne_eq, Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk]; rw [hy]; ring
         · have := congrArg Prod.fst h; dsimp [spinePt] at this; nlinarith
       exact hj1.trans (joinBase0 (m : ℝ) hm0 hmn)
   · have hxgt : (n : ℝ) < x := comb_gt_of_not_lt ⟨⟨⟨x, y⟩, hcomb⟩, hne⟩ hlt
@@ -2453,7 +2453,7 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
         rw [hpk]
         have hrepk : combRep n hn ⟨(k - 1) + 2, by omega⟩ =
             ⟨⟨((n : ℝ) + 1 / 4, ((k : ℝ) / (n : ℝ)) * (1 / 4)),
-              Or.inr ⟨n, k, hn, hk1, hkm, by linarith, le_rfl, by dsimp; ring⟩⟩, fun h ↦ by
+              Or.inr ⟨n, k, hn, hk1, hkm, by linarith, le_rfl, by dsimp only; ring⟩⟩, fun h ↦ by
               have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ := by
           have h0 : ¬((k - 1) + 2 = 0) := by omega
           have h1 : ¬((k - 1) + 2 = 1) := by omega
@@ -2466,19 +2466,19 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
         have ht1 : (t : ℝ) ≤ 1 := t.property.2
         refine ⟨Or.inr ⟨n, k, hn, hk1, hkm, by dsimp; nlinarith, by dsimp; nlinarith, ?_⟩,
           fun h ↦ ?_⟩
-        · dsimp; rw [hy]; ring
+        · dsimp only [ne_eq, Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk]; rw [hy]; ring
         · have := congrArg Prod.fst h; dsimp [spinePt] at this; nlinarith
     · have hp1 : combPiece n hn ⟨⟨⟨x, y⟩, hcomb⟩, hne⟩ = ⟨1, by omega⟩ := by
         simp only [combPiece, hlt, hhair, ↓reduceIte]
       rw [hp1]
       have hrep1 : combRep n hn ⟨1, by omega⟩ = ⟨⟨((n : ℝ) + 1 / 2, 0), Or.inl ⟨by linarith, rfl⟩⟩,
           fun h ↦ by
-            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ := by
+            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩ := by
         simp only [ne_eq, combRep, one_ne_zero, ↓reduceDIte, one_div]
       rw [hrep1]
       have joinBase1 : ∀ (r : ℝ) (hrn : (n : ℝ) < r),
           Joined (⟨⟨(r, 0), Or.inl ⟨by linarith, rfl⟩⟩, fun h ↦ by
-            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ : Xn)
+            have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩ : Xn)
             ⟨⟨((n : ℝ) + 1 / 2, 0), Or.inl ⟨by linarith, rfl⟩⟩, fun h ↦ by
               have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ := by
         intro r hrn
@@ -2499,7 +2499,7 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
       · dsimp only at hx0 hy0
         have hpt : (⟨⟨(x, y), Or.inl ⟨hx0, hy0⟩⟩, hne⟩ : Xn) =
             ⟨⟨(x, 0), Or.inl ⟨by linarith, rfl⟩⟩, fun h ↦ by
-              have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp [spinePt] at this; linarith⟩ :=
+              have := congrArg (fun p : Sp ↦ p.val.1) h; dsimp only [spinePt] at this; linarith⟩ :=
           Subtype.ext (Subtype.ext (Prod.ext rfl hy0))
         rw [hpt]; exact joinBase1 x hxgt
       · dsimp only at hmx hx4 hy
@@ -2528,7 +2528,7 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
             · right
               have hlt1 : (t : ℝ) < 1 := lt_of_le_of_ne ht1 ht
               refine ⟨m, k, hm1, hk1, hkm, by dsimp; nlinarith, by dsimp; nlinarith, ?_⟩
-              dsimp; rw [hy]; ring
+              dsimp only [ne_eq, Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk]; rw [hy]; ring
           · have := congrArg Prod.fst h; dsimp [spinePt] at this; nlinarith
         exact hj1.trans (joinBase1 (m : ℝ) hmn)
 
@@ -2594,7 +2594,7 @@ theorem not_finitelyManyOrbits : ¬FinitelyManyOrbitsSpace Sp := by
           induction c using Quotient.inductionOn with
           | h x =>
             change ConnectedComponents.mk (e (e.symm x)) = ConnectedComponents.mk x
-            simp }
+            simp only [ne_eq, Homeomorph.apply_symm_apply] }
     obtain ⟨em⟩ := card_connectedComponents_compl m hm
     obtain ⟨en⟩ := card_connectedComponents_compl n hn
     have hcard := Fintype.card_congr ((em.symm.trans ce).trans en)
@@ -2628,7 +2628,7 @@ def subbasis : Set (Set Plane) := {U | IsLine Uᶜ}
 local instance planeTopology : TopologicalSpace Plane := generateFrom subbasis
 
 private theorem closed_line {L : Set Plane} (hL : IsLine L) : IsClosed L :=
-  isOpen_compl_iff.1 (GenerateOpen.basic _ (show IsLine Lᶜᶜ by simpa using hL))
+  isOpen_compl_iff.1 (GenerateOpen.basic _ (show IsLine Lᶜᶜ by simpa only [compl_compl] using hL))
 
 private theorem finite_lines_at {U : Set Plane} (hU : IsOpen U) {p : Plane} (hp : p ∈ U) :
     ∃ F : Set (Set Plane), F.Finite ∧ (∀ L ∈ F, IsLine L ∧ p ∉ L) ∧ Uᶜ ⊆ ⋃₀ F := by
@@ -3032,7 +3032,7 @@ theorem bihomogeneous_sum_self [BihomogeneousSpace X] : BihomogeneousSpace (X �
   refine ⟨fun x y ↦ ?_⟩
   rcases x with a | a <;> rcases y with b | b
   · obtain ⟨h, hab, hba⟩ := BihomogeneousSpace.out a b
-    exact ⟨sumMapLeft h, by simp [hab], by simp [hba]⟩
+    exact ⟨sumMapLeft h, by simp only [sumMapLeft_inl, hab], by simp only [sumMapLeft_inl, hba]⟩
   · obtain ⟨h, hab, hba⟩ := BihomogeneousSpace.out a b
     refine ⟨(h.sumCongr h).trans (Homeomorph.sumComm X X), ?_, ?_⟩
     · change Sum.inr (h a) = Sum.inr b; rw [hab]
@@ -3042,7 +3042,7 @@ theorem bihomogeneous_sum_self [BihomogeneousSpace X] : BihomogeneousSpace (X �
     · change Sum.inl (h a) = Sum.inl b; rw [hab]
     · change Sum.inr (h b) = Sum.inr a; rw [hba]
   · obtain ⟨h, hab, hba⟩ := BihomogeneousSpace.out a b
-    exact ⟨sumMapRight h, by simp [hab], by simp [hba]⟩
+    exact ⟨sumMapRight h, by simp only [sumMapRight_inr, hab], by simp only [sumMapRight_inr, hba]⟩
 
 /-- If `X` is connected and nontrivial and `Y` is nonempty, then `X ⊕ Y` is not strongly
 2-homogeneous: two distinct points in `X` lie in the same connected component, while a point of
@@ -3157,7 +3157,7 @@ theorem not_slh : ¬StronglyLocallyHomogeneousSpace Sp := by
   obtain ⟨q, hq0, hqε⟩ := exists_rat_btwn hε
   have hq_mem : q ∈ v := hεv (by
     rw [Metric.mem_ball, Rat.dist_eq]
-    simpa [abs_of_pos hq0] using hqε)
+    simpa only [Rat.cast_zero, sub_zero, abs_of_pos hq0] using hqε)
   have hbU : ((0 : ℝ), q) ∈ U := huv ⟨h0u, hq_mem⟩
   obtain ⟨h, h0q, hfix⟩ := hU (0, 0) h0U (0, q) hbU
   have h2notW : ((2 : ℝ), (0 : ℚ)) ∉ W := fun hw ↦ by linarith [hw.1.2]
@@ -3168,12 +3168,12 @@ theorem not_slh : ¬StronglyLocallyHomogeneousSpace Sp := by
   have hconn : IsPreconnected (range φ) := by
     rw [← image_univ]
     exact isPreconnected_univ.image φ hφ_cont.continuousOn
-  have hq_in : q ∈ range φ := ⟨0, by simp [φ, h0q]⟩
-  have h0_in : (0 : ℚ) ∈ range φ := ⟨2, by simp [φ, hfix2]⟩
+  have hq_in : q ∈ range φ := ⟨0, by simp only [h0q, φ]⟩
+  have h0_in : (0 : ℚ) ∈ range φ := ⟨2, by simp only [hfix2, φ]⟩
   have hq_eq : q = 0 :=
     (TotallyDisconnectedSpace.isTotallyDisconnected_univ (α := ℚ) (range φ)
       (subset_univ _) hconn) hq_in h0_in
-  exact (Rat.cast_pos.1 hq0).ne' (by simp [hq_eq])
+  exact (Rat.cast_pos.1 hq0).ne' (by simp only [hq_eq])
 
 end RealRat
 
@@ -3232,7 +3232,7 @@ private theorem emb_injective : Injective emb :=
 
 instance : TopologicalSpace Sp where
   IsOpen U := IsOpen (emb ⁻¹' U) ∧ (Sp.mk none ∈ U → (emb ⁻¹' U)ᶜ.Finite)
-  isOpen_univ := ⟨isOpen_univ, fun _ ↦ by simp⟩
+  isOpen_univ := ⟨isOpen_univ, fun _ ↦ by simp only [preimage_univ, compl_univ, finite_empty]⟩
   isOpen_inter U V hU hV := by
     refine ⟨hU.1.inter hV.1, fun h ↦ ?_⟩
     have heq : (emb ⁻¹' (U ∩ V))ᶜ = (emb ⁻¹' U)ᶜ ∪ (emb ⁻¹' V)ᶜ := by
@@ -3259,7 +3259,7 @@ private theorem isOpenEmbedding_emb : IsOpenEmbedding emb where
       rw [isOpen_sp_iff]
       refine ⟨by rwa [preimage_image_eq _ emb_injective], fun h ↦ ?_⟩
       rcases h with ⟨d, _, hd⟩
-      exact absurd (congrArg Sp.val hd) (by simp [emb])
+      exact absurd (congrArg Sp.val hd) (by simp only [emb, reduceCtorEq, not_false_eq_true])
     · rintro ⟨V, hV, rfl⟩
       exact (isOpen_sp_iff.1 hV).1
   injective := emb_injective
@@ -3269,7 +3269,7 @@ private theorem isOpenEmbedding_emb : IsOpenEmbedding emb where
     · have : emb ⁻¹' range emb = univ := by ext d; simp only [preimage_range, mem_univ]
       rw [this]; exact isOpen_univ
     · rcases h with ⟨d, hd⟩
-      exact absurd (congrArg Sp.val hd) (by simp [emb])
+      exact absurd (congrArg Sp.val hd) (by simp only [emb, reduceCtorEq, not_false_eq_true])
 
 /-- `CofiniteExt.Sp` is `T₁`. -/
 instance instT1Space : T1Space Sp where
@@ -3327,7 +3327,7 @@ theorem not_t2 : ¬T2Space Sp := by
   intro _
   obtain ⟨U, V, hUo, hVo, h1, h2, hdisj⟩ :=
     t2_separation (show Sp.mk none ≠ emb RigidDendrite.root from fun h ↦ by
-      exact absurd (congrArg Sp.val h) (by simp [emb]))
+      exact absurd (congrArg Sp.val h) (by simp only [emb, reduceCtorEq, not_false_eq_true]))
   obtain ⟨z, hzU, hzV⟩ := not_separated_none RigidDendrite.root U V hUo hVo h1 h2
   exact Set.disjoint_left.1 hdisj hzU hzV
 
@@ -3377,14 +3377,14 @@ theorem rigid : RigidSpace Sp := by
     cases o with
     | none =>
       have : emb d = Sp.mk none := h.injective (heq.trans hnone.symm)
-      exact absurd (congrArg Sp.val this) (by simp [emb])
+      exact absurd (congrArg Sp.val this) (by simp only [emb, reduceCtorEq, not_false_eq_true])
     | some d' => exact ⟨d', rfl⟩
   have himg_symm : ∀ d : RigidDendrite, ∃ d' : RigidDendrite, h.symm (emb d) = emb d' := fun d ↦ by
     rcases heq : h.symm (emb d) with ⟨o⟩
     cases o with
     | none =>
       have : emb d = Sp.mk none := h.symm.injective (heq.trans hnone_symm.symm)
-      exact absurd (congrArg Sp.val this) (by simp [emb])
+      exact absurd (congrArg Sp.val this) (by simp only [emb, reduceCtorEq, not_false_eq_true])
     | some d' => exact ⟨d', rfl⟩
   choose f hf using himg
   choose g hg using himg_symm
@@ -3529,7 +3529,7 @@ private theorem linearIndependent_pair_of_mk_ne {v₁ v₂ : E3}
   rw [Projectivization.mk_eq_mk_iff]
   have ha' : a • v₂ = v₁ := by simpa only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero] using ha
-  have ha0 : a ≠ 0 := fun h0 ↦ hv₁ (by simpa [h0] using ha'.symm)
+  have ha0 : a ≠ 0 := fun h0 ↦ hv₁ (by simpa only [h0, zero_smul] using ha'.symm)
   exact ⟨Units.mk0 a ha0, ha'⟩
 
 /-- Extend two linearly independent vectors in `E3` to a linear automorphism sending them to

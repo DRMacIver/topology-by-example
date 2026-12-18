@@ -174,7 +174,7 @@ theorem circ_inv_nat_mem {n : ℕ} (hn : 1 ≤ n) (φ : ℝ) : circ (1 / n) φ �
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have h0 : (0 : ℝ) < n := by linarith
   refine Or.inl (Or.inr (Or.inl ⟨show (0 : ℝ) < 1 / n by positivity, ?_,
-    Or.inr ⟨n, by simp [circ]⟩⟩))
+    Or.inr ⟨n, by simp only [circ, one_div, div_inv_eq_mul, one_mul]⟩⟩))
   simp only [circ]; exact (div_le_one h0).2 hn'
 
 /-- The joining segment `Λ` lies in `X`. -/
@@ -441,7 +441,7 @@ theorem isPreconnected_halfSet : IsPreconnected halfSet := by
 
 /-- `τ q_1 = (0, 3)`. -/
 theorem tau_one : tau ((0 : UnitAddCircle), 1) = ((0 : UnitAddCircle), 3) := by
-  simp [tau]; norm_num
+  simp only [tau, Prod.mk.injEq, true_and]; norm_num
 
 /-- The first copy with `Λ`, together with its mirror image, is connected. -/
 theorem isPreconnected_halfSet_union : IsPreconnected (halfSet ∪ tau '' halfSet) := by
@@ -861,7 +861,7 @@ theorem exists_lift (θ : UnitAddCircle) (a : ℝ) :
   obtain ⟨u, hu⟩ := QuotientAddGroup.mk_surjective (θ - (a : UnitAddCircle))
   have hu' : (u : UnitAddCircle) = θ - (a : UnitAddCircle) := hu
   have h0 : (((round u : ℤ) : ℝ) : UnitAddCircle) = 0 :=
-    (AddCircle.coe_eq_zero_iff 1).2 ⟨round u, by simp⟩
+    (AddCircle.coe_eq_zero_iff 1).2 ⟨round u, by simp only [zsmul_eq_mul, mul_one]⟩
   refine ⟨a + (u - round u), ?_, ?_⟩
   · rw [AddCircle.coe_add, AddCircle.coe_sub, h0, sub_zero, hu', add_sub_cancel]
   · rw [dist_eq_norm, ← hu', UnitAddCircle.norm_eq, add_sub_cancel_left]
@@ -1807,7 +1807,7 @@ theorem coe_add_nat (x : ℝ) (n : ℕ) : ((x + n : ℝ) : UnitAddCircle) = x :=
   rw [AddCircle.coe_add]
   simp only [add_eq_left]
   rw [AddCircle.coe_eq_zero_iff]
-  exact ⟨n, by simp⟩
+  exact ⟨n, by simp only [zsmul_eq_mul, Int.cast_natCast, mul_one]⟩
 
 /-- The circle distance is at most the real distance. -/
 theorem dist_coe_le (x y : ℝ) : dist (x : UnitAddCircle) (y : UnitAddCircle) ≤ |x - y| := by
@@ -2250,7 +2250,7 @@ theorem metricKelleyAt_of_isometryEquiv {α : Type*} [MetricSpace α] (e : α �
   · intro k hk
     obtain ⟨l, hl, hd⟩ := mem_thickening_iff.1 (hLK.2 ⟨k, hk, rfl⟩)
     exact mem_thickening_iff.2 ⟨e.symm l, ⟨l, hl, rfl⟩, by
-      rw [← e.dist_eq]; simpa using hd⟩
+      rw [← e.dist_eq]; simpa only [IsometryEquiv.apply_symm_apply] using hd⟩
 
 /-- Kelley's condition (metric form) at points with `s ≤ 2`. -/
 theorem metricKelleyAt_of_sc_le_two {K : Set X} (hKc : IsClosed K) (hK : IsConnected K)

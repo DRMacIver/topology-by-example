@@ -216,7 +216,7 @@ private theorem step (s : ℕ → Set D) (a : OmegaOne) (old : ∀ b, b < a → 
       rintro _ ⟨b, rfl⟩
       exact (old b.val b.property).small
     obtain ⟨B, hb, hr, ho⟩ := kill p (countable_range _) ha h
-    exact ⟨⟨∅, B, empty p, hr, by simp⟩,
+    exact ⟨⟨∅, B, empty p, hr, by simp only [empty_subset, inf_of_le_left, finite_empty]⟩,
       fun b hba ↦ ⟨ho _ (mem_range_self (⟨b, hba⟩ : Iio a)), by simp⟩,
       fun _ ↦ hb, fun h' ↦ (h h').elim⟩
 
@@ -325,7 +325,7 @@ theorem positive (h : Cardinal.continuum.{0} = Cardinal.aleph 1) : Space p.yes (
     have he : Eligible p.yes s := ⟨fun n ↦ (hs n).2.1, hd⟩
     have ht (i) := (converges_iff (tests p) (s i)).mp (hs i).2.2
     have spec := (exists_tests p h).choose_spec.2.2
-    rw [show (exists_tests p h).choose = tests p by simp [tests, h]] at spec
+    rw [show (exists_tests p h).choose = tests p by simp only [tests, h, ↓reduceDIte]] at spec
     obtain ⟨A, ha, hi, hu, hc⟩ := spec s he ht
     exact ⟨A, ha, to_countable _, hi, (converges_iff _ _).mpr hu, hc⟩
   · have ho : IsOpen {x} := fun hn ↦ False.elim (hx (Eq.symm hn))
@@ -338,7 +338,7 @@ theorem negative (h : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬Space p.no 
   let := grid (tests p)
   intro hp
   have spec := (exists_tests p h).choose_spec
-  rw [show (exists_tests p h).choose = tests p by simp [tests, h]] at spec
+  rw [show (exists_tests p h).choose = tests p by simp only [tests, h, ↓reduceDIte]] at spec
   have hd : Pairwise (Disjoint on row) := by
     intro i j hij
     exact disjoint_left.mpr fun x hi hj ↦ hij ((show x.1 = i from hi).symm.trans hj)
@@ -806,7 +806,7 @@ instance : Countable Point := by
   exact Function.Injective.countable (f := f) (by
     rintro (_ | _ | _ | _) (_ | _ | _ | _) <;> simp [f])
 
-instance : Nontrivial Point := ⟨p, r 0, by simp⟩
+instance : Nontrivial Point := ⟨p, r 0, by simp only [ne_eq, reduceCtorEq, not_false_eq_true]⟩
 
 /-- The right chain joins the central chain one level later. -/
 def rel : Point → Point → Prop
@@ -1490,7 +1490,7 @@ private def punctured (X : Type u) : Set (CofinitePoint (OpenExtension X)) :=
 private theorem omit_points (s : Set (CofinitePoint (OpenExtension X))) (hs : s.Finite)
     (hq : base OpenExtension.point ∈ s) : IsOpen sᶜ := by
   refine ⟨⟨?_, fun h ↦ (h hq).elim⟩,
-    fun _ ↦ by simpa using hs⟩
+    fun _ ↦ by simpa only [compl_compl] using hs⟩
   have hi : Function.Injective (base ∘ (OpenExtension.some : X → OpenExtension X)) :=
     openEmbedding.injective.comp OpenExtension.some_injective
   exact (hs.preimage hi.injOn).isClosed.isOpen_compl
@@ -1976,10 +1976,10 @@ private theorem label_cont (i : ℕ) :
     omega
   · rintro k b (⟨hk, hx⟩ | ⟨hk, hx⟩)
     · change k % 3 = i at hk
-      exact ⟨trivial, by simpa [label, hk] using hx⟩
+      exact ⟨trivial, by simpa only [mem_preimage, comp_apply, label, hk, ↓reduceIte] using hx⟩
     change target k b % 3 = i at hk
     have h : k % 3 ≠ i := by unfold target at hk; omega
-    exact ⟨trivial, by simpa [label, h] using hx⟩
+    exact ⟨trivial, by simpa only [mem_preimage, comp_apply, label, h, ↓reduceIte] using hx⟩
 
 private theorem edges_open : IsOpen (range (fun p : ℕ × Bool ↦ edge p.1 p.2)) := by
   refine op.mpr ⟨?_, ?_, ?_⟩ <;> simp
@@ -2085,7 +2085,7 @@ private theorem view_limit (k : ℕ) {U : Set Pseudocircle} (hu : a₀ ∈ U) :
     have hj : k < j := by
       by_contra! h
       exact hx (mem_iUnion₂.mpr ⟨edge j b, by cases b <;> simp [F, h], by simp [down]⟩)
-    simp [view, hj.ne', show target j b ≠ k from by unfold target; omega]
+    simp only [view, hj.ne', ↓reduceIte, show target j b ≠ k from by unfold target; omega]
 
 /-- Pseudocircle projections are continuous after every map from a locally
 path connected domain. -/
@@ -2358,7 +2358,7 @@ private theorem arrival_cont (k : ℕ) : Continuous (arrival k) := by
     rw [ContinuousAt, tendsto_def]
     intro U hu
     obtain ⟨V, hv, ho, h⟩ := mem_nhds_iff.mp hu
-    obtain ⟨N, hn⟩ := tail ho (by simpa [arrival] using h)
+    obtain ⟨N, hn⟩ := tail ho (by simpa only [arrival, ↓reduceIte] using h)
     have he : ∀ᶠ s : I in 𝓝 0, s.val < ((N : ℝ) + 1)⁻¹ :=
       continuous_subtypeVal.continuousAt.eventually
         (gt_mem_nhds (show ((0 : I) : ℝ) < ((N : ℝ) + 1)⁻¹ by
@@ -2682,8 +2682,8 @@ theorem dimension : DimAtMostOneSpace (TwoPoleExtension X) := by
   · unfold V
     split <;> simp
   · rcases (h.symm ▸ mem_univ x : x ∈ U i ∪ U j) with hi | hj
-    · exact mem_iUnion.mpr ⟨i, by simpa [V] using hi⟩
-    exact mem_iUnion.mpr ⟨j, by simpa [V] using hj⟩
+    · exact mem_iUnion.mpr ⟨i, by simpa only [true_or, ↓reduceIte, V] using hi⟩
+    exact mem_iUnion.mpr ⟨j, by simpa only [or_true, ↓reduceIte, V] using hj⟩
   have hs : {k | x ∈ V k} ⊆ {i, j} := by
     intro k hk
     by_contra hn

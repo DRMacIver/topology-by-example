@@ -475,7 +475,7 @@ theorem exists_addMap_lift_of (hΦ : LiftedAut Φ) (hInf : InfSubsetLemma)
       (finite_of_card_le (hXb C hC))).subset fun m hm => ?_)
     obtain ⟨hmA, hkm, hne⟩ := hBD hm
     by_cases he : gw Φ A m = gw Φ C m
-    · right; exact ⟨mem_Ici.mpr hkm, hBC hm, by simpa [← he] using hne⟩
+    · right; exact ⟨mem_Ici.mpr hkm, hBC hm, by simpa only [← he, ne_eq] using hne⟩
     · left; exact ⟨hmA, hBC hm, he⟩
   set h' : ℕ → Set ℕ := fun m => if k ≤ m ∧ (h m).Finite then h m else ∅ with hh'
   have hh'f : ∀ m, (h' m).Finite := fun m => by

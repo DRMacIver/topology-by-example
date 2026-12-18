@@ -56,16 +56,16 @@ namespace TopologyByExample.Cardinals.Unfloored
 namespace Examples
 
 theorem emptySpace : Profile Empty 0 0 0 0 0 0 :=
-  profile_discrete (by simp)
+  profile_discrete (by simp only [Cardinal.mk_eq_zero, CharP.cast_eq_zero])
 
 theorem onePointSpace : Profile Unit 1 1 1 1 1 1 :=
-  profile_discrete (by simp)
+  profile_discrete (by simp only [Cardinal.mk_fintype, Fintype.card_unique, Nat.cast_one])
 
 theorem finiteDiscrete : Profile Bool 2 2 2 2 2 2 :=
-  profile_discrete (by simp)
+  profile_discrete (by simp only [Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat])
 
 theorem discreteThree : Profile (Fin 3) 3 3 3 3 3 3 :=
-  profile_discrete (by simp)
+  profile_discrete (by simp only [Cardinal.mk_fintype, Fintype.card_fin, Nat.cast_ofNat])
 
 theorem threePointDiscrete : Profile ThreePointDiscrete 3 3 3 3 3 3 :=
   discreteThree
@@ -222,7 +222,7 @@ private def crown : Table (Bool × Bool) FourPointCrown where
   rel i j := decide (i = j ∨ (j.1 = false ∧ i.1 = true))
   spec i j := by
     rw [crown_iff, decide_eq_true_eq]
-    exact or_congr (by simp [FourPointCrown.mk.injEq, Prod.ext_iff]) Iff.rfl
+    exact or_congr (by simp only [Equiv.coe_fn_mk, FourPointCrown.mk.injEq, Prod.ext_iff]) Iff.rfl
 
 theorem fourPointCrown : Profile FourPointCrown 4 4 2 2 2 2 := by
   have := FourPointCrown.t0Space
@@ -242,7 +242,7 @@ private def square : Table (Bool × Bool) (Prop × Prop) where
   point := Equiv.prodCongr Table.sierpinski.point Table.sierpinski.point
   rel i j := Table.sierpinski.rel i.1 j.1 && Table.sierpinski.rel i.2 j.2
   spec i j := specializes_prod.trans ((and_congr (Table.sierpinski.spec i.1 j.1)
-    (Table.sierpinski.spec i.2 j.2)).trans (by simp [Bool.and_eq_true]))
+    (Table.sierpinski.spec i.2 j.2)).trans (by simp only [Bool.and_eq_true]))
 
 theorem sierpinskiSquare : Profile (Prop × Prop) 4 4 1 1 2 1 :=
   square.profile_t0 ![(true, true)] ![(false, false)] ![(false, true), (true, false)]
@@ -336,14 +336,14 @@ theorem profile_t0 [T0Space X] (h : Ranked r lo mid hi d l s) (hn : Fintype.card
     refine lindelofDegree_of_generators (fun i ↦ (he lo l h.lower i).val) (sep lo l h.lower) ?_
     intro x
     obtain ⟨y, hy, hxy⟩ := h.below x
-    exact ⟨(he lo l h.lower).symm ⟨y, hy⟩, by simpa using hxy⟩
+    exact ⟨(he lo l h.lower).symm ⟨y, hy⟩, by simpa only [Equiv.apply_symm_apply] using hxy⟩
   have hh : #X = n := by rw [mk_fintype, hn]
   refine profile hh ((weight_eq_mk X).trans hh)
     (density_of_generators (fun i ↦ (he hi d h.upper i).val) (sep hi d h.upper) ?_) hl ?_
     ((extent_eq_lindelofDegree X).trans hl)
   · intro x
     obtain ⟨y, hy, hyx⟩ := h.above x
-    exact ⟨(he hi d h.upper).symm ⟨y, hy⟩, by simpa using hyx⟩
+    exact ⟨(he hi d h.upper).symm ⟨y, hy⟩, by simpa only [Equiv.apply_symm_apply] using hyx⟩
   · refine le_antisymm ((spread_le_iff X).mpr fun D hd ↦ ?_) ?_
     · have hb := h.bound (· ∈ D) (fun _ _ hx hy hxy ↦ hd.eq_of_specializes hxy hx hy)
       rw [tally_eq] at hb
@@ -553,9 +553,9 @@ private def line (u : Flag) (i : Fin 3) : Sheet :=
   let b := if i.val = 0 then zero else mark u.2.2.1
   let c := if i.val = 2 then mark u.2.2.2 else zero
   match u.1 with
-  | 0 => ⟨(a, b, c), Or.inl (by simp [a])⟩
-  | 1 => ⟨(c, a, b), Or.inr (.inl (by simp [a]))⟩
-  | 2 => ⟨(b, c, a), Or.inr (.inr (by simp [a]))⟩
+  | 0 => ⟨(a, b, c), Or.inl (by simp only [ne_eq, reduceCtorEq, not_false_eq_true, a])⟩
+  | 1 => ⟨(c, a, b), Or.inr (.inl (by simp only [ne_eq, reduceCtorEq, not_false_eq_true, a]))⟩
+  | 2 => ⟨(b, c, a), Or.inr (.inr (by simp only [ne_eq, reduceCtorEq, not_false_eq_true, a]))⟩
 
 /-- Comparing signs amounts to testing for zero or equality. -/
 local instance : DecidableLE Sign :=
@@ -721,12 +721,12 @@ private theorem cube : Ranked depth 3 6 9 512 216 5184 := by
     obtain ⟨x, ex, hx⟩ := levels.above a
     obtain ⟨y, ey, hy⟩ := levels.above b
     obtain ⟨z, ez, hz⟩ := levels.above c
-    exact ⟨((x, y), z), by simp [depth, ex, ey, ez], (hx.prod hy).prod hz⟩
+    exact ⟨((x, y), z), by simp only [depth, ex, ey, Nat.reduceAdd, ez], (hx.prod hy).prod hz⟩
   · rintro ⟨⟨a, b⟩, c⟩
     obtain ⟨x, ex, hx⟩ := levels.below a
     obtain ⟨y, ey, hy⟩ := levels.below b
     obtain ⟨z, ez, hz⟩ := levels.below c
-    exact ⟨((x, y), z), by simp [depth, ex, ey, ez], (hx.prod hy).prod hz⟩
+    exact ⟨((x, y), z), by simp only [depth, ex, ey, Nat.reduceAdd, ez], (hx.prod hy).prod hz⟩
   intro p hp
   refine triple_bound _ (m := 648) fun u v w ↦ ?_
   let pt := fun i j k ↦ ((line u k, line v j), line w i)
@@ -1159,7 +1159,7 @@ theorem fortSierpinski_piCharacter : piCharacter FortissimoSierpinski ≤ ℵ₀
   have he : x = p := by_contra fun hn ↦ hx (isOpen_singleton_of_ne hn)
   subst x
   refine ⟨{q}, le_aleph0_iff_set_countable.mpr (countable_singleton _),
-    by simpa using isOpen_singleton_of_ne q_ne_p, ?_⟩
+    by simpa only [mem_singleton_iff, forall_eq] using isOpen_singleton_of_ne q_ne_p, ?_⟩
   exact mem_closure_iff.mpr fun _ ho hp ↦ ⟨q, (ho hp).1, rfl⟩
 
 theorem fortSierpinski_character : character FortissimoSierpinski ≤ ℵ₁ := by
@@ -1950,7 +1950,7 @@ private theorem open_ev : IsOpenMap (ev 0) := by
   have he : s (ev 0 x) = x := Subtype.ext (Function.update_eq_self _ _)
   refine Filter.mem_of_superset ((ho.preimage hs).mem_nhds
     (show ev 0 x ∈ s ⁻¹' U by rw [mem_preimage, he]; exact hx)) ?_
-  exact fun a ha ↦ ⟨s a, ha, by simp [s, ev]⟩
+  exact fun a ha ↦ ⟨s a, ha, by simp only [ev, Function.update_self, s]⟩
 
 theorem piCharacter_finOrdinalPower : ℵ₁ ≤ piCharacter Space :=
   piCharacter_omegaOnePlusOne.trans
