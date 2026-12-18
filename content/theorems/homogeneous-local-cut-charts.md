@@ -33,8 +33,10 @@ points of $S$ on both sides of the separation. The chosen arc joining
 two such points must pass through $x$.
 
 *One arc supplies a chart.* The arcs are compact and hence closed.
-By Baire category one of them has nonempty interior. Removing its
-endpoints leaves a nonempty open subset of that interior, since
-there are no isolated points. This subset is homeomorphic to an
-open subset of $(0,1)$. Homogeneity carries the chart to every point.
+By Baire category some arc $K$ has nonempty interior. Write $a,b$
+for its endpoints. The open set $\operatorname{int}_X K\setminus\{a,b\}$
+is nonempty, since a finite nonempty open set in a Hausdorff space
+contains an isolated point. The parametrisation of $K$ identifies this
+set with an open subset of $(0,1)$. Homogeneity carries the chart to
+every point.
 $\blacksquare$
