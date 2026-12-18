@@ -93,13 +93,14 @@ already integrated space must not remain an apparent unfinished work item.
    For a mathematical content batch this normally means one `lake build --wfail` and lint (see `lean.md` for when a clean build is still needed),
    plus one default full pytest (including content, generators and strict/draft site).
    Reuse unaffected evidence and fix and rerun affected failures; do not repeat the same checks through other commands.
-9. **Land and continue:** after local verification, push the branch, open a pull request
-   (`gh pr create`) and set it to merge (`gh pr merge --merge --auto`, or `--squash`/`--rebase` as
-   appropriate; `main` is protected and accepts changes only through pull requests once both Checks
-   jobs pass), record the pull request and
-   Checks/Pages run links, release the freeze and continue the next ready parcel immediately.
-   Check CI at natural coordinator checkpoints, never with a blocking watch or an idle polling
-   loop. Investigate failures while unrelated work continues; pause only dependent integration.
+9. **Land and continue:** after local verification, push the branch and open a pull request
+   (`gh pr create`). Do **not** use `gh pr merge --auto`: branch protection on `main` is disabled,
+   so `--auto` merges immediately without waiting for CI. Record the pull request and
+   Checks/Pages run links, release the freeze, and continue the next ready parcel immediately.
+   Check CI at natural coordinator checkpoints (never with a blocking watch or an idle polling
+   loop), and merge manually (`gh pr merge <PR> --merge`, or `--squash`/`--rebase` as appropriate)
+   once all Checks pass. Investigate failures while unrelated work continues; pause only dependent
+   integration.
    Report the last observed result, including pending at handoff, without waiting to do more
    goal work. Keep plan-only follow-ups for the next substantial push.
 
