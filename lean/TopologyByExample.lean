@@ -224,6 +224,7 @@ public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.QuotientTests
 public import TopologyByExample.Operators.RegularAttachments
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.SmythPowerdomain
