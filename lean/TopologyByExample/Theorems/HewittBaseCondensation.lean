@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
-public import TopologyByExample.Spaces.HewittBands
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
+public import TopologyByExample.Spaces.TinyBundle017
 
 /-!
 # Hewitt base condensation over an arbitrary space
@@ -193,8 +192,8 @@ theorem isClosedMap_base : IsClosedMap (base attach) := by
     apply (show ({DoubleJones.Space.neg, .pos} :
         Set BernsteinNiemytzkiCorkscrew.Space).Finite by simp).subset
     rintro (_ | _ | ⟨k, y⟩) hx
-    · simp
-    · simp
+    · simp only [mem_insert_iff, mem_singleton_iff, reduceCtorEq, or_false]
+    · simp only [mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_true]
     · obtain ⟨b, -, hb⟩ := hx
       cases hb
 
@@ -212,13 +211,15 @@ instance [T1Space B] : T1Space (Condensed B attach) := by
     | base b =>
       have hpre : base attach ⁻¹' {x} = {b} := by
         ext a
-        simp [base, Condensed.ext_iff, hx]
+        simp only [mem_preimage, base, mem_singleton_iff, Condensed.ext_iff, hx,
+            RawPoint.base.injEq]
       rw [hpre]
       exact isClosed_singleton
     | cork j k y =>
       have hpre : base attach ⁻¹' {x} = ∅ := by
         ext a
-        simp [base, Condensed.ext_iff, hx]
+        simp only [mem_preimage, base, mem_singleton_iff, Condensed.ext_iff, hx, reduceCtorEq,
+            mem_empty_iff_false]
       rw [hpre]
       exact isClosed_empty
   · apply Set.Finite.isClosed
@@ -227,8 +228,8 @@ instance [T1Space B] : T1Space (Condensed B attach) := by
       apply (show ({DoubleJones.Space.neg, .pos} :
           Set BernsteinNiemytzkiCorkscrew.Space).Finite by simp).subset
       rintro (_ | _ | ⟨k, y⟩) h
-      · simp
-      · simp
+      · simp only [mem_insert_iff, mem_singleton_iff, reduceCtorEq, or_false]
+      · simp only [mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_true]
       · change Condensed.mk (.cork i k y) = x at h
         have := congrArg Condensed.toRaw h
         rw [hx] at this
@@ -237,8 +238,8 @@ instance [T1Space B] : T1Space (Condensed B attach) := by
       apply (show ({DoubleJones.Space.point k₀ y₀, DoubleJones.Space.neg, .pos} :
           Set BernsteinNiemytzkiCorkscrew.Space).Finite by simp).subset
       rintro (_ | _ | ⟨k, y⟩) h
-      · simp
-      · simp
+      · simp only [mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_false, or_true]
+      · simp only [mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_true]
       · change Condensed.mk (.cork i k y) = x at h
         have heq := congrArg Condensed.toRaw h
         rw [hx] at heq
@@ -376,8 +377,8 @@ instance [RegularSpace B] : RegularSpace (Condensed B attach) := by
     have hd : tip b ≠ tip (!b) := fun h ↦ by cases b <;> cases tip_injective h
     refine inter_mem (isOpen_compl_singleton.mem_nhds hd) ?_
     by_cases hb : anchor attach i b ∈ U
-    · simpa [hb] using ((isOpen_iff.mp hu).2 i).mem_nhds hb
-    · simp [hb]
+    · simpa only [hb, ↓reduceIte] using ((isOpen_iff.mp hu).2 i).mem_nhds hb
+    · simp only [hb, ↓reduceIte, univ_mem]
   choose T hT hTb using fun i b ↦ (hasBasis_opens_closure _).mem_iff.mp (hbound i b)
   have htc (i : B ⊕ ℝ) (b c : Bool) : tip c ∈ closure (T i b) ↔ c = b := by
     constructor
@@ -465,10 +466,10 @@ private theorem tip_mem_endTail_iff (b c : Bool) : tip c ∈ endTail b ↔ c = b
   have hpos : tip true ∈ endTail true := h.choose_spec.choose_spec.2.2.2.1
   have hdisj := disjoint_endTail
   cases b <;> cases c
-  · simp [hneg]
-  · simp [disjoint_right.mp hdisj hpos]
-  · simp [disjoint_left.mp hdisj hneg]
-  · simp [hpos]
+  · simp only [hneg]
+  · simp only [disjoint_right.mp hdisj hpos, Bool.true_eq_false]
+  · simp only [disjoint_left.mp hdisj hneg, Bool.false_eq_true]
+  · simp only [hpos]
 
 /-- The expansion of a subset `V ⊆ B` using the fixed disjoint open end tails. -/
 def tailGrow (attach : (B ⊕ ℝ) → RawPoint B × RawPoint B) (V : Set B) :
@@ -534,7 +535,7 @@ theorem exists_open_retraction_of_isOpen {U : Set B} (hU : IsOpen U) :
   have hπ_base : ∀ (b : U), π ⟨base attach b.val, by simpa [← hpre] using b.property⟩ = b := by
     intro b
     apply Subtype.ext
-    have hmem : base attach b.val ∈ W := by simpa [← hpre] using b.property
+    have hmem : base attach b.val ∈ W := by simpa only [← hpre, mem_preimage] using b.property
     exact eq_of_mem_tailGrow_singleton (hπ_reach ⟨base attach b.val, hmem⟩)
       (Reached.baseSeed b.val rfl)
   have hπ_cont : Continuous π := by
@@ -634,7 +635,7 @@ instance [LocallyPathConnectedSpace B] : LocallyPathConnectedSpace (Condensed B 
           (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
         continuous_toFun := γ.continuous.comp
           ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
-        source' := by simp
+        source' := by simp only [Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source]
         target' := by simp }
     exact ⟨δ, fun s ↦ hγ _⟩
   exact ⟨C, hC_open.mem_nhds hxC, hCpc, fun y hy ↦ hOU hy.target_mem⟩
@@ -648,7 +649,7 @@ theorem not_locallyConnectedSpace_of_not (hB : ¬LocallyConnectedSpace B) :
   refine locallyConnectedSpace_iff_connected_subsets.mpr fun b U hU ↦ ?_
   obtain ⟨O, hOU, hO, hbO⟩ := mem_nhds_iff.mp hU
   obtain ⟨W, hW, hpre, π, hπ, hπbase⟩ := exists_open_retraction_of_isOpen (attach := attach) hO
-  have hbW : base attach b ∈ W := by simpa [← hpre] using hbO
+  have hbW : base attach b ∈ W := by simpa only [← hpre, mem_preimage] using hbO
   obtain ⟨C, hCnhds, hCc, hCW⟩ :=
     locallyConnectedSpace_iff_connected_subsets.mp hX (base attach b) W (hW.mem_nhds hbW)
   let C' : Set W := Subtype.val ⁻¹' C
@@ -685,7 +686,7 @@ theorem not_locallyPathConnectedSpace_of_not (hB : ¬LocallyPathConnectedSpace B
   refine ⟨fun b ↦ hasBasis_self.mpr fun U hU ↦ ?_⟩
   obtain ⟨O, hOU, hO, hbO⟩ := mem_nhds_iff.mp hU
   obtain ⟨W, hW, hpre, π, hπ, hπbase⟩ := exists_open_retraction_of_isOpen (attach := attach) hO
-  have hbW : base attach b ∈ W := by simpa [← hpre] using hbO
+  have hbW : base attach b ∈ W := by simpa only [← hpre, mem_preimage] using hbO
   obtain ⟨C, ⟨hCnhds, hCpc⟩, hCW⟩ :=
     (LocallyPathConnectedSpace.path_connected_basis (base attach b)).mem_iff.mp (hW.mem_nhds hbW)
   let C' : Set W := Subtype.val ⁻¹' C
@@ -761,8 +762,8 @@ theorem closedEmbedding_bandMap (n : ℤ) : IsClosedEmbedding (bandMap attach n)
         apply (show ({DoubleJones.Space.neg, .pos} :
             Set BernsteinNiemytzkiCorkscrew.Space).Finite by simp).subset
         rintro (_ | _ | ⟨k, y⟩) hx
-        · simp
-        · simp
+        · simp only [mem_insert_iff, mem_singleton_iff, reduceCtorEq, or_false]
+        · simp only [mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_true]
         · obtain ⟨⟨j, z⟩, hz, he⟩ := hx.1
           change Condensed.mk (.cork j (gluing.slot n z) z) = Condensed.mk (.cork i k y) at he
           cases he
@@ -872,10 +873,10 @@ instance pathConnectedSpace : PathConnectedSpace (HewittBaseCondensation B) wher
 /-- `HewittBaseCondensation B` is path preconnected. -/
 theorem pathPreconnectedSpace : PathPreconnectedSpace (HewittBaseCondensation B) := inferInstance
 
-/-- `HewittBaseCondensation B` is arc connected when `B` is T₁ and regular. -/
-theorem arcConnectedSpace [T1Space B] [RegularSpace B] :
-    ArcConnectedSpace (HewittBaseCondensation B) :=
-  arcConnectedSpace_of_t2_pathPreconnected
+/-- `HewittBaseCondensation B` is injectively path connected when `B` is T₁ and regular. -/
+theorem injectivelyPathConnectedSpace [T1Space B] [RegularSpace B] :
+    InjectivelyPathConnectedSpace (HewittBaseCondensation B) :=
+  injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 /-- `HewittBaseCondensation B` is locally connected when `B` is locally connected. -/
 theorem locallyConnectedSpace [LocallyConnectedSpace B] :
@@ -885,11 +886,12 @@ theorem locallyConnectedSpace [LocallyConnectedSpace B] :
 theorem locallyPathConnectedSpace [LocallyPathConnectedSpace B] :
     LocallyPathConnectedSpace (HewittBaseCondensation B) := inferInstance
 
-/-- `HewittBaseCondensation B` is locally arc connected when `B` is T₁, regular, and locally
-path connected. -/
-theorem locallyArcConnectedSpace [T1Space B] [RegularSpace B] [LocallyPathConnectedSpace B] :
-    LocallyArcConnectedSpace (HewittBaseCondensation B) :=
-  locallyArcConnectedSpace_of_t2_locallyPathConnected
+/-- `HewittBaseCondensation B` is locally injectively path connected when `B` is T₁, regular, and
+locally path connected. -/
+theorem locallyInjectivelyPathConnectedSpace [T1Space B] [RegularSpace B]
+    [LocallyPathConnectedSpace B] :
+    LocallyInjectivelyPathConnectedSpace (HewittBaseCondensation B) :=
+  locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- `HewittBaseCondensation B` is countably metacompact when `B` is countably metacompact. -/
 theorem countablyMetacompactSpace [CountablyMetacompactSpace B] :
@@ -899,3 +901,93 @@ theorem countablyMetacompactSpace [CountablyMetacompactSpace B] :
 end HewittBaseCondensation
 
 end TopologyByExample
+
+namespace TopologyByExample.OpenProblems.Solutions.Sweep30BConstructions
+
+open TopologyByExample Set TopologicalSpace
+
+/-- The corkscrew copy index of a point in `HewittBaseCondensation.Condensed B attach`, if it is
+not a base point. -/
+private def hewittBaseIdx {B : Type} {attach : (B ⊕ ℝ) → HewittBaseCondensation.RawPoint B ×
+    HewittBaseCondensation.RawPoint B}
+    (x : HewittBaseCondensation.Condensed B attach) : Option (B ⊕ ℝ) :=
+  match x.toRaw with
+  | .base _ => none
+  | .cork i _ _ => some i
+
+/-- `HewittBaseCondensation.Condensed B attach` is never separable (for any `B` and `attach`). -/
+theorem hewittBaseCondensation_not_separableSpace {B : Type} [TopologicalSpace B]
+    (attach : (B ⊕ ℝ) → HewittBaseCondensation.RawPoint B × HewittBaseCondensation.RawPoint B) :
+    ¬SeparableSpace (HewittBaseCondensation.Condensed B attach) := by
+  open HewittBaseCondensation in
+  intro _
+  obtain ⟨D, hDcount, hDdense⟩ := exists_countable_dense (Condensed B attach)
+  let J : ℕ → Set (B ⊕ ℝ) := Nat.rec
+    { i | ∃ x ∈ D, hewittBaseIdx x = some i }
+    (fun _ prev ↦ { i | ∃ j ∈ prev, ∃ b : Bool, hewittBaseIdx (anchor attach j b) = some i })
+  have hJcount : ∀ n, (J n).Countable := by
+    intro n
+    induction n with
+    | zero =>
+      have hsub : J 0 ⊆ (fun o : Option (B ⊕ ℝ) ↦ o.elim (Sum.inr 0) id) ''
+          (hewittBaseIdx '' D) := by
+        rintro i ⟨x, hxD, hxi⟩
+        exact ⟨some i, ⟨x, hxD, hxi⟩, rfl⟩
+      exact ((hDcount.image hewittBaseIdx).image _).mono hsub
+    | succ n ih =>
+      let f : (B ⊕ ℝ) × Bool → Option (B ⊕ ℝ) := fun p ↦ hewittBaseIdx (anchor attach p.1 p.2)
+      have hprod : (J n ×ˢ (univ : Set Bool)).Countable := ih.prod Set.countable_univ
+      have hsub : J (n + 1) ⊆ (fun o : Option (B ⊕ ℝ) ↦ o.elim (Sum.inr 0) id) ''
+          (f '' (J n ×ˢ (univ : Set Bool))) := by
+        rintro i ⟨j, hj, b, hjb⟩
+        exact ⟨some i, ⟨(j, b), ⟨hj, trivial⟩, hjb⟩, rfl⟩
+      exact ((hprod.image f).image _).mono hsub
+  let Jall : Set (B ⊕ ℝ) := ⋃ n, J n
+  have hJall_count : Jall.Countable := Set.countable_iUnion hJcount
+  have hex : ∃ i₀ : B ⊕ ℝ, i₀ ∉ Jall := by
+    by_contra h
+    push Not at h
+    have hcount : Countable (B ⊕ ℝ) :=
+      (Set.countable_univ_iff.1 (by rwa [eq_univ_of_forall h] at hJall_count))
+    have hR : Countable ℝ := Function.Injective.countable (Sum.inr_injective (α := B) (β := ℝ))
+    exact (not_le_of_gt Cardinal.aleph0_lt_continuum) (Cardinal.mk_real ▸ Cardinal.mk_le_aleph0)
+  obtain ⟨i₀, hi₀⟩ := hex
+  let W : Set (Condensed B attach) := { x | ∃ i ∉ Jall, hewittBaseIdx x = some i }
+  have hWopen : IsOpen W := by
+    rw [isOpen_iff]
+    refine ⟨?_, fun j ↦ ?_⟩
+    · have hpre : base attach ⁻¹' W = ∅ := by
+        ext b
+        simp [W, hewittBaseIdx, base]
+      rw [hpre]
+      exact isOpen_empty
+    · by_cases hj : j ∈ Jall
+      · obtain ⟨n, hjn⟩ := mem_iUnion.1 hj
+        have hpre : copy attach j ⁻¹' W = ∅ := by
+          ext t
+          simp only [mem_preimage, mem_empty_iff_false, iff_false]
+          rintro ⟨i, hi, hti⟩
+          cases t with
+          | neg =>
+            exact hi (mem_iUnion.2 ⟨n + 1, j, hjn, false, hti⟩)
+          | pos =>
+            exact hi (mem_iUnion.2 ⟨n + 1, j, hjn, true, hti⟩)
+          | point k y =>
+            have hji : j = i := Option.some.inj hti
+            exact hi (hji ▸ hj)
+        rw [hpre]
+        exact isOpen_empty
+      · rw [← isClosed_compl_iff]
+        have hsub : (copy attach j ⁻¹' W)ᶜ ⊆ {DoubleJones.Space.neg, DoubleJones.Space.pos} := by
+          intro t ht
+          cases t with
+          | neg => exact Or.inl rfl
+          | pos => exact Or.inr rfl
+          | point k y => exact (ht ⟨j, hj, rfl⟩).elim
+        exact ((Set.finite_singleton _).union (Set.finite_singleton _)).subset hsub |>.isClosed
+  have hWne : W.Nonempty :=
+    ⟨⟨.cork i₀ 0 (Niemytzki.axisPt 0)⟩, i₀, hi₀, rfl⟩
+  obtain ⟨x, ⟨i, hi, hxi⟩, hxD⟩ := hDdense.inter_open_nonempty W hWopen hWne
+  exact hi (mem_iUnion.2 ⟨0, x, hxD, hxi⟩)
+
+end TopologyByExample.OpenProblems.Solutions.Sweep30BConstructions

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.KleinProducts.Sphere.Stick"
-  module: TopologyByExample.Spaces.CWKleinProducts
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the product of the Klein bottle and the two-sphere with an attached interval
 ---

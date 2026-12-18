@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10821
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10821.curated100Frontier10821
+notes: >-
+  Coarsen the rigid dendrite minus its root so that an open set meeting an infinite closed discrete
+  set A contains all but finitely many points of A. Paths survive, so the space is arc connected; A
+  carries the cofinite topology, so the sets A minus a finite set are compact with empty
+  intersection and the space is not well-filtered; points of A are exactly those not separated from
+  another point, so a homeomorphism preserves A, is continuous for the original topology and is the
+  identity. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution with an upper ray topology on a decorated real line; Claude
+  Opus 5.5 repaired it with the cofinite trace on the rigid dendrite above and formalized it. An
+  earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

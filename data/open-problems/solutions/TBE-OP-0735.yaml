@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0735
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.EscapePowers.op0735
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH use the Boolean cube construction in Solutions.Escape for the example of
+  Vaughan (1976). The full product fails countable compactness by the diagonal sequence.
+  The clopen neighbourhood at index α is countable because its points are indexed by
+  ordinals at most α. Countable compactness and regularity then turn the Gδ points into
+  first countability.

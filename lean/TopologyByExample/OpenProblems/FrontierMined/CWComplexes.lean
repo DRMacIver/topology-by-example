@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Compact connected CW complexes

@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import TopologyByExample.Theorems.PolishSpacesExamples
+public import Mathlib.Topology.GDelta.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 /-!
 # A contractible topological group that is not perfectly normal

@@ -5,13 +5,57 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.CountableDimension
-public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesOperators
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Theorems.BouquetClassical`
+
+Sparse DAG bundle of 2 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.CountableDimension
+section _Consolidated_001
+
+/-!
+# Countable spaces are countable-dimensional
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+public section
+
+open Set
+
+namespace TopologyByExample
+
+/-- Singletons give a countable cover by zero-dimensional subspaces. -/
+theorem countableDimensionalSpace_of_countable {X : Type*} [TopologicalSpace X] [Countable X] :
+    CountableDimensionalSpace X := by
+  cases isEmpty_or_nonempty X with
+  | inl h => exact PolishSpaces.countableDimensional_of_isEmpty
+  | inr h =>
+    obtain ⟨f, hf⟩ := exists_surjective_nat X
+    refine ⟨fun n ↦ {f n}, eq_univ_of_forall fun x ↦ ?_, fun _ ↦ inferInstance⟩
+    obtain ⟨n, rfl⟩ := hf x
+    exact mem_iUnion.mpr ⟨n, rfl⟩
+
+end TopologyByExample
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Theorems.BouquetClassical
+section _Consolidated_002
 
 /-!
 # Category, sequences and size in Knaster–Kuratowski bouquets
@@ -160,10 +204,11 @@ private theorem inner_card : #KInner = 𝔠 := by
 
 omit [TopologicalSpace D] in
 /-- The size is the larger of the size of the base and the continuum. -/
-theorem card [Nonempty D] : #(KnasterDowkerBouquet D) = max #D 𝔠 := by
+theorem card {D : Type*} [Nonempty D] :
+    #(KnasterDowkerBouquet D) = max #D 𝔠 := by
   let d : D := Classical.ofNonempty
   refine le_antisymm ?_ (max_le (mk_le_of_injective base_injective)
-    (inner_card.ge.trans (mk_le_of_injective (petal_injective d))))
+    (by simpa [inner_card] using (lift_mk_le'.mpr ⟨⟨_, petal_injective d⟩⟩)))
   let a := max #D 𝔠
   have ha : ℵ₀ ≤ a := aleph0_le_continuum.trans (le_max_right _ _)
   let f : Unit ⊕ D ⊕ (D × KInner) → KnasterDowkerBouquet D :=
@@ -175,14 +220,15 @@ theorem card [Nonempty D] : #(KnasterDowkerBouquet D) = max #D 𝔠 := by
     | base x => exact ⟨.inr (.inl x),rfl⟩
     | petal x z => exact ⟨.inr (.inr (x,z)),rfl⟩
   apply (mk_le_of_surjective hf).trans
-  simp only [mk_sum,mk_prod,lift_id,inner_card,mk_unit]
+  simp only [mk_sum,mk_prod,lift_id,inner_card,mk_unit,lift_continuum,lift_one,lift_uzero]
   have hd : #D ≤ a := le_max_left _ _
   have hp := (mul_le_mul' hd (show 𝔠 ≤ a from le_max_right _ _)).trans_eq (mul_eq_self ha)
   exact (add_le_add (one_le_aleph0.trans ha)
     ((add_le_add hd hp).trans_eq (Cardinal.add_eq_self ha))).trans_eq (Cardinal.add_eq_self ha)
 
 /-- Countable collar and apex bases suffice whenever the index space is first countable. -/
-theorem first [FirstCountableTopology D] : FirstCountableTopology (KnasterDowkerBouquet D) := by
+theorem first {D : Type*} [TopologicalSpace D] [FirstCountableTopology D] :
+    FirstCountableTopology (KnasterDowkerBouquet D) := by
   constructor
   intro x
   cases x with
@@ -372,3 +418,6 @@ theorem tight_of_radial [hr : RadialSpace (KnasterDowkerBouquet D)] : CountablyT
   exact ⟨y (b n),hw,⟨n,rfl⟩⟩
 
 end TopologyByExample.KnasterDowkerBouquet
+
+end
+end _Consolidated_002

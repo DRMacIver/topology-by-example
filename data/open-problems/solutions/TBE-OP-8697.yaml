@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8697
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8697.curated100Frontier8697
+notes: >-
+  A fan in the plane of open segments from the origin whose directions converge to a missing segment
+  is Hausdorff but not locally compact at the origin. Its one-point compactification is compact and
+  not Hausdorff, so its square is not KC; it has unique sequential limits; and it is locally arc
+  connected, points near infinity running up their segments. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a
+  one-point extension of a cone in ℓ²; Claude Opus 5.5 repaired it with the planar fan above and
+  formalized it. An earlier formalization attempt skipped the problem; this retry succeeded.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

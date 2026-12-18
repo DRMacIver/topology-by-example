@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8685
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8685.curated100Frontier8685
+notes: >-
+  Join a bottom and a top point by continuum many open intervals; neighbourhoods of the bottom
+  contain all but countably many intervals, those of the top all but finitely many. Each closed
+  interval is an arc and basic neighbourhoods are stars or intervals, so the space is locally arc
+  connected; no sequence converges to both poles; and the top with the midpoints is compact but not
+  closed, so the space is not KC. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution with a fan of intervals over the
+  probability simplex of βℕ; Claude Opus 5.5 replaced it with the new construction above and
+  formalized it. An earlier formalization attempt skipped the problem; this retry succeeded.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

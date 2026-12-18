@@ -1,0 +1,62 @@
+\subsection*{Why thirteen points are necessary}
+
+The key restriction is on the fundamental group alone. We give an
+edge-label proof of the small-space bound of Cianci and Ottina
+\cite[Theorems~3.7 and 5.7]{cianci-ottina}.
+
+\begin{theorem}\label{thm:twelve-free}
+If the component of $x$ in a finite $T_0$ space has at most twelve
+points, then $\pi_1(X,x)$ is free.
+\end{theorem}
+\begin{proof}
+Work in the given component. Use the tree labels in
+\cref{prop:edge-groupoid} with values in $G=\pi_1(X,x)$ representing
+the identity. Suppose we can colour the points red and blue so that on
+each colour the labels are trivial after a change of gauge. Equivalently,
+all monochromatic loops map trivially to $G$, since the product along
+a path from a chosen root in each monochromatic component then gives a
+well-defined potential. Read the gauged label $g$ on a red-to-blue edge
+as a generator $[g]$ of the free group on the set $G$, use inverse letters
+on reversed edges and the empty word within a colour. Every triangle
+still closes: either all its letters are empty or its two crossing edges
+cancel. Thus the holonomy lifts through the free group. Evaluation
+$[g]\mapsto g$ recovers the identity on $G$ up to conjugation, so the
+lift is injective. The Nielsen--Schreier theorem gives freeness.
+
+Pass to a Stong core first, preserving the fundamental group. A singleton
+is immediate. Write $A,B,C$ for the maxima, minima and remaining points,
+of sizes $a,b,c$. If $C$ is empty, colour the two antichains separately.
+For $t\in C$ put $U_t=A\cap\up{t}$ and $D_t=B\cap\dn{t}$. Both have
+size at least two: if there is a unique maximum above $t$, a maximal
+nonmaximum above or equal to $t$ would be up-beat. Use duality below.
+
+If $C\subseteq\up{v}\cup\dn{u}$ for some $u\in A,v\in B$, colour $A$
+and the middle points above $v$ red and the rest blue. All red edges
+lie in $\up{v}$, all blue edges in $\dn{u}$, so the cones supply the
+required potentials. Otherwise the rectangles
+$(A\setminus U_t)\times(B\setminus D_t)$ cover $A\times B$. Consequently
+with $s=a+b$,
+\[
+ 1\le c(1-2/a)(1-2/b)\le(12-s)(1-4/s)^2\le1.
+\]
+The middle bound uses $ab\le s^2/4$ and the last follows from
+$s^2-(12-s)(s-4)^2=(s-8)^2(s-3)$. Equality forces $a=b=c=4$,
+all $U_t,D_t$ of size two, and a partition into four rectangles.
+
+No three $U_t$ coincide, since a row omitted by their rectangles would
+be covered by a single rectangle missing two columns. Likewise no three
+$D_t$ coincide. Fix $t_1$ and choose a partner $t_2$ so that
+$U_{t_1}\ne U_{t_2}$ and the remaining pair satisfies
+$D_{t_3}\ne D_{t_4}$. Each condition excludes at most one of three
+choices. The first two upper cones meet in at most one point: they
+have at most one common maximum, and any common nonmaximum would have
+two maxima above it. Dually the last two lower cones meet in at most
+one point. Colour $A,t_1,t_2$ red and $B,t_3,t_4$ blue. On each side
+the two cone potentials can be made to agree at the possible common
+point by a constant left multiplication. This completes the colouring.
+\end{proof}
+
+In particular $H_1$ is free abelian on each such component, and a
+rationally acyclic component of this size is simply connected. The
+stronger assertion excluding integral torsion in \emph{every} degree
+below thirteen points is \cite[Theorem~5.9]{cianci-ottina}.

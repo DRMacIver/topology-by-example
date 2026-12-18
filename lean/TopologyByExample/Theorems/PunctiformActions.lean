@@ -5,15 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.AbelianOrbitCore
+public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.CountableOpenOrbits
-public import TopologyByExample.Theorems.MetricIsolatedActions
-public import TopologyByExample.Theorems.CdhOrbits
-public import TopologyByExample.Theorems.HomeomorphismGroupBoost
-public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
 import all TopologyByExample.Theorems.PolishSpacesCompactDim
+public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 import all TopologyByExample.Theorems.ScatteredActions
+public import TopologyByExample.Theorems.SparseTwin075
 
 /-!
 # Local compactness in punctiform spaces with restricted homeomorphism groups

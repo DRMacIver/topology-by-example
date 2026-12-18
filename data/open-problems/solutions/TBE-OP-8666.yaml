@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8666
+resolution: disproved
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesBiconnectedCompact.not_op8666"
+points: 20
+notes: >-
+  Disproved in ZFC: every limit-point-compact biconnected space is countably compact. From a countable open cover with no finite subcover, pass to an increasing open cover and recursively extract points outside each stage; limit-point compactness on two disjoint tails produces two disjoint non-singleton connected pairs {x_j, y} (with y in closure {x_j}), contradicting biconnectedness.

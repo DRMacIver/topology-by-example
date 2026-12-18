@@ -5,15 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Rat.Denumerable
 public import Mathlib.Topology.ClopenBox
-public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.MetricSpace.Thickening
-public import Mathlib.Topology.Perfect
-public import TopologyByExample.Theorems.ClopenCorrespondence
-public import TopologyByExample.Theorems.ClopenHomeomorphism
-public import TopologyByExample.Theorems.MillerComposants
 public import TopologyByExample.Theorems.MillerFreshPoints
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Complete metric biconnected space theorems (part 1)

@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Irreducible
 public import TopologyByExample.Theorems.DispersionPoint
-public import Mathlib.Order.Filter.Ultrafilter.Basic
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Attaching a free ultrafilter to a distinguished subset

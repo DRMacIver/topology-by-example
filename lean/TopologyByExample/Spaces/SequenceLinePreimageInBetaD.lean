@@ -6,11 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactification.StoneCech
 public import TopologyByExample.Spaces.DiagonalSequenceLine
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
-public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.SparseTwin008
 
 /-!
 # The preimage of the diagonal sequence line in `βD`

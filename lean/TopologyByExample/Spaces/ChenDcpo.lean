@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ChenCore
-public import TopologyByExample.Theorems.FirstCountableWellFilteredSober
+public import TopologyByExample.Spaces.TinyBundle020
 public import TopologyByExample.Theorems.SecondScottSobriety
+import TopologyByExample.Spaces.ChenScott
 
 /-!
 # A compact second-countable core-compact non-sober Scott dcpo

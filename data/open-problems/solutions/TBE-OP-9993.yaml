@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9993
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9993.curated100Frontier9993
+notes: >-
+  The fourteen-point finite T₀ model of the circle, with the topology of upper sets, has the
+  fixed-point property (a checked search certificate) and no beat points, so by Stong's theorem it
+  is not contractible. In a finite space with the topology of upper sets a maximal point of a
+  nonempty set is isolated in it, so the space is scattered. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with the
+  face poset of a punctured Poincaré homology sphere; Claude Opus 5.5 repaired it with the library's
+  fourteen-point finite model of the circle and formalized it. An earlier formalization attempt
+  skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

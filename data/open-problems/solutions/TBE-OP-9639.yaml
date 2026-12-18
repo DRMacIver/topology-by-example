@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9639
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9639.curated100Frontier9639
+notes: >-
+  The group of finitely supported ZMod 2-valued functions with coordinate sum 0, on coordinates a
+  marker, rows indexed by ℝ, columns indexed by ℕ and cells, with the product topology, is
+  Fréchet–Urysohn (hence radial); the sets of marker-plus-row and marker-plus-column points are
+  closed and disjoint but cannot be separated. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 simplified
+  Astra's witness to the group of even finitely supported functions above and formalized it. An
+  earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

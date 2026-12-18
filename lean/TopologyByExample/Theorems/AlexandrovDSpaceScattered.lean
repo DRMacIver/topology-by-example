@@ -5,9 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Alexandrov $d$-spaces are scattered

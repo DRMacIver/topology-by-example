@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Order.BooleanSubalgebra
 public import Mathlib.Order.Cover
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Minimal extensions of Boolean subalgebras

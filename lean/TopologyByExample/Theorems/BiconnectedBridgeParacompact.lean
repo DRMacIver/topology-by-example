@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
-public import TopologyByExample.Theorems.BiconnectedBridgeTreeRegularity
-public import TopologyByExample.Theorems.BiconnectedBridgeTransfersSeparation
-public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.TinyBundle053
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Paracompactness of the ultrafilter bridge tree
@@ -131,7 +129,7 @@ theorem paracompactSpace_of_sigma_locallyFinite [RegularSpace X]
     have hcl : IsClosed (⋃ k : D, (k.val : Set X)) :=
       hlf_sub.isClosed_iUnion fun k ↦ hKc k.val k.val.property
     have heq : (⋃ k ∈ D, (k : Set X)) = ⋃ k : D, (k.val : Set X) := by
-      ext x; simp
+      ext x; simp only [iUnion_coe_set, mem_iUnion, exists_prop, exists_and_right]
     rw [heq]
     exact hcl.isOpen_compl
   have hFsubG : ∀ f : F, (f : Set X) ⊆ G f := fun f x hxf ↦ by
@@ -172,7 +170,7 @@ end Michael
 
 namespace BiconnectedBridgeTree
 
-variable {B : Type} [TopologicalSpace B]
+variable {B : Type*} [TopologicalSpace B]
 
 /-- Closedness of the depth-at-most-`k` truncation of the bridge tree. -/
 private theorem isClosed_depth_le (k : ℕ) :
@@ -180,16 +178,16 @@ private theorem isClosed_depth_le (k : ℕ) :
   rw [isClosed_iff]
   refine ⟨?_, fun w ↦ ?_⟩
   · have : base ⁻¹' {x : BiconnectedBridgeTree B | x.depth ≤ k} = univ := by
-      ext b; simp [depth]
+      ext b; simp only [preimage_ofPred_eq, depth, zero_le, ofPred_true, mem_univ]
     rw [this]; exact isClosed_univ
   · by_cases hw : w.depth < k
     · have : copy w ⁻¹' {x : BiconnectedBridgeTree B | x.depth ≤ k} = univ := by
         ext y
         simp only [mem_preimage, mem_ofPred_eq, mem_univ, iff_true]
         rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-        · simpa [depth] using hw.le
-        · simp [depth]
-        · simpa [depth] using hw
+        · simpa only [copy_neg] using hw.le
+        · simp only [copy_topPt, depth, zero_le]
+        · simpa only [ne_eq, copy_ord, depth, Order.add_one_le_iff] using hw
       rw [this]
       exact isClosed_univ
     · by_cases hweq : w.depth = k
@@ -197,21 +195,28 @@ private theorem isClosed_depth_le (k : ℕ) :
             {neg} ∪ range topPt := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp [hweq]
-          · simp [depth]
-          · simp [depth, hweq, p.property.1, fun n ↦ (p.property.2 n).symm]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hweq, Std.le_refl,
+              singleton_union, mem_insert_iff, mem_range, true_or]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, depth, zero_le,
+              singleton_union, mem_insert_iff, mem_range, exists_apply_eq_apply, or_true]
+          · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, depth, hweq,
+              add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero, singleton_union,
+              mem_insert_iff, p.property.1, mem_range, fun n ↦ (p.property.2 n).symm, exists_const,
+              or_self]
         rw [this]
         exact isClosed_singleton.union (by simpa using isClosed_topPts univ)
       · have hwgt : k < w.depth := lt_of_le_of_ne (not_lt.mp hw) (Ne.symm hweq)
         have : copy w ⁻¹' {x : BiconnectedBridgeTree B | x.depth ≤ k} = range topPt := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp [not_le.mpr hwgt, topPt_ne_neg]
-          · simp [depth]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, not_le.mpr hwgt, mem_range,
+              topPt_ne_neg, exists_const]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, depth, zero_le, mem_range,
+              exists_apply_eq_apply]
           · simp [depth, not_le.mpr (lt_trans hwgt (Nat.lt_succ_self _)),
               fun n ↦ (p.property.2 n).symm]
         rw [this]
-        simpa using isClosed_topPts univ
+        simpa only [image_univ] using isClosed_topPts univ
 
 /-- Upward open extension of a depth-`d` subset `S ⊆ u \ closure G` inside `u \ closure G`. -/
 private def inExt (d : ℕ) (S u G : Set (BiconnectedBridgeTree B)) :
@@ -299,7 +304,7 @@ private theorem not_inExt_of_depth_lt {d : ℕ} {S u G : Set (BiconnectedBridgeT
     dsimp only [inExt]
     have hne : ¬(v.depth + 1 = d) := by omega
     have hng : ¬(d < v.depth + 1) := by omega
-    simp [hne, hng]
+    simp only [hne, ↓reduceIte, hng, not_false_eq_true]
 
 omit [TopologicalSpace B] in
 private theorem not_upCone_of_depth_lt {d : ℕ} {O : Set (BiconnectedBridgeTree B)}
@@ -312,7 +317,7 @@ private theorem not_upCone_of_depth_lt {d : ℕ} {O : Set (BiconnectedBridgeTree
     dsimp only [upCone]
     have hne : ¬(v.depth + 1 = d) := by omega
     have hng : ¬(d < v.depth + 1) := by omega
-    simp [hne, hng]
+    simp only [hne, ↓reduceIte, hng, not_false_eq_true]
 
 private theorem isOpen_inExt {d : ℕ} {S u G : Set (BiconnectedBridgeTree B)}
     (hu : IsOpen u) (hAG : range (apex (B := B)) ⊆ G)
@@ -326,9 +331,10 @@ private theorem isOpen_inExt {d : ℕ} {S u G : Set (BiconnectedBridgeTree B)}
   · by_cases hd : d = 0
     · subst hd
       convert hSbase rfl using 1
-      ext b; simp [inExt]
+      ext b; simp only [preimage_ofPred_eq, inExt, true_and, mem_ofPred_eq, mem_preimage]
     · have : base ⁻¹' {x | inExt d S u G x} = ∅ := by
-        ext b; simp [inExt, hd]
+        ext b; simp only [preimage_ofPred_eq, inExt, hd, false_and, ofPred_false,
+            mem_empty_iff_false]
       rw [this]
       exact isOpen_empty
   · by_cases h1 : w.depth + 1 = d
@@ -337,9 +343,10 @@ private theorem isOpen_inExt {d : ℕ} {S u G : Set (BiconnectedBridgeTree B)}
         ext y
         rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
         · have hw_not : ¬inExt d S u G w := not_inExt_of_depth_lt (by omega)
-          simp [hw_not, hS.2.1]
-        · simp [inExt, hS.2.2 n]
-        · simp [inExt, h1]
+          simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_not, mem_preimage, hS.2.1]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, inExt, mem_preimage, hS.2.2 n]
+        · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, inExt, h1, ↓reduceIte,
+            mem_preimage]
       rw [heq]
       exact hS.1
     · by_cases h2 : d < w.depth + 1
@@ -350,27 +357,32 @@ private theorem isOpen_inExt {d : ℕ} {S u G : Set (BiconnectedBridgeTree B)}
           have heq : copy w ⁻¹' {x | inExt d S u G x} = copy w ⁻¹' (u \ closure G) := by
             ext y
             rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-            · simp [hw, hwu.1, hwu.2]
+            · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw, preimage_sdiff,
+                Set.mem_sdiff, mem_preimage, hwu.1, hwu.2, not_false_eq_true, and_self]
             · have hap : apex n ∈ closure G := subset_closure (hAG ⟨n, rfl⟩)
-              simp [inExt, hap]
-            · simp [inExt, h1, h2, hw]
+              simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, inExt, preimage_sdiff,
+                  Set.mem_sdiff, mem_preimage, hap, not_true_eq_false, and_false]
+            · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, inExt, h1, ↓reduceIte,
+                h2, hw, Set.mem_sdiff, true_and, preimage_sdiff, mem_preimage]
           rw [heq]
           exact (hu.sdiff isClosed_closure).preimage (continuous_copy w)
         · have heq : copy w ⁻¹' {x | inExt d S u G x} = ∅ := by
             ext y
             rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-            · simp [hw]
-            · simp [inExt]
-            · simp [inExt, h1, h2, hw]
+            · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw, mem_empty_iff_false]
+            · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, inExt, mem_empty_iff_false]
+            · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, inExt, h1, ↓reduceIte,
+                h2, hw, Set.mem_sdiff, false_and, mem_empty_iff_false]
           rw [heq]
           exact isOpen_empty
       · have heq : copy w ⁻¹' {x | inExt d S u G x} = ∅ := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
           · have hw_not : ¬inExt d S u G w := not_inExt_of_depth_lt (by omega)
-            simp [hw_not]
-          · simp [inExt]
-          · simp [inExt, h1, h2]
+            simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_not, mem_empty_iff_false]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, inExt, mem_empty_iff_false]
+          · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, inExt, h1, ↓reduceIte,
+              h2, mem_empty_iff_false]
         rw [heq]
         exact isOpen_empty
 
@@ -384,9 +396,10 @@ private theorem isOpen_upCone {d : ℕ} {O : Set (BiconnectedBridgeTree B)}
   · by_cases hd : d = 0
     · subst hd
       convert hObase rfl using 1
-      ext b; simp [upCone]
+      ext b; simp only [preimage_ofPred_eq, upCone, true_and, mem_ofPred_eq, mem_preimage]
     · have : base ⁻¹' {x | upCone d O x} = ∅ := by
-        ext b; simp [upCone, hd]
+        ext b; simp only [preimage_ofPred_eq, upCone, hd, false_and, ofPred_false,
+            mem_empty_iff_false]
       rw [this]
       exact isOpen_empty
   · by_cases h1 : w.depth + 1 = d
@@ -395,9 +408,10 @@ private theorem isOpen_upCone {d : ℕ} {O : Set (BiconnectedBridgeTree B)}
         ext y
         rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
         · have hw_not : ¬upCone d O w := not_upCone_of_depth_lt (by omega)
-          simp [hw_not, hO.2.1]
-        · simp [upCone, hO.2.2 n]
-        · simp [upCone, h1]
+          simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_not, mem_preimage, hO.2.1]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, upCone, mem_preimage, hO.2.2 n]
+        · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, upCone, h1, ↓reduceIte,
+            mem_preimage]
       rw [heq]
       exact hO.1
     · by_cases h2 : d < w.depth + 1
@@ -405,26 +419,32 @@ private theorem isOpen_upCone {d : ℕ} {O : Set (BiconnectedBridgeTree B)}
         · have heq : copy w ⁻¹' {x | upCone d O x} = (range topPt)ᶜ := by
             ext y
             rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-            · simp [hw, fun n ↦ (topPt_ne_neg n)]
-            · simp [upCone]
-            · simp [upCone, h1, h2, hw, fun n ↦ (p.property.2 n).symm]
+            · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw, mem_compl_iff, mem_range,
+                topPt_ne_neg, exists_const, not_false_eq_true]
+            · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, upCone, mem_compl_iff,
+                mem_range, exists_apply_eq_apply, not_true_eq_false]
+            · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, upCone, h1,
+                ↓reduceIte, h2, hw, mem_compl_iff, mem_range, fun n ↦ (p.property.2 n).symm,
+                exists_const, not_false_eq_true]
           rw [heq]
           exact (by simpa using isClosed_topPts univ : IsClosed (range topPt)).isOpen_compl
         · have heq : copy w ⁻¹' {x | upCone d O x} = ∅ := by
             ext y
             rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-            · simp [hw]
-            · simp [upCone]
-            · simp [upCone, h1, h2, hw]
+            · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw, mem_empty_iff_false]
+            · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, upCone, mem_empty_iff_false]
+            · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, upCone, h1,
+                ↓reduceIte, h2, hw, mem_empty_iff_false]
           rw [heq]
           exact isOpen_empty
       · have heq : copy w ⁻¹' {x | upCone d O x} = ∅ := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
           · have hw_not : ¬upCone d O w := not_upCone_of_depth_lt (by omega)
-            simp [hw_not]
-          · simp [upCone]
-          · simp [upCone, h1, h2]
+            simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_not, mem_empty_iff_false]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, upCone, mem_empty_iff_false]
+          · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, upCone, h1, ↓reduceIte,
+              h2, mem_empty_iff_false]
         rw [heq]
         exact isOpen_empty
 
@@ -460,13 +480,14 @@ private theorem upCone_of_anc_mem {d : ℕ} {O : Set (BiconnectedBridgeTree B)}
   induction x with
   | apex n => exact (hnotapex n rfl).elim
   | base b =>
-    have hd0 : d = 0 := by simpa [depth] using hd
+    have hd0 : d = 0 := by simpa only [depth, nonpos_iff_eq_zero] using hd
     exact ⟨hd0, hanc⟩
   | child w p ih =>
     dsimp only [upCone]
     by_cases heq : w.depth + 1 = d
     · rw [ite_eq_left heq]
-      have hanc' : anc d (.child w p) = .child w p := by simp [anc, heq]
+      have hanc' : anc d (.child w p) = .child w p := by simp only [anc, heq, Std.le_refl,
+          ↓reduceIte]
       rwa [← hanc']
     · have hlt : d < w.depth + 1 := lt_of_le_of_ne hd (Ne.symm heq)
       rw [ite_eq_right heq, ite_eq_left hlt]
@@ -478,7 +499,7 @@ private theorem anc_zero_ne_apex_of_upCone_zero {O : Set (BiconnectedBridgeTree 
     {x : BiconnectedBridgeTree B} (hx : upCone 0 O x) (n : ℕ) : anc 0 x ≠ .apex n := by
   induction x with
   | apex m => exact hx.elim
-  | base b => simp [anc]
+  | base b => simp only [anc, ne_eq, reduceCtorEq, not_false_eq_true]
   | child w p ih =>
     dsimp only [upCone] at hx
     have h1 : ¬(w.depth + 1 = 0) := Nat.succ_ne_zero _
@@ -572,14 +593,14 @@ private theorem stepZero [NormalSpace B] [ParacompactSpace B]
           have hdisj := inExt_disjoint_G (d := 0) (S := base '' (r : Set B)) (u := uR r) (G := G0)
             (by rintro _ ⟨b, hb, rfl⟩; exact (hRu r hb).2)
           exact Set.disjoint_left.mp hdisj hyE hyG
-        | base b => simp [anc] at hx
-        | child _ _ => simp [depth] at hdep
+        | base b => simp only [anc, reduceCtorEq] at hx
+        | child _ _ => simp only [depth, Nat.add_eq_zero_iff, one_ne_zero, and_false] at hdep
       · have hpos : 1 ≤ x.depth := Nat.pos_of_ne_zero hdep
         have hanc1 : anc 1 x ∈ range (child (.apex n)) := by
           have hdep1 : (anc 1 x).depth = 1 := anc_depth_eq hpos
           cases ha1 : anc 1 x with
-          | apex _ => simp [ha1, depth] at hdep1
-          | base _ => simp [ha1, depth] at hdep1
+          | apex _ => simp only [ha1, depth, zero_ne_one] at hdep1
+          | base _ => simp only [ha1, depth, zero_ne_one] at hdep1
           | child v q =>
             have hv0 : v.depth = 0 := by
               rw [ha1] at hdep1
@@ -592,7 +613,8 @@ private theorem stepZero [NormalSpace B] [ParacompactSpace B]
               | base _ => rfl
               | child w' p' ih =>
                 by_cases hw' : w'.depth + 1 ≤ 1
-                · simp [anc, hw']
+                · simp only [anc, hw', ↓reduceIte, nonpos_iff_eq_zero, Nat.add_eq_zero_iff,
+                    one_ne_zero, and_false]
                 · have h1' : anc 1 (.child w' p') = anc 1 w' :=
                     anc_child_of_lt (not_le.mp hw')
                   have h0' : anc 0 (.child w' p') = anc 0 w' :=
@@ -605,7 +627,7 @@ private theorem stepZero [NormalSpace B] [ParacompactSpace B]
               cases v with
               | apex _ => rfl
               | base _ => rfl
-              | child _ _ => simp [depth] at hv0
+              | child _ _ => simp only [depth, Nat.add_eq_zero_iff, one_ne_zero, and_false] at hv0
             rw [hanc0_v, hx] at hanc0_eq
             subst hanc0_eq
             exact ⟨q, rfl⟩
@@ -613,13 +635,13 @@ private theorem stepZero [NormalSpace B] [ParacompactSpace B]
           intro m hm
           have := anc_depth_eq hpos
           rw [hm] at this
-          simp [depth] at this
+          simp only [depth, zero_ne_one] at this
         let W1 : Set (BiconnectedBridgeTree B) := {y | upCone 1 (range (child (.apex n))) y}
         have hW1o : IsOpen W1 := isOpen_upCone (fun h ↦ (Nat.one_ne_zero h).elim) fun w hw ↦ by
           have hnotw : w ∉ range (child (.apex n)) := by
             rintro ⟨q, hq⟩
             rw [← hq] at hw
-            simp [depth] at hw
+            simp only [depth, zero_add, Nat.reduceAdd, OfNat.ofNat_ne_one] at hw
           have hnotap' : ∀ m : ℕ, apex (B := B) m ∉ range (child (.apex n)) := by
             rintro m ⟨q, hq⟩
             cases hq
@@ -630,16 +652,22 @@ private theorem stepZero [NormalSpace B] [ParacompactSpace B]
                 ({neg} ∪ range topPt)ᶜ := by
               ext z
               rcases bridge_cases z with rfl | ⟨m, rfl⟩ | ⟨p, rfl⟩
-              · simp
-              · simp
-              · simp [p.property.1, fun m ↦ (p.property.2 m).symm]
+              · simp only [mem_preimage, copy_neg, mem_range, reduceCtorEq, exists_false,
+                  singleton_union, mem_compl_iff, mem_insert_iff, true_or, not_true_eq_false]
+              · simp only [mem_preimage, copy_topPt, mem_range, reduceCtorEq, exists_false,
+                  singleton_union, mem_compl_iff, mem_insert_iff, exists_apply_eq_apply, or_true,
+                  not_true_eq_false]
+              · simp only [ne_eq, mem_preimage, copy_ord, mem_range, child.injEq, true_and,
+                  exists_eq, singleton_union, mem_compl_iff, mem_insert_iff, p.property.1,
+                  fun m ↦ (p.property.2 m).symm, exists_const, or_self, not_false_eq_true]
             rw [heq]
             exact (isClosed_singleton.union (by simpa using isClosed_topPts univ)).isOpen_compl
           · have heq : copy w ⁻¹' range (child (.apex n)) = ∅ := by
               ext z
               rcases bridge_cases z with rfl | ⟨m, rfl⟩ | ⟨p, rfl⟩
-              · simp [hnotw]
-              · simp
+              · simp only [mem_preimage, copy_neg, hnotw, mem_empty_iff_false]
+              · simp only [mem_preimage, copy_topPt, mem_range, reduceCtorEq, exists_false,
+                  mem_empty_iff_false]
               · simp only [mem_preimage, copy_ord, mem_range, mem_empty_iff_false, iff_false,
                   not_exists]
                 intro q hq
@@ -668,7 +696,7 @@ private theorem stepZero [NormalSpace B] [ParacompactSpace B]
     | child _ _ =>
       have := anc_depth_eq (Nat.zero_le x.depth)
       rw [hx] at this
-      simp [depth] at this
+      simp only [depth, Nat.add_eq_zero_iff, one_ne_zero, and_false] at this
   refine ⟨range ext0, forall_mem_range.mpr hext0_open, hext0_lf.on_range,
     forall_mem_range.mpr fun r ↦ ⟨uR r, huR r, inExt_subset_u (by
       rintro _ ⟨b, hb, rfl⟩; exact (hRu r hb).1)⟩, ?_⟩
@@ -684,7 +712,8 @@ private theorem stepZero [NormalSpace B] [ParacompactSpace B]
       · exact Or.inl (hrs hbr)
       · right
         exact mem_sUnion.mpr ⟨ext0 ⟨r, hrR, u, hu, hrs⟩, mem_range_self _, ⟨rfl, b, hbr, rfl⟩⟩
-  | child _ _ => simp [depth] at hx
+  | child _ _ => simp only [nonpos_iff_eq_zero, mem_ofPred_eq, depth, Nat.add_eq_zero_iff,
+      one_ne_zero, and_false] at hx
 
 /-- Local open refinement on a single bridge copy `copy w` separating `Wprev` from `closure Gk`. -/
 private theorem bridgeLocalRef
@@ -733,7 +762,7 @@ private theorem isOpen_childCone {k : ℕ} {w : BiconnectedBridgeTree B} (hwk : 
     · exact ho'sub hz (Or.inr ⟨m, rfl⟩)
     · rw [copy_ord] at heq
       have := congrArg depth heq
-      simp [depth] at this
+      simp only [depth] at this
       omega
   have hdisjA : ∀ n, apex n ∉ O := by
     rintro n ⟨z, hz, heq⟩
@@ -747,7 +776,7 @@ private theorem isOpen_childCone {k : ℕ} {w : BiconnectedBridgeTree B} (hwk : 
     have hpre : copy v ⁻¹' O = o' := by
       ext z
       rcases bridge_cases z with rfl | ⟨m, rfl⟩ | ⟨q, rfl⟩
-      · simp [hdisjW, show neg ∉ o' from fun h ↦ ho'sub h (Or.inl rfl)]
+      · simp only [mem_preimage, copy_neg, hdisjW, show neg ∉ o' from fun h ↦ ho'sub h (Or.inl rfl)]
       · simp [hdisjA m, show topPt m ∉ o' from fun h ↦ ho'sub h (Or.inr ⟨m, rfl⟩)]
       · constructor
         · rintro ⟨z', hz', heq⟩
@@ -763,8 +792,8 @@ private theorem isOpen_childCone {k : ℕ} {w : BiconnectedBridgeTree B} (hwk : 
   · have hpre : copy v ⁻¹' O = ∅ := by
       ext z
       rcases bridge_cases z with rfl | ⟨m, rfl⟩ | ⟨q, rfl⟩
-      · simp [hdisjW]
-      · simp [hdisjA m]
+      · simp only [mem_preimage, copy_neg, hdisjW, mem_empty_iff_false]
+      · simp only [mem_preimage, copy_topPt, hdisjA m, mem_empty_iff_false]
       · simp only [mem_preimage, copy_ord, mem_empty_iff_false, iff_false]
         rintro ⟨z', hz', heq⟩
         rcases bridge_cases z' with rfl | ⟨m, rfl⟩ | ⟨q', rfl⟩
@@ -817,10 +846,10 @@ private theorem stepSucc [NormalSpace B]
       · subst hvi
         have hneg_not : neg ∉ (i.2 : Set BiconnectedBridge.Space) := fun hn ↦
           hseedDisjW i ⟨neg, hn, copy_neg _⟩
-        simp [hseedDisjW i, hneg_not]
+        simp only [mem_preimage, copy_neg, hseedDisjW i, ↓reduceIte, hneg_not]
       · have hv_not : v ∉ seedS i := fun hmem ↦
           (hseedSub i hmem).2 (subset_closure (hFsubG (show v.depth ≤ k by omega)))
-        simp [hvi, hv_not]
+        simp only [mem_preimage, copy_neg, hv_not, hvi, ↓reduceIte, mem_empty_iff_false]
     · have htop_not : topPt n ∉ (i.2 : Set BiconnectedBridge.Space) := fun ht ↦
         hseedDisjApex i n ⟨topPt n, ht, copy_topPt _ n⟩
       by_cases hvi : v = i.1.val <;> simp [hvi, hseedDisjApex i n, htop_not]
@@ -832,7 +861,7 @@ private theorem stepSucc [NormalSpace B]
           rcases bridge_cases z' with rfl | ⟨m, rfl⟩ | ⟨q, rfl⟩
           · rw [copy_neg] at heq
             have := congrArg depth heq
-            simp [depth] at this
+            simp only [depth, Nat.left_eq_add, one_ne_zero] at this
           · rw [copy_topPt] at heq; cases heq
           · rw [copy_ord] at heq
             obtain ⟨_, rfl⟩ := child.inj heq
@@ -872,8 +901,10 @@ private theorem stepSucc [NormalSpace B]
     · have hge : k + 1 ≤ x.depth := Nat.succ_le_of_lt (not_le.mp hxle)
       have hdep : (anc (k + 1) x).depth = k + 1 := anc_depth_eq hge
       cases ha : anc (k + 1) x with
-      | apex _ => simp [ha, depth] at hdep
-      | base _ => simp [ha, depth] at hdep
+      | apex _ => simp only [ha, depth, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hdep
+      | base _ => simp only [ha, depth, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hdep
       | child w p =>
         have hwk : w.depth = k := by
           rw [ha] at hdep
@@ -923,7 +954,7 @@ private theorem stepSucc [NormalSpace B]
             have hwp : i.1 = wp := Subtype.ext heqw.symm
             cases i with
             | mk w' r' =>
-              dsimp at hwp heqw heqq hz1r
+              dsimp only [ne_eq] at hwp heqw heqq hz1r
               subst hwp
               exact ⟨r', ⟨q1.val, hz1r, hot (heqq ▸ hz2o'.1)⟩, rfl⟩
   refine ⟨range extK, forall_mem_range.mpr hextK_open, hextK_lf.on_range,
@@ -935,10 +966,12 @@ private theorem stepSucc [NormalSpace B]
   · exact Or.inl (hcovPrev hxle)
   · have hxeq : x.depth = k + 1 := by omega
     cases x with
-    | apex _ => simp [depth] at hxeq
-    | base _ => simp [depth] at hxeq
+    | apex _ => simp only [depth, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at hxeq
+    | base _ => simp only [depth, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at hxeq
     | child w p =>
-      have hwk : w.depth = k := by simpa [depth] using hxeq
+      have hwk : w.depth = k := by simpa only [depth, Nat.add_right_cancel_iff] using hxeq
       by_cases hxw : child w p ∈ Wprev
       · exact Or.inl hxw
       · let wp : Parent := ⟨w, hwk⟩
@@ -996,7 +1029,8 @@ theorem paracompactSpace [T1Space B] [NormalSpace B] [ParacompactSpace B] :
     induction k with
     | zero =>
       change UA ∪ ⋃₀ hStep0.choose = UA ∪ ⋃ j ≤ 0, ⋃₀ (seq j).val.1
-      ext x; simp [seq, s0]
+      ext x; simp only [nonpos_iff_eq_zero, mem_union, mem_sUnion, iUnion_iUnion_eq_left,
+          Nat.rec_zero, seq, s0]
     | succ k ih =>
       change (seq k).val.2 ∪ ⋃₀ (seq (k + 1)).val.1 = UA ∪ ⋃ j ≤ k + 1, ⋃₀ (seq j).val.1
       rw [ih]
@@ -1018,7 +1052,7 @@ theorem paracompactSpace [T1Space B] [NormalSpace B] [ParacompactSpace B] :
     if m % 2 = 0 then {uApex (m / 2)} else (seq (m / 2)).val.1
   refine ⟨V, ?_, ?_, ?_, ?_⟩
   · intro m v hv
-    dsimp [V] at hv
+    dsimp only [V] at hv
     split_ifs at hv with h
     · rw [mem_singleton_iff.mp hv]; exact hUo _ (huApex _)
     · exact (seq (m / 2)).property.1 v hv
@@ -1037,13 +1071,13 @@ theorem paracompactSpace [T1Space B] [NormalSpace B] [ParacompactSpace B] :
       exact hxj
   · intro m
     by_cases hm : m % 2 = 0
-    · have hEq : V m = {uApex (m / 2)} := by simp [V, hm]
+    · have hEq : V m = {uApex (m / 2)} := by simp only [hm, ↓reduceIte, V]
       rw [locallyFinite_subtype_iff]
       intro x
       refine ⟨univ, univ_mem, (Set.finite_singleton (uApex (m / 2))).subset fun v hv ↦ ?_⟩
       rw [hEq] at hv
       exact hv.1
-    · have hEq : V m = (seq (m / 2)).val.1 := by simp [V, hm]
+    · have hEq : V m = (seq (m / 2)).val.1 := by simp only [hm, ↓reduceIte, V]
       rw [locallyFinite_subtype_iff]
       have hlf := locallyFinite_subtype_iff.mp (seq (m / 2)).property.2.1
       simpa only [hEq] using hlf

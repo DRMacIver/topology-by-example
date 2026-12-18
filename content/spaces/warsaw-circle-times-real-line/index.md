@@ -6,7 +6,7 @@ construction:
   args: [warsaw-circle, real-line]
 lean:
   type: "TopologyByExample.WarsawCircle × ℝ"
-  module: TopologyByExample.Spaces.SineCurves
+  module: TopologyByExample.Spaces.SparseTwin005
 forms:
   subject: "the product of the Warsaw circle and the real line"
 ---

@@ -6,7 +6,7 @@ construction:
   args: [cantor-set, metric-fan]
 lean:
   type: "(ℕ → Bool) ⊕ TopologyByExample.MetricFan"
-  module: TopologyByExample.Spaces.MetricFan
+  module: TopologyByExample.Spaces.SparseTwin003
 forms:
   subject: "the disjoint union of the Cantor set and the metric fan"
 ---

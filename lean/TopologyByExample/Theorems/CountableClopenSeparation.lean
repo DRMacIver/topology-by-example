@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
-public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CollectionwiseNormal
-public import Mathlib.Topology.Compactness.Paracompact
+public import TopologyByExample.Theorems.TinyBundle029
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Clopen separation in countable locally compact spaces

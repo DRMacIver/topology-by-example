@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DiscreteFamilies
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.SparseTwin002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Collectionwise normality and point-star refinements

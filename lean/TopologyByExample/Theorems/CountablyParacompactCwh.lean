@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
-public import TopologyByExample.Theorems.CountablyParacompactSeparation
-public import TopologyByExample.Theorems.FirstCountableNormalCwh
-public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.TinyBundle071
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Collectionwise Hausdorffness in first-countable countably paracompact spaces from `♢`

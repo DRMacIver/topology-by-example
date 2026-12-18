@@ -6,7 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
 
 /-!
 # The σ-product of a Cantor cube

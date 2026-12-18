@@ -5,12 +5,11 @@ Authors: Lucas Wiman, Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.ErdosProperties
-public import TopologyByExample.Theorems.ClopenLocalHomogeneity
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
-public import TopologyByExample.Theorems.PolishSpacesUniformCDH
+public import TopologyByExample.Theorems.SparseTwin021
+public import TopologyByExample.Theorems.SparseTwin041
+import TopologyByExample.Spaces.TinyBundle005
 
 /-!
 # The dyadic `ℓ²`-group

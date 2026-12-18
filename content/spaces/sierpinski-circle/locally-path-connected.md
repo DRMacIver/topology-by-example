@@ -5,7 +5,7 @@ lean: TopologyByExample.SierpinskiCircle.locallyPathConnectedSpace
 ---
 ## Proof
 
-Because $S^1$ is [locally arc connected](../circle/locally-arc-connected.md), it is locally path connected (since [locally arc-connected spaces are locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md)). We show that every point $p \in X$ has a neighbourhood base of path-connected sets.
+Because $S^1$ is [locally injectively path connected](../circle/locally-injectively-path-connected.md), it is locally path connected (since [locally injectively path connected spaces are locally path connected](../../theorems/locally-injectively-path-connected-implies-locally-path-connected.md)). We show that every point $p \in X$ has a neighbourhood base of path-connected sets.
 
 *Point in $\iota(S^1)$.* Suppose $p = \iota(z)$ with $z \in S^1$, and let $W$ be an open neighbourhood of $p$ in $X$. Because $\iota^{-1}(W)$ is an open neighbourhood of $z$ in $S^1$, there is a path-connected neighbourhood $V \subseteq \iota^{-1}(W)$ of $z$ in $S^1$. Since $\iota : S^1 \to X$ is an open embedding, $\iota(V)$ is a path-connected neighbourhood of $p$ contained in $W$.
 

@@ -91,10 +91,6 @@ def test_binary_icosahedral_presentation_has_order_120_and_is_perfect():
     assert len(gc.complete(p.with_commutators()).normal_forms()) == 1
 
 
-def test_generated_files_are_up_to_date():
-    assert pc.main(["--check"]) == 0
-
-
 def test_auto_target():
     assert pc.auto_target(CIRCLE_4) == "free1"
     # the suspension of the circle is simply connected

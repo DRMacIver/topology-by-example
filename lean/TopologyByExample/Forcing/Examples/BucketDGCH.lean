@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.Examples.HigherSouslinGCH
-public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
 import TopologyByExample.Forcing.LargeCardinals.Supercompact
+import Mathlib.Tactic.Lemma
 
 /-!
 # Consistency of Bucket D Witnesses with `ZFC + GCH`
@@ -237,10 +238,10 @@ private theorem realize_isBaseFuncF {M : Set ZFSet.{u}} [TransitiveModel M]
       obtain ⟨n, hnM, h3⟩ := (realize_ex _ _ _).mp h2
       obtain ⟨U, hUM, h4⟩ := (realize_ex _ _ _).mp h3
       rw [realize_and, realize_mem, realize_and, realize_mem, realize_and,
-        realize_subset hT (by simpa using hUM), realize_ex] at h4
+        realize_subset hT (by simpa only [envCons_zero] using hUM), realize_ex] at h4
       obtain ⟨hαw2, hnw, hUSub, pr, hprM, h5⟩ := h4
-      rw [realize_and, realize_isPair hT (by simpa using hprM),
-        realize_isPair hT (by simpa using hzM)] at h5
+      rw [realize_and, realize_isPair hT (by simpa only [envCons_zero] using hprM),
+        realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hzM)] at h5
       simp only [envCons_zero, envCons_succ] at hαw2 hnw hUSub h5
       rw [h5.2, h5.1]
       exact ZFSet.pair_mem_prod.mpr
@@ -254,7 +255,7 @@ private theorem realize_isBaseFuncF {M : Set ZFSet.{u}} [TransitiveModel M]
       rw [realize_imp, realize_mem, realize_ex] at h2
       obtain ⟨U, hUM, h3⟩ := h2 hnw
       have hρ3 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
-      rw [realize_and, realize_subset hT (by simpa using hUM), realize_and,
+      rw [realize_and, realize_subset hT (by simpa only [envCons_zero] using hUM), realize_and,
         realize_baseTripleF hρ3, realize_all] at h3
       obtain ⟨hUSub, hTrip, hUniq⟩ := h3
       simp only [envCons_zero, envCons_succ] at hUSub hTrip
@@ -278,10 +279,10 @@ private theorem realize_isBaseFuncF {M : Set ZFSet.{u}} [TransitiveModel M]
       rw [realize_ex]; refine ⟨n, hnM, ?_⟩
       rw [realize_ex]; refine ⟨U, hUM, ?_⟩
       rw [realize_and, realize_mem, realize_and, realize_mem, realize_and,
-        realize_subset hT (by simpa using hUM), realize_ex]
+        realize_subset hT (by simpa only [envCons_zero] using hUM), realize_ex]
       refine ⟨hαw2, hnw, hUSub, ZFSet.pair α n, TransitiveModel.pair_mem hαM hnM, ?_⟩
       rw [realize_and, realize_isPair hT (by simpa using TransitiveModel.pair_mem hαM hnM),
-        realize_isPair hT (by simpa using hzM)]
+        realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hzM)]
       exact ⟨rfl, rfl⟩
     · rw [realize_imp, realize_mem, realize_all]
       intro hαw2 n hnM
@@ -291,7 +292,7 @@ private theorem realize_isBaseFuncF {M : Set ZFSet.{u}} [TransitiveModel M]
       obtain ⟨hUM, hUSub⟩ := hPow.mp (ZFSet.pair_mem_prod.mp (hSub hUMem)).2
       have hρ3 := envCons_mem_M hUM (envCons_mem_M hnM (envCons_mem_M hαM hρ))
       refine ⟨U, hUM, ?_⟩
-      rw [realize_and, realize_subset hT (by simpa using hUM), realize_and,
+      rw [realize_and, realize_subset hT (by simpa only [envCons_zero] using hUM), realize_and,
         realize_baseTripleF hρ3, realize_all]
       refine ⟨hUSub, by simpa only [envCons_zero, envCons_succ] using hUMem, fun U' hU'M => ?_⟩
       rw [realize_imp, realize_baseTripleF (envCons_mem_M hU'M hρ3), realize_eq]
@@ -396,7 +397,7 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       rw [realize_imp, realize_baseTripleF (envCons_mem_M hU1M hρ3), realize_all] at h4
       have h5 := h4 (by simpa only [envCons_zero, envCons_succ] using hMem1) _ hU2M
       rw [realize_imp, realize_baseTripleF (envCons_mem_M hU2M (envCons_mem_M hU1M hρ3)),
-        realize_subset hT (by simpa using hU2M)] at h5
+        realize_subset hT (by simpa only [envCons_zero] using hU2M)] at h5
       exact h5 (by simpa only [envCons_zero, envCons_succ] using hMem2)
     · intro h α hαM; rw [realize_imp, realize_mem, realize_all]; intro hα n hnM
       rw [realize_imp, realize_mem, realize_all]; intro hn sn hsnM
@@ -404,7 +405,7 @@ private theorem realize_isFirstCountableBaseF {M : Set ZFSet.{u}} [TransitiveMod
       rw [realize_imp, realize_isZfSuccF hρ3, realize_all]; intro hsnEq U1 hU1M
       rw [realize_imp, realize_baseTripleF (envCons_mem_M hU1M hρ3), realize_all]; intro hT1 U2 hU2M
       rw [realize_imp, realize_baseTripleF (envCons_mem_M hU2M (envCons_mem_M hU1M hρ3)),
-        realize_subset hT (by simpa using hU2M)]
+        realize_subset hT (by simpa only [envCons_zero] using hU2M)]
       intro hT2
       simp only [envCons_zero, envCons_succ, hw2, hw] at hα hn hsnEq hT1 hT2 ⊢
       rw [((hAppB α hα n hn).2.2 U1).mp hT1,
@@ -564,7 +565,7 @@ private theorem realize_hasBasicCellularityF {M : Set ZFSet.{u}} [TransitiveMode
       obtain ⟨α, hαM, h2⟩ := h1 hz
       obtain ⟨n, hnM, h3⟩ := (realize_ex _ _ _).mp h2
       rw [realize_and, realize_mem, realize_and, realize_mem,
-        realize_isPair hT (by simpa using hzM)] at h3
+        realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hzM)] at h3
       simp only [envCons_zero, envCons_succ, hw2, hw] at h3
       exact h3.2.2 ▸ ZFSet.pair_mem_prod.mpr ⟨h3.1, h3.2.1⟩
     · intro h z hzM
@@ -573,7 +574,7 @@ private theorem realize_hasBasicCellularityF {M : Set ZFSet.{u}} [TransitiveMode
       refine ⟨α, hT aleph2In_mem hα2, ?_⟩
       rw [realize_ex]; refine ⟨n, hT TransitiveModel.omega_mem hnw, ?_⟩
       rw [realize_and, realize_mem, realize_and, realize_mem,
-        realize_isPair hT (by simpa using hzM)]
+        realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hzM)]
       refine ⟨by simpa only [envCons_zero, envCons_succ, hw2] using hα2,
         by simpa only [envCons_zero, envCons_succ, hw] using hnw, rfl⟩
   have hDisjIff : A ⊆ ZFSet.prod (aleph2In M) ZFSet.omega →
@@ -649,9 +650,9 @@ private theorem realize_hasBasicLindelofF {M : Set ZFSet.{u}} [TransitiveModel M
       (TransitiveModel.mem_funsIn (aleph2In_mem (M := M)) TransitiveModel.omega_mem).mp hfFuns
     have h1 := h f hfM
     rw [realize_imp, realize_isFunc hT (by simpa using hρ w2) (by simpa using hρ w)
-      (by simpa using hfM), realize_ex] at h1
+      (by simpa only [envCons_zero] using hfM), realize_ex] at h1
     obtain ⟨S, hSM, h2⟩ := h1 (by simpa only [envCons_zero, envCons_succ, hw2, hw] using hfFunc)
-    rw [realize_and, realize_subset hT (by simpa using hSM), realize_and,
+    rw [realize_and, realize_subset hT (by simpa only [envCons_zero] using hSM), realize_and,
       realize_hasInjectionF hT (by simpa using hSM) (by simpa using hρ w1), realize_all] at h2
     obtain ⟨hSSub, hSInj, hSCov⟩ := h2
     simp only [envCons_zero, envCons_succ, hw1, hw2] at hSSub hSInj
@@ -673,14 +674,14 @@ private theorem realize_hasBasicLindelofF {M : Set ZFSet.{u}} [TransitiveModel M
     exact ⟨α, hαS, by rw [← hnEq, ← hUEq]; exact h6.2⟩
   · intro h f hfM
     rw [realize_imp, realize_isFunc hT (by simpa using hρ w2) (by simpa using hρ w)
-      (by simpa using hfM), realize_ex]
+      (by simpa only [envCons_zero] using hfM), realize_ex]
     intro hfR
     simp only [envCons_zero, envCons_succ, hw2, hw] at hfR
     have hfFuns : f ∈ TransitiveModel.funsIn M (aleph2In M) ZFSet.omega :=
       (TransitiveModel.mem_funsIn aleph2In_mem TransitiveModel.omega_mem).mpr ⟨hfM, hfR⟩
     obtain ⟨S, hSM, hSSub, hSInj, hSCov⟩ := h f hfFuns
     refine ⟨S, hSM, ?_⟩
-    rw [realize_and, realize_subset hT (by simpa using hSM), realize_and,
+    rw [realize_and, realize_subset hT (by simpa only [envCons_zero] using hSM), realize_and,
       realize_hasInjectionF hT (by simpa using hSM) (by simpa using hρ w1), realize_all]
     refine ⟨by simpa only [envCons_zero, envCons_succ, hw2] using hSSub,
       by simpa only [envCons_zero, envCons_succ, hw1] using hSInj, fun β hβM => ?_⟩
@@ -696,7 +697,7 @@ private theorem realize_hasBasicLindelofF {M : Set ZFSet.{u}} [TransitiveModel M
     rw [realize_and, realize_mem, realize_ex]
     refine ⟨hαS, n, hnM, ?_⟩
     rw [realize_and, realize_mem, realize_and,
-      realize_pairMemF (M := M) (by simpa using hfM), realize_ex]
+      realize_pairMemF (M := M) (by simpa only [envCons_succ, envCons_zero] using hfM), realize_ex]
     refine ⟨by simpa only [envCons_zero, envCons_succ, hw] using hnW, by
         simpa only [envCons_zero, envCons_succ] using
           pair_apply_mem (isFunction_of_isFunc hfR) (dom_eq_of_isFunc hfR ▸ hα2),
@@ -736,7 +737,7 @@ private theorem realize_hasClosedDiscreteF {M : Set ZFSet.{u}} [TransitiveModel 
       ⟨fun h => (isFunction_of_isFunc hFunc).2 _ U _ h hMem, fun h => h ▸ hMem⟩⟩
   rw [hasClosedDiscreteF, HasClosedDiscreteAleph2In, realize_ex]
   refine exists_congr fun E => and_congr_right fun hEM => ?_
-  rw [realize_and, realize_subset hT (by simpa using hEM), realize_and,
+  rw [realize_and, realize_subset hT (by simpa only [envCons_zero] using hEM), realize_and,
     realize_hasInjectionF hT (by simpa using hρ w2) (by simpa using hEM), realize_all]
   simp only [envCons_zero, envCons_succ, hw2]
   refine and_congr_right fun _ => and_congr_right fun _ => ?_
@@ -1964,104 +1965,6 @@ lemma hasInjectionIn_aleph2_limitOrdsOmega2 :
 
 /-! ### Countable Subsets and Size Bounds under `GCH` -/
 
-/-- Under `GCHIn M`, for any regular uncountable cardinal `κ ∈ M` and `A ∈ M` with
-`HasInjectionIn M A κ`, the set `cntSubsetsIn M A` of countable subsets of `A` injects into `κ`. -/
-lemma hasInjectionIn_cntSubsetsIn_of_gch_regular (hGCH : GCHIn M) {κ A : ZFSet.{u}}
-    (hκM : κ ∈ M) (hκReg : IsRegularCardinalIn M κ) (hWκLt : ZFSet.omega.{u} ∈ κ)
-    (hAM : A ∈ M) (hAInj : HasInjectionIn M A κ) :
-    HasInjectionIn M (cntSubsetsIn M A) κ := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hWκ : ZFSet.omega.{u} ⊆ κ := hκReg.1.1.isTransitive _ hWκLt
-  have hCM : cntSubsetsIn M A ∈ M := cntSubsetsIn_mem hAM
-  have hFWAM : TransitiveModel.funsIn M ZFSet.omega A ∈ M := TransitiveModel.funsIn_mem hW hAM
-  -- Split `cntSubsetsIn M A` into `{∅}` and nonempty countable subsets (`= ran f` for `f : ω → A`).
-  let NE := ZFSet.sep (fun S => ∃ x ∈ S, x = x) (cntSubsetsIn M A)
-  have hNEM : NE ∈ M := TransitiveModel.sep_mem_of_definable
-    ((Delta0Pred.bex (TransitiveModel.trans (M := M)) 0
-      (Delta0Pred.eq (TransitiveModel.nonempty (M := M)) 0 0)).toDefinable.of_iff fun _ _ => by
-        simp only [envCons_zero]) hCM
-  have hSurjNE : HasSurjectionIn M (TransitiveModel.funsIn M ZFSet.omega A) NE := by
-    let Φ := ZFSet.sep (fun pr => ∃ f ∈ TransitiveModel.funsIn M ZFSet.omega A,
-        ∃ S ∈ NE, pr = ZFSet.pair f S ∧ (∀ x ∈ S, x ∈ ran f) ∧ (∀ x ∈ ran f, x ∈ S))
-      (ZFSet.prod (TransitiveModel.funsIn M ZFSet.omega A) NE)
-    have hΦM : Φ ∈ M := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-          ∃ f ∈ ρ 1, ∃ S ∈ ρ 2, ρ 0 = ZFSet.pair f S ∧
-            (∀ x ∈ S, x ∈ ran f) ∧ (∀ x ∈ ran f, x ∈ S)) :=
-        PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-          ((PureDelta0.ball 0 (PureDelta0.mem_ran 0 2)).and
-            (PureDelta0.ball_ran 1 (PureDelta0.mem 0 1)))))
-      have hD1 := hRaw.toDefinable1 (M := M) [TransitiveModel.funsIn M ZFSet.omega A, NE]
-        (fun z hz => by
-          simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-          rcases hz with rfl | rfl <;> assumption)
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ])
-        (TransitiveModel.prod_mem hFWAM hNEM)
-    refine ⟨Φ, hΦM, ⟨ZFSet.sep_subset, fun f hf => ?_⟩, fun S hS => ?_⟩
-    · obtain ⟨hfM, hfFunc⟩ := (TransitiveModel.mem_funsIn hW hAM).mp hf
-      have hRanM : ran f ∈ M := ran_mem hfM
-      have hRanSub : ran f ⊆ A := fun x hx =>
-        let ⟨_, hnx⟩ := mem_ran.mp hx; (ZFSet.pair_mem_prod.mp (hfFunc.1 hnx)).2
-      have hRanCnt : IsCountableIn M (ran f) :=
-        isCountableIn_of_hasSurjectionIn hRanM hW
-          ⟨f, hfM, ⟨fun z hz => by
-            obtain ⟨n, hn, x, _, rfl⟩ := ZFSet.mem_prod.mp (hfFunc.1 hz)
-            exact ZFSet.pair_mem_prod.mpr ⟨hn, mem_ran.mpr ⟨n, hz⟩⟩, hfFunc.2⟩,
-           fun x hx => let ⟨n, hnx⟩ := mem_ran.mp hx
-             ⟨n, (ZFSet.pair_mem_prod.mp (hfFunc.1 hnx)).1, hnx⟩⟩ isCountableIn_omega
-      obtain ⟨x₀, hx₀, _⟩ := hfFunc.2 ∅ ZFSet.omega_zero
-      have hRanNE : ran f ∈ NE := ZFSet.mem_sep.mpr
-        ⟨(mem_cntSubsetsIn hAM).mpr ⟨hRanM, hRanSub, hRanCnt⟩, x₀, mem_ran.mpr ⟨∅, hx₀⟩, rfl⟩
-      refine ⟨ran f, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hf, hRanNE⟩,
-        f, hf, ran f, hRanNE, rfl, fun _ h => h, fun _ h => h⟩, fun S' hS' => ?_⟩
-      obtain ⟨_, _, _, _, _, hEq, h1, h2⟩ := ZFSet.mem_sep.mp hS'
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-      exact ZFSet.ext fun x => ⟨h1 x, h2 x⟩
-    · obtain ⟨hSCnt, x₀, hx₀S, _⟩ := ZFSet.mem_sep.mp hS
-      obtain ⟨hSM, hSSub, hSC⟩ := (mem_cntSubsetsIn hAM).mp hSCnt
-      rcases (isCountableIn_iff_empty_or_surj hSM).mp hSC with rfl | ⟨f, hfM, hfFunc, hfSurj⟩
-      · exact (ZFSet.notMem_empty x₀ hx₀S).elim
-      · have hfSubA : f ⊆ ZFSet.prod ZFSet.omega A := fun z hz => by
-          obtain ⟨n, hn, x, hxS, rfl⟩ := ZFSet.mem_prod.mp (hfFunc.1 hz)
-          exact ZFSet.pair_mem_prod.mpr ⟨hn, hSSub hxS⟩
-        have hfIn : f ∈ TransitiveModel.funsIn M ZFSet.omega A :=
-          (TransitiveModel.mem_funsIn hW hAM).mpr ⟨hfM, hfSubA, hfFunc.2⟩
-        exact ⟨f, hfIn, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hfIn, hS⟩, f, hfIn, S, hS, rfl,
-          fun x hx => let ⟨n, _, hnx⟩ := hfSurj x hx; mem_ran.mpr ⟨n, hnx⟩,
-          fun x hx => let ⟨_, hnx⟩ := mem_ran.mp hx; (ZFSet.pair_mem_prod.mp (hfFunc.1 hnx)).2⟩⟩
-  have hFWAκ : HasInjectionIn M (TransitiveModel.funsIn M ZFSet.omega A) κ :=
-    hasInjectionIn_funsIn_of_gch_regular hGCH hκM hκReg hWκLt hWκLt hAM hAInj
-  have hNEInj : HasInjectionIn M NE κ :=
-    hasInjectionIn_trans hNEM hFWAM hκM (hasInjectionIn_of_hasSurjectionIn hNEM hFWAM hSurjNE) hFWAκ
-  have hSingM : ({(∅ : ZFSet.{u})} : ZFSet.{u}) ∈ M :=
-    TransitiveModel.singleton_mem (TransitiveModel.empty_mem M)
-  have hSingInj : HasInjectionIn M ({(∅ : ZFSet.{u})} : ZFSet.{u}) κ := by
-    have h0κ : (∅ : ZFSet.{u}) ∈ κ := hWκ ZFSet.omega_zero
-    let f : ZFSet.{u} := {ZFSet.pair ∅ ∅}
-    have hfM : f ∈ M := TransitiveModel.singleton_mem
-      (TransitiveModel.pair_mem (TransitiveModel.empty_mem M) (TransitiveModel.empty_mem M))
-    refine ⟨f, hfM, ⟨fun z hz => by
-      rw [ZFSet.mem_singleton.mp hz]
-      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr rfl, h0κ⟩,
-      fun x hx => by
-        rw [ZFSet.mem_singleton.mp hx]
-        exact ⟨∅, ZFSet.mem_singleton.mpr rfl,
-          fun y hy => (ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hy)).2⟩⟩,
-      fun x₁ hx₁ x₂ hx₂ _ _ _ _ =>
-        (ZFSet.mem_singleton.mp hx₁).trans (ZFSet.mem_singleton.mp hx₂).symm⟩
-  have hSubUnion : cntSubsetsIn M A ⊆ NE ∪ {(∅ : ZFSet.{u})} := fun S hS => by
-    by_cases h0 : S = ∅
-    · exact ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_singleton.mpr h0))
-    · have hne : ∃ x, x ∈ S := by
-        by_contra hAll; push Not at hAll
-        exact h0 (ZFSet.ext fun x => ⟨fun hx => (hAll x hx).elim,
-          fun hx => (ZFSet.notMem_empty x hx).elim⟩)
-      obtain ⟨x, hx⟩ := hne
-      exact ZFSet.mem_union.mpr (Or.inl (ZFSet.mem_sep.mpr ⟨hS, x, hx, rfl⟩))
-  exact hasInjectionIn_trans hCM (TransitiveModel.union_mem hNEM hSingM) hκM
-    (hasInjectionIn_of_subset hCM hSubUnion)
-    (hasInjectionIn_union_of_card hκM hκReg.1 hWκ hNEM hSingM hNEInj hSingInj)
 
 /-! ### Left-Separated Strictly Decreasing Clopen Bases and `bucketDPoset M` -/
 
@@ -4139,7 +4042,7 @@ private lemma fresh_leftSep_embed {Dp γ : ZFSet.{u}}
       dom s1 ∈ dom s2 → apply ι s1 ∈ apply ι s2 := by
     intro s1 hs1 s2 hs2 hlt
     have hs2Ne : s2 ≠ ∅ := fun h0 => by
-      have : dom s2 = ∅ := by ext x; simp [h0, mem_dom, ZFSet.notMem_empty]
+      have : dom s2 = ∅ := by ext x; simp only [h0, mem_dom, ZFSet.notMem_empty, exists_const]
       exact ZFSet.notMem_empty (dom s1) (this ▸ hlt)
     by_cases hs10 : s1 = ∅
     · rw [hs10, hι0, hιNe s2 hs2 hs2Ne]

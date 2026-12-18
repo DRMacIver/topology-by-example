@@ -6,9 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.ContactAction
-import TopologyByExample.Spaces.ThinTopology
-import Mathlib.Order.Filter.AtTopBot.Finset
-import Mathlib.GroupTheory.Subgroup.Center
+import TopologyByExample.Spaces.SparseTwin011
 
 /-!
 # Discontinuous composition on a connected translation space

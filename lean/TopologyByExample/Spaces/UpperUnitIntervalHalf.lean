@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import Mathlib.Order.FixedPoints
-public import Mathlib.Topology.UnitInterval
 
 /-!
 # The unit interval with the open rays `(a, 1]` and `[1/2, 1]` open
@@ -286,8 +284,9 @@ theorem injective_arcPath (hxy : x ≠ y) (hLM : L ≠ M)
 
 end arcPath
 
-/-- Every open set of `W` is arc connected. -/
-theorem arcConnectedSpace_of_isOpen {U : Set W} (hU : IsOpen U) : ArcConnectedSpace U := by
+/-- Every open set of `W` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace_of_isOpen {U : Set W}
+    (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun a b hab ↦ ?_⟩
   set x : W := a.val
   set y : W := b.val
@@ -368,9 +367,9 @@ theorem arcConnectedSpace_of_isOpen {U : Set W} (hU : IsOpen U) : ArcConnectedSp
   intro u v h
   exact injective_arcPath (hL := hL) (hM := hM) hxy hLM hxs hys (congrArg Subtype.val h)
 
-/-- `W` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace W :=
-  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, arcConnectedSpace_of_isOpen hU⟩⟩
+/-- `W` is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace W :=
+  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_of_isOpen hU⟩⟩
 
 end UpperUnitIntervalHalf
 

@@ -6,7 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.KappaDowker.Limit
-public import TopologyByExample.Theorems.DiscreteFamilies
+public import TopologyByExample.Theorems.SparseTwin002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Separation cones in Rudin's κ-Dowker space

@@ -5,8 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWWild
-public import TopologyByExample.Spaces.CWThetaProductsPointed
+public import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Operators.WedgeAt
+public import TopologyByExample.Theorems.CWComplexProperties
+import TopologyByExample.Theorems.CWComplexExclusionsBase
+import Mathlib.Tactic.Lemma
 
 /-!
 # Wedges of compact CW-complexes

@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.NonvanishingExtension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The pseudo-arc is not pseudo-contractible

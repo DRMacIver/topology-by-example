@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ColumnLimitGrid
-public import TopologyByExample.Theorems.Disconnectedness
-import all TopologyByExample.Spaces.ColumnLimitGrid
+public import TopologyByExample.Spaces.SparseTwin023
+import all TopologyByExample.Spaces.SparseTwin023
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Scatteredness and local character of the column-limit grid

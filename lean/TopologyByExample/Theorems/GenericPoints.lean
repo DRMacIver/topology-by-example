@@ -5,17 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homotopy.Contractible
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Spaces.PrimeIdealTopology
-public import TopologyByExample.Spaces.OverlappingInterval
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.LocalProperties
+public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SparseTwin085
+import TopologyByExample.Theorems.ConnectednessExtremes
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Generic and focal points

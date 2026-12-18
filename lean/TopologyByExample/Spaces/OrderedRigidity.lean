@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.OrderedTree
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Rigidity of the ordered tree

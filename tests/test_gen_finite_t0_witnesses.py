@@ -6,7 +6,6 @@ import itertools
 from pathlib import Path
 import sys
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
@@ -57,18 +56,6 @@ def test_isomorphism_of_relabelled_posets():
     assert gen.isomorphism(pseudocircle, (1, 3, 7, 15)) is None
 
 
-def test_small_witness_text():
-    witnesses = [w for w in gen.parse_witnesses() if w.n <= 3]
-    emitted = gen.Generator(witnesses).emit(0, witnesses[0])
-    assert f"theorem w000_realises : w000.RealisesWord {witnesses[0].word}" in emitted.text
-    assert all(len(line) <= gen.WIDTH for line in emitted.text.splitlines())
-
-
-@pytest.mark.integration
-def test_generated_files_are_up_to_date():
-    assert gen.main(["--check"]) == 0
-
-
 def test_noncommuting_generators_with_central_first_symmetry():
     # The two isolated points can be swapped independently of the three leaves.
     p = gen.cert.Poset((1, 2, 4, 12, 20, 36))
@@ -80,23 +67,3 @@ def test_noncommuting_generators_with_central_first_symmetry():
     assert gen.cert.is_automorphism(p, k)
     assert any(g[k[i]] != k[g[i]] for i in range(p.n))
     assert gen.noncommuting_generators(gen.cert.Poset((1, 2, 7, 11))) is None
-
-
-def test_direct_maps_use_squares_for_the_circle():
-    circle = next(w for w in gen.parse_witnesses() if w.downs == (1, 2, 7, 11))
-    item = gen.Generator([]).emit(0, circle, direct_maps=True)
-    assert "orderAutomorphismsCommute_of_involutions" in item.text
-
-
-def test_compact_map_proofs_reuse_other_coordinates():
-    witnesses = gen.parse_witnesses()
-    triple = next(w for w in witnesses if w.downs == (1, 2, 4))
-    point = next(w for w in witnesses if w.downs == (1,))
-    for w in (triple, point):
-        text = gen.Generator([]).emit(0, w, direct_maps=True, compact_maps=True).text
-        assert "HomeoGroups.rigid_abelianHomeomorphismGroup" in text
-        assert "HomeoGroups.fixedPointProperty_hfpp" in text
-        assert "w000Moving" not in text
-        assert "not_orderFixedPointProperty_of_lists" not in text
-        assert "orderAutomorphismFixedPointProperty_of_run" not in text
-        assert "orderAutomorphismsCommute_of_run" not in text

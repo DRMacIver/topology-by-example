@@ -9,7 +9,6 @@ from finite_poset_search import decoration_values, PROPERTIES  # noqa: E402
 
 
 def test_quotient_extensions():
-    assert klein.generate() == klein.OUTPUT.read_text()
     rows = klein.rows()
     assert sorted(map(len, rows.values())) == [26, 28]
     for word, down in rows.items():

@@ -5,7 +5,7 @@ family: indiscrete-spaces
 hypothesis:
 - nontrivial
 hypothesis_phrase: $X$ has at least two points
-order: 6
+order: 7
 example: the four-point set $\{0, 1, 2, 3\}$
 example_name: four-point indiscrete space
 witness:

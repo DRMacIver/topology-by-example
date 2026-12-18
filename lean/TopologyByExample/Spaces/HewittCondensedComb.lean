@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Theorems.HewittBaseCondensation
 
 /-!
@@ -54,9 +53,9 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace HewittCondensedComb :=
 theorem pathPreconnectedSpace : PathPreconnectedSpace HewittCondensedComb :=
   inferInstance
 
-/-- `HewittCondensedComb` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace HewittCondensedComb :=
-  HewittBaseCondensation.arcConnectedSpace
+/-- `HewittCondensedComb` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittCondensedComb :=
+  HewittBaseCondensation.injectivelyPathConnectedSpace
 
 /-- `HewittCondensedComb` is not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace HewittCondensedComb :=

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8609
+resolution: consistent
+side: consistent_not
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FullyNormalQueryResolutions.tbe_op_8609"
+forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+points: 10
+notes: >-
+  Surfaced by the Topological Space Query Engine: under MA(ℵ₁), every perfectly
+  normal σ-compact space is hereditarily separable and therefore has countable
+  tightness.

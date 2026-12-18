@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10456
+resolution: consistent
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ConditionalExtensions.op10456"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 5
+notes: >-
+  Under diamond take the cofinite-point extension of Fedorchuk’s compactum.
+  Hereditary separability persists, and sequential discreteness of the
+  compactum gives unique sequential limits. Coherence of the extension
+  would make the original infinite compactum anticompact.

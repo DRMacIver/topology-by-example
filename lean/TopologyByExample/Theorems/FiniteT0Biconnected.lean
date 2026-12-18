@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.UpperBoundOrder
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Theorems.FiniteT0
 
 /-!

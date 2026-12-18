@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardCompact
-public import Mathlib.Topology.Order.WithTop
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

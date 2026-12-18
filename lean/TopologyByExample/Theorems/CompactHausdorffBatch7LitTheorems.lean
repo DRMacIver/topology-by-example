@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Finset.Sort
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
+import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import Mathlib.Tactic.Lemma
 
 /-!
 # Batch 7 literature theorems for compact Hausdorff spaces
@@ -134,7 +128,7 @@ theorem scattered_not_hereditarilySeparable_exists_discrete_omegaOne {X : Type u
     induction α using WellFoundedLT.induction with
     | ind α ih =>
       have hCeq : (range fun β : Iio α ↦ (seq β.val).1) = x '' Iio α := by
-        ext z; simp [x]
+        ext z; simp only [mem_range, Subtype.exists, mem_Iio, exists_prop, mem_image, x]
       have hCsub : x '' Iio α ⊆ S := by
         rintro _ ⟨β, hβα, rfl⟩
         exact (ih β (mem_Iio.1 hβα)).1.1
@@ -600,9 +594,9 @@ private theorem pi_fin_countablyTight_of_compact_t2 {X : Type u} [TopologicalSpa
     refine ⟨e '' C, ?_, hCcnt.image _, ?_⟩
     · rintro _ ⟨y, hyC, rfl⟩
       obtain ⟨a, haA, rfl⟩ := hCA hyC
-      simpa using haA
+      simpa only [Homeomorph.apply_symm_apply] using haA
     · have := e.image_closure C ▸ mem_image_of_mem e hCcl
-      simpa using this
+      simpa only [Homeomorph.apply_symm_apply] using this
 
 /-- If a space is not hereditarily Lindelöf, it contains a right-separated `ω₁`-sequence
 `x : OmegaOne → X` with open neighbourhoods `U α ∋ x α` avoiding `x β` for all `β > α`. -/
@@ -865,7 +859,7 @@ private theorem exists_omegaOne_petals_of_uncountable_antichain {X : Type u} [To
       exact Finset.disjoint_left.1 (hA₂_disj s.val s.property t.val t.property hvalne)
         (ha s) (hEq ▸ ha t)
     have hIic_cnt : (Iic γ).Countable := by
-      have : Iic γ = insert γ (Iio γ) := by ext b; simp [le_iff_eq_or_lt]
+      have : Iic γ = insert γ (Iio γ) := by ext b; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
       rw [this]
       exact (OmegaOne.countable_Iio γ).insert γ
     have : Countable (Iic γ) := hIic_cnt.to_subtype
@@ -961,7 +955,7 @@ private theorem szentCond_ccc {X : Type u} [TopologicalSpace X] [CompactSpace X]
   have hq_all : q ∈ closure (range z) := by
     have hbot : q ∈ closure (z '' Ici (⊥ : OmegaOne)) := mem_iInter.1 hq ⊥
     have hIci : Ici (⊥ : OmegaOne) = Set.univ := eq_univ_of_forall fun _ ↦ mem_Ici.2 bot_le
-    simpa [hIci] using hbot
+    simpa only [hIci, image_univ] using hbot
   obtain ⟨C, hCz, hCcnt, hqC⟩ := CountablyTightSpace.out (range z) q hq_all
   have hpick : ∀ c : C, ∃ ξ : OmegaOne, z ξ = c.val := fun c ↦ hCz c.property
   choose idx hidx using hpick
@@ -1249,15 +1243,15 @@ private def towerSucc (α : towerLength.ToType) : towerLength.ToType :=
 
 private lemma towerBot_le (α : towerLength.ToType) : towerBot ≤ α := by
   rw [← towerOrd_le_towerOrd]
-  simp [towerBot]
+  simp only [towerBot, towerOrd_mk, zero_le]
 
 private lemma lt_towerSucc (α : towerLength.ToType) : α < towerSucc α := by
   rw [← towerOrd_lt_towerOrd]
-  simp [towerSucc]
+  simp only [towerSucc, succ_eq_add_one, towerOrd_mk, lt_add_iff_pos_right, lt_one_iff]
 
 private lemma towerSucc_le_iff {α β : towerLength.ToType} : towerSucc α ≤ β ↔ α < β := by
   rw [← towerOrd_le_towerOrd, ← towerOrd_lt_towerOrd]
-  simp [towerSucc]
+  simp only [towerSucc, succ_eq_add_one, towerOrd_mk, add_one_le_iff, towerOrd_lt_towerOrd]
 
 private lemma towerSucc_injective : Injective towerSucc := by
   intro α β hEq
@@ -1382,7 +1376,7 @@ theorem two_pow_towerNumber_le_mk_of_compact_t2_not_seqCompact {X : Type u} [Top
       by_cases h0 : α = towerBot
       · subst h0
         have hEq : A towerBot f = Set.univ := by
-          dsimp only [A]; rw [WellFounded.fix_eq]; simp
+          dsimp only [A]; rw [WellFounded.fix_eq]; simp only [↓reduceDIte]
         rw [hEq]
         refine ⟨infinite_univ, fun β hβ ↦ ?_, fun β hβ ↦ ?_⟩
         · have : β = towerBot := le_antisymm hβ (towerBot_le β)

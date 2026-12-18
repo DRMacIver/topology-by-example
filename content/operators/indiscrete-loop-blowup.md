@@ -23,14 +23,14 @@ with respect to $r$, while the glued point $x_0 = 1$ remains a closed point.
 
 When $X$ has a closed point, $\operatorname{Loop}(X)$ is never
 [T₀](../properties/t0.md), never
-[locally arc connected](../properties/locally-arc-connected.md), never
+[locally injectively path connected](../properties/locally-injectively-path-connected.md), never
 [strongly connected](../properties/strongly-connected.md), never
 [totally path disconnected](../properties/totally-path-disconnected.md), never
 [hyperconnected](../properties/hyperconnected.md), never
 [biconnected](../properties/biconnected.md), and never
 [zero-dimensional](../properties/zero-dimensional.md). Unlike the
 [indiscrete tail blow-up](indiscrete-tail-blowup.md), it preserves and reflects
-[arc connectedness](../properties/arc-connected.md), because the two copies of
+[injective path connectedness](../properties/injectively-path-connected.md), because the two copies of
 $-1$ can be joined injectively by travelling all the way around $S^1$. It also
 preserves and reflects [regularity](../properties/regular.md),
 [complete regularity](../properties/completely-regular.md),

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.BridgeClassical
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 
 /-!

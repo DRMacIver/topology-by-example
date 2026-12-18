@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
+import Mathlib.Topology.Separation.Connected
 public import TopologyByExample.Theorems.MillerConeBlowUp
-public import TopologyByExample.Theorems.NaturalsPowerMetacompact
-public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Three Miller cone blow-ups under the continuum hypothesis

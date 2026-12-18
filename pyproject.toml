@@ -27,15 +27,27 @@ dev = [
 ]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/topology_by_example"]
+[tool.maturin]
+manifest-path = "rust/tbe-query-py/Cargo.toml"
+python-source = "src"
+module-name = "topology_by_example._query"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra -n auto --dist loadgroup"
 markers = [
     "integration: validates the full canonical content, source layers, or generated site (excluded by -m 'not integration')",
+]
+
+[tool.uv]
+# Rebuild the Rust extension (topology_by_example._query) whenever its sources change.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "rust/Cargo.toml" },
+    { file = "rust/Cargo.lock" },
+    { file = "rust/*/Cargo.toml" },
+    { file = "rust/*/src/**/*.rs" },
 ]

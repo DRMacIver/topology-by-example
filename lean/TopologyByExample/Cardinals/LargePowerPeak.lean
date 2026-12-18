@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.LargePowerPlateauChain
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Large Lindelöf spaces with independently prescribed cellularity and character

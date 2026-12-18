@@ -30,10 +30,10 @@ and second countable, since [compact spaces are $\sigma$-compact](../../theorems
 [$\sigma$-compact spaces are Lindelöf](../../theorems/sigma-compact-implies-lindelof.md),
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md),
 and [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
-It is [arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md), hence
-[path connected](../../theorems/arc-connected-implies-path-connected.md) and
-[locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md),
+It is [injectively path connected](injectively-path-connected.md) and
+[locally injectively path connected](locally-injectively-path-connected.md), hence
+[path connected](../../theorems/injectively-path-connected-implies-path-connected.md) and
+[locally path connected](../../theorems/locally-injectively-path-connected-implies-locally-path-connected.md),
 and therefore
 [connected](../../theorems/path-connected-implies-connected.md) and
 [locally connected](../../theorems/locally-path-connected-implies-locally-connected.md). Being [infinite](finite.md), it is not totally disconnected: a

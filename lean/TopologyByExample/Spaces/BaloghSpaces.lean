@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BaloghDiagonal
 public import TopologyByExample.Spaces.BaloghLayers
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace

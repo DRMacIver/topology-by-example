@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9381
+resolution: independent
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineIndependence.independent9381
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: 'Equivalent to not-CH: under CH a space of size < c is countable, hence Lindelof
+  and strongly paracompact when locally relatively compact; under not-CH Vaughan space
+  has size aleph_1 < c and witnesses the profile. Discovered by the topological space
+  query engine.'
+points: 10

@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Spaces.WeakPPointDeletion
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact complements on a locally compact Hausdorff space

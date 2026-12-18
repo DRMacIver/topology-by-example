@@ -307,7 +307,10 @@ def scaffold_textbook(
         f"end {pascal}.Bridge",
         "",
     ]
-    bridge_path.write_text("\n".join(bridge_lines), encoding="utf-8")
+    # --overwrite refreshes the manifest only. The bridge is a starting point for authored proofs.
+    if not bridge_path.exists():
+        with bridge_path.open("x", encoding="utf-8") as stream:
+            stream.write("\n".join(bridge_lines))
 
     return {
         "id": slug,
@@ -422,7 +425,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_scaf.add_argument("--name", required=True, help="Human-readable book title")
     p_scaf.add_argument("--source", help="Bibliography source id (default: book_id)")
     p_scaf.add_argument("--from-dir", type=Path, help="Pre-populate bridge suggestions by auditing this path")
-    p_scaf.add_argument("--overwrite", action="store_true")
+    p_scaf.add_argument("--overwrite", action="store_true", help="Replace only the manifest, preserving Bridge.lean")
 
     p_chk = sub.add_parser("check", help="Validate a textbook manifest.yaml")
     p_chk.add_argument("manifest", type=Path, help="Path to manifest.yaml")

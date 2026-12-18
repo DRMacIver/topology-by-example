@@ -5,7 +5,6 @@ from itertools import combinations, product
 import json
 from pathlib import Path
 import random
-import subprocess
 import sys
 
 import pytest
@@ -15,7 +14,6 @@ sys.path.insert(0, str(Path(__file__).parents[1] / 'tools'))
 import study_opportunities as module
 import study_update
 from topology_by_example.content import Axiom, Condition, Reference, SpaceCondition, load_content
-from topology_by_example.sparse_studies import SOURCE_NAMES, input_digest
 
 PROPS = ['alpha', 'beta', 'gamma']
 PATTERNS = [''.join(bits) for bits in product('01', repeat=3)]
@@ -239,31 +237,6 @@ def saved_run(tmp_path, monkeypatch):
     for name, values in rows.items():
         c.spaces[name].values = {p: replace(template, space=name, property=p, value=str(v).lower(), status='lean')
                                 for p, v in values.items()}
-    def generate(content, properties, inventory, *, module_prefix, **kwargs):
-        witnesses = [dict(pattern=r['pattern'], recipe=r['verified_witnesses'][0], proof_index=i)
-                     for i, r in enumerate(r for r in inventory['rows'] if r['verified_witnesses'])]
-        sources = {name: '-- synthetic source\n' for name in SOURCE_NAMES}
-        from topology_by_example.sparse_studies import FORMAT
-        prefix = module_prefix
-        return sources, dict(format=FORMAT, status='generated-unchecked', input_sha256=input_digest(content),
-            candidate_count=len(inventory['rows']), unresolved_candidate_count=len(inventory['rows'])-len(witnesses),
-            lean={'module': prefix+'.StudyClassification', 'coverage': prefix+'.Classification.topology_cover',
-                  'correctness': prefix+'.Classification.classify_correct', 'bounds': prefix+'.Classification.bounds'},
-            declarations={'row': prefix+'.Witnesses.studyRow', 'realised': prefix+'.Witnesses.realisedRows',
-                          'candidates': prefix+'.Candidates.candidates', 'witness_rows': prefix+'.Witnesses.witnessRows',
-                          'classify': prefix+'.Classification.classify'},
-            properties=properties, module_prefix=module_prefix, witnesses=witnesses, witness_count=len(witnesses),
-            candidate_patterns=[r['pattern'] for r in inventory['rows']],
-            source_sha256={name: __import__('hashlib').sha256(source.encode()).hexdigest() for name, source in sources.items()})
-    monkeypatch.setattr(study_update, 'generate', generate)
-    import study_certificate_bundle as bundle
-    import study_interface_check
-    monkeypatch.setattr(study_interface_check, 'render', lambda c, m: '-- synthetic interface\n')
-    monkeypatch.setattr(bundle, '_lean_path', lambda lean, runner: '/warm/library')
-    def snapshots(sources, manifest, interface, lean, lean_path, runner):
-        snapshot = {'sha256': bundle.environment_digest(lean)}
-        return snapshot, snapshot
-    monkeypatch.setattr(bundle, '_snapshots', snapshots)
     spec = tmp_path / 'spec.yaml'
     spec.write_text(yaml.safe_dump(dict(id='toy', properties=PROPS)))
     lean = tmp_path / 'lean'
@@ -281,8 +254,6 @@ def test_report_replays_partials_once_and_never_expands_or_compiles(saved_run, m
         pytest.fail('report performed forbidden search/generation/compilation')
     monkeypatch.setattr(study_update, 'ConstructionSearch', forbidden)
     monkeypatch.setattr(study_update, 'canonical_patterns', forbidden)
-    monkeypatch.setattr(study_update, 'generate', forbidden)
-    monkeypatch.setattr(study_update, 'verify_bundle', forbidden)
     calls = []
     real = module.evaluate
     def counted(*args, **kwargs):
@@ -300,7 +271,7 @@ def test_report_replays_partials_once_and_never_expands_or_compiles(saved_run, m
     assert selected['selected_task']['id'] == task
 
 
-@pytest.mark.parametrize('artifact', ['inventory.json', 'candidates.json', 'recipes.json', 'search.json', 'bundle/AllWitnessRows.lean'])
+@pytest.mark.parametrize('artifact', ['inventory.json', 'candidates.json', 'recipes.json', 'search.json'])
 def test_tampered_artifacts_are_rejected_before_replay(saved_run, artifact, monkeypatch):
     out, c, lean, spec = saved_run
     (out / artifact).write_text('tampered')
@@ -392,36 +363,6 @@ def test_established_condition_is_included_in_sat_filter(saved_run):
     assert 'toy:110' not in result['potential_row_ids']
 
 
-def mark_synthetic_checked(out, lean):
-    """Explicit compiler/dependency doubles; no fixture claims mathematical evidence."""
-    import study_certificate_bundle as bundle
-    run = study_update._load_run(out)
-    manifest = study_update._read(out / 'bundle/manifest.json')
-    sources = {n: (out / 'bundle' / n).read_text() for n in SOURCE_NAMES}
-    def compiler(command, **kwargs):
-        if '-o' in command:
-            Path(command[command.index('-o') + 1]).write_bytes(b'synthetic compiler output, not a proof')
-        return subprocess.CompletedProcess(command, 0, '', '')
-    evidence = bundle.verify_bundle(sources, manifest, out / 'bundle', lean_dir=lean,
-                                    interface_source='-- synthetic interface\n', runner=compiler)
-    run['status'] = 'lean-verified'
-    run['verification'] = evidence
-    run['counts']['checked_patterns'] = run['counts']['discovered_patterns']
-    run['artifacts']['verification'] = study_update._artifact(out, 'bundle/verification.json')
-    run['artifacts']['interface'] = study_update._artifact(out, 'bundle/CurrentInterface.lean')
-    study_update._save_run(out, run)
-    return evidence['olean_sha256']
-
-
-def test_checked_run_requires_exact_compiled_artifacts_without_compiling(saved_run):
-    out, c, lean, spec = saved_run
-    compiled = mark_synthetic_checked(out, lean)
-    assert module.report(out, content=c, lean_dir=lean)['provenance']['recorded_checked_patterns'] == 2
-    (out / 'bundle' / next(iter(compiled))).write_text('tampered')
-    with pytest.raises(ValueError, match='artifacts.*tampered'):
-        module.report(out, content=c, lean_dir=lean)
-
-
 @pytest.fixture
 def conditional_run(saved_run, tmp_path, monkeypatch):
     import study_conditional
@@ -435,15 +376,7 @@ def conditional_run(saved_run, tmp_path, monkeypatch):
     c.spaces['s011'].requires = ('a',)
     template = c.spaces['s011'].values['alpha']
     c.spaces['s011'].values['beta'] = replace(template, property='beta', value='true', lean='Toy.beta')
-    study_update.update(spec, out, content=c, lean_dir=lean)
-    mark_synthetic_checked(out, lean)
-    def compiler(command, **kwargs):
-        if '-o' in command:
-            Path(command[command.index('-o') + 1]).write_bytes(b'explicit synthetic compiler output')
-        return subprocess.CompletedProcess(command, 0, '', '')
-    verify = study_conditional.verify_witnesses
-    monkeypatch.setattr(study_conditional, 'verify_witnesses',
-                        lambda *a, **kw: verify(*a, **kw, runner=compiler))
+    study_update.update(spec, out, content=c, lean_dir=lean, verify=True)
     dest = tmp_path / 'conditional'
     extra_recipes = tmp_path / 'conditional-only-recipes.txt'
     extra_recipes.write_text('s011\n')
@@ -458,7 +391,6 @@ def test_report_validates_conditional_evidence_read_only_and_keeps_provenance(co
     def forbidden(*a, **kw):
         pytest.fail('conditional reporting invoked mutation or compilation')
     monkeypatch.setattr(study_conditional, 'update', forbidden)
-    monkeypatch.setattr(study_conditional, 'verify_witnesses', forbidden)
     before = {p: p.read_bytes() for p in dest.rglob('*') if p.is_file()}
     result = module.report(out, content=c, lean_dir=lean, conditional_run=dest)
     assert result['counts']['witnessed_patterns'] == 2
@@ -477,18 +409,17 @@ def test_report_validates_conditional_evidence_read_only_and_keeps_provenance(co
     assert extra_recipes.read_text() == 's011\n'
 
 
-@pytest.mark.parametrize('damage', ['compiled', 'source', 'status'])
+@pytest.mark.parametrize('damage', ['source', 'status'])
 def test_conditional_damage_never_removes_a_target_from_priority(conditional_run, damage):
     import study_conditional
     out, c, lean, spec, dest = conditional_run
     directory = next(dest.glob('context-*'))
-    if damage == 'compiled':
-        (directory / 'ConditionalWitnesses.olean').write_bytes(b'tampered')
-    elif damage == 'source':
-        (directory / 'ConditionalWitnesses.lean').write_text('tampered')
+    if damage == 'source':
+        (directory / 'inventory.json').write_text('tampered')
     else:
-        # A parent status/count alone never supplies the missing compiled proof.
-        (directory / 'verification.json').unlink()
+        evidence = module.study_update._read(directory / 'run.json')
+        evidence['verification'] = {'status': 'checked'}
+        study_conditional._save(directory / 'run.json', evidence)
     result = module.report(out, content=c, lean_dir=lean, conditional_run=dest)
     assert result['counts']['conditionally_resolved_patterns'] == 0
     assert 'toy:110' in result['selected_row_ids']

@@ -5,9 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.UnequalFactors
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.SparseTwin042
 
 /-!
 # Product actions with independent factors

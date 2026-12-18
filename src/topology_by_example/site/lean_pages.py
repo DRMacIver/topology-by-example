@@ -115,7 +115,7 @@ RELEASED = _ReleasedProof()
 DEFINITION_KINDS = ("def", "abbrev", "opaque")
 
 
-@dataclass
+@dataclass(slots=True)
 class Decl:
     kind: str
     name: str | None  # fully qualified; None for an example or an anonymous instance
@@ -143,7 +143,7 @@ class Decl:
         return self.name.rsplit(".", 1)[-1] if self.name else None
 
 
-@dataclass
+@dataclass(slots=True)
 class Item:
     kind: str  # "doc" (a module docstring), "decl", "context" (variable, notation, ...)
     text: str = ""
@@ -787,9 +787,11 @@ def parse_module(text: str, name: str, path: str, *,
                     full = dname[len("_root_."):]
                 else:
                     full = f"{scope.namespace}.{dname}" if scope.namespace else dname
-            label = pending_label if kw == "example" else None
+            is_evidence = (kw == "theorem" and (dname or "").startswith("cert")
+                           and is_content_check_module(name))
+            label = pending_label if kw == "example" or is_evidence else None
             subject = _subject(label) if (label and is_content_check_module(name)) else None
-            if full:
+            if full and not subject:
                 anchor = anchor_for(full, line)
             elif subject:
                 prefix = {"result": "check-result-", "case": "check-case-",
@@ -912,6 +914,8 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         return out
     for path in sorted(root.rglob("*.lean")):
         rel = path.relative_to(lean_dir)
+        if rel.parts[1:3] == ("Generated", "Recipes"):
+            continue  # Local build inputs generated only for full certificate replay.
         if ".lake" in rel.parts or (len(rel.parts) > 2 and rel.parts[1] in HOLDING_DIRS):
             continue
         name = ".".join(rel.with_suffix("").parts)
@@ -1050,7 +1054,8 @@ _FAST_WORD_KWS = frozenset(
 _FAST_ERR_KWS = frozenset(("sorry", "admit"))
 _FAST_KW_HTML = {w: f'<span class="lk">{w}</span>' for w in _FAST_WORD_KWS}
 _FAST_LO_HTML = {w: f'<span class="lo">{_escape_token(w)}</span>' for w in (*_LEXER.operators, *_LEXER.punctuation)}
-_FAST_ALL_OPS = sorted(set((*_LEXER.operators, *_LEXER.punctuation)), key=len, reverse=True)
+FAST_OPS = tuple(sorted(set((*_LEXER.operators, *_LEXER.punctuation))))
+_FAST_ALL_OPS = sorted(FAST_OPS, key=len, reverse=True)
 _FAST_PREFIX_CHARS = {w[0] for w in _FAST_ALL_OPS if len(w) > 1}
 _FAST_SIMPLE_OPS = "".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) == 1 and w not in _FAST_PREFIX_CHARS)
 _FAST_COMPLEX_OPS = "|".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) > 1 or w in _FAST_PREFIX_CHARS)

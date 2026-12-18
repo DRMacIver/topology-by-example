@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.OmegaOneInitialCantor
-public import TopologyByExample.Spaces.CountableClosureDeleted
+public import TopologyByExample.Spaces.SparseTwin026
 
 /-!
 # An anticompact hereditarily separable space that is not Lindelöf

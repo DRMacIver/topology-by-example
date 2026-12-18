@@ -1,10 +1,9 @@
 """Incomplete studies expose checked conditional results without inventing open problems."""
 
 import pytest
-import json
 import yaml
 
-from test_sparse_studies import bundle, fixture
+from test_sparse_studies import select, fixture
 from topology_by_example.content import load_content
 from topology_by_example import sparse_studies as sparse
 from topology_by_example.site import SiteConfig, build_site
@@ -13,18 +12,8 @@ from topology_by_example.site.jscheck import decide_in_node, node
 
 
 def refresh_bundle(root, tmp_path, *, inventory=None):
-    """Rebind a synthetic fixture after a mathematical-record mutation."""
-    content = load_content(root)
-    study = content.slices['toy']
-    if inventory is None:
-        sources, manifest = sparse.regenerate_bundle(content, study.sparse.manifest,
-                                                     generate=bundle.generate)
-    else:
-        sources, manifest = bundle.generate(content, list(study.properties), inventory,
-                                             module_prefix=study.sparse.manifest['module_prefix'])
-    destination = (tmp_path / 'lean').joinpath(*manifest['module_prefix'].split('.'))
-    bundle.write_bundle(sources, manifest, destination)
-    (root / 'certificates/toy.json').write_text(json.dumps(manifest))
+    if inventory is not None:
+        select(root / "certificates/toy.json", inventory["rows"])
 
 
 def add_conditional_refutation(root, *, status='lean'):
@@ -69,6 +58,8 @@ def test_incomplete_sparse_publication_and_conditional_browser(tmp_path, monkeyp
     assert 'Examples under additional assumptions' in page
     assert 'conditional-toy-001' in page
     assert 'o-toy-001' not in page
+    # The problem matches both 000 and 001, but only 000 is in the open section.
+    assert site.problem_open_combinations('toy-problem') == [('toy', 1)]
     assert 'open problem in the literature' in (built.out / 'about.html').read_text()
     if node() is not None:
         queries = {'toy': ['110', '001', '000', '011', '100']}
@@ -88,19 +79,6 @@ def test_overlapping_conditional_recipes_are_displayed_and_counted_once(tmp_path
     assert built.site.study_summary('toy')['conditional_only'] == 1
     assert len(built.site.sparse_conditional_rows('toy')) == 1
     assert len(built.site.studies['toy'].sparse_conditionals['001']) == 2
-
-
-def test_missing_coverage_remains_a_strict_error(tmp_path, monkeypatch):
-    from topology_by_example.site import SiteError
-    root, _, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
-    path = root / 'slices/toy.md'
-    import yaml
-    _, front, body = path.read_text().split('---', 2)
-    metadata = yaml.safe_load(front)
-    metadata.pop('lean')
-    path.write_text('---\n' + yaml.safe_dump(metadata) + '---' + body)
-    with pytest.raises(SiteError, match='coverage'):
-        build_site(tmp_path / 'site', root, SiteConfig(strict=True), with_sources=False)
 
 
 def test_one_sided_conditional_refutation_is_a_known_result(tmp_path, monkeypatch):
@@ -123,6 +101,7 @@ def test_one_sided_conditional_refutation_is_a_known_result(tmp_path, monkeypatc
     assert 'Independent of ZFC' not in answer['html']
     assert [v.row for v in site.sparse_conditionally_refuted_rows('toy')] == ['000']
     assert '000' not in {v.row for v in site.sparse_unresolved_rows('toy')}
+    assert site.problem_open_combinations('toy-problem') == []
 
 
 def test_independent_pattern_keeps_every_recipe_and_proof_key(tmp_path, monkeypatch):
@@ -185,7 +164,6 @@ def test_ambient_sparse_study_with_secondary_property(tmp_path, monkeypatch):
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-    import study_interface_check
 
     root, _, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
     from study_fixtures import secondary
@@ -202,47 +180,17 @@ def test_ambient_sparse_study_with_secondary_property(tmp_path, monkeypatch):
 
     # Witness failing ambient beta (s001 has beta=false) must be rejected.
     with pytest.raises(ValueError, match="ambient hypothesis 'beta'"):
-        bundle.generate(
-            content, ['alpha', 'delta'],
-            {'properties': ['alpha', 'delta'], 'rows': [{'pattern': '01', 'verified_witnesses': ['s001']}]},
-            module_prefix='TopologyByExample.Slices.AmbientToy',
-            ambient=['beta'],
-        )
+        sparse.recipe_pattern(content, ["alpha", "delta"], "s001", ambient=["beta"])
 
-    # Valid ambient study with secondary property delta.
-    sources, manifest = bundle.generate(
-        content, ['alpha', 'delta'],
-        {'properties': ['alpha', 'delta'], 'rows': [{'pattern': '11', 'verified_witnesses': ['s110']}]},
-        module_prefix='TopologyByExample.Slices.AmbientToy',
-        ambient=['beta'],
-    )
-    assert manifest['ambient'] == ['beta']
-    assert 'h_amb_0' in sources['CandidateCoverage.lean']
-    assert 'def ambient' in sources['AllWitnessRows.lean']
-    assert '@ambient X t' in sources['AllWitnessRows.lean']
-    assert 'h_amb_0' in sources['StudyClassification.lean']
-
-    # Fresh-context interface check renders cleanly with ambient predicates.
-    iface = study_interface_check.render(content, manifest, current_imports=[])
-    assert 'def ambient' in iface and 'h_amb_0' in iface
-
-    # Write bundle + slice and build strict site.
-    dest = tmp_path / 'lean' / 'TopologyByExample' / 'Slices' / 'AmbientToy'
-    bundle.write_bundle(sources, manifest, dest)
-    (root / 'certificates/amb.json').write_text(json.dumps(manifest))
+    select(root / 'certificates/amb.json', [{"pattern": "11", "verified_witnesses": ["s110"]}])
     (root / 'slices/amb.md').write_text(
         '---\nname: Ambient toy study\nambient: [beta]\nproperties: [alpha, delta]\n'
-        'sparse:\n  certificate: certificates/amb.json\n  allow_unresolved: true\n'
-        f"lean:\n  module: {manifest['lean']['module']}\n  correctness: {manifest['lean']['correctness']}\n"
-        f"  coverage: {manifest['lean']['coverage']}\n  bounds: {manifest['lean']['bounds']}\n"
+        'sparse:\n  witnesses: certificates/amb.json\n  allow_unresolved: true\n'
         '---\nAmbient study body.\n'
     )
     content2 = load_content(root)
     rep = sparse.check_sparse(content2, content2.slices['amb'])
     assert rep.ok, rep.problems
-    check_lean = '\n'.join(sparse.render_check(content2, content2.slices['amb']))
-    assert 'AmbientToy.Witnesses.ambient' in check_lean and 'h_amb_0' in check_lean
-
     built = build_site(tmp_path / 'site', root, SiteConfig(strict=True), with_sources=False)
     page = (built.out / 'monographs/amb.html').read_text()
     assert 'Ambient hypotheses:' in page and 'Beta' in page

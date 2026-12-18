@@ -54,17 +54,18 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace HewittCondensedRudinArc 
 theorem pathPreconnectedSpace : PathPreconnectedSpace HewittCondensedRudinArc :=
   inferInstance
 
-/-- `HewittCondensedRudinArc` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace HewittCondensedRudinArc :=
-  HewittBaseCondensation.arcConnectedSpace
+/-- `HewittCondensedRudinArc` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittCondensedRudinArc :=
+  HewittBaseCondensation.injectivelyPathConnectedSpace
 
 /-- `HewittCondensedRudinArc` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace HewittCondensedRudinArc :=
   HewittBaseCondensation.locallyPathConnectedSpace
 
-/-- `HewittCondensedRudinArc` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HewittCondensedRudinArc :=
-  HewittBaseCondensation.locallyArcConnectedSpace
+/-- `HewittCondensedRudinArc` is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    HewittCondensedRudinArc :=
+  HewittBaseCondensation.locallyInjectivelyPathConnectedSpace
 
 /-- `HewittCondensedRudinArc` is not countably metacompact. -/
 theorem not_countablyMetacompactSpace : ¬CountablyMetacompactSpace HewittCondensedRudinArc :=

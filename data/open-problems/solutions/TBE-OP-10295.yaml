@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10295
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10295.not_curated100Frontier10295
+notes: >-
+  Every biconnected P-space is coherent. In a biconnected space at most one point has infinitely
+  many partners (points whose closure contains it), and in a P-space every countably infinite subset
+  of a compact set has infinitely many partners of one point of the set. So if two compact sets meet
+  in an infinite set, they share a point c with infinitely many partners, and each meets the
+  complement of every neighbourhood of c in a finite set: the intersection is compact. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

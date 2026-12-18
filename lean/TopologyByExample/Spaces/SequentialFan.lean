@@ -5,11 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Sequences
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

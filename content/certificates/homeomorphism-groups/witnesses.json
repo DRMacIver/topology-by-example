@@ -1,7 +1,5 @@
 {
   "format": "topology-by-example.sparse-witnesses.v1",
-  "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
   "witnesses": [
     {
       "pattern": "00000000001010000001000",

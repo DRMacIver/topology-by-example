@@ -1,0 +1,688 @@
+"""Tests for the persistent multi-wave Lean CI DAG sharder (tools/lean_ci_shards.py)."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import urllib.request
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SHARDS_PATH = REPO_ROOT / "tools" / "lean_ci_shards.py"
+
+
+def _load_shards_module():
+    spec = importlib.util.spec_from_file_location("lean_ci_shards", SHARDS_PATH)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["lean_ci_shards"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_live_plan_is_complete_disjoint_and_topologically_valid():
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan = shards.compute_plan(lean_dir, workers=19, max_waves=9)
+
+    assert plan["schema_version"] == 3
+    assert plan["total_modules"] > 2000
+    assert 2 <= plan["num_waves"] <= 9
+    assert len(plan["workers"]) == 19
+    assert len(plan["waves"]) == plan["num_waves"]
+    assert plan["merge"]["modules"]
+    assert plan["wave0_planned_cpu"]
+
+    # 19 persistent workers + 1 pipelined Merge+Lint job = 20 concurrent runners.
+    assert len(plan["workers"]) + 1 <= 20
+    for wi, shard_ids in enumerate(plan["waves"]):
+        assert 1 <= len(shard_ids) <= 19
+        for sid in shard_ids:
+            assert plan["shards"][sid]["wave_index"] == wi
+            # Workers do zero linting; Merge lints all waves (w0..W-2 pipelined, W-1 in merge).
+            assert plan["shards"][sid]["lint_modules"] == []
+
+    # Total uploaded + merge modules must equal total_modules with zero overlap.
+    owned: set[str] = set()
+    for s in plan["shards"].values():
+        ups = set(s["upload_modules"])
+        assert not (owned & ups)
+        owned |= ups
+    merge_mods = set(plan["merge"]["modules"])
+    assert not (owned & merge_mods)
+    owned |= merge_mods
+    assert len(owned) == plan["total_modules"]
+
+    # Every TopologyByExample.* module must be linted exactly once across wave_lint + merge.
+    lint_seen: set[str] = set()
+    for mods in plan["wave_lint"].values():
+        assert not (lint_seen & set(mods))
+        lint_seen |= set(mods)
+    assert not (lint_seen & set(plan["merge"]["lint_modules"]))
+    lint_seen |= set(plan["merge"]["lint_modules"])
+    expected_lint = {m for m in owned if m.startswith("TopologyByExample.")}
+    assert lint_seen == expected_lint
+
+
+def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: Path):
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan_path = tmp_path / "plan.json"
+    init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
+
+    # Simulate a 2x VM speed spread (0.74x fastest .. 1.44x slowest).
+    speeds = [
+        0.89, 1.00, 1.07, 0.74, 1.28, 0.99, 0.99, 1.30, 0.94,
+        1.31, 0.94, 0.99, 1.44, 0.99, 1.05, 1.00, 1.02,
+    ]
+    build_dir = tmp_path / "build"
+    speeds_dir = build_dir / "_ci_speeds"
+    speeds_dir.mkdir(parents=True)
+    for idx, ratio in enumerate(speeds):
+        (speeds_dir / f"w0-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+
+    out1 = tmp_path / "rebalanced1.json"
+    out2 = tmp_path / "rebalanced2.json"
+    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0)
+    p2 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out2, after_wave=0)
+
+    # Bit-for-bit identical across independent invocations (workers + Merge).
+    assert out1.read_text(encoding="utf-8") == out2.read_text(encoding="utf-8")
+    assert p1["rebalanced"] is True
+    assert p1["waves"][0] == init_plan["waves"][0]
+
+    # A fast VM is assigned the barrier-free HS silo after Wave 0 (smart-rank picks the slowest
+    # VM that still finishes safely before waves end, keeping the absolute fastest VM(s) in waves).
+    assert p1["silo"] is not None
+    silo_w = p1["silo"]["worker"]
+    assert p1["silo"]["shard_id"] == f"silo-{silo_w}"
+    assert p1["silo"]["modules"] >= 80
+    assert p1["worker_speeds"][silo_w] <= 1.10
+    assert all(
+        p1["shards"][sid]["worker"] != silo_w
+        for wi in range(1, p1["num_waves"])
+        for sid in p1["waves"][wi]
+    )
+
+    # Across Waves 1..W-1, the fastest remaining wave VM should do significantly more
+    # total CPU than the slowest VM (12, 1.44x), while keeping wave wall times tightly balanced.
+    fastest_wave_w = min(
+        (w for w in p1["workers"] if w != silo_w), key=lambda w: p1["worker_speeds"][w]
+    )
+    fast_tot = sum(
+        s["est_cpu_s"]
+        for s in p1["shards"].values()
+        if s["wave_index"] >= 1 and s["worker"] == fastest_wave_w
+    )
+    slow_tot = sum(
+        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "12"
+    )
+    assert fast_tot > slow_tot * 1.25
+    w1_walls = [p1["shards"][sid]["est_wall_s"] for sid in p1["waves"][1]]
+    assert max(w1_walls) - min(w1_walls) < 25.0
+
+    # Wave 1 full-load speed files (w1-*.json) must override w0-*.json, preserve Waves 0..1,
+    # and keep the already-running silo worker locked.
+    non_silo_idx = int(fastest_wave_w)
+    w1_speeds = [
+        round(1.0 + (0.20 if idx == non_silo_idx else -0.20 if idx == 12 else 0.0), 3)
+        for idx in range(17)
+    ]
+    for idx, ratio in enumerate(w1_speeds):
+        if f"{idx:02d}" == silo_w:
+            continue
+        (speeds_dir / f"w1-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 1, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+    out3 = tmp_path / "rebalanced_w1.json"
+    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1)
+    assert p3["waves"][0] == p1["waves"][0]
+    assert p3["waves"][1] == p1["waves"][1]
+    assert p3["silo"]["worker"] == silo_w
+    assert abs(p3["worker_speeds"][fastest_wave_w] - 1.2) < 1e-3
+    assert abs(p3["worker_speeds"]["12"] - 0.8) < 1e-3
+
+
+def test_record_speed_parses_lake_build_log(tmp_path: Path):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan_path.write_text(
+        json.dumps({
+            "wave0_planned_cpu": {
+                "TopologyByExample.A": 4.0,
+                "TopologyByExample.B": 6.0,
+                "TopologyByExample.C": 10.0,
+                "TopologyByExample.Tiny": 0.5,
+            },
+            "shards": {
+                "w0-03": {"worker": "03", "wave_index": 0, "est_wall_s": 20.0},
+                "w1-03": {"worker": "03", "wave_index": 1, "est_wall_s": 50.0},
+                "w2-03": {"worker": "03", "wave_index": 2, "est_wall_s": 50.0},
+            },
+        }),
+        encoding="utf-8",
+    )
+    log_path = tmp_path / "w0.log"
+    log_path.write_text(
+        "\n".join([
+            "✔ [1/4] Built TopologyByExample.A (3.0s)",
+            "✔ [2/4] Built TopologyByExample.B (4.5s)",
+            "✔ [3/4] Built TopologyByExample.C (7.5s)",
+            "✔ [4/4] Built TopologyByExample.Tiny (800ms)",
+        ]),
+        encoding="utf-8",
+    )
+    build_dir = tmp_path / "build"
+    rec0 = shards.record_speed(
+        plan_path, "w0-03", log_path, build_dir, wave_idx=0, wall_s=15.0, timings_path=None
+    )
+    assert rec0["method"] == "w0_shrunk_median"
+    assert rec0["samples"] == 3
+    assert abs(rec0["raw_ratio"] - 0.75) < 1e-3
+    # Bayesian shrinkage with prior weight 1.5 toward 1.0: (3*0.75 + 1.5*1.0)/4.5 = 0.8333.
+    assert abs(rec0["speed_ratio"] - (3 * 0.75 + 1.5) / 4.5) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w0-03.json").is_file()
+
+    # Wave 1 records full-load module ratios; Wave 2 accumulates Wave 1 + Wave 2 ratios.
+    timings_path = tmp_path / "timings.json"
+    timings_path.write_text(
+        json.dumps({f"TopologyByExample.M{i}": 5.0 for i in range(12)}),
+        encoding="utf-8",
+    )
+    w1_log = tmp_path / "w1.log"
+    w1_log.write_text(
+        "\n".join(f"✔ [{i+1}/6] Built TopologyByExample.M{i} (6.0s)" for i in range(6)),
+        encoding="utf-8",
+    )
+    rec1 = shards.record_speed(
+        plan_path, "w1-03", w1_log, build_dir, wave_idx=1, wall_s=40.0, timings_path=timings_path
+    )
+    assert rec1["method"] == "full_load_shrunk_median"
+    assert rec1["samples"] == 6
+    assert abs(rec1["raw_ratio"] - 1.2) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w1-03.json").is_file()
+
+    w2_log = tmp_path / "w2.log"
+    w2_log.write_text(
+        "\n".join(f"✔ [{i+1}/6] Built TopologyByExample.M{i+6} (6.0s)" for i in range(6)),
+        encoding="utf-8",
+    )
+    rec2 = shards.record_speed(
+        plan_path, "w2-03", w2_log, build_dir, wave_idx=2, wall_s=40.0, timings_path=timings_path
+    )
+    assert rec2["method"] == "full_load_median"
+    assert rec2["samples"] == 12
+    assert abs(rec2["speed_ratio"] - 1.2) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w2-03.json").is_file()
+
+
+def test_synthetic_dag_partition(tmp_path: Path):
+    shards = _load_shards_module()
+    lean_dir = tmp_path / "lean"
+    (lean_dir / "TopologyByExample" / "Spaces").mkdir(parents=True)
+    (lean_dir / "TopologyByExample" / "Forcing").mkdir(parents=True)
+    (lean_dir / "HilbertSmith" / "HSFormal").mkdir(parents=True)
+
+    (lean_dir / "lakefile.toml").write_text(
+        """
+name = "TopologyByExample"
+defaultTargets = ["TopologyByExample"]
+
+[[lean_lib]]
+name = "TopologyByExample"
+globs = ["TopologyByExample", "TopologyByExample.Spaces.+"]
+
+[[lean_lib]]
+name = "HSFormal"
+srcDir = "HilbertSmith"
+globs = ["HSFormal.+"]
+""".lstrip(),
+        encoding="utf-8",
+    )
+    (lean_dir / "TopologyByExample" / "Prelude.lean").write_text("module\n", encoding="utf-8")
+    (lean_dir / "TopologyByExample" / "Forcing" / "Base.lean").write_text(
+        "module\npublic import TopologyByExample.Prelude\n", encoding="utf-8"
+    )
+    (lean_dir / "HilbertSmith" / "HSFormal" / "A.lean").write_text("module\n", encoding="utf-8")
+    (lean_dir / "TopologyByExample" / "Spaces" / "S1.lean").write_text(
+        "module\npublic import TopologyByExample.Prelude\n", encoding="utf-8"
+    )
+    (lean_dir / "TopologyByExample" / "Spaces" / "S2.lean").write_text(
+        "module\npublic import TopologyByExample.Forcing.Base\npublic import HSFormal.A\n",
+        encoding="utf-8",
+    )
+    (lean_dir / "TopologyByExample.lean").write_text(
+        "module\npublic import TopologyByExample.Spaces.S1\npublic import TopologyByExample.Spaces.S2\n",
+        encoding="utf-8",
+    )
+
+    plan = shards.compute_plan(lean_dir, workers=2, max_waves=4, timings_path=None)
+    assert plan["total_modules"] == 6
+    assert plan["num_waves"] == 1
+    assert "TopologyByExample" in plan["merge"]["modules"]
+    w0_mods = {
+        m for sid in plan["waves"][0] for m in plan["shards"][sid]["upload_modules"]
+    }
+    assert w0_mods == {
+        "TopologyByExample.Prelude",
+        "TopologyByExample.Forcing.Base",
+        "HSFormal.A",
+        "TopologyByExample.Spaces.S1",
+        "TopologyByExample.Spaces.S2",
+    }
+
+
+def test_module_build_files_skips_setup_json(tmp_path: Path):
+    shards = _load_shards_module()
+    build = tmp_path / "build"
+    (build / "lib" / "lean" / "Foo").mkdir(parents=True)
+    (build / "ir" / "Foo").mkdir(parents=True)
+    for name in ("Bar.olean", "Bar.olean.hash", "Bar.trace", "Bar.ilean"):
+        (build / "lib" / "lean" / "Foo" / name).write_text("x", encoding="utf-8")
+    for name in ("Bar.c", "Bar.c.hash", "Bar.setup.json"):
+        (build / "ir" / "Foo" / name).write_text("x", encoding="utf-8")
+
+    files = shards._module_build_files(build, "Foo.Bar")
+    assert "lib/lean/Foo/Bar.olean" in files
+    assert "ir/Foo/Bar.c" in files
+    assert "ir/Foo/Bar.c.hash" in files
+    assert "ir/Foo/Bar.setup.json" not in files
+
+
+def test_cross_host_redirect_strips_authorization():
+    shards = _load_shards_module()
+    handler = shards._NoAuthCrossHostRedirect()
+    req = urllib.request.Request(
+        "https://api.github.com/repos/o/r/actions/artifacts/1/zip",
+        headers={"Authorization": "Bearer secret", "Accept": "*/*"},
+    )
+    redirected = handler.redirect_request(
+        req, None, 302, "Found", {}, "https://pipelines.actions.githubusercontent.com/blob"
+    )
+    assert redirected is not None
+    assert not redirected.has_header("Authorization")
+    same_host = handler.redirect_request(
+        req, None, 302, "Found", {}, "https://api.github.com/other"
+    )
+    assert same_host is not None
+    assert same_host.has_header("Authorization")
+
+
+def test_github_api_json_uses_etag_and_handles_304(monkeypatch):
+    import io
+    import urllib.error
+
+    shards = _load_shards_module()
+    seen_headers: list[dict[str, str]] = []
+    calls = 0
+
+    class _FakeResp:
+        def __init__(self, body: bytes, headers: dict[str, str]):
+            self._body = body
+            self.headers = headers
+
+        def read(self) -> bytes:
+            return self._body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_open(req, timeout=30):
+        nonlocal calls
+        calls += 1
+        seen_headers.append(dict(req.header_items()))
+        if calls == 1:
+            return _FakeResp(
+                json.dumps({"total_count": 1, "artifacts": [{"name": "a", "id": 7}]}).encode(),
+                {"ETag": 'W/"abc123"', "X-RateLimit-Remaining": "950"},
+            )
+        raise urllib.error.HTTPError(req.full_url, 304, "Not Modified", {}, io.BytesIO(b""))
+
+    monkeypatch.setattr(shards._HTTP_OPENER, "open", fake_open)
+    cache: dict[str, tuple[str, dict]] = {}
+    url = "https://api.github.com/repos/o/r/actions/runs/1/artifacts?per_page=100&page=1"
+    data1, rem1 = shards._github_api_json(url, "tok", etag_cache=cache)
+    assert data1["total_count"] == 1
+    assert rem1 == 950
+    data2, rem2 = shards._github_api_json(url, "tok", etag_cache=cache)
+    assert data2 == data1
+    assert rem2 is None
+    assert seen_headers[1].get("If-none-match") == 'W/"abc123"'
+
+
+def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
+    shards = _load_shards_module()
+    src_build = tmp_path / "src_build"
+    (src_build / "lib" / "lean" / "Foo").mkdir(parents=True)
+    (src_build / "lib" / "lean" / "Foo" / "A.olean").write_text("aaa", encoding="utf-8")
+    (src_build / "lib" / "lean" / "Foo" / "B.olean").write_text("bbb", encoding="utf-8")
+
+    plan = {
+        "waves": [["w0-00", "w0-01"]],
+        "shards": {
+            "w0-00": {"id": "w0-00", "wave_index": 0, "worker": "00", "upload_modules": ["Foo.A"]},
+            "w0-01": {"id": "w0-01", "wave_index": 0, "worker": "01", "upload_modules": ["Foo.B"]},
+        },
+        "silo": None,
+    }
+    plan_path = tmp_path / "plan.json"
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    dl_dir = tmp_path / "dl"
+    shards.pack_shard(plan_path, "w0-00", src_build, dl_dir / "w0-00.tar.zst")
+    shards.pack_shard(plan_path, "w0-01", src_build, dl_dir / "w0-01.tar.zst")
+
+    dst_build = tmp_path / "dst_build"
+    shards.unpack_wave(
+        plan_path, dl_dir, dst_build, wave_idx=0, skip_shard="w0-00", cleanup=True
+    )
+    assert not (dst_build / "lib" / "lean" / "Foo" / "A.olean").exists()
+    assert (dst_build / "lib" / "lean" / "Foo" / "B.olean").read_text(encoding="utf-8") == "bbb"
+    assert not dl_dir.exists()
+
+
+def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan_path = tmp_path / "plan.json"
+    init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    assert len(init_plan["silos"]) == 2
+    plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
+
+    # Typical heterogeneous speeds (no super-fast VM needed): slower VM takes Vaught,
+    # mid-speed VM takes HSFormal, keeping fastest VMs in the wave pool.
+    speeds = [
+        0.74, 0.78, 0.82, 0.85, 0.88, 0.91, 0.94, 0.97, 1.00,
+        1.03, 1.06, 1.10, 1.14, 1.18, 1.22, 1.26, 1.30,
+    ]
+    build_dir = tmp_path / "build"
+    speeds_dir = build_dir / "_ci_speeds"
+    speeds_dir.mkdir(parents=True)
+    for idx, ratio in enumerate(speeds):
+        (speeds_dir / f"w0-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+
+    out0 = tmp_path / "r0.json"
+    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0)
+    assert len(p0["silos"]) == 2
+    silo_workers = [s["worker"] for s in p0["silos"]]
+    assert len(set(silo_workers)) == 2
+    silo_sids = [s["shard_id"] for s in p0["silos"]]
+    silo_mod_sets = [set(p0["shards"][sid]["upload_modules"]) for sid in silo_sids]
+    assert any(m.startswith("HSFormal.") for m in silo_mod_sets[0])
+    assert any(m.startswith("VaughtConjecture.") for m in silo_mod_sets[1])
+    assert silo_mod_sets[0].isdisjoint(silo_mod_sets[1])
+
+    # CLI is-silo and silo-shard --worker resolve each silo worker uniquely.
+    for w, sid in zip(silo_workers, silo_sids):
+        assert shards.main(["is-silo", "--plan", str(out0), "--worker", w]) == 0
+        assert shards.main(["silo-shard", "--plan", str(out0), "--worker", w]) == 0
+        assert capsys.readouterr().out.strip() == sid
+    wave_w = next(w for w in p0["workers"] if w not in silo_workers)
+    assert shards.main(["is-silo", "--plan", str(out0), "--worker", wave_w]) == 1
+
+    # Wave 1 rebalance must keep the exact same 2 silos and workers.
+    out1 = tmp_path / "r1.json"
+    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1)
+    assert [s["shard_id"] for s in p1["silos"]] == silo_sids
+    assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
+
+    # Wave 2 rebalance schedules early-finishing silos to rejoin Waves 5-6 deterministically.
+    for wi in (1, 2):
+        for idx, ratio in enumerate(speeds):
+            w = f"{idx:02d}"
+            if w in silo_workers:
+                continue
+            (speeds_dir / f"w{wi}-{w}.json").write_text(
+                json.dumps({"worker": w, "wave_index": wi, "speed_ratio": ratio}),
+                encoding="utf-8",
+            )
+    out2 = tmp_path / "r2.json"
+    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2)
+    rejoined = {s["worker"]: s["rejoin_wave"] for s in p2["silos"] if s.get("rejoin_wave")}
+    assert rejoined, "Expected at least one early-finishing silo to rejoin Waves 5-6"
+    for w, rw in rejoined.items():
+        assert rw in (5, 6)
+        assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", w]) == 0
+        assert int(capsys.readouterr().out.strip()) == rw
+        if rw < p2["num_waves"]:
+            assert f"w{rw}-{w}" in p2["waves"][rw]
+    assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", wave_w]) == 0
+    assert int(capsys.readouterr().out.strip()) == 0
+    out2_b = tmp_path / "r2_b.json"
+    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2)
+    assert p2_b == p2
+
+
+def test_merge_pre_and_post_lint_targets_partition(tmp_path: Path, capsys):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {
+        "merge": {
+            "modules": ["TopologyByExample.OpenProblems.Solutions", "TopologyByExample"],
+            "lint_modules": [
+                "TopologyByExample.OpenProblems.Solutions",
+                "TopologyByExample.Theorems.Foo",
+                "TopologyByExample.Theorems.Bar",
+            ],
+        },
+        "shards": {},
+    }
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    assert shards.main(["lint-targets", "--plan", str(plan_path), "--shard", "merge-pre"]) == 0
+    pre = set(capsys.readouterr().out.splitlines())
+    assert shards.main(["lint-targets", "--plan", str(plan_path), "--shard", "merge-post"]) == 0
+    post = set(capsys.readouterr().out.splitlines())
+    assert pre == {"TopologyByExample.Theorems.Foo", "TopologyByExample.Theorems.Bar"}
+    assert post == {"TopologyByExample.OpenProblems.Solutions"}
+    assert pre.isdisjoint(post)
+    assert pre | post == set(plan["merge"]["lint_modules"])
+
+
+def test_plan_scans_full_root_imports_past_8kb():
+    """Large aggregator files (>8 KiB, e.g. TopologyByExample.lean) must not truncate imports."""
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    all_owned = set(plan["merge"]["modules"])
+    for shard in plan["shards"].values():
+        all_owned.update(shard["upload_modules"])
+    # These modules appear past byte 8192 in TopologyByExample.lean and are not imported elsewhere.
+    for mod in (
+        "TopologyByExample.Slices.FiniteT0.BundlePart06",
+        "TopologyByExample.Slices.FiniteT0.BundlePart07",
+        "TopologyByExample.Slices.FiniteT0.Witnesses",
+        "TopologyByExample.Forcing.Examples.RandomAndLargeMA",
+    ):
+        assert mod in all_owned, f"{mod} missed by import scanner"
+        assert mod not in plan["merge"]["modules"], f"{mod} should be built by a wave worker"
+
+
+def test_silos_ready_and_stop_if_wave(tmp_path: Path, monkeypatch):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {
+        "silos": [
+            {"shard_id": "silo-0-00", "worker": "00"},
+            {"shard_id": "silo-1-16", "worker": "16"},
+        ],
+        "waves": [["w0-00"], ["w1-01", "w1-02"]],
+        "shards": {},
+    }
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "org/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "12345")
+    monkeypatch.setenv("GH_TOKEN", "tok")
+
+    # Both silos ready -> exit 0 immediately.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: ({"lean-out-silo-0-00": 1, "lean-out-silo-1-16": 2}, 4999),
+    )
+    assert shards.main(["silos-ready", "--plan", str(plan_path)]) == 0
+
+    # Only one silo ready, max-wait 0 -> exit 1 immediately.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: ({"lean-out-silo-0-00": 1}, 4999),
+    )
+    assert shards.main(["silos-ready", "--plan", str(plan_path)]) == 1
+
+    # Only one silo ready, but stop-if-wave 1 is already complete -> exit 1 without waiting.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: (
+            {"lean-out-silo-0-00": 1, "lean-out-w1-01": 2, "lean-out-w1-02": 3},
+            4999,
+        ),
+    )
+    assert (
+        shards.main(
+            [
+                "silos-ready",
+                "--plan",
+                str(plan_path),
+                "--max-wait",
+                "10",
+                "--stop-if-wave",
+                "1",
+            ]
+        )
+        == 1
+    )
+
+
+def test_lean_worker_job_never_uses_venv():
+    """lean-worker jobs unpack only the minimal Lean bundle and have no .venv."""
+    import yaml
+
+    wf = yaml.safe_load((REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    worker_steps = wf["jobs"]["lean-worker"]["steps"]
+    for step in worker_steps:
+        run = step.get("run", "")
+        assert ".venv" not in run, f"lean-worker step {step.get('name')!r} must not invoke .venv"
+        assert "--dump-payload" not in run, (
+            f"lean-worker step {step.get('name')!r} must not dump check payloads"
+        )
+    # Confirm the Merge job's wave-1 step does pre-compute the payloads.
+    lean_steps = {s.get("id"): s.get("run", "") for s in wf["jobs"]["lean"]["steps"]}
+    assert "--dump-payload" in lean_steps["m_w1"]
+    assert "silo_rejoin" in {s.get("id") for s in worker_steps}
+
+
+def test_sync_wave_polls_and_unpacks(tmp_path: Path, monkeypatch):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {"waves": [["w0-00", "w0-01"]], "shards": {}}
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "org/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "99")
+    monkeypatch.setenv("GH_TOKEN", "tok")
+
+    calls = 0
+
+    def fake_list(*_a, **_kw):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return {"lean-out-w0-00": 1}, 4999
+        return {"lean-out-w0-00": 1, "lean-out-w0-01": 2}, 4999
+
+    downloaded: list[tuple[int, str]] = []
+
+    def fake_dl(_repo, aid, name, _tok, _bdir):
+        downloaded.append((aid, name))
+        return 1024
+
+    monkeypatch.setattr(shards, "_list_run_artifacts", fake_list)
+    monkeypatch.setattr(shards, "_download_and_unpack_artifact", fake_dl)
+    monkeypatch.setattr(shards.time, "sleep", lambda _s: None)
+
+    shards.sync_wave(plan_path, 0, tmp_path / "build")
+    assert calls == 2
+    assert sorted(downloaded) == [(1, "lean-out-w0-00"), (2, "lean-out-w0-01")]
+
+
+def test_check_awards_incremental_state_partition(tmp_path: Path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("check_awards", REPO_ROOT / "tools" / "check_awards.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["check_awards"] = mod
+    spec.loader.exec_module(mod)
+
+    claims = [
+        {"label": f"P-{i}", "statement": "s", "declaration": "d", "side": "proved",
+         "forcing": "", "other": "", "negated": False}
+        for i in range(6)
+    ]
+    claim_modules = [
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.B", "Mod.Shared"],
+        ["Mod.B", "Mod.Shared"],
+        ["Mod.C", "Mod.Shared"],
+    ]
+    payload_path = tmp_path / "awards.json"
+    state_path = tmp_path / "state.json"
+    payload_path.write_text(
+        json.dumps({"imports": ["Mod.A", "Mod.B", "Mod.C", "Mod.Shared"],
+                    "claims": claims, "claim_modules": claim_modules}),
+        encoding="utf-8",
+    )
+
+    present = {"Mod.Shared", "Mod.A"}
+    monkeypatch.setattr(mod, "_olean_exists", lambda m, lean_dir=mod.LEAN_DIR: m in present)
+    invocations: list[tuple[list[str], list[str]]] = []
+
+    def fake_run(imps, cls):
+        invocations.append((list(imps), [c["label"] for c in cls]))
+        return 0
+
+    monkeypatch.setattr(mod, "_run_lean_awards", fake_run)
+
+    # First early pass: only Mod.A (3 claims) is ready.
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--min-batch", "2",
+    ])
+    assert rc == 0
+    assert invocations == [(["Mod.A", "Mod.Shared"], ["P-0", "P-1", "P-2"])]
+
+    # Second early pass: Mod.B arrives (2 claims), Mod.A claims are NOT re-checked.
+    present.add("Mod.B")
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--min-batch", "2",
+    ])
+    assert rc == 0
+    assert invocations[-1] == (["Mod.B", "Mod.Shared"], ["P-3", "P-4"])
+
+    # Final pass: only P-5 remains; total checked across all passes == all 6 disjointly.
+    present.add("Mod.C")
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--final",
+    ])
+    assert rc == 0
+    assert invocations[-1] == (["Mod.C", "Mod.Shared"], ["P-5"])
+    checked_labels = [lbl for _, lbls in invocations for lbl in lbls]
+    assert checked_labels == [f"P-{i}" for i in range(6)]

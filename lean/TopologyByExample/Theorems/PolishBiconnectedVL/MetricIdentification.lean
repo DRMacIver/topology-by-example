@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.PolishBiconnectedVL.CoanalyticInduction
 public import TopologyByExample.Theorems.PolishBiconnectedVL.TestFamily
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # The metric identification `Y → X` (Section 6)
@@ -203,7 +205,7 @@ theorem setAd_nonempty (data : TestFamilyData) (d : ℕ) : (setAd data d).Nonemp
   intro m
   have hne : data.ℓ lam m ≠ d := fun hEq ↦
     hemp ⟨(lam, ePt m), ⟨mem_univ _, mem_range_self m⟩, by rw [labelY_ePt, hEq]⟩
-  simp [c, hne]
+  simp only [hne, decide_false, c]
 
 theorem setA_nonempty (data : TestFamilyData) : setA.Nonempty :=
   let ⟨y, hy⟩ := setAd_nonempty data 0
@@ -222,8 +224,9 @@ def rhoK (a b : K) : ℝ :=
 
 theorem rhoK_nonneg (a b : K) : 0 ≤ rhoK a b := le_min zero_le_one (distK_nonneg a b)
 theorem rhoK_le_one (a b : K) : rhoK a b ≤ 1 := min_le_left _ _
-theorem rhoK_self (a : K) : rhoK a a = 0 := by simp [rhoK, distK_self]
-theorem rhoK_comm (a b : K) : rhoK a b = rhoK b a := by simp [rhoK, distK_comm]
+theorem rhoK_self (a : K) : rhoK a a = 0 := by simp only [rhoK, distK_self, zero_le_one,
+    inf_of_le_right]
+theorem rhoK_comm (a b : K) : rhoK a b = rhoK b a := by simp only [rhoK, distK_comm]
 
 theorem rhoK_triangle (a b c : K) : rhoK a c ≤ rhoK a b + rhoK b c := by
   simp only [rhoK]
@@ -432,7 +435,7 @@ theorem vDist_le_one (data : TestFamilyData) (y₁ y₂ : BaseY) : vDist data y�
   constructor <;> linarith
 
 theorem vDist_self (data : TestFamilyData) (y : BaseY) : vDist data y y = 0 := by
-  simp [vDist]
+  simp only [vDist, sub_self, abs_zero, ciSup_const]
 
 theorem vDist_comm (data : TestFamilyData) (y₁ y₂ : BaseY) :
     vDist data y₁ y₂ = vDist data y₂ y₁ := by
@@ -454,7 +457,7 @@ theorem vDist_eq_one_of_distinct_setAd (data : TestFamilyData) {d₁ d₂ : ℕ}
   refine le_antisymm (vDist_le_one data y₁ y₂) ?_
   have hge := le_ciSup (bddAbove_vDist data y₁ y₂) d₁
   rw [vCoord_of_mem_setAd data h1, vCoord_of_mem_other data hne h2] at hge
-  simpa [vDist] using hge
+  simpa only [vDist, ge_iff_le, sub_zero, abs_one] using hge
 
 /-- `y ↦ vDist data y y₀` tends to `0` as `y → y₀` in `BaseY`. -/
 theorem tendsto_vDist_zero (data : TestFamilyData) (y₀ : BaseY) :
@@ -552,7 +555,7 @@ theorem deltaY_le_one (data : TestFamilyData) (y₁ y₂ : BaseY) : deltaY data 
   min_le_left _ _
 
 theorem deltaY_self (data : TestFamilyData) (y : BaseY) : deltaY data y y = 0 := by
-  simp [deltaY, distY0_self, rhoK_self, vDist_self]
+  simp only [deltaY, distY0_self, rhoK_self, add_zero, vDist_self, zero_le_one, inf_of_le_right]
 
 theorem deltaY_comm (data : TestFamilyData) (y₁ y₂ : BaseY) :
     deltaY data y₁ y₂ = deltaY data y₂ y₁ := by
@@ -616,18 +619,18 @@ theorem tendsto_deltaY_zero (data : TestFamilyData) (y₀ : BaseY) :
   let := TopologicalSpace.upgradeIsCompletelyMetrizable BaseY
   have h1 : Tendsto (fun y : BaseY ↦ distY0 y y₀) (𝓝 y₀) (𝓝 0) := by
     have hcont : Continuous fun y : BaseY ↦ dist y y₀ := continuous_id.dist continuous_const
-    simpa [distY0, dist_self] using (hcont.continuousAt (x := y₀)).tendsto
+    simpa only [distY0, dist_self] using (hcont.continuousAt (x := y₀)).tendsto
   have h2 : Tendsto (fun y : BaseY ↦ rhoK (uMap data y) (uMap data y₀)) (𝓝 y₀) (𝓝 0) := by
     have hcont : Continuous fun y : BaseY ↦ rhoK (uMap data y) (uMap data y₀) :=
       continuous_rhoK.comp ((continuous_uMap data).prodMk continuous_const)
-    simpa [rhoK_self] using (hcont.continuousAt (x := y₀)).tendsto
+    simpa only [rhoK_self] using (hcont.continuousAt (x := y₀)).tendsto
   have h3 := tendsto_vDist_zero data y₀
   have hsum : Tendsto (fun y : BaseY ↦
       distY0 y y₀ + rhoK (uMap data y) (uMap data y₀) + vDist data y y₀) (𝓝 y₀) (𝓝 0) := by
-    simpa using (h1.add h2).add h3
+    simpa only [add_zero] using (h1.add h2).add h3
   have hmin : Tendsto (fun y : BaseY ↦ deltaY data y y₀) (𝓝 y₀) (𝓝 (min 1 0)) :=
     tendsto_const_nhds.min hsum
-  simpa [min_eq_right zero_le_one] using hmin
+  simpa only [zero_le_one, inf_of_le_right] using hmin
 
 /-! ### The quotient space `QuotX` and its closed-form chain metric `distX` -/
 
@@ -729,7 +732,7 @@ private theorem bddBelow_iInf_via_mark (data : TestFamilyData) (y₁ y₂ : Base
 
 theorem distX_self (data : TestFamilyData) (x : QuotX data) : distX data x x = 0 := by
   cases x with
-  | mark d => simp [distX]
+  | mark d => simp only [distX, ↓reduceIte]
   | unm y =>
     simp only [distX, deltaY_self]
     refine min_eq_left (le_ciInf fun d ↦ ?_)
@@ -820,7 +823,7 @@ theorem distX_triangle (data : TestFamilyData) (x₁ x₂ x₃ : QuotX data) :
       | unm y₃ =>
         simp only [distX]
         by_cases h12 : d₁ = d₂
-        · subst h12; simp
+        · subst h12; simp only [↓reduceIte, zero_add, Std.le_refl]
         · simp only [h12, ↓reduceIte]
           linarith [distDeltaToAd_le_one data d₁ y₃.val, distDeltaToAd_nonneg data d₂ y₃.val]
     | unm y₂ =>
@@ -843,7 +846,7 @@ theorem distX_triangle (data : TestFamilyData) (x₁ x₂ x₃ : QuotX data) :
       | mark d₃ =>
         simp only [distX]
         by_cases h23 : d₂ = d₃
-        · subst h23; simp
+        · subst h23; simp only [↓reduceIte, add_zero, Std.le_refl]
         · simp only [h23, ↓reduceIte]
           linarith [distDeltaToAd_le_one data d₃ y₁.val, distDeltaToAd_nonneg data d₂ y₁.val]
       | unm y₃ =>
@@ -879,7 +882,7 @@ theorem distX_eq_zero_iff (data : TestFamilyData) {x₁ x₂ : QuotX data} :
         simp only [distX] at h0
         by_cases h : d₁ = d₂
         · exact congrArg QuotX.mark h
-        · simp [h] at h0
+        · simp only [h, ↓reduceIte, one_ne_zero] at h0
       | unm y₂ =>
         obtain ⟨r, hr_pos, hr⟩ := distDeltaToAd_pos_of_not_mem_setA data y₂.property
         have : r ≤ 0 := h0 ▸ hr d₁
@@ -915,12 +918,12 @@ def quotMap (data : TestFamilyData) (y : BaseY) : QuotX data :=
 theorem quotMap_of_mem_setA (data : TestFamilyData) {y : BaseY} (hy : y ∈ setA) :
     quotMap data y = .mark (labelY data y) := by
   classical
-  simp [quotMap, hy]
+  simp only [quotMap, hy, ↓reduceDIte]
 
 theorem quotMap_of_not_mem_setA (data : TestFamilyData) {y : BaseY} (hy : y ∉ setA) :
     quotMap data y = .unm ⟨y, hy⟩ := by
   classical
-  simp [quotMap, hy]
+  simp only [quotMap, hy, ↓reduceDIte]
 
 theorem dist_quotMap_le_deltaY (data : TestFamilyData) (y₁ y₂ : BaseY) :
     dist (quotMap data y₁) (quotMap data y₂) ≤ deltaY data y₁ y₂ := by
@@ -929,7 +932,7 @@ theorem dist_quotMap_le_deltaY (data : TestFamilyData) (y₁ y₂ : BaseY) :
   · rw [quotMap_of_mem_setA data h1, quotMap_of_mem_setA data h2]
     simp only [distX]
     by_cases hlab : labelY data y₁ = labelY data y₂
-    · simp [hlab, deltaY_nonneg]
+    · simp only [hlab, ↓reduceIte, deltaY_nonneg]
     · simp only [hlab, ↓reduceIte]
       rw [deltaY_eq_one_of_distinct_setAd data hlab ⟨h1, rfl⟩ ⟨h2, rfl⟩]
   · rw [quotMap_of_mem_setA data h1, quotMap_of_not_mem_setA data h2]
@@ -978,7 +981,7 @@ theorem isClosed_setDX (data : TestFamilyData) : IsClosed (setDX data) := by
 theorem dist_mark_mark (data : TestFamilyData) {d₁ d₂ : ℕ} (hne : d₁ ≠ d₂) :
     dist (QuotX.mark d₁ : QuotX data) (.mark d₂) = 1 := by
   change distX data (.mark d₁) (.mark d₂) = 1
-  simp [distX, hne]
+  simp only [distX, hne, ↓reduceIte]
 
 /-- The inclusion `QuotX.unm : ↥(setAᶜ) → QuotX data` is an open embedding onto `(setDX data)ᶜ`. -/
 theorem isOpenEmbedding_unm (data : TestFamilyData) :

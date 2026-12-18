@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Realcompact
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Algebra.Order.Archimedean.Basic
+public import TopologyByExample.Theorems.SparseTwin085
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A uniformly dense realcompact subspace of a non-realcompact `C_p(X)`
@@ -46,7 +44,7 @@ private theorem closure_realEvaluation_mul {Y : Type*} [TopologicalSpace Y]
   have hsub : range (realEvaluation (X := Y)) ⊆
       {z : C(Y, ℝ) → ℝ | z (f * g) - z f * z g = 0} := by
     rintro _ ⟨y, rfl⟩
-    simp [realEvaluation]
+    simp only [mem_ofPred_eq, realEvaluation, ContinuousMap.mul_apply, sub_self]
   exact sub_eq_zero.1 (closure_minimal hsub hclosed hΦ)
 
 private theorem closure_realEvaluation_one {Y : Type*} [TopologicalSpace Y]
@@ -56,7 +54,7 @@ private theorem closure_realEvaluation_one {Y : Type*} [TopologicalSpace Y]
     isClosed_eq (continuous_apply 1) continuous_const
   have hsub : range (realEvaluation (X := Y)) ⊆ {z : C(Y, ℝ) → ℝ | z 1 = 1} := by
     rintro _ ⟨y, rfl⟩
-    simp [realEvaluation]
+    simp only [mem_ofPred_eq, realEvaluation, ContinuousMap.one_apply]
   exact closure_minimal hsub hclosed hΦ
 
 /-- Any point `Φ` in the closure of `range (realEvaluation (X := Y))` simultaneously agrees with
@@ -116,9 +114,9 @@ theorem exists_eq_of_mem_closure_realEvaluation {Y : Type*} [TopologicalSpace Y]
             ≤ ∑ _i ∈ Finset.range N, δ := by
               refine Finset.sum_le_sum fun i hi ↦ ?_
               exact (min_le_right _ _).trans (hyφ ⟨i, Finset.mem_range.1 hi⟩).le
-          _ = (N : ℝ) * δ := by simp
+          _ = (N : ℝ) * δ := by simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
       have hNδ : (N : ℝ) * δ ≤ ε / 3 := by
-        dsimp [δ]
+        dsimp only [δ]
         have hpos : (0 : ℝ) < 3 * (N + 1) := by positivity
         rw [mul_div_assoc', div_le_iff₀ hpos]
         nlinarith
@@ -312,7 +310,7 @@ theorem not_realcompactSpace_cpX : ¬ RealcompactSpace CpX := by
       · convert hIic.1.isOpen_compl
         ext α
         by_cases h : α ≤ β
-        · simp [h, h0]
+        · simp only [mem_preimage, h, ↓reduceIte, h0, compl_Iic, mem_Ioi, false_iff, not_lt]
         · simp only [mem_preimage, h, ↓reduceIte, h1, compl_Iic, mem_Ioi, true_iff]
           exact lt_of_not_ge h
       · convert isOpen_empty
@@ -321,9 +319,9 @@ theorem not_realcompactSpace_cpX : ¬ RealcompactSpace CpX := by
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
     · have := congrFun (congrArg Subtype.val h) (OmegaOneIsolatedTop.pt α₁)
-      simp [evalAt, hlt.not_ge] at this
+      simp only [evalAt, Std.le_refl, ↓reduceIte, hlt.not_ge, zero_ne_one] at this
     · have := congrFun (congrArg Subtype.val h) (OmegaOneIsolatedTop.pt α₂)
-      simp [evalAt, hgt.not_ge] at this
+      simp only [evalAt, hgt.not_ge, ↓reduceIte, Std.le_refl, one_ne_zero] at this
   have hclosed_range : IsClosed (range evalAt) := by
     rw [← closure_subset_iff_isClosed]
     intro f hf
@@ -352,7 +350,7 @@ theorem not_realcompactSpace_cpX : ¬ RealcompactSpace CpX := by
       refine closure_minimal ?_ hcl hf
       rintro _ ⟨α, rfl⟩
       by_cases h1 : α ≤ β₁
-      · simp [evalAt, h1, h1.trans hle]
+      · simp only [evalAt, mem_ofPred_eq, h1.trans hle, ↓reduceIte, h1, Std.le_refl]
       · by_cases h2 : α ≤ β₂ <;> simp [evalAt, h1, h2]
     obtain ⟨γ, hγ⟩ := OmegaOneIsolatedTop.eventually_const f
     have hS_ne : {β : OmegaOne | f.val (OmegaOneIsolatedTop.pt β) = 0}.Nonempty :=
@@ -366,12 +364,12 @@ theorem not_realcompactSpace_cpX : ¬ RealcompactSpace CpX := by
       by_cases h : α₀ ≤ β
       · have hle := hanti α₀ β h
         rcases h01 β with h0 | h1
-        · simp [evalAt, h, h0]
+        · simp only [evalAt, h, ↓reduceIte, h0]
         · rw [hα₀, h1] at hle; norm_num at hle
       · have hlt : β < α₀ := lt_of_not_ge h
         rcases h01 β with h0 | h1
         · exact (hmin β h0 hlt).elim
-        · simp [evalAt, h, h1]
+        · simp only [evalAt, h, ↓reduceIte, h1]
   have hind : IsInducing evalAt := by
     rw [isInducing_iff_nhds]
     intro α
@@ -390,7 +388,8 @@ theorem not_realcompactSpace_cpX : ¬ RealcompactSpace CpX := by
           hopen_pt.mem_nhds (by simp [evalAt]), fun γ hγ ↦ ?_⟩
         have hγ0 : γ ≤ ⊥ := by
           by_contra hne
-          have h1 : (evalAt γ).val (OmegaOneIsolatedTop.pt ⊥) = 1 := by simp [evalAt, hne]
+          have h1 : (evalAt γ).val (OmegaOneIsolatedTop.pt ⊥) = 1 := by simp only [evalAt, hne,
+              ↓reduceIte]
           change (evalAt γ).val (OmegaOneIsolatedTop.pt ⊥) < 1 / 2 at hγ
           rw [h1] at hγ; norm_num at hγ
         rw [le_bot_iff.1 hγ0]
@@ -411,13 +410,13 @@ theorem not_realcompactSpace_cpX : ¬ RealcompactSpace CpX := by
         have hlγ : l < γ := by
           by_contra hle
           have h0 : (evalAt γ).val (OmegaOneIsolatedTop.pt l) = 0 := by
-            simp [evalAt, le_of_not_gt hle]
+            simp only [evalAt, le_of_not_gt hle, ↓reduceIte]
           have hγ1 : 1 / 2 < (evalAt γ).val (OmegaOneIsolatedTop.pt l) := hγ.1
           rw [h0] at hγ1; norm_num at hγ1
         have hγα : γ ≤ α := by
           by_contra hlt
           have h1 : (evalAt γ).val (OmegaOneIsolatedTop.pt α) = 1 := by
-            simp [evalAt, hlt]
+            simp only [evalAt, hlt, ↓reduceIte]
           have hγ2 : (evalAt γ).val (OmegaOneIsolatedTop.pt α) < 1 / 2 := hγ.2
           rw [h1] at hγ2; norm_num at hγ2
         exact hUs (hsub ⟨hlγ, hγα.trans_lt hαu⟩)
@@ -471,7 +470,7 @@ private theorem exists_dense_fibers_map :
         Cardinal.mk Q * Cardinal.aleph0 := by
       calc Cardinal.sum (fun c : Q ↦ Cardinal.mk {x : ℝ // Quotient.mk ratSetoid x = c})
           ≤ Cardinal.sum (fun _ : Q ↦ Cardinal.aleph0) := Cardinal.sum_le_sum _ _ hfib
-        _ = Cardinal.mk Q * Cardinal.aleph0 := by simp
+        _ = Cardinal.mk Q * Cardinal.aleph0 := by simp only [sum_const, lift_eq_id, id_eq]
     have hmul : Cardinal.mk Q * Cardinal.aleph0 < Cardinal.continuum :=
       Cardinal.mul_lt_of_lt Cardinal.aleph0_le_continuum hlt Cardinal.aleph0_lt_continuum
     rw [Cardinal.mk_real] at hle
@@ -480,7 +479,7 @@ private theorem exists_dense_fibers_map :
     have hom : Cardinal.mk OmegaOne = Cardinal.aleph 1 := by
       change Cardinal.mk (Ordinal.omega 1).ToType = _
       rw [Cardinal.mk_toType]
-      simp
+      simp only [Ordinal.card_omega]
     rw [hom]
     have h1 : Cardinal.aleph 1 ≤ Cardinal.continuum := by
       rw [← Cardinal.succ_aleph0]
@@ -530,7 +529,7 @@ theorem exists_uniformlyDense_realcompact :
         f.property.add continuous_const⟩
     refine ⟨s, fun n ↦ ?_, fun ε hε ↦ ?_⟩
     · intro α hα
-      have htop : (s n).val OmegaOneIsolatedTop.top = c n := by simp [s]
+      have htop : (s n).val OmegaOneIsolatedTop.top = c n := by simp only [add_sub_cancel, s]
       rw [htop, hcγ n] at hα
       simp only [s, hβ α hα, add_sub_cancel]
     · obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
@@ -605,7 +604,7 @@ theorem exists_uniformlyDense_realcompact :
           · have hle : α ≤ β₀ := le_of_not_ge h
             obtain ⟨n, hn⟩ := henum ⟨α, hle⟩
             have hval : (enum n).val = α := congrArg Subtype.val hn
-            simpa [baseFam, ev, hval] using hy₀ (n + 1)
+            simpa only [hval, ContinuousMap.coe_mk, ev, baseFam] using hy₀ (n + 1)
       refine ⟨y₀, funext fun φ ↦ ?_⟩
       let extFam : ℕ → C(↥Y, ℝ)
         | 0 => φ
@@ -627,8 +626,8 @@ theorem exists_uniformlyDense_realcompact :
           · have hle : α ≤ β₀ := le_of_not_ge h
             obtain ⟨n, hn⟩ := henum ⟨α, hle⟩
             have hval : (enum n).val = α := congrArg Subtype.val hn
-            simpa [extFam, ev, hval] using hy₁ (n + 2)
-      have hφ : φ y₁ = Φ φ := by simpa [extFam] using hy₁ 0
+            simpa only [hval, ContinuousMap.coe_mk, ev, extFam] using hy₁ (n + 2)
+      have hφ : φ y₁ = Φ φ := by simpa only using hy₁ 0
       rw [hy₁_eq] at hφ
       exact hφ
     exact ⟨⟨⟨hind, hinj⟩, hclosed⟩⟩

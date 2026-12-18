@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10164
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10164.curated100Frontier10164
+notes: >-
+  In the Stone–Čech compactification of the discrete space ω₁ keep the principal ultrafilters and
+  the ultrafilters containing a ladder at a countable ordinal. The space is completely regular;
+  every infinite set of ordinals has a subsequence that is eventually constant or runs along a
+  ladder, so the space is pseudocompact; and Ulam's disjoint stationary sets colour the ordinals so
+  that the open cover by ladders of colour at most n has no point-finite open refinement, a fibre of
+  the refinement's bound containing a ladder at a stationary point of the wrong colour. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

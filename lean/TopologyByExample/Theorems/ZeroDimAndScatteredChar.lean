@@ -14,7 +14,7 @@ public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
-public import TopologyByExample.Theorems.ScatteredZeroDimensional
+public import TopologyByExample.Theorems.TinyBundle020
 public import TopologyByExample.Theorems.SmallPropertySets
 
 /-!

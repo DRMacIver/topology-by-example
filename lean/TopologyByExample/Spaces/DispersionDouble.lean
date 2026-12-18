@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
-public import Mathlib.Topology.Covering.AddCircle
-public import Mathlib.Topology.Instances.ZMultiples
-public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Piecewise
 
 /-!
 # A two-point double of the complete Erdős dispersion space

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6238
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeo2VanMillProd.tbe_op_6238
+notes: >-
+  Constructed a noncompact nonmetrizable Hausdorff uniquely homogeneous
+  bihomogeneous space X = VanMill.Carrier × (ℕ →₀ ZMod 2, τ_c) whose
+  compact-open homeomorphism group is an uncountable Boolean topological group,
+  which is not countable dense homogeneous, and which admits no compatible
+  topological group structure (as the anti-Urysohn second factor makes the
+  product non-regular). The second factor carries a 4-color 2-way contact
+  topology on a rigid Cayley graph built from a triangle-free tree of strictly
+  increasing degrees, forcing Homeo(G, τ_c) = G to be discrete.

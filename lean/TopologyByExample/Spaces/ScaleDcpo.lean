@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.DominatingScale
+public import TopologyByExample.Theorems.SparseTwin036
 
 /-!
 # A second-countable non-sober Scott dcpo from a dominating scale

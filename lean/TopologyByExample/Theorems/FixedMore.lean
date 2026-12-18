@@ -5,13 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Spaces.ContinuumCube
+public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.OverlappingInterval
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Fixed points on long orders, one-point extensions and cubes

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10413
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_10413"
+forcing_declaration: "TopologyByExample.Forcing.clubGuessingStarIndependentOfZFC"
+notes: "Surfaced automatically by the Topological Space Query Engine; consistent under club-guessing-star (witnessed by `good-dowker-manifold`)."
+points: 10

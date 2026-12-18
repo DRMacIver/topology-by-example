@@ -32,6 +32,11 @@ name = "TopologyByExample"
 # so concurrent open-problem PRs never conflict on a shared import aggregator.
 globs = [
   "TopologyByExample",
+  "TopologyByExample.StudyCertificates",
+  "TopologyByExample.Theorems.+",
+  "TopologyByExample.Spaces.+",
+  "TopologyByExample.Operators.+",
+  "TopologyByExample.Axioms.+",
   "TopologyByExample.OpenProblems",
   "TopologyByExample.OpenProblems.+",
 ]

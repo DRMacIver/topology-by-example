@@ -23,7 +23,7 @@ from topology_by_example.content import (
     space_row,
     validate_content,
 )
-from topology_by_example.content_lean import _characterisation, _induced, _invariance
+from topology_by_example.catalogue import direct, laws
 from topology_by_example.slices import slice_theorems, theory_projection_problems
 
 FIXTURE = Path(__file__).parent / "fixtures" / "content"
@@ -178,16 +178,9 @@ def test_generator_output(root):
     c = load_content(root)
     assert validate_content(c) == []
     t = c.theorems[CHAR]
-    assert _characterisation(c, t) == [
-        "example (X : Type u) [TopologicalSpace X] [ToyDelta X] :",
-        "    Nonempty (X ≃ₜ ToyTop) ∨ Nonempty (X ≃ₜ ToyS110) :=",
-        "    Toy.char (X := X)"]
-    assert _invariance(c, "alpha")[-1] == "    Toy.alpha_iff e"
+    r = next(r for r in laws(c) if r["label"] == t.id)
+    assert r["target"] == ["or", ["homeo", "X", "ToyTop"], ["homeo", "X", "ToyS110"]]
+    assert r["args"] == ["@X"]
+    assert any(r["proof"] == "Toy.alpha_iff" and r["args"] == ["e"] for r in direct(c))
     (beta,) = [x for x in induced_clauses(c) if x.property == "beta"]
     assert beta.status == "lean"
-    text = "\n".join(_induced(c, beta))
-    # top's beta is derived from its alpha by "alpha => beta", stated at its type and applied
-    assert "have i_1 : (ToyAlpha ToyTop) → ToyBeta ToyTop := by" in text
-    assert "have v_beta : ToyBeta ToyTop := (i_1 v_alpha)" in text
-    assert "rcases Toy.char (X := X) with h | h" in text
-    assert "  · exact (Toy.beta_iff h.some).2 s2" in text

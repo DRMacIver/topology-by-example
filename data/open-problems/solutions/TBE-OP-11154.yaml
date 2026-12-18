@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11154
+resolution: proved
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineBatch01.curated100Frontier11154"
+notes: >-
+  Witnessed in ZFC by the closed-point wedge of the Boolean incidence space and the Sierpinski space, which is Noetherian, rigid, and not locally path-connected. Found by the topological space query engine.
+points: 10

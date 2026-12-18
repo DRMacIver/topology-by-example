@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.CpDefinitions
-public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.TinyBundle011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Linear homeomorphisms of function spaces

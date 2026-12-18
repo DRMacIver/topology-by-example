@@ -7,11 +7,9 @@ module
 
 public import Mathlib.Topology.Instances.CantorSet
 public import Mathlib.Topology.Instances.Irrational
-import Mathlib.Topology.MetricSpace.Polish
-import Mathlib.Topology.Baire.LocallyCompactRegular
 import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.HomeomorphInvariance
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Knaster–Kuratowski fan
@@ -122,7 +120,7 @@ theorem exists_mem_cantorSet_ne {c : ℝ} (hc : c ∈ cantorSet) {ε : ℝ} (hε
     rw [← h.apply_symm_apply (s n)]
     exact congrArg h (Subtype.ext heq)
   have := congrFun this n
-  simp [s] at this
+  simp only [Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self, s] at this
 
 /-- No point of the Cantor set is isolated in it. -/
 theorem not_isOpen_singleton (x : cantorSet) : ¬IsOpen ({x} : Set cantorSet) := by
@@ -793,9 +791,9 @@ theorem totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl {X : Type*}
   · by_cases hy : y = p
     · rw [hx, hy]
     · have := claim γ 1 (by simpa using hy) 0
-      simpa using this
+      simpa only [Path.source, Path.target] using this
   · have := claim γ 0 (by simpa using hx) 1
-    simpa using this.symm
+    simpa only [Path.source, Path.target] using this.symm
 
 namespace KnasterKuratowski
 
@@ -828,7 +826,8 @@ theorem isGδ_generic : IsGδ generic := by
   have h : generic = Prod.fst ⁻¹' (cantorSet ∩ endpointsᶜ) ∩
       Prod.snd ⁻¹' ({y | Irrational y} ∩ Ioo 0 (1 / 2)) := by
     ext q
-    simp [generic, and_assoc]
+    simp only [generic, one_div, mem_Ioo, mem_ofPred_eq, preimage_inter, preimage_compl,
+        preimage_ofPred_eq, mem_inter_iff, mem_preimage, mem_compl_iff, and_assoc]
   rw [h]
   exact ((isClosed_cantorSet.isGδ.inter countable_endpoints.isGδ_compl).preimage
     continuous_fst).inter ((IsGδ.setOfPred_irrational.inter isOpen_Ioo.isGδ).preimage

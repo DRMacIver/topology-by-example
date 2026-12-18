@@ -5,26 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Spaces.CohenModifiedPlank
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.BaireMetricC
-public import TopologyByExample.Operators.OnePoint
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.BingMetrization
-public import TopologyByExample.Theorems.Realcompact
-public import Mathlib.Topology.UniformSpace.Uniformizable
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparableCompression
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.MichaelLine
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.MysiorPlane
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
+public import TopologyByExample.Spaces.CohenModifiedPlank
+public import TopologyByExample.Spaces.MichaelLine
+public import TopologyByExample.Spaces.ModifiedFort
+public import TopologyByExample.Spaces.MysiorPlane
+public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
+public import TopologyByExample.Spaces.SparseTwin012
+public import TopologyByExample.Theorems.TinyBundle044
+public import TopologyByExample.Theorems.CozeroComplements
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Completeness and clopen separation

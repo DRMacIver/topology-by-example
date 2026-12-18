@@ -32,7 +32,12 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import yaml
 
+try:
+    from . import _query
+except ImportError:  # standalone runs (e.g. Python 3.13 + pyganak) without the Rust extension
+    _query = None  # type: ignore[assignment]
 from . import REPO_ROOT, SOURCES_DIR
+from .records import compact
 from .yaml_load import safe_load_yaml
 
 CONTENT_DIR = REPO_ROOT / "content"
@@ -62,7 +67,7 @@ ROLES = ("main", "secondary")
 BOOKS = ("steen-seebach-2e",)
 
 PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note", "forms",
-                           "lean_invariant", "book_bundles"})
+                           "lean_invariant", "book_bundles", "added_date"})
 #: The grammatical forms of a property (or a side condition) for the site's generated sentences:
 #: ``predicate`` ("is separable", "satisfies the countable chain condition"), ``negation`` ("is not
 #: separable"), ``plural`` ("are separable") and ``plural_negation`` ("are not separable"), all
@@ -177,7 +182,7 @@ FEATURED_LINK_RE = re.compile(
 PROBLEM_ORIGINS = ("literature", "here")
 PROBLEM_STATUSES = ("open", "solved-here", "solved-elsewhere")
 #: The Lean theorems about a slice's algorithm: the module that states them, the correctness
-#: theorem and the completeness theorem (checked for shape by the generated ``SliceCheck.lean``).
+#: theorem and the completeness theorem (audited by the catalogue verifier).
 SLICE_LEAN_KEYS = frozenset({"module", "correctness", "completeness"})
 #: Optional keys of a slice's ``lean`` field: ``count``, the theorem that counts the realised rows
 #: (exactly the consistent rows; for a study with open rows, between that number less the open
@@ -286,6 +291,9 @@ class Property:
     #: ``[t2]`` for a property the book defines for Hausdorff spaces only): the book's mark is
     #: compared with the conjunction, and the crosswalks' records for the book's property with it
     book_bundles: tuple[str, ...] = ()
+    #: Optional ISO date (``YYYY-MM-DD``) when this property was added to the repository, used by
+    #: the row-resolution scoring engine to enforce the 7-day cooldown on newly added properties.
+    added_date: str | None = None
 
     @property
     def main(self) -> bool:
@@ -429,7 +437,7 @@ class Condition:
     forms: Forms  # reader-facing wording ("is nonempty")
     lean: str  # a Lean proposition in the space variable X
     #: property literals ``(property id, value)`` each of which implies the condition for every
-    #: space (``not compact`` implies ``nonempty``); the generated Lean check proves each
+    #: space (``not compact`` implies ``nonempty``); the fixed verifier proves each
     implied_by: tuple[tuple[str, bool], ...] = ()
     #: a Lean term proving ``<literal> → <condition>`` for each literal of ``implied_by`` (the same
     #: term for all of them, elaborated at each)
@@ -1186,7 +1194,7 @@ def _load_dir(root: Path, sub: str, content: Content, parse) -> None:
             content.problems.append(f"{rel}: {exc}")
 
 
-def load_content(root: Path | str = CONTENT_DIR) -> Content:
+def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True) -> Content:
     """Load ``content/``. Malformed files are reported in ``Content.problems`` and skipped."""
     root = Path(root)
     c = Content(root)
@@ -1196,11 +1204,14 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         role = meta.get("role", "main")
         if role not in ROLES:
             raise _Bad(f"'role' must be one of {', '.join(ROLES)}")
+        added_date = _str(meta, "added_date", required=False)
+        if added_date is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", added_date):
+            raise _Bad("'added_date' must be an ISO date YYYY-MM-DD")
         c.properties[pid] = Property(
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
             _str(meta, "lean", required=False), body, path, _references(meta), role,
             _definition_note(meta), _forms(meta.get("forms")), _str(meta, "lean_invariant", required=False),
-            tuple(_str_list(meta, "book_bundles")),
+            tuple(_str_list(meta, "book_bundles")), added_date,
         )
 
     def op(oid, meta, body, path):
@@ -1355,21 +1366,21 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             if dense_fields & set(meta):
                 raise _Bad("a sparse study cannot specify dense algorithm fields: " + ", ".join(sorted(dense_fields & set(meta))))
             try:
-                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"), ambient)
+                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"), ambient,
+                                     read_manifest=study_manifests)
             except ValueError as exc:
                 raise _Bad(str(exc)) from exc
         elif ambient:
             raise _Bad("'ambient' hypotheses are currently supported only on sparse studies")
         lean = meta.get("lean")
         if lean is not None:
-            from .sparse_studies import LEAN_KEYS as SPARSE_LEAN_KEYS
-            required = SPARSE_LEAN_KEYS if sparse is not None else SLICE_LEAN_KEYS
-            optional = frozenset() if sparse is not None else SLICE_LEAN_OPTIONAL_KEYS
+            if sparse is not None:
+                raise _Bad("sparse studies use witness inventories and SAT, omit the lean field")
+            required, optional = SLICE_LEAN_KEYS, SLICE_LEAN_OPTIONAL_KEYS
             if (not isinstance(lean, dict) or not required <= set(lean)
                     or set(lean) - required - optional
                     or not all(isinstance(v, str) and LEAN_NAME_RE.match(v) for v in lean.values())):
-                raise _Bad("sparse 'lean' must name module, correctness, coverage and bounds" if sparse is not None else
-                           "'lean' must be null or {module: <module>, correctness: <declaration>, "
+                raise _Bad("'lean' must be null or {module: <module>, correctness: <declaration>, "
                            "completeness: <declaration>, count?: <declaration>}, each a Lean name")
         conditional = []
         raw_cond = meta.get("conditional") or []
@@ -1497,7 +1508,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             finite_profiles(c)
         except (ValueError, yaml.YAMLError) as exc:
             c.problems.append(f"cardinals.yaml: {exc}")
-    if any(s.sparse is not None and s.sparse.witnesses_path is not None for s in c.slices.values()):
+    if study_manifests and any(s.sparse is not None and s.sparse.witnesses_path is not None for s in c.slices.values()):
         from .sparse_studies import ensure_sparse_manifests
         ensure_sparse_manifests(c)
     return c
@@ -2225,7 +2236,8 @@ def _load_results(c: Content, sp: Space, d: Path) -> None:
 # Unit propagation with derivations
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Derivation:
     """How a value was obtained: asserted (``theorem`` None) or by a theorem from premises."""
 
@@ -2710,6 +2722,7 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
 #: Other constructors still record their conditions explicitly.
 CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any",
+    (NONEMPTY, "attached-lines"): "all",
     (NONEMPTY, "uniform-cone"): "always",
     (NONEMPTY, "wedge"): "always",
     (NONEMPTY, "indiscrete-tail-blowup"): "always",
@@ -2960,6 +2973,9 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         len(c.theorems), len(c.properties), axioms, operator, tuple(arg_roles),
         est_r_key, est_args_key, induced, excluded,
     )
+    native = NATIVE_PROPAGATION
+    if not native:
+        cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
     if entry is None:
         theorems = c.implications(axioms)
@@ -2968,30 +2984,21 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         clauses = _implication_ground_with_est(theorems, "_r", est_r)
         if operator is not None:
             clauses += _transfer_ground_with_est(c.transfers(operator, axioms), "_r", arg_roles, est_by_role)
-        # Entries differ in a few clauses only (those with conditions), so the clauses, their
-        # literals and the occurrence pairs are shared between entries through one pool.
+        # Entries differ in a few clauses only (those with conditions), so the clauses and their
+        # literals are shared between entries through one pool.
         intern = c._combine_pool.setdefault
         clauses = [intern(cl, cl) for cl in clauses]
-        occurs = {intern(k, k): [intern(at, at) for at in ats] for k, ats in _occurrences(clauses).items()}
-        clause_lens = [len(cl[2]) for cl in clauses]
-        packed_lits = []
-        for cl in clauses:
-            packed = tuple(((s, p), v) for s, p, v in cl[2])
-            packed_lits.append(intern(packed, packed))
-        secondary = frozenset(c.secondary_properties)
         deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
-        position = {p: i for i, p in enumerate(c.property_order)}
-        phase_blocked = {}
-        for level in STATUS_RANK:
-            threshold = STATUS_RANK[level]
-            for phase in (0, 1):
-                phase_blocked[(level, phase)] = [
-                    not (cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= threshold
-                         and (phase or cl[0] not in deferred))
-                    for cl in clauses
-                ]
-        entry = (clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position)
+        if native:
+            roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
+            entry = (clauses, roles, *_native_clause_set(clauses, roles, frozenset(c.secondary_properties),
+                                                         c.property_order, deferred))
+        else:
+            entry = (clauses, *_python_clause_set(c, clauses, deferred))
         c._combine_cache[cache_key] = entry
+    if native:
+        clauses, roles, cs, keys, key_index = entry
+        return _combine_native(subject, facts, subj_of, clauses, roles, cs, keys, key_index)
     clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
     known, problems = _unit_propagate(
         facts, clauses, occurs, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
@@ -3004,6 +3011,116 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     for (s, p), d in known.items():
         if s == "_r":
             row.derivations[p] = best.get((s, p), d)
+    row.contradictions = problems
+    return row
+
+
+#: Whether :func:`_combine` propagates with the Rust kernel (``_query.ClauseSet``) rather than
+#: :func:`_unit_propagate` and :func:`_preferred_derivations`, its reference implementation. The
+#: two give the same rows (``tests/test_native_propagation.py`` compares them on the real content).
+NATIVE_PROPAGATION = hasattr(_query, "ClauseSet")
+
+
+def _python_clause_set(c: Content, clauses: list[GroundClause], deferred: frozenset[str]) -> tuple:
+    """The structures the reference implementation uses for these clauses."""
+    intern = c._combine_pool.setdefault
+    occurs = {intern(k, k): [intern(at, at) for at in ats] for k, ats in _occurrences(clauses).items()}
+    clause_lens = [len(cl[2]) for cl in clauses]
+    packed_lits = []
+    for cl in clauses:
+        packed = tuple(((s, p), v) for s, p, v in cl[2])
+        packed_lits.append(intern(packed, packed))
+    secondary = frozenset(c.secondary_properties)
+    position = {p: i for i, p in enumerate(c.property_order)}
+    phase_blocked = {}
+    for level in STATUS_RANK:
+        threshold = STATUS_RANK[level]
+        for phase in (0, 1):
+            phase_blocked[(level, phase)] = [
+                not (cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= threshold
+                     and (phase or cl[0] not in deferred))
+                for cl in clauses
+            ]
+    return occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+
+
+def _native_clause_set(clauses: Sequence[GroundClause], roles: Sequence[str], secondary: frozenset[str],
+                       property_order: Sequence[str], deferred: frozenset[str]) -> tuple:
+    """``(clause set, keys, key index)``: the clauses numbered for the Rust kernel, whose keys are
+    the (role, property) pairs they mention, in order of first mention."""
+    if len(STATUSES) != 3:
+        raise AssertionError("the propagation kernel assumes three statuses")
+    key_index: dict[tuple[str, str], int] = {}
+    lit_key: list[int] = []
+    lit_val: list[bool] = []
+    clause_start = [0]
+    for _, _, lits in clauses:
+        for s, p, v in lits:
+            k = (s, p)
+            i = key_index.get(k)
+            if i is None:
+                i = key_index[k] = len(key_index)
+            lit_key.append(i)
+            lit_val.append(v)
+        clause_start.append(len(lit_key))
+    keys = list(key_index)
+    position = {p: i for i, p in enumerate(property_order)}
+    n_pos = len(position)
+    prop_rank = {p: i for i, p in enumerate(sorted({p for _, p in keys}))}
+    tid_rank = {t: i for i, t in enumerate(sorted({cl[0] for cl in clauses}))}
+    role_index = {r: i for i, r in enumerate(roles)}
+    cs = _query.ClauseSet(
+        len(keys),
+        [p in secondary for _, p in keys],
+        [position.get(p, n_pos) for _, p in keys],
+        [prop_rank[p] for _, p in keys],
+        [role_index[s] for s, _ in keys],
+        clause_start,
+        lit_key,
+        lit_val,
+        [STATUS_RANK.get(cl[1], -1) for cl in clauses],
+        [tid_rank[cl[0]] for cl in clauses],
+        [cl[0] in deferred for cl in clauses],
+        bool(deferred),
+    )
+    return cs, keys, key_index
+
+
+def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], subj_of: Mapping[str, str],
+                    clauses: list[GroundClause], roles: tuple[str, ...], cs: Any,
+                    keys: list[tuple[str, str]], key_index: Mapping[tuple[str, str], int]) -> Row:
+    """The row :func:`_combine` derives, by the Rust kernel (same values, derivations and order)."""
+    fact_keys: list[int] = []
+    fact_vals: list[bool] = []
+    fact_status: list[int] = []
+    row = Row(subject)
+    derivations = row.derivations
+    for k, d in facts.items():
+        i = key_index.get(k)
+        if i is not None:
+            fact_keys.append(i)
+            fact_vals.append(d.value)
+            fact_status.append(STATUS_RANK.get(d.status, -1))
+        if k[0] == "_r":
+            derivations[k[1]] = d
+    names = [subj_of[r] for r in roles]
+    rank = {n: i for i, n in enumerate(sorted(names))}
+    derived, violations = cs.propagate(fact_keys, fact_vals, fact_status, [rank[n] for n in names])
+    for ki, v, st, j in derived:
+        s, p = keys[ki]
+        if s != "_r":
+            continue
+        tid, _, lits = clauses[j]
+        derivations[p] = Derivation(
+            v, STATUSES[st], tid,
+            tuple((subj_of[a], b, not w) for a, b, w in lits if a != s or b != p or w != v),
+        )
+    problems: list[str] = []
+    for j in violations:
+        tid, _, lits = clauses[j]
+        msg = f"{tid} is violated by " + ", ".join(f"{subj_of[a]}:{literal_str((b, not w))}" for a, b, w in lits)
+        if msg not in problems:
+            problems.append(msg)
     row.contradictions = problems
     return row
 
@@ -3702,6 +3819,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                                         f"theorems: {msg}")
 
     # slices
+    sparse_digest = None  # input_digest(c), for every sparse study
     for slid, s in c.slices.items():
         where = rel(s.path)
         for pid in s.ambient:
@@ -3720,8 +3838,10 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
         if s.sparse is not None:
-            from .sparse_studies import proof_problems
-            problems += [f"{where}: {p}" for p in proof_problems(c, s)]
+            from .sparse_studies import input_digest, proof_problems
+            if sparse_digest is None:
+                sparse_digest = input_digest(c)
+            problems += [f"{where}: {p}" for p in proof_problems(c, s, digest=sparse_digest)]
             for entry in s.sparse.conditional_recipes:
                 _axiom_refs(c, entry.axioms, where, problems)
                 if not consistency_covered(c, entry.axioms):
@@ -4401,7 +4521,7 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     return answer
 
 
-@dataclass
+@dataclass(slots=True)
 class Cell:
     space: str
     property: str

@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.RigidCellLabels
 public import TopologyByExample.Spaces.RigidCWComponent
+public import TopologyByExample.Spaces.SparseTwin015
 
 /-!
 # A nonseparable rigid CW complex

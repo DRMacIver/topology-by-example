@@ -1,0 +1,187 @@
+"""The site build's Rust kernels against their Python references: the Lean highlighter's fast
+path (``_query.LeanHighlighter`` against ``lean_pages.highlight``), the Markdown subset
+(``_query.markdown`` against Python-Markdown) and the near-rows search behind
+``Site.similar_spaces`` (``_query.near_rows``). The real pages are compared in
+``tests/test_site_data.py`` (``test_native_pages_match_python``)."""
+
+from __future__ import annotations
+
+import random
+import re
+
+import markdown
+import pytest
+
+from topology_by_example import _query
+from topology_by_example.site import lean_pages
+from topology_by_example.site.lean_pages import FAST_OPS, _FAST_ERR_KWS, _FAST_WORD_KWS, fragment, highlight
+
+DECLS = {
+    "Foo.bar": "lean/Foo.html#Foo.bar", "Foo": "lean/Foo.html#Foo", "baz'": "lean/B.html#baz'",
+    "Top.X.y": "lean/T.html#Top.X.y", "Top.z": "lean/T.html#Top.z", "α₁": "lean/G.html#%CE%B1%E2%82%81",
+    "a&b": 'lean/odd.html#"q"', "?x:": "lean/Q.html#x",
+}
+MATHLIB = {"IsOpen": "https://example.org/Mathlib/Topology/Basic.lean", "Top.Mathlib": "https://example.org/M&N.lean"}
+
+
+def resolver(root: str):
+    def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+        if ident.startswith("_root_."):
+            cands = [ident[len("_root_."):]]
+        else:
+            ns = namespace.split(".") if namespace else []
+            cands = [".".join(ns[:k] + [ident]) for k in range(len(ns), 0, -1)]
+            cands += [f"{o}.{ident}" for o in reversed(opens)] + [ident]
+        for x in cands:
+            if x in DECLS:
+                return root + DECLS[x]
+        for x in cands:
+            if x in MATHLIB:
+                return MATHLIB[x]
+        return None
+
+    return resolve
+
+
+@pytest.fixture(scope="module")
+def native():
+    return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS), DECLS, MATHLIB)
+
+
+def check(native, code: str, root: str = "../", namespace: str = "", opens: tuple[str, ...] = (),
+          self_href: str | None = None) -> bool:
+    """The native fast path agrees with Python's (or hands the code back where Python's falls back
+    to Pygments); returns whether it handled the code."""
+    got = native.highlight(code, root, namespace, list(opens), self_href)
+    if got is None:
+        return False
+    assert got == str(highlight(code, resolver(root), namespace, opens, self_href)), code
+    return True
+
+
+@pytest.mark.parametrize("code", [
+    "theorem foo (x : Foo) : Foo.bar x = baz' := by\n  simp [Foo.bar]\n  exact rfl",
+    "def f := fun x ↦ x.1 + 2.5e-3 * 0.5 + 3. + 17 -- a comment & <tag>\n",
+    "example : ∀ ε > 0, ∃ δ, |x| < δ → x ≠ 0 ∧ ¬ True ∨ a ⁻¹ ≤ b ⦃y⦄ ⟨a, b⟩ ⌞c⌟ x ▸ h",
+    "open Top in\nlemma z' : Top.z = X.y := sorry", "``Foo.bar `baz' `_x ``` `` ` `1",
+    "(?x: Foo) ?a.b:c ?y' ?z:", "Foo.bar.baz.qux Foo.Mathlib IsOpen.inter _root_.Foo.bar",
+    "a&&b || c->d <- e => f :: g ... h .. i ]' ]? ]! /\\ \\/ := == != <= >= ;; -. :> $ \\ ^ % !",
+    "α₁ β' Γ ϊ ἀ ℝ 𝒜 x₀ xᵢ x' x! x? 𝖟", "fun' by' sorry' bya ifx Type* Sort u", "x.sorry y.fun",
+    "t\r\nu\rv", "\n\n  x\n\n", "", "a\x1cb\x85c\u00a0d\u2003e", "x.0 x.12 a.1.2", "٣ x٣ ३.५",
+    "a#b", "@[simp] theorem t := rfl", "/- block -/ x", "\"str\"", "?x:.y", "a.?x:", "#check x",
+])
+@pytest.mark.parametrize("opens", [(), ("Top", "Foo")])
+def test_snippets(native, code, opens):
+    check(native, code, namespace="Top.X", opens=opens)
+    check(native, code, root="", self_href="lean/Foo.html#Foo.bar")
+
+
+def test_fallback_is_where_python_falls_back(native):
+    for code in ["@[simp] theorem t := rfl", "/- block -/ x", '"s"', "a#b", "?x:.y", "a.?x:", "fun' x"]:
+        assert native.highlight(code, "", "", [], None) is None
+
+
+_PIECES = ["Foo", "Foo.bar", "bar", "baz'", "Top", "X", "y", "z", "α₁", "x₀", "_x", "theorem", "fun", "by",
+           "sorry", "admit", "Type", "if", ".", "..", "...", ":", ":=", "->", "→", "-", "--", "/", "\\", "<",
+           ">", "&", "'", "]", "[", "]'", "(", ")", "⁻", "⁻¹", "1", "2.", "3.5", "4e5", "1.5e+3", "e", "`", "``",
+           "?", "?x", ":", "!", "#", "@", "\"", "/-", "-/", "$", "%", "^", " ", " ", "  ", "\n", "\t", "\r",
+           "\x0b", "\u00a0", "\u3000", "٣", "²", "Ⅻ", "é", "ﬁ", "𝔽", "λ", "Π", "Σ", "ω", "ℕ"]
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_random_token_soup(native, seed):
+    rnd = random.Random(seed)
+    handled = 0
+    for _ in range(400):
+        code = "".join(rnd.choice(_PIECES) for _ in range(rnd.randint(0, 40)))
+        ns = rnd.choice(["", "Top", "Top.X"])
+        opens = tuple(rnd.sample(["Top", "Foo", "Top.X"], rnd.randint(0, 2)))
+        handled += check(native, code, rnd.choice(["", "../", "../../"]), ns, opens,
+                         rnd.choice([None, "../lean/Foo.html#Foo.bar"]))
+    assert handled > 100
+
+
+def test_fragment_matches_python():
+    from topology_by_example.site.lean_pages import fragment as py_fragment
+    assert fragment is py_fragment
+    for a in ["Foo.bar", "x'", "α₁", "a b/c?d#e", "~_-."]:
+        assert lean_pages.fragment(a) == py_fragment(a)
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_near_rows_matches_brute_force(seed):
+    rnd = random.Random(seed)
+    width = rnd.randint(0, 12)
+    rows = [None if rnd.random() < 0.1 else bytes(rnd.randint(0, 2) for _ in range(width))
+            for _ in range(rnd.randint(0, 60))]
+    for max_diff in range(0, 4):
+        expected = [[(j, sum(x != y for x, y in zip(a, b))) for j, b in enumerate(rows)
+                     if a is not None and b is not None and i != j and sum(x != y for x, y in zip(a, b)) <= max_diff]
+                    for i, a in enumerate(rows)]
+        assert _query.near_rows(rows, max_diff) == expected
+
+
+_MD = {
+    "plain": markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"]),
+    "core": markdown.Markdown(),
+}
+
+
+def check_markdown(text: str, shift: int = 0) -> bool:
+    """The native Markdown agrees with Python-Markdown (with headings moved down ``shift``
+    levels, as the body renderer moves them) or hands the text back; returns whether it handled
+    it."""
+    got = _query.markdown(text, shift)
+    if got is None:
+        return False
+    for md in _MD.values():
+        md.reset()
+        want = md.convert(text)
+        if shift:
+            want = re.sub(r"<(/?)h([1-6])>", lambda m: f"<{m.group(1)}h{min(6, int(m.group(2)) + shift)}>", want)
+        assert got == want, (text, shift)
+    return True
+
+
+@pytest.mark.parametrize("text", [
+    "", "  \n ", "Hello `a < b` world.\n\n# Title #\nmore", "x\n#check y", "``a ` b`` `c", "a\n\n\n\nb",
+    "#", "####### seven", "# a # b ##", "\n\n  lead\n   lines  \n\n", "`code\nover lines`", "`` ` ``",
+    "a < b > c", "a <= b", "a <\nb", "x  y", "trailing  ", "@@TBXMATH0@@ and @@TBXMATH1@@",
+    "*a*", "_a_", "a_b", "[x](y)", "a & b", "&amp;", "a\\b", "<b>x</b>", "`<div>`", "- a\n- b", "1. a",
+    "a, b``é`<`````a b`\n\n\n`  \n", "`*a*`\n< `&`\n\n\n# \r\n``é```a b`##", "x <`<`@@TBXMATH0@@ y@z>",
+    "<=` x `@@TBXMATH0@@\nℝ>", "> q", "---", "a\n===", "a | b", "```\ncode\n```", "    indented", "a  \nb", "tab\there", "nbsp\u00a0x",
+])
+@pytest.mark.parametrize("shift", [0, 1, 3])
+def test_markdown_snippets(text, shift):
+    check_markdown(text, shift)
+
+
+_MD_SAFE = ["word", "Word.", "a, b", " ", " ", "  ", "\n", "\n", "\n\n", "\n\n\n", "#", "##", "# ", "\n# ", "`",
+            "``", "`x`", "`a b`", "` x `", "`<`", "`&`", "`*a*`", "<", ">", "<=", "< ", "(", ")", "!", "@@TBXMATH0@@",
+            "é", "ℝ", "\r\n", "\r"]
+_MD_RISKY = ["<a", "&", "*", "_", "-", "- ", "1. ", "=", "|", ">", "\\", "[", "]", "\t", "    ", "~~~", "  \n"]
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_markdown_random(seed):
+    rnd = random.Random(seed)
+    handled = 0
+    for _ in range(300):
+        text = "".join(rnd.choice(_MD_SAFE if rnd.random() < 0.95 else _MD_RISKY) for _ in range(rnd.randint(0, 30)))
+        handled += check_markdown(text, rnd.choice([0, 0, 1, 2]))
+    assert handled > 60
+
+
+_MD_EMPHASIS = ["a", "b c", " ", " ", "*", "*", "**", "***", "_", "__", "a_b", "[", "]", "[x]", "`x`", "\n", "\n\n",
+                ".", ",", "(", ")", ":", "!", "é", "@@TBXMATH0@@", "# "]
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_markdown_random_emphasis(seed):
+    """Emphasis and brackets, densely: the native port's delimiter classification."""
+    rnd = random.Random(seed)
+    handled = 0
+    for _ in range(500):
+        text = "".join(rnd.choice(_MD_EMPHASIS) for _ in range(rnd.randint(0, 16)))
+        handled += check_markdown(text, 0)
+    assert handled > 100

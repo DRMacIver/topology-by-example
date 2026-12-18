@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryLandmarks
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Analysis.Real.Cardinality
+public import TopologyByExample.Theorems.SparseTwin047
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Frontier ZFC Obstruction Theorems for Non-Hausdorff Topology and Domain Theory
@@ -237,7 +237,7 @@ private theorem exists_dyadic_chain {X : Type*} {P : X → Prop} {WB : X → X �
         rw [← pow_add] at this; omega⟩ = (level n).val ⟨k, by omega⟩ := by
     intro n m
     induction m with
-    | zero => intro k hk; simp
+    | zero => intro k hk; simp only [Nat.add_zero, pow_zero, mul_one]
     | succ m ih =>
       intro k hk
       have h1 : k * 2 ^ (m + 1) = 2 * (k * 2 ^ m) := by ring
@@ -358,7 +358,8 @@ theorem bSpace_of_countable_of_cSpace_of_dSpace {X : Type*} [TopologicalSpace X]
     let k₁ : ℕ := Nat.floor (r₁.val * (2 : ℝ) ^ n) + 1
     let k₂ : ℕ := k₁ + 1
     have h2n : (0 : ℝ) < (2 : ℝ) ^ n := by positivity
-    have hk₁cast : (k₁ : ℝ) = (Nat.floor (r₁.val * (2 : ℝ) ^ n) : ℝ) + 1 := by simp [k₁]
+    have hk₁cast : (k₁ : ℝ) = (Nat.floor (r₁.val * (2 : ℝ) ^ n) : ℝ) + 1 := by simp only [
+        Nat.cast_add, Nat.cast_one, k₁]
     have hr₁_lt : r₁.val < (k₁ : ℝ) / (2 : ℝ) ^ n := by
       rw [lt_div_iff₀ h2n]
       linarith [Nat.lt_floor_add_one (r₁.val * (2 : ℝ) ^ n)]
@@ -369,10 +370,11 @@ theorem bSpace_of_countable_of_cSpace_of_dSpace {X : Type*} [TopologicalSpace X]
       linarith [mul_add r₁.val (1 / (2 : ℝ) ^ n) ((2 : ℝ) ^ n),
         div_mul_cancel₀ (1 : ℝ) h2n.ne']
     have hq₁_lt_q₂ : (k₁ : ℝ) / (2 : ℝ) ^ n < (k₂ : ℝ) / (2 : ℝ) ^ n := by
-      apply div_lt_div_of_pos_right _ h2n; simp [k₂]
+      apply div_lt_div_of_pos_right _ h2n; simp only [Nat.cast_add, Nat.cast_one,
+          lt_add_iff_pos_right, zero_lt_one, k₂]
     have hq₂_lt_r₂ : (k₂ : ℝ) / (2 : ℝ) ^ n < r₂.val := by
       have : (k₂ : ℝ) / (2 : ℝ) ^ n = (k₁ : ℝ) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n := by
-        simp [k₂, add_div]
+        simp only [Nat.cast_add, Nat.cast_one, add_div, one_div, k₂]
       linarith [show (3 : ℝ) / (2 : ℝ) ^ n = 3 * (1 / (2 : ℝ) ^ n) by ring]
     have hk₂_le : k₂ ≤ 2 ^ n := by
       have hlt1 : (k₂ : ℝ) / (2 : ℝ) ^ n < 1 := hq₂_lt_r₂.trans r₂.property.2
@@ -856,7 +858,7 @@ private theorem exists_dyadic_open_compact_chain {X : Type*} [TopologicalSpace X
         rw [← pow_add] at this; omega⟩ = (level n).val ⟨k, by omega⟩ := by
     intro n m
     induction m with
-    | zero => intro k hk; simp
+    | zero => intro k hk; simp only [Nat.add_zero, pow_zero, mul_one]
     | succ m ih =>
       intro k hk
       have h1 : k * 2 ^ (m + 1) = 2 * (k * 2 ^ m) := by ring
@@ -940,7 +942,8 @@ theorem prespectralSpace_of_countable_of_wellFiltered_of_locallyCompact
         ((div_lt_iff₀ hpos).mp (hn.trans h2n) |>.trans_eq (mul_comm _ _))
     let k : ℕ := Nat.floor (r * (2 : ℝ) ^ n) + 1
     have h2n : (0 : ℝ) < (2 : ℝ) ^ n := by positivity
-    have hkcast : (k : ℝ) = (Nat.floor (r * (2 : ℝ) ^ n) : ℝ) + 1 := by simp [k]
+    have hkcast : (k : ℝ) = (Nat.floor (r * (2 : ℝ) ^ n) : ℝ) + 1 := by simp only [Nat.cast_add,
+        Nat.cast_one, k]
     have hr_lt : r < (k : ℝ) / (2 : ℝ) ^ n := by
       rw [lt_div_iff₀ h2n]
       linarith [Nat.lt_floor_add_one (r * (2 : ℝ) ^ n)]
@@ -988,12 +991,14 @@ theorem prespectralSpace_of_countable_of_wellFiltered_of_locallyCompact
         let k₂ : ℕ := Nat.floor (r * (2 : ℝ) ^ n) + 1
         let k₃ : ℕ := k₂ + 1
         have h2n : (0 : ℝ) < (2 : ℝ) ^ n := by positivity
-        have hk₂cast : (k₂ : ℝ) = (Nat.floor (r * (2 : ℝ) ^ n) : ℝ) + 1 := by simp [k₂]
+        have hk₂cast : (k₂ : ℝ) = (Nat.floor (r * (2 : ℝ) ^ n) : ℝ) + 1 := by simp only [
+            Nat.cast_add, Nat.cast_one, k₂]
         have hr_lt_q₂ : r < (k₂ : ℝ) / (2 : ℝ) ^ n := by
           rw [lt_div_iff₀ h2n]
           linarith [Nat.lt_floor_add_one (r * (2 : ℝ) ^ n)]
         have hq₂_lt_q₃ : (k₂ : ℝ) / (2 : ℝ) ^ n < (k₃ : ℝ) / (2 : ℝ) ^ n := by
-          apply div_lt_div_of_pos_right _ h2n; simp [k₃]
+          apply div_lt_div_of_pos_right _ h2n; simp only [Nat.cast_add, Nat.cast_one,
+              lt_add_iff_pos_right, zero_lt_one, k₃]
         have hq₃_lt_b : (k₃ : ℝ) / (2 : ℝ) ^ n < b := by
           have hfl : (Nat.floor (r * (2 : ℝ) ^ n) : ℝ) ≤ r * (2 : ℝ) ^ n :=
             Nat.floor_le (by positivity)

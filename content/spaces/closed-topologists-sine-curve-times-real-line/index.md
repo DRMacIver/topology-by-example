@@ -6,7 +6,7 @@ construction:
   args: [closed-topologists-sine-curve, real-line]
 lean:
   type: "TopologyByExample.ClosedTopologistsSineCurve × ℝ"
-  module: TopologyByExample.Spaces.SineCurves
+  module: TopologyByExample.Spaces.SparseTwin005
 forms:
   subject: "the product of the closed topologist's sine curve and the real line"
 ---

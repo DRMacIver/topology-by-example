@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.WeakPPoints
-public import TopologyByExample.Theorems.StoneCechRemainderCopies
-public import TopologyByExample.Theorems.ChartCardinality
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.TinyBundle033
+import TopologyByExample.Theorems.SparseTwin003
 
 /-!
 # Removing a weak P-point which is not a P-point

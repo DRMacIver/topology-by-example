@@ -1,0 +1,664 @@
+//! Property-based tests using Hegel (`hegeltest`) for the Topological Space Query Engine:
+//!
+//! 1. `hegel_arbitrary_queries_lean_compiles`:
+//!    Generates arbitrary well-typed first-order queries (1–2 variables, `exists`/`forall`,
+//!    boolean connectives, properties, qualified relations) and asserts that whenever the
+//!    engine produces a Lean 4 proof, `lake env lean` compiles it cleanly.
+//! 2. `hegel_satisfiable_queries_found_and_lean_compiles`:
+//!    Generates queries that by construction MUST have witness space(s) from the verified
+//!    knowledge base, and asserts the engine answers `Yes` AND the emitted Lean 4 compiles.
+//! 3. `hegel_unsatisfiable_queries_refuted_and_lean_compiles`:
+//!    Generates queries that by construction CANNOT have a solution (from verified ZFC
+//!    implications, relational transfers, or direct contradictions + random conjuncts),
+//!    and asserts the engine answers `No` AND the emitted Lean 4 compiles.
+
+use hegel::generators as gs;
+use hegel::TestCase;
+use std::collections::HashMap;
+use std::io::Write;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::sync::{Mutex, OnceLock};
+use tbe_query_core::{QueryEngine, QueryResult, SearchBudget};
+
+fn repo_root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap()
+        .parent()
+        .unwrap()
+        .to_path_buf()
+}
+
+fn load_engine() -> &'static QueryEngine {
+    static ENGINE: OnceLock<QueryEngine> = OnceLock::new();
+    ENGINE.get_or_init(|| {
+        let root = repo_root();
+        let kb_path = std::env::var("TBE_QUERY_KB")
+            .map(PathBuf::from)
+            .unwrap_or_else(|_| root.join("work").join("query_kb.json"));
+        if !kb_path.exists() {
+            let py = root.join(".venv").join("bin").join("python");
+            let status = Command::new(&py)
+                .args(["-m", "topology_by_example.query", "--compile-kb"])
+                .arg(&kb_path)
+                .current_dir(&root)
+                .status()
+                .expect("failed to invoke python to compile KB");
+            assert!(status.success(), "failed to compile KB JSON");
+        }
+        let text = std::fs::read_to_string(&kb_path)
+            .unwrap_or_else(|e| panic!("failed to read KB at {}: {e}", kb_path.display()));
+        QueryEngine::from_json(&text).expect("invalid KB JSON")
+    })
+}
+
+fn lean_verification_enabled() -> bool {
+    if let Ok(v) = std::env::var("TBE_VERIFY_LEAN") {
+        return v != "0" && v.to_lowercase() != "false";
+    }
+    repo_root().join("lean").join(".lake").join("build").is_dir()
+}
+
+fn lean_env() -> &'static (String, String) {
+    static LEAN_ENV: OnceLock<(String, String)> = OnceLock::new();
+    LEAN_ENV.get_or_init(|| {
+        let lean_dir = repo_root().join("lean");
+        let out = Command::new("lake")
+            .args(["env", "sh", "-c", "printf '%s\\n%s\\n' \"$(command -v lean)\" \"$LEAN_PATH\""])
+            .current_dir(&lean_dir)
+            .output()
+            .expect("failed to query `lake env` for lean binary and LEAN_PATH");
+        assert!(out.status.success(), "lake env failed: {}", String::from_utf8_lossy(&out.stderr));
+        let text = String::from_utf8_lossy(&out.stdout);
+        let mut lines = text.lines();
+        let lean_bin = lines.next().expect("missing lean binary path").to_string();
+        let lean_path = lines.next().expect("missing LEAN_PATH").to_string();
+        (lean_bin, lean_path)
+    })
+}
+
+/// Compile a generated Lean 4 snippet via `lean --stdin` (using cached `LEAN_PATH` and memoized results).
+fn verify_lean(lean_source: &str, context_query: &str) {
+    if !lean_verification_enabled() {
+        return;
+    }
+    let trace = std::env::var("TBE_HEGEL_TRACE").is_ok();
+    static CACHE: OnceLock<Mutex<HashMap<String, Result<(), String>>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let cached = {
+        cache
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(lean_source)
+            .cloned()
+    };
+    if let Some(res) = cached {
+        if let Err(err) = res {
+            panic!("Emitted Lean 4 proof FAILED to compile (cached)!\nQuery: {context_query}\n{err}");
+        }
+        return;
+    }
+    if trace {
+        eprintln!("[hegel/lean] compiling for: {context_query}");
+    }
+    let (lean_bin, lean_path) = lean_env();
+    let lean_dir = repo_root().join("lean");
+    let mut child = Command::new(lean_bin)
+        .args(["--stdin"])
+        .env("LEAN_PATH", lean_path)
+        .current_dir(&lean_dir)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("failed to spawn `lean --stdin`");
+    {
+        let stdin = child.stdin.as_mut().expect("stdin unavailable");
+        stdin
+            .write_all(lean_source.as_bytes())
+            .expect("failed to write Lean source to stdin");
+    }
+    let output = child.wait_with_output().expect("failed waiting for lean");
+    if !output.status.success() {
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        let detail = format!(
+            "\n--- Lean source ---\n{lean_source}\n--- stdout ---\n{stdout}\n--- stderr ---\n{stderr}"
+        );
+        if trace {
+            eprintln!("[hegel/lean] FAIL: {context_query} -> {}", stdout.lines().next().unwrap_or(""));
+        }
+        cache
+            .lock()
+            .unwrap()
+            .insert(lean_source.to_string(), Err(detail.clone()));
+        panic!(
+            "Emitted Lean 4 proof FAILED to compile!\nQuery: {context_query}{detail}"
+        );
+    }
+    if trace {
+        eprintln!("[hegel/lean] OK: {context_query}");
+    }
+    cache
+        .lock()
+        .unwrap()
+        .insert(lean_source.to_string(), Ok(()));
+}
+
+fn verify_result_lean(res: &QueryResult, query: &str) {
+    match res {
+        QueryResult::Yes { proof, .. } | QueryResult::No { proof, .. } => {
+            verify_lean(&proof.lean, query);
+        }
+        QueryResult::Independent {
+            yes_branch,
+            no_branch,
+            ..
+        } => {
+            verify_lean(&yes_branch.proof.lean, query);
+            verify_lean(&no_branch.proof.lean, query);
+        }
+        QueryResult::Unknown { conditional, .. } => {
+            for c in conditional {
+                verify_lean(&c.proof.lean, query);
+            }
+        }
+    }
+}
+
+fn format_lit(prop: &str, pos: bool, var: &str) -> String {
+    if pos {
+        format!("{prop}({var})")
+    } else {
+        format!("~{prop}({var})")
+    }
+}
+
+/// Core well-populated properties for generating rich arbitrary queries.
+fn core_props(engine: &QueryEngine) -> Vec<String> {
+    let preferred = [
+        "compact",
+        "t0",
+        "t1",
+        "t2",
+        "regular",
+        "normal",
+        "metrizable",
+        "connected",
+        "path-connected",
+        "separable",
+        "lindelof",
+        "first-countable",
+        "second-countable",
+        "countable",
+        "finite",
+        "discrete",
+        "totally-disconnected",
+        "zero-dimensional",
+        "sigma-compact",
+        "countably-compact",
+        "sequentially-compact",
+        "paracompact",
+        "locally-connected",
+        "countable-chain-condition",
+    ];
+    preferred
+        .iter()
+        .filter(|&&p| engine.index.prop_idx.contains_key(p))
+        .map(|s| (*s).to_string())
+        .collect()
+}
+
+/// Draw an arbitrary well-typed atomic predicate over `vars` (`["x"]` or `["x", "y"]`).
+fn draw_atom(tc: &TestCase, vars: &[&str], props: &[String]) -> String {
+    let pick = tc.draw(gs::integers::<u8>().min_value(0).max_value(7));
+    if vars.len() == 2 && pick == 0 {
+        let rel_kind = tc.draw(gs::integers::<u8>().min_value(0).max_value(5));
+        let (a, b) = if tc.draw(gs::booleans()) {
+            (vars[0], vars[1])
+        } else {
+            (vars[1], vars[0])
+        };
+        match rel_kind {
+            0 => format!("embeds({a}, {b})"),
+            1 => format!("embeds(closed, {a}, {b})"),
+            2 => format!("embeds(open, {a}, {b})"),
+            3 => format!("surjects({a}, {b})"),
+            4 => format!("surjects(open, {a}, {b})"),
+            _ => format!("homeo({a}, {b})"),
+        }
+    } else if pick == 1 {
+        let v_idx = tc.draw(gs::integers::<usize>().min_value(0).max_value(vars.len() - 1));
+        let v = vars[v_idx];
+        let fn_kind = tc.draw(gs::integers::<u8>().min_value(0).max_value(2));
+        let func = match fn_kind {
+            0 => format!("weight({v})"),
+            1 => format!("density({v})"),
+            _ => format!("|{v}|"),
+        };
+        let op = match tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) {
+            0 => "<=",
+            1 => "<",
+            2 => ">=",
+            _ => ">",
+        };
+        let bound = match tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) {
+            0 => "aleph_0",
+            1 => "aleph_1",
+            2 => "c",
+            _ => "2^aleph_0",
+        };
+        format!("{func} {op} {bound}")
+    } else {
+        let v_idx = tc.draw(gs::integers::<usize>().min_value(0).max_value(vars.len() - 1));
+        let p_idx = tc.draw(gs::integers::<usize>().min_value(0).max_value(props.len() - 1));
+        let pos = tc.draw(gs::booleans());
+        format_lit(&props[p_idx], pos, vars[v_idx])
+    }
+}
+
+/// Draw an arbitrary quantifier-free formula of bounded depth.
+fn draw_qf_formula(tc: &TestCase, vars: &[&str], props: &[String], depth: u8) -> String {
+    if depth == 0 || tc.draw(gs::integers::<u8>().min_value(0).max_value(2)) == 0 {
+        return draw_atom(tc, vars, props);
+    }
+    let kind = tc.draw(gs::integers::<u8>().min_value(0).max_value(3));
+    match kind {
+        0 => {
+            let a = draw_qf_formula(tc, vars, props, depth - 1);
+            let b = draw_qf_formula(tc, vars, props, depth - 1);
+            format!("({a} & {b})")
+        }
+        1 => {
+            let a = draw_qf_formula(tc, vars, props, depth - 1);
+            let b = draw_qf_formula(tc, vars, props, depth - 1);
+            format!("({a} | {b})")
+        }
+        2 => {
+            let a = draw_qf_formula(tc, vars, props, depth - 1);
+            let b = draw_qf_formula(tc, vars, props, depth - 1);
+            format!("({a} -> {b})")
+        }
+        _ => {
+            let a = draw_qf_formula(tc, vars, props, depth - 1);
+            format!("~({a})")
+        }
+    }
+}
+
+/// Test 1: Generate arbitrary well-typed queries in the language.
+/// Assert parsing succeeds, evaluation completes cleanly, and any emitted Lean 4 compiles!
+#[hegel::test(test_cases = 15, suppress_health_check = [hegel::HealthCheck::TooSlow])]
+fn hegel_arbitrary_queries_lean_compiles(tc: TestCase) {
+    let engine = load_engine();
+    let props = core_props(engine);
+
+    let two_vars = tc.draw(gs::booleans());
+    let q1 = if tc.draw(gs::booleans()) { "exists" } else { "forall" };
+    let query = if two_vars {
+        let q2 = if tc.draw(gs::booleans()) { "exists" } else { "forall" };
+        let body = draw_qf_formula(&tc, &["x", "y"], &props, 2);
+        format!("{q1}(x, {q2}(y, {body}))")
+    } else {
+        let body = draw_qf_formula(&tc, &["x"], &props, 2);
+        format!("{q1}(x, {body})")
+    };
+
+    let parsed = engine.parse(&query);
+    assert!(parsed.is_ok(), "Generated query failed to parse: {query}: {parsed:?}");
+
+    let budget = SearchBudget {
+        max_construction_depth: 1,
+        max_construction_nodes: 32,
+        max_candidates_per_var: 24,
+        max_prover_nodes: 250,
+        timeout_ms: if cfg!(debug_assertions) { 5000 } else { 1000 },
+        ..Default::default()
+    };
+    let res = engine
+        .run(&query, budget, false)
+        .unwrap_or_else(|e| panic!("Engine error on `{query}`: {e}"));
+
+    verify_result_lean(&res, &query);
+}
+
+/// Test 2: Generate queries that BY CONSTRUCTION must have a solution (picking a real
+/// Type-0 ZFC verified space `S` and sampling verified facts / reflexive relations on `S`).
+/// Assert the engine finds a `Yes` answer AND the emitted Lean 4 proof compiles!
+#[hegel::test(test_cases = 15, suppress_health_check = [hegel::HealthCheck::TooSlow])]
+fn hegel_satisfiable_queries_found_and_lean_compiles(tc: TestCase) {
+    let engine = load_engine();
+    let kb = &engine.index.kb;
+
+    // Collect ZFC, Type-0 (`!needs_shrink`) spaces with at least 2 direct verified Lean facts.
+    let usable_spaces: Vec<usize> = kb
+        .spaces
+        .iter()
+        .enumerate()
+        .filter(|(_, s)| {
+            s.requires.is_empty()
+                && s.lean_type.is_some()
+                && !s.needs_shrink
+                && s.facts.iter().filter(|f| f.lean_expr.is_some()).count() >= 2
+        })
+        .map(|(i, _)| i)
+        .collect();
+    assert!(!usable_spaces.is_empty(), "expected ZFC Type-0 spaces with direct facts");
+
+    let sp_idx = usable_spaces[tc.draw(
+        gs::integers::<usize>()
+            .min_value(0)
+            .max_value(usable_spaces.len() - 1),
+    )];
+    let sp = &kb.spaces[sp_idx];
+
+    // Sample 1..=3 verified direct facts of `sp` (guaranteed satisfiable by `sp`!).
+    let direct_facts: Vec<(String, bool)> = sp
+        .facts
+        .iter()
+        .filter(|f| f.lean_expr.is_some())
+        .map(|f| (f.property.clone(), f.value))
+        .collect();
+
+    let count = tc.draw(
+        gs::integers::<usize>()
+            .min_value(1)
+            .max_value(direct_facts.len().min(3)),
+    );
+    let mut chosen = Vec::new();
+    for _ in 0..count {
+        let fi = tc.draw(
+            gs::integers::<usize>()
+                .min_value(0)
+                .max_value(direct_facts.len() - 1),
+        );
+        let item = direct_facts[fi].clone();
+        if !chosen.contains(&item) {
+            chosen.push(item);
+        }
+    }
+
+    let mode = tc.draw(gs::integers::<u8>().min_value(0).max_value(4));
+    let query = match mode {
+        // Single-space satisfiable query: `exists(x, lit1(x) & ...)`
+        0 => {
+            let conj = chosen
+                .iter()
+                .map(|(p, v)| format_lit(p, *v, "x"))
+                .collect::<Vec<_>>()
+                .join(" & ");
+            format!("exists(x, {conj})")
+        }
+        // Two-space embedding query satisfied by `x = y = sp`!
+        1 => {
+            let (p1, v1) = &chosen[0];
+            let (p2, v2) = chosen.last().unwrap();
+            let qual = tc.draw(gs::integers::<u8>().min_value(0).max_value(3));
+            let rel = match qual {
+                0 => "embeds(x, y)",
+                1 => "embeds(closed, x, y)",
+                2 => "embeds(open, x, y)",
+                _ => "embeds(dense, x, y)",
+            };
+            format!(
+                "exists(x, y, {} & {} & {rel})",
+                format_lit(p1, *v1, "x"),
+                format_lit(p2, *v2, "y")
+            )
+        }
+        // Two-space surjection or homeomorphism query satisfied by `x = y = sp`!
+        2 => {
+            let (p1, v1) = &chosen[0];
+            let (p2, v2) = chosen.last().unwrap();
+            let rel = if tc.draw(gs::booleans()) {
+                "surjects(x, y)"
+            } else {
+                "homeo(x, y)"
+            };
+            format!(
+                "exists(x, y, {} & {} & {rel})",
+                format_lit(p1, *v1, "x"),
+                format_lit(p2, *v2, "y")
+            )
+        }
+        // By-construction satisfiable universality embedding query (`exists(x, forall(y, ... -> embeds(y, x)))`)!
+        3 => {
+            let extra_prop = match tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) {
+                0 => "",
+                1 => " & compact(y)",
+                2 => " & connected(y)",
+                _ => " & separable(y)",
+            };
+            let cmp = if tc.draw(gs::booleans()) { "<=" } else { "<" };
+            let bound = match tc.draw(gs::integers::<u8>().min_value(0).max_value(2)) {
+                0 => "aleph_1",
+                1 => "c",
+                _ => "2^aleph_0",
+            };
+            match tc.draw(gs::integers::<u8>().min_value(0).max_value(4)) {
+                0 => format!(
+                    "exists(x, compact(x) & t0(x) & forall(y, (t0(y) & weight(y) {cmp} {bound}{extra_prop}) -> embeds(y, x)))"
+                ),
+                1 => format!(
+                    "exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) {cmp} {bound}{extra_prop}) -> embeds(y, x)))"
+                ),
+                2 => format!(
+                    "exists(x, compact(x) & metrizable(x) & forall(y, (tychonoff-space(y) & second-countable(y){extra_prop}) -> embeds(y, x)))"
+                ),
+                3 => format!(
+                    "exists(x, compact(x) & t2(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) {cmp} {bound}{extra_prop}) -> embeds(y, x)))"
+                ),
+                _ => format!(
+                    "forall(k : card, exists(x, compact(x) & t0(x) & forall(y, (t0(y) & weight(y) <= k{extra_prop}) -> embeds(y, x))))"
+                ),
+            }
+        }
+        // By-construction satisfiable universality surjection query (`exists(x, forall(y, ... -> surjects(x, y)))`)!
+        _ => {
+            let extra_prop = match tc.draw(gs::integers::<u8>().min_value(0).max_value(2)) {
+                0 => "",
+                1 => " & connected(y)",
+                _ => " & t2(y)",
+            };
+            match tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) {
+                0 => format!(
+                    "exists(x, compact(x) & metrizable(x) & forall(y, (compact(y) & metrizable(y) & ~empty-space-property(y){extra_prop}) -> surjects(x, y)))"
+                ),
+                1 => format!(
+                    "exists(x, compact(x) & t2(x) & forall(y, (compact(y) & t2(y) & separable(y) & ~empty-space-property(y){extra_prop}) -> surjects(x, y)))"
+                ),
+                2 => format!(
+                    "exists(x, polish(x) & forall(y, (polish(y) & ~empty-space-property(y){extra_prop}) -> surjects(x, y)))"
+                ),
+                _ => format!(
+                    "forall(k : card, exists(x, forall(y, (|y| <= k & ~empty-space-property(y){extra_prop}) -> surjects(x, y))))"
+                ),
+            }
+        }
+    };
+
+    let budget = SearchBudget {
+        max_construction_depth: 1,
+        max_construction_nodes: 32,
+        max_candidates_per_var: 120,
+        max_prover_nodes: 1500,
+        timeout_ms: if cfg!(debug_assertions) { 5000 } else { 1000 },
+        ..Default::default()
+    };
+    let res = engine
+        .run(&query, budget, false)
+        .unwrap_or_else(|e| panic!("Engine error on satisfiable `{query}` (seed space `{}`): {e}", sp.id));
+
+    match &res {
+        QueryResult::Yes { proof, .. } => {
+            verify_lean(&proof.lean, &query);
+        }
+        other => {
+            panic!(
+                "Satisfiable query (guaranteed witnessed by `{}`) was NOT answered YES!\nQuery: {query}\nResult: {other:?}",
+                sp.id
+            );
+        }
+    }
+}
+
+/// Test 3: Generate queries that BY CONSTRUCTION cannot have a solution
+/// (from verified unconditional ZFC implications, relational transfers, or contradictions
+/// plus arbitrary extra conjuncts). Assert the engine answers `No` AND the emitted Lean 4 compiles!
+#[hegel::test(test_cases = 15, suppress_health_check = [hegel::HealthCheck::TooSlow])]
+fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
+    let engine = load_engine();
+    let kb = &engine.index.kb;
+    let props = core_props(engine);
+
+    // Unconditional ZFC implications with verified Lean proof terms.
+    let zfc_imps: Vec<usize> = kb
+        .implications
+        .iter()
+        .enumerate()
+        .filter(|(_, t)| t.axioms.is_empty() && t.conditions.is_empty() && t.lean_expr.is_some())
+        .map(|(i, _)| i)
+        .collect();
+    assert!(!zfc_imps.is_empty(), "expected unconditional ZFC implications");
+
+    // Relational transfers whose guards are empty (pure hereditary / closed-hereditary / image rules).
+    let simple_rels: Vec<usize> = kb
+        .relational_transfers
+        .iter()
+        .enumerate()
+        .filter(|(_, r)| r.guards.is_empty())
+        .map(|(i, _)| i)
+        .collect();
+
+    let mode = tc.draw(gs::integers::<u8>().min_value(0).max_value(3));
+    let query = match mode {
+        // Kind A: Negate a verified ZFC implication `H1 & ... & Hk & ~C` + 0..=2 random extra literals!
+        0 => {
+            let ti = zfc_imps[tc.draw(
+                gs::integers::<usize>()
+                    .min_value(0)
+                    .max_value(zfc_imps.len() - 1),
+            )];
+            let th = &kb.implications[ti];
+            let mut lits: Vec<String> = th
+                .hypotheses
+                .iter()
+                .map(|(p, v)| format_lit(p, *v, "x"))
+                .collect();
+            if let Some((cp, cv)) = &th.conclusion {
+                lits.push(format_lit(cp, !*cv, "x"));
+            }
+            // Add 0..=2 random extra conjuncts (still guaranteed unsatisfiable!).
+            let extra = tc.draw(gs::integers::<usize>().min_value(0).max_value(2));
+            for _ in 0..extra {
+                let pi = tc.draw(gs::integers::<usize>().min_value(0).max_value(props.len() - 1));
+                let pv = tc.draw(gs::booleans());
+                lits.push(format_lit(&props[pi], pv, "x"));
+            }
+            format!("exists(x, {})", lits.join(" & "))
+        }
+        // Kind B: Multi-space relational contradiction (`embeds` / `surjects` violating a transfer rule)!
+        1 if !simple_rels.is_empty() => {
+            let ri = simple_rels[tc.draw(
+                gs::integers::<usize>()
+                    .min_value(0)
+                    .max_value(simple_rels.len() - 1),
+            )];
+            let rel = &kb.relational_transfers[ri];
+            if rel.relation == "embeds" {
+                let q = rel.embed_quals.label();
+                let rel_atom = if q.is_empty() {
+                    "embeds(x, y)".to_string()
+                } else {
+                    format!("embeds({q}, x, y)")
+                };
+                format!(
+                    "exists(x, y, {rel_atom} & {} & {})",
+                    format_lit(&rel.premise_prop, true, "y"),
+                    format_lit(&rel.conclusion_prop, false, "x")
+                )
+            } else {
+                let q = rel.map_quals.label();
+                let rel_atom = if q == "continuous" {
+                    "surjects(x, y)".to_string()
+                } else {
+                    format!("surjects({q}, x, y)")
+                };
+                format!(
+                    "exists(x, y, {rel_atom} & {} & {})",
+                    format_lit(&rel.premise_prop, true, "x"),
+                    format_lit(&rel.conclusion_prop, false, "y")
+                )
+            }
+        }
+        // Kind C: Negated universal theorem `~forall(x, H1 & ... -> C)`!
+        2 => {
+            let ti = zfc_imps[tc.draw(
+                gs::integers::<usize>()
+                    .min_value(0)
+                    .max_value(zfc_imps.len() - 1),
+            )];
+            let th = &kb.implications[ti];
+            let hyps = th
+                .hypotheses
+                .iter()
+                .map(|(p, v)| format_lit(p, *v, "x"))
+                .collect::<Vec<_>>()
+                .join(" & ");
+            let concl = match &th.conclusion {
+                Some((cp, cv)) => format_lit(cp, *cv, "x"),
+                None => "false".to_string(),
+            };
+            format!("~forall(x, ({hyps}) -> {concl})")
+        }
+        // Kind D: Impossible constrained universality claim (hereditary property or cardinal bound on `x` violated by a space in `y`'s class)!
+        _ => {
+            let bound = match tc.draw(gs::integers::<u8>().min_value(0).max_value(2)) {
+                0 => "aleph_1",
+                1 => "c",
+                _ => "2^aleph_0",
+            };
+            match tc.draw(gs::integers::<u8>().min_value(0).max_value(5)) {
+                0 => format!(
+                    "exists(x, second-countable(x) & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                1 => format!(
+                    "exists(x, countable(x) & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                2 => format!(
+                    "exists(x, t2(x) & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                3 => format!(
+                    "exists(x, metrizable(x) & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                4 => format!(
+                    "exists(x, weight(x) < {bound} & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                _ => "exists(x, weight(x) <= aleph_0 & forall(y, (t0(y) & weight(y) <= aleph_1) -> embeds(y, x)))"
+                    .to_string(),
+            }
+        }
+    };
+
+    let budget = SearchBudget {
+        max_construction_depth: 1,
+        max_construction_nodes: 32,
+        max_candidates_per_var: 24,
+        max_prover_nodes: 250,
+        timeout_ms: if cfg!(debug_assertions) { 5000 } else { 1000 },
+        ..Default::default()
+    };
+    let res = engine
+        .run(&query, budget, false)
+        .unwrap_or_else(|e| panic!("Engine error on unsatisfiable `{query}`: {e}"));
+
+    match &res {
+        QueryResult::No { proof, .. } => {
+            verify_lean(&proof.lean, &query);
+        }
+        other => {
+            panic!("Unsatisfiable query was NOT answered NO!\nQuery: {query}\nResult: {other:?}");
+        }
+    }
+}

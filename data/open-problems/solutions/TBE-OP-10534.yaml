@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10534
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10534.curated100Frontier10534
+notes: >-
+  In the deleted product of the one-point compactifications of discrete ℝ and ℕ, add isolated edge
+  points that every open set containing a vertex must contain. Continuous real functions agree along
+  edges and at column limits, so are constant; bands and columns give compact neighbourhoods; and
+  the cover by the row bands and the complement of the row ends has no locally finite open
+  refinement. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution with a deleted ordinal plank with successor edges; Claude
+  Opus 5.5 repaired it with a deleted plank of one-point compactifications of discrete sets, with
+  edges and formalized it. An earlier formalization attempt skipped the problem; this retry
+  succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

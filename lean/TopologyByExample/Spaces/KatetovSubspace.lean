@@ -8,9 +8,9 @@ module
 public import Mathlib.Data.Rat.Denumerable
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Topology.InductiveDimension.Functions
-public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
+public import TopologyByExample.Theorems.SparseTwin008
 
 /-!
 # Katětov's subspace of `βℕ`

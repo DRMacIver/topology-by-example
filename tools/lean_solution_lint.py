@@ -7,39 +7,31 @@ the driver, then `lake env python3 ../tools/lean_solution_lint.py`.
 from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 
-SOURCES = Path("TopologyByExample/OpenProblems/Solutions")
+SOURCES = Path("TopologyByExample/OpenProblems/Resolved")
 LIB = Path(".lake/build/lib/lean")
-DRIVER = ".lake/packages/batteries/.lake/build/bin/runLinter"
 BATCH_SIZE = 256
 
 
-def lint_batch(modules: list[str]) -> None:
+def lint_batch(modules: list[str], *, only: bool = False) -> None:
     """Use a fresh process per batch so imported environments never accumulate."""
-    if len(modules) == 1:
-        subprocess.run([DRIVER, "--no-build", modules[0]], check=True)
+    if not modules:
         return
-
-    # Batteries selects declarations by the root of the target module name.
-    # Keep the import file under TopologyByExample, in the existing search path.
-    with TemporaryDirectory(dir=LIB / "TopologyByExample", prefix="Lint") as directory:
-        source = Path(directory) / "Batch.lean"
-        source.write_text("".join(f"import {m}\n" for m in modules), encoding="utf-8")
-        target = f"TopologyByExample.{source.parent.name}.Batch"
-        print(f"Linting {len(modules)} modules from {modules[0]} to {modules[-1]}", flush=True)
-        result = subprocess.run(["lean", "-R", str(LIB), "-o", str(source.with_suffix(".olean")),
-                                 str(source)])
-        if result.returncode == 0:
-            # Never retry or suppress a lint failure.
-            subprocess.run([DRIVER, "--no-build", target], check=True)
-            return
+    print(f"Linting {len(modules)} modules from {modules[0]} to {modules[-1]}", flush=True)
+    cmd = ["lean", "--run", "../tools/lint_modules.lean"]
+    if only:
+        cmd.append("--only")
+    cmd.extend(modules)
+    result = subprocess.run(cmd)
+    if result.returncode != 2 or len(modules) == 1:
+        result.check_returncode()
+        return
 
     # Independent solutions can define conflicting names. If imports do not
     # compose, split until every module can be checked in its own environment.
     middle = len(modules) // 2
-    lint_batch(modules[:middle])
-    lint_batch(modules[middle:])
+    lint_batch(modules[:middle], only=only)
+    lint_batch(modules[middle:], only=only)
 
 
 def solution_modules() -> list[str]:
@@ -52,13 +44,38 @@ def solution_modules() -> list[str]:
     return modules
 
 
-def main(selected: list[str] | None = None) -> None:
-    modules = selected or solution_modules()
+def main(argv: list[str] | None = None) -> None:
+    raw = list(argv) if argv is not None else []
+    only = False
+    selected: list[str] = []
+    i = 0
+    while i < len(raw):
+        arg = raw[i]
+        if arg == "--only":
+            only = True
+        elif arg == "--from-file":
+            i += 1
+            selected.extend(
+                line.strip()
+                for line in Path(raw[i]).read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            )
+        else:
+            selected.append(arg)
+        i += 1
+
+    modules = selected if (selected or only) else solution_modules()
+    if not modules:
+        return
     for module in modules:
         if not all(part.isidentifier() for part in module.split(".")):
-            raise ValueError(f"Cannot generate a Lean import for {module}")
+            raise ValueError(f"Invalid module name {module}")
     for offset in range(0, len(modules), BATCH_SIZE):
-        lint_batch(modules[offset:offset + BATCH_SIZE])
+        batch = modules[offset:offset + BATCH_SIZE]
+        if only:
+            lint_batch(batch, only=True)
+        else:
+            lint_batch(batch)
 
 
 if __name__ == "__main__":

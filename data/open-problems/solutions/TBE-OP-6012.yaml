@@ -1,0 +1,21 @@
+problem_id: TBE-OP-6012
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CorkscrewTreeInversion.op6012
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/891
+notes: 'Inversion is discontinuous on the homeomorphism group of the ultrafilter corkscrew tree over Rudin''s
+  Dowker space, and the proof works for every seed space. A homeomorphism of the tree is built by recursion
+  on vertices: in the root half-corkscrew pick isolated points a_j = (j, 0) of one level converging to
+  (omega, 0), and a spare point x = (i, 1) of the same level; it shifts the chain ... -> (x, a_1) -> (x,
+  a_0) -> a_m -> a_{m+1} -> ... of children, carrying each subtree along and fixing everything else, and
+  it is continuous because both shifts are. A compact set meets the ordinary points of only finitely many
+  corkscrews, so x and the a_j with j >= m can be taken off every subtree reaching a given compact set;
+  then the homeomorphism satisfies any finitely many compact-open conditions satisfied by the identity,
+  while its inverse sends the child over a_m, a point of the fixed compact set of children over the a_j
+  and their limit, outside the open union of the subtrees above row 0. The proof uses no hypothesis beyond
+  ZFC. Not checked by a human. Not claimed as new.'
+points: 20

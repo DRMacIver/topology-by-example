@@ -26,21 +26,21 @@ We begin with the direct implications linking global and local connectedness, pa
 \label{prop:elem-conn-hierarchy}
 For every topological space $X$:
 \begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
-  \item\thmlabel{arc-connected-implies-path-connected}
+  \item\thmlabel{injectively-path-connected-implies-path-connected}
     If $X$ is arc-connected, then $X$ is path-connected.
   \item\thmlabel{path-connected-implies-connected}
     If $X$ is path-connected, then $X$ is connected.
-  \item\thmlabel{locally-arc-connected-implies-locally-path-connected}
+  \item\thmlabel{locally-injectively-path-connected-implies-locally-path-connected}
     If $X$ is locally arc-connected, then $X$ is locally path-connected.
   \item\thmlabel{locally-path-connected-implies-locally-connected}
     If $X$ is locally path-connected, then $X$ is locally connected.
   \item\thmlabel{connected-locally-path-connected-implies-path-connected}
     If $X$ is connected and locally path-connected, then $X$ is path-connected \cite{willard}.
-  \item\thmlabel{discrete-implies-locally-arc-connected}
+  \item\thmlabel{discrete-implies-locally-injectively-path-connected}
     If $X$ is discrete, then $X$ is locally arc-connected.
   \item\thmlabel{alexandrov-implies-locally-path-connected}
     If $X$ is Alexandrov, then $X$ is locally path-connected.
-  \item\thmlabel{indiscrete-arc-connected-implies-locally-arc-connected}
+  \item\thmlabel{indiscrete-injectively-path-connected-implies-locally-injectively-path-connected}
     If $X$ is indiscrete and arc-connected, then $X$ is locally arc-connected.
 \end{enumerate}
 \end{proposition}
@@ -66,7 +66,7 @@ For every topological space $X$:
 A celebrated theorem of Mazurkiewicz~\cite{mazurkiewicz-1920} and Moore~\cite{moore-1920} (see also~\cite{willard}) asserts that in any Hausdorff space, every path between distinct points contains an arc (an injective path, hence an embedding of $\I$) between the same endpoints. We present a completely self-contained proof via Zorn's lemma and a countable separating family of Urysohn functions.
 
 \begin{theorem}[Moore--Mazurkiewicz Arc Extraction \cite{mazurkiewicz-1920,moore-1920,whyburn-1942,willard}]
-\thmlabel{hausdorff-path-connected-implies-arc-connected}
+\thmlabel{hausdorff-path-connected-implies-injectively-path-connected}
 Every Hausdorff, path-connected space is arc-connected. More generally, if $p : \I \to X$ is a continuous path in a Hausdorff space $X$ with $p(0) \ne p(1)$, then there exists an injective continuous path from $p(0)$ to $p(1)$ whose image is contained in $p(\I)$.
 \end{theorem}
 
@@ -101,18 +101,18 @@ We claim that $h$ and $q$ have the exact same fibres. If $s < t$ and $q(s) = q(t
 \end{proof}
 
 \begin{corollary}
-\thmlabel{hausdorff-locally-path-connected-implies-locally-arc-connected}
+\thmlabel{hausdorff-locally-path-connected-implies-locally-injectively-path-connected}
 Every Hausdorff, locally path-connected space is locally arc-connected.
 \end{corollary}
 
 \begin{proof}
-Given $x \in X$ and an open neighbourhood $U$ of $x$, let $C$ be the path component of $x$ in $U$. Local path connectedness makes $C$ open in $X$ and path-connected. As a subspace of the Hausdorff space $X$, $C$ is Hausdorff and hence arc-connected by Theorem~\ref{thm:hausdorff-path-connected-implies-arc-connected}. Thus every point has a neighbourhood base of open arc-connected sets.
+Given $x \in X$ and an open neighbourhood $U$ of $x$, let $C$ be the path component of $x$ in $U$. Local path connectedness makes $C$ open in $X$ and path-connected. As a subspace of the Hausdorff space $X$, $C$ is Hausdorff and hence arc-connected by Theorem~\ref{thm:hausdorff-path-connected-implies-injectively-path-connected}. Thus every point has a neighbourhood base of open arc-connected sets.
 \end{proof}
 
-The Hausdorff hypothesis in Theorem~\ref{thm:hausdorff-path-connected-implies-arc-connected} can be traded for non-$\Tzero$ regularity or normality provided the space is already locally arc-connected.
+The Hausdorff hypothesis in Theorem~\ref{thm:hausdorff-path-connected-implies-injectively-path-connected} can be traded for non-$\Tzero$ regularity or normality provided the space is already locally arc-connected.
 
 \begin{theorem}
-\thmlabel{regular-path-connected-locally-arc-connected-implies-arc-connected}
+\thmlabel{regular-path-connected-locally-injectively-path-connected-implies-injectively-path-connected}
 Every regular ($\Tthree$), path-connected, locally arc-connected space is arc-connected.
 \end{theorem}
 
@@ -121,11 +121,11 @@ Let $x, y \in X$ be distinct, and let $\pi : X \to Q$ be the Kolmogorov quotient
 
 If $\pi(x) = \pi(y)$, pick an open arc-connected neighbourhood $V$ of $x$. Because $x$ and $y$ lie in the same open sets, $y \in V$, so there is an injective continuous path $\I \to V \subseteq X$ from $x$ to $y$.
 
-If $\pi(x) \ne \pi(y)$, observe that $Q$ is $\Tzero$ and regular (because open and closed sets correspond bijectively under $\pi^{-1}$), hence Hausdorff by Propositions~\ref{prop:r0-t0-bridges} and~\ref{prop:elem-sep-hierarchy}. Since $X$ is path-connected and $\pi$ is continuous and surjective, $Q$ is path-connected, and therefore arc-connected by Theorem~\ref{thm:hausdorff-path-connected-implies-arc-connected}. Pick an injective continuous path $\bar{\gamma} : \I \to Q$ from $\pi(x)$ to $\pi(y)$. Define $\gamma : \I \to X$ by $\gamma(0) = x$, $\gamma(1) = y$, and for each $t \in (0, 1)$ pick any $\gamma(t) \in \pi^{-1}(\{\bar{\gamma}(t)\})$. Then $\pi \circ \gamma = \bar{\gamma}$. Because $X$ carries the initial topology induced by $\pi$ and $\bar{\gamma}$ is continuous, $\gamma$ is continuous; because $\bar{\gamma} = \pi \circ \gamma$ is injective, $\gamma$ is injective.
+If $\pi(x) \ne \pi(y)$, observe that $Q$ is $\Tzero$ and regular (because open and closed sets correspond bijectively under $\pi^{-1}$), hence Hausdorff by Propositions~\ref{prop:r0-t0-bridges} and~\ref{prop:elem-sep-hierarchy}. Since $X$ is path-connected and $\pi$ is continuous and surjective, $Q$ is path-connected, and therefore arc-connected by Theorem~\ref{thm:hausdorff-path-connected-implies-injectively-path-connected}. Pick an injective continuous path $\bar{\gamma} : \I \to Q$ from $\pi(x)$ to $\pi(y)$. Define $\gamma : \I \to X$ by $\gamma(0) = x$, $\gamma(1) = y$, and for each $t \in (0, 1)$ pick any $\gamma(t) \in \pi^{-1}(\{\bar{\gamma}(t)\})$. Then $\pi \circ \gamma = \bar{\gamma}$. Because $X$ carries the initial topology induced by $\pi$ and $\bar{\gamma}$ is continuous, $\gamma$ is continuous; because $\bar{\gamma} = \pi \circ \gamma$ is injective, $\gamma$ is injective.
 \end{proof}
 
 \begin{theorem}
-\thmlabel{normal-connected-locally-arc-connected-implies-arc-connected}
+\thmlabel{normal-connected-locally-injectively-path-connected-implies-injectively-path-connected}
 Every normal ($\Tfour$), connected, locally arc-connected space is arc-connected.
 \end{theorem}
 
@@ -159,7 +159,7 @@ If $S_0 = \emptyset$, put $T_1 = \{t \in \I : \cl{\{\alpha(t)\}} \cap \cl{\{w'\}
 Finally, if $X = \emptyset$ there is nothing to show; otherwise fix $x \in X$ and put $C = \{z \in X : x \sim z\}$. By local arc connectedness and transitivity of $\sim$, both $C$ and $X \setminus C$ are open in $X$. Since $x \in C$ and $X$ is connected, $C = X$, so $X$ is arc-connected.
 \end{proof}
 
-We close this section with the classical Mazurkiewicz--Moore theorem: complete metrizability promotes local connectedness to local path connectedness (and hence, by Corollary~\ref{thm:hausdorff-locally-path-connected-implies-locally-arc-connected}, to local arc connectedness). Following Fremlin~\cite{fremlin-1992-finite-length}, we prove it via the Kuratowski isometric embedding into the Banach space $C_b(X)$ of bounded continuous real-valued functions on $X$.
+We close this section with the classical Mazurkiewicz--Moore theorem: complete metrizability promotes local connectedness to local path connectedness (and hence, by Corollary~\ref{thm:hausdorff-locally-path-connected-implies-locally-injectively-path-connected}, to local arc connectedness). Following Fremlin~\cite{fremlin-1992-finite-length}, we prove it via the Kuratowski isometric embedding into the Banach space $C_b(X)$ of bounded continuous real-valued functions on $X$.
 
 \begin{theorem}[Mazurkiewicz--Moore Local Path Theorem \cite{mazurkiewicz-1920,moore-1920,fremlin-1992-finite-length}]
 \thmlabel{completely-metrizable-locally-connected-implies-locally-path-connected}
@@ -408,9 +408,9 @@ Because a scattered space contains no nonempty dense-in-itself subset, scattered
 \label{prop:arcs-scattered}
 For every topological space $X$:
 \begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
-  \item\thmlabel{arc-connected-scattered-implies-subsingleton}
+  \item\thmlabel{injectively-path-connected-scattered-implies-subsingleton}
     If $X$ is arc-connected and scattered, then $\card{X} \le 1$.
-  \item\thmlabel{locally-arc-connected-scattered-implies-discrete}
+  \item\thmlabel{locally-injectively-path-connected-scattered-implies-discrete}
     If $X$ is locally arc-connected and scattered, then $X$ is discrete.
 \end{enumerate}
 \end{proposition}
@@ -579,9 +579,9 @@ Four immediate obstructions follow from Lemma~\ref{lem:disjoint-conn-biconn}.
 \label{prop:biconn-immediate}
 For every topological space $X$:
 \begin{enumerate}[label=(\roman*), ref=\thetheorem(\roman*)]
-  \item\thmlabel{biconnected-arc-connected-implies-subsingleton}
+  \item\thmlabel{biconnected-injectively-path-connected-implies-subsingleton}
     If $X$ is biconnected and arc-connected, then $\card{X} \le 1$.
-  \item\thmlabel{biconnected-locally-arc-connected-implies-discrete}
+  \item\thmlabel{biconnected-locally-injectively-path-connected-implies-discrete}
     If $X$ is biconnected and locally arc-connected, then $X$ is discrete (hence $\card{X} \le 1$).
   \item\thmlabel{biconnected-scattered-implies-strongly-connected}
     If $X$ is biconnected and scattered, then $X$ is strongly connected.

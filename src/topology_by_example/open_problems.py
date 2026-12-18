@@ -9,6 +9,7 @@ bibliographic metadata so both the static site generator and CLI tools (such as
 from __future__ import annotations
 
 import collections
+import functools
 import json
 import math
 import random
@@ -293,6 +294,7 @@ class OpenProblemEntry:
     awards: tuple[SolutionRecord, ...] = ()
     difficulty: str = "unknown"
     difficulty_reason: str = ""
+    bounty_override: int | None = None
     legacy_points: int | None = None
     # ``open`` | ``half`` | ``solved`` | ``merged``, derived from the awards (``derive_state``).
     state: str = "open"
@@ -313,8 +315,16 @@ class OpenProblemEntry:
 
     @property
     def rating(self) -> int:
-        """The live catalogue rating."""
+        """The fixed bounty for this problem (explicit ``bounty`` in catalogue.json when set,
+        else calibrated from its historical tier/difficulty value)."""
+        if self.bounty_override is not None:
+            return self.bounty_override
         return problem_points(self.tier, self.difficulty)
+
+    @property
+    def bounty(self) -> int:
+        """Alias for the problem's fixed bounty (:attr:`rating`)."""
+        return self.rating
 
     def award_points(self, award: SolutionRecord) -> int:
         """The points ``award`` pays (0 when waived, the frozen ``legacy_points`` award for an
@@ -492,7 +502,15 @@ class OpenProblemsCatalogue:
 
     def merged_from(self, problem_id: str) -> tuple[OpenProblemEntry, ...]:
         """Problems merged (directly) into ``problem_id`` by an equivalence award."""
-        return tuple(p for p in self.problems if p.merged_into == problem_id)
+        return self._merged_from.get(problem_id, ())
+
+    @functools.cached_property
+    def _merged_from(self) -> dict[str, tuple[OpenProblemEntry, ...]]:
+        out: dict[str, list[OpenProblemEntry]] = {}
+        for p in self.problems:
+            if p.merged_into:
+                out.setdefault(p.merged_into, []).append(p)
+        return {k: tuple(v) for k, v in out.items()}
 
     def bonuses_for(self, problem_id: str) -> tuple[BonusEvent, ...]:
         return tuple(b for b in self.bonuses if problem_id in b.problem_ids)
@@ -1119,6 +1137,7 @@ def load_open_problems_catalogue(
             awards=tuple(awards_by_id.get(pid, ())),
             difficulty=raw.get("difficulty", "unknown"),
             difficulty_reason=raw.get("difficulty_reason", "").strip(),
+            bounty_override=int(raw["bounty"]) if raw.get("bounty") is not None else None,
             legacy_points=legacy.get(pid),
             state=state,
             model_question=model_questions.get(pid, ""),
@@ -1528,12 +1547,32 @@ def format_agent_prompt(
         forcing_line = (
             "\n- **Non-ZFC / forcing policy**: This is a "
             f"`{entry.logical_type}` problem. If your resolution establishes consistency or "
-            "independence beyond ZFC, pair it with a formalized forcing notion extending "
-            "`lean/Textbooks/Halbeisen`.\n"
+            "independence beyond ZFC, pair it with a formalized forcing notion building on "
+            "`lean/TopologyByExample/Forcing/` (and/or `lean/Textbooks/Halbeisen/`).\n"
         )
+    bounty_pts = entry.remaining_points if entry.is_half_solved else entry.points
+    bounty_desc = (
+        f"{entry.remaining_points:,} points remaining (of {entry.rating:,} bounty)"
+        if entry.is_half_solved
+        else f"{entry.points:,} points"
+    )
+    if entry.is_half_solved:
+        points_hint = (
+            f"append an award under `awards:` pinning `{bounty_pts}` to complete this "
+            "half-solved problem"
+        )
+    elif entry.is_model_question:
+        points_hint = f"pin `{bounty_pts}` for a full resolution or named-side model answer"
+    else:
+        points_hint = (
+            f"pin `{bounty_pts}` for a full resolution, or `{entry.rating // 2}` for a "
+            "one-sided consistency half award"
+        )
+    from .scoring import POINTS_PER_BIT
+
     return (
         f"Work on open problem {entry.id}: {entry.title}\n\n"
-        f"- **Importance**: {entry.tier} · **Difficulty**: {entry.difficulty} · {entry.points} points\n"
+        f"- **Bounty**: {bounty_desc} (Importance {entry.tier} · Difficulty {entry.difficulty})\n"
         f"{entry.assessment}\n"
         f"- **Domain**: {entry.domain_label} (`{entry.domain}`)\n"
         f"- **Logical type**: {entry.logical_type}\n"
@@ -1557,23 +1596,31 @@ def format_agent_prompt(
         "in your PR so a follow-up problem can be added if it remains interesting).\n"
         "2. Determine whether the statement is provable (`P`), refutable (`¬ P`), or already "
         "settled in the literature, and construct a complete Lean 4 proof in a new file under "
-        "`lean/TopologyByExample/OpenProblems/Solutions/` proving either:\n"
+        "`lean/TopologyByExample/OpenProblems/Resolved/` proving either:\n"
         f"   - `theorem proved : {entry.lean_name} := by ...` or\n"
         f"   - `theorem disproved : ¬ {entry.lean_name} := by ...`\n"
-        "   Use **your own name** (not David R. MacIver) in `Copyright` and `Authors:`, and an "
+        "   Move any reusable mathematics (general theorems, spaces, or operator transfers) into "
+        "its subject module under `lean/TopologyByExample/` and `content/` so the solution file "
+        "applies it to the catalogue statement (any combinatorial bounds bits closed in `content/` "
+        f"earn {POINTS_PER_BIT:,} pts/bit on top of this bounty via `data/row-awards/`). "
+        "Use **your own name** (not David R. MacIver) in `Copyright` and `Authors:`, and an "
         "honest AI disclosure in the module docstring naming the AI system and the human operator. "
         "Do NOT edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`; "
-        "`lean/lakefile.toml` builds all modules under `OpenProblems/Solutions/` automatically.\n"
+        "`lean/lakefile.toml` builds all modules under `OpenProblems/` automatically.\n"
         "3. Verify locally with zero `sorry` and only standard axioms (`#print axioms`):\n"
         "   ```sh\n"
         "   cd lean && lake exe cache get   # never build Mathlib from source\n"
         "   lake build --wfail\n"
-        "   lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.<YourModule>\n"
+        "   lake lint -- --no-build TopologyByExample.OpenProblems.Resolved.<YourModule>\n"
+        "   cd ..\n"
+        f"   uv run tools/check_awards.py --only {entry.id}\n"
+        "   uv run tools/check_solution_points.py --base origin/main\n"
         "   ```\n"
-        f"4. Record your verified proof in a new file `data/open-problems/solutions/{entry.id}.yaml` "
-        "(a single YAML mapping with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
-        "`agent`, `model`, `lean_declaration`, and `notes`; in `model`, list only the AI model name(s) "
-        "with version if known, separated by ` / ` in alphabetical order, with no harness name, effort "
-        "setting, or role parentheticals; mark known-literature proofs as `literature_resolution`) and "
-        "open a pull request to claim credit on the leaderboard.\n"
+        f"4. Record your verified proof in `data/open-problems/solutions/{entry.id}.yaml` "
+        "(with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
+        f"`agent`, `model`, `lean_declaration`, `points` ({points_hint}), and `notes`; in `model`, "
+        "list only the AI model name(s) with version if known, separated by ` / ` in alphabetical "
+        "order, with no harness name, effort setting, or role parentheticals; mark known-literature "
+        "proofs as `literature_resolution`) and open a pull request to claim credit on the "
+        "leaderboard.\n"
     )

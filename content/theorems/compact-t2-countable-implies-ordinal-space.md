@@ -1,15 +1,38 @@
 ---
-name: Countable compact Hausdorff spaces are ordinal spaces
+name: 'Well orders on countable compact Hausdorff spaces'
 kind: implication
 hypotheses: [compact, t2, countable]
 conclusion: ordinal-space
 status: lean
-lean: TopologyByExample.CountableCompactHausdorff.ordinalTopologySpace_of_compact_t2_countable
+lean: TopologyByExample.OrdinalTopologySpace.countableCompact
+cross_ids:
+  pi-base: [T000758]
 ---
 ## Statement
 
-Every [countable](../properties/countable.md) [compact](../properties/compact.md) [Hausdorff](../properties/t2.md) space is an [ordinal space](../properties/ordinal-space.md).
+Every countable compact Hausdorff space is homeomorphic to an ordinal with its order topology.
 
 ## Proof
 
-By the Mazurkiewicz–Sierpiński theorem, every countable compact Hausdorff space $X$ is scattered (otherwise it would have cardinality at least $\mathfrak{c}$), so its transfinite Cantor–Bendixson sequence $X^{(\alpha)}$ terminates at the empty set for some countable ordinal $\alpha$. Proceed by transfinite induction on $\alpha$. Because $X$ is compact, $\alpha$ cannot be a limit ordinal unless $X^{(\beta)} = \emptyset$ for some $\beta < \alpha$. For a successor $\alpha = \gamma + 1$, the top derived set $X^{(\gamma)}$ is closed and discrete, hence finite, of size $n$. Inducting on $n$: if $n > 1$, zero-dimensionality of $X$ splits $X$ into two disjoint nonempty clopen pieces each having strictly fewer points in $X^{(\gamma)}$, and the lexicographic sum of compatible well-orders on the two compact pieces induces the sum topology. If $X^{(\gamma)} = \{p\}$, first countability and zero-dimensionality yield a decreasing clopen neighbourhood basis $V_0 = X \supseteq V_1 \supseteq \cdots$ at $p$; each clopen shell $V_k \setminus V_{k+1}$ misses $X^{(\gamma)}$ and is therefore an ordinal space by the outer induction hypothesis, and ordering the shells lexicographically over $\mathbb{N}$ with $p$ at the top yields a compatible well-order topology on $X$. $\blacksquare$
+The space is scattered and has a clopen base. Call a point good
+if it has a clopen neighbourhood admitting a compatible well order.
+
+Suppose $K$ is a nonempty clopen set and all its points except possibly
+$p$ are good. Cover $K\setminus\{p\}$ by countably many clopen sets
+missing $p$, each lying in a good neighbourhood. Subtract from each
+set the union of its predecessors, giving disjoint clopen pieces.
+Order the pieces in sequence, using inside each the restriction of the
+well order on its good neighbourhood. Put $p$ last.
+
+This is a well order whose strict rays are open in $K$. At a point in
+a piece use the rays in that piece, which are open by restriction.
+An upper ray containing $p$ contains the complement of a finite union
+of pieces. Thus the order topology is coarser, and compactness of $K$
+and Hausdorffness of the order topology give equality.
+
+If any points were not good, scatteredness would give one isolated
+among them. A clopen neighbourhood of this point containing no other
+such point admits a compatible well order by the preceding argument,
+a contradiction. Apply the argument once more to the whole space,
+choosing any point as the last. The empty space already has a well order.
+$\blacksquare$

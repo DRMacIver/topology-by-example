@@ -28,13 +28,8 @@ properties:
 - finite
 order: 12
 sparse:
-  certificate: certificates/homeomorphism-groups/manifest.json
+  witnesses: certificates/homeomorphism-groups/witnesses.json
   allow_unresolved: true
-lean:
-  module: TopologyByExample.Slices.HomeomorphismGroups.StudyClassification
-  correctness: TopologyByExample.Slices.HomeomorphismGroups.Classification.classify_correct
-  coverage: TopologyByExample.Slices.HomeomorphismGroups.Classification.topology_cover
-  bounds: TopologyByExample.Slices.HomeomorphismGroups.Classification.bounds
 ---
 This work-in-progress collection investigates twenty-three properties centred on
 the autohomeomorphism group $\operatorname{Homeo}(X)$ of a [$T_0$](../properties/t0.md)

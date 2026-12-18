@@ -5,17 +5,12 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
-public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PSpaces
+import TopologyByExample.Spaces.StoneCechNaturals
+import TopologyByExample.Theorems.DomainTheoryCore
+import TopologyByExample.Theorems.SparseTwin015
 
 /-!
 # Rigid Alexandrov spaces assembled from initial segments

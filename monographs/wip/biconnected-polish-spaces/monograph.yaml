@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Biconnected Polish Spaces
 subtitle: A Work-in-Progress Partial Classification of Twelve Structural, Dimensional, and Symmetry Properties of Nondegenerate Biconnected Polish Spaces
-version: "0.1.0"
-date: "2026-12-13"
+version: "0.1.1"
+date: "2026-12-17"
 slice: biconnected-polish-spaces
 summary: >-
   An unnumbered work-in-progress monograph investigating twelve structural,

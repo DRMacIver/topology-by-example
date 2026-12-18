@@ -59,7 +59,7 @@ def test_simultaneous_bounds():
 
 def test_corrupt_exports(tmp_path):
     src = (ROOT / EXPORT).read_text()
-    dest = tmp_path / "CardinalRanks.lean"
+    dest = tmp_path / "cardinal-ranks.tsv"
     for bad in [src.replace("01222102", "0122210", 1), src.replace("chCandidates", "unknown"),
                 src.replace("01222102", "99999999", 1), src + src]:
         dest.write_text(bad)

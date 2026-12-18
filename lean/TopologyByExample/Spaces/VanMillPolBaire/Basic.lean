@@ -158,9 +158,10 @@ theorem Unbounded.exists_gt_list {S : Set OmegaOne} (hS : Unbounded S) (s : List
 
 open FirstCountableCorsonNonEberlein in
 /-- A stationary subset of `OmegaOne` is unbounded. -/
-theorem unbounded_of_isStationary {S : Set OmegaOne} (hS : IsStationary S) : Unbounded S := by
+theorem unbounded_of_isStationary {S : Set OmegaOne}
+    (hS : FirstCountableCorsonNonEberlein.IsStationary S) : Unbounded S := by
   intro M
-  have hC : IsClub (Ioi M) := by
+  have hC : FirstCountableCorsonNonEberlein.IsClub (Ioi M) := by
     refine ⟨?_, fun ⟨N, hN⟩ ↦ ?_⟩
     · have heq : Ioi M = (Iic M)ᶜ := by ext x; simp
       rw [heq]

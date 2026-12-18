@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.GroupTheory.GroupAction.Ring
 public import TopologyByExample.Theorems.CWHopfBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Augmented graded chains in a homogeneous basis

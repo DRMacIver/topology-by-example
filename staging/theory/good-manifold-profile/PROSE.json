@@ -5,9 +5,9 @@
   "origin_boundary": "O always carries the subspace topology induced from X. No equality or homeomorphism with the separately fixed Good ordinal example is claimed.",
   "files": [
     {
-      "path": "staging/theory/good-manifold-profile/prose/arc-connected.md",
+      "path": "staging/theory/good-manifold-profile/prose/injectively-path-connected.md",
       "sha256": "8ce7d089434a1e127b1ae8d1539e3ddfdefc6544e72cb694cb03a0860e3e6796",
-      "eventual_target": "content/spaces/good-dowker-manifold/arc-connected.md",
+      "eventual_target": "content/spaces/good-dowker-manifold/injectively-path-connected.md",
       "declarations": [
         "TopologyByExample.GoodManifold.StageData.local_properties"
       ]
@@ -35,9 +35,9 @@
       ]
     },
     {
-      "path": "staging/theory/good-manifold-profile/prose/locally-arc-connected.md",
+      "path": "staging/theory/good-manifold-profile/prose/locally-injectively-path-connected.md",
       "sha256": "8f10730a698c6340d5351a82f4dc607029c93f09301163182cead0d3cfedaa50",
-      "eventual_target": "content/spaces/good-dowker-manifold/locally-arc-connected.md",
+      "eventual_target": "content/spaces/good-dowker-manifold/locally-injectively-path-connected.md",
       "declarations": [
         "TopologyByExample.GoodManifold.StageData.local_properties"
       ]

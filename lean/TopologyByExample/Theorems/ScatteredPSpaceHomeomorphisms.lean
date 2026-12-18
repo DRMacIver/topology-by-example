@@ -5,9 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.CompactOpenPermutations
+public import TopologyByExample.Theorems.PSpaces
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The compact-open topology on homeomorphisms of scattered T₁ P-spaces

@@ -6,7 +6,7 @@ construction:
   args: [four-real-lines, metric-fan]
 lean:
   type: "((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ)) ⊕ TopologyByExample.MetricFan"
-  module: TopologyByExample.Spaces.RealRaySums
+  module: TopologyByExample.Spaces.ClosureComplementComplement
 forms:
   subject: "the disjoint union of four real lines and the metric fan"
 ---

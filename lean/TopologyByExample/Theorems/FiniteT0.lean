@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.AlexandrovSpaces
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
+public import TopologyByExample.Theorems.SparseTwin015
+import TopologyByExample.Theorems.HomeomorphismGroupCore
+import TopologyByExample.Theorems.Indiscrete
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite T₀ spaces and their specialization orders

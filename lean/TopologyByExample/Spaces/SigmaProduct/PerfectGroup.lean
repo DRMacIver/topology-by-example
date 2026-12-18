@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.SigmaProduct.Basic
+public import TopologyByExample.Spaces.SparseTwin017
 public import TopologyByExample.Theorems.CompactnessVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Dense pseudocompact subgroups of the Σ-product of a finite perfect group

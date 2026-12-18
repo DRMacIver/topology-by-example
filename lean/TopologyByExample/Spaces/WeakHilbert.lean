@@ -5,14 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Normed.Module.WeakDual
-public import Mathlib.Analysis.LocallyConvex.WeakSpace
-public import TopologyByExample.Theorems.ConvexLocalArcs
-public import TopologyByExample.Theorems.RealCardinalities
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SparseTwin014
 
 /-!
 # The real separable Hilbert space in its weak topology
@@ -130,17 +132,18 @@ theorem separableSpace : SeparableSpace Space := by
     (WeakSpace.continuous_toWeakSpace (𝕜 := ℝ) (E := H))
 
 /-- Straight segments give arcs between distinct points. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space := arcConnectedSpace_of_real_vector_space
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space
+    := injectivelyPathConnectedSpace_of_real_vector_space
 
-/-- Open convex neighbourhoods form a basis and are arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+/-- Open convex neighbourhoods form a basis and are injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let _ : LocallyConvexSpace ℝ Space :=
     inferInstanceAs (LocallyConvexSpace ℝ (WeakBilin (topDualPairing ℝ H).flip))
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨s, ⟨hs, hc⟩, hsub⟩ := (LocallyConvexSpace.convex_basis (𝕜 := ℝ) x).mem_iff.mp
     (hU.mem_nhds hx)
   exact ⟨interior s, isOpen_interior, mem_interior_iff_mem_nhds.mpr hs,
-    interior_subset.trans hsub, arcConnectedSpace_of_convex hc.interior⟩
+    interior_subset.trans hsub, injectivelyPathConnectedSpace_of_convex hc.interior⟩
 
 /-- The map recording all coordinates of a square-summable sequence. -/
 noncomputable def coordinates (x : Space) : ℕ → ℝ := (toWeakSpace ℝ H).symm x
@@ -328,7 +331,7 @@ theorem not_linearlyOrderable : ¬ ∃ o : LinearOrder Space, letI := o; OrderTo
   let _ := o
   let _ := ho
   let _ := separableSpace
-  let _ := arcConnectedSpace
+  let _ := injectivelyPathConnectedSpace
   let _ : DenselyOrdered Space := denselyOrdered_of_preconnectedSpace
   let _ := SecondCountableTopology.of_separableSpace_orderTopology Space
   exact not_sequentialSpace inferInstance

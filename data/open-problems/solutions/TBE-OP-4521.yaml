@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4521
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_4521"
+forcing_declaration: "TopologyByExample.Forcing.model6MAAndNSVConsistentWithZFC"
+notes: "Surfaced automatically by the Topological Space Query Engine; consistent under martins-axiom-aleph-one, nsv-tower (witnessed by `nsv-gamma-n-compact`)."
+points: 10

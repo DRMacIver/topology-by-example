@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The punctured dispersion tree has no countable clopen algebra pi-base

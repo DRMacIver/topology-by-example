@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Compactness.LocallyCompact
 
 /-!
 # A compact coherent first-countable T₁ space which is not locally compact

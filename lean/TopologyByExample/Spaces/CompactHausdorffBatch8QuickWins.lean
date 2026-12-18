@@ -5,23 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
-public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.Helly
-public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Spaces.RadialPlane
+public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.UniformConeCompact
-public import TopologyByExample.Theorems.UniformConeProduct
-public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!
 # Batch 8 Worker 8A: Quotient transfers, Helly quotient, cones, and Fedorchuk cone variants
@@ -800,7 +789,7 @@ theorem preconnectedSpace : PreconnectedSpace Space := by
       joined := fun x y ↦ by
         by_cases hxy : x = y
         · exact hxy ▸ Joined.refl x
-        · obtain ⟨p, _⟩ := Helly.arcConnectedSpace.exists_injective_path x y hxy
+        · obtain ⟨p, _⟩ := Helly.injectivelyPathConnectedSpace.exists_injective_path x y hxy
           exact ⟨p⟩ }
   have : PreconnectedSpace Helly.Space := inferInstance
   exact CompactHausdorff.ClosedQuotient.preconnectedSpace nonempty_doubleArrow
@@ -1157,7 +1146,8 @@ theorem preconnectedSpace : PreconnectedSpace Space := by
       joined := fun x y ↦ by
         by_cases hxy : x = y
         · exact hxy ▸ Joined.refl x
-        · obtain ⟨p, _⟩ := UniformCone.arcConnectedSpace_any.exists_injective_path x y hxy
+        · obtain ⟨p, _⟩ := UniformCone.injectivelyPathConnectedSpace_any.exists_injective_path x y
+            hxy
           exact ⟨p⟩ }
   exact inferInstanceAs (PreconnectedSpace (UniformCone OnePointTodorcevicStrongS))
 

@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.UniformCone
 import TopologyByExample.Operators.Product
-import TopologyByExample.Operators.Sum
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Topology.Homotopy.Contractible
+public import TopologyByExample.Theorems.PolishSpacesCore
 
 /-!
 # Operator transfer theorems for Polish-space properties
@@ -144,7 +140,7 @@ private theorem realIntervalMap_mem_Ioo (a t : ℝ) :
     rw [div_lt_div_iff₀ hpos (by norm_num : (0 : ℝ) < 2)]
     have := le_abs_self t
     linarith
-  exact ⟨by dsimp [realIntervalMap]; linarith, by dsimp [realIntervalMap]; linarith⟩
+  exact ⟨by dsimp only [realIntervalMap]; linarith, by dsimp only [realIntervalMap]; linarith⟩
 
 private theorem isEmbedding_realIntervalMap (a : ℝ) : IsEmbedding (realIntervalMap a) := by
   let g : ℝ → ℝ := fun y ↦ (2 * (y - a)) / (1 - |2 * (y - a)|)
@@ -154,7 +150,7 @@ private theorem isEmbedding_realIntervalMap (a : ℝ) : IsEmbedding (realInterva
   have hleft : LeftInverse g (realIntervalMap a) := fun t ↦ by
     have hpos : 0 < 1 + |t| := by positivity
     have hdiff : 2 * (realIntervalMap a t - a) = t / (1 + |t|) := by
-      dsimp [realIntervalMap]
+      dsimp only [realIntervalMap]
       field_simp [hpos.ne']
       ring
     dsimp only [g]
@@ -286,20 +282,22 @@ theorem sum_hasIsolatedPoint_iff :
     | inl x =>
       left
       refine ⟨x, ?_⟩
-      have heq : ({x} : Set X) = Sum.inl ⁻¹' ({Sum.inl x} : Set (X ⊕ Y)) := by ext a; simp
+      have heq : ({x} : Set X) = Sum.inl ⁻¹' ({Sum.inl x} : Set (X ⊕ Y)) := by ext a; simp only [
+          mem_singleton_iff, mem_preimage, Sum.inl.injEq]
       rw [heq]
       exact hz.preimage continuous_inl
     | inr y =>
       right
       refine ⟨y, ?_⟩
-      have heq : ({y} : Set Y) = Sum.inr ⁻¹' ({Sum.inr y} : Set (X ⊕ Y)) := by ext b; simp
+      have heq : ({y} : Set Y) = Sum.inr ⁻¹' ({Sum.inr y} : Set (X ⊕ Y)) := by ext b; simp only [
+          mem_singleton_iff, mem_preimage, Sum.inr.injEq]
       rw [heq]
       exact hz.preimage continuous_inr
   · rintro (⟨x, hx⟩ | ⟨y, hy⟩)
     · refine ⟨Sum.inl x, ?_⟩
-      simpa [image_singleton] using IsOpenEmbedding.inl.isOpenMap {x} hx
+      simpa only [image_singleton] using IsOpenEmbedding.inl.isOpenMap { x } hx
     · refine ⟨Sum.inr y, ?_⟩
-      simpa [image_singleton] using IsOpenEmbedding.inr.isOpenMap {y} hy
+      simpa only [image_singleton] using IsOpenEmbedding.inr.isOpenMap { y } hy
 
 /-- If `X` is not rigid, then `X ⊕ Y` is not rigid. -/
 theorem sum_not_rigid_of_left (h : ¬RigidSpace X) : ¬RigidSpace (X ⊕ Y) := by
@@ -348,14 +346,14 @@ theorem sum_embeddableInRealLine_iff :
         | inr y₂ =>
           have h1 := (hr₁ x₁).2
           have h2 := (hr₂ y₂).1
-          dsimp [h] at hz
+          dsimp only [Sum.elim_inl, Sum.elim_inr, h] at hz
           linarith
       | inr y₁ =>
         cases z₂ with
         | inl x₂ =>
           have h1 := (hr₁ x₂).2
           have h2 := (hr₂ y₁).1
-          dsimp [h] at hz
+          dsimp only [Sum.elim_inr, Sum.elim_inl, h] at hz
           linarith
         | inr y₂ => exact congrArg Sum.inr (he₂.injective hz)
     refine ⟨h, (isEmbedding_iff _).2 ⟨⟨TopologicalSpace.ext_iff.2 fun U ↦ ?_⟩, hinj⟩⟩
@@ -372,12 +370,14 @@ theorem sum_embeddableInRealLine_iff :
         have hnot : e₁ x ∉ Ioo (2 : ℝ) 3 := fun h2 ↦ by linarith [(hr₁ x).2, h2.1]
         have hmem : e₁ x ∈ V₁ ↔ Sum.inl x ∈ U := by
           simpa only [mem_preimage] using Set.ext_iff.1 hV₁eq x
-        simp [h, hr₁ x, hnot, hmem]
+        simp only [preimage_union, preimage_inter, mem_union, mem_inter_iff, mem_preimage,
+            Sum.elim_inl, hmem, hr₁ x, and_true, hnot, and_false, or_false, h]
       | inr y =>
         have hnot : e₂ y ∉ Ioo (0 : ℝ) 1 := fun h1 ↦ by linarith [(hr₂ y).1, h1.2]
         have hmem : e₂ y ∈ V₂ ↔ Sum.inr y ∈ U := by
           simpa only [mem_preimage] using Set.ext_iff.1 hV₂eq y
-        simp [h, hr₂ y, hnot, hmem]
+        simp only [preimage_union, preimage_inter, mem_union, mem_inter_iff, mem_preimage,
+            Sum.elim_inr, hnot, and_false, hmem, hr₂ y, and_true, false_or, h]
     · rintro ⟨V, hVo, rfl⟩
       exact hVo.preimage (he₁.continuous.sumElim he₂.continuous)
 
@@ -390,7 +390,7 @@ theorem sum_coveringDimLe_iff (n : ℕ) :
     · rcases Nat.eq_zero_or_pos m with rfl | hm
       · have hXe : IsEmpty X := ⟨fun x ↦ by
           have : x ∈ (⋃ i : Fin 0, U i) := hUcov ▸ mem_univ x
-          simp at this⟩
+          simp only [iUnion_of_empty, mem_empty_iff_false] at this⟩
         exact coveringDimLe_of_isEmpty n 0 U hUo hUcov
       · let U' : Fin m → Set (X ⊕ Y) := fun i ↦ Sum.inl '' U i ∪ range Sum.inr
         have hU'o : ∀ i, IsOpen (U' i) := fun i ↦
@@ -415,7 +415,7 @@ theorem sum_coveringDimLe_iff (n : ℕ) :
     · rcases Nat.eq_zero_or_pos m with rfl | hm
       · have hYe : IsEmpty Y := ⟨fun y ↦ by
           have : y ∈ (⋃ i : Fin 0, U i) := hUcov ▸ mem_univ y
-          simp at this⟩
+          simp only [iUnion_of_empty, mem_empty_iff_false] at this⟩
         exact coveringDimLe_of_isEmpty n 0 U hUo hUcov
       · let U' : Fin m → Set (X ⊕ Y) := fun i ↦ range Sum.inl ∪ Sum.inr '' U i
         have hU'o : ∀ i, IsOpen (U' i) := fun i ↦
@@ -461,12 +461,14 @@ theorem sum_coveringDimLe_iff (n : ℕ) :
       cases z with
       | inl x =>
         have heq : {i : Fin m | Sum.inl x ∈ V i} = {i : Fin m | x ∈ V₁ i} := by
-          ext i; simp [V]
+          ext i; simp only [mem_union, mem_image, Sum.inl.injEq, exists_eq_right, reduceCtorEq,
+              and_false, exists_false, or_false, mem_ofPred_eq, V]
         rw [heq]
         exact hV₁ord x
       | inr y =>
         have heq : {i : Fin m | Sum.inr y ∈ V i} = {i : Fin m | y ∈ V₂ i} := by
-          ext i; simp [V]
+          ext i; simp only [mem_union, mem_image, reduceCtorEq, and_false, exists_false,
+              Sum.inr.injEq, exists_eq_right, false_or, mem_ofPred_eq, V]
         rw [heq]
         exact hV₂ord y
 
@@ -509,14 +511,15 @@ theorem sum_countableDimensional_iff :
         refine ⟨2 * k, ?_⟩
         have hmod : (2 * k) % 2 = 0 := by omega
         have hdiv : (2 * k) / 2 = k := by omega
-        simp [hmod, hdiv, hk]
+        simp only [hmod, ↓reduceIte, hdiv, mem_image, Sum.inl.injEq, exists_eq_right, hk]
       | inr y =>
         obtain ⟨k, hk⟩ := mem_iUnion.1 (hBcov ▸ mem_univ y)
         refine ⟨2 * k + 1, ?_⟩
         have hdiv : (2 * k + 1) / 2 = k := by omega
-        simp [hdiv, hk]
+        simp only [Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte, hdiv,
+            mem_image, Sum.inr.injEq, exists_eq_right, hk]
     · by_cases heven : n % 2 = 0
-      · have hCeq : C n = Sum.inl '' A (n / 2) := by simp [C, heven]
+      · have hCeq : C n = Sum.inl '' A (n / 2) := by simp only [heven, ↓reduceIte, C]
         have _ : ZeroDimensionalSpace (A (n / 2)) := hAzd (n / 2)
         have hpre : ∀ z : C n, ∃ x ∈ A (n / 2), Sum.inl x = z.val := fun z ↦ by
           have hz : z.val ∈ Sum.inl '' A (n / 2) := hCeq ▸ z.property
@@ -533,7 +536,7 @@ theorem sum_countableDimensional_iff :
                 funext z; exact (hpre z).choose_spec.2
               exact (IsEmbedding.inl.continuous_iff).2 (hcomp.symm ▸ continuous_subtypeVal) }
         exact (Homeomorph.zeroDimensionalSpace_iff e).1 inferInstance
-      · have hCeq : C n = Sum.inr '' B (n / 2) := by simp [C, heven]
+      · have hCeq : C n = Sum.inr '' B (n / 2) := by simp only [heven, ↓reduceIte, C]
         have _ : ZeroDimensionalSpace (B (n / 2)) := hBzd (n / 2)
         have hpre : ∀ z : C n, ∃ y ∈ B (n / 2), Sum.inr y = z.val := fun z ↦ by
           have hz : z.val ∈ Sum.inr '' B (n / 2) := hCeq ▸ z.property
@@ -624,11 +627,15 @@ theorem sum_weaklyInfiniteDimensional_iff :
         | inl x =>
           have hmem : x ∈ U₁ ∪ V₁ ↔ x ∉ L₁ n := by
             simpa only [mem_compl_iff] using Set.ext_iff.1 hUVL₁ x
-          simpa [mem_union, mem_compl_iff] using hmem
+          simpa only [mem_union, mem_image, Sum.inl.injEq, exists_eq_right, reduceCtorEq,
+              and_false, exists_false, or_false, compl_sup, mem_inter_iff, mem_compl_iff,
+              not_false_eq_true, and_true] using hmem
         | inr y =>
           have hmem : y ∈ U₂ ∪ V₂ ↔ y ∉ L₂ n := by
             simpa only [mem_compl_iff] using Set.ext_iff.1 hUVL₂ y
-          simpa [mem_union, mem_compl_iff] using hmem
+          simpa only [mem_union, mem_image, reduceCtorEq, and_false, exists_false, Sum.inr.injEq,
+              exists_eq_right, false_or, compl_sup, mem_inter_iff, mem_compl_iff,
+              not_false_eq_true, true_and] using hmem
     · ext z
       simp only [mem_iInter, mem_union, mem_image, mem_empty_iff_false, iff_false, not_forall]
       cases z with
@@ -858,15 +865,16 @@ private theorem preserves_inl_of_discrete_noIsolatedPoint [DiscreteTopology X]
     ∃ x' : X, h (Sum.inl x) = Sum.inl x' := by
   have hopen : IsOpen ({h (Sum.inl x)} : Set (X ⊕ Y)) := by
     have hinl : IsOpen ({Sum.inl x} : Set (X ⊕ Y)) := by
-      simpa [image_singleton] using IsOpenEmbedding.inl.isOpenMap {x} (isOpen_discrete _)
-    simpa [image_singleton] using h.isOpenMap _ hinl
+      simpa only [image_singleton] using IsOpenEmbedding.inl.isOpenMap { x } (isOpen_discrete _)
+    simpa only [image_singleton] using h.isOpenMap _ hinl
   cases hx : h (Sum.inl x) with
   | inl x' => exact ⟨x', rfl⟩
   | inr y =>
     exfalso
     rw [hx] at hopen
     have hy : IsOpen ({y} : Set Y) := by
-      have heq : ({y} : Set Y) = Sum.inr ⁻¹' ({Sum.inr y} : Set (X ⊕ Y)) := by ext b; simp
+      have heq : ({y} : Set Y) = Sum.inr ⁻¹' ({Sum.inr y} : Set (X ⊕ Y)) := by ext b; simp only [
+          mem_singleton_iff, mem_preimage, Sum.inr.injEq]
       rw [heq]
       exact hopen.preimage continuous_inr
     exact hY ⟨y, hy⟩
@@ -1185,15 +1193,17 @@ theorem prod_hasIsolatedPoint_iff :
   constructor
   · rintro ⟨⟨x, y⟩, hxy⟩
     refine ⟨⟨x, ?_⟩, ⟨y, ?_⟩⟩
-    · have heq : ({x} : Set X) = (fun a : X ↦ (a, y)) ⁻¹' {(x, y)} := by ext a; simp
+    · have heq : ({x} : Set X) = (fun a : X ↦ (a, y)) ⁻¹' {(x, y)} := by ext a; simp only [
+        mem_singleton_iff, mem_preimage, Prod.mk.injEq, and_true]
       rw [heq]
       exact hxy.preimage (continuous_id.prodMk continuous_const)
-    · have heq : ({y} : Set Y) = (fun b : Y ↦ (x, b)) ⁻¹' {(x, y)} := by ext b; simp
+    · have heq : ({y} : Set Y) = (fun b : Y ↦ (x, b)) ⁻¹' {(x, y)} := by ext b; simp only [
+        mem_singleton_iff, mem_preimage, Prod.mk.injEq, true_and]
       rw [heq]
       exact hxy.preimage (continuous_const.prodMk continuous_id)
   · rintro ⟨⟨x, hx⟩, ⟨y, hy⟩⟩
     refine ⟨(x, y), ?_⟩
-    simpa [singleton_prod_singleton] using hx.prod hy
+    simpa only [singleton_prod_singleton] using hx.prod hy
 
 /-- The product of two homogeneous spaces is homogeneous. -/
 theorem prod_homogeneous [HomogeneousSpace X] [HomogeneousSpace Y] : HomogeneousSpace (X × Y) := by
@@ -1422,7 +1432,7 @@ theorem prod_countableDimensional [CountableDimensionalSpace X] [CountableDimens
     obtain ⟨m, hm⟩ := mem_iUnion.1 (hAcov ▸ mem_univ x)
     obtain ⟨n, hn⟩ := mem_iUnion.1 (hBcov ▸ mem_univ y)
     refine ⟨Nat.pair m n, ?_⟩
-    simpa [Nat.unpair_pair] using ⟨hm, hn⟩
+    simpa only [Nat.unpair_pair, mem_prod] using ⟨hm, hn⟩
   · have _ : ZeroDimensionalSpace (A (Nat.unpair k).1) := hAzd _
     have _ : ZeroDimensionalSpace (B (Nat.unpair k).2) := hBzd _
     exact (Homeomorph.zeroDimensionalSpace_iff
@@ -1574,7 +1584,7 @@ theorem prod_coveringDimLe_of_compact_zeroDimensional_compact [CompactSpace X]
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have hXYe : IsEmpty (X × Y) := ⟨fun p ↦ by
       have : p ∈ ⋃ i : Fin 0, U i := hUcov ▸ mem_univ p
-      simp at this⟩
+      simp only [iUnion_of_empty, mem_empty_iff_false] at this⟩
     exact coveringDimLe_of_isEmpty n 0 U hUo hUcov
   have hrect : ∀ p : X × Y, ∃ (C : Set X) (W : Set Y) (i : Fin m),
       IsClopen C ∧ p.1 ∈ C ∧ IsOpen W ∧ p.2 ∈ W ∧ C ×ˢ W ⊆ U i := by
@@ -1748,7 +1758,7 @@ theorem piNat_nowhereLocallyCompact (h : ¬CompactSpace X) :
   have hsurj : Function.eval i '' K = univ := eq_univ_of_forall fun x ↦
     ⟨Function.update f i x, hIt fun j hj ↦ by
       rw [Function.update_of_ne (ne_of_mem_of_not_mem hj hi)]
-      exact mem_of_mem_nhds (ht j), by simp⟩
+      exact mem_of_mem_nhds (ht j), by simp only [eval, update_self]⟩
   exact h (isCompact_univ_iff.1 (hsurj ▸ hKc.image (continuous_apply i)))
 
 /-- A countable power of a nontrivial space has no isolated points. -/
@@ -1764,7 +1774,7 @@ theorem piNat_not_hasIsolatedPoint [Nontrivial X] : ¬HasIsolatedPoint (ℕ → 
     rw [Function.update_of_ne (ne_of_mem_of_not_mem hj hi)]
     exact mem_of_mem_nhds (ht j)
   have heq : Function.update f i x i = f i := congrFun (mem_singleton_iff.1 hmem) i
-  exact hx (by simpa using heq)
+  exact hx (by simpa only [update_self] using heq)
 
 /-- A countable power of a punctiform space is punctiform. -/
 theorem piNat_punctiform [PunctiformSpace X] : PunctiformSpace (ℕ → X) := by
@@ -1785,8 +1795,8 @@ theorem piNat_not_rigid [Nontrivial X] : ¬RigidSpace (ℕ → X) := by
   have h0 : swap01 f 0 = f 0 := congrFun (congrArg (fun g : (ℕ → X) ≃ₜ (ℕ → X) ↦ g f) heq) 0
   have hswap : swap01 f 0 = b := by
     change f ((Equiv.swap (0 : ℕ) 1).symm 0) = b
-    simp [f]
-  have hf0 : f 0 = a := by simp [f]
+    simp only [Equiv.symm_swap, Equiv.swap_apply_left, one_ne_zero, ↓reduceIte, f]
+  have hf0 : f 0 = a := by simp only [↓reduceIte, f]
   exact hab (hf0.symm.trans (h0.symm.trans hswap))
 
 /-- If `X` lacks the fixed-point property, then `ℕ → X` lacks the fixed-point property. -/
@@ -1818,8 +1828,10 @@ theorem onePoint_hasCountableDispersionSet [HasCountableDispersionSet X] :
   have hcompl : (insert (OnePoint.infty : OnePoint X) ((↑) '' D))ᶜ = (↑) '' Dᶜ := by
     ext z
     cases z with
-    | infty => simp
-    | coe x => simp
+    | infty => simp only [mem_compl_iff, mem_insert_iff, mem_image, OnePoint.coe_ne_infty,
+        and_false, exists_false, or_false, not_true_eq_false]
+    | coe x => simp only [mem_compl_iff, mem_insert_iff, OnePoint.coe_ne_infty, mem_image,
+        OnePoint.some_eq_iff, exists_eq_right, false_or]
   rw [hcompl]
   exact OnePoint.isOpenEmbedding_coe.isEmbedding.isTotallyDisconnected_image.mpr hDt
 
@@ -1878,16 +1890,16 @@ theorem onePoint_embeddableInRealLine_of_discrete_countable [DiscreteTopology X]
       | infty => rfl
       | coe x₂ =>
         have hpos : (0 : ℝ) < 1 / ((e x₂ : ℝ) + 1) := by positivity
-        dsimp [f] at hz
+        dsimp only [f] at hz
         linarith
     | coe x₁ =>
       cases z₂ with
       | infty =>
         have hpos : (0 : ℝ) < 1 / ((e x₁ : ℝ) + 1) := by positivity
-        dsimp [f] at hz
+        dsimp only [f] at hz
         linarith
       | coe x₂ =>
-        dsimp [f] at hz
+        dsimp only [f] at hz
         have h1 : (0 : ℝ) < (e x₁ : ℝ) + 1 := by positivity
         have h2 : (0 : ℝ) < (e x₂ : ℝ) + 1 := by positivity
         have heq : (e x₁ : ℝ) + 1 = (e x₂ : ℝ) + 1 := by
@@ -1916,12 +1928,14 @@ theorem onePoint_embeddableInRealLine_of_discrete_countable [DiscreteTopology X]
         rw [OnePoint.isOpen_iff_of_mem (by simp)]
         refine ⟨isClosed_discrete _, ?_⟩
         have heq : (((↑) : X → OnePoint X) ⁻¹' ((↑) '' K)ᶜ)ᶜ = K := by
-          ext x; simp [OnePoint.coe_injective.eq_iff]
+          ext x; simp only [preimage_compl, compl_compl, mem_preimage, mem_image,
+              OnePoint.coe_injective.eq_iff, exists_eq_right]
         rw [heq]
         exact hKfin.isCompact
       refine Filter.mem_of_superset (hUopen.mem_nhds (by simp)) fun w hw ↦ ?_
       cases w with
-      | infty => simpa [f] using hε
+      | infty => simpa only [one_div, dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, abs_zero,
+          gt_iff_lt, f] using hε
       | coe x =>
         have hxK : x ∉ K := fun hxK ↦ hw ⟨x, hxK, rfl⟩
         have hgt : N < e x := not_le.1 hxK
@@ -1933,7 +1947,7 @@ theorem onePoint_embeddableInRealLine_of_discrete_countable [DiscreteTopology X]
           one_div_le_one_div_of_le (by positivity) hle
         change dist (f x) (f OnePoint.infty) < ε
         rw [Real.dist_eq]
-        dsimp [f]
+        dsimp only [f]
         rw [sub_zero, abs_of_pos (one_div_pos.2 hpos)]
         exact lt_of_le_of_lt hdiv hN
   exact ⟨f, (hf_cont.isClosedEmbedding hf_inj).isEmbedding⟩
@@ -1964,16 +1978,17 @@ theorem uniformCone_contractible : ContractibleSpace (TopologyByExample.UniformC
     | none =>
       change UniformCone.height (UniformCone.apex : UniformCone X) =
         (1 - t.val) * UniformCone.height (UniformCone.apex : UniformCone X)
-      simp [UniformCone.height_apex]
+      simp only [UniformCone.height_apex, mul_zero]
     | some q =>
       change UniformCone.height
           (if ht : t.val < 1 then UniformCone.of (q.1, scaleConeHeight t ht q.2)
            else UniformCone.apex) =
         (1 - t.val) * UniformCone.height (UniformCone.of q)
       by_cases ht : t.val < 1
-      · simp [ht, scaleConeHeight, UniformCone.height_of]
+      · simp only [ht, ↓reduceDIte, scaleConeHeight, UniformCone.height_of]
       · have ht1 : t.val = 1 := le_antisymm t.property.2 (not_lt.1 ht)
-        simp [ht1, UniformCone.height_apex]
+        simp only [ht1, lt_self_iff_false, ↓reduceDIte, UniformCone.height_apex, sub_self,
+            UniformCone.height_of, zero_mul]
   have hcont : Continuous Hfun := by
     rw [continuous_iff_continuousAt]
     rintro ⟨t, z⟩
@@ -2003,13 +2018,13 @@ theorem uniformCone_contractible : ContractibleSpace (TopologyByExample.UniformC
           by_contra hnot
           have heq : Hfun (t, UniformCone.of q) = UniformCone.apex := by
             change (if ht : t.val < 1 then _ else UniformCone.apex) = UniformCone.apex
-            simp [hnot]
+            simp only [hnot, ↓reduceDIte]
           exact UniformCone.of_ne_apex r (hval'.symm.trans heq)
         have hreq : r = (q.1, scaleConeHeight t ht q.2) := by
           have heq : Hfun (t, UniformCone.of q) =
               UniformCone.of (q.1, scaleConeHeight t ht q.2) := by
             change (if h : t.val < 1 then _ else UniformCone.apex) = _
-            simp [ht]
+            simp only [ht, ↓reduceDIte]
           exact UniformCone.of_injective (hval'.symm.trans heq)
         have hrU : r ∈ UniformCone.of ⁻¹' U := show UniformCone.of r ∈ U from hval' ▸ hUmem
         have hUpre_o : IsOpen (UniformCone.of ⁻¹' U) := ((UniformCone.isOpen_iff U).1 hUo).1
@@ -2023,7 +2038,7 @@ theorem uniformCone_contractible : ContractibleSpace (TopologyByExample.UniformC
         have hpreW₂' : (t, q.2) ∈ (fun p : unitInterval × ConeHeight ↦
             (1 - p.1.val) * p.2.val) ⁻¹' W₂' := by
           have hr₂mem : r.2 ∈ Subtype.val ⁻¹' W₂' := hW₂'eq.symm ▸ hr₂W₂
-          simpa [hreq, scaleConeHeight] using hr₂mem
+          simpa only [mem_preimage, hreq, scaleConeHeight] using hr₂mem
         obtain ⟨N₁, N₂, hN₁o, hN₂o, htN₁, hq₂N₂, hN₁₂⟩ :=
           isOpen_prod_iff.1 (hW₂'o.preimage hscale_cont) t q.2 hpreW₂'
         let M₁ : Set unitInterval := N₁ ∩ {s : unitInterval | s.val < 1}
@@ -2031,7 +2046,7 @@ theorem uniformCone_contractible : ContractibleSpace (TopologyByExample.UniformC
           hN₁o.inter (isOpen_lt continuous_subtypeVal continuous_const)
         have hM₂o : IsOpen (UniformCone.of '' (W₁ ×ˢ N₂)) :=
           UniformCone.isOpen_image_of (hW₁o.prod hN₂o)
-        have hq₁W₁' : q.1 ∈ W₁ := by simpa [hreq] using hq₁W₁
+        have hq₁W₁' : q.1 ∈ W₁ := by simpa only [hreq] using hq₁W₁
         refine Filter.mem_of_superset
           ((hM₁o.prod hM₂o).mem_nhds ⟨⟨htN₁, ht⟩, ⟨q, ⟨hq₁W₁', hq₂N₂⟩, rfl⟩⟩) ?_
         rintro ⟨s, w⟩ ⟨⟨hsN₁, hs1⟩, ⟨q', ⟨hq'₁, hq'₂⟩, rfl⟩⟩
@@ -2067,7 +2082,7 @@ theorem uniformCone_contractible : ContractibleSpace (TopologyByExample.UniformC
     | none => rfl
     | some q =>
       change (if ht : (1 : unitInterval).val < 1 then _ else UniformCone.apex) = UniformCone.apex
-      simp
+      simp only [Icc.coe_one, lt_self_iff_false, ↓reduceDIte]
   exact ⟨UniformCone.apex, ⟨{
     toFun := Hfun
     continuous_toFun := hcont
@@ -2105,13 +2120,13 @@ theorem uniformCone_not_rigid (h : ¬RigidSpace X) :
         | none => rfl
         | some p =>
           change UniformCone.of (f.symm (f p.1), p.2) = UniformCone.of p
-          simp
+          simp only [Homeomorph.symm_apply_apply, Prod.mk.eta]
       right_inv := fun z ↦ by
         cases z with
         | none => rfl
         | some p =>
           change UniformCone.of (f (f.symm p.1), p.2) = UniformCone.of p
-          simp
+          simp only [Homeomorph.apply_symm_apply, Prod.mk.eta]
       continuous_toFun := hlift_cont f
       continuous_invFun := hlift_cont f.symm }
   have hFid : F = Homeomorph.refl _ := RigidSpace.out F

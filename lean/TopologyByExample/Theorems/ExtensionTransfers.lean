@@ -5,18 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CantorBendixsonRank
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.GridProperties
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Operators.DuplicateTransfers
 import all TopologyByExample.Operators.DuplicateTransfers
 import all TopologyByExample.Theorems.DuplicateCovering

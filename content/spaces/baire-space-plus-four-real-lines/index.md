@@ -6,7 +6,7 @@ construction:
   args: [baire-space, four-real-lines]
 lean:
   type: "(ℕ → ℕ) ⊕ ((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ))"
-  module: TopologyByExample.Spaces.RealRaySums
+  module: TopologyByExample.Spaces.ClosureComplementComplement
 forms:
   subject: "the disjoint union of the Baire space and four real lines"
 ---

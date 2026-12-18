@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6242
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoUncountableCog.op6242
+notes: >-
+  Constructed via the ω₁ 4-color contact-topology engine on ω₁ →₀ ℤ/2ℤ with a self-contained
+  rigidity proof for abTouch over ℤ/2ℤ (recovering all basis vectors e_α from uncountable degree
+  and triple-touch incidence). Homeo(X) ≅ ω₁ →₀ ℤ/2ℤ is uncountable Boolean (hence bihomogeneous)
+  and discrete in the compact-open topology (COG), while non-regularity rules out compactness,
+  metrizability, and any compatible topological group structure, and non-separability gives vacuous
+  CDH.
+points: 120

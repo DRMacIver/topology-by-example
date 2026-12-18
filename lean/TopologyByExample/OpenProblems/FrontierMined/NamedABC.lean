@@ -6,22 +6,19 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.AppertSpace
-public import TopologyByExample.Spaces.ArensSpace
+public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWManifoldBase
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
-public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
-public import TopologyByExample.Spaces.CountableMetricHedgehog
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
-public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.SparseTwin024
+public import TopologyByExample.Spaces.SparseTwin025
 
 /-!
 # Named spaces with initials ABC

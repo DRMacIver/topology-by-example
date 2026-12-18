@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7596
+resolution: equivalent
+equivalent_to: TBE-OP-7347
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CuratedProfilePairs.op7596
+points: 30
+notes: >-
+  In a nonempty homogeneous space, being Baire is equivalent to being of the
+  second category.

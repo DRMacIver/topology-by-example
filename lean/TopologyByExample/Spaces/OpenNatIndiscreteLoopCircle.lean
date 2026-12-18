@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.PointBlowUp
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Theorems.OpenNatExtension
-public import TopologyByExample.Theorems.PathToArc
 
 /-!
 # The open-natural extension of the indiscrete loop blow-up of the circle
@@ -55,11 +53,13 @@ theorem completelyNormalSpace : CompletelyNormalSpace OpenNatIndiscreteLoopCircl
     IndiscreteLoopBlowUp.completelyNormalSpace_iff.2 inferInstance
   exact inferInstance
 
-/-- `OpenNatIndiscreteLoopCircle` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OpenNatIndiscreteLoopCircle := by
-  let _ : ArcConnectedSpace Circle := arcConnectedSpace_of_t2_pathPreconnected
-  let _ : ArcConnectedSpace (IndiscreteLoopBlowUp Circle) :=
-    IndiscreteLoopBlowUp.arcConnectedSpace_iff.2 inferInstance
+/-- `OpenNatIndiscreteLoopCircle` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpenNatIndiscreteLoopCircle
+    := by
+  let _ : InjectivelyPathConnectedSpace Circle
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
+  let _ : InjectivelyPathConnectedSpace (IndiscreteLoopBlowUp Circle) :=
+    IndiscreteLoopBlowUp.injectivelyPathConnectedSpace_iff.2 inferInstance
   exact inferInstance
 
 /-- `OpenNatIndiscreteLoopCircle` is locally path connected. -/
@@ -69,10 +69,11 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpenNatIndiscreteL
     IndiscreteLoopBlowUp.locallyPathConnectedSpace_iff.2 inferInstance
   exact OpenNatExtension.locallyPathConnectedSpace_iff.2 inferInstance
 
-/-- `OpenNatIndiscreteLoopCircle` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace OpenNatIndiscreteLoopCircle :=
-  OpenNatExtension.not_locallyArcConnectedSpace_of_not
-    IndiscreteLoopBlowUp.not_locallyArcConnectedSpace
+/-- `OpenNatIndiscreteLoopCircle` is not locally injectively path connected. -/
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    OpenNatIndiscreteLoopCircle :=
+  OpenNatExtension.not_locallyInjectivelyPathConnectedSpace_of_not
+    IndiscreteLoopBlowUp.not_locallyInjectivelyPathConnectedSpace
 
 /-- `OpenNatIndiscreteLoopCircle` is not countably metacompact. -/
 theorem not_countablyMetacompactSpace :

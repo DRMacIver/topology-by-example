@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10875
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10875.not_curated100Frontier10875
+notes: >-
+  Every Fréchet–Urysohn CW-complex is a Baire space. If every union of the open cells above
+  dimension n were dense in a nonempty open set, a diagonal sequence would converge to a point and,
+  with its limit, form a compact set meeting cells of unbounded dimension. So every nonempty open
+  set has a nonempty open part of bounded dimension, which contains a nonempty locally compact open
+  set. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution claiming a positive answer; Claude Opus 5.5 proved the
+  negative answer above instead. An earlier formalization attempt skipped the problem; this retry
+  succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -5,18 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Topology.Instances.AddCircle.Real
-public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Spaces.RealProjectivePlane
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SparseTwin046
+import TopologyByExample.Theorems.HomeomorphismGroupCore
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Homeomorphism group properties of landmark spaces
@@ -92,7 +90,8 @@ private theorem sierpinskiSquare_fixes_top_bot (h : (Prop × Prop) ≃ₜ (Prop 
     h (True, True) = (True, True) ∧ h (False, False) = (False, False) := by
   have hTT_open : IsOpen ({(True, True)} : Set (Prop × Prop)) := by
     have : ({(True, True)} : Set (Prop × Prop)) = ({True} : Set Prop) ×ˢ ({True} : Set Prop) := by
-      ext ⟨p, q⟩; simp
+      ext ⟨p, q⟩; simp only [mem_singleton_iff, Prod.mk.injEq, eq_iff_iff, iff_true,
+          singleton_prod_singleton]
     rw [this]
     exact isOpen_singleton_true.prod isOpen_singleton_true
   have hFF_closed : IsClosed ({(False, False)} : Set (Prop × Prop)) := by
@@ -107,7 +106,8 @@ private theorem sierpinskiSquare_fixes_top_bot (h : (Prop × Prop) ≃ₜ (Prop 
       rw [this]; exact isOpen_singleton_true
     have : ({(False, False)} : Set (Prop × Prop)) =
         ({False} : Set Prop) ×ˢ ({False} : Set Prop) := by
-      ext ⟨p, q⟩; simp
+      ext ⟨p, q⟩; simp only [mem_singleton_iff, Prod.mk.injEq, eq_iff_iff, iff_false,
+          singleton_prod_singleton]
     rw [this]
     exact hFc.prod hFc
   have hopen_only : ∀ p : Prop × Prop, IsOpen ({p} : Set (Prop × Prop)) → p = (True, True) := by
@@ -352,7 +352,7 @@ theorem rightOrderNat_not_cdh : ¬CountableDenseHomogeneousSpace (Topology.WithU
   rw [RigidSpace.out (self := rightOrderNat_rigid) h] at hh
   have h0 : Topology.WithUpper.toUpper (0 : ℕ) ∈ D₁ := by
     have : Topology.WithUpper.toUpper (0 : ℕ) ∈ Homeomorph.refl _ '' D₁ := hh ▸ mem_univ _
-    simpa using this
+    simpa only [Homeomorph.refl_apply, id_eq, image_id'] using this
   change 1 ≤ (0 : ℕ) at h0
   omega
 
@@ -424,7 +424,8 @@ theorem rightOrderRevNat_not_cdh : ¬CountableDenseHomogeneousSpace (Topology.Wi
   have h1 : Topology.WithUpper.toUpper (OrderDual.toDual (1 : ℕ)) ∈ ({top} : Set _) := by
     have : Topology.WithUpper.toUpper (OrderDual.toDual (1 : ℕ)) ∈
         Homeomorph.refl _ '' {top} := hh ▸ mem_univ _
-    simpa using this
+    simpa only [toDual_one, mem_singleton_iff, Homeomorph.refl_apply, id_eq,
+        image_singleton] using this
   have h10 : (1 : ℕ) = 0 :=
     OrderDual.toDual.injective (Topology.WithUpper.toUpper.injective (mem_singleton_iff.1 h1))
   omega
@@ -487,7 +488,7 @@ theorem rightOrderReal_slh : StronglyLocallyHomogeneousSpace (Topology.WithUpper
     have hf_mono : StrictMono f := fun t₁ t₂ h₁₂ ↦ by
       by_cases ht1 : t₁ ≤ r
       · by_cases ht2 : t₂ ≤ r
-        · simp [f, ht1, ht2, h₁₂]
+        · simp only [ht1, ↓reduceIte, ht2, h₁₂, f]
         · simp only [f, ht1, ht2, ↓reduceIte]
           have h2r : 0 < t₂ - r := sub_pos.2 (not_le.1 ht2)
           have := mul_pos hpos h2r
@@ -499,7 +500,7 @@ theorem rightOrderReal_slh : StronglyLocallyHomogeneousSpace (Topology.WithUpper
         linarith
     have hfg : LeftInverse g f := fun t ↦ by
       by_cases ht : t ≤ r
-      · simp [f, g, ht]
+      · simp only [ht, ↓reduceIte, g, f]
       · have hgt : ¬(r + ((v - r) / (u - r)) * (t - r) ≤ r) := by
           have := mul_pos hpos (sub_pos.2 (not_le.1 ht))
           linarith
@@ -510,7 +511,7 @@ theorem rightOrderReal_slh : StronglyLocallyHomogeneousSpace (Topology.WithUpper
         ring
     have hgf : RightInverse g f := fun t ↦ by
       by_cases ht : t ≤ r
-      · simp [f, g, ht]
+      · simp only [ht, ↓reduceIte, f, g]
       · have hgt : ¬(r + ((u - r) / (v - r)) * (t - r) ≤ r) := by
           have := mul_pos hpos' (sub_pos.2 (not_le.1 ht))
           linarith
@@ -534,13 +535,13 @@ theorem rightOrderReal_slh : StronglyLocallyHomogeneousSpace (Topology.WithUpper
       have hzr : Topology.WithUpper.ofUpper z ≤ r := not_lt.1 hz
       apply Topology.WithUpper.ofUpper.injective
       change f (Topology.WithUpper.ofUpper z) = Topology.WithUpper.ofUpper z
-      simp [f, hzr]
+      simp only [hzr, ↓reduceIte, f]
   · refine ⟨univ, isOpen_univ, mem_univ x, hWuniv ▸ Subset.rfl, fun p _ q _ ↦ ?_⟩
     let d : ℝ := Topology.WithUpper.ofUpper q - Topology.WithUpper.ofUpper p
     refine ⟨rightOrderRealOfOrderIso (OrderIso.addRight d), ?_, fun _ hz ↦ absurd (mem_univ _) hz⟩
     apply Topology.WithUpper.ofUpper.injective
     change Topology.WithUpper.ofUpper p + d = Topology.WithUpper.ofUpper q
-    simp [d]
+    simp only [add_sub_cancel, d]
 
 /-- `Topology.WithUpper ℝ` is not bihomogeneous (every autohomeomorphism is order-preserving). -/
 theorem rightOrderReal_not_bihomogeneous : ¬BihomogeneousSpace (Topology.WithUpper ℝ) := by
@@ -581,7 +582,7 @@ theorem rightOrderReal_not_torsion : ¬TorsionHomeomorphismGroup (Topology.WithU
         (Topology.WithUpper.toUpper 0)) = (m : ℝ) := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [iterate_zero, id_eq, WithUpper.ofUpper_toUpper, CharP.cast_eq_zero]
     | succ m ih =>
       rw [Function.iterate_succ_apply']
       change Topology.WithUpper.ofUpper ((h : _)^[m] _) + 1 = _
@@ -629,7 +630,7 @@ theorem rightOrderReal_not_cdh : ¬CountableDenseHomogeneousSpace (Topology.With
     exact hxy.map h.continuous
   -- `h (toUpper 0)` is a least element of `D₂ = ℤ`, impossible!
   have h0_mem : h (Topology.WithUpper.toUpper (0 : ℝ)) ∈ D₂ :=
-    hh ▸ ⟨Topology.WithUpper.toUpper (0 : ℝ), ⟨0, by simp⟩, rfl⟩
+    hh ▸ ⟨Topology.WithUpper.toUpper (0 : ℝ), ⟨0, by simp only [CharP.cast_eq_zero]⟩, rfl⟩
   obtain ⟨k₀, hk₀⟩ := h0_mem
   have hprev : Topology.WithUpper.toUpper ((k₀ - 1 : ℤ) : ℝ) ∈ h '' D₁ :=
     hh.symm ▸ ⟨k₀ - 1, rfl⟩
@@ -749,23 +750,23 @@ theorem cofiniteNat_not_countableHomeo : ¬CountableHomeomorphismGroup (Cofinite
         · by_cases hmod : k % 2 = 0
           · have hdiv : (k + 1) / 2 = k / 2 := by omega
             have hmod' : (k + 1) % 2 ≠ 0 := by omega
-            simp [hfk, hmod, hdiv, hmod']
+            simp only [hfk, ↓reduceIte, hmod, hdiv, hmod', add_tsub_cancel_right]
           · have hdiv : (k - 1) / 2 = k / 2 := by omega
             have hmod' : (k - 1) % 2 = 0 := by omega
             have hkpos : 1 ≤ k := by omega
-            simp [hfk, hmod, hdiv, hmod', Nat.sub_add_cancel hkpos]
-        · simp [hfk]
+            simp only [hfk, ↓reduceIte, hmod, hdiv, hmod', Nat.sub_add_cancel hkpos]
+        · simp only [hfk, Bool.false_eq_true, ↓reduceIte]
       right_inv := fun k ↦ by
         by_cases hfk : f (k / 2) = true
         · by_cases hmod : k % 2 = 0
           · have hdiv : (k + 1) / 2 = k / 2 := by omega
             have hmod' : (k + 1) % 2 ≠ 0 := by omega
-            simp [hfk, hmod, hdiv, hmod']
+            simp only [hfk, ↓reduceIte, hmod, hdiv, hmod', add_tsub_cancel_right]
           · have hdiv : (k - 1) / 2 = k / 2 := by omega
             have hmod' : (k - 1) % 2 = 0 := by omega
             have hkpos : 1 ≤ k := by omega
-            simp [hfk, hmod, hdiv, hmod', Nat.sub_add_cancel hkpos]
-        · simp [hfk] }
+            simp only [hfk, ↓reduceIte, hmod, hdiv, hmod', Nat.sub_add_cancel hkpos]
+        · simp only [hfk, Bool.false_eq_true, ↓reduceIte] }
   let φ : (ℕ → Bool) → (CofiniteTopology ℕ ≃ₜ CofiniteTopology ℕ) :=
     fun f ↦ cofiniteHomeo (swapPerm f)
   have hφ : Injective φ := fun f g hfg ↦ by
@@ -799,12 +800,13 @@ theorem cofiniteNat_not_torsion : ¬TorsionHomeomorphismGroup (CofiniteTopology 
         (CofiniteTopology.of (Equiv.intEquivNat 0))) = Equiv.intEquivNat m := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [iterate_zero, id_eq, Equiv.symm_apply_apply, CharP.cast_eq_zero]
     | succ m ih =>
       rw [Function.iterate_succ_apply']
       simp only [h, cofiniteHomeo_apply, Equiv.symm_apply_apply]
       rw [ih]
-      simp [σ]
+      simp only [Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.coe_addRight, Nat.cast_add,
+          Nat.cast_one, σ]
   have h0 := (hpow n).symm.trans
     (congrArg CofiniteTopology.of.symm (congrFun hiter (CofiniteTopology.of (Equiv.intEquivNat 0))))
   have h1 : (n : ℤ) = (0 : ℤ) := Equiv.intEquivNat.injective (by simpa using h0)
@@ -819,25 +821,25 @@ theorem cofiniteNat_not_hfpp : ¬HomeomorphismFixedPointProperty (CofiniteTopolo
       left_inv := fun k ↦ by
         by_cases hm : k % 2 = 0
         · have : (k + 1) % 2 ≠ 0 := by omega
-          simp [hm, this]
+          simp only [hm, ↓reduceIte, this, add_tsub_cancel_right]
         · have : (k - 1) % 2 = 0 := by omega
           have hk : 1 ≤ k := by omega
-          simp [hm, this, Nat.sub_add_cancel hk]
+          simp only [hm, ↓reduceIte, this, Nat.sub_add_cancel hk]
       right_inv := fun k ↦ by
         by_cases hm : k % 2 = 0
         · have : (k + 1) % 2 ≠ 0 := by omega
-          simp [hm, this]
+          simp only [hm, ↓reduceIte, this, add_tsub_cancel_right]
         · have : (k - 1) % 2 = 0 := by omega
           have hk : 1 ≤ k := by omega
-          simp [hm, this, Nat.sub_add_cancel hk] }
+          simp only [hm, ↓reduceIte, this, Nat.sub_add_cancel hk] }
   obtain ⟨x, hx⟩ := HomeomorphismFixedPointProperty.out (cofiniteHomeo σ)
   have h1 := congrArg CofiniteTopology.of.symm hx
   simp only [cofiniteHomeo_apply, Equiv.symm_apply_apply] at h1
   set k := CofiniteTopology.of.symm x
   change (if k % 2 = 0 then k + 1 else k - 1) = k at h1
   by_cases hm : k % 2 = 0
-  · simp [hm] at h1
-  · simp [hm] at h1; omega
+  · simp only [hm, ↓reduceIte, Nat.add_eq_left, one_ne_zero] at h1
+  · simp only [hm, ↓reduceIte] at h1; omega
 
 /-- `CofiniteTopology ℕ` is not countable dense homogeneous (`univ` vs `{0}ᶜ`). -/
 theorem cofiniteNat_not_cdh : ¬CountableDenseHomogeneousSpace (CofiniteTopology ℕ) := by
@@ -897,7 +899,8 @@ theorem cofiniteNat_compactOpenHomeoGroup : CompactOpenHomeoGroup (CofiniteTopol
         by_cases hKemp : K = ∅
         · subst hKemp
           have : (fun p : Y ↦ (φ p).toContinuousMap) ⁻¹' {f | MapsTo f ∅ ∅} = univ := by
-            ext p; simp [MapsTo]
+            ext p; simp only [MapsTo, mem_empty_iff_false, imp_self, implies_true, ofPred_true,
+                preimage_univ, mem_univ]
           rw [this]; exact isOpen_univ
         · obtain ⟨x₀, hx₀⟩ := Set.ne_empty_iff_nonempty.1 hKemp
           have : (fun p : Y ↦ (φ p).toContinuousMap) ⁻¹' {f | MapsTo f K ∅} = ∅ := by
@@ -931,7 +934,8 @@ theorem cofiniteNat_compactOpenHomeoGroup : CompactOpenHomeoGroup (CofiniteTopol
     have heq : {p : (CofiniteTopology ℕ ≃ₜ CofiniteTopology ℕ) ×
           (CofiniteTopology ℕ ≃ₜ CofiniteTopology ℕ) | (p.1.trans p.2) x = z} =
         ⋃ y : CofiniteTopology ℕ, ({f | f x = y} ×ˢ {g | g y = z}) := by
-      ext ⟨f, g⟩; simp
+      ext ⟨f, g⟩; simp only [Homeomorph.trans_apply, mem_ofPred_eq, mem_iUnion, mem_prod,
+          exists_eq_left']
     rw [heq]
     exact isOpen_iUnion fun y ↦ (hsub x y).prod (hsub y z)
   · rw [hcont_iff]
@@ -1041,7 +1045,7 @@ theorem cocountableReal_not_torsion : ¬TorsionHomeomorphismGroup (CocountableTo
         (CocountableTopology.of (0 : ℝ))) = (m : ℝ) := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [iterate_zero, id_eq, Equiv.symm_apply_apply, CharP.cast_eq_zero]
     | succ m ih =>
       rw [Function.iterate_succ_apply']
       change CocountableTopology.of.symm ((h : _)^[m] _) + 1 = _
@@ -1114,7 +1118,7 @@ theorem cocountableReal_not_compactOpenHomeoGroup :
   have hFfin : F.Finite := finite_iUnion hKf_fin
   have hBcnt : B.Countable := countable_iUnion fun s ↦ by
     by_cases hUe : Uf s = ∅
-    · simp [hUe]
+    · simp only [hUe, ↓reduceIte, countable_empty]
     · simp only [hUe, ↓reduceIte]
       rcases CocountableTopology.isClosed_iff.1 (hUf s).isClosed_compl with h | h
       · exact absurd (by rw [← compl_compl (Uf s), h, compl_univ]) hUe
@@ -1290,7 +1294,7 @@ theorem real_slh : StronglyLocallyHomogeneousSpace ℝ := by
       intro t ht; rw [ht]; simp only [hcb.le, ↓reduceIte]; ring
     have hfg : LeftInverse g f := fun t ↦ by
       by_cases htc : t ≤ c
-      · simp [f, g, htc]
+      · simp only [htc, ↓reduceIte, g, f]
       · by_cases hta : t ≤ a
         · have h1 : c < c + ((b - c) / (a - c)) * (t - c) := by
             have := mul_pos h1pos (sub_pos.2 (not_le.1 htc)); linarith
@@ -1311,10 +1315,10 @@ theorem real_slh : StronglyLocallyHomogeneousSpace ℝ := by
             simp only [f, g, htc, hta, htd, not_le.2 h1c, not_le.2 h1, h2, ↓reduceIte]
             field_simp [had0, hbd0]; ring
           · have htb : ¬t ≤ b := fun h ↦ htd (h.trans hbd.le)
-            simp [f, g, htc, hta, htd, htb]
+            simp only [htc, ↓reduceIte, hta, htd, htb, g, f]
     have hgf : RightInverse g f := fun t ↦ by
       by_cases htc : t ≤ c
-      · simp [f, g, htc]
+      · simp only [htc, ↓reduceIte, f, g]
       · by_cases htb : t ≤ b
         · have h1 : c < c + ((a - c) / (b - c)) * (t - c) := by
             have := mul_pos h1pos' (sub_pos.2 (not_le.1 htc)); linarith
@@ -1335,7 +1339,7 @@ theorem real_slh : StronglyLocallyHomogeneousSpace ℝ := by
             simp only [f, g, htc, htb, htd, not_le.2 h1c, not_le.2 h1, h2, ↓reduceIte]
             field_simp [had0, hbd0]; ring
           · have hta : ¬t ≤ a := fun h ↦ htd (h.trans had.le)
-            simp [f, g, htc, htb, htd, hta]
+            simp only [htc, ↓reduceIte, htb, htd, hta, f, g]
     refine ⟨⟨⟨f, g, hfg, hgf⟩, hcont_f, hcont_g⟩, ?_, fun z hz ↦ ?_⟩
     · change f a = b
       simp only [f, not_le.2 hca, le_rfl, ↓reduceIte]
@@ -1343,7 +1347,7 @@ theorem real_slh : StronglyLocallyHomogeneousSpace ℝ := by
     · change f z = z
       rw [mem_Ioo, not_and_or] at hz
       rcases hz with hzc | hzd
-      · simp [f, not_lt.1 hzc]
+      · simp only [not_lt.1 hzc, ↓reduceIte, f]
       · have hzc' : ¬z ≤ c := fun h ↦ hzd (lt_of_le_of_lt h (hca.trans had))
         have hza' : ¬z ≤ a := fun h ↦ hzd (lt_of_le_of_lt h had)
         by_cases hzd_eq : z = d
@@ -1351,7 +1355,7 @@ theorem real_slh : StronglyLocallyHomogeneousSpace ℝ := by
           simp only [f, hzc', hza', le_rfl, ↓reduceIte]
           field_simp [had0]; ring
         · have hzd' : ¬z ≤ d := not_le.2 (lt_of_le_of_ne (not_lt.1 hzd) (Ne.symm hzd_eq))
-          simp [f, hzc', hza', hzd']
+          simp only [hzc', ↓reduceIte, hza', hzd', f]
 
 /-- `ℝ` has an uncountable homeomorphism group. -/
 theorem real_not_countableHomeo : ¬CountableHomeomorphismGroup ℝ := by
@@ -1360,7 +1364,7 @@ theorem real_not_countableHomeo : ¬CountableHomeomorphismGroup ℝ := by
   let φ : ℝ → (ℝ ≃ₜ ℝ) := fun c ↦ Homeomorph.addRight c
   have hφ : Injective φ := fun a b hab ↦ by
     have := congrArg (fun k : ℝ ≃ₜ ℝ ↦ k 0) hab
-    simpa [φ] using this
+    simpa only [Homeomorph.coe_addRight, zero_add, φ] using this
   exact not_countable hφ.countable
 
 /-- `ℝ` does not have a torsion homeomorphism group (`x ↦ x + 1`). -/
@@ -1370,7 +1374,7 @@ theorem real_not_torsion : ¬TorsionHomeomorphismGroup ℝ := by
   have hpow : ∀ m : ℕ, ((Homeomorph.addRight (1 : ℝ) : ℝ → ℝ)^[m] 0) = (m : ℝ) := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [Homeomorph.coe_addRight, iterate_zero, id_eq, CharP.cast_eq_zero]
     | succ m ih =>
       rw [Function.iterate_succ_apply']
       change ((Homeomorph.addRight (1 : ℝ) : ℝ → ℝ)^[m] 0) + 1 = _
@@ -1414,8 +1418,8 @@ theorem real_compactOpenHomeoGroup : CompactOpenHomeoGroup ℝ := by
         exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
       let p := x - ε / 2
       let q := x + ε / 2
-      have hpx : p < x := by dsimp [p]; linarith
-      have hxq : x < q := by dsimp [q]; linarith
+      have hpx : p < x := by dsimp only [p]; linarith
+      have hxq : x < q := by dsimp only [q]; linarith
       have hfx : f₀ x = y := f₀.apply_symm_apply y
       have hfp_ne : f₀ p ≠ y := fun h ↦ hpx.ne (f₀.injective (h.trans hfx.symm))
       have hfq_ne : f₀ q ≠ y := fun h ↦ hxq.ne' (f₀.injective (h.trans hfx.symm))
@@ -1426,14 +1430,14 @@ theorem real_compactOpenHomeoGroup : CompactOpenHomeoGroup ℝ := by
           have hm1 : f₀ p < m := by
             have : f₀ p ≤ max (f₀ p) (f₀ q) := le_max_left _ _
             have : max (f₀ p) (f₀ q) < y := max_lt h1 h2
-            dsimp [m]; linarith
+            dsimp only [m]; linarith
           have hm2 : f₀ q < m := by
             have : f₀ q ≤ max (f₀ p) (f₀ q) := le_max_right _ _
             have : max (f₀ p) (f₀ q) < y := max_lt h1 h2
-            dsimp [m]; linarith
+            dsimp only [m]; linarith
           have hmy : m < y := by
             have : max (f₀ p) (f₀ q) < y := max_lt h1 h2
-            dsimp [m]; linarith
+            dsimp only [m]; linarith
           have h1m : m ∈ Icc (f₀ p) (f₀ x) := ⟨hm1.le, hfx.symm ▸ hmy.le⟩
           have h2m : m ∈ Icc (f₀ q) (f₀ x) := ⟨hm2.le, hfx.symm ▸ hmy.le⟩
           obtain ⟨t₁, ht₁, hft₁⟩ :=
@@ -1451,14 +1455,14 @@ theorem real_compactOpenHomeoGroup : CompactOpenHomeoGroup ℝ := by
           have hm1 : m < f₀ p := by
             have : min (f₀ p) (f₀ q) ≤ f₀ p := min_le_left _ _
             have : y < min (f₀ p) (f₀ q) := lt_min h1 h2
-            dsimp [m]; linarith
+            dsimp only [m]; linarith
           have hm2 : m < f₀ q := by
             have : min (f₀ p) (f₀ q) ≤ f₀ q := min_le_right _ _
             have : y < min (f₀ p) (f₀ q) := lt_min h1 h2
-            dsimp [m]; linarith
+            dsimp only [m]; linarith
           have hmy : y < m := by
             have : y < min (f₀ p) (f₀ q) := lt_min h1 h2
-            dsimp [m]; linarith
+            dsimp only [m]; linarith
           have h1m : m ∈ Icc (f₀ x) (f₀ p) := ⟨hfx.symm ▸ hmy.le, hm1.le⟩
           have h2m : m ∈ Icc (f₀ x) (f₀ q) := ⟨hfx.symm ▸ hmy.le, hm2.le⟩
           obtain ⟨t₁, ht₁, hft₁⟩ :=
@@ -1547,7 +1551,8 @@ private lemma continuous_finset_prod_real {X : Type*} [TopologicalSpace X]
     Continuous (fun x ↦ ∏ i ∈ s, f i x) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (continuous_const : Continuous fun _ : X ↦ (1 : ℝ))
+  | empty => simpa only [
+      Finset.prod_empty] using (continuous_const : Continuous fun _ : X ↦ (1 : ℝ))
   | insert a s ha ih =>
     have heq : (fun x ↦ ∏ i ∈ insert a s, f i x) = fun x ↦ f a x * ∏ i ∈ s, f i x :=
       funext fun x ↦ Finset.prod_insert ha
@@ -1564,20 +1569,20 @@ private def realPowerShear1 (I : Finset ℕ) (N : ℕ) (hNI : N ∉ I) (ε M : �
   have hφ_indep : ∀ (x : ℕ → ℝ) (t : ℝ), φ (Function.update x N t) = φ x := fun x t ↦ by
     refine Finset.prod_congr rfl fun i hi ↦ ?_
     have hiN : i ≠ N := fun h ↦ hNI (h ▸ hi)
-    simp [Function.update_of_ne hiN]
+    simp only [Function.update_of_ne hiN]
   { toEquiv :=
       { toFun := fun x ↦ Function.update x N (x N + (M + 1) * φ x)
         invFun := fun x ↦ Function.update x N (x N - (M + 1) * φ x)
         left_inv := fun x ↦ by
           ext i
           by_cases hi : i = N
-          · subst hi; simp [hφ_indep]
-          · simp [hi]
+          · subst hi; simp only [update_self, hφ_indep, add_sub_cancel_right]
+          · simp only [update_self, ne_eq, hi, not_false_eq_true, update_of_ne]
         right_inv := fun x ↦ by
           ext i
           by_cases hi : i = N
-          · subst hi; simp [hφ_indep]
-          · simp [hi] }
+          · subst hi; simp only [update_self, hφ_indep, sub_add_cancel]
+          · simp only [update_self, ne_eq, hi, not_false_eq_true, update_of_ne] }
     continuous_toFun := continuous_pi fun i ↦ by
       by_cases hi : i = N
       · subst hi; simp only [Function.update_self]
@@ -1596,13 +1601,15 @@ private def realPowerShear2 (N : ℕ) (hN0 : N ≠ 0) (M : ℝ) : (ℕ → ℝ) 
       left_inv := fun x ↦ by
         ext i
         by_cases hi : i = 0
-        · subst hi; simp [hN0]
-        · simp [hi]
+        · subst hi; simp only [update_self, ne_eq, hN0, not_false_eq_true, update_of_ne,
+            add_sub_cancel_right]
+        · simp only [update_self, ne_eq, hi, not_false_eq_true, update_of_ne]
       right_inv := fun x ↦ by
         ext i
         by_cases hi : i = 0
-        · subst hi; simp [hN0]
-        · simp [hi] }
+        · subst hi; simp only [update_self, ne_eq, hN0, not_false_eq_true, update_of_ne,
+            sub_add_cancel]
+        · simp only [update_self, ne_eq, hi, not_false_eq_true, update_of_ne] }
   continuous_toFun := continuous_pi fun i ↦ by
     by_cases hi : i = 0
     · subst hi; simp only [Function.update_self]
@@ -1631,7 +1638,9 @@ theorem realPower_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup (ℕ → �
     (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton hU₀o).preimage continuous_induced_dom
   have hreflW : (Homeomorph.refl (ℕ → ℝ), Homeomorph.refl (ℕ → ℝ)) ∈
       (fun p : ((ℕ → ℝ) ≃ₜ (ℕ → ℝ)) × ((ℕ → ℝ) ≃ₜ (ℕ → ℝ)) ↦ p.1.trans p.2) ⁻¹' W := by
-    simp [W, MapsTo, U₀]
+    simp only [preimage_ofPred_eq, MapsTo, mem_singleton_iff, Homeomorph.coe_toContinuousMap,
+        mem_ofPred_eq, forall_eq, Homeomorph.trans_apply, Homeomorph.refl_apply, id_eq,
+        Pi.zero_apply, abs_zero, zero_lt_one, W, U₀]
   have hcomp_open : IsOpen
       ((fun p : ((ℕ → ℝ) ≃ₜ (ℕ → ℝ)) × ((ℕ → ℝ) ≃ₜ (ℕ → ℝ)) ↦ p.1.trans p.2) ⁻¹' W) :=
     hWo.preimage hco.continuous_comp
@@ -1706,7 +1715,7 @@ theorem realPower_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup (ℕ → �
       · exact Finset.min'_le (I.attach.image fun j ↦ δ j.val j.property) (δ i hi)
           (Finset.mem_image.2 ⟨⟨i, hi⟩, Finset.mem_attach I _, rfl⟩)
     · rw [Finset.not_nonempty_iff_eq_empty] at hIemp
-      exact ⟨1, zero_lt_one, fun i hi ↦ by simp [hIemp] at hi⟩
+      exact ⟨1, zero_lt_one, fun i hi ↦ by simp only [hIemp, Finset.notMem_empty] at hi⟩
   obtain ⟨ε, hεpos, hεsub⟩ := hε_ex
   -- Bound coordinate `N` on the compact set `K`.
   have hM_ex : ∃ M : ℝ, 0 ≤ M ∧ ∀ x ∈ K, |x N| ≤ M := by
@@ -1720,7 +1729,8 @@ theorem realPower_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup (ℕ → �
   obtain ⟨M, hM0, hM⟩ := hM_ex
   -- Define bump function `φ(x) = ∏_{i ∈ I} max 0 (1 - 2 * |x i| / ε)` supported in `(-ε/2, ε/2)^I`.
   let φ : (ℕ → ℝ) → ℝ := fun x ↦ ∏ i ∈ I, max (0 : ℝ) (1 - 2 * |x i| / ε)
-  have hφ0 : φ 0 = 1 := by simp [φ]
+  have hφ0 : φ 0 = 1 := by simp only [Pi.zero_apply, abs_zero, mul_zero, zero_div, sub_zero,
+      zero_le_one, sup_of_le_right, Finset.prod_const_one, φ]
   have hφ_zero_of_out : ∀ x : ℕ → ℝ, x ∉ (I : Set ℕ).pi u → φ x = 0 := fun x hx ↦ by
     rw [Set.mem_pi] at hx
     push Not at hx
@@ -1800,10 +1810,10 @@ theorem realPower_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup (ℕ → �
   have hlt1 : |(f (g 0)) 0| < 1 := hgfW (mem_singleton _)
   have hg0N : g 0 N = M + 1 := by
     change Function.update (0 : ℕ → ℝ) N ((0 : ℕ → ℝ) N + (M + 1) * φ 0) N = M + 1
-    simp [hφ0]
+    simp only [Pi.zero_apply, hφ0, mul_one, zero_add, update_self]
   have hg00 : g 0 0 = 0 := by
     change Function.update (0 : ℕ → ℝ) N ((0 : ℕ → ℝ) N + (M + 1) * φ 0) 0 = 0
-    simp [hN0.symm]
+    simp only [Pi.zero_apply, zero_add, ne_eq, hN0.symm, not_false_eq_true, update_of_ne]
   have hfg0 : (f (g 0)) 0 = 2 := by
     change g 0 0 + 2 * max (0 : ℝ) (g 0 N - M) = 2
     rw [hg00, hg0N]
@@ -1826,11 +1836,12 @@ theorem unitInterval_finitelyManyOrbits : FinitelyManyOrbitsSpace unitInterval :
         { toEquiv :=
             { toFun := fun t ↦ ⟨1 - t.val, by linarith [t.property.2], by linarith [t.property.1]⟩
               invFun := fun t ↦ ⟨1 - t.val, by linarith [t.property.2], by linarith [t.property.1]⟩
-              left_inv := fun t ↦ Subtype.ext (by simp)
-              right_inv := fun t ↦ Subtype.ext (by simp) }
+              left_inv := fun t ↦ Subtype.ext (by simp only [sub_sub_cancel])
+              right_inv := fun t ↦ Subtype.ext (by simp only [sub_sub_cancel]) }
           continuous_toFun := by fun_prop
           continuous_invFun := by fun_prop }, ?_⟩
-      ext; simp [h1]
+      ext; simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Icc.coe_zero, sub_zero,
+          Icc.mk_one, Icc.coe_one, h1]
     · -- `0 < x.val < 1`: piecewise linear homeomorphism of `[0, 1]` sending `1/2 ↦ x`.
       have hx0 : 0 < x.val := lt_of_le_of_ne x.property.1 (fun h ↦ h0 (Subtype.ext h.symm))
       have hx1 : x.val < 1 := lt_of_le_of_ne x.property.2 (fun h ↦ h1 (Subtype.ext h))
@@ -1997,7 +2008,7 @@ theorem unitInterval_not_torsion : ¬TorsionHomeomorphismGroup unitInterval := b
       ⟨1 / 2, by norm_num, by norm_num⟩).val = (1 / 2 : ℝ) ^ (2 ^ m) := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [one_div, iterate_zero, id_eq, pow_zero, pow_one]
     | succ m ih =>
       rw [Function.iterate_succ_apply']
       change (((h : _)^[m] _).val) ^ (2 : ℝ) = _
@@ -2022,8 +2033,8 @@ theorem unitInterval_not_abelian : ¬AbelianHomeomorphismGroup unitInterval := b
     { toEquiv :=
         { toFun := fun t ↦ ⟨1 - t.val, by linarith [t.property.2], by linarith [t.property.1]⟩
           invFun := fun t ↦ ⟨1 - t.val, by linarith [t.property.2], by linarith [t.property.1]⟩
-          left_inv := fun t ↦ Subtype.ext (by simp)
-          right_inv := fun t ↦ Subtype.ext (by simp) }
+          left_inv := fun t ↦ Subtype.ext (by simp only [sub_sub_cancel])
+          right_inv := fun t ↦ Subtype.ext (by simp only [sub_sub_cancel]) }
       continuous_toFun := by fun_prop
       continuous_invFun := by fun_prop }
   have hcomm := congrArg (fun k : unitInterval ≃ₜ unitInterval ↦
@@ -2081,7 +2092,7 @@ theorem halfOpenInterval_fixes_zero (h : Set.Ico (0 : ℝ) 1 ≃ₜ Set.Ico (0 :
   let r : Set.Ico (0 : ℝ) 1 := ⟨(q.val + 1) / 2, by linarith, by linarith⟩
   obtain ⟨z, _, hzU, hzV⟩ := hconn2 U V hUo hVo hcov
     ⟨p, fun heq ↦ hne heq.symm, hq0⟩
-    ⟨r, fun heq ↦ by have := congrArg Subtype.val heq; simp [r] at this; linarith,
+    ⟨r, fun heq ↦ by have := congrArg Subtype.val heq; simp only [r] at this; linarith,
       by change q.val < (q.val + 1) / 2; linarith⟩
   linarith [show z.val < q.val from hzU, show q.val < z.val from hzV]
 

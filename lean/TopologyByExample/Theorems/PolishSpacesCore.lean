@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.CountableDenseLinearOrder
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
-public import TopologyByExample.Theorems.CompleteLocallyConnected
-public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.TinyBundle010
+public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # Core ZFC obstruction theorems for Polish spaces
@@ -102,10 +98,16 @@ private theorem not_rigid_of_two_open_singletons [T1Space X] {a b : X} (hab : a 
         (W \ {a, b}) ∪ (if b ∈ W then {a} else ∅) ∪ (if a ∈ W then {b} else ∅) := by
       ext z
       by_cases hza : z = a
-      · subst hza; simp [hab]
+      · subst hza; simp only [mem_preimage, Equiv.swap_apply_left, mem_union, Set.mem_sdiff,
+          mem_insert_iff, mem_singleton_iff, hab, or_false, not_true_eq_false, and_false,
+          mem_ite_empty_right, and_true, false_or]
       · by_cases hzb : z = b
-        · subst hzb; simp [hab.symm]
-        · simp [Equiv.swap_apply_of_ne_of_ne hza hzb, hza, hzb]
+        · subst hzb; simp only [mem_preimage, Equiv.swap_apply_right, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hab.symm, mem_singleton_iff, or_true, not_true_eq_false, and_false,
+            mem_ite_empty_right, or_self, and_true, false_or]
+        · simp only [mem_preimage, Equiv.swap_apply_of_ne_of_ne hza hzb, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hza, mem_singleton_iff, hzb, or_self, not_false_eq_true, and_true,
+            mem_ite_empty_right, and_false, or_false]
     rw [hpre]
     have h1 : IsOpen (W \ {a, b}) := hWo.sdiff (isClosed_singleton.union isClosed_singleton)
     have h2 : IsOpen (if b ∈ W then ({a} : Set X) else ∅) := by
@@ -116,7 +118,7 @@ private theorem not_rigid_of_two_open_singletons [T1Space X] {a b : X} (hab : a 
   let swap : X ≃ₜ X :=
     { toEquiv := Equiv.swap a b
       continuous_toFun := hcont
-      continuous_invFun := by simpa [Equiv.symm_swap] using hcont }
+      continuous_invFun := by simpa only [Equiv.invFun_as_coe, Equiv.symm_swap] using hcont }
   have hrid := RigidSpace.out swap
   have hfix : swap a = a := by rw [hrid]; rfl
   exact hab (by simpa [swap] using hfix.symm)
@@ -226,10 +228,10 @@ theorem coveringDimLe_of_subsingleton [Subsingleton X] (n : ℕ) : CoveringDimLe
       by_cases hi : i = i₀
       · subst hi
         rwa [Subsingleton.elim x x₀]
-      · simp [hi] at hx'
+      · simp only [hi, ↓reduceIte, mem_empty_iff_false] at hx'
     · ext x
       simp only [mem_iUnion, mem_univ, iff_true]
-      exact ⟨i₀, by simp⟩
+      exact ⟨i₀, by simp only [↓reduceIte, mem_univ]⟩
     · intro x
       have heq : {i : Fin m | x ∈ (if i = i₀ then (univ : Set X) else ∅)} = {i₀} := by
         ext i
@@ -260,10 +262,10 @@ theorem weaklyInfiniteDimensional_of_subsingleton [Subsingleton X] :
     have hBe : B n = ∅ := eq_empty_iff_forall_notMem.2 fun b hb ↦
       Set.disjoint_left.1 (hAB n).2.2 ha (Subsingleton.elim a b ▸ hb)
     refine ⟨isClosed_empty, univ, ∅, isOpen_univ, isOpen_empty, disjoint_empty _,
-      subset_univ _, hBe ▸ Subset.rfl, by simp⟩
+      subset_univ _, hBe ▸ Subset.rfl, by simp only [subset_univ, sup_of_le_left, compl_empty]⟩
   · have hAe : A n = ∅ := not_nonempty_iff_eq_empty.1 hA
     refine ⟨isClosed_empty, ∅, univ, isOpen_empty, isOpen_univ, empty_disjoint _,
-      hAe ▸ Subset.rfl, subset_univ _, by simp⟩
+      hAe ▸ Subset.rfl, subset_univ _, by simp only [subset_univ, sup_of_le_right, compl_empty]⟩
 
 /-- Every unique (one-point) space has the fixed-point property. -/
 theorem fixedPointProperty_of_unique [Unique X] : FixedPointProperty X :=
@@ -326,9 +328,11 @@ theorem fixedPointProperty_preconnected [FixedPointProperty X] : PreconnectedSpa
       ext x
       by_cases hxU : x ∈ U
       · have hxV : x ∉ V := Set.disjoint_left.1 hdisj' hxU
-        simp [f, hxU, hxV]
+        simp only [mem_preimage, hxU, ↓reduceIte, mem_union, mem_ite_empty_right, and_true, hxV,
+            and_false, or_false, f]
       · have hxV : x ∈ V := hUc ▸ hxU
-        simp [f, hxU, hxV]
+        simp only [mem_preimage, hxU, ↓reduceIte, mem_union, mem_ite_empty_right, and_false, hxV,
+            and_true, false_or, f]
     rw [hpre]
     have h1 : IsOpen (if v ∈ W then U else ∅) := by by_cases hvW : v ∈ W <;> simp [hvW, hUo]
     have h2 : IsOpen (if u ∈ W then V else ∅) := by by_cases huW : u ∈ W <;> simp [huW, hVo]
@@ -373,7 +377,7 @@ theorem compact_t2_punctiform_totallyDisconnected [CompactSpace X] [PunctiformSp
 theorem totallyDisconnected_hasCountableDispersionSet [TotallyDisconnectedSpace X] :
     HasCountableDispersionSet X :=
   ⟨∅, countable_empty, by
-    simpa [compl_empty] using TotallyDisconnectedSpace.isTotallyDisconnected_univ (α := X)⟩
+    simpa only [compl_empty] using TotallyDisconnectedSpace.isTotallyDisconnected_univ (α := X)⟩
 
 /-- Every space with a dispersion point has a countable dispersion set. -/
 theorem hasDispersionPoint_hasCountableDispersionSet [HasDispersionPoint X] :
@@ -511,12 +515,12 @@ theorem scattered_secondCountable_sigmaCompact [SecondCountableTopology X] [Scat
   have hg : Surjective g := (exists_surjective_nat (Option X)).choose_spec
   refine ⟨⟨fun n ↦ match g n with | none => ∅ | some x => {x}, fun n ↦ ?_, ?_⟩⟩
   · cases hgn : g n with
-    | none => simp [hgn]
-    | some y => simp [hgn]
+    | none => simp only [hgn, finite_empty, Finite.isCompact]
+    | some y => simp only [hgn, finite_singleton, Finite.isCompact]
   · ext x
     simp only [mem_iUnion, mem_univ, iff_true]
     obtain ⟨n, hn⟩ := hg (some x)
-    exact ⟨n, by simp [hn]⟩
+    exact ⟨n, by simp only [hn, mem_singleton_iff]⟩
 
 /-- Every completely metrizable countable space is scattered. -/
 theorem completelyMetrizable_countable_scattered [IsCompletelyMetrizableSpace X] [Countable X] :
@@ -578,26 +582,13 @@ theorem admitsTopologicalGroupStructure_bihomogeneous [AdmitsTopologicalGroupStr
   let h : X ≃ₜ X :=
     { toFun := fun a ↦ y * a⁻¹ * x
       invFun := fun b ↦ x * b⁻¹ * y
-      left_inv := fun a ↦ by simp [mul_assoc]
-      right_inv := fun b ↦ by simp [mul_assoc]
+      left_inv := fun a ↦ by simp only [mul_assoc, mul_inv_rev, inv_inv, mul_inv_cancel_left,
+          inv_mul_cancel, mul_one]
+      right_inv := fun b ↦ by simp only [mul_assoc, mul_inv_rev, inv_inv, mul_inv_cancel_left,
+          inv_mul_cancel, mul_one]
       continuous_toFun := (continuous_const.mul continuous_inv).mul continuous_const
       continuous_invFun := (continuous_const.mul continuous_inv).mul continuous_const }
   exact ⟨h, by simp [h, mul_assoc], by simp [h, mul_assoc]⟩
-
-/-- Every bihomogeneous space is homogeneous. -/
-theorem bihomogeneous_homogeneous [BihomogeneousSpace X] : HomogeneousSpace X :=
-  ⟨fun x y ↦ let ⟨h, hxy, _⟩ := BihomogeneousSpace.out x y; ⟨h, hxy⟩⟩
-
-/-- Every homogeneous space with an isolated point is discrete. -/
-theorem homogeneous_hasIsolatedPoint_discrete [HomogeneousSpace X] [HasIsolatedPoint X] :
-    DiscreteTopology X := by
-  obtain ⟨x₀, hx₀⟩ := HasIsolatedPoint.exists_isOpen_singleton (X := X)
-  rw [discreteTopology_iff_isOpen_singleton]
-  intro y
-  obtain ⟨h, hh⟩ := HomogeneousSpace.out x₀ y
-  have himg : h '' {x₀} = {y} := by simp [hh]
-  rw [← himg]
-  exact h.isOpenMap _ hx₀
 
 /-- Every homogeneous scattered space is discrete. -/
 theorem homogeneous_scattered_discrete [HomogeneousSpace X] [ScatteredSpace X] :
@@ -676,7 +667,7 @@ theorem homogeneous_hasDispersionPoint_t1_subsingleton [HomogeneousSpace X] [Has
     have hpre_sub : h.symm '' s ⊆ ({p₀}ᶜ : Set X) := by
       rintro x ⟨y, hy, rfl⟩
       rcases hs hy with ⟨z, hzp, rfl⟩
-      simpa using hzp
+      simpa only [Homeomorph.symm_apply_apply, mem_compl_iff, mem_singleton_iff] using hzp
     have hpre_conn : IsPreconnected (h.symm '' s) :=
       hsc.image h.symm h.symm.continuous.continuousOn
     exact h.symm.injective (hp₀ _ hpre_sub hpre_conn ⟨y₁, hy₁, rfl⟩ ⟨y₂, hy₂, rfl⟩)
@@ -825,13 +816,6 @@ theorem homogeneous_hasDispersionPoint_t1_subsingleton [HomogeneousSpace X] [Has
   · exact helper B A hBc hAc (by rw [union_comm]; exact hcov) hAne
       (by rwa [inter_comm B A]) hqB
 
-/-- Every homogeneous rigid space has at most one point. -/
-theorem homogeneous_rigid_subsingleton [HomogeneousSpace X] [RigidSpace X] : Subsingleton X := by
-  refine ⟨fun x y ↦ ?_⟩
-  obtain ⟨h, hh⟩ := HomogeneousSpace.out x y
-  rw [RigidSpace.out h] at hh
-  exact hh
-
 /-- Every separable T₁ countable dense homogeneous rigid space has at most one point. -/
 theorem countableDenseHomogeneous_rigid_t1_separable_subsingleton
     [CountableDenseHomogeneousSpace X] [RigidSpace X] [T1Space X] [SeparableSpace X] :
@@ -978,7 +962,7 @@ theorem zeroDimensional_lindelof_coveringDimLe_zero [LindelofSpace X] [ZeroDimen
   by_cases hTe : T = ∅
   · have _ : IsEmpty X := ⟨fun x ↦ by
       have : x ∈ ⋃ i ∈ T, C i := hTcov trivial
-      simp [hTe] at this⟩
+      simp only [hTe, mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this⟩
     exact coveringDimLe_of_isEmpty 0 m U hUo hUcov
   · obtain ⟨t₀, ht₀⟩ := ne_empty_iff_nonempty.1 hTe
     obtain ⟨g, hg⟩ := hTc.exists_eq_range ⟨t₀, ht₀⟩
@@ -988,8 +972,8 @@ theorem zeroDimensional_lindelof_coveringDimLe_zero [LindelofSpace X] [ZeroDimen
         ⟨isClosed_biUnion_finset fun k _ ↦ (hCcl (g k)).isClosed,
          isOpen_biUnion fun k _ ↦ (hCcl (g k)).isOpen⟩
       have heq : (⋃ k < n, C (g k)) = ⋃ k ∈ Finset.range n, C (g k) := by
-        ext x; simp [Finset.mem_range]
-      dsimp [D]
+        ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range]
+      dsimp only [D]
       rw [heq]
       exact (hCcl (g n)).diff hfin
     have hDdisj : Pairwise (Disjoint on D) := by
@@ -1047,7 +1031,7 @@ theorem zeroDimensional_lindelof_weaklyInfiniteDimensional [LindelofSpace X]
     simp only [mem_iUnion, mem_univ, iff_true]
     by_cases hxB : x ∈ B n
     · exact ⟨1, by simp [Set.disjoint_right.1 (hAB n).2.2 hxB]⟩
-    · exact ⟨0, by simp [hxB]⟩
+    · exact ⟨0, by simp only [Fin.isValue, ↓reduceIte, mem_compl_iff, hxB, not_false_eq_true]⟩
   have hUo : ∀ i : Fin 2, IsOpen (if i = 0 then (B n)ᶜ else (A n)ᶜ) := fun i ↦ by
     fin_cases i
     · exact (hAB n).2.1.isOpen_compl
@@ -1076,7 +1060,7 @@ theorem zeroDimensional_lindelof_weaklyInfiniteDimensional [LindelofSpace X]
     obtain ⟨i, hi⟩ := mem_iUnion.1 hx
     fin_cases i
     · exfalso
-      have h0 : x ∈ (B n)ᶜ := by simpa using hVU 0 hi
+      have h0 : x ∈ (B n)ᶜ := by simpa only [mem_compl_iff, Fin.isValue, ↓reduceIte] using hVU 0 hi
       exact h0 hxB
     · exact hi
   have hUV : V 0 ∪ V 1 = (∅ : Set X)ᶜ := by
@@ -1250,7 +1234,7 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
   have hψφ : ∀ t, ψ (φ t) = t := by
     intro t
     by_cases h1 : t ≤ a
-    · simp [φ, ψ, h1]
+    · simp only [one_div, h1, ↓reduceIte, ψ, φ]
     · by_cases h2 : t ≤ m
       · have hφ1 : ¬(a + (3 / 2 : ℝ) * (t - a) ≤ a) := by linarith
         have hφ2 : a + (3 / 2 : ℝ) * (t - a) ≤ m' := by linarith
@@ -1263,11 +1247,11 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
           simp only [φ, ψ, h1, h2, h3, hφ1, hφ2, hφ3, ↓reduceIte]
           linarith
         · have h4 : ¬t ≤ m' := by linarith
-          simp [φ, ψ, h1, h2, h3, h4]
+          simp only [one_div, h1, ↓reduceIte, h2, h3, h4, ψ, φ]
   have hφψ : ∀ t, φ (ψ t) = t := by
     intro t
     by_cases h1 : t ≤ a
-    · simp [φ, ψ, h1]
+    · simp only [one_div, h1, ↓reduceIte, φ, ψ]
     · by_cases h2 : t ≤ m'
       · have hψ1 : ¬(a + (2 / 3 : ℝ) * (t - a) ≤ a) := by linarith
         have hψ2 : a + (2 / 3 : ℝ) * (t - a) ≤ m := by linarith
@@ -1280,7 +1264,7 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
           simp only [φ, ψ, h1, h2, h3, hψ1, hψ2, hψ3, ↓reduceIte]
           linarith
         · have h4 : ¬t ≤ m := by linarith
-          simp [φ, ψ, h1, h2, h3, h4]
+          simp only [one_div, h1, ↓reduceIte, h2, h3, h4, φ, ψ]
   have hφ_cont : Continuous φ := by
     have hc1 : Continuous (fun t : ℝ ↦ if t ≤ b then m' + (1 / 2 : ℝ) * (t - m) else t) :=
       Continuous.if_le (by fun_prop) continuous_id continuous_id continuous_const
@@ -1322,7 +1306,8 @@ theorem embeddableInRealLine_not_punctiform_not_rigid [EmbeddableInRealLine X]
   have hf_fix : f (h xm) = f xm := congrArg f hfix
   have hf_h : f (h xm) = φ (f xm) := by
     change (eR (eR.symm (gR (eR xm)))).val = φ (f xm)
-    simp [eR, gR]
+    simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, IsEmbedding.toHomeomorph_apply_coe,
+        Homeomorph.apply_symm_apply, eR, gR]
   rw [hf_h, hxm] at hf_fix
   have h1 : ¬m ≤ a := by linarith
   have h2 : m ≤ m := le_refl m
@@ -1339,7 +1324,7 @@ theorem exists_clopen_sep_of_zeroDimensional_lindelof [LindelofSpace X] [ZeroDim
     simp only [mem_iUnion, mem_univ, iff_true]
     by_cases hxB : x ∈ B
     · exact ⟨1, by simp [Set.disjoint_right.1 hAB hxB]⟩
-    · exact ⟨0, by simp [hxB]⟩
+    · exact ⟨0, by simp only [Fin.isValue, ↓reduceIte, mem_compl_iff, hxB, not_false_eq_true]⟩
   have hUo : ∀ i : Fin 2, IsOpen (if i = 0 then Bᶜ else Aᶜ) := fun i ↦ by
     fin_cases i
     · exact hBc.isOpen_compl
@@ -1360,7 +1345,8 @@ theorem exists_clopen_sep_of_zeroDimensional_lindelof [LindelofSpace X] [ZeroDim
     fin_cases i
     · exact hi
     · exfalso
-      have h1 : x ∈ Aᶜ := by simpa using hVU 1 hi
+      have h1 : x ∈ Aᶜ := by simpa only [mem_compl_iff, Fin.isValue, one_ne_zero,
+          ↓reduceIte] using hVU 1 hi
       exact h1 hxA
   have hBV1 : B ⊆ V 1 := by
     intro x hxB
@@ -1368,7 +1354,7 @@ theorem exists_clopen_sep_of_zeroDimensional_lindelof [LindelofSpace X] [ZeroDim
     obtain ⟨i, hi⟩ := mem_iUnion.1 hx
     fin_cases i
     · exfalso
-      have h0 : x ∈ Bᶜ := by simpa using hVU 0 hi
+      have h0 : x ∈ Bᶜ := by simpa only [mem_compl_iff, Fin.isValue, ↓reduceIte] using hVU 0 hi
       exact h0 hxB
     · exact hi
   have hUV : V 0 ∪ V 1 = univ := by
@@ -1494,7 +1480,7 @@ theorem embeddableInRealLine_countableDimensional [EmbeddableInRealLine X] :
     ext x
     simp only [mem_iUnion, mem_univ, iff_true]
     by_cases hx : f x ∈ Q
-    · exact ⟨0, by simp [A, hx]⟩
+    · exact ⟨0, by simp only [preimage_compl, ↓reduceIte, mem_preimage, hx, A]⟩
     · exact ⟨1, by simp [A, hx]⟩
   have hQ_dense : Dense Q := Rat.denseRange_cast
   have hQc_dense : Dense Qᶜ := by
@@ -1542,21 +1528,6 @@ theorem nonempty_subsingleton_not_nowhereLocallyCompact [Nonempty X] [Subsinglet
     ¬NowhereLocallyCompactSpace X := by
   have _ : HasIsolatedPoint X := nonempty_subsingleton_hasIsolatedPoint
   exact hasIsolatedPoint_not_nowhereLocallyCompact
-
-/-- Every nonempty subsingleton space admits a topological group structure. -/
-theorem nonempty_subsingleton_admitsTopologicalGroupStructure [Nonempty X] [Subsingleton X] :
-    AdmitsTopologicalGroupStructure X := by
-  obtain ⟨x₀⟩ := ‹Nonempty X›
-  let g : Group X :=
-    { mul := fun _ _ ↦ x₀
-      one := x₀
-      inv := fun _ ↦ x₀
-      mul_assoc := fun _ _ _ ↦ Subsingleton.elim _ _
-      one_mul := fun _ ↦ Subsingleton.elim _ _
-      mul_one := fun _ ↦ Subsingleton.elim _ _
-      inv_mul_cancel := fun _ ↦ Subsingleton.elim _ _ }
-  exact ⟨g, { continuous_mul := continuous_of_discreteTopology
-              continuous_inv := continuous_of_discreteTopology }⟩
 
 /-- Every connected `T₁` space with an isolated point has at most one point. -/
 theorem connected_t1_hasIsolatedPoint_subsingleton [PreconnectedSpace X] [T1Space X]
@@ -1622,7 +1593,7 @@ theorem connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
     obtain ⟨p, ⟨gp, rfl⟩, hpV⟩ := hOV
     rintro q ⟨gq, rfl⟩
     refine mem_iUnion.2 ⟨gp.symm.trans gq, gp d, hpV, ?_⟩
-    simp
+    simp only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply]
   have hUsubclO : U ⊆ closure O := by
     rintro z hz
     obtain ⟨h, w, hwV, rfl⟩ := mem_iUnion.1 hz
@@ -1666,7 +1637,7 @@ theorem connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
     rcases hhzD with ⟨⟨w, hwO⟩, _, hweq⟩ | ⟨⟨w, hwc⟩, _, hweq⟩
     · have hhzO : h z ∈ O := hweq ▸ hwO
       obtain ⟨g, hg⟩ := hhzO
-      exact ⟨g.trans h.symm, by simp [hg]⟩
+      exact ⟨g.trans h.symm, by simp only [Homeomorph.trans_apply, hg, Homeomorph.symm_apply_apply]⟩
     · exact (hwc (by rw [show w = h z from hweq]; exact hhzcl)).elim
   have hOeqcl : O = closure O := Subset.antisymm subset_closure hclO_sub_O
   have hOeqU : O = U := Subset.antisymm hOsubU (hUsubclO.trans hclO_sub_O)
@@ -1751,7 +1722,7 @@ theorem discrete_countable_linearlyOrderable [DiscreteTopology X] [Countable X] 
     rw [heq]
     exact hlt_open.inter hgt_open
   intro s _
-  have : s = ⋃ x ∈ s, ({x} : Set X) := by ext y; simp
+  have : s = ⋃ x ∈ s, ({x} : Set X) := by ext y; simp only [biUnion_of_singleton]
   rw [this]
   exact isOpen_biUnion fun x _ ↦ hsingle x
 
@@ -1774,7 +1745,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
   have hab : a < b := by
     have h1 := hεZlt n
     have h2 := hεZlt (n + 1)
-    dsimp [a, b]
+    dsimp only [a, b]
     linarith
   have hcov_ab : Icc a b ⊆ ⋃ i, U i := by rw [hUcov]; exact subset_univ _
   obtain ⟨δ, hδpos, hLeb⟩ := lebesgue_number_lemma_of_metric isCompact_Icc hUo hcov_ab
@@ -1789,7 +1760,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     have hmul : (1 / ((N : ℝ) + 1)) * (b - a) < (η / (b - a)) * (b - a) :=
       mul_lt_mul_of_pos_right hN (by linarith)
     have hba : (b - a) ≠ 0 := by linarith
-    calc step = (1 / ((N : ℝ) + 1)) * (b - a) := by dsimp [step]; ring
+    calc step = (1 / ((N : ℝ) + 1)) * (b - a) := by dsimp only [step]; ring
       _ < (η / (b - a)) * (b - a) := hmul
       _ = η := div_mul_cancel₀ η hba
   have hstep_δ : step < δ / 3 := hstep_lt.trans_le (min_le_left _ _)
@@ -1806,13 +1777,13 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     have hmul : ((N : ℝ) + 1) * step = b - a := mul_div_cancel₀ _ hNpos.ne'
     have hmid_mem : mid ∈ Icc a b := by
       constructor
-      · dsimp [mid]; nlinarith
-      · dsimp [mid]; nlinarith
+      · dsimp only [mid]; nlinarith
+      · dsimp only [mid]; nlinarith
     obtain ⟨i, hi⟩ := hLeb mid hmid_mem
     refine ⟨i, fun x hx ↦ hi ?_⟩
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     simp only [J, mem_Ioo] at hx
-    dsimp [mid]
+    dsimp only [mid]
     constructor <;> linarith [hx.1, hx.2, hstep_δ]
   choose c hc using hJsubU
   have hmul : ((N : ℝ) + 1) * step = b - a := mul_div_cancel₀ _ hNpos.ne'
@@ -1838,7 +1809,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     refine ⟨⟨k0, hk0lt⟩, ?_⟩
     simp only [J, mem_Ioo]
     have hba : b - a ≠ 0 := by linarith
-    have htx : x - a = t * (b - a) := by dsimp [t]; rw [div_mul_cancel₀ _ hba]
+    have htx : x - a = t * (b - a) := by dsimp only [t]; rw [div_mul_cancel₀ _ hba]
     by_cases hle : Nat.floor (t * ((N : ℝ) + 1)) ≤ N
     · have hk0eq : k0 = Nat.floor (t * ((N : ℝ) + 1)) := min_eq_right hle
       have hfl1 : (k0 : ℝ) ≤ t * ((N : ℝ) + 1) := hk0eq ▸ Nat.floor_le (by positivity)
@@ -1890,7 +1861,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
           have hkN : k.val ≤ N := Nat.lt_succ_iff.1 k.isLt
           omega
       exact (ncard_le_ncard hsub (toFinite _)).trans
-        ((ncard_insert_le _ _).trans (by simp))
+        ((ncard_insert_le _ _).trans (by simp only [ncard_singleton, Nat.reduceAdd, Std.le_refl]))
     · rw [not_nonempty_iff_eq_empty.1 hne, ncard_empty]
       exact Nat.zero_le 2
   · intro k x hx hlt
@@ -1898,7 +1869,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     by_contra hne0
     have hk1 : (1 : ℝ) ≤ (k.val : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hne0
     have : step ≤ (k.val : ℝ) * step := by nlinarith
-    dsimp [a] at hx
+    dsimp only [a] at hx
     linarith
   · intro k x hx hgt
     simp only [J, mem_Ioo] at hx
@@ -1907,7 +1878,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     have hk1 : ((k.val : ℝ) + 1) ≤ (N : ℝ) := by exact_mod_cast hklt
     have : ((k.val : ℝ) + 1) * step ≤ (N : ℝ) * step := by nlinarith
     have hNstep : (N : ℝ) * step = b - a - step := by linarith
-    dsimp [a, b] at hx hNstep
+    dsimp only [b, a] at hx hNstep
     linarith
 
 /-- Every open interval cover of `ℝ` (with finitely many open sets) admits an open refinement of
@@ -2187,7 +2158,7 @@ private theorem nonempty_homeomorph_real_of_isOpen_isPreconnected {W : Set ℝ} 
         invFun := fun t ↦ ⟨a + Real.exp t, by change a < a + Real.exp t; linarith [Real.exp_pos t]⟩
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
-        right_inv := fun t ↦ by simp [Real.log_exp]
+        right_inv := fun t ↦ by simp only [add_sub_cancel_left, Real.log_exp]
         continuous_toFun := (continuous_subtypeVal.sub continuous_const).log
           (fun x : Ioi a ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.add Real.continuous_exp).subtype_mk
@@ -2217,7 +2188,7 @@ private theorem nonempty_homeomorph_real_of_isOpen_isPreconnected {W : Set ℝ} 
         invFun := fun t ↦ ⟨b - Real.exp t, by change b - Real.exp t < b; linarith [Real.exp_pos t]⟩
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
-        right_inv := fun t ↦ by simp [Real.log_exp]
+        right_inv := fun t ↦ by simp only [sub_sub_cancel, Real.log_exp]
         continuous_toFun := (continuous_const.sub continuous_subtypeVal).log
           (fun x : Iio b ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.sub Real.continuous_exp).subtype_mk
@@ -2335,7 +2306,8 @@ private theorem exists_isLUB_of_preconnected_orderTopology [LinearOrder X] [Orde
   let L : Set X := {x : X | ∃ y ∈ s, x < y}
   let R : Set X := {x : X | ∀ y ∈ s, y < x}
   have hLo : IsOpen L := by
-    have heq : L = ⋃ y ∈ s, Iio y := by ext x; simp [L]
+    have heq : L = ⋃ y ∈ s, Iio y := by ext x; simp only [mem_ofPred_eq, mem_iUnion, mem_Iio,
+        exists_prop, L]
     rw [heq]
     exact isOpen_biUnion fun _ _ ↦ isOpen_Iio
   have hRo : IsOpen R := by
@@ -2396,7 +2368,7 @@ private noncomputable def realSquash (t : ℝ) : ℝ := t / (1 + |t|)
 
 private theorem realSquash_bounds (t : ℝ) : -1 < realSquash t ∧ realSquash t < 1 := by
   have hpos : 0 < 1 + |t| := by positivity
-  dsimp [realSquash]
+  dsimp only [realSquash]
   constructor
   · rw [lt_div_iff₀ hpos]
     have := neg_abs_le t
@@ -2409,7 +2381,7 @@ private theorem realSquash_strictMono : StrictMono realSquash := by
   intro a b hab
   have ha : 0 < 1 + |a| := by positivity
   have hb : 0 < 1 + |b| := by positivity
-  dsimp [realSquash]
+  dsimp only [realSquash]
   rw [div_lt_div_iff₀ ha hb]
   rcases le_or_gt 0 a with ha0 | ha0
   · have hb0 : 0 ≤ b := ha0.trans hab.le
@@ -2426,7 +2398,7 @@ private theorem realSquash_rat_dense {u v : ℝ} (hu : -1 < u) (huv : u < v) (hv
   let inv : ℝ → ℝ := fun y ↦ y / (1 - |y|)
   have hinv_eq : ∀ y : ℝ, -1 < y → y < 1 → realSquash (inv y) = y := fun y hy1 hy2 ↦ by
     have h1 : 0 < 1 - |y| := by rw [sub_pos, abs_lt]; exact ⟨hy1, hy2⟩
-    dsimp [realSquash, inv]
+    dsimp only [realSquash, inv]
     rw [abs_div, abs_of_pos h1]
     have hsum : 1 + |y| / (1 - |y|) = 1 / (1 - |y|) := by field_simp [h1.ne']; ring
     rw [hsum]
@@ -2541,7 +2513,7 @@ theorem connected_linearlyOrderable_separable_exists_ordConnected_homeo
           lt_of_lt_of_le (hg_range d₀).1 (le_csSup hb ⟨d₀, hd₀, rfl⟩)
         obtain ⟨q, hq1, hq2⟩ := realSquash_rat_dense hlo hlt (hg_range d).2
         let a : D' := eQ.symm q
-        have hga : g a = realSquash (q : ℝ) := by simp [g, a]
+        have hga : g a = realSquash (q : ℝ) := by simp only [OrderIso.apply_symm_apply, g, a]
         have had : a < d := hg_mono.lt_iff_lt.1 (hga.symm ▸ hq2)
         have hle : g a ≤ sSup (g '' {a : D' | a.val < d.val}) := le_csSup hb ⟨a, had, rfl⟩
         linarith

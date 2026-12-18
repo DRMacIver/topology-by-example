@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.Metrizable.Uniformity
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Paracompactness, countable paracompactness and the countable chain condition

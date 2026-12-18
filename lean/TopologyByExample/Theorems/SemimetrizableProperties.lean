@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.GDelta.Basic
 public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
-public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.SeparationMore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Semimetrizable spaces, symmetrizable Fréchet spaces and well-based spaces

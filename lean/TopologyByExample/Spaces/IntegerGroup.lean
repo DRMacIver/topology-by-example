@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Data.Finsupp.Lex
-public import Mathlib.Topology.Algebra.Order.Group
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties

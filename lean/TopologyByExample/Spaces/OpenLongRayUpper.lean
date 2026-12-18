@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
-public import TopologyByExample.Spaces.LongCircle
 
 /-!
 # The upper set topology on the open long ray

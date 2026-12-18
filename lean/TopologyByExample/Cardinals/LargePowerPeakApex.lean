@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.LargePowerPlateauBase
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Cardinals.TinyBundle005
 
 /-!
 # Character above the size of a space larger than the continuum

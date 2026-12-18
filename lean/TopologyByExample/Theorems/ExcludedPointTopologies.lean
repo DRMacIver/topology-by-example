@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Operators.SparseTwin001
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Excluded point topologies

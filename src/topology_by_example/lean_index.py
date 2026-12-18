@@ -481,7 +481,12 @@ def parse_lean_file(
         first_line = lines[start_idx].strip()
 
         # Scope commands
-        m_ns = _NAMESPACE_RE.match(first_line)
+        ns_line = first_line
+        if ns_line == "namespace":
+            rest = " ".join(l.strip() for l in lines[start_idx + 1 : end_idx] if l.strip())
+            if rest:
+                ns_line = f"namespace {rest}"
+        m_ns = _NAMESPACE_RE.match(ns_line)
         if m_ns:
             scope_stack.append(("namespace", m_ns.group(1), len(variables)))
             continue

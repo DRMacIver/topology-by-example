@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactSequenceClosure
-import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-import all TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 import Mathlib.Data.Set.FiniteExhaustion
+import all TopologyByExample.Theorems.CompactHausdorffBatch14PFA
+import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+public import TopologyByExample.Theorems.CompactSequenceClosure
 
 /-!
 # Sequentiality of countably tight compacta in Model 12

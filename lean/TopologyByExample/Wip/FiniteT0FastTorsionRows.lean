@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastJoinRows
 public import TopologyByExample.Wip.FiniteT0FastPerfectRows
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

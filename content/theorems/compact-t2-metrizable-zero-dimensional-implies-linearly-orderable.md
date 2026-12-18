@@ -1,7 +1,7 @@
 ---
 name: Zero-dimensional compact metrizable spaces are linearly orderable
 kind: implication
-hypotheses: [compact, t2, metrizable, zero-dimensional]
+hypotheses: [compact, metrizable, zero-dimensional]
 conclusion: linearly-orderable
 status: lean
 lean: TopologyByExample.CompactHausdorff.compact_t2_metrizable_zeroDimensional_linearlyOrderable

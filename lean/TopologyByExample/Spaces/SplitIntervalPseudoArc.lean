@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CountableDispersionSet
 
 /-!
 # Copies of the pseudo-arc parametrized by the split interval
@@ -40,7 +41,38 @@ private theorem height_surjective :
     Function.Surjective (height : Space → PseudoArcConstruction.Space) :=
   fun p ↦ ⟨collapse _ _ (Classical.arbitrary DoubleArrow, p), height_collapse _⟩
 
+/-- The product of the split interval and the pseudo-arc maps onto the bouquet. -/
+theorem separableSpace : SeparableSpace Space := by
+  have h : Function.Surjective (collapse DoubleArrow PseudoArcConstruction.Space) :=
+    ClosedSetCollapse.surjective ⟨(Classical.arbitrary DoubleArrow,
+      (⊥ : PseudoArcConstruction.Space)), rfl⟩
+  exact h.denseRange.separableSpace continuous_collapse
+
 instance instNontrivial : Nontrivial Space := height_surjective.nontrivial
+
+/-- A countable set misses some entire punctured copy of the pseudo-arc. -/
+theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet Space := by
+  rintro ⟨D, hc, hd⟩
+  let index : Space → DoubleArrow :=
+    OnePoint.rec (Classical.arbitrary DoubleArrow) (fun p ↦ p.val.1)
+  obtain ⟨d, hd'⟩ : ∃ d, d ∉ index '' D := by
+    by_contra! h
+    exact DoubleArrow.not_countable (countable_univ_iff.mp
+      ((hc.image index).mono fun i _ ↦ h i))
+  let f : PseudoArcConstruction.Space → Space := fun p ↦ collapse _ _ (d, p)
+  have ht : IsTotallyDisconnected ({⊥}ᶜ : Set PseudoArcConstruction.Space) := by
+    intro S hS hconn
+    have hsub : f '' S ⊆ Dᶜ := by
+      rintro _ ⟨p, hp, rfl⟩ h
+      let y : ↥(bottomFiber DoubleArrow PseudoArcConstruction.Space)ᶜ := ⟨(d, p), hS hp⟩
+      have he : f p = (y : Space) := (ClosedSetCollapse.collapse_eq_coe_iff _ _ y).mpr rfl
+      exact hd' ⟨f p, h, by rw [he]; rfl⟩
+    have hs := hd _ hsub (hconn.image f (continuous_radial d).continuousOn)
+    intro x hx y hy
+    have e : f x = f y := hs (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
+    simpa only [f, height_collapse] using congrArg height e
+  have : HasDispersionPoint PseudoArcConstruction.Space := { exists_point := ⟨⊥, ht⟩ }
+  exact PseudoArcConstruction.not_biconnected inferInstance
 
 instance instTotallyPathDisconnectedSpace : TotallyPathDisconnectedSpace Space := by
   let := PseudoArcConstruction.totallyPathDisconnectedSpace

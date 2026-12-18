@@ -6,13 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Sum.Lattice
-public import Mathlib.Topology.Order.IsLUB
-public import Mathlib.Topology.Sequences
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.OrderIntervals
-public import TopologyByExample.Theorems.OrderTopology
 
 /-!
 # The ordered space `ω₁ + 1 + ω*`

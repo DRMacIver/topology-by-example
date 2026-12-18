@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4944
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.compactHausdorffFrontierCardAtMostCNotSeqCompact_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award independence resolution (consistent_not) under CH (c = aleph_1): a ZFC 2^{<omega_1}
+  splitting tree of infinite subsets of N with disjoint cluster-point neighborhoods proves every
+  compact Hausdorff space that is not sequentially compact has cardinality >= 2^{aleph_1}, which
+  exceeds c = aleph_1 under CH.

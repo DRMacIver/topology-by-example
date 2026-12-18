@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.SeparationVariants
 
 /-!

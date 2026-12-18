@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
-public import TopologyByExample.Spaces.HewittBands
+public import TopologyByExample.Spaces.TinyBundle017
 
 /-!
 # Hewitt's condensed Bernstein totally path-disconnected corkscrew

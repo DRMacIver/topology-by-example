@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.IrregularLattice
-public import TopologyByExample.Theorems.ClosedCountablyCompactCover
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
+public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # The complete Bernstein space over the irregular lattice topology

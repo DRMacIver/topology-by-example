@@ -26,13 +26,8 @@ properties:
 - homeomorphism-fixed-point-property
 order: 13
 sparse:
-  certificate: certificates/compact-connected-cw-complexes/manifest.json
+  witnesses: certificates/compact-connected-cw-complexes/witnesses.json
   allow_unresolved: true
-lean:
-  module: TopologyByExample.Slices.CompactConnectedCWComplexes.StudyClassification
-  correctness: TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.classify_correct
-  coverage: TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.topology_cover
-  bounds: TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.bounds
 ---
 This page classifies the combinations of nineteen algebraic, dimensional and
 symmetry properties of [compact](../properties/compact.md) [connected](../properties/connected.md)

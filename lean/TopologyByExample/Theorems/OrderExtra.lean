@@ -5,24 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.OrderTopology
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.CountableOrdinalSpaces
-public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.MichaelLine
-public import TopologyByExample.Spaces.FortissimoCardinalities
-public import TopologyByExample.Spaces.WeakHilbert
+public import Mathlib.Topology.Order.Separable
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.NovakProperties
-public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
-public import Mathlib.Algebra.Module.TransferInstance
-public import Mathlib.Topology.Order.Separable
-public import Mathlib.Analysis.Convex.Contractible
+public import TopologyByExample.Spaces.MichaelLine
+public import TopologyByExample.Spaces.TinyBundle016
+public import TopologyByExample.Spaces.SparseTwin033
+public import TopologyByExample.Spaces.WeakHilbert
+public import TopologyByExample.Theorems.EngelkingIntegration
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compatible orders, real vector spaces and hereditary realcompactness
@@ -255,9 +247,10 @@ theorem contractible_of_vector [h : RealVectorTopologySpace X] : ContractibleSpa
   infer_instance
 
 /-- Straight segments join any two points by an arc. -/
-theorem arcConnected_of_vector [h : RealVectorTopologySpace X] : ArcConnectedSpace X := by
+theorem injectivelyPathConnected_of_vector
+    [h : RealVectorTopologySpace X] : InjectivelyPathConnectedSpace X := by
   obtain ⟨g, m, ht, hs⟩ := h.out
-  exact arcConnectedSpace_of_real_vector_space
+  exact injectivelyPathConnectedSpace_of_real_vector_space
 
 /-- Vector addition supplies a compatible group structure. -/
 theorem group_of_vector [h : RealVectorTopologySpace X] : AdmitsTopologicalGroupStructure X := by

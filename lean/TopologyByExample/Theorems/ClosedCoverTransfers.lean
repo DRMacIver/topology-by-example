@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.FactorTransfers
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Transfers along a finite closed cover

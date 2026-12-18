@@ -6,9 +6,7 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Theorems.MapConsequences
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Connected intervals and arcs in linearly ordered spaces

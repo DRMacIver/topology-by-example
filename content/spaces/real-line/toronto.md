@@ -1,6 +1,9 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.TargetSpaceClosures.not_toronto_real
+lean: TopologyByExample.real_not_toronto
 ---
-The closed unit interval $[0, 1] \subseteq \mathbb{R}$ is a compact subspace of cardinality $\mathfrak{c} = |\mathbb{R}|$, whereas $\mathbb{R}$ is not compact, so $[0, 1]$ is not homeomorphic to $\mathbb{R}$. $\blacksquare$
+The punctured line $\mathbb R\setminus\{0\}$ has the same cardinality
+as $\mathbb R$ because it contains the image of the injective exponential
+map. Its negative and positive rays separate it, so it cannot be
+homeomorphic to the connected real line. $\blacksquare$

@@ -5,18 +5,29 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.MetricSpace.ProperSpace.Real
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
+public import Mathlib.Topology.AlexandrovDiscrete
+public import Mathlib.Topology.Compactness.CountablyCompact
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.ExtremallyDisconnected
+public import Mathlib.Topology.PartitionOfUnity
+public import Mathlib.Topology.Separation.PerfectlyNormal
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Theorems.PrueferPart01`
+
+Split from `TopologyByExample/Theorems/SparseTwin003.lean` for faster parallel builds.
+
+This file was written by Antigravity (Google's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.PrueferPart01
+section _Consolidated_010
 
 /-!
 # Prüfer attachment and corridor theorems (part 1)
@@ -59,13 +70,13 @@ def fibreHalfLine : Fibre ≃ₜ Ici (0 : ℝ) where
     exact ⟨div_nonneg u.property hu.le, (div_lt_one hu).mpr (by linarith)⟩⟩
   left_inv t := by
     apply Subtype.ext
-    dsimp
+    dsimp only
     have ht : 1 - (t : ℝ) ≠ 0 := ne_of_gt (sub_pos.mpr t.property.2)
     field_simp [ht]
     ring
   right_inv u := by
     apply Subtype.ext
-    dsimp
+    dsimp only
     have hu : 1 + (u : ℝ) ≠ 0 := by
       linarith [show (0 : ℝ) ≤ u from u.property]
     field_simp [hu]
@@ -91,15 +102,15 @@ def halfLineSlitComplement : Ici (0 : ℝ) ≃ₜ (Complex.slitPlaneᶜ : Set �
     simp only [mem_compl_iff, Complex.mem_slitPlane_iff, not_or, not_lt, ne_eq,
       not_not] at hz
     exact neg_nonneg.mpr hz.1⟩
-  left_inv u := by ext; simp
+  left_inv u := by ext; simp only [Complex.neg_re, Complex.ofReal_re, neg_neg]
   right_inv z := by
     apply Subtype.ext
     apply Complex.ext
-    · simp
+    · simp only [Complex.ofReal_neg, neg_neg, Complex.ofReal_re]
     · have hz := z.property
       simp only [mem_compl_iff, Complex.mem_slitPlane_iff, not_or, not_lt, ne_eq,
         not_not] at hz
-      simpa using hz.2.symm
+      simpa only [Complex.ofReal_neg, neg_neg, Complex.ofReal_im] using hz.2.symm
   continuous_toFun := by fun_prop
   continuous_invFun := continuous_induced_rng.mpr
     (Complex.continuous_re.comp continuous_subtypeVal).neg
@@ -110,7 +121,9 @@ def fibreSlitComplement : Fibre ≃ₜ (Complex.slitPlaneᶜ : Set ℂ) :=
 
 @[simp] theorem fibreSlitComplement_zero :
     (fibreSlitComplement fibreZero : ℂ) = 0 := by
-  simp [fibreSlitComplement, fibreHalfLine, halfLineSlitComplement, fibreZero]
+  simp only [fibreSlitComplement, fibreHalfLine, halfLineSlitComplement, fibreZero, Ico.mk_zero,
+      Homeomorph.trans_apply, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Ico.coe_zero,
+      sub_zero, div_one, Complex.ofReal_zero, neg_zero]
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -188,7 +201,7 @@ theorem denseRange_old (e : X ≃ₜ Complex.slitPlane) : DenseRange (old e) := 
   convert hwhole using 1
   funext x
   apply (coordinate e).injective
-  simp
+  simp only [coordinate_old, Function.comp_apply, Homeomorph.apply_symm_apply]
 
 /-- The closed coordinate disk of radius `r` at the new origin. -/
 def originDisk (e : X ≃ₜ Complex.slitPlane) (r : ℝ) : Set (Attached e) :=
@@ -209,7 +222,8 @@ theorem originDisk_mem_nhds (e : X ≃ₜ Complex.slitPlane) {r : ℝ} (hr : 0 <
 theorem old_preimage_originDisk (e : X ≃ₜ Complex.slitPlane) (r : ℝ) :
     old e ⁻¹' originDisk e r = {x | ‖(e x : ℂ)‖ ≤ r} := by
   ext x
-  simp [originDisk, Metric.mem_closedBall, dist_zero_right]
+  simp only [originDisk, mem_preimage, coordinate_old, Metric.mem_closedBall, dist_zero_right,
+      mem_ofPred_eq]
 
 /-- The positive real radius in the old chart approaches the new fibre's origin. -/
 def incoming (e : X ≃ₜ Complex.slitPlane) (r : ℝ) : Attached e :=
@@ -218,7 +232,7 @@ def incoming (e : X ≃ₜ Complex.slitPlane) (r : ℝ) : Attached e :=
 @[simp] theorem incoming_zero (e : X ≃ₜ Complex.slitPlane) :
     incoming e 0 = origin e := by
   apply (coordinate e).injective
-  simp [incoming]
+  simp only [incoming, Complex.ofReal_zero, Homeomorph.apply_symm_apply, coordinate_origin]
 
 /-- The incoming radius, including its new endpoint, is continuous. -/
 theorem continuous_incoming (e : X ≃ₜ Complex.slitPlane) : Continuous (incoming e) :=
@@ -228,7 +242,7 @@ theorem continuous_incoming (e : X ≃ₜ Complex.slitPlane) : Continuous (incom
 theorem incoming_pos (e : X ≃ₜ Complex.slitPlane) {r : ℝ} (hr : 0 < r) :
     incoming e r = old e (e.symm ⟨(r : ℂ), Or.inl hr⟩) := by
   apply (coordinate e).injective
-  simp [incoming]
+  simp only [incoming, Homeomorph.apply_symm_apply, coordinate_old]
 
 /-- The old incoming arc converges to the new origin. -/
 theorem tendsto_incoming_zero (e : X ≃ₜ Complex.slitPlane) :
@@ -253,7 +267,8 @@ def doubleAngle : Ioo (-(Real.pi / 2)) (Real.pi / 2) ≃o Ioo (-Real.pi) Real.pi
   invFun x := ⟨x / 2, by constructor <;> linarith [x.property.1, x.property.2]⟩
   left_inv x := by ext; dsimp; ring
   right_inv x := by ext; dsimp; ring
-  map_rel_iff' := by intro x y; change 2 * (x : ℝ) ≤ 2 * (y : ℝ) ↔ x ≤ y; simp
+  map_rel_iff' := by intro x y; change 2 * (x : ℝ) ≤ 2 * (y : ℝ) ↔ x ≤ y; simp only [Nat.ofNat_pos,
+      mul_le_mul_iff_right₀, Subtype.coe_le_coe]
 
 /-- A real coordinate for the imaginary part of the logarithm strip. -/
 def angle : ℝ ≃ₜ Ioo (-Real.pi) Real.pi :=
@@ -263,7 +278,7 @@ def angle : ℝ ≃ₜ Ioo (-Real.pi) Real.pi :=
 def planeLogStrip : (ℝ × ℝ) ≃ₜ {z : ℂ | z.im ∈ Ioo (-Real.pi) Real.pi} where
   toFun p := ⟨⟨p.1, angle p.2⟩, (angle p.2).property⟩
   invFun z := (z.val.re, angle.symm ⟨z.val.im, z.property⟩)
-  left_inv p := by simp
+  left_inv p := by simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply, Prod.mk.eta]
   right_inv z := by
     apply Subtype.ext
     apply Complex.ext
@@ -313,7 +328,10 @@ theorem isCompact_fibreTube (e : X ≃ₜ Complex.slitPlane) (t : Fibre) (ε : �
 
 @[simp] theorem planeCoordinate_fibre (e : X ≃ₜ Complex.slitPlane) (t : Fibre) :
     planeCoordinate e (fibre e t) = (-(fibreHalfLine t : ℝ), 0) := by
-  simp [planeCoordinate, fibreSlitComplement, halfLineSlitComplement]
+  simp only [planeCoordinate, Homeomorph.trans_apply, coordinate_fibre, fibreSlitComplement,
+      halfLineSlitComplement, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+      ContinuousLinearEquiv.coe_toHomeomorph, Complex.equivRealProdCLM_apply, Complex.neg_re,
+      Complex.ofReal_re, Complex.neg_im, Complex.ofReal_im, neg_zero]
 
 /-- Every compact initial segment of the new fibre has an explicit compact tube. -/
 theorem fibre_initial_subset_interior_tube (e : X ≃ₜ Complex.slitPlane)
@@ -348,12 +366,12 @@ theorem image_initial_fibre (e : X ≃ₜ Complex.slitPlane) (t : Fibre) :
     have hst : s ≤ t := fibreHalfLineOrder.le_iff_le.mp (by
       change (fibreHalfLine s : ℝ) ≤ fibreHalfLine t
       rw [hsu]
-      dsimp [u]
+      dsimp only [u]
       linarith)
     refine ⟨fibre e s, ⟨s, hst, rfl⟩, ?_⟩
     rw [planeCoordinate_fibre, hsu]
     apply Prod.ext
-    · simp [u]
+    · simp only [neg_neg, u]
     · exact hzero.symm
 
 /-- A rectangle of thickness `ε` around a horizontal segment lies in its metric thickening. -/
@@ -367,14 +385,14 @@ theorem rectangle_subset_cthickening {a ε : ℝ} (ha : a ≤ 0) (hε : 0 ≤ ε
   apply Metric.mem_cthickening_of_dist_le p q ε _ hq
   rw [Prod.dist_eq, max_le_iff, Real.dist_eq, Real.dist_eq]
   constructor
-  · dsimp [q]
+  · dsimp only [q]
     rw [abs_le]
     rcases le_total p.1 a with hpa | hap
     · rw [min_eq_right (hpa.trans ha), max_eq_left hpa]
       constructor <;> linarith [hp.1, hp.2]
     · rcases le_total p.1 0 with hp0 | h0p
       · rw [min_eq_right hp0, max_eq_right hap]
-        simp [hε]
+        simp only [sub_self, Left.neg_nonpos_iff, hε, and_self]
       · rw [min_eq_left h0p, max_eq_right ha]
         constructor <;> linarith [hp.1, hp.2]
   · simpa only [q, sub_zero, abs_le, mem_Icc] using hy
@@ -699,13 +717,13 @@ theorem ladder_injective : Function.Injective (fun p : ℕ × Fibre ↦ ladder p
   have hchart : ladderChart p.1 p.2 = ladderChart q.1 q.2 := Sum.inl.inj hpq
   have hn : p.1 = q.1 := by
     have := congrArg Prod.snd hchart
-    dsimp [ladderChart] at this
+    dsimp only [ladderChart] at this
     exact_mod_cast this
   have ht : p.2 = q.2 := by
     apply fibreHalfLine.injective
     apply Subtype.ext
     have := congrArg Prod.fst hchart
-    dsimp [ladderChart] at this
+    dsimp only [ladderChart] at this
     rw [hn] at this
     linarith
   exact Prod.ext hn ht
@@ -722,7 +740,8 @@ theorem ladder_origin_mem_disk_iff (j n : ℕ) :
     ladder n fibreZero ∈ originDisk planeSlit (Real.exp (-(j : ℝ))) ↔ j ≤ n := by
   simp only [originDisk, mem_preimage, Metric.mem_closedBall, dist_zero_right,
     norm_coordinate_ladder]
-  have hz : (fibreHalfLine fibreZero : ℝ) = 0 := by simp [fibreHalfLine, fibreZero]
+  have hz : (fibreHalfLine fibreZero : ℝ) = 0 := by simp only [fibreHalfLine, fibreZero,
+      Ico.mk_zero, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Ico.coe_zero, sub_zero, div_one]
   rw [hz, zero_sub, Real.exp_le_exp, neg_le_neg_iff]
   exact_mod_cast Iff.rfl
 
@@ -747,7 +766,7 @@ theorem ladder_compact_eventually_subset {K : Set Fibre} (hK : IsCompact K)
   obtain ⟨t, hKt⟩ := compact_subset_initial hK
   have hzero : (coordinate planeSlit).symm (0 : ℂ) = origin planeSlit := by
     apply (coordinate planeSlit).injective
-    simp
+    simp only [Homeomorph.apply_symm_apply, coordinate_origin]
   have hpre : (coordinate planeSlit).symm ⁻¹' U ∈ 𝓝 (0 : ℂ) := by
     exact (coordinate planeSlit).symm.continuous.continuousAt.preimage_mem_nhds
       (by simpa only [hzero] using hU)
@@ -759,7 +778,7 @@ theorem ladder_compact_eventually_subset {K : Set Fibre} (hK : IsCompact K)
     simpa only [originDisk, mem_preimage, Metric.mem_closedBall, dist_zero_right] using this
   have hmem := hball (by
     simpa only [Metric.mem_ball, dist_zero_right] using hnorm.trans_lt (half_lt_self hε))
-  simpa using hmem
+  simpa only [mem_preimage, Homeomorph.symm_apply_apply] using hmem
 
 end TopologyByExample.PrueferAttachment
 end
@@ -811,11 +830,12 @@ theorem continuous_relativeHeight :
 
 /-- The untruncated coordinate fixes all nonpositive heights. -/
 theorem relativeCore_of_nonpos (a : ℝ) {y : ℝ} (hy : y ≤ 0) : relativeCore a y = y := by
-  simp [relativeCore, max_eq_right hy]
+  simp only [relativeCore, max_eq_right hy, add_zero, div_one, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, mul_zero]
 
 /-- The localized coordinate fixes the lower half-plane pointwise. -/
 theorem relativeHeight_of_nonpos (a : ℝ) {y : ℝ} (hy : y ≤ 0) :
-    relativeHeight a y = y := by simp [relativeHeight, relativeCore_of_nonpos a hy]
+    relativeHeight a y = y := by simp only [relativeHeight, relativeCore_of_nonpos a hy, min_self]
 
 /-- A nonnegative coefficient gives a strictly increasing untruncated height. -/
 theorem strictMono_relativeCore {a : ℝ} (ha : 0 ≤ a) : StrictMono (relativeCore a) := by
@@ -850,7 +870,7 @@ theorem relativeHeight_zero_coefficient (y : ℝ) :
   simp only [relativeHeight, relativeCore, zero_mul, add_zero]
   apply min_eq_right
   by_cases hy : y ≤ 0
-  · simp [max_eq_right hy]
+  · simp only [max_eq_right hy, add_zero, div_one, Std.le_refl]
   · have hypos : 0 < y := lt_of_not_ge hy
     rw [max_eq_left hypos.le, div_le_iff₀ (by linarith : 0 < 1 + y)]
     nlinarith [sq_nonneg y]
@@ -903,7 +923,7 @@ theorem exists_relativeHeight_zero {v : ℝ} (hv : v < 1) :
     have hy : 0 < y := div_pos hvpos (sub_pos.mpr hv)
     refine ⟨y, ?_⟩
     rw [relativeHeight_zero_coefficient, max_eq_left hy.le]
-    dsimp [y]
+    dsimp only [y]
     field_simp
     ring
 
@@ -1015,7 +1035,8 @@ theorem exists_fixed_upper_strip (c : ℝ → ℝ) (hcont : Continuous c)
   apply congrArg (Prod.mk u)
   apply relativeHeight_of_large ((one_div_pos.mpr hd).le.trans hy)
   have hmul := mul_le_mul_of_nonneg_left hy hd.le
-  have hdy : 1 ≤ d * y := by simpa [hd.ne'] using hmul
+  have hdy : 1 ≤ d * y := by simpa only [one_div, ne_eq, hd.ne', not_false_eq_true,
+      mul_inv_cancel₀] using hmul
   exact hdy.trans (mul_le_mul_of_nonneg_right (le_of_lt (show d < c u from hu))
     ((one_div_pos.mpr hd).le.trans hy))
 
@@ -1185,7 +1206,10 @@ def verticalRay (t : Fibre) : ℝ × ℝ := (0, 1 + (fibreHalfLine t : ℝ))
 
 @[simp] theorem rayPlane_fibre (t : Fibre) :
     rayPlane (fibreSlitComplement t) = verticalRay t := by
-  simp [rayPlane, rayTurn, fibreSlitComplement, halfLineSlitComplement, verticalRay]
+  simp only [rayPlane, rayTurn, fibreSlitComplement, halfLineSlitComplement,
+      Homeomorph.trans_apply, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+      ContinuousLinearEquiv.coe_toHomeomorph, Complex.equivRealProdCLM_apply, Complex.neg_re,
+      Complex.ofReal_re, Complex.neg_im, Complex.ofReal_im, neg_zero, sub_neg_eq_add, verticalRay]
 
 /-- The new fibre is a closed embedded half-open interval in the plane. -/
 theorem isClosedEmbedding_verticalRay : IsClosedEmbedding verticalRay := by
@@ -1208,11 +1232,12 @@ theorem range_verticalRay : range verticalRay = {p : ℝ × ℝ | p.1 = 0 ∧ 1 
     simp only [verticalRay, Homeomorph.apply_symm_apply]
     apply Prod.ext
     · exact hx.symm
-    · dsimp [u]
+    · dsimp only [u]
       ring
 
 @[simp] theorem verticalRay_zero : verticalRay fibreZero = (0, 1) := by
-  simp [verticalRay, fibreHalfLine, fibreZero]
+  simp only [verticalRay, fibreHalfLine, fibreZero, Ico.mk_zero, Homeomorph.homeomorph_mk_coe,
+      Equiv.coe_fn_mk, Ico.coe_zero, sub_zero, div_one, add_zero]
 
 /-- A fixed standard attachment chart maps its new fibre onto the vertical ray. -/
 def verticalRayChart : Attached planeSlit ≃ₜ ℝ × ℝ := (coordinate planeSlit).trans rayPlane
@@ -1253,3 +1278,6 @@ theorem verticalRay_complementary (c : ℝ → ℝ) (hc : ∀ x, 0 ≤ c x)
 
 end TopologyByExample.PrueferAttachment
 end
+
+end
+end _Consolidated_010

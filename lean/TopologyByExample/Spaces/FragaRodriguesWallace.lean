@@ -1,14 +1,205 @@
 /-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.Wallace.TychonoffWallace
-public import TopologyByExample.Spaces.Wallace.NoOmegaBounded
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Spaces.FragaRodriguesWallace`
+
+Sparse DAG bundle of 3 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Spaces.Wallace.Main
+section _Consolidated_001
+
+/-!
+# The concrete Wallace counterexample
+
+This file closes the construction.  All numerical parameters, subsequences, filters,
+ultrafilters, finite character approximations, countable fusions, transfinite extensions, and
+the final topology have been constructed in the imported modules.  The theorem below has no
+mathematical hypothesis.
+
+## Provenance
+
+Adapted from the Lean companion of J. T. Fraga and V. de O. Rodrigues, *The Wallace problem and
+countably compact torsion-free Abelian groups in ZFC* (arXiv:2608.17317, preprint), repository
+https://github.com/vo-rodrigues/wallace-problem-zfc-paper,
+commit `23756864de1f14e272dafb070b97fcdc7cbc75c5`,
+file `lean/Wallace/Main.lean`, released under the Apache License 2.0.
+Changes: ported from Lean 4.30 and Mathlib `v4.30.0` to this repository's pinned Lean and
+Mathlib and to the module system; namespace `Wallace` moved to `TopologyByExample.Wallace`;
+`letI` replaced by `let` (data) or `have` (propositional instances) in proofs; no
+statement changed.
+
+The upstream file was generated with assistance from OpenAI Codex (powered by the GPT-5.6 Sol
+model) under the direction of J. T. Fraga and V. de O. Rodrigues. This port was made by Claude
+(Anthropic's AI model) working under the direction of Lucas Wiman (lucaswiman).
+-/
+
+@[expose] public section
+
+namespace TopologyByExample.Wallace
+
+open TriangularPreprocess
+
+/-- A closed, witness-level form of the main construction.
+
+There is a Hausdorff group topology on the canonical free Abelian group of rank continuum for
+which the nonnegative cone, with its induced topology, is countably compact and is a Wallace
+semigroup.  The explicit `CountablyCompactSpace` conjunct records the principal topological
+conclusion separately, although it is also contained in `IsWallaceSemigroup`. -/
+theorem continuumFreeGroup_positiveCone_isWallace :
+    ∃ topology : TopologicalSpace ContinuumFreeGroup,
+      @IsTopologicalAddGroup ContinuumFreeGroup topology _ ∧
+      @T2Space ContinuumFreeGroup topology ∧
+      @CountablyCompactSpace (positiveCone ContinuumIndex)
+        (TopologicalSpace.induced
+          (fun z : positiveCone ContinuumIndex ↦ (z : ContinuumFreeGroup)) topology) ∧
+      @IsWallaceSemigroup (positiveCone ContinuumIndex)
+        (TopologicalSpace.induced
+          (fun z : positiveCone ContinuumIndex ↦ (z : ContinuumFreeGroup)) topology) _ := by
+  let C : SeparationPackage ContinuumIndex := continuumFullSeparationPackage
+  let topology : TopologicalSpace ContinuumFreeGroup := C.initialTopology
+  let : TopologicalSpace ContinuumFreeGroup := topology
+  have : IsTopologicalAddGroup ContinuumFreeGroup := C.initial_isTopologicalAddGroup
+  have : T2Space ContinuumFreeGroup := C.initial_t2Space
+  have : Infinite ContinuumIndex := continuumIndex_infinite
+  let i : ContinuumIndex := Classical.choice inferInstance
+  have hwallace : IsWallaceSemigroup (positiveCone ContinuumIndex) :=
+    positiveCone_isWallace_of_limitProperty ContinuumIndex i
+      C.positiveCone_hasWallaceLimitProperty
+  refine ⟨topology, C.initial_isTopologicalAddGroup, C.initial_t2Space, ?_, hwallace⟩
+  exact hwallace.2.2.2.1
+
+/-- There exists a Hausdorff countably compact cancellative topological additive monoid which is
+not a group.  The stronger public theorem in `TychonoffWallace.lean` also exposes commutativity
+and Tychonoffness in its proposition. -/
+theorem wallaceCounterexampleExists : WallaceCounterexampleExists :=
+  by
+    have : Infinite ContinuumIndex := continuumIndex_infinite
+    exact continuumFullSeparationPackage.wallaceCounterexampleExists
+
+end TopologyByExample.Wallace
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Spaces.Wallace.TychonoffWallace
+section _Consolidated_002
+
+/-!
+# The commutative Tychonoff Wallace semigroup
+
+The original Wallace interface records Hausdorffness, countable compactness, cancellation and a
+noninvertible element.  The paper's printed corollary also says that the witness is commutative
+and Tychonoff.  This module makes both properties part of the public proposition.
+
+## Provenance
+
+Adapted from the Lean companion of J. T. Fraga and V. de O. Rodrigues, *The Wallace problem and
+countably compact torsion-free Abelian groups in ZFC* (arXiv:2608.17317, preprint), repository
+https://github.com/vo-rodrigues/wallace-problem-zfc-paper,
+commit `23756864de1f14e272dafb070b97fcdc7cbc75c5`,
+file `lean/Wallace/TychonoffWallace.lean`, released under the Apache License 2.0.
+Changes: ported from Lean 4.30 and Mathlib `v4.30.0` to this repository's pinned Lean and
+Mathlib and to the module system; namespace `Wallace` moved to `TopologyByExample.Wallace`;
+`letI` replaced by `let` (data) or `have` (propositional instances) in proofs;
+no statement changed.
+
+The upstream file was generated with assistance from OpenAI Codex (powered by the GPT-5.6 Sol
+model) under the direction of J. T. Fraga and V. de O. Rodrigues. This port was made by Claude
+(Anthropic's AI model) working under the direction of Lucas Wiman (lucaswiman).
+-/
+
+@[expose] public section
+
+namespace TopologyByExample.Wallace
+
+noncomputable section
+
+open TriangularPreprocess
+
+namespace FullCharacterPackage
+
+variable {G : Type*} [AddCommGroup G]
+
+/-- The initial topology is Tychonoff (`T₃.₅` in mathlib), since evaluation embeds the group into
+a product of circles. -/
+theorem initial_t35Space (C : FullCharacterPackage G) :
+    @T35Space G C.initialTopology := by
+  let : TopologicalSpace G := C.initialTopology
+  exact C.evaluation_injective.isEmbedding_induced.t35Space
+
+end FullCharacterPackage
+
+namespace SeparationPackage
+
+variable {I : Type*}
+
+theorem initial_t35Space (C : SeparationPackage I) :
+    @T35Space (I →₀ ℤ) C.initialTopology :=
+  C.toFullCharacterPackage.initial_t35Space
+
+end SeparationPackage
+
+/-- The exact existential content of the paper's Wallace corollary.  The algebraic structure is
+explicitly commutative and the separation property is explicitly Tychonoff. -/
+def CommutativeTychonoffWallaceCounterexampleExists : Prop :=
+  ∃ (S : Type) (topology : TopologicalSpace S) (monoid : AddCommMonoid S),
+    @T35Space S topology ∧
+      @IsWallaceSemigroup S topology monoid.toAddMonoid
+
+/-- The concrete nonnegative cone, with all properties in the printed corollary visible. -/
+theorem continuumPositiveCone_isCommutativeTychonoffWallace :
+    ∃ topology : TopologicalSpace (positiveCone ContinuumIndex),
+      @T35Space (positiveCone ContinuumIndex) topology ∧
+        @IsWallaceSemigroup (positiveCone ContinuumIndex) topology _ := by
+  let C : SeparationPackage ContinuumIndex := continuumFullSeparationPackage
+  let ambientTopology : TopologicalSpace ContinuumFreeGroup := C.initialTopology
+  let : TopologicalSpace ContinuumFreeGroup := ambientTopology
+  have : IsTopologicalAddGroup ContinuumFreeGroup := C.initial_isTopologicalAddGroup
+  have : T2Space ContinuumFreeGroup := C.initial_t2Space
+  have : T35Space ContinuumFreeGroup := C.initial_t35Space
+  have : Infinite ContinuumIndex := continuumIndex_infinite
+  let coneTopology : TopologicalSpace (positiveCone ContinuumIndex) :=
+    TopologicalSpace.induced
+      (fun z : positiveCone ContinuumIndex ↦ (z : ContinuumFreeGroup)) ambientTopology
+  let : TopologicalSpace (positiveCone ContinuumIndex) := coneTopology
+  let i : ContinuumIndex := Classical.choice inferInstance
+  have hwallace : IsWallaceSemigroup (positiveCone ContinuumIndex) :=
+    positiveCone_isWallace_of_limitProperty ContinuumIndex i
+      C.positiveCone_hasWallaceLimitProperty
+  exact ⟨coneTopology, inferInstance, hwallace⟩
+
+/-- **Formal counterpart of the paper's Wallace corollary.**  There exists a commutative
+Tychonoff countably compact topological semigroup with two-sided cancellation which is not a
+group.  `Wallace.Audit` records the standard classical Lean foundations used by the proof. -/
+theorem commutativeTychonoffWallaceCounterexampleExists :
+    CommutativeTychonoffWallaceCounterexampleExists := by
+  obtain ⟨topology, hT35, hwallace⟩ :=
+    continuumPositiveCone_isCommutativeTychonoffWallace
+  exact ⟨positiveCone ContinuumIndex, topology, inferInstance, hT35, hwallace⟩
+
+end
+
+end TopologyByExample.Wallace
+
+end
+end _Consolidated_002
+
+-- Source: TopologyByExample.Spaces.FragaRodriguesWallace
+section _Consolidated_003
 
 /-!
 # The Fraga–Rodrigues countably compact group and Wallace semigroup
@@ -200,3 +391,7 @@ theorem wallace_card_eq_continuum : #FragaRodriguesWallaceSemigroup = Cardinal.c
     exact one_ne_zero h
 
 end TopologyByExample.Spaces.FragaRodriguesWallace
+
+end
+end
+end _Consolidated_003

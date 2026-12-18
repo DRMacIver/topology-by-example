@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWSuspensionCells
 public import TopologyByExample.Theorems.CWCompactTheorems
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.SparseTwin034
 
 /-!
 # Suspension of the real projective plane

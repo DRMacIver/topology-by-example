@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.PolishGraph
+public import TopologyByExample.Theorems.LeafBundle028
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import Mathlib.Topology.DiscreteSubset
 

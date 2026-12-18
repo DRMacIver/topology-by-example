@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import TopologyByExample.Theorems.OrderTopologyZeroDimensional
+public import Mathlib.Topology.Order.Basic
+import Mathlib.Topology.Order.T5
 
 /-!
 # A linearly ordered space that is not zero-dimensional is of second category

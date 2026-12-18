@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DoubleJonesConnected
-public import TopologyByExample.Theorems.ClosedCountablyCompactCover
-public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import Mathlib.Analysis.Real.Cardinality
+public import TopologyByExample.Theorems.DoubleJonesConnected
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The connected long-plank corkscrew
@@ -243,7 +241,8 @@ theorem continuous_ordinalHeight : Continuous ordinalHeight :=
 /-- Only the limit of the convergent height sequence is the top endpoint. -/
 theorem ordinalHeight_eq_one_iff (p : OnePoint ℕ) : ordinalHeight p = 1 ↔ p = ∞ := by
   cases p using OnePoint.rec with
-  | infty => simp [ordinalHeight, FortSpaces.harmonicMap]
+  | infty => simp only [ordinalHeight, FortSpaces.harmonicMap, one_div, elim_infty, sub_zero,
+      Icc.mk_one]
   | coe n =>
     constructor
     · intro h
@@ -314,10 +313,12 @@ def projLong : {z : Space // z ≠ .neg ∧ z ≠ .pos} → OnePoint LongRay
 /-- Projecting the ordinary part of the corkscrew to the closed long ray is continuous. -/
 theorem continuous_projLong : Continuous projLong := by
   have hopen_ord : IsOpen {z : Space | z ≠ .neg ∧ z ≠ .pos} := by
-    have hfin : ({DoubleJones.Space.neg, .pos} : Set Space).Finite := by simp
+    have hfin : ({DoubleJones.Space.neg, .pos} : Set Space).Finite := by simp only [finite_insert,
+        finite_singleton]
     have heq : {z : Space | z ≠ .neg ∧ z ≠ .pos} =
         ({DoubleJones.Space.neg, .pos} : Set Space)ᶜ := by
-      ext z; simp [not_or]
+      ext z; simp only [ne_eq, mem_ofPred_eq, mem_compl_iff, mem_insert_iff, mem_singleton_iff,
+          not_or]
     rw [heq]
     exact hfin.isClosed.isOpen_compl
   refine continuous_def.mpr fun U hU ↦ ?_
@@ -336,7 +337,7 @@ theorem continuous_projLong : Continuous projLong := by
         exact hxu
     · intro hp
       have hne : gluing.chart n p ≠ .neg ∧ gluing.chart n p ≠ .pos := by
-        simp [DoubleJones.Data.chart]
+        simp only [DoubleJones.Data.chart, ne_eq, reduceCtorEq, not_false_eq_true, and_self]
       exact ⟨⟨gluing.chart n p, hne⟩, hp, rfl⟩
   · rintro ⟨x, -, hx⟩
     exact (x.property.1 hx).elim
@@ -360,20 +361,20 @@ private theorem preimage_pairH (m k : ℤ) :
         by_cases hH : q ∈ gluing.H
         · simp [DoubleJones.Data.slot, hH] at hs; omega
         · simp [DoubleJones.Data.slot, hH, hq'] at hs; omega
-      simpa [hkm] using hq
+      simpa only [hkm, ↓reduceIte, mem_compl_iff] using hq
     · obtain ⟨hs, rfl⟩ := DoubleJones.Space.point.inj heq
       have hq' : q ∉ gluing.K := hq
       have hkm : k = 2 * m ∨ k = 2 * m + 1 := by
         by_cases hH : q ∈ gluing.H
         · simp [DoubleJones.Data.slot, hH] at hs; omega
         · simp [DoubleJones.Data.slot, hH, hq'] at hs; omega
-      simpa [hkm] using hq
+      simpa only [hkm, ↓reduceIte, mem_compl_iff] using hq
   · split_ifs with hk
     · intro hp
       rcases hk with rfl | rfl
       · exact Or.inl ⟨p, hp, rfl⟩
       · exact Or.inr ⟨p, hp, rfl⟩
-    · simp
+    · simp only [mem_empty_iff_false, mem_preimage, IsEmpty.forall_iff]
 
 private theorem isOpen_pairH (m : ℤ) : IsOpen (pairH m) := by
   apply gluing.isOpen_iff.mpr
@@ -395,20 +396,20 @@ private theorem preimage_pairK (m k : ℤ) :
         by_cases hK : q ∈ gluing.K
         · simp [DoubleJones.Data.slot, hq', hK] at hs; omega
         · simp [DoubleJones.Data.slot, hq', hK] at hs; omega
-      simpa [hkm] using hq
+      simpa only [hkm, ↓reduceIte, mem_compl_iff] using hq
     · obtain ⟨hs, rfl⟩ := DoubleJones.Space.point.inj heq
       have hq' : q ∉ gluing.H := hq
       have hkm : k = 2 * m - 1 ∨ k = 2 * m := by
         by_cases hK : q ∈ gluing.K
         · simp [DoubleJones.Data.slot, hq', hK] at hs; omega
         · simp [DoubleJones.Data.slot, hq', hK] at hs; omega
-      simpa [hkm] using hq
+      simpa only [hkm, ↓reduceIte, mem_compl_iff] using hq
   · split_ifs with hk
     · intro hp
       rcases hk with rfl | rfl
       · exact Or.inl ⟨p, hp, rfl⟩
       · exact Or.inr ⟨p, hp, rfl⟩
-    · simp
+    · simp only [mem_empty_iff_false, mem_preimage, IsEmpty.forall_iff]
 
 private theorem isOpen_pairK (m : ℤ) : IsOpen (pairK m) := by
   apply gluing.isOpen_iff.mpr
@@ -490,8 +491,9 @@ theorem exists_tail_disjoint_of_pathConnected {α : Type*} [TopologicalSpace α]
     have hne_iff (w : OnePoint LongRay) :
         w ∈ range ((↑) : LongRay → OnePoint LongRay) ↔ w ≠ ∞ := by
       cases w using OnePoint.rec with
-      | infty => simp
-      | coe y => simp
+      | infty => simp only [mem_range, coe_ne_infty, exists_const, ne_eq, not_true_eq_false]
+      | coe y => simp only [mem_range, some_eq_iff, exists_eq, ne_eq, coe_ne_infty,
+          not_false_eq_true]
     rw [hne_iff, hne_iff] at hiff
     exact not_iff_not.mp hiff.symm
   have hchart_of_ord (a : α) : ∃ n : ℤ, ∃ p : Plank, δ a = gluing.chart n p ∧ f a = p.val.1 := by

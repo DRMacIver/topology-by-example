@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-public import Mathlib.Order.Filter.Bases.Finite
+public import TopologyByExample.Theorems.SparseTwin044
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Balogh's layered topology

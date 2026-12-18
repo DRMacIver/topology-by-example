@@ -1,7 +1,5 @@
 {
   "format": "topology-by-example.sparse-witnesses.v1",
-  "module_prefix": "TopologyByExample.Slices.LiphamSpaces",
-  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
   "witnesses": [
     {
       "pattern": "0000001000100101000",
@@ -38,6 +36,14 @@
     {
       "pattern": "0000000000000000001",
       "recipe": "uniform-ultrafilter-doubled-cantor"
+    },
+    {
+      "pattern": "1111000000010000001",
+      "recipe": "fan-test-bouquet(sum(single-ultrafilter, alexandroff-duplicate-cantor))"
+    },
+    {
+      "pattern": "1111100000010000001",
+      "recipe": "fan-test-bouquet(single-ultrafilter)"
     },
     {
       "pattern": "0000000000000100001",

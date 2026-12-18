@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2595
+resolution: proved
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.hartVanMill42
+notes: >-
+  Iterate compact connected resolutions through the countable ordinals. Almost
+  disjoint sets of auxiliary coordinates allow finite neighbourhood constraints
+  to be relaxed locally, preserving local connectedness. Every injective sequence
+  has a subsequence on which every binary colouring extends continuously into
+  the interval. Thus every infinite closed subset contains a copy of βℕ, in
+  particular every nondegenerate proper subcontinuum. The proof works in ZFC.
+points: 60

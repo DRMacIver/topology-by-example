@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DeletedProduct
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Operators.Product
+public import TopologyByExample.Theorems.TinyBundle040
+import TopologyByExample.Operators.Product
+import TopologyByExample.Theorems.CountableChainCondition
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The deleted Dieudonné plank

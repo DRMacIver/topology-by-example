@@ -7,13 +7,13 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastCylinderGlue
 public import TopologyByExample.Wip.FiniteT0FastPerfectRows
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Wip.FiniteT0FastRationalEuler
 public import TopologyByExample.Wip.FiniteT0FastDoubleTransfer
 public import TopologyByExample.Wip.FiniteT0FastDoubleMaps
 public import TopologyByExample.Wip.FiniteT0FastSeparate
-import TopologyByExample.Slices.FiniteT0.DimensionRules
-import TopologyByExample.Slices.FiniteT0.VanKampenCover
+import TopologyByExample.Slices.FiniteT0.BundlePart04
+import TopologyByExample.Slices.FiniteT0.BundlePart05
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

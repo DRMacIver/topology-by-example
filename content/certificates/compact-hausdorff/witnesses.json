@@ -1,7 +1,5 @@
 {
   "format": "topology-by-example.sparse-witnesses.v1",
-  "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
   "witnesses": [
     {
       "pattern": "0000000000001100000000000000",

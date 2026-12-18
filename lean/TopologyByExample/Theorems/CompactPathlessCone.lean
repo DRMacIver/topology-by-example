@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PerfectlyNormalCompact
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.BiconnectedObstructions
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle019
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact cones with a pathless height

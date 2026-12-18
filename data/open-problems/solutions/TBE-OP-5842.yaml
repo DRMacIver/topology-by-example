@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5842
+resolution: consistent
+side: consistent_not
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesCompact13.not_op5842"
+forcing_declaration: "TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact"
+points: 60
+notes: >-
+  Under PFA (certified relative to a supercompact cardinal), every separable compact Hausdorff space is regular and hence has weight at most 𝔠, so Dow-Juhász's cardinality bound for countably tight compacta of weight at most 𝔠 contradicts #X > 𝔠. Half-award for consistent nonexistence.

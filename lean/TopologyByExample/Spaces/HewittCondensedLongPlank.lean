@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
-public import TopologyByExample.Spaces.HewittBands
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
+public import TopologyByExample.Spaces.TinyBundle017
 
 /-!
 # Hewitt's condensed connected long-plank corkscrew

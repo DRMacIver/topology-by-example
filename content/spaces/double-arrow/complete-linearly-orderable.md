@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology
+lean: TopologyByExample.DoubleArrow.completeOrderWitness
 ---
 ## Proof
 

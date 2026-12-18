@@ -5,26 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.IsLUB
-import Mathlib.Topology.Order.T5
-public import Mathlib.Topology.UnitInterval
 import TopologyByExample.Spaces.UnitInterval
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationVariants
+public import TopologyByExample.Theorems.SparseTwin083
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # The lexicographically ordered unit square
@@ -129,7 +115,7 @@ instance instFirstCountableTopology : FirstCountableTopology LexicographicSquare
 /-- The lexicographic square is the order topology of a complete linear order. -/
 theorem exists_completeLinearOrder_orderTopology :
     ∃ o : CompleteLinearOrder LexicographicSquare,
-      @OrderTopology LexicographicSquare _ o.toPreorder :=
+      @OrderTopology LexicographicSquare _ o.toLinearOrder.toPartialOrder.toPreorder :=
   ⟨ProdLex.instCompleteLinearOrder, instOrderTopology⟩
 
 /-- The lexicographic square does not satisfy the countable chain condition: the vertical open

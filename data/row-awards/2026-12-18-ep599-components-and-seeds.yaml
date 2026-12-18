@@ -1,0 +1,20 @@
+id: 2026-12-18-ep599-components-and-seeds
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-cat-synth
+head_snapshot: 2026-12-18-ep599-components-and-seeds
+delta_bits_mature: 1.590787
+delta_bits_cooldown: 0.0
+points: 4772
+waived: false
+notes: >-
+  Ten implications using real functions, path components, countable dense
+  homogeneity and point-finite covers. The lower bound uses the finite
+  fundamental group of the five-sheet presentation complex, semiregularity
+  of the rational wedge, failure of semiregularity for nonempty two-pole
+  extensions and a countable π-base for the countable star. Bounds on closed points
+  also classify closed extensions and the prime spectrum of the integers.

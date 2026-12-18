@@ -8,13 +8,11 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
-from pysat.solvers import Solver
 
 MONOGRAPH_DIR = Path(__file__).resolve().parent
 ROOT = MONOGRAPH_DIR.parents[2]
@@ -692,7 +690,7 @@ def generate_bib(bib_entries: list[dict]) -> str:
 def build_all() -> dict[str, str]:
     c = load_content()
     sl = c.slices[STUDY_ID]
-    m = json.loads((ROOT / "content" / "certificates" / STUDY_ID / "manifest.json").read_text(encoding="utf-8"))
+    m = c.slices[STUDY_ID].sparse.manifest
     props = m["properties"]
     space_names = {sid: display_space_name(sid, sp.name) for sid, sp in c.spaces.items()}
 

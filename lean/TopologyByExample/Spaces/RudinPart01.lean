@@ -5,16 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.SetTheory.Ordinal.FundamentalSequence
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.DenseEmbedding
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Theorems.OrdinalEndpoints
 public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.SparseTwin003
 
 /-!
 # Rudin's Dowker and related spaces (part 1)
@@ -68,7 +63,7 @@ def coordinate (n : ℕ) (a : Ordinal.{0}) (ha : a ≤ Ordinal.omega (n + 1)) : 
 @[simp]
 theorem ordinal_coordinate (n : ℕ) (a : Ordinal.{0}) (ha : a ≤ Ordinal.omega (n + 1)) :
     ordinal (coordinate n a ha) = a := by
-  simp [ordinal, coordinate, Ordinal.ToType.toOrd]
+  simp only [ordinal, Ordinal.ToType.toOrd, coordinate, OrderIso.symm_apply_apply]
 
 /-- The ordinal representation preserves and reflects strict order. -/
 theorem ordinal_lt_ordinal {n : ℕ} {a b : Coordinate n} : ordinal a < ordinal b ↔ a < b :=
@@ -103,7 +98,7 @@ theorem zero_lt_coord (x : Space) (n : ℕ) : zero n < x.coord n := by
   apply pos_iff_ne_zero.2
   intro h
   have hc := uncountable_cofinality x n
-  simp [h] at hc
+  simp only [h, Ordinal.cof_zero, not_lt_zero] at hc
 
 /-- The basic half-open box with coordinatewise lower and upper bounds. -/
 def box (lower upper : Ambient) : Set Space :=
@@ -386,7 +381,8 @@ theorem cardinal_ambient_le : Cardinal.mk Ambient ≤ Cardinal.aleph.{0} ω ^ �
       rw [cardinal_coordinate]
       exact Cardinal.aleph.monotone (by
         simpa only [Nat.cast_add, Nat.cast_one] using (Ordinal.natCast_lt_omega0 (n + 1)).le)
-    _ = Cardinal.aleph.{0} ω ^ ℵ₀ := by simp [Cardinal.prod_const]
+    _ = Cardinal.aleph.{0} ω ^ ℵ₀ := by simp only [Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+        Cardinal.mk_eq_aleph0]
 
 /-- Rudin's exact source carrier has cardinality `ℵ_ω ^ ℵ₀`. -/
 theorem cardinality : Cardinal.mk Space = Cardinal.aleph.{0} ω ^ ℵ₀ := by
@@ -395,7 +391,10 @@ theorem cardinality : Cardinal.mk Space = Cardinal.aleph.{0} ω ^ ℵ₀ := by
   · calc
       Cardinal.aleph.{0} ω ^ ℵ₀ ≤ Cardinal.mk Ambient ^ ℵ₀ :=
         Cardinal.power_le_power_right aleph_omega_le_cardinal_ambient
-      _ = Cardinal.mk (ℕ → Ambient) := by simp
+      _ = Cardinal.mk (ℕ → Ambient) := by simp only [Cardinal.mk_pi, Cardinal.mk_toType,
+          Order.succ_eq_add_one, Ordinal.card_add, Ordinal.card_omega, Ordinal.card_one,
+          Cardinal.aleph0_le_aleph, Cardinal.add_one_of_aleph0_le, Cardinal.prod_const,
+          Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0]
       _ ≤ Cardinal.mk Space := cardinal_ambient_sequence_le
 
 /-- The space has at least continuum many points. -/
@@ -592,7 +591,7 @@ theorem zero_lt_coord (x : Space) (n : ℕ) : zero n < x.coord n := by
   apply pos_iff_ne_zero.2
   intro h
   have hc := x.cofinalities n
-  simp [h] at hc
+  simp only [h, Ordinal.cof_zero, not_lt_zero] at hc
 
 /-- A half-open box in the unrestricted space. -/
 def box (lower upper : Ambient) : Set Space :=
@@ -939,7 +938,8 @@ theorem cardinal_initial_lt {n : ℕ} (a : Index n) :
 instance (a : Index 0) : Countable (Iio a) := by
   apply Cardinal.mk_le_aleph0_iff.1
   apply Cardinal.lt_aleph_one_iff.1
-  simpa using cardinal_initial_lt a
+  simpa only [Cardinal.lt_aleph_one_iff, Cardinal.le_aleph0_iff_subtype_countable, mem_Iio,
+      CharP.cast_eq_zero, zero_add] using cardinal_initial_lt a
 
 /-- The index type is regular. -/
 theorem cof_index (n : ℕ) : Order.cof (Index n) = Cardinal.aleph (n + 1) := by
@@ -984,7 +984,8 @@ theorem exists_finite_aleph_index {c : Cardinal.{0}} (hc : ℵ₀ < c) (n : ℕ)
   induction n with
   | zero =>
     refine ⟨0, le_rfl, hn.antisymm ?_⟩
-    simpa using Cardinal.aleph_one_le_iff.2 hc
+    simpa only [CharP.cast_eq_zero, zero_add,
+        Cardinal.aleph_one_le_iff] using Cardinal.aleph_one_le_iff.2 hc
   | succ n ih =>
     rcases lt_or_eq_of_le hn with hlt | heq
     · have hle : c ≤ Cardinal.aleph (n + 1) := by
@@ -1152,7 +1153,7 @@ theorem exists_strict_tail_chain_limit {n : ℕ} (c : Index n → Space)
       exact ordinal_lt_ordinal.2 (hxl k).1
     choose a ha using hl
     have hcount : Cardinal.mk ℕ < Cardinal.aleph (n + 1) := by
-      simp
+      simp only [Cardinal.mk_eq_aleph0, Cardinal.aleph0_lt_aleph, Order.lt_add_one_iff, zero_le]
     obtain ⟨b, hb⟩ := exists_index_above hcount a
     refine ⟨c b, hlU (fun k ↦ ⟨?_, ?_⟩), mem_range_self b⟩
     · by_cases hk : k < n

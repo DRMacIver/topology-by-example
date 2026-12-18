@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.UltrafilterIncidence
+public import TopologyByExample.Spaces.SparseTwin036
 
 /-!
 # Failure of the compact-open group condition for incidence extensions

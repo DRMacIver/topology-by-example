@@ -29,7 +29,7 @@ properties:
 - weakly-locally-compact
 order: 8
 sparse:
-  certificate: certificates/other-properties/manifest.json
+  witnesses: certificates/other-properties/witnesses.json
   allow_unresolved: true
   conditional_recipes:
   - recipe: compact-suslin-interval
@@ -185,11 +185,6 @@ sparse:
   - recipe: wedge(suslin-line, arcless-hereditarily-decomposable-continuum)
     axioms:
     - binary-souslin-tree
-lean:
-  module: TopologyByExample.Slices.OtherProperties.StudyClassification
-  correctness: TopologyByExample.Slices.OtherProperties.Classification.classify_correct
-  coverage: TopologyByExample.Slices.OtherProperties.Classification.topology_cover
-  bounds: TopologyByExample.Slices.OtherProperties.Classification.bounds
 ---
 This work-in-progress collection considers twenty-six properties together, organised into four groups:
 

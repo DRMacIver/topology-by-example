@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Theorems.BinaryCW
 import all TopologyByExample.Theorems.BinaryCW
 

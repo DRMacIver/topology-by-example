@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SeparatedRealSubsets
-public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.TinyBundle012
 
 /-!
 # Finite interval sums in the closure–complement example

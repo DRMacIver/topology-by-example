@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.SeparationAndHomogeneity
 public import TopologyByExample.Theorems.DeLaVega.ClosingOff
 public import TopologyByExample.Theorems.DeLaVega.VanMill
+import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
 
 /-!
 # Homogeneous compacta of countable tightness have at most `𝔠` points

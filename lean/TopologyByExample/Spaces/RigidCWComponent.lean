@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Spaces.RigidCW
 public import TopologyByExample.Theorems.ArcConnectedness
-import Mathlib.Topology.DiscreteSubset
 import TopologyByExample.Theorems.BinaryCW
-import TopologyByExample.Theorems.CWComplexExclusions
 import TopologyByExample.Theorems.PathToArc
 import TopologyByExample.Theorems.PolishSpacesOperators
+import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.CWComplexExclusionsBase
 
 /-!
 # Connected components of the rigid CW complex
@@ -81,15 +81,16 @@ theorem component_pathConnected : PathConnectedSpace (D.Component p) :=
   CWComplexes.cw_connected_nonempty_pathConnected
 
 /-- Paths between distinct points in the component contain arcs joining those points. -/
-theorem component_arcConnected : ArcConnectedSpace (D.Component p) :=
+theorem component_injectivelyPathConnected : InjectivelyPathConnectedSpace (D.Component p) :=
   let := D.component_pathConnected p
-  arcConnectedSpace_of_t2_pathPreconnected
+  injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
-/-- Every CW complex is locally path connected, hence locally arc connected. -/
-theorem component_locallyArcConnected : LocallyArcConnectedSpace (D.Component p) :=
+/-- Every CW complex is locally path connected, hence locally injectively path connected. -/
+theorem component_locallyInjectivelyPathConnected : LocallyInjectivelyPathConnectedSpace
+    (D.Component p) :=
   let := D.component_cw p
   let := CWComplexes.cw_locallyPathConnected (X := D.Component p)
-  locallyArcConnectedSpace_of_t2_locallyPathConnected
+  locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- The inclusion of the open component identifies the neighbourhood filters at `p`. -/
 theorem component_not_firstCountable : ¬FirstCountableTopology (D.Component p) := by

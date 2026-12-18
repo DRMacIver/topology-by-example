@@ -53,6 +53,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="load MathJax (and its font) from jsDelivr instead of the copy vendored with the site")
     b.add_argument("--monographs-dir", type=Path, default=None, metavar="DIR",
                    help="directory of compiled monograph PDFs (<id>.pdf) to publish under monographs/ and link from the site")
+    b.add_argument("--clean", action="store_true",
+                   help="ignore the incremental site cache under work/site-cache/ and rebuild every page from scratch")
     s = sub.add_parser("serve", help="serve a built site locally (standard library http.server)")
     s.add_argument("--out", type=Path, default=DEFAULT_OUT)
     s.add_argument("--port", type=int, default=8000)
@@ -70,7 +72,9 @@ def main(argv: list[str] | None = None) -> int:
         if getattr(args, "mathjax_cdn", False):
             config.mathjax = MATHJAX_CDN
         try:
-            res = build_site(args.out, getattr(args, "content", CONTENT_DIR), config, jobs=getattr(args, "jobs", None))
+            res = build_site(args.out, getattr(args, "content", CONTENT_DIR), config,
+                             jobs=getattr(args, "jobs", None),
+                             incremental=not getattr(args, "clean", False))
         except SiteError as exc:
             print(f"site build failed: {exc}", file=sys.stderr)
             return 1

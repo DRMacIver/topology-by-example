@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.TodorcevicPart02
-public import TopologyByExample.Theorems.BoundingScale
-public import TopologyByExample.Theorems.FullNormalSeparable
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.TinyBundle012
 
 /-!
 # Todorčević's strong S-space under b = aleph one

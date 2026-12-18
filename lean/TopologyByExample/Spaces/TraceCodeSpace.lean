@@ -5,10 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.SetTheory.Cardinal.Continuum
+public import TopologyByExample.Theorems.PSpaces
 
 /-!
 # A P-space of cardinality `𝔠` whose weight exceeds `𝔠`

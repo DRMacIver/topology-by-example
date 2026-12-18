@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8712
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8712.curated100Frontier8712
+notes: >-
+  Over a countable dense set B of the rigid dendrite D, the comb (D × {r}) ∪ (B × D) is metrizable;
+  the hairs minus the base are a nonempty open set covered by countably many closed nowhere dense
+  hairs, so it is not a Baire space; and local connectedness holds exactly at the base, so
+  homeomorphisms preserve the base and each hair and are the identity. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with
+  an increasing metric tree of finite stages; Claude Opus 5.5 repaired it with the comb above and
+  formalized it. An earlier formalization attempt skipped the problem; this retry succeeded.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

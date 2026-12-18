@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.BingPart02
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 
 /-!

@@ -5,7 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.IncidenceExamples
+public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Data.Set.Countable
 
 /-!
 # Translation invariant block systems

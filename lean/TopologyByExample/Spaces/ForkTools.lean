@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SpecializationContractions
-public import TopologyByExample.Theorems.CountableChainCondition
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Anticompactness and contractions from specialisation

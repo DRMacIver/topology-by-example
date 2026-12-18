@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.IncidenceExamples
-import all TopologyByExample.Spaces.IncidenceTopology
+import all TopologyByExample.Spaces.SparseTwin037
 
 /-!
 # Incidence blocks on coordinate lines

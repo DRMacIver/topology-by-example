@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.SparseTwin012
 public import TopologyByExample.Theorems.OrderIntervals
-import TopologyByExample.Theorems.ProdLex
-import TopologyByExample.Theorems.WellOrder
+import TopologyByExample.Theorems.SparseTwin004
+import TopologyByExample.Theorems.SparseTwin083
 
 /-!
 # The long ray, the open long ray and the closed long ray

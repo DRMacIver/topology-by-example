@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.LexicographicSum
+public import TopologyByExample.Theorems.SparseTwin011
 
 /-!
 # The long line

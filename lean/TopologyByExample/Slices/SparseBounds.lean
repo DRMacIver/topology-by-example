@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.Sparse
+public import TopologyByExample.Slices.Basic
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Nat.Bitwise
 

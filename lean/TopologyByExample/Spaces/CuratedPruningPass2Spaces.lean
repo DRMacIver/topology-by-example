@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Order.WellFoundedSet
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Curated-100 pruning pass 2 spaces
@@ -493,7 +492,7 @@ theorem homeo_eq_id [WellFoundedLT ι] (e : UpperSetSigma ι ≃ₜ UpperSetSigm
         have h1 : ∀ U, IsOpen U → (⟨α, x⟩ : UpperSetSigma ι) ∈ U → ⟨α, y⟩ ∈ U :=
           fun U hUo hxU ↦ by
             have := h2 (e.symm ⁻¹' U) (hUo.preimage e.symm.continuous) (by simpa using hxU)
-            simpa using this
+            simpa only [mem_preimage, Homeomorph.symm_apply_apply] using this
         exact ((mem_open_iff_le ⟨α, x⟩ ⟨α, y⟩).mp h1).2
   have hmem_inv : ∀ y : Set.Iic α', (e.symm ⟨α', y⟩).idx = α := fun y ↦ by
     have h1 : (⟨α', y⟩ : UpperSetSigma ι) ∈ connectedComponent (e ⟨α, ⟨α, le_rfl⟩⟩) := by
@@ -780,7 +779,8 @@ theorem has_smallest_open_iff (x : RigidNonCountablyTight) :
       refine ⟨?_, fun _ ↦ ⟨{α'}, countable_singleton α', fun p hp _ heq ↦ by
         cases heq; exact hp⟩⟩
       have hpre : fiber ⁻¹' V = {p : UpperSetSigma OmegaOne | p.idx = α'}ᶜ := by
-        ext p; simp [V]
+        ext p; simp only [ne_eq, preimage_ofPred_eq, fiber.injEq, forall_eq', mem_ofPred_eq,
+            mem_compl_iff, V]
       change @IsOpen (UpperSetSigma OmegaOne) _ (fiber ⁻¹' V)
       rw [hpre]
       exact (UpperSetSigma.isClosed_fiber α').isOpen_compl
@@ -819,7 +819,7 @@ instance instRigidSpace : RigidSpace RigidNonCountablyTight := by
     cases h : e.symm (fiber q) with
     | pt =>
       have := congrArg e h
-      simp [he_pt] at this
+      simp only [Homeomorph.apply_symm_apply, he_pt, reduceCtorEq] at this
     | fiber p => exact ⟨p, rfl⟩
   let f : UpperSetSigma OmegaOne → UpperSetSigma OmegaOne :=
     fun p ↦ Classical.choose (he_fib p)
@@ -1050,10 +1050,12 @@ instance instRigidSpace : RigidSpace RigidNonCoherent := by
   have hes_fib : ∀ q : UpperSetSigma ℕ, ∃ p, e.symm (fiber q) = fiber p := fun q ↦ by
     cases h : e.symm (fiber q) with
     | limAll =>
-      have : e limAll = fiber q := by have := congrArg e h; simpa using this.symm
+      have : e limAll = fiber q := by have := congrArg e h; simpa only [
+          Homeomorph.apply_symm_apply] using this.symm
       rcases (hlim_mem limAll).mp (Or.inl rfl) with h' | h' <;> rw [this] at h' <;> cases h'
     | limEven =>
-      have : e limEven = fiber q := by have := congrArg e h; simpa using this.symm
+      have : e limEven = fiber q := by have := congrArg e h; simpa only [
+          Homeomorph.apply_symm_apply] using this.symm
       rcases (hlim_mem limEven).mp (Or.inr rfl) with h' | h' <;> rw [this] at h' <;> cases h'
     | fiber p => exact ⟨p, rfl⟩
   let f : UpperSetSigma ℕ → UpperSetSigma ℕ := fun p ↦ Classical.choose (he_fib p)

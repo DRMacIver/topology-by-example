@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.SierpinskiContinuum
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.ForcingBaseTwin092
 
 /-!
 # A locally connected, totally path disconnected space containing `βℕ`

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.NovakCompleteNormal
-public import Mathlib.Topology.TietzeExtension
+public import TopologyByExample.Spaces.TinyBundle016
+import Mathlib.Tactic.TypeStar
 
 /-!
 # An extension obstruction to normality of Novak's space

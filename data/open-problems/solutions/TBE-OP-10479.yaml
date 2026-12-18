@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10479
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10479.curated100Frontier10479
+notes: >-
+  Close the principal ultrafilters on a set of size 𝔠 under a choice of cluster points of sequences;
+  the result is countably compact and its compact sets are finite. Coarsen it so that the proper
+  closed sets are the old closed sets whose points all contain one fixed countable set. The space
+  stays countably compact, compact subsets of the square are finite and closed, so the square is KC,
+  and any two nonempty open sets meet, so the space is irreducible without a generic point and not
+  sober. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness,
+  simplified. An earlier formalization attempt skipped the problem; this retry succeeded. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

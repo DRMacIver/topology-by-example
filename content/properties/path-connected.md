@@ -16,7 +16,7 @@ definition_note:
   lean: [TopologyByExample.pathPreconnectedSpace_iff, TopologyByExample.pathPreconnectedSpace_iff_isEmpty_or_pathConnectedSpace]
 references:
   - {source: willard, locator: "27.1", note: "definition, as pathwise connected spaces"}
-  - {source: steen-seebach-2e, locator: "p. 29", note: "calls one-to-one paths arcs, and defines arc connectedness by them"}
+  - {source: steen-seebach-2e, locator: "p. 29", note: "calls one-to-one paths arcs, and defines injective path connectedness by them"}
 forms:
   adjective: path connected
   predicate: is path connected
@@ -44,10 +44,10 @@ both take the value $x_0$; it is a path from $x$ to $y$.
 
 ## Conventions
 
-- A space is [arc connected](arc-connected.md) when any two distinct points are
+- A space is [injectively path connected](injectively-path-connected.md) when any two distinct points are
   joined by an injective path; some authors additionally require the path to be
   a homeomorphism onto its image. Either property implies path connectedness
-  (see [arc connected spaces are path connected](../theorems/arc-connected-implies-path-connected.md)),
+  (see [injectively path connected spaces are path connected](../theorems/injectively-path-connected-implies-path-connected.md)),
   but not conversely: in the two-point space $\{0, 1\}$ whose open sets are
   $\emptyset$, $\{1\}$ and $\{0, 1\}$, the map sending $t < 1$ to $1$ and $1$ to
   $0$ is a path from $1$ to $0$ (the preimages of the open sets are $\emptyset$,

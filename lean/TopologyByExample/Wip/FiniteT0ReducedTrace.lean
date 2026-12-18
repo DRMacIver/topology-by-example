@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Lefschetz
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 
 /-!
 # A fixed point criterion for a map acting trivially on reduced homology

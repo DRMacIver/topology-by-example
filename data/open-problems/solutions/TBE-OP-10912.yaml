@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10912
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WeightedIntegerGroupExample.op10912
+points: 10
+notes: >-
+  In the group of integer vectors with real weights the coordinate maps
+  separate components, but a clopen set cannot separate the integer points.
+  The weighted integer group is totally disconnected but not totally separated.

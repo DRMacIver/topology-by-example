@@ -5,17 +5,10 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.Perfect
-public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.CantorSetPerfect
-public import TopologyByExample.Theorems.CantorAvoidance
-public import TopologyByExample.Theorems.CardinalityBounds
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Theorems.SparseTwin036
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A refinement by disjoint columns and small deletions

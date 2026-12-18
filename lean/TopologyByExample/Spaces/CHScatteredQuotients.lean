@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CHScatteredPlane
-public import TopologyByExample.Theorems.CountableFrontierPlane
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.SparseTwin002
 
 /-!
 # Quotients of the scattered refinement of the plane

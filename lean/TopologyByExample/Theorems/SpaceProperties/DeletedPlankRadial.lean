@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
-import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 
 /-!
 # One-point compactification need not preserve radiality

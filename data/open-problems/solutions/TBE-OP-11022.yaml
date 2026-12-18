@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11022
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11022.curated100Frontier11022
+notes: >-
+  The points of the plane with a rational coordinate: locally path connected by two-segment paths
+  along rational lines, hence locally arc connected; the points with both coordinates rational form
+  a countable dispersion set, the lines x ± y = c for rational c separating points; and it is a
+  countable union of closed lines with empty interior, so not a Baire space. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with an increasing metric tree of segments; Claude Opus 5.5 repaired it with the
+  rational grid in the plane and formalized it. An earlier formalization attempt skipped the
+  problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

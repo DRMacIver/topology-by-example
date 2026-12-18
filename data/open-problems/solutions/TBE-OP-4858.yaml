@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4858
+resolution: consistent
+side: consistent
+date: "2026-12-16"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.separableBiconnectedCH
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 10
+notes: >-
+  Under CH every second-countable biconnected space has a countable dispersion
+  set. Otherwise a component surviving countable deletions admits two disjoint
+  connected sets of at least two points each by transfinite recursion.

@@ -1,15 +1,18 @@
 ---
-name: Locally 1-Euclidean spaces are locally modelled on the half-line
+name: 'Real charts give half-line charts'
 kind: implication
 hypotheses: [locally-one-euclidean]
 conclusion: locally-half-line
 status: lean
-lean: TopologyByExample.TargetSpaceClosures.locallyHalfLine_of_locallyOneEuclidean
+lean: TopologyByExample.LocalModels.charts_ray
+cross_ids:
+  pi-base: [T000887]
 ---
 ## Statement
 
-Every [locally $1$-Euclidean](../properties/locally-one-euclidean.md) space is [locally homeomorphic to the half-line $[0, \infty)$](../properties/locally-half-line.md).
+Every locally $1$-Euclidean space is locally modelled on $[0,\infty)$.
 
 ## Proof
 
-The exponential map $t \mapsto e^t$ is a homeomorphism from $\mathbb{R}$ onto the open subspace $(0, \infty) \subseteq [0, \infty)$, hence an open embedding $\mathbb{R} \hookrightarrow [0, \infty)$. Composing any local chart into $\mathbb{R}$ with this open embedding gives a local chart into $[0, \infty)$ defined on the same open neighbourhood. $\blacksquare$
+Composing each chart with the exponential gives a chart into the open subspace $(0,\infty)$ of the half-line.
+$\blacksquare$

@@ -27,7 +27,7 @@ properties:
 - countable-dense-homogeneous
 order: 16
 sparse:
-  certificate: certificates/lipham-spaces/manifest.json
+  witnesses: certificates/lipham-spaces/witnesses.json
   allow_unresolved: true
   conditional_recipes:
   - recipe: complete-metric-biconnected-space
@@ -45,11 +45,6 @@ sparse:
   - recipe: metric-port-bouquet-ordinal
     axioms:
     - ch
-lean:
-  module: TopologyByExample.Slices.LiphamSpaces.StudyClassification
-  correctness: TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct
-  coverage: TopologyByExample.Slices.LiphamSpaces.Classification.topology_cover
-  bounds: TopologyByExample.Slices.LiphamSpaces.Classification.bounds
 ---
 This work-in-progress collection investigates nineteen properties of **Lipham spaces** —
 [nondegenerate](../properties/nondegenerate.md), [T₁](../properties/t1.md),
@@ -77,7 +72,7 @@ the incremental path toward a Polish example:
   [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
 
 Every Lipham space is already connected and totally path disconnected, and none can be path
-connected, arc connected, contractible, scattered, discrete, finite, linearly orderable,
+connected, injectively path connected, contractible, scattered, discrete, finite, linearly orderable,
 embeddable in the real line, zero-dimensional, totally disconnected, or ultraconnected. Every
 Polish Lipham space would be simultaneously completely metrizable, separable, perfectly normal,
 paracompact, Lindelöf, Baire, non-compact, non-$\sigma$-compact, not locally connected, and would

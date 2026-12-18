@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NonUrysohn
-public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # The Knaster–Kuratowski bouquet over the countable non-Urysohn space

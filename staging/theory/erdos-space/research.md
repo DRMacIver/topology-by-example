@@ -17,7 +17,7 @@ Compiled elementary proofs:
   proving total separation and total disconnectedness.
 - Rational scalar multiplication gives nonconstant convergent sequences and
   shows that no point is isolated. The same coordinate variation obstructs
-  local connectedness and local arc connectedness.
+  local connectedness and local injective path connectedness.
 - The sets fixing the first coordinate to a given rational are closed and
   nowhere dense, and countably cover the space. Thus it is meagre in itself.
 - Binary sequences with coordinate weights 2^(-n) give continuum cardinality;

@@ -14,9 +14,9 @@ import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.EuclideanCharts
 import all TopologyByExample.Theorems.EuclideanCharts
-public import TopologyByExample.Theorems.EuclideanEmbedding
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
-import all TopologyByExample.Theorems.GeneralTopologyDefinitions
+public import TopologyByExample.Theorems.TinyBundle045
+public import TopologyByExample.Theorems.SparseTwin062
+import all TopologyByExample.Theorems.SparseTwin062
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy

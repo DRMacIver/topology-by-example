@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Prop1BaseDefs
-public import TopologyByExample.Theorems.NagataSmirnov
+public import TopologyByExample.Theorems.TinyBundle004
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A σ-locally finite base from the data of Proposition 1 of Chiba–Przymusiński–Rudin

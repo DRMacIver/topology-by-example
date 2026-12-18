@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.SwingleProfiles
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for the Swingle expansions and Miller–Nyikos blow-ups
@@ -181,8 +173,8 @@ theorem firstCountableTopology_rationalKSpace : FirstCountableTopology RationalK
         refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, fun z hz ↦ ⟨?_, hK z (hz.trans_le (min_le_left _ _))⟩⟩
         have hlt : |(z : ℝ) - (y.val : ℝ)| < δ₂ := hz.trans_le (min_le_right _ _)
         have htri : |(z : ℝ)| ≤ |(z : ℝ) - (y.val : ℝ)| + |(y.val : ℝ)| := by
-          simpa using abs_add_le ((z : ℝ) - (y.val : ℝ)) (y.val : ℝ)
-        dsimp [δ₂] at hlt
+          simpa only [sub_add_cancel] using abs_add_le ((z : ℝ) - (y.val : ℝ)) (y.val : ℝ)
+        dsimp only [δ₂] at hlt
         linarith
       have hbasis : (𝓝 (⟨0⟩ : RationalKSpace)).HasBasis (fun _ : ℕ ↦ True) B := by
         refine ⟨fun s ↦ ⟨fun hs ↦ ?_, fun ⟨n, _, hn⟩ ↦
@@ -207,7 +199,7 @@ theorem firstCountableTopology_rationalKSpace : FirstCountableTopology RationalK
                 ((z : ℝ) - (y.val : ℝ)) + ((y.val : ℝ) - (x.val : ℝ)) := by ring
             rw [heq]
             exact abs_add_le _ _
-          dsimp [δ] at hz
+          dsimp only [δ] at hz
           change |(z : ℝ) - (x.val : ℝ)| < min (1 / ((n : ℝ) + 1)) |(x.val : ℝ)|
           linarith
         · exfalso
@@ -270,10 +262,12 @@ theorem not_countablyTightSpace_cantorContinuumCube :
     let f : CantorContinuumCube := fun r ↦ decide (r ∉ I)
     refine ⟨f, hsub fun r hr ↦ ?_, ?_⟩
     · have hr' : r ∈ I := hr
-      have : f r = z r := by simp [f, z, hr']
-      simpa [this] using (hV r hr).2
+      have : f r = z r := by simp only [decide_not, hr', decide_true, Bool.not_true, f, z]
+      simpa only [this] using (hV r hr).2
     · change {r : ℝ | f r = false}.Finite
-      have heq : {r : ℝ | f r = false} = (I : Set ℝ) := by ext r; simp [f]
+      have heq : {r : ℝ | f r = false} = (I : Set ℝ) := by ext r; simp only [decide_not,
+          Bool.not_eq_eq_eq_not, Bool.not_false, decide_eq_true_eq, SetLike.setOfPred_mem_eq,
+          SetLike.mem_coe, f]
       rw [heq]
       exact I.finite_toSet
   obtain ⟨C, hCA, hCcnt, hzC⟩ := hct.out A z hzcl
@@ -304,10 +298,12 @@ theorem not_countablyTightSpace_naturalsContinuumPower :
     let f : NaturalsContinuumPower := fun r ↦ if r ∈ I then 0 else 1
     refine ⟨f, hsub fun r hr ↦ ?_, ?_⟩
     · have hr' : r ∈ I := hr
-      have : f r = z r := by simp [f, z, hr']
-      simpa [this] using (hV r hr).2
+      have : f r = z r := by simp only [hr', ↓reduceIte, f, z]
+      simpa only [this] using (hV r hr).2
     · change {r : unitInterval | f r = 0}.Finite
-      have heq : {r : unitInterval | f r = 0} = (I : Set unitInterval) := by ext r; simp [f]
+      have heq : {r : unitInterval | f r = 0} = (I : Set unitInterval) := by ext r; simp only [
+          ite_eq_left_iff, one_ne_zero, imp_false, Decidable.not_not, SetLike.setOfPred_mem_eq,
+          SetLike.mem_coe, f]
       rw [heq]
       exact I.finite_toSet
   obtain ⟨C, hCA, hCcnt, hzC⟩ := hct.out A z hzcl
@@ -347,7 +343,7 @@ theorem not_lindelofSpace_of_isClosedEmbedding {X Y : Type*} [TopologicalSpace X
   have hL : IsLindelof (range f) := hf.isClosed_range.isLindelof
   have hL' : IsLindelof (univ : Set X) := by
     rw [hf.isInducing.isLindelof_iff]
-    simpa [image_univ] using hL
+    simpa only [image_univ] using hL
   exact ⟨hL'⟩
 
 /-- `SemiregularSpace` is preserved by disjoint sums. -/
@@ -380,7 +376,8 @@ theorem semiregularSpace_sum {X Y : Type*} [TopologicalSpace X] [TopologicalSpac
             exact interior_subset ha
           obtain ⟨b, hb, hab⟩ := ha'
           exact Sum.inl.inj hab ▸ hb
-        · simpa [(IsClosedEmbedding.inl (X := X) (Y := Y)).closure_image_eq V] using hw
+        · simpa only [(IsClosedEmbedding.inl (X := X) (Y := Y)).closure_image_eq V,
+            mem_preimage] using hw
       rw [hVreg] at hx'
       exact mem_image_of_mem _ hx'
     | inr y =>
@@ -407,7 +404,8 @@ theorem semiregularSpace_sum {X Y : Type*} [TopologicalSpace X] [TopologicalSpac
             exact interior_subset ha
           obtain ⟨b, hb, hab⟩ := ha'
           exact Sum.inr.inj hab ▸ hb
-        · simpa [(IsClosedEmbedding.inr (X := X) (Y := Y)).closure_image_eq V] using hw
+        · simpa only [(IsClosedEmbedding.inr (X := X) (Y := Y)).closure_image_eq V,
+            mem_preimage] using hw
       rw [hVreg] at hy'
       exact mem_image_of_mem _ hy'
 
@@ -763,7 +761,7 @@ private theorem exists_regularOpen_nhds_fibre [SemiregularSpace D]
     apply hball2
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     have hεr₂ : ε ≤ r₂ := (min_le_left _ _).trans (min_le_right _ _)
-    have ht'_gt : 1 - ε < t'.val := by simpa [h2, UniformCone.height_of] using hw_ht_gt
+    have ht'_gt : 1 - ε < t'.val := by simpa only [h2, UniformCone.height_of] using hw_ht_gt
     constructor <;> linarith [t'.property.2]
   by_cases hw1 : w.val.1 = MillerConeBlowUp.basePt hCH
   · obtain ⟨d', rfl⟩ := (MillerConeBlowUp.mem_range_fibre_iff w).mpr hw1
@@ -1082,7 +1080,7 @@ theorem denseFilterExpansion_anticompact [T2Space X] (d : DenseFilterExpansion.D
     exact hznot hzUT.2
   have hKdisc : IsDiscrete K := by
     have hpre : (d.forget univ) ⁻¹' F = K := by
-      ext z; simp [F]
+      ext z; simp only [Equiv.preimage_image, F]
     rw [← hpre]
     exact denseFilterExpansion_isDiscrete_of_isNowhereDense d hFnwd
   exact hK.finite hKdisc
@@ -1198,7 +1196,7 @@ theorem denseFilterExpansion_not_metacompact (d : DenseFilterExpansion.Data X)
             refine Cardinal.sum_le_sum _ _ fun y ↦ ?_
             have : Finite (w ⁻¹' {y} : Set (d.coreᶜ : Set X)) := (hfin y).to_subtype
             exact (Cardinal.mk_lt_aleph0 (α := (w ⁻¹' {y} : Set (d.coreᶜ : Set X)))).le
-      _ = #(d.core : Set X) * ℵ₀ := by simp
+      _ = #(d.core : Set X) * ℵ₀ := by simp only [Cardinal.sum_const, Cardinal.lift_eq_id, id_eq]
   exact hcard.not_ge hle
 
 end DenseFilterExpansion
@@ -1279,7 +1277,8 @@ private theorem cardinal_swingle_le_continuum : #Swingle.Space ≤ 𝔠 := by
     Cardinal.mk_le_of_injective Subtype.val_injective
   have h2 : #MillerPlane.carrier ≤ #(ℝ × ℝ) :=
     Cardinal.mk_le_of_injective Subtype.val_injective
-  have h3 : #(ℝ × ℝ) = 𝔠 := by simp [Cardinal.mk_prod, Cardinal.mk_real]
+  have h3 : #(ℝ × ℝ) = 𝔠 := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id, Cardinal.mk_real,
+      id_eq, Cardinal.continuum_mul_self]
   exact h1.trans (h2.trans h3.le)
 
 /-- `#(RadialGraph Swingle.basePoint D) ≤ 2 ^ 𝔠` whenever `#D ≤ 2 ^ 𝔠`. -/
@@ -1305,7 +1304,7 @@ private theorem cardinal_radialGraph_le {D : Type} [TopologicalSpace D]
       exact congrArg RadialGraph.graph (Subtype.ext hab)
   calc
     #(RadialGraph Swingle.basePoint D) ≤ #(Swingle.Space ⊕ D) := Cardinal.mk_le_of_injective hinj
-    _ = #Swingle.Space + #D := by simp [Cardinal.mk_sum]
+    _ = #Swingle.Space + #D := by simp only [Cardinal.mk_sum, Cardinal.lift_eq_id, id_eq]
     _ ≤ 2 ^ 𝔠 + 2 ^ 𝔠 :=
       add_le_add (cardinal_swingle_le_continuum.trans (Cardinal.cantor 𝔠).le) hD
     _ = 2 ^ 𝔠 := Cardinal.add_eq_left (Cardinal.aleph0_le_continuum.trans (Cardinal.cantor 𝔠).le)
@@ -1440,7 +1439,8 @@ theorem not_cardinalityContinuum (hdiam : Diamond) :
     Cardinal.mk_le_of_injective hinj
   have hcard : #CantorContinuumCube = 2 ^ 𝔠 := by
     change #(ℝ → Bool) = 2 ^ 𝔠
-    simp [Cardinal.mk_real]
+    simp only [Cardinal.mk_pi, Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+        Cardinal.prod_const, Cardinal.lift_eq_id, id_eq, Cardinal.mk_real]
   rw [hcard, heq] at hle
   exact (Cardinal.cantor 𝔠).not_ge hle
 

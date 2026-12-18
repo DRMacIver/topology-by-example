@@ -13,14 +13,14 @@ public import Mathlib.Topology.Order.SuccPred
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Theorems.CantorBendixsonRank
-public import TopologyByExample.Theorems.CountableOrdinalSpaces
+public import TopologyByExample.Theorems.SparseTwin015
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.WithTopology
+public import TopologyByExample.Theorems.SparseTwin010
 
 /-!
 # Witnesses for small property-set completions

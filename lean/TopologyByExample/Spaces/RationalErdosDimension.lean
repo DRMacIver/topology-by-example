@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ErdosProperties
-public import TopologyByExample.Theorems.HilbertNormGraph
-public import TopologyByExample.Operators.Product
 public import Mathlib.Topology.InductiveDimension.Functions
+public import TopologyByExample.Operators.Product
+public import TopologyByExample.Spaces.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin013
+import TopologyByExample.Spaces.TinyBundle005
 
 /-!
 # The small inductive dimension of rational-coordinate Erdős space

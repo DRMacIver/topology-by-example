@@ -216,7 +216,12 @@ def test_textbook_audit_scaffold_and_manifest_check(tmp_path, toy_content):
     )
     manifest_path = Path(info["manifest"])
     assert manifest_path.is_file()
-    assert Path(info["bridge"]).is_file()
+    bridge = Path(info["bridge"])
+    assert bridge.is_file()
+    bridge.write_text("-- Work in progress\n")
+    scaffold_textbook("toy-book", name="Toy Topology Book", lean_root=lean_root,
+                      suggestions=rep.bridge_suggestions, overwrite=True)
+    assert bridge.read_text() == "-- Work in progress\n"
     assert 'name = "ToyBook"' in info["lakefile_stanza"]
     assert "lean/Textbooks/lakefile.toml" in info["lakefile_stanza"]
 

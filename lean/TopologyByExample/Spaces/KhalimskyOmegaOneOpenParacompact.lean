@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # The Khalimsky topology on `ω₁` is not paracompact

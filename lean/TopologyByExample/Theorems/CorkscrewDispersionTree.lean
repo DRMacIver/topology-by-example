@@ -5,18 +5,48 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
-public import TopologyByExample.Spaces.HewittBands
-public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DispersionCriteria
+public import TopologyByExample.Spaces.TinyBundle017
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
-public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Theorems.CorkscrewDispersionTree`
+
+Sparse DAG bundle of 2 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.DispersionCriteria
+section _Consolidated_001
+
+/-!
+# Dispersion points in T₁ spaces
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+namespace TopologyByExample
+
+/-- A T₁ space with a dispersion point is totally path disconnected. -/
+theorem totallyPathDisconnectedSpace_of_t1Space_of_hasDispersionPoint
+    {X : Type*} [TopologicalSpace X] [T1Space X] [HasDispersionPoint X] :
+    TotallyPathDisconnectedSpace X := by
+  obtain ⟨p, hp⟩ := HasDispersionPoint.exists_point (X := X)
+  exact totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl p hp
+
+end TopologyByExample
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Theorems.CorkscrewDispersionTree
+section _Consolidated_002
 
 /-!
 # The Tychonoff corkscrew dispersion tree
@@ -200,7 +230,7 @@ instance instT1Space [T1Space B] : T1Space (CorkscrewDispersionTree B) := by
     | apex =>
       have hpre : base ⁻¹' ({.apex} : Set (CorkscrewDispersionTree B)) = ∅ := by
         ext b
-        simp [base]
+        simp only [mem_preimage, base, mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
       rw [hpre]
       exact isClosed_empty
     | node u =>
@@ -208,13 +238,14 @@ instance instT1Space [T1Space B] : T1Space (CorkscrewDispersionTree B) := by
       | base b₀ =>
         have hpre : base ⁻¹' ({.node (.base b₀)} : Set (CorkscrewDispersionTree B)) = {b₀} := by
           ext b
-          simp [base]
+          simp only [mem_preimage, base, mem_singleton_iff, node.injEq, Node.base.injEq]
         rw [hpre]
         exact isClosed_singleton
       | child p₀ k₀ y₀ =>
         have hpre : base ⁻¹' ({.node (.child p₀ k₀ y₀)} : Set (CorkscrewDispersionTree B)) = ∅ := by
           ext b
-          simp [base]
+          simp only [mem_preimage, base, mem_singleton_iff, node.injEq, reduceCtorEq,
+              mem_empty_iff_false]
         rw [hpre]
         exact isClosed_empty
   · cases x with
@@ -406,13 +437,13 @@ instance instRegularSpace [RegularSpace B] : RegularSpace (CorkscrewDispersionTr
   have hboundNeg (w : Node B) : boundNeg w ∈ 𝓝 (DoubleJones.Space.neg : Cork) := by
     refine inter_mem (isOpen_compl_singleton.mem_nhds (by intro h; cases h)) ?_
     by_cases hw : .node w ∈ U
-    · simpa [hw] using ((isOpen_iff.mp hU).2 w).mem_nhds hw
-    · simp [hw]
+    · simpa only [hw, ↓reduceIte] using ((isOpen_iff.mp hU).2 w).mem_nhds hw
+    · simp only [hw, ↓reduceIte, univ_mem]
   have hboundPos (w : Node B) : boundPos w ∈ 𝓝 (DoubleJones.Space.pos : Cork) := by
     refine inter_mem (isOpen_compl_singleton.mem_nhds (by intro h; cases h)) ?_
     by_cases ha : .apex ∈ U
-    · simpa [ha] using ((isOpen_iff.mp hU).2 w).mem_nhds ha
-    · simp [ha]
+    · simpa only [ha, ↓reduceIte] using ((isOpen_iff.mp hU).2 w).mem_nhds ha
+    · simp only [ha, ↓reduceIte, univ_mem]
   choose Tneg hTneg hTnegSub using fun w ↦ (hasBasis_opens_closure _).mem_iff.mp (hboundNeg w)
   choose Tpos hTpos hTposSub using fun w ↦ (hasBasis_opens_closure _).mem_iff.mp (hboundPos w)
   have hnegCl (w : Node B) :
@@ -594,7 +625,7 @@ theorem depth_lt_of_childStep_eq_some {w₀ u : Node B} {k : ℤ} {y : DeletedTy
     unfold childStep at h
     split_ifs at h with hw
     · subst hw
-      simp [Node.depth]
+      simp only [Node.depth, lt_add_iff_pos_right, Order.lt_one_iff]
     · exact Nat.lt_succ_of_lt (ih h)
 
 omit [TopologicalSpace B] in
@@ -650,7 +681,8 @@ private theorem isClopen_subtype_of_isOpen_sdiff
       ((↑) : ({.apex}ᶜ : Set (CorkscrewDispersionTree B)) →
         CorkscrewDispersionTree B) ⁻¹' (({.apex}ᶜ : Set _) \ U) := by
     ext ⟨x, hx⟩
-    simp
+    simp only [mem_compl_iff, mem_preimage, preimage_sdiff, preimage_compl,
+        Subtype.preimage_coe_compl', compl_empty, Set.mem_sdiff, mem_univ, true_and]
   rw [heq]
   exact hUc.preimage continuous_subtypeVal
 
@@ -700,7 +732,8 @@ theorem isClopen_nodeHull (w₀ : Node B) {W : Set Cork} (hW : IsClopen W)
       | neg =>
         simp [copy, nodeHull, childStep_self, hneg]
       | pos =>
-        simp [copy, nodeHull, hpos]
+        simp only [nodeHull, Subtype.exists, mem_compl_iff, mem_singleton_iff, Prod.exists,
+            Prod.mk.injEq, not_and, preimage_ofPred_eq, copy, mem_ofPred_eq, hpos]
       | point k y =>
         simp only [mem_preimage, copy, nodeHull, mem_ofPred_eq, childStep, ↓reduceIte,
           Option.some.injEq, Prod.mk.injEq]
@@ -710,17 +743,26 @@ theorem isClopen_nodeHull (w₀ : Node B) {W : Set Cork} (hW : IsClopen W)
       · simp only [hmem, ↓reduceIte]
         ext t
         cases t with
-        | neg => simpa [copy] using hmem
-        | pos => simp [copy, nodeHull]
+        | neg => simpa only [mem_preimage, copy, mem_compl_iff, mem_singleton_iff, reduceCtorEq,
+            not_false_eq_true, iff_true] using hmem
+        | pos => simp only [nodeHull, Subtype.exists, mem_compl_iff, mem_singleton_iff,
+            Prod.exists, Prod.mk.injEq, not_and, preimage_ofPred_eq, copy, mem_ofPred_eq,
+            not_true_eq_false]
         | point k y =>
-          simpa [copy, nodeHull, childStep, hw] using hmem
+          simpa only [nodeHull, Subtype.exists, mem_compl_iff, mem_singleton_iff, Prod.exists,
+              Prod.mk.injEq, not_and, preimage_ofPred_eq, copy, mem_ofPred_eq, childStep, hw,
+              ↓reduceIte, reduceCtorEq, not_false_eq_true, iff_true] using hmem
       · simp only [hmem, ↓reduceIte]
         ext t
         cases t with
-        | neg => simpa [copy] using hmem
-        | pos => simp [copy, nodeHull]
+        | neg => simpa only [mem_preimage, copy, mem_empty_iff_false, iff_false] using hmem
+        | pos => simp only [nodeHull, Subtype.exists, mem_compl_iff, mem_singleton_iff,
+            Prod.exists, Prod.mk.injEq, not_and, preimage_ofPred_eq, copy, mem_ofPred_eq,
+            mem_empty_iff_false]
         | point k y =>
-          simpa [copy, nodeHull, childStep, hw] using hmem
+          simpa only [nodeHull, Subtype.exists, mem_compl_iff, mem_singleton_iff, Prod.exists,
+              Prod.mk.injEq, not_and, preimage_ofPred_eq, copy, mem_ofPred_eq, childStep, hw,
+              ↓reduceIte, mem_empty_iff_false, iff_false, not_exists] using hmem
   have hU : IsOpen (nodeHull w₀ W) := by
     refine isOpen_iff.mpr ⟨hbase_pre ▸ isOpen_empty, fun w ↦ ?_⟩
     rw [hcopy_pre w]
@@ -742,8 +784,8 @@ theorem isClopen_nodeHull (w₀ : Node B) {W : Set Cork} (hW : IsClopen W)
       rw [hcp, hcopy_pre w]
       split_ifs
       · exact isOpen_compl_singleton.sdiff hW.1
-      · simp
-      · simp
+      · simp only [_root_.sdiff_self, bot_eq_empty, isOpen_empty]
+      · simp only [sdiff_empty, isOpen_compl_iff, finite_singleton, Finite.isClosed]
   exact isClopen_subtype_of_isOpen_sdiff hU hUc
 
 /-- When `B` is totally separated, `{apex}ᶜ` is totally separated. -/
@@ -765,7 +807,8 @@ theorem totallySeparatedSpace_compl_apex [TotallySeparatedSpace B] :
           ‹TotallySeparatedSpace B› hb
         exact ⟨Subtype.val ⁻¹' baseHull W, isClopen_baseHull hW, hb₁, hb₂⟩
       | child w k y =>
-        simp [Node.depth] at hdep
+        simp only [Node.depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+            and_false] at hdep
     | child w₀ k₀ y₀ =>
       cases hst : childStep w₀ v with
       | none =>
@@ -995,9 +1038,9 @@ theorem not_pathPreconnectedSpace [Nonempty B] [T1Space B] [TotallySeparatedSpac
   obtain ⟨x, y, hxy⟩ := exists_pair_ne (CorkscrewDispersionTree B)
   exact hxy (TotallyPathDisconnectedSpace.eq_of_joined x y (hpc.joined x y))
 
-/-- `CorkscrewDispersionTree B` is not arc connected. -/
-theorem not_arcConnectedSpace [Nonempty B] [T1Space B] [TotallySeparatedSpace B] :
-    ¬ArcConnectedSpace (CorkscrewDispersionTree B) := fun _ ↦
+/-- `CorkscrewDispersionTree B` is not injectively path connected. -/
+theorem not_injectivelyPathConnectedSpace [Nonempty B] [T1Space B] [TotallySeparatedSpace B] :
+    ¬InjectivelyPathConnectedSpace (CorkscrewDispersionTree B) := fun _ ↦
   not_pathPreconnectedSpace (B := B) inferInstance
 
 /-- `CorkscrewDispersionTree B` is not locally connected. -/
@@ -1013,9 +1056,10 @@ theorem not_locallyPathConnectedSpace [Nonempty B] [T1Space B] [TotallySeparated
     ¬LocallyPathConnectedSpace (CorkscrewDispersionTree B) := fun _ ↦
   not_locallyConnectedSpace (B := B) inferInstance
 
-/-- `CorkscrewDispersionTree B` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace [Nonempty B] [T1Space B] [TotallySeparatedSpace B] :
-    ¬LocallyArcConnectedSpace (CorkscrewDispersionTree B) := fun _ ↦
+/-- `CorkscrewDispersionTree B` is not locally injectively path connected. -/
+theorem not_locallyInjectivelyPathConnectedSpace [Nonempty B] [T1Space B]
+    [TotallySeparatedSpace B] :
+    ¬LocallyInjectivelyPathConnectedSpace (CorkscrewDispersionTree B) := fun _ ↦
   not_locallyPathConnectedSpace (B := B) inferInstance
 
 /-- `CorkscrewDispersionTree B` is not totally disconnected. -/
@@ -1064,3 +1108,6 @@ end Basic
 end CorkscrewDispersionTree
 
 end TopologyByExample
+
+end
+end _Consolidated_002

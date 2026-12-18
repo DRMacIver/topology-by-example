@@ -5,19 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Homotopy.HomotopyGroup
-public import Mathlib.Topology.Order.Basic
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CWComplexExclusions
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SizeThreeGapResolutions
-public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
+public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.SmallClasses
+import TopologyByExample.Spaces.StoneCechNaturals
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # Pruning Pass 1: elementary resolutions for the curated 100-property frontier

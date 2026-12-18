@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DoubleJonesProperties
-public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
-public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.OrdinalCardinalities
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Tychonoff corkscrew

@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Theorems.UniformConeLocalProperties
-public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.HewittBaseCondensation
 
 /-!
@@ -59,9 +57,10 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace HewittCondensedBernstein
 theorem pathPreconnectedSpace : PathPreconnectedSpace HewittCondensedBernsteinCone :=
   inferInstance
 
-/-- `HewittCondensedBernsteinCone` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace HewittCondensedBernsteinCone :=
-  HewittBaseCondensation.arcConnectedSpace
+/-- `HewittCondensedBernsteinCone` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittCondensedBernsteinCone
+    :=
+  HewittBaseCondensation.injectivelyPathConnectedSpace
 
 /-- `HewittCondensedBernsteinCone` is locally connected. -/
 theorem locallyConnectedSpace : LocallyConnectedSpace HewittCondensedBernsteinCone := by

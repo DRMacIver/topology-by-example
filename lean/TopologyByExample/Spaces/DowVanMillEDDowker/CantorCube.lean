@@ -5,9 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Homeomorph.Defs
 public import TopologyByExample.Theorems.CompactHausdorffClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Regular open subsets of Cantor cubes have countable support

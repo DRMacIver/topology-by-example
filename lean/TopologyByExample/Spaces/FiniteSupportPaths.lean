@@ -5,13 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.HomotopyMoreCross
-import TopologyByExample.Theorems.PolishSpacesCore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Two paths in a finite support extension
@@ -128,7 +128,8 @@ theorem not_meagre : ¬ IsMeagre (univ : Set (FiniteSupportExtension Y)) :=
   not_isMeagre_univ_of_hasIsolatedPoint
 
 /-- An injective path cannot start at the isolated vertex. -/
-theorem not_arcConnected [Nonempty Y] : ¬ ArcConnectedSpace (FiniteSupportExtension Y) := by
+theorem not_injectivelyPathConnected [Nonempty Y] : ¬ InjectivelyPathConnectedSpace
+    (FiniteSupportExtension Y) := by
   intro h
   obtain ⟨p, hi⟩ := h.exists_injective_path (vertex ∅) (base (Classical.arbitrary Y)) (by simp)
   have ho : IsOpen ({0} : Set I) := by

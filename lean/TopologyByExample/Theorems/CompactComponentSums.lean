@@ -5,8 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import all TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A noncompact connected summand

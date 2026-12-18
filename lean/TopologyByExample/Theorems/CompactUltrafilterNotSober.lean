@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+public import Mathlib.Topology.Sober
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
-public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # A biconnected, not locally connected, non-sober space

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWThetaDim
-public import TopologyByExample.Theorems.CWTwinCells
+public import TopologyByExample.Theorems.TinyBundle050
+import Mathlib.Tactic.Lemma
 
 /-!
 # The theta graph

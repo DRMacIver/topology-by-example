@@ -1,22 +1,39 @@
 problem_id: TBE-OP-5934
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5934"
-forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under MA(ℵ₁), the theorem
-  TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
-  gives such a space perfect normality, hence first countability, so sequential compactness and (by
-  Arhangel'skii's theorem TopologyByExample.CompactHausdorff.arhangelskii_firstCountable_compact_t2)
-  cardinality at most the continuum; with
-  TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
-  directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
-  whether such a space can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5934"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under MA(ℵ₁), the theorem
+      TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
+      gives such a space perfect normality, hence first countability, so sequential compactness and (by
+      Arhangel'skii's theorem TopologyByExample.CompactHausdorff.arhangelskii_firstCountable_compact_t2)
+      cardinality at most the continuum; with
+      TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
+      directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
+      whether such a space can exist is still open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-5933
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactProfileComponent.op5934_iff_op5933"
+    points: 120
+    notes: >-
+      A witness for TBE-OP-5933 has a nonsingleton connected component because a totally
+      disconnected compact Hausdorff space is zero-dimensional. This component inherits
+      the cardinal bound, complete normality, hereditary separability and absence of
+      nontrivial convergent sequences. It is infinite and thus cannot be sequentially
+      compact. Conversely, adjoining an isolated point to a witness for TBE-OP-5934
+      yields a disconnected space containing a nontrivial connected subspace.

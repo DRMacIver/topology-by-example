@@ -6,7 +6,7 @@ construction:
   args: [rationals, single-ultrafilter]
 lean:
   type: "ℚ ⊕ TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)"
-  module: TopologyByExample.Spaces.SingleUltrafilter
+  module: TopologyByExample.Spaces.SparseTwin003
 forms:
   subject: "the disjoint union of the rational numbers and the single ultrafilter space"
 ---

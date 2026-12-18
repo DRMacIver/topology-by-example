@@ -1,0 +1,19 @@
+id: 2026-12-18-ep599-averaged-cones
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-tori-and-extensions
+head_snapshot: 2026-12-18-ep599-averaged-cones
+delta_bits_mature: 0.118802
+delta_bits_cooldown: 0.0
+points: 356
+waived: false
+notes: >-
+  Averaging over the fundamental groupoid kills positive rational homology
+  of aspherical spaces with finite fundamental groups. Rational acyclicity
+  detects simple connectivity for torsion-free abelian fundamental groups.
+  Clopen and embedding arguments classify the Stone space of the measure
+  algebra and weak Hilbert space.

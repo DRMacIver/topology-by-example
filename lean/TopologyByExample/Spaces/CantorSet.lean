@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
-public import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Cantor set

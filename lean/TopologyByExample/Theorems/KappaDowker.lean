@@ -5,11 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Closed
 public import TopologyByExample.Theorems.KappaDowker.Normal
-public import TopologyByExample.Theorems.KappaDowker.Reduction
-public import TopologyByExample.Theorems.KappaDowker.Transfer
+public import TopologyByExample.Theorems.SparseTwin071
 
 /-!
 # Morita's conjecture M(a): the Atsuji–Rudin theorem

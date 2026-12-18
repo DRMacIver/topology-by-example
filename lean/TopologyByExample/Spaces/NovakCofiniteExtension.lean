@@ -5,14 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
-public import TopologyByExample.Spaces.NovakSpace
-public import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Spaces.NovakSquare
-import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.NoetherianSpace
+public import TopologyByExample.Spaces.TinyBundle013
+import TopologyByExample.Spaces.TinyBundle014
 
 /-!
 # TBE-OP-4939: a countably compact T₁ space whose square fails countable metacompactness

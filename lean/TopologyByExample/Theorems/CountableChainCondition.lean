@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Bases
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The countable chain condition

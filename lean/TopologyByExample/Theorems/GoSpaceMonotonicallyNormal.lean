@@ -6,12 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Collectionwise
-public import Mathlib.Topology.UniformSpace.Cauchy
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SemimetrizableProperties
 
 /-!

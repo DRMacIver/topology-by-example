@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import Mathlib.Order.Filter.CountableInter
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Compactness.SigmaCompact
+public import TopologyByExample.Theorems.PolishSpacesProperties
+import TopologyByExample.Theorems.ConnectednessExtremes
 
 /-!
 # Countably incomplete uniform ultrafilter topology on `ω₁ × ℕ`

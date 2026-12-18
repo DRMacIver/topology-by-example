@@ -472,7 +472,7 @@
 - slice: null
   source: grid
   kind: cell
-  subject: indiscrete-reals/arc-connected
+  subject: indiscrete-reals/injectively-path-connected
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
   note: Example 4 (pp. 42–43) permits every indiscrete space with at least two points.
@@ -483,7 +483,7 @@
 - slice: null
   source: grid
   kind: cell
-  subject: indiscrete-reals/locally-arc-connected
+  subject: indiscrete-reals/locally-injectively-path-connected
   ours: 'true'
   theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
   note: Example 4 (pp. 42–43) allows an arbitrary underlying set of at least two points.
@@ -495,7 +495,7 @@
 - slice: null
   source: grid
   kind: cell
-  subject: telophase/arc-connected
+  subject: telophase/injectively-path-connected
   ours: 'false'
   theirs: steen-seebach-2e#73 says true, we say false
   note: Example 73, item 3 (p. 92) calls the telophase space arc connected, and the

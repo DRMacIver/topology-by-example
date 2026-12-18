@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.HilbertNormGraph
-public import TopologyByExample.Theorems.FiniteFibreDisconnected
-public import TopologyByExample.Spaces.CompleteErdosTruncation
-public import TopologyByExample.Theorems.CompletelyMetrizableUnion
-public import TopologyByExample.Operators.Product
+public import TopologyByExample.Spaces.TinyBundle013
 
 /-!
 # Adjoining a point to the norm graph of dyadic Erdős space

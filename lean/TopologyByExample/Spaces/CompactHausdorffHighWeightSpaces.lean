@@ -5,24 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Order.ConditionallyCompleteLattice.WithTop
-public import Mathlib.Order.WellFounded
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.ExtremallyDisconnected
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.WithTop
-import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffExamples
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.OmegaBounded
-import TopologyByExample.Theorems.OnePointWithTop
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.WellOrder
-import TopologyByExample.Theorems.WithTopology
+import TopologyByExample.Theorems.SparseTwin003
 
 /-!
 # High-weight and Boolean ZFC compact Hausdorff spaces

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite Cantor–Bendixson rank

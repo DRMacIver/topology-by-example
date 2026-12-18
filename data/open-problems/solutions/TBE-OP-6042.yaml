@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6042
+resolution: equivalent
+equivalent_to: TBE-OP-6037
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ClopenOrbitReductions.op6042_iff_op6037"
+points: 60
+notes: >-
+  Choose a clopen homogeneous orbit retaining metrizability and separability status.
+  If necessary include a second orbit to retain failure of strong local homogeneity.
+  A disconnected compact homogeneous space has a fixed-point-free homeomorphism
+  by a finite succession of clopen swaps. In the connected case double the orbit
+  to obtain such a map, retaining torsion since squares preserve both copies.
+  Adjoining a single isolated point forces a fixed point, whereas an isolated pair
+  can be interchanged along with the fixed-point-free action on the other summand.

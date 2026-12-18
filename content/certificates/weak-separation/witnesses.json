@@ -1,8 +1,5 @@
 {
   "format": "topology-by-example.sparse-witnesses.v1",
-  "module_prefix": "TopologyByExample.Slices.WeakSeparation",
-  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
-  "small_copies": true,
   "witnesses": [
     {
       "pattern": "000000000000000",

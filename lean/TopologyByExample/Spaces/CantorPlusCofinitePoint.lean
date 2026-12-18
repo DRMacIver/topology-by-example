@@ -5,11 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-import Mathlib.Topology.MetricSpace.PiNat
-import Mathlib.Topology.Order.T5
+import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # The Cantor set with a cofinite extra point

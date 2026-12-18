@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CWThetaProductsCircle
-public import TopologyByExample.Spaces.CWThetaProductsStabilizer
-public import TopologyByExample.Theorems.CWCompactTheorems
+public import TopologyByExample.Spaces.TinyBundle020
+public import TopologyByExample.Theorems.PolishSpacesOperators
 
 /-!
 # Stick attachments to products of graphs

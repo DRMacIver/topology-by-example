@@ -7,10 +7,8 @@ module
 
 public import TopologyByExample.Cardinals.StandardOnePoint
 public import TopologyByExample.Cardinals.StandardOrdinals
-public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Operators.CorePowerTransfers
 import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Operators.CorePowerTransfers
 
 /-!
 # The sequential fan and its countable powers

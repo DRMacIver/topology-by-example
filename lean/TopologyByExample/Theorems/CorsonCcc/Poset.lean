@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.CccComplexSpace
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Chain-condition complexes and posets without uncountable centred families

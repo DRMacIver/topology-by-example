@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Separation.GDelta
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.Separation
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Collapsing one or two disjoint closed sets in a perfectly normal scattered space

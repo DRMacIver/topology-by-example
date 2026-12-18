@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.CompleteLatticeIntervals
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Cardinals.SpacesFrontier
 
 /-!
@@ -97,14 +95,14 @@ def zeroSig (κ : Cardinal.{0}) : SigmaZero κ :=
 
 theorem unitNat_ne_zeroNat (n : ℕ) : unitNat n ≠ zeroNat := fun h ↦ by
   have h' := congrFun h n
-  simp [unitNat, zeroNat] at h'
+  simp only [unitNat, decide_true, zeroNat, Bool.true_eq_false] at h'
 
 theorem tendsto_unitNat : Tendsto unitNat atTop (𝓝 zeroNat) := by
   rw [tendsto_pi_nhds]
   intro k
   refine tendsto_atTop_of_eventually_const (i₀ := k + 1) fun n hn ↦ ?_
   have hne : k ≠ n := by omega
-  simp [unitNat, zeroNat, hne]
+  simp only [unitNat, hne, decide_false, zeroNat]
 
 /-- The sequence `n ↦ ((zeroSig κ, a), unitNat n)` converging to `((zeroSig κ, a), zeroNat)`. -/
 def seqSet (κ μ : Cardinal.{0}) (a : CantorCube μ) : Set (Base κ μ) :=
@@ -127,7 +125,8 @@ theorem isClosed_insert_seqSet (κ μ : Cardinal.{0}) (a : CantorCube μ) :
   have hf : Continuous f := continuous_const.prodMk continuous_id
   have himg : f '' insert zeroNat (range unitNat) = insert (limPt κ μ a) (seqSet κ μ a) := by
     ext p
-    simp [f, limPt, seqSet, image_insert_eq]
+    simp only [image_insert_eq, mem_insert_iff, mem_image, mem_range, exists_exists_eq_and, limPt,
+        seqSet, f]
   exact (himg ▸ hcomp_nat.image hf).isClosed
 
 /-- Chosen dense subset of `Base κ μ` of cardinality at most `κ` (when `ℵ₀ ≤ κ ≤ μ ≤ 2 ^ κ`). -/
@@ -282,7 +281,7 @@ theorem isOpen_compl_seqSet {κ μ : Cardinal.{0}} {a : CantorCube μ} (ha : a �
     subst hlim
     have hpunct : punctSet κ μ (limPt κ μ a) = seqSet κ μ a := by
       classical
-      simp [punctSet, limPt, ha]
+      simp only [punctSet, limPt, ha, and_self, ↓reduceIte]
     rw [hpunct] at hy
     rintro ⟨z, hz, hEq⟩
     exact hy.2 (congrArg toBase hEq ▸ hz)
@@ -410,10 +409,10 @@ noncomputable def baseHomeomorph {κ μ : Cardinal.{0}} (hμ : (ℵ₀ : Cardina
         cases h : eIdx.symm i with
         | inl m =>
           have hi : eIdx (Sum.inl m) = i := by rw [← h, Equiv.apply_symm_apply]
-          simp [h, hi]
+          simp only [h, hi]
         | inr n =>
           have hi : eIdx (Sum.inr n) = i := by rw [← h, Equiv.apply_symm_apply]
-          simp [h, hi]
+          simp only [h, hi]
       continuous_toFun := by
         refine continuous_pi fun i ↦ ?_
         cases eIdx.symm i with
@@ -544,8 +543,8 @@ theorem character_eq {κ μ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ �
     have hq_empty : punctSet κ μ q = ∅ := by
       classical
       have hne : (fun _ : ℕ ↦ true) ≠ zeroNat := fun h ↦ by
-        have h0 := congrFun h 0; simp [zeroNat] at h0
-      simp [punctSet, q, hne]
+        have h0 := congrFun h 0; simp only [zeroNat, Bool.true_eq_false] at h0
+      simp only [punctSet, hne, and_false, ↓reduceIte, q]
     obtain ⟨ℬ, hopen, hbase, hcard⟩ :=
       exists_nhds_basis_mk_eq_localCharacter (X := PunctureSeq κ μ) ⟨q⟩
     have hV : ∀ b : ℬ, ∃ V : Set (Base κ μ), IsOpen V ∧ q ∈ V ∧
@@ -611,7 +610,7 @@ theorem weight_eq {κ μ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ)
       obtain ⟨V, hVℬ₀, hmemV, hVsub⟩ := hℬ₀.exists_subset_of_mem_open hmemU' hU
       have hpunct : punctSet κ μ (limPt κ μ a.val) = seqSet κ μ a.val := by
         classical
-        simp [punctSet, limPt, a.property]
+        simp only [punctSet, limPt, a.property, and_self, ↓reduceIte]
       refine ⟨⟨B, hBℬ⟩, ⟨V, hVℬ₀⟩, hmemB, hBsub, hmemV, fun y hy ↦ ?_⟩
       exact hUsub ⟨y⟩ ⟨hVsub hy.1, hpunct.symm ▸ hy.2⟩
     choose B_of V_of hB_mem hB_sub hV_mem hV_sub using hpick
@@ -756,7 +755,7 @@ noncomputable instance instTopologicalSpace :
   isOpen_sUnion 𝒮 h𝒮 := by
     refine ⟨fun n ↦ ?_, fun hapex ↦ ?_⟩
     · have hEq : {y : Y | ofPair (n, y) ∈ ⋃₀ 𝒮} = ⋃ U ∈ 𝒮, {y : Y | ofPair (n, y) ∈ U} := by
-        ext y; simp
+        ext y; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [hEq]; exact isOpen_biUnion fun U hU ↦ (h𝒮 U hU).1 n
     · rcases mem_sUnion.mp hapex with ⟨U, hU𝒮, hUapex⟩
       obtain ⟨N, P, hNP⟩ := (h𝒮 U hU𝒮).2 hUapex
@@ -900,7 +899,8 @@ noncomputable def bodyHomeomorph :
     intro U hU
     have hEq : ofPair (w := w) ⁻¹' U =
         ⋃ n : ℕ, ({n} : Set ℕ) ×ˢ {y : Y | ofPair (n, y) ∈ U} := by
-      ext ⟨n, y⟩; simp
+      ext ⟨n, y⟩; simp only [mem_preimage, mem_iUnion, mem_prod, mem_singleton_iff, mem_ofPred_eq,
+          exists_eq_left']
     change IsOpen (ofPair (w := w) ⁻¹' U)
     rw [hEq]
     exact isOpen_iUnion fun n ↦ (isOpen_discrete {n}).prod ((isOpen_iff.mp hU).1 n)
@@ -959,7 +959,8 @@ theorem density_eq : density (IndepTailApex Y w) = density Y := by
       have hopen_pre : IsOpen (ofPair (w := w) ⁻¹' U) := by
         have hEq : ofPair (w := w) ⁻¹' U =
             ⋃ n : ℕ, ({n} : Set ℕ) ×ˢ {y : Y | ofPair (n, y) ∈ U} := by
-          ext ⟨n, y⟩; simp
+          ext ⟨n, y⟩; simp only [mem_preimage, mem_iUnion, mem_prod, mem_singleton_iff,
+              mem_ofPred_eq, exists_eq_left']
         rw [hEq]
         exact isOpen_iUnion fun n ↦ (isOpen_discrete {n}).prod ((isOpen_iff.mp hU).1 n)
       obtain ⟨r, hrU, hrD⟩ := dense_iff_inter_open.mp hdense_prod _ hopen_pre ⟨p, hqU⟩
@@ -1004,7 +1005,8 @@ theorem lindelofDegree_eq :
       rintro _ ⟨U, hU𝒰, rfl⟩
       have hEq : ofPair (w := w) ⁻¹' U =
           ⋃ n : ℕ, ({n} : Set ℕ) ×ˢ {y : Y | ofPair (n, y) ∈ U} := by
-        ext ⟨n, y⟩; simp
+        ext ⟨n, y⟩; simp only [mem_preimage, mem_iUnion, mem_prod, mem_singleton_iff,
+            mem_ofPred_eq, exists_eq_left']
       dsimp only
       rw [hEq]
       exact isOpen_iUnion fun n ↦ (isOpen_discrete {n}).prod ((isOpen_iff.mp (h𝒰open U hU𝒰)).1 n)
@@ -1183,7 +1185,7 @@ noncomputable def sigmaZeroDiscreteWitness {κ : Cardinal.{0}} (hκ : (ℵ₀ : 
   pt i := ⟨fun j ↦ @decide (j = i) (Classical.propDecidable _), by
     classical
     have hEq : {j : κ.out | @decide (j = i) (Classical.propDecidable _) = true} = {i} := by
-      ext j; simp
+      ext j; simp only [decide_eq_true_eq, ofPred_eq_eq_singleton, mem_singleton_iff]
     rw [hEq]; exact finite_singleton i⟩
   openSet i := {f : SigmaZero κ | f.val i = true}
   isOpen_openSet i :=
@@ -1193,7 +1195,7 @@ noncomputable def sigmaZeroDiscreteWitness {κ : Cardinal.{0}} (hκ : (ℵ₀ : 
   mem_openSet_iff i j := by
     change @decide (j = i) (Classical.propDecidable _) = true ↔ i = j
     classical
-    simp [eq_comm]
+    simp only [eq_comm, true_eq_decide_iff]
 
 /-- `IndepTailApex (SigmaZero κ)` realizes `(ℵ₀, κ, 2 ^ κ, ℵ₀, 2 ^ κ, κ)` in pure ZFC. -/
 theorem classicSixVec_indepTailApex_sigmaZero {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
@@ -1262,8 +1264,8 @@ noncomputable def katetovDenseSigDiscreteWitness {κ : Cardinal.{0}}
           invFun := fun y ↦ if h : y ∈ sigCantDenseSet κ then Sum.inr ⟨y, h⟩ else Sum.inl ⟨y, h⟩
           left_inv := fun s ↦ by
             rcases s with ⟨y, hy⟩ | ⟨y, hy⟩
-            · simp [hy]
-            · simp [hy]
+            · simp only [Sum.elim_inl, hy, ↓reduceDIte]
+            · simp only [Sum.elim_inr, hy, ↓reduceDIte]
           right_inv := fun y ↦ by by_cases h : y ∈ sigCantDenseSet κ <;> simp [h] }
       rw [← Cardinal.mk_congr e, Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     by_contra hne
@@ -1480,7 +1482,7 @@ theorem lindelofDegree_le {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
         have hβα : β ≠ α := fun h ↦ hαF (h ▸ hβF)
         have hval : x.val β = false := by
           rw [← hα]
-          simp [cantorTwoPowInd, hβα]
+          simp only [cantorTwoPowInd, hβα, decide_false]
         rw [hval]
         exact (ht β hβF).2
     · exfalso
@@ -1549,7 +1551,7 @@ noncomputable def discreteWitness {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.
   mem_openSet_iff α β := by
     change @decide (β = α) (Classical.propDecidable _) = true ↔ α = β
     classical
-    simp [eq_comm]
+    simp only [eq_comm, true_eq_decide_iff]
 
 end DenseOnePoint
 
@@ -1612,8 +1614,8 @@ theorem exists_compl_subset_mk_eq {κ μ : Cardinal.{0}} (hκ : (ℵ₀ : Cardin
           left_inv := fun s ↦ by
             rcases s with ⟨y, hy⟩ | ⟨y, hy⟩
             · have hy' : y ∉ sigCantSelfDense κ := hy
-              simp [hy']
-            · simp [hy]
+              simp only [Sum.elim_inl, hy', ↓reduceDIte]
+            · simp only [Sum.elim_inr, hy, ↓reduceDIte]
           right_inv := fun y ↦ by by_cases h : y ∈ sigCantSelfDense κ <;> simp [h] }
       rw [← Cardinal.mk_congr e, Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     by_contra hne
@@ -1683,7 +1685,7 @@ instance : TopologicalSpace (KatetovDenseSubAux κ E) where
   isOpen_sUnion S hS := by
     refine ⟨?_, fun x hx hxD ↦ ?_⟩
     · have hEq : ofDense (κ := κ) (E := E) ⁻¹' ⋃₀ S = ⋃ U ∈ S, ofDense ⁻¹' U := by
-        ext d; simp
+        ext d; simp only [preimage_sUnion, mem_iUnion, mem_preimage, exists_prop]
       rw [hEq]
       exact isOpen_biUnion fun U hUS ↦ (hS U hUS).1
     · rcases mem_sUnion.mp hx with ⟨U, hUS, hxU⟩
@@ -1714,7 +1716,7 @@ theorem isOpen_range_ofDense : IsOpen (range (ofDense (κ := κ) (E := E))) := b
   rw [isOpen_iff]
   refine ⟨?_, fun x hx hxD ↦ ?_⟩
   · have hEq : ofDense (κ := κ) (E := E) ⁻¹' range ofDense = Set.univ := by
-      ext d; simp
+      ext d; simp only [preimage_range, mem_univ]
     rw [hEq]; exact isOpen_univ
   · rcases hx with ⟨d, rfl⟩
     exact absurd d.property hxD
@@ -1997,7 +1999,8 @@ theorem character_eq (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
         have hEq : {f : CantorCube κ | (∀ j ∈ F ⟨u, hu𝒩⟩, f j = d₀.2 j) ∧ f i = !d₀.2 i} =
             (⋂ j ∈ F ⟨u, hu𝒩⟩, (fun f : CantorCube κ ↦ f j) ⁻¹' {d₀.2 j}) ∩
               (fun f : CantorCube κ ↦ f i) ⁻¹' {!d₀.2 i} := by
-          ext f; simp
+          ext f; simp only [mem_ofPred_eq, mem_inter_iff, mem_iInter, mem_preimage,
+              mem_singleton_iff]
         rw [hEq]
         exact (isOpen_biInter_finset fun j _ ↦
           (isOpen_discrete _).preimage (continuous_apply j)).inter

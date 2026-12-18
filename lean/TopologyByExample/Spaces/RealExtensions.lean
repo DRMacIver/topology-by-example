@@ -5,18 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SparseTwin002
 public import TopologyByExample.Theorems.Submetrizable
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Extensions of the real line and of the plane
@@ -222,7 +217,7 @@ theorem interior_preimage {C : Set ℝ} (hC : IsClosed C) :
   obtain ⟨U, hU, hUC⟩ := h.exists_subset x _ (mem_interior_iff_mem_nhds.1 hx)
   have hDU : D ∩ interior U ⊆ C := fun y hy ↦ by
     have := hUC (show e.symm y ∈ e ⁻¹' (D ∩ U) by simpa using ⟨hy.1, interior_subset hy.2⟩)
-    simpa using this
+    simpa only [mem_preimage, Equiv.apply_symm_apply] using this
   have : interior U ⊆ C :=
     (h.dense.open_subset_closure_inter isOpen_interior).trans
       (closure_minimal ((inter_comm _ _).subset.trans hDU) hC)
@@ -310,7 +305,7 @@ theorem not_locallyConnectedSpace (hDo : IsOpen (e ⁻¹' D)) (hDc : Dense Dᶜ)
     have := hsub ⟨v, hv, rfl⟩
     rw [mem_singleton_iff] at this ⊢
     rw [← this]
-    simp
+    simp only [Equiv.symm_apply_apply]
   exact h.not_isOpen_singleton _ (hV ▸ hVo)
 
 /-- When `D` is countable and `e ⁻¹' D` is open, the space is of first category: the complement
@@ -324,7 +319,8 @@ theorem isMeagre_univ (hDo : IsOpen (e ⁻¹' D)) (hc : D.Countable) : IsMeagre 
     · simp only [mem_univ, mem_union, mem_compl_iff, mem_preimage, mem_iUnion, mem_singleton_iff,
         true_iff]
       exact .inr ⟨⟨e x, hx⟩, by simp⟩
-    · simp [hx]
+    · simp only [mem_univ, iUnion_singleton_eq_range, mem_union, mem_compl_iff, mem_preimage, hx,
+        not_false_eq_true, mem_range, Subtype.exists, exists_prop, true_or]
   have : Countable D := hc.to_subtype
   rw [hcov]
   refine IsMeagre.union (IsNowhereDense.isMeagre ?_) (isMeagre_iUnion fun d ↦
@@ -735,8 +731,8 @@ theorem isClosed_graph_inv_abs_sub (d : ℝ) : IsClosed {q : ℝ × ℝ | q.2 = 
     simp only [mem_ofPred_eq, mem_union, mem_singleton_iff, Prod.mk.injEq]
     by_cases hr : r = d
     · subst hr
-      simp
-    · have ha : |r - d| ≠ 0 := by simpa [sub_eq_zero] using hr
+      simp only [sub_self, abs_zero, inv_zero, mul_zero, zero_ne_one, true_and, false_or]
+    · have ha : |r - d| ≠ 0 := by simpa only [ne_eq, abs_eq_zero, sub_eq_zero] using hr
       simp only [hr, false_and, or_false]
       exact ⟨fun h ↦ by rw [h, inv_mul_cancel₀ ha], eq_inv_of_mul_eq_one_left⟩
   rw [this]
@@ -773,7 +769,7 @@ theorem isClosedEmbedding_embedding :
       refine ⟨?_, fun h ↦ ⟨toReal.symm p.1, Prod.ext (by simp [embedding]) (funext fun d ↦ ?_)⟩⟩
       · rintro ⟨x, rfl⟩ d
         rfl
-      · simp [embedding, h d]
+      · simp only [embedding, Equiv.apply_symm_apply, h d]
     rw [this]
     exact isClosed_iInter fun d ↦ (isClosed_graph_inv_abs_sub d).preimage (by fun_prop)
 
@@ -972,7 +968,7 @@ theorem not_totallySeparatedSpace : ¬TotallySeparatedSpace RationalExtensionPla
   intro h
   have hne : sqrtTwoPoint 0 ≠ sqrtTwoPoint 1 := fun he ↦ by
     have := congrArg (fun x ↦ (toPlane x).2) he
-    simp [sqrtTwoPoint] at this
+    simp only [sqrtTwoPoint, Equiv.apply_symm_apply, zero_ne_one] at this
   obtain ⟨A, hA, h0, h1⟩ := totallySeparatedSpace_iff_exists_isClopen.1 h hne
   let T : Set ℝ := {t | sqrtTwoPoint t ∈ A}
   have hT : IsClopen T := by
@@ -996,7 +992,8 @@ theorem not_semiregularSpace : ¬SemiregularSpace RationalExtensionPlane := by
       by simp [toPlane])
     (isOpen_preimage_insert isOpen_univ (mem_univ _))
   obtain ⟨U, hU, hUR⟩ := exists_subset_of_mem_nhds hx0 (hR.isOpen.mem_nhds hxR)
-  have hx0' : toPlane (sqrtTwoPoint 0) = (√2, 0) := by simp [sqrtTwoPoint]
+  have hx0' : toPlane (sqrtTwoPoint 0) = (√2, 0) := by simp only [sqrtTwoPoint,
+      Equiv.apply_symm_apply]
   obtain ⟨ε, hε, hεU⟩ := Metric.mem_nhds_iff.1 (interior_mem_nhds.2 hU)
   rw [hx0'] at hεU
   obtain ⟨r, hr, hr1, hr2⟩ := exists_irrational_btwn (show √2 < √2 + ε by linarith)
@@ -1058,7 +1055,8 @@ theorem dense_compl_range_ratCast : Dense (range ((↑) : ℚ → ℝ))ᶜ := de
 /-- The complement of the irrationals is the set of rationals. -/
 theorem compl_setOf_irrational : {x : ℝ | Irrational x}ᶜ = range ((↑) : ℚ → ℝ) := by
   ext x
-  simp [Irrational]
+  simp only [Irrational, mem_range, not_exists, mem_compl_iff, mem_ofPred_eq, not_forall,
+      Decidable.not_not]
 
 /-- The rationals are dense: the complement of the irrationals is dense. -/
 theorem dense_compl_setOf_irrational : Dense {x : ℝ | Irrational x}ᶜ := by

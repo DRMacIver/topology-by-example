@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import Mathlib.Topology.Order.SuccPred
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Products of ordinal and long rays with the continuum cube

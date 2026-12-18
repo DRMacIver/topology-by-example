@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.Conj5SpikeConnected
 public import TopologyByExample.Wip.Conj5DiscreteTransfer
-public import TopologyByExample.Theorems.CompletelyMetrizableUnion
+public import TopologyByExample.Theorems.SparseTwin053
 
 /-!
 # Making any countable set closed and discrete

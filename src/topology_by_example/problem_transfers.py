@@ -1,4 +1,4 @@
-"""Proof-producing reductions between partially understood statements.
+"""Candidate reductions between partially understood statements.
 
 The search runs on underlying propositions. A proof of P → Q is independent
 of whether either catalogue entry asks for truth or consistency. Consumers
@@ -10,9 +10,7 @@ from collections import defaultdict
 from contextlib import closing
 from itertools import combinations
 
-from .content_lean import _lit
 from .discovery import IncrementalSAT, signed
-from .harvesting import CATALOGUE_IMPORTS, Certificate
 from .problem_terms import Dictionary, Shape, fingerprint, head
 from .problem_parameters import split_prefix
 from .problem_projections import parameter_projection, project, projection
@@ -21,36 +19,6 @@ from .reconstruction import generated_targets, reconstruct
 
 def recognised(facts, properties):
     return [f for f in facts if f[0] in properties]
-
-
-def bridge(content, name, shape, topological, tag):
-    """P ↔ W for existential P, P ↔ ¬W for universal P."""
-    def render(atom, sign):
-        if atom.startswith('@') and atom not in content.properties:
-            prop = atom + (' X t' if atom in topological else ' X')
-        else:
-            prop = _lit(content, atom, True, 'X')
-        return ('' if sign else '¬') + '(' + prop + ')'
-
-    facts = ' ∧ '.join(render(*lit) for lit in shape.literals)
-    statement = f'def w{tag} : Prop := ∃ (X : Type) (t : TopologicalSpace X), {facts}\n'
-    statement += f'theorem bridge{tag} : {name} ↔ '
-    if not shape.universal:
-        return statement + f'w{tag} := Iff.rfl\n'
-    hs = [f'h{i}' for i in range(len(shape.literals) - 1)]
-    call = ' '.join(['@h', 'X', 't', *hs])
-    args = ', '.join(['X', 't', *hs, 'f'])
-    positive = shape.literals[-1][1]
-    first = f'({call}) f' if positive else f'f ({call})'
-    last = ('' if positive else 'Classical.byContradiction ') + f'(fun f => h ⟨{args}⟩)'
-    return statement + f"""¬ w{tag} := by
-  constructor
-  · intro h
-    rintro ⟨{args}⟩
-    exact {first}
-  · intro h X t {' '.join(hs)}
-    exact {last}
-"""
 
 
 def candidates(shapes, active, sat, properties):
@@ -76,62 +44,32 @@ def candidates(shapes, active, sat, properties):
                     yield a, b, 'residual'
 
 
-def transfer(content, extra, names, shapes, a, b, kind, bridges, *, binders=(), use=0):
-    """Compile a proof and record its actual premises and unused inputs."""
+def transfer(content, extra, shapes, a, b, kind):
+    """Report the direction, actual premises and unused inputs. This is a proposal."""
     x, y = shapes[a], shapes[b]
     direct = kind in ('residual', 'parameter') and x.universal
     seed = x.literals[:-1] if direct else x.literals
     wanted = y.literals[:-1] if direct else y.literals
-    inputs = [f'a{i}' for i in range(len(seed))]
-    args = dict(zip(seed, inputs))
-    missing = [v for v in wanted if v not in args]
+    missing = [v for v in wanted if v not in seed]
     if missing != recognised(missing, content.properties):
         raise ValueError('Residual mismatch')
-    deps, proof, step = [], '', ''
+    dependencies = ()
     used = set(wanted)
     if missing:
-        base = recognised(seed, content.properties)
-        _, proof, deps = reconstruct(content, base, missing, extra=extra, name='derive',
-                                     used_inputs=used)
-        outputs = [f'n{i}' for i in range(len(missing))]
-        lhs = 'have n0' if len(outputs) == 1 else 'obtain ⟨' + ', '.join(outputs) + '⟩'
-        step = f'  {lhs} := derive X ' + ' '.join(args[v] for v in base) + '\n'
-        args.update(zip(missing, outputs))
-    take = ['X', 't', *inputs]
-    give = ['X', 't', *(args[v] for v in wanted)]
+        trace = reconstruct(content, recognised(seed, content.properties), missing, extra=extra)
+        used.update(trace.inputs)
+        dependencies = trace.dependencies
     source, target = (b, a) if direct else (a, b)
-    left, right = names[source], names[target]
-    params = [f'p{i}' for i in range(len(binders))]
-    take = params + take if direct else take
-    give = params[:use] + give if direct else give
-    premise = ' '.join(['@h', *params[:use]]) if use else 'h'
-    term = '⟨' + ', '.join(give) + '⟩'
     if kind == 'profile':
         if x.universal:
             source = '~' + a
-            left = '¬ ' + left
-            proof += bridges[a]
-            premise = 'Classical.byContradiction (fun n => h (bridge' + a[7:] + '.mpr n))'
         if y.universal:
             target = '~' + b
-            right = '¬ ' + right
-            proof += bridges[b]
-            term = f'(fun p => bridge{b[7:]}.mp p {term})'
-    proof += f'\ntheorem result (h : {left}) : {right} := by\n'
-    if direct:
-        proof += '  intro ' + ' '.join(take) + '\n' + step + '  exact @h ' + ' '.join(give)
-    else:
-        if params:
-            proof += '  intro ' + ' '.join(params) + '\n'
-        if x.universal:
-            proof += f'  have w : w{a[7:]} := {premise}\n'
-            premise = 'w'
-        proof += '  obtain ⟨' + ', '.join(take) + '⟩ := ' + premise + '\n' + step + '  exact ' + term
-    return proof, dict(kind=kind, source=source, target=target, dependencies=deps,
-                       inputs_from=a, unused=[signed(v) for v in seed if v not in used])
+    return dict(kind=kind, source=source, target=target, dependencies=dependencies,
+                inputs_from=a, unused=[signed(v) for v in seed if v not in used])
 
 
-def parameter_transfers(content, extra, names, shapes, terms, dictionary, sat):
+def parameter_transfers(content, extra, shapes, terms, dictionary, sat):
     """Reuse a statement in the same parameter context, or a stronger one.
 
     Compare the entire leading telescope including dependent bounds. The
@@ -169,24 +107,14 @@ def parameter_transfers(content, extra, names, shapes, terms, dictionary, sat):
             if not closures[a].issuperset(wanted):
                 continue
             try:
-                proof, info = transfer(content, extra, names, rows, a, b, 'parameter', {},
-                                       binders=domains[target], use=len(prefix))
+                info = transfer(content, extra, rows, a, b, 'parameter')
             except ValueError:
                 continue
-            yield proof, dict(info, binders=list(map(head, domains[target])), instantiated=len(prefix))
-
-
-def topology_arguments(term):
-    if isinstance(term, list):
-        if (len(term) == 3 and isinstance(term[0], str) and isinstance(term[2], int)
-                and term[1] == term[2] + 1):
-            yield '@' + term[0]
-        for child in term:
-            yield from topology_arguments(child)
+            yield dict(info, binders=list(map(head, domains[target])), instantiated=len(prefix))
 
 
 def proposals(content, extra, data, records, terms, probes, active, *, view=None):
-    """Emit independent Lean certificates. Never infer from these until checked."""
+    """Propose statement matches. These have no attached evidence."""
     dictionary = Dictionary(probes)
     names = {k: p['lean_name'] for k, p in records.items()}
     shapes = {k: dictionary.describe(terms[k]) for k in sorted(active)}
@@ -196,20 +124,10 @@ def proposals(content, extra, data, records, terms, probes, active, *, view=None
         if data['questions'][k]['facts']:
             shapes[k] = Shape('exact', False, tuple(ordered[k]))
     content = view or content
-    topological = {p for k, s in shapes.items() if s.flat for p in topology_arguments(terms[k])}
-    bridges = {}
-
-    def item(label, proof, info, theorem='result'):
-        return Certificate(label, CATALOGUE_IMPORTS,
-                           'set_option linter.unusedVariables false\n' + proof, theorem), info
-
     for k in sorted(active):
         s = shapes[k]
         if s.flat:
-            bridges[k] = bridge(content, names[k], s, topological, k[7:])
-            yield item('translate-' + k, bridges[k],
-                       dict(kind='translation', key=k, universal=s.universal, facts=s.literals),
-                       'bridge' + k[7:])
+            yield dict(kind='translation', key=k, universal=s.universal, facts=s.literals)
         elif spec := projection(terms[k], dictionary, content.properties):
             yield project(content, k, names[k], spec)
         elif s.category == 'guarded':
@@ -217,34 +135,19 @@ def proposals(content, extra, data, records, terms, probes, active, *, view=None
             if guarded:
                 yield guarded
     with closing(IncrementalSAT(data['variables'], data['clauses'])) as sat:
-        for proof, info in parameter_transfers(content, extra, names, shapes, terms, dictionary, sat):
-            yield item(f"parameter-{info['source']}-{info['target']}", proof, info)
+        yield from parameter_transfers(content, extra, shapes, terms, dictionary, sat)
         for a, b, kind in candidates(shapes, active, sat, content.properties):
             try:
-                proof, info = transfer(content, extra, names, shapes, a, b, kind, bridges)
+                yield transfer(content, extra, shapes, a, b, kind)
             except ValueError:
                 continue
-            yield item(f'{kind}-{a}-{b}', proof, info)
     groups = defaultdict(list)
     for k in sorted(data['questions'].keys() & records.keys()):
         groups[fingerprint(terms[k])].append(k)
     for group in groups.values():
         for a, b in combinations(group, 2):
             if a in active or b in active:
-                yield item(f'identity-{a}-{b}', f'theorem result : {names[a]} ↔ {names[b]} := Iff.rfl',
-                           dict(kind='identity', source=a, target=b))
-
-
-def verified(pairs, checker):
-    """Bind each admitted statement to a successful replay in this run."""
-    pairs = list(pairs)
-    labels = [cert.label for cert, _ in pairs]
-    if len(set(labels)) != len(labels) or set(labels).intersection(checker.files):
-        raise ValueError('Duplicate transfer certificate labels')
-    checker.check([cert for cert, _ in pairs], 'Transfers')
-    return [dict(info, certificate=checker.files[cert.label],
-                 **({'lemma': cert.body} if info['kind'] == 'projection' else {}))
-            for cert, info in pairs if cert.label in checker.files]
+                yield dict(kind='identity', source=a, target=b)
 
 
 def coverage(items, records, cohort):
@@ -268,19 +171,6 @@ def coverage(items, records, cohort):
                 projected=len(cohort & projected),
                 including_partial=len(cohort & (translations | projected | linked)),
                 outside=sorted(cohort - translations - projected - linked))
-
-
-def scan(content, extra, data, records, active, checker, *, view=None):
-    from .problem_terms import audit_cohort, extract
-
-    terms, probes = extract(view or content, records)
-    cohort = set(audit_cohort())
-    dictionary = Dictionary({k: v for k, v in probes.items() if k in content.properties})
-    categories = {k: dictionary.describe(terms[k]).category for k in sorted(cohort & terms.keys())}
-    items = verified(proposals(content, extra, data, records, terms, probes, active, view=view), checker)
-    errors = {k: v for k, v in checker.errors.items() if v['file'].startswith(('Transfers', 'Dictionary', 'Constructions'))}
-    return dict(items=items, errors=errors, categories=categories,
-                cohort=coverage(items, records, cohort))
 
 
 def activate(data, items, records):

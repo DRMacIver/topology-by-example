@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Theorems.DispersionPoint
-import TopologyByExample.Theorems.PathDispersion
+import TopologyByExample.Theorems.TinyBundle007
 
 /-!
 # A rigid space with a dispersion point and two closed points

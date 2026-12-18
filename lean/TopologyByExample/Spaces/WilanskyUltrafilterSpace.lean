@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
+import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-import TopologyByExample.Spaces.SingleUltrafilter
 
 /-!
 # Unique sequential limits can fail after one-point compactification

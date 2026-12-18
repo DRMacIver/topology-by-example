@@ -5,8 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.PFAModel
 public import TopologyByExample.Forcing.Examples.OCAFull
+public import TopologyByExample.Forcing.Examples.PFAModelOCA
+
+/-!
+# `PFA` Implies the Full Open Coloring Axiom
+
+Extracted from `Forcing.Layer024` so unrelated forcing layers do not wait on `PFAModel`.
+
+This file was refactored by Antigravity (Google's AI model) working under the
+direction of David R. MacIver.
+-/
+
+-- Source: TopologyByExample.Forcing.Examples.PFAImpliesOCA
+section _Consolidated_004
 
 /-!
 # `PFA` implies the full Open Coloring Axiom inside a countable transitive model
@@ -1279,3 +1291,6 @@ theorem pfaIn_implies_ocaIn (M : CTM.{u}) (hPFA : PFAIn M.carrier) :
 end PFAImpliesOCA
 
 end TopologyByExample.Forcing
+
+end
+end _Consolidated_004

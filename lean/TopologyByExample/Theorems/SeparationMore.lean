@@ -5,40 +5,482 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Spectral.Basic
-public import TopologyByExample.Theorems.DomainTheoryLandmarks
-public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
-public import TopologyByExample.Theorems.PseudoProperties
-public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Spaces.InterlockingInterval
+public import TopologyByExample.Spaces.ModifiedFort
+public import TopologyByExample.Spaces.ModifiedTelophase
+public import TopologyByExample.Spaces.OpcArensFort
+public import TopologyByExample.Spaces.OpcRationalsSquare
+public import TopologyByExample.Spaces.SparseTwin052
+public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.GenericPoints
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.TwinPoints
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.OpcRationals
-public import TopologyByExample.Spaces.OpcRationalsSquare
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.Telophase
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.ModifiedTelophase
-public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.OverlappingInterval
-public import TopologyByExample.Spaces.NestedRectangles
-public import TopologyByExample.Spaces.InterlockingInterval
-public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.StrongUltrafilter
-public import TopologyByExample.Spaces.DeletedRadius
+public import TopologyByExample.Theorems.PseudoProperties
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Theorems.SeparationMore`
+
+Sparse DAG bundle of 7 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.SorgenfreyBoxes
+section _Consolidated_001
+
+/-!
+# Uniform boxes in finite Sorgenfrey powers
+
+Finite products have a neighbourhood basis of lower-limit boxes with one common
+positive reciprocal-integer width. Replacing one coordinate by the ordinary
+real line gives the mixed products used in the perfectness induction.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Filter Topology
+open scoped TopologyByExample.SorgenfreyLine
+
+namespace TopologyByExample.SorgenfreyPower
+
+variable {ι : Type*}
+
+/-- A lower-limit box with common width in every coordinate. -/
+def box (r : ℝₗ) (x : ι → ℝₗ) : Set (ι → ℝₗ) :=
+  {y | ∀ i, x i ≤ y i ∧ y i < x i + r}
+
+/-- Finite lower-limit boxes are open. -/
+theorem isOpen_box [Finite ι] (r : ℝₗ) (x : ι → ℝₗ) : IsOpen (box r x) := by
+  have he : box r x = ⋂ i, (fun y : ι → ℝₗ ↦ y i) ⁻¹' Ico (x i) (x i + r) := by
+    ext y
+    simp only [box, mem_ofPred_eq, mem_iInter, mem_preimage, mem_Ico]
+  rw [he]
+  exact isOpen_iInter_of_finite fun i ↦
+    (SorgenfreyLine.isOpen_Ico _ _).preimage (continuous_apply i)
+
+/-- A positive-width box is a neighbourhood of its lower corner. -/
+theorem box_mem_nhds [Finite ι] {r : ℝₗ} (hr : 0 < r) (x : ι → ℝₗ) : box r x ∈ 𝓝 x :=
+  (isOpen_box r x).mem_nhds fun _ ↦ ⟨le_rfl, lt_add_of_pos_right _ hr⟩
+
+/-- Reciprocal-integer boxes refine every open neighbourhood. -/
+theorem exists_box_subset {U : Set (ι → ℝₗ)} (hU : IsOpen U) {x : ι → ℝₗ}
+    (hx : x ∈ U) : ∃ n : ℕ+, box ((n : ℝₗ)⁻¹) x ⊆ U := by
+  classical
+  obtain ⟨J, A, hA, hsub⟩ := isOpen_pi_iff.1 hU x hx
+  have hex (i : ι) : ∃ n : ℕ+, i ∈ J → Ico (x i) (x i + (n : ℝₗ)⁻¹) ⊆ A i := by
+    by_cases hi : i ∈ J
+    · obtain ⟨n, _, hn⟩ := (SorgenfreyLine.nhds_basis_Ico_inv_pnat (x i)).mem_iff.1
+        ((hA i hi).1.mem_nhds (hA i hi).2)
+      exact ⟨n, fun _ ↦ hn⟩
+    · exact ⟨1, fun h ↦ False.elim (hi h)⟩
+  choose a ha using hex
+  let n : ℕ+ := ⟨J.sup (fun i ↦ (a i : ℕ)) + 1, by omega⟩
+  refine ⟨n, fun y hy ↦ hsub ?_⟩
+  intro i hi
+  apply ha i hi
+  refine ⟨(hy i).1, (hy i).2.trans_le ?_⟩
+  apply add_le_add le_rfl
+  apply inv_anti₀ (Nat.cast_pos.2 (a i).pos)
+  apply Nat.cast_le.2
+  exact (Finset.le_sup (f := fun i ↦ (a i : ℕ)) hi).trans (Nat.le_succ _)
+
+/-- The mixed product with coordinate `i` given its ordinary real topology. -/
+abbrev Mixed (i : ι) := ({j : ι // j ≠ i} → ℝₗ) × ℝ
+
+/-- The coordinate-replacement bijection, continuous from the lower-limit product. -/
+def mixedEquiv (i : ι) : (ι → ℝₗ) ≃ Mixed i := by
+  classical
+  exact
+    { toFun := fun x ↦ (fun j ↦ x j, SorgenfreyLine.toReal (x i))
+      invFun := fun z j ↦ if h : j = i then SorgenfreyLine.toReal.symm z.2 else z.1 ⟨j, h⟩
+      left_inv := fun x ↦ by funext j; by_cases h : j = i <;> simp [h]
+      right_inv := fun z ↦ by
+        apply Prod.ext
+        · funext j
+          simp only [ne_eq, j.property, ↓reduceDIte, Subtype.coe_eta]
+        · simp }
+
+/-- The formula for the forward mixed-coordinate map. -/
+@[simp] theorem mixedEquiv_apply (i : ι) (x : ι → ℝₗ) :
+    mixedEquiv i x = (fun j : {j : ι // j ≠ i} ↦ x j, SorgenfreyLine.toReal (x i)) := rfl
+
+/-- The mixed-coordinate map is continuous. -/
+theorem continuous_mixedEquiv (i : ι) : Continuous (mixedEquiv i) :=
+  (continuous_pi fun j ↦ continuous_apply j.val).prodMk
+    (SorgenfreyLine.continuous_toReal.comp (continuous_apply i))
+
+/-- The part of a set that is interior after replacing coordinate `i` by the real topology. -/
+def mixedInterior (U : Set (ι → ℝₗ)) (i : ι) : Set (ι → ℝₗ) :=
+  mixedEquiv i ⁻¹' interior (mixedEquiv i '' U)
+
+/-- A mixed-topology interior is contained in the original set. -/
+theorem mixedInterior_subset (U : Set (ι → ℝₗ)) (i : ι) : mixedInterior U i ⊆ U := by
+  intro x hx
+  obtain ⟨y, hy, he⟩ := interior_subset hx
+  exact (mixedEquiv i).injective he ▸ hy
+
+end TopologyByExample.SorgenfreyPower
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Theorems.SorgenfreyMixedInterior
+section _Consolidated_002
+
+/-!
+# Strict coordinates and mixed-topology interiors
+
+A point of a lower-limit box which is strictly above its lower endpoint in one
+coordinate is an interior point when that coordinate is given the ordinary
+real topology. This is the geometric step in the finite-power argument.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Topology
+open scoped TopologyByExample.SorgenfreyLine
+
+namespace TopologyByExample.SorgenfreyPower
+
+variable {ι : Type*} [Finite ι]
+
+/-- A strict coordinate of a box gives interior in the corresponding mixed topology. -/
+theorem mem_mixedInterior_of_box {U : Set (ι → ℝₗ)} {r : ℝₗ}
+    {y z : ι → ℝₗ} (i : ι) (hbox : box r y ⊆ U) (hz : z ∈ box r y)
+    (hstrict : y i < z i) : z ∈ mixedInterior U i := by
+  classical
+  let O : Set (Mixed i) :=
+    {w | (∀ j : {j : ι // j ≠ i}, y j ≤ w.1 j ∧ w.1 j < y j + r) ∧
+      SorgenfreyLine.toReal (y i) < w.2 ∧ w.2 < SorgenfreyLine.toReal (y i + r)}
+  have hOo : IsOpen O := by
+    have he : O = (⋂ j : {j : ι // j ≠ i},
+        (fun w : Mixed i ↦ w.1 j) ⁻¹' Ico (y j) (y j + r)) ∩
+      Prod.snd ⁻¹' Ioo (SorgenfreyLine.toReal (y i)) (SorgenfreyLine.toReal (y i + r)) := by
+      ext w
+      simp only [ne_eq, Subtype.forall, map_add, mem_ofPred_eq, mem_inter_iff, mem_iInter,
+          mem_preimage, mem_Ico, mem_Ioo, O]
+    rw [he]
+    exact (isOpen_iInter_of_finite fun j ↦
+      (SorgenfreyLine.isOpen_Ico _ _).preimage ((continuous_apply j).comp continuous_fst)).inter
+      (isOpen_Ioo.preimage continuous_snd)
+  have hzO : mixedEquiv i z ∈ O :=
+    ⟨fun j ↦ hz j, SorgenfreyLine.toReal_lt_toReal.2 hstrict,
+      SorgenfreyLine.toReal_lt_toReal.2 (hz i).2⟩
+  have hOU : O ⊆ mixedEquiv i '' U := by
+    intro w hw
+    let x := (mixedEquiv i).symm w
+    have hix : SorgenfreyLine.toReal (x i) = w.2 :=
+      congrArg Prod.snd ((mixedEquiv i).apply_symm_apply w)
+    have hjx (j : {j : ι // j ≠ i}) : x j = w.1 j :=
+      congrArg (fun a : Mixed i ↦ a.1 j) ((mixedEquiv i).apply_symm_apply w)
+    refine ⟨x, hbox ?_, (mixedEquiv i).apply_symm_apply w⟩
+    intro j
+    by_cases hj : j = i
+    · subst j
+      constructor
+      · apply SorgenfreyLine.toReal_le_toReal.1
+        rw [hix]
+        exact hw.2.1.le
+      · apply SorgenfreyLine.toReal_lt_toReal.1
+        rw [hix]
+        exact hw.2.2
+    · simpa only [hjx ⟨j, hj⟩] using hw.1 ⟨j, hj⟩
+  exact mem_interior_iff_mem_nhds.2 (Filter.mem_of_superset (hOo.mem_nhds hzO) hOU)
+
+end TopologyByExample.SorgenfreyPower
+
+end
+end _Consolidated_002
+
+-- Source: TopologyByExample.Theorems.SorgenfreyResidual
+section _Consolidated_003
+
+/-!
+# Closed residual levels in finite Sorgenfrey powers
+
+Remove from an open set its interiors in the mixed coordinate topologies. For
+each fixed positive width, the remaining points whose lower-limit boxes stay
+in the open set form a closed set. The proof separates points by the finite
+patterns of coordinates equal to a chosen point.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Filter Topology
+open scoped TopologyByExample.SorgenfreyLine
+
+namespace TopologyByExample.SorgenfreyPower
+
+variable {ι : Type*}
+
+/-- Points not interior in any of the mixed coordinate topologies. -/
+def residual (U : Set (ι → ℝₗ)) : Set (ι → ℝₗ) := U \ ⋃ i, mixedInterior U i
+
+/-- Residual points admitting a box of a specified width inside the open set. -/
+def residualLevel (U : Set (ι → ℝₗ)) (r : ℝₗ) : Set (ι → ℝₗ) :=
+  {x | x ∈ residual U ∧ box r x ⊆ U}
+
+/-- Every positive-width residual level is closed. -/
+theorem isClosed_residualLevel [Finite ι] (U : Set (ι → ℝₗ)) {r : ℝₗ} (hr : 0 < r) :
+    IsClosed (residualLevel U r) := by
+  classical
+  apply isOpen_compl_iff.1
+  apply isOpen_iff_mem_nhds.2
+  intro x hx
+  let slice (L : Set ι) : Set (ι → ℝₗ) :=
+    {y | y ∈ residualLevel U r ∧ ∀ i, y i = x i ↔ i ∈ L}
+  have hex (L : Set ι) : ∃ V, IsOpen V ∧ x ∈ V ∧ Disjoint V (slice L) := by
+    by_cases hz : (box r x ∩ slice L).Nonempty
+    · obtain ⟨z, hzx, hzL⟩ := hz
+      let V : Set (ι → ℝₗ) := box r x ∩ ⋂ i, ⋂ (_ : i ∉ L), {y | y i < z i}
+      have hVo : IsOpen V := (isOpen_box r x).inter
+        (isOpen_iInter_of_finite fun i ↦ isOpen_iInter_of_finite fun _ ↦
+          isOpen_Iio.preimage (continuous_apply i))
+      have hxV : x ∈ V := by
+        refine ⟨fun _ ↦ ⟨le_rfl, lt_add_of_pos_right _ hr⟩, mem_iInter₂.2 ?_⟩
+        intro i hi
+        apply lt_of_le_of_ne (hzx i).1
+        exact fun he ↦ hi ((hzL.2 i).1 he.symm)
+      refine ⟨V, hVo, hxV, disjoint_left.2 ?_⟩
+      intro y hyV hyL
+      have hyne : y ≠ x := fun he ↦ hx (he ▸ hyL.1)
+      obtain ⟨m, hm⟩ := Function.ne_iff.1 hyne
+      have hmL : m ∉ L := fun h ↦ hm ((hyL.2 m).2 h)
+      have hzy : z ∈ box r y := by
+        intro i
+        by_cases hi : i ∈ L
+        · rw [(hyL.2 i).2 hi, (hzL.2 i).2 hi]
+          exact ⟨le_rfl, lt_add_of_pos_right _ hr⟩
+        · exact ⟨(mem_iInter₂.1 hyV.2 i hi).le,
+            (hzx i).2.trans_le (add_le_add (hyV.1 i).1 le_rfl)⟩
+      have hzint := mem_mixedInterior_of_box m hyL.1.2 hzy
+        (mem_iInter₂.1 hyV.2 m hmL)
+      exact hzL.1.1.2 (mem_iUnion.2 ⟨m, hzint⟩)
+    · exact ⟨box r x, isOpen_box r x,
+        fun _ ↦ ⟨le_rfl, lt_add_of_pos_right _ hr⟩,
+        disjoint_left.2 fun y hy hyL ↦ hz ⟨y, hy, hyL⟩⟩
+  choose V hVo hxV hV using hex
+  apply Filter.mem_of_superset ((isOpen_iInter_of_finite hVo).mem_nhds (mem_iInter.2 hxV))
+  intro y hy hyA
+  let L : Set ι := {i | y i = x i}
+  exact disjoint_left.1 (hV L) (mem_iInter.1 hy L) ⟨hyA, fun _ ↦ Iff.rfl⟩
+
+/-- Reciprocal-width residual levels cover the entire residual set of an open set. -/
+theorem iUnion_residualLevel {U : Set (ι → ℝₗ)} (hU : IsOpen U) :
+    (⋃ n : ℕ+, residualLevel U ((n : ℝₗ)⁻¹)) = residual U := by
+  apply Subset.antisymm
+  · exact iUnion_subset fun _ _ hx ↦ hx.1
+  · intro x hx
+    obtain ⟨n, hn⟩ := exists_box_subset hU hx.1
+    exact mem_iUnion.2 ⟨n, hx, hn⟩
+
+/-- Mixed-coordinate perfectness implies perfectness of the lower-limit product. -/
+theorem isGδ_compl_of_mixed_products [Finite ι]
+    (hmix : ∀ i : ι, ∀ F : Set (Mixed i), IsClosed F → IsGδ F)
+    {U : Set (ι → ℝₗ)} (hU : IsOpen U) : IsGδ Uᶜ := by
+  have hstar : IsGδ (⋃ i, mixedInterior U i)ᶜ := by
+    rw [compl_iUnion]
+    apply IsGδ.iInter
+    intro i
+    change IsGδ (mixedEquiv i ⁻¹' interior (mixedEquiv i '' U))ᶜ
+    rw [← preimage_compl]
+    exact (hmix i _ isOpen_interior.isClosed_compl).preimage (continuous_mixedEquiv i)
+  have hres : IsGδ (residual U)ᶜ := by
+    rw [← iUnion_residualLevel hU, compl_iUnion]
+    exact IsGδ.iInter_of_isOpen fun n ↦
+      (isClosed_residualLevel U (inv_pos.2 (Nat.cast_pos.2 n.pos))).isOpen_compl
+  have hsub : (⋃ i, mixedInterior U i) ⊆ U := iUnion_subset (mixedInterior_subset U)
+  have he : U = (⋃ i, mixedInterior U i) ∪ residual U := by
+    ext x
+    constructor
+    · intro hx
+      by_cases hs : x ∈ ⋃ i, mixedInterior U i
+      · exact Or.inl hs
+      · exact Or.inr ⟨hx, hs⟩
+    · rintro (hx | hx)
+      · exact hsub hx
+      · exact hx.1
+  rw [he, compl_union]
+  exact hstar.inter hres
+
+end TopologyByExample.SorgenfreyPower
+
+end
+end _Consolidated_003
+
+-- Source: TopologyByExample.Theorems.PerfectCountableProducts
+section _Consolidated_004
+
+/-!
+# Perfectness of countable products from finite initial products
+
+If every finite initial product has G-delta closed sets, then so does the whole
+countable product. Each open set is a countable union of inverse images of open
+sets in finite initial products. Taking complements reduces the conclusion to
+countable intersections of G-delta sets. No normality or separation hypothesis
+is used.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Topology
+
+namespace TopologyByExample
+
+/-- Heath–Michael's finite-initial-product criterion for closed G-delta sets. -/
+theorem isGδ_closed_pi_of_finite_initial_products
+    (X : ℕ → Type*) [∀ i, TopologicalSpace (X i)]
+    (hfin : ∀ n (F : Set (∀ i : Fin n, X i)), IsClosed F → IsGδ F)
+    {F : Set (∀ i, X i)} (hF : IsClosed F) : IsGδ F := by
+  classical
+  let r (n : ℕ) (x : ∀ i, X i) : ∀ i : Fin n, X i := fun i ↦ x i
+  have hr (n : ℕ) : Continuous (r n) := continuous_pi fun i ↦ continuous_apply i.val
+  let V (n : ℕ) : Set (∀ i : Fin n, X i) :=
+    ⋃₀ {W | IsOpen W ∧ r n ⁻¹' W ⊆ Fᶜ}
+  have hVo (n : ℕ) : IsOpen (V n) := isOpen_sUnion fun _ hW ↦ hW.1
+  have hVU (n : ℕ) : r n ⁻¹' V n ⊆ Fᶜ := by
+    intro x hx
+    obtain ⟨W, hW, hxW⟩ := mem_sUnion.1 hx
+    exact hW.2 hxW
+  have hcover : Fᶜ = ⋃ n, r n ⁻¹' V n := by
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨J, A, hA, hsub⟩ := isOpen_pi_iff.1 hF.isOpen_compl x hx
+      let n := J.sup id + 1
+      have hJn (j : ℕ) (hj : j ∈ J) : j < n := by
+        have h := Finset.le_sup (f := id) hj
+        change j ≤ J.sup id at h
+        dsimp only [n]
+        omega
+      let W : Set (∀ i : Fin n, X i) := {y | ∀ i : Fin n, i.val ∈ J → y i ∈ A i.val}
+      have hWo : IsOpen W := by
+        have he : W = ⋂ i : Fin n, ⋂ (_ : i.val ∈ J),
+            (fun y : ∀ i : Fin n, X i ↦ y i) ⁻¹' A i.val := by
+          ext y
+          simp only [mem_ofPred_eq, mem_iInter, mem_preimage, W]
+        rw [he]
+        exact isOpen_iInter_of_finite fun i ↦ isOpen_iInter_of_finite fun hi ↦
+          ((hA i.val hi).1).preimage (continuous_apply i)
+      have hWU : r n ⁻¹' W ⊆ Fᶜ := by
+        intro y hy
+        apply hsub
+        intro j hj
+        exact hy ⟨j, hJn j hj⟩ hj
+      exact mem_iUnion.2 ⟨n, mem_sUnion.2 ⟨W, ⟨hWo, hWU⟩,
+        fun i hi ↦ (hA i.val hi).2⟩⟩
+    · exact iUnion_subset hVU
+  have he : F = ⋂ n, r n ⁻¹' (V n)ᶜ := by
+    simpa only [compl_compl, compl_iUnion, ← preimage_compl] using congrArg compl hcover
+  rw [he]
+  exact IsGδ.iInter fun n ↦ (hfin n (V n)ᶜ (hVo n).isClosed_compl).preimage (hr n)
+
+end TopologyByExample
+
+end
+end _Consolidated_004
+
+-- Source: TopologyByExample.Theorems.SorgenfreyPerfectProducts
+section _Consolidated_005
+
+/-!
+# Heath–Michael perfectness of Sorgenfrey powers
+
+Every finite power of the Sorgenfrey line has G-delta closed sets. Induction
+replaces one coordinate by the usual real topology and uses the closed residual
+levels. The finite-initial-product criterion then gives the countable power.
+These statements assert perfectness, not normality.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Topology
+open scoped TopologyByExample.SorgenfreyLine
+
+namespace TopologyByExample.SorgenfreyPower
+
+/-- Every closed set in a finite Sorgenfrey power is G-delta. -/
+theorem isGδ_closed_fin (n : ℕ) (F : Set (Fin n → ℝₗ)) (hF : IsClosed F) : IsGδ F := by
+  classical
+  induction n with
+  | zero => exact (isOpen_discrete F).isGδ
+  | succ n ih =>
+    have hmix (i : Fin (n + 1)) (K : Set (Mixed i)) (hK : IsClosed K) : IsGδ K := by
+      apply isGδ_closed_prod_of_secondCountable_right ?_ (fun _ h ↦ h.isGδ) hK
+      intro A hA
+      let e : (Fin n → ℝₗ) ≃ₜ ({j : Fin (n + 1) // j ≠ i} → ℝₗ) :=
+        Homeomorph.piCongrLeft (Y := fun _ ↦ ℝₗ) (finSuccAboveEquiv i)
+      have hg := (ih (e ⁻¹' A) (hA.preimage e.continuous)).preimage e.symm.continuous
+      convert hg using 1
+      ext x
+      simp only [ne_eq, mem_preimage, Homeomorph.apply_symm_apply]
+    simpa only [compl_compl] using isGδ_compl_of_mixed_products hmix hF.isOpen_compl
+
+/-- Heath–Michael's theorem: every closed set in the countable Sorgenfrey power is G-delta. -/
+theorem isGδ_closed_countable (F : Set (ℕ → ℝₗ)) (hF : IsClosed F) : IsGδ F :=
+  isGδ_closed_pi_of_finite_initial_products (fun _ ↦ ℝₗ) isGδ_closed_fin hF
+
+end TopologyByExample.SorgenfreyPower
+
+end
+end _Consolidated_005
+
+-- Source: TopologyByExample.Theorems.SorgenfreyPerfectPlane
+section _Consolidated_006
+
+/-!
+# Closed G-delta sets in the Sorgenfrey plane
+
+The plane is the two-coordinate case of Heath–Michael's finite-power theorem.
+The closed-set characterization also gives countable metacompactness.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Topology
+open scoped TopologyByExample.SorgenfreyLine
+
+namespace TopologyByExample.SorgenfreyLine
+
+/-- Every closed subset of the Sorgenfrey plane is G-delta. -/
+theorem isGδ_of_isClosed_prod {F : Set (ℝₗ × ℝₗ)} (hF : IsClosed F) : IsGδ F := by
+  let e : (Fin 2 → ℝₗ) ≃ₜ (ℝₗ × ℝₗ) := Homeomorph.finTwoArrow
+  have h := (SorgenfreyPower.isGδ_closed_fin 2 (e ⁻¹' F)
+    (hF.preimage e.continuous)).preimage e.symm.continuous
+  convert h using 1
+  ext x
+  simp only [mem_preimage, Homeomorph.apply_symm_apply]
+
+/-- The Sorgenfrey plane is countably metacompact. -/
+theorem countablyMetacompactSpace_prod : CountablyMetacompactSpace (ℝₗ × ℝₗ) :=
+  countablyMetacompactSpace_of_closed_gdelta fun _ h ↦ isGδ_of_isClosed_prod h
+
+end TopologyByExample.SorgenfreyLine
+
+end
+end _Consolidated_006
+
+-- Source: TopologyByExample.Theorems.SeparationMore
+section _Consolidated_007
 
 /-!
 # Further separation and compactness conditions
@@ -361,7 +803,7 @@ theorem ModifiedFort.not_semiHausdorff {A : Type*} [Infinite A] :
   apply SemiHausdorffSpace.obstruction (x := infty false) (y := infty true) _ (by simp)
   intro U hu
   obtain ⟨_, hf⟩ := mem_nhds_infty_iff.mp hu
-  have hinf : (some ⁻¹' U).Infinite := by simpa using hf.infinite_compl
+  have hinf : (some ⁻¹' U).Infinite := by simpa only [compl_compl] using hf.infinite_compl
   exact mem_nhds_infty_iff.mpr ⟨closure_mono (image_preimage_subset some U)
     (infty_mem_closure hinf true), hf.subset (compl_subset_compl.mpr
       (preimage_mono subset_closure))⟩
@@ -465,7 +907,8 @@ namespace Niemytzki
 
 /-- Each subset of the closed discrete axis is closed. -/
 theorem closed_of_subset_axis {s : Set Niemytzki} (hs : s ⊆ axis) : IsClosed s := by
-  have he : s ⊆ range (Subtype.val : axis → Niemytzki) := by simpa using hs
+  have he : s ⊆ range (Subtype.val : axis → Niemytzki) := by simpa only [Subtype.range_coe_subtype,
+      ofPred_mem_eq] using hs
   rw [← image_preimage_eq_of_subset he]
   exact isClosed_axis.isClosedMap_subtypeVal _ (isClosed_discrete _)
 
@@ -475,7 +918,7 @@ theorem not_pseudonormal : ¬ PseudonormalSpace Niemytzki := by
   let A := range fun q : ℚ ↦ axisPt q
   have ha : A ⊆ axis := by
     rintro _ ⟨q, rfl⟩
-    exact show (axisPt q).toPlane.2 = 0 by simp
+    exact show (axisPt q).toPlane.2 = 0 by simp only [toPlane_axisPt]
   obtain ⟨U, V, hu, hv, hau, hbv, hd⟩ := h.out (countable_range _)
     (closed_of_subset_axis ha) (closed_of_subset_axis (sdiff_subset (s := axis) (t := A)))
     disjoint_sdiff_right
@@ -726,7 +1169,7 @@ private theorem continuous_level : Continuous level := by
   exact (continuous_fst.comp continuous_subtypeVal).abs.max
     ((continuous_snd.comp continuous_subtypeVal).abs.div
       ((continuous_snd.comp continuous_subtypeVal).abs.add continuous_const) fun x ↦ by
-        dsimp
+        dsimp only [ne_eq]
         positivity)
 
 private theorem level_mem (p : NestedRectangles) : level p ∈ widths := by
@@ -928,3 +1371,6 @@ theorem GDeltaSpace.product_second :
     fun _ _ _ ↦ (invariant (Homeomorph.prodComm X Y)).mpr product_second_right⟩
 
 end TopologyByExample
+
+end
+end _Consolidated_007

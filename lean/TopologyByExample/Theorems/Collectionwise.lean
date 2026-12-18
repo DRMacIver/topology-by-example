@@ -5,17 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.CountableExtent
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.BingMetrization
-public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CohenModifiedPlank
-public import TopologyByExample.Spaces.RudinPart03
-public import TopologyByExample.Spaces.PolLocalMetric
-public import TopologyByExample.Spaces.WeakHilbert
-public import TopologyByExample.Spaces.SimpleProducts
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Collectionwise and monotone normality

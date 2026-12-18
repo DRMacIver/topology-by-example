@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Open Problems in Topological Groups (Arhangel'skii--Tkachenko, Chapters 6--10)

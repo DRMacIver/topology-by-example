@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9520
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9520.curated100Frontier9520
+notes: >-
+  The one-point compactification of ℚ × [0, ∞) is KC, since the base space is first-countable
+  Hausdorff, and is not Hausdorff, since the base is not locally compact; a compact space with KC
+  square is Hausdorff. Pushing the second coordinate to infinity contracts it to the added point.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution with a cone on a one-point compactification; Claude Opus 5.5 repaired
+  it with the space above and formalized it. An earlier formalization attempt skipped the problem;
+  this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -5,9 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.ChoiceDefs
-public import TopologyByExample.Theorems.Morita.Balogh.KappaClosure
+import TopologyByExample.Theorems.Morita.Balogh.Ctrl
 
 /-!
 # Balogh's spaces: the closure sets replacing elementary submodels

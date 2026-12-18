@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CWWedgeLandmarks
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Convergence and local compactness in CW-complexes

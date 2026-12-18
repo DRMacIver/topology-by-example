@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DiamondLadders
+import Mathlib.Tactic.Lemma
 
 /-!
 # Dow–Juhász (2022) `PFA` bound for spaces of countable free-set number
@@ -60,7 +58,7 @@ private abbrev Ord1 := OrdinalCombinatorics.OmegaOne
 private local instance : OrderBot Ord1 := WellFoundedLT.toOrderBot Ord1
 
 private lemma card_ord1 : #Ord1 = (ℵ₁ : Cardinal.{0}) := by
-  simp [Ord1, RudinDowker.cardinal_index 0]
+  simp only [Ord1, RudinDowker.cardinal_index 0, CharP.cast_eq_zero, zero_add]
 
 /-- Helper in a regular space: every neighbourhood of `z` contains the closure of an open
 neighbourhood of `z`. -/
@@ -544,7 +542,7 @@ private lemma SModel.closed_A_of {D : DJData X Y} (M : (SModel D)) {y : Y} (hy :
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.2.1 y (by simpa [h, RawModel.pts] using hy)
+    exact hs.2.2.2.2.2.1 y (by simpa only [RawModel.pts, h] using hy)
 
 private lemma SModel.closed_prune {D : DJData X Y} (M : (SModel D)) {T : Set (List Y)}
     (hT : T ∈ M.val.trees)
@@ -553,7 +551,7 @@ private lemma SModel.closed_prune {D : DJData X Y} (M : (SModel D)) {T : Set (Li
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.2.2.1 T (by simpa [h, RawModel.trees] using hT) m
+    exact hs.2.2.2.2.2.2.1 T (by simpa only [RawModel.trees, h] using hT) m
 
 private lemma SModel.closed_pruneTop {D : DJData X Y} (M : (SModel D)) {T : Set (List Y)}
     (hT : T ∈ M.val.trees)
@@ -569,8 +567,8 @@ private lemma SModel.closed_claim {D : DJData X Y} (M : (SModel D)) {T : Set (Li
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.2.2.2.1 T (by simpa [h, RawModel.trees] using hT) t
-      (by simpa [h, RawModel.pts] using ht) (by simpa [yOf, h, RawModel.fams] using hy)
+    exact hs.2.2.2.2.2.2.2.1 T (by simpa only [RawModel.trees, h] using hT) t
+      (by simpa only [RawModel.pts, h] using ht) (by simpa only [yOf, RawModel.fams, h] using hy)
 
 private lemma SModel.closed_hatA {D : DJData X Y} (M : (SModel D)) {T : Set (List Y)}
     (hT : T ∈ M.val.trees)
@@ -580,8 +578,8 @@ private lemma SModel.closed_hatA {D : DJData X Y} (M : (SModel D)) {T : Set (Lis
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.2.2.2.2.1 T (by simpa [h, RawModel.trees] using hT) t
-      (by simpa [h, RawModel.pts] using ht) hA
+    exact hs.2.2.2.2.2.2.2.2.1 T (by simpa only [RawModel.trees, h] using hT) t
+      (by simpa only [RawModel.pts, h] using ht) hA
 
 /-- Strict order on `(SModel D)`. -/
 private def ltS {D : DJData X Y} (M N : (SModel D)) : Prop := ltModel M.val N.val
@@ -604,7 +602,7 @@ private lemma ltS_props {D : DJData X Y} {M N : (SModel D)} (h : ltS M N) :
     have hs := N.property
     rw [hN, IsSuitable] at hs
     have hlt : M.val ≠ .empty ∧ ∃ i, sub i = M.val := by
-      simpa [ltS, ltModel, hN] using h
+      simpa only [ne_eq, ltS, ltModel, hN] using h
     obtain ⟨hMne, i, hi⟩ := hlt
     have hsub := hs.2.2.2.2.2.2.2.2.2 i (hi.symm ▸ hMne)
     rw [hi] at hsub
@@ -614,9 +612,9 @@ private lemma ltS_props {D : DJData X Y} {M N : (SModel D)} (h : ltS M N) :
     | empty => exact (SModel.ne_empty M hM).elim
     | mk _ _ _ _ subM =>
       have hKM' : K.val ≠ .empty ∧ ∃ j, subM j = K.val := by
-        simpa [ltS, ltModel, hM] using hKM
+        simpa only [ne_eq, ltS, ltModel, hM] using hKM
       obtain ⟨hKne, j, hj⟩ := hKM'
-      have hsubM_j : M.val.sub j = K.val := by simpa [hM, RawModel.sub] using hj
+      have hsubM_j : M.val.sub j = K.val := by simpa only [RawModel.sub, hM] using hj
       obtain ⟨l, hl⟩ := hsub.2.2.2.2.2.2 j (hsubM_j.symm ▸ hKne)
       rw [hsubM_j] at hl
       change ltModel K.val N.val
@@ -634,8 +632,8 @@ private lemma SModel.sub_suitable {D : DJData X Y} (M : (SModel D)) {j : ℕ}
   | mk _ _ _ _ subM =>
     have hs := M.property
     rw [hM, IsSuitable] at hs
-    have hj' : subM j ≠ RawModel.empty := by simpa [hM, RawModel.sub] using hj
-    simpa [hM, RawModel.sub] using (hs.2.2.2.2.2.2.2.2.2 j hj').1
+    have hj' : subM j ≠ RawModel.empty := by simpa only [ne_eq, RawModel.sub, hM] using hj
+    simpa only [RawModel.sub] using (hs.2.2.2.2.2.2.2.2.2 j hj').1
 
 private lemma SModel.sub_ltS {D : DJData X Y} (M : (SModel D)) {j : ℕ}
     (hj : M.val.sub j ≠ RawModel.empty) : ltS ⟨M.val.sub j, SModel.sub_suitable M hj⟩ M := by
@@ -709,7 +707,7 @@ private lemma countable_lists_in {S : Set Y} (hS : S.Countable) :
     | nil => exact ⟨[], rfl⟩
     | cons a as ih =>
       obtain ⟨l, hl⟩ := ih fun y hy ↦ ht y (List.mem_cons_of_mem a hy)
-      exact ⟨⟨a, ht a (List.mem_cons_self ..)⟩ :: l, by simp [hl]⟩
+      exact ⟨⟨a, ht a (List.mem_cons_self ..)⟩ :: l, by simp only [List.map_cons, hl]⟩
   exact (countable_range _).mono hsub
 
 private lemma closeStep_props (D : DJData X Y) (st : Set Y × Set (Set Y) × Set (Set (List Y)))
@@ -902,8 +900,8 @@ private lemma isOpen_W (D : DJData X Y) (p : (DJPoset D)) (N : (SModel D)) : IsO
   classical
   refine isOpen_biInter_finset fun M _ ↦ ?_
   by_cases h : D.ι (yOf D N) ∈ D.U (yOf D M)
-  · simp [h, D.U_open]
-  · simp [h]
+  · simp only [h, iInter_true, D.U_open]
+  · simp only [h, iInter_of_empty, isOpen_univ]
 
 private lemma mem_W (D : DJData X Y) (p : (DJPoset D)) (N : (SModel D)) :
     D.ι (yOf D N) ∈ W D p N :=
@@ -1045,7 +1043,7 @@ private lemma toSortedList_aux_spec {D : DJData X Y} : ∀ (s : Finset (SModel D
     · simp only [hs, ↓reduceDIte]
       have hemp : s = ∅ := Finset.not_nonempty_iff_eq_empty.1 hs
       subst hemp
-      exact ⟨hcard, fun _ ↦ by simp, List.Pairwise.nil⟩
+      exact ⟨hcard, fun _ ↦ by simp only [List.not_mem_nil, Finset.notMem_empty], List.Pairwise.nil⟩
 
 private lemma toSortedList_spec {D : DJData X Y} (q : (DJPoset D)) :
     (toSortedList q).length = q.val.card ∧
@@ -1116,9 +1114,10 @@ private lemma countable_le_model {D : DJData X Y} (M : (SModel D)) :
     cases hM : M.val with
     | empty => exact (SModel.ne_empty M hM).elim
     | mk _ _ _ _ subM =>
-      have hK' : K.val ≠ .empty ∧ ∃ i, subM i = K.val := by simpa [ltS, ltModel, hM] using hK
+      have hK' : K.val ≠ .empty ∧ ∃ i, subM i = K.val := by simpa only [ne_eq, ltS, ltModel, hM,
+          mem_ofPred_eq] using hK
       obtain ⟨_, i, hi⟩ := hK'
-      exact ⟨i, by simpa [hM, RawModel.sub] using hi⟩
+      exact ⟨i, by simpa only [RawModel.sub] using hi⟩
   exact ((countable_range M.val.sub).preimage Subtype.val_injective).mono hsub
 
 open Classical in
@@ -1598,8 +1597,8 @@ private lemma exists_compatible_in_master (D : DJData X Y) (D_set Rplay : Set (D
       obtain ⟨w, hwT, hwlen, hwA, hcomp⟩ := hv.2
       refine ⟨w, hwT, hwlen, hwA, ?_⟩
       rcases hcomp with hwv | hvw
-      · have hw_eq : v.take w.length = w := by obtain ⟨t, rfl⟩ := hwv; simp
-        have hu_eq : v.take u.length = u := by obtain ⟨t, rfl⟩ := huv; simp
+      · have hw_eq : v.take w.length = w := by obtain ⟨t, rfl⟩ := hwv; simp only [List.take_left']
+        have hu_eq : v.take u.length = u := by obtain ⟨t, rfl⟩ := huv; simp only [List.take_left']
         by_cases hlen : w.length ≤ u.length
         · left; rw [← hw_eq, ← hu_eq]; exact List.take_prefix_take_left hlen
         · right; rw [← hw_eq, ← hu_eq]; exact List.take_prefix_take_left (Nat.le_of_not_le hlen)
@@ -1619,8 +1618,9 @@ private lemma exists_compatible_in_master (D : DJData X Y) (D_set Rplay : Set (D
       have htp_len : tp.length = idx := by simp [tp, hsp_len]; omega
       have htp_cons : tp ++ [yOf D Mj] <+: sp := by
         have htake : sp.take (idx + 1) = tp ++ [sp[idx]'(by omega)] := by
-          simp [tp, List.take_add_one]
-        have hget : sp[idx]'(by omega) = yOf D Mj := by simp [sp, sOf, Lplus, Mj]
+          simp only [List.take_add_one, List.take_append_getElem, tp]
+        have hget : sp[idx]'(by omega) = yOf D Mj := by simp only [sOf, List.getElem_map, sp, Mj,
+            Lplus]
         rw [← hget, ← htake]
         exact List.take_prefix (idx + 1) sp
       have htp_in : tp ∈ pruneTop D.𝒜 T_init k i := hpref_closed i hsp_prev htp_pref
@@ -1637,7 +1637,8 @@ private lemma exists_compatible_in_master (D : DJData X Y) (D_set Rplay : Set (D
         obtain ⟨r, hr, hry⟩ := List.mem_iff_getElem.1 hy
         have hr_lt : r < idx := by rwa [htp_len] at hr
         have hget_tp : tp[r]'hr = sp[r]'(by omega) := List.getElem_take
-        have hget_sp : sp[r]'(by omega) = yOf D (Lplus[r]'(by omega)) := by simp [sp, sOf, Lplus]
+        have hget_sp : sp[r]'(by omega) = yOf D (Lplus[r]'(by omega)) := by simp only [sOf,
+            List.getElem_map, sp, Lplus]
         have hlt_r : ltS (Lplus[r]'(by omega)) Mj :=
           List.pairwise_iff_getElem.1 hLpw r idx (by omega) hidx_lt hr_lt
         rw [← hry, hget_tp, hget_sp]
@@ -1991,7 +1992,8 @@ private theorem exists_omega_closed_hull {X : Type u} [TopologicalSpace X]
                 refine Cardinal.sum_le_sum _ _ fun C ↦ ?_
                 dsimp only [pickInter]
                 split_ifs <;> simp
-            _ = #(ULift.{u} ℕ → B) * 1 := by simp
+            _ = #(ULift.{u} ℕ → B) * 1 := by simp only [sum_const, lift_eq_id, mk_pi, prod_const,
+                id_eq, mk_eq_aleph0, mul_one]
       _ = #(ULift.{u} ℕ → B) := mul_one _
       _ ≤ μ := hdom
   let stepS (S : Set X) : Set X :=
@@ -2015,7 +2017,8 @@ private theorem exists_omega_closed_hull {X : Type u} [TopologicalSpace X]
           ≤ Cardinal.sum (fun _ : ULift.{u} ℕ → ULift.{u} ℕ → S ↦ (1 : Cardinal.{u})) := by
             refine Cardinal.sum_le_sum _ _ fun _ ↦ ?_
             dsimp only [pickInter]; split_ifs <;> simp
-        _ = #(ULift.{u} ℕ → ULift.{u} ℕ → S) := by simp
+        _ = #(ULift.{u} ℕ → ULift.{u} ℕ → S) := by simp only [sum_const, lift_eq_id, mk_pi,
+            prod_const, id_eq, mk_eq_aleph0, mul_one]
         _ ≤ μ := hdom
     exact (Cardinal.mk_union_le _ _).trans
       ((add_le_add hS hU_card).trans (by rw [Cardinal.add_eq_self hμ_inf]))
@@ -2052,7 +2055,7 @@ private theorem exists_omega_closed_hull {X : Type u} [TopologicalSpace X]
             Cardinal.mk_sigma _
         _ ≤ Cardinal.sum (fun _ : ULift.{u} (Iio α) ↦ μ) :=
             Cardinal.sum_le_sum _ _ fun β ↦ hstep_card (ih β.down.val β.down.property)
-        _ = #(ULift.{u} (Iio α)) * μ := by simp
+        _ = #(ULift.{u} (Iio α)) * μ := by simp only [sum_const, lift_eq_id, mk_uLift, id_eq]
         _ ≤ (ℵ₀ : Cardinal.{u}) * μ := by
             rw [Cardinal.mk_uLift]
             exact mul_le_mul_left
@@ -2073,7 +2076,8 @@ private theorem exists_omega_closed_hull {X : Type u} [TopologicalSpace X]
       _ = Cardinal.sum (fun α : ULift.{u} Ord1 ↦ #(layer α.down)) := Cardinal.mk_sigma _
       _ ≤ Cardinal.sum (fun _ : ULift.{u} Ord1 ↦ μ) :=
           Cardinal.sum_le_sum _ _ fun α ↦ hlayer_card α.down
-      _ = #(ULift.{u} Ord1) * μ := by simp
+      _ = #(ULift.{u} Ord1) * μ := by simp only [sum_const, lift_eq_id, mk_uLift, mk_toType,
+          CharP.cast_eq_zero, zero_add, card_omega, lift_aleph, Ordinal.lift_one, id_eq]
       _ = (ℵ₁ : Cardinal.{u}) * μ := by
           rw [Cardinal.mk_uLift, card_ord1, Cardinal.lift_aleph, Ordinal.lift_one]
       _ = μ := Cardinal.mul_eq_right hμ_inf hℵ₁_le_μ
@@ -2157,7 +2161,7 @@ private theorem exists_freeSeq_of_hull_pfa (hPFA : PFA) {X : Type u} [Topologica
     ext x
     constructor
     · rintro ⟨y, rfl⟩; exact (e.symm y).property
-    · intro hx; exact ⟨e ⟨x, hx⟩, by simp [ι]⟩
+    · intro hx; exact ⟨e ⟨x, hx⟩, by simp only [Equiv.symm_apply_apply, ι]⟩
   let 𝒜 : Set (Set Y₀) := {A | A.Countable ∧ z ∈ closure (ι '' A)}
   have h𝒜_ne : 𝒜.Nonempty := by
     obtain ⟨S, hSY, hScnt, hzS⟩ := hcase1 Y Subset.rfl hzGδ_Y
@@ -2283,7 +2287,7 @@ theorem pfa_regular_card_le_weight_pow_omega (hPFA : PFA) {X : Type} [Topologica
   have hYne : Y ≠ Set.univ := by
     intro heq
     have : #X ≤ (max #B ℵ₀) ^ (ℵ₀ : Cardinal.{0}) := by
-      simpa [heq] using hYcard
+      simpa only [heq, mk_univ] using hYcard
     exact not_lt_of_ge this hlt
   obtain ⟨z, hzY⟩ : ∃ z : X, z ∉ Y := by
     by_contra hall; push Not at hall
@@ -2309,7 +2313,7 @@ theorem pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
   rw [hc_pow] at hYcard
   have hYne : Y ≠ Set.univ := by
     intro heq
-    have : #X ≤ (𝔠 : Cardinal.{u}) := by simpa [heq] using hYcard
+    have : #X ≤ (𝔠 : Cardinal.{u}) := by simpa only [heq, mk_univ] using hYcard
     exact not_lt_of_ge this hlt
   obtain ⟨z, hzY⟩ : ∃ z : X, z ∉ Y := by
     by_contra hall; push Not at hall
@@ -2317,7 +2321,8 @@ theorem pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
   have : Small.{0} Y := by
     have hle : #Y ≤ #(ULift.{u, 0} (ℕ → Bool)) := by
       rw [Cardinal.mk_uLift, Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_nat]
-      simpa [← Cardinal.two_power_aleph0] using hYcard
+      simpa only [lift_eq_id, id_eq, lift_power, Cardinal.lift_ofNat, lift_aleph0,
+          ← two_power_aleph0] using hYcard
     obtain ⟨f, hf⟩ := (Cardinal.le_def Y (ULift.{u, 0} (ℕ → Bool))).1 hle
     exact small_of_injective hf
   obtain ⟨x, hx⟩ := exists_freeSeq_of_hull_pfa hPFA hB hzY hB_inter hA_inter

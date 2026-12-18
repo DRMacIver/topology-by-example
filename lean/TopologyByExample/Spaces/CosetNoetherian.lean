@@ -6,12 +6,11 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.LinearAlgebra.Finsupp.Supported
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Sequences
+import Mathlib.Topology.Covering.Basic
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A homogeneous Noetherian coset space over `ω₁`

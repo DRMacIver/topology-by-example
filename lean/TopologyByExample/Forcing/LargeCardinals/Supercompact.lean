@@ -313,7 +313,8 @@ theorem singleton_mem_pKappaLambdaIn {κ lam α : ZFSet.{u}}
   have hαM := TransitiveModel.trans hlamM hα
   refine (mem_pKappaLambdaIn hlamM).mpr ⟨TransitiveModel.singleton_mem hαM,
     fun z hz => (ZFSet.mem_singleton.mp hz) ▸ hα, ZFSet.omega, hWκ, ?_⟩
-  have hpair : ({α, α} : ZFSet.{u}) = {α} := by ext z; simp
+  have hpair : ({α, α} : ZFSet.{u}) = {α} := by ext z; simp only [ZFSet.pair_eq_singleton,
+      ZFSet.mem_singleton]
   rw [← hpair]
   exact isCountableIn_upair hαM hαM
 
@@ -440,7 +441,7 @@ theorem exists_mem_of_sUnion_mem (hκM : κ ∈ M) (hlamM : lam ∈ M)
     have hA := (TransitiveModel.mem_powersetIn hPM).mp (apply_mem_codomain hgFunc hξ)
     have hCU : P \ apply g ξ ∈ U := (hU.sdiff_mem_iff hκM hlamM hA.1 hA.2).mpr (hnone ξ hξ)
     refine ⟨P \ apply g ξ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hCU⟩,
-      ξ, hξ, P \ apply g ξ, hCU, rfl, fun x hxP => by simp [ZFSet.mem_sdiff, hxP]⟩,
+      ξ, hξ, P \ apply g ξ, hCU, rfl, fun x hxP => by simp only [ZFSet.mem_sdiff, hxP, true_and]⟩,
       fun B' hB' => ?_⟩
     obtain ⟨_, ξ', _, B'', hB''U, hp, hiff⟩ := ZFSet.mem_sep.mp hB'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
@@ -657,7 +658,7 @@ theorem exists_lt_hasInjectionIn_powersetIn_of_isSupercompactIn {κ μ : ZFSet.{
       have hBsub := (hU.mem_subset_pKappaLambda hκM hκM hB''U).2
       ext x; rw [ZFSet.mem_sep]
       exact ⟨fun hx => ⟨hBsub hx, ((hiff x (hBsub hx)).mp hx).mp hξS⟩,
-        fun ⟨hxP, hxApp⟩ => (hiff x hxP).mpr (by simp [hξS, hxApp])⟩
+        fun ⟨hxP, hxApp⟩ => (hiff x hxP).mpr (by simp only [hξS, hxApp])⟩
     · have hAnotU : A_of ξ ∉ U := fun h => hξS (ZFSet.mem_sep.mpr ⟨hξ, h⟩)
       have hCU : P \ A_of ξ ∈ U :=
         (hU.sdiff_mem_iff hκM hκM (hA_mem ξ hξ) ZFSet.sep_subset).mpr hAnotU
@@ -1052,7 +1053,7 @@ theorem realize_isRegularCardinalF {w κ : ℕ} {ρ : ℕ → ZFSet.{u}}
   rw [and_assoc]
   refine and_congr Iff.rfl (and_congr ?_ (and_congr Iff.rfl ?_))
   · refine forall_congr' fun α => imp_congr_right fun hα => ?_
-    rw [realize_not, realize_hasInjectionF hT (by simpa using hκM) (hT hκM hα)]
+    rw [realize_not, realize_hasInjectionF hT (by simpa only [envCons_succ] using hκM) (hT hκM hα)]
     simp only [envCons_zero, envCons_succ]
   · refine forall_congr' fun α => imp_congr_right fun hα => ?_
     rw [realize_all]
@@ -1060,21 +1061,21 @@ theorem realize_isRegularCardinalF {w κ : ℕ} {ρ : ℕ → ZFSet.{u}}
     rw [realize_imp, realize_isFunc hT (by simpa using hT hκM hα) (by simpa using hκM) hfM]
     simp only [envCons_zero, envCons_succ]
     refine imp_congr_right fun hfFunc => ?_
-    rw [realize_bex_of_transitive hT (by simpa using hκM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hκM)]
     refine exists_congr fun β => and_congr_right fun hβ => ?_
-    rw [realize_ball_of_transitive hT (by simpa using hT hκM hα)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hT hκM hα)]
     refine forall_congr' fun ξ => imp_congr_right fun hξ => ?_
-    rw [realize_bex_of_transitive hT (by simpa using hT hκM hβ)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hT hκM hβ)]
     have hfn := isFunction_of_isFunc hfFunc
     have hdom := dom_eq_of_isFunc hfFunc
     constructor
     · rintro ⟨y, hyβ, hpair⟩
-      rw [realize_pairMemF (by simpa using hfM)] at hpair
+      rw [realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hfM)] at hpair
       simp only [envCons_zero, envCons_succ] at hpair
       rwa [apply_eq_of_mem hfn hpair]
     · intro happ
       refine ⟨apply f ξ, happ, ?_⟩
-      rw [realize_pairMemF (by simpa using hfM)]
+      rw [realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hfM)]
       exact pair_apply_mem hfn (hdom.symm ▸ hξ)
 
 /-- First-order formula expressing `v_P = pKappaLambdaIn M v_κ v_lam`. -/
@@ -1095,20 +1096,20 @@ theorem realize_isPKappaLambdaF {κ lam P : ℕ} {ρ : ℕ → ZFSet.{u}}
       have hxM := hT hPM hxP
       have h := hall x hxM
       rw [realize_iff, realize_mem, realize_and, realize_subset hT hxM,
-        realize_bex_of_transitive hT (by simpa using hκM)] at h
+        realize_bex_of_transitive hT (by simpa only [envCons_succ] using hκM)] at h
       obtain ⟨hsub, γ, hγκ, hinj⟩ := h.mp hxP
       rw [realize_hasInjectionF hT (by simpa using hxM) (hT hκM hγκ)] at hinj
       exact ⟨hxM, hsub, γ, hγκ, hinj⟩
     · rintro ⟨hxM, hsub, γ, hγκ, hinj⟩
       have h := hall x hxM
       rw [realize_iff, realize_mem, realize_and, realize_subset hT hxM,
-        realize_bex_of_transitive hT (by simpa using hκM)] at h
+        realize_bex_of_transitive hT (by simpa only [envCons_succ] using hκM)] at h
       refine h.mpr ⟨hsub, γ, hγκ, ?_⟩
       rw [realize_hasInjectionF hT (by simpa using hxM) (hT hκM hγκ)]
       exact hinj
   · intro heq x hxM
     rw [realize_iff, realize_mem, realize_and, realize_subset hT hxM,
-      realize_bex_of_transitive hT (by simpa using hκM)]
+      realize_bex_of_transitive hT (by simpa only [envCons_succ] using hκM)]
     simp only [envCons_zero, envCons_succ, heq, mem_pKappaLambdaIn hlamM, hxM, true_and]
     refine and_congr Iff.rfl (exists_congr fun γ => and_congr_right fun hγκ => ?_)
     rw [realize_hasInjectionF hT (by simpa using hxM) (hT hκM hγκ)]
@@ -1168,18 +1169,18 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mp
   have hUp : ∀ A ∈ ρ U, ∀ B ∈ TransitiveModel.powersetIn M (pKappaLambdaIn M (ρ κ) (ρ lam)),
       A ⊆ B → B ∈ ρ U := fun A hA B hB hAB => by
     have h4A := h4 A hA
-    rw [realize_ball_of_transitive hT (by simpa using hQM)] at h4A
-    have h4B := h4A B (by simpa [hQ, hP] using hB)
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hQM)] at h4A
+    have h4B := h4A B (by simpa only [envCons_succ, hQ, hP] using hB)
     rw [realize_imp, realize_subset hT (by simpa using hT hUM hA), realize_mem] at h4B
     exact h4B hAB
   rw [realize_ball_of_transitive hT hUM] at h5
   have hInter : ∀ A ∈ ρ U, ∀ B ∈ ρ U, A ∩ B ∈ ρ U := fun A hA B hB => by
     have h5A := h5 A hA
-    rw [realize_ball_of_transitive hT (by simpa using hUM)] at h5A
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hUM)] at h5A
     have h5B := h5A B hB
-    rw [realize_bex_of_transitive hT (by simpa using hUM)] at h5B
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)] at h5B
     obtain ⟨C, hCU, hC⟩ := h5B
-    rw [realize_ball_of_transitive hT (by simpa using hPM)] at hC
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hC
     have hCEq : C = A ∩ B := by
       have hCsub :=
         ((TransitiveModel.mem_powersetIn (pKappaLambdaIn_mem hκM hlamM)).mp (h1 hCU)).2
@@ -1188,34 +1189,34 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mp
       ext x; rw [ZFSet.mem_inter]
       constructor
       · intro hxC
-        have hx := hC x (by simpa [hP] using hCsub hxC)
+        have hx := hC x (by simpa only [envCons_succ, hP] using hCsub hxC)
         rw [realize_iff, realize_mem, realize_and, realize_mem, realize_mem] at hx
         exact hx.mp hxC
       · rintro ⟨hxA, hxB⟩
-        have hx := hC x (by simpa [hP] using hAsub hxA)
+        have hx := hC x (by simpa only [envCons_succ, hP] using hAsub hxA)
         rw [realize_iff, realize_mem, realize_and, realize_mem, realize_mem] at hx
         exact hx.mpr ⟨hxA, hxB⟩
     exact hCEq ▸ hCU
   rw [realize_ball_of_transitive hT hQM] at h6
   have hUltra : ∀ A ∈ TransitiveModel.powersetIn M (pKappaLambdaIn M (ρ κ) (ρ lam)),
       A ∈ ρ U ∨ pKappaLambdaIn M (ρ κ) (ρ lam) \ A ∈ ρ U := fun A hA => by
-    have h6A := h6 A (by simpa [hQ, hP] using hA)
+    have h6A := h6 A (by simpa only [hQ, hP] using hA)
     rw [realize_or, realize_mem, realize_bex_of_transitive hT (by simpa using hUM)] at h6A
     rcases h6A with hAU | ⟨C, hCU, hC⟩
     · exact Or.inl hAU
     · right
-      rw [realize_ball_of_transitive hT (by simpa using hPM)] at hC
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hC
       have hCEq : C = pKappaLambdaIn M (ρ κ) (ρ lam) \ A := by
         have hCsub :=
           ((TransitiveModel.mem_powersetIn (pKappaLambdaIn_mem hκM hlamM)).mp (h1 hCU)).2
         ext x; rw [ZFSet.mem_sdiff]
         constructor
         · intro hxC
-          have hx := hC x (by simpa [hP] using hCsub hxC)
+          have hx := hC x (by simpa only [envCons_succ, hP] using hCsub hxC)
           rw [realize_iff, realize_mem, realize_not, realize_mem] at hx
           exact ⟨hCsub hxC, hx.mp hxC⟩
         · rintro ⟨hxP, hxnot⟩
-          have hx := hC x (by simpa [hP] using hxP)
+          have hx := hC x (by simpa only [envCons_succ, hP] using hxP)
           rw [realize_iff, realize_mem, realize_not, realize_mem] at hx
           exact hx.mpr hxnot
       exact hCEq ▸ hCU
@@ -1223,20 +1224,20 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mp
   have hFine : ∀ α ∈ ρ lam, ZFSet.sep (fun x => α ∈ x) (pKappaLambdaIn M (ρ κ) (ρ lam)) ∈ ρ U :=
     fun α hα => by
       have h7α := h7 α hα
-      rw [realize_bex_of_transitive hT (by simpa using hUM)] at h7α
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)] at h7α
       obtain ⟨C, hCU, hC⟩ := h7α
-      rw [realize_ball_of_transitive hT (by simpa using hPM)] at hC
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hC
       have hCEq : C = ZFSet.sep (fun x => α ∈ x) (pKappaLambdaIn M (ρ κ) (ρ lam)) := by
         have hCsub :=
           ((TransitiveModel.mem_powersetIn (pKappaLambdaIn_mem hκM hlamM)).mp (h1 hCU)).2
         ext x; rw [ZFSet.mem_sep]
         constructor
         · intro hxC
-          have hx := hC x (by simpa [hP] using hCsub hxC)
+          have hx := hC x (by simpa only [envCons_succ, hP] using hCsub hxC)
           rw [realize_iff, realize_mem, realize_mem] at hx
           exact ⟨hCsub hxC, hx.mp hxC⟩
         · rintro ⟨hxP, hαx⟩
-          have hx := hC x (by simpa [hP] using hxP)
+          have hx := hC x (by simpa only [envCons_succ, hP] using hxP)
           rw [realize_iff, realize_mem, realize_mem] at hx
           exact hx.mpr hαx
       exact hCEq ▸ hCU
@@ -1250,9 +1251,9 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mp
       rw [realize_imp,
         realize_isFunc hT (by simpa using hT hκM hγκ) (by simpa using hUM) hgM] at h8g
       have h8C := h8g hgFunc
-      rw [realize_bex_of_transitive hT (by simpa using hUM)] at h8C
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)] at h8C
       obtain ⟨C, hCU, hC⟩ := h8C
-      rw [realize_ball_of_transitive hT (by simpa using hPM)] at hC
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hC
       have hfn := isFunction_of_isFunc hgFunc
       have hdom := dom_eq_of_isFunc hgFunc
       have hCEq : C = ZFSet.sep (fun x => ∀ ξ ∈ γ, x ∈ apply g ξ)
@@ -1262,21 +1263,21 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mp
         ext x; rw [ZFSet.mem_sep]
         constructor
         · intro hxC
-          have hx := hC x (by simpa [hP] using hCsub hxC)
+          have hx := hC x (by simpa only [envCons_succ, hP] using hCsub hxC)
           rw [realize_iff, realize_mem,
             realize_ball_of_transitive hT (by simpa using hT hκM hγκ)] at hx
           refine ⟨hCsub hxC, fun ξ hξ => ?_⟩
           have hξ' := hx.mp hxC ξ hξ
-          rw [realize_bex_of_transitive hT (by simpa using hUM)] at hξ'
+          rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)] at hξ'
           obtain ⟨A, _, hpair⟩ := hξ'
           rw [realize_and, realize_pairMemF (by simpa using hgM), realize_mem] at hpair
           exact (apply_eq_of_mem hfn hpair.1).symm ▸ hpair.2
         · rintro ⟨hxP, hall⟩
-          have hx := hC x (by simpa [hP] using hxP)
+          have hx := hC x (by simpa only [envCons_succ, hP] using hxP)
           rw [realize_iff, realize_mem,
             realize_ball_of_transitive hT (by simpa using hT hκM hγκ)] at hx
           refine hx.mpr fun ξ hξ => ?_
-          rw [realize_bex_of_transitive hT (by simpa using hUM)]
+          rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)]
           refine ⟨apply g ξ, apply_mem_codomain hgFunc hξ, ?_⟩
           rw [realize_and, realize_pairMemF (by simpa using hgM), realize_mem]
           exact ⟨pair_apply_mem hfn (hdom.symm ▸ hξ), hall ξ hξ⟩
@@ -1295,18 +1296,18 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mp
       have hdom := dom_eq_of_isFunc hgFunc
       have hRegR : Realize M (ball 1 (bex (lam + 3) (.and (pairMemF 1 0 2) (.mem 0 1))))
           (envCons g (envCons A ρ)) := by
-        rw [realize_ball_of_transitive hT (by simpa using hAM)]
+        rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hAM)]
         intro x hxA
-        rw [realize_bex_of_transitive hT (by simpa using hlamM)]
+        rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hlamM)]
         refine ⟨apply g x, apply_mem_codomain hgFunc hxA, ?_⟩
         rw [realize_and, realize_pairMemF (by simpa using hgM), realize_mem]
         exact ⟨pair_apply_mem hfn (hdom.symm ▸ hxA), hreg x hxA⟩
       have h9res := h9g hgFunc hRegR
-      rw [realize_bex_of_transitive hT (by simpa using hlamM)] at h9res
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hlamM)] at h9res
       obtain ⟨α, hα, h9C⟩ := h9res
-      rw [realize_bex_of_transitive hT (by simpa using hUM)] at h9C
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)] at h9C
       obtain ⟨C, hCU, hC⟩ := h9C
-      rw [realize_ball_of_transitive hT (by simpa using hPM)] at hC
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hC
       have hCEq : C = ZFSet.sep (fun x => apply g x = α) A := by
         have hCsub :=
           ((TransitiveModel.mem_powersetIn (pKappaLambdaIn_mem hκM hlamM)).mp (h1 hCU)).2
@@ -1315,15 +1316,15 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mp
         ext x; rw [ZFSet.mem_sep]
         constructor
         · intro hxC
-          have hx := hC x (by simpa [hP] using hCsub hxC)
+          have hx := hC x (by simpa only [envCons_succ, hP] using hCsub hxC)
           rw [realize_iff, realize_mem, realize_and, realize_mem,
-            realize_pairMemF (by simpa using hgM)] at hx
+            realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hgM)] at hx
           obtain ⟨hxA, hpair⟩ := hx.mp hxC
           exact ⟨hxA, apply_eq_of_mem hfn hpair⟩
         · rintro ⟨hxA, happ⟩
-          have hx := hC x (by simpa [hP] using hAsub hxA)
+          have hx := hC x (by simpa only [envCons_succ, hP] using hAsub hxA)
           rw [realize_iff, realize_mem, realize_and, realize_mem,
-            realize_pairMemF (by simpa using hgM)] at hx
+            realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hgM)] at hx
           exact hx.mpr ⟨hxA, happ ▸ pair_apply_mem hfn (hdom.symm ▸ hxA)⟩
       exact ⟨α, hα, hCEq ▸ hCU⟩
   exact ⟨hUM, h1, hEmpty, h3, hUp, hInter, hUltra, hFine, hKC, hNorm⟩
@@ -1348,42 +1349,42 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mpr
   · rw [realize_mem, hP]; exact hU.top_mem
   · rw [realize_ball_of_transitive hT hUM]
     intro A hAU
-    rw [realize_ball_of_transitive hT (by simpa using hQM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hQM)]
     intro B hBQ
     rw [realize_imp, realize_subset hT (by simpa using hT hUM hAU), realize_mem]
-    exact hU.upward A hAU B (by simpa [hQ, hP] using hBQ)
+    exact hU.upward A hAU B (by simpa only [envCons_succ, hQ, hP] using hBQ)
   · rw [realize_ball_of_transitive hT hUM]
     intro A hAU
-    rw [realize_ball_of_transitive hT (by simpa using hUM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hUM)]
     intro B hBU
-    rw [realize_bex_of_transitive hT (by simpa using hUM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)]
     refine ⟨A ∩ B, hU.inter_mem A hAU B hBU, ?_⟩
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     intro x _
     rw [realize_iff, realize_mem, realize_and, realize_mem, realize_mem]
     exact ZFSet.mem_inter
   · rw [realize_ball_of_transitive hT hQM]
     intro A hAQ
     rw [realize_or, realize_mem, realize_bex_of_transitive hT (by simpa using hUM)]
-    rcases hU.ultra A (by simpa [hQ, hP] using hAQ) with hAU | hCU
+    rcases hU.ultra A (by simpa only [hQ, hP] using hAQ) with hAU | hCU
     · exact Or.inl hAU
     · right
       refine ⟨pKappaLambdaIn M (ρ κ) (ρ lam) \ A, hCU, ?_⟩
-      rw [realize_ball_of_transitive hT (by simpa using hPM)]
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
       intro x hxP
       rw [realize_iff, realize_mem, realize_not, realize_mem]
       simp only [envCons_zero, envCons_succ, ZFSet.mem_sdiff]
-      have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa [hP] using hxP
+      have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa only [envCons_succ, hP] using hxP
       simp only [hxP', true_and]
   · rw [realize_ball_of_transitive hT hlamM]
     intro α hα
-    rw [realize_bex_of_transitive hT (by simpa using hUM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)]
     refine ⟨ZFSet.sep (fun x => α ∈ x) (pKappaLambdaIn M (ρ κ) (ρ lam)), hU.fine α hα, ?_⟩
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     intro x hxP
     rw [realize_iff, realize_mem, realize_mem]
     simp only [envCons_zero, envCons_succ, ZFSet.mem_sep]
-    have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa [hP] using hxP
+    have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa only [envCons_succ, hP] using hxP
     simp only [hxP', true_and]
   · rw [realize_ball_of_transitive hT hκM]
     intro γ hγκ
@@ -1391,20 +1392,20 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mpr
     intro g hgM
     rw [realize_imp, realize_isFunc hT (by simpa using hT hκM hγκ) (by simpa using hUM) hgM]
     intro hgFunc
-    rw [realize_bex_of_transitive hT (by simpa using hUM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)]
     refine ⟨ZFSet.sep (fun x => ∀ ξ ∈ γ, x ∈ apply g ξ) (pKappaLambdaIn M (ρ κ) (ρ lam)),
       hU.kappa_complete γ hγκ g hgM hgFunc, ?_⟩
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     intro x hxP
     rw [realize_iff, realize_mem,
-      realize_ball_of_transitive hT (by simpa using hT hκM hγκ)]
+      realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hT hκM hγκ)]
     simp only [envCons_zero, envCons_succ, ZFSet.mem_sep]
-    have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa [hP] using hxP
+    have hxP' : x ∈ pKappaLambdaIn M (ρ κ) (ρ lam) := by simpa only [envCons_succ, hP] using hxP
     simp only [hxP', true_and]
     have hfn := isFunction_of_isFunc hgFunc
     have hdom := dom_eq_of_isFunc hgFunc
     refine forall_congr' fun ξ => imp_congr_right fun hξ => ?_
-    rw [realize_bex_of_transitive hT (by simpa using hUM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)]
     constructor
     · intro hxA
       refine ⟨apply g ξ, apply_mem_codomain hgFunc hξ, ?_⟩
@@ -1425,19 +1426,19 @@ private theorem realize_isNormalFineKappaCompleteUltrafilterF_mpr
     have hreg : ∀ x ∈ A, apply g x ∈ x := fun x hxA => by
       rw [realize_ball_of_transitive hT (by simpa using hT hUM hAU)] at hRegR
       have hx := hRegR x hxA
-      rw [realize_bex_of_transitive hT (by simpa using hlamM)] at hx
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hlamM)] at hx
       obtain ⟨α, _, hpair⟩ := hx
       rw [realize_and, realize_pairMemF (by simpa using hgM), realize_mem] at hpair
       exact (apply_eq_of_mem hfn hpair.1).symm ▸ hpair.2
     obtain ⟨α, hα, hCU⟩ := hU.normal A hAU g hgM hgFunc hreg
-    rw [realize_bex_of_transitive hT (by simpa using hlamM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hlamM)]
     refine ⟨α, hα, ?_⟩
-    rw [realize_bex_of_transitive hT (by simpa using hUM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ] using hUM)]
     refine ⟨ZFSet.sep (fun x => apply g x = α) A, hCU, ?_⟩
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     intro x _
     rw [realize_iff, realize_mem, realize_and, realize_mem,
-      realize_pairMemF (by simpa using hgM)]
+      realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hgM)]
     simp only [envCons_zero, envCons_succ, ZFSet.mem_sep]
     refine and_congr_right fun hxA => ?_
     exact ⟨fun happ => happ ▸ pair_apply_mem hfn (hdom.symm ▸ hxA),
@@ -1473,14 +1474,14 @@ theorem realize_isSupercompactF {w κ : ℕ} {ρ : ℕ → ZFSet.{u}}
   refine and_congr Iff.rfl (and_congr Iff.rfl
     (forall_congr' fun lam => imp_congr_right fun hlamM => ?_))
   rw [realize_imp, realize_and, realize_isOrdinal hT hlamM,
-    realize_subset hT (by simpa using hκM)]
+    realize_subset hT (by simpa only [envCons_succ] using hκM)]
   simp only [envCons_zero, envCons_succ, and_imp]
   refine imp_congr_right fun _ => imp_congr_right fun _ => ?_
   rw [realize_ex]
   constructor
   · rintro ⟨P, hPM, hP, Q, hQM, hQ, U, hUM, hU⟩
     rw [realize_isPKappaLambdaF (by simpa using hκM) (by simpa using hlamM) hPM] at hP
-    rw [realize_isPowersetF (by simpa using hPM) hQM] at hQ
+    rw [realize_isPowersetF (by simpa only [envCons_succ, envCons_zero] using hPM) hQM] at hQ
     simp only [envCons_zero, envCons_succ] at hP hQ
     rw [realize_isNormalFineKappaCompleteUltrafilterF (by simpa using hκM) (by simpa using hlamM)
       hUM (by simpa using hP) (by simpa using hQ)] at hU
@@ -1491,7 +1492,7 @@ theorem realize_isSupercompactF {w κ : ℕ} {ρ : ℕ → ZFSet.{u}}
     refine ⟨pKappaLambdaIn M (ρ κ) lam, hPM,
       (realize_isPKappaLambdaF (by simpa using hκM) (by simpa using hlamM) hPM).mpr rfl,
       TransitiveModel.powersetIn M (pKappaLambdaIn M (ρ κ) lam), hQM,
-      (realize_isPowersetF (by simpa using hPM) hQM).mpr rfl,
+      (realize_isPowersetF (by simpa only [envCons_succ, envCons_zero] using hPM) hQM).mpr rfl,
       U, hUM, ?_⟩
     exact (realize_isNormalFineKappaCompleteUltrafilterF (by simpa using hκM) (by simpa using hlamM)
       hUM rfl rfl).mpr hU
@@ -1512,7 +1513,7 @@ theorem satisfies_existsSupercompactSentence :
   · rintro ⟨w, hwM, hΩ, κ, hκM, hSC⟩
     rw [realize_isOmega_iff hT hwM] at hΩ
     simp only [envCons_zero] at hΩ
-    rw [realize_isSupercompactF (by simpa using hΩ) hκM] at hSC
+    rw [realize_isSupercompactF (by simpa only [envCons_succ, envCons_zero] using hΩ) hκM] at hSC
     exact ⟨κ, hκM, hSC⟩
   · rintro ⟨κ, hκM, hSC⟩
     refine ⟨ZFSet.omega, hW, (realize_isOmega_iff hT hW).mpr rfl, κ, hκM, ?_⟩
@@ -1644,7 +1645,7 @@ def ultSetoid (M : Set ZFSet.{u}) [TransitiveModel M] {κ lam U : ZFSet.{u}}
   iseqv :=
     { refl := fun g => by
         have heq : ultEqSet M κ lam g.val g.val = pKappaLambdaIn M κ lam := by
-          ext x; simp [ultEqSet]
+          ext x; simp only [ultEqSet, ZFSet.mem_sep, and_true]
         rw [heq]; exact hU.top_mem
       symm := fun {g₁ g₂} h => by
         have heq : ultEqSet M κ lam g₂.val g₁.val = ultEqSet M κ lam g₁.val g₂.val := by
@@ -1839,7 +1840,8 @@ private theorem definable3_omegaIterStep {g₀ sel X : ZFSet.{u}}
   refine hD.of_iff fun ρ _ => ?_
   simp only [Function.comp_apply, envCons_zero, envCons_succ, omegaIterStep]
   split_ifs with hx0
-  · simp [hx0]
+  · simp only [hx0, true_and, ne_eq, not_true_eq_false, ZFSet.notMem_empty, mem_ran, false_and,
+      exists_const, and_false, imp_false, IsEmpty.forall_iff, implies_true, and_true, or_false]
   · simp only [hx0, false_and, false_or, true_and, ne_eq, not_false_eq_true]
     constructor
     · rintro ⟨h1, h2⟩
@@ -2952,7 +2954,8 @@ private theorem definable_realize_apply (φ : ZFFormula) :
     simp only [realize_ex]
     refine exists_congr fun y => and_congr_right fun _ => realize_congr fun k _ => ?_
     cases k with
-    | zero => simp
+    | zero => simp only [lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, ↓reduceIte,
+        envCons_zero]
     | succ k =>
       simp only [envCons_succ, Nat.add_lt_add_iff_right, Nat.add_sub_add_right]
 
@@ -3025,8 +3028,9 @@ theorem los_theorem {κ lam U : ZFSet.{u}} (hκM : κ ∈ M) (hlamM : lam ∈ M)
         refine (hD.reindex (fun | 0 => 1 | 1 => 0 | n => n)).of_iff fun τ _ => ?_
         refine realize_congr fun k _ => ?_
         cases k with
-        | zero => simp
-        | succ k => simp
+        | zero => simp only [Order.lt_one_iff, ↓reduceIte, Function.comp_apply, envCons_zero]
+        | succ k => simp only [Order.lt_one_iff, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+            ↓reduceIte, add_tsub_cancel_right, Function.comp_apply, envCons_succ]
       have hColHex : ∀ x ∈ A, ∃ y ∈ M,
           Realize M φ (envCons y (fun i => apply (ρ i).val x)) := fun x hx =>
         (ZFSet.mem_sep.mp hx).2
@@ -3343,7 +3347,7 @@ theorem ultrapowerEmb_eq {κ lam U : ZFSet.{u}}
       ultCollapse hκM hWκ hlamM hU
         (Quotient.mk (ultSetoid M hκM hlamM hU) (constUltFun hκM hlamM hx)) := by
   classical
-  simp [ultrapowerEmb, hx]
+  simp only [ultrapowerEmb, hx, ↓reduceDIte]
 
 theorem ultrapowerEmb_mem_carrier {κ lam U : ZFSet.{u}}
     (hκM : κ ∈ M) (hWκ : ZFSet.omega.{u} ∈ κ) (hlamM : lam ∈ M)
@@ -3542,7 +3546,7 @@ theorem transitiveModel_ultrapowerCarrier {κ lam U : ZFSet.{u}}
           (envCons x (envCons y (fun _ => ∅))) (fun i => by rcases i with _ | _ | i <;> assumption)
         obtain ⟨u, huN, hu⟩ := h
         rw [realize_isUPair hTrans huN] at hu
-        simpa using hu ▸ huN
+        simpa only using hu ▸ huN
       sUnion_mem := fun x hx => by
         let sUnionF : ZFFormula :=
           .ex (.and (ball 1 (ball 0 (.mem 0 2))) (ball 0 (bex 2 (.mem 1 0))))
@@ -3554,7 +3558,7 @@ theorem transitiveModel_ultrapowerCarrier {κ lam U : ZFSet.{u}}
             refine ⟨fun w hw => ?_, fun z hz => ?_⟩
             · rw [realize_ball_of_transitive hMT (hMT (hσ 0) hw)]
               intro z hzw; exact ZFSet.mem_sUnion.mpr ⟨w, hw, hzw⟩
-            · rw [realize_bex_of_transitive hMT (by simpa using hσ 0)]
+            · rw [realize_bex_of_transitive hMT (by simpa only [envCons_succ] using hσ 0)]
               exact ZFSet.mem_sUnion.mp hz)
           (envCons x (fun _ => ∅)) (fun i => by cases i <;> assumption)
         obtain ⟨u, huN, hu⟩ := h
@@ -3656,7 +3660,7 @@ theorem transitiveModel_ultrapowerCarrier {κ lam U : ZFSet.{u}}
             obtain ⟨b, hbM, hb⟩ := TransitiveModel.collection φ (fun i => σ (i + 1))
               (fun i => hσ (i + 1)) (σ 0) (hσ 0) hex'
             refine ⟨b, hbM, ?_⟩
-            rw [realize_ball_of_transitive hMT (by simpa using hσ 0)]
+            rw [realize_ball_of_transitive hMT (by simpa only [envCons_succ] using hσ 0)]
             intro x hx
             rw [realize_bex_of_transitive hMT (by simpa using hbM)]
             obtain ⟨y, hyb, hxy⟩ := hb x hx
@@ -3689,7 +3693,7 @@ theorem transitiveModel_ultrapowerCarrier {κ lam U : ZFSet.{u}}
             obtain ⟨α, hαM, hord, f, hfM, hfunc, hsurj⟩ := TransitiveModel.choice (hσ 0)
             refine ⟨α, hαM, (realize_isOrdinal hMT hαM).mpr hord, f, hfM,
               (realize_isFunc hMT (by simpa using hαM) (by simpa using hσ 0) hfM).mpr hfunc, ?_⟩
-            rw [realize_ball_of_transitive hMT (by simpa using hσ 0)]
+            rw [realize_ball_of_transitive hMT (by simpa only [envCons_succ] using hσ 0)]
             intro y hy
             rw [realize_bex_of_transitive hMT (by simpa using hαM)]
             obtain ⟨ξ, hξα, hξy⟩ := hsurj y hy
@@ -4213,13 +4217,13 @@ theorem ultrapower_idCollapse_and_j_kappa_gt_lambda {κ lam U : ZFSet.{u}}
       ext x; rw [ZFSet.mem_sep, and_iff_left_iff_imp]
       intro hxP
       have hMT := TransitiveModel.trans (M := M)
-      rw [realize_bex_of_transitive hMT (by simp [ρ, constUltFun, apply_mkConstFunc hxP, hκM])]
+      rw [realize_bex_of_transitive hMT (by simp only [constUltFun, apply_mkConstFunc hxP, hκM, ρ])]
       simp only [ρ, constUltFun, apply_mkConstFunc hxP]
       obtain ⟨hxM, _, γ, hγκ, hxγ⟩ := (mem_pKappaLambdaIn hlamM).mp hxP
       refine ⟨γ, hγκ, ?_⟩
       rw [realize_hasInjectionF hMT
-        (by simpa [apply_idUltFun hκM hlamM hxP] using hxM) (hMT hκM hγκ)]
-      simpa [apply_idUltFun hκM hlamM hxP] using hxγ
+        (by simpa only [envCons_succ, apply_idUltFun hκM hlamM hxP] using hxM) (hMT hκM hγκ)]
+      simpa only [envCons_succ, apply_idUltFun hκM hlamM hxP, envCons_zero] using hxγ
     have hN := (realize_ultrapowerCarrier_iff_los hκM hWκ hlamM hU φ ρ).mpr
       (by rw [hAll]; exact hU.top_mem)
     have hNT := TransitiveModel.trans (M := N)
@@ -4287,21 +4291,21 @@ theorem realize_isFunctionF {f : ℕ} {ρ : ℕ → ZFSet.{u}} (hfM : ρ f ∈ M
     · rintro ⟨u, hup, hu⟩
       rw [realize_bex_of_transitive hT (hT hpM hup)] at hu
       obtain ⟨a, hau, ha⟩ := hu
-      rw [realize_bex_of_transitive hT (by simpa using hpM)] at ha
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hpM)] at ha
       obtain ⟨v, hvp, hv⟩ := ha
       rw [realize_bex_of_transitive hT (hT hpM hvp)] at hv
       obtain ⟨b, _, hb⟩ := hv
-      rw [realize_isPair hT (by simpa using hpM)] at hb
+      rw [realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hpM)] at hb
       exact ⟨a, b, hb⟩
     · rintro ⟨a, b, rfl⟩
       refine ⟨{a}, ZFSet.mem_pair.mpr (Or.inl rfl), ?_⟩
       rw [realize_bex_of_transitive hT (hT hpM (ZFSet.mem_pair.mpr (Or.inl rfl)))]
       refine ⟨a, ZFSet.mem_singleton.mpr rfl, ?_⟩
-      rw [realize_bex_of_transitive hT (by simpa using hpM)]
+      rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hpM)]
       refine ⟨{a, b}, ZFSet.mem_pair.mpr (Or.inr rfl), ?_⟩
       rw [realize_bex_of_transitive hT (hT hpM (ZFSet.mem_pair.mpr (Or.inr rfl)))]
       exact ⟨b, ZFSet.mem_pair.mpr (Or.inr rfl),
-        (realize_isPair hT (by simpa using hpM)).mpr rfl⟩
+        (realize_isPair hT (by simpa only [envCons_succ, envCons_zero] using hpM)).mpr rfl⟩
   · constructor
     · intro h a b₁ b₂ h1 h2
       have hp1M := hT hfM h1
@@ -4317,7 +4321,7 @@ theorem realize_isFunctionF {f : ℕ} {ρ : ℕ → ZFSet.{u}} (hfM : ρ f ∈ M
       have h' := h' b₁ (ZFSet.mem_pair.mpr (Or.inr rfl))
       rw [realize_imp, realize_isPair hT (by simpa using hp1M)] at h'
       have h' := h' rfl
-      rw [realize_ball_of_transitive hT (by simpa using hfM)] at h'
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hfM)] at h'
       have h' := h' (ZFSet.pair a b₂) h2
       rw [realize_ball_of_transitive hT hp2M] at h'
       have h' := h' {a, b₂} (ZFSet.mem_pair.mpr (Or.inr rfl))
@@ -4332,7 +4336,7 @@ theorem realize_isFunctionF {f : ℕ} {ρ : ℕ → ZFSet.{u}} (hfM : ρ f ∈ M
       rw [realize_ball_of_transitive hT (by simpa using hp1M)]; intro v₁ hv₁
       rw [realize_ball_of_transitive hT (hT hp1M hv₁)]; intro b₁ _
       rw [realize_imp, realize_isPair hT (by simpa using hp1M)]; intro heq₁
-      rw [realize_ball_of_transitive hT (by simpa using hfM)]; intro p₂ hp₂
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hfM)]; intro p₂ hp₂
       have hp2M := hT hfM hp₂
       rw [realize_ball_of_transitive hT hp2M]; intro v₂ hv₂
       rw [realize_ball_of_transitive hT (hT hp2M hv₂)]; intro b₂ _
@@ -4353,14 +4357,14 @@ theorem realize_isDomF {f d : ℕ} {ρ : ℕ → ZFSet.{u}} (hfM : ρ f ∈ M) (
     constructor
     · intro had
       have h := hall a (hT hdM had)
-      rw [realize_iff, realize_mem, realize_memDomF (by simpa using hfM)] at h
+      rw [realize_iff, realize_mem, realize_memDomF (by simpa only [envCons_succ] using hfM)] at h
       exact h.mp had
     · intro haDom
       have h := hall a (hT (dom_mem hfM) haDom)
-      rw [realize_iff, realize_mem, realize_memDomF (by simpa using hfM)] at h
+      rw [realize_iff, realize_mem, realize_memDomF (by simpa only [envCons_succ] using hfM)] at h
       exact h.mpr haDom
   · intro heq a _
-    rw [realize_iff, realize_mem, realize_memDomF (by simpa using hfM)]
+    rw [realize_iff, realize_mem, realize_memDomF (by simpa only [envCons_succ] using hfM)]
     simp only [envCons_zero, envCons_succ, heq]
 
 /-- First-order formula expressing `v_V = vStageIn M v_α` (for an ordinal `ρ α ∈ M`). -/
@@ -4379,10 +4383,10 @@ theorem realize_isVStageF {α V : ℕ} {ρ : ℕ → ZFSet.{u}}
   rw [isVStageF, realize_ex]
   constructor
   · rintro ⟨s, hsM, hSucc, r, hrM, hrFn, hrDom, hStep, hPair⟩
-    rw [realize_isSucc hT (by simpa using hαM) hsM] at hSucc
+    rw [realize_isSucc hT (by simpa only [envCons_succ] using hαM) hsM] at hSucc
     simp only [envCons_zero, envCons_succ] at hSucc
     rw [realize_isFunctionF hrM] at hrFn
-    rw [realize_isDomF hrM (by simpa using hsM)] at hrDom
+    rw [realize_isDomF hrM (by simpa only [envCons_succ, envCons_zero] using hsM)] at hrDom
     rw [realize_pairMemF hrM] at hPair
     simp only [envCons_zero, envCons_succ] at hrDom hPair
     rw [realize_ball_of_transitive hT (by simpa using hsM)] at hStep
@@ -4412,8 +4416,8 @@ theorem realize_isVStageF {α V : ℕ} {ρ : ℕ → ZFSet.{u}}
           obtain ⟨η, hηβ, hη⟩ := hyStep.mp hLHS
           rw [realize_ex] at hη
           obtain ⟨u, _, hu⟩ := hη
-          rw [realize_and, realize_pairMemF (by simpa using hrM),
-            realize_subset hT (by simpa using hyM)] at hu
+          rw [realize_and, realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hrM),
+            realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hyM)] at hu
           have hηs := hsOrd.isTransitive.mem_trans hηβ hβs
           have huEq : u = vStageIn M η := (apply_eq_of_mem hrFn hu.1).symm.trans (ih η hηβ hηs)
           refine ⟨hyM, ?_⟩
@@ -4435,7 +4439,7 @@ theorem realize_isVStageF {α V : ℕ} {ρ : ℕ → ZFSet.{u}}
             rw [realize_ex]
             refine ⟨apply r η, apply_mem hrM hηM, ?_⟩
             rw [realize_and, realize_pairMemF (by simpa using hrM),
-              realize_subset hT (by simpa using hyM)]
+              realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hyM)]
             refine ⟨pair_apply_mem hrFn (hrDom.symm ▸ hηs), fun z hzy => ?_⟩
             dsimp only [envCons_zero, envCons_succ]
             rw [ih η hηβ hηs, mem_vStageIn_iff hηM (hβOrd.mem hηβ)]
@@ -4467,10 +4471,10 @@ theorem realize_isVStageF {α V : ℕ} {ρ : ℕ → ZFSet.{u}}
       · intro hβ; exact ⟨vStageIn M β, mem_wfRecGraph.mpr ⟨β, hβ, rfl⟩⟩
     have hrApp : ∀ β ∈ s, apply r β = vStageIn M β := fun β hβ =>
       apply_eq_of_mem hrFn (mem_wfRecGraph.mpr ⟨β, hβ, rfl⟩)
-    refine ⟨s, hsM, (realize_isSucc hT (by simpa using hαM) hsM).mpr rfl,
+    refine ⟨s, hsM, (realize_isSucc hT (by simpa only [envCons_succ] using hαM) hsM).mpr rfl,
       r, hrM, (realize_isFunctionF hrM).mpr hrFn,
       (realize_isDomF hrM (by simpa using hsM)).mpr hrDom.symm, ?_, ?_⟩
-    · rw [realize_ball_of_transitive hT (by simpa using hsM)]
+    · rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hsM)]
       intro β hβs
       have hβM := hT hsM hβs
       have hβOrd := hsOrd.mem hβs
@@ -4489,16 +4493,16 @@ theorem realize_isVStageF {α V : ℕ} {ρ : ℕ → ZFSet.{u}}
         refine ⟨η, hηβ, ?_⟩
         rw [realize_ex]
         refine ⟨vStageIn M η, vStageIn_mem (hT hβM hηβ), ?_⟩
-        rw [realize_and, realize_pairMemF (by simpa using hrM),
-          realize_subset hT (by simpa using hyM)]
+        rw [realize_and, realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hrM),
+          realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hyM)]
         exact ⟨mem_wfRecGraph.mpr ⟨η, hηs, rfl⟩, fun z hzy =>
           (mem_vStageIn_iff (hT hβM hηβ) (hβOrd.mem hηβ)).mpr
             ⟨hT hyM hzy, by rw [Ordinal.rank_toZFSet]; exact ZFSet.rank_lt_of_mem hzy⟩⟩
       · rintro ⟨η, hηβ, hη⟩
         rw [realize_ex] at hη
         obtain ⟨u, _, hu⟩ := hη
-        rw [realize_and, realize_pairMemF (by simpa using hrM),
-          realize_subset hT (by simpa using hyM)] at hu
+        rw [realize_and, realize_pairMemF (by simpa only [envCons_succ, envCons_zero] using hrM),
+          realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hyM)] at hu
         have hηs := hsOrd.isTransitive.mem_trans hηβ hβs
         have huEq : u = vStageIn M η := (apply_eq_of_mem hrFn hu.1).symm.trans (hrApp η hηs)
         have hyrk : y.rank < β.rank := by
@@ -5379,7 +5383,8 @@ theorem isNormalFineKappaCompleteUltrafilterIn_restricted {κ lam U lam₀ : ZFS
       subset_powerset := fun A hA => (mem_restrictedUltrafilter.mp hA).1
       empty_notMem := fun h0 => by
         have h := (mem_restrictedUltrafilter.mp h0).2
-        have hEq : ZFSet.sep (fun x => x ∩ lam₀ ∈ (∅ : ZFSet.{u})) P = ∅ := by ext x; simp
+        have hEq : ZFSet.sep (fun x => x ∩ lam₀ ∈ (∅ : ZFSet.{u})) P = ∅ := by ext x; simp only [
+            ZFSet.notMem_empty, ZFSet.mem_sep, and_false]
         exact hU.empty_notMem (hEq ▸ h)
       top_mem := mem_restrictedUltrafilter.mpr
         ⟨(TransitiveModel.mem_powersetIn hP₀M).mpr ⟨hP₀M, fun _ h => h⟩, by
@@ -5717,21 +5722,21 @@ private theorem factorEmb_iso_proj {κ lam U lam₀ : ZFSet.{u}}
       realize_isOrdinal hT0 hlam₀N₀, realize_isInjectionF hT0 hlam₀N₀ hS₀N₀ he₀N₀,
       realize_ball_of_transitive hT0 hS₀N₀, realize_ball_of_transitive hT0 hlam₀N₀]
     refine ⟨hlam₀Ord, he₀Bij.1, fun w hwS₀ => ?_, fun α hα => ?_⟩
-    · rw [realize_bex_of_transitive hT0 (by simpa [ρ] using hlam₀N₀)]
+    · rw [realize_bex_of_transitive hT0 (by simpa only [envCons_succ, ρ] using hlam₀N₀)]
       obtain ⟨α, hα, hαw⟩ := he₀Bij.2.2 w hwS₀
       exact ⟨α, hα, (realize_pairMemF (M := N₀) (by simpa [ρ] using he₀N₀)).mpr hαw⟩
-    · rw [realize_ball_of_transitive hT0 (by simpa [ρ] using hlam₀N₀)]
+    · rw [realize_ball_of_transitive hT0 (by simpa only [envCons_succ, ρ] using hlam₀N₀)]
       intro β hβ
       rw [realize_imp, realize_mem, realize_bex_of_transitive hT0 (by simpa [ρ] using hS₀N₀)]
       intro hαβ
       have hαM := TransitiveModel.trans hlam₀M hα
       have hβM := TransitiveModel.trans hlam₀M hβ
       refine ⟨j₀ α, (mem_ultCollapse_idUltFun hκM hWκ hlam₀M hU₀).mpr ⟨α, hα, rfl⟩, ?_⟩
-      rw [realize_bex_of_transitive hT0 (by simpa [ρ] using hS₀N₀)]
+      rw [realize_bex_of_transitive hT0 (by simpa only [envCons_succ, ρ] using hS₀N₀)]
       refine ⟨j₀ β, (mem_ultCollapse_idUltFun hκM hWκ hlam₀M hU₀).mpr ⟨β, hβ, rfl⟩, ?_⟩
       rw [realize_and, realize_and,
-        realize_pairMemF (M := N₀) (by simpa [ρ] using he₀N₀),
-        realize_pairMemF (M := N₀) (by simpa [ρ] using he₀N₀), realize_mem]
+        realize_pairMemF (M := N₀) (by simpa only [envCons_succ, ρ] using he₀N₀),
+        realize_pairMemF (M := N₀) (by simpa only [envCons_succ, ρ] using he₀N₀), realize_mem]
       have hαp : ZFSet.pair α (j₀ α) ∈ e₀ := by
         dsimp only [j₀]; rw [← he₀App α hα]
         exact pair_apply_mem (isFunction_of_isFunc he₀Bij.1.1)
@@ -5766,7 +5771,7 @@ private theorem factorEmb_iso_proj {κ lam U lam₀ : ZFSet.{u}}
     rw [realize_bex_of_transitive hT (by simpa [ρ] using hkS₀N)] at hu
     obtain ⟨v, _, hv⟩ := hu
     rw [realize_and, realize_and,
-      realize_pairMemF (M := N) (by simpa [ρ] using hke₀N),
+      realize_pairMemF (M := N) (by simpa only [envCons_succ, Function.comp_apply] using hke₀N),
       realize_pairMemF (M := N) (by simpa [ρ] using hke₀N), realize_mem] at hv
     simp only [envCons_zero, envCons_succ, Function.comp_apply] at hv
     rw [apply_eq_of_mem (isFunction_of_isFunc hN.2.1.1) hv.1,
@@ -5939,7 +5944,7 @@ private theorem factorEmb_eq_self_of_mem_heredCardLtIn {κ lam U lam₀ : ZFSet.
           rw [realize_and, realize_isFunc hT0 hlam₀N₀ hxN₀ hsN₀,
             realize_ball_of_transitive hT0 hxN₀]
           refine ⟨hsFunc, fun y hy => ?_⟩
-          rw [realize_bex_of_transitive hT0 (by simpa [ρ] using hlam₀N₀)]
+          rw [realize_bex_of_transitive hT0 (by simpa only [envCons_succ, ρ] using hlam₀N₀)]
           obtain ⟨ξ, hξ, hξy⟩ := hsSurj y hy
           exact ⟨ξ, hξ, (realize_pairMemF (M := N₀) (by simpa [ρ] using hsN₀)).mpr hξy⟩
         have hN := (hkElem surjF ρ hρN₀).mp hN₀
@@ -6626,7 +6631,7 @@ theorem realize_isTcSingletonF {x t : ℕ} {ρ : ℕ → ZFSet.{u}}
     have hTcM : tc ({ρ x} : ZFSet.{u}) ∈ M := tc_mem (TransitiveModel.singleton_mem hxM)
     have hMinTc := hMin (tc ({ρ x} : ZFSet.{u})) hTcM
     rw [realize_imp, realize_and, realize_mem, realize_ball_of_transitive hT hTcM,
-      realize_subset hT (by simpa using htM)] at hMinTc
+      realize_subset hT (by simpa only [envCons_succ] using htM)] at hMinTc
     have hSub2 : ρ t ⊆ tc ({ρ x} : ZFSet.{u}) := hMinTc
       ⟨subset_tc ({ρ x} : ZFSet.{u}) (ZFSet.mem_singleton.mpr rfl), fun u hu => by
         rw [realize_ball_of_transitive hT (hT hTcM hu)]
@@ -6640,7 +6645,7 @@ theorem realize_isTcSingletonF {x t : ℕ} {ρ : ℕ → ZFSet.{u}}
       rw [realize_mem]; simp only [envCons_zero, envCons_succ, heq]
       exact isTransitive_tc _ u hu hvu
     · rw [realize_imp, realize_and, realize_mem, realize_ball_of_transitive hT hsM,
-        realize_subset hT (by simpa using (heq ▸ htM))]
+        realize_subset hT (by simpa only [envCons_succ] using (heq ▸ htM))]
       rintro ⟨hxs, hsTr⟩
       have hTr : s.IsTransitive := fun u hu v hvu => by
         have h1 := hsTr u hu
@@ -6738,10 +6743,10 @@ theorem realize_isLaverEvalFunF {lam : ZFSet.{u}} {iα iP iV ir ih : ℕ}
     rw [realize_ex]
     constructor
     · rintro ⟨i, hiM, hi⟩
-      rw [realize_and, realize_isInterF (by simpa using hzM) hiM,
+      rw [realize_and, realize_isInterF (by simpa only [envCons_succ, envCons_zero] using hzM) hiM,
         realize_or, realize_and, realize_and, realize_mem, realize_not, realize_mem,
-        realize_pairMemF (by simpa using hrM),
-        realize_isEmpty hT (by simpa using hyM)] at hi
+        realize_pairMemF (by simpa only [envCons_succ] using hrM),
+        realize_isEmpty hT (by simpa only [envCons_succ, envCons_zero] using hyM)] at hi
       simp only [envCons_zero, envCons_succ] at hi
       obtain ⟨rfl, hor⟩ := hi
       unfold laverEvalFun
@@ -6754,8 +6759,8 @@ theorem realize_isLaverEvalFunF {lam : ZFSet.{u}} {iα iP iV ir ih : ℕ}
       refine ⟨z ∩ ρ iα, TransitiveModel.inter_mem hzM hαM, ?_⟩
       rw [realize_and, realize_isInterF (by simpa using hzM) (TransitiveModel.inter_mem hzM hαM),
         realize_or, realize_and, realize_and, realize_mem, realize_not, realize_mem,
-        realize_pairMemF (by simpa using hrM),
-        realize_isEmpty hT (by simpa using hyM)]
+        realize_pairMemF (by simpa only [envCons_succ] using hrM),
+        realize_isEmpty hT (by simpa only [envCons_succ, envCons_zero] using hyM)]
       simp only [envCons_zero, envCons_succ]
       exact ⟨trivial, hor⟩
   constructor
@@ -6765,24 +6770,24 @@ theorem realize_isLaverEvalFunF {lam : ZFSet.{u}} {iα iP iV ir ih : ℕ}
     · intro hph
       obtain ⟨z, hzP, y, hyV, rfl⟩ := ZFSet.mem_prod.mp (hhF.1 hph)
       have h1 := hiff z hzP
-      rw [realize_ball_of_transitive hT (by simpa using hVM)] at h1
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hVM)] at h1
       have h2 := h1 y hyV
-      rw [realize_iff, realize_pairMemF (by simpa using hhM)] at h2
+      rw [realize_iff, realize_pairMemF (by simpa only [envCons_succ] using hhM)] at h2
       simp only [envCons_zero, envCons_succ] at h2
       exact (hBodyIff z hzP y hyV).mp (h2.mp hph)
     · intro hpE
       obtain ⟨z, hzP, y, hyV, rfl⟩ := ZFSet.mem_prod.mp (hEvalF.1 hpE)
       have h1 := hiff z (hPDef.symm ▸ hzP)
-      rw [realize_ball_of_transitive hT (by simpa using hVM)] at h1
-      have h2 := h1 y (by simpa [hVDef] using hyV)
-      rw [realize_iff, realize_pairMemF (by simpa using hhM)] at h2
+      rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hVM)] at h1
+      have h2 := h1 y (by simpa only [envCons_succ, hVDef] using hyV)
+      rw [realize_iff, realize_pairMemF (by simpa only [envCons_succ] using hhM)] at h2
       simp only [envCons_zero, envCons_succ] at h2
       exact h2.mpr ((hBodyIff z (hPDef.symm ▸ hzP) y (hVDef.symm ▸ hyV)).mpr hpE)
   · intro heq
     refine ⟨by rw [heq, hPDef, hVDef]; exact hEvalF, fun z hzP => ?_⟩
-    rw [realize_ball_of_transitive hT (by simpa using hVM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hVM)]
     intro y hyV
-    rw [realize_iff, realize_pairMemF (by simpa using hhM)]
+    rw [realize_iff, realize_pairMemF (by simpa only [envCons_succ] using hhM)]
     simp only [envCons_zero, envCons_succ, heq]
     exact (hBodyIff z hzP y hyV).symm
 
@@ -6802,7 +6807,7 @@ theorem realize_ultMemInUF {iP iU ih ig : ℕ} {V : ZFSet.{u}} {ρ : ℕ → ZFS
   rw [ultMemInUF, realize_bex_of_transitive hT hUM]
   constructor
   · rintro ⟨A, hAU, hA⟩
-    rw [realize_ball_of_transitive hT (by simpa using hPM)] at hA
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)] at hA
     have hAEq : A = ZFSet.sep (fun z => apply (ρ ih) z ∈ apply (ρ ig) z) (ρ iP) := by
       ext z; rw [ZFSet.mem_sep]
       constructor
@@ -6822,34 +6827,34 @@ theorem realize_ultMemInUF {iP iU ih ig : ℕ} {V : ZFSet.{u}} {ρ : ℕ → ZFS
         have h1 := hA z hzP
         rw [realize_iff, realize_mem, realize_ex] at h1
         refine h1.mpr ⟨apply (ρ ih) z, apply_mem hhM (hT hPM hzP), ?_⟩
-        rw [realize_and, realize_pairMemF (by simpa using hhM), realize_ex]
+        rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hhM), realize_ex]
         refine ⟨pair_apply_mem (isFunction_of_isFunc hhFunc)
           ((dom_eq_of_isFunc hhFunc).symm ▸ hzP),
           apply (ρ ig) z, apply_mem hgM (hT hPM hzP), ?_⟩
-        rw [realize_and, realize_pairMemF (by simpa using hgM), realize_mem]
+        rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hgM), realize_mem]
         exact ⟨pair_apply_mem (isFunction_of_isFunc hgFunc)
           ((dom_eq_of_isFunc hgFunc).symm ▸ hzP), hmem⟩
     exact hAEq ▸ hAU
   · intro hSepU
     refine ⟨ZFSet.sep (fun z => apply (ρ ih) z ∈ apply (ρ ig) z) (ρ iP), hSepU, ?_⟩
-    rw [realize_ball_of_transitive hT (by simpa using hPM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ] using hPM)]
     intro z hzP
     rw [realize_iff, realize_mem, realize_ex]
     simp only [envCons_zero, envCons_succ, ZFSet.mem_sep]
     constructor
     · rintro ⟨_, hmem⟩
       refine ⟨apply (ρ ih) z, apply_mem hhM (hT hPM hzP), ?_⟩
-      rw [realize_and, realize_pairMemF (by simpa using hhM), realize_ex]
+      rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hhM), realize_ex]
       refine ⟨pair_apply_mem (isFunction_of_isFunc hhFunc)
         ((dom_eq_of_isFunc hhFunc).symm ▸ hzP),
         apply (ρ ig) z, apply_mem hgM (hT hPM hzP), ?_⟩
-      rw [realize_and, realize_pairMemF (by simpa using hgM), realize_mem]
+      rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hgM), realize_mem]
       exact ⟨pair_apply_mem (isFunction_of_isFunc hgFunc)
         ((dom_eq_of_isFunc hgFunc).symm ▸ hzP), hmem⟩
     · rintro ⟨a, _, ha⟩
-      rw [realize_and, realize_pairMemF (by simpa using hhM), realize_ex] at ha
+      rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hhM), realize_ex] at ha
       obtain ⟨hza, b, _, hb⟩ := ha
-      rw [realize_and, realize_pairMemF (by simpa using hgM), realize_mem] at hb
+      rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hgM), realize_mem] at hb
       simp only [envCons_zero, envCons_succ] at hza hb
       rw [apply_eq_of_mem (isFunction_of_isFunc hhFunc) hza,
         apply_eq_of_mem (isFunction_of_isFunc hgFunc) hb.1]
@@ -6888,7 +6893,7 @@ theorem realize_isUltCollapseApproxF {iP iU iD ipi : ℕ} {V : ZFSet.{u}} {ρ : 
       have hLHS : ∃ y ∈ M, Realize M (.and (pairMemF 2 0 (ipi + 3)) (.mem 1 0))
           (envCons y (envCons w (envCons g ρ))) := by
         refine ⟨apply (ρ ipi) g, apply_mem hpiM hgM, ?_⟩
-        rw [realize_and, realize_pairMemF (by simpa using hpiM), realize_mem]
+        rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hpiM), realize_mem]
         exact ⟨pair_apply_mem hFn (hDom.symm ▸ hgD), hwApp⟩
       obtain ⟨h, hhD, hh⟩ := h1.mp hLHS
       have hhM : h ∈ M := hT hDM hhD
@@ -6936,7 +6941,7 @@ theorem realize_isUltCollapseApproxF {iP iU iD ipi : ℕ} {V : ZFSet.{u}} {ρ : 
       have hwApp : w ∈ apply (ρ ipi) g :=
         (hall w).mpr ⟨h, hhD, hh.1, (apply_eq_of_mem hFn hh.2).symm⟩
       refine ⟨apply (ρ ipi) g, apply_mem hpiM hgM, ?_⟩
-      rw [realize_and, realize_pairMemF (by simpa using hpiM), realize_mem]
+      rw [realize_and, realize_pairMemF (by simpa only [envCons_succ] using hpiM), realize_mem]
       exact ⟨pair_apply_mem hFn (hDom.symm ▸ hgD), hwApp⟩
 
 /-- `UltApplyAtKappaEq M v_α v_lam v_U v_r v_x`. -/
@@ -6992,7 +6997,7 @@ theorem realize_isUltApplyAtKappaEqF {iα ilam iU ir ix : ℕ} {ρ : ℕ → ZFS
         (hT hDM hEvalD)).mpr rfl,
       π, hπM, ?_, ?_⟩
     · rw [realize_isUltCollapseApproxF (by simpa using hPM) (by simpa using hUM)
-        (by simpa using hUSub) hVM rfl hπM]
+        (by simpa only [envCons_succ, envCons_zero] using hUSub) hVM rfl hπM]
       exact hπ
     · rw [realize_pairMemF hπM]; exact hPair
 
@@ -7017,18 +7022,18 @@ theorem realize_isLaverCounterexampleF {iα ir ilam ix : ℕ} {ρ : ℕ → ZFSe
   refine and_congr ?_ (not_congr ?_)
   · constructor
     · rintro ⟨t, htM, ht, hInj⟩
-      rw [realize_isTcSingletonF (by simpa using hxM) htM] at ht
-      rw [realize_hasInjectionF hT htM (by simpa using hlamM)] at hInj
+      rw [realize_isTcSingletonF (by simpa only [envCons_succ] using hxM) htM] at ht
+      rw [realize_hasInjectionF hT htM (by simpa only [envCons_succ] using hlamM)] at hInj
       exact ht ▸ hInj
     · intro hInj
       have hTcM := tc_mem (TransitiveModel.singleton_mem hxM)
       exact ⟨tc ({ρ ix} : ZFSet.{u}), hTcM,
-        (realize_isTcSingletonF (by simpa using hxM) hTcM).mpr rfl,
-        (realize_hasInjectionF hT hTcM (by simpa using hlamM)).mpr hInj⟩
+        (realize_isTcSingletonF (by simpa only [envCons_succ] using hxM) hTcM).mpr rfl,
+        (realize_hasInjectionF hT hTcM (by simpa only [envCons_succ] using hlamM)).mpr hInj⟩
   · constructor
     · rintro ⟨P, hPM', hP, Q, hQM', hQ, U, hUM, hU, hApp⟩
       rw [realize_isPKappaLambdaF (by simpa using hαM) (by simpa using hlamM) hPM'] at hP
-      rw [realize_isPowersetF (by simpa using hPM') hQM'] at hQ
+      rw [realize_isPowersetF (by simpa only [envCons_succ, envCons_zero] using hPM') hQM'] at hQ
       simp only [envCons_zero, envCons_succ] at hP hQ
       rw [realize_isNormalFineKappaCompleteUltrafilterF (by simpa using hαM) (by simpa using hlamM)
         hUM (by simpa using hP) (by simpa [hP] using hQ)] at hU
@@ -7044,7 +7049,7 @@ theorem realize_isLaverCounterexampleF {iα ir ilam ix : ℕ} {ρ : ℕ → ZFSe
       refine ⟨pKappaLambdaIn M (ρ iα) (ρ ilam), hPM,
         (realize_isPKappaLambdaF (by simpa using hαM) (by simpa using hlamM) hPM).mpr rfl,
         TransitiveModel.powersetIn M (pKappaLambdaIn M (ρ iα) (ρ ilam)), hQM,
-        (realize_isPowersetF (by simpa using hPM) hQM).mpr rfl,
+        (realize_isPowersetF (by simpa only [envCons_succ, envCons_zero] using hPM) hQM).mpr rfl,
         U, hU.mem,
         (realize_isNormalFineKappaCompleteUltrafilterF (by simpa using hαM) (by simpa using hlamM)
           hU.mem rfl rfl).mpr hU,
@@ -7062,7 +7067,7 @@ theorem realize_isCardinalF {iα : ℕ} {ρ : ℕ → ZFSet.{u}} (hαM : ρ iα 
   rw [isCardinalF, IsCardinalIn, realize_and, realize_isOrdinal hT hαM,
     realize_ball_of_transitive hT hαM]
   refine and_congr Iff.rfl (forall_congr' fun β => imp_congr_right fun hβ => ?_)
-  rw [realize_not, realize_hasInjectionF hT (by simpa using hαM) (hT hαM hβ)]
+  rw [realize_not, realize_hasInjectionF hT (by simpa only [envCons_succ] using hαM) (hT hαM hβ)]
   simp only [envCons_zero, envCons_succ]
 
 /-- `v_r = restrict v_f v_α`. -/
@@ -7148,11 +7153,11 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
           (envCons ZFSet.omega.{u} ρ)))))) ↔
        ∃ x ∈ vStageIn M κ, IsLaverCounterexampleIn M α r lam x) := by
     intro α Vα r lam hαM hWα hαOrd hrM hrFunc hlamM
-    rw [realize_bex_of_transitive hT (by simpa using hVkM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hVkM)]
     refine exists_congr fun x => and_congr_right fun hxVk => ?_
     exact realize_isLaverCounterexampleF (by simpa using hαM) (by simpa using hWα)
       (by simpa using hαOrd) (by simpa using hrM) (by simpa using hrFunc)
-      (by simpa using hlamM) (hT hVkM hxVk)
+      (by simpa only [envCons_succ, envCons_zero] using hlamM) (hT hVkM hxVk)
   have hCeBex7 : ∀ (α Vα r lam₁ lam' : ZFSet.{u}), α ∈ M → ZFSet.omega.{u} ∈ α →
       ZFSet.IsOrdinal α → r ∈ M → ZFSet.IsFunc α (vStageIn M α) r → lam' ∈ M →
       (Realize M (bex 5 (isLaverCounterexampleF 5 3 1 0))
@@ -7160,11 +7165,11 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
           (envCons (vStageIn M κ) (envCons ZFSet.omega.{u} ρ))))))) ↔
        ∃ x ∈ vStageIn M κ, IsLaverCounterexampleIn M α r lam' x) := by
     intro α Vα r lam₁ lam' hαM hWα hαOrd hrM hrFunc hlam'M
-    rw [realize_bex_of_transitive hT (by simpa using hVkM)]
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hVkM)]
     refine exists_congr fun x => and_congr_right fun hxVk => ?_
     exact realize_isLaverCounterexampleF (by simpa using hαM) (by simpa using hWα)
       (by simpa using hαOrd) (by simpa using hrM) (by simpa using hrFunc)
-      (by simpa using hlam'M) (hT hVkM hxVk)
+      (by simpa only [envCons_succ, envCons_zero] using hlam'M) (hT hVkM hxVk)
   change Realize M (isLaverSpecF 0 1) ρ ↔ _
   rw [isLaverSpecF, realize_ex]
   constructor
@@ -7186,7 +7191,7 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
     rw [realize_imp, realize_isRestrictF (by simpa [ρ] using hfM) (by simpa using hαM) hrM,
       realize_imp, realize_isFunc hT (by simpa using hαM) (by simpa using vStageIn_mem hαM) hrM,
       realize_imp, realize_bex_of_transitive hT (by simpa [ρ] using hκM),
-      realize_bex_of_transitive hT (by simpa [ρ] using hκM)] at h3
+      realize_bex_of_transitive hT (by simpa only [Nat.reduceAdd, envCons_succ, ρ] using hκM)] at h3
     have hExF : ∃ lam ∈ κ, Realize M (.and (isOrdinal 0) (.and (subset 3 0)
         (bex 4 (isLaverCounterexampleF 4 2 1 0))))
         (envCons lam (envCons (restrict f α) (envCons (vStageIn M α)
@@ -7194,19 +7199,19 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
       obtain ⟨lam, hlamκ, hlamOrd, hαlam, hce⟩ := hEx
       refine ⟨lam, hlamκ, ?_⟩
       rw [realize_and, realize_and, realize_isOrdinal hT (hT hκM hlamκ),
-        realize_subset hT (by simpa using hαM),
+        realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hαM),
         hCeBex α (vStageIn M α) (restrict f α) lam hαM hWα hαCard.1 hrM hrFunc (hT hκM hlamκ)]
       exact ⟨hlamOrd, hαlam, hce⟩
     obtain ⟨lam₁, hlam₁κ, hlam₁⟩ := h3 rfl hrFunc hExF
     have hlam₁M := hT hκM hlam₁κ
     rw [realize_and, realize_and, realize_and, realize_isOrdinal hT hlam₁M,
       realize_subset hT (by simpa using hαM), realize_ball_of_transitive hT hlam₁M,
-      realize_bex_of_transitive hT (by simpa using hVkM)] at hlam₁
+      realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hVkM)] at hlam₁
     obtain ⟨hlam₁Ord, hαlam₁, hMin, y, hyVk, hy⟩ := hlam₁
-    rw [realize_and, realize_pairMemF (by simpa [ρ] using hfM),
+    rw [realize_and, realize_pairMemF (by simpa only [zero_add, envCons_succ, ρ] using hfM),
       realize_isLaverCounterexampleF (by simpa using hαM) (by simpa using hWα)
         (by simpa using hαCard.1) (by simpa using hrM) (by simpa using hrFunc)
-        (by simpa using hlam₁M) (hT hVkM hyVk)] at hy
+        (by simpa only [envCons_succ, envCons_zero] using hlam₁M) (hT hVkM hyVk)] at hy
     refine ⟨lam₁, hlam₁κ, hlam₁Ord, hαlam₁, fun lam' hlam' hαlam' => ?_, y, hyVk, hy⟩
     have hm := hMin lam' hlam'
     rw [realize_imp, realize_subset hT (by simpa using hαM), realize_not,
@@ -7216,9 +7221,9 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
   · rintro ⟨hfFunc, hall⟩
     refine ⟨ZFSet.omega.{u}, hW, (realize_isOmega_iff hT hW).mpr rfl,
       vStageIn M κ, hVkM, (realize_isVStageF (by simpa [ρ] using hκM)
-        (by simpa [ρ] using hκOrd) hVkM).mpr rfl,
+        (by simpa only [Nat.reduceAdd, envCons_succ, ρ] using hκOrd) hVkM).mpr rfl,
       (realize_isFunc hT (by simpa [ρ] using hκM) hVkM (by simpa [ρ] using hfM)).mpr hfFunc, ?_⟩
-    rw [realize_ball_of_transitive hT (by simpa [ρ] using hκM)]
+    rw [realize_ball_of_transitive hT (by simpa only [Nat.reduceAdd, envCons_succ, ρ] using hκM)]
     intro α hακ
     have hαM := hT hκM hακ
     rw [realize_imp, realize_and, realize_mem, realize_isCardinalF hαM, realize_all]
@@ -7230,14 +7235,14 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
     rw [realize_imp, realize_isRestrictF (by simpa [ρ] using hfM) (by simpa using hαM) hrM,
       realize_imp, realize_isFunc hT (by simpa using hαM) (by simpa using vStageIn_mem hαM) hrM,
       realize_imp, realize_bex_of_transitive hT (by simpa [ρ] using hκM),
-      realize_bex_of_transitive hT (by simpa [ρ] using hκM)]
+      realize_bex_of_transitive hT (by simpa only [Nat.reduceAdd, envCons_succ, ρ] using hκM)]
     intro hrEq hrFunc hExF
     simp only [envCons_zero, envCons_succ, ρ] at hrEq; subst hrEq
     have hEx : ∃ lam ∈ κ, ZFSet.IsOrdinal lam ∧ α ⊆ lam ∧
         ∃ x ∈ vStageIn M κ, IsLaverCounterexampleIn M α (restrict f α) lam x := by
       obtain ⟨lam, hlamκ, hlam⟩ := hExF
       rw [realize_and, realize_and, realize_isOrdinal hT (hT hκM hlamκ),
-        realize_subset hT (by simpa using hαM),
+        realize_subset hT (by simpa only [envCons_succ, envCons_zero] using hαM),
         hCeBex α (vStageIn M α) (restrict f α) lam hαM hWα hαCard.1 hrM hrFunc
           (hT hκM hlamκ)] at hlam
       exact ⟨lam, hlamκ, hlam⟩
@@ -7247,16 +7252,16 @@ theorem realize_isLaverSpecF {f κ : ZFSet.{u}}
     refine ⟨lam₁, hlam₁κ, ?_⟩
     rw [realize_and, realize_and, realize_and, realize_isOrdinal hT hlam₁M,
       realize_subset hT (by simpa using hαM), realize_ball_of_transitive hT hlam₁M,
-      realize_bex_of_transitive hT (by simpa using hVkM)]
+      realize_bex_of_transitive hT (by simpa only [envCons_succ, envCons_zero] using hVkM)]
     refine ⟨hlam₁Ord, hαlam₁, fun lam' hlam' => ?_, y, hyVk, ?_⟩
     · rw [realize_imp, realize_subset hT (by simpa using hαM), realize_not,
         hCeBex7 α (vStageIn M α) (restrict f α) lam₁ lam' hαM hWα hαCard.1 hrM hrFunc
           (hT hlam₁M hlam')]
       exact hMin lam' hlam'
-    · rw [realize_and, realize_pairMemF (by simpa [ρ] using hfM),
+    · rw [realize_and, realize_pairMemF (by simpa only [zero_add, envCons_succ, ρ] using hfM),
         realize_isLaverCounterexampleF (by simpa using hαM) (by simpa using hWα)
           (by simpa using hαCard.1) (by simpa using hrM) (by simpa using hrFunc)
-          (by simpa using hlam₁M) (hT hVkM hyVk)]
+          (by simpa only [envCons_succ, envCons_zero] using hlam₁M) (hT hVkM hyVk)]
       exact ⟨hyp, hyCe⟩
 
 /-! ### Laver's Recursion and Proof of `exists_laverFunction_of_supercompact` -/
@@ -7352,7 +7357,8 @@ private theorem laverStep_spec {κ γ e α r : ZFSet.{u}}
   obtain ⟨y₀, ⟨hy₀Vk, hy₀Ch⟩, hy₀Uniq⟩ :=
     exists_unique_isLaverChoice (M := M) (α := α) (r := r) hκM hWκ hκOrd hγOrd heFunc heSurj
   have hex : ∃ y ∈ vStageIn M κ, IsLaverChoice M κ γ e α r y := ⟨y₀, hy₀Vk, hy₀Ch⟩
-  have hStepEq : laverStep M κ γ e α r = Classical.choose hex := by simp [laverStep, hex]
+  have hStepEq : laverStep M κ γ e α r = Classical.choose hex := by simp only [laverStep, hex,
+      ↓reduceDIte]
   obtain ⟨hVk, hCh⟩ := Classical.choose_spec hex
   rw [← hStepEq] at hVk hCh
   refine ⟨hVk, hCh, fun y => ⟨fun heq => heq ▸ hCh, fun hyCh => ?_⟩⟩
@@ -7403,11 +7409,16 @@ private theorem realize_isActiveLaverStageF {κ γ e : ZFSet.{u}}
   change Realize M ZFFormula.isActiveLaverStageF (interleave ρ σ) ↔ _
   have hT := TransitiveModel.trans (M := M)
   have hVkM : vStageIn M κ ∈ M := vStageIn_mem hκM
-  have h0 : interleave ρ σ 0 = ρ 0 := by simp [interleave]
-  have h1 : interleave ρ σ 1 = ZFSet.omega.{u} := by simp [interleave, σ]
-  have h2 : interleave ρ σ 2 = ρ 1 := by simp [interleave]
-  have h3 : interleave ρ σ 3 = κ := by simp [interleave, σ]
-  have h5 : interleave ρ σ 5 = vStageIn M κ := by simp [interleave, σ]
+  have h0 : interleave ρ σ 0 = ρ 0 := by simp only [interleave, Nat.zero_mod, ↓reduceIte,
+      Nat.zero_div]
+  have h1 : interleave ρ σ 1 = ZFSet.omega.{u} := by simp only [interleave, Nat.mod_succ,
+      one_ne_zero, ↓reduceIte, Nat.reduceDiv, σ]
+  have h2 : interleave ρ σ 2 = ρ 1 := by simp only [interleave, Nat.mod_self, ↓reduceIte,
+      Order.lt_two_iff, zero_le, Nat.div_self]
+  have h3 : interleave ρ σ 3 = κ := by simp only [interleave, Nat.reduceMod, one_ne_zero,
+      ↓reduceIte, Nat.reduceDiv, σ]
+  have h5 : interleave ρ σ 5 = vStageIn M κ := by simp only [interleave, Nat.reduceMod,
+      one_ne_zero, ↓reduceIte, Nat.reduceDiv, σ]
   rw [ZFFormula.isActiveLaverStageF, IsActiveLaverStage, realize_and, realize_and, realize_and,
     realize_mem, realize_mem, realize_isCardinalF (h0.symm ▸ hρ 0), realize_ex]
   rw [h0, h1, h3]
@@ -7416,40 +7427,40 @@ private theorem realize_isActiveLaverStageF {κ γ e : ZFSet.{u}}
   · rintro ⟨Vα, hVαM, hVα, hrFunc, hEx⟩
     rw [realize_isVStageF (by simpa [h0] using hρ 0) (by simpa [h0] using hαCard.1) hVαM] at hVα
     simp only [envCons_zero, envCons_succ, h0] at hVα; subst hVα
-    rw [realize_isFunc hT (by simpa [h0] using hρ 0) (vStageIn_mem (hρ 0))
-      (by simpa [h2] using hρ 1)] at hrFunc
+    rw [realize_isFunc hT (by simpa only [envCons_succ, h0] using hρ 0) (vStageIn_mem (hρ 0))
+      (by simpa only [envCons_succ, h2] using hρ 1)] at hrFunc
     simp only [envCons_zero, envCons_succ, h0, h2] at hrFunc
-    rw [realize_bex_of_transitive hT (by simpa [h3] using hκM)] at hEx
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, h3] using hκM)] at hEx
     obtain ⟨lam, hlamκ, hlam⟩ := hEx
     simp only [envCons_succ, h3] at hlamκ
     have hlamM := hT hκM hlamκ
     rw [realize_and, realize_and, realize_isOrdinal hT hlamM,
-      realize_subset hT (by simpa [h0] using hρ 0),
-      realize_bex_of_transitive hT (by simpa [h5] using hVkM)] at hlam
+      realize_subset hT (by simpa only [envCons_succ, h0] using hρ 0),
+      realize_bex_of_transitive hT (by simpa only [envCons_succ, h5] using hVkM)] at hlam
     obtain ⟨hlamOrd, hαlam, x, hxVk, hCe⟩ := hlam
     simp only [envCons_zero, envCons_succ, h0, h5] at hαlam hxVk
     rw [realize_isLaverCounterexampleF (by simpa [h0] using hρ 0) (by simpa [h0] using hWα)
       (by simpa [h0] using hαCard.1) (by simpa [h2] using hρ 1) (by simpa [h0, h2] using hrFunc)
-      (by simpa using hlamM) (hT hVkM hxVk)] at hCe
+      (by simpa only [envCons_succ, envCons_zero] using hlamM) (hT hVkM hxVk)] at hCe
     simp only [envCons_zero, envCons_succ, h0, h2] at hCe
     exact ⟨hrFunc, lam, hlamκ, hlamOrd, hαlam, x, hxVk, hCe⟩
   · rintro ⟨hrFunc, lam, hlamκ, hlamOrd, hαlam, x, hxVk, hCe⟩
     have hlamM := hT hκM hlamκ
     refine ⟨vStageIn M (ρ 0), vStageIn_mem (hρ 0),
       (realize_isVStageF (by simpa [h0] using hρ 0) (by simpa [h0] using hαCard.1)
-        (vStageIn_mem (hρ 0))).mpr (by simp [h0]),
-      (realize_isFunc hT (by simpa [h0] using hρ 0) (vStageIn_mem (hρ 0))
+        (vStageIn_mem (hρ 0))).mpr (by simp only [envCons_zero, envCons_succ, h0]),
+      (realize_isFunc hT (by simpa only [envCons_succ, h0] using hρ 0) (vStageIn_mem (hρ 0))
         (by simpa [h2] using hρ 1)).mpr (by simpa [h0, h2] using hrFunc), ?_⟩
-    rw [realize_bex_of_transitive hT (by simpa [h3] using hκM)]
-    refine ⟨lam, by simpa [h3] using hlamκ, ?_⟩
+    rw [realize_bex_of_transitive hT (by simpa only [envCons_succ, h3] using hκM)]
+    refine ⟨lam, by simpa only [envCons_succ, h3] using hlamκ, ?_⟩
     rw [realize_and, realize_and, realize_isOrdinal hT hlamM,
-      realize_subset hT (by simpa [h0] using hρ 0),
-      realize_bex_of_transitive hT (by simpa [h5] using hVkM)]
+      realize_subset hT (by simpa only [envCons_succ, h0] using hρ 0),
+      realize_bex_of_transitive hT (by simpa only [envCons_succ, h5] using hVkM)]
     refine ⟨hlamOrd, by simpa [h0] using hαlam, x, by simpa [h5] using hxVk, ?_⟩
     rw [realize_isLaverCounterexampleF (by simpa [h0] using hρ 0) (by simpa [h0] using hWα)
       (by simpa [h0] using hαCard.1) (by simpa [h2] using hρ 1) (by simpa [h0, h2] using hrFunc)
-      (by simpa using hlamM) (hT hVkM hxVk)]
-    simpa [envCons_zero, envCons_succ, h0, h2] using hCe
+      (by simpa only [envCons_succ, envCons_zero] using hlamM) (hT hVkM hxVk)]
+    simpa only [envCons_succ, h0, h2, envCons_zero] using hCe
 
 private theorem definable3_laverStep {κ γ e : ZFSet.{u}}
     (hκM : κ ∈ M) (hWκ : ZFSet.omega.{u} ∈ κ) (hκOrd : ZFSet.IsOrdinal κ)
@@ -7470,13 +7481,20 @@ private theorem definable3_laverStep {κ γ e : ZFSet.{u}}
   rw [(laverStep_spec hκM hWκ hκOrd hγOrd heFunc heSurj).2.2 (ρ 2)]
   have hT := TransitiveModel.trans (M := M)
   have hVkM : vStageIn M κ ∈ M := vStageIn_mem hκM
-  have h0 : interleave ρ σ 0 = ρ 0 := by simp [interleave]
-  have h2 : interleave ρ σ 2 = ρ 1 := by simp [interleave]
-  have h3 : interleave ρ σ 3 = κ := by simp [interleave, σ]
-  have h4 : interleave ρ σ 4 = ρ 2 := by simp [interleave]
-  have h5 : interleave ρ σ 5 = vStageIn M κ := by simp [interleave, σ]
-  have h7 : interleave ρ σ 7 = γ := by simp [interleave, σ]
-  have h9 : interleave ρ σ 9 = e := by simp [interleave, σ]
+  have h0 : interleave ρ σ 0 = ρ 0 := by simp only [interleave, Nat.zero_mod, ↓reduceIte,
+      Nat.zero_div]
+  have h2 : interleave ρ σ 2 = ρ 1 := by simp only [interleave, Nat.mod_self, ↓reduceIte,
+      Order.lt_two_iff, zero_le, Nat.div_self]
+  have h3 : interleave ρ σ 3 = κ := by simp only [interleave, Nat.reduceMod, one_ne_zero,
+      ↓reduceIte, Nat.reduceDiv, σ]
+  have h4 : interleave ρ σ 4 = ρ 2 := by simp only [interleave, Nat.reduceMod, ↓reduceIte,
+      Nat.reduceDiv]
+  have h5 : interleave ρ σ 5 = vStageIn M κ := by simp only [interleave, Nat.reduceMod,
+      one_ne_zero, ↓reduceIte, Nat.reduceDiv, σ]
+  have h7 : interleave ρ σ 7 = γ := by simp only [interleave, Nat.reduceMod, one_ne_zero,
+      ↓reduceIte, Nat.reduceDiv, σ]
+  have h9 : interleave ρ σ 9 = e := by simp only [interleave, Nat.reduceMod, one_ne_zero,
+      ↓reduceIte, Nat.reduceDiv, σ]
   rw [ZFFormula.isLaverChoiceF, IsLaverChoice, realize_or, realize_and, realize_and,
     realize_not, realize_isActiveLaverStageF (γ := γ) (e := e) hκM ρ hρ,
     realize_isEmpty hT (h4.symm ▸ hρ 2), h4]
@@ -7488,22 +7506,22 @@ private theorem definable3_laverStep {κ γ e : ZFSet.{u}}
   have hlam₁M := hT hκM hlam₁κ
   rw [realize_and, realize_and, realize_and, realize_isOrdinal hT hlam₁M,
     realize_subset hT (by simpa [h0] using hρ 0), realize_ball_of_transitive hT hlam₁M,
-    realize_bex_of_transitive hT (by simpa [h7] using hγM)]
+    realize_bex_of_transitive hT (by simpa only [envCons_succ, h7] using hγM)]
   simp only [envCons_zero, envCons_succ, h0, h7]
   refine and_congr Iff.rfl (and_congr Iff.rfl (and_congr ?_ ?_))
   · refine forall_congr' fun lam' => imp_congr_right fun hlam' => ?_
     have hlam'M := hT hlam₁M hlam'
-    rw [realize_imp, realize_subset hT (by simpa [h0] using hρ 0), realize_not,
-      realize_bex_of_transitive hT (by simpa [h5] using hVkM)]
+    rw [realize_imp, realize_subset hT (by simpa only [envCons_succ, h0] using hρ 0), realize_not,
+      realize_bex_of_transitive hT (by simpa only [envCons_succ, h5] using hVkM)]
     simp only [envCons_zero, envCons_succ, h0, h5]
     refine imp_congr_right fun _ => not_congr (exists_congr fun x => and_congr_right fun hxVk => ?_)
     rw [realize_isLaverCounterexampleF (by simpa [h0] using hρ 0) (by simpa [h0] using hWα)
       (by simpa [h0] using hαCard.1) (by simpa [h2] using hρ 1) (by simpa [h0, h2] using hrFunc)
-      (by simpa using hlam'M) (hT hVkM hxVk)]
+      (by simpa only [envCons_succ, envCons_zero] using hlam'M) (hT hVkM hxVk)]
     simp only [envCons_zero, envCons_succ, h0, h2]
   · refine exists_congr fun ξ => and_congr_right fun hξγ => ?_
     have hξM := hT hγM hξγ
-    rw [realize_and, realize_and, realize_pairMemF (by simpa [h9] using heM),
+    rw [realize_and, realize_and, realize_pairMemF (by simpa only [envCons_succ, h9] using heM),
       realize_isLaverCounterexampleF (by simpa [h0] using hρ 0) (by simpa [h0] using hWα)
         (by simpa [h0] using hαCard.1) (by simpa [h2] using hρ 1) (by simpa [h0, h2] using hrFunc)
         (by simpa using hlam₁M) (by simpa [h4] using hρ 2),
@@ -7511,13 +7529,13 @@ private theorem definable3_laverStep {κ γ e : ZFSet.{u}}
     simp only [envCons_zero, envCons_succ, h0, h2, h4, h9]
     refine and_congr Iff.rfl
       (and_congr Iff.rfl (forall_congr' fun η => imp_congr_right fun hη => ?_))
-    rw [realize_ball_of_transitive hT (by simpa [h5] using hVkM)]
+    rw [realize_ball_of_transitive hT (by simpa only [envCons_succ, h5] using hVkM)]
     simp only [envCons_succ, h5]
     refine forall_congr' fun y' => imp_congr_right fun hy'Vk => ?_
-    rw [realize_imp, realize_pairMemF (by simpa [h9] using heM), realize_not,
+    rw [realize_imp, realize_pairMemF (by simpa only [envCons_succ, h9] using heM), realize_not,
       realize_isLaverCounterexampleF (by simpa [h0] using hρ 0) (by simpa [h0] using hWα)
         (by simpa [h0] using hαCard.1) (by simpa [h2] using hρ 1) (by simpa [h0, h2] using hrFunc)
-        (by simpa using hlam₁M) (hT hVkM hy'Vk)]
+        (by simpa only [envCons_succ, envCons_zero] using hlam₁M) (hT hVkM hy'Vk)]
     simp only [envCons_zero, envCons_succ, h0, h2, h9]
 
 /-- Construction of the Laver candidate `f = wfRecGraph (laverStep M κ γ e) κ ∈ M` and proof that

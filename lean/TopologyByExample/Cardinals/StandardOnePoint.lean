@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Spaces.CofiniteNat
-public import Mathlib.Topology.Compactification.OnePoint.Basic
 
 /-!
 # Character at the added point

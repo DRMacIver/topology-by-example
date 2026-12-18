@@ -5,15 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SpecializationPairs
-public import TopologyByExample.Theorems.UpperMetacompactness
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.Category
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Order.Int.LeastGreatest
-public import Mathlib.Data.Int.Interval
+public import TopologyByExample.Theorems.SpecializationPairs
 
 /-!
 # Gao's space of binary functions on integer initial segments

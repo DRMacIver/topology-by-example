@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Set.Card
 public import TopologyByExample.Slices.Horn
 

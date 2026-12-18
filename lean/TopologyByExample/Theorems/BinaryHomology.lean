@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.PathlessDegreeZero
-public import TopologyByExample.Theorems.Connectedness
-import Mathlib.RingTheory.Finiteness.Prod
+public import TopologyByExample.Theorems.TinyBundle041
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Singular homology of sums and retracts

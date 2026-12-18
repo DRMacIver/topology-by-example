@@ -1,8 +1,5 @@
 {
   "format": "topology-by-example.sparse-witnesses.v1",
-  "module_prefix": "TopologyByExample.Slices.NonHausdorffDomainTheory",
-  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
-  "stable_imports": false,
   "witnesses": [
     {
       "pattern": "00000000000000000000000",

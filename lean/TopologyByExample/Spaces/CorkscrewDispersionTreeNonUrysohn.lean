@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NonUrysohn
-public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
 
 /-!

@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Sequences
-public import TopologyByExample.Spaces.RationalSequence
+public import TopologyByExample.Spaces.SparseTwin051
 
 /-!
 # The one-point compactification of the rational sequence topology

@@ -18,7 +18,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.SeparableCompression
+public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!
@@ -609,73 +609,6 @@ theorem completelyMetrizable_of_countable_cechComplete [Countable X] [h : CechCo
         rw [hcomp]
         exact continuous_subtypeVal }
   exact (Homeomorph.isCompletelyMetrizableSpace_iff he_hom).mpr inferInstance
-
-/-! ### Indiscrete spaces of cardinality at least continuum -/
-
-/-- Every indiscrete space of cardinality at least `𝔠` is arc connected (under the injective
-continuous path definition). -/
-theorem arcConnected_of_indiscrete_not_card_lt_continuum [IndiscreteTopology X]
-    (h : ¬(Cardinal.mk X < Cardinal.continuum)) : ArcConnectedSpace X := by
-  classical
-  have hge : Cardinal.continuum ≤ Cardinal.mk X := le_of_not_gt h
-  refine ⟨fun x y hxy ↦ ?_⟩
-  have hI : Cardinal.mk (ULift.{u} unitInterval) = Cardinal.continuum := by
-    rw [Cardinal.mk_uLift, Cardinal.mk_unitInterval, Cardinal.lift_continuum]
-  have : Infinite X := by
-    rw [← Cardinal.aleph0_le_mk_iff]
-    exact Cardinal.aleph0_le_continuum.trans hge
-  have hcard_compl : Cardinal.mk ({z : X | z ≠ x ∧ z ≠ y} : Set X) = Cardinal.mk X := by
-    have hfin : ({x, y} : Set X).Finite := (finite_singleton x).union (finite_singleton y)
-    have hlt_xy : Cardinal.mk ({x, y} : Set X) < Cardinal.mk X :=
-      (Cardinal.lt_aleph0_iff_finite.mpr hfin.to_subtype).trans_le
-        (Cardinal.aleph0_le_mk_iff.mpr inferInstance)
-    have hdiff : ({z : X | z ≠ x ∧ z ≠ y} : Set X) = ({x, y} : Set X)ᶜ := by
-      ext z; simp [not_or]
-    rw [hdiff]
-    exact Cardinal.mk_compl_of_infinite _ hlt_xy
-  have hle : Cardinal.mk (ULift.{u} unitInterval) ≤
-      Cardinal.mk ({z : X | z ≠ x ∧ z ≠ y} : Set X) := by
-    rw [hI, hcard_compl]; exact hge
-  obtain ⟨g0⟩ :=
-    (Cardinal.le_def (ULift.{u} unitInterval) ({z : X | z ≠ x ∧ z ≠ y} : Set X)).mp hle
-  let g : unitInterval → {z : X | z ≠ x ∧ z ≠ y} := fun t ↦ g0 ⟨t⟩
-  have hg : Function.Injective g := fun _ _ hst ↦ congrArg ULift.down (g0.injective hst)
-  let f : unitInterval → X := fun t ↦
-    if t = 0 then x else if t = 1 then y else (g t).val
-  have hf_cont : Continuous f := continuous_of_indiscreteTopology
-  have hf_inj : Function.Injective f := by
-    intro s t hst
-    by_cases hs0 : s = 0 <;> by_cases ht0 : t = 0
-    · exact hs0.trans ht0.symm
-    · by_cases ht1 : t = 1
-      · simp only [f, hs0, ht1, one_ne_zero, ↓reduceIte] at hst; exact (hxy hst).elim
-      · simp only [f, hs0, ht0, ht1, ↓reduceIte] at hst; exact ((g t).property.1 hst.symm).elim
-    · by_cases hs1 : s = 1
-      · simp only [f, hs1, ht0, one_ne_zero, ↓reduceIte] at hst; exact (hxy hst.symm).elim
-      · simp only [f, hs0, hs1, ht0, ↓reduceIte] at hst; exact ((g s).property.1 hst).elim
-    · by_cases hs1 : s = 1 <;> by_cases ht1 : t = 1
-      · exact hs1.trans ht1.symm
-      · simp only [f, hs1, ht0, ht1, one_ne_zero, ↓reduceIte] at hst
-        exact ((g t).property.2 hst.symm).elim
-      · simp only [f, hs0, hs1, ht1, one_ne_zero, ↓reduceIte] at hst
-        exact ((g s).property.2 hst).elim
-      · simp only [f, hs0, hs1, ht0, ht1, ↓reduceIte] at hst
-        exact hg (Subtype.ext hst)
-  exact ⟨⟨⟨f, hf_cont⟩, by simp [f], by simp [f]⟩, hf_inj⟩
-
-/-- Every indiscrete space of cardinality at least `𝔠` is locally arc connected. -/
-theorem locallyArcConnected_of_indiscrete_not_card_lt_continuum [IndiscreteTopology X]
-    (h : ¬(Cardinal.mk X < Cardinal.continuum)) : LocallyArcConnectedSpace X := by
-  have : ArcConnectedSpace X := arcConnected_of_indiscrete_not_card_lt_continuum h
-  refine ⟨fun x U hU hx ↦ ?_⟩
-  have hUeq : U = univ := by
-    rw [IndiscreteTopology.eq_top (α := X)] at hU
-    rcases (isOpen_top_iff (U := U)).mp hU with rfl | rfl
-    · exact hx.elim
-    · rfl
-  subst hUeq
-  refine ⟨univ, isOpen_univ, mem_univ x, Subset.rfl, ?_⟩
-  exact arcConnectedSpace_of_homeomorph (Homeomorph.Set.univ X).symm inferInstance
 
 /-! ### Continuum cardinality lower bounds -/
 

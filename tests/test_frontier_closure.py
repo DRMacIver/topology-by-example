@@ -87,3 +87,41 @@ def test_c_engine_export_compile_and_verify(tmp_path: Path) -> None:
     n_verified = fc.verify_engine(engine_path, data_path, meta)
     assert n_verified == len(meta["samples"])
     assert n_verified > 0
+
+
+def test_admit_preserves_edited_shards(tmp_path, monkeypatch):
+    content = load_content(Path(__file__).parent / "fixtures" / "content")
+    shards = tmp_path / "FrontierMined"
+    shards.mkdir()
+    original = shards / "Curated100Shard01.lean"
+    original.write_bytes(b"-- Edited by hand\n")
+    root = tmp_path / "OpenProblems.lean"
+    root.write_text("public import TopologyByExample.OpenProblems.FrontierMined.Admissions\n")
+    catalogue = tmp_path / "catalogue.json"
+    catalogue.write_text(json.dumps({"problems": [{
+        "id": "TBE-OP-0001", "rank": 1, "tier": "C", "logical_type": "Type A (ZFC)",
+        "provenance": "frontier-mined", "lean_module": "Example", "domain": "frontier-mined", "wave": "Core",
+    }]}))
+    monkeypatch.setattr(fc, "SHARD_DIR", shards)
+    monkeypatch.setattr(fc, "DEFAULT_FRONTIER_LEAN", shards / "Admissions.lean")
+    monkeypatch.setattr(fc, "OPEN_PROBLEMS_ROOT", root)
+    monkeypatch.setattr(fc, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(fc, "LEAN_DIR", tmp_path)
+    monkeypatch.setattr(fc, "DEFAULT_CATALOGUE_PATH", catalogue)
+    # The toy catalogue has no subsingleton property.
+    monkeypatch.setattr(fc, "normalize_nontrivial", lambda lits, sat: (lits, []))
+    candidates = tmp_path / "candidates.json"
+    candidates.write_text(json.dumps({"candidates": [{
+        "cid": 1, "rep_names": ["alpha"], "scc_size": 1, "exist_impact": 1, "refute_impact": 1,
+        "domain": "frontier-mined", "logical_type": "Type A (ZFC)", "importance_score": 57,
+        "tier": "C", "difficulty": "unknown", "difficulty_reason": "",
+    }]}))
+    assert fc.run_admit(candidates, content=content)["admitted"] == 1
+    assert original.read_bytes() == b"-- Edited by hand\n"
+    new = shards / "Curated100Shard02.lean"
+    assert "ToyAlpha X" in new.read_text()
+    assert "FrontierMined.Curated100Shard02" in root.read_text()
+    entry = json.loads(catalogue.read_text())["problems"][-1]
+    assert entry["lean_file"] == new.relative_to(tmp_path).as_posix()
+    assert new.read_text().splitlines()[entry["lean_line"] - 1].startswith("def Curated100Frontier0002 ")
+    assert fc.run_admit(candidates, content=content)["admitted"] == 0

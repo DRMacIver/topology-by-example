@@ -1,0 +1,16 @@
+---
+name: "Countable single-point indiscrete blow-up of a nonempty space is not T₀"
+kind: transfer
+operator: single-point-countable-blowup
+clauses:
+  - [arg1.empty-space-property, ~result.t0]
+status: lean
+lean: TopologyByExample.SinglePointBlowUpBy.not_t0Space_clause
+---
+## Statement
+
+If $X$ is nonempty, then $\operatorname{BlowUp}_1^{\aleph_0}(X)$ is not [T₀](../properties/t0.md).
+
+## Proof
+
+Two distinct points in the same indiscrete fibre of $\operatorname{BlowUp}_1^{\aleph_0}(X)$ are topologically indistinguishable. $\blacksquare$

@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Theorems.OpenNatExtension

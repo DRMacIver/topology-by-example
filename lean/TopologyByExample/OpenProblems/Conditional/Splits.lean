@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.Diamond
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
 public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom

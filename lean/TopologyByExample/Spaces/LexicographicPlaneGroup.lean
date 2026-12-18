@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.LeftRightNhds
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

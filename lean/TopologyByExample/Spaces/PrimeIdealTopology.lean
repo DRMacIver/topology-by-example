@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Nat.Prime.Int
-public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # The prime ideal topology

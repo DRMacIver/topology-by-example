@@ -5,10 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fintype.Pigeonhole
+public import TopologyByExample.Theorems.SparseTwin064
 
 /-!
 # Big closed sets in the walk topology

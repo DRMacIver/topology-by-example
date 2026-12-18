@@ -22,9 +22,20 @@ def row_catalogue(content):
     catalogue = ROOT / "notes/open-problems-survey/catalogue.json"
     directory = ROOT / "data/open-problems/solutions"
     rows, _, _ = catalogue_targets(content, json.loads(catalogue.read_text())["problems"])
-    records = {pid: safe_load_yaml(path.read_text())["resolution"] for pid in rows
+    records = {pid: _resolution(safe_load_yaml(path.read_text())) for pid in rows
                if (path := directory / f"{pid}.yaml").exists()}
     return rows, records
+
+
+def _resolution(record):
+    """The resolution of a solution record, with or without a list of `awards`."""
+    if "resolution" in record:
+        return record["resolution"]
+    kinds = [a.get("resolution") for a in record.get("awards", [])]
+    for kind in ("proved", "disproved"):
+        if kind in kinds:
+            return kind
+    return kinds[-1] if kinds else None
 
 
 def recorded_profiles(content, rows, records):

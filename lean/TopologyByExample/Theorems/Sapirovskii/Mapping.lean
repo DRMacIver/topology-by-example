@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Sapirovskii.Splitting
 public import TopologyByExample.Theorems.Sapirovskii.Dyadic
+public import TopologyByExample.Theorems.Sapirovskii.Splitting
 
 /-!
 # Šapirovskiĭ's mapping theorem

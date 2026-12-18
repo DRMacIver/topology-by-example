@@ -180,6 +180,10 @@ def test_lean_prop_synthesizers(toy_content):
     assert "∃ (X : Type) (_ : TopologicalSpace X)," in ex
     assert "¬(" in ex
 
+    assert "Nontrivial X" in synthesize_existence_prop(toy_content, [], ["nontrivial"])
+    with pytest.raises(ValueError, match="Unknown condition"):
+        synthesize_existence_prop(toy_content, [], ["unknown"])
+
     im = synthesize_implication_prop(toy_content, [("alpha", True)], ("gamma", True), ["nonempty"])
     assert "∀ (X : Type) [TopologicalSpace X]," in im
     assert "Nonempty X" in im
@@ -370,6 +374,10 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
     assert loaded.by_id["TBE-OP-0011"].importance_score == 78
     assert loaded.by_id["TBE-OP-0011"].points == 30
 
+    # A later admission must preserve edits to an earlier statement.
+    edited = updated_lean.replace("TopologicalSpace X), True", "TopologicalSpace X), (True)")
+    assert edited != updated_lean
+    lean_path.write_text(edited, encoding="utf-8")
     # Re-admitting the same lean_name is rejected
     with pytest.raises(ValueError, match="already exists"):
         admit_triaged_batch(
@@ -416,6 +424,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
         lean_dir=tmp_path,
     )
     assert fu_res["admitted_count"] == 1
+    assert edited.split(f"end {FRONTIER_NAMESPACE}")[0] in lean_path.read_text()
     loaded_fu = load_open_problems_catalogue(cat_path, sol_dir)
     fu_id = fu_res["admitted"][0]["id"]
     assert loaded_fu.by_id[fu_id].follow_up_to == "TBE-OP-0010"

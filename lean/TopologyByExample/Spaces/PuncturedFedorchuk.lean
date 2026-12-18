@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Removing a point of Fedorchuk's compactum

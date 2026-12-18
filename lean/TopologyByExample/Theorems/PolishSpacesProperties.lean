@@ -428,4 +428,52 @@ theorem weaklyInfiniteDimensionalSpace_iff (e : X ≃ₜ Y) :
 
 end Homeomorph
 
+
+namespace PolishSpaces
+
+section BasicImplications
+
+variable {X : Type u} [TopologicalSpace X]
+
+/-- Every bihomogeneous space is homogeneous. -/
+theorem bihomogeneous_homogeneous [BihomogeneousSpace X] : HomogeneousSpace X :=
+  ⟨fun x y ↦ let ⟨h, hxy, _⟩ := BihomogeneousSpace.out x y; ⟨h, hxy⟩⟩
+
+/-- Every homogeneous space with an isolated point is discrete. -/
+theorem homogeneous_hasIsolatedPoint_discrete [HomogeneousSpace X] [HasIsolatedPoint X] :
+    DiscreteTopology X := by
+  obtain ⟨x₀, hx₀⟩ := HasIsolatedPoint.exists_isOpen_singleton (X := X)
+  rw [discreteTopology_iff_isOpen_singleton]
+  intro y
+  obtain ⟨h, hh⟩ := HomogeneousSpace.out x₀ y
+  have himg : h '' {x₀} = {y} := by simp [hh]
+  rw [← himg]
+  exact h.isOpenMap _ hx₀
+
+/-- Every homogeneous rigid space has at most one point. -/
+theorem homogeneous_rigid_subsingleton [HomogeneousSpace X] [RigidSpace X] : Subsingleton X := by
+  refine ⟨fun x y ↦ ?_⟩
+  obtain ⟨h, hh⟩ := HomogeneousSpace.out x y
+  rw [RigidSpace.out h] at hh
+  exact hh
+
+/-- Every nonempty subsingleton space admits a topological group structure. -/
+theorem nonempty_subsingleton_admitsTopologicalGroupStructure [Nonempty X] [Subsingleton X] :
+    AdmitsTopologicalGroupStructure X := by
+  obtain ⟨x₀⟩ := ‹Nonempty X›
+  let g : Group X :=
+    { mul := fun _ _ ↦ x₀
+      one := x₀
+      inv := fun _ ↦ x₀
+      mul_assoc := fun _ _ _ ↦ Subsingleton.elim _ _
+      one_mul := fun _ ↦ Subsingleton.elim _ _
+      mul_one := fun _ ↦ Subsingleton.elim _ _
+      inv_mul_cancel := fun _ ↦ Subsingleton.elim _ _ }
+  exact ⟨g, { continuous_mul := continuous_of_discreteTopology
+              continuous_inv := continuous_of_discreteTopology }⟩
+
+end BasicImplications
+
+end PolishSpaces
+
 end TopologyByExample

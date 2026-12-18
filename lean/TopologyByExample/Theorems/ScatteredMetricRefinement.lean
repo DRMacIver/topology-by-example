@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.MetricSpace.Basic
 public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # Scattered refinements over a metric target
@@ -117,7 +115,10 @@ theorem cardinal_point : Cardinal.mk Point = ℵ₁ := by
       (Cardinal.aleph0_pos.trans Cardinal.aleph0_lt_aleph_one).ne'
     calc Cardinal.mk Point
         ≤ Cardinal.mk OmegaOne * (Cardinal.mk OmegaOne * Cardinal.mk ℕ) := by
-          simpa [Cardinal.mk_prod, Cardinal.lift_id] using h1
+          simpa only [Cardinal.mk_toType, CharP.cast_eq_zero, zero_add, Ordinal.card_omega,
+              Cardinal.mk_eq_aleph0, Cardinal.aleph0_le_aleph, Cardinal.mul_aleph0_eq,
+              Cardinal.aleph_mul_aleph, max_self, Cardinal.mk_prod, Cardinal.lift_eq_id,
+              id_eq] using h1
       _ = ℵ₁ * (ℵ₁ * ℵ₀) := by rw [hmk, Cardinal.mk_nat]
       _ = ℵ₁ := by
           rw [Cardinal.mul_eq_left (Cardinal.aleph0_le_aleph 1)
@@ -138,7 +139,7 @@ def restrictBelow (α : OmegaOne) (N : Point → ℕ → Set Point) (q : Point) 
 
 theorem restrictBelow_of_lt {α : OmegaOne} {N : Point → ℕ → Set Point} {q : Point}
     (hq : q.level < α) (k : ℕ) : restrictBelow α N q k = N q k := by
-  simp [restrictBelow, hq]
+  simp only [restrictBelow, hq, ↓reduceIte]
 
 theorem restrictBelow_congr {α : OmegaOne} {N₁ N₂ : Point → ℕ → Set Point}
     (heq : ∀ q, q.level < α → ∀ k, N₁ q k = N₂ q k) :
@@ -194,7 +195,7 @@ theorem mem_exhaust_of_lt {N : Point → ℕ → Set Point} {α : OmegaOne}
     ∃ r : ℕ, N p 0 ⊆ exhaust N α hα (r + 1) := by
   obtain ⟨r, hr⟩ := enumBelow_surjective α hα ⟨p, hp⟩
   refine ⟨r, fun q hq ↦ mem_biUnion (Finset.mem_range.2 (Nat.lt_succ_self r)) ?_⟩
-  simpa [hr] using hq
+  simpa only [mem_ofPred_eq, hr] using hq
 
 
 end TopologyByExample.Conj3ScatteredNormalZD
@@ -491,7 +492,7 @@ theorem N_eq_stageNhd (D : StageData E) (p : Point) (k : ℕ) :
   unfold stageNhd
   have hres : restrictBelow p.level (fun q m ↦ if q.level < p.level then N D q m else {q}) =
       restrictBelow p.level (N D) :=
-    restrictBelow_congr fun q hq m ↦ by simp [hq]
+    restrictBelow_congr fun q hq m ↦ by simp only [hq, ↓reduceIte]
   rw [hres]
 
 theorem stagePiece_disjoint {D : StageData E} {N_lt : Point → ℕ → Set Point} {α : OmegaOne}
@@ -507,9 +508,9 @@ theorem stagePiece_disjoint {D : StageData E} {N_lt : Point → ℕ → Set Poin
   let s₂ := Nat.pair i₂ j₂
   unfold stagePiece stageChoice
   rcases h1 : (stageRec D N_lt α hα hv (s₁ + 1)).2 with _ | ⟨a₁, ka₁⟩
-  · simp
+  · simp only [empty_disjoint]
   · rcases h2 : (stageRec D N_lt α hα hv (s₂ + 1)).2 with _ | ⟨a₂, ka₂⟩
-    · simp
+    · simp only [disjoint_empty]
     · have hs1 := (stageStepData_spec D N_lt α hα hv s₁).1 a₁ ka₁ h1
       have hs2 := (stageStepData_spec D N_lt α hα hv s₂).1 a₂ ka₂ h2
       have hle : (stageRec D N_lt α hα hv (s₁ + 1)).1 ≤ (stageRec D N_lt α hα hv s₂).1 :=
@@ -532,7 +533,7 @@ private theorem validLe_step_closed_like (D : StageData E) (α : OmegaOne)
     unfold stageNhd
     simp only [dite_true]
     split_ifs with hα
-    · simp
+    · simp only [ge_iff_le, mem_ofPred_eq, singleton_union]
     · rfl
   have hpiece_eq : ∀ (hα : α ≠ ⊥) i j,
       stagePiece D (restrictBelow α (N D)) α hα hvR i j =
@@ -686,7 +687,7 @@ theorem validLe_all (D : StageData E) (α : OmegaOne) : ValidLe D (N D) α := by
     unfold stageNhd
     simp only [dite_true]
     split_ifs with hα
-    · simp
+    · simp only [ge_iff_le, mem_ofPred_eq, singleton_union]
     · rfl
   have hpiece_eq : ∀ (hα : α ≠ ⊥) i j,
       stagePiece D (restrictBelow α (N D)) α hα hvR i j =
@@ -763,7 +764,7 @@ theorem validLe_all (D : StageData E) (α : OmegaOne) : ValidLe D (N D) α := by
             have hz : (layerEquiv α (Nat.unpair
                 (Nat.pair ((layerEquiv α).symm ⟨p, heq⟩) j)).1).val = p := by
               rw [hunp]
-              simp
+              simp only [mem_ofPred_eq, Equiv.apply_symm_apply]
             have hlt1 : dist (D.proj q) (D.proj p) < 1 / (j + 1 : ℝ) := by
               have h := hspec.2.2.2.2 q (by rw [restrictBelow_of_lt hspec.2.1 ka]; exact hqj)
               rwa [hz, hunp] at h
@@ -783,7 +784,8 @@ theorem validLe_all (D : StageData E) (α : OmegaOne) : ValidLe D (N D) α := by
         · rw [mem_singleton_iff.1 hqp]
           refine ⟨k, ?_⟩
           rw [hN_layer p heq k]
-          simp [hα]
+          simp only [ne_eq, hα, not_false_eq_true, ↓reduceDIte, ge_iff_le, mem_ofPred_eq,
+              singleton_union, Std.le_refl]
         · obtain ⟨j, hj, hqj⟩ := mem_iUnion₂.1 hq
           rw [hpiece_eq] at hqj
           rcases hc : stageChoice D (restrictBelow α (N D)) α hα hvR
@@ -799,7 +801,7 @@ theorem validLe_all (D : StageData E) (α : OmegaOne) : ValidLe D (N D) α := by
       · rw [mem_singleton_iff.1 hq]
         refine ⟨k, ?_⟩
         rw [hN_layer p heq k]
-        simp [hα]
+        simp only [hα, ↓reduceDIte, Std.le_refl]
 
 /-! ### Global topology and local properties -/
 
@@ -1036,7 +1038,7 @@ theorem hits_closureBelow (D : StageData E) {α γ : OmegaOne} (hα : α ≠ ⊥
   have hunp_s : Nat.unpair s = (i, j) := Nat.unpair_pair i j
   have hunp_j : Nat.unpair j = (qIdx, k) := Nat.unpair_pair qIdx k
   have hz : (layerEquiv α (Nat.unpair s).1).val = p := by
-    rw [hunp_s]; simp [i]
+    rw [hunp_s]; simp only [mem_ofPred_eq, Equiv.apply_symm_apply, i]
   have hγeq : (enumLe α (Nat.unpair (Nat.unpair s).2).1).val = γ := by
     rw [hunp_s, hunp_j, hqIdx]
   have hnc' : NonCompactNear D (restrictBelow α (N D)) α

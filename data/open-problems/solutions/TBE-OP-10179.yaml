@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10179
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10179.curated100Frontier10179
+notes: >-
+  In Bing's Example H keep the distinguished points and the nondistinguished points with countably
+  many odd coordinates. The subspace is perfectly normal; a coordinate outside the countable union
+  of the odd supports of a sequence gives a clopen neighbourhood the sequence never enters, so the
+  subspace is sequentially discrete; and Bing's argument against metacompactness goes through. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

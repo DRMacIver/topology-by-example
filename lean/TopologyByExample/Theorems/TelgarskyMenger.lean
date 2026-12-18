@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.GDelta.Basic
-public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.StrategicSelectionGames
+public import TopologyByExample.Theorems.SparseTwin081
 
 /-!
 # Regular strategically Menger spaces in which closed sets are `Gδ` are σ-compact

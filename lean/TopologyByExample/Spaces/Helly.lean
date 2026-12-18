@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ContinuumCube
-public import Mathlib.Topology.Order.Monotone
-public import Mathlib.Topology.Order.IsLUB
-public import Mathlib.Analysis.LocallyConvex.Basic
 
 /-!
 # Helly space
@@ -179,13 +176,13 @@ private theorem convex_range : Convex ℝ (range realMap) := by
   exact ⟨⟨h, hm⟩, rfl⟩
 
 /-- Straight segments are arcs in the Helly space. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space :=
-  (Homeomorph.arcConnectedSpace_iff embedding_realMap.toHomeomorph).mpr
-    (arcConnectedSpace_of_convex convex_range)
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff embedding_realMap.toHomeomorph).mpr
+    (injectivelyPathConnectedSpace_of_convex convex_range)
 
 /-- Restricting an open convex neighbourhood in the pointwise function space gives
-an open arc-connected neighbourhood in the Helly space. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+an open injectively path connected neighbourhood in the Helly space. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun f U hU hf ↦ ?_⟩
   obtain ⟨O, hO, rfl⟩ := embedding_realMap.isOpen_iff.mp hU
   obtain ⟨V, ⟨hV, hc⟩, hsub⟩ := (LocallyConvexSpace.convex_basis (𝕜 := ℝ) (realMap f)).mem_iff.mp
@@ -193,8 +190,8 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
   let W := realMap ⁻¹' interior V
   refine ⟨W, isOpen_interior.preimage embedding_realMap.continuous,
     mem_interior_iff_mem_nhds.mpr hV, preimage_mono (interior_subset.trans hsub), ?_⟩
-  apply (Homeomorph.arcConnectedSpace_iff (embedding_realMap.homeomorphImage W)).mpr
-  apply arcConnectedSpace_of_convex
+  apply (Homeomorph.injectivelyPathConnectedSpace_iff (embedding_realMap.homeomorphImage W)).mpr
+  apply injectivelyPathConnectedSpace_of_convex
   rw [show realMap '' W = interior V ∩ range realMap from image_preimage_eq_inter_range]
   exact hc.interior.inter convex_range
 

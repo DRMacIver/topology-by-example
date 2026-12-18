@@ -5,12 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.BernsteinRecursion
-public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Submetrizable
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.MetricSpace.Perfect
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.SparseTwin022
+public import TopologyByExample.Theorems.SparseTwin044
+public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # A locally compact submetrizable space failing countable metacompactness

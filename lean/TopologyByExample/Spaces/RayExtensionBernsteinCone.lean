@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.UniformConeCompact
-public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!
@@ -59,10 +58,11 @@ theorem completelyNormalSpace : CompletelyNormalSpace RayExtensionBernsteinCone 
   let _ : TopologicalSpace.MetrizableSpace (UniformCone BernsteinPlane.carrier) := metrizable_cone
   exact inferInstance
 
-/-- `RayExtensionBernsteinCone` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace RayExtensionBernsteinCone := by
-  let _ : ArcConnectedSpace (UniformCone BernsteinPlane.carrier) :=
-    UniformCone.arcConnectedSpace_any
+/-- `RayExtensionBernsteinCone` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RayExtensionBernsteinCone
+    := by
+  let _ : InjectivelyPathConnectedSpace (UniformCone BernsteinPlane.carrier) :=
+    UniformCone.injectivelyPathConnectedSpace_any
   exact inferInstance
 
 /-- `RayExtensionBernsteinCone` is locally connected. -/

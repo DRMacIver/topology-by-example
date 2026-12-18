@@ -6,13 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.ListWedge
-public import TopologyByExample.Theorems.ParacompactRealcompactness
-public import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.BouquetClassical
 import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CuratedPruningPass2
-import TopologyByExample.Theorems.SizeTwoGapResolutions
-import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.ParacompactRealcompactness
+import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # The realcompact Knaster–Kuratowski bouquet over βℕ

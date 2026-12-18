@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # A real line with an initial-interval topology on its positive half
@@ -81,16 +79,18 @@ instance : HasClosedPoint MixedRay := by
     linarith
 
 /-- Every real interval keeps its straight arcs in the coarser topology. -/
-private theorem arc_image {s : Set ℝ} (hs : Convex ℝ s) : ArcConnectedSpace (ofReal '' s) :=
-  arcConnectedSpace_image_of_continuousOn continuous_ofReal.continuousOn ofReal.injective.injOn
-    (arcConnectedSpace_of_convex hs)
+private theorem arc_image {s : Set ℝ} (hs : Convex ℝ s) : InjectivelyPathConnectedSpace
+    (ofReal '' s) :=
+  injectivelyPathConnectedSpace_image_of_continuousOn continuous_ofReal.continuousOn
+      ofReal.injective.injOn
+    (injectivelyPathConnectedSpace_of_convex hs)
 
-instance : ArcConnectedSpace MixedRay := by
-  have : ArcConnectedSpace ℝ := arcConnectedSpace_of_real_vector_space
-  exact arcConnectedSpace_of_continuous_bijective continuous_ofReal
+instance : InjectivelyPathConnectedSpace MixedRay := by
+  have : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
+  exact injectivelyPathConnectedSpace_of_continuous_bijective continuous_ofReal
     ofReal.injective ofReal.surjective
 
-instance : LocallyArcConnectedSpace MixedRay := by
+instance : LocallyInjectivelyPathConnectedSpace MixedRay := by
   constructor
   intro p U hU hp
   let s := ofReal ⁻¹' U

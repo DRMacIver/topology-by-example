@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.Connectedness
 
 /-!
 # A P-space with the fixed-point property that is not path connected

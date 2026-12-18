@@ -4,19 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-public import TopologyByExample.Spaces.SolomonScattered
-public import TopologyByExample.Spaces.CocountableReals
-public import TopologyByExample.Spaces.SimpleProducts
+
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 public import TopologyByExample.Spaces.MichaelLine
-public import TopologyByExample.Spaces.BaireMetricC
-public import TopologyByExample.Theorems.ParticularPointTopologies
-public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
+public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.SolomonScattered
+import all TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Spaces.SparseTwin022
 public import TopologyByExample.Theorems.EngelkingIntegration
-import all TopologyByExample.Spaces.SolomonFamilies
-import Mathlib.Topology.MetricSpace.Perfect
-import Mathlib.Topology.Instances.Irrational
+public import TopologyByExample.Theorems.ParticularPointTopologies
 
 /-!
 # Subspaces and cardinal estimates

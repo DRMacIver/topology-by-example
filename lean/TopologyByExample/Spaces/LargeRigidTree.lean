@@ -5,14 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Cardinality
 public import Mathlib.Order.Filter.Cocardinal
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import Mathlib.Order.Filter.Ultrafilter.Cardinality
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.Category
 
 /-!
 # A rigid zero-dimensional tree of each uncountable cardinality

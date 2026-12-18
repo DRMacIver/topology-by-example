@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SuslinCarrier
-public import TopologyByExample.Theorems.OrderIntervals
-public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.LindelofCharacterBound
-public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TinyBundle009
+public import TopologyByExample.Theorems.TinyBundle035
+import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # Topological and cardinal properties of the selected Suslin line

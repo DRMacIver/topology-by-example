@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardLong
-public import TopologyByExample.Spaces.DeletedOrdinalProperties
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.AlexandroffPlank
+public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.TinyBundle007
 import TopologyByExample.Crosswalk.AssertDecl
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cardinal functions on ordinal products

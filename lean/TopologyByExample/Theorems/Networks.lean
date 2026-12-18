@@ -6,9 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.Inequalities
-public import TopologyByExample.Theorems.PropertyCombinations
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SparseTwin053
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Networks and k-networks

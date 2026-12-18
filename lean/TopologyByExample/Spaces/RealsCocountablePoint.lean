@@ -6,15 +6,10 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Mathlib.Topology.Instances.Nat
-import Mathlib.Topology.Instances.Real.Lemmas
-import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.OnePointCompactification
+import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.OrderIntervals
-import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.TinyBundle012
 
 /-!
 # The real line with a cocountable point

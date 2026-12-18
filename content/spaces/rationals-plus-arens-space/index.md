@@ -6,7 +6,7 @@ construction:
   args: [rationals, arens-space]
 lean:
   type: ℚ ⊕ TopologyByExample.ArensSpace
-  module: TopologyByExample.Spaces.ArensSpace
+  module: TopologyByExample.Spaces.SparseTwin006
 forms:
   subject: the disjoint union of the rational numbers and the Arens space
 ---

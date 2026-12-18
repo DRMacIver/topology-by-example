@@ -224,7 +224,7 @@ def _unformalised(full: Content, ref: Refuted) -> list[tuple[str, str]]:
     if ref.certificate is not None:
         s = full.slices[ref.certificate]
         from ..sparse_studies import proof_problems
-        return [] if s.lean is not None and not proof_problems(full, s) else [("slice", s.id)]
+        return [] if (s.lean or s.sparse.manifest.get("external_sat")) and not proof_problems(full, s) else [("slice", s.id)]
     return [("theorem", t) for t in ref.theorems if full.theorems[t].status != "lean"]
 
 
@@ -241,7 +241,7 @@ def classify_row(full: Content, pub: Content, listed: set[str], props, row: str,
             witness = study.sparse.witnesses.get(word(row)) if study.sparse else None
             if (witness and not res.requires and tuple(props) == tuple(study.properties)
                     and solution_id(witness["recipe"]) == res.expression.problem_id
-                    and study.lean is not None and not proof_problems(full, study)):
+                    and (study.lean or study.sparse.manifest.get("external_sat")) and not proof_problems(full, study)):
                 check_witness(pub, study, witness)
                 return RowClass("witness")
             return RowClass("expected", "witness", [("slice", study.id)])

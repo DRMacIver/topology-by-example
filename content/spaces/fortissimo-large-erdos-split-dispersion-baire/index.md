@@ -1,0 +1,21 @@
+---
+name: 'Norm-shell dispersion extension of the $2^{2^{\mathfrak{c}}}$-Fortissimo space by the sequence-split complete Erdős space'
+construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
+lean:
+  type: TopologyByExample.SeqDispersionFamily.FortissimoLargeBaire
+  module: TopologyByExample.Spaces.SeqDispersionFamily
+forms:
+  subject: 'the norm-shell dispersion extension of the $2^{2^{\mathfrak{c}}}$-Fortissimo space by the sequence-split complete Erdős space'
+---
+## Definition
+
+Let $K$ be the one-point Lindelöfisation $K$ of a discrete set of size $2^{2^{\mathfrak{c}}}$, let $B$ be the sequence-split modification of [complete Erdős space](../complete-erdos-space/index.md) with its continuous norm function $\nu : B \to [0, \infty)$ pulled back from complete Erdős space, and form the product $P = K \times B$ with $\tilde{\nu}(k, b) = \nu(b)$.
+
+Adjoin a single point $\infty$ to $P$, setting $Y = P \cup \{\infty\}$. Declare $U \subseteq Y$ to be open if $U \cap P$ is open in $P$ and, whenever $\infty \in U$, there exists a closed set $F \subseteq \mathbb{R}$ of finite Lebesgue measure such that $P \setminus U \subseteq \tilde{\nu}^{-1}(F)$.
+
+## Description
+
+The space $Y$ is [Hausdorff](t2.md), [regular](regular.md), [Lindelöf](lindelof.md), fails the [countable chain condition](countable-chain-condition.md), [sequentially discrete](sequentially-discrete.md), has a [dispersion point](has-dispersion-point.md), [not locally connected](locally-connected.md), [of second category](second-category.md), [not $\sigma$-compact](sigma-compact.md), [contains $\beta\mathbb{N}$](contains-beta-nat.md), and has [cardinality strictly greater than $2^{\mathfrak{c}}$](cardinality-at-most-2-to-c.md).

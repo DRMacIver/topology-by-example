@@ -5,16 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.CantorBendixson
-public import Mathlib.Topology.NatEmbedding
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-public import TopologyByExample.Theorems.SuccessorCardinalStages
 
 /-!
 # Batch 4 ZFC implication theorems for Compact Hausdorff spaces
@@ -384,7 +375,7 @@ theorem compact_t2_metrizable_zeroDimensional_linearlyOrderable {X : Type u}
     have hex : ∃ C ∈ 𝒞, p.1.val ⊆ C ∧ Disjoint C p.2.val :=
       ⟨C₀, hC₀𝒞, hB₁C₀, disjoint_left.2 fun z hzC hzB₂ ↦ hB₂C₀c hzB₂ hzC⟩
     obtain ⟨n, hn⟩ := henum (some p)
-    have hUn : U n = pickClopen p := by simp [U, hn]
+    have hUn : U n = pickClopen p := by simp only [hn, U]
     have hspec := Classical.choose_spec hex
     have hpick_eq : pickClopen p = Classical.choose hex :=
       dite_eq_left_of_eq_true (eq_true hex)
@@ -464,8 +455,9 @@ theorem compact_t2_metrizable_zeroDimensional_linearlyOrderable {X : Type u}
         rw [this]
         ring
       linarith
-    have hgm_x : g m x = (2 : ℝ) * (1 / 3 : ℝ) ^ (m + 1) := by simp [g, hxUm]
-    have hgm_y : g m y = 0 := by simp [g, hyUm]
+    have hgm_x : g m x = (2 : ℝ) * (1 / 3 : ℝ) ^ (m + 1) := by simp only [one_div, inv_pow, hxUm,
+        ↓reduceIte, g]
+    have hgm_y : g m y = 0 := by simp only [one_div, inv_pow, hyUm, ↓reduceIte, g]
     have hpos : (0 : ℝ) < (1 / 3 : ℝ) ^ (m + 1) := by positivity
     change (∑' n : ℕ, g n y) < ∑' n : ℕ, g n x
     rw [← hx_split, ← hy_split, Finset.sum_range_succ, Finset.sum_range_succ, hprefix,
@@ -800,7 +792,7 @@ private theorem shapirovskii_stage_sequence [CompactSpace X] [T2Space X]
             rw [Cardinal.mk_uLift]
             have hfin : #(Fin (nOf β.val) × Bool) ≤ (ℵ₀ : Cardinal.{0}) := Cardinal.mk_le_aleph0
             simpa only [Cardinal.lift_aleph0] using Cardinal.lift_le.{u, 0}.2 hfin
-          _ = #(Iio α) * ℵ₀ := by simp
+          _ = #(Iio α) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
           _ ≤ 𝔠 * 𝔠 := mul_le_mul' hIio hκ_inf
           _ = 𝔠 := Cardinal.mul_eq_self hκ_inf
       have h𝒱card : #(𝒱 α) ≤ 𝔠 := by
@@ -994,7 +986,7 @@ private theorem shapirovskii_build_independent_sel
     have hPair_c : #Pair ≤ 𝔠 := by
       calc
         #Pair ≤ #(Finset (Iio ξ) × Finset (Iio ξ)) := Cardinal.mk_subtype_le _
-        _ = #(Finset (Iio ξ)) * #(Finset (Iio ξ)) := by simp [Cardinal.mk_prod]
+        _ = #(Finset (Iio ξ)) * #(Finset (Iio ξ)) := by simp only [mk_prod, lift_eq_id, id_eq]
         _ ≤ 𝔠 * 𝔠 :=
           mul_le_mul' (mk_finset_le_continuum hIio_c) (mk_finset_le_continuum hIio_c)
         _ = 𝔠 := Cardinal.mul_eq_self hκ_inf
@@ -1185,7 +1177,7 @@ private theorem compact_t2_not_containsBetaNat_exists_point_piBase_le_continuum
       obtain ⟨x, hxV₀⟩ := hV₀.1
       have hmem := (hJcov β hβJ).2 hxV₀
       rw [Finset.card_eq_zero.1 hE] at hmem
-      simp at hmem
+      simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at hmem
     | succ k ih =>
       intro E hE α₀ V₀ hV₀ J hJn hJcof hJcov
       obtain ⟨i₀, hi₀E⟩ := Finset.card_pos.1 (show 0 < E.card by omega)
@@ -1397,7 +1389,7 @@ private theorem regular_ccc_densePiBase_exists_dense [RegularSpace X]
             Cardinal.mk_iUnion_le_sum_mk
           _ ≤ Cardinal.sum (fun _ : {p : Y // p.val ∈ S} ↦ (𝔠 : Cardinal.{u})) :=
             Cardinal.sum_le_sum _ _ fun p ↦ hℬcard p.val
-          _ = #{p : Y // p.val ∈ S} * 𝔠 := by simp
+          _ = #{p : Y // p.val ∈ S} * 𝔠 := by simp only [sum_const, lift_eq_id, id_eq]
           _ ≤ 𝔠 * 𝔠 := mul_le_mul' hSubCard le_rfl
           _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
       have hFun : #(ULift.{u} ℕ → Option 𝒱) ≤ 𝔠 := mk_arrow_nat_option_le_continuum h𝒱card
@@ -1412,7 +1404,8 @@ private theorem regular_ccc_densePiBase_exists_dense [RegularSpace X]
           add_le_add hScard Cardinal.mk_iUnion_le_sum_mk
         _ ≤ 𝔠 + Cardinal.sum (fun _ : ULift.{u} ℕ → Option 𝒱 ↦ (1 : Cardinal.{u})) :=
           add_le_add le_rfl (Cardinal.sum_le_sum _ _ fun _ ↦ hpick_le _)
-        _ = 𝔠 + #(ULift.{u} ℕ → Option 𝒱) := by simp
+        _ = 𝔠 + #(ULift.{u} ℕ → Option 𝒱) := by simp only [sum_const, lift_eq_id, mk_pi, mk_option,
+            prod_const, id_eq, mk_eq_aleph0, mul_one]
         _ ≤ 𝔠 + 𝔠 := add_le_add le_rfl hFun
         _ = 𝔠 := Cardinal.add_eq_self Cardinal.aleph0_lt_continuum.le
   let D : Set X := ⋃ α : OmegaOne, A α
@@ -1509,7 +1502,7 @@ theorem compact_t2_ccc_not_containsBetaNat_weightAtMostContinuum [CompactSpace X
         Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : D ↦ (𝔠 : Cardinal.{u})) :=
         Cardinal.sum_le_sum _ _ fun p ↦ hℬcard ⟨p.val, hDY p.property⟩
-      _ = #D * 𝔠 := by simp
+      _ = #D * 𝔠 := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ 𝔠 * 𝔠 := mul_le_mul' hDcard le_rfl
       _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
   let regOpen : (ULift.{u} ℕ → Option ℬall) → Set X := fun f ↦

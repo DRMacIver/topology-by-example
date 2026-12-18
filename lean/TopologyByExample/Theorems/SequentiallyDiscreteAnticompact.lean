@@ -1,23 +1,112 @@
 /-
-Copyright (c) 2026 Deklan Webster. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Deklan Webster
+Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import Mathlib.Data.Fintype.Pigeonhole
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Order.MonotoneConvergence
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.CompactSequentiality
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.SeparationMore
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.WeakConvergence
-public import TopologyByExample.Theorems.WeakSeparationPFA
+public import TopologyByExample.Theorems.TinyBundle015
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Theorems.SequentiallyDiscreteAnticompact`
+
+Sparse DAG bundle of 2 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.WeakSeparationPFA
+section _Consolidated_001
+
+/-!
+# Sequentiality and anticompactness under PFA and the tower hypothesis
+
+In a countably tight space with KC square all compact subspaces are Hausdorff
+and countably tight. Under PFA and equality of the tower number and the continuum
+these subspaces are sequential and sequentially compact. This gives sequentiality
+in compactly generated spaces and anticompactness in sequentially discrete spaces.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+public section
+
+open Set Topology Cardinal
+
+namespace TopologyByExample
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- Countable tightness is hereditary. -/
+theorem CountablyTightSpace.subtype [h : CountablyTightSpace X] (K : Set X) :
+    CountablyTightSpace K := by
+  refine ⟨fun A x hx ↦ ?_⟩
+  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image] at hx
+  obtain ⟨B, hB, hc, hb⟩ := h.out (Subtype.val '' A) x.val hx
+  refine ⟨Subtype.val ⁻¹' B, (preimage_mono hB).trans
+    (preimage_image_eq _ Subtype.val_injective).le, hc.preimage Subtype.val_injective, ?_⟩
+  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,
+    image_preimage_eq_of_subset (hB.trans (image_subset_range _ _))]
+  exact hb
+
+/-- Sequential discreteness is hereditary. -/
+theorem SequentiallyDiscreteSpace.subtype [SequentiallyDiscreteSpace X] (K : Set X) :
+    SequentiallyDiscreteSpace K where
+  eventually_eq_of_tendsto u x hx :=
+    (SequentiallyDiscreteSpace.eventually_eq_of_tendsto (Subtype.val ∘ u) x.val
+      ((continuous_subtypeVal.tendsto x).comp hx)).mono fun _ h ↦ Subtype.ext h
+
+namespace CompactHausdorff
+
+/-- Under PFA and `𝔱 = 𝔠`, every countably tight compactly generated space with KC square
+is sequential. -/
+theorem sequential_of_pfa_tower_kcSquare [h : KCSquare X] [CompactlyGeneratedSpace X]
+    [CountablyTightSpace X] (hp : SetTheory.PFA) (ht : towerNumber = 𝔠) :
+    SequentialSpace X := by
+  refine ⟨fun A hA ↦ CompactlyGeneratedSpace.isClosed fun K hK ↦ ?_⟩
+  obtain ⟨hc, h₂⟩ := kcSquare_iff.mp h K hK
+  have := isCompact_iff_compactSpace.mp hK
+  have := CountablyTightSpace.subtype K
+  have := sequential_of_pfa_tower (X := K) hp ht
+  rw [inter_comm, ← Subtype.image_preimage_coe]
+  exact hc.isClosedMap_subtypeVal _ (hA.preimage continuous_subtypeVal.seqContinuous).isClosed
+
+/-- Under PFA and `𝔱 = 𝔠`, a countably tight Hausdorff space in which each point has a
+compact neighbourhood is sequential. -/
+theorem sequential_of_pfa_tower_t2_weaklyLocallyCompact [T2Space X] [WeaklyLocallyCompactSpace X]
+    [CountablyTightSpace X] (hp : SetTheory.PFA) (ht : towerNumber = 𝔠) :
+    SequentialSpace X :=
+  have := kcSquare_of_t2Space (X := X)
+  sequential_of_pfa_tower_kcSquare hp ht
+
+/-- Under PFA and `𝔱 = 𝔠`, compact subsets of countably tight sequentially discrete spaces
+with KC square are finite. -/
+theorem anticompact_of_pfa_tower_kcSquare [h : KCSquare X] [CountablyTightSpace X]
+    [SequentiallyDiscreteSpace X] (hp : SetTheory.PFA) (ht : towerNumber = 𝔠) :
+    AnticompactSpace X where
+  finite_of_isCompact K hK := by
+    have := (kcSquare_iff.mp h K hK).2
+    have := isCompact_iff_compactSpace.mp hK
+    have := CountablyTightSpace.subtype K
+    have := SequentiallyDiscreteSpace.subtype K
+    have := seqCompact_of_pfa_tower_tight (X := K) hp ht
+    exact Set.finite_coe_iff.mp SequentiallyDiscreteSpace.finite
+
+end CompactHausdorff
+
+end TopologyByExample
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
+section _Consolidated_002
 
 /-!
 # Compact subsets of sequentially discrete spaces
@@ -398,3 +487,6 @@ theorem anticompactSpace_of_orderTopology [LinearOrder X] [OrderTopology X]
 end SequentiallyDiscreteSpace
 
 end TopologyByExample
+
+end
+end _Consolidated_002

@@ -3,7 +3,6 @@ from contextlib import closing
 from itertools import product
 from pathlib import Path
 import json
-import subprocess
 import sys
 
 import pytest
@@ -12,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).parents[1] / 'tools'))
 from theory_pipeline import audit
 from topology_by_example.content import load_content
 from topology_by_example.discovery import IncrementalSAT, Store, changes, join, solve
-from topology_by_example.harvesting import Certificate, Checker, cardinal_rules
+from topology_by_example.harvesting import cardinal_rules
 from topology_by_example.reconstruction import Rule
 
 
@@ -74,19 +73,6 @@ def test_snapshot_refresh_and_tamper(tmp_path):
         assert store.db.execute('SELECT count(*) FROM gap').fetchone() == (0,)
 
 
-def test_batch_failure_isolated_with_standard_axiom_check(monkeypatch, tmp_path):
-    def fake(cmd, **kwargs):
-        text = Path(cmd[-1]).read_text()
-        assert 'assert_standard_axioms result' in text
-        assert '-DwarningAsError=true' in cmd
-        return subprocess.CompletedProcess(cmd, int('unproved' in text), '', 'diagnostic')
-    monkeypatch.setattr(subprocess, 'run', fake)
-    checker = Checker(tmp_path)
-    checker.check([Certificate(k, (), k, 'result') for k in ('ok', 'unproved', 'alsoOk')], 'Test')
-    assert sorted(checker.files) == ['alsoOk', 'ok']
-    assert list(checker.errors) == ['unproved']
-
-
 def test_cardinal_transitivity_and_retention_of_guards():
     rules = list(cardinal_rules("""
 theorem left (X : Type u) [TopologicalSpace X] : density X ≤ intermediate X := by
@@ -102,38 +88,6 @@ theorem count [T2Space X] (hw : weight X ≤ (ℵ₀ : Cardinal.{u})) : card X �
     assert guarded.premises == (('countable', True), ('t2', True))
     assert guarded.conclusion == ('second-countable', True)
     assert rules[-1].premises == (('t2', True), ('second-countable', True))
-
-
-def test_cell_proposals_require_direction_and_checked_statement(monkeypatch, tmp_path):
-    from types import SimpleNamespace
-    from topology_by_example import harvesting
-    from topology_by_example.content import space_row
-
-    c = load_content(Path(__file__).parent / 'fixtures/content')
-    c.spaces['s001'].values = {}
-    c.spaces['s001'].lean = {'type': 'Toy.S', 'module': 'Toy'}
-    cells = {str(i): ('s001', p) for i, p in enumerate(['beta', 'alpha', 'gamma', 'gamma'])}
-    records = {str(i): SimpleNamespace(resolution=r, lean_declaration=f'Toy.d{i}')
-               for i, r in enumerate(('disproved', 'proved', 'independent'))}
-    monkeypatch.setattr(harvesting, 'catalogue_targets', lambda _: ({}, cells, records, []))
-    idx = SimpleNamespace(declarations=[SimpleNamespace(name=r.lean_declaration, visibility='public',
-                                                       module='Toy') for r in records.values()])
-    checker = Checker(tmp_path)
-
-    def check(batch, stem):
-        assert [c.label for c in batch] == ['0', '1']
-        assert '¬(ToyBeta Toy.S)' in batch[0].body
-        checker.files['0'] = {'file': 'Cells.lean'}
-        checker.errors['1'] = {'diagnostic': 'failed'}
-
-    monkeypatch.setattr(checker, 'check', check)
-    enriched, report = harvesting.harvest_cells(c, idx, checker)
-    assert not c.spaces['s001'].values
-    assert set(enriched.spaces['s001'].values) == {'beta'}
-    assert not space_row(enriched, 's001').derivations['beta'].value
-    assert report['omitted'] == {'2': 'independent'}
-    assert report['open_cells'] == {'3': ('s001', 'gamma')}
-    assert report['facts']['1']['certificate'] is None
 
 
 def test_guarded_paths_keep_incomparable_hypotheses_and_terminate_on_cycles():
@@ -165,7 +119,7 @@ theorem bad (X : Type u) [TopologicalSpace X] (x : X) : card X ≤ (2 : Cardinal
     assert len(rules) == 5
     large = next(r for r in rules if r.conclusion == ('weight-at-most-c', True))
     assert large.premises == (('cardinality-at-most-c', True), ('first-countable', True))
-    assert 'max_le' in large.proof
+    assert large.source == 'combine'
     assert {r.premises for r in rules if r.conclusion == ('cardinality-at-most-2-to-c', True)} == {
         (('t0', True), ('weight-at-most-c', True)), (('t2', True), ('separable', True))}
 
@@ -180,12 +134,12 @@ def test_disproof_with_negative_last_literal_keeps_small_universe():
     a, b = ('alpha', True), ('beta', False)
     r = exclusion_rule('row', [a, b], 'Example.no', 'Example')
     assert r.forbidden == (a, b)
-    assert 'Classical.byContradiction' in r.proof
+    assert r.conclusion == ('beta', True) and r.small_only
     assert ('alpha', False) in propagate([r], [b])
     c.theorems.clear()
-    _, body, _ = reconstruct(c, [a], [('beta', True)], extra=[r], universe=' u')
-    assert '(X : Type u)' not in body
-    assert 'Example.no ⟨X, inferInstance, h0, hx⟩' in body
+    trace = reconstruct(c, [a], [('beta', True)], extra=[r])
+    assert trace.steps == ((('beta', True), r),)
+    assert r.reference == 'Example.no'
 
 
 def test_link_statement_direction_must_agree_with_catalogue():
@@ -201,25 +155,3 @@ def test_link_statement_direction_must_agree_with_catalogue():
     assert consequences(report, {a: 'independent'})['new_consequences'] == {}
     with pytest.raises(ValueError):
         read_links({a: 'Q', b: 'P'}, [d])
-
-
-def test_restricted_conjecture_requires_its_own_replay(monkeypatch, tmp_path):
-    from theory_pipeline import check_conjectures
-
-    content = load_content(Path(__file__).parent / 'fixtures' / 'content')
-    lead = dict(forbid=['beta'], goals=['P', 'Q'], specialization=dict(forbid=['beta', 'alpha']))
-    rows = {'P': [('beta', True), ('alpha', True)], 'Q': [('beta', True)]}
-    checker = Checker(tmp_path)
-
-    def accept(batch, stem):
-        for cert in batch:
-            checker.files[cert.label] = {'file': stem + '.lean'}
-
-    monkeypatch.setattr(checker, 'check', accept)
-    check_conjectures({'conjectures': [lead]}, content, rows, {'P': 'P', 'Q': 'Q'},
-                      [], checker, {key: {} for key in rows})
-    assert lead['applications_checked']
-    extra = lead['specialization']
-    assert not extra['applications_checked']
-    assert extra['proofs']['P']['certificate']['file'] == 'Specializations.lean'
-    assert 'No reconstruction' in extra['proofs']['Q']['error']

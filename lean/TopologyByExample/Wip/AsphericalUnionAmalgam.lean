@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.AsphericalUnion
-public import TopologyByExample.Wip.AsphericalUnionVanKampen
-public import TopologyByExample.Wip.FiniteT0FullAsphericalCertProduct
+public import TopologyByExample.Theorems.PromotedAsphericalUnion
+public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Theorems.CWComplexProperties
 
 /-!

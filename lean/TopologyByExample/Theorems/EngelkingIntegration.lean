@@ -5,20 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Zorn
-public import Mathlib.Topology.Algebra.InfiniteSum.Module
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrderTopology
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.RealUltrafilters
+public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.UniqueSequentialLimits
@@ -125,9 +114,9 @@ theorem realcompactSpace_of_lindelofSpace [CompletelyRegularSpace X] [T0Space X]
     · have h0 : (0 : ℝ) ≤ (f y : ℝ) := (f y).property.1
       have h1 : (f y : ℝ) ≤ 1 := (f y).property.2
       exact ⟨sub_nonneg.2 h1, sub_le_self 1 h0⟩
-    · simp [g, hfx]
+    · simp only [ContinuousMap.coe_mk, hfx, Icc.coe_zero, sub_zero, g]
     · have hf1 : (f y : ℝ) = 1 := congrArg Subtype.val (hfU hy)
-      simp [g, hf1]
+      simp only [ContinuousMap.coe_mk, hf1, sub_self, g]
   choose g hg01 hgx hg0 using hbump
   let V : X → Set X := fun x ↦ {y : X | 0 < g x y}
   have hVo : ∀ x, IsOpen (V x) := fun x ↦ isOpen_lt continuous_const (g x).continuous
@@ -141,7 +130,7 @@ theorem realcompactSpace_of_lindelofSpace [CompletelyRegularSpace X] [T0Space X]
     rw [not_nonempty_iff_eq_empty] at hemp
     obtain ⟨x₀⟩ := hXne
     have := hscov (mem_univ x₀)
-    simp [hemp] at this
+    simp only [hemp, mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this
   obtain ⟨e, he⟩ := hsc.exists_eq_range hsne
   have hgeom : Summable (fun n : ℕ ↦ (1 / 2 : ℝ) ^ n) :=
     summable_geometric_of_lt_one (by positivity) (by norm_num)
@@ -181,7 +170,7 @@ theorem realcompactSpace_of_lindelofSpace [CompletelyRegularSpace X] [T0Space X]
     have hfinzero : ∑ k ∈ Finset.range N, (1 / 2 : ℝ) ^ k * g (e k) y = 0 := by
       refine Finset.sum_eq_zero fun k hk ↦ ?_
       have hyk : y ∈ (U (e k))ᶜ := mem_iInter.1 hy ⟨k, Finset.mem_range.1 hk⟩
-      simp [hg0 (e k) y hyk]
+      simp only [one_div, inv_pow, hg0 (e k) y hyk, mul_zero]
     have htail_le : ∑' n : ℕ, (1 / 2 : ℝ) ^ (n + N) * g (e (n + N)) y ≤
         ∑' n : ℕ, (1 / 2 : ℝ) ^ (n + N) := by
       refine Summable.tsum_le_tsum (fun n ↦ ?_)
@@ -350,9 +339,9 @@ theorem realcompactSpace_sum_iff :
       rintro (x₁ | y₁) (x₂ | y₂) h
       · exact congrArg Sum.inl (hcl_inl.injective h)
       · have := congrFun h (Sum.inr ())
-        simp [f] at this
+        simp only [zero_ne_one, f] at this
       · have := congrFun h (Sum.inr ())
-        simp [f] at this
+        simp only [one_ne_zero, f] at this
       · exact congrArg Sum.inr (hcl_inr.injective h)
     have hfclosed : IsClosedMap f := by
       intro s hs
@@ -816,13 +805,13 @@ private theorem realcompactSpace_discrete_bool_fun {S : Type u} [TopologicalSpac
     have hnot : ∀ s : S, {x : S → Bool | x s ≠ f s} ∉ F := by
       intro s
       by_cases hs : {x : S → Bool | x s = true} ∈ F
-      · have hfs : f s = true := by simp [f, hs]
+      · have hfs : f s = true := by simp only [hs, decide_true, f]
         intro hmem
         have : ({x : S → Bool | x s = true} ∩ {x : S → Bool | x s ≠ f s}) ∈ F :=
           Filter.inter_mem hs hmem
         obtain ⟨x, hx1, hx2⟩ := F.neBot'.nonempty_of_mem this
         exact hx2 (hx1.trans hfs.symm)
-      · have hfs : f s = false := by simp [f, hs]
+      · have hfs : f s = false := by simp only [hs, decide_false, f]
         intro hmem
         apply hs
         exact Filter.mem_of_superset hmem fun x hx ↦ by
@@ -869,7 +858,9 @@ private theorem realcompactSpace_discrete_of_mk_le_two_pow_continuum [DiscreteTo
   have : DiscreteTopology ((ULift.{u} ℕ → Bool) → Bool) := ⟨rfl⟩
   have : RealcompactSpace ((ULift.{u} ℕ → Bool) → Bool) := realcompactSpace_discrete_bool_fun
   have hmk : Cardinal.mk ((ULift.{u} ℕ → Bool) → Bool) = 2 ^ Cardinal.continuum.{u} := by
-    simp [Cardinal.two_power_aleph0]
+    simp only [Cardinal.mk_pi, Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+        Cardinal.prod_const, Cardinal.lift_ofNat, Cardinal.mk_eq_aleph0, Cardinal.lift_uzero,
+        Cardinal.two_power_aleph0]
   rw [← hmk] at hcard
   obtain ⟨e⟩ := (Cardinal.le_def _ _).1 hcard
   have hcl : IsClosedEmbedding e :=
@@ -1125,7 +1116,8 @@ private theorem realcompactSpace_of_metricSpace_of_mk_le_two_pow_continuum
       (F : Filter M) (𝓝 (∑ k ∈ Finset.range K, (1 / 2 : ℝ) ^ k * c k)) := by
     intro K
     induction K with
-    | zero => simp
+    | zero => simp only [Finset.range_zero, one_div, inv_pow, Finset.sum_empty,
+        tendsto_const_nhds_iff]
     | succ k ih =>
       simp_rw [Finset.sum_range_succ]
       exact ih.add ((hc k).const_mul _)
@@ -1203,7 +1195,7 @@ private theorem realcompactSpace_of_metricSpace_of_mk_le_two_pow_continuum
     obtain ⟨i, hzi⟩ := hWex z hzW
     have hex : ∃ j, z ∈ V m j := ⟨i, hzi⟩
     have hval : (hmap z).val = i₀.val := congrArg Subtype.val hzh
-    have hchoose : (hmap z).val = hex.choose := by simp [hmap, hex]
+    have hchoose : (hmap z).val = hex.choose := by simp only [hex, ↓reduceDIte, hmap]
     rw [← hval, hchoose]
     exact hex.choose_spec
   exact hUnF i₀.val (Filter.mem_of_superset hVmem (hVsub m i₀.val))
@@ -1236,7 +1228,7 @@ private theorem realcompactSpace_of_continuous_injective_metric {M : Type u} [Me
       have h0 : Tendsto (fun y : M ↦ dist y (f x₀)) (F.map f : Filter M)
           (𝓝 (dist (f x₀) (f x₀))) :=
         (continuous_id.dist continuous_const).continuousAt.tendsto.comp hy₀
-      simpa [d, Function.comp_def, dist_self] using h0
+      simpa only [Ultrafilter.coe_map, dist_self, tendsto_map'_iff, Function.comp_def] using h0
     let k : X → ℝ := fun x ↦ d x + (1 - (h x : ℝ))
     have hk_cont : Continuous k :=
       hd_cont.add (continuous_const.sub (continuous_subtypeVal.comp hhcont))
@@ -1245,15 +1237,15 @@ private theorem realcompactSpace_of_continuous_injective_metric {M : Type u} [Me
       have h1 : 0 ≤ 1 - (h x : ℝ) := sub_nonneg.2 (h x).property.2
       rcases eq_or_ne x₀ x with rfl | hne
       · have h0 : (h x₀ : ℝ) = 0 := congrArg Subtype.val hhx₀
-        simp [k, d, h0]
+        simp only [dist_self, h0, sub_zero, zero_add, zero_lt_one, k, d]
       · have hdp : 0 < d x := dist_pos.2 (fun heq ↦ hne (hinj heq).symm)
         linarith
     have hk_zero : Tendsto k (F : Filter X) (𝓝 0) := by
       have hh_zero : Tendsto (fun x ↦ 1 - (h x : ℝ)) (F : Filter X) (𝓝 0) := by
         refine tendsto_nhds.2 fun s hs h0s ↦ Filter.mem_of_superset hVc fun x hx ↦ ?_
         have h1 : (h x : ℝ) = 1 := congrArg Subtype.val (hhV hx)
-        simpa [h1] using h0s
-      simpa [k] using hd_tendsto.add hh_zero
+        simpa only [mem_preimage, h1, sub_self] using h0s
+      simpa only [add_zero] using hd_tendsto.add hh_zero
     obtain ⟨L, hL⟩ := hF ⟨fun x ↦ (k x)⁻¹, hk_cont.inv₀ fun x ↦ (hk_pos x).ne'⟩
     have hmul : Tendsto (fun x ↦ k x * (k x)⁻¹) (F : Filter X) (𝓝 (0 * L)) := hk_zero.mul hL
     have hone : (fun x ↦ k x * (k x)⁻¹) = fun _ ↦ (1 : ℝ) :=
@@ -1267,7 +1259,7 @@ private theorem realcompactSpace_of_continuous_injective_metric {M : Type u} [Me
     have hd_zero : Tendsto d (F : Filter X) (𝓝 0) := by
       have h0 : Tendsto (fun y : M ↦ dist y y₀) (F.map f : Filter M) (𝓝 (dist y₀ y₀)) :=
         (continuous_id.dist continuous_const).continuousAt.tendsto.comp hy₀
-      simpa [d, Function.comp_def, dist_self] using h0
+      simpa only [Ultrafilter.coe_map, dist_self, tendsto_map'_iff, Function.comp_def] using h0
     obtain ⟨L, hL⟩ := hF ⟨fun x ↦ (d x)⁻¹, hd_cont.inv₀ fun x ↦ (hd_pos x).ne'⟩
     have hmul : Tendsto (fun x ↦ d x * (d x)⁻¹) (F : Filter X) (𝓝 (0 * L)) := hd_zero.mul hL
     have hone : (fun x ↦ d x * (d x)⁻¹) = fun _ ↦ (1 : ℝ) :=

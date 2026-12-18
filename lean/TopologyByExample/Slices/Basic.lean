@@ -5,10 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.List.OfFn
-public import Mathlib.Order.BooleanAlgebra.Defs
 public import Mathlib.Topology.Category.TopCat.Basic
-public import Mathlib.Topology.Constructions.SumProd
 
 /-!
 # Slices of properties of topological spaces: rows, realisation and witness expressions

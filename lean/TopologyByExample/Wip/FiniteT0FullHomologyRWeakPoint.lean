@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullHomologyRBridge
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 
 /-!
 # Removing a homologically weak point

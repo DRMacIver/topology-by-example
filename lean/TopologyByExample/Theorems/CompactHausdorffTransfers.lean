@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Topology.Order.Basic
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.StoneCechClosedCopies
+public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.TinyBundle023
 
 /-!
 # General Compact Hausdorff theorems and operator transfers
@@ -304,11 +303,11 @@ theorem dyadic_infinite_hasNontrivialConvergentSequence [DyadicSpace X] (hinf : 
     refine continuous_pi fun i ↦ ?_
     by_cases hi : i ∈ J
     · have : (fun g : J → Bool ↦ ιMap g i) = fun g ↦ g ⟨i, hi⟩ := by
-        funext g; simp [ιMap, hi]
+        funext g; simp only [hi, ↓reduceDIte, ιMap]
       rw [this]
       exact continuous_apply (⟨i, hi⟩ : J)
     · have : (fun g : J → Bool ↦ ιMap g i) = fun _ ↦ false := by
-        funext g; simp [ιMap, hi]
+        funext g; simp only [hi, ↓reduceDIte, ιMap]
       rw [this]
       exact continuous_const
   let g : ℕ → (J → Bool) := fun n j ↦ d n j.val
@@ -316,13 +315,13 @@ theorem dyadic_infinite_hasNontrivialConvergentSequence [DyadicSpace X] (hinf : 
     intro n
     funext i
     by_cases hi : i ∈ J
-    · simp [ιMap, hi, g]
+    · simp only [hi, ↓reduceDIte, ιMap, g]
     · have hfalse : d n i = false := by
         cases hval : d n i with
         | false => rfl
         | true => exact False.elim (hi (mem_iUnion.2 ⟨n, hval⟩))
       rw [hfalse]
-      simp [ιMap, hi]
+      simp only [hi, ↓reduceDIte, ιMap]
   have : SecondCountableTopology (J → Bool) := inferInstance
   have : CompactSpace (J → Bool) := inferInstance
   have : SeqCompactSpace (J → Bool) := inferInstance
@@ -442,7 +441,7 @@ theorem dyadic_firstCountable_metrizable [DyadicSpace X] [FirstCountableTopology
       have hWo : ∀ y, IsOpen (W y) := fun y ↦ by
         have : W y = ⋂ i ∈ F y.val y.property,
             (fun z : ι → Bool ↦ z i) ⁻¹' ({y.val i} : Set Bool) := by
-          ext z; simp [W]
+          ext z; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, W]
         rw [this]
         exact isOpen_biInter_finset fun i _ ↦
           (isOpen_discrete ({y.val i} : Set Bool)).preimage (continuous_apply i)
@@ -489,10 +488,12 @@ theorem dyadic_firstCountable_metrizable [DyadicSpace X] [FirstCountableTopology
   have hr_cont : Continuous r := by
     refine continuous_pi fun i ↦ ?_
     by_cases hi : i ∈ Jinf
-    · have : (fun z : ι → Bool ↦ r z i) = fun z ↦ z i := by funext z; simp [r, hi]
+    · have : (fun z : ι → Bool ↦ r z i) = fun z ↦ z i := by funext z; simp only [
+        Bool.ite_false_right, hi, decide_true, Bool.true_and, r]
       rw [this]
       exact continuous_apply i
-    · have : (fun z : ι → Bool ↦ r z i) = fun _ ↦ false := by funext z; simp [r, hi]
+    · have : (fun z : ι → Bool ↦ r z i) = fun _ ↦ false := by funext z; simp only [
+        Bool.ite_false_right, hi, decide_false, Bool.false_and, r]
       rw [this]
       exact continuous_const
   let E : Set (ι → Bool) := {z | {i : ι | r z i = true}.Finite}
@@ -503,11 +504,13 @@ theorem dyadic_firstCountable_metrizable [DyadicSpace X] [FirstCountableTopology
     intro i hi
     change r z i = true at hi
     by_cases hJ : i ∈ Jinf
-    · have hri : r z i = z i := by simp [r, hJ]
+    · have hri : r z i = z i := by simp only [Bool.ite_false_right, hJ, decide_true, Bool.true_and,
+        r]
       change z i = true
       rw [← hri]
       exact hi
-    · have hri : r z i = false := by simp [r, hJ]
+    · have hri : r z i = false := by simp only [Bool.ite_false_right, hJ, decide_false,
+        Bool.false_and, r]
       rw [hri] at hi
       exact False.elim (Bool.false_ne_true hi)
   have hagree : ∀ z ∈ E, f z = f (r z) := by
@@ -517,7 +520,8 @@ theorem dyadic_firstCountable_metrizable [DyadicSpace X] [FirstCountableTopology
       intro i hi
       have hri : r z i = true := hz.mem_toFinset.1 hi
       by_contra hnot
-      have hrf : r z i = false := by simp [r, hnot]
+      have hrf : r z i = false := by simp only [Bool.ite_false_right, hnot, decide_false,
+          Bool.false_and, r]
       rw [hrf] at hri
       exact Bool.false_ne_true hri
     have hF_in_n : ∃ n : ℕ, (F : Set ι) ⊆ J n := by
@@ -531,12 +535,12 @@ theorem dyadic_firstCountable_metrizable [DyadicSpace X] [FirstCountableTopology
       funext i
       by_cases hi : i ∈ F
       · have hri : r z i = true := hz.mem_toFinset.1 hi
-        simp [hri, suppPoint, hi]
+        simp only [hri, hi, decide_true, suppPoint]
       · have hri : r z i = false := by
           cases hval : r z i with
           | false => rfl
           | true => exact False.elim (hi (hz.mem_toFinset.2 hval))
-        simp [hri, suppPoint, hi]
+        simp only [hri, hi, decide_false, suppPoint]
     have hCsub : C (f (r z)) ⊆ Jinf := by
       rw [hr_eq]
       refine Subset.trans ?_ (subset_iUnion J (n + 1))
@@ -544,7 +548,7 @@ theorem dyadic_firstCountable_metrizable [DyadicSpace X] [FirstCountableTopology
       exact subset_biUnion_of_mem (u := fun G : Finset ι ↦ C (f (suppPoint G))) hn
     refine hCdep (f (r z)) (r z) z rfl fun i hiC ↦ ?_
     have hiJ : i ∈ Jinf := hCsub hiC
-    simp [r, hiJ]
+    simp only [Bool.ite_false_right, hiJ, decide_true, Bool.true_and, r]
   have hfr : f = f ∘ r := Continuous.ext_on hE_dense hf_cont (hf_cont.comp hr_cont) hagree
   -- Step 3: Factor `f` through the compact second-countable cube `Jinf → Bool`.
   have : Countable Jinf := hJinf_c.to_subtype
@@ -553,11 +557,11 @@ theorem dyadic_firstCountable_metrizable [DyadicSpace X] [FirstCountableTopology
     refine continuous_pi fun i ↦ ?_
     by_cases hi : i ∈ Jinf
     · have : (fun g : Jinf → Bool ↦ ιMap g i) = fun g ↦ g ⟨i, hi⟩ := by
-        funext g; simp [ιMap, hi]
+        funext g; simp only [hi, ↓reduceDIte, ιMap]
       rw [this]
       exact continuous_apply (⟨i, hi⟩ : Jinf)
     · have : (fun g : Jinf → Bool ↦ ιMap g i) = fun _ ↦ false := by
-        funext g; simp [ιMap, hi]
+        funext g; simp only [hi, ↓reduceDIte, ιMap]
       rw [this]
       exact continuous_const
   have hsurj' : Surjective (f ∘ ιMap) := by
@@ -1218,7 +1222,7 @@ private theorem dyadicSpace_sum_iff_sameUniv :
             have hev : f =ᶠ[𝓝 h] f1 := by
               filter_upwards [hopen.mem_nhds hn] with w hw
               have hwt : w none = true := hw
-              simp [f, hwt]
+              simp only [hwt, ↓reduceIte, f]
             exact hf1_cont.continuousAt.congr hev.symm
           · have hfalse : h none = false := Bool.eq_false_iff.2 hn
             have hopen : IsOpen
@@ -1227,7 +1231,7 @@ private theorem dyadicSpace_sum_iff_sameUniv :
             have hev : f =ᶠ[𝓝 h] f2 := by
               filter_upwards [hopen.mem_nhds hfalse] with w hw
               have hwf : w none = false := hw
-              simp [f, hwf]
+              simp only [hwf, Bool.false_eq_true, ↓reduceIte, f]
             exact hf2_cont.continuousAt.congr hev.symm
         have hf_surj : Surjective f := by
           rintro (x | y)
@@ -1236,13 +1240,13 @@ private theorem dyadicSpace_sum_iff_sameUniv :
               | none => true
               | some (Sum.inl i) => w i
               | some (Sum.inr _) => false, ?_⟩
-            simp [f, f1]
+            simp only [↓reduceIte, f, f1]
           · obtain ⟨w, rfl⟩ := hfYs y
             refine ⟨fun k ↦ match k with
               | none => false
               | some (Sum.inl _) => false
               | some (Sum.inr j) => w j, ?_⟩
-            simp [f, f2]
+            simp only [Bool.false_eq_true, ↓reduceIte, f, f2]
         exact Or.inr ⟨Option (ιX ⊕ ιY), f, hf_cont, hf_surj⟩
 
 private theorem eberleinCompactSpace_sum_iff_sameUniv :

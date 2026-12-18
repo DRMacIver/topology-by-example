@@ -6,7 +6,7 @@ construction:
   args: [four-real-lines, rationals]
 lean:
   type: "((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ)) ⊕ ℚ"
-  module: TopologyByExample.Spaces.RealRaySums
+  module: TopologyByExample.Spaces.ClosureComplementComplement
 forms:
   subject: "the disjoint union of four real lines and the rational numbers"
 ---

@@ -6,9 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.MetricRealcompactness
-import Mathlib.Topology.ContinuousMap.Bounded.Basic
-import Mathlib.Topology.PartitionOfUnity
-import TopologyByExample.Theorems.FullParacompact
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Realcompactness of paracompact Hausdorff spaces below the first measurable cardinal

@@ -35,6 +35,12 @@ their text is not reproduced.
 
 ## Third-party material
 
+- [UltraconnectedSupports.lean](lean/TopologyByExample/Spaces/UltraconnectedSupports.lean)
+  adapts the finite-point collapse argument from Evgenii Pavlov's
+  [solution of TBE-OP-6956](lean/TopologyByExample/OpenProblems/Resolved/MultiCataloguePart04.lean)
+  (Copyright 2026 Evgenii Pavlov, Apache-2.0) to the finite support extension
+  and uses compact supports of singular chains to prove injectivity on homology.
+
 - **pi-Base** data: CC BY 4.0, vendored in `data/sources/pi-base/` (see above).
 - **Mathlib**: Apache-2.0, a dependency of the Lean code, not vendored.
 - **MathJax** (<https://www.mathjax.org>, <https://github.com/mathjax/MathJax>), Apache-2.0: version 4.1.3, vendored unmodified in
@@ -140,7 +146,8 @@ their text is not reproduced.
   `Classical/PeanoLPC`, `Classical/PeanoPath`, `Count`, `Crossing`, `Defs`, `Dendrite`,
   `EdgeTools`, `Edges`, `Extrema`, `Main`, `NoBranch`, `OddBox`, `Order`, `ParamParity`, `Parity`,
   `Reduction`, `Spherical`, `Tips`, `TreeStructure`, `Triod`, `Types`), as the files of the same
-  names in `lean/TopologyByExample/OpenProblems/Solutions/DoubleMidset/`. Their headers keep the
+  names, now consolidated in `lean/TopologyByExample/Theorems/Consolidated/DoubleMidset*.lean`
+  (each section marked with its original file). Their headers keep the
   original copyright holder and author and add the porter; each module docstring has a Provenance
   section naming the upstream file and listing that file's changes. Changes, in summary: ported from
   Lean `v4.35.0-rc2` and Mathlib `v4.35.0-rc2` to this repository's Lean and Mathlib pin; namespace
@@ -181,12 +188,12 @@ their text is not reproduced.
   [port description](lean/Vaught/README.md) accompany the code. Changes include removing
   blueprint annotations, updating imports and API names, adjusting proof terms and
   instance parameters for the Lean and Mathlib versions used here, and revising layout.
-  The topological applications are separate modules in `OpenProblems/Solutions/`.
+  The topological applications are separate modules in `OpenProblems/Resolved/`.
 
 - **A. Dabrowski, Hilbert–Smith formalization** ([HSFormal source](https://github.com/adbrw/HS_proof/tree/b75523f0036bc857f31620ee18af970151036311),
   [Apache 2.0](lean/HilbertSmith/LICENSE)). The 214 modules under
   [HSFormal](lean/HilbertSmith/HSFormal/) and the assembly in
-  [Exclusion.lean](lean/TopologyByExample/OpenProblems/Solutions/HilbertSmith/Exclusion.lean)
+  [ExternalHilbertSmith.lean](lean/TopologyByExample/Theorems/Consolidated/ExternalHilbertSmith.lean)
   adapt the p-adic exclusion proof. The five modules under `HSFormal/Brouwer` incorporate
   [harfe's fixed-point formalization](https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838)
   with its [MIT license](lean/HilbertSmith/HSFormal/Brouwer/LICENSE).

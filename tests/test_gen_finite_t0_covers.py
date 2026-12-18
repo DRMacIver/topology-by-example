@@ -27,5 +27,3 @@ def test_lifted_actions():
                 assert trace(rel, start) == (start, 0)
         end, translation = trace(loop, 0)
         assert end == 0 and translation != 0
-
-

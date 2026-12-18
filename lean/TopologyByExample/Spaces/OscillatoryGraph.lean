@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.OscillatoryGraphApproach
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.OscillatoryGraphTopology
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
-public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
+import Aesop.Frontend.Attribute
 
 /-!
 # A connected punctiform Polish graph

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullFixedPoint
-public import TopologyByExample.Slices.FiniteT0.DismantleCode
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 
 /-!
 # A fixed-point criterion for two overlapping suborders

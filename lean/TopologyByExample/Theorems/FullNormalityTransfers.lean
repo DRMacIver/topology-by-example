@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Spaces.DivisorTopology
-public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
-public import TopologyByExample.Theorems.CountablyCompactFullNormality
+public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.SparseTwin029
+public import TopologyByExample.Theorems.TinyBundle012
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Closed-subspace inheritance and a divisor obstruction for fully T₄

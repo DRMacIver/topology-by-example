@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Spaces.TychonoffPlank
+import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # Ultrafilter deleted Tychonoff plank and half-corkscrew
@@ -132,7 +131,7 @@ theorem isClopen_singleton_ofNat (n : ℕ) : IsClopen ({ofNat n} : Set Ultrafilt
   intro _
   have heq : {k : ℕ | ofNat k ∈ ({ofNat n} : Set UltrafilterNat)ᶜ} = ({n}ᶜ : Set ℕ) := by
     ext k
-    simp [ofNat_injective.eq_iff]
+    simp only [mem_compl_iff, mem_singleton_iff, ofNat_injective.eq_iff, mem_ofPred_eq]
   rw [heq]
   exact compl_singleton_mem_freeU n
 
@@ -243,7 +242,8 @@ theorem exists_isClopen_onePointOmegaOne {x : OnePoint OmegaOne} {U : Set (OnePo
     (hUo : IsOpen U) (hxU : x ∈ U) : ∃ W, IsClopen W ∧ x ∈ W ∧ W ⊆ U := by
   set e := onePointHomeomorphWithTop OmegaOne
   have hEo : IsOpen (e.symm ⁻¹' U) := hUo.preimage e.symm.continuous
-  have hxE : e x ∈ e.symm ⁻¹' U := by simpa using hxU
+  have hxE : e x ∈ e.symm ⁻¹' U := by simpa only [mem_preimage,
+      Homeomorph.symm_apply_apply] using hxU
   have hW : ∃ V, IsClopen V ∧ e x ∈ V ∧ V ⊆ e.symm ⁻¹' U := by
     cases h : e x with
     | top =>
@@ -255,8 +255,9 @@ theorem exists_isClopen_onePointOmegaOne {x : OnePoint OmegaOne} {U : Set (OnePo
               Ici ((Order.succ b : OmegaOne) : WithTop OmegaOne) := by
             ext z
             cases z with
-            | top => simp
-            | coe a => simp [Order.succ_le_iff]
+            | top => simp only [mem_Ioi, WithTop.coe_lt_top, mem_Ici, le_top]
+            | coe a => simp only [mem_Ioi, WithTop.coe_lt_coe, mem_Ici, WithTop.coe_le_coe,
+                Order.succ_le_iff]
           rw [heq]
           exact isClosed_Ici
         · exact isOpen_Ioi
@@ -275,7 +276,7 @@ theorem exists_isClopen_onePointOmegaOne {x : OnePoint OmegaOne} {U : Set (OnePo
               Iio ((Order.succ (⊥ : OmegaOne) : OmegaOne) : WithTop OmegaOne) := by
             ext z
             cases z with
-            | top => simp
+            | top => simp only [WithTop.coe_bot, mem_singleton_iff, top_ne_bot, mem_Iio, not_top_lt]
             | coe c =>
               simp only [mem_singleton_iff, mem_Iio, WithTop.coe_lt_coe, Order.lt_succ_iff,
                 le_bot_iff, WithTop.coe_eq_coe]
@@ -297,16 +298,20 @@ theorem exists_isClopen_onePointOmegaOne {x : OnePoint OmegaOne} {U : Set (OnePo
                   Icc ((Order.succ b : OmegaOne) : WithTop OmegaOne) (a : WithTop OmegaOne) := by
                 ext z
                 cases z with
-                | top => simp
-                | coe c => simp [Order.succ_le_iff]
+                | top => simp only [mem_Ioc, WithTop.coe_lt_top, top_le_iff, WithTop.coe_ne_top,
+                    and_false, mem_Icc, le_top]
+                | coe c => simp only [mem_Ioc, WithTop.coe_lt_coe, WithTop.coe_le_coe, mem_Icc,
+                    Order.succ_le_iff]
               rw [heq]
               exact isClosed_Icc
             · have heq : Ioc (b : WithTop OmegaOne) (a : WithTop OmegaOne) =
                   Ioo (b : WithTop OmegaOne) ((Order.succ a : OmegaOne) : WithTop OmegaOne) := by
                 ext z
                 cases z with
-                | top => simp
-                | coe c => simp [Order.lt_succ_iff]
+                | top => simp only [mem_Ioc, WithTop.coe_lt_top, top_le_iff, WithTop.coe_ne_top,
+                    and_false, mem_Ioo, not_top_lt]
+                | coe c => simp only [mem_Ioc, WithTop.coe_lt_coe, WithTop.coe_le_coe, mem_Ioo,
+                    Order.lt_succ_iff]
               rw [heq]
               exact isOpen_Ioo
           · intro z hz
@@ -315,7 +320,7 @@ theorem exists_isClopen_onePointOmegaOne {x : OnePoint OmegaOne} {U : Set (OnePo
   refine ⟨e ⁻¹' V, ⟨hV.1.preimage e.continuous, hV.2.preimage e.continuous⟩, hxV, ?_⟩
   intro y hy
   have := hVU hy
-  simpa using this
+  simpa only [mem_preimage, Homeomorph.symm_apply_apply] using this
 
 /-- Every point of `UltrafilterPlank` has a clopen neighbourhood inside any open neighbourhood. -/
 theorem exists_isClopen_subset {p : UltrafilterPlank} {U : Set UltrafilterPlank}
@@ -585,7 +590,7 @@ theorem chart_preimage_topPt (k n : ℕ) :
   ext y
   by_cases hk : k = 0
   · subst hk
-    simp [topPt, (chart_injective 0).eq_iff]
+    simp only [topPt, mem_preimage, mem_singleton_iff, (chart_injective 0).eq_iff, ↓reduceIte]
   · simp only [mem_preimage, mem_singleton_iff, hk, ↓reduceIte, mem_empty_iff_false, iff_false]
     intro h
     change chart k y = .point (slot 0 (UltrafilterPlank.mkNat ∞ n))
@@ -602,18 +607,20 @@ instance : T1Space HalfCorkscrew := by
   cases x with
   | neg =>
     refine ⟨fun k ↦ ?_, fun h ↦ (h rfl).elim⟩
-    have : chart k ⁻¹' {neg} = ∅ := by ext y; simp [chart]
+    have : chart k ⁻¹' {neg} = ∅ := by ext y; simp only [mem_preimage, chart, mem_singleton_iff,
+        reduceCtorEq, mem_empty_iff_false]
     rw [this]
     exact isClosed_empty
   | point s y =>
     refine ⟨fun k ↦ ?_, fun _ ↦ ⟨2 * s + 3, fun k hk z hz ↦ ?_⟩⟩
     · by_cases h : slot k y = s
       · have : chart k ⁻¹' {.point s y} = {y} := by
-          ext z; simp [chart_eq_point_iff, h]
+          ext z; simp only [mem_preimage, mem_singleton_iff, chart_eq_point_iff, h, and_true]
         rw [this]
         exact isClosed_singleton
       · have : chart k ⁻¹' {.point s y} = ∅ := by
-          ext z; simp [chart_eq_point_iff, h]
+          ext z; simp only [mem_preimage, mem_singleton_iff, chart_eq_point_iff, h, and_false,
+              mem_empty_iff_false]
         rw [this]
         exact isClosed_empty
     · change chart k z = .point s y at hz
@@ -672,7 +679,8 @@ theorem isOpen_openTail (N : ℕ) : IsOpen (openTail N) := by
       by_cases hN0 : k = 0
       · subst hN0
         have : chart 0 ⁻¹' openTail 0 = univ := by
-          ext y; simp [openTail]
+          ext y; simp only [openTail, zero_le, implies_true, or_true, ofPred_true, preimage_univ,
+              mem_univ]
         rw [this]
         exact isOpen_univ
       · by_cases hpar : k % 2 = 1
@@ -859,7 +867,8 @@ theorem isClopen_slice (n : ℕ) (a : Option OmegaOne) : IsClopen (slice n a) :=
           (continuous_snd.comp continuous_subtypeVal)⟩
     cases a with
     | none =>
-      have : S = {p : UltrafilterPlank | p.val.2 = UltrafilterNat.ofNat n} := by ext p; simp [S]
+      have : S = {p : UltrafilterPlank | p.val.2 = UltrafilterNat.ofNat n} := by ext p; simp only [
+          and_true, mem_ofPred_eq, S]
       rwa [this]
     | some b =>
       set e := onePointHomeomorphWithTop OmegaOne
@@ -868,8 +877,9 @@ theorem isClopen_slice (n : ℕ) (a : Option OmegaOne) : IsClopen (slice n a) :=
         have : Ioi (b : WithTop OmegaOne) =
             Ici ((Order.succ b : OmegaOne) : WithTop OmegaOne) := by
           ext z; cases z with
-          | top => simp
-          | coe c => simp [Order.succ_le_iff]
+          | top => simp only [mem_Ioi, WithTop.coe_lt_top, mem_Ici, le_top]
+          | coe c => simp only [mem_Ioi, WithTop.coe_lt_coe, mem_Ici, WithTop.coe_le_coe,
+              Order.succ_le_iff]
         rw [this]
         exact isClosed_Ici
       have h2 : IsClopen {p : UltrafilterPlank | (b : WithTop OmegaOne) < e p.val.1} :=
@@ -931,7 +941,8 @@ theorem exists_isClopen_subset_of_ne_neg {x : HalfCorkscrew} (hx : x ≠ .neg)
   | neg => exact (hx rfl).elim
   | point s y =>
     by_cases hH : y ∈ UltrafilterPlank.H
-    · have he0 : chart (2 * s) y = .point s y := by simp [chart, slot, hH]
+    · have he0 : chart (2 * s) y = .point s y := by simp only [chart, slot, hH, ↓reduceIte, ne_eq,
+        OfNat.ofNat_ne_zero, not_false_eq_true, mul_div_cancel_left₀]
       have he1 : chart (2 * s + 1) y = .point s y := by
         simp only [chart, slot, hH, ↓reduceIte, point.injEq, and_true]; omega
       have hU0 : IsOpen (chart (2 * s) ⁻¹' U ∩ UltrafilterPlank.Kᶜ) :=
@@ -981,7 +992,8 @@ theorem exists_isClopen_subset_of_ne_neg {x : HalfCorkscrew} (hx : x ≠ .neg)
     · by_cases hK : y ∈ UltrafilterPlank.K
       · by_cases hs0 : s = 0
         · subst hs0
-          have he0 : chart 0 y = .point 0 y := by simp [chart, slot, hH, hK]
+          have he0 : chart 0 y = .point 0 y := by simp only [chart, slot, hH, ↓reduceIte, hK,
+              zero_add, Nat.reduceDiv]
           have hU0 : IsOpen (chart 0 ⁻¹' U ∩ UltrafilterPlank.Hᶜ) :=
             ((isOpen_iff.mp hUo).1 0).inter UltrafilterPlank.isClosed_H.isOpen_compl
           have hx0 : y ∈ chart 0 ⁻¹' U := by change chart 0 y ∈ U; rw [he0]; exact hxU
@@ -1059,7 +1071,7 @@ theorem exists_isClopen_subset_of_ne_neg {x : HalfCorkscrew} (hx : x ≠ .neg)
             · exact (hVU hpV).1.1
             · exact (hVU hpV).2.1
           · rintro (⟨p, -, hp⟩ | ⟨p, -, hp⟩) <;> cases hp
-      · have he : chart s y = .point s y := by simp [chart, slot, hH, hK]
+      · have he : chart s y = .point s y := by simp only [chart, slot, hH, ↓reduceIte, hK]
         have hUs : IsOpen (chart s ⁻¹' U ∩ (UltrafilterPlank.Hᶜ ∩ UltrafilterPlank.Kᶜ)) :=
           ((isOpen_iff.mp hUo).1 s).inter
             (UltrafilterPlank.isClosed_H.isOpen_compl.inter
@@ -1120,7 +1132,7 @@ theorem isClosed_topPts (B : Set ℕ) : IsClosed (topPts B) := by
           cases hu : p.val.2 with
           | infty => exact (p.property (Prod.ext hp1 hu)).elim
           | ofNat n =>
-            have hnB : n ∈ B := by simpa [hu] using hp2
+            have hnB : n ∈ B := by simpa only [hu] using hp2
             exact ⟨n, hnB, congrArg (chart 0) (Subtype.ext (Prod.ext hp1.symm hu.symm))⟩
       rw [heq]
       have hopen : IsOpen (UltrafilterPlank.K ∩ {p : UltrafilterPlank |
@@ -1330,7 +1342,7 @@ theorem tendsto_topPt_of_continuous {D : Set ℕ} (hD : D ∈ freeU)
     obtain ⟨ck, vk, h1, h2⟩ :=
       UltrafilterPlank.exists_eventual_const_and_tendsto Filter.univ_mem (hf.comp hg')
     refine ⟨ck, vk, h1, ?_⟩
-    simpa using h2
+    simpa only [mem_univ, ↓reduceDIte, Function.comp_apply] using h2
   choose ck vk hktop hktend using hlevel
   let C (k : ℕ) : OmegaOne := if hk : 1 ≤ k then ck k hk else c₀
   let V (k : ℕ) : ℝ := if hk : 1 ≤ k then vk k hk else v₀
@@ -1365,7 +1377,7 @@ theorem tendsto_topPt_of_continuous {D : Set ℕ} (hD : D ∈ freeU)
       exact tendsto_nhds_unique ht1 (by simpa only [heq] using ht2)
   have hVconst (k : ℕ) : V k = v₀ := by
     induction k with
-    | zero => simp [V]
+    | zero => simp only [nonpos_iff_eq_zero, one_ne_zero, ↓reduceDIte, V]
     | succ k ih => exact (hStep k).symm.trans ih
   let seq (k : ℕ) : {x : HalfCorkscrew // ∀ n, x = topPt n → n ∈ D} :=
     ⟨chart k (UltrafilterPlank.mkCoe (C k) UltrafilterNat.infty), fun n hn ↦ by

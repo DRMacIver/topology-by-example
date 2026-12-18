@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DensePointMetacompact
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.TinyBundle034
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Remaining transfer theorems for open and closed extensions
@@ -48,7 +42,7 @@ theorem countablyTightSpace [CountablyTightSpace X] :
       have hne : A.Nonempty := by
         by_contra h
         rw [not_nonempty_iff_eq_empty] at h
-        simp [h] at hz
+        simp only [h, isClosed_empty, IsClosed.closure_eq, mem_empty_iff_false] at hz
       obtain ⟨a, ha⟩ := hne
       exact ⟨{a}, singleton_subset_iff.2 ha, countable_singleton a,
         point_mem_closure (singleton_nonempty a)⟩
@@ -97,7 +91,7 @@ theorem frechetUrysohnSpace [FrechetUrysohnSpace X] :
       have hne : A.Nonempty := by
         by_contra h
         rw [not_nonempty_iff_eq_empty] at h
-        simp [h] at hz
+        simp only [h, isClosed_empty, IsClosed.closure_eq, mem_empty_iff_false] at hz
       obtain ⟨a, ha⟩ := hne
       exact ⟨fun _ ↦ a, fun _ ↦ ha, tendsto_nhds_point _ _⟩
     | coe x =>
@@ -201,7 +195,8 @@ theorem sequentialSpace_of_openExtension [SequentialSpace (OpenExtension X)] :
     have hcl : IsClosed (insert point (some '' F) : Set (OpenExtension X)) :=
       SequentialSpace.isClosed_of_seq _ hS
     have hpre : some ⁻¹' (insert point (some '' F) : Set (OpenExtension X)) = F := by
-      ext x; simp
+      ext x; simp only [mem_preimage, mem_insert_iff, some_ne_point, mem_image, some_inj,
+          exists_eq_right, false_or]
     rw [← hpre]
     exact (isClosed_iff.1 hcl).1
 
@@ -230,13 +225,14 @@ theorem sigmaLocallyFiniteBase_iff :
       intro n
       obtain ⟨t, ht, hft⟩ := hBf n point
       have htu : t = univ := mem_nhds_point.1 ht
-      simpa [htu] using hft
+      simpa only [htu, subset_univ, inf_of_le_left] using hft
     have hcnt : (⋃ n, {U ∈ B n | U.Nonempty}).Countable := by
       refine countable_iUnion fun n ↦ ?_
       have hsub : {U ∈ B n | U.Nonempty} =
           Subtype.val '' {b : B n | (b : Set (OpenExtension X)).Nonempty} := by
         ext U
-        simp [and_comm]
+        simp only [mem_ofPred_eq, mem_image, and_comm, Subtype.exists, exists_and_left,
+            exists_prop, exists_eq_left]
       rw [hsub]
       exact (hfin n).countable.image _
     have hbasis : IsTopologicalBasis (⋃ n, {U ∈ B n | U.Nonempty}) := by
@@ -278,7 +274,7 @@ theorem anticompactSpace_iff :
       · refine ⟨∅, ?_⟩
         intro x hx
         have := hU hx
-        simp [iUnion_of_empty] at this
+        simp only [iUnion_of_empty, mem_empty_iff_false] at this
       · rw [not_isEmpty_iff] at hι
         have hcov : K ⊆ ⋃ i, insert point (some '' U i) := by
           intro z hz
@@ -338,7 +334,8 @@ theorem sigmaLocallyFiniteBase_iff :
       have hsub : {U ∈ B n | U.Nonempty} =
           Subtype.val '' {b : B n | (b : Set (ClosedExtension X)).Nonempty} := by
         ext U
-        simp [and_comm]
+        simp only [mem_ofPred_eq, mem_image, and_comm, Subtype.exists, exists_and_left,
+            exists_prop, exists_eq_left]
       rw [hsub]
       exact (hfin n).countable.image _
     have hbasis : IsTopologicalBasis (⋃ n, {U ∈ B n | U.Nonempty}) := by
@@ -385,7 +382,7 @@ private theorem finite_subcover_of_countablyCompact [CountablyCompactSpace (Clos
     by_contra h
     rw [not_nonempty_iff_eq_empty] at h
     have : (point : ClosedExtension X) ∈ ⋃₀ U := hU ▸ mem_univ _
-    simp [h] at this
+    simp only [h, sUnion_empty, mem_empty_iff_false] at this
   obtain ⟨f, hf⟩ := hUc.exists_eq_range hUne
   have hfo : ∀ n, IsOpen (f n) := fun n ↦ hUo (f n) (hf ▸ mem_range_self n)
   have hfcov : (univ : Set (ClosedExtension X)) ⊆ ⋃ n, f n := by
@@ -567,7 +564,7 @@ theorem not_biconnectedSpace_openExtension_indiscreteThree :
     {OpenExtension.some p2, OpenExtension.point}
   have hs : IsPreconnected s := by
     have : s = OpenExtension.some '' ({p0, p1} : Set (WithTopology (Fin 3) ⊤)) := by
-      ext z; simp [s]
+      ext z; simp only [mem_insert_iff, mem_singleton_iff, image_insert_eq, image_singleton, s]
     rw [this]
     exact (isPreconnected_indiscrete _).image _ OpenExtension.continuous_some.continuousOn
   have ht : IsPreconnected t := OpenExtension.isPreconnected_of_point_mem (by simp [t])
@@ -623,7 +620,7 @@ theorem not_biconnectedSpace_closedExtension_indiscreteThree :
     {ClosedExtension.some p2, ClosedExtension.point}
   have hs : IsPreconnected s := by
     have : s = ClosedExtension.some '' ({p0, p1} : Set (WithTopology (Fin 3) ⊤)) := by
-      ext z; simp [s]
+      ext z; simp only [mem_insert_iff, mem_singleton_iff, image_insert_eq, image_singleton, s]
     rw [this]
     exact (isPreconnected_indiscrete _).image _ ClosedExtension.continuous_some.continuousOn
   have ht : IsPreconnected t := ClosedExtension.isPreconnected_of_point_mem (by simp [t])
@@ -683,7 +680,7 @@ private noncomputable def crossArc (c1 c2 : ℝ → ℝ ⊕ ℝ)
     intro U hU
     by_cases hp : OpenExtension.point ∈ U
     · rw [OpenExtension.eq_univ_of_isOpen_of_point_mem hU hp]
-      simp
+      simp only [preimage_univ, isOpen_univ]
     · have heq : f ⁻¹' U =
           ({t : unitInterval | (t : ℝ) < half} ∩
             (fun t : unitInterval ↦ OpenExtension.some (c1 (rx + (t : ℝ)))) ⁻¹' U) ∪
@@ -692,11 +689,14 @@ private noncomputable def crossArc (c1 c2 : ℝ → ℝ ⊕ ℝ)
         ext t
         rcases lt_trichotomy (t : ℝ) half with hlt | heq' | hgt
         · have hne : ¬ half < (t : ℝ) := not_lt_of_gt hlt
-          simp [f, hlt, hne]
-        · simp [f, heq', hp]
+          simp only [mem_preimage, hlt, ↓reduceIte, mem_union, mem_inter_iff, mem_ofPred_eq,
+              true_and, hne, false_and, or_false, f]
+        · simp only [mem_preimage, heq', lt_self_iff_false, ↓reduceIte, hp, mem_union,
+            mem_inter_iff, mem_ofPred_eq, false_and, or_self, f]
         · have h1 : ¬ (t : ℝ) < half := not_lt_of_gt hgt
           have h2 : (t : ℝ) ≠ half := ne_of_gt hgt
-          simp [f, h1, h2, hgt]
+          simp only [mem_preimage, h1, ↓reduceIte, h2, mem_union, mem_inter_iff, mem_ofPred_eq,
+              false_and, hgt, true_and, false_or, f]
       rw [heq]
       have h1 : IsOpen {t : unitInterval | (t : ℝ) < half} :=
         isOpen_lt continuous_subtypeVal continuous_const
@@ -715,23 +715,25 @@ private noncomputable def crossArc (c1 c2 : ℝ → ℝ ⊕ ℝ)
     · simp only [f, hs1, ht1, ↓reduceIte] at h
       have := hi1 (OpenExtension.some_injective h)
       exact Subtype.ext (by linarith)
-    · simp [f, hs1, ht2] at h
+    · simp only [hs1, ↓reduceIte, ht2, lt_self_iff_false, OpenExtension.some_ne_point, f] at h
     · have ht1' : ¬ (t : ℝ) < half := not_lt_of_gt ht3
       have ht2' : (t : ℝ) ≠ half := ne_of_gt ht3
       simp only [f, hs1, ht1', ht2', ↓reduceIte] at h
       exact (hdisj _ _ (OpenExtension.some_injective h)).elim
-    · simp [f, hs2, ht1] at h
+    · simp only [hs2, lt_self_iff_false, ↓reduceIte, ht1, OpenExtension.point_ne_some, f] at h
     · exact Subtype.ext (hs2.trans ht2.symm)
     · have ht1' : ¬ (t : ℝ) < half := not_lt_of_gt ht3
       have ht2' : (t : ℝ) ≠ half := ne_of_gt ht3
-      simp [f, hs2, ht1', ht2'] at h
+      simp only [hs2, lt_self_iff_false, ↓reduceIte, ht1', ht2', OpenExtension.point_ne_some,
+          f] at h
     · have hs1' : ¬ (s : ℝ) < half := not_lt_of_gt hs3
       have hs2' : (s : ℝ) ≠ half := ne_of_gt hs3
       simp only [f, hs1', hs2', ht1, ↓reduceIte] at h
       exact (hdisj _ _ (OpenExtension.some_injective h).symm).elim
     · have hs1' : ¬ (s : ℝ) < half := not_lt_of_gt hs3
       have hs2' : (s : ℝ) ≠ half := ne_of_gt hs3
-      simp [f, hs1', hs2', ht2] at h
+      simp only [hs1', ↓reduceIte, hs2', ht2, lt_self_iff_false, OpenExtension.some_ne_point,
+          f] at h
     · have hs1' : ¬ (s : ℝ) < half := not_lt_of_gt hs3
       have hs2' : (s : ℝ) ≠ half := ne_of_gt hs3
       have ht1' : ¬ (t : ℝ) < half := not_lt_of_gt ht3
@@ -740,13 +742,14 @@ private noncomputable def crossArc (c1 c2 : ℝ → ℝ ⊕ ℝ)
       have := hi2 (OpenExtension.some_injective h)
       exact Subtype.ext (by linarith)
   refine ⟨⟨⟨f, hf_cont⟩, ?_, ?_⟩, hf_inj⟩
-  · simp [f, half]
-  · simp [f, half]
+  · simp only [one_div, Icc.coe_zero, inv_pos, Nat.ofNat_pos, ↓reduceIte, add_zero, f, half]
+  · simp only [one_div, Icc.coe_one, one_eq_inv, OfNat.ofNat_ne_one, ↓reduceIte, sub_self,
+      add_zero, ite_eq_right_iff, OpenExtension.some_inj, f, half]
     norm_num
 
-/-- The open extension of `ℝ ⊕ ℝ` (the punctured open interval) is arc connected. -/
-theorem arcConnectedSpace_openExtension_realSum :
-    ArcConnectedSpace (OpenExtension (ℝ ⊕ ℝ)) := by
+/-- The open extension of `ℝ ⊕ ℝ` (the punctured open interval) is injectively path connected. -/
+theorem injectivelyPathConnectedSpace_openExtension_realSum :
+    InjectivelyPathConnectedSpace (OpenExtension (ℝ ⊕ ℝ)) := by
   classical
   have hreal_arc : ∀ x y : ℝ, x ≠ y → ∃ p : Path x y, Function.Injective p := by
     intro x y hxy
@@ -784,7 +787,7 @@ theorem arcConnectedSpace_openExtension_realSum :
       intro U hU
       by_cases hp : OpenExtension.point ∈ U
       · rw [OpenExtension.eq_univ_of_isOpen_of_point_mem hU hp]
-        simp
+        simp only [preimage_univ, isOpen_univ]
       · have heq : f ⁻¹' U = ({1} : Set unitInterval)ᶜ ∩ (OpenExtension.some ∘ g) ⁻¹' U := by
           ext t
           by_cases ht : t = 1 <;> simp [f, ht, hp]
@@ -795,14 +798,14 @@ theorem arcConnectedSpace_openExtension_realSum :
       intro s t h
       by_cases hs : s = 1 <;> by_cases ht : t = 1
       · exact hs.trans ht.symm
-      · simp [f, hs, ht] at h
-      · simp [f, hs, ht] at h
+      · simp only [hs, ↓reduceIte, ht, OpenExtension.point_ne_some, f] at h
+      · simp only [hs, ↓reduceIte, ht, OpenExtension.some_ne_point, f] at h
       · simp only [f, hs, ht, ↓reduceIte] at h
         exact hg_inj (OpenExtension.some_injective h)
     refine ⟨⟨⟨f, hf_cont⟩, ?_, ?_⟩, hf_inj⟩
-    · have h01 : (0 : unitInterval) ≠ 1 := by simp
+    · have h01 : (0 : unitInterval) ≠ 1 := by simp only [ne_eq, zero_ne_one, not_false_eq_true]
       cases x <;> simp [f, g, h01]
-    · simp [f]
+    · simp only [↓reduceIte, f]
   refine ⟨fun a b hab ↦ ?_⟩
   cases a with
   | point =>

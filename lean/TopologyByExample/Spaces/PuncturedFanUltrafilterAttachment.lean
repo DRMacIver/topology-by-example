@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
-public import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Theorems.NaturalsPowerMetacompact
-public import TopologyByExample.Theorems.SumCountablyMetacompact
-import Mathlib.Topology.EMetricSpace.Paracompact
+public import TopologyByExample.Theorems.TinyBundle049
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Attaching the legs of the punctured Knaster–Kuratowski fan

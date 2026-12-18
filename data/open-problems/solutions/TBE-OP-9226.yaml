@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9226
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9226.curated100Frontier9226
+notes: >-
+  The product of the library's rigid labelled tree, an anticompact uncountable T₁ space, with the
+  Sierpiński space. It is anticompact, since compact sets project onto finite sets; rigid, since a
+  homeomorphism preserves the closed points, those with second coordinate False, and so restricts to
+  a homeomorphism of the tree; and it has no countable dispersion set, since each two-point fibre is
+  connected and a countable set misses some fibre. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a tree of
+  ultrafilter spaces; Claude Opus 5.5 repaired it with the product above and formalized it. An
+  earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

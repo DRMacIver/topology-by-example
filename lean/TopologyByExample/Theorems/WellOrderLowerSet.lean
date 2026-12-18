@@ -5,12 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Ordinal.Basic
-public import TopologyByExample.Theorems.AlexandrovSpaces
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.HereditaryCovering
 
 /-!

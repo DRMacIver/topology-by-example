@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Spaces.DuncanSpace
 
 /-!
 # Finite selections on trees of countable open covers

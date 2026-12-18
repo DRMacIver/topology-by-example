@@ -7,9 +7,11 @@ module
 
 public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.IsolatedComposition
-public import TopologyByExample.Theorems.DoubleJonesProperties
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.Product
+import TopologyByExample.Theorems.SparseTwin085
+import TopologyByExample.Theorems.TinyBundle010
+import TopologyByExample.Theorems.TinyBundle036
 
 /-!
 # The sequentially compact Tychonoff corkscrew

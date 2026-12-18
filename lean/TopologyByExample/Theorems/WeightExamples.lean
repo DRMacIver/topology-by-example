@@ -10,12 +10,10 @@ public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CountableComplementExtension
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.DeLaVega.Traces
-public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Small bases for spaces defined by countable deletions and boxes

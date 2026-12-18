@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Open

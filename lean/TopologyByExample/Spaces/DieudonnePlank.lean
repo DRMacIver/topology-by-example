@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Theorems.DeletedProduct
+public import TopologyByExample.Theorems.TinyBundle040
 
 /-!
 # The Dieudonné plank

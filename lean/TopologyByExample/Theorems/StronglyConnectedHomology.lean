@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.PathlessDegreeZero
-public import TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CozeroComplements
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Connectedness
 import all TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
+public import TopologyByExample.Theorems.TinyBundle041
 
 /-!
 # Homology and connectedness; real functions on connected spaces

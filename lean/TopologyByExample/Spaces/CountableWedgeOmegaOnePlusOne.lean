@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.RadialMore
 
 /-!

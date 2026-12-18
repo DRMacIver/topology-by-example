@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.McCord
-public import TopologyByExample.Slices.FiniteT0.DimensionGroup
+public import TopologyByExample.Slices.FiniteT0.BundlePart03
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 
 /-!
 # Homology and principal fibres of finite poset maps

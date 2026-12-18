@@ -15,10 +15,10 @@ public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.ContractibleOrder
-public import TopologyByExample.Theorems.CoreCompactNormal
+public import TopologyByExample.Theorems.TinyBundle057
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.ExistingCharacterisations
-public import TopologyByExample.Theorems.LocallyConnectedOrder
+public import TopologyByExample.Theorems.SparseTwin006
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SmallPropertySets
 public import TopologyByExample.Theorems.StronglyConnectedCovering

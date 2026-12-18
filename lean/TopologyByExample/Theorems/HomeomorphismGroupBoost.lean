@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
-public import TopologyByExample.Spaces.Torus
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Theorems.PolishSpacesSphereRP2
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Additional obstruction theorems, operator transfers, and landmark evaluations
@@ -128,7 +128,7 @@ theorem separable_t1_cdh_torsion_discrete {X : Type u} [TopologicalSpace X]
     | zero => omega
     | succ m ih =>
       cases m with
-      | zero => simp [hh]
+      | zero => simp only [zero_add, iterate_one, hh, Std.le_refl]
       | succ r =>
         rw [Function.iterate_succ', image_comp]
         have hprev : (h : X → X)^[r + 1] '' D ⊆ D := (ih (Nat.succ_pos r)).trans sdiff_subset
@@ -167,132 +167,6 @@ theorem finiteHomeo_t1_openOrbits_discrete {X : Type u} [TopologicalSpace X]
     exact ⟨fun hy ↦ ⟨⟨Homeomorph.refl X, hy.symm⟩, fun _ ↦ hy⟩, fun ⟨h1, h2⟩ ↦ h2 h1⟩
   rw [heq]
   exact hOo.sdiff hdiff_cl
-
-/-- Arens's theorem (1946): for every locally compact, locally connected Hausdorff space `X`,
-the compact-open topology makes `Homeo(X)` a topological group. -/
-theorem locallyCompact_locallyConnected_t2_compactOpenHomeoGroup {X : Type u} [TopologicalSpace X]
-    [LocallyCompactSpace X] [LocallyConnectedSpace X] [T2Space X] : CompactOpenHomeoGroup X := by
-  let _ : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
-  have hcomp : Continuous (fun p : (X ≃ₜ X) × (X ≃ₜ X) ↦ p.1.trans p.2) := by
-    rw [continuous_induced_rng]
-    change Continuous (fun p : (X ≃ₜ X) × (X ≃ₜ X) ↦ (p.1.trans p.2).toContinuousMap)
-    have hfun : (fun p : (X ≃ₜ X) × (X ≃ₜ X) ↦ (p.1.trans p.2).toContinuousMap) =
-        fun p ↦ p.2.toContinuousMap.comp p.1.toContinuousMap := by
-      ext ⟨f, g⟩ x; rfl
-    rw [hfun]
-    have hcomp_c : Continuous (fun p : C(X, X) × C(X, X) ↦ p.2.comp p.1) :=
-      ContinuousMap.continuous_comp'
-    have hcoe : Continuous (Homeomorph.toContinuousMap : (X ≃ₜ X) → C(X, X)) :=
-      continuous_induced_dom
-    exact hcomp_c.comp ((hcoe.comp continuous_fst).prodMk (hcoe.comp continuous_snd))
-  have hinv_refl : ∀ (K U : Set X), IsCompact K → IsOpen U → K ⊆ U →
-      ∃ W : Set (X ≃ₜ X), IsOpen W ∧ Homeomorph.refl X ∈ W ∧
-        ∀ h ∈ W, MapsTo h.symm K U := by
-    intro K U hKc hUo hKU
-    have hVex : ∀ x : K, ∃ N : Set X, IsCompact N ∧ x.val ∈ interior N ∧ N ⊆ U := fun x ↦
-      exists_compact_subset hUo (hKU x.property)
-    choose N hNc hNint hNU using hVex
-    have hKcov : K ⊆ ⋃ x : K, interior (N x) := fun x hx ↦
-      mem_iUnion.2 ⟨⟨x, hx⟩, hNint ⟨x, hx⟩⟩
-    obtain ⟨t, ht⟩ := hKc.elim_finite_subcover (fun x : K ↦ interior (N x))
-      (fun _ ↦ isOpen_interior) hKcov
-    let V : Set X := ⋃ x ∈ t, interior (N x)
-    have hVo : IsOpen V := isOpen_biUnion fun _ _ ↦ isOpen_interior
-    have hKV : K ⊆ V := ht
-    have hVcl_sub : closure V ⊆ ⋃ x ∈ t, N x :=
-      closure_minimal (iUnion₂_mono fun _ _ ↦ interior_subset)
-        (t.finite_toSet.isClosed_biUnion fun a _ ↦ (hNc a).isClosed)
-    have hVcl_c : IsCompact (closure V) :=
-      (t.isCompact_biUnion fun a _ ↦ hNc a).of_isClosed_subset isClosed_closure hVcl_sub
-    have hVcl_U : closure V ⊆ U := hVcl_sub.trans (iUnion₂_subset fun a _ ↦ hNU a)
-    let B : Set X := frontier V
-    have hBc : IsCompact B :=
-      hVcl_c.of_isClosed_subset isClosed_frontier frontier_subset_closure
-    have hCex : ∀ x : K, ∃ C : Set X, x.val ∈ C ∧ IsOpen C ∧ IsConnected C ∧
-        IsCompact (closure C) ∧ closure C ⊆ V := fun x ↦ by
-      obtain ⟨L, hLc, hLint, hLV⟩ := exists_compact_subset hVo (hKV x.property)
-      let C : Set X := connectedComponentIn (interior L) x.val
-      have hCo : IsOpen C := isOpen_interior.connectedComponentIn
-      have hxC : x.val ∈ C := mem_connectedComponentIn hLint
-      have hCc : IsConnected C := ⟨⟨x.val, hxC⟩, isPreconnected_connectedComponentIn⟩
-      have hCL : C ⊆ L := (connectedComponentIn_subset (interior L) x.val).trans interior_subset
-      have hCcl_L : closure C ⊆ L := closure_minimal hCL hLc.isClosed
-      exact ⟨C, hxC, hCo, hCc, hLc.of_isClosed_subset isClosed_closure hCcl_L,
-        hCcl_L.trans hLV⟩
-    choose C hxC hCo hCc hCcl_c hCcl_V using hCex
-    obtain ⟨s, hs⟩ := hKc.elim_finite_subcover C hCo
-      (fun x hx ↦ mem_iUnion.2 ⟨⟨x, hx⟩, hxC ⟨x, hx⟩⟩)
-    let K' : Set X := ⋃ a ∈ s, closure (C a)
-    have hK'c : IsCompact K' := s.isCompact_biUnion fun a _ ↦ hCcl_c a
-    have hK'V : K' ⊆ V := iUnion₂_subset fun a _ ↦ hCcl_V a
-    let W₀ : Set (X ≃ₜ X) :=
-      Homeomorph.toContinuousMap ⁻¹' {f : C(X, X) | MapsTo f B K'ᶜ}
-    let W₁ : Set (X ≃ₜ X) :=
-      ⋂ a ∈ s, Homeomorph.toContinuousMap ⁻¹' {f : C(X, X) | MapsTo f {a.val} (C a)}
-    refine ⟨W₀ ∩ W₁, ?_, ?_, ?_⟩
-    · refine IsOpen.inter ?_ ?_
-      · exact (ContinuousMap.isOpen_setOfPred_mapsTo hBc hK'c.isClosed.isOpen_compl).preimage
-          continuous_induced_dom
-      · exact s.finite_toSet.isOpen_biInter fun a _ ↦
-          (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton (hCo a)).preimage
-            continuous_induced_dom
-    · refine ⟨?_, ?_⟩
-      · intro b hb hmem
-        exact hb.2 (hVo.interior_eq.symm ▸ hK'V hmem)
-      · simp only [W₁, mem_iInter, mem_preimage, mem_ofPred_eq, MapsTo, mem_singleton_iff,
-          Homeomorph.coe_toContinuousMap, Homeomorph.refl_apply]
-        intro a _ y hy
-        exact hy ▸ hxC a
-    · intro h ⟨hW₀, hW₁⟩ y hyK
-      obtain ⟨a, has, hyC⟩ := mem_iUnion₂.1 (hs hyK)
-      have hha : h a.val ∈ C a := (mem_iInter₂.1 hW₁ a has) rfl
-      have hSconn : IsPreconnected (h.symm '' C a) :=
-        (hCc a).isPreconnected.image h.symm h.symm.continuous.continuousOn
-      have hS_no_fr : Disjoint (h.symm '' C a) (frontier V) := by
-        rw [disjoint_left]
-        rintro z ⟨w, hwC, rfl⟩ hzB
-        have hmemK' : w ∈ K' := mem_iUnion₂.2 ⟨a, has, subset_closure hwC⟩
-        have hnot := hW₀ hzB
-        change h (h.symm w) ∉ K' at hnot
-        rw [h.apply_symm_apply] at hnot
-        exact hnot hmemK'
-      have hS_sub : h.symm '' C a ⊆ V ∪ (closure V)ᶜ := by
-        intro z hz
-        by_cases hzcl : z ∈ closure V
-        · left
-          by_contra hzV
-          exact disjoint_left.1 hS_no_fr hz ⟨hzcl, by rwa [hVo.interior_eq]⟩
-        · exact Or.inr hzcl
-      have hS_meet : ((h.symm '' C a) ∩ V).Nonempty :=
-        ⟨a.val, ⟨h a.val, hha, h.symm_apply_apply a.val⟩, hKV a.property⟩
-      have hS_in_V : h.symm '' C a ⊆ V := by
-        intro z hz
-        rcases hS_sub hz with hzV | hzout
-        · exact hzV
-        · exfalso
-          have hsep := hSconn V (closure V)ᶜ hVo isClosed_closure.isOpen_compl hS_sub hS_meet
-            ⟨z, hz, hzout⟩
-          obtain ⟨w, _, hwV, hwout⟩ := hsep
-          exact hwout (subset_closure hwV)
-      exact hVcl_U (subset_closure (hS_in_V ⟨y, hyC, rfl⟩))
-  have hsymm : Continuous (fun h : X ≃ₜ X ↦ h.symm) := by
-    rw [continuous_induced_rng, ContinuousMap.compactOpen_eq, continuous_generateFrom_iff]
-    rintro _ ⟨K, hKc, U, hUo, rfl⟩
-    rw [isOpen_iff_mem_nhds]
-    intro h₀ hh₀
-    have hsub' : h₀.symm '' K ⊆ U := image_subset_iff.2 hh₀
-    obtain ⟨W, hWo, hreflW, hWmap⟩ :=
-      hinv_refl (h₀.symm '' K) U (hKc.image h₀.symm.continuous) hUo hsub'
-    have hpre_o : IsOpen ((fun h : X ≃ₜ X ↦ h.trans h₀.symm) ⁻¹' W) :=
-      hWo.preimage (hcomp.comp (continuous_id.prodMk continuous_const))
-    refine Filter.mem_of_superset (hpre_o.mem_nhds ?_) ?_
-    · change h₀.trans h₀.symm ∈ W
-      simpa [Homeomorph.self_trans_symm] using hreflW
-    · intro h hh x hxK
-      have h1 := hWmap (h.trans h₀.symm) hh ⟨x, hxK, rfl⟩
-      change (h.trans h₀.symm).symm (h₀.symm x) ∈ U at h1
-      simpa [Homeomorph.symm_trans_apply] using h1
-  exact { continuous_comp := hcomp, continuous_symm := hsymm }
 
 /-! ### 2. High-yield operator transfers -/
 
@@ -376,7 +250,8 @@ theorem closedExtension_compactOpenHomeoGroup_iff {X : Type u} [TopologicalSpace
       · subst hK
         have huniv : (fun f : X ≃ₜ X ↦ (e.symm f).toContinuousMap) ⁻¹'
             {g : C(ClosedExtension X, ClosedExtension X) | MapsTo g ∅ ∅} = univ := by
-          ext f; simp [MapsTo]
+          ext f; simp only [MapsTo, mem_empty_iff_false, imp_self, implies_true, ofPred_true,
+              preimage_univ, mem_univ]
         rw [huniv]; exact isOpen_univ
       · obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.1 hK
         have hemp : (fun f : X ≃ₜ X ↦ (e.symm f).toContinuousMap) ⁻¹'
@@ -428,12 +303,13 @@ theorem closedExtension_compactOpenHomeoGroup_iff {X : Type u} [TopologicalSpace
           e ∘ (fun q : (ClosedExtension X ≃ₜ ClosedExtension X) ×
             (ClosedExtension X ≃ₜ ClosedExtension X) ↦ q.1.trans q.2) ∘
             (fun p ↦ (e.symm p.1, e.symm p.2)) := by
-        ext ⟨a, b⟩ x; simp [he_trans]
+        ext ⟨a, b⟩ x; simp only [Homeomorph.trans_apply, comp_apply, he_trans,
+            Equiv.apply_symm_apply]
       rw [h1]
       exact hcont_to.comp (hco.continuous_comp.comp
         ((hcont_inv.comp continuous_fst).prodMk (hcont_inv.comp continuous_snd)))
     · have h1 : (fun f : X ≃ₜ X ↦ f.symm) = e ∘ (fun g ↦ g.symm) ∘ e.symm := by
-        ext f x; simp [he_symm_op]
+        ext f x; simp only [comp_apply, he_symm_op, Equiv.apply_symm_apply]
       rw [h1]
       exact hcont_to.comp (hco.continuous_symm.comp hcont_inv)
   · intro hco
@@ -499,7 +375,7 @@ theorem openExtension_compactOpenHomeoGroup_iff {X : Type u} [TopologicalSpace X
       subst hunivU
       have huniv : (fun f : X ≃ₜ X ↦ (e.symm f).toContinuousMap) ⁻¹'
           {g : C(OpenExtension X, OpenExtension X) | MapsTo g K univ} = univ := by
-        ext f; simp [MapsTo]
+        ext f; simp only [MapsTo, mem_univ, implies_true, ofPred_true, preimage_univ]
       rw [huniv]; exact isOpen_univ
     · by_cases hptK : OpenExtension.point ∈ K
       · have hemp : (fun f : X ≃ₜ X ↦ (e.symm f).toContinuousMap) ⁻¹'
@@ -512,8 +388,10 @@ theorem openExtension_compactOpenHomeoGroup_iff {X : Type u} [TopologicalSpace X
       · have hKsub : K = OpenExtension.some '' (OpenExtension.some ⁻¹' K) := by
           ext z
           cases z with
-          | point => simp [hptK]
-          | coe x => simp [OpenExtension.some_injective.eq_iff]
+          | point => simp only [hptK, mem_image, mem_preimage, OpenExtension.some_ne_point,
+              and_false, exists_false]
+          | coe x => simp only [mem_image, mem_preimage, OpenExtension.some_injective.eq_iff,
+              exists_eq_right]
         have hK₀c : IsCompact (OpenExtension.some ⁻¹' K) := by
           have hKc' : IsCompact (OpenExtension.some '' (OpenExtension.some ⁻¹' K)) := hKsub ▸ hKc
           exact OpenExtension.isOpenEmbedding_some.isInducing.isCompact_iff.2 hKc'
@@ -554,12 +432,13 @@ theorem openExtension_compactOpenHomeoGroup_iff {X : Type u} [TopologicalSpace X
           e ∘ (fun q : (OpenExtension X ≃ₜ OpenExtension X) ×
             (OpenExtension X ≃ₜ OpenExtension X) ↦ q.1.trans q.2) ∘
             (fun p ↦ (e.symm p.1, e.symm p.2)) := by
-        ext ⟨a, b⟩ x; simp [he_trans]
+        ext ⟨a, b⟩ x; simp only [Homeomorph.trans_apply, comp_apply, he_trans,
+            Equiv.apply_symm_apply]
       rw [h1]
       exact hcont_to.comp (hco.continuous_comp.comp
         ((hcont_inv.comp continuous_fst).prodMk (hcont_inv.comp continuous_snd)))
     · have h1 : (fun f : X ≃ₜ X ↦ f.symm) = e ∘ (fun g ↦ g.symm) ∘ e.symm := by
-        ext f x; simp [he_symm_op]
+        ext f x; simp only [comp_apply, he_symm_op, Equiv.apply_symm_apply]
       rw [h1]
       exact hcont_to.comp (hco.continuous_symm.comp hcont_inv)
   · intro hco
@@ -756,13 +635,13 @@ theorem prod_slh_of_discrete_left {X : Type u} {Y : Type v}
             (((isOpen_discrete _).prod isOpen_univ).inter hVo) }
     refine ⟨f, ?_, fun ⟨a', b'⟩ hab ↦ ?_⟩
     · change (if x = x then (x, g a) else (x, a)) = (x, b)
-      simp [hga]
+      simp only [↓reduceIte, hga]
     · change (if a' = x then (a', g b') else (a', b')) = (a', b')
       by_cases ha : a' = x
       · subst ha
         have hbU : b' ∉ U := fun hb ↦ hab ⟨rfl, hb⟩
-        simp [hsupp b' hbU]
-      · simp [ha]
+        simp only [↓reduceIte, hsupp b' hbU]
+      · simp only [ha, ↓reduceIte]
 
 /-- Symmetric version of `prod_slh_of_discrete_left`. -/
 theorem prod_slh_of_discrete_right {X : Type u} {Y : Type v}
@@ -797,7 +676,8 @@ theorem sum_preserves_inl_of_discrete_noIso {X : Type u} {Y : Type v}
           exact eq_comm
         rw [this]
         exact h.isOpenMap _ hsing
-      have hpre : ({y} : Set Y) = (Sum.inr : Y → X ⊕ Y) ⁻¹' {Sum.inr y} := by ext b; simp
+      have hpre : ({y} : Set Y) = (Sum.inr : Y → X ⊕ Y) ⁻¹' {Sum.inr y} := by ext b; simp only [
+          mem_singleton_iff, mem_preimage, Sum.inr.injEq]
       rw [hpre]
       exact himg.preimage continuous_inr
   intro h
@@ -824,7 +704,8 @@ theorem sum_preserves_inl_of_noIso_discrete {X : Type u} {Y : Type v}
     obtain ⟨y', hy'⟩ := hm
     have h2 : k (Sum.inr y) = Sum.inr y' := by
       have := congrArg sw.symm hy'
-      simpa [sw] using this.symm
+      simpa only [Homeomorph.sumComm_symm, Homeomorph.trans_apply, Homeomorph.coe_sumComm,
+          Sum.swap_inl, Sum.swap_swap, sw] using this.symm
     exact ⟨y', h2.symm⟩
   intro h
   ext z
@@ -879,7 +760,7 @@ theorem baire_not_torsion : ¬TorsionHomeomorphismGroup (ℕ → ℕ) := by
   have hpow : ∀ m : ℕ, e (((h : (ℕ → ℕ) → (ℕ → ℕ))^[m] f₀) 0) = (m : ℤ) := by
     intro m
     induction m with
-    | zero => simp [f₀]
+    | zero => simp only [iterate_zero, id_eq, Equiv.apply_symm_apply, CharP.cast_eq_zero, f₀]
     | succ m ih =>
       rw [Function.iterate_succ_apply']
       change e (shift0 (((h : _)^[m] f₀) 0)) = (m + 1 : ℕ)
@@ -901,7 +782,7 @@ theorem cantor_not_torsion : ¬TorsionHomeomorphismGroup (ℕ → Bool) := by
     { toEquiv :=
         { toFun := fun f n ↦ f (σ.symm n)
           invFun := fun f n ↦ f (σ n)
-          left_inv := fun f ↦ by ext n; simp
+          left_inv := fun f ↦ by ext n; simp only [Equiv.symm_apply_apply]
           right_inv := fun f ↦ by ext n; simp }
       continuous_toFun := continuous_pi fun n ↦ continuous_apply (σ.symm n)
       continuous_invFun := continuous_pi fun n ↦ continuous_apply (σ n) }
@@ -911,14 +792,15 @@ theorem cantor_not_torsion : ¬TorsionHomeomorphismGroup (ℕ → Bool) := by
       decide (e n = (m : ℤ)) := by
     intro m
     induction m with
-    | zero => intro n; simp [x₀]
+    | zero => intro n; simp only [iterate_zero, id_eq, CharP.cast_eq_zero, x₀]
     | succ m ih =>
       intro n
       rw [Function.iterate_succ_apply']
       change ((h : _)^[m] x₀) (σ.symm n) = decide (e n = (m + 1 : ℕ))
       rw [ih (σ.symm n)]
       have hsymm : e (σ.symm n) = e n - 1 := by
-        simp [σ, sub_eq_add_neg]
+        simp only [Equiv.symm_trans, Equiv.symm_symm, Equiv.addRight_symm, Int.reduceNeg,
+            Equiv.trans_apply, Equiv.coe_addRight, Equiv.apply_symm_apply, sub_eq_add_neg, σ]
       rw [hsymm]
       simp only [decide_eq_decide]
       omega
@@ -999,7 +881,7 @@ private theorem plBump1D_left_inv {a c : ℝ} (ha : 0 < a) (hc : |c| < a) (x : �
   have ham : 0 < a - c := by linarith
   unfold plBump1D plBump1DInv
   by_cases h1 : x ≤ -a
-  · simp [h1]
+  · simp only [h1, ↓reduceIte]
   · by_cases h2 : x ≤ 0
     · simp only [h1, h2, ↓reduceIte]
       have hle : c + ((a + c) / a) * x ≤ c := by
@@ -1038,7 +920,7 @@ private theorem plBump1D_right_inv {a c : ℝ} (ha : 0 < a) (hc : |c| < a) (y : 
   have ham : 0 < a - c := by linarith
   unfold plBump1D plBump1DInv
   by_cases h1 : y ≤ -a
-  · simp [h1]
+  · simp only [h1, ↓reduceIte]
   · by_cases h2 : y ≤ c
     · simp only [h1, h2, ↓reduceIte]
       have hle : (a / (a + c)) * (y - c) ≤ 0 :=
@@ -1075,7 +957,7 @@ private theorem continuous_plBump1D {a : ℝ} (ha : 0 < a) {Y : Type*} [Topologi
     refine Continuous.if_le ?_ ?_ continuous_snd continuous_const fun p hp ↦ ?_
     · fun_prop
     · fun_prop
-    · simp [hp]
+    · simp only [hp, mul_zero, add_zero]
   have h2 : Continuous (fun p : Y × ℝ ↦
       if p.2 ≤ a then (if p.2 ≤ 0 then g p.1 + ((a + g p.1) / a) * p.2
         else g p.1 + ((a - g p.1) / a) * p.2) else p.2) := by
@@ -1096,9 +978,9 @@ private theorem continuous_plBump1D {a : ℝ} (ha : 0 < a) {Y : Type*} [Topologi
   refine h3.congr fun ⟨y, x⟩ ↦ ?_
   unfold plBump1D
   by_cases hA : x ≤ -a
-  · simp [hA]
+  · simp only [hA, ↓reduceIte]
   · by_cases hB : x ≤ 0
-    · simp [hA, hB, show x ≤ a by linarith]
+    · simp only [hA, ↓reduceIte, show x ≤ a by linarith, hB]
     · by_cases hC : x ≤ a <;> simp [hA, hB, hC]
 
 private theorem continuous_plBump1DInv {a : ℝ} (ha : 0 < a) {Y : Type*} [TopologicalSpace Y]
@@ -1114,7 +996,7 @@ private theorem continuous_plBump1DInv {a : ℝ} (ha : 0 < a) {Y : Type*} [Topol
         fun p ↦ hpos1 p.1).mul (continuous_snd.sub (hg.comp continuous_fst))
     · exact (continuous_const.div (continuous_const.sub (hg.comp continuous_fst))
         fun p ↦ hpos2 p.1).mul (continuous_snd.sub (hg.comp continuous_fst))
-    · simp [hp]
+    · simp only [hp, sub_self, mul_zero]
   have h2 : Continuous (fun p : Y × ℝ ↦
       if p.2 ≤ a then (if p.2 ≤ g p.1 then (a / (a + g p.1)) * (p.2 - g p.1)
         else (a / (a - g p.1)) * (p.2 - g p.1)) else p.2) := by
@@ -1139,9 +1021,9 @@ private theorem continuous_plBump1DInv {a : ℝ} (ha : 0 < a) {Y : Type*} [Topol
   unfold plBump1DInv
   have hlt := (abs_lt.1 (hgb y)).2
   by_cases hA : x ≤ -a
-  · simp [hA]
+  · simp only [hA, ↓reduceIte]
   · by_cases hB : x ≤ g y
-    · simp [hA, hB, show x ≤ a by linarith]
+    · simp only [hA, ↓reduceIte, show x ≤ a by linarith, hB]
     · by_cases hC : x ≤ a <;> simp [hA, hB, hC]
 
 /-- Construct a homeomorphism of `ℝ × ℝ` supported inside `(-a, a) × (-a, a)` moving `(0, 0)` to
@@ -1207,8 +1089,10 @@ private theorem planeOriginBump_zero {a u v : ℝ} (ha : 0 < a) (hu : |u| < a) (
     simp only [show ¬(0 : ℝ) ≤ -a by linarith, le_rfl, ↓reduceIte]
     ring
   rw [planeOriginBump_apply]
-  have h1 : max (0 : ℝ) (1 - |(0 : ℝ)| / a) * u = u := by simp
-  have h2 : max (0 : ℝ) (1 - |u - u| / (a - |u|)) * v = v := by simp
+  have h1 : max (0 : ℝ) (1 - |(0 : ℝ)| / a) * u = u := by simp only [abs_zero, zero_div, sub_zero,
+      zero_le_one, sup_of_le_right, one_mul]
+  have h2 : max (0 : ℝ) (1 - |u - u| / (a - |u|)) * v = v := by simp only [sub_self, abs_zero,
+      zero_div, sub_zero, zero_le_one, sup_of_le_right, one_mul]
   rw [h1, hpl0, h2, hpl0]
 
 private theorem planeOriginBump_eq_self {a u v : ℝ} (ha : 0 < a) (hu : |u| < a) (hv : |v| < a)
@@ -1217,16 +1101,16 @@ private theorem planeOriginBump_eq_self {a u v : ℝ} (ha : 0 < a) (hu : |u| < a
   have hpl_id_c0 : ∀ z : ℝ, plBump1D a 0 z = z := fun z ↦ by
     unfold plBump1D
     by_cases h1 : z ≤ -a
-    · simp [h1]
+    · simp only [h1, ↓reduceIte]
     · by_cases h2 : z ≤ 0
       · simp only [h1, h2, ↓reduceIte, add_zero, zero_add, div_self (ne_of_gt ha), one_mul]
       · by_cases h3 : z ≤ a
         · simp only [h1, h2, h3, ↓reduceIte, sub_zero, zero_add, div_self (ne_of_gt ha), one_mul]
-        · simp [h1, h2, h3]
+        · simp only [h1, ↓reduceIte, h2, h3]
   have hpl_out : ∀ c z : ℝ, ¬(|z| < a) → plBump1D a c z = z := fun c z hz ↦ by
     unfold plBump1D
     rcases le_or_gt z (-a) with hle | hgt
-    · simp [hle]
+    · simp only [hle, ↓reduceIte]
     · have hgt' : a ≤ z := by
         rcases le_or_gt a z with h | h
         · exact h
@@ -1244,7 +1128,7 @@ private theorem planeOriginBump_eq_self {a u v : ℝ} (ha : 0 < a) (hu : |u| < a
     have hdist : a - |u| ≤ |p.1 - u| := by
       have htri : |p.1| ≤ |p.1 - u| + |u| := by
         have := abs_add_le (p.1 - u) u
-        simpa using this
+        simpa only [ge_iff_le, sub_add_cancel] using this
       linarith [not_lt.1 hp1]
     have hφ2 : max (0 : ℝ) (1 - |p.1 - u| / (a - |u|)) * v = 0 := by
       have hdiv : 1 ≤ |p.1 - u| / (a - |u|) := (one_le_div (by linarith)).2 hdist
@@ -1280,7 +1164,7 @@ theorem plane_slh : StronglyLocallyHomogeneousSpace (ℝ × ℝ) := by
       tr.trans ((planeOriginBump ha hx₁ hy₁).trans tr.symm)
     refine ⟨h, ?_, fun ⟨x, y⟩ hxy ↦ ?_⟩
     · have htr0 : tr (x₀, y₀) = (0, 0) := by
-        change (x₀ + -x₀, y₀ + -y₀) = (0, 0); simp
+        change (x₀ + -x₀, y₀ + -y₀) = (0, 0); simp only [add_neg_cancel]
       simp only [h, Homeomorph.trans_apply, htr0, planeOriginBump_zero]
       exact Prod.ext
         ((Homeomorph.addRight (-x₀)).symm_apply_eq.2 (by simp [sub_eq_add_neg]))
@@ -1297,9 +1181,9 @@ theorem plane_slh : StronglyLocallyHomogeneousSpace (ℝ × ℝ) := by
   obtain ⟨h₂, hh₂, hsupp₂⟩ := h0_to b₁ hb₁
   refine ⟨h₁.symm.trans h₂, ?_, fun w hw ↦ ?_⟩
   · have : h₁.symm a₁ = (x₀, y₀) := h₁.symm_apply_eq.2 hh₁.symm
-    simp [this, hh₂]
+    simp only [Homeomorph.trans_apply, this, hh₂]
   · have hw1 : h₁.symm w = w := h₁.symm_apply_eq.2 (hsupp₁ w hw).symm
-    simp [hw1, hsupp₂ w hw]
+    simp only [Homeomorph.trans_apply, hw1, hsupp₂ w hw]
 
 /-- The Euclidean plane `ℝ × ℝ` has a non-torsion homeomorphism group (translation by `(1, 0)`). -/
 theorem plane_not_torsion : ¬TorsionHomeomorphismGroup (ℝ × ℝ) := by
@@ -1309,7 +1193,7 @@ theorem plane_not_torsion : ¬TorsionHomeomorphismGroup (ℝ × ℝ) := by
   have hpow : ∀ m : ℕ, ((h : (ℝ × ℝ) → (ℝ × ℝ))^[m] (0, 0)).1 = (m : ℝ) := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [iterate_zero, id_eq, CharP.cast_eq_zero]
     | succ m ih =>
       rw [Function.iterate_succ_apply']
       change ((h : _)^[m] (0, 0)).1 + 1 = (m + 1 : ℕ)
@@ -1369,7 +1253,7 @@ theorem sphere_slh :
       obtain ⟨h, hha, hsupp⟩ := hact a haU b hbU
       refine ⟨eS.symm.trans (h.trans eS), by simp [hha], fun w hw ↦ ?_⟩
       have hws : eS.symm w ∉ U := fun hmem ↦ hw ⟨eS.symm w, hmem, eS.apply_symm_apply w⟩
-      simp [hsupp (eS.symm w) hws]
+      simp only [Homeomorph.trans_apply, hsupp (eS.symm w) hws, Homeomorph.apply_symm_apply]
   refine ⟨fun x W hWo hxW ↦ ?_⟩
   obtain ⟨g, hgx⟩ := TopologyByExample.PolishSpaces.sphere_homogeneous.out
     (eS (OnePoint.some (0, 0))) x
@@ -1381,7 +1265,7 @@ theorem sphere_slh :
     obtain ⟨h, hha, hsupp⟩ := hact a haU b hbU
     refine ⟨g.symm.trans (h.trans g), by simp [hha], fun w hw ↦ ?_⟩
     have hwg : g.symm w ∉ U := fun hmem ↦ hw ⟨g.symm w, hmem, g.apply_symm_apply w⟩
-    simp [hsupp (g.symm w) hwg]
+    simp only [Homeomorph.trans_apply, hsupp (g.symm w) hwg, Homeomorph.apply_symm_apply]
 
 /-! ### 5. Concrete wrappers for rigid-dendrite disjoint sums -/
 

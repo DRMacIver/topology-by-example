@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
-public import TopologyByExample.Theorems.HajnalFreeSet
+public import TopologyByExample.Theorems.SparseTwin011
 
 /-!
 # Countable powers of the number of open subsets

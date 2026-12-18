@@ -5,22 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Algebra.Group.ContinuousDiv
-public import Mathlib.Topology.Algebra.Group.Pointwise
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Instances.Int
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Theorems.CardinalityBounds
-public import TopologyByExample.Theorems.Connectedness
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.OrdinalCardinalities
+import TopologyByExample.Theorems.SparseTwin022
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Luzin sets and related constructions
@@ -147,7 +136,7 @@ theorem exists_enumeration [SecondCountableTopology X] (hCH : continuum.{0} = al
 /-- Countable subsets of a perfect T1 space are meagre. -/
 theorem isMeagre_of_countable [T1Space X] [PerfectSpace X] {S : Set X}
     (hS : S.Countable) : IsMeagre S := by
-  have he : S = ⋃ x ∈ S, ({x} : Set X) := by simp
+  have he : S = ⋃ x ∈ S, ({x} : Set X) := by simp only [biUnion_of_singleton]
   rw [he]
   apply isMeagre_biUnion hS
   intro x _
@@ -296,7 +285,7 @@ theorem omegaCovers_insert {U : ℕ → Set X} {S : Set X} {x : X}
   obtain ⟨hsub, hxn⟩ := mem_iUnion.mp hn
   exact ⟨n, fun y hy ↦ by
     by_cases hyx : y = x
-    · simpa [hyx] using hxn
+    · simpa only [hyx] using hxn
     · exact hsub (Finset.mem_erase.mpr ⟨hyx, hy⟩)⟩
 
 omit [TopologicalSpace X] in
@@ -398,7 +387,7 @@ theorem cardinal_openSequences {Y : Type} [TopologicalSpace Y] [SecondCountableT
   open Cardinal in
   calc
     #(OpenSequences Y) = (#(TopologicalSpace.Opens Y) ^ aleph0) ^ aleph0 := by
-      simp [OpenSequences]
+      simp only [OpenSequences, mk_pi, prod_const, lift_eq_id, id_eq, mk_eq_aleph0]
     _ ≤ (continuum ^ aleph0) ^ aleph0 := power_le_power_right
       (power_le_power_right ho)
     _ = continuum := by rw [continuum_power_aleph0, continuum_power_aleph0]
@@ -547,7 +536,7 @@ theorem through_eq_insert (S : Set X) (p : OmegaOne → Stage X) (a : OmegaOne) 
   have he : (fun b ↦ (p b).point) '' Iio a =
       range (fun b : Iio a ↦ (p b).point) := by
     ext x
-    simp
+    simp only [mem_image, mem_Iio, mem_range, Subtype.exists, exists_prop]
   rw [← insert_Iio, image_insert_eq, union_insert, he]
   rfl
 
@@ -730,7 +719,8 @@ namespace TopologyByExample.LuzinRealSubsets
 theorem not_countable_cantor : ¬(Set.univ : Set (ℕ → Bool)).Countable := by
   intro hu
   have hb := Cardinal.mk_le_aleph0_iff.mpr (countable_univ_iff.mp hu)
-  have hc : continuum ≤ aleph0 := by simpa [Cardinal.mk_arrow] using hb
+  have hc : continuum ≤ aleph0 := by simpa only [mk_pi, mk_fintype, Fintype.card_bool,
+      Nat.cast_ofNat, prod_const, lift_eq_id, id_eq, mk_eq_aleph0, two_power_aleph0] using hb
   exact Cardinal.aleph0_lt_continuum.not_ge hc
 
 /-- Every compact subset of a real Luzin set is countable. -/
@@ -747,7 +737,8 @@ theorem compact_countable {L : Set ℝ} (hL : IsLuzinSet L)
   have hBg : IsGδ B := by
     have he : B = A ∩ ⋂ q : ℚ, ({(q : ℝ)} : Set ℝ)ᶜ := by
       ext x
-      simp [B, D, eq_comm]
+      simp only [mem_sdiff, mem_range, eq_comm, not_exists, mem_inter_iff, mem_iInter,
+          mem_compl_iff, mem_singleton_iff, B, D]
     rw [he]
     exact hAc.isClosed.isGδ.inter (IsGδ.iInter fun q ↦ (isClosed_singleton.isOpen_compl).isGδ)
   let : PolishSpace B := hBg.polishSpace

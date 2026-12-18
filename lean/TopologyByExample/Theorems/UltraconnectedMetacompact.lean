@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Metacompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Shrinking point-finite covers and compactness of ultraconnected metacompact spaces

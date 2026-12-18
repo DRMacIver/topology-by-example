@@ -6,12 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.RigidEnvelope
-public import TopologyByExample.Theorems.ApexConsequences
-public import TopologyByExample.Theorems.CountableObstructions
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.WeakConvergence
-public import Mathlib.Topology.ExtremallyDisconnected
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.DomainTheoryProperties
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 
 /-!

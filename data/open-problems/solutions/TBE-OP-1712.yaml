@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1712
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.allSigmaNGtContinuumEquivCH_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): CH holds and for every n >= 2 every
+  n-uniform hypergraph on a vertex set of cardinality <= c = aleph_1 is colored by the identity map.

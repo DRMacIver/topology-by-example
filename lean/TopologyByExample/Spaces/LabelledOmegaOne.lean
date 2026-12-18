@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 
 /-!

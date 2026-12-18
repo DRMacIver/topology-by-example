@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KhalimskyFan
-  module: TopologyByExample.Spaces.KhalimskyFan
+  module: TopologyByExample.Spaces.LeafBundle007
 forms:
   subject: the Khalimsky fan
 ---

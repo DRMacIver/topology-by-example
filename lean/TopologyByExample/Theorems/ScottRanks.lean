@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CountableScottSobriety
-import all TopologyByExample.Theorems.CountableScottSobriety
+public import TopologyByExample.Theorems.SparseTwin047
+import all TopologyByExample.Theorems.SparseTwin047
 
 /-!
 # Countable ranks for sequences in Scott spaces

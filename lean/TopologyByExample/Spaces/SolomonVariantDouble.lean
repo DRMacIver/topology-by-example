@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ScatteredDoubleGraph
+public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SolomonVariant
+public import TopologyByExample.Spaces.TinyBundle008
+public import TopologyByExample.Theorems.TinyBundle038
 
 /-!
 # A countably metacompact double with clopen-inseparable apexes

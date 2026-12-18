@@ -1,0 +1,305 @@
+zero-dimensional ~completely-regular
+urysohn ~t2
+unique-sequential-limits ~t1
+ultraconnected ~normal
+ultraconnected ~path-connected
+ultraconnected ~strongly-connected
+totally-separated ~functionally-hausdorff
+totally-separated ~totally-disconnected
+totally-path-disconnected ~t1
+totally-disconnected ~has-countable-dispersion-set
+totally-disconnected ~totally-path-disconnected
+t2 ~kc-square
+t1 ~t0
+strongly-connected ~connected
+strongly-connected ~pseudocompact
+sigma-locally-finite-base ~first-countable
+sigma-locally-compact ~sigma-compact
+sigma-locally-compact ~weakly-locally-compact
+sigma-compact ~lindelof
+sequentially-discrete ~totally-path-disconnected
+sequentially-discrete ~unique-sequential-limits
+sequentially-compact ~countably-compact
+sequential ~countable-tightness
+separable ~countable-chain-condition
+second-countable ~lindelof
+second-countable ~separable
+second-countable ~sigma-locally-finite-base
+scattered ~t0
+regular ~coherent
+regular ~semiregular
+perfectly-normal ~completely-normal
+perfectly-normal ~completely-regular
+perfectly-normal ~countably-paracompact
+path-connected ~connected
+paracompact ~countably-paracompact
+paracompact ~metacompact
+metrizable ~paracompact
+metrizable ~sigma-locally-finite-base
+metrizable ~t2
+metacompact ~countably-metacompact
+locally-relatively-compact ~weakly-locally-compact
+locally-path-connected ~locally-connected
+locally-compact ~weakly-locally-compact
+locally-arc-connected ~locally-path-connected
+kc-square ~kc-space
+kc-space ~coherent
+kc-space ~unique-sequential-limits
+hyperconnected ~countable-chain-condition
+hyperconnected ~extremally-disconnected
+hyperconnected ~locally-connected
+hyperconnected ~strongly-connected
+has-dispersion-point ~biconnected
+has-dispersion-point ~has-countable-dispersion-set
+functionally-hausdorff ~urysohn
+fully-t4 ~normal
+fully-t4 ~paracompact
+fully-normal ~fully-t4
+fully-normal ~t1
+frechet-urysohn ~sequential
+first-countable ~frechet-urysohn
+discrete ~completely-metrizable
+discrete ~extremally-disconnected
+countably-paracompact ~countably-metacompact
+countably-compact ~countably-paracompact
+countably-compact ~limit-point-compact
+countably-compact ~pseudocompact
+countable ~cardinality-less-than-c
+countable ~countable-tightness
+countable ~has-countable-dispersion-set
+countable ~separable
+countable ~sigma-compact
+completely-regular ~regular
+completely-normal ~coherent
+completely-normal ~normal
+completely-metrizable ~metrizable
+compact ~countably-compact
+compact ~locally-relatively-compact
+compact ~sigma-compact
+cardinality-less-than-c cardinality-c
+cardinality-less-than-c ~cardinality-at-most-2-to-c
+cardinality-c ~cardinality-at-most-2-to-c
+biconnected ~connected
+arc-connected ~path-connected
+anticompact ~coherent
+zero-dimensional t0 ~totally-separated
+zero-dimensional locally-connected ~extremally-disconnected
+zero-dimensional locally-connected ~locally-compact
+zero-dimensional locally-connected ~locally-path-connected
+zero-dimensional locally-connected ~sigma-locally-finite-base
+zero-dimensional connected ~hyperconnected
+weakly-locally-compact t2 ~completely-regular
+weakly-locally-compact sigma-compact ~sigma-locally-compact
+weakly-locally-compact regular ~completely-regular
+weakly-locally-compact regular ~locally-compact
+weakly-locally-compact regular ~locally-relatively-compact
+weakly-locally-compact perfectly-normal ~first-countable
+weakly-locally-compact paracompact ~locally-relatively-compact
+weakly-locally-compact metrizable ~completely-metrizable
+weakly-locally-compact lindelof ~sigma-compact
+weakly-locally-compact kc-square ~t2
+weakly-locally-compact kc-space ~locally-relatively-compact
+weakly-locally-compact anticompact ~first-countable
+unique-sequential-limits sequential ~kc-space
+unique-sequential-limits path-connected ~arc-connected
+unique-sequential-limits locally-path-connected ~locally-arc-connected
+unique-sequential-limits first-countable ~t2
+unique-sequential-limits countable ~coherent
+unique-sequential-limits cardinality-less-than-c ~totally-path-disconnected
+ultraconnected sigma-locally-finite-base ~countable-chain-condition
+ultraconnected locally-relatively-compact ~compact
+ultraconnected has-countable-dispersion-set ~sigma-compact
+ultraconnected countably-metacompact ~countably-compact
+ultraconnected countably-compact ~sequentially-compact
+ultraconnected biconnected ~compact
+totally-path-disconnected path-connected ~anticompact
+totally-path-disconnected path-connected ~biconnected
+totally-path-disconnected locally-path-connected ~discrete
+totally-disconnected locally-connected ~discrete
+totally-disconnected connected ~discrete
+totally-disconnected coherent ~unique-sequential-limits
+t2 separable ~cardinality-at-most-2-to-c
+t2 paracompact ~normal
+t2 extremally-disconnected ~sequentially-discrete
+t2 extremally-disconnected ~totally-separated
+t1 scattered ~totally-disconnected
+t1 normal ~completely-regular
+t1 limit-point-compact ~countably-compact
+t1 fully-t4 ~fully-normal
+t1 countable ~metacompact
+t1 countable ~totally-path-disconnected
+t1 biconnected ~totally-path-disconnected
+t1 anticompact ~kc-square
+t1 anticompact ~sequentially-discrete
+t0 regular ~urysohn
+t0 completely-regular ~functionally-hausdorff
+strongly-connected normal ~ultraconnected
+strongly-connected functionally-hausdorff ~totally-separated
+strongly-connected completely-regular ~zero-dimensional
+sigma-locally-finite-base regular ~perfectly-normal
+sigma-locally-finite-base locally-relatively-compact ~countably-paracompact
+sigma-locally-finite-base lindelof ~second-countable
+sigma-locally-finite-base countably-paracompact ~paracompact
+sigma-locally-finite-base countably-metacompact ~metacompact
+sigma-locally-finite-base countable-chain-condition ~second-countable
+sigma-compact kc-space ~metacompact
+sigma-compact anticompact ~countable
+sequentially-discrete sequentially-compact ~first-countable
+sequentially-discrete sequential ~discrete
+sequentially-discrete scattered ~anticompact
+sequentially-discrete perfectly-normal ~anticompact
+sequentially-discrete countable ~anticompact
+sequentially-compact extremally-disconnected ~countable-chain-condition
+sequentially-compact extremally-disconnected ~locally-connected
+sequentially-compact anticompact ~compact
+sequential extremally-disconnected ~locally-connected
+sequential countably-compact ~sequentially-compact
+sequential anticompact ~locally-compact
+sequential anticompact ~locally-path-connected
+separable metacompact ~lindelof
+semiregular extremally-disconnected ~zero-dimensional
+second-countable scattered ~countable
+second-countable has-countable-dispersion-set ~cardinality-at-most-2-to-c
+scattered path-connected ~strongly-connected
+scattered metrizable ~completely-metrizable
+scattered locally-arc-connected ~discrete
+scattered hyperconnected ~locally-path-connected
+scattered countable-chain-condition ~separable
+scattered compact ~sequentially-compact
+scattered biconnected ~strongly-connected
+scattered arc-connected ~anticompact
+scattered ~anticompact ~second-category
+scattered ~compact ~second-category
+regular paracompact ~normal
+regular normal ~completely-regular
+regular lindelof ~paracompact
+regular countable ~perfectly-normal
+pseudocompact normal ~limit-point-compact
+pseudocompact fully-t4 ~sigma-locally-compact
+perfectly-normal lindelof ~countable-chain-condition
+perfectly-normal countably-compact ~countable-chain-condition
+perfectly-normal countably-compact ~first-countable
+path-connected anticompact ~strongly-connected
+paracompact normal ~fully-t4
+paracompact countable-chain-condition ~lindelof
+normal countably-metacompact ~countably-paracompact
+metacompact countably-compact ~compact
+locally-relatively-compact lindelof ~paracompact
+locally-relatively-compact hyperconnected ~compact
+locally-relatively-compact anticompact ~sigma-locally-finite-base
+locally-path-connected connected ~path-connected
+locally-connected has-dispersion-point ~locally-path-connected
+locally-connected completely-metrizable ~locally-path-connected
+locally-connected biconnected ~strongly-connected
+locally-compact kc-space ~t2
+locally-arc-connected cardinality-less-than-c ~discrete
+locally-arc-connected biconnected ~discrete
+locally-arc-connected anticompact ~discrete
+lindelof countably-paracompact ~paracompact
+lindelof countably-metacompact ~metacompact
+limit-point-compact biconnected ~pseudocompact
+hyperconnected has-dispersion-point ~second-category
+hyperconnected has-countable-dispersion-set ~separable
+hyperconnected countably-paracompact ~countably-compact
+hyperconnected completely-normal ~locally-compact
+hyperconnected completely-normal ~locally-path-connected
+has-dispersion-point ~t0 ~zero-dimensional
+has-countable-dispersion-set arc-connected ~separable
+functionally-hausdorff cardinality-less-than-c ~totally-separated
+first-countable countable ~second-countable
+extremally-disconnected connected ~hyperconnected
+discrete ~connected ~second-category
+countable compact ~sequentially-compact
+connected cardinality-less-than-c ~strongly-connected
+completely-regular cardinality-less-than-c ~zero-dimensional
+completely-metrizable cardinality-less-than-c ~scattered
+completely-metrizable ~anticompact ~second-category
+cardinality-less-than-c arc-connected ~anticompact
+biconnected arc-connected ~anticompact
+biconnected ~extremally-disconnected ~t0
+arc-connected anticompact ~discrete
+zero-dimensional connected ~cardinality-less-than-c ~locally-arc-connected
+weakly-locally-compact totally-disconnected t2 ~zero-dimensional
+weakly-locally-compact t2 biconnected ~anticompact
+weakly-locally-compact regular anticompact ~zero-dimensional
+weakly-locally-compact regular ~anticompact ~second-category
+weakly-locally-compact paracompact connected ~lindelof
+weakly-locally-compact hyperconnected anticompact ~separable
+ultraconnected biconnected ~anticompact ~has-dispersion-point
+totally-path-disconnected second-category path-connected ~has-dispersion-point
+totally-disconnected sigma-compact normal ~zero-dimensional
+totally-disconnected locally-compact countable ~first-countable
+totally-disconnected locally-compact ~scattered ~second-category
+t2 first-countable countably-compact ~regular
+t2 extremally-disconnected compact cardinality-c
+t1 locally-connected biconnected ~hyperconnected
+t0 sigma-locally-finite-base regular ~metrizable
+t0 separable semiregular ~cardinality-at-most-2-to-c
+t0 second-countable ~cardinality-c ~cardinality-less-than-c
+t0 locally-compact anticompact ~scattered
+sigma-compact perfectly-normal has-countable-dispersion-set ~cardinality-at-most-2-to-c
+separable semiregular has-countable-dispersion-set ~cardinality-at-most-2-to-c
+separable semiregular anticompact ~cardinality-at-most-2-to-c
+separable locally-connected biconnected ~has-countable-dispersion-set
+separable completely-metrizable biconnected ~has-countable-dispersion-set
+second-category hyperconnected countably-metacompact ~countably-compact
+second-category hyperconnected countable ~path-connected
+scattered paracompact has-dispersion-point ~compact
+scattered paracompact completely-regular ~zero-dimensional
+scattered locally-connected connected ~strongly-connected
+scattered locally-connected completely-normal ~locally-path-connected
+scattered locally-compact countable ~first-countable
+scattered hyperconnected completely-normal ~countable-tightness
+scattered connected completely-normal ~strongly-connected
+scattered connected compact ~strongly-connected
+regular path-connected locally-arc-connected ~arc-connected
+regular countably-compact ~second-category ~zero-dimensional
+pseudocompact countably-paracompact completely-regular ~countably-compact
+pseudocompact completely-regular ~anticompact ~second-category
+pseudocompact completely-regular ~first-countable ~second-category
+perfectly-normal has-countable-dispersion-set countably-compact ~cardinality-at-most-2-to-c
+path-connected has-dispersion-point ~hyperconnected ~ultraconnected
+normal metacompact locally-compact ~locally-relatively-compact
+normal locally-connected has-dispersion-point ~completely-normal
+normal locally-arc-connected connected ~arc-connected
+normal compact biconnected ~strongly-connected
+locally-compact hyperconnected biconnected ~locally-path-connected
+locally-compact has-dispersion-point countable ~first-countable
+locally-compact biconnected ~completely-metrizable ~second-category
+locally-compact anticompact ~completely-metrizable ~second-category
+hyperconnected countable-tightness completely-normal ~first-countable
+hyperconnected completely-normal biconnected ~anticompact
+hyperconnected completely-normal anticompact ~countable
+hyperconnected completely-normal ~second-category ~separable
+biconnected ~completely-normal ~has-dispersion-point ~t1
+biconnected ~has-dispersion-point ~locally-connected ~t1
+zero-dimensional locally-connected has-countable-dispersion-set compact ~countable
+unique-sequential-limits sequential separable ~cardinality-c ~cardinality-less-than-c
+unique-sequential-limits locally-compact hyperconnected has-countable-dispersion-set ~completely-regular
+unique-sequential-limits locally-compact has-countable-dispersion-set coherent ~t2
+unique-sequential-limits locally-compact has-countable-dispersion-set ~first-countable ~second-category
+t2 sigma-compact second-category biconnected ~anticompact
+t2 sigma-compact normal biconnected ~anticompact
+t2 sequentially-compact countable-chain-condition compact ~cardinality-at-most-2-to-c
+t2 sequential completely-normal compact ~frechet-urysohn
+t2 perfectly-normal lindelof ~cardinality-c ~cardinality-less-than-c
+t2 lindelof first-countable ~cardinality-c ~cardinality-less-than-c
+t2 first-countable countable-chain-condition ~cardinality-c ~cardinality-less-than-c
+t2 extremally-disconnected countable-tightness compact ~first-countable
+t2 extremally-disconnected completely-normal compact ~first-countable
+t2 extremally-disconnected compact cardinality-less-than-c ~first-countable
+t2 countable-tightness countable-chain-condition compact ~cardinality-at-most-2-to-c
+t2 countable-chain-condition completely-normal compact ~cardinality-at-most-2-to-c
+t1 second-category hyperconnected first-countable ~anticompact
+t1 second-category countable connected ~arc-connected
+t1 locally-compact coherent biconnected ~t2
+t1 hyperconnected first-countable biconnected ~anticompact
+t1 first-countable compact ~cardinality-c ~cardinality-less-than-c
+t1 first-countable coherent biconnected ~kc-space
+t0 normal locally-connected has-dispersion-point ~scattered
+separable semiregular scattered ~cardinality-c ~cardinality-less-than-c
+separable scattered perfectly-normal paracompact ~countable
+scattered regular lindelof first-countable ~countable
+scattered paracompact normal connected ~strongly-connected
+t2 sequential countable-chain-condition compact ~cardinality-c ~cardinality-less-than-c
+t1 separable second-category hyperconnected biconnected ~arc-connected

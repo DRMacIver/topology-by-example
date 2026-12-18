@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CountableDenseExtensionBingExampleH.Space
-  module: TopologyByExample.Spaces.CountableDenseExtensionBingExampleH
+  module: TopologyByExample.Spaces.LeafBundle009
 forms:
   subject: 'the countable dense extension of Bing''s Example H'
 ---

@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Irreducible Suslin–Fedorchuk compactum under `ST ∧ 𝔰 = ℵ₁ ∧ 2^{ℵ₁} = 𝔠`
@@ -495,7 +491,7 @@ private theorem closedEmbedding_pi_zeroDimensional {J A : Type} {Y : J → Type}
       (by
         rintro _ ⟨F, t, ht, rfl⟩
         have hEq : Set.pi (F : Set J) t = ⋂ i ∈ F, (fun g : ∀ i, Y i ↦ g i) ⁻¹' t i := by
-          ext g; simp
+          ext g; simp only [Set.mem_pi, SetLike.mem_coe, mem_iInter, mem_preimage]
         rw [hEq]
         exact isClopen_biInter_finset fun i hi ↦ (ht i hi).preimage (continuous_apply i)) ?_
     refine isTopologicalBasis_of_isOpen_of_nhds
@@ -653,16 +649,17 @@ private theorem resNbhd_inter_same {Z : Type} {h : Z → Z → Bool} {p : Z}
   ext ⟨q, s⟩
   simp only [mem_inter_iff, resNbhd, mem_ofPred_eq]
   by_cases hqp : q = p
-  · subst hqp; simp
-  · simp [hqp, and_assoc, and_left_comm]
+  · subst hqp; simp only [true_and, ne_eq, not_true_eq_false, false_and, and_false, or_false]
+  · simp only [hqp, false_and, ne_eq, not_false_eq_true, true_and, false_or, and_left_comm,
+      and_assoc]
 
 private theorem resNbhd_univ_eq {Z : Type} {h : Z → Z → Bool} {p : Z} {U : Set Z} (hp : p ∈ U) :
     resNbhd h p U Set.univ = Prod.fst ⁻¹' U := by
   ext ⟨q, s⟩
   simp only [resNbhd, mem_ofPred_eq, mem_univ, and_true, mem_preimage]
   by_cases hqp : q = p
-  · subst hqp; simp [hp]
-  · simp [hqp]
+  · subst hqp; simp only [hp, ne_eq, not_true_eq_false, and_false, or_false]
+  · simp only [hqp, ne_eq, not_false_eq_true, and_true, false_or]
 
 section WatsonBool
 
@@ -837,10 +834,12 @@ private theorem isClopen_resNbhd {h : Z → Z → Bool} {p : Z} {U : Set Z} {V :
     ext ⟨q, s⟩
     simp only [mem_compl_iff, mem_union, mem_preimage, resNbhd, mem_ofPred_eq]
     by_cases hqp : q = p
-    · subst hqp; simp [hpU]
+    · subst hqp; simp only [true_and, hpU, ne_eq, not_true_eq_false, false_and, and_false,
+        or_false, false_or]
     · by_cases hqU : q ∈ U
-      · simp [hqp, hqU]
-      · simp [hqp, hqU]
+      · simp only [hqp, false_and, hqU, ne_eq, not_false_eq_true, true_and, false_or,
+          not_true_eq_false]
+      · simp only [hqp, false_and, hqU, ne_eq, not_false_eq_true, true_and, or_self, or_false]
   rw [hEq]
   exact (continuous_fst_resTop.isOpen_preimage Uᶜ hUcl.isClosed.isOpen_compl).union
     (isOpen_resNbhd hUcl.isOpen hpU hVcl.isClosed.isOpen_compl)
@@ -1245,7 +1244,8 @@ private theorem stage_limit_isClosedEmbedding {X₀ : Type}
         ∀ (α γ : Iio β) (h : α.val ≤ γ.val), restrict h (f γ) = f α} =
         ⋂ (α : Iio β) (γ : Iio β) (h : α.val ≤ γ.val),
           {f : ∀ α : Iio β, Carrier X₀ α.val | restrict h (f γ) = f α} := by
-      ext f; simp
+      ext f; simp only [Subtype.coe_le_coe, Subtype.forall, mem_Iio, Subtype.mk_le_mk,
+          mem_ofPred_eq, iInter_coe_set, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun α ↦ isClosed_iInter fun γ ↦ isClosed_iInter fun h ↦ ?_
     exact isClosed_eq ((hcont α γ h).comp (continuous_apply γ)) (continuous_apply α)
@@ -1301,7 +1301,7 @@ private theorem topTop_isClosedEmbedding_aux {X₀ : Type}
         ∀ (α γ : OmegaOne) (h : α ≤ γ), restrict h (f γ) = f α} =
         ⋂ (α : OmegaOne) (γ : OmegaOne) (h : α ≤ γ),
           {f : ∀ α : OmegaOne, Carrier X₀ α | restrict h (f γ) = f α} := by
-      ext f; simp
+      ext f; simp only [mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun α ↦ isClosed_iInter fun γ ↦ isClosed_iInter fun h ↦ ?_
     exact isClosed_eq ((hcont α γ h).comp (continuous_apply γ)) (continuous_apply α)

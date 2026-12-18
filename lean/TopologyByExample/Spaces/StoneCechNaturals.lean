@@ -5,20 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Logic.Equiv.List
-import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.ExtremallyDisconnected
-import Mathlib.Topology.Sequences
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Stone–Čech compactification of the natural numbers

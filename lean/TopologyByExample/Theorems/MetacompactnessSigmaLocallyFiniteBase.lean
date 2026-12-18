@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable metacompactness with a σ-locally finite base

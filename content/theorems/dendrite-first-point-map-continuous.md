@@ -9,7 +9,7 @@ references:
 ---
 ## Statement
 
-Let $X$ be a [locally path connected](../properties/locally-path-connected.md) Hausdorff [arc connected](../properties/arc-connected.md) space containing no [simple closed curve](no-circle-unique-arcs.md), and let $K \subseteq X$ be nonempty, closed, and connected. Write $[x, y]$ for the [unique arc](no-circle-unique-arcs.md) between distinct points $x, y \in X$, and $[x, x] = \{x\}$. For each $x \in X$, there is a unique point $r_K(x) \in K$ satisfying
+Let $X$ be a [locally path connected](../properties/locally-path-connected.md) Hausdorff [injectively path connected](../properties/injectively-path-connected.md) space containing no [simple closed curve](no-circle-unique-arcs.md), and let $K \subseteq X$ be nonempty, closed, and connected. Write $[x, y]$ for the [unique arc](no-circle-unique-arcs.md) between distinct points $x, y \in X$, and $[x, x] = \{x\}$. For each $x \in X$, there is a unique point $r_K(x) \in K$ satisfying
 $$[x, r_K(x)] \cap K = \{r_K(x)\}.$$
 The resulting map $r_K : X \to X$ is continuous and takes its values in $K$.
 

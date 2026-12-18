@@ -225,7 +225,11 @@
 {% macro algorithm(sid) %}
 {% if site.c.slices[sid].sparse %}
 {% set ss = site.study_summary(sid) %}
-{% if ss.coverage_verified %}Every space has one of the {{ ss.candidates }} candidate combinations. The {{ ss.occurring }} displayed examples give a lower bound; hence between {{ ss.occurring }} and {{ ss.candidates }} combinations occur. {{ site.see_lean("slice-correctness", sid, root, "Classification") }} · {{ site.see_lean("slice-coverage", sid, root, "Coverage") }} · {{ site.see_lean("slice-bounds", sid, root, "Bounds") }}.{% else %}The candidate cover has not yet been verified.{% endif %}
+{% if ss.coverage_verified and site.c.slices[sid].sparse.manifest.get("external_sat") %}
+A SAT solver enumerated the {{ ss.candidates }} combinations compatible with the proved implications.
+The examples establish that at least {{ ss.occurring }} combinations occur.
+The enumeration and the construction of examples are checked outside Lean using the formalized theorems and examples.
+{% elif ss.coverage_verified %}Every space has one of the {{ ss.candidates }} candidate combinations. The {{ ss.occurring }} displayed examples give a lower bound; hence between {{ ss.occurring }} and {{ ss.candidates }} combinations occur. {{ site.see_lean("slice-correctness", sid, root, "Classification") }} · {{ site.see_lean("slice-coverage", sid, root, "Coverage") }} · {{ site.see_lean("slice-bounds", sid, root, "Bounds") }}.{% else %}The candidate cover has not yet been verified.{% endif %}
 {% else %}
 {% set ss = site.study_summary(sid) %}
 {% if site.slice_algorithm(sid) %}

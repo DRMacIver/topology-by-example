@@ -8,7 +8,7 @@ module
 public import Mathlib.Order.Zorn
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SparseTwin005
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.PolishSpacesClassic2

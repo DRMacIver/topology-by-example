@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Theorems.HausdorffPathImage
-public import TopologyByExample.Theorems.SmallDiagonal
-public import TopologyByExample.Spaces.OmegaOne
-public import Mathlib.Topology.UrysohnsLemma
+public import TopologyByExample.Theorems.ConvergentFreeSequence
+import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 
 /-!
 # Reflecting Lindelöf covers off a small diagonal

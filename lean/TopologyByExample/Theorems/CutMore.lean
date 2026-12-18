@@ -6,45 +6,66 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.AlteredLongRay
-public import TopologyByExample.Spaces.Brooms
-public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
-public import TopologyByExample.Spaces.DeletedDiameter
-public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DoubleOriginPlane
-public import TopologyByExample.Spaces.Earring
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.GolombSpace
 public import TopologyByExample.Spaces.Gustin
-public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.IntegerBroom
-public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.KhalimskyLine
-public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.NestedAngles
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RationalTangentDisc
-public import TopologyByExample.Spaces.RealPower
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.SineCurves
-public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.RigidCompactCombAttachment
+public import TopologyByExample.Spaces.SparseTwin029
+public import TopologyByExample.Spaces.SparseTwin052
 public import TopologyByExample.Spaces.WeakHilbert
-public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.CutPointProduct
-public import TopologyByExample.Theorems.CutPoints
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.ManyOriginsCardinality
+import TopologyByExample.Spaces.HalfOpenInterval
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Theorems.CutMore`
+
+Sparse DAG bundle of 2 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.CutPointProduct
+section _Consolidated_001
+
+/-!
+# Cut points in products
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+namespace TopologyByExample
+
+/-- A product with a cut point must have a subsingleton factor. -/
+theorem subsingleton_factor_of_hasCutPoint {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (h : HasCutPoint (X × Y)) : Subsingleton X ∨ Subsingleton Y := by
+  by_contra! hn
+  let := hn.1
+  let := hn.2
+  obtain ⟨hx, hy⟩ := preconnectedSpace_prod_iff.mp h.toPreconnectedSpace
+  obtain ⟨p, hp⟩ := h.exists_point
+  exact hp (Spaces.RigidCompactCombAttachment.preconnected_punctured_product p)
+
+end TopologyByExample
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Theorems.CutMore
+section _Consolidated_002
 
 /-!
 # Cut points and connected complements
@@ -254,8 +275,13 @@ theorem longCircle : ¬HasCutPoint (OnePoint OpenLongRay) := by
     convert h.union ∞ (mem_insert _ _) (mem_insert _ _) k using 1
     ext x
     cases x with
-    | infty => simp
-    | coe x => simp
+    | infty => simp only [mem_compl_iff, mem_singleton_iff, OnePoint.infty_ne_coe,
+        not_false_eq_true, union_insert, mem_union, mem_insert_iff, mem_image, mem_Iio,
+        OnePoint.coe_ne_infty, and_false, exists_const, or_false, mem_Ioi, insert_eq_of_mem]
+    | coe x => simp only [mem_compl_iff, mem_singleton_iff, OnePoint.some_eq_iff, union_insert,
+        mem_union, mem_insert_iff, mem_image, mem_Iio, OnePoint.coe_ne_infty, and_false,
+        exists_const, or_false, mem_Ioi, insert_eq_of_mem, exists_eq_right, false_or,
+        lt_or_lt_iff_ne, ne_eq]
 
 
 /-- In a Hausdorff space where any two nonempty open sets have intersecting closures,
@@ -500,7 +526,7 @@ theorem anglesEnd : ¬CutPointSpace NestedAngles := by
   intro h
   obtain ⟨n, hn⟩ := mem_iUnion.mp h
   rcases hn with h | h
-  · simpa using h.2.2
+  · simpa only [zero_div, sub_zero, zero_ne_one] using h.2.2
   · exact (by positivity : 0 < (1 : ℝ) / (n + 2)).ne h.2
 
 open WheelDetachedSpokes in
@@ -556,7 +582,7 @@ private theorem half_not_integer : (1 / 2 : ℝ) ∉ integerPoints := by
 open Collapse in
 /-- Removing the collapsed integers separates positive from negative representatives. -/
 theorem bouquet : HasCutPoint CountableBouquet := by
-  have h0 : (0 : ℝ) ∈ integerPoints := ⟨0, by simp⟩
+  have h0 : (0 : ℝ) ∈ integerPoints := ⟨0, by simp only [Int.cast_zero]⟩
   let f := Collapse.mk integerPoints
   let U := integerPointsᶜ ∩ Iio 0
   let V := integerPointsᶜ ∩ Ioi 0
@@ -566,7 +592,7 @@ theorem bouquet : HasCutPoint CountableBouquet := by
     isOpen_Ioi) (fun _ hx hn ↦ (hx.1 hn).elim)
   have hn : -(1 / 2 : ℝ) ∉ integerPoints := by
     rintro ⟨z, hz⟩
-    exact half_not_integer ⟨-z, by simp [hz]⟩
+    exact half_not_integer ⟨-z, by simp only [Int.cast_neg, hz, one_div, neg_neg]⟩
   refine ⟨f 0, split hu hv ?_ ?_ ?_ ?_⟩
   · intro x hx
     obtain ⟨z, rfl⟩ := surjective_mk x
@@ -628,7 +654,8 @@ theorem lines (e : (ℝ × ℝ) ≃ X)
   refine via (A := range f) (isPreconnected_range (hl _ _ one_ne_zero)) ?_ ?_
   · rintro _ ⟨t, rfl⟩ he
     have h := congrArg Prod.fst (e.injective he)
-    simp [a] at h
+    simp only [Prod.smul_mk, smul_eq_mul, mul_zero, mul_one, Prod.mk_add_mk, add_zero, zero_add,
+        add_eq_left, one_ne_zero, a] at h
   · intro x hx
     obtain ⟨x, rfl⟩ := e.surjective x
     obtain ⟨s, hs, he⟩ : ∃ s : ℝ, s ≠ 0 ∧ x.2 + (p.1 - x.1) * s ≠ p.2 := by
@@ -646,7 +673,9 @@ theorem lines (e : (ℝ × ℝ) ≃ X)
       exact he ((show p.1 - x.1 = t by linarith).symm ▸ h2)
     · let t := p.1 + 1 - x.1
       refine ⟨_, ⟨x.2 + t * s, ?_⟩, mem_range_self t⟩
-      simp [f, g, a, t, Prod.ext_iff]
+      simp only [Prod.smul_mk, smul_eq_mul, mul_zero, mul_one, Prod.mk_add_mk, add_zero, zero_add,
+          EmbeddingLike.apply_eq_iff_eq, Prod.ext_iff, Prod.fst_add, add_sub_cancel, Prod.snd_add,
+          and_self, f, a, t, g]
 
 /-- Nonhorizontal lines suffice for the deleted diameter topology. -/
 theorem diameter : ¬HasCutPoint DeletedDiameter :=
@@ -693,7 +722,8 @@ theorem noHub : CutPointSpace WheelWithoutHub where
     have ha {x} (hx : x ∈ radialInterval u 0 r) : direction x = u ∧ ‖val x‖ < r := by
       obtain ⟨s, hs, hs', he⟩ := hx
       refine ⟨direction_of_mem_radialInterval ⟨s, hs, hs'.trans_le hr', he⟩, ?_⟩
-      simpa [he, norm_smul, abs_of_pos hs] using hs'
+      simpa only [he, Complex.real_smul, Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs,
+          abs_of_pos hs, Circle.norm_coe, mul_one] using hs'
     refine boundary (isOpen_radialInterval (u := (u : ℂ)) (by simp) le_rfl hr') hf
       (fun _ hx ↦ ⟨(ha hx).1, (ha hx).2.le⟩) ⟨rfl, show r ≤ r from le_rfl⟩
       (fun h ↦ (ha h).2.false) ?_ ?_ ?_
@@ -720,7 +750,7 @@ theorem metric : CutPointSpace RadialMetric where
     obtain ⟨z, rfl⟩ := toRad.surjective p
     obtain ⟨u, hu, hz⟩ : ∃ u : ℂ, ‖u‖ = 1 ∧ ‖z‖ • u = z := by
       by_cases he : z = 0
-      · exact ⟨1, norm_one, by simp [he]⟩
+      · exact ⟨1, norm_one, by simp only [he, norm_zero, zero_smul]⟩
       refine ⟨‖z‖⁻¹ • z, ?_, smul_inv_smul₀ (norm_ne_zero_iff.mpr he) _⟩
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity),
         inv_mul_cancel₀ (norm_ne_zero_iff.mpr he)]
@@ -771,7 +801,8 @@ theorem interval : CutPointSpace RadialInterval := by
   apply pulls (toRI.symm.trans toRad)
   apply continuous_of_lineMap
   intro u _
-  simpa [seg, Function.comp_def, lineMap] using continuous_seg (coll_zero_left u)
+  simpa only [Equiv.coe_trans, Function.comp_def, lineMap, Equiv.symm_apply_apply, seg, sub_zero,
+      zero_add] using continuous_seg (coll_zero_left u)
 
 /-- A dense continuous injection with connected domain and connected punctures suffices. -/
 theorem dense [T1Space Y] [PreconnectedSpace X] {f : X → Y} (hi : Function.Injective f)
@@ -934,7 +965,8 @@ theorem cage : HasCutPoint InfiniteCage := by
       refine ⟨?_, h2⟩
       rw [h1] at hq
       cases m with
-      | zero => simpa [f] using h1
+      | zero => simpa only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true,
+          div_self, f] using h1
       | succ m =>
         rw [lt_div_iff₀ (by positivity)] at hq
         push_cast at hq
@@ -1027,12 +1059,12 @@ private theorem trace_continuous : ContinuousOn trace (Ioi 0) := by
   apply glue _ continuousOn_graphMap
   · apply glue _ (by fun_prop)
     · apply glue _ (by fun_prop) (by fun_prop)
-      simp [Prod.ext_iff]
+      simp only [sub_self, add_sub_cancel_left, Prod.ext_iff, true_and]
       ring
     · rw [ite_eq_left (by linarith)]
       apply Prod.ext <;> dsimp <;> ring
   · rw [ite_eq_left (by linarith)]
-    simp
+    simp only [inv_one, add_sub_cancel_right]
 
 private theorem trace_inj : InjOn trace (Ioc 0 (sin 1 + 7)) := by
   rintro s ⟨hs, _⟩ t ⟨ht, _⟩ he
@@ -1072,7 +1104,7 @@ private theorem trace_image : trace '' Ioc 0 (sin 1 + 7) = warsawCircle := by
     · obtain ⟨(hx : x = 1), (hy : -2 ≤ y), (hy' : y ≤ sin 1)⟩ := hr
       refine ⟨sin 1 + 1 - y, ⟨by linarith, by linarith⟩, ?_⟩
       by_cases he : y = sin 1
-      · simp [trace, he, hx]
+      · simp only [trace, he, add_sub_cancel_left, Std.le_refl, ↓reduceIte, inv_one, hx]
       have hlt := lt_of_le_of_ne hy' he
       unfold trace
       split_ifs <;> simp only [Prod.mk.injEq] <;> constructor <;> linarith
@@ -1130,3 +1162,6 @@ theorem no_cut : ¬HasCutPoint WarsawCircle := by
 end Warsaw
 
 end TopologyByExample.CutMore
+
+end
+end _Consolidated_002

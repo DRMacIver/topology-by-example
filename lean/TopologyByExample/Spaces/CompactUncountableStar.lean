@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.WithTopology
 public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.OnePointCompletelyNormal
 
 /-!
 # The compact uncountable star (one-point compactification of uncountably many half-open intervals)
@@ -263,8 +258,8 @@ private theorem radialPath_mem_spike {r : WithTopology ℝ ⊥} {u : Set.Ico (0 
     change (if h : t.val < 1 then _ else ∞) = ∞
     rw [dite_eq_right hlt]
 
-/-- `CompactUncountableStar` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace CompactUncountableStar := by
+/-- `CompactUncountableStar` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CompactUncountableStar := by
   refine ⟨fun x y hxy ↦ ?_⟩
   induction x using OnePoint.rec with
   | infty =>
@@ -327,10 +322,11 @@ theorem arcConnectedSpace : ArcConnectedSpace CompactUncountableStar := by
               OnePoint.coe_injective (a₁ := (p.1, u')) (a₂ := (q.1, v')) h1
             exact hr (by simpa using congrArg Prod.fst hpair)
 
-/-- Every open neighbourhood of `∞` contains an open arc-connected neighbourhood of `∞`. -/
-private theorem exists_arcConnected_nbhd_infty {U : Set CompactUncountableStar}
+/-- Every open neighbourhood of `∞` contains an open injectively path connected neighbourhood of
+`∞`. -/
+private theorem exists_injectivelyPathConnected_nbhd_infty {U : Set CompactUncountableStar}
     (hUo : IsOpen U) (hzU : ∞ ∈ U) :
-    ∃ V, IsOpen V ∧ ∞ ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V, IsOpen V ∧ ∞ ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
   classical
   let K : Set UncountableHalfOpenIntervals :=
     (((↑) : UncountableHalfOpenIntervals → CompactUncountableStar) ⁻¹' U)ᶜ
@@ -470,10 +466,12 @@ private theorem exists_arcConnected_nbhd_infty {U : Set CompactUncountableStar}
           · rw [Path.trans_apply, dite_eq_right ht]
             exact hrad_mem q.1 q.2 hxbV _
 
-/-- Every open neighbourhood of a finite point contains an open arc-connected neighbourhood. -/
-private theorem exists_arcConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
+/-- Every open neighbourhood of a finite point contains an open injectively path connected
+neighbourhood. -/
+private theorem exists_injectivelyPathConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
     {U : Set CompactUncountableStar} (hUo : IsOpen U) (hzU : (↑p : CompactUncountableStar) ∈ U) :
-    ∃ V, IsOpen V ∧ (↑p : CompactUncountableStar) ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V, IsOpen V ∧ (↑p : CompactUncountableStar) ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
+        := by
   rcases p with ⟨r, u⟩
   have hpre : IsOpen (((↑) : UncountableHalfOpenIntervals → CompactUncountableStar) ⁻¹' U) :=
     hUo.preimage OnePoint.continuous_coe
@@ -547,12 +545,13 @@ private theorem exists_arcConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
   · exact Subtype.ext (by linarith)
   · exact (hvne (by linarith)).elim
 
-/-- `CompactUncountableStar` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace CompactUncountableStar := by
+/-- `CompactUncountableStar` is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    CompactUncountableStar := by
   refine ⟨fun z U hUo hzU ↦ ?_⟩
   induction z using OnePoint.rec with
-  | infty => exact exists_arcConnected_nbhd_infty hUo hzU
-  | coe p => exact exists_arcConnected_nbhd_coe hUo hzU
+  | infty => exact exists_injectivelyPathConnected_nbhd_infty hUo hzU
+  | coe p => exact exists_injectivelyPathConnected_nbhd_coe hUo hzU
 
 /-- `CompactUncountableStar` has a closed point (every point is closed since it is T₂). -/
 theorem hasClosedPoint : HasClosedPoint CompactUncountableStar :=

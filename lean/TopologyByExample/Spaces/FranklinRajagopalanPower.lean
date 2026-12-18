@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.FranklinRajagopalan
 import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.SeqCompactProduct
+import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The countable power of the Franklin–Rajagopalan space

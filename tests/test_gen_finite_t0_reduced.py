@@ -13,8 +13,8 @@ import gen_finite_t0_reduced as gen  # noqa: E402
 def test_component_labels_and_circle():
     assert gen.pieces(()) == []
     assert gen.pieces((1, 2, 5, 10)) == [
-        "⟨5, [(0, 2)], 4, pointCode, [2], pointData⟩",
-        "⟨10, [(1, 3)], 8, pointCode, [3], pointData⟩",
+        (5, [(0, 2)], 4, "point", [2]),
+        (10, [(1, 3)], 8, "point", [3]),
     ]
     assert gen.pieces((1, 2, 7, 11)) is None
 
@@ -40,8 +40,6 @@ def test_circle_components_and_point_components_are_disjoint():
     square_with_point = (1, 2, 4, 13, 21)
     assert gen.pieces(square_with_point) is None
     assert gen.pieces(square_with_point, circles=True) == [
-        "⟨29, [], 29, circle4Code, [0, 2, 3, 4], circleData⟩",
-        "⟨2, [], 2, pointCode, [1], pointData⟩",
+        (29, [], 29, "circle", [0, 2, 3, 4]),
+        (2, [], 2, "point", [1]),
     ]
-
-

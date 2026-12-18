@@ -5,8 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.HurewiczBasic
-public import TopologyByExample.Theorems.Morita.HurewiczScheme
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A Hurewicz-type theorem for complete metric spaces

@@ -18,7 +18,7 @@ properties:
 - countable-tightness
 order: 14
 sparse:
-  certificate: certificates/weak-separation/manifest.json
+  witnesses: certificates/weak-separation/witnesses.json
   allow_unresolved: true
   conditional_recipes:
   - recipe: sum(appert-space, double-fedorchuk-compactum)
@@ -83,11 +83,6 @@ sparse:
     axioms: [diamond]
   - recipe: fedorchuk-compactum
     axioms: [diamond]
-lean:
-  module: TopologyByExample.Slices.WeakSeparation.StudyClassification
-  correctness: TopologyByExample.Slices.WeakSeparation.Classification.classify_correct
-  coverage: TopologyByExample.Slices.WeakSeparation.Classification.topology_cover
-  bounds: TopologyByExample.Slices.WeakSeparation.Classification.bounds
 ---
 Sequential limits can be unique even when two points have no disjoint
 neighbourhoods. In the [closed ordinal interval with its endpoint doubled](../spaces/omega-one-plus-one-doubled-endpoint/index.md),

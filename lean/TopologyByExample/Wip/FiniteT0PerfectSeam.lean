@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastPerfectWedge
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
 public import TopologyByExample.Wip.FiniteT0FastLoopDetection
 public import TopologyByExample.Wip.FiniteT0FastCylinderGlue
 import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionTorus

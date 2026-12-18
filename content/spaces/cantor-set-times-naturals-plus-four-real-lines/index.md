@@ -6,7 +6,7 @@ construction:
   args: [cantor-set-times-naturals, four-real-lines]
 lean:
   type: "((ℕ → Bool) × ℕ) ⊕ ((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ))"
-  module: TopologyByExample.Spaces.RealRaySums
+  module: TopologyByExample.Spaces.ClosureComplementComplement
 forms:
   subject: "the disjoint union of the product of the Cantor set with the discrete natural numbers and four real lines"
 ---

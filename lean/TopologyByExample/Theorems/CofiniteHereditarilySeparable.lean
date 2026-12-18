@@ -5,8 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.HereditaryCovering
 
 /-!

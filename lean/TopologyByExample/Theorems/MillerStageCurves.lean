@@ -6,7 +6,229 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.MillerFreshPoints
-public import TopologyByExample.Theorems.MillerNoncomplete
+import TopologyByExample.Theorems.TinyBundle062
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Theorems.MillerStageCurves`
+
+Sparse DAG bundle of 3 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.MillerBaireSections
+section _Consolidated_001
+
+/-!
+# Uncountable sections of dense G-delta subsets of products
+
+A dense G-delta subset of a product of Baire spaces has dense vertical
+sections for a dense set of first coordinates, when the second factor has
+a countable base. If the second factor is nonempty, T1, and has no isolated
+points, each such section is uncountable.
+
+This file was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+noncomputable section
+
+open Set Topology TopologicalSpace
+
+namespace TopologyByExample.BaireSections
+
+variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- An open dense subset of a product meets every nonempty open vertical window
+over a dense open set of horizontal coordinates. -/
+theorem open_dense_projection_window {U : Set (X × Y)} (hUo : IsOpen U)
+    (hUd : Dense U) {V : Set Y} (hVo : IsOpen V) (hVn : V.Nonempty) :
+    IsOpen (Prod.fst '' (U ∩ Prod.snd ⁻¹' V)) ∧
+      Dense (Prod.fst '' (U ∩ Prod.snd ⁻¹' V)) := by
+  refine ⟨isOpenMap_fst _ (hUo.inter (hVo.preimage continuous_snd)), ?_⟩
+  apply dense_iff_inter_open.mpr
+  intro W hWo hWn
+  obtain ⟨⟨x, y⟩, ⟨hx, hy⟩, hxy⟩ :=
+    hUd.inter_open_nonempty (W ×ˢ V) (hWo.prod hVo) (hWn.prod hVn)
+  exact ⟨x, hx, (x, y), ⟨hxy, hy⟩, rfl⟩
+
+/-- Dense G-delta sets have dense vertical sections over a dense set of points
+in a Baire first factor, if the Baire second factor has a countable base. -/
+theorem dense_setOf_dense_section [BaireSpace X] [BaireSpace Y]
+    [SecondCountableTopology Y] {S : Set (X × Y)} (hSg : IsGδ S) (hSd : Dense S) :
+    Dense {x : X | Dense ((fun y : Y ↦ (x, y)) ⁻¹' S)} := by
+  obtain ⟨U, hUo, hSU⟩ := hSg.eq_iInter_nat
+  have hUd (n : ℕ) : Dense (U n) := hSd.mono (by
+    rw [hSU]
+    exact iInter_subset U n)
+  let A (i : ℕ × countableBasis Y) : Set X :=
+    Prod.fst '' (U i.1 ∩ Prod.snd ⁻¹' (i.2 : Set Y))
+  have hA (i : ℕ × countableBasis Y) : IsOpen (A i) ∧ Dense (A i) :=
+    open_dense_projection_window (hUo i.1) (hUd i.1)
+      (isOpen_of_mem_countableBasis i.2.property)
+      (nonempty_of_mem_countableBasis i.2.property)
+  apply (dense_iInter_of_isOpen (fun i ↦ (hA i).1) (fun i ↦ (hA i).2)).mono
+  intro x hx
+  have hd (n : ℕ) : Dense ((fun y : Y ↦ (x, y)) ⁻¹' U n) := by
+    apply (isBasis_countableBasis Y).dense_iff.mpr
+    intro V hV _
+    obtain ⟨⟨z, y⟩, ⟨hu, hy⟩, he⟩ := mem_iInter.mp hx (n, ⟨V, hV⟩)
+    change z = x at he
+    subst z
+    exact ⟨y, hy, hu⟩
+  change Dense ((fun y : Y ↦ (x, y)) ⁻¹' S)
+  rw [hSU, preimage_iInter]
+  exact dense_iInter_of_isOpen
+    (fun n ↦ (hUo n).preimage (continuous_const.prodMk continuous_id)) hd
+
+/-- In a nonempty Baire T1 space without isolated points, a dense G-delta set
+cannot be countable. -/
+theorem not_countable_of_dense_isGδ [BaireSpace Y] [T1Space Y]
+    [PerfectSpace Y] [Nonempty Y] {S : Set Y} (hSg : IsGδ S) (hSd : Dense S) :
+    ¬S.Countable := by
+  intro hSc
+  have : Countable S := hSc.to_subtype
+  have he : Sᶜ = ⋂ s : S, ({(s : Y)}ᶜ : Set Y) := by
+    ext y
+    simp only [mem_compl_iff, mem_iInter, mem_singleton_iff, Subtype.forall]
+    constructor
+    · intro hy i hi h
+      exact hy (h.symm ▸ hi)
+    · intro hy h
+      exact hy y h rfl
+  have hcd : Dense Sᶜ := by
+    rw [he]
+    exact dense_iInter_of_isOpen (fun _ ↦ isOpen_compl_singleton)
+      (fun s ↦ dense_compl_singleton (s : Y))
+  obtain ⟨y, hy, hny⟩ := (hSd.inter_of_Gδ hSg hSc.isGδ_compl hcd).nonempty
+  exact hny hy
+
+/-- A dense G-delta subset of this product has an uncountable vertical section. -/
+theorem exists_uncountable_section [BaireSpace X] [Nonempty X] [BaireSpace Y]
+    [SecondCountableTopology Y] [T1Space Y] [PerfectSpace Y] [Nonempty Y]
+    {S : Set (X × Y)} (hSg : IsGδ S) (hSd : Dense S) :
+    ∃ x : X, ¬((fun y : Y ↦ (x, y)) ⁻¹' S).Countable := by
+  obtain ⟨x, hx⟩ := (dense_setOf_dense_section hSg hSd).nonempty
+  exact ⟨x, not_countable_of_dense_isGδ
+    (hSg.preimage (continuous_const.prodMk continuous_id)) hx⟩
+
+end TopologyByExample.BaireSections
+
+end
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Theorems.MillerNoncomplete
+section _Consolidated_002
+
+/-!
+# The non-completeness obstruction in the Miller plane continuum
+
+A dense subset of the actual planar continuum which meets each composant
+in a countable set cannot be a G-delta, and therefore cannot be completely
+metrizable. The proof uses its literal open Cantor strip: some vertical
+section of a dense G-delta is uncountable, whereas an entire vertical fibre
+lies in one composant.
+
+This file was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+noncomputable section
+
+open Set Topology TopologicalSpace
+
+namespace TopologyByExample.MillerPlane
+
+/-- The open height interval in the literal Cantor strip. -/
+abbrev OpenVerticalHeight := Ioo (-1 : ℝ) 1
+
+/-- The literal open Cantor strip as a map into the actual plane continuum. -/
+def openVerticalPoint (p : cantorSet × OpenVerticalHeight) : carrier :=
+  verticalPoint p.1 ⟨p.2.val, p.2.property.1.le, p.2.property.2.le⟩
+
+/-- Literal open strip coordinates vary continuously. -/
+theorem continuous_openVerticalPoint : Continuous openVerticalPoint := by
+  apply Continuous.subtype_mk
+  change Continuous (fun p : cantorSet × OpenVerticalHeight ↦ ((p.1 : ℝ), (p.2 : ℝ)))
+  exact (continuous_subtypeVal.comp continuous_fst).prodMk
+    (continuous_subtypeVal.comp continuous_snd)
+
+/-- The range of the open strip is exactly the open central height band. -/
+theorem range_openVerticalPoint :
+    range openVerticalPoint = {p : carrier | p.val.2 ∈ Ioo (-1 : ℝ) 1} := by
+  ext p
+  constructor
+  · rintro ⟨⟨x, y⟩, rfl⟩
+    exact y.property
+  · intro hy
+    have hx := fst_mem_cantorSet p.property ⟨hy.1.le, hy.2.le⟩
+    exact ⟨(⟨p.val.1, hx⟩, ⟨p.val.2, hy⟩), Subtype.ext (Prod.eta p.val)⟩
+
+/-- The literal open Cantor strip is open embedded in the plane continuum. -/
+theorem isOpenEmbedding_openVerticalPoint : IsOpenEmbedding openVerticalPoint := by
+  refine ⟨?_, ?_⟩
+  · apply IsEmbedding.of_comp continuous_openVerticalPoint continuous_subtypeVal
+    exact IsEmbedding.subtypeVal.prodMap IsEmbedding.subtypeVal
+  · rw [range_openVerticalPoint]
+    exact isOpen_Ioo.preimage (continuous_snd.comp continuous_subtypeVal)
+
+/-- No dense G-delta in the plane continuum can have all vertical sections countable. -/
+theorem not_isGδ_of_dense_countable_vertical_sections {S : Set carrier}
+    (hSd : Dense S)
+    (hSc : ∀ x : cantorSet, ((fun y : OpenVerticalHeight ↦
+      openVerticalPoint (x, y)) ⁻¹' S).Countable) : ¬IsGδ S := by
+  intro hSg
+  let : CompactSpace cantorSet := isCompact_iff_compactSpace.mp isCompact_cantorSet
+  let : Nonempty cantorSet := ⟨⟨0, zero_mem_cantorSet⟩⟩
+  let : BaireSpace OpenVerticalHeight := isOpen_Ioo.baireSpace
+  let : ConnectedSpace OpenVerticalHeight :=
+    isConnected_iff_connectedSpace.mp (isConnected_Ioo (by norm_num))
+  let : Nontrivial OpenVerticalHeight := ⟨⟨⟨0, by norm_num⟩, ⟨1 / 2, by norm_num⟩,
+    by intro h; have := congrArg Subtype.val h; norm_num at this⟩⟩
+  obtain ⟨x, hx⟩ := BaireSections.exists_uncountable_section
+    (hSg.preimage continuous_openVerticalPoint)
+    (hSd.preimage isOpenEmbedding_openVerticalPoint.isOpenMap)
+  exact hx (hSc x)
+
+/-- Countable intersections with composants force all literal vertical sections to be countable. -/
+theorem countable_vertical_sections_of_countable_composant_intersections {S : Set carrier}
+    (hSc : ∀ p : carrier, (S ∩ composant p).Countable) (x : cantorSet) :
+    ((fun y : OpenVerticalHeight ↦ openVerticalPoint (x, y)) ⁻¹' S).Countable := by
+  have hf : Function.Injective (fun y : OpenVerticalHeight ↦ openVerticalPoint (x, y)) := by
+    intro y z h
+    exact Subtype.ext (congrArg (fun p : carrier ↦ p.val.2) h)
+  apply ((hSc (verticalPoint x ⟨0, by norm_num⟩)).preimage hf).mono
+  intro y hy
+  exact ⟨hy, verticalPoint_mem_composant x _ _⟩
+
+/-- A dense subset meeting every composant countably cannot be a G-delta. -/
+theorem not_isGδ_of_dense_countable_composant_intersections {S : Set carrier}
+    (hSd : Dense S) (hSc : ∀ p : carrier, (S ∩ composant p).Countable) : ¬IsGδ S :=
+  not_isGδ_of_dense_countable_vertical_sections hSd
+    (countable_vertical_sections_of_countable_composant_intersections hSc)
+
+/-- A dense subset meeting every composant countably is not completely metrizable. -/
+theorem not_isCompletelyMetrizableSpace_of_dense_countable_composant_intersections
+    {S : Set carrier} (hSd : Dense S)
+    (hSc : ∀ p : carrier, (S ∩ composant p).Countable) :
+    ¬IsCompletelyMetrizableSpace S := by
+  intro h
+  exact not_isGδ_of_dense_countable_composant_intersections hSd hSc
+    (isGδ_of_dense_of_completelyMetrizable hSd)
+
+end TopologyByExample.MillerPlane
+
+end
+end
+end _Consolidated_002
+
+-- Source: TopologyByExample.Theorems.MillerStageCurves
+section _Consolidated_003
 
 /-!
 # Constructed local curves and the actual Miller stage extension
@@ -231,3 +453,7 @@ theorem exists_stage_extension {ι : Type*} [Countable ι] {Δ B : Set (ℝ × �
   exact ⟨p, J, hpB, hpJ, hpD, hJH, hJr⟩
 
 end TopologyByExample.MillerPlane
+
+end
+end
+end _Consolidated_003

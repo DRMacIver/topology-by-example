@@ -15,6 +15,4 @@ def test_graph_partition_relabels():
     down = (1, 2, 4, 13, 21, 37)
     with pytest.raises(ValueError, match="missing graph core"):
         gen.pieces(down, [])
-    assert "⟨61, [], 61, graph0Code, [0, 2, 3, 4, 5], graph0Data⟩" in gen.pieces(down, [core])
-
-
+    assert (61, [], 61, "graph0", [0, 2, 3, 4, 5]) in gen.pieces(down, [core])

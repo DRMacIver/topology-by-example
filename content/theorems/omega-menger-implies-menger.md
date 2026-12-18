@@ -1,15 +1,23 @@
 ---
-name: ω-Menger spaces are Menger
+name: Every $\omega$-Menger space is Menger
 kind: implication
 hypotheses: [omega-menger]
 conclusion: menger
 status: lean
-lean: TopologyByExample.TargetSpaceClosures.menger_of_omegaMenger
+lean: TopologyByExample.CoverGames.menger_of_omega
+cross_ids:
+  pi-base: [T000362]
 ---
 ## Statement
 
-Every [$\omega$-Menger](../properties/omega-menger.md) space is [Menger](../properties/menger.md).
+Every [$\omega$-Menger](../properties/omega-menger.md) space is
+[Menger](../properties/menger.md).
 
 ## Proof
 
-Let $(\mathcal{U}_n)_{n \in \mathbb{N}}$ be a sequence of open covers of $X$. For each $n$, let $\widetilde{\mathcal{U}}_n$ be the collection of all finite unions of sets in $\mathcal{U}_n$; then each $\widetilde{\mathcal{U}}_n$ is an $\omega$-cover of $X$. Because $X$ is $\omega$-Menger, there exist finite subfamilies $\mathcal{G}_n \subseteq \widetilde{\mathcal{U}}_n$ whose union $\bigcup_n \mathcal{G}_n$ covers all finite subsets of $X$ (in particular, every singleton). Expanding each element of $\mathcal{G}_n$ back into the finitely many members of $\mathcal{U}_n$ whose union it is yields finite subfamilies $\mathcal{F}_n \subseteq \mathcal{U}_n$ whose union covers $X$. $\blacksquare$
+Given a sequence of open covers, if one has a finite subcover, take it
+and make empty choices elsewhere. Otherwise the finite unions from each
+cover form an $\omega$-cover, since they cover every finite subset and
+none is the whole space. Select finitely many unions per turn to form an
+$\omega$-cover. Replacing each union by its finitely many constituents
+gives the desired selections. $\blacksquare$

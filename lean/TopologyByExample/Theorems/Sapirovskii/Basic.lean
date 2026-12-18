@@ -5,10 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.CardinalInvariantDefinitions
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.SuccessorCardinalStages
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin024
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Šapirovskiĭ's theorems: basic notions

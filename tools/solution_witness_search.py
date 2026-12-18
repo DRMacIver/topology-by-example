@@ -22,8 +22,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from profile_conditions import probe_conditions
 from study_witness_search import search
 from topology_by_example.content import Value, evaluate, load_content, parse_expr
-from topology_by_example.expand_open_problems import synthesize_space_property_prop
-from topology_by_example.reconstruction import compact, generated_targets as catalogue_targets, targets
+from topology_by_example import catalogue
+from topology_by_example.reconstruction import compact, generated_targets as catalogue_targets
 from topology_by_example.lean_index import parse_lean_file, _strip_comments_preserve_lines
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
 from topology_by_example.solution_profile_search import profile_search
@@ -88,21 +88,20 @@ def auxiliary(content, declarations, *, allow_short=False):
 
 def checked_auxiliary(content, paths):
     """Try short type names, accepting only exact Lean terms at the canonical type."""
-    from problem_implications import check_batch
-
-    imports, examples, facts = set(), {}, {}
+    imports, checks, facts = set(), [], {}
     for path in paths:
-        for sid, prop, sign, decl in auxiliary(content, parse_lean_file(path).decls,
-                                                allow_short=True):
-            ty = synthesize_space_property_prop(content, sid, prop)
+        for sid, pid, sign, decl in auxiliary(content, parse_lean_file(path).decls,
+                                              allow_short=True):
+            ty = (content.spaces[sid].lean or {}).get("type")
             if not ty:
                 continue
-            key = (sid, prop, decl)
+            key = str(len(checks))
             imports.add(".".join(path.relative_to(ROOT / "lean").with_suffix("").parts))
-            examples[key] = f"example : {ty if sign else '¬ (' + ty + ')'} := {decl}"
-            facts[key] = (sid, prop, sign, decl)
-    kept = check_batch(ROOT, imports, examples)
-    return [facts[k] for k in sorted(kept)], {"tried": len(examples), "accepted": len(kept)}
+            goal = catalogue.prop(content.properties[pid].lean, ty, sign)
+            checks.append(catalogue.claim(key, [], goal, decl))
+            facts[key] = (sid, pid, sign, decl)
+    kept = catalogue.run_checks(checks, imports, "probe")
+    return sorted(facts[k] for k in kept), {"tried": len(checks), "accepted": len(kept)}
 
 
 def complementary_cells(content, cells, omitted):

@@ -5,19 +5,24 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Separation.GDelta
+public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Spaces.BingPart01
+public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Spaces.WeakHilbert
+public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-import TopologyByExample.Theorems.DoubleJonesMetacompact
-import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesDimDecomp
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
+import TopologyByExample.Theorems.FullNormalityTransfers
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Bing's Examples G and H and derived spaces (part 2)
@@ -503,11 +508,12 @@ theorem preconnectedSpace : PreconnectedSpace BingHArcSpace := inferInstance
 /-- `BingHArcSpace` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace BingHArcSpace := inferInstance
 
-/-- `BingHArcSpace` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace BingHArcSpace := inferInstance
+/-- `BingHArcSpace` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace BingHArcSpace := inferInstance
 
-/-- `BingHArcSpace` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace BingHArcSpace := inferInstance
+/-- `BingHArcSpace` is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace BingHArcSpace
+    := inferInstance
 
 end BingHArcSpace
 
@@ -766,7 +772,7 @@ instance : MetacompactSpace Michael := by
   apply metacompactSpace_of_closed_image_of_pointFinite_neighbourhoods
     id (fun s hs ↦ by simpa using hs) Function.surjective_id A
   · intro x
-    dsimp [A]
+    dsimp only [mem_range, A]
     split_ifs with h
     · exact (isClopen_yes _).isOpen.preimage continuous_subtypeVal
     · have he : (Subtype.val ⁻¹' {x.val} : Set Michael) = {x} := by
@@ -775,7 +781,7 @@ instance : MetacompactSpace Michael := by
       rw [← he]
       exact (isOpen_singleton_of_not_principal h).preimage continuous_subtypeVal
   · intro x
-    dsimp [A]
+    dsimp only [mem_range, A]
     split_ifs with h
     · change ({h.choose} : Coord) ∈ x.val.support
       have hp : ({h.choose} : Coord) ∈ (point h.choose).support := rfl
@@ -785,7 +791,7 @@ instance : MetacompactSpace Michael := by
     apply ((finite_singleton x).union ((finite_true_singletons x).image mPoint)).subset
     intro y hy
     change x ∈ A y at hy
-    dsimp [A] at hy
+    dsimp only [mem_range, A] at hy
     split_ifs at hy with h
     · exact Or.inr ⟨h.choose, hy, Subtype.ext h.choose_spec⟩
     · exact Or.inl (show x = y from hy).symm
@@ -919,7 +925,7 @@ namespace TopologyByExample.BingExampleG
 /-- The full space has the cardinality of the double power set of the reals. -/
 theorem cardinality : #Space = 2 ^ ((2 : Cardinal) ^ 𝔠) := by
   let e : Space ≃ Set (Set ℝ) := ⟨Space.support, Space.mk, fun _ ↦ rfl, fun _ ↦ rfl⟩
-  simpa [mk_real] using Cardinal.mk_congr e
+  simpa only [mk_set, mk_real] using Cardinal.mk_congr e
 
 /-- Bing's full space exceeds the book's largest cardinality bound. -/
 theorem not_cardinality_atMost : ¬ #Space ≤ 2 ^ 𝔠 := by
@@ -942,18 +948,18 @@ theorem singleton_support_injective : Function.Injective
     (fun q : Coord ↦ finitePoint {q}) := by
   intro q r h
   have h' := congrArg (fun x : Michael ↦ x.val.support) h
-  simpa [finitePoint] using h'
+  simpa only [finitePoint, Finset.coe_singleton, singleton_eq_singleton_iff] using h'
 
 /-- Michael's space has cardinality two to the continuum. -/
 theorem michael_cardinality : #Michael = 2 ^ 𝔠 := by
   apply le_antisymm
   · have h := mk_le_of_surjective sum_surjective
-    have hc : #Coord = 2 ^ 𝔠 := by simp [Coord, mk_real]
+    have hc : #Coord = 2 ^ 𝔠 := by simp only [Coord, mk_set, mk_real]
     simp only [mk_sum, mk_real, mk_finset_of_infinite, hc, lift_id] at h
     rw [
       add_eq_right (aleph0_le_continuum.trans (cantor 𝔠).le) (cantor 𝔠).le] at h
     exact h
-  · simpa [Coord, mk_real] using mk_le_of_injective singleton_support_injective
+  · simpa only [Coord, mk_set, mk_real] using mk_le_of_injective singleton_support_injective
 
 /-- Michael's space does not have cardinality continuum. -/
 theorem michael_not_cardinality_continuum : #Michael ≠ 𝔠 := by
@@ -1159,13 +1165,14 @@ theorem exists_finitePoint_parity (x : Space) (f : Finset Coord) (b : ℕ) (hb :
   let a := f.filter (· ∈ x.support)
   have ha : (finitePoint a).val ∈ cyl x f := by
     intro q hq
-    simp [finitePoint, a, hq]
+    simp only [finitePoint, Finset.coe_filter, mem_ofPred_eq, hq, true_and, a]
   obtain ⟨q, hq⟩ := Infinite.exists_notMem_finset f
   have hqa : q ∉ a := fun h ↦ hq (Finset.mem_filter.1 h).1
   have hai : (finitePoint (insert q a)).val ∈ cyl x f := by
     intro p hp
     have hpq : p ≠ q := fun h ↦ hq (h ▸ hp)
-    simpa [finitePoint, hpq] using ha p hp
+    simpa only [finitePoint, Finset.coe_insert, mem_insert_iff, hpq, SetLike.mem_coe,
+        false_or] using ha p hp
   by_cases h : a.card % 2 = b
   · exact ⟨a, ha, h⟩
   · refine ⟨insert q a, hai, ?_⟩

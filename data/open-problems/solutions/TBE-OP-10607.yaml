@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10607
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_10607"
+forcing_declaration: "TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC"
+notes: "Surfaced automatically by the Topological Space Query Engine; consistent under continuum-power-aleph-one (witnessed by `omega-one-arens-fort`)."
+points: 5

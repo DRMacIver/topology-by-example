@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11142
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11142.curated100Frontier11142
+notes: >-
+  In ℝ^∞, the countable direct sum of lines with its CW topology, the points supported on the even
+  coordinates and those supported on the odd ones form a subcomplex W, two copies of ℝ^∞ meeting at
+  the origin. Only the origin disconnects W, so every homeomorphism fixes it and W is not countable
+  dense homogeneous; and W is the union of its closed traces on the finite-dimensional subspaces,
+  which have empty interior, so it is meagre in itself. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness, with copies of ℝ^∞ in place of S^∞. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

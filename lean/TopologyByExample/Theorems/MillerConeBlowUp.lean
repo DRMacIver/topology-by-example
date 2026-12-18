@@ -7,12 +7,7 @@ module
 
 public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Theorems.UniformConeTransfers
-public import TopologyByExample.Theorems.BiconnectedStrong
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.T1BiconnectedTPD
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Strong biconnectedness of Miller's set and the Miller cone blow-up functor
@@ -362,7 +357,7 @@ theorem tent_le_one (k : ℕ) (t : ℝ) : tent k t ≤ 1 := by
 
 theorem tent_leftEnd (k : ℕ) : tent k (leftEnd k) = 0 := by
   unfold tent
-  simp
+  simp only [sub_self, zero_div, mul_zero, zero_sub, abs_neg, abs_one, max_self]
 
 theorem tent_rightEnd (k : ℕ) : tent k (rightEnd k) = 0 := by
   unfold tent
@@ -399,11 +394,11 @@ theorem height_rayMap_le {D : Type*} (d : D) {r : ℝ} (hr : 0 ≤ r) :
 
 theorem rayMap_one {D : Type*} (d : D) : rayMap d 1 = UniformCone.base d := by
   unfold rayMap UniformCone.base
-  simp
+  simp only [zero_lt_one, ↓reduceDIte, min_self, Ioc.mk_one]
 
 theorem rayMap_zero {D : Type*} (d : D) : rayMap d 0 = UniformCone.apex := by
   unfold rayMap
-  simp
+  simp only [lt_self_iff_false, ↓reduceDIte]
 
 theorem continuous_rayMap {D : Type*} [TopologicalSpace D] (d : D) :
     Continuous (rayMap d) := by
@@ -451,7 +446,7 @@ theorem oscCurve_midPt {D : Type*} (q : ℕ → D) (k : ℕ) :
   have hlt1 : midPt k < 1 := midPt_lt_one k
   have hslot : slotOf (midPt k) = k :=
     slotOf_eq_of_mem_Ioc (leftEnd_lt_midPt k) (midPt_lt_rightEnd k).le
-  simp [oscCurve, hpos, hlt1, hslot, tent_midPt, rayMap_one]
+  simp only [oscCurve, hpos, hlt1, and_self, ↓reduceIte, hslot, tent_midPt, rayMap_one]
 
 theorem oscCurve_eq_rayMap_of_mem_Ioo {D : Type*} (q : ℕ → D) {k : ℕ} {t : ℝ}
     (hlo : leftEnd k < t) (hhi : t < rightEnd k) :
@@ -463,13 +458,13 @@ theorem oscCurve_eq_rayMap_of_mem_Ioo {D : Type*} (q : ℕ → D) {k : ℕ} {t :
       exact div_le_one_of_le₀ (by linarith) (by positivity)
     linarith
   have hslot : slotOf t = k := slotOf_eq_of_mem_Ioc hlo hhi.le
-  simp [oscCurve, hpos, hlt1, hslot]
+  simp only [oscCurve, hpos, hlt1, and_self, ↓reduceIte, hslot]
 
 theorem oscCurve_eq_apex_of_rightEnd {D : Type*} (q : ℕ → D) (k : ℕ) :
     oscCurve q (rightEnd k) = UniformCone.apex := by
   by_cases hk : k = 0
   · subst hk
-    simp [oscCurve, rightEnd_zero]
+    simp only [oscCurve, rightEnd_zero, zero_lt_one, lt_self_iff_false, and_false, ↓reduceIte]
   · have hpos : 0 < rightEnd k := rightEnd_pos k
     have hlt1 : rightEnd k < 1 := by
       unfold rightEnd
@@ -479,12 +474,12 @@ theorem oscCurve_eq_apex_of_rightEnd {D : Type*} (q : ℕ → D) (k : ℕ) :
       exact (div_lt_one (by positivity)).mpr hk1
     have hslot : slotOf (rightEnd k) = k :=
       slotOf_eq_of_mem_Ioc (leftEnd_lt_rightEnd k) le_rfl
-    simp [oscCurve, hpos, hlt1, hslot, tent_rightEnd, rayMap_zero]
+    simp only [oscCurve, hpos, hlt1, and_self, ↓reduceIte, hslot, tent_rightEnd, rayMap_zero]
 
 theorem height_oscCurve_eq_zero_of_ge_one {D : Type*} (q : ℕ → D) {t : ℝ} (ht : 1 ≤ t) :
     UniformCone.height (oscCurve q t) = 0 := by
   have hnot : ¬(0 < t ∧ t < 1) := fun h ↦ not_lt.mpr ht h.2
-  simp [oscCurve, hnot]
+  simp only [oscCurve, hnot, ↓reduceIte, UniformCone.height_apex]
 
 /-- `oscCurve q` is continuous at every strictly positive real number. -/
 theorem continuousAt_oscCurve {D : Type*} [TopologicalSpace D] (q : ℕ → D)
@@ -501,10 +496,10 @@ theorem continuousAt_oscCurve {D : Type*} [TopologicalSpace D] (q : ℕ → D)
     · have heq' : t = rightEnd k := heq
       have hk_ne : k ≠ 0 := by
         intro hk0
-        have : t = 1 := by simpa [hk0, rightEnd_zero] using heq'
+        have : t = 1 := by simpa only [hk0, rightEnd_zero] using heq'
         linarith
       obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hk_ne
-      have ht_eq : t = rightEnd (m + 1) := by simpa [hm] using heq'
+      have ht_eq : t = rightEnd (m + 1) := by simpa only [hm, Nat.succ_eq_add_one] using heq'
       rw [ContinuousAt, ht_eq, oscCurve_eq_apex_of_rightEnd, tendsto_nhds]
       intro U hUo haU
       obtain ⟨ε, hε, hstrip⟩ := UniformCone.exists_strip_subset (hUo.mem_nhds haU)

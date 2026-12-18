@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.Metacompactness
 public import Mathlib.Topology.Order.UpperLowerSetTopology
+public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # A ccc metacompact space that is not Lindelöf

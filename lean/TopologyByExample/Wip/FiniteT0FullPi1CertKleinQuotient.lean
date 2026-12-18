@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 
 /-!
 # The fundamental group of the sixteen-point quotient of `circle8 × circle4` by a free involution

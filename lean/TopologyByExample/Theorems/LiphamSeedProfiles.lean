@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
-public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Seed profile completions for Lipham spaces

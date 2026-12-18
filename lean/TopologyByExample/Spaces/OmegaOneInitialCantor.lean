@@ -5,13 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.HereditarySeparability
 public import TopologyByExample.Theorems.HereditaryCovering
 
 /-!

@@ -6,14 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardLimits
-public import TopologyByExample.Cardinals.Operators
-public import TopologyByExample.Cardinals.Bridges
-public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
-public import TopologyByExample.Spaces.KatetovSubspace
-public import TopologyByExample.Spaces.LexicographicPlaneGroup
-public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
+public import TopologyByExample.Spaces.LexicographicPlaneGroup
+public import TopologyByExample.Spaces.MichaelLine
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

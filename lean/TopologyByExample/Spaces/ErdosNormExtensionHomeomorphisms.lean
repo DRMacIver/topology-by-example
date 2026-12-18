@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.CompleteErdosSpaceSwaps
-public import TopologyByExample.Theorems.UniformCompositionHomeoGroups
+public import TopologyByExample.Spaces.ErdosNormExtension
 
 /-!
 # Compact-open composition on the Erdős norm-graph extension

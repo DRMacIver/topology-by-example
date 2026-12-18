@@ -9,7 +9,6 @@ public import TopologyByExample.Slices.S1
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicSquare
-public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 
 /-!

@@ -58,8 +58,8 @@
 - biconnected
 - has-dispersion-point
 - has-countable-dispersion-set
-- arc-connected
-- locally-arc-connected
+- injectively-path-connected
+- locally-injectively-path-connected
 - cardinality-less-than-c
 - cardinality-c
 - cardinality-at-most-2-to-c

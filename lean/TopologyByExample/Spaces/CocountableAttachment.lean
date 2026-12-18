@@ -6,12 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CoverMore
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import Mathlib.Analysis.Real.Cardinality
 import TopologyByExample.Theorems.CuratedHundredResolutions
-import Mathlib.Topology.Constructions.SumProd
+public import TopologyByExample.Theorems.KCSquare
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Adjoining a cocountable open subspace
@@ -189,7 +186,7 @@ theorem Large.large : ¬ #Large ≤ 2 ^ 𝔠 := by
 /-- The original interval remains a nonconstant path. -/
 theorem Large.not_totallyPathDisconnected : ¬TotallyPathDisconnectedSpace Large := by
   intro h
-  have : ArcConnectedSpace unitInterval := arcConnectedSpace_unitInterval
+  have : InjectivelyPathConnectedSpace unitInterval := injectivelyPathConnectedSpace_unitInterval
   have hj := (PathPreconnectedSpace.joined (0 : unitInterval) 1).map
     (old_closed (D := Set (Set ℝ))).continuous
   exact zero_ne_one (old.inj (h.eq_of_joined _ _ hj))
@@ -199,8 +196,8 @@ theorem Large.not_homogeneous : ¬HomogeneousSpace Large := by
   intro h
   have hseq : HasNontrivialConvergentSequence unitInterval := by
     by_contra hn
-    have : ArcConnectedSpace unitInterval := arcConnectedSpace_unitInterval
-    have := arcConnected_not_hasNontrivialConvergentSequence_subsingleton hn
+    have : InjectivelyPathConnectedSpace unitInterval := injectivelyPathConnectedSpace_unitInterval
+    have := injectivelyPathConnected_not_hasNontrivialConvergentSequence_subsingleton hn
     exact zero_ne_one (Subsingleton.elim (0 : unitInterval) 1)
   obtain ⟨u, x, hu, ht⟩ := hseq
   let d : CocountableTopology (Set (Set ℝ)) := CocountableTopology.of ∅

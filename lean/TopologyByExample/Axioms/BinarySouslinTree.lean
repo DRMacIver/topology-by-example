@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOne
 public import Mathlib.Order.PiLex
-public import Mathlib.Data.Int.Order.Basic
+public import TopologyByExample.Spaces.OmegaOne
 
 /-!
 # A pure combinatorial binary Souslin-tree input

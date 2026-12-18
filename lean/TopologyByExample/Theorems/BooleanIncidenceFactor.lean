@@ -5,10 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Theorems.BooleanAxes
-public import TopologyByExample.Spaces.AxisCompact
-public import TopologyByExample.Theorems.UnequalFactors
-import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # An uncountable compact factor with Boolean homeomorphism group

@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.StonePower
-public import TopologyByExample.Theorems.ContinuousMapSecondCountable
-public import TopologyByExample.Theorems.ChartCardinality
-public import TopologyByExample.Operators.CountablePower
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.TietzeExtension
-public import Mathlib.Topology.Separation.NotNormal
-public import Mathlib.Algebra.Order.Floor.Semiring
+public import TopologyByExample.Spaces.RealsCocountablePoint
+public import TopologyByExample.Theorems.TinyBundle043
 
 /-!
 # The continuum power of the discrete natural numbers

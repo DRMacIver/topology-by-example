@@ -39,6 +39,14 @@
 {{ m.study_summary(rid) }}
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
+{% set study_svg = site.bounds_svg(rid) %}
+{% if study_svg %}
+<section class="study-bounds" aria-labelledby="bounds-{{ rid }}-h">
+  <h2 id="bounds-{{ rid }}-h">Combinatorial bounds over time</h2>
+  <div class="bounds-chart-wrap">{{ study_svg }}</div>
+</section>
+{% endif %}
+
 {{ m.hierarchy(rid) }}
 
 {{ m.study(rid, h=2) }}

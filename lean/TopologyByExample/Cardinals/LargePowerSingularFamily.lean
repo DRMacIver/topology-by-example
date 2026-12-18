@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.LargePowerNodes
+public import Mathlib.SetTheory.Cardinal.Aleph
 
 /-!
 # Binary branch families with small levels and simultaneous high splits

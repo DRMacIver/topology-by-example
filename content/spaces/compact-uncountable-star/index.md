@@ -23,4 +23,4 @@ For each $r \in D$, call $\{r\} \times J$ the *$r$-th spike* of $Y$. Every point
 
 ## Description
 
-The compact uncountable star is [compact](compact.md), [Hausdorff](t2.md), [completely normal](completely-normal.md), [arc connected](arc-connected.md), and [locally arc connected](locally-arc-connected.md), yet [not perfectly normal](perfectly-normal.md) because the closed singleton $\{\infty\}$ is not a $G_\delta$ set. Since [compact Hausdorff spaces are paracompact](../../theorems/compact-implies-paracompact.md), it is paracompact and countably metacompact.
+The compact uncountable star is [compact](compact.md), [Hausdorff](t2.md), [completely normal](completely-normal.md), [injectively path connected](injectively-path-connected.md), and [locally injectively path connected](locally-injectively-path-connected.md), yet [not perfectly normal](perfectly-normal.md) because the closed singleton $\{\infty\}$ is not a $G_\delta$ set. Since [compact Hausdorff spaces are paracompact](../../theorems/compact-implies-paracompact.md), it is paracompact and countably metacompact.

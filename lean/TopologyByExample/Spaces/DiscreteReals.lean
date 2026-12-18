@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.WithTopology
+public import TopologyByExample.Theorems.SparseTwin010
 
 /-!
 # The real numbers with the discrete topology are not Lindelöf

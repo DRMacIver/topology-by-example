@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
-public import TopologyByExample.Theorems.Separation
-public import Mathlib.Topology.Separation.PerfectlyNormal
-public import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.Algebra.Indicator
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # A scattered refinement of the real plane under CH

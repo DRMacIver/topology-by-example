@@ -5,9 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Defs
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.Lemma3
 public import TopologyByExample.Theorems.Morita.BImpliesC
+public import TopologyByExample.Theorems.SparseTwin079
 
 /-!
 # Assembling Morita's conjecture M(b) from three statements

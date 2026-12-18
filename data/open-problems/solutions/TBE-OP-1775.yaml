@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1775
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCardinalAndEfimov.tbe_op_1775"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+notes: "Surfaced by the topological space query engine; witnessed by Ivanov's zero-dimensional compactum under diamond."
+points: 30

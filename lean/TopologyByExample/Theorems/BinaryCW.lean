@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWComplexProperties
 import Mathlib.Topology.CWComplex.Classical.Subcomplex
+public import TopologyByExample.Theorems.CWComplexProperties
 
 /-!
 # CW structures on disjoint sums

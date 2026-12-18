@@ -6,14 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Right-order real and reverse-natural extensions
@@ -399,12 +396,12 @@ theorem locallyPathConnectedSpace_iff :
     · exact hWS (ha s hw)
 
 /-- An injective path from `inl x` to `inr r` staying inside `ray a` whenever `a < r`. -/
-private theorem exists_injective_path_inl_inr [ArcConnectedSpace X] [Nontrivial X]
+private theorem exists_injective_path_inl_inr [InjectivelyPathConnectedSpace X] [Nontrivial X]
     (x : X) (r : ℝ) :
     ∃ p : Path (inl x) (inr r), Function.Injective p ∧
       ∀ t : unitInterval, (∃ y, p t = inl y) ∨ (∃ s : ℝ, r ≤ s ∧ p t = inr s) := by
   obtain ⟨x', hxx'⟩ := exists_ne x
-  obtain ⟨α, hα⟩ := ArcConnectedSpace.exists_injective_path x x' hxx'.symm
+  obtain ⟨α, hα⟩ := InjectivelyPathConnectedSpace.exists_injective_path x x' hxx'.symm
   let g : unitInterval → RayExtension X := fun t ↦
     if h : t.val < 1 / 2 then
       inl (α ⟨2 * t.val, by linarith [t.property.1], by linarith⟩)
@@ -522,9 +519,10 @@ private theorem exists_injective_path_inl_inr [ArcConnectedSpace X] [Nontrivial 
     dsimp only [g]
     rw [dite_eq_right hlt]
 
-/-- Every open ray `ray a` is arc connected whenever `X` is arc connected and nontrivial. -/
-theorem arcConnectedSpace_ray [ArcConnectedSpace X] [Nontrivial X] (a : ℝ) :
-    ArcConnectedSpace (ray (X := X) a) := by
+/-- Every open ray `ray a` is injectively path connected whenever `X` is injectively path connected
+and nontrivial. -/
+theorem injectivelyPathConnectedSpace_ray [InjectivelyPathConnectedSpace X] [Nontrivial X] (a : ℝ) :
+    InjectivelyPathConnectedSpace (ray (X := X) a) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
   have lift : ∀ {u v : ray (X := X) a} (p : Path u.val v.val), Function.Injective p →
       (∀ t, p t ∈ ray a) → ∃ q : Path u v, Function.Injective q := fun p hp hmem ↦
@@ -535,7 +533,7 @@ theorem arcConnectedSpace_ray [ArcConnectedSpace X] [Nontrivial X] (a : ℝ) :
      fun _ _ h ↦ hp (congrArg Subtype.val h)⟩
   rcases z₁ with ⟨x₁ | r₁, h₁⟩ <;> rcases z₂ with ⟨x₂ | r₂, h₂⟩
   · have hx : x₁ ≠ x₂ := fun h ↦ hne (Subtype.ext (congrArg inl h))
-    obtain ⟨α, hα⟩ := ArcConnectedSpace.exists_injective_path x₁ x₂ hx
+    obtain ⟨α, hα⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₁ x₂ hx
     exact lift (α.map continuous_inl) (inl_injective.comp hα) fun _ ↦ trivial
   · obtain ⟨p, hp, hmem⟩ := exists_injective_path_inl_inr x₁ r₂
     refine lift (u := ⟨inl x₁, h₁⟩) (v := ⟨inr r₂, h₂⟩) p hp fun t ↦ ?_
@@ -582,13 +580,14 @@ theorem arcConnectedSpace_ray [ArcConnectedSpace X] [Nontrivial X] (a : ℝ) :
       have hprod2 : 0 < t.val * (r₂ - a) := mul_pos htpos (sub_pos.2 h2)
       linarith
 
-/-- `RayExtension X` is arc connected whenever `X` is arc connected and nontrivial. -/
-instance arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X] :
-    ArcConnectedSpace (RayExtension X) := by
+/-- `RayExtension X` is injectively path connected whenever `X` is injectively path connected and
+nontrivial. -/
+instance injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontrivial X] :
+    InjectivelyPathConnectedSpace (RayExtension X) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
   rcases z₁ with x₁ | r₁ <;> rcases z₂ with x₂ | r₂
   · have hx : x₁ ≠ x₂ := fun h ↦ hne (congrArg inl h)
-    obtain ⟨α, hα⟩ := ArcConnectedSpace.exists_injective_path x₁ x₂ hx
+    obtain ⟨α, hα⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₁ x₂ hx
     exact ⟨α.map continuous_inl, inl_injective.comp hα⟩
   · obtain ⟨p, hp, _⟩ := exists_injective_path_inl_inr x₁ r₂
     exact ⟨p, hp⟩
@@ -615,14 +614,15 @@ instance arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X] :
              target' := by change inr ((1 - (1 : ℝ)) * r₁ + 1 * r₂) = inr r₂; simp },
       inr_injective.comp hf_inj⟩
 
-/-- `RayExtension X` is locally arc connected whenever `X` is locally arc connected, arc connected,
-and nontrivial. -/
-instance locallyArcConnectedSpace [LocallyArcConnectedSpace X] [ArcConnectedSpace X]
-    [Nontrivial X] : LocallyArcConnectedSpace (RayExtension X) := by
+/-- `RayExtension X` is locally injectively path connected whenever `X` is locally injectively path
+connected, injectively path connected, and nontrivial. -/
+instance locallyInjectivelyPathConnectedSpace [LocallyInjectivelyPathConnectedSpace X]
+    [InjectivelyPathConnectedSpace X]
+    [Nontrivial X] : LocallyInjectivelyPathConnectedSpace (RayExtension X) := by
   refine ⟨fun z U hU hz ↦ ?_⟩
   rcases z with x | r
   · obtain ⟨V, hV, hxV, hVU, hVarc⟩ :=
-      LocallyArcConnectedSpace.exists_open x (inl ⁻¹' U) hU.1 hz
+      LocallyInjectivelyPathConnectedSpace.exists_open x (inl ⁻¹' U) hU.1 hz
     refine ⟨inl '' V, isOpenEmbedding_inl.isOpenMap V hV, ⟨x, hxV, rfl⟩,
       image_subset_iff.2 hVU, ?_⟩
     refine ⟨fun a b hab ↦ ?_⟩
@@ -638,7 +638,7 @@ instance locallyArcConnectedSpace [LocallyArcConnectedSpace X] [ArcConnectedSpac
               target' := Subtype.ext (by simpa [α.target] using hxb) },
       fun t₁ t₂ h ↦ hα (Subtype.ext (inl_injective (congrArg Subtype.val h)))⟩
   · obtain ⟨a, har, ha⟩ := hU.2.1 r hz
-    refine ⟨ray a, isOpen_ray a, har, fun w hw ↦ ?_, arcConnectedSpace_ray a⟩
+    refine ⟨ray a, isOpen_ray a, har, fun w hw ↦ ?_, injectivelyPathConnectedSpace_ray a⟩
     rcases w with x | s
     · exact hU.2.2 ⟨r, hz⟩ x
     · exact ha s hw
@@ -979,9 +979,10 @@ theorem locallyPathConnectedSpace_iff :
     · exact hWS (hW.2.2 ⟨n, hzW⟩ x)
     · exact hWS (hW.2.1 n k hw hzW)
 
-/-- If `X` is totally path disconnected, then `ReverseNatExtension X` is not arc connected. -/
-theorem not_arcConnectedSpace [TotallyPathDisconnectedSpace X] :
-    ¬ArcConnectedSpace (ReverseNatExtension X) := by
+/-- If `X` is totally path disconnected, then `ReverseNatExtension X` is not injectively path
+connected. -/
+theorem not_injectivelyPathConnectedSpace [TotallyPathDisconnectedSpace X] :
+    ¬InjectivelyPathConnectedSpace (ReverseNatExtension X) := by
   classical
   intro hAC
   obtain ⟨γ, hγ⟩ := hAC.exists_injective_path (inr 0) (inr 1) (fun h ↦ by cases inr_injective h)

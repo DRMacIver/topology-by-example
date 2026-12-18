@@ -5,9 +5,9 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
+public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Spaces.LongRay
-import Mathlib.Order.Interval.Set.IsoIoo
+public import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # TBE-OP-4928: a homogeneous space with the homeomorphism fixed-point property

@@ -19,6 +19,6 @@ The **sum of two closed intervals** is the topological disjoint sum $I \sqcup I$
 
 ## Description
 
-As a disjoint sum of two copies of $I$, the space is [compact](../../theorems/sum-compact.md), [completely metrizable](../../theorems/sum-completely-metrizable.md), [second countable](../../theorems/sum-second-countable.md), and [locally arc connected](../../theorems/sum-locally-arc-connected.md), while it is [not connected](../../theorems/sum-not-connected.md).
+As a disjoint sum of two copies of $I$, the space is [compact](../../theorems/sum-compact.md), [completely metrizable](../../theorems/sum-completely-metrizable.md), [second countable](../../theorems/sum-second-countable.md), and [locally injectively path connected](../../theorems/sum-locally-injectively-path-connected.md), while it is [not connected](../../theorems/sum-not-connected.md).
 
 In the construction of [fourteen closure–complement sets](../../theorems/fourteen-closure-complement-sets.md) from a single subset $A \subseteq \mathbb{R}$, the [closure of the interior $\overline{\operatorname{int}(A)}$](results/closure-interior.md) is homeomorphic to $I \sqcup I$.

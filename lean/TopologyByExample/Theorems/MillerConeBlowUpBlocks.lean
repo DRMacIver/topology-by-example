@@ -5,14 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.NonUrysohn
-public import TopologyByExample.Spaces.NyikosPart03
-public import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Theorems.BernsteinMeagreReservoir
-public import TopologyByExample.Theorems.BernsteinRecursion
-public import TopologyByExample.Theorems.DoubleJones
-public import TopologyByExample.Theorems.SeparationVariants
+public import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Instances.RatLemmas
+public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.TinyBundle004
+import TopologyByExample.Spaces.SorgenfreyPlane
+import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Separable totally disconnected building blocks for `MillerConeBlowUp`
@@ -135,11 +136,13 @@ theorem continuous_sorgenfreyBoolCoords : Continuous sorgenfreyBoolCoords := by
   intro b
   cases b
   · have hpre : (fun x : SorgenfreyLine ↦ sorgenfreyBoolCoords x a) ⁻¹' {false} = Iio a := by
-      ext x; simp [sorgenfreyBoolCoords, not_le]
+      ext x; simp only [sorgenfreyBoolCoords, mem_preimage, mem_singleton_iff,
+          decide_eq_false_iff_not, not_le, mem_Iio]
     rw [hpre]
     exact (SorgenfreyLine.isClopen_Iio a).isOpen
   · have hpre : (fun x : SorgenfreyLine ↦ sorgenfreyBoolCoords x a) ⁻¹' {true} = Ici a := by
-      ext x; simp [sorgenfreyBoolCoords]
+      ext x; simp only [sorgenfreyBoolCoords, mem_preimage, mem_singleton_iff, decide_eq_true_eq,
+          mem_Ici]
     rw [hpre]
     exact (SorgenfreyLine.isClopen_Ici a).isOpen
 
@@ -162,7 +165,8 @@ theorem isEmbedding_sorgenfreyBoolCoords : IsEmbedding sorgenfreyBoolCoords := b
         ((isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply x)).inter
           ((isOpen_discrete ({false} : Set Bool)).preimage (continuous_apply b))
       have hxU : sorgenfreyBoolCoords x ∈ U := by
-        simp [U, sorgenfreyBoolCoords, not_le.mpr hb]
+        simp only [mem_inter_iff, mem_preimage, sorgenfreyBoolCoords, Std.le_refl, decide_true,
+            mem_singleton_iff, not_le.mpr hb, decide_false, and_self, U]
       refine Filter.mem_of_superset
         (preimage_mem_comap (m := sorgenfreyBoolCoords) (hU.mem_nhds hxU)) ?_
       intro y hy
@@ -410,7 +414,7 @@ private theorem isMeagre_of_countable_real {S : Set ℝ} (hS : S.Countable) : Is
   have hsing : ∀ x : ℝ, IsNowhereDense ({x} : Set ℝ) := fun x ↦
     BernsteinMeagreReservoir.nowhereDense_of_closed_totallyDisconnected
       isClosed_singleton (fun _ hs _ _ ha _ hb ↦ (hs ha).trans (hs hb).symm)
-  have heq : S = ⋃ x ∈ S, ({x} : Set ℝ) := by ext y; simp
+  have heq : S = ⋃ x ∈ S, ({x} : Set ℝ) := by ext y; simp only [biUnion_of_singleton]
   rw [heq]
   exact isMeagre_biUnion hS fun x _ ↦ (hsing x).isMeagre
 
@@ -465,7 +469,7 @@ theorem cardinal_meagreTarget_le : #MeagreTarget ≤ continuum := by
       _ ≤ continuum ^ ℵ₀ := power_le_power_right cardinal_closedNWD_le
       _ = continuum := continuum_power_aleph0
   calc #MeagreTarget = #BernsteinMeagreReservoir.IntervalIndex * #(ℕ → ClosedNWD) := by
-        simp [MeagreTarget, mk_prod]
+        simp only [MeagreTarget, mk_prod, lift_eq_id, id_eq, mk_pi, prod_const, mk_eq_aleph0]
     _ ≤ ℵ₀ * continuum := mul_le_mul' hI hseq
     _ ≤ continuum * continuum := mul_le_mul' aleph0_lt_continuum.le le_rfl
     _ = continuum := mul_eq_self aleph0_lt_continuum.le
@@ -605,7 +609,7 @@ instance instSeparableSpace : SeparableSpace (SorgenfreyCorkscrew hCH) := by
     have heq : range (fun q : ℚ × ℚ ↦ ((q.1 : SorgenfreyLine), (q.2 : SorgenfreyLine))) =
         range ((↑) : ℚ → SorgenfreyLine) ×ˢ range ((↑) : ℚ → SorgenfreyLine) := by
       ext ⟨a, b⟩
-      simp [Prod.ext_iff]
+      simp only [mem_range, Prod.ext_iff, Prod.exists, exists_and_left, exists_and_right, mem_prod]
     rw [heq]
     exact SorgenfreyLine.denseRange_ratCast.prod SorgenfreyLine.denseRange_ratCast
   obtain ⟨x, hxU⟩ := hUne
@@ -839,11 +843,13 @@ theorem baire_step {f : C(SorgenfreyLine × SorgenfreyLine, ℝ)}
     refine mem_iUnion.mpr ⟨n, hx, fun u v hu1 hu2 hv1 hv2 ↦ ?_⟩
     apply hbox
     refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-    · rw [← SorgenfreyLine.toReal_le_toReal]; simpa [antiPt] using hu1
+    · rw [← SorgenfreyLine.toReal_le_toReal]; simpa only [antiPt, map_neg,
+        RingEquiv.apply_symm_apply] using hu1
     · rw [← SorgenfreyLine.toReal_lt_toReal]
       simp only [antiPt, RingEquiv.apply_symm_apply]
       linarith
-    · rw [← SorgenfreyLine.toReal_le_toReal]; simpa [antiPt] using hv1
+    · rw [← SorgenfreyLine.toReal_le_toReal]; simpa only [antiPt, map_neg,
+        RingEquiv.apply_symm_apply] using hv1
     · rw [← SorgenfreyLine.toReal_lt_toReal]
       simp only [antiPt, RingEquiv.apply_symm_apply]
       linarith
@@ -880,7 +886,7 @@ theorem baire_step {f : C(SorgenfreyLine × SorgenfreyLine, ℝ)}
     have hy'_mem : y' ∈ Metric.ball w s := by
       rw [Metric.mem_ball, Real.dist_eq, abs_lt]
       have hle1 : step ≤ y - (w - s / 2) := (min_le_left _ _).trans (min_le_left _ _)
-      dsimp [y']
+      dsimp only [y']
       constructor <;> linarith [hy.1, hy.2]
     have hy'_cl : y' ∈ closure (E n) := hball_sub (hsball hy'_mem).1
     have hy'_in : y' ∈ Ioo (y - step) y := ⟨by dsimp [y']; linarith, by dsimp [y']; linarith⟩
@@ -892,7 +898,8 @@ theorem baire_step {f : C(SorgenfreyLine × SorgenfreyLine, ℝ)}
     have hgt1 : c + ε < f (SorgenfreyLine.toReal.symm y, SorgenfreyLine.toReal.symm (-x)) := by
       apply hbox
       refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-      · rw [← SorgenfreyLine.toReal_le_toReal]; simp [antiPt]
+      · rw [← SorgenfreyLine.toReal_le_toReal]; simp only [antiPt, map_neg,
+          RingEquiv.apply_symm_apply, Std.le_refl]
       · rw [← SorgenfreyLine.toReal_lt_toReal]
         simp only [antiPt, RingEquiv.apply_symm_apply]
         linarith
@@ -957,8 +964,8 @@ theorem chart_glueH (n : ℤ) (x : ℝ) (hx : x ∈ bernA hCH) :
     (gluing hCH).chart (2 * n) (antiPt x) = (gluing hCH).chart (2 * n + 1) (antiPt x) := by
   have hH : antiPt x ∈ (gluing hCH).H := by
     refine ⟨?_, ?_⟩
-    · simp [antiPt]
-    · simpa [antiPt] using hx
+    · simp only [antiPt, map_neg, RingEquiv.apply_symm_apply, add_neg_cancel]
+    · simpa only [antiPt, map_neg, RingEquiv.apply_symm_apply] using hx
   simp only [DoubleJones.Data.chart, DoubleJones.Data.slot, hH, ↓reduceIte]
   congr 1
   omega
@@ -967,8 +974,8 @@ theorem chart_glueK (n : ℤ) (x : ℝ) (hx : x ∈ bernB hCH) :
     (gluing hCH).chart (2 * n - 1) (antiPt x) = (gluing hCH).chart (2 * n) (antiPt x) := by
   have hK : antiPt x ∈ (gluing hCH).K := by
     refine ⟨?_, ?_⟩
-    · simp [antiPt]
-    · simpa [antiPt] using hx
+    · simp only [antiPt, map_neg, RingEquiv.apply_symm_apply, add_neg_cancel]
+    · simpa only [antiPt, map_neg, RingEquiv.apply_symm_apply] using hx
   have hnotH : antiPt x ∉ (gluing hCH).H := disjoint_right.mp (gluing hCH).disjoint hK
   simp only [DoubleJones.Data.chart, DoubleJones.Data.slot, hnotH, hK, ↓reduceIte]
   congr 1
@@ -983,7 +990,7 @@ theorem eq_at_ends (f : C(SorgenfreyCorkscrew hCH, ℝ)) :
   · have hlt' : (-f) DoubleJones.Space.pos < (-f) DoubleJones.Space.neg := by
       have hgt : f DoubleJones.Space.neg < f DoubleJones.Space.pos :=
         lt_of_le_of_ne (le_of_not_gt hlt) hne
-      simp [hgt]
+      simp only [ContinuousMap.neg_apply, neg_lt_neg_iff, hgt]
     exact this (-f) (by simp [hne]) hlt'
   let d := f DoubleJones.Space.neg - f DoubleJones.Space.pos
   have hd : 0 < d := sub_pos.mpr hlt
@@ -997,7 +1004,7 @@ theorem eq_at_ends (f : C(SorgenfreyCorkscrew hCH, ℝ)) :
   let k : ℕ := (hi - N₁).toNat
   have hk_eq : hi - (k : ℤ) = N₁ := by
     have hge : 0 ≤ hi - N₁ := by omega
-    dsimp [k]
+    dsimp only [k]
     omega
   let ε : ℝ := d / (4 * ((k : ℝ) + 1))
   have hε : 0 < ε := by positivity
@@ -1010,7 +1017,7 @@ theorem eq_at_ends (f : C(SorgenfreyCorkscrew hCH, ℝ)) :
   have h2 : f DoubleJones.Space.neg - d / 4 < f ((gluing hCH).chart N₁ (antiPt x)) :=
     hN₁ N₁ le_rfl (antiPt x)
   have hkε : (k : ℝ) * ε < d / 4 := by
-    dsimp [ε]
+    dsimp only [ε]
     have hpos : (0 : ℝ) < (k : ℝ) + 1 := by positivity
     have hlt1 : (k : ℝ) / ((k : ℝ) + 1) < 1 := (div_lt_one hpos).mpr (by linarith)
     calc (k : ℝ) * (d / (4 * ((k : ℝ) + 1))) = (d / 4) * ((k : ℝ) / ((k : ℝ) + 1)) := by
@@ -1069,7 +1076,7 @@ instance instSeparableSpace : SeparableSpace (DeletedSorgenfreyCorkscrew hCH) :=
     have heq : range (fun q : ℚ × ℚ ↦ ((q.1 : SorgenfreyLine), (q.2 : SorgenfreyLine))) =
         range ((↑) : ℚ → SorgenfreyLine) ×ˢ range ((↑) : ℚ → SorgenfreyLine) := by
       ext ⟨a, b⟩
-      simp [Prod.ext_iff]
+      simp only [mem_range, Prod.ext_iff, Prod.exists, exists_and_left, exists_and_right, mem_prod]
     rw [heq]
     exact SorgenfreyLine.denseRange_ratCast.prod SorgenfreyLine.denseRange_ratCast
   have hW_open : IsOpen (Subtype.val '' U) :=
@@ -1153,12 +1160,12 @@ theorem not_completelyRegularSpace :
     · subst hz
       have hev : F =ᶠ[𝓝 DoubleJones.Space.neg] fun _ ↦ (1 : ℝ) := by
         refine Filter.mem_of_superset (hUo.mem_nhds hnegU) fun w hwU ↦ ?_
-        dsimp [F]
+        dsimp only [mem_ofPred_eq, F]
         split_ifs with hwn
         · rfl
         · have hwV : (⟨w, hwn⟩ : DeletedSorgenfreyCorkscrew hCH) ∉ Subtype.val ⁻¹' V :=
             fun h ↦ disjoint_left.mp hUV hwU h
-          simp [hfout hwV]
+          simp only [hfout hwV, Pi.one_apply, Icc.coe_one]
       exact continuousAt_const.congr hev.symm
     · have hopen_compl : IsOpen ({(DoubleJones.Space.neg : SorgenfreyCorkscrew hCH)}ᶜ : Set _) :=
         isClosed_singleton.isOpen_compl
@@ -1170,19 +1177,19 @@ theorem not_completelyRegularSpace :
           funext w
           change F w.val = (f w : ℝ)
           have hwne : w.val ≠ DoubleJones.Space.neg := w.property
-          dsimp [F]
+          dsimp only [F]
           rw [dite_eq_right hwne]
         rw [heq]
         exact continuous_subtypeVal.comp hfcont
       exact hcontOn.continuousAt (hopen_compl.mem_nhds hz)
   have heq := SorgenfreyCorkscrew.eq_at_ends ⟨F, hFcont⟩
-  have hFneg : F DoubleJones.Space.neg = 1 := by simp [F]
+  have hFneg : F DoubleJones.Space.neg = 1 := by simp only [↓reduceDIte, F]
   have hFpos : F DoubleJones.Space.pos = 0 := by
     have hne : (DoubleJones.Space.pos : SorgenfreyCorkscrew hCH) ≠ .neg := by intro h; cases h
-    dsimp [F]
+    dsimp only [reduceCtorEq, F]
     rw [dite_eq_right hne]
     change (f pos : ℝ) = 0
-    simp [hfpos]
+    simp only [hfpos, Icc.coe_zero]
   change F DoubleJones.Space.neg = F DoubleJones.Space.pos at heq
   rw [hFneg, hFpos] at heq
   norm_num at heq

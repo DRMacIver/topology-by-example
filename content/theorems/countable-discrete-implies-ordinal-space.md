@@ -1,15 +1,18 @@
 ---
-name: Countable discrete spaces are ordinal spaces
+name: 'Countable discrete spaces are ordinal spaces'
 kind: implication
 hypotheses: [countable, discrete]
 conclusion: ordinal-space
 status: lean
-lean: TopologyByExample.SmallPropertySets.ordinalTopologySpace_of_countable_discrete
+lean: TopologyByExample.OrdinalTopologySpace.of_discrete
+cross_ids:
+  pi-base: [T000493]
 ---
 ## Statement
 
-Every [countable](../properties/countable.md) [discrete](../properties/discrete.md) space is an [ordinal space](../properties/ordinal-space.md).
+Every countable [discrete](../properties/discrete.md) space is an [ordinal space](../properties/ordinal-space.md).
 
 ## Proof
 
-If the space is empty, the empty order induces its topology. Otherwise it admits a bijection to a subset of $\mathbb{N}$, whose inherited well-order has the discrete order topology because every element has at most finitely many predecessors and is either minimal or an immediate successor. $\blacksquare$
+Order a finite space as a finite ordinal and a countably infinite one
+as the natural numbers. In either case the order topology is discrete. $\blacksquare$

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DispersionPoint
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable dispersion sets

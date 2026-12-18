@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NovakNormalReduction
-public import Mathlib.Topology.UrysohnsLemma
+import TopologyByExample.Spaces.TinyBundle019
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Novak's space is not normal

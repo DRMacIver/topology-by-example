@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Order.Interval.Set.Nat
-public import Mathlib.Data.Set.Card
-public import Mathlib.Topology.Bases
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Separation
 
 /-!

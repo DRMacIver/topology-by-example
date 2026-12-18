@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8771
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8771.curated100Frontier8771
+notes: >-
+  The space of eventually constant functions ω₁ → ℕ∞ (the witness of TBE-OP-8655) is sequentially
+  compact and not a Baire space; it is functionally Hausdorff, since the identity onto the topology
+  of pointwise convergence is a continuous injection into a product of copies of the completely
+  regular space ℕ∞. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote
+  an unreviewed natural-language resolution with dense cosets in an uncountable cube; Claude Opus
+  5.5 repaired it with the library's space of eventually constant functions ω₁ → ℕ∞ and formalized
+  it. An earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude
+  Opus 5.5 sessions reviewed the Lean.
+points: 10

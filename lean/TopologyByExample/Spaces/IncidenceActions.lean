@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.IncidenceTopology
+public import TopologyByExample.Spaces.SparseTwin037
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Recognizing translations by incidence

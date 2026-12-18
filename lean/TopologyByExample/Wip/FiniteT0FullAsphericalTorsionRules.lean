@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.Components
-public import TopologyByExample.Slices.FiniteT0.Exclusion
-public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusComparison
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionTorus
 
 /-!

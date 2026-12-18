@@ -506,10 +506,12 @@ def test_open_problems_site_fixture_build(tmp_path):
     )
     # Every page renders with valid HTML and zero broken internal links/anchors.
 
-    # The sidebar counts open problems. Secondary links belong to the problems section.
+    # The sidebar puts Progress (Bounds & bounties, Leaderboard, Open problems, Resolved log, FAQ) top-level.
     home = (out_dir / "index.html").read_text(encoding="utf-8")
+    assert '<p class="nav-heading" id="nav-progress">Progress</p>' in home
     assert 'Open problems <span class="nav-count">2</span>' in home
-    assert 'href="problems/leaderboard.html"' not in home
+    assert 'href="problems/bounds.html"' in home
+    assert 'href="problems/leaderboard.html"' in home
 
     # Solved problem page displays verified resolution banner, credit, and labels pre-resolution notes.
     p3 = (out_dir / "problems" / "tbe-op-0003.html").read_text(encoding="utf-8")
@@ -522,7 +524,7 @@ def test_open_problems_site_fixture_build(tmp_path):
 
     # Open Type C problem shows forcing policy, current Status notes label, and Lean statement block.
     p1 = (out_dir / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
-    assert "Difficulty D5" in p1 and "2160 points" in p1
+    assert "Difficulty D5" in p1 and "Bounty: 2,160 points" in p1
     assert "The obstacle persists." in p1
     assert "Forcing policy" in p1
     assert "<strong>Status notes:</strong>" in p1
@@ -549,7 +551,7 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert 'id="op-difficulty"' in prob_idx
     assert 'id="op-pager"' in prob_idx
     faq = (out_dir / "problems" / "faq.html").read_text()
-    assert 'id="ratings"' in faq and "<td>2160</td>" in faq
+    assert 'id="ratings"' in faq and "fixed bounty" in faq and "Combinatorial bounds" in faq
     assert 'id="op-pager-bottom"' in prob_idx
 
     # Leaderboard renders contributor and agent standings, and links out to the resolved log
@@ -750,13 +752,17 @@ def test_site_js_open_problems_helpers():
     script = f"""
     const s = require({json.dumps(str(js_path))});
     const list = [
-      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", au:"Efimov", src:"s", ln:"Efimov"}},
-      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", au:"", src:"s", ln:"Bnd"}},
-      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", ty:"zfc", p:"frontier-mined", st:"solved", au:"", src:"s", ln:"Slv"}}
+      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", points:2160, accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", state:"half", au:"Efimov", src:"s", ln:"Efimov"}},
+      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", points:60, accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", state:"open", au:"", src:"s", ln:"Bnd"}},
+      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", points:10, ty:"zfc", p:"frontier-mined", st:"solved", state:"solved", au:"", src:"s", ln:"Slv"}}
     ];
     const easy = s.filterOpenProblems(list, {{status:"all", order:"easy"}});
     const hard = s.filterOpenProblems(list, {{status:"all", order:"hard"}});
     if (easy[0] !== list[1] || hard[0] !== list[0] || hard[2] !== list[2]) throw new Error("difficulty order");
+    const halfOnly = s.filterOpenProblems(list, {{status:"half"}});
+    if (halfOnly.length !== 1 || halfOnly[0].i !== "TBE-OP-0001") throw new Error("half filter failed");
+    const unsolvedOnly = s.filterOpenProblems(list, {{status:"unsolved"}});
+    if (unsolvedOnly.length !== 1 || unsolvedOnly[0].i !== "TBE-OP-0002") throw new Error("unsolved filter failed");
     const rated = s.filterOpenProblems(list, {{difficulty:"D5"}});
     if (rated.length !== 1 || rated[0] !== list[0]) throw new Error("difficulty filter failed");
     if (s.pickWeightedProblem(list.slice(0, 2), "accessible", () => 0.01) !== list[1]) throw new Error("bias");
@@ -782,6 +788,14 @@ def test_site_js_open_problems_helpers():
     if (p2 !== "[1,2,3,null,20]") throw new Error("paginationItems start failed: " + p2);
     const p3 = JSON.stringify(s.paginationItems(10, 20));
     if (p3 !== "[1,null,8,9,10,11,12,null,20]") throw new Error("paginationItems mid failed: " + p3);
+    const yt = s.boundsNiceTicks(23.6, 68.5, 6);
+    if (yt.min !== 20 || yt.max !== 70 || yt.ticks.length < 4) throw new Error("boundsNiceTicks failed");
+    const t0 = Date.parse("2026-12-17T00:00:00Z");
+    const t1 = Date.parse("2026-12-17T18:30:00Z");
+    const rng = s.boundsFormatUtcRange(t0, t1);
+    if (!rng.includes("2026-12-17") || !rng.includes("UTC")) throw new Error("boundsFormatUtcRange failed: " + rng);
+    const tks = s.boundsUtcTicks(t0, t1);
+    if (tks.length < 3 || !tks[0].label.includes(":")) throw new Error("boundsUtcTicks intraday failed");
     console.log("OK");
     """
     res = subprocess.run([node_bin, "-e", script], check=True, capture_output=True, text=True)

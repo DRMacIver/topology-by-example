@@ -5,36 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Metrizable.Uniformity
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.MetricSpace.Cauchy
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.MarkerSeparation
-public import TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.NovakProperties
-public import TopologyByExample.Spaces.NovakTightness
-public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
-public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.UniqueSequentialLimits
-import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
 import all TopologyByExample.Spaces.NovakCofiniteExtension
+public import TopologyByExample.Spaces.NovakTightness
+import all TopologyByExample.Spaces.WilanskyUltrafilterSpace
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for seven transfer-counterexample base spaces
@@ -73,11 +52,11 @@ private theorem isCompletelyMetrizableSpace_dOmega : IsCompletelyMetrizableSpace
   classical
   let m : MetricSpace DOmega :=
     { dist := fun x y ↦ if x = y then 0 else 1
-      dist_self := fun x ↦ by simp
+      dist_self := fun x ↦ by simp only [↓reduceIte]
       dist_comm := fun x y ↦ by
         by_cases h : x = y
-        · subst h; simp
-        · simp [h, Ne.symm h]
+        · subst h; simp only [↓reduceIte]
+        · simp only [h, ↓reduceIte, Ne.symm h]
       dist_triangle := fun x y z ↦ by
         by_cases hxy : x = y <;> by_cases hyz : y = z <;> by_cases hxz : x = z <;> simp_all
       eq_of_dist_eq_zero := fun {x y} h ↦ by by_contra hne; simp [hne] at h }
@@ -91,7 +70,7 @@ private theorem isCompletelyMetrizableSpace_dOmega : IsCompletelyMetrizableSpace
       by_contra hne
       have hd : @dist DOmega m.toDist y x = 1 := by
         change (if y = x then (0 : ℝ) else 1) = 1
-        simp [Ne.symm hne]
+        simp only [Ne.symm hne, ↓reduceIte]
       rw [@Metric.mem_ball _ m.toPseudoMetricSpace] at hy
       linarith
     exact hxy ▸ hx
@@ -108,7 +87,7 @@ private theorem isCompletelyMetrizableSpace_dOmega : IsCompletelyMetrizableSpace
       by_contra hne
       have hd : @dist DOmega m.toDist (u n) (u N) = 1 := by
         change (if u n = u N then (0 : ℝ) else 1) = 1
-        simp [hne]
+        simp only [hne, ↓reduceIte]
       linarith
     rw [heq, @dist_self _ m.toPseudoMetricSpace]
     exact hε
@@ -137,11 +116,11 @@ theorem supSpace_zeroDimensionalSpace (S : Set OmegaOne) : ZeroDimensionalSpace 
         constructor
         · intro h i
           rw [← h i i.isLt]
-          simp
+          simp only [Equiv.symm_apply_apply]
         · intro h i hi
           have := h ⟨i, hi⟩
           simp only at this
-          simp [this]
+          simp only [this, Equiv.apply_symm_apply]
       rw [this]
       exact isClosed_iInter fun i ↦ (isClosed_discrete _).preimage (continuous_apply _)
     exact hcyl_c.preimage continuous_subtypeVal
@@ -174,7 +153,7 @@ theorem supSpace_cardinality_c {S : Set OmegaOne} (hS : Unbounded S) :
           apply le_antisymm
           · refine seqSup_le fun n ↦ ?_
             cases n with
-            | zero => simp
+            | zero => simp only [Equiv.apply_symm_apply, Std.le_refl]
             | succ k =>
               by_cases hb : b k <;> simp [hb]
           · simpa using le_seqSup (fun n ↦ match n with
@@ -185,7 +164,7 @@ theorem supSpace_cardinality_c {S : Set OmegaOne} (hS : Unbounded S) :
       intro b₁ b₂ h
       funext k
       have hk := congrArg (fun x : SupSpace S ↦ DOmega.toOmega (x.val (k + 1))) h
-      dsimp [ι] at hk
+      dsimp only [ι] at hk
       cases hb₁ : b₁ k <;> cases hb₂ : b₂ k
       · rfl
       · simp only [hb₁, hb₂, Bool.false_eq_true, ↓reduceIte, Equiv.apply_symm_apply] at hk
@@ -291,7 +270,7 @@ theorem supSpace_not_completelyMetrizable {S : Set OmegaOne}
       have hpref : pref y.val k0 <+: pref x.val r := by
         have h1 := pref_prefix_pref x.val (le_max_left k0 k)
         have h2 : pref x.val k0 = pref y.val k0 := by
-          simpa [length_pref] using cyl_pref_eq_of_mem hgm
+          simpa only [length_pref] using cyl_pref_eq_of_mem hgm
         rwa [h2] at h1
       exact cyl_subset_of_prefix hpref hhr
     refine ⟨⟨h, hhSc⟩, hk0 h hhSc hhm, ?_⟩
@@ -831,10 +810,12 @@ private def wWin (b : Label) (S : Set ℕ) : Set Spaces.WilanskyUltrafilterSpace
   insert (tip b) (nat '' S)
 
 private theorem tip_mem_wWin {b c : Label} {S : Set ℕ} : tip c ∈ wWin b S ↔ c = b := by
-  simp [wWin, tip, nat]
+  simp only [wWin, tip, nat, mem_insert_iff, Sum.inr.injEq, mem_image, reduceCtorEq, and_false,
+      exists_const, or_false]
 
 private theorem nat_mem_wWin {b : Label} {S : Set ℕ} {n : ℕ} : nat n ∈ wWin b S ↔ n ∈ S := by
-  simp [wWin, tip, nat]
+  simp only [wWin, tip, nat, mem_insert_iff, reduceCtorEq, mem_image, Sum.inl.injEq,
+      exists_eq_right, false_or]
 
 private theorem isOpen_wWin (b : Label) {S : Set ℕ} (hS : S ∈ traceFilter b) :
     IsOpen (wWin b S) := by
@@ -995,7 +976,8 @@ theorem wilanskyUltrafilter_not_countablyParacompact :
     | zero =>
       intro l _
       have hpre : nat ⁻¹' (range (fun k : ℕ ↦ tip (some (u, k + 1))))ᶜ = univ := by
-        ext m; simp [nat, tip]
+        ext m; simp only [nat, tip, preimage_compl, mem_compl_iff, mem_preimage, mem_range,
+            reduceCtorEq, exists_const, not_false_eq_true, mem_univ]
       rw [hpre]
       exact univ_mem
     | succ k => exact isOpen_wWin _ univ_mem
@@ -1123,7 +1105,8 @@ theorem wilanskyUltrafilter_not_kcSpace : ¬ KCSpace Spaces.WilanskyUltrafilterS
     cases this
   have hu : nat ⁻¹' (wWin none univ)ᶜ ∈ u.val := hcl.isOpen_compl (some (u, 0)) hmem
   have hemp : nat ⁻¹' (wWin none univ)ᶜ = ∅ := by
-    ext n; simp [nat_mem_wWin]
+    ext n; simp only [preimage_compl, mem_compl_iff, mem_preimage, nat_mem_wWin, mem_univ,
+        not_true_eq_false, mem_empty_iff_false]
   rw [hemp] at hu
   exact u.val.empty_notMem hu
 
@@ -1380,9 +1363,10 @@ private theorem continuous_extra_novak :
     Continuous (extra (X := NovakSpace.Carrier)) :=
   continuous_def.2 fun _ h ↦ _root_.CofiniteTopology.isOpen_iff.2 fun ⟨a, ha⟩ ↦ h.2 ⟨extra a, ha⟩
 
-/-- Every nonempty open subset of `NovakCofiniteExtension.Space` is arc connected. -/
-private theorem arcConnectedSpace_of_isOpen {U : Set Spaces.NovakCofiniteExtension.Space}
-    (hUo : IsOpen U) : ArcConnectedSpace U := by
+/-- Every nonempty open subset of `NovakCofiniteExtension.Space` is injectively path connected. -/
+private theorem injectivelyPathConnectedSpace_of_isOpen
+    {U : Set Spaces.NovakCofiniteExtension.Space}
+    (hUo : IsOpen U) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hfin : (extra ⁻¹' U)ᶜ.Finite := hUo.2 ⟨x.val, x.property⟩
   let bad : Set ℝ :=
@@ -1409,14 +1393,14 @@ private theorem arcConnectedSpace_of_isOpen {U : Set Spaces.NovakCofiniteExtensi
   let g : unitInterval → Spaces.NovakCofiniteExtension.Space := fun t ↦
     if (t : ℝ) = 0 then x.val else if (t : ℝ) = 1 then y.val else shift (t : ℝ)
   have hg_mem : ∀ t : unitInterval, g t ∈ U := fun t ↦ by
-    dsimp [g]
+    dsimp only [Icc.coe_eq_zero, Icc.coe_eq_one, g]
     split_ifs with h0 h1
     · exact x.property
     · exact y.property
     · exact (hshift_mem t (lt_of_le_of_ne t.property.1 (Ne.symm h0))).1
   have hg_inj : Injective g := by
     intro s t hst
-    dsimp [g] at hst
+    dsimp only [Icc.coe_eq_zero, Icc.coe_eq_one, g] at hst
     split_ifs at hst with hs0 ht0 ht1 hs1 ht0' ht1' hs1' ht0''
     · exact Subtype.ext (hs0.trans ht0.symm)
     · exact (hxy (Subtype.ext hst)).elim
@@ -1453,7 +1437,7 @@ private theorem arcConnectedSpace_of_isOpen {U : Set Spaces.NovakCofiniteExtensi
           exact Subtype.ext (by linarith)
         exact (((finite_singleton (1 : unitInterval)).insert (0 : unitInterval)).union
           (hWfin.preimage hinj.injOn)).subset hsub
-      exact hpre_fin.isClosed.isOpen_compl |> fun h ↦ by simpa using h
+      exact hpre_fin.isClosed.isOpen_compl |> fun h ↦ by simpa only [compl_compl] using h
     · rw [Set.not_nonempty_iff_eq_empty.1 hWne, preimage_empty]
       exact isOpen_empty
   refine ⟨{ toFun := fun t ↦ ⟨g t, hg_mem t⟩
@@ -1462,18 +1446,18 @@ private theorem arcConnectedSpace_of_isOpen {U : Set Spaces.NovakCofiniteExtensi
             target' := Subtype.ext (by simp [g]) },
     fun s t h ↦ hg_inj (congrArg Subtype.val h)⟩
 
-/-- `NovakCofiniteExtension.Space` is arc connected. -/
-theorem novakCofiniteExtension_arcConnected :
-    ArcConnectedSpace Spaces.NovakCofiniteExtension.Space := by
-  have : ArcConnectedSpace (univ : Set Spaces.NovakCofiniteExtension.Space) :=
-    arcConnectedSpace_of_isOpen isOpen_univ
-  exact arcConnectedSpace_of_homeomorph
+/-- `NovakCofiniteExtension.Space` is injectively path connected. -/
+theorem novakCofiniteExtension_injectivelyPathConnected :
+    InjectivelyPathConnectedSpace Spaces.NovakCofiniteExtension.Space := by
+  have : InjectivelyPathConnectedSpace (univ : Set Spaces.NovakCofiniteExtension.Space) :=
+    injectivelyPathConnectedSpace_of_isOpen isOpen_univ
+  exact injectivelyPathConnectedSpace_of_homeomorph
     (Homeomorph.Set.univ Spaces.NovakCofiniteExtension.Space) inferInstance
 
-/-- `NovakCofiniteExtension.Space` is locally arc connected. -/
-theorem novakCofiniteExtension_locallyArcConnected :
-    LocallyArcConnectedSpace Spaces.NovakCofiniteExtension.Space where
-  exists_open _ U hUo hxU := ⟨U, hUo, hxU, Subset.rfl, arcConnectedSpace_of_isOpen hUo⟩
+/-- `NovakCofiniteExtension.Space` is locally injectively path connected. -/
+theorem novakCofiniteExtension_locallyInjectivelyPathConnected :
+    LocallyInjectivelyPathConnectedSpace Spaces.NovakCofiniteExtension.Space where
+  exists_open _ U hUo hxU := ⟨U, hUo, hxU, Subset.rfl, injectivelyPathConnectedSpace_of_isOpen hUo⟩
 
 /-- `NovakCofiniteExtension.Space` has cardinality at most `2 ^ 𝔠`. -/
 theorem novakCofiniteExtension_cardinality_le :

@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.IncidenceExamples
+import all TopologyByExample.Spaces.SparseTwin037
 public import TopologyByExample.Theorems.BlockTransversal
-import all TopologyByExample.Spaces.IncidenceTopology
 
 /-!
 # A noncompact refinement of the incidence topology

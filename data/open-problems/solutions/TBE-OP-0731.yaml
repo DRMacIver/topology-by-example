@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0731
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.EscapePowers.op0731
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH use the Boolean cube construction in Solutions.Escape for the example of
+  Vaughan (1976). The full product fails countable compactness by the diagonal sequence.
+  Take the Σ-product of the factors. Each sequence is supported in countably many
+  coordinates, hence has a convergent subsequence. A power indexed by the families of
+  subsets of ℕ maps continuously onto the full product by evaluation.

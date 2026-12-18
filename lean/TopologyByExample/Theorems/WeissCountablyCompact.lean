@@ -5,11 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
-public import TopologyByExample.Spaces.OmegaOne
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Weiss's theorem: countably compact perfect regular spaces are compact under `𝔭 > ℵ₁`

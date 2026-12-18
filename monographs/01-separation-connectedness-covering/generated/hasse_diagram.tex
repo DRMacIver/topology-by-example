@@ -23,10 +23,10 @@
   \node[sep] (perfectly-normal) at (2.10, 7.80) {Perf.\ Norm.};
   \node[con] (connected) at (10.10, 0.00) {Connected};
   \node[con] (path-connected) at (9.60, 1.60) {Path-Conn.};
-  \node[con] (arc-connected) at (9.60, 3.20) {Arc-Conn.};
+  \node[con] (injectively-path-connected) at (9.60, 3.20) {Arc-Conn.};
   \node[con] (locally-connected) at (10.30, 6.00) {Loc.\ Conn.};
   \node[con] (locally-path-connected) at (10.30, 7.30) {Loc.\ Path-C.};
-  \node[con] (locally-arc-connected) at (10.30, 8.60) {Loc.\ Arc-C.};
+  \node[con] (locally-injectively-path-connected) at (10.30, 8.60) {Loc.\ Arc-C.};
   \node[ext] (biconnected) at (11.70, 1.60) {Biconnected};
   \node[ext] (has-dispersion-point) at (11.70, 3.20) {Disp.\ Point};
   \node[ext] (strongly-connected) at (11.70, 4.60) {Strongly Conn.};
@@ -42,20 +42,20 @@
   \node[cov] (compact) at (4.50, 4.20) {Compact};
   \node[cov] (paracompact) at (4.50, 2.40) {Paracompact};
 
-  \draw[imp] (arc-connected) -- (path-connected);
   \draw[imp] (biconnected) -- (connected);
   \draw[imp] (compact) -- (paracompact);
   \draw[imp] (completely-metrizable) -- (metrizable);
   \draw[imp] (completely-normal) -- (normal);
   \draw[imp] (completely-regular) -- (regular);
   \draw[imp] (discrete) -- (completely-metrizable);
-  \draw[imp] (discrete) -- (locally-arc-connected);
+  \draw[imp] (discrete) -- (locally-injectively-path-connected);
   \draw[imp] (discrete) -- (scattered);
   \draw[impaux] (discrete) to[bend left=28] (totally-separated);
   \draw[imp] (discrete) to[bend right=24] (zero-dimensional);
   \draw[imp] (functionally-hausdorff) -- (urysohn);
   \draw[imp] (has-dispersion-point) -- (biconnected);
-  \draw[imp] (locally-arc-connected) -- (locally-path-connected);
+  \draw[imp] (injectively-path-connected) -- (path-connected);
+  \draw[imp] (locally-injectively-path-connected) -- (locally-path-connected);
   \draw[imp] (locally-path-connected) -- (locally-connected);
   \draw[impaux] (metrizable) to[bend right=12] (functionally-hausdorff);
   \draw[imp] (metrizable) -- (paracompact);

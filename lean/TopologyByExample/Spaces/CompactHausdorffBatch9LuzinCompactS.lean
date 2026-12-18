@@ -5,19 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.LuzinSets
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation
+import TopologyByExample.Operators.CountablePower
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Completely normal compact S-space from a Luzin set under `CH`
@@ -112,10 +104,11 @@ private theorem perfectSpace_cantor : PerfectSpace Cantor := by
   obtain ⟨k, hk⟩ := exists_cylinder_subset_of_isOpen hc (mem_singleton c)
   let c' : Cantor := Function.update c k (!c k)
   have hc' : c' ∈ PiNat.cylinder c k :=
-    PiNat.mem_cylinder_iff.2 fun i hi ↦ by simp [c', ne_of_lt hi]
+    PiNat.mem_cylinder_iff.2 fun i hi ↦ by simp only [ne_eq, ne_of_lt hi, not_false_eq_true,
+        update_of_ne, c']
   have heq : c' = c := mem_singleton_iff.1 (hk hc')
   have hval : c' k = c k := congrFun heq k
-  simp [c'] at hval
+  simp only [update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self, c'] at hval
 
 private theorem cardinal_cantor : #Cantor = 𝔠 := by
   rw [Cardinal.mk_arrow, Cardinal.mk_nat, Cardinal.mk_bool, Cardinal.lift_id, Cardinal.lift_id,
@@ -133,8 +126,8 @@ private theorem countable_denseCountableCantor : denseCountableCantor.Countable 
     refine mem_iUnion.2 ⟨N, fun i : Fin N ↦ c i.val, ?_⟩
     funext n
     by_cases hn : n < N
-    · simp [hn]
-    · simp [hn, hN n (not_lt.1 hn)]
+    · simp only [hn, ↓reduceDIte]
+    · simp only [hn, ↓reduceDIte, hN n (not_lt.1 hn)]
   exact (countable_iUnion fun N ↦ countable_range _).mono hsub
 
 private theorem dense_denseCountableCantor : Dense denseCountableCantor := by
@@ -143,7 +136,7 @@ private theorem dense_denseCountableCantor : Dense denseCountableCantor := by
   obtain ⟨k, hk⟩ := exists_cylinder_subset_of_isOpen hUo hcU
   let d : Cantor := fun n ↦ if n < k then c n else false
   refine ⟨d, hk (PiNat.mem_cylinder_iff.2 fun i hi ↦ by simp [d, hi]), k, fun n hn ↦ ?_⟩
-  simp [d, not_lt.2 hn]
+  simp only [Bool.ite_false_right, not_lt.2 hn, decide_false, Bool.false_and, d]
 
 private theorem exists_dense_luzin_injection (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
     ∃ π : OmegaOne → Cantor,
@@ -234,7 +227,7 @@ private def restrictBelow (α : OmegaOne) (N : OmegaOne → ℕ → Set OmegaOne
 
 private theorem restrictBelow_of_lt {α : OmegaOne} {N : OmegaOne → ℕ → Set OmegaOne}
     {β : OmegaOne} (hβ : β < α) (k : ℕ) : restrictBelow α N β k = N β k := by
-  simp [restrictBelow, hβ]
+  simp only [restrictBelow, hβ, ↓reduceIte]
 
 private theorem restrictBelow_congr {α : OmegaOne} {N₁ N₂ : OmegaOne → ℕ → Set OmegaOne}
     (heq : ∀ β < α, ∀ k, N₁ β k = N₂ β k) :
@@ -452,7 +445,7 @@ private theorem stagePiece_proj_ring (hCH : Cardinal.continuum.{0} = Cardinal.al
       PiNat.cylinder (luzinMap hCH α) (stageRad hCH α (n + 1)) := by
   unfold stagePiece
   rcases hc : stageChoice hCH α n with _ | ⟨p, r, q⟩
-  · simp
+  · simp only [image_empty, empty_subset]
   · have hs := (stageChoice_spec hCH α n).1 p r q hc
     rcases hs with ⟨rfl, hpR, -, -, hpCyl, -, hdiff_p, -, -⟩
     have hplt : p < α := mem_Iio.1 hpR.2
@@ -491,7 +484,7 @@ private theorem nhd_eq_stageNhd (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1
   unfold stageNhd
   have hres : restrictBelow α (fun β m ↦ if β < α then nhd hCH β m else {β}) =
       restrictBelow α (nhd hCH) :=
-    restrictBelow_congr fun β hβ m ↦ by simp [hβ]
+    restrictBelow_congr fun β hβ m ↦ by simp only [hβ, ↓reduceIte]
   rw [hres]
 
 private theorem stagePiece_nhd_eq (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1)
@@ -525,7 +518,7 @@ private theorem validLe_all (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) (�
     intro n
     rw [stagePiece_nhd_eq]
     rcases hc : stageChoice hCH α n with _ | ⟨p, r, q⟩
-    · simp
+    · simp only [image_empty, finite_empty, Finite.isClosed]
     · have hs := (stageChoice_spec hCH α n).1 p r q hc
       exact hv.closed_image p (mem_Iio.1 hs.2.1.2) r
   have hproj_α : ∀ k, ∀ γ ∈ nhd hCH α k,
@@ -727,7 +720,7 @@ private theorem two_sided_hit (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1)
   obtain ⟨j, hj⟩ := enumLe_surjective α ⟨γ, mem_Iic.2 hγα⟩
   let n : ℕ := Nat.pair j k
   have hkn : k ≤ n := Nat.right_le_pair j k
-  have hunp : (Nat.unpair n).1 = j := by simp [n, Nat.unpair_pair]
+  have hunp : (Nat.unpair n).1 = j := by simp only [Nat.unpair_pair, n]
   have hγeq : (enumLe α (Nat.unpair n).1).val = γ := by rw [hunp, hj]
   have hcan : CanPick hCH α (enumLe α (Nat.unpair n).1).val (stageRad hCH α n) := by
     rw [hγeq]
@@ -856,7 +849,7 @@ private theorem isCompact_nhdBase (hCH : Cardinal.continuum.{0} = Cardinal.aleph
     dsimp only [piece]
     rw [stagePiece_nhd_eq]
     rcases hc : stageChoice hCH α n with _ | ⟨p, r, q⟩
-    · simp
+    · simp only [image_empty, finite_empty, Finite.isCompact]
     · have hs := (stageChoice_spec hCH α n).1 p r q hc
       exact ih p (mem_Iio.1 hs.2.1.2) r
   have hfin_union : IsCompact (⋃ n ∈ Finset.Ico k (max k m), piece n) :=
@@ -958,7 +951,7 @@ private theorem hereditarilySeparableSpace_base (hCH : Cardinal.continuum.{0} = 
     have hImgEq : luzinMap hCH '' (guess hCH γ ∩ Iio x.idx) = f '' A := by
       rw [hEq]
       ext c
-      simp [A₀, f, projBase]
+      simp only [mem_image, exists_exists_and_eq_and, projBase, A₀, f]
     have hcl : luzinMap hCH x.idx ∈ closure (luzinMap hCH '' (guess hCH γ ∩ Iio x.idx)) := by
       rw [hImgEq, himg]
       exact hST (mem_image_of_mem f hxS)
@@ -1034,7 +1027,7 @@ private theorem subtract_eq_empty (hCH : Cardinal.continuum.{0} = Cardinal.aleph
     {c : Cantor} (hc : c ∉ range (projBase hCH)) : subtract hCH c = ∅ := by
   classical
   have hne : ¬∃ x : Base hCH, projBase hCH x = c := hc
-  simp [subtract, hne]
+  simp only [subtract, hne, ↓reduceDIte]
 
 private theorem isClopen_subtract (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) (c : Cantor) :
     IsClopen (subtract hCH c) := by
@@ -1156,7 +1149,7 @@ private theorem isClopen_inl_subtract (hCH : Cardinal.continuum.{0} = Cardinal.a
   unfold subtract
   split_ifs
   · exact isClopen_baseNhd hCH _ 0
-  · simp [isClopen_empty]
+  · simp only [image_empty, isClopen_empty]
 
 private theorem isClopen_remNhd (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1)
     (c : Cantor) (k : ℕ) : IsClopen (remNhd hCH c k) := by
@@ -1665,7 +1658,7 @@ private theorem exists_countable_clopen_cover_inl_inl
           exact hβ.trans (Iio_subset_Iio hβx)
         have hImgEq : luzinMap hCH '' (guess hCH γ ∩ Iio x.idx) = projBase hCH '' E := by
           rw [hEq]
-          ext c; simp [E_idx, projBase]
+          ext c; simp only [mem_image, exists_exists_and_eq_and, projBase, E_idx]
         have hcl : luzinMap hCH x.idx ∈ closure (luzinMap hCH '' (guess hCH γ ∩ Iio x.idx)) := by
           rwa [hImgEq]
         have hxclE : x ∈ closure E := by
@@ -1764,7 +1757,7 @@ private theorem openSeparated_inl_inr (hCH : Cardinal.continuum.{0} = Cardinal.a
         exact hβ.trans (Iio_subset_Iio hβα)
       have hImgEq : luzinMap hCH '' (guess hCH γ ∩ Iio α) = projBase hCH '' E := by
         rw [hEq]
-        ext d; simp [E_idx, projBase]
+        ext d; simp only [mem_image, exists_exists_and_eq_and, projBase, E_idx]
       have hcl : luzinMap hCH α ∈ closure (luzinMap hCH '' (guess hCH γ ∩ Iio α)) := by
         rwa [hImgEq]
       have hInCl : inrPt (projBase hCH ⟨α⟩) ∈ closure A₁ := by
@@ -1893,12 +1886,18 @@ theorem completelyNormalSpace {hCH : Cardinal.continuum.{0} = Cardinal.aleph 1} 
   let B₁ : Set (Space hCH) := B ∩ range inlPt
   have hAeq : A = A₀ ∪ A₁ := by
     ext ⟨α | c⟩
-    · simp [A₀, A₁, inlPt, inrPt]
-    · simp [A₀, A₁, inlPt, inrPt]
+    · simp only [mem_union, mem_inter_iff, mem_range, inrPt, Space.mk.injEq, reduceCtorEq,
+        exists_const, and_false, inlPt, Sum.inl.injEq, exists_apply_eq_apply, and_true, false_or,
+        A₀, A₁]
+    · simp only [mem_union, mem_inter_iff, mem_range, inrPt, Space.mk.injEq, Sum.inr.injEq,
+        exists_eq, and_true, inlPt, reduceCtorEq, exists_false, and_false, or_false, A₀, A₁]
   have hBeq : B = B₀ ∪ B₁ := by
     ext ⟨α | c⟩
-    · simp [B₀, B₁, inlPt, inrPt]
-    · simp [B₀, B₁, inlPt, inrPt]
+    · simp only [mem_union, mem_inter_iff, mem_range, inrPt, Space.mk.injEq, reduceCtorEq,
+        exists_const, and_false, inlPt, Sum.inl.injEq, exists_apply_eq_apply, and_true, false_or,
+        B₀, B₁]
+    · simp only [mem_union, mem_inter_iff, mem_range, inrPt, Space.mk.injEq, Sum.inr.injEq,
+        exists_eq, and_true, inlPt, reduceCtorEq, exists_false, and_false, or_false, B₀, B₁]
   have h00 : OpenSeparated A₀ B₀ :=
     openSeparated_inr_inr hCH inter_subset_right inter_subset_right
       (hAB.mono (closure_mono inter_subset_left) inter_subset_left)

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.LargePowerNodes
-public import TopologyByExample.Cardinals.BranchCubeRank
-import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Cardinals.TinyBundle010
+public import TopologyByExample.Cardinals.ForcingBaseTwin006
 
 /-!
 # A first-countable Hausdorff space with more than continuum many isolated points

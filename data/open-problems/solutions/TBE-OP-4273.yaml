@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4273
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12E.pearlP03BetaRealRemainderCoabsoluteWithSquare_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1), formalizing Williams (1984): since R* =
+  beta R \ R has a good pi-base and finite products of compact Hausdorff spaces preserve good
+  pi-bases, both R* and R* x R* admit universal omega_1-tree pi-bases under CH and are coabsolute.

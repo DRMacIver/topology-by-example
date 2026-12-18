@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Connected.LocallyConnected
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

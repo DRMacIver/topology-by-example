@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
-public import TopologyByExample.Theorems.PathToArc
-public import Mathlib.Analysis.Convex.Contractible
 
 /-!
 # Locally path-connected, locally ordered spaces

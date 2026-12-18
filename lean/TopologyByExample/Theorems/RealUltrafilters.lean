@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.LocallyConstant.Basic
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.PSpaces
-public import Mathlib.Topology.Ultrafilter
-public import Mathlib.Topology.LocallyConstant.Basic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Real-convergent ultrafilters and countable clopen intersections

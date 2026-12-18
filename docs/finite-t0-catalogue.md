@@ -164,17 +164,12 @@ site rendering are outside the Lean proof.
 
 ## Reproducing the table
 
-From the repository root, check the cylinder constructions, the witnesses with
-fundamental groups of orders six and eight and the generated catalogue and classification.
-Omit `--check` to regenerate them in that order.
-The last command measures a cold build
-of the table with unrelated dependencies cached. Choose a fresh output directory.
+Check the numerical plans from the repository root. The `gen_finite_t0_*`
+names are historical. These modules compute data for tests. To measure a
+cold build with unrelated dependencies cached, choose a fresh output directory.
 
 ```sh
-uv run tools/gen_finite_t0_bundle_attachment.py --check
-uv run tools/gen_finite_t0_small_groups.py --check
-uv run tools/gen_finite_t0_catalogue.py --check
-uv run pytest tests/test_gen_finite_t0_{catalogue,compact,small_cores}.py tests/test_lean_build_profile.py
+uv run pytest tests/test_gen_finite_t0*.py tests/test_lean_build_profile.py
 python3 tools/lean_build_profile.py --cold-table --threads 12 --output work/catalogue-profile
 ```
 
@@ -231,7 +226,7 @@ cap, four of them below 200 points.
 ## Small candidate orders
 
 The two small orders have checked nine-coordinate homotopy profiles.
-The generator retains the original downsets and transports the marked maps
+The planner retains the original downsets and transports the marked maps
 through the same linear extension. The homology certificates identify their
 orders with the checked-in orders by reflexivity. Each final agreement
 theorem includes a standard-axiom audit.
@@ -239,13 +234,7 @@ The catalogue uses the bundle's asphericity proof in the cone calculation
 above.
 
 ```sh
-uv run tools/gen_finite_t0_small_cores.py --check --homology lean/TopologyByExample/Wip/FiniteT0SmallOrders
-uv run tools/gen_finite_t0_seifert_group.py --check
-uv run tools/gen_finite_t0_seifert_links.py --check
-uv run tools/gen_finite_t0_seifert_pairs.py --check
-uv run tools/gen_finite_t0_seifert_rows.py --check
-uv run tools/gen_finite_t0_small_joined.py --check
-uv run tools/gen_finite_t0_joined_row.py --check
+uv run pytest tests/test_gen_finite_t0*.py
 cd lean
 lake build --wfail TopologyByExample.Wip.FiniteT0{SmallOrders.Bundle70,SeifertRows,JoinedRow}
 lake lint -- --no-build TopologyByExample.Wip.FiniteT0{SeifertAspherical,SmallAspherical,SmallOrders.Free80,SeifertProfile,SmallOrders.Bundle70}
@@ -273,8 +262,8 @@ torsion, four five-bundle examples and four unions.
 
 ### Fundamental group of the 80-point order
 
-Run `uv run tools/gen_finite_t0_seifert_group.py --check` to reproduce the
-presentation certificate, then build `TopologyByExample.Wip.FiniteT0SeifertEnds`.
+Run `uv run pytest tests/test_gen_finite_t0*.py` to check the
+presentation data, then build `TopologyByExample.Wip.FiniteT0SeifertEnds`.
 The certificate starts with the comparability graph of `SmallOrders.sphere`,
 uses the spanning tree rooted at point 66, and verifies two changes of
 presentation in both directions. The result is
@@ -427,9 +416,6 @@ case there is a fixed point. The reusable result is
 
 The two split orders and their 113- and 214-point semiregular beat
 extensions supply twelve profiles including the fan constructions.
-Reproduce the certificates with
-`uv run tools/gen_finite_t0_split_sphere.py --check` and
-`uv run tools/gen_finite_t0_split_rows.py --check`.
 
 ### Rigid wedges and isolated points
 
@@ -447,8 +433,6 @@ The planner also uses four more pairs of distinct connected summands.
 Together with derived constructions this brings 36 further profiles
 within the cap. Lean enumerated 2,198 sizes at most 1,000, including
 1,904 below 200, with 62 profiles still outside the size calculation.
-Check the extra leaf in the 114-point variant with
-`uv run tools/gen_finite_t0_split_marked.py --check`.
 
 ### A fixed-point model of the Klein bottle
 
@@ -469,8 +453,7 @@ homotopy information.
 
 Adding ten maximal beat points gives a semiregular 33-point model.
 These two orders and four extensions cover six profiles, each on at
-most 36 points. Reproduce the comparison and fixed-point certificates
-with `uv run tools/gen_finite_t0_small_klein.py --check`.
+most 36 points.
 
 One more leaf distinguishes a 34-point variant. Identifying its point
 22 with point 22 in the 33-point order gives a rigid wedge of size 66
@@ -490,8 +473,7 @@ lower fibre criterion.
 The resulting 28-point order and a 36-point semiregular extension
 replace two larger constructions. The size planner now also covers
 the 84- and 140-point derivatives that previously needed separate
-enumeration. Check the orders with
-`uv run tools/gen_finite_t0_klein_circles.py --check`.
+enumeration.
 
 ### A rigid wedge without the fixed-point property
 
@@ -509,8 +491,7 @@ support calculations. For the 88-point core, the coset table gives
 an upper bound of eight on the order of the fundamental group, and
 the permutation action attains it. In each case a nontrivial torsion
 element rules out asphericity. The automorphism checks are performed
-on the full orders. Reproduce the selected certificates with
-`uv run tools/gen_finite_t0_small_groups.py --check`.
+on the full orders.
 
 ### Exchanged summands on a finite sphere
 
@@ -537,10 +518,6 @@ transports the nine homotopy coordinates back. Beat deletions connect
 the marked orders to the unmarked cores, while the symmetry checks
 run on each marked order itself.
 
-To reproduce the five constituent orders and the seven families, run
-`uv run tools/gen_finite_t0_paired_seeds.py --check` and
-`uv run tools/gen_finite_t0_paired_orders.py --check`.
-
 ### Detecting a sphere in the 84-point acyclic order
 
 The edge presentation rooted at vertex 56 reduces to Higman's group.
@@ -566,11 +543,6 @@ on boundaries but takes value one on the lifted cycle, contributed by
 $(24,60,80)$. Any singular filling would have finite image and hence
 would give an order filling by comparison on a finite subspace.
 Thus the simply connected cover is not acyclic, ruling out asphericity.
-
-Reproduce the order, weights and profile certificates with
-`uv run tools/gen_finite_t0_acyclic84.py --check`,
-`uv run tools/gen_finite_t0_bubble.py --check` and
-`uv run tools/gen_finite_t0_bubble_rows.py --check`.
 
 ### Exchanging two cylinders along their common circle
 
@@ -631,7 +603,3 @@ maximal point has a greatest strict lower bound. Each new leaf does,
 so every symmetry restricts to the original order and is determined
 by that restriction. The other two cores retain their noncommuting
 symmetries. All four retain a fixed-point-free symmetry.
-
-Reproduce the gluing and marking certificates with
-`uv run tools/gen_finite_t0_seam.py --check` and
-`uv run tools/gen_finite_t0_seam_rows.py --check`.

@@ -6,11 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints
-public import TopologyByExample.Theorems.AntiSequential
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import Mathlib.Topology.WithTopology
-public import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite support extensions of discrete spaces

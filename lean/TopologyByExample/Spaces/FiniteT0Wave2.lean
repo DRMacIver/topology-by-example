@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.DecideProfile
+public import TopologyByExample.Slices.FiniteT0.BundlePart04
 
 /-!
 # Finite T₀ poset witnesses

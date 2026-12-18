@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7686
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 30
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave13C.op7686
+notes: >-
+  Proved in ZFC via TwoApexStar: two apices connected to an uncountable middle layer ℝ by open
+  unit intervals, with cocountable full-arm and initial-segment neighbourhoods at each apex. Any
+  pair of apex neighbourhoods meets at some mid r (failing Hausdorff), every sequence touches only
+  countably many coordinates so sequential limits are unique (US), and explicit star-shaped open
+  neighbourhoods witness local path-connectedness.

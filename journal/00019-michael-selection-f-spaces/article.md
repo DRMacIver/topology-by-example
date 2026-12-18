@@ -1,0 +1,26 @@
+Ernest Michael's 1956 selection theorem is one of the cornerstones of set-valued analysis and general topology: every lower semicontinuous multivalued mapping $F : X \to 2^E$ from a paracompact Hausdorff space $X$ into a Banach space (or more generally a Fréchet space) $E$ with nonempty, closed, convex values admits a continuous single-valued selection. Michael's proof makes essential use of local convexity to control convex combinations via partitions of unity.
+
+A natural question, raised in several forms over more than three decades, is whether local convexity is truly necessary when $E$ is an $F$-space (a completely metrizable real topological vector space):
+
+- **Michael's Question 3.4 (TBE-OP-0801, compact metric case TBE-OP-1379):** Does Michael's selection theorem remain true for l.s.c. mappings $F : X \to 2^K$ with nonempty closed convex values when $E$ is only a complete metrizable (not necessarily locally convex) real topological vector space and $K \subseteq E$ is closed and convex?
+- **Dobrowolski's Problem (TBE-OP-0770, compact metric case TBE-OP-1001):** Is the classical non-locally-convex $F$-space $\ell^{1/2}$ of half-summable real sequences an absolute selector for paracompact Hausdorff (or compact metrizable) spaces?
+- **Repovš and Semenov's General Question (TBE-OP-0771):** Does there exist *any* non-locally-convex $F$-space that satisfies Michael's convex selection theorem for all paracompact Hausdorff domains?
+
+Non-locally-convex $F$-spaces such as $L^p[0,1]$ and $\ell^p$ ($0 < p < 1$) are well known for hosting subtle geometric pathologies—for instance, Roberts's 1977 construction of a compact convex set with no extreme points—yet they are absolute retracts and satisfy many extension properties, leaving the status of Michael's selection theorem open.
+
+### The main result
+
+In this paper we answer all of these questions in the negative in $\mathsf{ZFC}$: **in every non-locally-convex metrizable Hausdorff real topological vector space $E$—without even assuming completeness—there exist a compact metrizable space $X$ and a lower semicontinuous multivalued mapping $F : X \to 2^E$ with nonempty, compact, convex values that admits no continuous selection.**
+
+Combined with Michael's classical theorem for Fréchet spaces, this yields a sharp characterization: an $F$-space satisfies Michael's convex selection theorem (whether for all paracompact Hausdorff domains or merely for compact metrizable domains) if and only if it is locally convex.
+
+### How the proof works
+
+The construction adapts the simplex-face obstruction of V. V. Filippov's 2004 counterexample to Michael's $G_\delta$-selection question, replacing infinite-dimensional convex $G_\delta$ sets with finite affinely independent simplices whose faces are compact:
+
+1. **Shrinking simplices with escaping barycentres.** Because $E$ is not locally convex, there is an open neighbourhood $U$ of $0$ that contains no open convex neighbourhood of $0$. For each $n \in \mathbb{N}$, the convex hull of the open metric ball $B(0, 1/(n+1))$ is an open convex neighbourhood of $0$, so it must contain a point $w_n \notin U$. Taking a minimal convex combination representing $w_n$ yields a finite affinely independent family of vertices $v^{(n)} : I_n \to B(0, 1/(n+1))$ and a barycentric coordinate vector $b^{(n)}$ in the standard simplex $\Delta_{I_n}$ whose affine combination equals $w_n \notin U$.
+2. **Face-preserving maps on a simplex are surjective.** For any finite set $I$, every continuous map $f : \Delta_I \to \Delta_I$ that preserves faces (meaning $x_i = 0$ implies $f(x)_i = 0$) must hit every target point $b \in \Delta_I$. This follows directly from Brouwer's fixed-point theorem applied to the deficit map obtained by normalizing $(\max(0, x_i + b_i - f(x)_i))_{i \in I}$ to have coordinate sum $1$.
+3. **Assembling the compact test space.** Let $\mathbb{N}^+ = \mathbb{N} \cup \{\infty\}$ be the one-point compactification of $\mathbb{N}$, and let $X = \mathbb{N}^+ \times \prod_{n=0}^{\infty} \Delta_{I_n}$, which is compact and metrizable. Define $F(\infty, x) = \{0\}$ and, at each isolated level $n$, let $F(n, x)$ be the closed face of the $n$-th simplex supported on the nonzero coordinates of $x_n$. Every value of $F$ is nonempty, compact, and convex. Lower semicontinuity at isolated levels follows from openness of support growth on a finite simplex, and at the limit level $\infty$ from the fact that every face contains a vertex $v^{(n)}_i \in B(0, 1/(n+1)) \to 0$.
+4. **Obstruction to continuous selection.** Restricting a hypothetical continuous selection $f : X \to E$ to the $n$-th simplex factor at level $n$ produces a continuous face-preserving map into the $n$-th affine simplex; by step 2 it must hit $w_n \notin U$ at some point $(n, y^{(n)})$. Passing to a convergent subsequence of $(y^{(n)})$ in the compact product $\prod_n \Delta_{I_n}$ gives a sequence $(n_k, y^{(n_k)}) \to (\infty, x)$ whose images stay outside $U$, contradicting $f(\infty, x) = 0 \in U$.
+
+Finally, we verify directly that $\ell^{1/2}$ is a complete metrizable real topological vector space whose open unit ball contains no open convex neighbourhood of $0$, immediately resolving Dobrowolski's problem and Michael's Question 3.4.

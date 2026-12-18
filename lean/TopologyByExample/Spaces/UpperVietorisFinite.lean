@@ -5,10 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Spaces.StoneCechNaturals
 
 /-!
 # An ultraconnected space with an infinite compact subset and no convergent sequences

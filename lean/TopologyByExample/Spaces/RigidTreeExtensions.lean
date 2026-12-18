@@ -6,18 +6,12 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RigidTreeLayer
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.ExtensionDispersion
-public import TopologyByExample.Theorems.ExtensionTransfers
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.DensePointMetacompact
+import TopologyByExample.Theorems.TinyBundle034
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.EngelkingIntegration
+public import TopologyByExample.Theorems.TinyBundle024
+public import TopologyByExample.Theorems.ExtensionTransfers
 import TopologyByExample.Theorems.HomeomorphismGroupOperators
 
 /-!

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9755
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9755.not_curated100Frontier9755
+notes: >-
+  Every locally relatively compact P-space is paracompact, with no separation axiom: every nonempty
+  closed set contains a minimal one, a compact set meets only finitely many minimal closed sets, and
+  open sets chosen around the minimal closed sets, avoiding those separable from them, form a
+  locally finite open refinement of any open cover. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's argument, simplified. An earlier formalization attempt skipped
+  the problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

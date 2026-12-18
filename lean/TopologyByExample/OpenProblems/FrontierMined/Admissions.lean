@@ -5,31 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Cardinals.CoreCoverage
-public import TopologyByExample.Forcing.LargeCardinals.Supercompact
-public import TopologyByExample.Forcing.Examples.LargePowerSingularCountablePower
-public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Spaces.StoneCechRemainder
-public import TopologyByExample.Cardinals.StandardStoneCofinality
+public import TopologyByExample.Cardinals.TinyBundle003
+public import TopologyByExample.Forcing.Layer037
+public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Operators.CorePowerTransfers
-public import TopologyByExample.Cardinals.StandardFanReduction
-public import TopologyByExample.Cardinals.StandardTreeModels
-public import TopologyByExample.Cardinals.StandardFanModels
-public import TopologyByExample.Cardinals.StandardNovakModels
-public import TopologyByExample.Spaces.NovakAccumulation
-public import TopologyByExample.Spaces.NovakCompleteNormal
-public import TopologyByExample.Spaces.NovakPair
-public import TopologyByExample.Spaces.NovakProperties
-public import TopologyByExample.Spaces.NovakSpace
-public import TopologyByExample.Spaces.TightNovak
-public import TopologyByExample.Cardinals.StandardTightBounds
+public import TopologyByExample.Theorems.BabelCubeRefinement
+public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # Newly admitted frontier questions
 
 `tools/expand_open_problems.py` appends statements here. The other files in this directory
 group earlier questions by subject and named space.
+Some space and cardinal imports are consolidated through bundled modules.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -120,5 +110,50 @@ def TightNovakCountablePseudocharacter : Prop :=
   ∀ f, TopologyByExample.Cardinals.Standard.NovakSelection f →
     let X := ↥(TopologyByExample.NovakAccumulation.principals ∪ Set.range f)
     TopologyByExample.Cardinals.pseudocharacter (TopologyByExample.CountableModification X) = ℵ₀
+
+/-- Single compact open finite-factor splitting for disconnected second-countable spectral spaces
+[Topology by Example, Babel cube Brouwer-type characterisation; Type A (ZFC)]. Let X be a nonempty
+second-countable spectral space in which every single compact open subset depends on a finite T0
+direct factor of X. Must every finite family of compact open subsets of X depend on a single
+finite T0 direct factor (equivalently, must X be homeomorphic to a countable product of nonempty
+finite T0 spaces)? -/
+def SingleCompactOpenFactorSplitting : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [Nonempty X] [SecondCountableTopology X] [SpectralSpace X],
+      TopologyByExample.BabelCubeRefinement.DependsOnSingleFiniteFactor X →
+      TopologyByExample.BabelCubeBrouwer.DependsOnFiniteFactor X
+
+/-- Single compact open characterisation of the Babel cube [Topology by Example, Babel cube
+Brouwer-type characterisation; Type A (ZFC)]. Let X be a nonempty second-countable spectral space
+in which every single compact open subset depends on a finite T0 direct factor of X and every
+nonempty finite T0 space is a direct factor of X. Must X be homeomorphic to the Babel cube? -/
+def BabelCubeSingleFactorCharacterisation : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [Nonempty X] [SecondCountableTopology X] [SpectralSpace X],
+      TopologyByExample.BabelCubeRefinement.DependsOnSingleFiniteFactor X →
+      TopologyByExample.FinitePoset.Refinement.AllFactors X →
+      Nonempty (X ≃ₜ TopologyByExample.BabelCube)
+
+/-- Uniquely homogeneous biconnected space without a dispersion point [Topology by Example, Lipham
+spaces study (biconnected T1 spaces without a dispersion point); Type A (ZFC)]. Does there exist a
+nondegenerate T1 biconnected space without a dispersion point that is uniquely homogeneous, that
+is, in which for any two points x and y exactly one homeomorphism carries x to y? -/
+def LiphamUniquelyHomogeneous : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X), T1Space X ∧ Nontrivial X ∧
+    TopologyByExample.BiconnectedSpace X ∧ ¬TopologyByExample.HasDispersionPoint X ∧
+    TopologyByExample.UniquelyHomogeneousSpace X
+
+/-- Biconnected Hausdorff Boolean topological group [Topology by Example, Lipham spaces study
+(uniquely homogeneous examples); Type A (ZFC)]. Does there exist a nontrivial Hausdorff
+topological group of exponent 2 (a Boolean group) that is biconnected? -/
+def BiconnectedBooleanGroup : Prop :=
+  ∃ (G : Type) (_ : TopologicalSpace G) (_ : AddCommGroup G), IsTopologicalAddGroup G ∧
+    T2Space G ∧ Nontrivial G ∧ TopologyByExample.BiconnectedSpace G ∧ ∀ x : G, x + x = 0
+
+/-- Countably compact Hausdorff biconnected space without a dispersion point [Topology by Example,
+Lipham spaces study (compactness-type properties); Type A (ZFC)]. Does there exist a nondegenerate
+countably compact Hausdorff biconnected space without a dispersion point? -/
+def LiphamCountablyCompactHausdorff : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X), T2Space X ∧ Nontrivial X ∧
+    TopologyByExample.BiconnectedSpace X ∧ ¬TopologyByExample.HasDispersionPoint X ∧
+    CountablyCompactSpace X
 
 end TopologyByExample.OpenProblems.FrontierMined

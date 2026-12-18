@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactPathlessCone
-import TopologyByExample.Spaces.SuslinProperties
 public import TopologyByExample.Spaces.SuslinLine
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Separation
-import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Theorems.CompactPathlessCone
 
 /-!
 # The Cantor cone over a compact Suslin interval

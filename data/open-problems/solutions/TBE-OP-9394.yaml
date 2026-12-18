@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9394
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9394.curated100Frontier9394
+notes: >-
+  The real line whose nonempty open sets are the members of the image of a free ultrafilter on ℕ:
+  the dense sets are the members, so ℕ is a countable dense set; bijections fixing a member
+  pointwise are homeomorphisms, giving countable dense homogeneity; and no well-ordered subset of ℕ
+  converges to −1, so the space is not radial. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with the nowhere dense ideal
+  topology on the real line; Claude Opus 5.5 repaired it with the ultrafilter topology above and
+  formalized it. An earlier formalization attempt skipped the problem; this retry succeeded.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

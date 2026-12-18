@@ -27,15 +27,18 @@ derived from them (`docs/agents/design.md`).
   patched from another source** or "corrected"; suspected errors go in the layer's README errata, and differences
   between our content and a source are pinned with a note in `data/crosswalks/content--sources/differences.yaml`.
 - **Results are proved in Lean before they are listed.** The published site shows only Lean-verified results;
-  nothing is marked `proved` without a complete proof, and derived values are never stored (`docs/agents/content.md`).
+  nothing is marked `proved` without a complete proof. A stored value may also be derivable when it carries its own
+  checked proof (`docs/agents/content.md`).
+- **Every journal paper must be formalised.** Follow the claim-by-claim verification and independent
+  review in [journal/README.md](journal/README.md) before publication or revision, including surveys.
+  Reuse the compiled library and formalise any missing steps or stronger claims before release.
 - **Never edit generated files or imported layers by hand**: `data/sources/*/charts/*.csv` (change
   `transcription/adjudications.csv` and run `tools/assemble_charts.py`), the π-Base snapshot
-  (`tools/import_pibase.py`), the pinned book–π-Base disagreements (`compare_pibase --write-disagreements`),
-  `lean/TopologyByExample/Crosswalk/MathlibCheck.lean`, `Generated/ContentCheck.lean` and `Generated/SliceCheck.lean`
-  (regenerate them with `tools/gen_mathlib_crosswalk_check.py` and `tools/gen_content_check.py`). The
-  open-problem award link check `lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/` is generated, never
-  committed (gitignored) and never hand-edited: run `uv run tools/gen_open_problem_solution_check.py` before
-  `lake build` after any change to a solution record; CI's Lean job generates it the same way.
+  (`tools/import_pibase.py`), the pinned book–π-Base disagreements (`compare_pibase --write-disagreements`).
+- **Generate Lean only for one-time authoring.** Reviewed open-problem statements and starter
+  modules become ordinary editable source. Never regenerate Lean for builds, freshness checks,
+  certificates, temporary verifiers or lint wrappers. [Check original claims](docs/verification.md)
+  against the compiled library and compute derived profiles and study coverage externally.
 - **Lean.** Mathlib is pinned (`lean/lake-manifest.json`, `docs/agents/lean.md`). Never build Mathlib from source:
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
   pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
@@ -88,8 +91,8 @@ derived from them (`docs/agents/design.md`).
 
 ## AI authorship
 
-This project is primarily AI-authored, working under the direction of David R. MacIver, who reviews it and is
-responsible for it. The initial work through grid-completion batch 3 was written by Claude (Anthropic's AI model);
+This project is primarily AI-authored, working under the direction of David R. MacIver, who directs and
+maintains the repository and is responsible for it. The initial work through grid-completion batch 3 was written by Claude (Anthropic's AI model);
 Codex (OpenAI's AI model) began contributing on 2026-11-30. The project does not hide that it is AI-authored: it follows Mathlib's
 conventions for disclosure and is transparent wherever a convention is unclear.
 
@@ -98,8 +101,8 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   directed the work:
   - For sessions directed by the repository owner: `Copyright (c) 2026 David R. MacIver. All rights reserved.`
     and `Authors: David R. MacIver`, with the module docstring ending: `"This file was written by <system>
-    (<vendor>'s AI model) working under the direction of David R. MacIver, who reviews it and is responsible
-    for it."`
+    (<vendor>'s AI model) working under the direction of David R. MacIver."` (Do not claim line-by-line
+    human review unless it actually happened.)
   - For external contributors (including open-problem solution PRs): use **the contributor's own name** in
     `Copyright (c) 2026 <Contributor Name>. All rights reserved.` and `Authors: <Contributor Name>` (never
     attribute external work to `David R. MacIver`), and end the module docstring with an honest AI disclosure
@@ -108,13 +111,11 @@ conventions for disclosure and is transparent wherever a convention is unclear.
     happened).
   Do not add any AI system or its vendor to `Authors:` or `Copyright`, and do not "fix" existing headers to
   include one. Existing files keep their disclosure; a file substantially rewritten by another system names
-  both. Library-root import files (`lean/TopologyByExample.lean`), like `Mathlib.lean`, have no header. The
-  generators write the owner's header into the generated Lean files, whose docstrings say instead that the
-  generator was written by Claude under his direction. A file adapted from someone else's code keeps the
+  both. Library-root import files (`lean/TopologyByExample.lean`), like `Mathlib.lean`, have no header.
+  Check the human author on new-space stubs and replace the disclosure placeholder before integration.
+  A file adapted from someone else's code keeps the
   original copyright and authors in its header as well (the Sorgenfrey files, adapted from Mathlib; see
-  `LICENSING.md`). Notes and briefs under `notes/` end with the same kind of disclosure paragraph. The Lean
-  stub from `tools/new_space.py` defaults to the owner's header. Check the human author and
-  replace the disclosure placeholder with the appropriate credit before integration.
+  `LICENSING.md`). Notes and briefs under `notes/` end with the same kind of disclosure paragraph.
 - **Upstream contributions** (owner only, none planned: see "Hard rules"; the owner wants to talk to the Lean
   community first). If one is ever made:
   - **Mathlib:** the PR description must say which AI tools were used and how. Add the
@@ -125,24 +126,29 @@ conventions for disclosure and is transparent wherever a convention is unclear.
     first.
   - **pi-Base:** unedited AI output is closed without review. A human who understands the
     change must vouch for it (see `data/sources/pi-base/README.md`).
-- **Open-problems leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml`)**: whenever work in
-  this repository (external contributor PRs, or in-house monographs/constructions/theorems) resolves an open
-  problem listed in `notes/open-problems-survey/catalogue.json`, add a per-problem YAML file
+- **Leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml` and `data/row-awards/<ID>.yaml`)**:
+  points come from two stacking tracks: (1) **combinatorial bounds** (3,000 points per effective bit closed
+  across all tracked properties, measured via `tools/scoring.py diff` against `data/bounds-history/snapshots.yaml`
+  and pinned in `data/row-awards/<ID>.yaml`; see `data/row-awards/README.md`), and (2) **open-problem bounties**,
+  pinned per problem in `notes/open-problems-survey/catalogue.json` (decoupled from importance/difficulty tags).
+  Whenever work in this repository (external contributor PRs, or in-house monographs/constructions/theorems)
+  resolves an open problem listed in `notes/open-problems-survey/catalogue.json`, add a per-problem YAML file
   `data/open-problems/solutions/<PROBLEM-ID>.yaml` (see `data/open-problems/solutions/README.md`), pinning
-  its award in `points` (never edit an existing award; `tools/check_solution_points.py` guards this). A problem
+  its award in `points` (never edit an existing award, bonus, or row award; `tools/check_solution_points.py`
+  and `tools/scoring.py check` guard this in CI). A problem
   is resolved only by a ZFC proof or refutation of `P` or by independence; showing one direction consistent
-  (`ConsistentWithZFC`, or `H → P` with a certificate for `H`) is a half award (half the rating, rounded down)
-  that leaves it open, whatever completes it pays the current rating minus what was paid, and an equivalence
-  `P ↔ Q` with another open problem closes the lower-rated one; one file may hold several awards (`awards:`).
+  (`ConsistentWithZFC`, or `H → P` with a certificate for `H`) is a half award (half the bounty, rounded down)
+  that leaves it open, whatever completes it pays the current bounty minus what was paid, and an equivalence
+  `P ↔ Q` with another open problem closes the lower-bounty one; one file may hold several awards (`awards:`).
   A model question (catalogue `model_question: consistent_not` or `consistent`, e.g. "does A imply Q?" stated
   as `A → Q`, answered by a certified countermodel) is closed in full by its named side alone; the opposite
-  side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`. Regenerate the link check with
-  `tools/gen_open_problem_solution_check.py`; its `--orphans` report lists unawarded problems that a
+  side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`.
+  Run `uv run tools/check_awards.py` after building. Its `--orphans` report lists unawarded problems that a
   solution theorem seems to settle, for the owner to credit. Put the Lean
-  proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
+  proof in a new module under `lean/TopologyByExample/OpenProblems/Resolved/` — do **not** edit `lean/TopologyByExample.lean`
   or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
-  `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. The main library and its generated checks must never import
-  `OpenProblems` (the generated award link check lives inside it, under `OpenProblems/Solutions/LinkCheck/`). Move reusable mathematics into its subject module and let the solution apply it to the
+  `OpenProblems/` automatically via `globs`, keeping concurrent PRs conflict-free. The main
+  library must never import `OpenProblems`. Move reusable mathematics into its subject module and let the solution apply it to the
   catalogue statement. Credit the human
   operator (`David R. MacIver` / `github: DRMacIver` for owner-directed sessions, or the external contributor's
   own name/handle), disclose `agent` and `model` — where `model` lists only the AI model name(s) with version
@@ -178,13 +184,17 @@ data/sources/              source layers: the book (steen-seebach-2e), the π-Ba
 data/crosswalks/           book ↔ π-Base, book ↔ Mathlib, pinned differences of content/ from the sources
 content/                   the canonical layer: properties, spaces, families, operators, theorems,
                            axioms, slices (studies), open problems (schema: content/README.md)
+journal/                   the Topology by Example journal: numbered papers, LaTeX sources,
+                           contextualising web articles, and immutable release PDFs (journal/README.md)
+monographs/                the monograph series (monographs/README.md)
 staging/                   spaces and families being prepared, outside content/ (tools/new_space.py)
 lean/                      the Lean library TopologyByExample on pinned Mathlib (lean/README.md);
                            lean/TopologyByExample/Wip/ is the holding directory for work in progress
 src/topology_by_example/   Python package: loaders, validation, deduction, content, slices, site, tools
 tools/                     standalone scripts (uv run tools/<script>.py)
 tests/                     pytest: synthetic fixtures and data-integrity checks
-.github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site)
+.github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site),
+                           bounds-snapshot.yml (automated exact-#SAT snapshots pushed to main)
 references/, work/         gitignored: reference copies; scratch work and agents' notebooks
 ```
 
@@ -198,21 +208,21 @@ uv run pytest                                          # unit tests + data-integ
 uv run pytest -m 'not integration'                     # broad synthetic development checks
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
 uv run python -m topology_by_example.remaining <space-id>      # what remains for a space (--all: progress report)
-uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices
-uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk
+uv run python -m topology_by_example.catalogue          # check claims against the compiled library
+uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes
+uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold a staged space; then --check, --promote
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site; Lean-verified results only
-uv run tools/gen_open_problem_solution_check.py [--orphans]   # generate the award link check (gitignored; then lake build); report unawarded proofs
-uv run tools/check_solution_points.py --base <ref>     # awards and bonuses pinned correctly against a base (CI on PRs)
+uv run tools/scoring.py check                          # validate bounds snapshots, bounties, and row awards
+uv run tools/check_solution_points.py --base <ref>     # awards, bonuses, and row awards pinned correctly against a base (CI on PRs)
 (cd lean && lake exe cache get && lake build --wfail)  # build the Lean library (never Mathlib from source)
 uv run tools/lean_cache.py seed                        # new worktree: clone a warm lean/.lake from the closest checkout
 uv run tools/lean_cache.py build [lake args]           # lake build --wfail sharing built modules between worktrees
 (cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
 ```
 
-Continuous integration runs full `uv run pytest` (including content validation, generated-file
-freshness and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
-job builds and lints only when Lean inputs change, waiting for main's cached build of the base commit
+Continuous integration runs full `uv run pytest` (including content validation, study replay and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
+job builds and lints only when Lean inputs change, restoring the newest matching cached build on main
 (`docs/agents/lean.md`). Pages builds its
 deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
 in `docs/agents/tools.md`. The textbook Lake package (`lean/Textbooks`) is built by a separate
@@ -236,11 +246,11 @@ Delegation is optional for unrelated work.
   building on them. Briefs for hard problems expect success and leave the rigour to the separate check.
 - **Workers** write only under `staging/` and `lean/TopologyByExample/Wip/`, never run state-changing git
   commands, and use targeted checks: no full builds, lint, pytest or inventory searches of their own. Each parcel
-  runs the real generator on a scratch copy before handing back. Long-running workers keep a notebook under
+  checks the original claims against the compiled library before handing back. Long-running workers keep a notebook under
   `work/` so they can be resumed, and deliver results in stages. The coordinator commits each returned parcel
   with explicit paths.
 - **Validation** is chosen by changed inputs (the plan's validation matrix). Full pytest already includes content
-  validation, generated-file freshness and the strict and draft site builds, so do not rerun equivalent
+  validation, study replay and the strict and draft site builds, so do not rerun equivalent
   standalone checks on the same inputs. Preserve Lean caches, and reuse recorded clean-build and lint evidence
   when all Lean inputs are unchanged. Plan-only edits need no executable checks. Record the relevant input
   fingerprints and results.
@@ -257,24 +267,31 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
 
 ## Git
 
-- `main` is protected by a repository ruleset: no one pushes to it directly, admins included. Work lands by
-  pushing a branch, opening a pull request (`gh pr create`) and merging it with `gh pr merge --auto`
-  (using `--merge` to preserve commit ancestry for stacked PRs, or `--squash` / `--rebase`),
-  which merges once the two Checks jobs ("Python (tests, content, generated Lean up to date)" and
-  "Lean (lake build --wfail, lake lint)") pass.
+- Work normally lands on `main` via a branch and pull request (`gh pr create`), waiting for the Checks jobs
+  ("Python (tests, content, generated Lean up to date)" and "Lean (lake build --wfail, lake lint)") to go
+  green and then merging manually (`gh pr merge <PR> --merge` to preserve commit ancestry for stacked PRs,
+  or `--squash` / `--rebase`). Because the repository ruleset / branch protection on `main` is disabled (so
+  automated workflows such as `.github/workflows/bounds-snapshot.yml` and explicitly requested direct fixes
+  can push to `main`), **do not** use `gh pr merge --auto` — without branch protection it merges immediately
+  instead of waiting for CI.
 - Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
 - Open a pull request for `main` at verified checkpoints: `lake build --wfail` and `lake lint`
   (a clean build only in the cases of `docs/agents/lean.md`), `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
-- **CI never blocks further goal work after local verification.** After opening the pull request with
-  auto-merge, release the
+- **CI never blocks further goal work after local verification.** After opening the pull request, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural
-  checkpoints (handbacks, later pushes, final handoff), without a blocking watch or idle polling
-  loop. Investigate failures and pause only work that depends on the failed result; unrelated
+  checkpoints (handbacks, later pushes, final handoff) without a blocking watch or idle polling
+  loop, and merge manually with `gh pr merge` once Checks are green. Investigate failures and pause only work that depends on the failed result; unrelated
   work continues. Record the commit/run links and last observed status honestly, including
   pending at handoff. Batch plan-only follow-ups into the next substantial pull request rather than
   triggering fresh full CI for each instruction edit.
+- **Versioning (monographs and journal papers).** Never bump a monograph's or journal paper's version
+  number repeatedly during development on a branch. Keep the version number stable throughout branch
+  development and bump it at most once for a merge to `main`. For journal papers, do not commit built
+  release PDFs (`journal/<dir>/releases/<ID>-v<VER>.pdf`) mid-development; build and commit the release
+  PDF once right before merge. Existing release PDFs on `main` are immutable and must never be modified
+  or deleted (`journal/build.py --check-releases --base <ref>` guards this in CI).
 - Never force-push `main`. Do not create other repositories or contact upstream projects.
 - Never commit anything under `work/` or `references/`.
 
@@ -300,6 +317,7 @@ Read the ones your task touches.
 | [`docs/agents/design.md`](docs/agents/design.md) | before proposing a change of direction or design: the owner's decisions and conventions |
 | [`docs/agents/state.md`](docs/agents/state.md) | to know what each study, phase and batch built (counts, spaces, Lean files) |
 | [`docs/agents/working-method.md`](docs/agents/working-method.md) | before running or joining a batch of work: pipeline, worker conditions, lessons |
+| [`docs/agents/merge-open-prs.md`](docs/agents/merge-open-prs.md) | when reviewing, fixing, adjudicating priority for, and unifying open pull requests onto `main` |
 | [`docs/agents/content.md`](docs/agents/content.md) | before editing `content/` (with `content/README.md` and `content/STYLE.md`) |
 | [`docs/agents/data.md`](docs/agents/data.md) | before touching `data/`: source layers, crosswalks, chart transcription, schemas |
 | [`docs/agents/references.md`](docs/agents/references.md) | before consulting or citing a reference copy: ids, page offsets, bundling conventions |

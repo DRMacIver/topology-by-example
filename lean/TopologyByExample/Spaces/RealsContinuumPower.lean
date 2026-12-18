@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.NaturalsPowerMetacompact
-public import Mathlib.Analysis.Normed.Group.Uniform
-public import TopologyByExample.Theorems.ProductRealBaire
+public import TopologyByExample.Theorems.TinyBundle049
 
 /-!
 # The continuum power of the real line

@@ -9,7 +9,7 @@ references:
 ---
 ## Statement
 
-Let $X$ be a compact metric [locally path connected](../properties/locally-path-connected.md) [arc connected](../properties/arc-connected.md) space containing no [simple closed curve](no-circle-unique-arcs.md), and fix a point $a \in X$. For each finite subset $F \subseteq X$, let $H(F) = \{a\} \cup \bigcup_{y \in F} [a, y]$ be its rooted arc hull, where $[a, y]$ is the [unique arc](no-circle-unique-arcs.md) from $a$ to $y$ (with $[a, a] = \{a\}$), and let $r_{H(F)} : X \to H(F)$ be its [first-point retraction](dendrite-first-point-map-continuous.md). For each $n \in \mathbb{N}$, let $F_n \subseteq X$ be a finite set such that for every finite $G \supseteq F_n$ the retraction $r_{H(G)}$ moves every point by less than $1/(n + 1)$, and put
+Let $X$ be a compact metric [locally path connected](../properties/locally-path-connected.md) [injectively path connected](../properties/injectively-path-connected.md) space containing no [simple closed curve](no-circle-unique-arcs.md), and fix a point $a \in X$. For each finite subset $F \subseteq X$, let $H(F) = \{a\} \cup \bigcup_{y \in F} [a, y]$ be its rooted arc hull, where $[a, y]$ is the [unique arc](no-circle-unique-arcs.md) from $a$ to $y$ (with $[a, a] = \{a\}$), and let $r_{H(F)} : X \to H(F)$ be its [first-point retraction](dendrite-first-point-map-continuous.md). For each $n \in \mathbb{N}$, let $F_n \subseteq X$ be a finite set such that for every finite $G \supseteq F_n$ the retraction $r_{H(G)}$ moves every point by less than $1/(n + 1)$, and put
 $$H_n = H\left(\bigcup_{j \le n} F_j\right), \qquad f_n = r_{H_n}|_{H_{n+1}} : H_{n+1} \to H_n.$$
 Then $X$ is homeomorphic to the inverse limit $\varprojlim (H_n, f_n)$.
 

@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Realcompact
-public import Mathlib.Topology.DenseEmbedding
+public import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # The Hewitt realcompactification by real evaluation

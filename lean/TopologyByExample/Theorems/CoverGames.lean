@@ -7,23 +7,11 @@ module
 
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.SpecialLuzinSpace
-public import Mathlib.Data.Nat.Pairing
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import TopologyByExample.Theorems.GridProperties
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Spaces.OverlappingInterval
-public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.StrongParallelLine
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Theorems.FortissimoSpaces
-public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Selection games on open covers

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import argparse
 from dataclasses import replace
 from pathlib import Path
 import sys
@@ -12,7 +11,6 @@ import finite_t0_homology_certificates as hom  # noqa: E402
 import finite_t0_pi1_certificates as pi  # noqa: E402
 import gen_finite_t0_finite_pi as finite  # noqa: E402
 import gen_finite_t0_free_pi as free  # noqa: E402
-import gen_finite_t0_graphs as graphs  # noqa: E402
 import gen_finite_t0_mixed as mixed  # noqa: E402
 import gen_finite_t0_reduced as reduced  # noqa: E402
 import gen_finite_t0_weak as weak  # noqa: E402
@@ -429,155 +427,8 @@ ROWS: dict[int, Order] = {
 }
 
 
-def header(imports: list[str], title: str, description: str) -> str:
-    return graphs.header(imports, title, description).replace("gen_finite_t0_graphs.py",
-                                                            "gen_finite_t0_higher.py")
-
-
 def previous() -> list[tuple[str, Order]]:
     named = free.previous()
     named.extend((f"freePi{i}", c) for i, c in enumerate(free.new_cores()))
     named.extend((f"weak{i}", c) for i, c in enumerate(weak.weak_cores()))
     return named
-
-
-def new_cores() -> list[Order]:
-    from finite_t0_reduce import canonical
-
-    # Canonical orders are only used to share proofs. Each embedding is
-    # independently reconstructed on the original labels and checked in Lean.
-    seen = {canonical(c).down for _, c in previous()}
-    cores = []
-    candidates = {c for d in ROWS.values() for _, _, _, c in reduced.components(d) if len(c) > 4}
-    for c in sorted(candidates, key=lambda d: (len(d), d)):
-        key = canonical(c).down
-        if key not in seen:
-            seen.add(key)
-            cores.append(c)
-    return cores
-
-
-def generate_cores(cores: list[tuple[int, Order]]) -> str:
-    em = pi.gc.Emitter()
-    em.add(header(["ReducedFinitePiCores", "ReducedFreeObstruction"],
-                  "Homology obstructions to asphericity",
-                  """For a finite fundamental group the obstruction is failure of acyclicity.
-For a free group the obstruction is nonzero homology above degree one."""))
-    emit_core_body(em, cores, "Higher")
-    return em.render()
-
-
-def emit_core_body(em: pi.gc.Emitter, cores: list[tuple[int, Order]], prefix: str,
-                   *, direct_trivial: bool = False) -> None:
-    """Emit homology, group and non-asphericity certificates for indexed cores."""
-    em.add("""namespace TopologyByExample.FinitePoset.HomologyCert
-
-open Code
-
-set_option linter.longDeclaration false
-""")
-    certificates = {}
-    for i, core in cores:
-        text, fc = hom.lean_fast_certificate(f"{prefix}{i}", core, f"Component {i}.")
-        certificates[i] = fc.cert
-        em.add(text)
-    em.add("""end TopologyByExample.FinitePoset.HomologyCert
-
-namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
-
-open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
-""")
-    for i, core in cores:
-        name = f"{prefix[0].lower()}{prefix[1:]}{i}"
-        target = pi.auto_target(core)
-        tg = replace(pi.targets()[target], own=False)
-        cert = pi.certify(pi.Model(name, "", f"component {i}", core, target), tg)
-        assert cert.order == core
-        pi.emit_body(em, cert)
-        values = ", ".join(map(pi.lean_bool, tg.values))
-        chain = certificates[i]
-        if direct_trivial and target == "trivialPres":
-            # Avoid importing the earlier table for its finite-group obstruction.
-            assert not chain.acyclic()
-            obstruction = f"""by
-      have := {name}_pi1Values.simplyConnected.mpr rfl
-      refine iff_of_false (fun ha ↦ ?_) Bool.false_ne_true
-      exact Bool.false_ne_true (HomologyCert.{prefix}{i}.agrees.acyclic.mp
-        (TopologyByExample.acyclic_of_simplyConnected_aspherical (X := {name}Code.Space) ha))"""
-        elif target in ("trivialPres", "cyclic2"):
-            assert not chain.acyclic()
-            obstruction = f"""aspherical_iff_false_of_finite_pi_nonacyclic {name}_pathConnectedSpace
-      ({name}_pi1Values.finiteFundamentalGroup.mpr rfl)
-      HomologyCert.{prefix}{i}.agrees.acyclic"""
-        else:
-            assert target in ("free1", "free2", "free3")
-            level = next(n for n in range(3, chain.top + 1) if not chain.exact(n))
-            obstruction = f"""HomologyCert.aspherical_iff_false_of_free_of_higher {name}_pathConnectedSpace
-      {name}Pi1 rfl (HomologyCert.FCert.sound HomologyCert.{prefix}{i}.ok)
-      (n := {level - 3}) (by decide +kernel)"""
-        em.add(f"""/-- The nine homotopy coordinates of component {i}. -/
-def {name}Data : ComponentHomotopyData {name}Code :=
-  .ofFast ⟨{values}⟩ false {name}_pi1Values
-    ({obstruction})
-    HomologyCert.{prefix}{i}.ok HomologyCert.{prefix}{i}.low_ok
-""")
-    em.add(pi.FOOTER)
-
-
-def core_files(cores: list[Order]) -> dict[Path, str]:
-    numbered = list(enumerate(cores))
-    return {finite.DIRECTORY / f"FiniteT0{PREFIX}Cores{i}.lean":
-            generate_cores(numbered[i::CORE_PARTS]) for i in range(CORE_PARTS)}
-
-
-def generate_rows(index: int, cores: list[tuple[str, Order]]) -> str:
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
-    imports = [weak.PREFIX, *(f"{PREFIX}Cores{i}" for i in range(CORE_PARTS))]
-    body = [header(imports, f"Witnesses with nonzero higher homology, part {index + 1}",
-                   """Each partition embeds the certified cores into the original space.
-A fixed-point-free automorphism also serves as a fixed-point-free continuous map."""),
-            f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples ReducedWeakCores
-"""]
-    return finite.row_body(body, namespace, cores, ROWS, list(ROWS)[index::PARTS],
-                           try_squares=True, reuse_free_aut=True)
-
-
-def aggregate() -> str:
-    parts = [f"{PREFIX}{i}" for i in range(PARTS)]
-    result = header(parts, "Witnesses with nonzero higher homology",
-                    "Check the cumulative list of words for repetitions.")
-    total = mixed.count() + len(weak.ROWS) + len(ROWS)
-    return mixed.combine(result, PREFIX, parts + [weak.PREFIX], total)
-
-
-def generate() -> dict[Path, str]:
-    cores = new_cores()
-    named = previous() + [(f"higher{i}", c) for i, c in enumerate(cores)]
-    files = core_files(cores)
-    base = "FiniteT0" + PREFIX
-    for i in range(PARTS):
-        files[finite.DIRECTORY / f"{base}{i}.lean"] = generate_rows(i, named)
-    files[finite.DIRECTORY / f"{base}.lean"] = aggregate()
-    return files
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--study", type=Path)
-    args = parser.parse_args()
-    if args.study:
-        finite.check_snapshot(args.study, ROWS)
-    for path, text in generate().items():
-        if args.check:
-            if not path.exists() or path.read_text() != text:
-                raise SystemExit(f"stale generated file {path}")
-        elif not path.exists() or path.read_text() != text:
-            path.write_text(text)
-    print(f"{len(ROWS)} full words using {len(new_cores())} additional cores")
-
-
-if __name__ == "__main__":
-    main()

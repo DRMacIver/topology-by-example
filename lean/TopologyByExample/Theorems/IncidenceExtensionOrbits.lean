@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.IncidenceExtension
+public import TopologyByExample.Spaces.SparseTwin036
 public import TopologyByExample.Theorems.IncidenceExtensionActions
 
 /-!

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Theorems.DomainTheoryCore
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Sobriety and well-filteredness of products and retracts

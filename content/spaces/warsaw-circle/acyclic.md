@@ -3,7 +3,7 @@ value: true
 status: lean
 lean: TopologyByExample.SatW1Warsaw.warsawCircle_acyclicSpace
 ---
-The Warsaw circle $W$ is nonempty and [arc connected](arc-connected.md), hence path connected. We
+The Warsaw circle $W$ is nonempty and [injectively path connected](injectively-path-connected.md), hence path connected. We
 show that $H_n(W; \mathbb{Z}) = 0$ for every $n \ge 1$.
 
 *Every singular simplex misses a tail of $G$.* Let $\sigma : \Delta^n \to W$ be continuous. Suppose

@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Operators.SparseTwin001
+public import TopologyByExample.Theorems.SparseTwin013
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Particular point topologies

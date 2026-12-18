@@ -6,7 +6,7 @@ construction:
   args: [opc-discrete-naturals, single-ultrafilter]
 lean:
   type: OnePoint ℕ ⊕ TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)
-  module: TopologyByExample.Spaces.SingleUltrafilter
+  module: TopologyByExample.Spaces.SparseTwin003
 forms:
   subject: the disjoint union of a convergent sequence and the single ultrafilter space
 ---

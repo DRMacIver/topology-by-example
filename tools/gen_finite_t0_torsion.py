@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import argparse
 from collections.abc import Callable
 from pathlib import Path
 import sys
@@ -228,40 +227,12 @@ ROWS: dict[int, Order] = {
 }
 
 
-def header(imports: list[str], title: str, description: str) -> str:
-    return fixed.header(imports, title, description).replace("gen_finite_t0_fixed.py",
-                                                             "gen_finite_t0_torsion.py")
-
-
 def free_product(rank: int) -> pi.Target:
     name = f"z2FreeRank{rank}"
     sc, fin = pi._infinite(f"{name}_infinite")
     return pi.Target(name, gc.Pres(rank + 1, [(0, 0)]), (False, False, False, False),
                      (sc, pi._no(f"not_comm_of_ne {name}_not_commute"), fin,
                       pi._no(f"{name}_not_torsionFree")))
-
-
-def groups() -> str:
-    em = gc.Emitter()
-    em.add(header([fixed.PREFIX, "FullAsphericalTorsionMain"],
-                  "Free products of an involution with a free group",
-                  """The first free generator maps to a generator of the integers.
-A permutation action detects both the involution and a noncommuting pair."""))
-    em.add("namespace TopologyByExample.GroupCert.Examples\n")
-    for rank in (1, 2):
-        tg = free_product(rank)
-        name = tg.lean
-        b = gc.Bundle(name, tg.pres)
-        gc.emit_bundle(em, b, f"Free product of ℤ/2 and the free group of rank {rank}.")
-        gc.emit_infinite_z(em, name, tg.pres, [0, 1] + [0] * (rank - 1), (2,))
-        r = gc.perm_rep(3, [[1, 0, 2], [1, 2, 0]] + [[0, 1, 2]] * (rank - 1))
-        assert gc.check_perm_rep(tg.pres, r)
-        rep = name + "Sym3"
-        gc.emit_perm_rep(em, rep, name, r, "A transposition and a three-cycle.")
-        gc.emit_nonabelian(em, name, rep, r, (0,), (2,))
-        gc.emit_torsion(em, b, rep, r, (0,), 2)
-    em.add("end TopologyByExample.GroupCert.Examples\n")
-    return em.render()
 
 
 def partition(rows: dict[int, Order] = ROWS) -> tuple[list[Order], dict[int, int]]:
@@ -284,104 +255,3 @@ def target(c: Order) -> pi.Target:
         if pi.find_matching(sim, tg.pres) is not None:
             return tg
     raise ValueError(pi.raw_relators(sim))
-
-
-def emit_components(em: gc.Emitter, chunk: list[tuple[int, Order]], prefix: str,
-                    classify: Callable[[Order], pi.Target]) -> None:
-    """Emit a component proof when fundamental group torsion excludes asphericity."""
-    em.add("""namespace TopologyByExample.FinitePoset.HomologyCert
-
-open Code
-
-set_option linter.longDeclaration false
-""")
-    for i, c in chunk:
-        text, _ = higher.hom.lean_fast_certificate(f"{prefix}{i}", c, f"Component {i}.")
-        em.add(text)
-    em.add("""end TopologyByExample.FinitePoset.HomologyCert
-
-namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
-
-open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
-""")
-    for i, c in chunk:
-        name = f"{prefix[0].lower()}{prefix[1:]}{i}"
-        tg = classify(c)
-        cert = pi.certify(pi.Model(name, "", f"component {i}", c, tg.lean), tg)
-        assert cert.order == c and not tg.values[3]
-        pi.emit_body(em, cert)
-        values = ", ".join(map(pi.lean_bool, tg.values))
-        em.add(f"""/-- The nine homotopy coordinates of component {i}. -/
-def {name}Data : ComponentHomotopyData {name}Code :=
-  .ofFast ⟨{values}⟩ false {name}_pi1Values
-    (iff_of_false (fun _h ↦ Bool.false_ne_true
-      ({name}_pi1Values.torsionFreeFundamentalGroup.mp
-        torsionFreeFundamentalGroupSpace_of_aspherical)) Bool.false_ne_true)
-    HomologyCert.{prefix}{i}.ok HomologyCert.{prefix}{i}.low_ok
-""")
-    em.add(pi.FOOTER)
-
-
-def generate_part(index: int, cores: list[Order], labels: dict[int, int]) -> str:
-    chunk = list(enumerate(cores))[index::PARTS]
-    words = [w for w, i in labels.items() if i % PARTS == index]
-    em = gc.Emitter()
-    em.add(header([PREFIX + "Groups"], f"Infinite groups with torsion, part {index + 1}",
-                  "Torsion in a fundamental group rules out asphericity."))
-    emit_components(em, chunk, "TorsionPi", target)
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
-    body = [em.render(), f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples ReducedWeakCores
-"""]
-    positive = {labels[w] for w in words if w >> 19 & 1}
-    proofs = []
-    for i, c in chunk:
-        if i in positive:
-            proofs.append(fixed.projected.CoreClass(i, c))
-            body.append(f"""/-- Core for a fixed-point argument. -/
-abbrev core{i:02d} := torsionPi{i}Code
-""")
-            body.append(fixed.search_proof(f"core{i:02d}", c))
-    named = higher.previous() + [(f"torsionPi{i}", c) for i, c in chunk]
-    return higher.finite.row_body(body, namespace, named, ROWS, words,
-                                  try_squares=True, fixed=tuple(proofs), reuse_free_aut=True)
-
-
-def aggregate() -> str:
-    parts = [f"{PREFIX}{i}" for i in range(PARTS)]
-    result = header(parts, "Infinite groups with torsion",
-                    "Check the cumulative list of words for repetitions.")
-    total = (higher.mixed.count() + len(higher.weak.ROWS) + len(higher.ROWS)
-             + len(fixed.ROWS) + len(ROWS))
-    return higher.mixed.combine(result, PREFIX, parts + [fixed.PREFIX], total)
-
-
-def generate() -> dict[Path, str]:
-    cores, labels = partition()
-    base = "FiniteT0" + PREFIX
-    files = {higher.finite.DIRECTORY / f"{base}{i}.lean": generate_part(i, cores, labels)
-             for i in range(PARTS)}
-    files[higher.finite.DIRECTORY / f"{base}Groups.lean"] = groups()
-    files[higher.finite.DIRECTORY / f"{base}.lean"] = aggregate()
-    return files
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--study", type=Path)
-    args = parser.parse_args()
-    if args.study:
-        higher.finite.check_snapshot(args.study, ROWS)
-    for path, text in generate().items():
-        if args.check:
-            if not path.exists() or path.read_text() != text:
-                raise SystemExit(f"stale generated file {path}")
-        elif not path.exists() or path.read_text() != text:
-            path.write_text(text)
-    print(f"{len(ROWS)} full words using {len(partition()[0])} additional cores")
-
-
-if __name__ == "__main__":
-    main()

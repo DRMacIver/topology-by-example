@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ConvexLocalArcs
-public import TopologyByExample.Theorems.ChartCardinality
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Theorems.ContinuousMapSecondCountable
-public import Mathlib.Topology.TietzeExtension
+import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Theorems.TinyBundle007
 
 /-!
 # The continuum power of the unit interval
@@ -34,16 +31,17 @@ theorem compactSpace : CompactSpace ContinuumCube := inferInstance
 /-- The continuum cube is Hausdorff. -/
 theorem t2Space : T2Space ContinuumCube := inferInstance
 
-/-- The continuum cube is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace ContinuumCube := by
-  let := arcConnectedSpace_unitInterval
+/-- The continuum cube is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace ContinuumCube := by
+  let := injectivelyPathConnectedSpace_unitInterval
   infer_instance
 
-/-- The continuum cube is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace ContinuumCube := by
-  let := arcConnectedSpace_unitInterval
-  let := locallyArcConnectedSpace_unitInterval
-  exact locallyArcConnectedSpace_pi
+/-- The continuum cube is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace ContinuumCube
+    := by
+  let := injectivelyPathConnectedSpace_unitInterval
+  let := locallyInjectivelyPathConnectedSpace_unitInterval
+  exact locallyInjectivelyPathConnectedSpace_pi
 
 /-- The continuum cube has cardinality two to the continuum. -/
 theorem cardinality : #ContinuumCube = 2 ^ 𝔠 := by

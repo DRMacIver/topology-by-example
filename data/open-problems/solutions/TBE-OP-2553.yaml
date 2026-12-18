@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2553
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SuslinCardinals.op2553
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under Jensen’s diamond use the compact Suslin interval in Spaces.CompactSuslinInterval.
+  It is nonseparable, first countable and has countable spread. Thus its weight and
+  density are uncountable. Countable tightness and cellularity bound the weight by the
+  continuum, which equals ℵ₁ by diamond.

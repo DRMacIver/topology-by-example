@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Lean expressions{% endblock %}
+{% block main %}
+<h1>Lean expressions</h1>
+<p>These expressions come from the definitions and proofs on the linked pages.
+<code>inferInstance</code> asks Lean to find a proof from its registered instances.</p>
+{% for anchor, (key, term) in terms.items() %}
+<section id="{{ anchor }}"><h2>{{ key }}</h2>
+{% for label, href in site.decl_uses.get((page_path, anchor), []) %}<p><a href="{{ root }}{{ href }}">{{ label }}</a></p>{% endfor %}
+<pre><code>{{ term }}</code></pre></section>
+{% endfor %}
+{% endblock %}

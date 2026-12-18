@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6618
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.TorsionCoproduct.op6618"
+points: 60
+notes: >-
+  Take the disjoint sum of the witnesses for TBE-OP-6194 and TBE-OP-6650.
+  Connectedness and noncommutativity on the left, with commutativity on
+  the right, make the summands invariant. The left summand admits a
+  fixed-point-free homeomorphism, so the right decides the fixed-point
+  property. The right summand is nonseparable, making countable dense
+  homogeneity vacuous under the catalogue definition.

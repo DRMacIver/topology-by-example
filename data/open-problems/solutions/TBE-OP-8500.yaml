@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8500
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8500.curated100Frontier8500
+notes: >-
+  A countable CW-complex built by attaching, at a countable dense set of marked points in each open
+  cell, distinct multiples of four of new cells with boundaries collapsed to the point. Counting the
+  open sets that become closed when a point is added recovers the multiplicity of a marked point, so
+  homeomorphisms fix the dense set of marked points and the complex is rigid; a separable rigid
+  space with uncountably many points is not countable dense homogeneous. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with a countable CW complex decorated by spheres; Claude Opus 5.5 built the new
+  construction above on Astra's idea and formalized it. An earlier formalization attempt skipped the
+  problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

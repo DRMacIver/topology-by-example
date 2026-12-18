@@ -6,8 +6,13 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.SparseTwin051
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.Sum
 import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Normality of the countable power of the Franklin–Rajagopalan space

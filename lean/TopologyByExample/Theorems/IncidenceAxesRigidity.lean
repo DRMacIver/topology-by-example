@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
+import all TopologyByExample.Spaces.SparseTwin037
 public import TopologyByExample.Theorems.IncidenceAxes
-import all TopologyByExample.Spaces.IncidenceTopology
 import all TopologyByExample.Theorems.IncidenceNeighbours
 
 /-!

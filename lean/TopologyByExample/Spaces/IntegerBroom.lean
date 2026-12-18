@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Operators.SparseTwin001
+public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Theorems.RightOrderTopologies
 
 /-!
