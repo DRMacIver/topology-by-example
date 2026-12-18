@@ -1924,6 +1924,14 @@ public import TopologyByExample.Theorems.OrderTopologyNotMeagre
 public import TopologyByExample.Theorems.OrderableGroupParacompact
 public import TopologyByExample.Theorems.OrderedBound
 public import TopologyByExample.Theorems.OrderedCountableClosed
+public import TopologyByExample.Theorems.OrderedRecognition
+public import TopologyByExample.Theorems.OrderedRecognitionCompact
+public import TopologyByExample.Theorems.OrderedRecognitionCharts
+public import TopologyByExample.Theorems.OrderedRecognitionLoop
+public import TopologyByExample.Theorems.LongRecognition
+public import TopologyByExample.Theorems.LongRecognitionClassification
+public import TopologyByExample.Theorems.LongRecognitionValues
+public import TopologyByExample.Theorems.LongCircleRecognition
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrderedShrinking
 public import TopologyByExample.Theorems.OrderedTreeProperties
