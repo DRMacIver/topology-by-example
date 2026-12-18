@@ -235,6 +235,7 @@ public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Operators.StrategicMenger
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.SumExtendedTransfers
+public import TopologyByExample.Operators.SumRetractProperties
 public import TopologyByExample.Operators.SumWellBased
 public import TopologyByExample.Operators.TiltedKnasterBouquet
 public import TopologyByExample.Operators.TwoPoleTransfers
@@ -1870,6 +1871,7 @@ public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenTraces
+public import TopologyByExample.Theorems.OrbitCoverBounds
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderCovers
 public import TopologyByExample.Theorems.OrderExtra
