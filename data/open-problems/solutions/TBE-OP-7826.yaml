@@ -1,13 +1,25 @@
 problem_id: TBE-OP-7826
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op7826_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable sequentially discrete space has only finite compact subsets and is hence well-filtered.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-15'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op7826_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable sequentially discrete space has only finite compact subsets and is hence well-filtered.
+  - resolution: disproved
+    side: disproved
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.SmallCompactQuestions.not_op7826"
+    points: 5
+    notes: >-
+      In a sequentially discrete space of size below the continuum all compact sets are finite. Anticompactness implies well-filteredness.

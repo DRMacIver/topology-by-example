@@ -51,7 +51,8 @@ universe u
 
 variable {X : Type u}
 
-private theorem seq_size (h : #X ≤ 𝔠) : #(ℕ → X) ≤ 𝔠 := by
+/-- Sequences from a set of size at most continuum still number at most continuum. -/
+theorem seq_size (h : #X ≤ 𝔠) : #(ℕ → X) ≤ 𝔠 := by
   rw [mk_arrow, lift_id', mk_nat, lift_aleph0]
   exact (power_le_power_right h).trans_eq continuum_power_aleph0
 
@@ -154,7 +155,8 @@ private theorem pattern {X : Type u} [Nonempty X] (c : X → X → ℕ × ℕ)
   rw [he j]
   exact hp j (fun b ↦ x b.val) ⟨i, hij⟩
 
-private theorem open_sequence (h : ∀ x : X, IsGδ ({x} : Set X)) :
+/-- Write Gδ singletons as intersections of sequences of open neighbourhoods. -/
+theorem open_sequence (h : ∀ x : X, IsGδ ({x} : Set X)) :
     ∃ U : X → ℕ → Set X, (∀ x n, IsOpen (U x n)) ∧ (∀ x n, x ∈ U x n) ∧
       ∀ x y, x ≠ y → ∃ n, y ∉ U x n := by
   choose U ho he using fun x ↦ (h x).eq_iInter_nat
@@ -198,7 +200,8 @@ theorem spread (h : ∀ x : X, IsGδ ({x} : Set X)) [CountableSpread X] : #X ≤
   rw [mk_univ, cardinal_stage] at hle
   exact (Order.lt_succ _).not_ge hle
 
-private theorem thin (B : X → ℕ → Set X)
+/-- Thin local π-bases under ccc to approximate the trace of an open set on D. -/
+theorem thin (B : X → ℕ → Set X)
     (hb : ∀ x, Sapirovskii.IsLocalPiBase x (range (B x)))
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
       S.Countable) (D V : Set X) (hv : IsOpen V) (hne : (V ∩ D).Nonempty) :
@@ -231,20 +234,23 @@ private theorem thin (B : X → ℕ → Set X)
   simpa only [hp, sUnion_range] using
     And.intro (sUnion_subset fun _ hu ↦ (ha hu).1) hc
 
-/-- Countable local π-bases suffice for the continuum bound in a regular ccc space
-with Gδ points. -/
-theorem piCharacter [RegularSpace X]
+/-- Enumerate a countable local π-base at each point. -/
+theorem local_family [CountablePiCharacter X] (x : X) :
+    ∃ B : ℕ → Set X, Sapirovskii.IsLocalPiBase x (range B) := by
+  obtain ⟨B, hb, hc⟩ := CountablePiCharacter.out x
+  obtain ⟨U, hu, -⟩ := hb.2 univ isOpen_univ (mem_univ x)
+  obtain ⟨f, rfl⟩ := hc.exists_eq_range ⟨U, hu⟩
+  exact ⟨f, hb⟩
+
+/-- A regular ccc space of countable π-character has density at most continuum. -/
+theorem piDensity [RegularSpace X]
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
-      S.Countable) (h : ∀ x : X, IsGδ ({x} : Set X)) [CountablePiCharacter X] : #X ≤ 𝔠 := by
+      S.Countable) [CountablePiCharacter X] : Cardinals.density X ≤ 𝔠 := by
   classical
   rcases isEmpty_or_nonempty X with hX | hX
-  · simp only [mk_eq_zero, zero_le]
-  have hex (x : X) : ∃ B : ℕ → Set X, Sapirovskii.IsLocalPiBase x (range B) := by
-    obtain ⟨B, hb, hc⟩ := CountablePiCharacter.out x
-    obtain ⟨U, hu, -⟩ := hb.2 univ isOpen_univ (mem_univ x)
-    obtain ⟨f, rfl⟩ := hc.exists_eq_range ⟨U, hu⟩
-    exact ⟨f, hb⟩
-  choose B hb using hex
+  · apply (Cardinals.density_le_of_dense dense_univ).trans
+    simp [aleph0_le_continuum]
+  choose B hb using local_family (X := X)
   choose! f hf using fun (x : ℕ → X) (k : ℕ → ℕ × ℕ)
     (ht : ∃ y, y ∉ closure (⋃ n, B (x n) (k n).1)) ↦ ht
   let z := hX.some
@@ -262,6 +268,19 @@ theorem piCharacter [RegularSpace X]
         isOpen_interior.isClosed_compl he (mem_interior_iff_mem_nhds.mpr hk)
     have hmem := hd (fun n ↦ (p n).1) (fun n ↦ (p n).1.property) (fun n ↦ ((p n).2, 0))
     exact hf (fun n ↦ (p n).1) (fun n ↦ ((p n).2, 0)) ⟨x, hm⟩ (hcov ⟨hsub hmem, hmem⟩)
+  exact (Cardinals.density_le_of_dense hD).trans (max_le aleph0_le_continuum hc)
+
+/-- Countable local π-bases suffice for the continuum bound in a regular ccc space
+with Gδ points. -/
+theorem piCharacter [RegularSpace X]
+    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) (h : ∀ x : X, IsGδ ({x} : Set X)) [CountablePiCharacter X] : #X ≤ 𝔠 := by
+  classical
+  rcases isEmpty_or_nonempty X with hX | hX
+  · simp only [mk_eq_zero, zero_le]
+  choose B hb using local_family (X := X)
+  obtain ⟨D, hD, hc'⟩ := Cardinals.exists_dense_mk_le_density X
+  have hc := hc'.trans (piDensity hccc)
   obtain ⟨U, ho, hx, hs⟩ := open_sequence h
   let W (p : ℕ → D × ℕ) := closure (⋃ n, B (p n).1 (p n).2)
   have hcode (x : X) (n : ℕ) : ∃ p, x ∈ W p ∧ W p ⊆ U x n := by

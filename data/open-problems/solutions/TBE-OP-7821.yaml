@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7821
+resolution: consistent
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op7821"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 5
+notes: >-
+  Under diamond, the compact-complement copy of the punctured Fedorchuk compactum is hereditarily separable and sequentially discrete. It is locally compact, coherent and T1, yet fails KC. Well-filteredness would imply Hausdorffness.

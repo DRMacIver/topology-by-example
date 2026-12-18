@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7996
+resolution: consistent
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op7996"
+forcing_declaration: "TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC"
+points: 5
+notes: >-
+  Under splitting number aleph-one and continuum equal to two to aleph-one, puncture the connected Fedorchuk 1977 compactum. Its compact-complement copy is compact, sequentially discrete and non-well-filtered. The small compact space theorem forces its size to be exactly the continuum.

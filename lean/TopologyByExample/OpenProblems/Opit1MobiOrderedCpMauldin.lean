@@ -340,7 +340,7 @@ def Mobi3EqualsSecondGeneration : Prop :=
     InMobiGen @IsT3Class @AnySpaceClass @AnyFiberClass 2 Y
 
 /-- `MOBI₄` equals its second generation [van-mill-reed-1990-open-problems, Ch. 12, Problem 1(a)
-(?362), p. 224; Type C (Consistency)]. Does every space in `MOBI₄` belong to the second generation
+(?362), p. 224; Type A (ZFC)]. Does every space in `MOBI₄` belong to the second generation
 of `MOBI₄`? -/
 def Mobi4EqualsSecondGeneration : Prop :=
   ∀ (Y : Type) [TopologicalSpace Y],
@@ -372,7 +372,7 @@ def Mobi3BoundedGeneration : Prop :=
     InMobiGen @IsT3Class @AnySpaceClass @AnyFiberClass (k + 1) Y
 
 /-- Bounded generation height for `MOBI₄` [van-mill-reed-1990-open-problems, Ch. 12, Problem 1(b)
-(?362), p. 224; Type C (Consistency)]. Does there exist a finite `k` such that every space in
+(?362), p. 224; Type A (ZFC)]. Does there exist a finite `k` such that every space in
 `MOBI₄` lies in the `k`-th generation? -/
 def Mobi4BoundedGeneration : Prop :=
   ∃ k : ℕ, ∀ (Y : Type) [TopologicalSpace Y],
@@ -404,7 +404,7 @@ def Mobi3CountablyProductive : Prop :=
     InMobi @IsT3Class @AnySpaceClass @AnyFiberClass (∀ n, X n)
 
 /-- Countable productivity of `MOBI₄` (Nagami) [van-mill-reed-1990-open-problems, Ch. 12,
-Problem 2 (?363), p. 224; Type C (Consistency)]. Is every countable product of spaces in `MOBI₄`
+Problem 2 (?363), p. 224; Type A (ZFC)]. Is every countable product of spaces in `MOBI₄`
 again in `MOBI₄`? -/
 def Mobi4CountablyProductive : Prop :=
   ∀ (X : ℕ → Type) [∀ n, TopologicalSpace (X n)],
@@ -439,7 +439,7 @@ def Mobi3InvariantUnderPerfectMaps : Prop :=
     InMobi @IsT3Class @AnySpaceClass @AnyFiberClass Y
 
 /-- Perfect-map invariance of `MOBI₄` (Arhangel'skii) [van-mill-reed-1990-open-problems, Ch. 12,
-Problem 3 (?364), p. 225; Type C (Consistency)]. Is every normal `T₁` perfect image of a space in
+Problem 3 (?364), p. 225; Type A (ZFC)]. Is every normal `T₁` perfect image of a space in
 `MOBI₄` again in `MOBI₄`? -/
 def Mobi4InvariantUnderPerfectMaps : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
@@ -472,7 +472,7 @@ def Mobi3AllRegularPointCountableBco : Prop :=
     InMobi @IsT3Class @AnySpaceClass @AnyFiberClass X
 
 /-- Characterization of `MOBI₄` via perfectly normal point-countable BCO spaces
-[van-mill-reed-1990-open-problems, Ch. 12, Problem 5(4) (?366), p. 225; Type C (Consistency)].
+[van-mill-reed-1990-open-problems, Ch. 12, Problem 5(4) (?366), p. 225; Type A (ZFC)].
 Does every perfectly normal `T₁` space with a point-countable base of countable order belong to
 `MOBI₄`? -/
 def Mobi4AllPerfectlyNormalPointCountableBco : Prop :=
@@ -574,7 +574,7 @@ def MobiOpenCompactPerfectlyNormalMetacompactWeaklySubmetacompact : Prop :=
     ∀ f : X → Y, IsOpenBicompactMap f → IsWeaklySubmetacompact Y
 
 /-- Developability of the second generation of `MOBI₄` [van-mill-reed-1990-open-problems, Ch. 12,
-Problem 9 discussion, p. 227; Type C (Consistency)]. Is every space in the second generation of
+Problem 9 discussion, p. 227; Type A (ZFC)]. Is every space in the second generation of
 `MOBI₄` developable? -/
 def Mobi4SecondGenDevelopable : Prop :=
   ∀ (Y : Type) [TopologicalSpace Y],
@@ -582,7 +582,7 @@ def Mobi4SecondGenDevelopable : Prop :=
     IsDevelopableSpace Y
 
 /-- Metacompactness of `MOBI₄(scattered)` [van-mill-reed-1990-open-problems, Ch. 12, Problem 10
-(?371), p. 227; Type C (Consistency)]. Is every space in `MOBI₄(scattered)` metacompact? -/
+(?371), p. 227; Type A (ZFC)]. Is every space in `MOBI₄(scattered)` metacompact? -/
 def Mobi4ScatteredMetacompact : Prop :=
   ∀ (Y : Type) [TopologicalSpace Y],
     InMobi @IsT4Class @IsScatteredClass @AnyFiberClass Y →
@@ -600,7 +600,7 @@ def MobiOpenCompactHeight3ScatteredPreservesMetacompact : Prop :=
     ∀ f : X → Y, IsOpenBicompactMap f → MetacompactSpace Y
 
 /-- First-generation collapse of `MOBI₄(scattered)` [van-mill-reed-1990-open-problems, Ch. 12,
-Problem 10 discussion, p. 227; Type C (Consistency)]. Does every space in `MOBI₄(scattered)` lie
+Problem 10 discussion, p. 227; Type A (ZFC)]. Does every space in `MOBI₄(scattered)` lie
 in the first generation of `MOBI₄(scattered)`? -/
 def Mobi4ScatteredEqualsFirstGen : Prop :=
   ∀ (Y : Type) [TopologicalSpace Y],
@@ -633,7 +633,7 @@ def Mobi3ScatteredVsIsolatedFibersSecondGen : Prop :=
     InMobiGen @IsT3Class @AnySpaceClass @IsScatteredFiber 2 Y
 
 /-- Second generation of `MOBI_{4,S}` equals second generation of `MOBI_{4,I}`
-[van-mill-reed-1990-open-problems, Ch. 12, Problem 11 (?372), p. 228; Type C (Consistency)]. Does
+[van-mill-reed-1990-open-problems, Ch. 12, Problem 11 (?372), p. 228; Type A (ZFC)]. Does
 every space in the second generation of `MOBI_{4,I}` belong to the second generation of
 `MOBI_{4,S}`? -/
 def Mobi4ScatteredVsIsolatedFibersSecondGen : Prop :=
@@ -644,14 +644,14 @@ def Mobi4ScatteredVsIsolatedFibersSecondGen : Prop :=
 /-! ## Section 2: Chapter 13 — Perfect Ordered Spaces (Bennett–Lutzer) -/
 
 /-- Maurice–van Wouwe's problem for LOTS [van-mill-reed-1990-open-problems, Ch. 13, Question 2
-(?374), p. 234; Type C (Consistency)]. Does there exist in ZFC a perfect linearly ordered
+(?374), p. 234; Type A (ZFC)]. Does there exist in ZFC a perfect linearly ordered
 topological space (LOTS) that admits no `σ`-closed-discrete dense subset? -/
 def MauriceVanWouwePerfectLotsNoSigmaDiscreteDense : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     IsLots X ∧ IsPerfectTopSpace X ∧ ¬ HasSigmaClosedDiscreteDense X
 
 /-- Heath's problem for generalized ordered spaces [van-mill-reed-1990-open-problems, Ch. 13,
-Question 3 & Prop. 3.4 (?375), pp. 234–235; Type C (Consistency)]. Does there exist in ZFC a
+Question 3 & Prop. 3.4 (?375), pp. 234–235; Type A (ZFC)]. Does there exist in ZFC a
 perfect generalized ordered (GO) space with a point-countable base that is not metrizable? -/
 def HeathPerfectGoPointCountableBaseNonMetrizable : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
@@ -666,9 +666,9 @@ def BennettLutzerCompactLotsHereditarySigmaMinimalPerfect : Prop :=
     (∀ Y : Set X, HasSigmaMinimalBase ↥Y) →
     IsPerfectTopSpace X
 
-/-- Dense embedding of perfect GO-spaces into perfect LOTS [van-mill-reed-1990-open-problems,
+/-- Embedding of perfect GO-spaces into perfect LOTS [van-mill-reed-1990-open-problems,
 Ch. 13, Question 1 discussion, p. 233; Type A (ZFC)]. Can every perfect generalized ordered space
-be embedded as a dense subspace of some perfect LOTS? -/
+be embedded in some perfect LOTS? -/
 def BennettLutzerPerfectGoDenseInPerfectLots : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     IsGOSpace X → IsPerfectTopSpace X →
@@ -889,7 +889,7 @@ def CountableTightnessClosedInCountablyTightLctvs : Prop :=
 
 /-- Higher-cardinal hereditary Lindelöf powers of `C_p(X)` (Velichko–Arhangel'skii)
 [van-mill-reed-1990-open-problems, Ch. 31, Problem 18 higher-cardinal remark, p. 608;
-Type C (Consistency)]. For every infinite cardinal `κ` and Tychonoff space `X`, if
+Type A (ZFC)]. For every infinite cardinal `κ` and Tychonoff space `X`, if
 `hL(C_p(X)) ≤ κ`, must `hL(C_p(X)^n) ≤ κ` for every finite `n`? -/
 def CpHereditarilyLindelofHigherCardFinitePowers : Prop :=
   ∀ (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X],
@@ -897,7 +897,7 @@ def CpHereditarilyLindelofHigherCardFinitePowers : Prop :=
     ∀ n : ℕ, topHereditaryLindelof (Fin n → CpSpace X) ≤ κ
 
 /-- Higher-cardinal spread of finite powers of `C_p(X)` [van-mill-reed-1990-open-problems, Ch. 31,
-Problem 19 higher-cardinal remark, p. 608; Type C (Consistency)]. For every infinite cardinal `κ`
+Problem 19 higher-cardinal remark, p. 608; Type A (ZFC)]. For every infinite cardinal `κ`
 and Tychonoff space `X`, if `s(C_p(X)) ≤ κ`, must `s(C_p(X)^n) ≤ κ` for every finite `n`? -/
 def CpSpreadHigherCardFinitePowers : Prop :=
   ∀ (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X],
@@ -943,7 +943,7 @@ def CompactTEquivToCompactWithFirstCountablePoint : Prop :=
 
 /-- Higher-cardinal tightness bound for compact subspaces of `C_p(X)`
 [van-mill-reed-1990-open-problems, Ch. 31, Problem 28 higher-cardinal remark, p. 610;
-Type C (Consistency)]. For every infinite cardinal `κ`, Tychonoff space `X` with `L(X) ≤ κ`, and
+Type A (ZFC)]. For every infinite cardinal `κ`, Tychonoff space `X` with `L(X) ≤ κ`, and
 compact subspace `K ⊆ C_p(X)`, must `t(K) ≤ κ`? -/
 def CompactSubspaceOfCpLindelofDegreeTightness : Prop :=
   ∀ (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X],

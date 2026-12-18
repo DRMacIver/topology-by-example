@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9701
+resolution: equivalent
+equivalent_to: TBE-OP-7979
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.SequentialPushout.op9701_iff_op7979"
+points: 10
+notes: >-
+  An infinite compact subspace has an accumulation point. Split that point
+  into two copies. One compact sheet now fails to be closed. The fold has
+  finite fibres, preserving sequential discreteness. On each subspace, two
+  continuous sections jointly cover the domain. Refining a cover along both
+  sections proves hereditary paracompactness. Anticompactness in a T1 space
+  implies KC for the square, hence KC.

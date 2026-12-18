@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11225
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ThinContraction.op11225"
+points: 10
+notes: >-
+  On the Hilbert cube retain only the cocountable open sets and the empty
+  set. Convergent sequences do not change. No arc embeds, since every
+  nonempty relatively open subset of any subspace is cocountable there.
+  A continuous deformation gradually shifts higher rows. These rows record
+  time up to two choices, so each point has only countably many preimages
+  before the final collapse. This gives continuity in the coarser topology
+  by projecting the forbidden inputs over compact time intervals.
