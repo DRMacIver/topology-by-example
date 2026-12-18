@@ -1597,6 +1597,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.DowkerTransfers
 public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.DyadicCardinalCriteria
+public import TopologyByExample.Theorems.DyadicSeparation
 public import TopologyByExample.Theorems.EDCardinality
 public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
 public import TopologyByExample.Theorems.EmbeddedArcs
@@ -2186,6 +2187,7 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TwinPoints
+public import TopologyByExample.Theorems.TwoDiscreteLayers
 public import TopologyByExample.Theorems.UltraHomotopy
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints
