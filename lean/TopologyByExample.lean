@@ -815,6 +815,11 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.DispersionComponents
+public import TopologyByExample.Theorems.DispersionIsolated
+public import TopologyByExample.Theorems.DispersionPathCardinality
+public import TopologyByExample.Theorems.DispersionPathComponents
+public import TopologyByExample.Theorems.DispersionPathDensity
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
