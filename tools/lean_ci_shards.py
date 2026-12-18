@@ -460,12 +460,12 @@ def _assign_silo_workers(
     margin = max(55.0, est_waves * 0.14)
     cap = est_waves - margin
 
-    # Order lighter silos first so the slowest VM absorbs the lighter silo.
+    # Order lighter silos first so the slowest VM absorbs the lighter silo while heavy
+    # silos (e.g. HSFormal ~470s @ 1.0x) get the fastest VM and never block Merge.
     scored = []
     for idx, s in enumerate(non_empty):
         _, _, s_1x = _sim_4cpu(s, deps, cpu)
-        # Continuous 115-160 module silos run at ~0.72-0.75x of _sim_4cpu in live CI runs.
-        scored.append((s_1x * 0.74, idx, s))
+        scored.append((s_1x, idx, s))
     scored.sort(key=lambda item: (item[0], item[1]))
 
     avail = list(worker_ids)
