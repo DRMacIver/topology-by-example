@@ -1984,6 +1984,7 @@ public import TopologyByExample.Theorems.SharedLimits
 public import TopologyByExample.Theorems.SharedNoncoherent
 public import TopologyByExample.Theorems.SharedSequences
 public import TopologyByExample.Theorems.SharpBouquet
+public import TopologyByExample.Theorems.ShrinkingObstructions
 public import TopologyByExample.Theorems.SierpinskiProduct
 public import TopologyByExample.Theorems.SierpinskiProductDispersion
 public import TopologyByExample.Theorems.SigmaCompactDispersion
