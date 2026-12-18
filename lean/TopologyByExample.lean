@@ -1256,6 +1256,7 @@ public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
@@ -2056,6 +2057,7 @@ public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.ThinProduct
 public import TopologyByExample.Theorems.ThinProductSigma
+public import TopologyByExample.Theorems.TightCdhOrbits
 public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.Theorems.TinyBundle001
