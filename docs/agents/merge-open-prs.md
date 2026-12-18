@@ -36,7 +36,10 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
   - Proper Apache-2.0 header naming the human contributor only (never an AI system in `Copyright` or
     `Authors:`) and an honest AI disclosure in the module docstring.
   - Open-problem proofs live under `lean/TopologyByExample/OpenProblems/Solutions/` or `Resolved/` and do not
-    edit `lean/TopologyByExample.lean` or `OpenProblems/Solutions.lean`.
+    edit `lean/TopologyByExample.lean` or `OpenProblems/Solutions.lean`. Standalone open-problem PRs are exempt
+    from main-theory module-structuring rules; PRs modifying main-theory Lean or integrating open-problem results
+    into the main library should follow the build-performance and silo rules in
+    [`docs/agents/lean.md`](lean.md#cold-build-architecture-main-theory-structure-and-integrating-open-problems).
 - **Open-problem solution records (`data/open-problems/solutions/<ID>.yaml`)**:
   - Valid schema, pinned `points`, `forcing_declaration` present for non-ZFC consistency/independence claims.
   - `model` lists only AI model names (alphabetical, separated by ` / `), with no harness name, effort setting,

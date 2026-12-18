@@ -224,10 +224,11 @@ jobs:
             echo "No matching build cache for prefix $PREFIX -> cold parallel sharded mode."
             exit 0
           fi
-          # Compare HEAD against the newest cached commit (falling back to $BASE) so that if
-          # >= 80 .lean files changed since the actual cache we would restore (e.g. right after
-          # a large Lean PR merges to main before its cache finishes saving), we fan out to
-          # parallel cold shards instead of rebuilding hundreds of files on a single runner.
+          # Compare HEAD against the newest cached commit (falling back to $BASE) using the
+          # live import graph + module timings so that either a large direct diff (>= 80 .lean
+          # files) OR a high-fanout public-interface edit (>= 250 impacted modules or >= 420s
+          # estimated single-runner wall time, e.g. editing a shared core module) fans out to
+          # parallel cold shards instead of stalling for 30-60+ minutes on a single warm runner.
           diff_ref="$BASE"
           if [ "$latest_key" != "__api_error__" ]; then
             rest="${latest_key#"$PREFIX"}"
@@ -245,15 +246,12 @@ jobs:
               git fetch --no-tags --depth=1 origin "$diff_ref" 2>/dev/null || true
             fi
             if git cat-file -e "$diff_ref^{commit}" 2>/dev/null; then
-              changed_lean=$(git diff --no-renames --name-only "$diff_ref" HEAD -- 'lean/' \
-                | grep -E '\.lean$' \
-                | grep -Ev '^lean/Textbooks/' \
-                | wc -l)
-              if [ "${changed_lean:-0}" -ge 80 ]; then
-                echo "cold=true" >> "$GITHUB_OUTPUT"
-                echo "Large Lean diff vs $diff_ref ($changed_lean changed .lean files >= 80) -> cold parallel sharded mode."
+              if python3 tools/lean_ci_shards.py decide-cold \
+                --base "$diff_ref" --head HEAD \
+                --github-output "$GITHUB_OUTPUT"; then
                 exit 0
               fi
+              echo "::warning::decide-cold failed; falling back to warm single-runner mode."
             fi
           fi
           echo "cold=false" >> "$GITHUB_OUTPUT"
