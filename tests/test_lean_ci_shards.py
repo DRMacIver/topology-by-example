@@ -438,6 +438,32 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     assert [s["shard_id"] for s in p1["silos"]] == silo_sids
     assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
 
+    # Wave 2 rebalance schedules early-finishing silos to rejoin Waves 5-6 deterministically.
+    for wi in (1, 2):
+        for idx, ratio in enumerate(speeds):
+            w = f"{idx:02d}"
+            if w in silo_workers:
+                continue
+            (speeds_dir / f"w{wi}-{w}.json").write_text(
+                json.dumps({"worker": w, "wave_index": wi, "speed_ratio": ratio}),
+                encoding="utf-8",
+            )
+    out2 = tmp_path / "r2.json"
+    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2)
+    rejoined = {s["worker"]: s["rejoin_wave"] for s in p2["silos"] if s.get("rejoin_wave")}
+    assert rejoined, "Expected at least one early-finishing silo to rejoin Waves 5-6"
+    for w, rw in rejoined.items():
+        assert rw in (5, 6)
+        assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", w]) == 0
+        assert int(capsys.readouterr().out.strip()) == rw
+        if rw < p2["num_waves"]:
+            assert f"w{rw}-{w}" in p2["waves"][rw]
+    assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", wave_w]) == 0
+    assert int(capsys.readouterr().out.strip()) == 0
+    out2_b = tmp_path / "r2_b.json"
+    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2)
+    assert p2_b == p2
+
 
 def test_merge_pre_and_post_lint_targets_partition(tmp_path: Path, capsys):
     shards = _load_shards_module()
@@ -556,3 +582,107 @@ def test_lean_worker_job_never_uses_venv():
     # Confirm the Merge job's wave-1 step does pre-compute the payloads.
     lean_steps = {s.get("id"): s.get("run", "") for s in wf["jobs"]["lean"]["steps"]}
     assert "--dump-payload" in lean_steps["m_w1"]
+    assert "silo_rejoin" in {s.get("id") for s in worker_steps}
+
+
+def test_sync_wave_polls_and_unpacks(tmp_path: Path, monkeypatch):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {"waves": [["w0-00", "w0-01"]], "shards": {}}
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "org/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "99")
+    monkeypatch.setenv("GH_TOKEN", "tok")
+
+    calls = 0
+
+    def fake_list(*_a, **_kw):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return {"lean-out-w0-00": 1}, 4999
+        return {"lean-out-w0-00": 1, "lean-out-w0-01": 2}, 4999
+
+    downloaded: list[tuple[int, str]] = []
+
+    def fake_dl(_repo, aid, name, _tok, _bdir):
+        downloaded.append((aid, name))
+        return 1024
+
+    monkeypatch.setattr(shards, "_list_run_artifacts", fake_list)
+    monkeypatch.setattr(shards, "_download_and_unpack_artifact", fake_dl)
+    monkeypatch.setattr(shards.time, "sleep", lambda _s: None)
+
+    shards.sync_wave(plan_path, 0, tmp_path / "build")
+    assert calls == 2
+    assert sorted(downloaded) == [(1, "lean-out-w0-00"), (2, "lean-out-w0-01")]
+
+
+def test_check_awards_incremental_state_partition(tmp_path: Path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("check_awards", REPO_ROOT / "tools" / "check_awards.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["check_awards"] = mod
+    spec.loader.exec_module(mod)
+
+    claims = [
+        {"label": f"P-{i}", "statement": "s", "declaration": "d", "side": "proved",
+         "forcing": "", "other": "", "negated": False}
+        for i in range(6)
+    ]
+    claim_modules = [
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.A", "Mod.Shared"],
+        ["Mod.B", "Mod.Shared"],
+        ["Mod.B", "Mod.Shared"],
+        ["Mod.C", "Mod.Shared"],
+    ]
+    payload_path = tmp_path / "awards.json"
+    state_path = tmp_path / "state.json"
+    payload_path.write_text(
+        json.dumps({"imports": ["Mod.A", "Mod.B", "Mod.C", "Mod.Shared"],
+                    "claims": claims, "claim_modules": claim_modules}),
+        encoding="utf-8",
+    )
+
+    present = {"Mod.Shared", "Mod.A"}
+    monkeypatch.setattr(mod, "_olean_exists", lambda m, lean_dir=mod.LEAN_DIR: m in present)
+    invocations: list[tuple[list[str], list[str]]] = []
+
+    def fake_run(imps, cls):
+        invocations.append((list(imps), [c["label"] for c in cls]))
+        return 0
+
+    monkeypatch.setattr(mod, "_run_lean_awards", fake_run)
+
+    # First early pass: only Mod.A (3 claims) is ready.
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--min-batch", "2",
+    ])
+    assert rc == 0
+    assert invocations == [(["Mod.A", "Mod.Shared"], ["P-0", "P-1", "P-2"])]
+
+    # Second early pass: Mod.B arrives (2 claims), Mod.A claims are NOT re-checked.
+    present.add("Mod.B")
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--min-batch", "2",
+    ])
+    assert rc == 0
+    assert invocations[-1] == (["Mod.B", "Mod.Shared"], ["P-3", "P-4"])
+
+    # Final pass: only P-5 remains; total checked across all passes == all 6 disjointly.
+    present.add("Mod.C")
+    rc = mod.main([
+        "--use-payload", str(payload_path),
+        "--incremental-state", str(state_path),
+        "--final",
+    ])
+    assert rc == 0
+    assert invocations[-1] == (["Mod.C", "Mod.Shared"], ["P-5"])
+    checked_labels = [lbl for _, lbls in invocations for lbl in lbls]
+    assert checked_labels == [f"P-{i}" for i in range(6)]

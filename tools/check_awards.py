@@ -315,10 +315,12 @@ def report_orphans(fmt: str) -> int:
     return 0
 
 
-def request(records, modules):
-    """Only identifiers and claimed sides cross the process boundary."""
-    imports = {BRIDGE_MODULE, SUPERCOMPACT_MODULE}
+def _record_payload(records, modules):
+    """Build per-claim dicts and exact required module lists for each award."""
+    base = (BRIDGE_MODULE, SUPERCOMPACT_MODULE)
+    all_imports = set(base)
     claims = []
+    claim_modules = []
     for record in records:
         if record.refusal:
             raise ValueError(record.refusal)
@@ -326,15 +328,37 @@ def request(records, modules):
             raise ValueError(f"{record.label} needs a second catalogue statement")
         if record.side == "independent" and not record.forcing:
             raise ValueError(f"{record.label} needs a forcing declaration")
-        imports.add(record.statement_module)
+        req = set(base)
+        req.add(record.statement_module)
         if record.other_module:
-            imports.add(record.other_module)
+            req.add(record.other_module)
         for name in (record.declaration, record.forcing):
             if name:
-                imports.add(modules[name][0])
+                req.add(modules[name][0])
+        all_imports.update(req)
         claims.append({key: getattr(record, key) for key in
                        ("label", "statement", "declaration", "side", "forcing", "other", "negated")})
-    return sorted(imports), claims
+        claim_modules.append(sorted(req))
+    return sorted(all_imports), claims, claim_modules
+
+
+def request(records, modules):
+    """Only identifiers and claimed sides cross the process boundary."""
+    imports, claims, _ = _record_payload(records, modules)
+    return imports, claims
+
+
+def _olean_exists(mod: str, lean_dir: Path = LEAN_DIR) -> bool:
+    rel = Path(*mod.split(".")).with_suffix(".olean")
+    return (lean_dir / ".lake" / "build" / "lib" / "lean" / rel).is_file()
+
+
+def _run_lean_awards(imports: list[str], claims: list[dict]) -> int:
+    payload_text = json.dumps([imports, claims], ensure_ascii=False)
+    return subprocess.run(
+        ["lake", "env", "lean", "--run", "../tools/check_awards.lean"],
+        cwd=LEAN_DIR, input=payload_text, text=True,
+    ).returncode
 
 
 def main(argv=None):
@@ -344,11 +368,21 @@ def main(argv=None):
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument("--dump-payload", type=Path, default=None)
     parser.add_argument("--use-payload", type=Path, default=None)
+    parser.add_argument("--incremental-state", type=Path, default=None)
+    parser.add_argument("--final", action="store_true")
+    parser.add_argument("--min-batch", type=int, default=200)
     args = parser.parse_args(argv)
     if args.orphans:
         return report_orphans(args.format)
+    claim_modules: list[list[str]] | None = None
     if args.use_payload is not None:
-        payload_text = args.use_payload.read_text(encoding="utf-8")
+        raw = json.loads(args.use_payload.read_text(encoding="utf-8"))
+        if isinstance(raw, dict):
+            imports = raw["imports"]
+            claims = raw["claims"]
+            claim_modules = raw.get("claim_modules")
+        else:
+            imports, claims = raw
     else:
         records = load_records()
         if args.only:
@@ -359,14 +393,80 @@ def main(argv=None):
         modules = resolve_modules(names)
         if missing := names - set(modules):
             parser.error("no source declares " + ", ".join(sorted(missing)))
-        payload_text = json.dumps(request(records, modules), ensure_ascii=False)
+        imports, claims, claim_modules = _record_payload(records, modules)
         if args.dump_payload is not None:
-            args.dump_payload.write_text(payload_text, encoding="utf-8")
+            args.dump_payload.write_text(
+                json.dumps(
+                    {"imports": imports, "claims": claims, "claim_modules": claim_modules},
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
             return 0
-    return subprocess.run(
-        ["lake", "env", "lean", "--run", "../tools/check_awards.lean"],
-        cwd=LEAN_DIR, input=payload_text, text=True,
-    ).returncode
+
+    if args.incremental_state is not None and claim_modules is not None:
+        sig = [len(claims), claims[0]["label"] if claims else "", claims[-1]["label"] if claims else ""]
+        done_indices: set[int] = set()
+        if args.incremental_state.is_file():
+            state = json.loads(args.incremental_state.read_text(encoding="utf-8"))
+            if state.get("sig") == sig:
+                done_indices = {int(i) for i in state.get("done", []) if 0 <= int(i) < len(claims)}
+
+        if not args.final:
+            olean_cache: dict[str, bool] = {}
+
+            def ready(mod: str) -> bool:
+                if mod not in olean_cache:
+                    olean_cache[mod] = _olean_exists(mod)
+                return olean_cache[mod]
+
+            batch_idx = [
+                i for i, req in enumerate(claim_modules)
+                if i not in done_indices and all(ready(m) for m in req)
+            ]
+            if len(batch_idx) < args.min_batch:
+                print(
+                    f"Skipping early awards batch: {len(batch_idx)} ready (< {args.min_batch})",
+                    flush=True,
+                )
+                return 0
+            batch_imports = sorted({m for i in batch_idx for m in claim_modules[i]})
+            batch_claims = [claims[i] for i in batch_idx]
+            rc = _run_lean_awards(batch_imports, batch_claims)
+            if rc != 0:
+                return rc
+            done_indices.update(batch_idx)
+            tmp = args.incremental_state.with_suffix(".json.tmp")
+            tmp.write_text(
+                json.dumps({"sig": sig, "done": sorted(done_indices)}),
+                encoding="utf-8",
+            )
+            tmp.replace(args.incremental_state)
+            print(
+                f"Early awards verified: +{len(batch_idx)} "
+                f"({len(done_indices)}/{len(claims)} cumulative)",
+                flush=True,
+            )
+            return 0
+
+        rem_idx = [i for i in range(len(claims)) if i not in done_indices]
+        if len(done_indices) + len(rem_idx) != len(claims):
+            raise AssertionError("Incremental awards partition mismatch")
+        if not rem_idx:
+            print(f"Checked 0 remaining solution awards ({len(claims)} total verified)", flush=True)
+            return 0
+        rem_imports = sorted({m for i in rem_idx for m in claim_modules[i]})
+        rem_claims = [claims[i] for i in rem_idx]
+        rc = _run_lean_awards(rem_imports, rem_claims)
+        if rc == 0 and done_indices:
+            print(
+                f"Verified all {len(claims)} solution awards "
+                f"({len(done_indices)} early + {len(rem_idx)} final)",
+                flush=True,
+            )
+        return rc
+
+    return _run_lean_awards(imports, claims)
 
 
 if __name__ == "__main__":
