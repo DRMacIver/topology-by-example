@@ -1167,6 +1167,11 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 3; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/study-inputs.json ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/study_inputs.lean").read_text()); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+              echo "Running study_inputs.lean early during wave 2 wait..."
+              (cd lean && lake env lean --run ../tools/study_inputs.lean) > /tmp/study-inputs.json.tmp
+              mv /tmp/study-inputs.json.tmp /tmp/study-inputs.json
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
@@ -1207,6 +1212,11 @@ jobs:
             echo "Running test_compiled_claims.py early during wave wait..."
             .venv/bin/pytest -n 1 tests/test_compiled_claims.py
             touch /tmp/compiled-claims-done
+          fi
+          if [ ! -f /tmp/study-inputs.json ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/study_inputs.lean").read_text()); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+            echo "Running study_inputs.lean early during wave 3 wait..."
+            (cd lean && lake env lean --run ../tools/study_inputs.lean) > /tmp/study-inputs.json.tmp
+            mv /tmp/study-inputs.json.tmp /tmp/study-inputs.json
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
@@ -1376,18 +1386,6 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 7; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
-            if [ ! -f /tmp/compiled-claims-done ] \
-                && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
-                && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
-              echo "Running test_compiled_claims.py early during wave 6 wait..."
-              .venv/bin/pytest -n 1 tests/test_compiled_claims.py
-              touch /tmp/compiled-claims-done
-            fi
-            if [ ! -f /tmp/rank-export-done ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"^import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/RankExport.lean").read_text(), re.M); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
-              echo "Running RankExport.lean early during wave 6 wait..."
-              (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
-              touch /tmp/rank-export-done
-            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
@@ -1601,7 +1599,7 @@ jobs:
             if [ -f /tmp/awards-payload.json ]; then
               aw_args+=(--use-payload /tmp/awards-payload.json)
             fi
-            TBX_CHECK_WORKERS=2 .venv/bin/python tools/check_awards.py ${aw_args[@]+"${aw_args[@]}"}
+            TBX_CHECK_WORKERS=3 .venv/bin/python tools/check_awards.py ${aw_args[@]+"${aw_args[@]}"}
             if [ "$COLD" = "true" ]; then
               echo "=== Running merge-post lint (merge roots) ==="
               python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-post > /tmp/merge-lint.txt
