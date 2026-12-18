@@ -1604,6 +1604,7 @@ public import TopologyByExample.Theorems.DoubleJonesConnected
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.DowkerTransfers
+public import TopologyByExample.Theorems.DuplicateCantor
 public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.DyadicCardinalCriteria
 public import TopologyByExample.Theorems.DyadicSeparation
