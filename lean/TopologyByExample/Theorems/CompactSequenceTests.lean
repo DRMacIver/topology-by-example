@@ -42,7 +42,8 @@ private theorem hp_subtype [HereditarilyParacompactSpace X] (K : Set X) :
 
 /-- The closure of the range of a sequence is separable, so hereditary
 paracompactness makes this closed subspace hereditarily Lindelöf. -/
-public theorem seqCompact_of_countablyCompact_hp [CountablyCompactSpace X] [HereditarilyParacompactSpace X] :
+public theorem seqCompact_of_countablyCompact_hp [CountablyCompactSpace X]
+    [HereditarilyParacompactSpace X] :
     SeqCompactSpace X := by
   refine ⟨fun u _ ↦ ?_⟩
   let K := closure (range u)
