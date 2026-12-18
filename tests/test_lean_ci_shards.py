@@ -453,7 +453,7 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     rejoined = {s["worker"]: s["rejoin_wave"] for s in p2["silos"] if s.get("rejoin_wave")}
     assert rejoined, "Expected at least one early-finishing silo to rejoin Waves 5-6"
     for w, rw in rejoined.items():
-        assert rw in (5, 6)
+        assert rw == 6
         assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", w]) == 0
         assert int(capsys.readouterr().out.strip()) == rw
         if rw < p2["num_waves"]:
@@ -686,3 +686,49 @@ def test_check_awards_incremental_state_partition(tmp_path: Path, monkeypatch):
     assert invocations[-1] == (["Mod.C", "Mod.Shared"], ["P-5"])
     checked_labels = [lbl for _, lbls in invocations for lbl in lbls]
     assert checked_labels == [f"P-{i}" for i in range(6)]
+
+
+def test_catalogue_incremental_state_partition(tmp_path: Path, monkeypatch):
+    from topology_by_example import catalogue as cat
+
+    checks = [{"label": f"C-{i}", "vars": [], "target": "True", "proof": "trivial", "args": []} for i in range(5)]
+    mods = [f"Mod.M{i}" for i in range(210)]
+    payload_path = tmp_path / "cat.json"
+    state_path = tmp_path / "cat_state.json"
+    payload_path.write_text(
+        json.dumps({"checks": checks, "modules": mods, "dense": None}),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(cat, "_olean_exists", lambda m, lean_dir=cat.LEAN_DIR: True)
+    monkeypatch.setattr(cat, "probe_passed_indices", lambda cls, _imps: [0, 2, 4])
+    final_seen: list[str] = []
+
+    def fake_run_checks(cls, _imps, mode="check", lean_dir=cat.LEAN_DIR):
+        final_seen.extend(c["label"] for c in cls)
+        return {}
+
+    monkeypatch.setattr(cat, "run_checks", fake_run_checks)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["catalogue", "--use-payload", str(payload_path), "--incremental-state", str(state_path)],
+    )
+    cat.main()
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    assert state["done"] == [0, 2, 4]
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "catalogue",
+            "--use-payload",
+            str(payload_path),
+            "--incremental-state",
+            str(state_path),
+            "--final",
+        ],
+    )
+    cat.main()
+    assert final_seen == ["C-1", "C-3"]
