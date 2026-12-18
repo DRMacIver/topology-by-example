@@ -2704,10 +2704,10 @@
 
   function boundsInterpAt(pts, field, tQuery) {
     if (!pts.length) return 0;
-    if (tQuery <= pts[0].t) return pts[0][field];
+    if (tQuery < pts[0].t) return pts[0][field];
     if (tQuery >= pts[pts.length - 1].t) return pts[pts.length - 1][field];
     for (var i = 1; i < pts.length; i++) {
-      if (pts[i].t >= tQuery) {
+      if (pts[i].t > tQuery) {
         var a = pts[i - 1], b = pts[i];
         var dt = b.t - a.t;
         if (!(dt > 0)) return b[field];
@@ -2735,7 +2735,7 @@
     var pts = rawPts.map(function (p) {
       var t = Date.parse(p.ts);
       return {
-        ts: p.ts,
+        captured: Date.parse(p.captured || p.ts),
         t: isNaN(t) ? 0 : t,
         label: p.label,
         n: p.n,
@@ -2748,7 +2748,7 @@
         lRaw: p.lRaw,
         gap: p.gap
       };
-    }).sort(function (a, b) { return a.t - b.t; });
+    });
 
     var fullMin = pts[0].t;
     var fullMax = pts[pts.length - 1].t;
@@ -3012,15 +3012,24 @@
         if (tooltip) tooltip.hidden = true;
       }
 
-      function showHover(sx) {
+      function showHover(sx, sy) {
         if (!currentScale) return;
         var tCursor = currentScale.t0 + ((sx - ml) / pw) * currentScale.span;
-        var best = null, bestDist = Infinity;
+        var best = null, bestDist = Infinity, bestY = Infinity;
         for (var i = 0; i < pts.length; i++) {
           var p = pts[i];
           if (p.t < currentScale.t0 - 1000 || p.t > currentScale.t1 + 1000) continue;
           var d = Math.abs(p.t - tCursor);
-          if (d < bestDist) { bestDist = d; best = p; }
+          // Several snapshots can share an x coordinate. Follow the
+          // nearest marker vertically, preferring the latest on ties.
+          var dy = Math.min(Math.abs(currentScale.yOf(p.uEff) - sy),
+            Math.abs(currentScale.yOf(p.lZfc) - sy),
+            currentScale.showUCons ? Math.abs(currentScale.yOf(p.uCons) - sy) : Infinity);
+          if (d < bestDist || (d === bestDist && dy <= bestY)) {
+            bestDist = d;
+            bestY = dy;
+            best = p;
+          }
         }
         if (!best) { hideHover(); return; }
         var px = currentScale.xOf(best.t);
@@ -3046,7 +3055,7 @@
             ? '<div class="bt-row"><span><span class="bt-swatch" style="background:#6d28d9"></span>Consistent</span><strong>' + best.uCons.toFixed(2) + 'b</strong></div>'
             : "";
           tooltip.innerHTML =
-            '<div class="bt-time">' + escSvg(boundsFormatUtcFull(best.t)) + '</div>' +
+            '<div class="bt-time">Captured ' + escSvg(boundsFormatUtcFull(best.captured)) + '</div>' +
             '<div class="bt-label">' + escSvg(best.label) + '</div>' +
             '<div class="bt-row"><span><span class="bt-swatch" style="background:#b91c1c"></span>Upper</span><strong>' + best.uEff.toFixed(2) + 'b (' + escSvg(best.uRaw) + ')</strong></div>' +
             consRow +
@@ -3097,7 +3106,8 @@
             rangeLabel.textContent = boundsFormatUtcRange(ta, tb);
           }
         } else {
-          showHover(sx);
+          var rect = svg.getBoundingClientRect();
+          showHover(sx, (evt.clientY - rect.top) * H / rect.height);
         }
       });
 

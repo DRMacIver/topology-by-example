@@ -67,6 +67,31 @@ def built_raw(tmp_path_factory):
     return build_site(tmp_path_factory.mktemp("raw") / "site", FIXTURE, with_sources=False)
 
 
+@pytest.mark.parametrize("scope", ["all", "study"])
+def test_bounds_chart_preserves_integration_order(scope):
+    from topology_by_example.scoring import BoundsSnapshot, ScopeBounds
+
+    site = object.__new__(site_build.Site)
+    site.bounds_history = []
+    times = ["18:59", "19:29", "16:41", "17:16", "21:13"]
+    captures = [f"2026-12-18T{time}:00Z" for time in times]
+    for i, ts in enumerate(captures):
+        # Include a real increase at the end. Only the time axis should change.
+        bound = ScopeBounds(10, [512, 256, 128, 64, 128][i], 32, 2 ** i)
+        site.bounds_history.append(BoundsSnapshot(
+            id=str(i), date=ts[:10], timestamp=ts, commit="", label=times[i],
+            main=bound, all_props=bound, studies={"study": bound},
+        ))
+
+    html = str(site.bounds_svg(scope, title="Bounds"))
+    payload = html.split('class="bounds-chart-data">')[1].split("</script>")[0]
+    points = json.loads(payload)["points"]
+    assert [p["ts"] for p in points] == [captures[i] for i in (0, 1, 1, 1, 4)]
+    assert [p["captured"] for p in points] == captures
+    assert [p["uEff"] for p in points] == [9, 8, 7, 6, 7]
+    assert [p["lZfc"] for p in points] == [0, 1, 2, 3, 4]
+
+
 def test_every_record_has_a_page(built, lean_content):
     assert not built.exclusions.unverified
     c = load_content(lean_content)
