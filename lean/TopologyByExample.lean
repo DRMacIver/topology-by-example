@@ -817,6 +817,7 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.BouquetExtension
 public import TopologyByExample.Theorems.CoarseningRecognition
 public import TopologyByExample.Theorems.CoarseningRecognitionFixed
 public import TopologyByExample.Theorems.CurveRankAbelian
@@ -831,6 +832,9 @@ public import TopologyByExample.Theorems.DispersionCosetsProduct
 public import TopologyByExample.Theorems.DispersionCosetsSection
 public import TopologyByExample.Theorems.FiniteGraphProfile
 public import TopologyByExample.Theorems.GraphEars
+public import TopologyByExample.Theorems.GraphInjection
+public import TopologyByExample.Theorems.GraphInjectionHomology
+public import TopologyByExample.Theorems.GraphInjectionLoops
 public import TopologyByExample.Theorems.GraphPatches
 public import TopologyByExample.Theorems.GraphRank
 public import TopologyByExample.Theorems.GraphRealisation
