@@ -126,7 +126,7 @@ Under the continuum hypothesis, $M$ is a [metrizable](metrizable.md),
 [second countable](second-countable.md), [biconnected](biconnected.md) subspace of the plane that
 is [not completely metrizable](completely-metrizable.md), has
 [no dispersion point](has-dispersion-point.md) and has a
-[countable dispersion set](has-countable-dispersion-set.md). It is moreover
+[countable dispersion set](../../properties/has-countable-dispersion-set.md). It is moreover
 [σ-connected](sigma-connected.md): it is not the union of countably many, and at least two,
 pairwise disjoint nonempty closed sets. The extra points serve only this last property: the stage
 that handles a sequence $(G_n)$ of closed sets either adds to $M$ a point lying in none or in at

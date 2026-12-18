@@ -146,7 +146,7 @@ Under the [continuum hypothesis](../../axioms/ch.md), $M$ is a [metrizable](metr
 [second countable](second-countable.md), [Baire](baire.md), [biconnected](biconnected.md) subspace
 of the plane that is [not completely metrizable](completely-metrizable.md), has
 [no dispersion point](has-dispersion-point.md) and has a
-[countable dispersion set](has-countable-dispersion-set.md). No homeomorphism of $M$ onto itself
+[countable dispersion set](../../properties/has-countable-dispersion-set.md). No homeomorphism of $M$ onto itself
 carries $s_0$ to $s_1$, because the stage of the recursion that handles its restriction to $D$
 rules it out; so $M$ is [not homogeneous](homogeneous.md). Being
 [connected](../../theorems/biconnected-implies-connected.md), second countable and Baire, $M$ is

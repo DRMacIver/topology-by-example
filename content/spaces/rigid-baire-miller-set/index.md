@@ -122,7 +122,7 @@ Under the [continuum hypothesis](../../axioms/ch.md), $R$ is a [metrizable](metr
 [second countable](second-countable.md), [Baire](baire.md), [biconnected](biconnected.md) subspace
 of the plane that is [not completely metrizable](completely-metrizable.md), has
 [no dispersion point](has-dispersion-point.md) and has a
-[countable dispersion set](has-countable-dispersion-set.md).
+[countable dispersion set](../../properties/has-countable-dispersion-set.md).
 [Every continuous map from $R$ to itself is constant or the identity](results/continuous-self-maps.md):
 the stage of the recursion that handles the restriction of such a map to $D$ either rules the map
 out or shows that, off a countable set, each point is fixed or sent into a fixed countable set, and
