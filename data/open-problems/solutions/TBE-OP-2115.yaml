@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2115
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DiamondCompanions.op2115"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 30
+notes: >-
+  The proof verifies both premise and conclusion under diamond. CH gives
+  equality of the bounding and dominating numbers. The countable initial
+  segments of Ostaszewski's space witness local countability, in addition to
+  separability and countable compactness without compactness. This does not
+  settle the implication in ZFC.

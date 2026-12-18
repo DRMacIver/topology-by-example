@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0422
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SouslinDensity.not_op0422"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 90
+notes: >-
+  Use the classical Souslin-line example. Hereditary Lindelöfness makes every
+  discrete subspace countable, so nonseparability rules out any dense
+  countable union of discrete sets. Diamond also bounds the size of the line
+  by aleph-one, giving the required local density. This gives just one
+  consistency direction.
