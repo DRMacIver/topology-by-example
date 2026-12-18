@@ -8,8 +8,10 @@ module
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionComb
 public import TopologyByExample.Theorems.ProjectionCorrection
+public import TopologyByExample.Theorems.ProjectionHomology
 public import TopologyByExample.Theorems.ProjectionLong
 public import TopologyByExample.Theorems.ProjectionPolyhedra
+public import TopologyByExample.Theorems.ProjectionStarInputs
 public import TopologyByExample.Theorems.ProjectionUpper
 
 /-!
@@ -116,13 +118,23 @@ theorem card_requests : (univ.image (answers ∘ request)).card = 512 := by
     Fintype.card_fin]
   decide
 
+/-- Further terms whose changes may overlap the nine independent choices. -/
+@[expose] def additional : List (List ℕ) :=
+  [[13, 30], [25, 30], [12], [12, 16, 17, 26]]
+
+/-- The corresponding witnesses are available without additional hypotheses. -/
+theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
+  simp only [additional, List.forall_mem_cons]
+  exact ⟨inputs_free_homology, inputs_torsion_homology, inputs_countableStar, inputs_realStar,
+    List.forall_mem_nil _⟩
+
 /-- The remaining requests for individual example spaces. -/
 @[expose] def remaining (ts : List (List ℕ)) : List (List ℕ) :=
-  (ts ++ side).filter fun t ↦ t ∉ supplied
+  (ts ++ side).filter fun t ↦ t ∉ supplied ++ additional
 
 /-- Count the outstanding requirements in each version. -/
 theorem remaining_length :
-    (remaining basic).length = 40 ∧ (remaining extended).length = 42 := by decide +kernel
+    (remaining basic).length = 36 ∧ (remaining extended).length = 38 := by decide +kernel
 
 set_option maxRecDepth 4096 in
 open Classical in
@@ -131,8 +143,8 @@ theorem lower {ts : List (List ℕ)} (ht : ∀ t ∈ ts, ∀ i ∈ t, i ∈ main
     (hw : ∀ t ∈ remaining ts, Inputs (changes t)) :
     (pairs ts).card ≤ #{p : Fin 32 → Bool | Occurs p} := by
   have all (t) (h : t ∈ ts ++ side) : Inputs (changes t) := by
-    by_cases hs : t ∈ supplied
-    · exact supplied_inputs t hs
+    by_cases hs : t ∈ supplied ++ additional
+    · exact (List.mem_append.mp hs).elim (supplied_inputs t) (additional_inputs t)
     exact hw t (List.mem_filter.mpr ⟨h, decide_eq_true hs⟩)
   refine card_le_card_of_injOn (answers ∘ deviations) ?_
     (fun _ hx _ hy e ↦ deviations_injOn (ts := ts) hx hy (answers_injective e))
@@ -143,13 +155,13 @@ theorem lower {ts : List (List ℕ)} (ht : ∀ t ∈ ts, ∀ i ∈ t, i ∈ main
   exact mem_filter.mpr ⟨mem_univ _, occurs_answers h (fixed z)⟩
 
 open Classical in
-/-- Numerical lower bound conditional on 40 inputs. -/
+/-- Numerical lower bound conditional on 36 inputs. -/
 theorem lower_basic (hw : ∀ t ∈ remaining basic, Inputs (changes t)) :
     33857152 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.2 ▸ lower (ts := basic) (by decide +kernel) hw
 
 open Classical in
-/-- Numerical lower bound conditional on 42 inputs. -/
+/-- Numerical lower bound conditional on 38 inputs. -/
 theorem lower_extended (hw : ∀ t ∈ remaining extended, Inputs (changes t)) :
     45227056 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.1 ▸ lower (ts := extended) (by decide +kernel) hw
