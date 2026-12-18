@@ -1627,6 +1627,9 @@ public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.Door
+public import TopologyByExample.Theorems.DoorRecognition
+public import TopologyByExample.Theorems.DoorRecognitionStars
+public import TopologyByExample.Theorems.DoorRecognitionGroups
 public import TopologyByExample.Theorems.DoubleJonesConnected
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
