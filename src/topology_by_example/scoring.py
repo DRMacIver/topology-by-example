@@ -490,6 +490,7 @@ def capture_bounds_snapshot(
             space_rows=rows_cache,
             run_symbolic_reductions=True,
             run_unary_and_sum_closure=include_closure,
+            run_profile_families=include_closure,
             closure_cap=closure_cap,
         )
         main_collapsed = (
@@ -513,6 +514,7 @@ def capture_bounds_snapshot(
             l_zfc_named=max(main_rep.l_named_complete_zfc, main_rep.l_named_distinct_zfc),
             l_zfc_closure=main_rep.l_closure_zfc,
             l_cons_named=max(main_rep.l_named_complete_cons, main_rep.l_named_distinct_cons),
+            l_cons_closure=main_rep.closure_lower_cons(),
             collapsed_rows=main_collapsed,
             backend=main_rep.backend,
         )
@@ -529,6 +531,7 @@ def capture_bounds_snapshot(
                 space_rows=rows_cache,
                 run_symbolic_reductions=True,
                 run_unary_and_sum_closure=False,
+                run_profile_families=include_closure,
             )
             all_collapsed = (
                 all_rep.u_zfc - all_rep.u_zfc_reduced
@@ -544,7 +547,7 @@ def capture_bounds_snapshot(
                 all_u_cons_red = all_rep.u_cons
             all_l_named = max(all_rep.l_named_complete_zfc, all_rep.l_named_distinct_zfc)
             all_l_cons_named = max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons)
-            all_l_closure = max(all_l_named, main_bounds.l_zfc_eff)
+            all_l_closure = max(all_l_named, main_bounds.l_zfc_eff, all_rep.l_closure_zfc or 0)
             semi_keep: tuple[str, ...] | None = None
             if include_closure and has_pyganak():
                 prev_keep = (
@@ -570,6 +573,7 @@ def capture_bounds_snapshot(
                 l_zfc_named=all_l_named,
                 l_zfc_closure=all_l_closure,
                 l_cons_named=all_l_cons_named,
+                l_cons_closure=all_rep.closure_lower_cons(all_l_closure),
                 collapsed_rows=all_collapsed,
                 backend=all_rep.backend,
                 semilattice_keep=semi_keep,

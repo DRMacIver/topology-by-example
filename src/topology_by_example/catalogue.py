@@ -130,6 +130,34 @@ def direct(c):
             yield declaration(record.declaration)
 
 
+def profile_families(c):
+    """Check each coordinate, individual input and the common realisation rule."""
+    def apply(fn, *args):
+        for arg in args:
+            fn = ["apply", fn, arg]
+        return fn
+
+    def labels(indices):
+        result = "List.nil"
+        for i in reversed(indices):
+            result = apply("List.cons", str(i), result)
+        return result
+
+    for family in c.profile_families.values():
+        for i, (pid, _) in enumerate(family.initial):
+            target = ["iff", apply(family.property_lean, "X", str(i)), c.properties[pid].lean]
+            yield claim(f"{family.id}/{pid}", spaces(level="Type"), target, "Iff.rfl")
+        negative = [i for i, (_, sign) in enumerate(family.initial, 1) if not sign]
+        target = apply("TopologyByExample.UnionProfileFamily", str(len(family.initial)),
+                       family.property_lean, family.seed_lean, labels(negative), labels(family.fixed))
+        yield claim(f"{family.id}/realise", [], target, family.realise_lean)
+        for g in family.generators:
+            target = apply(family.seed_lean, labels(g.changes))
+            if g.axiom:
+                target = ["implies", axiom(c, g.axiom), target]
+            yield claim(f"{family.id}/{g.lean}", [], target, g.lean)
+
+
 def decisions(c):
     from .slices import Open, Refuted, decide_all, except_rows
 
@@ -647,6 +675,7 @@ def main():
         "theorems": laws,
         "spaces": facts,
         "families": families,
+        "profile-families": profile_families,
         "crosswalk": crosswalk,
     }
     parser.add_argument("sections", nargs="*")
