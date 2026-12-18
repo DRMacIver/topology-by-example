@@ -2,10 +2,12 @@
 
 **Research note, 18 December 2026.** This continues the
 [argument about separating fibres](locally-connected-separating-fibres.md).
-The deductions here are informal. The
-[open-colouring lemma](../lean/TopologyByExample/Theorems/OpenColouringFibres.lean)
-has been verified in Lean. The general path question and the eleven
-Volume 1 classifications remain unchanged.
+The [open-colouring lemma](../lean/TopologyByExample/Theorems/OpenColouringFibres.lean)
+and the [second-countable crossing criterion](volume-one/crossings/research.md)
+have been verified in Lean. The latter has a direct proof under OCA
+alone, including for open subspaces. The other deductions here are
+informal. The general path question and the eleven Volume 1
+classifications remain unchanged.
 
 ## Main findings
 
