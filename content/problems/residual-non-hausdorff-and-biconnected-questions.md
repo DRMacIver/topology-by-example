@@ -5,7 +5,6 @@ literature_search: "We have not found published answers to these individual ques
 status: open
 properties: [has-countable-dispersion-set, locally-connected, scattered, second-category, semiregular, totally-disconnected, totally-path-disconnected]
 cells:
-  - {space: coded-cylinder-space, property: locally-connected}
   - {space: collapsed-spine, property: semiregular}
   - {space: compact-injective-mad, property: has-countable-dispersion-set}
   - {space: compact-injective-mad, property: scattered}
