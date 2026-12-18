@@ -1485,6 +1485,42 @@ def load_row_awards(path: Path | str | None) -> list[RowAward]:
     return out
 
 
+def unclaimed_bounds_steps(
+    history: Sequence[BoundsSnapshot], awards: Sequence[RowAward]
+) -> list[tuple[str, str, ScoreDeltaReport]]:
+    """Find payable steps since global scoring began, in integration order.
+
+    Skip the historical reconstruction before the first paying global award.
+    A branch award can span several snapshots. Neither its intermediate steps
+    nor an explicitly waived interval need a second attribution.
+    """
+    order = {s.id: i for i, s in enumerate(history)}
+    start = len(history)
+    covered: set[int] = set()
+    for award in awards:
+        if award.scope != "all":
+            continue
+        base, head = order.get(award.base_snapshot), order.get(award.head_snapshot)
+        if base is None or head is None or head <= base:
+            continue
+        if award.points:
+            start = min(start, base)
+        if award.points or award.waived:
+            covered.update(range(base, head))
+
+    missing = []
+    for i in range(start, len(history) - 1):
+        if i in covered:
+            continue
+        a, b = history[i], history[i + 1]
+        if _scope_of(a, "all").n_props != _scope_of(b, "all").n_props:
+            continue
+        report = score_award_interval(history, a.id, b.id)
+        if report.points:
+            missing.append((a.id, b.id, report))
+    return missing
+
+
 # ---------------------------------------------------------------------------
 # 5. Unified Leaderboard Aggregation
 # ---------------------------------------------------------------------------

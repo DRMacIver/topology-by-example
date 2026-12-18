@@ -140,6 +140,7 @@ uv run tools/lean_cache.py build
 
 # 2. Check open-problem awards, pinned points, and Wip imports
 uv run tools/check_awards.py
+uv run tools/scoring.py check
 uv run tools/check_solution_points.py --base origin/main
 uv run tools/check_no_wip_imports.py
 
@@ -172,3 +173,7 @@ If any local or CI check fails, fix the issue, commit, and push so CI restarts p
    gh pr close <N> --comment "Superseded by and merged via #<UNIFIED-PR>."
    ```
 4. Clean up temporary local `pr-<N>` refs (`git branch -D pr-<N> ...` if created as branches).
+5. When the bounds snapshot lands, check `uv run tools/scoring.py check` on the updated
+   checkout for unclaimed gains. Review the underlying content changes and record
+   [bounds credit](../../data/row-awards/README.md) where the attribution is clear.
+   Report any unresolved attribution at handoff.
