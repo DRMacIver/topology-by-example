@@ -5,5 +5,6 @@
 
 pub mod htmlscan;
 pub mod leanhl;
+pub mod leanscan;
 pub mod md;
 pub mod propagate;

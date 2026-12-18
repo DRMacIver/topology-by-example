@@ -649,6 +649,13 @@ _FILE_TEXT_CACHE: dict[Path, list[str]] = {}
 def _extract_exact_decl_sig(mod: str, full_decl: str) -> str | None:
     """Return the normalized signature text (between declaration name and `:=`/`where`)
     for the exact namespace-qualified Lean theorem `full_decl` in module `mod`."""
+    from .content_lean import _hand_written_decl_sigs
+
+    sigs = _hand_written_decl_sigs(LEAN_DIR)
+    if sigs:
+        hit = sigs.get((mod, full_decl))
+        if hit is not None:
+            return hit
     path = LEAN_DIR.joinpath(*mod.split(".")).with_suffix(".lean")
     if not path.exists():
         return None
@@ -1931,14 +1938,21 @@ def compile_kb(
 
 def _kb_inputs_stat_key(*, lean_only: bool, include_open_problems: bool) -> str:
     """Fast stat-based fingerprint of KB source files for on-disk JSON caching."""
-    h = hashlib.sha256()
-    h.update(f"v{KB_VERSION}:lean={int(lean_only)}:op={int(include_open_problems)}\n".encode())
+    prefix = f"v{KB_VERSION}:lean={int(lean_only)}:op={int(include_open_problems)}\n"
     roots: list[Path] = [Path(__file__), REPO_ROOT / "content"]
     if include_open_problems:
         roots.extend([
             REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json",
             REPO_ROOT / "data" / "open-problems" / "solutions",
         ])
+    try:
+        from . import _query
+
+        return _query.stat_fingerprint(prefix, [str(r) for r in roots])[:16]
+    except Exception:
+        pass
+    h = hashlib.sha256()
+    h.update(prefix.encode())
     for root in roots:
         if root.is_file():
             st = root.stat()
