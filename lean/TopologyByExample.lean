@@ -1904,6 +1904,7 @@ public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RationalCross
+public import TopologyByExample.Theorems.RationalHurewicz
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealPowerNotCompletelyNormal
 public import TopologyByExample.Theorems.RealUltrafilters
