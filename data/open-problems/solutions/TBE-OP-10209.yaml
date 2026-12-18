@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10209
+resolution: disproved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilteredCones.op10209
+points: 10
+notes: >-
+  Each principal upper set in the specialisation order is finite.
+  Filteredness gives a member avoiding all the points of such an upper
+  set outside the given open set. Complete normality separates
+  incomparable points, so compactness turns this finite avoidance into
+  open separation. A second compactness argument yields well-filteredness.
