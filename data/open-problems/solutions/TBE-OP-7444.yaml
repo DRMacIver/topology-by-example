@@ -1,13 +1,29 @@
 problem_id: TBE-OP-7444
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op7444_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 15
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and recursive diagonalization proves every countable compact subset of a sequentially discrete space is finite (anticompact).
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-15'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op7444_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 15
+    notes: >-
+      Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and recursive diagonalization proves every countable compact subset of a sequentially discrete space is finite (anticompact).
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7432
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.OpenOverlap.op7444_iff_op7432"
+    points: 15
+    notes: >-
+      An infinite compact saturated set without injective convergent sequences
+      cannot be Noetherian. Glue two copies of the ambient space along an open
+      set meeting it in a noncompact subset. The resulting compact saturated
+      sheets have noncompact intersection, ruling out coherence.
+      The quotient of two spaces of the same size less than continuum still has size less than continuum.
