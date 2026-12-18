@@ -12,6 +12,7 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardArens
 public import TopologyByExample.Cardinals.StandardBox
@@ -38,6 +39,8 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.ArclessDecomposableContinuum
+public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -58,6 +61,8 @@ public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.CantorSetCofiniteArcs
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.CocountableColumnSpace
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
@@ -114,6 +119,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcHewittCondensations
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PolishLineGap
 public import TopologyByExample.Spaces.PolishLineGapCompact
 public import TopologyByExample.Spaces.PosetTwoZeros
@@ -130,9 +136,11 @@ public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SmallPropertySetWitnesses
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -262,6 +270,7 @@ public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrderMoreCozero
@@ -309,6 +318,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineOrbits
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
@@ -388,6 +398,8 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces13
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- arcless-decomposable-continuum-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.SineInsertionConstruction.Space ⊕ Unit) := inferInstance
 -- bridge-tree-plank-ordinal
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.PlankOrdinal := inferInstance
 -- bridge-tree-plank-ordinal: biconnected = true
@@ -570,6 +582,8 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Wild.
 -- Condition nonempty of circle-cross-tailed-figure-eight-oscillating-wedge
 example : Nonempty TopologyByExample.Wild.WLoops :=
     inferInstance
+-- circle-plus-discrete-supercontinuum
+noncomputable example : TopologicalSpace (Circle ⊕ TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum) := inferInstance
 -- closed-half-plane
 noncomputable example : TopologicalSpace (ℝ × Set.Ico (0 : ℝ) 1) := inferInstance
 -- closed-half-plane: contractible = true
@@ -2121,6 +2135,8 @@ example : Nonempty TopologyByExample.OpcHewittCondensedComb :=
 -- Condition nontrivial of opc-hewitt-condensed-comb
 example : Nontrivial TopologyByExample.OpcHewittCondensedComb :=
     TopologyByExample.OpcHewittCondensedComb.nontrivial
+-- opc-naturals-plus-discrete-supercontinuum
+noncomputable example : TopologicalSpace (OnePoint ℕ ⊕ TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum) := inferInstance
 -- open-nat-bernstein-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatBernsteinIndiscrete := inferInstance
 -- open-nat-bernstein-indiscrete: arc-connected = false
@@ -2530,6 +2546,11 @@ example : 4 ≤ Cardinal.mk (Prop × Prop) :=
 -- Result sierpinski-square/diamond-poset: The Alexandrov topology of the diamond
 noncomputable example := @TopologyByExample.SierpinskiSquare.isUpperSet
 assert_standard_axioms TopologyByExample.SierpinskiSquare.isUpperSet
+-- sierpinski-square-plus-point
+noncomputable example : TopologicalSpace ((Prop × Prop) ⊕ Unit) := inferInstance
+-- sierpinski-square-plus-point: at-least-four-points = true
+example : 4 ≤ Cardinal.mk ((Prop × Prop) ⊕ Unit) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquarePlusPoint_size]; norm_num
 -- single-ultrafilter-square
 noncomputable example : TopologicalSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ) × TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) := inferInstance
 -- single-ultrafilter-square: extremally-disconnected = false
@@ -2698,6 +2719,11 @@ example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WThr
 -- Condition nonempty of three-sphere-oscillating-wedge
 example : Nonempty TopologyByExample.Wild.WThree :=
     inferInstance
+-- two-circles
+noncomputable example : TopologicalSpace (Circle ⊕ Circle) := inferInstance
+-- two-circles: topological-manifold = true
+example : TopologyByExample.LocalModels.Manifold false (Circle ⊕ Circle) :=
+    TopologyByExample.SmallPropertySetWitnesses.twoCircles_manifold
 -- two-rigid-dendrites
 noncomputable example : TopologicalSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite) := inferInstance
 -- two-rigid-dendrites: abelian-homeomorphism-group = true

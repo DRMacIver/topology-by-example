@@ -12,6 +12,7 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.StandardCountAppert
 public import TopologyByExample.Cardinals.StandardCountDensityZero
 public import TopologyByExample.Cardinals.StandardFortCube
@@ -80,6 +81,7 @@ public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -1356,6 +1358,13 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-cone-measure-algebra
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConeMeasureAlgebra.Space required_pos_diamond) :=
     TopologyByExample.FedorchukConeMeasureAlgebra.nontrivial
+-- four-point-asymmetric-fork-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.FourPointAsymmetricFork ⊕ Unit) := inferInstance
+-- four-point-asymmetric-fork-plus-point: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FourPointAsymmetricFork ⊕ Unit) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fourPointAsymmetricForkPlusPoint_size]; norm_num
+-- four-real-lines-plus-rationals
+noncomputable example : TopologicalSpace (((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ)) ⊕ ℚ) := inferInstance
 -- franklin-rajagopalan-initial-plus-naturals
 noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
 -- homogeneous-cellularity-aleph-one
@@ -2075,6 +2084,8 @@ example : Nonempty TopologyByExample.OmegaOneTailPosetIndiscrete :=
 -- Condition nontrivial of omega-one-tail-poset-indiscrete
 example : Nontrivial TopologyByExample.OmegaOneTailPosetIndiscrete :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.nontrivial
+-- opc-naturals-plus-discrete-power-set-reals
+noncomputable example : TopologicalSpace (OnePoint ℕ ⊕ TopologyByExample.DiscreteSourceCardinalities.PowerSetReals) := inferInstance
 -- open-long-ray-upper
 noncomputable example : TopologicalSpace (Topology.WithUpperSet TopologyByExample.OpenLongRay) := inferInstance
 -- member open-long-ray-upper of closed-ray-topologies: hypothesis no-top, countable-bounded; witness X := TopologyByExample.OpenLongRay
@@ -2181,6 +2192,29 @@ assert_standard_axioms TopologyByExample.Plane.isEmpty_homeomorph_real
 -- Result plane/homeomorphic-to-complex-plane: Homeomorphic to the complex plane
 noncomputable example := @TopologyByExample.Plane.nonempty_homeomorph_complex
 assert_standard_axioms TopologyByExample.Plane.nonempty_homeomorph_complex
+-- pointed-five-point-fence
+noncomputable example : TopologicalSpace TopologyByExample.PointedFivePointFence := inferInstance
+-- pointed-five-point-fence: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.PointedFivePointFence) :=
+    TopologyByExample.PointedFivePointFence.not_completelyNormal
+-- pointed-five-point-fence: finite = true
+example : Finite TopologyByExample.PointedFivePointFence :=
+    inferInstance
+-- pointed-five-point-fence: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.PointedFivePointFence :=
+    TopologyByExample.PointedFivePointFence.semiregular
+-- pointed-five-point-fence: t0 = true
+example : T0Space TopologyByExample.PointedFivePointFence :=
+    inferInstance
+-- pointed-five-point-fence: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.PointedFivePointFence :=
+    TopologyByExample.PointedFivePointFence.ultraconnected
+-- pointed-five-point-fence: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.PointedFivePointFence :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.pointedFivePointFence_size]; norm_num
+-- Condition nonempty of pointed-five-point-fence
+example : Nonempty TopologyByExample.PointedFivePointFence :=
+    inferInstance
 -- pointed-rational-extension
 noncomputable example : TopologicalSpace TopologyByExample.PointedRationalExtension := inferInstance
 -- pointed-rational-extension: biconnected = false

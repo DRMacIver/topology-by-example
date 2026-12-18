@@ -68,6 +68,7 @@ public import TopologyByExample.Cardinals.FiniteProfileNecessary
 public import TopologyByExample.Cardinals.FiniteProfileOrders
 public import TopologyByExample.Cardinals.FiniteProfilePresentation
 public import TopologyByExample.Cardinals.FiniteProfileTables
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.GapSums
 public import TopologyByExample.Cardinals.GapUnion
 public import TopologyByExample.Cardinals.GchConsistency
@@ -1175,6 +1176,10 @@ public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SmallFedorchuk
+public import TopologyByExample.Spaces.CountableFullyNormalWave2
+public import TopologyByExample.Spaces.FiniteT0Wave2
+public import TopologyByExample.Spaces.LocallyCompactPolishWave2
+public import TopologyByExample.Spaces.SmallPropertySetWitnesses
 public import TopologyByExample.Spaces.SolomonCovering
 public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonMaximality
@@ -1651,6 +1656,7 @@ public import TopologyByExample.Theorems.CountableClopens
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
 public import TopologyByExample.Theorems.CountableCoherentDirected
 public import TopologyByExample.Theorems.CountableCompactBasis
+public import TopologyByExample.Theorems.CountableCompactHausdorff
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableDimension
@@ -2296,6 +2302,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SharpOrbits
 public import TopologyByExample.Theorems.ShrinkingPatch
 public import TopologyByExample.Theorems.SierpinskiContinuum
+public import TopologyByExample.Theorems.SierpinskiRationals
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
@@ -2328,6 +2335,8 @@ public import TopologyByExample.Theorems.SmallCountablyCompact
 public import TopologyByExample.Theorems.SmallDiagonal
 public import TopologyByExample.Theorems.SmallDiagonalReflection
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
+public import TopologyByExample.Theorems.FiniteT0Biconnected
+public import TopologyByExample.Theorems.SmallPropertySets
 public import TopologyByExample.Theorems.SorgenfreyBoxes
 public import TopologyByExample.Theorems.SorgenfreyMixedInterior
 public import TopologyByExample.Theorems.SorgenfreyNonOrderable

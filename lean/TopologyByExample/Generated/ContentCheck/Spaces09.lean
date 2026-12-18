@@ -12,6 +12,7 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardCPlus
@@ -110,6 +111,7 @@ public import TopologyByExample.Spaces.FiniteRSW
 public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -145,7 +147,9 @@ public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SumOfFiniteIndiscreteSpaces
@@ -2324,6 +2328,11 @@ example : Nonempty TopologyByExample.OpenRigidDendrite :=
 -- Condition nontrivial of open-rigid-dendrite
 example : Nontrivial TopologyByExample.OpenRigidDendrite :=
     TopologyByExample.OpenRigidDendrite.nontrivial
+-- pointed-five-point-fence-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.PointedFivePointFence ⊕ Unit) := inferInstance
+-- pointed-five-point-fence-plus-point: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.PointedFivePointFence ⊕ Unit) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.pointedFivePointFencePlusPoint_size]; norm_num
 -- rationals-closed-extension
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension ℚ) := inferInstance
 -- ray-extension-bernstein-cone
@@ -2485,6 +2494,8 @@ example : Nonempty TopologyByExample.RightOrderIntegers :=
 -- Condition nontrivial of right-order-integers
 example : Nontrivial TopologyByExample.RightOrderIntegers :=
     inferInstance
+-- rigid-tree-layer-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.RigidTreeLayer.X ⊕ Unit) := inferInstance
 -- rp2-cylinder
 noncomputable example : TopologicalSpace (TopologyByExample.RealProjectivePlane × unitInterval) := inferInstance
 -- rp2-cylinder: homogeneous = false
@@ -2682,5 +2693,7 @@ example : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete
 -- Condition nontrivial of two-point-indiscrete
 example : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
     ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+-- warsaw-circle-times-real-line
+noncomputable example : TopologicalSpace (TopologyByExample.WarsawCircle × ℝ) := inferInstance
 
 end TopologyByExample.Generated.ContentCheck.Spaces09

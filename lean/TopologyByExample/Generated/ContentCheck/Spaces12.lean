@@ -14,6 +14,7 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.StandardLongLex
 public import TopologyByExample.Cardinals.StandardMoreOrdinals
 public import TopologyByExample.Cardinals.StandardOrdinalFan
@@ -40,6 +41,8 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -54,6 +57,7 @@ public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
 public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.ChenCore
 public import TopologyByExample.Spaces.ChenDcpo
 public import TopologyByExample.Spaces.ChenScott
@@ -63,6 +67,7 @@ public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CodedCylinderSpace
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
@@ -75,14 +80,17 @@ public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportFilters
 public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -99,14 +107,20 @@ public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongLexicographicOrder
 public import TopologyByExample.Spaces.LongLexicographicProduct
+public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
+public import TopologyByExample.Spaces.RayExtensionBernsteinCone
+public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
@@ -125,6 +139,7 @@ public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.StoneCechRemainder
+public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UnitInterval
@@ -251,6 +266,7 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -376,6 +392,10 @@ example : Nonempty (TopologyByExample.AlexandroffDuplicate (WithTopology ℝ ⊤
 -- Condition nontrivial of alexandroff-duplicate-indiscrete-reals
 example : Nontrivial (TopologyByExample.AlexandroffDuplicate (WithTopology ℝ ⊤)) :=
     TopologyByExample.AlexandroffDuplicate.nontrivial
+-- baire-space-plus-cdh-non-polish-metric
+noncomputable example : TopologicalSpace ((ℕ → ℕ) ⊕ TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric) := inferInstance
+-- baire-space-plus-four-real-lines
+noncomputable example : TopologicalSpace ((ℕ → ℕ) ⊕ ((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ))) := inferInstance
 -- bernstein-niemytzki-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space := inferInstance
 -- bernstein-niemytzki-corkscrew: connected = true
@@ -615,6 +635,10 @@ example : Nonempty TopologyByExample.BridgeProfiles.Plank :=
 -- Condition nontrivial of bridge-tree-plank
 example : Nontrivial TopologyByExample.BridgeProfiles.Plank :=
     inferInstance
+-- cantor-set-plus-discrete-power-set-reals
+noncomputable example : TopologicalSpace ((ℕ → Bool) ⊕ TopologyByExample.DiscreteSourceCardinalities.PowerSetReals) := inferInstance
+-- cantor-set-times-naturals-plus-four-real-lines
+noncomputable example : TopologicalSpace (((ℕ → Bool) × ℕ) ⊕ ((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ))) := inferInstance
 -- cantor-two-origins
 noncomputable example : TopologicalSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
 -- cantor-two-origins: c-space = false
@@ -1488,6 +1512,29 @@ example : Nonempty TopologyByExample.FiniteSupportExtension.CrowdedFilter :=
 -- Condition nontrivial of finite-support-extension-crowded-ultrafilter
 example : Nontrivial TopologyByExample.FiniteSupportExtension.CrowdedFilter :=
     ⟨⟨TopologyByExample.FiniteSupportExtension.vertex ∅, TopologyByExample.FiniteSupportExtension.vertex {(TopologyByExample.UltrafilterTopology.equivNat _).symm 0}, by simp⟩⟩
+-- four-point-y-poset
+noncomputable example : TopologicalSpace TopologyByExample.FourPointYPoset := inferInstance
+-- four-point-y-poset: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.FourPointYPoset) :=
+    TopologyByExample.FourPointYPoset.not_biconnected
+-- four-point-y-poset: finite = true
+example : Finite TopologyByExample.FourPointYPoset :=
+    inferInstance
+-- four-point-y-poset: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.FourPointYPoset :=
+    TopologyByExample.FourPointYPoset.hyperconnected
+-- four-point-y-poset: t0 = true
+example : T0Space TopologyByExample.FourPointYPoset :=
+    inferInstance
+-- four-point-y-poset: ultraconnected = false
+example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.FourPointYPoset) :=
+    TopologyByExample.FourPointYPoset.not_ultraconnected
+-- four-point-y-poset: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FourPointYPoset :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fourPointYPoset_size]
+-- Condition nonempty of four-point-y-poset
+example : Nonempty TopologyByExample.FourPointYPoset :=
+    inferInstance
 -- franklin-rajagopalan-space
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan := inferInstance
 -- franklin-rajagopalan-space: cardinality-at-most-c = true
@@ -1994,6 +2041,8 @@ example : Nonempty TopologyByExample.LongLexicographicProduct :=
 -- Condition nontrivial of long-lexicographic-product
 example : Nontrivial TopologyByExample.LongLexicographicProduct :=
     inferInstance
+-- metric-fan-plus-discrete-power-set-reals
+noncomputable example : TopologicalSpace (TopologyByExample.DiscreteSourceCardinalities.PowerSetReals ⊕ TopologyByExample.MetricFan) := inferInstance
 -- miller-diamond-sum-attachment
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.S2MillerRefinements.MillerDiamondSum required_pos_diamond) := inferInstance
 -- miller-diamond-sum-attachment: biconnected = true
@@ -2233,6 +2282,16 @@ example : Nonempty TopologyByExample.OmegaOneTailRationalsIndiscrete :=
 -- Condition nontrivial of omega-one-tail-rationals-indiscrete
 example : Nontrivial TopologyByExample.OmegaOneTailRationalsIndiscrete :=
     TopologyByExample.OmegaOneTailRationalsIndiscrete.nontrivial
+-- particular-point-finite-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension Bool ⊕ Unit) := inferInstance
+-- particular-point-finite-plus-point: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.ClosedExtension Bool ⊕ Unit) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinitePlusPoint_size]
+-- pointed-five-point-fence-times-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.PointedFivePointFence × WithTopology Bool ⊤) := inferInstance
+-- pointed-five-point-fence-times-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.PointedFivePointFence × WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.pointedFivePointFenceTimesIndiscretePair_size]; norm_num
 -- power-nat-scott
 noncomputable example : TopologicalSpace TopologyByExample.PowerNatScottSpace := inferInstance
 -- power-nat-scott: b-space = true

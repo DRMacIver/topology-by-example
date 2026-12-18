@@ -12,6 +12,7 @@ import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Cardinals.Bases
 import TopologyByExample.Cardinals.StandardStoneHyper
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -68,6 +69,7 @@ import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
+import TopologyByExample.Theorems.EuclideanCharts
 import TopologyByExample.Theorems.ExcludedPointTopologies
 import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
@@ -114,6 +116,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.Refinements
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -535,14 +538,18 @@ private theorem factOUEST6CZUD25 : TopologyByExample.HasCofiniteTopology Bool :=
   propLogicVXPYTCAQVOBL _ _ _ Shared01.fact7MBE5QM3AHDX Shared01.fact5IWEQYX7BZJ7 (fun _ _ ↦ «conditional_rule.discrete-finite-implies-has-cofinite-topology» (X := (Bool)))
 private theorem factIVLTXHFEXM4G : T1Space Bool :=
   propLogic2ONNXVYZFURY _ _ factOUEST6CZUD25 (fun _ ↦ «conditional_rule.has-cofinite-topology-implies-t1» (X := (Bool)))
+private theorem fact3PQOT4OR7JYW : TopologyByExample.LocalModels.Fixed false Bool :=
+  propLogic2ONNXVYZFURY _ _ Shared01.fact7MBE5QM3AHDX (fun _ ↦ «conditional_rule.discrete-implies-locally-n-euclidean» (X := (Bool)))
+private theorem factEOVDW4N3ACJZ : TopologyByExample.UltraparacompactSpace Bool :=
+  propLogic2ONNXVYZFURY _ _ Shared01.fact7MBE5QM3AHDX (fun _ ↦ «conditional_rule.discrete-implies-ultraparacompact» (X := (Bool)))
+private theorem factO3KBIPE6VF4B : TopologyByExample.KCSpace Bool :=
+  propLogicNA4FZDH3CX7X _ _ _ fact3PQOT4OR7JYW factEOVDW4N3ACJZ (fun h1 _ ↦ «conditional_rule.locally-n-euclidean-ultraparacompact-implies-kc-space» (X := (Bool)) (h1 := h1))
+private theorem factAKIVYKL2WKRC : TopologyByExample.UniqueSequentialLimitsSpace Bool :=
+  propLogic2ONNXVYZFURY _ _ factO3KBIPE6VF4B (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (Bool)))
 private theorem factGV3FNNNYAAQM : TopologicalSpace.MetrizableSpace Bool :=
   propLogic2ONNXVYZFURY _ _ Shared01.fact7MBE5QM3AHDX (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Bool)))
 private theorem factLKYBW25C66W2 : T2Space Bool :=
   propLogic2ONNXVYZFURY _ _ factGV3FNNNYAAQM (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Bool)))
-private theorem factO3KBIPE6VF4B : TopologyByExample.KCSpace Bool :=
-  propLogicOVQ5B3QYRHE2 _ _ factLKYBW25C66W2 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Bool)))
-private theorem factAKIVYKL2WKRC : TopologyByExample.UniqueSequentialLimitsSpace Bool :=
-  propLogic2ONNXVYZFURY _ _ factO3KBIPE6VF4B (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (Bool)))
 private theorem factUBZGWSIFJYQS : TopologyByExample.KCSquare Bool :=
   propLogicOVQ5B3QYRHE2 _ _ factLKYBW25C66W2 (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (Bool)))
 private theorem factDUGMDW3KW3FB : TopologyByExample.AnticompactSpace Bool :=

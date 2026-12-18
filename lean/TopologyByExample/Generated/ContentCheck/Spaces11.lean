@@ -56,6 +56,7 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CocountableAttachment
@@ -101,6 +102,7 @@ public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
 public import TopologyByExample.Spaces.LineWithDoubledRationals
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
+public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
@@ -120,10 +122,13 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.OscillatoryHomeoFixed
+public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidContinuumCube
@@ -131,8 +136,10 @@ public import TopologyByExample.Spaces.RigidTreeWithApex
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.SmallFedorchuk
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.ThomasPlank
@@ -343,6 +350,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
@@ -890,6 +898,8 @@ example : Nonempty TopologyByExample.Balogh.Bernstein :=
 -- Condition nontrivial of balogh-bernstein-space
 example : Nontrivial TopologyByExample.Balogh.Bernstein :=
     inferInstance
+-- cantor-set-plus-discrete-supercontinuum
+noncomputable example : TopologicalSpace ((ℕ → Bool) ⊕ TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum) := inferInstance
 -- circle-cross-sphere-paired-cylinders
 noncomputable example : TopologicalSpace TopologyByExample.Wild.PTube := inferInstance
 -- circle-cross-sphere-paired-cylinders: abelian-fundamental-group = true
@@ -2001,6 +2011,8 @@ example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fortissimo 
 -- fortissimo-uncountable: countable-pi-character = false
 example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.Fortissimo ℝ)) :=
     mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.fortissimo_real_piCharacter.ge))
+-- four-real-lines-plus-metric-fan
+noncomputable example : TopologicalSpace (((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ)) ⊕ TopologyByExample.MetricFan) := inferInstance
 -- golomb-space
 noncomputable example : TopologicalSpace TopologyByExample.GolombSpace := inferInstance
 -- golomb-space: biconnected = false
@@ -2798,6 +2810,8 @@ example : Nonempty TopologyByExample.OscillatoryGraph.Space :=
 -- Condition nontrivial of oscillatory-punctiform-graph
 example : Nontrivial TopologyByExample.OscillatoryGraph.Space :=
     inferInstance
+-- pseudo-arc-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.PseudoArcConstruction.Space ⊕ Unit) := inferInstance
 -- punctured-fedorchuk
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) := inferInstance
 -- punctured-fedorchuk: cardinality-c = false
@@ -4026,6 +4040,8 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × Circle)) :=
 -- Result torus/compact-group: A compact commutative group
 noncomputable example := @TopologyByExample.Torus.compactSpace_isTopologicalGroup_comm
 assert_standard_axioms TopologyByExample.Torus.compactSpace_isTopologicalGroup_comm
+-- torus-plus-discrete-power-set-reals
+noncomputable example : TopologicalSpace ((Circle × Circle) ⊕ TopologyByExample.DiscreteSourceCardinalities.PowerSetReals) := inferInstance
 -- two-indiscrete-pairs
 noncomputable example : TopologicalSpace (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) := inferInstance
 -- two-indiscrete-pairs: countable = true

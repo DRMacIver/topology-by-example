@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.CWThetaProductsStick
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
@@ -129,6 +130,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SpineOfTwoEndedQuadrants
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryStaircase
+public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TsabanDSpace
@@ -592,6 +594,8 @@ example : Nonempty TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
 -- Condition nontrivial of beta-half-line-high-weight-remainder
 example : Nontrivial TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
     TopologyByExample.BetaHalfLineHighWeightRemainder.nontrivial
+-- cantor-set-times-naturals
+noncomputable example : TopologicalSpace ((ℕ → Bool) × ℕ) := inferInstance
 -- carvalho-rodrigues-dowker-p-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace := inferInstance
 -- carvalho-rodrigues-dowker-p-space: cardinality-at-most-2-to-c = true
@@ -679,6 +683,8 @@ example : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExamp
 -- circle-cross-three-sphere: torsion-free-homology = true
 example : TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.ThreeSphere) :=
     TopologyByExample.circleCrossThreeSphere_torsionFreeHomology
+-- circle-plus-discrete-power-set-reals
+noncomputable example : TopologicalSpace (Circle ⊕ TopologyByExample.DiscreteSourceCardinalities.PowerSetReals) := inferInstance
 -- circle-three-sphere-cylinder
 noncomputable example : TopologicalSpace ((Circle × TopologyByExample.ThreeSphere) × unitInterval) := inferInstance
 -- circle-three-sphere-cylinder: homogeneous = false
@@ -2006,6 +2012,8 @@ noncomputable example : TopologicalSpace (OnePoint ℕ) := inferInstance
 -- Condition nonempty of opc-discrete-naturals
 example : Nonempty (OnePoint ℕ) :=
     inferInstance
+-- opc-naturals-plus-discrete-reals
+noncomputable example : TopologicalSpace (OnePoint ℕ ⊕ WithDiscreteTopology ℝ) := inferInstance
 -- peng-wu-group
 noncomputable example : TopologicalSpace TopologyByExample.PengWu.Space := inferInstance
 -- peng-wu-group: admits-topological-group-structure = true

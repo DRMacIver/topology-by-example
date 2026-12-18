@@ -14,6 +14,7 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.StandardCountArens
 public import TopologyByExample.Cardinals.StandardDominatingReal
@@ -58,6 +59,7 @@ public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
@@ -81,6 +83,7 @@ public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
@@ -127,6 +130,7 @@ public import TopologyByExample.Spaces.RigidTreeExamples
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SharpLayeredSpace
 public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SmallPropertySetWitnesses
 public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.SuslinCantorCone
@@ -205,6 +209,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EmbeddedDoubleLimits
+public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
@@ -414,6 +419,8 @@ example : ¬(FirstCountableTopology TopologyByExample.ArensSpace) :=
 -- Condition nonempty of arens-space
 example : Nonempty TopologyByExample.ArensSpace :=
     inferInstance
+-- cantor-set-plus-discrete-ordinal-limit-successors
+noncomputable example : TopologicalSpace ((ℕ → Bool) ⊕ TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace) := inferInstance
 -- cofinite-left-ray-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteLeftRayOmegaOne := inferInstance
 -- cofinite-left-ray-omega-one: basically-disconnected = false
@@ -845,6 +852,42 @@ example : Nonempty (TopologyByExample.FiniteSupportExtension ℝ) :=
 -- Condition nontrivial of finite-support-extension-real-line
 example : Nontrivial (TopologyByExample.FiniteSupportExtension ℝ) :=
     inferInstance
+-- five-point-diamond-with-leaf
+noncomputable example : TopologicalSpace TopologyByExample.FivePointDiamondWithLeaf := inferInstance
+-- five-point-diamond-with-leaf: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.FivePointDiamondWithLeaf) :=
+    TopologyByExample.FivePointDiamondWithLeaf.not_completelyNormal
+-- five-point-diamond-with-leaf: finite = true
+example : Finite TopologyByExample.FivePointDiamondWithLeaf :=
+    inferInstance
+-- five-point-diamond-with-leaf: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.FivePointDiamondWithLeaf) :=
+    TopologyByExample.FivePointDiamondWithLeaf.not_hyperconnected
+-- five-point-diamond-with-leaf: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.FivePointDiamondWithLeaf) :=
+    TopologyByExample.FivePointDiamondWithLeaf.not_semiregular
+-- five-point-diamond-with-leaf: t0 = true
+example : T0Space TopologyByExample.FivePointDiamondWithLeaf :=
+    inferInstance
+-- five-point-diamond-with-leaf: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.FivePointDiamondWithLeaf :=
+    TopologyByExample.FivePointDiamondWithLeaf.ultraconnected
+-- five-point-diamond-with-leaf: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FivePointDiamondWithLeaf :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointDiamondWithLeaf_size]; norm_num
+-- Condition nonempty of five-point-diamond-with-leaf
+example : Nonempty TopologyByExample.FivePointDiamondWithLeaf :=
+    inferInstance
+-- five-point-diamond-with-leaf-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.FivePointDiamondWithLeaf ⊕ Unit) := inferInstance
+-- five-point-diamond-with-leaf-plus-point: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FivePointDiamondWithLeaf ⊕ Unit) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointDiamondWithLeafPlusPoint_size]; norm_num
+-- four-point-y-poset-times-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.FourPointYPoset × WithTopology Bool ⊤) := inferInstance
+-- four-point-y-poset-times-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FourPointYPoset × WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fourPointYPosetTimesIndiscretePair_size]; norm_num
 -- gruenhage-nyikos-zd
 noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.GruenhageNyikosZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) := inferInstance
 -- gruenhage-nyikos-zd: cardinality-at-most-c = true
@@ -2185,6 +2228,9 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure (ℝ ⊕ ℝ) :=
 -- punctured-open-interval: countable-dense-homogeneous = true
 example : TopologyByExample.CountableDenseHomogeneousSpace (ℝ ⊕ ℝ) :=
     TopologyByExample.PolishSpaces.puncturedOpenInterval_countableDenseHomogeneous
+-- punctured-open-interval: topological-manifold = true
+example : TopologyByExample.LocalModels.Manifold false (ℝ ⊕ ℝ) :=
+    TopologyByExample.SmallPropertySetWitnesses.puncturedOpenInterval_manifold
 -- Result punctured-open-interval/ambient-operations: Interior and closure in the real line
 noncomputable example := @TopologyByExample.BookIntervals.punctured_operation_table
 assert_standard_axioms TopologyByExample.BookIntervals.punctured_operation_table
@@ -2279,6 +2325,8 @@ example : T1Space TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space 
 -- Condition nonempty of rational-affine-plane-co-line-space
 example : Nonempty TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
     ⟨⟨(0,0)⟩⟩
+-- rationals-plus-sequential-fan
+noncomputable example : TopologicalSpace (ℚ ⊕ TopologyByExample.SequentialFan) := inferInstance
 -- rigid-tree-naturals-continuum-power
 noncomputable example : TopologicalSpace TopologyByExample.RigidTreeAttachment.Power := inferInstance
 -- rigid-tree-naturals-continuum-power: cardinality-at-most-c = false

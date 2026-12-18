@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.StandardExtraFort
 public import TopologyByExample.Cardinals.StandardKhalimsky
 public import TopologyByExample.Cardinals.StandardLong
@@ -32,6 +33,8 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
@@ -45,19 +48,23 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CombCylinderFixedPoint
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.CountableFullyNormalWave2
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRSWSum
 public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
@@ -71,6 +78,7 @@ public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KnasterNyikosBouquet
 public import TopologyByExample.Spaces.LargeRigidTree
+public import TopologyByExample.Spaces.LocallyCompactPolishWave2
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongSpaceCardinalities
@@ -87,19 +95,27 @@ public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatHewittStar
 public import TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace
+public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
+public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
+public import TopologyByExample.Spaces.RayExtensionBernsteinCone
+public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Spaces.RudinTree
+public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.SmallPropertySetWitnesses
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.StoneCechNaturalsCofiniteArcs
+public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.UltrafilterCofinite
@@ -385,6 +401,29 @@ example : Nonempty TopologyByExample.SineInsertionConstruction.Space :=
 -- Condition nontrivial of arcless-hereditarily-decomposable-continuum
 example : Nontrivial TopologyByExample.SineInsertionConstruction.Space :=
     inferInstance
+-- arens-rationals
+noncomputable example : TopologicalSpace TopologyByExample.ArensRationals := inferInstance
+-- arens-rationals: countable = true
+example : Countable TopologyByExample.ArensRationals :=
+    inferInstance
+-- arens-rationals: frechet-urysohn = false
+example : ¬(FrechetUrysohnSpace TopologyByExample.ArensRationals) :=
+    TopologyByExample.ArensRationals.not_frechetUrysohnSpace
+-- arens-rationals: regular = true
+example : RegularSpace TopologyByExample.ArensRationals :=
+    inferInstance
+-- arens-rationals: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.ArensRationals)) :=
+    TopologyByExample.ArensRationals.not_secondCategory
+-- arens-rationals: sequential = true
+example : SequentialSpace TopologyByExample.ArensRationals :=
+    TopologyByExample.ArensRationals.sequentialSpace
+-- arens-rationals: t1 = true
+example : T1Space TopologyByExample.ArensRationals :=
+    inferInstance
+-- Condition nonempty of arens-rationals
+example : Nonempty TopologyByExample.ArensRationals :=
+    inferInstance
 -- bing-example-g
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Space := inferInstance
 -- bing-example-g: below-measurable = true
@@ -606,6 +645,8 @@ assert_standard_axioms TopologyByExample.Butterfly.isPathConnected_insert_wings
 -- Condition nonempty of butterfly-space
 example : Nonempty TopologyByExample.Butterfly :=
     inferInstance
+-- cantor-set-times-rationals
+noncomputable example : TopologicalSpace ((ℕ → Bool) × ℚ) := inferInstance
 -- ch-compact-s-space
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch) := inferInstance
 -- ch-compact-s-space: cardinality-c = true
@@ -886,6 +927,11 @@ example : Nonempty TopologyByExample.FiniteSupportExtension.CocountableReals :=
 -- Condition nontrivial of finite-support-extension-cocountable-reals
 example : Nontrivial TopologyByExample.FiniteSupportExtension.CocountableReals :=
     inferInstance
+-- five-point-rooted-tree-times-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.FivePointRootedTree × WithTopology Bool ⊤) := inferInstance
+-- five-point-rooted-tree-times-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FivePointRootedTree × WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointRootedTreeTimesIndiscretePair_size]; norm_num
 -- fort-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.FortTwoToC.Space := inferInstance
 -- fort-two-to-c: almost-discrete = true
@@ -915,6 +961,11 @@ example : Nonempty TopologyByExample.FortTwoToC.Space :=
 -- Condition nontrivial of fort-two-to-c
 example : Nontrivial TopologyByExample.FortTwoToC.Space :=
     TopologyByExample.FortTwoToC.nontrivial
+-- four-point-asymmetric-fork-plus-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.FourPointAsymmetricFork ⊕ WithTopology Bool ⊤) := inferInstance
+-- four-point-asymmetric-fork-plus-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FourPointAsymmetricFork ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fourPointAsymmetricForkPlusIndiscretePair_size]; norm_num
 -- free-ultrafilter-topology
 noncomputable example : TopologicalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := inferInstance
 -- free-ultrafilter-topology: anticompact = true
@@ -1788,6 +1839,34 @@ example : Nonempty TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOp
 -- Condition nontrivial of open-orbits-infinitely-many-non-compact-open-space
 example : Nontrivial TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point :=
     inferInstance
+-- pseudocircle-times-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.Pseudocircle × WithTopology Bool ⊤) := inferInstance
+-- pseudocircle-times-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.Pseudocircle × WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.pseudocircleTimesIndiscretePair_size]; norm_num
+-- punctured-arcless-decomposable-continuum
+noncomputable example : TopologicalSpace TopologyByExample.PuncturedArclessDecomposable := inferInstance
+-- punctured-arcless-decomposable-continuum: compact = false
+example : ¬(CompactSpace TopologyByExample.PuncturedArclessDecomposable) :=
+    TopologyByExample.PuncturedArclessDecomposable.not_compactSpace
+-- punctured-arcless-decomposable-continuum: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PuncturedArclessDecomposable :=
+    TopologyByExample.PuncturedArclessDecomposable.isCompletelyMetrizableSpace
+-- punctured-arcless-decomposable-continuum: connected = true
+example : PreconnectedSpace TopologyByExample.PuncturedArclessDecomposable :=
+    TopologyByExample.PuncturedArclessDecomposable.preconnectedSpace
+-- punctured-arcless-decomposable-continuum: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.PuncturedArclessDecomposable :=
+    TopologyByExample.PuncturedArclessDecomposable.hasCountableDispersionSet
+-- punctured-arcless-decomposable-continuum: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.PuncturedArclessDecomposable :=
+    inferInstance
+-- punctured-arcless-decomposable-continuum: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PuncturedArclessDecomposable :=
+    TopologyByExample.PuncturedArclessDecomposable.totallyPathDisconnectedSpace
+-- Condition nonempty of punctured-arcless-decomposable-continuum
+example : Nonempty TopologyByExample.PuncturedArclessDecomposable :=
+    inferInstance
 -- rational-sequence-topology
 noncomputable example : TopologicalSpace TopologyByExample.RationalSequence := inferInstance
 -- rational-sequence-topology: cardinality-c = true
@@ -1885,6 +1964,11 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidCompactC
 -- Condition nonempty of rigid-compact-comb-attachment
 example : Nonempty TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
     by nonempty_of_literal (TopologyByExample.Spaces.RigidCompactCombAttachment.not_locallyConnectedSpace)
+-- rigid-tree-layer-square
+noncomputable example : TopologicalSpace (TopologyByExample.RigidTreeLayer.X × TopologyByExample.RigidTreeLayer.X) := inferInstance
+-- rigid-tree-layer-square: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected (TopologyByExample.RigidTreeLayer.X × TopologyByExample.RigidTreeLayer.X)) :=
+    TopologyByExample.rigidTreeLayer_prod_self_not_extremallyDisconnected
 -- rsw-section-sum
 noncomputable example : TopologicalSpace TopologyByExample.FiniteRSW.SumSpace := inferInstance
 -- rsw-section-sum: completely-metrizable = true
@@ -1916,6 +2000,11 @@ example : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.RudinTree
 -- rudin-cyclic-monotonically-normal-space: t1 = true
 example : T1Space TopologyByExample.RudinTree :=
     TopologyByExample.RudinTree.instT1Space
+-- sierpinski-square-times-indiscrete-pair
+noncomputable example : TopologicalSpace ((Prop × Prop) × WithTopology Bool ⊤) := inferInstance
+-- sierpinski-square-times-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk ((Prop × Prop) × WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquareTimesIndiscretePair_size]; norm_num
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
 -- sphere: admits-topological-group-structure = false
@@ -2223,6 +2312,11 @@ assert_standard_axioms TopologyByExample.TwoLimitLattice.tendsto_diag
 -- Condition nonempty of two-limit-lattice
 example : Nonempty TopologyByExample.TwoLimitLattice :=
     inferInstance
+-- two-planes
+noncomputable example : TopologicalSpace ((ℝ × ℝ) ⊕ (ℝ × ℝ)) := inferInstance
+-- two-planes: topological-manifold = true
+example : TopologyByExample.LocalModels.Manifold false ((ℝ × ℝ) ⊕ (ℝ × ℝ)) :=
+    TopologyByExample.SmallPropertySetWitnesses.twoPlanes_manifold
 -- ultrafilter-cofinite
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCofinite := inferInstance
 -- ultrafilter-cofinite: baire = true

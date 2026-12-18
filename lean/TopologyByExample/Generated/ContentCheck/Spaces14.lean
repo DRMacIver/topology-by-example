@@ -13,6 +13,7 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.StandardCountBranch
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardMixedProducts
@@ -72,6 +73,7 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
 public import TopologyByExample.Spaces.CorkscrewFunctions
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
+public import TopologyByExample.Spaces.CountableFullyNormalWave2
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
@@ -80,6 +82,7 @@ public import TopologyByExample.Spaces.DyadicSolenoidArcs
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.HewittBiconnected
 public import TopologyByExample.Spaces.HewittCompactSets
@@ -89,6 +92,7 @@ public import TopologyByExample.Spaces.HewittNeighbourhoods
 public import TopologyByExample.Spaces.HewittOpenSets
 public import TopologyByExample.Spaces.HilbertSpaceCountableComplement
 public import TopologyByExample.Spaces.IndecomposableExamples
+public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.LeftRay
@@ -107,9 +111,12 @@ public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrdinalSupportHomeo
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
+public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealProjectivePlane
+public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
@@ -678,6 +685,8 @@ example : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed :=
 -- Condition nontrivial of bridge-tree-ordinal
 example : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed :=
     inferInstance
+-- cdh-non-polish-metric-plus-four-real-lines
+noncomputable example : TopologicalSpace (TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric ⊕ ((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ))) := inferInstance
 -- circle-half-plane-cluster-sequence
 noncomputable example : TopologicalSpace TopologyByExample.CircleHalfPlaneCluster.Space := inferInstance
 -- circle-half-plane-cluster-sequence: embedded-arc-connected = true
@@ -1189,6 +1198,11 @@ example : Nonempty TopologyByExample.FiniteSupportOrdinalPower.Space :=
 -- Condition nontrivial of finite-support-ordinal-power
 example : Nontrivial TopologyByExample.FiniteSupportOrdinalPower.Space :=
     inferInstance
+-- four-point-asymmetric-fork-times-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.FourPointAsymmetricFork × WithTopology Bool ⊤) := inferInstance
+-- four-point-asymmetric-fork-times-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FourPointAsymmetricFork × WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fourPointAsymmetricForkTimesIndiscretePair_size]; norm_num
 -- fourteen-set-original
 noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace := inferInstance
 -- fourteen-set-original: baire = false
@@ -2592,6 +2606,29 @@ example : Nonempty (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlici
     inferInstance
 -- Condition nontrivial of van-douwen-space
 example : Nontrivial (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) :=
+    inferInstance
+-- wedge-of-rationals
+noncomputable example : TopologicalSpace TopologyByExample.WedgeOfRationals := inferInstance
+-- wedge-of-rationals: countable = true
+example : Countable TopologyByExample.WedgeOfRationals :=
+    inferInstance
+-- wedge-of-rationals: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.WedgeOfRationals) :=
+    TopologyByExample.WedgeOfRationals.not_firstCountableTopology
+-- wedge-of-rationals: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.WedgeOfRationals :=
+    TopologyByExample.WedgeOfRationals.frechetUrysohnSpace
+-- wedge-of-rationals: regular = true
+example : RegularSpace TopologyByExample.WedgeOfRationals :=
+    inferInstance
+-- wedge-of-rationals: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.WedgeOfRationals)) :=
+    TopologyByExample.WedgeOfRationals.not_secondCategory
+-- wedge-of-rationals: t1 = true
+example : T1Space TopologyByExample.WedgeOfRationals :=
+    inferInstance
+-- Condition nonempty of wedge-of-rationals
+example : Nonempty TopologyByExample.WedgeOfRationals :=
     inferInstance
 
 end TopologyByExample.Generated.ContentCheck.Spaces14

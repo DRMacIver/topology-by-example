@@ -222,6 +222,7 @@ public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
+public import TopologyByExample.Theorems.FiniteT0Biconnected
 public import TopologyByExample.Theorems.FirstCountableGroup
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullParacompact
@@ -374,6 +375,7 @@ public import TopologyByExample.Theorems.SizeThreeGapResolutions
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SmallPropertySets
 public import TopologyByExample.Theorems.SmallTranslations
 public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -1260,6 +1262,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FrechetU
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     TopologyByExample.ConnectedQuasicomponents X :=
     TopologyByExample.ConnectedQuasicomponents.of_compact
+-- compact-t2-not-scattered-implies-not-card-lt-c: Non-scattered compact Hausdorff spaces have cardinality at least continuum
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : ¬(TopologyByExample.ScatteredSpace X)) :
+    ¬(Cardinal.mk X < Cardinal.continuum) :=
+    TopologyByExample.SmallPropertySets.not_card_lt_continuum_of_compact_t2_not_scattered h3
 -- compact-t2-radial-ccc-implies-cardinality-at-most-c: Compact Hausdorff radial ccc spaces have cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.RadialSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Cardinal.mk X ≤ Cardinal.continuum :=
@@ -1440,6 +1446,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [BaireSpace X] [T1Space 
 example (X : Type u) [TopologicalSpace X] [Countable X] [BaireSpace X] [T1Space X] [TopologyByExample.FiniteHomeomorphismGroup X] :
     Finite X :=
     TopologyByExample.HomeoGroups.countable_baire_t1_finiteHomeo_finite
+-- countable-cech-complete-implies-completely-metrizable: Countable Čech-complete spaces are completely metrizable
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.CechCompleteSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    TopologyByExample.SmallPropertySets.completelyMetrizable_of_countable_cechComplete
 -- countable-chain-condition-discrete-implies-countable: Discrete spaces satisfying the countable chain condition are countable
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [DiscreteTopology X] :
     Countable X :=
@@ -1458,6 +1468,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [CompletelyRegularSpace 
 -- countable-dense-intervals-path-connected: A conditionally complete linearly ordered space whose closed intervals have countable order-dense subsets is path connected
 noncomputable example := @TopologyByExample.pathPreconnectedSpace_of_countable_dense
 assert_standard_axioms TopologyByExample.pathPreconnectedSpace_of_countable_dense
+-- countable-discrete-implies-topological-manifold: Countable discrete spaces are topological manifolds
+example (X : Type u) [TopologicalSpace X] [Countable X] [DiscreteTopology X] :
+    TopologyByExample.LocalModels.Manifold false X :=
+    TopologyByExample.LocalModels.manifold_of_countable_discrete
 -- countable-endomorphisms-k-omega-3-space-implies-hereditarily-collectionwise-normal: A space that has countably many continuous self-maps and is a $k_{\omega,3}$-space is hereditarily collectionwise normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
     TopologyByExample.HereditarilyCollectionwiseNormalSpace X :=
@@ -1888,6 +1902,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSp
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
     Finite X :=
     finite_of_compact_of_discrete
+-- discrete-ge-three-implies-not-abelian-homeomorphism-group: Discrete spaces of at least three points do not have abelian homeomorphism group
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : 3 ≤ Cardinal.mk X) :
+    ¬(TopologyByExample.AbelianHomeomorphismGroup X) :=
+    TopologyByExample.SmallPropertySets.not_abelianHomeomorphismGroup_of_discrete_ge_three h2
 -- discrete-implies-compact-open-homeo-group: Discrete spaces have a compact-open topological homeomorphism group
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.CompactOpenHomeoGroup X :=
@@ -1920,10 +1938,18 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.StronglyTwoHomogeneousSpace X :=
     TopologyByExample.HomeoGroups.discrete_stronglyTwoHomogeneous
+-- discrete-implies-ultraparacompact: Discrete spaces are ultraparacompact
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.UltraparacompactSpace X :=
+    TopologyByExample.SmallPropertySets.ultraparacompactSpace_of_discreteTopology
 -- discrete-indiscrete-implies-subsingleton: Spaces that are both discrete and indiscrete have at most one point
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopology X] :
     Subsingleton X :=
     subsingleton_iff_discrete_and_indiscrete.2 ⟨inferInstance, inferInstance⟩
+-- discrete-lt-three-implies-abelian-homeomorphism-group: Discrete spaces of at most two points have abelian homeomorphism group
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.AbelianHomeomorphismGroup X :=
+    TopologyByExample.SmallPropertySets.abelianHomeomorphismGroup_of_discrete_lt_three h2
 -- discrete-naturals-power-baire: Every power of the discrete naturals is Baire
 noncomputable example := @TopologyByExample.DiscreteNaturalsPower.baireSpace
 assert_standard_axioms TopologyByExample.DiscreteNaturalsPower.baireSpace
@@ -2108,6 +2134,14 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.WellFilteredSpace X :=
     TopologyByExample.finite_wellFilteredSpace
+-- finite-t0-biconnected-not-ed-implies-has-dispersion-point: Non-extremally-disconnected finite T₀ biconnected spaces have a dispersion point
+example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] [TopologyByExample.BiconnectedSpace X] (h4 : ¬(ExtremallyDisconnected X)) :
+    TopologyByExample.HasDispersionPoint X :=
+    TopologyByExample.FiniteT0.hasDispersionPoint_of_finite_t0_biconnected_not_ed h4
+-- finite-t0-biconnected-not-ed-implies-semiregular: Non-extremally-disconnected finite T₀ biconnected spaces are semiregular
+example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] [TopologyByExample.BiconnectedSpace X] (h4 : ¬(ExtremallyDisconnected X)) :
+    TopologyByExample.SemiregularSpace X :=
+    TopologyByExample.FiniteT0.semiregularSpace_of_finite_t0_biconnected_not_ed h4
 -- finite-t1-implies-linearly-orderable: Every finite T₁ space is linearly orderable
 example (X : Type u) [TopologicalSpace X] [Finite X] [T1Space X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=

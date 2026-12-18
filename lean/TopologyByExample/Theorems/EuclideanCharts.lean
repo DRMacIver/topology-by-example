@@ -359,4 +359,115 @@ theorem long_ray : Charts LongRay (Ici (0 : ℝ)) := by
   exact ((self (⟨x, hc⟩ : Iio c)).change
     (g.trans HalfOpenInterval.homeomorphIci)).push isOpen_Iio.isOpenEmbedding_subtypeVal
 
+/-- Every empty space is vacuously a 0-dimensional topological manifold. -/
+theorem manifold_of_isEmpty [IsEmpty X] : Manifold b X :=
+  ⟨⟨0, fun x ↦ isEmptyElim x⟩, inferInstance, inferInstance⟩
+
+/-- Every empty space vacuously admits charts to any model. -/
+theorem charts_of_isEmpty [IsEmpty X] : Charts X M :=
+  ⟨fun x ↦ isEmptyElim x⟩
+
+/-- Every discrete space has a fixed 0-dimensional local Euclidean model (with or without
+boundary). -/
+theorem fixed_of_discrete [DiscreteTopology X] : Fixed b X := by
+  refine ⟨0, fun x ↦ ?_⟩
+  let e : OpenPartialHomeomorph X (Fin 0 → ℝ) :=
+    { toFun := fun _ _ ↦ 0
+      invFun := fun _ ↦ x
+      source := {x}
+      target := univ
+      map_source' := fun _ _ ↦ mem_univ _
+      map_target' := fun _ _ ↦ mem_singleton _
+      left_inv' := fun y hy ↦ (mem_singleton_iff.mp hy).symm
+      right_inv' := fun f _ ↦ by ext i; exact Fin.elim0 i
+      open_source := isOpen_discrete _
+      open_target := isOpen_univ
+      continuousOn_toFun := continuous_const.continuousOn
+      continuousOn_invFun := continuous_const.continuousOn }
+  cases b <;> exact ⟨e, mem_singleton x⟩
+
+/-- Every countable discrete space is a 0-dimensional topological manifold. -/
+theorem manifold_of_countable_discrete [Countable X] [DiscreteTopology X] : Manifold b X :=
+  ⟨fixed_of_discrete, inferInstance, inferInstance⟩
+
+/-- No nonempty discrete space is locally homeomorphic to the closed half-line `[0, ∞)`. -/
+theorem not_charts_ici_of_discrete_nonempty [DiscreteTopology X] (h : ¬IsEmpty X) :
+    ¬Charts X (Ici (0 : ℝ)) := by
+  intro hc
+  obtain ⟨x⟩ := not_isEmpty_iff.mp h
+  obtain ⟨e, hx⟩ := hc.out x
+  have hopen : IsOpen (e '' ({x} : Set X)) := by
+    have hpre : e.target ∩ e.invFun ⁻¹' ({x} : Set X) = e '' ({x} : Set X) := by
+      ext y
+      constructor
+      · rintro ⟨hy2, hy1⟩
+        exact ⟨e.symm y, hy1, e.right_inv hy2⟩
+      · rintro ⟨z, hz, rfl⟩
+        rw [mem_singleton_iff.mp hz]
+        exact ⟨e.map_source hx, by simpa using e.left_inv hx⟩
+    rw [← hpre]
+    exact e.continuousOn_invFun.isOpen_inter_preimage e.open_target (isOpen_discrete _)
+  rw [image_singleton] at hopen
+  obtain ⟨U, hUo, hUeq⟩ := isOpen_induced_iff.mp hopen
+  have hyU : (e x : ℝ) ∈ U := by
+    have : e x ∈ ({e x} : Set (Ici (0 : ℝ))) := mem_singleton _
+    rw [← hUeq] at this
+    exact this
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hUo (e x : ℝ) hyU
+  have hex0 : (0 : ℝ) ≤ (e x : ℝ) := (e x).property
+  have hy_nonneg : (0 : ℝ) ≤ (e x : ℝ) + r / 2 := by linarith
+  have hy_mem : (e x : ℝ) + r / 2 ∈ U := hball (by
+    rw [Metric.mem_ball, Real.dist_eq]
+    have : (e x : ℝ) + r / 2 - (e x : ℝ) = r / 2 := by ring
+    rw [this, abs_of_pos (half_pos hr)]
+    linarith)
+  have hy_eq : (⟨(e x : ℝ) + r / 2, hy_nonneg⟩ : Ici (0 : ℝ)) ∈ ({e x} : Set (Ici (0 : ℝ))) := by
+    rw [← hUeq]
+    exact hy_mem
+  have hval : (e x : ℝ) + r / 2 = (e x : ℝ) := congrArg Subtype.val (mem_singleton_iff.mp hy_eq)
+  linarith
+
+/-- Disjoint union of two spaces with a fixed chart of the same dimension `n`. -/
+theorem sum_fixed_eq {n : ℕ} (hx : ∀ x : X, ModelAt b x n) (hy : ∀ y : Y, ModelAt b y n) :
+    Fixed b (X ⊕ Y) := by
+  refine ⟨n, fun z ↦ ?_⟩
+  cases z with
+  | inl x =>
+    have h := hx x
+    cases b <;> cases n <;> simp only [ModelAt, Bool.false_eq_true, ↓reduceIte] at h ⊢ <;>
+      exact h.push .inl
+  | inr y =>
+    have h := hy y
+    cases b <;> cases n <;> simp only [ModelAt, Bool.false_eq_true, ↓reduceIte] at h ⊢ <;>
+      exact h.push .inr
+
+/-- Disjoint union of two copies of a space preserves fixed chart dimension. -/
+theorem sum_self_fixed (hx : Fixed b X) : Fixed b (X ⊕ X) := by
+  obtain ⟨n, hn⟩ := hx.out
+  exact sum_fixed_eq hn hn
+
+/-- Disjoint union of two copies of a manifold is a manifold. -/
+theorem sum_self_manifold (hx : Manifold b X) : Manifold b (X ⊕ X) := by
+  have := hx.2.1
+  have := hx.2.2
+  exact ⟨sum_self_fixed hx.1, inferInstance, inferInstance⟩
+
+/-- An open subspace of a fixed-dimension chart space retains that fixed chart dimension. -/
+theorem fixed_of_isOpenEmbedding {f : X → Y} (hf : IsOpenEmbedding f) (hy : Fixed b Y) :
+    Fixed b X := by
+  obtain ⟨n, hn⟩ := hy.out
+  refine ⟨n, fun x ↦ ?_⟩
+  have h := hn (f x)
+  cases b <;> cases n <;> simp only [ModelAt, Bool.false_eq_true, ↓reduceIte] at h ⊢ <;>
+    exact h.pull hf
+
+/-- An open subspace of a topological manifold is a topological manifold. -/
+theorem manifold_of_isOpenEmbedding {f : X → Y} (hf : IsOpenEmbedding f) (hy : Manifold b Y) :
+    Manifold b X := by
+  have := hy.2.1
+  have := hy.2.2
+  have := hf.isEmbedding.t2Space
+  have := hf.isInducing.secondCountableTopology
+  exact ⟨fixed_of_isOpenEmbedding hf hy.1, inferInstance, inferInstance⟩
+
 end TopologyByExample.LocalModels

@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -68,7 +69,6 @@ import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 import TopologyByExample.Theorems.DispersionPoint
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.DomainTheoryProperties
-import TopologyByExample.Theorems.Door
 import TopologyByExample.Theorems.DoubleJones
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -124,6 +124,7 @@ import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.RealEmbeddings
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.Refinements
 import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
@@ -324,7 +325,7 @@ private theorem factCB4WWIUZAGXW : WeaklyLocallyCompactSpace ℕ :=
 private theorem factVPLAAKWJO67M : ZeroDimensionalSpace (OnePoint ℕ) :=
   propLogicVSDGXN4GWEPC _ _ _ Shared00.factBDRKDOJASCVW factCB4WWIUZAGXW («conditional_rule.one-point-compactification-zero-dimensional-weakly-locally-compact» (X := (ℕ)))
 private theorem factYH63BDNP45YY : TopologyByExample.TotallyPathDisconnectedSpace ℕ :=
-  propLogicVXPYTCAQVOBL _ _ _ Shared00.factHOXYCXMPGV2K Shared00.factJLP57V5TYRIU (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (ℕ)))
+  propLogic2ONNXVYZFURY _ _ Shared00.factUVHLNSEAZAAW (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (ℕ)))
 private theorem factRIOATYKJ23KW : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint ℕ) :=
   propLogicKYWSBY647C7G _ _ factYH63BDNP45YY («conditional_rule.one-point-compactification-totally-path-disconnected» (X := (ℕ)))
 private theorem factKE7NWQH5YH4U : ¬(DiscreteTopology (OnePoint ℕ)) :=
@@ -403,38 +404,36 @@ private theorem factJLUPBNQC4ZY3 : T0Space (OnePoint ℕ ⊕ ℕ) :=
 private theorem fact2ARA5NL4G2IM : ¬(TopologyByExample.RigidSpace (spWV6V77O2AEYY)) :=
   propLogicNACS6WE5I6RT _ _ _ factUKA7ZSVDYNBU («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factSDAF2PBZ4M5X : DiscreteTopology TopologyByExample.ThreePointDiscrete := inferInstance
-private theorem factCIJEUOONUF7O : TopologyByExample.ScatteredSpace TopologyByExample.ThreePointDiscrete :=
-  propLogic2ONNXVYZFURY _ _ factSDAF2PBZ4M5X (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.ThreePointDiscrete)))
-private theorem fact4WAQDYPCMDYQ : Finite TopologyByExample.ThreePointDiscrete := inferInstance
-private theorem fact6FADKYC7KY55 : TopologyByExample.HasCofiniteTopology TopologyByExample.ThreePointDiscrete :=
-  propLogicVXPYTCAQVOBL _ _ _ factSDAF2PBZ4M5X fact4WAQDYPCMDYQ (fun _ _ ↦ «conditional_rule.discrete-finite-implies-has-cofinite-topology» (X := (TopologyByExample.ThreePointDiscrete)))
-private theorem factQNRP5KRPUAUJ : T1Space TopologyByExample.ThreePointDiscrete :=
-  propLogic2ONNXVYZFURY _ _ fact6FADKYC7KY55 (fun _ ↦ «conditional_rule.has-cofinite-topology-implies-t1» (X := (TopologyByExample.ThreePointDiscrete)))
+private theorem factE24LAPQHR7T5 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ThreePointDiscrete :=
+  propLogicOVQ5B3QYRHE2 _ _ factSDAF2PBZ4M5X (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (TopologyByExample.ThreePointDiscrete)))
+private theorem factQKN3PSXKZ2PP : TopologyByExample.UltraparacompactSpace TopologyByExample.ThreePointDiscrete :=
+  propLogic2ONNXVYZFURY _ _ factSDAF2PBZ4M5X (fun _ ↦ «conditional_rule.discrete-implies-ultraparacompact» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem factROMCOKOYY6ZD : TotallyDisconnectedSpace TopologyByExample.ThreePointDiscrete :=
-  propLogicVXPYTCAQVOBL _ _ _ factCIJEUOONUF7O factQNRP5KRPUAUJ (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.ThreePointDiscrete)))
+  propLogicB6XQEAJICZUX _ _ _ factE24LAPQHR7T5 factQKN3PSXKZ2PP (fun _ _ ↦ «conditional_rule.completely-metrizable-ultraparacompact-implies-totally-disconnected» (X := (TopologyByExample.ThreePointDiscrete)))
+private theorem fact4WAQDYPCMDYQ : Finite TopologyByExample.ThreePointDiscrete := inferInstance
 private theorem factV4W4CFVUWXHM : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.ThreePointDiscrete :=
   propLogic2ONNXVYZFURY _ _ fact4WAQDYPCMDYQ (fun _ ↦ «conditional_rule.finite-implies-finite-homeomorphism-group» (X := (TopologyByExample.ThreePointDiscrete)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionV6Z5A7AKJSVN : Nontrivial TopologyByExample.FourPointCrown := by
-  have h188 : Nontrivial TopologyByExample.FourPointCrown := inferInstance
-  exact h188
+  have h186 : Nontrivial TopologyByExample.FourPointCrown := inferInstance
+  exact h186
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionK57AGNQ2JI7U : Nonempty TopologyByExample.ThreePointDiscrete := by
-  have h190 : Nonempty TopologyByExample.ThreePointDiscrete := inferInstance
-  exact h190
+  have h188 : Nonempty TopologyByExample.ThreePointDiscrete := inferInstance
+  exact h188
 private theorem factQ3V6ZNWHYUO5 : TopologyByExample.FiniteHomeomorphismGroup (spWV6V77O2AEYY) :=
-  have _h189 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
-  have _h191 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h187 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
+  have _h189 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicM3MIXGG7JEVT _ _ _ _ _ Shared00.factNHK25I5ZVUSG factROMCOKOYY6ZD Shared00.fact2DZNHHLSYH3Y factV4W4CFVUWXHM («conditional_rule.sum-ctd-finite-homeo» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact7VXML3AYIAKS : TopologyByExample.CountableEndomorphisms TopologyByExample.ThreePointDiscrete :=
   propLogicOVQ5B3QYRHE2 _ _ fact4WAQDYPCMDYQ (fun _ ↦ «conditional_rule.finite-implies-countable-endomorphisms» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem factORW4JCE4BICN : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.ThreePointDiscrete :=
   propLogic2ONNXVYZFURY _ _ fact7VXML3AYIAKS (fun _ ↦ «conditional_rule.countable-endomorphisms-implies-countable-homeomorphism-group» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem factBCWMT3KN5V4H : TopologyByExample.CountableHomeomorphismGroup (spWV6V77O2AEYY) :=
-  have _h198 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
-  have _h199 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h196 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
+  have _h197 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicM3MIXGG7JEVT _ _ _ _ _ Shared00.factNHK25I5ZVUSG factROMCOKOYY6ZD Shared00.factHYKIANKDYLYO factORW4JCE4BICN («conditional_rule.sum-ctd-countable-homeo» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factTMBKODIPO373 : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.ThreePointDiscrete) := TopologyByExample.ThreePointDiscrete.not_abelian
 private theorem factYV3LLRT63O2D : ¬(TopologyByExample.AbelianHomeomorphismGroup (spWV6V77O2AEYY)) :=
@@ -442,19 +441,21 @@ private theorem factYV3LLRT63O2D : ¬(TopologyByExample.AbelianHomeomorphismGrou
 private theorem factUASYWSYX2TAT : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.ThreePointDiscrete :=
   propLogic2ONNXVYZFURY _ _ factV4W4CFVUWXHM (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact5MLJRVJO52OJ : TopologyByExample.TorsionHomeomorphismGroup (spWV6V77O2AEYY) :=
-  have _h206 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
-  have _h207 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h204 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
+  have _h205 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicM3MIXGG7JEVT _ _ _ _ _ Shared00.factNHK25I5ZVUSG factROMCOKOYY6ZD Shared00.factNJUNQZ2YFFGK factUASYWSYX2TAT («conditional_rule.sum-ctd-torsion-homeo» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factRYZ3RF3L54AU : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ThreePointDiscrete :=
   propLogicOVQ5B3QYRHE2 _ _ factSDAF2PBZ4M5X (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact75I57LZYRABZ : TopologyByExample.CompactOpenHomeoGroup (spWV6V77O2AEYY) :=
-  have _h212 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
-  have _h213 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h210 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
+  have _h211 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicKVLQAL5UGSQ3 _ _ _ _ _ Shared00.factNHK25I5ZVUSG factROMCOKOYY6ZD Shared00.factYGHIXWDPNMXY factRYZ3RF3L54AU («conditional_rule.sum-ctd-compact-open» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factYXP5YI2UKT3Q : ¬(TopologyByExample.HomogeneousSpace (spWV6V77O2AEYY)) :=
-  have _h216 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
-  have _h217 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h214 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
+  have _h215 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogic44ASQB3A7L6N _ _ _ _ _ _ _ _ _ _ _ Shared00.factNHK25I5ZVUSG factROMCOKOYY6ZD («conditional_rule.sum-connected-td-symmetry» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.ThreePointDiscrete)))
+private theorem factCIJEUOONUF7O : TopologyByExample.ScatteredSpace TopologyByExample.ThreePointDiscrete :=
+  propLogic2ONNXVYZFURY _ _ factSDAF2PBZ4M5X (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact3UMCGYROPJMU : T0Space TopologyByExample.ThreePointDiscrete :=
   propLogic2ONNXVYZFURY _ _ factCIJEUOONUF7O (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem factVCGZMBKLXTP4 : T0Space (spWV6V77O2AEYY) :=
@@ -695,15 +696,20 @@ private theorem factG6OBHLMXX3FA : TopologyByExample.HomogeneousSpace TopologyBy
   propLogic2ONNXVYZFURY _ _ factF2A2IVCM7NT5 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.RealDirectSum)))
 private theorem factWZQXJ3C36XYS : TopologyByExample.HomogeneousSpace (spSGM2I4T2YWCD) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact3WVUMIISBNIB factG6OBHLMXX3FA (fun _ _ ↦ «conditional_rule.product-homogeneous» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
+private theorem factR3L75QXG3GMC : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
+  have _h433 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.fact2THHJDDUCC6Q (fun _ ↦ «conditional_rule.discrete-nonempty-implies-admits-topological-group-structure» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
+private theorem factOXSKYCW27TVM : TopologyByExample.BihomogeneousSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
+  propLogic2ONNXVYZFURY _ _ factR3L75QXG3GMC (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factC7I5KPK7T6WE : TopologyByExample.BihomogeneousSpace (spSGM2I4T2YWCD) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.factOXSKYCW27TVM factF2A2IVCM7NT5 (fun _ _ ↦ «conditional_rule.product-bihomogeneous» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
+  propLogicNA4FZDH3CX7X _ _ _ factOXSKYCW27TVM factF2A2IVCM7NT5 (fun _ _ ↦ «conditional_rule.product-bihomogeneous» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem factDJIFFXW5ZF4E : ¬(Subsingleton TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace) :=
   propLogicBTI3WTX5LYSO _ _ Shared00.factF7R3VDAWISQO (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factHUNAWVSWHSBA : ¬(PreconnectedSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace) :=
   propLogicNXLAYIACK4BU _ _ _ Shared00.fact2THHJDDUCC6Q factDJIFFXW5ZF4E (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem fact4E2ZSUTDJL55 : ¬(PreconnectedSpace (spSGM2I4T2YWCD)) :=
-  have _h438 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h439 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
+  have _h443 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h444 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
   propLogic6X4LPGK4BAIJ _ _ _ factHUNAWVSWHSBA («conditional_rule.product-connected» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem fact7BQ5C6XX52X2 : ContractibleSpace TopologyByExample.RealDirectSum := TopologyByExample.RealDirectSum.contractibleSpace
 private theorem factX6YO34C3BZIZ : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.RealDirectSum) :=
@@ -712,16 +718,16 @@ private theorem factNJIXUYJ7KFAS : ¬(TopologyByExample.FiniteDimensionalSpace T
 private theorem factMARHCYBHOXMM : ¬(TotallySeparatedSpace TopologyByExample.RealDirectSum) :=
   propLogic4UB2S7LKD7V7 _ _ _ factX6YO34C3BZIZ factNJIXUYJ7KFAS (fun _ h2 ↦ «conditional_rule.totally-separated-weakly-contractible-implies-finite-dimensional» (X := (TopologyByExample.RealDirectSum)) (h2 := h2))
 private theorem factNGSYS2V7W5GZ : ¬(TotallySeparatedSpace (spSGM2I4T2YWCD)) :=
-  have _h446 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h447 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
+  have _h451 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h452 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
   propLogicFV2LFWBCLOWO _ _ _ factMARHCYBHOXMM («conditional_rule.product-totally-separated» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem fact6ONC65NT23JV : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spSGM2I4T2YWCD)) :=
   propLogicYFONIEFLNX4A _ _ _ fact4E2ZSUTDJL55 factNGSYS2V7W5GZ (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (spSGM2I4T2YWCD)) (h2 := h2))
 private theorem factDXXOMGCKGP55 : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace) :=
   propLogic35ABAMOZBBM3 _ _ _ Shared00.fact2THHJDDUCC6Q Shared00.factF7R3VDAWISQO (fun _ _ ↦ «conditional_rule.discrete-uniquely-homogeneous-implies-finite» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factMTGEWKQEPDXB : ¬(TopologyByExample.UniquelyHomogeneousSpace (spSGM2I4T2YWCD)) :=
-  have _h453 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h454 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
+  have _h458 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h459 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
   propLogicUDR2UYFCEUGC _ _ _ _ _ Shared00.fact3WVUMIISBNIB factDXXOMGCKGP55 («conditional_rule.product-not-uniquely-homogeneous» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem factIP6OBWG35LWQ : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealDirectSum := TopologyByExample.RealDirectSum.stronglyLocallyHomogeneousSpace
 private theorem factQYDRGV45F2DW : TopologyByExample.OpenOrbitsSpace TopologyByExample.RealDirectSum :=
@@ -739,18 +745,18 @@ private theorem factDDL3BJKRF26J : TopologyByExample.OpenOrbitsSpace (spSGM2I4T2
 private theorem fact5RLT5SHYEUUC : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace) :=
   propLogicZZGHTQPGM6GV _ _ _ Shared00.fact2THHJDDUCC6Q factDJIFFXW5ZF4E (fun _ _ ↦ «conditional_rule.discrete-hfpp-implies-subsingleton» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factDG3UD6XKX37N : ¬(TopologyByExample.HomeomorphismFixedPointProperty (spSGM2I4T2YWCD)) :=
-  have _h471 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h472 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
+  have _h476 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h477 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
   propLogicNACS6WE5I6RT _ _ _ fact5RLT5SHYEUUC («conditional_rule.product-hfpp-reflects» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem factDLLE2V4VMGAE : TopologyByExample.StronglyLocallyHomogeneousSpace (spSGM2I4T2YWCD) :=
   propLogicVN2ATEGMCXGG _ _ _ _ _ Shared00.fact2THHJDDUCC6Q factIP6OBWG35LWQ («conditional_rule.product-slh-discrete» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem fact2X76KDKT5FUN : ¬(TopologicalSpace.SeparableSpace (spSGM2I4T2YWCD)) :=
-  have _h478 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
+  have _h483 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
   propLogicFMFBO3QBI4TO _ _ Shared00.factBWDGXWJ3PYCM («conditional_rule.product-separable-first-factor» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem factUILM6CZG6DQL : TopologyByExample.CountableDenseHomogeneousSpace (spSGM2I4T2YWCD) :=
   propLogicCMPIRBUYC3IY _ _ fact2X76KDKT5FUN (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (spSGM2I4T2YWCD)) (h1 := h1))
 private theorem fact3NWF7KDP4Z7N : TopologyByExample.AdmitsTopologicalGroupStructure (spSGM2I4T2YWCD) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.factR3L75QXG3GMC factW66TXUABMS6I (fun _ _ ↦ «conditional_rule.product-admits-topological-group-structure» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
+  propLogicNA4FZDH3CX7X _ _ _ factR3L75QXG3GMC factW66TXUABMS6I (fun _ _ ↦ «conditional_rule.product-admits-topological-group-structure» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem factNFWSY4XRXY4I : T1Space TopologyByExample.RealDirectSum :=
   propLogicOVQ5B3QYRHE2 _ _ fact5YZE3QB3UG6M (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.RealDirectSum)))
 private theorem factGWWAB6KCYSO5 : T1Space (spSGM2I4T2YWCD) :=
@@ -758,24 +764,24 @@ private theorem factGWWAB6KCYSO5 : T1Space (spSGM2I4T2YWCD) :=
 private theorem factV3GFWXCFABPP : T2Space (spSGM2I4T2YWCD) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact3RSABESDTSZO fact5YZE3QB3UG6M (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem fact2KGTJFDPLAG3 : ¬(CompactSpace (spSGM2I4T2YWCD)) :=
-  have _h490 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h491 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
+  have _h495 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h496 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factFCS7NXTGJ35D («conditional_rule.product-compact» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem factCKCCKDKAWWXN : ¬(FirstCountableTopology TopologyByExample.RealDirectSum) := TopologyByExample.RealDirectSum.not_firstCountable
 private theorem factIPHLUEIJHZ6H : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.RealDirectSum) :=
   propLogicBTI3WTX5LYSO _ _ factCKCCKDKAWWXN (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.RealDirectSum)))
 private theorem factUGBIQ2ZZTXUH : ¬(TopologicalSpace.MetrizableSpace (spSGM2I4T2YWCD)) :=
-  have _h496 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h497 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
+  have _h501 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h502 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
   propLogicFV2LFWBCLOWO _ _ _ factIPHLUEIJHZ6H («conditional_rule.product-metrizable» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem factLM6SA7I3Y7I2 : ¬(DiscreteTopology TopologyByExample.RealDirectSum) :=
   propLogicBTI3WTX5LYSO _ _ factEIBRYULAO6VC (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (TopologyByExample.RealDirectSum)))
 private theorem factTGHOOGXJ6Z37 : ¬(DiscreteTopology (spSGM2I4T2YWCD)) :=
-  have _h502 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h507 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicFMFBO3QBI4TO _ _ factLM6SA7I3Y7I2 («conditional_rule.product-discrete-second-factor» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem fact3QNC7MVZZ6MK : ¬(Finite (spSGM2I4T2YWCD)) :=
-  have _h505 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h506 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
+  have _h510 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h511 : Nonempty TopologyByExample.RealDirectSum := conditionCTCIWAW4E7UD
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factF7R3VDAWISQO («conditional_rule.product-finite» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.RealDirectSum)))
 private theorem factTLTD7AEDJTGE : T0Space TopologyByExample.RealDirectSum :=
   propLogicOVQ5B3QYRHE2 _ _ factNFWSY4XRXY4I (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.RealDirectSum)))
@@ -794,25 +800,25 @@ private theorem factNRAFOR66XGQV : ¬(TopologyByExample.TorsionHomeomorphismGrou
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionRNG5JAPE2NLA : Nonempty (Topology.WithUpper ℕ) := by
-  have h525 : ∃ x : ℕ, IsBot x := ⟨⊥, isBot_bot⟩
-  have h526 : Nonempty ℕ := (by
+  have h530 : ∃ x : ℕ, IsBot x := ⟨⊥, isBot_bot⟩
+  have h531 : Nonempty ℕ := (by
     let X := ℕ
-    let h_has_bot := h525
+    let h_has_bot := h530
     exact (⟨h_has_bot.choose⟩))
-  let : Nonempty ℕ := h526
-  have h524 : Nonempty (Topology.WithUpper ℕ) := (by
+  let : Nonempty ℕ := h531
+  have h529 : Nonempty (Topology.WithUpper ℕ) := (by
     let X := ℕ
-    let h_has_bot := h525
-    let h_nonempty := h526
+    let h_has_bot := h530
+    let h_nonempty := h531
     exact (inferInstance))
-  exact h524
+  exact h529
 private theorem factL25ISQZIFGBX : TopologyByExample.CompactOpenHomeoGroup (spGVG4ABRBV23F) :=
-  have _h523 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h527 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h528 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h532 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
   propLogicLO4KU3IO7IMS _ _ _ _ _ Shared00.fact2THHJDDUCC6Q Shared00.factSJLJEIMQ2AVQ Shared00.factEOTKRTHPXSIE Shared00.factB3BM5OBHFZXW («conditional_rule.sum-dn-compact-open» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
 private theorem fact2PZOK6Y3EUKT : ¬(TopologyByExample.HomogeneousSpace (spGVG4ABRBV23F)) :=
-  have _h530 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h531 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h535 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h536 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
   propLogic7BHHHPH6HATM _ _ _ _ _ Shared00.factXC5ZBSVKEHAS Shared00.factYQBSQFWHFF4H («conditional_rule.sum-mismatch-not-homogeneous» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
 private theorem factDQTUSFCDWK6O : T0Space (spGVG4ABRBV23F) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factHG6SFC4PNP6K Shared00.fact6J6AB4EJOSYN («conditional_rule.sum-t0» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
@@ -825,22 +831,22 @@ private theorem factJM5YVXTLSG5H : ¬(TopologyByExample.SemiregularSpace (spGVG4
 private theorem factQFLOROCXSTCM : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spGVG4ABRBV23F)) :=
   propLogicMOXRQAPASZVF _ _ _ fact75A72F7Y6VGC factJM5YVXTLSG5H (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t1-implies-semiregular» (X := (spGVG4ABRBV23F)) (h2 := h2))
 private theorem fact5W5IMV75MPLT : ¬(PreconnectedSpace (spGVG4ABRBV23F)) :=
-  have _h545 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h546 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h550 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h551 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
 private theorem factEOJSB2YAM7SV : ¬(DiscreteTopology (spGVG4ABRBV23F)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factEP43X7FUS7WX («conditional_rule.sum-discrete» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
 private theorem factTNPRZQD6OGFN : ¬(TopologyByExample.UniquelyHomogeneousSpace (spGVG4ABRBV23F)) :=
   propLogicLWJE4IVQAAPA _ _ _ fact5W5IMV75MPLT factEOJSB2YAM7SV (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (spGVG4ABRBV23F)) (h2 := h2))
 private theorem factGYSZEEIHRZMX : ¬(TopologyByExample.FinitelyManyOrbitsSpace (spGVG4ABRBV23F)) :=
-  have _h552 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h553 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h557 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h558 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
   propLogic2I2UEC7WLPYO _ _ _ _ Shared00.fact2THHJDDUCC6Q Shared00.factB3BM5OBHFZXW Shared00.fact4SQXT4WFTJOB («conditional_rule.sum-dn-finitely-many-orbits-right» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
 private theorem factHZACLA3HSSRL : ¬(TopologyByExample.OpenOrbitsSpace (spGVG4ABRBV23F)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factOBPQDXOOEFL7 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
 private theorem factCYBC5K4ZYLWX : TopologyByExample.HomeomorphismFixedPointProperty (spGVG4ABRBV23F) :=
-  have _h558 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h559 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h563 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h564 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
   propLogicGY2CZYN4FBJT _ _ _ _ Shared00.fact2THHJDDUCC6Q Shared00.factZKXEGNCDF6AW Shared00.factB3BM5OBHFZXW («conditional_rule.sum-dn-hfpp-right» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
 private theorem fact6FT6AE5OLH5O : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spGVG4ABRBV23F)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factDXAEVN2CUJIK («conditional_rule.sum-strongly-locally-homogeneous» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (Topology.WithUpper ℕ)))
@@ -871,12 +877,12 @@ private theorem fact3TXWCFY6VRYU : ¬(TopologyByExample.AbelianHomeomorphismGrou
 private theorem factWET3ELQWICLP : ¬(TopologyByExample.TorsionHomeomorphismGroup (spAJM2KKZ7372Q)) :=
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.factOZ26GRK3SJN3 («conditional_rule.sum-torsion-homeo-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factV5MENIYEEOVJ : TopologyByExample.CompactOpenHomeoGroup (spAJM2KKZ7372Q) :=
-  have _h590 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
-  have _h591 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h595 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
+  have _h596 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogic75U42VJDZFPT _ _ _ _ _ Shared00.factNHK25I5ZVUSG Shared00.factXC5ZBSVKEHAS Shared00.factYGHIXWDPNMXY Shared00.factSJLJEIMQ2AVQ («conditional_rule.sum-ctd-compact-open» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factA72BSVDM33GO : ¬(TopologyByExample.HomogeneousSpace (spAJM2KKZ7372Q)) :=
-  have _h594 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
-  have _h595 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h599 : Nontrivial TopologyByExample.FourPointCrown := conditionV6Z5A7AKJSVN
+  have _h600 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicXU2JIPVDGO4M _ _ _ _ _ _ _ _ _ _ _ Shared00.factNHK25I5ZVUSG Shared00.factXC5ZBSVKEHAS («conditional_rule.sum-connected-td-symmetry» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factAXOJMWPL4NLB : T0Space (spAJM2KKZ7372Q) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factXHRH4IJ4M6QZ Shared00.factHG6SFC4PNP6K («conditional_rule.sum-t0» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
@@ -889,8 +895,8 @@ private theorem factAPMLX4TKFJQT : ¬(TopologyByExample.SemiregularSpace (spAJM2
 private theorem factZSODWUMPGECV : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spAJM2KKZ7372Q)) :=
   propLogicMOXRQAPASZVF _ _ _ factD7XKLQFT2VZY factAPMLX4TKFJQT (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t1-implies-semiregular» (X := (spAJM2KKZ7372Q)) (h2 := h2))
 private theorem factASQOU5NBNTOE : ¬(PreconnectedSpace (spAJM2KKZ7372Q)) :=
-  have _h609 : Nonempty TopologyByExample.FourPointCrown := conditionT2MQL6PXSS4D
-  have _h610 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h614 : Nonempty TopologyByExample.FourPointCrown := conditionT2MQL6PXSS4D
+  have _h615 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factV37PK4FQESTZ : ¬(DiscreteTopology (spAJM2KKZ7372Q)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factIVJ4QCQ6ARWV («conditional_rule.sum-discrete» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
@@ -935,11 +941,11 @@ private theorem factS24HNYR35EMW : ¬(TopologyByExample.HasIsolatedPoint Topolog
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionUDPJ2WKFMHK2 : Nonempty TopologyByExample.CantorCubeContinuum.Space := by
-  have h652 : Nonempty TopologyByExample.CantorCubeContinuum.Space := TopologyByExample.CantorCubeContinuum.nonempty
-  exact h652
+  have h657 : Nonempty TopologyByExample.CantorCubeContinuum.Space := TopologyByExample.CantorCubeContinuum.nonempty
+  exact h657
 private theorem factWRLOWPUDQQOP : TopologyByExample.CompactOpenHomeoGroup (sp7L5R74EVPCIY) :=
-  have _h653 : Nonempty TopologyByExample.CantorCubeContinuum.Space := conditionUDPJ2WKFMHK2
-  have _h654 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h658 : Nonempty TopologyByExample.CantorCubeContinuum.Space := conditionUDPJ2WKFMHK2
+  have _h659 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicJGQTOUFGTFC2 _ _ _ _ _ Shared00.fact2THHJDDUCC6Q Shared00.factPGAKJHNDGK5A Shared00.factSJLJEIMQ2AVQ factS24HNYR35EMW («conditional_rule.sum-nd-compact-open» (X := (TopologyByExample.CantorCubeContinuum.Space)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factT5AW7TAW7QLD : ¬(CompletelyNormalSpace TopologyByExample.CantorCubeContinuum.Space) :=
   propLogic27A7SAUGIGCQ _ _ Shared00.factWWFF5YLF4SGA (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CantorCubeContinuum.Space)))
@@ -948,16 +954,16 @@ private theorem factW5WWY4KJ2SI4 : ¬(PerfectlyNormalSpace TopologyByExample.Can
 private theorem factJSRVMWMJMCWY : ¬(LocallyConnectedSpace TopologyByExample.CantorCubeContinuum.Space) :=
   propLogicT6Q6UI2ZKA6R _ _ _ Shared00.factMEAHXZOEB3PN factW5WWY4KJ2SI4 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (TopologyByExample.CantorCubeContinuum.Space)))
 private theorem factTTR4V6N2DBID : ¬(TopologyByExample.HomogeneousSpace (sp7L5R74EVPCIY)) :=
-  have _h663 : Nonempty TopologyByExample.CantorCubeContinuum.Space := conditionUDPJ2WKFMHK2
-  have _h664 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h668 : Nonempty TopologyByExample.CantorCubeContinuum.Space := conditionUDPJ2WKFMHK2
+  have _h669 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicTFPEMK7M3Q2Y _ _ _ factJSRVMWMJMCWY Shared00.factDZ3YHNADYTTM («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (TopologyByExample.CantorCubeContinuum.Space)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factGXSJLL77RTDW : ¬(TopologyByExample.BihomogeneousSpace (sp7L5R74EVPCIY)) :=
   propLogicHSOW4744KAQM _ _ factTTR4V6N2DBID (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp7L5R74EVPCIY)))
 private theorem factBHY5D46SHZE4 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp7L5R74EVPCIY)) :=
   propLogicBTI3WTX5LYSO _ _ factGXSJLL77RTDW (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (sp7L5R74EVPCIY)))
 private theorem factP56V2G2SZIXC : ¬(PreconnectedSpace (sp7L5R74EVPCIY)) :=
-  have _h672 : Nonempty TopologyByExample.CantorCubeContinuum.Space := conditionUDPJ2WKFMHK2
-  have _h673 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h677 : Nonempty TopologyByExample.CantorCubeContinuum.Space := conditionUDPJ2WKFMHK2
+  have _h678 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.CantorCubeContinuum.Space)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factGGJX2LIQ5MDQ : ¬(DiscreteTopology (sp7L5R74EVPCIY)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factX7PIX676BYQG («conditional_rule.sum-discrete» (X := (TopologyByExample.CantorCubeContinuum.Space)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
@@ -994,26 +1000,26 @@ private theorem factU6LJ5W4NBRVZ : ¬(TopologyByExample.RigidSpace TopologyByExa
 private theorem factLIPF7ZRUJSGE : ¬(TopologyByExample.RigidSpace (spZ62S2ITJGXXE)) :=
   propLogicJTINVRQPEKBV _ _ _ factU6LJ5W4NBRVZ («conditional_rule.sum-not-rigid-clauses» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factM2GXUWJTVNOM : TopologyByExample.FiniteHomeomorphismGroup (spZ62S2ITJGXXE) :=
-  have _h709 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
-  have _h710 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h714 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h715 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicFGIVXA4EXIYB _ _ _ _ _ factSDAF2PBZ4M5X Shared00.factTS3VGRYKRB63 factV4W4CFVUWXHM Shared00.factB3BM5OBHFZXW («conditional_rule.sum-nd-finite-homeo» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factUNO76TFSLM2K : TopologyByExample.CountableHomeomorphismGroup (spZ62S2ITJGXXE) :=
-  have _h713 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
-  have _h714 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h718 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h719 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicJGQTOUFGTFC2 _ _ _ _ _ factSDAF2PBZ4M5X Shared00.factO4F3HPVC3DI7 factORW4JCE4BICN Shared00.factB3BM5OBHFZXW («conditional_rule.sum-nd-countable-homeo» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factYPQ5LWJB5NS6 : ¬(TopologyByExample.AbelianHomeomorphismGroup (spZ62S2ITJGXXE)) :=
   propLogicJTINVRQPEKBV _ _ _ factTMBKODIPO373 («conditional_rule.sum-abelian-homeo-reflects» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factUUVZB6CDR464 : TopologyByExample.TorsionHomeomorphismGroup (spZ62S2ITJGXXE) :=
-  have _h719 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
-  have _h720 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h724 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h725 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicGBWBT2LMWUJE _ _ _ _ _ factSDAF2PBZ4M5X Shared00.factDDGRKHXCHTX2 factUASYWSYX2TAT Shared00.factB3BM5OBHFZXW («conditional_rule.sum-nd-torsion-homeo» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factUC2JCTLUEGZO : TopologyByExample.CompactOpenHomeoGroup (spZ62S2ITJGXXE) :=
-  have _h723 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
-  have _h724 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h728 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h729 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicJGQTOUFGTFC2 _ _ _ _ _ factSDAF2PBZ4M5X Shared00.factEOTKRTHPXSIE factRYZ3RF3L54AU Shared00.factB3BM5OBHFZXW («conditional_rule.sum-nd-compact-open» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factX3CK6KZLPTDD : ¬(TopologyByExample.HomogeneousSpace (spZ62S2ITJGXXE)) :=
-  have _h727 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
-  have _h728 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h732 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h733 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicYKPW44Q5KJOU _ _ _ _ _ Shared00.factYQBSQFWHFF4H factROMCOKOYY6ZD («conditional_rule.sum-mismatch-not-homogeneous» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factL5G2A2TQFRLH : T0Space (spZ62S2ITJGXXE) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact6J6AB4EJOSYN fact3UMCGYROPJMU («conditional_rule.sum-t0» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
@@ -1026,22 +1032,22 @@ private theorem factYU6LHGDVBBIO : ¬(TopologyByExample.SemiregularSpace (spZ62S
 private theorem factA7F2NYKJL4QE : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spZ62S2ITJGXXE)) :=
   propLogicMOXRQAPASZVF _ _ _ factD4C4PK36C5JO factYU6LHGDVBBIO (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t1-implies-semiregular» (X := (spZ62S2ITJGXXE)) (h2 := h2))
 private theorem factRT63H6BRB26P : ¬(PreconnectedSpace (spZ62S2ITJGXXE)) :=
-  have _h742 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
-  have _h743 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h747 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h748 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factAS2QAD2C4S4P : ¬(DiscreteTopology (spZ62S2ITJGXXE)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factEP43X7FUS7WX («conditional_rule.sum-discrete» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factYQQ77P7G7VUM : ¬(TopologyByExample.UniquelyHomogeneousSpace (spZ62S2ITJGXXE)) :=
   propLogicLWJE4IVQAAPA _ _ _ factRT63H6BRB26P factAS2QAD2C4S4P (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (spZ62S2ITJGXXE)) (h2 := h2))
 private theorem fact6ILZ3VK7BWLF : ¬(TopologyByExample.FinitelyManyOrbitsSpace (spZ62S2ITJGXXE)) :=
-  have _h749 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
-  have _h750 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h754 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h755 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogic2I2UEC7WLPYO _ _ _ _ factSDAF2PBZ4M5X Shared00.factB3BM5OBHFZXW Shared00.fact4SQXT4WFTJOB («conditional_rule.sum-nd-finitely-many-orbits-left» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factTXJZYBS3VPGP : ¬(TopologyByExample.OpenOrbitsSpace (spZ62S2ITJGXXE)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factOBPQDXOOEFL7 («conditional_rule.sum-open-orbits» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factO7WTKPNUVCA3 : TopologyByExample.HomeomorphismFixedPointProperty (spZ62S2ITJGXXE) :=
-  have _h755 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
-  have _h756 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
+  have _h760 : Nonempty (Topology.WithUpper ℕ) := conditionRNG5JAPE2NLA
+  have _h761 : Nonempty TopologyByExample.ThreePointDiscrete := conditionK57AGNQ2JI7U
   propLogicGY2CZYN4FBJT _ _ _ _ factSDAF2PBZ4M5X Shared00.factZKXEGNCDF6AW Shared00.factB3BM5OBHFZXW («conditional_rule.sum-nd-hfpp-left» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factNUUN4ILWG3SX : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spZ62S2ITJGXXE)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factDXAEVN2CUJIK («conditional_rule.sum-strongly-locally-homogeneous» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.ThreePointDiscrete)))

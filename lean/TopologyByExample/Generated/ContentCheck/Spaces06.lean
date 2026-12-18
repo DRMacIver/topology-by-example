@@ -12,6 +12,7 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.StandardDominatingReal
 public import TopologyByExample.Cardinals.StandardExamples
@@ -97,6 +98,7 @@ public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -109,6 +111,7 @@ public import TopologyByExample.Spaces.HewittCondensedComb
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
+public import TopologyByExample.Spaces.LocallyCompactPolishWave2
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MADPsiSpace
@@ -137,6 +140,7 @@ public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidRationalSequence
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SuslinCantorCone
@@ -281,6 +285,7 @@ public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
@@ -642,6 +647,8 @@ example : Nonempty TopologyByExample.BridgeProfiles.BingH :=
 -- Condition nontrivial of bridge-tree-bing-h
 example : Nontrivial TopologyByExample.BridgeProfiles.BingH :=
     inferInstance
+-- cantor-set-plus-rationals
+noncomputable example : TopologicalSpace ((ℕ → Bool) ⊕ ℚ) := inferInstance
 -- club-fan
 noncomputable example : TopologicalSpace (TopologyByExample.ClubFan ℕ) := inferInstance
 -- club-fan: cardinality-aleph-one = true
@@ -1842,6 +1849,11 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.FiniteErdosStar.Spac
 -- Condition nonempty of finite-erdos-star
 example : Nonempty TopologyByExample.FiniteErdosStar.Space :=
     ⟨TopologyByExample.FiniteErdosStar.tip⟩
+-- five-point-fence-plus-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.FivePointFence ⊕ WithTopology Bool ⊤) := inferInstance
+-- five-point-fence-plus-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FivePointFence ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointFencePlusIndiscretePair_size]; norm_num
 -- franklin-rajagopalan-power
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.FranklinRajagopalan) := inferInstance
 -- franklin-rajagopalan-power: cardinality-c = true
@@ -2391,6 +2403,8 @@ example : Nonempty TopologyByExample.OpcHewittStarDoubledCircle :=
 -- Condition nontrivial of opc-hewitt-star-doubled-circle
 example : Nontrivial TopologyByExample.OpcHewittStarDoubledCircle :=
     TopologyByExample.OpcHewittStarDoubledCircle.nontrivial
+-- opc-naturals-plus-single-ultrafilter
+noncomputable example : TopologicalSpace (OnePoint ℕ ⊕ TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) := inferInstance
 -- opc-sequential-fan
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.SequentialFan) := inferInstance
 -- opc-sequential-fan: kc-space = true
@@ -2580,6 +2594,32 @@ example : Nonempty TopologyByExample.PolCompactum :=
 -- Condition nontrivial of pol-compactum
 example : Nontrivial TopologyByExample.PolCompactum :=
     not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.polCompactum_not_connected inferInstance
+-- punctured-closed-topologists-sine-curve
+noncomputable example : TopologicalSpace TopologyByExample.PuncturedClosedSineCurve := inferInstance
+-- punctured-closed-topologists-sine-curve: compact = false
+example : ¬(CompactSpace TopologyByExample.PuncturedClosedSineCurve) :=
+    TopologyByExample.PuncturedClosedSineCurve.not_compactSpace
+-- punctured-closed-topologists-sine-curve: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PuncturedClosedSineCurve :=
+    TopologyByExample.PuncturedClosedSineCurve.isCompletelyMetrizableSpace
+-- punctured-closed-topologists-sine-curve: connected = true
+example : PreconnectedSpace TopologyByExample.PuncturedClosedSineCurve :=
+    TopologyByExample.PuncturedClosedSineCurve.preconnectedSpace
+-- punctured-closed-topologists-sine-curve: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.PuncturedClosedSineCurve :=
+    TopologyByExample.PuncturedClosedSineCurve.hasCountableDispersionSet
+-- punctured-closed-topologists-sine-curve: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.PuncturedClosedSineCurve :=
+    inferInstance
+-- punctured-closed-topologists-sine-curve: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.PuncturedClosedSineCurve) :=
+    TopologyByExample.PuncturedClosedSineCurve.not_pathPreconnectedSpace
+-- punctured-closed-topologists-sine-curve: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PuncturedClosedSineCurve) :=
+    TopologyByExample.PuncturedClosedSineCurve.not_totallyPathDisconnectedSpace
+-- Condition nonempty of punctured-closed-topologists-sine-curve
+example : Nonempty TopologyByExample.PuncturedClosedSineCurve :=
+    inferInstance
 -- rational-extension-plane
 noncomputable example : TopologicalSpace TopologyByExample.RationalExtensionPlane := inferInstance
 -- rational-extension-plane: cardinality-c = true

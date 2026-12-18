@@ -330,6 +330,7 @@ public import TopologyByExample.Theorems.SelectionPrinciples
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SequentiallyDiscretePSpace
+public import TopologyByExample.Theorems.SierpinskiRationals
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
@@ -337,6 +338,7 @@ public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityPathDisconnected
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SmallPropertySets
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneMetricProducts
@@ -1369,6 +1371,10 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_den
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [CompletelyNormalSpace X] [TopologyByExample.CountableDimensionalSpace X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
     TopologyByExample.PolishSpaces.countableDimensional_secondCountable_completelyNormal_weaklyInfiniteDimensional
+-- countable-discrete-implies-ordinal-space: Countable discrete spaces are ordinal spaces
+example (X : Type u) [TopologicalSpace X] [Countable X] [DiscreteTopology X] :
+    TopologyByExample.OrdinalTopologySpace X :=
+    TopologyByExample.SmallPropertySets.ordinalTopologySpace_of_countable_discrete
 -- countable-endomorphisms-not-finite-implies-t0: A space that has countably many continuous self-maps and is not finite is T₀
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] (h2 : ¬(Finite X)) :
     T0Space X :=
@@ -1392,6 +1398,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, ¬ s.Countable �
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.FunctionallyHausdorffSpace X] :
     TopologyByExample.SubmetrizableSpace X :=
     TopologyByExample.submetrizableSpace_of_countable_of_functionallyHausdorffSpace
+-- countable-homogeneous-metrizable-not-discrete-implies-admits-group: Countable homogeneous non-discrete metrizable spaces admit a topological group structure
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.HomogeneousSpace X] [TopologicalSpace.MetrizableSpace X] (h4 : ¬(DiscreteTopology X)) :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.SierpinskiRationals.admitsTopologicalGroup_of_countable_homogeneous_metrizable_not_discrete h4
 -- countable-implies-countable-network: Countable spaces have a countable network
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.CountableNetwork X :=
@@ -1931,6 +1941,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] [
 example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
     Subsingleton X :=
     inferInstance
+-- empty-space-implies-locally-half-line: The empty space is locally half-line
+example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
+    TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) :=
+    TopologyByExample.LocalModels.charts_of_isEmpty
 -- euler-characteristic-zero-hereditarily-connected-implies-omega-rothberger: A space that has vanishing Euler characteristic and is hereditarily connected is ω-Rothberger
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EulerCharacteristicZeroSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
@@ -2331,6 +2345,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (PreconnectedSpace X) → (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (PreconnectedSpace X)) :=
     ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.preconnectedSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.preconnectedSpace_iff.mp h⟩
+-- indiscrete-not-card-lt-c-implies-arc-connected: Indiscrete spaces of cardinality at least continuum are arc connected
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.SmallPropertySets.arcConnected_of_indiscrete_not_card_lt_continuum h2
+-- indiscrete-not-card-lt-c-implies-locally-arc-connected: Indiscrete spaces of cardinality at least continuum are locally arc connected
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.SmallPropertySets.locallyArcConnected_of_indiscrete_not_card_lt_continuum h2
 -- indiscrete-t0-implies-subsingleton: Indiscrete T₀ spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
     Subsingleton X :=
@@ -3959,6 +3981,10 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologyByExamp
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologyByExample.KCSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     ¬(¬ IsMeagre (Set.univ : Set X)) :=
     not_not_intro TopologyByExample.meagre_of_sigmaCompact_kc_nowhere
+-- sigma-compact-metrizable-uncountable-implies-not-card-lt-c: Uncountable sigma-compact metrizable spaces have cardinality at least continuum
+example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologicalSpace.MetrizableSpace X] (h3 : ¬(Countable X)) :
+    ¬(Cardinal.mk X < Cardinal.continuum) :=
+    TopologyByExample.SmallPropertySets.not_card_lt_continuum_of_sigmaCompact_metrizable_not_countable h3
 -- sigma-compact-regular-t1-cds-implies-dim-at-most-one: Sigma-compact regular T1 spaces with a countable dispersion set have dimension at most one
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [RegularSpace X] [T1Space X] [TopologyByExample.HasCountableDispersionSet X] :
     TopologyByExample.DimAtMostOneSpace X :=
@@ -4108,6 +4134,10 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.StronglyTwoHomogeneousSpace X :=
     TopologyByExample.HomeoGroups.subsingleton_stronglyTwoHomogeneousSpace
+-- subsingleton-nonempty-implies-real-tvs-topology: One-point spaces carry a real topological vector space topology
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] (h2 : ¬(IsEmpty X)) :
+    TopologyByExample.RealVectorTopologySpace X :=
+    TopologyByExample.SmallPropertySets.realVectorTopologySpace_of_subsingleton_nonempty h2
 -- subsingleton-simply-connected-implies-contractible: Simply connected subsingleton spaces are contractible
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [SimplyConnectedSpace X] :
     ContractibleSpace X :=

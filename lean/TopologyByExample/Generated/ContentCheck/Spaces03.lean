@@ -14,6 +14,7 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardCPlus
@@ -43,6 +44,9 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.ArclessDecomposableContinuum
+public import TopologyByExample.Spaces.ArclessDecomposableProperties
+public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BasicSeparation
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -109,6 +113,7 @@ public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.ListDispersion
+public import TopologyByExample.Spaces.LocallyCompactPolishWave2
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
@@ -129,6 +134,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
@@ -150,6 +156,7 @@ public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SmallPropertySetWitnesses
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
@@ -451,6 +458,8 @@ example : Nonempty (TopologyByExample.AlexandroffDuplicate (CofiniteTopology ℕ
 -- Condition nontrivial of alexandroff-duplicate-cofinite-naturals
 example : Nontrivial (TopologyByExample.AlexandroffDuplicate (CofiniteTopology ℕ)) :=
     TopologyByExample.AlexandroffDuplicate.nontrivial
+-- arcless-decomposable-continuum-plus-discrete-naturals
+noncomputable example : TopologicalSpace (TopologyByExample.SineInsertionConstruction.Space ⊕ ℕ) := inferInstance
 -- attached-compact-dispersion-cantor
 noncomputable example : TopologicalSpace TopologyByExample.AttachedCompactDispersionCantor := inferInstance
 -- attached-compact-dispersion-cantor: cardinality-c = true
@@ -1109,6 +1118,11 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of doubled-baire-miller-set
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.DoubledBaireMillerSet :=
     TopologyByExample.DoubledBaireMillerSet.nontrivial required_pos_ch
+-- excluded-point-countable-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension Bool ⊕ Unit) := inferInstance
+-- excluded-point-countable-plus-point: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.OpenExtension Bool ⊕ Unit) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountablePlusPoint_size]
 -- fedorchuk-parovicenko-zd
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) := inferInstance
 -- fedorchuk-parovicenko-zd: cardinality-at-most-c = false
@@ -1275,6 +1289,23 @@ example : Nonempty TopologyByExample.FiniteSupportExtension.SingleFilter :=
 -- Condition nontrivial of finite-support-extension-single-ultrafilter
 example : Nontrivial TopologyByExample.FiniteSupportExtension.SingleFilter :=
     ⟨⟨TopologyByExample.FiniteSupportExtension.vertex ∅, TopologyByExample.FiniteSupportExtension.vertex {TopologyByExample.SingleUltrafilter.point (Filter.hyperfilter ℕ)}, by simp⟩⟩
+-- four-point-discrete
+noncomputable example : TopologicalSpace TopologyByExample.SmallPropertySetWitnesses.FourPointDiscrete := inferInstance
+-- four-point-discrete: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SmallPropertySetWitnesses.FourPointDiscrete :=
+    TopologyByExample.SmallPropertySetWitnesses.fourPointDiscrete_atLeastFour
+-- four-point-discrete: discrete = true
+example : DiscreteTopology TopologyByExample.SmallPropertySetWitnesses.FourPointDiscrete :=
+    TopologyByExample.SmallPropertySetWitnesses.fourPointDiscrete_discrete
+-- four-point-discrete: finite = true
+example : Finite TopologyByExample.SmallPropertySetWitnesses.FourPointDiscrete :=
+    TopologyByExample.SmallPropertySetWitnesses.fourPointDiscrete_finite
+-- Condition nonempty of four-point-discrete
+example : Nonempty TopologyByExample.SmallPropertySetWitnesses.FourPointDiscrete :=
+    inferInstance
+-- Condition nontrivial of four-point-discrete
+example : Nontrivial TopologyByExample.SmallPropertySetWitnesses.FourPointDiscrete :=
+    inferInstance
 -- fraga-rodrigues-countably-compact-group
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup := inferInstance
 -- fraga-rodrigues-countably-compact-group: admits-topological-group-structure = true
@@ -1306,6 +1337,42 @@ noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalan 
 -- franklin-rajagopalan-plus-compactification: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) = Cardinal.continuum :=
     TopologyByExample.TowerCardinalityCases.plusCompactification
+-- indiscrete-four
+noncomputable example : TopologicalSpace (WithTopology (Fin 4) ⊤) := inferInstance
+-- member indiscrete-four of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (Fin 4) ⊤
+noncomputable example : TopologicalSpace (WithTopology (Fin 4) ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology (Fin 4) ⊤) := inferInstance
+example : Nontrivial (WithTopology (Fin 4) ⊤) :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscreteFour_nontrivial
+-- indiscrete-four: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
+  exact inferInstance
+-- indiscrete-four: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-four: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-four: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- indiscrete-four: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
+-- indiscrete-four: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (WithTopology (Fin 4) ⊤) :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscreteFour_atLeastFour
+-- indiscrete-four: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace (WithTopology (Fin 4) ⊤)) :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscreteFour_not_biconnected
+-- indiscrete-four: finite = true
+example : Finite (WithTopology (Fin 4) ⊤) :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscreteFour_finite
 -- indiscrete-naturals
 noncomputable example : TopologicalSpace (WithTopology (ℕ) ⊤) := inferInstance
 -- member indiscrete-naturals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℕ) ⊤
@@ -1381,6 +1448,45 @@ example : TopologyByExample.HasDispersionPoint (WithTopology Bool ⊤) :=
 -- indiscrete-pair: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace (WithTopology Bool ⊤) :=
     TopologyByExample.ForbiddenTriples.indiscrete_pair_uniquelyHomogeneous
+-- indiscrete-power-set-reals
+noncomputable example : TopologicalSpace (WithTopology (Set ℝ) ⊤) := inferInstance
+-- member indiscrete-power-set-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (Set ℝ) ⊤
+noncomputable example : TopologicalSpace (WithTopology (Set ℝ) ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology (Set ℝ) ⊤) := inferInstance
+example : Nontrivial (WithTopology (Set ℝ) ⊤) :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscretePowerSetReals_nontrivial
+-- indiscrete-power-set-reals: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- indiscrete-power-set-reals: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace (WithTopology (Set ℝ) ⊤)) :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscretePowerSetReals_not_biconnected
+-- indiscrete-power-set-reals: cardinality-at-most-2-to-c = true
+example : Cardinal.mk (WithTopology (Set ℝ) ⊤) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscretePowerSetReals_card_le_2_to_c
+-- indiscrete-power-set-reals: cardinality-c = false
+example : ¬(Cardinal.mk (WithTopology (Set ℝ) ⊤) = Cardinal.continuum) :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscretePowerSetReals_not_card_c
+-- indiscrete-power-set-reals: cardinality-less-than-c = false
+example : ¬(Cardinal.mk (WithTopology (Set ℝ) ⊤) < Cardinal.continuum) :=
+    TopologyByExample.SmallPropertySetWitnesses.indiscretePowerSetReals_not_card_lt_c
 -- indiscrete-reals
 noncomputable example : TopologicalSpace (WithTopology (ℝ) ⊤) := inferInstance
 -- member indiscrete-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℝ) ⊤
@@ -2460,6 +2566,38 @@ example : Nonempty TopologyByExample.OpenNatIndiscreteLoopCircle :=
 -- Condition nontrivial of open-nat-indiscrete-loop-circle
 example : Nontrivial TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.nontrivial
+-- pseudo-arc-plus-discrete-naturals
+noncomputable example : TopologicalSpace (TopologyByExample.PseudoArcConstruction.Space ⊕ ℕ) := inferInstance
+-- pseudocircle-plus-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.Pseudocircle ⊕ WithTopology Bool ⊤) := inferInstance
+-- pseudocircle-plus-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.Pseudocircle ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.pseudocirclePlusIndiscretePair_size]; norm_num
+-- punctured-pseudo-arc
+noncomputable example : TopologicalSpace TopologyByExample.PuncturedPseudoArc := inferInstance
+-- punctured-pseudo-arc: compact = false
+example : ¬(CompactSpace TopologyByExample.PuncturedPseudoArc) :=
+    TopologyByExample.PuncturedPseudoArc.not_compactSpace
+-- punctured-pseudo-arc: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PuncturedPseudoArc :=
+    TopologyByExample.PuncturedPseudoArc.isCompletelyMetrizableSpace
+-- punctured-pseudo-arc: connected = true
+example : PreconnectedSpace TopologyByExample.PuncturedPseudoArc :=
+    TopologyByExample.PuncturedPseudoArc.preconnectedSpace
+-- punctured-pseudo-arc: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.PuncturedPseudoArc) :=
+    TopologyByExample.PuncturedPseudoArc.not_hasCountableDispersionSet
+-- punctured-pseudo-arc: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.PuncturedPseudoArc :=
+    inferInstance
+-- punctured-pseudo-arc: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PuncturedPseudoArc :=
+    TopologyByExample.PuncturedPseudoArc.totallyPathDisconnectedSpace
+-- Condition nonempty of punctured-pseudo-arc
+example : Nonempty TopologyByExample.PuncturedPseudoArc :=
+    inferInstance
+-- rationals-plus-arens-space
+noncomputable example : TopologicalSpace (ℚ ⊕ TopologyByExample.ArensSpace) := inferInstance
 -- real-line-times-naturals
 noncomputable example : TopologicalSpace (ℝ × ℕ) := inferInstance
 -- real-line-times-naturals: admits-topological-group-structure = true
@@ -2676,6 +2814,11 @@ example : Nonempty TopologyByExample.RudinRealcompactification.Space :=
 -- Condition nontrivial of rudin-realcompactification
 example : Nontrivial TopologyByExample.RudinRealcompactification.Space :=
     inferInstance
+-- sierpinski-space-plus-indiscrete-pair
+noncomputable example : TopologicalSpace (Prop ⊕ WithTopology Bool ⊤) := inferInstance
+-- sierpinski-space-plus-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (Prop ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpacePlusIndiscretePair_size]
 -- sphere-stick
 noncomputable example : TopologicalSpace TopologyByExample.SphereStick := inferInstance
 -- sphere-stick: compact = true

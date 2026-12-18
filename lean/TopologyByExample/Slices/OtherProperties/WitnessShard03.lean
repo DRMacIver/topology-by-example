@@ -13,6 +13,7 @@ import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardCPlus
 import TopologyByExample.Cardinals.StandardNovakCharacter
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -3167,7 +3168,7 @@ private theorem factJENTAEOU43NR : TopologyByExample.TotallyPathDisconnectedSpac
 private theorem fact3YKYPXAZ3ZKD : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalanInitial :=
   propLogic2ONNXVYZFURY _ _ Shared00.fact7YEK5OTCC6NN (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.FranklinRajagopalanInitial)))
 private theorem factYH63BDNP45YY : TopologyByExample.TotallyPathDisconnectedSpace ℕ :=
-  propLogicVXPYTCAQVOBL _ _ _ Shared00.factHOXYCXMPGV2K Shared00.factJLP57V5TYRIU (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (ℕ)))
+  propLogic2ONNXVYZFURY _ _ Shared00.factUVHLNSEAZAAW (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (ℕ)))
 private theorem factKX7SBGAYTGF3 : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) :=
   propLogicDQ53D6FEWALC _ _ _ fact3YKYPXAZ3ZKD factYH63BDNP45YY («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.FranklinRajagopalanInitial)) (Y := (ℕ)))
 private theorem factA7Y4GYX6NRUT : TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) × (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ)) :=

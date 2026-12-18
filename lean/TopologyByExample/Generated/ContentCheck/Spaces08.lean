@@ -12,6 +12,7 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.Cardinals.StandardDominatingReal
@@ -136,12 +137,14 @@ public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -263,6 +266,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -299,6 +303,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineOrbits
 public import TopologyByExample.Theorems.SinglePointUnique
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
@@ -2032,6 +2037,11 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension Topolo
 -- Condition nonempty of open-extension-rigid-tree-layer
 example : Nonempty (TopologyByExample.OpenExtension TopologyByExample.RigidTreeLayer.X) :=
     inferInstance
+-- particular-point-finite-plus-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension Bool ⊕ WithTopology Bool ⊤) := inferInstance
+-- particular-point-finite-plus-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.ClosedExtension Bool ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinitePlusIndiscretePair_size]; norm_num
 -- point-plus-sierpinski
 noncomputable example : TopologicalSpace (Unit ⊕ Prop) := inferInstance
 -- point-plus-sierpinski: almost-discrete = true
@@ -2160,6 +2170,8 @@ example : Nonempty TopologyByExample.PseudoArcConstruction.Space :=
 -- Condition nontrivial of pseudo-arc
 example : Nontrivial TopologyByExample.PseudoArcConstruction.Space :=
     inferInstance
+-- rationals-plus-single-ultrafilter
+noncomputable example : TopologicalSpace (ℚ ⊕ TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) := inferInstance
 -- ray-extension-rudin-arc
 noncomputable example : TopologicalSpace TopologyByExample.RayExtensionRudinArc := inferInstance
 -- ray-extension-rudin-arc: coherent = true
@@ -2837,6 +2849,8 @@ assert_standard_axioms TopologyByExample.SineCurves.closure_sineCurve
 -- Condition nonempty of topologists-sine-curve
 example : Nonempty TopologyByExample.TopologistsSineCurve :=
     inferInstance
+-- torus-plus-discrete-supercontinuum
+noncomputable example : TopologicalSpace ((Circle × Circle) ⊕ TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum) := inferInstance
 -- ultrafilter-corkscrew-tree-unit
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeUnit := inferInstance
 -- ultrafilter-corkscrew-tree-unit: biconnected = true

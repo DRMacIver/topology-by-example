@@ -14,6 +14,7 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardCountDuplicate
 public import TopologyByExample.Cardinals.StandardCubeValues
@@ -97,6 +98,7 @@ public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -146,6 +148,7 @@ public import TopologyByExample.Spaces.PolBaire
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.RationalSequence
@@ -1017,6 +1020,35 @@ example : Nonempty (TopologyByExample.AlexandroffDuplicate TopologyByExample.Cou
 -- Condition nontrivial of duplicate-countable-branch-space
 example : Nontrivial (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) :=
     TopologyByExample.AlexandroffDuplicate.nontrivial
+-- four-point-asymmetric-fork
+noncomputable example : TopologicalSpace TopologyByExample.FourPointAsymmetricFork := inferInstance
+-- four-point-asymmetric-fork: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.FourPointAsymmetricFork) :=
+    TopologyByExample.FourPointAsymmetricFork.not_biconnected
+-- four-point-asymmetric-fork: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.FourPointAsymmetricFork :=
+    TopologyByExample.FourPointAsymmetricFork.completelyNormal
+-- four-point-asymmetric-fork: connected = true
+example : PreconnectedSpace TopologyByExample.FourPointAsymmetricFork :=
+    TopologyByExample.FourPointAsymmetricFork.connected
+-- four-point-asymmetric-fork: finite = true
+example : Finite TopologyByExample.FourPointAsymmetricFork :=
+    inferInstance
+-- four-point-asymmetric-fork: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.FourPointAsymmetricFork) :=
+    TopologyByExample.FourPointAsymmetricFork.not_hyperconnected
+-- four-point-asymmetric-fork: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.FourPointAsymmetricFork) :=
+    TopologyByExample.FourPointAsymmetricFork.not_semiregular
+-- four-point-asymmetric-fork: t0 = true
+example : T0Space TopologyByExample.FourPointAsymmetricFork :=
+    inferInstance
+-- four-point-asymmetric-fork: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FourPointAsymmetricFork :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fourPointAsymmetricFork_size]
+-- Condition nonempty of four-point-asymmetric-fork
+example : Nonempty TopologyByExample.FourPointAsymmetricFork :=
+    inferInstance
 -- franklin-rajagopalan-initial
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalanInitial := inferInstance
 -- Case 1 of franklin-rajagopalan-initial/cardinality-c: ch → cardinality-c = true
@@ -2190,6 +2222,11 @@ example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.I
 -- Condition nonempty of periodic-incidence-sum
 example : Nonempty TopologyByExample.Spaces.Incidence.Periodic.Y :=
     TopologyByExample.Spaces.Incidence.Periodic.System.inhabitedSum TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- pointed-five-point-fence-plus-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.PointedFivePointFence ⊕ WithTopology Bool ⊤) := inferInstance
+-- pointed-five-point-fence-plus-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.PointedFivePointFence ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.pointedFivePointFencePlusIndiscretePair_size]; norm_num
 -- pol-space
 noncomputable example : TopologicalSpace TopologyByExample.Pol.Space := inferInstance
 -- pol-space: cardinality-c = true
@@ -2234,6 +2271,11 @@ assert_standard_axioms TopologyByExample.Pol.isClosedEmbedding_baire
 -- Result pol-space/metrizable-initial-segments: Metrizability of the bounded subspaces
 noncomputable example := @TopologyByExample.Pol.metrizable_initial
 assert_standard_axioms TopologyByExample.Pol.metrizable_initial
+-- pseudocircle-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.Pseudocircle ⊕ Unit) := inferInstance
+-- pseudocircle-plus-point: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.Pseudocircle ⊕ Unit) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.pseudocirclePlusPoint_size]; norm_num
 -- punctured-rigid-square-sum
 noncomputable example : TopologicalSpace TopologyByExample.PuncturedRigidSquareSum.Space := inferInstance
 -- punctured-rigid-square-sum: cardinality-c = true

@@ -150,12 +150,27 @@ theorem cardinalityAtMostTwoToContinuum_of_wedge [TopologicalSpace X] [Topologic
     (mk_le_of_injective WedgeAt.inr_injective).trans h⟩
 
 /-- A disjoint sum has cardinality less than `𝔠` iff both summands do. -/
-theorem cardinalityLessThanContinuum_sum_iff :
-    #(X ⊕ Y) < (𝔠 : Cardinal.{u}) ↔ #X < 𝔠 ∧ #Y < 𝔠 := by
-  refine ⟨fun h ↦ ⟨(mk_le_of_injective Sum.inl_injective).trans_lt h,
-      (mk_le_of_injective Sum.inr_injective).trans_lt h⟩, fun ⟨hX, hY⟩ ↦ ?_⟩
-  rw [mk_sum, lift_id, lift_id]
-  exact add_lt_of_lt aleph0_le_continuum hX hY
+theorem cardinalityLessThanContinuum_sum_iff {X : Type u} {Y : Type v} :
+    #(X ⊕ Y) < (𝔠 : Cardinal.{max u v}) ↔
+      #X < (𝔠 : Cardinal.{u}) ∧ #Y < (𝔠 : Cardinal.{v}) := by
+  refine ⟨fun h ↦ ?_, fun ⟨hX, hY⟩ ↦ ?_⟩
+  · have hX : Cardinal.lift.{v, u} #X < Cardinal.lift.{v, u} (𝔠 : Cardinal.{u}) := by
+      have hle : Cardinal.lift.{v, u} #X ≤ #(X ⊕ Y) := by
+        rw [mk_sum]
+        exact le_self_add
+      exact hle.trans_lt (by simpa [lift_continuum] using h)
+    have hY : Cardinal.lift.{u, v} #Y < Cardinal.lift.{u, v} (𝔠 : Cardinal.{v}) := by
+      have hle : Cardinal.lift.{u, v} #Y ≤ #(X ⊕ Y) := by
+        rw [mk_sum]
+        exact le_add_self
+      exact hle.trans_lt (by simpa [lift_continuum] using h)
+    exact ⟨Cardinal.lift_lt.mp hX, Cardinal.lift_lt.mp hY⟩
+  · rw [mk_sum]
+    have hX' : Cardinal.lift.{v, u} #X < (𝔠 : Cardinal.{max u v}) := by
+      simpa [lift_continuum] using Cardinal.lift_lt.{u, v}.mpr hX
+    have hY' : Cardinal.lift.{u, v} #Y < (𝔠 : Cardinal.{max u v}) := by
+      simpa [lift_continuum] using Cardinal.lift_lt.{v, u}.mpr hY
+    exact add_lt_of_lt aleph0_le_continuum hX' hY'
 
 /-- A product of nonempty spaces has cardinality less than `𝔠` iff both factors do. -/
 theorem cardinalityLessThanContinuum_prod_iff {X : Type u} {Y : Type v}

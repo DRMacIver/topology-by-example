@@ -15,6 +15,7 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Cardinals.StandardLong
@@ -60,6 +61,7 @@ public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
 public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementClosure
@@ -82,6 +84,7 @@ public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.GoodManifoldPart05
@@ -99,6 +102,7 @@ public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MarkerSeparation
+public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -119,8 +123,10 @@ public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
+public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SmallFedorchuk
+public import TopologyByExample.Spaces.SmallPropertySetWitnesses
 public import TopologyByExample.Spaces.SolomonCovering
 public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonMaximality
@@ -134,6 +140,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.TorsionNormal
+public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.UniformCorkscrewCone
@@ -903,6 +910,8 @@ example : Nonempty TopologyByExample.BridgeProfiles.Corkscrew :=
 -- Condition nontrivial of bridge-tree-corkscrew
 example : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew :=
     inferInstance
+-- cantor-set-plus-metric-fan
+noncomputable example : TopologicalSpace ((ℕ → Bool) ⊕ TopologyByExample.MetricFan) := inferInstance
 -- circle-cross-real-projective-plane-oscillating-wedge
 noncomputable example : TopologicalSpace TopologyByExample.Wild.WTubeP := inferInstance
 -- circle-cross-real-projective-plane-oscillating-wedge: abelian-fundamental-group = true
@@ -1732,6 +1741,54 @@ example : ¬(3 ≤ Cardinal.mk Bool) :=
 -- finite-discrete: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine Bool :=
     TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+-- five-point-diamond-with-leaf-times-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.FivePointDiamondWithLeaf × WithTopology Bool ⊤) := inferInstance
+-- five-point-diamond-with-leaf-times-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FivePointDiamondWithLeaf × WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointDiamondWithLeafTimesIndiscretePair_size]; norm_num
+-- fort-supercontinuum
+noncomputable example : TopologicalSpace TopologyByExample.SmallPropertySetWitnesses.FortSupercontinuum := inferInstance
+-- fort-supercontinuum: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.SmallPropertySetWitnesses.FortSupercontinuum :=
+    TopologyByExample.SmallPropertySetWitnesses.fortSupercontinuum_almostDiscrete
+-- fort-supercontinuum: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.SmallPropertySetWitnesses.FortSupercontinuum ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.SmallPropertySetWitnesses.fortSupercontinuum_not_card_le_2_to_c
+-- fort-supercontinuum: compact = true
+example : CompactSpace TopologyByExample.SmallPropertySetWitnesses.FortSupercontinuum :=
+    TopologyByExample.SmallPropertySetWitnesses.fortSupercontinuum_compact
+-- fort-supercontinuum: t2 = true
+example : T2Space TopologyByExample.SmallPropertySetWitnesses.FortSupercontinuum :=
+    TopologyByExample.SmallPropertySetWitnesses.fortSupercontinuum_t2
+-- Condition nonempty of fort-supercontinuum
+example : Nonempty TopologyByExample.SmallPropertySetWitnesses.FortSupercontinuum :=
+    TopologyByExample.SmallPropertySetWitnesses.fortSupercontinuum_nonempty
+-- Condition nontrivial of fort-supercontinuum
+example : Nontrivial TopologyByExample.SmallPropertySetWitnesses.FortSupercontinuum :=
+    TopologyByExample.SmallPropertySetWitnesses.fortSupercontinuum_nontrivial
+-- four-point-chain
+noncomputable example : TopologicalSpace TopologyByExample.FourPointChain := inferInstance
+-- four-point-chain: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.FourPointChain) :=
+    TopologyByExample.FourPointChain.not_biconnected
+-- four-point-chain: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.FourPointChain :=
+    TopologyByExample.FourPointChain.completelyNormal
+-- four-point-chain: finite = true
+example : Finite TopologyByExample.FourPointChain :=
+    inferInstance
+-- four-point-chain: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.FourPointChain :=
+    TopologyByExample.FourPointChain.hyperconnected
+-- four-point-chain: t0 = true
+example : T0Space TopologyByExample.FourPointChain :=
+    inferInstance
+-- four-point-chain: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FourPointChain :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fourPointChain_size]
+-- Condition nonempty of four-point-chain
+example : Nonempty TopologyByExample.FourPointChain :=
+    inferInstance
 -- good-dowker-manifold
 noncomputable example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologicalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) := inferInstance
 -- good-dowker-manifold: arc-connected = true
@@ -2301,6 +2358,8 @@ example : Nonempty TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
 -- Condition nontrivial of knaster-omega-one-tychonoff-bouquet
 example : Nontrivial TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.nontrivial
+-- kulesza-space-plus-discrete-power-set-reals
+noncomputable example : TopologicalSpace (TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace ⊕ TopologyByExample.DiscreteSourceCardinalities.PowerSetReals) := inferInstance
 -- line-countably-many-origins
 noncomputable example : TopologicalSpace (TopologyByExample.LineWithOrigins ℕ) := inferInstance
 -- member line-countably-many-origins of lines-with-origins: hypothesis countable, infinite; witness I := ℕ
@@ -3607,6 +3666,11 @@ example : T2Space TopologyByExample.SequenceLinePreimageInBetaD :=
 -- Condition nonempty of sequence-line-preimage-in-beta-d
 example : Nonempty TopologyByExample.SequenceLinePreimageInBetaD :=
     inferInstance
+-- sierpinski-square-plus-indiscrete-pair
+noncomputable example : TopologicalSpace ((Prop × Prop) ⊕ WithTopology Bool ⊤) := inferInstance
+-- sierpinski-square-plus-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk ((Prop × Prop) ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquarePlusIndiscretePair_size]; norm_num
 -- small-fedorchuk
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.SmallFedorchuk.Space required_pos_diamond) := inferInstance
 -- small-fedorchuk: anticompact = true
@@ -4061,6 +4125,8 @@ example : ¬(T1Space TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Po
 -- torsion-homeo-non-compact-open-space: torsion-homeomorphism-group = true
 example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.torsion
+-- torus-plus-discrete-reals
+noncomputable example : TopologicalSpace ((Circle × Circle) ⊕ WithDiscreteTopology ℝ) := inferInstance
 -- torus-stick
 noncomputable example : TopologicalSpace TopologyByExample.TorusStick := inferInstance
 -- torus-stick: abelian-fundamental-group = true

@@ -209,6 +209,7 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FiniteOrbitsRank
+public import TopologyByExample.Theorems.FiniteT0Biconnected
 public import TopologyByExample.Theorems.FirstCountableGroup
 public import TopologyByExample.Theorems.FirstLocalOrder
 public import TopologyByExample.Theorems.FullNormality
@@ -364,6 +365,7 @@ public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityPathDisconnected
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SmallPropertySets
 public import TopologyByExample.Theorems.SorgenfreyPerfectProducts
 public import TopologyByExample.Theorems.SorgenfreyResidual
 public import TopologyByExample.Theorems.SpecializationContractions
@@ -1815,6 +1817,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [T2Space X] [BaireSpace 
 example (X : Type u) [TopologicalSpace X] [Countable X] [T2Space X] [BaireSpace X] [SequentialSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
     Finite X :=
     TopologyByExample.HomeoGroups.countable_baire_sequential_torsion_finite
+-- countable-t2-not-discrete-implies-not-toronto: Countable non-discrete Hausdorff spaces are not Toronto
+example (X : Type u) [TopologicalSpace X] [Countable X] [T2Space X] (h3 : ¬(DiscreteTopology X)) :
+    ¬(TopologyByExample.TorontoSpace X) :=
+    TopologyByExample.SmallPropertySets.not_torontoSpace_of_countable_t2_not_discrete h3
 -- countable-t2-slh-countable-homeo-implies-finite: Countable Hausdorff strongly locally homogeneous spaces with countably many homeomorphisms are finite
 example (X : Type u) [TopologicalSpace X] [Countable X] [T2Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
     Finite X :=
@@ -2022,10 +2028,22 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     WeaklyLocallyCompactSpace X :=
     inferInstance
+-- discrete-lt-three-implies-uniquely-homogeneous: Discrete spaces of at most two points are uniquely homogeneous
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.UniquelyHomogeneousSpace X :=
+    TopologyByExample.SmallPropertySets.uniquelyHomogeneous_of_discrete_lt_three h2
+-- discrete-nonempty-implies-not-locally-half-line: Nonempty discrete spaces are not locally half-line
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ¬(IsEmpty X)) :
+    ¬(TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) :=
+    TopologyByExample.LocalModels.not_charts_ici_of_discrete_nonempty h2
 -- discrete-pseudocompact-implies-omega-lindelof: A space that is discrete and pseudocompact is ω-Lindelöf
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [TopologyByExample.PseudocompactSpace X] :
     TopologyByExample.CoverGames.CountableSubcover .omega X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T840 _ _ inferInstance hn inferInstance)
+-- discrete-uncountable-implies-not-ordinal-space: Uncountable discrete spaces are not ordinal spaces
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ¬(Countable X)) :
+    ¬(TopologyByExample.OrdinalTopologySpace X) :=
+    TopologyByExample.SmallPropertySets.not_ordinalTopologySpace_of_uncountable_discrete h2
 -- disjoint-sum-countably-metacompact: Disjoint sums of countably metacompact spaces
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_sigma
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_sigma
@@ -2112,9 +2130,17 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] [TopologicalSpace.SeparableSpace X] :
     TopologicalSpace.PseudoMetrizableSpace X :=
     TopologyByExample.SatD.embedsInWGroup_separable_pseudoMetrizable
+-- empty-space-implies-locally-one-euclidean: The empty space is locally one-Euclidean
+example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
+    TopologyByExample.LocalModels.Charts X ℝ :=
+    TopologyByExample.LocalModels.charts_of_isEmpty
 -- fan-obstructs-alpha-4: Convergent sequences whose diagonals avoid the limit obstruct $\alpha_{4}$
 noncomputable example := @TopologyByExample.Alpha.not_four_of_fan
 assert_standard_axioms TopologyByExample.Alpha.not_four_of_fan
+-- finite-biconnected-not-ed-implies-t0: Non-extremally-disconnected finite biconnected spaces are T₀
+example (X : Type u) [TopologicalSpace X] [Finite X] [TopologyByExample.BiconnectedSpace X] (h3 : ¬(ExtremallyDisconnected X)) :
+    T0Space X :=
+    TopologyByExample.FiniteT0.t0Space_of_finite_biconnected_not_ed h3
 -- finite-cantor-bendixson-rank-implies-countable-dimensional: Spaces of finite Cantor–Bendixson rank are countable-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
     TopologyByExample.CountableDimensionalSpace X :=
@@ -4939,5 +4965,9 @@ example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [ZeroDimensionalSpac
 example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [LocallyCompactSpace X] :
     PrespectralSpace X :=
     TopologyByExample.prespectralSpace_of_zeroDimensional_of_locallyCompact
+-- zero-dimensional-second-countable-t2-implies-ultrametrizable: Second countable zero-dimensional Hausdorff spaces are ultrametrizable
+example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T2Space X] :
+    TopologyByExample.UltrametrizableSpace X :=
+    TopologyByExample.SmallPropertySets.ultrametrizableSpace_of_zeroDimensional_secondCountable_t2
 
 end TopologyByExample.Generated.ContentCheck.Theorems00

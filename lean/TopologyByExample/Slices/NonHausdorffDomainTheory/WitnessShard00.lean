@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.NonHausdorffDomainTheory.WitnessCore
 import TopologyByExample.Slices.NonHausdorffDomainTheory.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
@@ -3279,7 +3280,7 @@ private theorem factANVHCE2H6HQL : BaireSpace (spVAM4ULGAPNPM) :=
 private theorem factC4IMNVMPGLFD : T0Space (spVAM4ULGAPNPM) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact3LZTLRILLSOZ Shared00.factFXLCPT3ASATC («conditional_rule.sum-t0» (X := (TopologyByExample.NatTopScottSpace)) (Y := (WithDiscreteTopology ℝ)))
 private theorem factFFDUYEPF7QTO : TopologyByExample.KCSpace (WithDiscreteTopology ℝ) :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factYZ7D7U77WUOJ (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (WithDiscreteTopology ℝ)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.factZU2GHNIJ6TI6 Shared00.fact3Z77GXP242FF (fun h1 _ ↦ «conditional_rule.locally-n-euclidean-ultraparacompact-implies-kc-space» (X := (WithDiscreteTopology ℝ)) (h1 := h1))
 private theorem factJ2TQB3QVKMVZ : ¬(TopologyByExample.TDSpace (spUUMMSKQUAL6T)) :=
   propLogicNKU4AAMQSKQG _ _ Shared00.factDWYTVFNJFYLU («conditional_rule.closed-extension-t-d» (X := ((TopologyByExample.RealScottSpace) × (TopologyByExample.CantorTwoOriginsSpace))))
 set_option maxHeartbeats 0 in

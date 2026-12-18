@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.PolishSpaces.WitnessCore
 import TopologyByExample.Slices.PolishSpaces.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -45,6 +47,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedExamples
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -91,6 +94,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalOrder
@@ -123,7 +127,6 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
-import TopologyByExample.Theorems.Refinements
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -1142,10 +1145,10 @@ private theorem factEBDD56EPVCUW : TopologyByExample.CountableDimensionalSpace (
   propLogicZ5QG5UVBVFQI _ _ _ Shared01.factZDS34OKY6BV2 Shared01.factI7SISAFIDX6O (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℕ → Bool)) (Y := (TopologyByExample.MetricFan)))
 private theorem factSTV7DJ2GZL7Y : TopologyByExample.CountableDimensionalSpace (spNSKPYBFQ5GEF) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factEBDD56EPVCUW Shared01.factF3NDL6KG3L52 («conditional_rule.sum-countable-dimensional» (X := (spWUWHYI2UAGK5)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
-private theorem factCGDW42YL6XKR : TopologyByExample.UltraparacompactSpace (spWUWHYI2UAGK5) :=
-  propLogicILAKSUV5ZV37 _ _ _ factMLKYRTPTJR5D fact3RHRF2MUAWU2 (fun _ _ ↦ «conditional_rule.zero-dimensional-lindelof-implies-ultraparacompact» (X := (spWUWHYI2UAGK5)))
+private theorem factRAOJETDHWNZA : TopologyByExample.UltrametrizableSpace (spWUWHYI2UAGK5) :=
+  propLogicRES3K6QNYAUL _ _ _ _ factMLKYRTPTJR5D factPZV6RQDNEIOV factYLZKWVKPHAEN (fun _ _ _ ↦ «conditional_rule.zero-dimensional-second-countable-t2-implies-ultrametrizable» (X := (spWUWHYI2UAGK5)))
 private theorem factMPQLLF2ZZUF4 : TopologyByExample.UltranormalSpace (spWUWHYI2UAGK5) :=
-  propLogicOVQ5B3QYRHE2 _ _ factCGDW42YL6XKR (fun _ ↦ «conditional_rule.ultraparacompact-implies-ultranormal» (X := (spWUWHYI2UAGK5)))
+  propLogic2ONNXVYZFURY _ _ factRAOJETDHWNZA (fun _ ↦ «conditional_rule.ultrametrizable-implies-ultranormal» (X := (spWUWHYI2UAGK5)))
 private theorem fact4L6TW7NZ7AAM : TopologyByExample.WeaklyInfiniteDimensionalSpace (spWUWHYI2UAGK5) :=
   propLogic2ONNXVYZFURY _ _ factMPQLLF2ZZUF4 (fun _ ↦ «conditional_rule.ultranormal-implies-weakly-infinite-dimensional» (X := (spWUWHYI2UAGK5)))
 private theorem fact32IRFLY5J6S3 : TopologyByExample.WeaklyInfiniteDimensionalSpace (spNSKPYBFQ5GEF) :=

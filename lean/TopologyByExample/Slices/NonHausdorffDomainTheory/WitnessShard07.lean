@@ -15,6 +15,7 @@ import TopologyByExample.Cardinals.StandardLines
 import TopologyByExample.Cardinals.StandardQualitative
 import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone

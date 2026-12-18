@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.PolishSpaces.WitnessCore
 import TopologyByExample.Slices.PolishSpaces.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -47,6 +49,7 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -95,6 +98,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -1736,10 +1740,10 @@ private theorem factNOZOHBKBKVS3 : TopologyByExample.CountableDimensionalSpace (
   propLogicNA4FZDH3CX7X _ _ _ factI7SISAFIDX6O Shared00.factZDS34OKY6BV2 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (TopologyByExample.MetricFan)) (Y := (ℕ → Bool)))
 private theorem fact4D5MNYZIMH24 : TopologyByExample.CountableDimensionalSpace (sp34VOCRSYYAJ5) :=
   propLogicKINAS5AIREAH _ _ _ Shared00.factEHKAO3LN3XCQ factNOZOHBKBKVS3 («conditional_rule.sum-countable-dimensional» (X := (ℝ)) (Y := ((TopologyByExample.MetricFan) × (ℕ → Bool))))
-private theorem factDHBPPU7QZ6PZ : TopologyByExample.UltraparacompactSpace ((TopologyByExample.MetricFan) × (ℕ → Bool)) :=
-  propLogicILAKSUV5ZV37 _ _ _ factTCVMP7WSMKD2 factEJJLORJ7V7YQ (fun _ _ ↦ «conditional_rule.zero-dimensional-lindelof-implies-ultraparacompact» (X := ((TopologyByExample.MetricFan) × (ℕ → Bool))))
+private theorem fact7BYQG6I26H6S : TopologyByExample.UltrametrizableSpace ((TopologyByExample.MetricFan) × (ℕ → Bool)) :=
+  propLogicRES3K6QNYAUL _ _ _ _ factTCVMP7WSMKD2 factB4CJLCVP22AF factUPAWN3HK3JLI (fun _ _ _ ↦ «conditional_rule.zero-dimensional-second-countable-t2-implies-ultrametrizable» (X := ((TopologyByExample.MetricFan) × (ℕ → Bool))))
 private theorem factY4D274B3NAVJ : TopologyByExample.UltranormalSpace ((TopologyByExample.MetricFan) × (ℕ → Bool)) :=
-  propLogicOVQ5B3QYRHE2 _ _ factDHBPPU7QZ6PZ (fun _ ↦ «conditional_rule.ultraparacompact-implies-ultranormal» (X := ((TopologyByExample.MetricFan) × (ℕ → Bool))))
+  propLogic2ONNXVYZFURY _ _ fact7BYQG6I26H6S (fun _ ↦ «conditional_rule.ultrametrizable-implies-ultranormal» (X := ((TopologyByExample.MetricFan) × (ℕ → Bool))))
 private theorem fact65G3HQVG2KNE : TopologyByExample.WeaklyInfiniteDimensionalSpace ((TopologyByExample.MetricFan) × (ℕ → Bool)) :=
   propLogic2ONNXVYZFURY _ _ factY4D274B3NAVJ (fun _ ↦ «conditional_rule.ultranormal-implies-weakly-infinite-dimensional» (X := ((TopologyByExample.MetricFan) × (ℕ → Bool))))
 private theorem factKLU5THEZCEOQ : TopologyByExample.WeaklyInfiniteDimensionalSpace (sp34VOCRSYYAJ5) :=

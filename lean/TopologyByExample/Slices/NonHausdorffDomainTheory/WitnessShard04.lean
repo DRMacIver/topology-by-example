@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.NonHausdorffDomainTheory.WitnessCore
 import TopologyByExample.Slices.NonHausdorffDomainTheory.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
@@ -3913,7 +3914,7 @@ private theorem fact5FDTUECUPDFY : ZeroDimensionalSpace TopologyByExample.Metric
 private theorem factT5HDLNFXRXI2 : AlexandrovDiscrete ℕ :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact276S4DMEXZMQ Shared00.factBDRKDOJASCVW (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (ℕ)))
 private theorem factSRGHUMYQUQM3 : TopologyByExample.BSpace ℕ :=
-  propLogic2ONNXVYZFURY _ _ factT5HDLNFXRXI2 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (ℕ)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.factCYLY27RV5ZLM Shared00.factJY2G4VY62ZXB (fun h1 _ ↦ «conditional_rule.locally-n-euclidean-scattered-implies-b-space» (X := (ℕ)) (h1 := h1))
 private theorem factBECOHXBUB5E4 : TopologyByExample.CSpace ℕ :=
   propLogic2ONNXVYZFURY _ _ factSRGHUMYQUQM3 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (ℕ)))
 private theorem factDZ47AIUWUCEJ : ¬(TopologyByExample.TDSpace (spCUBBMVFWINYF)) :=

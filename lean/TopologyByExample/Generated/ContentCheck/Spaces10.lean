@@ -14,6 +14,7 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardCountDuplicate
@@ -44,6 +45,8 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CWCompactLandmarks
@@ -68,6 +71,7 @@ public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofinitePointExamples
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
@@ -97,13 +101,16 @@ public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ErdosStars
+public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.HewittTelophase
+public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IntervalTwoPoints
+public import TopologyByExample.Spaces.LocallyCompactPolishWave2
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
@@ -113,6 +120,7 @@ public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.NonUrysohnMinimal
 public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.OmegaOnePointMillerSet
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
@@ -122,10 +130,14 @@ public import TopologyByExample.Spaces.PolishLineGap
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.RayExtensionBernsteinCone
+public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RefinedErdosInfinity
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidTreeProperties
+public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SmallPropertySetWitnesses
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StrongUltrafilter
@@ -323,6 +335,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
@@ -673,6 +686,8 @@ example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WTub
 -- Condition nonempty of circle-cross-three-sphere-oscillating-wedge
 example : Nonempty TopologyByExample.Wild.WTube3 :=
     inferInstance
+-- circle-plus-discrete-reals
+noncomputable example : TopologicalSpace (Circle ⊕ WithDiscreteTopology ℝ) := inferInstance
 -- circle-rp3-cylinder
 noncomputable example : TopologicalSpace ((Circle × TopologyByExample.RealProjectiveThreeSpace) × unitInterval) := inferInstance
 -- circle-rp3-cylinder: homogeneous = false
@@ -700,6 +715,8 @@ assert_standard_axioms TopologyByExample.BookEmbeddings.no_ambient_homeomorph
 -- Result closed-interval-two-points/two-arrangements: Two real arrangements of an interval and two isolated points
 noncomputable example := @TopologyByExample.IntervalTwoPoints.arrangementsHomeomorph
 assert_standard_axioms TopologyByExample.IntervalTwoPoints.arrangementsHomeomorph
+-- closed-topologists-sine-curve-times-real-line-plus-point
+noncomputable example : TopologicalSpace ((TopologyByExample.ClosedTopologistsSineCurve × ℝ) ⊕ Unit) := inferInstance
 -- cofinite-nat-chain
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteNatChain := inferInstance
 -- cofinite-nat-chain: coherent = true
@@ -1762,6 +1779,44 @@ example : TopologyByExample.TorsionFreeHomologySpace (TopologyByExample.FigureEi
 -- figure-eight-cross-three-sphere: trivial-first-homology = false
 example : ¬(TopologyByExample.TrivialFirstHomologySpace (TopologyByExample.FigureEight × TopologyByExample.ThreeSphere)) :=
     TopologyByExample.GraphProducts.ThreeSphere.firstHomology
+-- five-point-diamond-with-leaf-plus-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.FivePointDiamondWithLeaf ⊕ WithTopology Bool ⊤) := inferInstance
+-- five-point-diamond-with-leaf-plus-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FivePointDiamondWithLeaf ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointDiamondWithLeafPlusIndiscretePair_size]; norm_num
+-- five-point-fence
+noncomputable example : TopologicalSpace TopologyByExample.FivePointFence := inferInstance
+-- five-point-fence: connected = true
+example : PreconnectedSpace TopologyByExample.FivePointFence :=
+    TopologyByExample.FivePointFence.connected
+-- five-point-fence: finite = true
+example : Finite TopologyByExample.FivePointFence :=
+    inferInstance
+-- five-point-fence: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.FivePointFence :=
+    TopologyByExample.FivePointFence.semiregular
+-- five-point-fence: t0 = true
+example : T0Space TopologyByExample.FivePointFence :=
+    inferInstance
+-- five-point-fence: ultraconnected = false
+example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.FivePointFence) :=
+    TopologyByExample.FivePointFence.not_ultraconnected
+-- five-point-fence: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FivePointFence :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointFence_size]; norm_num
+-- Condition nonempty of five-point-fence
+example : Nonempty TopologyByExample.FivePointFence :=
+    inferInstance
+-- five-point-fence-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.FivePointFence ⊕ Unit) := inferInstance
+-- five-point-fence-plus-point: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FivePointFence ⊕ Unit) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointFencePlusPoint_size]; norm_num
+-- five-point-fence-times-indiscrete-pair
+noncomputable example : TopologicalSpace (TopologyByExample.FivePointFence × WithTopology Bool ⊤) := inferInstance
+-- five-point-fence-times-indiscrete-pair: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.FivePointFence × WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Unfloored.Examples.fivePointFenceTimesIndiscretePair_size]; norm_num
 -- gustin-sequence-space
 noncomputable example : TopologicalSpace TopologyByExample.Gustin := inferInstance
 -- gustin-sequence-space: biconnected = false
@@ -1920,6 +1975,8 @@ example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension
 -- indiscrete-three-open-extension: at-least-four-points = true
 example : 4 ≤ Cardinal.mk (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) :=
     by rw [TopologyByExample.Cardinals.Sizes.indiscreteThreeOpenExtension]
+-- kulesza-space-plus-discrete-supercontinuum
+noncomputable example : TopologicalSpace (TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace ⊕ TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum) := inferInstance
 -- measure-algebra-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraTwoToC.Space := inferInstance
 -- measure-algebra-two-to-c: cardinality-at-most-2-to-c = false
@@ -2426,6 +2483,106 @@ example : Nonempty TopologyByExample.OmegaOneTailLongCircle :=
 -- Condition nontrivial of omega-one-tail-long-circle
 example : Nontrivial TopologyByExample.OmegaOneTailLongCircle :=
     TopologyByExample.OmegaOneTailLongCircle.nontrivial
+-- omega-squared-plus-one
+noncomputable example : TopologicalSpace (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaSquaredSuccessor) := inferInstance
+-- member omega-squared-plus-one of countable-ordinal-spaces: hypothesis countable, above-omega, successor; witness α := TopologyByExample.SmallPropertySetWitnesses.omegaSquaredSuccessor
+example : Countable (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaSquaredSuccessor) :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaSquared_countable
+example : Ordinal.omega0 < TopologyByExample.SmallPropertySetWitnesses.omegaSquaredSuccessor :=
+    TopologyByExample.SmallPropertySetWitnesses.omega_lt_omegaSquared
+example : ¬Order.IsSuccLimit TopologyByExample.SmallPropertySetWitnesses.omegaSquaredSuccessor :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaSquared_not_limit
+-- omega-squared-plus-one: compact = true, from countable-ordinal-spaces/compact, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    CompactSpace (Set.Iio α) := by
+  exact TopologyByExample.OrdinalSpace.compactSpace h_successor
+-- omega-squared-plus-one: countable = true, from countable-ordinal-spaces/countable, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    Countable (Set.Iio α) := by
+  exact inferInstance
+-- omega-squared-plus-one: linearly-orderable = true, from countable-ordinal-spaces/linearly-orderable, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    ∃ o : LinearOrder (Set.Iio α), @OrderTopology (Set.Iio α) _ o.toPreorder := by
+  exact TopologyByExample.OrdinalSpace.linearlyOrderable
+-- omega-squared-plus-one: nonempty = true, from countable-ordinal-spaces/nonempty, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    Nonempty (Set.Iio α) := by
+  exact ⟨⟨0, Ordinal.omega0_pos.trans h_above_omega⟩⟩
+-- omega-squared-plus-one: discrete = false, from countable-ordinal-spaces/not-discrete, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    ¬(DiscreteTopology (Set.Iio α)) := by
+  exact TopologyByExample.OrdinalSpace.not_discreteTopology h_above_omega
+-- omega-squared-plus-one: ordinal-space = true, from countable-ordinal-spaces/ordinal-space, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    TopologyByExample.OrdinalTopologySpace (Set.Iio α) := by
+  exact TopologyByExample.OrdinalSpace.ordinalTopology
+-- omega-squared-plus-one: scattered = true, from countable-ordinal-spaces/scattered, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    TopologyByExample.ScatteredSpace (Set.Iio α) := by
+  exact TopologyByExample.OrdinalSpace.scatteredSpace
+-- omega-squared-plus-one: weakly-locally-compact = true, from countable-ordinal-spaces/weakly-locally-compact, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    WeaklyLocallyCompactSpace (Set.Iio α) := by
+  exact TopologyByExample.OrdinalSpace.weaklyLocallyCompactSpace
+-- omega-squared-plus-one: almost-discrete = false
+example : ¬(TopologyByExample.AlmostDiscreteSpace (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaSquaredSuccessor)) :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaSquared_not_almostDiscrete
+-- omega-squared-plus-one: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaSquaredSuccessor) :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaSquared_finiteCBRank
+-- omega-squared-plus-one: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaSquaredSuccessor) :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaSquared_hfpp
+-- omega-to-omega-plus-one
+noncomputable example : TopologicalSpace (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaToOmegaSuccessor) := inferInstance
+-- member omega-to-omega-plus-one of countable-ordinal-spaces: hypothesis countable, above-omega, successor; witness α := TopologyByExample.SmallPropertySetWitnesses.omegaToOmegaSuccessor
+example : Countable (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaToOmegaSuccessor) :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaToOmega_countable
+example : Ordinal.omega0 < TopologyByExample.SmallPropertySetWitnesses.omegaToOmegaSuccessor :=
+    TopologyByExample.SmallPropertySetWitnesses.omega_lt_omegaToOmega
+example : ¬Order.IsSuccLimit TopologyByExample.SmallPropertySetWitnesses.omegaToOmegaSuccessor :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaToOmega_not_limit
+-- omega-to-omega-plus-one: compact = true, from countable-ordinal-spaces/compact, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    CompactSpace (Set.Iio α) := by
+  exact TopologyByExample.OrdinalSpace.compactSpace h_successor
+-- omega-to-omega-plus-one: countable = true, from countable-ordinal-spaces/countable, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    Countable (Set.Iio α) := by
+  exact inferInstance
+-- omega-to-omega-plus-one: linearly-orderable = true, from countable-ordinal-spaces/linearly-orderable, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    ∃ o : LinearOrder (Set.Iio α), @OrderTopology (Set.Iio α) _ o.toPreorder := by
+  exact TopologyByExample.OrdinalSpace.linearlyOrderable
+-- omega-to-omega-plus-one: nonempty = true, from countable-ordinal-spaces/nonempty, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    Nonempty (Set.Iio α) := by
+  exact ⟨⟨0, Ordinal.omega0_pos.trans h_above_omega⟩⟩
+-- omega-to-omega-plus-one: discrete = false, from countable-ordinal-spaces/not-discrete, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    ¬(DiscreteTopology (Set.Iio α)) := by
+  exact TopologyByExample.OrdinalSpace.not_discreteTopology h_above_omega
+-- omega-to-omega-plus-one: ordinal-space = true, from countable-ordinal-spaces/ordinal-space, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    TopologyByExample.OrdinalTopologySpace (Set.Iio α) := by
+  exact TopologyByExample.OrdinalSpace.ordinalTopology
+-- omega-to-omega-plus-one: scattered = true, from countable-ordinal-spaces/scattered, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    TopologyByExample.ScatteredSpace (Set.Iio α) := by
+  exact TopologyByExample.OrdinalSpace.scatteredSpace
+-- omega-to-omega-plus-one: weakly-locally-compact = true, from countable-ordinal-spaces/weakly-locally-compact, for every parameter of the hypothesis
+example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
+    WeaklyLocallyCompactSpace (Set.Iio α) := by
+  exact TopologyByExample.OrdinalSpace.weaklyLocallyCompactSpace
+-- omega-to-omega-plus-one: almost-discrete = false
+example : ¬(TopologyByExample.AlmostDiscreteSpace (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaToOmegaSuccessor)) :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaToOmega_not_almostDiscrete
+-- omega-to-omega-plus-one: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaToOmegaSuccessor)) :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaToOmega_not_finiteCBRank
+-- omega-to-omega-plus-one: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty (Set.Iio TopologyByExample.SmallPropertySetWitnesses.omegaToOmegaSuccessor) :=
+    TopologyByExample.SmallPropertySetWitnesses.omegaToOmega_hfpp
 -- one-point-space
 noncomputable example : TopologicalSpace Unit := inferInstance
 -- one-point-space: admits-topological-group-structure = true
@@ -2614,6 +2771,29 @@ example : Nonempty TopologyByExample.OpenNatSierpinskiCircle :=
 -- Condition nontrivial of open-nat-sierpinski-circle
 example : Nontrivial TopologyByExample.OpenNatSierpinskiCircle :=
     TopologyByExample.OpenNatSierpinskiCircle.nontrivial
+-- punctured-extended-topologists-sine-curve
+noncomputable example : TopologicalSpace TopologyByExample.PuncturedExtendedSineCurve := inferInstance
+-- punctured-extended-topologists-sine-curve: compact = false
+example : ¬(CompactSpace TopologyByExample.PuncturedExtendedSineCurve) :=
+    TopologyByExample.PuncturedExtendedSineCurve.not_compactSpace
+-- punctured-extended-topologists-sine-curve: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PuncturedExtendedSineCurve :=
+    TopologyByExample.PuncturedExtendedSineCurve.isCompletelyMetrizableSpace
+-- punctured-extended-topologists-sine-curve: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.PuncturedExtendedSineCurve :=
+    TopologyByExample.PuncturedExtendedSineCurve.hasCountableDispersionSet
+-- punctured-extended-topologists-sine-curve: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.PuncturedExtendedSineCurve :=
+    inferInstance
+-- punctured-extended-topologists-sine-curve: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.PuncturedExtendedSineCurve) :=
+    TopologyByExample.PuncturedExtendedSineCurve.not_locallyConnectedSpace
+-- punctured-extended-topologists-sine-curve: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.PuncturedExtendedSineCurve :=
+    TopologyByExample.PuncturedExtendedSineCurve.pathPreconnectedSpace
+-- Condition nonempty of punctured-extended-topologists-sine-curve
+example : Nonempty TopologyByExample.PuncturedExtendedSineCurve :=
+    inferInstance
 -- radial-metric
 noncomputable example : TopologicalSpace TopologyByExample.RadialMetric := inferInstance
 -- radial-metric: cardinality-c = true
@@ -3010,6 +3190,12 @@ example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega
 -- second-limit-ordinal: door = false
 example : ¬(TopologyByExample.DoorSpace (Set.Iio TopologyByExample.OrdinalSpace.secondLimitSuccessor)) :=
     TopologyByExample.OrdinalSpace.secondLimit_not_door
+-- second-limit-ordinal: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace (Set.Iio TopologyByExample.OrdinalSpace.secondLimitSuccessor) :=
+    TopologyByExample.SmallPropertySetWitnesses.secondLimitOrdinal_finiteCBRank
+-- second-limit-ordinal: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Set.Iio TopologyByExample.OrdinalSpace.secondLimitSuccessor)) :=
+    TopologyByExample.SmallPropertySetWitnesses.secondLimitOrdinal_not_hfpp
 -- seq-compact-non-urysohn-hausdorff
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff := inferInstance
 -- seq-compact-non-urysohn-hausdorff: baire = true
