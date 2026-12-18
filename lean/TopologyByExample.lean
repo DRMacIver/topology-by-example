@@ -1912,6 +1912,7 @@ public import TopologyByExample.Theorems.OrderedRecognitionLoop
 public import TopologyByExample.Theorems.LongRecognition
 public import TopologyByExample.Theorems.LongRecognitionClassification
 public import TopologyByExample.Theorems.LongRecognitionValues
+public import TopologyByExample.Theorems.LongCircleRecognition
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrderedShrinking
 public import TopologyByExample.Theorems.OrderedTreeProperties
