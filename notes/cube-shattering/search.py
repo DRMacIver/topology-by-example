@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pysat.examples.rc2 import RC2
 from pysat.formula import WCNF
+from pysat.solvers import Solver
 
 from topology_by_example.content import load_content
 from topology_by_example.modelcount import count_models
@@ -22,7 +23,31 @@ RULES = {
     "injectively-path-connected-isolated-implies-subsingleton",
     "connected-locally-injectively-path-connected-isolated-implies-subsingleton",
 }
-# SHA-256 of sorted property names and sorted clauses before adding the four results.
+FIRST_NINE = {
+    "hyperconnected-isolated-implies-countable-pi-weight",
+    "hyperconnected-isolated-implies-homeomorphism-fixed-point",
+    "locally-countable-locally-injectively-path-connected-implies-discrete",
+    "locally-injectively-path-connected-isolated-implies-closed-point",
+    "t0-focal-point-implies-homeomorphism-fixed-point",
+    "t0-generic-point-implies-homeomorphism-fixed-point",
+    "t0-torsion-finitely-many-orbits-implies-d-space",
+    "td-generic-point-implies-isolated-point",
+    "ultraconnected-closed-point-implies-homeomorphism-fixed-point",
+}
+ELEMENTARY_RULES = FIRST_NINE | {
+    "core-compact-network-meta-lindelof-implies-para-lindelof",
+    "core-compact-sigma-locally-finite-network-implies-countable-tightness",
+    "locally-countable-baire-td-ccc-implies-countable-pi-weight",
+    "locally-countable-baire-td-implies-countable-pi-character",
+    "locally-countable-meta-lindelof-implies-para-lindelof",
+    "locally-countable-second-category-td-implies-isolated-point",
+    "nonempty-t0-torsion-finitely-many-orbits-implies-closed-point",
+    "open-orbits-isolated-implies-closed-point",
+    "weakly-lindelof-core-compact-network-implies-separable",
+    "weakly-lindelof-locally-countable-implies-separable",
+    "weakly-lindelof-weakly-locally-compact-network-implies-separable",
+}
+# SHA-256 of sorted property names and sorted clauses before adding the original four results.
 SAVED = {
     "a4d86878cc455541850ca567dbc30ab88637930e0521352e4190d8f5021c0897": "cube.json",
     "dac49160380e48c9c83ecd195662c0ae9e1f2d3a70029e95f717fbeca5e3158a": "cube-c10162590.json",
@@ -85,6 +110,7 @@ def describe(names, fixed):
 
 def survivors(n, fixed, extra):
     """Enumerate just the relevant free coordinates, then restore the other factors of two."""
+    extra = [c for c in extra if fixed.isdisjoint(c)]
     relevant = {abs(x) for c in extra for x in c} - set(map(abs, fixed))
     count = 0
     for values in product(*[(i, -i) for i in sorted(relevant)]):
@@ -106,13 +132,21 @@ def union_count(n, cubes, extra):
 
 def replay(content, theory, after, args):
     # Recompute the characterisation clauses as well as the explicit implications.
-    old = replace(content, theorems={k: v for k, v in content.theorems.items() if k not in RULES})
+    rules = ELEMENTARY_RULES if args.elementary else RULES
+    old = replace(content, theorems={k: v for k, v in content.theorems.items() if k not in rules})
     before = clauses(extract_theory_cnf(old), args.all_contexts)
     digest = hashlib.sha256(json.dumps([theory.all_props, before]).encode()).hexdigest()
     print("Baseline SHA-256:", digest)
     extra = sorted(set(after) - set(before))
-    if len(extra) != len(RULES) or set(before) - set(after):
-        raise ValueError("Expected exactly four additional clauses")
+    if len(extra) != len(rules) or set(before) - set(after):
+        raise ValueError(f"Expected exactly {len(rules)} additional clauses")
+    with Solver(name="g4", bootstrap_with=before) as solver:
+        gaps = sum(solver.solve(assumptions=[-x for x in c]) for c in extra)
+    essential = 0
+    for c in extra:
+        with Solver(name="g4", bootstrap_with=[d for d in after if d != c]) as solver:
+            essential += solver.solve(assumptions=[-x for x in c])
+    print("Not implied before:", gaps, "Still needed alongside the other additions:", essential)
 
     n = theory.nvars
     support = sorted({abs(x) for c in extra for x in c})
@@ -130,11 +164,21 @@ def replay(content, theory, after, args):
         print(pattern, fraction, f"({counts[pattern]} cubes)" if args.census else "")
     print("Largest fraction left:", max(results.values()))
     if args.census:
+        histogram = Counter()
+        for pattern, count in counts.items():
+            histogram[results[pattern]] += count
+        for fraction, count in sorted(histogram.items()):
+            print(f"{count} cubes retain {fraction} of their assignments")
         fixed_sets = {frozenset(map(abs, cube)) for cube in cubes}
         print(len(cubes), "cubes with", len(fixed_sets), "distinct sets of free properties")
         print("Always free:", n - len(set().union(*fixed_sets)))
         print("Union before and after:", union_count(n, cubes, []), union_count(n, cubes, extra))
     if args.global_count:
+        if args.elementary:
+            omit = ELEMENTARY_RULES - FIRST_NINE
+            first = replace(content, theorems={k: v for k, v in content.theorems.items() if k not in omit})
+            middle = clauses(extract_theory_cnf(first), args.all_contexts)
+            print("All rows after the first nine:", exact_model_count(n, middle)[0])
         print("All rows before and after:", exact_model_count(n, before)[0],
               exact_model_count(n, after)[0])
     if digest in SAVED:
@@ -150,6 +194,8 @@ def replay(content, theory, after, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", action="store_true", help="measure the four rules on this checkout")
+    parser.add_argument("--elementary", action="store_true",
+                        help="replay the twenty elementary exclusions instead of the original four")
     parser.add_argument("--census", action="store_true", help="replay and count all original cubes")
     parser.add_argument("--global-count", action="store_true",
                         help="replay and count the entire theory before and after (needs pyganak)")
@@ -163,7 +209,7 @@ def main():
         parser.error("\n".join(content.problems))
     theory = extract_theory_cnf(content)
     after = clauses(theory, args.all_contexts)
-    if args.replay or args.census or args.global_count:
+    if args.replay or args.elementary or args.census or args.global_count:
         replay(content, theory, after, args)
     fixed = next(maxima(theory.nvars, after), None)
     if fixed is None:

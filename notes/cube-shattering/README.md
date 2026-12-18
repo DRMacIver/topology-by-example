@@ -6,7 +6,10 @@ Four implications rule out **68.75%** of its assignments. They remove
 dimension to **44**. A repeat on `c10162590` below illustrates why the
 dimension can also stay put after a large reduction.
 
-Both experiments use all 305 properties. Every count is an external
+The [elementary exclusions](#elementary-exclusions) below remove a further
+**5.82%** of the profiles left after the repeat.
+
+All experiments use all 305 properties. Every count is an external
 computation on the Lean-verified implications and clauses induced by
 characterisations. A surviving assignment still needs a topological witness.
 
@@ -114,6 +117,48 @@ On the first baseline the union of maximum cubes accounts for only
 lie outside that union. The value of a maximum cube in this experiment
 was to expose missing implications that apply much more widely.
 
+## Elementary exclusions
+
+Starting from `0fdca3478`, which already includes the four implications
+above, we tested twenty more implications. For each one the original SAT
+theory admitted a profile satisfying the hypotheses and denying the
+conclusion. Eighteen still pass this test when the other nineteen are
+added. The two overlaps have short explanations.
+
+* In a T₀ space a focal point is closed, and the space is ultraconnected.
+  Thus the [fixed-point result for closed points](../../content/theorems/ultraconnected-closed-point-implies-homeomorphism-fixed-point.md)
+  also covers focal points.
+* In the [countable $\pi$-weight result](../../content/theorems/locally-countable-baire-td-ccc-implies-countable-pi-weight.md),
+  the countable chain condition gives weak Lindelöfness. Local countability
+  then gives [separability](../../content/theorems/weakly-lindelof-locally-countable-implies-separable.md).
+  Together with [countable $\pi$-character](../../content/theorems/locally-countable-baire-td-implies-countable-pi-character.md)
+  this suffices. Take the union of local $\pi$-bases at a countable dense set.
+
+The first nine concern the two local injective path implications, a
+generic point in a $T_D$ space, a one-element $\pi$-base, four fixed-point
+criteria and the [$d$-space criterion](../../content/theorems/t0-torsion-finitely-many-orbits-implies-d-space.md).
+The other eleven use the same arguments for closed points, isolated
+points in Baire spaces, separable neighbourhoods and countable networks.
+The table counts all ZFC profiles before operator reductions.
+
+| Theory | Clauses | Profiles | Removed from baseline |
+| --- | ---: | ---: | ---: |
+| Baseline | 18,868 | 37,757,624,989,422,883,037 | — |
+| First nine | 18,877 | 36,932,724,067,973,671,357 | 2.18% |
+| All twenty | 18,888 | 35,559,684,155,558,156,614 | 5.82% |
+
+Only the $d$-space criterion cuts any of the 1,920 maximum cubes.
+All fix T₀ true. In 960 cubes the torsion, finitely many orbits and
+$d$-space properties are free. The combination of the first two with
+the negation of the third is impossible, removing one eighth of each
+cube. The other 960 fix finitely many orbits false and survive intact,
+so the maximum dimension remains 44.
+
+Counting overlaps once, the union drops from 2,504,824,927,027,200 to
+2,296,089,516,441,600 profiles, a loss of exactly one twelfth.
+The eleven follow-up implications leave that union unchanged but exclude
+another 1,373,039,912,415,514,743 profiles elsewhere.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -123,6 +168,7 @@ uv run python notes/cube-shattering/search.py
 uv run python notes/cube-shattering/search.py --replay
 uv run python notes/cube-shattering/search.py --census
 uv run python notes/cube-shattering/search.py --census --all-contexts
+uv run python notes/cube-shattering/search.py --elementary --census
 ```
 
 The default prints one maximum cube for the current checkout. The replay
@@ -131,7 +177,10 @@ measures the effect of restoring the records. It prints the baseline
 fingerprint and checks the corresponding saved cube when it recognises
 the input. Use the content at `3fa5d5fbd` for the first comparison and the
 content at `c10162590` with the four records added for the second. The
-script uses the checkout's own loader.
+script uses the checkout's own loader. Use `--elementary` with the content
+at `6f2288a14` to remove and restore the twenty follow-up implications
+instead. Its baseline fingerprint is
+`fc28cd9424aee05d5a15a71f8fbd3d3c4f48a44ef8537e16bda45f6c37b0cd3f`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
@@ -141,15 +190,16 @@ RC2 minimises the number of selected literals. Each reported cube is
 checked directly against every input clause.
 
 Replay blocks successive patterns of fixed and free choices on the
-eleven relevant properties until the optimum worsens or the search is
+properties in the selected clauses until the optimum worsens or the search is
 exhausted. It counts the remaining assignments by enumerating only the
 affected free bits. The census blocks whole cubes instead. To count
 their union, start with the literals common to all of them and subtract
-the count satisfying the negation of every cube. Repeat with the four
+the count satisfying the negation of every cube. Repeat with the
 extra clauses imposed in both counts.
 
 For the global counts use the optional exact counter, as in the bounds
-workflow. Add `--all-contexts` for the second row.
+workflow. Add `--all-contexts` for the conditional comparison or
+`--elementary` for the three counts in the elementary exclusions table.
 
 ```sh
 PYTHONPATH=src uv run --no-project --python 3.13 --with pyganak --with python-sat \
