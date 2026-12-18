@@ -1,29 +1,19 @@
 # Combining constructions on 32 coordinates
 
-This is an **informal construction argument**. It uses the definitions in
-`content/properties` and the numbering in [count.py](count.py).
-The [Lean proofs](formalisation/research.md) cover both counts, the combination
-argument and 48 of the 51 terms. They use two components for the Euler
-correction and sometimes different examples for the same term. The remaining
-individual constructions below still require formalisation.
+The [Lean proofs](formalisation/research.md) supply all 51 terms in the
+table below. They give **33,857,152 distinct full assignments** (0.78830%)
+in ZFC, and **45,227,056** (1.05302%) if $\aleph_1<\mathfrak c$.
+The strict inequality is used only for (26) and (26,29). For both terms
+the space has uncountably many arms but every discrete set has size at
+most $\aleph_1$. This allows weak Lindelöfness to fail without a closed
+discrete subset of size $\mathfrak c$.
 
-Work throughout in a single model with
-[$2^{\aleph_1}=\mathfrak c$](../../content/axioms/continuum-power-aleph-one.md).
-In particular $\aleph_1<\mathfrak c$. The relative consistency needed here is
-just the usual Easton instance with both values $\aleph_2$. We use it to
-have an uncountable family smaller than the continuum
-and to allow independent choices of real parameters on that family within
-weight $\mathfrak c$.
-
-The 51 proposed terms would give **45,227,056 distinct full assignments**,
-or **1.05302%**. The proposal for (26,29) below fails radiality, so this
-count remains conditional even under the displayed hypothesis.
-There is an unconditional subfamily. Omit just the terms (26) and
-(26,29) which use the extra cardinal assumptions. The others use only
-ZFC and give **33,857,152 assignments**, or **0.78830%**. In particular,
-a compact star on $\aleph_1$ arms can use that index set even under
-CH, as the whole space is compact. The block construction already
-requests weight above the continuum.
+This note explains the method using the definitions in
+[the property catalogue](../../content/properties) and the numbering in
+[the list of signed properties](../../content/profile-families/independent-projection.md). Some of the informal examples differ from the
+witnesses in the [proof guide](formalisation/research.md), which lists
+the precise choices used in Lean. In particular the formal argument
+uses two components for the Euler correction.
 
 ## How to read the construction
 
@@ -40,7 +30,7 @@ different unions.
 | Polyhedra | 9 · 22 · 25 · (13,30) · (25,30) |
 | Dimension | 2 · (2,31) |
 | Comb and oscillating curve | 4 · (4,20) |
-| Shrinking bouquet | (2,20) |
+| Two cones on a shrinking bouquet | (2,20) |
 | Mapping tori | (3,22) · (3,9) |
 | Meagre tree | 19 |
 | Long rays and ordinal cone | (6,7,26) · (3,4,20,21) · (4,8,21,27) |
@@ -53,9 +43,9 @@ different unions.
 | Orders | 5 · (5,7) · (5,27) · (5,7,10) · (5,31) · (5,15) · (5,6,7,10,31) · (1,2,5,6,10,16,27) |
 | Bottom extensions | Add **either** 14 **or** 23 to each of (5,17), (4,5,21), (5,12,17), (5,15,17) |
 
-The two counts in [constructions.py](constructions.py) agree. One starts
-with the empty set and repeatedly adjoins all unions of a set already present
-with the next term. The other counts solutions of the implications
+The external command `uv run tools/profile_dag.py families` reads the
+[registered inputs](../../content/profile-families/independent-projection.md)
+and counts solutions of the implications
 $$
  i\in S\quad\Longrightarrow\quad
  \bigvee_{T\ni i}\bigwedge_{j\in T\setminus\{i\}}j\in S
@@ -63,13 +53,16 @@ $$
 where $T$ runs over the table. These say precisely that the union of all terms
 contained in $S$ covers $S$. Coordinates 11, 18 and 24 are held fixed. This
 counts sets of answers, with no multiplicity for different recipes.
+For each term the counter introduces one Boolean variable equivalent to
+all its changes being present. Once the answers are chosen every such
+variable is determined.
 
 ## Combining the examples
 
 Use finite disjoint sums. For the 28 coordinates other than 13, 24, 28 and
 32, the indicated changes combine by union, apart from 11 and 18 which are
 settled by a compulsory component below. This follows from the 28 binary
-sum equivalences checked by [count.py](count.py). The two disjunctive
+sum equivalences in [ProjectionSums](../../lean/TopologyByExample/Theorems/ProjectionSums.lean). The two disjunctive
 properties are 14 and 16. All our summands are connected. Hence 32 is also
 conjunctive here. Homeomorphisms permute the finitely many components, and
 the subgroup preserving each is open by testing one point per component.
@@ -228,38 +221,52 @@ of a converging sequence of these points together with its limit, the
 homotopy is uniformly continuous in time, which bounds that number.
 Small connected open neighbourhoods also fail there.
 
-For (2,20) use the noncontractible weakly contractible Peano continuum
-$P$ given by [Karimov and Repovš, Theorem 3.1](https://arxiv.org/pdf/0910.0531#page=3).
-Here we use the example in the paper, with the nonzero reduced
-$K$-theory isomorphisms on the tail of the defining sequence.
-The displayed admissibility condition (3) has an indexing slip at the
-initial point, whose reduced group is zero. The direct limit used on
-page 3 is unchanged by discarding a finite initial segment.
-The countable polyhedron and its one compactifying point give 31.
-Take a null sequence of copies with an interval handle on each and
-identify the free ends of the handles. Use the metric bouquet topology
-with diameters tending to zero. This is compact and locally path connected
-at the common point by the handles and whole small copies. Away from
-that point use local connectedness of a Peano continuum. Paths in
-Hausdorff spaces contain arcs between their distinct endpoints. Every
-neighbourhood of the common point contains a whole copy of $P$, a
-retract, so its inclusion cannot be nullhomotopic. Include the example
-for 2 as well to ensure the dimension change.
+**Two cones for (2,20).** Choose a pole in each sphere $S^{n+2}$,
+$n\geq 0$. In their product take the compact subspace $E$ of points
+with at most one non-pole coordinate. In the cone $C$ over $E$, write
+the radius as 0 at the apex and 1 on the base. Mark the all-poles point
+of the base. Identify the marked points of two copies of $C$ to form
+$W$. The witness is $W\times S^2$. The two-sphere rules out an H-space
+multiplication. The space $W$ is compact metrizable, locally path
+connected and countable-dimensional.
 
-Here is a check on the homotopy groups of this bouquet. For a based map
-of a triangulated sphere to it, collapse the bottom half of each handle
-to the common point by a homotopy. For each individual summand the
-part originally at least halfway up its handle or beyond is a compact
-subset of the open preimage of the punctured summand. Enclose it in the
-interior of a finite subcomplex of a sufficiently fine subdivision within
-that open set, chosen separately for each summand. These finite polyhedra
-are pairwise disjoint. Their frontiers map to the common point after
-collapse. On each, deform the resulting map to the constant map relative
-to the frontier, by extending over cells using weak contractibility of
-the handled copy. The separate homotopies fit continuously with the
-constant map elsewhere because only finitely many target summands exceed
-any given diameter. Thus all homotopy groups vanish, as required for
-3, 9, 22, 25 and 30.
+Every neighbourhood of the common point contains all sufficiently late
+base spheres on each side. Suppose a homotopy contracts this neighbourhood
+in $W$. Project to either cone by collapsing the other to the common point.
+The track of the common point in this projection must reach the apex.
+Otherwise compactness of the time interval gives a single neighbourhood
+whose whole homotopy avoids the apex in that projection. Restrict to a
+late sphere and project back to its spherical coordinate. This would
+contract the identity of the sphere.
+
+Now take the first visit to either apex. At this time a neighbourhood
+of the common point already maps entirely into that side away from the
+common point, so the opposite projection is constant there. Applying
+the same argument to the initial segment of the homotopy forces a visit
+to the opposite apex strictly earlier. Thus 20 fails even before taking
+the product.
+
+In contrast every map from a compact Hausdorff $K$ with $[0,1]\times K$
+finite-dimensional into $W$ is nullhomotopic. In each cone separately
+contract the projected map relative to the inverse image of the marked
+point. Choose a closed neighbourhood of that fibre on which the radius
+is positive and the finitely many low spherical coordinates stay near
+their poles. Taper the radius to zero outside this neighbourhood while
+keeping it unchanged on the fibre. On the neighbourhood contract the
+low coordinates by normalising linear interpolation. For spheres of
+dimension at least $\dim([0,1]\times K)$ the dimension bound lets us
+move the linear interpolation off zero relative to its unit-length
+locus, then normalise. This keeps the endpoints and every coordinate
+that started at its pole fixed. At each time the resulting directions
+therefore still lie in $E$. The radius vanishes along the frontier,
+so the homotopy pastes with the apex outside. Finally slide back to
+the marked point along the all-poles radius. The two relative homotopies
+fit together in $W$ because at each point at least one projection
+stays at the mark.
+
+Taking $K$ to be a sphere gives weak contractibility. If $W$ were
+finite-dimensional the argument would apply to its own identity,
+contradicting the obstruction above. Hence 2 fails as well.
 
 **The two changes involving 3.** Let $E$ be a shrinking bouquet of
 circles, with common point $b$. Take the quotient of $E\times[0,1]$
@@ -518,45 +525,96 @@ tending to zero across the list, vanishing at the root. This gives 23
 by using the exterior on each arm. The number of basic neighbourhoods
 is at most $\mathfrak c$.
 
-**Failed proposal for (26,29).** Start with $\aleph_1$ interval arms. Attach a short terminal
-interval at each of a dense countable set of interior points on each
-arm, using the same pattern in each copy. More precisely attach a
-different even number of hairs at the $n$-th point, tending in number
-to infinity and of length $1/n$. Each resulting arm is compact metric.
-At the root require a uniform metric ball and require **only the original
-spines** of all but countably many arms to be present in full. Beyond
-that, arbitrary relatively open traces are allowed. The weight is at
-most $\mathfrak c^{\aleph_1}=\mathfrak c$. Closure and shrinking at
-the root are handled by first taking half the uniform radius, then
-shrinking around each required compact spine inside its arm. These
-neighbourhoods can be taken convex within each arm. The previous
-arguments for 12 and 29 apply to the original spine tips. The obstruction is radiality. In each arm pick a sequence
-of off-spine points converging to a fixed interior spine point a positive
-distance from the root. Use the same sequence in every arm and keep it
-outside a fixed ball. Their union accumulates at the root, since every
-root neighbourhood contains a whole spine and is open on its arm.
-No sequence indexed by an ordinal of countable cofinality can converge
-there from this union. A countable cofinal subsequence uses only
-countably many arms, which a root neighbourhood can omit outside the
-ball. At uncountable cofinality the positive distances to the spines
-cannot tend to zero, since the countably many eventual upper bounds
-$1/n$ would hold simultaneously on a tail. A uniform tube around all
-spines is a root neighbourhood, so these two cases rule out radiality.
+**Coherent neighbourhoods for (26,29).** A tempting topology on a
+star requires a uniform ball at the centre and the whole spine of all
+but countably many arms, allowing arbitrary open thickenings of those
+spines. This can destroy radiality. Take identical arms and in each arm
+a sequence of points off the spine approaching the same interior spine
+point, all outside a fixed ball. Their union accumulates at the centre.
+A countable cofinal subsequence would use only countably many arms,
+which can all be omitted outside the ball. At uncountable cofinality
+a positive distance to the spine cannot tend to zero, since the bounds
+$1/n$ would eventually hold simultaneously. The following construction
+limits how thin the thickenings can be.
 
-For 23 use the dense open hair interiors,
-taking distance to the complement there bounded above by height above
-the spine. This is continuous at the root since we can thin each hair
-independently and keep a uniform ball. For 32 the spine in each arm
-is fixed under the identification with the target arm, by the dense
-distinct branch orders. On a compact set only finitely many arms can
-reach any fixed positive distance from the root, by countable
-exceptions. Homeomorphisms preserve the distances on the spines.
-On hairs they can reparametrise, but only finitely many hairs per
-arm have length above a given bound and these are attached at positive
-distance from the root, uniformly in the arms. Thus a sufficiently
-small uniform ball maps inside any prescribed larger ball. The
-remaining tests are on finitely many compact arms. This gives the
-pointwise permutation and product topology as before.
+Index the arms by $i<\omega_1$. Take copies of the compact rigid square
+with its trees attached at points of positive first coordinate. Mark
+distinct points $(0,b_i)$ on the left edges and identify the marks to
+form the centre. For each point in arm $i$ write $(x,y)$ for its image
+under the retraction to the square, $h=x$ for its height and
+$r=\max(x,|y-b_i|)$ for its radius. Each left edge is a spine, and
+only the marked point has radius zero. Attach a two-sphere at the centre.
+
+Use finite-to-one functions $e_b:b\to\mathbb N$ for $b<\omega_1$
+agreeing modulo finite sets on common domains. To construct them,
+number the predecessors of each $b$ injectively by natural numbers.
+For $i<b$ go from $b$ to the least-numbered $j$ in $[i,b)$ and iterate
+until reaching $i$. Let $e_b(i)$ be the largest number used. This is
+finite-to-one by induction, since a bound on the numbers leaves only
+finitely many first steps. For $c<b$ and $i<c$, the number of the first
+step is at most the number of $c$ in the enumeration at $b$. Discard
+the finitely many possible first steps from the domain and the finitely
+many $i$ for which $e_c(i)$ is at most this bound. Inductive agreement
+between $e_c$ and the finitely many possible $e_j$ gives agreement with
+$e_b$ except on a further finite set.
+
+Use the original topology on each punctured arm. A basic neighbourhood
+of the centre in the star has parameters $d>0$, $b<\omega_1$ and a finite
+set $F$ of indices. Its trace on arm $i$ is given by
+
+$$
+r<d \quad\text{or}\quad
+\bigl(h<d,\ i\notin F,\ \text{and either }i\ge b
+              \text{ or }e_b(i)h d>1\bigr).
+$$
+
+To refine two such neighbourhoods take the larger ordinal and smaller
+radius, adding the finite set of disagreements to the exceptions. This
+also gives a countable neighbourhood base on any countable collection of
+arms by choosing a single ordinal above them. In particular countable
+traces suffice for the $\alpha_1$ property, hence for 12.
+
+To check radiality at the centre, let $A$ accumulate there. If it
+meets uncountably many spines, take points on successively later
+spines along $\omega_1$. Otherwise consider the arms where $A$ has
+points of height strictly between zero and $d$. If for some $d$ there
+are only countably many, restrict to the basic neighbourhood with this
+$d$ and use the countable trace argument. In the remaining case, for
+each $n$ we can find infinitely many arms with points of $A$ in a band
+$\epsilon_n<h<1/(n+1)$ for some $\epsilon_n>0$. Choose countably many
+such arms for each $n$ and an ordinal $c$ above them all. Choose one
+point for each $n$ on a fresh arm $i_n$ with
+$e_c(i_n)\epsilon_n>n+1$. The heights tend to zero. For any fixed $b$,
+whenever $i_n<b$ the ranks $e_b(i_n)$ and $e_c(i_n)$ eventually agree.
+This gives convergence in every basic neighbourhood.
+
+One point on each spine at radius at least $1/2$ gives a set accumulating
+at the centre but meeting every compact subset in a finite set. Indeed
+any countably infinite selection uses boundedly many indices and can be
+avoided by a neighbourhood at the centre. It is then closed discrete.
+This proves failure of 29. Taking a neighbourhood of small height
+together with the punctured arms gives an open cover with no countable
+subfamily having dense union, so 26 fails. The exception sets are finite,
+so the displayed base has size at most $\mathfrak c$. Every discrete
+subset is countable on each arm and on the sphere. This is where
+$\aleph_1<\mathfrak c$ keeps 16 false.
+
+For the contraction first expand in the square from the marked point,
+using $\min(t,x)$ for the first coordinate and linear interpolation for
+the second. Then grow the attached trees. At every time the radius
+is bounded by its original value. Whenever the height differs from its
+original value, the radius is at most the original height. This keeps
+each basic neighbourhood invariant. For 23 let $V$ be the complement
+of the closure of the given cozero set. On each arm choose a continuous
+function $f$ with cozero set the trace of $V$. Use $\min(h,|f|)$.
+Positive height is dense, and these functions paste continuously at zero.
+Their cozero set is dense in the star's trace of $V$. Combine it with
+the part of $V$ on the sphere away from the attachment point. For 32 the
+centre is the only point of the star without a compact neighbourhood.
+The punctured arms are connected. A homeomorphism identifying arms
+would give a homeomorphism of their rigid squares preserving the marks.
+The distinct marks prohibit permutations, so the star itself is rigid.
+The sphere attachment is treated as in the other tagged stars.
 
 **Weak trees.** Start with one closed interval. Attach closed intervals
 one at a time, always at an existing point, using the final topology from

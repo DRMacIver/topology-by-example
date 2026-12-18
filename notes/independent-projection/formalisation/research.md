@@ -13,39 +13,23 @@ nonemptiness convention is imposed.
 | Statement | Lean entry point |
 | --- | --- |
 | Every space satisfies 25 restrictions | [ProjectionBounds](../../../lean/TopologyByExample/Theorems/ProjectionBounds.lean) · `restrictions` |
-| At most 2,187,288,576 full assignments occur | [ProjectionUpper](../../../lean/TopologyByExample/Theorems/ProjectionUpper.lean) · `card_occurs_le` |
-| Widths two through seven and the 93.45% share | [ProjectionUpper](../../../lean/TopologyByExample/Theorems/ProjectionUpper.lean) · `Upper.width_counts`, `Upper.short_exclusion_share` |
 | The three triples and three quadruples are minimal | [ProjectionSharp](../../../lean/TopologyByExample/Theorems/ProjectionSharp.lean) · the six `sharp_` theorems |
-| Under CH at most 1,552,120,832 occur | [ProjectionCH](../../../lean/TopologyByExample/Theorems/ProjectionCH.lean) · `card_occurs_le_of_ch` |
-| Every assignment on the chosen 17 coordinates occurs | [ProjectionFree](../../../lean/TopologyByExample/Theorems/ProjectionFree.lean) · `independent_seventeen`, `le_card_occurs` |
+| Six additional consequences of CH | [ProjectionCH](../../../lean/TopologyByExample/Theorems/ProjectionCH.lean) · `chRestrictions` |
+| Every assignment on the chosen 17 coordinates occurs | [ProjectionFree](../../../lean/TopologyByExample/Theorems/ProjectionFree.lean) · `independent_seventeen` |
 | Every minimal obstruction on the 28 sum coordinates has at most one normalised negative | [ProjectionSums](../../../lean/TopologyByExample/Theorems/ProjectionSums.lean) · `negative_card_le_one` |
-| At least 29,908,928 full assignments occur | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.lower_proved` |
-| Under failure of CH at least 37,260,832 full assignments occur | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.lower_nonCH` |
-| 512 explicitly specified profiles on all 32 coordinates | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.occurs_request`, `Generators.card_requests` |
+| Every finite selection of the certified inputs gives the prescribed 32 answers | [ProjectionRealisation](../../../lean/TopologyByExample/Theorems/ProjectionRealisation.lean) · `realise` |
 
 The 17 coordinates are 2, 6, 8, 9, 10, 12, 15, 16, 19, 21, 22, 23, 25,
 27, 28, 29 and 31. For each choice the remaining fifteen answers may vary.
-This alone gives 131,072 distinct full profiles. The second, smaller
-family specifies all 32 answers and tests the machinery of the larger
-construction. The bounds cannot be added without a disjointness argument.
-
-[ProjectionCount](../../../lean/TopologyByExample/Theorems/ProjectionCount.lean)
-proves the arithmetic used to count bits in a packed truth table. For a
-fixed residue $r$ modulo 32, each selected bit in position $32j+r$ contributes
-$2^r$ modulo $2^{32}-1$. Restricting to one residue and undoing the shift
-recovers its count since the length bound prevents wraparound. The kernel
-checks the resulting finite calculations. The upper bound uses 22 active
-coordinates and ten unconstrained bits. Under CH the proof adds six
-implications. The [external calculation](../count.py) additionally finds
-prime clauses and checks the projection from the larger catalogue. Equality
-with that projection and the 797,342 count from catalogue profiles remain
-external calculations.
+The restriction and construction counts are [external calculations](../README.md#reproduction).
+The independence result and the construction family may give overlapping
+sets of profiles.
 
 ## Which constructions are checked
 
-[ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean)
-proves that nine terms of the [construction table](../constructions.md)
-can be combined freely. The entries below are the spaces used in Lean.
+The [family record](../../../content/profile-families/independent-projection.md)
+specifies the changes and proof for every term in the [construction table](../constructions.md).
+The initial construction used the following nine choices.
 
 | Changes | Witness |
 | --- | --- |
@@ -59,7 +43,8 @@ can be combined freely. The entries below are the spaces used in Lean.
 | 13 | Prescribe a nonzero Euler characteristic in the final step |
 | 28 | Double the final sum and interchange the copies |
 
-The proofs are in [ProjectionPolyhedra](../../../lean/TopologyByExample/Theorems/ProjectionPolyhedra.lean),
+The proofs are in [ProjectionChoices](../../../lean/TopologyByExample/Theorems/ProjectionChoices.lean),
+[ProjectionPolyhedra](../../../lean/TopologyByExample/Theorems/ProjectionPolyhedra.lean),
 [ProjectionComb](../../../lean/TopologyByExample/Theorems/ProjectionComb.lean)
 and [ProjectionLong](../../../lean/TopologyByExample/Theorems/ProjectionLong.lean).
 The last two choices need no initial summand.
@@ -94,12 +79,32 @@ the entire input condition, including all unchanged answers.
 | 23, 29 and 8, 29 | Stars of rigid dendrites using countable exceptions and a free ultrafilter | [ProjectionFilter](../../../lean/TopologyByExample/Theorems/ProjectionFilter.lean) |
 | 3, 4, 20, 21 | One-point compactification of the two-sided long line | [ProjectionLoop](../../../lean/TopologyByExample/Theorems/ProjectionLoop.lean) |
 | 4, 8, 21, 27 | Cone on the closed ordinal interval times a two-sphere | [ProjectionCone](../../../lean/TopologyByExample/Theorems/ProjectionCone.lean) |
+| 2, 20 | Two cones on a shrinking bouquet of higher spheres, wedged at the base and multiplied by a two-sphere | [ProjectionTwin](../../../lean/TopologyByExample/Theorems/ProjectionTwin.lean) |
+| 26 | Metric star on $\aleph_1$ arms with a two-sphere, assuming $\aleph_1<\mathfrak c$ | [ProjectionFanUniform](../../../lean/TopologyByExample/Theorems/ProjectionFanUniform.lean) |
+| 26, 29 | Rigid square arms with coherent neighbourhoods and a two-sphere, assuming $\aleph_1<\mathfrak c$ | [ProjectionBands](../../../lean/TopologyByExample/Theorems/ProjectionBands.lean) |
+
+### Catalogue applications
 
 The countable-exception argument also gives a [solution of TBE-OP-7823](../../../lean/TopologyByExample/OpenProblems/Resolved/ProjectionHedgehog.lean).
 The existing hedgehog is locally arc connected and has uncountable tightness.
 [ProjectionRadial](../../../lean/TopologyByExample/Theorems/ProjectionRadial.lean)
 proves radiality by taking a sequence of points on distinct arms indexed
 by the countable ordinals whenever uncountably many arms are occupied.
+
+The rigid square arms also give [solutions of TBE-OP-11122 and
+TBE-OP-11231](../../../lean/TopologyByExample/OpenProblems/Resolved/ProjectionEdge.lean).
+[ProjectionEdge](../../../lean/TopologyByExample/Theorems/ProjectionEdge.lean)
+refines the topology at one corner by allowing neighbourhoods to omit
+the rest of the left edge. The positive-height part is dense, so regular
+open neighbourhoods of the corner must meet the punctured edge. The corner is
+the only point at which regular open sets fail to give a base. A
+homeomorphism fixes it and acts trivially on its complement by rigidity
+of the original compact space. The contraction in
+[ProjectionBandSquare](../../../lean/TopologyByExample/Theorems/ProjectionBandSquare.lean)
+preserves the complement of the punctured edge and gives small paths at
+the corner. The connected punctured square is dense in the refinement,
+which remains Hausdorff. This gives arc connectedness and local arc
+connectedness with arcs in the sense of embeddings.
 
 ### Final adjustment
 
@@ -123,30 +128,35 @@ the first. Hence homeomorphisms preserve the distinguished component.
 proves `Inputs.realise` this way. If the input lacks finite total rational
 homology, vanishing was already ruled out and remains impossible.
 
-## What remains conditional
+## Combining the inputs
 
 [ProjectionAssembly](../../../lean/TopologyByExample/Theorems/ProjectionAssembly.lean)
 defines `Inputs p`. A witness must have finitely many clopen subsets, the
 27 specified signs and finite total rational homology unless change 13
 is requested. The sum and final adjustment require no additional witnesses.
 
-In [ProjectionGenerators](../../../lean/TopologyByExample/Theorems/ProjectionGenerators.lean)
-the 51 terms split into blocks on 24 and five labels. The three fixed
-negative answers are 11, 18 and 24. A set of changes is a union of terms
-precisely if each selected label belongs to a term contained in the set.
-The kernel count gives $1,209,184 \times 28$ profiles for the 49 terms,
-and $1,615,252 \times 28$ after adding the two other terms.
+[ProjectionRealisation](../../../lean/TopologyByExample/Theorems/ProjectionRealisation.lean)
+proves the combination rule for lists, including the empty list. The three
+fixed negative answers are 11, 18 and 24. For every other label, the
+reference answer changes precisely when some selected input lists it.
+The catalogue checker verifies the initial signs, fixed indices, the
+correspondence of coordinates with property definitions and the exact
+statement of each input proof. There are 49 unconditional inputs.
+The two proofs for (26) and (26, 29) assume failure of CH.
+No assumption on the value of the power set of the first uncountable
+cardinal is needed.
 
-* `Generators.lower_basic` proves the bound 33,857,152 assuming
-  `Inputs (changes t)` for every `t` in `remaining basic`. Only (2, 20) remains.
-* `Generators.lower_extended` and `Generators.over_one_percent` give 45,227,056
-  and the strict one-percent inequality for `remaining extended`, which
-  also asks for 26 and (26, 29).
-
-[ProjectionFanUniform](../../../lean/TopologyByExample/Theorems/ProjectionFanUniform.lean)
-proves the input for 26 under $\aleph_1<\mathfrak c$. The [original
-proposal](../constructions.md) for (26, 29) fails radiality. No
-additional axioms were introduced to supply missing inputs.
+The proof of (2, 20) uses
+[relative extension for high spheres](../../../lean/TopologyByExample/Theorems/ProjectionTwinExtension.lean)
+to contract maps from finite-dimensional compacta, and a
+[first visit to an apex](../../../lean/TopologyByExample/Theorems/ProjectionTwinObstruction.lean)
+to rule out a contraction on any neighbourhood of the common point.
+For (26, 29) the informal construction with unrestricted open thickenings
+of spines fails radiality. The replacement uses
+[coherent functions on countable ordinals](../../../lean/TopologyByExample/Theorems/ProjectionFilterScale.lean).
+[ProjectionFilterTrace](../../../lean/TopologyByExample/Theorems/ProjectionFilterTrace.lean)
+proves radiality by separating uncountable spine support, positive heights
+approaching zero on uncountably many arms, and countable traces.
 
 ## Checking the proof
 
@@ -155,20 +165,15 @@ From a checkout with the pinned Mathlib cache, run
 ```sh
 cd lean
 lake build --wfail TopologyByExample.Theorems.ProjectionCH \
-  TopologyByExample.Theorems.ProjectionFree TopologyByExample.Theorems.ProjectionLower \
-  TopologyByExample.Theorems.ProjectionSharp
+  TopologyByExample.Theorems.ProjectionFree TopologyByExample.Theorems.ProjectionRealisation \
+  TopologyByExample.Theorems.ProjectionSharp \
+  TopologyByExample.OpenProblems.Resolved.ProjectionHedgehog \
+  TopologyByExample.OpenProblems.Resolved.ProjectionEdge
 ```
 
-The independent check of the lists matched all 51 terms, both sets of
-signs and both counts against [constructions.py](../constructions.py).
-The earlier ten implication records and three new sum rules are at
-`26232392f`. The external calculations are at `f890d577d`.
-
-The formalisation checkpoint `b2582bc7e` has Lean tree `2b57fcfa21`.
-The full warning-free build and the documented split environment lint
-passed. The catalogue checker verified 27,135 claims and compared 5,824
-decisions across six studies. The content, data, source package, tools and
-tests are unchanged since `26232392f`, where the two-worker Python run
-passed 2,080 tests with two optional skips.
+The library at `482c54bbe` (Lean tree `b2c6feadf2`) passed the full
+warning-free build and lint. Follow the [catalogue and calculation
+instructions](../README.md#reproduction) to check the correspondence
+with the registered family and to reproduce the external calculations.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

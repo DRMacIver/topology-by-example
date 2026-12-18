@@ -10,7 +10,7 @@ The formal construction also needs Euler additivity and the disjoint
 sum criterion for finite total rational homology. ProjectionEuler and
 ProjectionAssembly provide these steps. The special cases in
 ProjectionPolyhedra, ProjectionLong and ProjectionComb supply seven
-initial spaces. ProjectionLower includes the two final choices in its
-unconditional family.
+initial spaces. ProjectionChoices supplies the two final choices. ProjectionRealisation
+combines the inputs.
 
 This brief was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
