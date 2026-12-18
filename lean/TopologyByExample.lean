@@ -817,6 +817,8 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.CoarseningRecognition
+public import TopologyByExample.Theorems.CoarseningRecognitionFixed
 public import TopologyByExample.Theorems.CurveRankAbelian
 public import TopologyByExample.Theorems.CurveRankCriteria
 public import TopologyByExample.Theorems.CurveRankCyclic
