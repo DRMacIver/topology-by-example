@@ -195,7 +195,8 @@
            opc-hewitt-condensed-comb, opc-hewitt-star-doubled-circle, opc-hewitt-telophase]
 - id: miller-and-swingle
   name: Miller biconnected attachments, blow-ups, and Swingle expansions
-  spaces: [miller-biconnected-set, k-modified-miller-biconnected-set,
+  spaces: [cantor-tree-biconnected-set, cantor-tree-metric-amalgam,
+           miller-biconnected-set, k-modified-miller-biconnected-set,
            miller-arens-fort-attachment, miller-arens-square-attachment,
            miller-deleted-rational-niemytzki-corkscrew-attachment,
            miller-diamond-compact-attachment, miller-diamond-sum-attachment,

@@ -2,7 +2,7 @@
 featured:
   - link: slices/connectedness-separation-covering.md
     title: Separation, connectedness, and covering
-    blurb: Thirty central properties of general topology reduced by 104 exclusion theorems to 1,467 realisable combinations, 1,454 realised in ZFC and 13 under CH or a normal binary Souslin tree.
+    blurb: Thirty central properties of general topology reduced by 104 exclusion theorems to 1,467 realisable combinations, 1,456 realised in ZFC and 11 under CH or a normal binary Souslin tree.
   - link: slices/compact-hausdorff.md
     title: Compact Hausdorff spaces
     blurb: Twenty-eight cardinal, convergence, hereditary, Banach-space, and Stone-duality properties of compacta; 438 of 598 candidate combinations are realised and 154 of the remaining 160 are conditionally ruled out.

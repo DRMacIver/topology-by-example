@@ -2,7 +2,7 @@
 \label{ch:macro-reductions}
 
 \begin{summarybox}[Chapter Roadmap]
-Chapters~\ref{ch:obstructions-sep-cov} and~\ref{ch:obstructions-conn-biconn} established $104$ irredundant obstruction theorems relating the thirty study properties through ten elementary auxiliary notions. In this chapter we state the Main Classification Theorem of the monograph: those $104$ theorems restrict every topological space to $1{,}467$ candidate profiles, and Parts~\ref{part:operators}--\ref{part:beyond-zfc} realise all $1{,}467$ ($1{,}454$ in $\ZFC$, $13$ under $\CH$ or $\ST$, with zero unresolved rows).
+Chapters~\ref{ch:obstructions-sep-cov} and~\ref{ch:obstructions-conn-biconn} established $104$ irredundant obstruction theorems relating the thirty study properties through ten elementary auxiliary notions. In this chapter we state the Main Classification Theorem of the monograph: those $104$ theorems restrict every topological space to $1{,}467$ candidate profiles, and Parts~\ref{part:operators}--\ref{part:beyond-zfc} realise all $1{,}467$ ($1{,}456$ in $\ZFC$, $11$ under $\CH$ or $\ST$, with zero unresolved rows).
 
 To make a $1{,}467$-row classification genuinely intelligible rather than a mere catalogue, we first partition the realisable universe into eight disjoint macro-regimes $\mathrm{R0}$--$\mathrm{R7}$. We then carry out a complete, self-contained hand classification of the $43$ metrizable combinations ($\mathrm{R0} \cup \mathrm{R1}$) without machine search, followed by five structural reduction principles that collapse the remaining $1{,}424$ non-metrizable combinations to a compact core of base spaces and eleven topological operators. We close with an explicit accounting of the division of labour between human structural proof and the finite enumeration.
 \end{summarybox}
@@ -26,18 +26,18 @@ Every topological space $X$ determines a $30$-bit \emph{profile} $\chi_{\mathcal
 For the thirty binary topological properties $\mathcal{P}_{30}$:
 \begin{enumerate}
   \item \textbf{Exhaustive Obstruction Bound.} Every topological space satisfies one of at most $1{,}467$ profiles in $\{0,1\}^{30}$. Every other combination is excluded by the $104$ irredundant unconditional theorems proved in Chapters~\ref{ch:obstructions-sep-cov} and~\ref{ch:obstructions-conn-biconn} ($65$ pure $30$-property implications and $39$ auxiliary-bridge implications over the ten auxiliary notions $|X|\le 1$, $\mathrm{Ind}$, $\mathrm{Fin}$, $\mathrm{Hyp}$, $\mathrm{Ult}$, $\mathrm{CC}$, $\mathrm{CP}$, $\Rzero$, $\mathrm{WLC}$, and $\mathrm{Alex}$; see Appendix~\ref{app:theorems}).
-  \item \textbf{Unconditional $\ZFC$ Realisation.} We exhibit witnesses for $1{,}454$ of the $1{,}467$ candidate profiles ($99.11\%$) in $\ZFC$. All $1{,}454$ are generated from $216$ atomic $\ZFC$ base spaces (Part~\ref{part:zfc}, Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected}) by applying the eleven topological operators of Chapter~\ref{ch:operators}.
-  \item \textbf{Conditional Realisation.} The remaining $13$ candidate profiles ($0.89\%$) are realised under two standard set-theoretic axioms consistent with $\ZFC$:
+  \item \textbf{Unconditional $\ZFC$ Realisation.} We exhibit witnesses for $1{,}456$ of the $1{,}467$ candidate profiles ($99.25\%$) in $\ZFC$. All $1{,}456$ are generated from $218$ atomic $\ZFC$ base spaces (Part~\ref{part:zfc} and Section~\ref{sec:metric-zfc}) by applying the eleven topological operators of Chapter~\ref{ch:operators}.
+  \item \textbf{Conditional Realisation.} The remaining $11$ candidate profiles ($0.75\%$) are realised under two standard set-theoretic axioms consistent with $\ZFC$:
   \begin{itemize}
-    \item $4$ under the continuum hypothesis $\CH$~\cite{godel-1940}, and
+    \item $2$ under the continuum hypothesis $\CH$~\cite{godel-1940}, and
     \item $9$ under the existence of a normal binary Souslin tree $\ST$~\cite{suslin-1920,jensen-1972-fine-structure},
   \end{itemize}
-  generated from $4$ conditional seed spaces (Part~\ref{part:beyond-zfc}, Chapters~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open}) together with the $\ZFC$ base spaces and the eleven operators ($220$ base and seed spaces in total).
-  \item \textbf{Zero Unresolved Profiles.} Every surviving candidate is accounted for: $1{,}454 + 13 = 1{,}467$, leaving zero unresolved rows.
+  generated from $2$ conditional seed spaces (Part~\ref{part:beyond-zfc}, Chapters~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open}) together with the $\ZFC$ base spaces and the eleven operators ($220$ base and seed spaces in total).
+  \item \textbf{Zero Unresolved Profiles.} Every surviving candidate is accounted for: $1{,}456 + 11 = 1{,}467$, leaving zero unresolved rows.
 \end{enumerate}
 \end{theorem}
 
-The full master index of all $1{,}467$ realisable profiles, with explicit witness recipes, appears in Appendix~\ref{app:combinations}, and the profiles of all $216$ $\ZFC$ base spaces and $4$ conditional seeds appear in Appendix~\ref{app:spaces}.
+The full master index of all $1{,}467$ realisable profiles, with explicit witness recipes, appears in Appendix~\ref{app:combinations}, and the profiles of all $218$ $\ZFC$ base spaces and $2$ conditional seeds appear in Appendix~\ref{app:spaces}.
 
 Even after the $104$ obstruction theorems reduce the classification to $1{,}467$ profiles, that list is far too large to absorb unstructured. To expose the geometry of the realisable set, we partition all $1{,}467$ candidates by a priority cascade of seven defining properties into eight pairwise disjoint \emph{macro-regimes}:
 \begin{description}
@@ -56,12 +56,12 @@ Because $\mathrm{DP} \Rightarrow \mathrm{Bic} \Rightarrow \mathrm{C}$ and $\math
 
 Several striking structural features jump out immediately from Table~\ref{tab:macro-regimes}:
 \begin{itemize}
-  \item \emph{Metrizable rigidity.} All metrizable spaces combined ($\mathrm{R0} \cup \mathrm{R1}$) account for only $43$ of the $1{,}467$ profiles, and only $2$ of our witnesses use an axiom beyond $\ZFC$ (both are Miller-type dispersion-free biconnected spaces under $\CH$).
-  \item \emph{Pure $\ZFC$ regimes.} Five regimes have unconditional witnesses throughout. These are $\mathrm{R0}$, $\mathrm{R2}$, $\mathrm{R3}$, $\mathrm{R4}$ and $\mathrm{R6}$.
+  \item \emph{Metrizable rigidity.} All metrizable spaces combined ($\mathrm{R0} \cup \mathrm{R1}$) account for only $43$ of the $1{,}467$ profiles. All $43$ occur in $\ZFC$.
+  \item \emph{Pure $\ZFC$ regimes.} Six regimes have unconditional witnesses throughout. These are $\mathrm{R0}$, $\mathrm{R1}$, $\mathrm{R2}$, $\mathrm{R3}$, $\mathrm{R4}$ and $\mathrm{R6}$.
   \item \emph{Concentration of bulk in $\mathrm{R5}$ and $\mathrm{R7}$.} Over $62\%$ of all realisable profiles ($573 + 344 = 917$) lie in the general connected regime $\mathrm{R5}$ and the non-totally-disconnected disconnected regime $\mathrm{R7}$, where operator reductions and mirror symmetries do almost all the work.
-  \item \emph{Conditional witnesses.} Three regimes contain the $13$ profiles
-  whose witnesses use additional axioms. Under $\CH$ there are two metrizable
-  dispersion-free biconnected profiles in $\mathrm{R1}$ and two Filippov-disk profiles, one each in $\mathrm{R5}$
+  \item \emph{Conditional witnesses.} Two regimes contain the $11$ profiles
+  whose witnesses use additional axioms. Filippov's disk gives two under
+  $\CH$, one each in $\mathrm{R5}$
   and $\mathrm{R7}$. The compact Suslin interval yields the remaining nine
   under $\ST$, six in $\mathrm{R5}$ and three in $\mathrm{R7}$.
 \end{itemize}
@@ -73,7 +73,7 @@ Before examining how the non-metrizable bulk collapses, we demonstrate the power
 
 \begin{proposition}[Complete Hand Classification of Metrizable Profiles]
 \label{prop:metrizable-43}
-A metrizable topological space can realise at most $43$ distinct profiles among the $2^{30}$ assignments in $\{0,1\}^{30}$: precisely $4$ discrete profiles ($\mathrm{R0}$) and $39$ non-discrete profiles ($\mathrm{R1}$). All $43$ are realised: $41$ in $\ZFC$ (from $4$ discrete spaces and $14$ atomic non-discrete metric spaces combined by five operators) and $2$ under $\CH$.
+A metrizable topological space can realise at most $43$ distinct profiles among the $2^{30}$ assignments in $\{0,1\}^{30}$: precisely $4$ discrete profiles ($\mathrm{R0}$) and $39$ non-discrete profiles ($\mathrm{R1}$). All $43$ are realised in $\ZFC$ using four discrete spaces, sixteen non-discrete metric spaces and five operators.
 \end{proposition}
 
 \begin{proof}
@@ -149,7 +149,7 @@ Summing across Steps~2--4 yields
 \]
 surviving profiles ($4$ in $\mathrm{R0}$ and $39$ in $\mathrm{R1}$).
 
-Finally, Table~\ref{tab:metrizable-43} exhibits an explicit witness for every single one of the $43$ profiles: $4$ discrete spaces, $14$ atomic non-discrete $\ZFC$ metric spaces (the unit interval, real line, rationals, Cantor set, Baire space, Warsaw circle, Bernstein's connected set~\cite{bernstein-1908}, pseudo-arc~\cite{bing-1948-pseudoarc,moise-1948}, eventually-zero real sequences, Knaster--Kuratowski fan and its punctured fan~\cite{knaster-kuratowski-1921}, complete Erd\H{o}s space~\cite{erdos-1940,dijkstra-2005}, Erd\H{o}s norm-graph extension, and complete Erd\H{o}s dispersion space), $23$ compound $\ZFC$ metric spaces ($13$ disjoint sums, $5$ closed-point wedges, $2$ binary products, $2$ uniform-height cones, and $1$ one-point compactification), and $2$ dispersion-free biconnected metric spaces under $\CH$ (Miller's biconnected set~\cite{miller-1932} and a complete metric counterpart, constructed in Chapter~\ref{ch:miller-ch-open}).
+Finally, Table~\ref{tab:metrizable-43} exhibits an explicit witness for every single one of the $43$ profiles: $4$ discrete spaces, $14$ atomic non-discrete $\ZFC$ metric spaces (the unit interval, real line, rationals, Cantor set, Baire space, Warsaw circle, Bernstein's connected set~\cite{bernstein-1908}, pseudo-arc~\cite{bing-1948-pseudoarc,moise-1948}, eventually-zero real sequences, Knaster--Kuratowski fan and its punctured fan~\cite{knaster-kuratowski-1921}, complete Erd\H{o}s space~\cite{erdos-1940,dijkstra-2005}, Erd\H{o}s norm-graph extension, and complete Erd\H{o}s dispersion space), $23$ compound $\ZFC$ metric spaces ($13$ disjoint sums, $5$ closed-point wedges, $2$ binary products, $2$ uniform-height cones, and $1$ one-point compactification), and the two dispersion-free biconnected metric spaces of Section~\ref{sec:metric-zfc}.
 \end{proof}
 
 \input{generated/metrizable_table}
@@ -256,13 +256,13 @@ Once Reductions~I--IV have factored out the non-$\Tzero$ shadow, the $\mathrm{R5
   gives four further profiles. These sums preserve complete normality
   and distinguish the two possible values of countable metacompactness.
 
-  \item \textbf{Core 4: The Three Conditional Seed Families ($13$ rows total).}
-  Every one of the $13$ conditional profiles in Theorem~\ref{thm:main-classification-full} arises from just three conceptual seed families using $4$ conditional seeds (Table~\ref{tab:cond-families}), developed in full in Chapters~\ref{ch:suslin-diamond} and~\ref{ch:miller-ch-open}:
+  \item \textbf{Core 4: The Two Conditional Seed Families ($11$ rows total).}
+  Every one of the $11$ conditional profiles in Theorem~\ref{thm:main-classification-full} arises from two conditional seeds (Table~\ref{tab:cond-families}), developed in full in Chapters~\ref{ch:suslin-diamond} and~\ref{ch:miller-ch-open}:
 \end{enumerate}
 
 \begin{table}[htbp]
 \centering
-\caption{Exact partition of all $13$ conditional combinations into three seed families.}
+\caption{Exact partition of all $11$ conditional combinations into two seed families.}
 \label{tab:cond-families}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -271,10 +271,9 @@ Once Reductions~I--IV have factored out the non-$\Tzero$ shadow, the $\mathrm{R5
 Family & Axiom & Rows & Regimes & Chapter \\
 \midrule
 F1. Compact Souslin interval & $\ST$ & 9 & $\mathrm{R5}\,(6),\,\mathrm{R7}\,(3)$ & Ch.~\ref{ch:suslin-diamond} \\
-F2. Metrizable dispersion-free biconnected spaces~\cite{miller-1932} & $\CH$ & 2 & $\mathrm{R1}\,(2)$ & Ch.~\ref{ch:miller-ch-open} \\
-F3. Filippov's blown-up disk~\cite{filippov-1969} & $\CH$ & 2 & $\mathrm{R5}\,(1),\,\mathrm{R7}\,(1)$ & Ch.~\ref{ch:miller-ch-open} \\
+F2. Filippov's blown-up disk~\cite{filippov-1969} & $\CH$ & 2 & $\mathrm{R5}\,(1),\,\mathrm{R7}\,(1)$ & Ch.~\ref{ch:miller-ch-open} \\
 \midrule
-\textbf{Total} & $\CH/\ST$ & \textbf{13} & All $3$ cond.\ regimes & Ch.~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open} \\
+\textbf{Total} & $\CH/\ST$ & \textbf{11} & R5 and R7 & Ch.~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -302,7 +301,7 @@ have been counted. This gives the upper bound $1{,}467$.
 For the lower bound, evaluate the selected expressions from the facts
 about their constituent spaces and the transfer rules for their operators.
 Each of the thirty bits has to follow, including each negative bit.
-There are $1{,}454$ distinct profiles with unconditional expressions.
-The other $13$ expressions use $\CH$ or $\ST$. Lean checks the mathematical
+There are $1{,}456$ distinct profiles with unconditional expressions.
+The other $11$ expressions use $\CH$ or $\ST$. Lean checks the mathematical
 inputs. The projection, expression evaluation and comparison of the two
 lists take place outside the Lean kernel.
