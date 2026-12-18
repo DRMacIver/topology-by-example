@@ -1513,6 +1513,7 @@ public import TopologyByExample.Theorems.CountableProduct
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
 public import TopologyByExample.Theorems.CountableSupportCoarse
+public import TopologyByExample.Theorems.CountableTorus
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.CountablyParacompactCwh
 public import TopologyByExample.Theorems.CountablyParacompactSubmetrizable
