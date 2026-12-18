@@ -64,8 +64,10 @@ kernel-checks every changed module, and a dependent only when the hash of an imp
 public interface) changed; everything else is replayed. When the SquashFS dependency image is built
 on a cache miss, `lake build --no-build Mathlib` confirms that every dependency comes prebuilt, so
 CI never builds Mathlib. A scheduled run every Monday builds the library from scratch, as does any
-run with no matching cache, any manual `clean=true` dispatch, or a diff touching `>= 80` non-`Textbooks`
-`.lean` files relative to the cached commit — all of which use the persistent multi-wave DAG sharder
+run with no matching cache, any manual `clean=true` dispatch, or a diff whose estimated warm
+single-runner rebuild exceeds our fanout/time thresholds (`>= 80` changed `.lean` files, `>= 250`
+transitively impacted modules, or `>= 420s` estimated single-runner wall time via
+`tools/lean_ci_shards.py decide-cold`) — all of which use the persistent multi-wave DAG sharder
 below (`tools/lean_ci_shards.py`). To force one, run the Checks workflow by hand
 (Actions > Checks > Run workflow, or
 `gh workflow run checks.yml -f clean=true`). GitHub notifies a failed scheduled run to the user who
@@ -156,7 +158,7 @@ module into the measurement directory using Lake's module setup and compiler
 options, with declaration/tactic profiling enabled. Its imports are prebuilt;
 this is a focused profile, not a cold whole-project build. The GitHub runner size
 is unchanged; local thread selection does not change CI resource allocation.
-Scheduled, manually requested `clean=true`, cache-miss, and large-diff (`>= 80` `.lean` files) CI
+Scheduled, manually requested `clean=true`, cache-miss, and large/high-fanout CI
 runs execute the parallel multi-wave cold build described below rather than a single-runner build.
 
 Batch compilation uses `-DElab.async=false` through Lake's `moreLeanArgs`:
@@ -259,8 +261,10 @@ to avoid accidentally regressing either number.
    `lake build --wfail`, verifies claims/awards, and lints only changed modules.
 3. **Cold sharded path (`cold=true`).**
    Triggered by weekly Monday `schedule`, manual `clean=true`, a build-cache miss (toolchain,
-   manifest, or lakefile change), or a diff of `>= 80` non-`Textbooks` `.lean` files relative to the
-   restored cache:
+   manifest, or lakefile change), or a high-cost diff relative to the restored cache (`tools/lean_ci_shards.py decide-cold`:
+   `>= 80` changed `.lean` files, `>= 250` transitively impacted downstream modules from public-interface
+   edits, or `>= 420s` estimated single-runner wall time — while keeping purely indented `theorem`/`lemma`
+   proof-body edits on the fast warm path):
    - **Planning (`tools/lean_ci_shards.py plan`)**: scans `lean/lakefile.toml`, the live `.lean`
      import graph, and measured module timings in `tools/lean_ci_timings.json` to build a multi-wave
      DAG plan (up to 9 waves) for persistent workers: `17` workers on `main`/`clean`, `18` on PRs
