@@ -1301,6 +1301,7 @@ public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedPointActions
+public import TopologyByExample.Theorems.ClosedPointCovering
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CocountableOrdinals
@@ -1535,6 +1536,7 @@ public import TopologyByExample.Theorems.CountableProduct
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
 public import TopologyByExample.Theorems.CountableSupportCoarse
+public import TopologyByExample.Theorems.CountableTargets
 public import TopologyByExample.Theorems.CountableTorus
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.CountablyParacompactCwh
@@ -1609,6 +1611,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJonesConnected
+public import TopologyByExample.Theorems.DoubledStone
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.DowkerTransfers
@@ -1627,6 +1630,7 @@ public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EvaluationSpan
 public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
+public import TopologyByExample.Theorems.ExceptionalClosedPoints
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedTightness
@@ -1716,6 +1720,7 @@ public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.KnasterQuotient
 public import TopologyByExample.Theorems.KnasterQuotientExtras
 public import TopologyByExample.Theorems.KnasterQuotientLindelof
+public import TopologyByExample.Theorems.LargeStoneCech
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Main
 public import TopologyByExample.Theorems.LeafBundle001
@@ -1793,8 +1798,10 @@ public import TopologyByExample.Theorems.MediumCluster6MainClosures
 public import TopologyByExample.Theorems.MediumCluster7MainClosures
 public import TopologyByExample.Theorems.MediumCluster8MainClosures
 public import TopologyByExample.Theorems.MediumCluster9MainClosures
+public import TopologyByExample.Theorems.MengerClosed
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.MengerTree
+public import TopologyByExample.Theorems.MetaLindelofPoints
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetacompactnessSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.MetricBouquet
@@ -1810,6 +1817,7 @@ public import TopologyByExample.Theorems.MillerSigmaFlips
 public import TopologyByExample.Theorems.MillerSigmaKey
 public import TopologyByExample.Theorems.MillerStageCurves
 public import TopologyByExample.Theorems.MillerStripGraphs
+public import TopologyByExample.Theorems.MinimalSeparation
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.BImpliesC
 public import TopologyByExample.Theorems.Morita.Balogh.Assembly
@@ -1837,6 +1845,7 @@ public import TopologyByExample.Theorems.Morita.Reduction
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NetworkExtensions
 public import TopologyByExample.Theorems.NetworkKernels
+public import TopologyByExample.Theorems.NetworkMultiplicity
 public import TopologyByExample.Theorems.NetworkPairs
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
@@ -2029,6 +2038,7 @@ public import TopologyByExample.Theorems.SharedLimits
 public import TopologyByExample.Theorems.SharedNoncoherent
 public import TopologyByExample.Theorems.SharedSequences
 public import TopologyByExample.Theorems.SharpBouquet
+public import TopologyByExample.Theorems.ShrinkingObstructions
 public import TopologyByExample.Theorems.SierpinskiProduct
 public import TopologyByExample.Theorems.SierpinskiProductDispersion
 public import TopologyByExample.Theorems.SigmaCompactDispersion
