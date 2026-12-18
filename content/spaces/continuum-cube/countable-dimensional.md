@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.cube_not_countableDimensional unitInterval
+lean: TopologyByExample.continuumCube_not_countableDimensional
 ---
 The continuum cube [contains a copy of the Hilbert cube](weakly-infinite-dimensional.md).
 Countable dimensionality would pass to that copy. Since the Hilbert cube

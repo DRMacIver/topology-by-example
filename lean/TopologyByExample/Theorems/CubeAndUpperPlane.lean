@@ -81,4 +81,12 @@ theorem cube_not_countableDimensional (I : Type) [Infinite I] :
   exact not_weaklyInfiniteDimensionalSpace_hilbertCube
     countableDimensional_secondCountable_completelyNormal_weaklyInfiniteDimensional
 
+/-- The continuum cube fails weak infinite dimensionality. -/
+theorem continuumCube_not_weaklyInfinite : ¬ WeaklyInfiniteDimensionalSpace ContinuumCube :=
+  cube_not_weaklyInfinite unitInterval
+
+/-- The continuum cube fails countable dimensionality. -/
+theorem continuumCube_not_countableDimensional : ¬ CountableDimensionalSpace ContinuumCube :=
+  cube_not_countableDimensional unitInterval
+
 end TopologyByExample
