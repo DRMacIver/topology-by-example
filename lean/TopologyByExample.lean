@@ -1199,6 +1199,7 @@ public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
+public import TopologyByExample.Theorems.BaireMetacompact
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BanachCK.Miljutin
 public import TopologyByExample.Theorems.BelowMeasurable
