@@ -116,7 +116,8 @@ def search(content, theory, profiles):
     extra.add("finite-support-extension(discrete-naturals)")
     for key in pool:
         for op in ("closed-extension", "open-extension", "one-point-compactification",
-                   "alexandroff-duplicate", "cofinite-point"):
+                   "alexandroff-duplicate", "cofinite-point", "shared-extension",
+                   "finite-support-extension"):
             extra.add(f"{op}({key})")
         for partner in ("sierpinski-space", "khalimsky-line", "appert-space", "rationals",
                         "cofinite-naturals", "finite-support-extension(discrete-naturals)"):
