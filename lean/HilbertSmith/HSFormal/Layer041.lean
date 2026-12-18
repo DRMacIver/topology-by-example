@@ -68,8 +68,8 @@ theorem edist_cons_le {n : ℕ} (x y : E) (f g : Fin n → E) :
     edist (Fin.cons x f : Fin (n + 1) → E) (Fin.cons y g) ≤ max (edist x y) (edist f g) := by
   refine edist_pi_le_iff.mpr fun i ↦ ?_
   refine Fin.cases ?_ (fun j ↦ ?_) i
-  · simp
-  · simpa using (edist_le_pi_edist f g j).trans (le_max_right _ _)
+  · simp only [Fin.cons_zero, le_sup_left]
+  · simpa only [Fin.cons_succ, le_max_iff] using (edist_le_pi_edist f g j).trans (le_max_right _ _)
 
 theorem prop_kronecker_cons_le {n : ℕ} {l k p q : Type*} (A : Matrix l k ℚ) (B : Matrix p q ℚ)
     (a : k → E) (a' : l → E) (b : q → Fin n → E) (b' : p → Fin n → E) :
@@ -119,9 +119,9 @@ theorem prop_tensor_d_cons_le {C D : BasedComplex} {n : ℕ} (a : C.X → E) (b 
         max (prop C.d a a) (prop D.d b b) := by
   refine (prop_add_le).trans (max_le ?_ ?_)
   · refine (prop_kronecker_cons_le _ _ _ _ _ _).trans ?_
-    rw [prop_one]; simp
+    rw [prop_one]; simp only [zero_le, sup_of_le_left, le_sup_left]
   · refine (prop_kronecker_cons_le _ _ _ _ _ _).trans ?_
-    rw [sgn, prop_diagonal]; simp
+    rw [sgn, prop_diagonal]; simp only [zero_le, sup_of_le_right, le_sup_right]
 
 theorem prop_prod_d_le {r : ℝ≥0∞} : (n : ℕ) → {C : Fin n → BasedComplex} → {a : ∀ i, (C i).X → E} →
     (∀ i, prop (C i).d (a i) (a i) ≤ r) →
@@ -295,7 +295,7 @@ theorem tendsto_mesh {m : ℕ → ℕ} (hm : Tendsto m atTop atTop) :
 omit [Fact (0 < L)] in
 theorem tendsto_ofReal_mesh {m : ℕ → ℕ} (hm : Tendsto m atTop atTop) :
     Tendsto (fun i ↦ ENNReal.ofReal (mesh L (m i))) atTop (𝓝 0) := by
-  simpa using ENNReal.tendsto_ofReal (tendsto_mesh L hm)
+  simpa only [ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal (tendsto_mesh L hm)
 
 /-- Cell centres of `C_m` on `ℝ/Lℤ`: vertex `k ↦ k η`, edge `k ↦ (k + 1/2) η`. -/
 def circle.center : (circle m).X → AddCircle L
@@ -310,7 +310,7 @@ theorem coe_mesh_mul_succ (e : Fin m) :
   · rw [Nat.mod_eq_of_lt h]; push_cast; rfl
   · have h' : (e : ℕ) + 1 = m := by have := e.2; omega
     rw [h', Nat.mod_self, show ((e : ℝ) + 1) = m by exact_mod_cast h', mesh_mul]
-    simp [AddCircle.coe_period]
+    simp only [CharP.cast_eq_zero, mul_zero, QuotientAddGroup.mk_zero, AddCircle.coe_period]
 
 omit [Fact (0 < L)] in
 theorem dist_coe_le (x y : ℝ) : dist (x : AddCircle L) (y : AddCircle L) ≤ |x - y| := by
@@ -427,7 +427,7 @@ def circle.geometry : Geometry (circle m) (AddCircle L) where
       · exact ⟨mesh L m * v, ⟨le_rfl, by nlinarith⟩, rfl⟩
       · refine ⟨mesh L m * (f + 1), ⟨by nlinarith, le_rfl⟩, ?_⟩
         exact (coe_mesh_mul_succ L m f).symm
-    · simp at h
+    · simp only [id_eq, of_apply, ne_eq, not_true_eq_false] at h
 
 end Circle
 
@@ -538,7 +538,8 @@ theorem coe_mesh_mul_mod {k : ℕ} (hk : k ≤ m) :
   rw [Fin.val_ofNat]
   rcases hk.lt_or_eq with h | rfl
   · rw [Nat.mod_eq_of_lt h]
-  · rw [Nat.mod_self, mesh_mul]; simp [AddCircle.coe_period]
+  · rw [Nat.mod_self, mesh_mul]; simp only [CharP.cast_eq_zero, mul_zero, QuotientAddGroup.mk_zero,
+      AddCircle.coe_period]
 
 /-- Every point of `ℝ/Lℤ` is within `η/2` of a vertex of `C_m`. -/
 theorem circle.exists_near (y : AddCircle L) :

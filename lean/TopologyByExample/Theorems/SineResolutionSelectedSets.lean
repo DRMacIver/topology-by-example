@@ -61,7 +61,7 @@ theorem fiber_subset_of_crossing {S : Set (Resolution p)} (hSc : IsCompact S)
     ⟨hr.1.le, hr.2.trans (min_le_right _ _)⟩
   have hwp : projection p w ≠ p := by
     intro he
-    have hz : d w = 0 := by simp [d, he]
+    have hz : d w = 0 := by simp only [he, dist_self, d]
     linarith [hr.1]
   have hwy : w.val.2 = t.val := by
     rw [w.property.2.resolve_left hwp]
@@ -104,7 +104,8 @@ theorem hasConnectedFibers_restriction {S : Set (Resolution p)} (hSc : IsCompact
   have he : Subtype.val '' ((fun z : S ↦ projection p z.val) ⁻¹' {x}) =
       S ∩ projection p ⁻¹' {x} := by
     ext z
-    simp [and_comm]
+    simp only [mem_image, mem_preimage, mem_singleton_iff, and_comm, Subtype.exists,
+        exists_and_left, exists_prop, exists_eq_left, mem_inter_iff]
   rw [he]
   exact isPreconnected_inter_fiber p hSc hS x
 
@@ -176,7 +177,7 @@ theorem isClosed_simultaneousCarrier : IsClosed (simultaneousCarrier D) := by
   have he : simultaneousCarrier D = ⋂ d : D,
       {z | z.1 = d.val ∨ (z.2 d).val = sin (dist z.1 d.val)⁻¹} := by
     ext z
-    simp [simultaneousCarrier]
+    simp only [simultaneousCarrier, Subtype.forall, mem_ofPred_eq, iInter_coe_set, mem_iInter]
   rw [he]
   apply isClosed_iInter
   intro d
@@ -244,13 +245,14 @@ theorem range_simultaneousFiberEmbedding (d : D) :
     funext e
     by_cases he : e = d
     · subst e
-      simp [simultaneousFiberEmbedding]
+      simp only [simultaneousFiberEmbedding, ContinuousMap.coe_mk, Function.update_self]
     · apply Subtype.ext
       have hne : z.val.1 ≠ e.val := by
         intro h
         exact he (Subtype.ext (h.symm.trans hz))
       have hy := z.property e |>.resolve_left hne
-      simpa [simultaneousFiberEmbedding, Function.update_of_ne he, sineHeight, hz] using hy.symm
+      simpa only [simultaneousFiberEmbedding, sineHeight, ContinuousMap.coe_mk,
+          Function.update_of_ne he, hz] using hy.symm
 
 /-- An unselected point has exactly one lift. -/
 theorem simultaneousFiber_eq_singleton {x : X} (hx : x ∉ D) :
@@ -265,7 +267,7 @@ theorem simultaneousFiber_eq_singleton {x : X} (hx : x ∉ D) :
     funext d
     apply Subtype.ext
     have hne : z.val.1 ≠ d.val := fun he ↦ hx (he.symm.trans hz ▸ d.property)
-    simpa [simultaneousGraphPoint, sineHeight, hz] using (z.property d).resolve_left hne
+    simpa only [simultaneousGraphPoint, sineHeight, hz] using (z.property d).resolve_left hne
   · rintro rfl
     rfl
 
@@ -403,7 +405,7 @@ theorem hereditarilyDecomposableSpace_resolution (hX : HereditarilyDecomposableS
     intro y
     convert hasConnectedFibers_restriction p hSc hS y.val using 1
     ext z
-    simp [q, Subtype.ext_iff]
+    simp only [mem_preimage, mem_singleton_iff, Subtype.ext_iff, q]
   have hR : R.Subsingleton := hX R (hSc.image (projection p).continuous)
     (hS.image _ (projection p).continuous.continuousOn)
     (hI.of_surjective_monotone hq hqs hqconn)
@@ -480,7 +482,8 @@ theorem hasHereditarilyConnectedFibers_projection
     intro y
     convert hf m _ (hQc (m + 1)) (hQconn (m + 1)) y.val using 1
     ext z
-    simp [g, restrictBonding, Subtype.ext_iff]
+    simp only [restrictBonding, ContinuousMap.coe_mk, mem_preimage, mem_singleton_iff,
+        Subtype.ext_iff, g]
   let K := restrictInclusion f Q hQ
   have hKr : range K = S := by
     rw [range_restrictInclusion]
@@ -512,7 +515,8 @@ theorem hasHereditarilyConnectedFibers_projection
   have he : Subtype.val '' ((fun z : S ↦ projection f n z.val) ⁻¹' {x}) =
       S ∩ projection f n ⁻¹' {x} := by
     ext z
-    simp [and_comm]
+    simp only [mem_image, mem_preimage, mem_singleton_iff, and_comm, Subtype.exists,
+        exists_and_left, exists_prop, exists_eq_left, mem_inter_iff]
   rw [he]
   exact hinter
 
@@ -536,7 +540,7 @@ theorem hereditarilyDecomposableSpace
       intro y
       convert hasHereditarilyConnectedFibers_projection f hf n S hSc hS y.val using 1
       ext z
-      simp [q, Subtype.ext_iff]
+      simp only [mem_preimage, mem_singleton_iff, Subtype.ext_iff, q]
     exact hX n R (hSc.image (projection f n).continuous)
       (hS.image _ (projection f n).continuous.continuousOn)
       (hI.of_surjective_monotone hq hqs hqc)
@@ -645,7 +649,8 @@ theorem hasHereditarilyConnectedFibers_simultaneousProjection :
   have he : Subtype.val '' ((fun z : S ↦ simultaneousProjection D z.val) ⁻¹' {x}) =
       S ∩ simultaneousProjection D ⁻¹' {x} := by
     ext z
-    simp [and_comm]
+    simp only [mem_image, mem_preimage, mem_singleton_iff, and_comm, Subtype.exists,
+        exists_and_left, exists_prop, exists_eq_left, mem_inter_iff]
   rw [he]
   exact isPreconnected_inter_simultaneousFiber D hSc hS x
 
@@ -666,7 +671,7 @@ theorem hereditarilyDecomposableSpace_simultaneous (hX : HereditarilyDecomposabl
     intro y
     convert hasHereditarilyConnectedFibers_simultaneousProjection D S hSc hS y.val using 1
     ext z
-    simp [q, Subtype.ext_iff]
+    simp only [mem_preimage, mem_singleton_iff, Subtype.ext_iff, q]
   have hR : R.Subsingleton := hX R (hSc.image (simultaneousProjection D).continuous)
     (hS.image _ (simultaneousProjection D).continuous.continuousOn)
     (hI.of_surjective_monotone hq hqs hqc)
@@ -720,7 +725,8 @@ theorem simultaneousProjection_eq_of_joined (hD : IsContinuumwiseDense D)
     (((PathConnectedSpace.joined t 1).map γ.continuous).map (singleCoordinate D d).continuous)
     hstart
   apply hne
-  simpa [singleCoordinate, projection, simultaneousProjection, γ] using hleft.trans hright.symm
+  simpa only [simultaneousProjection, ContinuousMap.coe_mk, projection, singleCoordinate,
+      Path.source, Path.target] using hleft.trans hright.symm
 
 end SineInsertion
 end TopologyByExample
@@ -808,7 +814,7 @@ theorem isContinuumwiseDense_nextSelected (hD : IsContinuumwiseDense D) :
     have he : simultaneousFiberEmbedding D d (z.val.2 d) = z := by
       apply eq_of_selected_projection D (d := d)
         (z := simultaneousFiberEmbedding D d (z.val.2 d)) rfl (hsame z hz)
-      simp [simultaneousFiberEmbedding]
+      simp only [simultaneousFiberEmbedding, ContinuousMap.coe_mk, Function.update_self]
     exact ⟨z, hz, mem_iUnion.mpr ⟨d, z.val.2 d, ⟨q, hq.symm⟩, he⟩⟩
   · obtain ⟨x, ⟨a, ha, hax⟩, hx⟩ := hD R hRc hR hRn
     have hbad : ∃ b ∈ S, simultaneousProjection D b ≠ x := by

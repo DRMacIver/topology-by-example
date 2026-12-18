@@ -776,7 +776,7 @@ lemma ofMat_equivariant (C : Matrix (Fin m) (Fin n) (MonoidAlgebra ℚ Γ)) :
 lemma toMat_ofMat (C : Matrix (Fin m) (Fin n) (MonoidAlgebra ℚ Γ)) : toMat (ofMat C) = C := by
   ext k k' g
   rw [toMat_apply, ofMat]
-  simp
+  simp only [inv_one, one_mul]
 
 /-- Flattening `(Fin m → ℚ[Γ]) → (Fin m × Γ → ℚ)`. -/
 def flat (x : Fin m → MonoidAlgebra ℚ Γ) : Fin m × Γ → ℚ := fun b ↦ (x b.1).coeff b.2
@@ -801,7 +801,7 @@ theorem flat_vecMul {f : Matrix (Fin n × Γ) (Fin m × Γ) ℚ} (hf : IsEquivar
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   rw [toMat_apply, mul_comm]
   congr 1
-  simpa using (hf a (k', a⁻¹ * h') (k, 1)).symm
+  simpa only [mul_inv_cancel_left, mul_one] using (hf a (k', a⁻¹ * h') (k, 1)).symm
 
 variable (Γ) in
 /-- The left `ℚ[Γ]`-linear map `x ↦ x ᵥ* toMat f`. -/
@@ -827,11 +827,11 @@ lemma linOf_mul {f : Matrix (Fin n × Γ) (Fin m × Γ) ℚ} {g : Matrix (Fin l 
 lemma linOf_add (f f' : Matrix (Fin n × Γ) (Fin m × Γ) ℚ) :
     linOf Γ (f + f') = linOf Γ f + linOf Γ f' := by
   refine LinearMap.ext fun x ↦ ?_
-  simp [linOf_apply, toMat_add, vecMul_add]
+  simp only [linOf_apply, toMat_add, vecMul_add, LinearMap.add_apply]
 
 lemma linOf_zero : linOf Γ (0 : Matrix (Fin n × Γ) (Fin m × Γ) ℚ) = 0 := by
   refine LinearMap.ext fun x ↦ ?_
-  simp [linOf_apply, toMat_zero]
+  simp only [linOf_apply, toMat_zero, vecMul_zero, LinearMap.zero_apply]
 
 lemma linOf_ofMat (C : Matrix (Fin m) (Fin n) (MonoidAlgebra ℚ Γ)) (x : Fin m → MonoidAlgebra ℚ Γ) :
     linOf Γ (ofMat C) x = x ᵥ* C := by
@@ -848,10 +848,12 @@ lemma linearMap_eq_vecMul
     (x : Fin m → MonoidAlgebra ℚ Γ) : L x = x ᵥ* repMat L := by
   have hx : x = ∑ k, x k • (Pi.single k (1 : MonoidAlgebra ℚ Γ) : Fin m → MonoidAlgebra ℚ Γ) := by
     funext j
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one,
+        mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
   conv_lhs => rw [hx]
   funext k'
-  simp [map_sum, map_smul, vecMul, dotProduct, Finset.sum_apply, repMat]
+  simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, vecMul, dotProduct,
+      repMat]
 
 lemma linOf_ofMat_repMat
     (L : (Fin m → MonoidAlgebra ℚ Γ) →ₗ[MonoidAlgebra ℚ Γ] (Fin n → MonoidAlgebra ℚ Γ)) :
@@ -868,7 +870,7 @@ lemma eq_of_linOf_eq {f g : Matrix (Fin n × Γ) (Fin m × Γ) ℚ} (hf : IsEqui
     rw [← flat_linOf hf, ← flat_linOf hg, h]
   ext b' b
   have := congrFun (h' (Pi.single b 1)) b'
-  simpa [mulVec_single_one] using this
+  simpa only [mulVec_single, MulOpposite.op_one, Pi.smul_apply, col_apply, one_smul] using this
 
 end Generic
 
@@ -909,7 +911,7 @@ lemma lin_sum {ι : Type*} (s : Finset ι) (f : ι → (M ⟶ N)) (i : ℕ) :
     lin (∑ j ∈ s, f j) i = ∑ j ∈ s, lin (f j) i := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [lin_zero]
+  | empty => simp only [Finset.sum_empty, lin_zero]
   | insert j s hj ih => rw [Finset.sum_insert hj, Finset.sum_insert hj, lin_add, ih]
 
 /-- The fibre functors are jointly faithful. -/

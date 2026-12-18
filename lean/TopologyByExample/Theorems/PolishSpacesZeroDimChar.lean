@@ -135,8 +135,8 @@ private theorem disjointify_clopen {K : ℕ → Set X} (hK : ∀ n, IsClopen (K 
       ⟨isClosed_biUnion_finset fun j _ ↦ (hK j).isClosed,
        isOpen_biUnion fun j _ ↦ (hK j).isOpen⟩
     have heq : (⋃ j < n, K j) = ⋃ j ∈ Finset.range n, K j := by
-      ext x; simp [Finset.mem_range]
-    dsimp [D]
+      ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range]
+    dsimp only [D]
     rw [heq]
     exact (hK n).diff hfin
   · rcases lt_or_gt_of_ne hne with hlt | hgt
@@ -226,7 +226,8 @@ private theorem exists_brouwer_tree [ZeroDimensionalSpace X] [SecondCountableTop
       (p.1 ⊆ B n ∨ Disjoint p.1 (B n)) ∧ (p.2 ⊆ B n ∨ Disjoint p.2 (B n)) := by
     intro n C hCcl hCne
     by_cases hboth : (C ∩ B n).Nonempty ∧ (C \ B n).Nonempty
-    · have hp : step n C = (C ∩ B n, C \ B n) := by simp [step, hCcl, hCne, hboth]
+    · have hp : step n C = (C ∩ B n, C \ B n) := by simp only [exists_and_left, hCcl, hCne,
+        and_self, ↓reduceDIte, hboth, ↓reduceIte, step]
       rw [hp]
       refine ⟨hCcl.inter (hBcl n), hCcl.diff (hBcl n), hboth.1, hboth.2,
         Set.disjoint_left.2 fun _ h1 h2 ↦ h2.2 h1.2, ?_,
@@ -237,7 +238,7 @@ private theorem exists_brouwer_tree [ZeroDimensionalSpace X] [SecondCountableTop
     · have hp : step n C =
           ((exists_clopen_split_two hnoiso hCcl hCne).choose,
            (exists_clopen_split_two hnoiso hCcl hCne).choose_spec.choose) := by
-        simp [step, hCcl, hCne, hboth]
+        simp only [exists_and_left, hCcl, hCne, and_self, ↓reduceDIte, hboth, ↓reduceIte, step]
       rw [hp]
       obtain ⟨h1cl, h2cl, h1ne, h2ne, hdisj, hunion⟩ :=
         (exists_clopen_split_two hnoiso hCcl hCne).choose_spec.choose_spec
@@ -353,7 +354,7 @@ theorem nonempty_homeomorph_cantorSet_of_compact_zeroDimensional_noIsolatedPoint
       | succ n ih =>
         change x ∈ T ((if x ∈ T (false :: seq n) then false else true) :: seq n)
         by_cases hxf : x ∈ T (false :: seq n)
-        · simp [hxf]
+        · simp only [hxf, ↓reduceIte]
         · simp only [hxf, ↓reduceIte]
           have hu : x ∈ T (false :: seq n) ∪ T (true :: seq n) := (hT_split (seq n)).2 ▸ ih
           exact hu.resolve_left hxf
@@ -606,7 +607,7 @@ private theorem refineLeft_step {α : Type} [TopologicalSpace α] [DiscreteTopol
   let cyl : (Fin k → α) → Set (ℕ → α) := fun w ↦ {z : ℕ → α | ∀ i : Fin k, z i.val = w i}
   have hcyl_cl : ∀ w, IsClopen (cyl w) := fun w ↦ by
     have heq : cyl w = ⋂ i : Fin k, (fun z : ℕ → α ↦ z i.val) ⁻¹' {w i} := by
-      ext z; simp [cyl]
+      ext z; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, cyl]
     rw [heq]
     exact isClopen_iInter_of_finite fun i ↦ (isClopen_discrete _).preimage (continuous_apply i.val)
   have hcyl_disj : Pairwise (Disjoint on cyl) := fun w₁ w₂ hne ↦
@@ -633,7 +634,7 @@ private theorem refineLeft_step {α : Type} [TopologicalSpace α] [DiscreteTopol
   let S' : Set (MatchPiece (ℕ → α)) := ⋃ p ∈ S, ⋃ (hp : p ∈ S), refinePiece p hp
   have hmem_S' : ∀ q, q ∈ S' ↔ ∃ p, ∃ hp : p ∈ S, q ∈ refinePiece p hp := by
     intro q
-    simp [S']
+    simp only [mem_iUnion, exists_prop, and_exists_self, S']
   refine ⟨S', ?_, ?_, ?_⟩
   · refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · intro q hq
@@ -698,13 +699,13 @@ private theorem refineLeft_step {α : Type} [TopologicalSpace α] [DiscreteTopol
     refine ⟨p, hp, inter_subset_left, fun z hz ↦ hfV.2.2.1 ▸ mem_iUnion.2 ⟨w, hz⟩, ?_, ?_⟩
     · intro ha
       have hw : w.val = w₀ p := funext fun i ↦ (ha.2 i).symm
-      simp [hw]
+      simp only [hw, ↓reduceIte, and_self]
     · intro hb
       have hweq : w = ⟨w₀ p, hw₀ p hp⟩ := by
         by_contra hne
         exact Set.disjoint_left.1 (hfV.2.1 hne) hb hfV.2.2.2
       have hw : w.val = w₀ p := congrArg Subtype.val hweq
-      simp [hw]
+      simp only [hw, ↓reduceIte, and_self]
   · intro q hq x hx y hy i hi
     obtain ⟨p, hp, w, rfl⟩ := (hmem_S' q).1 hq
     exact (hx.2 ⟨i, hi⟩).trans (hy.2 ⟨i, hi⟩).symm
@@ -721,14 +722,15 @@ private theorem cdh_stage {α : Type} [TopologicalSpace α] [DiscreteTopology α
   obtain ⟨S₂', hS₂', h21', p₂', hp₂', hpb₂'⟩ := matchLeft_step hD₁d hS₁.swap hy
   let S₂ := MatchPiece.swap '' S₂'
   have hswap_inv : ∀ T : Set (MatchPiece (ℕ → α)), MatchPiece.swap '' (MatchPiece.swap '' T) = T :=
-    fun T ↦ by ext p; simp [MatchPiece.swap_swap]
+    fun T ↦ by ext p; simp only [mem_image, exists_exists_and_eq_and, MatchPiece.swap_swap,
+        exists_eq_right]
   have hS₂ : ValidMatch D₁ D₂ S₂ := hS₂'.swap
-  have h21 : Refines S₂ S₁ := by simpa [S₂, hswap_inv] using h21'.swap
+  have h21 : Refines S₂ S₁ := by simpa only [hswap_inv] using h21'.swap
   obtain ⟨S₃, hS₃, h32, hmL₃⟩ := refineLeft_step hsplit hD₁d hD₂d hS₂ k
   obtain ⟨S₄', hS₄', h43', hmL₄'⟩ := refineLeft_step hsplit hD₂d hD₁d hS₃.swap k
   let S₄ := MatchPiece.swap '' S₄'
   have hS₄ : ValidMatch D₁ D₂ S₄ := hS₄'.swap
-  have h43 : Refines S₄ S₃ := by simpa [S₄, hswap_inv] using h43'.swap
+  have h43 : Refines S₄ S₃ := by simpa only [hswap_inv] using h43'.swap
   have h40 : Refines S₄ S := ((h43.trans h32).trans h21).trans h10
   have h41 : Refines S₄ S₁ := (h43.trans h32).trans h21
   have h42 : Refines S₄ S₂ := h43.trans h32
@@ -829,7 +831,8 @@ private theorem piNat_countableDenseHomogeneous {α : Type} [TopologicalSpace α
     exact ⟨hp, hyV⟩
   have hpR_uniq : ∀ n y q, q ∈ S n → y ∈ q.V → q = pR n y := fun n y q hq hyq ↦ by
     have h := ((hS n).swap.existsUnique_left y).choose_spec.2 q.swap ⟨⟨q, hq, rfl⟩, hyq⟩
-    simpa [pR, MatchPiece.swap_swap] using congrArg MatchPiece.swap h
+    simpa only [mem_image, and_imp, forall_exists_index, forall_apply_eq_imp_iff₂,
+        MatchPiece.swap_swap, pR] using congrArg MatchPiece.swap h
   have hpL_mono : ∀ {n m} x, n ≤ m → (pL m x).U ⊆ (pL n x).U ∧ (pL m x).V ⊆ (pL n x).V := by
     intro n m x hnm
     obtain ⟨p, hp, hU, hV, _, _⟩ := href_le hnm (pL m x) (hpL m x).1
@@ -890,7 +893,7 @@ private theorem piNat_countableDenseHomogeneous {α : Type} [TopologicalSpace α
       (hpL (k + 1) x).2] with x' hx'
     have hpeq : pL (k + 1) x' = pL (k + 1) x :=
       (hpL_uniq (k + 1) x' (pL (k + 1) x) (hpL (k + 1) x).1 hx').symm
-    simp [h, hpeq]
+    simp only [hpeq, h]
   have hg_cont : Continuous g := by
     rw [continuous_pi_iff]
     intro k
@@ -901,7 +904,7 @@ private theorem piNat_countableDenseHomogeneous {α : Type} [TopologicalSpace α
       (hpR (k + 1) y).2] with y' hy'
     have hpeq : pR (k + 1) y' = pR (k + 1) y :=
       (hpR_uniq (k + 1) y' (pR (k + 1) y) (hpR (k + 1) y).1 hy').symm
-    simp [g, hpeq]
+    simp only [hpeq, g]
   have hh_D₁ : ∀ x ∈ D₁, h x ∈ D₂ := by
     intro x hx
     rw [he₁] at hx
@@ -973,7 +976,7 @@ theorem cantorSet_countableDenseHomogeneous : CountableDenseHomogeneousSpace (�
     refine ⟨z, hIsub fun i hi ↦ ?_, ?_⟩
     · have hlt : i < M := hI_lt i hi
       have hnot : ¬(M ≤ i ∧ i - M < k) := fun h ↦ by omega
-      simp [z, hnot]
+      simp only [hnot, ↓reduceDIte, z]
     · change ret (shift z) = w
       have hsz : shift z = w.val := funext fun j ↦ by
         have hcond : M ≤ M + j.val ∧ M + j.val - M < k := ⟨Nat.le_add_right M j.val, by omega⟩
@@ -987,7 +990,7 @@ theorem cantorSet_countableDenseHomogeneous : CountableDenseHomogeneousSpace (�
         rw [hfin]
         cases w.val j <;> cases b (M + j.val) <;> cases w₀ j <;> rfl
       rw [hsz]
-      simp [ret, w.property]
+      simp only [w.property, ↓reduceDIte, Subtype.coe_eta, ret]
   · exact Set.disjoint_left.2 fun z h1 h2 ↦ hne (h1.2.symm.trans h2.2)
   · ext z
     simp only [mem_iUnion, mem_inter_iff, mem_preimage, mem_singleton_iff]
@@ -995,7 +998,7 @@ theorem cantorSet_countableDenseHomogeneous : CountableDenseHomogeneousSpace (�
   · refine ⟨hb, ?_⟩
     change ret (shift b) = ⟨w₀, hw₀⟩
     rw [hshift_b]
-    simp [ret, hw₀]
+    simp only [hw₀, ↓reduceDIte, ret]
 
 /-- The Baire space `ℕ → ℕ` is countable dense homogeneous. -/
 theorem baireSpace_countableDenseHomogeneous : CountableDenseHomogeneousSpace (ℕ → ℕ) := by
@@ -1012,7 +1015,7 @@ theorem baireSpace_countableDenseHomogeneous : CountableDenseHomogeneousSpace (�
   obtain ⟨r₀, hr₀⟩ := hg_surj ⟨w₀, hw₀⟩
   let f : ℕ → W := g ∘ Equiv.swap (b m) r₀
   have hf_surj : Surjective f := hg_surj.comp (Equiv.swap (b m) r₀).surjective
-  have hf_bm : f (b m) = ⟨w₀, hw₀⟩ := by simp [f, hr₀]
+  have hf_bm : f (b m) = ⟨w₀, hw₀⟩ := by simp only [comp_apply, Equiv.swap_apply_left, hr₀, f]
   have hφ_cont : Continuous (fun z : ℕ → ℕ ↦ f (z m)) :=
     (continuous_of_discreteTopology (f := f)).comp (continuous_apply m)
   refine ⟨fun w ↦ V ∩ (fun z : ℕ → ℕ ↦ f (z m)) ⁻¹' {w}, fun w ↦ ?_,
@@ -1022,7 +1025,7 @@ theorem baireSpace_countableDenseHomogeneous : CountableDenseHomogeneousSpace (�
     let z : ℕ → ℕ := Function.update b m r
     refine ⟨z, hIsub fun i hi ↦ Function.update_of_ne (fun (h : i = m) ↦ hmI (h ▸ hi)) r b, ?_⟩
     change f (z m) = w
-    simp [z, hr]
+    simp only [update_self, hr, z]
   · ext z
     simp only [mem_iUnion, mem_inter_iff, mem_preimage, mem_singleton_iff]
     exact ⟨fun ⟨_, hzV, _⟩ ↦ hzV, fun hzV ↦ ⟨f (z m), hzV, rfl⟩⟩
@@ -1165,7 +1168,8 @@ theorem nonempty_homeomorph_nat_prod_cantorSet_of_locallyCompact_not_compact
     rfl
   let toFun : X → ℕ × (ℕ → Bool) := fun x ↦ (idx x, φ (idx x) ⟨x, hidx_mem x⟩)
   let invFun : ℕ × (ℕ → Bool) → X := fun p ↦ ((φ p.1).symm p.2).val
-  have hleft : LeftInverse invFun toFun := fun x ↦ by simp [toFun, invFun]
+  have hleft : LeftInverse invFun toFun := fun x ↦ by simp only [Homeomorph.symm_apply_apply,
+      invFun, toFun]
   have hright : RightInverse invFun toFun := by
     rintro ⟨k, α⟩
     have hmem : ((φ k).symm α).val ∈ E k := ((φ k).symm α).property
@@ -1427,7 +1431,7 @@ private theorem exists_baire_tree [MetricSpace X] [SeparableSpace X]
     intro n C hCcl hCne
     have hpos : (0 : ℝ) < 1 / (n + 1 : ℝ) := by positivity
     have heq : step n C = (exists_nat_clopen_partition_of_diam hCcl hCne hpos).choose := by
-      simp [step, hCcl, hCne]
+      simp only [one_div, hCcl, hCne, and_self, ↓reduceDIte, step]
     rw [heq]
     exact (exists_nat_clopen_partition_of_diam hCcl hCne hpos).choose_spec
   let T : List ℕ → Set X := fun s ↦ List.rec univ (fun k t prev ↦ step t.length prev k) s
@@ -1473,10 +1477,12 @@ theorem nonempty_homeomorph_baireSpace_of_nowhereLocallyCompact_zeroDimensional_
     | succ n ih =>
       intro s₁ s₂ h1 h2 hne
       cases s₁ with
-      | nil => simp at h1
+      | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at h1
       | cons k₁ t₁ =>
         cases s₂ with
-        | nil => simp at h2
+        | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+            and_false] at h2
         | cons k₂ t₂ =>
           simp only [List.length_cons, Nat.succ.injEq] at h1 h2
           by_cases ht : t₁ = t₂

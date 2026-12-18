@@ -230,7 +230,7 @@ private theorem uniform_grid_Icc {m : ℕ} (Uℝ : Fin m → Set ℝ) (hUℝo : 
     refine ⟨i, fun t ht ↦ hi ?_⟩
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     simp only [J, mem_Ioo] at ht
-    dsimp [mid]
+    dsimp only [mid]
     constructor <;> linarith [ht.1, ht.2, hstep_δ]
   choose c hc using hJsubU
   refine ⟨N, step, J, c, hstep_pos, hstep_half, hmul, fun _ ↦ rfl, hc, ?_, ?_⟩
@@ -1095,7 +1095,7 @@ theorem realLineTimesNat_embeddableInRealLine : EmbeddableInRealLine (ℝ × ℕ
     · rw [div_lt_iff₀ hpos]; linarith [le_abs_self x]
   have hf_bounds : ∀ p : ℝ × ℕ, (p.2 : ℝ) < f p ∧ f p < (p.2 : ℝ) + 1 := fun p ↦ by
     have hs := hsquash p.1
-    dsimp [f]
+    dsimp only [f]
     constructor <;> linarith
   have hinv_eq : ∀ (n : ℕ) (x : ℝ),
       let u := 2 * (f (x, n) - (n : ℝ)) - 1
@@ -1133,7 +1133,7 @@ theorem realLineTimesNat_embeddableInRealLine : EmbeddableInRealLine (ℝ × ℕ
         simpa [g, hinv_eq n x] using hxU
       · rintro ⟨n, ⟨hy1, hy2⟩, hgU⟩
         refine ⟨g n y, hgU, ?_⟩
-        dsimp [g, f]
+        dsimp only [f, g]
         set u : ℝ := 2 * (y - (n : ℝ)) - 1
         have hu1 : -1 < u := by dsimp [u]; linarith
         have hu2 : u < 1 := by dsimp [u]; linarith
@@ -1144,7 +1144,7 @@ theorem realLineTimesNat_embeddableInRealLine : EmbeddableInRealLine (ℝ × ℕ
         have hfrac : (u / (1 - |u|)) / (2 * (1 / (1 - |u|))) = u / 2 := by
           field_simp [h1pos.ne']
         rw [hfrac]
-        dsimp [u]
+        dsimp only [u]
         ring
     rw [heq]
     refine isOpen_iUnion fun n ↦ ?_
@@ -1547,14 +1547,14 @@ theorem reciprocalSeqAndInterval_linearlyOrderable :
         if h : (t : ℝ) + ε ≤ 1 then Sum.inr ⟨(t : ℝ) + ε, by linarith [t.property.1], h⟩
         else Sum.inl 0
       have hthi : φ (Sum.inr t) < φ hi := by
-        dsimp [hi]
+        dsimp only [hi]
         split_ifs with h <;> simp [φ, Prod.Lex.lt_iff, hε]
       by_cases hlo : 0 ≤ (t : ℝ) - ε
       · let lo : ℕ ⊕ I := Sum.inr ⟨(t : ℝ) - ε, hlo, by linarith [t.property.2]⟩
         refine Or.inl ⟨lo, hi, by simp [lo, φ, Prod.Lex.lt_iff, hε], hthi, fun w h1 h2 ↦ ?_⟩
         cases w with
         | inl n =>
-          dsimp [hi] at h2
+          dsimp only [hi] at h2
           split_ifs at h2 with h
           · simp only [φ, Prod.Lex.lt_iff, ofLex_toLex, Bool.true_eq_false, false_and,
               or_false] at h2
@@ -1567,7 +1567,7 @@ theorem reciprocalSeqAndInterval_linearlyOrderable :
           rw [abs_lt]
           simp only [lo, φ, Prod.Lex.lt_iff, ofLex_toLex, lt_self_iff_false, true_and,
             false_or] at h1
-          dsimp [hi] at h2
+          dsimp only [hi] at h2
           split_ifs at h2 with h
           · simp only [φ, Prod.Lex.lt_iff, ofLex_toLex, lt_self_iff_false, true_and,
               false_or] at h2
@@ -1576,7 +1576,7 @@ theorem reciprocalSeqAndInterval_linearlyOrderable :
       · refine Or.inr (Or.inl ⟨hi, hthi, fun w h2 ↦ ?_⟩)
         cases w with
         | inl n =>
-          dsimp [hi] at h2
+          dsimp only [hi] at h2
           split_ifs at h2 with h
           · simp only [φ, Prod.Lex.lt_iff, ofLex_toLex, Bool.true_eq_false, false_and,
               or_false] at h2
@@ -1587,7 +1587,7 @@ theorem reciprocalSeqAndInterval_linearlyOrderable :
         | inr u =>
           apply hsubI u
           rw [abs_lt]
-          dsimp [hi] at h2
+          dsimp only [hi] at h2
           split_ifs at h2 with h
           · simp only [φ, Prod.Lex.lt_iff, ofLex_toLex, lt_self_iff_false, true_and,
               false_or] at h2
@@ -1915,7 +1915,7 @@ private theorem unitInterval_not_countable : ¬(univ : Set I).Countable := by
   have hf : Injective f := fun x₁ x₂ h ↦ by
     have hv : x₁ / (2 * (1 + |x₁|)) = x₂ / (2 * (1 + |x₂|)) := by
       have := congrArg Subtype.val h
-      dsimp [f] at this
+      dsimp only [f] at this
       linarith
     have hq : x₁ / (1 + |x₁|) = x₂ / (1 + |x₂|) := by
       have ha : x₁ / (2 * (1 + |x₁|)) = (x₁ / (1 + |x₁|)) / 2 := by

@@ -181,7 +181,9 @@ theorem factor_map_hom (u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ) (hu : PropTen
   refine PermRep.hom_ext ?_
   ext ⟨k, ⟨⟩⟩ ⟨k', ⟨⟩⟩
   change (hom πpt u hu r r').1 i (k, ()) (k', ()) = PermRep.kronOne Unit _ (k, ()) (k', ())
-  simp [hom_val, block, PermRep.kronOne, cellEquiv]
+  simp only [hom_val, PUnit.one_eq, block, cellEquiv, sheet_apply, ↓reduceIte,
+      Matrix.submatrix_apply, PermRep.kronOne, Matrix.submatrix_submatrix,
+      Matrix.kroneckerMap_apply, Function.comp_apply, Matrix.one_apply_eq, mul_one]
 
 variable {N : ℕ} {hN : A.DimLE N}
 
@@ -258,7 +260,8 @@ def permMat (e : C.X ≃ C'.X) : Matrix C'.X C.X ℚ := Matrix.of fun a b ↦ if
 
 theorem mul_permMat (e : C.X ≃ C'.X) {κ : Type*} (M : Matrix κ C'.X ℚ) :
     M * permMat e = Matrix.of fun a b ↦ M a (e b) := by
-  ext a b; simp [permMat, Matrix.mul_apply]
+  ext a b; simp only [permMat, Matrix.mul_apply, of_apply, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
 theorem permMat_mul (e : C.X ≃ C'.X) {κ : Type*} (M : Matrix C.X κ ℚ) :
     permMat e * M = Matrix.of fun a b ↦ M (e.symm a) b := by
@@ -268,7 +271,7 @@ theorem permMat_mul (e : C.X ≃ C'.X) {κ : Type*} (M : Matrix C.X κ ℚ) :
     (by simp), ite_eq_left (e.apply_symm_apply a).symm]
 
 theorem permMat_transpose (e : C.X ≃ C'.X) : (permMat e)ᵀ = permMat e.symm := by
-  ext a b; simp [permMat, Equiv.eq_symm_apply, eq_comm]
+  ext a b; simp only [permMat, transpose_apply, of_apply, Equiv.eq_symm_apply, eq_comm]
 
 /-- The based isomorphism of a degree- and boundary-preserving bijection of cells. -/
 def Hom.ofEquiv (e : C.X ≃ C'.X) (hdeg : ∀ σ, C'.deg (e σ) = C.deg σ)
@@ -276,7 +279,7 @@ def Hom.ofEquiv (e : C.X ≃ C'.X) (hdeg : ∀ σ, C'.deg (e σ) = C.deg σ)
   f := permMat e
   deg0 σ τ h := by
     obtain rfl : σ = e τ := by by_contra h'; exact h (by simp [permMat, h'])
-    simp [hdeg]
+    simp only [hdeg, add_zero]
   comm := by
     rw [mul_permMat, permMat_mul]
     ext a b
@@ -333,7 +336,7 @@ variable {C C' : BasedComplex}
 theorem permMat_symm_mul (e : C.X ≃ C'.X) : permMat e.symm * permMat e = 1 := by
   rw [permMat_mul]
   ext a b
-  simp [permMat, Matrix.one_apply, e.injective.eq_iff]
+  simp only [permMat, Equiv.symm_symm, of_apply, e.injective.eq_iff, Matrix.one_apply]
 
 /-- **Invariance of the based signature** under a bijection of cells preserving degrees, boundary
 and duality. -/
@@ -537,12 +540,12 @@ lemma πE_ιE (r : ℤ) : (σ r).πE ≫ (σ r).ιE = 𝟙 _ - (σ r).πU ≫ (�
 def quot (h : IsSubU C σ) : ChainComplex V ℤ where
   X r := (σ r).E
   d r r' := (σ r).ιE ≫ C.d r r' ≫ (σ r').πE
-  shape r r' hr := by rw [C.shape r r' hr]; simp
+  shape r r' hr := by rw [C.shape r r' hr]; simp only [zero_comp, comp_zero]
   d_comp_d' r r' r'' _ _ := by
     simp only [assoc]
     rw [← assoc (σ r').πE, πE_ιE, sub_comp, id_comp, comp_sub, comp_sub, C.d_comp_d_assoc,
       assoc, h r' r'']
-    simp
+    simp only [zero_comp, comp_zero, sub_self]
 
 /-- The quotient map `π_E : C ⟶ E`. -/
 @[simps]
@@ -557,7 +560,7 @@ def toQuot (h : IsSubU C σ) : C ⟶ quot h where
 def sub (h : IsSubU C σ) : ChainComplex V ℤ where
   X r := (σ r).U
   d r r' := (σ r).ιU ≫ C.d r r' ≫ (σ r').πU
-  shape r r' hr := by rw [C.shape r r' hr]; simp
+  shape r r' hr := by rw [C.shape r r' hr]; simp only [zero_comp, comp_zero]
   d_comp_d' r r' r'' _ _ := by
     have e : (σ r').πU ≫ (σ r').ιU = 𝟙 _ - (σ r').πE ≫ (σ r').ιE := by
       rw [← (σ r').total]; abel

@@ -81,7 +81,8 @@ private theorem locallyConnectedSpace_base : LocallyConnectedSpace Base := by
     · obtain ⟨γ, _⟩ := hVarc.exists_injective_path y z h
       exact ⟨γ⟩
   have hconn : IsPreconnected (Set.univ : Set V) := hpc.connectedSpace.isPreconnected_univ
-  simpa using hconn.image Subtype.val continuous_subtypeVal.continuousOn
+  simpa only [image_univ, Subtype.range_coe_subtype,
+      ofPred_mem_eq] using hconn.image Subtype.val continuous_subtypeVal.continuousOn
 
 /-- All coordinates of `SA` can be indexed by `ℝ`. -/
 private theorem exists_sep_SA :
@@ -129,13 +130,13 @@ theorem continuous_scut (P : Set OmegaOne) : Continuous (scut P) := by
   by_cases hi : i ∈ P
   · simpa [hi, Function.comp_def] using
       (continuous_apply i (A := fun _ : OmegaOne ↦ Block)).comp (continuous_snd (X := Base))
-  · simp [hi, continuous_const]
+  · simp only [hi, ↓reduceIte, continuous_const]
 
 theorem scut_scut (h : Q ⊆ P) (x : SA) : scut Q (scut P x) = scut Q x := by
   refine Prod.ext rfl (funext fun i ↦ ?_)
   by_cases hi : i ∈ Q
-  · simp [scut, hi, h hi]
-  · simp [scut, hi]
+  · simp only [scut, hi, ↓reduceIte, h hi]
+  · simp only [scut, hi, ↓reduceIte]
 
 /-- The compact prefix determined by `f` on `P`. -/
 def SK (f : SRule) (P : Set OmegaOne) : Set SA :=
@@ -207,9 +208,9 @@ private theorem sseparate (p q : SK f P)
   funext i
   by_cases hi : i ∈ P
   · have he := congrArg (fun p : SK f (Iic i) ↦ p.val.2 i) (e ⟨i, hi⟩)
-    simpa [srestrict, scut] using he
+    simpa only [srestrict, scut, mem_Iic, ContinuousMap.coe_mk, Std.le_refl, ↓reduceIte] using he
   · rw [← sfixed f p, ← sfixed f q]
-    simp [scut, hi]
+    simp only [scut, hi, ↓reduceIte]
 
 private theorem sdistinguish {U V : Set (SK f P)} (hu : IsCompact U) (hv : IsCompact V)
     (hd : Disjoint U V) :
@@ -323,18 +324,18 @@ private theorem sappend_rich {X : Type} [TopologicalSpace X] (g : SA → X)
   have hc : Continuous replace := by
     refine continuous_fst.prodMk (continuous_pi fun j ↦ ?_)
     by_cases e : j = i
-    · subst j; simp [continuous_const]
+    · subst j; simp only [update_self, continuous_const]
     · simpa [Function.update_of_ne e, Function.comp_def] using
         (continuous_apply j (A := fun _ : OmegaOne ↦ Block)).comp (continuous_snd (X := Base))
-  have eq : replace q = p := by simp [replace, q]
+  have eq : replace q = p := by simp only [update_idem, update_eq_self, Prod.mk.eta, replace, q]
   have he (z : SA) : g (replace z) = g z := by
     rw [← ind (replace z), ← ind z]
     congr 1
     refine Prod.ext rfl (funext fun j ↦ ?_)
     by_cases e : j = i
-    · subst j; simp [scut]
-    · simp [scut, replace, e]
-  have ht : q.2 i = t := by simp [q]
+    · subst j; simp only [scut, mem_Iio, lt_self_iff_false, ↓reduceIte]
+    · simp only [scut, mem_Iio, ne_eq, e, not_false_eq_true, update_of_ne, replace]
+  have ht : q.2 i = t := by simp only [update_self, q]
   refine ⟨q, mem_interior_iff_mem_nhds.mpr ?_⟩
   have hm := (hc.tendsto q) (isOpen_interior.mem_nhds (eq.symm ▸ hp :
     replace q ∈ interior (g ⁻¹' interior V)))
@@ -420,9 +421,9 @@ private theorem srecursion :
   by_cases e : j < i
   · have h : f j (scut (Iio i) x) = f j x := by
       rw [he, he j x, scut_scut (Iio_subset_Iio e.le)]
-      simp [scut, e]
-    simpa [sprior, sparam, scut, e] using h
-  · simp [sprior, sparam, scut, e]
+      simp only [scut, mem_Iio, e, ↓reduceIte]
+    simpa only [sprior, sparam, scut, mem_Iio, e, ↓reduceIte] using h
+  · simp only [sprior, sparam, scut, mem_Iio, e, ↓reduceIte]
 
 /-- At stage `i`, every converging sequence is eventually fixed on all previous blocks. -/
 def SStops (i : OmegaOne) : Prop :=
@@ -479,19 +480,20 @@ private theorem ssuccessor (i : OmegaOne) (h : SGood f (Iio i))
     rw [hold, hu']
     refine Prod.ext rfl (funext fun j ↦ ?_)
     rcases lt_trichotomy j i with hj | rfl | hj
-    · simp [Function.update_of_ne hj.ne, sparam, scut, hj, hj.le]
-    · simp [sparam, scut]
-    · simp [Function.update_of_ne hj.ne', sparam, scut, hj.not_ge, hj.not_gt]
+    · simp only [sparam, scut, mem_Iio, Function.update_of_ne hj.ne, hj, ↓reduceIte, mem_Iic, hj.le]
+    · simp only [sparam, scut, mem_Iio, update_self, mem_Iic, Std.le_refl, ↓reduceIte]
+    · simp only [sparam, scut, mem_Iio, Function.update_of_ne hj.ne', hj.not_gt, ↓reduceIte,
+        mem_Iic, hj.not_ge]
   obtain ⟨H, hH, hd⟩ := srealise f hc hi hu he
   have key (y : Y) : scut (Iio i) (H y).val = (old y).val := by
     rw [hH]
     conv_rhs => rw [← sfixed f (old y)]
     refine Prod.ext rfl (funext fun j ↦ ?_)
     by_cases hj : j = i
-    · subst j; simp [scut]
-    · simp [scut, e, hj]
+    · subst j; simp only [scut, mem_Iio, lt_self_iff_false, ↓reduceIte]
+    · simp only [scut, mem_Iio, ne_eq, hj, not_false_eq_true, update_of_ne, e]
   have key' (p : SK f (Iic i)) : scut (Iio i) p.val = (old (H.symm p)).val := by
-    simpa using key (H.symm p)
+    simpa only [Homeomorph.apply_symm_apply] using key (H.symm p)
   refine ⟨⟨H.surjective.connectedSpace H.continuous, H.symm.isOpenEmbedding.locallyConnectedSpace,
     ?_, hd⟩, ?_, ?_⟩
   · intro j hj x
@@ -654,14 +656,14 @@ theorem ccc_pow (n : ℕ) :
     have hOo : IsOpen O := by
       have : O = ⋂ k : Fin n, (fun x : Fin n → SA ↦ x k) ⁻¹'
           interior (sparam rules univ ⁻¹' (if k ∈ J then W k else univ)) := by
-        ext x; simp [O]
+        ext x; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, O]
       rw [this]
       exact isOpen_iInter_of_finite fun k ↦ isOpen_interior.preimage (continuous_apply k)
     exact Filter.mem_of_superset (hOo.mem_nhds hp) fun x hx ↦ hJW fun k hk ↦ by
       have hxk : x k ∈ sparam rules univ ⁻¹' (if k ∈ J then W k else univ) :=
         interior_subset (hx k)
       have hkJ : k ∈ J := Finset.mem_coe.1 hk
-      simpa [hkJ, g] using hxk
+      simpa only [hkJ, ↓reduceIte, mem_preimage, g] using hxk
   let h : S → Set (Fin n → SA) := fun s ↦ interior (g ⁻¹' s.val)
   have hh_open : ∀ u ∈ range h, IsOpen u ∧ u.Nonempty := by
     rintro _ ⟨s, rfl⟩
@@ -696,7 +698,8 @@ theorem ccc :
   let e : (Fin 1 → Space) ≃ₜ Space := Homeomorph.funUnique (Fin 1) Space
   let g : S → Set (Fin 1 → Space) := fun s ↦ e ⁻¹' s.val
   have hg_inj : Function.Injective g := fun s₁ s₂ heq ↦ Subtype.ext <| by
-    ext x; have := Set.ext_iff.1 heq (e.symm x); simpa [g] using this
+    ext x; have := Set.ext_iff.1 heq (e.symm x); simpa only [mem_preimage,
+        Homeomorph.apply_symm_apply, g] using this
   have hrc := ccc_pow 1 (range g)
     (by
       rintro _ ⟨s, rfl⟩
@@ -726,7 +729,7 @@ private theorem separate_seq (u : ℕ → Space) :
   have h1 := congrArg (fun x : SA ↦ x.1) h
   refine Subtype.ext (Prod.ext h1 (hj (n, m) ?_))
   have hl : j (n, m) < i := lt_of_le_of_lt (hk (mem_range_self _)) hi
-  simpa [scut, hl] using congrArg (fun p : SA ↦ p.2 (j (n, m))) h
+  simpa only [scut, mem_Iio, hl, ↓reduceIte] using congrArg (fun p : SA ↦ p.2 (j (n, m))) h
 
 private def sproject (i : OmegaOne) : C(Space, SK rules (Iic i)) :=
   srestrict rules (subset_univ _)

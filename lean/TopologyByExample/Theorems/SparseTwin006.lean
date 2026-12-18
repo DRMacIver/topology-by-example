@@ -667,14 +667,14 @@ theorem CrookedOn.shift {w : ℕ → ℤ} {b : ℕ} (h : CrookedOn w 0 b) (a : �
     obtain ⟨k, l, hik, hkl, hlj, hk, hl⟩ :=
       (h (i - a) (j - a) (Nat.zero_le _) hi' hj').1 hgap
     refine ⟨a + k, a + l, by omega, by omega, by omega, ?_, ?_⟩
-    · simpa using hk
-    · simpa using hl
+    · simpa only [add_tsub_cancel_left, tsub_le_iff_right] using hk
+    · simpa only [add_tsub_cancel_left] using hl
   · intro hgap
     obtain ⟨k, l, hik, hkl, hlj, hk, hl⟩ :=
       (h (i - a) (j - a) (Nat.zero_le _) hi' hj').2 hgap
     refine ⟨a + k, a + l, by omega, by omega, by omega, ?_, ?_⟩
-    · simpa using hk
-    · simpa using hl
+    · simpa only [add_tsub_cancel_left] using hk
+    · simpa only [add_tsub_cancel_left, tsub_le_iff_right] using hl
 
 /-- The witnesses of an upward turn occur strictly between the endpoints. -/
 theorem UpTurn.strict {w : ℕ → ℤ} {i j : ℕ} (h : UpTurn w i j)
@@ -768,7 +768,8 @@ def LatticeWalk.append (u v : LatticeWalk) (h : u.value u.length = v.value 0) : 
         using u.step i hlt
     · by_cases heq : i = u.length
       · subst i
-        simpa [h] using v.step 0 (by omega)
+        simpa only [add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero, ↓reduceIte,
+            add_tsub_cancel_left, Std.le_refl, h, zero_add] using v.step 0 (by omega)
       · have hgt : ¬i ≤ u.length := by omega
         have hgt' : ¬i + 1 ≤ u.length := by omega
         rw [ite_eq_right hgt', ite_eq_right hgt,
@@ -778,15 +779,15 @@ def LatticeWalk.append (u v : LatticeWalk) (h : u.value u.length = v.value 0) : 
 /-- The initial part of an appended walk is unchanged. -/
 theorem LatticeWalk.append_at_left (u v : LatticeWalk) (h : u.value u.length = v.value 0)
     (i : ℕ) (hi : i ≤ u.length) : (u.append v h).value i = u.value i := by
-  simp [append, hi]
+  simp only [append, hi, ↓reduceIte]
 
 /-- The final part of an appended walk is a translate of the second walk's indices. -/
 theorem LatticeWalk.append_at_right (u v : LatticeWalk) (h : u.value u.length = v.value 0)
     (i : ℕ) (hi : u.length ≤ i) : (u.append v h).value i = v.value (i - u.length) := by
   by_cases heq : i = u.length
   · subst i
-    simp [append, h]
-  · simp [append, show ¬i ≤ u.length by omega]
+    simp only [append, Std.le_refl, ↓reduceIte, h, tsub_self]
+  · simp only [append, show ¬i ≤ u.length by omega, ↓reduceIte]
 
 /-- Reflect the heights of a walk about half of `n`. -/
 def LatticeWalk.reflect (u : LatticeWalk) (n : ℤ) : LatticeWalk where
@@ -861,8 +862,8 @@ structure CrookedWalk (n : ℕ) extends LatticeWalk where
 def CrookedWalk.small (n : ℕ) (hn : n ≤ 2) : CrookedWalk n where
   length := n
   value i := i
-  step i _ := by simp
-  start := by simp
+  step i _ := by simp only [Nat.cast_add, Nat.cast_one, add_sub_cancel_left, abs_one, Std.le_refl]
+  start := by simp only [CharP.cast_eq_zero]
   finish := rfl
   bounds i hi := by exact_mod_cast And.intro (Nat.zero_le i) hi
   crooked := by
@@ -875,7 +876,7 @@ def CrookedWalk.next (n : ℕ) (u : CrookedWalk (n + 2)) (v : CrookedWalk (n + 1
   let m := v.toLatticeWalk.reflect (n + 2)
   let t := u.toLatticeWalk.translate 1
   have h₁ : u.value u.length = m.value 0 := by
-    simp [m, LatticeWalk.reflect, u.finish, v.start]
+    simp only [u.finish, Nat.cast_add, Nat.cast_ofNat, LatticeWalk.reflect, v.start, sub_zero, m]
   let q := u.toLatticeWalk.append m h₁
   have hq : q.length = u.length + v.length := rfl
   have h₂ : q.value q.length = t.value 0 := by
@@ -945,7 +946,8 @@ def CrookedWalk.next (n : ℕ) (u : CrookedWalk (n + 2)) (v : CrookedWalk (n + 1
       push_cast
       omega
     · rw [wb (u.length + v.length) (by omega) le_rfl]
-      simp [v.finish]
+      simp only [add_tsub_cancel_left, v.finish, Nat.cast_add, Nat.cast_one,
+          add_sub_add_left_eq_sub, Int.reduceSub]
     · exact u.crooked.congr fun i _ hi ↦ (wa i hi).symm
     · exact ((v.crooked.reflect (n + 2)).shift u.length).congr
         fun i hi hj ↦ (wb i hi hj).symm
@@ -975,7 +977,7 @@ theorem CrookedWalk.return_levels {n : ℕ} (w : CrookedWalk n) {i j : ℕ}
       obtain ⟨k, l, hik, hkl, hlj, hk, hl⟩ := (w.toLatticeWalk.reflect 0).exact_up_turn hj
         ((hc i j (Nat.zero_le _) hij hj).1 (by dsimp; omega))
         (by dsimp [LatticeWalk.reflect]; omega)
-      dsimp [LatticeWalk.reflect] at hk hl
+      dsimp only [LatticeWalk.reflect] at hk hl
       exact ⟨k, l, hik.le, hkl.le, hlj.le, abs_le.mpr ⟨by omega, by omega⟩,
         abs_le.mpr ⟨by omega, by omega⟩⟩
     · exact ⟨i, j, le_rfl, hij, le_rfl, abs_le.mpr ⟨by omega, by omega⟩,
@@ -1014,7 +1016,7 @@ theorem LatticeWalk.abs_sub_le (w : LatticeWalk) (i j : ℕ)
   have forward (a b : ℕ) (hab : a ≤ b) (hb : b ≤ w.length) :
       |w.value b - w.value a| ≤ (b : ℤ) - a := by
     induction b, hab using Nat.le_induction with
-    | base => simp
+    | base => simp only [sub_self, abs_zero, Std.le_refl]
     | succ b hab ih =>
       have hs := w.step b (by omega)
       have hprev := ih (by omega)
@@ -1098,13 +1100,15 @@ theorem CrookedWalk.continuous_normalized {n : ℕ} (w : CrookedWalk n) :
 /-- Normalization preserves the left endpoint. -/
 @[simp] theorem CrookedWalk.normalized_zero {n : ℕ} (w : CrookedWalk n) : w.normalized 0 = 0 := by
   have h₀ : w.realization 0 = 0 := by
-    simpa [w.start] using w.realization_vertex 0 (Nat.zero_le _)
-  simp [normalized, h₀]
+    simpa only [CharP.cast_eq_zero, w.start,
+        Int.cast_zero] using w.realization_vertex 0 (Nat.zero_le _)
+  simp only [normalized, mul_zero, h₀, zero_div]
 
 /-- Normalization preserves the right endpoint when the height is positive. -/
 @[simp] theorem CrookedWalk.normalized_one {n : ℕ} (w : CrookedWalk n) (hn : 0 < n) :
     w.normalized 1 = 1 := by
-  simp [normalized, w.realization_vertex w.length le_rfl, w.finish, Nat.ne_zero_of_lt hn]
+  simp only [normalized, mul_one, w.realization_vertex w.length le_rfl, w.finish, Int.cast_natCast,
+      ne_eq, Nat.cast_eq_zero, Nat.ne_zero_of_lt hn, not_false_eq_true, div_self]
 
 /-- Every value of the normalized traversal lies in the unit interval. -/
 theorem CrookedWalk.normalized_mem {n : ℕ} (w : CrookedWalk n) (hn : 0 < n) (t : ℝ) :
@@ -1117,7 +1121,7 @@ theorem CrookedWalk.normalized_mem {n : ℕ} (w : CrookedWalk n) (hn : 0 < n) (t
 theorem CrookedWalk.normalized_vertex {n : ℕ} (w : CrookedWalk n) (hn : 0 < n)
     (i : ℕ) (hi : i ≤ w.length) : w.normalized (i / (w.length : ℝ)) = w.value i / (n : ℝ) := by
   have hL : (w.length : ℝ) ≠ 0 := by exact_mod_cast (w.length_pos hn).ne'
-  simp [normalized, mul_div_cancel₀ _ hL, w.realization_vertex i hi]
+  simp only [normalized, mul_div_cancel₀ _ hL, w.realization_vertex i hi]
 
 /-- The normalized traversal has the expected global Lipschitz bound. -/
 theorem CrookedWalk.lipschitz_normalized {n : ℕ} (w : CrookedWalk n) (hn : 0 < n) :
@@ -1316,7 +1320,7 @@ theorem lt_blocks_blockOf (n : ℕ) : n < blocks g (blockOf g n + 1) :=
 /-- A number lies at or after the start of its block. -/
 theorem blocks_blockOf_le (n : ℕ) : blocks g (blockOf g n) ≤ n := by
   rcases h : blockOf g n with _ | k
-  · simp [blocks]
+  · simp only [blocks, zero_le]
   · have := Nat.find_min (exists_lt_blocks (g := g) n) (m := k)
       (by unfold blockOf at h; omega)
     omega
@@ -1504,10 +1508,10 @@ private theorem isCompact_Icc_of_preconnected
       exact (exists_isGLB_of_preconnectedSpace_orderTopology h.1 h.2).choose_spec
     csSup_of_not_bddAbove S h := by
       have h' : ¬ (S.Nonempty ∧ BddAbove S) := fun h1 ↦ h h1.2
-      simp [h']
+      simp only [h', ↓reduceDIte, Set.not_nonempty_empty, bddAbove_empty, and_true]
     csInf_of_not_bddBelow S h := by
       have h' : ¬ (S.Nonempty ∧ BddBelow S) := fun h1 ↦ h h1.2
-      simp [h']
+      simp only [h', ↓reduceDIte, Set.not_nonempty_empty, bddBelow_empty, and_true]
   }
   exact @isCompact_Icc X _ c.toPreorder
     (@ConditionallyCompleteLinearOrder.toCompactIccSpace X c _ _) a b
@@ -1979,20 +1983,20 @@ theorem exists_homeomorph_of_annuli [CompactSpace X] [T2Space X] {x y : X} {V W 
     intro z
     by_cases hzx : z = x
     · subst hzx
-      simp [H, K]
+      simp only [↓reduceIte, K, H]
     · have hz := hVann z hzx
       rw [hH _ z hz]
       rw [hK _ _ (f _ ⟨z, hz⟩).property]
-      simp
+      simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply]
   have hHK : ∀ w, H (K w) = w := by
     intro w
     by_cases hwy : w = y
     · subst hwy
-      simp [H, K]
+      simp only [↓reduceIte, H, K]
     · have hw := hWann w hwy
       rw [hK _ w hw]
       rw [hH _ _ ((f _).symm ⟨w, hw⟩).property]
-      simp
+      simp only [Subtype.coe_eta, Homeomorph.apply_symm_apply]
   have hcont : Continuous H := by
     refine continuous_iff_continuousAt.2 fun z => ?_
     by_cases hzx : z = x

@@ -101,7 +101,7 @@ unsafe def main : IO Unit := do
   let env ← importModules (modules.map fun m => { module := m.toName }) {} (loadExts := true)
   let ctx : Core.Context := { fileName := "<awards>", fileMap := default, maxHeartbeats := 0 }
   if awards.size >= 32 then
-    let nWorkers := 4
+    let nWorkers := ((← IO.getEnv "TBX_CHECK_WORKERS").bind String.toNat?).getD 4 |>.max 1 |>.min 8
     let mut buckets : Array (Array Award) := Array.replicate nWorkers #[]
     for i in [:awards.size] do
       let b := i % nWorkers

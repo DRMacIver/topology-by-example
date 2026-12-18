@@ -67,7 +67,7 @@ public def angle (s : Set ℕ) : ℝ := 2 * π * val s 0
 private theorem shift (s : Set ℕ) (n : ℕ) :
     Circle.exp (angle s) ^ (5^n : ℕ) = Circle.exp (2 * π * val s n) := by
   induction n with
-  | zero => simp [angle]
+  | zero => simp only [angle, pow_zero, pow_one]
   | succ n ih =>
     rw [pow_succ, pow_mul, ih, ← Circle.exp_natCast_mul]
     push_cast
@@ -114,13 +114,15 @@ public theorem many_limits (Y : Set (Set ℕ → Circle))
       have hl : f u s ∈ arc 1 := by
         apply (closed_arc _).mem_of_tendsto (ht u s)
         filter_upwards [show ∀ᶠ n in (u : Filter ℕ), n ∈ s from hs] with n hns
-        simpa [digit, hns] using code s n
+        simpa only [digit, hns, ↓reduceIte, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.one_mod,
+            Nat.cast_one] using code s n
       have hr : f v s ∈ arc 3 := by
         apply (closed_arc _).mem_of_tendsto (ht v s)
         filter_upwards [show ∀ᶠ n in (v : Filter ℕ), n ∉ s from
           Ultrafilter.compl_mem_iff_notMem.mpr hn]
           with n hns
-        simpa [digit, hns] using code s n
+        simpa only [digit, hns, ↓reduceIte, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod,
+            Nat.cast_ofNat] using code s n
       rw [huv] at hl
       exact disjoint_left.mp separate hl hr
     exact Ultrafilter.ext fun s ↦ ⟨aux p q he s, aux q p he.symm s⟩
@@ -327,7 +329,7 @@ theorem isOpenMap_of_image_mem_nhds_one (φ : G →* H)
   rw [← map_mul_left_nhds_one (φ a)]
   refine mem_map.2 (mem_of_superset h2 ?_)
   rintro _ ⟨x, hx, rfl⟩
-  simpa [map_mul] using hx
+  simpa only [mem_preimage, map_mul] using hx
 
 /-- **Openness criterion.** A continuous homomorphism of topological groups into a Hausdorff group
 is open if the image of some compact set is a neighbourhood of `1`. -/
@@ -343,7 +345,7 @@ theorem isOpenMap_of_isCompact_image_mem_nhds [T2Space H] (φ : G →* H) (hφ :
     have hmem : (fun x : G ↦ x * g⁻¹ * u) ⁻¹' U₀ ∈ 𝓝 g :=
       (hU₀o.preimage hc).mem_nhds (by simpa using hu)
     refine mem_of_superset hmem fun x hx ↦ ⟨x * g⁻¹ * u, hx, ?_⟩
-    simp [map_mul, map_inv, hgu]
+    simp only [map_mul, map_inv, hgu, inv_mul_cancel_right]
   have hC : IsCompact (φ '' (D \ φ ⁻¹' (φ '' U₀))) := (hD.diff hsat).image hφ
   have hnot : (1 : H) ∉ φ '' (D \ φ ⁻¹' (φ '' U₀)) := by
     rintro ⟨d, ⟨-, hd⟩, hd1⟩
@@ -442,14 +444,16 @@ theorem injective_atom : Injective (atom (K := K)) := by
   intro x y he
   by_contra h
   have := congrArg (fun z : K →₀ ℤ => z x) he
-  simp [atom, Ne.symm h] at this
+  simp only [atom, Finsupp.single_eq_same, ne_eq, Ne.symm h, not_false_eq_true,
+      Finsupp.single_eq_of_ne', one_ne_zero] at this
 
 private def weight (f : C(K, ℝ)) : (K →₀ ℤ) →+ ℝ := Finsupp.liftAddHom
   (fun x => ⟨⟨fun n : ℤ => (n : ℝ) * f x, by simp⟩, fun a b => by simp [add_mul]⟩)
 
 private theorem weight_atom (f : C(K, ℝ)) (x : K) : weight f (atom x) = f x := by
   classical
-  simp [weight, atom]
+  simp only [weight, atom, Finsupp.liftAddHom_apply, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
+      Int.cast_zero, zero_mul, Finsupp.sum_single_index, Int.cast_one, one_mul]
 
 private theorem continuous_weight (f : C(K, ℝ)) :
     @Continuous _ _ (shiftTopology K) _ (weight f) := by
@@ -474,7 +478,7 @@ theorem t2_shiftTopology [NormalSpace K] [T1Space K] : @T2Space _ (shiftTopology
     have eq : weight f w = (w x : ℝ) := by
       change (∑ z ∈ w.support, (w z : ℝ) * f z) = _
       rw [Finset.sum_eq_single x]
-      · simp [show f x = 1 from h1 rfl]
+      · simp only [show f x = 1 from h1 rfl, mul_one]
       · intro z hz hzx
         simp [show f z = 0 from hE (Finset.mem_erase.mpr ⟨hzx, hz⟩)]
       · exact fun h => (h hx).elim
@@ -814,7 +818,7 @@ theorem exists_uncountable_indep_mod_int :
     have hg : Finsupp.linearCombination ℤ (b ∘ φ) g = 0 := by
       have he : (b ∘ φ) ∘ some = fun γ : Γ => (γ.val : ℝ) := by
         funext γ
-        simp [φ, hb]
+        simp only [ne_eq, Function.comp_apply, Option.elim_some, hb, φ]
       simp only [g, map_sub, Finsupp.linearCombination_mapDomain, he, hfm,
         Finsupp.linearCombination_single]
       simp [φ, hb]
@@ -868,7 +872,8 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp2810.Embedding
 /-- The homomorphism `(a, b) ↦ a + √2 b` from `ℚ × ℚ` to the additive circle `ℝ/ℤ`. -/
 noncomputable def ratSqrtTwoHom : ℚ × ℚ →+ AddCircle (1 : ℝ) where
   toFun p := ((p.1 + √2 * p.2 : ℝ) : AddCircle (1 : ℝ))
-  map_zero' := by simp
+  map_zero' := by simp only [Prod.fst_zero, Rat.cast_zero, Prod.snd_zero, mul_zero, add_zero,
+      QuotientAddGroup.mk_zero]
   map_add' p q := by
     rw [← AddCircle.coe_add]
     congr 1
@@ -883,7 +888,7 @@ noncomputable def circleSub : AddSubgroup (AddCircle (1 : ℝ)) := ratSqrtTwoHom
 theorem circleSub_countable : (circleSub : Set (AddCircle (1 : ℝ))).Countable := by
   have : (circleSub : Set (AddCircle (1 : ℝ))) = Set.range ratSqrtTwoHom := by
     ext x
-    simp [circleSub]
+    simp only [circleSub, AddMonoidHom.coe_range, Set.mem_range, Prod.exists]
   rw [this]
   exact Set.countable_range _
 
@@ -915,7 +920,7 @@ theorem exists_mem_addOrderOf_eq (n : ℕ) : ∃ c ∈ circleSub, addOrderOf c =
     have : ratSqrtTwoHom ((n : ℚ)⁻¹, 0) = (((1 : ℝ) / n : ℝ) : AddCircle (1 : ℝ)) := by
       change ((((n : ℚ)⁻¹ : ℚ) + √2 * ((0 : ℚ) : ℝ) : ℝ) : AddCircle (1 : ℝ)) = _
       push_cast
-      simp
+      simp only [mul_zero, add_zero, one_div]
     rw [this, AddCircle.addOrderOf_period_div hn]
 
 /-- Coordinatewise division in `D₀` with support control. -/
@@ -926,7 +931,7 @@ theorem exists_root_finsupp {ι : Type*} (d : ι →₀ AddCircle (1 : ℝ)) (hd
   classical
   let r : AddCircle (1 : ℝ) → AddCircle (1 : ℝ) := fun x =>
     if h : x ∈ circleSub ∧ x ≠ 0 then (exists_nsmul_eq_of_mem h.1 hn).choose else 0
-  have r0 : r 0 = 0 := by simp [r]
+  have r0 : r 0 = 0 := by simp only [ne_eq, zero_mem, not_true_eq_false, and_false, ↓reduceDIte, r]
   refine ⟨d.mapRange r r0, fun i => ?_, fun i => ?_, ?_⟩
   · rw [Finsupp.mapRange_apply]
     by_cases h : d i ∈ circleSub ∧ d i ≠ 0
@@ -1032,7 +1037,9 @@ theorem exists_good_extension {f : M →ₗ.[ℤ] (M →₀ AddCircle (1 : ℝ))
       have hyg : y g = 0 := by
         by_contra h
         exact hg (hysupp g h)
-      simpa [hz, hfg a, hyg] using this
+      simpa only [hz, smul_add, Finsupp.smul_single, Finsupp.coe_add, Finsupp.coe_smul,
+          Pi.add_apply, hfg a, Pi.smul_apply, hyg, smul_zero, Finsupp.single_eq_same, zero_add,
+          Finsupp.coe_zero, Pi.zero_apply] using this
     have hkg := (hk k).2 ((hcz k).1 hcoord)
     have hsum : (⟨(a : M) + k • g, add_mem a.property hkg⟩ : f.domain) = a + ⟨k • g, hkg⟩ :=
       rfl
@@ -1051,7 +1058,9 @@ theorem exists_good_extension {f : M →ₗ.[ℤ] (M →₀ AddCircle (1 : ℝ))
       rintro rfl
       exact hiF (Submodule.mem_sup_right (Submodule.mem_span_singleton_self g))
     apply hi
-    simp [hFx, hz, hfa, hyi, hgi]
+    simp only [hFx, hz, smul_add, Finsupp.smul_single, Finsupp.coe_add, Finsupp.coe_smul,
+        Pi.add_apply, hfa, Pi.smul_apply, hyi, smul_zero, ne_eq, hgi, not_false_eq_true,
+        Finsupp.single_eq_of_ne', add_zero]
   · obtain ⟨a, k, -, hFx⟩ := hF x
     rw [hFx, Finsupp.add_apply, Finsupp.smul_apply, hz, Finsupp.add_apply, Finsupp.single_apply]
     refine add_mem (hf3 a i) (zsmul_mem (add_mem (hyD i) ?_) k)
@@ -1108,7 +1117,8 @@ theorem exists_embedding (G : Type*) [CommGroup G] :
     { toFun x := fun i => AddCircle.toCircle (hA (Additive.ofMul x) (Additive.ofMul i))
       map_one' := by
         funext i
-        simp
+        simp only [ofMul_one, map_zero, Finsupp.coe_zero, Pi.zero_apply, AddCircle.toCircle_zero,
+            Pi.one_apply]
       map_mul' x y := by
         funext i
         simp [AddCircle.toCircle_add] }
@@ -1340,7 +1350,7 @@ theorem exists_transversal (S : Finset α) (ρ : α → α) :
     apply Subset.antisymm
     · intro v hv
       obtain ⟨u, hu, rfl⟩ := mem_image.1 hv
-      simpa [Function.comp, hcρ u hu] using hu
+      simpa only [Function.comp, hcρ u hu, mem_image] using hu
     · intro v hv
       exact mem_image.2 ⟨v, hv, hcρ v hv⟩
 
@@ -1367,7 +1377,7 @@ theorem exists_adm (hn : 1 ≤ n) (hS : S.card = n + 1)
     calc (S.image fun _ => x₀).card ≤ ({x₀} : Finset α).card :=
           card_le_card fun v hv => by
             obtain ⟨w, -, rfl⟩ := mem_image.1 hv; exact mem_singleton_self _
-      _ ≤ n := by simpa using hn
+      _ ≤ n := by simpa only [card_singleton] using hn
   obtain ⟨ρ₀, hρ₀, hk⟩ := Nat.find_spec hP
   obtain ⟨z, hz⟩ := exists_target hS hsel hρ₀
   refine ⟨z, mem_adm.2 ⟨hz.1, fun ρ hρ => ?_⟩⟩
@@ -1613,7 +1623,8 @@ abbrev Burke : Type := Idx ⊕ ℝ
 finitely many `r ∈ A`. -/
 instance : TopologicalSpace Burke where
   IsOpen U := ∀ A : Idx, Sum.inl A ∈ U → {r ∈ A.val | Sum.inr r ∉ U}.Finite
-  isOpen_univ _ _ := by simp
+  isOpen_univ _ _ := by simp only [mem_univ, not_true_eq_false, and_false, ofPred_false,
+      finite_empty]
   isOpen_inter U V hU hV A hA :=
     ((hU A hA.1).union (hV A hA.2)).subset fun r ⟨hr, hrUV⟩ => by
       by_cases hrU : Sum.inr r ∈ U
@@ -1630,7 +1641,7 @@ theorem isOpen_iff {U : Set Burke} :
 /-- Every isolated point `inr r` is open. -/
 theorem isOpen_singleton_inr (r : ℝ) : IsOpen ({Sum.inr r} : Set Burke) := by
   intro A hA
-  simp at hA
+  simp only [mem_singleton_iff, reduceCtorEq] at hA
 
 /-- The set `{inl A} ∪ inr '' S`. -/
 def nbd (A : Idx) (S : Set ℝ) : Set Burke := insert (Sum.inl A) (Sum.inr '' S)
@@ -1638,12 +1649,13 @@ def nbd (A : Idx) (S : Set ℝ) : Set Burke := insert (Sum.inl A) (Sum.inr '' S)
 /-- The only non-isolated point of `nbd A S` is `inl A`. -/
 @[simp]
 theorem inl_mem_nbd {A B : Idx} {S : Set ℝ} : Sum.inl B ∈ nbd A S ↔ B = A := by
-  simp [nbd]
+  simp only [nbd, mem_insert_iff, Sum.inl.injEq, mem_image, reduceCtorEq, and_false, exists_const,
+      or_false]
 
 /-- `inr r` lies in `nbd A S` exactly when `r ∈ S`. -/
 @[simp]
 theorem inr_mem_nbd {A : Idx} {S : Set ℝ} {r : ℝ} : Sum.inr r ∈ nbd A S ↔ r ∈ S := by
-  simp [nbd]
+  simp only [nbd, mem_insert_iff, reduceCtorEq, mem_image, Sum.inr.injEq, exists_eq_right, false_or]
 
 /-- `nbd A S` is compact when `S ⊆ A`: the points `inr r`, `r ∈ S`, converge to `inl A`. -/
 theorem isCompact_nbd (A : Idx) {S : Set ℝ} (hS : S ⊆ A.val) : IsCompact (nbd A S) := by
@@ -1685,11 +1697,13 @@ instance : T2Space Burke := by
   · refine ⟨nbd A (A.val \ {s}), {Sum.inr s}, isOpen_nbd A ?_, isOpen_singleton_inr s,
       inl_mem_nbd.2 rfl, rfl, disjoint_singleton_right.2 ?_⟩
     · exact (finite_singleton s).subset fun t ⟨_, ht⟩ => by_contra fun h => ht ⟨‹_›, h⟩
-    · simp
+    · simp only [inr_mem_nbd, Set.mem_sdiff, mem_singleton_iff, not_true_eq_false, and_false,
+        not_false_eq_true]
   · refine ⟨{Sum.inr r}, nbd B (B.val \ {r}), isOpen_singleton_inr r, isOpen_nbd B ?_,
       rfl, inl_mem_nbd.2 rfl, disjoint_singleton_left.2 ?_⟩
     · exact (finite_singleton r).subset fun t ⟨_, ht⟩ => by_contra fun h => ht ⟨‹_›, h⟩
-    · simp
+    · simp only [inr_mem_nbd, Set.mem_sdiff, mem_singleton_iff, not_true_eq_false, and_false,
+        not_false_eq_true]
   · refine ⟨{Sum.inr r}, {Sum.inr s}, isOpen_singleton_inr r, isOpen_singleton_inr s, rfl, rfl,
       disjoint_singleton.2 hxy⟩
 

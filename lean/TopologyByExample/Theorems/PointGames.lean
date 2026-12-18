@@ -428,7 +428,7 @@ theorem baire [h : StronglyChoquetSpace X] : BaireSpace X := by
         V n (t ∘ Fin.castSucc) (t (Fin.last n)) else U
   have hb (n : ℕ) (t : Fin n → X × Set X) : (interior (B n t)).Nonempty := by
     cases n with
-    | zero => simpa [B, hu.interior_eq] using hn
+    | zero => simpa only [hu.interior_eq, B] using hn
     | succ n =>
       simp only [B]
       split
@@ -654,7 +654,7 @@ theorem at_zero (e : X ≃ ℝ) (hc : Continuous e)
       (inter_mem hv (isClosed_singleton.isOpen_compl.mem_nhds (show e x ∉ ({0} : Set ℝ) from hx)))
     refine ⟨_, hc.continuousAt.preimage_mem_nhds hk, fun y hy ↦ ?_, fun y hy ↦ (hs hy).2,
       by rwa [e.image_preimage]⟩
-    simpa using (show e.symm (e y) ∈ U from (hs hy).1)
+    simpa only [Equiv.symm_apply_apply] using (show e.symm (e y) ∈ U from (hs hy).1)
 
 /-- The K-topology changes neighbourhoods only at zero. -/
 theorem kTopology : StronglyChoquetSpace KTopology :=
@@ -1143,7 +1143,7 @@ theorem wSpace [h : ProximalSpace X] : WSpace X := by
       rw [ite_eq_right h.1]
     · rename_i h
       rw [ite_eq_left (by omega : i.val % 2 = 0)]
-  have hv (n) : v (2 * n) = x := by simp [v]
+  have hv (n) : v (2 * n) = x := by simp only [Nat.mul_mod_right, ↓reduceIte, v]
   have hv' (n) : v (2 * n + 1) = s n := by
     simp only [v, ite_eq_right (by omega : (2 * n + 1) % 2 ≠ 0),
       show (2 * n + 1) / 2 = n by omega]
@@ -1197,12 +1197,13 @@ def sigmaGroup (Γ : Type*) : AddSubgroup (Γ → ℝ) where
       by_cases hx : x i = 0
       · exact Or.inr (fun hy ↦ hi (show x i + y i = 0 by rw [hx, hy, add_zero]))
       exact Or.inl hx
-  zero_mem' := by simp
+  zero_mem' := by simp only [ne_eq, mem_ofPred_eq, Pi.zero_apply, not_true_eq_false, ofPred_false,
+      countable_empty]
   neg_mem' := by
     intro x hx
     change {i | x i ≠ 0}.Countable at hx
     change {i | -(x i) ≠ 0}.Countable
-    simpa using hx
+    simpa only [ne_eq, neg_eq_zero] using hx
 
 private theorem finite_approx {Γ : Type*} {A : Set Γ} (h : A.Countable) :
     ∃ T : ℕ → Set Γ, (∀ n, (T n).Finite) ∧ ∀ i ∈ A, ∀ᶠ n in atTop, i ∈ T n := by
@@ -1351,7 +1352,8 @@ theorem fort [DiscreteTopology X] : CorsonCompactSpace (OnePoint X) := by
     | infty =>
       cases y using OnePoint.rec with
       | infty => rfl
-      | coe j => simpa [f] using congrFun h j
+      | coe j => simpa only [OnePoint.infty_ne_coe, indicator_singleton, ne_eq, not_false_eq_true,
+          Pi.single_eq_of_ne, Pi.single_eq_same, zero_ne_one, f] using congrFun h j
     | coe i =>
       have he := congrFun h i
       by_contra hn
@@ -1361,7 +1363,8 @@ theorem fort [DiscreteTopology X] : CorsonCompactSpace (OnePoint X) := by
   refine ⟨inferInstance, inferInstance, X, f, (hc.isClosedEmbedding hi).isEmbedding, ?_⟩
   intro x
   cases x using OnePoint.rec with
-  | infty => simp [f]
+  | infty => simp only [indicator_singleton, ne_eq, OnePoint.infty_ne_coe, not_false_eq_true,
+      Pi.single_eq_of_ne, not_true_eq_false, ofPred_false, countable_empty, f]
   | coe i =>
     exact (countable_singleton i).mono fun j hj ↦ by
       by_contra hn
@@ -1497,7 +1500,7 @@ theorem line_axes : ∃ f : LongLine → LongRay × LongRay, IsClosedEmbedding f
     · convert isOpen_Ioi (a := r a) using 1
       exact Set.ext (hP a)
     · by_cases ha : a = ⊥
-      · simp [ha]
+      · simp only [ha, isMin_iff_eq_bot, IsMin.Iio_eq, preimage_empty, isOpen_empty]
       convert isOpen_Iio (a := r a) using 1
       ext x
       rw [mem_preimage, mem_Iio, mem_Iio, hP']
@@ -1513,12 +1516,12 @@ theorem line_axes : ∃ f : LongLine → LongRay × LongRay, IsClosedEmbedding f
         convert isOpen_Iio (a := r ⊥) using 1
         ext x
         rw [mem_preimage, mem_Ioi, mem_Iio, hP']
-        simp
+        simp only [not_lt_bot, false_or]
       let b : OpenLongRay := ⟨a, bot_lt_iff_ne_bot.mpr ha⟩
       convert isOpen_Iio (a := l b) using 1
       exact Set.ext (hN b)
     · by_cases ha : a = ⊥
-      · simp [ha]
+      · simp only [ha, isMin_iff_eq_bot, IsMin.Iio_eq, preimage_empty, isOpen_empty]
       let b : OpenLongRay := ⟨a, bot_lt_iff_ne_bot.mpr ha⟩
       convert isOpen_Ioi (a := l b) using 1
       exact Set.ext (hN' b)

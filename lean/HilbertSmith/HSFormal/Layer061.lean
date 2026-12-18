@@ -118,7 +118,7 @@ theorem norm_disp_le {a : ℤ_[p]} (ha : a ∈ d.H) (v : EuclideanSpace ℝ (Fin
   · rw [norm_smul, Real.norm_of_nonneg (cutoff_nonneg _)]
     exact (mul_le_of_le_one_left (norm_nonneg _) (cutoff_le_one _)).trans
       (d.norm_chartAct_sub_le ha hv.le)
-  · simpa using d.D_nonneg
+  · simpa only [norm_zero] using d.D_nonneg
 
 theorem disp_of_ge {a : ℤ_[p]} {v : EuclideanSpace ℝ (Fin n)} (hv : 3 / 2 ≤ ‖v‖) :
     d.disp a v = 0 := by
@@ -147,11 +147,13 @@ def hatT (a : ℤ_[p]) (x : Fin n → AddCircle (16 : ℝ)) : Fin n → AddCircl
   x + toTorus (d.disp a (liftVec 16 x))
 
 theorem hatT_zero (x : Fin n → AddCircle (16 : ℝ)) : d.hatT 0 x = x := by
-  ext k; simp [hatT, disp_zero, toTorus]
+  ext k; simp only [hatT, disp_zero, Pi.add_apply, toTorus, PiLp.zero_apply,
+      QuotientAddGroup.mk_zero, add_zero]
 
 theorem hatT_of_ge {a : ℤ_[p]} {x : Fin n → AddCircle (16 : ℝ)} (hx : 3 / 2 ≤ ‖liftVec 16 x‖) :
     d.hatT a x = x := by
-  ext k; simp [hatT, d.disp_of_ge hx, toTorus]
+  ext k; simp only [hatT, d.disp_of_ge hx, Pi.add_apply, toTorus, PiLp.zero_apply,
+      QuotientAddGroup.mk_zero, add_zero]
 
 /-! ### Lifts -/
 
@@ -284,7 +286,8 @@ theorem l2_le_sqrt_mul_dist (x y : Fin n → AddCircle (16 : ℝ)) : l2 x y ≤ 
   refine Real.sqrt_le_sqrt ?_
   calc ∑ k, dist (x k) (y k) ^ 2 ≤ ∑ _k : Fin n, dist x y ^ 2 :=
         Finset.sum_le_sum fun k _ ↦ pow_le_pow_left₀ dist_nonneg (dist_le_pi_dist x y k) 2
-    _ = n * dist x y ^ 2 := by simp
+    _ = n * dist x y ^ 2 := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+        nsmul_eq_mul]
 
 theorem dist_le_l2 (x y : Fin n → AddCircle (16 : ℝ)) : dist x y ≤ l2 x y := by
   refine (dist_pi_le_iff (by rw [l2]; exact dist_nonneg)).mpr fun k ↦ ?_
@@ -343,7 +346,7 @@ theorem continuous_toTorus : Continuous (toTorus (n := n)) :=
 theorem norm_liftVec_eq_sqrt (x : Fin n → AddCircle (16 : ℝ)) :
     ‖liftVec 16 x‖ = √(∑ k, ‖x k‖ ^ 2) := by
   rw [norm_liftVec_eq, l2_eq]
-  simp
+  simp only [Pi.zero_apply, dist_zero_right]
 
 theorem continuous_norm_liftVec : Continuous fun x : Fin n → AddCircle (16 : ℝ) ↦ ‖liftVec 16 x‖ := by
   simp_rw [norm_liftVec_eq_sqrt]
@@ -364,7 +367,7 @@ theorem continuousAt_liftVec {x : Fin n → AddCircle (16 : ℝ)} (hx : ‖liftV
   exact (PiLp.continuous_toLp 2 _).continuousAt.comp (continuousAt_pi.mpr h₁)
 
 theorem toTorus_zero : toTorus (0 : EuclideanSpace ℝ (Fin n)) = 0 := by
-  funext k; simp [toTorus]
+  funext k; simp only [toTorus, PiLp.zero_apply, QuotientAddGroup.mk_zero, Pi.zero_apply]
 
 /-- The displacement field of `ĥ` as a function of `(a, x)`. -/
 def hatDisp (q : ℤ_[p] × (Fin n → AddCircle (16 : ℝ))) : Fin n → AddCircle (16 : ℝ) :=
@@ -398,7 +401,7 @@ theorem continuousAt_disp {a : ℤ_[p]} (ha : a ∈ d.H) {v : EuclideanSpace ℝ
   filter_upwards [(continuous_norm.comp continuous_snd).continuousAt.eventually
     (gt_mem_nhds (b := ‖(a, v).2‖) h2)] with q hq
   simp only [Function.comp_apply] at hq
-  simp [disp, hq, chartAct]
+  simp only [disp, hq, ↓reduceIte, chartAct]
 
 theorem continuousAt_hatDisp {a : ℤ_[p]} (ha : a ∈ d.H) (x : Fin n → AddCircle (16 : ℝ)) :
     ContinuousAt d.hatDisp (a, x) := by
@@ -407,7 +410,7 @@ theorem continuousAt_hatDisp {a : ℤ_[p]} (ha : a ∈ d.H) (x : Fin n → AddCi
   rcases lt_or_ge (3 / 2) ‖liftVec 16 x‖ with h | h
   · have hev : ∀ᶠ q in 𝓝 (a, x), d.hatDisp q = 0 := by
       filter_upwards [hN.continuousAt.eventually (lt_mem_nhds h)] with q hq
-      simp [hatDisp, d.disp_of_ge (a := q.1) hq.le, toTorus_zero]
+      simp only [hatDisp, d.disp_of_ge (a := q.1) hq.le, toTorus_zero]
     exact continuousAt_const.congr (hev.mono fun q hq ↦ hq.symm)
   · have h2 : ‖liftVec 16 x‖ < 2 := by linarith
     have hlift : ContinuousAt (fun q : ℤ_[p] × (Fin n → AddCircle (16 : ℝ)) ↦
@@ -489,7 +492,7 @@ end Equi
 /-! ### Composition on the inner region, cocycles, lifts and `ρ̃` -/
 
 theorem toTorus_add (v w : EuclideanSpace ℝ (Fin n)) : toTorus (v + w) = toTorus v + toTorus w := by
-  funext k; simp [toTorus]
+  funext k; simp only [toTorus, PiLp.add_apply, QuotientAddGroup.mk_add, Pi.add_apply]
 
 theorem dist_toTorus_le (v w : EuclideanSpace ℝ (Fin n)) :
     dist (toTorus w) (toTorus v) ≤ ‖w - v‖ := by
@@ -579,7 +582,8 @@ theorem norm_liftVec_sub_le {x y : Fin n → AddCircle (16 : ℝ)} (hy : ‖lift
         have hk := dist_le_pi_dist x y k
         exact (abs_liftHalf_sub_le ((abs_coord_le_norm (liftVec 16 y) k).trans hy)
           (hk.trans h)).trans hk
-    _ = n * dist x y ^ 2 := by simp
+    _ = n * dist x y ^ 2 := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+        nsmul_eq_mul]
 
 /-- `ρ̃` read in the chart. -/
 def rhoChart (v : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℂ (Fin d.m) := d.ρtilde (d.φ.symm v)

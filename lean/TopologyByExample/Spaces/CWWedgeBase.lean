@@ -143,12 +143,12 @@ private lemma coveringDimLe_one_petal {m : ℕ} (U : Fin m → Set (Bouquet ι))
       (isOpen_Iio.preimage continuous_subtypeVal)).inter ((hWo j).preimage hinvI),
     ?_, ?_, ?_, ?_, fun _ _ hr ↦ hr.1⟩
   · rintro j _ ⟨r, ⟨⟨hlo, hhi⟩, hrW⟩, rfl⟩
-    have hf_eq : f (invI r) = pt i r := by simp [f, hemb_inv r hlo.le hhi.le]
+    have hf_eq : f (invI r) = pt i r := by simp only [hemb_inv r hlo.le hhi.le, f]
     have hmem := hWsub j hrW
     dsimp only [U'] at hmem
     split_ifs at hmem
-    · simpa [hf_eq] using hmem
-    · simpa [hf_eq] using hmem.1
+    · simpa only [mem_preimage, hf_eq] using hmem
+    · simpa only [mem_preimage, hf_eq] using hmem.1
   · intro r hlo hhi
     have hmem : invI r ∈ ⋃ j, W j := hWcov ▸ mem_univ (invI r)
     obtain ⟨j, hj⟩ := mem_iUnion.mp hmem
@@ -239,7 +239,7 @@ theorem coveringDimLe_one : CoveringDimLe (Bouquet ι) 1 := by
           rcases hx1 with h1 | h2
           · left; linarith [hδ'lt i, hδ'pos i]
           · right; linarith [hδ'lt i, hδ'pos i]
-      · simp [hj] at hx1
+      · simp only [hj, ↓reduceIte, mem_empty_iff_false] at hx1
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hx2
       exact hVfsub i j hi
   · ext x
@@ -259,11 +259,11 @@ theorem coveringDimLe_one : CoveringDimLe (Bouquet ι) 1 := by
       · rw [mem_singleton_iff]
         by_contra hne
         rcases hj with h1 | h2
-        · simp [hne] at h1
+        · simp only [hne, ↓reduceIte, mem_empty_iff_false] at h1
         · obtain ⟨i, hi⟩ := mem_iUnion.mp h2
           obtain ⟨r, _, hEq⟩ := hi
           exact nomatch hEq
-      · simp
+      · simp only [ncard_singleton, Nat.reduceAdd, Nat.one_le_ofNat]
     | pt i r =>
       by_cases hstar : r.val ≤ (4 / 5 : ℝ) * δ' i ∨ 1 - (4 / 5 : ℝ) * δ' i ≤ r.val
       · refine le_trans
@@ -271,7 +271,7 @@ theorem coveringDimLe_one : CoveringDimLe (Bouquet ι) 1 := by
         · rw [mem_singleton_iff]
           by_contra hne
           rcases hj with h1 | h2
-          · simp [hne] at h1
+          · simp only [hne, ↓reduceIte, mem_empty_iff_false] at h1
           · obtain ⟨k, hk⟩ := mem_iUnion.mp h2
             obtain ⟨s, hs, hEq⟩ := hk
             simp only [pt.injEq] at hEq
@@ -280,7 +280,7 @@ theorem coveringDimLe_one : CoveringDimLe (Bouquet ι) 1 := by
             rcases hstar with h1 | h2
             · linarith [hne_bd.1]
             · linarith [hne_bd.2]
-        · simp
+        · simp only [ncard_singleton, Nat.reduceAdd, Nat.one_le_ofNat]
       · push Not at hstar
         refine le_trans (Set.ncard_le_ncard (t := {j | r ∈ Vf i j}) (fun j hj ↦ ?_)
             (Set.toFinite _)) (hVford i r)
@@ -335,8 +335,10 @@ theorem contractibleSpace_Ioo {a b : ℝ} (hab : a < b) :
         by
           refine Continuous.subtype_mk ?_ _
           fun_prop⟩
-      map_zero_left := fun x ↦ by ext; simp [mid]
-      map_one_left := fun x ↦ by ext; simp
+      map_zero_left := fun x ↦ by ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul,
+          add_zero, ContinuousMap.comp_const, ContinuousMap.const_apply, mid]
+      map_one_left := fun x ↦ by ext; simp only [Icc.coe_one, sub_self, zero_mul, one_mul,
+          zero_add, ContinuousMap.id_apply]
     }⟩
     right_inv := ⟨ContinuousMap.Homotopy.refl _⟩ }⟩⟩
 
@@ -356,8 +358,10 @@ theorem sigma_contractible_singularHomology_subsingleton (R : Type) [CommRing R]
         toContinuousMap := ⟨fun q ↦ ⟨q.2.1, H.symm (q.1, q.2.2)⟩,
           CayleyTree.continuous_prod_sigma fun i ↦
             continuous_sigmaMk.comp H.symm.continuous⟩
-        map_zero_left := fun ⟨i, y⟩ ↦ by simp
-        map_one_left := fun ⟨i, y⟩ ↦ by simp
+        map_zero_left := fun ⟨i, y⟩ ↦ by simp only [ContinuousMap.Homotopy.apply_zero,
+            ContinuousMap.const_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
+        map_one_left := fun ⟨i, y⟩ ↦ by simp only [ContinuousMap.Homotopy.apply_one,
+            ContinuousMap.id_apply]
       }⟩
       right_inv := ⟨ContinuousMap.Homotopy.refl _⟩ }
   have hdisc : DiscreteTopology (Σ _ : ι, PUnit.{u + 1}) := by
@@ -985,7 +989,7 @@ theorem not_trivialFirstHomologySpace [Nonempty ι] :
   have : Subsingleton (ι →₀ ℤ) := singularHomologyOneIntEquiv.symm.toEquiv.subsingleton
   have h0 : (Finsupp.single i₀ (1 : ℤ)) = 0 := Subsingleton.elim _ _
   have h1 := Finsupp.ext_iff.mp h0 i₀
-  simp at h1
+  simp only [Finsupp.single_eq_same, Finsupp.coe_zero, Pi.zero_apply, one_ne_zero] at h1
 
 /-- When `ι` is nonempty, `Bouquet ι` is not integrally acyclic. -/
 theorem not_acyclicSpace [Nonempty ι] : ¬AcyclicSpace (Bouquet ι) := fun _ ↦
@@ -1009,7 +1013,8 @@ theorem not_rationallyAcyclicSpace {ι : Type} [Nonempty ι] :
   have hc0 : singularHomologyMap ℚ incl 1 c = 0 := Subsingleton.elim _ _
   have h1 : c = 0 := by
     have := congrArg (fun f : SingularHomology ℚ Circle 1 ⟶ _ ↦ f c) hmap
-    simpa [hc0] using this.symm
+    simpa only [ModuleCat.hom_id, LinearMap.id_coe, id_eq, ModuleCat.hom_comp, LinearMap.coe_comp,
+        Function.comp_apply, hc0, map_zero] using this.symm
   have hne : eC c = 1 := eC.apply_symm_apply 1
   rw [h1, map_zero] at hne
   exact zero_ne_one hne
@@ -1047,11 +1052,11 @@ theorem not_finitelyGeneratedHomologySpace [Infinite ι] :
     · intro f hf
       by_contra hne
       exact hi₀ (mem_biUnion hf (Finsupp.mem_support_iff.mpr hne))
-    · simp
-    · intro a b _ _ ha hb; simp [ha, hb]
-    · intro c a _ ha; simp [ha]
+    · simp only [Finsupp.coe_zero, Pi.zero_apply]
+    · intro a b _ _ ha hb; simp only [Finsupp.coe_add, Pi.add_apply, ha, hb, add_zero]
+    · intro c a _ ha; simp only [Finsupp.coe_smul, Pi.smul_apply, ha, Int.zsmul_eq_mul, mul_zero]
   have h1 := hzero _ hmem
-  simp at h1
+  simp only [Finsupp.single_eq_same, one_ne_zero] at h1
 
 /-- When `ι` is infinite (`ι : Type`), `Bouquet ι` has infinite-dimensional first rational homology
 and hence does not have vanishing Euler characteristic. -/
@@ -1122,11 +1127,11 @@ theorem not_eulerCharacteristicZeroSpace_of_infinite {ι : Type} [Infinite ι] :
     · intro k hk
       by_contra hne
       exact hi₀ (mem_biUnion hk (Finsupp.mem_support_iff.mpr hne))
-    · simp
-    · intro a b _ _ ha hb; simp [ha, hb]
-    · intro c a _ ha; simp [ha]
+    · simp only [Finsupp.coe_zero, Pi.zero_apply]
+    · intro a b _ _ ha hb; simp only [Finsupp.coe_add, Pi.add_apply, ha, hb, add_zero]
+    · intro c a _ ha; simp only [Finsupp.coe_smul, Pi.smul_apply, ha, smul_eq_mul, mul_zero]
   have h1 := hzero _ hmem
-  simp at h1
+  simp only [Finsupp.single_eq_same, one_ne_zero] at h1
 
 /-- First rational Betti number of `FigureEight = Bouquet Bool` is `2`, computed via
 Mayer–Vietoris rank-nullity. -/
@@ -1280,7 +1285,7 @@ theorem not_eulerCharacteristicZeroSpace_figureEight :
       simp only [Finset.mem_range, not_lt] at hn2; exact hn2
     have : Subsingleton (SingularHomology ℚ FigureEight n) :=
       singularHomology_ge_two_subsingleton ℚ hge
-    simp [Module.finrank_zero_of_subsingleton]
+    simp only [Int.reduceNeg, Module.finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
   rw [hsplit, Finset.sum_range_succ, Finset.sum_range_one, hdim0, hdim1] at hsum
   norm_num at hsum
 

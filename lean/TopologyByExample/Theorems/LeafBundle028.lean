@@ -129,10 +129,10 @@ private theorem cantor_seq : ∃ u : ℕ → ℕ → Bool,
   · intro i
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop i] with n hn
-    simp [hn.ne']
+    simp only [hn.ne', decide_false]
   · filter_upwards with n hn
     have he := congrFun (show (fun i ↦ decide (n = i)) = (fun _ ↦ false) from hn) n
-    simp at he
+    simp only [decide_true, Bool.true_eq_false] at he
 
 open DispersionCantorChain in
 /-- Points of layer zero converge to points of both layers zero and one. -/
@@ -237,9 +237,9 @@ private theorem equal_height : cantorToUnit first = cantorToUnit rest := by
   have hf : cantorToUnit first = 1 / 2 := by
     unfold cantorToUnit
     rw [tsum_eq_single 0]
-    · simp [first]
+    · simp only [first, decide_true, ↓reduceIte, one_div, zero_add, pow_one]
     · intro n hn
-      simp [first,hn]
+      simp only [first, hn, decide_false, Bool.false_eq_true, ↓reduceIte]
   have hall : cantorToUnit first + cantorToUnit rest = 1 := by
     unfold cantorToUnit
     rw [← (summable_cantorToUnit _).tsum_add (summable_cantorToUnit _)]
@@ -564,11 +564,15 @@ theorem not_biconnected (h : DenseTrace e D) : ¬ BiconnectedSpace X := by
   have hb : IsPreconnected b := h.isPreconnected_preimage_of_isOpen isOpen_Ioi isPreconnected_Ioi
   have hd : Disjoint a b := Set.disjoint_left.mpr fun _ h₁ h₂ ↦ lt_asymm h₁ h₂
   rcases BiconnectedSpace.subsingleton_or_subsingleton ha hb hd with hs | hs
-  · have h₁ : e.symm (-1) ∈ a := by simp [a]
-    have h₂ : e.symm (-2) ∈ a := by simp [a]
+  · have h₁ : e.symm (-1) ∈ a := by simp only [mem_preimage, Equiv.apply_symm_apply, mem_Iio,
+      Left.neg_neg_iff, zero_lt_one, a]
+    have h₂ : e.symm (-2) ∈ a := by simp only [mem_preimage, Equiv.apply_symm_apply, mem_Iio,
+        Left.neg_neg_iff, Nat.ofNat_pos, a]
     exact (by norm_num : (-1 : ℝ) ≠ -2) (e.symm.injective (hs h₁ h₂))
-  · have h₁ : e.symm 1 ∈ b := by simp [b]
-    have h₂ : e.symm 2 ∈ b := by simp [b]
+  · have h₁ : e.symm 1 ∈ b := by simp only [mem_preimage, Equiv.apply_symm_apply, mem_Ioi,
+      zero_lt_one, b]
+    have h₂ : e.symm 2 ∈ b := by simp only [mem_preimage, Equiv.apply_symm_apply, mem_Ioi,
+        Nat.ofNat_pos, b]
     exact (by norm_num : (1 : ℝ) ≠ 2) (e.symm.injective (hs h₁ h₂))
 
 end TopologyByExample.RealExtension.DenseTrace
@@ -861,7 +865,8 @@ theorem notMem_forceable_extensions {U : Ultrafilter ℕ} {s t : Finset ℕ}
     cone_mono (insert n (s ∪ t))
       (A := {n | n ∈ T ∧ cut (s ∪ t) ≤ n ∧ CanForce U (s ∪ insert n t) B})
       (fun _ h ↦ h.1) hnext
-  have he : insert n (s ∪ t) = s ∪ insert n t := by ext; simp
+  have he : insert n (s ∪ t) = s ∪ insert n t := by ext; simp only [Finset.mem_insert,
+      Finset.mem_union, Finset.union_insert]
   rw [he] at hnextT
   exact hstab _ hnt hn.2.2 hnextT
 
@@ -899,7 +904,7 @@ theorem exists_all_undecided {U : Ultrafilter ℕ} (hU : IsSelective U)
       {n | n ∈ T ∧ cut (s ∪ t) ≤ n ∧ Undecided U (s ∪ insert n t) B}
     else T
   have hE (t : Finset ℕ) : E t ∈ U := by
-    dsimp [E]
+    dsimp only [E]
     split_ifs with h
     · exact undecided_extensions_mem hfree hT h.1 hstab h.2
     · exact hT
@@ -1154,7 +1159,8 @@ theorem prefixOpen_compl_cone (s : Finset ℕ) (A : Set ℕ) : PrefixOpen (cone 
       intro n _
       exact Or.inr ⟨mem_univ _, Nat.zero_le _⟩⟩
     obtain ⟨t, htX, hkt, htcone⟩ := exists_long_extension hbase (max k n)
-    have htcone : X ∈ cone t univ := by simpa using htcone
+    have htcone : X ∈ cone t univ := by simpa only [Finset.empty_subset,
+        sup_of_le_right] using htcone
     have hnt : n < cut t := (le_max_right _ _).trans_lt hkt
     have hntm : n ∈ t := (htcone.2.2 hnX).resolve_right (fun h ↦ (not_le_of_gt hnt) h.2)
     refine ⟨t, htcone, (le_max_left _ _).trans hkt.le, fun Y hY hy ↦ ?_⟩
@@ -1335,7 +1341,7 @@ theorem prefixOpen_preimage_of_isOpen {B : Set (ℕ → Bool)} (hB : IsOpen B) :
     intro m _
     exact Or.inr ⟨mem_univ _, Nat.zero_le _⟩⟩
   obtain ⟨t, _, hkt, htX⟩ := exists_long_extension hbase (max k n)
-  have htX : X ∈ cone t univ := by simpa using htX
+  have htX : X ∈ cone t univ := by simpa only [Finset.empty_subset, sup_of_le_right] using htX
   refine ⟨t, htX, (le_max_left _ _).trans hkt.le, fun Y hY ↦ hc ?_⟩
   apply PiNat.mem_cylinder_iff.mpr
   intro m hm
@@ -1871,7 +1877,7 @@ theorem sum_not_cdh_of_scattered_not_discrete_left {X Y : Type*}
   rw [hcl.closure_eq] at hmem
   have hxOpen : IsOpen ({x} : Set X) := by
     have : ({x} : Set X) = Sum.inl ⁻¹' ({Sum.inl x} : Set (X ⊕ Y)) := by
-      ext y; simp
+      ext y; simp only [mem_singleton_iff, mem_preimage, Sum.inl.injEq]
     rw [this]
     exact hmem.preimage continuous_inl
   exact hx hxOpen
@@ -2009,7 +2015,8 @@ theorem finite_complement_of_isOpen {U : Set (PrimeSpectrum ℤ)} (hU : IsOpen U
   have hn0 : n ≠ 0 := by
     intro h
     subst n
-    simp at hn
+    simp only [PrimeSpectrum.basicOpen_zero, TopologicalSpace.Opens.coe_bot,
+        mem_empty_iff_false] at hn
   have hfin : {p : PrimeSpectrum ℤ | n ∈ p.asIdeal}.Finite :=
     (Ring.HasFiniteQuotients.finite_setOfPred_mem n hn0).preimage
       (f := PrimeSpectrum.asIdeal) (fun a _ b _ h ↦ PrimeSpectrum.ext h)

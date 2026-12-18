@@ -141,7 +141,7 @@ private theorem isLocalSeparatingPoint_iff_of_homeomorph {Y Z : Type*}
     refine ⟨e.symm '' U, e.symm '' A, e.symm '' B, e.symm x, e.symm y,
       e.symm.isOpenMap U hU, ?_, hx', hy', ⟨?_, ?_⟩, ?_,
       mem_image_of_mem e.symm hxA, mem_image_of_mem e.symm hyB⟩
-    · simpa using mem_image_of_mem e.symm hpU
+    · simpa only [mem_image, Homeomorph.symm_apply_apply] using mem_image_of_mem e.symm hpU
     · rw [← e.symm.image_closure]
       exact Set.disjoint_image_of_injective e.symm.injective hAB.1
     · rw [← e.symm.image_closure]
@@ -345,11 +345,11 @@ private theorem sin_inv_monotone_interval (b ε y₁ y₂ : ℝ) (hb : 0 < b) (h
   refine ⟨θ₂⁻¹, θ₁⁻¹, inv_pos.2 hθ2_pos, inv_anti₀ hθ1_pos hθ1_le_θ2,
     lt_of_le_of_lt (inv_anti₀ hdenom_pos hθ1_ge) hlt1, ?_, ?_, ?_⟩
   · rw [inv_inv]
-    dsimp [θ₂]
+    dsimp only [θ₂]
     rw [show 2 * π * (n : ℝ) + π - arcsin y₁ = (π - arcsin y₁) + (n : ℝ) * (2 * π) by ring,
       sin_add_nat_mul_two_pi, sin_pi_sub, sin_arcsin hy₁ (hy₁₂.trans hy₂)]
   · rw [inv_inv]
-    dsimp [θ₁]
+    dsimp only [θ₁]
     rw [show 2 * π * (n : ℝ) + π - arcsin y₂ = (π - arcsin y₂) + (n : ℝ) * (2 * π) by ring,
       sin_add_nat_mul_two_pi, sin_pi_sub, sin_arcsin (hy₁.trans hy₁₂) hy₂]
   · intro u hu
@@ -581,7 +581,8 @@ private theorem isLocalSeparatingPoint_tail_iff {b : ℝ} (hb0 : 0 < b) (hb1 : b
           have hfin_nonempty : s_fin.Nonempty := by
             by_contra h
             have : (x'.val : ℝ × ℝ).2 ∈ ⋃ t ∈ s_fin, Metric.ball t (r' t) := hs_cov ⟨le_rfl, hxy_le⟩
-            simp [Finset.not_nonempty_iff_eq_empty.1 h] at this
+            simp only [Finset.not_nonempty_iff_eq_empty.1 h, Finset.notMem_empty, iUnion_of_empty,
+                iUnion_empty, mem_empty_iff_false] at this
           refine ⟨s_fin.inf' hfin_nonempty r',
             (Finset.lt_inf'_iff hfin_nonempty).2 fun t _ ↦ hr'_pos t, fun q hq1 hq2 ↦ ?_⟩
           obtain ⟨t, ht_mem, hqt⟩ := mem_iUnion₂.1 (hs_cov hq2)
@@ -1028,9 +1029,9 @@ theorem testBit_bigOr (m : ℕ → ℕ) (d a b : ℕ) (hd : d.testBit b = true)
     · have ih := testBit_bigOr m d a b hd ha k h
       simp only [bigOr]
       split
-      · simp [Nat.testBit_or, ih]
+      · simp only [Nat.testBit_or, ih, Bool.true_or]
       · exact ih
-    · simp [bigOr, hd, Nat.testBit_or, ha]
+    · simp only [bigOr, hd, ↓reduceIte, Nat.testBit_or, ha, Bool.or_true]
 
 /-- Revision of the mask `acc` of allowed values of the point `y` against the points `z < k`:
 for `z` above `y` keep only the bits of `Ud.getD z 0`, and for `z` below `y` keep only the bits
@@ -1073,7 +1074,8 @@ def search (n : ℕ) (up dn : ℕ → ℕ) (r : ℕ) : ℕ → List ℕ → Bool
 /-- Reading off an entry of a list built from `List.range`. -/
 theorem getD_map_range {g : ℕ → ℕ} {n x : ℕ} (hx : x < n) :
     ((List.range n).map g).getD x 0 = g x := by
-  simp [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hx]
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hx,
+      Option.map_some, Option.getD_some]
 
 section Soundness
 
@@ -1110,10 +1112,10 @@ theorem allows_set {D : List ℕ} (hD : Allows n f D) {x : ℕ} :
   rw [List.getElem?_set]
   split_ifs with h1 h2
   · subst h1
-    simp [Nat.one_shiftLeft, Nat.testBit_two_pow_self]
+    simp only [Nat.one_shiftLeft, Option.getD_some, Nat.testBit_two_pow_self]
   · subst h1
     rw [List.getElem?_eq_none (by omega)] at h
-    simp at h
+    simp only [Option.getD_none, Nat.zero_testBit, Bool.false_eq_true] at h
   · exact h
 
 variable (hf : ∀ x < n, f x < n)
@@ -1146,14 +1148,14 @@ theorem allows_propagate : ∀ (r : ℕ) {D : List ℕ}, Allows n f D →
 masks. -/
 theorem search_sound (r : ℕ) : ∀ (fuel : ℕ) (D : List ℕ), search n up dn r fuel D = true →
     Allows n f D → False
-  | 0, _, h, _ => by simp [search] at h
+  | 0, _, h, _ => by simp only [search, Bool.false_eq_true] at h
   | fuel + 1, D, h, hD => by
     have hP := allows_propagate hf hmono hdn r hD
     simp only [search, Bool.or_eq_true, List.any_eq_true, beq_iff_eq] at h
     rcases h with ⟨x, hx, h0⟩ | h
     · have := hP x (List.mem_range.mp hx)
       rw [h0] at this
-      simp at this
+      simp only [Nat.zero_testBit, Bool.false_eq_true] at this
     · split at h
       · exact absurd h (by decide)
       · next x hfind =>
@@ -1634,9 +1636,9 @@ theorem disproved : ¬ LelekSimpleClosedCurveSpanEqualsSemiSpan := by
       ← isClosedMap_snd_of_compactSpace.closure_image_eq_of_continuous continuous_snd]
     congr 1
     calc
-      _ = e.symm '' (Prod.fst '' R) := by simp [back, image_image]
+      _ = e.symm '' (Prod.fst '' R) := by simp only [image_image, back]
       _ = e.symm '' (Prod.snd '' R) := by rw [hRproj]
-      _ = _ := by simp [back, image_image]
+      _ = _ := by simp only [image_image, back]
   have hsep : Z ⊆ {p | δ ≤ g p} := by
     apply closure_minimal _ (isClosed_le continuous_const hg)
     rintro _ ⟨p, hp, rfl⟩

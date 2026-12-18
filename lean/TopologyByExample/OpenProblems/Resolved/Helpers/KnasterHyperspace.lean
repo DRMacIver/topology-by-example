@@ -51,7 +51,8 @@ def arc (a b : ℝ) : Set C := ((↑) : ℝ → C) '' Icc a b
 
 theorem proper_arc (K : SubcontinuaHyperspace C) (hk : K.val.val ≠ univ) :
     ∃ a b : ℝ, a ≤ b ∧ b < a + 1 ∧ K.val.val = arc a b := by
-  obtain ⟨p, hp⟩ := show ∃ p, p ∉ K.val.val from by simpa [Set.eq_univ_iff_forall] using hk
+  obtain ⟨p, hp⟩ := show ∃ p, p ∉ K.val.val from by simpa only [ne_eq, eq_univ_iff_forall,
+      not_forall] using hk
   induction p using QuotientAddGroup.induction_on with | _ p =>
   let e := AddCircle.equivIco (1 : ℝ) p
   let g : C → ℝ := fun x => (e x).val
@@ -153,7 +154,9 @@ theorem param_cont : Continuous param := by
     convert h1.isOpen_compl using 1
     ext v
     change range (atAngle v) ⊆ U ↔ v ∉ Prod.fst '' ((Function.uncurry atAngle) ⁻¹' Uᶜ)
-    simp [range_subset_iff, Set.mem_image, Prod.exists, Function.uncurry]
+    simp only [range_subset_iff, Subtype.forall, mem_Icc, forall_and_index, preimage_compl,
+        mem_image, mem_compl_iff, mem_preimage, Function.uncurry, Prod.exists, exists_and_right,
+        Subtype.exists, exists_eq_right, not_exists, not_not]
   · have h1 := isOpenMap_fst _ (hU.preimage atAngle_cont)
     convert h1 using 1
     ext v
@@ -272,7 +275,8 @@ theorem diskParam_surj : Function.Surjective diskParam := by
   rw [smul_smul, mul_inv_cancel₀ hn, one_smul]
 
 theorem norm_diskParam (p : Params) : ‖(diskParam p : ℂ)‖ = rad p := by
-  simp [diskParam, Real.norm_eq_abs, abs_of_nonneg (rad_nonneg p)]
+  simp only [diskParam, Complex.real_smul, Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (rad_nonneg p), Circle.norm_coe, mul_one]
 
 theorem disk_fibers (p q : Params) :
     diskParam p = diskParam q ↔ p = q ∨ (p.2 = 1 ∧ q.2 = 1) := by
@@ -290,7 +294,8 @@ theorem disk_fibers (p q : Params) :
     rw [← hn] at he
     have hc : (angHomeo p.1 : ℂ) = angHomeo q.1 := by
       have hh := congrArg ((rad p)⁻¹ • ·) he
-      simpa [smul_smul, h0] using hh
+      simpa only [Complex.real_smul, Complex.ofReal_inv, ne_eq, Complex.ofReal_eq_zero, h0,
+          not_false_eq_true, inv_mul_cancel_left₀] using hh
     exact Or.inl (Prod.ext (angHomeo.injective (Subtype.ext hc)) ht)
   · rintro (rfl|⟨hp, hq⟩)
     · rfl
@@ -309,9 +314,9 @@ def homeoSameFibers {P A B : Type*} [TopologicalSpace P] [TopologicalSpace A]
   · intro a; obtain ⟨p, rfl⟩ := hf.surjective a; rw [hu, hv]
   · intro b; obtain ⟨p, rfl⟩ := hg.surjective b; rw [hv, hu]
   · apply hf.continuous_iff.mpr
-    simpa [Function.comp_def, hu] using hg.continuous
+    simpa only [Function.comp_def, hu] using hg.continuous
   · apply hg.continuous_iff.mpr
-    simpa [Function.comp_def, hv] using hf.continuous
+    simpa only [Function.comp_def, hv] using hf.continuous
 
 theorem t2hyp : T2Space (SubcontinuaHyperspace C) := by
   let g : SubcontinuaHyperspace C → SubcontinuumHyperspace C :=
@@ -477,8 +482,8 @@ theorem closed_contains [T1Space Z] (T : Set Z) : IsClosed {K : Hyp Z | T ⊆ K.
       (continuous_subtypeVal (p := fun K : VietorisHyperspace Z =>
         IsCompact K.val ∧ IsConnected K.val)) using 1
     ext K
-    simp
-  simpa [iInter_ofPred, subset_def] using isClosed_biInter (fun x (_ : x ∈ T) => hx x)
+    simp only [mem_compl_iff, mem_ofPred_eq, subset_compl_singleton_iff, preimage_ofPred_eq]
+  simpa only [subset_def, iInter_ofPred] using isClosed_biInter (fun x (_ : x ∈ T) => hx x)
 
 end
 end TopologyByExample.OpenProblems.Solutions.Knaster54

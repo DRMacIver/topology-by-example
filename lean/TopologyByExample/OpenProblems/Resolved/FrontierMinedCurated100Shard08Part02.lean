@@ -1319,13 +1319,13 @@ private theorem subPath_trans_homotopic {a b : X} (γ : Path a b) (s₀ s₁ s�
   · intro t
     change γ (reparam (0, t)) = ((subPath γ s₀ s₁).trans (subPath γ s₁ s₂)) t
     rw [Path.trans_apply]
-    dsimp [reparam, subPath]
+    dsimp only [one_div, Icc.coe_zero, subPath, Path.coe_mk', ContinuousMap.coe_mk, reparam]
     split_ifs with h
     · exact congrArg γ (Subtype.ext (by ring))
     · exact congrArg γ (Subtype.ext (by ring))
   · intro t
     change γ (reparam (1, t)) = subPath γ s₀ s₂ t
-    dsimp [reparam, subPath]
+    dsimp only [one_div, Icc.coe_one, subPath, Path.coe_mk', ContinuousMap.coe_mk, reparam]
     exact congrArg γ (Subtype.ext (by ring))
   · intro r t ht
     rcases ht with rfl | rfl
@@ -1453,7 +1453,7 @@ private theorem simplyConnected_X : SimplyConnectedSpace X := by
             refine loop_homotopic_refl_of_subset (U := V1) loopSeg fun t ↦ ?_
             have h0 : γ (pt k hk') ∈ V1 := by simpa [seg, subPath] using hi 0
             have h1 : γ (pt (k + 1) hk) ∈ V1 := by simpa [seg, subPath] using hi 1
-            dsimp [loopSeg]
+            dsimp only [loopSeg]
             rw [Path.trans_apply]
             split_ifs
             · exact canonPath_mem_V1 h0 _
@@ -1489,7 +1489,7 @@ private theorem simplyConnected_X : SimplyConnectedSpace X := by
       apply Path.ext; funext t
       rw [Path.trans_apply, Path.trans_apply]
       split_ifs
-      · dsimp [subPath, Path.cast]
+      · dsimp only [subPath, Icc.coe_zero, Path.cast, Path.coe_mk', ContinuousMap.coe_mk]
         have h1 : (pt N le_rfl : ℝ) = 1 := by simp only [ne_eq, Nat.cast_ne_zero.2 hNpos.ne',
             not_false_eq_true, div_self, pt]
         exact congrArg γ (Subtype.ext (by simp [h1]))
@@ -4132,7 +4132,7 @@ private lemma not_frechetUrysohnSpace_cwStarProdI : ¬FrechetUrysohnSpace CWStar
       Nat.cast_le.mpr hle_sup
     linarith
   have hle_inv : δ (n M) ≤ 1 / ((k M : ℝ) + 1) := by
-    dsimp [δ]
+    dsimp only [δ]
     exact one_div_le_one_div_of_le (by positivity) hge_denom.le
   linarith
 

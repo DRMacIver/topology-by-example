@@ -370,12 +370,13 @@ private def rayTailPath {B : Type} [TopologicalSpace B]
             add_nonneg r₀.property (div_nonneg s.property.1 (sub_nonneg.mpr s.property.2))⟩ :
             OnePoint (Condensed B attach))) := by
         filter_upwards [hopen.mem_nhds ht] with s hs
-        simp [hs]
+        simp only [hs, ↓reduceDIte]
       exact (hcont_on.continuousAt (hopen.mem_nhds ht)).congr hev.symm
     · have ht1 : (t : ℝ) = 1 := le_antisymm t.property.2 (not_lt.mp ht)
       rw [ContinuousAt, tendsto_nhds]
       intro W hWo hmem
-      have hinfW : (∞ : OnePoint (Condensed B attach)) ∈ W := by simpa [ht] using hmem
+      have hinfW : (∞ : OnePoint (Condensed B attach)) ∈ W := by simpa only [ht,
+          ↓reduceDIte] using hmem
       have hKcomp : IsCompact (((↑) : Condensed B attach → OnePoint (Condensed B attach)) ⁻¹' W)ᶜ :=
         ((OnePoint.isOpen_iff_of_mem hinfW).mp hWo).2
       have hpre_comp : IsCompact (corkRay attach i M ⁻¹'
@@ -415,8 +416,9 @@ private def rayTailPath {B : Type} [TopologicalSpace B]
         linarith [hr₀_nonneg, le_max_left Bmax 0, hMb_def]
       · simp only [mem_preimage, hs1, ↓reduceDIte]
         exact hinfW
-  source' := by simp
-  target' := by simp
+  source' := by simp only [Icc.coe_zero, zero_lt_one, ↓reduceDIte, sub_zero, div_one, add_zero,
+      Subtype.coe_eta]
+  target' := by simp only [Icc.coe_one, lt_self_iff_false, ↓reduceDIte]
 
 private theorem rayTailPath_injective {B : Type} [TopologicalSpace B]
     {attach : (B ⊕ ℝ) → RawPoint B × RawPoint B} (i : B ⊕ ℝ) (M : ℤ) (r₀ : Ici (0 : ℝ)) :
@@ -974,7 +976,7 @@ private theorem exists_anchor_starDoubledCircle (x : HewittStarDoubledCircle) :
     let i := HewittStarDoubledCircle.starEnum.symm (0, ⟨x.toRaw, hne⟩)
     refine ⟨i, true, Condensed.ext ?_⟩
     change (HewittStarDoubledCircle.starEnum i).2.val = x.toRaw
-    simp [i]
+    simp only [ne_eq, Fin.isValue, Equiv.apply_symm_apply, i]
 
 /-- `OpcHewittStarDoubledCircle` is nonempty. -/
 theorem nonempty : Nonempty OpcHewittStarDoubledCircle := inferInstance
@@ -1286,10 +1288,10 @@ private theorem tip_mem_starEndTail_iff (b c : Bool) : tip c ∈ starEndTail b �
   have hpos : tip true ∈ starEndTail true := h.choose_spec.choose_spec.2.2.2.1
   have hdisj := disjoint_starEndTail
   cases b <;> cases c
-  · simp [hneg]
-  · simp [disjoint_right.mp hdisj hpos]
-  · simp [disjoint_left.mp hdisj hneg]
-  · simp [hpos]
+  · simp only [hneg]
+  · simp only [disjoint_right.mp hdisj hpos, Bool.true_eq_false]
+  · simp only [disjoint_left.mp hdisj hneg, Bool.false_eq_true]
+  · simp only [hpos]
 
 private def starTailGrow (V : Set TelophaseBase) : Set HewittTelophase :=
   grow starAttach V (fun _ ↦ ∅) (fun _ c ↦ starEndTail c)
@@ -1378,7 +1380,8 @@ private theorem isOpen_starTailGrow_singleton_sdiff {b₀ : TelophaseBase}
       rw [preimage_sdiff]
       unfold starTailGrow
       rw [preimage_base_grow]
-      ext a; simp [base_injective.eq_iff]
+      ext a; simp only [Set.mem_sdiff, mem_singleton_iff, mem_preimage, base_injective.eq_iff,
+          and_not_self, mem_empty_iff_false]
     rw [this]; exact isOpen_empty
   · have hpre_grow : copy starAttach i ⁻¹' starTailGrow {b₀} =
         if anchor starAttach i true ∈ starTailGrow {b₀} then starEndTail true else ∅ := by
@@ -1490,13 +1493,13 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
       intro h; subst h
       have hx_eq : xa = base starAttach (.pos s) := OnePoint.coe_injective (hxa_eq.trans hEq)
       have heq := eq_of_mem_starTailGrow_singleton hxa_r (hx_eq ▸ Reached.baseSeed _ rfl)
-      have : (proj p₁ : ℝ) = s.val := by simp [heq, proj]
+      have : (proj p₁ : ℝ) = s.val := by simp only [proj, heq]
       rcases hcross with ⟨h1, _⟩ | ⟨h1, _⟩ <;> linarith
     have htc : t ≠ c := by
       intro h; subst h
       have hx_eq : xc = base starAttach (.pos s) := OnePoint.coe_injective (hxc_eq.trans hEq)
       have heq := eq_of_mem_starTailGrow_singleton hxc_r (hx_eq ▸ Reached.baseSeed _ rfl)
-      have : (proj p₂ : ℝ) = s.val := by simp [heq, proj]
+      have : (proj p₂ : ℝ) = s.val := by simp only [proj, heq]
       rcases hcross with ⟨_, h2⟩ | ⟨_, h2⟩ <;> linarith
     exact hno t ⟨lt_of_le_of_ne ht.1 hta.symm, lt_of_le_of_ne ht.2 htc⟩ hEq
   have hpart : ∀ t ∈ Icc a c, γ t ∈ O_L ∨ γ t ∈ O_R ∪ O_C := by

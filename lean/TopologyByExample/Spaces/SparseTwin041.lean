@@ -159,7 +159,7 @@ private theorem isClosed_insert_seqNiemytzki :
       Niemytzki.continuousAt_ofPlane (by norm_num)
     exact hcont.tendsto.comp hplane
   have hcomp : IsCompact (insert (Niemytzki.ofPlane (0, 2)) seqNiemytzki) := by
-    simpa [seqNiemytzki] using htend.isCompact_insert_range
+    simpa only [seqNiemytzki] using htend.isCompact_insert_range
   exact hcomp.isClosed
 
 private theorem isClosed_insert_seqSet :
@@ -264,7 +264,8 @@ theorem not_regularSpace : ¬RegularSpace Space := by
     rw [← isOpen_compl_iff]
     refine ⟨∅, univ, isOpen_empty, isOpen_univ, ?_⟩
     ext x
-    simp
+    simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_image, Space.mk.injEq,
+        exists_eq_right, empty_subset, sup_of_le_right, Set.mem_sdiff, mem_univ, true_and]
   have horigin_notMem : origin ∉ Space.mk '' seqSet := by
     rintro ⟨y, hy, heq⟩
     have hyeq : y = ⟨basePt⟩ := congrArg Space.toBase heq
@@ -435,7 +436,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace Space := by
           have h2 : Tendsto (fun k : ℕ ↦ (2 : ℝ) + 1 / ((k : ℝ) + 1)) atTop (𝓝 (2 + 0)) :=
             tendsto_const_nhds.add
               (by simpa only [Function.comp_def, one_div] using tendsto_inv_atTop_zero.comp h1)
-          simpa using h2
+          simpa only [one_div, add_zero] using h2
         have htend_base : Tendsto (fun k ↦ (a k).toBase) atTop (𝓝 z.toBase) := by
           have hcont : ContinuousAt (φ ∘ Niemytzki.ofPlane) (1 / ((n : ℝ) + 2), 2) :=
             hφ_cont.continuousAt.comp (Niemytzki.continuousAt_ofPlane (by norm_num))
@@ -452,7 +453,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace Space := by
       have hftend : Tendsto (fun k ↦ f (a k)) atTop (𝓝 (f z)) :=
         (f.continuous.tendsto z).comp htend
       have hftend' : Tendsto (fun k ↦ f (a k)) atTop (𝓝 (f origin)) := by
-        simp [hfa]
+        simp only [hfa, tendsto_const_nhds_iff]
       exact tendsto_nhds_unique hftend hftend'
     · exact hoff ⟨z.toBase.toPoint, hz⟩ ⟨basePt, basePt_notMem_seqPoint⟩
   exact (hconst x).trans (hconst y).symm
@@ -519,7 +520,7 @@ private theorem joinedIn_ball_sdiff_seq {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     refine ⟨{
       toFun := fun t ↦ Niemytzki.ofPlane (γfun t)
       continuous_toFun := hcont
-      source' := by simp [γfun]
+      source' := by simp only [Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero, γfun]
       target' := by simp [γfun] }, fun t ↦ ?_⟩
     refine ⟨?_, havoid t⟩
     change dist (Niemytzki.ofPlane (γfun t)).toPlane (0, 2) < r
@@ -527,7 +528,7 @@ private theorem joinedIn_ball_sdiff_seq {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     exact hball_t t
   have hpeq : Niemytzki.ofPlane p.toPlane = p := Niemytzki.ofPlane_toPlane p
   rw [← hpeq]
-  have h0 : dist ((0 : ℝ), (2 : ℝ)) (0, 2) < r := by simpa using hr0
+  have h0 : dist ((0 : ℝ), (2 : ℝ)) (0, 2) < r := by simpa only [dist_self] using hr0
   by_cases hcase : p.toPlane.2 ≠ 2 ∨ p.toPlane.1 ≤ 0
   · refine hseg (0, 2) p.toPlane h0 hp fun t ⟨n, hn⟩ ↦ ?_
     have hpos_y : 0 < ((1 - (t : ℝ)) • ((0 : ℝ), (2 : ℝ)) + (t : ℝ) • p.toPlane).2 := by
@@ -591,7 +592,7 @@ private theorem joinedIn_ball_sdiff_seq {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
         have hsub0 : 1 - (t : ℝ) = 0 := (mul_eq_zero.mp this).resolve_right (half_pos hr0).ne'
         linarith
       have hpt : ((1 - (t : ℝ)) • mid + (t : ℝ) • p.toPlane) = p.toPlane := by
-        simp [ht1]
+        simp only [ht1, sub_self, zero_smul, one_smul, zero_add]
       rw [hpt, hpeq] at hn
       exact hp_not ⟨n, hn⟩
     exact hseg1.trans hseg2
@@ -647,7 +648,7 @@ private theorem exists_pathConnected_nhds_origin {O : Set Space} (hO : IsOpen O)
     intro p hp
     have hd : dist p.toPlane (0, 2) < r₀ := lt_trans hp hr_lt_r₀
     have hmem : φ (Niemytzki.ofPlane p.toPlane) ∈ W := hr₀sub hd
-    simpa [Niemytzki.ofPlane_toPlane] using hmem
+    simpa only [Niemytzki.ofPlane_toPlane] using hmem
   let B_T : Set BernsteinNiemytzkiCorkscrew.Space := gluing.chart 0 '' B_niem
   have hBT_open : IsOpen B_T := gluing.isOpen_chart_image hB_open_niem hB_disjH hB_disjK 0
   let C : Set Base := {y : Base | JoinedIn (W \ seqSet) ⟨basePt⟩ y}
@@ -757,7 +758,8 @@ private theorem exists_pathConnected_nhds_origin {O : Set Space} (hO : IsOpen O)
   have hC_open : IsOpen (Space.mk '' C) := by
     refine ⟨∅, W₀, isOpen_empty, hW₀_open, ?_⟩
     ext y
-    simp [hW₀_diff]
+    simp only [mem_preimage, mem_image, Space.mk.injEq, exists_eq_right, hW₀_diff, empty_subset,
+        sup_of_le_right]
   have horigin_C : origin ∈ Space.mk '' C :=
     ⟨⟨basePt⟩, JoinedIn.refl ⟨hbase_W, basePt_notMem_seqSet⟩, rfl⟩
   have hC_pc : IsPathConnected (Space.mk '' C) := by
@@ -778,7 +780,7 @@ private theorem exists_pathConnected_nhds_origin {O : Set Space} (hO : IsOpen O)
     let δ : Path origin (Space.mk y) :=
       { toFun := fun t ↦ Space.mk (γ t)
         continuous_toFun := hcont_mk
-        source' := by simp [origin]
+        source' := by simp only [Path.source, origin]
         target' := by simp }
     refine ⟨δ, fun t ↦ ⟨γ t, ?_, rfl⟩⟩
     let γt : Path (⟨basePt⟩ : Base) (γ t) :=
@@ -786,7 +788,7 @@ private theorem exists_pathConnected_nhds_origin {O : Set Space} (hO : IsOpen O)
           (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
         continuous_toFun := γ.continuous.comp
           ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
-        source' := by simp
+        source' := by simp only [Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source]
         target' := by simp }
     exact ⟨γt, fun s ↦ hγ _⟩
   refine ⟨Space.mk '' C, hC_open.mem_nhds horigin_C, hC_pc, ?_⟩
@@ -976,7 +978,7 @@ theorem isOpenEmbedding_old : IsOpenEmbedding Space.old := by
     refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
     · convert hV
       ext x
-      simp
+      simp only [mem_preimage, mem_image, Space.old.injEq, exists_eq_right]
     · rintro ⟨x, -, hx⟩
       cases hx
     · rintro ⟨x, -, hx⟩
@@ -1009,10 +1011,12 @@ private theorem exists_disjoint_open_quadrants :
     cases b <;> simp [tail, hL.sdiff hE_cl, hR.sdiff hE_cl]
   have htail_tip (b c : Bool) : tip c ∈ tail b ↔ c = b := by
     cases b <;> cases c
-    · simp [tail, hLtip, htip_notE false]
+    · simp only [Bool.false_eq_true, ↓reduceIte, Set.mem_sdiff, hLtip, htip_notE false,
+        not_false_eq_true, and_self, tail]
     · exact ⟨fun h ↦ (disjoint_left.mp hLR h.1 hRtip).elim, by simp⟩
     · exact ⟨fun h ↦ (disjoint_left.mp hLR hLtip h.1).elim, by simp⟩
-    · simp [tail, hRtip, htip_notE true]
+    · simp only [↓reduceIte, Set.mem_sdiff, hRtip, htip_notE true, not_false_eq_true, and_self,
+        tail]
   have htail_unique {b c : Bool} {t : BernsteinNiemytzkiCorkscrew.Space}
       (hb : t ∈ tail b) (hc : t ∈ tail c) : b = c := by
     cases b <;> cases c
@@ -1059,24 +1063,24 @@ private theorem exists_disjoint_open_quadrants :
   let S₂ (i : ℝ) : Set BernsteinNiemytzkiCorkscrew.Space :=
     if i = 0 then gluing.chart 0 '' quadNegNiem (1 / 2) else ∅
   have hS₁_sub_E (i : ℝ) : S₁ i ⊆ E := by
-    dsimp [S₁]
+    dsimp only [S₁]
     split
     · rintro _ ⟨p, ⟨h1, h2, h3, h4⟩, rfl⟩
       exact ⟨p, ⟨h1.le, h2.le, by linarith, by linarith⟩, rfl⟩
     · exact empty_subset _
   have hS₂_sub_E (i : ℝ) : S₂ i ⊆ E := by
-    dsimp [S₂]
+    dsimp only [S₂]
     split
     · rintro _ ⟨p, ⟨h1, h2, h3, h4⟩, rfl⟩
       exact ⟨p, ⟨h1.le, h2.le, by linarith, by linarith⟩, rfl⟩
     · exact empty_subset _
   have hS₁_open (i : ℝ) : IsOpen (S₁ i) := by
-    dsimp [S₁]
+    dsimp only [S₁]
     split
     · exact gluing.isOpen_chart_image hpos_open_niem hpos_disjH hpos_disjK 0
     · exact isOpen_empty
   have hS₂_open (i : ℝ) : IsOpen (S₂ i) := by
-    dsimp [S₂]
+    dsimp only [S₂]
     split
     · exact gluing.isOpen_chart_image hneg_open_niem hneg_disjH hneg_disjK 0
     · exact isOpen_empty
@@ -1097,7 +1101,7 @@ private theorem exists_disjoint_open_quadrants :
       | seed _ hs₂ =>
         have hi : z.toPoint.index = 0 := by
           by_contra hne
-          simp [S₁, hne] at hs₁
+          simp only [one_div, hne, ↓reduceIte, mem_empty_iff_false, S₁] at hs₁
         simp only [S₁, S₂, hi, ↓reduceIte] at hs₁ hs₂
         obtain ⟨p₁, hp₁, hpeq₁⟩ := hs₁
         obtain ⟨p₂, hp₂, hpeq₂⟩ := hs₂
@@ -1153,7 +1157,8 @@ theorem t2Space : T2Space Space := by
         exact hU₀.preimage continuous_subtypeVal
       · intro hpos
         cases b
-        · simp [U] at hpos
+        · simp only [Bool.false_eq_true, ↓reduceIte, mem_insert_iff, reduceCtorEq, mem_image,
+            mem_preimage, and_false, exists_false, or_self, U] at hpos
         · refine ⟨ε, hε_pos, hε_le, ?_⟩
           rintro w ⟨p, ⟨h1, h2, h3, h4⟩, hpw⟩
           have hd : dist p.toPlane (0, 2) < ε₀ := by
@@ -1161,7 +1166,7 @@ theorem t2Space : T2Space Space := by
               abs_of_pos (by linarith)]
             exact ⟨h2.trans hε_lt, by linarith⟩
           have hpU₀ : chartBase p ∈ U₀ := by
-            simpa [Niemytzki.ofPlane_toPlane] using hball hd
+            simpa only [mem_preimage, Niemytzki.ofPlane_toPlane] using hball hd
           have hmem : w.val ∈ U₀ := hpw ▸ hpU₀
           exact Or.inr ⟨w, hmem, rfl⟩
       · intro hneg
@@ -1173,10 +1178,11 @@ theorem t2Space : T2Space Space := by
               abs_of_neg (by linarith)]
             exact ⟨h2.trans hε_lt, by linarith⟩
           have hpU₀ : chartBase p ∈ U₀ := by
-            simpa [Niemytzki.ofPlane_toPlane] using hball hd
+            simpa only [mem_preimage, Niemytzki.ofPlane_toPlane] using hball hd
           have hmem : w.val ∈ U₀ := hpw ▸ hpU₀
           exact Or.inr ⟨w, hmem, rfl⟩
-        · simp [U] at hneg
+        · simp only [↓reduceIte, mem_insert_iff, reduceCtorEq, mem_image, mem_preimage, and_false,
+            exists_false, or_self, U] at hneg
     have hV_open : IsOpen V :=
       isOpenEmbedding_old.isOpenMap _ (hV₀.preimage continuous_subtypeVal)
     refine ⟨U, V, hU_open, hV_open, mem_insert _ _, ⟨z, hzV₀, rfl⟩, ?_⟩
@@ -1212,20 +1218,24 @@ theorem t2Space : T2Space Space := by
       let U₂ : Set Space := insert Space.negOrigin (Space.old '' (Subtype.val ⁻¹' V₂))
       have hU₁ : IsOpen U₁ := by
         refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
-        · have heq : Space.old ⁻¹' U₁ = Subtype.val ⁻¹' V₁ := by ext w; simp [U₁]
+        · have heq : Space.old ⁻¹' U₁ = Subtype.val ⁻¹' V₁ := by ext w; simp only [mem_preimage,
+            mem_insert_iff, reduceCtorEq, mem_image, Space.old.injEq, exists_eq_right, false_or, U₁]
           rw [heq]
           exact hV₁.preimage continuous_subtypeVal
         · intro _
           exact ⟨1 / 2, by norm_num, le_rfl, fun w hw ↦ Or.inr ⟨w, hQ₁ hw, rfl⟩⟩
         · intro h
-          simp [U₁] at h
+          simp only [mem_insert_iff, reduceCtorEq, mem_image, mem_preimage, and_false,
+              exists_false, or_self, U₁] at h
       have hU₂ : IsOpen U₂ := by
         refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
-        · have heq : Space.old ⁻¹' U₂ = Subtype.val ⁻¹' V₂ := by ext w; simp [U₂]
+        · have heq : Space.old ⁻¹' U₂ = Subtype.val ⁻¹' V₂ := by ext w; simp only [mem_preimage,
+            mem_insert_iff, reduceCtorEq, mem_image, Space.old.injEq, exists_eq_right, false_or, U₂]
           rw [heq]
           exact hV₂.preimage continuous_subtypeVal
         · intro h
-          simp [U₂] at h
+          simp only [mem_insert_iff, reduceCtorEq, mem_image, mem_preimage, and_false,
+              exists_false, or_self, U₂] at h
         · intro _
           exact ⟨1 / 2, by norm_num, le_rfl, fun w hw ↦ Or.inr ⟨w, hQ₂ hw, rfl⟩⟩
       refine ⟨U₁, U₂, hU₁, hU₂, mem_insert _ _, mem_insert _ _, ?_⟩
@@ -1247,20 +1257,24 @@ theorem t2Space : T2Space Space := by
       let U₂ : Set Space := insert Space.negOrigin (Space.old '' (Subtype.val ⁻¹' V₂))
       have hU₁ : IsOpen U₁ := by
         refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
-        · have heq : Space.old ⁻¹' U₁ = Subtype.val ⁻¹' V₁ := by ext w; simp [U₁]
+        · have heq : Space.old ⁻¹' U₁ = Subtype.val ⁻¹' V₁ := by ext w; simp only [mem_preimage,
+            mem_insert_iff, reduceCtorEq, mem_image, Space.old.injEq, exists_eq_right, false_or, U₁]
           rw [heq]
           exact hV₁.preimage continuous_subtypeVal
         · intro _
           exact ⟨1 / 2, by norm_num, le_rfl, fun w hw ↦ Or.inr ⟨w, hQ₁ hw, rfl⟩⟩
         · intro h
-          simp [U₁] at h
+          simp only [mem_insert_iff, reduceCtorEq, mem_image, mem_preimage, and_false,
+              exists_false, or_self, U₁] at h
       have hU₂ : IsOpen U₂ := by
         refine isOpen_iff.mpr ⟨?_, ?_, ?_⟩
-        · have heq : Space.old ⁻¹' U₂ = Subtype.val ⁻¹' V₂ := by ext w; simp [U₂]
+        · have heq : Space.old ⁻¹' U₂ = Subtype.val ⁻¹' V₂ := by ext w; simp only [mem_preimage,
+            mem_insert_iff, reduceCtorEq, mem_image, Space.old.injEq, exists_eq_right, false_or, U₂]
           rw [heq]
           exact hV₂.preimage continuous_subtypeVal
         · intro h
-          simp [U₂] at h
+          simp only [mem_insert_iff, reduceCtorEq, mem_image, mem_preimage, and_false,
+              exists_false, or_self, U₂] at h
         · intro _
           exact ⟨1 / 2, by norm_num, le_rfl, fun w hw ↦ Or.inr ⟨w, hQ₂ hw, rfl⟩⟩
       refine ⟨U₂, U₁, hU₂, hU₁, mem_insert _ _, mem_insert _ _, ?_⟩
@@ -1327,7 +1341,7 @@ theorem not_urysohnSpace : ¬T25Space Space := by
         tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds
       have h2 : Tendsto (fun k : ℕ ↦ (2 : ℝ) + m / ((k : ℝ) + 2)) atTop (𝓝 (2 + 0)) :=
         tendsto_const_nhds.add (tendsto_const_nhds.div_atTop h1)
-      simpa using h2
+      simpa only [add_zero] using h2
     have htend_H : Tendsto (fun k : ℕ ↦ (seq k).val) atTop
         (𝓝 (chartBase (Niemytzki.ofPlane (x₀, 2)))) :=
       (continuous_chartBase.continuousAt.comp
@@ -1364,7 +1378,7 @@ theorem not_urysohnSpace : ¬T25Space Space := by
         tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds
       have h2 : Tendsto (fun k : ℕ ↦ (2 : ℝ) - m / ((k : ℝ) + 2)) atTop (𝓝 (2 - 0)) :=
         tendsto_const_nhds.sub (tendsto_const_nhds.div_atTop h1)
-      simpa using h2
+      simpa only [sub_zero] using h2
     have htend_H : Tendsto (fun k : ℕ ↦ (seq k).val) atTop
         (𝓝 (chartBase (Niemytzki.ofPlane (x₀, 2)))) :=
       (continuous_chartBase.continuousAt.comp
@@ -1539,7 +1553,7 @@ private theorem joinedIn_posOrigin_quadPos {O : Set Space}
       source' := by
         dsimp only [γfun]
         split_ifs with h
-        · simp at h
+        · simp only [Icc.coe_zero, lt_self_iff_false] at h
         · rfl
       target' := by
         dsimp only [γfun]
@@ -1659,7 +1673,7 @@ private theorem joinedIn_negOrigin_quadNeg {O : Set Space}
       source' := by
         dsimp only [γfun]
         split_ifs with h
-        · simp at h
+        · simp only [Icc.coe_zero, lt_self_iff_false] at h
         · rfl
       target' := by
         dsimp only [γfun]
@@ -1739,7 +1753,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
             (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
           continuous_toFun := γ.continuous.comp
             ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
-          source' := by simp
+          source' := by simp only [Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source]
           target' := by simp }
       exact ⟨δ, fun s ↦ hγ _⟩
     exact ⟨C, hC_open.mem_nhds hposC, hC_pc, fun w hw ↦ hOU hw.target_mem.1⟩
@@ -1776,7 +1790,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
             (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
           continuous_toFun := γ.continuous.comp
             ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
-          source' := by simp
+          source' := by simp only [Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source]
           target' := by simp }
       exact ⟨δ, fun s ↦ hγ _⟩
     exact ⟨C, hC_open.mem_nhds hnegC, hC_pc, fun w hw ↦ hOU hw.target_mem.1⟩

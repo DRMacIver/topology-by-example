@@ -129,7 +129,7 @@ private theorem project_weak (e : Ground ≃ ℕ) (v : Ultrafilter ℕ) :
     apply hu
     change ∀ᶠ r in (v : Filter ℕ), {z : Node | r ∈ s}ᶜ.Finite
     filter_upwards [hs] with r hr
-    simp [hr]
+    simp only [hr, ofPred_true, compl_univ, finite_empty]
 
 /-- No family of at most continuum many ultrafilters exhausts the weak P-points. -/
 private theorem fresh_weak {ι : Type} (hι : #ι ≤ 𝔠) (bad : ι → Ultrafilter ℕ) :
@@ -316,7 +316,7 @@ private theorem avoid_projection (d : ℕ → B) (hd : DenseRange d)
   have hfree (x) (hx : x ∈ (closure W)ᶜ) : IsFreeUltrafilter ((r x).map h) := by
     apply (free_or_pure _).resolve_right
     rintro ⟨n, hn⟩
-    have hn' : {n} ∈ (r x).map h := by rw [hn]; simp
+    have hn' : {n} ∈ (r x).map h := by rw [hn]; simp only [Ultrafilter.mem_pure, mem_singleton_iff]
     exact hx (closure_mono (subset_iUnion V n) (hr (h ⁻¹' {n}) hn'))
   obtain ⟨y, hy⟩ := Ultrafilter.nonempty_of_mem hout
   obtain ⟨m, hm⟩ := hd.exists_mem_open isClosed_closure.isOpen_compl
@@ -377,10 +377,10 @@ private theorem enumerate_words : ∃ w : ℕ → FreeGroup ℕ,
   obtain ⟨i, rfl⟩ := he g
   have hi : Injective (Nat.pair i) := by
     intro m n h
-    simpa using congrArg (fun t ↦ (Nat.unpair t).2) h
+    simpa only [Nat.unpair_pair] using congrArg (fun t ↦ (Nat.unpair t).2) h
   refine (infinite_range_of_injective hi).mono ?_
   rintro _ ⟨n, rfl⟩
-  simp
+  simp only [mem_ofPred_eq, Nat.unpair_pair]
 
 /-- One compact group suffices to test all pairs. Take one separating coordinate
 for each failing pair and close the image of the free group in their product. -/
@@ -554,7 +554,7 @@ theorem convex_swap {V : Type} [AddCommGroup V] [Module ℝ V] {C : Set V}
     (h : RecentProgress2.IsRealConvex C) : Opit1GeneralContinuaAlgCp.IsRealConvex C := by
   intro x hx y hy t h0 h1
   have := h x hx y hy (1 - t) (by linarith) (by linarith)
-  simpa [sub_sub_cancel] using this
+  simpa only [sub_sub_cancel] using this
 
 /-- Verified resolution of TBE-OP-0421. -/
 public theorem disproved : ¬ Opit1GeneralContinuaAlgCp.MichaelSelectionConvexGDelta := by
@@ -691,7 +691,8 @@ theorem separable_metrizable (X : Type) [MetricSpace X] [SeparableSpace X] :
   let φ (A : VietorisHyperspace X) (i : ↥D) := infDist i.val A.val
   have hφ : Injective φ := by
     intro A B h
-    have hden : DenseRange (Subtype.val : ↥D → X) := by simpa [DenseRange] using hd
+    have hden : DenseRange (Subtype.val : ↥D → X) := by simpa only [DenseRange,
+        Subtype.range_coe_subtype, ofPred_mem_eq] using hd
     have eq := hden.equalizer (continuous_infDist_pt A.val) (continuous_infDist_pt B.val) h
     apply Subtype.ext
     ext x
@@ -713,7 +714,7 @@ theorem separable_metrizable (X : Type) [MetricSpace X] [SeparableSpace X] :
         filter_upwards [ball_mem_nhds x hε] with y hy
         intro A
         apply lt_of_le_of_lt ((lipschitz_infDist_pt A.val).dist_le_mul x y)
-        simpa [dist_comm] using (mem_ball.mp hy)
+        simpa only [NNReal.coe_one, one_mul, dist_comm] using (mem_ball.mp hy)
       have hv : Continuous (ev x) := hu.continuous
         ((mem_closure_iff_frequently.mp (hd x)).mono fun y hy ↦
           (continuous_apply (⟨y, hy⟩ : ↥D)).comp (continuous_induced_dom (f := φ)))
@@ -1335,12 +1336,12 @@ private instance : Group Aff where
   one_mul x := by
     apply Prod.ext
     · change 0 + 1 * x.1 = x.1
-      simp
+      simp only [one_mul, zero_add]
     · exact Subtype.ext (one_mul _)
   mul_one x := by
     apply Prod.ext
     · change x.1 + x.2.val * 0 = x.1
-      simp
+      simp only [ne_eq, mul_zero, add_zero]
     · exact Subtype.ext (mul_one _)
   inv_mul_cancel x := by
     apply Prod.ext

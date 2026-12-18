@@ -62,7 +62,7 @@ def basePt : TameDispersion.Space :=
   TameDispersion.Space.embed (Classical.arbitrary ErdosSplit.Erdos)
 
 theorem basePt_ne_infty : basePt ≠ TameDispersion.Space.infty := by
-  simp [basePt]
+  simp only [basePt, ne_eq, reduceCtorEq, not_false_eq_true]
 
 /-- The model edge: two copies of `TameDispersion.Space` wedged at `basePt`. -/
 abbrev EdgeM : Type :=
@@ -358,10 +358,11 @@ def branch (i : DenseGraphEdge S) (z : EdgeM) : EdgeStep S := by
 @[simp] theorem branch_ep (i : DenseGraphEdge S) : branch i ep = v i.a.val := by simp [branch]
 
 @[simp] theorem branch_eq (i : DenseGraphEdge S) : branch i eq = v i.b.val := by
-  simp [branch, ep_ne_eq.symm]
+  simp only [branch, ep_ne_eq.symm, ↓reduceDIte]
 
 @[simp] theorem branch_edge (i : DenseGraphEdge S) (z : EdgeB) :
-    branch i z.val = edge i z := by simp [branch, z.property.1, z.property.2]
+    branch i z.val = edge i z := by simp only [branch, ne_eq, z.property.1, ↓reduceDIte,
+        z.property.2, Subtype.coe_eta]
 
 /-- A tube over `U ⊆ X` with uniform neighbourhoods `P, Q ⊆ EdgeM` of `ep, eq`. -/
 def tube (S : Set X) (U : Set X) (P Q : Set EdgeM) : Set (EdgeStep S) := Set.ofPred fun
@@ -439,9 +440,10 @@ theorem isOpenMap_edge (i : DenseGraphEdge S) : IsOpenMap (edge i) := by
       rw [preimage_image_eq _ (show Function.Injective (edge i) from
         fun _ _ h ↦ (edge.inj h).2)]
       exact hU
-    · have : edge j ⁻¹' (edge i '' U) = ∅ := by ext t; simp [h]
+    · have : edge j ⁻¹' (edge i '' U) = ∅ := by ext t; simp only [mem_preimage, mem_image,
+        edge.injEq, h, false_and, and_false, exists_false, mem_empty_iff_false]
       rw [this]; exact isOpen_empty
-  · simp at hx
+  · simp only [mem_image, reduceCtorEq, and_false, exists_false] at hx
 
 theorem isClosedEmbedding_v : IsClosedEmbedding (v (S := S)) := by
   have hi : IsEmbedding (v (S := S)) := by
@@ -452,7 +454,8 @@ theorem isClosedEmbedding_v : IsClosedEmbedding (v (S := S)) := by
     exact mem_comap.mpr ⟨tube S U univ univ, tube_mem (hUo.mem_nhds hx) univ_mem univ_mem, hU⟩
   refine ⟨hi, isOpen_compl_iff.mp ?_⟩
   refine ⟨fun i ↦ ?_, fun x hx ↦ (hx (mem_range_self x)).elim⟩
-  have : edge i ⁻¹' (range v)ᶜ = univ := by ext; simp
+  have : edge i ⁻¹' (range v)ᶜ = univ := by ext; simp only [preimage_compl, mem_compl_iff,
+      mem_preimage, mem_range, reduceCtorEq, exists_false, not_false_eq_true, mem_univ]
   rw [this]; exact isOpen_univ
 
 theorem isOpenEmbedding_edge (i : DenseGraphEdge S) : IsOpenEmbedding (edge i) :=
@@ -533,7 +536,9 @@ private theorem edge_closed [T1Space X] (i : DenseGraphEdge S) {K : Set EdgeM} (
     · subst j
       rw [preimage_image_eq _ (isOpenEmbedding_edge i).injective]
       exact (hK.preimage continuous_subtypeVal).isOpen_compl
-    · have : edge j ⁻¹' (edge i '' (Subtype.val ⁻¹' K)) = ∅ := by ext; simp [hij]
+    · have : edge j ⁻¹' (edge i '' (Subtype.val ⁻¹' K)) = ∅ := by ext; simp only [ne_eq,
+        mem_preimage, mem_image, edge.injEq, hij, false_and, and_false, exists_false,
+        mem_empty_iff_false]
       rw [this]; exact isClosed_empty.isOpen_compl
   obtain ⟨U, hU, hu⟩ : ∃ U ∈ 𝓝 x, ¬(i.a.val ∈ U ∧ i.b.val ∈ U) := by
     by_cases he : x = i.a.val
@@ -553,17 +558,25 @@ private theorem edge_entire_closed [T1Space X] (i : DenseGraphEdge S) :
   apply isOpen_compl_iff.mp
   refine ⟨fun j ↦ ?_, fun x hx ↦ ?_⟩
   · by_cases h : i = j
-    · subst j; simp [Set.preimage]
-    · simp [Set.preimage, h]
-  · have h : x ∈ ({i.a.val, i.b.val} : Set X)ᶜ := by simpa using hx
+    · subst j; simp only [preimage, union_insert, union_singleton, mem_compl_iff, mem_insert_iff,
+        reduceCtorEq, mem_range, edge.injEq, true_and, exists_eq, or_true, not_true_eq_false,
+        ofPred_false, isOpen_empty]
+    · simp only [preimage, union_insert, union_singleton, mem_compl_iff, mem_insert_iff,
+        reduceCtorEq, mem_range, edge.injEq, h, false_and, exists_false, or_self,
+        not_false_eq_true, ofPred_true, isOpen_univ]
+  · have h : x ∈ ({i.a.val, i.b.val} : Set X)ᶜ := by simpa only [mem_compl_iff, mem_insert_iff,
+      mem_singleton_iff, not_or, union_insert, union_singleton, v.injEq, mem_range, reduceCtorEq,
+      exists_false, or_false] using hx
     refine ⟨_, (Set.finite_singleton _ |>.insert _).isClosed.isOpen_compl.mem_nhds h,
       _, univ_mem, _, univ_mem, ?_⟩
     rintro (y | ⟨j, t⟩)
-    · simp [tube]
+    · simp only [tube, mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or, ne_eq, mem_univ,
+        and_true, mem_ofPred_eq, union_insert, union_singleton, v.injEq, mem_range, reduceCtorEq,
+        exists_false, or_false, imp_self]
     rintro ht (⟨z, e⟩ | he)
     · obtain rfl := (edge.inj e).1
       rcases ht with ⟨h, _⟩ | ⟨h, _⟩ | ⟨h, _⟩ <;> simp at h
-    · simp at he
+    · simp only [mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self] at he
 
 instance [Nonempty X] : Nonempty (EdgeStep S) := ⟨v (Classical.arbitrary X)⟩
 
@@ -660,7 +673,8 @@ private theorem isLindelof_edgeB : IsLindelof (univ : Set EdgeB) := by
     exact (hcompl.image WedgeAt.continuous_inl).union (hcompl.image WedgeAt.continuous_inr)
   refine (⟨rfl⟩ : IsInducing (Subtype.val : EdgeB → EdgeM)).isLindelof_iff.mpr ?_
   convert h1 using 1
-  ext z; simp
+  ext z; simp only [ne_eq, image_univ, Subtype.range_coe_subtype, mem_ofPred_eq, mem_compl_iff,
+      mem_insert_iff, mem_singleton_iff, not_or]
 
 instance [Countable S] [LindelofSpace X] : LindelofSpace (EdgeStep S) := by
   constructor
@@ -921,11 +935,13 @@ theorem isOpen_liftRight {V : Set X} (hV : IsOpen V) : IsOpen (liftRight S V) :=
 
 omit [TopologicalSpace X] in
 theorem preimage_v_liftLeft (U V : Set X) : v ⁻¹' liftLeft S U V = U := by
-  ext x; simp [liftLeft, tube]
+  ext x; simp only [liftLeft, tube, ne_eq, mem_union, not_or, preimage_union, preimage_ofPred_eq,
+      ofPred_mem_eq, preimage_iUnion, mem_iUnion, mem_preimage, mem_image, reduceCtorEq, and_false,
+      exists_false, or_false]
 
 omit [TopologicalSpace X] in
 theorem preimage_v_liftRight (V : Set X) : v ⁻¹' liftRight S V = V := by
-  ext x; simp [liftRight, tube]
+  ext x; simp only [liftRight, tube, ne_eq, preimage_ofPred_eq, ofPred_mem_eq]
 
 omit [TopologicalSpace X] in
 theorem disjoint_lift {U V : Set X} (hd : Disjoint U V) :
@@ -1175,7 +1191,7 @@ theorem embLe_refl (n : ℕ) (x : Stage n) : embLe (le_refl n) x = x := by
 theorem embLe_succ {m n : ℕ} (h : m ≤ n) (x : Stage m) :
     embLe (Nat.le_succ_of_le h) x = stepMap n (embLe h x) := by
   have hne : m ≠ n + 1 := by omega
-  simp [embLe, hne]
+  simp only [Nat.succ_eq_add_one, embLe, hne, ↓reduceDIte]
 
 theorem isClosedEmbedding_embLe {m n : ℕ} (h : m ≤ n) : IsClosedEmbedding (embLe h) := by
   induction n with
@@ -1356,14 +1372,14 @@ instance : NormalSpace Space := ⟨fun A B hA hB hAB ↦ by
       · obtain ⟨x, rfl⟩ := hv
         rw [hraw_v x]
         exact g.property.1 x hz
-      · simp [raw, hv, hz]
+      · simp only [hv, ↓reduceDIte, hz, ↓reduceIte, raw]
     have hraw_B : ∀ z ∈ Bn, raw z = 1 := fun z hz ↦ by
       by_cases hv : z ∈ Vn
       · obtain ⟨x, rfl⟩ := hv
         rw [hraw_v x]
         exact g.property.2 x hz
       · have hnotA : z ∉ An := fun ha ↦ Set.disjoint_left.mp hAB ha hz
-        simp [raw, hv, hnotA]
+        simp only [hv, ↓reduceDIte, hnotA, ↓reduceIte, raw]
     have hcont_K : Continuous (fun z : K ↦ raw z.val) := by
       have h1 : ContinuousOn raw Vn := by
         let e := (isClosedEmbedding_stepMap n).isEmbedding.toHomeomorph
@@ -1459,10 +1475,10 @@ private theorem isOpen_iUnion_tower {n : ℕ} (S : (k : ℕ) → Set (Stage (n +
     | zero =>
       have hk0 : k = 0 := by omega
       subst hk0
-      ext x; simp [embLe_refl]
+      ext x; simp only [Nat.add_zero, mem_preimage, embLe_refl]
     | succ j ih =>
       by_cases hkj : k = j + 1
-      · subst hkj; ext x; simp [embLe_refl]
+      · subst hkj; ext x; simp only [mem_preimage, embLe_refl]
       · have hle : n + k ≤ n + j := by omega
         ext x
         rw [mem_preimage, embLe_succ hle x]
@@ -1550,7 +1566,8 @@ instance : LocallyConnectedSpace Space := by
     have hV'sub : V' ⊆ incl (n₀ + 1 + k + 1) ⁻¹' W' := iUnion₂_subset fun y hy ↦ hTW y hy
     have hV'conn : IsPreconnected V' := by
       rcases L.val.eq_empty_or_nonempty with hLemp | ⟨y₀, hy₀⟩
-      · have hVemp : V' = ∅ := by simp [V', hLemp]
+      · have hVemp : V' = ∅ := by simp only [hLemp, mem_empty_iff_false, iUnion_of_empty,
+          iUnion_empty, V']
         rw [hVemp]; exact isPreconnected_empty
       · let C := connectedComponentIn V' (stepMap (n₀ + 1 + k) y₀)
         have hsub_img : stepMap (n₀ + 1 + k) '' L.val ⊆ C :=
@@ -1783,7 +1800,7 @@ theorem card_le : CardinalityAtMostTwoToContinuum Space := by
     calc Cardinal.sum (fun n : ℕ ↦ #(Stage n))
         ≤ Cardinal.sum (fun _ : ℕ ↦ (2 : Cardinal.{0}) ^ 𝔠) :=
           Cardinal.sum_le_sum _ _ fun n ↦ (stageData n).card_le
-      _ = ℵ₀ * 2 ^ 𝔠 := by simp
+      _ = ℵ₀ * 2 ^ 𝔠 := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq]
       _ = 2 ^ 𝔠 := Cardinal.mul_eq_right hinf hinf Cardinal.aleph0_ne_zero
   exact h1.trans hsum
 

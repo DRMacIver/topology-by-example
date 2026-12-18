@@ -61,7 +61,8 @@ instance instCountable : Countable ColumnLimitGrid :=
 instance : TopologicalSpace ColumnLimitGrid where
   IsOpen U := (corner ∈ U → ∀ᶠ p in cofinite, grid p ∈ U) ∧
     ∀ n, col n ∈ U → ∀ᶠ k in cofinite, grid (n, k) ∈ U
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [mem_univ, eventually_cofinite, not_true_eq_false, ofPred_false,
+      finite_empty, imp_self, implies_true, and_self]
   isOpen_inter _ _ h g := ⟨fun h₀ ↦ (h.1 h₀.1).and (g.1 h₀.2),
     fun n hn ↦ (h.2 n hn.1).and (g.2 n hn.2)⟩
   isOpen_sUnion S h := by
@@ -77,7 +78,8 @@ instance instT1Space : T1Space ColumnLimitGrid where
     refine ⟨fun _ ↦ ?_, fun n _ ↦ ?_⟩
     · exact (show Function.Injective grid from fun _ _ ↦ grid.inj).tendsto_cofinite.eventually
         (eventually_cofinite_ne x)
-    · exact (show Function.Injective (fun k ↦ grid (n, k)) by simp [Function.Injective]
+    · exact (show Function.Injective (fun k ↦ grid (n, k)) by simp only [Function.Injective,
+        grid.injEq, Prod.mk.injEq, true_and, imp_self, implies_true]
         ).tendsto_cofinite.eventually (eventually_cofinite_ne x)
 
 private theorem isolated (p : ℕ × ℕ) : IsOpen ({grid p} : Set ColumnLimitGrid) :=
@@ -89,7 +91,7 @@ private theorem compactCone {ι : Type} (f : ι → ColumnLimitGrid) (x : Column
   have hf : Tendsto f cofinite (𝓝 x) := tendsto_nhds.mpr h
   have hc := (hf.comp (Subtype.val_injective (p := (· ∈ S))).tendsto_cofinite
     ).isCompact_insert_range_of_cofinite
-  simpa [Set.range_comp] using hc
+  simpa only [range_comp, Subtype.range_coe_subtype, ofPred_mem_eq] using hc
 
 instance instPrespectralSpace : PrespectralSpace ColumnLimitGrid where
   isTopologicalBasis := by
@@ -105,7 +107,8 @@ instance instPrespectralSpace : PrespectralSpace ColumnLimitGrid where
       refine ⟨_, ⟨?_, compactCone f (col n) (fun _ h ↦ h.2 n) (f ⁻¹' U)⟩,
         mem_insert _ _, insert_subset hx (image_preimage_subset _ _)⟩
       refine ⟨by simp [f], fun m hm ↦ ?_⟩
-      have he : m = n := by simpa [f] using hm
+      have he : m = n := by simpa only [mem_insert_iff, col.injEq, mem_image, mem_preimage,
+          reduceCtorEq, and_false, exists_const, or_false] using hm
       subst m
       exact (hU.2 n hx).mono fun k hk ↦ Or.inr ⟨k, hk, rfl⟩
 
@@ -137,7 +140,8 @@ instance : FirstCountableTopology ColumnLimitGrid where
       apply coneCountable (fun i ↦ grid (n, i)) (col n) (fun _ h ↦ h.2 n)
       intro S hS
       refine ⟨by simp, fun m hm ↦ ?_⟩
-      have he : m = n := by simpa using hm
+      have he : m = n := by simpa only [mem_insert_iff, col.injEq, mem_image, reduceCtorEq,
+          and_false, exists_const, or_false] using hm
       subst m
       exact (eventually_mem_set.mpr hS).mono fun i hi ↦ Or.inr ⟨i, hi, rfl⟩
 
@@ -145,7 +149,8 @@ instance : FirstCountableTopology ColumnLimitGrid where
 theorem not_uniqueSequentialLimitsSpace : ¬ UniqueSequentialLimitsSpace ColumnLimitGrid := by
   intro h
   have ht : Tendsto grid cofinite (𝓝 corner) := tendsto_nhds.mpr fun _ h ↦ h.1
-  have hi : Function.Injective (fun i : ℕ ↦ (0, i) : ℕ → ℕ × ℕ) := by simp [Function.Injective]
+  have hi : Function.Injective (fun i : ℕ ↦ (0, i) : ℕ → ℕ × ℕ) := by simp only [
+      Function.Injective, Prod.mk.injEq, true_and, imp_self, implies_true]
   have hc : Tendsto (fun i ↦ grid (0, i)) cofinite (𝓝 (col 0)) :=
     tendsto_nhds.mpr fun _ h ↦ h.2 0
   have hg := ht.comp hi.tendsto_cofinite
@@ -211,7 +216,7 @@ theorem not_coreCompactSpace_onePoint : ¬ CoreCompactSpace (OnePoint ColumnLimi
   have hP : ∀ n, IsOpen (P n) := by
     intro n
     apply hW.union
-    simpa using OnePoint.isOpen_image_coe.mpr (isolated (n, k n))
+    simpa only [image_singleton] using OnePoint.isOpen_image_coe.mpr (isolated (n, k n))
   have hcov : U ⊆ ⋃₀ (P '' univ) := by
     intro x hxu
     by_cases hxw : x ∈ W
@@ -340,12 +345,17 @@ instance : T1Space Point where
     | cell i j =>
       refine ⟨i+j+1, ?_⟩
       rintro z hz (rfl : z = _)
-      simp [hood] at hz
+      simp only [hood, Order.add_one_le_iff, exists_and_left, mem_ofPred_eq, cell.injEq,
+          ↓existsAndEq, and_true, exists_eq_right', add_lt_iff_neg_left, not_lt_zero, reduceCtorEq,
+          and_false, exists_const, exists_eq_right_right', add_lt_iff_neg_right, false_and,
+          or_self, or_false] at hz
       grind
     | tip i =>
       refine ⟨i+1, ?_⟩
       rintro z hz (rfl : z = _)
-      simp [hood] at hz
+      simp only [hood, Order.add_one_le_iff, exists_and_left, mem_ofPred_eq, reduceCtorEq,
+          exists_const, and_false, tip.injEq, exists_eq_right', lt_self_iff_false, or_self,
+          or_false] at hz
       grind
 
 instance : PreirreducibleSpace Point where
@@ -680,7 +690,7 @@ private theorem finite_lower_level (k : Index) (q : ℚ) :
     rintro _ ⟨⟨m, rfl⟩, he⟩
     refine ⟨m, show m < N from lt_of_not_ge fun hm ↦ ?_, rfl⟩
     have hh : (q : ℝ) < height (lower k m) := hN m hm
-    simp [height, he] at hh
+    simp only [height, he, lt_self_iff_false] at hh
   · refine finite_empty.subset ?_
     rintro _ ⟨⟨m, rfl⟩, he⟩
     exact (h (by simpa [height, he] using lower_lt k m)).elim
@@ -742,14 +752,15 @@ theorem basis : IsTopologicalBasis {U | ∃ a s F, U = basic a s F} := by
   · rintro _ ⟨a, s, F, rfl⟩ _ ⟨b, t, G, rfl⟩ x ⟨hx, hy⟩
     refine ⟨_, ⟨min a b, s ∪ t, F ∪ G, rfl⟩, ?_, ?_⟩
     · refine ⟨lt_min hx.1 hy.1, ?_, fun k hk ↦ ?_⟩
-      · simp [hx.2.1, hy.2.1]
+      · simp only [Finset.mem_union, hx.2.1, hy.2.1, or_self, not_false_eq_true]
       · exact (Finset.mem_union.mp hk).elim (hx.2.2 k) (hy.2.2 k)
     · rintro y ⟨h, hF, hs⟩
       simp only [Finset.mem_union, not_or] at hF
       exact ⟨⟨(lt_min_iff.mp h).1, hF.1, fun k hk ↦ hs k (Finset.mem_union_left _ hk)⟩,
         ⟨(lt_min_iff.mp h).2, hF.2, fun k hk ↦ hs k (Finset.mem_union_right _ hk)⟩⟩
   · refine eq_univ_of_forall fun x ↦ mem_sUnion.mpr ⟨_, ⟨height x + 1, ∅, ∅, rfl⟩, ?_⟩
-    simp [basic]
+    simp only [basic, Finset.notMem_empty, not_false_eq_true, IsEmpty.forall_iff, implies_true,
+        and_self, and_true, mem_ofPred_eq, lt_add_iff_pos_right, zero_lt_one]
 
 /-- Every punctured lower ray is open. -/
 theorem isOpen_basic (a : ℝ) (s : Finset Index) (F : Finset Point) :
@@ -760,8 +771,11 @@ instance instT1Space : T1Space Point where
     classical
     refine isOpen_compl_iff.mp (isOpen_iff_forall_mem_open.mpr fun y hy ↦
       ⟨_, ?_, isOpen_basic (height y + 1) ∅ {x}, ?_⟩)
-    · exact fun z hz ↦ by simpa using hz.2.1
-    · simp_all [basic]
+    · exact fun z hz ↦ by simpa only [mem_compl_iff, mem_singleton_iff,
+        Finset.mem_singleton] using hz.2.1
+    · simp_all only [mem_compl_iff, mem_singleton_iff, basic, Finset.mem_singleton,
+        Finset.notMem_empty, IsEmpty.forall_iff, implies_true, and_true, mem_ofPred_eq,
+        lt_add_iff_pos_right, zero_lt_one, not_false_eq_true, and_self]
 
 private theorem finite_exceptions (k : Index) (s : Finset Index) (F : Finset Point)
     (hk : k ∉ s) :
@@ -852,7 +866,8 @@ instance instCoreCompactSpace : CoreCompactSpace Point where
     obtain ⟨D, hd, hd', hcov⟩ := hrest.isCompact.elim_finite_subcover_image ho hcov'
     refine ⟨B ∪ D, union_subset hB hd, hfin.union hd', ?_⟩
     rw [sUnion_union]
-    have hr : basic b s F \ ⋃₀ B ⊆ ⋃₀ D := by simpa [sUnion_eq_biUnion] using hcov
+    have hr : basic b s F \ ⋃₀ B ⊆ ⋃₀ D := by simpa only [sUnion_eq_biUnion,
+        sdiff_le_iff] using hcov
     exact fun z hz ↦ or_iff_not_imp_left.mpr fun h ↦ hr ⟨hz, h⟩
 
 end TopologyByExample.CountableCoreExample
@@ -1001,9 +1016,9 @@ instance : LocallyCompactSpace X where
 instance : CoherentSpace X where
   isCompact_inter K L hk sk hl sl := by
     rcases K.eq_empty_or_nonempty with h | h
-    · simp [h]
+    · simp only [h, empty_subset, inf_of_le_left, finite_empty, Finite.isCompact]
     rcases L.eq_empty_or_nonempty with k | k
-    · simp [k]
+    · simp only [k, empty_subset, inf_of_le_right, finite_empty, Finite.isCompact]
     obtain ⟨x, hx, hm⟩ := max_of_compact hk h
     obtain ⟨y, hy, hn⟩ := max_of_compact hl k
     obtain ⟨z, hz, he⟩ := later (max x.tag y.tag) (min x.height y.height)

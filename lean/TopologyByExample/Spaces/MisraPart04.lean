@@ -124,7 +124,7 @@ noncomputable def thread (n : ℕ) (U : Set (Stage e n)) (k : ℕ) : Set (Stage 
   if h : n ≤ k then forward e h U else advance e (Nat.le_of_lt (Nat.lt_of_not_ge h)) ⁻¹' U
 
 @[simp] theorem thread_self (n : ℕ) (U : Set (Stage e n)) : thread e n U n = U := by
-  simp [thread]
+  simp only [thread, Std.le_refl, ↓reduceDIte, forward_self]
 
 /-- Successive members of a thread have exactly matching traces. -/
 theorem thread_compatible (n : ℕ) (U : Set (Stage e n)) (k : ℕ) :
@@ -637,7 +637,7 @@ theorem no_connected_open_neighbourhood (x : Stage e 0) {C : Set (Limit e)}
     exact fun z hz hz' ↦ hz'.2 hz.2)
   have hcover : A ∪ B = limitSet e 0 (univ : Set (Stage e 0)) := by
     rw [← limitSet_union e]
-    have he : (U ∩ W) ∪ (U ∩ Wᶜ) = U := by ext z; simp
+    have he : (U ∩ W) ∪ (U ∩ Wᶜ) = U := by ext z; simp only [sup_inf_inf_compl]
     rw [he]
     exact htrace
   have hyU : y ∈ U := by
@@ -796,7 +796,8 @@ theorem exists_birth_centre (z : Limit e) :
       | row α =>
         refine ⟨mem_univ _, ?_⟩
         change MisraE0.row α ∈ MisraE0.rowNhd α
-        simp [MisraE0.rowNhd]
+        simp only [MisraE0.rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff,
+            mem_ofPred_eq, reduceCtorEq, exists_const, or_self, or_false]
       | cell s α β => exact mem_singleton _
     | succ n ih =>
       rcases base_or_new (attachment e (layer e n)) x with ⟨y, rfl⟩ | ⟨i, y, hy, rfl⟩
@@ -806,7 +807,8 @@ theorem exists_birth_centre (z : Limit e) :
         change copy (attachment e (layer e n)) i y ∈
           (freshPatch (attachment e (layer e n)) (fun _ _ ↦ univ) i y).set
         classical
-        simpa [freshPatch, singlePatch] using mem_freshPart (fun _ ↦ univ) (fun _ ↦ mem_univ _) y hy
+        simpa only [freshPatch, singlePatch, Patch.mem_set_copy,
+            ↓reduceIte] using mem_freshPart (fun _ ↦ univ) (fun _ ↦ mem_univ _) y hy
   induction z using Quot.inductionOn with
   | h p => exact hs p.1 p.2
 
@@ -863,11 +865,12 @@ theorem exists_open_disjoint_tailPatch_at_endpoint {X ι : Type*} [TopologicalSp
   let z := MisraE0.cell s α β
   have hz : IsClopen ({z} : Set MisraE0) :=
     ⟨isClosed_singleton, MisraE0.isOpen_singleton_cell s α β⟩
-  have hn : ∀ b, MisraE0.apex b ∉ ({z} : Set MisraE0) := by simp [z]
+  have hn : ∀ b, MisraE0.apex b ∉ ({z} : Set MisraE0) := by simp only [mem_singleton_iff,
+      reduceCtorEq, not_false_eq_true, implies_true, z]
   let P := singlePatch t i {z} hn
   refine ⟨P.set, (isClopen_singlePatch t i hz hn).isOpen,
     ⟨copy t i z, hβ, ?_⟩, ?_⟩
-  · simp [P, singlePatch]
+  · simp only [singlePatch, Patch.mem_set_copy, ↓reduceIte, mem_singleton_iff, P]
   · apply Patch.disjoint
     · exact disjoint_bot_left
     · intro j
@@ -879,8 +882,10 @@ theorem exists_open_disjoint_tailPatch_at_endpoint {X ι : Type*} [TopologicalSp
         have hsb : s ≠ b := by
           intro heq
           exact hx (heq ▸ hb)
-        simp [z, MisraE0.apexNhd, hsb]
-      · simp [P, singlePatch, hj]
+        simp only [MisraE0.apexNhd, exists_and_left, singleton_union, mem_insert_iff, reduceCtorEq,
+            mem_ofPred_eq, MisraE0.cell.injEq, hsb, false_and, exists_const, and_false, or_self,
+            not_false_eq_true, z]
+      · simp only [singlePatch, hj, ↓reduceIte, empty_disjoint, P]
 
 end TopologyByExample.MisraAttachment
 
@@ -1104,7 +1109,7 @@ noncomputable def clippedSet (O : Set (Limit e)) (n : ℕ) {U : Set (Stage e n)}
 /-- The starting trace is retained exactly. -/
 theorem preimage_clippedSet_self (O : Set (Limit e)) (n : ℕ) {U : Set (Stage e n)}
     (hU : U ⊆ toLimit e n ⁻¹' O) : toLimit e n ⁻¹' clippedSet e O n hU = U := by
-  simp [clippedThread]
+  simp only [preimage_clippedSet, clippedThread, Std.le_refl, ↓reduceDIte, clippedForward_self]
 
 /-- The clipped subset refines the prescribed limit subset. -/
 theorem clippedSet_subset (O : Set (Limit e)) (n : ℕ) {U : Set (Stage e n)}
@@ -1155,14 +1160,15 @@ theorem exists_clopen_refinement_new {X ι : Type*} [TopologicalSpace X]
   classical
   let F : Set MisraE0 := {MisraE0.apex false, MisraE0.apex true}
   have hF : IsClosed F := ((finite_singleton (MisraE0.apex true)).insert _).isClosed
-  have hxF : x ∈ Fᶜ := by simp [F, hx false, hx true]
+  have hxF : x ∈ Fᶜ := by simp only [mem_compl_iff, mem_insert_iff, hx false, mem_singleton_iff,
+      hx true, or_self, not_false_eq_true, F]
   obtain ⟨U, hU, hxU, hsub⟩ := MisraE0.exists_isClopen_subset_of_ne_apex hx
     ((hO.preimage (continuous_copy t i)).inter hF.isOpen_compl) ⟨hxO, hxF⟩
   have ha : ∀ s, MisraE0.apex s ∉ U := by
     intro s hs
     exact (hsub hs).2 (by cases s <;> simp [F])
   refine ⟨(singlePatch t i U ha).set, isClopen_singlePatch t i hU ha, ?_, ?_⟩
-  · simpa [singlePatch] using hxU
+  · simpa only [singlePatch, Patch.mem_set_copy, ↓reduceIte] using hxU
   · intro z
     induction z using Quot.inductionOn with
     | h z =>
@@ -1174,9 +1180,9 @@ theorem exists_clopen_refinement_new {X ι : Type*} [TopologicalSpace X]
         change y ∈ (singlePatch t i U ha).fresh j at hz
         by_cases hj : j = i
         · subst j
-          have hy : y ∈ U := by simpa [singlePatch] using hz
+          have hy : y ∈ U := by simpa only [singlePatch, ↓reduceIte] using hz
           exact (hsub hy).1
-        · simp [singlePatch, hj] at hz
+        · simp only [singlePatch, hj, ↓reduceIte, mem_empty_iff_false] at hz
 
 /-- Every open neighbourhood in the sparse limit contains a regular-open neighbourhood. -/
 theorem exists_regularOpen_neighbourhood {O : Set (Limit e)} (hO : IsOpen O)

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9368
+resolution: disproved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GroupCellularity.disproved9368
+points: 10
+notes: >-
+  On each compact piece, choose a finite set of representatives approximating all chosen
+  points for the identity neighbourhoods prescribed by the preceding stage. For a missed
+  point, a cluster point of its approximants gives a right translation keeping every
+  representative in its own open set while reaching the missed open set, a contradiction.

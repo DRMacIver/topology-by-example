@@ -62,7 +62,7 @@ theorem exists_fusion_step (q : FusionState) (n : ℕ) {U : Set Ellentuck}
     · exact hC.1 hj
     · exact ht hj
   · intro j hj
-    simp [hj]
+    simp only [Finset.mem_insert, Finset.mem_union, hj, true_or, or_true]
   · intro B hB
     exact htU ⟨fun j hj ↦ hB.1 (by simp [hj]), hB.2⟩
 
@@ -304,7 +304,8 @@ private theorem link_injective (x : Space) : Function.Injective (link x) := by
 private noncomputable def tags (a j : OmegaOne) : Set OmegaOne :=
   {j, link (pairs a).1 j, link (pairs a).2 j}
 
-private theorem tags_finite (a j : OmegaOne) : (tags a j).Finite := by simp [tags]
+private theorem tags_finite (a j : OmegaOne) : (tags a j).Finite := by simp only [tags,
+    finite_insert, finite_singleton]
 
 private theorem fresh (a : OmegaOne) {D : Set OmegaOne} (hD : D.Countable) :
     ∃ j, Disjoint (tags a j) D := by
@@ -594,7 +595,7 @@ theorem projection_finite (K : Set Space) (hk : IsCompact K) :
     have he : {p : Space | (q : ℝ) ≤ p.val.2.val.val} =
         ((fun p : Space ↦ p.val.2) ⁻¹' {y : LowerOpenUnit | y.val.val < (q : ℝ)})ᶜ := by
       ext
-      simp
+      simp only [mem_ofPred_eq, preimage_ofPred_eq, mem_compl_iff, not_lt]
     exact hk.inter_right (he ▸ ((LowerOpenUnit.isOpen_lt q).preimage height_cont).isClosed_compl)
   let E (q : ℚ) : Closeds Base := ⟨proj '' D q, ((hd q).image cont).isClosed⟩
   by_contra hinf
@@ -719,7 +720,7 @@ private theorem card : Cardinal.mk (Space h) = Cardinal.aleph 1 := by
     ⟨fun x ↦ (x.rank,x.ht,x.num), fun y ↦ ⟨y.1,y.2.1,y.2.2⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩
   rw [Cardinal.mk_congr e, Cardinal.mk_prod, Cardinal.mk_eq_aleph0 (ℕ × ℕ),
     Cardinal.lift_id, Cardinal.lift_id, RudinDowker.cardinal_index]
-  simp
+  simp only [CharP.cast_eq_zero, zero_add, Cardinal.aleph0_le_aleph, Cardinal.mul_aleph0_eq]
 
 /-- Points on two sides can be coded below the first uncountable ordinal. -/
 theorem code_exists : Nonempty ((Bool × Space h) ↪ Stage) := by
@@ -736,7 +737,7 @@ private theorem countable_initial (a : Stage) : {x : Space h | x.rank ≤ a}.Cou
   apply MapsTo.countable_of_injOn (f := fun x : Space h ↦ (x.rank,x.ht,x.num))
     (t := Iic a ×ˢ (univ : Set (ℕ × ℕ))) (fun x hx ↦ ⟨hx, trivial⟩)
   · rintro ⟨u,v,w⟩ _ ⟨u',v',w'⟩ _ he
-    simpa using he
+    simpa only [Space.mk.injEq, Prod.mk.injEq] using he
   obtain ⟨b,hb⟩ := exists_gt a
   exact ((to_countable (Iio b)).mono (Iic_subset_Iio.mpr hb)).prod (to_countable _)
 
@@ -1224,7 +1225,7 @@ private theorem continuous_bool_const_on_marks (data : TestFamilyData) {E : Set 
   classical
   let F : Finset ℕ := (hE.preimage QuotX.mark_injective.injOn).toFinset
   have hF_iff : ∀ d : ℕ, d ∈ F ↔ QuotX.mark d ∈ E := fun d ↦ by
-    simp [F]
+    simp only [Finite.mem_toFinset, mem_preimage, F]
   let c : ℕ → Bool := fun d ↦ if h : QuotX.mark d ∈ E then false else f ⟨.mark d, h⟩
   have hconst : ∀ d₁ d₂ : ℕ, d₁ ∉ F → d₂ ∉ F → c d₁ = c d₂ := by
     intro d₁ d₂ hd₁ hd₂
@@ -1297,9 +1298,11 @@ theorem isConnected_compl_finite (data : TestFamilyData) {E : Set (QuotX data)} 
     rw [continuous_discrete_rng]
     intro b
     cases b
-    · have hEq : f ⁻¹' {false} = Uᶜ := by ext x; simp [f]
+    · have hEq : f ⁻¹' {false} = Uᶜ := by ext x; simp only [mem_preimage, mem_singleton_iff,
+        decide_eq_false_iff_not, mem_compl_iff, f]
       rw [hEq]; exact hUclopen.1.isOpen_compl
-    · have hEq : f ⁻¹' {true} = U := by ext x; simp [f]
+    · have hEq : f ⁻¹' {true} = U := by ext x; simp only [mem_preimage, mem_singleton_iff,
+        decide_eq_true_eq, f]
       rw [hEq]; exact hUclopen.2
   obtain ⟨b₀, hb₀⟩ := continuous_bool_const_on_marks data hE f hf
   have hconst_all : ∀ x : ↥(Eᶜ : Set (QuotX data)), f x = b₀ := by
@@ -1347,7 +1350,7 @@ theorem isConnected_compl_finite (data : TestFamilyData) {E : Set (QuotX data)} 
   cases hb : b₀
   · obtain ⟨x, hxU⟩ := hUne
     have := hconst_all x
-    simp [f, hxU, hb] at this
+    simp only [hxU, decide_true, hb, Bool.true_eq_false, f] at this
   · apply hUuniv
     ext x
     simp only [mem_univ, iff_true]
@@ -1385,7 +1388,8 @@ private theorem exists_clopen_nhd_testIndex {U : Set TestIndex} (hUo : IsOpen U)
   let V₀ : Set (ℕ → ℕ) := {α | ∀ i ∈ hsfin.toFinset, α i = lam.1 i}
   have hV₀_clopen : IsClopen V₀ := by
     have hEq : V₀ = ⋂ i ∈ hsfin.toFinset, (fun α : ℕ → ℕ ↦ α i) ⁻¹' {lam.1 i} := by
-      ext α; simp [V₀]
+      ext α; simp only [Finite.mem_toFinset, mem_ofPred_eq, mem_iInter, mem_preimage,
+          mem_singleton_iff, V₀]
     rw [hEq]
     refine ⟨isClosed_biInter fun i _ ↦ isClosed_singleton.preimage (continuous_apply i),
       isOpen_biInter_finset fun i _ ↦ (isOpen_discrete {lam.1 i}).preimage (continuous_apply i)⟩
@@ -1637,8 +1641,10 @@ instance instHasCountableDispersionSetQuotX (data : TestFamilyData) :
     have hEq : (setDX data)ᶜ = range (QuotX.unm (data := data)) := by
       ext x
       cases x with
-      | unm y => simp [setDX]
-      | mark d => simp [setDX]
+      | unm y => simp only [setDX, mem_compl_iff, mem_range, reduceCtorEq, exists_const,
+          not_false_eq_true, QuotX.unm.injEq, exists_eq]
+      | mark d => simp only [setDX, mem_compl_iff, mem_range, QuotX.mark.injEq, exists_eq,
+          not_true_eq_false, reduceCtorEq, exists_false]
     rw [hEq, ← image_univ]
     have htd : TotallyDisconnectedSpace ↥(setAᶜ : Set BaseY) := inferInstance
     exact (isOpenEmbedding_unm data).isEmbedding.isTotallyDisconnected_image.mpr
@@ -1792,7 +1798,7 @@ theorem sigmaCompact : SigmaCompactSpace Space := by
   by_cases h : x = 0
   · subst x
     exact iff_of_true ⟨0, Or.inl rfl⟩ zero_mem
-  · simpa [h] using hx
+  · simpa only [h, false_or, mem_range, not_exists] using hx
 
 /-- Even after deleting one additional point the remaining set is dense. -/
 theorem not_hasIsolatedPoint : ¬ HasIsolatedPoint Space := by

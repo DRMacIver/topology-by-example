@@ -225,10 +225,10 @@ def edge (j : Bool) (t : I) (i : Fin 5) : ℝ × ℝ :=
   ((1 - t.val) * i.val + t.val * (stepPerm j i).val, t.val * (1 - t.val) * i.val)
 
 @[simp] theorem edge_zero (j : Bool) (i : Fin 5) : edge j 0 i = pos i := by
-  simp [edge, pos]
+  simp only [edge, Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, mul_one, pos]
 
 @[simp] theorem edge_one (j : Bool) (i : Fin 5) : edge j 1 i = pos (stepPerm j i) := by
-  simp [edge, pos]
+  simp only [edge, Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, mul_zero, pos]
 
 theorem edge_continuous (j : Bool) (i : Fin 5) : Continuous fun t ↦ edge j t i := by
   unfold edge
@@ -363,7 +363,7 @@ private theorem rise_ne_zero (t u : I) (h : u ≠ 0) : σ (t * σ u) ≠ 0 := by
   apply mul_ne_one t (σ u) _ hw
   intro he
   apply h
-  simpa using congrArg unitInterval.symm he
+  simpa only [unitInterval.symm_symm, unitInterval.symm_one] using congrArg unitInterval.symm he
 
 private theorem lift_continuous {U : Set (MapCone f)} (ho : IsOpen U)
     (H : I × U → U) (g : I × B → MapCone f) (k : I × (A × I) → MapCone f)
@@ -396,14 +396,14 @@ theorem contractible_upper : ContractibleSpace (upper f) := by
     · intro t x h
       change cyl f (base f (cyl f x), σ (t * σ x.2)) = _
       by_cases he : x.2 = 1
-      · simp [he]
+      · simp only [he, unitInterval.symm_one, mul_zero, unitInterval.symm_zero, cyl_one]
       rw [base_cyl f x h he]
   rw [contractible_iff_id_nullhomotopic]
   refine ⟨⟨apex f, one_ne_zero⟩, ⟨ContinuousMap.Homotopy.symm
     ⟨⟨H, hc⟩, fun z ↦ ?_, fun z ↦ ?_⟩⟩⟩
   · apply Subtype.ext
     change cyl f (_, σ ((0 : I) * _)) = apex f
-    simp
+    simp only [zero_mul, unitInterval.symm_zero, cyl_one]
   · apply Subtype.ext
     change cyl f (_, σ ((1 : I) * _)) = z.val
     simp only [one_mul, unitInterval.symm_symm, cyl_base_height f z.property]
@@ -440,7 +440,7 @@ def lowerEquiv : ContinuousMap.HomotopyEquiv (lower f) B where
         (fun p ↦ cyl f (p.2.1, p.1 * p.2.2)) (by fun_prop) (by fun_prop)
       · intro t b h
         change shrink f t ⟨incl f b, h⟩ = incl f b
-        simp [shrink]
+        simp only [shrink, height_incl, ↓reduceIte, proj_incl]
       exact shrink_cyl f
     refine ⟨⟨⟨H, hc⟩, fun z ↦ ?_, fun z ↦ ?_⟩⟩
     · apply Subtype.ext
@@ -898,10 +898,11 @@ private def cellOf (z : MapCone f) : Σ n, ConeCell ι κ n :=
 private theorem label_chart (n : ℕ) (i : ConeCell ι κ n) (v : Fin n → ℝ)
     (hv : v ∈ ball 0 1) : cellOf f (chart f n i v) = ⟨n, i⟩ := by
   match n, i with
-  | 0, false => simp [chart, chartFun, param, vertex, cellOf, height_incl, inclInv_incl]
+  | 0, false => simp only [cellOf, chart, Matrix.zero_empty, chartFun, param, vertex,
+      Bool.false_eq_true, ↓reduceIte, height_incl, inclInv_incl]
   | 0, true =>
     rw [show chart f 0 true v = cyl f (Bouquet.center, 1) from (cyl_one f _).symm]
-    simp [cellOf]
+    simp only [cellOf, cyl_one, height_apex, one_ne_zero, ↓reduceIte]
   | 1, none =>
     have h := abs_lt_of_mem_ball hv 0
     simp [chart, chartFun, param, cellOf, height_cyl, scale_ne_zero h, scale_ne_one h,
@@ -1107,11 +1108,11 @@ theorem attaching_bijective (n : ℕ) (hn : 1 ≤ n) :
   refine relatorMap_bijective_pair word ?_ ?_ n hn
   · simp only [word, ab_trans, ab_inv]
     apply Additive.ofMul.injective
-    simp
+    simp only [mul_inv_rev, ofMul_mul, ofMul_inv, ofMul_pow]
     abel
   · simp only [word, ab_trans, ab_inv]
     apply Additive.ofMul.injective
-    simp
+    simp only [mul_inv_rev, inv_inv, ofMul_mul, ofMul_inv, ofMul_pow]
     abel
 
 /-- This presentation complex is acyclic over the integers. -/
@@ -1575,10 +1576,10 @@ private theorem changeParams_homotopic (a b : Path (0 : I) 1) :
   · intro t s
     change test (A (1, s), B (1, t)) = _
     exact congrArg test (congrArg₂ Prod.mk (A.map_one_left s) (B.map_one_left t))
-  · intros; simp [K]
-  · intros; simp [K]
-  · intros; simp [K]
-  · intros; simp [K]
+  · intros; simp only [ContinuousMap.coe_mk, Path.Homotopy.source, test_zero_right, K]
+  · intros; simp only [ContinuousMap.coe_mk, Path.Homotopy.target, test_one_right, K]
+  · intros; simp only [ContinuousMap.coe_mk, Path.Homotopy.source, test_zero_left, K]
+  · intros; simp only [ContinuousMap.coe_mk, Path.Homotopy.target, test_one_left, K]
 
 section Obstruction
 
@@ -1750,15 +1751,16 @@ private theorem extend_faces {Z : Type*} (w : Bool → Path (center (ι := Bool)
   refine ⟨fun z ↦ if height f z = 0 then g (proj f z)
     else if height f z = 1 then H false 0 1 else k (base f z) (height f z), ?_, ?_⟩
   · intro b
-    simp [f]
+    simp only [height_incl, ↓reduceIte, proj_incl, f]
   · intro j t u
     by_cases hu : u = 0
     · subst u
-      simp [f, h0]
+      simp only [cyl_zero, relatorMap_petal, height_incl, ↓reduceIte, proj_incl, h0, f]
     by_cases hu' : u = 1
     · subst u
-      simp [f, h1]
-    simp [f, hu, hu', base_cyl (relatorMap w) (petal j t, u) hu hu', hk]
+      simp only [cyl_one, height_apex, one_ne_zero, ↓reduceIte, h1, f]
+    simp only [height_cyl, hu, ↓reduceIte, hu', base_cyl (relatorMap w) (petal j t, u) hu hu', hk,
+        f]
 
 /-- Compatible numbered configurations on the edges and faces of the presentation
 give a covering of the whole mapping cone. -/
@@ -1880,11 +1882,11 @@ theorem face_continuous (j : Bool) (i : Fin 5) :
 
 private theorem face_bottom (j : Bool) (t : I) (i : Fin 5) :
     m.face j t 0 i = m.start ((lifted j).path i t).val.2 := by
-  simp [face, start, m.bottom]
+  simp only [face, Icc.coe_zero, sub_zero, one_smul, zero_mul, m.bottom, start]
 
 private theorem face_top (j : Bool) (t : I) (i : Fin 5) :
     m.face j t 1 i = m.face false 0 1 i := by
-  simp [face, m.top]
+  simp only [face, Icc.coe_one, sub_self, zero_smul, one_mul, m.top, Path.source]
 
 private theorem face_side (j : Bool) (u : I) (i : Fin 5) :
     m.face j 0 u i = m.face false 0 u i ∧ m.face j 1 u i = m.face false 0 u i := by
@@ -1959,7 +1961,7 @@ theorem disk_top (j : Bool) (i : Fin 5) (t : I) :
     E.disk j i (t, 1) = E.disk j i (0, 1) := by
   refine Subtype.ext (Prod.ext ?_ ((m.face_top j t i).trans (m.face_top j 0 i).symm))
   change cyl attaching (petal j t, 1) = cyl attaching (petal j 0, 1)
-  simp
+  simp only [cyl_one]
 
 theorem disk_bottom (j : Bool) (i : Fin 5) (t : I) :
     (E.graphMap ((lifted j).path i t)).val = E.disk j i (t, 0) := by
@@ -2059,7 +2061,7 @@ private theorem unmarked_null (E : marking.Extension) (j : Bool) (i : Fin 5)
   intro hc
   have he (x) : E.mark (E.disk j i x) = marking.base := by
     change marking.cell j i x = marking.base
-    simp [marking, h]
+    simp only [marking, Fin.isValue, h, ↓reduceIte, ContinuousMap.const_apply]
   let H : C(I × I, {z // E.mark z = marking.base}) :=
     ⟨fun x ↦ ⟨E.disk j i x, he x⟩, (E.disk j i).continuous.subtype_mk _⟩
   exact null_of_square H (fun s ↦ Subtype.ext (E.disk_top j i s))

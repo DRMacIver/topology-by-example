@@ -169,7 +169,7 @@ private theorem res_padNat (m : ℕ) : ∀ r < 2 ^ m, res m (padNat r) = r := by
     rw [hagree, ih (r % 2 ^ m) hmod]
     have hdiv : r / 2 ^ m < 2 := by
       rw [Nat.div_lt_iff_lt_mul (by positivity)]
-      simpa [pow_succ, mul_comm] using hr
+      simpa only [pow_succ, mul_comm] using hr
     have hcases : r / 2 ^ m = 0 ∨ r / 2 ^ m = 1 := by
       match h : r / 2 ^ m, hdiv with
       | 0, _ => exact Or.inl rfl
@@ -678,7 +678,8 @@ private theorem measurableSet_goodTest_cond2_6 :
     rw [hEq]
     refine MeasurableSet.iInter fun n₁ ↦ MeasurableSet.iInter fun n₂ ↦ ?_
     by_cases hne : n₁ = n₂
-    · simp [hne]
+    · simp only [hne, ne_eq, not_true_eq_false, disjoint_self, bot_eq_empty, false_or,
+        IsEmpty.forall_iff, ofPred_true, MeasurableSet.univ]
     · have hS : {p : TestParam | n₁ ≠ n₂ →
           pQ p n₁ ≠ pQ p n₂ ∨ Disjoint (cylinder (pV p n₁)) (cylinder (pV p n₂))} =
           (fun p : TestParam ↦ ((p.2.2.1 n₁, p.2.2.1 n₂), (p.2.2.2.1 n₁, p.2.2.2.1 n₂))) ⁻¹'
@@ -1615,9 +1616,11 @@ theorem exists_goodTestParam_for_coloring {M₀ : Set K}
     have hfeq : c (idx (2 * N)) = c (idx (2 * N + 1)) := by
       rw [← hm₀_ell, ← hm₁_ell, ← hmatch m₀, ← hmatch m₁, h0', h1']
     have hc0 : c (idx (2 * N)) = true := by
-      have h1 := hcol (2 * N); simp only [target, hkD, ↓reduceDIte] at h1; simpa using h1
+      have h1 := hcol (2 * N); simp only [target, hkD, ↓reduceDIte] at h1; simpa only [
+          Nat.mul_mod_right, decide_true] using h1
     have hc1 : c (idx (2 * N + 1)) = false := by
-      have h1 := hcol (2 * N + 1); simp only [target, hkD, ↓reduceDIte] at h1; simpa using h1
+      have h1 := hcol (2 * N + 1); simp only [target, hkD, ↓reduceDIte] at h1; simpa only [
+          Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, decide_false] using h1
     rw [hc0, hc1] at hfeq
     exact absurd hfeq (by decide)
 

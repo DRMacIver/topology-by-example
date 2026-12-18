@@ -122,7 +122,8 @@ private def pool (K : Family) (i : ℕ) := range (poolPoint K i)
 private theorem bit {K : Family} {F : Finset E} {i n : ℕ} (hn : number F < n) :
     number F ∈ (poolPoint K i n).bits ↔ F ∈ K := by
   have hi : Function.Injective number := (Countable.exists_injective_nat (Finset E)).choose_spec
-  simp [poolPoint, hn, hi.mem_set_image]
+  simp only [poolPoint, mem_image, Finset.mem_filter, Finset.mem_range, hn, hi.mem_set_image,
+      true_and]
 
 private theorem pools_finite {K L : Family} {i j : ℕ} (hne : (K, i) ≠ (L, j)) :
     (pool K i ∩ pool L j).Finite := by
@@ -213,7 +214,8 @@ private theorem extend (s : State k) (t u : ℚ) (ht : ¬k.Good s.F t)
   obtain ⟨y, hy, hn, he⟩ := fresh k.K k.val.2 u (max n N)
   refine ⟨y, hy, (le_max_left _ _).trans hn, he, fun h ↦ ?_⟩
   obtain ⟨G, hg, hp⟩ := h N
-  have hm : s.F ∪ insert y G ∈ k.K := by simpa [Finset.union_insert] using hg
+  have hm : s.F ∪ insert y G ∈ k.K := by simpa only [Finset.union_insert,
+      Finset.insert_union] using hg
   obtain ⟨x, hx, hbad⟩ := hb _ hm
   have hh : x ∈ k.P ∧ N ≤ x.rank ∧ min t k.cap < height x := by
     rcases Finset.mem_insert.mp hx with rfl | hx
@@ -320,7 +322,7 @@ private theorem witness (n : ℕ) : ∃ F ∈ k.K, (F : Set E) ⊆ k.tail n := b
     induction j with
     | zero =>
       have hz : (k.state 0).F = ∅ := k.start.choose_spec
-      simp [hz]
+      simp only [hz, Finset.coe_empty, empty_subset]
     | succ j ih =>
       rw [nextF, Finset.coe_insert]
       exact insert_subset ⟨j, rfl⟩ ih
@@ -397,14 +399,15 @@ theorem basis : IsTopologicalBasis {U | ∃ a s F, U = basic a s F} := by
   · rintro _ ⟨a, s, F, rfl⟩ _ ⟨b, t, G, rfl⟩ x ⟨hx, hy⟩
     refine ⟨_, ⟨min a b, s ∪ t, F ∪ G, rfl⟩, ?_, ?_⟩
     · refine ⟨lt_min hx.1 hy.1, ?_, fun k hk ↦ ?_⟩
-      · simp [hx.2.1, hy.2.1]
+      · simp only [Finset.mem_union, hx.2.1, hy.2.1, or_self, not_false_eq_true]
       · exact (Finset.mem_union.mp hk).elim (hx.2.2 k) (hy.2.2 k)
     · rintro y ⟨h, hF, hs⟩
       simp only [Finset.mem_union, not_or] at hF
       exact ⟨⟨(lt_min_iff.mp h).1, hF.1, fun k hk ↦ hs k (Finset.mem_union_left _ hk)⟩,
         ⟨(lt_min_iff.mp h).2, hF.2, fun k hk ↦ hs k (Finset.mem_union_right _ hk)⟩⟩
   · refine eq_univ_of_forall fun x ↦ mem_sUnion.mpr ⟨_, ⟨height x + 1, ∅, ∅, rfl⟩, ?_⟩
-    simp [basic]
+    simp only [basic, Finset.notMem_empty, not_false_eq_true, IsEmpty.forall_iff, implies_true,
+        and_self, and_true, mem_ofPred_eq, lt_add_iff_pos_right, zero_lt_one]
 
 /-- Every punctured lower ray is open. -/
 theorem isOpen_basic (a : ℚ) (s : Finset Cut) (F : Finset E) :
@@ -415,18 +418,23 @@ instance instT1Space : T1Space E where
     classical
     refine isOpen_compl_iff.mp (isOpen_iff_forall_mem_open.mpr fun y hy ↦
       ⟨_, ?_, isOpen_basic (height y + 1) ∅ {x}, ?_⟩)
-    · exact fun z hz ↦ by simpa using hz.2.1
-    · simp_all [basic]
+    · exact fun z hz ↦ by simpa only [mem_compl_iff, mem_singleton_iff,
+        Finset.mem_singleton] using hz.2.1
+    · simp_all only [mem_compl_iff, mem_singleton_iff, basic, Finset.mem_singleton,
+        Finset.notMem_empty, IsEmpty.forall_iff, implies_true, and_true, mem_ofPred_eq,
+        lt_add_iff_pos_right, zero_lt_one, not_false_eq_true, and_self]
 
 private theorem open_ray (a : ℚ) : IsOpen {x | height x < a} := by
-  simpa [basic] using isOpen_basic a ∅ ∅
+  simpa only [basic, Finset.notMem_empty, not_false_eq_true, IsEmpty.forall_iff, implies_true,
+      and_self, and_true] using isOpen_basic a ∅ ∅
 
 private theorem open_tail_compl (k : Index) (n : ℕ) : IsOpen (k.tail n)ᶜ := by
   classical
   refine isOpen_iff_forall_mem_open.mpr fun x hx ↦
     ⟨_, ?_, isOpen_basic (height x + 1) {(k,n)} ∅, ?_⟩
   · exact fun y hy ↦ hy.2.2 _ (Finset.mem_singleton_self _)
-  · simpa [basic, branch] using hx
+  · simpa only [basic, Finset.notMem_empty, not_false_eq_true, Finset.mem_singleton, branch,
+      forall_eq, true_and, mem_ofPred_eq, lt_add_iff_pos_right, zero_lt_one, mem_compl_iff] using hx
 
 /-- A fresh tag avoids the finitely many deleted branches, and sufficiently
 high rank avoids the individual deleted points. -/
@@ -524,7 +532,8 @@ instance instCoreCompactSpace : CoreCompactSpace E where
     obtain ⟨D, hd, hd', hcov⟩ := hrest.isCompact.elim_finite_subcover_image ho hcov'
     refine ⟨B ∪ D, union_subset hB hd, hfin.union hd', ?_⟩
     rw [sUnion_union]
-    have hr : basic b s F \ ⋃₀ B ⊆ ⋃₀ D := by simpa [sUnion_eq_biUnion] using hcov
+    have hr : basic b s F \ ⋃₀ B ⊆ ⋃₀ D := by simpa only [sUnion_eq_biUnion,
+        sdiff_le_iff] using hcov
     exact fun z hz ↦ or_iff_not_imp_left.mpr fun h ↦ hr ⟨hz, h⟩
 
 /-! ### Finite subsets with the lower Vietoris topology -/
@@ -559,14 +568,16 @@ private theorem open_hit {U : Set E} (hU : IsOpen U) : IsOpen (hit U) :=
 private theorem cont_one : Continuous one := by
   apply (continuous_generateFrom_iff (b := generators)).mpr
   rintro _ ⟨U, hU, rfl⟩
-  simpa [hit, one, preimage] using hU
+  simpa only [preimage, hit, one, mem_ofPred_eq, Finset.mem_singleton, exists_eq_left,
+      ofPred_mem_eq] using hU
 
 private theorem cont_join : Continuous join := by
   apply (continuous_generateFrom_iff (b := generators)).mpr
   rintro _ ⟨U, hU, rfl⟩
   have he : join ⁻¹' hit U = Prod.fst ⁻¹' hit U ∪ Prod.snd ⁻¹' hit U := by
     ext p
-    simp [join, hit, or_and_right, exists_or]
+    simp only [hit, preimage_ofPred_eq, join, Finset.mem_union, or_and_right, exists_or,
+        mem_ofPred_eq, mem_union]
   rw [he]
   exact ((open_hit hU).preimage continuous_fst).union ((open_hit hU).preimage continuous_snd)
 
@@ -658,7 +669,7 @@ private instance : CoreCompactSpace X where
     | univ =>
       have hu : (univ : Set X) = hit univ := by
         ext A
-        simpa [hit, Finset.Nonempty] using A.ne
+        simpa only [mem_univ, hit, and_true, mem_ofPred_eq, true_iff, Finset.Nonempty] using A.ne
       rw [hu]
       exact shrink_hit isOpen_univ
     | inter U V hU hV i j =>
@@ -975,7 +986,7 @@ public theorem box_normal_of_paracompact :
       · intro hf j _
         by_cases h : j = i <;> simp_all
       · intro hf
-        simpa using hf i (mem_univ i)
+        simpa only [mem_ofPred_eq, ↓reduceIte] using hf i (mem_univ i)
   let : T2Space X := by
     constructor
     intro f g hfg
@@ -1656,8 +1667,8 @@ private theorem cat_menger {Z : Type} [TopologicalSpace Z] :
   · intro hh U hU
     obtain ⟨F, hF, hcover⟩ := hh U hU
     refine ⟨fun n ↦ (hF n).1.toFinset, ?_, ?_⟩
-    · simpa using fun n ↦ (hF n).2
-    · simpa using hcover
+    · simpa only [Set.Finite.coe_toFinset] using fun n ↦ (hF n).2
+    · simpa only [Set.Finite.coe_toFinset] using hcover
   · intro hh U hU
     obtain ⟨F, hF, hcover⟩ := hh U hU
     exact ⟨fun n ↦ ↑(F n), fun n ↦ ⟨(F n).finite_toSet, hF n⟩, hcover⟩
@@ -1735,7 +1746,7 @@ private theorem para {Y : Type} [TopologicalSpace Y] {P : Set Y}
       by_cases hz : z ∈ P
       · exact Or.inr hz
       by_cases h' : z ∈ V
-      · simp [F,hz,h'] at hx
+      · simp only [hz, ↓reduceIte, h', mem_empty_iff_false, F] at hx
       · exact Or.inl (show x = z by simpa [F,hz,h'] using hx).symm
 
 private theorem hereditary {Y : Type} [TopologicalSpace Y] {P : Set Y}
@@ -1759,7 +1770,7 @@ private instance : Uncountable X := inferInstanceAs (Uncountable ℝ)
 
 private instance : TopologicalSpace X where
   IsOpen U := ∀ x ∈ P, x ∈ U → Uᶜ.Countable
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [mem_univ, compl_univ, countable_empty, imp_self, implies_true]
   isOpen_inter U V hu hv x hx h := by
     rw [compl_inter]
     exact (hu x hx h.1).union (hv x hx h.2)

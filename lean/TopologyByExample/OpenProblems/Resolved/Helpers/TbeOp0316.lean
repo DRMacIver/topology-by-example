@@ -60,7 +60,7 @@ private theorem extend_cover {k : ℕ} (U : Fin k → Set X) (ho : ∀ i, IsOpen
   have hp (i : Fin k) : Continuous (p i) :=
     continuous_subtypeVal.comp (continuous_stoneCechExtend (hg i))
   have htrace (i : Fin k) (x : X) : p i (stoneCechUnit x) = f i x := by
-    simp [p, stoneCechExtend_stoneCechUnit, g]
+    simp only [stoneCechExtend_stoneCechUnit, p, g]
   refine ⟨fun i => {z | p i z ≠ 0}, fun i => isOpen_ne_fun (hp i) continuous_const, ?_, ?_⟩
   · have hclosed : IsClosed (⋃ i, {z | p i z = 1}) :=
       isClosed_iUnion_of_finite fun i => isClosed_eq (hp i) continuous_const
@@ -468,7 +468,8 @@ private theorem add_remainder [NormalSpace X] (U D : Fin k → Set X)
     by_cases hx : x ∈ F
     · exact (ncard_le_ncard (s := {i | x ∈ C i}) (t := {i | x ∈ closure (W i)})
         fun _ h => h.2).trans (horder x hx)
-    · simp [C, hx]
+    · simp only [mem_inter_iff, hx, false_and, ofPred_false, ncard_empty, le_add_iff_nonneg_left,
+        zero_le, C]
   obtain ⟨V, hv, hcv, hsub, hV⟩ := DimensionSum.expand C U
     (fun _ => hcl.inter isClosed_closure) (fun i => inter_subset_right.trans (hs i)) ho hbound
   refine ⟨fun i => V i ∪ D i, fun i => ⟨(hv i).union (hd i).1, i,
@@ -1176,7 +1177,7 @@ private theorem separate_pairs (W : ℕ → Set G) (hW : ∀ i, IsOpen (W i) ∧
     have hne : x ∉ ({y} : Set G) := by
       rintro (rfl : x = y)
       apply hxy
-      simpa using (hW i).2
+      simpa only [inv_mul_cancel] using (hW i).2
     obtain ⟨f, hf, h0, h1⟩ :=
       CompletelyRegularSpace.completely_regular x {y} isClosed_singleton hne
     refine mem_iUnion.mpr ⟨⟨f, hf⟩, show f x ≠ f y from ?_⟩
@@ -1271,7 +1272,8 @@ private theorem split_neighborhood {X Y : Type} [TopologicalSpace X] [T2Space X]
     by_cases h : i = 0
     · exact h ▸ hi
     · have hin := (hb i).2 hi
-      simp [A, h] at hin
+      simp only [Fin.isValue, h, ↓reduceIte, mem_compl_iff, mem_singleton_iff, not_true_eq_false,
+          A] at hin
   refine ⟨B 0, T, (hb 0).1, hxB, by simpa [A] using (hb 0).2, ht, hxo, ?_⟩
   intro V hVT hv
   let S := B 0 ∩ p ⁻¹' V
@@ -1420,7 +1422,7 @@ private theorem advance [NormalSpace X] (hdim : CoveringDimLe (n + 1) X)
   · intro x hx hxr
     obtain ⟨j, hj⟩ := mem_iUnion.mp hxr
     by_cases he : (a j).2 = true
-    · simp [R, he] at hj
+    · simp only [he, ↓reduceIte, mem_empty_iff_false, R] at hj
     · have h := (haW j (show x ∈ W j by simpa [R, he] using hj)).2
       exact (show x ∉ closure A by simpa [he] using h) (subset_closure hx)
   · intro x hx hxl
@@ -1428,7 +1430,7 @@ private theorem advance [NormalSpace X] (hdim : CoveringDimLe (n + 1) X)
     by_cases he : (a j).2 = true
     · have h := (haW j (show x ∈ W j by simpa [L, he] using hj)).2
       exact (show x ∉ closure B by simpa [he] using h) (subset_closure hx)
-    · simp [L, he] at hj
+    · simp only [he, Bool.false_eq_true, ↓reduceIte, mem_empty_iff_false, L] at hj
   · have hLW (j : Fin m) : L j ⊆ W j := by unfold L; split <;> simp
     refine ⟨m, L, fun j ↦ ⟨hL j, (a j).1.val, (a j).1.property,
       (hLW j).trans ((haW j).trans inter_subset_left)⟩, ?_, ?_⟩

@@ -121,15 +121,15 @@ theorem boxTopology_le_pi :
     constructor
     · intro h j
       by_cases hj : j = i
-      · subst hj; simpa using h
-      · simp [hj]
+      · subst hj; simpa only [update_self] using h
+      · simp only [ne_eq, hj, not_false_eq_true, update_of_ne, mem_univ]
     · intro h
-      simpa using h i
+      simpa only [update_self] using h i
   rw [this]
   refine isOpen_pi fun j => ?_
   by_cases hj : j = i
-  · subst hj; simpa using hV
-  · simp [hj]
+  · subst hj; simpa only [update_self] using hV
+  · simp only [ne_eq, hj, not_false_eq_true, update_of_ne, isOpen_univ]
 
 /-- The identity from the box topology to the product topology is continuous. -/
 theorem continuous_id_pi :
@@ -189,7 +189,7 @@ theorem isClosedEmbedding_map {A : ι → Type w} [∀ i, TopologicalSpace (A i)
     rw [continuous_iff]
     intro U hU
     have : Pi.map e ⁻¹' Set.pi univ U = Set.pi univ fun i => e i ⁻¹' U i := by
-      ext f; simp [Pi.map]
+      ext f; simp only [mem_preimage, mem_pi, mem_univ, Pi.map, forall_const]
     rw [this]
     exact isOpen_pi fun i => (hU i).preimage (he i).continuous
   have hind : @IsInducing _ _ (boxTopology A) (boxTopology X) (Pi.map e) := by
@@ -198,7 +198,7 @@ theorem isClosedEmbedding_map {A : ι → Type w} [∀ i, TopologicalSpace (A i)
       (he i).isInducing.isOpen_iff.1 (hO i)
     choose W hW hWO using this
     refine ⟨W, hW, ?_⟩
-    ext f; simp [Pi.map, ← hWO]
+    ext f; simp only [mem_preimage, mem_pi, mem_univ, Pi.map, forall_const, ← hWO]
   have hrange : range (Pi.map e) = Set.pi univ fun i => range (e i) := by
     ext g
     constructor
@@ -238,11 +238,11 @@ theorem isClosedEmbedding_extend [T1Space Z] {φ : ι → J} (hφ : Injective φ
         simp only [mem_preimage, mem_pi, mem_univ, true_implies]
         constructor
         · intro h α
-          simpa [hφ.extend_apply] using h (φ α)
+          simpa only [hφ.extend_apply] using h (φ α)
         · intro h j
           by_cases hj : ∃ α, φ α = j
           · obtain ⟨α, rfl⟩ := hj
-            simpa [hφ.extend_apply] using h α
+            simpa only [hφ.extend_apply] using h α
           · rw [Function.extend_apply' _ _ _ hj]
             exact H j hj
       rw [this]
@@ -253,7 +253,7 @@ theorem isClosedEmbedding_extend [T1Space Z] {φ : ι → J} (hφ : Injective φ
         intro h
         apply H
         intro j hj
-        simpa [Function.extend_apply' _ _ _ hj] using h j
+        simpa only [Function.extend_apply' _ _ _ hj] using h j
       rw [this]
       exact @isOpen_empty _ (boxTopology fun _ : ι => Z)
   have hind : @IsInducing _ _ (boxTopology fun _ : ι => Z) (boxTopology fun _ : J => Z)
@@ -280,7 +280,7 @@ theorem isClosedEmbedding_extend [T1Space Z] {φ : ι → J} (hφ : Injective φ
         · rw [Function.extend_apply' _ _ _ hj, Function.extend_apply' _ _ _ hj]
           trivial
   have hinj : Injective fun f : ι → Z => Function.extend φ f fun _ => c := fun f g h =>
-    funext fun α => by simpa [hφ.extend_apply] using congrFun h (φ α)
+    funext fun α => by simpa only [hφ.extend_apply] using congrFun h (φ α)
   have hrange : range (fun f : ι → Z => Function.extend φ f fun _ => c) =
       Set.pi univ (Function.extend φ (fun _ => (univ : Set Z)) fun _ => ({c} : Set Z)) := by
     ext g
@@ -288,13 +288,13 @@ theorem isClosedEmbedding_extend [T1Space Z] {φ : ι → J} (hφ : Injective φ
     · rintro ⟨f, rfl⟩ j _
       by_cases hj : ∃ α, φ α = j
       · obtain ⟨α, rfl⟩ := hj
-        simp [hφ.extend_apply]
-      · simp [Function.extend_apply' _ _ _ hj]
+        simp only [hφ.extend_apply, mem_univ]
+      · simp only [Function.extend_apply' _ _ _ hj, mem_singleton_iff]
     · intro hg
       refine ⟨fun α => g (φ α), funext fun j => ?_⟩
       by_cases hj : ∃ α, φ α = j
       · obtain ⟨α, rfl⟩ := hj
-        simp [hφ.extend_apply]
+        simp only [hφ.extend_apply]
       · have := hg j (mem_univ j)
         rw [Function.extend_apply' _ _ _ hj] at this
         change Function.extend φ _ _ j = g j
@@ -582,8 +582,9 @@ theorem paracompactSpace [ParacompactSpace X] [NormalSpace X] (hA : IsClosed A) 
       disjoint_left.2 fun x hx hxA ↦ hx.2 (subset_closure (hAO hxA))
     let u : α → Set (Collapse A) :=
       Function.update (fun b ↦ mk A '' (t b \ closure O)) a₀ (s a₀)
-    have hu : ∀ b, b ≠ a₀ → u b = mk A '' (t b \ closure O) := fun b hb ↦ by simp [u, hb]
-    have hua : u a₀ = s a₀ := by simp [u]
+    have hu : ∀ b, b ≠ a₀ → u b = mk A '' (t b \ closure O) := fun b hb ↦ by simp only [ne_eq, hb,
+        not_false_eq_true, Function.update_of_ne, u]
+    have hua : u a₀ = s a₀ := by simp only [Function.update_self, u]
     refine ⟨α, u, fun b ↦ ?_, ?_, ?_, fun b ↦ ⟨b, ?_⟩⟩
     · by_cases hb : b = a₀
       · rw [hb, hua]
@@ -830,7 +831,7 @@ theorem cone_subset {j x : ℤ} {m : ℕ} (hx : x ∈ cone j m) : cone x m ⊆ c
   rintro y ⟨hy, hd⟩
   refine ⟨hx.1.trans hy, ?_⟩
   have := dvd_add hd hx.2
-  simpa using this
+  simpa only [sub_add_sub_cancel] using this
 
 theorem cone_antitone (j : ℤ) : Antitone (cone j) := by
   intro m n hmn x ⟨hx, hd⟩
@@ -860,7 +861,7 @@ instance : T2Space ConeInt := by
   have hne : x - y ≠ 0 := sub_ne_zero.2 hxy
   have h1 : 2 ^ m ∣ m := by
     have := Int.natAbs_dvd_natAbs.2 hd
-    simpa [m, Int.natAbs_pow] using this
+    simpa only [Int.natAbs_pow, Int.reduceAbs] using this
   have h2 : 2 ^ m ≤ m := Nat.le_of_dvd (by omega) h1
   exact absurd h2 (not_le.2 (Nat.lt_two_pow_self))
 
@@ -932,7 +933,7 @@ theorem IsConeCompact.translate {L : Set ℤ} (hL : IsConeCompact L) (c : ℤ) :
     ext l
     refine ⟨fun hl ↦ ⟨l - c, hl, by ring⟩, ?_⟩
     rintro ⟨x, hx, rfl⟩
-    simpa using hx
+    simpa only [mem_ofPred_eq, add_sub_cancel_right] using hx
   rw [IsConeCompact, h]
   exact IsCompact.image (X := ConeInt) (Y := ConeInt) hL
     (continuous_add_const (show ConeInt from c))
@@ -949,7 +950,7 @@ theorem isConeCompact_Q (N : ℕ) : IsConeCompact (Q N) := by
 theorem IsConeCompact.preimage_add {L : Set ℤ} (hL : IsConeCompact L) (c : ℤ) :
     IsConeCompact {l | c + l ∈ L} := by
   convert hL.translate (-c) using 2
-  simp [add_comm]
+  simp only [sub_neg_eq_add, add_comm]
 
 theorem IsConeCompact.add_Q {L : Set ℤ} (hL : IsConeCompact L) (N : ℕ) : IsConeCompact (L + Q N) :=
   IsCompact.add (N := ConeInt) hL (isConeCompact_Q N)
@@ -968,7 +969,7 @@ theorem iInter_add_Q_subset {L : Set ℤ} (hL : IsConeCompact L) : (⋂ N, L + Q
   let N := (x - b).toNat
   obtain ⟨l, hl, q, hq, hlq⟩ := mem_iInter.1 hx N
   rcases hq with rfl | ⟨n, rfl⟩
-  · simpa [← hlq] using hl
+  · simpa only [← hlq, add_zero] using hl
   · have h1 : ((N : ℕ) : ℤ) < 2 ^ N := by exact_mod_cast Nat.lt_two_pow_self
     have h2 : (2 : ℤ) ^ N ≤ 2 ^ (n + N) := pow_le_pow_right₀ (by norm_num) (by omega)
     have h3 := hb l hl
@@ -1203,7 +1204,8 @@ theorem mk_closure_le_pow_aleph0 {X : Type u} [TopologicalSpace X] [T2Space X]
     [FirstCountableTopology X] (s : Set X) : #(closure s) ≤ #s ^ ℵ₀ := by
   classical
   rcases s.eq_empty_or_nonempty with rfl | ⟨a, -⟩
-  · simp
+  · simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, mk_eq_zero, ne_eq,
+      aleph0_ne_zero, not_false_eq_true, zero_power, Std.le_refl]
   have : Nonempty X := ⟨a⟩
   let g : (ℕ → s) → X := fun f ↦ limUnder atTop fun n ↦ (f n : X)
   have hsub : closure s ⊆ range g := by
@@ -1212,7 +1214,7 @@ theorem mk_closure_le_pow_aleph0 {X : Type u} [TopologicalSpace X] [T2Space X]
     exact ⟨fun n ↦ ⟨f n, hfs n⟩, hfx.limUnder_eq⟩
   calc #(closure s) ≤ #(range g) := mk_le_mk_of_subset hsub
     _ ≤ #(ℕ → s) := mk_range_le
-    _ = #s ^ ℵ₀ := by rw [mk_arrow]; simp
+    _ = #s ^ ℵ₀ := by rw [mk_arrow]; simp only [lift_uzero, mk_eq_aleph0, lift_aleph0]
 
 section Omega1
 
@@ -1269,7 +1271,7 @@ theorem lindelofSpace_of_ch (hCH : 𝔠 = (ℵ₁ : Cardinal.{u})) {X : Type u} 
     dsimp only [w]
     split_ifs
     · exact (mk_singleton _).le
-    · simp
+    · simp only [mk_eq_zero, zero_le]
   have hw_mem (C : Set X) (hne : ⋃ c ∈ C, U c ≠ Set.univ) : ∃ x ∈ w C, x ∉ ⋃ c ∈ C, U c := by
     have h : ∃ x, x ∉ ⋃ c ∈ C, U c := by
       by_contra! h'
@@ -1669,9 +1671,9 @@ instance (priority := 100) completelyNormalSpace [LinearOrder α] [Topology.IsLo
     CompletelyNormalSpace α where
   completely_normal s t hst hst' := by
     rcases s.eq_empty_or_nonempty with rfl | ⟨a, ha⟩
-    · simp
+    · simp only [nhdsSet_empty, disjoint_bot_left]
     rcases t.eq_empty_or_nonempty with rfl | ⟨b, hb⟩
-    · simp
+    · simp only [nhdsSet_empty, disjoint_bot_right]
     rw [closure_eq_upperClosure] at hst hst'
     rcases le_total a b with hab | hba
     · exact absurd hst (not_disjoint_iff.2 ⟨b, mem_upperClosure.2 ⟨a, ha, hab⟩, hb⟩)

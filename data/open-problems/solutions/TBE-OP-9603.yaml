@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9603
+resolution: disproved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GroupCellularity.disproved9603
+points: 10
+notes: >-
+  Every pseudocompact group satisfies the countable chain condition.
+  Each nonempty open set has finitely many left translates covering the group,
+  since otherwise a separated sequence gives an infinite locally finite family of nonempty opens.
+  Shrink the disjoint opens and group their shrinkings by the number of translates needed.
+  Counting members of a minimal common fine cover bounds each layer by that number.

@@ -83,13 +83,17 @@ lemma idxProj_add_compl (M : AsymptoticObject π X) (s : Set ℕ) :
 lemma sum_idxProj (M : AsymptoticObject π X) (S : Finset ℕ) :
     ∑ i ∈ S, M.idxProj {i} = M.idxProj ↑S := by
   induction S using Finset.induction_on with
-  | empty => exact hom_ext fun j ↦ by simp
+  | empty => exact hom_ext fun j ↦ by simp only [Finset.sum_empty, zero_val, Finset.coe_empty,
+      diagProj_val, Set.mem_empty_iff_false, ↓reduceIte, Matrix.diagonal_zero]
   | insert a S ha ih =>
     rw [Finset.sum_insert ha, ih]
     refine hom_ext fun j ↦ ?_
     rcases eq_or_ne j a with rfl | h
-    · simp [ha]
-    · simp [h]
+    · simp only [add_val, diagProj_val, Set.mem_singleton_iff, ↓reduceIte, Matrix.diagonal_one,
+        SetLike.mem_coe, ha, Matrix.diagonal_zero, add_zero, Finset.coe_insert, Set.mem_insert_iff,
+        or_false]
+    · simp only [add_val, diagProj_val, Set.mem_singleton_iff, h, ↓reduceIte, Matrix.diagonal_zero,
+        SetLike.mem_coe, zero_add, Finset.coe_insert, Set.mem_insert_iff, false_or]
 
 /-- The based summand on the indices in `s`. -/
 abbrev idxRestrict (M : AsymptoticObject π X) (s : Set ℕ) : AsymptoticObject π X :=
@@ -125,7 +129,7 @@ lemma rank_eq_zero_of_idxProj (h : M.idxProj s = 𝟙 M) {j : ℕ} (hj : j ∉ s
 lemma idxProj_eq_id (h : ∀ j ∉ s, M.rank j = 0) : M.idxProj s = 𝟙 M :=
   hom_ext fun j ↦ by
     by_cases hj : j ∈ s
-    · simp [hj]
+    · simp only [diagProj_val, hj, ↓reduceIte, Matrix.diagonal_one, id_val]
     · ext a; have := a.1.2; have := h j hj; omega
 
 lemma idxEmb_incl_proj_eq_zero (M : AsymptoticObject π X) (h : Disjoint s t) :
@@ -187,7 +191,8 @@ lemma quotLift_proj (h : Function.Injective (𝕃.map F.incl n)) {Q : Type*} [Ad
   have : (QuotientAddGroup.quotientKerEquivOfSurjective _
       (𝕃.proj_surjective_of_injective F h)).symm (𝕃.map F.proj (n + 1) y) = (y : _ ⧸ _) :=
     (AddEquiv.symm_apply_eq _).mpr rfl
-  simp [quotLift, this]
+  simp only [quotLift, AddEquiv.toAddMonoidHom_eq_coe, AddMonoidHom.coe_comp,
+      AddMonoidHom.coe_ofClass, Function.comp_apply, this, QuotientAddGroup.lift_mk]
 
 end LowerLTheory
 
@@ -382,8 +387,8 @@ lemma factorsThrough_finSupp_iff {M N : prodFreeQG G} (f : M ⟶ N) :
       refine AsymptoticObject.hom_ext fun j ↦ ?_
       erw [AsymptoticObject.comp_val, idem_val]
       by_cases hj : j < m
-      · simp [hj]
-      · simp [hj, hm j (not_lt.mp hj)]
+      · simp only [Set.mem_Iio, hj, ↓reduceIte, Matrix.one_mul]
+      · simp only [hm j (not_lt.mp hj), Set.mem_Iio, hj, ↓reduceIte, Matrix.mul_zero]
     rw [this]
     exact FactorsThrough.of_mem (finSuppIn_res N m) _ _
 
@@ -423,7 +428,7 @@ def pointChange : asymptoticInvCat π PUnit ⟶ asymptoticInvCat π' PUnit :=
   (pointIso G π).inv ≫ (pointIso G π').hom
 
 lemma toPoint_pointChange : toPoint G π ≫ pointChange π π' = toPoint G π' := by
-  simp [toPoint, pointChange]
+  simp only [toPoint, pointChange, assoc, Iso.hom_inv_id_assoc]
 
 end Point
 
@@ -448,7 +453,9 @@ lemma cls_eq_sum_map {ι : Type*} (s : Finset ι) {Φ : ι → (A ⟶ A)}
   have horth : ∀ i j, i ≠ j → retractIdem (inc i) P ≫ retractIdem (inc j) P = 0 :=
     fun i j hij ↦ by
       ext
-      simp
+      simp only [SymPoincare.map_C, Functor.mapHomologicalComplex_obj_X, InvCat.id_F,
+          Functor.id_obj, HomologicalComplex.comp_f, NatTrans.mapHomologicalComplex_app_f,
+          HomologicalComplex.zero_f]
       erw [NatTrans.comp_app, NatTrans.comp_app]
       simp only [Category.assoc]
       erw [reassoc_of% (hne i j hij), zero_comp, comp_zero]
@@ -484,7 +491,7 @@ variable (G) in
       map {M N} f := ObjectProperty.homMk (inc M {i} ≫ f ≫ prj N {i})
       map_id M := ObjectProperty.hom_ext _ <| by
         change inc M {i} ≫ 𝟙 M ≫ prj M {i} = 𝟙 _
-        simp
+        simp only [id_comp, inc_prj]
       map_comp {M N P} f g := ObjectProperty.hom_ext _ <| by
         change inc M {i} ≫ (f ≫ g) ≫ prj P {i} =
           (inc M {i} ≫ f ≫ prj N {i}) ≫ inc N {i} ≫ g ≫ prj P {i}
@@ -646,7 +653,7 @@ lemma isIndexwise_forgetQG : IsIndexwise (forgetQG G) := fun M s ↦
     erw [forgetHom_val, idem_val, idem_val]
     split_ifs
     · convert Matrix.submatrix_one_equiv _
-    · simp
+    · simp only [Matrix.submatrix_zero, Pi.zero_apply]
 
 lemma toPoint_forget {H : Type*} [Group H] (π : ∀ i, G i →* H) :
     toPoint G π ≫ (AsymptoticCategory.forgetInv : asymptoticInvCat π PUnit ⟶ _) =
@@ -660,9 +667,9 @@ end Indexwise
 /-- Eventually zero families, `⊕ᵢ Mᵢ ⊂ ∏ᵢ Mᵢ`. -/
 def tailSubgroup (M : ℕ → Type*) [∀ i, AddCommGroup (M i)] : AddSubgroup (∀ i, M i) where
   carrier := {x | ∀ᶠ i in atTop, x i = 0}
-  add_mem' hx hy := (hx.and hy).mono fun i h ↦ by simp [h.1, h.2]
+  add_mem' hx hy := (hx.and hy).mono fun i h ↦ by simp only [Pi.add_apply, h.1, h.2, add_zero]
   zero_mem' := .of_forall fun _ ↦ rfl
-  neg_mem' hx := hx.mono fun i h ↦ by simp [h]
+  neg_mem' hx := hx.mono fun i h ↦ by simp only [Pi.neg_apply, h, neg_zero]
 
 /-- `∏ᵢ Mᵢ / ⊕ᵢ Mᵢ`. -/
 abbrev Tail (M : ℕ → Type*) [∀ i, AddCommGroup (M i)] : Type _ := (∀ i, M i) ⧸ tailSubgroup M
@@ -675,7 +682,7 @@ variable {M M' : ℕ → Type*} [∀ i, AddCommGroup (M i)] [∀ i, AddCommGroup
 def map (f : ∀ i, M i →+ M' i) : Tail M →+ Tail M' :=
   QuotientAddGroup.map _ _ (AddMonoidHom.pi fun i ↦ (f i).comp (Pi.evalAddMonoidHom M i))
     fun x (hx : ∀ᶠ i in atTop, x i = 0) ↦ show ∀ᶠ i in atTop, f i (x i) = 0 from
-      hx.mono fun i h ↦ by simp [h]
+      hx.mono fun i h ↦ by simp only [h, map_zero]
 
 @[simp]
 lemma map_mk (f : ∀ i, M i →+ M' i) (x : ∀ i, M i) :

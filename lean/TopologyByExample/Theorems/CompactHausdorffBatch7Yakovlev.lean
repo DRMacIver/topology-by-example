@@ -60,8 +60,8 @@ private lemma continuous_coordRetract {Γ : Type u} (A : Set Γ) :
   classical
   refine continuous_pi fun γ ↦ ?_
   by_cases hγ : γ ∈ A
-  · simpa [coordRetract, hγ] using continuous_apply γ
-  · simpa [coordRetract, hγ] using continuous_const
+  · simpa only [coordRetract, hγ, ↓reduceIte] using continuous_apply γ
+  · simpa only [coordRetract, hγ, ↓reduceIte] using continuous_const
 
 /-- Retraction Lemma: if `S ⊆ Γ → ℝ` is closed and `A ⊆ Γ` is closed under `witnessSupp S` on
 lists with coordinates in `A`, then `coordRetract A` maps `S` into `S`. -/
@@ -115,7 +115,7 @@ private lemma coordRetract_mem_of_closed {Γ : Type u} {S : Set (Γ → ℝ)} (h
   · have hy0 : y γ = 0 := by
       by_contra hne0
       exact hγA (hysupp hne0)
-    have hr0 : coordRetract A x γ = 0 := by simp [coordRetract, hγA]
+    have hr0 : coordRetract A x γ = 0 := by simp only [coordRetract, hγA, ↓reduceIte]
     rw [hy0, ← hr0]
     exact mem_of_mem_nhds (hO γ)
 
@@ -146,7 +146,8 @@ private lemma mk_dualStep_le {Γ : Type u} {X K : Set (Γ → ℝ)}
   have hlist_le : #(List (B × ℚ × ℚ)) ≤ μ := by
     have hprod : #(B × ℚ × ℚ) ≤ μ := by
       have h1 : #(B × ℚ × ℚ) = #B * (ℵ₀ * ℵ₀) := by
-        simp [Cardinal.mk_prod]
+        simp only [mk_prod, Cardinal.lift_uzero, mk_eq_aleph0, lift_aleph0, Std.le_refl,
+            mul_aleph0_eq]
       rw [h1]
       calc #B * (ℵ₀ * ℵ₀) = #B * ℵ₀ := by rw [Cardinal.mul_aleph0_eq le_rfl]
         _ ≤ μ * μ := mul_le_mul' (le_max_left _ _) hμinf
@@ -165,7 +166,7 @@ private lemma mk_dualStep_le {Γ : Type u} {X K : Set (Γ → ℝ)}
       _ ≤ Cardinal.sum (fun _ : List (B × ℚ × ℚ) ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun L ↦ Cardinal.le_aleph0_iff_set_countable.2
             ((hsupp_cnt X hXcnt _).union (hsupp_cnt K hKcnt _))
-      _ = #(List (B × ℚ × ℚ)) * ℵ₀ := by simp
+      _ = #(List (B × ℚ × ℚ)) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ * μ := mul_le_mul' hlist_le hμinf
       _ = μ := Cardinal.mul_eq_self hμinf
   calc #(dualStep X K B)
@@ -267,13 +268,15 @@ private theorem exists_continuous_good_filtration {Γ : Type u} {κ : Cardinal.{
   let succI (α : I) : I := Ordinal.ToType.mk ⟨Order.succ (toOrd α), hlim.succ_lt (htoOrd_lt α)⟩
   have hbot_le : ∀ α : I, botI ≤ α := fun α ↦ by
     rw [← htoOrd_mono.le_iff_le]
-    simp [toOrd, botI]
+    simp only [OrderIso.symm_apply_apply, zero_le, toOrd, botI]
   have hlt_succ : ∀ α : I, α < succI α := fun α ↦ by
     rw [← htoOrd_mono.lt_iff_lt]
-    simp [toOrd, succI]
+    simp only [succ_eq_add_one, OrderIso.symm_apply_apply, lt_add_iff_pos_right, lt_one_iff, toOrd,
+        succI]
   have hsucc_le : ∀ α β : I, succI α ≤ β ↔ α < β := fun α β ↦ by
     rw [← htoOrd_mono.le_iff_le, ← htoOrd_mono.lt_iff_lt]
-    simp [toOrd, succI]
+    simp only [succ_eq_add_one, OrderIso.symm_apply_apply, add_one_le_iff, Subtype.coe_lt_coe,
+        OrderIso.lt_iff_lt, toOrd, succI]
   have hsucc_inj : Injective succI := fun α β hEq ↦ by
     have h1 := Subtype.mk.inj (Ordinal.ToType.mk.injective hEq)
     exact htoOrd_mono.injective (Order.succ_injective h1)
@@ -289,7 +292,7 @@ private theorem exists_continuous_good_filtration {Γ : Type u} {κ : Cardinal.{
   have hA_eq : ∀ α : I, A α = recStep α (fun β _ ↦ A β) :=
     fun α ↦ wellFounded_lt.fix_eq recStep α
   have hA_bot : A botI = dualCl X K ∅ := by
-    rw [hA_eq botI]; simp [recStep]
+    rw [hA_eq botI]; simp only [iUnion_coe_set, mem_Iio, dite_eq_ite, ↓reduceIte, recStep]
   have hA_succ : ∀ β : I, A (succI β) = dualCl X K (insert (e β) (A β)) := fun β ↦ by
     have h0 : succI β ≠ botI := ne_of_gt (lt_of_le_of_lt (hbot_le β) (hlt_succ β))
     have hsucc : ∃ γ : I, succI β = succI γ := ⟨β, rfl⟩
@@ -389,7 +392,7 @@ private theorem exists_continuous_good_filtration {Γ : Type u} {κ : Cardinal.{
                   (ih β.val (mem_Iio.1 β.property)).2.2.trans
                     (max_le_max_right _ (Cardinal.mk_le_mk_of_subset
                       (Iio_subset_Iio (mem_Iio.1 β.property).le)))
-              _ = #(Iio α) * μ := by simp
+              _ = #(Iio α) * μ := by simp only [sum_const, lift_eq_id, id_eq]
               _ ≤ μ * μ := mul_le_mul' (le_max_left _ _) le_rfl
               _ = μ := Cardinal.mul_eq_self hμinf
   refine ⟨I, inferInstance, inferInstance, botI, succI, A, hbot_le, hlt_succ, hsucc_le,
@@ -455,7 +458,7 @@ private lemma exists_min_retract_stage {Γ : Type u} {X : Set (Γ → ℝ)} {U :
         apply Subtype.ext; funext γ
         by_cases hγ : γ ∈ A β
         · have hγs : γ ∈ A (succI β) := hAmono (hlt_succ β).le hγ
-          simp [r, coordRetract, hγ, hγs]
+          simp only [coordRetract, hγ, ↓reduceIte, hγs, r]
         · have h0' : (r (succI β) x).val γ = 0 := by by_contra hne; exact hγ (hsub hne)
           simp only [r, coordRetract, hγ, ↓reduceIte]
           exact h0'.symm
@@ -496,10 +499,12 @@ private lemma exists_min_retract_stage {Γ : Type u} {X : Set (Γ → ℝ)} {U :
       by_cases hγA₀ : γ ∈ A α₀
       · have hγβ₀ : γ ∈ A β₀ := hβ₀cov γ ((hF'fin.inter_of_left (A α₀)).mem_toFinset.2
           ⟨hγF', hγA₀⟩)
-        have hEq : (r β₀ x).val γ = (r α₀ x).val γ := by simp [r, coordRetract, hγβ₀, hγA₀]
+        have hEq : (r β₀ x).val γ = (r α₀ x).val γ := by simp only [coordRetract, hγβ₀, ↓reduceIte,
+            hγA₀, r]
         rw [hEq]; exact mem_of_mem_nhds (hP' γ)
       · have hγnotβ₀ : γ ∉ A β₀ := fun h ↦ hγA₀ (hAmono hβ₀lt.le h)
-        have hEq : (r β₀ x).val γ = (r α₀ x).val γ := by simp [r, coordRetract, hγnotβ₀, hγA₀]
+        have hEq : (r β₀ x).val γ = (r α₀ x).val γ := by simp only [coordRetract, hγnotβ₀,
+            ↓reduceIte, hγA₀, r]
         rw [hEq]; exact mem_of_mem_nhds (hP' γ)
 
 /-- Core inductive theorem: every open subset of a compact subspace of `Σ(ℝ^Γ)` admits a

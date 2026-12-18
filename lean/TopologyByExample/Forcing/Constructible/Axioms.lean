@@ -42,8 +42,9 @@ private theorem envOfList_mem {l : List ZFSet.{u}} (hl : ∀ p ∈ l, p ∈ M) (
     envOfList l i ∈ M := by
   unfold envOfList
   by_cases hi : i < l.length
-  · simp [List.getD, hi, hl _ (List.getElem_mem hi)]
-  · simp [List.getD, List.getElem?_eq_none (Nat.le_of_not_lt hi), TransitiveModel.empty_mem M]
+  · simp only [List.getD, hi, getElem?_pos, Option.getD_some, hl _ (List.getElem_mem hi)]
+  · simp only [List.getD, List.getElem?_eq_none (Nat.le_of_not_lt hi), Option.getD_none,
+      TransitiveModel.empty_mem M]
 
 /-- Convert a `PureDelta0` predicate with parameters `l` in `M` into a `Definable1 M`. -/
 theorem PureDelta0.toDefinable1 {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P)
@@ -2054,7 +2055,7 @@ theorem condensation_skolemHull (hAx : SatisfiesAxLProp M) {lam : Ordinal.{u}}
   have hImgMem : ∀ z, z ∈ lStage β ↔
       ∃ x ∈ H, mostowskiCollapse { z : ZFSet.{u} | z ∈ H } x = z := fun z => by
     have h := Set.ext_iff.mp hImgEq z
-    simpa [Set.mem_image] using h.symm
+    simpa only [SetLike.setOfPred_mem_eq, SetLike.mem_coe, Set.mem_image] using h.symm
   have hRanEq : ran (mostowskiCollapseGraph H) = lStage β := by
     ext z
     rw [mem_ran, hImgMem]
@@ -3012,7 +3013,8 @@ theorem exists_stage_injection_omega (hAx : SatisfiesAxLProp M) {α : ZFSet.{u}}
       ZFSet.pair a b ∈ H ∧ π (ZFSet.pair a b) = ZFSet.pair a b := fun a b haH hbH hpa hpb => by
     have h1 := hFixUpair a a haH haH hpa hpa
     have h2 := hFixUpair a b haH hbH hpa hpb
-    have hEqSing : ({a, a} : ZFSet.{u}) = {a} := by ext z; simp
+    have hEqSing : ({a, a} : ZFSet.{u}) = {a} := by ext z; simp only [ZFSet.pair_eq_singleton,
+        ZFSet.mem_singleton]
     rw [hEqSing] at h1
     simpa [ZFSet.pair] using hFixUpair {a} {a, b} h1.1 h2.1 h1.2 h2.2
   have hFixα : π α = α := by
@@ -3282,10 +3284,15 @@ private theorem diamondStar_unbounded_step_mem_def {X β₀ : ZFSet.{u}}
       have hInt : interleave ρ σ' ∘ re = interleave (fun | 0 => n | 1 => r | _ => ρ 0) σ := by
         funext i
         rcases i with _ | _ | _ | _ | i
-        · simp [re, interleave, σ']
-        · simp [re, interleave, σ']
-        · simp [re, interleave, σ']
-        · simp [re, interleave, σ']
+        · simp only [Function.comp_apply, interleave, Nat.mod_succ, one_ne_zero, ↓reduceIte,
+            Nat.reduceDiv, Nat.zero_mod, Nat.zero_div, σ', re]
+        · simp only [zero_add, Function.comp_apply, interleave, Nat.mod_succ, one_ne_zero,
+            ↓reduceIte, Nat.reduceAdd, Nat.reduceMod, Nat.reduceDiv, σ', re]
+        · simp only [zero_add, Nat.reduceAdd, Function.comp_apply, interleave, Nat.reduceMod,
+            one_ne_zero, ↓reduceIte, Nat.reduceDiv, Nat.mod_self, Order.lt_two_iff, zero_le,
+            Nat.div_self, σ', re]
+        · simp only [zero_add, Nat.reduceAdd, Function.comp_apply, interleave, Nat.reduceMod,
+            one_ne_zero, ↓reduceIte, Nat.reduceDiv, σ', re]
         · simp only [Function.comp_apply, re]
           split_ifs with he
           · have hdiv : (i + 4) / 2 ≥ 2 := by omega
@@ -3345,7 +3352,8 @@ private theorem union_omega_succ_mem_aleph1 {α₀ : ZFSet.{u}} (hα₀ : α₀ 
         ext z; rw [ZFSet.mem_union]
         exact ⟨fun h => h.elim (fun hz => isOrdinal_omega.isTransitive _ hlt hz) id, Or.inr⟩
       rw [heq']; exact alephNatIn_mem_succ 0
-    · have heq' : α₀ ∪ ZFSet.omega.{u} = ZFSet.omega.{u} := by ext z; simp [heq]
+    · have heq' : α₀ ∪ ZFSet.omega.{u} = ZFSet.omega.{u} := by ext z; simp only [heq,
+        ZFSet.mem_union, or_self]
       rw [heq']; exact alephNatIn_mem_succ 0
     · have heq' : α₀ ∪ ZFSet.omega.{u} = α₀ := by
         ext z; rw [ZFSet.mem_union]
@@ -4367,7 +4375,7 @@ private theorem isClubIn_closedUnder_omega_prod_unbounded {φ : ZFSet.{u}} (hφM
             ext z; rw [ZFSet.mem_union]
             exact ⟨fun h => h.elim (fun hz => (hω1Ord.mem hδω1).isTransitive _ hlt hz) id, Or.inr⟩
           rw [this]; exact hδω1
-        · have : bound = δ := by ext z; simp [bound, β, heq]
+        · have : bound = δ := by ext z; simp only [heq, ZFSet.mem_union, or_self, bound, β]
           rw [this]; exact hδω1
         · have : bound = β := by
             ext z; rw [ZFSet.mem_union]

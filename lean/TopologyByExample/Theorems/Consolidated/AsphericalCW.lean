@@ -46,7 +46,7 @@ public theorem with_cyclic_action {G E X : Type*} [Group G] [TopologicalSpace E]
     { vadd := fun k e ↦ g ^ k.val • e
       zero_vadd := fun e ↦ by
         change g ^ (0 : ZMod (orderOf g)).val • e = e
-        simp
+        simp only [ZMod.val_zero, pow_zero, one_smul]
       add_vadd := fun a b e ↦ by
         change g ^ (a + b).val • e = g ^ a.val • (g ^ b.val • e)
         rw [ZMod.val_add, pow_mod_orderOf, pow_add, mul_smul] }
@@ -119,7 +119,7 @@ theorem cob_hom (φ : A →+ B) (f : List E → A) (l : List E) :
 theorem cob_add (f g : List E → A) (l : List E) :
     cob (f + g) l = cob f l + cob g l := by
   induction l generalizing f g with
-  | nil => simp
+  | nil => simp only [cob_nil, add_zero]
   | cons x xs ih =>
     simp only [cob_cons]
     change f xs + g xs - cob ((fun l ↦ f (x :: l)) + fun l ↦ g (x :: l)) xs = _
@@ -129,7 +129,7 @@ theorem cob_add (f g : List E → A) (l : List E) :
 theorem cob_sub_apply (f g : List E → A) (l : List E) :
     cob (fun m ↦ f m - g m) l = cob f l - cob g l := by
   induction l generalizing f g with
-  | nil => simp
+  | nil => simp only [cob_nil, sub_self]
   | cons x xs ih =>
     simp only [cob_cons]
     rw [ih, sub_sub_sub_comm]
@@ -309,7 +309,7 @@ variable {p : ℕ}
 @[expose] def op (p : ℕ) [NeZero p] : Bool → V p →+ V p
   | true => {
       toFun v _ := ∑ i, v i
-      map_zero' := by ext i; simp
+      map_zero' := by ext i; simp only [Pi.zero_apply, sum_const_zero]
       map_add' := by intro v w; ext i; exact sum_add_distrib }
   | false => AddMonoidHom.id _ - rot 1
 
@@ -321,11 +321,11 @@ private theorem rot_rot (k j : ZMod p) (v : V p) :
 private def splitBase : Bool → V p →+ V p
   | true => {
       toFun v i := if i = 0 then v 0 else 0
-      map_zero' := by ext i; simp
+      map_zero' := by ext i; simp only [Pi.zero_apply, ite_self]
       map_add' := by intro v w; ext i; by_cases hi : i = 0 <;> simp [hi] }
   | false => {
       toFun v i := ∑ a ∈ range (i.val + 1), v (a : ZMod p)
-      map_zero' := by ext i; simp
+      map_zero' := by ext i; simp only [Pi.zero_apply, sum_const_zero]
       map_add' := by intro v w; ext i; exact sum_add_distrib }
 
 /-- A right inverse on the previous kernel, with the splitting based at coordinate `k`. -/
@@ -422,7 +422,7 @@ private theorem op_splitBase (b : Bool) (v : V p) (h : op p (!b) v = 0) :
       exact (sub_eq_zero.mp hj).symm
     change (∑ j : ZMod p, if j = 0 then v 0 else 0) = v i
     rw [Finset.sum_ite_eq' _ _ _]
-    simp [constant_of_rot_one v hrot i]
+    simp only [mem_univ, ↓reduceIte, constant_of_rot_one v hrot i]
 
 /-- The marked splitting is a right inverse of the operator on the previous kernel. -/
 theorem op_split (b : Bool) (k : ZMod p) (v : V p) (h : op p (!b) v = 0) :
@@ -485,12 +485,12 @@ private noncomputable def cubeToCell (n : ℕ) : (Fin n → I) ≃ₜ ClosedCell
   left_inv x := by
     funext i
     apply Subtype.ext
-    dsimp
+    dsimp only
     ring
   right_inv x := by
     apply Subtype.ext
     funext i
-    dsimp
+    dsimp only
     ring
   continuous_toFun := by fun_prop
   continuous_invFun := by
@@ -548,7 +548,8 @@ theorem contract_cell {Y : Type*} [TopologicalSpace Y] [SimplyConnectedSpace Y] 
   · intro x
     change H (0, e.symm x) = f x
     rw [H.apply_zero]
-    simp [p]
+    simp only [ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap,
+        Homeomorph.apply_symm_apply, p]
   · intro x
     exact H.apply_one (e.symm x)
   · intro x
@@ -556,7 +557,8 @@ theorem contract_cell {Y : Type*} [TopologicalSpace Y] [SimplyConnectedSpace Y] 
     have ha : e.symm a ∈ Cube.boundary (Fin n) := by
       apply (cubeToCell_boundary (e.symm a)).mpr
       change (e (e.symm a)).val ∈ sphere _ _
-      simp [a]
+      simp only [Homeomorph.apply_symm_apply, mem_sphere_iff_norm, sub_zero, norm_eq_of_mem_sphere,
+          a]
     ext t
     exact H.eq_snd t ha
 
@@ -733,11 +735,13 @@ private def sheet (e : (proj (x := x)) ⁻¹' U) : Label x y :=
 
 private theorem sectionAt_sheet (e : (proj (x := x)) ⁻¹' U) :
     sectionAt r (sheet r e) ⟨e.val.proj, e.property⟩ = e.val := by
-  simp [sectionAt, sheet]
+  simp only [sectionAt, sheet, Path.Homotopic.Quotient.trans_assoc,
+      Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.trans_refl]
 
 private theorem sheet_sectionAt (a : Label x y) (z : U) :
     sheet r ⟨sectionAt r a z, z.property⟩ = a := by
-  simp [sectionAt, sheet]
+  simp only [sheet, sectionAt, Std.le_refl, coe_inclusion, Path.Homotopic.Quotient.trans_assoc,
+      Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.trans_refl]
 
 private theorem sectionAt_follow (hT : TrivialPaths U) (a : Label x y) (z w : U)
     (p : Path z.val w.val) (hp : ∀ t, p t ∈ U) :
@@ -927,7 +931,7 @@ private theorem cob_sub (f g : List E → V) (l : List E) :
 private theorem prism_sub (u v : E → E) (f g : List E → V) (l : List E) :
     prism u v (f - g) l = prism u v f l - prism u v g l := by
   induction l generalizing f g with
-  | nil => simp [prism]
+  | nil => simp only [prism, sub_self]
   | cons x xs ih =>
     simp only [prism]
     change f _ - g _ - prism u v ((fun l ↦ f (u x :: l)) - fun l ↦ g (u x :: l)) xs = _
@@ -937,7 +941,7 @@ private theorem prism_sub (u v : E → E) (f g : List E → V) (l : List E) :
 private theorem cob_prism_add_prism_cob (u v : E → E) (f : List E → V) (l : List E) :
     cob (prism u v f) l + prism u v (cob f) l = f (l.map v) - f (l.map u) := by
   induction l generalizing f with
-  | nil => simp [prism]
+  | nil => simp only [cob_nil, prism, add_zero, List.map_nil, sub_self]
   | cons x xs ih =>
     let fx : List E → V := fun l ↦ f (u x :: l)
     let fxy : List E → V := fun l ↦ f (u x :: v x :: l)
@@ -1069,8 +1073,8 @@ public theorem compact_primitive [TopologicalSpace E] [ContractibleSpace E]
     | zero =>
       refine ⟨0, fun x _ ↦ ⟨univ, univ_mem, fun l _ ↦ ?_⟩⟩
       have hz : cob (0 : List E → V) l = 0 := by
-        simpa using (cob_sub f f l)
-      simp [hu₀, hz]
+        simpa only [sub_self] using (cob_sub f f l)
+      simp only [hu₀, List.map_id_fun, id_eq, sub_self, hz]
     | succ n ih =>
       obtain ⟨g, hg⟩ := ih
       let p := prism (u (n + 1)) (u n) f
@@ -1218,13 +1222,16 @@ private theorem cob_start (l : List E) : cob (start p) l = 0 := by
   | cons x xs =>
     rw [cob_cons]
     cases xs with
-    | nil => simp [start]
+    | nil => simp only [start, List.length_nil, zero_ne_one, ↓reduceIte, List.length_cons,
+        Nat.add_eq_right, List.length_eq_zero_iff, cob_nil, sub_self]
     | cons y ys =>
       rw [cob_cons]
-      have hxy : start p (y :: ys) = start p (x :: ys) := by simp [start]
+      have hxy : start p (y :: ys) = start p (x :: ys) := by simp only [start, List.length_cons,
+          Nat.add_eq_right, List.length_eq_zero_iff]
       have hzero : (fun m : List E ↦ start p (x :: y :: m)) = 0 := by
         funext m
-        simp [start]
+        simp only [start, List.length_cons, Nat.add_eq_right, Nat.add_eq_zero_iff,
+            List.length_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Pi.zero_apply]
       rw [hxy, hzero, cob_zero_apply, sub_zero, sub_self]
 
 variable [NeZero p]
@@ -1369,8 +1376,8 @@ private theorem trivialPaths_image {U : Set X} {V : Set U} (ht : TrivialPaths V)
   have hsub : Subtype.val '' V ⊆ U := image_subset_iff.mpr fun y _ ↦ y.property
   have hp' : ∀ t, p t ∈ U := fun t ↦ hsub (hp t)
   have hq' : ∀ t, q t ∈ U := fun t ↦ hsub (hq t)
-  have ha : a ∈ U := by simpa using hp' 0
-  have hb : b ∈ U := by simpa using hp' 1
+  have ha : a ∈ U := by simpa only [Path.source] using hp' 0
+  have hb : b ∈ U := by simpa only [Path.target] using hp' 1
   let r : Path (⟨a, ha⟩ : U) ⟨b, hb⟩ :=
     ⟨⟨fun t ↦ ⟨p t, hp' t⟩, p.continuous.subtype_mk _⟩,
       Subtype.ext p.source, Subtype.ext p.target⟩
@@ -1451,18 +1458,18 @@ variable {x y z : X}
 
 private theorem mk_inj {a b : Path.Homotopic.Quotient x y}
     (h : (⟨y, a⟩ : PathCover x) = ⟨y, b⟩) : a = b := by
-  simpa using h
+  simpa only [mk.injEq, heq_eq_eq, true_and] using h
 
 private theorem mk_cast (a : Path.Homotopic.Quotient x y) (h : z = y) :
     (⟨z, a.cast rfl h⟩ : PathCover x) = ⟨y, a⟩ := by
   subst z
-  simp
+  simp only [Path.Homotopic.Quotient.cast_rfl_rfl]
 
 private theorem trans_cast (a : Path.Homotopic.Quotient x y)
     (b : Path.Homotopic.Quotient y z) {u v} (hu : u = y) (hv : v = z) :
     (a.cast rfl hu).trans (b.cast hu hv) = (a.trans b).cast rfl hv := by
   subst u v
-  simp
+  simp only [Path.Homotopic.Quotient.cast_rfl_rfl]
 
 /-- The lift obtained by continuing a path class along the successive initial
 segments of a path. -/
@@ -1572,7 +1579,8 @@ instance : IsCancelSMul (FundamentalGroup X x) (PathCover x) where
     have eq := mk_inj (a := g.asHom.symm.trans e.route)
       (b := h.asHom.symm.trans e.route) he
     have he' : g.asHom.symm = h.asHom.symm := by
-      simpa using congrArg (·.trans e.route.symm) eq
+      simpa only [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
+          Path.Homotopic.Quotient.trans_refl] using congrArg (·.trans e.route.symm) eq
     apply inv_injective
     exact congrArg FundamentalGroup.fromPath he'
 
@@ -1753,7 +1761,7 @@ private theorem equiv_primitive (K : Set E) (hK : IsCompact K) :
   rw [Pi.sub_apply, hf] at h'
   have h0 := congrFun h' 0
   change f l (0 - -i) - cob g (l.map (-i +ᵥ ·)) 0 = 0 at h0
-  simpa using h0
+  simpa only [sub_neg_eq_add, zero_add] using h0
 
 /-- Undo the marked splittings, retaining a local coboundary modulo the
 current cyclic operator. -/
@@ -1795,7 +1803,7 @@ private theorem descend (cs : List (E → ZMod p))
     change f l - op p b (cob s l) = 0
     rw [← he, map_sub, show op p b (g l) = f l from hgf l,
       show op p b (op p (!b) (t l)) = 0 by simpa using op_op (!b) (t l)]
-    simp
+    simp only [sub_zero, sub_self]
 
 /-- On a contractible space there is no finite family of equivariant colourings
 with at least one locally constant at each point. -/
@@ -1809,7 +1817,8 @@ theorem no_colors (hp : 1 < p) (cs : List (E → ZMod p))
   obtain ⟨U, hu, hU⟩ := h x rfl
   have he := hU [x] (by simpa using mem_of_mem_nhds hu)
   apply norm_ne_one hp (t []) (ht 1 []).symm
-  simpa [start, sub_eq_zero] using (sub_eq_zero.mp he).symm
+  simpa only [cob_cons, cob_nil, sub_zero, start, List.length_cons, List.length_nil, zero_add,
+      ↓reduceIte] using (sub_eq_zero.mp he).symm
 
 end Cyclic
 
@@ -1923,7 +1932,7 @@ theorem glue_layer [CompactSpace X] (hp : IsCoveringMap p) (g : E → Z)
   let G (e : E) := if h : ∃ z, R e z then h.choose else g e
   have h_old : EqOn G g (stage p n) := by
     intro e he
-    dsimp [G]
+    dsimp only [G]
     split
     · rename_i h
       obtain ⟨i, b, hb, x, rfl, hx⟩ := h.choose_spec
@@ -2029,7 +2038,8 @@ private theorem shrink_stage [T2Space X] [hX : CWComplex (univ : Set X)]
       ∀ e ∈ stage p n, G e 0 = f e ∧ G e 1 = y := by
   induction n with
   | zero =>
-    have he : stage p 0 = ∅ := by simp [stage, CWComplex.skeletonLT_zero_eq_empty]
+    have he : stage p 0 = ∅ := by simp only [stage, CharP.cast_eq_zero,
+        CWComplex.skeletonLT_zero_eq_empty, preimage_empty]
     rw [he]
     exact ⟨fun _ ↦ .const _ y, continuous_const.continuousOn, by simp⟩
   | succ n ih =>

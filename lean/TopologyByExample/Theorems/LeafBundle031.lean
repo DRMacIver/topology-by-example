@@ -732,7 +732,7 @@ theorem kTwoHausdorff_prod [CompactTests.KTwoHausdorff X] [CompactTests.KTwoHaus
       (continuous_snd.comp hf) (continuous_snd.comp hg)
     convert h₁.inter h₂ using 1
     ext z
-    simp [Prod.ext_iff]
+    simp only [Prod.ext_iff, mem_ofPred_eq, mem_inter_iff]
 
 /-- If `X × Y` is `k₂`-Hausdorff and `Y` is nonempty, then `X` is `k₂`-Hausdorff. -/
 theorem kTwoHausdorff_of_prod_left [Nonempty Y] [CompactTests.KTwoHausdorff (X × Y)] :
@@ -759,7 +759,7 @@ theorem weakHausdorff_of_prod_left [Nonempty Y] [WeakHausdorffSpace (X × Y)] :
       (hg.prodMk continuous_const)
     have he : range g = (fun x : X ↦ (x, y)) ⁻¹' range fun z ↦ (g z, y) := by
       ext x
-      simp
+      simp only [mem_range, mem_preimage, Prod.mk.injEq, and_true]
     rw [he]
     exact h.preimage (continuous_id.prodMk continuous_const)
 
@@ -772,7 +772,7 @@ theorem weakHausdorff_of_prod_right [Nonempty X] [WeakHausdorffSpace (X × Y)] :
       (continuous_const.prodMk hg)
     have he : range g = (fun y : Y ↦ (x, y)) ⁻¹' range fun z ↦ (x, g z) := by
       ext y
-      simp
+      simp only [mem_range, mem_preimage, Prod.mk.injEq, true_and]
     rw [he]
     exact h.preimage (continuous_const.prodMk continuous_id)
 
@@ -800,7 +800,7 @@ theorem semi_prod [Develop.Semi X] [Develop.Semi Y] : Develop.Semi (X × Y) := b
       have b : d₂ p.2 q.2 = 0 := le_antisymm (h ▸ le_max_right _ _) (h₂.1 _ _)
       exact Prod.ext ((h₁.2.2 _ _).mp a) ((h₂.2.2 _ _).mp b)
     · rintro rfl
-      simp [(h₁.2.2 _ _).mpr rfl, (h₂.2.2 _ _).mpr rfl]
+      simp only [(h₁.2.2 _ _).mpr rfl, (h₂.2.2 _ _).mpr rfl, max_self]
   · rintro ⟨x, y⟩
     rw [nhds_prod_eq]
     refine ((hb₁ x).prod_same_index (hb₂ y) fun {i j} hi hj ↦
@@ -809,7 +809,7 @@ theorem semi_prod [Develop.Semi X] [Develop.Semi Y] : Develop.Semi (X × Y) := b
         fun a (ha : d₂ y a < min i j) ↦ ha.trans_le (min_le_right i j)⟩).congr
       (fun _ ↦ Iff.rfl) fun r _ ↦ ?_
     ext ⟨a, b⟩
-    simp [max_lt_iff]
+    simp only [mem_prod, mem_ofPred_eq, max_lt_iff]
 
 /-- If `X × Y` is semimetrizable and `Y` is nonempty, then `X` is semimetrizable. -/
 theorem semi_of_prod_left [Nonempty Y] [Develop.Semi (X × Y)] : Develop.Semi X := by
@@ -872,7 +872,8 @@ theorem pseudonormal_of_prod_left [HasClosedPoint Y] [PseudonormalSpace (X × Y)
     ⟨isEmbedding_prodMkLeft y, ?_⟩
   have : range (fun x : X ↦ (x, y)) = univ ×ˢ {y} := by
     ext ⟨a, b⟩
-    simp [eq_comm]
+    simp only [mem_range, eq_comm, Prod.mk.injEq, exists_and_right, ↓existsAndEq, true_and,
+        mem_prod, mem_univ, mem_singleton_iff]
   rw [this]
   exact isClosed_univ.prod hy
 
@@ -1086,7 +1087,7 @@ theorem not_perfectlyNormalSpace [Uncountable ι] : ¬PerfectlyNormalSpace (Sigm
     intro i
     apply tendsto_nhds_of_eventually_eq
     filter_upwards [eventually_cofinite_ne i] with j hj
-    simp [single_apply,z,hj.symm]
+    simp only [single_apply, hj.symm, decide_false, z]
   obtain ⟨U,ho,he⟩ := (isClosed_singleton (x := z)).isGδ.eq_iInter_nat
   have hf (n) : {i : ι | single i ∉ U n}.Finite :=
     ht ((ho n).mem_nhds (mem_iInter.mp (he ▸ mem_singleton _) n))
@@ -1096,7 +1097,7 @@ theorem not_perfectlyNormalSpace [Uncountable ι] : ¬PerfectlyNormalSpace (Sigm
     rw [he]
     exact mem_iInter.mpr fun n ↦ by_contra fun hn ↦ hi (mem_iUnion.mpr ⟨n,hn⟩)
   have hh := congrArg (fun a : SigmaProduct ι ↦ a.val i) (show single i = z from h)
-  simp [z,single_apply] at hh
+  simp only [single_apply, decide_true, Bool.true_eq_false, z] at hh
 
 /-- In particular, the finite-support cube on the power set of the reals
 is not perfectly normal. -/
@@ -1378,7 +1379,7 @@ private theorem moves [CompletelyRegularSpace E] {U : Set E} (hu : IsOpen U) (a 
   have hf : Continuous f := continuous_const.sub (continuous_subtypeVal.comp hg)
   have hfr (x) : f x ∈ Icc (0 : ℝ) 1 :=
     ⟨sub_nonneg.mpr (g x).property.2, sub_le_self _ (g x).property.1⟩
-  have hfa : f a = 1 := by simp [f, hga]
+  have hfa : f a = 1 := by simp only [hga, Icc.coe_zero, sub_zero, f]
   have hsmo : IsOpen ((fun q : ℝ × E ↦ q.1 • q.2) ⁻¹' interior W) :=
     isOpen_interior.preimage (continuous_fst.smul continuous_snd)
   obtain ⟨I, D, _, hd, hi, hd0, hid⟩ := generalized_tube_lemma
@@ -1407,8 +1408,8 @@ private theorem moves [CompletelyRegularSpace E] {U : Set E} (hu : IsOpen U) (a 
         hs (a := (x + t • v, t • v)) ⟨interior_subset hy, htv⟩
       exact hx (by simpa using hm)
     have hgf : g (x + t • v) = 1 := hgz hn
-    simp [f, hgf]
-  simp [he, hz]
+    simp only [hgf, Icc.coe_one, sub_self, f]
+  simp only [he, hz, zero_smul, add_zero]
 
 end Moves
 
@@ -1468,7 +1469,7 @@ private theorem bump_away (v : E) (hv : ∃ W : Set E, IsOpen W ∧ (0 : E) ∈ 
   have hk : IsCompact K := by
     have he : K = Icc (-4 : ℝ) 4 ∩ {t | 2 ≤ |t|} := by
       ext
-      simp [K, abs_le, and_comm]
+      simp only [abs_le, and_comm, mem_ofPred_eq, mem_inter_iff, mem_Icc, K]
     rw [he]
     exact isCompact_Icc.inter_right (isClosed_le continuous_const continuous_id.abs)
   obtain ⟨W, hW, hw, hv⟩ := hv
@@ -1580,7 +1581,7 @@ theorem interval_neighbourhood [NontrivialTopology E] :
     refine eq_univ_of_forall fun x ↦ ?_
     have hm : a + (x - a) ∈ A := h (x - a) _ (ha.preimage
       (continuous_const.add continuous_id)) (by change a + 0 ∈ A; simpa using ha')
-    simpa [add_comm] using hm
+    simpa only [add_sub_cancel] using hm
   obtain ⟨F, hF, h0, hn⟩ := local_coordinate v hv
   let B := {y : E | ∀ s : I, F (y + (s : ℝ) • v) = s}
   have hb : IsClosed B := by
@@ -1594,7 +1595,7 @@ theorem interval_neighbourhood [NontrivialTopology E] :
   have hj : Continuous j := (continuous_id.sub (hF.smul continuous_const)).prodMk hF
   have he : j ∘ i = Prod.map Subtype.val Subtype.val := by
     funext ⟨y, s⟩
-    simp [j, i, y.property s]
+    simp only [Function.comp_apply, y.property s, add_sub_cancel_right, Prod.map_apply, j, i]
   have hr : range i = j ⁻¹' (B ×ˢ Icc 0 1) := by
     ext x
     constructor

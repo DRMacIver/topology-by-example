@@ -645,7 +645,7 @@ private theorem simple_mod {A N : Subgroup K} [N.Normal] (ha : ClosedNormal A)
   obtain ⟨u, hu, x, hx, rfl⟩ := Subgroup.mem_sup_of_normal_right.mp hlarge
   refine ⟨x, part_le _ hx, mem_centralMod.mpr ⟨A.mul_mem hy (A.inv_mem (hla (part_le _ hx))), ?_⟩⟩
   intro v hv
-  have hu' : u * x * x⁻¹ ∈ N := by simpa using hu
+  have hu' : u * x * x⁻¹ ∈ N := by simpa only [mul_inv_cancel_right] using hu
   exact N.mul_mem (Subgroup.Normal.conj_mem _ hu' v) (N.inv_mem hu')
 
 /-- Take the first rank cutting the identity component to zero. Modulo the
@@ -778,7 +778,7 @@ private theorem avg_map (f : X → Y) (hf : ∀ g : G, ∀ x, f (g • x) = g �
       (fun z hz ↦ congrArg Q (Finset.mem_filter.mp hz).2), Finset.sum_const,
       nsmul_eq_mul, hcard y hy]
   have he : (S.card : ℚ) = (F (f x)).card * (T.card : ℚ) := by
-    simpa using hsum (fun _ ↦ 1)
+    simpa only [Finset.sum_const, nsmul_eq_mul, mul_one] using hsum (fun _ ↦ 1)
   have hp : ((F (f x)).card : ℚ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (Finset.card_pos.mpr ⟨_, hx⟩).ne'
   unfold avg
@@ -822,7 +822,7 @@ private theorem invariant_mean (φ : Γ → ℚ) (hadd : ∀ x y, φ (x * y) = �
       ext z
       rw [ho, Finset.mem_singleton]
       exact ⟨by rintro ⟨g, rfl⟩; exact hx g, fun h ↦ ⟨1, (one_smul _ _).trans h.symm⟩⟩
-    simp [he, avg]
+    simp only [avg, he, Finset.sum_singleton, Finset.card_singleton, Nat.cast_one, div_one]
 
 end Mean
 
@@ -834,7 +834,7 @@ private theorem rational_on_char (χ : Γ) (hχ : ¬ IsOfFinOrder χ) :
     ∃ φ : Γ → ℚ, (∀ x y, φ (x * y) = φ x + φ y) ∧ φ χ = 1 := by
   let e : ℤ →+ Additive Γ := {
     toFun := fun n ↦ .ofMul (χ ^ n)
-    map_zero' := by simp
+    map_zero' := by simp only [zpow_ofNat, pow_zero, ofMul_one]
     map_add' := by intro m n; simp [zpow_add] }
   have he : Injective e := fun _ _ h ↦
     (injective_zpow_iff_not_isOfFinOrder.mpr hχ) (Additive.ofMul.injective h)
@@ -918,7 +918,8 @@ private def polar (M : Subgroup (ContinuousMonoidHom A Circle)) : Subgroup A whe
 omit [IsTopologicalGroup A] [CompactSpace A] [T2Space A] in
 private theorem polar_closed (M : Subgroup (ContinuousMonoidHom A Circle)) :
     IsClosed (polar M : Set A) := by
-  have : (polar M : Set A) = ⋂ χ ∈ M, {x | χ x = 1} := by ext; simp [polar]
+  have : (polar M : Set A) = ⋂ χ ∈ M, {x | χ x = 1} := by ext; simp only [polar,
+      Subgroup.coe_set_mk, Submonoid.coe_set_mk, Subsemigroup.coe_set_mk, mem_ofPred_eq, mem_iInter]
   rw [this]
   exact isClosed_biInter fun χ _ ↦ isClosed_eq χ.continuous continuous_const
 
@@ -1025,7 +1026,7 @@ private theorem dual_obstruction [MulAction G (ContinuousMonoidHom A Circle)]
     exact ⟨z, by rw [hp, ← hz, mul_left_comm]⟩
   have heq : a ^ Nat.card F = 1 :=
     congrArg Subtype.val (pow_card_eq_one' (x := i.val))
-  have hk' : a ^ k = a := by simp [k, pow_succ, pow_mul, heq]
+  have hk' : a ^ k = a := by simp only [pow_succ, pow_mul, heq, one_pow, one_mul, k]
   apply he i
   have h := hL _ hpow
   rw [ContinuousMonoidHom.pow_apply, ← map_pow, hk'] at h
@@ -1059,16 +1060,18 @@ private theorem cut_tail (s : ℕ → Subgroup K) (hs : Antitone s)
     (hfin.sdiff (t := {1})).isClosed.isOpen_compl.mem_nhds (by simp)
   have hprod : Tendsto (fun p : K × K ↦ p.1 * p.2⁻¹) (𝓝 1 ×ˢ 𝓝 1) (𝓝 1) := by
     rw [← nhds_prod_eq]
-    simpa using (show Continuous fun p : K × K ↦ p.1 * p.2⁻¹ by fun_prop).tendsto (1, 1)
+    simpa only [inv_one,
+        mul_one] using (show Continuous fun p : K × K ↦ p.1 * p.2⁻¹ by fun_prop).tendsto (1, 1)
   obtain ⟨B, hB, C, hC, hbc⟩ := mem_prod_iff.mp (hprod hu)
   obtain ⟨W, hw, hcl, hwc⟩ := exists_mem_nhds_isClosed_subset (inter_mem hB hC)
   let V := {x : K | ∀ g : K, g * x * g⁻¹ ∈ W}
   have hv : V ∈ 𝓝 (1 : K) := by
     obtain ⟨T, ht, hT⟩ := TbeOp0898.exists_conj_mem_of_countablyCompact hw
     exact mem_of_superset ht fun x hx g ↦ hT g x hx
-  have hvw : V ⊆ W := fun x hx ↦ by simpa using hx 1
+  have hvw : V ⊆ W := fun x hx ↦ by simpa only [one_mul, inv_one, mul_one] using hx 1
   have hvc : IsClosed V := by
-    have he : V = ⋂ g : K, (fun x ↦ g * x * g⁻¹) ⁻¹' W := by ext; simp [V]
+    have he : V = ⋂ g : K, (fun x ↦ g * x * g⁻¹) ⁻¹' W := by ext; simp only [mem_ofPred_eq,
+        mem_iInter, mem_preimage, V]
     rw [he]
     exact isClosed_iInter fun g ↦ hcl.preimage (by fun_prop)
   have hsmall : ∀ x ∈ V, ∀ y ∈ V, x * y⁻¹ ∈ U := fun x hx y hy ↦
@@ -1172,7 +1175,8 @@ private theorem stops_of_no_seq {G : Type} [Group G] [TopologicalSpace G] [T2Spa
   rw [hf.tendsto_nhds_iff, map_one]
   intro U hU
   obtain ⟨V, hVU, hv, hv1⟩ := mem_nhds_iff.mp hU
-  have hv' : (↑(⨅ n, t n) : Set K) ⊆ V := by simpa [hbot] using hv1
+  have hv' : (↑(⨅ n, t n) : Set K) ⊆ V := by simpa only [hbot, Subgroup.coe_bot,
+      singleton_subset_iff] using hv1
   change ∀ᶠ n in atTop, f (x n) ∈ U
   filter_upwards [eventually_small t ht hct V hv hv'] with n hn
   exact hVU (hn (hx n))
@@ -1257,7 +1261,7 @@ private theorem no_infinite_abelian {G : Type} [Group G] [TopologicalSpace G] [T
       apply ContinuousMonoidHom.ext
       intro x
       change γ (MulAut.conjNormal (1 : K)⁻¹ x) = γ x
-      simp
+      simp only [inv_one, map_one, MulAut.one_apply]
     mul_smul := by
       intro g t γ
       apply ContinuousMonoidHom.ext
@@ -1338,7 +1342,8 @@ private theorem force_first_countable
   · intro x
     have heq : closure {x} = (fun y ↦ y * x⁻¹) ⁻¹' ({1} : Set K) := by
       ext y
-      simp
+      simp only [finite_singleton, Finite.isClosed, IsClosed.closure_eq, mem_singleton_iff,
+          preimage_mul_right_singleton, inv_inv, one_mul]
     rw [heq]
     exact hg.preimage (by fun_prop)
   · exact fun _ ↦ ⟨univ, univ_mem, isCompact_univ.isCountablyCompact⟩

@@ -71,7 +71,8 @@ private theorem isOpen_patchSet (b : Bool) : IsOpen (patchSet X b) := by
   refine ⟨?_, by simp [patchSet]⟩
   have he : base ⁻¹' patchSet X b = univ := by
     ext x
-    simp [patchSet]
+    simp only [patchSet, preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+        reduceCtorEq, not_false_eq_true, mem_univ]
   rw [he]
   exact isOpen_univ
 
@@ -81,7 +82,7 @@ private theorem pole_mem_patchSet (b : Bool) : pole b ∈ patchSet X b := by
 
 omit [TopologicalSpace X] in
 private theorem base_mem_patchSet (b : Bool) (x : X) : base x ∈ patchSet X b := by
-  simp [patchSet]
+  simp only [patchSet, mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true]
 
 private theorem patchSet_subset_of_isOpen {U : Set (TwoPoleExtension X)} (hU : IsOpen U)
     {b : Bool} (hb : pole b ∈ U) : patchSet X b ⊆ U := by
@@ -105,14 +106,17 @@ private theorem patchSet_cover : patchSet X false ∪ patchSet X true = univ := 
   ext z
   cases z with
   | pole b => cases b <;> simp [patchSet]
-  | base _ => simp [patchSet]
+  | base _ => simp only [patchSet, Bool.not_false, Bool.not_true, mem_union, mem_compl_iff,
+      mem_singleton_iff, reduceCtorEq, not_false_eq_true, or_self, mem_univ]
 
 omit [TopologicalSpace X] in
 private theorem patchSet_overlap : patchSet X false ∩ patchSet X true = range base := by
   ext z
   cases z with
   | pole b => cases b <;> simp [patchSet]
-  | base x => simp [patchSet]
+  | base x => simp only [patchSet, Bool.not_false, Bool.not_true, mem_inter_iff, mem_compl_iff,
+      mem_singleton_iff, reduceCtorEq, not_false_eq_true, and_self, mem_range, base.injEq,
+      exists_eq]
 
 private theorem contractible_patchSet (b : Bool) : ContractibleSpace (patchSet X b) := by
   let p : patchSet X b := ⟨pole b, pole_mem_patchSet b⟩
@@ -132,13 +136,14 @@ private noncomputable def overlapHomeo (X : Type*) [TopologicalSpace X] :
 /-- Every pole forms a closed singleton. -/
 theorem isClosed_singleton_pole (b : Bool) : IsClosed ({pole b} : Set (TwoPoleExtension X)) := by
   rw [← isOpen_compl_iff]
-  simpa [patchSet] using isOpen_patchSet (X := X) (!b)
+  simpa only [isOpen_compl_iff, patchSet, Bool.not_not] using isOpen_patchSet (X := X) (!b)
 
 /-- No point of the original space forms a closed singleton in the two-pole extension. -/
 theorem not_isClosed_singleton_base (x : X) : ¬IsClosed ({base x} : Set (TwoPoleExtension X)) := by
   intro hc
   have ho : IsOpen ({base x}ᶜ : Set (TwoPoleExtension X)) := hc.isOpen_compl
-  have hmem : pole true ∈ ({base x}ᶜ : Set (TwoPoleExtension X)) := by simp
+  have hmem : pole true ∈ ({base x}ᶜ : Set (TwoPoleExtension X)) := by simp only [mem_compl_iff,
+      mem_singleton_iff, reduceCtorEq, not_false_eq_true]
   exact (ho.2 true hmem x) rfl
 
 /-- The closed points of `TwoPoleExtension X` are precisely the two poles. -/
@@ -146,9 +151,9 @@ theorem isClosed_singleton_iff (z : TwoPoleExtension X) :
     IsClosed ({z} : Set (TwoPoleExtension X)) ↔ ∃ b, z = pole b := by
   cases z with
   | base x =>
-    simp [not_isClosed_singleton_base x]
+    simp only [not_isClosed_singleton_base x, reduceCtorEq, exists_const]
   | pole b =>
-    simp [isClosed_singleton_pole b]
+    simp only [isClosed_singleton_pole b, pole.injEq, exists_eq']
 
 /-- When `X` is nonempty, the embedded copy of `X` is dense in `TwoPoleExtension X`. -/
 theorem dense_range_base [Nonempty X] : Dense (range (base : X → TwoPoleExtension X)) := by
@@ -170,7 +175,7 @@ private theorem nonempty_of_connected [ConnectedSpace (TwoPoleExtension X)] : No
   rcases heq with h0 | h1
   · exact absurd (Set.mem_singleton (pole true)) (by rw [h0]; simp)
   · have hmem : pole false ∈ ({pole true} : Set (TwoPoleExtension X)) := h1.symm ▸ mem_univ _
-    simp at hmem
+    simp only [mem_singleton_iff, pole.injEq, Bool.false_eq_true] at hmem
 
 /-! ### Programme A1: Homeomorphism group decomposition and transfers -/
 
@@ -357,13 +362,13 @@ private theorem permBool_comm (σ τ : Equiv.Perm Bool) : σ * τ = τ * σ := b
       right
       ext c
       cases c with
-      | true => simpa using h
+      | true => simpa only [Equiv.swap_apply_left] using h
       | false =>
         cases hf : σ false with
-        | true => simp
+        | true => simp only [Equiv.swap_apply_right]
         | false => exact absurd (σ.injective (hf.trans h.symm)) (by decide)
   rcases hσ with rfl | rfl
-  · simp
+  · simp only [one_mul, mul_one]
   · cases hτ : τ true with
     | true =>
       have hτ1 : τ = 1 := by
@@ -374,17 +379,17 @@ private theorem permBool_comm (σ τ : Equiv.Perm Bool) : σ * τ = τ * σ := b
           cases hf : τ false with
           | false => rfl
           | true => exact absurd (τ.injective (hf.trans hτ.symm)) (by decide)
-      simp [hτ1]
+      simp only [hτ1, mul_one, one_mul]
     | false =>
       have hτs : τ = Equiv.swap true false := by
         ext c
         cases c with
-        | true => simpa using hτ
+        | true => simpa only [Equiv.swap_apply_left] using hτ
         | false =>
           cases hf : τ false with
-          | true => simp
+          | true => simp only [Equiv.swap_apply_right]
           | false => exact absurd (τ.injective (hf.trans hτ.symm)) (by decide)
-      simp [hτs]
+      simp only [hτs, Equiv.swap_mul_self, Equiv.Perm.coe_one, id_eq]
 
 private theorem permBool_sq (σ : Equiv.Perm Bool) (b : Bool) : σ (σ b) = b := by
   cases h : σ true with
@@ -397,15 +402,15 @@ private theorem permBool_sq (σ : Equiv.Perm Bool) (b : Bool) : σ (σ b) = b :=
         cases hf : σ false with
         | false => rfl
         | true => exact absurd (σ.injective (hf.trans h.symm)) (by decide)
-    simp [h1]
+    simp only [h1, Equiv.Perm.coe_one, id_eq]
   | false =>
     have hs : σ = Equiv.swap true false := by
       ext c
       cases c with
-      | true => simpa using h
+      | true => simpa only [Equiv.swap_apply_left] using h
       | false =>
         cases hf : σ false with
-        | true => simp
+        | true => simp only [Equiv.swap_apply_right]
         | false => exact absurd (σ.injective (hf.trans h.symm)) (by decide)
     rw [hs]
     cases b <;> decide
@@ -502,7 +507,7 @@ theorem torsionHomeomorphismGroup_iff :
       rw [combine_iterate_pole, Function.iterate_mul]
       have hσ2 : (σ : Bool → Bool)^[2] = id := funext (permBool_sq σ)
       rw [hσ2]
-      simp
+      simp only [iterate_id, id_eq]
 
 /-- `TwoPoleExtension X` has finitely many homeomorphism orbits iff `X` does. -/
 theorem finitelyManyOrbitsSpace_iff :
@@ -566,7 +571,8 @@ theorem not_rigidSpace : ¬RigidSpace (TwoPoleExtension X) := by
   intro _
   have h := RigidSpace.out (combine (Homeomorph.refl X) (Equiv.swap true false))
   have hp := congrArg (fun k ↦ k (pole true)) h
-  simp at hp
+  simp only [combine_pole, Equiv.swap_apply_left, Homeomorph.refl_apply, id_eq, pole.injEq,
+      Bool.false_eq_true] at hp
 
 /-- The two-pole extension of a nonempty space is not homogeneous. -/
 theorem not_homogeneousSpace [Nonempty X] : ¬HomogeneousSpace (TwoPoleExtension X) := by
@@ -725,8 +731,9 @@ theorem compactOpenHomeoGroup_iff :
         have hKsub : K = base '' (base ⁻¹' K) := by
           ext z
           cases z with
-          | base x => simp
-          | pole b => simp [hpK b]
+          | base x => simp only [mem_image, mem_preimage, base.injEq, exists_eq_right]
+          | pole b => simp only [hpK b, mem_image, mem_preimage, reduceCtorEq, and_false,
+              exists_false]
         have hK₀c : IsCompact (base ⁻¹' K) :=
           openEmbedding.isEmbedding.isCompact_iff.mpr (hKsub ▸ hKc)
         have heq : (fun f : X ≃ₜ X ↦ (combine f σ).toContinuousMap) ⁻¹'
@@ -999,7 +1006,8 @@ theorem torsionFreeHomologySpace [h : TorsionFreeHomologySpace X] :
       apply e0.injective
       have h1 : k • (e1 x).val = 0 := by
         have := congrArg (fun z ↦ (e1 z).val) hx
-        simpa [map_nsmul, map_zero] using this
+        simpa only [Nat.reduceAdd, map_nsmul, AddSubmonoidClass.coe_nsmul, map_zero,
+            ZeroMemClass.coe_zero] using this
       have hm : k • e0 (e1 x).val = 0 := by rw [← map_nsmul, h1, map_zero]
       rw [map_zero, ZeroMemClass.coe_zero, map_zero]
       ext i
@@ -1113,7 +1121,7 @@ private theorem euler_sum_eq_of_ge {Y : Type*} [TopologicalSpace Y] {N M : ℕ} 
     simp only [Finset.mem_range, not_lt] at hn
     exact hn
   have := hvan n hge
-  simp [Module.finrank_zero_of_subsingleton]
+  simp only [Int.reduceNeg, Module.finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
 
 /-- Since `χ(TwoPoleExtension X) = 2 - χ(X)`, a space of Euler characteristic zero never has a
 two-pole extension of Euler characteristic zero. -/
@@ -1199,7 +1207,7 @@ theorem not_eulerCharacteristicZeroSpace [hX : EulerCharacteristicZeroSpace X] :
         rw [(shifted ℚ X (k + 1) (by omega)).some.finrank_eq, pow_succ]
         ring
       rw [htail]
-      simp [pow_zero, pow_one]
+      simp only [Int.reduceNeg, zero_add, pow_one, Nat.reduceAdd, neg_mul, one_mul, pow_zero]
       ring
     have hsplitX :
         (∑ n ∈ Finset.range M,
@@ -1209,7 +1217,7 @@ theorem not_eulerCharacteristicZeroSpace [hX : EulerCharacteristicZeroSpace X] :
             (-1 : ℤ) ^ (k + 1) * (Module.finrank ℚ (SingularHomology ℚ X (k + 1)) : ℤ)) := by
       have hM1 : M = (M - 1) + 1 := by omega
       rw [hM1, Finset.sum_range_succ']
-      simp [pow_zero]
+      simp only [Int.reduceNeg, pow_zero, one_mul, add_tsub_cancel_right]
       ring
     rw [hsplitS, hb0S] at hSsum
     rw [hsplitX] at hXsum
@@ -1251,7 +1259,8 @@ theorem not_eulerCharacteristicZeroSpace [hX : EulerCharacteristicZeroSpace X] :
       fun n hn ↦ totallyDisconnected_singularHomology_subsingleton ℚ hn
     have hval := euler_sum_eq_of_ge (Y := TwoPoleExtension X) (N := 1) (M := M + 1) (by omega) hge1
     rw [hSsum] at hval
-    simp [hb0] at hval
+    simp only [Finset.range_one, Int.reduceNeg, Finset.sum_singleton, pow_zero, hb0,
+        Nat.cast_ofNat, one_mul, OfNat.zero_ne_ofNat] at hval
 
 /-! ### Programme A4: Elementary transfers and forced values -/
 
@@ -1439,14 +1448,14 @@ theorem hasIsolatedPoint_iff [Nonempty X] :
     refine ⟨x, ?_⟩
     have heq : base ⁻¹' ({base x} : Set (TwoPoleExtension X)) = {x} := by
       ext y
-      simp
+      simp only [mem_preimage, mem_singleton_iff, base.injEq]
     rw [← heq]
     exact hz.1
   | pole b =>
     exfalso
     obtain ⟨x⟩ := ‹Nonempty X›
     have hmem : base x ∈ ({pole b} : Set (TwoPoleExtension X)) := hz.2 b rfl x
-    simp at hmem
+    simp only [mem_singleton_iff, reduceCtorEq] at hmem
 
 /-- If `TwoPoleExtension X` is hyperconnected, then so is `X`. -/
 theorem preirreducibleSpace_of [PreirreducibleSpace (TwoPoleExtension X)] :
@@ -1646,7 +1655,9 @@ theorem noetherianSpace_iff : NoetherianSpace (TwoPoleExtension X) ↔ Noetheria
     have heq : s = (base '' (base ⁻¹' s)) ∪ (s ∩ {pole true, pole false}) := by
       ext z
       cases z with
-      | base x => simp
+      | base x => simp only [mem_union, mem_image, mem_preimage, base.injEq, exists_eq_right,
+          mem_inter_iff, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self, and_false,
+          or_false]
       | pole b => cases b <;> simp
     rw [heq]
     exact h1.union h2

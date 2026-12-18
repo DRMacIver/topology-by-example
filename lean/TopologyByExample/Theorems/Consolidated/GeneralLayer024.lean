@@ -94,7 +94,7 @@ theorem hit_arcs (z : C) (hz : (2 : ℕ) • z ≠ 0) (a b : Bool) :
     intro h
     apply hz
     rw [← hc, h]
-    simp
+    simp only [QuotientAddGroup.mk_zero, nsmul_zero]
   have hh : t ≠ 1 / 2 := by
     intro h
     apply hz
@@ -176,7 +176,7 @@ private theorem row_hit {ι : Type*} {z : ι → C} (hz : LinearIndependent ℤ 
     refine ⟨y - v 0, fun j => ?_⟩
     change y - v 0 + v j ∈ arc (φ j)
     fin_cases j
-    · simpa using hy0
+    · simpa only [Fin.zero_eta, Fin.isValue, sub_add_cancel] using hy0
     · change y - v 0 + v 1 ∈ arc (φ 1)
       rwa [show y - v 0 + v 1 = y + (v 1 - v 0) by abel]
 
@@ -265,7 +265,8 @@ theorem realize {k l : ℕ} (hl : l ≤ 2) {z : Ω → C} (hz : LinearIndependen
   change _ ∈ arc (φ i j)
   rw [ht i jₘ j, add_nsmul, add_nsmul]
   change t i • z (a i) + D i j • z (a i) + m • z (a i) + z (b jₘ j) ∈ _
-  simpa [st, add_assoc, add_comm, add_left_comm] using hhit
+  simpa only [add_comm, Pi.add_apply, Pi.smul_apply, Function.comp_apply, add_left_comm,
+      add_assoc] using hhit
 
 /-- Shani’s coloring realizes every Boolean pattern with at most two columns. -/
 theorem exists_rectangles :
@@ -346,19 +347,22 @@ theorem stepFun_injective (hL : IsReduced L) (s : Fin 2) : Function.Injective (s
   simp only [stepFun] at heq
   split_ifs at heq with h1 h2 h2
   · have := h1.1; have := h2.1
-    have e : (p : ℕ) - 1 = (p' : ℕ) - 1 := by simpa [Fin.ext_iff] using heq
+    have e : (p : ℕ) - 1 = (p' : ℕ) - 1 := by simpa only [Fin.ext_iff] using heq
     omega
   · have hb := hp'.resolve_left h2
-    have e : (p : ℕ) - 1 = (p' : ℕ) + 1 := by simpa [Fin.ext_iff] using heq
+    have e : (p : ℕ) - 1 = (p' : ℕ) + 1 := by simpa only [Nat.pred_eq_succ_iff,
+        Fin.ext_iff] using heq
     have h1' := h1.2
     rw [e] at h1'
     exact (no_cancel L hL (b := false) hb h1').elim
   · have hb := hp.resolve_left h1
-    have e : (p' : ℕ) - 1 = (p : ℕ) + 1 := by simpa [Fin.ext_iff] using heq.symm
+    have e : (p' : ℕ) - 1 = (p : ℕ) + 1 := by simpa only [Nat.pred_eq_succ_iff,
+        Fin.ext_iff] using heq.symm
     have h2' := h2.2
     rw [e] at h2'
     exact (no_cancel L hL (b := false) hb h2').elim
-  · have e : (p : ℕ) + 1 = (p' : ℕ) + 1 := by simpa [Fin.ext_iff] using heq
+  · have e : (p : ℕ) + 1 = (p' : ℕ) + 1 := by simpa only [Nat.add_right_cancel_iff,
+      Fin.ext_iff] using heq
     omega
 
 /-- The permutation by which the generator `s` acts. -/
@@ -372,7 +376,7 @@ theorem stepPerm_of_fwd (hL : IsReduced L) {s : Fin 2} {p : Fin (L.length + 1)} 
   classical
   unfold stepPerm
   refine (Equiv.extendSubtype_apply_of_mem _ p (Or.inl h)).trans ?_
-  simp [stepFun, h]
+  simp only [Equiv.ofInjective_apply, stepFun, h, ↓reduceDIte]
 
 /-- `s` moves `p` up when `(s, false)` sits just above `p`. -/
 theorem stepPerm_of_bwd (hL : IsReduced L) {s : Fin 2} {p : Fin (L.length + 1)} (h : Bwd L s p) :
@@ -384,7 +388,7 @@ theorem stepPerm_of_bwd (hL : IsReduced L) {s : Fin 2} {p : Fin (L.length + 1)} 
     exact no_cancel L hL (b := true) h2 (by rw [e]; exact h)
   unfold stepPerm
   refine (Equiv.extendSubtype_apply_of_mem _ p (Or.inr h)).trans ?_
-  simp [stepFun, hf]
+  simp only [Equiv.ofInjective_apply, stepFun, hf, ↓reduceDIte]
 
 /-- The action of `F(α)` on the points `0, …, r` determined by the reduced word `L`. -/
 noncomputable def wordAction (hL : IsReduced L) :
@@ -397,8 +401,10 @@ theorem mk_cons (x : Fin 2 × Bool) (l : List (Fin 2 × Bool)) :
   rcases x with ⟨s, b⟩
   rw [show (s, b) :: l = [(s, b)] ++ l from rfl, ← mul_mk]
   cases b
-  · simp [of, inv_mk, invRev]
-  · simp [of]
+  · simp only [mul_mk, List.cons_append, List.nil_append, Bool.false_eq_true, ↓reduceIte, of,
+      inv_mk, invRev, List.map_cons, Bool.not_true, List.map_nil, List.reverse_cons,
+      List.reverse_nil]
+  · simp only [mul_mk, List.cons_append, List.nil_append, ↓reduceIte, of]
 
 /-- The suffix of `L` from position `i` sends the last point `r` to `i`. -/
 theorem wordAction_drop (hL : IsReduced L) : ∀ j i (h : i + j = L.length),
@@ -420,7 +426,7 @@ theorem wordAction_drop (hL : IsReduced L) : ∀ j i (h : i + j = L.length),
       rw [Equiv.Perm.inv_eq_iff_eq, stepPerm_of_bwd L hL (p := ⟨i, by omega⟩) hx]
     · simp only [↓reduceIte, wordAction, FreeGroup.lift_apply_of]
       rw [stepPerm_of_fwd L hL (p := ⟨i + 1, by omega⟩) ⟨by simp, by simpa using hx⟩]
-      simp
+      simp only [add_tsub_cancel_right]
 
 /-- A nonempty reduced word acts nontrivially. -/
 theorem wordAction_ne_one (hL : IsReduced L) (hne : L ≠ []) : wordAction L hL (mk L) ≠ 1 := by
@@ -451,7 +457,7 @@ noncomputable def permUnitary (d : ℕ) : Equiv.Perm (Fin d) →* Matrix.unitary
 theorem permUnitary_apply {d : ℕ} (σ : Equiv.Perm (Fin d)) :
     ((permUnitary d σ : Matrix.unitaryGroup (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ) =
       (σ⁻¹).permMatrix ℂ := by
-  simp [permUnitary]
+  simp only [permUnitary, Matrix.permMatrixHom_apply, MonoidHom.coe_mk, OneHom.coe_mk]
 
 /-- `permUnitary` is injective. -/
 theorem permUnitary_ne_one {d : ℕ} {σ : Equiv.Perm (Fin d)} (hσ : σ ≠ 1) :
@@ -466,8 +472,9 @@ theorem permUnitary_ne_one {d : ℕ} {σ : Equiv.Perm (Fin d)} (hσ : σ ≠ 1) 
   have h3 : σ⁻¹ = 1 := by
     refine Equiv.ext fun x => ?_
     have := congrArg (fun f => f x) h2
-    simpa using this
-  simpa using h3
+    simpa only [Equiv.Perm.coe_inv, Equiv.Perm.coe_one, id_eq, Equiv.toPEquiv_apply,
+        Option.some.injEq] using this
+  simpa only [inv_eq_one] using h3
 
 /-- **`F₂` is maximally almost periodic.** Every nontrivial element acts nontrivially in some
 finite-dimensional unitary representation. -/
@@ -535,7 +542,7 @@ instance : T2Space K := (IsEmbedding.mk isInducing_e e_injective).t2Space
 theorem continuous_add_K : Continuous (fun p : K × K => p.1 + p.2) := by
   rw [isInducing_e.continuous_iff]
   have : (e ∘ fun p : K × K => p.1 + p.2) = fun p => e p.1 + e p.2 := by
-    funext p; simp
+    funext p; simp only [Function.comp_apply, map_add]
   rw [this]
   exact (continuous_e.comp continuous_fst).add (continuous_e.comp continuous_snd)
 
@@ -543,7 +550,7 @@ theorem continuous_add_K : Continuous (fun p : K × K => p.1 + p.2) := by
 theorem continuous_neg_K : Continuous (fun x : K => -x) := by
   rw [isInducing_e.continuous_iff]
   have : (e ∘ fun x : K => -x) = fun x => -e x := by
-    funext x; simp
+    funext x; simp only [Function.comp_apply, map_neg]
   rw [this]
   exact continuous_e.neg
 
@@ -551,7 +558,7 @@ theorem continuous_neg_K : Continuous (fun x : K => -x) := by
 theorem continuous_mul_K : Continuous (fun p : K × K => p.1 * p.2) := by
   rw [isInducing_e.continuous_iff]
   have : (e ∘ fun p : K × K => p.1 * p.2) = fun p => e p.1 * e p.2 := by
-    funext p; simp
+    funext p; simp only [Function.comp_apply, map_mul]
   rw [this]
   exact (continuous_e.comp continuous_fst).mul (continuous_e.comp continuous_snd)
 
@@ -559,7 +566,7 @@ theorem continuous_mul_K : Continuous (fun p : K × K => p.1 * p.2) := by
 theorem continuousOn_inv_K : ContinuousOn (fun x : K => x⁻¹) {x : K | x ≠ 0} := by
   rw [isInducing_e.continuousOn_iff]
   have : (e ∘ fun x : K => x⁻¹) = fun x => ((σ x)⁻¹, (τ x)⁻¹) := by
-    funext x; simp [e]
+    funext x; simp only [e, Function.comp_apply, RingHom.prod_apply, map_inv₀]
   rw [this]
   refine ContinuousOn.prodMk ?_ ?_
   · exact continuous_σ.continuousOn.inv₀ fun x hx => (map_ne_zero σ).mpr hx
@@ -727,7 +734,7 @@ def up {N m : ℕ} (h : N ≤ m) (x : K N) : K m :=
   Nat.leRecOn (motive := K) h (fun y ↦ ((y, ∅) : Pt _)) x
 
 theorem down_self {m : ℕ} (x : K m) : down (le_refl m) x = x := by
-  simp [down, Nat.leRecOn_self]
+  simp only [down, Nat.leRecOn_self, id_eq]
 
 theorem down_succ {m N : ℕ} (h : m ≤ N) (x : K (N + 1)) :
     down (h.trans (Nat.le_succ N)) x = down h x.1 := by
@@ -742,7 +749,7 @@ theorem down_fst {m N : ℕ} (h : m + 1 ≤ N) (x : K N) :
     rw [down_succ hN, ih, ← down_succ]
 
 theorem up_self {m : ℕ} (x : K m) : up (le_refl m) x = x := by
-  simp [up, Nat.leRecOn_self]
+  simp only [up, Nat.leRecOn_self]
 
 theorem up_succ {N m : ℕ} (h : N ≤ m) (x : K N) :
     up (h.trans (Nat.le_succ m)) x = ((up h x, ∅) : Pt (K m)) := by
@@ -754,7 +761,7 @@ def thread {N : ℕ} (a : K N) (m : ℕ) : K m :=
   if h : m ≤ N then down h a else up (le_of_not_ge h) a
 
 theorem thread_self {N : ℕ} (a : K N) : thread a N = a := by
-  simp [thread, down_self]
+  simp only [thread, Std.le_refl, ↓reduceDIte, down_self]
 
 theorem thread_fst {N : ℕ} (a : K N) (m : ℕ) : (thread a (m + 1)).1 = thread a m := by
   by_cases h1 : m + 1 ≤ N
@@ -890,7 +897,8 @@ theorem charSet_countable {u : ℕ → ℤ} (hu : {n | u n ≠ 0}.Infinite) {F :
   set P : ℕ → ℕ →ᵇ UnitAddCircle := fun J => ∑ i ∈ Finset.range J, G i with hPdef
   have hPS : ∀ J, P J ∈ seqSubgroup u := fun J =>
     AddSubgroup.sum_mem _ fun i _ => hgS i (bs i)
-  have hPapply : ∀ J k, P J k = ∑ i ∈ Finset.range J, G i k := fun J k => by simp [hPdef]
+  have hPapply : ∀ J k, P J k = ∑ i ∈ Finset.range J, G i k := fun J k => by simp only [hPdef,
+      sum_apply]
   have hPnorm : ∀ J, ‖P J‖ < r := by
     intro J
     refine ((norm_le (by positivity : (0 : ℝ) ≤ 2 * η + η / 8)).2 fun k => ?_).trans_lt
@@ -924,7 +932,7 @@ theorem charSet_countable {u : ℕ → ℤ} (hu : {n | u n ≠ 0}.Infinite) {F :
     have h3 := (show Tendsto (fun n => u n • (p 0 + y)) atTop (𝓝 0) from h1).sub
       (show Tendsto (fun n => u n • p 0) atTop (𝓝 0) from h2)
     change Tendsto (fun n => u n • y) atTop (𝓝 0)
-    simpa [smul_add] using h3
+    simpa only [smul_add, add_sub_cancel_left, sub_self] using h3
   have hyc : Tendsto (fun k => coef u k • y) atTop (𝓝 0) := (tendsto_add_atTop_iff_nat 1).1 hyH
   have hlow : ∀ j, ∃ k, j ≤ k ∧ 3 * η / 8 ≤ ‖coef u k • y‖ := by
     intro j

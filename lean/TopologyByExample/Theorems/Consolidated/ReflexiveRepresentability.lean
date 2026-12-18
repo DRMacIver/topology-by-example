@@ -68,7 +68,7 @@ instance : CoeFun (PosDefFun G) fun _ => G → ℝ := ⟨PosDefFun.toFun⟩
 
 theorem apply_sub_comm (φ : PosDefFun G) (x y : G) : φ (y - x) = φ (x - y) := by
   have := congrFun (congrFun φ.posSemidef.1 x) y
-  simpa [Matrix.conjTranspose_apply] using this
+  simpa only [Matrix.conjTranspose_apply, Matrix.of_apply, star_trivial] using this
 
 /-- The semidefinite inner product `∑ₓ ∑ᵧ f x * φ (x - y) * g y` on `G →₀ ℝ`. -/
 noncomputable def inner' (φ : PosDefFun G) (f g : G →₀ ℝ) : ℝ :=
@@ -85,7 +85,7 @@ theorem inner'_add_left (φ : PosDefFun G) (f f' g : G →₀ ℝ) :
     φ.inner' (f + f') g = φ.inner' f g + φ.inner' f' g := by
   unfold inner'
   rw [Finsupp.sum_add_index']
-  · intro x; simp
+  · intro x; simp only [zero_mul, Finsupp.sum_fun_zero]
   · intro x a b
     rw [← Finsupp.sum_add]
     exact Finsupp.sum_congr fun y _ => by ring
@@ -113,7 +113,7 @@ theorem inner'_mapDomain (φ : PosDefFun G) (y : G) (f g : G →₀ ℝ) :
 
 theorem inner'_single (φ : PosDefFun G) (x y : G) :
     φ.inner' (Finsupp.single x 1) (Finsupp.single y 1) = φ (x - y) := by
-  simp [inner']
+  simp only [inner', mul_zero, Finsupp.sum_single_index, mul_one, zero_mul, one_mul]
 
 end PosDefFun
 
@@ -137,10 +137,10 @@ noncomputable def equiv : (G →₀ ℝ) ≃ₗ[ℝ] GNSPre φ := LinearEquiv.re
 @[instance_reducible]
 noncomputable def core : PreInnerProductSpace.Core ℝ (GNSPre φ) where
   inner f g := φ.inner' ((equiv φ).symm f) ((equiv φ).symm g)
-  conj_inner_symm f g := by simp [φ.inner'_comm]
-  re_inner_nonneg f := by simpa using φ.inner'_self_nonneg _
-  add_left f f' g := by simpa using φ.inner'_add_left _ _ _
-  smul_left f g r := by simpa using φ.inner'_smul_left r _ _
+  conj_inner_symm f g := by simp only [φ.inner'_comm, conj_trivial]
+  re_inner_nonneg f := by simpa only [RCLike.re_to_real] using φ.inner'_self_nonneg _
+  add_left f f' g := by simpa only [map_add] using φ.inner'_add_left _ _ _
+  smul_left f g r := by simpa only [map_smul, conj_trivial] using φ.inner'_smul_left r _ _
 
 noncomputable instance : SeminormedAddCommGroup (GNSPre φ) :=
   @InnerProductSpace.Core.toSeminormedAddCommGroup ℝ (GNSPre φ) _ _ _ (core φ)
@@ -165,7 +165,7 @@ theorem norm_shift (y : G) (f : GNSPre φ) : ‖shift φ y f‖ = ‖f‖ := by
 
 /-- Translation by `y`, as a continuous linear map. -/
 noncomputable def shiftL (y : G) : GNSPre φ →L[ℝ] GNSPre φ :=
-  (shift φ y).mkContinuous 1 fun f => by simp [norm_shift]
+  (shift φ y).mkContinuous 1 fun f => by simp only [norm_shift, one_mul, Std.le_refl]
 
 theorem shift_add (x y : G) (f : GNSPre φ) : shift φ (x + y) f = shift φ x (shift φ y f) := by
   simp only [shift, LinearMap.coe_comp, comp_apply, LinearEquiv.coe_toLinearMap,
@@ -173,19 +173,21 @@ theorem shift_add (x y : G) (f : GNSPre φ) : shift φ (x + y) f = shift φ x (s
   rw [← Finsupp.mapDomain_comp]
   congr 2
   ext z
-  simp [add_comm x y, add_assoc]
+  simp only [add_comm x y, comp_apply, add_assoc]
 
 theorem shift_zero (f : GNSPre φ) : shift φ 0 f = f := by
-  simp [shift]
+  simp only [shift, add_zero, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, comp_apply,
+      Finsupp.lmapDomain_apply, Finsupp.mapDomain_fun_id, LinearEquiv.apply_symm_apply]
 
 /-- The point mass at `x`. -/
 noncomputable def single (x : G) : GNSPre φ := equiv φ (Finsupp.single x 1)
 
 theorem shift_single (x y : G) : shift φ y (single φ x) = single φ (x + y) := by
-  simp [shift, single]
+  simp only [shift, single, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, comp_apply,
+      LinearEquiv.symm_apply_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
 theorem inner_single (x y : G) : inner ℝ (single φ x) (single φ y) = φ (x - y) := by
-  simp [inner_def, single, φ.inner'_single]
+  simp only [single, inner_def, LinearEquiv.symm_apply_apply, φ.inner'_single]
 
 end GNSPre
 
@@ -253,7 +255,8 @@ theorem continuous_gnsVec_add (hφ : Continuous φ.toFun) (x : G) :
   simp_rw [norm_gnsVec_sub, add_sub_add_left_eq_sub]
   have hc : Continuous fun y => √(2 * (φ.toFun 0 - φ.toFun (y - y₀))) :=
     (continuous_const.mul (continuous_const.sub (hφ.comp (continuous_sub_right y₀)))).sqrt
-  simpa using hc.tendsto y₀
+  simpa only [Nat.ofNat_nonneg, Real.sqrt_mul, sub_self, mul_zero,
+      Real.sqrt_zero] using hc.tendsto y₀
 
 /-- The orbit maps of the GNS representation of a continuous positive definite function are
 continuous. -/
@@ -272,7 +275,7 @@ theorem continuous_gnsRep_apply (hφ : Continuous φ.toFun) (v : GNSSpace φ) :
     simp_rw [gnsRep_coe]
     obtain ⟨g, rfl⟩ := (GNSPre.equiv φ).surjective f
     induction g using Finsupp.induction_linear with
-    | zero => simpa using continuous_const
+    | zero => simpa only [map_zero, Completion.coe_zero] using continuous_const
     | add g g' hg hg' =>
       simp_rw [map_add, Completion.coe_add]
       exact hg.add hg'
@@ -297,9 +300,10 @@ theorem inclusionInDoubleDual_surjective_of_completeSpace {E : Type*} [NormedAdd
   set T := InnerProductSpace.toDual ℝ E
   let ψ : StrongDual ℝ E := LinearMap.mkContinuous
     { toFun := fun w => Φ (T w)
-      map_add' := fun w w' => by simp
+      map_add' := fun w w' => by simp only [map_add]
       map_smul' := fun c w => by simp } ‖Φ‖ fun w => by
-        simpa using Φ.le_opNorm (T w)
+        simpa only [LinearMap.coe_mk, AddHom.coe_mk, Real.norm_eq_abs,
+            norm_map] using Φ.le_opNorm (T w)
   refine ⟨T.symm ψ, ?_⟩
   ext φ
   rw [NormedSpace.dual_def]
@@ -374,7 +378,7 @@ theorem posSemidef_exp_neg_abs_sub :
     (Matrix.of fun a b : ℝ => exp (-|a - b|)).PosSemidef := by
   refine ⟨?_, fun x => ?_⟩
   · ext a b
-    simp [abs_sub_comm]
+    simp only [Matrix.conjTranspose_apply, Matrix.of_apply, abs_sub_comm, star_trivial]
   · have key : ∀ a b : ℝ, exp (-|a - b|) = 2 * ∫ t, expIic a t * expIic b t := fun a b => by
       rw [integral_expIic_mul_expIic]; ring
     have hint : ∀ (a b : ℝ) (c d : ℝ),
@@ -412,12 +416,13 @@ theorem posSemidef_exp_neg_sum_abs_sub (S : Type*) :
         (fun _ : S →₀ ℝ => ())
       convert h1 using 1
       ext x y
-      simp
+      simp only [Finset.prod_empty, Matrix.of_apply, Matrix.submatrix_apply, Matrix.one_apply_eq]
     | insert t F htF ih =>
       have ht := posSemidef_exp_neg_abs_sub.submatrix fun x : S →₀ ℝ => x t
       convert ht.hadamard ih using 1
       ext x y
-      simp [Finset.prod_insert htF]
+      simp only [Finset.prod_insert htF, Matrix.of_apply, Matrix.hadamard_apply,
+          Matrix.submatrix_apply]
   rw [Matrix.posSemidef_iff_submatrix_finset]
   intro s
   convert (hprod (s.biUnion fun x => x.support)).submatrix ((↑) : s → S →₀ ℝ) using 1
@@ -426,14 +431,14 @@ theorem posSemidef_exp_neg_sum_abs_sub (S : Type*) :
   rw [← exp_sum, Finset.sum_neg_distrib]
   congr 2
   rw [Finsupp.sum_of_support_subset _ (s := s.biUnion fun x => x.support)]
-  · simp
+  · simp only [Finsupp.coe_sub, Pi.sub_apply]
   · intro t ht
     rw [Finsupp.mem_support_iff, Finsupp.sub_apply] at ht
     rw [Finset.mem_biUnion]
     by_cases hx : (x : S →₀ ℝ) t = 0
     · exact ⟨y, y.property, by rw [Finsupp.mem_support_iff]; intro hy; exact ht (by simp [hx, hy])⟩
     · exact ⟨x, x.property, Finsupp.mem_support_iff.2 hx⟩
-  · simp
+  · simp only [Finset.mem_biUnion, Finsupp.mem_support_iff, ne_eq, abs_zero, implies_true]
 
 end TopologyByExample.ReflexiveRepresentability
 
@@ -512,7 +517,8 @@ theorem exists_forall_tendsto_dual (hV : Surjective (inclusionInDoubleDual ℝ V
   obtain ⟨w, hw⟩ := hV (Φ.mkContinuous C hLb)
   have hφw : ∀ φ : StrongDual ℝ V, φ w = L φ := fun φ => by
     have := congrArg (fun F : StrongDual ℝ (StrongDual ℝ V) => F φ) hw
-    simpa [Φ] using this
+    simpa only [dual_def, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk,
+        Φ] using this
   refine ⟨w, norm_le_dual_bound ℝ w hC fun φ => ?_, fun φ => by simpa [hφw] using hL φ⟩
   rw [hφw]
   exact hLb φ
@@ -554,7 +560,7 @@ theorem commute_of_forall_tendsto_dual_apply {ι : Type*} {F : Filter ι} [F.NeB
     have := hP φ (S j x)
     refine this.congr fun i => ?_
     have h := congrArg (fun A : V →L[ℝ] V => φ (A x)) (hTS i j)
-    simpa using h
+    simpa only [ContinuousLinearMap.comp_apply, mul_apply_eq_comp] using h
   have h1 := hQ φ (P x)
   simp_rw [hSP] at h1
   change φ (P (Q x)) = φ (Q (P x))
@@ -567,20 +573,20 @@ def wordProd {M : Type*} [Monoid M] (w : List (ℕ → M)) (ns : List ℕ) : M :
 
 @[simp] theorem wordProd_nil {M : Type*} [Monoid M] (ns : List ℕ) :
     wordProd ([] : List (ℕ → M)) ns = 1 := by
-  simp [wordProd]
+  simp only [wordProd, List.zipWith_nil_left, List.prod_nil]
 
 @[simp] theorem wordProd_cons_cons {M : Type*} [Monoid M] (s : ℕ → M) (w : List (ℕ → M))
     (n : ℕ) (ns : List ℕ) : wordProd (s :: w) (n :: ns) = s n * wordProd w ns := by
-  simp [wordProd]
+  simp only [wordProd, List.zipWith_cons_cons, List.prod_cons]
 
 theorem map_wordProd {M M' : Type*} [Monoid M] [Monoid M'] (f : M →* M') (w : List (ℕ → M))
     (ns : List ℕ) : f (wordProd w ns) = wordProd (w.map (f ∘ ·)) ns := by
   induction w generalizing ns with
-  | nil => simp
+  | nil => simp only [wordProd_nil, map_one, List.map_nil]
   | cons s w ih =>
     cases ns with
-    | nil => simp [wordProd]
-    | cons n ns => simp [ih]
+    | nil => simp only [wordProd, List.zipWith_nil_right, List.prod_nil, map_one, List.map_cons]
+    | cons n ns => simp only [wordProd_cons_cons, map_mul, ih, List.map_cons, comp_apply]
 
 /-- Choice of increasing index lists: given a word of operator sequences, each converging in the
 weak operator topology along a filter finer than the cofinite filter, there are increasing index
@@ -605,7 +611,7 @@ theorem exists_list_forall_abs_sub_lt {F : Filter ℕ} [F.NeBot] (hF : ∀ N, �
       refine (hF N).and (eventually_all.2 fun i => ?_)
       have ht := hw p (by simp) ((φ i).comp C) (R (u i))
       have := (Metric.tendsto_nhds.1 ht) (η i / 2) (half_pos (hη i))
-      simpa [Real.dist_eq] using this
+      simpa only [ContinuousLinearMap.comp_apply, Real.dist_eq] using this
     obtain ⟨n₀, hn₀N, hn₀⟩ := hev.exists
     obtain ⟨ns, hlen, hgt, hpw, hest⟩ := ih (fun q hq => hw q (by simp [hq])) (fun i => η i / 2)
       (fun i => half_pos (hη i)) (C * p.1 n₀) n₀
@@ -617,8 +623,9 @@ theorem exists_list_forall_abs_sub_lt {F : Filter ℕ} [F.NeBot] (hF : ∀ N, �
     · exact List.pairwise_cons.2 ⟨hgt, hpw⟩
     · have e1 : wordProd ((p :: w).map Prod.fst) (n₀ :: ns) =
           p.1 n₀ * wordProd (w.map Prod.fst) ns := by
-        simp
-      have e2 : ((p :: w).map Prod.snd).prod = p.2 * R := by simp [hR]
+        simp only [List.map_cons, wordProd_cons_cons]
+      have e2 : ((p :: w).map Prod.snd).prod = p.2 * R := by simp only [List.map_cons,
+          List.prod_cons, hR]
       rw [e1, e2]
       have h1 := hest i
       have h2 := hn₀ i
@@ -754,7 +761,7 @@ theorem exists_forall_norm_sub_le_of_countable (hV : Surjective (inclusionInDoub
   -- weak limits along the branches
   obtain ⟨R, hR⟩ := hBb.subset_closedBall 0
   have hbound : ∀ σ m, ‖(node σ m).pt‖ ≤ R := fun σ m => by
-    simpa using hR (node σ m).mem
+    simpa only [Metric.mem_closedBall, dist_zero_right] using hR (node σ m).mem
   choose p _ hp using fun σ =>
     exists_forall_tendsto_dual hV (hyperfilter ℕ) (fun m => (node σ m).pt) (hbound σ)
   have hev : ∀ n, ∀ᶠ m in (hyperfilter ℕ : Filter ℕ), n ≤ m := fun n =>
@@ -769,12 +776,15 @@ theorem exists_forall_norm_sub_le_of_countable (hV : Surjective (inclusionInDoub
     have hxτ : node τ n = x := (node_agree σ τ n hagree).symm
     have h1 : ψ x (y x) - ε / 6 ≤ ψ x (p σ) := by
       have hmem : (ψ x, ψ x (y x) - ε / 6) ∈ (node σ (n + 1)).cons := by
-        rw [node_succ, hσ]; simp [child, ← hx]
+        rw [node_succ, hσ]; simp only [← hx, List.mem_append, List.mem_cons, List.not_mem_nil,
+            or_false, or_true, child]
       exact lim_sat σ (n + 1) _ hmem
     have h2 : -(ψ x x.pt + ε / 6) ≤ -ψ x (p τ) := by
       have hmem : (-ψ x, -(ψ x x.pt + ε / 6)) ∈ (node τ (n + 1)).cons := by
-        rw [node_succ, hτ, hxτ]; simp [child]
-      simpa using lim_sat τ (n + 1) _ hmem
+        rw [node_succ, hτ, hxτ]; simp only [neg_add_rev, List.mem_append, List.mem_cons,
+            List.not_mem_nil, or_false, or_true, child]
+      simpa only [neg_add_rev, add_neg_le_iff_le_add, le_neg_add_iff_add_le, ge_iff_le,
+          neg_apply] using lim_sat τ (n + 1) _ hmem
     have h3 := hgap x
     have h4 : ψ x (p σ - p τ) ≤ ‖p σ - p τ‖ :=
       ((ψ x).le_opNorm _).trans' (le_abs_self _) |>.trans
@@ -786,13 +796,15 @@ theorem exists_forall_norm_sub_le_of_countable (hV : Surjective (inclusionInDoub
     have hex : ∃ n, σ n ≠ τ n := by
       by_contra h; push Not at h; exact hne (funext h)
     have hagree : ∀ k < Nat.find hex, σ k = τ k := fun k hk => by
-      simpa using Nat.find_min hex hk
+      simpa only [ne_eq, Decidable.not_not] using Nat.find_min hex hk
     have hdiff := Nat.find_spec hex
     cases hσ : σ (Nat.find hex)
-    · have hτ : τ (Nat.find hex) = true := by simpa [hσ] using hdiff.symm
+    · have hτ : τ (Nat.find hex) = true := by simpa only [ne_eq, hσ,
+        Bool.not_eq_false] using hdiff.symm
       rw [norm_sub_rev]
       exact sep_aux τ σ _ (fun k hk => (hagree k hk).symm) hτ hσ
-    · have hτ : τ (Nat.find hex) = false := by simpa [hσ] using hdiff.symm
+    · have hτ : τ (Nat.find hex) = false := by simpa only [ne_eq, hσ,
+        Bool.not_eq_true] using hdiff.symm
       exact sep_aux σ τ _ hagree hσ hτ
   -- all the branch limits lie in the closed linear span of `B`
   set Y := closure (Submodule.span ℝ B : Set V) with hY
@@ -896,7 +908,7 @@ def blockWord (x y : α) (k : ℕ) : List α :=
 
 theorem mem_altWord {x y z : α} {k : ℕ} (h : z ∈ altWord x y k) : z = x ∨ z = y := by
   induction k with
-  | zero => simp [altWord] at h
+  | zero => simp only [altWord, List.not_mem_nil] at h
   | succ k ih =>
     simp only [altWord, List.mem_cons] at h
     rcases h with h | h | h
@@ -914,31 +926,31 @@ theorem map_altWord {β : Type*} (f : α → β) (x y : α) (k : ℕ) :
     (altWord x y k).map f = altWord (f x) (f y) k := by
   induction k with
   | zero => rfl
-  | succ k ih => simp [altWord, ih]
+  | succ k ih => simp only [altWord, List.map_cons, ih]
 
 theorem map_blockWord {β : Type*} (f : α → β) (x y : α) (k : ℕ) :
     (blockWord x y k).map f = blockWord (f x) (f y) k := by
-  simp [blockWord]
+  simp only [blockWord, List.map_append, List.map_replicate]
 
 theorem prod_altWord {M : Type*} [Monoid M] (x y : M) (k : ℕ) :
     (altWord x y k).prod = (x * y) ^ k := by
   induction k with
-  | zero => simp [altWord]
-  | succ k ih => simp [altWord, ih, pow_succ', mul_assoc]
+  | zero => simp only [altWord, List.prod_nil, pow_zero]
+  | succ k ih => simp only [altWord, List.prod_cons, ih, pow_succ', mul_assoc]
 
 theorem prod_blockWord {M : Type*} [Monoid M] (x y : M) (k : ℕ) :
     (blockWord x y k).prod = x ^ k * y ^ k := by
-  simp [blockWord]
+  simp only [blockWord, List.prod_append, List.prod_replicate]
 
 end Words
 
 theorem wordProd_mem_submonoid {M : Type*} [Monoid M] (H : Submonoid M) (w : List (ℕ → M))
     (hw : ∀ s ∈ w, ∀ n, s n ∈ H) (ns : List ℕ) : wordProd w ns ∈ H := by
   induction w generalizing ns with
-  | nil => simp
+  | nil => simp only [wordProd_nil, one_mem]
   | cons s w ih =>
     cases ns with
-    | nil => simp [wordProd]
+    | nil => simp only [wordProd, List.zipWith_nil_right, List.prod_nil, one_mem]
     | cons n ns =>
       rw [wordProd_cons_cons]
       exact H.mul_mem (hw s (by simp) n) (ih (fun t ht => hw t (by simp [ht])) ns)
@@ -969,7 +981,7 @@ theorem exists_forall_norm_sub_le_of_mem_submonoid (hV : Surjective (inclusionIn
   have hBb : Bornology.IsBounded B := by
     refine (Metric.isBounded_closedBall (x := (0 : V)) (r := ‖v‖)).subset ?_
     rintro _ ⟨g, -, rfl⟩
-    simp [hiso]
+    simp only [Metric.mem_closedBall, dist_zero_right, hiso, Std.le_refl]
   have hBne : B.Nonempty := ⟨_, 1, H.one_mem, rfl⟩
   obtain ⟨b₀, ⟨x₀, hx₀, rfl⟩, K, hK, hsmall⟩ :=
     exists_forall_norm_sub_le_of_countable hV hBc hBb hBne hε
@@ -1024,11 +1036,12 @@ theorem exists_mem_nhds_shuffle {G : Type*} [Group G] [TopologicalSpace G]
     have ht := hc.tendsto 1
     simp only [map_one, one_apply_eq_self] at ht
     have := (Metric.tendsto_nhds.1 ht) (m t / 2) (half_pos (hm t))
-    simpa [Real.dist_eq] using this
+    simpa only [Real.dist_eq] using this
   intro i k hN
   -- weak operator limits of the two sequences
   have hnorm : ∀ g, ‖ρ g‖ ≤ 1 := fun g =>
-    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by simp [hiso]
+    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by simp only [hiso, one_mul,
+        Std.le_refl]
   obtain ⟨P, hP⟩ := exists_forall_tendsto_dual_apply hV (hyperfilter ℕ) (fun n => ρ (a i n))
     fun n => hnorm _
   obtain ⟨Q, hQ⟩ := exists_forall_tendsto_dual_apply hV (hyperfilter ℕ) (fun n => ρ (b i n))

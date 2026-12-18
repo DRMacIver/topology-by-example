@@ -243,9 +243,9 @@ def traversalChart (p : ℝ → ℝ) (hp : Continuous p) (ε : ℝ) (hε : ε �
   right_inv := by
     rintro ⟨x, y⟩
     apply Prod.ext
-    · dsimp
+    · dsimp only
       ring
-    · dsimp
+    · dsimp only
       field_simp
       ring
   continuous_toFun := ((hp.comp continuous_fst).add continuous_snd).prodMk
@@ -257,19 +257,21 @@ def traversalChart (p : ℝ → ℝ) (hp : Continuous p) (ε : ℝ) (hε : ε �
 @[simp] theorem traversalChart_zero (p : ℝ → ℝ) (hp : Continuous p)
     {ε : ℝ} (hε : ε ≠ 0) (hp₀ : p 0 = 0) :
     traversalChart p hp ε hε (0, 0) = (0, 0) := by
-  simp [traversalChart, hp₀]
+  simp only [traversalChart, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hp₀, add_zero,
+      sub_self, mul_zero]
 
 /-- A traversal fixing one gives a chart fixing the right endpoint. -/
 @[simp] theorem traversalChart_one (p : ℝ → ℝ) (hp : Continuous p)
     {ε : ℝ} (hε : ε ≠ 0) (hp₁ : p 1 = 1) :
     traversalChart p hp ε hε (1, 0) = (1, 0) := by
-  simp [traversalChart, hp₁]
+  simp only [traversalChart, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hp₁, add_zero,
+      sub_self, mul_zero]
 
 /-- The central arc of the chart follows the given traversal horizontally. -/
 theorem traversalChart_axis (p : ℝ → ℝ) (hp : Continuous p)
     {ε : ℝ} (hε : ε ≠ 0) (t : ℝ) :
     traversalChart p hp ε hε (t, 0) = (p t, ε * (t - p t)) := by
-  simp [traversalChart]
+  simp only [traversalChart, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, add_zero, sub_zero]
 
 /-- A Lipschitz horizontal traversal yields a Lipschitz plane chart. -/
 theorem lipschitz_traversalChart (p : ℝ → ℝ) (hp : Continuous p)
@@ -288,7 +290,7 @@ theorem traversalChart_mem_tube (p : ℝ → ℝ) (hp : Continuous p)
     (hpt : p t ∈ Icc (0 : ℝ) 1) (hs : |s| < η) :
     let z := traversalChart p hp ε hε.ne' (t, s)
     z.1 ∈ Ioo (-η) (1 + η) ∧ |z.2| < ε * (1 + η) := by
-  dsimp [traversalChart]
+  dsimp only [traversalChart, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk]
   have hs' := abs_lt.mp hs
   constructor
   · constructor <;> linarith [ht.1, ht.2, hpt.1, hpt.2, hs'.1, hs'.2]
@@ -344,7 +346,7 @@ theorem isEmbedding_singletonCode : IsEmbedding singletonCode := by
   have hi : Function.Injective singletonCode := by
     intro n m h
     have he := congrFun h n
-    have hmn : m = n := by simpa [singletonCode] using he.symm
+    have hmn : m = n := by simpa only [singletonCode, decide_true, decide_eq_true_eq] using he.symm
     exact hmn.symm
   refine ⟨isInducing_iff_nhds.mpr (fun n ↦ ?_), hi⟩
   apply le_antisymm
@@ -553,7 +555,7 @@ theorem signature_injective [ZeroDimensionalSpace X] [T1Space X]
   have hy : y ∉ A i := by
     intro hy
     exact hUy (by simpa only [hi, Clopens.mem_mk] using hy) rfl
-  simp [signature, hx, hy] at h
+  simp only [signature, hx, decide_true, hy, decide_false, Bool.true_eq_false] at h
 
 /-- A map respecting all target clopen coordinates is continuous. -/
 theorem continuous_of_signature [ZeroDimensionalSpace Y]
@@ -566,7 +568,8 @@ theorem continuous_of_signature [ZeroDimensionalSpace Y]
   have he : f ⁻¹' U = (A i : Set X) := by
     ext x
     have h := congrFun (hf x) i
-    simpa [signature, hi] using h
+    simpa only [mem_preimage, SetLike.mem_coe, signature, hi, Clopens.mem_mk,
+        decide_eq_decide] using h
   rw [he]
   exact (A i).isOpen
 
@@ -705,13 +708,13 @@ theorem exists_matching_clopen [CompactSpace Y] [ZeroDimensionalSpace Y] [T1Spac
   let rf (s : Finset (ι × Bool)) : Clopens Y :=
     if pos s then ⊥ else ⟨cell B s, isClopen_cell B s⟩
   have hlw (s) : (lw s : Set Y) ⊆ cell B s := by
-    dsimp [lw]
+    dsimp only [lw]
     split_ifs with hs
     · intro y hy
       exact (mem_cell_of_signature_eq (hDE _ |>.1 hy) s).mpr hs.choose_spec.1
     · exact empty_subset _
   have hrw (s) : (rw s : Set Y) ⊆ cell B s := by
-    dsimp [rw]
+    dsimp only [rw]
     split_ifs with hs
     · intro y hy
       exact (mem_cell_of_signature_eq (hDE _ |>.2 hy) s).mpr hs.choose_spec.1
@@ -724,9 +727,9 @@ theorem exists_matching_clopen [CompactSpace Y] [ZeroDimensionalSpace Y] [T1Spac
     exact (hne _ (h.exists_signature hs.choose)).2
   have hff (s t) : Disjoint (lf s : Set Y) (rf t) := by
     by_cases hn : neg s
-    · simp [lf, hn]
+    · simp only [hn, ↓reduceIte, Clopens.coe_bot, empty_disjoint, lf]
     by_cases hp : pos t
-    · simp [rf, hp]
+    · simp only [hp, ↓reduceIte, Clopens.coe_bot, disjoint_empty, rf]
     simp only [lf, ite_eq_right hn, rf, ite_eq_right hp, Clopens.coe_mk]
     apply disjoint_left.mpr
     intro y hy ht
@@ -739,26 +742,26 @@ theorem exists_matching_clopen [CompactSpace Y] [ZeroDimensionalSpace Y] [T1Spac
     · exact hn ⟨x, hxs, hxu⟩
   have hfw (s t) : Disjoint (lf s : Set Y) (rw t) := by
     by_cases hn : neg s
-    · simp [lf, hn]
+    · simp only [hn, ↓reduceIte, Clopens.coe_bot, empty_disjoint, lf]
     by_cases ht : neg t
     · simp only [lf, ite_eq_right hn, rw, dite_eq_left ht, Clopens.coe_mk]
       apply disjoint_left.mpr
       intro y hy hyt
       have hx := (mem_cell_of_signature_eq (hDE _ |>.2 hyt) s).mp hy
       exact hn ⟨ht.choose, hx, ht.choose_spec.2⟩
-    · simp [rw, ht]
+    · simp only [ht, ↓reduceDIte, Clopens.coe_bot, disjoint_empty, rw]
   have hwf (s t) : Disjoint (lw s : Set Y) (rf t) := by
     by_cases hs : pos s
     · by_cases hp : pos t
-      · simp [rf, hp]
+      · simp only [hp, ↓reduceIte, Clopens.coe_bot, disjoint_empty, rf]
       · simp only [lw, dite_eq_left hs, rf, ite_eq_right hp, Clopens.coe_mk]
         apply disjoint_left.mpr
         intro y hy hyt
         have hx := (mem_cell_of_signature_eq (hDE _ |>.1 hy) t).mp hyt
         exact hp ⟨hs.choose, hx, hs.choose_spec.2⟩
-    · simp [lw, hs]
+    · simp only [hs, ↓reduceDIte, Clopens.coe_bot, empty_disjoint, lw]
   have hww (s t) : Disjoint (lw s : Set Y) (rw t) := by
-    dsimp [lw, rw]
+    dsimp only [lw, rw]
     split_ifs
     · exact hdis _ _
     · exact disjoint_bot_right
@@ -937,20 +940,20 @@ theorem exists_near_nonzero {X : Type*} [TopologicalSpace X] [T2Space X] [Normal
   · apply lt_of_le_of_lt ((BoundedContinuousFunction.dist_le hd.le).mpr ?_) (half_lt_self hε)
     intro x
     change dist (f x + v x) (f x) ≤ d
-    simpa [Real.dist_eq] using hv x
+    simpa only [dist_self_add_left, Real.norm_eq_abs] using hv x
   · intro x hx he
     change f x + d * (2 * u x - 1) = 0 at he
     rcases huK x hx with hz | ho
     · have hfx : f x < d / 2 := by
         by_contra hn
         have := huB (le_of_not_gt hn)
-        simp [hz] at this
+        simp only [hz, Pi.one_apply, zero_ne_one] at this
       rw [hz] at he
       linarith
     · have hfx : -d / 2 < f x := by
         by_contra hn
         have := huA (le_of_not_gt hn)
-        simp [ho] at this
+        simp only [ho, Pi.zero_apply, one_ne_zero] at this
       rw [ho] at he
       linarith
 
@@ -1015,12 +1018,12 @@ theorem subsingleton_of_preconnected_compact_cover {X : Type*} [TopologicalSpace
   have ha : g a ≤ 0 := by
     have h := (abs_lt.mp (hclose a)).2
     rw [hua (mem_singleton a)] at h
-    dsimp at h
+    dsimp only [Pi.zero_apply] at h
     linarith
   have hb : 0 ≤ g b := by
     have h := (abs_lt.mp (hclose b)).1
     rw [hub (mem_singleton b)] at h
-    dsimp at h
+    dsimp only [Pi.one_apply] at h
     linarith
   obtain ⟨x, hx⟩ := intermediate_value_univ₂ g.continuous continuous_const ha hb
   obtain ⟨n, hnK⟩ := mem_iUnion.mp (hcover.symm ▸ mem_univ x)
@@ -1081,7 +1084,7 @@ theorem exists_zero_of_strict_boundary_signs (f : C(unitInterval × unitInterval
   push Not at hn
   obtain ⟨r, hr⟩ := exists_square_root f hn
   have hre (z) : (r z).re ^ 2 - (r z).im ^ 2 = (f z).re := by
-    simpa [pow_two, Complex.mul_re] using congrArg Complex.re (hr z)
+    simpa only [pow_two, Complex.mul_re] using congrArg Complex.re (hr z)
   have him (z) : 2 * (r z).re * (r z).im = (f z).im := by
     have h := congrArg Complex.im (hr z)
     simp only [pow_two, Complex.mul_im] at h

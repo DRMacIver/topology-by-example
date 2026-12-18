@@ -346,7 +346,7 @@ theorem cube_coincidence (u v : (ℕ → unitInterval) → (ℕ → unitInterval
   rw [Set.projIcc_of_mem zero_le_one hr] at hi
   have heq : r = (x i : ℝ) := congrArg Subtype.val hi
   apply Subtype.ext
-  dsimp [r] at heq
+  dsimp only [r] at heq
   linarith
 
 end TopologyByExample.OpenProblems.Solutions.PseudoArcExtension
@@ -386,7 +386,8 @@ theorem subchain {X : Type*} [MetricSpace X] {K : Set X} (hk : IsConnected K) {�
   classical
   have hcover (x : X) : ∃ i, x ∈ C.link i := mem_iUnion.mp (hcov (mem_univ x))
   let I := Finset.univ.filter fun i : Fin C.length => (K ∩ C.link i).Nonempty
-  have hmeet (i : Fin C.length) : i ∈ I ↔ (K ∩ C.link i).Nonempty := by simp [I]
+  have hmeet (i : Fin C.length) : i ∈ I ↔ (K ∩ C.link i).Nonempty := by simp only [
+      Finset.mem_filter, Finset.mem_univ, true_and, I]
   have hI : I.Nonempty := by
     obtain ⟨x, hx⟩ := hk.1
     obtain ⟨i, hi⟩ := hcover x
@@ -424,7 +425,7 @@ theorem subchain {X : Type*} [MetricSpace X] {K : Set X} (hk : IsConnected K) {�
   have hn : 0 < n := by dsimp [n]; omega
   have hindex (i : Fin n) : a.val + i.val ≤ b.val := by
     have hi := i.isLt
-    dsimp [n] at hi
+    dsimp only [n] at hi
     omega
   let index (i : Fin n) : Fin C.length := ⟨a.val + i.val, (hindex i).trans_lt b.isLt⟩
   let link (i : Fin n) : Set K := Subtype.val ⁻¹' C.link (index i)
@@ -445,7 +446,7 @@ theorem subchain {X : Type*} [MetricSpace X] {K : Set X} (hk : IsConnected K) {�
     obtain ⟨hij, hji⟩ := ht (index i) (index j) ⟨x.val,
       continuous_subtypeVal.closure_preimage_subset _ hxi,
       continuous_subtypeVal.closure_preimage_subset _ hxj⟩
-    dsimp [index] at hij hji
+    dsimp only [index] at hij hji
     exact ⟨by omega, by omega⟩
   let D : OpenChain K :=
     { length := n
@@ -847,7 +848,8 @@ private def Matching.flip (S : Matching A B e) : Matching B A e.symm where
   two := S.len ▸ S.two
   source := S.target
   target := S.source
-  trace i y := by simpa using (S.trace (finCongr S.len.symm i) (e.symm y)).symm
+  trace i y := by simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self,
+      Homeomorph.apply_symm_apply] using (S.trace (finCongr S.len.symm i) (e.symm y)).symm
 
 /-- Both chains refine along the same map on the indices. -/
 private def Refines (S T : Matching A B e) : Prop :=
@@ -862,10 +864,10 @@ private theorem Refines.flip {S T : Matching A B e} (h : Refines S T) :
   refine ⟨fun j ↦ finCongr S.len (r (finCongr T.len.symm j)), fun i ↦ ?_, fun i ↦ ?_⟩
   · change Fin T.D.length at i
     change closure (T.D.link i) ⊆ S.D.link (finCongr S.len (r (finCongr T.len.symm i)))
-    simpa using hd (finCongr T.len.symm i)
+    simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self] using hd (finCongr T.len.symm i)
   · change closure (T.C.link (finCongr T.len.symm i)) ⊆
       S.C.link (finCongr S.len.symm (finCongr S.len (r (finCongr T.len.symm i))))
-    simpa using hc (finCongr T.len.symm i)
+    simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self] using hc (finCongr T.len.symm i)
 
 omit [CompactSpace X] [ConnectedSpace X] [Nontrivial X] in
 private theorem Refines.trans {S T R : Matching A B e} (h : Refines S T) (g : Refines T R) :

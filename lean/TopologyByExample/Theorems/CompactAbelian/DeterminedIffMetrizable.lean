@@ -62,7 +62,7 @@ theorem isOpen_halfPlane : IsOpen halfPlane :=
 
 /-- `1` lies in the open right half-plane. -/
 theorem one_mem_halfPlane : (1 : Circle) ∈ halfPlane := by
-  simp [halfPlane]
+  simp only [halfPlane, mem_ofPred_eq, Circle.coe_one, Complex.one_re, zero_lt_one]
 
 /-- If `z ^ j` lies in the open right half-plane for every `1 ≤ j ≤ m`, then
 `‖z - 1‖ ≤ π / (2 m)`. -/
@@ -417,7 +417,7 @@ theorem secondCountableTopology_of_countable (X : Type*) [TopologicalSpace X] [C
       isClosed_singleton (Set.disjoint_singleton.2 hxy)
     refine ⟨g, ?_⟩
     rw [hg0 (mem_singleton x), hg1 (mem_singleton y)]
-    simp
+    simp only [Pi.zero_apply, Pi.one_apply, ne_eq, zero_ne_one, not_false_eq_true]
   choose g hg using key
   exact secondCountableTopology_of_separating (Y := fun _ => ℝ) (fun p => g p)
     (fun p => (g p).continuous) fun x y hxy => ⟨⟨(x, y), hxy⟩, hg _⟩
@@ -759,7 +759,7 @@ theorem exists_mem_chain_bound {G FF : Type*} [Group G] [FunLike FF G Circle]
     obtain ⟨f', hf', hf'g⟩ := hF (n + 1) g
     have hw : f⁻¹ * f' ∈ W n := by
       have := hVW n _ _ hfg hf'g
-      simpa [mul_assoc] using this
+      simpa only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] using this
     refine ⟨f', hf', hf'g, ?_⟩
     have h1 := hE n f hf f' hf' hw
     have hff : f' = f * (f⁻¹ * f') := by group
@@ -814,10 +814,11 @@ theorem discreteTopology_continuousMonoidHom_of_dense [CompactSpace G]
     exact hx j (Finset.mem_range.2 (Nat.lt_succ_of_le hjm))
   have hW0 : W 0 = univ := by
     ext x
-    simp [hW, hU0]
+    simp only [hW, hU0, mem_univ, implies_true, ofPred_true]
   choose Y hYn hY using fun n => exists_nhds_split_inv (hWn (n + 1))
   set V : ℕ → Set G := fun n => ⋂ k ∈ Finset.range n, (Y k ∩ U (k + 1)) with hV
-  have hV0 : V 0 = univ := by simp [hV]
+  have hV0 : V 0 = univ := by simp only [hV, Finset.mem_range, not_lt_zero, iInter_of_empty,
+      iInter_univ]
   have hVn : ∀ n, V n ∈ 𝓝 (1 : G) := fun n =>
     (biInter_finset_mem (Finset.range n)).2 fun k _ => inter_mem (hYn k) (hUn (k + 1))
   have hVsub : ∀ n k, k < n → V n ⊆ Y k ∩ U (k + 1) := fun n k hk =>
@@ -868,9 +869,10 @@ theorem discreteTopology_continuousMonoidHom_of_dense [CompactSpace G]
         simp only [u, hw', ↓reduceIte, e, i, hj']
       have := hφ (mem_insert_of_mem _ (mem_range_self i))
       rw [hui, ← hχ] at this
-      simpa using this
+      simpa only [map_mul, map_inv, SubmonoidClass.coe_pow, Subgroup.coe_mul, InvMemClass.coe_inv,
+          map_pow] using this
     have := norm_sub_one_le_of_pow_mem_halfPlane _ (Nat.one_le_two_pow : 1 ≤ m n) hpow
-    have hmn : ((m n : ℕ) : ℝ) = 2 ^ (n + 2) := by simp [hm]
+    have hmn : ((m n : ℕ) : ℝ) = 2 ^ (n + 2) := by simp only [hm, Nat.cast_pow, Nat.cast_ofNat]
     rw [hmn] at this
     calc _ ≤ π / (2 * 2 ^ (n + 2)) := this
       _ = π / 2 ^ (n + 3) := by ring_nf

@@ -198,7 +198,7 @@ theorem countablyParacompactSpace_of_exists_open_iInter_closure_eq_empty
   obtain ⟨u, rfl⟩ := hUc.exists_eq_range hne
   have huo : ∀ n, IsOpen (u n) := fun n ↦ hUo _ (mem_range_self n)
   have hcov : ∀ x, ∃ n, x ∈ u n := fun x ↦ by
-    simpa using (show x ∈ ⋃₀ range u from hU ▸ mem_univ x)
+    simpa only [sUnion_range, mem_iUnion] using (show x ∈ ⋃₀ range u from hU ▸ mem_univ x)
   -- the complements of the finite unions of the cover
   set F : ℕ → Set X := fun n ↦ (⋃ i ≤ n, u i)ᶜ
   have hFc : ∀ n, IsClosed (F n) := fun n ↦
@@ -330,14 +330,14 @@ omit [TopologicalSpace G] [IsTopologicalGroup G] in
 private theorem one_mem_setPow {S : Set G} (h1 : (1 : G) ∈ S) : ∀ n, (1 : G) ∈ setPow S n
   | 0 => mem_singleton 1
   | n + 1 => by
-      simpa [setPow] using Set.mul_mem_mul (one_mem_setPow h1 n) h1
+      simpa only [setPow, mul_one] using Set.mul_mem_mul (one_mem_setPow h1 n) h1
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 private theorem mul_mem_setPow {S : Set G} :
     ∀ {m n : ℕ} {a b : G}, a ∈ setPow S m → b ∈ setPow S n → a * b ∈ setPow S (m + n)
   | m, 0, a, b, ha, hb => by
       rw [setPow, mem_singleton_iff] at hb
-      simpa [hb] using ha
+      simpa only [add_zero, hb, mul_one] using ha
   | m, n + 1, a, b, ha, hb => by
       rw [setPow] at hb
       rcases Set.mem_mul.mp hb with ⟨x, hx, y, hy, rfl⟩
@@ -349,15 +349,16 @@ private theorem inv_mem_setPow {S : Set G} (hsym : ∀ x ∈ S, x⁻¹ ∈ S) :
     ∀ {n : ℕ} {a : G}, a ∈ setPow S n → a⁻¹ ∈ setPow S n
   | 0, a, ha => by
       rw [setPow, mem_singleton_iff] at ha
-      simp [setPow, ha]
+      simp only [setPow, ha, inv_one, mem_singleton_iff]
   | n + 1, a, ha => by
       rw [setPow] at ha
       rcases Set.mem_mul.mp ha with ⟨x, hx, y, hy, rfl⟩
       rw [mul_inv_rev]
       have hy' : y⁻¹ ∈ setPow S 1 := by
-        simpa [setPow] using Set.mul_mem_mul (mem_singleton (1 : G)) (hsym y hy)
+        simpa only [setPow, singleton_mul, one_mul,
+            image_id'] using Set.mul_mem_mul (mem_singleton (1 : G)) (hsym y hy)
       have hx' : x⁻¹ ∈ setPow S n := inv_mem_setPow hsym hx
-      simpa [Nat.add_comm] using mul_mem_setPow hy' hx'
+      simpa only [Nat.add_comm] using mul_mem_setPow hy' hx'
 
 /-- Every weakly locally compact topological group contains an open σ-compact subgroup. -/
 theorem exists_open_sigmaCompact_subgroup [WeaklyLocallyCompactSpace G] :
@@ -390,7 +391,7 @@ theorem exists_open_sigmaCompact_subgroup [WeaklyLocallyCompactSpace G] :
     have hxS : (fun y ↦ x * y) '' S ∈ 𝓝 x := by
       have h1 : (fun y ↦ x * y) 1 = x := mul_one x
       have hmap : Filter.map (fun y ↦ x * y) (𝓝 (1 : G)) = 𝓝 x := by
-        simp [h1]
+        simp only [map_mul_left_nhds, h1]
       rw [← hmap]
       exact Filter.image_mem_map hSn
     refine Filter.mem_of_superset hxS ?_
@@ -427,8 +428,8 @@ theorem paracompactSpace_of_weaklyLocallyCompactSpace_of_isTopologicalGroup
       invFun := fun y ↦ ⟨(rep q)⁻¹ * y.val, by
         rcases y.property with ⟨h, hh, hy⟩
         simpa [← hy] using hh⟩
-      left_inv := fun h ↦ by ext; simp
-      right_inv := fun y ↦ by ext; simp
+      left_inv := fun h ↦ by ext; simp only [inv_mul_cancel_left]
+      right_inv := fun y ↦ by ext; simp only [mul_inv_cancel_left]
       continuous_toFun := (continuous_const.mul continuous_subtypeVal).subtype_mk
         (fun h ↦ ⟨h.val, h.property, rfl⟩)
       continuous_invFun := (continuous_const.mul continuous_subtypeVal).subtype_mk
@@ -674,7 +675,7 @@ theorem countable_pairwiseDisjoint_open_of_sigmaCompact_locallyCompact_group
           _ ≤ ∑' n : ℕ, μ (q '' (s : Set G) ∩ compactCovering Q n) :=
               MeasureTheory.measure_iUnion_le _
           _ = 0 := by
-              simp [fun n ↦ nonpos_iff_eq_zero.mp (hall n)]
+              simp only [fun n ↦ nonpos_iff_eq_zero.mp (hall n), tsum_zero]
       exact (not_le_of_gt hpos) hzero
     rcases hex_n with ⟨n, hn⟩
     obtain ⟨k, hk⟩ := ENNReal.exists_inv_nat_lt hn.ne'
@@ -722,12 +723,15 @@ theorem countable_pairwiseDisjoint_open_of_sigmaCompact_locallyCompact_group
     have hcard_lb :
         (m : ENNReal) * ((1 : ENNReal) / ((k + 1 : ℕ) : ENNReal)) ≤ μ (compactCovering Q n) := by
       calc (m : ENNReal) * ((1 : ENNReal) / ((k + 1 : ℕ) : ENNReal))
-          = ∑ _s ∈ T, ((1 : ENNReal) / ((k + 1 : ℕ) : ENNReal)) := by simp [hTcard]
+          = ∑ _s ∈ T, ((1 : ENNReal) / ((k + 1 : ℕ) : ENNReal)) := by simp only [Nat.cast_add,
+              Nat.cast_one, one_div, Finset.sum_const, hTcard, nsmul_eq_mul]
         _ ≤ ∑ s ∈ T, μ (q '' (s : Set G) ∩ compactCovering Q n) := Finset.sum_le_sum hlb
         _ ≤ μ (compactCovering Q n) := hsum
     have hle : (m : ENNReal) ≤ μ (compactCovering Q n) * ((k + 1 : ℕ) : ENNReal) := by
       have hkpos : ((k + 1 : ℕ) : ENNReal) ≠ 0 := by positivity
-      have hktop : ((k + 1 : ℕ) : ENNReal) ≠ ⊤ := by simp
+      have hktop : ((k + 1 : ℕ) : ENNReal) ≠ ⊤ := by simp only [Nat.cast_add, Nat.cast_one, ne_eq,
+          ENNReal.add_eq_top, ENNReal.natCast_ne_top, ENNReal.one_ne_top, or_self,
+          not_false_eq_true]
       calc (m : ENNReal)
           = (m : ENNReal) * ((1 : ENNReal) / ((k + 1 : ℕ) : ENNReal)) *
               ((k + 1 : ℕ) : ENNReal) := by
@@ -737,7 +741,7 @@ theorem countable_pairwiseDisjoint_open_of_sigmaCompact_locallyCompact_group
     exact (not_le_of_gt hm) hle
   have hS_countable : Countable S := by
     have hunion : (univ : Set S) = ⋃ p : ℕ × ℕ, f ⁻¹' {p} := by
-      ext s; simp
+      ext s; simp only [mem_univ, mem_iUnion, mem_preimage, mem_singleton_iff, exists_eq']
     have hcu : (univ : Set S).Countable := by
       rw [hunion]
       exact Set.countable_iUnion fun p ↦ (hfib p).countable

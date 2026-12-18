@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0301
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SouslinDensity.op0301"
+forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+points: 90
+notes: >-
+  Use the classical Souslin-line example. Hereditary Lindelöfness makes every
+  discrete subspace countable, so nonseparability rules out any dense
+  countable union of discrete sets. This gives just one consistency direction.

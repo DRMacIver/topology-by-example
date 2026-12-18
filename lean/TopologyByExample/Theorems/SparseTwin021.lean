@@ -61,10 +61,10 @@ private theorem isMeagre_iff_exists_countable_nowhereDense {X : Type*} [Topologi
     by_cases hne : 𝒯.Nonempty
     · obtain ⟨F, hFrange⟩ := h𝒯cnt.exists_eq_range hne
       refine ⟨F, fun n ↦ h𝒯nwd (F n) (hFrange ▸ mem_range_self n), ?_⟩
-      simpa [hFrange, sUnion_range] using hScov
+      simpa only [hFrange, sUnion_range] using hScov
     · rw [not_nonempty_iff_eq_empty] at hne
       refine ⟨fun _ ↦ ∅, fun _ ↦ isNowhereDense_empty, ?_⟩
-      simpa [hne] using hScov
+      simpa only [iUnion_empty, subset_empty_iff, hne, sUnion_empty] using hScov
   · rintro ⟨F, hF, hS⟩
     exact (isMeagre_iUnion fun n ↦ (hF n).isMeagre).mono hS
 
@@ -283,7 +283,8 @@ theorem compact_admitsGroup_implies_ccc {X : Type*} [TopologicalSpace X]
         _ = 1 := hprob.measure_univ
     have hlow : ((n + 2 : ℕ) : ENNReal) * ((n + 1 : ℕ) : ENNReal)⁻¹ ≤ ∑ k ∈ F, μ (f k).val := by
       calc ((n + 2 : ℕ) : ENNReal) * ((n + 1 : ℕ) : ENNReal)⁻¹
-          = ∑ _k ∈ F, ((n + 1 : ℕ) : ENNReal)⁻¹ := by simp [F]
+          = ∑ _k ∈ F, ((n + 1 : ℕ) : ENNReal)⁻¹ := by simp only [Nat.cast_add, Nat.cast_ofNat,
+              Nat.cast_one, Finset.sum_const, Finset.card_range, nsmul_eq_mul, F]
         _ ≤ ∑ k ∈ F, μ (f k).val := Finset.sum_le_sum fun k _ => (f k).property.2
     have hle : ((n + 2 : ℕ) : ENNReal) * ((n + 1 : ℕ) : ENNReal)⁻¹ ≤ 1 := hlow.trans hsum
     have hne0 : ((n + 1 : ℕ) : ENNReal) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero n)
@@ -404,7 +405,7 @@ theorem homogeneous_noetherian_extremallyDisconnected {X : Type*} [TopologicalSp
         intro _ hcov0
         obtain ⟨x, hx⟩ := hC₁.1.1
         have := hcov0 hx
-        simp at this
+        simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at this
       | @insert A T hAT ih =>
         intro hcl hcovA
         have hcov' : C₁ ⊆ A ∪ ⋃ K ∈ T, K := fun x hx ↦ by
@@ -590,7 +591,8 @@ private theorem dist_le_two_mul_half_pow {f : ℕ → X → X}
     ∀ m d x, dist (f m x) (f (m + d) x) ≤ 2 * (1 / 2 : ℝ) ^ m * (1 - (1 / 2 : ℝ) ^ d) := by
   intro m d
   induction d with
-  | zero => intro x; simp
+  | zero => intro x; simp only [add_zero, dist_self, one_div, inv_pow, pow_zero, sub_self,
+      mul_zero, Std.le_refl]
   | succ d ih =>
     intro x
     have h1 := ih x
@@ -725,7 +727,7 @@ theorem cdh_of_uniformExtensions [CompleteSpace X] [Nonempty X]
       exact hM₂ m (le_max_right _ _)
     have h2 : dist (g ((S m).H x)) x ≤ 2 * (1 / 2 : ℝ) ^ m := by
       have := hg_bd m ((S m).H x)
-      simpa [dist_comm] using this
+      simpa only [dist_comm, one_div, inv_pow, ge_iff_le, Homeomorph.symm_apply_apply] using this
     have h3 : 2 * (1 / 2 : ℝ) ^ m < ε / 2 := by
       have := hM₁ m (le_max_left _ _)
       rwa [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at this
@@ -748,7 +750,7 @@ theorem cdh_of_uniformExtensions [CompleteSpace X] [Nonempty X]
       exact hM₂ m (le_max_right _ _)
     have h2 : dist (f ((S m).H.symm y)) y ≤ 2 * (1 / 2 : ℝ) ^ m := by
       have := hf_bd m ((S m).H.symm y)
-      simpa [dist_comm] using this
+      simpa only [dist_comm, one_div, inv_pow, ge_iff_le, Homeomorph.apply_symm_apply] using this
     have h3 : 2 * (1 / 2 : ℝ) ^ m < ε / 2 := by
       have := hM₁ m (le_max_left _ _)
       rwa [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at this

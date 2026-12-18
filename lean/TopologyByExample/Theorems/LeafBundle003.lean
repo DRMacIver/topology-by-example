@@ -56,8 +56,9 @@ private noncomputable def puncturedLine : (ℝ ⊕ ℝ) ≃ₜ {x : ℝ | x ≠ 
   invFun x := if 0 < x.val then Sum.inl (Real.log x.val) else Sum.inr (Real.log (-x.val))
   left_inv := by
     rintro (x|x)
-    · simp [Real.exp_pos]
-    simp [not_lt.mpr (neg_nonpos.mpr (Real.exp_pos x).le)]
+    · simp only [ne_eq, mem_ofPred_eq, Sum.elim_inl, Real.exp_pos, ↓reduceIte, Real.log_exp]
+    simp only [ne_eq, mem_ofPred_eq, Sum.elim_inr, not_lt.mpr (neg_nonpos.mpr (Real.exp_pos x).le),
+        ↓reduceIte, neg_neg, Real.log_exp]
   right_inv := by
     intro x
     apply Subtype.ext
@@ -153,7 +154,8 @@ private theorem circles_range : range circles = {HawaiianEarring.origin}ᶜ := b
     have h := inv_circles p
     rw [he] at h
     have h0 : 0 = ((p.1 : ℝ) + 1) / 2 := by
-      simpa [HawaiianEarring.origin,inversion] using congrArg Prod.fst h
+      simpa only [inversion, HawaiianEarring.origin, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+          zero_pow, add_zero, div_zero] using congrArg Prod.fst h
     exact (by positivity : 0 < ((p.1 : ℝ) + 1) / 2).ne h0
   · intro hx
     obtain ⟨n,hn⟩ := mem_iUnion.mp x.property
@@ -348,7 +350,7 @@ theorem hawaiianEarring_not_cw : ¬ CWComplexSpace HawaiianEarring := by
   have hi : Injective (fun n : ℕ ↦ ConnectedComponents.mk (e (n, 0))) := by
     intro i j hij
     have he := hf.image_eq_of_connectedComponent_eq _ _ (ConnectedComponents.coe_eq_coe.mp hij)
-    simpa using he
+    simpa only [Homeomorph.symm_apply_apply] using he
   have := finite_puncture HawaiianEarring.origin
   have : Finite ℕ := Finite.of_injective _ hi
   exact not_finite ℕ
@@ -417,7 +419,8 @@ private theorem closed_lines {S : Set Wedge} (b : ℝ)
   have he : (Collapse.mk zeroSet ⁻¹' S)ᶜ =
       ⋃ d, ((fun t : ℝ ↦ t + b) ⁻¹' (line b d ⁻¹' S)ᶜ) ×ˢ {d} := by
     ext ⟨t,d⟩
-    simp [line]
+    simp only [mem_compl_iff, mem_preimage, preimage_compl, mem_iUnion, mem_prod, line,
+        add_sub_cancel_right, mem_singleton_iff, exists_eq_right']
   rw [he]
   exact isOpen_iUnion fun d ↦ ((h d).isOpen_compl.preimage
     (continuous_id.add continuous_const)).prod (isOpen_discrete _)

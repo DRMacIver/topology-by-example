@@ -88,7 +88,7 @@ private theorem exists_generic_of_finite_isIrreducible {X : Type*} [TopologicalS
       intro hsub
       obtain ⟨x, hxF⟩ := hFirr.nonempty
       have := hsub hxF
-      simp at this
+      simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false] at this
     | @insert a s _ ih =>
       intro hsub
       have hcov' : F ⊆ closure ({a} : Set X) ∪ ⋃ x ∈ s, closure ({x} : Set X) := by
@@ -144,13 +144,15 @@ private theorem mk_closeds_real_le_continuum : #(Closeds ℝ) ≤ 𝔠 := by
 private theorem mk_hlParam_le_continuum : #HLParam ≤ 𝔠 := by
   have hrat : #RatUnitInterval ≤ ℵ₀ := Cardinal.mk_le_aleph0
   have hfun : #(ℚ → Closeds ℝ) ≤ 𝔠 := by
-    calc #(ℚ → Closeds ℝ) = #(Closeds ℝ) ^ #ℚ := by simp
+    calc #(ℚ → Closeds ℝ) = #(Closeds ℝ) ^ #ℚ := by simp only [Cardinal.mk_pi, Cardinal.prod_const,
+        Cardinal.lift_eq_id, id_eq, Cardinal.mk_eq_aleph0]
       _ ≤ 𝔠 ^ ℵ₀ := by
         rw [Cardinal.mk_eq_aleph0 ℚ]
         exact Cardinal.power_le_power_right mk_closeds_real_le_continuum
       _ = 𝔠 := by
         rw [← Cardinal.two_power_aleph0, ← Cardinal.power_mul, Cardinal.aleph0_mul_aleph0]
-  have hmul : #HLParam = #RatUnitInterval * #(ℚ → Closeds ℝ) := by simp [Cardinal.mk_prod]
+  have hmul : #HLParam = #RatUnitInterval * #(ℚ → Closeds ℝ) := by simp only [Cardinal.mk_prod,
+      Cardinal.lift_eq_id, id_eq, Cardinal.mk_pi, Cardinal.prod_const, Cardinal.mk_eq_aleph0]
   rw [hmul]
   exact Cardinal.mul_le_of_le Cardinal.aleph0_lt_continuum.le
     (hrat.trans Cardinal.aleph0_lt_continuum.le) hfun
@@ -235,7 +237,7 @@ instance : TopologicalSpace LowerOpenUnit where
     obtain ⟨b, hb, rfl⟩ := ht
     refine ⟨min a b, ⟨le_min ha.1 hb.1, min_le_of_left_le ha.2⟩, ?_⟩
     ext y
-    simp [lt_min_iff]
+    simp only [mem_inter_iff, mem_ofPred_eq, lt_min_iff]
   isOpen_sUnion S hS := by
     let A : Set ℝ := {a : ℝ | a ∈ Set.Icc (0 : ℝ) 1 ∧ {y : LowerOpenUnit | y.val.val < a} ∈ S}
     by_cases hAne : A.Nonempty
@@ -273,7 +275,7 @@ theorem isOpen_lt (a : ℝ) : IsOpen {y : LowerOpenUnit | y.val.val < a} := by
   simp only [mem_ofPred_eq, lt_max_iff, lt_min_iff]
   have hy0 : ¬ y.val.val < 0 := not_lt.2 (le_of_lt y.val.property.1)
   have hy1 : y.val.val < 1 := y.val.property.2
-  simp [hy0, hy1]
+  simp only [hy0, hy1, true_and, false_or]
 
 /-- The specialisation order of `LowerOpenUnit` is the reverse of `≤` on `ℝ`. -/
 theorem specLE_iff {x y : LowerOpenUnit} : SpecLE x y ↔ y.val.val ≤ x.val.val := by
@@ -491,7 +493,7 @@ private theorem isClosed_proj_ge {K : Set HofmannLawsonSpace} (hK : IsCompact K)
       (LowerOpenUnit.isOpen_lt a).preimage (continuous_snd.comp isEmbedding_val.continuous)
     have hEq : {p : HofmannLawsonSpace | a ≤ p.val.2.val.val} =
         {p : HofmannLawsonSpace | p.val.2.val.val < a}ᶜ := by
-      ext p; simp [not_lt]
+      ext p; simp only [mem_ofPred_eq, mem_compl_iff, not_lt]
     rw [hEq]
     exact hopen.isClosed_compl
   exact ((hK.inter_right hcl).image (continuous_fst.comp isEmbedding_val.continuous)).isClosed
@@ -512,7 +514,7 @@ theorem not_locallyCompactSpace : ¬LocallyCompactSpace HofmannLawsonSpace := fu
   have hlohi : lo < hi := by
     have h0 := p₀.val.1.property.1
     have h1 := p₀.val.1.property.2
-    dsimp [lo, hi]
+    dsimp only [lo, hi]
     simp only [max_lt_iff, lt_min_iff]
     exact ⟨⟨zero_lt_one, by linarith⟩, ⟨by linarith, by linarith⟩⟩
   obtain ⟨c, hloc, hchi⟩ := exists_rat_btwn hlohi
@@ -830,7 +832,7 @@ theorem not_baireSpace : ¬BaireSpace HofmannLawsonSpace := fun hb ↦ by
   have hd := hb.baire_property U hUopen hUdense
   rw [hinter] at hd
   have : Classical.arbitrary HofmannLawsonSpace ∈ closure (∅ : Set HofmannLawsonSpace) := hd _
-  simp at this
+  simp only [isClosed_empty, IsClosed.closure_eq, mem_empty_iff_false] at this
 
 end HofmannLawsonSpace
 
@@ -904,7 +906,7 @@ instance : TopologicalSpace TwoChainsTopScottSpace where
       · refine Or.inr ⟨max M₁ M₂, max N₁ N₂, ?_⟩
         ext ⟨⟨m, b⟩ | u⟩
         · cases b <;> simp [max_le_iff]
-        · cases u; simp
+        · cases u; simp only [mem_inter_iff, mem_basicOpen_inr, and_self]
   isOpen_sUnion S hS := by
     classical
     by_cases hne : (⋃₀ S).Nonempty
@@ -1160,7 +1162,8 @@ instance instNoetherianSpace : NoetherianSpace TwoChainsTopScottSpace := by
       (s ∩ {x | ∃ m, x.val = Sum.inl (m, true)}) ∪ (s ∩ {⟨Sum.inr ()⟩}) := by
     ext ⟨⟨m, b⟩ | ⟨⟩⟩
     · cases b <;> simp
-    · simp
+    · simp only [mem_union, mem_inter_iff, mem_ofPred_eq, reduceCtorEq, exists_const, and_false,
+        or_self, mem_singleton_iff, and_true, false_or]
   rw [hEq]
   exact ((hbranch false).union (hbranch true)).union htop
 
@@ -1305,7 +1308,7 @@ instance : TopologicalSpace TwoOmegaOneTopScottSpace where
       · refine Or.inr ⟨max α₁ α₂, max β₁ β₂, isNonLimit_max hα₁ hα₂, isNonLimit_max hβ₁ hβ₂, ?_⟩
         ext ⟨⟨γ, b⟩ | u⟩
         · cases b <;> simp [max_le_iff]
-        · cases u; simp
+        · cases u; simp only [mem_inter_iff, mem_basicOpen_inr, and_self]
   isOpen_sUnion S hS := by
     let A : Set OmegaOne := {α | IsNonLimit α ∧ ∃ β, IsNonLimit β ∧ basicOpen α β ∈ S}
     let B : Set OmegaOne := {β | IsNonLimit β ∧ ∃ α, IsNonLimit α ∧ basicOpen α β ∈ S}
@@ -1720,7 +1723,8 @@ instance instNoetherianSpace : NoetherianSpace TwoOmegaOneTopScottSpace := by
       (s ∩ {x | ∃ γ, x.val = Sum.inl (γ, true)}) ∪ (s ∩ {⟨Sum.inr ()⟩}) := by
     ext ⟨⟨γ, b⟩ | ⟨⟩⟩
     · cases b <;> simp
-    · simp
+    · simp only [mem_union, mem_inter_iff, mem_ofPred_eq, reduceCtorEq, exists_const, and_false,
+        or_self, mem_singleton_iff, and_true, false_or]
   rw [hEq]
   exact ((hbranch false).union (hbranch true)).union htop
 
@@ -2002,10 +2006,10 @@ private theorem ntle_antisymm {x y : NatTwoTopsAlexSpace} (hxy : ntle x y) (hyx 
   · rcases hyx with rfl | ⟨hyL, _⟩ | ⟨_, _, hy, _, _⟩
     · rfl
     · cases h : y.val <;> simp [h] at hyR hyL
-    · rw [hy] at hyR; simp at hyR
+    · rw [hy] at hyR; simp only [Sum.isRight_inl, Bool.false_eq_true] at hyR
   · rcases hyx with rfl | ⟨_, hxR⟩ | ⟨n', m', hy', hx', hnm⟩
     · rfl
-    · rw [hx] at hxR; simp at hxR
+    · rw [hx] at hxR; simp only [Sum.isRight_inl, Bool.false_eq_true] at hxR
     · have hm : m = m' := Sum.inl.inj (hx.symm.trans hx')
       have hn : n = n' := Sum.inl.inj (hy.symm.trans hy')
       have hEq : m = n := le_antisymm hmn (hm ▸ hn ▸ hnm)
@@ -2018,7 +2022,7 @@ private theorem ntle_trans {x y z : NatTwoTopsAlexSpace} (hxy : ntle x y) (hyz :
   · rcases hyz with rfl | ⟨hyL, _⟩ | ⟨_, _, hy, _, _⟩
     · exact Or.inr (Or.inl ⟨hxL, hyR⟩)
     · cases h : y.val <;> simp [h] at hyR hyL
-    · rw [hy] at hyR; simp at hyR
+    · rw [hy] at hyR; simp only [Sum.isRight_inl, Bool.false_eq_true] at hyR
   · rcases hyz with rfl | ⟨_, hzR⟩ | ⟨n', k, hy', hz, hnk⟩
     · exact Or.inr (Or.inr ⟨m, n, hx, hy, hmn⟩)
     · exact Or.inr (Or.inl ⟨by simp [hx], hzR⟩)
@@ -2077,7 +2081,7 @@ instance instScottTopologySpace : ScottTopologySpace NatTwoTopsAlexSpace where
         rcases hsb with hEq | ⟨hsL, _⟩ | ⟨_, _, hs', _, _⟩
         · have hb : b = !b := Sum.inr.inj (hsv.symm.trans (congrArg val hEq))
           cases b <;> simp at hb
-        · rw [hsv] at hsL; simp at hsL
+        · rw [hsv] at hsL; simp only [Sum.isLeft_inr, Bool.false_eq_true] at hsL
         · rw [hsv] at hs'; exact Sum.inr_ne_inl hs'
       | inl n =>
         classical
@@ -2085,7 +2089,7 @@ instance instScottTopologySpace : ScottTopologySpace NatTwoTopsAlexSpace where
         have hSsub : S ⊆ Set.Iic n := fun m hm ↦ by
           rcases specLE_iff.1 (hs.1 _ hm) with hEq | ⟨_, hsR⟩ | ⟨m', n', h1, h2, hle⟩
           · exact le_of_eq (Sum.inl.inj ((congrArg val hEq).trans hsv))
-          · rw [hsv] at hsR; simp at hsR
+          · rw [hsv] at hsR; simp only [Sum.isRight_inl, Bool.false_eq_true] at hsR
           · have hm' : m = m' := Sum.inl.inj h1
             have hn' : n = n' := Sum.inl.inj (hsv.symm.trans h2)
             exact hm' ▸ hn' ▸ hle
@@ -2098,7 +2102,7 @@ instance instScottTopologySpace : ScottTopologySpace NatTwoTopsAlexSpace where
           | inr b =>
             rcases specLE_iff.1 (hs.1 d hdD) with rfl | ⟨hdL, _⟩ | ⟨_, _, hd', _, _⟩
             · rw [hdv] at hsv; exact (Sum.inr_ne_inl hsv).elim
-            · rw [hdv] at hdL; simp at hdL
+            · rw [hdv] at hdL; simp only [Sum.isLeft_inr, Bool.false_eq_true] at hdL
             · rw [hdv] at hd'; exact (Sum.inr_ne_inl hd').elim
         have hSfin : S.Finite := (Set.finite_Iic n).subset hSsub
         let m₀ := hSfin.toFinset.max' (hSfin.toFinset_nonempty.2 hSne)
@@ -2114,7 +2118,7 @@ instance instScottTopologySpace : ScottTopologySpace NatTwoTopsAlexSpace where
           | inr b =>
             rcases specLE_iff.1 (hs.1 d hd) with rfl | ⟨hdL, _⟩ | ⟨_, _, hd', _, _⟩
             · rw [hdv] at hsv; exact (Sum.inr_ne_inl hsv).elim
-            · rw [hdv] at hdL; simp at hdL
+            · rw [hdv] at hdL; simp only [Sum.isLeft_inr, Bool.false_eq_true] at hdL
             · rw [hdv] at hd'; exact (Sum.inr_ne_inl hd').elim
         have hsm₀ := specLE_iff.1 (hs.2 ⟨Sum.inl m₀⟩ hub)
         have hEq : s = ⟨Sum.inl m₀⟩ := ntle_antisymm hsm₀ (specLE_iff.1 (hs.1 _ hm₀D))
@@ -2159,7 +2163,7 @@ instance instBaireSpace : BaireSpace NatTwoTopsAlexSpace where
         subst hx
         rcases hxy with rfl | ⟨hL, _⟩ | ⟨_, _, h1, _, _⟩
         · rfl
-        · simp at hL
+        · simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
         · exact (Sum.inr_ne_inl h1).elim
     have hmem_top : ∀ (b : Bool) (n : ℕ), (⟨Sum.inr b⟩ : NatTwoTopsAlexSpace) ∈ f n := fun b n ↦ by
       obtain ⟨z, hz1, hz2⟩ :=
@@ -2189,7 +2193,8 @@ theorem not_dSpace : ¬DSpace NatTwoTopsAlexSpace := fun _ ↦
 theorem not_t1Space : ¬T1Space NatTwoTopsAlexSpace := fun _ ↦ by
   have hle : SpecLE (⟨Sum.inl 0⟩ : NatTwoTopsAlexSpace) ⟨Sum.inl 1⟩ :=
     specLE_iff.2 (Or.inr (Or.inr ⟨0, 1, rfl, rfl, Nat.zero_le 1⟩))
-  simp [SpecLE] at hle
+  simp only [SpecLE, isClosed_discrete, IsClosed.closure_eq, mem_singleton_iff, mk.injEq,
+      Sum.inl.injEq, zero_ne_one] at hle
 
 end NatTwoTopsAlexSpace
 
@@ -2301,7 +2306,7 @@ instance instNoetherianSpace : NoetherianSpace OmegaOneTwoCopiesAlexSpace := by
           apply hyne
           apply OmegaOneTwoCopiesAlexSpace.ext
           apply Prod.ext hEq.symm
-          dsimp [x₁]
+          dsimp only [x₁]
           cases h1 : y.val.2 <;> cases h2 : x₀.val.2 <;> simp_all
         exact hyx₀ ▸ hi₀
       · have hlt' : x₀.val.1 < y.val.1 := by
@@ -2357,7 +2362,8 @@ theorem not_t1Space : ¬T1Space OmegaOneTwoCopiesAlexSpace := fun _ ↦ by
   have hle : SpecLE (⟨(⊥, false)⟩ : OmegaOneTwoCopiesAlexSpace) ⟨(Order.succ ⊥, false)⟩ :=
     specLE_iff.2 (Or.inr (Order.lt_succ ⊥))
   have hEq : (⟨(⊥, false)⟩ : OmegaOneTwoCopiesAlexSpace) = ⟨(Order.succ ⊥, false)⟩ := by
-    simpa [SpecLE] using hle
+    simpa only [mk.injEq, Prod.mk.injEq, and_true, SpecLE, isClosed_discrete, IsClosed.closure_eq,
+        mem_singleton_iff] using hle
   exact ne_of_lt (Order.lt_succ ⊥) (congrArg (fun z : OmegaOneTwoCopiesAlexSpace ↦ z.val.1) hEq)
 
 end OmegaOneTwoCopiesAlexSpace
@@ -2558,7 +2564,7 @@ theorem johnstoneDcpo_not_baireSpace : ¬BaireSpace JohnstoneDcpoSpace := fun hb
   have hd := hb.baire_property W hWopen hWdense
   rw [hinter] at hd
   have : (⟨0, ⊤⟩ : JohnstoneDcpoSpace) ∈ closure (∅ : Set JohnstoneDcpoSpace) := hd ⟨0, ⊤⟩
-  simp at this
+  simp only [isClosed_empty, IsClosed.closure_eq, mem_empty_iff_false] at this
 
 end
 

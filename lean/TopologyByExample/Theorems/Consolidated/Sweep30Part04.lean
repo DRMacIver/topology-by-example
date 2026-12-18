@@ -2321,7 +2321,7 @@ theorem rigidAttachment_pathPreconnected {K : Type*} [TopologicalSpace K]
             div_le_one_of_le₀ (by linarith : (1 : ℝ) ≤ k + 2) (by positivity)⟩
         have hd₀_inj : Injective d₀ := fun i j hij ↦ by
           have h := congrArg Subtype.val hij
-          dsimp [d₀] at h
+          dsimp only [d₀] at h
           have h1 : (i + 2 : ℝ) = j + 2 := inv_injective (by simpa [one_div] using h)
           exact_mod_cast (by linarith : (i : ℝ) = j)
         have _ : ContractibleSpace I := unitInterval_contractible
@@ -2697,7 +2697,7 @@ private theorem isClosedEmbedding_paEmb1 : Topology.IsClosedEmbedding paEmb1 := 
   exact hc.isClosedEmbedding fun p q h ↦ by
     have h1 := congrArg (fun z : (ℝ × ℝ) × ℝ ↦ z.1.1) h
     have h2 := congrArg (fun z : (ℝ × ℝ) × ℝ ↦ z.1.2) h
-    dsimp [paEmb1] at h1 h2
+    dsimp only [paEmb1] at h1 h2
     exact Subtype.ext (Prod.ext (by linarith) (by linarith))
 
 /-- Two copies of the pseudo-arc embedded in `ℝ³` and glued with endpoints `(0, 0)` and `(1, 0)`

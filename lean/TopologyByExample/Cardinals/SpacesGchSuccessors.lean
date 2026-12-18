@@ -66,12 +66,12 @@ theorem ordOf_lt {κ : Cardinal.{0}} (α : SuccOrdIdx κ) :
 @[simp]
 theorem ordOf_ofOrd {κ : Cardinal.{0}} (a : Ordinal.{0}) (ha : a < (Order.succ κ).ord) :
     ordOf (ofOrd a ha) = a := by
-  simp [ordOf, ofOrd]
+  simp only [ordOf, ofOrd, OrderIso.symm_apply_apply]
 
 @[simp]
 theorem ofOrd_ordOf {κ : Cardinal.{0}} (α : SuccOrdIdx κ) :
     ofOrd (ordOf α) (ordOf_lt α) = α := by
-  simp [ordOf, ofOrd]
+  simp only [ofOrd, ordOf, Subtype.coe_eta, OrderIso.apply_symm_apply]
 
 theorem ordOf_injective {κ : Cardinal.{0}} : Injective (ordOf (κ := κ)) := by
   intro α β h
@@ -113,7 +113,7 @@ theorem ordOfK_lt {κ : Cardinal.{0}} (α : OrdIdx κ) : ordOfK α < κ.ord :=
 @[simp]
 theorem ordOfK_ofOrdK {κ : Cardinal.{0}} (a : Ordinal.{0}) (ha : a < κ.ord) :
     ordOfK (ofOrdK a ha) = a := by
-  simp [ordOfK, ofOrdK]
+  simp only [ordOfK, ofOrdK, OrderIso.symm_apply_apply]
 
 theorem ordOfK_injective {κ : Cardinal.{0}} : Injective (ordOfK (κ := κ)) := by
   intro α β h
@@ -191,7 +191,7 @@ theorem isOpen_tail (α : SuccOrdIdx κ) :
     IsOpen {y : FinalSegTop κ φ | α ≤ y.idx} := by
   have hEq : {y : FinalSegTop κ φ | α ≤ y.idx} =
       {y : FinalSegTop κ φ | α ≤ y.idx ∧ φ y.idx ∈ (Set.univ : Set Y)} := by
-    ext y; simp
+    ext y; simp only [mem_ofPred_eq, mem_univ, and_true]
   rw [hEq]
   exact isOpen_tail_inter α isOpen_univ
 
@@ -386,7 +386,8 @@ theorem exists_cofinal_mod {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) �
   let q : Ordinal.{0} := max 1 (ordOf α / κ.ord + 1)
   let b : Ordinal.{0} := κ.ord * q + ordOfK r
   have hqcard : q.card ≤ κ := by
-    have h1 : (1 : Ordinal.{0}).card ≤ κ := by simpa using one_le_aleph0.trans hκ
+    have h1 : (1 : Ordinal.{0}).card ≤ κ := by simpa only [
+        Ordinal.card_one] using one_le_aleph0.trans hκ
     have h2 : (ordOf α / κ.ord + 1).card ≤ κ := by
       rw [Ordinal.card_add, Ordinal.card_one]
       have hdiv : (ordOf α / κ.ord).card ≤ κ := by
@@ -498,14 +499,14 @@ theorem finalSegCantorMap_injective {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardina
     have hL : @decide (j = ordEquivOut κ (ofOrdK (ordOf α) hα))
         (Classical.propDecidable _) = false := by
       classical
-      simp [hjne]
+      simp only [hjne, decide_false]
     have hR : @dite _ (j ∈ Fβ) (Classical.propDecidable _)
         (fun hj ↦ (ordEquivCyl hκ rβ).2 ⟨j, hj⟩)
         (fun _ ↦ match outSplitEquiv hκ j with
           | Sum.inl (i, _) => succOrdToCantorRaw hκ β i
           | Sum.inr _ => true) = true := by
       split_ifs
-      simp [j]
+      simp only [Equiv.apply_symm_apply, j]
     change @decide (j = ordEquivOut κ (ofOrdK (ordOf α) hα)) (Classical.propDecidable _) =
         @dite _ (j ∈ Fβ) (Classical.propDecidable _) (fun hj ↦ (ordEquivCyl hκ rβ).2 ⟨j, hj⟩)
           (fun _ ↦ match outSplitEquiv hκ j with
@@ -536,14 +537,14 @@ theorem finalSegCantorMap_injective {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardina
     have hR : @decide (j = ordEquivOut κ (ofOrdK (ordOf β) hβ))
         (Classical.propDecidable _) = false := by
       classical
-      simp [hjne]
+      simp only [hjne, decide_false]
     have hL : @dite _ (j ∈ Fα) (Classical.propDecidable _)
         (fun hj ↦ (ordEquivCyl hκ rα).2 ⟨j, hj⟩)
         (fun _ ↦ match outSplitEquiv hκ j with
           | Sum.inl (i, _) => succOrdToCantorRaw hκ α i
           | Sum.inr _ => true) = true := by
       split_ifs
-      simp [j]
+      simp only [Equiv.apply_symm_apply, j]
     change @dite _ (j ∈ Fα) (Classical.propDecidable _) (fun hj ↦ (ordEquivCyl hκ rα).2 ⟨j, hj⟩)
         (fun _ ↦ match outSplitEquiv hκ j with
           | Sum.inl (i, _) => succOrdToCantorRaw hκ α i
@@ -653,7 +654,7 @@ theorem cellularity_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ
       let V : Set (CantorCube κ) := {f : CantorCube κ | ∀ i ∈ F₀, f i = g u₁.val i}
       have hVopen : IsOpen V := by
         have hEq : V = ⋂ i ∈ F₀, (fun f : CantorCube κ ↦ f i) ⁻¹' {g u₁.val i} := by
-          ext f; simp [V]
+          ext f; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, V]
         rw [hEq]
         exact isOpen_biInter_finset fun i _ ↦
           IsOpen.preimage (continuous_apply i : Continuous fun f : CantorCube κ ↦ f i)
@@ -701,7 +702,8 @@ theorem cellularity_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ
   let V : Set (CantorCube κ) := {h : CantorCube κ | ∀ i ∈ t₁.val ∪ t₂.val, h i = f i}
   have hVopen : IsOpen V := by
     have hEq : V = ⋂ i ∈ (t₁.val ∪ t₂.val), (fun h : CantorCube κ ↦ h i) ⁻¹' {f i} := by
-      ext h; simp [V]
+      ext h; simp only [Finset.mem_union, mem_ofPred_eq, mem_iInter, mem_preimage,
+          mem_singleton_iff, V]
     rw [hEq]
     exact isOpen_biInter_finset fun i _ ↦
       IsOpen.preimage (continuous_apply i : Continuous fun h : CantorCube κ ↦ h i)
@@ -712,7 +714,7 @@ theorem cellularity_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ
     hFg (u t₁) ⟨β⟩ ((le_max_left _ _).trans hβge) fun i hi ↦ by
       have hi' : i ∈ t₁.val := hu t₁ ▸ hi
       have hEq := hβV i (Finset.mem_union_left _ hi')
-      simpa [f, hi'] using hEq
+      simpa only [hi', ↓reduceIte, f] using hEq
   have h2 : (⟨β⟩ : FinalSegCantor κ hκ) ∈ (u t₂).val :=
     hFg (u t₂) ⟨β⟩ ((le_max_right _ _).trans hβge) fun i hi ↦ by
       have hi' : i ∈ t₂.val := hu t₂ ▸ hi
@@ -720,8 +722,8 @@ theorem cellularity_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ
       by_cases hi1 : i ∈ t₁.val
       · have hiR : i ∈ R := by rw [← hdelta]; exact Finset.mem_inter.mpr ⟨hi1, hi'⟩
         have hR := congrFun heqR ⟨i, hiR⟩
-        simpa [f, hi1, resR, hR] using hEq
-      · simpa [f, hi1] using hEq
+        simpa only [hi1, ↓reduceIte, hR, resR, f] using hEq
+      · simpa only [hi1, ↓reduceIte, f] using hEq
   exact Set.disjoint_left.mp (hdisj (u t₁).property (u t₂).property hneU) h1 h2
 
 theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
@@ -747,8 +749,8 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
     by_cases hy : ordOf y.idx < κ.ord
     · let α : OrdIdx κ := ofOrdK (ordOf y.idx) hy
       refine ⟨slice α, Or.inr ⟨α, rfl⟩, ?_, ?_⟩
-      · rw [← ordOf_le_iff, ordOf_ofOrd]; simp [α]
-      · rw [finalSegCantorMap_of_lt hκ hy]; simp [α]
+      · rw [← ordOf_le_iff, ordOf_ofOrd]; simp only [ordOfK_ofOrdK, Std.le_refl, α]
+      · rw [finalSegCantorMap_of_lt hκ hy]; simp only [decide_true, α]
     · refine ⟨tail, mem_insert _ _, ?_⟩
       change ofOrd κ.ord hκlt ≤ y.idx
       rw [← ordOf_le_iff, ordOf_ofOrd]; exact not_lt.mp hy
@@ -779,7 +781,7 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
       rw [← hEq]
       refine ⟨le_rfl, ?_⟩
       have hof : ofOrdK (ordOf y₁.idx) hlt₁ = α₁ := ordOfK_injective (by simp [y₁])
-      rw [finalSegCantorMap_of_lt hκ hlt₁, hof]; simp
+      rw [finalSegCantorMap_of_lt hκ hlt₁, hof]; simp only [decide_true]
     have hval := hy₁.2
     rw [finalSegCantorMap_of_lt hκ hlt₁] at hval
     have hEq' := (ordEquivOut κ).injective (@of_decide_eq_true _ (Classical.propDecidable _) hval)
@@ -800,7 +802,7 @@ theorem character_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) 
       FinalSegTop.isOpen_iff.mp (hopen u.val u.property).1 x₀ (hopen u.val u.property).2
     obtain ⟨F, t, ht, hFsub⟩ := isOpen_pi_iff.mp hV (finalSegCantorMap hκ x₀.idx) hxV
     refine ⟨F, fun y hy ↦ hsub y ?_ (hFsub fun i hi ↦ ?_)⟩
-    · rw [← ordOf_le_iff]; simp [x₀]
+    · rw [← ordOf_le_iff]; simp only [ordOf_ofOrd, zero_le, x₀]
     · rw [hy i hi]; exact (ht i hi).2
   choose F hF using hcyl
   have hcov : (Set.univ : Set κ.out) ⊆ ⋃ u : 𝒩, (F u : Set κ.out) := by
@@ -824,7 +826,8 @@ theorem character_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) 
       have hEq : cyl = (⋂ j ∈ F ⟨u, hu𝒩⟩, (fun f : CantorCube κ ↦ f j) ⁻¹'
             {finalSegCantorMap hκ x₀.idx j}) ∩
           (fun f : CantorCube κ ↦ f i) ⁻¹' {!finalSegCantorMap hκ x₀.idx i} := by
-        ext f; simp [cyl]
+        ext f; simp only [mem_ofPred_eq, mem_inter_iff, mem_iInter, mem_preimage,
+            mem_singleton_iff, cyl]
       rw [hEq]
       exact (isOpen_biInter_finset fun j _ ↦
         IsOpen.preimage (continuous_apply j : Continuous fun f : CantorCube κ ↦ f j)
@@ -887,7 +890,7 @@ theorem mk_baireCylIdx {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ
         rw [Cardinal.mk_arrow, Cardinal.mk_out, Cardinal.mk_fintype, Fintype.card_fin,
           Cardinal.lift_id, Cardinal.lift_id]
         induction n with
-        | zero => simp [one_le_aleph0.trans hκ]
+        | zero => simp only [CharP.cast_eq_zero, power_zero, one_le_aleph0.trans hκ]
         | succ m ih =>
           rw [Nat.cast_add, Nat.cast_one, Cardinal.power_add, Cardinal.power_one]
           exact (mul_le_mul' ih le_rfl).trans (Cardinal.mul_eq_self hκ).le
@@ -1040,7 +1043,7 @@ theorem finalSegBaireMap_cofinal {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{
     rw [hrEq]; exact (ordEquivBaireCyl hκ).apply_symm_apply cyl
   simp only [finalSegBaireMap, dite_eq_right hnotlt]
   rw [hcylEq]
-  simp [cyl, hi]
+  simp only [hi, ↓reduceDIte, cyl]
 
 /-- `FinalSegBaire κ` (`ℵ₀ ≤ κ`, `Order.succ κ ≤ κ ^ ℵ₀`): realizes
 `(κ, Order.succ κ, Order.succ κ, κ, ℵ₀, Order.succ κ)` in pure ZFC. -/
@@ -1058,7 +1061,7 @@ theorem t2Space {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ)
 theorem isOpen_firstCoord {κ : Cardinal.{0}} (a : κ.out) :
     IsOpen {f : BaireSpace κ | f.toSeq 0 = a} := by
   have hEq : {f : BaireSpace κ | f.toSeq 0 = a} = BaireSpace.cyl ⟨fun _ ↦ a⟩ 1 := by
-    ext f; simp [BaireSpace.cyl]
+    ext f; simp only [mem_ofPred_eq, BaireSpace.cyl, Order.lt_one_iff, forall_eq]
   rw [hEq]
   exact BaireSpace.isOpen_cyl _ 1
 
@@ -1081,7 +1084,8 @@ theorem cellularity_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ
     have hlt : ordOf y.idx < κ.ord := by simpa [y] using ordOfK_lt α
     have hof : ofOrdK (ordOf y.idx) hlt = α := ordOfK_injective (by simp [y])
     refine ⟨y, ?_⟩
-    simp [cell, finalSegBaireMap, dite_eq_left hlt, hof, α]
+    simp only [finalSegBaireMap, ne_eq, mem_ofPred_eq, hof, Equiv.apply_symm_apply,
+        dite_eq_left hlt, cell, α]
   have hcell_disj : Pairwise (Disjoint on cell) := by
     intro a b hab
     change Disjoint (cell a) (cell b)
@@ -1123,8 +1127,8 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
     by_cases hy : ordOf y.idx < κ.ord
     · let α : OrdIdx κ := ofOrdK (ordOf y.idx) hy
       refine ⟨slice α, Or.inr ⟨α, rfl⟩, ?_, ?_⟩
-      · rw [← ordOf_le_iff, ordOf_ofOrd]; simp [α]
-      · simp [finalSegBaireMap, dite_eq_left hy, α]
+      · rw [← ordOf_le_iff, ordOf_ofOrd]; simp only [ordOfK_ofOrdK, Std.le_refl, α]
+      · simp only [finalSegBaireMap, ne_eq, dite_eq_left hy, α]
     · refine ⟨tail, mem_insert _ _, ?_⟩
       change ofOrd κ.ord hκlt ≤ y.idx
       rw [← ordOf_le_iff, ordOf_ofOrd]; exact not_lt.mp hy
@@ -1155,7 +1159,7 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
       rw [← hEq]
       refine ⟨le_rfl, ?_⟩
       have hof : ofOrdK (ordOf y₁.idx) hlt₁ = α₁ := ordOfK_injective (by simp [y₁])
-      simp [finalSegBaireMap, dite_eq_left hlt₁, hof]
+      simp only [finalSegBaireMap, hof, ne_eq, dite_eq_left hlt₁]
     have hval := hy₁.2
     simp only [finalSegBaireMap, dite_eq_left hlt₁] at hval
     have hEq' := (ordEquivOut κ).injective hval
@@ -1292,7 +1296,7 @@ def flip (f : LexCube κ) : LexCube κ := ⟨fun α ↦ !f.toFun α⟩
 
 @[simp]
 theorem flip_flip (f : LexCube κ) : flip (flip f) = f := by
-  apply toFun_injective; funext α; simp [flip]
+  apply toFun_injective; funext α; simp only [flip, Bool.not_not]
 
 theorem flip_lt_flip {f g : LexCube κ} : flip f < flip g ↔ g < f := by
   constructor
@@ -1312,7 +1316,7 @@ theorem flip_le_flip {f g : LexCube κ} : flip f ≤ flip g ↔ g ≤ f := by
   change (flip f = flip g ∨ flip f < flip g) ↔ (g = f ∨ g < f)
   constructor
   · rintro (h | h)
-    · left; have := congrArg flip h; simpa using this.symm
+    · left; have := congrArg flip h; simpa only [flip_flip] using this.symm
     · right; exact flip_lt_flip.mp h
   · rintro (rfl | h)
     · left; rfl
@@ -1487,11 +1491,11 @@ theorem cellularity_ge {κ : Cardinal.{0}} :
     · have h1 : ¬ α < β := not_lt.mpr hβ.le
       have h2 : β ≠ α := hβ.ne
       classical
-      simp [f, g, h1, h2]
+      simp only [h1, decide_false, h2, f, g]
     · classical
-      simp [f]
+      simp only [lt_self_iff_false, decide_false, f]
     · classical
-      simp [g]
+      simp only [decide_true, g]
   have hno_between : ∀ α : OrdIdx κ, ∀ h : LexCube κ, f α < h → g α ≤ h := by
     intro α h ⟨γ, hγeq, hfγ, hhγ⟩
     have hγle : γ ≤ α := by
@@ -1510,7 +1514,7 @@ theorem cellularity_ge {κ : Cardinal.{0}} :
         rw [hfδ] at h3; rw [hgδ]; exact h3
       · have h2 : γ ≠ α := hγlt.ne
         classical
-        simp [g, h2]
+        simp only [h2, decide_false, g]
     · subst hγEq
       by_cases hEq : g γ = h
       · exact Or.inl hEq
@@ -1552,14 +1556,14 @@ theorem cellularity_ge {κ : Cardinal.{0}} :
         @decide_eq_true _ (Classical.propDecidable _) hlt
       have h2 : @decide (β < β) (Classical.propDecidable _) = false := by
         classical
-        simp
+        simp only [lt_self_iff_false, decide_false]
       change @decide (α < β) (Classical.propDecidable _) =
         @decide (β < β) (Classical.propDecidable _) at hval
       rw [h1, h2] at hval; cases hval
     · have hval := congrFun (congrArg LexCube.toFun h) α
       have h1 : @decide (α < α) (Classical.propDecidable _) = false := by
         classical
-        simp
+        simp only [lt_self_iff_false, decide_false]
       have h2 : @decide (β < α) (Classical.propDecidable _) = true :=
         @decide_eq_true _ (Classical.propDecidable _) hgt
       change @decide (α < α) (Classical.propDecidable _) =
@@ -1705,7 +1709,7 @@ theorem density_le {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ)
         apply congrArg toLex
         refine Prod.ext (LexCube.toFun_injective (funext fun β ↦ ?_)) rfl
         by_cases hle : β ≤ α
-        · simp [hle]
+        · simp only [hle, ↓reduceDIte]
         · change (if h : β ≤ α then f.toFun β else false) = f.toFun β
           rw [dite_eq_right hle]
           exact (hF β (not_le.mp hle)).symm
@@ -1713,7 +1717,7 @@ theorem density_le {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ)
         apply congrArg toLex
         refine Prod.ext (LexCube.toFun_injective (funext fun β ↦ ?_)) rfl
         by_cases hle : β ≤ α
-        · simp [hle]
+        · simp only [hle, ↓reduceDIte]
         · change (if h : β ≤ α then f.toFun β else true) = f.toFun β
           rw [dite_eq_right hle]
           exact (hT β (not_le.mp hle)).symm
@@ -1738,7 +1742,7 @@ theorem density_le {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ)
                     have hle : y.val ≤ ordOfK α := Order.lt_succ_iff.mp y.property
                     have hle' : e.symm (ofOrdK y.val (y.property.trans hsucc_lt)) ≤ e.symm α := by
                       change (e.symm (e ⟨y.val, y.property.trans hsucc_lt⟩)).val ≤ ordOfK α
-                      simpa using hle
+                      simpa only [OrderIso.symm_apply_apply] using hle
                     exact e.symm.le_iff_le.mp hle'⟩
                   left_inv := fun x ↦ by
                     apply ULift.ext; apply Subtype.ext
@@ -1790,7 +1794,8 @@ noncomputable def sqDiscreteWitness {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardina
       have hgf : g ≤ f := by
         rcases h2 with hlt | ⟨hEq, _⟩
         · exact LexCube.flip_lt_flip.mp hlt |>.le
-        · have := congrArg LexCube.flip hEq; simpa using this.symm.le
+        · have := congrArg LexCube.flip hEq; simpa only [ge_iff_le,
+            LexCube.flip_flip] using this.symm.le
       exact le_antisymm hgf hfg
     · rintro rfl
       exact ⟨Or.inr ⟨rfl, Bool.false_lt_true⟩, Or.inr ⟨rfl, Bool.false_lt_true⟩⟩

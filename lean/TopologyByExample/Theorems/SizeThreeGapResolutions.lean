@@ -145,7 +145,7 @@ theorem metacompactSpace_of_sigmaCompact_kc {X : Type u} [TopologicalSpace X]
   let V : Set (Set X) := ⋃ n : ℕ, (fun u : Set X ↦ u \ P n) '' (F n : Set (Set X))
   refine ⟨V, ?_, ?_, ?_, ?_⟩
   · rintro v hv
-    obtain ⟨n, u, huF, rfl⟩ := by simpa [V] using hv
+    obtain ⟨n, u, huF, rfl⟩ := by simpa only [mem_iUnion, mem_image, SetLike.mem_coe, V] using hv
     exact (hUo u (hFU n u huF)).sdiff (hPcl n)
   · ext x
     simp only [mem_sUnion, mem_univ, iff_true]
@@ -162,7 +162,7 @@ theorem metacompactSpace_of_sigmaCompact_kc {X : Type u} [TopologicalSpace X]
     have hsub : {v : V | x ∈ (v : Set X)} ⊆
         Subtype.val ⁻¹' (⋃ n ≤ m, (fun u : Set X ↦ u \ P n) '' (F n : Set (Set X))) := by
       rintro ⟨v, hv⟩ hxv
-      obtain ⟨n, u, huF, rfl⟩ := by simpa [V] using hv
+      obtain ⟨n, u, huF, rfl⟩ := by simpa only [mem_iUnion, mem_image, SetLike.mem_coe, V] using hv
       have hnm : n ≤ m := by
         by_contra hlt
         have hmlt : m < n := Nat.lt_of_not_ge hlt
@@ -172,7 +172,7 @@ theorem metacompactSpace_of_sigmaCompact_kc {X : Type u} [TopologicalSpace X]
       (finite_le_nat m).biUnion fun n _ ↦ (F n).finite_toSet.image _
     exact (hfin_rhs.preimage Subtype.val_injective.injOn).subset hsub
   · rintro v hv
-    obtain ⟨n, u, huF, rfl⟩ := by simpa [V] using hv
+    obtain ⟨n, u, huF, rfl⟩ := by simpa only [mem_iUnion, mem_image, SetLike.mem_coe, V] using hv
     exact ⟨u, hFU n u huF, sdiff_subset⟩
 
 /-! ### 5. Regular + σ-locally finite base ⇒ paracompact -/
@@ -574,8 +574,8 @@ theorem l1SuperContinuum_injectivelyPathConnected : InjectivelyPathConnectedSpac
   refine ⟨fun x y hxy ↦ ?_⟩
   refine ⟨⟨⟨fun t ↦ (1 - (t : ℝ)) • x + (t : ℝ) • y, ?_⟩, ?_, ?_⟩, ?_⟩
   · fun_prop
-  · simp
-  · simp
+  · simp only [Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero]
+  · simp only [Icc.coe_one, sub_self, zero_smul, one_smul, zero_add]
   · intro s t hst
     apply Subtype.ext
     have hdiff : ((t : ℝ) - (s : ℝ)) • (y - x) = 0 := by
@@ -603,7 +603,8 @@ theorem l1SuperContinuum_not_cardinalityAtMostTwoToC :
     intro i j hij
     by_contra hne
     have h1 := congrArg (fun f : L1SuperContinuum ↦ f i) hij
-    simp [lp.single_apply, hne] at h1
+    simp only [lp.single_apply, Pi.single_eq_same, ne_eq, hne, not_false_eq_true,
+        Pi.single_eq_of_ne, one_ne_zero] at h1
   have hle' : Cardinal.mk SizeTwoGapResolutions.SuperContinuum ≤ 2 ^ continuum :=
     le_trans (Cardinal.mk_le_of_injective hinj) hle
   exact SizeTwoGapResolutions.superContinuum_not_cardinalityAtMostTwoToContinuum hle'
@@ -617,7 +618,7 @@ theorem countable_of_ch_cardinalityLessThanContinuum
     (h : Cardinal.mk X < Cardinal.continuum.{u}) : Countable X := by
   have hCHu : Cardinal.continuum.{u} = Cardinal.aleph.{u} 1 := by
     have := congrArg Cardinal.lift.{u, 0} hCH
-    simpa [Cardinal.lift_continuum, Cardinal.lift_aleph] using this
+    simpa only [lift_continuum, lift_aleph, Ordinal.lift_one] using this
   rw [hCHu, ← Cardinal.succ_aleph0] at h
   exact Cardinal.mk_le_aleph0_iff.mp (Order.lt_succ_iff.mp h)
 

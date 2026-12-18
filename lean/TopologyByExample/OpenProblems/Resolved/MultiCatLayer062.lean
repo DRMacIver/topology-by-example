@@ -105,7 +105,8 @@ theorem isOpen_singleton_succ (γ : Omega2) : IsOpen ({↑(Order.succ γ)} : Set
   have : ({↑(Order.succ γ)} : Set W) = Ioo ↑γ ↑(Order.succ (Order.succ γ)) := by
     ext x
     induction x using WithTop.recTopCoe with
-    | top => simp
+    | top => simp only [mem_singleton_iff, WithTop.top_ne_coe, mem_Ioo, WithTop.coe_lt_top,
+        not_top_lt, and_false]
     | coe y =>
       simp only [mem_singleton_iff, WithTop.coe_inj, mem_Ioo, WithTop.coe_lt_coe]
       constructor
@@ -121,8 +122,9 @@ theorem Ioo_succ_eq (γ α : Omega2) :
     Ioo (↑γ : W) ↑(Order.succ α) = Ioc (↑γ : W) ↑α := by
   ext x
   induction x using WithTop.recTopCoe with
-  | top => simp
-  | coe y => simp [Order.lt_succ_iff]
+  | top => simp only [mem_Ioo, WithTop.coe_lt_top, not_top_lt, and_false, mem_Ioc, top_le_iff,
+      WithTop.coe_ne_top]
+  | coe y => simp only [mem_Ioo, WithTop.coe_lt_coe, Order.lt_succ_iff, mem_Ioc, WithTop.coe_le_coe]
 
 /-- A point of `ω₂ + 1` below a point of `ω₂` is a point of `ω₂`. -/
 theorem fst_ne_top_of_lt {x : W} {β : Omega2} (h : x < ↑β) : ∃ b : Omega2, x = ↑b := by
@@ -337,12 +339,14 @@ theorem exists_cp_eq_on_finset [T35Space X] (F : Finset X) (v : X → Icc (0 : �
     intro x
     by_cases hx : x ∈ F
     · have hK : IsClosed ((F.erase x : Finset X) : Set X) := (F.erase x).finite_toSet.isClosed
-      have hxK : x ∉ ((F.erase x : Finset X) : Set X) := by simp
+      have hxK : x ∉ ((F.erase x : Finset X) : Set X) := by simp only [Finset.coe_erase,
+          Set.mem_sdiff, SetLike.mem_coe, mem_singleton_iff, not_true_eq_false, and_false,
+          not_false_eq_true]
       obtain ⟨g, hg, hgx, hgK⟩ := CompletelyRegularSpace.completely_regular x _ hK hxK
       refine ⟨fun y ↦ 1 - (g y : ℝ), continuous_const.sub (continuous_subtypeVal.comp hg),
         fun _ ↦ ⟨by simp [hgx], fun y hy hyx ↦ ?_⟩⟩
       have : g y = 1 := hgK (by simp [hyx, hy])
-      simp [this]
+      simp only [this, Icc.coe_one, sub_self]
     · exact ⟨fun _ ↦ 0, continuous_const, fun h ↦ absurd h hx⟩
   choose g hgc hg using hsep
   let s : X → ℝ := fun y ↦ ∑ x ∈ F, (v x : ℝ) * g x y
@@ -352,9 +356,9 @@ theorem exists_cp_eq_on_finset [T35Space X] (F : Finset X) (v : X → Icc (0 : �
     intro y hy
     simp only [s]
     rw [Finset.sum_eq_single y]
-    · simp [(hg y hy).1]
+    · simp only [(hg y hy).1, mul_one]
     · intro x hx hxy
-      simp [(hg x hx).2 y hy (Ne.symm hxy)]
+      simp only [(hg x hx).2 y hy (Ne.symm hxy), mul_zero]
     · intro h
       exact absurd hy h
   refine ⟨⟨fun y ↦ projIcc 0 1 zero_le_one (s y), continuous_projIcc.comp hs⟩, ?_⟩
@@ -640,7 +644,8 @@ theorem bddAbove_range_of_omegaFull (hX : OmegaFull X) {Φ : CpUnitInterval X �
     (f := atTop) (u := fun n (a : A) ↦ (f n).val a) (by simp)
   classical
   obtain ⟨g, hg⟩ := hX A hA (fun x ↦ if hx : x ∈ A then σ ⟨x, hx⟩ else 0)
-  have hgσ : ∀ a : A, g.val a = σ a := fun a ↦ by simp [hg a a.property]
+  have hgσ : ∀ a : A, g.val a = σ a := fun a ↦ by simp only [hg a a.property, Subtype.coe_prop,
+      ↓reduceDIte, Subtype.coe_eta]
   -- a basic neighbourhood of `g` on which `Φ < Φ g + 1`
   have hV : Φ ⁻¹' Iio (Φ g + 1) ∈ 𝓝 g :=
     hΦ.continuousAt.preimage_mem_nhds (Iio_mem_nhds (lt_add_one _))
@@ -1158,7 +1163,7 @@ theorem hasTreeCovers_of_separating {X : Type*} [TopologicalSpace X] [CompactSpa
   have hsub : (⋂ k, F k) ⊆ {p : X × X | dist p.1 p.2 < δ} := by
     intro p hp
     by_cases he : p.1 = p.2
-    · simp [he, hδ]
+    · simp only [mem_ofPred_eq, he, dist_self, hδ]
     · obtain ⟨k, hk⟩ := hsep _ _ he
       exact absurd (mem_iInter.mp hp k) hk
   obtain ⟨k, hk⟩ := exists_subset_nhds_of_isCompact' hFmono.directed_ge
@@ -1199,8 +1204,8 @@ theorem hasTreeCovers_of_isClosed {X : Type*} [TopologicalSpace X] (h : HasTreeC
   have hW'o : ∀ i, IsOpen (W' i) := by
     intro i
     induction i using Fin.cases with
-    | zero => simpa [W'] using hC.isOpen_compl
-    | succ i => simpa [W'] using hOo i
+    | zero => simpa only [Fin.cons_zero, isOpen_compl_iff, W'] using hC.isOpen_compl
+    | succ i => simpa only [Fin.cons_succ, W'] using hOo i
   have hW'c : ⋃ i, W' i = univ := by
     refine eq_univ_of_forall fun x ↦ ?_
     by_cases hx : x ∈ C

@@ -490,12 +490,12 @@ private theorem bingExampleH_not_countablyTightSpace :
       ⟨fun q ↦ if q ∈ f ∧ (0 : ℝ) ∈ q then 2 * (n + 2) + 1 else 2 * (n + 2)⟩
     refine ⟨y, ?_, Or.inr ⟨fun q ↦ ?_, fun q hq ↦ ?_⟩⟩
     · refine f.finite_toSet.subset fun q hq ↦ ?_
-      dsimp [y] at hq
+      dsimp only [mem_ofPred_eq, y] at hq
       split_ifs at hq with h
       · exact h.1
       · omega
     · dsimp [y]; split_ifs <;> omega
-    · dsimp [y, BingExampleH.point]
+    · dsimp only [BingExampleH.point, y]
       by_cases h0 : (0 : ℝ) ∈ q <;> simp [hq, h0]
   obtain ⟨C, hCA, hCc, hclC⟩ := hct.out A (BingExampleH.point 0) hcl
   have hU_cnt : (⋃ y ∈ C, {q : BingExampleH.Coord | y.value q % 2 = 1}).Countable :=
@@ -536,7 +536,7 @@ theorem not_countableChainCondition :
     (fun r ↦ ⟨CompleteArcSpace.edgePt (eOf r) ⟨1 / 2, by norm_num, by norm_num⟩,
       ⟨1 / 2, by norm_num, by norm_num⟩, rfl⟩)
     (fun r s hrs ↦ ?_)
-  dsimp [Function.onFun]
+  dsimp only [Function.onFun]
   rw [Set.disjoint_left]
   rintro _ ⟨t₁, rfl⟩ ⟨t₂, h⟩
   exact hrs (heInj (CompleteArcSpace.edgePt_eq_iff.mp h.symm).1)
@@ -643,7 +643,7 @@ theorem not_countableChainCondition :
     (fun r ↦ (CompleteBernsteinSpace.isOpenEmbedding_edgePt (eOf r)).isOpen_range)
     (fun r ↦ ⟨CompleteBernsteinSpace.edgePt (eOf r) w0, w0, rfl⟩)
     (fun r s hrs ↦ ?_)
-  dsimp [Function.onFun]
+  dsimp only [Function.onFun]
   rw [Set.disjoint_left]
   rintro _ ⟨t₁, rfl⟩ ⟨t₂, h⟩
   exact hrs (heInj (CompleteBernsteinSpace.edgePt_eq_iff.mp h.symm).1)
@@ -913,7 +913,7 @@ theorem not_countableChainCondition :
     (fun r ↦ ⟨KnasterDowkerBouquet.petal (BingExampleH.point r) KnasterDowkerBouquet.witnessInner,
       KnasterDowkerBouquet.witnessInner, rfl⟩)
     (fun r s hrs ↦ ?_)
-  dsimp [Function.onFun]
+  dsimp only [Function.onFun]
   rw [Set.disjoint_left]
   rintro _ ⟨z₁, rfl⟩ ⟨z₂, h⟩
   injection h with hpt _
@@ -3775,7 +3775,7 @@ theorem not_coherentSpace : ¬CoherentSpace UltrafilterDoubledRationals := by
   have hm' : |((1 / ((m : ℚ) + 1) : ℚ) : ℝ) - (r : ℝ)| < δ := by
     simpa only [one_div, Rat.cast_inv, Rat.cast_add, Rat.cast_natCast, Rat.cast_one] using hm
   have hpos_gap : (0 : ℝ) < 1 / (((n : ℝ) + 1) * ((n : ℝ) + 2)) := by positivity
-  dsimp [δ] at hm'
+  dsimp only [δ] at hm'
   linarith
 
 /-- `UltrafilterDoubledRationals` is not semiregular. -/
@@ -3874,7 +3874,7 @@ theorem not_coherentSpace : ¬CoherentSpace UltrafilterDoubledRudinRationals := 
   have hm' : |((1 / ((m : ℚ) + 1) : ℚ) : ℝ) - (r : ℝ)| < δ := by
     simpa only [one_div, Rat.cast_inv, Rat.cast_add, Rat.cast_natCast, Rat.cast_one] using hm
   have hpos_gap : (0 : ℝ) < 1 / (((n : ℝ) + 1) * ((n : ℝ) + 2)) := by positivity
-  dsimp [δ] at hm'
+  dsimp only [δ] at hm'
   linarith
 
 /-- `UltrafilterDoubledRudinRationals` does not satisfy the countable chain condition. -/

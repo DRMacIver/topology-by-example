@@ -162,7 +162,7 @@ private def bumpHomeo {c d : ℝ} (hcd : c < d) : ℝ ≃ₜ ℝ :=
             have hφ2 : ¬(m' + (1 / 2 : ℝ) * (t - m) ≤ m') := by dsimp [m, m'] at *; linarith
             have hφ3 : m' + (1 / 2 : ℝ) * (t - m) ≤ d := by dsimp [m, m'] at *; linarith
             simp only [φ, ψ, h1, h2, h3, hφ1, hφ2, hφ3, ↓reduceIte]
-            dsimp [m, m']
+            dsimp only [m, m']
             linarith
           · have h4 : ¬t ≤ m' := by dsimp [m, m'] at *; linarith
             simp only [one_div, h1, ↓reduceIte, h2, h3, h4, ψ, φ]
@@ -179,7 +179,7 @@ private def bumpHomeo {c d : ℝ} (hcd : c < d) : ℝ ≃ₜ ℝ :=
             have hψ2 : ¬(m + 2 * (t - m') ≤ m) := by dsimp [m, m'] at *; linarith
             have hψ3 : m + 2 * (t - m') ≤ d := by dsimp [m, m'] at *; linarith
             simp only [φ, ψ, h1, h2, h3, hψ1, hψ2, hψ3, ↓reduceIte]
-            dsimp [m, m']
+            dsimp only [m', m]
             linarith
           · have h4 : ¬t ≤ m := by dsimp [m, m'] at *; linarith
             simp only [one_div, h1, ↓reduceIte, h2, h3, h4, φ, ψ]
@@ -192,7 +192,7 @@ private def bumpHomeo {c d : ℝ} (hcd : c < d) : ℝ ≃ₜ ℝ :=
         Continuous.if_le (by fun_prop) hc1 continuous_id continuous_const (fun t ht ↦ by
           have htd : t ≤ d := by dsimp [m] at *; linarith
           simp only [htd, ↓reduceIte]
-          dsimp [m, m'] at *
+          dsimp only [m', m] at *
           linarith)
       exact Continuous.if_le continuous_id hc2 continuous_id continuous_const (fun t ht ↦ by
         have htm : t ≤ m := by dsimp [m] at *; linarith
@@ -206,7 +206,7 @@ private def bumpHomeo {c d : ℝ} (hcd : c < d) : ℝ ≃ₜ ℝ :=
         Continuous.if_le (by fun_prop) hc1 continuous_id continuous_const (fun t ht ↦ by
           have htd : t ≤ d := by dsimp [m'] at *; linarith
           simp only [htd, ↓reduceIte]
-          dsimp [m, m'] at *
+          dsimp only [m, m'] at *
           linarith)
       exact Continuous.if_le continuous_id hc2 continuous_id continuous_const (fun t ht ↦ by
         have htm' : t ≤ m' := by dsimp [m'] at *; linarith
@@ -230,7 +230,7 @@ private theorem bumpHomeo_symm_eq_id_of_not_mem {c d : ℝ} (hcd : c < d) {t : �
 
 private theorem bumpHomeo_mem_Ioo {a b c d : ℝ} (hac : a < c) (hcd : c < d) (hdb : d < b)
     {t : ℝ} (ht : t ∈ Ioo a b) : bumpHomeo hcd t ∈ Ioo a b := by
-  dsimp [bumpHomeo]
+  dsimp only [bumpHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk]
   by_cases h1 : t ≤ c
   · simpa only [h1, ↓reduceIte, mem_Ioo] using ht
   · by_cases h2 : t ≤ (c + d) / 2
@@ -243,7 +243,7 @@ private theorem bumpHomeo_mem_Ioo {a b c d : ℝ} (hac : a < c) (hcd : c < d) (h
 
 private theorem bumpHomeo_symm_mem_Ioo {a b c d : ℝ} (hac : a < c) (hcd : c < d) (hdb : d < b)
     {t : ℝ} (ht : t ∈ Ioo a b) : (bumpHomeo hcd).symm t ∈ Ioo a b := by
-  dsimp [bumpHomeo]
+  dsimp only [bumpHomeo, Homeomorph.homeomorph_mk_coe_symm, Equiv.symm_mk, Equiv.coe_fn_mk]
   by_cases h1 : t ≤ c
   · simpa only [h1, ↓reduceIte, mem_Ioo] using ht
   · by_cases h2 : t ≤ (c + 3 * d) / 4
@@ -379,7 +379,7 @@ private theorem not_rigid_of_open_Ioo {X : Type*} [TopologicalSpace X] [T2Space 
     simpa [h, f, hx₀U, x₀] using hfix
   have hg_mid : g mid = mid := e.symm.injective (Subtype.ext hf_x₀)
   have hval : bumpHomeo hcd ((c + d) / 2) = (c + d) / 2 := congrArg Subtype.val hg_mid
-  dsimp [bumpHomeo] at hval
+  dsimp only [bumpHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Std.le_refl] at hval
   have h1 : ¬((c + d) / 2 ≤ c) := by linarith
   have h2 : (c + d) / 2 ≤ (c + d) / 2 := le_rfl
   simp only [h1, h2, ↓reduceIte] at hval
@@ -742,7 +742,7 @@ private theorem exists_fixedPt_on_graph {S : Set (ℝ × ℝ)}
     exact hx₀lt_δ
   have hφ0 : 0 ≤ φ x₀ := by
     have hfx₀ : c / 2 < (f (γ x₀)).val.1 := hball hγx₀_ball
-    dsimp [φ]
+    dsimp only [φ]
     linarith
   have hφ1 : φ 1 ≤ 0 := by
     have hmem := hS (f (γ 1)).property
@@ -750,7 +750,7 @@ private theorem exists_fixedPt_on_graph {S : Set (ℝ × ℝ)}
       rcases hmem with hg | ⟨h0', -⟩
       · exact (SineCurves.of_mem_graph hg).1.2
       · rw [mem_singleton_iff.1 h0']; exact zero_le_one
-    dsimp [φ]
+    dsimp only [φ]
     linarith
   obtain ⟨t, htI, hφt⟩ := intermediate_value_Icc' hx₀le1 hφ_cont.continuousOn ⟨hφ1, hφ0⟩
   have ht_proj : (projIcc x₀ 1 hx₀le1 t : ℝ) = t := by
@@ -1108,7 +1108,7 @@ theorem combSpace_fixedPointProperty : FixedPointProperty CombSpace := by
         intermediate_value_Icc' hb_pos.le hφ_cont.continuousOn ⟨hφb, hφ0⟩
       have hy_lt_b : y < b := lt_of_le_of_ne hyI.2 fun h ↦ by
         rw [h] at hφy
-        dsimp [φ] at hφy
+        dsimp only [φ] at hφy
         rw [hbZ.2] at hφy
         linarith
       have hpos_Ico : ∀ r ∈ Ico (0 : ℝ) b, 0 < (f (tooth r)).val.2 := fun r hr ↦ by
@@ -1220,7 +1220,7 @@ theorem closedInfiniteBroom_contractible : ContractibleSpace ClosedInfiniteBroom
       ⟨unitInterval.mul_mem ⟨by linarith [r.property.2],
         by linarith [r.property.1]⟩ ht, hs⟩, ?_⟩
     rw [← hts]
-    dsimp [Broom.spread]
+    dsimp only [Broom.spread]
     exact Prod.ext rfl (by ring)
   refine ⟨orig, ⟨{
     toFun := fun x ↦ ⟨((1 - (x.1 : ℝ)) * x.2.val.1, (1 - (x.1 : ℝ)) * x.2.val.2), hmem x.1 x.2⟩
@@ -1295,7 +1295,7 @@ theorem closedInfiniteBroom_fixedPointProperty : FixedPointProperty ClosedInfini
         intermediate_value_Icc' hb_pos.le hφ_cont.continuousOn ⟨hφb, hφ0⟩
       have ht_lt_b : t < b := lt_of_le_of_ne htI.2 fun h ↦ by
         rw [h] at hφt
-        dsimp [φ] at hφt
+        dsimp only [φ] at hφt
         rw [hbZ.2] at hφt
         linarith
       have hpos_Ico : ∀ r ∈ Ico (0 : ℝ) b, 0 < (f (ray r)).val.1 := fun r hr ↦ by

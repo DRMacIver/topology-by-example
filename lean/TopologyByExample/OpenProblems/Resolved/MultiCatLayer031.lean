@@ -111,7 +111,7 @@ theorem smallInductiveDimLe_zero_of_nonarchimedean {G : Type u} [Group G] [Topol
   have hc : Continuous fun y : G => x⁻¹ * y := continuous_const.mul continuous_id
   refine ⟨(fun y => x⁻¹ * y) ⁻¹' O, O.isOpen.preimage hc, by simp, fun y hy => ?_,
     (O.isClopen.preimage hc).frontier_eq⟩
-  simpa using hO hy
+  simpa only [mem_preimage, mul_inv_cancel_left] using hO hy
 
 /-- **A separable, nonarchimedean (so `ind = 0`) Hausdorff group that is not strongly
 zero-dimensional**: the library's version of Sipacheva's `G₁ × H` over Wage's spaces. -/
@@ -267,7 +267,7 @@ theorem isRaikovCompleteGroup [AddCommGroup A] [UniformSpace A]
       have hba : toA y - toA x = toA (x⁻¹ * y) := by
         change toA y - toA x = -(toA x) + toA y
         rw [sub_eq_add_neg, add_comm]
-      simpa [hba] using hmemV
+      simpa only [mem_preimage, hba] using hmemV
   obtain ⟨a, ha⟩ := CompleteSpace.complete hFcauchy
   have hconv : Tendsto (φ : MultOfAdd A → H) F (𝓝 (φ (Multiplicative.ofAdd a))) := by
     have h1 : Tendsto (id : MultOfAdd A → MultOfAdd A) F (𝓝 (Multiplicative.ofAdd a)) := ha
@@ -356,7 +356,8 @@ theorem uniformContinuous_of_continuous_hom {H : Type*} [Group H]
   rw [uniformity_eq_comap_nhds_zero]
   have hker : IsOpen[linTopology X] (φ ⁻¹' {1}) :=
     @Continuous.isOpen_preimage (LinFreeBoolean X) H (linTopology X) ⊥ φ hφ {1} trivial
-  have h1 : (1 : LinFreeBoolean X) ∈ φ ⁻¹' {1} := by simp
+  have h1 : (1 : LinFreeBoolean X) ∈ φ ⁻¹' {1} := by simp only [mem_preimage, map_one,
+      mem_singleton_iff]
   have hmem : (fun a : AddLin X => toLinOfAdd X a) ⁻¹' (φ ⁻¹' {1}) ∈ 𝓝 (0 : AddLin X) :=
     @IsOpen.mem_nhds (AddLin X) _ _ _ hker h1
   refine mem_of_superset (preimage_mem_comap hmem) ?_
@@ -370,7 +371,7 @@ theorem uniformContinuous_of_continuous_hom {H : Type*} [Group H]
     exact hba
   have hdiag : (φ (toLinOfAdd X a), φ (toLinOfAdd X a)) ∈ U :=
     refl_mem_uniformity hU
-  simpa [heq] using hdiag
+  simpa only [mem_preimage, heq] using hdiag
 
 /-- Continuous extension of a continuous homomorphism `LinFreeBoolean X →* H` (discrete target `H`)
 to the completion `CompLin X`. -/
@@ -500,7 +501,7 @@ theorem zmodTwo_right_eq_one_of_ne_one {a b c : Multiplicative (ZMod 2)}
     (h : a * b = c) (hc : c ≠ 1) (ha : a ≠ 1) : b = 1 := by
   have hadd : a.toAdd + b.toAdd = c.toAdd := by
     have := congrArg Multiplicative.toAdd h
-    simpa [toAdd_mul] using this
+    simpa only [toAdd_mul] using this
   have ha0 : a.toAdd ≠ 0 := ha
   have hc0 : c.toAdd ≠ 0 := hc
   suffices b.toAdd = 0 from this
@@ -643,10 +644,10 @@ theorem compCutChain_eq_of_compMap_eq {T : Set X} (hc : IsCutSystem v d T) {β :
       have hsign := hsep a b hab
       have hcell : b ∈ cutCell v d k a := fun i hi => by
         have := congrFun hsign ⟨i, lt_of_lt_of_le hi (Nat.le_of_succ_le hkn)⟩
-        simpa [cutSigns] using this.symm
+        simpa only [cutSigns, eq_iff_iff] using this.symm
       have hk : v b < d k ↔ v a < d k := by
         have := congrFun hsign ⟨k, hkn⟩
-        simpa [cutSigns] using this.symm
+        simpa only [cutSigns, eq_iff_iff] using this.symm
       exact ⟨compCutChain_saturated y k hcell ha.1, hk.2 ha.2⟩
     have hpar : compParIn (compCutChain v d y k ∩ cutSet v d k) y' =
         compParIn (compCutChain v d y k ∩ cutSet v d k) y :=
@@ -861,7 +862,7 @@ private theorem exists_mem_iInter_of_cantor_chain {X : Type} {α : Type} [Linear
     (hclosed 0).isCompact hclosed
   refine ⟨e.symm z, fun k => ?_⟩
   obtain ⟨x, hx, hxz⟩ := (mem_iInter.1 hz) k
-  simpa [← hxz] using hx
+  simpa only [← hxz, Equiv.symm_apply_apply] using hx
 
 theorem exists_continuous_surjective_compLin_cantorLeft :
     ∃ r : CompLin CantorLeft → CantorLeft, Continuous r ∧ Surjective r := by
@@ -1002,7 +1003,7 @@ private theorem evalWord_foldl {G : Type*} [Group G] {D : Set G}
       | Sum.inl x => a * x.val
       | Sum.inr x => a * x.val⁻¹) acc = acc * evalWord l := by
   induction l generalizing acc with
-  | nil => simp [evalWord]
+  | nil => simp only [List.foldl_nil, evalWord, mul_one]
   | cons hd tl ih =>
     cases hd with
     | inl d =>
@@ -1025,25 +1026,27 @@ private def invWord {G : Type*} {D : Set G} (l : List (D ⊕ D)) : List (D ⊕ D
 private theorem evalWord_invWord {G : Type*} [Group G] {D : Set G} (l : List (D ⊕ D)) :
     evalWord (invWord l) = (evalWord l)⁻¹ := by
   induction l with
-  | nil => simp [invWord, evalWord]
+  | nil => simp only [evalWord, invWord, List.reverse_nil, List.map_nil, List.foldl_nil, inv_one]
   | cons hd tl ih =>
     cases hd with
     | inl d =>
       have h1 : invWord (Sum.inl d :: tl) = invWord tl ++ [Sum.inr d] := by
-        simp [invWord]
+        simp only [invWord, List.reverse_cons, List.map_append, List.map_reverse, List.map_cons,
+            List.map_nil]
       have h2 : evalWord (Sum.inl d :: tl) = d.val * evalWord tl := by
         simp only [evalWord, List.foldl_cons, one_mul]
         exact evalWord_foldl tl d.val
       rw [h1, evalWord_append, ih, h2, mul_inv_rev]
-      simp [evalWord]
+      simp only [evalWord, List.foldl_cons, one_mul, List.foldl_nil]
     | inr d =>
       have h1 : invWord (Sum.inr d :: tl) = invWord tl ++ [Sum.inl d] := by
-        simp [invWord]
+        simp only [invWord, List.reverse_cons, List.map_append, List.map_reverse, List.map_cons,
+            List.map_nil]
       have h2 : evalWord (Sum.inr d :: tl) = d.val⁻¹ * evalWord tl := by
         simp only [evalWord, List.foldl_cons, one_mul]
         exact evalWord_foldl tl d.val⁻¹
       rw [h1, evalWord_append, ih, h2, mul_inv_rev, inv_inv]
-      simp [evalWord]
+      simp only [evalWord, List.foldl_cons, one_mul, List.foldl_nil]
 
 private theorem countable_subgroup_closure {G : Type*} [Group G] {D : Set G} (hDc : D.Countable) :
     Countable (Subgroup.closure D) := by
@@ -1324,7 +1327,8 @@ theorem isRFactorizableGroup_of_mulEquiv {G G' : Type u} [Group G] [Group G'] [T
   obtain ⟨H, _, _, π, g, hH, hT2, hsc, hπ, hs, hg, hfg⟩ := h (f ∘ e) (hf.comp he)
   refine ⟨H, inferInstance, inferInstance, π.comp e.symm.toMonoidHom, g, hH, hT2, hsc,
     hπ.comp he', hs.comp e.symm.surjective, hg, fun x => ?_⟩
-  simpa using hfg (e.symm x)
+  simpa only [MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp, MonoidHom.coe_ofClass, comp_apply,
+      MulEquiv.apply_symm_apply] using hfg (e.symm x)
 
 /-- The arbitrary-product question has a negative answer, already for a family of two groups. -/
 theorem disproved : ¬ TkachenkoArbitraryProductRFactorizableGroupsRFactorizable := by

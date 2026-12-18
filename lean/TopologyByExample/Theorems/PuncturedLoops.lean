@@ -112,7 +112,7 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
   let rad : ℝ × ℝ → ℝ × ℝ := fun p ↦ (p.1 / normInf p, p.2 / normInf p)
   have hrad_norm : ∀ p : ℝ × ℝ, p ≠ (0, 0) → normInf (rad p) = 1 := fun p hp ↦ by
     have hpos : 0 < normInf p := hnorm_pos p hp
-    dsimp [rad, normInf]
+    dsimp only [normInf, rad]
     rw [abs_div, abs_div, abs_of_pos hpos]
     rw [show max (|p.1| / max |p.1| |p.2|) (|p.2| / max |p.1| |p.2|) =
         max |p.1| |p.2| / max |p.1| |p.2| from by
@@ -130,10 +130,10 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
       ((continuous_snd.comp hHcont).div hnorm_cont
         fun x ↦ (hnorm_pos _ (hHne x.1 x.2)).ne')
   have hG0 : ∀ u : SquareBdy, G (0, u) = u.val := fun u ↦ by
-    dsimp [G, rad]
+    dsimp only [G, rad]
     rw [hH0 u]
     have h1 : normInf u.val = 1 := u.property
-    simp [h1]
+    simp only [h1, div_one, Prod.mk.eta]
   have hG1 : ∀ u : SquareBdy, G (1, u) = rad c := fun u ↦ by
     dsimp [G]; rw [hH1 u]
   -- Retraction `R : SquareDisc → ℝ × ℝ` landing in `SquareBdy`, followed by antipodal map `-R`
@@ -153,7 +153,8 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
     · simp only [R, hp, ↓reduceDIte]
       exact hrad_norm _ (hHne _ _)
   have hR_bdy : ∀ p : SquareDisc, normInf p.val = 1 → R p = p.val := fun p hp1 ↦ by
-    have hp0 : p.val ≠ (0, 0) := fun h ↦ by simp [normInf, h] at hp1
+    have hp0 : p.val ≠ (0, 0) := fun h ↦ by simp only [h, max_self, abs_zero, zero_ne_one,
+        normInf] at hp1
     simp only [R, hp0, ↓reduceDIte]
     have hs0 : (⟨1 - normInf p.val, sub_nonneg.2 p.property,
         by linarith [hnorm_pos p.val hp0]⟩ : I) = 0 := Subtype.ext (by simp [hp1])
@@ -169,7 +170,7 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
       have hopen_tube : IsOpen {x : I × SquareBdy | dist (G x) (rad c) < ε} :=
         isOpen_lt (hGcont.dist continuous_const) continuous_const
       have h1_mem : ∀ u : SquareBdy, (1, u) ∈ {x : I × SquareBdy | dist (G x) (rad c) < ε} :=
-        fun u ↦ by simp [hG1 u, hε]
+        fun u ↦ by simp only [mem_ofPred_eq, hG1 u, dist_self, hε]
       have hδ_ex : ∀ u : SquareBdy, ∃ (δ : ℝ) (W : Set SquareBdy),
           0 < δ ∧ IsOpen W ∧ u ∈ W ∧
           ∀ t : I, 1 - δ < (t : ℝ) → ∀ v ∈ W, dist (G (t, v)) (rad c) < ε := fun u ↦ by
@@ -197,10 +198,10 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
             (continuous_snd.comp continuous_subtypeVal).abs) continuous_const
         exact hopen.mem_nhds (by simp [normInf, hp, hδ₀])
       filter_upwards [hnhds] with q hq
-      have hRp : R p = rad c := by simp [R, hp]
+      have hRp : R p = rad c := by simp only [hp, ↓reduceDIte, R]
       rw [hRp]
       by_cases hq0 : q.val = (0, 0)
-      · simp [R, hq0, hε]
+      · simp only [hq0, ↓reduceDIte, dist_self, hε, R]
       · simp only [R, hq0, ↓reduceDIte]
         let v : SquareBdy := ⟨rad q.val, hrad_norm q.val hq0⟩
         obtain ⟨u, huF, hvW⟩ := mem_iUnion₂.1 (hFcov (mem_univ v))
@@ -232,7 +233,7 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
             (hnorm_pos p.val hp).ne')
         refine hrad_at.congr ?_
         filter_upwards [hnhds] with q hq
-        simp [hq]
+        simp only [hq, ↓reduceDIte]
       have hs_cont : Continuous (fun q : SquareDisc ↦
           (⟨max 0 (min 1 (1 - normInf q.val)), le_max_left _ _,
             max_le zero_le_one (min_le_left _ _)⟩ : I)) := by
@@ -251,13 +252,13 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
       · apply Subtype.ext
         have h1 : 0 ≤ 1 - normInf q.val := sub_nonneg.2 q.property
         have h2 : 1 - normInf q.val ≤ 1 := by linarith [hnorm_pos q.val hq]
-        simp [min_eq_right h2, max_eq_right h1]
+        simp only [min_eq_right h2, max_eq_right h1]
       · rfl
   -- Antipodal map composed with retraction has no fixed point on `SquareDisc`
   let F : SquareDisc → SquareDisc := fun p ↦
     ⟨(-(R p).1, -(R p).2), by
       have h := hR_norm p
-      dsimp [normInf] at h
+      dsimp only [normInf] at h
       simp [abs_neg, h]⟩
   have hF_cont : Continuous F :=
     ((continuous_fst.comp hR_cont).neg.prodMk (continuous_snd.comp hR_cont).neg).subtype_mk _
@@ -266,15 +267,15 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
   have hp_norm : normInf p.val = 1 := by
     rw [← hRp_eq]
     have h := hR_norm p
-    dsimp [normInf] at h ⊢
-    simpa [abs_neg] using h
+    dsimp only [normInf] at h ⊢
+    simpa only [abs_neg] using h
   have hRp_self : R p = p.val := hR_bdy p hp_norm
   rw [hRp_self] at hRp_eq
   have h1 : -p.val.1 = p.val.1 := congrArg Prod.fst hRp_eq
   have h2 : -p.val.2 = p.val.2 := congrArg Prod.snd hRp_eq
   have hx0 : p.val.1 = 0 := by linarith
   have hy0 : p.val.2 = 0 := by linarith
-  simp [normInf, hx0, hy0] at hp_norm
+  simp only [hy0, abs_zero, hx0, Std.le_refl, sup_of_le_left, zero_ne_one, normInf] at hp_norm
 
 /-- Local punctured-neighbourhood contractibility of `SquareBdy`-loops around a point `p`. -/
 def HasNullHomotopicPuncturedLoops (X : Type*) [TopologicalSpace X] (p : X) : Prop :=
@@ -299,7 +300,7 @@ theorem hasNullHomotopicPuncturedLoops_of_homeomorph {X Y : Type*}
         rw [← hvf, e.symm_apply_apply]; exact hvV
       · have hfeq : e.symm (f u) = p := heq
         have := congrArg e hfeq
-        simpa using this
+        simpa only [mem_singleton_iff, Homeomorph.apply_symm_apply] using this
   refine ⟨e ∘ H, e.continuous.comp hHcont, fun t u ↦ ?_, fun u ↦ by simp [hH0 u], e c,
     fun u ↦ by simp [hH1 u]⟩
   obtain ⟨h1, h2⟩ := hHmem t u
@@ -350,13 +351,13 @@ theorem closedHalfPlane_boundary_loops (x : ℝ) :
         ((continuous_subtypeVal.comp continuous_fst).mul continuous_const)
   refine ⟨H, hHcont, fun t u ↦ ⟨hVU ?_, ?_⟩, fun u ↦ ?_, c, fun u ↦ ?_⟩
   · refine ⟨⟨?_, ?_⟩, ?_⟩
-    · have h1 := (hfm u).1.1.1; dsimp [H]
+    · have h1 := (hfm u).1.1.1; dsimp only [H]
       have ht0 : 0 ≤ (t : ℝ) := t.property.1
       have ht1 : (t : ℝ) ≤ 1 := t.property.2
       rcases eq_or_lt_of_le ht0 with ht0' | ht0'
       · rw [← ht0']; linarith
       · nlinarith [h1, hε, ht0', ht1]
-    · have h2 := (hfm u).1.1.2; dsimp [H]
+    · have h2 := (hfm u).1.1.2; dsimp only [H]
       have ht0 : 0 ≤ (t : ℝ) := t.property.1
       have ht1 : (t : ℝ) ≤ 1 := t.property.2
       rcases eq_or_lt_of_le ht0 with ht0' | ht0'
@@ -376,7 +377,7 @@ theorem closedHalfPlane_boundary_loops (x : ℝ) :
       exact (hfm u).2 (by simpa [ht', this] using heq)
     · have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht0)
       have h2 := congrArg (fun q : ℝ × Set.Ico (0 : ℝ) 1 ↦ (q.2 : ℝ)) heq
-      dsimp [H] at h2
+      dsimp only [Ico.mk_zero, Ico.coe_zero, H] at h2
       nlinarith [t.property.2, (f u).2.property.1]
   · ext <;> simp [H]
   · ext <;> simp [H, c]
@@ -436,7 +437,7 @@ theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : ℝ) 1)
       have hu10 : u.val.1 = 0 := (mul_eq_zero.1 h1).resolve_left hδ.ne'
       have hu20 : u.val.2 = 0 := (mul_eq_zero.1 h2).resolve_left hδ.ne'
       have := u.property
-      simp [hu10, hu20] at this
+      simp only [hu10, abs_zero, hu20, max_self, zero_ne_one] at this
   obtain ⟨H, hHcont, hHmem, hH0, c, hH1⟩ := hnull f hf_cont hf_mem
   apply squareBdy_not_nullhomotopic_in_puncturedPlane
   let H' : I × SquareBdy → ℝ × ℝ := fun p ↦
@@ -448,15 +449,15 @@ theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : ℝ) 1)
   refine ⟨H', hH'cont, fun t u heq ↦ ?_, fun u ↦ ?_, (((c.1 - x) / δ), ((c.2 : ℝ) - (y : ℝ)) / δ),
     fun u ↦ by simp [H', hH1 u]⟩
   · have h1 : (H (t, u)).1 = x := by
-      have := congrArg Prod.fst heq; dsimp [H'] at this
+      have := congrArg Prod.fst heq; dsimp only [H'] at this
       have := (div_eq_zero_iff.1 this).resolve_right hδ.ne'; linarith
     have h2 : ((H (t, u)).2 : ℝ) = (y : ℝ) := by
-      have := congrArg Prod.snd heq; dsimp [H'] at this
+      have := congrArg Prod.snd heq; dsimp only [H'] at this
       have := (div_eq_zero_iff.1 this).resolve_right hδ.ne'; linarith
     exact (hHmem t u).2 (Prod.ext h1 (Subtype.ext h2))
-  · dsimp [H']
+  · dsimp only [H']
     rw [hH0 u]
-    dsimp [f]
+    dsimp only [f]
     ext <;> field_simp [hδ.ne'] <;> ring
 
 

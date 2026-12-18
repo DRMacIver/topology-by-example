@@ -207,16 +207,17 @@ private theorem exists_blocks (G : AddSubgroup ℝ) (hd : Dense (G : Set ℝ)) {
   have hI (n : ℕ) : (p n).1 - h ∈ G ∧ (p n).2 - h ∈ G ∧
       (p n).1 ≤ (p n).2 ∧ I n ⊆ U := by
     rcases hcases n with he | ⟨j, _, he⟩
-    · simp [I, he]
+    · simp only [he, sub_self, zero_mem, Std.le_refl, lt_self_iff_false, not_false_eq_true,
+        Ioo_eq_empty, empty_subset, and_self, I]
     · obtain ⟨hl, hr, hlt, hsub⟩ := hends _ j.property
       simp only [I, he]
       exact ⟨hES hl, hES hr, hlt.le, hsub⟩
   have hId : Pairwise (fun n m ↦ Disjoint (I n) (I m)) := by
     intro n m hnm
     rcases hcases n with he | ⟨j, hj, he⟩
-    · simp [I, he]
+    · simp only [he, lt_self_iff_false, not_false_eq_true, Ioo_eq_empty, empty_disjoint, I]
     rcases hcases m with he' | ⟨k, hk, he'⟩
-    · simp [I, he']
+    · simp only [he', lt_self_iff_false, not_false_eq_true, Ioo_eq_empty, disjoint_empty, I]
     simp only [I, he, he']
     apply hdis _ j.property _ k.property
     exact fun hval ↦ hnm (hj.symm.trans ((congrArg num (Subtype.ext hval)).trans hk))
@@ -322,7 +323,7 @@ theorem glue_open_parts {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace 
       Homeomorph.Set.iUnion_symm_apply_coe _ _]
     exact (E j (ea x).2).property
   by_cases hij : i = j
-  · simpa [hij] using iff_of_true ha hb
+  · simpa only [hij, Homeomorph.trans_apply] using iff_of_true ha hb
   · exact iff_of_false ((hdA hij).notMem_of_mem_right ha) ((hdB hij).notMem_of_mem_right hb)
 
 private theorem packed {G : AddSubgroup ℝ} {h : ℝ} (hh : h ∉ G) {U : Set ℝ}
@@ -471,7 +472,7 @@ theorem exists_cutWindow {G : AddSubgroup ℝ} (hd : Dense (G : Set ℝ)) {h : �
     rw [mass_full hcd.le (fun z hz ↦ (hsub ⟨ha.trans hz.1, hz.2.trans_lt hb⟩).1)] at he
     by_cases hm : windowMass U d r ∈ G
     · refine ⟨⟨c, r, hc.2.2, hr, hcG, hrG, fun hmem ↦ hdiff ?_⟩, hc.2.1, hrs.trans hsr⟩
-      simpa [he] using G.sub_mem hmem hm
+      simpa only [he, add_sub_cancel_right] using G.sub_mem hmem hm
     · exact ⟨⟨d, r, hd'.2.2, hr, hdG, hrG, hm⟩, hd'.2.1, hrs.trans hsr⟩
   · have ho' := (ho.inter (isOpen_Ioo (a := 0) (b := ε))).mem_nhds ⟨hxu, hx, hxr⟩
     obtain ⟨a, b, hxab, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp ho'
@@ -483,7 +484,7 @@ theorem exists_cutWindow {G : AddSubgroup ℝ} (hd : Dense (G : Set ℝ)) {h : �
     rw [mass_full hcd.le (fun z hz ↦ (hsub ⟨ha.trans hz.1, hz.2.trans_lt hb⟩).1)] at he
     by_cases hm : windowMass U l c ∈ G
     · refine ⟨⟨l, d, hlm.trans hm0, hd'.2.1, hlG, hdG, fun hmem ↦ hdiff ?_⟩, hel, hd'.2.2⟩
-      simpa [he] using G.sub_mem hmem hm
+      simpa only [he, add_sub_cancel_left] using G.sub_mem hmem hm
     · exact ⟨⟨l, c, hlm.trans hm0, hc.2.1, hlG, hcG, hm⟩, hel, hc.2.2⟩
 
 
@@ -647,7 +648,8 @@ private theorem pad {S : Set ℝ} (hf : volume S ≠ ∞) (a : ℝ) {v : ℝ}
   have hv' : 0 ≤ v := measureReal_nonneg.trans hv
   have hbig : v ≤ f (a + v) := by
     calc
-      v = volume.real (Ioo a (a + v)) := by rw [Real.volume_real_Ioo]; simp [hv']
+      v = volume.real (Ioo a (a + v)) := by rw [Real.volume_real_Ioo]; simp only [
+          add_sub_cancel_left, hv', sup_of_le_left]
       _ ≤ _ := measureReal_mono subset_union_right (hfin _)
   exact intermediate_value_univ a (a + v) hc.continuous ⟨by simpa [f] using hv, hbig⟩
 

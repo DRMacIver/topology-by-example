@@ -342,22 +342,30 @@ def main(argv=None):
     parser.add_argument("--only", nargs="+")
     parser.add_argument("--orphans", action="store_true")
     parser.add_argument("--format", choices=("text", "json"), default="text")
+    parser.add_argument("--dump-payload", type=Path, default=None)
+    parser.add_argument("--use-payload", type=Path, default=None)
     args = parser.parse_args(argv)
     if args.orphans:
         return report_orphans(args.format)
-    records = load_records()
-    if args.only:
-        records = [r for r in records if r.problem_id in args.only]
-        if missing := set(args.only) - {r.problem_id for r in records}:
-            parser.error("unknown awards " + ", ".join(sorted(missing)))
-    names = {n for r in records for n in (r.declaration, r.forcing) if n}
-    modules = resolve_modules(names)
-    if missing := names - set(modules):
-        parser.error("no source declares " + ", ".join(sorted(missing)))
-    payload = request(records, modules)
+    if args.use_payload is not None:
+        payload_text = args.use_payload.read_text(encoding="utf-8")
+    else:
+        records = load_records()
+        if args.only:
+            records = [r for r in records if r.problem_id in args.only]
+            if missing := set(args.only) - {r.problem_id for r in records}:
+                parser.error("unknown awards " + ", ".join(sorted(missing)))
+        names = {n for r in records for n in (r.declaration, r.forcing) if n}
+        modules = resolve_modules(names)
+        if missing := names - set(modules):
+            parser.error("no source declares " + ", ".join(sorted(missing)))
+        payload_text = json.dumps(request(records, modules), ensure_ascii=False)
+        if args.dump_payload is not None:
+            args.dump_payload.write_text(payload_text, encoding="utf-8")
+            return 0
     return subprocess.run(
         ["lake", "env", "lean", "--run", "../tools/check_awards.lean"],
-        cwd=LEAN_DIR, input=json.dumps(payload, ensure_ascii=False), text=True,
+        cwd=LEAN_DIR, input=payload_text, text=True,
     ).returncode
 
 

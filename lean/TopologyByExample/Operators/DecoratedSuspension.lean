@@ -102,7 +102,8 @@ theorem openEmbedding : IsOpenEmbedding (base : X → OrdinalSumLeft P X) := by
   refine .of_continuous_injective_isOpenMap (continuous_def.mpr fun _ h ↦ h.1) hi
     fun U hU ↦ ⟨?_, ?_, by simp⟩
   · rwa [preimage_image_eq _ hi]
-  · have : top ⁻¹' (base '' U) = (∅ : Set P) := by ext p; simp
+  · have : top ⁻¹' (base '' U) = (∅ : Set P) := by ext p; simp only [mem_preimage, mem_image,
+      reduceCtorEq, and_false, exists_false, mem_empty_iff_false]
     rw [this]
     exact isUpperSet_empty
 
@@ -127,10 +128,13 @@ theorem top_specializes_top_iff (p q : P) :
     let U : Set (OrdinalSumLeft P X) := range base ∪ top '' Ici p
     have hUo : IsOpen U := by
       refine ⟨?_, ?_, fun _ _ x ↦ Or.inl ⟨x, rfl⟩⟩
-      · have : base ⁻¹' U = univ := by ext x; simp [U]
+      · have : base ⁻¹' U = univ := by ext x; simp only [preimage_union, preimage_range,
+          subset_univ, sup_of_le_left, mem_univ, U]
         rw [this]
         exact isOpen_univ
-      · have : top ⁻¹' U = Ici p := by ext r; simp [U]
+      · have : top ⁻¹' U = Ici p := by ext r; simp only [preimage_union, mem_union, mem_preimage,
+          mem_range, reduceCtorEq, exists_false, mem_image, mem_Ici, top.injEq, exists_eq_right,
+          false_or, U]
         rw [this]
         exact IsUpperSet.Ici p
     have hpU : top p ∈ U := Or.inr ⟨p, le_rfl, rfl⟩
@@ -156,11 +160,14 @@ theorem isClosed_singleton_top_iff {P : Type*} [PartialOrder P] (p : P) :
   constructor
   · intro ho q hqp
     by_contra hne
-    have hmem : top q ∈ ({top p}ᶜ : Set (OrdinalSumLeft P X)) := by simpa using hne
+    have hmem : top q ∈ ({top p}ᶜ : Set (OrdinalSumLeft P X)) := by simpa only [mem_compl_iff,
+        mem_singleton_iff, top.injEq] using hne
     exact (ho.2.1 hqp hmem) rfl
   · intro hmin
     refine ⟨?_, ?_, fun _ _ _ ↦ by simp⟩
-    · have : base ⁻¹' ({top p}ᶜ : Set (OrdinalSumLeft P X)) = univ := by ext x; simp
+    · have : base ⁻¹' ({top p}ᶜ : Set (OrdinalSumLeft P X)) = univ := by ext x; simp only [
+        preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq,
+        not_false_eq_true, mem_univ]
       rw [this]
       exact isOpen_univ
     · intro a b hab ha
@@ -273,8 +280,10 @@ theorem noetherianSpace_iff [Finite P] :
     have heq : s = (base '' (base ⁻¹' s)) ∪ (s ∩ range (top : P → OrdinalSumLeft P X)) := by
       ext z
       cases z with
-      | base x => simp
-      | top p => simp
+      | base x => simp only [mem_union, mem_image, mem_preimage, base.injEq, exists_eq_right,
+          mem_inter_iff, mem_range, reduceCtorEq, exists_false, and_false, or_false]
+      | top p => simp only [mem_union, mem_image, mem_preimage, reduceCtorEq, and_false,
+          exists_false, mem_inter_iff, mem_range, top.injEq, exists_eq, and_true, false_or]
     rw [heq]
     exact h1.union h2
 
@@ -284,10 +293,13 @@ private def upSet (P X : Type*) [Preorder P] (p : P) : Set (OrdinalSumLeft P X) 
 
 private theorem isOpen_upSet (p : P) : IsOpen (upSet P X p) := by
   refine ⟨?_, ?_, fun _ _ x ↦ Or.inl ⟨x, rfl⟩⟩
-  · have : base ⁻¹' upSet P X p = univ := by ext x; simp [upSet]
+  · have : base ⁻¹' upSet P X p = univ := by ext x; simp only [upSet, preimage_union,
+      preimage_range, subset_univ, sup_of_le_left, mem_univ]
     rw [this]
     exact isOpen_univ
-  · have : top ⁻¹' upSet P X p = Ici p := by ext q; simp [upSet]
+  · have : top ⁻¹' upSet P X p = Ici p := by ext q; simp only [upSet, preimage_union, mem_union,
+      mem_preimage, mem_range, reduceCtorEq, exists_false, mem_image, mem_Ici, top.injEq,
+      exists_eq_right, false_or]
     rw [this]
     exact IsUpperSet.Ici p
 
@@ -422,14 +434,14 @@ theorem hasIsolatedPoint_iff [Nonempty X] :
   | base x =>
     refine ⟨x, ?_⟩
     have heq : base (P := P) ⁻¹' ({base x} : Set (OrdinalSumLeft P X)) = {x} := by
-      ext y; simp
+      ext y; simp only [mem_preimage, mem_singleton_iff, base.injEq]
     rw [← heq]
     exact hz.1
   | top p =>
     exfalso
     obtain ⟨x⟩ := ‹Nonempty X›
     have hmem : base x ∈ ({top p} : Set (OrdinalSumLeft P X)) := hz.2.2 p rfl x
-    simp at hmem
+    simp only [mem_singleton_iff, reduceCtorEq] at hmem
 
 /-- If `OrdinalSumLeft P X` is hyperconnected, then so is `X`. -/
 theorem preirreducibleSpace_of [PreirreducibleSpace (OrdinalSumLeft P X)] :
@@ -817,7 +829,8 @@ noncomputable def deformationHomotopy :
       continuous_toFun := hs.continuous_piecewise_of_specializes
         ((incl.comp retract).continuous.comp continuous_snd) continuous_snd
         (fun p ↦ specializes_incl_comp_retract p.2)
-      map_zero_left := fun z ↦ by simp [S, Set.piecewise]
+      map_zero_left := fun z ↦ by simp only [piecewise, mem_preimage, mem_singleton_iff,
+          zero_ne_one, ↓reduceIte, ContinuousMap.id_apply, S]
       map_one_left := fun z ↦ by simp [S, Set.piecewise] }
 
 /-- `deformationHomotopy` fixes every point of `X` for all `t ∈ unitInterval`. -/
@@ -1028,10 +1041,10 @@ theorem isClosed_singleton_iff (z : DecoratedSuspension A B X) :
   cases z with
   | base x =>
     have : Nonempty (PosetSum A B) := ⟨.inl ⊥⟩
-    simp [OrdinalSumLeft.not_isClosed_singleton_base x]
+    simp only [OrdinalSumLeft.not_isClosed_singleton_base x, reduceCtorEq, or_self]
   | top p =>
     rw [OrdinalSumLeft.isClosed_singleton_top_iff, PosetSum.minimal_iff]
-    simp
+    simp only [OrdinalSumLeft.top.injEq]
 
 /-- The base subspace `X` is intrinsically characterized as the set of points specializing to both
 closed points `⊥_A` and `⊥_B`. -/
@@ -1356,10 +1369,10 @@ theorem torsionHomeomorphismGroup_iff [Finite A] [Finite B] :
     cases z with
     | base x =>
       rw [combine_iterate_base, mul_comm, Function.iterate_mul, hfn]
-      simp
+      simp only [iterate_id, id_eq]
     | top p =>
       rw [combine_iterate_top, Function.iterate_mul, hφm]
-      simp
+      simp only [iterate_id, id_eq]
 
 /-- For finite `A, B`, `DecoratedSuspension A B X` has finitely many homeomorphism orbits iff `X`
 does. -/
@@ -1484,7 +1497,7 @@ theorem dimAtMostOneSpace : DimAtMostOneSpace (DecoratedSuspension A B X) := by
       Set.ncard_le_ncard hs
     have h2 : ({i, j} : Set (Fin m)).ncard ≤ 2 := by
       calc ({i, j} : Set (Fin m)).ncard ≤ ({j} : Set (Fin m)).ncard + 1 := Set.ncard_insert_le _ _
-        _ = 2 := by simp
+        _ = 2 := by simp only [ncard_singleton, Nat.reduceAdd]
     exact le_trans hcard h2
 
 theorem homeoEquiv_symm (h : DecoratedSuspension A B X ≃ₜ DecoratedSuspension A B X) :
@@ -1500,7 +1513,7 @@ private theorem orderIso_eq_of_le [Finite A] [Finite B]
   let α : PosetSum A B ≃o PosetSum A B := φ.symm.trans ψ
   have hα : ∀ q, q ≤ α q := fun q ↦ by
     have := hle (φ.symm q)
-    simpa [α] using this
+    simpa only [OrderIso.trans_apply, ge_iff_le, OrderIso.apply_symm_apply, α] using this
   have hiter : ∀ k q, q ≤ (α : PosetSum A B → PosetSum A B)^[k] q := by
     intro k
     induction k with
@@ -1516,7 +1529,7 @@ private theorem orderIso_eq_of_le [Finite A] [Finite B]
   have hαm : ∀ q, (α : PosetSum A B → PosetSum A B)^[m] q = q := fun q ↦ by
     have hpow : σ ^ m = 1 := pow_orderOf_eq_one σ
     have hq : (σ ^ m) q = q := by rw [hpow]; rfl
-    simpa [σ, Equiv.Perm.coe_pow] using hq
+    simpa only [Equiv.Perm.coe_pow, RelIso.coe_fn_toEquiv, σ] using hq
   have hαid : ∀ q, α q = q := fun q ↦ by
     apply le_antisymm _ (hα q)
     have h1 := hiter (m - 1) (α q)
@@ -1581,10 +1594,13 @@ theorem compactOpenHomeoGroup_iff [Finite A] [Finite B] :
       range OrdinalSumLeft.base ∪ OrdinalSumLeft.top '' Ici q
     have hup_open : ∀ q, IsOpen (up q) := fun q ↦ by
       refine ⟨?_, ?_, fun _ _ x ↦ Or.inl ⟨x, rfl⟩⟩
-      · have : OrdinalSumLeft.base ⁻¹' up q = univ := by ext x; simp [up]
+      · have : OrdinalSumLeft.base ⁻¹' up q = univ := by ext x; simp only [preimage_union,
+          preimage_range, subset_univ, sup_of_le_left, mem_univ, up]
         rw [this]
         exact isOpen_univ
-      · have : OrdinalSumLeft.top ⁻¹' up q = Ici q := by ext r; simp [up]
+      · have : OrdinalSumLeft.top ⁻¹' up q = Ici q := by ext r; simp only [preimage_union,
+          mem_union, mem_preimage, mem_range, reduceCtorEq, exists_false, mem_image, mem_Ici,
+          OrdinalSumLeft.top.injEq, exists_eq_right, false_or, up]
         rw [this]
         exact IsUpperSet.Ici q
     have heq : (fun h : DecoratedSuspension A B X ≃ₜ DecoratedSuspension A B X ↦ (e h).2) ⁻¹' {φ} =
@@ -1659,8 +1675,10 @@ theorem compactOpenHomeoGroup_iff [Finite A] [Finite B] :
         have hKsub : K = OrdinalSumLeft.base '' (OrdinalSumLeft.base ⁻¹' K) := by
           ext z
           cases z with
-          | base x => simp
-          | top p => simp [hpK p]
+          | base x => simp only [mem_image, mem_preimage, OrdinalSumLeft.base.injEq,
+              exists_eq_right]
+          | top p => simp only [hpK p, mem_image, mem_preimage, reduceCtorEq, and_false,
+              exists_false]
         have hK₀c : IsCompact (OrdinalSumLeft.base (P := PosetSum A B) ⁻¹' K) :=
           (OrdinalSumLeft.openEmbedding (P := PosetSum A B)).isEmbedding.isCompact_iff.mpr
             (hKsub ▸ hKc)
@@ -1802,7 +1820,7 @@ def orderIsoFinTwo : VPoset 1 ≃o Fin 2 where
     · exact iff_of_true (by decide) trivial
     · fin_cases j; exact iff_of_true (by decide) trivial
     · fin_cases i; exact iff_of_false (by decide) id
-    · fin_cases i; fin_cases j; simp
+    · fin_cases i; fin_cases j; simp only [Fin.isValue, Fin.zero_eta, Equiv.coe_fn_mk, Std.le_refl]
 
 /-- Build an order automorphism of `PosetSum Unit (VPoset n)` from a permutation of `Fin n`. -/
 def liftPerm {n : ℕ} (σ : Equiv.Perm (Fin n)) :
@@ -1819,13 +1837,13 @@ def liftPerm {n : ℕ} (σ : Equiv.Perm (Fin n)) :
   right_inv := by rintro (u | (_ | i)) <;> simp
   map_rel_iff' := by
     rintro (u₁ | (_ | i₁)) (u₂ | (_ | i₂))
-    · simp
-    · simp
-    · simp
-    · simp
-    · simp
+    · simp only [Equiv.coe_fn_mk, Std.le_refl]
+    · simp only [Equiv.coe_fn_mk, PosetSum.not_inl_le_inr]
+    · simp only [Equiv.coe_fn_mk, PosetSum.not_inl_le_inr]
+    · simp only [Equiv.coe_fn_mk, PosetSum.not_inr_le_inl]
+    · simp only [Equiv.coe_fn_mk, Std.le_refl]
     · exact Iff.rfl
-    · simp
+    · simp only [Equiv.coe_fn_mk, PosetSum.not_inr_le_inl]
     · exact Iff.rfl
     · exact σ.injective.eq_iff
 
@@ -1834,10 +1852,11 @@ theorem orderIso_fixes_inl {n : ℕ} (hn : 1 ≤ n)
     (φ : PosetSum Unit (VPoset n) ≃o PosetSum Unit (VPoset n)) :
     φ (.inl ()) = .inl () := by
   have hmin : ∀ q, q ≤ φ (.inl ()) → q = φ (.inl ()) := fun q hq ↦ by
-    have hpre : φ.symm q ≤ .inl () := φ.symm.monotone hq |> fun h ↦ by simpa using h
+    have hpre : φ.symm q ≤ .inl () := φ.symm.monotone hq |> fun h ↦ by simpa only [
+        OrderIso.symm_apply_apply] using h
     have heq : φ.symm q = .inl () :=
       ((PosetSum.minimal_iff (.inl ())).mpr (Or.inl rfl)) (φ.symm q) hpre
-    simpa using congrArg φ heq
+    simpa only [OrderIso.apply_symm_apply] using congrArg φ heq
   rcases (PosetSum.minimal_iff (φ (.inl ()))).mp hmin with h | h
   · exact h
   · exfalso
@@ -1863,10 +1882,11 @@ theorem orderIso_fixes_inr_bot {n : ℕ} (hn : 1 ≤ n)
     (φ : PosetSum Unit (VPoset n) ≃o PosetSum Unit (VPoset n)) :
     φ (.inr .bot) = .inr .bot := by
   have hmin : ∀ q, q ≤ φ (.inr .bot) → q = φ (.inr .bot) := fun q hq ↦ by
-    have hpre : φ.symm q ≤ .inr .bot := φ.symm.monotone hq |> fun h ↦ by simpa using h
+    have hpre : φ.symm q ≤ .inr .bot := φ.symm.monotone hq |> fun h ↦ by simpa only [
+        OrderIso.symm_apply_apply] using h
     have heq : φ.symm q = .inr .bot :=
       ((PosetSum.minimal_iff (.inr .bot)).mpr (Or.inr rfl)) (φ.symm q) hpre
-    simpa using congrArg φ heq
+    simpa only [OrderIso.apply_symm_apply] using congrArg φ heq
   rcases (PosetSum.minimal_iff (φ (.inr .bot))).mp hmin with h | h
   · exfalso
     have h1 := orderIso_fixes_inl hn φ
@@ -2009,7 +2029,8 @@ theorem asymmetricSuspensionHomeoEquiv_trans
     (h₁ h₂ : AsymmetricSuspension X ≃ₜ AsymmetricSuspension X) :
     asymmetricSuspensionHomeoEquiv (h₁.trans h₂) =
       (asymmetricSuspensionHomeoEquiv h₁).trans (asymmetricSuspensionHomeoEquiv h₂) := by
-  simp [asymmetricSuspensionHomeoEquiv, vsuspensionHomeoEquiv_trans]
+  simp only [asymmetricSuspensionHomeoEquiv, Equiv.trans_apply, vsuspensionHomeoEquiv_trans,
+      Equiv.coe_fn_mk]
 
 /-- `AsymmetricSuspension X` is rigid iff `X` is rigid. -/
 theorem asymmetricSuspension_rigid_iff :
@@ -2082,7 +2103,9 @@ theorem abelianDecoratedSuspension_not_rigid :
   let σ : Equiv.Perm (Fin 2) := Equiv.swap 0 1
   have h := RigidSpace.out (combine (Homeomorph.refl X) (VPoset.liftPerm σ))
   have hp := congrArg (fun k ↦ k (.top (.inr (.leaf 0)))) h
-  simp [σ, VPoset.liftPerm] at hp
+  simp only [VPoset.liftPerm, Fin.isValue, Equiv.symm_swap, combine_top, RelIso.coe_fn_mk,
+      Equiv.coe_fn_mk, Equiv.swap_apply_left, Homeomorph.refl_apply, id_eq,
+      OrdinalSumLeft.top.injEq, PosetSum.inr.injEq, VPoset.leaf.injEq, one_ne_zero, σ] at hp
 
 /-- `AbelianDecoratedSuspension X` has an abelian homeomorphism group iff `X` does. -/
 theorem abelianDecoratedSuspension_abelian_iff :
@@ -2135,7 +2158,9 @@ theorem s3DecoratedSuspension_not_rigid :
   let σ : Equiv.Perm (Fin 3) := Equiv.swap 0 1
   have h := RigidSpace.out (combine (Homeomorph.refl X) (VPoset.liftPerm σ))
   have hp := congrArg (fun k ↦ k (.top (.inr (.leaf 0)))) h
-  simp [σ, VPoset.liftPerm] at hp
+  simp only [VPoset.liftPerm, Fin.isValue, Equiv.symm_swap, combine_top, RelIso.coe_fn_mk,
+      Equiv.coe_fn_mk, Equiv.swap_apply_left, Homeomorph.refl_apply, id_eq,
+      OrdinalSumLeft.top.injEq, PosetSum.inr.injEq, VPoset.leaf.injEq, one_ne_zero, σ] at hp
 
 /-- `S3DecoratedSuspension X` never has an abelian homeomorphism group, because `S₃` embeds into
 it. -/

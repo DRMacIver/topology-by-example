@@ -1818,7 +1818,7 @@ theorem energy_map (μ ν : Measure E) [SFinite ν] {f : E → E} (hf : Measurab
 theorem energy_scale (μ ν : Measure E) [SFinite ν] (a : E) {r : ℝ} (hr : 0 < r) :
     let f : E → E := fun x => a + r • x
     energy (μ.map f) (ν.map f) = (ENNReal.ofReal r)⁻¹ * energy μ ν := by
-  dsimp
+  dsimp only
   rw [energy_map μ ν (by fun_prop)]
   have hk (x y : E) : (edist (a + r • x) (a + r • y))⁻¹ =
       (ENNReal.ofReal r)⁻¹ * (edist x y)⁻¹ := by

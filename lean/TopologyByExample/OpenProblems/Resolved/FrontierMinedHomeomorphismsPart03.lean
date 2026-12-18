@@ -452,7 +452,7 @@ private theorem revFn_invol (z : LongLine) : revFn (revFn z) = z := by
   · have hpos : (⊥ : LongRay) < ((OrderDual.ofDual x : OpenLongRay) : LongRay) :=
       (OrderDual.ofDual x : OpenLongRay).property
     change revFn (toLex (Sum.inr ((OrderDual.ofDual x : OpenLongRay) : LongRay))) = _
-    dsimp [revFn]
+    dsimp only [revFn, ofLex_toLex]
     simp only [hpos, ↓reduceDIte]
     rfl
   · by_cases h : ⊥ < y
@@ -467,17 +467,17 @@ private theorem revFn_invol (z : LongLine) : revFn (revFn z) = z := by
 private theorem revFn_anti : ∀ a b : LongLine, a ≤ b ↔ revFn b ≤ revFn a := by
   intro a b
   obtain ⟨x | y, rfl⟩ := toLex.surjective a <;> obtain ⟨x' | y', rfl⟩ := toLex.surjective b
-  · dsimp [revFn]
+  · dsimp only [revFn, ofLex_toLex]
     rw [Sum.Lex.inl_le_inl_iff, Sum.Lex.inr_le_inr_iff]
     rfl
-  · dsimp [revFn]
+  · dsimp only [revFn, ofLex_toLex]
     have h1 : toLex (Sum.inl x : OpenLongRayᵒᵈ ⊕ LongRay) ≤ toLex (Sum.inr y') :=
       Sum.Lex.inl_le_inr _ _
     simp only [h1, true_iff]
     by_cases h : ⊥ < y'
     · simp only [h, ↓reduceDIte]; exact Sum.Lex.inl_le_inr _ _
     · simp only [h, ↓reduceDIte]; exact Sum.Lex.inr_le_inr_iff.2 bot_le
-  · dsimp [revFn]
+  · dsimp only [revFn, ofLex_toLex]
     have h1 : ¬(toLex (Sum.inr y : OpenLongRayᵒᵈ ⊕ LongRay) ≤ toLex (Sum.inl x')) :=
       not_le_of_gt (Sum.Lex.inl_lt_inr _ _)
     simp only [h1, false_iff]
@@ -485,7 +485,7 @@ private theorem revFn_anti : ∀ a b : LongLine, a ≤ b ↔ revFn b ≤ revFn a
     · simp only [h, ↓reduceDIte]; exact not_le_of_gt (Sum.Lex.inl_lt_inr _ _)
     · simp only [h, ↓reduceDIte, Sum.Lex.inr_le_inr_iff]
       exact not_le_of_gt (OrderDual.ofDual x' : OpenLongRay).property
-  · dsimp [revFn]
+  · dsimp only [revFn, ofLex_toLex]
     by_cases hy : ⊥ < y <;> by_cases hy' : ⊥ < y'
     · simp only [hy, hy', ↓reduceDIte, Sum.Lex.inr_le_inr_iff, Sum.Lex.inl_le_inl_iff]
       rfl
@@ -512,7 +512,7 @@ private def revHomeo : LongLine ≃ₜ LongLine :=
     { toFun := fun z ↦ toDual (revFn z)
       invFun := fun z ↦ revFn (ofDual z)
       left_inv := fun z ↦ revFn_invol z
-      right_inv := fun z ↦ by simp [revFn_invol]
+      right_inv := fun z ↦ by simp only [revFn_invol, toDual_ofDual]
       map_rel_iff' := fun {a b} ↦ (revFn_anti a b).symm }
   e.toHomeomorph.trans
     { toEquiv := OrderDual.ofDual
@@ -547,7 +547,7 @@ private theorem pwLinReal_continuous {u₁ u₂ v₁ v₂ : ℝ} (hu1 : 0 < u₁
   have hA : ContinuousOn (pwLinReal u₁ u₂ v₁ v₂) A := by
     refine (show Continuous (fun t : ℝ ↦ v₁ / u₁ * t) by fun_prop).continuousOn.congr fun t ht ↦ ?_
     have hle : t ≤ u₁ := ht
-    simp [pwLinReal, hle]
+    simp only [pwLinReal, hle, ↓reduceIte]
   have hB : ContinuousOn (pwLinReal u₁ u₂ v₁ v₂) B := by
     refine (show Continuous (fun t : ℝ ↦ v₁ + (v₂ - v₁) / (u₂ - u₁) * (t - u₁))
       by fun_prop).continuousOn.congr fun t ⟨h1, h2⟩ ↦ ?_
@@ -698,8 +698,10 @@ private theorem stronglyTwoHomogeneous_lt {x₁ x₂ y₁ y₂ : LongLine} (hx :
     rcases hends with ⟨h0, h1⟩ | ⟨h0, h1⟩
     · exact ⟨e₀, h0, h1⟩
     · refine ⟨e₀.trans unitSymm, ?_, ?_⟩
-      · ext; simp [unitSymm, h0]
-      · ext; simp [unitSymm, h1]
+      · ext; simp only [unitSymm, Homeomorph.trans_apply, h0, Homeomorph.homeomorph_mk_coe,
+          Equiv.coe_fn_mk, Icc.coe_one, sub_self, Icc.mk_zero, Icc.coe_zero]
+      · ext; simp only [unitSymm, Homeomorph.trans_apply, h1, Homeomorph.homeomorph_mk_coe,
+          Equiv.coe_fn_mk, Icc.coe_zero, sub_zero, Icc.mk_one, Icc.coe_one]
   have he_mono : StrictMono e := by
     intro a b hab
     by_contra hnot

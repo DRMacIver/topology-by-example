@@ -141,7 +141,7 @@ theorem mk_eq_of_hasCountableDispersionSet [HasCountableDispersionSet X] (hX : �
   have hsum : #(D : Set X) + #(Dᶜ : Set X) = #X := by
     classical
     have e : (D : Set X) ⊕ (Dᶜ : Set X) ≃ X := Equiv.Set.sumCompl D
-    simpa [Cardinal.mk_sum] using Cardinal.mk_congr e
+    simpa only [mk_sum, lift_eq_id, id_eq] using Cardinal.mk_congr e
   have hcompl_eq : #(Dᶜ : Set X) = #X := by
     by_cases hinf : ℵ₀ ≤ #(Dᶜ : Set X)
     · have hD_lt : #(D : Set X) ≤ #(Dᶜ : Set X) := hD_le.trans hinf
@@ -230,7 +230,7 @@ theorem mk_indiscreteReal : #(IndiscreteReal.{u}) = continuum := by
       right_inv := fun ⟨_⟩ ↦ rfl }
   have h := Cardinal.mk_congr e
   rw [Cardinal.mk_uLift, Cardinal.mk_real] at h
-  simpa using h
+  simpa only [lift_continuum] using h
 
 theorem not_countable_indiscreteReal : ¬ Countable IndiscreteReal.{u} := by
   intro hc
@@ -262,7 +262,7 @@ theorem mk_indiscretePowerReal : #(IndiscretePowerReal.{u}) = 2 ^ continuum := b
       right_inv := fun ⟨_⟩ ↦ rfl }
   have h := Cardinal.mk_congr e
   rw [Cardinal.mk_uLift, Cardinal.mk_set, Cardinal.mk_real] at h
-  simpa using h
+  simpa only [lift_power, lift_ofNat, lift_continuum] using h
 
 theorem not_countable_indiscretePowerReal : ¬ Countable IndiscretePowerReal.{u} := by
   intro hc
@@ -298,7 +298,7 @@ theorem mk_indiscreteSuperReal :
       right_inv := fun ⟨_⟩ ↦ rfl }
   have h := Cardinal.mk_congr e
   rw [Cardinal.mk_uLift, Cardinal.mk_set, Cardinal.mk_set, Cardinal.mk_real] at h
-  simpa using h
+  simpa only [lift_power, lift_ofNat, lift_continuum] using h
 
 theorem not_countable_indiscreteSuperReal : ¬ Countable IndiscreteSuperReal.{u} := by
   intro hc
@@ -767,7 +767,8 @@ theorem injectivelyPathConnectedSpace_iff_pathPreconnectedSpace
     have hsum : #({i₁, i₂} : Set I) + #(T : Set I) = #I := by
       classical
       have e : ({i₁, i₂} : Set I) ⊕ (T : Set I) ≃ I := Equiv.Set.sumCompl _
-      simpa [Cardinal.mk_sum] using Cardinal.mk_congr e
+      simpa only [mk_fintype, Fintype.card_ofFinset, toFinset_singleton, mk_sum, lift_eq_id,
+          id_eq] using Cardinal.mk_congr e
     have hT_eq : #(T : Set I) = #I := by
       by_cases hinf : ℵ₀ ≤ #(T : Set I)
       · rw [← hsum, Cardinal.add_eq_right hinf (hF_le.trans hinf)]
@@ -794,10 +795,10 @@ theorem injectivelyPathConnectedSpace_iff_pathPreconnectedSpace
     refine ⟨⟨⟨fun t ↦ (γ t, g t), γ.continuous.prodMk hg_cont⟩, ?_, ?_⟩, ?_⟩
     · ext
       · exact γ.source
-      · simp [g]
+      · simp only [↓reduceIte, g]
     · ext
       · exact γ.target
-      · simp [g, zero_ne_one.symm]
+      · simp only [zero_ne_one.symm, ↓reduceIte, g]
     · intro s t hst
       have h1 : γ s = γ t := congrArg Prod.fst hst
       have h2 : g s = g t := congrArg Prod.snd hst
@@ -869,7 +870,7 @@ theorem locallyInjectivelyPathConnectedSpace_iff_locallyPathConnectedSpace
              source' := by
                convert γ.source using 2
                apply Subtype.ext
-               simp
+               simp only [Icc.coe_zero, zero_mul]
              target' := by
                congr 1
                apply Subtype.ext
@@ -1792,7 +1793,7 @@ theorem card_lt_continuum_iff : #(SinglePointCountableBlowUp X) < continuum ↔ 
       exact Cardinal.add_lt_of_lt Cardinal.aleph0_le_continuum hlt Cardinal.aleph0_lt_continuum
   · have : IsEmpty X := not_nonempty_iff.1 h
     have : IsEmpty (SinglePointCountableBlowUp X) := SinglePointBlowUpBy.isEmpty_iff.2 inferInstance
-    simp [Cardinal.mk_eq_zero]
+    simp only [mk_eq_zero]
 
 omit [TopologicalSpace X] in
 /-- `|SinglePointCountableBlowUp X| = 𝔠` iff `|X| = 𝔠`. -/
@@ -1813,7 +1814,7 @@ theorem card_eq_continuum_iff : #(SinglePointCountableBlowUp X) = continuum ↔ 
       exact Cardinal.add_eq_left Cardinal.aleph0_le_continuum Cardinal.aleph0_le_continuum
   · have : IsEmpty X := not_nonempty_iff.1 h
     have : IsEmpty (SinglePointCountableBlowUp X) := SinglePointBlowUpBy.isEmpty_iff.2 inferInstance
-    simp [Cardinal.mk_eq_zero]
+    simp only [mk_eq_zero]
 
 omit [TopologicalSpace X] in
 /-- `|SinglePointCountableBlowUp X| ≤ 2^𝔠` iff `|X| ≤ 2^𝔠`. -/
@@ -1829,7 +1830,7 @@ theorem card_le_two_pow_continuum_iff :
       exact (add_le_add hle le_rfl).trans (Cardinal.add_eq_left hinf hinf).le
   · have : IsEmpty X := not_nonempty_iff.1 h
     have : IsEmpty (SinglePointCountableBlowUp X) := SinglePointBlowUpBy.isEmpty_iff.2 inferInstance
-    simp [Cardinal.mk_eq_zero]
+    simp only [mk_eq_zero, zero_le]
 
 end SinglePointCountableBlowUp
 
@@ -1881,7 +1882,7 @@ theorem card_le_two_pow_continuum_iff :
   · have : IsEmpty X := not_nonempty_iff.1 h
     have : IsEmpty (SinglePointContinuumBlowUp X) :=
       SinglePointBlowUpBy.isEmpty_iff.2 inferInstance
-    simp [Cardinal.mk_eq_zero]
+    simp only [mk_eq_zero, zero_le]
 
 /-- If `X` is nonempty, `SinglePointContinuumBlowUp X` has no countable dispersion set. -/
 theorem not_hasCountableDispersionSet [Nonempty X] :
@@ -1928,7 +1929,7 @@ theorem card_le_two_pow_continuum_iff :
     · intro hle; exact (add_le_add hle le_rfl).trans (Cardinal.add_eq_left hinf le_rfl).le
   · have : IsEmpty X := not_nonempty_iff.1 h
     have : IsEmpty (SinglePointPowerBlowUp X) := SinglePointBlowUpBy.isEmpty_iff.2 inferInstance
-    simp [Cardinal.mk_eq_zero]
+    simp only [mk_eq_zero, zero_le]
 
 /-- If `X` is nonempty, `SinglePointPowerBlowUp X` has no countable dispersion set. -/
 theorem not_hasCountableDispersionSet [Nonempty X] :

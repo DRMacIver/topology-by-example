@@ -77,7 +77,7 @@ def SymPair.liftSub (X : SymPair A.inv N) (hp : X.bd.p = 𝟙 _) (hpD : X.pD = �
   bd := X.bd.lift hC
   D := liftComplex U X.D hD
   pD := 𝟙 _
-  pD_idem := by simp
+  pD_idem := by simp only [comp_id]
   support r hr := ObjectProperty.hom_ext _ (by
     have := X.support r hr
     rw [hpD] at this
@@ -303,7 +303,7 @@ theorem exists_sep_radius (hfree : ∀ (h : H) (x : X), h • x = x → h = 1) (
     have hd : 0 < dist (h • x) x := dist_pos.2 fun e ↦ hh (hfree h x e)
     have ht : Tendsto (fun ε : ℝ ↦ 4 * ε) (𝓝 0) (𝓝 0) := by
       have hc : Continuous fun ε : ℝ ↦ 4 * ε := continuous_const.mul continuous_id
-      simpa using hc.tendsto 0
+      simpa only [mul_zero] using hc.tendsto 0
     exact nhdsWithin_le_nhds ((ht.eventually (gt_mem_nhds hd)).mono fun _ h' _ ↦ h')
   exact hev.exists
 
@@ -352,7 +352,7 @@ theorem exists_trivializingCover [CompactSpace X] (hfree : ∀ (h : H) (x : X), 
     · exact isOpen_empty
     · exact isOpen_ball
   · rcases hpa : pt a with _ | x <;> simp only [W₀, hpa, Option.elim_none, Option.elim_some]
-    · simp
+    · simp only [Set.smul_set_empty, disjoint_self, Set.bot_eq_empty]
     · rw [Metric.smul_ball]
       exact ball_disjoint_ball (by linarith [hsep x h hh])
   · rcases hpa : pt a with _ | x <;> simp only [T, W₀, hpa, Option.elim_none, Option.elim_some]
@@ -770,7 +770,7 @@ private theorem mvCut_natural_aux_m001₂ (hF : MapsTo j F F') (k : ℕ) (n : �
     𝕃.map (supportIncl (F'.succ k)) (n + 1) (𝕃.map (Φ.sub (hF.Y (k + 1))) (n + 1) x) := by
   have e := DFunLike.congr_fun (Φ.map_supportIncl 𝕃 (F.succ k) (F'.succ k) (hF.Y (k + 1))
     ((hF.a k).union_union (hF.b k)) (n + 1)) x
-  simpa using e
+  simpa only [AddMonoidHom.coe_comp, Function.comp_apply] using e
 
 theorem mvCut_natural (hF : MapsTo j F F') (k : ℕ) (n : ℤ) :
     (𝕃.map (Φ.sub (hF.Y k)) n).comp (F.mvCut π 𝕃 k n) =
@@ -861,7 +861,7 @@ theorem continuous_coord (k : ℕ) : Continuous (coord (n := n) k) := by
     exact continuous_const
 
 theorem coord_val (z : RoundSphere n) (i : Fin (n + 1)) : coord i z = amb z i := by
-  simp [coord, i.2]
+  simp only [coord, i.2, ↓reduceDIte, Fin.eta]
 
 /-- The trivial action fixes every subset. -/
 theorem smul_set_eq {G : Type*} [Monoid G] (g : G) (S : Set (RoundSphere n)) : g • S = S :=
@@ -885,7 +885,7 @@ theorem coord_last_ne_zero (hn : 0 < n) {y : RoundSphere n} (hy : dist y infty =
   have h₂ := EuclideanSpace.norm_sq_eq (amb z)
   rw [hw, Finset.sum_eq_add (0 : Fin (n + 1)) (Fin.last n) (by
       rw [Ne, Fin.ext_iff]; simp; omega) (fun c _ hc ↦ ?_) (by simp) (by simp)] at h₂
-  · have hl : amb z (Fin.last n) = 0 := by rw [← coord_val]; simpa using hlast
+  · have hl : amb z (Fin.last n) = 0 := by rw [← coord_val]; simpa only [Fin.val_last] using hlast
     rw [hl, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs] at h₂
     norm_num at h₂
     have ha1 : amb z 0 < 1 := by nlinarith

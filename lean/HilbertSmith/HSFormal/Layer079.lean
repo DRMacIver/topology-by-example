@@ -115,14 +115,14 @@ def toT (v : EuclideanSpace ℂ (Fin d.m)) : sphere (0 : EuclideanSpace ℂ (Fin
 
 theorem toT_of_norm_eq_one {v : EuclideanSpace ℂ (Fin d.m)} (hv : ‖v‖ = 1) :
     (d.toT v : EuclideanSpace ℂ (Fin d.m)) = v := by
-  have : v ≠ 0 := fun h ↦ by simp [h] at hv
-  simp [toT, this, hv]
+  have : v ≠ 0 := fun h ↦ by simp only [h, norm_zero, zero_ne_one] at hv
+  simp only [toT, this, ↓reduceDIte, hv, inv_one, one_smul]
 
 theorem dist_toT_le {v w : EuclideanSpace ℂ (Fin d.m)} (hw : ‖w‖ = 1) :
     dist (d.toT v : EuclideanSpace ℂ (Fin d.m)) w ≤ 2 * dist v w := by
   by_cases hv : v = 0
   · subst hv
-    have e : d.toT 0 = d.basePt := by simp [toT]
+    have e : d.toT 0 = d.basePt := by simp only [toT, ↓reduceDIte]
     rw [e, dist_zero_left, hw, mul_one]
     have := d.basePt.2
     rw [mem_sphere_zero_iff_norm] at this
@@ -701,7 +701,8 @@ theorem fin_last_ne_castSucc (e : Fin (m + 1)) : Fin.last (m + 1) ≠ e.castSucc
   have := congrArg Fin.val h; simp at this; omega
 
 theorem fin_last_eq_succ_iff (e : Fin (m + 1)) : Fin.last (m + 1) = e.succ ↔ e = Fin.last m := by
-  rw [Fin.ext_iff, Fin.ext_iff]; simp [eq_comm]
+  rw [Fin.ext_iff, Fin.ext_iff]; simp only [Fin.val_last, Fin.val_succ, Nat.add_right_cancel_iff,
+      eq_comm]
 
 /-- The local inverse `g` on all cells (rows: cochains, columns: chains). -/
 def interval.locG : Matrix (interval (m + 1)).X (interval (m + 1)).X ℚ :=
@@ -733,7 +734,7 @@ theorem interval.capRel_f_eq (σ : (interval (m + 1)).X) (τ : (interval.rel m).
   · rfl
   · rfl
   · have hw : w ≠ Fin.last (m + 1) := fun h ↦ hτ.2 (by rw [h])
-    simp [interval.capFull, hw]
+    simp only [capFull, ne_eq, of_apply, hw, not_false_eq_true, and_true]
   · rfl
 
 theorem interval.locG_end {κ σ : (interval (m + 1)).X} (h : interval.locG m κ σ ≠ 0) :
@@ -750,7 +751,7 @@ theorem interval.locG_mul_capFull (τ σ : (interval (m + 1)).X) (hτ : ¬interv
     simp [Matrix.mul_apply, Fintype.sum_sum_type, interval.locG, interval.capFull] at hτ hσ ⊢
   · simp only [hσ.2, hτ.2, not_false_eq_true, and_true]
     rw [sum_ite_succ_eq, dite_eq_right hσ.1, Fin.succ_pred]
-  · simp [eq_comm]
+  · simp only [eq_comm]
 
 /-- `F g - 1 = d h + h d` on all cells. -/
 theorem interval.capFull_mul_locG : interval.capFull m * interval.locG m - 1 =
@@ -764,21 +765,23 @@ theorem interval.capFull_mul_locG : interval.capFull m * interval.locG m - 1 =
   · by_cases hv : v = Fin.last (m + 1)
     · subst hv
       by_cases hw : w = Fin.last (m + 1)
-      · subst hw; simp [fin_last_ne_castSucc m _]
-      · simp [hw, Ne.symm hw]
+      · subst hw; simp only [↓reduceDIte, ↓reduceIte, zero_sub, fin_last_ne_castSucc m _]
+      · simp only [↓reduceDIte, Ne.symm hw, ↓reduceIte, sub_self, hw]
     · rw [dite_eq_right hv]
       have e₁ : v.castPred hv = Fin.last m ↔ v = (Fin.last m).castSucc :=
         ⟨fun h ↦ by rw [← h, Fin.castSucc_castPred], fun h ↦ by simp [h]⟩
       by_cases hw : w = Fin.last (m + 1)
-      · subst hw; simp [e₁, hv, Ne.symm hv]
-      · simp [hw, eq_comm]
+      · subst hw; simp only [Ne.symm hv, ↓reduceIte, e₁, zero_add, hv, sub_zero]
+      · simp only [eq_comm, hw, ↓reduceIte, ite_self, add_zero, sub_self]
   · by_cases he : e = Fin.last m
     · subst he
-      simp [fin_last_eq_succ_iff, eq_comm]
-    · simp [he]
+      simp only [eq_comm, ↓reduceIte, Fin.castSucc_ne_last, fin_last_eq_succ_iff, zero_sub,
+          sub_eq_neg_self, left_eq_ite_iff, right_eq_ite_iff, zero_ne_one, imp_false,
+          Decidable.not_not, imp_self, implies_true]
+    · simp only [he, ↓reduceIte]
       by_cases hf : f = e
-      · simp [hf, he]
-      · simp [hf, Ne.symm hf]
+      · simp only [hf, he, ↓reduceIte, sub_self]
+      · simp only [hf, ↓reduceIte, ite_self, Ne.symm hf, sub_self]
 
 /-- `g` is a chain map (full form). -/
 theorem interval.dual_mul_locG (τ σ : (interval (m + 1)).X) (hτ : ¬interval.IsEnd m τ) :
@@ -788,10 +791,12 @@ theorem interval.dual_mul_locG (τ σ : (interval (m + 1)).X) (hτ : ¬interval.
   rcases τ with v | e <;> rcases σ with w | f <;>
     simp [Matrix.mul_apply, Fintype.sum_sum_type, interval.locG] at hτ ⊢
   simp only [ite_and]
-  simp [Finset.sum_ite_eq']
+  simp only [ite_not, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Fin.succ_eq_last_succ,
+      Nat.succ_eq_add_one, Fin.succ_inj]
   simp only [add_mul, mul_sub, ite_mul, one_mul, zero_mul, Finset.sum_add_distrib,
     Finset.sum_sub_distrib]
-  simp [Finset.sum_ite_eq']
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Finset.sum_ite_irrel,
+      Finset.sum_const_zero, Fin.castSucc_inj]
   have hfe : f.succ = e.castSucc → f ≠ Fin.last m := fun h h' ↦ by
     subst h'; have := congrArg Fin.val h; simp at this; omega
   by_cases he : e = Fin.last m
@@ -801,10 +806,12 @@ theorem interval.dual_mul_locG (τ σ : (interval (m + 1)).X) (hτ : ¬interval.
     · simp [hf, Ne.symm hf, fin_last_eq_succ_iff, eq_comm]
   · by_cases hf : f = Fin.last m
     · subst hf
-      simp [he]
+      simp only [↓reduceIte, neg_zero, Fin.succ_last, Nat.succ_eq_add_one, Fin.castSucc_ne_last,
+          he, add_zero, sub_self]
     · by_cases h1 : f = e
-      · subst h1; simp [hf, eq_comm]
-      · simp [hf, he, h1, Ne.symm h1, eq_comm]
+      · subst h1; simp only [hf, ↓reduceIte, eq_comm, neg_sub, add_zero]
+      · simp only [hf, ↓reduceIte, h1, eq_comm, zero_sub, neg_neg, he, add_zero, Ne.symm h1,
+          sub_zero]
 
 /-- **The local inverse** `g : C(I) → C^{1-*}(I, ∂I)` of the relative cap. -/
 def interval.gLoc : Hom (interval (m + 1)) ((interval.rel m).dual 1 (interval.dimLE_rel m)) where

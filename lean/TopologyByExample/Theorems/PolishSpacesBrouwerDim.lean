@@ -59,7 +59,8 @@ theorem coveringDimLe_of_isClosedEmbedding {Y : Type v} [TopologicalSpace Y] {f 
   intro m U hUo hUcov
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · refine ⟨U, hUo, fun _ ↦ Subset.rfl, hUcov, fun y ↦ ?_⟩
-    have hy : y ∈ (∅ : Set Y) := by simpa [← hUcov] using mem_univ y
+    have hy : y ∈ (∅ : Set Y) := by simpa only [mem_empty_iff_false, ← hUcov,
+        iUnion_of_empty] using mem_univ y
     exact hy.elim
   · have hW : ∀ i : Fin m, ∃ W : Set X, IsOpen W ∧ f ⁻¹' W = U i := fun i ↦
       hf.isInducing.isOpen_iff.1 (hUo i)
@@ -254,7 +255,7 @@ private lemma card_doors_mod_two {n m : ℕ}
     rw [hD, Finset.card_singleton]
   · rw [ite_eq_right hpan]
     rcases D.eq_empty_or_nonempty with hDe | ⟨j₁, hj₁⟩
-    · simp [hDe]
+    · simp only [hDe, Finset.card_empty, Nat.zero_mod]
     · have hdoor1 : IsDoor c σ j₁ := (Finset.mem_filter.1 hj₁).2
       have hgj1_ne : g j₁ ≠ Fin.last (n + 1) := by
         intro hlast
@@ -329,17 +330,17 @@ private def cyclePerm (n : ℕ) : Equiv.Perm (Fin (n + 1)) :=
       refine Fin.cases ?_ (fun r ↦ ?_) k <;> simp }
 
 private lemma cyclePerm_last (n : ℕ) : cyclePerm n (Fin.last n) = 0 := by
-  simp [cyclePerm]
+  simp only [cyclePerm, Equiv.coe_fn_mk, Fin.lastCases_last]
 
 private lemma cyclePerm_castSucc (n : ℕ) (r : Fin n) : cyclePerm n r.castSucc = r.succ := by
-  simp [cyclePerm]
+  simp only [cyclePerm, Equiv.coe_fn_mk, Fin.lastCases_castSucc]
 
 private lemma cyclePerm_symm_zero (n : ℕ) : (cyclePerm n).symm 0 = Fin.last n := by
-  simp [cyclePerm]
+  simp only [cyclePerm, Equiv.symm_mk, Equiv.coe_fn_mk, Fin.cases_zero]
 
 private lemma cyclePerm_symm_succ (n : ℕ) (r : Fin n) :
     (cyclePerm n).symm r.succ = r.castSucc := by
-  simp [cyclePerm]
+  simp only [cyclePerm, Equiv.symm_mk, Equiv.coe_fn_mk, Fin.cases_succ]
 
 /-- Swapping adjacent steps `j - 1` and `j` preserves all vertices except vertex `j`. -/
 private lemma kuhnVertex_swap {n m : ℕ} (σ : KuhnSimplex (n + 1) m) (j : Fin (n + 2))
@@ -365,11 +366,12 @@ private lemma kuhnVertex_swap {n m : ℕ} (σ : KuhnSimplex (n + 1) m) (j : Fin 
   · rfl
   · exfalso
     have h1' : ((Equiv.swap u v) (σ.2.symm i)).val < k.val := by
-      simpa [Equiv.Perm.mul_def, Equiv.symm_trans_apply, Equiv.symm_swap, u, v] using h1
+      simpa only [Equiv.Perm.mul_def, Equiv.symm_trans, Equiv.symm_swap, Equiv.trans_apply] using h1
     exact h2 (hiff.1 h1')
   · exfalso
     have h1' : ¬((Equiv.swap u v) (σ.2.symm i)).val < k.val := by
-      simpa [Equiv.Perm.mul_def, Equiv.symm_trans_apply, Equiv.symm_swap, u, v] using h1
+      simpa only [not_lt, Equiv.Perm.mul_def, Equiv.symm_trans, Equiv.symm_swap,
+          Equiv.trans_apply] using h1
     exact h1' (hiff.2 h3)
   · rfl
 
@@ -386,19 +388,23 @@ private lemma kuhnVertex_shift_fwd {n m : ℕ} (b : Fin (n + 1) → Fin (m + 1))
     split_ifs with h1 h2 h3
     · exfalso
       have h1' : n < k.val := by
-        simpa [Equiv.Perm.mul_def, Equiv.symm_trans_apply, cyclePerm_symm_zero] using h1
+        simpa only [Equiv.Perm.mul_def, Equiv.symm_trans, Equiv.trans_apply,
+            Equiv.symm_apply_apply, cyclePerm_symm_zero, Fin.val_last, Fin.val_castSucc] using h1
       have := k.isLt
       omega
     · exfalso
-      simp at h2
+      simp only [Equiv.symm_apply_apply, Fin.coe_ofNat_eq_mod, Nat.zero_mod, Fin.val_succ,
+          lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, not_true_eq_false] at h2
     · simp only [Function.update_self]
       exact Fin.ext rfl
     · exfalso
-      simp at h3
+      simp only [Equiv.symm_apply_apply, Fin.coe_ofNat_eq_mod, Nat.zero_mod, Fin.val_succ,
+          lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, not_true_eq_false] at h3
   · have hne0 : π.symm i ≠ 0 := fun h ↦ hi (by simpa using congrArg π h)
     obtain ⟨r, hr⟩ := Fin.exists_succ_eq.2 hne0
     have hleft_val : ((π * cyclePerm n).symm i).val = r.val := by
-      simp [Equiv.Perm.mul_def, ← hr, cyclePerm_symm_succ]
+      simp only [Equiv.Perm.mul_def, Equiv.symm_trans, Equiv.trans_apply, ← hr,
+          cyclePerm_symm_succ, Fin.val_castSucc]
     have hright_val : (π.symm i).val = r.val + 1 := by
       rw [← hr, Fin.val_succ]
     split_ifs with h1 h2 h3
@@ -423,7 +429,7 @@ private lemma kuhnVertex_shift_bwd {n m : ℕ} (b : Fin (n + 1) → Fin (m + 1))
   let b' := Function.update b (π (Fin.last n)) ⟨(b (π (Fin.last n))).val - 1, by omega⟩
   let π' := π * (cyclePerm n).symm
   have hπ'0 : π' 0 = π (Fin.last n) := by
-    simp [π', cyclePerm_symm_zero]
+    simp only [Equiv.Perm.coe_mul, comp_apply, cyclePerm_symm_zero, π']
   have hb'm : (b' (π' 0)).val < m := by
     rw [hπ'0]
     simp only [b', Function.update_self]
@@ -436,7 +442,7 @@ private lemma kuhnVertex_shift_bwd {n m : ℕ} (b : Fin (n + 1) → Fin (m + 1))
     · subst hi
       have hupd : Function.update b' (π' 0) ⟨(b' (π' 0)).val + 1, by omega⟩ (π (Fin.last n)) =
           ⟨(b' (π' 0)).val + 1, by omega⟩ := by
-        simp [Function.update, hπ'0]
+        simp only [update, hπ'0, ↓reduceDIte, eq_rec_constant]
       rw [hupd]
       apply Fin.ext
       change (b' (π' 0)).val + 1 = (b (π (Fin.last n))).val
@@ -447,7 +453,7 @@ private lemma kuhnVertex_shift_bwd {n m : ℕ} (b : Fin (n + 1) → Fin (m + 1))
       exact Function.update_of_ne hi _ _
   have h2 : π' * cyclePerm n = π := by
     ext x
-    simp [π']
+    simp only [Equiv.Perm.coe_mul, comp_apply, Equiv.symm_apply_apply, π']
   rw [h1, h2] at hfwd
   exact hfwd.symm
 
@@ -572,7 +578,7 @@ private lemma even_card_interior_doors {n m : ℕ}
     · have hpair : doorPair p =
           ((Function.update p.1.1 (p.1.2 0) ⟨(p.1.1 (p.1.2 0)).val + 1, by omega⟩,
             p.1.2 * cyclePerm n), Fin.last (n + 1)) := by
-        simp [doorPair, hj0, hbm]
+        simp only [doorPair, hj0, ↓reduceDIte, hbm]
       rw [hpair]
       refine ⟨?_, fun htop ↦ by have := congrArg Fin.val htop.1; simp at this⟩
       intro col
@@ -585,7 +591,7 @@ private lemma even_card_interior_doors {n m : ℕ}
     · have hj0' : p.2.val ≠ 0 := Nat.ne_of_gt hj0
       have hpair : doorPair p =
           ((p.1.1, p.1.2 * Equiv.swap ⟨p.2.val - 1, by omega⟩ ⟨p.2.val, hjn⟩), p.2) := by
-        simp [doorPair, hj0', hjn]
+        simp only [doorPair, hj0', ↓reduceDIte, hjn]
       rw [hpair]
       refine ⟨?_, fun htop ↦ hj0' (congrArg Fin.val htop.1)⟩
       intro col
@@ -599,7 +605,7 @@ private lemma even_card_interior_doors {n m : ℕ}
           ((Function.update p.1.1 (p.1.2 (Fin.last n))
               ⟨(p.1.1 (p.1.2 (Fin.last n))).val - 1, by omega⟩,
             p.1.2 * (cyclePerm n).symm), 0) := by
-        simp [doorPair, hj0', hjn', hb0]
+        simp only [doorPair, hj0', ↓reduceDIte, hjn', hb0]
       rw [hpair]
       refine ⟨?_, ?_⟩
       · intro col
@@ -612,15 +618,15 @@ private lemma even_card_interior_doors {n m : ℕ}
         exact hgk
       · intro htop
         have hπ0 : (p.1.2 * (cyclePerm n).symm) 0 = p.1.2 (Fin.last n) := by
-          simp [cyclePerm_symm_zero]
+          simp only [Equiv.Perm.coe_mul, comp_apply, cyclePerm_symm_zero]
         have hlast_eq : p.1.2 (Fin.last n) = Fin.last n := hπ0 ▸ htop.2.1
         have hval := congrArg Fin.val htop.2.2
         dsimp only at hval
         have hval' : (Function.update p.1.1 (p.1.2 (Fin.last n))
             ⟨(p.1.1 (p.1.2 (Fin.last n))).val - 1, by omega⟩ (p.1.2 (Fin.last n))).val = m := by
-          simpa [hlast_eq] using hval
+          simpa only [hlast_eq, update_self, Fin.val_last] using hval
         rw [Function.update_self] at hval'
-        dsimp at hval'
+        dsimp only at hval'
         have := (p.1.1 (p.1.2 (Fin.last n))).isLt
         omega
   · intro p hp
@@ -628,10 +634,10 @@ private lemma even_card_interior_doors {n m : ℕ}
     · have hpair : doorPair p =
           ((Function.update p.1.1 (p.1.2 0) ⟨(p.1.1 (p.1.2 0)).val + 1, by omega⟩,
             p.1.2 * cyclePerm n), Fin.last (n + 1)) := by
-        simp [doorPair, hj0, hbm]
+        simp only [doorPair, hj0, ↓reduceDIte, hbm]
       rw [hpair]
       have hπlast : (p.1.2 * cyclePerm n) (Fin.last n) = p.1.2 0 := by
-        simp [cyclePerm_last]
+        simp only [Equiv.Perm.coe_mul, comp_apply, cyclePerm_last]
       have hb0' : 0 < (Function.update p.1.1 (p.1.2 0) ⟨(p.1.1 (p.1.2 0)).val + 1, by omega⟩
           ((p.1.2 * cyclePerm n) (Fin.last n))).val := by
         rw [hπlast, Function.update_self]; dsimp; omega
@@ -640,37 +646,38 @@ private lemma even_card_interior_doors {n m : ℕ}
       refine Prod.ext (Prod.ext ?_ ?_) (Fin.ext hj0.symm)
       · exact update_update_cancel p.1.1 _ _ hπlast.symm _ _ (by
           apply Fin.ext; dsimp; rw [cyclePerm_last, Function.update_self]; dsimp)
-      · ext x; simp
+      · ext x; simp only [Equiv.Perm.coe_mul, comp_apply, Equiv.apply_symm_apply]
     · have hj0' : p.2.val ≠ 0 := Nat.ne_of_gt hj0
       simp only [doorPair, hj0', ↓reduceDIte, hjn]
       refine Prod.ext (Prod.ext rfl ?_) rfl
-      ext x; simp
+      ext x; simp only [Equiv.mul_swap_mul_self]
     · have hj0' : p.2.val ≠ 0 := by omega
       have hjn' : ¬(p.2.val < n + 1) := by omega
       have hpair : doorPair p =
           ((Function.update p.1.1 (p.1.2 (Fin.last n))
               ⟨(p.1.1 (p.1.2 (Fin.last n))).val - 1, by omega⟩,
             p.1.2 * (cyclePerm n).symm), 0) := by
-        simp [doorPair, hj0', hjn', hb0]
+        simp only [doorPair, hj0', ↓reduceDIte, hjn', hb0]
       rw [hpair]
       have hπ0 : (p.1.2 * (cyclePerm n).symm) 0 = p.1.2 (Fin.last n) := by
-        simp [cyclePerm_symm_zero]
+        simp only [Equiv.Perm.coe_mul, comp_apply, cyclePerm_symm_zero]
       have hbm' : (Function.update p.1.1 (p.1.2 (Fin.last n))
           ⟨(p.1.1 (p.1.2 (Fin.last n))).val - 1, by omega⟩
           ((p.1.2 * (cyclePerm n).symm) 0)).val < m := by
-        rw [hπ0, Function.update_self]; dsimp
+        rw [hπ0, Function.update_self]; dsimp only
         have := (p.1.1 (p.1.2 (Fin.last n))).isLt
         omega
       simp only [doorPair, Fin.val_zero, ↓reduceDIte, hbm']
       refine Prod.ext (Prod.ext ?_ ?_) (Fin.ext hjlast.symm)
       · exact update_update_cancel p.1.1 _ _ hπ0.symm _ _ (by
           apply Fin.ext; dsimp; rw [cyclePerm_symm_zero, Function.update_self]; dsimp; omega)
-      · ext x; simp
+      · ext x; simp only [Equiv.Perm.coe_mul, comp_apply, Equiv.symm_apply_apply]
   · intro p hp
     rcases hcases p hp with ⟨hj0, hbm⟩ | ⟨hj0, hjn⟩ | ⟨hjlast, hb0⟩
     · intro h
       have hval := congrArg (fun q ↦ q.2.val) h
-      simp [doorPair, hj0, hbm] at hval
+      simp only [doorPair, hj0, ↓reduceDIte, hbm, Fin.val_last, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hval
     · intro h
       have hj0' : p.2.val ≠ 0 := Nat.ne_of_gt hj0
       have hperm := congrArg (fun q ↦ q.1.2) h
@@ -678,13 +685,13 @@ private lemma even_card_interior_doors {n m : ℕ}
       have hswap : Equiv.swap (⟨p.2.val - 1, by omega⟩ : Fin (n + 1)) ⟨p.2.val, hjn⟩ = 1 :=
         mul_left_cancel (a := p.1.2) (by simpa using hperm)
       have hfix := congrArg (fun e : Equiv.Perm (Fin (n + 1)) ↦ (e ⟨p.2.val, hjn⟩).val) hswap
-      simp at hfix
+      simp only [Equiv.swap_apply_right, Equiv.Perm.coe_one, id_eq] at hfix
       omega
     · intro h
       have hj0' : p.2.val ≠ 0 := by omega
       have hjn' : ¬(p.2.val < n + 1) := by omega
       have hval := congrArg (fun q ↦ q.2.val) h
-      simp [doorPair, hj0', hjn', hb0] at hval
+      simp only [doorPair, hj0', ↓reduceDIte, hjn', hb0, Fin.coe_ofNat_eq_mod, Nat.zero_mod] at hval
       omega
 
 /-- Lift a permutation `π'` of `Fin n` to a permutation of `Fin (n + 1)` sending `0 ↦ Fin.last n`
@@ -733,13 +740,13 @@ private lemma isCubicalSperner_restrictTopColor {n m : ℕ}
     IsCubicalSperner (restrictTopColor hc) := by
   refine ⟨fun y i hy0 heq ↦ ?_, fun y i hym ↦ ?_⟩
   · have hsnoc : Fin.snoc (α := fun _ ↦ Fin (m + 2)) y (Fin.last (m + 1)) i.castSucc = 0 := by
-      simpa using hy0
+      simpa only [Fin.snoc_castSucc] using hy0
     have hne := hc.1 _ i.castSucc hsnoc
     rw [← restrictTopColor_castSucc hc y, heq] at hne
     exact hne rfl
   · have hsnoc :
         Fin.snoc (α := fun _ ↦ Fin (m + 2)) y (Fin.last (m + 1)) i.castSucc = Fin.last (m + 1) := by
-      simpa using hym
+      simpa only [Fin.snoc_castSucc] using hym
     have hle := hc.2 _ i.castSucc hsnoc
     rw [← restrictTopColor_castSucc hc y] at hle
     exact hle
@@ -770,7 +777,7 @@ private lemma card_topBoundary_doors_eq {n m : ℕ}
     have hπ : liftTopPerm σ₁.2 = liftTopPerm σ₂.2 := congrArg (fun p ↦ p.1.2) h
     refine Prod.ext (funext fun i ↦ ?_) (Equiv.ext fun r ↦ ?_)
     · have := congrFun hb i.castSucc
-      simpa using this
+      simpa only [Fin.snoc_castSucc] using this
     · have := congrArg (fun e : Equiv.Perm (Fin (n + 1)) ↦ e r.succ) hπ
       exact Fin.castSucc_injective _ (by simpa [liftTopPerm] using this)
   · intro p hp
@@ -797,7 +804,7 @@ private lemma card_topBoundary_doors_eq {n m : ℕ}
           have hcast : (⟨(p.1.2 r.succ).val, hlt_fwd r⟩ : Fin n).castSucc = p.1.2 r.succ :=
             Fin.ext rfl
           rw [hcast, Equiv.symm_apply_apply]
-          simp
+          simp only [Fin.val_succ, add_tsub_cancel_right]
         right_inv := fun r ↦ by
           apply Fin.ext
           dsimp only
@@ -812,13 +819,14 @@ private lemma card_topBoundary_doors_eq {n m : ℕ}
     have hb_eq : Fin.snoc (α := fun _ ↦ Fin (m + 1)) b' (Fin.last m) = p.1.1 := by
       funext i
       refine Fin.lastCases ?_ (fun j ↦ ?_) i
-      · simp [hbm]
-      · simp [b']
+      · simp only [Fin.snoc_last, hbm]
+      · simp only [Fin.snoc_castSucc, b']
     have hπ_eq : liftTopPerm π' = p.1.2 := by
       ext k
       refine Fin.cases ?_ (fun r ↦ ?_) k
-      · simp [liftTopPerm, hπ0]
-      · simp [liftTopPerm, π']
+      · simp only [liftTopPerm, Equiv.coe_fn_mk, Fin.cases_zero, Fin.val_last, hπ0]
+      · simp only [liftTopPerm, Equiv.coe_fn_mk, Fin.castSucc_mk, Fin.eta, Equiv.symm_mk,
+          Fin.succ_mk, Fin.cases_succ, π']
     refine ⟨(b', π'), ?_, Prod.ext (Prod.ext hb_eq hπ_eq) hj0.symm⟩
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     intro col
@@ -868,7 +876,7 @@ private theorem odd_card_panchromatic_kuhnSimplex :
           Finset.mem_filter.2 ⟨Finset.mem_univ p.2, (Finset.mem_filter.1 hp).2⟩⟩
       · intro p₁ _ p₂ _ h
         cases p₁; cases p₂
-        simpa using h
+        simpa only [Prod.mk.injEq, Sigma.mk.injEq, heq_eq_eq] using h
       · intro q hq
         exact ⟨(q.1, q.2), Finset.mem_filter.2 ⟨Finset.mem_univ _,
           (Finset.mem_filter.1 (Finset.mem_sigma.1 hq).2).2⟩, rfl⟩
@@ -959,14 +967,16 @@ private lemma brouwerColor_isCubicalSperner {n : ℕ}
   classical
   constructor
   · intro v i hvi heq
-    have hzero : (gridPt m v i : ℝ) = 0 := by simp [gridPt, hvi]
+    have hzero : (gridPt m v i : ℝ) = 0 := by simp only [gridPt, hvi, Fin.coe_ofNat_eq_mod,
+        Nat.zero_mod, CharP.cast_eq_zero, zero_div, Icc.mk_zero, Icc.coe_zero]
     simp only [brouwerColor] at heq
     split_ifs at heq with hne
     · have hji : (brouwerSet f (gridPt m v)).min' hne = i := Fin.castSucc_injective _ heq
       have hmem : i ∈ brouwerSet f (gridPt m v) := hji ▸ Finset.min'_mem _ hne
       have hspec : (0 : ℝ) < (gridPt m v i : ℝ) ∧
           (f (gridPt m v) i : ℝ) ≤ (gridPt m v i : ℝ) := by
-        simpa [brouwerSet] using hmem
+        simpa only [unitInterval.coe_pos, Subtype.coe_le_coe, brouwerSet, Finset.mem_filter,
+            Finset.mem_univ, true_and] using hmem
       linarith [hspec.1]
     · exact Fin.castSucc_ne_last i heq.symm
   · intro v i hvi
@@ -1072,7 +1082,7 @@ private lemma continuous_padCube (n : ℕ) : Continuous (padCube n) := by
 private lemma isClosedEmbedding_padCube (n : ℕ) : Topology.IsClosedEmbedding (padCube n) := by
   refine (continuous_padCube n).isClosedEmbedding fun y₁ y₂ h ↦ funext fun i ↦ ?_
   have := congrFun h i.val
-  simpa [padCube, i.isLt] using this
+  simpa only [padCube, i.isLt, ↓reduceDIte, Fin.eta] using this
 
 /-- **Schauder–Tychonoff / Brouwer Fixed-Point Theorem** for the Hilbert cube `ℕ → unitInterval`. -/
 theorem fixedPointProperty_hilbertCube : FixedPointProperty (ℕ → unitInterval) := by
@@ -1122,7 +1132,7 @@ theorem not_coveringDimLe_fin_unitInterval (n : ℕ) :
     · simp only [U, Fin.lastCases_last]
       have heq : {x : Fin d → unitInterval | ∀ j : Fin d, (x j : ℝ) < 1} =
           ⋂ j : Fin d, {x : Fin d → unitInterval | (x j : ℝ) < 1} := by
-        ext x; simp
+        ext x; simp only [unitInterval.coe_lt_one, mem_ofPred_eq, mem_iInter]
       rw [heq]
       exact isOpen_iInter_of_finite fun j ↦
         isOpen_lt (continuous_subtypeVal.comp (continuous_apply j)) continuous_const
@@ -1132,7 +1142,7 @@ theorem not_coveringDimLe_fin_unitInterval (n : ℕ) :
       have h2 : IsOpen {x : Fin d → unitInterval | ∀ j : Fin d, j < i → (x j : ℝ) < 1} := by
         have heq : {x : Fin d → unitInterval | ∀ j : Fin d, j < i → (x j : ℝ) < 1} =
             ⋂ j : {j : Fin d // j < i}, {x : Fin d → unitInterval | (x j.val : ℝ) < 1} := by
-          ext x; simp
+          ext x; simp only [unitInterval.coe_lt_one, mem_ofPred_eq, mem_iInter, Subtype.forall]
         rw [heq]
         exact isOpen_iInter_of_finite fun j ↦
           isOpen_lt (continuous_subtypeVal.comp (continuous_apply j.val)) continuous_const
@@ -1177,7 +1187,8 @@ theorem not_coveringDimLe_fin_unitInterval (n : ℕ) :
       have hmem : gridPt m v ∈ U (c v) := hVU (c v) (hc v (Metric.mem_ball_self hδpos))
       have hone : (gridPt m v i : ℝ) = 1 := by
         have hpos : (m + 1 : ℝ) ≠ 0 := by positivity
-        simp [gridPt, hvi, hpos]
+        simp only [gridPt, hvi, Fin.val_last, Nat.cast_add, Nat.cast_one, ne_eq, hpos,
+            not_false_eq_true, div_self, Icc.mk_one, Icc.coe_one]
       by_contra hgt
       have hlt : i.castSucc < c v := not_le.1 hgt
       refine Fin.lastCases ?_ (fun j ↦ ?_) (c v) hmem hlt

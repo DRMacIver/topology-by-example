@@ -382,7 +382,8 @@ theorem not_functionallyHausdorffSpace_golomb : ¬ FunctionallyHausdorffSpace Go
   have : ArithProgSpace.mk 1 one_pos = (ArithProgSpace.mk 2 two_pos : GolombSpace) :=
     hs (mem_univ _) (mem_univ _)
   have := congrArg ArithProgSpace.val this
-  simp [ArithProgSpace.val, ArithProgSpace.mk] at this
+  simp only [ArithProgSpace.val, ArithProgSpace.mk, PNat.mk_ofNat, PNat.val_ofNat,
+      OfNat.one_ne_ofNat] at this
 
 /-- The Golomb space has no nonconstant paths. -/
 theorem totallyPathDisconnectedSpace_golomb : TotallyPathDisconnectedSpace GolombSpace :=
@@ -721,7 +722,7 @@ theorem metacompactSpace [CountablyParacompactSpace X] [SigmaLocallyFiniteBase X
   · refine eq_univ_of_forall fun x ↦ ?_
     obtain ⟨v, hv, hxv⟩ := mem_sUnion.1 (hVcov.symm ▸ mem_univ x : x ∈ ⋃₀ V)
     obtain ⟨k, hk, b, hb, hxb⟩ : ∃ k ∈ Iic (N v), ∃ b ∈ R k, x ∈ b := by
-      simpa [G] using hN v hv hxv
+      simpa only [mem_Iic, mem_iUnion, mem_sUnion, exists_prop, G] using hN v hv hxv
     exact mem_sUnion.2 ⟨v ∩ b, ⟨v, hv, k, hk, b, hb, rfl⟩, hxv, hxb⟩
   · intro x
     have hVx := finite_mem_of_locallyFinite hVlf x
@@ -1454,9 +1455,9 @@ theorem chi_union {A B : Set ℕ} (hAB : Disjoint A B) (f : Ultrafilter ℕ →�
   refine Finset.sum_congr rfl fun u _ ↦ ?_
   by_cases hA : A ∈ u <;> by_cases hB : B ∈ u
   · exact absurd (mem_of_superset (inter_mem hA hB) hAB.inter_eq.subset) Ultrafilter.empty_notMem
-  · simp [hA, hB]
-  · simp [hA, hB]
-  · simp [hA, hB, Ultrafilter.union_mem_iff]
+  · simp only [Ultrafilter.union_mem_iff, hA, hB, or_false, ↓reduceIte, add_zero]
+  · simp only [Ultrafilter.union_mem_iff, hA, hB, or_true, ↓reduceIte, zero_add]
+  · simp only [Ultrafilter.union_mem_iff, hA, hB, or_self, ↓reduceIte, add_zero]
 
 theorem chi_eq_zero {A : Set ℕ} {f : Ultrafilter ℕ →₀ ZMod 2} (h : ∀ u ∈ f.support, A ∉ u) :
     chi A f = 0 := by
@@ -1523,7 +1524,7 @@ theorem Good.split (hy : Tendsto y atTop (𝓝 0)) {R : Set ℕ} (hR : Good y R)
   push Not at hno
   let F : Filter ℕ :=
     { sets := {D | Good y (R ∩ D)}
-      univ_sets := by simpa using hR
+      univ_sets := by simpa only [mem_ofPred_eq, subset_univ, inf_of_le_left] using hR
       sets_of_superset := fun hD hDE ↦ Good.mono (inter_subset_inter_right _ hDE) hD
       inter_sets := fun {D E} hD hE ↦ by
         rcases Good.inter_or_diff hE D with h | h
@@ -1646,7 +1647,8 @@ theorem eventually_eq_zero (hy : Tendsto y atTop (𝓝 0)) : ∀ᶠ n in atTop, 
   have hA : ∀ k a, a ∈ (seq k).A ↔ ∃ j < k, a ∈ B j := by
     intro k
     induction k with
-    | zero => intro a; simp [seq]
+    | zero => intro a; simp only [Nat.rec_zero, mem_empty_iff_false, not_lt_zero, false_and,
+        exists_const, seq]
     | succ k ih =>
       intro a
       rw [hseq, (hF (seq k)).2.2.2.2.2.2.2.1, mem_union, ih]
@@ -1698,7 +1700,7 @@ end Diagonal
 theorem sequentiallyDiscreteSpace : SequentiallyDiscreteSpace (Ultrafilter ℕ →₀ ZMod 2) := by
   refine ⟨fun u x hux ↦ ?_⟩
   have h : Tendsto (fun n ↦ u n - x) atTop (𝓝 0) := by
-    simpa using hux.sub_const x
+    simpa only [sub_self] using hux.sub_const x
   exact (eventually_eq_zero h).mono fun n hn ↦ sub_eq_zero.1 hn
 
 theorem not_anticompactSpace : ¬AnticompactSpace (Ultrafilter ℕ →₀ ZMod 2) := by
@@ -2119,7 +2121,7 @@ theorem not_radialSpace_prod : ¬ RadialSpace (CofiniteTopology ℕ × CS) := by
     intro n hn
     have hopen : IsOpen {x : CofiniteTopology ℕ | x ≠ n} :=
       CofiniteTopology.isOpen_iff.2 fun _ ↦ by
-        simp [compl_ofPred]
+        simp only [ne_eq, compl_ofPred, Decidable.not_not, ofPred_eq_eq_singleton, finite_singleton]
     exact (continuous_fst.tendsto _).comp hS (hopen.mem_nhds (show o ≠ n from Ne.symm hn))
   have hex : ∀ n : CofiniteTopology ℕ, ∃ s : S, n ≠ o →
       ∀ t, s ≤ t → ((t : CofiniteTopology ℕ × CS).fst) ≠ n := by
@@ -3494,7 +3496,7 @@ theorem card_le_of_isTopologicalBasis {X : Type} [Nontrivial X]
     · simp only [f, hb, ↓reduceIte]
       exact mk_le_aleph0_iff.2
         ((CocountableTopology.isOpen_iff.1 (hB.isOpen b.property)) hb).to_subtype
-    · simp [f, hb]
+    · simp only [hb, ↓reduceIte, mk_eq_zero, zero_le, f]
   calc #(CocountableTopology X) = #(univ : Set (CocountableTopology X)) := mk_univ.symm
     _ ≤ #(⋃ b, f b) := mk_le_mk_of_subset hcover
     _ ≤ #B * ⨆ b, #(f b) := mk_iUnion_le f
@@ -3765,7 +3767,7 @@ theorem not_isOpen_singleton_ultrafilter_prod_cantor (p : Ultrafilter ℕ × (�
     exact (Function.update_of_ne hn.ne _ _).symm
   obtain ⟨n, hn⟩ := (hs.eventually (h.mem_nhds rfl)).exists
   have := congrArg (fun q : Ultrafilter ℕ × (ℕ → Bool) ↦ q.2 n) hn
-  simp at this
+  simp only [Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self] at this
 
 /-- TBE-OP-10557: some biconnected space contains a copy of `βℕ` and is not sober. -/
 theorem curated100Frontier10557 : Curated100Frontier10557 := by

@@ -102,7 +102,8 @@ theorem misses_of_local {I : Type} (hI : #I = ℵ₁) (X : ℕ → Type)
       #R = Cardinal.sum _ := mk_sigma _
       _ ≤ Cardinal.sum (fun _ : ℕ ↦ (ℵ₁ : Cardinal.{0})) :=
         sum_le_sum _ _ fun n ↦ (mk_le_of_injective Subtype.val_injective).trans (hcard n)
-      _ = ℵ₁ := by simp [sum_const]
+      _ = ℵ₁ := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq, aleph0_le_aleph,
+          aleph0_mul_eq]
   let opts (r : R) := boundedCoords (f r.1) r.2.val.val
   obtain ⟨e⟩ : Nonempty (R ↪ NovakRecursion.Index ℵ₁) := by
     rw [← Cardinal.le_def, mk_ord_toType]
@@ -116,7 +117,7 @@ theorem misses_of_local {I : Type} (hI : #I = ℵ₁) (X : ℕ → Type)
     by_cases h : ∃ r, e r = a
     · rw [← h.choose_spec, he]
       exact h.choose.2.property
-    · simp [C, h, hI]
+    · simp only [h, ↓reduceDIte, mk_univ, hI, Std.le_refl, C]
   let j := NovakRecursion.points ℵ₁ aleph0_lt_aleph_one.le id C hc ∘ e
   have hj : Injective j := (NovakRecursion.points_injective _ _ _ _ _).comp e.injective
   have hbound (r : R) : j r ∈ opts r := he r ▸
@@ -291,7 +292,7 @@ theorem schedule_cofinal (d : Data B) (a : Stage B) : ∃ b, a < b ∧ schedule 
     exact hc _ (lt_of_not_ge hlt) (by simp [schedule, e])
   have hinj : Function.Injective fun c : Stage B ↦ e.symm (c, d) := by
     intro c c' h
-    simpa using e.symm.injective h
+    simpa only [Prod.mk.injEq, and_true] using e.symm.injective h
   have h1 := mk_le_mk_of_subset hsub
   rw [mk_range_eq _ hinj, card_stage, ← insert_Iio] at h1
   have h2 : #(insert a (Iio a) : Set (Stage B)) < #(Idx B) := by
@@ -395,7 +396,7 @@ theorem exists_step (a : Stage B) (old : Iio a → StageData B) (h : GoodHistory
       rw [hn, mk_univ] at hsmall
       exact hsmall.false
     have hφ₀' : φ₀ ∈ (usedBefore old)ᶜ \ (E : Set (Idx B)) := by
-      simpa [not_or] using hφ₀
+      simpa only [Set.mem_sdiff, mem_compl_iff, SetLike.mem_coe, compl_sup, mem_inter_iff] using hφ₀
     obtain ⟨F₂, hF₂, W, hW, hWG, hI₂⟩ := hI₁.refine hφ₀' _ hG
     refine ⟨⟨F₂, insert φ₀ E⟩, hF₂.trans hF₁, hI₂.mono ?_, ?_, fun _ ↦ ⟨W, hW, hWG⟩⟩
     · intro φ hφ
@@ -487,7 +488,7 @@ theorem result_le_initial : result r ≤ initial r :=
 theorem result_decides (A : Set (Pt B)) : A ∈ result r ∨ Aᶜ ∈ result r := by
   obtain ⟨a, -, ha⟩ := schedule_cofinal B (Sum.inl '' A) (Classical.arbitrary _)
   have hA : decodeA B (schedule B a) = A := by
-    ext x; simp [decodeA, ha]
+    ext x; simp only [decodeA, ha, mem_image, Sum.inl.injEq, exists_eq_right, ofPred_mem_eq]
   have hle : result r ≤ (stages r a).filter := iInf_le _ a
   rcases (stages_spec r a).decided with h | h <;> rw [hA] at h
   · exact Or.inl (hle h)
@@ -530,7 +531,8 @@ theorem goodExt_pairGood : PairGood (goodExt r) (Pt B) := by
   let d : Data B := Sum.inr '' {t : Pt B × Pt B × Pt B | t.2.2 ∈ G t.1 t.2.1}
   obtain ⟨b, hab, hb⟩ := schedule_cofinal B d a₀
   have hG' : decodeG B (schedule B b) = G := by
-    ext x y z; simp [decodeG, hb, d]
+    ext x y z; simp only [decodeG, hb, mem_image, mem_ofPred_eq, Sum.inr.injEq, exists_eq_right,
+        ofPred_mem_eq, d]
   have hpast : ∀ x y, decodeG B (schedule B b) x y ∈
       pastFilter r (fun c : Iio b ↦ stages r c) := by
     intro x y
@@ -878,7 +880,7 @@ theorem not_continuousAt_evalFun [ZeroDimensionalSpace K] (p : EvalSpace K × K)
   have hgN : ofMap g ∈ agreeSet g₀ L := fun x hx => by
     change (if x ∈ W then !toMap g₀ x₀ else toMap g₀ x) = toMap g₀ x
     have hxW : x ∉ W := fun hxW => hWL hxW hx
-    simp [hxW]
+    simp only [hxW, ↓reduceIte]
   have hball := huv (show (ofMap g, y) ∈ u ×ˢ v from ⟨hLu hgN, interior_subset hyV⟩)
   change dist (boolToReal (if y ∈ W then !toMap g₀ x₀ else toMap g₀ y))
     (boolToReal (toMap g₀ x₀)) < 1 / 2 at hball
@@ -1137,7 +1139,7 @@ private theorem conjugate_exists {r : ℝ} (hr : 0 < r) (hr' : r < 1)
       mul_nonneg hr.le (sub_nonneg.mpr hr'.le)]
   let v := (-1 - r) / 2
   have hv : 0 ≤ r + r ^ 2 - v ^ 2 := by
-    dsimp [v]
+    dsimp only [v]
     nlinarith [mul_nonneg (by linarith : 0 ≤ 3 * r - 1) (by linarith : 0 ≤ r + 1)]
   let z : ℂ := ⟨v, Real.sqrt (r + r ^ 2 - v ^ 2)⟩
   have hsum : z + conj z = ((-1 - r : ℝ) : ℂ) := by
@@ -1182,12 +1184,18 @@ theorem cubic_conjugate {r : ℝ} (hr : 0 < r) (hr' : r < 1)
     calc
       _ = X ^ 3 - C ((r : ℂ) + z + conj z) * X ^ 2 +
           C ((r : ℂ) * z + r * conj z + z * conj z) * X - C ((r : ℂ) * z * conj z) := by
-        simp [cubic, hs, hpair, hp]
+        simp only [algebraMap_int_eq, cubic, Polynomial.map_sub, Polynomial.map_add,
+            Polynomial.map_pow, map_X, Polynomial.map_one, hs, map_neg, map_one, neg_mul, one_mul,
+            sub_neg_eq_add, hpair, map_zero, zero_mul, add_zero, hp]
       _ = _ := by simp only [map_add, map_mul]; ring
   have hz : z ^ 3 + z ^ 2 - 1 = 0 := by
-    simpa [cubic] using congrArg (eval z) split
+    simpa only [algebraMap_int_eq, cubic, Polynomial.map_sub, Polynomial.map_add,
+        Polynomial.map_pow, map_X, Polynomial.map_one, eval_sub, eval_add, eval_pow, eval_X,
+        eval_one, eval_mul, eval_C, sub_self, mul_zero, zero_mul] using congrArg (eval z) split
   have hz' : (conj z) ^ 3 + (conj z) ^ 2 - 1 = 0 := by
-    simpa [cubic] using congrArg (eval (conj z)) split
+    simpa only [algebraMap_int_eq, cubic, Polynomial.map_sub, Polynomial.map_add,
+        Polynomial.map_pow, map_X, Polynomial.map_one, eval_sub, eval_add, eval_pow, eval_X,
+        eval_one, eval_mul, eval_C, sub_self, mul_zero] using congrArg (eval (conj z)) split
   refine ⟨z, hz, fun p => ⟨?_, ?_⟩⟩
   · let N := cubic.resultant p 3 p.natDegree
     refine ⟨N, Complex.ofReal_injective ?_⟩
@@ -1276,7 +1284,7 @@ theorem isOpen_agreeSet (g : Perm X) (F : Finset X) :
   let := pointwiseTopology X
   have : agreeSet g F = ⋂ x ∈ F, {q : Perm X | q x = g x} := by
     ext q
-    simp [mem_agreeSet]
+    simp only [mem_agreeSet, mem_iInter, mem_ofPred_eq]
   rw [this]
   exact F.finite_toSet.isOpen_biInter fun x _ => isOpen_pointwiseTopology_setOf_apply_eq x (g x)
 
@@ -1376,7 +1384,7 @@ theorem exists_swap_mul_swap_mem {N : Subgroup (Perm X)} [hN : N.Normal] (hne : 
     have := hN.conj_mem _ (N.inv_mem hhN) (swap a c)
     rw [swap_inv] at this
     have := N.mul_mem hhN this
-    simpa [mul_assoc] using this
+    simpa only [mul_assoc] using this
   have hca' : h c ≠ a := fun e => hcb' (by rw [← e]; simp)
   have hcb'' : h c ≠ h a := fun e => hca (h.injective e)
   by_cases hfix : h c = c
@@ -1579,15 +1587,15 @@ theorem good_forth {μ ν : Finset ℕ → ℕ} (hμ : IsSubmeasure μ) (hν : H
     simp only [extendBy]
     split_ifs with hzC
     · have h1 : pull (insert (x, z) P) C = insert x (pull P C) := by
-        simp [pull, filter_insert, hzC, image_insert]
+        simp only [pull, filter_insert, hzC, ↓reduceIte, image_insert]
       have h2 : pull P C = pull P (C.erase z) := by
         simp only [pull]
         congr 1
         refine filter_congr fun q hq => ?_
-        simp [hfree q hq]
+        simp only [mem_erase, ne_eq, hfree q hq, not_false_eq_true, true_and]
       rw [h1, h2]
     · have h1 : pull (insert (x, z) P) C = pull P C := by
-        simp [pull, filter_insert, hzC]
+        simp only [pull, filter_insert, hzC, ↓reduceIte]
       rw [h1]
       refine (good_value h fun c hc => ?_).symm
       rcases mem_insert.1 (hC hc) with h' | h'
@@ -1633,7 +1641,7 @@ lemma good_swap {μ ν : Finset ℕ → ℕ} {P : Finset (ℕ × ℕ)} (h : Good
       intro q hq
       obtain ⟨r, hr, rfl⟩ := mem_image.1 hq
       obtain ⟨p, hp, rfl⟩ := mem_image.1 (hs hr)
-      simpa using hp
+      simpa only [Prod.swap_swap] using hp
     have := h.2.2 _ hs'
     simp only [image_image] at this
     exact this.symm
@@ -2016,10 +2024,10 @@ private def value (x : VaughanSpace) (A : Clopens VaughanSpace) : ℝ := by
   exact if x ∈ A then 1 else 0
 
 private theorem value_mem (x : VaughanSpace) (A : Clopens VaughanSpace) (h : x ∈ A) :
-    value x A = 1 := by classical simp [value, h]
+    value x A = 1 := by classical simp only [value, h, ↓reduceIte]
 
 private theorem value_notMem (x : VaughanSpace) (A : Clopens VaughanSpace) (h : x ∉ A) :
-    value x A = 0 := by classical simp [value, h]
+    value x A = 0 := by classical simp only [value, h, ↓reduceIte]
 
 private theorem isProbability_value (x : VaughanSpace) : IsProbability (value x) := by
   classical

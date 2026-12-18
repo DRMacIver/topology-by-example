@@ -539,7 +539,7 @@ theorem not_countableDenseHomogeneousSpace : ¬ CountableDenseHomogeneousSpace B
   rw [rigidSpace.out h] at hh
   have hp : p ∈ range rat := by
     have : p ∈ (Homeomorph.refl B) '' range rat := hh ▸ mem_insert p _
-    simpa using this
+    simpa only [mem_range, Homeomorph.refl_apply, id_eq, image_id'] using this
   obtain ⟨r, hr⟩ := hp
   have hr' : (r : ℝ) = (triples a).1 := congrArg Subtype.val hr
   exact (triples_spec a).1 (hr' ▸ rat_mem_used a r)
@@ -803,13 +803,13 @@ theorem isClosed_range_pt {κ : Type*} {φ : κ → S} (hφ : ∀ k, φ k ≠ no
   have h1 : x.val none = g := by
     obtain ⟨_, ⟨_, ⟨k, rfl⟩, rfl⟩, ht⟩ := hx {none}
     rw [← ht none (Finset.mem_singleton_self _)]
-    simp [pt, ind]
+    simp only [pt, ind, Finset.mem_insert, Finset.mem_singleton, true_or, ↓reduceIte]
   have h2 : ∀ s, s ≠ none → s ∉ range φ → x.val s = 1 := by
     intro s hs hsr
     obtain ⟨_, ⟨_, ⟨k, rfl⟩, rfl⟩, ht⟩ := hx {s}
     rw [← ht s (Finset.mem_singleton_self _)]
     have : s ≠ φ k := fun h => hsr ⟨k, h.symm⟩
-    simp [pt, ind, hs, this]
+    simp only [pt, ind, Finset.mem_insert, hs, Finset.mem_singleton, this, or_self, ↓reduceIte]
   have h3 : ∀ k k', k ≠ k' → x.val (φ k) = 1 ∨ x.val (φ k') = 1 := by
     intro k k' hkk
     obtain ⟨_, ⟨_, ⟨m, rfl⟩, rfl⟩, ht⟩ := hx {φ k, φ k'}
@@ -817,9 +817,11 @@ theorem isClosed_range_pt {κ : Type*} {φ : κ → S} (hφ : ∀ k, φ k ≠ no
     by_cases hm : k = m
     · subst hm
       right
-      simp [pt, ind, hφ k', hinj.ne hkk.symm]
+      simp only [pt, ind, Finset.mem_insert, hφ k', Finset.mem_singleton, hinj.ne hkk.symm,
+          or_self, ↓reduceIte]
     · left
-      simp [pt, ind, hφ k, hinj.ne hm]
+      simp only [pt, ind, Finset.mem_insert, hφ k, Finset.mem_singleton, hinj.ne hm, or_self,
+          ↓reduceIte]
   obtain ⟨k, hk⟩ : ∃ k, x.val (φ k) ≠ 1 := by
     by_contra! hall
     have hpar := x.property.2
@@ -832,15 +834,16 @@ theorem isClosed_range_pt {κ : Type*} {φ : κ → S} (hφ : ∀ k, φ k ≠ no
   refine ⟨k, Subtype.ext (funext fun s => ?_)⟩
   change ind {none, φ k} s = x.val s
   by_cases hs : s = none
-  · subst hs; simp [ind, h1]
+  · subst hs; simp only [ind, Finset.mem_insert, Finset.mem_singleton, true_or, ↓reduceIte, h1]
   by_cases hsk : s = φ k
-  · subst hsk; simp [ind, eq_g hk]
+  · subst hsk; simp only [ind, Finset.mem_insert, Finset.mem_singleton, or_true, ↓reduceIte,
+      eq_g hk]
   have : x.val s = 1 := by
     by_cases hsr : s ∈ range φ
     · obtain ⟨k', rfl⟩ := hsr
       exact (h3 k k' fun h => hsk (h ▸ rfl)).resolve_left hk
     · exact h2 s hs hsr
-  simp [ind, hs, hsk, this]
+  simp only [ind, Finset.mem_insert, hs, Finset.mem_singleton, hsk, or_self, ↓reduceIte, this]
 
 
 /-- A point of an open set of the witness has a cylinder neighbourhood inside it. -/
@@ -876,7 +879,7 @@ theorem not_normalSpace : ¬ NormalSpace Space := by
   have hJ : {j : ℝ | ∃ i, some (Sum.inr j) ∈ F i}.Countable := by
     have : {j : ℝ | ∃ i, some (Sum.inr j) ∈ F i} =
         (fun j : ℝ => (some (Sum.inr j) : S)) ⁻¹' ⋃ i, (F i : Set S) := by
-      ext j; simp
+      ext j; simp only [mem_ofPred_eq, preimage_iUnion, mem_iUnion, mem_preimage, SetLike.mem_coe]
     rw [this]
     exact (countable_iUnion fun i => (F i).countable_toSet).preimage
       fun _ _ h => Sum.inr_injective (Option.some_injective _ h)
@@ -893,17 +896,19 @@ theorem not_normalSpace : ¬ NormalSpace Space := by
   let T : Finset S := {none, some (Sum.inl i), some (Sum.inr j), some (Sum.inl i')}
   have hT : Even T.card := by
     have : T.card = 4 := by
-      simp [T, Finset.card_insert_of_notMem, Ne.symm hii']
+      simp only [Finset.mem_insert, reduceCtorEq, Finset.mem_singleton, or_self, not_false_eq_true,
+          Finset.card_insert_of_notMem, Option.some.injEq, Sum.inl.injEq, Ne.symm hii',
+          Finset.card_singleton, Nat.reduceAdd, T]
     rw [this]; exact ⟨2, rfl⟩
   let z : Space := ⟨ind T, ind_mem hT⟩
   have hzU : z ∈ U := hF i z fun s hs => by
     have h1 : s ≠ some (Sum.inr j) := fun h => hj i (h ▸ hs)
     have h2 : s ≠ some (Sum.inl i') := fun h => hi'F (h ▸ hs)
-    simp [z, T, pt, ind, h1, h2]
+    simp only [ind, Finset.mem_insert, h1, Finset.mem_singleton, h2, or_self, or_false, pt, T, z]
   have hzV : z ∈ V := hG j z fun s hs => by
     have h1 : s ≠ some (Sum.inl i) := fun h => hi (h ▸ hs)
     have h2 : s ≠ some (Sum.inl i') := fun h => hi'G (h ▸ hs)
-    simp [z, T, pt, ind, h1, h2]
+    simp only [ind, Finset.mem_insert, h1, Finset.mem_singleton, h2, or_false, false_or, pt, T, z]
   exact hUV.le_bot ⟨hzU, hzV⟩
 
 /-- The witness, seen inside the Σ-product. -/
@@ -1006,7 +1011,7 @@ noncomputable def tooth (n : ℕ) (t : I) : Comb :=
   ⟨(spoke n t, toothHeight n), by
     by_cases ht : t.val = 0
     · left
-      simp [spoke, ht]
+      simp only [spoke, ht, ↓reduceDIte]
     · right
       exact ⟨n, _, spoke_of_pos n (lt_of_le_of_ne t.property.left (Ne.symm ht)), rfl⟩⟩
 
@@ -1113,7 +1118,7 @@ theorem spoke_mem_starNbhd {δ : ℕ → ℝ} (n : ℕ) {t : I}
     (ht : (t : ℝ) < δ n) : spoke n t ∈ starNbhd δ := by
   by_cases h0 : t.val = 0
   · simp only [spoke, h0, ↓reduceDIte, starNbhd, mem_ofPred_eq]
-  · simpa [spoke, h0, starNbhd] using ht
+  · simpa only [starNbhd, spoke, h0, ↓reduceDIte, mem_ofPred_eq] using ht
 
 /-- Every point has arbitrarily small open neighbourhoods in which it is joined to every
 point. -/
@@ -1169,7 +1174,7 @@ theorem exists_open_joined (z : Comb) (U : Set Comb) (hU : IsOpen U) (hzU : z �
       exact hzu)
     have hret : ∀ s : Ioc (0 : ℝ) 1, retract n (pt n s) = ofIoc s := by
       intro s
-      simp [retract, ofIoc]
+      simp only [retract, ↓reduceIte, ofIoc]
     refine ⟨{y | y.val.1 ∈ {x : CountableStar | ∃ s, x = pt n s} ∧
       dist (retract n y.val.1) r₀ < η}, ?_,
       ⟨⟨r, hc⟩, by rw [hc, hret]; exact lt_of_eq_of_lt (dist_self _) hη⟩, ?_, ?_⟩
@@ -1265,8 +1270,8 @@ def radius : CountableStar → ℝ
 /-- The distance from the centre of a spoke point is its parameter. -/
 theorem radius_spoke (n : ℕ) (t : I) : radius (spoke n t) = t := by
   by_cases ht : t.val = 0
-  · simp [radius, spoke, ht]
-  · simp [radius, spoke, ht]
+  · simp only [radius, spoke, ht, ↓reduceDIte]
+  · simp only [radius, spoke, ht, ↓reduceDIte]
 
 /-- The distance from the centre is continuous. -/
 theorem continuous_radius : Continuous radius := by

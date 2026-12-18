@@ -96,7 +96,7 @@ theorem auxG_lip (p : Option (VietorisHyperspace X)) (x y : X) :
         le_min (infDist_nonneg (x := y) (s := F.val)) zero_le_one]
 
 theorem auxD_self (p : Option (VietorisHyperspace X)) : auxD p p = 0 := by
-  simp [auxD]
+  simp only [auxD, ↓reduceIte]
 
 theorem auxD_comm (p p' : Option (VietorisHyperspace X)) : auxD p p' = auxD p' p := by
   unfold auxD
@@ -118,9 +118,9 @@ theorem auxD_triangle (p p' p'' : Option (VietorisHyperspace X)) :
   by_cases h1 : p = p''
   · subst h1; rw [auxD_self]; linarith [auxD_nonneg p p', auxD_nonneg p' p]
   by_cases h2 : p = p'
-  · subst h2; rw [auxD_self]; simp
+  · subst h2; rw [auxD_self]; simp only [zero_add, Std.le_refl]
   by_cases h3 : p' = p''
-  · subst h3; rw [auxD_self]; simp
+  · subst h3; rw [auxD_self]; simp only [add_zero, Std.le_refl]
   linarith [one_le_auxD h2, one_le_auxD h3, auxD_le_two p p'']
 
 theorem min_dist_triangle (x y z : X) :
@@ -140,11 +140,11 @@ noncomputable instance : MetricSpace (AuxSpace X) where
   dist := auxDist
   dist_self := by
     rintro (x | p)
-    · simp [auxDist]
-    · simp [auxDist, auxD_self]
+    · simp only [auxDist, dist_self, zero_le_one, inf_of_le_left]
+    · simp only [auxDist, auxD_self]
   dist_comm := by
     rintro (x | p) (y | p')
-    · simp [auxDist, dist_comm]
+    · simp only [auxDist, dist_comm]
     · rfl
     · rfl
     · exact auxD_comm p p'
@@ -154,14 +154,14 @@ noncomputable instance : MetricSpace (AuxSpace X) where
     · linarith [auxG_lip p'' x y]
     · linarith [min_le_right (dist x z) 1, auxG_nonneg p' x, auxG_nonneg p' z]
     · by_cases h : p' = p''
-      · subst h; rw [auxD_self]; simp
+      · subst h; rw [auxD_self]; simp only [add_zero, Std.le_refl]
       · linarith [one_le_auxD h, auxG_le_one p'' x, auxG_nonneg p' x]
     · have := auxG_lip p z y
       rw [dist_comm] at this
       linarith
     · linarith [auxD_le_two p p'', auxG_nonneg p y, auxG_nonneg p'' y]
     · by_cases h : p = p'
-      · subst h; rw [auxD_self]; simp
+      · subst h; rw [auxD_self]; simp only [zero_add, Std.le_refl]
       · linarith [one_le_auxD h, auxG_le_one p z, auxG_nonneg p' z]
     · exact auxD_triangle p p' p''
   eq_of_dist_eq_zero := by
@@ -350,7 +350,7 @@ theorem exists_basic_nhd {U : Set (VietorisHyperspace X)} (hU : IsOpen U)
     · refine ⟨univ, {U'}, isOpen_univ, subset_univ _, finite_singleton _, ?_, ?_⟩
       · simpa using ⟨hU', hA⟩
       · intro B _ hB
-        simpa using hB U' rfl
+        simpa only [mem_ofPred_eq] using hB U' rfl
   | univ =>
     exact ⟨univ, ∅, isOpen_univ, subset_univ _, finite_empty, by simp, fun _ _ _ => trivial⟩
   | inter s t _ _ ihs iht =>
@@ -475,7 +475,7 @@ theorem isOpen_basicSet {S : Set (Amb K)} (hS : S.Finite) (ℓ : ℕ) :
   refine (isOpen_upper ?_).inter (hS.isOpen_biInter fun s _ => isOpen_lower ?_)
   · have : {x : ctSet A | ∃ s ∈ S, x.val ∈ cylinder s ℓ} =
         ⋃ s ∈ S, Subtype.val ⁻¹' cylinder s ℓ := by
-      ext; simp
+      ext; simp only [mem_cylinder_iff, mem_ofPred_eq, mem_iUnion, mem_preimage, exists_prop]
     rw [this]
     exact isOpen_biUnion fun s _ => (isOpen_cylinder _ s ℓ).preimage continuous_subtypeVal
   · exact (isOpen_cylinder _ s ℓ).preimage continuous_subtypeVal

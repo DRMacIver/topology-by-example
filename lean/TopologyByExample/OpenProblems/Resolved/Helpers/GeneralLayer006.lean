@@ -301,12 +301,12 @@ theorem hasImageProp_image2_update [∀ i, TopologicalSpace (X i)] [DecidableEq 
   have hgV : ∀ V : Set Y, IsOpen V → ∀ x, (g x ∈ V ↔ ∃ t ∈ A, f (update x j t) ∈ V) := by
     intro V hV x
     rw [hg x V hV]
-    simp [Set.Nonempty]
+    simp only [Set.Nonempty, mem_inter_iff, mem_image, exists_exists_and_eq_and]
   have hgc : Continuous g := by
     refine continuous_def.2 fun V hV => ?_
     have : g ⁻¹' V = ⋃ t ∈ A, (fun x => f (update x j t)) ⁻¹' V := by
       ext x
-      simp [hgV V hV x]
+      simp only [mem_preimage, hgV V hV x, mem_iUnion, exists_prop]
     rw [this]
     exact isOpen_biUnion fun t _ =>
       hV.preimage (hf.comp (continuous_id.update j continuous_const))
@@ -341,14 +341,15 @@ theorem boxSet_insert [DecidableEq ι] (A : ∀ i, Set (X i)) {a : ∀ i, X i}
   · intro hy
     refine ⟨update y j (a j), fun i => ?_, y j, (hy j).1 (Finset.mem_insert_self j J), ?_⟩
     · rcases eq_or_ne i j with rfl | hij
-      · simp [hj]
+      · simp only [hj, update_self, IsEmpty.forall_iff, not_false_eq_true, imp_self, and_self]
       · simp only [update_of_ne hij]
         exact ⟨fun hi => (hy i).1 (Finset.mem_insert_of_mem hi),
           fun hi => (hy i).2 (by simp [hij, hi])⟩
-    · simp
+    · simp only [update_idem, update_eq_self]
   · rintro ⟨x, hx, t, ht, rfl⟩ i
     rcases eq_or_ne i j with rfl | hij
-    · simp [ht]
+    · simp only [Finset.mem_insert, true_or, update_self, ht, imp_self, not_true_eq_false,
+        IsEmpty.forall_iff, and_self]
     · simp only [update_of_ne hij, Finset.mem_insert, hij, false_or]
       exact hx i
 
@@ -407,10 +408,11 @@ theorem hasImageProp_pi [∀ i, TopologicalSpace (X i)] {C : ∀ Y : Type, Topol
     let y : ∀ i, X i := fun i => if i ∈ I then x i else a i
     have hyE : y ∈ boxSet A a I := fun i => by
       by_cases hi : i ∈ I
-      · simpa [y, hi] using hx i (mem_univ i)
-      · simp [y, hi]
+      · simpa only [hi, ↓reduceIte, forall_const, not_true_eq_false, IsEmpty.forall_iff, and_true,
+          y] using hx i (mem_univ i)
+      · simp only [hi, ↓reduceIte, IsEmpty.forall_iff, not_false_eq_true, imp_self, and_self, y]
     have hyu : y ∈ (I : Set ι).pi u := fun i hi => by
-      simpa [y, Finset.mem_coe.1 hi] using (hu i hi).2
+      simpa only [Finset.mem_coe.1 hi, ↓reduceIte, y] using (hu i hi).2
     exact ⟨w I, mem_range_self I, (hw I V hV).2 ⟨f y, mem_image_of_mem f hyE, hIu hyu⟩⟩
 
 end Products
@@ -494,7 +496,7 @@ variable {G : Type*} [CommGroup G] (S : ShrinkingSeq G)
 
 /-- The sets of a shrinking sequence decrease. -/
 theorem succ_subset (k : ℕ) : S.U (k + 1) ⊆ S.U k := fun x hx => by
-  simpa using S.mul_mem k hx (S.one_mem (k + 1))
+  simpa only [mul_one] using S.mul_mem k hx (S.one_mem (k + 1))
 
 /-- The sets of a shrinking sequence form an antitone sequence. -/
 theorem antitone : Antitone S.U := antitone_nat_of_succ_le S.succ_subset
@@ -503,8 +505,8 @@ theorem antitone : Antitone S.U := antitone_nat_of_succ_le S.succ_subset
 theorem pow_mem : ∀ (c k : ℕ) {x : G}, x ∈ S.U (k + c) → ∀ j ≤ 2 ^ c, x ^ j ∈ S.U k
   | 0, k, x, hx, j, hj => by
     interval_cases j
-    · simpa using S.one_mem k
-    · simpa using hx
+    · simpa only [pow_zero] using S.one_mem k
+    · simpa only [pow_one, add_zero] using hx
   | c + 1, k, x, hx, j, hj => by
     have hx' : x ∈ S.U (k + 1 + c) := by rwa [show k + 1 + c = k + (c + 1) by omega]
     have h2c : 2 ^ (c + 1) = 2 * 2 ^ c := by rw [pow_succ, mul_comm]
@@ -518,7 +520,7 @@ least one at each step, then `s (n + len) * (s n)⁻¹ ∈ U (b n)`. -/
 theorem telescope (s : ℕ → G) (b : ℕ → ℕ) (hb : ∀ l, b l + 1 ≤ b (l + 1))
     (hs : ∀ l, s (l + 1) * (s l)⁻¹ ∈ S.U (b l + 1)) :
     ∀ len n, s (n + len) * (s n)⁻¹ ∈ S.U (b n)
-  | 0, n => by simpa using S.one_mem (b n)
+  | 0, n => by simpa only [add_zero, mul_inv_cancel] using S.one_mem (b n)
   | len + 1, n => by
     have h2 : s (n + 1 + len) * (s (n + 1))⁻¹ ∈ S.U (b n + 1) :=
       S.antitone (hb n) (telescope s b hb hs len (n + 1))
@@ -542,7 +544,7 @@ theorem exists_seq (c : ℕ) (hnd : ∀ k, ∃ y ∈ S.U k, y ≠ 1) (e : ℕ �
         subst h
         refine ⟨e i * y, by simpa using hy, ?_⟩
         rw [Ne, mul_inv_eq_one]
-        simpa using hy1
+        simpa only [left_eq_mul, ne_eq] using hy1
       · exact ⟨x, by simpa using S.one_mem _, h⟩
     obtain ⟨k, hk⟩ : ∃ k, e i * x'⁻¹ ∉ S.U k := by
       by_contra! h
@@ -633,7 +635,7 @@ theorem eq_one_of_forall {p : ℕ} (hp : p.Prime) (hexp : ∀ g : G, g ^ p = 1)
   · apply S.eq_one
     intro k
     obtain ⟨m, hm⟩ := (key k).exists
-    simpa [hr0] using hm
+    simpa only [hr0, pow_zero, inv_one, mul_one] using hm
   · exfalso
     have hcop : Nat.Coprime r p := by
       rw [Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd hp]
@@ -715,7 +717,7 @@ theorem t2Space_basis (hpr : p.Prime)
   refine ⟨S.V s k, mem_range_self k, ?_⟩
   rintro _ ⟨y, hy, rfl⟩ h1
   apply hk
-  have : x * y = 1 := by simpa using h1
+  have : x * y = 1 := by simpa only [mem_singleton_iff] using h1
   rwa [eq_inv_of_mul_eq_one_right this] at hy
 
 /-- The sequence `s` tends to `1` in the topology of `basis`. -/
@@ -746,7 +748,7 @@ theorem exists_shrinkingSeq {G : Type*} [CommGroup G] [TopologicalSpace G]
         refine inter_mem (hVo.mem_nhds hV1) ?_
         by_cases hz : z = 1
         · subst hz
-          simp
+          simp only [compl_sup_eq_top, top_eq_univ, univ_mem]
         · exact mem_of_superset (isOpen_compl_singleton.mem_nhds (Ne.symm hz))
             subset_union_left
       refine ⟨(V ∩ ({z}ᶜ ∪ {1})) ∩ (V ∩ ({z}ᶜ ∪ {1}))⁻¹,
@@ -756,7 +758,8 @@ theorem exists_shrinkingSeq {G : Type*} [CommGroup G] [TopologicalSpace G]
       · rintro x ⟨⟨hx, -⟩, -⟩ y ⟨⟨hy, -⟩, -⟩
         exact hVV (mul_mem_mul hx hy)
       · rintro hz ⟨⟨-, hz'⟩, -⟩
-        simp [hz] at hz'
+        simp only [subset_compl_singleton_iff, mem_singleton_iff, hz, not_false_eq_true,
+            sup_of_le_left, mem_compl_iff, not_true_eq_false] at hz'
     · exact ⟨∅, fun h => absurd h hA, by simp, by simp, by simp⟩
   choose f hf1 hf2 hf3 hf4 using step
   obtain ⟨U, hU0, hU⟩ : ∃ U : ℕ → Set G, U 0 = W ∩ W⁻¹ ∧ ∀ k, U (k + 1) = f (U k) (e k) :=
@@ -830,7 +833,7 @@ theorem discreteTopology_of_isLocallyMinimalGroup {G : Type*} [CommGroup G]
   intro k
   have hk : S.U k ∈ @nhds G (S.basis s hp.pos hexp).topology 1 := by rw [heq]; exact hSn k
   filter_upwards [htend hk] with m hm
-  simpa using S.inv_mem k hm
+  simpa only [one_mul] using S.inv_mem k hm
 
 end TopologyByExample.OpenProblems.Solutions.LocallyMinimal
 
@@ -894,7 +897,7 @@ theorem inv_mem_of_isCompact_subsemigroup [T2Space G] (hG : IsParatopologicalGro
   have hpow : ∀ n : ℕ, x ^ (n + 1) ∈ K := by
     intro n
     induction n with
-    | zero => simpa using hx
+    | zero => simpa only [zero_add, pow_one] using hx
     | succ n ih => rw [pow_succ]; exact hmul _ ih _ hx
   set S : Set G := range (fun n : ℕ => x ^ (n + 2)) with hS
   have hSK : closure S ⊆ K := by
@@ -917,14 +920,14 @@ theorem inv_mem_of_isCompact_subsemigroup [T2Space G] (hG : IsParatopologicalGro
       have : x⁻¹ * x ^ (n + 2) = x ^ (n + 1) := by
         rw [pow_succ' x (n + 1), inv_mul_cancel_left]
       simpa [this] using hpow n)
-  simpa [hK.isClosed.closure_eq] using this
+  simpa only [hK.isClosed.closure_eq, mul_one] using this
 
 /-- A nonempty compact subsemigroup of a Hausdorff paratopological group contains `1`. -/
 theorem one_mem_of_isCompact_subsemigroup [T2Space G] (hG : IsParatopologicalGroup G)
     {K : Set G} (hK : IsCompact K) (hmul : ∀ x ∈ K, ∀ y ∈ K, x * y ∈ K) (hne : K.Nonempty) :
     (1 : G) ∈ K := by
   obtain ⟨x, hx⟩ := hne
-  simpa using hmul x hx _ (inv_mem_of_isCompact_subsemigroup hG hK hmul hx)
+  simpa only [mul_inv_cancel] using hmul x hx _ (inv_mem_of_isCompact_subsemigroup hG hK hmul hx)
 
 /-- Inversion is continuous on a compact subsemigroup of a Hausdorff paratopological group. -/
 theorem continuousOn_inv_of_isCompact_subsemigroup [T2Space G] (hG : IsParatopologicalGroup G)
@@ -949,7 +952,7 @@ theorem exists_open_one_closure_mul_subset [RegularSpace G] (hG : IsParatopologi
     {V : Set G} (hV : V ∈ 𝓝 (1 : G)) :
     ∃ U : Set G, IsOpen U ∧ (1 : G) ∈ U ∧ closure U ⊆ V ∧ ∀ a ∈ U, ∀ b ∈ U, a * b ∈ V := by
   have hc : Tendsto (fun p : G × G => p.1 * p.2) (𝓝 ((1 : G), (1 : G))) (𝓝 1) := by
-    simpa using hG.tendsto ((1 : G), (1 : G))
+    simpa only [mul_one] using hG.tendsto ((1 : G), (1 : G))
   obtain ⟨u, hu, v, hv, huv⟩ := mem_nhds_prod_iff.1 (hc hV)
   obtain ⟨t, ht, htc, htsub⟩ := exists_mem_nhds_isClosed_subset (inter_mem hu (inter_mem hv hV))
   refine ⟨interior t, isOpen_interior, mem_interior_iff_mem_nhds.2 ht, ?_, ?_⟩
@@ -1162,7 +1165,7 @@ theorem exists_mul_subset {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
     ∃ V ∈ 𝓝 (1 : G), ∀ a ∈ V, ∀ b ∈ V, a * b ∈ U := by
   have h : Tendsto (fun p : G × G => p.1 * p.2) (𝓝 1 ×ˢ 𝓝 1) (𝓝 1) := by
     rw [← nhds_prod_eq]
-    simpa using hG.tendsto ((1 : G), (1 : G))
+    simpa only [mul_one] using hG.tendsto ((1 : G), (1 : G))
   obtain ⟨V, hV, hVU⟩ := mem_prod_self_iff.1 (h hU)
   exact ⟨V, hV, fun a ha b hb => hVU (mk_mem_prod ha hb)⟩
 

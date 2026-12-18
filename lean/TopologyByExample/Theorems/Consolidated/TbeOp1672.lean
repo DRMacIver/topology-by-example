@@ -131,7 +131,8 @@ theorem bottom_connected_nhds {T Y : Type*} [MetricSpace T] [MetricSpace Y]
         intro a ha
         refine ⟨hsub n i ha, ?_⟩
         have h₁ := (hN n hn).2 i a ha (τ n, y) hi
-        have h₂ : dist (τ n, y) p < ε / 4 := by simpa [p] using (hN n hn).1
+        have h₂ : dist (τ n, y) p < ε / 4 := by simpa only [dist_prod_same_right,
+            p] using (hN n hn).1
         change dist a p ≤ ε / 2
         linarith [dist_triangle a (τ n, y) p]
       have hPC := hattach (hconn n i) hPK hi (ih (mem_image_of_mem _ hyA))
@@ -227,7 +228,8 @@ noncomputable def seam (n : ℕ) : I := height n 0
 /-- The lower seam of one strip is the upper seam of the next. -/
 theorem height_one (n : ℕ) : height n 1 = seam (n + 1) := by
   ext
-  simp [height, seam, add_assoc]
+  simp only [height, Icc.coe_one, add_assoc, one_div, seam, Nat.cast_add, Nat.cast_one,
+      Icc.coe_zero, add_zero]
 
 /-- Heights in a strip decrease continuously. -/
 theorem continuous_height (n : ℕ) : Continuous (height n) := by
@@ -255,7 +257,8 @@ theorem strictAnti_seam : StrictAnti seam := by
 /-- Strip heights tend to zero. -/
 theorem tendsto_seam : Tendsto seam atTop (𝓝 0) := by
   apply tendsto_subtype_rng.mpr
-  simpa [seam, height] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  simpa only [seam, height, Icc.coe_zero, add_zero,
+      one_div] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
 /-- Margin on each side of a panel's angular interval. -/
 noncomputable def margin (v : I) : ℝ := (v : ℝ) * (1 - v) / 4
@@ -268,10 +271,10 @@ theorem offset_bounds (v z : I) : margin v ≤ offset v z ∧ offset v z ≤ 1 -
   have hv := v.property
   have hz := z.property
   have hm : 0 ≤ 1 - 2 * margin v := by
-    dsimp [margin]
+    dsimp only [margin]
     nlinarith [sq_nonneg ((v : ℝ) - 1 / 2)]
   exact ⟨le_add_of_nonneg_right (mul_nonneg hm hz.1), by
-    dsimp [offset]
+    dsimp only [offset]
     linarith [mul_le_mul_of_nonneg_left hz.2 hm]⟩
 
 /-- Points of the rectangular panel indexed by an angular grid interval. -/
@@ -282,7 +285,7 @@ noncomputable def point (n : ℕ) (i : Fin (n + 1)) (q : I × I) : I × Angle :=
 theorem continuous_point (n : ℕ) (i : Fin (n + 1)) : Continuous (point n i) := by
   apply (continuous_height n |>.comp continuous_fst).prodMk
   apply (AddCircle.continuous_mk' (1 : ℝ)).comp
-  dsimp [point, offset, margin, Function.comp_def]
+  dsimp only [offset, margin]
   fun_prop
 
 /-- The closed panel traced out by a square of parameters. -/
@@ -586,7 +589,7 @@ theorem seam_coverage (n : ℕ) (v : I) (hv : v = 0 ∨ v = 1) (a : Angle) :
   change ((((i.val : ℝ) + 2 * v + offset v z) / ((n : ℝ) + 1) : ℝ) : Angle) = a
   rw [hoff]
   have he : ((i.val : ℝ) + 2 * v + z) / ((n : ℝ) + 1) = (u : ℝ) + b := by
-    dsimp [b, i, z, r]
+    dsimp only [i, r, z, b]
     field_simp
     ring
   rw [he, AddCircle.coe_add, show ((u : ℝ) : Angle) = a - (b : Angle) from AddCircle.coe_equivIco]
@@ -649,7 +652,8 @@ theorem panels_small {ε : ℝ} (hε : 0 < ε) :
   · change |(height n v : ℝ) - (height n v' : ℝ)| < ε
     have h1 : (height n v : ℝ) ≤ (seam n : ℝ) := (strictAnti_height n).antitone v.property.1
     have h2 : (height n v' : ℝ) ≤ (seam n : ℝ) := (strictAnti_height n).antitone v'.property.1
-    have hs : (seam n : ℝ) < ε / 4 := by simpa [seam, height] using hn
+    have hs : (seam n : ℝ) < ε / 4 := by simpa only [seam, height, Icc.coe_zero, add_zero,
+        one_div] using hn
     exact abs_lt.mpr ⟨by linarith [(height n v).property.1], by linarith [(height n v').property.1]⟩
   · let f (x y : I) := ((i.val : ℝ) + 2 * x + offset x y) / ((n : ℝ) + 1)
     change dist ((f v z : ℝ) : Angle) ((f v' z' : ℝ) : Angle) < ε
@@ -658,7 +662,7 @@ theorem panels_small {ε : ℝ} (hε : 0 < ε) :
     change |f v z - f v' z'| < ε
     have hden : 0 < (n : ℝ) + 1 := by positivity
     have hmul := (div_lt_iff₀ hden).mp hn
-    dsimp [f]
+    dsimp only [f]
     rw [← sub_div, abs_div, abs_of_pos hden, div_lt_iff₀ hden]
     obtain ⟨hz₀, hz₁⟩ := offset_unit v z
     obtain ⟨hz₀', hz₁'⟩ := offset_unit v' z'
@@ -698,9 +702,9 @@ private theorem endpoint_difference (f : C(I, ℝ))
     (havoids : ∀ v : I, 0 < v → v < 1 → ∀ z : ℤ, f v ≠ z) : f 0 ≤ f 1 + 1 := by
   by_contra! h
   let z : ℤ := ⌊f 1⌋ + 1
-  have hz₀ : f 1 < z := by simp [z]
+  have hz₀ : f 1 < z := by simp only [Int.cast_add, Int.cast_one, Int.lt_floor_add_one, z]
   have hz₁ : (z : ℝ) < f 0 := by
-    dsimp [z]
+    dsimp only [z]
     push_cast
     linarith [Int.floor_le (f 1)]
   obtain ⟨v, hv, hfv⟩ :=
@@ -734,7 +738,7 @@ theorem no_section (g : I → Angle) (hg : Continuous g)
       have hn : (n : ℝ) + 1 ≠ 0 := by positivity
       field_simp [hn] at hh
       have hw : w = ((m - k - (n + 1 : ℤ) * j : ℤ) : ℝ) := by
-        dsimp [F] at hm
+        dsimp only [ContinuousMap.coe_mk, F] at hm
         push_cast
         linarith only [hh, hm, mul_comm (A (height n v)) (n + 1 : ℝ),
           mul_comm (j : ℝ) (n + 1 : ℝ)]
@@ -752,7 +756,7 @@ theorem no_section (g : I → Angle) (hg : Continuous g)
   -- At least one mesh interval is gained from each upper seam to the next.
   have hsum (n : ℕ) : z 0 + ∑ i ∈ Finset.range n, (1 / (i + 1) : ℝ) ≤ z n := by
     induction n with
-    | zero => simp
+    | zero => simp only [Finset.range_zero, one_div, Finset.sum_empty, add_zero, Std.le_refl]
     | succ n ih =>
       rw [Finset.sum_range_succ, ← add_assoc]
       exact (add_le_add_left ih _).trans (hdiff n)

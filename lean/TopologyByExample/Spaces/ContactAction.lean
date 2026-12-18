@@ -256,10 +256,10 @@ private theorem mem_closure_basic {x z : V M A} {T : Set M.G} (hT : T.Finite)
     rw [hb' t (Or.inr ht)]
     by_cases ht' : t ∈ T
     · simpa only [d, ht', ↓reduceIte] using h t ht'
-    · simp [d, ht']
+    · simp only [ht', ↓reduceIte, Std.le_refl, d]
   · intro t ht
     rw [hb' t (Or.inl ht)]
-    simp [d, ht]
+    simp only [ht, ↓reduceIte, Std.le_refl, d]
 
 /-- At vertices in contact even the union of the two full states is legal. -/
 private theorem legal_union {x y : V M A} (h : Touch x y) : Legal (P.c x ∪ P.c y) := by
@@ -345,12 +345,14 @@ private theorem leaf_of_clique {v : V M A} (hv : CliqueAt v) :
   | pt x =>
     obtain ⟨s, hs⟩ := M.labels.infinite.nonempty
     have h : Touch (pt x : V M A) (block (x * s⁻¹)) := by
-      simpa [Touch, mul_assoc] using hs
+      simpa only [Touch, mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel, mul_one] using hs
     exact False.elim (hv (leaf x) _ rfl h)
   | block i =>
     obtain ⟨s, hs, t, ht, hne⟩ := M.labels.infinite.nontrivial
-    have h₁ : Touch (block i : V M A) (pt (i * s)) := by simpa [Touch] using hs
-    have h₂ : Touch (block i : V M A) (pt (i * t)) := by simpa [Touch] using ht
+    have h₁ : Touch (block i : V M A) (pt (i * s)) := by simpa only [Touch,
+        inv_mul_cancel_left] using hs
+    have h₂ : Touch (block i : V M A) (pt (i * t)) := by simpa only [Touch,
+        inv_mul_cancel_left] using ht
     have he : i * s = i * t := hv _ _ h₁ h₂
     exact (hne (mul_left_cancel he)).elim
   | apex _ =>
@@ -359,7 +361,7 @@ private theorem leaf_of_clique {v : V M A} (hv : CliqueAt v) :
 private theorem inverse_touch (e : V M A ≃ V M A)
     (h : ∀ x y, Touch (e x) (e y) ↔ Touch x y) (x y : V M A) :
     Touch (e.symm x) (e.symm y) ↔ Touch x y := by
-  simpa using (h (e.symm x) (e.symm y)).symm
+  simpa only [Equiv.apply_symm_apply] using (h (e.symm x) (e.symm y)).symm
 
 private theorem map_leaf (e : V M A ≃ V M A)
     (h : ∀ x y, Touch (e x) (e y) ↔ Touch x y) (x : M.G) :
@@ -500,7 +502,8 @@ theorem constant_of_touch {P : V M A → Prop}
     | pt a => exact pts ⟨a⟩ ⟨1⟩
     | block i =>
       obtain ⟨s, hs⟩ := M.labels.infinite.nonempty
-      have ht : Touch (block i : V M A) (pt (i * s)) := by simpa [Touch] using hs
+      have ht : Touch (block i : V M A) (pt (i * s)) := by simpa only [Touch,
+          inv_mul_cancel_left] using hs
       exact (h _ _ ht).trans (pts ⟨i * s⟩ ⟨1⟩)
     | leaf a => exact (h (leaf a) (pt a) rfl).trans (pts ⟨a⟩ ⟨1⟩)
     | apex a => exact h (apex a) (pt 1) trivial
@@ -586,12 +589,12 @@ private theorem common_contacts {a b : M.G} (hab : a ≠ b) (x y : V M A)
     | apex c => exact (hy c rfl).elim
     | pt v => exact block_point (M := M) hab i v
     | block j => exact he i j
-    | leaf _ => simp [shift, Touch]
+    | leaf _ => simp only [Touch, shift, and_self, ofPred_false, finite_empty]
   | leaf u =>
     cases y with
     | apex c => exact (hy c rfl).elim
     | pt v => exact (he u v).subset fun _ h ↦ ⟨Eq.symm h.1, Eq.symm h.2⟩
-    | block _ => simp [shift, Touch]
+    | block _ => simp only [Touch, shift, and_self, ofPred_false, finite_empty]
     | leaf v => exact he u v
 
 private theorem avoid_in (H : Subgroup M.G) [Infinite H]
@@ -704,7 +707,7 @@ private noncomputable def initial (M : Model) (A : Type) (mark : Bool) : Stage M
   let c (x : V M A) : Set (Fin 4) := if x = pt 1 then {3} else {1}
   refine ⟨{pt 1}, finite_singleton _, ?_, mem_singleton _, c, ?_, ?_, ?_, ?_⟩
   · rintro _ rfl a
-    simp
+    simp only [ne_eq, reduceCtorEq, not_false_eq_true]
   · constructor
     · intro x
       unfold c
@@ -712,8 +715,8 @@ private noncomputable def initial (M : Model) (A : Type) (mark : Bool) : Stage M
     · intro x y _ h
       unfold c at h
       split at h <;> simp at h
-    · simp [c]
-  · simp [c]
+    · simp only [Fin.isValue, reduceCtorEq, ↓reduceIte, implies_true, c]
+  · simp only [Fin.isValue, ↓reduceIte, c]
   · intro _ g
     by_cases h : g = 1 <;> simp [c, h]
   · intro x h
@@ -743,13 +746,13 @@ private theorem extend (p : Stage M A mark) (E : Set (V M A)) (he : E.Finite)
       split <;> rename_i hx <;> split <;> rename_i hy
       · exact compat x hx y hy hxy
       · rw [p.off y (fun h ↦ far x hx y h hxy)]
-        simp
+        simp only [Fin.isValue, mem_singleton_iff, Fin.reduceEq, not_false_eq_true, implies_true]
       · rw [p.off x (fun h ↦ far y hy x h (symm hxy))]
-        simp
+        simp only [Fin.isValue, mem_singleton_iff, zero_ne_one, IsEmpty.forall_iff]
       · exact p.valid.compatible x y hxy
     · intro a
       have h : apex a ∉ E := fun ha ↦ ordinary _ ha a rfl
-      simp [c, h, p.valid.apex]
+      simp only [h, ↓reduceIte, p.valid.apex, Fin.isValue, c]
   have hm (hmark : mark = true) (g) : 3 ∈ c (pt g) ↔ g = 1 := by
     by_cases h : pt g ∈ E
     · have hn : g ≠ 1 := fun heq ↦ outside _ p.root (heq ▸ h)
@@ -772,7 +775,8 @@ private theorem pair_extend (p : Stage M A mark) (u v : V M A) (hu : Ordinary u)
   classical
   let D : Set (V M A) := {u, v}
   have hd : D.Finite := (finite_singleton v).insert _
-  have ha (a : A) : apex a ∉ D := by simp [D, Ne.symm (hu a), Ne.symm (hv a)]
+  have ha (a : A) : apex a ∉ D := by simp only [mem_insert_iff, Ne.symm (hu a), mem_singleton_iff,
+      Ne.symm (hv a), or_self, not_false_eq_true, D]
   obtain ⟨g, hg⟩ := avoid D p.D hd p.fin ha (fun a h ↦ p.ordinary _ h a rfl)
   let x := shift g u
   let y := shift g v
@@ -1127,7 +1131,7 @@ theorem Detects.translations [TopologicalSpace (V M A)] [Subsingleton A] (hd : D
   intro x y
   refine ⟨fun h ↦ ?_, fwd e _ _⟩
   change Touch (e x) (e y) at h
-  simpa using fwd e.symm _ _ h
+  simpa only [Homeomorph.symm_apply_apply] using fwd e.symm _ _ h
 
 /-- The finite tests realize the translation action. -/
 theorem realize (P : Paint M A) [Subsingleton A] : @Realized M A P.topology := by
@@ -1172,12 +1176,12 @@ variable [TopologicalSpace (V M A)] (r : Realized M A)
 
 omit [TopologicalSpace (V M A)] in
 private theorem at_one {g h : M.G} (he : ∀ x : V M A, shift g x = shift h x) : g = h := by
-  simpa [shift] using he (pt 1)
+  simpa only [shift, mul_one, pt.injEq] using he (pt 1)
 
 private theorem iter (e : V M A ≃ₜ V M A) (g : M.G) (h : ∀ x, e x = shift g x)
     (n : ℕ) (x : V M A) : (e : V M A → V M A)^[n] x = shift (g ^ n) x := by
   induction n with
-  | zero => simp
+  | zero => simp only [Function.iterate_zero, id_eq, pow_zero, shift_one]
   | succ n ih => rw [Function.iterate_succ_apply', ih, h, pow_succ', shift_mul]
 
 include r

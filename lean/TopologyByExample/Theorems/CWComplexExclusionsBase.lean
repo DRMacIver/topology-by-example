@@ -216,14 +216,16 @@ theorem pathConnected_admitsHSpaceStructure_abelianFundamentalGroup [PathConnect
           toFun := fun t ↦ hs.hmul (γ₁ t, γ₂ t)
           continuous_toFun := by fun_prop
           source' := by
-            change hs.hmul (γ₁ 0, γ₂ 0) = hs.e; simp [γ₁.source, γ₂.source, e, hs.hmul_e_e]
+            change hs.hmul (γ₁ 0, γ₂ 0) = hs.e; simp only [γ₁.source, γ₂.source, hs.hmul_e_e, e]
           target' := by
-            change hs.hmul (γ₁ 1, γ₂ 1) = hs.e; simp [γ₁.target, γ₂.target, e, hs.hmul_e_e]
+            change hs.hmul (γ₁ 1, γ₂ 1) = hs.e; simp only [γ₁.target, γ₂.target, hs.hmul_e_e, e]
         })
         (fun γ₁ γ₁' ⟨H₁⟩ γ₂ γ₂' ⟨H₂⟩ ↦ ⟨{
           toContinuousMap := ⟨fun p ↦ hs.hmul (H₁ p, H₂ p), by fun_prop⟩
-          map_zero_left := fun t ↦ by simp
-          map_one_left := fun t ↦ by simp
+          map_zero_left := fun t ↦ by simp only [ContinuousMap.HomotopyWith.apply_zero,
+              Path.coe_toContinuousMap, ContinuousMap.coe_mk]
+          map_one_left := fun t ↦ by simp only [ContinuousMap.HomotopyWith.apply_one,
+              Path.coe_toContinuousMap, ContinuousMap.coe_mk]
           prop' := fun s t ht ↦ by
             rcases ht with rfl | rfl
             · have h1 : H₁ (s, 0) = γ₁ 0 := H₁.prop' s 0 (Or.inl rfl)
@@ -244,8 +246,10 @@ theorem pathConnected_admitsHSpaceStructure_abelianFundamentalGroup [PathConnect
         toContinuousMap := ⟨fun q ↦ hs.eHmul (q.1, γ q.2), by fun_prop⟩
         map_zero_left := fun t ↦ by
           change hs.eHmul (0, γ t) = hs.hmul (e, γ t)
-          simp [e]
-        map_one_left := fun t ↦ by simp
+          simp only [ContinuousMap.HomotopyWith.apply_zero, ContinuousMap.comp_apply,
+              ContinuousMap.prod_eval, ContinuousMap.const_apply, ContinuousMap.id_apply, e]
+        map_one_left := fun t ↦ by simp only [ContinuousMap.HomotopyWith.apply_one,
+            ContinuousMap.id_apply, Path.coe_toContinuousMap]
         prop' := fun s t ht ↦ by
           rcases ht with rfl | rfl
           · have h0 : hs.eHmul (s, e) = hs.hmul (e, e) :=
@@ -267,8 +271,10 @@ theorem pathConnected_admitsHSpaceStructure_abelianFundamentalGroup [PathConnect
         toContinuousMap := ⟨fun q ↦ hs.hmulE (q.1, γ q.2), by fun_prop⟩
         map_zero_left := fun t ↦ by
           change hs.hmulE (0, γ t) = hs.hmul (γ t, e)
-          simp [e]
-        map_one_left := fun t ↦ by simp
+          simp only [ContinuousMap.HomotopyWith.apply_zero, ContinuousMap.comp_apply,
+              ContinuousMap.prod_eval, ContinuousMap.id_apply, ContinuousMap.const_apply, e]
+        map_one_left := fun t ↦ by simp only [ContinuousMap.HomotopyWith.apply_one,
+            ContinuousMap.id_apply, Path.coe_toContinuousMap]
         prop' := fun s t ht ↦ by
           rcases ht with rfl | rfl
           · have h0 : hs.hmulE (s, e) = hs.hmul (e, e) :=
@@ -414,7 +420,8 @@ private lemma continuousOn_cubeRescale (n : ℕ) :
 
 private lemma cubeRescale_zero (n : ℕ) (u : Fin n → I) : cubeRescale n (0, u) = u := by
   ext i
-  simp [cubeRescale, (u i).property.1, (u i).property.2]
+  simp only [cubeRescale, Icc.coe_zero, zero_lt_one, ↓reduceIte, zero_div, sub_zero, div_one,
+      (u i).property.2, inf_of_le_right, (u i).property.1, sup_of_le_right, Subtype.coe_eta]
 
 private lemma cubeRescale_mem_boundary {n : ℕ} (hn : 1 ≤ n) {p : I × (Fin n → I)}
     (hpO : (p.1 : ℝ) < 1) (heq : (p.1 : ℝ) = 2 * cubeBoundaryDist hn p.2) :
@@ -468,7 +475,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
        have hd0 : d u = 0 := (hd_zero_iff u).mpr hu
        have h0 : (⟨min 1 (2 * d u), ⟨le_min zero_le_one (by linarith [hd_nonneg u]),
            min_le_left _ _⟩⟩ : I) = 0 := by
-         ext; simp [hd0]
+         ext; simp only [hd0, mul_zero, zero_le_one, inf_of_le_right, Icc.coe_zero]
        change G (⟨min 1 (2 * d u), _⟩, x) = x
        rw [h0]
        exact G.map_zero_left x⟩
@@ -515,14 +522,15 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
             rintro ⟨t, y⟩ ⟨ht, _⟩
             rw [Set.mem_singleton_iff] at ht
             subst ht
-            simpa [Set.mem_preimage, G.map_one_left] using hxU
+            simpa only [mem_preimage, ContinuousMap.Homotopy.apply_one,
+                ContinuousMap.const_apply] using hxU
           obtain ⟨V, W, hVo, _, h1V, hSW, hVW⟩ :=
             generalized_tube_lemma isCompact_singleton hS_cmp hpre hslice
           have h1mem : (1 : I) ∈ V := h1V (Set.mem_singleton 1)
           have h2mem : (⟨min 1 (2 * d u₀), ⟨le_min zero_le_one (by linarith [hd_nonneg u₀]),
               min_le_left _ _⟩⟩ : I) ∈ V := by
             convert h1mem
-            simp [hd_eq]
+            simp only [hd_eq, min_self, Icc.coe_one]
           have hnhds1 : {p : I × (Fin n → I) | p.1 ∈ V} ∈ 𝓝 (t₀, u₀) :=
             (hVo.preimage continuous_fst).mem_nhds (by simpa [ht_eq] using h1mem)
           have hnhds2 : {p : I × (Fin n → I) | (⟨min 1 (2 * d p.2),
@@ -580,7 +588,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
           have ht_eq : p.1 = ⟨min 1 (2 * d p.2), ⟨le_min zero_le_one (by linarith [hd_nonneg p.2]),
               min_le_left _ _⟩⟩ := by
             ext
-            simp [← heq, p.1.property.2]
+            simp only [← heq, p.1.property.2, inf_of_le_right]
           rw [hf_eq, ht_eq]
         exact hK_on.continuousAt (hOo.mem_nhds htlt)
     refine ⟨{
@@ -598,7 +606,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
         · simp only [h, ↓reduceIte]
           have h1 : (⟨min 1 (2 * d u), ⟨le_min zero_le_one (by linarith [hd_nonneg u]),
               min_le_left _ _⟩⟩ : I) = 1 := by
-            ext; simp [min_eq_left h]
+            ext; simp only [min_eq_left h, Icc.coe_one]
           change G (1, f (rescale (1, u))) = G (⟨min 1 (2 * d u), _⟩, x)
           rw [h1]
           exact (G.map_one_left _).trans (G.map_one_left x).symm
@@ -619,7 +627,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
           exact G.map_zero_left x
         · simp only [ht0, ↓reduceIte]
           have h0 : (⟨min 1 (0 : ℝ), ⟨le_min zero_le_one le_rfl, min_le_left _ _⟩⟩ : I) = 0 := by
-            ext; simp
+            ext; simp only [zero_le_one, inf_of_le_right, Icc.coe_zero]
           change G (⟨min 1 (0 : ℝ), _⟩, x) = x
           rw [h0]
           exact G.map_zero_left x
@@ -644,12 +652,12 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
             ⟨mul_nonneg (sub_nonneg.2 t.property.2) (u j).property.1,
              mul_le_one_of_nonneg (sub_le_self 1 t.property.1) (u j).property.1 (u j).property.2⟩⟩
           continuous_toFun := continuous_pi fun j ↦ Continuous.subtype_mk (by fun_prop) _
-          source' := by ext j; simp
-          target' := by ext j; simp
+          source' := by ext j; simp only [Icc.coe_zero, sub_zero, one_mul]
+          target' := by ext j; simp only [Icc.coe_one, sub_self, zero_mul, Icc.coe_zero]
         }, fun t ↦ ⟨i, Or.inl (by ext; simp [hi])⟩⟩
       · let k : Fin n := if i = ⟨0, by omega⟩ then ⟨1, by omega⟩ else ⟨0, by omega⟩
         have hki : k ≠ i := by
-          dsimp [k]
+          dsimp only [ne_eq, k]
           split_ifs with h
           · rw [h]; intro heq; exact absurd (congrArg Fin.val heq) (by norm_num)
           · exact Ne.symm h
@@ -676,8 +684,8 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
               ⟨mul_nonneg (sub_nonneg.2 t.property.2) (v j).property.1,
                mul_le_one_of_nonneg (sub_le_self 1 t.property.1) (v j).property.1 (v j).property.2⟩⟩
             continuous_toFun := continuous_pi fun j ↦ Continuous.subtype_mk (by fun_prop) _
-            source' := by ext j; simp
-            target' := by ext j; simp
+            source' := by ext j; simp only [Icc.coe_zero, sub_zero, one_mul]
+            target' := by ext j; simp only [Icc.coe_one, sub_self, zero_mul, Icc.coe_zero]
           }, fun t ↦ ⟨k, Or.inl (by ext; simp [v])⟩⟩
         exact h1.trans h2
     refine isPreconnected_iff_subset_of_disjoint_closed.mpr fun U V hUc hVc hsub hdisj ↦ ?_
@@ -726,7 +734,7 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
           ⟨mul_nonneg (0 : I).property.1 (u i).property.1,
            mul_le_one_of_nonneg (0 : I).property.2 (u i).property.1
              (u i).property.2⟩⟩ : I)) = fun _ ↦ 0 := by
-        ext i; simp
+        ext i; simp only [Icc.coe_zero, zero_mul]
       change f (fun i ↦ ⟨((0 : I) : ℝ) * (u i : ℝ), _⟩) = p e
       rw [hz, hf0]
     let Hlift : C(I × (Fin n → I), E) :=
@@ -743,7 +751,7 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
       change p (Hlift (1, u)) = H (1, u) at this
       rw [this]
       change f (fun i ↦ ⟨((1 : I) : ℝ) * (u i : ℝ), _⟩) = f u
-      congr 1; ext i; simp
+      congr 1; ext i; simp only [Icc.coe_one, one_mul]
     have hg0 : gFun (fun _ ↦ 0) = e := by
       have hpath : Continuous (fun t : I ↦ Hlift (t, fun _ ↦ 0)) :=
         Hlift.continuous.comp (Continuous.prodMk continuous_id continuous_const)
@@ -758,7 +766,7 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
             ⟨mul_nonneg t.property.1 (0 : I).property.1,
              mul_le_one_of_nonneg t.property.2 (0 : I).property.1
                (0 : I).property.2⟩⟩ : I)) = fun _ ↦ 0 := by
-          ext i; simp
+          ext i; simp only [Icc.coe_zero, mul_zero]
         rw [hz, hf0]
       exact congrFun (hp.eq_of_comp_eq hpath continuous_const hconst (0 : I) (hHlift_zero _)) 1
     have hgbd : ∀ u ∈ Cube.boundary (Fin n), gFun u = e := by
@@ -782,8 +790,12 @@ def coveringHomotopyGroupEquiv {E B : Type u} [TopologicalSpace E] [TopologicalS
         fun u hu ↦ by change p (f.val u) = p e; rw [f.property u hu]⟩)
       (fun f g ⟨H⟩ ↦ ⟨{
         toContinuousMap := ⟨p ∘ H.toContinuousMap, hp.continuous.comp H.continuous⟩
-        map_zero_left := fun u ↦ by simp
-        map_one_left := fun u ↦ by simp
+        map_zero_left := fun u ↦ by simp only [GenLoop.coe_coe,
+            ContinuousMap.Homotopy.coe_toContinuousMap, ContinuousMap.HomotopyWith.coe_toHomotopy,
+            Function.comp_apply, ContinuousMap.HomotopyWith.apply_zero, ContinuousMap.coe_mk]
+        map_one_left := fun u ↦ by simp only [GenLoop.coe_coe,
+            ContinuousMap.Homotopy.coe_toContinuousMap, ContinuousMap.HomotopyWith.coe_toHomotopy,
+            Function.comp_apply, ContinuousMap.HomotopyWith.apply_one, ContinuousMap.coe_mk]
         prop' := fun s u hu ↦ by
           change p (H (s, u)) = p (f u)
           exact congrArg p (H.prop' s u hu)
@@ -901,10 +913,12 @@ theorem isEmpty_singularHomology_subsingleton (R : Type) [CommRing R] [IsEmpty X
         exact IsEmpty.elim ‹_› i
       have ha : a = 0 := by
         have := congrArg (fun f ↦ f a) h0
-        simpa using this.symm
+        simpa only [ModuleCat.hom_id, LinearMap.id_coe, id_eq, ModuleCat.hom_zero,
+            LinearMap.zero_apply] using this.symm
       have hb : b = 0 := by
         have := congrArg (fun f ↦ f b) h0
-        simpa using this.symm
+        simpa only [ModuleCat.hom_id, LinearMap.id_coe, id_eq, ModuleCat.hom_zero,
+            LinearMap.zero_apply] using this.symm
       exact ha.trans hb.symm
     exact ModuleCat.isZero_iff_subsingleton.mp (hzero.of_iso iso)
   · have hex : (((singularChainComplexFunctor (ModuleCat.{u} R)).obj
@@ -949,7 +963,8 @@ theorem acyclic_torsionFreeHomology [h : AcyclicSpace X] : TorsionFreeHomologySp
     apply φ.injective
     rw [map_zero]
     have h0 : k • φ x = 0 := by rw [← map_nsmul, hkx, map_zero]
-    simpa [hk] using h0
+    simpa only [EmbeddingLike.map_eq_zero_iff, Int.nsmul_eq_mul, mul_eq_zero, Int.natCast_eq_zero,
+        hk, false_or] using h0
   · have := h.vanish (n + 1) (Nat.succ_le_succ (Nat.zero_le n))
     exact Subsingleton.elim x 0
 
@@ -983,10 +998,10 @@ theorem rationallyAcyclic_not_eulerCharacteristicZero [h : RationallyAcyclicSpac
       (∑ n ∈ Finset.range N,
         (-1 : ℤ) ^ n * (Module.finrank ℚ (SingularHomology ℚ X n) : ℤ)) = 1 := by
     rw [Finset.sum_eq_single 0]
-    · simp [h0]
+    · simp only [Int.reduceNeg, pow_zero, h0, Nat.cast_one, mul_one]
     · intro n _ hn0
       have : Subsingleton (SingularHomology ℚ X n) := h.vanish n (Nat.pos_of_ne_zero hn0)
-      simp [Module.finrank_zero_of_subsingleton]
+      simp only [Int.reduceNeg, Module.finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
     · intro h0not
       exact absurd (Finset.mem_range.mpr hNpos) h0not
   omega
@@ -1036,7 +1051,9 @@ theorem singularHomology_rat_subsingleton_of_int (n : ℕ)
             isoR.hom ≫ Sigma.ι (fun _ ↦ R_Q) s := fun m s ↦
         ι_colimMap (Discrete.natIso (F := Discrete.functor fun _ ↦ F.obj R_Z)
           (G := Discrete.functor fun _ ↦ R_Q) fun _ ↦ isoR).hom ⟨s⟩
-      dsimp [isoObj, sigmaConst]
+      dsimp only [Functor.comp_obj, Discrete.functor_obj_eq_as, sigmaConst, Functor.mapCocone_pt,
+          Cofan.mk_pt, Functor.mapCocone_ι_app, Cofan.mk_ι_app, Functor.comp_map, Iso.trans_hom,
+          isoObj]
       rw [← Functor.map_comp_assoc]
       simp only [Sigma.ι_comp_map', Category.id_comp]
       rw [← Category.assoc, hι, ← Category.assoc, ← Category.assoc, hι]
@@ -1557,7 +1574,7 @@ theorem cw_connected_locallyCompact_separable [h : CWComplexSpace X] [Preconnect
     rw [← hY_univ]
     have : Countable R := hR_cnt.to_subtype
     have : Y = ⋃ c : R, cwClosedCell c.val.1 c.val.2 := by
-      ext x; simp [Y]
+      ext x; simp only [mem_iUnion, exists_prop, Sigma.exists, iUnion_coe_set, Y]
     rw [this]
     exact isSeparable_iUnion.mpr fun c ↦ hsep_cell c.val
   exact isSeparable_univ_iff.mp hsep_univ
@@ -1624,7 +1641,7 @@ theorem cw_compact_metrizable [h : CWComplexSpace X] [CompactSpace X] : Metrizab
         (isClosed_singleton.preimage hπ_cont).isCompact
       have hsub : π ⁻¹' {x} ⊆ π ⁻¹' O := fun q hq ↦ by
         simp only [Set.mem_preimage, Set.mem_singleton_iff] at hq
-        simpa [hq] using hxO
+        simpa only [mem_preimage, hq] using hxO
       have hcov : ∀ q : Q, q ∈ π ⁻¹' {x} → ∃ U ∈ B, q ∈ U ∧ U ⊆ π ⁻¹' O := fun q hq ↦
         hBbase.mem_nhds_iff.mp ((hOo.preimage hπ_cont).mem_nhds (hsub hq))
       classical

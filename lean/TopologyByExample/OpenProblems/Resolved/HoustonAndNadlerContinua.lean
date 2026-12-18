@@ -232,7 +232,7 @@ theorem GlueData.range_inter_eq_range_inter [T1Space X] (g : GlueData A B e) (uA
   · have hc0 : c = 0 := hγ (hc.trans (hxe.symm.trans γ.source.symm))
     have hd0 : d = 0 := hδ (hd.trans (hxe.symm.trans δ.source.symm))
     subst hc0 hd0
-    simp
+    simp only [Icc_self, image_singleton, Path.source]
   · have hc0 : (0 : I) ≠ c := fun h ↦ hxe (by rw [← hc, ← h, γ.source])
     have hd0 : (0 : I) ≠ d := fun h ↦ hxe (by rw [← hd, ← h, δ.source])
     rw [← γ.range_subpath_of_le 0 c unitInterval.nonneg',
@@ -470,7 +470,7 @@ theorem closed_branches (hf : Continuous f) (hk : IsExactlyKToOne k f) :
     refine eq_univ_of_forall fun y ↦ ?_
     obtain ⟨hfin, hc⟩ := hk y
     have : Finite (f ⁻¹' {y}) := hfin.to_subtype
-    have he : Nat.card (f ⁻¹' {y}) = k := by simpa [Nat.card_coe_set_eq] using hc
+    have he : Nat.card (f ⁻¹' {y}) = k := by simpa only [Nat.card_coe_set_eq] using hc
     let e : Fin k ≃ (f ⁻¹' {y}) :=
       (finCongr he.symm).trans (Finite.equivFin _).symm
     obtain ⟨U, hu, hd⟩ := hfin.t2_separation
@@ -599,7 +599,7 @@ private noncomputable def retract (x : Disk) : Boundary := by
   exact if h : x.val ∈ unitCirclePlaneSet then ⟨x.val, h⟩ else tip
 
 private theorem retract_incl (y : Boundary) : retract (incl y) = y := by
-  simp [retract, incl, y.property]
+  simp only [retract, mem_ofPred_eq, incl, y.property, ↓reduceDIte, Subtype.coe_eta]
 
 private theorem eq_incl_of_retract {x : Disk} {y : Boundary}
     (hy : y ≠ tip) (hxy : retract x = y) : x = incl y := by
@@ -621,7 +621,7 @@ private def radial (x : Disk) (s : unitInterval) : Disk :=
 
 private theorem radial_one (x : Disk) : radial x 1 = x := by
   apply Subtype.ext
-  simp [radial]
+  simp only [mem_ofPred_eq, radial, Icc.coe_one, one_mul, Prod.mk.eta, Subtype.coe_eta]
 
 private theorem radial_strict (x : Disk) (s : unitInterval) (hs : s ≠ 1) :
     (radial x s).val ∉ unitCirclePlaneSet := by
@@ -647,8 +647,8 @@ private theorem tipFiber : IsConnected (retract ⁻¹' {tip}) := by
     refine ⟨p, fun s => ?_⟩
     change retract (radial x s) = tip
     by_cases hs : s = 1
-    · simpa [hs, radial_one] using hx
-    · simp [retract, radial_strict x s hs]
+    · simpa only [hs, radial_one, mem_preimage, mem_singleton_iff] using hx
+    · simp only [retract, mem_ofPred_eq, radial_strict x s hs, ↓reduceDIte]
 
 /-- A retraction with connected fibers has at most one exceptional value in the stated sense. -/
 theorem proved : LelekMonotoneRetractionDiskToCircleAlmostEverywhereValueContinuous := by
@@ -656,7 +656,7 @@ theorem proved : LelekMonotoneRetractionDiskToCircleAlmostEverywhereValueContinu
   refine ⟨retract, retract_incl, ?_, (Set.finite_singleton tip).subset ?_⟩
   · intro y
     by_cases hy : y = tip
-    · simpa [hy] using tipFiber
+    · simpa only [hy] using tipFiber
     · have hf : retract ⁻¹' {y} = {incl y} := by
         ext x
         change (retract x = y) ↔ x = incl y

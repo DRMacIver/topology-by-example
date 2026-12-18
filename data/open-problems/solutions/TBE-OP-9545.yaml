@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9545
+resolution: equivalent
+equivalent_to: TBE-OP-0005
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RadialGroupQuestions.op9545"
+points: 10
+notes: >-
+  A Hausdorff radial extremally disconnected space is discrete, so a witness
+  for TBE-OP-0005 fails radiality. Conversely, pass to the Hausdorff group
+  given by the Kolmogorov quotient. A discrete quotient would make the
+  original space Fréchet–Urysohn and thus radial.

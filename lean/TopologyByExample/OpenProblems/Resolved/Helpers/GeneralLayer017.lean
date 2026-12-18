@@ -58,7 +58,7 @@ private def tube (l : G → ℝ) (F : Finset G) (r : ℝ) : Set G :=
     exact ⟨fun x hx => (hg x (Finset.mem_union_left _ hx)).trans_le (min_le_left ..),
       fun x hx => (hg x (Finset.mem_union_right _ hx)).trans_le (min_le_right ..)⟩
   · rintro _ ⟨F,r,hr,rfl⟩ x hx
-    simpa [h1] using hr
+    simpa only [mul_one, inv_mul_cancel, h1] using hr
   · rintro _ ⟨F,r,hr,rfl⟩
     refine ⟨_, ⟨F, r/2, by positivity, rfl⟩, ?_⟩
     rintro _ ⟨g,hg,h,hh,rfl⟩ x hx
@@ -96,7 +96,7 @@ theorem not_minimal_of_length [t : TopologicalSpace G] [IsTopologicalGroup G]
     rintro _ ⟨F,r,hr,rfl⟩
     have h0 : IsOpen (tube l F r) := by
       have he : tube l F r = ⋂ x ∈ (F : Set G), {g : G | l (x⁻¹*g*x) < r} := by
-        ext; simp [tube]
+        ext; simp only [tube, mem_ofPred_eq, SetLike.mem_coe, mem_iInter]
       rw [he]
       exact isOpen_biInter_finset fun x _ => isOpen_lt (hc.comp (by fun_prop)) continuous_const
     exact (isOpenMap_mul_left _ _ h0).mem_nhds ⟨1,B.one ⟨F,r,hr,rfl⟩,mul_one _⟩
@@ -560,7 +560,7 @@ private theorem isClosed_some_coord (s : Finset ι) (c : I) :
     IsClosed {x : ι → I | ∃ i ∈ s, x i = c} := by
   have he : {x : ι → I | ∃ i ∈ s, x i = c} = ⋃ i ∈ s, {x : ι → I | x i = c} := by
     ext x
-    simp
+    simp only [mem_ofPred_eq, mem_iUnion, exists_prop]
   rw [he]
   exact isClosed_biUnion_finset fun i _ ↦ isClosed_eq (continuous_apply i) continuous_const
 
@@ -1268,7 +1268,7 @@ private abbrev EquicontinuousConjugates (K : Subgroup G) :=
         mul_mem_mul hv.2 (part_anti K Finset.subset_union_right hk)⟩
     one' := by
       rintro _ ⟨U, hU, F, rfl⟩
-      simpa using mul_mem_mul (mem_of_mem_nhds hU) (part K F).one_mem
+      simpa only [mul_one] using mul_mem_mul (mem_of_mem_nhds hU) (part K F).one_mem
     mul' := by
       rintro _ ⟨U, hU, F, rfl⟩
       obtain ⟨V, hV, hmul⟩ := exists_nhds_one_split hU
@@ -1316,7 +1316,7 @@ theorem not_minimal_of_large_centralizers [T2Space G] (K : Subgroup G)
     apply B.nhds_one_hasBasis.ge_iff.mpr
     rintro _ ⟨U, hU, F, rfl⟩
     exact mem_of_superset hU fun u hu => by
-      simpa using mul_mem_mul hu (part K F).one_mem
+      simpa only [id_eq, mul_one] using mul_mem_mul hu (part K F).one_mem
   have htop : t ≤ B.topology := by
     apply (le_iff_nhds _ _).mpr
     intro x
@@ -1551,8 +1551,8 @@ theorem extend (act : G → X ≃ₜ X) (hsp : IsSubparacompact X)
       ((locallyFinite_of_isDiscreteFamily (hF n).1).subset
         fun i => iUnion_subset fun _ => subset_rfl) fun i => ?_
     by_cases h : lab n i = some P
-    · simpa [h] using ((hF n).2 i).1
-    · simp [h]
+    · simpa only [h, iUnion_true] using ((hF n).2 i).1
+    · simp only [h, iUnion_of_empty, isClosed_empty]
   have hmix : ∀ n, ∀ P ∈ 𝒦, ∀ j, lab n j = none → ∀ y, y ∈ A n P → y ∈ F n j → False := by
     intro n P hP j hj y hyA hyj
     obtain ⟨W, -, -, hsub⟩ := hlabn n j hj
@@ -1606,7 +1606,7 @@ theorem extend (act : G → X ≃ₜ X) (hsp : IsSubparacompact X)
   · rintro y ⟨P, hP, hyP⟩
     exact ⟨A m P, Or.inl ⟨P, hP, rfl⟩, Or.inl hyP⟩
   · have hx : x ∈ ⋃ n, ⋃ i, F n i := by rw [hcov]; trivial
-    obtain ⟨n, i, hx⟩ : ∃ n i, x ∈ F n i := by simpa using hx
+    obtain ⟨n, i, hx⟩ : ∃ n i, x ∈ F n i := by simpa only [mem_iUnion] using hx
     refine ⟨n, ?_⟩
     cases h : lab n i with
     | none => exact ⟨F n i, Or.inr ⟨i, h, rfl⟩, hx⟩
@@ -1628,7 +1628,8 @@ theorem exists_section [Finite G] (act : G → X ≃ₜ X) (h1 : ∀ x, act 1 x 
   let ι : Set X ↪ Cardinal := embeddingToCardinal
   let Z : Set X := {x | ∀ g, act g x ∈ ⋃₀ 𝒦}
   have hZ : IsClosed Z := by
-    have : Z = ⋂ g, act g ⁻¹' ⋃₀ 𝒦 := by ext; simp [Z]
+    have : Z = ⋂ g, act g ⁻¹' ⋃₀ 𝒦 := by ext; simp only [mem_sUnion, mem_ofPred_eq,
+        preimage_sUnion, mem_iInter, mem_iUnion, mem_preimage, exists_prop, Z]
     rw [this]
     exact isClosed_iInter fun g => hC.preimage (act g).continuous
   have hZC : ∀ x ∈ Z, x ∈ ⋃₀ 𝒦 := fun x hx => by
@@ -1699,7 +1700,7 @@ theorem exists_countable_closed_migrant_cover [Finite G] [T2Space X] (act : G �
   let K : List ℕ → {𝒦 : Set (Set X) // Good act 𝒦} := fun s =>
     s.foldl ext ⟨∅, good_empty act⟩
   have hK : ∀ s m, K (s ++ [m]) = ext (K s) m := fun s m => by
-    simp [K, List.foldl_append]
+    simp only [List.foldl_append, List.foldl_cons, List.foldl_nil, K]
   have htree : ∀ S : Finset X, ∃ s, (S : Set X) ⊆ ⋃₀ (K s).val := by
     intro S
     induction S using Finset.induction_on with

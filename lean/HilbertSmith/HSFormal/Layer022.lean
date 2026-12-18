@@ -81,7 +81,7 @@ theorem edist_le_graphProp {h : H} {b : B} {a : A} (hba : u b a ≠ 0) :
 /-- Type `1` is ordinary propagation (2.1). -/
 @[simp]
 theorem graphProp_one : graphProp (1 : H) u source target = prop u source target := by
-  simp [graphProp]
+  simp only [graphProp, one_smul]
 
 @[simp]
 theorem graphProp_zero (h : H) : graphProp h (0 : Matrix B A ℚ) source target = 0 :=
@@ -118,7 +118,7 @@ theorem prop_comp_le_graphProp {Y : Type*} [PseudoEMetricSpace Y] {φ : X → Y}
   prop_le_iff.mpr fun b a hba ↦ by
     have := (hφ.edist_le_mul (target b) (h • source a)).trans
       (by simpa using edist_le_graphProp (h := h) hba)
-    simpa [hinv] using this
+    simpa only [Function.comp_apply, ge_iff_le, hinv] using this
 
 /-- For `X = T × Y` with `H` acting trivially on `Y`, graph type `h` means that the
 `Y`-coordinates approach each other and `d_T(target, h • source) → 0` (manuscript l.546). -/
@@ -179,7 +179,7 @@ theorem sheet_apply_ne_zero {g : Γ} {u : Matrix B A ℚ} {p : B × Γ} {q : A �
 
 @[simp]
 theorem sheet_zero (g : Γ) : sheet g (0 : Matrix B A ℚ) = 0 := by
-  ext; simp
+  ext; simp only [sheet_apply, Matrix.zero_apply, ite_self]
 
 theorem sheet_add (g : Γ) (u v : Matrix B A ℚ) : sheet g (u + v) = sheet g u + sheet g v := by
   ext p q; by_cases hq : q.2 = p.2 * g <;> simp [hq]
@@ -199,9 +199,9 @@ theorem sheet_one_one [DecidableEq A] : sheet (1 : Γ) (1 : Matrix A A ℚ) = 1 
   ext ⟨b, s'⟩ ⟨a, s⟩
   simp only [sheet_apply, mul_one, Matrix.one_apply, Prod.mk.injEq]
   by_cases hs : s = s'
-  · subst hs; simp
+  · subst hs; simp only [↓reduceIte, and_true]
   · have : s' ≠ s := Ne.symm hs
-    simp [hs, this]
+    simp only [hs, ↓reduceIte, this, and_false]
 
 /-- Sheet shifts compose: `(w ⊗ R_{g⁻¹})(u ⊗ R_{h⁻¹}) = wu ⊗ R_{(gh)⁻¹}`. -/
 theorem sheet_mul [Fintype B] [Fintype Γ] (g h : Γ) (w : Matrix C B ℚ) (u : Matrix B A ℚ) :
@@ -231,12 +231,13 @@ theorem eq_sum_sheet [Fintype Γ] {m n : ℕ} {u : Matrix (Fin n × Γ) (Fin m �
   rw [Matrix.sum_apply, Finset.sum_eq_single (s'⁻¹ * s)]
   · have := hu s' (k', 1) (k, s'⁻¹ * s)
     simp only [mul_one, mul_inv_cancel_left] at this
-    simp [this]
+    simp only [this, sheet_apply, mul_inv_cancel_left, ↓reduceIte, of_apply]
   · intro g _ hg
     rw [sheet_apply, ite_eq_right]
     rintro rfl
     exact hg (by simp)
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, sheet_apply, mul_inv_cancel_left, ↓reduceIte,
+      of_apply, IsEmpty.forall_iff]
 
 variable {H X : Type*} [Group H] [MulAction H X] [PseudoEMetricSpace X]
 
@@ -256,7 +257,8 @@ theorem prop_sheet [IsIsometricSMul H X] (ρ : Γ →* H) (g : Γ) (u : Matrix B
         = edist (target p.1) (ρ g • source q.1) := by
           rw [sheetLabel, sheetLabel, hq, map_mul, ← smul_smul, edist_smul_left]
       _ ≤ _ := edist_le_graphProp hu
-  · have : sheet g u (b, 1) (a, g) ≠ 0 := by simpa using hba
+  · have : sheet g u (b, 1) (a, g) ≠ 0 := by simpa only [sheet_apply, one_mul, ↓reduceIte,
+      ne_eq] using hba
     simpa [sheetLabel] using edist_le_prop (source := sheetLabel ρ source)
       (target := sheetLabel ρ target) this
 
@@ -318,21 +320,22 @@ theorem smul (c : ℚ) (hu : IsGraphType g u) : IsGraphType g (c • u) :=
   tendsto_zero_of_le hu fun _ ↦ graphProp_smul_le _ c
 
 theorem neg (hu : IsGraphType g u) : IsGraphType g (-u) := by
-  simpa [IsGraphType] using hu
+  simpa only [IsGraphType, Pi.neg_apply, graphProp_neg] using hu
 
 theorem sub (hu : IsGraphType g u) (hu' : IsGraphType g u') : IsGraphType g (u - u') := by
-  simpa [sub_eq_add_neg] using hu.add hu'.neg
+  simpa only [sub_eq_add_neg] using hu.add hu'.neg
 
 end IsGraphType
 
 theorem isGraphType_one (M : AsymptoticObject π X) :
     IsGraphType (M := M) (N := M) 1 fun _ ↦ 1 :=
-  tendsto_zero_of_forall_eq_zero fun i ↦ by simp [prop_one]
+  tendsto_zero_of_forall_eq_zero fun i ↦ by simp only [Pi.one_apply, map_one, graphProp_one,
+      prop_one]
 
 /-- Type `1` is ordinary control of the orbit representatives. -/
 theorem isGraphType_one_iff {u : ScalarFamily M N} :
     IsGraphType 1 u ↔ Tendsto (fun i ↦ prop (u i) (M.label i) (N.label i)) atTop (𝓝 0) := by
-  simp [IsGraphType]
+  simp only [IsGraphType, Pi.one_apply, map_one, graphProp_one]
 
 namespace HasGraphType
 
@@ -361,12 +364,12 @@ theorem smul (c : ∀ i, J i → ℚ) (ha : HasGraphType τ a) :
 
 theorem neg (ha : HasGraphType τ a) : HasGraphType τ (fun i j ↦ -a i j) := by
   have : graphPropSeq τ (fun i j ↦ -a i j) = graphPropSeq τ a := funext fun i ↦ by
-    simp [graphPropSeq]
+    simp only [graphPropSeq, graphProp_neg]
   rwa [HasGraphType, this]
 
 theorem sub (ha : HasGraphType τ a) (ha' : HasGraphType τ a') :
     HasGraphType τ (fun i j ↦ a i j - a' i j) := by
-  simpa [sub_eq_add_neg] using ha.add ha'.neg
+  simpa only [sub_eq_add_neg] using ha.add ha'.neg
 
 end HasGraphType
 
@@ -413,7 +416,7 @@ theorem comp {v : ScalarFamily N P} (hu : IsGraphType g u) (hv : IsGraphType h v
 /-- **Duality inverts graph types.** -/
 theorem transpose (hu : IsGraphType g u) :
     IsGraphType (M := N) (N := M) (fun i ↦ (g i)⁻¹) (fun i ↦ (u i)ᵀ) := by
-  simpa [IsGraphType] using hu
+  simpa only [IsGraphType, map_inv, graphProp_transpose] using hu
 
 end IsGraphType
 
@@ -444,7 +447,7 @@ theorem prodComp {τ' : ∀ i, J' i → G i} {b : GraphFamily J' N P} (ha : HasG
 theorem transpose (ha : HasGraphType τ a) :
     HasGraphType (M := N) (N := M) (fun i j ↦ (τ i j)⁻¹) (fun i j ↦ (a i j)ᵀ) := by
   have : graphPropSeq (M := N) (N := M) (fun i j ↦ (τ i j)⁻¹) (fun i j ↦ (a i j)ᵀ) =
-      graphPropSeq τ a := funext fun i ↦ by simp [graphPropSeq]
+      graphPropSeq τ a := funext fun i ↦ by simp only [graphPropSeq, map_inv, graphProp_transpose]
   rwa [HasGraphType, this]
 
 end HasGraphType
@@ -521,12 +524,13 @@ theorem graphSum_id_apply (a : GraphFamily G M N) (ha : HasGraphType (fun _ ↦ 
     (p : Fin (N.rank i) × G i) (q : Fin (M.rank i) × G i) :
     (graphSum _ a ha).1 i p q = a i (p.2⁻¹ * q.2) p.1 q.1 := by
   rw [graphSum_val, Matrix.sum_apply, Finset.sum_eq_single (p.2⁻¹ * q.2)]
-  · simp
+  · simp only [id_eq, sheet_apply, mul_inv_cancel_left, ↓reduceIte]
   · intro g _ hg
     rw [sheet_apply, ite_eq_right]
     intro h
     exact hg (by simp [h])
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, id_eq, sheet_apply, mul_inv_cancel_left,
+      ↓reduceIte, IsEmpty.forall_iff]
 
 theorem graphSum_comp {τ' : ∀ i, J' i → G i} {a : GraphFamily J M N} {b : GraphFamily J' N P}
     (ha : HasGraphType τ a) (hb : HasGraphType τ' b) :
@@ -537,19 +541,19 @@ theorem graphSum_comp {τ' : ∀ i, J' i → G i} {a : GraphFamily J M N} {b : G
 
 theorem graphSum_add {a a' : GraphFamily J M N} (ha : HasGraphType τ a)
     (ha' : HasGraphType τ a') : graphSum τ a ha + graphSum τ a' ha' = graphSum τ _ (ha.add ha') :=
-  hom_ext fun i ↦ by simp [sheet_add, Finset.sum_add_distrib]
+  hom_ext fun i ↦ by simp only [add_val, graphSum_val, sheet_add, Finset.sum_add_distrib]
 
 theorem graphSum_smul {a : GraphFamily J M N} (ha : HasGraphType τ a) (c : ℚ) :
     c • graphSum τ a ha = graphSum τ _ (ha.smul fun _ _ ↦ c) :=
-  hom_ext fun i ↦ by simp [sheet_smul, Finset.smul_sum]
+  hom_ext fun i ↦ by simp only [smul_val, graphSum_val, Finset.smul_sum, sheet_smul]
 
 theorem graphSum_sub {a a' : GraphFamily J M N} (ha : HasGraphType τ a)
     (ha' : HasGraphType τ a') : graphSum τ a ha - graphSum τ a' ha' = graphSum τ _ (ha.sub ha') :=
-  hom_ext fun i ↦ by simp [sheet_sub, Finset.sum_sub_distrib]
+  hom_ext fun i ↦ by simp only [sub_val, graphSum_val, sheet_sub, Finset.sum_sub_distrib]
 
 theorem transpose_graphSum {a : GraphFamily J M N} (ha : HasGraphType τ a) :
     AsymptoticObject.transpose (graphSum τ a ha) = graphSum _ _ ha.transpose :=
-  hom_ext fun i ↦ by simp [Matrix.transpose_sum, sheet_transpose]
+  hom_ext fun i ↦ by simp only [transpose_val, graphSum_val, transpose_sum, sheet_transpose]
 
 /-- The averaged projector `E_i = q_i⁻¹ ∑_{g ∈ G_i} A_{g,i} ⊗ R_{g⁻¹}` of (10.2). -/
 def graphAverage (A : GraphFamily G M M) (hA : HasGraphType (fun _ ↦ id) A) : M ⟶ M :=
@@ -585,7 +589,7 @@ theorem supportDist_eq_iSup_label {Z : Set X} (hZ : ∀ h : H, h • Z = Z)
   refine le_antisymm (iSup_le fun b ↦ ?_) (iSup_le fun k ↦ ?_)
   · rw [fullLabel, infEDist_smul_of_invariant hZ]
     exact le_iSup (fun k ↦ infEDist (M.label i k) Z) b.1
-  · simpa using infEDist_le_supportDist (S := Z) (M := M) i (k, 1)
+  · simpa only [fullLabel_one] using infEDist_le_supportDist (S := Z) (M := M) i (k, 1)
 
 variable (π) in
 /-- Free sheets over a scalar object: the same orbit representatives and labels, (10.1). -/
@@ -630,7 +634,8 @@ omit [IsIsometricSMul H X] [∀ i, Fintype (G i)] in
 theorem scalarMatrix_comp (f : M ⟶ N) (g : N ⟶ P) (i : ℕ) :
     scalarMatrix π (f ≫ g).1 i = scalarMatrix π g.1 i * scalarMatrix π f.1 i := by
   ext k'' k
-  simp [scalarMatrix, Matrix.mul_apply, Fintype.sum_prod_type]
+  simp only [scalarMatrix, comp_val, Matrix.mul_apply, Fintype.sum_prod_type, Finset.univ_unique,
+      PUnit.default_eq_unit, Finset.sum_singleton, of_apply]
   rfl
 
 variable (π) in
@@ -672,7 +677,7 @@ def freeSheet : AsymptoticCategory (scalarHom H) X ⥤ AsymptoticCategory π X :
       simp only [AsymptoticObject.freeSheet_map, sheetHom_val]
       congr 1
       ext k' k
-      simp [scalarMatrix, hi]
+      simp only [scalarMatrix, hi, of_apply]
 
 theorem freeSheet_map_functor_map {M N : AsymptoticObject (scalarHom H) X} (f : M ⟶ N) :
     (freeSheet π).map (functor.map f) = functor.map ((AsymptoticObject.freeSheet π).map f) :=
@@ -816,7 +821,7 @@ theorem farProj_factors_through_reachBand (u : Matrix B A ℚ) (v : Matrix C B �
   rw [matrix_mul_factors_through_supported_rows _ v _ hsupp]
   congr 1
   ext b a
-  simp [farProj, diagonal_mul, b.2.1]
+  simp only [farProj, submatrix_apply, id_eq, diagonal_mul, b.2.1, ↓reduceIte, one_mul]
 
 /-- **Lemma 9.1 for graph words**: after the sheet shift the factorization persists, the total
 translation splitting into the prefix and suffix translations. -/
@@ -928,16 +933,19 @@ theorem blockIncl_transpose_mul {R : ℕ → Type*} [∀ i, Fintype (R i)] [∀ 
   · by_cases hj : j' = j
     · subst hj
       by_cases hb : b' = b
-      · subst hb; simp
+      · subst hb; simp only [Equiv.symm_apply_apply, ↓reduceIte, one_apply_eq]
       · have : b ≠ b' := Ne.symm hb
-        simp [hb, this]
+        simp only [Equiv.symm_apply_apply, ↓reduceIte, Prod.mk.injEq, this, and_false, ne_eq, hb,
+            not_false_eq_true, one_apply_ne]
     · have : j ≠ j' := Ne.symm hj
-      simp [hj, this]
+      simp only [Equiv.symm_apply_apply, ↓reduceIte, Prod.mk.injEq, this, false_and, hj,
+          Matrix.zero_apply]
   · intro x _ hx
     rw [ite_eq_right]
     rintro h
     exact hx (by rw [← h, Equiv.apply_symm_apply])
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, Equiv.symm_apply_apply, ↓reduceIte,
+      Prod.mk.injEq, ite_eq_right_iff, one_ne_zero, imp_false, not_and, IsEmpty.forall_iff]
 
 end AsymptoticObject
 
@@ -1004,7 +1012,7 @@ theorem exists_band_factorization (hZ : ∀ h : H, h • Z = Z) {B : ℕ → Typ
       erw [Matrix.mul_assoc, ← Matrix.mul_assoc (blockIncl i j')ᵀ]
       rw [blockIncl_transpose_mul, ite_eq_right hj',
         Matrix.zero_mul, Matrix.mul_zero, sheet_zero]
-    · simp
+    · simp only [Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff]
   · refine tendsto_zero_of_forall_eq_zero fun i ↦ ?_
     rw [supportDist_eq_iSup_label hZ]
     exact le_antisymm (iSup_le fun k ↦ (infEDist_zero_of_mem (hband i _ (Subtype.prop _))).le)

@@ -2555,7 +2555,7 @@ private theorem smul_def (a : D3) (x : Z3Vec) :
 
 private instance : Countable D3 :=
   Function.Injective.countable (f := fun a : D3 ↦ (a.sgn, a.shift)) fun a b h ↦ by
-    cases a; cases b; simp_all
+    cases a; cases b; simp_all only [Prod.mk.injEq]
 
 private instance : Infinite D3 :=
   Infinite.of_injective (fun n : ℕ ↦ (⟨false, e n⟩ : D3)) fun i j h ↦ by
@@ -3181,7 +3181,7 @@ private theorem smul_def (g : AD3) (p : Z3Vec × Z3Vec) :
 
 private instance : Countable AD3 :=
   Function.Injective.countable (f := fun g : AD3 ↦ (g.dx, g.dy)) fun a b h ↦ by
-    cases a; cases b; simp_all
+    cases a; cases b; simp_all only [Prod.mk.injEq]
 
 private instance : Infinite AD3 :=
   Infinite.of_injective (fun n : ℕ ↦ (⟨e n, 1⟩ : AD3)) fun i j h ↦ by

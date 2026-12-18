@@ -1438,7 +1438,7 @@ def sigmaGroup : AddSubgroup (∀ q, Fiber q) where
     exact (hx.union hy).mono fun q hq ↦ by
       by_contra h
       apply hq
-      simp_all
+      simp_all only [ne_eq, mem_ofPred_eq, Pi.add_apply, mem_union, not_or, not_not, add_zero]
   neg_mem' := by intro x hx; simpa only [ne_eq, mem_ofPred_eq, Pi.neg_apply, neg_eq_zero] using hx
 
 private theorem tight : CountablyTightSpace sigmaGroup :=
@@ -2022,7 +2022,7 @@ lemma compact_K : @IsCompact H first (K : Set H) := by
       refine ⟨(g.e,g.z),?_⟩
       have h : g.d = 0 := hg
       cases g
-      simp_all [f]
+      simp_all only [SetLike.mem_coe, f]
   rw [← he]
   exact isCompact_range hf
 

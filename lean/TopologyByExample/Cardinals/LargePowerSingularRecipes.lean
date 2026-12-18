@@ -83,7 +83,7 @@ private theorem first_bound (s : ℕ → I) : ∃ i : I, ∀ j, j < i ↔ ∃ n,
       rw [Ordinal.cof_toType, Cardinal.isRegular_aleph_one.cof_ord]
     have hn : ¬ IsCofinal (range s) := by
       intro he
-      have hw : (ℵ₀ : Cardinal.{0}) < aleph 1 := by simp
+      have hw : (ℵ₀ : Cardinal.{0}) < aleph 1 := by simp only [lt_aleph_one_iff, Std.le_refl]
       exact hw.not_ge (hc.ge.trans ((Order.cof_le he).trans (mk_range_le.trans_eq mk_nat)))
     obtain ⟨i, hi⟩ := not_isCofinal_iff.mp hn
     exact ⟨i, fun n ↦ hi _ (mem_range_self n)⟩
@@ -256,7 +256,7 @@ private theorem bound_group {I : Type} (t : Shape) (b : I → Box s)
     choose y hy using ho
     obtain ⟨z⟩ := (inferInstance : Nonempty (Point s))
     let w (l : ℕ) := if h : l ∈ t.1 then y ⟨l, h⟩ else z
-    have hw (a : t.1) : w a = y a := by simp [w, a.property]
+    have hw (a : t.1) : w a = y a := by simp only [a.property, ↓reduceDIte, Subtype.coe_eta, w]
     refine hd i j ⟨w, hx' i _ (fun a ↦ ?_), hx' j _ (fun a ↦ ?_)⟩
     · rw [hw]
       exact hy a _ (hx i a) (fun l ↦ hf ⟨a, l⟩)
@@ -406,7 +406,7 @@ instance : T2Space (Point S) :=
 
 omit [TopologicalSpace X] [T2Space X] in
 theorem removed_lim {a : X} (ha : a ∈ S) :
-    removed S (a, lim) = seqSet a := by simp [removed, ha]
+    removed S (a, lim) = seqSet a := by simp only [removed, ha, and_self, ↓reduceIte]
 
 omit [TopologicalSpace X] [T2Space X] in
 theorem not_removed (x : X × K) : x ∉ removed S x := by
@@ -1085,7 +1085,7 @@ private theorem small_tests (h : aleph 1 ≤ μ) (f : Family μ) :
   rcases x with ⟨t, a | s⟩
   · refine ⟨(t, .inl ⟨i, _, mem_range_self (a : f.B)⟩), ?_⟩
     ext y
-    simp [g, checkAt]
+    simp only [Subtype.exists, exists_and_right, mem_ofPred_eq, checkAt, g]
   exact ⟨(t, .inr s), rfl⟩
 
 private theorem node_basic (t : List ℕ) (b : f.anchors) (n : ℕ) :

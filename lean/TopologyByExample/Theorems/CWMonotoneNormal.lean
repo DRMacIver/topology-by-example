@@ -140,11 +140,11 @@ private abbrev E (n : ℕ) := Fin n → ℝ
 private def radial {n : ℕ} (v : E n) (t : I) := max ‖v‖ (t : ℝ) • normalize v
 
 private lemma radial_zero {n : ℕ} (v : E n) : radial v 0 = v := by
-  simp [radial, norm_smul_normalize]
+  simp only [radial, Icc.coe_zero, norm_nonneg, sup_of_le_left, norm_smul_normalize]
 
 private lemma radial_one {n : ℕ} {v : E n} (hv : v ∈ closedBall (0 : E n) 1) :
     radial v 1 = normalize v := by
-  simp [radial, max_eq_right (mem_closedBall_zero_iff.mp hv)]
+  simp only [radial, Icc.coe_one, max_eq_right (mem_closedBall_zero_iff.mp hv), one_smul]
 
 private lemma radial_sphere {n : ℕ} {v : E n} (hv : v ∈ sphere (0 : E n) 1) (t : I) :
     radial v t = v := by
@@ -324,9 +324,10 @@ private lemma stationary {y : X} {t : I} (ht : t.val ≤ delay ((owner y).1 + 1)
   have ht' := ht.trans (delay_mono (Nat.le_succ n))
   rw [plan_eq b i hv]
   split
-  · simp [seedRoute, line, tick_zero ht]
+  · simp only [seedRoute, line, tick_zero ht, Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero]
   split
-  · simp [collar, ht', tick_zero ht, radial_zero]
+  · simp only [collar, ne_eq, Subtype.forall, mem_Icc, forall_and_index, ht', ↓reduceIte,
+      tick_zero ht, radial_zero]
   rfl
 
 private lemma seed_lift (i : Index X n) (hn : n ≤ (owner b.x).1) {v : E n}
@@ -381,7 +382,8 @@ private lemma collar_active (i : Index X n) (hn : (owner b.x).1 < n) {v : E n}
   · rw [collar_lift b i hn hv h]
     rfl
   rw [not_ne_iff.mp h, plan_eq b i (mem_ball_self one_pos)]
-  simp [not_le.mpr hn]
+  simp only [not_le.mpr hn, ↓reduceIte, ne_eq, not_true_eq_false, normalize_zero_eq_zero,
+      Subtype.forall, mem_Icc, forall_and_index, false_and]
 
 omit [T2Space X] in
 private lemma line_mem (i : Index X n) {v : E n} (hv : v ∈ small b i) (t : I) :
@@ -403,7 +405,8 @@ private lemma stays (y : X) (h : (plan b y).active) :
       rw [core_eq b i hn hv]
       constructor
       · have hx := (small_exists b i).choose_spec.2.2.2.2.2 ⟨_, ha⟩
-        simpa [seedRoute, line, tick_one hd] using (inverse_mem hx).2
+        simpa only [seedRoute, line, tick_one hd, Icc.coe_one, sub_self, zero_smul, one_smul,
+            zero_add] using (inverse_mem hx).2
       intro t
       have ht := line_mem b i ha (tick n t)
       exact (core_active b i hn ((small_exists b i).choose_spec.2.2.1 ht)).mpr ht
@@ -505,7 +508,9 @@ private lemma good_collar_open (i : Index X n) (hn : (owner b.x).1 < n)
     convert (isClosedMap_fst_of_compactSpace _ (b.op.isClosed_compl.preimage hr)).isOpen_compl
       using 1
     ext v
-    simp [mem_image]
+    simp only [Subtype.forall, mem_Icc, forall_and_index, mem_ofPred_eq, preimage_compl,
+        mem_compl_iff, mem_image, mem_preimage, Prod.exists, exists_and_right, Subtype.exists,
+        exists_eq_right, not_exists, not_not]
   convert ho.isOpenMap_subtypeVal _ (hc.inter hu) using 1
   ext v
   rw [show v ∈ Chosen b i ↔ _ from collar_active b i hn v.property]
@@ -763,7 +768,8 @@ private lemma collar_open (i : Index X n) (hn : (owner b.x).1 < n)
     convert (h.preimage (target_cont i hf he)).isOpen_compl using 1
     ext v
     have hb : phi i (normalize (f v)) ∈ skeletonLT (univ : Set X) n := boundary i (he v)
-    simp [hb]
+    simp only [mem_ofPred_eq, preimage_sdiff, preimage_ofPred_eq, mem_compl_iff, mem_sdiff,
+        mem_preimage, SetLike.mem_coe, hb, true_and, not_not]
   have hs : IsOpen {v : D | safe b i (f v) (1 - ‖f v‖)} :=
     safe_open b i hf (continuous_const.sub hf.norm)
   convert ho.isOpenMap_subtypeVal _ (hs.inter hc) using 1

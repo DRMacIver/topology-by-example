@@ -309,7 +309,7 @@ private theorem advance {δ : Ω} (hEq : Step e L A B Eq δ) (hGt : Step e L A B
   cases hx₁ : (L₁.sort (· ≤ ·)).getLast? with
   | none => exact absurd (List.getLast?_eq_none_iff.1 hx₁) (sort_ne_nil hL₁ne)
   | some x₁ =>
-  have hx₁L : x₁ ∈ L₁ := by simpa using List.mem_of_getLast? hx₁
+  have hx₁L : x₁ ∈ L₁ := by simpa only [Finset.mem_sort] using List.mem_of_getLast? hx₁
   have hy₂L : y₂ ∈ L₂ := by
     rw [← Finset.mem_sort (· ≤ ·), hr₂]
     exact List.mem_cons_self
@@ -556,7 +556,7 @@ private theorem exists_data :
   by_contra! h
   have hb (α : Ω) : e (α, n) ≤ γ := by
     by_contra! ht
-    simpa using h (e (α, n)) ht
+    simpa only [Equiv.symm_apply_apply, lt_self_iff_false] using h (e (α, n)) ht
   have := (OmegaOne.countable_Iic γ).to_subtype
   have hinj : Function.Injective (fun α : Ω ↦ (⟨e (α, n), hb α⟩ : Iic γ)) :=
     fun _ _ he ↦ congrArg Prod.fst (e.injective (congrArg Subtype.val he))
@@ -616,7 +616,8 @@ private theorem approximate {I : Type} [Finite I] {z : I → UnitAddCircle}
   refine ⟨m, hm, fun i ↦ ?_⟩
   have h := Metric.mem_ball.mp ((mem_iInter.mp hmem) i)
   rw [← dist_add_left (-y i), neg_add_cancel]
-  simpa using h
+  simpa only [dist_zero_right, gt_iff_lt, Pi.add_apply, Equiv.symm_apply_apply, Pi.smul_apply,
+      Function.comp_apply] using h
 
 variable {k l : ℕ} {d : Ω → ℕ} {ε : ℕ → ℝ} {z : Ω × ℕ × ℕ → UnitAddCircle}
 
@@ -784,8 +785,8 @@ abbrev Rows := Ω →₀ Row
 /-- Dot product with a fixed vector, as an additive map. -/
 def dot (w : Row) : Row →+ ZMod 2 where
   toFun v := v.1 * w.1 + v.2 * w.2
-  map_zero' := by simp
-  map_add' x y := by simp [add_mul, add_add_add_comm]
+  map_zero' := by simp only [Prod.fst_zero, zero_mul, Prod.snd_zero, add_zero]
+  map_add' x y := by simp only [Prod.fst_add, add_mul, Prod.snd_add, add_add_add_comm]
 
 /-- A nonzero row can give either bit even when the color must be nonzero. -/
 theorem exists_color : ∀ v : Row, v ≠ 0 → ∀ b : ZMod 2, ∃ w : Color, dot w.val v = b := by
@@ -807,7 +808,8 @@ theorem test_single (α β : Ω) (v : Row) :
 /-- Basic subgroups of the degree and test topology. -/
 def basic (n : ℕ) (F : Finset Ω) : AddSubgroup Rows where
   carrier := {x | (∀ α ∈ x.support, n ≤ d α) ∧ ∀ β ∈ F, test c β x = 0}
-  zero_mem' := by simp
+  zero_mem' := by simp only [Finsupp.mem_support_iff, ne_eq, mem_ofPred_eq, Finsupp.coe_zero,
+      Pi.zero_apply, not_true_eq_false, IsEmpty.forall_iff, implies_true, map_zero, and_self]
   add_mem' := by
     intro x y hx hy
     constructor

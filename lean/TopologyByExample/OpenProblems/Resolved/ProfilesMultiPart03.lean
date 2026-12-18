@@ -2805,7 +2805,7 @@ lemma uniqueSequentialLimitsSpace : UniqueSequentialLimitsSpace TwoApexStar := b
       | arm _ _ s =>
         have h1 : 1 - δ < (s : ℝ) := hx1.2
         have h2 : (s : ℝ) < (t : ℝ) + δ := hx2.2.2.2
-        dsimp [δ] at h1 h2
+        dsimp only [δ] at h1 h2
         linarith
   | arm b₁ r₁ t₁ =>
     cases b with
@@ -2841,7 +2841,7 @@ lemma uniqueSequentialLimitsSpace : UniqueSequentialLimitsSpace TwoApexStar := b
       | arm _ _ s =>
         have h1 : (s : ℝ) < (t₁ : ℝ) + δ := hx1.2.2.2
         have h2 : 1 - δ < (s : ℝ) := hx2.2
-        dsimp [δ] at h1 h2
+        dsimp only [δ] at h1 h2
         linarith
     | arm b₂ r₂ t₂ =>
       by_cases hbr : b₁ = b₂ ∧ r₁ = r₂
@@ -2862,7 +2862,7 @@ lemma uniqueSequentialLimitsSpace : UniqueSequentialLimitsSpace TwoApexStar := b
           have hlt : |(t₁ : ℝ) - (t₂ : ℝ)| < 2 * δ := by
             rw [abs_lt]
             constructor <;> linarith [hx1.2.2.1, hx1.2.2.2, hx2.2.2.1, hx2.2.2.2]
-          dsimp [δ] at hlt
+          dsimp only [δ] at hlt
           linarith
       · refine hsep (armNbhd b₁ r₁ 0 1) (armNbhd b₂ r₂ 0 1)
           (isOpen_armNbhd b₁ r₁ 0 1) (isOpen_armNbhd b₂ r₂ 0 1)

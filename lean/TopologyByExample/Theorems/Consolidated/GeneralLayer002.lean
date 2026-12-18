@@ -229,7 +229,8 @@ lemma flip_ne (x : Space) : flip x ≠ x := by
   obtain ⟨⟨n, b⟩, k⟩ := x
   intro h
   have := congrArg idx h
-  simp [flip, mk, idx] at this
+  simp only [idx, flip, mk, Prod.mk.injEq, Bool.not_eq_eq_eq_not, Bool.eq_not_self,
+      and_false] at this
 
 /-- `flipOn S` is an involution. -/
 lemma flipOn_flipOn (S : Set ℕ) (x : Space) : flipOn S (flipOn S x) = x := by
@@ -571,7 +572,7 @@ theorem isDensityZero_image_of_le_add {s : Set ℕ} (hs : IsDensityZero s) {e : 
     (countBelow_div_le (f := fun n ↦ (countBelow s n : ℝ) + d) fun n ↦ by
       exact_mod_cast hbound n) ?_
   simp only [add_div]
-  simpa using hs.add (tendsto_const_div_atTop_nhds_zero_nat (d : ℝ))
+  simpa only [add_zero] using hs.add (tendsto_const_div_atTop_nhds_zero_nat (d : ℝ))
 
 /-- The bijection of Appert space given by a permutation of `ℕ`. -/
 def permEquiv (σ : Equiv.Perm ℕ) : Equiv.Perm TopologyByExample.Appert :=
@@ -606,7 +607,7 @@ def permHomeomorph (σ : Equiv.Perm ℕ) (d : ℕ) (h0 : σ 0 = 0) (h1 : ∀ k, 
       ext x
       have hx : permEquiv σ (permEquiv σ.symm x) = x := by
         change equivNat.symm (σ (σ.symm (equivNat x))) = x
-        simp
+        simp only [Equiv.apply_symm_apply, Equiv.symm_apply_apply]
       simp only [mem_preimage, hx]
     rw [← hs]
     exact isOpen_preimage_permEquiv σ.symm d h0' (by simpa using h1) h
@@ -665,7 +666,8 @@ def tent (c : E) (r : ℝ) (u : E) : ℝ := max 0 (1 - ‖u - c‖ / r)
 lemma continuous_tent (c : E) (r : ℝ) : Continuous (tent c r) := by
   unfold tent; fun_prop
 
-lemma tent_self (c : E) (r : ℝ) : tent c r c = 1 := by simp [tent]
+lemma tent_self (c : E) (r : ℝ) : tent c r c = 1 := by simp only [tent, sub_self, norm_zero,
+    zero_div, sub_zero, zero_le_one, sup_of_le_right]
 
 lemma tent_eq_zero (c : E) {r : ℝ} (hr : 0 < r) {u : E} (hu : r ≤ ‖u - c‖) :
     tent c r u = 0 :=
@@ -679,7 +681,8 @@ lemma abs_tent_sub_le (c : E) {r : ℝ} (hr : 0 < r) (u u' : E) :
   rw [show (1 - ‖u - c‖ / r) - (1 - ‖u' - c‖ / r) = (‖u' - c‖ - ‖u - c‖) / r by ring,
     abs_div, abs_of_pos hr]
   refine div_le_div_of_nonneg_right ?_ hr.le
-  simpa [norm_sub_rev u u'] using abs_norm_sub_norm_le (u' - c) (u - c)
+  simpa only [norm_sub_rev u u',
+      sub_sub_sub_cancel_right] using abs_norm_sub_norm_le (u' - c) (u - c)
 
 variable [NormedSpace ℝ E] [CompleteSpace E]
 
@@ -700,7 +703,8 @@ def tentHomeomorph (c : E) {r : ℝ} (hr : 0 < r) (w : E) (hw : ‖w‖ < r) : E
       · exact Or.inl h
       · refine Or.inr ?_
         have h1 : ‖((ContinuousLinearEquiv.refl ℝ E).symm : E →L[ℝ] E)‖₊ = 1 := by
-          simp
+          simp only [ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.coe_refl,
+              ContinuousLinearMap.nnNorm_id]
         rw [h1, inv_one, Real.toNNReal_lt_one]
         exact (div_lt_one hr).2 hw)
 
@@ -915,7 +919,7 @@ def discreteRealEquiv (e : ℝ ≃ ℝ) : DiscreteReal ≃ DiscreteReal :=
 theorem discreteRealEquiv_symm_apply (e : ℝ ≃ ℝ) (x : ℝ) :
     discreteRealEquiv e ((WithTopology.equiv ℝ ⊥).symm x) =
       (WithTopology.equiv ℝ ⊥).symm (e x) := by
-  simp [discreteRealEquiv]
+  simp only [discreteRealEquiv, Equiv.trans_apply, Equiv.apply_symm_apply]
 
 /-- The homeomorphism of `OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool` induced by a
 permutation of the discrete reals (extended by fixing the new point) and a permutation of
@@ -1031,7 +1035,7 @@ theorem quarterHomeo_apply_of_le {t : I} (ht : t.val ≤ 1 / 2) :
 theorem quarterHomeo_iterate_half (n : ℕ) :
     ((quarterHomeo : I → I)^[n] halfI).val = 1 / 2 / 2 ^ n := by
   induction n with
-  | zero => simp [halfI]
+  | zero => simp only [halfI, one_div, iterate_zero, id_eq, pow_zero, div_one]
   | succ n ih =>
     rw [iterate_succ_apply', quarterHomeo_apply_of_le, ih, pow_succ, div_div]
     rw [ih]
@@ -1128,7 +1132,7 @@ theorem toFun_toFun (φ ψ : I ≃ₜ I) (h0 : φ 0 = 0) (hψ : ∀ t, ψ (φ t)
   | loopPt r => rfl
   | stemPt r =>
     change toFun ψ (stem (φ ⟨r.val, r.property.1.le, r.property.2⟩)) = _
-    have hψ0 : ψ 0 = 0 := by simpa [h0] using hψ 0
+    have hψ0 : ψ 0 = 0 := by simpa only [h0] using hψ 0
     rw [toFun_stem ψ hψ0, hψ, stem_of_pos r.property.1]
 
 /-- The autohomeomorphism of the tadpole reparametrizing the stem by a `0`-fixing `φ`. -/
@@ -1188,10 +1192,10 @@ namespace KHinge
 def hinge (a c x : ℝ) : ℝ := min x a + c * max (x - a) 0
 
 theorem hinge_of_le {a c x : ℝ} (hx : x ≤ a) : hinge a c x = x := by
-  simp [hinge, hx, sub_nonpos.2 hx]
+  simp only [hinge, hx, inf_of_le_left, sub_nonpos.2 hx, sup_of_le_right, mul_zero, add_zero]
 
 theorem hinge_of_ge {a c x : ℝ} (hx : a ≤ x) : hinge a c x = a + c * (x - a) := by
-  simp [hinge, hx, sub_nonneg.2 hx]
+  simp only [hinge, hx, inf_of_le_right, sub_nonneg.2 hx, sup_of_le_left]
 
 theorem hinge_hinge {a c : ℝ} (hc : 0 < c) (x : ℝ) : hinge a c⁻¹ (hinge a c x) = x := by
   rcases le_total x a with hx | hx
@@ -1233,13 +1237,13 @@ def homeo (a c : ℝ) (ha : 1 ≤ a) (hc : 0 < c) : KTopology ≃ₜ KTopology w
   continuous_toFun := by
     let h : ℝ ≃ₜ ℝ :=
       { toFun := hinge a c, invFun := hinge a c⁻¹, left_inv := hinge_hinge hc
-        right_inv := fun x ↦ by simpa using hinge_hinge (inv_pos.2 hc) x
+        right_inv := fun x ↦ by simpa only [inv_inv] using hinge_hinge (inv_pos.2 hc) x
         continuous_toFun := continuous_hinge a c, continuous_invFun := continuous_hinge a c⁻¹ }
     exact continuous_conj h fun x hx ↦ hinge_of_le ((le_one_of_mem_kSet hx).trans ha)
   continuous_invFun := by
     let h : ℝ ≃ₜ ℝ :=
       { toFun := hinge a c⁻¹, invFun := hinge a c
-        left_inv := fun x ↦ by simpa using hinge_hinge (inv_pos.2 hc) x
+        left_inv := fun x ↦ by simpa only [inv_inv] using hinge_hinge (inv_pos.2 hc) x
         right_inv := hinge_hinge hc
         continuous_toFun := continuous_hinge a c⁻¹, continuous_invFun := continuous_hinge a c }
     exact continuous_conj h fun x hx ↦ hinge_of_le ((le_one_of_mem_kSet hx).trans ha)
@@ -1285,9 +1289,9 @@ def icoPow (s : ℝ) (hs : 0 < s) : Ico (0 : ℝ) 1 ≃o Ico (0 : ℝ) 1 where
 def lexMap (e : Ico (0 : ℝ) 1 ≃o Ico (0 : ℝ) 1) : LongRay ≃o LongRay where
   toFun x := toLex ((ofLex x).1, e (ofLex x).2)
   invFun x := toLex ((ofLex x).1, e.symm (ofLex x).2)
-  left_inv x := by simp
-  right_inv x := by simp
-  map_rel_iff' {x y} := by simp [Prod.Lex.le_iff]
+  left_inv x := by simp only [ofLex_toLex, OrderIso.symm_apply_apply, Prod.mk.eta, toLex_ofLex]
+  right_inv x := by simp only [ofLex_toLex, OrderIso.apply_symm_apply, Prod.mk.eta, toLex_ofLex]
+  map_rel_iff' {x y} := by simp only [Equiv.coe_fn_mk, Prod.Lex.le_iff, ofLex_toLex, map_le_map_iff]
 
 end LongRaySlide
 
@@ -1353,7 +1357,7 @@ def homeo (p : Equiv.Perm ℕ) : MetricFan ≃ₜ MetricFan where
   toFun := toFun p
   invFun := toFun p.symm
   left_inv := toFun_toFun p
-  right_inv x := by simpa using toFun_toFun p.symm x
+  right_inv x := by simpa only [Equiv.symm_symm] using toFun_toFun p.symm x
   continuous_toFun := continuous_toFun p
   continuous_invFun := continuous_toFun p.symm
 
@@ -1371,12 +1375,12 @@ def shift : Equiv.Perm ℕ :=
 
 theorem shift_apply (k : ℕ) :
     Equiv.intEquivNat.symm (shift k) = Equiv.intEquivNat.symm k + 1 := by
-  simp [shift]
+  simp only [shift, Equiv.trans_apply, Equiv.coe_addRight, Equiv.symm_apply_apply]
 
 theorem shift_iterate (n k : ℕ) :
     Equiv.intEquivNat.symm ((shift : ℕ → ℕ)^[n] k) = Equiv.intEquivNat.symm k + n := by
   induction n with
-  | zero => simp
+  | zero => simp only [iterate_zero, id_eq, CharP.cast_eq_zero, add_zero]
   | succ n ih =>
     rw [iterate_succ_apply', shift_apply, ih]
     push_cast; ring
@@ -1391,7 +1395,7 @@ theorem metricFan_not_finiteHomeomorphismGroup : ¬FiniteHomeomorphismGroup Metr
   change FanPerm.toFun (Equiv.swap 0 (n + 1)) (MetricFan.pt 0 0) =
     FanPerm.toFun (Equiv.swap 0 (k + 1)) (MetricFan.pt 0 0) at h
   rw [FanPerm.toFun_pt_zero, FanPerm.toFun_pt_zero, MetricFan.pt_inj] at h
-  simpa using h.2
+  simpa only [Equiv.swap_apply_left, Nat.add_right_cancel_iff] using h.2
 
 /-- The metric fan does not have a torsion homeomorphism group. -/
 theorem metricFan_not_torsionHomeomorphismGroup : ¬TorsionHomeomorphismGroup MetricFan := by
@@ -1552,10 +1556,11 @@ private theorem exists_dense_countable_gdelta [Nonempty X] [SecondCountableTopol
 private theorem not_gdelta_of_countable_dense_real {D : Set ℝ} (hc : D.Countable)
     (hd : Dense D) : ¬IsGδ D := by
   intro hg
-  have heq : D ⊆ ⋃ x ∈ D, ({x} : Set ℝ) := by simp
+  have heq : D ⊆ ⋃ x ∈ D, ({x} : Set ℝ) := by simp only [biUnion_of_singleton, Std.le_refl]
   have hn := hg.dense_biUnion_interior_of_closed hd hc (fun x _ ↦ isClosed_singleton) heq
   have hz := hn (0 : ℝ)
-  simp [interior_singleton] at hz
+  simp only [interior_singleton, iUnion_empty, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+      mem_empty_iff_false] at hz
 
 /-- A second-countable, perfectly normal space covered by countably many closed nowhere dense
 sets cannot be countable dense homogeneous if it contains a continuously embedded real line. -/

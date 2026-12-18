@@ -213,7 +213,8 @@ open TopologyByExample
 theorem isSaturated_of_t1Space {X : Type*} [TopologicalSpace X] [T1Space X] (S : Set X) :
     IsSaturated S :=
   isSaturated_iff_forall_specLE.2 fun a ha b hab ↦ by
-    have hEq : a = b := by simpa [SpecLE] using hab
+    have hEq : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+        IsClosed.closure_eq, mem_singleton_iff] using hab
     exact hEq ▸ ha
 
 /-- A set containing a point all of whose open neighbourhoods are cofinite is compact. -/
@@ -230,7 +231,8 @@ theorem isCompact_of_mem_of_cofinite {X : Type*} [TopologicalSpace X] {p : X} {s
   by_cases hyU : y ∈ U i₀
   · exact mem_iUnion₂.2 ⟨i₀, Finset.mem_insert_self _ _, hyU⟩
   · refine mem_iUnion₂.2 ⟨j y, Finset.mem_insert_of_mem (Finset.mem_image_of_mem j ?_), hj y hy⟩
-    simp [hyU, hy]
+    simp only [Finite.mem_toFinset, mem_inter_iff, mem_compl_iff, hyU, not_false_eq_true, hy,
+        and_self]
 
 /-! ### `DenseIsolatedCofinite` -/
 
@@ -948,7 +950,8 @@ private theorem small_cover {G : Type} [TopologicalSpace G] {n : ℕ} (hG : Cove
       obtain ⟨hi, hy⟩ := mem_iUnion.mp hj
       exact ⟨j, hy, hi⟩
     have hle := (ncard_le_ncard he).trans ((ncard_image_le).trans (hord x))
-    simp at hle
+    simp only [ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin, add_le_add_iff_left,
+        Nat.not_ofNat_le_one] at hle
 
 /-- The image of a cube in a space of strictly lower covering dimension identifies
 two points on opposite faces. -/
@@ -1103,7 +1106,7 @@ theorem height [Zero ι] (i : ι) (t : I) : dist (spine i t) vertex = t := by
   change dist (segment i t) (segment i 0) = _
   unfold segment
   rw [(lp.isometry_single (E := fun _ : ι ↦ ℝ) (p := 1) i).dist_eq]
-  simp [abs_of_nonneg t.property.1]
+  simp only [Icc.coe_zero, dist_zero_right, Real.norm_eq_abs, abs_of_nonneg t.property.1]
 
 private theorem on_spine (x : Hedgehog ι) : ∃ i t, x = spine i t := by
   obtain ⟨i, t, ht⟩ := mem_iUnion.mp x.property
@@ -1148,7 +1151,7 @@ private theorem shrink_spine [Zero ι] {k : ℕ} (U : Fin k → Set (Hedgehog ι
   have hWo (a) : IsOpen (W a) := by
     apply ((ho a).preimage (continuous_spine i)).inter
     by_cases hab : a = b
-    · simp [hab]
+    · simp only [hab, true_or, ofPred_true, isOpen_univ]
     · simp only [hab, false_or]
       exact isOpen_lt continuous_const continuous_subtypeVal
   have hWc : (⋃ a, W a) = univ := by

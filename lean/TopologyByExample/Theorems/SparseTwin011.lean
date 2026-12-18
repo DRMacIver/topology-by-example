@@ -330,7 +330,7 @@ private theorem separating_coords {F : Set (Set Index)} (hc : F.Countable) :
   have hh : cut p ∈ s ↔ cut p ∈ t := by
     have hm := Set.ext_iff.mp (congrArg Subtype.val he) (cut p)
     change (cut p ∈ d.val ∧ cut p ∈ s) ↔ (cut p ∈ d.val ∧ cut p ∈ t) at hm
-    simpa [hd] using hm
+    simpa only [hd, true_and] using hm
   have hbad := (choose_x p.1 p.2 hp).choose_spec
   exact hbad (by simpa only [cut, dite_eq_left hp] using hh)
 
@@ -370,7 +370,8 @@ private theorem local_catalogue {f : Index → ℕ} {g : Index → Finset (Set I
   change ((∃ z, (trace d c, z) ∈ owners ∧ z ∈ c) ∨
     (¬ ∃ z, (trace d c, z) ∈ owners) ∧ b ∈ c) ↔ a ∈ c
   by_cases hr : c ∈ M
-  · simp [ho', hr, hroot c hc hr]
+  · simp only [ho', hr, not_true_eq_false, and_false, false_and, exists_const, not_false_eq_true,
+      hroot c hc hr, true_and, false_or]
   · have hh := (ho' a).mpr ⟨ha, hc, hr⟩
     have hunique {z} (hz : (trace d c, z) ∈ owners) : z = a := by
       obtain ⟨hza, hzc, _⟩ := (ho' z).mp hz
@@ -407,7 +408,7 @@ theorem exists_diagonal_of_rawCatalogue
   refine Iff.trans ?_ (htest c hc)
   constructor
   · rintro ⟨k', t', he, hv⟩
-    simpa [show k' = k from congrArg Prod.fst (code.injective he)] using hv
+    simpa only [show k' = k from congrArg Prod.fst (code.injective he)] using hv
   · exact fun hv ↦ ⟨k, t, rfl, hv⟩
 
 /-- A single transformer meets every countable colouring and finite set of constraints. -/
@@ -762,7 +763,7 @@ theorem finiteSupportKernel_bounded {ι α : Type*} (A : Set ι) (hA : ¬A.Count
         · exact Finset.insert_subset hi.2 (hri.trans (Finset.erase_subset _ _))
         · intro x hx hxC
           by_cases hxa : x = a
-          · simp [hxa]
+          · simp only [hxa, Finset.mem_insert, true_or]
           · exact Finset.mem_insert_of_mem (hCi x (Finset.mem_erase.mpr ⟨hxa, hx⟩) hxC)
       · push Not at hex
         refine ⟨∅, fun B hB C hC ↦ ?_⟩
@@ -822,7 +823,7 @@ private theorem exists_outside {X : Type} {s : Set X} (h : #s < #X) :
     ∃ x, x ∉ s := by
   by_contra! hall
   have : s = Set.univ := Set.eq_univ_of_forall hall
-  simp [this] at h
+  simp only [this, mk_univ, lt_self_iff_false] at h
 
 /-- A partial proper coloring of full cardinality, using any palette larger than
 each point's set of forbidden neighbors. -/
@@ -914,7 +915,7 @@ theorem separated_rows {X : Type} (F : X → Set X) (κ : Cardinal) (hF : ∀ x,
   let H : ℕ → Set X := Nat.rec ∅ fun i s => s ∪ T i
   have hH (n : ℕ) : #(↥(H n)) < r n := by
     induction n with
-    | zero => simpa [H] using (aleph0_pos.trans_le (hω.trans (hκ 0)))
+    | zero => simpa only [Nat.rec_zero, mk_eq_zero, H] using (aleph0_pos.trans_le (hω.trans (hκ 0)))
     | succ n ih =>
       exact (mk_union_le (H n) (T n)).trans_lt
         (add_lt_of_lt (hω.trans (hκ _)) (ih.trans (hr (Nat.lt_succ_self n)))
@@ -1026,7 +1027,7 @@ theorem countable_cofinal_free_set (X : Type) (F : X → Set X) (κ : Cardinal.{
     ∃ D : Set X, #D = #X ∧ ∀ x ∈ D, ∀ y ∈ D, x ≠ y → y ∉ F x := by
   classical
   let I := (Order.succ κ).ord.ToType
-  have hI : #I = Order.succ κ := by simp [I]
+  have hI : #I = Order.succ κ := by simp only [mk_toType, card_ord, I]
   have hκI : κ < #I := (Order.lt_succ κ).trans_eq hI.symm
   have : Nonempty I := (mk_ne_zero_iff).mp (aleph0_pos.trans (hω.trans_lt hκI)).ne'
   have hcof : κ < Order.cof I := by
@@ -1587,13 +1588,13 @@ def extend (g : U → U) (x : Y) : Y := by
 @[simp] theorem extend_apply_mem (g : U → U) (x : U) :
     extend g x = (g x : Y) := by
   classical
-  simp [extend, x.property]
+  simp only [extend, x.property, ↓reduceDIte, Subtype.coe_eta]
 
 /-- Every point outside the subspace is fixed. -/
 theorem extend_apply_notMem (g : U → U) {x : Y} (hx : x ∉ U) :
     extend g x = x := by
   classical
-  simp [extend, hx]
+  simp only [extend, hx, ↓reduceDIte]
 
 /-- The extension preserves membership of the subspace. -/
 @[simp] theorem extend_mem_iff (g : U → U) (x : Y) : extend g x ∈ U ↔ x ∈ U := by
@@ -1776,12 +1777,12 @@ theorem listProd_nil : listProd (φ := φ) [] = 1 := rfl
 @[simp]
 theorem listProd_cons (p : Σ i, G i) (l : List (Σ i, G i)) :
     listProd (φ := φ) (p :: l) = of p.1 p.2 * listProd l := by
-  simp [listProd]
+  simp only [listProd, List.map_cons, List.prod_cons]
 
 @[simp]
 theorem listProd_append (l l' : List (Σ i, G i)) :
     listProd (φ := φ) (l ++ l') = listProd l * listProd l' := by
-  simp [listProd]
+  simp only [listProd, List.map_append, List.prod_append]
 
 /-- A nonempty reduced list does not multiply out to an element of the base group. -/
 theorem IsReducedList.listProd_not_mem_range (hφ : ∀ i, Injective (φ i))
@@ -1793,7 +1794,7 @@ theorem IsReducedList.listProd_not_mem_range (hφ : ∀ i, Injective (φ i))
       (List.isChain_map _).1 hl.isChain⟩
   have hw : Reduced φ w := hl.not_mem_range
   have hprod : ofCoprodI w.prod = listProd (φ := φ) l := by
-    simp [w, CoprodI.Word.prod, listProd, map_list_prod, Function.comp_def]
+    simp only [CoprodI.Word.prod, map_list_prod, List.map_map, comp_def, ofCoprodI_of, listProd, w]
   have := hw.eq_empty_of_mem_range hφ (hprod ▸ hmem)
   exact hne (congrArg CoprodI.Word.toList this)
 
@@ -1825,7 +1826,8 @@ theorem lift_comp_injective {M : ι → Type*} [∀ i, Group (M i)] (f : ∀ i, 
       exact w.ne_one p hp (hf _ this)
     · simpa [l, Function.comp_def] using (List.isChain_map Sigma.fst).2 w.chain_ne
   have hprod : CoprodI.lift (fun i => (of (φ := φ) i).comp (f i)) w.prod = listProd l := by
-    simp [l, CoprodI.Word.prod, listProd, map_list_prod, Function.comp_def]
+    simp only [CoprodI.Word.prod, map_list_prod, List.map_map, comp_def, CoprodI.lift_of,
+        MonoidHom.coe_comp, comp_apply, listProd, l]
   by_contra hne
   have hlne : l ≠ [] := by
     intro hl0
@@ -1845,12 +1847,13 @@ theorem listProd_pow_ne_one (hφ : ∀ i, Injective (φ i)) {p q : Σ i, G i}
   have hprod : ∀ N, listProd (φ := φ) (List.replicate N l).flatten = listProd l ^ N := by
     intro N
     induction N with
-    | zero => simp
+    | zero => simp only [List.replicate_zero, List.flatten_nil, listProd_nil, pow_zero]
     | succ N ih => rw [List.replicate_succ, List.flatten_cons, listProd_append, ih, pow_succ']
   have hfst : ∀ N, ((List.replicate (N + 1) l).flatten.map Sigma.fst).IsChain (· ≠ ·) := by
     intro N
     induction N with
-    | zero => simpa using hl.isChain
+    | zero => simpa only [ne_eq, zero_add, List.replicate_one, List.flatten_cons, List.flatten_nil,
+        List.append_nil] using hl.isChain
     | succ N ih =>
       rw [List.replicate_succ, List.flatten_cons, List.map_append, List.isChain_append]
       refine ⟨hl.isChain, ih, ?_⟩
@@ -1870,7 +1873,8 @@ theorem listProd_pow_ne_one (hφ : ∀ i, Injective (φ i)) {p q : Σ i, G i}
     simp only [List.mem_flatten, List.mem_replicate] at hr
     obtain ⟨_, ⟨-, rfl⟩, hr⟩ := hr
     exact hl.not_mem_range r hr
-  · simp [List.replicate_succ, hl_def]
+  · simp only [Nat.succ_eq_add_one, hl_def, List.replicate_succ, List.flatten_cons,
+      List.cons_append, List.append_assoc, List.nil_append, ne_eq, reduceCtorEq, not_false_eq_true]
 
 theorem not_mem_range_of_mul_mem {i : ι} {x : G i} (hx : x ∉ (φ i).range) (h : H) :
     φ i h * x ∉ (φ i).range ∧ x * φ i h ∉ (φ i).range := by
@@ -1893,14 +1897,15 @@ theorem mem_factor_or_exists_reducedList [Nonempty ι] (hφ : ∀ i, Injective (
     have : (NormalWord.equiv (d := d)).symm w = g := (NormalWord.equiv (d := d)).symm_apply_apply g
     rw [← this]
     change w.prod = _
-    simp [NormalWord.prod, CoprodI.Word.prod, listProd, map_list_prod, Function.comp_def]
+    simp only [NormalWord.prod, CoprodI.Word.prod, map_list_prod, List.map_map, comp_def,
+        ofCoprodI_of, listProd]
   have hnot : ∀ p ∈ w.toList, p.2 ∉ (φ p.1).range := by
     intro p hp hmem
     apply w.ne_one p hp
     have hset : p.2 ∈ d.set p.1 := w.normalized p.1 p.2 hp
     have hc := (d.compl p.1).1 (a₁ := (⟨p.2, hmem⟩, ⟨1, d.one_mem p.1⟩))
       (a₂ := (⟨1, one_mem _⟩, ⟨p.2, hset⟩)) (by simp)
-    simpa using congrArg (fun z => (z.1 : G p.1)) hc
+    simpa only using congrArg (fun z => (z.1 : G p.1)) hc
   have hchain : (w.toList.map Sigma.fst).IsChain (· ≠ ·) :=
     (List.isChain_map Sigma.fst).2 w.chain_ne
   rcases hw : w.toList with _ | ⟨p, _ | ⟨q, r⟩⟩
@@ -1915,7 +1920,7 @@ theorem mem_factor_or_exists_reducedList [Nonempty ι] (hφ : ∀ i, Injective (
     · rintro x (_ | ⟨_, hx⟩)
       · exact (not_mem_range_of_mul_mem (hnot p (by simp [hw])) _).1
       · exact hnot x (by rw [hw]; exact List.mem_cons_of_mem _ hx)
-    · simpa [hw] using hchain
+    · simpa only [ne_eq, List.map_cons, List.isChain_cons_cons, hw] using hchain
     · rw [hg, hw]
       simp only [listProd_cons, map_mul, of_apply_eq_base, mul_assoc]
 
@@ -1947,7 +1952,8 @@ theorem exists_conj_cyclicallyReduced :
   simp only [List.map_cons, List.map_append, List.map_nil] at hchain
   have hnot := hl.not_mem_range
   rcases m with _ | ⟨r0, m1⟩
-  · simp at hchain
+  · simp only [ne_eq, List.map_nil, List.nil_append, List.isChain_cons_cons, not_true_eq_false,
+      List.IsChain.singleton, and_true] at hchain
   have hr0 : i ≠ r0.1 := by
     simp only [List.cons_append, List.map_cons, List.isChain_cons_cons] at hchain
     exact hchain.1
@@ -1962,7 +1968,7 @@ theorem exists_conj_cyclicallyReduced :
     -- absorb the base element into the last letter of `r0 :: m1`
     obtain ⟨m', ⟨k, z⟩, hm'⟩ : ∃ m' r, r0 :: m1 = m' ++ [r] := by
       rcases List.eq_nil_or_concat (r0 :: m1) with h0 | ⟨m', r, h1⟩
-      · simp at h0
+      · simp only [reduceCtorEq] at h0
       · exact ⟨m', r, by simpa using h1⟩
     have hnotm : ∀ r ∈ m' ++ [⟨k, z⟩], r.2 ∉ (φ r.1).range := by
       rw [← hm']
@@ -1977,7 +1983,8 @@ theorem exists_conj_cyclicallyReduced :
         · simp only [List.mem_singleton] at hr
           subst hr
           exact (not_mem_range_of_mul_mem hz' h).2
-      · have : (l'.map Sigma.fst) = ((r0 :: m1).map Sigma.fst) := by simp [hl', hm']
+      · have : (l'.map Sigma.fst) = ((r0 :: m1).map Sigma.fst) := by simp only [hl',
+          List.map_append, List.map_cons, List.map_nil, hm']
         rw [this]
         exact (List.isChain_append.1 htail).1
     have hprod : (of (φ := φ) i x)⁻¹ * listProd (⟨i, x⟩ :: (r0 :: m1 ++ [⟨i, y⟩])) *
@@ -1988,7 +1995,8 @@ theorem exists_conj_cyclicallyReduced :
     have hlen' : l'.length + 2 = n := by
       rw [← hlen]
       have := congrArg List.length hm'
-      simp [hl'] at this ⊢
+      simp only [List.length_cons, List.length_append, List.length_nil, zero_add,
+          Nat.add_right_cancel_iff, hl', List.cons_append] at this ⊢
       omega
     rcases m' with _ | ⟨r1, m''⟩
     · exact ⟨_, Or.inl ⟨k, z * φ k h, by rw [hprod, hl']; simp⟩⟩
@@ -2006,8 +2014,9 @@ theorem exists_conj_cyclicallyReduced :
       · exact hnot _ (by simp)
       · exact hnot _ (by simp [hr])
       · exact hz
-    · simpa using htail
-    · rw [hconj]; simp [mul_assoc]
+    · simpa only [ne_eq, List.map_cons, List.map_append, List.map_nil, List.cons_append] using htail
+    · rw [hconj]; simp only [listProd_cons, map_mul, mul_assoc, listProd_append, listProd_nil,
+        mul_one]
 
 /-- An amalgamated product of torsion-free groups along injective maps is torsion-free. -/
 theorem isMulTorsionFree [Nonempty ι] (hφ : ∀ i, Injective (φ i))

@@ -170,7 +170,7 @@ def finProd {G : Type*} [Monoid G] {k : ℕ} (w : Fin k → G) : G :=
 
 theorem finProd_succ {G : Type*} [Monoid G] {k : ℕ} (w : Fin (k + 1) → G) :
     finProd w = w 0 * finProd (fun i : Fin k ↦ w i.succ) := by
-  simp [finProd, List.ofFn_succ]
+  simp only [finProd, List.ofFn_succ, List.prod_cons]
 
 /-- Ordered product `f 0 (n₀) * ⋯ * f (k - 1) (n_{k - 1})` along the increasing enumeration of a
 `k`-element finset `s` (defaulting to `1` when `s.card ≠ k`). -/
@@ -241,7 +241,9 @@ theorem isCascadeLimit_prod_decomposition {G : Type*} [Group G] [TopologicalSpac
       filter_upwards [hAp] with n hn
       have h0 : orderedProd 1 f (insert n ∅) = z n := hz n hn
       have h1 : orderedProd 1 f (insert n ∅) = f 0 n := by
-        simp [orderedProd, finProd]
+        simp only [orderedProd, insert_empty_eq, Finset.card_singleton, ↓reduceDIte, finProd,
+            orderEmbOfFin_singleton, List.ofFn_succ, Fin.isValue, List.ofFn_zero, List.prod_cons,
+            List.prod_nil, mul_one]
       exact h1.symm.trans h0
     exact hzy.congr' (hfz.mono fun _ h ↦ h.symm)
   | k + 2, _, M, p, hp, hM, f, y, hy => by
@@ -283,10 +285,10 @@ theorem isCascadeLimit_prod_decomposition {G : Type*} [Group G] [TopologicalSpac
     refine ⟨Fin.cons (y * W⁻¹) w, ?_, ?_⟩
     · intro i
       refine Fin.cases ?_ (fun j ↦ ?_) i
-      · simpa using hf0
-      · simpa using hwlim j
+      · simpa only [Fin.cons_zero] using hf0
+      · simpa only [Fin.cons_succ] using hwlim j
     · rw [finProd_succ]
-      simp [W]
+      simp only [Fin.cons_zero, Fin.cons_succ, inv_mul_cancel_right, W]
 
 /-- If every sequence in `X` converges along some free ultrafilter on `ℕ`, then `X` is countably
 compact. -/
@@ -639,11 +641,11 @@ omit [TopologicalSpace X] in
 theorem push_injective : Function.Injective (push : Set X → Set (ClosedExtension X)) := by
   intro u v h
   have := congrArg (fun s ↦ σ ⁻¹' s) h
-  simpa [push] using this
+  simpa only [push, preimage_some_insert_point, preimage_some_image_some] using this
 
 omit [TopologicalSpace X] in
 theorem mem_push {x : X} {u : Set X} : (σ x : ClosedExtension X) ∈ push u ↔ x ∈ u := by
-  simp [push]
+  simp only [push, mem_insert_iff, some_ne_point, mem_image, some_inj, exists_eq_right, false_or]
 
 /-- If the closed extension of `X` wins a pointwise game, so does `X`. -/
 theorem wins_of_closedExtension (h : Wins .point r m (ClosedExtension X)) :
@@ -764,9 +766,9 @@ omit [TopologicalSpace X] in
 theorem height_coneMap (p : X × unitInterval) : height (coneMap p) = (p.2 : ℝ) := by
   unfold coneMap
   split_ifs with h
-  · simp
+  · simp only [height_of]
   · have : (p.2 : ℝ) = 0 := le_antisymm (not_lt.mp h) p.2.property.1
-    simp [this]
+    simp only [height_apex, this]
 
 theorem continuous_coneMap : Continuous (coneMap : X × unitInterval → UniformCone X) := by
   rw [continuous_iff_continuousAt]
@@ -785,12 +787,12 @@ theorem continuous_coneMap : Continuous (coneMap : X × unitInterval → Uniform
       have : V.domRestrict coneMap = of ∘ ρ := by
         funext p
         have hp : 0 < ((p.val.2 : unitInterval) : ℝ) := p.property
-        simp [Set.domRestrict, coneMap, hp, ρ]
+        simp only [domRestrict, coneMap, hp, ↓reduceDIte, Function.comp_apply, ρ]
       rw [this]
       exact continuous_of.comp hρ
     exact hco.continuousAt (hV.mem_nhds hq)
   · have hq0 : (q.2 : ℝ) = 0 := le_antisymm (not_lt.mp hq) q.2.property.1
-    have hqa : coneMap q = apex := by simp [coneMap, hq]
+    have hqa : coneMap q = apex := by simp only [coneMap, hq, ↓reduceDIte]
     rw [ContinuousAt, hqa, Filter.tendsto_def]
     intro s hs
     obtain ⟨ε, hε, hsub⟩ := exists_strip_subset hs
@@ -928,8 +930,10 @@ theorem metacompactSpace : MetacompactSpace RealsCocountablePoint := by
   have he : (range ofReal)ᶜ = {infty} := by
     ext x
     rcases eq_infty_or_exists x with rfl | ⟨y, rfl⟩
-    · simp [ofReal_ne_infty]
-    · simp [ofReal_ne_infty]
+    · simp only [mem_compl_iff, mem_range, ofReal_ne_infty, exists_const, not_false_eq_true,
+        mem_singleton_iff]
+    · simp only [mem_compl_iff, mem_range, exists_apply_eq_apply, not_true_eq_false,
+        mem_singleton_iff, ofReal_ne_infty]
   rw [he]
   exact isCompact_singleton
 
@@ -1006,7 +1010,8 @@ theorem isOpen_preimage_base [T1Space X] [AnticompactSpace X] {K : Type*} [Topol
     isClosed_singleton.isOpen_compl.preimage hf
   have hzZ : z ∈ f ⁻¹' ({CofinitePoint.point} : Set (CofinitePoint X))ᶜ := by
     have : f z = CofinitePoint.base a := hz
-    simp [this]
+    simp only [preimage_compl, mem_compl_iff, mem_preimage, this, mem_singleton_iff, reduceCtorEq,
+        not_false_eq_true]
   obtain ⟨C, hC, hCsub, hCcomp⟩ := LocallyCompactSpace.local_compact_nhds z _ (hZ.mem_nhds hzZ)
   have hsub : f '' C ⊆ range (CofinitePoint.base : X → CofinitePoint X) := by
     rintro _ ⟨w, hw, rfl⟩
@@ -1103,7 +1108,8 @@ theorem discrete_of_weakHausdorff [h : WeakHausdorffSpace (CofinitePoint X)] :
   have ho := hc.isOpen_compl.1
   have : CofinitePoint.base ⁻¹' (range g)ᶜ = Aᶜ := by
     ext x
-    simp [hrange, CofinitePoint.base.injEq]
+    simp only [hrange, preimage_compl, mem_compl_iff, mem_preimage, mem_insert_iff, reduceCtorEq,
+        mem_image, CofinitePoint.base.injEq, exists_eq_right, false_or]
   rw [this] at ho
   exact isOpen_compl_iff.mp ho
 
@@ -1333,7 +1339,8 @@ theorem nhds_inf_generateFrom_singleton_of_notMem
     {X : Type*} (t : TopologicalSpace X) (D : Set X) {x : X} (hx : x ∉ D) :
     @nhds X (t ⊓ generateFrom {D}) x = @nhds X t x := by
   rw [nhds_inf, nhds_generateFrom]
-  simp [hx]
+  simp only [mem_singleton_iff, mem_ofPred_eq, le_iInf_iff, le_principal_iff, and_imp,
+      ↓forallImpEq, hx, forall_const, IsEmpty.forall_iff, inf_of_le_left]
 
 /-- Inclusion of the newly opened subset is continuous from its original topology. -/
 theorem continuous_subtypeVal_inf_generateFrom_singleton
@@ -1344,7 +1351,8 @@ theorem continuous_subtypeVal_inf_generateFrom_singleton
   intro s hs
   have heq : s = D := hs
   subst s
-  have he : (Subtype.val : D → X) ⁻¹' D = univ := by ext x; simp
+  have he : (Subtype.val : D → X) ⁻¹' D = univ := by ext x; simp only [Subtype.coe_preimage_self,
+      mem_univ]
   rw [he]
   exact isOpen_univ
 
@@ -1532,19 +1540,21 @@ theorem metacompactSpace : MetacompactSpace Mysior := by
       intro z hz
       change mk a b ∈ K z at hz
       cases z with
-      | infty => simp
+      | infty => simp only [mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self, or_false]
       | mk x y =>
         by_cases hy : y = 0
         · subst y
           have hw : mk a b ∈ wedge x := by simpa only [K, ite_true] using hz
           rcases (mk_mem_wedge.mp hw).2 with h | h
-          · simp [h]
+          · simp only [h, mem_insert_iff, reduceCtorEq, mk.injEq, and_true, mem_singleton_iff,
+              true_and, true_or, or_true]
           · have hx : x = a - b := by linarith
-            simp [hx]
+            simp only [hx, mem_insert_iff, reduceCtorEq, mk.injEq, sub_eq_self, NNReal.coe_eq_zero,
+                and_true, mem_singleton_iff, true_or, or_true]
         · have he : mk a b = mk x y := by
             simpa only [K, hy, ite_false, mem_singleton_iff] using hz
           rw [← he]
-          simp
+          simp only [mem_insert_iff, reduceCtorEq, mk.injEq, true_and, mem_singleton_iff, or_true]
   refine ⟨fun U hUo hU ↦ ?_⟩
   have hex (z : Mysior) : ∃ u ∈ U, z ∈ u := mem_sUnion.mp (hU ▸ mem_univ z)
   choose u hu hzu using hex
@@ -1598,7 +1608,7 @@ theorem eq_of_axisPt_mem {x y : ℝ} {r : ℝ} (h : axisPt x ∈ insert (axisPt 
     x = y := by
   rcases h with h | h
   · have := congrArg (fun p : Niemytzki ↦ p.toPlane.1) h
-    simpa [toPlane_axisPt] using this
+    simpa only [toPlane_axisPt] using this
   · exact absurd h (notMem_disc_of_mem_axis (by simp [axis, toPlane_axisPt]))
 
 /-- The point `(c, t)` lies in the tangent disc of radius `r` at `x` when
@@ -1762,7 +1772,9 @@ theorem WithOrigins.closed_gdelta {X I : Type*} [TopologicalSpace X] [T1Space X]
         by_contra h
         exact ha ⟨j, h, rfl⟩
     · have hm : mk x i = (mk x j : WithOrigins X p I) := mk_eq_mk_of_ne hx i j
-      simp [D, hx, chart, hm]
+      simp only [mem_union, mem_inter_iff, mem_preimage, proj_mk, chart, hm, mem_compl_iff,
+          mem_singleton_iff, hx, not_false_eq_true, and_true, mem_image, not_exists, not_and,
+          ne_eq, false_and, or_false, D]
   rw [he]
   exact (hB.inter hDc.isOpen_compl.isGδ).union (hD.inter hT.isGδ)
 
@@ -1885,7 +1897,7 @@ theorem exists_rectangle_subset_closed_cover {X : Type*} [TopologicalSpace X]
     have heq : E i = ⋂ y, ⋂ (_ : y ∈ Ioo (i.2.val.1 : ℝ) i.2.val.2),
         (fun x ↦ e (x, y)) ⁻¹' C i.1 := by
       ext x
-      simp [E]
+      simp only [mem_Ioo, and_imp, mem_ofPred_eq, mem_iInter, mem_preimage, E]
     rw [heq]
     exact isClosed_iInter fun y ↦ isClosed_iInter fun _ ↦ (hC i.1).preimage (hh y)
   have hEc : (univ : Set ℝ) ⊆ ⋃ i, E i := by
@@ -1962,11 +1974,11 @@ theorem exists_general_position_point (s : Set (ℝ × ℝ)) (hs : s.Finite)
   intro q hq r hr hqr heq
   apply hys
   refine ⟨(q, r), ⟨hq, hr⟩, ?_⟩
-  dsimp [H]
+  dsimp only [H]
   have hn : r.1 - q.1 ≠ 0 := sub_ne_zero.mpr (Ne.symm hqr)
   have he : (x - q.1) * (r.2 - q.2) / (r.1 - q.1) = y - q.2 := by
     apply (div_eq_iff hn).mpr
-    dsimp [planeDet] at heq
+    dsimp only [planeDet] at heq
     nlinarith
   rw [he]
   ring
@@ -1995,7 +2007,7 @@ theorem exists_sequence_general_position
   · intro n
     have hn : (u '' Iio n).ncard = n := by
       rw [ncard_image_of_injective _ hui]
-      simp
+      simp only [ncard_Iio_nat]
     simpa only [hn] using (hu n).1
   · intro k i j hik hjk hij
     exact (hu k).2.2 (u i) ⟨i, hik, rfl⟩ (u j) ⟨j, hjk, rfl⟩
@@ -2027,7 +2039,7 @@ theorem exists_dense_sequence_general_position :
     exact ⟨u n, hVW ⟨hVac hnU.1, hWdf hnU.2⟩, mem_range_self n⟩
   · intro i j k hij hjk hki
     have cyc (p q r : ℝ × ℝ) : planeDet p q r = planeDet q r p := by
-      dsimp [planeDet]
+      dsimp only [planeDet]
       ring
     by_cases hik : i < k
     · by_cases hjk' : j < k
@@ -2621,7 +2633,8 @@ theorem metacompactSpace_deleted_prod_of_isolated
         exact ⟨(hp _ hzp).preimage (continuous_fst.comp continuous_subtypeVal), rfl⟩
       · simp only [K, hzp, ite_false, hzq]
         have he : ({z} : Set Z) = Subtype.val ⁻¹' ({z.val.1} ×ˢ {z.val.2}) := by
-          ext w; simp [Subtype.ext_iff, Prod.ext_iff]
+          ext w; simp only [mem_singleton_iff, Subtype.ext_iff, Prod.ext_iff,
+              singleton_prod_singleton, Prod.mk.eta, mem_preimage]
         exact ⟨he ▸ ((hp _ hzp).prod (hq _ hzq)).preimage continuous_subtypeVal, rfl⟩
   have hindex (x : Z) : {z : Z | x ∈ K z}.Finite := by
     apply ((Set.toFinite ({(p, x.val.2), (x.val.1, q), x.val} : Set (X × Y))).preimage
@@ -2638,7 +2651,7 @@ theorem metacompactSpace_deleted_prod_of_isolated
         simp only [mem_insert_iff, mem_singleton_iff]
         exact Or.inr (Or.inl (Prod.ext hz1.symm hzq))
       · have hxz : x = z := by simpa only [K, hzp, ite_false, hzq, mem_singleton_iff] using hz
-        simp [← hxz]
+        simp only [← hxz, mem_insert_iff, mem_singleton_iff, or_true]
   refine ⟨fun U hUo hU ↦ ?_⟩
   have hex (z : Z) : ∃ u ∈ U, z ∈ u := mem_sUnion.mp (hU ▸ mem_univ z)
   choose u hu hzu using hex

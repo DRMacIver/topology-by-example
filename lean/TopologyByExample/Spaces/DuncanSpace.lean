@@ -90,7 +90,8 @@ theorem countBelow_successor (n : ℕ) : sequenceCountBelow (fun i ↦ i + 1) (n
       exact ⟨hkn, k - 1, by omega⟩
   unfold sequenceCountBelow
   rw [heq]
-  simp
+  simp only [Finset.mem_range, lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le,
+      Finset.card_erase_of_mem, Finset.card_range, add_tsub_cancel_right]
 
 /-- The sequence of all positive integers has density one. -/
 theorem density_successor :
@@ -214,14 +215,14 @@ def deleteTerm (x : DuncanSpace) (N : ℕ) : DuncanSpace := by
   rw [range_skipTerm x.property.1]
   simp only [Set.mem_sdiff, mem_singleton_iff]
   have hne : k ≠ x.val.1 N := by omega
-  simp [hne]
+  simp only [mem_ofPred_eq, mem_range, hne, not_false_eq_true, and_true]
 
 /-- Deleting a term changes the point. -/
 theorem deleteTerm_ne (x : DuncanSpace) (N : ℕ) : deleteTerm x N ≠ x := by
   intro h
   have he := congrArg (fun z : DuncanSpace ↦ z.val.1 N) h
   have hx := x.property.1 (Nat.lt_succ_self N)
-  simp [deleteTerm, skipTerm] at he
+  simp only [mem_ofPred_eq, deleteTerm, skipTerm, lt_self_iff_false, ↓reduceIte] at he
   exact hx.ne he.symm
 
 /-- Moving the deleted term to infinity converges to the original point. -/
@@ -232,7 +233,7 @@ theorem tendsto_deleteTerm (x : DuncanSpace) : Tendsto (deleteTerm x) atTop (�
     intro i
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop i] with N hN
-    simp [skipTerm, hN]
+    simp only [skipTerm, hN, ↓reduceIte]
   · exact tendsto_const_nhds
 
 /-- Duncan's space has no isolated points. -/
@@ -284,7 +285,7 @@ theorem tendsto_deleteBlock (x : DuncanSpace) (K : ℕ → ℕ) :
     intro i
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop i] with N hN
-    simp [skipBlock, hN]
+    simp only [skipBlock, hN, ↓reduceIte]
   · exact tendsto_const_nhds
 
 /-- No compact subset of Duncan's space is a neighborhood of any point. -/
@@ -302,7 +303,7 @@ theorem not_mem_nhds_of_isCompact {C : Set DuncanSpace} (hC : IsCompact C) (x : 
     change x.val.1 (if n < n then n else n + (b n + 1)) ≤ b n at hle
     simp only [lt_self_iff_false, ite_false] at hle
     have hlarge := x.property.1.id_le (n + (b n + 1))
-    dsimp at hlarge
+    dsimp only [id_eq, mem_ofPred_eq] at hlarge
     omega
   intro hx
   have hmem : ∀ᶠ n in atTop, deleteBlock x n (b n + 1) ∈ C :=
@@ -337,19 +338,19 @@ theorem strictMono_insertBlockSeq {x : ℕ → ℕ} (hx : StrictMono x) (N K : �
     StrictMono (insertBlockSeq x N K) := by
   apply strictMono_nat_of_lt_succ
   intro i
-  dsimp [insertBlockSeq]
+  dsimp only [insertBlockSeq]
   split_ifs with hi hj hik hjk
   · exact hx (Nat.lt_succ_self i)
   · have hle := hx.monotone (show i ≤ N by omega)
     omega
   · apply hx
     have hbase := hx.id_le N
-    dsimp at hbase
+    dsimp only [id_eq] at hbase
     omega
   · omega
   · omega
   · have hlarge := hx.id_le ((i + 1) - (N + K) + (x N + K + 1))
-    dsimp at hlarge
+    dsimp only [id_eq] at hlarge
     omega
   · omega
   · omega
@@ -368,11 +369,11 @@ theorem range_insertBlockSeq_agree_above {x : ℕ → ℕ} (hx : StrictMono x) (
     congr 1
     omega
   · rintro ⟨i, rfl⟩
-    dsimp [insertBlockSeq] at hk ⊢
+    dsimp only [insertBlockSeq] at hk ⊢
     split_ifs at hk ⊢ with hi hik
     · exact mem_range_self _
     · have hlarge := hx.id_le (x N + K + 1)
-      dsimp at hlarge
+      dsimp only [id_eq] at hlarge
       omega
     · exact mem_range_self _
 
@@ -381,7 +382,7 @@ def insertBlock (x : DuncanSpace) (N K : ℕ) : DuncanSpace := by
   refine ⟨(insertBlockSeq x.val.1 N K, x.val.2), strictMono_insertBlockSeq x.property.1 N K,
     ?_, ?_⟩
   · intro i
-    dsimp [insertBlockSeq]
+    dsimp only [mem_ofPred_eq, insertBlockSeq]
     split_ifs
     · exact x.property.2.1 _
     · omega
@@ -398,7 +399,7 @@ theorem tendsto_insertBlock (x : DuncanSpace) (K : ℕ → ℕ) :
     intro i
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop i] with N hN
-    simp [insertBlockSeq, hN]
+    simp only [insertBlockSeq, hN, ↓reduceIte]
   · exact tendsto_const_nhds
 
 end TopologyByExample.DuncanSpace
@@ -439,7 +440,7 @@ theorem agree_of_prefixDistance_lt {x y : ℕ → ℕ} (N : ℕ)
   classical
   by_cases he : x = y
   · subst y
-    simp
+    simp only [implies_true]
   · have hN : N ≤ PiNat.firstDiff x y := by
       by_contra hN
       have hle : PiNat.firstDiff x y ≤ N := le_of_lt (lt_of_not_ge hN)
@@ -487,7 +488,7 @@ theorem nhds_hasBasis_sourceDistance (x : DuncanSpace) :
     intro y hy
     have hp := prefixDistance_nonneg x.val.1 y.val.1
     have ha := abs_nonneg (y.val.2 - x.val.2)
-    dsimp [sourceDistance] at hy
+    dsimp only [sourceDistance, mem_ofPred_eq] at hy
     apply hsub y
     · apply agree_of_prefixDistance_lt N
       exact (lt_of_le_of_lt (le_add_of_nonneg_right ha) hy).trans_le (min_le_left _ _)
@@ -497,7 +498,7 @@ theorem nhds_hasBasis_sourceDistance (x : DuncanSpace) :
     apply mem_of_superset (prefix_density_mem_nhds x N (half_pos hε))
     rintro y ⟨hy, hδ⟩
     apply hsub
-    dsimp [sourceDistance]
+    dsimp only [sourceDistance, mem_ofPred_eq]
     have hp := prefixDistance_le_of_agree N hy
     linarith
 
@@ -522,12 +523,12 @@ theorem countBelow_eq_of_agree (x y : DuncanSpace) (n : ℕ)
   constructor
   · rintro ⟨hk, i, hi⟩
     have hix := x.property.1.id_le i
-    dsimp at hix
+    dsimp only [id_eq, mem_ofPred_eq] at hix
     have hin : i < n := by omega
     exact ⟨hk, i, (h i hin).trans hi⟩
   · rintro ⟨hk, i, hi⟩
     have hiy := y.property.1.id_le i
-    dsimp at hiy
+    dsimp only [id_eq, mem_ofPred_eq] at hiy
     have hin : i < n := by omega
     exact ⟨hk, i, (h i hin).symm.trans hi⟩
 
@@ -735,7 +736,8 @@ def floorJumpSet (r : ℝ) : Set ℕ := {k | ⌊r * k⌋₊ < ⌊r * (k + 1)⌋�
 theorem setCountBelow_floorJumpSet {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (n : ℕ) :
     setCountBelow (floorJumpSet r) n = ⌊r * n⌋₊ := by
   induction n with
-  | zero => simp [setCountBelow]
+  | zero => simp only [setCountBelow, Finset.range_zero, Finset.filter_empty, Finset.card_empty,
+      CharP.cast_eq_zero, mul_zero, Nat.floor_zero]
   | succ n ih =>
     have hn0 : (0 : ℝ) ≤ r * n := by positivity
     have hmono : ⌊r * n⌋₊ ≤ ⌊r * (n + 1)⌋₊ := Nat.floor_le_floor (by nlinarith)
@@ -1111,7 +1113,8 @@ theorem strictMono_sparseAbove (b : ℕ → ℕ) : StrictMono (sparseAbove b) :=
 /-- The sparse diagonal sequence grows quadratically. -/
 theorem quadratic_sparseAbove (b : ℕ → ℕ) (n : ℕ) : (n + 1) ^ 2 ≤ sparseAbove b n := by
   cases n with
-  | zero => simp [sparseAbove]
+  | zero => simp only [zero_add, one_pow, sparseAbove, le_add_iff_nonneg_left, zero_le,
+      sup_of_le_right]
   | succ n => exact (le_max_left _ _).trans (le_max_right _ _)
 
 /-- The sparse diagonal sequence exceeds each prescribed bound. -/
@@ -1125,7 +1128,7 @@ theorem bound_sparseAbove (b : ℕ → ℕ) (n : ℕ) : b n < sparseAbove b n :=
 def sparsePoint (b : ℕ → ℕ) : DuncanSpace :=
   ⟨(sparseAbove b, 0), strictMono_sparseAbove b, fun n ↦ by
     have h := quadratic_sparseAbove b n
-    dsimp
+    dsimp only
     exact (pow_pos (by omega : 0 < n + 1) 2).trans_le h,
     density_zero_of_quadratic _ (quadratic_sparseAbove b)⟩
 
@@ -1150,7 +1153,7 @@ def binaryCode (b : ℕ → Bool) (n : ℕ) : ℕ := (n + 1) ^ 2 + (b n).toNat
 theorem strictMono_binaryCode (b : ℕ → Bool) : StrictMono (binaryCode b) := by
   apply strictMono_nat_of_lt_succ
   intro n
-  dsimp [binaryCode]
+  dsimp only [binaryCode]
   cases b n <;> cases b (n + 1) <;>
     simp only [Bool.toNat_false, Bool.toNat_true, pow_two, Nat.mul_add, Nat.add_mul,
       Nat.mul_one, Nat.one_mul] <;> omega
@@ -1158,7 +1161,7 @@ theorem strictMono_binaryCode (b : ℕ → Bool) : StrictMono (binaryCode b) := 
 /-- The binary code has density zero and determines a point of Duncan's space. -/
 def binaryPoint (b : ℕ → Bool) : DuncanSpace :=
   ⟨(binaryCode b, 0), strictMono_binaryCode b, fun n ↦ by
-    dsimp [binaryCode]
+    dsimp only [binaryCode]
     have hp : 0 < (n + 1) ^ 2 := pow_pos (by omega) _
     omega, density_zero_of_quadratic _ (fun _ ↦ Nat.le_add_right _ _)⟩
 

@@ -99,10 +99,11 @@ def branch (i : DenseGraphEdge S) (z : E) : PathlessGraph S := by
 @[simp] theorem branch_p (i : DenseGraphEdge S) : branch i p = v i.a.val := by simp [branch]
 
 @[simp] theorem branch_q (i : DenseGraphEdge S) : branch i q = v i.b.val := by
-  simp [branch, ends.symm]
+  simp only [branch, ends.symm, ↓reduceDIte]
 
 @[simp] theorem branch_edge (i : DenseGraphEdge S) (z : B) :
-    branch i z.val = edge i z := by simp [branch,z.property.1,z.property.2]
+    branch i z.val = edge i z := by simp only [branch, ne_eq, z.property.1, ↓reduceDIte,
+        z.property.2, Subtype.coe_eta]
 
 /-- A tube over a set of vertices with uniform pieces on boundary edges. -/
 def tube (S : Set X) (U : Set X) (P Q : Set E) : Set (PathlessGraph S) := Set.ofPred fun
@@ -183,10 +184,11 @@ theorem isOpenMap_edge (i : DenseGraphEdge S) : IsOpenMap (edge i) := by
       exact hU
     · have : edge j ⁻¹' (edge i '' U) = ∅ := by
         ext t
-        simp [h]
+        simp only [mem_preimage, mem_image, edge.injEq, h, false_and, and_false, exists_false,
+            mem_empty_iff_false]
       rw [this]
       exact isOpen_empty
-  · simp at hx
+  · simp only [mem_image, reduceCtorEq, and_false, exists_false] at hx
 
 /-- The vertices form a closed copy of the original space. -/
 theorem isClosedEmbedding_v : IsClosedEmbedding (v (S := S)) := by
@@ -198,7 +200,8 @@ theorem isClosedEmbedding_v : IsClosedEmbedding (v (S := S)) := by
     exact mem_comap.mpr ⟨tube S U univ univ,tube_mem (hUo.mem_nhds hx) univ_mem univ_mem,hU⟩
   refine ⟨hi, isOpen_compl_iff.mp ?_⟩
   refine ⟨fun i ↦ ?_, fun x hx ↦ (hx (mem_range_self x)).elim⟩
-  have : edge i ⁻¹' (range v)ᶜ = univ := by ext; simp
+  have : edge i ⁻¹' (range v)ᶜ = univ := by ext; simp only [preimage_compl, mem_compl_iff,
+      mem_preimage, mem_range, reduceCtorEq, exists_false, not_false_eq_true, mem_univ]
   rw [this]
   exact isOpen_univ
 
@@ -282,7 +285,9 @@ private theorem edge_closed [T1Space X] (i : DenseGraphEdge S) {K : Set E} (hK :
     · subst j
       rw [preimage_image_eq _ (isOpenEmbedding_edge i).injective]
       exact (hK.preimage continuous_subtypeVal).isOpen_compl
-    · have : edge j ⁻¹' (edge i '' (Subtype.val ⁻¹' K)) = ∅ := by ext; simp [hij]
+    · have : edge j ⁻¹' (edge i '' (Subtype.val ⁻¹' K)) = ∅ := by ext; simp only [ne_eq,
+        mem_preimage, mem_image, edge.injEq, hij, false_and, and_false, exists_false,
+        mem_empty_iff_false]
       rw [this]
       exact isClosed_empty.isOpen_compl
   obtain ⟨U,hU,hu⟩ : ∃ U ∈ 𝓝 x, ¬(i.a.val ∈ U ∧ i.b.val ∈ U) := by
@@ -597,8 +602,8 @@ theorem meagre [Countable S] [Nontrivial S] (hd : Dense S) :
     let i : DenseGraphEdge S := ⟨⟨a,haS⟩,b,Ne.symm hb,0⟩
     obtain ⟨t,ht⟩ := near_end hP
     have he := k (show edge i t ∈ tube S U P Q from Or.inr (Or.inl ⟨hv ha,ht⟩))
-    simp at he
-  · simpa using (isOpenEmbedding_edge i).isInducing.isMeagre_image edge_meagre
+    simp only [mem_range, reduceCtorEq, exists_false] at he
+  · simpa only [image_univ] using (isOpenEmbedding_edge i).isInducing.isMeagre_image edge_meagre
 
 private instance : TotallyPathDisconnectedSpace B :=
   TotallyPathDisconnectedSpace.of_injective Subtype.val_injective continuous_subtypeVal
@@ -637,7 +642,7 @@ instance [T1Space X] [TotallyPathDisconnectedSpace X] :
   rintro a b ⟨γ⟩
   by_cases h : ∃ i s, γ s ∈ range (edge i)
   · obtain ⟨i,s,hs⟩ := h
-    simpa using path_edge γ γ.continuous i s hs
+    simpa only [Path.source, Path.target] using path_edge γ γ.continuous i s hs
   have hv (s) : γ s ∈ range v := by
     have hm : γ s ∈ (univ : Set (PathlessGraph S)) := trivial
     rw [univ_eq] at hm
@@ -648,7 +653,7 @@ instance [T1Space X] [TotallyPathDisconnectedSpace X] :
   have he := TotallyPathDisconnectedSpace.eq_of_joined _ _
     ((show Joined (0 : unitInterval) 1 from ⟨⟨⟨id, continuous_id⟩, rfl, rfl⟩⟩).map hf)
   have heq : γ 0 = γ 1 := congrArg Subtype.val (e.symm.injective he)
-  simpa using heq
+  simpa only [Path.source, Path.target] using heq
 
 /-- A path between vertices in the original space gives a path in the graph. -/
 theorem pathless_seed [TotallyPathDisconnectedSpace (PathlessGraph S)] :
@@ -672,17 +677,25 @@ private theorem edge_entire_closed [T1Space X] (i : DenseGraphEdge S) :
   apply isOpen_compl_iff.mp
   refine ⟨fun j ↦ ?_, fun x hx ↦ ?_⟩
   · by_cases h : i = j
-    · subst j; simp [Set.preimage]
-    · simp [Set.preimage,h]
-  · have h : x ∈ ({i.a.val,i.b.val} : Set X)ᶜ := by simpa using hx
+    · subst j; simp only [preimage, union_insert, union_singleton, mem_compl_iff, mem_insert_iff,
+        reduceCtorEq, mem_range, edge.injEq, true_and, exists_eq, or_true, not_true_eq_false,
+        ofPred_false, isOpen_empty]
+    · simp only [preimage, union_insert, union_singleton, mem_compl_iff, mem_insert_iff,
+        reduceCtorEq, mem_range, edge.injEq, h, false_and, exists_false, or_self,
+        not_false_eq_true, ofPred_true, isOpen_univ]
+  · have h : x ∈ ({i.a.val,i.b.val} : Set X)ᶜ := by simpa only [mem_compl_iff, mem_insert_iff,
+      mem_singleton_iff, not_or, union_insert, union_singleton, v.injEq, mem_range, reduceCtorEq,
+      exists_false, or_false] using hx
     refine ⟨_,(Set.finite_singleton _ |>.insert _).isClosed.isOpen_compl.mem_nhds h,
       _,univ_mem,_,univ_mem,?_⟩
     rintro (y|⟨j,t⟩)
-    · simp [tube]
+    · simp only [tube, mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or, ne_eq, mem_univ,
+        and_true, mem_ofPred_eq, union_insert, union_singleton, v.injEq, mem_range, reduceCtorEq,
+        exists_false, or_false, imp_self]
     rintro ht (⟨z,e⟩|he)
     · obtain rfl := (edge.inj e).1
       rcases ht with ⟨h,_⟩|⟨h,_⟩|⟨h,_⟩ <;> simp at h
-    · simp at he
+    · simp only [mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self] at he
 
 instance [T1Space X] [Countable S] [HasCountableDispersionSet X] :
     HasCountableDispersionSet (PathlessGraph S) := by
@@ -809,7 +822,8 @@ theorem cardinality [Countable S] [Nontrivial S] :
   apply le_antisymm
   · have h : #(DenseGraphEdge S) ≤ ℵ₀ := mk_le_aleph0
     calc #(PathlessGraph S) ≤ #(X ⊕ (DenseGraphEdge S × B)) := mk_le_of_injective hf
-      _ = #X + #(DenseGraphEdge S) * 𝔠 := by simp [mk_sum,mk_prod,edge_card]
+      _ = #X + #(DenseGraphEdge S) * 𝔠 := by simp only [mk_sum, lift_eq_id, id_eq, mk_prod,
+          lift_uzero, edge_card, lift_continuum]
       _ ≤ #X + ℵ₀ * 𝔠 := add_le_add le_rfl (mul_le_mul' h le_rfl)
       _ = max #X 𝔠 := by
         rw [mul_eq_right aleph0_le_continuum aleph0_le_continuum aleph0_ne_zero,
@@ -818,7 +832,8 @@ theorem cardinality [Countable S] [Nontrivial S] :
     obtain ⟨a,b,h⟩ := exists_pair_ne S
     let i : DenseGraphEdge S := ⟨a,b,h,0⟩
     have hi : Function.Injective (edge i) := fun _ _ h ↦ (edge.inj h).2
-    simpa [edge_card] using lift_mk_le_lift_mk_of_injective hi
+    simpa only [ge_iff_le, edge_card, lift_continuum,
+        lift_uzero] using lift_mk_le_lift_mk_of_injective hi
 
 
 end PathlessGraph

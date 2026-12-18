@@ -90,7 +90,7 @@ lemma len_mul (g h : Motion H) : len (g*h) ≤ len g + len h := by
     exact mul_le_mul (le_max_right ..) (le_max_right ..)
       (zero_le_one.trans (one_le_size _)) (hp g).le
 lemma len_inv (g : Motion H) : len g⁻¹ = len g := by
-  simp [len,symSize,max_comm]
+  simp only [len, symSize, inv_inv, max_comm]
 lemma continuous_len : Continuous (len (H := H)) := by
   have h : Continuous (size (H := H)) :=
     (continuous_const.max continuous_linear.norm).add continuous_shift.norm
@@ -108,7 +108,7 @@ lemma separated (g : Motion H) (hg : g ≠ 1) : ∃ x, 0 < len (x⁻¹*g*x) := b
     let x : Motion H := (v,1)
     by_contra h
     exact (hn x).not_gt (pos_len _ (by exact h))
-  have hz : g.shift = 0 := by simpa [act] using hv 0
+  have hz : g.shift = 0 := by simpa only [neg_zero, zero_add, act, map_zero, add_zero] using hv 0
   apply hg
   apply motion_ext hz
   apply Units.ext
@@ -116,7 +116,7 @@ lemma separated (g : Motion H) (hg : g ≠ 1) : ∃ x, 0 < len (x⁻¹*g*x) := b
   have := hv v
   change g.act v = v
   rw [hz, add_zero] at this
-  simpa [← add_assoc] using congrArg (v + ·) this
+  simpa only [← add_assoc, add_neg_cancel, zero_add, add_zero] using congrArg (v + ·) this
 end Motion
 end TopologyByExample.OpenProblems.Solutions.AffineMinimality
 
@@ -254,11 +254,11 @@ scoped instance paramFrechet : FrechetUrysohnSpace (Param e) := by
     refine tendsto_nhds_of_eventually_eq (Eventually.of_forall fun n => ?_)
     have h₁ : x.val i = e i := by
       have h : i ∉ x.property.toFinset := hi 0
-      simpa using h
+      simpa only [ne_eq, Finite.mem_toFinset, mem_ofPred_eq, Decidable.not_not] using h
     have h₂ := hi (n + 1)
     rw [hs, Finset.mem_union, not_or] at h₂
     rw [h₁]
-    simpa using h₂.2
+    simpa only [ne_eq, Finite.mem_toFinset, mem_ofPred_eq, Decidable.not_not] using h₂.2
 
 variable [∀ i, Countable (D i)]
 
@@ -368,12 +368,12 @@ noncomputable def chi (W : Set ℚ) (hW : IsClopen W) : C(ℚ, ℝ) :=
 
 /-- The indicator function is `1` on the set. -/
 theorem chi_apply_of_mem {W : Set ℚ} (hW : IsClopen W) {x : ℚ} (hx : x ∈ W) : chi W hW x = 1 :=
-  by simp [chi, hx]
+  by simp only [chi, ContinuousMap.coe_mk, hx, indicator_of_mem, Pi.one_apply]
 
 /-- The indicator function is `0` off the set. -/
 theorem chi_apply_of_notMem {W : Set ℚ} (hW : IsClopen W) {x : ℚ} (hx : x ∉ W) :
     chi W hW x = 0 := by
-  simp [chi, hx]
+  simp only [chi, ContinuousMap.coe_mk, hx, not_false_eq_true, indicator_of_notMem]
 
 /-- A stratification of `C(ℚ, ℝ)` yields compact assignments with the hitting property. -/
 theorem exists_assignment_of_isStratifiable (h : IsStratifiableSpace C(ℚ, ℝ)) :
@@ -398,7 +398,8 @@ theorem exists_assignment_of_isStratifiable (h : IsStratifiableSpace C(ℚ, ℝ)
     · exact ⟨isCompact_empty, empty_subset _⟩
   set UK : Set C(ℚ, ℝ) := {g | MapsTo g K (Iio 1)} with hUKdef
   have hUK : IsOpen UK := ContinuousMap.isOpen_setOfPred_mapsTo hK isOpen_Iio
-  have h0 : (0 : C(ℚ, ℝ)) ∈ UK := fun x _ ↦ by simp
+  have h0 : (0 : C(ℚ, ℝ)) ∈ UK := fun x _ ↦ by simp only [ContinuousMap.zero_apply, mem_Iio,
+      zero_lt_one]
   rw [← hGU UK hUK] at h0
   obtain ⟨n, hn⟩ := mem_iUnion.1 h0
   obtain ⟨M, hM, hMG⟩ := exists_compact_eqOn_subset ((hG n UK hUK).1.mem_nhds hn)
@@ -547,7 +548,8 @@ variable {S : State X} {F : Fam X} {x : X} {t : C(X, X)} {U D : Set X}
 theorem mem_fams_step {F' : Fam X} :
     F' ∈ (step S F x t U D).fams ↔ F' = ⟨F.P \ U, F.cs⟩ ∨ F' = ⟨D, F.cs ∪ tcopy t '' F.cs⟩ ∨
       (F' ∈ S.fams ∧ F' ≠ F) := by
-  simp [step]
+  simp only [step, Prod.exists, exists_and_right, mem_insert_iff, mem_sdiff, mem_singleton_iff,
+      ne_eq]
 
 variable (hS : WF S) (hF : F ∈ S.fams) (hx : x ∈ F.P) (hsp : IsSplit F.P x t U D)
 include hS hF hx hsp
@@ -577,7 +579,7 @@ theorem col_step_of_mem {y : X} (hy : y ∈ S.K) : (step S F x t U D).col y = S.
   have : ¬ ∃ c ∈ F.cs, y = c.1 x := by
     rintro ⟨c, hc, rfl⟩
     exact hS.notMemK F hF c hc x hx hy
-  simp [step, this]
+  simp only [step, Prod.exists, exists_and_right, this, ↓reduceDIte]
 
 omit hsp in
 /-- A step colours each copy of the centre by its bit. -/
@@ -612,8 +614,8 @@ theorem Q_step {a b : X} {δ : ZMod 2} (hQ : Q S a b δ) : Q (step S F x t U D) 
   · refine Or.inr ⟨_, mem_fams_step.2 (Or.inr (Or.inl rfl)), tcopy t c,
       Or.inr (mem_image_of_mem _ hc), tcopy t c', Or.inr (mem_image_of_mem _ hc'), t p, hpD, ?_,
       ?_, ?_⟩
-    · simp [tcopy, hsp.t_t]
-    · simp [tcopy, hsp.t_t]
+    · simp only [tcopy, ContinuousMap.comp_apply, hsp.t_t]
+    · simp only [tcopy, ContinuousMap.comp_apply, hsp.t_t]
     · simp only [tcopy]
       generalize c.2 = u
       generalize c'.2 = v
@@ -782,7 +784,7 @@ theorem isResolvableSpace_of_split [Countable X] [Nonempty X]
     exact (hnxt (seq n) (e n)).2.2
   let k : X → ℕ := Function.surjInv he
   have hk : ∀ g, g ∈ (seq (k g + 1)).val.K := fun g => by
-    simpa [k, Function.surjInv_eq he g] using hmem (k g)
+    simpa only [Function.surjInv_eq he g, k] using hmem (k g)
   let col : X → ZMod 2 := fun g => (seq (k g + 1)).val.col g
   have hcol : ∀ g m, k g + 1 ≤ m → (seq m).val.col g = col g := fun g m hm =>
     (hle _ _ hm).col_eq g (hk g)
@@ -889,7 +891,7 @@ theorem mem_cyl_self (G : Finset Idx) (y : Cube) : y ∈ cyl G y := fun _ _ => r
 /-- Cylinders are open. -/
 theorem isOpen_cyl (G : Finset Idx) (y : Cube) : IsOpen (cyl G y) := by
   have : cyl G y = ⋂ β ∈ G, (fun x : Cube => x β) ⁻¹' {y β} := by
-    ext x; simp [cyl]
+    ext x; simp only [cyl, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
   rw [this]
   exact isOpen_biInter_finset fun β _ => (isOpen_discrete _).preimage (continuous_apply β)
 
@@ -1008,39 +1010,41 @@ theorem sq_reach (hc : ∀ a, ∀ b ∈ (Gt a).erase a, c b ≠ c a) (hγ : γ�
   have hmem : cls c (c α) ∈ cyl (Gt α) (z α) := by
     intro β hβ
     by_cases h : β = α
-    · subst h; simp [cls, z]
+    · subst h; simp only [cls, decide_true, z]
     · have := hc α β (Finset.mem_erase.2 ⟨h, hβ⟩)
-      simp [cls, z, this, h]
+      simp only [cls, this, decide_false, z, h]
   by_cases hne : cls c (c α) ≠ z α
   · refine ⟨2 * c α, ?_⟩
     have : sq c γ₀ γ₁ (2 * c α) = cls c (c α) := by
-      simp [sq, show (2 * c α) / 2 = c α by omega]
+      simp only [sq, even_two, Even.mul_right, ↓reduceIte, show (2 * c α) / 2 = c α by omega]
     rw [this]; exact ⟨hmem, hne⟩
   · push Not at hne
     have hsing : ∀ β, c β = c α ↔ β = α := fun β => by
       have := congrFun hne β
-      simpa [cls, z] using this
+      simpa only [cls, z, decide_eq_decide] using this
     have hrep : rep c (c α) = α := by
       have h : ∃ β, c β = c α := ⟨α, rfl⟩
       simp only [rep, h, dite_true]
       exact (hsing _).1 h.choose_spec
     refine ⟨2 * c α + 1, ?_⟩
     have : sq c γ₀ γ₁ (2 * c α + 1) = cls' c γ₀ γ₁ (c α) := by
-      have : ¬ Even (2 * c α + 1) := by simp
-      simp [sq, this, show (2 * c α + 1) / 2 = c α by omega]
+      have : ¬ Even (2 * c α + 1) := by simp only [Nat.not_even_bit1, not_false_eq_true]
+      simp only [sq, this, ↓reduceIte, show (2 * c α + 1) / 2 = c α by omega]
     rw [this]
     refine ⟨fun β hβ => ?_, fun h => ?_⟩
     · have h0 : β ≠ γ₀ := fun e => hγ₀ (c α) (by rw [hrep, ← e]; exact hβ)
       have h1 : β ≠ γ₁ := fun e => hγ₁ (c α) (by rw [hrep, ← e]; exact hβ)
       have := hmem β hβ
       simp only [cls'] at this ⊢
-      simp [h0, h1, this]
+      simp only [this, h0, decide_false, Bool.or_false, h1]
     · have h0 := congrFun h γ₀
       have h1 := congrFun h γ₁
       simp only [cls', z] at h0 h1
       by_cases e : γ₀ = α
-      · subst e; simp [Ne.symm hγ] at h1
-      · simp [e] at h0
+      · subst e; simp only [Ne.symm hγ, decide_false, Bool.or_false, decide_true, Bool.or_true,
+          Bool.true_eq_false] at h1
+      · simp only [decide_true, Bool.or_true, Bool.true_or, e, decide_false,
+          Bool.true_eq_false] at h0
 
 /-- Each `z α` is separated from the other points of the family by the finite set
 `sepSet c γ₀ γ₁ α`. -/
@@ -1056,12 +1060,12 @@ theorem sq_sep (α : Idx) (hγ : γ₀ ≠ γ₁) (k : ℕ) (hk : sq c γ₀ γ�
         apply hk
         funext β
         by_cases hβ : β = α
-        · subst hβ; simp [cls, z, hm]
-        · simp [cls, z, hβ, hm, h β hβ]
+        · subst hβ; simp only [cls, hm, decide_true, z]
+        · simp only [cls, hm, h β hβ, decide_false, z, hβ]
       refine ⟨other c α, by simp [sepSet], ?_⟩
       have hspec := hex.choose_spec
       simp only [other, hex, dite_true, cls, z, hm, hspec.2, hspec.1]
-      simp
+      simp only [decide_true, decide_false, ne_eq, Bool.true_eq_false, not_false_eq_true]
     · exact ⟨α, by simp [sepSet], by simp [cls, z, Ne.symm hm]⟩
   · simp only [sq, he, ite_false] at hk ⊢
     by_cases e : α = γ₀
@@ -1080,7 +1084,7 @@ def yC (γ₀ γ₁ : Idx) (G : Finset Idx) (x : Cube) : Cube := fun β =>
 
 /-- `yC` agrees with `x` on `G`. -/
 theorem yC_mem (γ₀ γ₁ : Idx) (G : Finset Idx) (x : Cube) : yC γ₀ γ₁ G x ∈ cyl G x :=
-  fun β hβ => by simp [yC, hβ]
+  fun β hβ => by simp only [yC, hβ, ↓reduceIte]
 
 /-- `yC` differs from `x`. -/
 theorem yC_ne (γ₀ γ₁ : Idx) (G : Finset Idx) (x : Cube) : yC γ₀ γ₁ G x ≠ x := by
@@ -1089,12 +1093,13 @@ theorem yC_ne (γ₀ γ₁ : Idx) (G : Finset Idx) (x : Cube) : yC γ₀ γ₁ G
   simp only [mem_union, Finset.mem_coe, mem_insert_iff, mem_singleton_iff, not_or] at hβ
   intro h
   have := congrFun h β
-  simp [yC, hβ.1, hβ.2.1, hβ.2.2] at this
+  simp only [yC, hβ.1, ↓reduceIte, hβ.2.1, hβ.2.2, or_self, Bool.not_eq_eq_eq_not,
+      Bool.eq_not_self] at this
 
 /-- `yC` is `true` at `γ₀` and `γ₁` when they are not in `G`. -/
 theorem yC_γ {γ₀ γ₁ γ : Idx} {G : Finset Idx} (x : Cube) (hγ : γ ∉ G) (h : γ = γ₀ ∨ γ = γ₁) :
     yC γ₀ γ₁ G x γ = true := by
-  simp [yC, hγ, h]
+  simp only [yC, hγ, ↓reduceIte, h]
 
 /-- A point of the duplicate that is not inner is outer. -/
 theorem eq_outer_of_ne_inner {l : Dup} (h : l ≠ inner (fst l)) : l = outer (fst l) := by
@@ -1160,7 +1165,8 @@ theorem exists_closed_discrete_star (𝒰 : Set (Set Space)) (hU : ∀ U ∈ �
     intro n
     refine IsClosed.isCompact ?_
     have : (R n)ᶜ = ⋃ α, (fun l => pt l n) ⁻¹' Uof (topPt α) := by
-      ext l; simp [R]
+      ext l; simp only [mem_compl_iff, mem_ofPred_eq, not_forall, Decidable.not_not, mem_iUnion,
+          mem_preimage, R]
     rw [← isOpen_compl_iff, this]
     exact isOpen_iUnion fun α => (hU _ (hUof _)).preimage (continuous_pt n)
   have hfin : ∀ n, ∃ t : Finset Dup, R n ⊆ ⋃ l ∈ t, B n l := fun n =>
@@ -1225,10 +1231,10 @@ theorem exists_closed_discrete_star (𝒰 : Set (Set Space)) (hU : ∀ U ∈ �
         exact ⟨i, hi, rfl⟩
       have hEn : E ∩ level n ⊆ Fn := by
         rintro e ⟨⟨i, j, hij, rfl⟩ | ⟨m, q, hq, rfl⟩, he⟩
-        · have : j = n := by simpa [level, pt] using he
+        · have : j = n := by simpa only [level, pt, mem_ofPred_eq, some_eq_iff] using he
           subst this
           exact Or.inl ⟨i, hij, rfl⟩
-        · have : m = n := by simpa [level, pt] using he
+        · have : m = n := by simpa only [level, pt, mem_ofPred_eq, some_eq_iff] using he
           subst this
           exact Or.inr ⟨q, hq, rfl⟩
       have hFnE : Fn ⊆ E := by
@@ -1258,7 +1264,7 @@ theorem exists_closed_discrete_star (𝒰 : Set (Set Space)) (hU : ∀ U ∈ �
         simp only [pt, fst_outer] at e0 e1
         rw [yC_γ _ (hBad₀ n l hl) (Or.inl rfl)] at e0
         rw [yC_γ _ (hBad₁ n l hl) (Or.inr rfl)] at e1
-        simp [z] at e0 e1
+        simp only [z, true_eq_decide_iff] at e0 e1
         exact hγ (e0.trans e1.symm)
       · have hqR : q ∈ R n := hql ▸ hlR
         exact hqR α (hGt α q _ hM (fun β hβ => hcyl' β (Or.inl hβ)) hne _)
@@ -1267,7 +1273,7 @@ theorem exists_closed_discrete_star (𝒰 : Set (Set Space)) (hU : ∀ U ∈ �
     rintro ⟨p, hp⟩
     obtain ⟨x, n, rfl⟩ := hEouter p hp
     have : ({⟨pt (outer x) n, hp⟩} : Set E) = Subtype.val ⁻¹' {pt (outer x) n} := by
-      ext ⟨q, hq⟩; simp [Subtype.ext_iff]
+      ext ⟨q, hq⟩; simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
     rw [this]
     exact (isOpen_singleton_pt_outer x n).preimage continuous_subtypeVal
   · -- the star is everything
@@ -1449,9 +1455,10 @@ theorem measurableSet_image_encode [T2Space Y] {O : ℕ → Set Y} (hO : ∀ k, 
     have ho : IsOpen (Subtype.val ⁻¹' O k : Set L) := (hO k).preimage continuous_subtypeVal
     cases b
     · convert ho.measurableSet.compl using 1
-      ext y; simp [encode]
+      ext y; simp only [comp_apply, encode, mem_preimage, mem_singleton_iff,
+          decide_eq_false_iff_not, mem_compl_iff]
     · convert ho.measurableSet using 1
-      ext y; simp [encode]
+      ext y; simp only [comp_apply, encode, mem_preimage, mem_singleton_iff, decide_eq_true_eq]
   have h := MeasurableSet.image_of_measurable_injOn MeasurableSet.univ hmeas
     ((encode_injective hsep).comp Subtype.val_injective).injOn
   rwa [image_univ, range_comp, Subtype.range_coe] at h
@@ -1479,11 +1486,11 @@ theorem continuousOn_extend (h : CpSpace X) : ContinuousOn (extend h) X := by
   rw [continuousOn_iff_continuous_domRestrict]
   convert h.property using 1
   funext t
-  simp [extend, t.property]
+  simp only [domRestrict_apply, extend, t.property, ↓reduceDIte, Subtype.coe_eta]
 
 /-- The extension by zero agrees with the function on `X`. -/
 theorem extend_of_mem (h : CpSpace X) {t : ℝ} (ht : t ∈ X) : extend h t = h.val ⟨t, ht⟩ := by
-  simp [extend, ht]
+  simp only [extend, ht, ↓reduceDIte]
 
 /-- Every trace of `X` on points of `X` comes from a continuous function on `X`. -/
 theorem exists_of_mem_traces {d : ℕ → ℝ} (hd : range d ⊆ X) {z : ℕ → ℝ}

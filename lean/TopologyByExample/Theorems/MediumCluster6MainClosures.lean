@@ -2870,7 +2870,7 @@ private theorem not_frechetUrysohnSpace_hewittTPD_core
           refine ⟨-4 * (M : ℤ) - 20, fun l hl x hmem ↦ ?_⟩
           rcases hmem with ⟨m', hm', hEq | ⟨n', hEq⟩⟩
           · have hlev := congrArg (fun z : Base ↦ z.toPoint.level) hEq
-            dsimp [HewittBernsteinTPD.copy, DoubleJones.Data.chart, qPt] at hlev
+            dsimp only [DoubleJones.Data.chart, HewittBernsteinTPD.copy, qPt] at hlev
             have h1 : BernsteinTPDCorkscrew.gluing.slot l x ≤ l / 2 + 1 := by
               unfold DoubleJones.Data.slot; split_ifs <;> omega
             have h2 : -(2 * (m' : ℤ) + 4) - 1 ≤ BernsteinTPDCorkscrew.gluing.slot
@@ -2889,10 +2889,10 @@ private theorem not_frechetUrysohnSpace_hewittTPD_core
             unfold DoubleJones.Data.slot; split_ifs <;> omega
           rcases hmem with ⟨m', _, hEq | ⟨n', hEq⟩⟩
           · have hlev := congrArg (fun z : Base ↦ z.toPoint.level) hEq
-            dsimp [HewittBernsteinTPD.copy, DoubleJones.Data.chart, qPt] at hlev
+            dsimp only [DoubleJones.Data.chart, HewittBernsteinTPD.copy, qPt] at hlev
             have h2 := hslot_le m'; omega
           · have hlev := congrArg (fun z : Base ↦ z.toPoint.level) hEq
-            dsimp [HewittBernsteinTPD.copy, DoubleJones.Data.chart, rPt] at hlev
+            dsimp only [DoubleJones.Data.chart, HewittBernsteinTPD.copy, rPt] at hlev
             have h2 := hslot_le n'; omega
     have hpnotF : toBase p ∉ F := by
       rw [hp]
@@ -3019,7 +3019,7 @@ private theorem not_frechetUrysohnSpace_hewittCork_core
           refine ⟨-4 * (M : ℤ) - 20, fun l hl x hmem ↦ ?_⟩
           rcases hmem with ⟨m', hm', hEq | ⟨n', hEq⟩⟩
           · have hlev := congrArg (fun z : Base ↦ z.toPoint.level) hEq
-            dsimp [HewittCondensedBernsteinNiemytzki.copy, DoubleJones.Data.chart, qPt] at hlev
+            dsimp only [DoubleJones.Data.chart, HewittCondensedBernsteinNiemytzki.copy, qPt] at hlev
             have h1 : BernsteinNiemytzkiCorkscrew.gluing.slot l x ≤ l / 2 + 1 := by
               unfold DoubleJones.Data.slot; split_ifs <;> omega
             have h2 : -(2 * (m' : ℤ) + 4) - 1 ≤ BernsteinNiemytzkiCorkscrew.gluing.slot
@@ -3038,10 +3038,10 @@ private theorem not_frechetUrysohnSpace_hewittCork_core
             unfold DoubleJones.Data.slot; split_ifs <;> omega
           rcases hmem with ⟨m', _, hEq | ⟨n', hEq⟩⟩
           · have hlev := congrArg (fun z : Base ↦ z.toPoint.level) hEq
-            dsimp [HewittCondensedBernsteinNiemytzki.copy, DoubleJones.Data.chart, qPt] at hlev
+            dsimp only [DoubleJones.Data.chart, HewittCondensedBernsteinNiemytzki.copy, qPt] at hlev
             have h2 := hslot_le m'; omega
           · have hlev := congrArg (fun z : Base ↦ z.toPoint.level) hEq
-            dsimp [HewittCondensedBernsteinNiemytzki.copy, DoubleJones.Data.chart, rPt] at hlev
+            dsimp only [DoubleJones.Data.chart, HewittCondensedBernsteinNiemytzki.copy, rPt] at hlev
             have h2 := hslot_le n'; omega
     have hpnotF : toBase p ∉ F := by
       rw [hp]
@@ -3712,12 +3712,12 @@ theorem kModTPD_sequentialSpace : SequentialSpace Space := by
               cases t with
               | neg =>
                 have h1 : (pairsOffSeq 0).2.val ∈ seqPoint := by
-                  dsimp [HewittBernsteinTPD.copy, attachOffSeq, seqSet] at htseq
+                  dsimp only [seqSet, HewittBernsteinTPD.copy, attachOffSeq, mem_ofPred_eq] at htseq
                   exact htseq
                 exact ((pairsOffSeq 0).2.property h1).elim
               | pos =>
                 have h1 : (pairsOffSeq 0).1.val ∈ seqPoint := by
-                  dsimp [HewittBernsteinTPD.copy, attachOffSeq, seqSet] at htseq
+                  dsimp only [seqSet, HewittBernsteinTPD.copy, attachOffSeq, mem_ofPred_eq] at htseq
                   exact htseq
                 exact ((pairsOffSeq 0).1.property h1).elim
               | point k₁ p₁ =>
@@ -3725,12 +3725,14 @@ theorem kModTPD_sequentialSpace : SequentialSpace Space := by
                 | neg =>
                   have htseq' : HewittBernsteinTPD.copy attachOffSeq 0 DoubleJones.Space.neg ∈
                       seqSet := hsEq ▸ htseq
-                  dsimp [HewittBernsteinTPD.copy, attachOffSeq, seqSet] at htseq'
+                  dsimp only [seqSet, HewittBernsteinTPD.copy, attachOffSeq,
+                      mem_ofPred_eq] at htseq'
                   exact ((pairsOffSeq 0).2.property htseq').elim
                 | pos =>
                   have htseq' : HewittBernsteinTPD.copy attachOffSeq 0 DoubleJones.Space.pos ∈
                       seqSet := hsEq ▸ htseq
-                  dsimp [HewittBernsteinTPD.copy, attachOffSeq, seqSet] at htseq'
+                  dsimp only [seqSet, HewittBernsteinTPD.copy, attachOffSeq,
+                      mem_ofPred_eq] at htseq'
                   exact ((pairsOffSeq 0).1.property htseq').elim
                 | point k₂ p₂ =>
                   have hEq := congrArg HewittBernsteinTPD.Condensed.toPoint hsEq
@@ -3753,10 +3755,10 @@ theorem kModTPD_sequentialSpace : SequentialSpace Space := by
         rintro _ ⟨t, rfl⟩ htseq
         cases t with
         | neg =>
-          dsimp [HewittBernsteinTPD.copy, attachOffSeq, seqSet] at htseq
+          dsimp only [seqSet, HewittBernsteinTPD.copy, attachOffSeq, mem_ofPred_eq] at htseq
           exact (pairsOffSeq i).2.property htseq
         | pos =>
-          dsimp [HewittBernsteinTPD.copy, attachOffSeq, seqSet] at htseq
+          dsimp only [seqSet, HewittBernsteinTPD.copy, attachOffSeq, mem_ofPred_eq] at htseq
           exact (pairsOffSeq i).1.property htseq
         | point k p => exact hi htseq.1
       have hpre : HewittBernsteinTPD.copy attachOffSeq i ⁻¹' C =
@@ -4413,22 +4415,26 @@ theorem kModCork_sequentialSpace : SequentialSpace Space := by
           · have htord : s = t := by
               cases t with
               | neg =>
-                dsimp [HewittCondensedBernsteinNiemytzki.copy, attachOffSeq, seqSet] at htseq
+                dsimp only [seqSet, HewittCondensedBernsteinNiemytzki.copy, attachOffSeq,
+                    mem_ofPred_eq] at htseq
                 exact ((pairsOffSeq 0).2.property htseq).elim
               | pos =>
-                dsimp [HewittCondensedBernsteinNiemytzki.copy, attachOffSeq, seqSet] at htseq
+                dsimp only [seqSet, HewittCondensedBernsteinNiemytzki.copy, attachOffSeq,
+                    mem_ofPred_eq] at htseq
                 exact ((pairsOffSeq 0).1.property htseq).elim
               | point k₁ p₁ =>
                 cases s with
                 | neg =>
                   have htseq' : HewittCondensedBernsteinNiemytzki.copy attachOffSeq 0 .neg ∈
                       seqSet := hsEq.symm ▸ htseq
-                  dsimp [HewittCondensedBernsteinNiemytzki.copy, attachOffSeq, seqSet] at htseq'
+                  dsimp only [seqSet, HewittCondensedBernsteinNiemytzki.copy, attachOffSeq,
+                      mem_ofPred_eq] at htseq'
                   exact ((pairsOffSeq 0).2.property htseq').elim
                 | pos =>
                   have htseq' : HewittCondensedBernsteinNiemytzki.copy attachOffSeq 0 .pos ∈
                       seqSet := hsEq.symm ▸ htseq
-                  dsimp [HewittCondensedBernsteinNiemytzki.copy, attachOffSeq, seqSet] at htseq'
+                  dsimp only [seqSet, HewittCondensedBernsteinNiemytzki.copy, attachOffSeq,
+                      mem_ofPred_eq] at htseq'
                   exact ((pairsOffSeq 0).1.property htseq').elim
                 | point k₂ p₂ =>
                   have hEq := congrArg HewittCondensedBernsteinNiemytzki.Condensed.toPoint hsEq
@@ -4452,10 +4458,12 @@ theorem kModCork_sequentialSpace : SequentialSpace Space := by
         rintro _ ⟨t, rfl⟩ htseq
         cases t with
         | neg =>
-          dsimp [HewittCondensedBernsteinNiemytzki.copy, attachOffSeq, seqSet] at htseq
+          dsimp only [seqSet, HewittCondensedBernsteinNiemytzki.copy, attachOffSeq,
+              mem_ofPred_eq] at htseq
           exact (pairsOffSeq i).2.property htseq
         | pos =>
-          dsimp [HewittCondensedBernsteinNiemytzki.copy, attachOffSeq, seqSet] at htseq
+          dsimp only [seqSet, HewittCondensedBernsteinNiemytzki.copy, attachOffSeq,
+              mem_ofPred_eq] at htseq
           exact (pairsOffSeq i).1.property htseq
         | point k p => exact hi htseq.1
       have hpre : HewittCondensedBernsteinNiemytzki.copy attachOffSeq i ⁻¹' C =
@@ -5220,12 +5228,12 @@ theorem splitTPD_not_frechetUrysohnSpace : ¬FrechetUrysohnSpace Space := by
   have hrne (m n : ℕ) : (⟨rPt m n⟩ : HewittBernsteinTPD.Space) ≠ ⟨HewittBernsteinTPD.basePt⟩ :=
     fun h ↦ by
       have hlev := congrArg (fun z : HewittBernsteinTPD.Space ↦ z.toPoint.level) h
-      dsimp [rPt, HewittBernsteinTPD.basePt] at hlev
+      dsimp only [HewittBernsteinTPD.basePt, rPt] at hlev
       unfold DoubleJones.Data.slot at hlev; split_ifs at hlev <;> omega
   have hqne (m : ℕ) : (⟨qPt m⟩ : HewittBernsteinTPD.Space) ≠ ⟨HewittBernsteinTPD.basePt⟩ :=
     fun h ↦ by
       have hlev := congrArg (fun z : HewittBernsteinTPD.Space ↦ z.toPoint.level) h
-      dsimp [qPt, HewittBernsteinTPD.basePt] at hlev
+      dsimp only [HewittBernsteinTPD.basePt, qPt] at hlev
       unfold DoubleJones.Data.slot at hlev; split_ifs at hlev <;> omega
   refine not_frechetUrysohnSpace_hewittTPD_core toBase htb
     (Space.old ⟨⟨pPt⟩, hpne⟩) pPt rfl rfl i₀ j hj_inj
@@ -6235,7 +6243,7 @@ theorem splitCork_not_secondCategory : ¬¬IsMeagre (univ : Set Space) := by
             Niemytzki.toPlane_ofPlane (q := (0, 2)) (by norm_num)] at hc
           linarith
         exact ⟨⟨chartBase p, hpne⟩, hsub ⟨p, by
-          dsimp [quadPosNiem, p]
+          dsimp only [quadPosNiem, mem_ofPred_eq, p]
           rw [Niemytzki.toPlane_ofPlane (q := (ε / 2, 2 + ε / 2)) (by linarith)]
           exact ⟨by linarith, by linarith, by linarith, by linarith⟩, rfl⟩⟩
       | negOrigin =>
@@ -6250,7 +6258,7 @@ theorem splitCork_not_secondCategory : ¬¬IsMeagre (univ : Set Space) := by
             Niemytzki.toPlane_ofPlane (q := (0, 2)) (by norm_num)] at hc
           linarith
         exact ⟨⟨chartBase p, hpne⟩, hsub ⟨p, by
-          dsimp [quadNegNiem, p]
+          dsimp only [quadNegNiem, mem_ofPred_eq, p]
           rw [Niemytzki.toPlane_ofPlane (q := (ε / 2, 2 - ε / 2)) (by linarith)]
           exact ⟨by linarith, by linarith, by linarith, by linarith⟩, rfl⟩⟩
     obtain ⟨y, hyV⟩ := hne_old
@@ -6474,7 +6482,7 @@ theorem splitCork_not_frechetUrysohnSpace : ¬FrechetUrysohnSpace Space := by
   have hrne (m n : ℕ) : (⟨rPt m n⟩ : HewittCondensedBernsteinNiemytzki.Space) ≠
       ⟨HewittCondensedBernsteinNiemytzki.basePt⟩ := fun h ↦ by
     have hlev := congrArg (fun z : HewittCondensedBernsteinNiemytzki.Space ↦ z.toPoint.level) h
-    dsimp [rPt, HewittCondensedBernsteinNiemytzki.basePt] at hlev
+    dsimp only [HewittCondensedBernsteinNiemytzki.basePt, rPt] at hlev
     unfold DoubleJones.Data.slot at hlev; split_ifs at hlev <;> omega
   refine not_frechetUrysohnSpace_hewittCork_core toBase htb
     (Space.old ⟨⟨pPt⟩, hpne⟩) pPt rfl rfl i₀ j hj_inj

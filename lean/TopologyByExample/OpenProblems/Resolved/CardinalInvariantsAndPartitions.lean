@@ -65,7 +65,7 @@ containing the point. -/
 theorem mem_derivative_iff {f : X → Y} (hf : IsOpenEmbedding f) (x : X) (α : Ordinal.{0}) :
     f x ∈ iteratedDerivedSet (univ : Set Y) α ↔ x ∈ iteratedDerivedSet univ α := by
   induction α using Ordinal.limitRecOn generalizing x with
-  | zero => simp
+  | zero => simp only [iteratedDerivedSet_zero, mem_univ]
   | add_one α ih =>
     rw [iteratedDerivedSet_succ, iteratedDerivedSet_succ, relDerivedSet_apply,
       relDerivedSet_apply, mem_inter_iff, mem_inter_iff, ih, mem_derivedSet, mem_derivedSet,
@@ -285,10 +285,12 @@ theorem embed_injective : Function.Injective (embed c) := by
   congr 1
   rcases lt_trichotomy x y with hlt | heq | hgt
   · have z := congrFun h y
-    simp [embed, not_lt_of_ge hlt.le, ne_of_gt hlt] at z
+    simp only [embed, not_lt_of_ge hlt.le, ↓reduceIte, ne_of_gt hlt, decide_false,
+        lt_self_iff_false, decide_true, Bool.false_eq_true] at z
   · exact heq
   · have z := congrFun h x
-    simp [embed, not_lt_of_ge hgt.le, ne_of_gt hgt] at z
+    simp only [embed, lt_self_iff_false, ↓reduceIte, decide_true, not_lt_of_ge hgt.le,
+        ne_of_gt hgt, decide_false, Bool.true_eq_false] at z
 
 instance : T1Space (Point c) :=
   (show Topology.IsEmbedding (embed c) from ⟨inducing c, embed_injective c⟩).t1Space
@@ -305,7 +307,8 @@ theorem not_separable : ¬ SeparableSpace (Point c) := by
       ((continuous_apply γ).comp (inducing c).continuous)
   obtain ⟨_, hy, ⟨β, hβ, rfl⟩⟩ := hd.inter_open_nonempty _ hO ⟨⟨γ⟩, by simp [embed]⟩
   have hh : β < γ := (mem_Iic.mp hβ).trans_lt (lt_succ α)
-  simp [embed, not_lt_of_ge hh.le, ne_of_gt hh] at hy
+  simp only [embed, Bool.ite_eq_true_distrib, decide_eq_true_eq, mem_ofPred_eq, not_lt_of_ge hh.le,
+      ↓reduceIte, ne_of_gt hh] at hy
 
 /-- A finite set of coordinate values determines a neighborhood inside any given open set. -/
 theorem cylinder {x : Point c} {U : Set (Point c)} (ho : IsOpen U) (hx : x ∈ U) :
@@ -460,11 +463,12 @@ theorem collide (hc : Rectangles c) (x : Ω → Bool → Ω) (hx : Function.Inje
     rw [hV ζ hζ i j, hV ζ hζ i j', hsame]
   have hφ (i m : Fin k) (j : Bool) (hm : t j = some (.inr m)) : φ i m = v i j := by
     cases j with
-    | true => simp [φ, hm]
+    | true => simp only [hm, Option.some.injEq, Sum.inr.injEq, ↓reduceIte, φ]
     | false =>
       by_cases ht : t true = some (.inr m)
-      · simpa [φ, ht] using hvcong i (ht.trans hm.symm)
-      · simp [φ, ht]
+      · simpa only [ht, Option.some.injEq, Sum.inr.injEq, ↓reduceIte,
+          φ] using hvcong i (ht.trans hm.symm)
+      · simp only [ht, ↓reduceIte, φ]
   obtain ⟨ξ,hξ,η,hη,hne,hc'⟩ := match_petals c hc a hb₅
     (fun i hi ↦ (ha i hi.1.1.1).1)
     (fun i hi j hj ↦ hdis i hi.1.1.1 j hj.1.1.1) J hJ φ
@@ -484,7 +488,7 @@ theorem collide (hc : Rectangles c) (x : Ω → Bool → Ω) (hx : Function.Inje
     obtain ⟨hlt, hcol⟩ := hc' i m hm
     have hxb : x η j = a η m := by rw [← hd η hη j, ht]; rfl
     rw [← hV ξ hξ i j, hxb]
-    simpa [embed, hlt] using hcol.trans (hφ i m j ht)
+    simpa only [embed, hlt, ↓reduceIte] using hcol.trans (hφ i m j ht)
 
 /-- A countable-spread square for this nonseparable regular space refutes Conjecture (M). -/
 theorem refutes_catalogue (hs : topSpread (Point c × Point c) ≤ ℵ₀) :
@@ -819,7 +823,7 @@ private theorem compact (x : X) : IsCompact (U x) := by
 theorem derivative (α : Ordinal.{0}) (x : X) :
     x ∈ iteratedDerivedSet (univ : Set X) α ↔ α ≤ r x := by
   induction α using Ordinal.limitRecOn generalizing x with
-  | zero => simp
+  | zero => simp only [iteratedDerivedSet_zero, mem_univ, zero_le]
   | add_one α ih =>
     rw [iteratedDerivedSet_succ, relDerivedSet_apply, mem_inter_iff, mem_derivedSet,
       accPt_iff_nhds, ih, Order.add_one_le_iff]
@@ -1151,7 +1155,7 @@ theorem proved : CardinalInvariantsAndPartitions.JuhaszDenseSubspaceSingularPiWe
       let ⟨i, hi⟩ := hc a
       mem_iUnion.2 ⟨i, hi⟩
     have : κ ≤ κ.ord.cof * (#Z + 1) := by
-      calc κ = #(Set.univ : Set κ.ord.ToType) := by simp
+      calc κ = #(Set.univ : Set κ.ord.ToType) := by simp only [mk_univ, mk_toType, card_ord]
         _ ≤ #(⋃ i, Iic (c i)) := mk_le_mk_of_subset hcov
         _ ≤ #κ.ord.cof.ord.ToType * ⨆ i, #(Iic (c i)) := mk_iUnion_le _
         _ ≤ κ.ord.cof * (#Z + 1) := by

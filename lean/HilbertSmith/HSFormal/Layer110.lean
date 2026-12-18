@@ -441,21 +441,25 @@ lemma coeff_symb (f₀ f₁ f₂ : (Lpow l (Y.cz : AddCat)).Mor X X) (n : ℤ) (
   rw [symb, Lpow.coeff_add, Lpow.coeff_add, ext, ext, ext, Lpow.coeff_extend,
     Lpow.coeff_extend_comp_w, Lpow.coeff_extend_comp_w, symbCoeff]
   by_cases h0 : n = 0
-  · subst h0; simp
+  · subst h0; simp only [↓reduceIte, one_ne_zero, add_zero, Int.reduceNeg, neg_eq_zero]
   · by_cases h1 : n = 1
-    · subst h1; simp
+    · subst h1; simp only [zero_ne_one, ↓reduceIte, zero_add, Int.reduceNeg, reduceCtorEq,
+        add_zero, one_ne_zero]
     · by_cases h2 : n = -1
-      · subst h2; simp
-      · simp [h0, h1, h2, Ne.symm h0, Ne.symm h1, Ne.symm h2]
+      · subst h2; simp only [Int.reduceNeg, zero_eq_neg, one_ne_zero, ↓reduceIte, reduceCtorEq,
+          add_zero, zero_add, neg_eq_zero]
+      · simp only [Ne.symm h0, ↓reduceIte, Ne.symm h1, add_zero, Int.reduceNeg, Ne.symm h2, h0, h1,
+          h2, Lpow.coeff_zero]
 
 @[simp] lemma symbCoeff_zero (f₀ f₁ f₂ : (Lpow l (Y.cz : AddCat)).Mor X X) :
-    symbCoeff f₀ f₁ f₂ 0 = f₀ := by simp [symbCoeff]
+    symbCoeff f₀ f₁ f₂ 0 = f₀ := by simp only [symbCoeff, ↓reduceIte]
 
 @[simp] lemma symbCoeff_one (f₀ f₁ f₂ : (Lpow l (Y.cz : AddCat)).Mor X X) :
-    symbCoeff f₀ f₁ f₂ 1 = f₁ := by simp [symbCoeff]
+    symbCoeff f₀ f₁ f₂ 1 = f₁ := by simp only [symbCoeff, one_ne_zero, ↓reduceIte]
 
 @[simp] lemma symbCoeff_neg_one (f₀ f₁ f₂ : (Lpow l (Y.cz : AddCat)).Mor X X) :
-    symbCoeff f₀ f₁ f₂ (-1) = f₂ := by simp [symbCoeff]
+    symbCoeff f₀ f₁ f₂ (-1) = f₂ := by simp only [symbCoeff, Int.reduceNeg, neg_eq_zero,
+        one_ne_zero, ↓reduceIte, reduceCtorEq]
 
 lemma symbCoeff_eq_zero (f₀ f₁ f₂ : (Lpow l (Y.cz : AddCat)).Mor X X) {n : ℤ}
     (hn : n < -1 ∨ 1 < n) : symbCoeff f₀ f₁ f₂ n = 0 := by
