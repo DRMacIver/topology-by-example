@@ -202,6 +202,7 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
         now_utc.strftime("%Y-%m-%dT%H:%M:%SZ") if not args.date else f"{date_str}T00:00:00Z"
     )
     commit = args.commit or _git_head_short()
+    history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
     snap = capture_bounds_snapshot(
         c,
         snapshot_id=args.id,
@@ -214,9 +215,9 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
         include_studies=not args.no_studies,
         closure_cap=args.closure_cap,
         notes=args.notes or "",
+        previous=next((h for h in reversed(history) if h.id != args.id), None),
     )
     if args.append:
-        history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
         history = [h for h in history if h.id != snap.id]
         history.append(snap)
         save_bounds_history(history, DEFAULT_SNAPSHOTS_REL)
