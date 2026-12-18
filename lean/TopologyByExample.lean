@@ -1337,6 +1337,7 @@ public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorem
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactIntervals
 public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CompactOpenTranslates
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -1830,6 +1831,7 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
 public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
+public import TopologyByExample.Theorems.OpcSquare
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
