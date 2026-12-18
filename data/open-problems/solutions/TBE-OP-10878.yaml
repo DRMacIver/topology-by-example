@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10878
+resolution: proved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactWitnessTransfer.op10878
+points: 10
+notes: >-
+  Direct consequence of the solution to 9988 using Deklan Webster's doubled
+  Cantor example for 10619. Compactness gives both sigma-compactness and weak
+  local compactness. No new example is needed.
