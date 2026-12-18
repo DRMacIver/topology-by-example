@@ -817,6 +817,12 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.CurveRankAbelian
+public import TopologyByExample.Theorems.CurveRankCriteria
+public import TopologyByExample.Theorems.CurveRankCyclic
+public import TopologyByExample.Theorems.CurveRankEuler
+public import TopologyByExample.Theorems.CurveRankLoops
+public import TopologyByExample.Theorems.CurveRankTest
 public import TopologyByExample.Theorems.FiniteGraphProfile
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
