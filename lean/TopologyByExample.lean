@@ -1616,6 +1616,11 @@ public import TopologyByExample.Theorems.DendriteFixed
 public import TopologyByExample.Theorems.DendriteLocal
 public import TopologyByExample.Theorems.DendriteRecognition
 public import TopologyByExample.Theorems.DendriteWeak
+public import TopologyByExample.Theorems.CubeFactor
+public import TopologyByExample.Theorems.DendriteFactor
+public import TopologyByExample.Theorems.LightDimension
+public import TopologyByExample.Theorems.MonotoneCircle
+public import TopologyByExample.Theorems.MonotoneLight
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
 public import TopologyByExample.Theorems.DendriteUniversality
