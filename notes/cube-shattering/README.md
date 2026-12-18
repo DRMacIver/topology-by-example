@@ -298,6 +298,52 @@ all 305 properties the ZFC count before operator reductions falls from
 removed). Each implication excludes a profile admitted by the baseline.
 Fifteen still do so in the presence of the other eighteen.
 
+## Coherence, cut points and local compactness
+
+At `8f80bafb4` there are 371,096 maximum cubes of dimension 42.
+[Five implications](coherence-and-cuts.txt) exclude at least half the
+assignments in **129,984** of them. A further 87,432 lose some assignments.
+The other **153,680** survive intact, hence these are precisely the
+maximum cubes of the enlarged theory. The dimension remains 42.
+
+On [one of the 4,800 hardest-hit cubes](cube-8f80bafb4.json), three
+restrictions involve disjoint coordinates.
+
+* The space is $T_1$ and well-filtered but fails to be $k_2$-Hausdorff,
+  so [coherence is impossible](../../content/theorems/t1-coherent-well-filtered-implies-k2-hausdorff.md).
+  Given two maps from a compact Hausdorff space and a point in the
+  closure of their coincidence set, intersect the images of each closed
+  neighbourhood under the maps. Coherence gives compactness of these
+  intersections, and well-filteredness gives a common point. By $T_1$
+  it is the value of both maps. This leaves **one half**.
+* [In a cut-point space with torsion homeomorphism group there must be infinitely many orbits](../../content/theorems/cut-point-space-torsion-implies-not-finitely-many-orbits.md).
+  Any finite colouring has a point separating two others of its colour.
+  If every homeomorphism has finite order, no point separates two others
+  in its own orbit. All three properties are free, leaving **seven eighths**.
+* The space is paracompact, σ-relatively compact and of second category.
+  [If it is locally Hausdorff then some point has a compact neighbourhood](../../content/theorems/locally-hausdorff-paracompact-sigma-relatively-compact-second-category-implies-not-nowhere-locally-compact.md).
+  Local Hausdorffness and nowhere local compactness are both free,
+  leaving **three quarters**.
+
+Thus $21/64$ survive, leaving **1,443,109,011,456** of the $2^{42}$
+assignments. The largest surviving subcube has dimension 39. Each
+restriction costs at least one coordinate, and fixing coherence,
+the cut-point space property and local Hausdorffness false suffices.
+
+The [σ-compact variant](../../content/theorems/locally-hausdorff-sigma-compact-second-category-implies-not-nowhere-locally-compact.md)
+dispenses with paracompactness. The [compactly generated variant of the coherence argument](../../content/theorems/t1-coherent-well-filtered-k2-space-implies-kc.md)
+shows directly that compact sets are closed. This last implication also
+follows by combining the first one with the existing implications
+[to CGWH](../../content/theorems/k2-space-k2-hausdorff-implies-cgwh.md)
+and [from CGWH to KC](../../content/theorems/cgwh-implies-kc-space.md).
+Each of the five implications separately excludes a profile permitted
+by the original theory.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 66,801,245,557,358,592 | 50,734,359,166,058,496 | 24.05% |
+| Full profiles before operator reductions | 31,932,806,390,334,081,940 | 26,357,376,833,463,445,696 | 17.46% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -311,6 +357,7 @@ uv run python notes/cube-shattering/search.py --census --all-contexts
 uv run python notes/cube-shattering/search.py --elementary --census
 uv run python notes/cube-shattering/search.py --shatter-44 --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/scott-and-orbits.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/coherence-and-cuts.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -341,6 +388,10 @@ Use `--shatter-44` with the content at `fe03a41cf`. The baseline
 fingerprint is
 `c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0`.
 
+The coherence and cut points comparison uses the 19,881-clause theory
+and baseline fingerprint
+`82b86b2c9d703489fe6d30b67a7b33c9d7751983c5cc05a1d95b6886ba5b631a`.
+
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
 clause must have a selected literal, since otherwise its free literals
@@ -353,10 +404,17 @@ properties in the selected clauses until the optimum worsens or the search is
 exhausted. It counts the remaining assignments by enumerating only the
 affected free bits. The census blocks whole cubes instead. It also
 minimises the number of additional fixed literals needed to satisfy the
-new clauses inside each surviving pattern. To count
-their union, start with the literals common to all of them and subtract
-the count satisfying the negation of every cube. Repeat with the
-extra clauses imposed in both counts.
+new clauses inside each surviving pattern. When some optima survive
+intact, filtering the original list gives the complete new census.
+Otherwise the solver finds the lower optimum and enumerates its cubes.
+
+To count a union without double counting, first group cubes by the values
+of the coordinates fixed in every cube. Distinct groups are disjoint.
+Inside each group remove common literals, then split on one remaining
+coordinate at a time. The two branches count disjoint assignments, even
+when a cube with that coordinate free appears in both. Each extra clause
+forbids one partial assignment which can be restricted in the same way.
+Cache the counts of repeated subproblems within a group.
 
 For the global counts use the optional exact counter, as in the bounds
 workflow. Add `--combined` for all 45 implications together,

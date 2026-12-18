@@ -3,9 +3,10 @@
 import argparse
 import hashlib
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import replace
 from fractions import Fraction
+from functools import cache
 from itertools import product
 from pathlib import Path
 
@@ -14,7 +15,6 @@ from pysat.formula import WCNF
 from pysat.solvers import Solver
 
 from topology_by_example.content import load_content
-from topology_by_example.modelcount import count_models
 from topology_by_example.profile_dag import exact_model_count, extract_theory_cnf, has_pyganak
 
 RULES = {
@@ -80,6 +80,7 @@ SAVED = {
     "dac49160380e48c9c83ecd195662c0ae9e1f2d3a70029e95f717fbeca5e3158a": "cube-c10162590.json",
     "c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0": "cube-26f2d88f3.json",
     "b6b978742583a1cd140edfff62163ca19f73383632e848185fcec190aa24d0fa": "cube-b3c84db49.json",
+    "82b86b2c9d703489fe6d30b67a7b33c9d7751983c5cc05a1d95b6886ba5b631a": "cube-8f80bafb4.json",
 }
 
 
@@ -104,8 +105,13 @@ def maxima(n, cnf, project=None):
         return x if x > 0 else n - x
 
     w = WCNF()
-    for c in cnf:  # TheoryCNF already drops tautologies.
+    # The bit for clause j is set on each literal that satisfies it. This
+    # lets us check a reported cube against every clause in a few hundred ORs.
+    hits = [0] * (2 * n + 1)
+    for j, c in enumerate(cnf):  # TheoryCNF already drops tautologies.
         w.append([selector(x) for x in c])
+        for x in c:
+            hits[x] |= 1 << j
     for i in range(1, n + 1):
         w.append([-i, -(n + i)])
         w.append([-i], weight=1)
@@ -119,9 +125,11 @@ def maxima(n, cnf, project=None):
             if solver.cost != optimum:
                 break
             fixed = {x if x <= n else n - x for x in model if 1 <= x <= 2 * n}
-            check(n, cnf, fixed)
-            if len(fixed) != optimum:
-                raise ValueError("Inconsistent solver cost")
+            covered = 0
+            for x in fixed:
+                covered |= hits[x]
+            if covered.bit_count() != len(cnf) or len(fixed) != optimum or any(-x in fixed for x in fixed):
+                raise ValueError("Invalid optimum")
             yield fixed
             if project is None:
                 # No other optimum can strictly contain this set of fixed literals.
@@ -158,14 +166,101 @@ def surviving_dimension(n, fixed, extra):
     return None if additional is None else n - len(fixed) - len(additional)
 
 
-def union_count(n, cubes, extra):
-    """Count the union under extra constraints by subtracting its complement."""
-    if len(cubes) == 1:
-        return survivors(n, cubes[0], extra)
-    common = set.intersection(*cubes)
-    base = [(x,) for x in common] + extra
-    outside = [tuple(-x for x in sorted(cube - common, key=abs)) for cube in cubes]
-    return count_models(base, n)[0] - count_models(base + outside, n)[0]
+def pack(literals):
+    """Two bits per property, low bit for fixed false and high bit for fixed true."""
+    result = 0
+    for x in literals:
+        result |= 1 << (2 * (abs(x) - 1) + (x > 0))
+    return result
+
+
+def bits(mask):
+    while mask:
+        bit = mask & -mask
+        yield bit
+        mask ^= bit
+
+
+def fixed_mask(cube):
+    """Select both bits of each fixed property."""
+    pairs = (cube.bit_length() + 1) // 2
+    even_bits = ((1 << (2 * pairs)) - 1) // 3
+    return ((cube | (cube >> 1)) & even_bits) * 3
+
+
+def unpack(cube):
+    result = set()
+    for bit in bits(cube):
+        pair, sign = divmod(bit.bit_length() - 1, 2)
+        result.add(pair + 1 if sign else -(pair + 1))
+    return result
+
+
+def group_counts(n, cubes, forbidden):
+    """Count assignments in a union of cubes, before and after excluding forbidden cubes."""
+    # Put coordinates with similar frequencies together. In particular we
+    # often see pairs where exactly one or the other is free in every cube.
+    freq = Counter(bit for cube in cubes for bit in bits(cube))
+    variables = {b if b.bit_length() % 2 else b >> 1
+                 for b in set(freq).union(*(bits(c) for c in forbidden))}
+
+    def order(bit):
+        a, b = freq[bit], freq[2 * bit]
+        return min(a, b), min(a + b, len(cubes) - a - b)
+
+    weights = {sign * bit: sign << (2 * i)
+               for i, bit in enumerate(sorted(variables, key=order)) for sign in (1, 2)}
+
+    def encode(terms):
+        return frozenset(sum(weights[b] for b in bits(t)) for t in terms)
+
+    @cache
+    def size(width, keep, avoid):
+        # The empty conjunction matches everything. Missing coordinates
+        # contribute a factor of two, including those skipped by reordering.
+        if not keep or 0 in avoid:
+            return 0
+        if len(keep) == 1 and not avoid:
+            return 1 << (width - next(iter(keep)).bit_count())
+        if 0 in keep:
+            return (1 << width) - size(width, avoid, frozenset())
+        top = (max(max(keep), max(avoid, default=0)).bit_length() + 1) // 2
+        bit = 1 << (2 * top - 2)
+
+        def restrict(terms, inconsistent):
+            return frozenset(t & (bit - 1) for t in terms if not t & inconsistent)
+
+        return sum(size(top - 1, restrict(keep, v), restrict(avoid, v))
+                   for v in (bit, 2 * bit)) << (width - top)
+
+    terms = encode(cubes)
+    result = size(n, terms, frozenset()), size(n, terms, encode(forbidden))
+    size.cache_clear()
+    return result
+
+
+def union_counts(n, cubes, extra):
+    """Partition packed cubes by the coordinates fixed in every cube."""
+    always = (1 << (2 * n)) - 1
+    for cube in cubes:
+        always &= fixed_mask(cube)
+    groups = defaultdict(list)
+    for cube in cubes:
+        groups[cube & always].append(cube & ~always)
+    # Each extra clause forbids the cube falsifying all its literals.
+    forbidden = [pack(-x for x in c) for c in extra]
+    before = after = 0
+    for assignment, group in groups.items():
+        common = group[0]
+        for cube in group:
+            common &= cube
+        fixed = assignment | common
+        mask = fixed_mask(fixed)
+        avoid = [c & ~mask for c in forbidden if not c & mask & ~fixed]
+        a, b = group_counts(n - fixed.bit_count(), [t ^ common for t in group], avoid)
+        before += a
+        after += b
+    return before, after
 
 
 def replay(content, theory, after, args):
@@ -189,18 +284,24 @@ def replay(content, theory, after, args):
     n = theory.nvars
     support = sorted({abs(x) for c in extra for x in c})
     print("Properties in pattern order:", *(theory.all_props[i - 1] for i in support))
-    cubes = list(maxima(n, before, None if args.census else support))
-    if not cubes:
-        raise ValueError("The baseline theory is inconsistent")
-    dim = n - len(cubes[0])
+    cubes, intact = [], []
+    dim = None
     results, counts, dimensions = {}, Counter(), {}
-    for fixed in cubes:
+    for fixed in maxima(n, before, None if args.census else support):
+        if dim is None:
+            dim = n - len(fixed)
         pattern = "".join("+" if i in fixed else "-" if -i in fixed else "?" for i in support)
         counts[pattern] += 1
         if pattern not in results:
             results[pattern] = Fraction(survivors(n, fixed, extra), 2**dim)
             if args.census and results[pattern]:
                 dimensions[pattern] = surviving_dimension(n, fixed, extra)
+        if args.census:
+            cubes.append(pack(fixed))
+            if results[pattern] == 1:
+                intact.append(cubes[-1])
+    if dim is None:
+        raise ValueError("The baseline theory is inconsistent")
     print("Before:", len(before), "clauses, maximum dimension", dim)
     if not args.census or args.patterns:
         for pattern, fraction in sorted(results.items()):
@@ -219,10 +320,13 @@ def replay(content, theory, after, args):
             by_dimension[dim_left] += counts[pattern]
         for dim_left, count in sorted(by_dimension.items()):
             print(f"{count} cubes have largest surviving subcube dimension {dim_left}")
-        fixed_sets = {frozenset(map(abs, cube)) for cube in cubes}
+        fixed_sets = set(map(fixed_mask, cubes))
         print(len(cubes), "cubes with", len(fixed_sets), "distinct sets of free properties")
-        print("Always free:", n - len(set().union(*fixed_sets)))
-        print("Union before and after:", union_count(n, cubes, []), union_count(n, cubes, extra))
+        ever_fixed = 0
+        for mask in fixed_sets:
+            ever_fixed |= mask
+        print("Always free:", n - ever_fixed.bit_count() // 2)
+        print("Union before and after:", *union_counts(n, cubes, extra))
     if args.global_count:
         if rules == ELEMENTARY_RULES:
             omit = ELEMENTARY_RULES - FIRST_NINE
@@ -239,6 +343,9 @@ def replay(content, theory, after, args):
         if describe(theory.all_props, fixed) != cube or n - len(fixed) != dim:
             raise ValueError("Invalid saved optimum")
         print("Saved cube:", survivors(n, fixed, extra), "of", 2**dim, "left")
+    # If an old optimum survives intact, the dimension cannot have fallen.
+    # Every current optimum must then have been an old optimum as well.
+    return intact
 
 
 def main():
@@ -276,9 +383,10 @@ def main():
             parser.error("Unknown theorem IDs: " + ", ".join(sorted(missing)))
     theory = extract_theory_cnf(content)
     after = clauses(theory, args.all_contexts)
+    intact = []
     if args.rules or args.census or args.global_count:
-        replay(content, theory, after, args)
-    current = maxima(theory.nvars, after)
+        intact = replay(content, theory, after, args)
+    current = map(unpack, intact) if intact else maxima(theory.nvars, after)
     fixed = next(current, None)
     if fixed is None:
         parser.error("The theory is inconsistent")
@@ -291,7 +399,7 @@ def main():
                 print(json.dumps(describe(theory.all_props, cube)), file=out)
         print("Current maximum cubes:", total)
     elif args.census:
-        print("Current maximum cubes:", 1 + sum(1 for _ in current))
+        print("Current maximum cubes:", len(intact) or 1 + sum(1 for _ in current))
     print(json.dumps(describe(theory.all_props, fixed), indent=2))
 
 

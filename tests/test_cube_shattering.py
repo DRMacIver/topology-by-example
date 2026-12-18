@@ -24,10 +24,21 @@ def test_full_projection_does_not_give_a_strong_cube():
 
 def test_exclusion_can_kill_the_fixed_assignment():
     cubes = list(search.maxima(3, [(1, 2)]))
-    assert search.union_count(3, cubes, []) == 6
-    assert search.union_count(3, cubes, [(-1,)]) == 2
+    assert search.union_counts(3, list(map(search.pack, cubes)), [(-1,)]) == (6, 2)
     assert search.surviving_dimension(3, {1}, [(-1,)]) is None
     assert search.surviving_dimension(3, {2}, [(-1,)]) == 1
+
+
+def test_union_of_overlapping_cubes_with_gaps_and_repeated_terms():
+    # The first coordinate separates two groups. The fifth is fixed only
+    # in one group, and some new clauses mention previously unused bits.
+    cubes = [{1, 5}, {1, -5}, {-1, 2}, {-1, 2}, {-1, 2, 4}]
+    packed = list(map(search.pack, cubes))
+    assert search.union_counts(6, packed, []) == (48, 48)
+    assert search.union_counts(6, packed, [(6,), (-1, 3)]) == (48, 16)
+    assert search.union_counts(6, packed, [()]) == (48, 0)
+    assert search.union_counts(6, [], []) == (0, 0)
+    assert search.union_counts(6, [0], [(2, 4), (-2, 5)]) == (64, 32)
 
 
 def test_census_and_replay_against_all_completions():
@@ -64,7 +75,9 @@ def test_census_and_replay_against_all_completions():
 
             left = {row for row in models if all(row.intersection(c) for c in added)}
             union = set().union(*(completions[f] for f in expected))
-            assert search.union_count(n, found, added) == len(union & left)
+            packed = list(map(search.pack, found))
+            assert list(map(search.unpack, packed)) == found
+            assert search.union_counts(n, packed, added) == (len(union), len(union & left))
             for f in expected:
                 assert search.survivors(n, f, added) == len(completions[f] & left)
                 dimensions = [n - len(g) for g in valid if f <= g and completions[g] <= left]

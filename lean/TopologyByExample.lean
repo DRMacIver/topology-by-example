@@ -1607,6 +1607,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointCharacterisations
 public import TopologyByExample.Theorems.CutPointExamples
+public import TopologyByExample.Theorems.CutPointOrbits
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.CutGroupRecognition
 public import TopologyByExample.Theorems.CylinderConnected
@@ -1723,6 +1724,7 @@ public import TopologyByExample.Theorems.FanTestBouquet
 public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FiberBounds
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FilteredCoincidences
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FiniteComponentRange
 public import TopologyByExample.Theorems.FiniteCovers
@@ -1857,6 +1859,7 @@ public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LiphamUnits
 public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LocalExtremal
+public import TopologyByExample.Theorems.LocalHausdorffCategory
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalOrderCover
 public import TopologyByExample.Theorems.LocalOrderHomology
