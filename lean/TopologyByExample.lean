@@ -1235,6 +1235,7 @@ public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BernsteinGraph
 public import TopologyByExample.Theorems.BernsteinGraphCategory
 public import TopologyByExample.Theorems.BernsteinGraphPaths
+public import TopologyByExample.Theorems.BetaGroup
 public import TopologyByExample.Theorems.BetaNatLEquivalence
 public import TopologyByExample.Theorems.BetaPairs
 public import TopologyByExample.Theorems.BiconnectedBridge
@@ -1658,6 +1659,7 @@ public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.GroupCellularity
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HairyDendrite
 public import TopologyByExample.Theorems.HalfLineCharts
@@ -1772,6 +1774,7 @@ public import TopologyByExample.Theorems.MADDiagonal
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MapConsequences
+public import TopologyByExample.Theorems.MatrixGroup
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.MeasurePiCharacter
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
