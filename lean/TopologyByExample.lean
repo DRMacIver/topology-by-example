@@ -515,6 +515,7 @@ public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.DoubleArrowSpread
 public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DoubleUltrafilter
@@ -1173,6 +1174,7 @@ public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UnitIntervalUpperENat
 public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Spaces.UpperNatRigidSum
+public import TopologyByExample.Spaces.UpperRayObstructions
 public import TopologyByExample.Spaces.UpperSetFinsetReal
 public import TopologyByExample.Spaces.UpperTopologyLexDirectSum
 public import TopologyByExample.Spaces.UpperUnitIntervalHalf
@@ -1492,6 +1494,7 @@ public import TopologyByExample.Theorems.CountableClosed
 public import TopologyByExample.Theorems.CountableCompactScattered
 public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableHulls
 public import TopologyByExample.Theorems.CountableKernels
 public import TopologyByExample.Theorems.CountableLevels
 public import TopologyByExample.Theorems.CountableLocalOrder
