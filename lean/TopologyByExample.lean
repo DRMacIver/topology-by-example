@@ -2131,6 +2131,13 @@ public import TopologyByExample.Theorems.ProjectionSwitchScattered
 public import TopologyByExample.Theorems.ProjectionTag
 public import TopologyByExample.Theorems.ProjectionTagGroups
 public import TopologyByExample.Theorems.ProjectionTagTopology
+public import TopologyByExample.Theorems.ProjectionTwin
+public import TopologyByExample.Theorems.ProjectionTwinBouquet
+public import TopologyByExample.Theorems.ProjectionTwinCone
+public import TopologyByExample.Theorems.ProjectionTwinContraction
+public import TopologyByExample.Theorems.ProjectionTwinExtension
+public import TopologyByExample.Theorems.ProjectionTwinObstruction
+public import TopologyByExample.Theorems.ProjectionTwinWedge
 public import TopologyByExample.Theorems.ProjectionUpper
 public import TopologyByExample.Theorems.ProjectionWarsaw
 public import TopologyByExample.Theorems.ProjectionWarsawLift

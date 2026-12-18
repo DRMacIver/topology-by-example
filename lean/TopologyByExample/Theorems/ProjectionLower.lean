@@ -29,13 +29,14 @@ public import TopologyByExample.Theorems.ProjectionOrderFinite
 public import TopologyByExample.Theorems.ProjectionOrderInfinite
 public import TopologyByExample.Theorems.ProjectionPolyhedra
 public import TopologyByExample.Theorems.ProjectionStarInputs
+public import TopologyByExample.Theorems.ProjectionTwin
 public import TopologyByExample.Theorems.ProjectionUpper
 public import TopologyByExample.Theorems.ProjectionWarsaw
 
 /-!
 # Lower bounds from a list of example spaces
 
-This is a reduction to explicit topological hypotheses. It accounts for
+The count of assignments realised by the constructed sums accounts for
 coincidences between different unions, the signs of all 32 coordinates,
 and the requirements on the summands before the final component is added.
 
@@ -148,7 +149,7 @@ theorem card_requests : (univ.image (answers ∘ request)).card = 512 := by
    [3, 9], [3, 22],
    [23], [15, 17, 23],
    [23, 27], [23, 29], [8, 29],
-   [3, 4, 20, 21], [4, 8, 21, 27]]
+   [3, 4, 20, 21], [4, 8, 21, 27], [2, 20]]
 
 /-- The corresponding witnesses are available without additional hypotheses. -/
 theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
@@ -166,93 +167,41 @@ theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
     inputs_book_nonabelian, inputs_book_first,
     inputs_compactStar, inputs_largeCompactStar,
     inputs_compactProduct, inputs_cocountableFilter, inputs_ultrafilter,
-    inputs_loop_ends, inputs_ordinal_cone,
+    inputs_loop_ends, inputs_ordinal_cone, inputs_twin,
     List.forall_mem_nil _⟩
 
-/-- The remaining requests for individual example spaces. -/
-@[expose] def remaining (ts : List (List ℕ)) : List (List ℕ) :=
-  (ts ++ side).filter fun t ↦ t ∉ supplied ++ additional
-
-/-- Count the outstanding requirements in each version. -/
-theorem remaining_length :
-    (remaining basic).length = 1 ∧ (remaining extended).length = 3 := by decide +kernel
+/-- All 49 terms of the basic construction have witnesses in ZFC. -/
+theorem basic_inputs : ∀ t ∈ basic ++ side, Inputs (changes t) := by
+  have hs : ∀ t ∈ basic ++ side, t ∈ supplied ++ additional := by decide +kernel
+  intro t ht
+  exact (List.mem_append.mp (hs t ht)).elim (supplied_inputs t) (additional_inputs t)
 
 set_option maxRecDepth 4096 in
 open Classical in
 /-- All requests realised after the final adjustments are counted without multiplicity. -/
 theorem lower {ts : List (List ℕ)} (ht : ∀ t ∈ ts, ∀ i ∈ t, i ∈ mainAxes)
-    (hw : ∀ t ∈ remaining ts, Inputs (changes t)) :
+    (hw : ∀ t ∈ ts ++ side, Inputs (changes t)) :
     (pairs ts).card ≤ #{p : Fin 32 → Bool | Occurs p} := by
-  have all (t) (h : t ∈ ts ++ side) : Inputs (changes t) := by
-    by_cases hs : t ∈ supplied ++ additional
-    · exact (List.mem_append.mp hs).elim (supplied_inputs t) (additional_inputs t)
-    exact hw t (List.mem_filter.mpr ⟨h, decide_eq_true hs⟩)
   refine card_le_card_of_injOn (answers ∘ deviations) ?_
     (fun _ hx _ hy e ↦ deviations_injOn (ts := ts) hx hy (answers_injective e))
   intro z hz
   have h := generate_pairs (P := Inputs) Inputs.empty Inputs.union ht
-    (fun t h ↦ all t (List.mem_append_left _ h)) (fun t h ↦ all t (List.mem_append_right _ h))
+    (fun t h ↦ hw t (List.mem_append_left _ h)) (fun t h ↦ hw t (List.mem_append_right _ h))
     (z := z) hz
   exact mem_filter.mpr ⟨mem_univ _, occurs_answers h (fixed z)⟩
 
-/-- Main-block terms with complete proofs in ZFC. -/
-@[expose] def proved : List (List ℕ) :=
-  basic.filter fun t ↦ t ∈ supplied ++ additional
-
-set_option maxRecDepth 8192 in
-set_option shiftLeft.threshold 16777216 in
-private theorem card_proved : (codes mainAxes proved).card = 1068176 := by
-  rw [codes, show 2 ^ mainAxes.length = 32 * 2 ^ 19 by decide, ← Table.count_eq (by decide)]
-  decide +kernel
-
-set_option maxRecDepth 8192 in
 open Classical in
-/-- The number of full assignments witnessed without any additional assumptions. -/
-theorem lower_proved : 29908928 ≤ #{p : Fin 32 → Bool | Occurs p} := by
-  have h : (pairs proved).card = 29908928 := by
-    rw [pairs, card_product, card_proved, card_side]
-  rw [← h]
+/-- Over three quarters of one percent of the full assignments occur in ZFC. -/
+theorem lower_basic : 33857152 ≤ #{p : Fin 32 → Bool | Occurs p} :=
+  card_pairs.2 ▸ lower (ts := basic) (by decide +kernel) basic_inputs
+
+open Classical in
+/-- Two additional changes give the extended count. -/
+theorem lower_extended (hw : Inputs (changes [26])) (hk : Inputs (changes [26, 29])) :
+    45227056 ≤ #{p : Fin 32 → Bool | Occurs p} := by
+  rw [← card_pairs.1]
   apply lower (by decide +kernel)
-  rw [show remaining proved = [] by decide +kernel]
-  exact List.forall_mem_nil _
-
-set_option maxRecDepth 8192 in
-set_option shiftLeft.threshold 16777216 in
-private theorem card_nonCH : (codes mainAxes ([26] :: proved)).card = 1330744 := by
-  rw [codes, show 2 ^ mainAxes.length = 32 * 2 ^ 19 by decide, ← Table.count_eq (by decide)]
-  decide +kernel
-
-set_option maxRecDepth 8192 in
-open Classical in
-/-- Under failure of CH, a star with fewer than continuum many arms supplies
-the extra change in weak Lindelöfness. -/
-theorem lower_nonCH (h : Cardinal.aleph.{0} 1 < Cardinal.continuum) :
-    37260832 ≤ #{p : Fin 32 → Bool | Occurs p} := by
-  have hc : (pairs ([26] :: proved)).card = 37260832 := by
-    rw [pairs, card_product, card_nonCH, card_side]
-  rw [← hc]
-  apply lower (by decide +kernel)
-  rw [show remaining ([26] :: proved) = [[26]] by decide +kernel]
-  simp only [List.forall_mem_cons]
-  exact ⟨inputs_smallMetric h, List.forall_mem_nil _⟩
-
-open Classical in
-/-- Numerical lower bound conditional on one input. -/
-theorem lower_basic (hw : ∀ t ∈ remaining basic, Inputs (changes t)) :
-    33857152 ≤ #{p : Fin 32 → Bool | Occurs p} :=
-  card_pairs.2 ▸ lower (ts := basic) (by decide +kernel) hw
-
-open Classical in
-/-- Numerical lower bound conditional on 3 inputs. -/
-theorem lower_extended (hw : ∀ t ∈ remaining extended, Inputs (changes t)) :
-    45227056 ≤ #{p : Fin 32 → Bool | Occurs p} :=
-  card_pairs.1 ▸ lower (ts := extended) (by decide +kernel) hw
-
-open Classical in
-/-- With those inputs, more than one percent of the cube is realised. -/
-theorem over_one_percent (hw : ∀ t ∈ remaining extended, Inputs (changes t)) :
-    2 ^ 32 < 100 * #{p : Fin 32 → Bool | Occurs p} := by
-  exact lt_of_lt_of_le (by decide : 2 ^ 32 < 100 * 45227056)
-    (Nat.mul_le_mul_left _ (lower_extended hw))
+  simp only [extended, List.cons_append, List.forall_mem_cons]
+  exact ⟨hw, hk, basic_inputs⟩
 
 end TopologyByExample.IndependentProjection.Generators
