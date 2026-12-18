@@ -7,16 +7,19 @@ module
 
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.PeanoRecognition
+public import TopologyByExample.Theorems.PeanoRecognitionExtraCircle
+import TopologyByExample.Theorems.PeanoRecognitionPinch
 public import TopologyByExample.Spaces.BouquetCore
 import TopologyByExample.Spaces.Circle
 import TopologyByExample.Theorems.SparseTwin007
 import all TopologyByExample.Theorems.PeanoRecognitionDispersion
 import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
 /-!
-# Two disjoint circles obstruct abelian fundamental group in dimension one
+# Two incomparable circles obstruct abelian fundamental group in dimension one
 
-Extending the inverse parametrisations of the circles with disjoint supports produces
+Extending degree-one maps of the circles with disjoint supports produces
 a map to a bouquet of two circles. Its image on fundamental groups cannot be cyclic,
 as detected by the two projections to the circle. By Nielsen–Schreier the image is free,
 so it cannot be abelian either.
@@ -96,40 +99,50 @@ private theorem nontrivial_image [PathConnectedSpace X] (f : C(X, Y)) {x : X}
     (he.trans (map_one (F.mapIso α).conj).symm)
 
 private theorem retract_nontrivial (e : C(Circle, X)) (r : C(X, Circle))
-    (h : ∀ z, r (e z) = z) {a : FundamentalGroup Circle 1} (ha : a ≠ 1) :
+    (h : ContinuousMap.Homotopic (r.comp e) (ContinuousMap.id Circle))
+    {a : FundamentalGroup Circle 1} (ha : a ≠ 1) :
     FundamentalGroup.map r (e 1) (FundamentalGroup.map e 1 a) ≠ 1 := by
-  have he : r.comp e = ContinuousMap.id Circle := ContinuousMap.ext h
+  let g : ContinuousMap.HomotopyEquiv Circle Circle :=
+    ⟨r.comp e, ContinuousMap.id Circle, h, h⟩
+  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv g
   rw [← map_comp]
-  change FundamentalGroup.map (r.comp e) 1 a ≠ (1 : FundamentalGroup Circle ((r.comp e) 1))
-  rw [he, map_id]
-  exact ha
+  intro he
+  apply ha
+  apply CategoryTheory.End.ext
+  apply E.functor.map_injective
+  exact congrArg CategoryTheory.End.asHom
+    (he.trans (map_one (FundamentalGroup.map (r.comp e) 1)).symm)
 
 private theorem bouquet_obstruction [PathConnectedSpace X] [hab : AbelianFundamentalGroupSpace X]
-    (f : C(X, Bouquet Bool)) (e d : C(Circle, X))
-    (he : ∀ z, f (e z) = Bouquet.petalCircle false z)
-    (hd : ∀ z, f (d z) = Bouquet.petalCircle true z) : False := by
+    (f : C(X, Bouquet Bool)) (e d : C(Circle, X)) (p q : C(Circle, Circle))
+    (hp : ContinuousMap.Homotopic p (ContinuousMap.id Circle))
+    (hq : ContinuousMap.Homotopic q (ContinuousMap.id Circle))
+    (he : ∀ z, f (e z) = Bouquet.petalCircle false (p z))
+    (hd : ∀ z, f (d z) = Bouquet.petalCircle true (q z)) : False := by
   obtain ⟨i⟩ := Circle.nonempty_fundamentalGroup_mulEquiv_int 1
   have : Nontrivial (FundamentalGroup Circle 1) := i.toEquiv.nontrivial
   obtain ⟨a, ha⟩ := exists_ne (1 : FundamentalGroup Circle 1)
   let r (b : Bool) : C(Bouquet Bool, Circle) :=
     ⟨Bouquet.retractCircle b, Bouquet.continuous_retractCircle b⟩
-  have hleft : ∀ z, (r false).comp f (e z) = z := fun z ↦ by
+  have hleft : ((r false).comp f).comp e = p := ContinuousMap.ext fun z ↦ by
     simp only [ContinuousMap.comp_apply, he, r]
     exact Bouquet.retractCircle_petalCircle_self _ _
-  have hright : ∀ z, (r true).comp f (d z) = z := fun z ↦ by
+  have hright : ((r true).comp f).comp d = q := ContinuousMap.ext fun z ↦ by
     simp only [ContinuousMap.comp_apply, hd, r]
     exact Bouquet.retractCircle_petalCircle_self _ _
   have hcross (z : Circle) : ((r false).comp f).comp d z = 1 := by
     simp only [ContinuousMap.comp_apply, hd, r]
     exact Bouquet.retractCircle_petalCircle_ne (by decide : true ≠ false) _
-  obtain ⟨p, hp⟩ := nontrivial_image _ _ (retract_nontrivial e _ hleft ha) (d 1)
+  rw [← hleft] at hp
+  rw [← hright] at hq
+  have hn := retract_nontrivial d _ hq ha
+  obtain ⟨p, hp⟩ := nontrivial_image _ _ (retract_nontrivial e _ hp ha) (d 1)
   let q := FundamentalGroup.map d 1 a
   have hq : FundamentalGroup.map ((r false).comp f) (d 1) q = 1 := by
     dsimp only [q]
     rw [← map_comp]
     exact map_constant _ _ (fun z ↦ (hcross z).trans (hcross 1).symm) _
-  have hn : FundamentalGroup.map ((r true).comp f) (d 1) q ≠ 1 :=
-    retract_nontrivial d _ hright ha
+  change FundamentalGroup.map ((r true).comp f) (d 1) q ≠ 1 at hn
   rw [map_comp] at hp hq hn
   have : IsFreeGroup (FundamentalGroup (Bouquet Bool) (f (d 1))) :=
     IsFreeGroup.ofMulEquiv (Bouquet.fundamentalGroupMulEquivAt _).symm
@@ -140,19 +153,27 @@ private theorem bouquet_obstruction [PathConnectedSpace X] [hab : AbelianFundame
   exact hn ((congrArg (FundamentalGroup.map (r true) _) hz).trans (map_one _))
 
 
-private theorem supported_inverse [DimAtMostOneSpace X] [NormalSpace X] {e : Circle → X}
-    (he : IsClosedEmbedding e) {U : Set X} (hu : IsOpen U) (hs : range e ⊆ U) :
-    ∃ g : C(X, Circle), (∀ z, g (e z) = z) ∧ ∀ x ∉ U, g x = 1 := by
+private theorem supported_degree [DimAtMostOneSpace X] [NormalSpace X] {e : Circle → X}
+    (he : IsClosedEmbedding e) {U : Set X} (hu : IsOpen U) (p : C(Circle, Circle))
+    (hs : ∀ z, e z ∉ U → p z = 1) :
+    ∃ g : C(X, Circle), (∀ z, g (e z) = p z) ∧ ∀ x ∉ U, g x = 1 := by
   classical
   let j := he.isEmbedding.toHomeomorph.symm
-  let u (x : X) := if h : x ∈ range e then j ⟨x, h⟩ else 1
+  let u (x : X) := if h : x ∈ range e then p (j ⟨x, h⟩) else 1
   have h₁ : ContinuousOn u (range e) := by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine j.continuous.congr fun z ↦ ?_
-    change j z = u z
+    refine (p.continuous.comp j.continuous).congr fun z ↦ ?_
+    change p (j z) = u z
     unfold u
     rw [dite_eq_left z.property]
-  have h₂ (x : X) (hx : x ∉ U) : u x = 1 := dite_eq_right (fun h ↦ hx (hs h))
+  have h₀ (z : Circle) : u (e z) = p z :=
+    (dite_eq_left (mem_range_self z)).trans
+      (congrArg p (he.isEmbedding.toHomeomorph.symm_apply_apply z))
+  have h₂ (x : X) (hx : x ∉ U) : u x = 1 := by
+    by_cases h : x ∈ range e
+    · obtain ⟨z, rfl⟩ := h
+      exact (h₀ z).trans (hs z hx)
+    exact dite_eq_right h
   have h₃ : ContinuousOn u Uᶜ := continuousOn_const.congr h₂
   let K := range e ∪ Uᶜ
   have hk : IsClosed K := he.isClosed_range.union hu.isClosed_compl
@@ -162,28 +183,43 @@ private theorem supported_inverse [DimAtMostOneSpace X] [NormalSpace X] {e : Cir
     ⟨K.domRestrict u, hcont.domRestrict⟩
   have heq (x : X) (hx : x ∈ K) : g x = u x := hg ⟨x, hx⟩
   refine ⟨g, fun z ↦ ?_, fun x hx ↦ (heq x (Or.inr hx)).trans (h₂ x hx)⟩
-  rw [heq _ (Or.inl (mem_range_self z))]
-  exact (dite_eq_left (mem_range_self z)).trans (he.isEmbedding.toHomeomorph.symm_apply_apply z)
+  exact (heq _ (Or.inl (mem_range_self z))).trans (h₀ z)
+
+private theorem supported_inverse [DimAtMostOneSpace X] [NormalSpace X] {e : Circle → X}
+    (he : IsClosedEmbedding e) {U : Set X} (hu : IsOpen U) (hs : range e ⊆ U) :
+    ∃ g : C(X, Circle), (∀ z, g (e z) = z) ∧ ∀ x ∉ U, g x = 1 :=
+  supported_degree he hu (ContinuousMap.id Circle)
+    (fun z hz ↦ (hz (hs (mem_range_self z))).elim)
 
 private theorem petal_one (b : Bool) : Bouquet.petalCircle b 1 = Bouquet.center := by
   have h : Bouquet.unitToCircle 0 = 1 := by simp [Bouquet.unitToCircle]
   rw [← h, Bouquet.petalCircle_unitToCircle, Bouquet.petal_zero]
 
-/-- In dimension at most one, abelian fundamental group precludes two disjoint circles
-in a path connected normal Hausdorff space. -/
-theorem circles_intersect [T2Space X] [NormalSpace X] [PathConnectedSpace X]
+/-- Two embedded circles cannot each have a point outside the other in a path
+connected normal Hausdorff space of dimension at most one with abelian fundamental group. -/
+theorem circles_comparable [T2Space X] [NormalSpace X] [PathConnectedSpace X]
     [DimAtMostOneSpace X] [AbelianFundamentalGroupSpace X]
     (e d : C(Circle, X)) (he : Injective e) (hd : Injective d) :
-    (range e ∩ range d).Nonempty := by
+    range e ⊆ range d ∨ range d ⊆ range e := by
   classical
-  by_contra hn
+  by_contra! hn
+  obtain ⟨x, hx, hxd⟩ := not_subset.mp hn.1
+  obtain ⟨y, hy, hye⟩ := not_subset.mp hn.2
   have he' := e.continuous.isClosedEmbedding he
   have hd' := d.continuous.isClosedEmbedding hd
-  obtain ⟨U, V, hu, hv, hU, hV, hdis⟩ :=
-    normal_separation he'.isClosed_range hd'.isClosed_range
-      (disjoint_iff_inter_eq_empty.mpr (not_nonempty_iff_eq_empty.mp hn))
-  obtain ⟨u, h₁, h₂⟩ := supported_inverse he' hu hU
-  obtain ⟨v, h₃, h₄⟩ := supported_inverse hd' hv hV
+  obtain ⟨U₀, V₀, hu₀, hv₀, hU, hV, hdis₀⟩ :=
+    t2_separation (show x ≠ y from fun h ↦ hxd (h.symm ▸ hy))
+  let U := U₀ \ range d
+  let V := V₀ \ range e
+  have hu : IsOpen U := hu₀.sdiff hd'.isClosed_range
+  have hv : IsOpen V := hv₀.sdiff he'.isClosed_range
+  have hdis : Disjoint U V := hdis₀.mono sdiff_subset sdiff_subset
+  obtain ⟨p, hp, hpp⟩ := pinch (e ⁻¹' U) (hu.preimage e.continuous)
+    (by obtain ⟨z, rfl⟩ := hx; exact ⟨z, hU, hxd⟩)
+  obtain ⟨q, hq, hqq⟩ := pinch (d ⁻¹' V) (hv.preimage d.continuous)
+    (by obtain ⟨z, rfl⟩ := hy; exact ⟨z, hV, hye⟩)
+  obtain ⟨u, h₁, h₂⟩ := supported_degree he' hu p hpp
+  obtain ⟨v, h₃, h₄⟩ := supported_degree hd' hv q hqq
   let g (x : X) := if x ∈ U then Bouquet.petalCircle false (u x) else Bouquet.petalCircle true (v x)
   have hle (x : X) (hx : x ∉ V) : g x = Bouquet.petalCircle false (u x) := by
     by_cases h : x ∈ U
@@ -196,11 +232,35 @@ theorem circles_intersect [T2Space X] [NormalSpace X] [PathConnectedSpace X]
       continuousOn_union_iff_of_isClosed hv.isClosed_compl hu.isClosed_compl]
     exact ⟨((Bouquet.continuous_petalCircle false).comp u.continuous).continuousOn.congr hle,
       ((Bouquet.continuous_petalCircle true).comp v.continuous).continuousOn.congr hre⟩
-  refine bouquet_obstruction ⟨g, hcont⟩ e d (fun z ↦ ?_) (fun z ↦ ?_)
+  refine bouquet_obstruction ⟨g, hcont⟩ e d p q hp hq (fun z ↦ ?_) (fun z ↦ ?_)
   · change g (e z) = _
-    simp [g, hU (mem_range_self z), h₁]
+    rw [hle _ (fun h ↦ h.2 (mem_range_self z)), h₁]
   · change g (d z) = _
-    rw [hre _ (fun h ↦ disjoint_left.mp hdis h (hV (mem_range_self z))), h₃]
+    rw [hre _ (fun h ↦ h.2 (mem_range_self z)), h₃]
+
+/-- In dimension at most one, abelian fundamental group precludes two disjoint circles
+in a path connected normal Hausdorff space. -/
+theorem circles_intersect [T2Space X] [NormalSpace X] [PathConnectedSpace X]
+    [DimAtMostOneSpace X] [AbelianFundamentalGroupSpace X]
+    (e d : C(Circle, X)) (he : Injective e) (hd : Injective d) :
+    (range e ∩ range d).Nonempty := by
+  rcases circles_comparable e d he hd with h | h
+  · exact ⟨e 1, mem_range_self _, h (mem_range_self _)⟩
+  exact ⟨d 1, h (mem_range_self _), mem_range_self _⟩
+
+/-- A nondegenerate connected locally path connected normal Hausdorff space of
+dimension at most one with no cut point and abelian fundamental group is a circle. -/
+theorem circle_of_abelian_no_cut [T2Space X] [NormalSpace X] [PreconnectedSpace X]
+    [LocallyPathConnectedSpace X] [DimAtMostOneSpace X] [Nontrivial X]
+    [AbelianFundamentalGroupSpace X] (hc : ¬HasCutPoint X) : Nonempty (X ≃ₜ Circle) := by
+  have : ConnectedSpace X := ⟨inferInstance⟩
+  have : PathConnectedSpace X := PathConnectedSpace.of_locallyPathConnectedSpace
+  obtain ⟨e, he⟩ := contains_circle_of_no_cutPoint hc
+  have hs : Surjective e := by
+    by_contra hn
+    obtain ⟨f, hf, h₁, h₂⟩ := extra_circle hc e he hn
+    exact (circles_comparable e f he hf).elim h₂ h₁
+  exact ⟨(e.continuous.isClosedEmbedding he).isEmbedding.toHomeomorphOfSurjective hs |>.symm⟩
 
 
 private theorem circle_inside_or_local_cut [T2Space X] [PerfectSpace X]

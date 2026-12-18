@@ -30,6 +30,8 @@ structure BinaryPrefix where
 
 namespace BinaryPrefix
 
+instance : Nontrivial BinaryPrefix := ⟨⟨[]⟩, ⟨[true]⟩, by simp⟩
+
 instance : Countable BinaryPrefix :=
   Function.Injective.countable (f := word) fun ⟨_⟩ ⟨_⟩ h ↦ congrArg mk h
 
