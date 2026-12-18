@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11226
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ThinContraction.op11226"
+points: 20
+notes: >-
+  On the Hilbert cube retain only the cocountable open sets and the empty
+  set. Convergent sequences do not change. No arc embeds, since every
+  nonempty relatively open subset of any subspace is cocountable there.
+  For any nonempty open set, choose a row missing from every array outside
+  the set. From each point change one sufficiently high row freely to that
+  marker. Holding the marker fixed gives a path to the constant array. No
+  nonempty open set is a singleton.

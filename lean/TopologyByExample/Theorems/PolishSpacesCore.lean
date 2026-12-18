@@ -2416,9 +2416,9 @@ private theorem realSquash_rat_dense {u v : ℝ} (hu : -1 < u) (huv : u < v) (hv
   · have := realSquash_strictMono hq2
     rwa [hinv_eq v (hu.trans huv) hv] at this
 
-/-- Helper: every connected separable linearly ordered topological space is order-isomorphic to a
+/-- Every connected separable linearly ordered topological space is order-isomorphic to a
 convex (order-connected) subset of `ℝ`. -/
-private theorem connected_linearlyOrderable_separable_exists_ordConnected_homeo
+theorem connected_linearlyOrderable_separable_exists_ordConnected_homeo
     [PreconnectedSpace X] [SeparableSpace X]
     (hlo : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     ∃ S : Set ℝ, S.OrdConnected ∧ Nonempty (X ≃ₜ S) := by

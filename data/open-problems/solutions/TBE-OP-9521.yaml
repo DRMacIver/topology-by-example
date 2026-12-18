@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9521
+resolution: disproved
+date: "2026-12-18"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CharacterisationResolutions.not_curated100Frontier9521
+points: 10
+notes: >-
+  Refuted in ZFC via the classification of connected separable linearly orderable spaces:
+  every contractible linearly orderable space is connected, completely metrizable, and
+  locally compact, hence strongly paracompact, Lindelöf, and separable, hence homeomorphic
+  to ∅, {∗}, [0, 1], [0, 1), or ℝ, all five of which are CW-complexes.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9695
+resolution: consistent
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op9695"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 5
+notes: >-
+  Use the same compact-complement space under diamond as for TBE-OP-7821. Sequential discreteness implies uniqueness of sequential limits.

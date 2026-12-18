@@ -1085,7 +1085,8 @@ def OmegaOneRandomLikeForcingAlgebraExists : Prop :=
 /-- Generalized tower number equals pseudo-intersection number at `ℵ₁` (Halbeisen)
 [halbeisen-2025-combinatorial-set-theory, Ch. 9, Related Result 72, p. 256; Type A (ZFC)].
 Does `𝔱(ℵ₁) = 𝔭(ℵ₁)` hold in ZFC for the generalized tower and pseudo-intersection numbers on
-`ℵ₁`? -/
+`ℵ₁`? Both the families and the towers have the strong intersection property: every subfamily of
+size `< ℵ₁` has intersection of size `ℵ₁`. -/
 def GeneralizedTowerEqualsPseudoIntersectionAtAlephOne : Prop :=
   ∀ I : Type, #I = ℵ₁ →
     let pKappa : Cardinal.{0} :=
@@ -1096,13 +1097,16 @@ def GeneralizedTowerEqualsPseudoIntersectionAtAlephOne : Prop :=
     let tKappa : Cardinal.{0} :=
       sInf {μ : Cardinal.{0} | ∃ (J : Type) (_ : LinearOrder J) (_ : WellFoundedLT J)
         (T : J → Set I), #J = μ ∧ (∀ j : J, #(T j) = ℵ₁) ∧
+        (∀ S : Set J, #S < ℵ₁ → #(⋂ j ∈ S, T j) = ℵ₁) ∧
         (∀ i j : J, i < j → #((T j \ T i : Set I)) < ℵ₁) ∧
         (¬ ∃ X : Set I, #X = ℵ₁ ∧ ∀ j : J, #((X \ T j : Set I)) < ℵ₁)}
     tKappa = pKappa
 
 /-- Generalized tower number equals pseudo-intersection number for all regular uncountable `κ`
 [halbeisen-2025-combinatorial-set-theory, Ch. 9, Related Result 72, p. 256; Type A (ZFC)].
-Does `𝔱(κ) = 𝔭(κ)` hold in ZFC for every regular uncountable cardinal `κ`? -/
+Does `𝔱(κ) = 𝔭(κ)` hold in ZFC for every regular uncountable cardinal `κ`? Both the families and
+the towers have the strong intersection property: every subfamily of size `< κ` has intersection
+of size `κ`. -/
 def GeneralizedTowerEqualsPseudoIntersectionAllRegular : Prop :=
   ∀ I : Type, let κ := #I
     ℵ₀ < κ → Cardinal.IsRegular κ →
@@ -1114,6 +1118,7 @@ def GeneralizedTowerEqualsPseudoIntersectionAllRegular : Prop :=
     let tKappa : Cardinal.{0} :=
       sInf {μ : Cardinal.{0} | ∃ (J : Type) (_ : LinearOrder J) (_ : WellFoundedLT J)
         (T : J → Set I), #J = μ ∧ (∀ j : J, #(T j) = κ) ∧
+        (∀ S : Set J, #S < κ → #(⋂ j ∈ S, T j) = κ) ∧
         (∀ i j : J, i < j → #((T j \ T i : Set I)) < κ) ∧
         (¬ ∃ X : Set I, #X = κ ∧ ∀ j : J, #((X \ T j : Set I)) < κ)}
     tKappa = pKappa
@@ -1165,17 +1170,17 @@ def GeneralizedReapingEqualsSigmaReapingAtAlephOne : Prop :=
 
 /-- Additivity equals covering number for the doughnut null ideal `v₀` (Halbeisen)
 [halbeisen-2025-combinatorial-set-theory, Ch. 10, Related Result 74, p. 271; Type A (ZFC)].
-For the `σ`-ideal `v₀` of completely doughnut null subsets of `[ℕ]^ω` (where a doughnut `[s, A]`
-is `{X ∈ [ℕ]^ω : s ⊆ X ⊆ A}` for finite `s` and infinite `A` with `A \ s` infinite), does
+For the `σ`-ideal `v₀` of completely doughnut null subsets of `[ℕ]^ω` (where a doughnut `[a, b]`
+is `{X ∈ [ℕ]^ω : a ⊆ X ⊆ b}` for arbitrary `a ⊆ b ⊆ ℕ` with `b \ a` infinite, and a set is
+completely doughnut null if every doughnut contains a doughnut disjoint from it), does
 `add(v₀) = cov(v₀)` hold in ZFC? -/
 def DoughnutNullAdditivityEqualsCovering : Prop :=
   let InfNat := {X : Set ℕ // X.Infinite}
-  let inDoughnut (s : Finset ℕ) (A : Set ℕ) (X : InfNat) : Prop :=
-    (↑s : Set ℕ) ⊆ X.val ∧ X.val ⊆ A
+  let inDoughnut (a b : Set ℕ) (X : InfNat) : Prop := a ⊆ X.val ∧ X.val ⊆ b
   let isV0 (Z : Set InfNat) : Prop :=
-    ∀ (s : Finset ℕ) (A : Set ℕ), (A \ ↑s).Infinite → (↑s : Set ℕ) ⊆ A →
-      ∃ (t : Finset ℕ) (B : Set ℕ), (↑s : Set ℕ) ⊆ ↑t ∧ (↑t : Set ℕ) ⊆ B ∧ B ⊆ A ∧
-        (B \ ↑t).Infinite ∧ ∀ X : InfNat, inDoughnut t B X → X ∉ Z
+    ∀ a b : Set ℕ, (b \ a).Infinite → a ⊆ b →
+      ∃ a' b' : Set ℕ, a ⊆ a' ∧ a' ⊆ b' ∧ b' ⊆ b ∧
+        (b' \ a').Infinite ∧ ∀ X : InfNat, inDoughnut a' b' X → X ∉ Z
   let addV0 : Cardinal.{0} :=
     sInf {κ : Cardinal.{0} | ∃ ℱ : Set (Set InfNat),
       (∀ Z ∈ ℱ, isV0 Z) ∧ ¬ isV0 (⋃₀ ℱ) ∧ #ℱ = κ}
@@ -1187,15 +1192,15 @@ def DoughnutNullAdditivityEqualsCovering : Prop :=
 /-- Additivity of the doughnut null ideal `v₀` equals `ℵ₁` in ZFC (Halbeisen)
 [halbeisen-2025-combinatorial-set-theory, Ch. 10, Related Result 74, p. 271; Type A (ZFC)].
 Does `add(v₀) = ℵ₁` hold in ZFC for the `σ`-ideal `v₀` of completely doughnut null subsets of
-`[ℕ]^ω`? -/
+`[ℕ]^ω` (doughnuts `[a, b]` with arbitrary lower set `a`, as in
+`DoughnutNullAdditivityEqualsCovering`)? -/
 def DoughnutNullAdditivityEqualsAlephOne : Prop :=
   let InfNat := {X : Set ℕ // X.Infinite}
-  let inDoughnut (s : Finset ℕ) (A : Set ℕ) (X : InfNat) : Prop :=
-    (↑s : Set ℕ) ⊆ X.val ∧ X.val ⊆ A
+  let inDoughnut (a b : Set ℕ) (X : InfNat) : Prop := a ⊆ X.val ∧ X.val ⊆ b
   let isV0 (Z : Set InfNat) : Prop :=
-    ∀ (s : Finset ℕ) (A : Set ℕ), (A \ ↑s).Infinite → (↑s : Set ℕ) ⊆ A →
-      ∃ (t : Finset ℕ) (B : Set ℕ), (↑s : Set ℕ) ⊆ ↑t ∧ (↑t : Set ℕ) ⊆ B ∧ B ⊆ A ∧
-        (B \ ↑t).Infinite ∧ ∀ X : InfNat, inDoughnut t B X → X ∉ Z
+    ∀ a b : Set ℕ, (b \ a).Infinite → a ⊆ b →
+      ∃ a' b' : Set ℕ, a ⊆ a' ∧ a' ⊆ b' ∧ b' ⊆ b ∧
+        (b' \ a').Infinite ∧ ∀ X : InfNat, inDoughnut a' b' X → X ∉ Z
   let addV0 : Cardinal.{0} :=
     sInf {κ : Cardinal.{0} | ∃ ℱ : Set (Set InfNat),
       (∀ Z ∈ ℱ, isV0 Z) ∧ ¬ isV0 (⋃₀ ℱ) ∧ #ℱ = κ}
@@ -1203,15 +1208,17 @@ def DoughnutNullAdditivityEqualsAlephOne : Prop :=
 
 /-- Covering number bounded by uniformity for the doughnut null ideal `v₀` (Halbeisen)
 [halbeisen-2025-combinatorial-set-theory, Ch. 10, Related Result 74, p. 271; Type A (ZFC)].
-Does `cov(v₀) ≤ non(v₀)` hold in ZFC? -/
+Does `cov(v₀) ≤ non(v₀)` hold in ZFC? A doughnut `[a, b]` is the set of infinite `X` with
+`a ⊆ X ⊆ b`, where `a ⊆ b` and `b \ a` is infinite; the lower part `a` may be infinite. A set is
+completely doughnut null if every doughnut contains a subdoughnut disjoint from it. -/
 def DoughnutNullCoveringLeUniformity : Prop :=
   let InfNat := {X : Set ℕ // X.Infinite}
-  let inDoughnut (s : Finset ℕ) (A : Set ℕ) (X : InfNat) : Prop :=
-    (↑s : Set ℕ) ⊆ X.val ∧ X.val ⊆ A
+  let inDoughnut (s : Set ℕ) (A : Set ℕ) (X : InfNat) : Prop :=
+    s ⊆ X.val ∧ X.val ⊆ A
   let isV0 (Z : Set InfNat) : Prop :=
-    ∀ (s : Finset ℕ) (A : Set ℕ), (A \ ↑s).Infinite → (↑s : Set ℕ) ⊆ A →
-      ∃ (t : Finset ℕ) (B : Set ℕ), (↑s : Set ℕ) ⊆ ↑t ∧ (↑t : Set ℕ) ⊆ B ∧ B ⊆ A ∧
-        (B \ ↑t).Infinite ∧ ∀ X : InfNat, inDoughnut t B X → X ∉ Z
+    ∀ (s : Set ℕ) (A : Set ℕ), (A \ s).Infinite → s ⊆ A →
+      ∃ (t : Set ℕ) (B : Set ℕ), s ⊆ t ∧ t ⊆ B ∧ B ⊆ A ∧
+        (B \ t).Infinite ∧ ∀ X : InfNat, inDoughnut t B X → X ∉ Z
   let covV0 : Cardinal.{0} :=
     sInf {κ : Cardinal.{0} | ∃ ℱ : Set (Set InfNat),
       (∀ Z ∈ ℱ, isV0 Z) ∧ ⋃₀ ℱ = univ ∧ #ℱ = κ}
@@ -1247,7 +1254,8 @@ def StronglyMADFamilyExistsInZFC : Prop :=
 [halbeisen-2025-combinatorial-set-theory, Ch. 26, Related Result 189, p. 565; Type A (ZFC)].
 Does the dual (Carlson–Simpson partition) distributivity number `𝔥_part` of infinite
 partitions of `ℕ` ordered by coarsening modulo finite equal the classical distributivity number
-`𝔥` of `([ℕ]^ω, ⊆*)`? -/
+`𝔥` of `([ℕ]^ω, ⊆*)`? Here `Q` is almost coarser than `P` when all but finitely many blocks of
+`Q` are unions of blocks of `P`. -/
 def DualMathiasDistributivityEqualsDistributivity : Prop :=
   let hClassical : Cardinal.{0} :=
     let isDenseOpen (D : Set (Set ℕ)) : Prop :=
@@ -1258,7 +1266,7 @@ def DualMathiasDistributivityEqualsDistributivity : Prop :=
   let Part := {P : Set (Set ℕ) // P.Infinite ∧ (∀ B ∈ P, B.Nonempty) ∧
     (∀ B ∈ P, ∀ C ∈ P, B ≠ C → Disjoint B C) ∧ ⋃₀ P = univ}
   let coarser (Q P : Part) : Prop :=
-    ∃ F : Finset (Set ℕ), ∀ B ∈ Q.val, B ∉ F → ∃ C ∈ P.val, C ⊆ B
+    ∃ F : Finset (Set ℕ), ∀ B ∈ Q.val, B ∉ F → ∀ C ∈ P.val, (C ∩ B).Nonempty → C ⊆ B
   let hPart : Cardinal.{0} :=
     let isDenseOpenP (D : Set Part) : Prop :=
       (∀ P : Part, ∃ Q ∈ D, coarser Q P) ∧
@@ -1292,8 +1300,8 @@ def CountablyManyNonIsoRamseyUltrafiltersWithContinuumAtLeastAlephThree : Prop :
 /-- `non(ℳ) = 𝔠` and `𝔡 = 𝔠` imply a `K`-Lusin set of size `𝔠` (Bartoszyński–Halbeisen)
 [halbeisen-2025-combinatorial-set-theory, Ch. 29, pp. 598–604; Type B (Conditional)].
 Do `non(ℳ) = 𝔠` and `𝔡 = 𝔠` imply the existence of a `K`-Lusin set of cardinality `𝔠` in
-Baire space `ℕ → ℕ` (a set `X` of size `𝔠` meeting every `σ`-compact subset in fewer than `𝔠`
-points)? -/
+Baire space `ℕ → ℕ` (a set `X` of size `𝔠` meeting every `σ`-compact subset in a countable
+set)? -/
 def NonMeagreAndDominatingEqContinuumImpliesKLusinSet : Prop :=
   nonMeagre = 𝔠 → dominatingNumber = 𝔠 →
     ∃ X : Set (ℕ → ℕ), #X = 𝔠 ∧
@@ -1335,18 +1343,23 @@ def PartitionReapingNumberEqualsMaxReapingDominating : Prop :=
 
 /-- Stabilization of abstract Borel rings at a finite level (Miller)
 [miller-1995-descriptive-set-theory-forcing, Question 4.4, p. 21; Type A (ZFC)].
-Let `R ⊆ P(X)` be a Boolean algebra of subsets of a set `X`, and define `R₀ = R` and
-`R_{n+1}` as countable unions of complements of sets in `R_n`. If `⋃_{n < ω} R_n` is already
-a `σ`-algebra (equals the `σ`-algebra generated by `R`), must there exist `n < ω` such that
-`⋃_{k < ω} R_k = R_n`? -/
+Let `R ⊆ P(X)` be a ring of subsets of a set `X` (closed under finite unions and finite
+intersections), and define `R₀ = R`, with `R_{n+1}` the countable unions of sets in `R_n` for even
+`n` and the countable intersections of sets in `R_n` for odd `n`. If `⋃_{n < ω} R_n` is closed
+under countable unions and countable intersections (so equals the `σ`-ring generated by `R`), must
+there exist `n < ω` such that `⋃_{k < ω} R_k = R_n`? -/
 def AbstractBorelRingUnionStabilizesAtFiniteLevel : Prop :=
   ∀ (X : Type) (R : Set (Set X)),
-    ∅ ∈ R → (∀ A ∈ R, Aᶜ ∈ R) → (∀ A ∈ R, ∀ B ∈ R, A ∪ B ∈ R) →
-    let step (ℱ : Set (Set X)) : Set (Set X) :=
-      {A : Set X | ∃ f : ℕ → Set X, (∀ k, (f k)ᶜ ∈ ℱ) ∧ A = ⋃ k, f k}
-    let Rn (n : ℕ) : Set (Set X) := (step^[n]) R
+    (∀ A ∈ R, ∀ B ∈ R, A ∪ B ∈ R) → (∀ A ∈ R, ∀ B ∈ R, A ∩ B ∈ R) →
+    let unions (ℱ : Set (Set X)) : Set (Set X) :=
+      {A : Set X | ∃ f : ℕ → Set X, (∀ k, f k ∈ ℱ) ∧ A = ⋃ k, f k}
+    let inters (ℱ : Set (Set X)) : Set (Set X) :=
+      {A : Set X | ∃ f : ℕ → Set X, (∀ k, f k ∈ ℱ) ∧ A = ⋂ k, f k}
+    let Rn (n : ℕ) : Set (Set X) :=
+      Nat.rec (motive := fun _ => Set (Set X)) R
+        (fun k ℱ => if k % 2 = 0 then unions ℱ else inters ℱ) n
     let Romega : Set (Set X) := ⋃ n : ℕ, Rn n
-    (∀ f : ℕ → Set X, (∀ k, f k ∈ Romega) → (⋃ k, f k) ∈ Romega) →
+    (∀ f : ℕ → Set X, (∀ k, f k ∈ Romega) → (⋃ k, f k) ∈ Romega ∧ (⋂ k, f k) ∈ Romega) →
     ∃ n : ℕ, Romega = Rn n
 
 /-- Spectrum of countable Borel orders of separable metrizable spaces omitting an intermediate
@@ -1394,13 +1407,14 @@ def BorelOrderSpectrumFiniteWithMaxThree : Prop :=
 
 /-- Hereditary Borel order `3` space of size `𝔠` implies a Luzin set (Miller)
 [miller-1995-descriptive-set-theory-forcing, Ch. 14, p. 58; Type A (ZFC)].
-Does the existence of a separable metrizable space of cardinality `𝔠` and exact Borel order `3`
-all of whose subspaces have Borel order at most `3` imply the existence of a Luzin set in `ℝ`? -/
+Does the existence of a separable metrizable space of cardinality `𝔠` of hereditary Borel order
+`3` (every uncountable subspace has exact Borel order `3`) imply the existence of a Luzin set in
+`ℝ`? -/
 def HereditaryBorelOrderThreeImpliesLuzinSet : Prop :=
   (∃ (X : Type) (_ : TopologicalSpace X),
     SecondCountableTopology X ∧ MetrizableSpace X ∧ #X = 𝔠 ∧
     HasExactFiniteBorelOrder X 3 ∧
-    ∀ Y : Set X, ∀ B : Set Y, IsBorelSet B → B ∈ BorelLevelNat 2) →
+    ∀ Y : Set X, ¬ Y.Countable → HasExactFiniteBorelOrder Y 3) →
   SetTheory.ExistsLuzinSet
 
 /-- Existence of a separable metrizable space of Borel order `3` in the random-real constellation
@@ -1605,14 +1619,17 @@ def PredictionNumberEqualsDominatingNumber : Prop :=
 /-- Binary prediction number equals the full prediction number `𝔳` (Blass)
 [blass-2003-combinatorial-cardinal, Sec. 10, p. 79; Type A (ZFC)].
 Does the binary prediction number `𝔳₂` (for predictors on `ℕ → Bool`) equal the full prediction
-number `𝔳` (for predictors on `ℕ → ℕ`)? -/
+number `𝔳` (for predictors on `ℕ → ℕ`)? A predictor is a pair `(D, π)` with `D ⊆ ℕ` infinite; it
+predicts `f` when `π (f ↾ n) = f n` for all but finitely many `n ∈ D`. -/
 def BinaryPredictionNumberEqualsPredictionNumber : Prop :=
   let predNumber : Cardinal.{0} :=
-    sInf {κ : Cardinal.{0} | ∃ P : Set (List ℕ → ℕ), #P = κ ∧
-      ∀ f : ℕ → ℕ, ∃ π ∈ P, ∀ᶠ n in atTop, π ((List.range n).map f) = f n}
+    sInf {κ : Cardinal.{0} | ∃ P : Set (Set ℕ × (List ℕ → ℕ)), #P = κ ∧
+      (∀ p ∈ P, p.1.Infinite) ∧
+      ∀ f : ℕ → ℕ, ∃ p ∈ P, ∀ᶠ n in atTop, n ∈ p.1 → p.2 ((List.range n).map f) = f n}
   let predTwo : Cardinal.{0} :=
-    sInf {κ : Cardinal.{0} | ∃ P : Set (List Bool → Bool), #P = κ ∧
-      ∀ f : ℕ → Bool, ∃ π ∈ P, ∀ᶠ n in atTop, π ((List.range n).map f) = f n}
+    sInf {κ : Cardinal.{0} | ∃ P : Set (Set ℕ × (List Bool → Bool)), #P = κ ∧
+      (∀ p ∈ P, p.1.Infinite) ∧
+      ∀ f : ℕ → Bool, ∃ p ∈ P, ∀ᶠ n in atTop, n ∈ p.1 → p.2 ((List.range n).map f) = f n}
   predTwo = predNumber
 
 /-- Finite-set evasion number equals `non(ℳ)` (Blass)
