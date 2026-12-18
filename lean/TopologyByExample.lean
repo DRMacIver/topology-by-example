@@ -1233,6 +1233,7 @@ public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BernsteinGraph
 public import TopologyByExample.Theorems.BernsteinGraphCategory
 public import TopologyByExample.Theorems.BernsteinGraphPaths
+public import TopologyByExample.Theorems.BetaGroup
 public import TopologyByExample.Theorems.BetaNatLEquivalence
 public import TopologyByExample.Theorems.BetaPairs
 public import TopologyByExample.Theorems.BiconnectedBridge
