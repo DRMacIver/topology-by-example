@@ -4610,6 +4610,10 @@
       "recipe": "bernstein-connected-set"
     },
     {
+      "pattern": "111111111110000010010000010101",
+      "recipe": "cantor-tree-biconnected-set"
+    },
+    {
       "pattern": "111111111110000011010000010101",
       "recipe": "knaster-kuratowski-fan"
     },
@@ -4652,6 +4656,10 @@
     {
       "pattern": "111111111110000000010000011101",
       "recipe": "product(complete-erdos-dispersion-space, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111110000010010000011101",
+      "recipe": "cantor-tree-metric-amalgam"
     },
     {
       "pattern": "111111111110000011010000011101",

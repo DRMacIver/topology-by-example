@@ -1,8 +1,11 @@
 # A Cantor tree for the two metrizable biconnected profiles
 
-**Status.** Proposed ZFC proof, 18 December 2026. This is an informal argument
-for Volume 1, combinations 31 and 32 (TBE-OP-0700 and TBE-OP-1186). The new
-carrier construction has not been checked in Lean. The complete example is
+**Status.** Both ZFC profiles were verified in Lean on 18 December 2026.
+See [the planar carrier](../lean/TopologyByExample/Theorems/CantorTree/Profiles.lean)
+and [the complete amalgam](../lean/TopologyByExample/Theorems/CantorTree/Complete.lean)
+for combinations 31 and 32 of Volume 1. The broader metrizability question
+(TBE-OP-0700) already had a solution. Here the planar example also fails
+complete metrizability, and the amalgam settles TBE-OP-1186. The complete example is
 nonseparable. The question about a Polish example remains separate.
 
 We construct a subspace $M$ of the planar bucket-handle continuum $K$ with a
@@ -312,13 +315,13 @@ The two carrier inputs correspond to `constructed_core_intersection` and
 `exists_constructed_witness` in
 [CompleteBiconnectedPart03](../lean/TopologyByExample/Theorems/CompleteBiconnectedPart03.lean).
 The latter uses ColorWitness, which allows a constant sequence at $r$.
-The new dense core is chosen jointly with the bundles, so the fixed
-Conj5Carrier.core in those statements must be generalised as well.
+The new dense core is chosen jointly with the bundles, so the proof in
+Complete.lean takes the core as a parameter.
 In [CompleteBiconnectedPart07](../lean/TopologyByExample/Theorems/CompleteBiconnectedPart07.lean)
 the first use of CH in exists_obstructing_parametrization is precisely
 to obtain this Cantor witness. The strip trace laws and metric amalgam
-are independent of that enumeration. The curve requirement of §2 should
-be indexed by binary colourings, since the old GoodTrace request
+are independent of that enumeration. The curve requirement of §2 is
+indexed by binary colourings, since the old GoodTrace request
 specifies a particular colour in advance.
 
 This note was written by Codex (OpenAI's AI model) working under the
