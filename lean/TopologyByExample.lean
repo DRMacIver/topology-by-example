@@ -328,6 +328,9 @@ public import TopologyByExample.Spaces.BranchFacts
 public import TopologyByExample.Spaces.BranchMAD
 public import TopologyByExample.Spaces.BranchPair
 public import TopologyByExample.Spaces.BranchSpace
+public import TopologyByExample.Spaces.BranchTip
+public import TopologyByExample.Spaces.BranchTipCoherence
+public import TopologyByExample.Spaces.BranchTipMore
 public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CHBouquetProfiles
@@ -1084,6 +1087,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SpikeSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitIter
+public import TopologyByExample.Spaces.SplitSpokes
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.StationaryStaircase
@@ -1294,6 +1298,7 @@ public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CofiniteRow
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
+public import TopologyByExample.Theorems.CoherentAlexandrovProduct
 public import TopologyByExample.Theorems.CoherentSeparation
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.Collectionwise
@@ -1332,6 +1337,7 @@ public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorem
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactLeaves
 public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CompactOpenTranslates
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -1893,6 +1899,7 @@ public import TopologyByExample.Theorems.PrivateCoherence
 public import TopologyByExample.Theorems.PrivateConvergence
 public import TopologyByExample.Theorems.PrivateCovers
 public import TopologyByExample.Theorems.PrivateExtension
+public import TopologyByExample.Theorems.PrivateKC
 public import TopologyByExample.Theorems.PrivatePaths
 public import TopologyByExample.Theorems.PrivateSeparation
 public import TopologyByExample.Theorems.PrivateStar
@@ -1968,6 +1975,7 @@ public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqDiscreteTransfers
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SequentialOnePoint
 public import TopologyByExample.Theorems.SequentialProduct
 public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
 public import TopologyByExample.Theorems.SequentiallyDiscretePSpace

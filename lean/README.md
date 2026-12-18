@@ -747,6 +747,11 @@ and have a non-Menger square.
 - `TopologyByExample/Theorems/FiniteLocalCover.lean` gives a paracompactness criterion for Lindelöf spaces using finite covers of neighbourhood closures.
 - `TopologyByExample/Spaces/SelectorLadder.lean` constructs a countable scattered Fréchet–Urysohn space with connected neighbourhoods but no path to its tip.
 - `TopologyByExample/Spaces/CofiniteSpokes.lean` constructs a coherent T₁ space with compact open neighbourhoods and a point with no compact closed neighbourhood.
+- `TopologyByExample/Spaces/BranchTip.lean` studies the tree with a generic tip. Its private extension and convergence properties are treated in `BranchTipCoherence` and `BranchTipMore`.
+- `TopologyByExample/Spaces/SplitSpokes.lean` studies row and colour limits of isolated points.
+- `TopologyByExample/Theorems/PrivateKC.lean` treats compact sets in private extensions over KC spaces.
+- `TopologyByExample/Theorems/CoherentAlexandrovProduct.lean` studies products via ultrafilter limits.
+- `TopologyByExample/Theorems/CompactLeaves.lean` and `SequentialOnePoint.lean` give semiregularity and sequentiality criteria for one-point compactifications.
 - `TopologyByExample/Theorems/SemiregularBaire.lean` proves density of isolated points for countable weakly locally compact semiregular T₁ spaces.
 - `TopologyByExample/Spaces/UpperFaces.lean` studies the upper topology on nonempty finite subsets of the natural numbers.
 - `TopologyByExample/Theorems/ExtremalCover.lean` gives compactness and local path criteria for extremally disconnected spaces.
