@@ -28,6 +28,7 @@ uv run python -m topology_by_example.catalogue          # check claims against t
 uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes
 uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
 uv run tools/scoring.py check | leaderboard | diff | snapshot   # combinatorial bounds snapshots & row-resolution scoring
+tools/bounds_gain.py implication | values | sum-rule | rank | free   # exact gain of a proposed result on the bounds (Python 3.13 + pyganak; invocation in its docstring)
 uv run tools/check_solution_points.py --base origin/main        # verify awards, bonuses, and row awards against a base ref
 uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
 uv run python -m topology_by_example.frontier --max-size 6 -o work/frontier/frontier-size6.txt   # minimal unresolved combinations

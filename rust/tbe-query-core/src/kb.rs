@@ -641,6 +641,15 @@ pub struct KbIndex {
     /// Map `(op_id, [arg_space_id, ...]) -> space_idx` for named spaces whose Lean type is
     /// definitionally identical to the operator application (e.g. `product(sorgenfrey-line, sorgenfrey-line) -> sorgenfrey-plane`).
     pub op_to_defeq_space: HashMap<(String, Vec<String>), usize>,
+    /// Pre-indexed axiom-gated items for O(axiom-gated) `effective_theory_signature` during axiom sweeps.
+    pub axiom_gated_spaces: Vec<usize>,
+    pub axiom_gated_implications: Vec<usize>,
+    pub axiom_gated_transfers: Vec<usize>,
+    pub axiom_gated_ind_cases: Vec<(usize, usize)>,
+    /// Pre-sorted ZFC-usable spaces (`requires.is_empty() && lean_type.is_some()`).
+    pub zfc_sorted_spaces: Vec<usize>,
+    /// Pre-built base ZFC implication SAT solver (cloned by `impact.rs` instead of rebuilding from 3,000+ implications).
+    pub zfc_implication_sat: crate::sat::SatSolver,
 }
 
 pub fn parse_transfer_role(role: &str) -> Option<u8> {
@@ -1297,6 +1306,93 @@ impl KbIndex {
             }
         }
 
+        let axiom_gated_spaces: Vec<usize> = kb
+            .spaces
+            .iter()
+            .enumerate()
+            .filter(|(_, s)| !s.requires.is_empty())
+            .map(|(i, _)| i)
+            .collect();
+        let axiom_gated_implications: Vec<usize> = kb
+            .implications
+            .iter()
+            .enumerate()
+            .filter(|(_, t)| !t.axioms.is_empty())
+            .map(|(i, _)| i)
+            .collect();
+        let axiom_gated_transfers: Vec<usize> = kb
+            .transfers
+            .iter()
+            .enumerate()
+            .filter(|(_, t)| !t.axioms.is_empty())
+            .map(|(i, _)| i)
+            .collect();
+        let mut axiom_gated_ind_cases: Vec<(usize, usize)> = Vec::new();
+        for (si, s) in kb.spaces.iter().enumerate() {
+            for (ci, ic) in s.independent_cases.iter().enumerate() {
+                if !ic.axioms.is_empty() {
+                    axiom_gated_ind_cases.push((si, ci));
+                }
+            }
+        }
+        let mut zfc_sorted_spaces: Vec<usize> = kb
+            .spaces
+            .iter()
+            .enumerate()
+            .filter(|(_, sp)| sp.requires.is_empty() && sp.lean_type.is_some())
+            .map(|(si, _)| si)
+            .collect();
+        zfc_sorted_spaces.sort_by_key(|&si| {
+            let sp = &kb.spaces[si];
+            (sp.needs_shrink, sp.requires.len(), sp.simplicity_rank, sp.id.len(), &sp.id)
+        });
+
+        let num_props_sat = kb.properties.len();
+        let num_conds_sat = kb.conditions.len();
+        let mut zfc_implication_sat = crate::sat::SatSolver::new();
+        for _ in 0..(num_props_sat + num_conds_sat) {
+            zfc_implication_sat.new_var();
+        }
+        for imp in &kb.implications {
+            if !imp.axioms.is_empty() {
+                continue;
+            }
+            let mut clause = Vec::with_capacity(imp.hypotheses.len() + imp.conditions.len() + 1);
+            let mut ok = true;
+            for (p, pos) in &imp.hypotheses {
+                if let Some(&pi) = prop_idx.get(p) {
+                    clause.push(crate::sat::Lit::from_signed(pi, !*pos));
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            for cid in &imp.conditions {
+                if let Some(&ci) = cond_idx.get(cid) {
+                    clause.push(crate::sat::Lit::neg(num_props_sat + ci));
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if let Some((cp, cpos)) = &imp.conclusion {
+                if let Some(&pi) = prop_idx.get(cp) {
+                    clause.push(crate::sat::Lit::from_signed(pi, *cpos));
+                } else {
+                    ok = false;
+                }
+            }
+            if ok {
+                zfc_implication_sat.add_clause(clause);
+            }
+        }
+        for &(ci, pi, pos) in &compiled_cond_implied_by {
+            zfc_implication_sat.add_clause(vec![
+                crate::sat::Lit::from_signed(pi, !pos),
+                crate::sat::Lit::pos(num_props_sat + ci),
+            ]);
+        }
+
         let mut idx = Self {
             kb,
             prop_idx,
@@ -1327,6 +1423,12 @@ impl KbIndex {
             op_zfc_uncond_ne: HashMap::new(),
             zfc_rev_imps,
             op_to_defeq_space,
+            axiom_gated_spaces,
+            axiom_gated_implications,
+            axiom_gated_transfers,
+            axiom_gated_ind_cases,
+            zfc_sorted_spaces,
+            zfc_implication_sat,
         };
         let empty_ax: std::collections::HashSet<String> = std::collections::HashSet::new();
         let empty_p = vec![0u64; idx.prop_words];

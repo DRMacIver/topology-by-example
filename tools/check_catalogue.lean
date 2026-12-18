@@ -239,7 +239,7 @@ unsafe def main (args : List String) : IO UInt32 := do
     fileName := path, fileMap := default, maxHeartbeats := 0,
     maxRecDepth := 8000, openDecls := scopes.map fun n => .simple n [] }
   let count ← if mode == "check" && checks.size >= 256 then do
-    let nWorkers := 4
+    let nWorkers := ((← IO.getEnv "TBX_CHECK_WORKERS").bind String.toNat?).getD 4 |>.max 1 |>.min 8
     let mut buckets : Array (Array Catalogue.Claim) := Array.replicate nWorkers #[]
     for i in [:checks.size] do
       let b := i % nWorkers

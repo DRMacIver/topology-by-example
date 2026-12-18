@@ -53,6 +53,7 @@ def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
 
 
 _DECL_INDEX_CACHE: dict[tuple[Path, tuple[str, ...]], tuple[dict[str, set[str]], set[str], dict[str, set[str]], dict[str, set[str]]]] = {}
+_DECL_SIGS_CACHE: dict[tuple[Path, tuple[str, ...]], dict[tuple[str, str], str]] = {}
 
 _DECL_LINE_RE = re.compile(
     r"^(?:@\[.*?\]\s*)*(?:(?:public|private|protected|noncomputable|scoped|local|unsafe)\s+)*"
@@ -82,6 +83,13 @@ def _qualified_name(ns: list[str], name: str) -> str:
     return ".".join([*ns, name])
 
 
+def _hand_written_decl_sigs(lean_dir: Path = LEAN_DIR) -> dict[tuple[str, str], str]:
+    """Return pre-indexed ``(module, full_decl) -> normalized signature`` for theorems/lemmas."""
+    _hand_written_index(lean_dir)
+    modules = tuple(hand_written_modules(lean_dir))
+    return _DECL_SIGS_CACHE.get((lean_dir.resolve(), modules), {})
+
+
 def _hand_written_index(lean_dir: Path = LEAN_DIR):
     """Index declared symbols and global instance modules across hand-written Lean files."""
     modules = tuple(hand_written_modules(lean_dir))
@@ -92,64 +100,75 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
     decl_to_mods: dict[str, set[str]] = {}
     mod_imports: dict[str, set[str]] = {}
     has_instance: set[str] = set()
-    for mod in modules:
-        path = lean_dir.joinpath(*mod.split(".")).with_suffix(".lean")
-        text = path.read_text(encoding="utf-8")
-        imps: set[str] = set()
-        stack: list[tuple[str, str | None]] = []
-        for line in text.splitlines():
-            s = line.strip()
-            if not _COMMAND_LEAD_RE.match(s):
-                continue  # none of the patterns below can match (most lines: proofs)
-            mi = _IMPORT_LINE_RE.match(s)
-            if mi:
-                imps.add(mi.group(1))
-                continue
-            m = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", s)
-            if m:
-                for seg in m.group(1).split("."):
-                    stack.append(("ns", seg))
-                continue
-            m = re.match(
-                r"^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+|noncomputable\s+)*)section(?:\s+([A-Za-z0-9_.]+))?\s*$",
-                s,
-            )
-            if m:
-                stack.append(("sec", m.group(1)))
-                continue
-            m = re.match(r"^end(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
-            if m and stack:
-                target_end = m.group(1)
-                if target_end is None:
-                    stack.pop()
-                else:
-                    segs = target_end.split(".")
-                    for seg in reversed(segs):
-                        while stack:
-                            _, nm = stack.pop()
-                            if nm == seg:
-                                break
-                continue
-            ns = [nm for kind, nm in stack if kind == "ns" and nm is not None]
-            md = _DECL_LINE_RE.match(s)
-            if md:
-                name = md.group(2)
-                full = _qualified_name(ns, name)
-                decl_to_mods.setdefault(full, set()).add(mod)
-                continue
-            minst = _INST_LINE_RE.match(s)
-            if minst:
-                # Local instances never escape the module that declares them.
-                if "local" in s.split("instance", 1)[0].split():
+    try:
+        from . import _query
+
+        raw_decls, raw_imps, raw_inst, raw_sigs = _query.index_lean_modules(
+            str(lean_dir), list(modules)
+        )
+        decl_to_mods = {k: set(v) for k, v in raw_decls}
+        mod_imports = {k: set(v) for k, v in raw_imps}
+        has_instance = set(raw_inst)
+        _DECL_SIGS_CACHE[key] = {(m, d): sig for m, d, sig in raw_sigs}
+    except Exception:
+        for mod in modules:
+            path = lean_dir.joinpath(*mod.split(".")).with_suffix(".lean")
+            text = path.read_text(encoding="utf-8")
+            imps: set[str] = set()
+            stack: list[tuple[str, str | None]] = []
+            for line in text.splitlines():
+                s = line.strip()
+                if not _COMMAND_LEAD_RE.match(s):
+                    continue  # none of the patterns below can match (most lines: proofs)
+                mi = _IMPORT_LINE_RE.match(s)
+                if mi:
+                    imps.add(mi.group(1))
                     continue
-                has_instance.add(mod)
-                rest = re.sub(r"^\(priority\s*:=\s*[^)]+\)\s*", "", minst.group(1).strip())
-                nm_m = re.match(r"^([A-Za-z_][A-Za-z0-9_.']*)\b", rest)
-                if nm_m and nm_m.group(1) not in ("where", "by"):
-                    iname = nm_m.group(1)
-                    full = _qualified_name(ns, iname)
+                m = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", s)
+                if m:
+                    for seg in m.group(1).split("."):
+                        stack.append(("ns", seg))
+                    continue
+                m = re.match(
+                    r"^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+|noncomputable\s+)*)section(?:\s+([A-Za-z0-9_.]+))?\s*$",
+                    s,
+                )
+                if m:
+                    stack.append(("sec", m.group(1)))
+                    continue
+                m = re.match(r"^end(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+                if m and stack:
+                    target_end = m.group(1)
+                    if target_end is None:
+                        stack.pop()
+                    else:
+                        segs = target_end.split(".")
+                        for seg in reversed(segs):
+                            while stack:
+                                _, nm = stack.pop()
+                                if nm == seg:
+                                    break
+                    continue
+                ns = [nm for kind, nm in stack if kind == "ns" and nm is not None]
+                md = _DECL_LINE_RE.match(s)
+                if md:
+                    name = md.group(2)
+                    full = _qualified_name(ns, name)
                     decl_to_mods.setdefault(full, set()).add(mod)
-        mod_imports[mod] = imps
+                    continue
+                minst = _INST_LINE_RE.match(s)
+                if minst:
+                    # Local instances never escape the module that declares them.
+                    if "local" in s.split("instance", 1)[0].split():
+                        continue
+                    has_instance.add(mod)
+                    rest = re.sub(r"^\(priority\s*:=\s*[^)]+\)\s*", "", minst.group(1).strip())
+                    nm_m = re.match(r"^([A-Za-z_][A-Za-z0-9_.']*)\b", rest)
+                    if nm_m and nm_m.group(1) not in ("where", "by"):
+                        iname = nm_m.group(1)
+                        full = _qualified_name(ns, iname)
+                        decl_to_mods.setdefault(full, set()).add(mod)
+            mod_imports[mod] = imps
 
     def imports_any_space(mod: str) -> bool:
         seen: set[str] = set()

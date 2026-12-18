@@ -228,6 +228,9 @@ class ScopeBounds:
     effective_independent_rows: float | None = None
     collapsed_rows: int = 0
     backend: str = "unknown"
+    #: Properties kept by the best sum-semilattice lower bound, carried into the next
+    #: snapshot so that recording more values can never lower ``l_zfc_closure``.
+    semilattice_keep: tuple[str, ...] | None = None
 
     @property
     def u_zfc_eff(self) -> float:
@@ -335,6 +338,8 @@ class ScopeBounds:
         if self.collapsed_rows:
             out["collapsed_rows"] = self.collapsed_rows
         out["backend"] = self.backend
+        if self.semilattice_keep is not None:
+            out["semilattice_keep"] = list(self.semilattice_keep)
         out["remaining_bits"] = round(self.remaining_bits, 4)
         out["remaining_bits_zfc"] = round(self.remaining_bits_zfc, 4)
         return out
@@ -359,6 +364,11 @@ class ScopeBounds:
             ),
             collapsed_rows=int(raw.get("collapsed_rows", 0)),
             backend=str(raw.get("backend", "unknown")),
+            semilattice_keep=(
+                tuple(str(x) for x in raw["semilattice_keep"])
+                if raw.get("semilattice_keep") is not None
+                else None
+            ),
         )
 
 
@@ -458,8 +468,14 @@ def capture_bounds_snapshot(
     include_studies: bool = True,
     closure_cap: int = 300_000,
     notes: str = "",
+    previous: BoundsSnapshot | None = None,
 ) -> BoundsSnapshot:
-    """Compute a live, Lean-verified bounds snapshot directly from ``content/``."""
+    """Compute a live, Lean-verified bounds snapshot directly from ``content/``.
+
+    ``previous`` (normally the latest recorded snapshot) supplies the property set kept by
+    its sum-semilattice lower bound, which is tried again so the bound cannot fall when
+    values are added.
+    """
     _parse_iso_date(date, field_name="snapshot.date")
     th = extract_theory_cnf(c)
     rows_cache: SpaceRowCache = precompute_space_rows(c)
@@ -529,11 +545,22 @@ def capture_bounds_snapshot(
             all_l_named = max(all_rep.l_named_complete_zfc, all_rep.l_named_distinct_zfc)
             all_l_cons_named = max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons)
             all_l_closure = max(all_l_named, main_bounds.l_zfc_eff)
+            semi_keep: tuple[str, ...] | None = None
             if include_closure and has_pyganak():
-                semi_cnt, _ = exact_sum_semilattice_count(
-                    eng, all_props_list, rows_cache, zfc_only=True
+                prev_keep = (
+                    previous.all_props.semilattice_keep
+                    if previous is not None and previous.all_props is not None
+                    else None
+                )
+                semi_cnt, semi_info = exact_sum_semilattice_count(
+                    eng,
+                    all_props_list,
+                    rows_cache,
+                    zfc_only=True,
+                    extra_keep_sets=[prev_keep] if prev_keep is not None else (),
                 )
                 all_l_closure = max(all_l_closure, semi_cnt)
+                semi_keep = tuple(semi_info.get("best_keep", ()))
             all_bounds = ScopeBounds(
                 n_props=all_rep.n_props,
                 u_zfc=all_rep.u_zfc,
@@ -545,6 +572,7 @@ def capture_bounds_snapshot(
                 l_cons_named=all_l_cons_named,
                 collapsed_rows=all_collapsed,
                 backend=all_rep.backend,
+                semilattice_keep=semi_keep,
             )
 
         studies: dict[str, ScopeBounds] = {}
@@ -774,6 +802,76 @@ def score_bounds_delta(
         added_properties_excluded=tuple(sorted(added_properties)),
         cooling_properties=tuple(cool_items),
     )
+
+
+def _scope_of(snap: BoundsSnapshot, scope: str) -> ScopeBounds:
+    if scope == "all":
+        return snap.all_props or snap.main
+    if scope == "main":
+        return snap.main
+    if scope in snap.studies:
+        return snap.studies[scope]
+    raise ValueError(f"snapshot {snap.id!r} has no scope {scope!r}")
+
+
+def score_award_interval(
+    history: Sequence[BoundsSnapshot],
+    base_id: str,
+    head_id: str,
+    *,
+    scope: str = "all",
+    eval_date: str | None = None,
+    points_per_bit: int = POINTS_PER_BIT,
+) -> ScoreDeltaReport:
+    """Score a row award from ``base_id`` to ``head_id`` against the recorded history.
+
+    This is the one scoring rule shared by ``tools/scoring.py diff`` and the CI award check:
+
+    - ``base_id`` must come strictly before ``head_id`` in the history.
+    - The interval must not change the number of tracked properties. Snapshots store only
+      counts, so the projection onto pre-existing properties and the new-property cooldown
+      cannot be applied to an interval that adds or removes a property; such an interval is
+      refused rather than scored as if the property set were unchanged.
+    - Credit is measured from the *record low*: the smallest remaining gap reached at any
+      snapshot up to and including ``base_id`` within the run of snapshots that track the
+      same number of properties. Taking content away and putting it back therefore earns
+      nothing, since only gap below the best ever recorded pays.
+    """
+    order = {s.id: i for i, s in enumerate(history)}
+    if base_id not in order:
+        raise ValueError(f"unknown base snapshot {base_id!r}")
+    if head_id not in order:
+        raise ValueError(f"unknown head snapshot {head_id!r}")
+    bi, hi = order[base_id], order[head_id]
+    if bi >= hi:
+        raise ValueError(f"base snapshot {base_id!r} must come before head snapshot {head_id!r}")
+    base = _scope_of(history[bi], scope)
+    head = _scope_of(history[hi], scope)
+    for i in range(bi, hi + 1):
+        if _scope_of(history[i], scope).n_props != base.n_props:
+            raise ValueError(
+                f"interval {base_id!r} -> {head_id!r} changes the tracked property set "
+                f"({base.n_props} -> {_scope_of(history[i], scope).n_props} properties at "
+                f"{history[i].id!r}); score the intervals on either side of the change separately"
+            )
+    record = base
+    i = bi
+    while i >= 0 and _scope_of(history[i], scope).n_props == base.n_props:
+        cand = _scope_of(history[i], scope)
+        if cand.remaining_bits < record.remaining_bits:
+            record = cand
+        i -= 1
+    return score_bounds_delta(
+        record,
+        head,
+        eval_date=eval_date or history[hi].date,
+        points_per_bit=points_per_bit,
+    )
+
+
+def award_intervals_overlap(a: tuple[int, int], b: tuple[int, int]) -> bool:
+    """True when two ``(base_index, head_index)`` award intervals share a step of history."""
+    return a[0] < b[1] and b[0] < a[1]
 
 
 # ---------------------------------------------------------------------------
@@ -1525,6 +1623,134 @@ def compute_unified_leaderboard(
                 bounties_claimed=acc["bounties_claimed"],
                 latest_date=acc["latest_date"],
                 models=tuple(sorted(acc["models"])),
+            )
+        )
+    return out
+
+
+@dataclass(frozen=True)
+class UnifiedModelRow:
+    """Model standing combining open problems, row resolutions, bounties, and bonuses."""
+
+    rank: int
+    model: str
+    total_points: int
+    open_problem_points: int
+    row_points: int
+    bounty_points: int
+    bonus_points: int
+    solved_problems: int
+    half_problems: int
+    tier_s: int
+    row_bits: float
+    bounties_claimed: int
+    contributors: int
+
+
+def compute_unified_model_leaderboard(
+    catalogue: OpenProblemsCatalogue | None,
+    row_awards: Sequence[RowAward] = (),
+    bounties: Sequence[ObstructionBounty] = (),
+) -> list[UnifiedModelRow]:
+    """Aggregate model standings across open problems, row resolutions, bounties, and bonuses."""
+    by_model: dict[str, dict[str, Any]] = defaultdict(
+        lambda: {
+            "open_problem_points": 0,
+            "row_points": 0,
+            "bounty_points": 0,
+            "bonus_points": 0,
+            "solved_problems": 0,
+            "half_problems": 0,
+            "tier_s": 0,
+            "row_bits": 0.0,
+            "bounties_claimed": 0,
+            "contributors": set(),
+        }
+    )
+
+    if catalogue is not None:
+        for p, rec, pts, kind in catalogue.credit_items():
+            label = rec.agent_label
+            acc = by_model[label]
+            if kind == "bonus":
+                acc["bonus_points"] += pts
+            else:
+                acc["open_problem_points"] += pts
+                if kind == "solve":
+                    acc["solved_problems"] += 1
+                    if p is not None and p.tier == "S":
+                        acc["tier_s"] += 1
+                elif kind == "half":
+                    acc["half_problems"] += 1
+            if rec.contributor:
+                acc["contributors"].add(rec.contributor)
+
+    for ra in row_awards:
+        if ra.waived and ra.points == 0:
+            continue
+        label = (ra.model or ra.agent or "Unspecified").strip() or "Unspecified"
+        acc = by_model[label]
+        acc["row_points"] += ra.points
+        acc["row_bits"] += ra.delta_bits_mature + ra.delta_bits_cooldown
+        if ra.contributor:
+            acc["contributors"].add(ra.contributor)
+
+    for b in bounties:
+        for cl in b.claims:
+            label = (cl.model or cl.agent or "Unspecified").strip() or "Unspecified"
+            if b.catalogue_problem_id is not None:
+                if b.multiplier > 1 and (b.bounty_since is None or cl.date >= b.bounty_since):
+                    base_part = cl.points // b.multiplier
+                    uplift = max(0, cl.points - base_part)
+                    if uplift > 0:
+                        acc = by_model[label]
+                        acc["bounty_points"] += uplift
+                        acc["bounties_claimed"] += 1
+                        if cl.contributor:
+                            acc["contributors"].add(cl.contributor)
+            else:
+                acc = by_model[label]
+                acc["bounty_points"] += cl.points
+                acc["bounties_claimed"] += 1
+                if cl.contributor:
+                    acc["contributors"].add(cl.contributor)
+
+    unsorted: list[tuple[str, dict[str, Any], int]] = []
+    for label, acc in by_model.items():
+        tot = (
+            acc["open_problem_points"]
+            + acc["row_points"]
+            + acc["bounty_points"]
+            + acc["bonus_points"]
+        )
+        unsorted.append((label, acc, tot))
+
+    unsorted.sort(
+        key=lambda item: (
+            -item[2],
+            -item[1]["solved_problems"],
+            -item[1]["tier_s"],
+            item[0].lower(),
+        )
+    )
+
+    out: list[UnifiedModelRow] = []
+    for idx, (label, acc, tot) in enumerate(unsorted, start=1):
+        out.append(
+            UnifiedModelRow(
+                rank=idx,
+                model=label,
+                total_points=tot,
+                open_problem_points=acc["open_problem_points"],
+                row_points=acc["row_points"],
+                bounty_points=acc["bounty_points"],
+                bonus_points=acc["bonus_points"],
+                solved_problems=acc["solved_problems"],
+                half_problems=acc["half_problems"],
+                tier_s=acc["tier_s"],
+                row_bits=acc["row_bits"],
+                bounties_claimed=acc["bounties_claimed"],
+                contributors=len(acc["contributors"]),
             )
         )
     return out

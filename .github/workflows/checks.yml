@@ -418,9 +418,9 @@ jobs:
         if: steps.r0.outputs.is_silo == 'true'
         run: |
           set -euo pipefail
-          shard=$(python3 tools/lean_ci_shards.py silo-shard --plan /tmp/lean-shard-plan.json)
+          shard=$(python3 tools/lean_ci_shards.py silo-shard --plan /tmp/lean-shard-plan.json --worker "${{ matrix.worker }}")
           targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
-          echo "Building barrier-free silo $shard on fastest VM ${{ matrix.worker }}..."
+          echo "Building barrier-free silo $shard on VM ${{ matrix.worker }}..."
           (cd lean && lake build --wfail --fail-fast $targets)
           python3 tools/lean_ci_shards.py pack \
             --plan /tmp/lean-shard-plan.json \
@@ -466,6 +466,27 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/catalogue-payload.json ] && [ ! -f /tmp/awards-payload.json ]; then
+              echo "Pre-computing catalogue and awards payloads during wave 2 wait..."
+              (.venv/bin/python -m topology_by_example.catalogue --dump-payload /tmp/catalogue-payload.json.tmp) > /tmp/prep-cat.log 2>&1 &
+              p_cat=$!
+              (.venv/bin/python tools/check_awards.py --dump-payload /tmp/awards-payload.json.tmp) > /tmp/prep-aw.log 2>&1 &
+              p_aw=$!
+              rc_cat=0; wait "$p_cat" || rc_cat=$?
+              rc_aw=0; wait "$p_aw" || rc_aw=$?
+              if [ "$rc_cat" -ne 0 ]; then
+                echo "::error::catalogue --dump-payload failed:"
+                cat /tmp/prep-cat.log
+                exit "$rc_cat"
+              fi
+              if [ "$rc_aw" -ne 0 ]; then
+                echo "::error::check_awards.py --dump-payload failed:"
+                cat /tmp/prep-aw.log
+                exit "$rc_aw"
+              fi
+              mv /tmp/catalogue-payload.json.tmp /tmp/catalogue-payload.json
+              mv /tmp/awards-payload.json.tmp /tmp/awards-payload.json
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
@@ -1102,6 +1123,27 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/catalogue-payload.json ] && [ ! -f /tmp/awards-payload.json ]; then
+              echo "Pre-computing catalogue and awards payloads during wave 2 wait..."
+              (.venv/bin/python -m topology_by_example.catalogue --dump-payload /tmp/catalogue-payload.json.tmp) > /tmp/prep-cat.log 2>&1 &
+              p_cat=$!
+              (.venv/bin/python tools/check_awards.py --dump-payload /tmp/awards-payload.json.tmp) > /tmp/prep-aw.log 2>&1 &
+              p_aw=$!
+              rc_cat=0; wait "$p_cat" || rc_cat=$?
+              rc_aw=0; wait "$p_aw" || rc_aw=$?
+              if [ "$rc_cat" -ne 0 ]; then
+                echo "::error::catalogue --dump-payload failed:"
+                cat /tmp/prep-cat.log
+                exit "$rc_cat"
+              fi
+              if [ "$rc_aw" -ne 0 ]; then
+                echo "::error::check_awards.py --dump-payload failed:"
+                cat /tmp/prep-aw.log
+                exit "$rc_aw"
+              fi
+              mv /tmp/catalogue-payload.json.tmp /tmp/catalogue-payload.json
+              mv /tmp/awards-payload.json.tmp /tmp/awards-payload.json
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
@@ -1223,15 +1265,20 @@ jobs:
             echo "Linting wave 4 ($(wc -l < /tmp/wave-4-lint.txt) modules)..."
             (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-4-lint.txt)
           fi
-          if [ ! -f /tmp/compiled-claims-done ] \
-              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
-              && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
-            echo "Running test_compiled_claims.py early during wave wait..."
-            .venv/bin/pytest -n 1 tests/test_compiled_claims.py
-            touch /tmp/compiled-claims-done
-          fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/compiled-claims-done ] \
+                && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
+                && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
+              echo "Running test_compiled_claims.py early during wave wait..."
+              .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+              touch /tmp/compiled-claims-done
+            fi
+            if [ ! -f /tmp/study-inputs.json ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/study_inputs.lean").read_text()); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+              echo "Running study_inputs.lean early during wave 4 wait..."
+              (cd lean && lake env lean --run ../tools/study_inputs.lean) > /tmp/study-inputs.json.tmp
+              mv /tmp/study-inputs.json.tmp /tmp/study-inputs.json
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
@@ -1268,28 +1315,39 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 6; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/study-inputs.json ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/study_inputs.lean").read_text()); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+              echo "Running study_inputs.lean early during wave 5 wait..."
+              (cd lean && lake env lean --run ../tools/study_inputs.lean) > /tmp/study-inputs.json.tmp
+              mv /tmp/study-inputs.json.tmp /tmp/study-inputs.json
+            fi
+            if [ ! -f /tmp/rank-export-done ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"^import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/RankExport.lean").read_text(), re.M); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+              echo "Running RankExport.lean early during wave 5 wait..."
+              (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+              touch /tmp/rank-export-done
+            fi
+            if [ ! -f /tmp/silo-unpacked ] \
+                && python3 tools/lean_ci_shards.py has-silo --plan /tmp/lean-shard-plan.json \
+                && python3 tools/lean_ci_shards.py silos-ready --plan /tmp/lean-shard-plan.json --max-wait 20 --stop-if-wave 6; then
+              echo "Barrier-free silos are ready during wave 6 wait; unpacking early."
+              echo "silos_ready=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "silos_ready=false" >> "$GITHUB_OUTPUT"
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
+            echo "silos_ready=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Silo finishes ~2-3 minutes before the final wave; overlap its download & unpack
-      # with Merge's idle wait for wave 6 so zero time is spent on silo after the final wave.
-      - name: Wait for barrier-free silo (early)
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w5.outputs.has_next == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --silo
-
-      - name: Download barrier-free silo (early)
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w5.outputs.has_next == 'true'
+      - name: Download barrier-free silo (early-w5)
+        if: env.COLD == 'true' && steps.m_w5.outputs.silos_ready == 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-silo-*
           path: /tmp/wave-silo
 
-      - name: Unpack barrier-free silo (early)
-        id: m_silo_early
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w5.outputs.has_next == 'true'
+      - name: Unpack barrier-free silo (early-w5)
+        id: m_silo_early_w5
+        if: env.COLD == 'true' && steps.m_w5.outputs.silos_ready == 'true'
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1330,16 +1388,44 @@ jobs:
             echo "Linting wave 6 ($(wc -l < /tmp/wave-6-lint.txt) modules)..."
             (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/wave-6-lint.txt)
           fi
-          if [ ! -f /tmp/rank-export-done ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"^import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/RankExport.lean").read_text(), re.M); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
-            echo "Running RankExport.lean early during wave wait..."
-            (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
-            touch /tmp/rank-export-done
-          fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 7; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/rank-export-done ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"^import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/RankExport.lean").read_text(), re.M); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+              echo "Running RankExport.lean early during wave 6 wait..."
+              (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+              touch /tmp/rank-export-done
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
+
+      # Dual barrier-free silos finish around Wave 5-6; if not already unpacked during Wave 6 wait,
+      # overlap their download & unpack with Merge's idle wait for Wave 7 (when Wave 7 exists).
+      - name: Wait for barrier-free silo (early)
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true' && steps.m_silo_early_w5.outputs.done != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --silo
+
+      - name: Download barrier-free silo (early)
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true' && steps.m_silo_early_w5.outputs.done != 'true'
+        uses: ./.github/actions/download-wave-artifacts
+        with:
+          pattern: lean-out-silo-*
+          path: /tmp/wave-silo
+
+      - name: Unpack barrier-free silo (early)
+        id: m_silo_early
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true' && steps.m_silo_early_w5.outputs.done != 'true'
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --silo \
+            --dir /tmp/wave-silo \
+            --build-dir lean/.lake/build
+          touch /tmp/silo-unpacked
+          echo "done=true" >> "$GITHUB_OUTPUT"
 
       - name: Wait for wave 7
         if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
@@ -1410,13 +1496,13 @@ jobs:
 
 
       - name: Wait for barrier-free silo
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early.outputs.done != 'true'
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early_w5.outputs.done != 'true' && steps.m_silo_early.outputs.done != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --silo
 
       - name: Download barrier-free silo
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early.outputs.done != 'true'
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early_w5.outputs.done != 'true' && steps.m_silo_early.outputs.done != 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-silo-*
@@ -1439,8 +1525,9 @@ jobs:
 
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
-      # On cold runs, final-wave / silo modules (merge-pre) are already unpacked and read-only,
-      # so linting them in parallel with the tiny merge-root build overlaps ~14s off Bucket B.
+      # On cold runs, final-wave / silo modules (merge-pre) and RankExport's Cardinals.* imports
+      # are already unpacked and read-only, so linting merge-pre and running RankExport in parallel
+      # with the tiny merge-root build overlaps ~14s off Bucket B.
       - name: lake build --wfail
         id: build
         if: env.BUILD == 'true'
@@ -1448,13 +1535,22 @@ jobs:
         run: |
           if [ "${COLD:-}" = "true" ] && [ -f /tmp/lean-shard-plan.json ]; then
             python3 ../tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-pre > /tmp/merge-pre-lint.txt
+            lint_pid=
             if [ -s /tmp/merge-pre-lint.txt ]; then
               echo "Running lake build --wfail in parallel with pre-merge lint ($(wc -l < /tmp/merge-pre-lint.txt) modules)..."
               (LEAN_NUM_THREADS=2 lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-pre-lint.txt) > /tmp/merge-pre-lint.log 2>&1 &
               lint_pid=$!
-              build_rc=0
-              lake build --wfail --fail-fast || build_rc=$?
-              lint_rc=0
+            fi
+            rank_pid=
+            if [ ! -f /tmp/rank-export-done ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path(".lake/build/lib/lean"); imps = re.findall(r"^import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("../tools/RankExport.lean").read_text(), re.M); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+              echo "Running RankExport.lean in parallel with lake build --wfail..."
+              (set -o pipefail; lake env lean --run ../tools/RankExport.lean | diff -u ../data/cardinal-ranks.tsv -) > /tmp/rank-export-pre.log 2>&1 &
+              rank_pid=$!
+            fi
+            build_rc=0
+            lake build --wfail --fail-fast || build_rc=$?
+            lint_rc=0
+            if [ -n "$lint_pid" ]; then
               wait "$lint_pid" || lint_rc=$?
               if [ "$lint_rc" -ne 0 ]; then
                 echo "::error::Pre-merge lint failed:"
@@ -1463,10 +1559,22 @@ jobs:
                 echo "=== Pre-merge lint passed ==="
                 tail -n 15 /tmp/merge-pre-lint.log
               fi
-              if [ "$build_rc" -ne 0 ]; then exit "$build_rc"; fi
-              if [ "$lint_rc" -ne 0 ]; then exit "$lint_rc"; fi
-              exit 0
             fi
+            rank_rc=0
+            if [ -n "$rank_pid" ]; then
+              wait "$rank_pid" || rank_rc=$?
+              if [ "$rank_rc" -ne 0 ]; then
+                echo "::error::Pre-merge RankExport failed:"
+                cat /tmp/rank-export-pre.log
+              else
+                echo "=== Pre-merge RankExport passed ==="
+                touch /tmp/rank-export-done
+              fi
+            fi
+            if [ "$build_rc" -ne 0 ]; then exit "$build_rc"; fi
+            if [ "$lint_rc" -ne 0 ]; then exit "$lint_rc"; fi
+            if [ "$rank_rc" -ne 0 ]; then exit "$rank_rc"; fi
+            exit 0
           fi
           lake build --wfail --fail-fast
 
@@ -1482,14 +1590,25 @@ jobs:
           (
             set -euo pipefail
             echo "=== Running catalogue ==="
-            .venv/bin/python -m topology_by_example.catalogue
+            cat_args=()
+            if [ -f /tmp/catalogue-payload.json ]; then
+              cat_args+=(--use-payload /tmp/catalogue-payload.json)
+            fi
+            if [ -f /tmp/study-inputs.json ]; then
+              cat_args+=(--study-inputs-json /tmp/study-inputs.json)
+            fi
+            TBX_CHECK_WORKERS=2 .venv/bin/python -m topology_by_example.catalogue ${cat_args[@]+"${cat_args[@]}"}
           ) > /tmp/check-worker-a.log 2>&1 &
           pid_a=$!
 
           (
             set -euo pipefail
             echo "=== Running awards ==="
-            .venv/bin/python tools/check_awards.py
+            aw_args=()
+            if [ -f /tmp/awards-payload.json ]; then
+              aw_args+=(--use-payload /tmp/awards-payload.json)
+            fi
+            TBX_CHECK_WORKERS=2 .venv/bin/python tools/check_awards.py ${aw_args[@]+"${aw_args[@]}"}
             if [ "$COLD" = "true" ]; then
               echo "=== Running merge-post lint (merge roots) ==="
               python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-post > /tmp/merge-lint.txt

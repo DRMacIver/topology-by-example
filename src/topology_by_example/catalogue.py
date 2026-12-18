@@ -581,23 +581,26 @@ def dense_inputs(content, study):
     }
 
 
-def check_dense(content, snapshots):
-    expected = {slice_lean_name(s): s for s in content.slices.values() if s.lean}
-    if expected.keys() != snapshots.keys():
+def check_dense_data(expected_data, snapshots):
+    if expected_data.keys() != snapshots.keys():
         raise ValueError(
-            f"Missing or extra studies: {expected.keys() ^ snapshots.keys()}"
+            f"Missing or extra studies: {expected_data.keys() ^ snapshots.keys()}"
         )
     count = 0
-    for name, study in expected.items():
-        data = dense_inputs(content, study)
+    for name, data in expected_data.items():
         for field, value in data.items():
             actual = snapshots[name][field]
             if field in {"open", "exceptions"}:
                 actual, value = sorted(actual), sorted(value)
             if actual != value:
-                raise ValueError(f"{study.id}: {field} differ between Lean and Python")
+                raise ValueError(f"{name}: {field} differ between Lean and Python")
         count += len(data["outcomes"])
-    print(f"Compared {count} decisions across {len(expected)} studies")
+    print(f"Compared {count} decisions across {len(expected_data)} studies")
+
+
+def check_dense(content, snapshots):
+    expected = {slice_lean_name(s): dense_inputs(content, s) for s in content.slices.values() if s.lean}
+    check_dense_data(expected, snapshots)
 
 
 def main():
@@ -614,37 +617,62 @@ def main():
     parser.add_argument("sections", nargs="*")
     parser.add_argument("--only")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--study-inputs-json", type=Path, default=None)
+    parser.add_argument("--dump-payload", type=Path, default=None)
+    parser.add_argument("--use-payload", type=Path, default=None)
     args = parser.parse_args()
     for part in args.sections:
         if part not in sections:
             parser.error(f"unknown section {part}")
-    c = load_content(study_manifests=False)
-    cw = load_mathlib_crosswalk()
-    if c.problems or cw.problems:
-        parser.error("\n".join([*c.problems, *cw.problems]))
-    checks = [
-        r
-        for part in args.sections or sections
-        for r in sections[part](cw if part == "crosswalk" else c)
-        if not args.only or args.only in r["label"]
-    ]
-    if not checks:
-        parser.error("no claims selected")
-    if args.json:
-        print(json.dumps(checks, ensure_ascii=False))
-        return
-    if not args.sections and not args.only:
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            fut_snap = pool.submit(
-                subprocess.check_output,
-                ["lake", "env", "lean", "--run", "../tools/study_inputs.lean"],
-                cwd=LEAN_DIR,
-            )
-            run_checks(checks, modules(cw))
-            snapshots = fut_snap.result()
-        check_dense(c, json.loads(snapshots))
+    if args.use_payload is not None:
+        payload = json.loads(args.use_payload.read_text(encoding="utf-8"))
+        checks = payload["checks"]
+        mods = payload["modules"]
+        expected_dense = payload.get("dense")
     else:
-        run_checks(checks, modules(cw))
+        c = load_content(study_manifests=False)
+        cw = load_mathlib_crosswalk()
+        if c.problems or cw.problems:
+            parser.error("\n".join([*c.problems, *cw.problems]))
+        checks = [
+            r
+            for part in args.sections or sections
+            for r in sections[part](cw if part == "crosswalk" else c)
+            if not args.only or args.only in r["label"]
+        ]
+        if not checks:
+            parser.error("no claims selected")
+        if args.json:
+            print(json.dumps(checks, ensure_ascii=False))
+            return
+        mods = modules(cw)
+        expected_dense = (
+            {slice_lean_name(s): dense_inputs(c, s) for s in c.slices.values() if s.lean}
+            if not args.sections and not args.only
+            else None
+        )
+        if args.dump_payload is not None:
+            args.dump_payload.write_text(
+                json.dumps({"checks": checks, "modules": mods, "dense": expected_dense}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            return
+    if expected_dense is not None:
+        if args.study_inputs_json is not None:
+            run_checks(checks, mods)
+            snapshots = args.study_inputs_json.read_bytes()
+        else:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                fut_snap = pool.submit(
+                    subprocess.check_output,
+                    ["lake", "env", "lean", "--run", "../tools/study_inputs.lean"],
+                    cwd=LEAN_DIR,
+                )
+                run_checks(checks, mods)
+                snapshots = fut_snap.result()
+        check_dense_data(expected_dense, json.loads(snapshots))
+    else:
+        run_checks(checks, mods)
 
 
 if __name__ == "__main__":

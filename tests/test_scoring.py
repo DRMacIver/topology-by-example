@@ -35,6 +35,7 @@ from topology_by_example.scoring import (
     resolve_all_bounties,
     save_bounds_history,
     save_catalogue_bounties,
+    score_award_interval,
     score_bounds_delta,
     validate_bounties,
 )
@@ -310,6 +311,56 @@ def test_catalogue_bounty_multiplier_and_no_double_counting(tmp_path: Path):
     assert by_name["New Solver"].bounty_points == 400
 
 
+def test_unified_model_leaderboard_aggregates_row_awards():
+    from topology_by_example.scoring import RowAward, compute_unified_model_leaderboard
+
+    ra1 = RowAward(
+        id="2026-12-18-m1",
+        date="2026-12-18",
+        contributor="Alice",
+        model="Model Alpha",
+        scope="all",
+        base_snapshot="s0",
+        head_snapshot="s1",
+        delta_bits_mature=1.5,
+        delta_bits_cooldown=0.0,
+        points=4500,
+    )
+    ra2 = RowAward(
+        id="2026-12-18-m2",
+        date="2026-12-18",
+        contributor="Bob",
+        model="Model Alpha",
+        scope="all",
+        base_snapshot="s1",
+        head_snapshot="s2",
+        delta_bits_mature=0.5,
+        delta_bits_cooldown=0.0,
+        points=1500,
+    )
+    ra_waived = RowAward(
+        id="2026-12-18-waived",
+        date="2026-12-18",
+        contributor="Carol",
+        model="Model Beta",
+        scope="all",
+        base_snapshot="s0",
+        head_snapshot="s1",
+        delta_bits_mature=0.0,
+        delta_bits_cooldown=0.0,
+        points=0,
+        waived=True,
+    )
+    rows = compute_unified_model_leaderboard(None, row_awards=[ra1, ra2, ra_waived])
+    assert len(rows) == 1
+    assert rows[0].rank == 1
+    assert rows[0].model == "Model Alpha"
+    assert rows[0].total_points == 6000
+    assert rows[0].row_points == 6000
+    assert abs(rows[0].row_bits - 2.0) < 1e-9
+    assert rows[0].contributors == 2
+
+
 @pytest.mark.integration
 def test_repository_scoring_data_integrity():
     """Validate tracked bounds snapshots, obstruction bounties, and row awards against content/."""
@@ -337,3 +388,26 @@ def test_repository_scoring_data_integrity():
             assert ra.base_snapshot in snap_ids
         if ra.head_snapshot:
             assert ra.head_snapshot in snap_ids
+
+
+def _hist_snap(sid: str, u: int, n_props: int = 3) -> BoundsSnapshot:
+    sb = ScopeBounds(n_props=n_props, u_zfc=u, u_cons=u, l_zfc_named=1)
+    return BoundsSnapshot(id=sid, date="2026-12-18", commit="x", label=sid, main=sb, all_props=sb)
+
+
+def test_award_interval_pays_only_below_the_record_low():
+    # Gap 3 bits, then content removed (gap 4), then restored (gap 3), then improved (gap 2).
+    hist = [_hist_snap("a", 8), _hist_snap("b", 16), _hist_snap("c", 8), _hist_snap("d", 4)]
+    assert score_award_interval(hist, "b", "c").effective_delta_bits == pytest.approx(0.0)
+    assert score_award_interval(hist, "c", "d").effective_delta_bits == pytest.approx(1.0)
+    assert score_award_interval(hist, "a", "d").effective_delta_bits == pytest.approx(1.0)
+    with pytest.raises(ValueError, match="must come before"):
+        score_award_interval(hist, "d", "a")
+
+
+def test_award_interval_refuses_a_change_of_property_set():
+    hist = [_hist_snap("a", 8), _hist_snap("b", 16, n_props=4), _hist_snap("c", 8, n_props=4)]
+    with pytest.raises(ValueError, match="changes the tracked property set"):
+        score_award_interval(hist, "a", "c")
+    # The record low is taken only within the run that tracks the same property count.
+    assert score_award_interval(hist, "b", "c").effective_delta_bits == pytest.approx(1.0)

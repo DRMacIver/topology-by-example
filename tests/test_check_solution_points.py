@@ -239,3 +239,114 @@ def test_row_awards_are_immutable_and_new_ones_validated():
     assert any("bad-waived" in e for e in errors)
     assert any("unknown head_snapshot" in e for e in errors)
     assert any("two distinct snapshots" in e for e in errors)
+
+
+def test_row_awards_verified_against_snapshot_deltas():
+    from topology_by_example.scoring import BoundsSnapshot, ScopeBounds
+
+    cat = _catalogue()
+    # s0: remaining = log2(1024/16) = 6.0 bits; s1: log2(512/16) = 5.0 bits -> +1.0 bit = 3,000 pts
+    s0 = BoundsSnapshot(
+        id="s0",
+        date="2026-12-17",
+        commit="aaa",
+        label="base",
+        main=ScopeBounds(n_props=10, u_zfc=1024, u_cons=1024, l_zfc_named=16, l_zfc_closure=16),
+    )
+    s1 = BoundsSnapshot(
+        id="s1",
+        date="2026-12-18",
+        commit="bbb",
+        label="head",
+        main=ScopeBounds(n_props=10, u_zfc=512, u_cons=512, l_zfc_named=16, l_zfc_closure=16),
+    )
+    snaps = {"s0": s0, "s1": s1}
+
+    good = {
+        "id": "pr-good",
+        "date": "2026-12-18",
+        "contributor": "Grace",
+        "model": "M",
+        "scope": "all",
+        "base_snapshot": "s0",
+        "head_snapshot": "s1",
+        "delta_bits_mature": 1.0,
+        "delta_bits_cooldown": 0.0,
+        "points": 3000,
+        "waived": False,
+    }
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-good": good}, snapshots=snaps, points_per_bit=3000)
+    assert errors == []
+
+    # Inflated points or mismatched delta_bits_mature fail.
+    bad_pts = {**good, "id": "pr-bad-pts", "points": 9999}
+    bad_bits = {**good, "id": "pr-bad-bits", "delta_bits_mature": 2.0}
+    errors, _ = tool.check(
+        {}, cat, {}, cat,
+        row_awards={"pr-bad-pts": bad_pts, "pr-bad-bits": bad_bits},
+        snapshots=snaps,
+        points_per_bit=3000,
+    )
+    assert any("pr-bad-pts" in e and "3000 points" in e for e in errors)
+    assert any("pr-bad-bits" in e and "delta_bits_mature" in e for e in errors)
+    assert any("pr-bad-pts" in e and "overlaps that of pr-bad-bits" in e for e in errors)
+
+    # Cooldown-damped award within cap passes; exceeding undamped max fails.
+    cool_ok = {**good, "id": "pr-cool-ok", "delta_bits_mature": 0.5, "delta_bits_cooldown": 0.5, "points": 2000}
+    cool_bad = {**good, "id": "pr-cool-bad", "delta_bits_mature": 0.5, "delta_bits_cooldown": 0.5, "points": 3500}
+    # (Checked separately: two paying awards on one interval would overlap.)
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-cool-ok": cool_ok}, snapshots=snaps,
+                           points_per_bit=3000)
+    assert errors == []
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-cool-bad": cool_bad}, snapshots=snaps,
+                           points_per_bit=3000)
+    assert any("pr-cool-bad" in e and "exceeding undamped" in e for e in errors)
+
+    assert tool.base_points_per_bit("POINTS_PER_BIT: int = 3_000\n") == 3000
+    assert tool.base_points_per_bit("POINTS_PER_BIT = 5000\n") == 5000
+
+
+def _snap(sid: str, u: int, n_props: int = 3):
+    """A bounds snapshot whose 'all' scope has upper bound ``u`` and lower bound 1 (gap log2 u)."""
+    from topology_by_example.scoring import BoundsSnapshot, ScopeBounds
+
+    sb = ScopeBounds(n_props=n_props, u_zfc=u, u_cons=u, l_zfc_named=1)
+    return BoundsSnapshot(id=sid, date="2026-12-18", commit="x", label=sid, main=sb, all_props=sb)
+
+
+def _award(sid: str, base: str, head: str, bits: float, points: int) -> dict:
+    return {
+        "id": sid, "contributor": "Grace", "model": "M", "scope": "all",
+        "base_snapshot": base, "head_snapshot": head,
+        "delta_bits_mature": bits, "delta_bits_cooldown": 0.0, "points": points, "waived": False,
+    }
+
+
+def test_row_awards_pay_only_below_the_record_low():
+    cat = _catalogue()
+    # Gap 3 bits, content removed (4 bits), restored (3 bits): restoring earns nothing.
+    snaps = {s.id: s for s in (_snap("s0", 8), _snap("s1", 16), _snap("s2", 8))}
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-1": _award("pr-1", "s1", "s2", 1.0, 3000)},
+                           snapshots=snaps, points_per_bit=3000)
+    assert any("yields 0 points" in e for e in errors)
+    # An interval that changes the property set cannot be scored.
+    snaps = {s.id: s for s in (_snap("s0", 8), _snap("s1", 8, n_props=4))}
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-1": _award("pr-1", "s0", "s1", 0.0, 0)},
+                           snapshots=snaps, points_per_bit=3000)
+    assert any("changes the tracked property set" in e for e in errors)
+
+
+def test_row_awards_may_not_overlap_or_rewrite_history():
+    cat = _catalogue()
+    snaps = {s.id: s for s in (_snap("s0", 8), _snap("s1", 4), _snap("s2", 2))}
+    a = _award("pr-1", "s0", "s2", 2.0, 6000)
+    b = _award("pr-2", "s1", "s2", 1.0, 3000)
+    errors, _ = tool.check({}, cat, {}, cat, base_row_awards={"pr-1": a}, row_awards={"pr-1": a, "pr-2": b},
+                           snapshots=snaps, base_snapshots=snaps, points_per_bit=3000)
+    assert any("overlaps that of pr-1" in e for e in errors)
+
+    edited = {**snaps, "s0": _snap("s0", 16)}
+    errors, _ = tool.check({}, cat, {}, cat, snapshots=edited, base_snapshots=snaps)
+    assert any("bounds snapshot s0: changed since the base" in e for e in errors)
+    errors, _ = tool.check({}, cat, {}, cat, snapshots={k: snaps[k] for k in ("s1", "s2")}, base_snapshots=snaps)
+    assert any("removed or reordered" in e for e in errors)

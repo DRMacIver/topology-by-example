@@ -329,3 +329,35 @@ pub fn near_rows(py: Python<'_>, rows: Vec<Option<Vec<u8>>>, max_diff: usize) ->
 pub fn markdown(text: &str, shift: usize) -> Option<String> {
     tbe_kernels::md::convert(text, shift)
 }
+
+/// Fast stat-based fingerprint over a list of files and directories.
+#[pyfunction]
+pub fn stat_fingerprint(py: Python<'_>, prefix: &str, roots: Vec<String>) -> PyResult<String> {
+    py.detach(|| tbe_kernels::leanscan::stat_fingerprint(prefix, &roots))
+        .map_err(PyValueError::new_err)
+}
+
+pub type LeanIndexTuple = (
+    Vec<(String, Vec<String>)>,
+    Vec<(String, Vec<String>)>,
+    Vec<String>,
+    Vec<(String, String, String)>,
+);
+
+/// Index hand-written Lean modules in one pass (declarations, imports, instances, and theorem/lemma signatures).
+#[pyfunction]
+pub fn index_lean_modules(
+    py: Python<'_>,
+    lean_dir: &str,
+    modules: Vec<String>,
+) -> PyResult<LeanIndexTuple> {
+    let out = py
+        .detach(|| tbe_kernels::leanscan::index_lean_modules(lean_dir, &modules))
+        .map_err(PyValueError::new_err)?;
+    Ok((
+        out.decl_to_mods,
+        out.mod_imports,
+        out.has_instance,
+        out.decl_sigs,
+    ))
+}
