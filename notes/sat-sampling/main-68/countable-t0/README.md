@@ -326,6 +326,54 @@ with countable paracompactness and failure of limit point compactness
 countable paracompactness with KC square and failure of total
 disconnectedness (116).
 
+## Paracompact spaces with a dispersion point
+
+The [dyadic trees of integer lines](../../../../content/families/dyadic-trees/index.md)
+answer all three questions with examples. The common tip is a
+dispersion point, so the space is biconnected. In fact both examples
+are T₁ and semiregular. The positive integers on the initial line
+have no accumulation point.
+
+The important feature of the child rule is the difference between
+distances one and two. Neighbouring integers share an odd child on
+every successor line. As the same filter is used at both integers,
+their neighbourhoods intersect. This forces a clopen set containing
+the tip to contain every line. In contrast, children of integers at
+distance at least two remain at distance at least two. Given an open
+cover, the three members chosen at a point and its two neighbours
+therefore suffice to cover the closure of a smaller neighbourhood
+of that point. At the tip a single member suffices. The resulting
+[locally finite refinement](../../../../content/families/dyadic-trees/values/paracompact.md)
+uses countability.
+
+The cofinite filter gives a sequential example with a sequence
+converging to two different points. A free ultrafilter instead forces
+every compact set missing the tip to be finite. The latter space
+[has a KC square](../../../../content/families/dyadic-trees/values/kc-square.md)
+despite being connected and non-Hausdorff.
+
+The 18 minimal triple gaps above 100 rows represented three distinct
+sets with 276 rows in their union. All 18 triples have witnesses now.
+Six distinct complete rows belong to that union. The two trees each
+witness the first two groups. The ultrafilter tree and four further
+constructions witness the KC-square group. These groups overlap.
+
+| Original triple | Before | Newly witnessed | Remaining |
+| --- | ---: | ---: | ---: |
+| Biconnected, countably paracompact, failing limit point compactness | 176 | 2 | 174 |
+| Countably paracompact with a dispersion point, failing limit point compactness | 124 | 2 | 122 |
+| Countably paracompact, KC square, failing total disconnectedness | 116 | 5 | 111 |
+
+Including both trees as product and wedge partners gave 322 complete
+profiles initially, 903 after bounded closure and partners (28,510
+evaluations in the two rounds), 4,774 after sums and **4,932** after
+extensions. All 4,887 previous profiles remain witnessed. Among the
+45 additional rows, 16 chosen recipes use the cofinite tree and 31
+use the ultrafilter tree, including two using both. The projection
+still contains 15,730 candidates, with **10,798 unresolved**.
+The 233 remaining minimal triple gaps cover 926 rows. The largest
+now affects 98.
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional

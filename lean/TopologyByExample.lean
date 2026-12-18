@@ -544,7 +544,16 @@ public import TopologyByExample.Spaces.DowVanMillEDDowker.PSpaceLift
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuncanSpaceHomeomorphisms
 public import TopologyByExample.Spaces.DuplicateBranchSpace
+public import TopologyByExample.Spaces.DyadicCofinite
+public import TopologyByExample.Spaces.DyadicCompact
+public import TopologyByExample.Spaces.DyadicCover
+public import TopologyByExample.Spaces.DyadicDiagonal
+public import TopologyByExample.Spaces.DyadicDispersion
 public import TopologyByExample.Spaces.DyadicL2Group
+public import TopologyByExample.Spaces.DyadicRefinement
+public import TopologyByExample.Spaces.DyadicRegular
+public import TopologyByExample.Spaces.DyadicSequences
+public import TopologyByExample.Spaces.DyadicTree
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.EnatDoubleArrow
@@ -1650,6 +1659,7 @@ public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FiniteComponentRange
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
+public import TopologyByExample.Theorems.FiniteLocalCover
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteRemainder
 public import TopologyByExample.Theorems.FiniteT0
