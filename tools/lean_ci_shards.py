@@ -67,9 +67,9 @@ MERGE_SEED_EXACT = frozenset({
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 2.95
-WAVE0_BUDGET_S = 24.0
+WAVE0_BUDGET_S = 20.0
 WAVE0_MAX_DUP_S = 16.0
-SYNC_OVERHEAD_S = 18.0
+SYNC_OVERHEAD_S = 24.0
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.", "OAI.")
@@ -176,20 +176,9 @@ def _build_graph(
     timings = known_timings or {}
 
     for m, p in mod_to_path.items():
-        if m in timings:
-            with p.open("rb") as f:
-                chunk = f.read(8192)
-            imps, done = _scan_header_imports(chunk)
-            if not done and len(chunk) == 8192:
-                raw = chunk + p.open("rb").read()[8192:]
-                imps, _ = _scan_header_imports(raw)
-                lines_map[m] = raw.count(b"\n") + 1
-            else:
-                lines_map[m] = chunk.count(b"\n") + 1
-        else:
-            raw = p.read_bytes()
-            imps, _ = _scan_header_imports(raw)
-            lines_map[m] = raw.count(b"\n") + 1
+        raw = p.read_bytes()
+        imps, _ = _scan_header_imports(raw)
+        lines_map[m] = raw.count(b"\n") + 1
         raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
 
     reachable: set[str] = set()
@@ -466,17 +455,17 @@ def _assign_silo_workers(
     avg_s = sum(speed_by_w.values()) / max(len(worker_ids), 1)
     est_waves = (
         (rem_wave_cpu * 1.16) / (n_wave * EFF_CORES_PER_RUNNER) * avg_s
-        + 5.5 * SYNC_OVERHEAD_S
+        + 70.0
     )
-    margin = max(45.0, est_waves * 0.12)
+    margin = max(55.0, est_waves * 0.14)
     cap = est_waves - margin
 
     # Order lighter silos first so the slowest VM absorbs the lighter silo.
     scored = []
     for idx, s in enumerate(non_empty):
         _, _, s_1x = _sim_4cpu(s, deps, cpu)
-        # Continuous 120-160 module silos saturate ~3.8 cores vs 2.95 in _sim_4cpu (~0.76x).
-        scored.append((s_1x * 0.78, idx, s))
+        # Continuous 115-160 module silos run at ~0.72-0.75x of _sim_4cpu in live CI runs.
+        scored.append((s_1x * 0.74, idx, s))
     scored.sort(key=lambda item: (item[0], item[1]))
 
     avail = list(worker_ids)
@@ -825,9 +814,9 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Fast 4-combo auto-tune grid (~3s total on 2,900 modules).
+    # Fast 4-combo auto-tune grid (~2.5s total on 2,950 modules).
     best: tuple | None = None
-    for b_base in (54.0, 60.0, 66.0, 72.0):
+    for b_base in (58.0, 62.0, 65.0, 69.0):
         budget = round(b_base * avg_s, 1)
         for md1, md in ((25.0, 38.0),):
             rem = set(rem0)
@@ -1795,7 +1784,7 @@ def wait_wave(
     wave_idx: int | None = None,
     silo: bool = False,
     timeout_s: int = 1500,
-    poll_s: float = 1.5,
+    poll_s: float = 1.0,
     job_check_s: float = 60.0,
 ) -> float:
     """Wait (using ETag-cached polling) until all artifacts for wave/silo are uploaded."""
@@ -1822,7 +1811,7 @@ def wait_wave(
         if len(found) == len(expected):
             if polls > 1:
                 # Brief settle pause so actions/download-artifact@v4's backend listing catches up.
-                time.sleep(1.2)
+                time.sleep(0.5)
             break
         now = time.monotonic()
         if now >= deadline:
@@ -2250,7 +2239,7 @@ def main(argv: list[str] | None = None) -> int:
     p_wait.add_argument("--wave", type=int, default=None)
     p_wait.add_argument("--silo", action="store_true")
     p_wait.add_argument("--timeout", type=int, default=1500)
-    p_wait.add_argument("--poll", type=float, default=1.5)
+    p_wait.add_argument("--poll", type=float, default=1.0)
 
     p_unpack = sub.add_parser(
         "unpack-wave", help="Unpack downloaded .tar.zst archives for a wave or silo"
