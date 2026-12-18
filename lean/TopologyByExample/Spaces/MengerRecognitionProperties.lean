@@ -27,6 +27,47 @@ open Set Topology TopologicalSpace Function
 
 namespace TopologyByExample.MengerCurve
 
+private theorem perm_mem (σ : Equiv.Perm (Fin 3)) {x : Ambient} (hx : x ∈ carrier) :
+    x ∘ σ ∈ carrier := by
+  have h (n : ℕ) : ∀ y ∈ stage n, y ∘ σ ∈ stage n := by
+    induction n with
+    | zero =>
+      intro y hy
+      change y ∈ Icc 0 1 at hy
+      exact ⟨fun j ↦ hy.1 (σ j), fun j ↦ hy.2 (σ j)⟩
+    | succ n ih =>
+      intro y hy
+      rw [stage] at hy ⊢
+      obtain ⟨d, z, hz, rfl⟩ := mem_iUnion.mp hy
+      obtain ⟨i, hi⟩ := d.property
+      let d' : Digit := ⟨d.val ∘ σ, σ.symm i, fun j hj ↦
+        hi (σ j) (fun he ↦ hj (σ.eq_symm_apply.mpr he))⟩
+      exact mem_iUnion.mpr ⟨d', z ∘ σ, ih _ hz, rfl⟩
+  exact mem_iInter.mpr fun n ↦ h n x (mem_iInter.mp hx n)
+
+/-- A permutation of the coordinate axes acts by a homeomorphism. -/
+def permute (σ : Equiv.Perm (Fin 3)) : MengerCurve ≃ₜ MengerCurve where
+  toFun x := ⟨x.val ∘ σ, perm_mem σ x.property⟩
+  invFun x := ⟨x.val ∘ σ.symm, perm_mem σ.symm x.property⟩
+  left_inv x := Subtype.ext (funext fun j ↦ congrArg x.val (σ.apply_symm_apply j))
+  right_inv x := Subtype.ext (funext fun j ↦ congrArg x.val (σ.symm_apply_apply j))
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact continuous_pi fun j ↦ (continuous_apply (σ j)).comp continuous_subtypeVal
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact continuous_pi fun j ↦ (continuous_apply (σ.symm j)).comp continuous_subtypeVal
+
+/-- Two coordinate transpositions fail to commute even on the vertices. -/
+theorem not_abelian_homeomorphisms : ¬AbelianHomeomorphismGroup MengerCurve := by
+  intro h
+  let x : Ambient := fun j ↦ if j = 0 then 1 else 0
+  have hx : x ∈ carrier :=
+    edge_mem x 0 (by simp [x]) fun j hj ↦ .inl (ite_eq_right hj)
+  have he := h.out (permute (Equiv.swap 0 1)) (permute (Equiv.swap 1 2))
+  have hc := congrArg (fun f : MengerCurve ≃ₜ MengerCurve ↦ (f ⟨x, hx⟩).val 2) he
+  exact one_ne_zero (show (1 : ℝ) = 0 from hc)
+
 private theorem flip_mem {x : Ambient} (hx : x ∈ carrier) : (1 - x) ∈ carrier := by
   have h (n : ℕ) : ∀ y ∈ stage n, 1 - y ∈ stage n := by
     induction n with
