@@ -50,6 +50,20 @@ negative tests for incorrect, missing and unfinished proofs and wrong sides.
 
 ## What the external checks establish
 
+For [profile families](../content/README.md#families-of-profiles-profile-familiesidmd),
+`uv run python -m topology_by_example.catalogue profile-families` checks the
+property definitions, the common realisation theorem and each generator
+against the compiled library. Neither the build nor this check counts unions.
+
+Run `uv run tools/profile_dag.py families --verbose` to inspect the inputs
+and count distinct profiles. Each changed coordinate must belong to a
+generator whose entire set of changes is present. This test also supplies
+witnesses for partial requests in the profile DAG. Conditional generators
+are combined only under a common assumption with recorded consistency.
+The bounds snapshot projects onto the requested properties and takes the
+maximum with other lower bounds, since different sources may overlap.
+Distinct partial profiles guarantee distinct completions on a larger list.
+
 For the six handwritten decision procedures, [the exporter](../tools/study_inputs.lean)
 reads the clauses, base rows, top space, open rows and decisions from Lean.
 The catalogue test compares them to the Python algorithm, including the first

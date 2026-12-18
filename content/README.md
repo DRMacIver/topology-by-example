@@ -43,6 +43,7 @@ spaces/<id>/results/<id>.md   a result about the space (its own theory; shown on
 families/<id>/index.md        a parameterised family of spaces (its members are spaces/<id>/)
 families/<id>/values/<id>.md  a value for every member whose parameters satisfy given conditions
 families/<id>/results/<id>.md a result about the family (its own theory; shown on its page)
+profile-families/<id>.md      a family of existence proofs for unions of changes to a profile
 operators/<id>.md
 theorems/<id>.md
 axioms/<id>.md
@@ -398,6 +399,26 @@ on a link to a result that does not exist. A publishing build shows only `lean` 
 another one is shown as plain text, and `--drafts` shows it labelled. Under a result that other
 prose cites, the site adds a "Used in" line listing those places. A general argument still
 belongs in a general theorem (see "Factoring").
+
+## Families of profiles: `profile-families/<id>.md`
+
+A [profile family](profile-families/independent-projection.md) gives existence
+proofs for a list of properties. It need not name the individual spaces.
+Use `status: lean` and the following fields.
+
+| Field | Meaning |
+| --- | --- |
+| `initial` | Ordered, distinct property literals. A leading `~` means false. |
+| `fixed` | One-based positions whose signs must stay unchanged. |
+| `property` | Lean predicate indexed by the zero-based position, checked against each property definition. |
+| `seed` | Lean proposition on a list of one-based positions. |
+| `realise` | Proof of `TopologyByExample.UnionProfileFamily` for the recorded predicate, seed, negative positions and fixed positions. |
+| `generators` | Records with `changes` (nonempty lists of distinct non-fixed positions), `lean` (proof of the seed for that list) and optional `axiom` (a single signed hypothesis on the proof). |
+
+The realisation theorem gives a space for each finite selection, including
+the empty selection. Reverse a sign exactly once if any selected generator
+mentions its position. The external [profile tools](../docs/verification.md)
+use this rule without creating a space record for each selection.
 
 ## Families of spaces: `families/<id>/`
 

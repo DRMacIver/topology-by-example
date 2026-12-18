@@ -356,6 +356,34 @@ class Axiom:
     negation: str | None = None
 
 
+@dataclass(frozen=True)
+class ProfileGenerator:
+    """One proved input to the union construction, with one-based labels."""
+
+    changes: tuple[int, ...]
+    lean: str
+    axiom: str | None = None
+
+
+@dataclass(frozen=True)
+class ProfileFamily:
+    """Existence witnesses closed under unions of changes from a signed profile."""
+
+    id: str
+    initial: tuple[Literal, ...]
+    fixed: tuple[int, ...]
+    generators: tuple[ProfileGenerator, ...]
+    property_lean: str
+    seed_lean: str
+    realise_lean: str
+    body: str
+    path: Path
+
+    def active(self, assume: str | None = None) -> tuple[ProfileGenerator, ...]:
+        """Include unconditional generators and at most one common hypothesis."""
+        return tuple(g for g in self.generators if g.axiom is None or g.axiom == assume)
+
+
 @dataclass
 class ConsistencyRecord:
     """A set of axiom literals recorded as jointly consistent with ZFC (``content/consistency.yaml``),
@@ -922,6 +950,8 @@ class Content:
     home: Home | None = None
     #: the parameterised families (``content/families/``); their members are in ``spaces``
     families: dict[str, Family] = field(default_factory=dict)
+    #: Existential constructions used by the external profile counters.
+    profile_families: dict[str, ProfileFamily] = field(default_factory=dict)
     #: cache of :func:`induced_clauses`
     _induced: list | None = field(default=None, init=False, repr=False, compare=False)
     #: cache of grounded clause graphs & occurrence tables for :func:`_combine`
@@ -1465,9 +1495,51 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
             body, path, _references(meta),
             tuple(ProblemLean(x["declaration"], x["statement"].strip()) for x in raw_lean), cells, search)
 
+    def profile_family(fid, meta, body, path):
+        _check_keys(meta, {"initial", "fixed", "generators", "property", "seed", "realise", "status"})
+        if not ID_RE.fullmatch(fid) or meta.get("status") != "lean":
+            raise _Bad("expected a kebab-case profile family id and status: lean")
+        initial = tuple(parse_literal(x) for x in _str_list(meta, "initial"))
+        if not initial or len({p for p, _ in initial}) != len(initial):
+            raise _Bad("expected a nonempty profile with distinct properties")
+        for p, _ in initial:
+            if p not in c.properties or not c.properties[p].lean:
+                raise _Bad(f"unknown property or missing Lean definition: {p}")
+
+        def indices(obj, key):
+            raw = obj.get(key)
+            if (not isinstance(raw, list) or any(type(i) is not int or not 1 <= i <= len(initial) for i in raw)
+                    or len(set(raw)) != len(raw)):
+                raise _Bad(f"{key} must list distinct one-based indices into initial")
+            return tuple(raw)
+
+        fixed = indices(meta, "fixed")
+        entries = meta.get("generators")
+        if not isinstance(entries, list) or not entries or not all(isinstance(g, dict) for g in entries):
+            raise _Bad("expected a nonempty list of generators")
+        generators = []
+        for g in entries:
+            _check_keys(g, {"changes", "lean", "axiom"})
+            changes = indices(g, "changes")
+            if not changes or set(changes).intersection(fixed):
+                raise _Bad("each generator must change one or more non-fixed properties only")
+            guard = _str(g, "axiom", required=False)
+            if guard is not None:
+                if guard == "zfc":
+                    raise _Bad("zfc is reserved for unconditional profiles")
+                a, _ = parse_literal(guard)
+                if a not in c.axioms or not c.axioms[a].lean:
+                    raise _Bad(f"unknown axiom or missing Lean definition: {guard}")
+            generators.append(ProfileGenerator(changes, _str(g, "lean"), guard))
+        c.profile_families[fid] = ProfileFamily(
+            fid, initial, fixed, tuple(generators), _str(meta, "property"), _str(meta, "seed"),
+            _str(meta, "realise"), body, path,
+        )
+
     _load_dir(root, "properties", c, prop)
     _load_dir(root, "operators", c, op)
     _load_dir(root, "axioms", c, ax)
+    _load_dir(root, "profile-families", c, profile_family)
     _load_dir(root, "theorems", c, thm)
     _load_dir(root, "slices", c, sl)
     _load_dir(root, "problems", c, prob)
