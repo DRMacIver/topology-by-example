@@ -786,10 +786,11 @@ def _make_wave_records(
 
 
 def _early_check_targets(lean_dir: Path) -> set[str]:
-    """Modules needed by Merge's early wave-wait checks (compiled-claims and study_inputs)."""
+    """Modules needed by Merge's early wave-wait checks (compiled-claims, study_inputs, awards)."""
     targets = {
         "TopologyByExample.Crosswalk.AssertDecl",
         "TopologyByExample.Slices.S1.Complete",
+        "TopologyByExample.Axioms.Independence.PFA",
     }
     p = lean_dir.resolve().parent / "tools" / "study_inputs.lean"
     if p.is_file():
@@ -833,6 +834,8 @@ def _plan_remaining_waves(
     *,
     start_wave: int,
     max_waves: int,
+    silo_rejoin_candidates: list[tuple[str, float, float]] | None = None,
+    elapsed_before_start: float = 0.0,
 ) -> tuple[list[tuple[list[set[str]], set[str]]], set[str], dict]:
     """Auto-tune Waves ``start_wave .. W-1`` (up to ``max_waves`` total) for live ``speeds``."""
     if not rem0:
@@ -858,25 +861,42 @@ def _plan_remaining_waves(
             rem = set(rem0)
             done = set(done0)
             waves_out: list[tuple[list[set[str]], set[str]]] = []
+            wave_rosters: list[tuple[list[str], list[float]]] = []
+            rejoin_map: dict[str, int] = {}
             tot_wall = 0.0
+            t_start = elapsed_before_start
             extra_merge: set[str] = set()
 
             for wi in range(start_wave, max_waves):
                 if not rem:
                     break
-                # Only fold a tiny residual tail (<= 6 modules, <= 8s on Merge) so Merge
-                # `lake build --wfail` stays fast (~12-16s) instead of rebuilding heavy modules.
-                if len(rem) <= 6:
+                # Fold a tiny residual tail (<= 25 modules, <= 14s on Merge) so a handful of
+                # small leaves never triggers an extra 22s+ wave sync barrier.
+                if len(rem) <= 25:
                     _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
-                    if mw_cand <= max(8.0, base_mw + 3.0):
+                    if mw_cand <= max(14.0, base_mw + 8.0):
                         extra_merge = set(rem)
                         rem = set()
                         break
 
+                cur_workers = list(worker_ids)
+                cur_speeds = list(speeds)
+                if silo_rejoin_candidates and wi >= 5:
+                    for sw, sw_sp, est_fin in silo_rejoin_candidates:
+                        if sw in rejoin_map:
+                            cur_workers.append(sw)
+                            cur_speeds.append(sw_sp)
+                        elif wi in (5, 6) and est_fin + 25.0 <= t_start:
+                            rejoin_map[sw] = wi
+                            cur_workers.append(sw)
+                            # Give a rejoining silo worker ~17% headroom on its first wave to
+                            # absorb catching up on earlier waves' artifacts cleanly.
+                            cur_speeds.append(round(sw_sp * 1.20, 4))
+
                 wn, wd = _pack_wave_cp_first(
                     rem,
                     done,
-                    speeds,
+                    cur_speeds,
                     deps,
                     rdeps,
                     cpu,
@@ -885,12 +905,15 @@ def _plan_remaining_waves(
                     max_dup=(md1 if wi == 1 else md),
                 )
                 walls = [
-                    speeds[i] * _sim_4cpu(wn[i], deps, cpu)[2]
-                    for i in range(k)
+                    cur_speeds[i] * _sim_4cpu(wn[i], deps, cpu)[2]
+                    for i in range(len(cur_workers))
                     if wn[i]
                 ]
-                tot_wall += max(walls, default=0.0)
+                w_wall = max(walls, default=0.0)
+                tot_wall += w_wall
+                t_start += w_wall + SYNC_OVERHEAD_S
                 waves_out.append((wn, wd))
+                wave_rosters.append((cur_workers, cur_speeds))
                 done |= wd
                 rem -= wd
 
@@ -902,17 +925,21 @@ def _plan_remaining_waves(
             extra_mw = max(0.0, mw_tot - base_mw)
             score = tot_wall + sync + extra_mw
             if best is None or score < best[0]:
+                meta_cand: dict = {
+                    "mode": "cp_first_autotune",
+                    "budget_s": budget,
+                    "md1": md1,
+                    "md": md,
+                    "est_rem_score_s": round(score, 1),
+                }
+                if rejoin_map:
+                    meta_cand["silo_rejoin"] = dict(rejoin_map)
+                    meta_cand["_wave_rosters"] = wave_rosters
                 best = (
                     score,
                     waves_out,
                     extra_merge,
-                    {
-                        "mode": "cp_first_autotune",
-                        "budget_s": budget,
-                        "md1": md1,
-                        "md": md,
-                        "est_rem_score_s": round(score, 1),
-                    },
+                    meta_cand,
                 )
 
     if best is not None:
@@ -950,6 +977,8 @@ def _assemble_plan(
     rebalanced: bool,
     rem_worker_ids: list[str] | None = None,
     rem_speeds: list[float] | None = None,
+    rem_wave_rosters: list[tuple[list[str], list[float]]] | None = None,
+    silo_rejoin: dict[str, int] | None = None,
     silo_record: dict | None = None,
     silo_records: list[dict] | None = None,
 ) -> dict:
@@ -993,8 +1022,12 @@ def _assemble_plan(
     start_idx = len(preserved_waves)
     for offset, (wnodes, wdone) in enumerate(rem_waves):
         wi = start_idx + offset
+        if rem_wave_rosters is not None and offset < len(rem_wave_rosters):
+            w_workers, w_speeds = rem_wave_rosters[offset]
+        else:
+            w_workers, w_speeds = eff_rem_workers, eff_rem_speeds
         w_records = _make_wave_records(
-            wi, eff_rem_workers, wnodes, eff_rem_speeds, deps, rdeps, cpu
+            wi, w_workers, wnodes, w_speeds, deps, rdeps, cpu
         )
         owned = _assign_disjoint_owners(w_records, owned, cpu)
         w_walls = [s["est_wall_s"] for s in w_records]
@@ -1023,13 +1056,16 @@ def _assemble_plan(
         silo_tbe.extend(
             m for m in srec["upload_modules"] if m.startswith("TopologyByExample.")
         )
-        silos_info.append({
+        info_entry: dict = {
             "worker": srec["worker"],
             "shard_id": srec["id"],
             "modules": srec["upload_count"],
             "est_wall_s": srec["est_wall_s"],
             "vm_speed": srec["vm_speed"],
-        })
+        }
+        if silo_rejoin and srec["worker"] in silo_rejoin:
+            info_entry["rejoin_wave"] = silo_rejoin[srec["worker"]]
+        silos_info.append(info_entry)
     silo_info: dict | None = silos_info[0] if silos_info else None
 
     w0_recs = wave_records_by_idx[0] if wave_records_by_idx else []
@@ -1452,6 +1488,25 @@ def rebalance_plan(
         rem_worker_ids = [w for w in worker_ids if w not in silo_worker_set]
         rem_speeds = [speed_by_w[w] for w in rem_worker_ids]
 
+    silo_rejoin_candidates: list[tuple[str, float, float]] | None = None
+    elapsed_before_start = 0.0
+    if after_wave == 2 and silo_records:
+        elapsed_before_start = (
+            sum(
+                max((float(s["est_wall_s"]) for s in preserved_waves[wi]), default=0.0)
+                for wi in range(1, after_wave + 1)
+            )
+            + after_wave * SYNC_OVERHEAD_S
+        )
+        silo_rejoin_candidates = []
+        for idx, srec in enumerate(silo_records):
+            # HSFormal (silo 0) runs ~0.76x of _sim_4cpu wall (deep intra-silo parallelism);
+            # Vaught (silo 1) runs ~0.98x. Use conservative 0.85x / 1.00x + 25s safety margin.
+            scale = 0.85 if idx == 0 else 1.00
+            silo_rejoin_candidates.append(
+                (str(srec["worker"]), float(srec["vm_speed"]), float(srec["est_wall_s"]) * scale)
+            )
+
     rem_waves, _, chosen_params = _plan_remaining_waves(
         rem,
         already_owned,
@@ -1464,7 +1519,11 @@ def rebalance_plan(
         rcp,
         start_wave=after_wave + 1,
         max_waves=max_waves,
+        silo_rejoin_candidates=silo_rejoin_candidates,
+        elapsed_before_start=elapsed_before_start,
     )
+    rem_wave_rosters = chosen_params.pop("_wave_rosters", None)
+    silo_rejoin = chosen_params.get("silo_rejoin")
     chosen_params["after_wave"] = after_wave
     chosen_params["measured_workers"] = measured_count
     chosen_params["speed_min"] = round(min(speeds), 3)
@@ -1487,6 +1546,8 @@ def rebalance_plan(
         rebalanced=True,
         rem_worker_ids=rem_worker_ids,
         rem_speeds=rem_speeds,
+        rem_wave_rosters=rem_wave_rosters,
+        silo_rejoin=silo_rejoin,
         silo_records=silo_records,
     )
 
@@ -2079,13 +2140,12 @@ def sync_wave(
     etag_cache: dict[str, tuple[str, dict]] = {}
     found: dict[str, int] = {}
 
+    polls = 0
     while True:
+        polls += 1
         arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
         found = {name: arts[name] for name in expected if name in arts}
         if len(found) == len(expected):
-            if polls > 1:
-                # Brief settle pause so actions/download-artifact@v4's backend listing catches up.
-                time.sleep(1.2)
             break
         now = time.monotonic()
         if now >= deadline:
@@ -2096,8 +2156,8 @@ def sync_wave(
         if now - last_job_check >= 60.0:
             _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
             last_job_check = now
-        base_sleep = 12.0 if (min_rem is not None and min_rem < 200) else 5.0
-        time.sleep(base_sleep + random.uniform(0.0, 2.0))
+        base_sleep = 6.0 if (min_rem is not None and min_rem < 200) else 1.5
+        time.sleep(base_sleep + random.uniform(0.0, 0.5))
 
     wait_s = time.monotonic() - t0
     to_fetch = [
@@ -2270,6 +2330,13 @@ def main(argv: list[str] | None = None) -> int:
     p_sshard.add_argument("--plan", type=Path, required=True)
     p_sshard.add_argument("--worker", default=None)
 
+    p_wrejoin = sub.add_parser(
+        "worker-rejoin-wave",
+        help="Print the wave index (>= 5) where silo worker W rejoins the wave pool, or 0",
+    )
+    p_wrejoin.add_argument("--plan", type=Path, required=True)
+    p_wrejoin.add_argument("--worker", required=True)
+
     p_sready = sub.add_parser("silos-ready", help="Exit 0 iff all silo artifacts are already uploaded")
     p_sready.add_argument("--plan", type=Path, required=True)
     p_sready.add_argument("--max-wait", type=float, default=0.0)
@@ -2412,6 +2479,16 @@ def main(argv: list[str] | None = None) -> int:
             print(silos[0]["shard_id"])
             return 0
         return 1
+
+    if args.cmd == "worker-rejoin-wave":
+        plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        for silo_info in _plan_silos(plan):
+            if str(silo_info.get("worker", "")) == str(args.worker):
+                rw = silo_info.get("rejoin_wave")
+                print(int(rw) if rw is not None else 0)
+                return 0
+        print(0)
+        return 0
 
     if args.cmd == "silos-ready":
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
