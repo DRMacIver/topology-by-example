@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.ProjectionBottomBlockGroup
 public import TopologyByExample.Theorems.ProjectionBottomSphere
 public import TopologyByExample.Theorems.ProjectionBottomStar
 public import TopologyByExample.Theorems.ProjectionComb
+public import TopologyByExample.Theorems.ProjectionCone
 public import TopologyByExample.Theorems.ProjectionCorrection
 public import TopologyByExample.Theorems.ProjectionCubes
 public import TopologyByExample.Theorems.ProjectionFanCompact
@@ -19,6 +20,7 @@ public import TopologyByExample.Theorems.ProjectionFilter
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionHomology
 public import TopologyByExample.Theorems.ProjectionLong
+public import TopologyByExample.Theorems.ProjectionLoop
 public import TopologyByExample.Theorems.ProjectionMeagre
 public import TopologyByExample.Theorems.ProjectionMeagreProfiles
 public import TopologyByExample.Theorems.ProjectionMetricStar
@@ -145,7 +147,8 @@ theorem card_requests : (univ.image (answers ∘ request)).card = 512 := by
    [1, 10, 27], [1, 10, 16, 23, 27],
    [3, 9], [3, 22],
    [23], [15, 17, 23],
-   [23, 27], [23, 29], [8, 29]]
+   [23, 27], [23, 29], [8, 29],
+   [3, 4, 20, 21], [4, 8, 21, 27]]
 
 /-- The corresponding witnesses are available without additional hypotheses. -/
 theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
@@ -163,6 +166,7 @@ theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
     inputs_book_nonabelian, inputs_book_first,
     inputs_compactStar, inputs_largeCompactStar,
     inputs_compactProduct, inputs_cocountableFilter, inputs_ultrafilter,
+    inputs_loop_ends, inputs_ordinal_cone,
     List.forall_mem_nil _⟩
 
 /-- The remaining requests for individual example spaces. -/
@@ -171,7 +175,7 @@ theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
 
 /-- Count the outstanding requirements in each version. -/
 theorem remaining_length :
-    (remaining basic).length = 3 ∧ (remaining extended).length = 5 := by decide +kernel
+    (remaining basic).length = 1 ∧ (remaining extended).length = 3 := by decide +kernel
 
 set_option maxRecDepth 4096 in
 open Classical in
@@ -197,29 +201,49 @@ theorem lower {ts : List (List ℕ)} (ht : ∀ t ∈ ts, ∀ i ∈ t, i ∈ main
 
 set_option maxRecDepth 8192 in
 set_option shiftLeft.threshold 16777216 in
-private theorem card_proved : (codes mainAxes proved).card = 1002344 := by
+private theorem card_proved : (codes mainAxes proved).card = 1068176 := by
   rw [codes, show 2 ^ mainAxes.length = 32 * 2 ^ 19 by decide, ← Table.count_eq (by decide)]
   decide +kernel
 
 set_option maxRecDepth 8192 in
 open Classical in
 /-- The number of full assignments witnessed without any additional assumptions. -/
-theorem lower_proved : 28065632 ≤ #{p : Fin 32 → Bool | Occurs p} := by
-  have h : (pairs proved).card = 28065632 := by
+theorem lower_proved : 29908928 ≤ #{p : Fin 32 → Bool | Occurs p} := by
+  have h : (pairs proved).card = 29908928 := by
     rw [pairs, card_product, card_proved, card_side]
   rw [← h]
   apply lower (by decide +kernel)
   rw [show remaining proved = [] by decide +kernel]
   exact List.forall_mem_nil _
 
+set_option maxRecDepth 8192 in
+set_option shiftLeft.threshold 16777216 in
+private theorem card_nonCH : (codes mainAxes ([26] :: proved)).card = 1330744 := by
+  rw [codes, show 2 ^ mainAxes.length = 32 * 2 ^ 19 by decide, ← Table.count_eq (by decide)]
+  decide +kernel
+
+set_option maxRecDepth 8192 in
 open Classical in
-/-- Numerical lower bound conditional on 3 inputs. -/
+/-- Under failure of CH, a star with fewer than continuum many arms supplies
+the extra change in weak Lindelöfness. -/
+theorem lower_nonCH (h : Cardinal.aleph.{0} 1 < Cardinal.continuum) :
+    37260832 ≤ #{p : Fin 32 → Bool | Occurs p} := by
+  have hc : (pairs ([26] :: proved)).card = 37260832 := by
+    rw [pairs, card_product, card_nonCH, card_side]
+  rw [← hc]
+  apply lower (by decide +kernel)
+  rw [show remaining ([26] :: proved) = [[26]] by decide +kernel]
+  simp only [List.forall_mem_cons]
+  exact ⟨inputs_smallMetric h, List.forall_mem_nil _⟩
+
+open Classical in
+/-- Numerical lower bound conditional on one input. -/
 theorem lower_basic (hw : ∀ t ∈ remaining basic, Inputs (changes t)) :
     33857152 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.2 ▸ lower (ts := basic) (by decide +kernel) hw
 
 open Classical in
-/-- Numerical lower bound conditional on 5 inputs. -/
+/-- Numerical lower bound conditional on 3 inputs. -/
 theorem lower_extended (hw : ∀ t ∈ remaining extended, Inputs (changes t)) :
     45227056 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.1 ▸ lower (ts := extended) (by decide +kernel) hw

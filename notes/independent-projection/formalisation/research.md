@@ -19,7 +19,8 @@ nonemptiness convention is imposed.
 | Under CH at most 1,552,120,832 occur | [ProjectionCH](../../../lean/TopologyByExample/Theorems/ProjectionCH.lean) · `card_occurs_le_of_ch` |
 | Every assignment on the chosen 17 coordinates occurs | [ProjectionFree](../../../lean/TopologyByExample/Theorems/ProjectionFree.lean) · `independent_seventeen`, `le_card_occurs` |
 | Every minimal obstruction on the 28 sum coordinates has at most one normalised negative | [ProjectionSums](../../../lean/TopologyByExample/Theorems/ProjectionSums.lean) · `negative_card_le_one` |
-| At least 28,065,632 full assignments occur | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.lower_proved` |
+| At least 29,908,928 full assignments occur | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.lower_proved` |
+| Under failure of CH at least 37,260,832 full assignments occur | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.lower_nonCH` |
 | 512 explicitly specified profiles on all 32 coordinates | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.occurs_request`, `Generators.card_requests` |
 
 The 17 coordinates are 2, 6, 8, 9, 10, 12, 15, 16, 19, 21, 22, 23, 25,
@@ -91,6 +92,8 @@ the entire input condition, including all unchanged answers.
 | 23 and 15, 17, 23 | Compact stars indexed by the countable ordinals and by the power set of the reals | [ProjectionFanCompact](../../../lean/TopologyByExample/Theorems/ProjectionFanCompact.lean) |
 | 23, 27 | Compact interval star times a two-sphere | [ProjectionFanCylinder](../../../lean/TopologyByExample/Theorems/ProjectionFanCylinder.lean) |
 | 23, 29 and 8, 29 | Stars of rigid dendrites using countable exceptions and a free ultrafilter | [ProjectionFilter](../../../lean/TopologyByExample/Theorems/ProjectionFilter.lean) |
+| 3, 4, 20, 21 | One-point compactification of the two-sided long line | [ProjectionLoop](../../../lean/TopologyByExample/Theorems/ProjectionLoop.lean) |
+| 4, 8, 21, 27 | Cone on the closed ordinal interval times a two-sphere | [ProjectionCone](../../../lean/TopologyByExample/Theorems/ProjectionCone.lean) |
 
 The countable-exception argument also gives a [solution of TBE-OP-7823](../../../lean/TopologyByExample/OpenProblems/Resolved/ProjectionHedgehog.lean).
 The existing hedgehog is locally arc connected and has uncountable tightness.
@@ -135,7 +138,7 @@ The kernel count gives $1,209,184 \times 28$ profiles for the 49 terms,
 and $1,615,252 \times 28$ after adding the two other terms.
 
 * `Generators.lower_basic` proves the bound 33,857,152 assuming
-  `Inputs (changes t)` for every `t` in `remaining basic`. This list has 3 entries.
+  `Inputs (changes t)` for every `t` in `remaining basic`. Only (2, 20) remains.
 * `Generators.lower_extended` and `Generators.over_one_percent` give 45,227,056
   and the strict one-percent inequality for `remaining extended`, which
   also asks for 26 and (26, 29).

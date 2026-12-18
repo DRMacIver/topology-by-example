@@ -1973,6 +1973,10 @@ public import TopologyByExample.Theorems.ProjectionBottomTag
 public import TopologyByExample.Theorems.ProjectionBounds
 public import TopologyByExample.Theorems.ProjectionCH
 public import TopologyByExample.Theorems.ProjectionComb
+public import TopologyByExample.Theorems.ProjectionCone
+public import TopologyByExample.Theorems.ProjectionConeCozero
+public import TopologyByExample.Theorems.ProjectionConeDimension
+public import TopologyByExample.Theorems.ProjectionConeLocal
 public import TopologyByExample.Theorems.ProjectionCorrection
 public import TopologyByExample.Theorems.ProjectionCount
 public import TopologyByExample.Theorems.ProjectionCubes
@@ -2011,6 +2015,10 @@ public import TopologyByExample.Theorems.ProjectionHomologyPole
 public import TopologyByExample.Theorems.ProjectionHomologyProduct
 public import TopologyByExample.Theorems.ProjectionHomologyWedge
 public import TopologyByExample.Theorems.ProjectionLong
+public import TopologyByExample.Theorems.ProjectionLoop
+public import TopologyByExample.Theorems.ProjectionLoopEnds
+public import TopologyByExample.Theorems.ProjectionLoopHomology
+public import TopologyByExample.Theorems.ProjectionLoopMultiplication
 public import TopologyByExample.Theorems.ProjectionLower
 public import TopologyByExample.Theorems.ProjectionMarker
 public import TopologyByExample.Theorems.ProjectionMarkerFamily
