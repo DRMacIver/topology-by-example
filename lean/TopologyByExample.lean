@@ -1954,6 +1954,11 @@ public import TopologyByExample.Theorems.ProfileUniformFanAttachmentHomeo
 public import TopologyByExample.Theorems.ProfileUniformFanAttachmentLocal
 public import TopologyByExample.Theorems.ProjectionAssembly
 public import TopologyByExample.Theorems.ProjectionAttach
+public import TopologyByExample.Theorems.ProjectionBook
+public import TopologyByExample.Theorems.ProjectionBookAttach
+public import TopologyByExample.Theorems.ProjectionBookFlow
+public import TopologyByExample.Theorems.ProjectionBookPages
+public import TopologyByExample.Theorems.ProjectionBookPuncture
 public import TopologyByExample.Theorems.ProjectionBottom
 public import TopologyByExample.Theorems.ProjectionBottomBlock
 public import TopologyByExample.Theorems.ProjectionBottomBlockArcs
@@ -1975,6 +1980,7 @@ public import TopologyByExample.Theorems.ProjectionEuler
 public import TopologyByExample.Theorems.ProjectionFan
 public import TopologyByExample.Theorems.ProjectionFanArms
 public import TopologyByExample.Theorems.ProjectionFanCofinite
+public import TopologyByExample.Theorems.ProjectionFanCovers
 public import TopologyByExample.Theorems.ProjectionFanCozero
 public import TopologyByExample.Theorems.ProjectionFanFrechet
 public import TopologyByExample.Theorems.ProjectionFanGroup
@@ -1982,6 +1988,7 @@ public import TopologyByExample.Theorems.ProjectionFanGroupArms
 public import TopologyByExample.Theorems.ProjectionFanGroupCompact
 public import TopologyByExample.Theorems.ProjectionFanLocal
 public import TopologyByExample.Theorems.ProjectionFanMetric
+public import TopologyByExample.Theorems.ProjectionFanNormal
 public import TopologyByExample.Theorems.ProjectionFanRigid
 public import TopologyByExample.Theorems.ProjectionFanSize
 public import TopologyByExample.Theorems.ProjectionFanUniform
