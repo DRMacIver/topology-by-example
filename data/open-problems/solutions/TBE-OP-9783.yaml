@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9783
+resolution: equivalent
+equivalent_to: TBE-OP-8945
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CuratedProfilePairs.op9783
+points: 10
+notes: >-
+  Biconnected spaces are well-filtered, so core compactness is equivalent to
+  local compactness.

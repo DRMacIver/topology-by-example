@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8993
+resolution: equivalent
+equivalent_to: TBE-OP-8759
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CuratedProfilePairs.op8993
+points: 10
+notes: >-
+  As in 7596, nonemptiness and homogeneity make the two category tests
+  equivalent.
