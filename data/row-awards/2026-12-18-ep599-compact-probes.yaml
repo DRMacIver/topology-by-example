@@ -1,0 +1,18 @@
+id: 2026-12-18-ep599-compact-probes
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-specialization-and-extent
+head_snapshot: 2026-12-18-ep599-compact-probes
+delta_bits_mature: 0.146649
+delta_bits_cooldown: 0.0
+points: 439
+waived: false
+notes: >-
+  Coherence and finite dimension of the square of the one-point compactified
+  rationals, compact embeddings and injective paths in Chen’s dcpo,
+  connected cylinders, P-space implications, cocountable ordinals,
+  and one-point and duplicate transfers.
