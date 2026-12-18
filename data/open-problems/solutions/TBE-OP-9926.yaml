@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9926
+resolution: equivalent
+equivalent_to: TBE-OP-9191
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QuotientEquivalences.op9926"
+points: 10
+notes: >-
+  The Kolmogorov quotient preserves anticompactness and perfect
+  normality and reflects zero-dimensionality. It is T1, so its
+  convergent sequences are eventually constant. In the opposite
+  direction, every perfectly normal sequentially discrete space
+  is anticompact.

@@ -1,0 +1,17 @@
+id: 2026-12-18-ep599-radial-extremal
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-compact-tests
+head_snapshot: 2026-12-18-ep599-radial-extremal
+delta_bits_mature: 0.004123
+delta_bits_cooldown: 0.0
+points: 12
+waived: false
+commit: "f69ffc1e4"
+notes: >-
+  Every radial extremally disconnected space is locally connected. This
+  measures the additional reduction after the compact probes in #965.

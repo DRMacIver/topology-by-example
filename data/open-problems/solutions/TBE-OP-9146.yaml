@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9146
+resolution: equivalent
+equivalent_to: TBE-OP-0005
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EDGroupTests.op9146
+points: 10
+notes: >-
+  A discrete Kolmogorov quotient forces the missing property on the
+  original group. Conversely the property forces a Hausdorff extremally
+  disconnected group to be discrete.

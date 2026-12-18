@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0357
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DiamondCompanions.op0357"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 90
+notes: >-
+  The proof verifies both premise and conclusion under diamond. A Souslin line
+  witnesses the first-countable L-space hypothesis. Ostaszewski's space
+  witnesses the conclusion as a first-countable S-space. This does not settle
+  the implication in ZFC.

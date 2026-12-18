@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0726
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DiamondCompanions.op0726"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 90
+notes: >-
+  The proof verifies both premise and conclusion under diamond. CH gives the
+  strict power inequality. Ostaszewski's space is regular, hereditarily
+  separable and non-Lindelöf. This does not settle the implication in ZFC.
