@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4317
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.Cuts.disproved"
+points: 60
+notes: >-
+  A countable subcover of the dense Lindelöf subspace supplies cuts meeting
+  every nonsingleton open convex set. The countable chain condition bounds
+  the isolated points, so the line is separable.
