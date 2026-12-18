@@ -171,5 +171,67 @@ a clopen base obtained by using endpoints in the dense omitted set.
 A successful argument therefore needs additional structure of the
 quotient maps.
 
+## A further obstruction from Martin's axiom
+
+There is a stronger necessary condition. Assume OCA and
+$\mathsf{MA}_{\aleph_1}$. If $X$ is a nonmetrizable compact Hausdorff
+locally connected perfectly normal space, **every nonmetrizable closed
+subset of $X$ contains uncountably many pairwise disjoint nonmetrizable
+compact subsets**. Local connectedness of the closed subset is not needed.
+
+Here is an informal proof. Fix such a closed subset $F$. In the construction
+of connected-fibre projections include a function having $F$ as zero set
+at the very first stage. Recursively form an increasing chain of countable
+families of coordinates indexed by $\alpha<\omega_1$. At each successor
+stage separate a pair of points in $F$ still identified at the preceding
+stage. Such a pair exists by nonmetrizability. At limits take unions.
+Fibres at limits are intersections of nested compact connected sets.
+
+Let $Z$ be the image of $F$ in the product of all coordinates so chosen.
+It is nonmetrizable, since otherwise countably many of these coordinates
+would distinguish all its points by second countability off the diagonal.
+Those coordinates would be bounded in the chain. Each projection $p_\alpha$
+of $Z$ to its countable stage has connected fibres. Indeed a fibre in
+$X$ through any point of $F$ lies entirely in $F$ by the initial zero
+test, and maps onto the corresponding fibre in $Z$. Also $Z$ is compact
+Hausdorff and hereditarily Lindelöf as a continuous image of $F$.
+
+Write $R_\alpha$ for the points in $Z$ lying in nontrivial fibres of
+$p_\alpha$. These sets decrease, and each is a countable union of closed
+subsets by the open-colouring result. Their intersection is empty since
+each singleton is a $G_\delta$ in $Z$ and hence determined by countably
+many coordinates. More generally **every closed subset** $K$ of $Z$ is
+saturated at a countable stage. For each member of a countable open
+presentation of $K$, cover $K$ by finitely many basic cylinders inside
+that member. Collect their coordinates. In particular if $K$ is metrizable
+then for some $\alpha$ it misses $R_\alpha$, by additionally separating
+the points of $K$ with countably many coordinates.
+
+Order the nonmetrizable compact subsets of $Z$ by inclusion, smaller
+meaning stronger. For each $\alpha$ the conditions contained in $R_\alpha$
+are dense. Otherwise, for some condition $K$, each closed piece of
+$R_\alpha$ meets $K$ in a metrizable compactum. Choose countably many
+coordinates distinguishing all pairs within each such intersection.
+Include also the coordinates of $p_\alpha$ and the countably many
+coordinates saturating each intersection. The resulting map is injective
+on $K$, a contradiction.
+
+If the order were ccc, Martin's axiom would give a filter meeting all
+these dense sets. Compactness would give a point in every $R_\alpha$,
+which is impossible. Thus there is an uncountable antichain. Its members
+have pairwise metrizable intersections. Enumerate $\omega_1$ of them.
+For each member choose a stage so late that all its intersections with
+earlier members miss the corresponding $R_\alpha$, possible by the
+countable bound above. By density shrink that member to a nonmetrizable
+compact subset inside $R_\alpha$. The resulting family is disjoint.
+Pulling it back to $F$ proves the assertion, since the continuous
+Hausdorff image of a compact metric space is metrizable.
+
+Thus a counterexample under these axioms would have this disjointness
+property inside every closed nonmetrizable part, including the members
+of the disjoint family themselves. Countable spread alone controls
+disjoint *open* sets and discrete subspaces. Nothing in this argument
+turns the compact sets into either of those.
+
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
