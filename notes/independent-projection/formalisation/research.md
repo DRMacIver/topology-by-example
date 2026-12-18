@@ -19,6 +19,7 @@ nonemptiness convention is imposed.
 | Under CH at most 1,552,120,832 occur | [ProjectionCH](../../../lean/TopologyByExample/Theorems/ProjectionCH.lean) · `card_occurs_le_of_ch` |
 | Every assignment on the chosen 17 coordinates occurs | [ProjectionFree](../../../lean/TopologyByExample/Theorems/ProjectionFree.lean) · `independent_seventeen`, `le_card_occurs` |
 | Every minimal obstruction on the 28 sum coordinates has at most one normalised negative | [ProjectionSums](../../../lean/TopologyByExample/Theorems/ProjectionSums.lean) · `negative_card_le_one` |
+| At least 1,575,168 full assignments occur | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.lower_proved` |
 | 512 explicitly specified profiles on all 32 coordinates | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.occurs_request`, `Generators.card_requests` |
 
 The 17 coordinates are 2, 6, 8, 9, 10, 12, 15, 16, 19, 21, 22, 23, 25,
@@ -82,6 +83,7 @@ the entire input condition, including all unchanged answers.
 | 5, 14, 15, 17 and 5, 15, 17, 23 | Open extensions using a large disjoint union of lines | [ProjectionBottomLines](../../../lean/TopologyByExample/Theorems/ProjectionBottomLines.lean), [ProjectionBottomSphere](../../../lean/TopologyByExample/Theorems/ProjectionBottomSphere.lean) |
 | 5, 12, 14, 17 and 5, 12, 17, 23 | Open extensions using the weak star | [ProjectionBottomStar](../../../lean/TopologyByExample/Theorems/ProjectionBottomStar.lean) |
 | 5, 14, 17 and 5, 17, 23 | Open extensions using a star with marked points on its arms | [ProjectionBottomBlockGroup](../../../lean/TopologyByExample/Theorems/ProjectionBottomBlockGroup.lean) |
+| 32 | Countably many metric interval arms with a sphere at the hub | [ProjectionMetricStar](../../../lean/TopologyByExample/Theorems/ProjectionMetricStar.lean) |
 
 The countable-exception argument also gives a [solution of TBE-OP-7823](../../../lean/TopologyByExample/OpenProblems/Resolved/ProjectionHedgehog.lean).
 The existing hedgehog is locally arc connected and has uncountable tightness.
@@ -126,14 +128,14 @@ The kernel count gives $1,209,184 \times 28$ profiles for the 49 terms,
 and $1,615,252 \times 28$ after adding the two other terms.
 
 * `Generators.lower_basic` proves the bound 33,857,152 assuming
-  `Inputs (changes t)` for every `t` in `remaining basic`. This list has 17 entries.
+  `Inputs (changes t)` for every `t` in `remaining basic`. This list has 16 entries.
 * `Generators.lower_extended` and `Generators.over_one_percent` give 45,227,056
   and the strict one-percent inequality for `remaining extended`, which
   also asks for 26 and (26, 29).
 
 The [informal argument](../constructions.md) uses $2^{\aleph_1}=\mathfrak c$
 for those two terms. Turning that hypothesis into the required spaces,
-and constructing the other 17 inputs in ZFC, remain separate mathematical
+and constructing the other 16 inputs in ZFC, remain separate mathematical
 obligations. No additional axioms were introduced to supply them.
 
 ## Checking the proof

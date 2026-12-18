@@ -125,7 +125,7 @@ theorem focal [Nonempty P] : HasFocalPoint (Cap T P) ↔ HasFocalPoint P := by
   exact embedding.isInducing.specializes_iff.mpr (hy p)
 
 /-- Common specialisations need only be tested on the original space. -/
-theorem ultra [Nonempty T] : UltraconnectedSpace (Cap T P) ↔ UltraconnectedSpace P := by
+theorem ultra : UltraconnectedSpace (Cap T P) ↔ UltraconnectedSpace P := by
   constructor
   · intro _
     refine ultraconnectedSpace_iff_exists_specializes.mpr fun x y ↦ ?_

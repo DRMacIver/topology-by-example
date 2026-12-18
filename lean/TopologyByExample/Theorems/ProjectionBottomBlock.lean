@@ -109,6 +109,7 @@ theorem arm_embed (i : Index) : IsOpenEmbedding (arm i) :=
 /-- Give the set of arm names the discrete topology. -/
 abbrev D := WithDiscreteTopology Index
 
+/-- Forget the discrete topology on arm names. -/
 def names : D ≃ Index := WithTopology.equiv _ ⊥
 
 /-- The product of the discrete index set and a line is the punctured star. -/
