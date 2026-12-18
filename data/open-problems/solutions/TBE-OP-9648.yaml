@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9648
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ClosedExtensionFixedPoint.op9648"
+points: 10
+notes: >-
+  Retain the dispersion point in Deklan Webster’s solution of TBE-OP-10289.
+  The closed extension of the initial-segment refinement of a Cantor
+  subspace is hereditarily separable and not Lindelöf. The same space
+  witnesses TBE-OP-8514.
