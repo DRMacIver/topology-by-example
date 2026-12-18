@@ -1870,6 +1870,9 @@ public import TopologyByExample.Theorems.NetworkKernels
 public import TopologyByExample.Theorems.NetworkMultiplicity
 public import TopologyByExample.Theorems.FibreRecognition
 public import TopologyByExample.Theorems.QuotientLifts
+public import TopologyByExample.Theorems.QuotientCardinality
+public import TopologyByExample.Theorems.QuotientRadial
+public import TopologyByExample.Theorems.QuotientWeight
 public import TopologyByExample.Theorems.DoubleRecognition
 public import TopologyByExample.Theorems.NetworkPairs
 public import TopologyByExample.Theorems.NetworkValues

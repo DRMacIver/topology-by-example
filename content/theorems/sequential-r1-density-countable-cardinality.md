@@ -1,0 +1,26 @@
+---
+name: "Size of sequential R₁ spaces with countably many homeomorphisms"
+kind: implication
+hypotheses: [sequential, r1, density-at-most-c, countable-homeomorphism-group]
+conclusion: cardinality-at-most-c
+status: lean
+lean: TopologyByExample.QuotientCardinality.sequential_countable
+---
+## Statement
+
+Let $X$ be a sequential $R_1$ space of density at most $\mathfrak c$.
+Suppose $X$ has at most countably many homeomorphisms.
+Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+
+## Proof
+
+The [Kolmogorov quotient has cardinality at most $\mathfrak c$](kolmogorov-sequential-r1-density-cardinality.md).
+Consider the fibres of its projection.
+
+In an infinite fibre choose countably many disjoint pairs. Swapping
+any subfamily of these pairs preserves every open set and gives a
+homeomorphism. This would give uncountably many homeomorphisms,
+so every fibre is finite.
+
+The [countable fibre bound](kolmogorov-countable-fibres-cardinality.md)
+now gives $|X|\le \mathfrak c$. $\blacksquare$
