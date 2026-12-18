@@ -26,14 +26,8 @@ namespace TopologyByExample.PrivateFiniteLower
 variable {X : Type*} [TopologicalSpace X]
 
 /-- The common generalisation criterion gives coherence of the private extension. -/
-theorem coherent : CoherentSpace (PrivateExtension (FiniteLower X)) := by
-  refine ⟨fun K L hk sk hl sl ↦ isCompact_iff_ultrafilter_le_nhds.mpr fun f hf ↦ ?_⟩
-  obtain ⟨x, hx, hfx⟩ := hk.ultrafilter_le_nhds f (hf.trans (principal_mono.mpr inter_subset_left))
-  obtain ⟨y, hy, hfy⟩ := hl.ultrafilter_le_nhds f (hf.trans (principal_mono.mpr inter_subset_right))
-  obtain ⟨z, hz, hzx, hzy⟩ :=
-    PrivateExtension.directed_limits FiniteLower.common_ultra f x y hfx hfy
-  exact ⟨z, ⟨isSaturated_iff_forall_specLE.mp sk _ hx _ (specLE_iff_specializes.mpr hzx),
-    isSaturated_iff_forall_specLE.mp sl _ hy _ (specLE_iff_specializes.mpr hzy)⟩, hz⟩
+theorem coherent : CoherentSpace (PrivateExtension (FiniteLower X)) :=
+  coherentSpace_of_directed_limits (PrivateExtension.directed_limits FiniteLower.common_ultra)
 
 /-- Coherence persists after taking a product with the binary tree. -/
 theorem coherent_binary : CoherentSpace (PrivateExtension (FiniteLower X) × BinaryPrefix) :=

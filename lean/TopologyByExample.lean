@@ -1024,6 +1024,7 @@ public import TopologyByExample.Spaces.SharedUnbounded
 public import TopologyByExample.Spaces.SheetQuotient
 public import TopologyByExample.Spaces.SheetWedge
 public import TopologyByExample.Spaces.ShrinkingBouquet
+public import TopologyByExample.Spaces.ShrinkingTreeWedge
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SierpinskiSum
 public import TopologyByExample.Spaces.SigmaProduct.Extent
@@ -1607,6 +1608,10 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJonesConnected
+public import TopologyByExample.Theorems.DoubleLayer
+public import TopologyByExample.Theorems.DoubleLayerCompact
+public import TopologyByExample.Theorems.DoubleLayerRegular
+public import TopologyByExample.Theorems.DoubleLower
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.DowkerTransfers

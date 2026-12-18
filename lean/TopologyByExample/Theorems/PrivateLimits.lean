@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PrivateExtension
+public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.CoherentAlexandrovProduct
 
 /-!
@@ -22,6 +23,26 @@ open Set Filter Topology TopologicalSpace
 namespace TopologyByExample.PrivateExtension
 
 variable {X : Type*} [TopologicalSpace X]
+
+/-- A common generalisation of two limits witnesses compactness in their intersection. -/
+theorem _root_.TopologyByExample.coherentSpace_of_directed_limits
+    (h : ∀ (f : Ultrafilter X) (x y : X), f.toFilter ≤ 𝓝 x → f.toFilter ≤ 𝓝 y →
+      ∃ z : X, f.toFilter ≤ 𝓝 z ∧ z ⤳ x ∧ z ⤳ y) :
+    CoherentSpace X := by
+  refine ⟨fun K L hk sk hl sl ↦ isCompact_iff_ultrafilter_le_nhds.mpr fun f hf ↦ ?_⟩
+  obtain ⟨x, hx, hfx⟩ := hk.ultrafilter_le_nhds f (hf.trans (principal_mono.mpr inter_subset_left))
+  obtain ⟨y, hy, hfy⟩ := hl.ultrafilter_le_nhds f (hf.trans (principal_mono.mpr inter_subset_right))
+  obtain ⟨z, hz, hzx, hzy⟩ :=
+    h f x y hfx hfy
+  exact ⟨z, ⟨isSaturated_iff_forall_specLE.mp sk _ hx _ (specLE_iff_specializes.mpr hzx),
+    isSaturated_iff_forall_specLE.mp sl _ hy _ (specLE_iff_specializes.mpr hzy)⟩, hz⟩
+
+/-- A focal point and all its generalisations keep the attached leaves. -/
+theorem hasFocalPoint_iff : HasFocalPoint (PrivateExtension X) ↔ HasFocalPoint X := by
+  refine ⟨fun _ ↦ HasFocalPoint.map continuous_proj (fun x ↦ ⟨base x, rfl⟩), fun h ↦ ?_⟩
+  obtain ⟨x, hx⟩ := h.out
+  refine ⟨base x, fun z ↦ specializes_iff_forall_open.mpr fun _ ho hm ↦ ?_⟩
+  exact expand_subset ho (show proj z ∈ base ⁻¹' _ from (hx (proj z)).mem_open ho.1 hm)
 
 /-- The private extension preserves directedness of each ultrafilter's set of limits. -/
 theorem directed_limits
