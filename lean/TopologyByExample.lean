@@ -1219,6 +1219,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Theorems.AveragedCones
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
 public import TopologyByExample.Theorems.BaireMetacompact
@@ -1746,6 +1747,7 @@ public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MapConsequences
 public import TopologyByExample.Theorems.MeasurableExamples
+public import TopologyByExample.Theorems.MeasurePiCharacter
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
 public import TopologyByExample.Theorems.MediumCluster2MainClosures
@@ -1903,6 +1905,7 @@ public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RationalCross
+public import TopologyByExample.Theorems.RationalHurewicz
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealPowerNotCompletelyNormal
 public import TopologyByExample.Theorems.RealUltrafilters
@@ -2200,6 +2203,7 @@ public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UniversalSpaces
 public import TopologyByExample.Theorems.UpperRayLinearOrder
 public import TopologyByExample.Theorems.WeakBases
+public import TopologyByExample.Theorems.WeakCube
 public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeAndTailProperties
