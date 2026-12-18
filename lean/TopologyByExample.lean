@@ -884,6 +884,9 @@ public import TopologyByExample.Spaces.PorcupineExamples
 public import TopologyByExample.Spaces.PositiveDispersionCantor
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Presentation.FiniteGroup
+public import TopologyByExample.Spaces.Presentation.FiveAlgebra
+public import TopologyByExample.Spaces.Presentation.FiveCone
 public import TopologyByExample.Spaces.Presentation.Petals
 public import TopologyByExample.Spaces.Presentation.Results
 public import TopologyByExample.Spaces.PrimeIdealTopology
