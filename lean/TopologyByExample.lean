@@ -1954,6 +1954,7 @@ public import TopologyByExample.Theorems.ProfileUniformFanAttachmentHomeo
 public import TopologyByExample.Theorems.ProfileUniformFanAttachmentLocal
 public import TopologyByExample.Theorems.ProjectionAssembly
 public import TopologyByExample.Theorems.ProjectionAttach
+public import TopologyByExample.Theorems.ProjectionBandSquare
 public import TopologyByExample.Theorems.ProjectionBook
 public import TopologyByExample.Theorems.ProjectionBookAttach
 public import TopologyByExample.Theorems.ProjectionBookFlow
@@ -2002,6 +2003,7 @@ public import TopologyByExample.Theorems.ProjectionFanUniform
 public import TopologyByExample.Theorems.ProjectionFanWeight
 public import TopologyByExample.Theorems.ProjectionFilter
 public import TopologyByExample.Theorems.ProjectionFilterAlpha
+public import TopologyByExample.Theorems.ProjectionFilterArm
 public import TopologyByExample.Theorems.ProjectionFilterRadial
 public import TopologyByExample.Theorems.ProjectionFilterSize
 public import TopologyByExample.Theorems.ProjectionFree
