@@ -41481,8 +41481,8 @@
         "Mary Ellen Rudin"
       ],
       "source_id": "solomon-1976-scattered",
-      "locator": "Monograph Vol. 1, Chapter 8, Perfectly Normal Scattered Quotients",
-      "axioms_or_forcing_note": "ZFC. Chapter 14 also gives an example under CH.",
+      "locator": "Monograph Vol. 1, Section 14.6, Perfectly Normal Scattered Quotients",
+      "axioms_or_forcing_note": "ZFC. Chapter 20 also gives an example under CH.",
       "status_notes": "The one-fibre quotient is perfectly normal and hence completely normal. It is Hausdorff and scattered and has no clopen base.",
       "rank": 1371,
       "id": "TBE-OP-1371"
@@ -128787,8 +128787,8 @@
         "Topology by Example Frontier"
       ],
       "source_id": "solomon-1976-scattered",
-      "locator": "Monograph Vol. 1, Chapter 8, Perfectly Normal Scattered Quotients",
-      "axioms_or_forcing_note": "ZFC. Chapter 14 also gives an example under CH.",
+      "locator": "Monograph Vol. 1, Section 14.6, Perfectly Normal Scattered Quotients",
+      "axioms_or_forcing_note": "ZFC. Chapter 20 also gives an example under CH.",
       "status_notes": "The one-fibre quotient is a perfectly normal scattered space without a clopen base.",
       "rank": 4498,
       "id": "TBE-OP-4504"
@@ -128814,8 +128814,8 @@
         "Topology by Example Frontier"
       ],
       "source_id": "solomon-1976-scattered",
-      "locator": "Monograph Vol. 1, Chapter 8, Perfectly Normal Scattered Quotients",
-      "axioms_or_forcing_note": "ZFC. Chapter 14 also gives an example under CH.",
+      "locator": "Monograph Vol. 1, Section 14.6, Perfectly Normal Scattered Quotients",
+      "axioms_or_forcing_note": "ZFC. Chapter 20 also gives an example under CH.",
       "status_notes": "The two-fibre quotient is perfectly normal and scattered. No clopen separates its two collapsed points. This also follows from the equivalence with TBE-OP-4504.",
       "rank": 4499,
       "id": "TBE-OP-4505"

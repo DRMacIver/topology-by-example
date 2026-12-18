@@ -22,13 +22,13 @@ an explicit topological space that realises it.
 The answer is remarkably compact. An irredundant core of $104$ theorems stated
 over the thirty study properties and ten elementary auxiliary notions restricts
 every topological space to precisely $1{,}467$ consistent candidate combinations.
-Of these, $1{,}448$ ($98.70\%$) are realised unconditionally in $\ZFC$, generated
-from a simplified witness basis of $214$ $\ZFC$ base spaces combined via $11$
-topological operators. The remaining $19$ candidates ($1.30\%$) are realised
+Of these, $1{,}454$ ($99.11\%$) are realised unconditionally in $\ZFC$, generated
+from a simplified witness basis of $216$ $\ZFC$ base spaces combined via $11$
+topological operators. The remaining $13$ candidates ($0.89\%$) are realised
 under two standard set-theoretic assumptions beyond
-$\ZFC$---$10$ under the continuum hypothesis $\CH$ and $9$ under
+$\ZFC$---$4$ under the continuum hypothesis $\CH$ and $9$ under
 the existence of a normal binary Souslin tree $\ST$---constructed from
-$6$ conditional seed spaces together with the same eleven operators ($220$ base
+$4$ conditional seed spaces together with the same eleven operators ($220$ base
 and seed spaces in total). Zero combinations remain unresolved.
 
 \section*{Authorship, Provenance, and Formal Verification}
@@ -37,26 +37,19 @@ Transparency about how this book was produced is essential. This monograph has
 no human author. It is an AI-generated mathematical text produced under the
 direction and planning of David R.~MacIver, backed throughout by formalised
 proofs in Lean~4. The underlying library of topological spaces, operator
-transfer lemmas, exclusion theorems, and global exhaustion certificates in the
+transfer lemmas and exclusion theorems in the
 \emph{Topology by Example} repository was likewise built collaboratively by AI
 systems working under the direction and review of David R.~MacIver, together
 with external community contributions.
 
-Why should a mathematician trust an AI-generated exhaustive classification of
-thirty topological properties? Not on the strength of its prose alone, but
-because every mathematical claim entering the classification is machine-checked
-in Lean~4 against a pinned snapshot of Mathlib. Hand-compiled counterexample
-tables are notoriously vulnerable to subtle convention drift: a textbook
-silently bundles Hausdorffness into paracompactness, another excludes the empty
-space from connectedness, and a transcription error propagates undetected for
-decades. Formal verification eliminates that failure mode. Every property is
-defined once as a homeomorphism-invariant Lean predicate; every one of the
-$104$ exclusion theorems, every property evaluation on the $214$ $\ZFC$ base
-spaces and $6$ conditional seed spaces, every transfer rule for the $11$
-operators, and the global exhaustion proof certifying that every topological
-space matches one of the $1{,}467$ tabulated profiles are checked mechanically
-by the Lean kernel. Any remaining error in the prose exposition of this book is
-therefore auditable directly against the Lean modules indexed in
+A classification depends on the conventions used for each property.
+For example, some texts include Hausdorffness in paracompactness.
+Here Lean checks the mathematical inputs against a single set of definitions
+over a pinned snapshot of Mathlib. These inputs include the $104$ exclusion
+theorems, facts about the $216$ $\ZFC$ base spaces and four conditional
+seeds, and transfer theorems for the $11$ operators. A separate computation
+enumerates the surviving assignments and checks each witness expression
+against the proved facts. The space and theorem indices appear in
 Appendices~\ref{app:spaces} and~\ref{app:theorems}.
 
 \section*{Audience and Prerequisites}
@@ -78,7 +71,7 @@ Saying that $0$ combinations remain unresolved means that every one of the
 $1{,}467$ non-excluded truth assignments is witnessed either unconditionally in
 $\ZFC$ or under an explicit axiom known to be consistent with $\ZFC$ ($\CH$ or
 $\ST$). It does \emph{not} mean that every set-theoretic question about these
-thirty properties is settled. For the $19$ conditional combinations, these
+thirty properties is settled. For the $13$ conditional combinations, these
 witnesses establish consistency of realisation without deciding whether
 $\ZFC$ proves realisation. Part~\ref{part:beyond-zfc} separates what is known to be conditional from
 what is proved to be independent, and surveys the open questions that lie on
@@ -94,8 +87,8 @@ structured course in counterexample design or selectively as a reference manual:
         overview of the monograph, stating the global classification theorem,
         fixing our general conventions (especially unbundled separation
         $\Tthree$--$\Tsix$ and non-Hausdorff paracompactness) and master symbol
-        index, mapping out the eight macro-regimes, and explaining the Lean~4
-        certificate.
+        index, mapping out the eight macro-regimes, and explaining how the proofs and
+        the enumeration fit together.
   \item \textbf{Part~\ref{part:foundations} (Chapters~\ref{ch:mot-separation}--\ref{ch:auxiliary-hasse})}
         defines and motivates all thirty study properties and ten auxiliary
         notions in context: Chapters~\ref{ch:mot-separation}--\ref{ch:mot-covering}
@@ -113,25 +106,22 @@ structured course in counterexample design or selectively as a reference manual:
   \item \textbf{Part~\ref{part:operators} (Chapter~\ref{ch:operators})} presents the calculus of the eleven
         topological operators that amplify a modest basis of base spaces into
         over a thousand distinct profiles.
-  \item \textbf{Part~\ref{part:zfc} (Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected})} constructs and analyses the $214$
+  \item \textbf{Part~\ref{part:zfc} (Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected})} constructs and analyses the $216$
         $\ZFC$ base spaces across seven thematic chapters: elementary and
         metrizable spaces ($35$ spaces, Chapter~\ref{ch:elementary-metric}), ordinals and classical
         non-metrizable counterexamples including $\ZFC$ scattered quotients
-        ($54$ spaces, Chapter~\ref{ch:ordinals-classic}), Erd\H{o}s, Dowker, and Bing constructions
+        ($56$ spaces, Chapter~\ref{ch:ordinals-classic}), Erd\H{o}s, Dowker, and Bing constructions
         including Balogh's hereditarily normal Dowker space ($22$ spaces,
         Chapter~\ref{ch:erdos-dowker-bing}), tails, loops, and extensions ($29$ spaces, Chapter~\ref{ch:tails-extensions}),
         Hewitt condensations ($17$ spaces, Chapter~\ref{ch:hewitt}), dispersion-point fans
         and bouquets resolving $\mathrm{R2}$ completely in $\ZFC$ ($20$ spaces,
         Chapter~\ref{ch:dispersion}), and $\ZFC$ dispersion-free biconnected spaces resolving
         every profile in $\mathrm{R3}$ ($37$ spaces, Chapter~\ref{ch:dispersion-free-biconnected}).
-  \item \textbf{Part~\ref{part:beyond-zfc} (Chapters~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open})} explores the $6$ conditional seed
-        spaces constructed under $\ST$ and $\CH$---compact Souslin continua and
-        $\CH$ scattered-plane quotients ($3$ seeds generating $15$ combinations
-        in Chapter~\ref{ch:suslin-diamond}), followed by Miller's
-        biconnected constructions and Filippov's blown-up disk ($3$ seeds
-        generating the remaining $4$ combinations in Chapter~\ref{ch:miller-ch-open})---and surveys
-        the resulting $19$-row $\ZFC$ frontier through four sharp open
-        questions.
+  \item \textbf{Part~\ref{part:beyond-zfc} (Chapters~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open})}
+        gives nine combinations from the compact Suslin interval under $\ST$
+        and four from three spaces under $\CH$. It also gives a second
+        construction of the scattered quotients using $\CH$ and discusses
+        the remaining questions about existence in $\ZFC$.
   \item \textbf{Appendices~\ref{app:combinations}--\ref{app:provenance}} provide
         complete machine-generated lookup tables---all $1{,}467$ combinations
         with their $30$-bit codes and witness recipes, all base-space profiles

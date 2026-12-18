@@ -1,7 +1,13 @@
 ---
 name: Clopen separation in perfectly normal scattered spaces
 origin: here
-status: open
+status: solved-here
+settled_by: Collapsing one or two closed fibres in the scattered rank space gives both examples in ZFC.
+lean:
+  - declaration: TopologyByExample.Scatter.Single.not_zeroDimensionalSpace
+    statement: The quotient collapsing one fibre has no clopen base.
+  - declaration: TopologyByExample.Scatter.Double.not_totallySeparatedSpace
+    statement: The quotient collapsing both fibres separately is not totally separated.
 literature_search: "We found conditional constructions in the literature on scattered spaces and strong zero-dimensionality, but no ZFC decision of these existence questions."
 axioms: [ch]
 properties: [perfectly-normal, scattered, zero-dimensional, totally-separated]
@@ -19,7 +25,13 @@ Can one exhibit in ZFC a [perfectly normal](../properties/perfectly-normal.md)
 space in which two distinct points have no
 [clopen separator](../properties/totally-separated.md)?
 
-## What is known
+## Solution
+
+Both examples exist in ZFC. In the scattered rank space two disjoint
+[closed fibres have no clopen separator](../spaces/scattered-rank-single-quotient/results/inseparable-fibres.md).
+Collapsing [one fibre](../spaces/scattered-rank-single-quotient/index.md)
+gives the first example. Collapsing [both separately](../spaces/scattered-rank-double-quotient/index.md)
+gives the second.
 
 The two existence questions are equivalent. A scattered space is $T_0$,
 since every two-point subspace has an isolated point. Thus a clopen base
@@ -50,5 +62,4 @@ Under the [continuum hypothesis](../axioms/ch.md), collapsing
 [one line](../spaces/scattered-plane-line-quotient/zero-dimensional.md)
 in a scattered refinement of the plane gives the first example. Collapsing
 [two lines separately](../spaces/scattered-plane-two-line-quotient/totally-separated.md)
-gives the second. Is it consistent instead that every perfectly normal
-scattered space has a clopen base?
+gives the second.

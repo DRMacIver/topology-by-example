@@ -173,7 +173,8 @@
            double-solomon-repeated-isolated-levels, scattered-double-interval,
            scattered-omega-one-interval, scattered-omega-one-double-top,
            scattered-omega-one-nat-tail, scattered-plane-line-quotient,
-           scattered-plane-two-line-quotient, diamond-scattered-interval-quotient,
+           scattered-plane-two-line-quotient, scattered-rank-single-quotient,
+           scattered-rank-double-quotient, diamond-scattered-interval-quotient,
            diamond-scattered-interval-double-quotient, stationary-graph-single-quotient,
            stationary-graph-double-quotient,
            stationary-staircase]

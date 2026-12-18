@@ -90,8 +90,8 @@ deployment to the site (`monographs/README.md`):
 
 - **Volume 1 — [*Separation, Connectedness, and Covering*](monographs/01-separation-connectedness-covering/):**
   Complete classification of 30 central properties of general topology. 104 exclusion theorems
-  reduce the space of profiles to 1,467 realisable combinations — **1,448 realised in ZFC** and
-  **19 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
+  reduce the space of profiles to 1,467 realisable combinations — **1,454 realised in ZFC** and
+  **13 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
 - **Volume 2 — [*Compact Hausdorff Spaces*](monographs/02-compact-hausdorff/):** Ambient compact
   Hausdorff classification of 28 cardinal, convergence, hereditary, Banach-space (Corson,
   Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and

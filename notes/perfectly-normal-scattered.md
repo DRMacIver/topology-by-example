@@ -1,7 +1,7 @@
 # Two perfectly normal scattered quotients in ZFC
 
 **Formalised on 18 December 2026.** This note records the original argument.
-[Chapter 8 of Volume 1](../monographs/01-separation-connectedness-covering/chapters/08_ordinals_classic.tex)
+[Section 14.6 of Volume 1](../monographs/01-separation-connectedness-covering/chapters/08_ordinals_classic.tex)
 and the [Lean proof](../lean/TopologyByExample/Spaces/ScatterReflection.lean)
 use the real line in place of the interval. In the clopen construction
 they allow every centre and intersect the entire neighbourhood with the

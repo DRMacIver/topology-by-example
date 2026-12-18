@@ -2,17 +2,11 @@
 \label{ch:suslin-diamond}
 
 \begin{summarybox}[Chapter Roadmap]
-Of the $1{,}467$ realisable truth assignments for our thirty topological properties,
-$1{,}448$ are witnessed unconditionally in $\ZFC$ (Part~\ref{part:zfc}). The remaining $19$ combinations
-are realised under two standard set-theoretic
-principles consistent with $\ZFC$: the continuum hypothesis ($\CH$, contributing
-$10$ combinations) and the existence of a normal binary Souslin tree ($\ST$,
-contributing $9$ combinations).
-
-This chapter introduces $\CH$ and $\ST$ (noting $\Diam$ only in connection with
-their joint relative consistency in $L$) and constructs $3$ conditional seed
-spaces accounting for $15$ of the $19$ conditional combinations ($9$ under $\ST$
-and $6$ under $\CH$):
+The preceding chapters give $1{,}454$ profiles in $\ZFC$. Of the other
+$13$, nine follow from a normal binary Souslin tree and four from $\CH$.
+The compact Suslin interval supplies all nine in the first group.
+We also give a different construction of the scattered examples from
+Section~\ref{sec:scattered-rank}.
 \begin{itemize}
   \item \textbf{Section~\ref{sec:beyond-zfc-axioms}:} precise statements of $\CH$
         and $\ST$ and their relative consistency with $\ZFC$ (including their joint
@@ -28,10 +22,8 @@ and $6$ under $\CH$):
   \item \textbf{Section~\ref{sec:ch-scattered-plane}:} the Juh\'asz--Kunen--Rudin
         $\CH$ scattered locally compact refinement of $\R^2$~\cite{juhasz-kunen-rudin-1976}
         and its single-line and two-line quotients (\emph{scattered plane with one
-        line collapsed} and \emph{scattered plane with two lines collapsed}), the
-        $2$ active $\CH$ seed spaces generating all $6$ conditional combinations in
-        Regime~R6 ($3$ each, via themselves and disjoint sums with $\omega_1$ and
-        Balogh's $\ZFC$ Dowker space).
+        line collapsed} and \emph{scattered plane with two lines collapsed}).
+        These give alternative witnesses in Regime~R6.
 \end{itemize}
 The remaining $4$ conditional combinations---all under $\CH$, driven by Miller's
 biconnected set, Filippov's blown-up disk, and a
@@ -44,13 +36,10 @@ on the $\ZFC$ frontier.
 \label{sec:beyond-zfc-axioms}
 
 Every topological space constructed in Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected} exists inside standard
-Zermelo--Fraenkel set theory with the axiom of choice ($\ZFC$). Beyond those
-$1{,}448$ unconditional profiles lie only $19$ remaining combinations, driven by
-three phenomena: compact perfectly normal nonmetrizable profiles,
-completely normal scattered spaces failing zero-dimensionality or total
-separatedness, and metrizable dispersion-free biconnected spaces. The
-known constructions invoke either the continuum hypothesis $\CH$ or a normal binary
-Souslin tree $\ST$.
+Zermelo--Fraenkel set theory with the axiom of choice ($\ZFC$). The thirteen profiles still requiring additional assumptions in our
+construction divide into eleven compact, locally connected, perfectly
+normal nonmetrizable profiles and two metrizable dispersion-free
+biconnected profiles.
 
 We keep the set-theoretic prerequisites entirely self-contained. Recall that
 $\omega_1$ denotes the first uncountable ordinal: its elements are precisely the
@@ -136,12 +125,10 @@ often been used to construct hereditarily normal Dowker spaces
 (Nyikos~\cite{nyikos-1999-dowker}) and perfectly normal countably compact scattered
 spaces failing strong zero-dimensionality
 (Ostaszewski~\cite{ostaszewski-1976,ostaszewski-1976-scattered}). For our
-thirty-property classification, however, $\ZFC$ and $\CH$ already suffice:
-Balogh's $\ZFC$ hereditarily normal Dowker space (Chapter~\ref{ch:erdos-dowker-bing}),
-the $\ZFC$ Swingle expansions and ultrafilter punctured-fan bridge trees
-(Chapter~\ref{ch:dispersion-free-biconnected}), and the Juh\'asz--Kunen--Rudin
-$\CH$ scattered plane below (Section~\ref{sec:ch-scattered-plane}) handle all
-corresponding profiles without $\Diam$.
+thirty-property classification, the scattered rank quotients
+(Section~\ref{sec:scattered-rank}) and Balogh's Dowker space
+(Chapter~\ref{ch:erdos-dowker-bing}) give the relevant scattered
+profiles in $\ZFC$.
 \end{remark}
 
 \section{Normal Binary Souslin Trees and the Compact Suslin Regime}
@@ -427,15 +414,9 @@ split interval (p.~\pageref{sp:split-interval-pseudo-arc}).
 \section{The $\CH$ Scattered Plane and Its Line Quotients}
 \label{sec:ch-scattered-plane}
 
-In Chapter~\ref{ch:ordinals-classic}, Solomon's space~\cite{solomon-1976-scattered} and its variants achieve
-$\Tthreehalf \wedge \mathrm{Sc} \wedge \neg\mathrm{ZD}$ and $\neg\mathrm{TS}$ in
-$\ZFC$, answering Semadeni's question~\cite{semadeni-1959}, and the stationary-graph
-quotients push that $\ZFC$ barrier all the way up to \emph{normality} ($\Tfour \wedge
-\mathrm{Sc} \wedge \mathrm{CM}$ failing $\mathrm{ZD}$ and $\mathrm{TS}$). By
-Telg\'arsky's theorem~\cite{telgarsky-1968}, every paracompact Hausdorff scattered
-space is zero-dimensional, so any higher-separation scattered counterexample must
-fail paracompactness. Reaching \emph{complete normality} ($\Tfive$) and \emph{perfect
-normality} ($\Tsix$) without $\Diam$ is achieved under $\CH$ alone via the 1976
+Section~\ref{sec:scattered-rank} obtained perfectly normal examples in
+$\ZFC$ by collapsing closed fibres that admit no clopen separator.
+Under $\CH$ the same idea has a geometric realisation using the 1976
 locally compact scattered refinement of the Euclidean plane due to Juh\'asz, Kunen,
 and Rudin~\cite{juhasz-kunen-rudin-1976} (which weakens earlier $\Diam$ constructions
 of Ostaszewski~\cite{ostaszewski-1976,ostaszewski-1976-scattered} and
@@ -444,7 +425,7 @@ from its Euclidean closure by at most countably many points, forcing every clope
 subset to have countable Euclidean boundary; consequently the two disjoint closed
 vertical lines $A = \{0\} \times \R$ and $B = \{1\} \times \R$ cannot be separated by
 any clopen set. Collapsing $A$ alone or collapsing $A$ and $B$ separately then yields
-our two perfectly normal scattered $\CH$ seeds.
+two further perfectly normal scattered examples.
 
 \subsection{The Juh\'asz--Kunen--Rudin $\CH$ Scattered Refinement of $\R^2$}
 \label{sec:jkr-scattered-plane}
@@ -742,16 +723,12 @@ $(q')^{-1}(U)$ would be a clopen subset of $X$ containing $A$ and disjoint from 
 contradicting Theorem~\ref{thm:jkr-scattered-plane}(4).
 \end{proof}
 
-\begin{remark}[Coverage of the $\CH$ Scattered Regime and Chapter Summary]
-The two line quotients $Y$ and $Y'$ generate all $6$ conditional combinations in
-Regime~R6 (all under $\CH$): $Y$ and $Y'$ themselves realise the two
-$\Tsix \wedge \mathrm{Sc} \wedge \mathrm{CM}$ profiles ($\mathrm{TS} \wedge
-\neg\mathrm{ZD}$ and $\neg\mathrm{TS}$); summing each with $\omega_1$ lowers
-separation to $\Tfive \wedge \neg\Tsix$ while preserving $\mathrm{CM}$; and summing
-each with Balogh's $\ZFC$ hereditarily normal Dowker space (Chapter~\ref{ch:erdos-dowker-bing}) yields
-$\Tfive \wedge \neg\Tsix \wedge \neg\mathrm{CM}$. (Every $\Tthreehalf$ and $\Tfour$
-scattered non-ZD/non-TS combination is already realised unconditionally in $\ZFC$ in
-Chapter~\ref{ch:ordinals-classic} via Solomon's space, its variants, and the stationary-graph quotients.)
-Together with the compact Suslin interval, the two line quotients supply
-three conditional seeds for fifteen profiles, nine under $\ST$ and six under $\CH$.
+\begin{remark}[Comparison with the scattered rank quotients]
+The two line quotients have exactly the profiles of the one-fibre
+and two-fibre quotients of Section~\ref{sec:scattered-rank}.
+In both constructions, collapsing one closed set prevents a clopen
+base at its image. Collapsing both sets makes the obstruction visible
+on a pair of points. The six profiles obtained by using these spaces
+alone or in sums with $\omega_1$ or Balogh's Dowker space are therefore
+already accounted for in $\ZFC$.
 \end{remark}
