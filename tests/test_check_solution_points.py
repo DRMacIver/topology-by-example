@@ -239,3 +239,68 @@ def test_row_awards_are_immutable_and_new_ones_validated():
     assert any("bad-waived" in e for e in errors)
     assert any("unknown head_snapshot" in e for e in errors)
     assert any("two distinct snapshots" in e for e in errors)
+
+
+def test_row_awards_verified_against_snapshot_deltas():
+    from topology_by_example.scoring import BoundsSnapshot, ScopeBounds
+
+    cat = _catalogue()
+    # s0: remaining = log2(1024/16) = 6.0 bits; s1: log2(512/16) = 5.0 bits -> +1.0 bit = 3,000 pts
+    s0 = BoundsSnapshot(
+        id="s0",
+        date="2026-12-17",
+        commit="aaa",
+        label="base",
+        main=ScopeBounds(n_props=10, u_zfc=1024, u_cons=1024, l_zfc_named=16, l_zfc_closure=16),
+    )
+    s1 = BoundsSnapshot(
+        id="s1",
+        date="2026-12-18",
+        commit="bbb",
+        label="head",
+        main=ScopeBounds(n_props=10, u_zfc=512, u_cons=512, l_zfc_named=16, l_zfc_closure=16),
+    )
+    snaps = {"s0": s0, "s1": s1}
+
+    good = {
+        "id": "pr-good",
+        "date": "2026-12-18",
+        "contributor": "Grace",
+        "model": "M",
+        "scope": "all",
+        "base_snapshot": "s0",
+        "head_snapshot": "s1",
+        "delta_bits_mature": 1.0,
+        "delta_bits_cooldown": 0.0,
+        "points": 3000,
+        "waived": False,
+    }
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-good": good}, snapshots=snaps, points_per_bit=3000)
+    assert errors == []
+
+    # Inflated points or mismatched delta_bits_mature fail.
+    bad_pts = {**good, "id": "pr-bad-pts", "points": 9999}
+    bad_bits = {**good, "id": "pr-bad-bits", "delta_bits_mature": 2.0}
+    errors, _ = tool.check(
+        {}, cat, {}, cat,
+        row_awards={"pr-bad-pts": bad_pts, "pr-bad-bits": bad_bits},
+        snapshots=snaps,
+        points_per_bit=3000,
+    )
+    assert any("pr-bad-pts" in e and "3000 points" in e for e in errors)
+    assert any("pr-bad-bits" in e and "delta_bits_mature" in e for e in errors)
+
+    # Cooldown-damped award within cap passes; exceeding undamped max fails.
+    cool_ok = {**good, "id": "pr-cool-ok", "delta_bits_mature": 0.5, "delta_bits_cooldown": 0.5, "points": 2000}
+    cool_bad = {**good, "id": "pr-cool-bad", "delta_bits_mature": 0.5, "delta_bits_cooldown": 0.5, "points": 3500}
+    errors, _ = tool.check(
+        {}, cat, {}, cat,
+        row_awards={"pr-cool-ok": cool_ok, "pr-cool-bad": cool_bad},
+        snapshots=snaps,
+        points_per_bit=3000,
+    )
+    assert not any("pr-cool-ok" in e for e in errors)
+    assert any("pr-cool-bad" in e and "exceeding undamped" in e for e in errors)
+
+    assert tool.base_points_per_bit("POINTS_PER_BIT: int = 3_000\n") == 3000
+    assert tool.base_points_per_bit("POINTS_PER_BIT = 5000\n") == 5000

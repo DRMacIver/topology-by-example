@@ -72,7 +72,7 @@ shows the points as waived. Solutions recorded before awards were pinned keep th
 points through the catalogue's `legacy_points` and need no `points` key.
 
 Open-problem bounties stack cleanly with combinatorial bounds awards (`data/row-awards/`,
-20,000 points per effective bit closed across all tracked properties — see
+3,000 points per effective bit closed across all tracked properties — see
 [`data/row-awards/README.md`](../../row-awards/README.md)).
 
 On pull requests CI runs `tools/check_solution_points.py --base <base>` and
