@@ -588,6 +588,7 @@ public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FiniteBernsteinPower
 public import TopologyByExample.Spaces.FiniteBooleanPower
+public import TopologyByExample.Spaces.FiniteGraphProfileExamples
 public import TopologyByExample.Spaces.FiniteModificationPower
 public import TopologyByExample.Spaces.FiniteNetworkPower
 public import TopologyByExample.Spaces.FiniteNonabelian
@@ -816,6 +817,7 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.FiniteGraphProfile
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
