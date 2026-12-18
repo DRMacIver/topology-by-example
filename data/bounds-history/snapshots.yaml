@@ -1721,7 +1721,7 @@ snapshots:
   date: '2026-12-16'
   timestamp: '2026-12-16T00:57:06Z'
   commit: 856edc039
-  label: π-Base theorems batch 1
+  label: "\u03C0-Base theorems batch 1"
   main:
     n_props: 68
     u_zfc: 14780537
@@ -1824,7 +1824,7 @@ snapshots:
   date: '2026-12-16'
   timestamp: '2026-12-16T03:36:51Z'
   commit: 876cd3a37
-  label: π-Base theorems batch 5
+  label: "\u03C0-Base theorems batch 5"
   main:
     n_props: 68
     u_zfc: 14780537
@@ -3290,8 +3290,8 @@ snapshots:
       backend: pyganak
       remaining_bits: 0.1242
       remaining_bits_zfc: 0.155
-  notes: Merged latest main (1365 spaces, 72 operators, 6314 theorems) + 10 Kolmogorov inverse operators,
-    symbolic reductions, and exact sum-semilattice closure.
+  notes: Merged latest main (1365 spaces, 72 operators, 6314 theorems) + 10 Kolmogorov
+    inverse operators, symbolic reductions, and exact sum-semilattice closure.
 - id: 2026-12-17-2023-99235bd3b
   date: '2026-12-17'
   timestamp: '2026-12-17T20:23:38Z'
@@ -3544,24 +3544,25 @@ snapshots:
       backend: pyganak
       remaining_bits: 0.1242
       remaining_bits_zfc: 0.155
-- id: 2026-12-17-cat-synth-wave1
+- id: 2026-12-18-cat-synth
   date: '2026-12-18'
-  timestamp: '2026-12-18T00:27:52Z'
-  commit: 76589138a
-  label: Extended sum transfers, two-pole transfers, decorated suspensions, and high-leverage implications
+  timestamp: '2026-12-18T00:57:36Z'
+  commit: 3ae73420b
+  label: 'Categorical operator synthesis: 46 sum transfers, 23 seed completions, 12
+    high-leverage implications, two-pole & decorated suspensions'
   main:
     n_props: 68
     u_zfc: 11481333
     u_cons: 10057772
-    l_zfc_named: 826
+    l_zfc_named: 827
     u_zfc_reduced: 10263548
     u_cons_reduced: 8898861
-    l_zfc_closure: 185517
-    l_cons_named: 899
+    l_zfc_closure: 188752
+    l_cons_named: 900
     collapsed_rows: 1217785
     backend: pyganak
-    remaining_bits: 5.6869
-    remaining_bits_zfc: 5.7898
+    remaining_bits: 5.662
+    remaining_bits_zfc: 5.7649
   all:
     n_props: 305
     u_zfc: 232629127355484194937
@@ -3569,11 +3570,11 @@ snapshots:
     l_zfc_named: 1017
     u_zfc_reduced: 232629127355484194937
     u_cons_reduced: 100921779287449146497
-    l_zfc_closure: 45001478
+    l_zfc_closure: 86148085
     l_cons_named: 1113
     backend: pyganak
-    remaining_bits: 41.6307
-    remaining_bits_zfc: 42.2331
+    remaining_bits: 40.6939
+    remaining_bits_zfc: 41.2963
   studies:
     biconnected-polish-spaces:
       n_props: 12
