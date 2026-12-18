@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ProjectionUpper
-import all TopologyByExample.Theorems.ProjectionUpper
-import TopologyByExample.Theorems.ProjectionCount
+public import TopologyByExample.Theorems.ProjectionBounds
 import TopologyByExample.ForbiddenTriples.Games
 import TopologyByExample.Theorems.ClosedRetracts
 import TopologyByExample.Theorems.ContinuumExtent
@@ -16,11 +14,10 @@ import all TopologyByExample.Theorems.LeafBundle025
 import TopologyByExample.Theorems.Refinements
 
 /-!
-# An upper bound for the 32 properties under CH
+# Further restrictions under CH
 
 Under CH the absence of a closed discrete subset of cardinality continuum
-implies countable extent. This gives six further implications whose conjunction
-with the unconditional restrictions can be counted on the same 22 coordinates.
+implies countable extent. This gives six further implications for the projection.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -90,76 +87,5 @@ theorem chRestrictions (hc : Cardinal.continuum.{0} = Cardinal.aleph 1)
   · have := @HighLeverage.countableExtent_t1_metaLindelof_implies_lindelof X _
       (@t1_of_closedRetracts X _ r) m he
     exact WeaklyLindelofSpace.of_lindelof
-
-namespace Upper
-
--- Column 12 is property 15 in the zero-based indexing. It disables all six
--- additional implications when the space has a large closed discrete subset.
-private def permittedCH : ℕ :=
-  table (through 7) &&& (col 12 ||| (
-    implies (col 6) (col 5 &&& col 19) &&&
-    implies (col 4 &&& col 20) (col 0) &&&
-    implies (col 4 &&& col 9) (col 0) &&&
-    implies (col 6 &&& col 9) (col 0) &&&
-    implies (col 4 &&& col 5) (col 19)))
-
-set_option maxRecDepth 4096 in
-private theorem count_permittedCH : Table.count 17 permittedCH = 1515743 := by decide +kernel
-
-private theorem permittedCH_iff (p : Fin 32 → Bool) :
-    permittedCH.testBit (code p) = true ↔ CHRestrictions (fun i ↦ p i = true) := by
-  rw [permittedCH, Nat.testBit_and, Bool.and_eq_true, bit_table, CHRestrictions,
-    ← allowsThrough_seven]
-  simp only [Nat.testBit_and, Nat.testBit_or, Bool.and_eq_true, Bool.or_eq_true,
-    bit_implies (code_lt p), bit_col p, and_assoc, and_imp, or_iff_not_imp_left]
-  rfl
-
-open Finset
-
-set_option maxRecDepth 4096 in
-open Classical in
-private theorem count_ch_rows (rows : Finset ℕ)
-    (hr : ∀ j, j ∈ rows ↔ j < 2 ^ 22 ∧ permittedCH.testBit j = true) :
-    #{p : Fin 32 → Bool | CHRestrictions (fun i ↦ p i = true)} = #rows * 1024 := by
-  suffices #{p : Fin 32 → Bool | CHRestrictions (fun i ↦ p i = true)} =
-      #(rows ×ˢ (univ : Finset (Fin 10 → Bool))) by simpa using this
-  refine card_bij (fun p _ ↦ (code p, p ∘ free)) ?_ (fun _ _ _ _ h ↦ encode_injective h) ?_
-  · intro p hp
-    exact mem_product.mpr ⟨(hr _).mpr ⟨code_lt p,
-      (permittedCH_iff p).mpr (mem_filter.mp hp).2⟩, mem_univ _⟩
-  · rintro ⟨j, q⟩ hj
-    obtain ⟨hlt, hbit⟩ := (hr j).mp (mem_product.mp hj).1
-    obtain ⟨p, hp⟩ := decode j hlt q
-    refine ⟨p, mem_filter.mpr ⟨mem_univ _, (permittedCH_iff p).mp ?_⟩, hp⟩
-    rw [show code p = j from congrArg Prod.fst hp]
-    exact hbit
-
-end Upper
-
-open Upper Finset
-
-open Classical in
-/-- Exact count for the conjunction of the unconditional and CH restrictions. -/
-theorem card_chRestricted :
-    #{p : Fin 32 → Bool | CHRestrictions (fun i ↦ p i = true)} = 1552120832 := by
-  let rows := (range (32 * 2 ^ 17)).filter fun j ↦ permittedCH.testBit j
-  have count : #rows = 1515743 :=
-    (Table.count_eq (k := 17) (by decide) permittedCH).symm.trans count_permittedCH
-  have hr (j) : j ∈ rows ↔ j < 2 ^ 22 ∧ permittedCH.testBit j = true := by
-    simp only [rows, mem_filter, mem_range, show 32 * 2 ^ 17 = 2 ^ 22 by decide]
-  exact (count_ch_rows rows hr).trans (congrArg (· * 1024) count)
-
-set_option maxRecDepth 4096 in
-open Classical in
-/-- Under CH at most 1,552,120,832 profiles are realised by topological spaces. -/
-theorem card_occurs_le_of_ch (hc : Cardinal.continuum.{0} = Cardinal.aleph 1) :
-    #{p : Fin 32 → Bool | Occurs p} ≤ 1552120832 := by
-  rw [← card_chRestricted]
-  apply card_le_card
-  intro p hp
-  obtain ⟨_, X, t, h⟩ := mem_filter.mp hp
-  refine mem_filter.mpr ⟨mem_univ _, ?_⟩
-  rw [show (fun i ↦ p i = true) = property X from funext fun i ↦ propext (h i)]
-  exact chRestrictions hc X
 
 end TopologyByExample.IndependentProjection

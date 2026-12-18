@@ -35,7 +35,8 @@ namespace TopologyByExample.IndependentProjection
 open Bands
 
 /-- Coordinate changes 26 and 29 under failure of the continuum hypothesis. -/
-theorem inputs_bands (h : aleph.{0} 1 < 𝔠) : Inputs (Generators.changes [26, 29]) := by
+theorem inputs_bands (hc : ¬ 𝔠 = aleph.{0} 1) : Inputs (Generators.changes [26, 29]) := by
+  have h := aleph_one_le_continuum.lt_of_ne (Ne.symm hc)
   have := CWManifolds.sphere_simplyConnected
   have := RigidSquare.compactSpace
   have := RigidSquare.nontrivial

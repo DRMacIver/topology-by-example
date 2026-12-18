@@ -53,6 +53,7 @@ private theorem choice {a i : OmegaOne} (hi : i < a) :
   obtain ⟨j, hj, hi, he⟩ := Nat.find_spec h
   exact ⟨j, hj, hi, fun b hb hl ↦ he.le.trans (Nat.find_min' h ⟨b, hb, hl, rfl⟩)⟩
 
+/-- Descend along the strict order on the countable ordinals. -/
 local instance : WellFoundedRelation OmegaOne := ⟨(· < ·), wellFounded_lt⟩
 
 /-- The largest number read on descending to a specified predecessor. -/

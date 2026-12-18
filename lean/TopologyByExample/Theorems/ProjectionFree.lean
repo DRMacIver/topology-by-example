@@ -9,7 +9,7 @@ public import TopologyByExample.Theorems.ProjectionSwitchCW
 public import TopologyByExample.Theorems.ProjectionSwitchFortissimo
 public import TopologyByExample.Theorems.ProjectionSwitchOrders
 public import TopologyByExample.Theorems.ProjectionSwitchScattered
-public import TopologyByExample.Theorems.ProjectionUpper
+public import TopologyByExample.Theorems.ProjectionSums
 
 /-!
 # Seventeen independent coordinates
@@ -28,6 +28,10 @@ public section
 open Finset TopologicalSpace
 
 namespace TopologyByExample.IndependentProjection
+
+/-- The profile is realised by a topological space. -/
+@[expose] def Occurs (p : Fin 32 → Bool) : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X), ∀ i, p i = true ↔ property X i
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -132,19 +136,6 @@ theorem extend_of_switches (hs : ∀ k ∈ free, Switch k) (p : Fin 17 → Bool)
   simpa only [Function.comp_apply, decide_eq_true_eq, inj.extend_apply] using
     (decide_eq_true_iff.trans (hx i) : decide (property X (axis i)) = true ↔ _)
 
-open Classical in
-/-- Every pattern gives a different realisable full profile. -/
-theorem lower_of_switches (hs : ∀ k ∈ free, Switch k) :
-    131072 ≤ #{p : Fin 32 → Bool | Occurs p} := by
-  have surj : Function.Surjective (fun q : {q // Occurs q} ↦ q.val ∘ axis) := by
-    intro p
-    obtain ⟨q, h, e⟩ := extend_of_switches hs p
-    exact ⟨⟨q, h⟩, e⟩
-  rw [← Fintype.card_subtype (fun q : Fin 32 → Bool ↦ Occurs q)]
-  simpa only [Fintype.card_fun, Fintype.card_fin, Fintype.card_bool,
-    show (2 : ℕ) ^ 17 = 131072 by decide] using
-    Fintype.card_le_of_surjective _ surj
-
 /-- Each of the sixteen changes has an explicit witness. -/
 theorem switches : ∀ k ∈ free, Switch k := by
   simp only [free, List.forall_mem_cons]
@@ -155,10 +146,5 @@ theorem switches : ∀ k ∈ free, Switch k := by
 /-- Every one of the seventeen-bit assignments has a realisable completion. -/
 theorem independent_seventeen (p : Fin 17 → Bool) : ∃ q, Occurs q ∧ q ∘ axis = p :=
   extend_of_switches switches p
-
-open Classical in
-/-- An unconditional lower bound on the number of realisable full profiles. -/
-theorem le_card_occurs : 131072 ≤ #{p : Fin 32 → Bool | Occurs p} :=
-  lower_of_switches switches
 
 end TopologyByExample.IndependentProjection

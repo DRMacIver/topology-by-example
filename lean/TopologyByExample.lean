@@ -2043,13 +2043,13 @@ public import TopologyByExample.Theorems.ProjectionBottomStar
 public import TopologyByExample.Theorems.ProjectionBottomTag
 public import TopologyByExample.Theorems.ProjectionBounds
 public import TopologyByExample.Theorems.ProjectionCH
+public import TopologyByExample.Theorems.ProjectionChoices
 public import TopologyByExample.Theorems.ProjectionComb
 public import TopologyByExample.Theorems.ProjectionCone
 public import TopologyByExample.Theorems.ProjectionConeCozero
 public import TopologyByExample.Theorems.ProjectionConeDimension
 public import TopologyByExample.Theorems.ProjectionConeLocal
 public import TopologyByExample.Theorems.ProjectionCorrection
-public import TopologyByExample.Theorems.ProjectionCount
 public import TopologyByExample.Theorems.ProjectionCubes
 public import TopologyByExample.Theorems.ProjectionEdge
 public import TopologyByExample.Theorems.ProjectionEuler
@@ -2097,7 +2097,6 @@ public import TopologyByExample.Theorems.ProjectionLoop
 public import TopologyByExample.Theorems.ProjectionLoopEnds
 public import TopologyByExample.Theorems.ProjectionLoopHomology
 public import TopologyByExample.Theorems.ProjectionLoopMultiplication
-public import TopologyByExample.Theorems.ProjectionLower
 public import TopologyByExample.Theorems.ProjectionMarker
 public import TopologyByExample.Theorems.ProjectionMarkerFamily
 public import TopologyByExample.Theorems.ProjectionMeagre
@@ -2130,6 +2129,7 @@ public import TopologyByExample.Theorems.ProjectionOrderInputs
 public import TopologyByExample.Theorems.ProjectionOrderLocal
 public import TopologyByExample.Theorems.ProjectionPolyhedra
 public import TopologyByExample.Theorems.ProjectionRadial
+public import TopologyByExample.Theorems.ProjectionRealisation
 public import TopologyByExample.Theorems.ProjectionSharp
 public import TopologyByExample.Theorems.ProjectionStar
 public import TopologyByExample.Theorems.ProjectionStarInputs
@@ -2149,7 +2149,6 @@ public import TopologyByExample.Theorems.ProjectionTwinContraction
 public import TopologyByExample.Theorems.ProjectionTwinExtension
 public import TopologyByExample.Theorems.ProjectionTwinObstruction
 public import TopologyByExample.Theorems.ProjectionTwinWedge
-public import TopologyByExample.Theorems.ProjectionUpper
 public import TopologyByExample.Theorems.ProjectionWarsaw
 public import TopologyByExample.Theorems.ProjectionWarsawLift
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen

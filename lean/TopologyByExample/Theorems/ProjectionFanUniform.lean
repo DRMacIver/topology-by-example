@@ -153,7 +153,8 @@ theorem inputs_largeMetric : Inputs (Generators.changes [15, 16, 17, 26]) := by
 
 /-- If the continuum exceeds the first uncountable cardinal, the metric
 star can fail weak Lindelöfness while having no closed discrete continuum. -/
-theorem inputs_smallMetric (h : aleph.{0} 1 < 𝔠) : Inputs (Generators.changes [26]) := by
+theorem inputs_smallMetric (hc : ¬ 𝔠 = aleph.{0} 1) : Inputs (Generators.changes [26]) := by
+  have h := aleph_one_le_continuum.lt_of_ne (Ne.symm hc)
   convert Fan.metric_inputs OmegaOne (.inl (mk_omega.le.trans h.le)) using 1
   funext i
   fin_cases i <;> simp [Generators.changes, mk_omega, h, aleph0_lt_continuum]
