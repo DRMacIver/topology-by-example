@@ -366,6 +366,7 @@ public import TopologyByExample.Spaces.CantorDoubledFinitePoints
 public import TopologyByExample.Spaces.CantorPlusCofinitePoint
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CantorSetPerfect
+public import TopologyByExample.Spaces.CantorTreeBiconnected
 public import TopologyByExample.Spaces.CantorWithFiniteSets
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.CccComplexSpace
