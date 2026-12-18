@@ -466,27 +466,6 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
-            if [ ! -f /tmp/catalogue-payload.json ] && [ ! -f /tmp/awards-payload.json ]; then
-              echo "Pre-computing catalogue and awards payloads during wave 2 wait..."
-              (.venv/bin/python -m topology_by_example.catalogue --dump-payload /tmp/catalogue-payload.json.tmp) > /tmp/prep-cat.log 2>&1 &
-              p_cat=$!
-              (.venv/bin/python tools/check_awards.py --dump-payload /tmp/awards-payload.json.tmp) > /tmp/prep-aw.log 2>&1 &
-              p_aw=$!
-              rc_cat=0; wait "$p_cat" || rc_cat=$?
-              rc_aw=0; wait "$p_aw" || rc_aw=$?
-              if [ "$rc_cat" -ne 0 ]; then
-                echo "::error::catalogue --dump-payload failed:"
-                cat /tmp/prep-cat.log
-                exit "$rc_cat"
-              fi
-              if [ "$rc_aw" -ne 0 ]; then
-                echo "::error::check_awards.py --dump-payload failed:"
-                cat /tmp/prep-aw.log
-                exit "$rc_aw"
-              fi
-              mv /tmp/catalogue-payload.json.tmp /tmp/catalogue-payload.json
-              mv /tmp/awards-payload.json.tmp /tmp/awards-payload.json
-            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
