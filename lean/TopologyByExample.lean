@@ -1184,6 +1184,7 @@ public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UnitIntervalUpperENat
 public import TopologyByExample.Spaces.UniversalDendrite
+public import TopologyByExample.Spaces.UpperFaces
 public import TopologyByExample.Spaces.UpperNatRigidSum
 public import TopologyByExample.Spaces.UpperSetFinsetReal
 public import TopologyByExample.Spaces.UpperTopologyLexDirectSum
@@ -1600,6 +1601,7 @@ public import TopologyByExample.Theorems.EvaluationSpan
 public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.ExtremalCover
 public import TopologyByExample.Theorems.ExtremallyDisconnectedTightness
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FamilyMainClosures
@@ -1615,6 +1617,7 @@ public import TopologyByExample.Theorems.FiniteLeafExtension
 public import TopologyByExample.Theorems.FiniteLeafSequences
 public import TopologyByExample.Theorems.FiniteLocalCover
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
+public import TopologyByExample.Theorems.FiniteSupportLocal
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.FiniteZeroCover
 public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
@@ -1955,6 +1958,7 @@ public import TopologyByExample.Theorems.SecondCountableDispersion
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
 public import TopologyByExample.Theorems.SemimetrizableProperties
+public import TopologyByExample.Theorems.SemiregularBaire
 public import TopologyByExample.Theorems.SeparableHereditarilyParacompact
 public import TopologyByExample.Theorems.SeparatedFamilyLocal
 public import TopologyByExample.Theorems.Separation
