@@ -2300,6 +2300,7 @@ public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Theorems.WedgeCategory
 public import TopologyByExample.Theorems.WedgeDimension
+public import TopologyByExample.Theorems.WedgeGames
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellOrderLowerSet
