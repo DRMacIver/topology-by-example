@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8916
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ClosedExtensionFixedPoint.op8916"
+points: 10
+notes: >-
+  Retain the dispersion point in Deklan Webster’s solution of TBE-OP-9229.
+  The closed extension of the totally separated branch tree is hereditarily
+  Lindelöf and has weight above the continuum. Deleting its new point
+  recovers the tree.
