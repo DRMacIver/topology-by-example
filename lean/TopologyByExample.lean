@@ -1878,6 +1878,7 @@ public import TopologyByExample.Theorems.PrivateCovers
 public import TopologyByExample.Theorems.PrivateExtension
 public import TopologyByExample.Theorems.PrivatePaths
 public import TopologyByExample.Theorems.PrivateSeparation
+public import TopologyByExample.Theorems.PrivateStar
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
@@ -2063,6 +2064,10 @@ public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SplitHomeomorphisms
 public import TopologyByExample.Theorems.SquareCompactOpen
 public import TopologyByExample.Theorems.SquareSequence.FanTightness
+public import TopologyByExample.Theorems.StarBasic
+public import TopologyByExample.Theorems.StarCoherent
+public import TopologyByExample.Theorems.StarCovers
+public import TopologyByExample.Theorems.StarTransfers
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal

@@ -756,6 +756,7 @@ and have a non-Menger square.
 - `TopologyByExample/Theorems/CofiniteRow.lean` adds a common convergent sequence to a space.
 - `TopologyByExample/Theorems/RightAttachment.lean` adds rational shadows and a tip, with transfers in `RightCompact`, `RightDispersion`, `RightRegular`, `RightSequence` and `RightSize`.
 - `TopologyByExample/Theorems/PrivateExtension.lean` adjoins two isolated leaves over each point. The modules `PrivateConvergence`, `PrivatePaths`, `PrivateCovers`, `PrivateSeparation` and `PrivateCoherence` treat its transfer properties.
+- `TopologyByExample/Theorems/PrivateStar.lean` adds a root to the private extension, with properties in `StarBasic`, `StarCovers`, `StarCoherent` and `StarTransfers`.
 - `TopologyByExample/Theorems/SharedExtension.lean` defines the shared extension, with transfers in `SharedBase`, `SharedCompact`, `SharedNoncoherent`, `SharedLimits` and `SharedSequences`.
 - `TopologyByExample/Theorems/SupportLocal.lean`, `SupportMore` and `SupportTrace` treat local properties, sequences and compact subsets of finite support extensions.
 - `TopologyByExample/Spaces/BranchMAD.lean` constructs a countable sequential Noetherian T₁ space failing Fréchet–Urysohn, using the tree lemma in `TopologyByExample/Theorems/PrefixEscape.lean`.
