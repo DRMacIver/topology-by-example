@@ -894,8 +894,8 @@ def YoungProperSubcontinuaArcsSimpleFourOdNotTriodLike : Prop :=
 
 /-- Cook–Ingram–Lelek Problem 6 (Houston Problem 173): spans of nested simple closed curves in the
 plane [van-mill-reed-1990-open-problems, Ch. 19 (Cook–Ingram–Lelek), Problem 6 (?433), p. 299;
-Type A (ZFC)]. Do there exist two simple closed curves `J₁, J₂ ⊆ ℝ × ℝ` such that `J₁` lies in the
-bounded complementary domain of `J₂`, yet `σ(J₁) > σ(J₂)`? -/
+Type A (ZFC)]. Do there exist two simple closed curves `J₁, J₂` in the Euclidean plane such that
+`J₁` lies in the bounded complementary domain of `J₂`, yet `σ(J₁) > σ(J₂)`? -/
 def CookIngramLelekNestedSimpleClosedCurvesSpan : Prop :=
   ∃ J₁ J₂ : Set (EuclideanSpace ℝ (Fin 2)),
     Nonempty (↥J₁ ≃ₜ Circle) ∧ Nonempty (↥J₂ ≃ₜ Circle) ∧

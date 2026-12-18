@@ -1912,11 +1912,12 @@ abbrev IsMLinked {P : Type u} [Preorder P] (m : ℕ) (A : Set P) : Prop :=
 /-- A poset `P` has the *strictly positive finitely additive measure* property (Horn–Tarski /
 Kelley condition) on its separative quotient: equivalently, `P` carries a function
 `μ : P → ℝ` with `μ p > 0`, `p ≤ q → μ p ≤ μ q`, and finite subadditivity on antichains
-bounded by `1`. -/
+bounded by `1`. As in `IsMLinked`, smaller elements are stronger: two elements are incompatible
+when they have no common lower bound. -/
 abbrev HasStrictlyPositiveAntichainMeasure (P : Type u) [Preorder P] : Prop :=
   ∃ μ : P → ℝ, (∀ p : P, 0 < μ p) ∧ (∀ p q : P, p ≤ q → μ p ≤ μ q) ∧
     ∀ F : Finset P,
-      (∀ p ∈ F, ∀ q ∈ F, p ≠ q → ¬ Compatible p q) → (∑ p ∈ F, μ p) ≤ 1
+      (∀ p ∈ F, ∀ q ∈ F, p ≠ q → ¬ ∃ r : P, r ≤ p ∧ r ≤ q) → (∑ p ∈ F, μ p) ≤ 1
 
 /-- Horn–Tarski `σ`-`m`-linked problem [handbook-set-theoretic-topology, Ch. 19, p. 821;
 Type A (ZFC)]: if a poset `P` admits a strictly positive finitely additive antichain measure
