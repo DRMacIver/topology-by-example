@@ -264,6 +264,68 @@ No literature check was made for this list.
 | Countably paracompact, KC square, failing total disconnectedness | 116 |
 | Urysohn, pseudocompact, failing second countability | 112 |
 
+## Compact components and four examples
+
+The countable normal metacompact case gives a stronger obstruction than
+the fully T₄ question requires. Each connected component is closed and
+inherits normality and metacompactness. A continuous real function on
+the component is constant by countability, so normality forces any two
+nonempty closed subsets of the component to intersect. Metacompactness
+then makes the component compact. Local connectedness makes the
+components open, giving [local relative compactness](../../../../content/theorems/countable-normal-metacompact-locally-connected-implies-locally-relatively-compact.md).
+This removes exactly 162 candidates.
+
+The other three questions considered here admit examples.
+
+* In the [descending comb](../../../../content/spaces/descending-comb/index.md),
+  two private leaves at each level ensure semiregularity, even at the
+  top of the chain. All predecessors of any point are comparable, giving
+  complete normality. The chain prevents countable metacompactness.
+* Attach an apex to countably many convergent sequences. Its neighbourhoods
+  must contain all isolated points outside finitely many rows. A separate
+  filter determines which row limits must be present. Continuous real
+  functions are bounded for every choice of filter. A free ultrafilter
+  gives the nonsequential [thick ultrafilter fan](../../../../content/spaces/thick-ultrafilter-fan/index.md).
+  Requiring tails along each of countably many spines gives the
+  [thick sequential fan](../../../../content/spaces/thick-sequential-fan/index.md),
+  which is Fréchet–Urysohn. Both are totally separated and fail first
+  countability.
+* In the [binary tree with two branch limits](../../../../content/spaces/branch-pair/index.md),
+  the Baire category theorem prevents Hausdorff separation of the two limits.
+  In any compact subspace only finitely many branches contribute infinitely
+  many words. This allows separation within that subspace and gives a
+  [KC square](../../../../content/spaces/branch-pair/kc-square.md).
+  The example is even Fréchet–Urysohn.
+
+Comparing the full tuples of signs against the previous inventory gives
+**267 fewer unresolved rows**. Of 15,730 surviving candidates, 4,887
+have complete witnesses and 10,843 remain unresolved. All 4,782 previously
+witnessed rows survive. Of the 105 new recipes, 95 use one of the new
+spaces. The descending comb occurs in 68, the binary tree in 17, the
+ultrafilter fan in five and the sequential fan in six. These counts
+overlap. The other ten come from broadening the final extension step.
+
+| Original triple | Before | Excluded | Newly witnessed | Remaining |
+| --- | ---: | ---: | ---: | ---: |
+| Fully T₄, locally connected, failing local relative compactness | 162 | 162 | 0 | 0 |
+| Completely normal, semiregular, failing countable metacompactness | 136 | 0 | 50 | 86 |
+| Urysohn, pseudocompact, failing second countability | 112 | 0 | 4 | 108 |
+| KC square, sequential, non-Hausdorff | 164 | 0 | 16 | 148 |
+
+We included all four spaces as product and closed-point wedge partners.
+The search found 320 complete rows initially, 882 after bounded closure
+and partners (28,442 evaluations in the two rounds), and 4,729 after
+sums. The last step now takes open and closed extensions of every
+complete profile. This keeps extensions in the search when a product
+supplies a shorter witness for a profile previously obtained as a sum.
+
+The 278 remaining minimal triple gaps cover 1,071 rows. Above the
+100-row threshold the three remaining groups are biconnectedness
+with countable paracompactness and failure of limit point compactness
+(176), the corresponding dispersion point question (124), and
+countable paracompactness with KC square and failure of total
+disconnectedness (116).
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional
