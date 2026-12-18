@@ -1,14 +1,27 @@
 problem_id: TBE-OP-1186
-resolution: consistent
-side: consistent
-date: "2026-12-15"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Antigravity"
-model: "Gemini 4 Neon"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesBiconnectedCH.op1186"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 60
-notes: >-
-  Under CH, CompleteMetricBiconnected.Space is a nontrivial completely metrizable biconnected
-  space without a dispersion point. Half-award for consistent existence.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-15"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Antigravity"
+    model: "Gemini 4 Neon"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesBiconnectedCH.op1186"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 60
+    notes: >-
+      Under CH, CompleteMetricBiconnected.Space is a nontrivial completely metrizable biconnected
+      space without a dispersion point. Half-award for consistent existence.
+  - resolution: proved
+    date: "2026-12-18"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CantorTreeBiconnected.op1186
+    points: 60
+    notes: >-
+      A countable tree of compact sets supplies the planar carrier in ZFC.
+      Its Cantor witnesses yield a nonseparable complete metric amalgam
+      that is biconnected and has no dispersion point.

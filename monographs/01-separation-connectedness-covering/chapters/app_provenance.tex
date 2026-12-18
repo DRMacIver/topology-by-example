@@ -2,7 +2,7 @@
 % Pure ASCII LaTeX.
 
 A classification spanning $104$ obstruction theorems, $11$ topological
-operators, $216$ $\ZFC$ base spaces, and $4$ conditional seeds ($220$ spaces
+operators, $218$ $\ZFC$ base spaces, and $2$ conditional seeds ($220$ spaces
 in total) draws on more than a century of general topology
 alongside many bridging constructions built specifically to close residual
 combinations in the $2^{30}$ Boolean cube. This appendix provides an explicit,
@@ -142,7 +142,7 @@ Indiscrete tail blow-up $\TailB{\cdot}$, Indiscrete loop blow-up $\LoopB{\cdot}$
 \end{table}
 
 % ============================================================================
-\section{Provenance of the 216 ZFC Base Spaces and 4 Conditional Seeds}
+\section{Provenance of the 218 ZFC Base Spaces and 2 Conditional Seeds}
 \label{sec:prov-spaces}
 % ============================================================================
 
@@ -153,7 +153,7 @@ every non-classical paradigm.
 
 \begin{table}[htbp]
 \centering
-\caption{Chapter-by-chapter provenance breakdown of the $216$ $\ZFC$ base spaces and $4$ conditional seeds ($220$ spaces total).}
+\caption{Chapter-by-chapter provenance breakdown of the $218$ $\ZFC$ base spaces and $2$ conditional seeds ($220$ spaces total).}
 \label{tab:prov-spaces-summary}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -169,9 +169,9 @@ Ch.~\ref{ch:hewitt}. Hewitt Condensations and Compactifications & 17 & 0 & 17 & 
 Ch.~\ref{ch:dispersion}. Dispersion-Point Spaces & 20 & 1 & 14 & 5 \\
 Ch.~\ref{ch:dispersion-free-biconnected}. Dispersion-Free Biconnected Spaces in $\ZFC$ & 37 & 0 & 12 & 25 \\
 Ch.~\ref{ch:suslin-diamond}. Souslin Trees and the $\CH$ Scattered Plane & 1 & 1 & 0 & 0 \\
-Ch.~\ref{ch:miller-ch-open}. Miller's Biconnected Set, $\CH$ Constructions, and Open Questions & 3 & 2 & 0 & 1 \\
+Ch.~\ref{ch:miller-ch-open}. Miller's Biconnected Set, $\CH$ Constructions, and Open Questions & 3 & 1 & 0 & 2 \\
 \midrule
-\textbf{Total} & \textbf{220} & \textbf{78} & \textbf{67} & \textbf{75} \\
+\textbf{Total} & \textbf{220} & \textbf{77} & \textbf{67} & \textbf{76} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -347,19 +347,13 @@ The two $\CH$ scattered-plane quotients are alternative examples.
 Their profiles are represented in the basis by the two unconditional
 scattered rank quotients in Chapter~\ref{ch:ordinals-classic}.
 
-\paragraph{Chapter~\ref{ch:miller-ch-open} (Miller's Biconnected Set, $\CH$ Constructions, and Open Questions; $3$ active seeds: $2$~L, $1$~P).}
-Two landmark spaces are Tier~L: \emph{Miller's biconnected set} under
-$\CH$~\cite{miller-1932,steen-seebach-2e} (later strengthened in the plane by
-M.~E.~Rudin~\cite{rudin-1958-biconnected}) and \emph{Filippov's blown-up disk}
-under $\CH$~\cite{filippov-1969,encyclopedia-general-topology} (related to the
-Rudin--Zenor $\CH$ perfectly normal non-metrizable
-manifold~\cite{rudin-zenor-1976}). The
-non-separable \emph{completely metrizable dispersion-free biconnected space} under
-$\CH$ (\ref{sp:complete-metric-biconnected-space}) is a Tier~P construction built
-specifically to settle the remaining metrizable cell in Regime~R1 (adapting the
-Polish strip mechanism of Dijkstra and Lipham~\cite[\S5.1]{dijkstra-lipham-2021}
-in response to the unrestricted non-separable form of Lipham's Polish
-biconnectedness question~\cite[\S7, Question~1]{lipham-2018}).
+\paragraph{Chapter~\ref{ch:miller-ch-open} (Miller's Biconnected Set, $\CH$ Constructions, and Open Questions; $3$ spaces, $1$~L and $2$~P).}
+Filippov's blown-up disk~\cite{filippov-1969} supplies the Tier~L seed
+under $\CH$. The Cantor tree biconnected set and its complete metric
+amalgam in Section~\ref{sec:metric-zfc} are Tier~P. They adapt the
+planar geometry of Miller~\cite{miller-1932,steen-seebach-2e} and the
+Polish strip construction of Dijkstra and Lipham~\cite[\S5.1]{dijkstra-lipham-2021}.
+The earlier $\CH$ examples in the same chapter give alternative witnesses.
 
 % ============================================================================
 \section{Notable Constructions and Theorems Emerging from This Study}
@@ -376,9 +370,8 @@ programme (using the same honest provenance standard as above: designed and prov
 for this study, with closest related prior work cited explicitly).
 
 \begin{enumerate}
-  \item \textbf{A completely metrizable dispersion-free biconnected space under
-        $\CH$ and the Polish Countable Dispersion Set Theorem
-        (Sections~\ref{sec:complete-metric-biconnected}
+  \item \textbf{A completely metrizable dispersion-free biconnected space in $\ZFC$ and the Polish Countable Dispersion Set Theorem
+        (Sections~\ref{sec:complete-metric-biconnected}, \ref{sec:metric-zfc}
         and~\ref{sec:open-questions},
         Construction~\ref{con:complete-metric-biconnected},
         Proposition~\ref{prop:complete-metric-separable-obstruction},
@@ -386,7 +379,7 @@ for this study, with closest related prior work cited explicitly).
         Lipham~\cite[\S7, Question~1]{lipham-2018} asked whether every
         \emph{separable} completely metrizable (Polish) biconnected space must
         have a dispersion point. Because separability is not among our thirty
-        study properties, the final unresolved metrizable row of Regime~R1
+        study properties, the completely metrizable biconnected profile without a dispersion point of Regime~R1
         posed the unrestricted question for arbitrary completely metrizable
         spaces. Construction~\ref{con:complete-metric-biconnected}
         refutes that unrestricted conjecture under $\CH$: it builds a
@@ -394,8 +387,9 @@ for this study, with closest related prior work cited explicitly).
         remains connected after deleting any finite subset, by combining an
         enhanced Miller-type planar carrier $M$ with an uncountable complete metric
         amalgam of totally disconnected Polish strip pieces adapted from Dijkstra
-        and Lipham~\cite[\S5.1]{dijkstra-lipham-2021}. Pushing the structural
-        analysis further yields two complementary verified results: in $\ZFC$,
+        and Lipham~\cite[\S5.1]{dijkstra-lipham-2021}. Section~\ref{sec:metric-zfc}
+        replaces the carrier construction and proves the unrestricted existence
+        statement in $\ZFC$. Two further results concern separability: in $\ZFC$,
         every \emph{Polish} biconnected space must contain a \emph{countable
         dispersion set} (Theorem~\ref{thm:polish-countable-dispersion-set}), and in
         the amalgam $X$ itself the countable core $D$ is a countable dispersion set
@@ -516,7 +510,7 @@ for this study, with closest related prior work cited explicitly).
   \item \textbf{Enumeration and witness basis
         (Chapters~\ref{ch:introduction} and~\ref{ch:macro-reductions}).}
         Projecting the $104$ exclusion theorems gives $1{,}467$ profiles.
-        The $216$ unconditional base spaces and $11$ operators realise
-        $1{,}454$ of them. Four conditional seeds account for the other
-        $13$ ($4$ under $\CH$ and $9$ under $\ST$).
+        The $218$ unconditional base spaces and $11$ operators realise
+        $1{,}456$ of them. Two conditional seeds account for the other
+        $11$ ($2$ under $\CH$ and $9$ under $\ST$).
 \end{enumerate}

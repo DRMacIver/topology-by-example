@@ -2,10 +2,9 @@
 \label{ch:miller-ch-open}
 
 \begin{summarybox}[Chapter Roadmap]
-This final chapter completes Part~\ref{part:beyond-zfc} by constructing three active
-conditional seed spaces under $\CH$, accounting for four of the thirteen
-conditional profiles (two in Regime~R1 and one each in Regimes~R5 and~R7)---and by surveying the sharp mathematical open questions along
-the $\ZFC$ frontier:
+Filippov's disk supplies the last two conditional profiles, one each
+in R5 and R7. We also give two approaches to the metrizable biconnected
+examples, first under $\CH$ and then in $\ZFC$.
 \begin{itemize}
   \item \textbf{Section~\ref{sec:miller-biconnected}:} Miller's 1937 planar
         dispersion-free biconnected set under $\CH$~\cite{miller-1932} ($1$
@@ -20,10 +19,11 @@ the $\ZFC$ frontier:
         combination in Regime~R1), together with its structural properties: its
         gluing core $D$ is a countable dispersion set, and every separable subspace
         is totally disconnected.
-  \item \textbf{Section~\ref{sec:open-questions}:} the $13$-row
-        conditional frontier ($4$ $\CH$, $9$ $\ST$) and the three remaining
-        open questions---including a self-contained proof of the \emph{Countable
-        Dispersion Set Theorem} for Polish biconnected spaces.
+  \item \textbf{Section~\ref{sec:metric-zfc}.} A countable tree of Cantor sets
+        gives both metrizable examples in $\ZFC$.
+  \item \textbf{Section~\ref{sec:open-questions}.} The eleven conditional
+        profiles and the separate question of a Polish example, including
+        the Countable Dispersion Set Theorem.
 \end{itemize}
 \end{summarybox}
 
@@ -559,11 +559,10 @@ and the disconnected sum $F(L) \oplus \I$ in Regime~R7.
 
 Recall from Theorem~\ref{thm:miller-biconnected} that Miller's planar biconnected
 set $M$ is metrizable and dispersion-free, yet fails to be completely metrizable
-(via a Baire-section obstruction on the vertical Cantor strip). In fact, of the
-$39$ realisable non-discrete metrizable combinations in Regime~R1, $37$ are
-witnessed in $\ZFC$, one is Miller's set $M$ under $\CH$, and the final combination
-asks for a \emph{completely metrizable} biconnected space with \emph{no dispersion
-point}. Lipham posed the existence question in his dissertation~\cite[p.~22,
+(via a Baire-section obstruction on the vertical Cantor strip). Section~\ref{sec:metric-zfc}
+will give both this profile and its completely metrizable counterpart in
+$\ZFC$. We first describe the complete metric construction under $\CH$.
+Lipham posed the existence question in his dissertation~\cite[p.~22,
 Question~1]{lipham-2016-dissertation} and later asked specifically about the
 separable case~\cite[\S7, Question~1]{lipham-2018}.
 We now present a non-separable $\CH$ construction that realises this final
@@ -571,9 +570,9 @@ metrizable profile: a complete metric space $X$ whose complement after deleting 
 finite set remains connected, yet in which no two disjoint nondegenerate connected
 subsets can exist.
 
-The construction proceeds in two clean stages: first, an enhanced Miller-type planar
+The first stage constructs an enhanced Miller-type planar
 carrier $M$ embedding compact Cantor witnesses for every non-constant two-colouring
-of its countable dense core; second, an uncountable metric amalgam of totally
+of its countable dense core. The second forms an uncountable metric amalgam of totally
 disconnected Polish strip pieces (adapting the strip construction of Dijkstra and
 Lipham~\cite[\S5.1]{dijkstra-lipham-2021}) glued along that countable core at unit
 discrete distance.
@@ -597,9 +596,10 @@ $p_\alpha \in B_\alpha \cap K$, a separating local curve $J_\alpha$ for
 $\delta_\alpha$, and a Cantor set $C_\alpha \subseteq K$ such that:
 \begin{enumerate}
   \item $D \cap C_\alpha$ is dense in $C_\alpha$, disjoint from $P_\alpha$, and
-        contains two disjoint sequences converging to a common limit point in
-        $C_\alpha \setminus D$ on which $\chi_\alpha$ takes the opposite values $0$
-        and $1$;
+        contains a sequence of each colour converging to a common point
+        $r_\alpha\in C_\alpha$. When $r_\alpha\in D$, use the constant
+        sequence for its own colour and a sequence of distinct points
+        for the other. Otherwise both sequences may be taken injective.
   \item each $C_\alpha$ is \emph{composant-independent} (distinct points of
         $C_\alpha$ lie in pairwise distinct composants of $K$), and its composant
         saturation $\bigcup_{q \in C_\alpha} \kappa(q)$ is meagre and $F_\sigma$ in
@@ -614,7 +614,7 @@ $\delta_\alpha$, and a Cantor set $C_\alpha \subseteq K$ such that:
 Each Cantor extension $C_\alpha$ is produced by a Cantor fusion scheme inside $K$
 avoiding the countably many forbidden meagre $F_\sigma$ sets (earlier curves and
 earlier composant saturations), and compact graph avoidance lets $J_\alpha$ steer
-clear of the countably many compact sets $C_\beta \setminus D$ ($\beta \le \alpha$).
+clear of each compact set $C_\beta$ ($\beta \le \alpha$) outside the prescribed finite trace on $D$.
 Set
 \[
   M = D \cup \bigcup_{\alpha < \omega_1} \bigl(\{p_\alpha\} \cup C_\alpha\bigr),
@@ -657,22 +657,37 @@ countable closed discrete set of \emph{ports} and a continuous projection onto
 $\Cset$ mapping the ports injectively onto a dense subset of $\Cset$ with singleton
 fibres over the port images, satisfying two key properties:
 \begin{itemize}
-  \item \emph{(Port detection.)} After deleting any finite subset of non-port
-        points from $S$, every clopen subset of the punctured seed is determined by
-        its trace on the surviving ports (in particular, if a clopen subset is
-        constant on all ports, it is either empty or the whole punctured seed).
-  \item \emph{(Colouring obstruction.)} For every Cantor set $C_\alpha$ and
-        non-constant two-colouring $\chi_\alpha$ on $D \cap C_\alpha$ witnessing a
-        two-colour limit point in $C_\alpha \setminus D$, there exists a Cantor
-        homeomorphism parametrising $S$ over $C_\alpha$ (identifying the ports with
-        $D \cap C_\alpha$) such that no clopen partition of $S$ agrees with
-        $\chi_\alpha$ on the ports.
+  \item \emph{Port detection.} After any finite deletion, including
+        deletion of ports, every clopen set is determined by its trace
+        on the surviving ports.
+  \item \emph{Colouring obstruction.} A two-colour limit in $C_\alpha$
+        admits a parametrisation of the seed over $C_\alpha$ taking the
+        port coordinates onto $D\cap C_\alpha$ for which no clopen
+        partition induces the given colouring.
 \end{itemize}
 
-For each stage witness $(C_\alpha, P_\alpha, \chi_\alpha)$ ($\alpha < \omega_1$),
-fix such an obstructing parametrisation $Q_\alpha$ of $S$ over $C_\alpha$, and
-replicate every $Q_\alpha$ across continuum-many copies indexed by $\R$, forming an
-uncountable index set $I = \omega_1 \times \R$. On each piece $Y_i$ ($i \in I$),
+Here are the trace properties used in these assertions. On the generic
+vertical rays a clopen colouring is constant along each ray. Indeed,
+a change of colour would have to cross an omitted row. A surviving
+jump midpoint on that row sufficiently near the change is approached
+from both colours, a contradiction. The same argument works after
+finitely many deletions, omitting their longitudes from the generic
+set and choosing the midpoint off that finite set. A monochromatic
+rectangle about a surviving non-port point then gives a horizontal
+window of rays of its colour. Every surviving port sufficiently far
+inside this window is a limit from the left of points of these rays,
+and the port coordinates remain dense after finite deletion. This
+gives detection. Without deletions the port trace is consequently locally
+constant near each non-port coordinate. At a port itself the rectangle
+inside its boundary jump gives constancy on the left, with the colour
+of the port. The matching argument in Section~\ref{sec:metric-zfc}
+uses precisely these two cases to obtain the obstructing parametrisation.
+
+Use all parametrisations over Cantor subsets of $M$ with dense $D$-trace
+and meagre composant saturation carrying the port coordinates onto the
+trace. These include one obstruction for each stage. Repeat each
+parametrisation over $\R$, and call the resulting index set $I$.
+On each piece $Y_i$ ($i\in I$),
 combine a continuous real function separating its closed discrete ports by at least
 $1$ with a compatible complete metric and the carrier metric $d_M$, truncate at $1$
 so that distinct ports lie at distance exactly $1$, and adjoin all remaining points
@@ -735,7 +750,7 @@ infinitely many) indices $i \in I$ for which $Y_i$ is parametrised over a Cantor
 witness for $(P, \chi)$ whose ports avoid $P$ and obstruct $\chi$. Since $E$ is
 finite, at least one such piece $Y_{i_0}$ is completely disjoint from
 $E \setminus D$, hence misses $E$ on its non-port bulk and avoids $P$ on its ports.
-Restricting $H$ to $Y_{i_0}$ then produces a clopen partition of $Y_{i_0}$ agreeing
+Restricting $H$ to the original seed in $Y_{i_0}$ gives a clopen partition agreeing
 with $\chi$ on its ports, contradicting the obstructing parametrisation. Thus
 $X \setminus E$ is connected for every finite $E \subseteq X$. Taking $E = \emptyset$
 gives connectedness of $X$; taking $E = \{p\}$ leaves an infinite connected space
@@ -826,33 +841,433 @@ totally disconnected (Theorem~\ref{thm:complete-metric-biconnected}), $B$ has at
 most one point. Therefore $A$ is totally disconnected.
 \end{proof}
 
+\section{Two Metrizable Biconnected Spaces in $\ZFC$}
+\label{sec:metric-zfc}
+
+Miller's recursion uses countability in both directions. A new curve must
+miss earlier points, and a new point must miss earlier curves. To run the
+recursion for $\cont$ stages, we construct a tree whose branches supply
+the graphs used in the curves. Each point outside a countable set lies
+on at most one branch graph. In the other direction we shall find a perfect
+set of possible points on which each earlier curve excludes at most two points.
+
+The \hyperref[sp:cantor-tree-biconnected-set]{planar set}
+on p.~\pageref{sp:cantor-tree-biconnected-set} realises combination~31.
+The \hyperref[sp:cantor-tree-metric-amalgam]{complete metric amalgam}
+on p.~\pageref{sp:cantor-tree-metric-amalgam} realises combination~32.
+
+\subsection{A tree of compact subsets of the strip}
+
+Use the bucket-handle continuum $K$ of
+Construction~\ref{con:miller-biconnected}. Its open central strip is
+$\Cset\times(-1,1)$. Write $x\sim y$ if $x,y\in K$ belong to the same
+composant, and write $[E]$ for the union of the composants meeting
+$E\subseteq K$. The relation $\sim$ is a countable union of closed
+symmetric relations $R_n$ with nowhere dense sections. Indeed, for each
+nonempty member $U_n$ of a countable base take the pairs lying in one
+component of $K\setminus U_n$. This relation is closed since components
+of a compact Hausdorff space are quasi-components. Each nonempty section
+is a proper subcontinuum, hence nowhere dense by indecomposability.
+Every proper subcontinuum misses some $U_n$.
+
+Each vertical fibre in the strip lies in one composant. Consequently
+a saturated meagre $F_\sigma$ subset of $K$ meets the strip in a product
+$E\times(-1,1)$ with $E$ meagre and $F_\sigma$ in $\Cset$. Taking the
+section at height zero gives the $F_\sigma$ assertion, and no closed piece
+of $E$ can contain an open window. In particular this applies to a single
+composant. A \emph{window} is a nonempty clopen subset of $\Cset$.
+
+A \emph{bundle} is a compact subset of the strip homeomorphic to
+$\Cset\times 2^{\N}$ by a map preserving the first coordinate. A
+\emph{pin} is a point of a countable dense set $D\subseteq K$ to be chosen
+along with the bundles. Distinct pins must lie in distinct composants.
+
+\begin{lemma}
+There are such a set $D$ and a countable rooted tree of bundles, nested
+under descent, with the following properties.
+\begin{enumerate}
+\item The root is nowhere dense in $K$. Each child is nowhere dense in
+      its parent on every vertical fibre. Distinct children of one node
+      intersect only in pins. At depth $n>0$ every vertical section has
+      diameter at most $2^{-n}$.
+\item In every bundle the longitudes of the pins are dense in $\Cset$.
+\item Given disjoint finite sets of pins in a bundle, infinitely many
+      children contain the first set and avoid the second. One may require
+      the child to lie in any relatively open subset of the bundle which
+      contains the first set and projects onto $\Cset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Start with the product of $\Cset$ and a translated Cantor set of heights
+in $(-1,1)$. Its vertical sections have empty interior, so it is nowhere
+dense in $K$.
+
+To make one child, work in the parent coordinates $\Cset\times 2^{\N}$.
+The finitely many children already made, together with the excluded pins,
+form a compact set with nowhere dense vertical sections. Call this set $H$.
+The new child may meet $H$ only at the finitely many prescribed pins.
+Their longitudes are distinct. Use a finite clopen partition of the base
+separating those longitudes. Over each cell choose a clopen cylinder of
+parameters inside the requested open set, refining the partition as
+necessary. At a prescribed pin choose a rectangle containing it. On the
+remaining compact clopen part choose rectangles missing $H$. These choices
+are possible locally by the condition on the sections of $H$ and closedness
+of $H$, then globally by a finite clopen refinement. Uniform continuity of
+the parent parametrisation allows the cylinders to be small enough for
+the required bound on height diameters.
+
+Split each cylinder into two disjoint smaller clopen cylinders leaving a
+nonempty clopen gap. Over the longitude of a prescribed pin retain it in
+one cylinder and choose the other missing $H$. This works on a small
+clopen neighbourhood of the longitude. On the remaining base both
+cylinders can miss $H$. Again refine the horizontal partition. Repeat
+with horizontal and vertical meshes tending to zero. Over each longitude,
+a binary sequence selects a unique limit. This gives a continuous
+injection over the base from $\Cset\times 2^{\N}$, since each finite
+choice varies locally constantly with longitude. The gaps give nowhere
+dense sections. At each level only rectangles containing prescribed pins
+can meet $H$, so the shrinking meshes give the required avoidance.
+
+For a new pin in a bundle over an open window, choose a longitude outside
+the projections of all previously occupied composants and those through
+the one-sided endpoints of $\Cset$. These form a meagre set. Take any
+point of the bundle over that longitude. To make $D$ dense in $K$, also
+choose points in basic open subsets of $K$ avoiding those composants.
+
+Interleave all these choices in countably many steps. Number bundles and
+pins as they appear. For the open-set condition in (3) it suffices to use
+finite unions of basic clopen rectangles in parent coordinates, by
+compactness of the base and openness of the projection. Thus the requests
+can be numbered in advance using the indices of their arguments. In round
+$n$ carry out those among the first $n$ requests whose arguments are
+available and satisfy the stated conditions. Repeat requests for children
+even if met before. Each child then has only finitely many older siblings.
+All pins added to descendants also belong to their ancestors.
+\end{proof}
+
+\subsection{A separating curve for each colouring}
+
+Each infinite branch determines a continuous graph over $\Cset$. Its
+intersection is compact and projects bijectively onto $\Cset$ by the
+diameter bounds. Two different branch graphs meet only in $D$.
+
+\begin{lemma}
+For any binary colouring of $D$ and any $F\subseteq K\setminus D$ of
+cardinality less than $\cont$, there is a simple closed curve $J$ separating
+$K$, missing $F$, with monochromatic trace on $D$. Its intersection with
+$K$ consists of two branch graphs restricted to the same window. On each
+restricted graph the pins are dense.
+\end{lemma}
+
+\begin{proof}
+There is a node, a window $W$ and a colour such that in every descendant
+of that node the pins of that colour project densely in $W$. Try red at
+the root on all of $\Cset$. If this fails, some node has no red pin over
+some window. All its descendants have dense pin longitudes there, and
+those pins are blue. The freedom to choose either colour is essential
+to this argument.
+
+Choose two points of different heights over one longitude in $W$. On a
+smaller window we may require two children to lie on opposite sides of
+some fixed height $q$ between those heights, by (3) with no prescribed
+pins. Shrink to a window $V=\Cset\cap[a,b]$ with $a,b\notin\Cset$.
+Starting in either child, enumerate the basic subwindows of $V$ and
+enumerate $D$. At step $n$ select a fresh pin of the chosen colour over
+the $n$th subwindow. Choose a child retaining all pins selected so far
+and excluding the $n$th point of $D$ if it belongs to the current bundle
+and has the other colour.
+
+At least two choices are possible at each step, giving $\cont$ branches
+in each subtree. Each point of $F$ excludes at most one branch.
+Choose a surviving graph in each subtree. Extend the two functions from
+$V$ to $\R$ by the Tietze extension theorem with ranges in $(-1,q)$ and
+$(q,1)$ respectively. Restrict to $[a,b]$ and close the graphs with
+vertical segments at $a,b$. Both caps miss $K$. Over $V$ the strip has
+points strictly between the graphs, and $K$ also meets the exterior.
+The resulting curve has all the stated properties.
+\end{proof}
+
+\subsection{Finding a point off the earlier curves}
+
+We use an elementary perfect-set argument. Let $G$ be a dense $G_\delta$
+in a window. Given countably many relatively closed nowhere dense
+relations in $G^2$, there are $\cont$ points of $G$ such that no ordered
+pair of distinct chosen points lies in any of the relations. Indeed,
+use a compatible complete metric on $G$. Split each of a finite family
+of nonempty open cells into two smaller open cells with disjoint closures
+inside their parent. Choose the centres jointly to avoid the first $n$
+relations at level $n$ on all ordered pairs of different indices.
+Each constraint is dense open in the finite product since the corresponding
+coordinate projection is open. Avoid the diagonal as well, since $G$ has
+no isolated points. Shrink the cells to retain these avoidances on their
+closures, with diameters tending to zero. The binary branches give the
+desired points.
+
+\begin{lemma}
+Let $A$ be a saturated meagre $F_\sigma$ set containing $[D]$ and all
+composants through one-sided endpoints of $\Cset$. Remove from $K$ the
+set $A$, fewer than $\cont$ further composants, and fewer than $\cont$
+curves of the preceding lemma. Restore $D\setminus P$ for any finite
+$P\subset D$. The resulting space $H$ is connected.
+\end{lemma}
+
+\begin{proof}
+By the planar separator argument of Theorem~\ref{thm:miller-biconnected},
+it suffices to meet every closed connected planar set $B$ whose trace
+separates $K$. Suppose $B\cap D\subseteq P$.
+
+On longitudes use the relations $R_n$ at height zero. Their sections are
+meagre, so on any dense $G_\delta$ in a window their restrictions are
+closed nowhere dense relations. Applying the perfect-set argument outside
+the projection of $A$ gives $\cont$ distinct composants. Choose one
+outside all the excluded composants. It meets $B$ by density and
+connectedness, say at $p$. Outside the open strip this point works.
+
+Inside the strip, take a nondegenerate compact connected set $L\subseteq B$
+through $p$ contained in the strip, by boundary bumping as in
+Construction~\ref{con:miller-biconnected}. If it is vertical, it contains
+a segment of the chosen composant. Each curve excludes at most two points
+there. Otherwise its horizontal projection contains a window $U$, since
+the longitude of $p$ is not a one-sided endpoint.
+
+For $x\in U$ let $z(x)$ be the lowest point of $L$ above $x$. The height
+is Borel since its sublevel sets are projections of compact sets.
+For each node test whether $z(x)$ belongs to its bundle. Also test
+whether $z(x)$ belongs to some bundle at every depth. These are countably
+many Borel tests. On some dense $G_\delta$ subset $G$ of $U$ missing
+the longitudes of $A$, every test has relatively clopen truth set.
+Indeed each Borel set differs from an open set by a meagre set. Discard
+those meagre differences and the boundaries of the open sets, enlarging
+the discarded set to a meagre $F_\sigma$.
+
+No $z(x)$ for $x\in G$ is a pin. Membership at every depth therefore
+determines a unique branch, since siblings intersect only in pins. The
+map to branches is continuous on its relatively clopen domain, since
+membership tests determine its finite prefixes. Consequently the relation
+on $G^2$ that both points have a branch and their branches coincide is
+relatively closed.
+
+If this relation has empty interior, avoid it along with all the $R_n$
+in the perfect-set argument. The selected points $z(x)$ lie in distinct
+composants and each branch graph contains at most one of them. Each
+earlier curve therefore excludes at most two.
+
+Otherwise the branch is constant on some nonempty relatively open patch.
+Only that branch can meet the selected points there. On each window where
+that branch was used in an earlier curve, the graph meets $B$ over a closed
+nowhere dense set of longitudes. An open patch of intersection would
+contain infinitely many pins, in contradiction to $B\cap D\subseteq P$.
+There are only countably many clopen windows. In a smaller window inside
+the ambient open patch discard those countably many nowhere dense sets
+and apply the perfect-set argument to the $R_n$ alone.
+
+In either case some $z(x)$ belongs to $H\cap B$. The number of points
+excluded from a family of size $\cont$ is bounded by the number of
+earlier composants plus twice the number of earlier curves. This works
+even for singular $\cont$.
+\end{proof}
+
+\subsection{Preparing countably many Cantor sets}
+
+The complete metric construction needs an entire Cantor set for each
+colouring. To keep the set $A$ in the preceding lemma fixed, we prepare
+one Cantor set $Q_d$ for each $d\in D$. We will reuse small clopen pieces
+of these sets around points of both colours.
+
+\begin{lemma}
+There are Cantor sets $Q_d\ni d$ with dense $D$-trace such that
+$Q=\bigcup_{d\in D}Q_d$ meets each composant in at most one point,
+$[Q]$ is meagre and $F_\sigma$, and $Q\setminus D$ misses the root bundle.
+\end{lemma}
+
+\begin{proof}
+Construct the sets in a sequence. For $Q_d$ let $H$ be the union of the
+root bundle, $[D]$ and the saturations of the preceding sets. Write
+$H=\bigcup_i H_i$ with each $H_i$ closed nowhere dense.
+
+Start with $K$ and the reserved point $d$. At each step retain a finite
+family of pairwise disjoint compact neighbourhoods whose interiors cover
+all reserved points. Inside each current interior reserve two fresh points
+of $D$ outside the finitely many $H_i$ already considered. Thus the
+enlarged finite set $S$ of reserved points meets each composant at most
+once. Replace each neighbourhood by disjoint smaller compact neighbourhoods
+of its reserved points, one per point, inside its interior. Let the mesh
+tend to zero, and impose the following additional restrictions at step $n$.
+
+\begin{enumerate}
+\item Write the off-diagonal part of $\sim$ as a countable union of compact
+      sets by intersecting the $R_i$ with the conditions
+      $\operatorname{dist}(x,y)\ge 1/k$ for positive integers $k$.
+      The square of the new union must miss the first $n$ compact sets.
+      This is possible since $S^2$ misses them.
+\item For each $i\le n$ require the neighbourhoods around points outside
+      $H_i$ to miss $H_i$. All points reserved subsequently will avoid
+      $H_i$, so in the limit only the finitely many points already
+      reserved in $H_i$ can belong to it.
+\item Take in turn every pair $(i,U)$ with $U$ a nonempty basic open set
+      in $K$. The compact set $R_i[S]$ is nowhere dense, being a finite
+      union of closed nowhere dense sections. Choose a nonempty open
+      $W$ with closure inside $U\setminus R_i[S]$. Require the new union
+      to miss $R_i[\cl W]$, a compact set missing $S$ by symmetry.
+\end{enumerate}
+
+The nested intersection is a Cantor set with dense reserved points.
+The first two restrictions give independence of composants and avoidance
+of $H$ outside $D$. The third makes each compact $R_i[Q_d]$ nowhere dense,
+so $[Q_d]$ is meagre and $F_\sigma$. Since $H$ includes $[D]$, a point
+of $Q_d$ in the composant of a pin must be that very pin. The same
+avoidance of earlier saturations gives the conclusion for the union.
+\end{proof}
+
+\subsection{The planar example}
+\spacelabel{cantor-tree-biconnected-set}
+
+\begin{construction}[Cantor tree biconnected set]
+Take $A$ to be $[Q]$ together with the countably many exceptional
+composants through one-sided endpoints. Enumerate in $\cont$ stages
+both the binary colourings of $D$ and the pairs $(P,\chi)$ with
+$P\subset D$ finite and $\chi$ a nonconstant binary colouring of
+$D\setminus P$.
+
+At stage $\alpha$ apply the connectedness lemma with this $P$, removing
+all earlier curves and the composants of all earlier selected points
+outside $D$, in addition to $A$. The closures in $H$ of the two colour
+classes of $\chi$ cover $H$, since $D\setminus P$ is dense. They meet
+at some $r_\alpha\in H$. If $r_\alpha$ is a pin, take a sequence of
+distinct points of the opposite colour tending to it. Otherwise take
+an interleaved sequence of distinct points of both colours tending to it.
+Write $d_n$ for the terms of the sequence.
+
+Choose a clopen neighbourhood of $d_n$ in $Q_{d_n}$ missing $P$ and of
+diameter less than $1/(n+1)$. Their union together with $r_\alpha$ is
+a Cantor set $C_\alpha$. Indeed it is compact since the pieces converge
+to $r_\alpha$, has no isolated points, and has dense $D$-trace. It meets
+each composant in at most one point, since $r_\alpha$ is either in $D$
+or outside $[Q]$. Hence it is a proper compact subset of $K$ and is
+totally disconnected, as each of its components belongs to one composant.
+
+The saturation of $C_\alpha$ is meagre, being contained in the
+union of the saturation of $Q$ and the composant of $r_\alpha$.
+
+For the colouring of all of $D$ assigned to this stage, choose a
+monochromatic separating curve missing all $r_\beta$ outside $D$ for
+$\beta\le\alpha$. Put
+\[
+  M=Q\cup\{r_\alpha:\alpha<\cont\}.
+\]
+\end{construction}
+
+\begin{theorem}
+The planar set $M$ is metrizable, biconnected and has no dispersion point.
+It is not completely metrizable. Any two nondegenerate connected subsets
+of $M$ intersect in $D$.
+\end{theorem}
+
+\begin{proof}
+A separation of $M$ gives a nonconstant colouring of $D$. At the stage
+for this colouring with $P=\emptyset$, both colours have $r_\alpha$ in
+their closures in $M$, a contradiction. The same reasoning applies to
+$M\setminus P$ for finite $P\subset D$.
+
+By the choice of the $r_\alpha$, each composant meets $M$ in at most
+one point. Thus every nondegenerate connected subset of $M$ is dense
+in $K$, since otherwise its closure is a proper subcontinuum.
+Each selected curve meets $M$ only in pins. Indeed $Q\setminus D$
+misses the root, the curve avoids all points selected up to its stage
+outside $D$, and later such points avoid the curve.
+
+If two nondegenerate connected subsets had disjoint traces on $D$,
+colour the first trace red and the remaining pins blue. The curve for
+that colouring misses one of the two connected sets, although both meet
+its interior and exterior by density. This proves the intersection claim
+and biconnectedness. As in Theorem~\ref{thm:miller-biconnected}, wide
+connectedness implies that deleting any one point leaves $M$ connected,
+so no point disperses it. The same Baire argument on vertical sections
+applies here. A dense $G_\delta$ in the strip has dense vertical sections
+at a dense set of longitudes, whereas each section of $M$ has at most
+one point. Hence $M$ is not completely metrizable.
+\end{proof}
+
+\subsection{The complete metric example}
+\spacelabel{cantor-tree-metric-amalgam}
+
+\begin{theorem}
+The Cantor tree metric amalgam is a nonseparable completely metrizable
+biconnected space with no dispersion point.
+\end{theorem}
+
+\begin{proof}
+Use Stage~2 of Construction~\ref{con:complete-metric-biconnected} with the
+preceding $M,D$ and the witnesses $C_\alpha$. Each witness misses the
+deleted set $P$. On $C_\alpha\cap D$ the colouring $\chi$ has both colours
+converging to $r_\alpha$, allowing the constant sequence of its own
+colour when $r_\alpha\in D$.
+
+In that last case the one-sided condition on the ports suffices. In the
+Cantor coordinates of the Polish seed, a clopen colouring is constant
+near a port on its exposed side, with the colour of the port. Match
+this port to $r_\alpha$ and a sequence of ports approaching on that
+side to the opposite-colour sequence. When $r_\alpha\notin D$, match
+a non-port coordinate to $r_\alpha$ and use local constancy of the
+port trace at that coordinate. In either case the matching extends
+to a Cantor homeomorphism taking the port coordinates onto
+$C_\alpha\cap D$. Indeed the prescribed closed sets are nowhere dense.
+Successive paired clopen partitions of decreasing mesh can respect the
+prescribed homeomorphism while alternately matching the next unmatched
+point in each countable dense set. At each step the complements of the
+prescribed sets in corresponding cells contain open sets for the fresh
+matches. Refining around the prescribed sets and splitting the remaining
+clopen parts into equally many cells gives the extension. Thus the
+prescribed colouring cannot extend to a clopen partition of the piece.
+
+Take every Cantor subset of $M$ with dense core trace and meagre
+composant saturation, and every parametrisation carrying the port
+coordinates onto that trace. In particular this includes the obstructing
+parametrisations just constructed. Use $\cont$ copies of each resulting
+piece, with the shortest-path metric
+along the common unit-discrete core $D$ as in
+Theorem~\ref{thm:complete-metric-biconnected}. The completeness proof
+there uses only the complete piece metrics and the separation of distinct
+ports. The pairwise disjoint nonempty open sets off the core give
+nonseparability. After any finite deletion, port detection forces a
+nontrivial clopen partition to induce a nonconstant colouring of the
+surviving core. Choose a copy testing that colouring with no deleted
+point off the core. Its original seed misses the deletion entirely,
+since its ports avoid $P$. Restricting the partition to this seed
+contradicts the obstruction. This proves connectedness and excludes a dispersion
+point. Finally the coordinate map to $M$ has totally disconnected fibres
+and is one-to-one above $D$. Two nondegenerate connected subsets therefore
+have nondegenerate connected images meeting in $D$, so they intersect
+in the amalgam.
+\end{proof}
+
 \section{Open Questions on the Frontier of $\ZFC$}
 \label{sec:open-questions}
 
 Our global classification of the thirty study properties leaves \emph{zero}
 combinations unresolved: every one of the $1{,}073{,}741{,}824$ truth assignments
 is either ruled out by one of the $104$ $\ZFC$ exclusion theorems (Part~\ref{part:obstructions}),
-witnessed unconditionally in $\ZFC$ ($1{,}454$ combinations, Part~\ref{part:zfc}), or witnessed
-under one of the two consistent extensions $\CH$ or $\ST$ ($13$ combinations,
+witnessed unconditionally in $\ZFC$ ($1{,}456$ combinations, Part~\ref{part:zfc} and Section~\ref{sec:metric-zfc}), or witnessed
+under one of the two consistent extensions $\CH$ or $\ST$ ($11$ combinations,
 Part~\ref{part:beyond-zfc}), with \emph{zero} combinations unresolved.
-Table~\ref{tab:conditional-frontier} organises those $13$ conditional-only
-combinations by macro-regime and axiom; Regimes~R0, R2, R3, R4, and~R6 are $100\%$
+Table~\ref{tab:conditional-frontier} organises those $11$ conditional-only
+combinations by macro-regime and axiom; Regimes~R0, R1, R2, R3, R4, and~R6 are $100\%$
 unconditional in $\ZFC$.
 
 \begin{table}[htbp]
 \centering
-\caption{Distribution of the $13$ conditional-only combinations by macro-regime and axiom (Regimes~R0, R2, R3, R4, and~R6 are $100\%$ $\ZFC$).}
+\caption{Distribution of the $11$ conditional-only combinations by macro-regime and axiom (Regimes~R0, R1, R2, R3, R4, and~R6 are $100\%$ $\ZFC$).}
 \label{tab:conditional-frontier}
 \small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Macro-Regime & $\ST$ & $\CH$ & Total \\
 \midrule
-R1. Non-Discrete Metrizable & $0$ & $2$ & $2$ \\
 R5. General Connected (Non-Metr., Non-Bic., Non-SC) & $6$ & $1$ & $7$ \\
 R7. Disconnected Non-Totally-Disconnected & $3$ & $1$ & $4$ \\
 \midrule
-\textbf{Total} & \textbf{9} & \textbf{4} & \textbf{13} \\
+\textbf{Total} & \textbf{9} & \textbf{2} & \textbf{11} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -867,7 +1282,8 @@ satisfies the combination. Distinguishing genuine independence from mere relianc
 a convenient set-theoretic construction is one of the deepest themes of
 set-theoretic topology~\cite{handbook-set-theoretic-topology,todorcevic-1989-partition,nyikos-antidiamond-draft}.
 
-The thirteen profiles fall into two groups. All scattered profiles
+All metrizable profiles are covered by the metric constructions above and in
+Chapter~\ref{ch:elementary-metric}. All scattered profiles
 are now covered in $\ZFC$ by the constructions of
 Chapters~\ref{ch:ordinals-classic} and~\ref{ch:erdos-dowker-bing}
 and the operators of Part~\ref{part:operators}.
@@ -888,30 +1304,16 @@ The independence of the existence of a Suslin line does not decide the
 profiles of its constructions: linear orderability and the countable chain
 condition are absent from the thirty properties.
 
-\begin{openproblem}[Two metrizable dispersion-free biconnected profiles under $\CH$]
-\label{oq:dispersion-free-biconnected}
-Does there exist in $\ZFC$ a metrizable biconnected space with no dispersion
-point? Can such a space be completely metrizable?
-\end{openproblem}
-
-Miller's biconnected set~\cite{miller-1932,rudin-1958-biconnected} and the space
-of Section~\ref{sec:complete-metric-biconnected} provide the two witnesses
-under $\CH$. Chapter~\ref{ch:dispersion-free-biconnected} settles all forty nonmetrizable Regime~R3 profiles
-in $\ZFC$, including the paracompact non-Hausdorff example.
-
 \begin{openproblem}[Polish Dispersion-Free Biconnected Spaces --- Beyond the Thirty-Property Grid]
 \label{oq:polish-biconnected}
-Can the non-separable completely metrizable dispersion-free biconnected space of
-Section~\ref{sec:complete-metric-biconnected} be constructed in $\ZFC$?
-Independently of $\CH$, does there exist a \emph{separable} completely metrizable
+Does there exist a nontrivial \emph{separable} completely metrizable
 (i.e.\ Polish) biconnected space with no dispersion point
 (Lipham~\cite[\S7, Question~1]{lipham-2018})?
 \end{openproblem}
 
-Because separability is not among our thirty study properties,
-Construction~\ref{con:complete-metric-biconnected} settles the thirty-property
-combination $\mathrm{CMet} \wedge \mathrm{Bic} \wedge \neg\mathrm{DP}$ under $\CH$
-via a \emph{non-separable} metric amalgam. For \emph{Polish} spaces, however,
+The examples of Section~\ref{sec:metric-zfc} separate the two requirements.
+The planar set is separable but fails complete metrizability, and the
+complete metric amalgam is nonseparable. For \emph{Polish} spaces, however,
 biconnectedness imposes a remarkably tight structural constraint: even if a
 dispersion \emph{point} is not yet forced, a \emph{countable dispersion set} always
 exists in $\ZFC$.
@@ -994,8 +1396,8 @@ boundary just beyond the thirty-property grid.
 \begin{remark}[A Complete Map, Not a Closed Subject]
 Taken together, Parts~\ref{part:foundations}--\ref{part:beyond-zfc} achieve a complete logical classification of thirty
 core properties of general topology: $104$ irredundant theorems restrict every
-space to $1{,}467$ candidate profiles, of which $1{,}454$ are realised
-unconditionally in $\ZFC$ and $13$ under $\CH$ ($4$) or $\ST$ ($9$).
-The two questions within the classification ask whether the latter
-profiles can also be realised without extra assumptions.
+space to $1{,}467$ candidate profiles, of which $1{,}456$ are realised
+unconditionally in $\ZFC$ and $11$ under $\CH$ ($2$) or $\ST$ ($9$).
+The remaining question within the classification is which of the eleven
+compact, locally connected profiles also admit witnesses in $\ZFC$.
 \end{remark}

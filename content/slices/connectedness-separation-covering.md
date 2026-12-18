@@ -448,8 +448,8 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 1,454 of the 1,467 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 1,454 and 1,467.
+In ZFC, 1,456 of the 1,467 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 1,456 and 1,467.
 
 Two of these non-paracompact, non-Hausdorff biconnected combinations differ only in countable
 metacompactness: the ultrafilter attachment of the punctured Knaster–Kuratowski fan
@@ -513,12 +513,17 @@ perfectly normal scattered space that fails total separation. Summing either spa
 the [countable ordinals](../spaces/omega-one/index.md) or [Balogh’s Dowker space](../spaces/balogh-dowker/index.md)
 gives four further combinations, all completely normal and none perfectly normal.
 
-Thirteen further candidate combinations are realised under additional set-theoretic
-assumptions.
+Both metrizable biconnected combinations without a dispersion point occur in ZFC.
+The [Cantor tree biconnected set](../spaces/cantor-tree-biconnected-set/index.md)
+is separable and admits no complete metric compatible with its topology.
+The [Cantor tree metric amalgam](../spaces/cantor-tree-metric-amalgam/index.md)
+is completely metrizable and nonseparable.
 
-- Four under [the continuum hypothesis](../axioms/ch.md) come from
-  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), the
-  [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md),
+Eleven further candidate combinations are realised under additional set-theoretic
+assumptions. All eleven are compact, locally connected, perfectly normal and
+nonmetrizable.
+
+- Two under [the continuum hypothesis](../axioms/ch.md) come from
   [Filippov's disk](../spaces/filippov-disk/index.md) and its disjoint sum with the unit interval.
 - Nine under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [the compact Suslin interval](../spaces/compact-suslin-interval/index.md), together with
@@ -526,15 +531,15 @@ assumptions.
   with the unit interval, and uniform-height cones and indiscrete blow-ups.
 
 Some combinations realised by these constructions also have examples in ZFC; each such
-combination is counted once, among the 1,454 realised in ZFC.
+combination is counted once, among the 1,456 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Every one of the 1,467 candidate combinations is realised either in ZFC (1,454 combinations) or
-under an explicit set-theoretic assumption beyond ZFC (13 combinations). No candidate combination
-is left without an example, but for the 13
+Every one of the 1,467 candidate combinations is realised either in ZFC (1,456 combinations) or
+under an explicit set-theoretic assumption beyond ZFC (11 combinations). No candidate combination
+is left without an example, but for the 11
 conditional combinations this page gives no example in ZFC and does not establish independence
 from ZFC.

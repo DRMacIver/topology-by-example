@@ -109,19 +109,19 @@ properties). Among all truth assignments in $\{0,1\}^{30}$:
         notions of Section~\ref{sec:auxiliary-notions}) proved in Part~\ref{part:obstructions} and
         tabulated in Appendix~\ref{app:theorems}.
   \item \textbf{Unconditional $\ZFC$ realisation.} Of the remaining $1{,}467$
-        consistent candidates, $1{,}454$ ($99.11\%$) have explicit witnesses
-        unconditionally in $\ZFC$. Every one of these $1{,}454$ profiles is
+        consistent candidates, $1{,}456$ ($99.25\%$) have explicit witnesses
+        unconditionally in $\ZFC$. Every one of these $1{,}456$ profiles is
         witnessed by an explicit expression built from a simplified basis of
-        $216$ $\ZFC$ base spaces (Part~\ref{part:zfc}) using the $11$ topological operators
+        $218$ $\ZFC$ base spaces (Part~\ref{part:zfc} and Section~\ref{sec:metric-zfc}) using the $11$ topological operators
         of Part~\ref{part:operators}.
-  \item \textbf{Conditional realisation.} The remaining $13$ candidates
-        ($0.89\%$) are realised under two explicit set-theoretic
+  \item \textbf{Conditional realisation.} The remaining $11$ candidates
+        ($0.75\%$) are realised under two explicit set-theoretic
         assumptions beyond $\ZFC$:
         \begin{itemize}
-          \item $4$ under the continuum hypothesis $\CH$, and
+          \item $2$ under the continuum hypothesis $\CH$, and
           \item $9$ under the existence of a normal binary Souslin tree $\ST$,
         \end{itemize}
-        all built from $4$ conditional seed spaces (Part~\ref{part:beyond-zfc}, giving $220$ base
+        all built from $2$ conditional seed spaces (Part~\ref{part:beyond-zfc}, giving $220$ base
         and seed spaces in total) together with the same eleven operators.
   \item \textbf{Global exhaustion.} Exactly $0$ truth assignments remain
         unresolved.
@@ -138,15 +138,15 @@ properties). Among all truth assignments in $\{0,1\}^{30}$:
   Study properties ($+$ auxiliary notions) & $30$ ($+10$) \\
   Irredundant exclusion theorems ($65$ pure $+$ $39$ auxiliary) & $104$ \\
   Surviving realisable candidates ($990$ $\Tzero$, $477$ $\neg\Tzero$) & $1{,}467$ \\
-  \quad Realised unconditionally in $\ZFC$ ($216$ base spaces $+$ $11$ operators) & $1{,}454$ \\
-  \quad Realised conditionally ($4$ seed spaces: $4$ $\CH$, $9$ $\ST$) & $13$ \\
+  \quad Realised unconditionally in $\ZFC$ ($218$ base spaces $+$ $11$ operators) & $1{,}456$ \\
+  \quad Realised conditionally ($2$ seed spaces: $2$ $\CH$, $9$ $\ST$) & $11$ \\
   Unresolved combinations & $0$ \\
   \bottomrule
 \end{tabular}
 \end{summarybox}
 
 Lean~4 checks the $104$ exclusion theorems, the facts used about
-$216$ unconditional base spaces and four conditional seeds, and the
+$218$ unconditional base spaces and two conditional seeds, and the
 transfer laws for the $11$ operators. Section~\ref{sec:human-vs-machine}
 explains how a separate enumeration and evaluation of the witnesses
 give the counts in \Cref{thm:main-classification}.
@@ -297,7 +297,7 @@ Chapter~\ref{ch:macro-reductions}:
   \item \textbf{R0. Discrete spaces} ($4$ combinations; $4$ $\ZFC$, $0$ conditional):
         $\emptyset$, $\{*\}$, finite discrete spaces with at least two points,
         and infinite discrete spaces.
-  \item \textbf{R1. Non-discrete metrizable spaces} ($39$ combinations; $37$ $\ZFC$, $2$ $\CH$):
+  \item \textbf{R1. Non-discrete metrizable spaces} ($39$ combinations; $39$ $\ZFC$, $0$ conditional):
         all automatically $\Tsix$, countably metacompact, and paracompact,
         making the combined $43$-row metrizable slice an illuminating miniature
         of the entire monograph (Chapter~\ref{ch:elementary-metric}).
@@ -327,17 +327,16 @@ Chapter~\ref{ch:macro-reductions}:
 \end{itemize}
 
 Two structural lessons emerge immediately from this partition. First,
-$216$ $\ZFC$ base spaces suffice to generate $1{,}454$ distinct $\ZFC$
-profiles---$99.11\%$ of the entire realisable universe, an amplification factor
+$218$ $\ZFC$ base spaces suffice to generate $1{,}456$ distinct $\ZFC$
+profiles---$99.25\%$ of the entire realisable universe, an amplification factor
 of nearly seven---because eleven elementary topological operators ($\oplus$,
 $\times$, $\vee$, $\OpExt{\cdot}$, $\ClExt{\cdot}$, $\Opc{\cdot}$,
 $\UCone{\cdot}$, $\PCone{\cdot}$, $\TailB{\cdot}$, $\LoopB{\cdot}$, and
 $(-)^\omega$) systematically toggle global connectedness, compactness,
 $\Tzero$-ness, and local structure while preserving controlled subsets of the
 remaining properties. Second, set-theoretic sensitivity is extraordinarily
-concentrated: regimes R0, R2, R3, R4 and R6 are entirely witnessed in $\ZFC$.
-The remaining $13$ profiles include two metrizable, dispersion-free biconnected
-profiles and two Filippov-disk profiles under $\CH$.
+concentrated: regimes R0, R1, R2, R3, R4 and R6 are entirely witnessed in $\ZFC$.
+Of the remaining $11$ profiles, two use Filippov's disk under $\CH$.
 The other nine use the compact Suslin interval under $\ST$, with six in R5
 and three in R7.
 
@@ -359,8 +358,8 @@ The verification has five steps.
         Appendix~\ref{app:theorems} is proved in Lean~4 against those exact
         predicates (either directly from Mathlib instances or in the
         \texttt{TopologyByExample} library).
-  \item \textbf{Base and seed spaces.} Each of the $216$ $\ZFC$ base spaces
-        and $4$ conditional seed spaces is constructed as a Lean type endowed
+  \item \textbf{Base and seed spaces.} Each of the $218$ $\ZFC$ base spaces
+        and $2$ conditional seed spaces is constructed as a Lean type endowed
         with a topology, and its required property values are proved without
         axioms beyond Lean's standard classical foundations (plus an explicit
         hypothesis parameter for $\CH$ or $\ST$ in the conditional cases).
@@ -405,7 +404,7 @@ appendices:
         topological operators, explaining both their algebraic transfer laws
         and how they collapse $1{,}467$ combinations down to a compact basis
         of base spaces.
-  \item \textbf{Part~\ref{part:zfc} (Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected})} constructs the $216$ $\ZFC$ base
+  \item \textbf{Part~\ref{part:zfc} (Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected})} constructs $216$ of the $218$ $\ZFC$ base
         spaces in thematic families: elementary and metrizable spaces
         including the $43$-row metrizable study ($35$ spaces, Chapter~\ref{ch:elementary-metric});
         ordinal spaces and classical counterexamples including five $\ZFC$
@@ -422,7 +421,9 @@ appendices:
         Chapter~\ref{ch:dispersion-free-biconnected}).
   \item \textbf{Part~\ref{part:beyond-zfc} (Chapters~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open})}
         gives nine combinations from the compact Suslin interval under $\ST$
-        and four from three spaces under $\CH$. It also gives a second
+        and two from Filippov's disk under $\CH$. Section~\ref{sec:metric-zfc}
+        supplies the two remaining $\ZFC$ base spaces, both metrizable
+        and biconnected. This part also gives a second
         construction of the scattered quotients using $\CH$ and discusses
         the remaining questions about existence in $\ZFC$.
   \item \textbf{Appendices~\ref{app:combinations}--\ref{app:provenance}} house

@@ -22744,12 +22744,12 @@
       ],
       "source_id": "miller-1937-biconnected",
       "locator": "Monograph Vol. 1 Open Question 3; Miller 1932; Rudin 1995",
-      "axioms_or_forcing_note": "ZFC open; witnessed under CH by Miller's biconnected set (1932) and our complete metric CH space",
-      "status_notes": "Open in ZFC; witnessed under CH. Lean statement corrected 2026-12-09 (reported in issue #46): the empty space is biconnected in the Lean sense and has no dispersion point, so it witnessed the existence statement; the space is now required to have at least two points.",
+      "axioms_or_forcing_note": "Proved in ZFC by the fan bridge tree and also by a separable planar example.",
+      "status_notes": "The fan bridge tree settles metrizability. The Cantor tree gives a separable planar witness with no compatible complete metric. Lean statement corrected 2026-12-09 (reported in issue #46): the empty space is biconnected in the Lean sense and has no dispersion point, so it witnessed the existence statement; the space is now required to have at least two points.",
       "rank": 700,
       "id": "TBE-OP-0700",
       "difficulty": "D4",
-      "difficulty_reason": "A conditional example is available, but removing CH requires a different argument or an obstruction to a ZFC construction."
+      "difficulty_reason": "Metrizability alone leaves both separability and complete metrizability unspecified."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua.BellamyNonseparatingPlaneWithInteriorOpenMapFpp",
@@ -36313,12 +36313,12 @@
       ],
       "source_id": "lipham-2018",
       "locator": "Monograph Vol. 1 Open Question 3 & 4",
-      "axioms_or_forcing_note": "ZFC open; witnessed under CH by our CompleteMetricBiconnected construction",
-      "status_notes": "Open in ZFC; non-separable witness formalized under CH in this repository. Lean statement corrected 2026-12-09 (reported in issue #46): the empty space is biconnected in the Lean sense and has no dispersion point, so it witnessed the existence statement; the space is now required to have at least two points.",
+      "axioms_or_forcing_note": "Proved in ZFC by a nonseparable complete metric amalgam.",
+      "status_notes": "A countable tree of compact sets replaces the CH recursion in the carrier construction. The Polish question remains separate. Lean statement corrected 2026-12-09 (reported in issue #46): the empty space is biconnected in the Lean sense and has no dispersion point, so it witnessed the existence statement; the space is now required to have at least two points.",
       "rank": 1186,
       "id": "TBE-OP-1186",
       "difficulty": "D4",
-      "difficulty_reason": "The known complete metric construction uses CH. Removing that hypothesis while retaining completeness is the obstacle."
+      "difficulty_reason": "The carrier needs compact colouring witnesses as well as the intersection property for connected sets."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua.AartsOversteegenIrrationalTorusFlowOrbitsHomeomorphic",
