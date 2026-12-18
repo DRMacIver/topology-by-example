@@ -2045,6 +2045,7 @@ public import TopologyByExample.Theorems.ProjectionConeLocal
 public import TopologyByExample.Theorems.ProjectionCorrection
 public import TopologyByExample.Theorems.ProjectionCount
 public import TopologyByExample.Theorems.ProjectionCubes
+public import TopologyByExample.Theorems.ProjectionEdge
 public import TopologyByExample.Theorems.ProjectionEuler
 public import TopologyByExample.Theorems.ProjectionFan
 public import TopologyByExample.Theorems.ProjectionFanArms
