@@ -854,9 +854,9 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Fast 5-combo auto-tune grid (~3s total on 3,000 modules).
+    # Fast 6-combo auto-tune grid (~3.5s total on 3,000 modules).
     best: tuple | None = None
-    for b_base in (58.0, 62.0, 66.0, 70.0, 74.0):
+    for b_base in (58.0, 62.0, 65.0, 68.0, 71.0, 74.0):
         budget = round(b_base * avg_s, 1)
         for md1, md in ((24.0, 36.0),):
             rem = set(rem0)
@@ -1491,7 +1491,7 @@ def rebalance_plan(
 
     silo_rejoin_candidates: list[tuple[str, float, float]] | None = None
     elapsed_before_start = 0.0
-    if after_wave == 2 and silo_records:
+    if after_wave in (0, 1, 2) and silo_records:
         elapsed_before_start = (
             sum(
                 max((float(s["est_wall_s"]) for s in preserved_waves[wi]), default=0.0)
@@ -1499,14 +1499,14 @@ def rebalance_plan(
             )
             + after_wave * SYNC_OVERHEAD_S
         )
-        silo_rejoin_candidates = []
-        for idx, srec in enumerate(silo_records):
-            # HSFormal (silo 0) runs ~0.82-0.86x of _sim_4cpu wall; Vaught (silo 1) runs ~0.98x.
-            # Rejoin at Wave 6 only so both silos catch up during Wave 5 without stalling Wave 5.
-            scale = 0.90 if idx == 0 else 1.00
-            silo_rejoin_candidates.append(
-                (str(srec["worker"]), float(srec["vm_speed"]), float(srec["est_wall_s"]) * scale)
-            )
+        # Only silo 0 (HSFormal on a fast ~0.85x VM) finishes well ahead of Wave 5 and catches up
+        # cleanly before Wave 6; silo 1 (Vaught on the slowest ~1.35x VM) finishes right at Wave 5's
+        # end and would stall Wave 6 by ~15-20s catching up. Passing the candidate on after_wave=0/1/2
+        # keeps budget_s consistent across rebalances without oscillating between 7 and 8 waves.
+        srec0 = silo_records[0]
+        silo_rejoin_candidates = [
+            (str(srec0["worker"]), float(srec0["vm_speed"]), float(srec0["est_wall_s"]) * 0.90)
+        ]
 
     rem_waves, _, chosen_params = _plan_remaining_waves(
         rem,

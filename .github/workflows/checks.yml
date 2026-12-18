@@ -1632,7 +1632,7 @@ jobs:
               cat_args+=(--use-payload /tmp/catalogue-payload.json)
               if [ -f /tmp/catalogue-checked.json ]; then
                 cat_args+=(--incremental-state /tmp/catalogue-checked.json --final)
-                cat_workers=2
+                cat_workers=3
               fi
             fi
             if [ -f /tmp/study-inputs.json ]; then
@@ -1660,13 +1660,6 @@ jobs:
               fi
             fi
             TBX_CHECK_WORKERS="$aw_workers" .venv/bin/python tools/check_awards.py ${aw_args[@]+"${aw_args[@]}"}
-            if [ "$COLD" = "true" ]; then
-              echo "=== Running merge-post lint (merge roots) ==="
-              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-post > /tmp/merge-lint.txt
-              if [ -s /tmp/merge-lint.txt ]; then
-                (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
-              fi
-            fi
             if [ ! -f /tmp/rank-export-done ]; then
               echo "=== Running rank-export ==="
               (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
@@ -1678,8 +1671,20 @@ jobs:
           ) > /tmp/check-worker-b.log 2>&1 &
           pid_b=$!
 
+          (
+            set -euo pipefail
+            if [ "$COLD" = "true" ]; then
+              echo "=== Running merge-post lint (merge roots) ==="
+              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-post > /tmp/merge-lint.txt
+              if [ -s /tmp/merge-lint.txt ]; then
+                (cd lean && LEAN_NUM_THREADS=1 lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
+              fi
+            fi
+          ) > /tmp/check-worker-c.log 2>&1 &
+          pid_c=$!
+
           failed=0
-          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log"; do
+          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log" "C:$pid_c:/tmp/check-worker-c.log"; do
             label=${entry%%:*}
             rest=${entry#*:}
             pid=${rest%%:*}
