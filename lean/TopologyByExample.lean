@@ -1287,6 +1287,7 @@ public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClosedCoverTransfers
+public import TopologyByExample.Theorems.ClosedPointActions
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
@@ -1610,6 +1611,7 @@ public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FanDecoration
 public import TopologyByExample.Theorems.FanTestBouquet
 public import TopologyByExample.Theorems.FewerThanContinuum
+public import TopologyByExample.Theorems.FiberBounds
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FiniteComponentRange
