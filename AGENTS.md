@@ -43,7 +43,10 @@ derived from them (`docs/agents/design.md`).
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
   pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
   the normal check; when a clean build is still needed, see `docs/agents/lean.md`), and `lake lint` must pass.
-  Lean follows Mathlib's style and aims at Mathlib-inclusion standard.
+  Lean follows Mathlib's style and aims at Mathlib-inclusion standard. For main-theory Lean and when integrating
+  results from `OpenProblems/Resolved/` into the main library (not for standalone open-problem submissions), follow
+  the cold/warm build structuring rules in `docs/agents/lean.md` ("Cold-build architecture, main-theory structure,
+  and integrating open problems") to keep cold CI under 10 minutes and warm builds under 1 minute.
 - **Partial space profiles are welcome.** Adding a space does not require settling every property.
   Missing facts remain currently unknown, without creating an open problem merely to fill a cell.
   Prioritize the 28 study properties for study candidates; prove extra properties only when useful.
@@ -321,7 +324,7 @@ Read the ones your task touches.
 | [`docs/agents/content.md`](docs/agents/content.md) | before editing `content/` (with `content/README.md` and `content/STYLE.md`) |
 | [`docs/agents/data.md`](docs/agents/data.md) | before touching `data/`: source layers, crosswalks, chart transcription, schemas |
 | [`docs/agents/references.md`](docs/agents/references.md) | before consulting or citing a reference copy: ids, page offsets, bundling conventions |
-| [`docs/agents/lean.md`](docs/agents/lean.md) | before writing Lean (with `lean/README.md`): build rules, slice framework, `Wip/` |
+| [`docs/agents/lean.md`](docs/agents/lean.md) | before writing or refactoring Lean (with `lean/README.md`): build rules, cold/warm CI architecture, main-theory structuring, integrating open problems, slice framework, `Wip/` |
 | [`docs/agents/site.md`](docs/agents/site.md) | before changing the site generator, templates or assets |
 | [`docs/agents/commands.md`](docs/agents/commands.md) | to find the exact invocation of a tool: the full command list |
 | [`docs/agents/tools.md`](docs/agents/tools.md) | before using or changing `tools/`, `enumerate`, `frontier`, `remaining`, or the tests |

@@ -45,21 +45,30 @@ changes on each run. An active push build on main can finish saving its cache ev
 when newer pushes arrive. Superseded runs on the same PR still cancel.
 
 On a pull request the Lean job builds and lints only when the diff from the merge commit's first
-parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build and lint scripts
-(`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`) or
-`checks.yml`, or the catalogue, crosswalk and solution inputs or their fixed verifiers.
+parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build, lint, sharding and
+verifier scripts (`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`,
+`tools/lean_ci_shards.py`, `tools/check_awards.py`, and the `.lean` verifier scripts under `tools/`),
+`.github/actions/restore-lean-deps/`, `checks.yml`, or the catalogue, crosswalk and solution inputs.
 After the build the job checks these inputs against the compiled declarations.
 When only the Counterexamples test's inputs change (`content/`,
-`data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the exporter,
-`pyproject.toml`, `uv.lock`), the job restores main's build of the base commit and runs that test
-without compiling or linting. Theory discovery is not run in CI. Otherwise the job's steps are skipped and the required check still passes. On the warm path, a pull request immediately restores main's cached build of the base commit if present, or failing that the newest matching cache on main, without waiting for an in-flight main run.
+`data/`, `notes/open-problems-survey/`, the Python package outside `site/` and editorial/export
+helpers, `tools/lean_env_export.lean`, `pyproject.toml`, `uv.lock`), the job restores main's build
+of the base commit and runs that test without compiling or linting. Theory discovery is not run in
+CI. Otherwise the job's steps are skipped and the required check still passes. On the warm path, a
+pull request mounts the SquashFS + OverlayFS dependency cache (`lean-sqfs-v6`, ~15–25s) and
+immediately restores main's cached build of the base commit if present, or failing that the newest
+matching cache on main, without waiting for an in-flight main run.
 
-The cache prefix depends on the toolchain, manifest and lakefile. A run re-elaborates and
-kernel-checks every changed module, and a dependent
-only when the hash of an imported artefact (its public interface) changed; everything else is
-replayed. Before building, `lake build --no-build Mathlib` confirms that every dependency comes
-prebuilt, so CI never builds Mathlib. A scheduled run every Monday builds the library from scratch,
-as does any run with no matching cache. To force one, run the Checks workflow by hand
+The cache prefix depends on the toolchain, manifest and lakefile. A warm run re-elaborates and
+kernel-checks every changed module, and a dependent only when the hash of an imported artefact (its
+public interface) changed; everything else is replayed. When the SquashFS dependency image is built
+on a cache miss, `lake build --no-build Mathlib` confirms that every dependency comes prebuilt, so
+CI never builds Mathlib. A scheduled run every Monday builds the library from scratch, as does any
+run with no matching cache, any manual `clean=true` dispatch, or a diff whose estimated warm
+single-runner rebuild exceeds our fanout/time thresholds (`>= 80` changed `.lean` files, `>= 250`
+transitively impacted modules, or `>= 420s` estimated single-runner wall time via
+`tools/lean_ci_shards.py decide-cold`) — all of which use the persistent multi-wave DAG sharder
+below (`tools/lean_ci_shards.py`). To force one, run the Checks workflow by hand
 (Actions > Checks > Run workflow, or
 `gh workflow run checks.yml -f clean=true`). GitHub notifies a failed scheduled run to the user who
 last changed its `cron` line (or created the workflow); GitHub also disables schedules in a public
@@ -149,8 +158,8 @@ module into the measurement directory using Lake's module setup and compiler
 options, with declaration/tactic profiling enabled. Its imports are prebuilt;
 this is a focused profile, not a cold whole-project build. The GitHub runner size
 is unchanged; local thread selection does not change CI resource allocation.
-Scheduled and manually requested clean CI runs are plain `lake build --wfail` runs
-without the restored build cache; they record no timing artifact.
+Scheduled, manually requested `clean=true`, cache-miss, and large/high-fanout CI
+runs execute the parallel multi-wave cold build described below rather than a single-runner build.
 
 Batch compilation uses `-DElab.async=false` through Lake's `moreLeanArgs`:
 Lake runs independent modules in parallel, while each module elaborates its
@@ -166,8 +175,8 @@ lake lint -- --no-build TopologyByExample || exit
 lake env python3 ../tools/lean_solution_lint.py
 ```
 
-The root runs alone. Each temporary import module collects up to 256 solution
-modules under the same `TopologyByExample` package root so Batteries checks their
+The root runs alone. Each temporary import module collects up to 600 modules
+under the same `TopologyByExample` package root so Batteries checks their
 declarations and shared dependencies together. This bounds memory and avoids
 reloading the same dependencies thousands of times. Each group has a combined
 environment, so global linters such as `simpNF` can see declarations from other
@@ -220,6 +229,195 @@ itself. An invalidation counts a change to the file or any of its dependencies,
 at most once per commit. Exposure multiplies this count by the number of
 downstream modules. Scores overlap and should not be summed. Lake may reuse
 an unchanged public interface, so use timings to verify suspected costs.
+
+## Cold-build architecture, main-theory structure, and integrating open problems
+
+> **Scope — main theory only, not standalone open-problem submissions.**
+> The structuring rules below apply to **main-theory Lean** (`Spaces/`, `Theorems/`, `Operators/`,
+> `Properties/`, `Cardinals/`, `Axioms/`, `Forcing/`, `Slices/`, `BooleanAlgebra/`, etc.), to
+> **integrating solved open problems into the main library**, and to changes touching the Lean CI
+> pipeline. They do **not** apply to standalone open-problem submissions under
+> `lean/TopologyByExample/OpenProblems/Resolved/`, which remain self-contained, conflict-free PRs
+> following [`data/open-problems/solutions/README.md`](../../data/open-problems/solutions/README.md)
+> and [Keeping solution builds incremental](#keeping-solution-builds-incremental) above.
+
+CI is tuned to keep **cold Lean builds under 10 minutes** on GitHub Actions (public-repo limit of 20
+concurrent 4-vCPU `ubuntu-latest` runners) while keeping **warm incremental PR builds well under 1
+minute** (`lake build --wfail` typically 18–37s). Understanding how the pipeline works makes it easy
+to avoid accidentally regressing either number.
+
+### How the CI Lean pipeline works
+
+1. **Change detection (`lean-plan` in `.github/workflows/checks.yml`).**
+   On pull requests, `lean-plan` diffs against the merge commit's first parent (`base`) using
+   `build_paths` / `not_build`. Docs-, prose-, site-, journal-, and `lean/Textbooks/`-only PRs skip
+   Lean compilation and linting entirely. When Lean inputs do change, `lean-plan` compares `HEAD`
+   against the commit of `main`'s newest matching build cache (`lean-build-v1-...`).
+2. **Warm incremental path (`cold=false`).**
+   A single runner mounts the read-only SquashFS + OverlayFS dependency cache (`lean-sqfs-v6` via
+   `.github/actions/restore-lean-deps/`, ~15–25s instead of ~86s tar unpack, prebuilt with
+   `lake build --no-build Mathlib` and `batteries/runLinter`), restores `main`'s newest
+   `lean/.lake/build` immediately (without waiting on an in-flight `main` run), runs incremental
+   `lake build --wfail`, verifies claims/awards, and lints only changed modules.
+3. **Cold sharded path (`cold=true`).**
+   Triggered by weekly Monday `schedule`, manual `clean=true`, a build-cache miss (toolchain,
+   manifest, or lakefile change), or a high-cost diff relative to the restored cache (`tools/lean_ci_shards.py decide-cold`:
+   `>= 80` changed `.lean` files, `>= 250` transitively impacted downstream modules from public-interface
+   edits, or `>= 420s` estimated single-runner wall time — while keeping purely indented `theorem`/`lemma`
+   proof-body edits on the fast warm path):
+   - **Planning (`tools/lean_ci_shards.py plan`)**: scans `lean/lakefile.toml`, the live `.lean`
+     import graph, and measured module timings in `tools/lean_ci_timings.json` to build a multi-wave
+     DAG plan (up to 9 waves) for persistent workers: `17` workers on `main`/`clean`, `18` on PRs
+     when Monographs skip, and `19` on weekly `schedule` (plus 1 Merge runner = 18–20 runners total).
+     `lean-plan` uploads `/tmp/lean-shard-plan.json` and a minimal `lean-src.tar.zst` bundle
+     (excluding `.lake`, `Textbooks`, and `Wip`).
+   - **Wave 0 speed calibration & adaptive rebalancing**: workers boot once, mount the SquashFS
+     deps image, and build Wave 0 (`20s` budget, zero duplication) to measure live per-VM speed
+     ratios (GitHub runners vary ~0.72x–1.38x). After syncing Waves 0, 1, and 2, every worker and
+     Merge deterministically run `rebalance --after-wave k` using `_ci_speeds/w{k}-{W}.json` so
+     slower VMs get proportionally less work and faster VMs get more (auto-tuning wave budgets and
+     capping leftover `extra_merge` work).
+   - **Dual barrier-free silos**: two large external proof libraries have long, self-contained
+     dependency chains and zero `TopologyByExample` imports, so they run continuously on dedicated
+     VMs outside the wave barriers instead of stalling every wave:
+     - `silo-0`: `HilbertSmith` / `HSFormal` + `TauCeti` + `OAI` (assigned to a fast VM; once done,
+       it replays Wave 1–2 rebalances, catches up on Waves 1–5 via pipelined streaming `sync-wave`,
+       and **rejoins Wave 6** to help finish the final wave).
+     - `silo-1`: `VaughtConjecture` + `InfinitaryLogic` + `Palomar` / `PalomarProof` (assigned to
+       the slowest VM, absorbing the slowest runner out of every wave barrier; does **not** rejoin
+       Wave 6).
+   - **Pipelined `Lean` Merge job**: runs concurrently from the start of the build. It streams and
+     lints Waves `0 .. W-2` in the background while workers compile the next wave; pre-dumps
+     `/tmp/catalogue-payload.json` and `/tmp/awards-payload.json` during Wave 1 wait; prioritizes
+     early-check targets (`Crosswalk.AssertDecl`, `Slices.S1.Complete`, `study_inputs.lean` imports,
+     `Axioms.Independence.PFA`, `ForbiddenTriples.Generated.Rules`) so `test_compiled_claims.py` and
+     `study_inputs.lean` complete free during Wave 2–4 waits; runs incremental early `catalogue`
+     (`probe-indices`, `TBX_CHECK_WORKERS=4`) during Wave 5 wait and incremental early `check_awards`
+     (`--incremental-state`, `TBX_CHECK_WORKERS=4`) during Wave 6 wait; streams Wave 6 via pipelined
+     `sync-wave`; runs `lake build --wfail` in parallel with single-batch (`BATCH_SIZE = 600`)
+     pre-merge lint and `RankExport.lean`; and finishes the remaining complement of `catalogue`
+     (Bucket A) and `check_awards` + `merge-post` lint (Bucket B) in **2 balanced buckets**.
+
+### Structuring main-theory Lean
+
+Follow these practices whenever authoring, refactoring, or consolidating modules in the main library
+(`Spaces/`, `Theorems/`, `Operators/`, `Properties/`, `Cardinals/`, `Axioms/`, `Forcing/`, `Slices/`,
+etc.):
+
+1. **Keep individual modules under `~15–20s` CI compile time (hard ceiling `~30s`).**
+   Cold CI builds in synchronized waves across 17–19 workers: a single 60–90s file becomes a wave
+   straggler that idles 16+ runners waiting for it. When a module grows heavy, split it into a shared
+   `Helpers`/`Base` module plus **parallel** `Part01`, `Part02`, ... modules (and, if downstream code
+   expects one import, a thin `public import` facade — see `MediumCluster5MainClosures` or
+   `PolishSpacesPseudoArc`).
+2. **Keep the dependency DAG wide and shallow, not a linear chain.**
+   Prefer `Base → {Part01, Part02, Part03}` over `Part01 → Part02 → Part03`. Deep serial chains raise
+   the graph's critical path (`max_cp_s`), forcing extra sequential waves (each adding ~22s of sync
+   overhead across all workers). Similarly, do not bundle unrelated proofs into one linear chain of
+   `ConsolidatedPart01 → ConsolidatedPart02 → ...` files.
+3. **Keep imports narrow.**
+   Never write `import Mathlib`, `import TopologyByExample`, `import TopologyByExample.Core`, or
+   `import TopologyByExample.OpenProblems` in a library module. Import only the specific Mathlib and
+   `TopologyByExample` modules actually needed. Note that `lean/lakefile.toml` already builds
+   `Theorems.+`, `Spaces.+`, `Operators.+`, `Axioms.+`, and `OpenProblems.+` via globs; nothing inside
+   the library should ever import the root `TopologyByExample.lean` index.
+4. **Protect warm incremental builds on high-fanout files.**
+   Foundational files (`Prelude.lean`, `Properties/`, `Theorems/GridProperties.lean`, core `Spaces/`
+   definitions) sit beneath hundreds or thousands of downstream modules. Editing a proof body inside
+   an existing `theorem` leaves its public `.olean` hash unchanged and does not cascade, but adding
+   or modifying any `public` declaration invalidates every transitive importer. Keep high-fanout
+   files small and stable: put newly proved derived theorems or extra property facts for an existing
+   space in a separate leaf/extension module that imports the space rather than appending to the
+   space's core definition file.
+5. **Avoid bare `simp`-family calls in non-trivial proofs.**
+   Bare `simp`, `simpa`, `dsimp`, and `simp_all` search the full Mathlib simp set and are the single
+   largest avoidable source of Lean elaboration CPU time. Prefer `simp only [...]`, `simpa only [...]`,
+   `dsimp only [...]`, and direct `rw` / `exact` / `refine` (use `simp?` during authoring and keep
+   the squeezed `simp only [...]`).
+6. **Preserve both barrier-free external silos.**
+   - `HSFormal`, `TauCeti`, `OAI` (`silo-0`) and `VaughtConjecture`, `InfinitaryLogic`, `Palomar`,
+     `PalomarProof` (`silo-1`) must have **zero** imports of any `TopologyByExample.*` module.
+   - No shared or mid-DAG `TopologyByExample` module may import either silo. Connect them only
+     through tiny leaf bridge modules (such as `OpenProblems/Resolved/ExternalHilbertSmith.lean`,
+     `OpenProblems/Resolved/ExternalOAI.lean`, `OpenProblems/Resolved/ExternalVaught.lean`, and
+     `Theorems/Consolidated/ExternalHilbertSmith.lean`) so the silos stay off the main wave barriers
+     and `extra_merge` stays tiny.
+7. **Handle Lean 4 `module` visibility (`import all`) when splitting files.**
+   This library uses Lean 4's `module` system. `import all Foo` exposes `private` declarations
+   defined directly in `Foo`, **not** `private` declarations moved into a `public import`ed submodule
+   `FooBase`. Before splitting a module, check `grep -rn "import all.*<Mod>" lean/TopologyByExample/`
+   and either make shared helpers `public` (adding docstrings so `docBlame` passes) or add
+   `import all <ModBase>` to the callers.
+8. **Respect CI workflow and sharder invariants** (when editing `.github/workflows/checks.yml`,
+   `tools/lean_ci_shards.py`, `tools/check_awards.py`, `src/topology_by_example/catalogue.py`, or
+   `tools/lean_solution_lint.py`):
+   - `lean-worker` jobs have **no `.venv`** — `tools/lean_ci_shards.py` must stay stdlib-only
+     (enforced by `tests/test_lean_ci_shards.py::test_lean_worker_job_never_uses_venv`).
+   - Do not run 3+ heavy concurrent Lean processes on the 4-vCPU Merge runner (keep post-build checks
+     in 2 balanced buckets; 3 concurrent Lean processes thrash CPU and make checks slower).
+   - Keep early incremental `catalogue` in the Wave 5 wait (moving it into Wave 6 overruns fast Wave
+     6) and early incremental `check_awards` in the Wave 6 wait.
+   - Keep `silo-1` (`Vaught`, slowest VM) out of Wave 6 rejoin; only `silo-0` rejoins Wave 6.
+   - Keep `lean-plan`'s `build_paths` / `not_build` accurate so non-Lean PRs skip Lean build and lint.
+   - After large Lean additions or refactors, refresh `tools/lean_ci_timings.json` from a clean CI
+     log if shard balance drifts, and always run `uv run pytest -n 0 tests/test_lean_ci_shards.py`
+     after changing any sharder or workflow logic.
+
+### Integrating solved open problems into the main theory
+
+Standalone open-problem submissions land under `lean/TopologyByExample/OpenProblems/Resolved/` first
+so contributors can submit self-contained, conflict-free PRs without worrying about library
+organization. When a future session promotes or integrates a solved open problem's mathematics
+(a new space, operator, cardinal bound, or general theorem) into the main theory, do the cleanup
+there:
+
+1. **Keep the dependency boundary one-way.**
+   Main-library modules (`Spaces/`, `Theorems/`, `Operators/`, `Cardinals/`, `Axioms/`, `Slices/`,
+   etc.) must **never** import `TopologyByExample.OpenProblems.*`. The direction is always
+   `OpenProblems/Resolved/<Sol> → main library`.
+2. **Extract reusable mathematics into focused, well-factored modules.**
+   Move the mathematical construction or theorem out of `OpenProblems/Resolved/` into its subject
+   directory (`Spaces/<Name>.lean`, `Theorems/<Topic>.lean`, `Operators/<Op>.lean`,
+   `Cardinals/<Topic>.lean`, `Axioms/<Topic>.lean`), stated in clean mathematical terms rather than
+   catalogue problem IDs. Apply all main-theory rules from the section above during extraction:
+   - split any `> 20s` file into `Base` + parallel `Part01`/`Part02` leaves instead of one monolith;
+   - replace broad imports with narrow module imports;
+   - squeeze bare `simp`/`simpa`/`dsimp`/`simp_all` calls to `simp only [...]` where practical;
+   - avoid appending new public declarations to high-fanout core files when an extension/leaf module
+     works just as well.
+3. **Preserve human authorship and AI disclosure.**
+   Keep the original human contributor's `Copyright`, `Authors:`, and honest AI disclosure in every
+   extracted file (`AGENTS.md`, "AI authorship"). If you substantially restructure or split a file,
+   retain the original attribution and add your own honest disclosure sentence.
+4. **Turn the `OpenProblems/Resolved/` file into a thin adapter.**
+   Replace the duplicated proof in `OpenProblems/Resolved/<Sol>.lean` with an import of the new
+   main-theory module(s) plus the exact `lean_module` of the catalogue statement (never
+   `TopologyByExample.OpenProblems`), applying the extracted theorem to close the catalogue `Prop`.
+   Leave `data/open-problems/solutions/<ID>.yaml` pinned points untouched (and keep
+   `lean_declaration` pointing to a valid theorem of the exact expected type — if you rename or move
+   the declaration, update `lean_declaration` without altering `points`, and verify with
+   `tools/check_solution_points.py`).
+5. **Register cleanly without bloating shared roots.**
+   Remember that `lean/lakefile.toml` already builds `Theorems.+`, `Spaces.+`, `Operators.+`, and
+   `Axioms.+` automatically. Add new canonical public-facing modules to `lean/TopologyByExample.lean`
+   as needed (for example, modules under `Cardinals/`, `Forcing/`, or `Slices/` that are not covered
+   by a separate glob, or published spaces/theorems), and avoid adding anything to `Prelude.lean` or
+   `Core.lean` unless it is genuinely foundational across the library.
+6. **Keep external-silo integrations isolated.**
+   If an open-problem solution relies on `HSFormal`/`TauCeti`/`OAI` or `Vaught`/`InfinitaryLogic`/
+   `Palomar`, keep those external libraries completely free of `TopologyByExample` imports and expose
+   only a thin leaf bridge module in `Theorems/` or `OpenProblems/Resolved/`.
+7. **Verify incrementally before opening a PR.**
+   ```sh
+   (cd lean && lake build --wfail <ExtractedModule> <AdapterModule>)
+   (cd lean && lake lint -- --no-build <ExtractedModule> <AdapterModule>)
+   uv run tools/check_no_wip_imports.py
+   uv run python -m topology_by_example.catalogue
+   uv run tools/check_awards.py
+   uv run tools/check_solution_points.py --base origin/main
+   ```
+   When integrating many modules in one batch, finish with `uv run tools/lean_cache.py build` (or
+   `(cd lean && lake build --wfail)`) and a lint check on the changed modules.
 
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
 properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in
