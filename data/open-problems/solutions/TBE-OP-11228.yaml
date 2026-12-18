@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11228
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ArcTraceQuestions.op11228"
+points: 10
+notes: >-
+  Take the complete arc space over the compact-complement copy of the countable
+  ordinals. Separation on any prescribed countable set survives this construction,
+  giving unique sequential limits and Hausdorff path images. Loop erasure gives
+  local arc connectedness. Well-filteredness would descend to the embedded base.
