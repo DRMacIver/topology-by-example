@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2709
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.OrderedSelection.op2709"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 30
+notes: >-
+  Reconstruct the consistent Souslin-line example recorded for Bennett
+  and Lutzer, Recent Progress in General Topology II, Ch. 3, Question
+  5.22, p. 102. Under diamond choose a dense suborder of a nowhere
+  separable Souslin line while avoiding the closure of earlier choices
+  and their approximating sequences. The omitted sequence terms yield
+  clopen cuts. Taking the first cut separating each pair gives a locally
+  constant choice of separating function off the diagonal. This is the
+  positive consistency direction only. ZFC existence is left open.
