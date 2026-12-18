@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4999
+resolution: consistent
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ProfileProjections.op4999"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 30
+notes: >-
+  The diamond construction already formalized for TBE-OP-5844 supplies
+  a separable sequentially compact Hausdorff compactum larger than the
+  continuum. Forget its additional properties. Only the positive
+  consistency direction is claimed.

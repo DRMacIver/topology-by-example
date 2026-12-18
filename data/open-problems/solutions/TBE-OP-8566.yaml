@@ -1,0 +1,16 @@
+problem_id: TBE-OP-8566
+resolution: equivalent
+equivalent_to: TBE-OP-7892
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QuotientEquivalences.op8566"
+points: 10
+notes: >-
+  The Kolmogorov quotient of a perfectly normal Lindelöf space is
+  T1 and remains perfectly normal and Lindelöf. It is therefore
+  hereditarily Lindelöf and paracompact, hence fully normal. The
+  quotient reflects countable tightness. Conversely, a fully normal
+  hereditarily Lindelöf space is regular and perfectly normal.
