@@ -228,9 +228,9 @@ class ScopeBounds:
     effective_independent_rows: float | None = None
     collapsed_rows: int = 0
     backend: str = "unknown"
-    #: Properties dropped by the best sum-semilattice lower bound, carried into the next
+    #: Properties kept by the best sum-semilattice lower bound, carried into the next
     #: snapshot so that recording more values can never lower ``l_zfc_closure``.
-    semilattice_drop: tuple[str, ...] | None = None
+    semilattice_keep: tuple[str, ...] | None = None
 
     @property
     def u_zfc_eff(self) -> float:
@@ -338,8 +338,8 @@ class ScopeBounds:
         if self.collapsed_rows:
             out["collapsed_rows"] = self.collapsed_rows
         out["backend"] = self.backend
-        if self.semilattice_drop is not None:
-            out["semilattice_drop"] = list(self.semilattice_drop)
+        if self.semilattice_keep is not None:
+            out["semilattice_keep"] = list(self.semilattice_keep)
         out["remaining_bits"] = round(self.remaining_bits, 4)
         out["remaining_bits_zfc"] = round(self.remaining_bits_zfc, 4)
         return out
@@ -364,9 +364,9 @@ class ScopeBounds:
             ),
             collapsed_rows=int(raw.get("collapsed_rows", 0)),
             backend=str(raw.get("backend", "unknown")),
-            semilattice_drop=(
-                tuple(str(x) for x in raw["semilattice_drop"])
-                if raw.get("semilattice_drop") is not None
+            semilattice_keep=(
+                tuple(str(x) for x in raw["semilattice_keep"])
+                if raw.get("semilattice_keep") is not None
                 else None
             ),
         )
@@ -472,7 +472,7 @@ def capture_bounds_snapshot(
 ) -> BoundsSnapshot:
     """Compute a live, Lean-verified bounds snapshot directly from ``content/``.
 
-    ``previous`` (normally the latest recorded snapshot) supplies the property drop set of
+    ``previous`` (normally the latest recorded snapshot) supplies the property set kept by
     its sum-semilattice lower bound, which is tried again so the bound cannot fall when
     values are added.
     """
@@ -545,10 +545,10 @@ def capture_bounds_snapshot(
             all_l_named = max(all_rep.l_named_complete_zfc, all_rep.l_named_distinct_zfc)
             all_l_cons_named = max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons)
             all_l_closure = max(all_l_named, main_bounds.l_zfc_eff)
-            semi_drop: tuple[str, ...] | None = None
+            semi_keep: tuple[str, ...] | None = None
             if include_closure and has_pyganak():
-                prev_drop = (
-                    previous.all_props.semilattice_drop
+                prev_keep = (
+                    previous.all_props.semilattice_keep
                     if previous is not None and previous.all_props is not None
                     else None
                 )
@@ -557,10 +557,10 @@ def capture_bounds_snapshot(
                     all_props_list,
                     rows_cache,
                     zfc_only=True,
-                    extra_drop_sets=[prev_drop] if prev_drop is not None else (),
+                    extra_keep_sets=[prev_keep] if prev_keep is not None else (),
                 )
                 all_l_closure = max(all_l_closure, semi_cnt)
-                semi_drop = tuple(semi_info.get("best_drop", ()))
+                semi_keep = tuple(semi_info.get("best_keep", ()))
             all_bounds = ScopeBounds(
                 n_props=all_rep.n_props,
                 u_zfc=all_rep.u_zfc,
@@ -572,7 +572,7 @@ def capture_bounds_snapshot(
                 l_cons_named=all_l_cons_named,
                 collapsed_rows=all_collapsed,
                 backend=all_rep.backend,
-                semilattice_drop=semi_drop,
+                semilattice_keep=semi_keep,
             )
 
         studies: dict[str, ScopeBounds] = {}
