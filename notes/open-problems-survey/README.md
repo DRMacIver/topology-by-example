@@ -56,7 +56,7 @@ Points come from two stacking tracks:
    problem is open, separately from solution submissions; leave a solved problem's bounty
    and pinned awards alone, even when a short proof is found.
 2. **Combinatorial bounds (`data/row-awards/`):** closing effective bits of the global
-   upper/lower combinatorial bounds gap earns 20,000 points per bit (see
+   upper/lower combinatorial bounds gap earns 3,000 points per bit (see
    `data/row-awards/README.md`).
 
 The immutable `legacy_points` map records the original awards of all 1,545

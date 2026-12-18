@@ -7,7 +7,7 @@ logarithmic bits of the combinatorial bounds gap on `main` (see
 
 ## Scoring rules
 
-- **Rate:** `20,000` points per effective bit closed across all tracked properties
+- **Rate:** `3,000` points per effective bit closed across all tracked properties
   on `main`, where ZFC implications and ZFC witness constructions earn 100% credit,
   one-sided consistency results earn 50% credit, SCC row equivalences earn full
   credit for collapsed rows, and one-way DAG edges (*A* → *B*) earn exact
@@ -65,7 +65,7 @@ logarithmic bits of the combinatorial bounds gap on `main` (see
    head_snapshot: 2026-12-18-my-pr
    delta_bits_mature: 0.42
    delta_bits_cooldown: 0.0
-   points: 8400                      # round(20000 * (delta_bits_mature + delta_bits_cooldown))
+   points: 1260                      # floor(3000 * (delta_bits_mature + delta_bits_cooldown))
    waived: false                     # set true (with points: 0) to waive leaderboard credit
    commit: abcdef123                 # optional short commit SHA
    pr_url: "https://github.com/..."  # optional

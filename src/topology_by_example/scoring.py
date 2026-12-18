@@ -1530,6 +1530,134 @@ def compute_unified_leaderboard(
     return out
 
 
+@dataclass(frozen=True)
+class UnifiedModelRow:
+    """Model standing combining open problems, row resolutions, bounties, and bonuses."""
+
+    rank: int
+    model: str
+    total_points: int
+    open_problem_points: int
+    row_points: int
+    bounty_points: int
+    bonus_points: int
+    solved_problems: int
+    half_problems: int
+    tier_s: int
+    row_bits: float
+    bounties_claimed: int
+    contributors: int
+
+
+def compute_unified_model_leaderboard(
+    catalogue: OpenProblemsCatalogue | None,
+    row_awards: Sequence[RowAward] = (),
+    bounties: Sequence[ObstructionBounty] = (),
+) -> list[UnifiedModelRow]:
+    """Aggregate model standings across open problems, row resolutions, bounties, and bonuses."""
+    by_model: dict[str, dict[str, Any]] = defaultdict(
+        lambda: {
+            "open_problem_points": 0,
+            "row_points": 0,
+            "bounty_points": 0,
+            "bonus_points": 0,
+            "solved_problems": 0,
+            "half_problems": 0,
+            "tier_s": 0,
+            "row_bits": 0.0,
+            "bounties_claimed": 0,
+            "contributors": set(),
+        }
+    )
+
+    if catalogue is not None:
+        for p, rec, pts, kind in catalogue.credit_items():
+            label = rec.agent_label
+            acc = by_model[label]
+            if kind == "bonus":
+                acc["bonus_points"] += pts
+            else:
+                acc["open_problem_points"] += pts
+                if kind == "solve":
+                    acc["solved_problems"] += 1
+                    if p is not None and p.tier == "S":
+                        acc["tier_s"] += 1
+                elif kind == "half":
+                    acc["half_problems"] += 1
+            if rec.contributor:
+                acc["contributors"].add(rec.contributor)
+
+    for ra in row_awards:
+        if ra.waived and ra.points == 0:
+            continue
+        label = (ra.model or ra.agent or "Unspecified").strip() or "Unspecified"
+        acc = by_model[label]
+        acc["row_points"] += ra.points
+        acc["row_bits"] += ra.delta_bits_mature + ra.delta_bits_cooldown
+        if ra.contributor:
+            acc["contributors"].add(ra.contributor)
+
+    for b in bounties:
+        for cl in b.claims:
+            label = (cl.model or cl.agent or "Unspecified").strip() or "Unspecified"
+            if b.catalogue_problem_id is not None:
+                if b.multiplier > 1 and (b.bounty_since is None or cl.date >= b.bounty_since):
+                    base_part = cl.points // b.multiplier
+                    uplift = max(0, cl.points - base_part)
+                    if uplift > 0:
+                        acc = by_model[label]
+                        acc["bounty_points"] += uplift
+                        acc["bounties_claimed"] += 1
+                        if cl.contributor:
+                            acc["contributors"].add(cl.contributor)
+            else:
+                acc = by_model[label]
+                acc["bounty_points"] += cl.points
+                acc["bounties_claimed"] += 1
+                if cl.contributor:
+                    acc["contributors"].add(cl.contributor)
+
+    unsorted: list[tuple[str, dict[str, Any], int]] = []
+    for label, acc in by_model.items():
+        tot = (
+            acc["open_problem_points"]
+            + acc["row_points"]
+            + acc["bounty_points"]
+            + acc["bonus_points"]
+        )
+        unsorted.append((label, acc, tot))
+
+    unsorted.sort(
+        key=lambda item: (
+            -item[2],
+            -item[1]["solved_problems"],
+            -item[1]["tier_s"],
+            item[0].lower(),
+        )
+    )
+
+    out: list[UnifiedModelRow] = []
+    for idx, (label, acc, tot) in enumerate(unsorted, start=1):
+        out.append(
+            UnifiedModelRow(
+                rank=idx,
+                model=label,
+                total_points=tot,
+                open_problem_points=acc["open_problem_points"],
+                row_points=acc["row_points"],
+                bounty_points=acc["bounty_points"],
+                bonus_points=acc["bonus_points"],
+                solved_problems=acc["solved_problems"],
+                half_problems=acc["half_problems"],
+                tier_s=acc["tier_s"],
+                row_bits=acc["row_bits"],
+                bounties_claimed=acc["bounties_claimed"],
+                contributors=len(acc["contributors"]),
+            )
+        )
+    return out
+
+
 # ---------------------------------------------------------------------------
 # 6. Static Inline SVG Logarithmic Bounds Progress Chart
 # ---------------------------------------------------------------------------
