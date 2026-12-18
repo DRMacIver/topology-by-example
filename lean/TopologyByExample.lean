@@ -201,6 +201,7 @@ public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DecoratedSuspension
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
@@ -223,7 +224,9 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.SumExtendedTransfers
 public import TopologyByExample.Operators.TiltedKnasterBouquet
+public import TopologyByExample.Operators.TwoPoleTransfers
 public import TopologyByExample.Operators.UniformAttachment
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
@@ -1611,6 +1614,7 @@ public import TopologyByExample.Theorems.HewittBaseCondensation
 public import TopologyByExample.Theorems.HewittCondensationObstructions
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HewittTPDCondensation
+public import TopologyByExample.Theorems.HighLeverageImplications
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
