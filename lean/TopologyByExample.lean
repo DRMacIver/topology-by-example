@@ -1200,6 +1200,7 @@ public import TopologyByExample.Spaces.Wallace.ConcreteClosure
 public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 public import TopologyByExample.Spaces.Wallace.LocalFusion
 public import TopologyByExample.Spaces.Wallace.TriangularPreprocess
+public import TopologyByExample.Spaces.WeakBranches
 public import TopologyByExample.Spaces.WeakComb
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WeakPPointDeletion
