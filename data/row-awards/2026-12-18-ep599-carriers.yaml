@@ -1,0 +1,16 @@
+id: 2026-12-18-ep599-carriers
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-closed-points
+head_snapshot: 2026-12-18-ep599-carriers
+delta_bits_mature: 0.317953
+delta_bits_cooldown: 0.0
+points: 953
+waived: false
+commit: "2e7645aad"
+notes: >-
+  Compact splitting, countable weak bases, arithmetic spaces and wedges on top of the closed-point results.
