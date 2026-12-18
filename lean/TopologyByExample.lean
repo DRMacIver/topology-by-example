@@ -1301,6 +1301,7 @@ public import TopologyByExample.Theorems.CocountableOrdinals
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CofiniteRow
+public import TopologyByExample.Theorems.CofiniteTip
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
