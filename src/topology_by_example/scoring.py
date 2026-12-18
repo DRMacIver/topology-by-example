@@ -776,6 +776,76 @@ def score_bounds_delta(
     )
 
 
+def _scope_of(snap: BoundsSnapshot, scope: str) -> ScopeBounds:
+    if scope == "all":
+        if snap.all_props is None:
+            raise ValueError(f"snapshot {snap.id!r} has no 'all' scope")
+        return snap.all_props
+    if scope == "main":
+        return snap.main
+    raise ValueError(f"unknown scope {scope!r} (expected 'all' or 'main')")
+
+
+def score_award_interval(
+    history: Sequence[BoundsSnapshot],
+    base_id: str,
+    head_id: str,
+    *,
+    scope: str = "all",
+    eval_date: str | None = None,
+    points_per_bit: int = POINTS_PER_BIT,
+) -> ScoreDeltaReport:
+    """Score a row award from ``base_id`` to ``head_id`` against the recorded history.
+
+    This is the one scoring rule shared by ``tools/scoring.py diff`` and the CI award check:
+
+    - ``base_id`` must come strictly before ``head_id`` in the history.
+    - The interval must not change the number of tracked properties. Snapshots store only
+      counts, so the projection onto pre-existing properties and the new-property cooldown
+      cannot be applied to an interval that adds or removes a property; such an interval is
+      refused rather than scored as if the property set were unchanged.
+    - Credit is measured from the *record low*: the smallest remaining gap reached at any
+      snapshot up to and including ``base_id`` within the run of snapshots that track the
+      same number of properties. Taking content away and putting it back therefore earns
+      nothing, since only gap below the best ever recorded pays.
+    """
+    order = {s.id: i for i, s in enumerate(history)}
+    if base_id not in order:
+        raise ValueError(f"unknown base snapshot {base_id!r}")
+    if head_id not in order:
+        raise ValueError(f"unknown head snapshot {head_id!r}")
+    bi, hi = order[base_id], order[head_id]
+    if bi >= hi:
+        raise ValueError(f"base snapshot {base_id!r} must come before head snapshot {head_id!r}")
+    base = _scope_of(history[bi], scope)
+    head = _scope_of(history[hi], scope)
+    for i in range(bi, hi + 1):
+        if _scope_of(history[i], scope).n_props != base.n_props:
+            raise ValueError(
+                f"interval {base_id!r} -> {head_id!r} changes the tracked property set "
+                f"({base.n_props} -> {_scope_of(history[i], scope).n_props} properties at "
+                f"{history[i].id!r}); score the intervals on either side of the change separately"
+            )
+    record = base
+    i = bi
+    while i >= 0 and _scope_of(history[i], scope).n_props == base.n_props:
+        cand = _scope_of(history[i], scope)
+        if cand.remaining_bits < record.remaining_bits:
+            record = cand
+        i -= 1
+    return score_bounds_delta(
+        record,
+        head,
+        eval_date=eval_date or history[hi].date,
+        points_per_bit=points_per_bit,
+    )
+
+
+def award_intervals_overlap(a: tuple[int, int], b: tuple[int, int]) -> bool:
+    """True when two ``(base_index, head_index)`` award intervals share a step of history."""
+    return a[0] < b[1] and b[0] < a[1]
+
+
 # ---------------------------------------------------------------------------
 # 3. Curated Obstruction Bounties (data/bounties/<ID>.yaml)
 # ---------------------------------------------------------------------------

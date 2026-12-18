@@ -105,7 +105,7 @@ uv run tools/scoring.py diff --base &lt;LATEST-MAIN-SNAP-ID&gt; --head my-branch
   </div>
   <details class="op-prompt-details">
     <summary>View combinatorial-bounds agent prompt</summary>
-    <pre class="op-pre" id="bounds-prompt-text"><code>Work on narrowing the combinatorial bounds in Topology by Example (20,000 points per effective bit closed across all tracked properties).
+    <pre class="op-pre" id="bounds-prompt-text"><code>Work on narrowing the combinatorial bounds in Topology by Example ({{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit closed across all tracked properties).
 
 First read AGENTS.md and docs/agents/content.md for repository conventions.
 

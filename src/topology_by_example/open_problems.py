@@ -1568,6 +1568,7 @@ def format_agent_prompt(
             f"pin `{bounty_pts}` for a full resolution, or `{entry.rating // 2}` for a "
             "one-sided consistency half award"
         )
+    from .scoring import POINTS_PER_BIT  # local import: scoring imports this module
     return (
         f"Work on open problem {entry.id}: {entry.title}\n\n"
         f"- **Bounty**: {bounty_desc} (Importance {entry.tier} · Difficulty {entry.difficulty})\n"
@@ -1600,7 +1601,7 @@ def format_agent_prompt(
         "   Move any reusable mathematics (general theorems, spaces, or operator transfers) into "
         "its subject module under `lean/TopologyByExample/` and `content/` so the solution file "
         "applies it to the catalogue statement (any combinatorial bounds bits closed in `content/` "
-        "earn 20,000 pts/bit on top of this bounty via `data/row-awards/`). "
+        f"earn {POINTS_PER_BIT:,} pts/bit on top of this bounty via `data/row-awards/`). "
         "Use **your own name** (not David R. MacIver) in `Copyright` and `Authors:`, and an "
         "honest AI disclosure in the module docstring naming the AI system and the human operator. "
         "Do NOT edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`; "

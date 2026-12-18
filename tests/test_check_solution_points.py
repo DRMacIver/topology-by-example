@@ -239,3 +239,50 @@ def test_row_awards_are_immutable_and_new_ones_validated():
     assert any("bad-waived" in e for e in errors)
     assert any("unknown head_snapshot" in e for e in errors)
     assert any("two distinct snapshots" in e for e in errors)
+
+
+def _snap(sid: str, u: int, n_props: int = 3) -> dict:
+    """A bounds snapshot whose 'all' scope has upper bound ``u`` and lower bound 1 (gap log2 u)."""
+    scope = {"n_props": n_props, "u_zfc": u, "u_cons": u, "l_zfc_named": 1}
+    return {"id": sid, "date": "2026-12-18", "commit": "x", "label": sid, "main": scope, "all": scope}
+
+
+def _award(sid: str, base: str, head: str, bits: float, points: int) -> dict:
+    return {
+        "id": sid, "contributor": "Grace", "model": "M", "scope": "all",
+        "base_snapshot": base, "head_snapshot": head,
+        "delta_bits_mature": bits, "delta_bits_cooldown": 0.0, "points": points, "waived": False,
+    }
+
+
+def test_row_award_points_are_recomputed_from_snapshots():
+    from topology_by_example.scoring import POINTS_PER_BIT
+
+    cat = _catalogue()
+    snaps = [_snap("s0", 8), _snap("s1", 4), _snap("s2", 2)]
+    ok = _award("pr-1", "s0", "s1", 1.0, POINTS_PER_BIT)
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-1": ok}, snapshots=snaps, base_snapshots=snaps)
+    assert errors == []
+    inflated = {**ok, "points": 10 * POINTS_PER_BIT, "delta_bits_mature": 10.0}
+    errors, _ = tool.check({}, cat, {}, cat, row_awards={"pr-1": inflated}, snapshots=snaps,
+                           base_snapshots=snaps)
+    assert any("pins 10.0000 bits" in e for e in errors)
+    assert any("but its snapshots pay" in e for e in errors)
+
+
+def test_row_awards_may_not_overlap_or_rewrite_history():
+    from topology_by_example.scoring import POINTS_PER_BIT
+
+    cat = _catalogue()
+    snaps = [_snap("s0", 8), _snap("s1", 4), _snap("s2", 2)]
+    a = _award("pr-1", "s0", "s2", 2.0, 2 * POINTS_PER_BIT)
+    b = _award("pr-2", "s1", "s2", 1.0, POINTS_PER_BIT)
+    errors, _ = tool.check({}, cat, {}, cat, base_row_awards={"pr-1": a}, row_awards={"pr-1": a, "pr-2": b},
+                           snapshots=snaps, base_snapshots=snaps)
+    assert any("overlaps that of pr-1" in e for e in errors)
+
+    edited = [_snap("s0", 16), *snaps[1:]]
+    errors, _ = tool.check({}, cat, {}, cat, snapshots=edited, base_snapshots=snaps)
+    assert any("bounds snapshot s0: changed since the base" in e for e in errors)
+    errors, _ = tool.check({}, cat, {}, cat, snapshots=snaps[1:], base_snapshots=snaps)
+    assert any("removed or reordered" in e for e in errors)

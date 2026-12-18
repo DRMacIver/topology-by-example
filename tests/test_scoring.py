@@ -35,6 +35,7 @@ from topology_by_example.scoring import (
     resolve_all_bounties,
     save_bounds_history,
     save_catalogue_bounties,
+    score_award_interval,
     score_bounds_delta,
     validate_bounties,
 )
@@ -337,3 +338,26 @@ def test_repository_scoring_data_integrity():
             assert ra.base_snapshot in snap_ids
         if ra.head_snapshot:
             assert ra.head_snapshot in snap_ids
+
+
+def _hist_snap(sid: str, u: int, n_props: int = 3) -> BoundsSnapshot:
+    sb = ScopeBounds(n_props=n_props, u_zfc=u, u_cons=u, l_zfc_named=1)
+    return BoundsSnapshot(id=sid, date="2026-12-18", commit="x", label=sid, main=sb, all_props=sb)
+
+
+def test_award_interval_pays_only_below_the_record_low():
+    # Gap 3 bits, then content removed (gap 4), then restored (gap 3), then improved (gap 2).
+    hist = [_hist_snap("a", 8), _hist_snap("b", 16), _hist_snap("c", 8), _hist_snap("d", 4)]
+    assert score_award_interval(hist, "b", "c").effective_delta_bits == pytest.approx(0.0)
+    assert score_award_interval(hist, "c", "d").effective_delta_bits == pytest.approx(1.0)
+    assert score_award_interval(hist, "a", "d").effective_delta_bits == pytest.approx(1.0)
+    with pytest.raises(ValueError, match="must come before"):
+        score_award_interval(hist, "d", "a")
+
+
+def test_award_interval_refuses_a_change_of_property_set():
+    hist = [_hist_snap("a", 8), _hist_snap("b", 16, n_props=4), _hist_snap("c", 8, n_props=4)]
+    with pytest.raises(ValueError, match="changes the tracked property set"):
+        score_award_interval(hist, "a", "c")
+    # The record low is taken only within the run that tracks the same property count.
+    assert score_award_interval(hist, "b", "c").effective_delta_bits == pytest.approx(1.0)

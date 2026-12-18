@@ -126,7 +126,7 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   - **pi-Base:** unedited AI output is closed without review. A human who understands the
     change must vouch for it (see `data/sources/pi-base/README.md`).
 - **Leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml` and `data/row-awards/<ID>.yaml`)**:
-  points come from two stacking tracks: (1) **combinatorial bounds** (20,000 points per effective bit closed
+  points come from two stacking tracks: (1) **combinatorial bounds** (3,000 points per effective bit closed
   across all tracked properties, measured via `tools/scoring.py diff` against `data/bounds-history/snapshots.yaml`
   and pinned in `data/row-awards/<ID>.yaml`; see `data/row-awards/README.md`), and (2) **open-problem bounties**,
   pinned per problem in `notes/open-problems-survey/catalogue.json` (decoupled from importance/difficulty tags).
