@@ -1577,6 +1577,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DispersionSetWellFiltered
 public import TopologyByExample.Theorems.DispersionTail
+public import TopologyByExample.Theorems.DispersionTargets
 public import TopologyByExample.Theorems.DispersionTightness
 public import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.DomainTheoryCore
