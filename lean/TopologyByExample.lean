@@ -1402,6 +1402,7 @@ public import TopologyByExample.Theorems.CompleteBiconnectedPart07
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.ComponentCozero
 public import TopologyByExample.Theorems.ComponentHomology
+public import TopologyByExample.Theorems.ConnectedCoreCompact
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Consolidated.AffineRotations
@@ -1545,6 +1546,7 @@ public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CoreCompactCharts
+public import TopologyByExample.Theorems.CoreCompactClosedPoints
 public import TopologyByExample.Theorems.CoreCompactNetwork
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
@@ -2032,6 +2034,7 @@ public import TopologyByExample.Theorems.PrueferPart02
 public import TopologyByExample.Theorems.PseudoExtremal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactBaire
+public import TopologyByExample.Theorems.PseudonormalPaths
 public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Theorems.PuncturedPlane
@@ -2093,6 +2096,7 @@ public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
 public import TopologyByExample.Theorems.SemilatticeSeedCompletions
 public import TopologyByExample.Theorems.SemimetrizableProperties
+public import TopologyByExample.Theorems.SemiregularBelowMeasurable
 public import TopologyByExample.Theorems.SeparableHereditarilyParacompact
 public import TopologyByExample.Theorems.SeparatedFamilyLocal
 public import TopologyByExample.Theorems.Separation
