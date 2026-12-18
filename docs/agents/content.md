@@ -81,9 +81,13 @@ argument of a construction, and it heads the member's column on the family page)
 - Every theorem and asserted value has `status` `claimed` (from sources, cited), `proved` (full
   prose proof in the body) or `lean` (Lean-verified; `lean` names the declaration or `instance`).
   Be honest: never mark `proved` without a complete proof.
-- **Derived values are never stored.** Rows are derived from asserted values, constructions
-  (transfer theorems) and implications, with derivations; a derived value's status is the weakest
-  status it depends on. Assert the minimal set; prefer the strongest natural negative fact.
+- **Derived values need not be stored, and may be.** Rows are derived from asserted values,
+  constructions (transfer theorems) and implications, with derivations; a derived value's status is
+  the weakest status it depends on. A value that is also derivable may stay stored when it carries
+  its own checked proof (a Lean declaration or `instance`): it is rechecked like any asserted value,
+  and a contradiction with the theorems is an error (owner decision, 18 December 2026). What to
+  avoid is prose that only restates an implication ("it is T₁ because it is Hausdorff") for every
+  weaker property; leave such values to the derivation. Prefer the strongest natural negative fact.
 - **Factoring:** a space's proof is a specific fact about the space plus general theorems; general
   arguments are theorems, never inlined in a value proof. **Secondary properties**
   (`role: secondary`: e.g. R₀, hereditarily Lindelöf, countable chain condition, being the order topology

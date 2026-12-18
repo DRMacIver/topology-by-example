@@ -118,6 +118,12 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
   relevant to the active study. Missing cells need no placeholder or researched open
   problem and are published as currently unknown. Proved values retain the Lean boundary;
   a study witness still requires proofs of all coordinates it claims.
+- **Stored values may be derivable** (owner decision, 18 December 2026). Storing a value that the
+  theorems also derive is harmless so long as its proof is stored and rechecked, while computing a
+  full closure every time is costly. The earlier rule "derived values are never stored" was not the
+  owner's intent: the preference behind it is about prose, not wanting pages that say "X because it
+  is Hausdorff" for every strictly weaker separation property. `tools/redundant_values.py` is a
+  report, not a check; do not prune derivable values on its output alone.
 - **Inspiration:** Tao's Equational Theories Project: exhaustive resolution,
   Lean as ground truth, and a dashboard of open questions.
 
