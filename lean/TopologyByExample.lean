@@ -1981,6 +1981,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaDispersion
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SigmaRelativelyCompact
+public import TopologyByExample.Theorems.SignFaceCovers
 public import TopologyByExample.Theorems.SignSphereHomotopy
 public import TopologyByExample.Theorems.SineResolutionSelectedSets
 public import TopologyByExample.Theorems.SingularHomologyBase
