@@ -1286,6 +1286,7 @@ public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChainBases
+public import TopologyByExample.Theorems.ChenDimension
 public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
@@ -1498,6 +1499,8 @@ public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
 public import TopologyByExample.Theorems.Consolidated.VanMill
 public import TopologyByExample.Theorems.Consolidated.WeakDimension
 public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
+public import TopologyByExample.Theorems.ContinuumExtent
+public import TopologyByExample.Theorems.ContinuumOrigins
 public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Theorems.CoordinateCardinalities
@@ -1599,6 +1602,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.DowkerTransfers
 public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.DyadicCardinalCriteria
+public import TopologyByExample.Theorems.DyadicSeparation
 public import TopologyByExample.Theorems.EDCardinality
 public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
 public import TopologyByExample.Theorems.EmbeddedArcs
@@ -1731,6 +1735,7 @@ public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinearHomeomorphisms
 public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.LinkRefinements
 public import TopologyByExample.Theorems.LiphamBouquet
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LiphamSeedProfiles
@@ -1748,6 +1753,7 @@ public import TopologyByExample.Theorems.LocallyCompactTightness
 public import TopologyByExample.Theorems.LongCycles
 public import TopologyByExample.Theorems.LutzerGDeltaDiagonal
 public import TopologyByExample.Theorems.LuzinSets
+public import TopologyByExample.Theorems.MADDiagonal
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MapConsequences
@@ -1829,6 +1835,7 @@ public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrderConnectedIntervals
+public import TopologyByExample.Theorems.OrderCovers
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderMore
@@ -1909,6 +1916,7 @@ public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RankedTrees
 public import TopologyByExample.Theorems.RationalCross
 public import TopologyByExample.Theorems.RationalHurewicz
 public import TopologyByExample.Theorems.RayExtensions
@@ -1952,6 +1960,7 @@ public import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
 public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScottBridge
+public import TopologyByExample.Theorems.ScottChains
 public import TopologyByExample.Theorems.ScottPairs
 public import TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.SecondCountableDispersion
@@ -1989,6 +1998,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaDispersion
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SigmaRelativelyCompact
+public import TopologyByExample.Theorems.SignFaceCovers
 public import TopologyByExample.Theorems.SignSphereHomotopy
 public import TopologyByExample.Theorems.SineResolutionSelectedSets
 public import TopologyByExample.Theorems.SingularHomologyBase
@@ -2198,6 +2208,7 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TwinPoints
+public import TopologyByExample.Theorems.TwoDiscreteLayers
 public import TopologyByExample.Theorems.UltraHomotopy
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints
