@@ -1967,6 +1967,7 @@ public import TopologyByExample.Theorems.PeanoRecognitionContractible
 public import TopologyByExample.Theorems.PeanoRecognitionFundamental
 public import TopologyByExample.Theorems.PeanoRecognitionHomology
 public import TopologyByExample.Theorems.PeanoRecognitionLocal
+public import TopologyByExample.Theorems.PeanoRecognitionBranch
 public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
