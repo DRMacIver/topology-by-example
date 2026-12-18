@@ -255,7 +255,7 @@ theorem compactificationDiscreteSuperContinuum_not_cozeroComplementedSpace :
 
 /-- If a space is covered by two open subspaces of covering dimension at most `n`, then it has
 covering dimension at most `2 * n + 1`. -/
-private theorem coveringDimLe_of_two_open_cover {X : Type*} [TopologicalSpace X] {n : ℕ}
+theorem coveringDimLe_of_two_open_cover {X : Type*} [TopologicalSpace X] {n : ℕ}
     {O₁ O₂ : Set X} (hO₁ : IsOpen O₁) (hO₂ : IsOpen O₂) (hcov : O₁ ∪ O₂ = univ)
     (hd₁ : CoveringDimLe O₁ n) (hd₂ : CoveringDimLe O₂ n) :
     CoveringDimLe X (2 * n + 1) := by

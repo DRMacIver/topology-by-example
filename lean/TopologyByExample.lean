@@ -1596,6 +1596,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJonesConnected
+public import TopologyByExample.Theorems.DoubledStone
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.DowkerTransfers
@@ -1696,6 +1697,7 @@ public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.KnasterQuotient
 public import TopologyByExample.Theorems.KnasterQuotientExtras
 public import TopologyByExample.Theorems.KnasterQuotientLindelof
+public import TopologyByExample.Theorems.LargeStoneCech
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Main
 public import TopologyByExample.Theorems.LeafBundle001
