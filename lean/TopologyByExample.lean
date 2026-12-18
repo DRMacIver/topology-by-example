@@ -191,6 +191,7 @@ public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Operators.AlphaTransfers
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
+public import TopologyByExample.Operators.AssignmentExtensions
 public import TopologyByExample.Operators.BernsteinBouquet
 public import TopologyByExample.Operators.ChoquetTransfers
 public import TopologyByExample.Operators.ClosedPointBounds
@@ -900,6 +901,7 @@ public import TopologyByExample.Spaces.Presentation.FiveCone
 public import TopologyByExample.Spaces.Presentation.Petals
 public import TopologyByExample.Spaces.Presentation.Results
 public import TopologyByExample.Spaces.PrimeIdealTopology
+public import TopologyByExample.Spaces.PrincipalUltrafilters
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PseudoArcSquares
@@ -1285,6 +1287,7 @@ public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClosedCoverTransfers
+public import TopologyByExample.Theorems.ClosedPointActions
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
@@ -1513,6 +1516,7 @@ public import TopologyByExample.Theorems.CountableProduct
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
 public import TopologyByExample.Theorems.CountableSupportCoarse
+public import TopologyByExample.Theorems.CountableTorus
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.CountablyParacompactCwh
 public import TopologyByExample.Theorems.CountablyParacompactSubmetrizable
@@ -1529,6 +1533,7 @@ public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotRealcompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.CubeAndUpperPlane
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
@@ -1559,6 +1564,7 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.DimensionPairs
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.DiscreteCoverDimension
 public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionCore
@@ -1571,6 +1577,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DispersionSetWellFiltered
 public import TopologyByExample.Theorems.DispersionTail
+public import TopologyByExample.Theorems.DispersionTargets
 public import TopologyByExample.Theorems.DispersionTightness
 public import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.DomainTheoryCore
@@ -1605,6 +1612,7 @@ public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FanDecoration
 public import TopologyByExample.Theorems.FanTestBouquet
 public import TopologyByExample.Theorems.FewerThanContinuum
+public import TopologyByExample.Theorems.FiberBounds
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FiniteComponentRange
