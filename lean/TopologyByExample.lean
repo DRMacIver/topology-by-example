@@ -1753,6 +1753,7 @@ public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MapConsequences
+public import TopologyByExample.Theorems.MatrixGroup
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.MeasurePiCharacter
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
