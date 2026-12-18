@@ -979,6 +979,7 @@ public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.SectionIdeal
+public import TopologyByExample.Spaces.SelectorLadder
 public import TopologyByExample.Spaces.SeparableLevelsConnected
 public import TopologyByExample.Spaces.SeparableRigidCW
 public import TopologyByExample.Spaces.SeqBridge
@@ -1871,6 +1872,12 @@ public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Theorems.PrefixEscape
+public import TopologyByExample.Theorems.PrivateCoherence
+public import TopologyByExample.Theorems.PrivateConvergence
+public import TopologyByExample.Theorems.PrivateCovers
+public import TopologyByExample.Theorems.PrivateExtension
+public import TopologyByExample.Theorems.PrivatePaths
+public import TopologyByExample.Theorems.PrivateSeparation
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof

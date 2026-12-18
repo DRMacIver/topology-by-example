@@ -745,6 +745,7 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/BinaryPrefix.lean` gives the upper set topology on finite binary words.
 - `TopologyByExample/Spaces/RootedFork.lean` and `SharedUltrafilter.lean` give countable semiregular examples with shared isolated points.
 - `TopologyByExample/Theorems/FiniteLocalCover.lean` gives a paracompactness criterion for Lindelöf spaces using finite covers of neighbourhood closures.
+- `TopologyByExample/Spaces/SelectorLadder.lean` constructs a countable scattered Fréchet–Urysohn space with connected neighbourhoods but no path to its tip.
 - `TopologyByExample/Spaces/DyadicTree.lean` defines the dyadic trees of integer lines. The modules `DyadicDispersion`, `DyadicRefinement`, `DyadicCover` and `DyadicRegular` treat their dispersion point, paracompactness and semiregularity. The modules `DyadicCompact`, `DyadicSequences`, `DyadicCofinite` and `DyadicDiagonal` study compact sets and sequences for the ultrafilter and cofinite cases.
 - `TopologyByExample/Theorems/CompactComponents.lean` proves compactness of components in countable normal metacompact spaces.
 - `TopologyByExample/Spaces/DescendingComb.lean` gives a semiregular completely normal descending chain with private leaves.
@@ -754,6 +755,7 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/SharedUnbounded.lean` constructs an unbounded continuous function on the shared ultrafilter space.
 - `TopologyByExample/Theorems/CofiniteRow.lean` adds a common convergent sequence to a space.
 - `TopologyByExample/Theorems/RightAttachment.lean` adds rational shadows and a tip, with transfers in `RightCompact`, `RightDispersion`, `RightRegular`, `RightSequence` and `RightSize`.
+- `TopologyByExample/Theorems/PrivateExtension.lean` adjoins two isolated leaves over each point. The modules `PrivateConvergence`, `PrivatePaths`, `PrivateCovers`, `PrivateSeparation` and `PrivateCoherence` treat its transfer properties.
 - `TopologyByExample/Theorems/SharedExtension.lean` defines the shared extension, with transfers in `SharedBase`, `SharedCompact`, `SharedNoncoherent`, `SharedLimits` and `SharedSequences`.
 - `TopologyByExample/Theorems/SupportLocal.lean`, `SupportMore` and `SupportTrace` treat local properties, sequences and compact subsets of finite support extensions.
 - `TopologyByExample/Spaces/BranchMAD.lean` constructs a countable sequential Noetherian T₁ space failing Fréchet–Urysohn, using the tree lemma in `TopologyByExample/Theorems/PrefixEscape.lean`.
