@@ -906,6 +906,7 @@ public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.Presentation.Petals
 public import TopologyByExample.Spaces.Presentation.Results
 public import TopologyByExample.Spaces.PrimeIdealTopology
+public import TopologyByExample.Spaces.PrivateFiniteLower
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PseudoArcSquares
@@ -917,6 +918,7 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedOrdinalCone
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
+public import TopologyByExample.Spaces.PuncturedRows
 public import TopologyByExample.Spaces.QuasicomponentPairs
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialInterval
@@ -1623,6 +1625,7 @@ public import TopologyByExample.Theorems.FiniteLeafCovers
 public import TopologyByExample.Theorems.FiniteLeafExtension
 public import TopologyByExample.Theorems.FiniteLeafSequences
 public import TopologyByExample.Theorems.FiniteLocalCover
+public import TopologyByExample.Theorems.FiniteLower
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteSupportLocal
 public import TopologyByExample.Theorems.FiniteT0
@@ -1680,6 +1683,7 @@ public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.InseparableActions
 public import TopologyByExample.Theorems.IsolatedComponent
 public import TopologyByExample.Theorems.K3Pairs
+public import TopologyByExample.Theorems.KCAlexandrovProduct
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KCSquareSober
 public import TopologyByExample.Theorems.KappaDowker
@@ -1901,6 +1905,7 @@ public import TopologyByExample.Theorems.PrivateConvergence
 public import TopologyByExample.Theorems.PrivateCovers
 public import TopologyByExample.Theorems.PrivateExtension
 public import TopologyByExample.Theorems.PrivateKC
+public import TopologyByExample.Theorems.PrivateLimits
 public import TopologyByExample.Theorems.PrivatePaths
 public import TopologyByExample.Theorems.PrivateSeparation
 public import TopologyByExample.Theorems.PrivateStar
@@ -2234,6 +2239,9 @@ public import TopologyByExample.Theorems.UniqueSequentialPaths
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UniversalSpaces
 public import TopologyByExample.Theorems.UpperRayLinearOrder
+public import TopologyByExample.Theorems.UpperVietorisFiniteBasis
+public import TopologyByExample.Theorems.UpperVietorisFiniteCompact
+public import TopologyByExample.Theorems.UpperVietorisFiniteLocal
 public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeAndTailProperties
