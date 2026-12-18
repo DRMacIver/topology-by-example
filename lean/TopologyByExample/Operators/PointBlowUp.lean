@@ -220,7 +220,7 @@ theorem joinedIn_preimage_retract {s : Set X} {a b : PointBlowUp X p}
   classical
   obtain ⟨γ, hγ⟩ := h
   refine ⟨⟨⟨fun t ↦ if t = 0 then a else if t = 1 then b else of (γ t), ?_⟩,
-    by simp, by simp⟩, fun t ↦ ?_⟩
+    by simp only [↓reduceIte], by simp only [one_ne_zero, ↓reduceIte]⟩, fun t ↦ ?_⟩
   · rw [continuous_iff_retract]
     convert γ.continuous using 1
     ext t
@@ -859,7 +859,7 @@ private theorem continuous_circle_coe : Continuous (fun c : Circle ↦ (c : ℂ)
 private theorem continuous_loopIm : Continuous (loopIm (hX := hX)) :=
   (WedgeAt.continuous_paste continuous_const
     (Complex.continuous_im.comp continuous_circle_coe)
-    (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)).comp
+    (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])).comp
     PointBlowUp.continuous_retract
 
 /-- On the open left semicircle `{c : Circle | (c : ℂ).re < 0}`, `c ↦ (c : ℂ).im` is injective. -/
@@ -932,17 +932,17 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
   have hf0 : f 0 = 0 := by
     simp only [f, loopIm, Function.comp_apply, γ.source, PointBlowUp.retract_dup]
     rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
+      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
     simp only [Circle.coe_neg, Circle.coe_one, Complex.neg_im, Complex.one_im, neg_zero]
   have hf1 : f 1 = 0 := by
     simp only [f, loopIm, Function.comp_apply, γ.target, PointBlowUp.retract_of]
     rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
+      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
     simp only [Circle.coe_neg, Circle.coe_one, Complex.neg_im, Complex.one_im, neg_zero]
   have hfmid : f mid = (cm : ℂ).im := by
     simp only [f, loopIm, Function.comp_apply, hcm]
     rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
+      (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
   have h_eq_of_f_eq : ∀ {s₁ s₂ : unitInterval}, f s₁ = f s₂ → f s₁ ≠ 0 → γ s₁ = γ s₂ := by
     intro s₁ s₂ hfeq hfne
     obtain ⟨c₁, hc₁S, hc₁⟩ := hcircle s₁
@@ -950,11 +950,11 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
     have hf1' : f s₁ = (c₁ : ℂ).im := by
       simp only [f, loopIm, Function.comp_apply, hc₁]
       rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-        (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
+        (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
     have hf2' : f s₂ = (c₂ : ℂ).im := by
       simp only [f, loopIm, Function.comp_apply, hc₂]
       rw [WedgeAt.paste_inr (fun _ : X ↦ (0 : ℝ)) (fun c : Circle ↦ (c : ℂ).im)
-        (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp)]
+        (show (0 : ℝ) = ((1 : Circle) : ℂ).im by simp only [Circle.coe_one, Complex.one_im])]
     have hc12 : c₁ = c₂ :=
       circle_eq_of_im_eq_of_re_neg hc₁S hc₂S (hf1'.symm.trans (hfeq.trans hf2'))
     have hc1_ne : c₁ ≠ -1 := by
@@ -1382,13 +1382,13 @@ theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace (IndiscreteLoopBlo
     ⟨(WedgeAt.paste (fun _ : X ↦ (1 : ℝ)) (fun c : Circle ↦ (c : ℂ).re)) ∘ PointBlowUp.retract,
       (WedgeAt.continuous_paste continuous_const
         (Complex.continuous_re.comp continuous_circle_coe)
-        (show (1 : ℝ) = ((1 : Circle) : ℂ).re by simp)).comp
+        (show (1 : ℝ) = ((1 : Circle) : ℂ).re by simp only [Circle.coe_one, Complex.one_re])).comp
         PointBlowUp.continuous_retract⟩
   have h1 := StronglyConnectedSpace.apply_eq_apply f .dup (.of .glue)
   have hd : f .dup = -1 := by
     simp only [f, ContinuousMap.coe_mk, Function.comp_apply, PointBlowUp.retract_dup]
     rw [WedgeAt.paste_inr (fun _ : X ↦ (1 : ℝ)) (fun c : Circle ↦ (c : ℂ).re)
-      (show (1 : ℝ) = ((1 : Circle) : ℂ).re by simp)]
+      (show (1 : ℝ) = ((1 : Circle) : ℂ).re by simp only [Circle.coe_one, Complex.one_re])]
     simp only [Circle.coe_neg, Circle.coe_one, Complex.neg_re, Complex.one_re]
   have hg : f (.of .glue) = 1 := rfl
   linarith

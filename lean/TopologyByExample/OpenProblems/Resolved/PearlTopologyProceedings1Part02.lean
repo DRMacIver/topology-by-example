@@ -545,7 +545,7 @@ private lemma exists_pinOpen (z : Seq) (d : Bool) (ξ : OmegaOne) (hzd : z ξ �
       · exact hθmem.2 (hwθ.trans hzθ.symm)
       · have hwv : seqLt w v :=
           ⟨θ, fun β hβ => (hθmin β hβ).trans (by simp [v, hβ.trans hθmem.1]), hwθ,
-            by simp [v, hθmem.1, hzθ]⟩
+            by simp only [Bool.ite_true_right, Bool.or_false, hθmem.1, ↓reduceIte, hzθ, v]⟩
         exact seqLt_irrefl w (seqLt_trans hwv hvw)
       · have hzw : seqLt z w := ⟨θ, fun β hβ => (hθmin β hβ).symm, hzθ, hwθ⟩
         exact seqLt_irrefl w (seqLt_trans hwz hzw)
@@ -597,7 +597,7 @@ private lemma exists_pinOpen (z : Seq) (d : Bool) (ξ : OmegaOne) (hzd : z ξ �
         exact seqLt_irrefl w (seqLt_of_seqLt_of_seqLe hwz' hzw)
       · have huw : seqLt u w :=
           ⟨θ, fun β hβ => by simp [u, hβ.trans hθmem.1, (hθmin β hβ).symm],
-            by simp [u, hθmem.1, hzθ], hwθ⟩
+            by simp only [Bool.ite_false_right, Bool.and_true, hθmem.1, ↓reduceIte, hzθ, u], hwθ⟩
         exact seqLt_irrefl w (seqLt_trans hwu huw)
       · exact hθmem.2 (hwθ.trans hzθ.symm)
     intro θ hθ
@@ -701,11 +701,11 @@ private lemma exists_open_disjoint_range_phi (z : BoxSpace) (hrange : ¬ ∃ x :
           fun n => by
             by_cases h : n = 0
             · simpa only [h, ↓reduceIte, V] using @IsOpen.inter _ lexLTop _ _ (hV₁o 0) hPo
-            · simp [V, h, hV₁o n],
+            · simp only [h, ↓reduceIte, hV₁o n, V],
           fun n => by
             by_cases h : n = 0
             · simp only [h, ↓reduceIte, mem_inter_iff, hV₁m 0, hPm, and_self, V]
-            · simp [V, h, hV₁m n],
+            · simp only [h, ↓reduceIte, hV₁m n, V],
           fun n => by
             by_cases h : n = 0
             · simp only [V, h, ↓reduceIte]
@@ -901,9 +901,9 @@ private lemma club_inter_nonempty {C₁ C₂ : Set OmegaOne} (h₁ : IsClub C₁
     intro n α
     by_cases h : n % 2 = 0
     · obtain ⟨β, hβ, hlt⟩ := h₁.1 α
-      exact ⟨β, hlt, by simp [h, hβ]⟩
+      exact ⟨β, hlt, by simp only [h, ↓reduceIte, hβ]⟩
     · obtain ⟨β, hβ, hlt⟩ := h₂.1 α
-      exact ⟨β, hlt, by simp [h, hβ]⟩
+      exact ⟨β, hlt, by simp only [h, ↓reduceIte, hβ]⟩
   choose f hf_lt hf_mem using hstep
   let a : ℕ → OmegaOne := Nat.rec (f 0 ⊥) (fun n prev => f (n + 1) prev)
   have ha_mono : StrictMono a := strictMono_nat_of_lt_succ fun n => hf_lt (n + 1) (a n)
@@ -1553,7 +1553,7 @@ private def simpleExt {X : Type} (τ₀ : TopologicalSpace X) (U : Set X) : Topo
 private lemma simpleExt_le {X : Type} (τ₀ : TopologicalSpace X) (U : Set X) :
     simpleExt τ₀ U ≤ τ₀ := by
   intro S hS
-  exact ⟨S, ∅, hS, @isOpen_empty X τ₀, by simp⟩
+  exact ⟨S, ∅, hS, @isOpen_empty X τ₀, by simp only [empty_subset, inf_of_le_left, sup_of_le_left]⟩
 
 private lemma isOpen_self_simpleExt {X : Type} (τ₀ : TopologicalSpace X) (U : Set X) :
     (simpleExt τ₀ U).IsOpen U :=
@@ -2326,7 +2326,7 @@ theorem compact_covering [T35Space X]
   have hcZ : IsClosed Z := closed_incidence hf he continuous_address hv isClosed_univ
   have inZ (a : B) (b : C) (x : X) (hx : x ∈ (f a).val.val)
       (hb : cantorToHilbert b = e x) : zip a b ∈ Z :=
-    ⟨x, by rwa [address_zip], mem_univ _, by simp [v, bits_zip, hb]⟩
+    ⟨x, by rwa [address_zip], mem_univ _, by simp only [comp_apply, bits_zip, hb, v]⟩
   have hnZ : Z.Nonempty := by
     let a : B := fun _ ↦ 0
     obtain ⟨x, hx⟩ := (f a).val.property.2
@@ -2339,7 +2339,7 @@ theorem compact_covering [T35Space X]
       (hb : cantorToHilbert b = e x) : G (zip a b) = x := by
     let t : Z := ⟨_, inZ a b x hx hb⟩
     have heq : G (zip a b) = g t := congrArg g (hr t)
-    exact heq.trans (hinj ((hg t).2.trans (by simp [t, v, bits_zip, hb])))
+    exact heq.trans (hinj ((hg t).2.trans (by simp only [comp_apply, bits_zip, hb, v, t])))
   refine ⟨G, hgc.comp hrc, ?_, ?_⟩
   · intro x
     obtain ⟨a, ha⟩ := hs ⟨⟨{x}, isClosed_singleton, singleton_nonempty _⟩, isCompact_singleton⟩
@@ -3101,7 +3101,7 @@ lemma closing {J : Type} (w : Finset (J × ℚ) → ℕ → Set J) (hw : ∀ s n
   have hfin : ∃ k, ∀ p ∈ s, p.1 ∈ seq k := by
     classical
     induction s using Finset.induction_on with
-    | empty => exact ⟨0, by simp⟩
+    | empty => exact ⟨0, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
     | insert a s _ ih =>
       obtain ⟨k, hk⟩ := ih fun p hp => hs p (Finset.mem_insert_of_mem hp)
       obtain ⟨k', hk'⟩ := Set.mem_iUnion.1 (hs a (Finset.mem_insert_self a s))
@@ -3158,7 +3158,7 @@ theorem not_normal {I : Type} (X1 X2 : Set I) (h1 : ¬ X1.Countable) (h2 : ¬ X2
   let dfun : Finset I → I → ℝ := fun s i => if i ∈ s then 1 else 0
   let d : Finset I → ZZ I := fun s =>
     ⟨dfun s, cmem _ (↑s) s.countable_toSet fun i hi => by
-      simp only [Finset.mem_coe] at hi; simp [dfun, hi]⟩
+      simp only [Finset.mem_coe] at hi; simp only [hi, ↓reduceIte, dfun]⟩
   choose K hK using fun (s : Finset (I × ℚ)) (n : ℕ) =>
     loc (d (s.image Prod.fst)) (1 / ((n : ℝ) + 1)) (by positivity)
   obtain ⟨C, hCc, hC⟩ := closing (fun s n => (K s n : Set I)) (fun s n => (K s n).countable_toSet)
@@ -3215,12 +3215,12 @@ theorem not_normal {I : Type} (X1 X2 : Set I) (h1 : ¬ X1.Countable) (h2 : ¬ X2
   let vfun : I → ℝ := fun i => if i ∈ C ∧ i ∈ X1 then 0 else 1
   have hv : ∃ c : ℝ, {i | vfun i ≠ c}.Countable :=
     ⟨1, hCc.mono fun i hi => by
-      by_contra h; apply hi; simp [vfun, h]⟩
+      by_contra h; apply hi; simp only [h, false_and, ↓reduceIte, vfun]⟩
   let v : ZZ I := ⟨vfun, hv⟩
   let u : ZZ I := ⟨fun i => if i ∈ C then vfun i else 0, cmem _ C hCc fun i hi => by simp [hi]⟩
   have hv1 : φ v = 1 := hφ1 (show v ∈ F2 from fun i hi => by
     have : i ∉ X1 := fun h => Set.disjoint_left.1 hd h hi
-    simp [v, vfun, this])
+    simp only [this, and_false, ↓reduceIte, vfun, v])
   have hu0 : φ u = 0 := hφ0 (show u ∈ F1 from fun i hi => by
     simp only [u, vfun]; split_ifs <;> simp_all)
   obtain ⟨M, hM⟩ := loc v (1/4) (by norm_num)
@@ -3228,14 +3228,14 @@ theorem not_normal {I : Type} (X1 X2 : Set I) (h1 : ¬ X1.Countable) (h2 : ¬ X2
   let N := M ∪ L
   let vN : ZZ I := ⟨fun i => if i ∈ N then vfun i else 0,
     cmem _ (↑N) N.countable_toSet fun i hi => by
-      simp only [Finset.mem_coe] at hi; simp [hi]⟩
+      simp only [Finset.mem_coe] at hi; simp only [hi, ↓reduceIte]⟩
   let vNC : ZZ I := ⟨fun i => if i ∈ C then vN.val i else 0, cmem _ C hCc fun i hi => by simp [hi]⟩
   have hA : |φ vN - φ v| < 1/4 := hM vN fun j hj => by
     change (if j ∈ N then vfun j else 0) = vfun j
     simp only [Finset.mem_union, hj, true_or, ↓reduceIte, N]
   have hB : |φ vNC - φ u| < 1/4 := hL vNC fun j hj => by
     simp only [vNC, vN, u, N, Finset.mem_union, hj, or_true, ite_true]
-  have hcl : φ vN = φ vNC := claim vN N (fun i hi => by simp [vN, hi])
+  have hcl : φ vN = φ vNC := claim vN N (fun i hi => by simp only [hi, ↓reduceIte, vN])
     (fun i => by simp only [vN, vfun]; split_ifs <;> simp) vNC (fun i => rfl)
   rw [hv1] at hA
   rw [hu0, ← hcl] at hB
@@ -3411,7 +3411,7 @@ private def boxes : Set (Set Matrix) :=
 
 private theorem box_basis : IsTopologicalBasis boxes := by
   have hu : (univ : Set Matrix) ∈ boxes :=
-    ⟨fun _ ↦ univ, fun _ ↦ isOpen_univ, by ext; simp⟩
+    ⟨fun _ ↦ univ, fun _ ↦ isOpen_univ, by ext; simp only [mem_univ, implies_true, ofPred_true]⟩
   rw [← insert_eq_of_mem hu]
   apply isTopologicalBasis_of_subbasis_of_inter (show _ = generateFrom boxes from rfl)
   rintro _ ⟨U, hU, rfl⟩ _ ⟨V, hV, rfl⟩
@@ -3804,7 +3804,7 @@ public theorem generatingSequence {A : Type} [MetricSpace A] [CompactSpace A]
   have htrace {z : (A × unitInterval) × (A × unitInterval)} (hz : z ∈ G) :
       (∃ n, z = edge n) ∨ (z.1.2 = 0 ∧ z.2 = (g z.1.1, 0)) := by
     by_cases h : z ∈ range edge
-    · exact Or.inl (by simpa [eq_comm] using h)
+    · exact Or.inl (by simpa only [mem_range, eq_comm] using h)
     obtain ⟨f, ht, hf⟩ := (cluster_of_closure Subset.rfl hz h).exists_seq_tendsto
     have h0 := height_lim.comp hf
     have h1 := height_lim.comp ((tendsto_add_atTop_nat 1).comp hf)

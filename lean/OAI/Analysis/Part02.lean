@@ -139,7 +139,7 @@ theorem scaledMap_minimal (K : Set X) (T : K → K)
   have hAne : A.Nonempty := by
     obtain ⟨y, hy⟩ := hs
     obtain ⟨x, hx, hxy⟩ := hsK hy
-    exact ⟨x, by change c • x ∈ s; simpa [hxy] using hy⟩
+    exact ⟨x, by change c • x ∈ s; simpa only [hxy] using hy⟩
   have hAc : IsClosed A := hclosed.preimage (continuous_const.smul continuous_id)
   have hAv : Convex ℝ A := hconv.smul_preimage c
   have hAi : InvariantSubset K T A := by
@@ -755,10 +755,10 @@ theorem nonexpansive_of_mem_closure {B : Set (WeakSelfMap K)}
   have hgap : 0 < dist (toNorm h a) (toNorm h b) - dist a b :=
     sub_pos.mpr (lt_of_not_ge hab)
   let ε := (dist (toNorm h a) (toNorm h b) - dist a b) / 4
-  have hε : 0 < ε := by dsimp [ε]; linarith
+  have hε : 0 < ε := by dsimp only [ε]; linarith
   obtain ⟨g, hg, hnear⟩ := exists_finset_norm_approx hB hh {a, b} hε
-  have ha := hnear a (by simp)
-  have hb := hnear b (by simp)
+  have ha := hnear a (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
+  have hb := hnear b (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
   have hgl : dist (toNorm g a) (toNorm g b) ≤ dist a b := by
     simpa only [NNReal.coe_one, one_mul] using (hLip g hg).dist_le_mul a b
   have htri := dist_triangle4 (toNorm h a) (toNorm g a)
@@ -1145,7 +1145,7 @@ private theorem anchor_mem_closedConvexHull_each
   obtain ⟨g, hg, hnear⟩ := WeakSelfMap.exists_finset_norm_approx
     (convex_weakTailConvexFamily hKclosed hKconvex T hT (n + 1)) (hP n) {x} hε
   have hxnear : dist (WeakSelfMap.toNorm g x) x < ε := by
-    simpa only [hPx] using hnear x (by simp)
+    simpa only [hPx] using hnear x (by simp only [Finset.mem_singleton])
   refine ⟨(WeakSelfMap.toNorm g x : X), ?_, ?_⟩
   · apply convexHull_mono (s := (fun h : K → K => (h x : X)) ''
         tailFamily hKclosed hKconvex T hT (n + 1)) ?_

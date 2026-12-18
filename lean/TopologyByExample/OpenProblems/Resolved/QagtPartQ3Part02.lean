@@ -281,7 +281,7 @@ lemma not_indMLe_three_one : ¬ IndMLe 3 1 Space := by
   have hp1 : pairPt a b ∈ T ∩ V' j₁ :=
     ⟨habT, (hV' j₁).1 (pt a) (pairPt a b) (by simp [pt, pairPt]) hj₁⟩
   have hp2 : pairPt a b ∈ T ∩ V' j₂ :=
-    ⟨habT, (hV' j₂).1 (pt b) (pairPt a b) (by simp [pt, pairPt]) hj₂⟩
+    ⟨habT, (hV' j₂).1 (pt b) (pairPt a b) (by simp only [pt, pairPt, Finset.subset_insert]) hj₂⟩
   exact Set.disjoint_left.mp (hV'disj hjne) hp1 hp2
 
 /-- **TBE-OP-3664** is true: the 7-point Alexandroff `T₀`-space of nonempty subsets of `Fin 3`
@@ -1343,7 +1343,7 @@ noncomputable abbrev tauExp : TopologicalSpace Y where
       · exact ⟨W, hWS, hEq W hWS ▸ Or.inr ⟨h2, hu⟩⟩
 
 lemma tauExp_le_tau0 : tauExp ≤ tau0 := fun V hV ↦
-  ⟨V, ∅, hV, @isOpen_empty Y tau0, by simp⟩
+  ⟨V, ∅, hV, @isOpen_empty Y tau0, by simp only [empty_subset, inf_of_le_left, sup_of_le_left]⟩
 
 lemma isOpen_tau0_singleton_of_succ {α : Omega1} (h : parity α ≠ none) :
     @IsOpen Y tau0 {(α : Y)} := by
@@ -1787,7 +1787,7 @@ lemma isThetaOpen_biInter_finset {X : Type} [TopologicalSpace X] {α : Type*}
 @[instance_reducible]
 def cofiniteTop (Y : Type) : TopologicalSpace Y where
   IsOpen V := V = ∅ ∨ Vᶜ.Finite
-  isOpen_univ := Or.inr (by simp)
+  isOpen_univ := Or.inr (by simp only [compl_univ, finite_empty])
   isOpen_inter U V hU hV := by
     rcases hU with rfl | hUf
     · exact Or.inl (empty_inter _)
@@ -2008,7 +2008,7 @@ lemma backward {X : Type} [tX : TopologicalSpace X]
     obtain ⟨α, hlt⟩ := hTnomax (e.symm i)
     refine ⟨α, ?_⟩
     simp only [W, mem_iUnion]
-    exact ⟨⟨e.symm i, hlt⟩, by simpa using hxi⟩
+    exact ⟨⟨e.symm i, hlt⟩, by simpa only [Equiv.apply_symm_apply] using hxi⟩
   let Y : Type := Option T
   let tY : TopologicalSpace Y := cofiniteTop Y
   let F : X → Set Y := fun x ↦ {none} ∪ {y : Y | ∃ α : T, y = some α ∧ x ∉ W α}
@@ -2438,7 +2438,7 @@ theorem quasi_exact (n : ℕ) (hb : 0 < b) (h0 : ℓ 0 = 0) (hℓ : ∀ i ≤ n,
           cases x with
           | p i =>
             cases y with
-            | p i' => exact hne (by simpa [φ] using hxy)
+            | p i' => exact hne (by simpa only [p.injEq, φ] using hxy)
             | q j =>
               have h' : i = 0 := hxy
               exact hs hx hy hne (by subst h'; simp [h0])
@@ -2501,7 +2501,7 @@ theorem not_largeInd (k : ℕ) (σ : ℕ → Fin a) (τ : ℕ → Fin b)
     | p i' => simpa only [p.injEq, p_le_p] using hy
     | q j => exact absurd hy not_q_le_p
   · intro i hi j hj h
-    exact hinj i hi j hj (by simpa using h)
+    exact hinj i hi j hj (by simpa only [p.injEq] using h)
   · intro i j h1 h2 h3
     simpa only [p_le_q] using hle i j h1 h2 h3
   · intro i j h1 h2 h3 h
@@ -2550,7 +2550,7 @@ theorem largeIndAtClosedLe_of_largeInd {X : Type} [TopologicalSpace X] {m : ℕ}
   obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
   intro U hU hFU
   obtain ⟨V, hV, hFV, hVU, hfr⟩ := h F U hF hU hFU
-  exact ⟨V, hV, hFV, hVU, Or.inr ⟨k.succ_pos, by simpa using hfr⟩⟩
+  exact ⟨V, hV, hFV, hVU, Or.inr ⟨k.succ_pos, by simpa only [add_tsub_cancel_right] using hfr⟩⟩
 
 variable {α : Type} [PartialOrder α] [TopologicalSpace α] [Topology.IsUpperSet α]
 
@@ -2583,7 +2583,7 @@ theorem largeIndAtClosedLe_succ_iff {F : Set α} {k : ℕ} :
     · simpa only [add_tsub_cancel_right] using hk
   · intro h U hU hFU
     exact ⟨_, isOpen_upperClosure F, subset_upperClosure, upperClosure_subset_of_isOpen hU hFU,
-      Or.inr ⟨k.succ_pos, by simpa using h⟩⟩
+      Or.inr ⟨k.succ_pos, by simpa only [add_tsub_cancel_right] using h⟩⟩
 
 /-- `Ind_F(X) ≤ 0` iff the frontier of the upper closure of `F` is empty. -/
 theorem largeIndAtClosedLe_zero_iff {F : Set α} :
@@ -2759,7 +2759,7 @@ theorem quasi_exact (m n : ℕ) (hmn : m ≤ n) :
           | b i => cases y with
             | b i' =>
               have h' := congrArg Fin.val hxy
-              exact absurd (congrArg b (Fin.ext (by simpa [φ] using h'))) hne
+              exact absurd (congrArg b (Fin.ext (by simpa only [φ] using h'))) hne
             | _ => left; trivial
           | a j => cases y with
             | b _ => right; trivial
@@ -2835,7 +2835,7 @@ theorem ncard_append_le {β : Type*} [LE β] {N₁ N₂ K : ℕ} (f : Fin N₁ �
     (h₂ : InjOn π₂ {j | g j ≤ x}) (hfg : ∀ i j, f i ≤ x → g j ≤ x → False) :
     {j | Fin.append f g j ≤ x}.ncard ≤ K := by
   refine (ncard_le_ncard_of_injOn (Fin.addCases π₁ π₂) (fun _ _ => mem_univ _) ?_).trans
-    (by simp)
+    (by simp only [ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin, Std.le_refl])
   intro j hj j' hj' heq
   induction j using Fin.addCases with
   | left i =>
@@ -2973,7 +2973,7 @@ theorem Q_subset_c : (Q : Set (Rel m n k)) ⊆ ⋃ j, Ici (c j) := by
   | a' i => exact ⟨Fin.castAdd _ i, by simp [c]⟩
   | y => exact ⟨Fin.castAdd _ 0, by simp [c]⟩
   | b _ => exact hz.elim
-  | a i => exact ⟨Fin.natAdd _ i, by simp [c]⟩
+  | a i => exact ⟨Fin.natAdd _ i, by simp only [c, Fin.append_right, Std.le_refl]⟩
   | t => exact hz.elim
 
 /-- `r-dim(Q, X) ≤ k`. -/
@@ -3125,7 +3125,7 @@ theorem not_relDimLe (hm : 0 < m) : ¬ RelDimLe (m - 1) (Q : Set (Rel m n k)) :=
   obtain ⟨M, V, hV, hVQ, hord⟩ := h (m + 2) U hUo hUcov
   have := card_le_ncard_of_refines (fun i : Fin (m + 1) => (a' i : Rel m n k)) V U
     (fun l => isOpen_iff.1 (hV l).1) (fun l => ?_) (fun i j j' hj hj' => ?_)
-    (fun j => by simpa using hVQ (show (a' j : Rel m n k) ∈ Q from trivial)) y
+    (fun j => by simpa only [mem_iUnion] using hVQ (show (a' j : Rel m n k) ∈ Q from trivial)) y
     fun _ => a'_le_y
   · have := hord y (show (y : Rel m n k) ∈ Q from trivial)
     omega
@@ -3289,7 +3289,7 @@ private theorem no_group : ¬ IsGroupwiseEmbedded cross := by
   rintro ⟨Z, incl, grp, hgrp⟩
   let R (x : Q) : Z := ⟨pin x half, incl (.inl (by simp [sheet, pin]))⟩
   let E (p : Q × Q) : Z := ⟨pin (fun i ↦ min (p.2 i) (p.1 i)) half,
-    incl (.inl (by simp [sheet, pin]))⟩
+    incl (.inl (by simp only [sheet, pin, mem_ofPred_eq, update_self]))⟩
   let Y (x : Q) : Z := ⟨pin (fun _ ↦ 1) (x 0), incl (.inr ⟨x 0, rfl⟩)⟩
   have hR : Continuous R := (continuous_pin.comp
     (continuous_id.prodMk continuous_const)).subtype_mk _
@@ -3361,7 +3361,7 @@ private theorem no_group : ¬ IsGroupwiseEmbedded cross := by
     · have h := congrFun hx i
       change pin (A x).val (feedback x) i = x i at h
       change (A x).val i = pin x half i
-      simpa [pin, hi] using h
+      simpa only [pin, ne_eq, hi, not_false_eq_true, update_of_ne] using h
   have hc : (E (mask n, x))⁻¹ * Y x = 1 := by
     apply mul_left_cancel (a := R x)
     rwa [← mul_assoc, mul_one]
@@ -3392,7 +3392,7 @@ private theorem two_pieces :
   have hzero : (e.symm z) 0 = 1 := by
     simpa [e, Homeomorph.piCongrLeft_symm_apply] using hone
   obtain ⟨x, hx, he⟩ := all hzero
-  exact ⟨x, hx, by simp [Function.comp_apply, he]⟩
+  exact ⟨x, hx, by simp only [comp_apply, he, Homeomorph.apply_symm_apply]⟩
 
 /-- In the Hilbert cube, two compact groupwise embedded subspaces can have a union that
 is not groupwise embedded (Arhangel’skii and van Mill, Question 4.4). -/
@@ -3658,7 +3658,7 @@ theorem hasDisjointLocalPiBase_of_piNetwork [CompactSpace X] {I : Type*} [Linear
     · simp only [hj, forall_const, not_lt.2 hj, IsEmpty.forall_iff, and_true, ↓reduceIte]
     · simp only [hj, IsEmpty.forall_iff, not_le.1 hj, forall_const, true_and, ↓reduceIte]
   refine hasDisjointLocalPiBase_of_isolated hΦ e (fun i ↦ ?_) (fun i ↦ hz i ▸ hne i)
-    (fun W hW hxW ↦ by simpa [hz] using hnet W hW hxW)
+    (fun W hW hxW ↦ by simpa only [hz] using hnet W hW hxW)
   -- an open set around `e i` containing no other `e j`
   obtain ⟨N, hNo, hiN, hN⟩ : ∃ N : Set (I → ℝ), IsOpen N ∧ e i ∈ N ∧
       ∀ j, e j ∈ N → j = i := by
@@ -3779,7 +3779,7 @@ theorem exists_overIoo_subset {U : Set DoubleArrow} (hU : IsOpen U) (hne : U.Non
     intro s hs
     obtain ⟨w, hw⟩ := surjective_proj ⟨s, (unitInterval.nonneg α).trans (hαq.trans hs.1).le,
       (hs.2.trans hrβ).le.trans (unitInterval.le_one β)⟩
-    refine ⟨w, ?_, by simp [hw]⟩
+    refine ⟨w, ?_, by simp only [hw]⟩
     simpa only [overIoo, mem_ofPred_eq, hw, mem_Ioo] using hs
   · exact Subtype.coe_lt_coe.1 (hαq.trans hw.1)
   · exact Subtype.coe_lt_coe.1 (hw.2.trans hrβ)

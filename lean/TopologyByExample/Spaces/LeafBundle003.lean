@@ -2382,7 +2382,7 @@ theorem contractibleSpace_of_exists_bot {A : Set Space} (b : A) (hb : ∀ x : A,
       map_zero_left := fun x ↦ by
         have : (0 : I) ≠ 1 := zero_ne_one
         simp only [this, ↓reduceIte, ContinuousMap.id_apply]
-      map_one_left := fun x ↦ by simp }
+      map_one_left := fun x ↦ by simp only [↓reduceIte, ContinuousMap.const_apply] }
   exact ⟨⟨ContinuousMap.const A (), ContinuousMap.const Unit b, ⟨H.symm⟩,
     ContinuousMap.Homotopic.refl _⟩⟩
 
@@ -2394,7 +2394,7 @@ theorem joined_of_le {A : Set Space} {x y : A} (hxy : x.val ≤ y.val) : Joined 
             source' := by simp only [↓reduceIte]
             target' := by
               have : (1 : I) ≠ 0 := one_ne_zero
-              simp [this] }⟩
+              simp only [this, ↓reduceIte] }⟩
   rw [continuous_def]
   intro V hVo
   obtain ⟨W, hWo, rfl⟩ := isOpen_induced_iff.mp hVo

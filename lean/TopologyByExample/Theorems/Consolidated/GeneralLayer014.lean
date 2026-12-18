@@ -100,7 +100,7 @@ private theorem next_point (M A : Subgroup K) (hM : IsClosed (M : Set K))
     rintro ⟨m, hm, he⟩
     have h : m⁻¹ * a ∈ ρ.ker := by
       rw [MonoidHom.mem_ker, map_mul, ← he, ← map_mul, inv_mul_cancel, map_one]
-    exact ham (by simpa using M.mul_mem hm (hker h))
+    exact ham (by simpa only [SetLike.mem_coe, mul_inv_cancel_left] using M.mul_mem hm (hker h))
   have hd := (hS.isClosed.notMem_iff_infDist_pos ⟨_, h1⟩).mp ha'
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hd)]
     with t ht hta
@@ -471,7 +471,7 @@ theorem realcompact (φ : ℝ → OmegaOne) : RealcompactSpace (X φ) := by
     · intro hp
       have hm : p.2 ∈ below (φ p.1) := by
         by_contra hn
-        exact hp p.1 (by simp [test, hn])
+        exact hp p.1 (by simp only [test, hn, ↓reduceIte, sub_self])
       obtain ⟨α, hα, heq⟩ := hm
       exact ⟨⟨(p.1, α), hα⟩, Prod.ext rfl heq⟩
   have : RealcompactSpace (range (incl (φ := φ))) := by
@@ -1365,7 +1365,7 @@ theorem box_code (n : ℕ) (x : Z) : box (code n x) = U n x := by
   simp only [box, U, Set.mem_ofPred_eq, row_code]
   constructor
   · intro h i hi j hj
-    have := h i j (by simp [hi, hj])
+    have := h i j (by simp only [hi, ↓reduceIte, List.length_map, List.length_range, hj])
     simpa only [hi, ↓reduceIte, List.getD_eq_getElem?_getD, List.getElem?_map,
         List.getElem?_range hj, Option.map_some, Option.getD_some] using this
   · intro h i j hj
@@ -1492,7 +1492,7 @@ theorem exists_list_of_isClopen {W : Set Z} (hW : IsClopen W) (hne : W.Nonempty)
     if h : i < N ∧ j < N then t ⟨i, h.1⟩ ⟨j, h.2⟩ else false
   have hS : (Set.range fun t ↦ code N (ext t)).Finite := Set.finite_range _
   have hcode : ∀ x, code N x ∈ Set.range fun t ↦ code N (ext t) := fun x ↦
-    ⟨fun i j ↦ x i j, code_congr fun i hi j hj ↦ by simp [ext, hi, hj]⟩
+    ⟨fun i j ↦ x i j, code_congr fun i hi j hj ↦ by simp only [hi, hj, and_self, ↓reduceDIte, ext]⟩
   let lw := (hS.toFinset.filter fun c ↦ (box c ∩ W).Nonempty).toList
   have hmem : ∀ c, c ∈ lw ↔ ∃ x, c = code N x ∧ (U N x ∩ W).Nonempty := by
     intro c

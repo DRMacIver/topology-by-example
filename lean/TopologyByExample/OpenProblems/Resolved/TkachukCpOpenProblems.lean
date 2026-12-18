@@ -630,7 +630,7 @@ theorem continuous_face (b : I) : Continuous (face b) := by
   apply continuous_pi
   intro i
   by_cases hi : i ≤ b
-  · simpa [hi] using (continuous_apply (⟨i, hi⟩ : Iic b) (A := fun _ ↦ Bool))
+  · simpa only [hi, ↓reduceDIte] using (continuous_apply (⟨i, hi⟩ : Iic b) (A := fun _ ↦ Bool))
   · simp only [hi, ↓reduceDIte]
     exact continuous_const
 
@@ -737,7 +737,7 @@ public theorem separator [CompletelyRegularSpace X] (x : X) {K : Set X}
     ∃ f : X → ℝ, Continuous f ∧ f x = 1 ∧ ∀ y ∈ K, f y = 0 := by
   obtain ⟨g, hg, h₀, h₁⟩ := CompletelyRegularSpace.completely_regular x K hk hx
   refine ⟨fun y ↦ 1 - (g y : ℝ), continuous_const.sub
-    (continuous_subtypeVal.comp hg), by simp [h₀], fun y hy ↦ ?_⟩
+    (continuous_subtypeVal.comp hg), by simp only [h₀, Icc.coe_zero, sub_zero], fun y hy ↦ ?_⟩
   simp only [h₁ hy, Pi.one_apply, Icc.coe_one, sub_self]
 
 /-- Pointwise evaluation is continuous at each fixed argument. -/
@@ -2683,7 +2683,7 @@ theorem false_of_nonisolated [T35Space X] (hW : IsWhyburnSpace (CpSpace (CpSpace
     exact ⟨y, hy, n, rfl⟩
   · rintro n ⟨y, hy, m, hm⟩
     obtain ⟨f, hf, hfx, hfy⟩ := CompletelyRegularSpace.completely_regular x {y}
-      isClosed_singleton (by simpa [eq_comm] using hy)
+      isClosed_singleton (by simpa only [mem_singleton_iff, ne_eq, eq_comm] using hy)
     let φ : CpSpace X := ⟨fun z => f z, continuous_subtypeVal.comp hf⟩
     have h1 : (hump x y m).val φ = 1 :=
       hump_apply_eq_one (by simp [φ, hfx, hfy rfl, (wt_lt_one m).le])
@@ -2761,7 +2761,7 @@ theorem false_of_discrete [Infinite X] (hW : IsWhyburnSpace (CpSpace (CpSpace X)
   · rintro ⟨⟨m, k⟩, hm⟩
     have h := congrArg (fun H : CpSpace (CpSpace X) => H.val (cpConst X 0)) hm
     simp only [step_apply, cpConst_apply, abs_zero, zero_sub] at h
-    rw [max_eq_left (by simp), ramp_zero] at h
+    rw [max_eq_left (by simp only [Left.neg_nonpos_iff, Nat.cast_nonneg]), ramp_zero] at h
     exact (wt_pos k).ne' h
   · intro B hBA hnB
     have hev : ∀ n, ∃ M : ℕ, ∀ m ≥ M, step e m n ∉ closure B := fun n =>
@@ -2916,7 +2916,7 @@ private theorem cut_tendsto {I : Type} (x : I → ℝ) :
   apply tendsto_nhds_of_eventually_eq
   filter_upwards [eventually_ge_atTop N] with n hn
   have hh : |x i| ≤ (n : ℝ) := hN.trans (by exact_mod_cast hn)
-  exact max_eq_right (by simpa [min_eq_right (abs_le.mp hh).2] using (abs_le.mp hh).1) |>.trans
+  exact max_eq_right (by simpa only [min_eq_right (abs_le.mp hh).2] using (abs_le.mp hh).1) |>.trans
     (min_eq_right (abs_le.mp hh).2)
 
 /-- Every continuous image of a real power inside a countably tight compact Hausdorff space
@@ -3006,7 +3006,7 @@ theorem proved :
   have heq := hφ.2 f (e n)
   have hle := hb (mem_range_self (f := (φ f).val) (e n).val)
   rw [heq] at hle
-  exact hn.not_ge (by simpa [f] using hle)
+  exact hn.not_ge (by simpa only [Homeomorph.symm_apply_apply, f] using hle)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1900
 
@@ -3264,7 +3264,7 @@ private def simple (r : ℝ) (a : D →₀ ℝ) : CpSpace X :=
     apply tendsto_const_nhds.congr'
     filter_upwards [a.support.finite_toSet.eventually_cofinite_notMem] with d hd
     change r = r + a d
-    simp [Finsupp.notMem_support_iff.mp hd]⟩
+    simp only [Finsupp.notMem_support_iff.mp hd, add_zero]⟩
 
 private theorem exists_approx (f : CpSpace X) (n : ℕ) :
     ∃ a : D →₀ ℝ, ∀ d : D, |f.val ∞ + a d - f.val d| < err n := by
@@ -3564,7 +3564,7 @@ take an arbitrarily large value at a given point outside it. -/
 theorem exists_eqOn_le [T35Space X] (f : CpSpace X) (F : Finset X) {x : X} (hx : x ∉ F)
     (c : ℝ) : ∃ h : CpSpace X, (∀ y ∈ F, h.val y = f.val y) ∧ c ≤ |h.val x| := by
   obtain ⟨φ, hφ, hφx, hφF⟩ := CompletelyRegularSpace.completely_regular x (F : Set X)
-    F.finite_toSet.isClosed (by simpa using hx)
+    F.finite_toSet.isClosed (by simpa only [SetLike.mem_coe] using hx)
   let g : X → ℝ := fun y ↦ 1 - (φ y : ℝ)
   have hg : Continuous g := continuous_const.sub (continuous_subtypeVal.comp hφ)
   refine ⟨⟨fun y ↦ f.val y + (c - f.val x) * g y, f.property.add (continuous_const.mul hg)⟩,
@@ -3773,7 +3773,7 @@ private lemma isolate_fan {d : ℕ} {A : Set Gamma} (hA : IsFan d A) (x : Gamma)
   · refine ⟨{((d, 0), x d 0)}, by simp [cylinder], ?_⟩
     intro y hy hyc
     by_contra hyx
-    exact h ⟨y, hy, hyc ((d, 0), x d 0) (by simp), hyx⟩
+    exact h ⟨y, hy, hyc ((d, 0), x d 0) (by simp only [Finset.mem_singleton]), hyx⟩
 
 private lemma isolate_small {S : Set Gamma} (h : InIdeal S) (x : Gamma) :
     ∃ s : Test, x ∈ cylinder s ∧ ∀ y ∈ S, y ∈ cylinder s → y = x := by
@@ -4134,7 +4134,7 @@ theorem test_continuous (x : X) : Continuous (fun y => test y x) :=
   (continuous_apply x).comp (continuous_induced_dom (f := test))
 
 theorem open_initial (a : Index) : IsOpen (Iic a) := by
-  rw [show Iic a = Iio (succ a) from by ext; simp]
+  rw [show Iic a = Iio (succ a) from by ext; simp only [mem_Iic, Iio_succ]]
   exact isOpen_Iio
 
 theorem level_continuous : Continuous level := by

@@ -180,7 +180,7 @@ private theorem exists_nested_unbounded_components
           have hle : m_of U hUfar ≤ M := le_trans (by
             have := Finset.le_sup (f := fun W ↦ if h : W ∈ FarComp n then m_of W h else 0)
               ((hFar_finite n).mem_toFinset.2 hUfar)
-            simpa [hUfar] using this) (le_max_right _ _)
+            simpa only [ge_iff_le, hUfar, ↓reduceDIte] using this) (le_max_right _ _)
           exact hK_mono hle (hm_of U hUfar (mem_connectedComponentIn hx))
     exact hnc (isCompact_univ_iff.1 ((hK_cmp M).of_isClosed_subset isClosed_univ huniv))
   have hparent : ∀ {n m : ℕ}, n ≤ m → ∀ V ∈ UnbComp m, ∃ U ∈ UnbComp n, V ⊆ U := by
@@ -219,7 +219,7 @@ private theorem exists_nested_unbounded_components
       have := Finset.le_sup (f := fun Z ↦
         if h : Z ∈ UnbComp (n + 1) ∧ Z ⊆ U then mb Z h.1 h.2 else n + 1)
         ((hUnb_finite (n + 1)).mem_toFinset.2 hVunb)
-      simpa [hVunb, hVU] using this) (le_max_right _ _)
+      simpa only [ge_iff_le, hVunb, hVU, and_self, ↓reduceDIte] using this) (le_max_right _ _)
     obtain ⟨W', hW'unb, hWW'⟩ := hparent hle W hWunb
     have hW'V : W' ⊆ V := hsub_of_meet (hmb_le V hVunb hVU) hW'unb hVunb ⟨w, hWW' hwW, hWV hwW⟩
     exact hmb_no V hVunb hVU W' hW'unb hW'V
@@ -272,7 +272,7 @@ theorem exists_concatenated_ray {x : ℕ → X} (α : ∀ n, Path (x n) (x (n + 
         have h1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.2 h
         linarith
       subst hn0
-      have ht_eq : t = 0 := le_antisymm ht0 (by simpa using hnt)
+      have ht_eq : t = 0 := le_antisymm ht0 (by simpa only [CharP.cast_eq_zero] using hnt)
       subst ht_eq
       simp only [dite_eq_ite, Std.le_refl, ↓reduceIte, Nat.reduceAdd, CharP.cast_eq_zero, sub_self,
           mem_Icc, zero_le_one, and_self, Path.extend_apply, Icc.mk_zero, Path.source, γ]
@@ -308,7 +308,7 @@ theorem exists_concatenated_ray {x : ℕ → X} (α : ∀ n, Path (x n) (x (n + 
           have ht₀0 : t₀ = 0 := by rw [heq, hn]; simp only [CharP.cast_eq_zero]
           have hcu : ContinuousOn γ (Iic (0 : ℝ) ∪ Icc (0 : ℝ) 1) :=
             (continuousOn_const.congr hγ_Iic).union_of_isClosed
-              (by simpa using hseg 0) isClosed_Iic isClosed_Icc
+              (by simpa only [CharP.cast_eq_zero, zero_add] using hseg 0) isClosed_Iic isClosed_Icc
           have hsub : Iio (1 : ℝ) ⊆ Iic (0 : ℝ) ∪ Icc (0 : ℝ) 1 := fun s hs ↦ by
             by_cases hs0 : s ≤ 0
             · exact Or.inl hs0
@@ -407,10 +407,10 @@ theorem not_fixedPointProperty_of_locallyCompact_locallyConnected_noncompact
   have hK_mono : Monotone K := fun _ _ h ↦ K₀.subset (Nat.add_le_add_right h n₀)
   have hK_int : ∀ n, K n ⊆ interior (K (n + 1)) := fun n ↦ by
     have : n + 1 + n₀ = (n + n₀) + 1 := by omega
-    rw [show K (n + 1) = K₀ ((n + n₀) + 1) by simp [K, this]]
+    rw [show K (n + 1) = K₀ ((n + n₀) + 1) by simp only [this, K]]
     exact K₀.subset_interior_succ (n + n₀)
   have hK_ne : ∀ n, (K n).Nonempty := fun n ↦
-    ⟨x₀, hK_mono (Nat.zero_le n) (by simpa [K] using hn₀)⟩
+    ⟨x₀, hK_mono (Nat.zero_le n) (by simpa only [zero_add, K] using hn₀)⟩
   have hK_iUnion : (⋃ n, K n) = univ := by
     ext z
     simp only [mem_iUnion, mem_univ, iff_true]
@@ -627,7 +627,7 @@ private def onePointMapOfHomeo {X : Type u} [TopologicalSpace X] (h : X ≃ₜ X
         ext x
         simp only [mem_compl_iff, mem_preimage, mem_image]
         exact ⟨fun hx ↦ ⟨h x, hx, h.symm_apply_apply x⟩,
-          fun ⟨y, hy, hyx⟩ ↦ by simpa [← hyx] using hy⟩
+          fun ⟨y, hy, hyx⟩ ↦ by simpa only [← hyx, Homeomorph.apply_symm_apply] using hy⟩
       rw [hcompl]
       exact hU'.2.image h.symm.continuous
     · have hinf_pre : (∞ : OnePoint X) ∉ OnePoint.map h ⁻¹' U := by simpa only [mem_preimage,
@@ -748,7 +748,7 @@ private theorem effros_mem_interior_closure {G Y : Type*}
   have hmul_cont : Continuous (fun p : G × G ↦ p.1⁻¹ * p.2) :=
     (continuous_inv.comp continuous_fst).mul continuous_snd
   have hpre : (fun p : G × G ↦ p.1⁻¹ * p.2) ⁻¹' W ∈ 𝓝 ((1 : G), (1 : G)) :=
-    (hWo.preimage hmul_cont).mem_nhds (by simpa using hW1)
+    (hWo.preimage hmul_cont).mem_nhds (by simpa only [mem_preimage, inv_one, mul_one] using hW1)
   rw [nhds_prod_eq] at hpre
   obtain ⟨V₁, hV₁, V₂, hV₂, hV12⟩ := Filter.mem_prod_iff.1 hpre
   let V : Set G := interior V₁ ∩ interior V₂
@@ -769,7 +769,7 @@ private theorem effros_mem_interior_closure {G Y : Type*}
     obtain ⟨x, hxV, hxD⟩ := hDd.inter_open_nonempty _ hopen ⟨g, hgmem⟩
     rw [hd_range] at hxD
     obtain ⟨k, rfl⟩ := hxD
-    exact ⟨k, (d k)⁻¹ * g, hxV, by simp⟩
+    exact ⟨k, (d k)⁻¹ * g, hxV, by simp only [mul_inv_cancel_left]⟩
   have hOcov : range (fun g ↦ act g y₀) ⊆
       ⋃ k : ℕ, (hhomeo (d k)) '' ((fun h ↦ act h y₀) '' V) := by
     rintro _ ⟨g, rfl⟩
@@ -826,7 +826,7 @@ private theorem effros_nhds_of_transitive {G Z : Type*}
   have hqp_cont : Continuous (fun pq : G × G ↦ pq.1⁻¹ * pq.2) :=
     (continuous_inv.comp continuous_fst).mul continuous_snd
   obtain ⟨r, hrpos, hrU⟩ := Metric.isOpen_iff.1 (hUo.preimage hqp_cont) ((1 : G), (1 : G))
-    (by simpa using hU1)
+    (by simpa only [mem_preimage, inv_one, mul_one] using hU1)
   have hnbhd : ∀ (g : G) (ε : ℝ), 0 < ε →
       ∃ W : Set G, IsOpen W ∧ (1 : G) ∈ W ∧ ∀ h ∈ W, dist (h * g) g < ε := by
     intro g ε hε
@@ -2847,7 +2847,7 @@ private theorem isMeager_closure_sdiff_of_comeager_nbhd
     constructor
     · rintro ⟨r, hr, rfl⟩; exact (hO_inv h r).2 hr
     · intro hq
-      exact ⟨(offDiagMap h).symm q, (hO_inv h _).1 (by simp [hq]),
+      exact ⟨(offDiagMap h).symm q, (hO_inv h _).1 (by simp only [Homeomorph.apply_symm_apply, hq]),
         (offDiagMap h).apply_symm_apply q⟩
   let W : Set (OffDiag X) := ⋃ h : X ≃ₜ X, (offDiagMap h) '' M
   have hWo : IsOpen W := isOpen_iUnion fun h ↦ (offDiagMap h).isOpenMap M hMo

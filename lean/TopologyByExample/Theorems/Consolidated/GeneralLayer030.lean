@@ -607,7 +607,7 @@ lemma sep_realizes (h : S.Realizes) : S.sep.Realizes := fun a => by
 def ball (a : M) : Setoid S.carrier where
   r x y := S.dist x y ≤ a
   iseqv :=
-    ⟨fun x => by simp [S.dist_self], fun {x y} h => (S.dist_comm y x).le.trans h,
+    ⟨fun x => by simp only [S.dist_self, bot_le], fun {x y} h => (S.dist_comm y x).le.trans h,
       fun {x y z} h₁ h₂ => (S.dist_triangle x y z).trans (sup_le h₁ h₂)⟩
 
 @[simp]
@@ -630,7 +630,7 @@ lemma ball_sup (h : S.JoinProp) (a b : M) : S.ball (a ⊔ b) = S.ball a ⊔ S.ba
 lemma ball_bot (h : ∀ x y, S.dist x y = ⊥ → x = y) : S.ball ⊥ = ⊥ := by
   ext x y
   simp only [Setoid.bot_def]
-  exact ⟨fun hxy => h x y (le_bot_iff.1 hxy), fun hxy => by subst hxy; simp⟩
+  exact ⟨fun hxy => h x y (le_bot_iff.1 hxy), fun hxy => by subst hxy; simp only [Setoid.refl]⟩
 
 lemma ball_top {M : Type} [Lattice M] [BoundedOrder M] (S : DistSpace M) : S.ball ⊤ = ⊤ :=
   top_unique fun _ _ _ => le_top
@@ -1194,7 +1194,7 @@ theorem totallyBounded_univ_of_countablyCompact {H : Type} [Group H] [UniformSpa
   obtain ⟨i, m, him, hclose, -⟩ := exists_lt_mem_of_countablyCompact u hU
   apply hu m
   refine mem_iUnion₂.mpr ⟨u i, ⟨i, him, rfl⟩, ?_⟩
-  exact ⟨(u i)⁻¹ * u m, hclose, by simp⟩
+  exact ⟨(u i)⁻¹ * u m, hclose, by simp only [smul_eq_mul, mul_inv_cancel_left]⟩
 
 /-- A countably compact Hausdorff topological group embeds as a dense topological subgroup of a
 compact Hausdorff topological group. -/
@@ -1275,9 +1275,9 @@ theorem exists_nhd_not_mem_mul_inv [T2Space L]
   have hleft : Continuous fun z : L => x * z := hL.comp (continuous_const.prodMk continuous_id)
   set V : Set L := Q ∩ (fun z => x * z) ⁻¹' P with hV
   have hVo : IsOpen V := hQ.inter (hP.preimage hleft)
-  have h1V : (1 : L) ∈ V := ⟨h1Q, by simpa using hxP⟩
+  have h1V : (1 : L) ∈ V := ⟨h1Q, by simpa only [mem_preimage, mul_one] using hxP⟩
   have hmem : (fun p : L × L => p.1 * p.2) ⁻¹' V ∈ 𝓝 ((1 : L), (1 : L)) :=
-    hL.continuousAt.preimage_mem_nhds (by simpa using hVo.mem_nhds h1V)
+    hL.continuousAt.preimage_mem_nhds (by simpa only [mul_one] using hVo.mem_nhds h1V)
   obtain ⟨u, hu, v, hv, huv⟩ := mem_nhds_prod_iff.1 hmem
   refine ⟨interior (u ∩ v), isOpen_interior,
     mem_interior_iff_mem_nhds.2 (inter_mem hu hv), ?_⟩
@@ -1566,8 +1566,8 @@ theorem exists_coloring (A : ι → Finset ι) (hA : ∀ a, a ∉ A a) :
   refine ⟨fun a => Nat.pair (A a).card (χ a), fun a b hb h => ?_⟩
   obtain ⟨h1, h2⟩ := Nat.pair_eq_pair.1 h
   obtain ⟨t, hst, ht⟩ := hχ {a, b}
-  have ha := ht a (by simp)
-  have hb' := ht b (by simp)
+  have ha := ht a (by simp only [mem_insert, mem_singleton, true_or])
+  have hb' := ht b (by simp only [mem_insert, mem_singleton, or_true])
   refine (hg t).2 a (hst (by simp)) b (hst (by simp)) hb h1.symm ?_
   have := congrArg Fin.val ha
   have := congrArg Fin.val hb'
@@ -1782,7 +1782,7 @@ theorem finiteRows_ne_iUnion_isGδ (G : ℕ → Set (ℕ → Bool)) (hG : ∀ m,
     intro i
     refine (hfin (i + 1) i).subset ?_
     rintro j ⟨hji, hj⟩
-    exact ⟨hji, by simpa [x, hji] using hj⟩
+    exact ⟨hji, by simpa only [hji, x] using hj⟩
   rw [hR, mem_iUnion] at hxR
   obtain ⟨k, hk⟩ := hxR
   refine hZ k (st k).1 (st k).2 x (fun j hj => ?_) hk

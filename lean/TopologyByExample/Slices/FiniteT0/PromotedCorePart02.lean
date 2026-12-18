@@ -775,8 +775,8 @@ def sum (n : Model) : Model where
   compareLE
     | .inl x, .inl y => decidable_of_iff (x ≤ y) Sum.inl_le_inl_iff.symm
     | .inr x, .inr y => decidable_of_iff (x ≤ y) Sum.inr_le_inr_iff.symm
-    | .inl _, .inr _ => isFalse (by simp)
-    | .inr _, .inl _ => isFalse (by simp)
+    | .inl _, .inr _ => isFalse (by simp only [Sum.not_inl_le_inr, not_false_eq_true])
+    | .inr _, .inl _ => isFalse (by simp only [Sum.not_inr_le_inl, not_false_eq_true])
 
 open Decoration
 
@@ -1139,7 +1139,7 @@ def Marking.separate (m : Marking X false []) (hb : ∀ x : X, IsMax x → ¬ Is
       left
       rcases m.orbit f hf (by simp) x with eq | eq
       · exact eq
-      · have hx := h S (by simp) x
+      · have hx := h S (by simp only [List.mem_cons, List.not_mem_nil, or_false]) x
         rw [eq, hs] at hx
         exact (not_iff_self hx).elim }
   exact marked.add [] (semi_old hb) (fun _ ↦ Iff.rfl) (by simp) (by
@@ -1149,7 +1149,7 @@ def Marking.separate (m : Marking X false []) (hb : ∀ x : X, IsMax x → ¬ Is
 
 theorem Marking.commutes (m : Marking X b []) : OrderAutomorphismsCommute X := by
   have eq (f : Equiv.Perm X) (hf : PreservesOrder f) (x : X) : f (m.e x) = m.e (f x) := by
-    have h := m.orbit f hf (by simp)
+    have h := m.orbit f hf (by simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true])
     rcases h x with h1 | h1 <;> rw [h1]
     · rcases h (m.e x) with h2 | h2
       · exact h2
@@ -1761,7 +1761,7 @@ private theorem pathRigid (f g : Equiv.Perm (Fin n))
     by_contra ne
     let k : Fin n := ⟨(g j).val - 1, by omega⟩
     obtain ⟨l, hl⟩ := f.surjective k
-    have hit : edge l j := (h l j).mp (by rw [hl]; right; dsimp [k]; omega)
+    have hit : edge l j := (h l j).mp (by rw [hl]; right; dsimp only [k]; omega)
     unfold edge at hit
     have eq : l = j := by omega
     subst l
@@ -1773,7 +1773,7 @@ private theorem pathRigid (f g : Equiv.Perm (Fin n))
       exact eq' ▸ hm
     rw [hfj] at hl
     have eqk := congrArg Fin.val hl
-    dsimp [k] at eqk
+    dsimp only [k] at eqk
     omega
   suffices ∀ t : ℕ, ∀ j : Fin n, j.val = t → g j = j ∧ f j = j from this _ i rfl
   intro t
@@ -3121,7 +3121,7 @@ theorem mem_of_checkFrom (k : ℕ) (look : ℕ → List ℕ) (N : Subgroup (Free
       · exact mem_of_derives k look N h.1 hi
     have := mem_of_checkFrom k look N (i + 1) rest h.2 hi'
     intro j hj
-    exact this j (by simp at hj; omega)
+    exact this j (by simp only [List.length_cons] at hj; omega)
 
 /-- Check that the table starts with the given words, from index `i` on. -/
 def matchFrom (look : ℕ → List ℕ) : ℕ → List (List ℕ) → Bool
@@ -3379,7 +3379,7 @@ theorem mem_of_trivialCheck {P : Pres} {D : Derivation} (hD : D.check P = true)
     evalWord P.gens [2 * s.val] ∈ Subgroup.normalClosure P.relSet := by
   simp only [trivialCheck, Bool.and_eq_true, Nat.beq_eq] at h
   have := allIdx_spec _ 0 cl h.2 s.val (by omega)
-  exact Derivation.mem_of_proves hD (by simpa using this)
+  exact Derivation.mem_of_proves hD (by simpa only [zero_add] using this)
 
 theorem of_eq_one_of_trivialCheck {P : Pres} {D : Derivation} (hD : D.check P = true)
     {cl : List (List Factor)} (h : trivialCheck P D cl = true) (s : Fin P.gens) :
@@ -3387,7 +3387,7 @@ theorem of_eq_one_of_trivialCheck {P : Pres} {D : Derivation} (hD : D.check P = 
   simp only [trivialCheck, Bool.and_eq_true, Nat.beq_eq] at h
   have := allIdx_spec _ 0 cl h.2 s.val (by omega)
   rw [Pres.of_eq_elem]
-  exact Derivation.elem_eq_one hD (by simpa using this)
+  exact Derivation.elem_eq_one hD (by simpa only [zero_add] using this)
 
 theorem subsingleton_of_trivialCheck {P : Pres} {D : Derivation} (hD : D.check P = true)
     {cl : List (List Factor)} (h : trivialCheck P D cl = true) : Subsingleton P.Group :=
@@ -3714,7 +3714,7 @@ theorem relsCheck_spec {P Q : Pres} {DQ : Derivation} (hD : DQ.check Q = true)
   refine ⟨h.1.1, fun r hr => ?_⟩
   obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hr
   have := h.2 (P.rels[i], cl[i]'(by omega)) (List.mem_iff_getElem.2
-    ⟨i, by simp; omega, by simp⟩)
+    ⟨i, by simp only [List.length_zip, lt_min_iff]; omega, by simp only [List.getElem_zip]⟩)
   exact Derivation.elem_eq_one hD this
 
 /-- Check that substituting `bwd` into the images `fwd` of the generators of `P` gives back the

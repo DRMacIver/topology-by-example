@@ -261,7 +261,7 @@ def coneH : Homotopy (D.jPlus ≫ D.inclS ≫ inr D.φq) 0 :=
       (g' := coneFst D.thom.φ ≫ D.φq ≫ inr D.φq) (D.glueHomotopy.compRight (inr D.φq))
       (by simp only [assoc]) (by simp only [assoc])).trans
     (homotopyCongr (g' := 0) ((inrCompHomotopy D.φq down_exists_rel).compLeft (coneFst D.thom.φ))
-      rfl (by simp))
+      rfl (by simp only [thom_C, thom_φ, comp_zero]))
 
 /-- **`Cone(j⁺) ≅ Cone(φ q^*)`**, `(α, c; s) ↦ (α; ι_E c + ι_U s)` (here only the map). -/
 def coneComp : cone D.jPlus ⟶ cone D.φq := desc D.jPlus (D.inclS ≫ inr D.φq) D.coneH
@@ -272,7 +272,7 @@ lemma inrX_coneComp (r : ℤ) :
       inr_f]
 
 lemma inlX_coneComp (r : ℤ) :
-    inlX D.jPlus (r - 1) r (by simp) ≫ D.coneComp.f r =
+    inlX D.jPlus (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel]) ≫ D.coneComp.f r =
       fstX D.thom.φ (r - 1 + 1) (r - 1) (by simp) ≫ inlX D.φq (r - 1) r (by simp) +
         sndX D.thom.φ (r - 1 + 1) ≫ (D.σ (r - 1 + 1)).ιE ≫
           (P.C.XIsoOfEq (by omega : r - 1 + 1 = r)).hom ≫ inrX D.φq r := by
@@ -287,7 +287,7 @@ lemma inlX_coneComp (r : ℤ) :
 /-- The degreewise inverse of `coneComp`: `(α; c) ↦ (α, π_E c; π_U c)`. -/
 def coneCompInvF (r : ℤ) : (cone D.φq).X r ⟶ (cone D.jPlus).X r :=
   fstX D.φq r (r - 1) (by simp) ≫ inlX D.thom.φ (r - 1) (r - 1 + 1) (by simp) ≫
-      inlX D.jPlus (r - 1) r (by simp) +
+      inlX D.jPlus (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel]) +
     sndX D.φq r ≫ ((D.σ r).πE ≫ (D.thomC.XIsoOfEq (by omega : r = r - 1 + 1)).hom ≫
       inrX D.thom.φ (r - 1 + 1) ≫ inlX D.jPlus (r - 1) r (by simp) + (D.σ r).πU ≫ inrX D.jPlus r)
 
@@ -313,7 +313,7 @@ lemma πE_cast_ιE {a b : ℤ} (h : a = b) :
   subst h; simp only [SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 lemma coneComp_inv (r : ℤ) : D.coneComp.f r ≫ D.coneCompInvF r = 𝟙 _ := by
-  apply ext_from_X D.jPlus (r - 1) r (by simp)
+  apply ext_from_X D.jPlus (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · rw [reassoc_of% D.inlX_coneComp]
     erw [comp_id]
     apply ext_from_X D.thom.φ (r - 1) (r - 1 + 1) (by simp)
@@ -331,7 +331,7 @@ lemma coneComp_inv (r : ℤ) : D.coneComp.f r ≫ D.coneCompInvF r = 𝟙 _ := b
         σ_ιU_πE_assoc, σ_ιU_πU_assoc]
 
 lemma inv_coneComp (r : ℤ) : D.coneCompInvF r ≫ D.coneComp.f r = 𝟙 _ := by
-  apply ext_from_X D.φq (r - 1) r (by simp)
+  apply ext_from_X D.φq (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · simp only [dualComplex_X, SplitCx.quot_X, homotopyCofiber_X, coneCompInvF, thom_C, thom_φ,
       comp_add, add_comp, assoc, D.inlX_coneComp, inlX_fstX_assoc, inlX_sndX_assoc, zero_comp,
       add_zero, inrX_fstX_assoc, inrX_sndX_assoc, zero_add, comp_id]
@@ -343,9 +343,9 @@ lemma inv_coneComp (r : ℤ) : D.coneCompInvF r ≫ D.coneComp.f r = 𝟙 _ := b
 
 @[reassoc]
 lemma coneComp_fstX (r : ℤ) :
-    D.coneComp.f r ≫ fstX D.φq r (r - 1) (by simp) =
+    D.coneComp.f r ≫ fstX D.φq r (r - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel]) =
       fstX D.jPlus r (r - 1) (by simp) ≫ fstX D.thom.φ (r - 1 + 1) (r - 1) (by simp) := by
-  apply ext_from_X D.jPlus (r - 1) r (by simp)
+  apply ext_from_X D.jPlus (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, dualComplex_X, SplitCx.quot_X,
       reassoc_of% D.inlX_coneComp, add_comp, assoc, inlX_fstX, comp_id, inrX_fstX, comp_zero,
       add_zero, inlX_fstX_assoc]
@@ -358,7 +358,7 @@ lemma coneComp_sndX (r : ℤ) :
     D.coneComp.f r ≫ sndX D.φq r =
       fstX D.jPlus r (r - 1) (by simp) ≫ sndX D.thom.φ (r - 1 + 1) ≫ (D.σ (r - 1 + 1)).ιE ≫
         (P.C.XIsoOfEq (by omega : r - 1 + 1 = r)).hom + sndX D.jPlus r ≫ (D.σ r).ιU := by
-  apply ext_from_X D.jPlus (r - 1) r (by simp)
+  apply ext_from_X D.jPlus (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, reassoc_of% D.inlX_coneComp,
       SplitCx.quot_X, add_comp, assoc, inlX_sndX, comp_zero, inrX_sndX, comp_id, zero_add,
       SplitCx.sub_X, comp_add, inlX_fstX_assoc, inlX_sndX_assoc, zero_comp, add_zero]
@@ -379,7 +379,7 @@ lemma cone_inrX_eqToHom {i i' : ℤ} (h : i = i') :
 lemma cone_inlX_eqToHom {k i i' : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) (h : i = i') :
     inlX f k i hk ≫ eqToHom (congrArg (homotopyCofiber f).X h) =
       (K.XIsoOfEq (show k = i' - 1 by simp only [ComplexShape.down_Rel] at hk; omega)).hom ≫
-        inlX f (i' - 1) i' (by simp) := by
+        inlX f (i' - 1) i' (by simp only [ComplexShape.down_Rel, sub_add_cancel]) := by
   subst h
   obtain rfl : k = i - 1 := by simp only [ComplexShape.down_Rel] at hk; omega
   simp only [homotopyCofiber_X, eqToHom_refl, comp_id, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
@@ -393,7 +393,7 @@ lemma transposeHom_relDuality_f {B : ChainComplex A.cz ℤ} {j : B ⟶ L}
         (N + 1 - r + 1).negOnePow • A.cz.inv.star (j.f (N + 1 - r)) ≫
           A.cz.inv.star (φ.f (N + 1 - r)) ≫
             (B.XIsoOfEq (by omega : N - (N + 1 - r) = r - 1)).hom ≫
-              inlX j (r - 1) r (by simp)) := by
+              inlX j (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])) := by
   rw [transposeHom_f, relDuality_f]
   simp only [StrictInvolution.star_add, StrictInvolution.star_comp,
     StrictInvolution.star_units_smul, StrictInvolution.star_star, add_comp, assoc,
@@ -404,8 +404,8 @@ end Casts
 
 @[reassoc]
 lemma bdC_cast_fstX {a b : ℤ} (h : a = b) :
-    (D.thom.bdC.XIsoOfEq h).hom ≫ fstX D.thom.φ (b + 1) b (by simp) =
-      fstX D.thom.φ (a + 1) a (by simp) ≫
+    (D.thom.bdC.XIsoOfEq h).hom ≫ fstX D.thom.φ (b + 1) b (by simp only [ComplexShape.down_Rel]) =
+      fstX D.thom.φ (a + 1) a (by simp only [ComplexShape.down_Rel]) ≫
         ((dualComplex A.cz.inv (N + 1) D.thomC).XIsoOfEq h).hom := by
   subst h; simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, dualComplex_X, SplitCx.quot_X,
       XIsoOfEq_rfl, Iso.refl_hom, id_comp, comp_id]
@@ -464,13 +464,13 @@ abbrev split₁ := D.split₀.dual A.cz.inv (N + 1)
 
 /-- `Cone(q^*) ⟶ Cone(φ q^*)`, induced by `φ`. -/
 abbrev coneφ : cone (dualHom A.cz.inv (N + 1) D.q) ⟶ cone D.φq :=
-  coneMap (j := dualHom A.cz.inv (N + 1) D.q) (j' := D.φq) (𝟙 _) P.φ (by simp [φq])
+  coneMap (j := dualHom A.cz.inv (N + 1) D.q) (j' := D.φq) (𝟙 _) P.φ (by simp only [φq, id_comp])
 
 lemma TΨ_comp_coneComp (hp : P.p = 𝟙 _) :
     transposeHom A.cz.inv (N + 1) (relDuality (D.deltaPlus hp)) ≫ D.coneComp =
       N.negOnePow • (cokerToCone D.split₁ ≫ D.coneφ) := by
   ext r : 1
-  apply ext_to_X D.φq r (r - 1) (by simp)
+  apply ext_to_X D.φq r (r - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · rw [comp_f, assoc, D.coneComp_fstX, transposeHom_relDuality_f]
     simp only [comp_f, assoc, Linear.units_smul_comp, Linear.comp_units_smul, StrictInvolution.star_add,
       StrictInvolution.star_comp, add_comp, comp_add, HomologicalComplex.units_smul_f_apply, cokerToCone_f, coneMap_f_fstX,
@@ -564,7 +564,7 @@ theorem isKarEquiv_relDualityPlus (hp : P.p = 𝟙 _) :
     IsKarEquiv (𝟙 _) (𝟙 _) (relDuality (D.deltaPlus hp)) := by
   have h := (D.isKarEquiv_TΨ hp)
   rw [← dualHom_id A.cz.inv (N + 1)] at h
-  have h' := h.transposeHom (by simp) (by simp)
+  have h' := h.transposeHom (by simp only [comp_id]) (by simp only [comp_id])
   rwa [transposeHom_transposeHom, dualHom_id] at h'
 
 

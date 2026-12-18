@@ -773,13 +773,13 @@ theorem exists_owner_capped_lift
   have hroom : h < ofOrd (Ordinal.omega0 * tail) := by
     rw [hBeq]
     exact ofOrd_lt_ofOrd.mpr (code_add_lt_mul
-      (Nat.cast_lt.mpr (by dsimp [tail]; omega)) _)
+      (Nat.cast_lt.mpr (by dsimp only [tail]; omega)) _)
   let S := RelativePrefixEncoding.inventory pp δ
   let T := S.card + tail
   let C := CanonicalPairedInverse.grid (n + 4) (T + 1)
   have hC : SelfVis (n + 4) C := CanonicalPairedInverse.grid_visible (n + 4) (T + 1)
   have hhC : h ≤ C := hroom.le.trans (ofOrd_le_ofOrd.mpr (le_trans
-    (by gcongr; dsimp [T]; omega) le_self_add))
+    (by gcongr; dsimp only [T]; omega) le_self_add))
   have hfC (e : (cut (D := D) n).below ((cut (D := D) n).cell c)) : u e.1 ≤ C := by
     rw [huface]
     change AlignedCutEncoding.encode (fun e => a.val (occurrence (D := D) n e.1))
@@ -793,7 +793,7 @@ theorem exists_owner_capped_lift
       · rw [hb]; exact bot_le
       · rw [he]
         exact ofOrd_le_ofOrd.mpr ((code_add_lt_mul
-          (Nat.cast_lt.mpr (by dsimp [T]; omega)) n).le.trans le_self_add)
+          (Nat.cast_lt.mpr (by dsimp only [T]; omega)) n).le.trans le_self_add)
   let v : Cell (cut (D := D) n) → ExtOrd := fun d => min (u d) C
   have hv : RespectsSemantics (cutRows sem n) v :=
     ((hu.toBelow (A, (n + 4))).cap hC).toRespects
@@ -1875,13 +1875,13 @@ theorem exists_owner_capped_lift
   have hroom : h < ofOrd (Ordinal.omega0 * tail) := by
     rw [hBeq]
     exact ofOrd_lt_ofOrd.mpr (code_add_lt_mul
-      (Nat.cast_lt.mpr (by dsimp [tail]; omega)) _)
+      (Nat.cast_lt.mpr (by dsimp only [tail]; omega)) _)
   let S := RelativePrefixEncoding.inventory pp δ
   let T := S.card + tail
   let C := CanonicalPairedInverse.grid 3 (T + 1)
   have hC : SelfVis 3 C := CanonicalPairedInverse.grid_visible 3 (T + 1)
   have hhC : h ≤ C := hroom.le.trans (ofOrd_le_ofOrd.mpr (le_trans
-    (by gcongr; dsimp [T]; omega) le_self_add))
+    (by gcongr; dsimp only [T]; omega) le_self_add))
   have hfC (e : (cut (D := D)).below ((cut (D := D)).cell c)) : u e.1 ≤ C := by
     rw [huface]
     change AlignedCutEncoding.encode (fun e => a.val (occurrence (D := D) e.1))
@@ -1895,7 +1895,7 @@ theorem exists_owner_capped_lift
       · rw [hb]; exact bot_le
       · rw [he]
         exact ofOrd_le_ofOrd.mpr ((code_add_lt_mul
-          (Nat.cast_lt.mpr (by dsimp [T]; omega)) n).le.trans le_self_add)
+          (Nat.cast_lt.mpr (by dsimp only [T]; omega)) n).le.trans le_self_add)
   let v : Cell (cut (D := D)) → ExtOrd := fun d => min (u d) C
   have hv : RespectsSemantics (cutRows sem) v :=
     ((hu.toBelow (A, 3)).cap hC).toRespects

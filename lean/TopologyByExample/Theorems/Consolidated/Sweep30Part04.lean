@@ -493,8 +493,8 @@ theorem hedgehog_contractible : ContractibleSpace Spaces.CountableMetricHedgehog
       exact ⟨mul_nonneg t.property.1 hxi.1, by nlinarith [t.property.1, t.property.2, hxi.1, hxi.2]⟩
     · change (t : ℝ) * x.val i = 0 ∨ (t : ℝ) * x.val j = 0
       rcases x.property.2 i j hij with h | h
-      · exact Or.inl (by simp [h])
-      · exact Or.inr (by simp [h])
+      · exact Or.inl (by simp only [mem_ofPred_eq, ne_eq, h, mul_zero])
+      · exact Or.inr (by simp only [mem_ofPred_eq, ne_eq, h, mul_zero])
   let heq : ContinuousMap.HomotopyEquiv H Unit :=
     { toFun := ContinuousMap.const H ()
       invFun := ContinuousMap.const Unit z0
@@ -1841,8 +1841,8 @@ theorem dyadicL2_separable : SeparableSpace DyadicL2Group := by
       have hnot : ¬n < N := by simpa only [not_lt, Finset.mem_range] using hn
       simp [hnot]⟩, fun n ↦ by
       by_cases h : n < N
-      · exact ⟨f ⟨n, h⟩, by simp [h]⟩
-      · exact ⟨0, by simp [h]⟩⟩
+      · exact ⟨f ⟨n, h⟩, by simp only [h, ↓reduceDIte]⟩
+      · exact ⟨0, by simp only [h, ↓reduceDIte, Int.cast_zero, zero_div]⟩⟩
   let D : Set DyadicL2Group := ⋃ N : ℕ, range (finPt N)
   have hDc : D.Countable := countable_iUnion fun N ↦ countable_range _
   refine ⟨⟨D, hDc, ?_⟩⟩
@@ -1918,7 +1918,7 @@ theorem dyadicL2_totallyDisconnected : TotallyDisconnectedSpace DyadicL2Group :=
   have himg : g '' s ⊆ range ((↑) : ℤ → ℝ) := by
     rintro _ ⟨z, _, rfl⟩
     obtain ⟨k, hk⟩ := mem_dyadicL2Subgroup.1 z.property n
-    exact ⟨k, by dsimp [g]; rw [hk, mul_div_cancel₀ _ (by positivity)]⟩
+    exact ⟨k, by dsimp only [g]; rw [hk, mul_div_cancel₀ _ (by positivity)]⟩
   have hconn : IsPreconnected (g '' s) := hs.image g hg.continuousOn
   have heq : g x = g y := by
     by_contra hne
@@ -1972,8 +1972,8 @@ def dyadicPrefix (f : ℕ → ℤ) (N : ℕ) : DyadicL2Group :=
     have hnot : ¬n < N := by simpa only [not_lt, Finset.mem_range] using hn
     simp [hnot]⟩, fun n ↦ by
     by_cases h : n < N
-    · exact ⟨f n, by simp [h]⟩
-    · exact ⟨0, by simp [h]⟩⟩
+    · exact ⟨f n, by simp only [h, ↓reduceIte]⟩
+    · exact ⟨0, by simp only [h, ↓reduceIte, Int.cast_zero, zero_div]⟩⟩
 
 private theorem dyadicPrefix_apply (f : ℕ → ℤ) (N n : ℕ) :
     (dyadicPrefix f N).val n = if n < N then (f n : ℝ) / (2 : ℝ) ^ n else 0 := rfl
@@ -1993,7 +1993,7 @@ private theorem dyadicL2_step {U : Set DyadicL2Group} (hUball : U ⊆ Metric.bal
       (dyadicPrefix (Function.update f N (M : ℤ)) (N + 1)).val N
     have hval : (dyadicPrefix (Function.update f N (M : ℤ)) (N + 1)).val N = 1 := by
       rw [dyadicPrefix_apply, ite_eq_left (Nat.lt_succ_self N), Function.update_self]
-      dsimp [M]; push_cast
+      dsimp only [Int.natCast_pow, Nat.cast_ofNat, M]; push_cast
       exact div_self (by positivity)
     rw [hval, Real.norm_eq_abs, abs_one] at hcoord
     linarith
@@ -2287,7 +2287,7 @@ theorem rigidAttachment_countableDimensional {K : Type*} [TopologicalSpace K]
             have h3 : Topology.IsInducing (fun x : S (n + 1) ↦ x.val.val.2) :=
               Topology.IsInducing.of_comp (continuous_snd.comp (continuous_subtypeVal.comp
                 continuous_subtypeVal)) ((continuous_const (y := d n)).prodMk continuous_id)
-                (by simpa [Function.comp_def, hval] using h1)
+                (by simpa only [id_eq, comp_def, isInducing_const_prod, hval] using h1)
             have h4 : Topology.IsInducing
                 (fun z : ℕ → I ↦ (RigidAttachmentsConstruction.squareDenseSeq n, z)) :=
               (Function.LeftInverse.isClosedEmbedding
@@ -2371,12 +2371,12 @@ theorem rigidAttachment_pathPreconnected {K : Type*} [TopologicalSpace K]
             rintro _ ⟨t, ht, rfl⟩
             rcases (γ t).property with h0 | ⟨k, hk, _⟩
             · exact (hnz t ht h0).elim
-            · exact ⟨k, by dsimp [g]; rw [hk]⟩
+            · exact ⟨k, by dsimp only [g]; rw [hk]⟩
           have hg_ord : (g '' S).OrdConnected := (hSconn.image g hg_cont.continuousOn).ordConnected
           intro t ht
           apply Subtype.ext
           by_contra hne
-          have h1mem : (d₀ n : ℝ) ∈ g '' S := ⟨1, ht₀_lt, by simp [g, y₁]⟩
+          have h1mem : (d₀ n : ℝ) ∈ g '' S := ⟨1, ht₀_lt, by simp only [Path.target, g, y₁]⟩
           have htmem : g t ∈ g '' S := ⟨t, ht, rfl⟩
           have hne' : min (g t) (d₀ n : ℝ) < max (g t) (d₀ n : ℝ) :=
             min_lt_max.2 (by rcases lt_or_gt_of_ne hne with h | h <;> tauto)
@@ -2403,7 +2403,7 @@ theorem rigidAttachment_pathPreconnected {K : Type*} [TopologicalSpace K]
         let ψ : I → RigidAttachment K d := fun s ↦
           ⟨(d n, (γ (φ s)).val.2), by
             by_cases hs0 : (s : ℝ) = 0
-            · have hφ0 : φ s = t₀ := Subtype.ext (by simp [φ, hs0])
+            · have hφ0 : φ s = t₀ := Subtype.ext (by simp only [hs0, zero_mul, add_zero, φ])
               rw [hφ0]; exact Or.inl ht₀Z
             · have hspos : 0 < (s : ℝ) := lt_of_le_of_ne s.property.1 (Ne.symm hs0)
               have hφgt : (t₀ : ℝ) < (φ s : ℝ) := by
@@ -2419,15 +2419,15 @@ theorem rigidAttachment_pathPreconnected {K : Type*} [TopologicalSpace K]
             (continuous_subtypeVal.comp (γ.continuous.comp hφ_cont)))).subtype_mk _
         have hψ0 : ψ 0 = RigidAttachment.baseIncl x.val.1 := by
           apply Subtype.ext
-          have hφ0 : φ 0 = t₀ := Subtype.ext (by simp [φ])
+          have hφ0 : φ 0 = t₀ := Subtype.ext (by simp only [Icc.coe_zero, zero_mul, add_zero, φ])
           refine Prod.ext hxn.symm ?_
           change (γ (φ 0)).val.2 = 0
           rw [hφ0]
           exact ht₀Z
         have hψ1 : ψ 1 = x := by
           apply Subtype.ext
-          have hφ1 : φ 1 = 1 := Subtype.ext (by simp [φ])
-          exact Prod.ext hxn.symm (by simp [ψ, hφ1, y₁])
+          have hφ1 : φ 1 = 1 := Subtype.ext (by simp only [Icc.coe_one, one_mul, add_sub_cancel, φ])
+          exact Prod.ext hxn.symm (by simp only [hφ1, Path.target, y₁, ψ])
         exact ⟨⟨⟨ψ, hψ_cont⟩, hψ0, hψ1⟩⟩
   refine ⟨fun x y ↦ ?_⟩
   have h1 : Joined (RigidAttachment.baseIncl (d := d) x.val.1) x := hjoin_base x
@@ -2762,7 +2762,7 @@ theorem paDouble_not_fpp : ¬FixedPointProperty PseudoArcDouble := fun hfpp ↦ 
     · have : z.val.1.1 = 1 := by simpa only [paEmb0, paB] using congrArg (fun u ↦ u.1.1) hp.symm
       linarith
   · have hwp : paWeight p = 0 := by
-      have : -paWeight p = 0 := by simpa [paEmb1, hz0] using congrArg Prod.snd hp
+      have : -paWeight p = 0 := by simpa only [neg_eq_zero, paEmb1, hz0] using congrArg Prod.snd hp
       linarith
     rcases (paWeight_eq_zero_iff p).1 hwp with rfl | rfl
     · have : z.val.1.1 = 1 := by simpa [paEmb1, paA] using congrArg (fun u ↦ u.1.1) hp.symm
@@ -2799,8 +2799,8 @@ private theorem paDouble_const_in_branch (γ : C(I, PseudoArcDouble)) (a b : I)
       TotallyPathDisconnectedSpace.eq_of_joined _ _ ⟨⟨⟨q, hq_cont⟩, rfl, rfl⟩⟩
     have hval := congrArg paEmb0 heq
     rw [hq_eq 0, hq_eq 1] at hval
-    have hseg0 : seg 0 = a := Subtype.ext (by simp [seg])
-    have hseg1 : seg 1 = t := Subtype.ext (by simp [seg])
+    have hseg0 : seg 0 = a := Subtype.ext (by simp only [Icc.coe_zero, zero_mul, add_zero, seg])
+    have hseg1 : seg 1 = t := Subtype.ext (by simp only [Icc.coe_one, one_mul, add_sub_cancel, seg])
     rw [hseg0, hseg1] at hval
     exact Subtype.ext hval.symm
   · let q : I → PA := fun s ↦ (h1 (seg s) (hseg_range s).1 (hseg_range s).2).choose
@@ -2814,8 +2814,8 @@ private theorem paDouble_const_in_branch (γ : C(I, PseudoArcDouble)) (a b : I)
       TotallyPathDisconnectedSpace.eq_of_joined _ _ ⟨⟨⟨q, hq_cont⟩, rfl, rfl⟩⟩
     have hval := congrArg paEmb1 heq
     rw [hq_eq 0, hq_eq 1] at hval
-    have hseg0 : seg 0 = a := Subtype.ext (by simp [seg])
-    have hseg1 : seg 1 = t := Subtype.ext (by simp [seg])
+    have hseg0 : seg 0 = a := Subtype.ext (by simp only [Icc.coe_zero, zero_mul, add_zero, seg])
+    have hseg1 : seg 1 = t := Subtype.ext (by simp only [Icc.coe_one, one_mul, add_sub_cancel, seg])
     rw [hseg0, hseg1] at hval
     exact Subtype.ext hval.symm
 
@@ -2956,13 +2956,13 @@ private theorem paDouble_no_zero_crossing (γ : C(I, PseudoArcDouble)) {t₀ : I
     have hlt' : a < t₀ := lt_of_le_of_ne hat₀ fun h ↦ ht₀ (h ▸ haZ)
     have hEq := hconst_half a t₀ hlt' (fun t hat htt₀ hz ↦ not_le_of_gt hat (hamax ⟨hz, htt₀.le⟩))
       (fun t _ _ ↦ paDouble_mem_branch_of_sign)
-    exact ht₀ (by simpa [zf, ← hEq] using haZ)
+    exact ht₀ (by simpa only [← hEq, mem_ofPred_eq, zf] using haZ)
   · obtain ⟨b, ⟨hbZ, ht₀b⟩, hbmin⟩ := (hZcl.inter isClosed_Ici).isCompact.exists_isLeast
       ⟨z₀, hz₀, hgt.le⟩
     have hlt' : t₀ < b := lt_of_le_of_ne ht₀b fun h ↦ ht₀ (h.symm ▸ hbZ)
     have hEq := hconst_half t₀ b hlt' (fun t ht₀t htb hz ↦ not_le_of_gt htb (hbmin ⟨hz, ht₀t.le⟩))
       (fun t _ _ ↦ paDouble_mem_branch_of_sign)
-    exact ht₀ (by simpa [zf, hEq] using hbZ)
+    exact ht₀ (by simpa only [hEq, mem_ofPred_eq, zf] using hbZ)
 
 /-- `PseudoArcDouble` is totally path-disconnected. -/
 theorem paDouble_totallyPathDisconnected : TotallyPathDisconnectedSpace PseudoArcDouble := by
@@ -2973,10 +2973,10 @@ theorem paDouble_totallyPathDisconnected : TotallyPathDisconnectedSpace PseudoAr
   · have hpt_of_z0 : ∀ w : PseudoArcDouble, w.val.2 = 0 →
         w.val = ((0, 0), 0) ∨ w.val = ((1, 0), 0) := fun w hw0 ↦ by
       rcases w.property with ⟨q, hq⟩ | ⟨q, hq⟩
-      · have hwp : paWeight q = 0 := by simpa [paEmb0, hw0] using congrArg Prod.snd hq
+      · have hwp : paWeight q = 0 := by simpa only [paEmb0, hw0] using congrArg Prod.snd hq
         rcases (paWeight_eq_zero_iff q).1 hwp with rfl | rfl
-        · left; simpa [paEmb0, paA, paWeight] using hq.symm
-        · right; simpa [paEmb0, paB, paWeight] using hq.symm
+        · left; simpa only [paEmb0, paA, paWeight, dist_self, zero_mul] using hq.symm
+        · right; simpa only [paEmb0, paB, paWeight, dist_self, mul_zero] using hq.symm
       · have hwp : paWeight q = 0 := by
           have : -paWeight q = 0 := by simpa [paEmb1, hw0] using congrArg Prod.snd hq
           linarith
@@ -2992,8 +2992,8 @@ theorem paDouble_totallyPathDisconnected : TotallyPathDisconnectedSpace PseudoAr
         (continuous_subtypeVal.comp p.continuous)))
     have hx_eq : u.val.1.1 = v.val.1.1 := by
       by_contra hne
-      have hu : u.val.1.1 ∈ range (fun t : I ↦ (p t).val.1.1) := ⟨0, by simp⟩
-      have hv : v.val.1.1 ∈ range (fun t : I ↦ (p t).val.1.1) := ⟨1, by simp⟩
+      have hu : u.val.1.1 ∈ range (fun t : I ↦ (p t).val.1.1) := ⟨0, by simp only [Path.source]⟩
+      have hv : v.val.1.1 ∈ range (fun t : I ↦ (p t).val.1.1) := ⟨1, by simp only [Path.target]⟩
       have h12 : (1 / 2 : ℝ) ∈ range (fun t : I ↦ (p t).val.1.1) := by
         have hu' : u.val.1.1 = 0 ∨ u.val.1.1 = 1 := by simpa using hrange hu
         have hv' : v.val.1.1 = 0 ∨ v.val.1.1 = 1 := by simpa using hrange hv
@@ -3267,7 +3267,7 @@ private theorem qTree_active_at_depth (x : BranchingTree.Space) (j : BranchingTr
     have hu : x.val u ≠ 0 :=
       (BranchingTree.parent_eq x hj).trans_ne
         (mul_pos (BranchingTree.scale_pos _) (BranchingTree.attach_pos _)).ne'
-    exact ih hu (by simp at hn he; omega)
+    exact ih hu (by simp only [List.length_cons] at hn he; omega)
 
 private theorem qTree_exists_child {x : BranchingTree.Space} {w : BranchingTree.Word}
     (hw : x.val w ≠ 0)
@@ -3657,7 +3657,7 @@ theorem not_coveringDimLe_fin_pa (n : ℕ) :
       · simp only [ne_eq, h, not_false_eq_true, update_of_ne, ← congrFun hx j, q, x']
     have hU := hVU i.castSucc (hyW x' hqx')
     simp only [U, Fin.lastCases_castSucc, x'] at hU
-    exact hU.1 (by simp)
+    exact hU.1 (by simp only [update_self])
   have hW_one : ∀ (i : Fin d) (k : Fin (d + 1)) (y : Fin d → I),
       i.castSucc < k → y i = 1 → y ∉ W k := fun i k y hik hy1 hyW ↦ by
     obtain ⟨x, hx⟩ := hq_surj y
@@ -3669,9 +3669,9 @@ theorem not_coveringDimLe_fin_pa (n : ℕ) :
     have hU := hVU k (hyW x' hqx')
     refine Fin.lastCases (fun hU' _ ↦ ?_) (fun j hU' hlt ↦ ?_) k hU hik
     · simp only [U, Fin.lastCases_last, x'] at hU'
-      exact hU' i (by simp)
+      exact hU' i (by simp only [update_self])
     · simp only [U, Fin.lastCases_castSucc, x'] at hU'
-      exact hU'.2 i (Fin.castSucc_lt_castSucc_iff.1 hlt) (by simp)
+      exact hU'.2 i (Fin.castSucc_lt_castSucc_iff.1 hlt) (by simp only [update_self])
   obtain ⟨y, hallW⟩ := cube_upper_triangular_all_mem W hWo hWcov hW_zero hW_one
   obtain ⟨x, rfl⟩ := hq_surj y
   have hxV : {k : Fin (d + 1) | x ∈ V k} = univ := eq_univ_of_forall fun k ↦ hallW k x rfl
@@ -3858,7 +3858,7 @@ theorem irrPlane_dimAtMostOne : DimAtMostOneSpace IrrationalCoordinatePlane := b
         (Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal)
     by_cases hn : n % 2 = 0
     · refine zeroDim_of_embedding_plane (A := {r}) (B := Qᶜ) hemb
-        (dense_compl_singleton r) (by simpa using hQ) ?_
+        (dense_compl_singleton r) (by simpa only [compl_compl] using hQ) ?_
       rintro _ ⟨p, rfl⟩
       have hp : p.val.val.val.1 = r := by
         simpa only [piece, hn, ite_true, mem_ofPred_eq] using p.property
@@ -3867,7 +3867,7 @@ theorem irrPlane_dimAtMostOne : DimAtMostOneSpace IrrationalCoordinatePlane := b
       · exact h
       · exact absurd (hp ▸ hrQ) h
     · refine zeroDim_of_embedding_plane (A := Qᶜ) (B := {r}) hemb
-        (by simpa using hQ) (dense_compl_singleton r) ?_
+        (by simpa only [compl_compl] using hQ) (dense_compl_singleton r) ?_
       rintro _ ⟨p, rfl⟩
       have hp : p.val.val.val.2 = r := by
         simpa only [piece, hn, ite_false, mem_ofPred_eq] using p.property

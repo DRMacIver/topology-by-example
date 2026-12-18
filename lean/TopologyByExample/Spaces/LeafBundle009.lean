@@ -142,7 +142,7 @@ variable [TopologicalSpace Z]
 instance instTopologicalSpace : TopologicalSpace (CountableDenseExtension Z) where
   IsOpen s := IsOpen (trZ s) ∧ ((trZ s).Nonempty → (trN s)ᶜ.Finite)
   isOpen_univ := by
-    refine ⟨?_, by simp [trN]⟩
+    refine ⟨?_, by simp only [trN, mem_univ, ofPred_true, compl_univ, finite_empty, implies_true]⟩
     have : trZ (univ : Set (CountableDenseExtension Z)) = univ := by ext; simp only [mem_trZ,
         mem_univ]
     rw [this]; exact isOpen_univ
@@ -266,10 +266,10 @@ instance countablePiWeight : CountablePiWeight (CountableDenseExtension Z) := by
     exact ⟨isOpen_singleton_ofNat n, singleton_nonempty _⟩
   · intro U hU ⟨x, hx⟩
     induction x using ind with
-    | hn n => exact ⟨_, ⟨n, rfl⟩, by simpa using hx⟩
+    | hn n => exact ⟨_, ⟨n, rfl⟩, by simpa only [singleton_subset_iff] using hx⟩
     | hz z =>
       obtain ⟨N, hN⟩ := exists_mem_ofNat hU hx
-      exact ⟨_, ⟨N, rfl⟩, by simpa using hN N le_rfl⟩
+      exact ⟨_, ⟨N, rfl⟩, by simpa only [singleton_subset_iff] using hN N le_rfl⟩
 
 /-- The extension of a nonempty space has a nontrivial convergent sequence. -/
 instance hasNontrivialConvergentSequence [Nonempty Z] :
@@ -815,7 +815,7 @@ theorem isWeakOpen_coord {k : ℕ} {O : Set ℝ} (hO : IsOpen O) :
 @[instance_reducible]
 def absorbingWeakTopology : TopologicalSpace SimplexPt where
   IsOpen U := IsWeakOpen U ∧ ∀ n : ℕ, vertex (n + 1) ∈ U → (face n \ U).Finite
-  isOpen_univ := ⟨isWeakOpen_univ, fun _ _ ↦ by simp⟩
+  isOpen_univ := ⟨isWeakOpen_univ, fun _ _ ↦ by simp only [sdiff_univ, finite_empty]⟩
   isOpen_inter U V hU hV :=
     ⟨isWeakOpen_inter hU.1 hV.1, fun n ⟨hnU, hnV⟩ ↦ by
       rw [sdiff_inter]
@@ -1123,12 +1123,12 @@ theorem not_locallyHausdorffSpace : ¬ LocallyHausdorffSpace InfiniteSimplexWeak
           have h1 : r' ≤ (1 - t.val) / 2 := (min_le_right _ _).trans (min_le_right _ _)
           linarith [s.property.2]⟩
     have hg_inj : Function.Injective g := fun a b hab ↦
-      Subtype.ext (by have := congrArg Subtype.val hab; dsimp [g] at this; linarith)
+      Subtype.ext (by have := congrArg Subtype.val hab; dsimp only [g] at this; linarith)
     have hgsub : range g ⊆ seg ⁻¹' (embed 1 ⁻¹' (toX ⁻¹' (V₂ ∩ U))) := by
       rintro _ ⟨s, rfl⟩
       apply hball
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      dsimp [g]; rw [add_sub_cancel_left, abs_of_pos s.property.1]
+      dsimp only [g]; rw [add_sub_cancel_left, abs_of_pos s.property.1]
       exact lt_of_lt_of_le s.property.2 ((min_le_left _ _).trans (le_of_lt (half_lt_self hr)))
     have hinf_r' : (univ : Set (Ioo (0 : ℝ) r')).Infinite :=
       Set.infinite_univ_iff.2 (Set.Ioo_infinite hr').to_subtype
@@ -1303,7 +1303,7 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
       have hv_le1 : v.val i ≤ 1 := by
         have := Finset.single_le_sum (fun j _ ↦ v.property.1 j) (Finset.mem_univ i)
         linarith [v.property.2]
-      have hdiff : w i - v.val i = α * (1 / (n + 1 : ℝ) - v.val i) := by dsimp [w]; ring
+      have hdiff : w i - v.val i = α * (1 / (n + 1 : ℝ) - v.val i) := by dsimp only [w]; ring
       rw [hdiff, abs_mul, abs_of_pos hα_pos]
       have hbound : |1 / (n + 1 : ℝ) - v.val i| ≤ 1 := by
         rw [abs_le]
@@ -1393,7 +1393,7 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
     rw [embed_apply]
     split_ifs with hi
     · exact ⟨qVec ⟨i, hi⟩, rfl⟩
-    · exact ⟨0, by simp⟩
+    · exact ⟨0, by simp only [Rat.cast_zero]⟩
   exact ⟨⟨D, hD_count, hD_dense⟩⟩
 
 /-- The second player wins the Rothberger game with full history (dovetailing over the finite
@@ -1475,8 +1475,8 @@ theorem wins_history : CoverGames.Wins .point .one .history InfiniteSimplexWeak 
         obtain ⟨j, hj⟩ := henum_surj hfin (ofX z) ⟨hkf, hzW⟩
         let m : ℕ := Nat.pair k j
         let n : ℕ := 2 * m + 1
-        have hodd : ¬ (n % 2 = 0) := by dsimp [n]; omega
-        have hdiv : n / 2 = m := by dsimp [n]; omega
+        have hodd : ¬ (n % 2 = 0) := by dsimp only [n]; omega
+        have hdiv : n / 2 = m := by dsimp only [n]; omega
         have hunpair : Nat.unpair m = (k, j) := Nat.unpair_pair k j
         let W' := pick (U n) z
         refine ⟨W', mem_iUnion.2 ⟨n, ?_⟩, singleton_subset_iff.2 (hpick_mem (hU n) z).2⟩
@@ -1537,7 +1537,7 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
   let vz' : StdSimplex (N + 1) :=
     ⟨fun i ↦ if i = Fin.last (N + 1) then 1 else 0,
       fun i ↦ by dsimp only; split_ifs <;> norm_num,
-      by simp⟩
+      by simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]⟩
   have hvx'_embed : embed (N + 1) vx' = ofX x := by rw [embed_stdInc, hvx]
   have hvy'_embed : embed (N + 1) vy' = ofX y := by rw [embed_stdInc, hvy]
   have hvz'_embed : embed (N + 1) vz' = vertex (N + 1) := by
@@ -1630,7 +1630,7 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
     apply Subtype.ext; funext i
     dsimp only [one_div, Icc.coe_one, γ₀Fun, γ₀]
     rw [ite_eq_right_iff.2 (by norm_num)]
-    simp; ring
+    simp only [mul_one, sub_self, zero_mul, add_zero]; ring
   have hγ0 : toX (embed (N + 1) (γ₀ 0)) = x := by
     rw [hγ₀_0, hvx'_embed]
   have hγ1 : toX (embed (N + 1) (γ₀ 1)) = y := by
@@ -2228,7 +2228,7 @@ private theorem small_to_large {f : MixedLimits → MixedLimits} (hf : Continuou
   let B := g ⁻¹' range (fun n ↦ f (dot (.inl n)))
   have hb : B.Countable := (countable_range _).preimage (show Function.Injective g by
     intro x y he
-    simpa [g] using he)
+    simpa only [dot.injEq, Sum.inr.injEq, g] using he)
   have ho := (large_patch b B hb).preimage hf
   obtain ⟨n, hn⟩ := (ho.2.1 a (Or.inl h)).exists_notMem
   rcases not_not.mp hn with he | ⟨r, hr, he⟩
@@ -2252,7 +2252,7 @@ private theorem large_to_small {f : MixedLimits → MixedLimits} (hf : Continuou
   · exact he
   rcases hr n with he | ⟨k, hk, he⟩
   · exact he
-  exact (hk (show k = n by simpa using he.trans hn.symm)).elim
+  exact (hk (show k = n by simpa only [dot.injEq, Sum.inl.injEq] using he.trans hn.symm)).elim
 
 /-- Maps between the two kinds of limits are constant. -/
 theorem forced (e : MixedLimits) :
@@ -2598,7 +2598,7 @@ theorem fails : ¬ CountablyMetacompactSpace Space := by
     have hn := mt he.mpr hm
     simp only [value, ne_eq, point, hm, ↓reduceIte, spike, mem_singleton_iff,
         show j ≠ (f k).2 from hn, x]
-  exact (show x ∉ ⋂ n, G n by simp [he]) hx
+  exact (show x ∉ ⋂ n, G n by simp only [he, mem_empty_iff_false, not_false_eq_true]) hx
 
 end TopologyByExample.MarkedSupports
 
@@ -2665,7 +2665,7 @@ theorem not_normal : ¬ NormalSpace Space := by
     exact ⟨b, fun h ↦ hb (Or.inl h), fun a h ↦ hb (Or.inr (mem_iUnion.mpr ⟨a, h⟩))⟩
   obtain ⟨C, hC⟩ := finite_test hv (hV (in_side Aᶜ hba))
   obtain ⟨a, ha, hac⟩ := not_subset.mp (show ¬A ⊆ C from fun h ↦ hi (C.finite_toSet.subset h))
-  let x := point {a, b} (by simp) (insert_nonempty _ _)
+  let x := point {a, b} (by simp only [countable_insert, countable_singleton]) (insert_nonempty _ _)
   refine disjoint_left.mp hd' (hb ⟨a, ha⟩ x ?_) (hC x ?_)
   · intro j hj
     have hne : j ≠ b := fun e ↦ hbb ⟨a, ha⟩ (e ▸ hj)

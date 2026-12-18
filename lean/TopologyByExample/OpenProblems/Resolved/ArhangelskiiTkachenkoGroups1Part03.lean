@@ -568,7 +568,7 @@ theorem circHom_comb_injective {e : Γ → ℝ} {h : Req Γ → Γ} (hh : Inject
 
 /-- Each generator lies in the group. -/
 theorem gen_mem (e : Γ → ℝ) (h : Req Γ → Γ) (ρ : Req Γ) : gen e h ρ ∈ (comb e h).range :=
-  ⟨Finsupp.single ρ 1, by simp [comb]⟩
+  ⟨Finsupp.single ρ 1, by simp only [comb, Finsupp.linearCombination_single, one_smul]⟩
 
 /-- Every countable subset of the group is closed. -/
 theorem isClosed_of_countable [Uncountable Γ] {e : Γ → ℝ} {h : Req Γ → Γ} (hh : Injective h)
@@ -927,7 +927,7 @@ include L in
 /-- Every index has a larger one. -/
 theorem exists_gt (b : I) : ∃ i, b < i := by
   obtain ⟨φ, p, i, -, -, -, hsupp⟩ := L.limit (seq b) (seq_injective b)
-  exact ⟨i, hsupp 0 b (by simp [support_seq])⟩
+  exact ⟨i, hsupp 0 b (by simp only [support_seq, Finset.mem_singleton])⟩
 
 /-- The Banakh–Ravsky topology `σ`: the coarsest topology finer than `τ` in which every
 translate of the cone is open. -/
@@ -1244,7 +1244,7 @@ theorem PosTop.add {x y : I →₀ ℤ} (hx : PosTop x) (hy : PosTop y) : PosTop
   rcases lt_trichotomy m m' with h | rfl | h
   · exact ⟨m', by simp [hmz m' h, hm'], fun k hk => by simp [hmz k (h.trans hk), hm'z k hk]⟩
   · exact ⟨m, by simp only [Finsupp.add_apply]; omega,
-      fun k hk => by simp [hmz k hk, hm'z k hk]⟩
+      fun k hk => by simp only [Finsupp.coe_add, Pi.add_apply, hmz k hk, hm'z k hk, add_zero]⟩
   · exact ⟨m, by simp [hm'z m h, hm], fun k hk => by simp [hmz k hk, hm'z k (h.trans hk)]⟩
 
 /-- If `x` has positive top coordinate at `m`, every nonzero coordinate of `x` is at most `m`. -/
@@ -1265,8 +1265,8 @@ def coneT : AddSubmonoid (I →₀ ℤ) where
   add_mem' := by
     rintro x y (rfl | hx) (rfl | hy)
     · exact Or.inl (add_zero 0)
-    · exact Or.inr (by simpa using hy)
-    · exact Or.inr (by simpa using hx)
+    · exact Or.inr (by simpa only [zero_add] using hy)
+    · exact Or.inr (by simpa only [add_zero] using hx)
     · exact Or.inr (hx.add hy)
 
 /-- Membership in the positive cone. -/
@@ -1295,7 +1295,7 @@ theorem le_of_mem_support_of_add_eq_single {x y : I →₀ ℤ} (hx : x ∈ cone
   have hkm := le_of_posTop hmz hk
   have hym : y m = -x m := by have := hval m (hlt.trans_le hkm); omega
   rcases hy with rfl | ⟨m', hm', hm'z⟩
-  · simp at hym; omega
+  · simp only [Finsupp.coe_zero, Pi.zero_apply, zero_eq_neg] at hym; omega
   have hmm' : m ≤ m' := le_of_posTop hm'z (by omega)
   rcases hmm'.eq_or_lt with rfl | hlt'
   · omega
@@ -1313,7 +1313,7 @@ theorem countable_setOf_support_le {i₀ : I} (h : (Iic i₀).Countable) :
   intro z hz w hw hzw
   ext k
   by_cases hk : k ≤ i₀
-  · simpa using DFunLike.congr_fun hzw ⟨k, hk⟩
+  · simpa only [Finsupp.subtypeDomain_apply] using DFunLike.congr_fun hzw ⟨k, hk⟩
   · rw [Finsupp.notMem_support_iff.1 fun h => hk (hz k h),
       Finsupp.notMem_support_iff.1 fun h => hk (hw k h)]
 
@@ -1805,8 +1805,8 @@ theorem isOpen_leadSet (c : ZMod 3) : IsOpen (leadSet c) := by
   rw [isOpen_iff_mem_nhds]
   rintro f ⟨β, hβ, hlt⟩
   obtain ⟨α, hα⟩ := exists_gt β
-  exact mem_nhdsF.2 ⟨α, fun y hy ↦ ⟨β, by simp [hβ, hy β hα],
-    fun γ hγ ↦ by simp [hlt γ hγ, hy γ (hγ.trans hα)]⟩⟩
+  exact mem_nhdsF.2 ⟨α, fun y hy ↦ ⟨β, by simp only [coe_add, Pi.add_apply, hβ, hy β hα, add_zero],
+    fun γ hγ ↦ by simp only [coe_add, Pi.add_apply, hlt γ hγ, hy γ (hγ.trans hα), add_zero]⟩⟩
 
 theorem single_mem_leadSet (α : Omega1) (c : ZMod 3) : single α c ∈ leadSet c :=
   ⟨α, by simp, fun γ hγ ↦ by simp [hγ.ne']⟩
@@ -1835,7 +1835,7 @@ theorem not_isGDeltaPreserving_F : ¬ IsGDeltaPreserving F := by
   rw [sUnion_singleton] at hPcl
   obtain ⟨α, hα⟩ := mem_nhdsF.1 ((isOpen_of_isGδ isPSpace_F hPδ).mem_nhds h0P)
   have h2 : single α 2 ∈ closure (leadSet 1) :=
-    hPcl (by simpa using hα _ (single_mem_level α 2))
+    hPcl (by simpa only [zero_add] using hα _ (single_mem_level α 2))
   obtain ⟨f, hf2, hf1⟩ := mem_closure_iff.1 h2 _ (isOpen_leadSet 2) (single_mem_leadSet α 2)
   exact disjoint_left.1 disjoint_leadSet hf1 hf2
 
@@ -1848,8 +1848,8 @@ abbrev G : Type := ℕ →₀ F
 def block (k : ℕ) (α : Omega1) : AddSubgroup G where
   carrier := {g | (∀ n, g n ∈ level α) ∧ ∀ n < k, g n = 0}
   add_mem' := fun {f g} hf hg ↦
-    ⟨fun n ↦ by simpa using (level α).add_mem (hf.1 n) (hg.1 n),
-      fun n hn ↦ by simp [hf.2 n hn, hg.2 n hn]⟩
+    ⟨fun n ↦ by simpa only [coe_add, Pi.add_apply] using (level α).add_mem (hf.1 n) (hg.1 n),
+      fun n hn ↦ by simp only [coe_add, Pi.add_apply, hf.2 n hn, hg.2 n hn, add_zero]⟩
   zero_mem' := ⟨fun _ ↦ (level α).zero_mem, fun _ _ ↦ rfl⟩
   neg_mem' := fun {g} hg ↦
     ⟨fun n ↦ by simpa using (level α).neg_mem (hg.1 n), fun n hn ↦ by simp [hg.2 n hn]⟩
@@ -1860,7 +1860,7 @@ theorem block_anti {k k' : ℕ} {α α' : Omega1} (hk : k ≤ k') (hα : α ≤ 
 
 theorem single_mem_block {k : ℕ} {α : Omega1} {y : F} (hy : y ∈ level α) :
     single k y ∈ block k α := by
-  refine ⟨fun n ↦ ?_, fun n hn ↦ by simp [hn.ne']⟩
+  refine ⟨fun n ↦ ?_, fun n hn ↦ by simp only [ne_eq, hn.ne', not_false_eq_true, single_eq_of_ne']⟩
   rw [single_apply]
   split_ifs
   · exact hy
@@ -2059,7 +2059,7 @@ theorem not_generates {I : Type} (hI : #I = ℵ₁) (A : Set (I → ℝ)) [Metri
   | zero => exact ⟨0, (), rfl⟩
   | add_left a ha y _ ih =>
     obtain ⟨n, x, rfl⟩ := ih
-    exact ⟨n + 1, ((1, ⟨a, ha⟩), x), by change (1 : ℤ) • a + _ = _; simp [W]⟩
+    exact ⟨n + 1, ((1, ⟨a, ha⟩), x), by change (1 : ℤ) • a + _ = _; simp only [one_smul, W]⟩
   | neg_add_cancel a ha y _ ih =>
     obtain ⟨n, x, rfl⟩ := ih
     exact ⟨n + 1, ((-1, ⟨a, ha⟩), x), by change (-1 : ℤ) • a + _ = _; simp [W]⟩
@@ -2474,7 +2474,7 @@ private def spanEv (X : Type) [TopologicalSpace X] : AddSubgroup (C(X, ℝ) → 
     simp only [Fin.append_left, Fin.append_right]
   neg_mem' := by
     rintro _ ⟨n, a, x, rfl⟩
-    exact ⟨n, -a, x, by simp [Finset.sum_neg_distrib]⟩
+    exact ⟨n, -a, x, by simp only [Pi.neg_apply, neg_smul, zsmul_eq_mul, Finset.sum_neg_distrib]⟩
 
 private abbrev EvalGroup (X : Type) [TopologicalSpace X] := Multiplicative (spanEv X)
 
@@ -2540,7 +2540,7 @@ private theorem joint_limit {B : Set Cantor} (hB : ¬ B.Countable)
     ⟨fun s hs h ↦ mem_cocountable.mpr (by
       rw [compl_sInter, sUnion_image]
       exact hs.biUnion (fun t ht ↦ mem_cocountable.mp (h t ht)))⟩
-  obtain ⟨y, -, hy⟩ := isLindelof_univ (f := map f L) (by simp)
+  obtain ⟨y, -, hy⟩ := isLindelof_univ (f := map f L) (by simp only [principal_univ, le_top])
   obtain ⟨F, hF, hfy⟩ := mapClusterPt_iff_ultrafilter.mp (show MapClusterPt y L f from hy)
   obtain ⟨a, -, ha⟩ := isCompact_univ.ultrafilter_le_nhds (F.map Subtype.val) (by simp)
   refine ⟨F, a, y, ha, hfy, hF (mem_cocountable.mpr ?_)⟩
@@ -2916,7 +2916,7 @@ private theorem compact_cover {I : Type} (hI : #I = ℵ₁)
     apply compact_box
     exact (hs t.1).mono fun i hi ↦ by
       by_contra hn
-      exact hi (by simp [r, hn])
+      exact hi (by simp only [hn, ↓reduceDIte, r])
   · intro g
     obtain ⟨a, ha⟩ := OmegaOne.bddAbove_of_countable (g.property.image e)
     let w (i : seg a) := ⌈|g.val i|⌉₊
@@ -3099,7 +3099,7 @@ private theorem cell_support (e : I ≃ Labels) (b : Index → I → ℕ)
   change x i ∈ (if (e i).1 = k then Icc (-(b j i : ℝ)) (b j i) else {marker e k j i}) at hc
   split at hc
   · exact hi (by simpa [zero] using hc)
-  · exact hi (by simpa [marker, off] using hc)
+  · exact hi (by simpa only [marker, off, ↓reduceIte, mem_singleton_iff] using hc)
 
 private def family (e : I ≃ Labels) (b : Index → I → ℕ) : Set (SigmaProduct I ℝ 0) :=
   {x | ∃ k j, x.val ∈ cell e b k j}
@@ -3510,7 +3510,7 @@ theorem isGδ_singleton_prod {Y : Type} [TopologicalSpace Y] (hX : ∀ x : X, Is
   exact ((hX p.1).preimage continuous_fst).inter ((hY p.2).preimage continuous_snd)
 
 theorem isGδ_singleton_of_countable [T1Space X] [Countable X] (x : X) : IsGδ ({x} : Set X) := by
-  simpa using (to_countable ({x}ᶜ : Set X)).isGδ_compl
+  simpa only [compl_compl] using (to_countable ({ x }ᶜ : Set X)).isGδ_compl
 
 theorem sigmaCompactSpace_of_countable [Countable X] [Nonempty X] : SigmaCompactSpace X := by
   obtain ⟨e, he⟩ := exists_surjective_nat X

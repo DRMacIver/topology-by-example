@@ -101,7 +101,7 @@ theorem source_visible (n : ℕ) : SelfVis 1 (source n) := by
   simpa only [Nat.cast_one] using (finitePart_mul_add n 1).ge
 
 theorem source_coded (n k : ℕ) : IsCodedLabel k (source n) :=
-  Or.inr ⟨n, 1, by omega, by simp [source]⟩
+  Or.inr ⟨n, 1, by omega, by simp only [source, Nat.cast_one]⟩
 
 noncomputable def row (c d : Fin 5) : ExtOrd :=
   match c.val with

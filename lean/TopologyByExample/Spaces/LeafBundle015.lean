@@ -299,7 +299,7 @@ private theorem homeomorph_piece_action (h : Point ≃ₜ Point) (n : ℕ) (b : 
       intro z
       have hz : piece m c z ∈ h '' (piece n b '' univ) := himg.symm ▸ ⟨z, mem_univ _, rfl⟩
       obtain ⟨p, ⟨x, -, rfl⟩, hp⟩ := hz
-      exact ⟨x, by simpa [hp] using h.symm_apply_apply (piece n b x)⟩
+      exact ⟨x, by simpa only [hp] using h.symm_apply_apply (piece n b x)⟩
     choose f hf using hmem
     choose g hg using hmem_inv
     let e : RigidSubtree n ≃ₜ RigidSubtree m :=
@@ -314,9 +314,9 @@ private theorem homeomorph_piece_action (h : Point ≃ₜ Point) (n : ℕ) (b : 
             rw [← hf (g z), ← hg z, h.apply_symm_apply]
           injection this
         continuous_toFun := (isOpenEmbedding_piece m c).isInducing.continuous_iff.2
-          (by simpa [Function.comp_def, hf] using h.continuous.comp (continuous_piece n b))
+          (by simpa only [comp_def, hf] using h.continuous.comp (continuous_piece n b))
         continuous_invFun := (isOpenEmbedding_piece n b).isInducing.continuous_iff.2
-          (by simpa [Function.comp_def, hg] using h.symm.continuous.comp (continuous_piece m c)) }
+          (by simpa only [comp_def, hg] using h.symm.continuous.comp (continuous_piece m c)) }
     have hnm : n = m := RigidSubtree.homeomorph_eq e
     subst hnm
     have hid : e = Homeomorph.refl (RigidSubtree n) := (RigidSubtree.rigidSpace n).out e
@@ -669,7 +669,7 @@ def omitted (x : Space) (U : Set Space) := {i | child x i ∉ U}
 instance : TopologicalSpace Space where
   IsOpen U := IsOpen (root ⁻¹' U) ∧ ∀ x ∈ U, #(omitted x U) < label x
   isOpen_univ := by
-    refine ⟨by simp, fun x _ ↦ ?_⟩
+    refine ⟨by simp only [preimage_univ, isOpen_univ], fun x _ ↦ ?_⟩
     simpa only [omitted, mem_univ, not_true_eq_false, ofPred_false,
         mk_eq_zero] using (aleph0_pos.trans (large' x))
   isOpen_inter U V hu hv := by
@@ -805,7 +805,7 @@ private theorem lower {x : Space} (hx : x ∈ crown) {S : Set Space}
   obtain rfl | ⟨i, hi, hn⟩ := hy
   · exact hs hys
   obtain ⟨n, he⟩ := List.mem_iff_getElem?.mp hi
-  exact hn ⟨(⟨y, hys⟩, n), by simp [f, he]⟩
+  exact hn ⟨(⟨y, hys⟩, n), by simp only [he, Option.getD_some, f]⟩
 
 private theorem label_le (e : Space ≃ₜ Space) (x : Space) (h : e x ∈ crown) :
     label (e x) ≤ label x := by
@@ -1397,7 +1397,7 @@ private theorem continuous_incl (j : ℕ) (c : Fin 3) (m : ℕ) : Continuous (in
     obtain ⟨⟨δ, hδ, h1⟩, -⟩ := hWo.2.1 j c hzW
     refine mem_nhds_iff.2 ⟨{x | RigidSubtree.stemRatio (Nat.pair j m) x < δ}, ?_,
       isOpen_lt (RigidSubtree.continuous_stemRatio _) continuous_const,
-      by simp [RigidSubtree.stemRatio_root, hδ]⟩
+      by simp only [mem_ofPred_eq, RigidSubtree.stemRatio_root, hδ]⟩
     intro x hx
     apply hWU
     by_cases hx0 : x = RigidSubtree.root _
@@ -1413,7 +1413,7 @@ private theorem continuous_incl (j : ℕ) (c : Fin 3) (m : ℕ) : Continuous (in
       (isClosed_singleton.isOpen_compl.isOpenMap_subtypeVal) _ hpre_open
     refine mem_nhds_iff.2 ⟨_, ?_, hsub_open, ⟨⟨z, hz⟩, hzW', rfl⟩⟩
     rintro _ ⟨⟨x, hx0⟩, hxW, rfl⟩
-    exact hWU (by simpa [incl, hx0] using hxW)
+    exact hWU (by simpa only [incl, hx0, ↓reduceDIte, ne_eq, mem_preimage] using hxW)
 
 private theorem isClosedEmbedding_incl (j : ℕ) (c : Fin 3) (m : ℕ) :
     IsClosedEmbedding (incl j c m) := by
@@ -1555,7 +1555,7 @@ private theorem has_compact_nbhd_branch (j : ℕ) (c : Fin 3) (m : ℕ)
   refine mem_nhds_iff.2 ⟨Point.branch j c m '' V, ?_, hVo, ⟨x, half_lt_self hpos, rfl⟩⟩
   rintro _ ⟨z, hz, rfl⟩
   have hz' : ε < RigidSubtree.stemRatio (Nat.pair j m) z.val := hz
-  exact ⟨z.val, le_of_lt hz', by simp [incl, z.property]⟩
+  exact ⟨z.val, le_of_lt hz', by simp only [incl, ne_eq, z.property, ↓reduceDIte, Subtype.coe_eta]⟩
 
 private theorem not_has_compact_nbhd_hub (j : ℕ) (c : Fin 3) :
     ¬∃ K : Set Point, K ∈ 𝓝 (Point.hub j c) ∧ IsCompact K := by
@@ -1586,7 +1586,7 @@ private theorem not_has_compact_nbhd_hub (j : ℕ) (c : Fin 3) :
           ext x
           simp only [mem_preimage, mem_compl_iff, A, mem_range, mem_singleton_iff, not_exists]
           constructor
-          · intro hx heq'; exact hx m' (by simp [pt, heq'])
+          · intro hx heq'; exact hx m' (by simp only [ne_eq, heq', pt])
           · intro hx m hm
             have hmm : m = m' := by injection hm
             subst m
@@ -1677,8 +1677,8 @@ private theorem closure_branch_univ (j : ℕ) (c : Fin 3) (m : ℕ) :
     ext p
     simp only [mem_image, mem_compl_iff, mem_singleton_iff, mem_univ, true_and]
     constructor
-    · rintro ⟨z, hz, rfl⟩; exact ⟨⟨z, hz⟩, by simp [incl, hz]⟩
-    · rintro ⟨⟨z, hz⟩, rfl⟩; exact ⟨z, hz, by simp [incl, hz]⟩
+    · rintro ⟨z, hz, rfl⟩; exact ⟨⟨z, hz⟩, by simp only [ne_eq, incl, hz, ↓reduceDIte]⟩
+    · rintro ⟨⟨z, hz⟩, rfl⟩; exact ⟨z, hz, by simp only [incl, hz, ↓reduceDIte, ne_eq]⟩
   rw [← himg, (isClosedEmbedding_incl j c m).closure_image_eq, hdense.closure_eq]
 
 private theorem homeomorph_branch_action (h : Point ≃ₜ Point) (j : ℕ) (c : Fin 3) (m : ℕ) :
@@ -1689,7 +1689,7 @@ private theorem homeomorph_branch_action (h : Point ≃ₜ Point) (j : ℕ) (c :
         Set (RigidSubtree (Nat.pair j m))) := by
       ext p
       simp only [B, mem_image, mem_univ, true_and, mem_compl_iff, mem_singleton_iff]
-      exact ⟨fun ⟨⟨z, hz⟩, hp⟩ ↦ ⟨z, hz, by simpa [incl, hz] using hp⟩,
+      exact ⟨fun ⟨⟨z, hz⟩, hp⟩ ↦ ⟨z, hz, by simpa only [incl, hz, ↓reduceDIte, ne_eq] using hp⟩,
         fun ⟨z, hz, hp⟩ ↦ ⟨⟨z, hz⟩, by simpa [incl, hz] using hp⟩⟩
     rw [hpre]
     exact (RigidSubtree.isPreconnected_compl_root _).image _ (continuous_incl j c m).continuousOn
@@ -1752,8 +1752,8 @@ private theorem homeomorph_branch_action (h : Point ≃ₜ Point) (j : ℕ) (c :
             Set (RigidSubtree (Nat.pair j' m'))) := by
           ext p
           simp only [W, mem_image, mem_univ, true_and, mem_compl_iff, mem_singleton_iff]
-          exact ⟨fun ⟨⟨z, hz⟩, hp⟩ ↦ ⟨z, hz, by simpa [incl, hz] using hp⟩,
-            fun ⟨z, hz, hp⟩ ↦ ⟨⟨z, hz⟩, by simpa [incl, hz] using hp⟩⟩
+          exact ⟨fun ⟨⟨z, hz⟩, hp⟩ ↦ ⟨z, hz, by simpa only [incl, hz, ↓reduceDIte, ne_eq] using hp⟩,
+            fun ⟨z, hz, hp⟩ ↦ ⟨⟨z, hz⟩, by simpa only [ne_eq, incl, hz, ↓reduceDIte] using hp⟩⟩
         rw [hpre]
         exact (RigidSubtree.isPreconnected_compl_root _).image _
           (continuous_incl j' c' m').continuousOn

@@ -50,7 +50,7 @@ variable {G : AddSubgroup ℝ} {f : G ≃ₜ G}
 
 private theorem mono_inv (hm : StrictMono f) : StrictMono f.symm := by
   intro x y h
-  exact hm.lt_iff_lt.mp (by simpa using h)
+  exact hm.lt_iff_lt.mp (by simpa only [Homeomorph.apply_symm_apply] using h)
 
 private theorem mono_pow (hm : StrictMono f) (n : ℕ) : StrictMono (f ^ n) := by
   induction n with
@@ -92,10 +92,10 @@ private theorem bracket_pow (x : G) (n : ℤ) : Bracket f x ((f ^ n) x) :=
   ⟨n, n, le_rfl, le_rfl⟩
 
 private theorem lt_inv_of_lt (hm : StrictMono f) {u : G} (h : f u < u) : u < f⁻¹ u :=
-  hm.lt_iff_lt.mp (by simpa using h)
+  hm.lt_iff_lt.mp (by simpa only [Homeomorph.inv_apply, Homeomorph.apply_symm_apply] using h)
 
 private theorem inv_lt_of_lt (hm : StrictMono f) {u : G} (h : u < f u) : f⁻¹ u < u :=
-  hm.lt_iff_lt.mp (by simpa using h)
+  hm.lt_iff_lt.mp (by simpa only [Homeomorph.inv_apply, Homeomorph.apply_symm_apply] using h)
 
 private theorem inv_free (hf : ∀ x, f x ≠ x) : ∀ x, f⁻¹ x ≠ x := by
   intro x h
@@ -248,13 +248,13 @@ public theorem exists_clopen_transversal (G : AddSubgroup ℝ) (f : G ≃ₜ G)
   rcases lt_or_gt_of_ne (hf x) with hx | hx
   · right
     have ha : StrictAnti a := strictAnti_int_of_succ_lt fun n => by
-      dsimp [a]
+      dsimp only [a]
       rw [zpow_add, zpow_one, Homeomorph.mul_apply]
       exact mono_zpow hm n hx
     exact fun i j hij hp => lt_of_le_of_lt (ha.antitone hij) hp
   · left
     have ha : StrictMono a := strictMono_int_of_lt_succ fun n => by
-      dsimp [a]
+      dsimp only [a]
       rw [zpow_add, zpow_one, Homeomorph.mul_apply]
       exact mono_zpow hm n hx
     exact fun i j hij hp => lt_of_le_of_lt (ha.monotone hij) hp
@@ -327,7 +327,7 @@ private theorem complement_dense_of_gap {G : AddSubgroup ℝ}
   intro x y hxy
   obtain ⟨z, hz, hx, hy⟩ := hd.exists_between (sub_lt_sub_right hxy L)
   refine ⟨L + z, ?_, by linarith, by linarith⟩
-  exact fun hmem => hL (by simpa using G.sub_mem hmem hz)
+  exact fun hmem => hL (by simpa only [add_sub_cancel_right] using G.sub_mem hmem hz)
 
 private theorem translation_tile (G : AddSubgroup ℝ) {p q : ℝ} (hpq : p < q)
     (hd : Dense (G : Set ℝ)) (hc : Dense (G : Set ℝ)ᶜ) :
@@ -408,7 +408,7 @@ private theorem copies_in_open {G : AddSubgroup ℝ} (h : G ≃ₜ G)
   have hC (n : ℕ) : C n ⊆ Ioo (s n) (s (n + 1)) := by
     rintro _ ⟨x, hx, rfl⟩
     exact ⟨strictMono_pow hm n (hsub hx).1,
-      by simpa [s, pow_succ, Homeomorph.mul_apply] using strictMono_pow hm n (hsub hx).2⟩
+      by simpa only [pow_succ, Homeomorph.mul_apply, s] using strictMono_pow hm n (hsub hx).2⟩
   have hloc : LocallyFinite C := (locallyFinite_strips ht hL hb).subset hC
   obtain ⟨v, hv⟩ := hne
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hV v hv
@@ -582,7 +582,7 @@ private theorem conjugate_of_positive (G : AddSubgroup ℝ) (f : G ≃ₜ G) (hm
     intro y
     have : Archimedean G := Archimedean.comap G.subtype (fun _ _ h ↦ h)
     obtain ⟨n, hn, -⟩ := existsUnique_sub_zsmul_mem_Ico ha y 0
-    refine ⟨(n, ⟨y - n • a, by simpa [I, a] using hn⟩), ?_⟩
+    refine ⟨(n, ⟨y - n • a, by simpa only [mem_Ico, sub_nonneg, zero_add, I, a] using hn⟩), ?_⟩
     simp only [add_sub_cancel, T]
   let e := Equiv.ofBijective F ⟨hinjF, hsurF⟩
   let t (x : G) := T (e.symm x)
@@ -616,7 +616,7 @@ theorem conjugate_of_single_orbital (G : AddSubgroup ℝ) (f : G ≃ₜ G) (hm :
     (hall : ∀ y : G, ∃ m n : ℤ, (f ^ m) 0 ≤ y ∧ y ≤ (f ^ n) 0) :
     ∃ (t : G ≃ₜ G) (a : G), ∀ x, t (f x) = t x + a := by
   rcases lt_or_gt_of_ne (hfree 0) with h | h
-  · have h' : 0 < f.symm 0 := hm.lt_iff_lt.mp (by simpa using h)
+  · have h' : 0 < f.symm 0 := hm.lt_iff_lt.mp (by simpa only [Homeomorph.apply_symm_apply] using h)
     have hall' (y : G) : ∃ m n : ℤ, (f⁻¹ ^ m) 0 ≤ y ∧ y ≤ (f⁻¹ ^ n) 0 := by
       obtain ⟨m, n, hm', hn'⟩ := hall y
       exact ⟨-m, -n, by simpa using hm', by simpa using hn'⟩
@@ -783,7 +783,7 @@ lemma isOpen_setOf_inB (S : Set (List Bool)) : IsOpen (Space2959.inB '' S) := by
   · rcases hx with ⟨b, _, hb⟩; cases hb
 
 lemma isOpen_singleton_inB (b : List Bool) : IsOpen ({Space2959.inB b} : Set Space2959) := by
-  simpa using isOpen_setOf_inB {b}
+  simpa only [image_singleton] using isOpen_setOf_inB { b }
 
 /-- The open part `A = range inA` inside `Space2959`. -/
 def setA : Set Space2959 := {p | ∃ y m, p = .inA y m}
@@ -1444,7 +1444,7 @@ lemma t35Space_omegaMod_Iic :
       · split_ifs
         · exact (@isOpen_compl_iff _ H (omegaModTopology (Set.Iic α))).mpr hHcl.1
         · exact @isOpen_empty _ (omegaModTopology (Set.Iic α))
-    refine ⟨f, hfcont, by simp [f, hpH], fun y hyF ↦ ?_⟩
+    refine ⟨f, hfcont, by simp only [hpH, ↓reduceIte, f], fun y hyF ↦ ?_⟩
     have hyH : y ∉ H := fun hy ↦ hHsub hy hyF
     simp only [hyH, ↓reduceIte, Pi.one_apply, f]
   exact @T35Space.mk _ (omegaModTopology (Set.Iic α)) hT0 hCR
@@ -2096,7 +2096,7 @@ lemma hasMonoSokolovData_ordInt :
       · exact hasMonoSokolovData_uncountable_cf hhiS hopen fun lo' d hdlt ↦ ih d hdlt lo'
     · have hempty : ordInt lo hi = ∅ := by
         cases lo with
-        | none => exact absurd (by simp [ordInt] : hi ∈ ordInt none hi) hhiS
+        | none => exact absurd (by simp only [ordInt, mem_ofPred_eq, Std.le_refl]) hhiS
         | some c =>
           have hle : hi ≤ c := not_lt.mp fun h ↦ hhiS ⟨h, le_rfl⟩
           ext x
@@ -2229,7 +2229,7 @@ lemma isSokolov : IsSokolovSpace D := by
   refine ⟨range (fun y : range (id : D → D) => ({y} : Set (range (id : D → D)))),
     countable_range _, ?_⟩
   intro U _ x hx
-  exact ⟨{x}, ⟨x, rfl⟩, rfl, by simpa using hx⟩
+  exact ⟨{x}, ⟨x, rfl⟩, rfl, by simpa only [singleton_subset_iff] using hx⟩
 
 lemma not_pcpb : ¬ HasPointCountablePiBase D := by
   rintro ⟨P, hP, hπ, hpc⟩
@@ -2577,7 +2577,7 @@ def homeomorphFrontier {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   invFun w := ⟨e.symm w.val, by
     have hw : w.val ∈ e '' frontier V := by rw [e.image_frontier]; exact w.property
     obtain ⟨z, hz, hzeq⟩ := hw
-    simpa [← hzeq] using hz⟩
+    simpa only [← hzeq, Homeomorph.symm_apply_apply] using hz⟩
   left_inv z := Subtype.ext (e.symm_apply_apply z.val)
   right_inv w := Subtype.ext (e.apply_symm_apply w.val)
   continuous_toFun := (e.continuous.comp continuous_subtypeVal).subtype_mk _
@@ -2590,14 +2590,14 @@ lemma smallInductiveDimLe_of_homeomorph :
   | 0, _, _, _, _, e, hX => by
     intro y U hUo hyU
     obtain ⟨V, hVo, hxV, hVsub, hVfr⟩ := hX (e.symm y) (e ⁻¹' U) (hUo.preimage e.continuous)
-      (by simpa using hyU)
+      (by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hyU)
     refine ⟨e '' V, e.isOpenMap V hVo, ⟨e.symm y, hxV, e.apply_symm_apply y⟩, ?_, ?_⟩
     · rintro _ ⟨x, hx, rfl⟩; exact hVsub hx
     · rw [← e.image_frontier, hVfr, image_empty]
   | d + 1, _, _, _, _, e, hX => by
     intro y U hUo hyU
     obtain ⟨V, hVo, hxV, hVsub, hVfr⟩ := hX (e.symm y) (e ⁻¹' U) (hUo.preimage e.continuous)
-      (by simpa using hyU)
+      (by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hyU)
     refine ⟨e '' V, e.isOpenMap V hVo, ⟨e.symm y, hxV, e.apply_symm_apply y⟩, ?_,
       smallInductiveDimLe_of_homeomorph d (homeomorphFrontier e V) hVfr⟩
     rintro _ ⟨x, hx, rfl⟩; exact hVsub hx
@@ -2622,7 +2622,7 @@ lemma smallIndAtLe_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalS
 lemma smallIndAtLe_iff_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₜ Y) (x : X) (d : ℕ) : SmallIndAtLe d X x ↔ SmallIndAtLe d Y (e x) :=
   ⟨smallIndAtLe_of_homeomorph e x d, fun h ↦ by
-    simpa using smallIndAtLe_of_homeomorph e.symm (e x) d h⟩
+    simpa only [Homeomorph.symm_apply_apply] using smallIndAtLe_of_homeomorph e.symm (e x) d h⟩
 
 /-- `SmallIndEq` is invariant under homeomorphisms. -/
 lemma smallIndEq_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
@@ -2928,7 +2928,7 @@ lemma smallIndEq_fin_succ : ∀ m : ℕ, SmallIndEq m (PosetTop (Fin (m + 1)))
     rw [Fin.eq_zero x.val, Fin.eq_zero z.val]
   | m + 1 => by
     have ih := smallIndEq_fin_succ m
-    refine ⟨?_, by simp, ?_⟩
+    refine ⟨?_, by simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, IsEmpty.forall_iff], ?_⟩
     · rw [smallInductiveDimLe_iff_forall_at]
       intro i
       rw [smallIndAtLe_succ_posetTop_iff]
@@ -3948,7 +3948,7 @@ lemma not_smallIndAtLe_zero_coe (d : DiscIdx) (t : unitInterval) :
 
 /-- `CounterSpace` has exact small inductive dimension `1`. -/
 lemma smallIndEq_one_counterSpace : SmallIndEq 1 CounterSpace := by
-  refine ⟨?_, by simp, ?_⟩
+  refine ⟨?_, by simp only [one_ne_zero, IsEmpty.forall_iff], ?_⟩
   · intro x U hUo hxU
     induction x using OnePoint.rec with
     | infty =>
@@ -4063,7 +4063,7 @@ private def ratSet : Set ℝ := range ((↑) : ℚ → ℝ)
 /-- The subgroup `ℤ[1/2]` of dyadic rationals in `ℝ`. -/
 private def dyadicSet : Set ℝ := {x : ℝ | ∃ (k : ℤ) (n : ℕ), x = (k : ℝ) / (2 : ℝ) ^ n}
 
-private lemma zero_mem_ratSet : (0 : ℝ) ∈ ratSet := ⟨0, by simp⟩
+private lemma zero_mem_ratSet : (0 : ℝ) ∈ ratSet := ⟨0, by simp only [Rat.cast_zero]⟩
 
 private lemma sub_mem_ratSet {x y : ℝ} (hx : x ∈ ratSet) (hy : y ∈ ratSet) : x - y ∈ ratSet := by
   rcases hx with ⟨p, rfl⟩
@@ -4160,7 +4160,7 @@ private def cosetSetoid {G : Type*} [AddCommGroup G] (Q : Set G)
           have := hsub 0 h0 (y - z) hyz
           simpa only [sub_eq_add_neg, neg_add_rev, neg_neg, add_comm, add_zero] using this
         have := hsub (x - y) hxy (z - y) hneg
-        simpa [sub_sub_sub_cancel_right] using this }
+        simpa only [sub_sub_sub_cancel_right] using this }
 
 /-- Every subgroup admits a Vitali selector. -/
 private lemma exists_vitaliSelector {G : Type*} [AddCommGroup G] (Q : Set G)
@@ -4207,7 +4207,7 @@ private lemma exists_vitaliSelector_superset {G : Type*} [AddCommGroup G] {Q₁ 
     rw [dite_eq_left_of_eq_true (eq_true hex)]
     have hwV : hex.choose ∈ V₁ := hex.choose_spec.1
     have hwQ₂ : v - hex.choose ∈ Q₂ := Quotient.exact hex.choose_spec.2.symm
-    exact (hV₁ v).unique ⟨hwV, hQ hwQ₂⟩ ⟨hv, by simpa using h0₁⟩
+    exact (hV₁ v).unique ⟨hwV, hQ hwQ₂⟩ ⟨hv, by simpa only [sub_self] using h0₁⟩
 
 /-- Consequently, `Q₂ ⊆ Q₁` implies `τ(Q₁) ⊆ τ(Q₂)`. -/
 private lemma vitaliTopology_mono {G : Type*} [AddCommGroup G] {Q₁ Q₂ : Set G}

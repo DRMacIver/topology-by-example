@@ -474,7 +474,7 @@ def TensorData.free (G Q : Type) [Group G] [MulAction G Q] [Fintype Q] :
     { toFun b := (b.2 • ((tensorIdx Q n).symm b.1).2, ((tensorIdx Q n).symm b.1).1, b.2)
       invFun a := (tensorIdx Q n (a.2.1, a.2.2⁻¹ • a.1), a.2.2)
       left_inv b := by simp only [inv_smul_smul, Prod.mk.eta, Equiv.apply_symm_apply]
-      right_inv a := by simp }
+      right_inv a := by simp only [Equiv.symm_apply_apply, smul_inv_smul, Prod.mk.eta] }
   e_smul n g k s := by simp only [smul_eq_mul, Equiv.coe_fn_mk, mul_smul]
 
 /-- The reindexing `ℚ^{n} ⊗ ℚ^S = ℚ^{n |S|}` behind forgetting the group (`forgetCoord`). -/

@@ -102,7 +102,7 @@ theorem coveringDimLe_prod_compact {A : Type u} {B : Type v}
       have hb := ht (Set.mem_univ b)
       simp only [Set.mem_iUnion, exists_prop] at hb
       obtain ⟨b', hb't, hbb'⟩ := hb
-      exact ⟨e ⟨b', hb't⟩, by simpa using hbb'⟩
+      exact ⟨e ⟨b', hb't⟩, by simpa only [Equiv.symm_apply_apply] using hbb'⟩
     · refine Set.prod_mono ?_ Subset.rfl |>.trans (hVW (e.symm k).val)
       exact Set.biInter_subset_of_mem (e.symm k).property
   choose G hGo haG r W idx hWo hWcov hGW using hslice
@@ -117,7 +117,7 @@ theorem coveringDimLe_prod_compact {A : Type u} {B : Type v}
     have ha := hs (Set.mem_univ a)
     simp only [Set.mem_iUnion, exists_prop] at ha
     obtain ⟨a', ha's, haa'⟩ := ha
-    exact ⟨eA ⟨a', ha's⟩, by simpa [GA] using haa'⟩
+    exact ⟨eA ⟨a', ha's⟩, by simpa only [Equiv.symm_apply_apply, GA] using haa'⟩
   -- Shrink `GA` to order `≤ d₁ + 1` on `A`, and for each `j`, shrink `W` to order `≤ d₂ + 1` on
   -- `B`.
   obtain ⟨GA', hGA'o, hGA'sub, hGA'cov, hGA'ord⟩ := hA s.card GA (fun j ↦ hGo _) hGAcov
@@ -221,8 +221,8 @@ theorem finiteDimensional_closedBall_fin (n : ℕ) :
         have hx := (pi_norm_le_iff_of_nonneg zero_le_one).mp hx0 i
         rw [Real.norm_eq_abs, abs_le] at hx
         constructor <;> linarith⟩
-      left_inv := fun f ↦ by ext i; dsimp; ring
-      right_inv := fun x ↦ by ext i; dsimp; ring
+      left_inv := fun f ↦ by ext i; dsimp only; ring
+      right_inv := fun x ↦ by ext i; dsimp only; ring
       continuous_toFun := Continuous.subtype_mk
         (continuous_pi fun i ↦
           (continuous_const.mul (continuous_subtypeVal.comp (continuous_apply i))).sub
@@ -753,7 +753,7 @@ theorem cw_coveringDimLe_isEmpty_cell_gt [T2Space X] [hCW : Topology.CWComplex (
   let g : (Fin (n + 1) → unitInterval) → (Fin m → unitInterval) := fun v k ↦
     if h : k.val < n + 1 then v ⟨k.val, h⟩ else 0
   have hg_cont : Continuous g := continuous_pi fun k ↦ by
-    dsimp [g]; split_ifs
+    dsimp only [Order.lt_add_one_iff, g]; split_ifs
     · exact continuous_apply _
     · exact continuous_const
   have hg_inj : Function.Injective g := by
@@ -1068,7 +1068,7 @@ theorem cw_connected_finiteDimensional_not_subsingleton_not_rigid [h : CWComplex
   let a : Fin N → ℝ := fun _ ↦ 1 / 4
   have ha_norm : ‖a‖ ≤ (1 / 2 : ℝ) / 2 := by
     rw [pi_norm_le_iff_of_nonneg (by norm_num)]
-    intro _; simp [a]; norm_num
+    intro _; simp only [one_div, norm_inv, Real.norm_ofNat, a]; norm_num
   let ψ := euclideanBallShift a (r := 1 / 2) (by norm_num) ha_norm
   let H := extendBallHomeo hopen e ψ (r := 1 / 2) (by norm_num)
     (fun v hv ↦ euclideanBallShift_eq_self a (by norm_num) ha_norm hv)
@@ -1078,7 +1078,7 @@ theorem cw_connected_finiteDimensional_not_subsingleton_not_rigid [h : CWComplex
   have hHp : H (e p₀).val = (e p₀).val := congrArg (fun k : X ≃ₜ X ↦ k (e p₀).val) hH_id
   have ha_mem : a ∈ Metric.ball (0 : Fin N → ℝ) 1 := by
     rw [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff zero_lt_one]
-    intro _; simp [a]; norm_num
+    intro _; simp only [one_div, norm_inv, Real.norm_ofNat, a]; norm_num
   have hψ0 : ψ p₀.val = a := euclideanBallShift_zero a (by norm_num) ha_norm
   have hHval : H (e p₀).val = (e ⟨a, ha_mem⟩).val := by
     have h1 := extendBallHomeo_apply_of_mem hopen e ψ (r := 1 / 2) (by norm_num)
@@ -1286,9 +1286,9 @@ theorem cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous [h : CWCompl
     rcases ha with ⟨_, ⟨va, hva, rfl⟩, rfl⟩
     rcases hb with ⟨_, ⟨vb, hvb, rfl⟩, rfl⟩
     obtain ⟨ψa, hψa0, hψasupp⟩ :=
-      hmove va.val (by simpa [Metric.mem_ball, dist_zero_right] using hva)
+      hmove va.val (by simpa only [mem_preimage, mem_ball, dist_zero_right] using hva)
     obtain ⟨ψb, hψb0, hψbsupp⟩ :=
-      hmove vb.val (by simpa [Metric.mem_ball, dist_zero_right] using hvb)
+      hmove vb.val (by simpa only [mem_preimage, mem_ball, dist_zero_right] using hvb)
     let ψ := ψa.symm.trans ψb
     have hψsupp : ∀ w, r ≤ ‖w‖ → ψ w = w := fun w hw ↦ by
       have ha' : ψa.symm w = w := (ψa.symm_apply_eq).mpr (hψasupp w hw).symm
@@ -1320,7 +1320,7 @@ theorem cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous [h : CWCompl
   refine ⟨fun x W hWo hxW ↦ ?_⟩
   obtain ⟨τ, hτ⟩ := hhom.out p x
   obtain ⟨U, hUo, hpU, hUW, hUtrans⟩ :=
-    hSLH_p (τ ⁻¹' W) (hWo.preimage τ.continuous) (by simpa [hτ] using hxW)
+    hSLH_p (τ ⁻¹' W) (hWo.preimage τ.continuous) (by simpa only [mem_preimage, hτ] using hxW)
   refine ⟨τ '' U, τ.isOpenMap _ hUo, ⟨p, hpU, hτ⟩, ?_, ?_⟩
   · rintro _ ⟨u, hu, rfl⟩; exact hUW hu
   · rintro a ⟨ua, hua, rfl⟩ b ⟨ub, hub, rfl⟩

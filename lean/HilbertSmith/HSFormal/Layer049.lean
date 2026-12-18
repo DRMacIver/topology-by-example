@@ -341,7 +341,7 @@ theorem dualHomotopy_toHomotopy_hom {F G : Hom A B} (K : Htpy F G) (hA : A.DimLE
   by_cases hr : r + 1 = r'
   swap
   · have h₁ := (dualHomotopy (asymptoticObjInvolution π X) N (K.toHomotopy π)).zero r r'
-      (by simpa using hr)
+      (by simpa only [ComplexShape.down_Rel] using hr)
     have h₂ := ((K.dual hA hB).toHomotopy π).zero r r' (by simpa using hr)
     rw [h₁, h₂, zero_comp, comp_zero]
   subst hr
@@ -605,8 +605,8 @@ theorem GraphHtpy.dualHomotopy_toHomotopy_hom {F F' : GraphHom π τ A B} (K : G
   by_cases hr : r + 1 = r'
   swap
   · have h₁ := (dualHomotopy (asymptoticObjInvolution π X) N K.toHomotopy).zero r r'
-      (by simpa using hr)
-    have h₂ := (K.dual hA hB).toHomotopy.zero r r' (by simpa using hr)
+      (by simpa only [ComplexShape.down_Rel] using hr)
+    have h₂ := (K.dual hA hB).toHomotopy.zero r r' (by simpa only [ComplexShape.down_Rel] using hr)
     rw [h₁, h₂, zero_comp, comp_zero]
   subst hr
   change (r + 1).negOnePow • AsymptoticObject.transpose (graphHom π τ (fun i j ↦ (K.h i j).h)

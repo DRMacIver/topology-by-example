@@ -98,7 +98,7 @@ theorem testBit_minMask (x : c.Space) : c.minMask.testBit x.val = true ↔ IsMin
       simpa only using he
     · simp only [Nat.zero_testBit, Bool.false_eq_true] at h
   · intro h
-    exact ⟨x, by simp [h]⟩
+    exact ⟨x, by simp only [h, ↓reduceIte, Nat.testBit_two_pow_self]⟩
 
 /-- The bits of `nonMaxMask` are the points that are not maximal. -/
 theorem testBit_nonMaxMask (x : c.Space) : c.nonMaxMask.testBit x.val = true ↔ ¬IsMax x := by
@@ -1163,7 +1163,7 @@ private theorem rationalBoundary_of_cycle [RationallyAcyclicSpace X]
     singularHomologyIsoConcrete ℚ X 1 ≪≫
       ShortComplex.homologyMapIso (K.isoSc' 2 1 0 (by simp) (by simp))
   let : Subsingleton (SingularHomology ℚ X 1) :=
-    RationallyAcyclicSpace.vanish 1 (by simp)
+    RationallyAcyclicSpace.vanish 1 (by simp only [Std.le_refl])
   have hS : Limits.IsZero S.homology := ModuleCat.isZero_iff_subsingleton.mpr
     (e.toLinearEquiv.symm.toEquiv.subsingleton)
   have hExact : S.Exact := S.exact_iff_isZero_homology.mpr hS
@@ -1260,7 +1260,7 @@ private theorem exists_minimal_openCover' {Y : Type u} [TopologicalSpace Y]
   by_cases h : y = b
   · subst y
     exact Or.inl (mem_Ici.mpr le_rfl)
-  · exact Or.inr (by simpa using h)
+  · exact Or.inr (by simpa only [mem_compl_iff, mem_singleton_iff] using h)
 
 /-- Every integral homology group of a finite T₀ space is finitely generated. Induct on the
 number of points using Mayer–Vietoris for a minimal point's principal upset and the open
@@ -1949,7 +1949,7 @@ theorem exists_minimal_openCover {Y : Type u} [TopologicalSpace Y]
   by_cases h : y = b
   · subst y
     exact Or.inl (mem_Ici.mpr le_rfl)
-  · exact Or.inr (by simpa using h)
+  · exact Or.inr (by simpa only [mem_compl_iff, mem_singleton_iff] using h)
 
 /-- Every rational homology group of a finite T₀ space is finite-dimensional. -/
 theorem moduleFinite_ratHomology {X : Type u} [TopologicalSpace X] [Finite X] [T0Space X]
@@ -2220,7 +2220,7 @@ private theorem ratEulerSum_eq_of_vanish {X : Type u} [TopologicalSpace X] {N M 
   unfold ratEulerSum
   symm
   refine Finset.sum_subset (Finset.range_subset_range.mpr hNM) fun n _ hn ↦ ?_
-  have := h n (by simpa using hn)
+  have := h n (by simpa only [Finset.mem_range, not_lt] using hn)
   simp only [Int.reduceNeg, finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
 
 /-- **Euler characteristic of a finite T₀ space.** A finite T₀ space has vanishing Euler
@@ -2743,7 +2743,7 @@ noncomputable instance [Finite α] (k : ℕ) : Fintype (Chain α k) := Fintype.o
 
 /-- The only chain with no points is the empty chain. -/
 instance : Unique (Chain α 0) where
-  default := ⟨∅, by simp, by simp⟩
+  default := ⟨∅, by simp only [Finset.coe_empty, IsChain.empty], by simp only [Finset.card_empty]⟩
   uniq s := Chain.ext (Finset.card_eq_zero.mp s.card_eq)
 
 open Classical in

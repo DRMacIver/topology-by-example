@@ -186,7 +186,7 @@ private theorem paddedCode_eq_binaryCode {o : Ordinal.{0}} {h : o.ToType} {t : Z
     rcases hval with heq | heq <;> simp [heq, zfNat_zero_ne_zfNat_one]
   · have hn (b : ℕ) : ¬ hasBit b j t := fun hb => hj (mem_dom.mpr ⟨_, hb⟩)
     change digit j t = (if j ∈ dom t then if apply t j = zfNat 1 then 1 else -1 else 0)
-    simp [digit, hj, hn]
+    simp only [digit, hn, ↓reduceIte, hj]
 
 /-- The external index order for the internal ordinal `ω₁`. -/
 private abbrev treeOrdinal (M : Set ZFSet.{0}) [TransitiveModel M] : Ordinal.{0} :=
@@ -2792,7 +2792,7 @@ private theorem closed_gdelta_of_trace {X T U W : ZFSet.{0}}
       intro x hxA
       refine ⟨X \ {x}, hOne x (huX (ZFSet.mem_inter.mp hxA).1), ?_⟩
       intro p hp
-      simp [ZFSet.mem_sdiff, hp])
+      simp only [ZFSet.mem_sdiff, hp, ZFSet.mem_singleton, true_and, ne_eq])
   refine ⟨insert W A, insert_mem (trans ht hw) ha, ?_,
     isCountableIn_insert (trans ht hw) ha hCnt, ?_⟩
   · intro V hv

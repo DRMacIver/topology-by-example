@@ -1020,11 +1020,11 @@ private theorem subspace_paracompact_of_mem_infty (S : Set Space)
     simp only [mem_iUnion, mem_sUnion, mem_univ, iff_true]
     by_cases hs0 : s ∈ u₀
     · obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec ⟨u₀, mem_insert _ _⟩
-      exact ⟨n, u₀, by simp [V, congrArg Subtype.val hn], hs0⟩
+      exact ⟨n, u₀, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hs0⟩
     · obtain ⟨u, huUsub, hsu⟩ := mem_sUnion.1 (hUsub_cov' (hrem_sub hs0))
       obtain ⟨n, hn⟩ := (hUsub'_c.exists_surjective hUsub'_ne).choose_spec
         ⟨u, mem_insert_of_mem _ huUsub⟩
-      exact ⟨n, u, by simp [V, congrArg Subtype.val hn], hsu⟩
+      exact ⟨n, u, by simp only [congrArg Subtype.val hn, mem_singleton_iff, V], hsu⟩
   · intro n _
     refine ⟨Set.univ, Filter.univ_mem, ?_⟩
     exact ((Set.finite_singleton
@@ -1408,7 +1408,7 @@ private theorem isPreconnected_tailHull (n : ℕ) : IsPreconnected (tailHull n) 
     exact isPreconnected_Ici.image g hg.continuousOn
   have hEq : {p : HalfProd | (n : ℝ) ≤ p.1.val} =
       {t : Set.Ici (0 : ℝ) | (n : ℝ) ≤ t.val} ×ˢ (Set.univ : Set (Set ℝ → unitInterval)) := by
-    ext p; simp
+    ext p; simp only [mem_ofPred_eq, mem_prod, mem_univ, and_true]
   have hpre : IsPreconnected {p : HalfProd | (n : ℝ) ≤ p.1.val} := by
     rw [hEq]
     exact hpre1.prod isPreconnected_univ
@@ -1588,7 +1588,7 @@ private theorem isClosed_natHP_image (S : Set ℕ) : IsClosed (natHP '' S) := by
     ext p
     simp only [mem_image, mem_iUnion]
     constructor
-    · rintro ⟨n, hnS, rfl⟩; exact ⟨n, by simp [hnS]⟩
+    · rintro ⟨n, hnS, rfl⟩; exact ⟨n, by simp only [hnS, ↓reduceIte, mem_singleton_iff]⟩
     · rintro ⟨n, hn⟩
       split_ifs at hn with hnS
       · exact ⟨n, hnS, (mem_singleton_iff.1 hn).symm⟩
@@ -1598,7 +1598,7 @@ private theorem isClosed_natHP_image (S : Set ℕ) : IsClosed (natHP '' S) := by
   intro n p hp
   split_ifs at hp
   · rw [mem_singleton_iff.1 hp]
-    exact ⟨le_rfl, by dsimp [natHP]; linarith⟩
+    exact ⟨le_rfl, by dsimp only [natHP, Nonneg.mk_natCast, Nonneg.coe_natCast]; linarith⟩
   · exact False.elim hp
 
 /-- `Space` contains a copy of `βℕ`. -/
@@ -1735,7 +1735,7 @@ private theorem exists_branch_bump (A : Set ℕ) :
       ext p
       simp only [P, mem_image, mem_iUnion]
       constructor
-      · rintro ⟨k, hkA, rfl⟩; exact ⟨k, by simp [hkA]⟩
+      · rintro ⟨k, hkA, rfl⟩; exact ⟨k, by simp only [hkA, ↓reduceIte, mem_singleton_iff]⟩
       · rintro ⟨k, hk⟩
         split_ifs at hk with hkA
         · exact ⟨k, hkA, (mem_singleton_iff.1 hk).symm⟩
@@ -1745,7 +1745,7 @@ private theorem exists_branch_bump (A : Set ℕ) :
     intro k p hp
     split_ifs at hp
     · rw [mem_singleton_iff.1 hp]
-      exact ⟨by dsimp [halfPoint]; linarith, by dsimp [halfPoint]; linarith⟩
+      exact ⟨by dsimp only [halfPoint]; linarith, by dsimp only [halfPoint]; linarith⟩
     · exact False.elim hp
   have hQcl : IsClosed Q := by
     refine isClosed_iUnion_unitSlices (fun k ↦ ?_) (fun k p hp ↦ by
@@ -1875,7 +1875,7 @@ theorem not_countableChainCondition :
     (by rintro _ ⟨f, rfl⟩; exact ⟨hUo f, hUne f⟩)
     (by rintro _ ⟨f, rfl⟩ _ ⟨g, rfl⟩ hne; exact hUdisj fun h ↦ hne (congrArg U h))
   have hcnt : (Set.univ : Set (ℕ → Bool)).Countable :=
-    countable_of_injective_of_countable_image hUinj.injOn (by simpa using hrcnt)
+    countable_of_injective_of_countable_image hUinj.injOn (by simpa only [image_univ] using hrcnt)
   exact batch2_not_countable_cantor (countable_univ_iff.1 hcnt)
 
 end BetaHalfLineHighWeightRemainder
@@ -2089,7 +2089,7 @@ theorem weightAtMostContinuum : WeightAtMostContinuum Space :=
 /-- `Space` contains a copy of `βℕ` (supported on `{4k + 2 | k : ℕ}` inside `betaEmb`). -/
 theorem containsBetaNat : ContainsBetaNat Space := by
   let q : ℕ → ℕ := fun n ↦ 4 * n + 2
-  have hq_inj : Injective q := fun a b h ↦ by dsimp [q] at h; omega
+  have hq_inj : Injective q := fun a b h ↦ by dsimp only [q] at h; omega
   let e : Ultrafilter ℕ → Space := fun u ↦ proj (betaEmb (u.map q))
   have he_cont : Continuous e :=
     continuous_quotient_mk'.comp
@@ -2365,7 +2365,7 @@ theorem not_fSpace : ¬FSpace Space := by
       rw [hH_on_beta, decayingExt_pure, decayingExt_pure]
       change (if n ∈ BetaNatIdentifiedPair.mod4Zero then 1 / ((n : ℝ) + 1) else 0) -
         (if n ∈ BetaNatIdentifiedPair.mod4One then 1 / ((n : ℝ) + 1) else 0) = _
-      simp [hn0, hn1]
+      simp only [hn0, ↓reduceIte, one_div, hn1, sub_zero]
     rw [hval, max_eq_left (by positivity)]
     positivity
   have hq_cl : proj pointQ ∈ closure {x : Space | g x ≠ 0} := by
@@ -2388,7 +2388,7 @@ theorem not_fSpace : ¬FSpace Space := by
       rw [hH_on_beta, decayingExt_pure, decayingExt_pure]
       change (if n ∈ BetaNatIdentifiedPair.mod4Zero then 1 / ((n : ℝ) + 1) else 0) -
         (if n ∈ BetaNatIdentifiedPair.mod4One then 1 / ((n : ℝ) + 1) else 0) = _
-      simp [hn0, hn1]
+      simp only [hn0, ↓reduceIte, hn1, one_div, zero_sub]
     rw [hval, neg_neg, max_eq_left (by positivity)]
     positivity
   rw [← proj_pointP_eq_pointQ] at hq_cl

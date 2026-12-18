@@ -516,7 +516,7 @@ theorem smallLink_chain [PreconnectedSpace X] {ε : ℝ} (hε : 0 < ε) (x y : X
     obtain ⟨V, hVo, hVc, hzV, hV⟩ := exists_small_neighbourhood z hε
     refine Filter.mem_of_superset (hVo.mem_nhds hzV) fun w hw hwA ↦ ?_
     exact hz (hwA.tail ⟨V, hVo, hVc, hw, hzV, hV⟩)
-  have he : A = univ := IsClopen.eq_univ ⟨by simpa using hAc.isClosed_compl, hAo⟩
+  have he : A = univ := IsClopen.eq_univ ⟨by simpa only [compl_compl] using hAc.isClosed_compl, hAo⟩
     ⟨x, Relation.ReflTransGen.refl⟩
   change y ∈ A
   rw [he]
@@ -999,12 +999,12 @@ private theorem maximal_large {K U A : Set G} (hK : K.Finite) (h1 : 1 ∉ K)
   obtain ⟨V, hv, hxv, hav⟩ := small_open h hK h1 (x * f)
   let W := (V ∩ U) ∩ (fun y ↦ y * f⁻¹) ⁻¹' O
   have hw : IsOpen W := (hv.inter hU).inter (ho.preimage (h _))
-  have hxw : x * f ∈ W := ⟨⟨hxv, hxf⟩, by simpa using hx⟩
+  have hxw : x * f ∈ W := ⟨⟨hxv, hxf⟩, by simpa only [mem_preimage, mul_inv_cancel_right] using hx⟩
   by_contra hno
   have avoid (y : G) (hy : y ∈ W) (k : G) (hk : k ∈ L) : y * k ∉ A := by
     intro hay
     exact hno ⟨y * f⁻¹, hy.2, f * k, mem_mul.mpr ⟨f, hf, k, hk, rfl⟩,
-      by simpa [← mul_assoc] using hay⟩
+      by simpa only [← mul_assoc, inv_mul_cancel_right] using hay⟩
   have hnew : Avoids K (A ∪ W) := by
     intro y hy k hk hz
     rcases hy with hy | hy <;> rcases hz with hz | hz
@@ -1014,7 +1014,7 @@ private theorem maximal_large {K U A : Set G} (hK : K.Finite) (h1 : 1 ∉ K)
     · exact hav _ hy.1.1 _ hk hz.1.1
   have hsub : A ∪ W ⊆ A := ha.2
     ⟨ha.1.1.union hw, union_subset ha.1.2.1 (fun _ hy ↦ hy.1.2), hnew⟩ subset_union_left
-  exact avoid _ hxw 1 (mem_insert _ _) (by simpa using hsub (Or.inr hxw))
+  exact avoid _ hxw 1 (mem_insert _ _) (by simpa only [mul_one] using hsub (Or.inr hxw))
 
 include h in
 private theorem split [Infinite G] {U : Set G} (hu : Large U) :
@@ -1043,7 +1043,7 @@ private theorem split [Infinite G] {U : Set G} (hu : Large U) :
     obtain ⟨y, hy, f, hf, hyf⟩ := hd W hw ⟨_, hxw⟩
     have hk : s * f ∈ K := ⟨f, hf, rfl⟩
     refine ⟨y * (e * s)⁻¹, hy.1, e * (s * f), mem_mul.mpr ⟨e, he, _, hk, rfl⟩, ?_⟩
-    refine ⟨by simpa [← mul_assoc] using hyf,
+    refine ⟨by simpa only [mul_inv_rev, ← mul_assoc, inv_mul_cancel_right] using hyf,
       mem_iUnion₂.mpr ⟨s * f, hk, ?_⟩⟩
     change y * (e * s)⁻¹ * (e * (s * f)) * (s * f)⁻¹ ∈ A
     rw [← mul_assoc, mul_inv_cancel_right]
@@ -1051,7 +1051,7 @@ private theorem split [Infinite G] {U : Set G} (hu : Large U) :
   · apply disjoint_left.mpr
     intro x hx hxb
     obtain ⟨k, hk, hxk⟩ := mem_iUnion₂.mp hxb.2
-    exact ha.1.2.2 _ hxk k hk (by simpa using hx)
+    exact ha.1.2.2 _ hxk k hk (by simpa only [inv_mul_cancel_right] using hx)
 
 /-- In an infinite Hausdorff group with continuous right translations there are
 pairwise disjoint open sets, each with a dense union of finitely many translates. -/
@@ -1150,7 +1150,7 @@ public theorem exists_isNowhereDense_countable_mul_eq [T2Space G]
     obtain ⟨f, hfn, hxf⟩ := mem_iUnion₂.mp hx
     apply hx'
     refine ⟨x * f, .inr (mem_iUnion.mpr ⟨n, hxf, ?_⟩), f⁻¹,
-      .inr (mem_image_of_mem _ (mem_iUnion.mpr ⟨n, hfn⟩)), by simp⟩
+      .inr (mem_image_of_mem _ (mem_iUnion.mpr ⟨n, hfn⟩)), by simp only [mul_inv_cancel_right]⟩
     exact mem_iUnion.mpr ⟨⟨f, hfn⟩, x, hxd, rfl⟩
   have hx (n : ℕ) : x ∈ W n := by
     induction n with
@@ -1806,8 +1806,8 @@ theorem perfectlyNormalSpace_prod_of_metrizable (X M : Type*) [TopologicalSpace 
     refine ⟨fun h => ?_, fun h => mul_pos h.1 h.2⟩
     have h1 := (hφr n c p.1).1
     have h2 := (hψr n c p.2).1
-    exact ⟨lt_of_le_of_ne h1 fun e => by simp [t, ← e] at h,
-      lt_of_le_of_ne h2 fun e => by simp [t, ← e] at h⟩
+    exact ⟨lt_of_le_of_ne h1 fun e => by simp only [← e, zero_mul, lt_self_iff_false, t] at h,
+      lt_of_le_of_ne h2 fun e => by simp only [← e, mul_zero, lt_self_iff_false, t] at h⟩
   have htlf (n : ℕ) : LocallyFinite fun c => support (t n c) := by
     refine ((hBl n).preimage_continuous continuous_snd).subset fun c p hp => ?_
     by_contra hm

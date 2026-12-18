@@ -183,7 +183,7 @@ private def F (n : ℕ) : Set (CpSpace Y) :=
 private theorem closedF (n : ℕ) : IsClosed (F n) := by
   rw [show F n = ⋂ k : OnePoint ℕ, {f : CpSpace Y | f.val (0, k) ≤ n} by
     ext f
-    simp [F]]
+    simp only [F, mem_ofPred_eq, mem_iInter]]
   apply isClosed_iInter
   intro k
   exact isClosed_le ((continuous_apply (A := fun _ : Y ↦ ℝ) (0, k)).comp
@@ -315,26 +315,26 @@ private theorem arrow_dense (S : Set DoubleArrow) :
   induction p using DoubleArrow.induction with
   | lower x hx =>
     obtain ⟨a, ha, hsub⟩ := exists_Ioc_subset_of_mem_nhds (hU.mem_nhds hpU)
-      ⟨upper 0 zero_lt_one, by simpa using hx⟩
+      ⟨upper 0 zero_lt_one, by simpa only [upper_lt_lower] using hx⟩
     have hax : proj a < x := by induction a using DoubleArrow.induction <;> simpa using ha
     obtain ⟨z, hz, hzl, hzx⟩ := mem_closure_iff.mp (hLl x ⟨_, hp, rfl⟩) _
       isOpen_Ioi hax
     rcases (show z ≤ x from hzx).lt_or_eq with h | rfl
     · obtain ⟨b, hb, hzb⟩ := hl hzl
       have hab : a < b := lt_of_proj_lt (hzb ▸ hz)
-      have hbu : b < lower x hx := lt_of_proj_lt (by simpa [hzb] using h)
+      have hbu : b < lower x hx := lt_of_proj_lt (by simpa only [hzb, proj_lower] using h)
       exact ⟨b, hsub ⟨hab, hbu.le⟩, hb, Or.inl (hzb.symm ▸ hzl)⟩
     · exact ⟨_, hpU, hp, Or.inl hzl⟩
   | upper x hx =>
     obtain ⟨a, ha, hsub⟩ := exists_Ico_subset_of_mem_nhds (hU.mem_nhds hpU)
-      ⟨lower 1 zero_lt_one, by simpa using hx⟩
+      ⟨lower 1 zero_lt_one, by simpa only [upper_lt_lower] using hx⟩
     have hax : x < proj a := by induction a using DoubleArrow.induction <;> simpa using ha
     obtain ⟨z, hz, hzr, hzx⟩ := mem_closure_iff.mp (hLr x ⟨_, hp, rfl⟩) _
       isOpen_Iio hax
     rcases (show x ≤ z from hzx).lt_or_eq with h | rfl
     · obtain ⟨b, hb, hzb⟩ := hr hzr
       have hba : b < a := lt_of_proj_lt (hzb ▸ hz)
-      have hbu : upper x hx < b := lt_of_proj_lt (by simpa [hzb] using h)
+      have hbu : upper x hx < b := lt_of_proj_lt (by simpa only [proj_upper, hzb] using h)
       exact ⟨b, hsub ⟨hbu.le, hba⟩, hb, Or.inr (hzb.symm ▸ hzr)⟩
     · exact ⟨_, hpU, hp, Or.inr hzr⟩
 
@@ -629,7 +629,7 @@ instance : CompletelyRegularSpace (Pt B) := by
     by_cases he : x = tip
     · exact ⟨K, ⟨hK, pt_open.mpr fun hm => False.elim (hx (he ▸ hm))⟩, hx, Subset.rfl⟩
     · refine ⟨{x}ᶜ, (show IsClopen {x} from ⟨isClosed_singleton, isolated he⟩).compl,
-        by simp, ?_⟩
+        by simp only [mem_compl_iff, mem_singleton_iff, not_true_eq_false, not_false_eq_true], ?_⟩
       rintro _ hy rfl
       exact hx hy
   obtain ⟨A, hA, ha, hsub⟩ := h
@@ -1457,7 +1457,7 @@ theorem fort_surjection : ∃ φ : CpSpace (_root_.OnePoint D) → Y D, Continuo
     have ht := (continuous_iff_from_discrete f.val).mp f.property
     have he := eventually_cofinite.mp (Metric.tendsto_nhds.mp ht 1 zero_lt_one)
     refine he.subset fun d hd hsmall ↦ hd (clip_zero ?_)
-    exact (le_abs_self _).trans (le_of_lt (by simpa [Real.dist_eq] using hsmall))
+    exact (le_abs_self _).trans (le_of_lt (by simpa only [Real.dist_eq] using hsmall))
   let φ (f : CpSpace (_root_.OnePoint D)) : Y D := ⟨fun d ↦ clip (jump f d), hfin f⟩
   have ev (d : _root_.OnePoint D) : Continuous fun f : CpSpace (_root_.OnePoint D) ↦ f.val d :=
     (continuous_apply d).comp continuous_subtypeVal
@@ -1582,12 +1582,12 @@ private theorem onto {D : Type} [TopologicalSpace D] [DiscreteTopology D] :
   intro g
   let v : C(OnePoint D, ℝ) := ⟨fun x => g.val x - g.val ∞, g.property.sub continuous_const⟩
   let s : ℝ := ‖v‖ + 1
-  have hs : 0 < s := by dsimp [s]; positivity
+  have hs : 0 < s := by dsimp only [s]; positivity
   have bound (d : D) : v d / s ∈ Icc (-1 : ℝ) 1 := by
     have h := v.norm_coe_le_norm (d : OnePoint D)
     rw [Real.norm_eq_abs, abs_le] at h
-    exact ⟨(le_div_iff₀ hs).mpr (by dsimp [s]; linarith),
-      (div_le_iff₀ hs).mpr (by dsimp [s]; linarith)⟩
+    exact ⟨(le_div_iff₀ hs).mpr (by dsimp only [s]; linarith),
+      (div_le_iff₀ hs).mpr (by dsimp only [s]; linarith)⟩
   let h : K D := fun d => ⟨_, bound d⟩
   have hlim : Tendsto (fun d : D => (h d : ℝ)) cofinite (𝓝 0) := by
     have ht := ((OnePoint.continuous_iff_from_discrete v).mp v.continuous).div_const s
@@ -1598,7 +1598,7 @@ private theorem onto {D : Type} [TopologicalSpace D] [DiscreteTopology D] :
     rw [Filter.eventually_cofinite] at hh
     exact hh.subset fun i hi hn => by
       change threshold k < |(h i : ℝ)| at hi
-      exact hi.not_gt (by simpa [Real.dist_eq] using hn)
+      exact hi.not_gt (by simpa only [dist_zero_right, Real.norm_eq_abs] using hn)
   choose b hb using fun k => mem_atMost_of_finite D (P := large k) (z := h) (finite k)
   let p : F D := ⟨(h, b, s, g.val ∞), hb⟩
   refine ⟨p, Subtype.ext (funext fun x => ?_)⟩
@@ -1652,7 +1652,7 @@ def toMap (v : Y D) : C(_root_.OnePoint D, ℝ) :=
   continuousMapMkDiscrete (fun d ↦ (v.val d : ℝ)) 0 (by
     apply tendsto_const_nhds.congr'
     filter_upwards [v.property.eventually_cofinite_notMem] with d hd
-    simp [show v.val d = 0 from not_not.mp hd])
+    simp only [ne_eq, show v.val d = 0 from not_not.mp hd, Icc.coe_zero])
 
 private theorem bounded (v : Y D) (x : _root_.OnePoint D) : ‖toMap v x‖ ≤ 1 := by
   induction x using OnePoint.rec with
@@ -1711,7 +1711,7 @@ theorem encode (h : D → ℝ) (hh : ∀ d, h d ∈ Icc (0 : ℝ) 1)
     by_cases he : idx d = n ∧ 0 < h d
     · have hlt := he.1 ▸ (bounds d he.2).1
       exact hlt.not_ge (by simpa [Real.dist_eq, abs_of_nonneg (hh d).1] using hsmall.le)
-    · exact hd (by simp [val, he])
+    · exact hd (by simp only [he, ↓reduceDIte, val])
   let v (n) : Y D := ⟨val n, finite n⟩
   refine ⟨v, fun d ↦ ?_⟩
   change (∑' n, wt n * (val n d : ℝ)) = h d
@@ -2235,7 +2235,7 @@ def spike (x : Pt B) : CpSpace (Pt B) :=
     ⟨({x} : Set (Pt B)).indicator (fun _ => 1), (show IsClopen {x} from
       ⟨isClosed_singleton, isolated hx⟩).continuous_indicator continuous_const⟩
 
-@[simp] theorem spike_tip : spike (tip : Pt B) = const 0 := by simp [spike]
+@[simp] theorem spike_tip : spike (tip : Pt B) = const 0 := by simp only [spike, ↓reduceDIte]
 
 theorem spike_self {x : Pt B} (h : x ≠ tip) : (spike x).val x = 1 := by
   simp only [spike, h, ↓reduceDIte, mem_singleton_iff, indicator_of_mem]
@@ -2256,7 +2256,7 @@ def onSelection (s : ∀ n, Grid n) (a : ℕ → ℝ) : CpSpace (Pt Empty) := by
     ⟨⟨1, Eventually.of_forall fun n => ⟨{s n}, by simp, ?_⟩⟩, ?_⟩⟩
   · intro q hq
     change (if q = s n then a n else 0) ∈ U
-    rw [ite_eq_right (show q ≠ s n by simpa using hq)]
+    rw [ite_eq_right (show q ≠ s n by simpa only [ne_eq, Finset.mem_singleton] using hq)]
     exact h
   · exact Eventually.of_forall fun b => b.elim
 
@@ -2430,7 +2430,7 @@ theorem has_rows (T : CpSpace X → CpSpace Y) (ht : Continuous T) (hl : IsLinea
       map_smul' := fun c f => hl.2 c ⟨f, f.continuous⟩ y }
   obtain ⟨g, hg⟩ := basisFor s
   let b := Finsupp.onFinset s (fun x => if x ∈ s then L (g x) else 0)
-    (fun i hi => by by_contra h; simp [h] at hi)
+    (fun i hi => by by_contra h; simp only [h, ↓reduceIte, ne_eq, not_true_eq_false] at hi)
   refine ⟨b, fun f => ?_⟩
   let v : C(X, ℝ) := ∑ i ∈ s, f.val i • g i
   calc
@@ -2440,7 +2440,7 @@ theorem has_rows (T : CpSpace X → CpSpace Y) (ht : Continuous T) (hl : IsLinea
       exact Finset.sum_congr rfl fun i hi => by simp only [map_smul, smul_eq_mul,
           Finsupp.onFinset_apply, hi, ↓reduceIte, mul_comm, b]
     _ = _ := (b.sum_of_support_subset Finsupp.support_onFinset_subset
-      (fun x c => c * f.val x) (by simp)).symm
+      (fun x c => c * f.val x) (by simp only [zero_mul, implies_true])).symm
 
 private theorem signTest (b : X →₀ ℝ) : ∃ v : X →ᵇ ℝ, ‖v‖ ≤ 1 ∧
     ∀ x ∈ b.support, b x * v x = |b x| := by
@@ -2544,7 +2544,7 @@ private theorem indicator [T35Space Y] {A : Set Y} (hA : A.Finite) (y : Y) :
   obtain ⟨v, hv, h0, h1⟩ := CompletelyRegularSpace.completely_regular_isOpen y (A \ {y})ᶜ
     (hA.sdiff.isClosed.isOpen_compl) (by simp)
   refine ⟨⟨fun z ↦ 1 - (v z).val, continuous_const.sub (continuous_subtypeVal.comp hv)⟩,
-    by simp [h0], fun z hz hzy ↦ ?_⟩
+    by simp only [h0, Icc.coe_zero, sub_zero], fun z hz hzy ↦ ?_⟩
   have hz' : v z = 1 := h1 (by rw [compl_compl]; exact ⟨hz, hzy⟩)
   simp only [hz', Icc.coe_one, sub_self]
 
@@ -2565,7 +2565,7 @@ private theorem two_readings {e : CpSpace X ≃ₜ CpSpace Y} (hl : IsLinearCp e
     by_cases heq : t = x
     · subst t
       simp only [linSub, linSmul, div_mul_cancel₀ _ hux, sub_self]
-    · simp [linSub, linSmul, hv t ht heq, hu t ht heq]).2
+    · simp only [linSub, linSmul, hv t ht heq, hu t ht heq, mul_zero, sub_self]).2
   rw [hl.map_sub v (linSmul (v.val x / u.val x) u), hl.2 (v.val x / u.val x) u, hub, hvb,
     mul_zero, sub_zero] at h0
   exact one_ne_zero h0
@@ -2900,7 +2900,7 @@ theorem seq_close {f : Sky d δ → ℝ} (hf : Continuous f) (r : R) :
   apply (tendsto_iff_ultrafilter _ _ _).mpr
   intro u hu
   have ht := (good_iff.mpr hf).2
-  simpa using (ht false r ⟨u, hu⟩).sub (ht true r ⟨u, hu⟩)
+  simpa only [comp_apply, sub_self] using (ht false r ⟨u, hu⟩).sub (ht true r ⟨u, hu⟩)
 
 theorem nodes_bound (b : Bool) (r : R) (f : CpSpace (Sky d δ)) :
     ∃ C : ℝ, ∀ n, |f.val (node b n r)| ≤ C := by
@@ -3209,7 +3209,7 @@ private theorem approx_tendsto (f : C) : Tendsto (approx f) atTop (𝓝 f) := by
   intro y
   apply tendsto_nhds_of_eventually_eq
   filter_upwards [eventually_ge_atTop ({y} : Finset X)] with F hF
-  have hy : y ∈ F := hF (by simp)
+  have hy : y ∈ F := hF (by simp only [Finset.mem_singleton])
   unfold approx
   dsimp only
   rw [Finset.sum_eq_single_of_mem y hy (fun x _ h => by rw [spike_other h, mul_zero])]
@@ -3551,7 +3551,7 @@ theorem InA.inter {Φ : CpSpace P → CpSpace Q} {n₁ n₂ : ℕ} {q : StoneCec
     by_cases hxU : x ∈ U
     · rw [abs_of_nonneg (hu01 x).1]
       exact lt_of_le_of_lt (mul_le_of_le_one_left (abs_nonneg _) (hu01 x).2) hxU
-    · rw [hu0 ⟨hx, hxU⟩, Pi.zero_apply]; simp)
+    · rw [hu0 ⟨hx, hxU⟩, Pi.zero_apply]; simp only [abs_zero, zero_mul, zero_lt_one])
   calc |ext (Φ f) q - ext (Φ g) q|
       ≤ |ext (Φ f) q - ext (Φ h) q| + |ext (Φ h) q - ext (Φ g) q| := abs_sub_le _ _ _
     _ ≤ n₁ + n₂ := add_le_add e1 e2
@@ -3600,8 +3600,8 @@ theorem exists_inA_image_finset {Φ : CpSpace P → CpSpace Q}
   let c : ℝ → CpSpace P := fun t =>
     ⟨fun x => f.val x + t * (g.val x - f.val x),
       f.property.add (continuous_const.mul (g.property.sub f.property))⟩
-  have hc0 : c 0 = f := Subtype.ext (funext fun x => by simp [c])
-  have hc1 : c 1 = g := Subtype.ext (funext fun x => by simp [c])
+  have hc0 : c 0 = f := Subtype.ext (funext fun x => by simp only [zero_mul, add_zero, c])
+  have hc1 : c 1 = g := Subtype.ext (funext fun x => by simp only [one_mul, add_sub_cancel, c])
   have step : ∀ k : ℕ, |(Φ (c (k / n))).val y - (Φ (c ((k + 1 : ℕ) / n))).val y| < 1 := by
     intro k
     refine hF _ _ (fun x hx => ?_) y (Finset.mem_singleton_self y)
@@ -3668,7 +3668,7 @@ theorem exists_finite_inAny (Φ : CpSpace P ≃ CpSpace Q) (hΦ : IsPointwiseUni
       ext z
       constructor
       · rintro ⟨i, rfl⟩; exact ⟨_, (F.equivFin.symm i).property, rfl⟩
-      · rintro ⟨a, ha, rfl⟩; exact ⟨F.equivFin ⟨a, ha⟩, by simp⟩
+      · rintro ⟨a, ha, rfl⟩; exact ⟨F.equivFin ⟨a, ha⟩, by simp only [Equiv.symm_apply_apply]⟩
     refine ⟨Nat.pair n F.card, ?_⟩
     change ∃ x : Fin (Nat.unpair (Nat.pair n F.card)).2 → StoneCech P,
       InA Φ (Nat.unpair (Nat.pair n F.card)).1 (stoneCechUnit y) (range x)
@@ -3942,9 +3942,9 @@ private theorem partial_spike {i m : ℕ} (k : ℕ) (hi : i < m) :
     ev (partialSum k m) (spike (extra i)) = scale k * weight i := by
   change scale k * (∑ j ∈ Finset.range m, weight j * (spike (extra i)).val (extra j)) = _
   rw [Finset.sum_eq_single_of_mem i (Finset.mem_range.mpr hi)]
-  · rw [spike_self (by simp), mul_one]
+  · rw [spike_self (by simp only [ne_eq, reduceCtorEq, not_false_eq_true]), mul_one]
   · intro j _ hji
-    rw [spike_other (by simpa using hji.symm), mul_zero]
+    rw [spike_other (by simpa only [ne_eq, extra.injEq] using hji.symm), mul_zero]
 
 /-- The values on infinitely many point indicators cannot all have the prescribed
 nonzero coefficients. Rescaled indicators still tend to zero pointwise. -/
@@ -4452,7 +4452,7 @@ theorem proved : LEquivPreservesKappaPseudocompact := by
   have : PseudocompactSpace Y := pseudocompactSpace_of_areLEquivalent hXY
   obtain ⟨e, he, he'⟩ := areUEquivalent_of_areLEquivalent hXY
   refine isKappaPseudocompact_of_gKappaMeets hκ ?_
-  exact gKappaMeets_of_uniform e.symm he' (by simpa using he) hκ
+  exact gKappaMeets_of_uniform e.symm he' (by simpa only [Equiv.symm_symm] using he) hκ
     (gKappaMeets_of_isKappaPseudocompact hκ hX)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp3216

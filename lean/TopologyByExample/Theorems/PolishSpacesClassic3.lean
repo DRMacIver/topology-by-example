@@ -77,7 +77,7 @@ private theorem not_rigid_of_two_open_singletons {X : Type*} [TopologicalSpace X
   let swap : X ≃ₜ X :=
     { toEquiv := Equiv.swap a b
       continuous_toFun := hcont
-      continuous_invFun := by simpa [Equiv.symm_swap] using hcont }
+      continuous_invFun := by simpa only [Equiv.invFun_as_coe, Equiv.symm_swap] using hcont }
   have hrid := RigidSpace.out swap
   have hfix : swap a = a := by rw [hrid]; rfl
   exact hab (by simpa [swap] using hfix.symm)
@@ -150,7 +150,7 @@ private theorem no_nat_sq_add_sq_eq_three_mul_sq :
     omega
   have hc'lt : c' < 3 * c' := by omega
   have hc'0 : c' = 0 := ih c' hc'lt a' b' hnext
-  exact hc0 (by simp [hc'0])
+  exact hc0 (by simp only [hc'0, mul_zero])
 
 /-- No rational pair `(p, q)` satisfies `p^2 + q^2 = 3`. -/
 private theorem no_rat_sq_add_sq_eq_three (p q : ℚ) :
@@ -251,11 +251,11 @@ private theorem countableDimensionalSpace_of_embedding_plane {X : Type*} [Topolo
         (hf.comp Topology.IsEmbedding.subtypeVal) hQcd hQcd (by rintro _ ⟨x, rfl⟩; exact x.property)
     | 1 =>
       exact zeroDimensional_of_embedding_plane_dense_compl (A := Q) (B := Qᶜ)
-        (hf.comp Topology.IsEmbedding.subtypeVal) hQcd (by simpa using hQd)
+        (hf.comp Topology.IsEmbedding.subtypeVal) hQcd (by simpa only [compl_compl] using hQd)
         (by rintro _ ⟨x, rfl⟩; exact x.property)
     | 2 =>
       exact zeroDimensional_of_embedding_plane_dense_compl (A := Qᶜ) (B := Q)
-        (hf.comp Topology.IsEmbedding.subtypeVal) (by simpa using hQd) hQcd
+        (hf.comp Topology.IsEmbedding.subtypeVal) (by simpa only [compl_compl] using hQd) hQcd
         (by rintro _ ⟨x, rfl⟩; exact x.property)
     | n + 3 =>
       exact zeroDimensional_of_embedding_plane_dense_compl (A := Qᶜ) (B := Qᶜ)
@@ -471,7 +471,7 @@ private theorem discreteRationalExtension_not_isOpen_sqrtTwo :
       𝓝 (DiscreteExtension.toReal.symm (√2)) := ho.mem_nhds rfl
   rw [DiscreteExtension.nhds_of_notMem hnotmem, mem_comap] at hnhds
   obtain ⟨U, hU, hUsub⟩ := hnhds
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (by simpa using hU : U ∈ 𝓝 (√2))
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (by simpa only [Equiv.apply_symm_apply] using hU)
   have hpt : √2 + ε / 2 ∈ U := hball (by
     rw [Metric.mem_ball, Real.dist_eq, show √2 + ε / 2 - √2 = ε / 2 by ring,
       abs_of_pos (half_pos hε)]
@@ -540,8 +540,8 @@ theorem discreteRationalExtension_not_rigid : ¬RigidSpace DiscreteRationalExten
     have := congrArg (DiscreteExtension.toReal (D := range ((↑) : ℚ → ℝ))) h
     norm_num at this
   exact not_rigid_of_two_open_singletons hne
-    (DiscreteExtension.isOpen_singleton ⟨0, by simp⟩)
-    (DiscreteExtension.isOpen_singleton ⟨1, by simp⟩)
+    (DiscreteExtension.isOpen_singleton ⟨0, by simp only [Rat.cast_zero, Equiv.apply_symm_apply]⟩)
+    (DiscreteExtension.isOpen_singleton ⟨1, by simp only [Rat.cast_one, Equiv.apply_symm_apply]⟩)
 
 /-- The discrete rational extension does not have the fixed-point property. -/
 theorem discreteRationalExtension_not_fixedPointProperty :
@@ -641,9 +641,9 @@ theorem irrationalCoordinatePlane_not_contractible :
     have h2 : p.val.2 = 0 := congrArg Complex.im hp
     rcases p.property with hirr | hirr
     · rw [h1] at hirr
-      exact hirr ⟨0, by simp⟩
+      exact hirr ⟨0, by simp only [Rat.cast_zero]⟩
     · rw [h2] at hirr
-      exact hirr ⟨0, by simp⟩
+      exact hirr ⟨0, by simp only [Rat.cast_zero]⟩
   have hnorm_ne : ∀ p : IrrationalCoordinatePlane, (‖toC p‖ : ℂ) ≠ 0 := fun p ↦
     Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 (htoC_ne p))
   have hr_mem : ∀ p : IrrationalCoordinatePlane,
@@ -678,7 +678,7 @@ private def irrationalCoordinatePlaneShift :
     IrrationalCoordinatePlane ≃ₜ IrrationalCoordinatePlane where
   toFun p := ⟨(p.val.1 + 1, p.val.2), by
     rcases p.property with h | h
-    · exact Or.inl (by simpa using h.add_intCast 1)
+    · exact Or.inl (by simpa only [Int.cast_one] using h.add_intCast 1)
     · exact Or.inr h⟩
   invFun p := ⟨(p.val.1 - 1, p.val.2), by
     rcases p.property with h | h
@@ -1560,7 +1560,7 @@ theorem bucketHandle_not_homogeneous : ¬HomogeneousSpace BucketHandle.Space := 
       simp only [mem_image, Set.mem_sdiff, K]
       constructor
       · rintro ⟨y, ⟨⟨w, hwA, rfl⟩, hyz⟩, rfl⟩
-        refine ⟨by simpa using hwA, fun hwx ↦ hyz ?_⟩
+        refine ⟨by simpa only [Homeomorph.symm_apply_apply] using hwA, fun hwx ↦ hyz ?_⟩
         rw [← hh]
         have : w = z₁ := by simpa only [Homeomorph.symm_apply_apply, mem_singleton_iff] using hwx
         rw [this]

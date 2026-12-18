@@ -79,7 +79,7 @@ lemma contraction_comm {K : ChainComplex V ℤ} (H : Homotopy (𝟙 K) 0) (i k l
 def coneInv : Y ⟶ X where
   f i := inrX f i ≫ H.hom i (i + 1) ≫ fstX f (i + 1) i (down_rel_succ i)
   comm' i i' h := by
-    obtain rfl : i = i' + 1 := by simp at h; omega
+    obtain rfl : i = i' + 1 := by simp only [ComplexShape.down_Rel] at h; omega
     have e := congrArg (fun φ ↦ inrX f (i' + 1) ≫ φ ≫ fstX f (i' + 1) i' (down_rel_succ i'))
       (contraction_comm H (i' + 1) i' (i' + 1 + 1) (down_rel_succ i') (down_rel_succ (i' + 1)))
     simp only [homotopyCofiber_X, id_comp, inrX_fstX, homotopyCofiber_d, add_comp, assoc,
@@ -333,7 +333,7 @@ def contractionLeft (hM : Homotopy (𝟙 M) 0) (hQ : Homotopy (𝟙 Q) 0) : Homo
         abel
       simp only [comp_sub, sub_comp, assoc, id_f]
       rw [sub_add_sub_comm, I, II]
-      abel) (by simp)
+      abel) (by simp only)
 
 /-- **Two-out-of-three, right**: if `K` and `M` are contractible, so is `Q`. -/
 def contractionRight (hK : Homotopy (𝟙 K) 0) (hM : Homotopy (𝟙 M) 0) : Homotopy (𝟙 Q) 0 :=
@@ -371,7 +371,7 @@ def contractionRight (hK : Homotopy (𝟙 K) 0) (hM : Homotopy (𝟙 M) 0) : Hom
         abel
       simp only [comp_sub, sub_comp, assoc, id_f]
       rw [sub_add_sub_comm, I, II]
-      abel) (by simp)
+      abel) (by simp only)
 
 end DegreewiseSplit
 
@@ -449,7 +449,7 @@ def cokerToCone : R ⟶ cone j where
   f n := S.s n ≫ inrX j n - (S.s n ≫ D.d n (n - 1) ≫ S.t (n - 1)) ≫ inlX j (n - 1) n
     (down_rel_pred n)
   comm' n n' h := by
-    obtain rfl : n' = n - 1 := by simp at h; omega
+    obtain rfl : n' = n - 1 := by simp only [ComplexShape.down_Rel] at h; omega
     apply ext_to_X j (n - 1) (n - 1 - 1) (down_rel_pred _)
     · simp only [homotopyCofiber_X, assoc, homotopyCofiber_d, sub_comp, inrX_d, inrX_fstX,
         comp_zero, d_fstX j n (n - 1) (n - 1 - 1) h (down_rel_pred _), comp_neg, inlX_fstX_assoc,

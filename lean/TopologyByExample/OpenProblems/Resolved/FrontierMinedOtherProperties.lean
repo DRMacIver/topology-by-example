@@ -563,7 +563,7 @@ private theorem pathPreconnectedSpace_punctured : PathPreconnectedSpace Puncture
       toFun := fun t ↦ ⟨fun r ↦ ⟨(t : ℝ) * (f.val r : ℝ),
         mul_nonneg t.property.1 (f.val r).property.1,
         (mul_le_mul_of_nonneg_left (f.val r).property.2 t.property.1).trans
-          (by simpa using t.property.2)⟩, fun h ↦ by
+          (by simpa only [mul_one] using t.property.2)⟩, fun h ↦ by
         have heq : (t : ℝ) * (f.val r₀ : ℝ) = 1 :=
           congrArg Subtype.val (congrFun h r₀)
         have hle : (t : ℝ) * (f.val r₀ : ℝ) ≤ (f.val r₀ : ℝ) := by
@@ -617,7 +617,7 @@ private theorem not_lindelofSpace_punctured : ¬LindelofSpace PuncturedCube := b
     simp only [↓reduceIte, zero_ne_one, g] at this
   obtain ⟨r, hrS, hgr⟩ := Set.mem_iUnion₂.1 (hScov (Set.mem_univ ⟨g, hgne⟩))
   have hrr₀ : r ≠ r₀ := fun h ↦ hr₀ (h ▸ hrS)
-  exact hgr (by simp [g, hrr₀])
+  exact hgr (by simp only [hrr₀, ↓reduceIte, g])
 
 /-- TBE-OP-5179 holds: the punctured continuum cube `{f : ContinuumCube // f ≠ fun _ ↦ 1}`
 witnesses the row. -/
@@ -726,8 +726,8 @@ private theorem pathPreconnectedSpace_comb : PathPreconnectedSpace ConnectedEber
         mul_nonneg u.property.1 t.property.1,
         (mul_le_mul_of_nonneg_left t.property.2 u.property.1).trans (by simpa using u.property.2)⟩
        continuous_toFun := (continuous_subtypeVal.mul continuous_const).subtype_mk _
-       source' := Subtype.ext (by simp)
-       target' := Subtype.ext (by simp) }⟩
+       source' := Subtype.ext (by simp only [Set.Icc.coe_zero, zero_mul])
+       target' := Subtype.ext (by simp only [Set.Icc.coe_one, one_mul]) }⟩
   refine ⟨fun x y ↦ ?_⟩
   have hbase : ∀ t : unitInterval, Joined (⟨0, 0⟩ : ConnectedEberleinComb.Space) ⟨t, 0⟩ := fun t ↦
     (hI t).map ConnectedEberleinComb.continuous_baseMap
@@ -814,8 +814,8 @@ private theorem pathPreconnectedSpace_comb : PathPreconnectedSpace ConnectedEber
         mul_nonneg u.property.1 t.property.1,
         (mul_le_mul_of_nonneg_left t.property.2 u.property.1).trans (by simpa using u.property.2)⟩
        continuous_toFun := (continuous_subtypeVal.mul continuous_const).subtype_mk _
-       source' := Subtype.ext (by simp)
-       target' := Subtype.ext (by simp) }⟩
+       source' := Subtype.ext (by simp only [Set.Icc.coe_zero, zero_mul])
+       target' := Subtype.ext (by simp only [Set.Icc.coe_one, one_mul]) }⟩
   refine ⟨fun x y ↦ ?_⟩
   have hbase : ∀ t : unitInterval, Joined (⟨0, 0⟩ : ConnectedEberleinComb.Space) ⟨t, 0⟩ := fun t ↦
     (hI t).map ConnectedEberleinComb.continuous_baseMap
@@ -1199,9 +1199,9 @@ private theorem not_pathPreconnectedSpace :
     isPreconnected_range (continuous_subtypeVal.comp (continuous_coord.comp γ.continuous))
   have hsub : Set.Icc (0 : ℝ) 1 ⊆ Set.range (fun t : unitInterval ↦ ((γ t).coord : ℝ)) := by
     have h0 : (0 : ℝ) ∈ Set.range (fun t : unitInterval ↦ ((γ t).coord : ℝ)) :=
-      ⟨0, by simp [γ.source]⟩
+      ⟨0, by simp only [γ.source, Set.Icc.coe_zero]⟩
     have h1 : (1 : ℝ) ∈ Set.range (fun t : unitInterval ↦ ((γ t).coord : ℝ)) :=
-      ⟨1, by simp [γ.target]⟩
+      ⟨1, by simp only [γ.target, Set.Icc.coe_one]⟩
     exact hconn.Icc_subset h0 h1
   have hle : Cardinal.mk (Set.Icc (0 : ℝ) 1) ≤ Cardinal.aleph0 :=
     Cardinal.mk_le_aleph0_iff.2 (hcnt.mono hsub).to_subtype
@@ -2060,7 +2060,7 @@ private theorem totallyDisconnectedSpace_pt : TotallyDisconnectedSpace Pt := by
             · exact h2 hz ⟨(α', q'), ⟨show α' ≤ α' from le_rfl, trivial⟩, rfl⟩)
       · push Not at hα
         subst hα
-        have hqq' : q ≠ q' := fun h ↦ hne (by simp [h])
+        have hqq' : q ≠ q' := fun h ↦ hne (by simp only [h])
         obtain ⟨U, hU, hqU, hq'U⟩ := exists_clopen_nat q q' hqq'
         have hcl := isClopen_old_Iic_prod (α := α) hU
         rcases isPreconnected_iff_subset_of_disjoint.1 hS _ _ hcl.isOpen
@@ -2186,7 +2186,7 @@ private abbrev SigmaProdI : Type :=
   {f : OmegaOne → unitInterval // {α : OmegaOne | f α ≠ 0}.Countable}
 
 private noncomputable def zeroSigma : SigmaProdI :=
-  ⟨fun _ ↦ 0, by simp⟩
+  ⟨fun _ ↦ 0, by simp only [ne_eq, not_true_eq_false, Set.ofPred_false, Set.countable_empty]⟩
 
 private theorem locallyConnectedSpace_sigmaProdI : LocallyConnectedSpace SigmaProdI := by
   refine ⟨fun x ↦ ?_⟩
@@ -2297,7 +2297,7 @@ private theorem seqCompactSpace_sigmaProdI : SeqCompactSpace SigmaProdI := by
   have hgcnt : {α : OmegaOne | g α ≠ 0}.Countable :=
     hScnt.mono fun α hα ↦ by
       by_contra h
-      exact hα (by simp [g, h])
+      exact hα (by simp only [h, ↓reduceDIte, g])
   refine ⟨⟨g, hgcnt⟩, Set.mem_univ _, φ, hφ, ?_⟩
   rw [tendsto_subtype_rng, tendsto_pi_nhds]
   intro α
@@ -2478,7 +2478,7 @@ private theorem isOpenEmbedding_inl [TopologicalSpace X] :
     Topology.IsOpenEmbedding (inl : X → ReverseNatTail X) := by
   refine .of_continuous_injective_isOpenMap (continuous_def.2 fun _ hU ↦ hU.1)
     inl_injective fun U hUo ↦ ?_
-  refine ⟨by simpa [inl_injective.preimage_image] using hUo, fun n hn ↦ ?_⟩
+  refine ⟨by simpa only [inl_injective.preimage_image] using hUo, fun n hn ↦ ?_⟩
   rcases hn with ⟨_, _, h⟩
   cases h
 
@@ -4629,7 +4629,7 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 
 /-- The continuum cube `[0, 1]^[0, 1]` has two distinct points. -/
 private theorem continuumCube_nontrivial : Nontrivial ContinuumCube :=
-  ⟨⟨fun _ ↦ 0, fun _ ↦ 1, fun h ↦ by simpa using congrFun h 0⟩⟩
+  ⟨⟨fun _ ↦ 0, fun _ ↦ 1, fun h ↦ by simpa only [zero_ne_one] using congrFun h 0⟩⟩
 
 /-- The continuum cube is not totally disconnected: it is connected with two points. -/
 private theorem continuumCube_not_totallyDisconnected : ¬TotallyDisconnectedSpace ContinuumCube :=

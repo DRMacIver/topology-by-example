@@ -273,9 +273,9 @@ private noncomputable def mkCellSplitCore [T1Space X] (U : ℕ → Set X)
       hAB_disj := Set.disjoint_left.2 fun _ hxA hxB ↦ hxB.1.2 hxA
       hA_anti := hA_anti, hB_anti := hB_anti
       hA_basis := fun j hpj _ hx ↦ by
-        simpa [atom, hpj] using mem_iInter.1 hx.2 ⟨j, Nat.lt_succ_self j⟩
+        simpa only [hpj, ↓reduceIte, atom] using mem_iInter.1 hx.2 ⟨j, Nat.lt_succ_self j⟩
       hB_basis := fun j hqj _ hx ↦ by
-        simpa [atom, hqj] using mem_iInter.1 hx.2 ⟨j, Nat.lt_succ_self j⟩
+        simpa only [hqj, ↓reduceIte, atom] using mem_iInter.1 hx.2 ⟨j, Nat.lt_succ_self j⟩
       idxA := idxA, idxB := idxB, hidxA_mem := hidxA_mem, hidxB_mem := hidxB_mem
       hidxA_eq := fun x hx0 hxp m hm ↦ by
         have h1 := hidxA_mem x hx0 hxp
@@ -383,7 +383,7 @@ private theorem CellSplitCore.code_lt_A {U : ℕ → Set X} {n : ℕ} {C : Set X
           by_cases hUn : x ∈ U n
           · simp only [hUn, ↓reduceIte, Int.reduceNeg, neg_mul, Int.neg_pos, not_lt,
               Order.lt_two_iff, zero_le_one, mul_nonneg_iff_of_pos_left, Nat.cast_nonneg]
-          · simp [hUn]; omega
+          · simp only [hUn, ↓reduceIte, Int.reduceNeg, neg_mul, not_lt, ge_iff_le]; omega
 
 private theorem CellSplitCore.code_gt_B {U : ℕ → Set X} {n : ℕ} {C : Set X}
     (D : CellSplitCore X U n C) (k : ℕ) (x : X) :
@@ -419,7 +419,7 @@ private theorem CellSplitCore.code_gt_B {U : ℕ → Set X} {n : ℕ} {C : Set X
           simp only [CellSplitCore.code, hxp, hxq, hxA, hxB, ↓reduceDIte, midCode_lt_midCode,
             hxnot, iff_false]
           by_cases hUn : x ∈ U n
-          · simp [hUn]; omega
+          · simp only [hUn, ↓reduceIte, not_lt, ge_iff_le]; omega
           · simp only [hUn, ↓reduceIte, add_lt_iff_neg_right, not_lt, Order.lt_two_iff,
               zero_le_one, mul_nonneg_iff_of_pos_left, Nat.cast_nonneg]
 

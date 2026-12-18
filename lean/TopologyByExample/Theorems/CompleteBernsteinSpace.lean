@@ -1040,7 +1040,7 @@ instance totallyPathDisconnectedSpace [TotallyPathDisconnectedSpace X] :
             have hmem := hball_conv ⟨t, Metric.mem_ball_self hδ_pos, rfl⟩
               ⟨t', ht', rfl⟩ (sub_nonneg.2 r.property.2) r.property.1 (by ring)
             rcases hmem with ⟨q, _, hq⟩
-            simpa [smul_eq_mul] using hq ▸ q.property⟩
+            simpa only [mem_Icc] using hq ▸ q.property⟩
         have hseg_cont : Continuous seg :=
           (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
             (continuous_subtypeVal.mul continuous_const)).subtype_mk _
@@ -1048,7 +1048,7 @@ instance totallyPathDisconnectedSpace [TotallyPathDisconnectedSpace X] :
           have hmem := hball_conv ⟨t, Metric.mem_ball_self hδ_pos, rfl⟩
             ⟨t', ht', rfl⟩ (sub_nonneg.2 r.property.2) r.property.1 (by ring)
           rcases hmem with ⟨q, hq, hqeq⟩
-          have hq' : q = seg r := Subtype.ext (by simpa [seg, smul_eq_mul] using hqeq)
+          have hq' : q = seg r := Subtype.ext (by simpa only [smul_eq_mul, seg] using hqeq)
           exact hq' ▸ hq
         have hlift : ∀ r : unitInterval, ∃ w : OpenB, edgePt e w = γ (seg r) :=
           fun r ↦ hδ_sub (hseg_mem r)
@@ -1826,7 +1826,7 @@ theorem continuous_liftReal {g : X → ℝ} (hg : Continuous g) : Continuous (li
     change (1 - edgeWeight s.val) * g u + edgeWeight s.val * g v ∈ W
     have hw := edgeWeight_mem_Icc s.val
     have hconv := (convex_ball (g x) δ) hu hv (sub_nonneg.2 hw.2) hw.1 (by ring)
-    exact hδ_sub (by simpa [smul_eq_mul] using hconv)
+    exact hδ_sub (by simpa only [ne_eq, Metric.mem_ball, smul_eq_mul] using hconv)
 
 /-- A continuous bump function supported inside a ball of radius `r` around `s` on a single edge
 `e` of `CompleteBernsteinSpace X`. -/
@@ -1960,7 +1960,7 @@ instance functionallyHausdorffSpace [FunctionallyHausdorffSpace X] :
         have hval1 : edgeBump e s r₀ (edgePt e s) = r₀ := by
           simp [edgeBump, edgePt, hr₀_pos.le]
         have hval2 : edgeBump e s r₀ (edgePt e' t) = 0 := by
-          simp [edgeBump, edgePt, he]
+          simp only [edgeBump, edgePt, he, ↓reduceIte]
         rw [hval1, hval2]
         exact hr₀_pos.ne'
   rcases z₁ with x₁ | ⟨e₁, s₁⟩
@@ -2101,7 +2101,7 @@ private theorem completelyRegular_vertex [CompletelyRegularSpace X] (x : X)
               simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ t.val p₁
             have hbd := hε_bd w hwK u huw.symm
             rw [collarRamp_one hbd.1 (by linarith [d₀_pos])]
-            simpa using h1W
+            simpa only [sub_self, zero_mul, zero_add] using h1W
           · simp only [huK, hwK, false_and, ↓reduceIte]
             exact h1W
         · change fR (edgePt ⟨(w, u), huw.symm⟩ t) ∈ W
@@ -2109,10 +2109,10 @@ private theorem completelyRegular_vertex [CompletelyRegularSpace X] (x : X)
           by_cases hwK : w ∈ K
           · simp only [hwK, huK, and_false, ↓reduceIte]
             have htri : d₀ ≤ dist t.val p₀ + dist t.val p₁ := by
-              simpa [d₀, dist_comm] using dist_triangle p₀ t.val p₁
+              simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ t.val p₁
             have hbd := hε_bd w hwK u huw.symm
             rw [collarRamp_one hbd.1 (by linarith [d₀_pos])]
-            simpa using h1W
+            simpa only [sub_self, zero_mul, zero_add] using h1W
           · simp only [hwK, huK, false_and, ↓reduceIte]
             exact h1W
     · obtain ⟨δ, hδ_pos, hδ_sub⟩ := Metric.isOpen_iff.1 hW (g₁ u) hu

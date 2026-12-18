@@ -388,7 +388,7 @@ theorem branchingChains_locallyPathConnectedSpace :
         (continuous_subtypeVal.mul continuous_const).subtype_mk _
       refine ⟨⟨⟨γ ∘ τ, γ.continuous.comp hτ⟩, ?_, ?_⟩, fun s ↦ hγ (τ s)⟩
       · simp only [Function.comp_apply, Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source, τ]
-      · simp [τ]⟩
+      · simp only [Function.comp_apply, Icc.coe_one, one_mul, Subtype.coe_eta, τ]⟩
     exact ⟨W, ⟨hWo.mem_nhds hxW, hWpc⟩, pathComponentIn_subset⟩
   · intro V ⟨hV, _⟩
     obtain ⟨U, hUV, hUo, hxU⟩ := mem_nhds_iff.mp hV
@@ -563,7 +563,7 @@ theorem branchingChains_not_locallyRelativelyCompactSpace :
   obtain ⟨k, hk⟩ := (hSfin.biUnion fun s _ ↦ s.finite_toSet).bddAbove
   let t : Finset ℕ := {max n (k + 1)}
   have htU : BranchingChains.Point.tip t ∈ U :=
-    hUo.1 _ hn _ (Or.inr ⟨max n (k + 1), le_max_left _ _, by simp [t]⟩)
+    hUo.1 _ hn _ (Or.inr ⟨max n (k + 1), le_max_left _ _, by simp only [insert_empty_eq, t]⟩)
   obtain ⟨m, hmU⟩ := hUo.2 t htU
   have htm : t ∈ {s | ∃ i, BranchingChains.Point.pt s i ∈ closure U} :=
     ⟨m, subset_closure hmU⟩
@@ -581,7 +581,7 @@ theorem branchingChains_not_weaklyLocallyCompactSpace :
   obtain ⟨k, hk⟩ := (hSfin.biUnion fun s _ ↦ s.finite_toSet).bddAbove
   let t : Finset ℕ := {max n (k + 1)}
   have htU : BranchingChains.Point.tip t ∈ U :=
-    hUo.1 _ hn _ (Or.inr ⟨max n (k + 1), le_max_left _ _, by simp [t]⟩)
+    hUo.1 _ hn _ (Or.inr ⟨max n (k + 1), le_max_left _ _, by simp only [insert_empty_eq, t]⟩)
   obtain ⟨m, hmU⟩ := hUo.2 t htU
   have htm : t ∈ {s | ∃ i, BranchingChains.Point.pt s i ∈ K} := ⟨m, hUK hmU⟩
   have hle : max n (k + 1) ≤ k := hk (mem_biUnion htm (Finset.mem_singleton_self _))
@@ -795,7 +795,7 @@ theorem branchingChains_not_countablyParacompactSpace :
   choose V hVmem hVpt using hpick
   have hhit (k : ℕ) (hk : n ≤ k) : (⟨V k, hVmem k⟩ : 𝒱) ∈ {v : 𝒱 | (v.val ∩ W).Nonempty} := by
     refine ⟨.tip {k}, (h𝒱o (V k) (hVmem k)).1 _ (hVpt k) _ (Or.inl rfl), ?_⟩
-    exact hW₀W (hW₀o.1 _ hn _ (Or.inr ⟨k, hk, by simp⟩))
+    exact hW₀W (hW₀o.1 _ hn _ (Or.inr ⟨k, hk, by simp only [insert_empty_eq]⟩))
   have hrefF (v : 𝒱) : ∃ F : Finset (Finset ℕ), v.val ⊆ U F := by
     obtain ⟨u, ⟨F, rfl⟩, hsub⟩ := h𝒱ref v.val v.property
     exact ⟨F, hsub⟩
@@ -1806,7 +1806,7 @@ private theorem doubledBridgePoint_isOpenEmbedding_other :
           · simp only [DoubledBridgePoint.other, hy', ↓reduceIte] at h
             cases h; exact hy
         · intro hxU
-          exact ⟨x, hxU, by simp [DoubledBridgePoint.other, hx]⟩
+          exact ⟨x, hxU, by simp only [DoubledBridgePoint.other, hx, ↓reduceIte]⟩
     rw [heq]
     have : T1Space BPoint := BiconnectedBridgeTree.t1Space
     exact hU.sdiff isClosed_singleton
@@ -1997,7 +1997,7 @@ theorem doubledBridgePoint_not_semiregularSpace : ¬ SemiregularSpace DoubledBri
       hW.1.inter hVo.2
     have hrootU : BiconnectedBridgeTree.base () ∈
         DoubledBridgePoint.original ⁻¹' W ∩ DoubledBridgePoint.other ⁻¹' V :=
-      ⟨hrootW, by simpa [DoubledBridgePoint.other] using hextraV⟩
+      ⟨hrootW, by simpa only [mem_preimage, DoubledBridgePoint.other, ↓reduceIte] using hextraV⟩
     have hne : ∃ y ∈ DoubledBridgePoint.original ⁻¹' W ∩ DoubledBridgePoint.other ⁻¹' V,
         y ≠ BiconnectedBridgeTree.base () := by
       by_contra hall
@@ -2235,7 +2235,7 @@ theorem doubledBridgePoint_kcSquare : KCSquare DoubledBridgePoint := by
         refine ⟨_, _, hU0o.preimage continuous_subtypeVal, hV0o.preimage continuous_subtypeVal,
           ?_, ?_, hdisjK⟩
         · exact ⟨.base (), Or.inl rfl, by rw [hx, ha]⟩
-        · exact ⟨.base (), Or.inl rfl, by simp [DoubledBridgePoint.other, hy]⟩
+        · exact ⟨.base (), Or.inl rfl, by simp only [DoubledBridgePoint.other, ↓reduceIte, hy]⟩
     | extra =>
       cases hy : y.val with
       | original b =>
@@ -2243,7 +2243,7 @@ theorem doubledBridgePoint_kcSquare : KCSquare DoubledBridgePoint := by
         have hb : b = BiconnectedBridgeTree.base () := hfold.symm
         refine ⟨_, _, hV0o.preimage continuous_subtypeVal, hU0o.preimage continuous_subtypeVal,
           ?_, ?_, hdisjK.symm⟩
-        · exact ⟨.base (), Or.inl rfl, by simp [DoubledBridgePoint.other, hx]⟩
+        · exact ⟨.base (), Or.inl rfl, by simp only [DoubledBridgePoint.other, ↓reduceIte, hx]⟩
         · exact ⟨.base (), Or.inl rfl, by rw [hy, hb]⟩
       | extra =>
         exact (hxy (Subtype.ext (by rw [hx, hy]))).elim

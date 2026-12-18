@@ -2186,7 +2186,7 @@ private theorem remove_triple (hX : IsDendroid X) (hu : ∀ i, IsOpen (u i))
       · exact ⟨c, vc.symm ▸ hx⟩
     obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (not_not.mp hx)
     simp only [mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or] at hi
-    exact ⟨i, by simpa [v, hi.1, hi.2.1, hi.2.2] using hxi⟩
+    exact ⟨i, by simpa only [hi.1, ↓reduceIte, hi.2.1, hi.2.2, v] using hxi⟩
 
 private theorem remove_triples (hX : IsDendroid X) (hu : ∀ i, IsOpen (u i))
     (hcov : ∀ x, ∃ i, x ∈ u i) (s : Finset (ι × ι × ι)) :

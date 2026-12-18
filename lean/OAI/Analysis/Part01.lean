@@ -956,7 +956,7 @@ abbrev WeakCarrier (K : Set X) :=
 
 /-- Change only the carrier; both representatives denote the same point. -/
 def normToWeak (K : Set X) : K ≃ WeakCarrier K where
-  toFun x := ⟨toWeakSpace ℝ X x, by simp⟩
+  toFun x := ⟨toWeakSpace ℝ X x, by simp only [LinearEquiv.symm_apply_apply, Subtype.coe_prop]⟩
   invFun x := ⟨(toWeakSpace ℝ X).symm x, x.property⟩
   left_inv x := by ext; simp only [LinearEquiv.symm_apply_apply]
   right_inv x := by ext; simp only [LinearEquiv.apply_symm_apply]
@@ -1579,7 +1579,7 @@ private theorem centerSet_invariant (D : NormalizedMinimalData (X := X)) (r : �
       simpa only [Subtype.dist_eq, NNReal.coe_one, one_mul] using D.nonexpansive.dist_le_mul z v
     exact Metric.mem_closedBall.mpr (by rw [dist_comm]; exact hnon.trans hzv)
   have hw := Metric.mem_closedBall.mp (hball w.property)
-  exact Metric.mem_closedBall.mpr (by simpa [dist_comm] using hw)
+  exact Metric.mem_closedBall.mpr (by simpa only [dist_comm] using hw)
 
 private theorem one_le_radius_of_bounded_afps (D : NormalizedMinimalData (X := X))
     (u : ℕ → D.K)
@@ -1611,7 +1611,7 @@ private theorem one_le_radius_of_bounded_afps (D : NormalizedMinimalData (X := X
       change ∀ᶠ n in atTop,
         toWeakSpace ℝ X (u n : X) ∈ (toWeakSpace ℝ X) '' Metric.closedBall (w : X) (r + ε)
       filter_upwards [hwA.2 ε hε] with n hn
-      exact ⟨u n, Metric.mem_closedBall.mpr (by simpa [dist_comm] using hn), rfl⟩
+      exact ⟨u n, Metric.mem_closedBall.mpr (by simpa only [dist_comm] using hn), rfl⟩
     have hclosed := weak_closedBall (w : X) (r + ε)
     have hmem := hcluster.mem_closure_of_mem _ hevent
     rw [hclosed.closure_eq] at hmem
@@ -4927,7 +4927,7 @@ theorem tree_finite_witnesses_contradiction
   have hB : (differenceBall D.K).Nonempty := by
     refine ⟨0, ?_⟩
     change 0 ∈ differenceSpan D.K ∧ ‖(0 : X)‖ ≤ 1
-    exact ⟨(differenceSpan D.K).zero_mem, by simp⟩
+    exact ⟨(differenceSpan D.K).zero_mem, by simp only [norm_zero, zero_le_one]⟩
   obtain ⟨b, _hbranch, hprefix⟩ :=
     T.exists_branch_of_finite_witnesses (differenceBall D.K)
       (fun k v x => f k v x) hB hfinite

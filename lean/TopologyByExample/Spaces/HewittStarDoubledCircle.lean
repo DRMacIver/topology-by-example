@@ -543,7 +543,7 @@ private theorem exists_pathConnected_nhds_twin {n₀ : ℕ} {O : Set CircleDoubl
     intro z hz
     have hzne : z ≠ seqPt n₀ := fun h ↦ hz.2 (congrArg pt h)
     have hz_lt1 : dist z (seqPt n₀) < 1 := lt_of_lt_of_le hz.1 hr1
-    let p := twinToPtPath (seqPt n₀) n₀ z (by simp) hz_lt1 hzne
+    let p := twinToPtPath (seqPt n₀) n₀ z (by simp only [dist_self, zero_lt_one]) hz_lt1 hzne
     have h0 : localAng (seqPt n₀) (seqPt n₀) = 0 := by simp only [localAng, inv_mul_cancel,
         Circle.coe_one, Complex.one_im, Real.arcsin_zero]
     have hαz : localAng (seqPt n₀) z ≠ 0 := fun hEq ↦ hzne (by
@@ -678,14 +678,14 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace CircleDoubledSequ
                 rw [h1, one_mul, mul_exp_localAng hz1] }
           refine ⟨γ, fun t ↦ ⟨?_, fun h ↦ by cases h⟩⟩
           have h0 : localAng (seqPt n₀) (seqPt n₀) = 0 := by simp [localAng]
-          have hself : dist (seqPt n₀) (seqPt n₀) < r := by simpa using hr0
+          have hself : dist (seqPt n₀) (seqPt n₀) < r := by simpa only [dist_self] using hr0
           have hd := dist_interp_lt hr0 hr1 hself hy.1 t
           simpa [γ, proj, h0] using hd
         | twin m =>
           have hm_ne : m ≠ n₀ := fun h ↦ hy.2 (congrArg twin h)
           have hqne : seqPt n₀ ≠ seqPt m := seqPt_injective.ne hm_ne.symm
           let p := twinToPtPath (seqPt n₀) m (seqPt n₀)
-            (lt_of_lt_of_le hy.1 hr1) (by simp) hqne
+            (lt_of_lt_of_le hy.1 hr1) (by simp only [dist_self, zero_lt_one]) hqne
           refine ⟨p.symm, fun t ↦ ?_⟩
           set s := unitInterval.symm t
           change p s ∈ V
@@ -718,12 +718,12 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace CircleDoubledSequ
                 rw [h1, one_mul, mul_exp_localAng hz1] }
           refine ⟨γ, fun t ↦ ?_⟩
           have h0 : localAng z₀ z₀ = 0 := by simp [localAng]
-          have hself : dist z₀ z₀ < r := by simpa using hr0
+          have hself : dist z₀ z₀ < r := by simpa only [dist_self] using hr0
           have hd := dist_interp_lt hr0 hr1 hself hy t
           simpa [V, γ, proj, h0] using hd
         | twin m =>
           let p := twinToPtPath z₀ m z₀
-            (lt_of_lt_of_le hy hr1) (by simp) (hseq m)
+            (lt_of_lt_of_le hy hr1) (by simp only [dist_self, zero_lt_one]) (hseq m)
           refine ⟨p.symm, fun t ↦ ?_⟩
           set s := unitInterval.symm t
           change p s ∈ V
@@ -888,11 +888,11 @@ private theorem exists_clean_copy (z : NonAnchor) (a b : HewittStarDoubledCircle
     simp only [Fintype.card_fin] at hcard
     omega
   obtain ⟨c, hca, hcb⟩ := hbad
-  refine ⟨f c, by simp [f], ?_, ?_⟩
+  refine ⟨f c, by simp only [Equiv.apply_symm_apply, f], ?_, ?_⟩
   · intro k w hEq
-    exact hca (by simp [idxOf, hEq])
+    exact hca (by simp only [hEq, idxOf])
   · intro k w hEq
-    exact hcb (by simp [idxOf, hEq])
+    exact hcb (by simp only [hEq, idxOf])
 
 private theorem copy_injective_of_clean {i : CircleDoubledSequence ⊕ ℝ}
     (hclean : CleanFor i ⟨(starAttach i).1⟩) :
@@ -943,7 +943,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittStar
     have hpos : copy starAttach i .pos = y :=
       Condensed.ext (show (starAttach i).1 = y.toRaw by rw [starAttach, hi])
     have hinj : Function.Injective (copy starAttach i) :=
-      copy_injective_of_clean (by simpa [starAttach, hi] using hclean_y)
+      copy_injective_of_clean (by simpa only [starAttach, ne_eq, hi] using hclean_y)
     let q : Path anchorPt y := (pUp.map (continuous_copy i)).cast rfl hpos.symm
     exact ⟨q, hinj.comp hpUp⟩
   · by_cases hy : y = anchorPt
@@ -953,7 +953,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittStar
       have hpos : copy starAttach i .pos = x :=
         Condensed.ext (show (starAttach i).1 = x.toRaw by rw [starAttach, hi])
       have hinj : Function.Injective (copy starAttach i) :=
-        copy_injective_of_clean (by simpa [starAttach, hi] using hclean_x)
+        copy_injective_of_clean (by simpa only [starAttach, ne_eq, hi] using hclean_x)
       let q : Path x anchorPt := (pDown.map (continuous_copy i)).cast hpos.symm rfl
       exact ⟨q, hinj.comp hpDown⟩
     · have hxne : x.toRaw ≠ .base anchorBase := fun h ↦ hx (Condensed.ext h)
@@ -962,15 +962,15 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittStar
       obtain ⟨i₂, hi₂, hclean₂x, hclean₂y⟩ := exists_clean_copy ⟨y.toRaw, hyne⟩ x y
       have hi_ne : i₁ ≠ i₂ := fun hEq ↦ hxy (Condensed.ext (by
         have h := congrArg (fun j ↦ (starEnum j).2.val) hEq
-        simpa [hi₁, hi₂] using h))
+        simpa only [ne_eq, hi₁, hi₂] using h))
       have hpos₁ : copy starAttach i₁ .pos = x :=
         Condensed.ext (show (starAttach i₁).1 = x.toRaw by rw [starAttach, hi₁])
       have hpos₂ : copy starAttach i₂ .pos = y :=
         Condensed.ext (show (starAttach i₂).1 = y.toRaw by rw [starAttach, hi₂])
       have hinj₁ : Function.Injective (copy starAttach i₁) :=
-        copy_injective_of_clean (by simpa [starAttach, hi₁] using hclean₁x)
+        copy_injective_of_clean (by simpa only [starAttach, ne_eq, hi₁] using hclean₁x)
       have hinj₂ : Function.Injective (copy starAttach i₂) :=
-        copy_injective_of_clean (by simpa [starAttach, hi₂] using hclean₂y)
+        copy_injective_of_clean (by simpa only [starAttach, ne_eq, hi₂] using hclean₂y)
       let q₁ : Path x anchorPt := (pDown.map (continuous_copy i₁)).cast hpos₁.symm rfl
       let q₂ : Path anchorPt y := (pUp.map (continuous_copy i₂)).cast rfl hpos₂.symm
       have hq₁ : Function.Injective q₁ := hinj₁.comp hpDown

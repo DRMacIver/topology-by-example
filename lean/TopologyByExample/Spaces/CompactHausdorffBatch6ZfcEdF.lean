@@ -139,7 +139,7 @@ private theorem exists_dense_cozero_subset_of_isOpen [CompletelyRegularSpace X]
           rw [hfn n] at hxnot
           have h0 : fn n x = 0 := not_not.1 hxnot
           simp only [one_div, inv_pow, h0, abs_zero, zero_le_one, inf_of_le_left, mul_zero, term]
-        exact hne (by simp [hall])
+        exact hne (by simp only [hall, tsum_zero])
     · rw [not_nonempty_iff_eq_empty] at hℱne
       subst hℱne
       refine ⟨0, ?_⟩
@@ -508,7 +508,7 @@ theorem exists_lub (A : Set MeasureAlg) :
     rintro r ⟨T, _, _, rfl⟩
     have hle : μ (⋃ a ∈ T, rep a) ≤ μ Set.univ := measure_mono (subset_univ _)
     rw [μ_univ] at hle
-    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using hle)
+    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa only [ENNReal.ofReal_one] using hle)
   let M : ℝ := sSup C
   have hpick : ∀ n : ℕ, ∃ T : Set MeasureAlg, T ⊆ A ∧ T.Countable ∧
       M - 1 / ((n : ℝ) + 1) < (μ (⋃ a ∈ T, rep a)).toReal := by
@@ -939,7 +939,7 @@ theorem coordClopen_injective : Injective coordClopen := by
       have h2 := h j (Or.inr rfl)
       simp only [ite_true, mem_singleton_iff] at h1
       simp only [Ne.symm hne, ite_false, mem_singleton_iff] at h2
-      exact ⟨h1, by simp [h2]⟩
+      exact ⟨h1, by simp only [h2, Bool.false_eq_true, not_false_eq_true]⟩
   have hμdiff : μ (cyl i ∩ (cyl j)ᶜ) = (1 / 2 : ℝ≥0∞) * (1 / 2 : ℝ≥0∞) := by
     rw [hdiff_eq, μ, Measure.infinitePi_pi (fun _ : Idx ↦ coin)
       (fun k _ ↦ by split_ifs <;> exact measurableSet_singleton _)]
@@ -1125,7 +1125,7 @@ theorem finite_support_emb (x : Space) (ε : ℝ) (hε : 0 < ε) :
   | none => exact Or.inl rfl
   | some u =>
     by_cases hu : u = x.base
-    · exact Or.inr (by simp [hu])
+    · exact Or.inr (by simp only [hu, mem_singleton_iff])
     · simp only [mem_ofPred_eq, emb, hu, ite_false, abs_zero] at hγ
       exact False.elim (not_le_of_gt hε hγ)
 
@@ -1293,7 +1293,7 @@ theorem exists_baseNhd_subset {t : I} {U : Set Space} (hUo : IsOpen U)
         exact hδpos p.val p.property
       · exact Finset.min'_le img _ (Finset.mem_image.2 ⟨⟨γ, hγ⟩, Finset.mem_attach _ _, rfl⟩)
     · rw [Finset.not_nonempty_iff_eq_empty] at hFne
-      exact ⟨1, zero_lt_one, fun γ hγ ↦ False.elim (by simp [hFne] at hγ)⟩
+      exact ⟨1, zero_lt_one, fun γ hγ ↦ False.elim (by simp only [hFne, Finset.notMem_empty] at hγ)⟩
   have hsep : ∃ r₂ : ℝ, 0 < r₂ ∧ ∀ u ∈ G, r₂ ≤ |(u : ℝ) - (t : ℝ)| := by
     by_cases hGne' : G.Nonempty
     · let img : Finset ℝ := G.image fun u : I ↦ |(u : ℝ) - (t : ℝ)|
@@ -1348,9 +1348,9 @@ theorem isOpen_hairNhd (t s : I) (r : ℝ) : IsOpen (hairNhd t s r) := by
     simp only [hairNhd, openHair, mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Iio, emb]
     constructor
     · rintro ⟨rfl, hs0, hlt⟩
-      exact ⟨⟨rfl, hs0⟩, by simpa using hlt⟩
+      exact ⟨⟨rfl, hs0⟩, by simpa only [↓reduceIte] using hlt⟩
     · rintro ⟨⟨rfl, hs0⟩, hlt⟩
-      exact ⟨rfl, hs0, by simpa using hlt⟩
+      exact ⟨rfl, hs0, by simpa only [↓reduceIte] using hlt⟩
   rw [hEq]
   have hc : Continuous (fun x : Space ↦ |emb x (some t) - (s : ℝ)|) :=
     (((continuous_apply (some t)).comp continuous_emb).sub continuous_const).abs
@@ -1432,7 +1432,7 @@ theorem firstCountableTopology : FirstCountableTopology Space := ⟨fun x ↦ by
       · rintro ⟨n, -, hsub⟩
         have hrpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
         refine Filter.mem_of_superset ((isOpen_hairNhd x.base x.height _).mem_nhds ?_) hsub
-        exact ⟨rfl, hpos, by simpa using hrpos⟩
+        exact ⟨rfl, hpos, by simpa only [sub_self, abs_zero, one_div, inv_pos] using hrpos⟩
     · have hle : (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((m : ℝ) + 1) :=
         one_div_le_one_div_of_le (by positivity) (by gcongr)
       exact ⟨h1, h2, h3.trans_le hle⟩⟩
@@ -1483,7 +1483,7 @@ private theorem isEmbedding_height_openHair (t : I) :
       rw [← hWU]
       exact hyW
     · intro hyU
-      exact ⟨⟨y, hyU⟩, by simpa using hrpos ⟨y, hyU⟩⟩
+      exact ⟨⟨y, hyU⟩, by simpa only [sub_self, abs_zero] using hrpos ⟨y, hyU⟩⟩
 
 /-- Helper for `hereditarilyParacompactSpace`: on a single open hair `HS t` inside a subspace
 `S`, any open subset `D ⊆ HS t` can be covered by a family of open subsets refining `U` that is
@@ -1571,7 +1571,7 @@ private theorem base_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
       have h0 : (x.val.val.height : ℝ) = 0 := x.property
       cases h : x.val.val with | mk b s =>
       simp only [Space.mk.injEq, true_and]
-      exact Subtype.ext (by simpa [h] using h0)
+      exact Subtype.ext (by simpa only [Icc.coe_zero, Icc.coe_eq_zero, h] using h0)
     have hxW : (⟨x.val.val.base, 0⟩ : Space) ∈ W := by
       rw [← hxEq]
       have hx' : x.val ∈ Subtype.val ⁻¹' W := hWu.symm ▸ hxu
@@ -1642,7 +1642,7 @@ private theorem base_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
       exact ⟨t₂, ht₂W, hOT (Subtype.ext (ht₁eq.trans ht₂eq.symm) ▸ ht₁O)⟩
     · have hypos : 0 < (y.val.height : ℝ) := by
         refine lt_of_le_of_ne y.val.height.property.1 (Ne.symm fun h0 ↦ hyG ?_)
-        exact mem_iUnion.2 ⟨⟨y, h0⟩, by simp [IB, hrBpos]⟩
+        exact mem_iUnion.2 ⟨⟨y, h0⟩, by simp only [mem_ofPred_eq, sub_self, abs_zero, hrBpos, IB]⟩
       let N : Set S := (Subtype.val : S → Space) ⁻¹' openHair y.val.base
       have hNo : IsOpen N := (isOpen_openHair y.val.base).preimage continuous_subtypeVal
       refine ⟨N, hNo.mem_nhds ⟨rfl, hypos⟩, finite_empty.subset ?_⟩

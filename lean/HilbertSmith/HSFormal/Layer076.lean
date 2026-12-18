@@ -92,7 +92,7 @@ def SymDuality.toPt (P : A.SymDuality N hN) : A.toPt.SymDuality N hN :=
 theorem PropTendsto.const {C D : ℕ → BasedComplex} (u : ∀ i, Matrix (D i).X (C i).X ℚ)
     (ℓ : ℕ → Y) : PropTendsto u (fun i (_ : (C i).X) ↦ ℓ i) (fun i (_ : (D i).X) ↦ ℓ i) :=
   tendsto_zero_of_forall_eq_zero fun _ ↦
-    le_antisymm (prop_le_iff.mpr fun _ _ _ ↦ by simp) bot_le
+    le_antisymm (prop_le_iff.mpr fun _ _ _ ↦ by simp only [edist_self, Std.le_refl]) bot_le
 
 /-- **The constant sequence `pt ⊗ CPcell`** over `Y`, all cells of the `i`-th term at `ℓ i`. -/
 def cpConst (ℓ : ℕ → Y) : ControlledSeq Y where
@@ -305,8 +305,8 @@ def symPoincareIsometry (D : SymDuality C N hC) (D' : SymDuality C' N hC') (F : 
     (hφ : F.f * D.hom.f * F.fᵀ = D'.hom.f) :
     (R.symPoincare D).HomotopyIsometry (R.symPoincare D') :=
   SymPoincare.HomotopyIsometry.ofEq (R.hom F) (R.hom G)
-    (by change 𝟙 _ ≫ R.hom F ≫ 𝟙 _ = _; simp)
-    (by change 𝟙 _ ≫ R.hom G ≫ 𝟙 _ = _; simp)
+    (by change 𝟙 _ ≫ R.hom F ≫ 𝟙 _ = _; simp only [Category.comp_id, Category.id_comp])
+    (by change 𝟙 _ ≫ R.hom G ≫ 𝟙 _ = _; simp only [Category.comp_id, Category.id_comp])
     (by erw [← R.hom_comp, show G.comp F = Hom.id C from Hom.ext hGF, R.hom_id]; rfl)
     (by erw [← R.hom_comp, show F.comp G = Hom.id C' from Hom.ext hFG, R.hom_id]; rfl)
     (by

@@ -98,7 +98,7 @@ variable (U : ObjectProperty A.cz) [IsAdditiveSub U]
 
 lemma cone_X_mem {K L : ChainComplex A.cz ℤ} (f : K ⟶ L) (hK : ∀ r, U (K.X r))
     (hL : ∀ r, U (L.X r)) (r : ℤ) : U ((cone f).X r) :=
-  U.prop_of_iso (XIsoBiprod f r (r - 1) (by simp)).symm
+  U.prop_of_iso (XIsoBiprod f r (r - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel])).symm
     (IsAdditiveSub.biprod_mem _ (BinaryBiproduct.isBilimit _ _) (hK _) (hL _))
 
 lemma sumComplex_X_mem {K L : ChainComplex A.cz ℤ} (b : ∀ r, BinaryBicone (K.X r) (L.X r))

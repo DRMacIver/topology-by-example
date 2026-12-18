@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11216,
+  "total_problems": 11219,
   "total_modules": 62,
   "total_new_definitions": 195,
   "summary": {
@@ -11,21 +11,21 @@
       "S": 96,
       "A": 941,
       "B": 5487,
-      "C": 4692
+      "C": 4695
     },
     "by_logical_type": {
       "Type C (Consistency)": 880,
-      "Type A (ZFC)": 10223,
+      "Type A (ZFC)": 10226,
       "Type B (Conditional)": 113
     },
     "by_provenance": {
       "literature": 4835,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 11
+      "classification": 14
     },
     "by_wave": {
-      "Core": 7016,
+      "Core": 7019,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2532
+        "count": 2533
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -50,7 +50,7 @@
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 1597
+        "count": 1598
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
@@ -66,7 +66,7 @@
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
-        "count": 2812
+        "count": 2813
       },
       "frontier-mined": {
         "label": "Project Frontier & Dataset-Mined Conjectures",
@@ -377,7 +377,7 @@
       "Admissions": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
-        "count": 11
+        "count": 14
       },
       "JournalFollowUps": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -37501,12 +37501,12 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G31 & H40, pp. 33 & 37",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G31 & H40, pp. 33 & 37; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 (2026-12-18 review): the statement follows the printed wording, which has no connectedness hypothesis, and as printed it is false: two disjoint circles form a compact metric, homogeneous, LC^∞ space that is not 2-homogeneous, since no homeomorphism carries two points of one circle to points of different circles (not formalised here). Garity's work concerns continua; the formulation for continua is the follow-up TBE-OP-11264.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems G31 & H40, pp. 33 & 37; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 (2026-12-18 review): the statement follows the printed wording, which has no connectedness hypothesis, and as printed it is false: two disjoint circles form a compact metric, homogeneous, LC^∞ space that is not 2-homogeneous, since no homeomorphism carries two points of one circle to points of different circles (not formalised here). Garity's work concerns continua; the formulation for continua is the follow-up TBE-OP-11262.",
       "rank": 1229,
       "id": "TBE-OP-1229"
     },
     {
-      "id": "TBE-OP-11264",
+      "id": "TBE-OP-11262",
       "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlG31HomogeneousContinuumLcInfTwoHomog",
       "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings1",
       "lean_file": "lean/TopologyByExample/OpenProblems/PearlTopologyProceedings1.lean",
@@ -37532,7 +37532,7 @@
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
       "status_notes": "Follow-up to TBE-OP-1229, adding the connectedness that the printed wording omits (reported in issue #46): as printed, two disjoint circles answer TBE-OP-1229 negatively. Garity's work concerns continua.",
       "follow_up_to": "TBE-OP-1229",
-      "rank": 11217,
+      "rank": 11215,
       "lean_line": 1772
     },
     {
@@ -57911,12 +57911,12 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 10, §10.3, Open Problem 10.3.2, p. 722",
       "axioms_or_forcing_note": "ZFC (topological transformation groups).",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): no separation axiom was imposed on the orbit space, so a minimal action (all orbits dense) has an indiscrete, hence second-countable, orbit space; the orbit space is now required to be Hausdorff (equivalently, as X is compact, metrizable). This statement is a variation of the source's question (reported in issue #46): it requires the orbit space to be Hausdorff, while the book, under its convention that all spaces are T1, asks only for a T1 second-countable orbit space. The source's formulation is the follow-up TBE-OP-11259.",
+      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): no separation axiom was imposed on the orbit space, so a minimal action (all orbits dense) has an indiscrete, hence second-countable, orbit space; the orbit space is now required to be Hausdorff (equivalently, as X is compact, metrizable). This statement is a variation of the source's question (reported in issue #46): it requires the orbit space to be Hausdorff, while the book, under its convention that all spaces are T1, asks only for a T1 second-countable orbit space. The source's formulation is the follow-up TBE-OP-11263.",
       "rank": 1957,
       "id": "TBE-OP-1957"
     },
     {
-      "id": "TBE-OP-11259",
+      "id": "TBE-OP-11263",
       "lean_name": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2.SecondCountableGroupActionCompactT1SecondCountableOrbitSpace",
       "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2",
       "lean_file": "lean/TopologyByExample/OpenProblems/ArhangelskiiTkachenkoGroups2.lean",
@@ -57942,7 +57942,7 @@
       "axioms_or_forcing_note": "ZFC (topological transformation groups).",
       "status_notes": "Follow-up to TBE-OP-1957, which asks the question for a Hausdorff orbit space and is answered positively there. This entry asks it under the book's convention that all spaces are T1, so the orbit space is only assumed T1; the proof recorded for TBE-OP-1957 uses the Hausdorff property of the orbit space and does not cover this case. Added 2026-12-18 (reported in issue #46).",
       "follow_up_to": "TBE-OP-1957",
-      "rank": 11212,
+      "rank": 11216,
       "lean_line": 2428
     },
     {
@@ -84025,12 +84025,12 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 8 (Mayer, Complex Dynamics and Continuum Theory), Problem 22 conjecture, pp. 151–152",
       "axioms_or_forcing_note": "ZFC open problem in pure continuum theory motivated by topological models of exponential Julia sets.",
-      "status_notes": "Open in ZFC. The statement is vacuously true (reported in issue #46): a decomposition of Lelek's fan pairing the points of two disjoint countable dense sets of endpoints is never continuous in the sense of an open quotient map, since the saturation of a small open neighbourhood of a_n would meet a small neighbourhood of b_n in a nonempty countable open set. The statement keeps the term continuous decomposition, which is the strict sense of the term; Mayer's wording has not been checked here. The version with upper semicontinuous decompositions is the follow-up TBE-OP-11261.",
+      "status_notes": "Open in ZFC. The statement is vacuously true (reported in issue #46): a decomposition of Lelek's fan pairing the points of two disjoint countable dense sets of endpoints is never continuous in the sense of an open quotient map, since the saturation of a small open neighbourhood of a_n would meet a small neighbourhood of b_n in a nonempty countable open set. The statement keeps the term continuous decomposition, which is the strict sense of the term; Mayer's wording has not been checked here. The version with upper semicontinuous decompositions is the follow-up TBE-OP-11264.",
       "rank": 2889,
       "id": "TBE-OP-2889"
     },
     {
-      "id": "TBE-OP-11261",
+      "id": "TBE-OP-11264",
       "lean_name": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua.MayerLelekFanUscEndpointPairIdentificationUnique",
       "lean_module": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua",
       "lean_file": "lean/TopologyByExample/OpenProblems/HoustonAndNadlerContinua.lean",
@@ -84054,7 +84054,7 @@
       "axioms_or_forcing_note": "ZFC open problem in pure continuum theory motivated by topological models of exponential Julia sets.",
       "status_notes": "Follow-up to TBE-OP-2889, whose decompositions are required to be continuous (open and closed quotient maps); no such decomposition exists, so that statement is vacuous. Here the quotient maps are only required to be closed. Open in ZFC.",
       "follow_up_to": "TBE-OP-2889",
-      "rank": 11214,
+      "rank": 11217,
       "lean_line": 2139
     },
     {
@@ -106187,12 +106187,12 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 106, p. 66",
       "axioms_or_forcing_note": "Holds under diamond (Ostaszewski 1976) and from a Souslin line (Rudin 1972); a yes under CH would construct an Ostaszewski space from CH (Nyikos Problem 4). Open.",
-      "status_notes": "Combinatorial equivalent behind CH -> Ostaszewski space; open. As printed (reported in issue #46, not checked here against the source) the conditions allow SMALL to be empty, and then SMALL empty with LARGE all countably infinite subsets satisfies them, so the statement is provable. The version with SMALL nonempty is the follow-up TBE-OP-11260.",
+      "status_notes": "Combinatorial equivalent behind CH -> Ostaszewski space; open. As printed (reported in issue #46, not checked here against the source) the conditions allow SMALL to be empty, and then SMALL empty with LARGE all countably infinite subsets satisfies them, so the statement is provable. The version with SMALL nonempty is the follow-up TBE-OP-11265.",
       "rank": 3685,
       "id": "TBE-OP-3685"
     },
     {
-      "id": "TBE-OP-11260",
+      "id": "TBE-OP-11265",
       "lean_name": "TopologyByExample.OpenProblems.Opit1SetTheoretic.WatsonChLargeSmallFamiliesOmegaOneNonemptySmall",
       "lean_module": "TopologyByExample.OpenProblems.Opit1SetTheoretic",
       "lean_file": "lean/TopologyByExample/OpenProblems/Opit1SetTheoretic.lean",
@@ -106216,7 +106216,7 @@
       "axioms_or_forcing_note": "Holds under diamond (Ostaszewski 1976) and from a Souslin line (Rudin 1972); a yes under CH would construct an Ostaszewski space from CH (Nyikos Problem 4). Open.",
       "status_notes": "Follow-up to TBE-OP-3685, whose printed conditions are satisfied trivially when SMALL is empty. With SMALL nonempty, condition (i) makes every member of LARGE contain a member of SMALL, which is the Ostaszewski-type requirement. Open.",
       "follow_up_to": "TBE-OP-3685",
-      "rank": 11213,
+      "rank": 11218,
       "lean_line": 955
     },
     {
@@ -108717,12 +108717,12 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems A13, p. 8",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Pearl defines the exponents as least cardinals without an infinitude restriction. The finite-exponent case raised in issue #46 belongs to that literal formulation. Read literally, the question is settled by finite exponents, as in the solution record (the Cantor set embeds in ℝ but needs infinitely many factors of ℕ). The follow-up TBE-OP-TBE-OP-11263 asks it with the exponents counted as at least ℵ₀.",
+      "status_notes": "Pearl defines the exponents as least cardinals without an infinitude restriction. The finite-exponent case raised in issue #46 belongs to that literal formulation. Read literally, the question is settled by finite exponents, as in the solution record (the Cantor set embeds in ℝ but needs infinitely many factors of ℕ). The follow-up TBE-OP-TBE-OP-11266 asks it with the exponents counted as at least ℵ₀.",
       "rank": 3774,
       "id": "TBE-OP-3780"
     },
     {
-      "id": "TBE-OP-11263",
+      "id": "TBE-OP-11266",
       "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings1",
       "lean_file": "lean/TopologyByExample/OpenProblems/PearlTopologyProceedings1.lean",
       "origin_authors": [
@@ -108746,7 +108746,7 @@
       "locator": "Contributed Problems A13, p. 8 (follow-up to TBE-OP-3780)",
       "status_notes": "Follow-up to TBE-OP-3780, whose literal formulation is settled by finite exponents; here both exponents are counted as at least ℵ₀, as Pearl's remark that a witness cannot be strongly zero-dimensional suggests (issue #46). A positive answer to TBE-OP-4101 would give a positive answer here.",
       "follow_up_to": "TBE-OP-3780",
-      "rank": 11216,
+      "rank": 11219,
       "lean_line": 546
     },
     {
@@ -114848,12 +114848,12 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 216, p. 397",
       "axioms_or_forcing_note": "ZFC open problem on discontinuous monotone retractions of the disk onto its boundary.",
-      "status_notes": "Open in ZFC. This statement is a variation of the source's question (reported in issue #46): the fibres are only required to be connected, not closed, and the solution uses a connected fibre that is not closed (the open disk together with one boundary point). The formulation with continuum fibres is the follow-up TBE-OP-TBE-OP-11262.",
+      "status_notes": "Open in ZFC. This statement is a variation of the source's question (reported in issue #46): the fibres are only required to be connected, not closed, and the solution uses a connected fibre that is not closed (the open disk together with one boundary point). The formulation with continuum fibres is the follow-up TBE-OP-TBE-OP-11267.",
       "rank": 3993,
       "id": "TBE-OP-3999"
     },
     {
-      "id": "TBE-OP-11262",
+      "id": "TBE-OP-11267",
       "lean_module": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua",
       "lean_file": "lean/TopologyByExample/OpenProblems/HoustonAndNadlerContinua.lean",
       "origin_authors": [
@@ -114877,7 +114877,7 @@
       "locator": "Houston Problem Book, Problem 216, p. 397 (follow-up to TBE-OP-3999)",
       "status_notes": "Follow-up to TBE-OP-3999, whose statement asks only for connected fibres and is settled by a fibre that is not closed; here the fibres are continua, as presumably intended in Lelek's problem (issue #46; the Houston Problem Book was not consulted). Open as far as checked here.",
       "follow_up_to": "TBE-OP-3999",
-      "rank": 11215,
+      "rank": 11220,
       "lean_line": 1901
     },
     {
@@ -121741,12 +121741,12 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2 (Juhász), §4 (*), p. 84",
       "axioms_or_forcing_note": "Kunen showed CH + (2^{ℵ_1} > ℵ_2) does not decide whether a compact space of weight ℵ_1 can have intermediate cardinality; consistency of the dichotomy with 2^{ℵ_1} > ℵ_2 is open.",
-      "status_notes": "Open; nontrivial when 2^{ℵ_1} > ℵ_2. This statement is a variation of the source's question (reported in issue #46): as stated the dichotomy holds whenever 2^{ℵ₁} = ℵ₂ or 𝔠 = 2^{ℵ₁} (a compact space of weight ℵ₁ is either scattered, and then has cardinality ℵ₁, or maps onto [0, 1]), so its consistency is immediate, while the question of interest asks for it together with CH and 2^{ℵ₁} > ℵ₂. The source's formulation is the follow-up TBE-OP-11266.",
+      "status_notes": "Open; nontrivial when 2^{ℵ_1} > ℵ_2. This statement is a variation of the source's question (reported in issue #46): as stated the dichotomy holds whenever 2^{ℵ₁} = ℵ₂ or 𝔠 = 2^{ℵ₁} (a compact space of weight ℵ₁ is either scattered, and then has cardinality ℵ₁, or maps onto [0, 1]), so its consistency is immediate, while the question of interest asks for it together with CH and 2^{ℵ₁} > ℵ₂. The source's formulation is the follow-up TBE-OP-11268.",
       "rank": 4239,
       "id": "TBE-OP-4245"
     },
     {
-      "id": "TBE-OP-11266",
+      "id": "TBE-OP-11268",
       "lean_name": "TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions.CompactT2WeightAlephOneDichotomyWithChAndLargePowerAlephOne",
       "lean_module": "TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions",
       "lean_file": "lean/TopologyByExample/OpenProblems/CardinalInvariantsAndPartitions.lean",
@@ -121772,7 +121772,7 @@
       "axioms_or_forcing_note": "Consistency question. Without CH and 2^{ℵ_1} > ℵ_2 the dichotomy is consistent for trivial reasons (for instance under GCH). Its status after Juhász's survey has not been checked here.",
       "status_notes": "Follow-up to TBE-OP-4245, adding the cardinal arithmetic under which the dichotomy is not trivially decided (reported in issue #46).",
       "follow_up_to": "TBE-OP-4245",
-      "rank": 11219,
+      "rank": 11221,
       "lean_line": 220
     },
     {
@@ -123502,12 +123502,12 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems H39 & R11, pp. 37 & 53",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems H39 & R11, pp. 37 & 53; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 (2026-12-18 review): the statement follows the printed wording, which has no connectedness hypothesis, and as printed it is true with n = 0: two disjoint circles form a compact metric, homogeneous, 1-dimensional, locally connected space that is not 2-homogeneous (not formalised here). Garity's work concerns continua; the formulation for continua is the follow-up TBE-OP-11265.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems H39 & R11, pp. 37 & 53; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 (2026-12-18 review): the statement follows the printed wording, which has no connectedness hypothesis, and as printed it is true with n = 0: two disjoint circles form a compact metric, homogeneous, 1-dimensional, locally connected space that is not 2-homogeneous (not formalised here). Garity's work concerns continua; the formulation for continua is the follow-up TBE-OP-11269.",
       "rank": 4301,
       "id": "TBE-OP-4307"
     },
     {
-      "id": "TBE-OP-11265",
+      "id": "TBE-OP-11269",
       "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlH39HomogContinuumLcNDimLtNPlusTwo",
       "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings1",
       "lean_file": "lean/TopologyByExample/OpenProblems/PearlTopologyProceedings1.lean",
@@ -123533,7 +123533,7 @@
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
       "status_notes": "Follow-up to TBE-OP-4307, adding the connectedness that the printed wording omits (reported in issue #46): as printed, two disjoint circles answer TBE-OP-4307 positively. Garity's work concerns continua.",
       "follow_up_to": "TBE-OP-4307",
-      "rank": 11218,
+      "rank": 11222,
       "lean_line": 2182
     },
     {
@@ -146298,7 +146298,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "Other properties: countability, compactness, separation, and connectedness minimal unrealised assignment (size 4, 36 open rows)",
       "axioms_or_forcing_note": "",
-      "status_notes": "Minimal unrealised assignment (size 4) covering 36 uncovered open row(s) of the Other properties: countability, compactness, separation, and connectedness monograph.",
+      "status_notes": "Minimal unrealised assignment (size 4) covering 36 uncovered open row(s) of the Other properties: countability, compactness, separation, and connectedness monograph. By an informal argument (see TBE-OP-11261), a negative answer would rule out nondegenerate countably compact regular Hausdorff biconnected spaces without a dispersion point.",
       "rank": 5126,
       "id": "TBE-OP-5173"
     },
@@ -318822,7 +318822,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FirstCountableSmallCellularityAndDegree",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 38,
+      "lean_line": 40,
       "wave": "Core",
       "title": "A first-countable space above the continuum with small cellularity and Lindelöf degree",
       "domain": "cardinal-invariants-partitions",
@@ -318853,7 +318853,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ModelWithLargeCountablePowerAtAlephOmega",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 45,
+      "lean_line": 47,
       "wave": "Core",
       "title": "Formalising a large countable power at ℵω from a supercompact cardinal",
       "domain": "cardinal-invariants-partitions",
@@ -318883,7 +318883,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SmallRemainderPiCharacter",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 58,
+      "lean_line": 60,
       "wave": "Core",
       "title": "Formalising a Stone–Čech remainder of small π-character",
       "domain": "cardinal-invariants-partitions",
@@ -318915,7 +318915,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SmallCofiniteFanPowerTightness",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 65,
+      "lean_line": 67,
       "wave": "Core",
       "title": "Small tightness in the countable power of the real cofinite fan",
       "domain": "cardinal-invariants-partitions",
@@ -318947,7 +318947,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TreeLayerTwoPiWeights",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 74,
+      "lean_line": 76,
       "wave": "Core",
       "title": "Formalising two π-weights for the countable rigid tree layer",
       "domain": "cardinal-invariants-partitions",
@@ -318978,7 +318978,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TwoOrdinalFanCofinalities",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 83,
+      "lean_line": 85,
       "wave": "Core",
       "title": "Formalising two threshold cofinalities for the ordinal fan",
       "domain": "cardinal-invariants-partitions",
@@ -319009,7 +319009,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NovakTwoExtentPairs",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 92,
+      "lean_line": 94,
       "wave": "Core",
       "title": "Formalising two extents for the square and countable power of Novák’s space",
       "domain": "cardinal-invariants-partitions",
@@ -319040,7 +319040,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TightNovakCharacterBound",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 99,
+      "lean_line": 101,
       "wave": "Core",
       "title": "Bounding character in the countable modification of Novák’s space",
       "domain": "cardinal-invariants-partitions",
@@ -319071,7 +319071,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TightNovakCountablePseudocharacter",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 107,
+      "lean_line": 109,
       "wave": "Core",
       "title": "Isolating points in the countable modification of Novák’s space",
       "domain": "cardinal-invariants-partitions",
@@ -320175,7 +320175,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SingleCompactOpenFactorSplitting",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 118,
+      "lean_line": 120,
       "wave": "Core",
       "title": "Single compact open finite-factor splitting for disconnected second-countable spectral spaces",
       "domain": "general-ordered-topology",
@@ -320205,7 +320205,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.BabelCubeSingleFactorCharacterisation",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 127,
+      "lean_line": 129,
       "wave": "Core",
       "title": "Single compact open characterisation of the Babel cube",
       "domain": "general-ordered-topology",
@@ -320880,6 +320880,96 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "axioms_or_forcing_note": "",
       "rank": 11211
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.LiphamUniquelyHomogeneous",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 139,
+      "wave": "Core",
+      "title": "Uniquely homogeneous biconnected space without a dispersion point",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does there exist a nondegenerate T1 biconnected space without a dispersion point that is uniquely homogeneous, that is, in which for any two points x and y exactly one homeomorphism carries x to y?",
+      "standing_assumptions": [
+        "Nondegenerate T1 space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Lipham spaces study (biconnected T1 spaces without a dispersion point)",
+      "axioms_or_forcing_note": "Asked in ZFC; constructions under CH or ◇ are also of interest.",
+      "status_notes": "The biconnected plane-power group is a homogeneous biconnected Hausdorff space without a dispersion point in ZFC, but inversion is a homeomorphism fixing the identity, so it is not uniquely homogeneous; for the same reason a uniquely homogeneous topological group has exponent 2. The natural route adapts van Mill's diagonalisation against homeomorphisms to a biconnected Boolean group (see TBE-OP-11260). The plane-power recursion for biconnected groups does not keep the set of admissible new points monotone along the recursion, which the diagonalisation needs. Miller's composant method under CH has not been made to produce a Boolean group. The project's research note on Lipham spaces records an informal reduction (not yet formalised).",
+      "rank": 11212,
+      "id": "TBE-OP-11259",
+      "difficulty": "D4",
+      "difficulty_reason": "In a connected functionally Hausdorff abelian group, a homeomorphism h such that h(x) or h(x) − x lies in a fixed set of size below 𝔠 for every x is a translation (an informal lemma). So unique homogeneity costs nothing beyond a diagonalisation, once a biconnected Boolean group can be built by a suitably monotone recursion. The plane-power recursion (ZFC) fails that monotonicity, and Miller's composant method for biconnected sets (CH) has not been adapted to Boolean groups.",
+      "literature_search": "We have not found this question in the literature on uniquely homogeneous spaces (Arhangel'skii and van Mill, van Mill) or on biconnected spaces and semigroups (Swingle, Miller, Lipham), though our search was limited to search-result snippets and we have not searched exhaustively."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.BiconnectedBooleanGroup",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 147,
+      "wave": "Core",
+      "title": "Biconnected Hausdorff Boolean topological group",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 68,
+      "tier": "C",
+      "statement_prose": "Does there exist a nontrivial Hausdorff topological group of exponent 2 (a Boolean group) that is biconnected?",
+      "standing_assumptions": [
+        "Hausdorff abelian topological group"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Lipham spaces study (uniquely homogeneous examples)",
+      "axioms_or_forcing_note": "Asked in ZFC; constructions under CH or ◇ are also of interest.",
+      "status_notes": "Biconnected Hausdorff topological groups exist in ZFC (the biconnected plane-power group, a vector space over the rationals), and connected Hausdorff Boolean groups exist (van Mill's Boolean group, built from the measure algebra under symmetric difference). A nontrivial biconnected Hausdorff group has no dispersion point, because a homogeneous T1 space with a dispersion point has at most one point. The question arises as the first step towards a uniquely homogeneous biconnected space without a dispersion point, since a uniquely homogeneous topological group must have exponent 2.",
+      "rank": 11213,
+      "id": "TBE-OP-11260",
+      "difficulty": "D4",
+      "difficulty_reason": "The plane-power recursion for biconnected groups has not been adapted to binary coefficients. Under CH, Miller's composant method needs a translation-invariant composant structure on the ambient group. Compact connected groups such as solenoids have one, but none is Boolean, because compact connected groups are divisible. Pulling the method back along a non-homomorphic map leaves unproved a separator lemma for the translates of the forbidden sets.",
+      "literature_search": "We have not found this question in the literature on biconnected and widely connected groups and semigroups (Swingle) or on connected Boolean groups, though our search was limited to search-result snippets and we have not searched exhaustively."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.LiphamCountablyCompactHausdorff",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 154,
+      "wave": "Core",
+      "title": "Countably compact Hausdorff biconnected space without a dispersion point",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does there exist a nondegenerate countably compact Hausdorff biconnected space without a dispersion point?",
+      "standing_assumptions": [
+        "Nondegenerate Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Lipham spaces study (compactness-type properties)",
+      "axioms_or_forcing_note": "Asked in ZFC; constructions under CH or ◇ are also of interest.",
+      "status_notes": "A weakly locally compact Hausdorff biconnected space is degenerate, so no compact or locally compact example exists, and none is metrizable, since a countably compact metrizable space is compact; for biconnected spaces limit point compactness is equivalent to countable compactness. An informal argument in the project's research note on Lipham spaces (not yet formalised) shows that a regular example would contain a countably compact regular totally disconnected space that is not zero-dimensional, so a negative answer to TBE-OP-5173 would rule out every regular example; the Hausdorff case is not covered by that reduction.",
+      "rank": 11214,
+      "id": "TBE-OP-11261",
+      "difficulty": "D4",
+      "difficulty_reason": "The compact argument rests on the coincidence of components and quasi-components (Šura-Bura), which fails for countably compact spaces. A countably compact subspace of a first-countable Hausdorff space is closed, so no example lies in a metrizable space, or in a locally compact first-countable one, and recursions that choose a non-closed subset of such an ambient cannot work. No other ambient with a workable recursion has been found.",
+      "literature_search": "We have not found this question in the literature on biconnected and widely connected spaces (Corson's diamond construction of a widely connected space, Lipham's large widely connected spaces), though our search was limited to search-result snippets and we have not searched exhaustively. Corson's paper reportedly leaves open whether his widely connected space can also be made countably compact; we could not check how that question relates to this one."
     }
   ],
   "legacy_points": {

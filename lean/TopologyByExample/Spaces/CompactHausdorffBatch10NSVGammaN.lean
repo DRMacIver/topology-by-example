@@ -88,7 +88,7 @@ instance instPreorderNsvPoset (A : _root_.TopologyByExample.OmegaOne → Set ℕ
 
 instance instNonemptyNsvPoset (A : _root_.TopologyByExample.OmegaOne → Set ℕ)
     (C : Set _root_.TopologyByExample.OmegaOne) : Nonempty (nsvPoset A C) :=
-  ⟨⟨(∅, ∅), fun _ ht₀ ↦ by simp at ht₀⟩⟩
+  ⟨⟨(∅, ∅), fun _ ht₀ ↦ by simp only [Finset.notMem_empty] at ht₀⟩⟩
 
 /-- Existence of an increasing `ω₁`-tower `A` on `ℕ` such that the NSV poset `P(A, C)` has the
 countable chain condition for every club `C ⊆ ω₁`. -/
@@ -171,7 +171,7 @@ theorem lowA_almostSubset (hA : IsIncreasingOmega1Tower A) {g g' : WithBot Omega
   | bot => simp only [lowA_bot, empty_sdiff, finite_empty]
   | coe γ =>
     induction g' with
-    | bot => exact absurd h (by simp)
+    | bot => exact absurd h (by simp only [le_bot_iff, WithBot.coe_ne_bot, not_false_eq_true])
     | coe δ => exact tower_almostSubset_le hA (WithBot.coe_le_coe.1 h)
 
 /-- Basic clopen compact neighbourhood `B(g, α, F)` in `GammaN A`. -/
@@ -504,7 +504,7 @@ theorem scatteredSpace (hA : IsIncreasingOmega1Tower A) : ScatteredSpace (GammaN
   intro S hSne
   by_cases hnat : ∃ n : ℕ, nat n ∈ S
   · obtain ⟨n, hn⟩ := hnat
-    exact ⟨nat n, hn, {nat n}, (isOpen_singleton_nat hA n).mem_nhds rfl, by simp⟩
+    exact ⟨nat n, hn, {nat n}, (isOpen_singleton_nat hA n).mem_nhds rfl, by simp only [inf_le_left]⟩
   · let T : Set OmegaOne := {α : OmegaOne | idx α ∈ S}
     have hidx_ne : T.Nonempty := by
       obtain ⟨x, hx⟩ := hSne
@@ -838,7 +838,7 @@ private theorem nsv_exists_extending_triple (hA : IsIncreasingOmega1Tower A)
         (show t.val.2.1 ≤ ξp from by
           have := Finset.le_sup (f := fun s : nsvTriples C ↦
             if s.val.2.1 < α then s.val.2.1 else ⊥) ht
-          simpa [hlt] using this).trans hξp_le
+          simpa only [ge_iff_le, hlt, ↓reduceIte] using this).trans hξp_le
       exact (tower_almostSubset_le hA hle).subset fun n ⟨⟨_, hnξ⟩, ⟨hnt, _⟩⟩ ↦ ⟨hnt, hnξ⟩
     · have hα_le_t1 : α ≤ t.val.1 := by
         by_contra hgt
@@ -945,7 +945,7 @@ theorem completelyNormalSpace_gammaN_of_maAlephOne_ccc
   let Q : Type := {p : nsvPoset A C // (∀ t ∈ p.val.1, t ∈ S₀) ∧ (∀ t ∈ p.val.2, t ∈ S₁)}
   let : Preorder Q := Preorder.lift Subtype.val
   let : Nonempty Q := ⟨⟨⟨(∅, ∅), fun _ ht ↦ by simp at ht⟩, fun _ ht ↦ by simp at ht,
-    fun _ ht ↦ by simp at ht⟩⟩
+    fun _ ht ↦ by simp only [Finset.notMem_empty] at ht⟩⟩
   have hQ_ccc : SetTheory.CCC Q := by
     intro X hX
     have hX' : SetTheory.IsForcingAntichain (Subtype.val '' X : Set (nsvPoset A C)) := by
@@ -1215,7 +1215,7 @@ theorem scatteredSpace : ScatteredSpace (Space hMA hNSV) := by
     have hWopen : IsOpen ((OnePoint.some '' W : Set (OnePoint L)) : Set (Space hMA hNSV)) :=
       (OnePoint.isOpen_iff_of_notMem
         (by rintro ⟨_, _, h⟩; exact OnePoint.coe_ne_infty _ h)).2
-        (by simpa [preimage_image_eq W OnePoint.coe_injective] using hWo)
+        (by simpa only [preimage_image_eq W OnePoint.coe_injective] using hWo)
     refine ⟨(x₀ : OnePoint L), hx₀T, (OnePoint.some '' W : Set (OnePoint L)),
       hWopen.mem_nhds ⟨x₀, hx₀W, rfl⟩, ?_⟩
     rintro _ ⟨⟨x, hxW, rfl⟩, hxS⟩

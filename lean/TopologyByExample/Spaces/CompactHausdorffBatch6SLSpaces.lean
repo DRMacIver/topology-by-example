@@ -1113,7 +1113,7 @@ theorem lower_lt_upper_self {x : Base h} (hx : x ∈ denseNodes h) :
 theorem lower_covBy_upper {x : Base h} (hx : x ∈ denseNodes h) :
     lower h x ⋖ upper h x hx := by
   have hcov : toLex (x, false) ⋖ toLex (x, true) :=
-    toLex_covBy_toLex_iff.2 (Or.inl ⟨rfl, by simp⟩)
+    toLex_covBy_toLex_iff.2 (Or.inl ⟨rfl, by simp only [Bool.covBy_iff, Bool.false_lt_true]⟩)
   exact ⟨hcov.1, fun _ h1 h2 ↦ hcov.2 h1 h2⟩
 
 theorem eq_lower_of_notMem {p : Space h} (hp : proj h p ∉ denseNodes h) :
@@ -1583,10 +1583,10 @@ theorem weightAtMost_aleph_one :
       exact one_le_aleph0.trans Cardinal.aleph0_lt_aleph_one.le
     have h2 : #(((fun p : E ↦ Ioi p.val) '' Set.univ) : Set (Set (Space h))) ≤
         Cardinal.aleph.{0} 1 :=
-      Cardinal.mk_image_le.trans (by simpa using hEcard)
+      Cardinal.mk_image_le.trans (by simpa only [mk_univ] using hEcard)
     have h3 : #(((fun q : E ↦ Iio q.val) '' Set.univ) : Set (Set (Space h))) ≤
         Cardinal.aleph.{0} 1 :=
-      Cardinal.mk_image_le.trans (by simpa using hEcard)
+      Cardinal.mk_image_le.trans (by simpa only [mk_univ] using hEcard)
     have h4 : #(((fun pq : E × E ↦ Ioo pq.1.val pq.2.val) '' Set.univ) : Set (Set (Space h))) ≤
         Cardinal.aleph.{0} 1 := by
       refine Cardinal.mk_image_le.trans ?_
@@ -1664,7 +1664,7 @@ theorem nonempty : Nonempty (Space h) :=
 /-- `ℕ ∪ K_T` is nontrivial. -/
 theorem nontrivial : Nontrivial (Space h) :=
   ⟨⟨BetaNatCompactification.natPt 0, BetaNatCompactification.natPt 1,
-    fun heq ↦ by simpa using BetaNatCompactification.natPt_injective heq⟩⟩
+    fun heq ↦ by simpa only [zero_ne_one] using BetaNatCompactification.natPt_injective heq⟩⟩
 
 theorem t2Space : T2Space (Space h) :=
   BetaNatCompactification.t2Space hf_cont hf_surj
@@ -1787,7 +1787,7 @@ theorem nonempty : Nonempty (Space h) :=
 /-- `ℕ ∪ S` is nontrivial. -/
 theorem nontrivial : Nontrivial (Space h) :=
   ⟨⟨BetaNatCompactification.natPt 0, BetaNatCompactification.natPt 1,
-    fun heq ↦ by simpa using BetaNatCompactification.natPt_injective heq⟩⟩
+    fun heq ↦ by simpa only [zero_ne_one] using BetaNatCompactification.natPt_injective heq⟩⟩
 
 theorem t2Space : T2Space (Space h) :=
   BetaNatCompactification.t2Space hf_cont hf_surj

@@ -388,7 +388,7 @@ private theorem exists_clopen_cyl_below {α : StageOrd} {x : Ambient} {U : Set A
   dsimp only [z]
   split_ifs with hlt
   · exact hy (⟨p.1, hlt⟩, p.2) (Finset.mem_biUnion.2 ⟨⟨p, hp⟩, Finset.mem_attach _ _, by
-      simp [hlt]⟩)
+      simp only [hlt, ↓reduceDIte, Finset.mem_singleton]⟩)
   · rfl
 
 private theorem isClopen_cyl {α : StageOrd} (F : Finset (Iio α × ℕ)) (x : Ambient) :
@@ -659,7 +659,7 @@ private theorem outerMeasure_nonempty {α : StageOrd} {Y : Set Ambient} {ν : Se
     dsimp only [C]; split_ifs
     · exact isClopenBelow_univ α
     · exact isClopenBelow_empty α
-  have hcov : S ⊆ ⋃ n, C n := fun x _ ↦ mem_iUnion.2 ⟨0, by simp [C]⟩
+  have hcov : S ⊆ ⋃ n, C n := fun x _ ↦ mem_iUnion.2 ⟨0, by simp only [↓reduceIte, mem_univ, C]⟩
   have hsum : Summable (fun n ↦ ν (C n)) := by
     refine summable_of_ne_finset_zero (s := {0}) fun n hn ↦ ?_
     simp only [Finset.mem_singleton] at hn
@@ -692,7 +692,7 @@ private theorem outerMeasure_clopen {α : StageOrd} {Y : Set Ambient} {ν : Set 
       dsimp only [D]; split_ifs
       · exact hC
       · exact isClopenBelow_empty α
-    have hcov : C ⊆ ⋃ n, D n := fun x hx ↦ mem_iUnion.2 ⟨0, by simpa [D] using hx⟩
+    have hcov : C ⊆ ⋃ n, D n := fun x hx ↦ mem_iUnion.2 ⟨0, by simpa only [↓reduceIte, D] using hx⟩
     have hsum : Summable (fun n ↦ ν (D n)) := by
       refine summable_of_ne_finset_zero (s := {0}) fun n hn ↦ ?_
       simp only [Finset.mem_singleton] at hn
@@ -923,7 +923,7 @@ private theorem exists_disjoint_clopen_decomp_open {α : StageOrd} {Y : Set Ambi
     constructor
     · intro hx
       obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset hUo hUsat hx
-      exact mem_iUnion.2 ⟨n, by simp [B, hnsub, hxn]⟩
+      exact mem_iUnion.2 ⟨n, by simp only [hnsub, ↓reduceIte, hxn, B]⟩
     · intro hx
       rcases mem_iUnion.1 hx with ⟨n, hxn⟩
       exact hBsub n hxn
@@ -1344,7 +1344,7 @@ private theorem isContentBelow_fairCoinContent :
     · rintro ⟨x, hx⟩
       refine ⟨fun i : Fin N ↦ x ⊥ i.val, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩⟩
       exact (hN (x := padFin N (fun i : Fin N ↦ x ⊥ i.val)) (y := x)
-        (fun i hi ↦ by simp [padFin, hi])).2 hx
+        (fun i hi ↦ by simp only [padFin, ↓reduceIte, hi, ↓reduceDIte])).2 hx
 
 private theorem fairCoinContent_extends_trivial {C : Set Ambient} (hC : IsClopenBelow ⊥ C) :
     fairCoinContent C = trivialContent C := by
@@ -1493,7 +1493,7 @@ private theorem exists_mfData (h : Diamond) : Nonempty MFData := by
     have hScnt : S.Countable := (countable_Iic_stageOrd μ).mono hSsub
     have hinj : Injective (fun δ : StageOrd ↦
         (⟨(eSched.symm ((β, γ), δ)).val, ⟨(eSched.symm ((β, γ), δ)).property, by
-          simp⟩⟩ : S)) := fun δ₁ δ₂ hEq ↦ by
+          simp only [Subtype.coe_eta, Equiv.apply_symm_apply]⟩⟩ : S)) := fun δ₁ δ₂ hEq ↦ by
       have h1 : eSched.symm ((β, γ), δ₁) = eSched.symm ((β, γ), δ₂) :=
         Subtype.ext (congrArg (Subtype.val : S → StageOrd) hEq)
       exact congrArg Prod.snd (eSched.symm.injective h1)
@@ -1983,7 +1983,7 @@ private theorem isContentBelow_succ_fed {γ : StageOrd} {Yγ : Set Ambient} {ν�
           refine ⟨hzne, hF₀ fun q hq ↦ ?_⟩
           rcases eq_or_lt_of_le (Order.le_of_lt_succ (mem_Iio.1 q.1.property)) with hqeq | hqlt
           · have hmem : q.2 ∈ F_eq := Finset.mem_biUnion.2 ⟨⟨q, hq⟩, Finset.mem_attach _ _, by
-              simp [hqeq]⟩
+              simp only [hqeq, ↓reduceIte, Finset.mem_singleton]⟩
             rw [hqeq, Function.update_self, hzg]
             exact hkV q.2 hmem
           · rw [Function.update_of_ne (ne_of_lt hqlt)]
@@ -2023,7 +2023,7 @@ private theorem isContentBelow_succ_fed {γ : StageOrd} {Yγ : Set Ambient} {ν�
             refine ⟨hzne, hF₀ fun q hq ↦ ?_⟩
             rcases eq_or_lt_of_le (Order.le_of_lt_succ (mem_Iio.1 q.1.property)) with hqeq | hqlt
             · have hmem : q.2 ∈ F_eq := Finset.mem_biUnion.2 ⟨⟨q, hq⟩, Finset.mem_attach _ _, by
-                simp [hqeq]⟩
+                simp only [hqeq, ↓reduceIte, Finset.mem_singleton]⟩
               rw [hqeq, Function.update_self, hzg]
               exact hkV q.2 hmem
             · rw [Function.update_of_ne (ne_of_lt hqlt)]
@@ -3380,11 +3380,11 @@ private theorem fiber_stage_closure (D : MFData) {C : Set (XSet D)} {b : Bool}
     refine ⟨c, hcC, hF₀ fun q hq ↦ ?_⟩
     rcases eq_or_lt_of_le (Order.le_of_lt_succ (mem_Iio.1 q.1.property)) with hqeq | hqlt
     · have hmem : q.2 ∈ F_eq := Finset.mem_biUnion.2 ⟨⟨q, hq⟩, Finset.mem_attach _ _, by
-        simp [hqeq]⟩
+        simp only [hqeq, ↓reduceIte, Finset.mem_singleton]⟩
       rw [hqeq, hcα₀]
       exact hkV q.2 hmem
     · exact hcU_lt (⟨q.1.val, hqlt⟩, q.2) (Finset.mem_biUnion.2
-        ⟨⟨q, hq⟩, Finset.mem_attach _ _, by simp [hqlt]⟩)
+        ⟨⟨q, hq⟩, Finset.mem_attach _ _, by simp only [hqlt, ↓reduceDIte, Finset.mem_singleton]⟩)
   · by_cases hlim : IsSuccLimit β
     · obtain ⟨F₀, hF₀⟩ := exists_clopen_cyl_below hUo hUsat hwU
       let μ : StageOrd := max (Order.succ α₀) (Order.succ (F₀.sup (fun q ↦ q.1.val)))
@@ -3489,7 +3489,7 @@ private theorem fiber_stage_closure (D : MFData) {C : Set (XSet D)} {b : Bool}
           refine ⟨c, hcC, hF₀ fun q hq ↦ ?_⟩
           rcases eq_or_lt_of_le (Order.le_of_lt_succ (mem_Iio.1 q.1.property)) with hqeq | hqlt
           · have hmem : q.2 ∈ F_eq := Finset.mem_biUnion.2 ⟨⟨q, hq⟩, Finset.mem_attach _ _, by
-              simp [hqeq]⟩
+              simp only [hqeq, ↓reduceIte, Finset.mem_singleton]⟩
             rw [hqeq, hcγ]
             exact hkV q.2 hmem
           · exact hcW'.1.1 (⟨q.1.val, hqlt⟩, q.2) (Finset.mem_biUnion.2

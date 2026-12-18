@@ -1676,10 +1676,10 @@ theorem splice_lower (ha : (p a).1 = false) (hb : (q b).1 = false)
   unfold splice at hx
   split at hx
   · rename_i h
-    exact .inl ⟨h.lt_of_ne (by rintro rfl; simp [ha] at hx), hx⟩
+    exact .inl ⟨h.lt_of_ne (by rintro rfl; simp only [ha, Bool.false_eq_true] at hx), hx⟩
   split at hx
   · rename_i h
-    exact .inr ⟨h.lt_of_ne (by rintro rfl; simp [hb] at hx), hx⟩
+    exact .inr ⟨h.lt_of_ne (by rintro rfl; simp only [hb, Bool.false_eq_true] at hx), hx⟩
   · contradiction
 
 private theorem splice_formula (ha : (p a).1 = false) (hb : (q b).1 = false) (x y : I) :
@@ -1815,7 +1815,7 @@ theorem basic_good (a : I) : Good (basic a) where
     intro y
     rw [basic_level]
     exact (mul_le_of_le_one_right (abs_nonneg _) (by linarith [y.property.2])).trans_lt
-      (by simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using ht)
+      (by simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using ht)
 
 /-- Linear rescaling on each half of the interval. -/
 def tilt (v y : I) : I :=
@@ -2619,7 +2619,7 @@ private theorem limit_hits (r : Req) {S T : Set Space} (hs : IsClosed S) (ht : I
       tendsto_atTop_mono (fun n ↦ by simp only [id_eq]; omega) tendsto_id
     refine hs.mem_of_tendsto (h.comp hd) (Eventually.of_forall fun n ↦ ?_)
     rw [Function.comp_apply, hf]
-    exact hl (by simpa [side] using w.mem (2 * n))
+    exact hl (by simpa only [mem_range, side, Nat.mul_mod_right, ↓reduceIte] using w.mem (2 * n))
   · have hd : Tendsto (fun n : ℕ ↦ 2 * n + 1) atTop atTop :=
       tendsto_atTop_mono (fun n ↦ by simp only [id_eq]; omega) tendsto_id
     refine ht.mem_of_tendsto (h.comp hd) (Eventually.of_forall fun n ↦ ?_)

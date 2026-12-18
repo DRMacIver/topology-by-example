@@ -229,7 +229,7 @@ theorem moved_mem {q : ℝ × ℝ} (hq : q ∈ D.window n) : D.moved n q ∈ inf
   obtain ⟨h1, h2, -⟩ := hq
   have := D.ψ_mem (D.lo_pos.trans h1) h2
   exact Or.inl (mem_bristles.2 ⟨n, ⟨this.1.le, by simp only [moved]; linarith⟩,
-    by simp [moved, slope]⟩)
+    by simp only [moved, slope, one_div]⟩)
 
 theorem moved_window {q : ℝ × ℝ} (hq : q ∈ D.window n) : D.moved n q ∈ D.window n := by
   obtain ⟨h1, h2, -⟩ := hq
@@ -388,7 +388,7 @@ end Data
 
 theorem pt_mem (k : ℕ) {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     ((x, x * slope k) : ℝ × ℝ) ∈ infiniteBroom :=
-  Or.inl (mem_bristles.2 ⟨k, ⟨hx0, hx1⟩, by simp [slope]⟩)
+  Or.inl (mem_bristles.2 ⟨k, ⟨hx0, hx1⟩, by simp only [slope, one_div]⟩)
 
 /-- The point of abscissa `1 / (k + 5)` on the `k`-th segment. -/
 noncomputable def pt (k : ℕ) : InfiniteBroom :=
@@ -691,7 +691,7 @@ theorem pt_eq_smul (n : ℕ) (t : ℝ) : pt n t = t • dir n := by
   simp only [pt, dir, Prod.smul_mk, smul_eq_mul]
 
 theorem sqNorm_dir (n : ℕ) : sqNorm (dir n) = 1 := by
-  simpa [pt_eq_smul] using sqNorm_pt n 1
+  simpa only [pt_eq_smul, one_smul, one_pow] using sqNorm_pt n 1
 
 theorem norm_dir_le (n : ℕ) : ‖dir n‖ ≤ 1 := by
   simp only [dir, Prod.norm_def, Real.norm_eq_abs]
@@ -943,7 +943,7 @@ theorem half_mem (m : ℕ) : (1 / 2 : ℝ) ∈ Icc ((1 / 2 : ℝ) ^ (m + 1)) 1 :
   refine ⟨?_, by norm_num⟩
   have := pow_le_pow_of_le_one (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
     (by omega : 1 ≤ m + 1)
-  simpa using this
+  simpa only [one_div, inv_pow, ge_iff_le, pow_one] using this
 
 /-- TBE-OP-6015: composition of homeomorphisms of the wheel with detached spokes is not
 continuous for the compact-open topology. -/
@@ -953,7 +953,7 @@ theorem op6015 : ¬ CompactOpenQuestions.CompactOpenGroupWheelDetachedSpokes := 
   have hseq : ∀ k : ℕ, ∃ m, 1 ≤ m ∧ dist (dir m) (dir 0) < 1 / ((k : ℝ) + 1) := fun k ↦ by
     obtain ⟨m, hm, h⟩ := exists_ge_dist_lt 0 1 zero_le_one le_rfl
       (ε := 1 / ((k : ℝ) + 1)) (by positivity)
-    exact ⟨m, hm, by simpa [pt_one] using h⟩
+    exact ⟨m, hm, by simpa only [one_div, pt_one] using h⟩
   choose n hn1 hnd using hseq
   set x : WheelDetachedSpokes := ptW 0 (1 / 2) (half_mem 0) with hx
   have hxv : (x : ℝ × ℝ) = (1 / 2 : ℝ) • dir 0 := pt_eq_smul _ _
@@ -1131,7 +1131,7 @@ open WheelWithoutHub CompactOpenPush SineCurveCompactOpen
 def spoke (u : Circle) : Set WheelWithoutHub := radialInterval u 0 1
 
 theorem isOpen_spoke (u : Circle) : IsOpen (spoke u) :=
-  isOpen_radialInterval (by simp) le_rfl le_rfl
+  isOpen_radialInterval (by simp only [Circle.norm_coe]) le_rfl le_rfl
 
 theorem val_of_mem_spoke {u : Circle} {z : WheelWithoutHub} (hz : z ∈ spoke u) :
     val z = ‖val z‖ • (u : ℂ) := by
@@ -1418,7 +1418,7 @@ theorem op6016 : ¬ CompactOpenQuestions.CompactOpenGroupWheelWithoutHub := by
   -- the spoke
   have e1 : ∀ᶠ k in atTop, ‖((dir k : Circle) : ℂ) - 1‖ < ε / 2 := by
     filter_upwards [tendsto_dir.eventually (ball_mem_nhds 1 (half_pos hε))] with k hk
-    simpa [dist_eq_norm] using hk
+    simpa only [dist_eq_norm] using hk
   have e2 : ∀ᶠ k in atTop, dir k ∉ F := by
     have : ∀ v ∈ F, ∀ᶠ k in atTop, dir k ≠ v := fun v _ ↦ by
       by_cases hv : v = 1
@@ -1554,7 +1554,7 @@ theorem den_pos (n : ℕ) : 0 < den n := by linarith [six_le_den n]
 theorem seg_mem (n : ℕ) {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     ((x, 1 - x * slope n) : ℝ × ℝ) ∈ nestedAngles :=
   Or.inl (mem_iUnion.2 ⟨n, Or.inl ⟨hx0, by linarith [n.cast_nonneg (α := ℝ)],
-    by simp [slope, div_eq_mul_inv]⟩⟩)
+    by simp only [slope, div_eq_mul_inv, one_mul]⟩⟩)
 
 theorem div_den_le {n : ℕ} {a : ℝ} (ha : 0 < a) (h : a < 1 / 2) : a / den n ≤ 1 / 4 := by
   rw [div_le_iff₀ (den_pos n)]

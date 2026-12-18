@@ -334,7 +334,7 @@ private def initState (H : OmegaOneHyperData) : H.State :=
     compat := fun p q r _ _ hq _ _ ↦ by
       by_cases h : q = 1
       · simp only [h, ↓reduceIte, Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at hq
-      · simp [h] at hq }
+      · simp only [h, ↓reduceIte, Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at hq }
 
 private theorem step_cover (H : OmegaOneHyperData) (st : H.State) (x : H.G) :
     ∃ st' : H.State, st.Extends st' ∧ x ∈ st'.dom :=
@@ -386,9 +386,9 @@ private theorem step_sep (H : OmegaOneHyperData) (st : H.State) {x y z : H.G}
     have hmem_new : ∀ u, u ∈ ({t * x, t * y, t * z} : Set H.G) →
         ∃ a ∈ T, u = t * a := by
       rintro u (rfl | rfl | rfl)
-      · exact ⟨x, by simp [T], rfl⟩
-      · exact ⟨y, by simp [T], rfl⟩
-      · exact ⟨z, by simp [T], rfl⟩
+      · exact ⟨x, by simp only [Finset.mem_insert, Finset.mem_singleton, true_or, T], rfl⟩
+      · exact ⟨y, by simp only [Finset.mem_insert, Finset.mem_singleton, true_or, or_true, T], rfl⟩
+      · exact ⟨z, by simp only [Finset.mem_insert, Finset.mem_singleton, or_true, T], rfl⟩
     by_cases hpN : p ∈ ({t * x, t * y, t * z} : Set H.G) <;>
     by_cases hqN : q ∈ ({t * x, t * y, t * z} : Set H.G) <;>
     by_cases hrN : r ∈ ({t * x, t * y, t * z} : Set H.G)
@@ -1111,8 +1111,8 @@ private theorem step_discont (H : OmegaOneHyperData) (st : H.State) (D : Finset 
   have hab_mem : a * b ∈ stB.dom := mem_insert _ _
   have hab_val : stB.val (a * b) = {1} := stB0.val_outside _ hab_notB0
   refine ⟨stB, a, b, hst_all, ha_not, fun h ↦ hb_notA (hstA.1 h),
-    hstAB.1 (by simpa using (hvalA 1 h1D).2.1),
-    hstB0B.1 (by simpa using (hvalB 1 h1D).2.1),
+    hstAB.1 (by simpa only [one_mul] using (hvalA 1 h1D).2.1),
+    hstB0B.1 (by simpa only [one_mul] using (hvalB 1 h1D).2.1),
     fun d hd ↦ ⟨(hcommA d (Finset.mem_insert_of_mem hd)).1,
       (hcommB d (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hd))).1⟩,
     fun d hd ↦ ?_, ⟨hab_mem, hab_val⟩⟩
@@ -2434,12 +2434,12 @@ private theorem abTouch_diff_cases (h10 : (1 : R) ≠ 0) {v w : AbSumW1 R}
     rw [hv, hg, neg_add_cancel, zero_add]
   · right; right; right; right; right
     have hg : g = -(abE R α + abE R β + abE R γ) :=
-      eq_neg_of_add_eq_zero_left (by simpa [add_assoc] using h0.symm)
+      eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using h0.symm)
     refine ⟨α, β, γ, hαβ, hβγ, by rw [hv, hg], ?_⟩
     rw [hw, hg]; abel
   · right; right; right; left
     have hg : g = -(abE R α + abE R β + abE R γ) :=
-      eq_neg_of_add_eq_zero_left (by simpa [add_assoc] using h0.symm)
+      eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using h0.symm)
     refine ⟨α, β, γ, hαβ, hβγ, ?_, by rw [hw, hg]⟩
     rw [hv, hg]; abel
 
@@ -2608,7 +2608,7 @@ private theorem abTouch_uncountable_deg_iff (h10 : (1 : R) ≠ 0) (v : AbSumW1 R
         exact h10 h2
       have hmem : ∀ γ : Set.Ioi β, emb γ ∈ {w : AbSumW1 R | abTouch R 1 v w} := fun γ ↦ by
         have hv' : v = Multiplicative.ofAdd (abE R α) :=
-          Multiplicative.toAdd.injective (by simpa using hv)
+          Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using hv)
         rw [hv']
         exact abTouch_mk R h10 hαβ γ.property
       exact w1_Ioi_uncountable β (by
@@ -2637,7 +2637,7 @@ private theorem abTouch_uncountable_deg_iff (h10 : (1 : R) ≠ 0) (v : AbSumW1 R
         have hmul1 : Multiplicative.ofAdd (-abE R α) * (1 : AbSumW1 R) = v := by
           rw [mul_one, hv']
         have hmul2 : Multiplicative.ofAdd (-abE R α) * Multiplicative.ofAdd (abE R α) = 1 :=
-          Multiplicative.toAdd.injective (by simp)
+          Multiplicative.toAdd.injective (by simp only [ofAdd_neg, inv_mul_cancel, toAdd_one])
         have hmul3 : Multiplicative.ofAdd (-abE R α) *
             Multiplicative.ofAdd (abE R α + abE R β + abE R γ.val) = emb γ :=
           Multiplicative.toAdd.injective (by simp [emb, add_assoc])
@@ -2698,7 +2698,7 @@ private theorem abTouch_neg_e_iff (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1) 
     have h1 : Multiplicative.ofAdd (-abE R α) * (1 : AbSumW1 R) =
         Multiplicative.ofAdd (-abE R α) := mul_one _
     have h2 : Multiplicative.ofAdd (-abE R α) * Multiplicative.ofAdd (abE R α) = 1 :=
-      Multiplicative.toAdd.injective (by simp)
+      Multiplicative.toAdd.injective (by simp only [ofAdd_neg, inv_mul_cancel, toAdd_one])
     have h3 : Multiplicative.ofAdd (-abE R α) *
         Multiplicative.ofAdd (abE R α + abE R β + abE R γ) = w :=
       Multiplicative.toAdd.injective (by simp [hw, add_assoc])
@@ -2727,7 +2727,7 @@ private theorem abTouch_pos_e_deg1 (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
         Finsupp.single_apply] at h1
       split_ifs at h1 with h
       · exact (h1m1 h1).elim
-      · exact (h10 (by simpa using h1)).elim
+      · exact (h10 (by simpa only [neg_zero] using h1)).elim
     · have hc := congrArg (fun f : OmegaOne →₀ R ↦ f.support.card) hv
       simp only [toAdd_ofAdd, ab_supp_e R h10 α, Finset.card_singleton,
         ab_card_sum2 R h10 hβγ] at hc; omega
@@ -2769,7 +2769,7 @@ private theorem abTouch_pos_e_deg1 (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
         · exact ((hαβ.trans hβγ).ne h).elim
         · exact (((hαβ.trans hβγ).trans hαβ').ne h).elim
         · exact ((((hαβ.trans hβγ).trans hαβ').trans hβγ').ne h).elim
-    exact Multiplicative.toAdd.injective (by simpa [hαeq] using hu')
+    exact Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd, hαeq] using hu')
   · exfalso
     have hval := DFunLike.congr_fun (hw'.symm.trans hv) α
     simp only [Finsupp.add_apply, Finsupp.neg_apply, abE, Finsupp.single_eq_same,
@@ -2841,7 +2841,7 @@ private theorem abTouch_rigid (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
         obtain ⟨α, hv | hv⟩ := (abTouch_uncountable_deg_iff R h10 v).mp hunc
         · exfalso
           have hv' : v = Multiplicative.ofAdd (abE R α) :=
-            Multiplicative.toAdd.injective (by simpa using hv)
+            Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using hv)
           rw [hv'] at hvw
           exact hne ((abTouch_pos_e_deg1 R h10 h1m1 α hvw hwu1).trans
             (abTouch_pos_e_deg1 R h10 h1m1 α hvw hwu2).symm)
@@ -2953,7 +2953,7 @@ private theorem abTouch_rigid (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
     intro g α
     have h1 := hstep (g * Multiplicative.ofAdd (abE R α)) α
     have hcancel : g * Multiplicative.ofAdd (abE R α) * Multiplicative.ofAdd (-abE R α) = g :=
-      Multiplicative.toAdd.injective (by simp)
+      Multiplicative.toAdd.injective (by simp only [ofAdd_neg, mul_inv_cancel_right])
     rw [hcancel] at h1
     have h2 := congrArg (· * Multiplicative.ofAdd (abE R α)) h1
     simpa only [ofAdd_neg, mul_assoc, inv_mul_cancel, mul_one] using h2.symm
@@ -3173,7 +3173,7 @@ private instance : Group S3SumW1 where
       by_contra hnot
       simp only [mem_union, mem_ofPred_eq, not_or, not_not] at hnot
       exact h (by change f.val α * g.val α = 1; rw [hnot.1, hnot.2, mul_one])⟩
-  one := ⟨fun _ ↦ 1, by simp⟩
+  one := ⟨fun _ ↦ 1, by simp only [ne_eq, not_true_eq_false, ofPred_false, finite_empty]⟩
   inv f := ⟨fun α ↦ (f.val α)⁻¹,
     f.property.subset fun α h ↦ fun h1 ↦ h (by change (f.val α)⁻¹ = 1; rw [h1, inv_one])⟩
   mul_assoc a b c := Subtype.ext (funext fun α ↦ mul_assoc (a.val α) (b.val α) (c.val α))
@@ -3190,13 +3190,13 @@ private def s3wSingle (α : OmegaOne) (σ : S3) : S3SumW1 :=
   ⟨fun β ↦ if β = α then σ else 1,
     (Set.finite_singleton α).subset fun β hβ ↦ by
       by_contra hne
-      exact hβ (by simp [Set.mem_singleton_iff.not.mp hne])⟩
+      exact hβ (by simp only [Set.mem_singleton_iff.not.mp hne, ↓reduceIte])⟩
 
 private theorem s3wSingle_apply (α : OmegaOne) (σ : S3) (β : OmegaOne) :
     (s3wSingle α σ).val β = if β = α then σ else 1 := rfl
 
 private theorem s3wSingle_one (α : OmegaOne) : s3wSingle α 1 = 1 :=
-  Subtype.ext (funext fun β ↦ by simp [s3wSingle_apply]; rfl)
+  Subtype.ext (funext fun β ↦ by simp only [ne_eq, s3wSingle_apply, ite_self]; rfl)
 
 private theorem s3wSingle_mul_same (α : OmegaOne) (σ τ : S3) :
     s3wSingle α σ * s3wSingle α τ = s3wSingle α (σ * τ) :=
@@ -3223,10 +3223,10 @@ private theorem s3wSingle_conj (h : S3SumW1) (α : OmegaOne) (σ : S3) :
       if β = α then (h.val α)⁻¹ * σ * h.val α else 1
     split_ifs with hβα
     · subst hβα; rfl
-    · simp)
+    · simp only [ne_eq, mul_one, inv_mul_cancel])
 
 private theorem s3wSupp_one : s3wSupp 1 = ∅ := by
-  ext α; simp [mem_s3wSupp]; rfl
+  ext α; simp only [mem_s3wSupp, ne_eq, Finset.notMem_empty, iff_false, Decidable.not_not]; rfl
 
 private theorem s3wSupp_single {α : OmegaOne} {σ : S3} (hσ : σ ≠ 1) :
     s3wSupp (s3wSingle α σ) = {α} := by
@@ -3362,9 +3362,9 @@ private theorem s3wTouch_right (h a b c : S3SumW1) :
     · rintro ⟨g, α, β, γ, σ, τ, ρ, h1, h2, hσ, hτ, hρ, heq⟩
       refine ⟨g * h⁻¹, α, β, γ,
         h.val α * σ * (h.val α)⁻¹, h.val β * τ * (h.val β)⁻¹, h.val γ * ρ * (h.val γ)⁻¹,
-        h1, h2, by simpa using (isTransp_conj (h.val α)⁻¹ σ).mpr hσ,
-        by simpa using (isTransp_conj (h.val β)⁻¹ τ).mpr hτ,
-        by simpa using (isTransp_conj (h.val γ)⁻¹ ρ).mpr hρ, ?_⟩
+        h1, h2, by simpa only [ne_eq, inv_inv] using (isTransp_conj (h.val α)⁻¹ σ).mpr hσ,
+        by simpa only [ne_eq, inv_inv] using (isTransp_conj (h.val β)⁻¹ τ).mpr hτ,
+        by simpa only [ne_eq, inv_inv] using (isTransp_conj (h.val γ)⁻¹ ρ).mpr hρ, ?_⟩
       ext w
       have hw := Finset.ext_iff.mp heq (w * h)
       simp only [Finset.mem_insert, Finset.mem_singleton] at hw ⊢
@@ -3410,7 +3410,7 @@ private theorem s3wTouch_mk_13 {α β γ : OmegaOne} (hαβ : α < β) (hβγ : 
   have hc1 := s3wSupp_single (α := α) hσ.1
   have hc3 := s3wCard_prod3 hαβ hβγ hσ.1 hτ.1 hρ.1
   refine ⟨fun h ↦ ?_, fun h ↦ ?_, fun h ↦ ?_,
-    1, α, β, γ, σ, τ, ρ, hαβ, hβγ, hσ, hτ, hρ, by simp⟩
+    1, α, β, γ, σ, τ, ρ, hαβ, hβγ, hσ, hτ, hρ, by simp only [one_mul]⟩
   · have := congrArg (fun x ↦ (s3wSupp x).card) h
     rw [s3wSupp_one, hc1, Finset.card_empty, Finset.card_singleton] at this; omega
   · have := congrArg (fun x ↦ (s3wSupp x).card) h
@@ -3781,13 +3781,13 @@ private theorem s3wTouch_step_tr {f : S3SumW1 ≃ S3SumW1}
     intro v w
     constructor
     · rintro ⟨ht, u₁, u₂, u₃, h12, h13, h23, hu1, hu2, hu3⟩
-      refine ⟨(hφ_touch 1 v w).mp (by simpa [hφ1] using ht),
+      refine ⟨(hφ_touch 1 v w).mp (by simpa only [hφ1] using ht),
         φ.symm u₁, φ.symm u₂, φ.symm u₃,
         fun h ↦ h12 (φ.symm.injective h), fun h ↦ h13 (φ.symm.injective h),
         fun h ↦ h23 (φ.symm.injective h), ?_, ?_, ?_⟩
-      · exact (hφ_touch 1 w _).mp (by simpa [hφ1] using hu1)
-      · exact (hφ_touch 1 w _).mp (by simpa [hφ1] using hu2)
-      · exact (hφ_touch 1 w _).mp (by simpa [hφ1] using hu3)
+      · exact (hφ_touch 1 w _).mp (by simpa only [hφ1, Equiv.apply_symm_apply] using hu1)
+      · exact (hφ_touch 1 w _).mp (by simpa only [hφ1, Equiv.apply_symm_apply] using hu2)
+      · exact (hφ_touch 1 w _).mp (by simpa only [hφ1, Equiv.apply_symm_apply] using hu3)
     · rintro ⟨ht, u₁, u₂, u₃, h12, h13, h23, hu1, hu2, hu3⟩
       refine ⟨by rw [← hφ1, hφ_touch]; exact ht,
         φ u₁, φ u₂, φ u₃,
@@ -3942,7 +3942,7 @@ private theorem s3wTouch_coordwise (f : S3SumW1 ≃ S3SumW1)
     have hmul : x * (x⁻¹ * y) = y := mul_inv_cancel_left x y
     simpa only [ne_eq, hmul] using (haux (x⁻¹ * y) hd).symm
   have hcw : ∀ x α, (f x).val α = (f (s3wSingle α (x.val α))).val α := fun x α ↦
-    hcoord_eq x (s3wSingle α (x.val α)) α (by simp [s3wSingle_apply])
+    hcoord_eq x (s3wSingle α (x.val α)) α (by simp only [ne_eq, s3wSingle_apply, ↓reduceIte])
   exact ⟨hcw, fun x ↦ by
     ext α
     simp only [mem_s3wSupp]
@@ -3960,7 +3960,7 @@ private theorem s3wTouch_coordwise (f : S3SumW1 ≃ S3SumW1)
       have := f.injective (hfeq.trans hf1.symm)
       have hv := congrArg (fun z : S3SumW1 ↦ z.val α) this
       change (if α = α then x.val α else 1) = (1 : S3) at hv
-      exact hxα (by simpa using hv)⟩
+      exact hxα (by simpa only [ne_eq, ↓reduceIte] using hv)⟩
 
 private theorem s3SumW1_avoid_comm (D : Set S3SumW1) (hD : D.Countable) (T : Finset S3SumW1) :
     ∃ w : S3SumW1,
@@ -4153,7 +4153,7 @@ private theorem s3SumW1_kill_step (idx : OmegaOne × {g : S3 // g ≠ 1})
     fun v hv hm ↦ ?_, fun v hv t ht hvt ↦ ?_, fun f hf hf1 hneq ↦ ?_⟩
   · obtain ⟨⟨a0, b0, b1, b2, b3⟩, hq, rfl⟩ := Finset.mem_image.mp hv
     simp only [Q, A, B, Finset.mem_product, Finset.mem_filter, Finset.mem_univ, true_and] at hq
-    have h1 := hd_one _ hm M0 (by simp)
+    have h1 := hd_one _ hm M0 (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
     change (if M0 = α₀ then a0 else 1) * (if M0 = M0 then b0 else 1) *
       (if M0 = M1 then b1 else 1) * (if M0 = M2 then b2 else 1) *
       (if M0 = M3 then b3 else 1) = 1 at h1
@@ -4420,7 +4420,7 @@ private theorem s3zwTouch_left (h a b c : S3ZW1) :
           Prod.ext rfl (Multiplicative.toAdd.injective (by simp [sub_eq_add_neg, add_comm]))
         have h2 : h⁻¹ * (π * σ, Multiplicative.ofAdd g) =
             (h.1⁻¹ * π * σ, Multiplicative.ofAdd (g - Multiplicative.toAdd h.2)) :=
-          Prod.ext (by simp [mul_assoc])
+          Prod.ext (by simp only [Prod.fst_mul, Prod.fst_inv, mul_assoc])
             (Multiplicative.toAdd.injective (by simp [sub_eq_add_neg, add_comm]))
         have h3 : h⁻¹ * (π, Multiplicative.ofAdd (g + abTwoE α)) =
             (h.1⁻¹ * π, Multiplicative.ofAdd (g - Multiplicative.toAdd h.2 + abTwoE α)) :=
@@ -4465,7 +4465,7 @@ private theorem s3zwTouch_right (h a b c : S3ZW1) :
       constructor
       · rintro ⟨π, σ, g, α, hσ, heq⟩
         refine ⟨π * h.1⁻¹, h.1 * σ * h.1⁻¹, g - Multiplicative.toAdd h.2, α,
-          by simpa using (isTransp_conj h.1⁻¹ σ).mpr hσ, ?_⟩
+          by simpa only [inv_inv] using (isTransp_conj h.1⁻¹ σ).mpr hσ, ?_⟩
         ext w
         have hw := Finset.ext_iff.mp heq (w * h)
         simp only [Finset.mem_insert, Finset.mem_singleton] at hw ⊢
@@ -4512,7 +4512,7 @@ private theorem s3zwCross_mk {σ : S3} (hσ : IsTransp σ) (α : OmegaOne) :
     fun h ↦ abTwoE_ne_zero α (by
       simpa using congrArg (fun p : S3ZW1 ↦ Multiplicative.toAdd p.2) h.symm),
     fun h ↦ hσ.1 (congrArg Prod.fst h),
-    1, σ, 0, α, hσ, by simp [Prod.mk_one_one]⟩
+    1, σ, 0, α, hσ, by simp only [ofAdd_zero, Prod.mk_one_one, one_mul, zero_add]⟩
 
 private theorem s3zwCross_diff_cases {v w : S3ZW1} (hc : s3zwCross 1 v w) :
     (∃ σ α, IsTransp σ ∧ v = (σ, 1) ∧ w = (1, Multiplicative.ofAdd (abTwoE α))) ∨
@@ -4600,7 +4600,7 @@ private theorem s3zw_not_both {v w₁ w₂ : S3ZW1}
       ⟨α, _, _, _, _, hv, _⟩ | ⟨α, _, _, _, _, hv, _⟩ |
       ⟨_, β, γ, _, hβγ, hv, _⟩ | ⟨_, β, γ, _, hβγ, hv, _⟩ |
       ⟨α, β, γ, hαβ, hβγ, hv, _⟩ | ⟨α, β, γ, hαβ, hβγ, hv, _⟩
-    · exact ⟨α, Or.inl (by simp [hv, abE])⟩
+    · exact ⟨α, Or.inl (by simp only [hv, abE, Finsupp.single_eq_same])⟩
     · exact ⟨α, Or.inr (by simp [hv, abE])⟩
     · refine ⟨β, Or.inl ?_⟩
       simp only [hv, abE, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, ne_eq, hβγ.ne',
@@ -4861,7 +4861,7 @@ private theorem s3zw_classB_deg4 (α : OmegaOne) :
     hne (by decide), hne (by decide), hne (by decide),
     hne (by decide), hne (by decide), hne (by decide),
     Or.inl ⟨rfl, rfl, (abTouch_neg_e_iff ℤ (by omega) (by omega) α w.2).mpr
-      ⟨β, γ, hαβ, hβγ, by simp [w]⟩⟩,
+      ⟨β, γ, hαβ, hβγ, by simp only [ofAdd_add, toAdd_mul, toAdd_ofAdd, w]⟩⟩,
     htouch 0 (by decide), htouch 1 (by decide), htouch 2 (by decide), htouch 3 (by decide)⟩
 
 private theorem s3zw_classB_iff (v : S3ZW1) :
@@ -4872,7 +4872,7 @@ private theorem s3zw_classB_iff (v : S3ZW1) :
     rcases (s3zwTouch_uncountable_deg_iff v).mp hunc with ⟨hv1, α, hpos | hneg⟩ | ⟨hσ, hv2⟩
     · exfalso
       have hveq : v = (1, Multiplicative.ofAdd (abE ℤ α)) :=
-        Prod.ext hv1 (Multiplicative.toAdd.injective (by simpa using hpos))
+        Prod.ext hv1 (Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using hpos))
       obtain ⟨w, u₁, u₂, _, _, h12, _, _, _, _, _, hvw, hu1, hu2, _, _⟩ := hveq ▸ hd4
       exact s3zw_classA_not_deg2 α ⟨w, u₁, u₂, h12, hvw, hu1, hu2⟩
     · exact ⟨α, Prod.ext hv1 (Multiplicative.toAdd.injective (by simpa using hneg))⟩
@@ -4952,7 +4952,7 @@ private theorem s3zwTouch_step_neg {f : S3ZW1 ≃ S3ZW1}
               abE ℤ (Order.succ (Order.succ β)))) :=
           ⟨rfl, rfl, (abTouch_neg_e_iff ℤ (by omega) (by omega) β _).mpr
             ⟨Order.succ β, Order.succ (Order.succ β), Order.lt_succ β,
-              Order.lt_succ (Order.succ β), by simp⟩⟩
+              Order.lt_succ (Order.succ β), by simp only [ofAdd_add, toAdd_mul, toAdd_ofAdd]⟩⟩
         exact s3zw_not_both hs0 hc
     · rintro ⟨hw1, h⟩; exact Or.inl ⟨rfl, hw1.symm, h⟩
   have hsub_iff : ∀ α₁ α₂ : OmegaOne,
@@ -5020,7 +5020,7 @@ private theorem s3zwTouch_struct {f : S3ZW1 ≃ S3ZW1}
       rcases (s3zwTouch_uncountable_deg_iff v).mp hunc with ⟨hv1, α, hpos | hneg⟩ | hC
       · exfalso
         have hveq : v = (1, Multiplicative.ofAdd (abE ℤ α)) :=
-          Prod.ext hv1 (Multiplicative.toAdd.injective (by simpa using hpos))
+          Prod.ext hv1 (Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using hpos))
         exact s3zw_classA_not_deg2 α (hveq ▸ hd2)
       · exfalso
         have hveq : v = (1, Multiplicative.ofAdd (-abE ℤ α)) :=
@@ -5361,12 +5361,12 @@ private def S3ZW1Data : OmegaOneHyperData where
     have hP_tr : ∀ (π σ : S3), IsTransp σ → (P (π * σ, 1) ↔ P (π, 1)) := fun π σ hσ ↦
       (hstep (π, 1) (π * σ, 1) ⟨(π, Multiplicative.ofAdd (abTwoE ⊥)), by
         have := (s3zwTouch_left (π, 1) _ _ _).mpr (Or.inr (s3zwCross_mk hσ ⊥))
-        simpa [Prod.mk_one_one] using this⟩).symm
+        simpa only [mul_one, Prod.mk_mul_mk, one_mul] using this⟩).symm
     have hP_s3 : ∀ π : S3, P (π, 1) ↔ P 1 := fun π ↦ by
       rcases s3_gen_transp π with rfl | htr | ⟨τ₁, τ₂, h1, h2, rfl⟩
       · rfl
       · simpa only [one_mul, Prod.mk_one_one] using hP_tr 1 π htr
-      · exact (hP_tr τ₁ τ₂ h2).trans (by simpa [Prod.mk_one_one] using hP_tr 1 τ₁ h1)
+      · exact (hP_tr τ₁ τ₂ h2).trans (by simpa only [one_mul, Prod.mk_one_one] using hP_tr 1 τ₁ h1)
     exact ((hP_z x.1 x.2).trans (hP_s3 x.1)).trans ((hP_z y.1 y.2).trans (hP_s3 y.1)).symm
   Reserved := {x : S3ZW1 | x.1 ≠ 1 ∧ x.2 = 1}
   one_not_mem_reserved := fun h ↦ h.1 rfl

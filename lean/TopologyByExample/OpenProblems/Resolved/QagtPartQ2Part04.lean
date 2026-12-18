@@ -2033,7 +2033,7 @@ instance : TopologicalSpace CantorCocountable := induced toCantor
 @[instance_reducible]
 def extensionTopology : TopologicalSpace (ℕ → Bool) where
   IsOpen s := ∃ U : Set (ℕ → Bool), IsOpen U ∧ ∃ C : Set (ℕ → Bool), C.Countable ∧ s = U \ C
-  isOpen_univ := ⟨univ, isOpen_univ, ∅, countable_empty, by simp⟩
+  isOpen_univ := ⟨univ, isOpen_univ, ∅, countable_empty, by simp only [sdiff_empty]⟩
   isOpen_inter := by
     rintro _ _ ⟨U, hU, C, hC, rfl⟩ ⟨V, hV, D, hD, rfl⟩
     exact ⟨U ∩ V, hU.inter hV, C ∪ D, hC.union hD, by ext; simp; tauto⟩
@@ -2070,7 +2070,7 @@ theorem inf_eq_extensionTopology :
     exact @IsOpen.inter (ℕ → Bool) (_ ⊓ _) _ _ (TopologicalSpace.le_def.1 inf_le_left U hU)
       (TopologicalSpace.le_def.1 inf_le_right _ hC')
   · rcases s.eq_empty_or_nonempty with rfl | hne
-    · exact ⟨∅, isOpen_empty, ∅, countable_empty, by simp⟩
+    · exact ⟨∅, isOpen_empty, ∅, countable_empty, by simp only [_root_.sdiff_self, bot_eq_empty]⟩
     · exact ⟨univ, isOpen_univ, sᶜ, hs hne, by simp⟩
 
 /-- The open sets are the sets `U \ C` with `U` open in the Cantor space and `C` countable. -/
@@ -2090,7 +2090,7 @@ theorem isOpen_iff {s : Set CantorCocountable} :
 
 /-- The identity map to the Cantor space is continuous. -/
 theorem continuous_toCantor : Continuous toCantor :=
-  continuous_def.2 fun U hU ↦ isOpen_iff.2 ⟨U, hU, ∅, countable_empty, by simp⟩
+  continuous_def.2 fun U hU ↦ isOpen_iff.2 ⟨U, hU, ∅, countable_empty, by simp only [sdiff_empty]⟩
 
 /-- A set with countable complement is open. -/
 theorem isOpen_of_countable_compl {s : Set CantorCocountable} (hs : sᶜ.Countable) : IsOpen s :=
@@ -2115,7 +2115,7 @@ theorem exists_of_mem_nhds {y : CantorCocountable} {s : Set CantorCocountable} (
   obtain ⟨U, hU, C, hC, rfl⟩ := isOpen_iff.1 ho
   obtain ⟨n, hn⟩ := mem_nhds_cantor.1 (hU.mem_nhds hyo.1)
   exact ⟨n, C, hC, fun z hz hzC => hos (show toCantor (toCantor.symm z) ∈ U \ C by
-    simpa using And.intro (hn hz) hzC)⟩
+    simpa only [Equiv.apply_symm_apply, Set.mem_sdiff] using And.intro (hn hz) hzC)⟩
 
 /-- Cylinders of the Cantor space are uncountable. -/
 theorem not_countable_cylinder (x : ℕ → Bool) (n : ℕ) : ¬ (PiNat.cylinder x n).Countable := by
@@ -2272,7 +2272,7 @@ theorem not_isOpen_compactOpen {a b : Z} (hab : a ≠ b) :
   obtain ⟨C, hC, hFC, hyC⟩ := exists_isClopen (hF.image toCantor) hy
   have h := hFO (indMap C hC a b) fun x hx => indMap_of_mem hC a b (hFC ⟨x, hx, rfl⟩)
   have hy' := h ⟨toCantor.symm y, mem_univ _, rfl⟩
-  rw [indMap_of_notMem hC a b (by simpa using hyC)] at hy'
+  rw [indMap_of_notMem hC a b (by simpa only [Equiv.apply_symm_apply] using hyC)] at hy'
   exact hab (mem_singleton_iff.1 hy').symm
 
 /-- **The `Z`-compact-open topology differs from the compact-open topology** on
@@ -2715,7 +2715,7 @@ theorem extendPlan (n : ℕ) (a : Plan) (ha : a.dom.Finite)
   have inj : InjOn l (a.dom ∪ S) := by
     intro i hi j hj hij
     by_cases h : i ∈ a.dom <;> by_cases k : j ∈ a.dom
-    · exact a.inj h k (by simpa [l, h, k] using hij)
+    · exact a.inj h k (by simpa only [h, ↓reduceIte, k, l] using hij)
     · exact ((large _ hj k).not_ge (hij ▸ small _ h)).elim
     · exact ((large _ hi h).not_ge (hij.symm ▸ small _ k)).elim
     · simp only [l, ite_eq_right h, ite_eq_right k, dite_eq_left (hi.resolve_left h),
@@ -2978,7 +2978,7 @@ theorem tail_meets (G : ℕ → Set (Set X))
     (n : ℕ) (p : ℕ → Set X) (hp : ∀ j, p j ∈ level G (n + j))
     (hsub : ∀ j, closure (p (j + 1)) ⊆ p j) : (⋂ j, p j).Nonempty := by
   induction n generalizing p with
-  | zero => exact comp p (fun j ↦ level_subset G j (by simpa using hp j)) hsub
+  | zero => exact comp p (fun j ↦ level_subset G j (by simpa only [zero_add] using hp j)) hsub
   | succ n ih =>
     obtain ⟨Q, hQ, hcl⟩ := (hp 0).2
     let q (j : ℕ) : Set X := Nat.casesOn j Q p
@@ -3189,7 +3189,7 @@ theorem univSubmeasure_universal (n : ℕ) (φ : Finset (Fin n) → ℕ) (h0 : �
     exact ⟨q.2, he ▸ hq⟩
   choose f hf using hex
   have finj : Function.Injective f := fun i j hij => by
-    have := hP.2.1 (mem_coe.2 (hf i)) (mem_coe.2 (hf j)) (by simp [hij])
+    have := hP.2.1 (mem_coe.2 (hf i)) (mem_coe.2 (hf j)) (by simp only [hij])
     exact Fin.ext (congrArg Prod.fst this)
   refine ⟨⟨f, finj⟩, fun A B hB => ?_⟩
   have hBA : B = A.image f := by
@@ -3437,7 +3437,7 @@ theorem proved : QagtPartQ2.TkachukMonotonicallyRetractableSmallDiagonalCosmic :
   obtain ⟨F⟩ := family_exists (s := s) hn
   have hunc : ¬ (range F.p).Countable := by
     intro hc
-    exact not_countable_univ (by simpa using hc.preimage F.injective)
+    exact not_countable_univ (by simpa only [preimage_range] using hc.preimage F.injective)
   obtain ⟨T, ht, hT', hoff⟩ := hsmall (range F.p) hunc (by rintro _ ⟨i, rfl⟩; exact F.ne i)
   obtain ⟨z, hz⟩ := diagonal_cluster F T ht hT'
   exact hoff _ hz rfl
@@ -3561,7 +3561,7 @@ open TopologyByExample.OpenProblems.QagtPartQ2 GeorgiouZCompact
 
 /-- The point `0` of `OnePoint ℕ` is isolated. -/
 theorem isOpen_singleton_zero : IsOpen ({((0 : ℕ) : OnePoint ℕ)} : Set (OnePoint ℕ)) := by
-  simpa using OnePoint.isOpen_image_coe.2 (isOpen_discrete ({0} : Set ℕ))
+  simpa only [Set.image_singleton] using OnePoint.isOpen_image_coe.2 (isOpen_discrete ({0} : Set ℕ))
 
 /-- **TBE-OP-4796** holds: on `C(CantorCocountable, OnePoint ℕ)` the `OnePoint ℕ`-compact-open
 topology is not the compact-open topology. -/
@@ -3759,7 +3759,7 @@ private theorem after_mem (a : Plan) (b : Branch) : after f a b ∈ Family f fal
     have hm : mode a b i ≠ true := fun he ↦ Nat.zero_ne_add_one _ (h he.symm)
     have hi : i ∈ a.dom := by
       by_contra hn
-      exact hm (by simp [mode, hn])
+      exact hm (by simp only [mode, hn, ↓reduceIte])
     exact ⟨hi, hk (Bool.eq_false_iff.mpr hm).symm⟩
   refine ⟨fun i v ↦ ⟨a.lab i + 1, fun _ ↦ rfl⟩, ?_⟩
   intro i j hn k hi hj hki hkj
@@ -4227,7 +4227,7 @@ instance : Nonempty Tournament :=
   ⟨⟨fun p => decide (p.1 < p.2), fun x y hxy => by
     rcases lt_or_gt_of_ne hxy with h | h
     · simp only [h, decide_true, h.not_gt, decide_false, Bool.not_false]
-    · simp [h, h.not_gt]⟩⟩
+    · simp only [h.not_gt, decide_false, h, decide_true, Bool.not_true]⟩⟩
 
 /-- An automorphism acts on tournaments by moving the vertices. -/
 def tournamentAct (ρ : Finset ℕ → ℕ) (g : SubmeasureAutGroup ρ) (R : Tournament) : Tournament :=

@@ -825,7 +825,7 @@ private theorem exists_finset_support_of_isClopen {ι : Type*} {W : Set (ι → 
   let C : W → Set (ι → Bool) := fun u ↦ {v | ∀ i ∈ F u.val u.property, v i = u.val i}
   have hCo : ∀ u : W, IsOpen (C u) := fun u ↦ by
     have hEq : C u = ⋂ i ∈ F u.val u.property, (fun v : ι → Bool ↦ v i) ⁻¹' {u.val i} := by
-      ext v; simp [C]
+      ext v; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, C]
     rw [hEq]
     exact isOpen_biInter_finset fun i _ ↦ (isOpen_discrete _).preimage (continuous_apply i)
   obtain ⟨t, ht⟩ := hW.isClosed.isCompact.elim_finite_subcover C hCo
@@ -988,7 +988,7 @@ theorem infinite_mod4Zero : mod4Zero.Infinite :=
 /-- `{4k + 1 | k : ℕ}` is infinite. -/
 theorem infinite_mod4One : mod4One.Infinite :=
   (infinite_range_of_injective (f := fun k : ℕ ↦ 4 * k + 1)
-    (fun _ _ h ↦ by dsimp at h; omega)).mono
+    (fun _ _ h ↦ by dsimp only at h; omega)).mono
     (by rintro _ ⟨k, rfl⟩; change (4 * k + 1) % 4 = 1; omega)
 
 /-- A fixed non-principal ultrafilter supported on `{4k | k : ℕ}`. -/
@@ -1252,7 +1252,7 @@ theorem separableSpace : SeparableSpace Space :=
 /-- The quotient `Space` contains a copy of `βℕ` (supported on `{4k + 2 | k : ℕ}`). -/
 theorem containsBetaNat : ContainsBetaNat Space := by
   let q : ℕ → ℕ := fun n ↦ 4 * n + 2
-  have hq_inj : Injective q := fun a b h ↦ by dsimp [q] at h; omega
+  have hq_inj : Injective q := fun a b h ↦ by dsimp only [q] at h; omega
   let e : Ultrafilter ℕ → Space := fun u ↦ proj (u.map q)
   have he_cont : Continuous e :=
     continuous_quotient_mk'.comp (StoneCechNaturals.continuous_map_nat q)
@@ -2014,7 +2014,7 @@ private theorem isClosed_nat_image_halfLine (S : Set ℕ) :
     simp only [mem_image, mem_iUnion]
     constructor
     · rintro ⟨n, hnS, rfl⟩
-      exact ⟨n, by simp [hnS]⟩
+      exact ⟨n, by simp only [hnS, ↓reduceIte, mem_singleton_iff]⟩
     · rintro ⟨n, hn⟩
       split_ifs at hn with hnS
       · exact ⟨n, hnS, (mem_singleton_iff.1 hn).symm⟩
@@ -2149,7 +2149,7 @@ private theorem exists_branch_bump (A : Set ℕ) :
       ext t
       simp only [P, mem_image, mem_iUnion]
       constructor
-      · rintro ⟨k, hkA, rfl⟩; exact ⟨k, by simp [hkA]⟩
+      · rintro ⟨k, hkA, rfl⟩; exact ⟨k, by simp only [hkA, ↓reduceIte, mem_singleton_iff]⟩
       · rintro ⟨k, hk⟩
         split_ifs at hk with hkA
         · exact ⟨k, hkA, (mem_singleton_iff.1 hk).symm⟩
@@ -2159,7 +2159,7 @@ private theorem exists_branch_bump (A : Set ℕ) :
     intro k t ht
     split_ifs at ht
     · rw [mem_singleton_iff.1 ht]
-      exact ⟨by dsimp [halfPoint]; linarith, by dsimp [halfPoint]; linarith⟩
+      exact ⟨by dsimp only [halfPoint]; linarith, by dsimp only [halfPoint]; linarith⟩
     · exact False.elim ht
   have hQcl : IsClosed Q := by
     refine isClosed_iUnion_unitSlices (fun k ↦ ?_) (fun k t ht ↦ by
@@ -2294,7 +2294,7 @@ theorem not_countableChainCondition :
     (by rintro _ ⟨f, rfl⟩; exact ⟨hUo f, hUne f⟩)
     (by rintro _ ⟨f, rfl⟩ _ ⟨g, rfl⟩ hne; exact hUdisj fun h ↦ hne (congrArg U h))
   have hcnt : (Set.univ : Set (ℕ → Bool)).Countable :=
-    countable_of_injective_of_countable_image hUinj.injOn (by simpa using hrcnt)
+    countable_of_injective_of_countable_image hUinj.injOn (by simpa only [image_univ] using hrcnt)
   have hcard := Cardinal.mk_le_aleph0_iff.2 (countable_univ_iff.1 hcnt)
   have heq : #(ℕ → Bool) = 𝔠 := by simp
   rw [heq] at hcard

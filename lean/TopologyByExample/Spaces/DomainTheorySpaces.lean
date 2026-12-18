@@ -97,7 +97,7 @@ namespace NatUpperSpace
 
 instance : TopologicalSpace NatUpperSpace where
   IsOpen U := U = ∅ ∨ ∃ n : ℕ, U = {x : NatUpperSpace | n ≤ x.val}
-  isOpen_univ := Or.inr ⟨0, by ext x; simp⟩
+  isOpen_univ := Or.inr ⟨0, by ext x; simp only [mem_univ, zero_le, ofPred_true]⟩
   isOpen_inter s t hs ht := by
     rcases hs with rfl | ⟨m, rfl⟩
     · exact Or.inl (empty_inter t)
@@ -611,7 +611,7 @@ instance : TopologicalSpace RealScottSpace where
     · simpa only [subset_univ, inf_of_le_right] using ht
     · rcases ht with rfl | rfl | ⟨b, rfl⟩
       · exact Or.inl (inter_empty _)
-      · simpa [inter_univ] using Or.inr (Or.inr ⟨a, rfl⟩)
+      · simpa only [subset_univ, inf_of_le_left, ofPred.injEq] using Or.inr (Or.inr ⟨a, rfl⟩)
       · refine Or.inr (Or.inr ⟨max a b, ?_⟩)
         ext x
         simp only [mem_inter_iff, mem_ofPred_eq, max_lt_iff]
@@ -971,7 +971,7 @@ instance : TopologicalSpace UnitIntervalScottSpace where
     · simpa only [subset_univ, inf_of_le_right] using ht
     · rcases ht with rfl | rfl | ⟨b, rfl⟩
       · exact Or.inl (inter_empty _)
-      · simpa [inter_univ] using Or.inr (Or.inr ⟨a, rfl⟩)
+      · simpa only [subset_univ, inf_of_le_left, ofPred.injEq] using Or.inr (Or.inr ⟨a, rfl⟩)
       · refine Or.inr (Or.inr ⟨max a b, ?_⟩)
         ext x
         simp only [mem_inter_iff, mem_ofPred_eq, max_lt_iff]
@@ -1317,7 +1317,7 @@ instance : TopologicalSpace OmegaOneSuccScottSpace where
     · simpa only [subset_univ, inf_of_le_right] using ht
     · rcases ht with rfl | rfl | ⟨b, rfl⟩
       · exact Or.inl (inter_empty _)
-      · simpa [inter_univ] using Or.inr (Or.inr ⟨a, rfl⟩)
+      · simpa only [subset_univ, inf_of_le_left, ofPred.injEq] using Or.inr (Or.inr ⟨a, rfl⟩)
       · refine Or.inr (Or.inr ⟨max a b, ?_⟩)
         ext x
         simp only [mem_inter_iff, mem_ofPred_eq]
@@ -1634,7 +1634,7 @@ instance : TopologicalSpace PowerNatScottSpace where
   IsOpen U :=
     ∀ A ∈ U, ∃ F : Finset ℕ, (F : Set ℕ) ⊆ A.val ∧ ∀ B : PowerNatScottSpace, (F : Set ℕ) ⊆ B.val →
       B ∈ U
-  isOpen_univ _ _ := ⟨∅, by simp, fun _ _ ↦ trivial⟩
+  isOpen_univ _ _ := ⟨∅, by simp only [Finset.coe_empty, empty_subset], fun _ _ ↦ trivial⟩
   isOpen_inter s t hs ht A hA := by
     classical
     obtain ⟨F₁, hF₁A, hF₁s⟩ := hs A hA.1
@@ -1663,7 +1663,7 @@ theorem specLE_iff {A B : PowerNatScottSpace} : SpecLE A B ↔ A.val ⊆ B.val :
   constructor
   · intro h n hnA
     have hmem := h {C | (({n} : Finset ℕ) : Set ℕ) ⊆ C.val} (isOpen_finset_upper {n})
-      (by simpa using hnA)
+      (by simpa only [Finset.coe_singleton, singleton_subset_iff, mem_ofPred_eq] using hnA)
     simpa only [Finset.coe_singleton, singleton_subset_iff, mem_ofPred_eq] using hmem
   · intro hAB U hU hAU
     obtain ⟨F, hFA, hFU⟩ := hU A hAU
@@ -1704,7 +1704,7 @@ instance instDSpace : DSpace PowerNatScottSpace where
       | empty =>
         intro _
         obtain ⟨A₀, hA₀⟩ := hDne
-        exact ⟨A₀, hA₀, by simp⟩
+        exact ⟨A₀, hA₀, by simp only [Finset.coe_empty, empty_subset]⟩
       | @insert n s _ ih =>
         intro hs
         have hns : n ∈ S.val := hs (Finset.mem_coe.2 (Finset.mem_insert_self n s))
@@ -1907,7 +1907,7 @@ namespace SpecIntSpace
 
 instance : TopologicalSpace SpecIntSpace where
   IsOpen U := U = ∅ ∨ ((⟨none⟩ : SpecIntSpace) ∈ U ∧ Uᶜ.Finite)
-  isOpen_univ := Or.inr ⟨trivial, by simp⟩
+  isOpen_univ := Or.inr ⟨trivial, by simp only [compl_univ, finite_empty]⟩
   isOpen_inter s t hs ht := by
     rcases hs with rfl | ⟨hs0, hsfin⟩
     · exact Or.inl (empty_inter t)
@@ -2301,7 +2301,7 @@ theorem isOpenMap_ι₂ : IsOpenMap ι₂ := by
         · simp only [hg, ↓reduceIte, CantorTwoOriginsSpace.mk.injEq, Option.some.injEq] at hEq
           exact ⟨hEq ▸ hgV, hf⟩
       · rintro ⟨hfV, _⟩
-        exact ⟨f, hfV, by simp [hf]⟩
+        exact ⟨f, hfV, by simp only [hf, ↓reduceIte]⟩
   rw [hpre]
   exact hV.sdiff isClosed_singleton
 
@@ -2318,7 +2318,7 @@ private theorem range_ι₁_union_range_ι₂ : range ι₁ ∪ range ι₂ = un
   ext ⟨x⟩
   simp only [mem_union, mem_range, mem_univ, iff_true]
   cases x with
-  | none => exact Or.inr ⟨zeroSeq, by simp [ι₂]⟩
+  | none => exact Or.inr ⟨zeroSeq, by simp only [ι₂, ↓reduceIte]⟩
   | some f => exact Or.inl ⟨f, rfl⟩
 
 /-- Every open neighbourhood of `zeroSeq` in `ℕ → Bool` contains a point different from
@@ -2497,7 +2497,7 @@ theorem not_coherentSpace : ¬CoherentSpace CantorTwoOriginsSpace := fun h ↦ b
       · simp only [ι₂, hgz, ↓reduceIte, ι₁, mk.injEq, reduceCtorEq] at hg
       · simp only [ι₁, ι₂, hgz, ↓reduceIte, CantorTwoOriginsSpace.mk.injEq, Option.some.injEq] at hg
     · intro hf
-      exact ⟨⟨f, rfl⟩, ⟨f, by simp [ι₁, ι₂, hf]⟩⟩
+      exact ⟨⟨f, rfl⟩, ⟨f, by simp only [ι₂, hf, ↓reduceIte, ι₁]⟩⟩
   have hsub_comp : IsCompact ({zeroSeq}ᶜ : Set (ℕ → Bool)) := by
     rw [← hpre]
     exact isOpenEmbedding_ι₁.isInducing.isCompact_preimage' hcomp
@@ -2668,7 +2668,7 @@ theorem sInter_closedPred_finite_sub {𝒞 : Set (Set AlmostDisjointNoetherianNa
       intro C hC
       rw [hall C hC]
       trivial
-    exact ⟨Or.inl hEq, ∅, empty_subset 𝒞, finite_empty, by simp [hEq]⟩
+    exact ⟨Or.inl hEq, ∅, empty_subset 𝒞, finite_empty, by simp only [sInter_empty, hEq]⟩
   · push Not at hall
     obtain ⟨C₀, hC₀𝒞, hC₀ne⟩ := hall
     obtain ⟨F₀, S₀, hF₀fin, hC₀eq⟩ := (h𝒞 C₀ hC₀𝒞).resolve_left hC₀ne
@@ -2828,14 +2828,14 @@ theorem not_finite : ¬Finite AlmostDisjointNoetherianNat := by
 compact saturated sets with empty intersection). -/
 theorem not_wellFilteredSpace : ¬WellFilteredSpace AlmostDisjointNoetherianNat := fun h ↦ by
   let 𝒦 : Set (Set AlmostDisjointNoetherianNat) := {K | Kᶜ.Finite}
-  have h𝒦ne : 𝒦.Nonempty := ⟨univ, by simp [𝒦]⟩
+  have h𝒦ne : 𝒦.Nonempty := ⟨univ, by simp only [mem_ofPred_eq, compl_univ, finite_empty, 𝒦]⟩
   have h𝒦dir : DirectedOn (· ⊇ ·) 𝒦 := fun K₁ hK₁ K₂ hK₂ ↦
-    ⟨K₁ ∩ K₂, by simpa [𝒦, compl_inter] using hK₁.union hK₂,
+    ⟨K₁ ∩ K₂, by simpa only [mem_ofPred_eq, compl_inf, finite_union, 𝒦] using hK₁.union hK₂,
       inter_subset_left, inter_subset_right⟩
   have h𝒦prop : ∀ K ∈ 𝒦, IsCompact K ∧ IsSaturated K := fun K _ ↦
     ⟨NoetherianSpace.isCompact K, isSaturated_of_t1Space K⟩
   have hinter : ⋂₀ 𝒦 ⊆ (∅ : Set AlmostDisjointNoetherianNat) := fun x hx ↦
-    hx ({x}ᶜ) (by simp [𝒦]) rfl
+    hx ({x}ᶜ) (by simp only [mem_ofPred_eq, compl_compl, finite_singleton, 𝒦]) rfl
   obtain ⟨K, hK𝒦, hKempty⟩ :=
     h.exists_subset_of_sInter_subset 𝒦 h𝒦ne h𝒦dir h𝒦prop ∅ isOpen_empty hinter
   have hKeq : K = ∅ := subset_empty_iff.1 hKempty
@@ -3783,11 +3783,11 @@ theorem not_zeroDimensionalSpace : ¬ZeroDimensionalSpace NonCoherentAlexandrovS
       have hinr0 : (⟨Sum.inr 0⟩ : NonCoherentAlexandrovSpace) ∈ C := by
         cases hxv : x.val with
         | inl b =>
-          exact hC.2 x hxC ⟨Sum.inr 0⟩ (Or.inr ⟨by simp [hxv], rfl⟩)
+          exact hC.2 x hxC ⟨Sum.inr 0⟩ (Or.inr ⟨by simp only [hxv, Sum.isLeft_inl], rfl⟩)
         | inr n =>
           have hfalse : (⟨Sum.inl false⟩ : NonCoherentAlexandrovSpace) ∈ C :=
             hC.1.closure_subset_iff.2 (singleton_subset_iff.2 hxC)
-              (specLE_iff.2 (Or.inr ⟨rfl, by simp [hxv]⟩))
+              (specLE_iff.2 (Or.inr ⟨rfl, by simp only [hxv, Sum.isRight_inr]⟩))
           exact hC.2 _ hfalse ⟨Sum.inr 0⟩ (Or.inr ⟨rfl, rfl⟩)
       have hfalse : (⟨Sum.inl false⟩ : NonCoherentAlexandrovSpace) ∈ C :=
         hC.1.closure_subset_iff.2 (singleton_subset_iff.2 hinr0) (specLE_iff.2 (Or.inr ⟨rfl, rfl⟩))

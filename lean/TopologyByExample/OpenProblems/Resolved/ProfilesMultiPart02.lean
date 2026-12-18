@@ -859,7 +859,7 @@ private theorem uniformContinuous_cp_iff {X Y : Type} [TopologicalSpace X] [Topo
           ∀ q : (Z → ℝ) × (Z → ℝ), |q.1 i.val - q.2 i.val| < δ → q ∈ V i := fun i ↦ by
         obtain ⟨W, hW, hWV⟩ := Filter.mem_comap.mp (hV i)
         obtain ⟨δ, hδ, hδW⟩ := Metric.mem_uniformity_dist.mp hW
-        exact ⟨δ, hδ, fun q hq ↦ hWV (hδW (by simpa [Real.dist_eq] using hq))⟩
+        exact ⟨δ, hδ, fun q hq ↦ hWV (hδW (by simpa only [Real.dist_eq] using hq))⟩
       choose r hr_pos hrV using hV'
       let F' : Finset Z := hIfin.toFinset
       let r' : Z → ℝ := fun z ↦ if hz : z ∈ I then r ⟨z, hz⟩ else 1
@@ -1297,7 +1297,7 @@ private theorem not_cellularity_mul_tightness_lt_density_of_finite {X : Type} [T
         exact disjoint_singleton.mpr fun hxy ↦ hne (congrArg singleton hxy)
       · exact Cardinal.mk_range_eq _ singleton_injective
     have hd : topDensity X ≤ #X :=
-      csInf_le (OrderBot.bddBelow _) ⟨univ, dense_univ, by simp⟩
+      csInf_le (OrderBot.bddBelow _) ⟨univ, dense_univ, by simp only [Cardinal.mk_univ]⟩
     have ht : (1 : Cardinal.{0}) ≤ topTightness X := one_le_topTightness
     have hle : #X ≤ topCellularity X * topTightness X := by
       calc #X = #X * 1 := (mul_one _).symm
@@ -1700,7 +1700,7 @@ theorem op1680_iff_op0212 :
     have hcY : topCellularity Y = κ := topCellularity_sum_eq hκ_inf hc_le hcZ
     have htY : topTightness Y = κ := topTightness_sum_eq ht_le htZ
     have hdY : topDensity X ≤ topDensity Y := by
-      refine le_csInf ⟨#Y, univ, dense_univ, by simp⟩ ?_
+      refine le_csInf ⟨#Y, univ, dense_univ, by simp only [Cardinal.mk_univ]⟩ ?_
       rintro μ ⟨D, hDd, rfl⟩
       have hD_X : Dense (Sum.inl ⁻¹' D : Set X) := by
         rw [dense_iff_inter_open]
@@ -1726,7 +1726,7 @@ theorem op1680_iff_op0212 :
       · have hD0 : Dense (∅ : Set X) := fun x ↦ isEmptyElim x
         have h0mem : (0 : Cardinal.{0}) ∈
             {κ : Cardinal.{0} | ∃ D : Set X, Dense D ∧ #D = κ} :=
-          ⟨∅, hD0, by simp⟩
+          ⟨∅, hD0, by simp only [Cardinal.mk_eq_zero]⟩
         have hd0 : topDensity X = 0 :=
           le_antisymm (csInf_le (OrderBot.bddBelow _) h0mem) (OrderBot.bot_le _)
         rw [hd0] at htd
@@ -1743,7 +1743,7 @@ theorem op1680_iff_op0212 :
             exact disjoint_singleton.mpr fun hxy ↦ hne (congrArg singleton hxy)
           · exact Cardinal.mk_range_eq _ singleton_injective
         have hd : topDensity X ≤ #X :=
-          csInf_le (OrderBot.bddBelow _) ⟨univ, dense_univ, by simp⟩
+          csInf_le (OrderBot.bddBelow _) ⟨univ, dense_univ, by simp only [Cardinal.mk_univ]⟩
         exact not_lt_of_ge (hd.trans (hc.trans hct.le)) htd
     have _ : Infinite X := hinf
     have hc_inf : (ℵ₀ : Cardinal.{0}) ≤ topCellularity X :=
@@ -1941,10 +1941,10 @@ theorem op1879_iff_op1148 :
 private noncomputable def unitaryOpGroup (H : Type) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] : Group (Opit2Ch38To55.UnitaryOp H) where
   mul a b := ⟨a.val ∘ b.val,
-    fun x y ↦ by simp [a.property.1, b.property.1],
-    fun c x ↦ by simp [a.property.2.1, b.property.2.1],
+    fun x y ↦ by simp only [comp_apply, b.property.1, a.property.1],
+    fun c x ↦ by simp only [comp_apply, b.property.2.1, a.property.2.1],
     a.property.2.2.1.comp b.property.2.2.1,
-    fun x ↦ by simp [a.property.2.2.2, b.property.2.2.2]⟩
+    fun x ↦ by simp only [comp_apply, a.property.2.2.2, b.property.2.2.2]⟩
   one := ⟨id, fun _ _ ↦ rfl, fun _ _ ↦ rfl, bijective_id, fun _ ↦ rfl⟩
   inv a :=
     let e := Equiv.ofBijective a.val a.property.2.2.1
@@ -2063,7 +2063,7 @@ private theorem exists_closed_subspace_linearIsometryEquiv
       obtain ⟨d, hdB, hdD⟩ :=
         dense_iff_inter_open.mp hDd (Metric.ball (B₀ i) (1 / 2)) Metric.isOpen_ball
           ⟨B₀ i, Metric.mem_ball_self (by norm_num)⟩
-      exact ⟨d, hdD, by simpa [dist_comm] using hdB⟩
+      exact ⟨d, hdD, by simpa only [dist_comm, one_div, Metric.mem_ball] using hdB⟩
     choose f hfD hfdist using hpick
     have hfinj : Injective (fun i : ι₀ ↦ (⟨f i, hfD i⟩ : D)) := fun i j hij ↦ by
       by_contra hne
@@ -2277,7 +2277,7 @@ private theorem op0227_to_op0165 :
     have heq : eS.symm '' W = eS ⁻¹' W := by
       ext g
       simp only [mem_image, mem_preimage]
-      exact ⟨fun ⟨s, hsW, hsg⟩ ↦ hsg ▸ (by simpa using hsW),
+      exact ⟨fun ⟨s, hsW, hsg⟩ ↦ hsg ▸ (by simpa only [MulEquiv.apply_symm_apply] using hsW),
         fun hg ↦ ⟨eS g, hg, eS.symm_apply_apply g⟩⟩
     rw [heq]
     exact hWo.preimage heS_cont
@@ -2394,7 +2394,7 @@ private theorem op0165_to_op0227 :
     have hr'eq : r' v = r v hvF' := by simp only [r', hvF', ↓reduceDIte]
     rw [hr'eq] at hle
     exact hr_sub v hvF'
-      (by simpa [Metric.mem_ball, dist_eq_norm] using lt_of_lt_of_le (hs v hvF') hle)
+      (by simpa only [Metric.mem_ball, dist_eq_norm] using lt_of_lt_of_le (hs v hvF') hle)
   · rw [Finset.not_nonempty_iff_eq_empty] at hFe
     subst hFe
     exact ⟨∅, 1, zero_lt_one, fun s _ ↦ hFsub fun v hv ↦ False.elim (Finset.notMem_empty v hv)⟩
@@ -2584,7 +2584,7 @@ private theorem completelyRegularSpace_of_zeroDimensional {X : Type*} [Topologic
     · split_ifs
       · exact hUcl.isClosed.isOpen_compl
       · exact isOpen_empty
-  refine ⟨f, hf, by simp [f, hxU], fun y hy ↦ ?_⟩
+  refine ⟨f, hf, by simp only [hxU, ↓reduceIte, f], fun y hy ↦ ?_⟩
   have hyU : y ∉ U := fun h ↦ hUs h hy
   simp only [hyU, ↓reduceIte, Pi.one_apply, f]
 
@@ -3685,7 +3685,7 @@ theorem isClosedEmbedding_embed [T2Space X] [RegularSpace X] [PSpace X] :
       let P := ClopenPartition.ofClopen hVcl
       let W : Set (FreePGroup X) := {g | g - embed x ∈ openSubgroup P}
       refine Filter.mem_comap.mpr ⟨W, (isOpen_coset (embed x) P).mem_nhds
-        (by simpa [W] using zero_mem_openSubgroup P), fun y hy ↦ hVU ?_⟩
+        (by simpa only [mem_ofPred_eq, sub_self] using zero_mem_openSubgroup P), fun y hy ↦ hVU ?_⟩
       have hrel : P.rel x y := (embed_sub_mem_iff P x y).mp hy
       exact hrel.mp hxV
   have hclosed : IsClosed (range (embed (X := X))) := by
@@ -3764,7 +3764,7 @@ theorem isClosedEmbedding_embed [T2Space X] [RegularSpace X] [PSpace X] :
           rw [hP1]
           simp only [Finset.sum_singleton, hx₁_val]
         rw [hf1] at h0
-        exact eq_of_sub_eq_zero (by simpa [sub_eq_add_neg] using h0)
+        exact eq_of_sub_eq_zero (by simpa only [sub_eq_add_neg, ZMod.neg_eq_self_mod_two] using h0)
       have hsum2 : cellSum P (embed z) x₂ = 1 := by
         have h0 := hg x₂
         rw [sub_eq_add_neg, cellSum_add, cellSum_neg] at h0
@@ -3773,7 +3773,7 @@ theorem isClosedEmbedding_embed [T2Space X] [RegularSpace X] [PSpace X] :
           rw [hP2]
           simp only [Finset.sum_singleton, hx₂_val]
         rw [hf2] at h0
-        exact eq_of_sub_eq_zero (by simpa [sub_eq_add_neg] using h0)
+        exact eq_of_sub_eq_zero (by simpa only [sub_eq_add_neg, ZMod.neg_eq_self_mod_two] using h0)
       unfold embed at hsum1 hsum2
       rw [cellSum_single] at hsum1 hsum2
       have h1 : P.rel x₁ z := by

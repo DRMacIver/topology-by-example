@@ -72,7 +72,7 @@ theorem edist_facePt_le (hr : 0 < r) (hM : 2 ≤ M) {n j : ℕ} (hj : j ≤ n)
       edist (prodLabel j (arcs hr hM j) x) (prodLabel j (arcs hr hM j) y) := by
   refine edist_pi_le_iff.mpr fun t ↦ ?_
   by_cases h : n - j ≤ t.val
-  · have ht : (⟨t.val - (n - j) + (n - j), by omega⟩ : Fin n) = t := Fin.ext (by simp; omega)
+  · have ht : (⟨t.val - (n - j) + (n - j), by omega⟩ : Fin n) = t := Fin.ext (by simp only; omega)
     have ex := prodLabel_arcLabel_eq hr hM hj x ⟨t.val - (n - j), by omega⟩
     have ey := prodLabel_arcLabel_eq hr hM hj y ⟨t.val - (n - j), by omega⟩
     rw [ht] at ex ey

@@ -608,7 +608,7 @@ theorem eventually_eq_zero_of_sine {u : E4 → ℝ} (hu : Continuous u)
   have hU : {t' | |(γ t').2.1 - b0| < η} ∩ {t' | u (γ t') < 1} ∈ 𝓝 t := by
     refine inter_mem ?_ ?_
     · exact (hcb.sub continuous_const).abs.continuousAt.preimage_mem_nhds
-        (isOpen_Iio.mem_nhds (by simp [hη0]))
+        (isOpen_Iio.mem_nhds (by simp only [Pi.sub_apply, sub_self, abs_zero, mem_Iio, hη0]))
     · exact hcu.continuousAt.preimage_mem_nhds (isOpen_Iio.mem_nhds (by simp [ht]))
   obtain ⟨J, hJ, hJc, hJU⟩ := exists_preconnected_nhds hU
   filter_upwards [hJ] with t1 ht1
@@ -875,7 +875,7 @@ theorem local_stage {p : E4} (hp : p ∈ Xset) (h1 : p ∉ line 1) (h2 : p ∉ l
     have e : ∀ᶠ q in 𝓝 p, |(|omega q|) - (|omega p|)| < ε := by
       have hc : ContinuousAt (fun q ↦ |(|omega q|) - (|omega p|)|) p :=
         ((continuousAt_omega ha).abs.sub continuousAt_const).abs
-      exact hc.eventually_lt continuousAt_const (by simp [hε0])
+      exact hc.eventually_lt continuousAt_const (by simp only [sub_self, abs_zero, hε0])
     refine ⟨K + K', ?_⟩
     filter_upwards [hK, e] with q hq he hqX
     rcases mem_Xset.1 hqX with h | h | ⟨w, hw', h⟩ | ⟨k, h⟩ | h
@@ -908,7 +908,7 @@ theorem eventually_fst_eq_two (γ : C(I, E4)) (hγ : range γ ⊆ Xset) {t : I}
     (h2 : (γ t).1 = 2) (hb : -3 < (γ t).2.1) : ∀ᶠ t' in 𝓝 t, (γ t').1 = 2 := by
   have := eventually_eq_zero_of_sine (u := fun q ↦ 2 - q.1) (by fun_prop)
     (fun _ h ↦ by linarith [(fst_mem_Icc_of_mem_Xset h).2])
-    (fun _ h h0 h1 ↦ sine_right h h0 h1) γ hγ (by simp [h2]) hb
+    (fun _ h h0 h1 ↦ sine_right h h0 h1) γ hγ (by simp only [h2, sub_self]) hb
   filter_upwards [this] with t' ht'
   linarith
 

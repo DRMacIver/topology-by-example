@@ -953,14 +953,14 @@ theorem mayerVietoris_trivial_H1_of_pathConnected_inter (R : Type) [CommRing R]
       have haug := congrArg (singularHomologyZeroAug R (U : Set X)) hfst
       rw [singularHomologyZeroAug_naturality, map_zero] at haug
       exact (pathConnectedSingularHomologyZeroEquiv R).injective
-        (by simpa [pathConnectedSingularHomologyZeroEquiv_apply] using haug)
+        (by simpa only [pathConnectedSingularHomologyZeroEquiv_apply, map_zero] using haug)
     have hb0 : b = 0 := by
       have hfst := congrArg Prod.fst hb
       simp only [mayerVietorisIn_apply, Prod.fst_zero] at hfst
       have haug := congrArg (singularHomologyZeroAug R (U : Set X)) hfst
       rw [singularHomologyZeroAug_naturality, map_zero] at haug
       exact (pathConnectedSingularHomologyZeroEquiv R).injective
-        (by simpa [pathConnectedSingularHomologyZeroEquiv_apply] using haug)
+        (by simpa only [pathConnectedSingularHomologyZeroEquiv_apply, map_zero] using haug)
     change a = b
     rw [ha0, hb0]
   exact (mayerVietorisH1EquivKerOfContractibleCover R hU hV hUV).toEquiv.subsingleton
@@ -1065,7 +1065,7 @@ def mayerVietorisH1OfBoolInter (R : Type) [CommRing R]
         have hsum : r₁ + r₂ = 0 := (hmem r₁ r₂).mp (hx'.symm ▸ hx)
         have hr2 : r₂ = -r₁ := eq_neg_of_add_eq_zero_right hsum
         simpa only [hxy, hr2] using hx'
-      right_inv := fun r ↦ by simp }
+      right_inv := fun r ↦ by simp only [LinearEquiv.symm_apply_apply] }
   exact (mayerVietorisH1EquivKerOfContractibleCover R hU hV hUV).trans eKer
 
 end MayerVietoris

@@ -121,14 +121,14 @@ def projectLeft (α : Type) := extend fun p : Face α × Face α ↦
 private theorem projectRight_step (v : α) (d : Chains (Face α × Face α)) :
     projectRight α (step v d) = 0 := by
   refine chainsInduction (P := fun c ↦ projectRight α (step v c) = 0) d
-    (by simp) (fun a b ha hb ↦ by simp [ha, hb]) ?_
+    (by simp only [map_zero]) (fun a b ha hb ↦ by simp only [map_add, ha, hb, add_zero]) ?_
   rintro ⟨s, t⟩
   simp only [projectRight, step, extend_gen, map_add, add_zero]
 
 private theorem projectLeft_step (v : α) (d : Chains (Face α × Face α)) :
     projectLeft α (step v d) = prefixMap v (projectLeft α d) := by
   refine chainsInduction (P := fun c ↦ projectLeft α (step v c) = prefixMap v (projectLeft α c)) d
-    (by simp) (fun a b ha hb ↦ by simp [ha, hb]) ?_
+    (by simp only [map_zero]) (fun a b ha hb ↦ by simp only [map_add, ha, hb]) ?_
   rintro ⟨s, t⟩
   cases t <;> simp [step, projectLeft, prefixMap]
 
@@ -149,16 +149,16 @@ theorem projectLeft_diag (s : Face α) : projectLeft α (diagGen s) = gen s := b
 private theorem step_right (v : α) (b : Face α) (u : Chains (Face α)) :
     step v (right b u) = right b (prefixMap v u) + left (cone v b) (prefixMap v u) := by
   refine chainsInduction (P := fun x ↦ step v (right b x) =
-    right b (prefixMap v x) + left (cone v b) (prefixMap v x)) u (by simp)
-    (fun a b ha hb ↦ by simp [ha, hb]; ac_rfl) ?_
+    right b (prefixMap v x) + left (cone v b) (prefixMap v x)) u (by simp only [map_zero, add_zero])
+    (fun a b ha hb ↦ by simp only [map_add, ha, hb]; ac_rfl) ?_
   intro s
   simp only [step, right, extend_gen, prefixMap, left]
 
 private theorem step_left (v : α) (a : Face α) (u : Chains (Face α)) :
     step v (left a u) = left (cone v a) u + right (cone v a) (prefixMap v u) := by
   refine chainsInduction (P := fun x ↦ step v (left a x) =
-    left (cone v a) x + right (cone v a) (prefixMap v x)) u (by simp)
-    (fun a b ha hb ↦ by simp [ha, hb]; ac_rfl) ?_
+    left (cone v a) x + right (cone v a) (prefixMap v x)) u (by simp only [map_zero, add_zero])
+    (fun a b ha hb ↦ by simp only [map_add, ha, hb]; ac_rfl) ?_
   intro s
   simp only [step, left, extend_gen, right, prefixMap]
 
@@ -194,8 +194,8 @@ private theorem delta_step (v : α) (d : Chains (Face α × Face α)) :
 private theorem diag_prefix (v : α) (c : Chains (Face α)) :
     diag α (prefixMap v c) = left (vertex v) (prefixMap v c) + step v (diag α c) := by
   refine chainsInduction (P := fun x ↦ diag α (prefixMap v x) =
-    left (vertex v) (prefixMap v x) + step v (diag α x)) c (by simp)
-    (fun a b ha hb ↦ by simp [ha, hb]; ac_rfl) ?_
+    left (vertex v) (prefixMap v x) + step v (diag α x)) c (by simp only [map_zero, add_zero])
+    (fun a b ha hb ↦ by simp only [map_add, ha, hb]; ac_rfl) ?_
   intro s
   simp only [diag, prefixMap, extend_gen, diagGen, left]
 
@@ -270,7 +270,7 @@ theorem Carried.add {P : I → Prop} {a b : Chains I} (ha : Carried P a)
     (hb : Carried P b) : Carried P (a + b) := by
   intro i hi
   by_cases h : a i = 0
-  · exact hb i (by simpa [h] using hi)
+  · exact hb i (by simpa only [ne_eq, Finsupp.coe_add, Pi.add_apply, h, zero_add] using hi)
   exact ha i h
 
 /-- Support condition under linear extension. -/
@@ -310,7 +310,7 @@ input, at least one of them proper, of total degree at least that of the input. 
 theorem diagGen_decomposition (s : Face α) :
     ∃ d, diagGen s = gen (s, s) + d ∧ Carried (Lower s) d := by
   induction s with
-  | vertex v => exact ⟨0, by simp [diagGen], carried_zero _⟩
+  | vertex v => exact ⟨0, by simp only [diagGen, add_zero], carried_zero _⟩
   | cone v s ih =>
     obtain ⟨d, hd, h⟩ := ih
     refine ⟨gen (vertex v, cone v s) + gen (cone v s, s) + step v d, ?_,
@@ -551,7 +551,7 @@ private def pt (x : X) (n : ℕ) : C(StdSimplex ℝ (Fin (n + 1)), X) :=
 private theorem constant_range (x : X) (n : ℕ) (c : ConcreteChain R X n) :
     ∃ r, concreteMapChain R (ContinuousMap.const X x) n c = Finsupp.single (pt x n) r := by
   induction c using Finsupp.induction_linear with
-  | zero => exact ⟨0, by simp⟩
+  | zero => exact ⟨0, by simp only [map_zero, Finsupp.single_zero]⟩
   | add a b ha hb =>
     obtain ⟨u, hu⟩ := ha
     obtain ⟨v, hv⟩ := hb
@@ -774,7 +774,7 @@ theorem pack_unpack (s : Face α) : pack (dim s) (unpack s) = s := by
   | cone v s ih =>
     change pack (dim s + 1) (Fin.cons v (unpack s)) = _
     rw [pack, Fin.cons_zero, show Fin.cons v (unpack s) ∘ Fin.succ = unpack s from by
-      funext i; simp, ih]
+      funext i; simp only [Function.comp_apply, Fin.cons_succ], ih]
 
 @[simp]
 theorem unpack_pack (n : ℕ) (f : Fin (n + 1) → α) :
@@ -860,7 +860,7 @@ theorem push_diagGen (f : α → β) (s : Face α) :
     let L := push (Prod.map (changeVerts f) (changeVerts f))
     have h (c : Chains (Face α × Face α)) : L (step v c) = step (f v) (L c) := by
       refine chainsInduction (P := fun x ↦ L (step v x) = step (f v) (L x)) c
-        (by simp) (fun a b ha hb ↦ by simp [ha, hb]) ?_
+        (by simp only [map_zero]) (fun a b ha hb ↦ by simp only [map_add, ha, hb]) ?_
       rintro ⟨a, b⟩
       simp only [step, extend_gen, map_add, push_gen, Prod.map_apply, changeVerts, L]
     rw [diagGen, changeVerts, diagGen, map_add, push_gen, h]
@@ -2107,7 +2107,7 @@ theorem finiteClasses_of_nullhomotopic (R : Type) [Field R] [Finite R] {U V : Se
     ← concreteMapChain_comp]
   generalize a = d
   induction d using Finsupp.induction_linear with
-  | zero => exact ⟨0, by simp⟩
+  | zero => exact ⟨0, by simp only [Finsupp.single_zero, ContinuousMap.comp_const, map_zero]⟩
   | add u v hu hv =>
     obtain ⟨r, hr⟩ := hu
     obtain ⟨s, hs⟩ := hv
@@ -2904,7 +2904,7 @@ private theorem triangular (A : I → I → F)
       ∀ i ∈ s, ∀ j ∈ s, A i j = A i i * A j j + (K i j + K j i) := by
   classical
   let K (i j : I) : F := if WellOrderingRel i j then A i j + A i i * A j j else 0
-  refine ⟨K, fun i j hij hd ↦ by simp [K, hij, hd], fun i hi j hj ↦ ?_⟩
+  refine ⟨K, fun i j hij hd ↦ by simp only [hij, hd, add_zero, ite_self, K], fun i hi j hj ↦ ?_⟩
   rcases trichotomous_of WellOrderingRel i j with h|rfl|h
   · have hn := asymm h
     simp only [K, ite_eq_left h, ite_eq_right hn, add_zero, CharTwo.add_cancel_left,
@@ -3003,13 +3003,13 @@ variable {I J K X : Type} [TopologicalSpace X]
 theorem push_push (g : J → K) (f : I → J) (c : Chains I) :
     push g (push f c) = push (g ∘ f) c := by
   refine chainsInduction (P := fun x ↦ push g (push f x) = push (g ∘ f) x) c
-    (by simp) (fun a b ha hb ↦ by simp [ha, hb]) (by simp)
+    (by simp only [map_zero]) (fun a b ha hb ↦ by simp only [map_add, ha, hb]) (by simp)
 
 /-- Evaluate a cochain after pushing forward the chain. -/
 theorem form_push (g : J → F) (f : I → J) (c : Chains I) :
     form g (push f c) = form (g ∘ f) c := by
   refine chainsInduction (P := fun x ↦ form g (push f x) = form (g ∘ f) x) c
-    (by simp) (fun a b ha hb ↦ by simp [ha, hb]) (by simp)
+    (by simp only [map_zero]) (fun a b ha hb ↦ by simp only [map_add, ha, hb]) (by simp)
 
 /-- The generating simplex on an ordinal. -/
 def top (n : ℕ) := pack n (id : Fin (n + 1) → _)
@@ -3098,8 +3098,8 @@ theorem bd_zero (σ : Sim X 0) : bd ⟨0, σ⟩ = 0 := by
 theorem bd_embed {n : ℕ} (c : ConcreteChain F X (n + 1)) :
     extend bd (embed X (n + 1) c) = embed X n (concreteBoundary F X n c) := by
   refine chainsInduction (P := fun x ↦ extend bd (embed X (n + 1) x) =
-    embed X n (concreteBoundary F X n x)) c (by simp)
-    (fun a b ha hb ↦ by simp [ha, hb]) ?_
+    embed X n (concreteBoundary F X n x)) c (by simp only [map_zero])
+    (fun a b ha hb ↦ by simp only [map_add, ha, hb]) ?_
   intro s
   rw [embed, push_gen, extend_gen, bd_succ]
 
@@ -3539,13 +3539,13 @@ variable {I J K α β : Type}
 theorem map_extend (L : Chains J →ₗ[F] Chains K) (v : I → Chains J) (c : Chains I) :
     L (extend v c) = extend (fun i ↦ L (v i)) c := by
   refine chainsInduction (P := fun x ↦ L (extend v x) = extend (fun i ↦ L (v i)) x) c
-    (by simp) (fun a b ha hb ↦ by simp [ha, hb]) (by simp)
+    (by simp only [map_zero]) (fun a b ha hb ↦ by simp only [map_add, ha, hb]) (by simp)
 
 /-- Extension applied after a change of generators. -/
 theorem extend_push (v : J → Chains K) (f : I → J) (c : Chains I) :
     extend v (push f c) = extend (v ∘ f) c := by
   refine chainsInduction (P := fun x ↦ extend v (push f x) = extend (v ∘ f) x) c
-    (by simp) (fun a b ha hb ↦ by simp [ha, hb]) (by simp)
+    (by simp only [map_zero]) (fun a b ha hb ↦ by simp only [map_add, ha, hb]) (by simp)
 
 /-- Agreement on the support suffices for linear extensions. -/
 theorem extend_congr {v w : I → Chains J} {c : Chains I}
@@ -4093,8 +4093,8 @@ theorem test_push (a : Sx Y → F) (σ : C(StdSimplex ℝ β, Y)) (u : α → β
 theorem test_bd {a : Sx Y → F} (ha : ∀ i, (sing Y).d a i = 0)
     (σ : C(StdSimplex ℝ α, Y)) (c : Chains (Face α)) :
     test a σ (boundary α c) = 0 := by
-  refine chainsInduction (P := fun x ↦ test a σ (boundary α x) = 0) c (by simp)
-    (fun x y hx hy ↦ by simp [hx, hy]) ?_
+  refine chainsInduction (P := fun x ↦ test a σ (boundary α x) = 0) c (by simp only [map_zero])
+    (fun x y hx hy ↦ by simp only [map_add, hx, hy, add_zero]) ?_
   intro s
   have h : form a (bd (value σ s)) = 0 := ha _
   rw [bd_value, form_push] at h

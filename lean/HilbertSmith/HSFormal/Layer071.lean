@@ -531,7 +531,7 @@ def elemComplex (F : V) (s : ℤ) : ChainComplex V ℤ where
   shape i j h := by
     rw [ite_eq_right]
     rintro ⟨rfl, rfl⟩
-    exact h (by simp)
+    exact h (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   d_comp_d' i j k _ _ := by
     split_ifs with h₁ h₂
     · exfalso; omega
@@ -562,10 +562,10 @@ def elemHomotopy (F : V) (s : ℤ) : Homotopy (elemIdem F s) 0 where
   zero i j hij := by
     rw [ite_eq_right]
     rintro ⟨rfl, rfl⟩
-    exact hij (by simp)
+    exact hij (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   comm i := by
     rw [dNext_eq _ (show (ComplexShape.down ℤ).Rel i (i - 1) by simp),
-      prevD_eq _ (show (ComplexShape.down ℤ).Rel (i + 1) i by simp)]
+      prevD_eq _ (show (ComplexShape.down ℤ).Rel (i + 1) i by simp only [ComplexShape.down_Rel])]
     simp only [elemComplex_d, elemIdem_f, zero_f, add_zero]
     split_ifs <;> first | (exfalso; omega) | simp
 
@@ -623,7 +623,7 @@ def ofNullHomotopic (C : ChainComplex V ℤ) (p : C ⟶ C) (hp : p ≫ p = p)
   φ_kar := by simp only [zero_comp, comp_zero]
   symm := by simp only [IsStrictSymm, transposeHom_zero]
   poincare := ⟨0, by simp, ⟨homotopyCongr H.symm (by simp) rfl⟩,
-    ⟨homotopyCongr (dualHomotopy J N H).symm (by simp [dualHom_zero]) rfl⟩⟩
+    ⟨homotopyCongr (dualHomotopy J N H).symm (by simp only [dualHom_zero, comp_zero]) rfl⟩⟩
 
 /-- The elementary piece `F → F` in degrees `(s, s - 1)`, `1 ≤ s ≤ N`, with zero structure. -/
 abbrev elem (F : V) {s : ℤ} (h₁ : 1 ≤ s) (h₂ : s ≤ N) : SymPoincare J N :=
@@ -639,7 +639,7 @@ lemma sum_p_f (P Q : SymPoincare J N) (b : ∀ r, BinaryBicone (P.C.X r) (Q.C.X 
 theorem isometric_sum_of_φ_eq_zero (P E : SymPoincare J N) (hE : E.φ = 0)
     (b : ∀ r, BinaryBicone (P.C.X r) (E.C.X r)) : P.Isometric (P.sum E b) := by
   obtain ⟨ψ, -, ⟨H⟩, -⟩ := E.poincare
-  have H' : Homotopy 0 E.p := homotopyCongr H (by simp [hE]) rfl
+  have H' : Homotopy 0 E.p := homotopyCongr H (by simp only [hE, comp_zero]) rfl
   exact ⟨⟨P.p ≫ sumInl b, sumFst b ≫ P.p, by simp, by simp, .ofEq (by simp),
     homotopyCongr ((Homotopy.refl (sumFst b ≫ P.p ≫ sumInl b)).add
       ((H'.compLeft (sumSnd b)).compRight (sumInr b))) (by simp) (by simp),
@@ -985,10 +985,10 @@ def karHtpyEquivSumElem : KarHtpyEquiv pD (sumElemIdem pD F s b) where
   pg := by simp only [add_comp, assoc, sumInl_sumFst_assoc, hpD, sumInr_sumFst_assoc, zero_comp,
       comp_zero, add_zero]
   gp := by rw [assoc, hpD]
-  fg := .ofEq (by simp [hpD])
+  fg := .ofEq (by simp only [assoc, sumInl_sumFst_assoc, hpD])
   gf := homotopyCongr ((Homotopy.refl (sumFst b ≫ pD ≫ sumInl b)).add
       (((elemHomotopy F s).symm.compLeft (sumSnd b)).compRight (sumInr b)))
-    (by simp [reassoc_of% hpD]) (by simp)
+    (by simp only [comp_zero, zero_comp, add_zero, assoc, reassoc_of% hpD]) (by simp only [assoc])
 
 end SumElem
 

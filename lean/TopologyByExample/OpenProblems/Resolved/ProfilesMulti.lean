@@ -994,7 +994,7 @@ def blockEquiv (n : ℕ) : block n ≃ (ℕ → Bool) where
   toFun x k := decide (x.val.val (k + n) = 1)
   invFun b :=
     ⟨⟨fun k ↦ if k < n then 0 else if b (k - n) then 1 else 2⟩,
-      ⟨fun k hk ↦ by simp [hk], fun k hk ↦ by
+      ⟨fun k hk ↦ by simp only [hk, ↓reduceIte], fun k hk ↦ by
         have hnot : ¬ k < n := not_lt.mpr hk
         simp only [hnot, ↓reduceIte]
         cases b (k - n) <;> simp⟩⟩
@@ -1083,7 +1083,7 @@ theorem dense_denseSet_diff_zero : Dense (denseSet \ {zeroPt}) := by
       rcases hW with hV | ⟨S, rfl⟩
       · exact ⟨W, ∅, hV, hxW, fun y hy ↦ hy.1⟩
       · exact ⟨univ, {S}, @isOpen_univ _ baireTop, mem_univ x, fun y hy ↦ by
-          simpa using hy.2⟩
+          simpa only [Finset.mem_singleton, iInter_iInter_eq_left] using hy.2⟩
     | univ => exact ⟨univ, ∅, @isOpen_univ _ baireTop, mem_univ x, fun _ _ ↦ mem_univ _⟩
     | inter A B _ _ ihA ihB =>
       obtain ⟨V₁, 𝒮₁, hV₁, hx₁, hsub₁⟩ := ihA hxW.1
@@ -1112,7 +1112,7 @@ theorem dense_denseSet_diff_zero : Dense (denseSet \ {zeroPt}) := by
   have hy_dense : y ∈ denseSet := eventually_atTop.mpr ⟨N + 2, fun k hk ↦ by
     have h1 : ¬ k ≤ N := by omega
     have h2 : k ≠ N + 1 := by omega
-    simp [y, h1, h2]⟩
+    simp only [h1, ↓reduceIte, h2, y]⟩
   have hy_ne : y ≠ zeroPt := fun heq ↦ by
     have h1 := congrArg (fun z : IndepBaire ↦ z.val (N + 1)) heq
     have hnot : ¬ N + 1 ≤ N := by omega
@@ -1188,7 +1188,7 @@ private theorem exists_block_finset_of_isOpen {U : Set IndepBaire} (hUo : IsOpen
       rcases hW with hV | ⟨S, rfl⟩
       · exact ⟨W, ∅, hV, h0W, fun y hy ↦ hy.1⟩
       · exact ⟨univ, {S}, @isOpen_univ _ baireTop, mem_univ _, fun y hy ↦ by
-          simpa using hy.2⟩
+          simpa only [Finset.mem_singleton, iInter_iInter_eq_left] using hy.2⟩
     | univ => exact ⟨univ, ∅, @isOpen_univ _ baireTop, mem_univ _, fun _ _ ↦ mem_univ _⟩
     | inter A B _ _ ihA ihB =>
       obtain ⟨V₁, 𝒮₁, hV₁, h0₁, hsub₁⟩ := ihA h0W.1
@@ -1236,7 +1236,7 @@ theorem not_weightAtMostContinuum : ¬ WeightAtMostContinuum IndepBaire := by
     refine mem_iUnion.2 ⟨⟨b, hbB⟩, ?_⟩
     by_contra hT
     obtain ⟨p, hp, hpT⟩ := IndependentFamilySpace.exists_mem_basicSet_notMem (𝒮 b) (T := T)
-      (by simpa using hT)
+      (by simpa only [SetLike.mem_coe] using hT)
     have hmem : (blockChart (N b) p).val ∈ refSet T := hbT (h𝒮 b hbB h0b p hp)
     rcases hmem with hnotb | hmem_b
     · exact hnotb (mem_iUnion.mpr ⟨N b, (blockChart (N b) p).property⟩)
@@ -1281,7 +1281,7 @@ private theorem not_isCountablyGenerated_nhds_zero : ¬ (𝓝 zeroPt).IsCountabl
     refine mem_iUnion.mpr ⟨k, ?_⟩
     by_contra hT
     obtain ⟨p, hp, hpT⟩ := IndependentFamilySpace.exists_mem_basicSet_notMem (𝒮 k) (T := T)
-      (by simpa using hT)
+      (by simpa only [SetLike.mem_coe] using hT)
     have hmem : (blockChart (N k) p).val ∈ refSet T := hkT (h𝒮 k p hp)
     rcases hmem with hnotb | hmem_b
     · exact hnotb (mem_iUnion.mpr ⟨N k, (blockChart (N k) p).property⟩)
@@ -1415,7 +1415,7 @@ noncomputable def denseAddSubgroup : AddSubgroup (Set ℝ → ZMod 2) where
   zero_mem' := ⟨⟨∅, ∅⟩, by
     classical
     funext S
-    simp [traceIndicator]⟩
+    simp only [traceIndicator, Finset.filter_empty, Finset.notMem_empty, ↓reduceIte, Pi.zero_apply]⟩
   add_mem' := by
     classical
     rintro _ _ ⟨p₁, rfl⟩ ⟨p₂, rfl⟩
@@ -1482,7 +1482,7 @@ theorem homogeneousSpace : HomogeneousSpace DenseGroupTwoPowC := by
   have _ : IsTopologicalAddGroup (Set ℝ → ZMod 2) := inferInstance
   have _ : IsTopologicalAddGroup DenseGroupTwoPowC := inferInstance
   refine ⟨fun x y ↦ ?_⟩
-  exact ⟨Homeomorph.addRight (y - x), by simp⟩
+  exact ⟨Homeomorph.addRight (y - x), by simp only [Homeomorph.coe_addRight, add_sub_cancel]⟩
 
 theorem mk_eq_continuum : #DenseGroupTwoPowC = 𝔠 := by
   apply le_antisymm
@@ -3573,7 +3573,7 @@ theorem op4276_iff_op1307 :
         intro hmem
         apply q.property
         have := (stoneCechHomeomorph_mem_range icoZeroOneHomeomorphIciZero (eβ.symm q.val)).mpr hmem
-        simpa [eβ] using this⟩
+        simpa only [mem_range, Subtype.exists, mem_Ici, Homeomorph.apply_symm_apply, eβ] using this⟩
       left_inv := fun p ↦ Subtype.ext (eβ.symm_apply_apply p.val)
       right_inv := fun q ↦ Subtype.ext (eβ.apply_symm_apply q.val)
       continuous_toFun := by exact (eβ.continuous.comp continuous_subtypeVal).subtype_mk _
@@ -3686,7 +3686,7 @@ private theorem card_eq_two_iff_exists_pair {α : Type} (A : Set α) :
           rcases i with ⟨k, hk⟩
           interval_cases k
           · simp only [Fin.zero_eta, Fin.isValue, ↓reduceIte]
-          · simp [hpq.symm] }
+          · simp only [Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte, hpq.symm] }
     rw [Cardinal.mk_congr e]
     simp only [Cardinal.mk_fintype, Fintype.card_fin, Nat.cast_ofNat]
 

@@ -886,7 +886,7 @@ private theorem axis_le (e : Grid ≃o Grid) (b : B) : (⊥, b) ≤ e (⊥, b) :
 private theorem snd_fixed (e : Grid ≃o Grid) (p : Grid) : (e p).2 = p.2 := by
   have le (g : Grid ≃o Grid) (x : Grid) : x.2 ≤ (g x).2 :=
     ((axis_le g x.2).trans (g.monotone (show (⊥, x.2) ≤ x from ⟨bot_le, le_rfl⟩))).2
-  exact le_antisymm (by simpa using le e.symm (e p)) (le e p)
+  exact le_antisymm (by simpa only [OrderIso.symm_apply_apply] using le e.symm (e p)) (le e p)
 
 private theorem grid_fixed (e : Grid ≃o Grid) (p : Grid) : e p = p := by
   have le (g : Grid ≃o Grid) (x : Grid) : x ≤ g x := by
@@ -896,7 +896,7 @@ private theorem grid_fixed (e : Grid ≃o Grid) (p : Grid) : e p = p := by
         (show g (b, x.2) ≤ g (a, x.2) from ?_)).1
       exact ⟨hba, by rw [snd_fixed, snd_fixed]⟩
     exact ⟨h.le_apply, (snd_fixed g x).ge⟩
-  exact le_antisymm (by simpa using le e.symm (e p)) (le e p)
+  exact le_antisymm (by simpa only [OrderIso.symm_apply_apply] using le e.symm (e p)) (le e p)
 
 private theorem fixed (e : X ≃o X) (x : X) : e x = x := by
   induction x using WithTop.recTopCoe with
@@ -943,7 +943,7 @@ private instance : RigidSpace X where
       map_rel_iff' := by
         intro x y
         change e x ≤ e y ↔ x ≤ y
-        exact ⟨fun h ↦ by simpa using mono e.symm h, mono e⟩ }
+        exact ⟨fun h ↦ by simpa only [Homeomorph.symm_apply_apply] using mono e.symm h, mono e⟩ }
     exact Homeomorph.ext (fixed g)
 
 public section
@@ -1176,7 +1176,7 @@ private noncomputable instance : TopologicalSpace (Bouquet p) :=
   coinduced (q p) inferInstance
 
 omit [MetricSpace K] in
-@[simp] private theorem q_apex (y : Y) : q p (y, p) = apex := by simp [q]
+@[simp] private theorem q_apex (y : Y) : q p (y, p) = apex := by simp only [q, ↓reduceDIte]
 
 omit [MetricSpace K] in
 private theorem q_branch (z : Y × {x : K // x ≠ p}) :

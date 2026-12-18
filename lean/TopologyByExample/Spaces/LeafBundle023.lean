@@ -460,8 +460,8 @@ private theorem semiHausdorff_zero {x y : IntervalAbsorbingTails} (hxy' : ofX x 
   have hNp_y : pVal N < |(ofX y).val| := lt_of_lt_of_le hN (min_le_left _ _)
   have hNp_1 : pVal N < 1 := lt_of_lt_of_le hN (min_le_right _ _)
   let η : ℝ := (5 / 6) * pVal N
-  have hη_pos : 0 < η := by dsimp [η]; linarith [pVal_pos N]
-  have hη_lt_pN : η < pVal N := by dsimp [η]; linarith [pVal_pos N]
+  have hη_pos : 0 < η := by dsimp only [η]; linarith [pVal_pos N]
+  have hη_lt_pN : η < pVal N := by dsimp only [η]; linarith [pVal_pos N]
   have hη_lt_1 : η < 1 := lt_trans hη_lt_pN hNp_1
   let U : Set IntervalAbsorbingTails := {z | |(ofX z).val| < η}
   let F : Set IntervalAbsorbingTails := {z | |(ofX z).val| ≤ η}
@@ -511,7 +511,7 @@ private theorem semiHausdorff_zero {x y : IntervalAbsorbingTails} (hxy' : ofX x 
         rw [add_sub_cancel_left, abs_of_pos hpos]
         linarith
       have hmem : |s.val| ≤ η := interior_subset (hball hs)
-      have hspos : 0 < s.val := by dsimp [s]; linarith
+      have hspos : 0 < s.val := by dsimp only [s]; linarith
       rw [abs_of_pos hspos] at hmem
       dsimp only [s] at hmem
       linarith
@@ -522,7 +522,7 @@ private theorem semiHausdorff_zero {x y : IntervalAbsorbingTails} (hxy' : ofX x 
         rw [show -η - step - -η = -step by ring, abs_neg, abs_of_pos hpos]
         linarith
       have hmem : |s.val| ≤ η := interior_subset (hball hs)
-      have hsneg : s.val < 0 := by dsimp [s]; linarith
+      have hsneg : s.val < 0 := by dsimp only [s]; linarith
       rw [abs_of_neg hsneg] at hmem
       dsimp only [s] at hmem
       linarith
@@ -597,7 +597,7 @@ private theorem semiHausdorff_mPt {x y : IntervalAbsorbingTails} (hxy' : ofX x �
     have hkn : k ≠ n := by
       rintro rfl
       apply hk
-      exact Or.inl (by simp [mPt, le_of_lt hε])
+      exact Or.inl (by simp only [mPt, sub_self, abs_zero, le_of_lt hε])
     rcases lt_or_gt_of_ne hkn with hlt | hgt
     · have h3 := pVal_ge_three_mul_of_lt hlt
       refine ⟨1, one_pos, fun t ht1 _ hmem ↦ ?_⟩
@@ -629,13 +629,13 @@ private theorem semiHausdorff_mPt {x y : IntervalAbsorbingTails} (hxy' : ofX x �
           have hstep : 0 < step := lt_min (half_pos hr) (half_pos (sub_pos.2 hlt_top))
           let s : Base := ⟨mVal n + ε + step,
             by unfold mVal; linarith [pVal_pos n],
-            by dsimp [step]; linarith [min_le_right (r / 2) ((1 - (mVal n + ε)) / 2)]⟩
+            by dsimp only [step]; linarith [min_le_right (r / 2) ((1 - (mVal n + ε)) / 2)]⟩
           have hsF := hcov_t s (by
-            dsimp [s]; rw [htval, add_sub_cancel_left, abs_of_pos hstep]
+            dsimp only [s]; rw [htval, add_sub_cancel_left, abs_of_pos hstep]
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hr))
           rcases hsF with hs1 | ⟨_, hs2⟩
-          · have := (abs_le.1 hs1).2; dsimp [s] at this; linarith
-          · dsimp [s] at hs2; linarith
+          · have := (abs_le.1 hs1).2; dsimp only [s] at this; linarith
+          · dsimp only [s] at hs2; linarith
         · have htval : t.val = mVal n - ε := by linarith
           let step : ℝ := min (r / 2) (((mVal n - ε) - (pVal n + δ)) / 2)
           have hstep : 0 < step := lt_min (half_pos hr) (half_pos (sub_pos.2 hlt_mid))
@@ -643,11 +643,11 @@ private theorem semiHausdorff_mPt {x y : IntervalAbsorbingTails} (hxy' : ofX x �
             by linarith [min_le_right (r / 2) (((mVal n - ε) - (pVal n + δ)) / 2), pVal_pos n],
             by linarith⟩
           have hsF := hcov_t s (by
-            dsimp [s]; rw [htval, show mVal n - ε - step - (mVal n - ε) = -step by ring,
+            dsimp only [s]; rw [htval, show mVal n - ε - step - (mVal n - ε) = -step by ring,
               abs_neg, abs_of_pos hstep]
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hr))
           rcases hsF with hs1 | ⟨_, hs2⟩
-          · have := (abs_le.1 hs1).1; dsimp [s] at this; linarith
+          · have := (abs_le.1 hs1).1; dsimp only [s] at this; linarith
           · dsimp only [s] at hs2
             have := min_le_right (r / 2) (((mVal n - ε) - (pVal n + δ)) / 2)
             linarith
@@ -659,15 +659,15 @@ private theorem semiHausdorff_mPt {x y : IntervalAbsorbingTails} (hxy' : ofX x �
           let step : ℝ := min (r / 2) (pVal n / 2)
           have hstep : 0 < step := lt_min (half_pos hr) (half_pos (pVal_pos n))
           let s : Base := ⟨pVal n - step,
-            by dsimp [step]; linarith [min_le_right (r / 2) (pVal n / 2), pVal_pos n],
+            by dsimp only [step]; linarith [min_le_right (r / 2) (pVal n / 2), pVal_pos n],
             by linarith [pVal_le_third n]⟩
           have hsF := hcov_t s (by
-            dsimp [s]; rw [← heq, show pVal n - step - pVal n = -step by ring,
+            dsimp only [s]; rw [← heq, show pVal n - step - pVal n = -step by ring,
               abs_neg, abs_of_pos hstep]
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hr))
           rcases hsF with hs1 | ⟨hs2, _⟩
-          · have := (abs_le.1 hs1).1; dsimp [s] at this; linarith
-          · dsimp [s] at hs2; linarith
+          · have := (abs_le.1 hs1).1; dsimp only [s] at this; linarith
+          · dsimp only [s] at hs2; linarith
       · rcases lt_or_eq_of_le h3 with hlt | heq
         · exact hlt
         · exfalso
@@ -677,16 +677,16 @@ private theorem semiHausdorff_mPt {x y : IntervalAbsorbingTails} (hxy' : ofX x �
             by linarith [pVal_pos n],
             by linarith [min_le_right (r / 2) (((mVal n - ε) - (pVal n + δ)) / 2)]⟩
           have hsF := hcov_t s (by
-            dsimp [s]; rw [heq, add_sub_cancel_left, abs_of_pos hstep]
+            dsimp only [s]; rw [heq, add_sub_cancel_left, abs_of_pos hstep]
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hr))
           rcases hsF with hs1 | ⟨_, hs2⟩
           · have := (abs_le.1 hs1).1; dsimp only [s] at this
             have := min_le_right (r / 2) (((mVal n - ε) - (pVal n + δ)) / 2)
             linarith
-          · dsimp [s] at hs2; linarith
+          · dsimp only [s] at hs2; linarith
   refine ⟨U, isRegularOpen_of_closed_sandwich hUopen hFclosed
     (fun _ hz ↦ hz.imp le_of_lt (fun ⟨h1, h2⟩ ↦ ⟨le_of_lt h1, le_of_lt h2⟩)) hint, ?_, ?_⟩
-  · exact Or.inl (by rw [hxn]; simp [mPt, hε])
+  · exact Or.inl (by rw [hxn]; simp only [mPt, sub_self, abs_zero, hε])
   · rintro (h1 | h2)
     · exact not_lt.2 (le_of_lt h1) hε_y
     · exact hδ_y h2
@@ -800,9 +800,9 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
           let step : ℝ := min (ρ' / 2) ((1 - t.val) / 2)
           have hstep : 0 < step := lt_min (half_pos hρ') (half_pos (sub_pos.2 htlt1))
           let s : Base := ⟨t.val + step, by linarith [t.property.1],
-            by dsimp [step]; linarith [min_le_right (ρ' / 2) ((1 - t.val) / 2)]⟩
+            by dsimp only [step]; linarith [min_le_right (ρ' / 2) ((1 - t.val) / 2)]⟩
           have hsK : |s.val - (ofX x).val| ≤ r := hcovK s (by
-            dsimp [s]; rw [add_sub_cancel_left, abs_of_pos hstep]
+            dsimp only [s]; rw [add_sub_cancel_left, abs_of_pos hstep]
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hρ'))
           have := (abs_le.1 hsK).2
           dsimp only [s] at this
@@ -815,7 +815,7 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
           let step : ℝ := min (ρ' / 2) ((t.val + 1) / 2)
           have hstep : 0 < step := lt_min (half_pos hρ') (half_pos (by linarith))
           let s : Base := ⟨t.val - step,
-            by dsimp [step]; linarith [min_le_right (ρ' / 2) ((t.val + 1) / 2)],
+            by dsimp only [step]; linarith [min_le_right (ρ' / 2) ((t.val + 1) / 2)],
             by linarith [t.property.2]⟩
           have hsK : |s.val - (ofX x).val| ≤ r := hcovK s (by
             dsimp [s]; rw [show t.val - step - t.val = -step by ring, abs_neg, abs_of_pos hstep]
@@ -841,7 +841,7 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
           have := abs_sub_le (mVal n) s.val (ofX x).val
           rwa [abs_sub_comm (mVal n) s.val, add_comm] at this
         have hs_dist : |s.val - mVal n| = step := by
-          dsimp [s]; rw [add_sub_cancel_left, abs_of_pos hstep]
+          dsimp only [s]; rw [add_sub_cancel_left, abs_of_pos hstep]
         have hstep_le : step ≤ (|mVal n - (ofX x).val| - r) / 2 :=
           (min_le_right _ _).trans (min_le_left _ _)
         linarith
@@ -890,9 +890,9 @@ theorem not_t2Space : ¬ T2Space IntervalAbsorbingTails := by
       linarith [pVal_le_third 0]⟩
   have hsU : toX s ∈ U := hball (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-    dsimp [s, pPt]; rw [add_sub_cancel_left, abs_of_pos hstep]
+    dsimp only [pPt, s]; rw [add_sub_cancel_left, abs_of_pos hstep]
     exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hε))
-  have hsV : toX s ∈ V := htail s (by dsimp [s]; linarith) (by
+  have hsV : toX s ∈ V := htail s (by dsimp only [s]; linarith) (by
     dsimp only [s]
     have h1 : step ≤ δ / 2 := (min_le_right _ _).trans (min_le_left _ _)
     linarith)
@@ -958,7 +958,7 @@ private theorem exists_tail_to_m_path {n : ℕ} {ε δ : ℝ} (hε : 0 < ε) (h�
     let V : Set IntervalAbsorbingTails :=
       {z | |(ofX z).val - mVal n| < ε ∨ (pVal n < (ofX z).val ∧ (ofX z).val < pVal n + δ)}
     ∃ p : Path (⟨toX u, Or.inr ⟨hu1, hu2⟩⟩ : V)
-        (⟨toX (mPt n), Or.inl (by simp [mPt, hε])⟩ : V),
+        (⟨toX (mPt n), Or.inl (by simp only [mPt, sub_self, abs_zero, hε])⟩ : V),
       Function.Injective p ∧
       ∀ t : unitInterval, (t : ℝ) < 1 → pVal n < (ofX (p t).val).val ∧
         (ofX (p t).val).val < pVal n + δ := by
@@ -1007,7 +1007,7 @@ private theorem exists_tail_to_m_path {n : ℕ} {ε δ : ℝ} (hε : 0 < ε) (h�
       obtain ⟨δ', hδ', htail⟩ := (isOpen_iff.1 hOopen).2 n hmO'
       let cut : ℝ := 1 - δ' / (u.val - pVal n)
       have hcut_lt : cut < (t : ℝ) := by
-        rw [ht1]; dsimp [cut]; linarith [div_pos hδ' (sub_pos.2 hu1)]
+        rw [ht1]; dsimp only [cut]; linarith [div_pos hδ' (sub_pos.2 hu1)]
       filter_upwards [(isOpen_lt continuous_const continuous_subtypeVal).mem_nhds hcut_lt] with s hs
       apply hOW
       by_cases hs1 : (s : ℝ) < 1
@@ -1016,7 +1016,7 @@ private theorem exists_tail_to_m_path {n : ℕ} {ε δ : ℝ} (hε : 0 < ε) (h�
         apply htail (f s)
         · rw [hval]; nlinarith [hu1, hs1]
         · rw [hval]
-          have h1 : 1 - (s : ℝ) < δ' / (u.val - pVal n) := by dsimp [cut] at hs; linarith
+          have h1 : 1 - (s : ℝ) < δ' / (u.val - pVal n) := by dsimp only [cut] at hs; linarith
           have h2 : (1 - (s : ℝ)) * (u.val - pVal n) < δ' := (lt_div_iff₀ (sub_pos.2 hu1)).1 h1
           linarith
       · have hfs : f s = mPt n := by dsimp only [f]; exact ite_eq_right_iff.2 fun h ↦ (hs1 h).elim
@@ -1079,10 +1079,10 @@ private theorem locallyArc_zero {x : IntervalAbsorbingTails} {U : Set IntervalAb
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 (isOpen_iff.1 hU).1 (ofX x) hxU
   obtain ⟨N, hN⟩ := exists_pVal_lt (lt_min hr one_pos)
   let η : ℝ := (5 / 6) * pVal N
-  have hη_pos : 0 < η := by dsimp [η]; linarith [pVal_pos N]
+  have hη_pos : 0 < η := by dsimp only [η]; linarith [pVal_pos N]
   have hη_lt_r : η < r := by
     have : pVal N < r := lt_of_lt_of_le hN (min_le_left _ _)
-    dsimp [η]; linarith [pVal_pos N]
+    dsimp only [η]; linarith [pVal_pos N]
   let V : Set IntervalAbsorbingTails := {z | |(ofX z).val| < η}
   have hVopen : IsOpen V := by
     rw [isOpen_iff]
@@ -1207,7 +1207,7 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
         |(ofX v.val).val - mVal n| < ε → ∃ p : Path u v, Function.Injective p := by
       intro u v ⟨hu1, hu2⟩ hv1
       obtain ⟨p₁, hp₁_inj, hp₁_lt⟩ := exists_tail_to_m_path hε hδ hδ_p hu1 hu2
-      let mV : V := ⟨toX (mPt n), Or.inl (by simp [mPt, hε])⟩
+      let mV : V := ⟨toX (mPt n), Or.inl (by simp only [mPt, sub_self, abs_zero, hε])⟩
       by_cases hvm : v = mV
       · subst hvm
         exact ⟨p₁, hp₁_inj⟩
@@ -1286,7 +1286,7 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
         (x := ⟨a.val, ha2⟩) (y := ⟨b.val, hb2⟩)
         (fun h ↦ hab (Subtype.ext (congrArg (fun z : V₂ ↦ z.val) h)))
       exact ⟨p.map hincl₂, fun _ _ h ↦ hp (Subtype.ext (congrArg (fun z : V ↦ z.val) h))⟩
-  refine ⟨V, hVopen, Or.inl (by rw [hxn]; simp [mPt, hε]), hVU, hVarc⟩
+  refine ⟨V, hVopen, Or.inl (by rw [hxn]; simp only [mPt, sub_self, abs_zero, hε]), hVU, hVarc⟩
 
 private theorem locallyArc_other {x : IntervalAbsorbingTails} {U : Set IntervalAbsorbingTails}
     (hU : IsOpen U) (hxU : x ∈ U) (hx0 : ofX x ≠ zeroPt) (hxm : ∀ n, ofX x ≠ mPt n) :
@@ -1423,7 +1423,7 @@ theorem no_embedded_arc_between (n : ℕ) (γ : Path (toX (aPt n)) (toX (bPt n))
     have h0 : t₀ = 0 := h.symm
     subst h0
     have hval := congrArg (fun z ↦ (ofX z).val) (γ.source.symm.trans ht₀)
-    dsimp [aPt, mPt] at hval; unfold mVal at hval; linarith [pVal_pos n]
+    dsimp only [aPt, mPt] at hval; unfold mVal at hval; linarith [pVal_pos n]
   -- Step 2: `C₁ = γ '' Iio t₀` is connected, contained in `L`, with `toX (mPt n) ∈ closure C₁`.
   let J : Set unitInterval := Iio t₀
   let C₁ : Set IntervalAbsorbingTails := γ '' J
@@ -1461,7 +1461,7 @@ theorem no_embedded_arc_between (n : ℕ) (γ : Path (toX (aPt n)) (toX (bPt n))
         by linarith [min_le_right (ε / 2) ((t₀ : ℝ) / 2)],
         by linarith [t₀.property.2, lt_min (half_pos hε) (half_pos ht₀_pos_r)]⟩
       have hpos : 0 < min (ε / 2) ((t₀ : ℝ) / 2) := lt_min (half_pos hε) (half_pos ht₀_pos_r)
-      refine ⟨s, by change (s : ℝ) < (t₀ : ℝ); dsimp [s]; linarith, ?_⟩
+      refine ⟨s, by change (s : ℝ) < (t₀ : ℝ); dsimp only [s]; linarith, ?_⟩
       rw [Subtype.dist_eq, Real.dist_eq]
       dsimp only [s]
       rw [show (t₀ : ℝ) - ((t₀ : ℝ) - min (ε / 2) ((t₀ : ℝ) / 2)) = min (ε / 2) ((t₀ : ℝ) / 2)
@@ -1506,11 +1506,11 @@ theorem no_embedded_arc_between (n : ℕ) (γ : Path (toX (aPt n)) (toX (bPt n))
     push Not at hmiss
     let c' : ℝ := pVal n + min (δ / 2) (pVal n / 2)
     have hc'_gt : pVal n < c' := by
-      dsimp [c']; linarith [lt_min (half_pos hδ) (half_pos (pVal_pos n))]
+      dsimp only [c']; linarith [lt_min (half_pos hδ) (half_pos (pVal_pos n))]
     have hc'_lt_m : c' < mVal n := by
-      dsimp [c']; unfold mVal; linarith [min_le_right (δ / 2) (pVal n / 2), pVal_pos n]
+      dsimp only [c']; unfold mVal; linarith [min_le_right (δ / 2) (pVal n / 2), pVal_pos n]
     have hc'_lt_δ : c' < pVal n + δ := by
-      dsimp [c']; linarith [min_le_left (δ / 2) (pVal n / 2)]
+      dsimp only [c']; linarith [min_le_left (δ / 2) (pVal n / 2)]
     let Lc : Set IntervalAbsorbingTails := {z | (ofX z).val < c'}
     let Rc : Set IntervalAbsorbingTails := {z | c' < (ofX z).val ∧ (ofX z).val < mVal n}
     let W : Set IntervalAbsorbingTails :=
@@ -1570,7 +1570,7 @@ theorem not_embeddedArcConnected : ¬ ArcConnectedSpace IntervalAbsorbingTails :
   intro h
   have hne : toX (aPt 0) ≠ toX (bPt 0) := fun heq ↦ by
     have := congrArg (fun z ↦ (ofX z).val) heq
-    dsimp [aPt, bPt] at this; linarith [pVal_pos 0]
+    dsimp only [aPt, bPt] at this; linarith [pVal_pos 0]
   obtain ⟨γ, hγ⟩ := h.exists_arc (toX (aPt 0)) (toX (bPt 0)) hne
   exact no_embedded_arc_between 0 γ hγ
 
@@ -1583,15 +1583,15 @@ theorem not_locallyEmbeddedArcConnected : ¬ LocallyArcConnectedSpace IntervalAb
   obtain ⟨n, hn⟩ := exists_pVal_lt (show 0 < r / 3 by positivity)
   have haV : toX (aPt n) ∈ V := hball (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-    dsimp [aPt, zeroPt]; rw [sub_zero, abs_of_pos (by linarith [pVal_pos n])]
+    dsimp only [aPt, zeroPt]; rw [sub_zero, abs_of_pos (by linarith [pVal_pos n])]
     linarith [pVal_pos n])
   have hbV : toX (bPt n) ∈ V := hball (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-    dsimp [bPt, zeroPt]; rw [sub_zero, abs_of_pos (by linarith [pVal_pos n])]
+    dsimp only [bPt, zeroPt]; rw [sub_zero, abs_of_pos (by linarith [pVal_pos n])]
     linarith [pVal_pos n])
   have hne : (⟨toX (aPt n), haV⟩ : V) ≠ ⟨toX (bPt n), hbV⟩ := fun heq ↦ by
     have := congrArg (fun z : V ↦ (ofX z.val).val) heq
-    dsimp [aPt, bPt] at this; linarith [pVal_pos n]
+    dsimp only [aPt, bPt] at this; linarith [pVal_pos n]
   obtain ⟨γ, hγ⟩ := hVconn.exists_arc ⟨toX (aPt n), haV⟩ ⟨toX (bPt n), hbV⟩ hne
   exact no_embedded_arc_between n (γ.map continuous_subtypeVal)
     (Topology.IsEmbedding.subtypeVal.comp hγ)
@@ -1735,11 +1735,11 @@ noncomputable def topTop (b c : Bool) : Path (top b) (top c) where
       (O := {t | 0 < (t : ℝ) ∧ (t : ℝ) < 1})
       ((isOpen_lt continuous_const continuous_subtypeVal).inter
         (isOpen_lt continuous_subtypeVal continuous_const))
-      (fun t ht ↦ by simp [ht.1.ne', ht.2]) (fun t ht ↦ ?_)
+      (fun t ht ↦ by simp only [ht.1.ne', ↓reduceIte, ht.2]) (fun t ht ↦ ?_)
     by_cases h0 : (t : ℝ) = 0
-    · exact ⟨b, by simp [h0]⟩
+    · exact ⟨b, by simp only [h0, ↓reduceIte]⟩
     · have h1 : ¬ (t : ℝ) < 1 := fun h1 ↦ ht ⟨lt_of_le_of_ne t.property.1 (Ne.symm h0), h1⟩
-      exact ⟨c, by simp [h0, h1]⟩
+      exact ⟨c, by simp only [h0, ↓reduceIte, h1]⟩
   source' := by simp only [Icc.coe_zero, ↓reduceIte]
   target' := by simp only [Icc.coe_one, one_ne_zero, ↓reduceIte, lt_self_iff_false]
 
@@ -1883,7 +1883,7 @@ def branch (F : Schedule) (t : ℝ) : Space where
   gaps := by
     intro x
     obtain ⟨v, hv, h⟩ := F.property x
-    exact ⟨v, hv, fun u hu ↦ by simp [h u hu]⟩
+    exact ⟨v, hv, fun u hu ↦ by simp only [h u hu, ite_self]⟩
   past := fun u hu ↦ ite_eq_right hu.not_ge
 
 private theorem at_time (F : Schedule) (x : Space)
@@ -2048,7 +2048,7 @@ private theorem fusion (s : ℕ → State) (h : ∀ i, Next (s i) (s (i + 1)).x)
     have he := hn.trans_lt hu'.1
     simp only [he.not_gt, ↓reduceIte, he.ne', f]
   exact ⟨L, fun r ↦ ⟨f r, gaps r⟩, tendsto_atTop_ciSup hm.monotone hbd,
-    fun i ↦ ⟨hl i, hu i⟩, fun r ↦ by simp [f], agrees⟩
+    fun i ↦ ⟨hl i, hu i⟩, fun r ↦ by simp only [lt_self_iff_false, ↓reduceIte, f], agrees⟩
 
 /-- There is no countable cover by Hausdorff subspaces. -/
 theorem no_cover (A : ℕ → Set Space) (ha : (⋃ n, A n) = univ) :

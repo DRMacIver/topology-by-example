@@ -1358,7 +1358,7 @@ theorem last_lifted {Z : Type} [TopologicalSpace Z] (f : C(Sheets points, Z))
   have h₂ : ∀ i, i ≠ 0 →
       (((generator false).map f).second ((generator true).map f)).Null i := by
     rw [← Walk.map_second]
-    exact fun i hi ↦ h true i (by simp [hi])
+    exact fun i hi ↦ h true i (by simp only [Fin.isValue, hi, and_false, not_false_eq_true])
   rw [lifted, Walk.map_second]
   intro _
   exact Walk.last_relation ((generator false).map f) ((generator true).map f) 0 moves
@@ -1633,12 +1633,12 @@ private theorem cap {x y : Z} (u : Path x y) (p : Path y y) (hu : ∀ s, m (u s)
     (hnull : p'.Homotopic (Path.refl z)) :
     ∃ L : Path ((u.trans p).trans u.symm) (Path.refl x), ∀ t s, m (L t s) = y₀ := by
   let F := {z // m z = y₀}
-  let x' : F := ⟨x, by simpa using hu 0⟩
+  let x' : F := ⟨x, by simpa only [Path.source] using hu 0⟩
   let u' : Path x' z :=
     ⟨⟨fun t ↦ ⟨u t, hu t⟩, by fun_prop⟩, Subtype.ext u.source, Subtype.ext <| by
         change u 1 = z.val
         rw [u.target]
-        simpa using (hp 0).symm⟩
+        simpa only [Path.source] using (hp 0).symm⟩
   let q := (u'.trans p').trans u'.symm
   have hq : q.Homotopic (Path.refl x') :=
     ((((Path.Homotopic.refl u').hcomp hnull).trans (.trans_refl _)).hcomp

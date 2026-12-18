@@ -228,7 +228,7 @@ noncomputable def lift {G : Type w} [CommGroup G] (hG : ∀ g : G, g * g = 1) (f
 @[simp] theorem lift_ι {G : Type w} [CommGroup G] (hG : ∀ g : G, g * g = 1) (f : X → G)
     (x : X) : lift hG f (ι x) = f x := by
   change (toFinsupp (ι x)).prod (fun x (c : ZMod 2) => f x ^ c.val) = f x
-  rw [toFinsupp_ι, Finsupp.prod_single_index (by simp)]
+  rw [toFinsupp_ι, Finsupp.prod_single_index (by simp only [ZMod.val_zero, pow_zero])]
   simp only [show (1 : ZMod 2).val = 1 from rfl, pow_one]
 
 /-- Induction principle: a property of elements of `FreeBoolean X` that holds for `1` and is
@@ -909,7 +909,7 @@ map on `B(X)` (namely its composite with `r`). -/
 theorem exists_continuous_extend_of_leftInverse {Z : Type w} [TopologicalSpace Z]
     {r : FreeBoolean X → X} (hr : Continuous r) (h : Function.LeftInverse r ι) {f : X → Z}
     (hf : Continuous f) : ∃ F : FreeBoolean X → Z, Continuous F ∧ F ∘ ι = f :=
-  ⟨f ∘ r, hf.comp hr, funext fun x => by simp [h x]⟩
+  ⟨f ∘ r, hf.comp hr, funext fun x => by simp only [Function.comp_apply, h x]⟩
 
 end FreeBoolean
 
@@ -1177,7 +1177,7 @@ theorem lindelofSpace_pi (hM : MeetsFat M) (ι : Type*) [Finite ι] :
   have := lindelofSpace_fin_pi hM n
   let h : (Fin n → IsolatedOutside M) ≃ₜ (ι → IsolatedOutside M) :=
     Homeomorph.piCongrLeft (Y := fun _ => IsolatedOutside M) e.symm
-  exact ⟨by simpa using isLindelof_range h.continuous⟩
+  exact ⟨by simpa only [EquivLike.range_eq_univ] using isLindelof_range h.continuous⟩
 
 end IsolatedOutside
 

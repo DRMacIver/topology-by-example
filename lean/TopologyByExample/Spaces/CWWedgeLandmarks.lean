@@ -240,7 +240,7 @@ private lemma isPreconnected_compl_pt (i₀ : ι) (r₀ : Ioo (0 : ℝ) 1) :
               have h1 : (⟨1 - ((0 : I) : ℝ) * (1 - s.val),
                   by nlinarith [(0 : I).property.1, (0 : I).property.2, s.property.1, s.property.2],
                   by nlinarith [(0 : I).property.1, s.property.2]⟩ : I) = 1 :=
-                Subtype.ext (by simp)
+                Subtype.ext (by simp only [Icc.coe_zero, zero_mul, sub_zero, Icc.coe_one])
               change petal j _ = center; rw [h1, petal_one]
             target' := by
               have h1 : (⟨1 - ((1 : I) : ℝ) * (1 - s.val),
@@ -997,10 +997,10 @@ def countableBouquetHomeomorph : CountableBouquet ≃ₜ Bouquet ℤ := by
     · rw [Bouquet.petal_of_not_mem_Ioo n ht]
       rcases eq_or_lt_of_le t.property.1 with h0 | h0
       · rw [← h0, add_zero]
-        exact Collapse.mk_eq_mk_of_mem ⟨0, by simp⟩ ⟨n, rfl⟩
+        exact Collapse.mk_eq_mk_of_mem ⟨0, by simp only [Int.cast_zero]⟩ ⟨n, rfl⟩
       · have h1 : t.val = 1 := le_antisymm t.property.2 (not_lt.mp fun h ↦ ht ⟨h0, h⟩)
         rw [h1]
-        exact Collapse.mk_eq_mk_of_mem ⟨0, by simp⟩ ⟨n + 1, by push_cast; rfl⟩
+        exact Collapse.mk_eq_mk_of_mem ⟨0, by simp only [Int.cast_zero]⟩ ⟨n + 1, by push_cast; rfl⟩
   refine
     { toFun := toFun
       invFun := invFun
@@ -1903,7 +1903,7 @@ private lemma cwMap1_continuousOn_symm (c : Bool) :
         · rintro ⟨⟨r, hr⟩, hW⟩
           by_cases ht : 0 < t.val ∧ t.val < 1
           · rw [loop_of_mem_Ioo ht.1 ht.2] at hW
-            exact ⟨ht, by simpa [cwMap1] using hW⟩
+            exact ⟨ht, by simpa only [cwMap1, Fin.isValue, PartialEquiv.coe_symm_mk] using hW⟩
           · rw [loop_of_not_mem_Ioo ht] at hr; exact nomatch hr
         · rintro ⟨⟨h0, h1⟩, hW⟩
           rw [loop_of_mem_Ioo h0 h1]
@@ -2163,7 +2163,7 @@ private lemma continuous_embedFigureEight : Continuous embedFigureEight := by
       · have h0 : t = 0 := Subtype.ext (le_antisymm (not_lt.mp ht) t.property.1)
         subst h0
         have hzero : (⟨((0 : I) : ℝ) / 2, by norm_num, by norm_num⟩ : I) = 0 :=
-          Subtype.ext (by simp)
+          Subtype.ext (by simp only [Icc.coe_zero, zero_div])
         rw [stem_zero, hzero, Bouquet.petal_zero]; rfl
     rw [hfun]
     exact (Bouquet.continuous_petal true).comp
@@ -2768,7 +2768,7 @@ private lemma isQuotientCoveringMap_proj_disjoint (p : TadpoleCover) :
     · rw [Set.disjoint_left]
       rintro q hq1 ⟨p', hp', rfl⟩
       let k : ℤ := Multiplicative.toAdd g
-      have hk : k ≠ 0 := fun h ↦ hg (by simpa [k] using h)
+      have hk : k ≠ 0 := fun h ↦ hg (by simpa only [toAdd_eq_zero, k] using h)
       have hk1 : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast Int.one_le_abs hk
       cases p' with
       | linePt x =>
@@ -2851,7 +2851,7 @@ private lemma isQuotientCoveringMap_proj_disjoint (p : TadpoleCover) :
       obtain ⟨y₁, ⟨hy1a, hy1b⟩, rfl⟩ := hq
       obtain ⟨_, ⟨y₂, ⟨hy2a, hy2b⟩, rfl⟩, hEq⟩ := hqg
       let k : ℤ := Multiplicative.toAdd g
-      have hk : k ≠ 0 := fun h ↦ hg (by simpa [k] using h)
+      have hk : k ≠ 0 := fun h ↦ hg (by simpa only [toAdd_eq_zero, k] using h)
       have hval : (k : ℝ) + y₂ = y₁ := linePt.injEq .. |>.mp hEq
       have habs : |(k : ℝ)| < 1 := abs_lt.mpr ⟨by linarith, by linarith⟩
       have hk1 : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast Int.one_le_abs hk
@@ -2863,7 +2863,7 @@ theorem isQuotientCoveringMap_proj : IsQuotientCoveringMap proj (Multiplicative 
   refine
     { surjective := fun y ↦ by
         cases y with
-        | branch => exact ⟨linePt 0, by simpa using proj_linePt_int 0⟩
+        | branch => exact ⟨linePt 0, by simpa only [Int.cast_zero] using proj_linePt_int 0⟩
         | loopPt r =>
           refine ⟨linePt r.val, ?_⟩
           have hI := proj_linePt_I ⟨r.val, r.property.1.le, r.property.2.le⟩
@@ -3130,7 +3130,7 @@ theorem finitelyGeneratedFundamentalGroupSpace :
     ⟨(FreeGroup.of PUnit.unit) ^ (Multiplicative.toAdd g), by
       rw [map_zpow, hf0]
       change Multiplicative.ofAdd (Multiplicative.toAdd g • (1 : ℤ)) = g
-      simp⟩
+      simp only [Int.zsmul_eq_mul, mul_one, ofAdd_toAdd]⟩
   have : Group.FG (Multiplicative ℤ) := Group.fg_of_surjective (f := f) hf
   exact Group.fg_of_surjective (f := (fundamentalGroupMulEquivAt x).symm.toMonoidHom)
     (fundamentalGroupMulEquivAt x).symm.surjective
@@ -3840,7 +3840,7 @@ theorem finitelyManyOrbitsSpace : FinitelyManyOrbitsSpace Tadpole := by
   | branch => exact ⟨branch, by simp, Homeomorph.refl _, rfl⟩
   | loopPt r =>
     let φ := Bouquet.intervalMidHomeo r
-    refine ⟨loopMid, by simp,
+    refine ⟨loopMid, by simp only [mem_insert_iff, mem_singleton_iff, true_or, or_true],
       loopRadialHomeo φ (Bouquet.intervalMidHomeo_zero r) (Bouquet.intervalMidHomeo_one r), ?_⟩
     change loop (φ ⟨1 / 2, by norm_num, by norm_num⟩) = loopPt r
     rw [Bouquet.intervalMidHomeo_half r,

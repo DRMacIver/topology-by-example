@@ -222,7 +222,7 @@ theorem interval.defect_symMat_last : defect (interval (m + 1)) 1 dimLE_oneDim (
     rw [Fin.ext_iff, Fin.ext_iff]; simp only [Fin.val_last, Fin.val_succ, Nat.add_right_cancel_iff,
         eq_comm]
   have hc : ∀ e : Fin (m + 1), Fin.last (m + 1) ≠ e.castSucc := fun e h ↦ by
-    have := congrArg Fin.val h; simp at this; omega
+    have := congrArg Fin.val h; simp only [Fin.val_last, Fin.val_castSucc] at this; omega
   have h₁ : ∑ κ, (interval (m + 1)).d (.inl (Fin.last _)) κ *
       interval.symMat m κ (.inl (Fin.last _)) = 1 / 2 := by
     rw [Finset.sum_eq_single (.inr (Fin.last m))]
@@ -802,7 +802,7 @@ lemma cone_X_mem {V : Type*} [Category V] [Preadditive V] [HasBinaryBiproducts V
       inl_fst := by simp only [homotopyCofiber_X, inlX_fstX]
       inl_snd := by simp only [homotopyCofiber_X, inlX_sndX]
       inr_fst := by simp only [homotopyCofiber_X, inrX_fstX]
-      inr_snd := by simp }
+      inr_snd := by simp only [homotopyCofiber_X, inrX_sndX] }
   exact IsAdditiveSub.biprod_mem b (isBinaryBilimitOfTotal _ (cone.id_X φ i (i - 1) hi).symm)
     hK hL
 

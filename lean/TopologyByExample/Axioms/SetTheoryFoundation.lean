@@ -133,7 +133,7 @@ def HasSFIP (F : Set (Set ℕ)) : Prop :=
 /-- Every member of a family with the SFIP is infinite. -/
 theorem HasSFIP.infinite {F : Set (Set ℕ)} (h : HasSFIP F) {x : Set ℕ} (hx : x ∈ F) :
     x.Infinite := by
-  have hG := h {x} (by simpa using hx)
+  have hG := h {x} (by simpa only [Finset.coe_singleton, singleton_subset_iff] using hx)
   simpa only [Finset.mem_singleton, iInter_iInter_eq_left] using hG
 
 /-- `S` is an infinite *pseudo-intersection* of `F` when `S` is infinite and `S ⊆* A` for every
@@ -542,7 +542,7 @@ theorem towerNumber_le_boundingNumber : TopologyByExample.towerNumber ≤ boundi
   have hFne : F.Nonempty := by
     by_contra h
     rw [not_nonempty_iff_eq_empty] at h
-    exact hFunb ⟨fun _ ↦ 0, by simp [h]⟩
+    exact hFunb ⟨fun _ ↦ 0, by simp only [h, mem_empty_iff_false, IsEmpty.forall_iff, implies_true]⟩
   let ι : Type := (#F).ord.ToType
   have hιcard : #ι = #F := Cardinal.mk_ord_toType _
   obtain ⟨e⟩ := Cardinal.eq.1 hιcard
@@ -826,7 +826,7 @@ private def stairSeq (f : ℕ → ℕ) : ℕ → ℕ
   | k + 1 => f (stairSeq f k) + stairSeq f k + 1
 
 private lemma stairSeq_strictMono (f : ℕ → ℕ) : StrictMono (stairSeq f) :=
-  strictMono_nat_of_lt_succ fun n ↦ by dsimp [stairSeq]; omega
+  strictMono_nat_of_lt_succ fun n ↦ by dsimp only [stairSeq]; omega
 
 private def stairSet (f : ℕ → ℕ) : Set ℕ :=
   {m | ∃ j, stairSeq f (2 * j) ≤ m ∧ m < stairSeq f (2 * j + 1)}
@@ -1494,7 +1494,7 @@ private instance instPreorderCodeCond (A B : Set (Set ℕ)) : Preorder (CodeCond
       · exact h2.2.2 m hm hmq z (h1.2.1 hz) hzB hmz⟩
 
 private instance instNonemptyCodeCond (A B : Set (Set ℕ)) : Nonempty (CodeCond A B) :=
-  ⟨⟨∅, ∅, fun _ hz ↦ by simp at hz⟩⟩
+  ⟨⟨∅, ∅, fun _ hz ↦ by simp only [Finset.notMem_empty] at hz⟩⟩
 
 private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set ℕ)}
     (hA : CardinalCharacteristics.IsAlmostDisjointFamily A) (hcard : #A < 𝔠) :
@@ -1547,7 +1547,7 @@ private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set �
   obtain ⟨G, hGf, hmeet⟩ := hMA #D hDlt (CodeCond A B) hσ D hD le_rfl
   refine ⟨{k | ∃ p ∈ G, k ∈ p.s}, fun x hxA ↦ ⟨fun hinf ↦ ?_, fun hxB ↦ ?_⟩⟩
   · by_contra hxB
-    obtain ⟨p, hpG, hxp⟩ := hmeet (codeDG x) ⟨(⟨x, hxA⟩, 0), by simp [f, hxB]⟩
+    obtain ⟨p, hpG, hxp⟩ := hmeet (codeDG x) ⟨(⟨x, hxA⟩, 0), by simp only [hxB, ↓reduceIte, f]⟩
     refine hinf (p.s.finite_toSet.subset ?_)
     rintro k ⟨⟨r, hrG, hkr⟩, hkx⟩
     obtain ⟨t, -, hrt, hpt⟩ := hGf.2.1 r hrG p hpG
@@ -1555,7 +1555,7 @@ private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set �
     exact hpt.2.2 k (hrt.1 hkr) hkp x hxp hxB hkx
   · refine infinite_of_forall_exists_gt fun a ↦ ?_
     obtain ⟨p, hpG, m, hm, hmx, hma⟩ :=
-      hmeet (codeDS x (a + 1)) ⟨(⟨x, hxA⟩, a + 1), by simp [f, hxB]⟩
+      hmeet (codeDS x (a + 1)) ⟨(⟨x, hxA⟩, a + 1), by simp only [hxB, ↓reduceIte, f]⟩
     exact ⟨m, ⟨⟨p, hpG, hm⟩, hmx⟩, by omega⟩
 
 end MASigmaCentredTwoPow
@@ -1949,7 +1949,7 @@ private lemma exists_limit_branch {α : I} (hlim : IsSuccLimit α)
     · simp only [restrictSeq, hξ, ↓reduceIte]
       exact ((hgood.1 _ _ _).2 ξ (not_lt.1 hξ)).symm
   have hf_bin : IsBinSeq α f := by
-    refine ⟨fun ξ hξ ↦ ?_, fun ξ hξ ↦ by simp [f, not_lt.2 hξ]⟩
+    refine ⟨fun ξ hξ ↦ ?_, fun ξ hξ ↦ by simp only [not_lt.2 hξ, ↓reduceDIte, f]⟩
     obtain ⟨j, hj⟩ := hchain_cof ξ hξ
     have h := congrFun (hf_agree j) ξ
     simp only [restrictSeq, hj, ↓reduceIte] at h
@@ -2039,10 +2039,10 @@ private lemma diamondTreeNode_inv (g : I → Set (I × ℕ)) (α : I) :
         fun β hβ k ↦ ?_, fun β hβ n ↦ ?_⟩
       · have hβ0 : β = ⊥ := le_bot_iff.1 hβ
         subst hβ0
-        exact ⟨0, by rw [heq]; funext γ; simp [restrictSeq, not_lt_bot]⟩
+        exact ⟨0, by rw [heq]; funext γ; simp only [restrictSeq, not_lt_bot, ↓reduceIte]⟩
       · have hβ0 : β = ⊥ := le_bot_iff.1 hβ
         subst hβ0
-        exact ⟨0, by rw [heq]; funext γ; simp [restrictSeq, not_lt_bot]⟩
+        exact ⟨0, by rw [heq]; funext γ; simp only [restrictSeq, not_lt_bot, ↓reduceIte]⟩
     · by_cases hlim : IsSuccLimit α
       · have heq : diamondTreeNode g α =
             (exists_limit_level hlim (fun β _ ↦ diamondTreeNode g β) hpg (g α)).choose := by
@@ -2331,7 +2331,7 @@ theorem existsBinarySouslinTree_of_diamond (hD : OrdinalCombinatorics.Diamond) :
       rw [hht_val s a, hht_val t a]
       exact hag (omegaOneEquiv a) (by
         have : omegaOneEquiv a < omegaOneEquiv (ht s) := omegaOneEquiv.lt_iff_lt.2 ha
-        simpa [ht] using this)
+        simpa only [gt_iff_lt, OrderIso.apply_symm_apply, ht] using this)
   have hmk_ht (f : Tset) :
       ht ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩ = omegaOneEquiv.symm (htI f) := by
     have heq : liftT ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩ = f :=
@@ -2363,7 +2363,7 @@ theorem existsBinarySouslinTree_of_diamond (hD : OrdinalCombinatorics.Diamond) :
       let f : Tset := ⟨node (omegaOneEquiv a) m, ⟨omegaOneEquiv a, m, rfl⟩⟩
       let s : nodes := ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩
       have hfht : htI f = omegaOneEquiv a := hhtI_eq (f := f) rfl
-      refine ⟨s, by simp [s, hmk_ht f, hfht], (hpre_iff s t).2 ?_⟩
+      refine ⟨s, by simp only [hmk_ht f, hfht, OrderIso.symm_apply_apply, s], (hpre_iff s t).2 ?_⟩
       have hls : liftT s = f := Subtype.ext (htoNode_inj (hlift_eq s))
       rw [hls]
       exact ⟨by rw [hfht, hht]; exact haβ, by rw [hfht, ← htn]; exact hm.symm⟩
@@ -2400,7 +2400,7 @@ theorem existsBinarySouslinTree_of_diamond (hD : OrdinalCombinatorics.Diamond) :
       let s : nodes := ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩
       have hfht : htI f = omegaOneEquiv a := hhtI_eq (f := f) rfl
       have hls : liftT s = f := Subtype.ext (htoNode_inj (hlift_eq s))
-      refine ⟨s, by simp [s, hmk_ht f, hfht], (hpre_iff t s).2 ?_⟩
+      refine ⟨s, by simp only [hmk_ht f, hfht, OrderIso.symm_apply_apply, s], (hpre_iff t s).2 ?_⟩
       rw [hls]
       exact ⟨by rw [hht, hfht]; exact hβa, by rw [hht, ← htn]; exact hk⟩
     antichains := fun A hA ↦ by

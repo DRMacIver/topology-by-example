@@ -603,7 +603,7 @@ private theorem isCompact_cofinite_gap {x : I} {U : Set Space} (hU : (U : Set I)
   rw [isCompact_iff_finite_subcover]
   intro ι O hO hcov
   rcases U.eq_empty_or_nonempty with rfl | ⟨u₀, hu₀⟩
-  · exact ⟨∅, by simp⟩
+  · exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
   · obtain ⟨i₀, hi₀⟩ := mem_iUnion.1 (hcov hu₀)
     have hrem : (U \ O i₀).Finite := by
       have hge : gap u₀ = gap x := gap_eq_of_mem (hU hu₀)
@@ -624,7 +624,7 @@ private theorem isCompact_cofinite_gap {x : I} {U : Set Space} (hU : (U : Set I)
 private theorem exists_Ioo_subset_Ioo_diff_finite {a b : ℝ} (hab : a < b) {F : Set ℝ}
     (hF : F.Finite) : ∃ c d : ℝ, c < d ∧ Ioo c d ⊆ Ioo a b \ F := by
   induction F, hF using Set.Finite.induction_on generalizing a b with
-  | empty => exact ⟨a, b, hab, by simp⟩
+  | empty => exact ⟨a, b, hab, by simp only [sdiff_empty, Std.le_refl]⟩
   | @insert r s _ _ ih =>
     by_cases hr : r ∈ Ioo a b
     · obtain ⟨c, d, hcd, hsub⟩ := ih hr.1
@@ -1881,7 +1881,7 @@ theorem not_regularSpace : ¬ RegularSpace RefinedErdosInfinity := by
     (induced id inferInstance ⊓ generateFrom {deletedSetᶜ})
   rw [induced_id]
   exact not_regularSpace_open_refinement deletedSet_spec.2.2.2.2 deletedSet_spec.2.1
-    (by simpa using deletedSet_spec.2.2.1)
+    (by simpa only [compl_compl] using deletedSet_spec.2.2.1)
 
 /-- The added open set has no regular open neighbourhood basis at the dispersion point. -/
 theorem not_semiregularSpace : ¬ SemiregularSpace RefinedErdosInfinity := by
@@ -1889,7 +1889,7 @@ theorem not_semiregularSpace : ¬ SemiregularSpace RefinedErdosInfinity := by
     (induced id inferInstance ⊓ generateFrom {deletedSetᶜ})
   rw [induced_id]
   exact not_semiregularSpace_open_refinement deletedSet_spec.2.2.2.2 deletedSet_spec.2.1
-    (by simpa using deletedSet_spec.2.2.1)
+    (by simpa only [compl_compl] using deletedSet_spec.2.2.1)
 
 instance : SecondCountableTopology RefinedErdosInfinity :=
   secondCountableTopology_inf

@@ -65,7 +65,7 @@ theorem cofiniteChain_isCompact_of_subset_glueStar {α : Type*} (n : ℤ)
           (Finset.mem_insert_of_mem (Finset.mem_image_of_mem f (Finset.mem_univ ⟨y, hy, hy0⟩)))
           (hf ⟨y, hy, hy0⟩)
     · rw [not_nonempty_iff_eq_empty] at hne
-      exact ⟨∅, by simp [hne]⟩
+      exact ⟨∅, by simp only [hne, Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
   obtain ⟨s₁, hs₁⟩ := hlink (n - 1)
   obtain ⟨s₂, hs₂⟩ := hlink n
   by_cases hg : CofiniteChain.glue n ∈ K
@@ -1490,7 +1490,7 @@ theorem compactDispersionCantor_not_isMeagre_univ :
         rw [range_cantorToUnit]; exact ⟨hu0, hu1⟩
       obtain ⟨w, hw⟩ := hurange
       let y : ℕ → Bool := fun k ↦ if hk : k < m then p.2 k else w (k - m)
-      refine ⟨y, fun k hk ↦ by simp [y, hk], ?_⟩
+      refine ⟨y, fun k hk ↦ by simp only [dite_eq_ite, hk, ↓reduceIte, y], ?_⟩
       have hsum : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ (n + 1)) 1 := by
         have h0 : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ n) 2 := by
           simpa only [one_div, inv_pow] using hasSum_geometric_two
@@ -4052,7 +4052,7 @@ theorem baloghArcs_not_firstCountableTopology : ¬FirstCountableTopology Balogh.
               exact mem_singleton_iff.mp (h2 ▸ mem_singleton n)
             subst hnm
             have htval := congrArg Subtype.val h1.2
-            dsimp at htval; linarith
+            dsimp only at htval; linarith
           · refine ⟨1, one_pos, fun t _ ⟨m, hm⟩ ↦ hw ⟨m, ?_⟩⟩
             exact congrArg (fun e : CompleteArcSpace.Edge Balogh.Space ↦ e.val.2)
               (CompleteArcSpace.edgePt_eq_iff.mp hm).1
@@ -4071,7 +4071,7 @@ theorem baloghArcs_not_firstCountableTopology : ¬FirstCountableTopology Balogh.
               exact mem_singleton_iff.mp (h2 ▸ mem_singleton n)
             subst hnm
             have htval := congrArg Subtype.val h1.2
-            dsimp at htval; linarith
+            dsimp only at htval; linarith
           · refine ⟨1, one_pos, fun t _ ⟨m, hm⟩ ↦ hv ⟨m, ?_⟩⟩
             exact congrArg (fun e : CompleteArcSpace.Edge Balogh.Space ↦ e.val.2)
               (CompleteArcSpace.edgePt_eq_iff.mp hm).1
@@ -4095,7 +4095,7 @@ theorem baloghArcs_not_firstCountableTopology : ¬FirstCountableTopology Balogh.
   obtain ⟨n, hn⟩ := hU.mem_iff.mp (hWo.mem_nhds hx₀W)
   let t0 : CompleteArcSpace.OpenI := ⟨ε n / 2, by linarith [hεpos n], by linarith [hεlt n]⟩
   have hin : CompleteArcSpace.edgePt ⟨(x₀, y n), hne n⟩ t0 ∈ U n :=
-    hεin n t0 (by dsimp [t0]; linarith [hεpos n])
+    hεin n t0 (by dsimp only [t0]; linarith [hεpos n])
   exact hn hin ⟨n, rfl⟩
 
 /-- `Balogh.Arcs` is not weakly locally compact. -/
@@ -4123,7 +4123,7 @@ theorem baloghArcs_not_weaklyLocallyCompactSpace :
   let pt (n : ℕ) : Balogh.Arcs :=
     CompleteArcSpace.edgePt ⟨(x₀, y n), hne n⟩
       ⟨ε n / 2, by linarith [hεpos n], by linarith [hεlt n]⟩
-  have hptK (n : ℕ) : pt n ∈ K := hVK (hεin n _ (by dsimp; linarith [hεpos n]))
+  have hptK (n : ℕ) : pt n ∈ K := hVK (hεin n _ (by dsimp only; linarith [hεpos n]))
   -- Cover `K` by `W_base = (range pt)ᶜ` and `range (edgePt (x₀, y n))`!
   have hopen_compl : IsOpen (range pt)ᶜ := by
     refine ⟨?_, ?_, ?_, ?_⟩
@@ -4138,7 +4138,7 @@ theorem baloghArcs_not_weaklyLocallyCompactSpace :
         have hpre : CompleteArcSpace.edgePt ⟨(x₀, y n), hne n⟩ ⁻¹' (range pt)ᶜ = {t0}ᶜ := by
           ext t; simp only [mem_preimage, mem_compl_iff, mem_singleton_iff]
           constructor
-          · intro h ht; apply h; exact ⟨n, by simp [pt, t0, ht]⟩
+          · intro h ht; apply h; exact ⟨n, by simp only [ne_eq, ht, pt, t0]⟩
           · rintro h ⟨m, hm⟩
             have h1 := CompleteArcSpace.edgePt_eq_iff.mp hm.symm
             have hnm : n = m := by
@@ -4166,7 +4166,7 @@ theorem baloghArcs_not_weaklyLocallyCompactSpace :
               exact mem_singleton_iff.mp (h2 ▸ mem_singleton n)
             subst hnm
             have htval := congrArg Subtype.val h1.2
-            dsimp at htval; linarith
+            dsimp only at htval; linarith
           · refine ⟨1, one_pos, fun t _ ⟨m, hm⟩ ↦ hw ⟨m, ?_⟩⟩
             exact congrArg (fun e : CompleteArcSpace.Edge Balogh.Space ↦ e.val.2)
               (CompleteArcSpace.edgePt_eq_iff.mp hm.symm).1
@@ -4185,7 +4185,7 @@ theorem baloghArcs_not_weaklyLocallyCompactSpace :
               exact mem_singleton_iff.mp (h2 ▸ mem_singleton n)
             subst hnm
             have htval := congrArg Subtype.val h1.2
-            dsimp at htval; linarith
+            dsimp only at htval; linarith
           · refine ⟨1, one_pos, fun t _ ⟨m, hm⟩ ↦ hv ⟨m, ?_⟩⟩
             exact congrArg (fun e : CompleteArcSpace.Edge Balogh.Space ↦ e.val.2)
               (CompleteArcSpace.edgePt_eq_iff.mp hm.symm).1
@@ -4356,7 +4356,7 @@ theorem baloghBernstein_not_hasCountableDispersionSet :
   have hr_pos : 0 < r := by
     have h1 : 0 < dist w0 CompleteBernsteinSpace.p₀ := dist_pos.mpr hw0_ne0
     have h2 : 0 < dist w0 CompleteBernsteinSpace.p₁ := dist_pos.mpr hw0_ne1
-    dsimp [r]; positivity
+    dsimp only [r]; positivity
   let S : Set Balogh.Bernstein :=
     CompleteBernsteinSpace.edgeMap (eOf a) '' Metric.ball w0 r
   have hSsub_rng : S ⊆ range (CompleteBernsteinSpace.edgePt (eOf a)) := by
@@ -4364,13 +4364,13 @@ theorem baloghBernstein_not_hasCountableDispersionSet :
     have hz0 : z ≠ CompleteBernsteinSpace.p₀ := fun h ↦ by
       rw [Metric.mem_ball, h] at hz
       have hle : r ≤ dist w0 CompleteBernsteinSpace.p₀ / 2 := by
-        dsimp [r]; linarith [min_le_left (dist w0 CompleteBernsteinSpace.p₀)
+        dsimp only [r]; linarith [min_le_left (dist w0 CompleteBernsteinSpace.p₀)
           (dist w0 CompleteBernsteinSpace.p₁)]
       rw [dist_comm] at hz; linarith [dist_pos.mpr hw0_ne0]
     have hz1 : z ≠ CompleteBernsteinSpace.p₁ := fun h ↦ by
       rw [Metric.mem_ball, h] at hz
       have hle : r ≤ dist w0 CompleteBernsteinSpace.p₁ / 2 := by
-        dsimp [r]; linarith [min_le_right (dist w0 CompleteBernsteinSpace.p₀)
+        dsimp only [r]; linarith [min_le_right (dist w0 CompleteBernsteinSpace.p₀)
           (dist w0 CompleteBernsteinSpace.p₁)]
       rw [dist_comm] at hz; linarith [dist_pos.mpr hw0_ne1]
     exact ⟨⟨z, hz0, hz1⟩, by simp [CompleteBernsteinSpace.edgeMap, hz0, hz1]⟩
@@ -4387,7 +4387,7 @@ theorem baloghBernstein_not_hasCountableDispersionSet :
       simp only [add_sub_cancel_left, sub_self, abs_zero]
       rw [max_eq_left (abs_nonneg _), abs_of_pos (by positivity)]
       linarith
-    · intro h; have h1 := congrArg Prod.fst h; dsimp at h1; linarith
+    · intro h; have h1 := congrArg Prod.fst h; dsimp only at h1; linarith
   obtain ⟨q, hqball, hqcar⟩ :=
     BernsteinPlane.dense_carrier.inter_open_nonempty _ hopen_ball hne_ball
   let w1 : CompleteBernsteinSpace.Bernstein := ⟨q, hqcar⟩
@@ -4399,13 +4399,13 @@ theorem baloghBernstein_not_hasCountableDispersionSet :
   have hw1_ne0 : w1 ≠ CompleteBernsteinSpace.p₀ := fun h ↦ by
     rw [Metric.mem_ball, h] at hw1_mem
     have hle : r ≤ dist w0 CompleteBernsteinSpace.p₀ / 2 := by
-      dsimp [r]; linarith [min_le_left (dist w0 CompleteBernsteinSpace.p₀)
+      dsimp only [r]; linarith [min_le_left (dist w0 CompleteBernsteinSpace.p₀)
         (dist w0 CompleteBernsteinSpace.p₁)]
     rw [dist_comm] at hw1_mem; linarith [dist_pos.mpr hw0_ne0]
   have hw1_ne1 : w1 ≠ CompleteBernsteinSpace.p₁ := fun h ↦ by
     rw [Metric.mem_ball, h] at hw1_mem
     have hle : r ≤ dist w0 CompleteBernsteinSpace.p₁ / 2 := by
-      dsimp [r]; linarith [min_le_right (dist w0 CompleteBernsteinSpace.p₀)
+      dsimp only [r]; linarith [min_le_right (dist w0 CompleteBernsteinSpace.p₀)
         (dist w0 CompleteBernsteinSpace.p₁)]
     rw [dist_comm] at hw1_mem; linarith [dist_pos.mpr hw0_ne1]
   simp only [CompleteBernsteinSpace.edgeMap, hw0_ne0, hw0_ne1, hw1_ne0, hw1_ne1,
@@ -4433,7 +4433,7 @@ theorem baloghBernstein_not_sequentiallyDiscreteSpace :
   have hr_pos : 0 < r := by
     have h1 : 0 < dist w0 CompleteBernsteinSpace.p₀ := dist_pos.mpr hw0_ne0
     have h2 : 0 < dist w0 CompleteBernsteinSpace.p₁ := dist_pos.mpr hw0_ne1
-    dsimp [r]; positivity
+    dsimp only [r]; positivity
   have hpick : ∀ n : ℕ, ∃ z : CompleteBernsteinSpace.Bernstein,
       dist z w0 < r / ((n : ℝ) + 1) ∧ z ≠ w0 := by
     intro n
@@ -4475,13 +4475,13 @@ theorem baloghBernstein_not_sequentiallyDiscreteSpace :
   have hne0 : seq N ≠ CompleteBernsteinSpace.p₀ := fun h ↦ by
     rw [h, dist_comm] at hdistN
     have hle : r ≤ dist w0 CompleteBernsteinSpace.p₀ / 2 := by
-      dsimp [r]; linarith [min_le_left (dist w0 CompleteBernsteinSpace.p₀)
+      dsimp only [r]; linarith [min_le_left (dist w0 CompleteBernsteinSpace.p₀)
         (dist w0 CompleteBernsteinSpace.p₁)]
     linarith [dist_pos.mpr hw0_ne0]
   have hne1 : seq N ≠ CompleteBernsteinSpace.p₁ := fun h ↦ by
     rw [h, dist_comm] at hdistN
     have hle : r ≤ dist w0 CompleteBernsteinSpace.p₁ / 2 := by
-      dsimp [r]; linarith [min_le_right (dist w0 CompleteBernsteinSpace.p₀)
+      dsimp only [r]; linarith [min_le_right (dist w0 CompleteBernsteinSpace.p₀)
         (dist w0 CompleteBernsteinSpace.p₁)]
     linarith [dist_pos.mpr hw0_ne1]
   have heq := hN N le_rfl
@@ -4538,17 +4538,17 @@ theorem knasterOmegaOnePlusOneBouquet_cardinal_eq :
       classical
       let t : ℝ := if c.val ∈ KnasterKuratowski.endpoints then 1 / 4 else Real.sqrt 2 / 4
       have ht0 : 0 < t := by
-        dsimp [t]; split_ifs
+        dsimp only [t]; split_ifs
         · norm_num
         · positivity
       have ht1 : t < 1 / 2 := by
-        dsimp [t]; split_ifs
+        dsimp only [t]; split_ifs
         · norm_num
         · have hsq : Real.sqrt 2 < 2 := by
             rw [Real.sqrt_lt' (by norm_num)]; norm_num
           linarith
       have hcond : c.val ∈ KnasterKuratowski.endpoints ↔ ∃ q : ℚ, (q : ℝ) = t := by
-        dsimp [t]; split_ifs with hc
+        dsimp only [t]; split_ifs with hc
         · exact iff_of_true hc ⟨1 / 4, by norm_num⟩
         · refine iff_of_false hc ?_
           rintro ⟨q, hq⟩
@@ -4804,7 +4804,7 @@ theorem knasterOmegaOnePlusOneBouquet_not_lindelofSpace :
     have h2 := KnasterDowkerBouquet.dist_kBase_pos w
     have hmin : 0 < min (dist w.val KnasterDowkerBouquet.kApex)
         (dist w.val KnasterDowkerBouquet.kBase) := lt_min h1 h2
-    dsimp [r]; linarith
+    dsimp only [ne_eq, r]; linarith
   let U0 : Set KnasterOmegaOnePlusOneBouquet := KnasterDowkerBouquet.apexBall r
   let U1 : Set KnasterOmegaOnePlusOneBouquet := KnasterDowkerBouquet.baseNbhd univ r
   let cov : Option (Option (OnePoint OmegaOne)) → Set KnasterOmegaOnePlusOneBouquet
@@ -4826,14 +4826,14 @@ theorem knasterOmegaOnePlusOneBouquet_not_lindelofSpace :
   have hnot_u0 (d : OnePoint OmegaOne) : KnasterDowkerBouquet.petal d w ∉ U0 := by
     change ¬(dist w.val KnasterDowkerBouquet.kApex < r)
     have hle : r ≤ dist w.val KnasterDowkerBouquet.kApex / 2 := by
-      dsimp [r]; linarith [min_le_left (dist w.val KnasterDowkerBouquet.kApex)
+      dsimp only [ne_eq, r]; linarith [min_le_left (dist w.val KnasterDowkerBouquet.kApex)
         (dist w.val KnasterDowkerBouquet.kBase)]
     linarith [KnasterDowkerBouquet.dist_kApex_pos w]
   have hnot_u1 (d : OnePoint OmegaOne) : KnasterDowkerBouquet.petal d w ∉ U1 := by
     change ¬(True ∧ dist w.val KnasterDowkerBouquet.kBase < r)
     rintro ⟨-, hlt⟩
     have hle : r ≤ dist w.val KnasterDowkerBouquet.kBase / 2 := by
-      dsimp [r]; linarith [min_le_right (dist w.val KnasterDowkerBouquet.kApex)
+      dsimp only [ne_eq, r]; linarith [min_le_right (dist w.val KnasterDowkerBouquet.kApex)
         (dist w.val KnasterDowkerBouquet.kBase)]
     linarith [KnasterDowkerBouquet.dist_kBase_pos w]
   have hsub : (univ : Set OmegaOne) ⊆

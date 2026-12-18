@@ -895,7 +895,7 @@ theorem largeInd_of_isEmpty : ∀ (h : ℕ) (X : Type*) [TopologicalSpace X] [Is
     exact ⟨∅, isOpen_empty, by simp [eq_empty_of_isEmpty F], empty_subset _, frontier_empty⟩
   | h + 1, X, _, _ => by
     intro F U _ _ _
-    refine ⟨∅, isOpen_empty, by simp [eq_empty_of_isEmpty F], empty_subset _, ?_⟩
+    refine ⟨∅, isOpen_empty, by simp only [eq_empty_of_isEmpty F, Std.le_refl], empty_subset _, ?_⟩
     have : IsEmpty (frontier (∅ : Set X)) := ⟨fun y => isEmptyElim y.val⟩
     exact largeInd_of_isEmpty h _
 
@@ -963,7 +963,7 @@ theorem not_largeInd_of_config : ∀ (k : ℕ) {β : Type} [PartialOrder β] [To
         rw [mem_singleton_iff] at ha ⊢
         exact hc.min 1 le_rfl b (ha ▸ hab)
     obtain ⟨V, hV, hFV, hVU, hfr⟩ := hind {p 1} (Ici (p 1)) hF
-      (isOpen_iff.2 (IsUpperSet.Ici _)) (by simp)
+      (isOpen_iff.2 (IsUpperSet.Ici _)) (by simp only [singleton_subset_iff, mem_Ici, Std.le_refl])
     have hVeq : V = Ici (p 1) :=
       hVU.antisymm fun y hy => isOpen_iff.1 hV hy (hFV rfl)
     subst hVeq
@@ -973,7 +973,7 @@ theorem not_largeInd_of_config : ∀ (k : ℕ) {β : Type} [PartialOrder β] [To
         (by omega)⟩
       have := hc.inj 0 (by omega) 1 le_rfl (hc.min 0 (by omega) _ h).symm
       omega
-    simp [hfr] at h0
+    simp only [hfr, mem_empty_iff_false] at h0
   | succ k ih =>
     intro β _ _ _ p q hc hind
     have hF : IsClosed ({p (k + 2)} : Set β) :=
@@ -981,7 +981,7 @@ theorem not_largeInd_of_config : ∀ (k : ℕ) {β : Type} [PartialOrder β] [To
         rw [mem_singleton_iff] at ha ⊢
         exact hc.min (k + 2) le_rfl b (ha ▸ hab)
     obtain ⟨V, hV, hFV, hVU, hfr⟩ := hind {p (k + 2)} (Ici (p (k + 2))) hF
-      (isOpen_iff.2 (IsUpperSet.Ici _)) (by simp)
+      (isOpen_iff.2 (IsUpperSet.Ici _)) (by simp only [singleton_subset_iff, mem_Ici, Std.le_refl])
     have hVeq : V = Ici (p (k + 2)) :=
       hVU.antisymm fun y hy => isOpen_iff.1 hV hy (hFV rfl)
     subst hVeq
@@ -1349,7 +1349,7 @@ theorem exists_embedding (c : I) (hc : 0 < c.val) :
   | zero =>
     change lead x = z 0
     rw [show z 0 = c from h]
-    exact Subtype.ext (by simp [lead, h0])
+    exact Subtype.ext (by simp only [h0, Icc.coe_zero, sub_zero, mul_one, lead])
   | succ i =>
     apply Subtype.ext
     change (1 - (t x).val) * stretch (x i) + (t x).val * (x i).val = _
@@ -1527,13 +1527,13 @@ private lemma exists_euc_rect_subset_of_isOpen_sorg {U : Set (ℝₗ × ℝₗ)}
     SorgenfreyLine.toReal_lt_toReal.mpr hb₁, SorgenfreyLine.toReal_lt_toReal.mpr hb₂, ?_⟩
   rintro ⟨x, y⟩ ⟨⟨hx₁, hx₂⟩, ⟨hy₁, hy₂⟩⟩
   have hx1' : u.1 < SorgenfreyLine.toReal.symm x :=
-    SorgenfreyLine.toReal_lt_toReal.mp (by simpa using hx₁)
+    SorgenfreyLine.toReal_lt_toReal.mp (by simpa only [RingEquiv.apply_symm_apply] using hx₁)
   have hx2' : SorgenfreyLine.toReal.symm x < b₁ :=
-    SorgenfreyLine.toReal_lt_toReal.mp (by simpa using hx₂)
+    SorgenfreyLine.toReal_lt_toReal.mp (by simpa only [RingEquiv.apply_symm_apply] using hx₂)
   have hy1' : u.2 < SorgenfreyLine.toReal.symm y :=
-    SorgenfreyLine.toReal_lt_toReal.mp (by simpa using hy₁)
+    SorgenfreyLine.toReal_lt_toReal.mp (by simpa only [RingEquiv.apply_symm_apply] using hy₁)
   have hy2' : SorgenfreyLine.toReal.symm y < b₂ :=
-    SorgenfreyLine.toReal_lt_toReal.mp (by simpa using hy₂)
+    SorgenfreyLine.toReal_lt_toReal.mp (by simpa only [RingEquiv.apply_symm_apply] using hy₂)
   exact hsub ⟨⟨le_of_lt hx1', hx2'⟩, ⟨le_of_lt hy1', hy2'⟩⟩
 
 /-- A Euclidean-dense subset of `ℝ × ℝ` pulls back to a Sorgenfrey-dense subset of `ℝₗ × ℝₗ`. -/
@@ -1855,7 +1855,7 @@ private lemma no_sorg_homeo_D₂_to_D₁ (Φ : (ℝₗ × ℝₗ) ≃ₜ (ℝₗ
     Φ.isOpen_image.mpr (hR₁_open_euc.preimage continuous_toEuc)
   have hΦR₁_ne : (Φ '' (toEuc ⁻¹' R₁)).Nonempty := by
     rcases hR₁_ne with ⟨p, hp⟩
-    exact ⟨Φ (ofEuc p), ofEuc p, by simpa [mem_preimage, toEuc_ofEuc] using hp, rfl⟩
+    exact ⟨Φ (ofEuc p), ofEuc p, by simpa only [mem_preimage, toEuc_ofEuc] using hp, rfl⟩
   obtain ⟨u₁, u₂, v₁, v₂, hu, hv, hW₂_sub⟩ :=
     exists_euc_rect_subset_of_isOpen_sorg hΦR₁_open hΦR₁_ne
   set W₂ : Set (ℝ × ℝ) := Ioo u₁ u₂ ×ˢ Ioo v₁ v₂
@@ -1875,7 +1875,7 @@ private lemma no_sorg_homeo_D₂_to_D₁ (Φ : (ℝₗ × ℝₗ) ≃ₜ (ℝₗ
     Φ.symm.isOpen_image.mpr (hR₂_open_euc.preimage continuous_toEuc)
   have hΨR₂_ne : (Φ.symm '' (toEuc ⁻¹' R₂)).Nonempty := by
     rcases hR₂_ne with ⟨p, hp⟩
-    exact ⟨Φ.symm (ofEuc p), ofEuc p, by simpa [mem_preimage, toEuc_ofEuc] using hp, rfl⟩
+    exact ⟨Φ.symm (ofEuc p), ofEuc p, by simpa only [mem_preimage, toEuc_ofEuc] using hp, rfl⟩
   obtain ⟨α, β, γ, δ, hαβ, hγδ, hQ_sub⟩ :=
     exists_euc_rect_subset_of_isOpen_sorg hΨR₂_open hΨR₂_ne
   set Q : Set (ℝ × ℝ) := Ioo α β ×ˢ Ioo γ δ
@@ -1912,7 +1912,7 @@ private lemma no_sorg_homeo_D₂_to_D₁ (Φ : (ℝₗ × ℝₗ) ≃ₜ (ℝₗ
     Φ.isOpen_image.mpr (hQ_open_euc.preimage continuous_toEuc)
   have hΦQ_ne : (Φ '' (toEuc ⁻¹' Q)).Nonempty := by
     rcases hQ_ne with ⟨p, hp⟩
-    exact ⟨Φ (ofEuc p), ofEuc p, by simpa [mem_preimage, toEuc_ofEuc] using hp, rfl⟩
+    exact ⟨Φ (ofEuc p), ofEuc p, by simpa only [mem_preimage, toEuc_ofEuc] using hp, rfl⟩
   obtain ⟨x₁, x₂, y₁, y₂, hx₁₂, hy₁₂, hS_sub⟩ :=
     exists_euc_rect_subset_of_isOpen_sorg hΦQ_open hΦQ_ne
   obtain ⟨r₁, hr₁_lo, hr₁_hi⟩ := exists_rat_btwn hx₁₂
@@ -2188,7 +2188,7 @@ private theorem no_group : ¬ IsGroupwiseEmbedded slab := by
   let R (x : Q) : Z := ⟨cap x, hZ (by change cap x 0 ≤ half; simp [cap])⟩
   let E (p : Q × Q) : Z := ⟨fun i ↦ min ((cap p.2) i) (p.1 i), hZ (by
     change min (cap p.2 0) (p.1 0) ≤ half
-    exact (min_le_left _ _).trans (by simp [cap]))⟩
+    exact (min_le_left _ _).trans (by simp only [cap, ↓reduceIte, inf_le_right]))⟩
   have hR : Continuous R := cap_cont.subtype_mk _
   have hE : Continuous E := by
     apply Continuous.subtype_mk
@@ -2425,7 +2425,7 @@ theorem exists_discreteFamily_shrinking (h : QagtPartQ3.IsLocallyConvexTVS V)
       _ < q (z m) + 4 := by rw [map_neg_eq_map, map_neg_eq_map]; linarith
   refine ⟨fun n => (fun y => y - z n) ⁻¹' (O n ∩ W), z, fun n => ⟨?_, ?_, ?_⟩, ?_⟩
   · exact ((hOo n).inter hWo).preimage (continuous_id.sub continuous_const)
-  · simpa using ⟨hO0 n, hW0⟩
+  · simpa only [preimage_inter, mem_inter_iff, mem_preimage, sub_self] using ⟨hO0 n, hW0⟩
   · intro y hy
     have := hOU n (w n (B n)) (hwO n (B n)) (y - z n) hy.1
     simp only [mem_preimage] at this
@@ -2434,7 +2434,7 @@ theorem exists_discreteFamily_shrinking (h : QagtPartQ3.IsLocallyConvexTVS V)
     abel
   · intro p
     refine ⟨(fun y => y - p) ⁻¹' W, hWo.preimage (continuous_id.sub continuous_const),
-      by simpa using hW0, ?_⟩
+      by simpa only [mem_preimage, sub_self] using hW0, ?_⟩
     rintro i j ⟨a, hap, hai⟩ ⟨b, hbp, hbj⟩
     by_contra hij
     rcases lt_or_gt_of_ne hij with hlt | hlt
@@ -2932,10 +2932,10 @@ private lemma not_normal_countableBox : ¬ @NormalSpace G countableBoxTop := by
     intro d hd α β hα hβ
     have hαC : α ∈ Call := by
       by_contra hnot
-      exact hd (hα.symm.trans (by simp [y, hnot]))
+      exact hd (hα.symm.trans (by simp only [hnot, ↓reduceDIte, y]))
     have hβC : β ∈ Call := by
       by_contra hnot
-      exact hd (hβ.symm.trans (by simp [y, hnot]))
+      exact hd (hβ.symm.trans (by simp only [hnot, ↓reduceDIte, y]))
     obtain ⟨ξ₁, hξ₁⟩ := mem_iUnion.mp hαC
     obtain ⟨ξ₂, hξ₂⟩ := mem_iUnion.mp hβC
     let ξ := max ξ₁ ξ₂
@@ -3419,7 +3419,7 @@ public theorem proved : TkachukFirstCountableLindelofExpOmegaCofinalCountableIWe
     rintro ⟨⟨x, y⟩, hxy⟩
     obtain ⟨f, hf, hfx, hfy⟩ :=
       CompletelyRegularSpace.completely_regular x {y} isClosed_singleton
-        (by simpa using hxy)
+        (by simpa only [mem_singleton_iff, ne_eq] using hxy)
     refine ⟨⟨fun t => ((f t : unitInterval) : ℝ), continuous_subtypeVal.comp hf⟩, ?_⟩
     simp only
     have : f y = 1 := hfy (mem_singleton y)
@@ -4230,7 +4230,7 @@ theorem isDiscretelyGSelective_of_crowded [CompactSpace X] [T2Space X] {p : X}
   refine ⟨i, ?_, rfl⟩
   by_contra hi
   have hNi : N ∈ Finset.range (i + 1) := Finset.mem_range.2 (by simp at hi; omega)
-  have ha0 := (hans' i).1 a (mem_biUnion hNi ⟨by simpa using haE, haW i⟩)
+  have ha0 := (hans' i).1 a (mem_biUnion hNi ⟨by simpa only [add_zero] using haE, haW i⟩)
   have hb1 := (hans' i).2 b (mem_biUnion hNi ⟨hbE, hbW i⟩)
   have hfa := hN (hEV _ haE |> hVa (by omega))
   have hfb := hN (hEV _ hbE |> hVa (by omega))

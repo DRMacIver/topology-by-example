@@ -478,7 +478,7 @@ def OnLine (u : Plane → Plane) : Prop :=
 abbrev LineMap := ↥{u : C(Plane, Plane) | OnLine u}
 
 private theorem zero_onLine : OnLine (fun _ ↦ 0) :=
-  ⟨0, 0, fun _ ↦ ⟨0, by simp [along]⟩⟩
+  ⟨0, 0, fun _ ↦ ⟨0, by simp only [along, sub_self, smul_zero, add_zero]⟩⟩
 
 local instance : Nonempty LineMap := ⟨⟨⟨_, continuous_const⟩, zero_onLine⟩⟩
 
@@ -982,7 +982,7 @@ theorem chi_Iio_mem_neOneBelow_iff {α ℓ : OmegaOne} : chi (Iio α) ∈ neOneB
   constructor
   · rintro ⟨i, hi, hne⟩
     rw [chi_apply_pure] at hne
-    exact (not_lt.1 fun h ↦ hne (by simp [h])).trans_lt hi
+    exact (not_lt.1 fun h ↦ hne (by simp only [mem_Iio, h, ↓reduceIte])).trans_lt hi
   · exact fun h ↦ ⟨α, h, by rw [chi_apply_pure]; simp⟩
 
 /-- An ultrafilter containing every final segment, hence in `tail`. -/
@@ -1105,7 +1105,7 @@ theorem cutoff [T35Space B] (D : Finset B) (U : Set B) (hU : IsOpen U) (hD : ↑
     exact ⟨Finset.prod_nonneg fun d _ ↦ (f d x).property.1,
       Finset.prod_le_one₀ (fun d _ ↦ (f d x).property.1) fun d _ ↦ (f d x).property.2⟩
   · intro x hx
-    exact Finset.prod_eq_zero hx (by simp [h0 x hx])
+    exact Finset.prod_eq_zero hx (by simp only [h0 x hx, Icc.coe_zero])
   · intro x hx
     exact Finset.prod_eq_one fun d hd ↦ by simp only [h1 d hd (show x ∈ Uᶜ from hx), Pi.one_apply,
         Icc.coe_one]
@@ -1118,12 +1118,12 @@ theorem finite_control [T35Space A] (e : CpSpace B ≃ₜ CpSpace A) (hδ : 0 < 
       ∃ g ∈ small (R : Set B) δ, ∀ b ∉ U, b ∈ bad e g := by
   obtain ⟨D, hD⟩ := finite_agreement (e.isOpenMap _ (isOpen_small R δ))
     (show e (zero B) ∈ e '' small (R : Set B) δ from
-      ⟨zero B, fun _ _ ↦ by simpa [zero] using hδ, rfl⟩)
+      ⟨zero B, fun _ _ ↦ by simpa only [zero, abs_zero] using hδ, rfl⟩)
   refine ⟨D, fun U hU hDU ↦ ?_⟩
   obtain ⟨v, hv, _, hz, ho⟩ := cutoff D U hU hDU
   let g : CpSpace A := ⟨fun x ↦ (e (zero B)).val x + 2 * v x,
     (e (zero B)).property.add (continuous_const.mul hv)⟩
-  obtain ⟨f, hf, hfg⟩ := hD g (fun x hx ↦ by simp [g, hz x hx])
+  obtain ⟨f, hf, hfg⟩ := hD g (fun x hx ↦ by simp only [hz x hx, mul_zero, add_zero, g])
   refine ⟨f, hf, fun b hb ↦ ?_⟩
   change 1 < |(e f).val b - (e (zero B)).val b|
   rw [hfg]
@@ -1151,7 +1151,7 @@ theorem force_extra [T35Space B] (hδ : 0 < δ) {R : Finset B}
       · exact Or.inr (hf z h)
       · exact Or.inl (hDW (Finset.mem_sdiff.mpr ⟨hz, h⟩)))
   let g : CpSpace B := ⟨fun x ↦ f.val x * (1 - v x), f.property.mul (continuous_const.sub hv)⟩
-  refine ⟨g, hd g (fun x hx ↦ by simp [g, h0 x hx]), fun b hb ↦ ?_⟩
+  refine ⟨g, hd g (fun x hx ↦ by simp only [h0 x hx, sub_zero, mul_one, g]), fun b hb ↦ ?_⟩
   by_cases h : |f.val b| < δ
   · change |f.val b * (1 - v b)| < δ
     rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr (vb b).2)]
@@ -1784,13 +1784,13 @@ public theorem resolution [T35Space Y] {q : (ℕ → ℕ) → Y} (hq : Continuou
       · subst z
         simp only [h₀, mul_zero, f]
       · simp only [hcut z hz hzx, zero_mul, f]
-    have hlo := hlow y f (by simpa [f, h₁] using hy)
+    have hlo := hlow y f (by simpa only [h₁, mul_one, f] using hy)
     obtain ⟨t, hT, hpt⟩ := ht p le_rfl
     have hx' := hx t hT p hpt
     have hy'' := hy' t hT p hpt
     cases hd : t.2
     · norm_num [mark, hd, hp, hlo] at hy''
-    · exact hhi.not_gt (by simpa [mark, hd, hp] using hx')
+    · exact hhi.not_gt (by simpa only [mark, hd, ↓reduceIte, comp_apply, hp] using hx')
 
 end TopologyByExample.OpenProblems.AnalyticHost
 
@@ -2206,7 +2206,7 @@ theorem not_isSubmetacompact : ¬ IsSubmetacompact (CpSpace BetaOmegaOne) := by
       |>.insert (ℓ (a j b) (sch j))).bddAbove
     obtain ⟨c, hc⟩ := exists_gt u
     exact ⟨c, (hu (by simp)).trans_lt hc, (hu (by simp)).trans_lt hc, (hu (by simp)).trans_lt hc,
-      fun x hx ↦ (hu (by simp [hx])).trans_lt hc⟩
+      fun x hx ↦ (hu (by simp only [mem_insert_iff, SetLike.mem_coe, hx, or_true])).trans_lt hc⟩
   choose nxt hnxt using hnext
   let b : ℕ → OmegaOne := fun j ↦ Nat.rec b₀ (fun j bj ↦ nxt j bj) j
   have hbs : ∀ j, b (j + 1) = nxt j (b j) := fun _ ↦ rfl
@@ -2451,7 +2451,7 @@ theorem character_stratum [T35Space A] [T35Space B] (e : CpSpace B ≃ₜ CpSpac
       apply ih
       rw [Finset.card_insert_of_notMem hy]
       omega
-  obtain ⟨I, hi, V, hv, h⟩ := aux n ∅ (by simp)
+  obtain ⟨I, hi, V, hv, h⟩ := aux n ∅ (by simp only [Finset.card_empty, zero_add])
   refine ⟨I, hi, V, hv, fun O ho hO ↦ ?_⟩
   obtain ⟨i, U, -, -, ht⟩ := h O ho hO
   refine ⟨i, ?_⟩
@@ -2581,7 +2581,7 @@ theorem sigma_of_homeo [T35Space A] [Nonempty B] [SigmaCompactSpace B]
     obtain ⟨k, hk⟩ := exists_mem_compactCovering z
     refine mem_iUnion.mpr ⟨(m, F.card, k), z, hk, hw.mono ?_⟩
     intro x hx
-    exact ⟨F.equivFin ⟨x, hx⟩, by simp [z]⟩
+    exact ⟨F.equivFin ⟨x, hx⟩, by simp only [Equiv.symm_apply_apply, z]⟩
   refine ⟨he ▸ isSigmaCompact_iUnion S fun i ↦ ?_⟩
   exact (compact_supported e (by positivity) (isCompact_compactCovering _ _)).isSigmaCompact
 
@@ -3641,7 +3641,7 @@ private theorem cover (hl : ∀ s : Set X, IsLindelof s) {s : Set X} (hs : ¬ Sm
   obtain ⟨ι, U, ho, hc, hn⟩ := hnc
   have hne : K.Nonempty := by
     by_contra! h
-    exact hn ∅ (by simp [h])
+    exact hn ∅ (by simp only [h, Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl])
   obtain ⟨x₀, hx₀⟩ := hne
   obtain ⟨i₀, -⟩ := mem_iUnion.mp (hc hx₀)
   have aux (x : X) : ∃ i, x ∈ U i ∪ Kᶜ := by

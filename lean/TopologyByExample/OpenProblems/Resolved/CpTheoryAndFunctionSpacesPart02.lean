@@ -133,8 +133,8 @@ theorem K_countable : K.Countable := by
     if x.2.2 then ((Ici (x.2.1 : ℝ), Iic (x.1 : ℝ)) : Set ℝ × Set ℝ)
     else (Iic (x.1 : ℝ), Ici (x.2.1 : ℝ)))).mono ?_
   rintro P ⟨p, q, -, rfl | rfl⟩
-  · exact ⟨(p, q, false), by simp⟩
-  · exact ⟨(p, q, true), by simp⟩
+  · exact ⟨(p, q, false), by simp only [Bool.false_eq_true, ↓reduceIte]⟩
+  · exact ⟨(p, q, true), by simp only [↓reduceIte]⟩
 
 theorem K_props {P : Set ℝ × Set ℝ} (hP : P ∈ K) :
     IsClosed P.1 ∧ IsClosed P.2 ∧ Disjoint P.1 P.2 := by
@@ -1855,7 +1855,7 @@ private theorem point_bad (P : Set (StoneCech Y)) (disj : ∀ y, stoneCechUnit y
     let t : C(StoneCech Y, I) := ⟨fun z ↦ ⟨s z, sr z⟩, s.continuous.subtype_mk _⟩
     have t1 : t p = 1 := Subtype.ext (s1 (mem_singleton p))
     refine ⟨t, fun h ↦ ?_⟩
-    have h1 := h.2 (by simpa [t1] using hd)
+    have h1 := h.2 (by simpa only [t1, Icc.coe_one, sub_self, Rat.cast_pos] using hd)
     have short := force (rawBlend u v t) (fun y hy ↦ by
       have h0 : t (stoneCechUnit y) = 0 := Subtype.ext (s0 ⟨y, hy, rfl⟩)
       simpa [rawBlend, h0] using hpos)
@@ -2062,8 +2062,8 @@ theorem actual_matching_frames {A : Set (CpSpace X)} {B : Set (CpSpace Y)}
     rwa [← hb, e.symm_apply_apply]
   let G (b : B) : A := ⟨_, inv b⟩
   have sec : RightInverse G H := fun b ↦ Subtype.ext (e.apply_symm_apply b.val)
-  let z : B := ⟨cpConst 0, by simpa using bd.base.const 0⟩
-  let two : B := ⟨cpConst 2, by simpa using bd.base.const 2⟩
+  let z : B := ⟨cpConst 0, by simpa only [Rat.cast_zero] using bd.base.const 0⟩
+  let two : B := ⟨cpConst 2, by simpa only [Rat.cast_ofNat] using bd.base.const 2⟩
   let m (k : ℕ) : CpSpace X := cpConst ((k : ℝ) + 2)
   have mA (k : ℕ) : m k ∈ A := by simpa only [Rat.cast_add, Rat.cast_natCast,
       Rat.cast_ofNat] using ac.base.const ((k : ℚ) + 2)
@@ -2118,8 +2118,8 @@ theorem from_frames {A : Set (CpSpace X)} {B : Set (CpSpace Y)}
   obtain ⟨R, cl, one, rev, cov⟩ := matching_of_points P Q H F hits
   have : Countable A := ca.to_subtype
   have : Countable B := cb.to_subtype
-  have : Nonempty B := ⟨⟨cpConst 0, by simpa using bd.base.const 0⟩⟩
-  have : Nonempty A := ⟨⟨cpConst 0, by simpa using ac.base.const 0⟩⟩
+  have : Nonempty B := ⟨⟨cpConst 0, by simpa only [Rat.cast_zero] using bd.base.const 0⟩⟩
+  have : Nonempty A := ⟨⟨cpConst 0, by simpa only [Rat.cast_zero] using ac.base.const 0⟩⟩
   obtain ⟨f, sur⟩ := exists_surjective_nat (LCode A × ℕ × LCode B)
   refine ⟨R ∘ f, fun j ↦ cl (f j), fun j ↦ one (f j), fun j ↦ rev (f j), fun y ↦ ?_⟩
   obtain ⟨j, x, hx⟩ := cov (point D y)

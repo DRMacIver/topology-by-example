@@ -507,9 +507,9 @@ private theorem generic_arcs {Y : Type} [TopologicalSpace Y] (f : ℝ → Y)
         intro t ht
         by_contra hn
         simp only [mem_insert_iff, mem_singleton_iff, not_or] at hn
-        exact ht (show p t ∈ U by simpa [p, hn.1, hn.2] using hg U ho hu (r t))
+        exact ht (show p t ∈ U by simpa only [hn.1, ↓reduceIte, hn.2, p] using hg U ho hu (r t))
       exact ((finite_singleton (1 : I)).insert 0 |>.subset hs).isClosed
-    refine ⟨⟨⟨p, hp⟩, by simp [p], by simp [p]⟩, ?_⟩
+    refine ⟨⟨⟨p, hp⟩, by simp only [↓reduceIte, p], by simp only [one_ne_zero, ↓reduceIte, p]⟩, ?_⟩
     intro t u e
     change p t = p u at e
     unfold p at e
@@ -1020,7 +1020,7 @@ private lemma puncturedCone_locallyRelativelyCompact :
 private def coneScale (s : unitInterval) : ConeOmegaOne → ConeOmegaOne :=
   Quotient.lift (fun p ↦ qmk (p.1, s * p.2)) fun p q h ↦ by
     rcases h with ⟨hp, hq⟩ | ⟨h1, h2⟩
-    · exact qmk_eq_iff.mpr (Or.inl ⟨by simp [hp], by simp [hq]⟩)
+    · exact qmk_eq_iff.mpr (Or.inl ⟨by simp only [hp, mul_zero], by simp only [hq, mul_zero]⟩)
     · exact qmk_eq_iff.mpr (Or.inr ⟨h1, by rw [h2]⟩)
 
 private lemma eq_one_of_mul_eq_one {a b : unitInterval} (h : a * b = 1) : b = 1 :=
@@ -1067,7 +1067,7 @@ private lemma puncturedCone_contractible : ContractibleSpace PuncturedConeOmegaO
       rcases q with ⟨q, hne⟩
       refine Quotient.inductionOn q (fun ⟨x, t⟩ _ ↦ ?_) hne
       apply Subtype.ext
-      exact qmk_eq_iff.mpr (Or.inl ⟨by simp, rfl⟩)
+      exact qmk_eq_iff.mpr (Or.inl ⟨by simp only [zero_mul], rfl⟩)
     map_one_left := fun q ↦ by
       rcases q with ⟨q, hne⟩
       refine Quotient.inductionOn q (fun ⟨x, t⟩ _ ↦ ?_) hne
@@ -1097,8 +1097,8 @@ private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedS
         · exact hb (qmk_eq_iff.mpr (Or.inr ⟨hy, eq_one_of_mul_eq_one hus⟩))⟩
     refine ⟨⟨⟨γ, Continuous.subtype_mk (continuous_quot_mk.comp
       (continuous_const.prodMk (continuous_id.mul continuous_const))) _⟩,
-      Subtype.ext (qmk_eq_iff.mpr (Or.inl ⟨by simp, rfl⟩)),
-      Subtype.ext (qmk_eq_iff.mpr (Or.inr ⟨rfl, by simp⟩))⟩, ?_⟩
+      Subtype.ext (qmk_eq_iff.mpr (Or.inl ⟨by simp only [zero_mul], rfl⟩)),
+      Subtype.ext (qmk_eq_iff.mpr (Or.inr ⟨rfl, by simp only [one_mul]⟩))⟩, ?_⟩
     intro u₁ u₂ hu
     have hval := congrArg (fun p : PuncturedConeOmegaOne ↦ (coneHeight p.val : ℝ)) hu
     change (u₁ : ℝ) * (s : ℝ) = (u₂ : ℝ) * (s : ℝ) at hval
@@ -1113,7 +1113,7 @@ private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedS
           · exact ha (qmk_eq_iff.mpr (Or.inr ⟨hx, eq_one_of_mul_eq_one hut⟩))⟩
       refine ⟨⟨⟨γ, Continuous.subtype_mk (continuous_quot_mk.comp
         (continuous_const.prodMk (unitInterval.continuous_symm.mul continuous_const))) _⟩,
-        Subtype.ext (qmk_eq_iff.mpr (Or.inr ⟨rfl, by simp⟩)),
+        Subtype.ext (qmk_eq_iff.mpr (Or.inr ⟨rfl, by simp only [unitInterval.symm_zero, one_mul]⟩)),
         Subtype.ext (qmk_eq_iff.mpr (Or.inl ⟨by simp, rfl⟩))⟩, ?_⟩
       intro u₁ u₂ hu
       have hval := congrArg (fun p : PuncturedConeOmegaOne ↦ (coneHeight p.val : ℝ)) hu

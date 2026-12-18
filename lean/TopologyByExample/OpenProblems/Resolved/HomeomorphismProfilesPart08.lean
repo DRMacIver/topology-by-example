@@ -481,7 +481,7 @@ private theorem step_cover (H : OmegaOneCogData) (st : H.State) (x : H.G) :
   · exact ⟨st, st.extends_refl, hx, rfl⟩
   · have hdisj : ∀ g : H.A, x * g.val ∉ st.dom := fun g hm ↦ by
       have := st.dom_A (x * g.val) hm g⁻¹
-      exact hx (by simpa [mul_assoc] using this)
+      exact hx (by simpa only [InvMemClass.coe_inv, mul_assoc, mul_inv_cancel, mul_one] using this)
     let newDom : Set H.G := st.dom ∪ (fun g : H.A ↦ x * g.val) '' univ
     refine ⟨{
       dom := newDom
@@ -489,7 +489,7 @@ private theorem step_cover (H : OmegaOneCogData) (st : H.State) (x : H.G) :
       dom_A := fun y hy g ↦ by
         rcases hy with hy | ⟨g₀, _, rfl⟩
         · exact Or.inl (st.dom_A y hy g)
-        · exact Or.inr ⟨g₀ * g, mem_univ _, by simp [mul_assoc]⟩
+        · exact Or.inr ⟨g₀ * g, mem_univ _, by simp only [Subgroup.coe_mul, mul_assoc]⟩
       val := st.val
       one_mem := Or.inl st.one_mem
       val_one := st.val_one
@@ -712,7 +712,7 @@ private theorem extend_right_cosets (H : OmegaOneCogData) (st : H.State) (T C : 
         · rw [hval_nohit _ hh (hC_notD v hv' g₀)] at hv; exact absurd hv (by decide)
   }, ⟨fun v hv ↦ Or.inl (Or.inl hv), hval_old⟩,
     fun t ht ↦ ⟨Or.inl (Or.inr (mem_biUnion ht ⟨1, mem_univ _, mul_one _⟩)), by
-      simpa [mul_one] using hval_hit t ht 1 (H.goodN_one N)⟩,
+      simpa only [OneMemClass.coe_one, mul_one] using hval_hit t ht 1 (H.goodN_one N)⟩,
     fun v hv ↦ ⟨Or.inr (mem_biUnion hv ⟨1, mem_univ _, mul_one _⟩), hval_C v hv⟩⟩
 
 /-- Generic left-coset extension for `step_t2` and `step_sep`. -/
@@ -875,7 +875,7 @@ private theorem extend_left_cosets (H : OmegaOneCogData) (st : H.State) (T : Fin
         · rw [hval_nohit _ hh (hnotD x₀ hx₀ g₀)] at hv; exact absurd hv (by decide)
   }, ⟨subset_union_left, hval_old⟩,
     fun x hx ↦ ⟨Or.inr (mem_biUnion hx ⟨1, mem_univ _, mul_one _⟩), by
-      simpa [mul_one] using hval_hit x hx 1 (H.goodN_one N)⟩⟩
+      simpa only [OneMemClass.coe_one, mul_one] using hval_hit x hx 1 (H.goodN_one N)⟩⟩
 
 private theorem step_sep (H : OmegaOneCogData) (st : H.State) {x y z : H.G}
     (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (hno : ¬H.Touch x y z) :
@@ -914,10 +914,10 @@ private theorem step_sep (H : OmegaOneCogData) (st : H.State) {x y z : H.G}
           · exact (h2' rfl).elim
           · rfl
       subst h1; subst h2; subst h3; exact hno ht)
-  obtain ⟨hxD, hxV⟩ := hres x (by simp [T])
+  obtain ⟨hxD, hxV⟩ := hres x (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or, T])
   obtain ⟨hyD, hyV⟩ := hres y (by simp [T])
-  obtain ⟨hzD, hzV⟩ := hres z (by simp [T])
-  exact ⟨st', t, hext, hxD, hyD, hzD, hxV.trans (by simp [target]),
+  obtain ⟨hzD, hzV⟩ := hres z (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true, T])
+  exact ⟨st', t, hext, hxD, hyD, hzD, hxV.trans (by simp only [Fin.isValue, ↓reduceIte, target]),
     hyV.trans (by simp [target, hxy.symm]), hzV.trans (by simp [target, hxz.symm, hyz.symm])⟩
 
 private theorem step_t2 (H : OmegaOneCogData) (st : H.State) {x y : H.G} (hxy : x ≠ y) :
@@ -935,10 +935,10 @@ private theorem step_t2 (H : OmegaOneCogData) (st : H.State) {x y : H.G} (hxy : 
       · exact legal_sing2)
     (fun _ _ _ _ _ _ _ _ _ hr _ ↦ by
       dsimp only [target] at hr; split_ifs at hr <;> exact absurd hr (by decide))
-  obtain ⟨hxD, hxV⟩ := hres x (by simp [T])
-  obtain ⟨hyD, hyV⟩ := hres y (by simp [T])
-  exact ⟨st', t, hext, hxD, hyD, hxV.trans (by simp [target]),
-    hyV.trans (by simp [target, hxy.symm])⟩
+  obtain ⟨hxD, hxV⟩ := hres x (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or, T])
+  obtain ⟨hyD, hyV⟩ := hres y (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true, T])
+  exact ⟨st', t, hext, hxD, hyD, hxV.trans (by simp only [Fin.isValue, ↓reduceIte, target]),
+    hyV.trans (by simp only [Fin.isValue, hxy.symm, ↓reduceIte, target])⟩
 
 private theorem step_cover_finset (H : OmegaOneCogData) (st : H.State) (F : Finset H.G) :
     ∃ st' : H.State, st.Extends st' ∧ (∀ u ∈ F, u ∈ st'.dom) ∧ st'.val = st.val := by
@@ -1053,12 +1053,12 @@ private theorem step_close (H : OmegaOneCogData) (st : H.State) (z x : H.G)
         · simp only [target, hT3, ite_false] at hr
           have h3 := (three_mem_pick1_iff _).mp hr
           exact st0.compat _ _ _ ((H.touch_right z _ _ _).mpr ht)
-            (hsub_z u1 hp) (hsub_z u2 hq) (by simp [h3])
+            (hsub_z u1 hp) (hsub_z u2 hq) (by simp only [h3, Fin.isValue, Finset.mem_singleton])
             (Or.inr (Or.inr (Or.inr (Or.inr h3))))
       · simp only [target, hT2, ite_false] at hq
         have h2 := (two_mem_pick1_iff _).mp hq
         exact st0.compat _ _ _ ((H.touch_right z _ _ _).mpr ht)
-          (hsub_z u1 hp) (by simp [h2]) (hsub_z u3 hr)
+          (hsub_z u1 hp) (by simp only [h2, Fin.isValue, Finset.mem_singleton]) (hsub_z u3 hr)
           (Or.inr (Or.inl (Or.inr (Or.inl h2))))
     · simp only [target, hT1, ite_false] at hp
       have h0 := (zero_mem_pick1_iff _).mp hp
@@ -2266,7 +2266,7 @@ private theorem sumUnit_homeo_inl (e : @Homeomorph (H.G ⊕ Unit) (H.G ⊕ Unit)
       cases u
       have := congrArg e h
       rw [e.apply_symm_apply, he_inr] at this
-      exact absurd this (by simp)
+      exact absurd this (by simp only [reduceCtorEq, not_false_eq_true])
   let f : H.G ≃ₜ H.G :=
     { toFun := fun x ↦ (hres x).choose
       invFun := fun y ↦ (hres_inv y).choose
@@ -2335,14 +2335,14 @@ private theorem sumFin2_homeo_split (e : @Homeomorph (H.G ⊕ Fin 2) (H.G ⊕ Fi
     | inr j =>
       have := e.injective (h.trans ((hinr (σ.symm j)).choose_spec.trans
         (congrArg Sum.inr (σ.apply_symm_apply j))).symm)
-      exact absurd this (by simp)
+      exact absurd this (by simp only [reduceCtorEq, not_false_eq_true])
   have hres_inv : ∀ y : H.G, ∃ x : H.G, e.symm (Sum.inl y) = Sum.inl x := fun y ↦ by
     cases h : e.symm (Sum.inl y) with
     | inl x => exact ⟨x, rfl⟩
     | inr i =>
       have h1 := congrArg e h
       rw [e.apply_symm_apply, (hinr i).choose_spec] at h1
-      exact absurd h1 (by simp)
+      exact absurd h1 (by simp only [reduceCtorEq, not_false_eq_true])
   let f : H.G ≃ₜ H.G :=
     { toFun := fun x ↦ (hres x).choose
       invFun := fun y ↦ (hres_inv y).choose
@@ -2466,7 +2466,7 @@ private theorem sumUnit_properties :
       Topology.IsClosedEmbedding.inl.isClosed_range
     have hK : IsCompact (range (Sum.inl : H.G → H.G ⊕ Unit)) := hcl.isCompact
     have hG : IsCompact (univ : Set H.G) :=
-      Topology.IsEmbedding.inl.isCompact_iff.mpr (by simpa [image_univ] using hK)
+      Topology.IsEmbedding.inl.isCompact_iff.mpr (by simpa only [image_univ] using hK)
     exact P.seq_not_compact ⟨hG⟩
   have hnot_met : ¬MetrizableSpace (H.G ⊕ Unit) := fun hm ↦
     P.seq_not_metrizable ((Topology.IsEmbedding.inl (X := H.G) (Y := Unit)).metrizableSpace)
@@ -2741,7 +2741,7 @@ private theorem sumFin2_properties :
       Topology.IsClosedEmbedding.inl.isClosed_range
     have hK : IsCompact (range (Sum.inl : H.G → H.G ⊕ Fin 2)) := hcl.isCompact
     have hG : IsCompact (univ : Set H.G) :=
-      Topology.IsEmbedding.inl.isCompact_iff.mpr (by simpa [image_univ] using hK)
+      Topology.IsEmbedding.inl.isCompact_iff.mpr (by simpa only [image_univ] using hK)
     exact P.seq_not_compact ⟨hG⟩
   have hnot_met : ¬MetrizableSpace (H.G ⊕ Fin 2) := fun hm ↦
     P.seq_not_metrizable ((Topology.IsEmbedding.inl (X := H.G) (Y := Fin 2)).metrizableSpace)
@@ -2854,7 +2854,7 @@ private theorem sumFin2_properties :
           obtain ⟨_, σ, _, hr⟩ := P.sumFin2_homeo_split h; exact ⟨σ i, (hr i).symm⟩
         · rintro ⟨j, rfl⟩
           exact ⟨liftGS 1 (Equiv.swap i j), by
-            change Sum.inr (Equiv.swap i j i) = Sum.inr j; simp⟩
+            change Sum.inr (Equiv.swap i j i) = Sum.inr j; simp only [Equiv.swap_apply_left]⟩
       rw [heq]; exact Topology.IsOpenEmbedding.inr.isOpen_range
   have hnot_hfpp : ¬HomeomorphismFixedPointProperty (H.G ⊕ Fin 2) := fun ⟨hf⟩ ↦ by
     have := H.uncountable_G; obtain ⟨g, hg1⟩ := exists_ne (1 : H.G)
@@ -3074,12 +3074,12 @@ private theorem abTouch_diff_cases (_h10 : (1 : R) ≠ 0) {v w : AbSumW1 R}
     rw [hv, hg, neg_add_cancel, zero_add]
   · right; right; right; right; right
     have hg : g = -(abE R α + abE R β + abE R γ) :=
-      eq_neg_of_add_eq_zero_left (by simpa [add_assoc] using h0.symm)
+      eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using h0.symm)
     refine ⟨α, β, γ, hαβ, hβγ, by rw [hv, hg], ?_⟩
     rw [hw, hg]; abel
   · right; right; right; left
     have hg : g = -(abE R α + abE R β + abE R γ) :=
-      eq_neg_of_add_eq_zero_left (by simpa [add_assoc] using h0.symm)
+      eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using h0.symm)
     refine ⟨α, β, γ, hαβ, hβγ, ?_, by rw [hw, hg]⟩
     rw [hv, hg]; abel
 
@@ -3248,7 +3248,7 @@ private theorem abTouch_uncountable_deg_iff (h10 : (1 : R) ≠ 0) (v : AbSumW1 R
         exact h10 h2
       have hmem : ∀ γ : Set.Ioi β, emb γ ∈ {w : AbSumW1 R | abTouch R 1 v w} := fun γ ↦ by
         have hv' : v = Multiplicative.ofAdd (abE R α) :=
-          Multiplicative.toAdd.injective (by simpa using hv)
+          Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using hv)
         rw [hv']
         exact abTouch_mk R h10 hαβ γ.property
       exact w1_Ioi_uncountable β (by
@@ -3277,7 +3277,7 @@ private theorem abTouch_uncountable_deg_iff (h10 : (1 : R) ≠ 0) (v : AbSumW1 R
         have hmul1 : Multiplicative.ofAdd (-abE R α) * (1 : AbSumW1 R) = v := by
           rw [mul_one, hv']
         have hmul2 : Multiplicative.ofAdd (-abE R α) * Multiplicative.ofAdd (abE R α) = 1 :=
-          Multiplicative.toAdd.injective (by simp)
+          Multiplicative.toAdd.injective (by simp only [ofAdd_neg, inv_mul_cancel, toAdd_one])
         have hmul3 : Multiplicative.ofAdd (-abE R α) *
             Multiplicative.ofAdd (abE R α + abE R β + abE R γ.val) = emb γ :=
           Multiplicative.toAdd.injective (by simp [emb, add_assoc])
@@ -3334,7 +3334,7 @@ private theorem abTouch_neg_e_iff (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1) 
     have h1 : Multiplicative.ofAdd (-abE R α) * (1 : AbSumW1 R) =
         Multiplicative.ofAdd (-abE R α) := mul_one _
     have h2 : Multiplicative.ofAdd (-abE R α) * Multiplicative.ofAdd (abE R α) = 1 :=
-      Multiplicative.toAdd.injective (by simp)
+      Multiplicative.toAdd.injective (by simp only [ofAdd_neg, inv_mul_cancel, toAdd_one])
     have h3 : Multiplicative.ofAdd (-abE R α) *
         Multiplicative.ofAdd (abE R α + abE R β + abE R γ) = w :=
       Multiplicative.toAdd.injective (by simp [hw, add_assoc])
@@ -3363,7 +3363,7 @@ private theorem abTouch_pos_e_deg1 (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
         Finsupp.single_apply] at h1
       split_ifs at h1 with h
       · exact (h1m1 h1).elim
-      · exact (h10 (by simpa using h1)).elim
+      · exact (h10 (by simpa only [neg_zero] using h1)).elim
     · have hc := congrArg (fun f : OmegaOne →₀ R ↦ f.support.card) hv
       simp only [toAdd_ofAdd, ab_supp_e R h10 α, Finset.card_singleton,
         ab_card_sum2 R h10 hβγ] at hc; omega
@@ -3405,7 +3405,7 @@ private theorem abTouch_pos_e_deg1 (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
         · exact ((hαβ.trans hβγ).ne h).elim
         · exact (((hαβ.trans hβγ).trans hαβ').ne h).elim
         · exact ((((hαβ.trans hβγ).trans hαβ').trans hβγ').ne h).elim
-    exact Multiplicative.toAdd.injective (by simpa [hαeq] using hu')
+    exact Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd, hαeq] using hu')
   · exfalso
     have hval := DFunLike.congr_fun (hw'.symm.trans hv) α
     simp only [Finsupp.add_apply, Finsupp.neg_apply, abE, Finsupp.single_eq_same,
@@ -3477,7 +3477,7 @@ private theorem abTouch_rigid (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
         obtain ⟨α, hv | hv⟩ := (abTouch_uncountable_deg_iff R h10 v).mp hunc
         · exfalso
           have hv' : v = Multiplicative.ofAdd (abE R α) :=
-            Multiplicative.toAdd.injective (by simpa using hv)
+            Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using hv)
           rw [hv'] at hvw
           exact hne ((abTouch_pos_e_deg1 R h10 h1m1 α hvw hwu1).trans
             (abTouch_pos_e_deg1 R h10 h1m1 α hvw hwu2).symm)
@@ -3589,7 +3589,7 @@ private theorem abTouch_rigid (h10 : (1 : R) ≠ 0) (h1m1 : (1 : R) ≠ -1)
     intro g α
     have h1 := hstep (g * Multiplicative.ofAdd (abE R α)) α
     have hcancel : g * Multiplicative.ofAdd (abE R α) * Multiplicative.ofAdd (-abE R α) = g :=
-      Multiplicative.toAdd.injective (by simp)
+      Multiplicative.toAdd.injective (by simp only [ofAdd_neg, mul_inv_cancel_right])
     rw [hcancel] at h1
     have h2 := congrArg (· * Multiplicative.ofAdd (abE R α)) h1
     simpa only [ofAdd_neg, mul_assoc, inv_mul_cancel, mul_one] using h2.symm
@@ -3686,7 +3686,7 @@ private theorem zmod2_W_iff (α : OmegaOne) (w : AbSumW1 (ZMod 2)) :
             Multiplicative.ofAdd (abE (ZMod 2) a) := by rw [mul_one, zmod2_neg_eq]
         have h2 : Multiplicative.ofAdd (-abE (ZMod 2) a) *
             Multiplicative.ofAdd (abE (ZMod 2) a) = 1 :=
-          Multiplicative.toAdd.injective (by simp)
+          Multiplicative.toAdd.injective (by simp only [ofAdd_neg, inv_mul_cancel, toAdd_one])
         have h3 : Multiplicative.ofAdd (-abE (ZMod 2) a) *
             Multiplicative.ofAdd (abE (ZMod 2) a + abE (ZMod 2) β + abE (ZMod 2) γ) = u :=
           Multiplicative.toAdd.injective (by simp [hu, add_assoc])
@@ -3795,9 +3795,9 @@ private theorem b2Touch_struct_ge2 (φ : AbSumW1 (ZMod 2) ≃ AbSumW1 (ZMod 2))
     rw [abTouch_uncountable_deg_iff (ZMod 2) h10 v]
     constructor
     · rintro ⟨α, h | h⟩
-      · exact ⟨α, Multiplicative.toAdd.injective (by simpa using h)⟩
+      · exact ⟨α, Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using h)⟩
       · rw [zmod2_neg_eq] at h; exact ⟨α, Multiplicative.toAdd.injective (by simpa using h)⟩
-    · rintro ⟨α, rfl⟩; exact ⟨α, Or.inl (by simp)⟩
+    · rintro ⟨α, rfl⟩; exact ⟨α, Or.inl (by simp only [toAdd_ofAdd])⟩
   have hmap : ∀ α : OmegaOne, ∃ β : OmegaOne,
       φ (Multiplicative.ofAdd (abE (ZMod 2) α)) = Multiplicative.ofAdd (abE (ZMod 2) β) := by
     intro α
@@ -4216,7 +4216,7 @@ private def abBlkA (n : ℕ) : abBlkSubgroup R :=
          rintro ⟨j', heq⟩; exact hmn (blk_inj heq).1
        have h0 : ¬∃ j' : Fin 4, blk m 0 = blk n j' := by
          rintro ⟨j', heq⟩; exact hmn (blk_inj heq).1
-       simp [h1, h0]⟩
+       simp only [h1, ↓reduceIte, Fin.isValue, h0]⟩
 
 private theorem abBlkA_apply (n m : ℕ) (j : Fin 4) :
     Multiplicative.toAdd (abBlkA R n).val (blk m j) = if m = n then (1 : R) else 0 := by
@@ -4678,7 +4678,7 @@ end AbSumW1
 uncountable abelian nontorsion discrete compact-open homeomorphism group (`ω₁ →₀ ℤ`) and vacuous
 `CDH`. -/
 public theorem op6211 : HomeomorphismProfile00010110011100101101000 := by
-  let H := AbSumW1CogData ℤ (by decide) (fun k ↦ ⟨k, by simp⟩)
+  let H := AbSumW1CogData ℤ (by decide) (fun k ↦ ⟨k, by simp only [Int.cast_eq]⟩)
     (fun _ hf hf1 ↦ abTouch_rigid ℤ (by decide) (by decide) (fun k ↦ ⟨k, by simp⟩) hf hf1)
   obtain ⟨P⟩ := H.exists_paint
   have hcomm : ∀ x y : H.G, x * y = y * x := fun x y ↦ by

@@ -337,7 +337,7 @@ private theorem start [Finite G] [Nontrivial G] : Detected hq 0 g := by
   rw [h, map_add, aug_d, zero_add, aug_norm, nsmul_eq_mul] at ha
   have hdiv : (Fintype.card G : ℤ) ∣ 1 := ⟨_, ha.symm⟩
   have hn := Int.natCast_dvd_natCast.mp (show (Fintype.card G : ℤ) ∣ (↑(1 : ℕ) : ℤ) by
-    simpa using hdiv)
+    simpa only [Nat.cast_one] using hdiv)
   exact (Fintype.one_lt_card (α := G)).ne' (Nat.eq_one_of_dvd_one hn)
 
 include hg in

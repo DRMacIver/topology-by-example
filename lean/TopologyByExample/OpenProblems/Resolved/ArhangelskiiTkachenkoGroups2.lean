@@ -493,7 +493,7 @@ private def bounded : Subgroup (OmegaOne → Circle) where
         hb i ((le_max_right a b).trans_lt hi), mul_one]
   inv_mem' := by
     rintro x ⟨a, ha⟩
-    exact ⟨a, fun i hi => by simp [ha i hi]⟩
+    exact ⟨a, fun i hi => by simp only [Pi.inv_apply, ha i hi, inv_one]⟩
 
 private abbrev S := ↥bounded
 private abbrev G := S × S
@@ -1174,9 +1174,9 @@ theorem separate_pair [T2Space X] {x y : X} (hne : x ≠ y) :
   obtain ⟨A, B, hA, hB, hx, hy, hd⟩ := t2_separation hne
   have ht : Continuous (fun z : G × X => z.1⁻¹ • z.2) := continuous_fst.inv.smul continuous_snd
   obtain ⟨P, U, hP, h1P, hU, hxU, hPU⟩ := mem_nhds_prod_iff'.mp
-    (ht.continuousAt (x := (1, x)) (by simpa using hA.mem_nhds hx))
+    (ht.continuousAt (x := (1, x)) (by simpa only [inv_one, one_smul] using hA.mem_nhds hx))
   obtain ⟨Q, W, hQ, h1Q, hW, hyW, hQW⟩ := mem_nhds_prod_iff'.mp
-    (ht.continuousAt (x := (1, y)) (by simpa using hB.mem_nhds hy))
+    (ht.continuousAt (x := (1, y)) (by simpa only [inv_one, one_smul] using hB.mem_nhds hy))
   refine ⟨P ∩ Q, (hP.inter hQ).mem_nhds ⟨h1P, h1Q⟩, fun V hV hc => ?_⟩
   obtain ⟨⟨a, b⟩, ⟨ha, hb⟩, z, ⟨g, hg, rfl⟩, h, hh, rfl⟩ :=
     mem_closure_iff.mp hc (U ×ˢ W) (hU.prod hW) ⟨hxU, hyW⟩
@@ -1191,7 +1191,7 @@ theorem orbit_nhds [SecondCountableTopology G] [CompactSpace X] [T2Space X]
   classical
   have ht : Continuous (fun p : G × G => p.1⁻¹ * p.2) := continuous_fst.inv.mul continuous_snd
   obtain ⟨A, B, hA, h1A, hB, h1B, hAB⟩ := mem_nhds_prod_iff'.mp
-    (ht.continuousAt (x := (1, 1)) (by simpa using hv))
+    (ht.continuousAt (x := (1, 1)) (by simpa only [inv_one, mul_one] using hv))
   let W := A ∩ B
   have hW : IsOpen W := hA.inter hB
   have h1W : (1 : G) ∈ W := ⟨h1A, h1B⟩
@@ -1591,7 +1591,7 @@ theorem stair_mem (k : ℕ) : stair k ∈ eventuallyOne :=
 theorem firstOne_stair (k : ℕ) : firstOne ⟨stair k, stair_mem k⟩ = k := by
   unfold firstOne
   rw [Nat.find_eq_iff]
-  refine ⟨by simp [stair], fun m hm => ?_⟩
+  refine ⟨by simp only [stair, lt_self_iff_false, ↓reduceIte], fun m hm => ?_⟩
   simp only [stair, hm, ite_true]
   decide
 
@@ -2189,7 +2189,7 @@ theorem isCEmbedded_of_isTychRFactorizableParatop (hG : IsParatopologicalGroup G
       ∀ a : H, (a : G) ∈ U → φ a ∈ W n := by
     intro n
     have hmem : φ ⁻¹' W n ∈ 𝓝 (1 : H) :=
-      hφ.continuousAt.preimage_mem_nhds (by simpa using hW.mem n)
+      hφ.continuousAt.preimage_mem_nhds (by simpa only [map_one] using hW.mem n)
     rw [Topology.IsInducing.subtypeVal.nhds_eq_comap, Filter.mem_comap] at hmem
     obtain ⟨u, hu, hus⟩ := hmem
     obtain ⟨U, hUu, hUo, hU1⟩ := mem_nhds_iff.mp hu
@@ -2232,13 +2232,13 @@ theorem isCEmbedded_of_isTychRFactorizableParatop (hG : IsParatopologicalGroup G
     intro g O hO
     have hmul : Continuous fun y : K => F g * y := hK.comp (continuous_const.prodMk continuous_id)
     have hO' : (fun y => F g * y) ⁻¹' O ∈ 𝓝 (1 : K) :=
-      hmul.continuousAt.preimage_mem_nhds (by simpa using hO)
+      hmul.continuousAt.preimage_mem_nhds (by simpa only [mul_one] using hO)
     obtain ⟨n, -, hn⟩ := hW.toHasBasis.mem_iff.mp hO'
     have hcont : Continuous fun x : G => p n (g⁻¹ * x) :=
       (hpc n).comp (hG.comp (continuous_const.prodMk continuous_id))
     have hnb : (fun x : G => p n (g⁻¹ * x)) ⁻¹' V n ∈ 𝓝 g :=
       hcont.continuousAt.preimage_mem_nhds
-        ((hVo n).mem_nhds (by simpa using hV1 n))
+        ((hVo n).mem_nhds (by simpa only [inv_mul_cancel, map_one] using hV1 n))
     refine Filter.mem_map.mpr (Filter.mem_of_superset hnb fun x hx => ?_)
     have hx' : p n ((s g : G)⁻¹ * s x) ∈ V n := by
       simpa only [map_mul, map_inv, hs g n, hs x n, mem_preimage] using hx
@@ -3032,13 +3032,13 @@ theorem not_isSigmaBoundedSpace [Uncountable D]
 theorem isBoundedSubset_univ {Y : Type} [TopologicalSpace Y] [CompactSpace Y] :
     IsBoundedSubset (univ : Set Y) := fun f => by
   obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn f.continuous.continuousOn
-  exact ⟨M, fun y hy => by simpa [Real.norm_eq_abs] using hM y hy⟩
+  exact ⟨M, fun y hy => by simpa only [Real.norm_eq_abs] using hM y hy⟩
 
 /-- A compact subset is bounded. -/
 theorem isBoundedSubset_of_isCompact {Y : Type} [TopologicalSpace Y] {K : Set Y}
     (hK : IsCompact K) : IsBoundedSubset K := fun f => by
   obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn f.continuous.continuousOn
-  exact ⟨M, fun y hy => by simpa [Real.norm_eq_abs] using hM y hy⟩
+  exact ⟨M, fun y hy => by simpa only [Real.norm_eq_abs] using hM y hy⟩
 
 /-- A `σ`-compact space is `σ`-bounded. -/
 theorem isSigmaBoundedSpace_of_sigmaCompactSpace {Y : Type} [TopologicalSpace Y]
@@ -4285,7 +4285,7 @@ theorem proved : SigmaDiscreteSpaceFreeGroupSigmaDiscrete := by
     rw [hprod, prod_map_factor] at heq'
     have hlen : L'.length = L.length := by
       simpa only [List.length_map] using congrArg List.length hpat
-    have hword := eq_map_of_mk_factorWord hLred heq' (by simpa using hlen)
+    have hword := eq_map_of_mk_factorWord hLred heq' (by simpa only [List.length_map] using hlen)
     have hLL : L' = L := by
       refine List.ext_getElem hlen fun i h1 h2 => ?_
       have e1 := congrArg (fun l => l[i]?) hword

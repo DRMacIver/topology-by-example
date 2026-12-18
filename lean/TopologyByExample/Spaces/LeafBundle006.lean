@@ -285,7 +285,7 @@ theorem baireSpace [T1Space X] [BaireSpace X] (hni : ¬IsOpen ({p₀} : Set X)) 
     BaireSpace (Space X p₀) := by
   let S : Set (Space X p₀) := range Space.of
   have hS_open : IsOpen S := by
-    dsimp [S]; rw [← image_univ]; exact isOpen_of_image isOpen_univ
+    dsimp only [ne_eq, S]; rw [← image_univ]; exact isOpen_of_image isOpen_univ
   have hS_dense : Dense S := by
     rw [dense_iff_inter_open]
     intro U hUo ⟨y, hyU⟩
@@ -1128,7 +1128,7 @@ private theorem isCompact_cofinite_edge {e : Edge} {U : Set Space} (hU : U ⊆ e
   rw [isCompact_iff_finite_subcover]
   intro ι O hO hcov
   rcases U.eq_empty_or_nonempty with rfl | ⟨u₀, hu₀⟩
-  · exact ⟨∅, by simp⟩
+  · exact ⟨∅, by simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, Std.le_refl]⟩
   · obtain ⟨i₀, hi₀⟩ := mem_iUnion.1 (hcov hu₀)
     have hrem : (U \ O i₀).Finite :=
       ((hO i₀).2.1 e ⟨u₀, hi₀, hU hu₀⟩).subset fun z hz ↦ ⟨hU hz.1, hz.2⟩
@@ -1267,7 +1267,7 @@ instance fSpace : FSpace Space := by
 private theorem exists_Ioo_subset_Ioo_diff_finite {a b : ℝ} (hab : a < b) {F : Set ℝ}
     (hF : F.Finite) : ∃ c d : ℝ, c < d ∧ Ioo c d ⊆ Ioo a b \ F := by
   induction F, hF using Set.Finite.induction_on generalizing a b with
-  | empty => exact ⟨a, b, hab, by simp⟩
+  | empty => exact ⟨a, b, hab, by simp only [sdiff_empty, Std.le_refl]⟩
   | @insert r s _ _ ih =>
     by_cases hr : r ∈ Ioo a b
     · obtain ⟨c, d, hcd, hsub⟩ := ih hr.1
@@ -1709,7 +1709,7 @@ private theorem exists_path_shared_vertex {V : Set (Ultrafilter ℕ)} {x : Ultra
   · exfalso
     have hsym : unitInterval.symm t₁ ≠ 0 := fun h ↦ ht₁ (by
       have := congrArg unitInterval.symm h
-      simpa using this)
+      simpa only [symm_symm, symm_zero] using this)
     change halfEdgePathFun x e₁ s₁ (unitInterval.symm t₁) = halfEdgePathFun x e₂ s₂ t₂ at hmeet
     rw [halfEdgePathFun_pos x e₁ s₁ hsym] at hmeet
     by_cases ht₂ : t₂ = 0
@@ -1762,7 +1762,7 @@ private theorem exists_injective_path_in_basicOpen {V : Set (Ultrafilter ℕ)}
             · exfalso
               have hsym : unitInterval.symm t₁ ≠ 0 := fun h ↦ ht₁ (by
                 have := congrArg unitInterval.symm h
-                simpa using this)
+                simpa only [symm_symm, symm_zero] using this)
               change halfEdgePathFun x e₁ s₁ (unitInterval.symm t₁) = edgePathFun hxy t₂ at hmeet
               rw [halfEdgePathFun_pos x e₁ s₁ hsym] at hmeet
               by_cases ht₂0 : t₂ = 0

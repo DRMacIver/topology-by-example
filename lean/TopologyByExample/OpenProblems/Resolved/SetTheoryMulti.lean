@@ -210,7 +210,7 @@ private theorem exists_maximal_independent_family :
           | empty =>
             intro _
             obtain ⟨ℐ₀, hℐ₀⟩ := hne
-            exact ⟨ℐ₀, hℐ₀, by simp⟩
+            exact ⟨ℐ₀, hℐ₀, by simp only [Finset.coe_empty, empty_subset]⟩
           | @insert s T' _ ih =>
             intro hT
             obtain ⟨ℐ₁, hℐ₁, hsℐ₁⟩ :=
@@ -484,7 +484,7 @@ theorem aleph_one_le_ultrafilterNumber : ℵ₁ ≤ ultrafilterNumber := by
       rw [Set.infinite_iff_exists_gt]
       intro m
       have hcompl : ((Finset.range (m + 1) : Set ℕ)ᶜ) ∈ U :=
-        hUfree (by simp [Filter.mem_cofinite])
+        hUfree (by simp only [Finset.coe_range, compl_Iio, mem_cofinite, compl_Ici, finite_Iio])
       have hne : ((⋂ i ≤ n, (e i).val) ∩ (Finset.range (m + 1) : Set ℕ)ᶜ).Nonempty :=
         U.nonempty_of_mem (U.inter_mem hmem hcompl)
       obtain ⟨k, hk1, hk2⟩ := hne
@@ -1316,9 +1316,9 @@ theorem not_generalizedSuslinHypothesisConsistent_of_binarySouslinTree
     have hne : ∃ x : T.Node, ht x = α := by
       rcases le_total (T.height t₀) (eOrd.symm α) with hle | hle
       · obtain ⟨x, hx, _⟩ := T.normal t₀ (eOrd.symm α) hle
-        exact ⟨x, by simp [ht, hx]⟩
+        exact ⟨x, by simp only [hx, OrderIso.apply_symm_apply, ht]⟩
       · obtain ⟨x, hx, _⟩ := T.initial t₀ (eOrd.symm α) hle
-        exact ⟨x, by simp [ht, hx]⟩
+        exact ⟨x, by simp only [hx, OrderIso.apply_symm_apply, ht]⟩
     have hcnt : ({x : T.Node | ht x = α}).Countable := by
       refine T.antichains _ fun s hs t ht' hst hpre => hst ?_
       have heq : T.height s = T.height t := eOrd.injective (hs.trans ht'.symm)
@@ -2671,8 +2671,8 @@ private theorem exists_nontrivialCellFinEnt :
       ext y; simp only [E₀, mem_ofPred_eq, eq_comm]
     rw [hrev]; exact ⟨hF, hC, hF, hC⟩
   · have hsub : Set.univ ⊆ {x : ℕ | ∃ y : ℕ, y ≠ x ∧ (x, y) ∈ E₀} := fun x _ =>
-      if hx : x % 2 = 0 then ⟨x + 1, by omega, by dsimp [E₀]; omega⟩
-      else ⟨x - 1, by omega, by dsimp [E₀]; omega⟩
+      if hx : x % 2 = 0 then ⟨x + 1, by omega, by dsimp only [mem_ofPred_eq, E₀]; omega⟩
+      else ⟨x - 1, by omega, by dsimp only [mem_ofPred_eq, E₀]; omega⟩
     exact Set.infinite_univ.mono hsub
 
 /-- Under CH (`𝔠 = ℵ₁`), `ℵ₁ ≤ upDownCellCard` and `nonMeagre = ℵ₁`, refuting
@@ -2786,7 +2786,7 @@ theorem banakhProtasovUpDownCellLtNonMeagre_not_of_ch (hch : (𝔠 : Cardinal.{0
                 · exact (hdisj j k hne).2.2.2 (h1.symm.trans hx)
               subst hjk; simp only [Finset.coe_insert, Finset.coe_singleton, h2, mem_insert_iff,
                   mem_singleton_iff, true_or]
-          · refine ⟨{x}, by simp, fun y hy => ?_⟩
+          · refine ⟨{x}, by simp only [Finset.card_singleton, Nat.one_le_ofNat], fun y hy => ?_⟩
             dsimp only [E, mem_ofPred_eq] at hy
             rcases hy with rfl | ⟨k, ⟨h1, _⟩ | ⟨h1, _⟩⟩
             · simp only [Finset.coe_singleton, mem_singleton_iff]
@@ -3142,7 +3142,7 @@ theorem mengerSubgroupOfIntPowNatOfCardD_of_ch (hch : (𝔠 : Cardinal.{0}) = �
       _ ≤ (C₁ : ℤ) + (C₂ : ℤ) := add_le_add (hC₁ n) (hC₂ n)
       _ = ((C₁ + C₂ : ℕ) : ℤ) := by push_cast; rfl
   · rintro x ⟨C, hC⟩
-    exact ⟨C, fun n => by simpa [abs_neg] using hC n⟩
+    exact ⟨C, fun n => by simpa only [Pi.neg_apply, abs_neg] using hC n⟩
   · rw [CardinalCharacteristics.dominatingNumber_eq_aleph_one_of_ch hch, ← hch]
     have hle : #G ≤ 𝔠 := by
       refine (Cardinal.mk_subtype_le _).trans ?_
@@ -3430,14 +3430,14 @@ private theorem hindmanNumber_eq_aleph_one_of_ch (hch : (𝔠 : Cardinal.{0}) = 
           rw [Finset.coe_singleton]
           exact Set.singleton_subset_iff.mpr
             ⟨ha_mem _, not_lt_of_ge (le_trans (show N ≤ 2 * N by omega) (ha_mono.id_le _))⟩),
-        by simp⟩
+        by simp only [id_eq, Finset.sum_singleton]⟩
     have h2 : a (2 * N + 1) ∈ finiteSums (A \ Set.Iio N) :=
       ⟨{a (2 * N + 1)}, Finset.singleton_nonempty _,
         (by
           rw [Finset.coe_singleton]
           exact Set.singleton_subset_iff.mpr
             ⟨ha_mem _, not_lt_of_ge (le_trans (show N ≤ 2 * N + 1 by omega) (ha_mono.id_le _))⟩),
-        by simp⟩
+        by simp only [id_eq, Finset.sum_singleton]⟩
     have hc1 : c (a (2 * N)) = true := decide_eq_true ⟨N, rfl⟩
     have hc2 : c (a (2 * N + 1)) = false := by
       simp only [c, decide_eq_false_iff_not]
@@ -3768,13 +3768,13 @@ private theorem two_pow_aleph_one_le_mk_of_compact_t2_not_seqCompact
         have hBdir : ∀ β₁ β₂ : Set.Iio α, ∃ γ : Set.Iio α,
             (B γ \ B β₁).Finite ∧ (B γ \ B β₂).Finite := fun β₁ β₂ => by
           rcases le_total β₁.val β₂.val with hle | hle
-          · refine ⟨β₂, ?_, by simp⟩
+          · refine ⟨β₂, ?_, by simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]⟩
             rcases lt_or_eq_of_le hle with hlt | hEq
             · exact ((ih β₂.val β₂.property).2 β₁.val hlt).subset
                 (Set.sdiff_subset_sdiff_left (hBsub β₂))
             · have : β₁ = β₂ := Subtype.ext hEq; subst this; simp only [_root_.sdiff_self,
                 bot_eq_empty, finite_empty]
-          · refine ⟨β₁, by simp, ?_⟩
+          · refine ⟨β₁, by simp only [_root_.sdiff_self, bot_eq_empty, finite_empty], ?_⟩
             rcases lt_or_eq_of_le hle with hlt | hEq
             · exact ((ih β₁.val β₁.property).2 β₂.val hlt).subset
                 (Set.sdiff_subset_sdiff_left (hBsub β₁))
@@ -3912,7 +3912,7 @@ private theorem topWeight_le_aleph0_of_countable_compact_t2
     {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X] (hcnt : #X ≤ ℵ₀) :
     topWeight X ≤ ℵ₀ := by
   have : Countable X := Cardinal.le_aleph0_iff_set_countable.mp
-    (by simpa [Cardinal.mk_univ] using hcnt) |>.to_subtype |>
+    (by simpa only [Cardinal.mk_univ] using hcnt) |>.to_subtype |>
     fun h => (Equiv.Set.univ X).countable_iff.mp h
   classical
   let sep (p : X × X) : Set X × Set X :=
@@ -4215,7 +4215,7 @@ private theorem exists_unpredicted_seq (π : ℕ → List ℕ → ℕ) :
     · simp only [List.length_map, List.length_range, hlen n]
     · intro m hm1 hm2
       rw [List.getElem_map, List.getElem_range]
-      exact (hget (by simpa [hlen n] using hm2)).symm
+      exact (hget (by simpa only [hlen n] using hm2)).symm
   refine ⟨f, fun k n hkn => ?_⟩
   rw [hmap n]
   have hle : π k (pref n) ≤ (Finset.range (n + 1)).sum fun j => π j (pref n) :=

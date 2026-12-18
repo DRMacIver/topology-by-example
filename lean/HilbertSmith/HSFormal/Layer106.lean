@@ -423,7 +423,7 @@ lemma lamT_f (r : ℤ) : (lamT Z X).f r =
 lemma tS_qK_fstX (n k : ℤ) (h : (ComplexShape.down ℤ).Rel n k) :
     tS Z X n ≫ (qK Z X).f n ≫ fstX (vB b Z) n k h =
       -((sumSnd (bb Z X)).f n ≫ fstX (ub X) n k h ≫ (Q b).p.f k) := by
-  obtain rfl : k = n - 1 := by simp at h; omega
+  obtain rfl : k = n - 1 := by simp only [ComplexShape.down_Rel] at h; omega
   simp only [SymPoincare.neg_C, sumComplex_X, homotopyCofiber_X, tS, sumFst_f,
       BinaryBiproduct.bicone_fst, ta, sumSnd_f, BinaryBiproduct.bicone_snd, sumInl_f,
       BinaryBiproduct.bicone_inl, sumInr_f, BinaryBiproduct.bicone_inr, comp_neg, tb, add_f_apply,

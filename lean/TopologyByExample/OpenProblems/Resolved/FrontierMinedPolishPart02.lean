@@ -508,7 +508,7 @@ theorem not_cdh_prod (hu : ¬Countable X) [SeparableSpace X] [SeparableSpace Y] 
     have hwp : (f.symm q).1 = p.1 := by
       have hi := f.symm.continuous.mapsTo_connectedComponent (f p)
         ((mem_component (f p) q).2 rfl)
-      exact (mem_component _ _).1 (by simpa using hi)
+      exact (mem_component _ _).1 (by simpa only [Homeomorph.symm_apply_apply] using hi)
     have hw' : f.symm q = w := by rw [← hwe, f.symm_apply_apply]
     rcases hw with rfl | hw
     · exact hw'
@@ -1504,7 +1504,7 @@ private theorem seqRay_orderTopology : @OrderTopology SeqRay _ inferInstance := 
     intro x hxU
     obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hUo x hxU
     have hsub_ball : ∀ y : SeqRay, |y.val - x.val| < r → y ∈ U := fun y hy ↦
-      hball (by simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hy)
+      hball (by simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hy)
     have hisOpen_Iio : ∀ a : SeqRay, @IsOpen SeqRay (Preorder.topology SeqRay) (Iio a) := fun a ↦
       TopologicalSpace.isOpen_generateFrom_of_mem ⟨a, Or.inr rfl⟩
     have hisOpen_Ioi : ∀ a : SeqRay, @IsOpen SeqRay (Preorder.topology SeqRay) (Ioi a) := fun a ↦
@@ -1680,7 +1680,7 @@ theorem proved :
     have := congrArg Subtype.val h; norm_num at this⟩⟩
   have _ : Nontrivial ClosedTopologistsSineCurve :=
     ⟨⟨ClosedTopologistsSineCurve.origin,
-      ⟨(1, Real.sin 1), Or.inl ⟨1, ⟨zero_lt_one, le_rfl⟩, by simp⟩⟩,
+      ⟨(1, Real.sin 1), Or.inl ⟨1, ⟨zero_lt_one, le_rfl⟩, by simp only [inv_one]⟩⟩,
       fun h ↦ by
         have := congrArg (Prod.fst ∘ Subtype.val) h
         norm_num [ClosedTopologistsSineCurve.origin] at this⟩⟩
@@ -1991,7 +1991,7 @@ theorem proved :
     have := congrArg Subtype.val h; norm_num at this⟩⟩
   have _ : Nontrivial ClosedTopologistsSineCurve :=
     ⟨⟨ClosedTopologistsSineCurve.origin,
-      ⟨(1, Real.sin 1), Or.inl ⟨1, ⟨zero_lt_one, le_rfl⟩, by simp⟩⟩,
+      ⟨(1, Real.sin 1), Or.inl ⟨1, ⟨zero_lt_one, le_rfl⟩, by simp only [inv_one]⟩⟩,
       fun h ↦ by
         have := congrArg (Prod.fst ∘ Subtype.val) h
         norm_num [ClosedTopologistsSineCurve.origin] at this⟩⟩
@@ -2599,7 +2599,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
       ext p
       simp only [mem_iUnion, D, mem_ofPred_eq, mem_univ, iff_true]
       obtain ⟨q, hq⟩ := p.property
-      exact ⟨e.symm q, by simpa using hq⟩
+      exact ⟨e.symm q, by simpa only [Equiv.apply_symm_apply] using hq⟩
     have hDzd : ∀ n, ZeroDimensionalSpace (D n) := fun n ↦ by
       by_cases h0 : (e n : ℝ) = 0
       · have _ : Subsingleton (D n) := ⟨fun a b ↦ by
@@ -2613,7 +2613,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
             have := congrArg Prod.snd hb
             rw [b.property, h0] at this; exact this
           rw [← ha, ← hb]
-          simp [fanMap, hta, htb]⟩
+          simp only [fanMap, hta, zero_mul, htb]⟩
         rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
         refine isTopologicalBasis_of_isOpen_of_nhds (fun _ hs ↦ hs.isOpen) ?_
         exact fun x U hxU _ ↦ ⟨univ, isClopen_univ, trivial,
@@ -2646,7 +2646,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
       (⟨p.val.val.1 / p.val.val.2, by
         rcases p.val.property with ⟨⟨c, t⟩, hct⟩
         have h2 : p.val.val.2 = (t : ℝ) := (congrArg Prod.snd hct).symm
-        have ht0 : (t : ℝ) ≠ 0 := fun h ↦ p.property ⟨0, by rw [h2, h]; simp⟩
+        have ht0 : (t : ℝ) ≠ 0 := fun h ↦ p.property ⟨0, by rw [h2, h]; simp only [Rat.cast_zero]⟩
         have h1 : p.val.val.1 = (t : ℝ) * cantorEmb c := (congrArg Prod.fst hct).symm
         exact ⟨c, by rw [h1, h2, mul_div_cancel_left₀ _ ht0]⟩⟩,
        ⟨p.val.val.2, p.property⟩)
@@ -2664,7 +2664,7 @@ private theorem cantorFan_dimAtMostOne : DimAtMostOneSpace CantorFan := by
     have hi : IsInducing (fun p : S₂ ↦ p.val.val) :=
       IsInducing.subtypeVal.comp IsInducing.subtypeVal
     have hind : IsInducing g := isInducing_of_left_inv hi hg hh fun p ↦ by
-      have hne : p.val.val.2 ≠ 0 := fun h0 ↦ p.property ⟨0, by simpa using h0⟩
+      have hne : p.val.val.2 ≠ 0 := fun h0 ↦ p.property ⟨0, by simpa only [Rat.cast_zero] using h0⟩
       ext
       · simp only [mul_div_cancel₀ _ hne, g, h]
       · simp only [g, h]
@@ -3151,7 +3151,7 @@ private theorem coneDist_triangle (a b c : UniformCone (ℕ → ℕ)) :
     | none => simp only [coneDist, zero_add, Std.le_refl]
     | some p =>
       cases c with
-      | none => simp [coneDist]; linarith [p.2.property.1]
+      | none => simp only [coneDist, nonneg_add_self_iff]; linarith [p.2.property.1]
       | some q =>
         simp only [coneDist]
         have h1 : q.2.val ≤ p.2.val + |p.2.val - q.2.val| := by

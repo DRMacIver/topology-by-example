@@ -158,7 +158,7 @@ variable {V : Type*} [Category V] [Preadditive V] [Linear ℚ V] [HasFiniteBipro
 
 /-- The cone map `g ⊕ p_D : Cone(g j) ⟶ Cone(j)` of a boundary transport. -/
 abbrev transportBdCone : cone (e.g ≫ X.j) ⟶ cone X.j :=
-  coneMap e.g X.pD (by simp : e.g ≫ X.j = (e.g ≫ X.j) ≫ X.pD)
+  coneMap e.g X.pD (by simp only [assoc, j_comp_pD])
 
 /-- **`c^* Ψ' ≃ Ψ`** for the transport `X'` of `X` along a boundary equivalence `e`
 (`c = g ⊕ p_D`): the relative duality maps agree up to the homotopy of
@@ -325,7 +325,7 @@ def bdTδφ₀ :
 /-- The relative structure of the transported pair, on `j' = g j`. -/
 def bdTδφ : Homotopy (dualHom J N (e.g ≫ X.bdJ) ≫ (dualHom J N e.f ≫ X.bdφ ≫ e.f) ≫
     e.g ≫ X.bdJ) 0 :=
-  homotopyCongr (X.bdTδφ₀ e) (by simp) rfl
+  homotopyCongr (X.bdTδφ₀ e) (by simp only [dualHom_comp, assoc]) rfl
 
 omit [HasFiniteBiproducts V] in
 lemma bdTδφ_hom : (X.bdTδφ e).hom =
@@ -471,7 +471,7 @@ def botS : (cone X.φ).X 0 ⟶ (cone X.φ).X 1 :=
 
 lemma coneP_f_eq_zero (hX : SupportedIn X.p 0 (N + 1)) {k : ℤ} (hk : k < 0) :
     X.coneP.f k = 0 := by
-  rw [coneMap_f _ k (k - 1) (by simp)]
+  rw [coneMap_f _ k (k - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel])]
   simp only [homotopyCofiber_X, dualComplex_X, dualHom_f, hX (N + 1 - (k - 1)) (by omega),
       StrictInvolution.star_zero, zero_comp, comp_zero, hX k (by omega), add_zero]
 
@@ -544,7 +544,7 @@ lemma botHomotopy_kar (i j : ℤ) :
   split_ifs with h
   · by_cases hi : i = 0
     · subst hi
-      obtain rfl : j = 1 := by simp at h; omega
+      obtain rfl : j = 1 := by simp only [zero_add] at h; omega
       rw [botFam_zero]
       simp only [comp_neg, neg_comp, X.botS_kar]
     · rw [X.botFam_ne a b h hi]; simp only [homotopyCofiber_X, zero_comp, comp_zero]
@@ -573,7 +573,7 @@ theorem exists_truncLo (hX : SupportedIn X.p 0 (N + 1))
   · rw [← truncLo_comp_p X.bdP_idem hH hx, comp_f]
     have : X.bdP.f r = 0 := by
       show X.coneP.f (r + 1) = 0
-      rw [coneMap_f _ (r + 1) r (by simp)]
+      rw [coneMap_f _ (r + 1) r (by simp only [ComplexShape.down_Rel])]
       simp only [homotopyCofiber_X, dualComplex_X, dualHom_f, hX (N + 1 - r) (by omega),
           StrictInvolution.star_zero, zero_comp, comp_zero, hX (r + 1) (by omega), add_zero]
     rw [this, comp_zero]
@@ -683,7 +683,7 @@ def flatC : ChainComplex A ℤ where
   d_comp_d' i j k _ hjk := by
     by_cases h : j = 0
     · subst h
-      obtain rfl : k = -1 := by simp at hjk; omega
+      obtain rfl : k = -1 := by simp only [ComplexShape.down_Rel] at hjk; omega
       simp only [Int.reduceNeg, Hom.comm_assoc, qF_neg_one, comp_zero]
     · simp only [assoc, L.qF_ne ε h, f_idem_assoc L.p L.p_idem, L.p.comm_assoc j k,
         HomologicalComplex.d_comp_d_assoc, zero_comp, comp_zero]
@@ -695,7 +695,7 @@ def flatTo : L.C ⟶ L.flatC ε where
   comm' i j hij := by
     by_cases h : i = 0
     · subst h
-      obtain rfl : j = -1 := by simp at hij; omega
+      obtain rfl : j = -1 := by simp only [ComplexShape.down_Rel] at hij; omega
       simp only [Int.reduceNeg, flatC_X, flatC_d, qF_neg_one, comp_zero]
     · simp only [flatC_d]
       rw [L.qF_ne ε h, ← assoc, f_idem L.p L.p_idem, L.p.comm_assoc, p_qF hp0]
@@ -707,7 +707,7 @@ def flatP : L.flatC ε ⟶ L.flatC ε where
   comm' i j hij := by
     by_cases h : i = 0
     · subst h
-      obtain rfl : j = -1 := by simp at hij; omega
+      obtain rfl : j = -1 := by simp only [ComplexShape.down_Rel] at hij; omega
       simp only [flatC_X, Int.reduceNeg, flatC_d, qF_neg_one, comp_zero]
     · simp only [flatC_d]
       rw [L.qF_ne ε h, ← assoc, f_idem L.p L.p_idem, assoc, assoc, qF_idem hp0 hε]
@@ -877,7 +877,7 @@ lemma ContractibleMod.of_karHtpyEquiv {D D' : ChainComplex A ℤ} {p : D ⟶ D} 
   refine ⟨e.g ≫ u ≫ e.f, by simp, fun r ↦ ?_, ⟨?_⟩⟩
   · rw [comp_f, comp_f, ← assoc]; exact ((hU r).comp_left _).comp_right _
   · exact (homotopyCongr ((Homotopy.refl e.g).comp (H.comp (Homotopy.refl e.f))) rfl
-      (by simp)).trans e.gf
+      (by simp only [KarHtpyEquiv.pf])).trans e.gf
 
 variable {N : ℤ}
 

@@ -332,7 +332,7 @@ theorem testBit_colOr4 {n A b acc y i : ℕ} (hy : y < n) (hi : i < n) :
   constructor
   · rintro ((((h | h) | h) | h) | h)
     · exact Or.inl h
-    · exact Or.inr ⟨0, by omega, by simpa using h⟩
+    · exact Or.inr ⟨0, by omega, by simpa only [add_zero, zero_mul, zero_add] using h⟩
     · exact Or.inr ⟨1, by omega,
         by rw [show y * n + 1 = 1 + y * n by omega, show 1 * n + i = n + i by omega]; exact h⟩
     · exact Or.inr ⟨2, by omega, by rw [show y * n + 2 = 2 + y * n by omega]; exact h⟩
@@ -822,7 +822,7 @@ theorem check_sound : ∀ (k S : ℕ) (tokens rest : List ℕ), P.check k S toke
       · rw [ht1, Bool.cond_false] at h
         cases ht2 : Nat.beq t 2
         · rw [ht2, Bool.cond_false] at h
-          exact absurd h (by simp)
+          exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
         rw [ht2, Bool.cond_true] at h
         match rest, h with
         | x :: v :: rest', h =>
@@ -830,7 +830,7 @@ theorem check_sound : ∀ (k S : ℕ) (tokens rest : List ℕ), P.check k S toke
           cases hl : P.check k
               (andBlk P.n (P.propagate (fun _ ↦ false) P.fuel S) x (Nat.shiftLeft 1 v)) rest'
           · rw [hl] at h
-            exact absurd h (by simp)
+            exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
           rw [hl] at h
           by_cases hfx : f x = v
           · exact check_sound k _ _ _ hl (sat_andBlk (hE _) fun _ ↦ by
@@ -839,29 +839,29 @@ theorem check_sound : ∀ (k S : ℕ) (tokens rest : List ℕ), P.check k S toke
           · exact check_sound k _ _ _ h (sat_diffBlk (hE _) fun _ ↦ by
               change (1 <<< v).testBit (f x) = false
               rw [Nat.one_shiftLeft, Nat.testBit_two_pow, decide_eq_false (Ne.symm hfx)])
-        | [], h => exact absurd h (by simp)
-        | [_], h => exact absurd h (by simp)
+        | [], h => exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
+        | [_], h => exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
       rw [ht1, Bool.cond_true] at h
       match rest, h with
       | j :: rest', h =>
         simp only at h
         cases hg : getMap P.accepted j
         · rw [hg] at h
-          exact absurd h (by simp)
+          exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
         rename_i g
         rw [hg] at h
         simp only at h
         cases hG : Nat.beq (P.propagate (fun T ↦ Nat.beq T (encodeMap P.n g)) P.fuel S)
           (encodeMap P.n g)
         · rw [hG, Bool.cond_false] at h
-          exact absurd h (by simp)
+          exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
         refine ⟨g, mem_of_getMap hg, ?_⟩
         rw [← Nat.eq_of_beq_eq_true hG]
         exact hE _
-      | [], h => exact absurd h (by simp)
+      | [], h => exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
     · rw [ht0, Bool.cond_true] at h
       rw [not_sat_of_hasZero (hE _) le_rfl, Bool.cond_false] at h
-      exact absurd h (by simp)
+      exact absurd h (by simp only [reduceCtorEq, not_false_eq_true])
 
 end Sound
 
@@ -2484,7 +2484,7 @@ theorem not_discreteTopology : ¬ DiscreteTopology (Suspension V) := by
   obtain ⟨v₀⟩ := ‹Nonempty V›
   rw [FiniteT0.discreteTopology_iff_le_eq]
   intro h
-  exact absurd (h _ _ (bot_le_of false v₀)) (by simp)
+  exact absurd (h _ _ (bot_le_of false v₀)) (by simp only [reduceCtorEq, not_false_eq_true])
 
 end Suspension
 

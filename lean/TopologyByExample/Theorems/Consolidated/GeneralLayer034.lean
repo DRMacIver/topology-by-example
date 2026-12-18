@@ -246,7 +246,7 @@ theorem exists_large_simple_group : ∃ (D : Type) (_ : Group D), IsSimpleGroup 
       rfl
     have hz := (SpecialLinearGroup.transvection_mem_center_iff _ _).mp
       ((QuotientGroup.eq_one_iff _).mp he)
-    exact eq_of_sub_eq_zero (by simpa [sub_eq_add_neg] using hz)
+    exact eq_of_sub_eq_zero (by simpa only [sub_eq_add_neg] using hz)
   let v : Set ℝ → F := fun s ↦ algebraMap R F (MvPolynomial.X s)
   have hv : Function.Injective v :=
     (IsFractionRing.injective R F).comp MvPolynomial.X_injective
@@ -322,7 +322,7 @@ private theorem good_subset (ho : ∀ n, IsOpen (D n)) (hd : ∀ n, Dense (D n))
   have hT : IsOpen T := isOpen_biInter_finset fun i _ ↦
     Metric.isOpen_ball.preimage (project b i n).continuous
   have htx : x ∈ T := mem_iInter₂.mpr fun i _ ↦
-    Metric.mem_ball_self (show 0 < r by dsimp [r]; positivity)
+    Metric.mem_ball_self (show 0 < r by dsimp only [r]; positivity)
   obtain ⟨K, hk, hkc, hsub⟩ :=
     exists_mem_nhds_isClosed_subset ((ho n).mem_nhds hx')
   let U := V ∩ (interior K ∩ T)
@@ -505,7 +505,7 @@ theorem exists_continuousAt_of_left {G : Type*} [TopologicalSpace G] [SecondCoun
     apply mem_iInter.mp hx (⟨U, hU⟩ : B)
     change x ∈ frontier (interior (r ⁻¹' U))ᶜ
     rw [frontier_compl]
-    exact ⟨hc, by simpa using hn⟩
+    exact ⟨hc, by simpa only [interior_interior] using hn⟩
   exact mem_of_superset (mem_interior_iff_mem_nhds.mp hi) (preimage_mono hsub)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1142
@@ -569,7 +569,7 @@ theorem mem_iteratedDerivedSet_iff {K : Set X} {α : Ordinal.{0}} {x : X} :
     constructor
     · intro h
       have h0 : x ∈ iteratedDerivedSet K 0 := h 0 (Ordinal.bot_eq_zero ▸ ha.bot_lt)
-      refine ⟨by simpa using h0, fun β hβ ↦ ?_⟩
+      refine ⟨by simpa only [iteratedDerivedSet_zero] using h0, fun β hβ ↦ ?_⟩
       have hs : β + 1 < a := Order.succ_eq_add_one β ▸ ha.succ_lt hβ
       exact ((ih (β + 1) hs).1 (h _ hs)).2 β (Order.lt_add_one_iff.2 le_rfl)
     · rintro ⟨hK, h⟩ b hb
@@ -1092,7 +1092,7 @@ theorem exists_discrete_seq {K : Set X} (hKc : IsClosed K) (hK : ¬ IsCompact K)
     refine ⟨δ, hδ, ((hfin.image x).preimage
       (fun i _ j _ h => e.injective (Subtype.ext h))).subset fun j hj => ?_⟩
     obtain ⟨i, hi⟩ := (e j).property
-    exact ⟨i, by simpa [hi] using hj, hi⟩
+    exact ⟨i, by simpa only [mem_ball, mem_ofPred_eq, hi] using hj, hi⟩
 
 /-- A point of an injective sequence with no accumulation point has a ball containing no other
 term of the sequence. -/
@@ -1265,7 +1265,7 @@ theorem baireVec_mem (α : ℕ → ℕ) : baireVec α ∈ c0Set := by
     have : α n ≤ B := Finset.single_le_sum (fun _ _ => Nat.zero_le _)
       (Finset.mem_range.2 hnN)
     exact lt_of_lt_of_le hm this
-  · simp at hp; linarith
+  · simp only [abs_zero] at hp; linarith
 
 /-- The embedding of the Baire space into `c₀(ℕ × ℕ)`. -/
 noncomputable def baireEmb (α : ℕ → ℕ) : C0 := ⟨baireVec α, baireVec_mem α⟩
@@ -1297,7 +1297,7 @@ private theorem eq_of_close {α β : ℕ → ℕ} {n : ℕ}
     rw [hα, Real.dist_eq] at h2
     have : α n - 1 < β n := by
       by_contra h
-      have : baireVec β (n, α n - 1) = 0 := by simp [baireVec]; omega
+      have : baireVec β (n, α n - 1) = 0 := by simp only [baireVec, ite_eq_right_iff]; omega
       rw [this, zero_sub, abs_neg, abs_of_pos hc] at h2
       linarith
     omega
@@ -1356,7 +1356,7 @@ theorem range_baireEmb : range baireEmb = goodSet := by
       have hev := Metric.tendsto_nhds.1 x.property (coef n) (coef_pos n)
       have hfin := eventually_cofinite.1 hev
       apply (Set.infinite_of_injective_forall_mem (f := fun m : ℕ => (n, m))
-        (fun a b h => by simpa using h) _) hfin
+        (fun a b h => by simpa only [Prod.mk.injEq, true_and] using h) _) hfin
       intro m
       simp only [dist_zero_right, Real.norm_eq_abs, not_lt, mem_ofPred_eq, hall m,
           abs_of_pos (coef_pos n), Std.le_refl]
@@ -1463,11 +1463,11 @@ def finSub : AddSubgroup (ℕ →ᵇ ℝ) where
   add_mem' := by
     rintro f g ⟨M, hf⟩ ⟨N, hg⟩
     exact ⟨max M N, fun k hk => by
-      simp [hf k (le_of_max_le_left hk), hg k (le_of_max_le_right hk)]⟩
+      simp only [add_apply, hf k (le_of_max_le_left hk), hg k (le_of_max_le_right hk), add_zero]⟩
   zero_mem' := ⟨0, fun _ _ => rfl⟩
   neg_mem' := by
     rintro f ⟨N, hf⟩
-    exact ⟨N, fun k hk => by simp [hf k hk]⟩
+    exact ⟨N, fun k hk => by simp only [neg_apply, hf k hk, neg_zero]⟩
 
 /-- The group `V` of finitely supported real sequences with the sup norm. -/
 abbrev V : Type := ↥finSub
@@ -1512,7 +1512,7 @@ theorem V.ext' {y z : V} (h : ∀ k, y.coord k = z.coord k) : y = z :=
 noncomputable def scale (w : ℕ → ℝ) (y : V) : V :=
   ofFin (fun k => w k * y.coord k) (by
     obtain ⟨N, hN⟩ := y.property
-    exact ⟨N, fun k hk => by simp [hN k hk]⟩)
+    exact ⟨N, fun k hk => by simp only [hN k hk, mul_zero]⟩)
 
 /-- The coordinates of `scale w y`. -/
 @[simp] theorem scale_coord (w : ℕ → ℝ) (y : V) (k : ℕ) :

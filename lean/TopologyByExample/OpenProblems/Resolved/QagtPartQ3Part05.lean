@@ -105,7 +105,7 @@ theorem exists_θ_eq {c : ℚ} (hc0 : 0 < c) (hc1 : c < 1) (F : Finset ℕ) :
     rw [show range enum = range exists_enum.choose from rfl, ← exists_enum.choose_spec]
     exact ⟨hc0, hc1⟩
   obtain ⟨k, rfl⟩ := h
-  refine ⟨Nat.pair k (F.sup id + 1), fun hmem ↦ ?_, by simp [θ, Nat.unpair_pair]⟩
+  refine ⟨Nat.pair k (F.sup id + 1), fun hmem ↦ ?_, by simp only [θ, Nat.unpair_pair]⟩
   have h1 := Finset.le_sup (f := id) hmem
   have h2 := Nat.right_le_pair k (F.sup id + 1)
   simp only [id] at h1
@@ -182,7 +182,7 @@ noncomputable def zK (k n : ℕ) : KDcpo :=
   ⟨zProf k n, (Set.finite_singleton k).subset fun i hi ↦ by
     by_contra hik
     rw [mem_singleton_iff] at hik
-    exact hi (by simp [zProf, hik])⟩
+    exact hi (by simp only [zProf, hik, ↓reduceIte])⟩
 
 theorem zK_self (k n : ℕ) : (zK k n).val k = n := by simp only [ne_eq, zK, zProf, ↓reduceIte]
 
@@ -268,7 +268,7 @@ noncomputable def rowK (τ : Tau) (n : ℕ) : KDcpo :=
     have hb' : τ.b.val i = ⊤ := KDcpo.not_mem_supp.1 hb
     have hu : uProf τ.a τ.H n i = ⊤ := by simp only [uProf, show i ∉ τ.H from hH, ↓reduceIte]
     have hz : zProf (priv τ) n i = ⊤ := by simp only [zProf, show i ≠ priv τ from hk, ↓reduceIte]
-    simp [hb', hu, hz]⟩
+    simp only [ne_eq, hb', hu, hz, min_self]⟩
 
 /-- The height of `row τ n`: `(n + 1)/(n + 2) · r`. -/
 noncomputable def rowH (τ : Tau) (n : ℕ) : Qr :=
@@ -500,7 +500,7 @@ variable (C : CoordSystem A) [Countable A]
 
 /-- The marker profile with value `e i` at `r` and `⊤` elsewhere is retained. -/
 theorem ret_single (r i : ℕ) : C.Ret (single r (C.e i)) :=
-  .marker r i (by simp [single_val])
+  .marker r i (by simp only [single_val, ↓reduceIte])
 
 /-- **Chen–He, Theorem 6.7.** The retained set is closed under directed suprema. -/
 theorem dirSupClosed_retained : DirSupClosed C.retained := by
@@ -609,7 +609,7 @@ theorem lifting_retained (E : Set (WithBot (Profile A))) (hne : E.Nonempty)
   induction p using WithBot.recBotCoe with
   | bot =>
     obtain ⟨e, he⟩ := hne
-    exact ⟨{⊥}, by simpa using C.bot_mem_retained, singleton_nonempty _,
+    exact ⟨{⊥}, by simpa only [singleton_subset_iff] using C.bot_mem_retained, singleton_nonempty _,
       directedOn_singleton _, isLUB_singleton, fun b hb ↦ ⟨e, he, by rw [hb]; exact bot_le⟩⟩
   | coe q =>
   rw [C.coe_mem_retained] at hp
@@ -661,7 +661,7 @@ theorem dense_retained (x : WithBot (Profile A)) (G : Set (WithBot (Profile A)))
   let r := priv ((a, ∅) : Key A)
   have har : a.val r = ⊤ := val_priv ((a, ∅) : Key A)
   have hc : ∀ n, (↑(a.update r (C.e n)) : WithBot (Profile A)) ∈ G := fun n ↦
-    hP _ (C.coe_mem_retained.2 (.marker r n (by simp [update_val])))
+    hP _ (C.coe_mem_retained.2 (.marker r n (by simp only [update_val, update_self])))
       (WithBot.coe_le_coe.2 fun s ↦ by
         by_cases hs : s = r
         · subst hs; rw [har]; exact le_top
@@ -786,7 +786,7 @@ theorem isDcpo_X : IsDcpo X := by
 theorem exists_le_of_le_biSup {α : Type*} {s : Set α} (hs : s.Nonempty) (g : α → ℕ∞) {m : ℕ}
     (hm : (m : ℕ∞) ≤ ⨆ a ∈ s, g a) : ∃ a ∈ s, (m : ℕ∞) ≤ g a := by
   cases m with
-  | zero => obtain ⟨a, ha⟩ := hs; exact ⟨a, ha, by simp⟩
+  | zero => obtain ⟨a, ha⟩ := hs; exact ⟨a, ha, by simp only [CharP.cast_eq_zero, zero_le]⟩
   | succ k =>
     have hk : (k : ℕ∞) < ⨆ a ∈ s, g a :=
       lt_of_lt_of_le (by exact_mod_cast Nat.lt_succ_self k) hm
@@ -1084,7 +1084,7 @@ theorem exists_not_le_PSet (q : PSet) : ∃ q' : PSet, ¬ q' ≤ q := by
   obtain ⟨r, hr⟩ := Set.Infinite.exists_notMem_finset Set.infinite_univ
     q.val.1.supp_finite.toFinset
   refine ⟨⟨(zK r 0, toI (βq r 0)), InP.marker _ r 0 (zK_self r 0)⟩, fun hle ↦ ?_⟩
-  have hsr : s ≠ r := fun h ↦ hr.2 (by rw [← h]; simpa using hs)
+  have hsr : s ≠ r := fun h ↦ hr.2 (by rw [← h]; simpa only [Finite.mem_toFinset] using hs)
   have h := KDcpo.le_def.1 (show (zK r 0, toI (βq r 0)) ≤ q.val from hle).1 s
   rw [zK_ne hsr] at h
   exact hs (top_unique h)
@@ -2116,7 +2116,7 @@ theorem compact_cdh (hs : TailSaturated Y) (hY : NoEventuallyConst Y) (hL : Lamb
     exact ⟨T, hc, hd, e.symm.surjective.range_eq.symm ▸ subset_univ _⟩
   · intro D E hd hdc _ he hec _
     obtain ⟨f, hf⟩ := match_dense hs hY hL hd hdc he hec
-    exact ⟨f, hf, by simp [e.symm.surjective.range_eq]⟩
+    exact ⟨f, hf, by simp only [e.symm.surjective.range_eq, mem_univ, implies_true]⟩
 
 theorem not_cantor (hY : NoEventuallyConst Y) (hu : ¬Y.Countable) :
     ¬IsHomeoWith (hattoriCompTop (ordinary Y)) (inferInstance : TopologicalSpace Cantor) := by
@@ -2502,7 +2502,7 @@ private theorem empty_line :
     rintro _ ⟨a, b, rfl⟩
     change IsOpen (Ico (SorgenfreyLine.toReal a) (SorgenfreyLine.toReal b))
     by_cases h : SorgenfreyLine.toReal a < SorgenfreyLine.toReal b
-    · exact isOpen_generateFrom_of_mem (Or.inr ⟨_, by simp, _, h, rfl⟩)
+    · exact isOpen_generateFrom_of_mem (Or.inr ⟨_, by simp only [compl_empty, mem_univ], _, h, rfl⟩)
     · rw [Ico_eq_empty_of_le (le_of_not_gt h)]
       exact isOpen_empty
   · apply continuous_generateFrom_iff.mpr

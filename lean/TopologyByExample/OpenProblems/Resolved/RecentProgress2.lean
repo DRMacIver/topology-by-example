@@ -128,14 +128,14 @@ noncomputable def unif (k : ℕ × ℕ) : ℝ := if k.2 ≤ k.1 then 1 / (k.1 + 
 
 theorem sum_unif (n : ℕ) : ∑ i ∈ range (n + 1), unif (n, i) = 1 := by
   have : ∀ i ∈ range (n + 1), unif (n, i) = 1 / (n + 1) := fun i hi => by
-    simp [unif, show i ≤ n by have := mem_range.1 hi; omega]
+    simp only [unif, show i ≤ n by have := mem_range.1 hi; omega, ↓reduceIte, one_div]
   rw [sum_congr rfl this, sum_const, card_range, nsmul_eq_mul]
   push_cast
   field_simp
 
 theorem unif_mem : unif ∈ simplexProd :=
   ⟨fun k => by unfold unif; split_ifs <;> positivity,
-    fun k hk => by simp [unif, not_le.2 hk], sum_unif⟩
+    fun k hk => by simp only [unif, not_le.2 hk, ↓reduceIte], sum_unif⟩
 
 theorem succ_mul_unif_le_one (k : ℕ × ℕ) : ((k.1 : ℝ) + 1) * unif k ≤ 1 := by
   unfold unif
@@ -305,7 +305,7 @@ theorem patch_mem {z₀ : ℕ × ℕ → ℝ} (hz₀ : z₀ ∈ simplexProd) (x 
       exact hz₀.2.2 n
     · simp only [hn, ↓reduceIte]
       rw [sum_ite_eq' (range (n + 1)) (vtx x n)]
-      simp [show vtx x n < n + 1 by have := vtx_le x n; omega]
+      simp only [Finset.mem_range, show vtx x n < n + 1 by have := vtx_le x n; omega, ↓reduceIte]
 
 theorem patch_ne_zero {z₀ : ℕ × ℕ → ℝ} {x : simplexProd} {N : ℕ} {k : ℕ × ℕ}
     (h : patch z₀ x N k ≠ 0) : (k.1 < N ∧ z₀ k ≠ 0) ∨ 0 < (x : ℕ × ℕ → ℝ) k := by
@@ -865,7 +865,7 @@ theorem exists_rat_bump (S : Finset ℝ) {a : ℝ} (ha : a ∉ S) (d : ℝ) {δ 
   · have h := hq x (Finset.mem_insert_of_mem hx)
     have hPx : P.eval x = 0 := by
       rw [eval_prod]
-      exact Finset.prod_eq_zero hx (by simp)
+      exact Finset.prod_eq_zero hx (by simp only [eval_sub, eval_X, eval_C, sub_self])
     have h0 : (C (d / P.eval a) * P).eval x = 0 := by
       rw [eval_mul, hPx, mul_zero]
     rwa [h0, sub_zero] at h
@@ -1130,7 +1130,7 @@ theorem exists_approx (S : Finset OmegaOne) (c : Option OmegaOne → ℝ) :
         show emb (some s) x + aeval (r (Sum.inr s)) q - c (some s) =
           aeval (r (Sum.inr s)) q - (c (some s) - emb (some s) x) by ring]
       linarith
-    · exact small (some s) (by simp [idx, hβ s hs]) _ (hxS s hs)
+    · exact small (some s) (by simp only [idx, hβ s hs, ↓reduceIte]) _ (hxS s hs)
 
 /-- `Witness` is dense in `ℝ ^ Option ω₁`. -/
 theorem denseRange_Φ : DenseRange Φ := by
@@ -1378,7 +1378,7 @@ theorem not_isScottDomainRepresentable_bennettLutzer :
   have hSdir : isDir S := by
     obtain ⟨y₀, hy₀⟩ := hIne
     obtain ⟨s₀, hs₀⟩ := supF {y₀} (Finset.singleton_nonempty y₀)
-      (by simpa using hy₀)
+      (by simpa only [Finset.coe_singleton, singleton_subset_iff] using hy₀)
     refine ⟨⟨s₀, {y₀}, Finset.singleton_nonempty y₀, by simpa using hy₀, hs₀⟩, ?_⟩
     rintro a ⟨F₁, hF₁ne, hF₁I, ha⟩ b ⟨F₂, hF₂ne, hF₂I, hb⟩
     classical
@@ -1876,7 +1876,7 @@ theorem induced_p {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X
     (hf : IsInducing f) (hp : IsPSpace Y) : IsPSpace X := by
   intro U hU
   choose V ho he using fun n ↦ hf.isOpen_iff.mp (hU n)
-  rw [show (⋂ n, U n) = f ⁻¹' (⋂ n, V n) by simp [preimage_iInter, he]]
+  rw [show (⋂ n, U n) = f ⁻¹' (⋂ n, V n) by simp only [preimage_iInter, he]]
   exact (hp V ho).preimage hf.continuous
 
 /-- A product of two P-spaces is a P-space. -/
@@ -3204,7 +3204,7 @@ private theorem attained (C : ColoredCover X) (x y : X) :
     · exact Or.inr (mem_image_of_mem f h)
     · exact Or.inl (by
         simp only [T, mem_union, mem_ofPred_eq, not_or] at h
-        simp [f, vanishes C i h.1, vanishes C i h.2]))
+        simp only [vanishes C i h.1, vanishes C i h.2, dist_self, f]))
   obtain ⟨i₀, -⟩ := C.covers x
   obtain ⟨z, hz, hmax⟩ := hr.exists_maximal ⟨f i₀, mem_range_self _⟩
   obtain ⟨i, rfl⟩ := hz
@@ -3804,7 +3804,7 @@ theorem not_isStratifiableSpace : ¬ IsStratifiableSpace C(ℚ, ℝ) := by
   obtain ⟨K, hK, W, hW, hWK, hdisj⟩ := not_hitting (F m) (fun W ↦ hF m W)
     (fun K ↦ if IsCompact K then L K else ∅)
     (fun K ↦ by split_ifs with h; exacts [hL K h, isCompact_empty]) _ hm
-    (fun K hK ↦ by simpa using hK.1.2)
+    (fun K hK ↦ by simpa only [Rat.cast_one] using hK.1.2)
   simp only [hK.1.1, ↓reduceIte] at hdisj
   exact hKL K hK.1.1 W hW hWK (hK.2 ▸ hdisj)
 

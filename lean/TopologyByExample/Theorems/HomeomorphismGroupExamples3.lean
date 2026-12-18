@@ -451,11 +451,11 @@ theorem wheelWithoutHub_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Whee
     exact Nat.cast_injective hcast
   let r : ℕ → ℝ := fun n ↦ 1 - θ n
   have hr_bounds : ∀ n, 2 / 3 ≤ r n ∧ r n < 1 := fun n ↦ by
-    have hpos : 0 < θ n := by dsimp [θ]; positivity
+    have hpos : 0 < θ n := by dsimp only [θ]; positivity
     have hle : θ n ≤ 1 / 3 := by
       dsimp only [θ]
       exact one_div_le_one_div_of_le (by norm_num) (by linarith [Nat.cast_nonneg (α := ℝ) n])
-    exact ⟨by dsimp [r]; linarith, by dsimp [r]; linarith⟩
+    exact ⟨by dsimp only [r]; linarith, by dsimp only [r]; linarith⟩
   let p : ℕ → WheelWithoutHub := fun n ↦ ⟨(r n) • u n, by
     have hpos : 0 < r n := lt_of_lt_of_le (by norm_num) (hr_bounds n).1
     rw [Complex.real_smul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hpos.le,
@@ -965,7 +965,7 @@ private lemma sin_abs_ge_half_of_mem_Icc (N : ℕ) {x : ℝ}
   let M : ℝ := ((N : ℝ) + 1) * Real.pi
   have hM_pos : 3 * Real.pi / 8 < M := by
     have h1 : (1 : ℝ) ≤ (N : ℝ) + 1 := by linarith [Nat.cast_nonneg (α := ℝ) N]
-    dsimp [M]; nlinarith [Real.pi_pos]
+    dsimp only [M]; nlinarith [Real.pi_pos]
   have hxpos : 0 < x := by
     rcases hx with ⟨h1, _⟩ | ⟨h1, _⟩
     · exact lt_of_lt_of_le (by positivity) h1
@@ -977,13 +977,13 @@ private lemma sin_abs_ge_half_of_mem_Icc (N : ℕ) {x : ℝ}
     linarith
   rcases hx with ⟨hxa, hxc⟩ | ⟨hxd, hxb⟩
   · have h1 : M + Real.pi / 4 ≤ x⁻¹ :=
-      (le_inv_comm₀ (by linarith [Real.pi_pos]) hxpos).mpr (by simpa [M, one_div] using hxc)
+      (le_inv_comm₀ (by linarith [Real.pi_pos]) hxpos).mpr (by simpa only [one_div, M] using hxc)
     have h2 : x⁻¹ ≤ M + 3 * Real.pi / 4 :=
-      (inv_le_comm₀ hxpos (by linarith [Real.pi_pos])).mpr (by simpa [M, one_div] using hxa)
+      (inv_le_comm₀ hxpos (by linarith [Real.pi_pos])).mpr (by simpa only [one_div, M] using hxa)
     have hsin_eq : |Real.sin x⁻¹| = |Real.sin (x⁻¹ - M)| := by
       calc |Real.sin x⁻¹|
           = |Real.sin ((x⁻¹ - M) + ((N + 1 : ℕ) : ℝ) * Real.pi)| := by
-              congr 2; dsimp [M]; push_cast; ring
+              congr 2; dsimp only [M]; push_cast; ring
         _ = |(-1) ^ (N + 1) * Real.sin (x⁻¹ - M)| := by rw [Real.sin_add_nat_mul_pi]
         _ = |Real.sin (x⁻¹ - M)| := by
               rcases (neg_one_pow_eq_or ℝ (N + 1)) with h1' | h1' <;> simp [h1']
@@ -999,13 +999,13 @@ private lemma sin_abs_ge_half_of_mem_Icc (N : ℕ) {x : ℝ}
           (by linarith [Real.pi_pos]) (by linarith) (by linarith)
     exact (hsqrt.trans hsin_ge).trans (le_abs_self _)
   · have h1 : M - 3 * Real.pi / 8 ≤ x⁻¹ :=
-      (le_inv_comm₀ (by linarith [Real.pi_pos]) hxpos).mpr (by simpa [M, one_div] using hxb)
+      (le_inv_comm₀ (by linarith [Real.pi_pos]) hxpos).mpr (by simpa only [one_div, M] using hxb)
     have h2 : x⁻¹ ≤ M - Real.pi / 4 :=
-      (inv_le_comm₀ hxpos (by linarith [Real.pi_pos])).mpr (by simpa [M, one_div] using hxd)
+      (inv_le_comm₀ hxpos (by linarith [Real.pi_pos])).mpr (by simpa only [one_div, M] using hxd)
     have hsin_eq : |Real.sin x⁻¹| = |Real.sin (M - x⁻¹)| := by
       calc |Real.sin x⁻¹|
           = |Real.sin (-(M - x⁻¹) + ((N + 1 : ℕ) : ℝ) * Real.pi)| := by
-              congr 2; dsimp [M]; push_cast; ring
+              congr 2; dsimp only [M]; push_cast; ring
         _ = |(-1) ^ (N + 1) * Real.sin (-(M - x⁻¹))| := by rw [Real.sin_add_nat_mul_pi]
         _ = |Real.sin (M - x⁻¹)| := by
               rw [Real.sin_neg]
@@ -1056,13 +1056,13 @@ private lemma sin_abs_lt_of_mem_Ioo (N : ℕ) {ε x : ℝ} (hε : 0 < ε)
   have hM0 : 0 < M := lt_trans (by positivity) hM_pos
   have hxpos : 0 < x := lt_trans (div_pos one_pos hM0) h1
   have h1' : M - ε / 4 < x⁻¹ :=
-    (lt_inv_comm₀ (by linarith) hxpos).mpr (by simpa [M, one_div] using h2)
+    (lt_inv_comm₀ (by linarith) hxpos).mpr (by simpa only [one_div, M] using h2)
   have h2' : x⁻¹ < M :=
-    (inv_lt_comm₀ hxpos hM0).mpr (by simpa [M, one_div] using h1)
+    (inv_lt_comm₀ hxpos hM0).mpr (by simpa only [mul_inv_rev, one_div, M] using h1)
   have hsin_eq : |Real.sin x⁻¹| = |Real.sin (M - x⁻¹)| := by
     calc |Real.sin x⁻¹|
         = |Real.sin (-(M - x⁻¹) + ((N + 1 : ℕ) : ℝ) * Real.pi)| := by
-            congr 2; dsimp [M]; push_cast; ring
+            congr 2; dsimp only [M]; push_cast; ring
       _ = |(-1) ^ (N + 1) * Real.sin (-(M - x⁻¹))| := by rw [Real.sin_add_nat_mul_pi]
       _ = |Real.sin (M - x⁻¹)| := by
             rw [Real.sin_neg]
@@ -1148,7 +1148,7 @@ theorem topologistsSineCurve_not_compactOpenHomeoGroup :
   have hM_gt : 1 / δ + Real.pi < M := by
     have h1 : (N : ℝ) + 1 > 1 / δ + 3 := by linarith
     have hinv_pos : 0 < 1 / δ := by positivity
-    dsimp [M]; nlinarith
+    dsimp only [M]; nlinarith
   let a : ℝ := 1 / (M + 3 * Real.pi / 4)
   let p : ℝ := 1 / (M + Real.pi / 2)
   let c : ℝ := 1 / (M + Real.pi / 4)
@@ -1160,7 +1160,7 @@ theorem topologistsSineCurve_not_compactOpenHomeoGroup :
     have hinv_pos : 0 < 1 / δ := by positivity
     linarith [Real.pi_pos]
   have hε_lt_pi : ε / 4 < Real.pi / 4 := by linarith [min_le_right ε₀ (1 / 2 : ℝ)]
-  have ha_pos : 0 < a := by dsimp [a]; positivity
+  have ha_pos : 0 < a := by dsimp only [a]; positivity
   have hap : a < p :=
     one_div_lt_one_div_of_lt (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
   have hpc : p < c :=
@@ -1316,7 +1316,7 @@ theorem topologistsSineCurve_not_compactOpenHomeoGroup :
     dsimp only [p]
     simp only [one_div, inv_inv]
     rw [show M + Real.pi / 2 = Real.pi / 2 + ((N + 1 : ℕ) : ℝ) * Real.pi by
-      dsimp [M]; push_cast; ring, Real.sin_add_nat_mul_pi, Real.sin_pi_div_two]
+      dsimp only [M]; push_cast; ring, Real.sin_add_nat_mul_pi, Real.sin_pi_div_two]
     rcases (neg_one_pow_eq_or ℝ (N + 1)) with h1' | h1' <;> simp [h1']
   linarith
 
@@ -1576,13 +1576,13 @@ theorem nestedAngles_not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup NestedA
   let k : ℕ := m + 2
   have hk2 : 2 ≤ k := by omega
   let v' : ℝ := 1 / ((m : ℝ) + 3)
-  have hv'_pos : 0 < v' := by dsimp [v']; positivity
+  have hv'_pos : 0 < v' := by dsimp only [v']; positivity
   have hv'_lt1 : v' < 1 := by
     dsimp [v']; exact (div_lt_one (by positivity)).mpr (by linarith [Nat.cast_nonneg (α := ℝ) m])
   have hv'_lt2 : v' < 2 := by linarith
   have h2_div_lt_δ : 2 / ((k : ℝ) + 2) < δ := by
     have hm1 : 2 / δ < (m : ℝ) := lt_of_le_of_lt (le_max_left _ _) hm
-    have hk_eq : (k : ℝ) + 2 = (m : ℝ) + 4 := by dsimp [k]; push_cast; ring
+    have hk_eq : (k : ℝ) + 2 = (m : ℝ) + 4 := by dsimp only [k]; push_cast; ring
     rw [hk_eq, div_lt_iff₀ (by positivity)]
     have h1 := mul_lt_mul_of_pos_right hm1 hδ
     rw [div_mul_cancel₀ _ hδ.ne'] at h1

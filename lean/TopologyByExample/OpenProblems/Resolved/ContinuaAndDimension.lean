@@ -1337,7 +1337,7 @@ def sineProjection (x : X) : ClosedTopologistsSineCurve :=
         ⟨lt_of_le_of_ne x.val.1.property.1 (Ne.symm h), x.val.1.property.2⟩
       have hy : 2 * (x.val.2 1 : ℝ) - 1 = Real.sin ((x.val.1 : ℝ)⁻¹) := by
         rw [x.property.resolve_left h]
-        simp [circ]; ring
+        simp only [circ, Fin.isValue, one_ne_zero, ↓reduceIte]; ring
       rwa [hy]⟩
 
 lemma continuous_sineProjection : Continuous sineProjection := by
@@ -1368,7 +1368,7 @@ lemma attachment : (disk ∩ closure (range ray)).Nonempty := by
     rw [range_ray]
     exact fun hd => h ⟨x, hd, hx⟩)
   have hu : IsCompact (univ : Set ℝ≥0) :=
-    ray_embedding.isCompact_iff.mpr (by simpa using hc.isCompact)
+    ray_embedding.isCompact_iff.mpr (by simpa only [image_univ] using hc.isCompact)
   obtain ⟨b, hb⟩ := hu.bddAbove
   exact (not_lt_of_ge (hb (mem_univ (b + 1)))) (lt_add_one b)
 
@@ -2067,8 +2067,8 @@ def mid (x : ℝ) (h : |x| ≤ 1) : unitInterval :=
 rescaled real and imaginary parts. -/
 def circSq (u : UnitAddCircle) (i : Fin 2) : unitInterval :=
   let z := (AddCircle.toCircle u : ℂ)
-  if i = 0 then mid z.re (by simpa [z] using Complex.abs_re_le_norm z)
-  else mid z.im (by simpa [z] using Complex.abs_im_le_norm z)
+  if i = 0 then mid z.re (by simpa only [Circle.norm_coe, z] using Complex.abs_re_le_norm z)
+  else mid z.im (by simpa only [Circle.norm_coe, z] using Complex.abs_im_le_norm z)
 
 lemma continuous_circSq : Continuous circSq := by
   have hz : Continuous (fun u : UnitAddCircle => (AddCircle.toCircle u : ℂ)) :=
@@ -2323,7 +2323,7 @@ def backPoint (r : unitInterval) (hr : r ≠ 0) (z : ℝ) (hz : z ∈ unitInterv
   have hp : 0 < (r : ℝ) := lt_of_le_of_ne r.property.1 (fun h => hr (Subtype.ext h.symm))
   refine ⟨(⟨_, backH_mem hz.1 hp⟩, a - ((backShift z r : ℝ) : Phase)), ?_⟩
   by_cases h0 : z = 0
-  · exact Or.inl (by simp [backH, h0])
+  · exact Or.inl (by simp only [backH, h0, zero_mul, sub_zero, div_one])
   · right
     rw [ha (lt_of_le_of_ne hz.1 (Ne.symm h0)), ← AddCircle.coe_sub]
     apply congrArg ((↑) : ℝ → Phase)
@@ -2366,7 +2366,7 @@ theorem backPoint_after (x : S) {r : unitInterval} (hr : r ≠ 0) (z : ℝ)
   have h1 : H x ≤ 1 := x.val.1.property.2
   have hk : 0 ≤ (r : ℝ)⁻¹ - 1 := sub_nonneg.mpr ((one_le_inv₀ hp).mpr r.property.2)
   let k := (r : ℝ)⁻¹ - 1
-  have hpos : 0 < 1 + k * H x := by dsimp [k]; positivity
+  have hpos : 0 < 1 + k * H x := by dsimp only [k]; positivity
   have heq : (r : ℝ) * ((r : ℝ)⁻¹ * H x) = H x := by field_simp
   have hzr : z ≤ r := by
     rw [hheight]; apply (div_le_iff₀ hpos).mpr

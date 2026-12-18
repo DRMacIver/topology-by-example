@@ -589,7 +589,7 @@ theorem pref_lt {b : X} (hs : ∀ i < n, s i = b i) (hc : c < b n) : pref s n c 
 
 instance : Nontrivial X := ⟨⟨toLex (fun _ => 0), toLex (fun _ => 1), fun h => by
   have := congrArg (fun z : X => (z 0 : ℝ)) h
-  simp at this⟩⟩
+  simp only [Pi.toLex_apply, Icc.coe_zero, Icc.coe_one, zero_ne_one] at this⟩⟩
 
 theorem exists_Ioo_subset {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
     ∃ a b, a < b ∧ Ioo a b ⊆ U := by
@@ -695,8 +695,8 @@ theorem cell {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) : ∃ k : K, ∀ v, 
   obtain ⟨j, hj, hjl⟩ := lt_iff.1 hab
   obtain ⟨q, hq, hqI⟩ := Dset_dense.exists_between hjl
   refine ⟨⟨(j, fun i => if i < j then a i else 0, ⟨q, hq⟩), fun i hi => by simp [not_lt.2 hi]⟩,
-    fun v => hsub ⟨lt_pref (fun i hi => by simp [hi]) hqI.1,
-      pref_lt (fun i hi => by simp [hi, hj i hi]) hqI.2⟩⟩
+    fun v => hsub ⟨lt_pref (fun i hi => by simp only [hi, ↓reduceIte]) hqI.1,
+      pref_lt (fun i hi => by simp only [hi, ↓reduceIte, hj i hi]) hqI.2⟩⟩
 
 /-! ### Small sets are nowhere dense -/
 
@@ -1020,7 +1020,7 @@ theorem doubleTopology :
     · rw [show U ×ˢ (univ : Set Bool) = fst ⁻¹' U from by
         ext p
         change ((p.1 ∈ U ∧ True) ↔ p.1 ∈ U)
-        simp]
+        simp only [and_true]]
       exact (isOpen_fst_preimage hU).sdiff ((F.finite_toSet.image
         (outer : X → AlexandroffDuplicate X)).isClosed)
 
@@ -1892,7 +1892,7 @@ private theorem not_zero_dim : ¬ SmallInductiveDimLe 0 X := by
 
 /-- The irregular lattice has dense selection values and fails small inductive dimension zero. -/
 theorem proved : Opit2Ch01To17.GutevNoguraNonZeroDimDenseSelectionValues := by
-  let : Infinite X := Infinite.of_injective base (by intro i j; simp)
+  let : Infinite X := Infinite.of_injective base (by intro i j; simp only [base.injEq, imp_self])
   refine ⟨X, inferInstance, inferInstance, inferInstance, not_zero_dim, ?_⟩
   rw [dense_iff_inter_open]
   intro U hU hne
@@ -2511,7 +2511,7 @@ lemma not_isOpen_isbell_evalSet :
       · have hf₀S : f₀ ∈ S := hf₀𝒯 S hS
         rw [hSeq S hS, hW0] at hf₀S
         have hempty : (∅ : Set SumY) ∈ H S hS := by simpa using hf₀S
-        simpa [hW0] using hempty
+        simpa only [hW0, mem_empty_iff_false, ofPred_false, mem_ofPred_eq] using hempty
       · have hS𝒜 := mem_iInter₂.mp hu𝒜 ⟨S, hSmem⟩ (Finset.mem_attach _ _)
         simp only [hW2, ↓reduceIte, mem_ofPred_eq] at hS𝒜
         simpa [f, hW2, mkMap_preimage_eq2] using hS𝒜
@@ -2637,7 +2637,7 @@ lemma lexSel_mem (x y : TwoLines) : lexSel (x, y) = x ∨ lexSel (x, y) = y := b
     true_and]
   · exact min_choice r₁ r₂
   · exact Or.inl trivial
-  · exact Or.inr (by simp)
+  · exact Or.inr (by simp only [Bool.true_eq_false, ↓reduceIte])
   · exact min_choice r₁ r₂
 
 lemma continuous_lexSel : Continuous lexSel := by
@@ -3057,10 +3057,10 @@ private theorem graph_enumeration {α : Type} (ha : #α = ℵ₁) :
   refine ⟨f, fun a b => ?_⟩
   rcases lt_trichotomy (e a) (e b) with h | h | h
   · obtain ⟨n, hn⟩ := OmegaOne.exists_enumIio_eq h
-    exact Or.inr ⟨n + 1, by simp [f, hn]⟩
+    exact Or.inr ⟨n + 1, by simp only [hn, Equiv.symm_apply_apply, f]⟩
   · exact Or.inl ⟨0, e.injective h⟩
   · obtain ⟨n, hn⟩ := OmegaOne.exists_enumIio_eq h
-    exact Or.inl ⟨n + 1, by simp [f, hn]⟩
+    exact Or.inl ⟨n + 1, by simp only [hn, Equiv.symm_apply_apply, f]⟩
 
 /-- Suppose the points of a space can be listed as ℵ₁ points converging along the
 cofinite filter to a single point, together with that point and countably many others.
@@ -3106,7 +3106,7 @@ theorem square_cover_of_cofinite {X α : Type} [TopologicalSpace X] (ha : #α = 
         exact ⟨n, true, a, _, Or.inr (Or.inl rfl), by simp [swap, hn]⟩
     · rcases hf a b with ⟨n, hn⟩ | ⟨n, hn⟩
       · exact ⟨n, false, a, _, Or.inl rfl, by simp [swap, hn]⟩
-      · exact ⟨n, true, b, _, Or.inl rfl, by simp [swap, hn]⟩
+      · exact ⟨n, true, b, _, Or.inl rfl, by simp only [hn, ↓reduceIte, Prod.swap_prod_mk, swap]⟩
   obtain ⟨n, c, t, v, hv, he⟩ := zip a b ha' hb'
   exact ⟨(n, c, i, j), t, v, hv, congrArg (Prod.map (g i) (g j)) he⟩
 
@@ -4156,7 +4156,7 @@ lemma unrotate {x : ℕ → Bool} {y : ℝ} (hx : IsExp x y) (t : ℝ) (a len : 
   have hbit : ((bit (decide (δ = 1)) : ℕ) : ℤ) = δ := by
     by_cases h : δ = 1
     · simp only [bit, h, decide_true, ↓reduceIte, Nat.cast_one]
-    · simp [h, bit]; omega
+    · simp only [bit, h, decide_false, Bool.false_eq_true, ↓reduceIte, CharP.cast_eq_zero]; omega
   rw [hbit]
   have hx_mod : (blk x a len : ℤ) = A % 2 ^ len := by
     rw [hA, blk_eq_mod]; push_cast; rfl

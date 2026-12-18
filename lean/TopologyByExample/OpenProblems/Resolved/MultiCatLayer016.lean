@@ -281,7 +281,7 @@ private def point (x : X) : Thick X := by
   refine ⟨fun A ↦ if x ∈ A then 1 else 0, ⟨{x},finite_singleton x,?_⟩, ?_⟩
   · intro A B h
     by_cases hx : x ∈ A
-    · simp [hx, h ⟨rfl,hx⟩]
+    · simp only [hx, ↓reduceIte, h ⟨rfl, hx⟩, Std.le_refl]
     split_ifs <;> simp_all
   · intro A
     by_cases hx : x ∈ A <;> simp [hx]
@@ -355,7 +355,7 @@ private theorem continuous_mix (g : Thick X) :
   apply isOpen_iff_mem_nhds.mpr
   rintro ⟨t,f⟩ (h : a < (1 - t.val) * f.val U + t.val * g.val U)
   let b := f.val U - ((1 - t.val) * f.val U + t.val * g.val U - a) / 2
-  have hb : b < f.val U := by dsimp [b]; linarith
+  have hb : b < f.val U := by dsimp only [b]; linarith
   let F (r : I) := (1 - r.val) * b + r.val * g.val U
   have hf : Continuous F := by unfold F; fun_prop
   have ht : a < F t := by

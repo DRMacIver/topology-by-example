@@ -132,7 +132,7 @@ private theorem specializes_mark {x : Point} {m : ℕ} (hx : x ∈ tail m) : x �
 private theorem isCompact_tail (m : ℕ) : IsCompact (tail m) := by
   refine isCompact_iff_finite_subcover.2 fun U hUo hcov ↦ ?_
   obtain ⟨i, hi⟩ := mem_iUnion.1 (hcov (by change m ≤ m; exact le_rfl : mark m ∈ tail m))
-  exact ⟨{i}, by simpa using (hUo i).1 m hi⟩
+  exact ⟨{i}, by simpa only [Finset.mem_singleton, iUnion_iUnion_eq_left] using (hUo i).1 m hi⟩
 
 /-- `TorsionHomeoNonCompactOpenSpace.Point` is second countable. -/
 theorem secondCountableTopology : SecondCountableTopology Point := by
@@ -358,7 +358,7 @@ theorem not_locallyCompactSpace : ¬LocallyCompactSpace Point := by
     · exact mem_iUnion.2 ⟨some ⟨x, hxK, hxn⟩, rfl⟩
   obtain ⟨t, ht⟩ := hKc.elim_finite_subcover cov hcovo hcov
   have hmemK : ∀ k : ℕ, leaf (Nat.pair n k) 1 ∈ K := fun k ↦
-    hUK (hn (Or.inr ⟨rfl, by simp⟩))
+    hUK (hn (Or.inr ⟨rfl, by simp only [Nat.unpair_pair, Std.le_refl]⟩))
   have hnot : ∀ k : ℕ, leaf (Nat.pair n k) 1 ∉ hood (n + 1) := fun k h ↦ by
     change (1 = (0 : Fin 3) ∧ n + 1 ≤ Nat.pair n k) ∨
       (1 = (1 : Fin 3) ∧ n + 1 ≤ (Nat.pair n k).unpair.1) at h
@@ -814,12 +814,12 @@ private theorem isCompact_preimage_of_isCompact_isSaturated {K : Set MixedRay}
       have hsep : ∀ p ∈ K, ∃ U V : Set MixedRay, IsOpen U ∧ IsOpen V ∧
           ofReal x ∈ U ∧ p ∈ V ∧ Disjoint U V := fun p hp ↦ by
         set y := ofReal.symm p
-        have hxy : x ≠ y := fun h ↦ hx (by simpa [y, h] using hp)
+        have hxy : x ≠ y := fun h ↦ hx (by simpa only [h, Equiv.apply_symm_apply, y] using hp)
         rcases lt_or_gt_of_ne hxy with hlt | hgt
         · let m := (x + min y 0) / 2
-          have hxm : x < m := by dsimp [m]; linarith [lt_min hlt hx0]
-          have hm0 : m < 0 := by dsimp [m]; linarith [min_le_right y 0]
-          have hmy : m < y := by dsimp [m]; linarith [min_le_left y 0]
+          have hxm : x < m := by dsimp only [m]; linarith [lt_min hlt hx0]
+          have hm0 : m < 0 := by dsimp only [m]; linarith [min_le_right y 0]
+          have hmy : m < y := by dsimp only [m]; linarith [min_le_left y 0]
           refine ⟨ofReal '' Iio m, ofReal '' Ioi m, isOpen_ofReal_Iio m,
             isOpen_ofReal_Ioi hm0, ⟨x, hxm, rfl⟩,
             ⟨y, hmy, ofReal.apply_symm_apply p⟩, ?_⟩
@@ -827,7 +827,7 @@ private theorem isCompact_preimage_of_isCompact_isSaturated {K : Set MixedRay}
           exact disjoint_left.2 fun z hz1 hz2 ↦ not_lt_of_gt hz1 hz2
         · let m := (x + y) / 2
           refine ⟨ofReal '' Ioo m 0, ofReal '' Iio m, isOpen_ofReal_Ioo (Or.inl le_rfl),
-            isOpen_ofReal_Iio m, ⟨x, ⟨by dsimp [m]; linarith, hx0⟩, rfl⟩,
+            isOpen_ofReal_Iio m, ⟨x, ⟨by dsimp only [m]; linarith, hx0⟩, rfl⟩,
             ⟨y, by change y < (x + y) / 2; linarith, ofReal.apply_symm_apply p⟩, ?_⟩
           rw [disjoint_image_iff ofReal.injective]
           exact disjoint_left.2 fun z hz1 hz2 ↦ not_lt_of_gt hz1.1 hz2
@@ -854,7 +854,7 @@ private theorem isCompact_preimage_of_isCompact_isSaturated {K : Set MixedRay}
       obtain ⟨t, ht⟩ := hKc.elim_finite_subcover (fun r : ι ↦ ofReal '' Iio r.val)
         (fun r ↦ isOpen_ofReal_Iio r.val) (fun p hp ↦ by
           let r := (ofReal.symm p + x) / 2
-          exact mem_iUnion.2 ⟨⟨r, by dsimp [r]; linarith [hlt p hp]⟩, ofReal.symm p,
+          exact mem_iUnion.2 ⟨⟨r, by dsimp only [r]; linarith [hlt p hp]⟩, ofReal.symm p,
             by change ofReal.symm p < (ofReal.symm p + x) / 2; linarith [hlt p hp],
             ofReal.apply_symm_apply p⟩)
       rcases t.eq_empty_or_nonempty with rfl | htne
@@ -951,7 +951,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace MixedRay := by
       · exact hU.preimage (continuous_id.min continuous_const)
       · have hx0 : min x 0 = 0 := min_eq_right hx
         have hy0 : min y 0 = 0 := min_eq_right (hx.trans (by assumption))
-        simpa [hx0, hy0] using hy⟩
+        simpa only [mem_preimage, Equiv.symm_apply_apply, hx0, hy0] using hy⟩
   obtain ⟨_, ⟨C, hC⟩⟩ := hp.bddAbove_and_bddBelow_range f
   obtain ⟨n, hn⟩ := exists_nat_gt (-C)
   have hmem : C ≤ f (ofReal (-(n : ℝ))) := hC ⟨ofReal (-(n : ℝ)), rfl⟩
@@ -1617,7 +1617,7 @@ theorem wedge_secondCountable {Y : Type} [TopologicalSpace Y]
       obtain ⟨v, hvS, hyv, hvW⟩ := hSy.exists_subset_of_mem_open hy₀W hWr
       refine ⟨WedgeAt.inl '' u ∪ WedgeAt.inr '' v,
         Or.inr ⟨(u, v), ⟨⟨huS, hxu⟩, ⟨hvS, hyv⟩⟩, rfl⟩,
-        Or.inl ⟨x₀, hxu, by simp [WedgeAt.inl]⟩, ?_⟩
+        Or.inl ⟨x₀, hxu, by simp only [WedgeAt.inl, ↓reduceDIte]⟩, ?_⟩
       rintro _ (⟨x, hx, rfl⟩ | ⟨y, hy, rfl⟩)
       · exact huW hx
       · exact hvW hy
@@ -1737,7 +1737,7 @@ theorem mk_eq_continuum : #OpenNatIndiscreteLoopCircle = 𝔠 := by
     let f : Circle ⊕ Circle → W := Sum.elim WedgeAt.inl WedgeAt.inr
     have hf : Function.Surjective f := fun z ↦ by
       cases z with
-      | glue => exact ⟨Sum.inr 1, by simp [f, WedgeAt.inr]⟩
+      | glue => exact ⟨Sum.inr 1, by simp only [Sum.elim_inr, WedgeAt.inr, ↓reduceDIte, f]⟩
       | left x => exact ⟨Sum.inl x.val, WedgeAt.inl_of_ne x.property⟩
       | right y => exact ⟨Sum.inr y.val, WedgeAt.inr_of_ne y.property⟩
     calc #W ≤ #(Circle ⊕ Circle) := Cardinal.mk_le_of_surjective hf
@@ -2075,7 +2075,7 @@ theorem mk_le_two_pow_continuum : #OpenNatIndiscreteLoopCube ≤ 2 ^ 𝔠 := by
     let f : ContinuumCube ⊕ Circle → W := Sum.elim WedgeAt.inl WedgeAt.inr
     have hf : Function.Surjective f := fun z ↦ by
       cases z with
-      | glue => exact ⟨Sum.inr 1, by simp [f, WedgeAt.inr]⟩
+      | glue => exact ⟨Sum.inr 1, by simp only [Sum.elim_inr, WedgeAt.inr, ↓reduceDIte, f]⟩
       | left x => exact ⟨Sum.inl x.val, WedgeAt.inl_of_ne x.property⟩
       | right y => exact ⟨Sum.inr y.val, WedgeAt.inr_of_ne y.property⟩
     calc #W ≤ #(ContinuumCube ⊕ Circle) := Cardinal.mk_le_of_surjective hf
@@ -2356,7 +2356,7 @@ private theorem exists_chart_mem_of_isOpen_tip {U : Set BernsteinNiemytzkiCorksc
     exact ⟨min M N, by simp, hN (min M N) (min_le_right M N) y⟩
   | true =>
     obtain ⟨N, hN⟩ := h.2.2 hb
-    exact ⟨max M N, by simp, hN (max M N) (le_max_right M N) y⟩
+    exact ⟨max M N, by simp only [↓reduceIte, le_sup_left], hN (max M N) (le_max_right M N) y⟩
 
 /-- `HewittStarDoubledCircle` is meagre (`IsMeagre univ`). -/
 private theorem isMeagre_hewitt : IsMeagre (Set.univ : Set B) := by
@@ -2661,16 +2661,16 @@ private theorem not_coherent_hewitt : ¬CoherentSpace B := by
   have heq_pt : Circle.exp θ = seqPt 0 := hball hθ_ball
   have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
   have hθ_mem : θ ∈ Icc (0 : ℝ) 1 := by
-    have h0 : 0 < seqAngle 0 := by dsimp [seqAngle]; positivity
+    have h0 : 0 < seqAngle 0 := by dsimp only [seqAngle]; positivity
     have hle : seqAngle 0 ≤ 1 / 4 := by
-      dsimp [seqAngle]; exact (div_le_div_iff₀ (by norm_num) (by norm_num)).2 (by norm_num)
+      dsimp only [seqAngle]; exact (div_le_div_iff₀ (by norm_num) (by norm_num)).2 (by norm_num)
     have hmin_pos : 0 < min (ε / 2) (1 / 4 : ℝ) := lt_min (by linarith) (by norm_num)
-    exact ⟨by dsimp [θ]; linarith,
-      by dsimp [θ]; linarith [min_le_right (ε / 2) (1 / 4 : ℝ)]⟩
+    exact ⟨by dsimp only [θ]; linarith,
+      by dsimp only [θ]; linarith [min_le_right (ε / 2) (1 / 4 : ℝ)]⟩
   have h0_mem : seqAngle 0 ∈ Icc (0 : ℝ) 1 := by
-    have h0 : 0 < seqAngle 0 := by dsimp [seqAngle]; positivity
+    have h0 : 0 < seqAngle 0 := by dsimp only [seqAngle]; positivity
     have hle : seqAngle 0 ≤ 1 / 4 := by
-      dsimp [seqAngle]; exact (div_le_div_iff₀ (by norm_num) (by norm_num)).2 (by norm_num)
+      dsimp only [seqAngle]; exact (div_le_div_iff₀ (by norm_num) (by norm_num)).2 (by norm_num)
     exact ⟨h0.le, hle.trans (by norm_num)⟩
   have hθeq := Circle.exp_injOn_Icc hlt hθ_mem h0_mem heq_pt
   dsimp only [θ] at hθeq
@@ -3048,9 +3048,9 @@ private theorem not_frechetUrysohn_hewitt : ¬FrechetUrysohnSpace B := by
     have hre : 0 < (seqPt n : ℂ).re := by
       rw [seqPt, Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
       apply Real.cos_pos_of_mem_Ioo
-      have h0 : 0 < seqAngle n := by dsimp [seqAngle]; positivity
+      have h0 : 0 < seqAngle n := by dsimp only [seqAngle]; positivity
       have hle : seqAngle n ≤ 1 / 4 := by
-        dsimp [seqAngle]; exact (div_le_div_iff₀ (by positivity) (by norm_num)).2 (by linarith)
+        dsimp only [seqAngle]; exact (div_le_div_iff₀ (by positivity) (by norm_num)).2 (by linarith)
       exact ⟨by linarith [Real.two_le_pi], by linarith [Real.two_le_pi]⟩
     rw [h] at hre
     change (0 : ℝ) < -1 at hre
@@ -3118,10 +3118,10 @@ private theorem not_frechetUrysohn_hewitt : ¬FrechetUrysohnSpace B := by
         have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
         have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
         have hn : seqAngle n ∈ Icc (0 : ℝ) 1 :=
-          ⟨by dsimp [seqAngle]; positivity,
-           by dsimp [seqAngle]; exact (div_le_one (by positivity)).2 (by linarith)⟩
-        have := Circle.exp_injOn_Icc hlt hn h0 (by simpa [seqPt] using hseq)
-        have hpos : 0 < seqAngle n := by dsimp [seqAngle]; positivity
+          ⟨by dsimp only [seqAngle]; positivity,
+           by dsimp only [seqAngle]; exact (div_le_one (by positivity)).2 (by linarith)⟩
+        have := Circle.exp_injOn_Icc hlt hn h0 (by simpa only [Circle.exp_zero, seqPt] using hseq)
+        have hpos : 0 < seqAngle n := by dsimp only [seqAngle]; positivity
         linarith
       · have h1neg : (1 : Circle) = -1 := CircleDoubledSequence.pt.inj h2
         have := congrArg Subtype.val h1neg; change (1 : ℂ) = -1 at this; norm_num at this
@@ -3326,7 +3326,7 @@ theorem not_locallyRelativelyCompactSpace_ray {X : Type*} [TopologicalSpace X] :
     (ht ⟨-(M : ℝ), neg_nonpos.2 (Nat.cast_nonneg M), rfl⟩)
   have hle : (n : ℝ) ≤ (t.sup id : ℕ) := by exact_mod_cast Finset.le_sup (f := id) hnt
   have hlt : -(n : ℝ) < -(M : ℝ) := hnM
-  have hM : ((t.sup id : ℕ) : ℝ) + 1 = (M : ℝ) := by dsimp [M]; push_cast; rfl
+  have hM : ((t.sup id : ℕ) : ℝ) + 1 = (M : ℝ) := by dsimp only [M]; push_cast; rfl
   linarith
 
 /-- `RayExtension X` is never semiregular. -/
@@ -4156,7 +4156,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace KnasterNonUrysohnBouquet :
   -- `q ∉ K`, so `1 / dist z q` is continuous and unbounded on `petal d₀`, vanishing near `kApex`
   -- and `kBase`.
   let t₀ : ℝ := Real.sqrt 2 / 4
-  have ht0_pos : 0 < t₀ := by dsimp [t₀]; positivity
+  have ht0_pos : 0 < t₀ := by dsimp only [t₀]; positivity
   have ht0_lt : t₀ < 1 / 2 := by
     have hsq : Real.sqrt 2 < 2 := by
       rw [Real.sqrt_lt' (by norm_num)]; norm_num
@@ -4218,9 +4218,9 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace KnasterNonUrysohnBouquet :
           have : 1 / dist z.val.val q ≤ 1 / δ := one_div_le_one_div_of_le hδ_pos hdist
           linarith
         have hfval : f (petal d' z) = 0 := by
-          dsimp [f]; rw [ite_eq_left_iff.2 fun h ↦ (h hd).elim, max_eq_left hle]
+          dsimp only [ne_eq, f]; rw [ite_eq_left_iff.2 fun h ↦ (h hd).elim, max_eq_left hle]
         rw [hfval]; exact h0
-      · dsimp [f]; rw [ite_eq_right_iff.2 fun h ↦ (hd h).elim]; exact h0
+      · dsimp only [ne_eq, f]; rw [ite_eq_right_iff.2 fun h ↦ (hd h).elim]; exact h0
     · refine ⟨univ, isOpen_univ, trivial, δ, hδ_pos, fun _ _ ↦ h0, fun d' _ z hz ↦ ?_⟩
       change f (petal d' z) ∈ U
       by_cases hd : d' = d₀
@@ -4237,9 +4237,9 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace KnasterNonUrysohnBouquet :
           have : 1 / dist z.val.val q ≤ 1 / δ := one_div_le_one_div_of_le hδ_pos hdist
           linarith
         have hfval : f (petal d' z) = 0 := by
-          dsimp [f]; rw [ite_eq_left_iff.2 fun h ↦ (h hd).elim, max_eq_left hle]
+          dsimp only [ne_eq, f]; rw [ite_eq_left_iff.2 fun h ↦ (h hd).elim, max_eq_left hle]
         rw [hfval]; exact h0
-      · dsimp [f]; rw [ite_eq_right_iff.2 fun h ↦ (hd h).elim]; exact h0
+      · dsimp only [ne_eq, f]; rw [ite_eq_right_iff.2 fun h ↦ (hd h).elim]; exact h0
     · by_cases hd : d = d₀
       · have hcont_pet : Continuous (fun z : KInner ↦ max 0 (1 / dist z.val.val q - M)) := by
           refine continuous_const.max ((continuous_const.div ?_ ?_).sub continuous_const)
@@ -4260,7 +4260,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace KnasterNonUrysohnBouquet :
   let N := max B 0 + M + 1
   have hN_pos : 0 < N := by
     have : 0 ≤ max B 0 := le_max_right _ _
-    have hM_pos : 0 < M := by dsimp [M]; positivity
+    have hM_pos : 0 < M := by dsimp only [M]; positivity
     linarith
   let ε := min (1 / (8 * N)) (min (t₀ / 2) ((1 / 2 - t₀) / 2))
   have hε_pos : 0 < ε :=
@@ -5420,7 +5420,7 @@ theorem not_semiregularSpace (hCH : continuum.{0} = aleph 1) :
   have hp₀U₀ : p₀ ∈ U₀ := by
     refine ⟨millerOffSeedPoint hCH, ⟨trivial, ?_⟩, rfl⟩
     rintro ⟨n, hn⟩
-    exact (annuli hCH).center_ne_base n (by simpa [annuli_base] using hn)
+    exact (annuli hCH).center_ne_base n (by simpa only [annuli_base] using hn)
   have hbasis := (semiregularSpace_iff (Space hCH)).1 hsr
   obtain ⟨U, hUreg, hp₀U, hUU₀⟩ := hbasis.mem_nhds_iff.1 (hU₀o.mem_nhds hp₀U₀)
   have hUopen : IsOpen U := hUreg ▸ isOpen_interior
@@ -5455,7 +5455,7 @@ theorem not_semiregularSpace (hCH : continuum.{0} = aleph 1) :
     exact interior_maximal hsub_cl hopen_VW
   obtain ⟨N, hN⟩ := eventually_atTop.1
     ((annuli hCH).tendsto_center.eventually ((hV.union hW).mem_nhds
-      (by simpa [annuli_base] using hp₀VW)))
+      (by simpa only [annuli_base, mem_union] using hp₀VW)))
   have hmemU₀ : (⟨(annuli hCH).center N⟩ : Space hCH) ∈ U₀ :=
     hUU₀ (hsub_int ⟨(annuli hCH).center N, hN N le_rfl, rfl⟩)
   obtain ⟨z, ⟨-, hznotK⟩, hzeq⟩ := hmemU₀

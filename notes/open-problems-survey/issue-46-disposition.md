@@ -126,10 +126,10 @@ variation note; TBE-OP-4619 keeps its printed statement, with a note that RH(κ)
 - TBE-OP-3473 — still-present, fixed | Michael line refuted it; GO-space now assumed perfectly normal (side note on IsGOSpace is wrong: T2 + convex base already gives open rays) | PearlTopologyProceedings2.lean, catalogue
 - TBE-OP-3554 — undetermined | resolved; elementary bounding argument; possible mistranscription of AT 4.6.2 | catalogue (note)
 - TBE-OP-3555 — undetermined | resolved; same, AT 4.6.5 locally compact case | catalogue (note)
-- TBE-OP-3780 — not-a-defect (literal), follow-up added | resolved via finite exponents, faithful to Pearl's literal definition; follow-up TBE-OP-11263 with exponents ≥ ℵ₀ | PearlTopologyProceedings1.lean (new Prop), catalogue
+- TBE-OP-3780 — not-a-defect (literal), follow-up added | resolved via finite exponents, faithful to Pearl's literal definition; follow-up TBE-OP-11266 with exponents ≥ ℵ₀ | PearlTopologyProceedings1.lean (new Prop), catalogue
 - TBE-OP-3845 — already-fixed | countable intersections; stale prose/docstring ("fewer than 𝔠 points") corrected | PorterWoodsMonkSetTheory.lean (docstring), catalogue (prose)
 - TBE-OP-3923 — undetermined | resolved; same as 3554, AT 4.6.4 | catalogue (note)
-- TBE-OP-3999 — resolved, depends on defect: variation + follow-up | solution uses a connected non-closed fibre; follow-up TBE-OP-11262 requires closed fibres | HoustonAndNadlerContinua.lean (new Prop), catalogue
+- TBE-OP-3999 — resolved, depends on defect: variation + follow-up | solution uses a connected non-closed fibre; follow-up TBE-OP-11267 requires closed fibres | HoustonAndNadlerContinua.lean (new Prop), catalogue
 - TBE-OP-4045 — still-present, fixed | the 2026-12-11 "eventually correct" fix made both numbers 𝔠 (trivially true); now Blass predictors (D infinite, correct a.a. on D) | PorterWoodsMonkSetTheory.lean, catalogue
 - TBE-OP-4064 — already-fixed (with note) | splitting added; level-size / no-branch questions noted, unchecked | catalogue (note)
 - TBE-OP-4130 — already-fixed | direction corrected 2026-12-08 | none
@@ -161,8 +161,8 @@ variation note; TBE-OP-4619 keeps its printed statement, with a note that RH(κ)
 - TBE-OP-4619 — still-present, fixed | κ was unbounded, which made RH(κ) vacuous above the number of P-points (the statement was then equivalent to "no P-points"). Now `κ < 𝔠`, a bound taken from the issue's report and not checked against the source | Opit1SetTheoretic.lean, catalogue
 - TBE-OP-0281, 2601 — not-a-defect (resolved) | The catalogue already records the statement as a false variant. The non-pseudocompact follow-up is not added because it may be in the literature | catalogue (note)
 - TBE-OP-1141, 1522 — not-a-defect (resolved) | The printed wording was checked for the solution. The separable variant is also settled (argument). The hereditarily separable variant would need an S-space, and there are none under PFA (recalled). No follow-up | catalogue (note)
-- TBE-OP-1229 — not-a-defect (literal), follow-up | False as printed (two disjoint circles). Follow-up for continua | PearlTopologyProceedings1.lean (new `PearlG31HomogeneousContinuumLcInfTwoHomog`), catalogue `TBE-OP-11264`
-- TBE-OP-4307 — not-a-defect (literal), follow-up | True as printed with n = 0 (two circles). Follow-up for continua | PearlTopologyProceedings1.lean (new `PearlH39HomogContinuumLcNDimLtNPlusTwo`), catalogue `TBE-OP-11265`
+- TBE-OP-1229 — not-a-defect (literal), follow-up | False as printed (two disjoint circles). Follow-up for continua | PearlTopologyProceedings1.lean (new `PearlG31HomogeneousContinuumLcInfTwoHomog`), catalogue `TBE-OP-11262`
+- TBE-OP-4307 — not-a-defect (literal), follow-up | True as printed with n = 0 (two circles). Follow-up for continua | PearlTopologyProceedings1.lean (new `PearlH39HomogContinuumLcNDimLtNPlusTwo`), catalogue `TBE-OP-11269`
 - TBE-OP-1763 — already-fixed | The diagonal now has countable sections and lies in the ideal, so the issue's counterexample no longer applies | catalogue (note)
 - TBE-OP-2741 — already-fixed | The exact class M₃ \ A₃ excludes finite X | none
 - TBE-OP-2849 — not-a-defect (resolved) | Faithful. The solver read the source. No follow-up without a source formulation | catalogue (note)
@@ -214,7 +214,7 @@ variation note; TBE-OP-4619 keeps its printed statement, with a note that RH(κ)
 - TBE-OP-4139 — already-fixed | arbitrary products via univ.pi | none
 - TBE-OP-4233 — still-present, fixed (source as reported) | retraction now almost continuous as a map into D (Set.inclusion); ∀ D kept, noted | PearlTopologyProceedings2.lean, catalogue
 - TBE-OP-4242 — already-fixed | IsEquiLCnOn tests only points of ⋃𝒮 | none
-- TBE-OP-4245 — resolved (half award, GCH), departs from source | bare dichotomy trivially consistent; variation note + follow-up TBE-OP-11266 (CH ∧ 2^ℵ₁ > ℵ₂ ∧ dichotomy) | CardinalInvariantsAndPartitions.lean, catalogue
+- TBE-OP-4245 — resolved (half award, GCH), departs from source | bare dichotomy trivially consistent; variation note + follow-up TBE-OP-11268 (CH ∧ 2^ℵ₁ > ℵ₂ ∧ dichotomy) | CardinalInvariantsAndPartitions.lean, catalogue
 - TBE-OP-4472 — already-fixed | normal T₁ spaces with closed (U,V)-refinements | none
 - TBE-OP-4506, 4617 — already-fixed | exceptions indexed by RK classes, classes counted | none
 - TBE-OP-4585 — still-present, fixed | dropped T2Space Q | RecentProgress3Part2.lean, catalogue

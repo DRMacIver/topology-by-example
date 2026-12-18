@@ -143,7 +143,7 @@ theorem separable : SeparableSpace Space := by
           simp only [beq_iff_eq]
           intro hpn
           exact hn (List.mem_toFinset.mpr (List.mem_map.mpr ⟨p, hp, hpn⟩))
-        simp [hnone] }
+        simp only [hnone] }
   refine ⟨⟨range (fun l ↦ point (mkFinFun l)), countable_range _, fun x ↦ ?_⟩⟩
   rw [mem_closure_iff]
   intro U hUo hxU
@@ -601,7 +601,7 @@ private theorem cutCube_mem_space (α : WithTop OmegaOne) : cutCube α ∈ Space
   let f : FinFun :=
     { supp := {n}
       val := fun k ↦ if k = n then 1 else 0
-      zero_outside := fun k hk ↦ by simp [Finset.mem_singleton.not.mp hk] }
+      zero_outside := fun k hk ↦ by simp only [Finset.mem_singleton.not.mp hk, ↓reduceIte] }
   refine ⟨bits f, hFV fun p hp ↦ ?_, mem_range_self f⟩
   have heq : bits f p = cutCube α p := by
     rcases p with k | β
@@ -617,7 +617,7 @@ private theorem cutCube_mem_space (α : WithTop OmegaOne) : cutCube α ∈ Space
         rw [bits_inr_eq_sSup]
         simp only [cutCube, hβα, ↓reduceIte]
         apply le_antisymm (show (⨆ n ∈ towerSet β, f.val n) ≤ 1 from unitInterval.le_one _)
-        exact le_iSup₂_of_le n hnβ (by simp [f])
+        exact le_iSup₂_of_le n hnβ (by simp only [↓reduceIte, Std.le_refl, f])
       · have hαβ : α ≤ (β : WithTop OmegaOne) := not_lt.mp hβα
         have hβ_mem : β ∈ I_ge := Finset.mem_biUnion.mpr ⟨.inr β, hp, by simp [hαβ]⟩
         have hnβ : n ∉ towerSet β := hn_ge β hβ_mem
@@ -672,7 +672,7 @@ theorem not_countablyTight : ¬CountablyTightSpace Space := by
   have hzero : y.val (.inr γ) = 0 := by
     rw [hy_eq]
     change cutCube (idx ⟨y, hyC⟩ : WithTop OmegaOne) (.inr γ) = 0
-    simp [cutCube, not_lt.mpr (WithTop.coe_le_coe.mpr hle)]
+    simp only [cutCube, not_lt.mpr (WithTop.coe_le_coe.mpr hle), ↓reduceIte]
   have : (1 / 2 : ℝ) < (0 : ℝ) := by simpa [O, hzero] using hyO
   norm_num at this
 
@@ -696,7 +696,7 @@ private theorem smul_mem_space (c : I) {x : Space} :
           by nlinarith [c.property.1, c.property.2, (f.val n).property.1, (f.val n).property.2]⟩
         zero_outside := fun n hn ↦ by
           apply Subtype.ext
-          simp [f.zero_outside n hn] }
+          simp only [f.zero_outside n hn, Icc.coe_zero, mul_zero] }
     refine ⟨g, funext fun p ↦ ?_⟩
     rcases p with n | α
     · rfl

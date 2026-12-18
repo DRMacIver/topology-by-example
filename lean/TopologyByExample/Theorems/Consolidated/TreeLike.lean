@@ -342,7 +342,7 @@ theorem mem_ItinSpace_iff_seq [TopologicalSpace.MetrizableSpace K] {g : Z → Z}
   constructor
   · rintro ⟨x, hx, hlim⟩
     choose z hz using hx
-    exact ⟨z, by simpa [hz] using hlim⟩
+    exact ⟨z, by simpa only [hz] using hlim⟩
   · rintro ⟨z, hz⟩
     exact ⟨_, fun i ↦ Set.mem_range_self (z i), hz⟩
 
@@ -706,7 +706,7 @@ theorem exists_chain (h : IsTreeCover G U) {a b : ι} (w : G.Walk a b) :
   | nil => exact ⟨0, fun _ ↦ _, rfl, rfl, fun r ↦ r.elim0⟩
   | @cons u v c hadj w ih =>
     obtain ⟨l, p, hp0, hpl, hp⟩ := ih
-    refine ⟨l + 1, Fin.cons u p, rfl, by simpa [Fin.cons_last] using hpl, fun r ↦ ?_⟩
+    refine ⟨l + 1, Fin.cons u p, rfl, by simpa only [Fin.cons_last] using hpl, fun r ↦ ?_⟩
     refine Fin.cases ?_ (fun r ↦ ?_) r
     · simp only [Fin.castSucc_zero, Fin.cons_zero, Fin.succ_zero_eq_one, Fin.cons_one]
       rw [hp0]
@@ -1103,7 +1103,7 @@ theorem stairTop_inter_stairPiece (n : ℕ) (c' : T) :
     funext j
     exact hv j
   · rintro rfl
-    refine ⟨fun j ↦ by simp, ?_, by simp⟩
+    refine ⟨fun j ↦ by simp only [Fin.snoc_castSucc], ?_, by simp only [Fin.snoc_last]⟩
     rw [Fin.init_snoc]
     exact const_mem_stair c C n
 
@@ -1147,7 +1147,7 @@ theorem isClosed_stairPiece [T1Space T] {C : Set T} (hC : IsClosed C) (n : ℕ) 
 /-- The top of the staircase is homeomorphic to `T`, through the last coordinate. -/
 def stairTopHomeomorph (n : ℕ) : stairTop c n ≃ₜ T where
   toFun v := (v : Fin (n + 2) → T) (Fin.last _)
-  invFun t := ⟨Fin.snoc (α := fun _ ↦ T) (fun _ ↦ c) t, fun j ↦ by simp⟩
+  invFun t := ⟨Fin.snoc (α := fun _ ↦ T) (fun _ ↦ c) t, fun j ↦ by simp only [Fin.snoc_castSucc]⟩
   left_inv v := by
     ext1
     funext j
@@ -1164,7 +1164,7 @@ initial part. -/
 def stairPieceHomeomorph (n : ℕ) (c' : T) : stairPiece c C n c' ≃ₜ stair c C n where
   toFun v := ⟨Fin.init (v : Fin (n + 2) → T), v.property.1⟩
   invFun w := ⟨Fin.snoc (α := fun _ ↦ T) (w : Fin (n + 1) → T) c',
-    ⟨by rw [Fin.init_snoc]; exact w.property, by simp⟩⟩
+    ⟨by rw [Fin.init_snoc]; exact w.property, by simp only [Fin.snoc_last]⟩⟩
   left_inv v := by
     ext1
     conv_rhs => rw [← Fin.snoc_init_self (v : Fin (n + 2) → T), v.property.2]
@@ -1668,7 +1668,7 @@ theorem comp_adj {V W U : Type*} {G : SimpleGraph V} {H : SimpleGraph W} {K : Si
     ∀ a b, G.Adj a b → (ψ ∘ φ) a = (ψ ∘ φ) b ∨ K.Adj ((ψ ∘ φ) a) ((ψ ∘ φ) b) := by
   intro a b hab
   rcases hφ a b hab with h | h
-  · exact Or.inl (by simp [h])
+  · exact Or.inl (by simp only [comp_apply, h])
   · exact hψ _ _ h
 
 variable [Fintype W]
@@ -2864,12 +2864,12 @@ theorem gmap_arc_of_ge (a : A) {s : unitInterval} (hs : 1 / 2 ≤ (s : ℝ)) :
 /-- The doubling fold maps the end `eEnd a` to `eEnd (gm a)`. -/
 theorem eEnd_gm (a : A) : eEnd (gm a) = gmap (eEnd a) := by
   rw [eEnd, eEnd, gmap_arc_of_le a (by simp)]
-  exact arc_congr (by simp) _
+  exact arc_congr (by simp only [Icc.coe_zero, mul_zero]) _
 
 /-- The doubling fold maps the end `dEnd a` to `eEnd (gp a)`. -/
 theorem eEnd_gp (a : A) : eEnd (gp a) = gmap (dEnd a) := by
-  rw [eEnd, dEnd, gmap_arc_of_ge a (by simp; norm_num)]
-  exact arc_congr (by simp) _
+  rw [eEnd, dEnd, gmap_arc_of_ge a (by simp only [one_div, Icc.coe_one]; norm_num)]
+  exact arc_congr (by simp only [Icc.coe_zero, Icc.coe_one, mul_one, sub_self]) _
 
 /-- The doubling fold maps `a` to `dEnd (gm a)`. -/
 theorem dEnd_gm (a : A) : dEnd (gm a) = gmap a := by
@@ -2981,9 +2981,9 @@ theorem arc_eq_e_iff {s : unitInterval} {a : A} : arc s a = e ↔ (s : ℝ) = 0 
       rw [← arc_coord_zero s a, h]
       rfl
     refine ⟨hs, eEnd_eq_e_iff.mp ?_⟩
-    rw [eEnd, ← arc_congr (s := s) (s' := 0) (by simp [hs]) a, h]
+    rw [eEnd, ← arc_congr (s := s) (s' := 0) (by simp only [hs, Icc.coe_zero]) a, h]
   · rintro ⟨hs, rfl⟩
-    rw [arc_congr (s' := 0) (by simp [hs])]
+    rw [arc_congr (s' := 0) (by simp only [hs, Icc.coe_zero])]
     exact eEnd_eq_e_iff.mpr rfl
 
 /-- Away from their ends, arcs through distinct threads of `A` are disjoint. -/

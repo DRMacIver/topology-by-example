@@ -289,8 +289,8 @@ theorem exists_seqPlane (n : ℕ) :
   have hlt : (1 : ℝ) / ((n : ℝ) + 3) < 1 / ((n : ℝ) + 2) :=
     one_div_lt_one_div_of_lt (by positivity) (by linarith)
   have hr_pos : 0 < r := by positivity
-  have hr_gt : 1 / ((n : ℝ) + 3) < r := by dsimp [r]; linarith
-  have hr_lt : r < 1 / ((n : ℝ) + 2) := by dsimp [r]; linarith
+  have hr_gt : 1 / ((n : ℝ) + 3) < r := by dsimp only [r]; linarith
+  have hr_lt : r < 1 / ((n : ℝ) + 2) := by dsimp only [r]; linarith
   have hmem : (basePlane.1 + r, basePlane.2) ∈ annulus n := by
     change 1 / ((n : ℝ) + 3) < dist (basePlane.1 + r, basePlane.2) basePlane ∧
       dist (basePlane.1 + r, basePlane.2) basePlane < 1 / ((n : ℝ) + 2)
@@ -317,7 +317,7 @@ theorem seqPlane_snd_pos (n : ℕ) : 0 < (seqPlane n).2 := by
   have hle : (1 : ℝ) / ((n : ℝ) + 2) ≤ 1 / 2 :=
     one_div_le_one_div_of_le (by norm_num) (by linarith)
   have hd2 : dist (seqPlane n).2 basePlane.2 < 1 / 2 :=
-    (max_lt_iff.mp (by simpa [Prod.dist_eq] using hlt.trans_le hle)).2
+    (max_lt_iff.mp (by simpa only [one_div, max_lt_iff, Prod.dist_eq] using hlt.trans_le hle)).2
   rw [Real.dist_eq, abs_lt] at hd2
   linarith [one_lt_basePlane_snd, hd2.1]
 
@@ -503,7 +503,7 @@ private theorem exists_level_in_open_sdiff_seqLevelSet (n : ℕ) {G : Set (ℝ �
     have hle : (1 : ℝ) / ((n : ℝ) + 2) ≤ 1 / 2 :=
       one_div_le_one_div_of_le (by norm_num) (by linarith)
     have hd2 : dist q.2 basePlane.2 < 1 / 2 :=
-      (max_lt_iff.mp (by simpa [Prod.dist_eq] using hqA.2.trans_le hle)).2
+      (max_lt_iff.mp (by simpa only [one_div, max_lt_iff, Prod.dist_eq] using hqA.2.trans_le hle)).2
     rw [Real.dist_eq, abs_lt] at hd2
     linarith [one_lt_basePlane_snd, hd2.1]
   let p : Level := ofCarrier hq_pos.le hqcar
@@ -846,7 +846,7 @@ private theorem isPreconnected_ball_sdiff_seqLevelSet {r : ℝ} (hr0 : 0 < r) (h
   have hball_pos : ∀ q ∈ O, 0 < q.2 := by
     intro q hq
     have hd2 : dist q.2 basePlane.2 < r :=
-      (max_lt_iff.mp (by simpa [O, Metric.mem_ball, Prod.dist_eq] using hq)).2
+      (max_lt_iff.mp (by simpa only [max_lt_iff, Metric.mem_ball, Prod.dist_eq, O] using hq)).2
     rw [Real.dist_eq, abs_lt] at hd2
     linarith [one_lt_basePlane_snd, hd2.1]
   let S_up : Set Upper := {p : Upper | dist (toPlane p.val) basePlane < r ∧ p.val ∉ seqLevelSet}
@@ -955,7 +955,7 @@ private theorem exists_connected_nhds_origin {O : Set Space} (hO : IsOpen O)
   have hB_pos : ∀ p ∈ B_lev, 0 < (toPlane p).2 := by
     intro p hp
     have hd : dist (toPlane p).2 basePlane.2 < r :=
-      (max_lt_iff.mp (by simpa [B_lev, Prod.dist_eq] using hp)).2
+      (max_lt_iff.mp (by simpa only [max_lt_iff, Prod.dist_eq, mem_ofPred_eq, B_lev] using hp)).2
     rw [Real.dist_eq, abs_lt] at hd
     linarith [one_lt_basePlane_snd, hd.1]
   have hB_disjH : Disjoint B_lev gluing.H := by
@@ -1362,7 +1362,7 @@ private theorem exists_quads_subset_of_open_nhds_basePt {U₀ : Set HewittBernst
   obtain ⟨G, hG_open, hG_eq⟩ := hopen_sub
   have hbaseG : basePlane ∈ G := by
     have hmem : (⟨baseLevel, hbaseU⟩ : Upper) ∈ (fun p : Upper ↦ toPlane p.val) ⁻¹' G :=
-      hG_eq.symm ▸ (by simpa [chartBase_baseLevel] using hbase)
+      hG_eq.symm ▸ (by simpa only [mem_preimage, chartBase_baseLevel] using hbase)
     simpa only [mem_preimage, toPlane_baseLevel] using hmem
   obtain ⟨ε₀, hε₀, hball⟩ := Metric.isOpen_iff.mp hG_open basePlane hbaseG
   let ε : ℝ := min (ε₀ / 2) (1 / 2)
@@ -1719,7 +1719,7 @@ theorem not_urysohnSpace : ¬T25Space Space := by
       exact hq'pos
     have hp'_WH : chartBase p' ∈ W_H :=
       (Set.ext_iff.mp hG_eq ⟨p', hp'_up⟩).mp
-        (by simpa [p', BernsteinTPDCorkscrew.toPlane_ofCarrier] using hq'G)
+        (by simpa only [mem_preimage, BernsteinTPDCorkscrew.toPlane_ofCarrier, p'] using hq'G)
     have hp'_W : Space.old ⟨chartBase p', hp'_ne⟩ ∈ W := by
       change (⟨chartBase p', hp'_ne⟩ : Punctured) ∈ Space.old ⁻¹' W
       rw [← hW_eq]
@@ -1769,7 +1769,7 @@ theorem not_urysohnSpace : ¬T25Space Space := by
       exact hq'pos
     have hp'_WH : chartBase p' ∈ W_H :=
       (Set.ext_iff.mp hG_eq ⟨p', hp'_up⟩).mp
-        (by simpa [p', BernsteinTPDCorkscrew.toPlane_ofCarrier] using hq'G)
+        (by simpa only [mem_preimage, BernsteinTPDCorkscrew.toPlane_ofCarrier, p'] using hq'G)
     have hp'_W : Space.old ⟨chartBase p', hp'_ne⟩ ∈ W := by
       change (⟨chartBase p', hp'_ne⟩ : Punctured) ∈ Space.old ⁻¹' W
       rw [← hW_eq]
@@ -2034,7 +2034,7 @@ theorem totallyPathDisconnectedSpace : TotallyPathDisconnectedSpace Space := by
         continuous_toFun := continuous_collapse.comp (γ.continuous.comp
           ((continuous_subtypeVal.mul continuous_const).subtype_mk _))
         source' := by simp only [Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source]
-        target' := by simp }⟩
+        target' := by simp only [Icc.coe_one, one_mul, Subtype.coe_eta] }⟩
     exact (TotallyPathDisconnectedSpace.eq_of_joined _ _ hjoin).symm
   cases x with
   | old zx =>

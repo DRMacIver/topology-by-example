@@ -2106,7 +2106,7 @@ theorem ultraconnectedSpace_iff
       · have h1 := mem_closure_image continuous_retractLeft.continuousAt hza
         simpa only [image_singleton, retractLeft_inl] using h1
       · have h2 := mem_closure_image continuous_retractLeft.continuousAt hzb
-        simpa [image_singleton, retractLeft_inl] using h2⟩
+        simpa only [image_singleton, retractLeft_inl] using h2⟩
     have hY : UltraconnectedSpace Y := ⟨fun a b ↦ by
       obtain ⟨z, hza, hzb⟩ := UltraconnectedSpace.closure_inter_closure_nonempty
         (inr (x₀ := x₀) (y₀ := y₀) a) (inr b)
@@ -2114,7 +2114,7 @@ theorem ultraconnectedSpace_iff
       · have h1 := mem_closure_image continuous_retractRight.continuousAt hza
         simpa only [image_singleton, retractRight_inr] using h1
       · have h2 := mem_closure_image continuous_retractRight.continuousAt hzb
-        simpa [image_singleton, retractRight_inr] using h2⟩
+        simpa only [image_singleton, retractRight_inr] using h2⟩
     exact ⟨hX, hY⟩
   · rintro ⟨_, _⟩
     have hglue : ∀ z : WedgeAt X Y x₀ y₀, glue ∈ closure ({z} : Set (WedgeAt X Y x₀ y₀)) := by

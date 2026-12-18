@@ -124,7 +124,7 @@ private def zeroSimplex : FinSimplex :=
     val := fun _ ↦ 0
     nonneg := fun _ ↦ le_rfl
     zero_outside := fun _ _ ↦ rfl
-    sum_le := by simp }
+    sum_le := by simp only [Finset.sum_const_zero, zero_le_one] }
 
 private def zeroPt : Space := ⟨eval zeroSimplex, subset_closure (mem_range_self zeroSimplex)⟩
 
@@ -413,7 +413,7 @@ theorem separable : SeparableSpace Space := by
   have hrat : ∀ n : ℕ, ∃ r : ℚ, 0 ≤ r ∧ (r : ℝ) ≤ f.val n ∧ f.val n - (r : ℝ) < δ / N := by
     intro n
     by_cases h0 : f.val n = 0
-    · refine ⟨0, le_rfl, by simp [h0], ?_⟩
+    · refine ⟨0, le_rfl, by simp only [Rat.cast_zero, h0, Std.le_refl], ?_⟩
       rw [h0, Rat.cast_zero, sub_zero]
       exact div_pos hδpos hNpos
     · have hfpos : 0 < f.val n := lt_of_le_of_ne (f.nonneg n) (Ne.symm h0)
@@ -804,7 +804,7 @@ theorem card : #Space = 𝔠 := by
         subset_closure (mem_range_self _)⟩
     have hinj : Function.Injective emb := fun t₁ t₂ h ↦ Subtype.ext (by
       have := congrFun (congrArg Subtype.val h) (.inl 0)
-      simpa [emb, eval] using this)
+      simpa only [eval, ↓reduceIte, emb] using this)
     have hI : #I = 𝔠 := Cardinal.mk_Icc_real zero_lt_one
     rw [← hI]
     exact mk_le_of_injective hinj
@@ -1470,7 +1470,7 @@ theorem sequentialSpace : SequentialSpace Space := by
     | none => trivial
     | some A =>
       have hAFin : A ∈ FinA := Finset.mem_biUnion.mpr ⟨(j, ⟨m, hm⟩), Finset.mem_univ _, by
-        simp [hs]⟩
+        simp only [hs, Finset.mem_singleton]⟩
       exact mem_iInter₂.mp hwO A hAFin
   -- Define `w : ℕ → Space` via finite prefixes `prefixSeq : ∀ k, Fin k → Space`.
   let prefixSeq : ∀ k : ℕ, Fin k → Space :=

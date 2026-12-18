@@ -1778,10 +1778,10 @@ private theorem half_line (U : Ultrafilter ℤ) :
   rcases U.mem_or_compl_mem {z | 0 ≤ z} with h | h
   · refine ⟨_, h, fun n ↦ n, fun z hz ↦ ?_⟩
     change 0 ≤ z at hz
-    exact ⟨by dsimp; omega, fun w hw _ ↦ by change 0 ≤ w at hw; omega⟩
+    exact ⟨by dsimp only; omega, fun w hw _ ↦ by change 0 ≤ w at hw; omega⟩
   · refine ⟨_, h, fun n ↦ -(n : ℤ), fun z hz ↦ ?_⟩
     change ¬ 0 ≤ z at hz
-    exact ⟨by dsimp; omega, fun w hw _ ↦ by change ¬ 0 ≤ w at hw; omega⟩
+    exact ⟨by dsimp only; omega, fun w hw _ ↦ by change ¬ 0 ≤ w at hw; omega⟩
 
 /-- Absolute value takes a free ℤ-Ramsey ultrafilter to a selective point of ℕ*.
 The original ultrafilter is selective as well. -/
@@ -2023,7 +2023,7 @@ theorem ultra : UniqueSequentialLimitsSpace CompactUltrafilterTopology := by
       rcases UltrafilterTopology.isOpen_iff.mp hs with h|rfl
       · refine CompactUltrafilterTopology.isOpen_iff.mpr (Or.inr ⟨?_,?_⟩)
         · refine mem_of_superset (UltrafilterTopology.mem_filter.mp h) fun n hn ↦ ?_
-          exact ⟨e.symm n,hn,by simp⟩
+          exact ⟨e.symm n,hn,by simp only [Function.comp_apply, Equiv.apply_symm_apply]⟩
         · rintro ⟨x,_,hx⟩
           exact (nat_ne_infty _ hx).elim
       simp only [Function.comp_apply, image_empty, isOpen_empty]
@@ -2034,7 +2034,7 @@ theorem ultra : UniqueSequentialLimitsSpace CompactUltrafilterTopology := by
   refine discrete_part he (p := infty) ?_
   rintro ⟨_|n⟩
   · exact Or.inl rfl
-  exact Or.inr ⟨e.symm n,by simp [nat]⟩
+  exact Or.inr ⟨e.symm n,by simp only [Function.comp_apply, nat, Equiv.apply_symm_apply]⟩
 
 /-- The positive integers and infinity form a compact set missing a closure point. -/
 theorem not_kc : ¬ KCSpace CompactUltrafilterTopology := by
@@ -2207,7 +2207,7 @@ theorem anticompact : AnticompactSpace StrongUltrafilter := by
       rw [forall_iff]
       constructor
       · intro n hn
-        exact ⟨_, isOpen_singleton_nat n, by simp [hn]⟩
+        exact ⟨_, isOpen_singleton_nat n, by simp only [singleton_subset_iff, hn, inf_of_le_left]⟩
       · intro F hF
         exact (ha F hF.1 hF.2).elim
     exact hi ((hd.preimage nat_injective.injOn).subset fun n hn ↦ ⟨hb hn, hn⟩)

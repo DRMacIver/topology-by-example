@@ -1192,7 +1192,7 @@ private theorem bump [LinearOrder X] [T1Space X] (h : ConvexBasis X) {x : X}
   obtain ⟨f, hf, hm, hb, hx, hl⟩ := oneSide h hv ho
   obtain ⟨g, hg, hn, hc, hy, hr⟩ := oneSide (dual h) hv ho.dual
   refine ⟨fun y ↦ f y - g y, hf.sub hg, fun a b hab ↦ sub_le_sub (hm hab) (hn hab),
-    fun y ↦ abs_le.mpr ?_, by simp [hx, hy], fun y hfy ↦ ?_⟩
+    fun y ↦ abs_le.mpr ?_, by simp only [hx, hy, sub_self, abs_zero, zero_lt_one], fun y hfy ↦ ?_⟩
   · exact ⟨by linarith [(hb y).1, (hc y).2], by linarith [(hb y).2, (hc y).1]⟩
   apply hs
   by_contra hny
@@ -1635,7 +1635,7 @@ theorem locallyRegularOn_of_regularSpace {U : Set X} (hU : IsOpen U) [RegularSpa
   refine ⟨Subtype.val '' C, hU.isOpenMap_subtypeVal.image_mem_nhds hC, ?_⟩
   rintro z ⟨hzc, hzU⟩
   have hz : (⟨z, hzU⟩ : U) ∈ closure C :=
-    closure_subtype.mpr (by simpa [Set.image_image] using hzc)
+    closure_subtype.mpr (by simpa only using hzc)
   exact hCO (hCc.closure_eq ▸ hz)
 
 /-- Each point of a locally pseudometrizable space has an open neighbourhood satisfying the local
@@ -2293,18 +2293,18 @@ omit [TopologicalSpace X] in
 private theorem bound {n : ℕ} (h : ¬ (n : Cardinal) ≤ #X) : Finite X ∧ Nat.card X < n := by
   have hf : Finite X := mk_lt_aleph0_iff.mp ((lt_of_not_ge h).trans natCast_lt_aleph0)
   let := Fintype.ofFinite X
-  exact ⟨hf, by simpa [Cardinal.mk_fintype, Nat.card_eq_fintype_card] using lt_of_not_ge h⟩
+  exact ⟨hf, by simpa only [Nat.card_eq_fintype_card, mk_fintype, Nat.cast_lt] using lt_of_not_ge h⟩
 
 /-- A connected space with at most three points is biconnected. -/
 theorem biconnected [PreconnectedSpace X] (h : ¬ 4 ≤ #X) : BiconnectedSpace X := by
-  obtain ⟨hf, hc⟩ := bound (n := 4) (X := X) (by simpa using h)
+  obtain ⟨hf, hc⟩ := bound (n := 4) (X := X) (by simpa only [Nat.cast_ofNat, not_le] using h)
   exact DispersionExamples.biconnected_of_card_le_three (by omega)
 
 /-- Any point of a connected space with at most two points is a dispersion point. -/
 theorem dispersion [PreconnectedSpace X] (h : ¬ 3 ≤ #X) (hne : ¬ IsEmpty X) :
     HasDispersionPoint X := by
   have := not_isEmpty_iff.mp hne
-  obtain ⟨hf, hc⟩ := bound (n := 3) (X := X) (by simpa using h)
+  obtain ⟨hf, hc⟩ := bound (n := 3) (X := X) (by simpa only [Nat.cast_ofNat, not_le] using h)
   exact DispersionExamples.dispersion_of_card_le_two (by omega)
 
 /-- Biconnected spaces of cardinality at least four are Kolmogorov. -/

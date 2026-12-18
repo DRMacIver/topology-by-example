@@ -781,7 +781,7 @@ private theorem exists_pathConnected_nhds_origin {O : Set Space} (hO : IsOpen O)
       { toFun := fun t ↦ Space.mk (γ t)
         continuous_toFun := hcont_mk
         source' := by simp only [Path.source, origin]
-        target' := by simp }
+        target' := by simp only [Path.target] }
     refine ⟨δ, fun t ↦ ⟨γ t, ?_, rfl⟩⟩
     let γt : Path (⟨basePt⟩ : Base) (γ t) :=
       { toFun := fun s ↦ γ ⟨s.val * t.val, mul_nonneg s.property.1 t.property.1,
@@ -789,7 +789,7 @@ private theorem exists_pathConnected_nhds_origin {O : Set Space} (hO : IsOpen O)
         continuous_toFun := γ.continuous.comp
           ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
         source' := by simp only [Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source]
-        target' := by simp }
+        target' := by simp only [Icc.coe_one, one_mul, Subtype.coe_eta] }
     exact ⟨γt, fun s ↦ hγ _⟩
   refine ⟨Space.mk '' C, hC_open.mem_nhds horigin_C, hC_pc, ?_⟩
   rintro _ ⟨y, hy, rfl⟩
@@ -1138,7 +1138,7 @@ theorem t2Space : T2Space Space := by
     have hnhds : Niemytzki.ofPlane ⁻¹' (chartBase ⁻¹' U₀) ∈ 𝓝 ((0 : ℝ), (2 : ℝ)) :=
       (Niemytzki.continuousAt_ofPlane (by norm_num)).preimage_mem_nhds
         ((hU₀.preimage continuous_chartBase).mem_nhds
-          (by simpa [chartBase_basePt] using hbaseU₀))
+          (by simpa only [mem_preimage, chartBase_basePt] using hbaseU₀))
     obtain ⟨ε₀, hε₀, hball⟩ := Metric.mem_nhds_iff.mp hnhds
     let ε : ℝ := min (ε₀ / 2) (1 / 2)
     have hε_pos : 0 < ε := lt_min (half_pos hε₀) (by norm_num)
@@ -1474,7 +1474,7 @@ private theorem joinedIn_posOrigin_quadPos {O : Set Space}
   let x : ℝ := p.toPlane.1
   let y : ℝ := p.toPlane.2 - 2
   have hx0 : 0 < x := h1
-  have hy0 : 0 < y := by dsimp [y]; linarith
+  have hy0 : 0 < y := by dsimp only [y]; linarith
   have hpt_ne (t : unitInterval) (ht : 0 < (t : ℝ)) :
       chartBase (Niemytzki.ofPlane ((t : ℝ) * x, 2 + (t : ℝ) * y)) ≠ ⟨basePt⟩ :=
     chartBase_ne_basePt (by
@@ -1563,11 +1563,11 @@ private theorem joinedIn_posOrigin_quadPos {O : Set Space}
           change chartBase (Niemytzki.ofPlane (1 * x, 2 + 1 * y)) = z.val
           rw [one_mul, one_mul]
           have hpeq : Niemytzki.ofPlane (x, 2 + y) = p := by
-            have : (x, 2 + y) = p.toPlane := Prod.ext rfl (by dsimp [y]; ring)
+            have : (x, 2 + y) = p.toPlane := Prod.ext rfl (by dsimp only [y]; ring)
             rw [this, Niemytzki.ofPlane_toPlane]
           rw [hpeq]
           exact hpw
-        · simp at h }
+        · simp only [Icc.coe_one, zero_lt_one, not_true_eq_false] at h }
   refine ⟨γ, fun t ↦ ?_⟩
   change γfun t ∈ O
   dsimp only [γfun]
@@ -1581,7 +1581,7 @@ private theorem joinedIn_posOrigin_quadPos {O : Set Space}
     rw [htp]
     have htx : (t : ℝ) * x < ε := (mul_le_of_le_one_left hx0.le t.property.2).trans_lt h2
     have hty : (t : ℝ) * y < ε := by
-      have hy_lt : y < ε := by dsimp [y]; linarith
+      have hy_lt : y < ε := by dsimp only [y]; linarith
       exact (mul_le_of_le_one_left hy0.le t.property.2).trans_lt hy_lt
     exact ⟨mul_pos ht hx0, htx, by linarith [mul_pos ht hy0], by linarith⟩
   · exact hposO
@@ -1594,8 +1594,8 @@ private theorem joinedIn_negOrigin_quadNeg {O : Set Space}
   let x : ℝ := p.toPlane.1
   let y : ℝ := 2 - p.toPlane.2
   have hx0 : 0 < x := h1
-  have hy0 : 0 < y := by dsimp [y]; linarith
-  have hy_lt : y < ε := by dsimp [y]; linarith
+  have hy0 : 0 < y := by dsimp only [y]; linarith
+  have hy_lt : y < ε := by dsimp only [y]; linarith
   have hy_nonneg (t : unitInterval) : 0 < 2 - (t : ℝ) * y := by
     have hty : (t : ℝ) * y ≤ y := mul_le_of_le_one_left hy0.le t.property.2
     linarith
@@ -1683,11 +1683,11 @@ private theorem joinedIn_negOrigin_quadNeg {O : Set Space}
           change chartBase (Niemytzki.ofPlane (1 * x, 2 - 1 * y)) = z.val
           rw [one_mul, one_mul]
           have hpeq : Niemytzki.ofPlane (x, 2 - y) = p := by
-            have : (x, 2 - y) = p.toPlane := Prod.ext rfl (by dsimp [y]; ring)
+            have : (x, 2 - y) = p.toPlane := Prod.ext rfl (by dsimp only [y]; ring)
             rw [this, Niemytzki.ofPlane_toPlane]
           rw [hpeq]
           exact hpw
-        · simp at h }
+        · simp only [Icc.coe_one, zero_lt_one, not_true_eq_false] at h }
   refine ⟨γ, fun t ↦ ?_⟩
   change γfun t ∈ O
   dsimp only [γfun]
@@ -1754,7 +1754,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
           continuous_toFun := γ.continuous.comp
             ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
           source' := by simp only [Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source]
-          target' := by simp }
+          target' := by simp only [Icc.coe_one, one_mul, Subtype.coe_eta] }
       exact ⟨δ, fun s ↦ hγ _⟩
     exact ⟨C, hC_open.mem_nhds hposC, hC_pc, fun w hw ↦ hOU hw.target_mem.1⟩
   | negOrigin =>
@@ -1791,7 +1791,7 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
           continuous_toFun := γ.continuous.comp
             ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
           source' := by simp only [Icc.coe_zero, zero_mul, Icc.mk_zero, Path.source]
-          target' := by simp }
+          target' := by simp only [Icc.coe_one, one_mul, Subtype.coe_eta] }
       exact ⟨δ, fun s ↦ hγ _⟩
     exact ⟨C, hC_open.mem_nhds hnegC, hC_pc, fun w hw ↦ hOU hw.target_mem.1⟩
 

@@ -118,7 +118,7 @@ private theorem b2_empty_mem_souslinTree {T : ZFSet.{u}} (hT : IsBinarySouslinTr
     (∅ : ZFSet.{u}) ∈ T := by
   have hex : ∃ t, t ∈ T := by
     by_contra hno; push Not at hno
-    apply hT.2.1; ext z; simp [hno z]
+    apply hT.2.1; ext z; simp only [hno z, ZFSet.notMem_empty]
   obtain ⟨t, htT⟩ := hex
   obtain ⟨α, hα1, htF⟩ := hT.1 t htT
   by_cases hα0 : α = ∅
@@ -426,7 +426,7 @@ private theorem b2_souslin_closure_step_cnt (poset : ForcingPoset M)
       exact TransitiveModel.sep_mem_of_definable hD poset.P_mem
     exact ZFSet.mem_sep.mpr
       ⟨(TransitiveModel.mem_powersetIn poset.P_mem).mpr ⟨hZrM, ZFSet.sep_subset⟩,
-        r, hrS, A, hAP, hBest, fun w hw => by simp [hw]⟩
+        r, hrS, A, hAP, hBest, fun w hw => by simp only [ZFSet.mem_sep, hw, true_and]⟩
   have hImgSurj : HasSurjectionIn M S imgFam := by
     let g := ZFSet.sep (fun pr => ∃ r ∈ S, ∃ Z ∈ imgFam, pr = ZFSet.pair r Z ∧
       ∃ A ∈ TransitiveModel.powersetIn M T, IsBestAnti r A ∧
@@ -509,7 +509,7 @@ private theorem b2_souslin_closure_step_cnt (poset : ForcingPoset M)
   have hSUCnt : IsCountableIn M (S ∪ ZFSet.sUnion imgFam) := by
     have hPairM := TransitiveModel.upair_mem hSM (TransitiveModel.sUnion_mem hImgM)
     have hEq : S ∪ ZFSet.sUnion imgFam = ZFSet.sUnion {S, ZFSet.sUnion imgFam} := by
-      ext x; simp [ZFSet.mem_union, ZFSet.mem_sUnion]
+      ext x; simp only [ZFSet.mem_union, ZFSet.mem_sUnion, ZFSet.sUnion_pair]
     rw [hEq]
     have hSingM := TransitiveModel.singleton_mem (TransitiveModel.sUnion_mem hImgM)
     refine isCountableIn_sUnion_of_isCountableIn hPairM
@@ -576,7 +576,7 @@ private theorem b2_souslin_countable_closure (poset : ForcingPoset M)
           fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
       exact TransitiveModel.sep_mem_of_definable hD poset.P_mem
     refine ⟨Y, (TransitiveModel.mem_powersetIn poset.P_mem).mpr ⟨hYM, ZFSet.sep_subset⟩,
-      fun w hw => by simp [Y, hw]⟩
+      fun w hw => by simp only [ZFSet.mem_sep, hw, true_and, Y]⟩
   have hpSingP : ({p} : ZFSet.{u}) ∈ TransitiveModel.powersetIn M poset.P :=
     (TransitiveModel.mem_powersetIn poset.P_mem).mpr
       ⟨TransitiveModel.singleton_mem (hTrans poset.P_mem hpP),
@@ -3246,7 +3246,7 @@ theorem addOmega1Poset_adds_kappa_subsets (M : CTM.{u}) {κ : ZFSet.{u}} (hκM :
     have hAξP : Aξ ∈ TransitiveModel.powersetIn MG (aleph1In MG) :=
       (TransitiveModel.mem_powersetIn h1MG).mpr ⟨hAξM, ZFSet.sep_subset⟩
     refine ⟨Aξ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξκ, hAξP⟩, ξ, hξκ, Aξ, hAξP, rfl,
-      fun α hα => by simp [Aξ, hα]⟩, fun S' hS' => ?_⟩
+      fun α hα => by simp only [ZFSet.mem_sep, hα, true_and, Aξ]⟩, fun S' hS' => ?_⟩
     obtain ⟨_, _, _, _, hS'P, hEq, hIff'⟩ := ZFSet.mem_sep.mp hS'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
     have hS'Sub := ((TransitiveModel.mem_powersetIn h1MG).mp hS'P).2
@@ -3320,7 +3320,7 @@ private theorem b2_hasInjectionIn_cntSubsets_aleph2_of_ch (hCH : CHIn M) :
     have hBδP : Bδ ∈ TransitiveModel.powersetIn M (cntSubsetsIn M (aleph2In M)) :=
       (TransitiveModel.mem_powersetIn hC2M).mpr ⟨hBδM, ZFSet.sep_subset⟩
     refine ⟨Bδ, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hδ2, hBδP⟩, δ, hδ2, Bδ, hBδP, rfl,
-      fun S hS => by simp [Bδ, hS]⟩, fun B' hB' => ?_⟩
+      fun S hS => by simp only [ZFSet.mem_sep, hS, true_and, Bδ]⟩, fun B' hB' => ?_⟩
     obtain ⟨_, _, _, _, hB'P, hEq, hIff'⟩ := ZFSet.mem_sep.mp hB'
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
     have hB'Sub := ((TransitiveModel.mem_powersetIn hC2M).mp hB'P).2

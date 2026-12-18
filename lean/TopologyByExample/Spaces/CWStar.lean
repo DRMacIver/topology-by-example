@@ -802,7 +802,7 @@ theorem coveringDimLe_one : CoveringDimLe (CWStar ι) 1 := by
     | center => exact mem_iUnion.mpr ⟨j₀, Or.inl (by simp [starNbhd])⟩
     | pt i r =>
       by_cases hlt : r.val < (4 / 5 : ℝ) * δ' i
-      · exact mem_iUnion.mpr ⟨j₀, Or.inl (by simp [starNbhd, hlt])⟩
+      · exact mem_iUnion.mpr ⟨j₀, Or.inl (by simp only [↓reduceIte, starNbhd, mem_ofPred_eq, hlt])⟩
       · obtain ⟨j, hj⟩ := hVfcov i r (not_lt.mp hlt)
         exact mem_iUnion.mpr ⟨j, Or.inr (mem_iUnion.mpr ⟨i, r, hj, rfl⟩)⟩
   · intro x
@@ -1088,7 +1088,7 @@ theorem finitelyManyOrbitsSpace : FinitelyManyOrbitsSpace (CWStar ι) := by
     obtain ⟨i₀⟩ := hemp
     let mid : CWStar ι := pt i₀ ⟨1 / 2, by norm_num, by norm_num⟩
     refine finitelyManyOrbitsSpace_iff_exists_finite_set.mpr
-      ⟨{center, tip i₀, mid}, by simp, fun x ↦ ?_⟩
+      ⟨{center, tip i₀, mid}, by simp only [finite_insert, finite_singleton], fun x ↦ ?_⟩
     cases x with
     | center => exact ⟨center, by simp, ⟨Homeomorph.refl _, rfl⟩⟩
     | pt i r =>
@@ -1284,7 +1284,7 @@ private lemma exists_spoke_lock_nhd [Infinite ι] (F : Finset ι) (h₀ : CWStar
     have hne : h₀ (tip i) ≠ center := fun hc ↦ by
       have := h₀.injective (hc.trans (homeo_fixes_center h₀).symm)
       rw [tip_eq] at this; cases this
-    have ht0 : t.val ≠ 0 := fun h0 ↦ hne (ht.symm.trans (by simp [spoke, h0]))
+    have ht0 : t.val ≠ 0 := fun h0 ↦ hne (ht.symm.trans (by simp only [spoke, h0, ↓reduceDIte]))
     have htpos : 0 < t.val := lt_of_le_of_ne t.property.1 (Ne.symm ht0)
     exact ⟨⟨t.val, htpos, t.property.2⟩, ht.symm.trans (spoke_of_pos (perm i) htpos)⟩
   · intro h hhN i hiF

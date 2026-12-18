@@ -239,7 +239,7 @@ theorem dispersion_point [Nonempty X] [TotallyDisconnectedSpace X] :
           simp only [sheetPt] at h3 h2
           rw [← h2] at h3
           have hqeq : (q : ℝ) = (q' : ℝ) :=
-            mul_right_cancel₀ (by simpa [hz, sheetPt] using hd.ne') h3
+            mul_right_cancel₀ (by simpa only [ne_eq, dist_eq_zero, hz, sheetPt] using hd.ne') h3
           push_cast [q'] at hqeq
           linarith
         have hconn : IsPreconnected (range fun w : KnasterKuratowskiFan ↦
@@ -747,7 +747,7 @@ theorem hasDispersionPoint {κ : Type} [Nonempty κ] : HasDispersionPoint (Space
       ext p
       simp only [mem_univ, mem_iUnion, mem_range, true_iff]
       cases p with
-      | none => exact ⟨Classical.arbitrary κ, base, by simp [arm]⟩
+      | none => exact ⟨Classical.arbitrary κ, base, by simp only [arm, ↓reduceDIte]⟩
       | some a =>
         refine ⟨a.1, a.2.val, ?_⟩
         unfold arm
@@ -1035,8 +1035,8 @@ theorem t2 (κ : Type) : T2Space (Space κ) := by
       have hyb2 : y₂ ≠ bPt κ () := fun h ↦ hy₂ ⟨(), h.symm⟩
       refine ⟨ApexWedge.right '' (V₁ \ {bPt κ ()}), ApexWedge.right '' (V₂ \ {bPt κ ()}),
         hopenR _ hV₁' (fun h ↦ h.2 rfl), hopenR _ hV₂' (fun h ↦ h.2 rfl),
-        ⟨y₁, ⟨hy1, hyb⟩, by simp [ApexWedge.right, hy₁]⟩,
-        ⟨y₂, ⟨hy2, hyb2⟩, by simp [ApexWedge.right, hy₂]⟩, disjoint_left.mpr ?_⟩
+        ⟨y₁, ⟨hy1, hyb⟩, by simp only [ApexWedge.right, hy₁, ↓reduceDIte]⟩,
+        ⟨y₂, ⟨hy2, hyb2⟩, by simp only [ApexWedge.right, hy₂, ↓reduceDIte]⟩, disjoint_left.mpr ?_⟩
       rintro _ ⟨u, hu, rfl⟩ ⟨v, hv, hEq⟩
       exact disjoint_left.mp hdisj hu.1 ((ApexWedge.right_injective a_inj (b_inj κ) hEq) ▸ hv.1)
 
@@ -1204,7 +1204,7 @@ theorem hasDispersionPoint {κ : Type} [Nonempty κ] : HasDispersionPoint (Space
     | left x =>
       exact Or.inl ⟨x, fun hx ↦ hp (by rw [mem_singleton_iff.mp hx]; rfl), rfl⟩
     | extra y hy =>
-      exact Or.inr ⟨y, fun h ↦ hy ⟨(), h.symm⟩, by simp [ApexWedge.right, hy]⟩
+      exact Or.inr ⟨y, fun h ↦ hy ⟨(), h.symm⟩, by simp only [ApexWedge.right, hy, ↓reduceDIte]⟩
   have hL : IsTotallyDisconnected ({aPt ()}ᶜ : Set Left) :=
     (SheetQuotient.dispersion_point (X := DoubleArrow × DoubleArrow)).1
   have hR : IsTotallyDisconnected ({bPt κ ()}ᶜ : Set (Right κ)) :=

@@ -128,7 +128,7 @@ def e : G →* W G where
   map_one' := by
     change ((((Pi.mulSingle (0 : ℤ) (1 : G) : ℤ → G), (0 : ℤ)) : (ℤ → G) × ℤ)) =
       ((fun _ => 1 : ℤ → G), (0 : ℤ))
-    simp; rfl
+    simp only [Pi.mulSingle_one, Prod.mk.injEq, and_true]; rfl
   map_mul' g h := by
     change (_ : (ℤ → G) × ℤ) = (((fun n => (Pi.mulSingle (0 : ℤ) g : ℤ → G) n *
       (Pi.mulSingle (0 : ℤ) h : ℤ → G) (n + 0)), 0 + 0) : (ℤ → G) × ℤ)
@@ -441,7 +441,7 @@ private theorem prod_put_cell (n : ℕ) (g : G) :
       have hi' : (i.val : ℝ) + 1 ≤ (n : ℝ) + 1 := by exact_mod_cast (by omega : i.val + 1 ≤ n + 1)
       apply hx
       exact ⟨nonneg_of_mul_nonneg_left ((Nat.cast_nonneg _).trans h1) hpos,
-        lt_of_mul_lt_mul_right (by simpa using h2.trans_le hi' : x * (n + 1) < 1 * (n + 1)) hpos.le⟩
+        lt_of_mul_lt_mul_right (by simpa only [one_mul] using h2.trans_le hi') hpos.le⟩
     exact (put_val _ _ _).trans (ite_eq_right hj)
 
 /-- Every σ-compact Hausdorff abelian group is a topological subgroup of a compactly
@@ -1175,7 +1175,7 @@ private def turn (i : ℝ) (x : K) : X :=
   ⟨(update x.1 i true, x.2), by
     intro h
     have : update x.1 i true i = false := congrFun h i
-    simp at this⟩
+    simp only [update_self, Bool.true_eq_false] at this⟩
 
 private lemma continuous_turn (i : ℝ) : Continuous (turn i) := by
   exact (((continuous_update i).comp
@@ -1876,7 +1876,7 @@ theorem self_bound (hfinE : baseEnergy E < ∞) (t : Trial (center c n)) :
         exact (t.bound j).trans le_add_self
       · rename_i hij
         rw [add_zero]
-        exact t.energy_le t (hd i fun h => by simpa using hij)
+        exact t.energy_le t (hd i fun h => by simpa only [cast_eq, ne_eq] using hij)
     _ ≤ _ := by
       rw [Finset.sum_add_distrib, ← ENNReal.ofReal_sum_of_nonneg (fun i _ => hb i),
         Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ j),
@@ -1902,7 +1902,7 @@ private theorem pair_bound (hfinE : baseEnergy E < ∞) (hnm : n < m)
   have hp := (cost_pos hfinE)
   have ht := (unitMass_pos hfinE)
   have ha : 0 ≤ a := by have := budget_pos; unfold a; positivity
-  dsimp
+  dsimp only
   rw [energy_smul, addition, energy_comm t.mix (t.mix + u.mix),
     energy_comm u.mix (t.mix + u.mix), addition, addition, energy_comm u.mix t.mix]
   have hc := cross_bound c hnm t u

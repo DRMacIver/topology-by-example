@@ -339,7 +339,7 @@ theorem isSigmaCentredIn_implies_hasCCC (poset : ForcingPoset M)
       TransitiveModel.upair_mem (TransitiveModel.trans hAM hp₁) (TransitiveModel.trans hAM hp₂)
     have hPairFin : IsFiniteIn M ({p₁, p₂} : ZFSet.{u}) := by
       have h1 : ({p₁, p₂} : ZFSet.{u}) = insert p₁ (insert p₂ ∅) := by
-        ext z; simp [ZFSet.mem_insert_iff]
+        ext z; simp only [ZFSet.mem_insert_iff, ZFSet.mem_singleton, insert_empty_eq]
       rw [h1]
       exact isFiniteIn_insert (TransitiveModel.trans hAM hp₁)
         (TransitiveModel.insert_mem (TransitiveModel.trans hAM hp₂) (TransitiveModel.empty_mem M))
@@ -430,7 +430,7 @@ private theorem b2_exists_omega_parity :
         have hVal : wfRec parStep (zfNat n) = ∅ := by
           rw [← apply_eq_of_mem hParFn
             (mem_wfRecGraph.mpr ⟨zfNat n, zfNat_mem_omega n, rfl⟩), ih]
-          simp [hm]
+          simp only [hm, ↓reduceIte]
         exact mem_wfRecGraph.mpr ⟨zfNat n, ZFSet.mem_insert _ _, hVal ▸ rfl⟩
     have hModSucc : (n + 1) % 2 = 0 ↔ n % 2 ≠ 0 := by omega
     split_ifs with h1 h2 h2

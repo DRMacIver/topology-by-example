@@ -387,14 +387,14 @@ theorem saw_mem (i : ℕ) (t : ℝ) : saw i t ∈ Icc 0 (width i) :=
     mul_le_of_le_one_right (width_pos i).le (fold_mem_unitInterval _).2⟩
 
 theorem saw_eq_self {i : ℕ} {s : ℝ} (hs : s ∈ Icc 0 (width i)) : saw i s = s :=
-  (saw_eq_iff hs).mpr ⟨0, Or.inl (by simp)⟩
+  (saw_eq_iff hs).mpr ⟨0, Or.inl (by simp only [Int.cast_zero, mul_zero, zero_add])⟩
 
 theorem saw_eq_abs {i : ℕ} {t : ℝ} (ht : |t| ≤ width i) : saw i t = |t| := by
   apply (saw_eq_iff ⟨abs_nonneg t, ht⟩).mpr
   refine ⟨0, ?_⟩
   rcases le_total 0 t with h | h
-  · exact Or.inl (by simp [abs_of_nonneg h])
-  · exact Or.inr (by simp [abs_of_nonpos h])
+  · exact Or.inl (by simp only [Int.cast_zero, mul_zero, abs_of_nonneg h, zero_add])
+  · exact Or.inr (by simp only [Int.cast_zero, mul_zero, abs_of_nonpos h, sub_neg_eq_add, zero_add])
 
 theorem saw_period (i : ℕ) (k : ℤ) (t : ℝ) : saw i (2 * width i * k + t) = saw i t := by
   rw [saw_eq_iff (saw_mem i t)]
@@ -662,9 +662,9 @@ theorem symmetry (h : Regular w) (hn : 0 < n)
     w.realization (w.length - x) + w.realization x = n := by
   obtain ⟨i, hi, hxi⟩ := cell (w.length_pos hn) hx
   let j := w.length - (i + 1)
-  have hj : j < w.length := by dsimp [j]; omega
+  have hj : j < w.length := by dsimp only [j]; omega
   have he : (j : ℝ) + 1 + i = w.length := by exact_mod_cast (show j + 1 + i = _ by
-    dsimp [j]; omega : j + 1 + i = w.length)
+    dsimp only [j]; omega : j + 1 + i = w.length)
   have hk : (w.length : ℝ) - x ∈ Icc (j : ℝ) (j + 1) := by constructor <;> linarith [hxi.1,hxi.2]
   have reflect (k : ℕ) (hk : k ≤ w.length) :
       w.realization ((w.length : ℝ) - k) + w.realization k = n := by
@@ -1768,7 +1768,7 @@ theorem disjoint_open_refinement_of_zeroDimensional [ZeroDimensionalSpace X] [Li
       (Pairwise fun i j ↦ Disjoint (V i) (V j)) ∧ ∀ x, ∃ i, x ∈ V i := by
   rcases isEmpty_or_nonempty X with hX | hX
   · exact ⟨fun _ ↦ ∅, fun _ ↦ ⟨isOpen_empty, empty_subset _⟩,
-      fun _ _ _ ↦ by simp, isEmptyElim⟩
+      fun _ _ _ ↦ by simp only [disjoint_of_subsingleton], isEmptyElim⟩
   · have hlocal (x : X) : ∃ i B, IsClopen B ∧ x ∈ B ∧ B ⊆ U i := by
       obtain ⟨i, hi⟩ := hc x
       obtain ⟨B, hB, hx, hs⟩ := exists_isClopen_mem_of_isOpen (hu i) hi

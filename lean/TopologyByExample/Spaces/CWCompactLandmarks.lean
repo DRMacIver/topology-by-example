@@ -242,8 +242,8 @@ section IntervalAndSquareHelpers
 def flipUnitInterval : I ≃ₜ I where
   toFun t := ⟨1 - t.val, by linarith [t.property.2], by linarith [t.property.1]⟩
   invFun t := ⟨1 - t.val, by linarith [t.property.2], by linarith [t.property.1]⟩
-  left_inv t := Subtype.ext (by simp)
-  right_inv t := Subtype.ext (by simp)
+  left_inv t := Subtype.ext (by simp only [sub_sub_cancel])
+  right_inv t := Subtype.ext (by simp only [sub_sub_cancel])
   continuous_toFun := (continuous_const.sub continuous_subtypeVal).subtype_mk _
   continuous_invFun := (continuous_const.sub continuous_subtypeVal).subtype_mk _
 
@@ -714,10 +714,10 @@ def cwStickHomeomorphOfHomeomorph {Y : Type u} [TopologicalSpace Y] (φ : X ≃�
       simp only [WedgeAt.paste, WedgeAt.inr_of_ne t.property]
   continuous_toFun :=
     WedgeAt.continuous_paste (WedgeAt.continuous_inl.comp φ.continuous) WedgeAt.continuous_inr
-      (by simp)
+      (by simp only [comp_apply, WedgeAt.inl_base, WedgeAt.inr_base])
   continuous_invFun :=
     WedgeAt.continuous_paste (WedgeAt.continuous_inl.comp φ.symm.continuous) WedgeAt.continuous_inr
-      (by simp)
+      (by simp only [comp_apply, Homeomorph.symm_apply_apply, WedgeAt.inl_base, WedgeAt.inr_base])
 
 /-- Every nonempty CW-complex has at least one `0`-cell. -/
 lemma cwComplex_exists_zeroCell (cwX : Topology.CWComplex (Set.univ : Set X))
@@ -837,7 +837,7 @@ private lemma cwStickStickMap_image_closedBall (X : Type u) (x₀ : X) :
     refine ⟨v, hv, ?_⟩
     change WedgeAt.inr (unitIntervalCell1 v) = WedgeAt.inr t
     congr 1; apply Subtype.ext
-    rw [unitIntervalCell1_apply_of_mem hv]; dsimp [v]; ring
+    rw [unitIntervalCell1_apply_of_mem hv]; dsimp only [Fin.isValue, v]; ring
 
 private lemma cwStickLiftCell_disj_tip (cwX : Topology.CWComplex (Set.univ : Set X)) (x₀ : X)
     (n : ℕ) (i : cwX.cell n) :
@@ -1030,11 +1030,11 @@ theorem cwStick_cwComplexSpace_of_zeroCell [T2Space X]
         refine ⟨J, fun v hv ↦ ?_⟩
         have hv1 := mem_sphere_zero_iff_norm.mp hv
         have h1 : |v 0| = 1 := le_antisymm
-          (by simpa [Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
+          (by simpa only [Fin.isValue, Real.norm_eq_abs] using (norm_le_pi_norm v 0).trans_eq hv1)
           (by
             rw [← hv1]
             exact (pi_norm_le_iff_of_nonneg (abs_nonneg _)).mpr fun k ↦ by
-              fin_cases k; simp [Real.norm_eq_abs])
+              fin_cases k; simp only [Fin.zero_eta, Fin.isValue, Real.norm_eq_abs, Std.le_refl])
         have hmem : v ∈ Metric.closedBall (0 : Fin 1 → ℝ) 1 := Metric.sphere_subset_closedBall hv
         refine Set.mem_iUnion₂.mpr ⟨0, Nat.zero_lt_one, ?_⟩
         rcases (abs_eq zero_le_one).mp h1 with hpos | hneg
@@ -2169,11 +2169,11 @@ theorem cwStick_homeo_fixes_glue_of_noCutPoints [T1Space X] [PreconnectedSpace X
     ⟨WedgeAt.inr mid, ⟨⟨by rw [hCeq]; exact ⟨mid, by change ((t : ℝ) + 1) / 2 < 1; linarith, rfl⟩,
       fun h0 ↦ by
         have := congrArg Subtype.val (WedgeAt.inr_injective h0)
-        dsimp [mid] at this; linarith⟩,
+        dsimp only [mid] at this; linarith⟩,
       by
         change (t : ℝ) <
           (WedgeAt.retractRight (X := X) (Y := I) (x₀ := x₀) (y₀ := 0) (WedgeAt.inr mid) : ℝ)
-        rw [WedgeAt.retractRight_inr]; dsimp [mid]; linarith⟩⟩
+        rw [WedgeAt.retractRight_inr]; dsimp only [mid]; linarith⟩⟩
   obtain ⟨w, _, hwU, hwV⟩ := hCt_conn U V hUo hVo hcov hUne hVne
   have h1 : (WedgeAt.retractRight (X := X) (Y := I) (x₀ := x₀) (y₀ := 0) w : ℝ) < (t : ℝ) := hwU
   have h2 : (t : ℝ) < (WedgeAt.retractRight (X := X) (Y := I) (x₀ := x₀) (y₀ := 0) w : ℝ) := hwV
@@ -2267,7 +2267,7 @@ def cwStickSlideRight (φ : I ≃ₜ I) (h0 : φ 0 = 0) : CWStick X x₀ ≃ₜ 
       exact WedgeAt.inr_of_ne s.property
   continuous_toFun :=
     WedgeAt.continuous_paste WedgeAt.continuous_inl (WedgeAt.continuous_inr.comp φ.continuous)
-      (by simp [h0])
+      (by simp only [WedgeAt.inl_base, comp_apply, h0, WedgeAt.inr_base])
   continuous_invFun :=
     WedgeAt.continuous_paste WedgeAt.continuous_inl (WedgeAt.continuous_inr.comp φ.symm.continuous)
       (by have h0' : φ.symm 0 = 0 := φ.symm_apply_eq.mpr h0.symm; simp [h0'])
@@ -2351,7 +2351,7 @@ def cwStickSlideLeft (f : X ≃ₜ X) (hf0 : f x₀ = x₀) : CWStick X x₀ ≃
     | right s => simp only [WedgeAt.paste, ne_eq, WedgeAt.inr_of_ne s.property, Subtype.coe_eta]
   continuous_toFun :=
     WedgeAt.continuous_paste (WedgeAt.continuous_inl.comp f.continuous) WedgeAt.continuous_inr
-      (by simp [hf0])
+      (by simp only [comp_apply, hf0, WedgeAt.inl_base, WedgeAt.inr_base])
   continuous_invFun :=
     WedgeAt.continuous_paste (WedgeAt.continuous_inl.comp f.symm.continuous) WedgeAt.continuous_inr
       (by have hf0' : f.symm x₀ = x₀ := f.symm_apply_eq.mpr hf0.symm; simp [hf0'])
@@ -2381,7 +2381,7 @@ theorem cwStick_finitelyManyOrbits_of_stabilizer {K : Set X} (hK : K.Finite)
         ⟨lt_of_le_of_ne s.val.property.1 (fun h ↦ s.property (Subtype.ext h.symm)),
          lt_of_le_of_ne s.val.property.2 (fun h ↦ hs1 (Subtype.ext h))⟩
       let r : Ioo (0 : ℝ) 1 := ⟨s.val, hs⟩
-      refine ⟨cwStickMid, by simp,
+      refine ⟨cwStickMid, by simp only [mem_insert_iff, mem_image, true_or, or_true],
         cwStickSlideRight (intervalMidHomeo r) (intervalMidHomeo_zero r), ?_⟩
       change WedgeAt.paste WedgeAt.inl (WedgeAt.inr ∘ intervalMidHomeo r) (WedgeAt.inr _) =
         WedgeAt.right s

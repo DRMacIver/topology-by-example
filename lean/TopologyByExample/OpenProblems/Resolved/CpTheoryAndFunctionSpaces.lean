@@ -2049,7 +2049,7 @@ theorem fixed_prefix (n : ℕ) {S : Set Stage} (hS : IsStationary S) (hL : S ⊆
     ∃ T ⊆ S, IsStationary T ∧
       ∀ a ∈ T, ∀ b ∈ T, ladder b ∈ PiNat.cylinder (ladder a) n := by
   induction n with
-  | zero => exact ⟨S, Subset.rfl, hS, by simp⟩
+  | zero => exact ⟨S, Subset.rfl, hS, by simp only [PiNat.cylinder_zero, mem_univ, implies_true]⟩
   | succ n ih =>
     obtain ⟨T, hTS, hT, h⟩ := ih
     obtain ⟨c, hc⟩ := exists_isStationary_preimage_singleton cof_ne hT
@@ -2475,7 +2475,7 @@ private def value (c : Coeff) (a : Index) : ℚ :=
 
 private theorem value_single (a i : Index) (q : ℚ) :
     value (Finsupp.single i q) a = if a ≤ i then q else 0 :=
-  Finsupp.sum_single_index (by simp)
+  Finsupp.sum_single_index (by simp only [ite_self])
 
 private theorem value_add (c d : Coeff) (a : Index) :
     value (c + d) a = value c a + value d a :=
@@ -2522,7 +2522,7 @@ private theorem interpolate (s : Finset Index) (r : Index → ℚ) :
     ∃ c : Coeff, ∀ a ∈ s, value c a = r a := by
   classical
   induction s using Finset.induction_on_min with
-  | empty => exact ⟨0, by simp⟩
+  | empty => exact ⟨0, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
   | insert a s ha ih =>
     obtain ⟨c, hc⟩ := ih
     refine ⟨c + Finsupp.single a (r a - value c a), ?_⟩
@@ -2734,8 +2734,8 @@ theorem isbell_le_co :
   · intro 𝒰 h𝒰 hU𝒰
     obtain ⟨b, hb𝒰, hbfin, hcover⟩ :=
       hK.elim_finite_subcover_image (c := id) (b := 𝒰) h𝒰
-        (by simpa [sUnion_eq_biUnion] using hU𝒰.2)
-    refine ⟨hbfin.toFinset, by simpa using hb𝒰, ?_, ?_⟩
+        (by simpa only [id_eq, sUnion_eq_biUnion] using hU𝒰.2)
+    refine ⟨hbfin.toFinset, by simpa only [Finite.coe_toFinset] using hb𝒰, ?_, ?_⟩
     · simp only [Finite.coe_toFinset]
       exact isOpen_sUnion fun V hV => h𝒰 V (hb𝒰 hV)
     · simpa only [Finite.coe_toFinset, sUnion_eq_biUnion, id_eq] using hcover
@@ -2795,7 +2795,7 @@ theorem exists_seq {f : C(SequentialFan, ℝ)} {s : Set C(SequentialFan, ℝ)} (
     filter_upwards [SetRel.ball_mem_nhds f hmem] with h hh
     by_contra hns
     obtain ⟨y, hy, hle⟩ := hcon h hns
-    exact absurd (hh y hy) (not_lt.2 (by simpa [dist_comm] using hle))
+    exact absurd (hh y hy) (not_lt.2 (by simpa only [one_div, dist_comm] using hle))
   choose F hFs hF using hV
   refine ⟨F, hFs, ?_⟩
   rw [ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn]
@@ -3264,7 +3264,7 @@ private lemma stepA {t : TopologicalSpace C(ArensFort, Bool)} (hsplit : IsSplitt
             exact hkF
           exact (F m).finite_toSet.subset hsub
         refine continuousAt_of_eq_on_open (isOpen_univ.prod hUstar)
-          ⟨trivial, fun _ _ _ => by simp⟩ true ?_
+          ⟨trivial, fun _ _ _ => by simp only [ne_eq, reduceCtorEq, not_false_eq_true]⟩ true ?_
         rintro ⟨⟨x'⟩, z⟩ ⟨_, hz⟩
         cases x' with
         | none => rfl
@@ -3751,7 +3751,7 @@ instance : CompletelyRegularSpace LindelofSpace where
       · exact ⟨Kᶜ, isClopen_of_mem_none hKc.isOpen_compl hxK, hxK, disjoint_compl_left⟩
       · exact ⟨{⟨some a⟩}, ⟨isClosed_singleton_lindelof _, isOpen_singleton_some a⟩,
           rfl, disjoint_singleton_left.mpr hxK⟩
-    refine ⟨fun y ↦ if y ∈ V then (0 : unitInterval) else 1, ?_, by simp [hxV], ?_⟩
+    refine ⟨fun y ↦ if y ∈ V then (0 : unitInterval) else 1, ?_, by simp only [hxV, ↓reduceIte], ?_⟩
     · rw [continuous_def]
       intro s _
       by_cases h0 : (0 : unitInterval) ∈ s <;> by_cases h1 : (1 : unitInterval) ∈ s

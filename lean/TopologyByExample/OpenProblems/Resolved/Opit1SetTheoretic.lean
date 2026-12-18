@@ -515,7 +515,7 @@ private theorem stabOrbit_map_mem {F : Finset X} {x₀ y : X} {f : X ≃ₜ X}
     (hfix : ∀ z ∈ F, f z = z) (hy : y ∈ stabOrbit F x₀) :
     f y ∈ stabOrbit F x₀ := by
   obtain ⟨g, hgfix, rfl⟩ := hy
-  exact ⟨g.trans f, fun z hz => by simp [hgfix z hz, hfix z hz], rfl⟩
+  exact ⟨g.trans f, fun z hz => by simp only [Homeomorph.trans_apply, hgfix z hz, hfix z hz], rfl⟩
 
 private theorem stabOrbit_symm_map_mem {F : Finset X} {x₀ y : X} {f : X ≃ₜ X}
     (hfix : ∀ z ∈ F, f z = z) (hy : f y ∈ stabOrbit F x₀) :
@@ -658,7 +658,7 @@ private theorem exists_homeomorph_fixing_of_mem_preconnected
 private theorem exists_homeomorph_apply (hCDH : IsCountablyDenseHomogeneous X) (x y : X) :
     ∃ g : X ≃ₜ X, g x = y := by
   obtain ⟨g, -, hgx⟩ := exists_homeomorph_fixing_of_mem_preconnected hCDH ∅ isPreconnected_univ
-    (by simp) (mem_univ x) (mem_univ y)
+    (by simp only [Finset.coe_empty, compl_empty, Std.le_refl]) (mem_univ x) (mem_univ y)
   exact ⟨g, hgx⟩
 
 end Orbits
@@ -859,8 +859,8 @@ private theorem isOpen_connectedComponentIn_compl_singleton
     obtain ⟨f, hffix, hfimg⟩ := exists_homeomorph_fixing_finset_subset hCDH {p, y}
       (hD₀c.union (countable_singleton z)) (hD₀d.mono subset_union_left)
       (union_subset hD₀F (singleton_subset_iff.mpr hzF)) hD₀c hD₀d
-    have hfp : f p = p := hffix p (by simp)
-    have hfy : f y = y := hffix y (by simp)
+    have hfp : f p = p := hffix p (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
+    have hfy : f y = y := hffix y (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
     have hCy : C = connectedComponentIn ({p}ᶜ : Set X) y := connectedComponentIn_eq hyC
     have hfC_sub : f '' C ⊆ C := by
       rw [hCy]
@@ -870,8 +870,8 @@ private theorem isOpen_connectedComponentIn_compl_singleton
       rintro _ ⟨w, hwC, rfl⟩ hfw
       exact connectedComponentIn_subset _ _ hwC (f.injective (hfw.trans hfp.symm))
     have hfsymmC_sub : f.symm '' C ⊆ C := by
-      have hfsp : f.symm p = p := f.injective (by simp [hfp])
-      have hfsy : f.symm y = y := f.injective (by simp [hfy])
+      have hfsp : f.symm p = p := f.injective (by simp only [Homeomorph.apply_symm_apply, hfp])
+      have hfsy : f.symm y = y := f.injective (by simp only [Homeomorph.apply_symm_apply, hfy])
       rw [hCy]
       have hpre : IsPreconnected (f.symm '' connectedComponentIn ({p}ᶜ : Set X) y) :=
         isPreconnected_connectedComponentIn.image f.symm f.symm.continuous.continuousOn
@@ -1038,9 +1038,9 @@ private theorem connectedComponentIn_compl_singleton_eq_or
       ⟨z, ⟨z, mem_connectedComponentIn hz, hfz⟩, hAR (hCzA (mem_connectedComponentIn hz))⟩
     obtain ⟨r, -, hrB, hrR⟩ := hfCz_pre B R hBo hRo (hfCz_sub.trans hcovBR) hneB hneR
     exact Set.disjoint_left.mp hdisjBR hrB hrR
-  have hfu : f u = u := hffix u (by simp)
+  have hfu : f u = u := hffix u (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
   have hfv : f v = v := hffix v (by simp)
-  have hfw : f w = w := hffix w (by simp)
+  have hfw : f w = w := hffix w (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
   have hdisj_uW : Disjoint Cu W := Set.disjoint_left.mpr fun z hzu hzW => hzW.2 (Or.inl hzu)
   have hdisj_vW : Disjoint Cv W := Set.disjoint_left.mpr fun z hzv hzW => hzW.2 (Or.inr hzv)
   have hcov_u : ({p}ᶜ : Set X) ⊆ Cu ∪ (Cv ∪ W) := by
@@ -1140,7 +1140,7 @@ public theorem proved :
       (by simpa using connectedComponentIn_subset ({b₁}ᶜ : Set X) c)
       (mem_connectedComponentIn hc_in) hb₂_Kc
     refine ⟨g, ?_⟩
-    have hgb₁ : g b₁ = b₁ := hgfix b₁ (by simp)
+    have hgb₁ : g b₁ = b₁ := hgfix b₁ (by simp only [Finset.mem_singleton])
     simp only [image_insert_eq, hgb₁, image_singleton, hgc]
   · -- Case B: `Kc` and `K₂` are the two distinct components of `{b₁}ᶜ`.
     have hdisj_K : Disjoint Kc K₂ := by
@@ -1231,7 +1231,7 @@ public theorem proved :
       isPreconnected_connectedComponentIn
       (by simpa using connectedComponentIn_subset ({s}ᶜ : Set X) b₁)
       hc_in_B (mem_connectedComponentIn hb₁_ne_s)
-    have hfs : f s = s := hffix s (by simp)
+    have hfs : f s = s := hffix s (by simp only [Finset.mem_singleton])
     -- Subclaim 5c: `s ∈ Kc` (since `Q ∪ {c}` is connected and avoids `b₁`).
     have hs_in_Kc : s ∈ Kc := by
       have hQc_pre : IsPreconnected (Q ∪ {c}) :=
@@ -1280,7 +1280,7 @@ public theorem proved :
       isPreconnected_connectedComponentIn
       (by simpa using connectedComponentIn_subset ({b₁}ᶜ : Set X) b₂)
       hfb₁_in_K₂ (mem_connectedComponentIn hb₂_in)
-    have hgb₁ : g b₁ = b₁ := hgfix b₁ (by simp)
+    have hgb₁ : g b₁ = b₁ := hgfix b₁ (by simp only [Finset.mem_singleton])
     refine ⟨f.trans g, ?_⟩
     ext z
     simp only [image_insert_eq, image_singleton, mem_insert_iff, mem_singleton_iff,
@@ -2063,7 +2063,7 @@ private theorem mul_ltθ {a b : Ordinal.{0}} (ha : a < θ) (hb : b < θ) :
 
 private instance : Countable J := by
   rw [← Cardinal.mk_le_aleph0_iff, Cardinal.mk_toType]
-  exact (card_opow_le _ _).trans (by simp)
+  exact (card_opow_le _ _).trans (by simp only [card_omega0, max_self, Std.le_refl])
 
 private theorem ord_le {X Y : Type} [LinearOrder X] [LinearOrder Y]
     [WellFoundedLT X] [WellFoundedLT Y] (e : X → Y) (he : StrictMono e) :
@@ -2204,7 +2204,7 @@ private instance : TopologicalSpace (Fan X) where
   IsOpen U := (∀ j, IsOpen (arm j ⁻¹' U)) ∧
     (tip ∈ U → Small {j | ¬ range (arm j) ⊆ U})
   isOpen_univ := by
-    refine ⟨by simp, fun _ => small_empty.subset ?_⟩
+    refine ⟨by simp only [preimage_univ, isOpen_univ, implies_true], fun _ => small_empty.subset ?_⟩
     simp only [subset_univ, not_true_eq_false, ofPred_false, Std.le_refl]
   isOpen_inter U V hU hV := by
     refine ⟨fun j => (hU.1 j).inter (hV.1 j), fun h =>
@@ -2255,7 +2255,7 @@ private theorem tip_nhds {U : Set (Fan X)} :
     · by_cases h : range (arm i) ⊆ U
       · rw [show arm i ⁻¹' V = univ from by ext; simp only [mem_preimage, eq, h, mem_univ]]
         exact isOpen_univ
-      · rw [show arm i ⁻¹' V = ∅ from by ext; simp [eq, h]]
+      · rw [show arm i ⁻¹' V = ∅ from by ext; simp only [mem_preimage, eq, h, mem_empty_iff_false]]
         exact isOpen_empty
     · intro j hj hsub
       exact hj (fun _ ⟨x, hx⟩ => hx ▸ (eq j x).mpr hsub)
@@ -2417,10 +2417,10 @@ private theorem assign [Countable I] (D : Set I) (π : I → J) (hD : ¬ Small (
       · rintro ⟨i, hi, rfl⟩
         by_cases hd : i ∈ D
         · exact Or.inl (show g (m i) ∈ s by rw [gm i hd]; exact hi)
-        · exact Or.inr ⟨i, ⟨hi, hd⟩, by simp [m, hd]⟩
+        · exact Or.inr ⟨i, ⟨hi, hd⟩, by simp only [hd, ↓reduceDIte, m]⟩
       · rintro (hj | ⟨i, hi, rfl⟩)
         · exact ⟨g j, hj, mg j⟩
-        · exact ⟨i, hi.1, by simp [m, hi.2]⟩
+        · exact ⟨i, hi.1, by simp only [hi.2, ↓reduceDIte, m]⟩
     have e' : π '' s = q '' t ∪ π '' (s \ D) := by
       ext j
       constructor
@@ -2589,7 +2589,7 @@ private theorem single {p : X} (h : {p} ∈ 𝓝 p) :
         (image_subset_iff.mpr fun _ _ => rfl)
         (singleton_subset_iff.mpr ⟨z, hz, rfl⟩)]
       exact ho
-  exact ⟨⟨0, f, he⟩, rfl, by change range f = _; simp [f]⟩
+  exact ⟨⟨0, f, he⟩, rfl, by change range f = _; simp only [range_const, f]⟩
 
 /-- Collect a maximal-height positive family and everything below that height
 into the piece containing the apex. The remaining pieces are left untouched. -/
@@ -2631,7 +2631,7 @@ private theorem collect {p : X} (n : ℕ) {I : Type} [Countable I] (a : I → Pa
       rw [hc, biUnion_image]
     · obtain ⟨c, ch, hc⟩ := glue (absorb k) a π hd hp hn
         (fun i => Nat.le_of_lt_succ (hb i)) h
-      exact ⟨c, univ, ch.le, by simpa using hc⟩
+      exact ⟨c, univ, ch.le, by simpa only [mem_univ, iUnion_true] using hc⟩
 
 private def Whole (a : I → Part X) := Apart a ∧ ∀ x, ∃ i, x ∈ (a i).car
 
@@ -2911,7 +2911,7 @@ private theorem rank_fan (n : ℕ) (h : (D n (univ : Set X)).Nonempty)
       intro j _ hj
       exact hno ⟨Fan.arm j x, hj (mem_range_self _),
         (D_mem (Fan.arm_open j) m x).mpr (D_mono _ (Nat.le_of_succ_le_succ hm) hx),
-        by simp⟩
+        by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩
   · have only_tip (z : Fan X) (h : z ∈ D (n + 1) univ) : z = Fan.tip := by
       cases z with
       | tip => rfl

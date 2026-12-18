@@ -108,7 +108,7 @@ private theorem not_eq_of_prefixWeight_lt (pref : ℕ → Option (List Bool))
       cases pref m with
       | none => exact le_rfl
       | some s => dsimp only; split_ifs <;> positivity)
-    simpa [hpn] using hterm
+    simpa only [one_div, inv_pow, ge_iff_le, hpn, List.prefix_rfl, ↓reduceIte] using hterm
   linarith
 
 private theorem hasSum_sum_elim {α β : Type*} {f : α → ℝ} {g : β → ℝ}
@@ -294,8 +294,8 @@ def union (F₁ F₂ : GoodFamily) : GoodFamily where
         right_inv := by
           rintro ⟨k, hk⟩
           by_cases h : k % 2 = 0
-          · ext; simp [h]; omega
-          · ext; simp [h]; omega }
+          · ext; simp only [h, ↓reduceDIte, Sum.elim_inl]; omega
+          · ext; simp only [h, ↓reduceDIte, Sum.elim_inr]; omega }
     rw [← e.summable_iff]
     have h1 : Summable (Sum.elim (fun j : F₁.I ↦ F₁.δ j.val) (fun j : F₂.I ↦ F₂.δ j.val)) :=
       (hasSum_sum_elim F₁.hδ_sum F₂.hδ_sum).summable
@@ -1063,11 +1063,11 @@ private theorem exists_avoiding_bool_tail (F : GoodFamily) (T : Set (ℕ → ℚ
     cases hai : a i.val
     · simp only [hai, Bool.false_eq_true, ↓reduceIte, zero_sub, abs_neg] at hcoord_le
       have hlt_abs : F.δ j < |ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| := by
-        by_contra hle; exact hi_ne (by simp [hai, hle])
+        by_contra hle; exact hi_ne (by simp only [hai, hle, decide_false])
       linarith
     · simp only [hai, ↓reduceIte] at hcoord_le
       have hle_abs : |ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| ≤ F.δ j := by
-        by_contra hlt; exact hi_ne (by simp [hai, not_le.mp hlt])
+        by_contra hlt; exact hi_ne (by simp only [hai, not_le.mp hlt, decide_true])
       have hrev : (1 / 2 : ℝ) ^ (i.val + M') - |ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| ≤
           |(1 / 2 : ℝ) ^ (i.val + M') - ErdosSpace.inclusion (F.q j) (L + 2 * i.val)| := by
         have := abs_sub_abs_le_abs_sub ((1 / 2 : ℝ) ^ (i.val + M'))
@@ -1094,7 +1094,7 @@ private theorem exists_avoiding_bool_tail (F : GoodFamily) (T : Set (ℕ → ℚ
       have hqne : erdosCoordMap φz (L + 2 * i.val) ≠ 0 := fun h0 ↦ by
         rw [h0, Rat.cast_zero] at hcast
         linarith [show (0 : ℝ) < (1 / 2 : ℝ) ^ (i.val + M') by positivity]
-      exact hi_ne (by simp [hai, hqne])
+      exact hi_ne (by simp only [ne_eq, hai, hqne, not_false_eq_true, decide_true])
 
 /-- Every basic open neighbourhood `basicNhds F` of `∞` is connected. -/
 theorem isPreconnected_basicNhds (F : GoodFamily) : IsPreconnected (basicNhds F) := by

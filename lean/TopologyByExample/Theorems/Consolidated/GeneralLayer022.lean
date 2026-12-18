@@ -239,7 +239,7 @@ theorem exists_avoid {p : Ultrafilter K} (hp : ∀ ι : Type, #ι ≤ #K → Pai
       (⟨e y ⟨x.val, x.property.2⟩, hkey γ y hy x.val x.property.1 x.property.2⟩ : Iio γ)) ?_
     intro x x' hxx'
     have := (e y).injective (congrArg Subtype.val hxx')
-    exact Subtype.ext (by simpa using this)
+    exact Subtype.ext (by simpa only [Subtype.mk.injEq] using this)
   have hU : #(⋃ γ, Z γ) < #I := by
     refine (mk_iUnion_le _).trans_lt ?_
     rw [hO, hI]
@@ -699,11 +699,11 @@ theorem normN_nonneg (y : ℝ) : 0 ≤ normN y :=
 
 /-- `normN 0 = 0`. -/
 theorem normN_zero : normN 0 = 0 :=
-  tendsto_nhds_unique (tendsto_D 0) (by simp [D_zero])
+  tendsto_nhds_unique (tendsto_D 0) (by simp only [D_zero, tendsto_const_nhds_iff])
 
 /-- `normN` is even. -/
 theorem normN_neg (y : ℝ) : normN (-y) = normN y :=
-  tendsto_nhds_unique (tendsto_D (-y)) (by simpa [D_neg] using tendsto_D y)
+  tendsto_nhds_unique (tendsto_D (-y)) (by simpa only [D_neg] using tendsto_D y)
 
 /-- `normN` is subadditive. -/
 theorem normN_add_le (y z : ℝ) : normN (y + z) ≤ normN y + normN z :=
@@ -995,7 +995,7 @@ theorem exists_kernel : ∃ K : Set ℝ, range ((↑) : ℚ → ℝ) ⊆ K ∧ T
     by_contra hlt
     push Not at hlt
     have hQ : #(range ((↑) : ℚ → ℝ)) < continuum :=
-      mk_range_le.trans_lt (by simp [Cardinal.aleph0_lt_continuum])
+      mk_range_le.trans_lt (by simp only [mk_eq_aleph0, aleph0_lt_continuum])
     have : #R < continuum := by
       calc #R ≤ #((R \ range ((↑) : ℚ → ℝ)) ∪ range ((↑) : ℚ → ℝ) : Set ℝ) :=
             mk_le_mk_of_subset (fun y hy ↦ by
@@ -1607,7 +1607,7 @@ def cutPoint (a : OmegaOne) : Space :=
     intro h
     have h' := congrArg (fun p : Ambient ↦ p.2 a) h
     change cut a a = 0 at h'
-    simp [cut] at h'⟩
+    simp only [cut, Std.le_refl, ↓reduceIte, one_ne_zero] at h'⟩
 
 private theorem cutPoint_coord (a b : OmegaOne) :
     (ambient (cutPoint a)).2 b = if a ≤ b then 1 else 0 := rfl
@@ -1809,7 +1809,7 @@ private theorem bounded_remainder (A B : Set Space) (hA : IsClosed A) (hB : IsCl
   have hBγ : cutPoint γ ∈ B :=
     hB.mem_of_tendsto (ht.comp (StrictMono.tendsto_atTop (φ := fun n : ℕ ↦ 2 * n + 1)
       (fun a b h ↦ by change 2 * a + 1 < 2 * b + 1; omega))) (.of_forall fun n ↦ by
-        simpa [D, Nat.not_even_two_mul_add_one] using (hq (2 * n + 1)).1)
+        simpa only [Function.comp_apply, Nat.not_even_bit1, ↓reduceIte, D] using (hq (2 * n + 1)).1)
   exact Set.disjoint_left.1 hd hAγ hBγ
 
 private theorem exists_compact_closed_of_coord_eq_one (a : OmegaOne) :

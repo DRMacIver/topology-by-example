@@ -348,7 +348,7 @@ private theorem len_continuous (hu : U ∈ 𝓝 1) (hs : U⁻¹ = U) : Continuou
     intro i _
     have hf : Continuous (fun y ↦ (y * x⁻¹) ^ i) :=
       (continuous_id.mul continuous_const).pow i
-    exact hf.continuousAt (by simpa)
+    exact hf.continuousAt (by simpa only [mul_inv_cancel, one_pow])
   filter_upwards [ht] with y hy
   have hb : len U (y * x⁻¹) < ε :=
     (len_upper (mem_of_mem_nhds hu) _ n hy).trans_lt hn
@@ -506,14 +506,14 @@ private theorem detect (L : EscapeLength G) {U : Set G} (hU : 1 ∈ U)
   classical
   by_cases hx : x = 1
   · subst x
-    exact ⟨1, hU, by simp [L.one]⟩
+    exact ⟨1, hU, by simp only [L.one, mul_zero, mul_one, sub_self, norm_zero, Std.le_refl]⟩
   have hex : ∃ n : ℕ, x ^ n ∉ U := by
     by_contra! h
     obtain ⟨n, hn⟩ := exists_nat_gt (1 / L x)
     exact ((div_lt_iff₀ (L.pos _ hx)).mp hn).not_ge (he x n fun j _ => h j)
   let n := Nat.find hex
   have hn : x ^ n ∉ U := Nat.find_spec hex
-  have hn' : n ≠ 0 := fun h => hn (by simpa [h] using hU)
+  have hn' : n ≠ 0 := fun h => hn (by simpa only [h, pow_zero] using hU)
   have hprev (j : ℕ) (hj : j < n) : x ^ j ∈ U := not_not.mp (Nat.find_min hex hj)
   have hlen : (n : ℝ) * L x ≤ 2 := by
     have hb := he x (n - 1) (fun j hj => hprev j (by omega))
@@ -556,7 +556,7 @@ private theorem tests_from_vector [MeasurableSpace G] [BorelSpace G]
       rw [map_sub, ← mul_apply_eq_comp, ← map_mul, ← mul_apply_eq_comp, ← map_mul]
       simp only [map_mul, mul_apply_eq_comp, mul_assoc, inv_mul_cancel_left]
     rw [heq, translation_norm]
-    exact (hb _).trans (mul_le_mul_of_nonneg_left (by simpa [L.inv] using hd w hw g⁻¹) hB.le)
+    exact (hb _).trans (mul_le_mul_of_nonneg_left (by simpa only [L.inv] using hd w hw g⁻¹) hB.le)
   refine ⟨f, ?_, ?_, ?_⟩
   · rw [hg] at hx
     simpa [show φ 1 = ⟪v, v⟫ by simp [φ]] using hx
@@ -1314,7 +1314,7 @@ theorem exists_le_bound (f : Fin n → ℕ → ℕ) (hσ : ∀ j, Extends (f j) 
   have hk₀pos : k₀ ≠ 0 := by
     intro h0
     rw [h0] at hk₀p
-    exact absurd (hp j) (by simpa [hpath] using hk₀p)
+    exact absurd (hp j) (by simpa only [not_le, hpath, Function.iterate_zero, id_eq] using hk₀p)
   obtain ⟨k, hk⟩ : ∃ k, k₀ = k + 1 := Nat.exists_eq_succ_of_ne_zero hk₀pos
   rw [hk] at hk₀p hk₀le
   have hkp : (path k j).length ≤ p := not_lt.1 (Nat.find_min hex (show k < k₀ by omega))
@@ -1805,7 +1805,7 @@ theorem exists_stII_add [NeZero n] (hJl : JumpL lo Ξl) (hJu : JumpU G Ξu) (hl 
   obtain ⟨τ₀, σ₀, W, h₀⟩ := exists_stII hJl hJu hl hu
   refine ⟨W, fun r ↦ ?_⟩
   induction r with
-  | zero => exact ⟨τ₀, σ₀, by simpa using h₀⟩
+  | zero => exact ⟨τ₀, σ₀, by simpa only [add_zero] using h₀⟩
   | succ r ih =>
     obtain ⟨τ, σ, h⟩ := ih
     obtain ⟨σ', h'⟩ := stepB hJu h
@@ -1866,7 +1866,7 @@ theorem exists_osc_eq (hJ : JumpProp) {F : OmegaOne → ℕ → ℕ} (hF : IsTod
       (fun U hU hUc g ↦ by
         obtain ⟨_, ⟨ξ, hξ, rfl⟩, h⟩ := hF.unbounded _ (not_countable_image haInj hU hUc) g
         exact ⟨ξ, hξ, h⟩)
-      (fun _ ↦ τ) (by simpa [Follows] using hτ)
+      (fun _ ↦ τ) (by simpa only [Follows, forall_const] using hτ)
     refine ⟨σ' 0, hpre 0, fun L ↦ ?_⟩
     simpa only [Fin.isValue, sep_and, Follows, Fin.forall_fin_one] using hjump L
   -- A countable dense set of lower functions.
@@ -2550,7 +2550,7 @@ private theorem shortest_freq {z : G} (hz : {x | Commute z x} ∉ 𝓝 (1 : G)) 
   · intro e
     subst y
     have hi : Commute z x⁻¹ := by simpa [A] using hc
-    exact he (by simpa using hi.inv_right)
+    exact he (by simpa only [inv_inv] using hi.inv_right)
   · intro a ha
     by_cases ht : L (y * a) ≤ D.r
     · have hi : Commute z (x⁻¹ * y) := hc
@@ -3134,14 +3134,14 @@ variable [TopologicalSpace G]
 theorem Strong.tag_onto (h : Strong ε) (s : J → Label) : ∃ x : pattern ε J, tag x = s := by
   choose f hf using h.onto
   let x : pattern ε J := ⟨fun i ↦ f (s i.val.1, s i.val.2), s, fun _ ↦ hf _⟩
-  exact ⟨x, by funext j; simp [tag, x, hf, loop]⟩
+  exact ⟨x, by funext j; simp only [tag, loop, hf, x]⟩
 
 theorem Strong.tag_separates (h : Strong ε) {i j : J}
     (he : ∀ x : pattern ε J, tag x i = tag x j) : i = j := by
   by_contra hne
   obtain ⟨a, b, hab⟩ := exists_pair_ne Label
   obtain ⟨x, hx⟩ := h.tag_onto (fun k ↦ if k = i then a else b)
-  exact hab (by simpa [hx, Ne.symm hne] using he x)
+  exact hab (by simpa only [hx, ↓reduceIte, Ne.symm hne] using he x)
 
 theorem Strong.dense_includeKernel (h : Strong ε) :
     DenseRange (includeKernel (J := J) (ε := ε)) := by

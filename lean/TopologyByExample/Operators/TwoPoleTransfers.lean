@@ -170,7 +170,7 @@ private theorem nonempty_of_connected [ConnectedSpace (TwoPoleExtension X)] : No
   have : IsEmpty X := not_nonempty_iff.mp hne
   have hclopen : IsClopen ({pole true} : Set (TwoPoleExtension X)) := by
     refine ⟨isClosed_singleton_pole true, ?_⟩
-    refine ⟨by simp, fun b hb x ↦ (IsEmpty.false x).elim⟩
+    refine ⟨by simp only [isOpen_discrete], fun b hb x ↦ (IsEmpty.false x).elim⟩
   have heq := isClopen_iff.mp hclopen
   rcases heq with h0 | h1
   · exact absurd (Set.mem_singleton (pole true)) (by rw [h0]; simp)
@@ -1228,7 +1228,7 @@ theorem not_eulerCharacteristicZeroSpace [hX : EulerCharacteristicZeroSpace X] :
     have : DiscreteTopology (TwoPoleExtension X) := by
       rw [discreteTopology_iff_forall_isOpen]
       intro s
-      exact ⟨by simp, fun _ _ x ↦ (IsEmpty.false x).elim⟩
+      exact ⟨by simp only [isOpen_discrete], fun _ _ x ↦ (IsEmpty.false x).elim⟩
     let hbool : TwoPoleExtension X ≃ₜ Bool :=
       { toFun := fun z ↦ match z with | base x => (IsEmpty.false x).elim | pole b => b
         invFun := pole
@@ -1436,7 +1436,7 @@ theorem hasIsolatedPoint_of [h : HasIsolatedPoint X] :
     HasIsolatedPoint (TwoPoleExtension X) := by
   obtain ⟨x, hx⟩ := h.exists_isOpen_singleton
   refine ⟨base x, ?_⟩
-  simpa [image_singleton] using openEmbedding.isOpenMap {x} hx
+  simpa only [image_singleton] using openEmbedding.isOpenMap { x } hx
 
 /-- For nonempty `X`, `TwoPoleExtension X` has an isolated point iff `X` does. -/
 theorem hasIsolatedPoint_iff [Nonempty X] :
@@ -1630,7 +1630,7 @@ theorem baireSpace_iff : BaireSpace (TwoPoleExtension X) ↔ BaireSpace X := by
     have : DiscreteTopology (TwoPoleExtension X) := by
       rw [discreteTopology_iff_forall_isOpen]
       intro s
-      exact ⟨by simp, fun _ _ x ↦ (IsEmpty.false x).elim⟩
+      exact ⟨by simp only [isOpen_discrete], fun _ _ x ↦ (IsEmpty.false x).elim⟩
     have : BaireSpace (TwoPoleExtension X) := inferInstance
     have : BaireSpace X := ⟨fun _ _ _ ↦ by
       rw [dense_iff_inter_open]

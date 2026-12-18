@@ -80,7 +80,7 @@ theorem res_eq_pred_iff (n : ℕ) (x : Cantor) :
       have hxn : x n = true := by
         by_contra hne
         have hxf : x n = false := Bool.eq_false_iff.mpr hne
-        rw [hxf] at h; simp at h; omega
+        rw [hxf] at h; simp only [Bool.false_eq_true, ↓reduceIte, add_zero] at h; omega
       rw [hxn] at h; simp only [↓reduceIte] at h
       have hres : res n x = 2 ^ n - 1 := by omega
       intro i hi
@@ -90,7 +90,7 @@ theorem res_eq_pred_iff (n : ℕ) (x : Cantor) :
     · intro hall
       have hxn : x n = true := hall n (Nat.lt_succ_self n)
       have hres : res n x = 2 ^ n - 1 := ih.mpr fun i hi ↦ hall i (Nat.lt_succ_of_lt hi)
-      rw [hxn, hres]; simp; omega
+      rw [hxn, hres]; simp only [↓reduceIte]; omega
 
 theorem eq_of_res_eq {x y : Cantor} (h : ∀ n, res n x = res n y) : x = y := by
   funext n
@@ -543,7 +543,7 @@ theorem range_openChart :
       · exact h
       · exfalso; apply hu
         change mkC 0 ((res 0 x : ℝ) + 0) = (0 : AddCircle (1 : ℝ))
-        simp [res_zero]; rfl
+        simp only [res_zero, CharP.cast_eq_zero, add_zero, QuotientAddGroup.mk_zero]; rfl
     exact ⟨⟨x, t, htpos, ht1⟩, rfl⟩
 
 theorem isOpenEmbedding_openChart : IsOpenEmbedding openChart := by

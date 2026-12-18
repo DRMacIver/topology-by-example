@@ -166,7 +166,7 @@ private theorem small_shift {x y : E} {r : ℝ} (hr : 0 < r)
     apply t.symm_apply_eq.mpr
     have he : t x = 0 := by simp only [Homeomorph.coe_addRight, add_neg_cancel, t]
     rw [he, euclideanBallShift_zero]
-    simp [t, sub_eq_add_neg]
+    simp only [sub_eq_add_neg, Homeomorph.coe_addRight, t]
   · change t.symm (g (t z)) = z
     apply t.symm_apply_eq.mpr
     apply euclideanBallShift_eq_self
@@ -763,7 +763,7 @@ private theorem increasing (e : Space ≃ₜ Space) : StrictMono e := by
     (fun _ hu ↦ he.lt_iff_gt.mp (hs hu)) (hc.preimage e.injective)
   obtain ⟨z, hz, hle⟩ := hd _ (he hy)
   have hm : e.symm z ∈ e ⁻¹' S := by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hz
-  exact (he (hS _ hm)).not_ge (by simpa using hle)
+  exact (he (hS _ hm)).not_ge (by simpa only [Homeomorph.apply_symm_apply] using hle)
 
 private theorem maps_exceptional (e : Space ≃ₜ Space) : MapsTo e exceptional exceptional := by
   intro x hx
@@ -843,7 +843,7 @@ theorem move_in_interval {a b x y : ℝ} (hx : x ∈ Ioo a b) (hy : y ∈ Ioo a 
     have hm (v) (hv : v ∈ U) (w) (hw : w ∈ U) (hvs : v ∈ S) : w ∈ S := by
       obtain ⟨f,hf,hf'⟩ := hvs.2
       obtain ⟨g,hg,hg'⟩ := h v hv w hw
-      refine ⟨hsu hw,f.trans g,by simp [hf,hg],fun z hz ↦ ?_⟩
+      refine ⟨hsu hw,f.trans g,by simp only [Homeomorph.trans_apply, hf, hg],fun z hz ↦ ?_⟩
       exact (congrArg g (hf' z hz)).trans (hg' z (fun h' ↦ hz (hsu h')))
     exact ⟨hm t hu u hU,hm u hU t hu⟩
   have hso : IsOpen S := by
@@ -969,7 +969,7 @@ private theorem fibres (p r : D) :
     exact Or.inl (Prod.ext (Subtype.ext ht) (Subtype.ext (mul_left_cancel₀ hz hs)))
   · rintro (rfl|⟨hp,hr⟩)
     · rfl
-    · exact Subtype.ext (by simp [q,spread,hp,hr])
+    · exact Subtype.ext (by simp only [q, spread, hp, zero_mul, hr])
 
 private theorem slope_motion (s t : FortSpaces.harmonicSet) (he : s.val = 0 ↔ t.val = 0) :
     ∃ f : FortSpaces.harmonicSet ≃ₜ FortSpaces.harmonicSet, f s = t ∧
@@ -1006,7 +1006,7 @@ private theorem finite_restriction (S : Set ClosedInfiniteBroom)
   obtain ⟨f,hf,hfc⟩ := motion (congrArg Prod.fst h :
     code (s x.val).1 = code (s y.val).1)
   obtain ⟨g,hg,hgc⟩ := slope_motion (s x.val).2 (s y.val).2
-    (by simpa [label] using congrArg Prod.snd h)
+    (by simpa only [label, decide_eq_decide] using congrArg Prod.snd h)
   let F : D ≃ₜ D := f.prodCongr g
   have hl (p) : label p = label (F p) :=
     Prod.ext (hfc _).symm (by simp [label,F,hgc])
@@ -1041,7 +1041,7 @@ private theorem mem_infinite (p : D) :
 /-- The closed infinite broom has finitely many homeomorphism orbits. -/
 theorem closed_finitelyManyOrbits : FinitelyManyOrbitsSpace ClosedInfiniteBroom :=
   (Homeomorph.finitelyManyOrbitsSpace_iff (Homeomorph.Set.univ _)).mp
-    (finite_restriction univ (by simp))
+    (finite_restriction univ (by simp only [mem_univ, implies_true]))
 
 /-- The infinite broom has finitely many homeomorphism orbits. -/
 theorem infinite_finitelyManyOrbits : FinitelyManyOrbitsSpace InfiniteBroom := by

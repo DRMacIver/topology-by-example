@@ -450,7 +450,7 @@ variable {X : Type u} [TopologicalSpace X]
 private theorem integral_multiple (n : ℕ) (z : ConcreteChain ℚ X n) :
     ∃ k : ℕ, k ≠ 0 ∧ ∃ w : ConcreteChain ℤ X n, castChainIntToRat n w = k • z := by
   induction z using Finsupp.induction_linear with
-  | zero => exact ⟨1, one_ne_zero, 0, by simp⟩
+  | zero => exact ⟨1, one_ne_zero, 0, by simp only [map_zero, nsmul_zero]⟩
   | single s q =>
     refine ⟨q.den, q.den_ne_zero, Finsupp.single s q.num, ?_⟩
     rw [castChainIntToRat_single, Finsupp.smul_single, nsmul_eq_mul, Rat.den_mul_eq_num]
@@ -1232,7 +1232,7 @@ theorem infinite_selfWedge [T1Space X] [NormalSpace E] {p : E → X} (hp : IsCov
       continuous_toFun :=
         ((WedgeAt.continuous_inl.comp (hp.continuous.comp γ.continuous)).prodMk
           γ.continuous).subtype_mk _
-      source' := Subtype.ext (Prod.ext (by simp [x, z₀]) γ.source)
+      source' := Subtype.ext (Prod.ext (by simp only [Path.source, inl_base, x, z₀]) γ.source)
       target' := Subtype.ext (Prod.ext (by simp [x, z₁, ← heq]) γ.target) }
   let v : Path z₁ z₀ :=
     { toFun := fun t ↦ ⟨(inr (p (γ.symm t)), γ.symm t), paste_inr id id rfl _⟩

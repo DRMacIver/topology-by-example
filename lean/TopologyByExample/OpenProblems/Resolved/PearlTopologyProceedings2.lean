@@ -611,7 +611,7 @@ private theorem slice_basis (a b : CPlus) (hab : a ≤ b) :
   refine ⟨fun V ↦ ⟨fun hV ↦ ?_, ?_⟩⟩
   · by_cases h : ∃ l, l < a
     · obtain ⟨l, hla, hl⟩ := (SuccOrder.hasBasis_nhds_Ioc_of_exists_lt h).mem_iff.mp hV
-      exact ⟨⟨l, hla.le.trans hab⟩, trivial, by simpa [slice, hla] using hl⟩
+      exact ⟨⟨l, hla.le.trans hab⟩, trivial, by simpa only [slice, hla, ↓reduceIte] using hl⟩
     · refine ⟨⟨a, hab⟩, trivial, ?_⟩
       simp only [slice, lt_irrefl, ite_false]
       intro y hy
@@ -755,7 +755,7 @@ lemma closure_R_subset : closure R ⊆ univ ×ˢ Icc (0 : ℝ) 1 := by
   apply closure_minimal _ (isClosed_univ.prod isClosed_Icc)
   rintro _ ⟨t, ht, rfl⟩
   refine ⟨trivial, (Real.exp_pos _).le, ?_⟩
-  exact Real.exp_le_one_iff.mpr (by simpa using ht)
+  exact Real.exp_le_one_iff.mpr (by simpa only [Left.neg_nonpos_iff, mem_Ici] using ht)
 
 lemma isCompact_Xs : IsCompact Xs :=
   (isCompact_univ.prod isCompact_Icc).of_isClosed_subset isClosed_closure closure_R_subset
@@ -1831,7 +1831,7 @@ lemma negL_starConvex : StarConvex ℝ (-A) (-L) := L_starConvex.neg
 instance : InjectivelyPathConnectedSpace X := by
   let a : X := ⟨A, A_mem_Xs⟩
   let o : X := ⟨0, zero_mem_Xs⟩
-  let b : X := ⟨-A, Or.inr (by simpa using A_mem_L)⟩
+  let b : X := ⟨-A, Or.inr (by simpa only [Set.mem_neg, neg_neg] using A_mem_L)⟩
   have hao : ArcJoined a o :=
     arcJoined_of_segment_subset ((L_starConvex.segment_subset zero_mem_L).trans L_sub_Xs)
   have hob : ArcJoined o b := by
@@ -2270,7 +2270,7 @@ theorem proved : PearlTopologyProceedings2.Lewis58BoxerEquicontinuousAriMapIsRMa
   have h𝒰 : (𝒰 : Filter ℕ) ≤ atTop := Ultrafilter.of_le atTop
   have hlim : ∀ y, ∃ x, Tendsto (fun n => g n y) 𝒰 (𝓝 x) := fun y => by
     obtain ⟨x, -, hx⟩ := isCompact_univ.ultrafilter_le_nhds (𝒰.map fun n => g n y)
-      (by simp)
+      (by simp only [Ultrafilter.coe_map, principal_univ, le_top])
     exact ⟨x, hx⟩
   choose h hh using hlim
   refine ⟨h, ?_, fun y => ?_⟩
@@ -3112,7 +3112,7 @@ theorem topSpread_cofiniteTopology {α : Type u} [Infinite α] :
   have hbdd : BddAbove {κ : Cardinal.{u} | ∃ D : Set (CofiniteTopology α), IsDiscrete D ∧
       #D = κ} :=
     ⟨#(CofiniteTopology α), by rintro _ ⟨D, -, rfl⟩; exact mk_set_le D⟩
-  refine le_antisymm (csSup_le ⟨0, ∅, (finite_empty).isDiscrete, by simp⟩ ?_) ?_
+  refine le_antisymm (csSup_le ⟨0, ∅, (finite_empty).isDiscrete, by simp only [mk_eq_zero]⟩ ?_) ?_
   · rintro _ ⟨D, hD, rfl⟩
     exact (lt_aleph0_iff_set_finite.2 (finite_of_isDiscrete hD)).le
   · refine aleph0_le.2 fun n => le_csSup hbdd ?_
@@ -3198,7 +3198,7 @@ theorem disproved : ¬ Lewis14FiniteToOneOpenMapChainableLocalHomeoDecomposition
   obtain ⟨n, K, hK, hcov⟩ := h Knaster Y f knaster_chainable hY hc ho hs hf
   have hproper (i : Fin n) : K i ≠ univ := by
     intro he
-    exact hne (by simpa [he] using (hK i).2.2)
+    exact hne (by simpa only [he, interior_univ, injOn_univ] using (hK i).2.2)
   have hnow := IsNowhereDense.iUnion
     (fun i ↦ knaster_indecomposable.isNowhereDense (hK i).1 (hK i).2.1.2 (hproper i))
   simp only [IsNowhereDense, hcov, isClosed_univ, IsClosed.closure_eq, interior_univ,
@@ -3672,7 +3672,7 @@ theorem proved : PearlTopologyProceedings2.PrajsContinuumNoSurjectionOntoSubcont
   intro L hL
   obtain ⟨K, rfl⟩ := exists_toNC_eq L hL
   obtain ⟨x, hx⟩ := hfs K
-  exact ⟨x, by simp [hx]⟩
+  exact ⟨x, by simp only [Function.comp_apply, hx]⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp2083
 

@@ -1325,7 +1325,7 @@ theorem normal_locallyCompact_t2_metacompact_paracompact_of_cwnCompact
       by_cases hxW : x ∈ Wprev
       · obtain ⟨k, hk⟩ := mem_iUnion.1 hxW
         obtain ⟨E, hE⟩ := mem_iUnion.1 hk
-        exact ⟨k.castSucc, E, by simpa using hE⟩
+        exact ⟨k.castSucc, E, by simpa only [Fin.lastCases_castSucc] using hE⟩
       · have hgt : (n : ℕ∞) < ({i : ι | x ∈ U i}).encard := by
           by_contra hle
           push Not at hle
@@ -1341,7 +1341,7 @@ theorem normal_locallyCompact_t2_metacompact_paracompact_of_cwnCompact
         have hxK : x ∈ K E₀ := ⟨hxW, fun hxOut ↦ by
           obtain ⟨i, hiE₀, hxi⟩ := mem_iUnion₂.1 hxOut
           exact hiE₀ (hfin.mem_toFinset.2 hxi)⟩
-        exact ⟨Fin.last n, E₀, by simpa using hKVn E₀ hxK⟩
+        exact ⟨Fin.last n, E₀, by simpa only [Fin.lastCases_last] using hKVn E₀ hxK⟩
   let hnext (n : ℕ) (prev : Step n) : Step (n + 1) := Classical.choice (hnext_ex n prev)
   let build : ∀ n : ℕ, Step n := Nat.rec
     ⟨fun k ↦ k.elim0, fun k ↦ k.elim0, fun k ↦ k.elim0, fun k ↦ k.elim0, fun x h0 ↦ by

@@ -711,13 +711,13 @@ theorem mem_zfcCandidates_of_valid (r : Rank8) (hdense : r.isDense = true)
       have hmem_orig : ∃ z ∈ [0, r.c, r.d, r.w, r.L, r.chi, r.card], dec z = x := by
         simp only [Rank6.toList, s, List.mem_cons, List.not_mem_nil, or_false] at hx
         rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-        · exact ⟨0, by simp, h0⟩
+        · exact ⟨0, by simp only [List.mem_cons, List.not_mem_nil, or_false, true_or], h0⟩
         · exact ⟨r.c, by simp, rfl⟩
         · exact ⟨r.d, by simp, rfl⟩
         · exact ⟨r.w, by simp, rfl⟩
         · exact ⟨r.L, by simp, rfl⟩
         · exact ⟨r.chi, by simp, rfl⟩
-        · exact ⟨r.card, by simp, rfl⟩
+        · exact ⟨r.card, by simp only [List.mem_cons, List.not_mem_nil, or_false, or_true], rfl⟩
       obtain ⟨z, hz, rfl⟩ := hmem_orig
       have hz_lt7 : dec z < 7 := by
         rcases List.mem_cons.mp hz with rfl | hz6

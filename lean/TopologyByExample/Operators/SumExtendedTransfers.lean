@@ -269,12 +269,12 @@ theorem ultrametrizableSpace_sum_iff :
         calc min (mX.dist x x'') 1
             ≤ min (max (mX.dist x x') (mX.dist x' x'')) 1 := min_le_min_right 1 (huX x x' x'')
           _ = max (min (mX.dist x x') 1) (min (mX.dist x' x'') 1) := min_max_distrib_right _ _ _
-      · dsimp [d]; exact le_max_right _ _
-      · dsimp [d]; exact le_trans (min_le_right _ _) (by norm_num)
-      · dsimp [d]; exact le_max_left _ _
-      · dsimp [d]; exact le_max_left _ _
-      · dsimp [d]; exact le_trans (min_le_right _ _) (by norm_num)
-      · dsimp [d]; exact le_max_right _ _
+      · dsimp only [d]; exact le_max_right _ _
+      · dsimp only [d]; exact le_trans (min_le_right _ _) (by norm_num)
+      · dsimp only [d]; exact le_max_left _ _
+      · dsimp only [d]; exact le_max_left _ _
+      · dsimp only [d]; exact le_trans (min_le_right _ _) (by norm_num)
+      · dsimp only [d]; exact le_max_right _ _
       · dsimp only [d]
         calc min (mY.dist y y'') 1
             ≤ min (max (mY.dist y y') (mY.dist y' y'')) 1 := min_le_min_right 1 (huY y y' y'')
@@ -535,11 +535,11 @@ theorem collectionwiseNormalSpace_sum_iff :
       UY ⟨inr ⁻¹' s.val, s.val, s.property, rfl, h⟩ else ∅
     refine ⟨fun s ↦ inl '' VX s ∪ inr '' VY s,
       fun s ↦ (IsOpenEmbedding.inl.isOpenMap _ (by
-          dsimp [VX]; split_ifs
+          dsimp only [VX]; split_ifs
           · exact hUXo _
           · exact isOpen_empty)).union
         (IsOpenEmbedding.inr.isOpenMap _ (by
-          dsimp [VY]; split_ifs
+          dsimp only [VY]; split_ifs
           · exact hUYo _
           · exact isOpen_empty)),
       fun s ↦ ?_, fun s t hne ↦ ?_⟩
@@ -961,7 +961,7 @@ theorem cechCompleteSpace_sum_iff :
             obtain ⟨w, hw1, hw2⟩ := Ultrafilter.nonempty_of_mem (f.inter_mem hz hL)
             obtain ⟨_, _, h1⟩ := hw1
             obtain ⟨_, h2⟩ := hw2
-            exact absurd (h1.trans h2.symm) (by simp)
+            exact absurd (h1.trans h2.symm) (by simp only [reduceCtorEq, not_false_eq_true])
         refine ⟨inl x, ?_⟩
         rw [← hmap, nhds_inl]
         exact map_mono hx
@@ -985,7 +985,7 @@ theorem cechCompleteSpace_sum_iff :
             obtain ⟨w, hw1, hw2⟩ := Ultrafilter.nonempty_of_mem (f.inter_mem hz hR')
             obtain ⟨_, _, h1⟩ := hw1
             obtain ⟨_, h2⟩ := hw2
-            exact absurd (h1.trans h2.symm) (by simp)
+            exact absurd (h1.trans h2.symm) (by simp only [reduceCtorEq, not_false_eq_true])
           | inr b =>
             refine ⟨b, hg (mem_comap.mpr ⟨inr '' UY n b, hz, ?_⟩)⟩
             simp only [preimage_image_eq _ inr_injective, Std.le_refl]
@@ -1009,7 +1009,7 @@ private theorem openRefinement_inl_restrict {U : Set (Set X)} {V : Set (Set (X �
     obtain ⟨u, hu, hvu⟩ := hV.refines v hv
     rcases hu with rfl | ⟨w, hw, rfl⟩
     · exfalso; have := hvu hzv; simp only [mem_range, reduceCtorEq, exists_false] at this
-    · exact ⟨w, hw, fun a ha ↦ by simpa [preimage_image_eq _ inl_injective] using hvu ha⟩
+    · exact ⟨w, hw, fun a ha ↦ by simpa only [mem_image, inl.injEq, exists_eq_right] using hvu ha⟩
 
 private theorem openRefinement_inr_restrict {U : Set (Set Y)} {V : Set (Set (X ⊕ Y))}
     (hV : OpenRefinement (insert (range inl) ((inr '' ·) '' U)) V) :
@@ -1025,7 +1025,7 @@ private theorem openRefinement_inr_restrict {U : Set (Set Y)} {V : Set (Set (X �
     obtain ⟨u, hu, hvu⟩ := hV.refines v hv
     rcases hu with rfl | ⟨w, hw, rfl⟩
     · exfalso; have := hvu hzv; simp only [mem_range, reduceCtorEq, exists_false] at this
-    · exact ⟨w, hw, fun b hb ↦ by simpa [preimage_image_eq _ inr_injective] using hvu hb⟩
+    · exact ⟨w, hw, fun b hb ↦ by simpa only [mem_image, inr.injEq, exists_eq_right] using hvu hb⟩
 
 private theorem openRefinement_sum_combine {U : Set (Set (X ⊕ Y))}
     {VX : Set (Set X)} {VY : Set (Set Y)}
@@ -1421,7 +1421,7 @@ theorem connectedQuasicomponents_sum_iff :
         have hnot : x' ∉ connectedComponent x := fun h ↦ hab (hcomp_inl x ▸ mem_image_of_mem _ h)
         obtain ⟨s, hs, hx, hx'⟩ := hX.out hnot
         exact ⟨inl '' s, by simpa using isClopen_sum_union hs (B := (∅ : Set Y)) isClopen_empty,
-          mem_image_of_mem _ hx, by simpa⟩
+          mem_image_of_mem _ hx, by simpa only [mem_image, inl.injEq, exists_eq_right]⟩
       | inr y =>
         exact ⟨range inl, isClopen_range_inl, mem_range_self x, by simp⟩
     | inr y =>
@@ -1432,7 +1432,7 @@ theorem connectedQuasicomponents_sum_iff :
         have hnot : y' ∉ connectedComponent y := fun h ↦ hab (hcomp_inr y ▸ mem_image_of_mem _ h)
         obtain ⟨s, hs, hy, hy'⟩ := hY.out hnot
         exact ⟨inr '' s, by simpa using isClopen_sum_union (A := (∅ : Set X)) isClopen_empty hs,
-          mem_image_of_mem _ hy, by simpa⟩
+          mem_image_of_mem _ hy, by simpa only [mem_image, inr.injEq, exists_eq_right]⟩
 
 private theorem isConnected_subset_range_inl {s : Set (X ⊕ Y)} {x : X}
     (hs : IsConnected s) (hx : inl x ∈ s) : s ⊆ range inl := by
@@ -1660,13 +1660,13 @@ theorem locallyArcConnectedSpace_sum_iff :
         (IsOpenEmbedding.inl.isOpenMap _ hUo) (mem_image_of_mem _ hxU)
       have hsub : V ⊆ range inl := hVU.trans (image_subset_range _ _)
       refine ⟨inl ⁻¹' V, hVo.preimage continuous_inl, hxV,
-        fun a ha ↦ by simpa [preimage_image_eq _ inl_injective] using hVU ha,
+        fun a ha ↦ by simpa only [mem_image, inl.injEq, exists_eq_right] using hVU ha,
         arcConnected_of_homeomorph (preimageInlHomeo hsub).symm⟩
     · obtain ⟨V, hVo, hyV, hVU, hVa⟩ := h.exists_open (inr y) (inr '' U)
         (IsOpenEmbedding.inr.isOpenMap _ hUo) (mem_image_of_mem _ hyU)
       have hsub : V ⊆ range inr := hVU.trans (image_subset_range _ _)
       refine ⟨inr ⁻¹' V, hVo.preimage continuous_inr, hyV,
-        fun b hb ↦ by simpa [preimage_image_eq _ inr_injective] using hVU hb,
+        fun b hb ↦ by simpa only [mem_image, inr.injEq, exists_eq_right] using hVU hb,
         arcConnected_of_homeomorph (preimageInrHomeo hsub).symm⟩
   · rintro ⟨hX, hY⟩
     refine ⟨fun z U hUo hzU ↦ ?_⟩
@@ -1749,7 +1749,7 @@ private theorem isKNetwork_preimage_inl {N : Set (Set (X ⊕ Y))} (hN : IsKNetwo
     exact mem_sUnion.mpr ⟨inl ⁻¹' s, mem_image_of_mem _ hsF, hxs⟩
   · rintro x hx
     obtain ⟨_, ⟨s, hsF, rfl⟩, hxs⟩ := mem_sUnion.mp hx
-    simpa [preimage_image_eq _ inl_injective] using hFU (mem_sUnion.mpr ⟨s, hsF, hxs⟩)
+    simpa only [mem_image, inl.injEq, exists_eq_right] using hFU (mem_sUnion.mpr ⟨s, hsF, hxs⟩)
 
 private theorem isKNetwork_preimage_inr {N : Set (Set (X ⊕ Y))} (hN : IsKNetwork N) :
     IsKNetwork ((inr ⁻¹' ·) '' N) := by
@@ -1762,7 +1762,7 @@ private theorem isKNetwork_preimage_inr {N : Set (Set (X ⊕ Y))} (hN : IsKNetwo
     exact mem_sUnion.mpr ⟨inr ⁻¹' s, mem_image_of_mem _ hsF, hys⟩
   · rintro y hy
     obtain ⟨_, ⟨s, hsF, rfl⟩, hys⟩ := mem_sUnion.mp hy
-    simpa [preimage_image_eq _ inr_injective] using hFU (mem_sUnion.mpr ⟨s, hsF, hys⟩)
+    simpa only [mem_image, inr.injEq, exists_eq_right] using hFU (mem_sUnion.mpr ⟨s, hsF, hys⟩)
 
 private theorem isKNetwork_sum {NX : Set (Set X)} {NY : Set (Set Y)}
     (hX : IsKNetwork NX) (hY : IsKNetwork NY) :

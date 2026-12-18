@@ -224,10 +224,10 @@ private lemma exists_sqDirectedSup (S : Set Sq) (hS_ne : S.Nonempty)
       dsimp only [yStar]; linarith [s.hy₁, hb_width]
     linarith
   let lub : Sq := ⟨xStar, yStar, rStar, hx₀, hx₁, hy₀, hy₁, hrStar_nonneg⟩
-  have hxl : lub.x - lub.r = aL := by dsimp [lub, xStar]; linarith [ha_width]
-  have hxr : lub.x + lub.r = aR := by dsimp [lub, xStar]; linarith [ha_width]
-  have hyl : lub.y - lub.r = bL := by dsimp [lub, yStar]; linarith [hb_width]
-  have hyr : lub.y + lub.r = bR := by dsimp [lub, yStar]; linarith [hb_width]
+  have hxl : lub.x - lub.r = aL := by dsimp only [lub, xStar]; linarith [ha_width]
+  have hxr : lub.x + lub.r = aR := by dsimp only [lub, xStar]; linarith [ha_width]
+  have hyl : lub.y - lub.r = bL := by dsimp only [lub, yStar]; linarith [hb_width]
+  have hyr : lub.y + lub.r = bR := by dsimp only [lub, yStar]; linarith [hb_width]
   refine ⟨lub, rfl, hxl, hxr, hyl, hyr, ⟨?_, ?_⟩⟩
   · intro s hs
     exact ⟨by rw [hxl]; exact le_csSup hSxl_bdd ⟨s, hs, rfl⟩,
@@ -332,8 +332,8 @@ private lemma approxMap_le_id (n : ℕ) (p : P) : approxMap n p ≤ p := by
     split_ifs
     · have hpos : (0 : ℝ) ≤ 1 / ((n : ℝ) + 1) := by positivity
       exact WithBot.coe_le_coe.mpr (sq_le_of_abs
-        (by dsimp [shiftSq]; rw [sub_self, abs_zero, zero_add]; linarith)
-        (by dsimp [shiftSq]; rw [sub_self, abs_zero, zero_add]; linarith))
+        (by dsimp only [shiftSq]; rw [sub_self, abs_zero, zero_add]; linarith)
+        (by dsimp only [shiftSq]; rw [sub_self, abs_zero, zero_add]; linarith))
     · exact bot_le
 
 private lemma approxMap_mono_idx {n m : ℕ} (hnm : n ≤ m) (p : P) :
@@ -348,8 +348,8 @@ private lemma approxMap_mono_idx {n m : ℕ} (hnm : n ≤ m) (p : P) :
         one_div_le_one_div_of_le (by positivity) hnm'
       exact WithBot.coe_le_coe.mpr
         (sq_le_of_abs
-          (by dsimp [shiftSq]; rw [sub_self, abs_zero, zero_add]; linarith)
-          (by dsimp [shiftSq]; rw [sub_self, abs_zero, zero_add]; linarith))
+          (by dsimp only [shiftSq]; rw [sub_self, abs_zero, zero_add]; linarith)
+          (by dsimp only [shiftSq]; rw [sub_self, abs_zero, zero_add]; linarith))
     · exfalso
       have hnm' : (n : ℝ) + 1 ≤ (m : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right hnm 1
       linarith
@@ -371,10 +371,10 @@ private lemma approxMap_scottContinuous (n : ℕ) :
         dsimp only [approxMap]
         split_ifs with h1 h2
         · refine WithBot.coe_le_coe.mpr ⟨?_, ?_, ?_, ?_⟩
-          · dsimp [shiftSq]; linarith [hs.1]
-          · dsimp [shiftSq]; linarith [hs.2.1]
-          · dsimp [shiftSq]; linarith [hs.2.2.1]
-          · dsimp [shiftSq]; linarith [hs.2.2.2]
+          · dsimp only [shiftSq]; linarith [hs.1]
+          · dsimp only [shiftSq]; linarith [hs.2.1]
+          · dsimp only [shiftSq]; linarith [hs.2.2.1]
+          · dsimp only [shiftSq]; linarith [hs.2.2.2]
         · exfalso; linarith
         · exact bot_le
         · exact le_rfl
@@ -394,7 +394,7 @@ private lemma approxMap_scottContinuous (n : ℕ) :
         have ha₀_r : a₀.r < (n : ℝ) + 1 := by linarith
         have ha₀_le : approxMap n (a₀ : P) ≤ v := hv ⟨(a₀ : P), ha₀, rfl⟩
         have hfa₀ : approxMap n (a₀ : P) = (shiftSq a₀ ε (by positivity) : P) := by
-          dsimp [approxMap, ε]; simp only [ha₀_r, ↓reduceIte]
+          dsimp only [approxMap, ε]; simp only [ha₀_r, ↓reduceIte]
         rw [hfa₀] at ha₀_le
         induction v using WithBot.recBotCoe with
         | bot => exact absurd ha₀_le (not_le_of_gt (WithBot.bot_lt_coe _))
@@ -427,7 +427,7 @@ private lemma approxMap_scottContinuous (n : ℕ) :
             have hb_lt : b.r < (n : ℝ) + 1 := lt_of_le_of_lt (sq_le_r ha₀b) ha₀_r
             have hfb : approxMap n (b : P) ≤ (t : P) := hv ⟨(b : P), hb, rfl⟩
             have hfb_eq : approxMap n (b : P) = (shiftSq b ε (by positivity) : P) := by
-              dsimp [approxMap, ε]; simp only [hb_lt, ↓reduceIte]
+              dsimp only [approxMap, ε]; simp only [hb_lt, ↓reduceIte]
             rw [hfb_eq] at hfb
             have hbt : shiftSq b ε (by positivity) ≤ t := WithBot.coe_le_coe.mp hfb
             have hbt1 : b.x - (b.r + ε) ≤ t.x - t.r := hbt.1
@@ -493,9 +493,9 @@ private lemma approxMap_finitelySeparated (n : ℕ) :
         push_cast; nlinarith [s.hy₁]
       have hlr_lt : lr_nat < L + 1 := by
         refine (Nat.floor_lt (by linarith [mul_nonneg s.hr hK_pos.le])).mpr ?_
-        have hK_eq : (K : ℝ) = 2 * ((n : ℝ) + 1) := by dsimp [K]; push_cast; ring
+        have hK_eq : (K : ℝ) = 2 * ((n : ℝ) + 1) := by dsimp only [K]; push_cast; ring
         have hL_eq : (L : ℝ) = 2 * ((n : ℝ) + 1) * ((n : ℝ) + 1) + 2 := by
-          dsimp [L]; push_cast; ring
+          dsimp only [L]; push_cast; ring
         push_cast; rw [hL_eq, hK_eq] at *; nlinarith
       let idx : Fin (K + 1) × Fin (K + 1) × Fin (L + 1) :=
         (⟨kx_nat, hkx_lt⟩, ⟨ky_nat, hky_lt⟩, ⟨lr_nat, hlr_lt⟩)
@@ -508,7 +508,7 @@ private lemma approxMap_finitelySeparated (n : ℕ) :
         have hky2 : s.y * (K : ℝ) + 1 / 2 < (ky_nat : ℝ) + 1 := Nat.lt_floor_add_one _
         have hlr1 : (lr_nat : ℝ) ≤ s.r * (K : ℝ) + 3 / 2 :=
           Nat.floor_le (by linarith [mul_nonneg s.hr hK_pos.le])
-        have hK_eq : (K : ℝ) = 2 * ((n : ℝ) + 1) := by dsimp [K]; push_cast; ring
+        have hK_eq : (K : ℝ) = 2 * ((n : ℝ) + 1) := by dsimp only [K]; push_cast; ring
         have hdx : |s.x - (kx_nat : ℝ) / (K : ℝ)| ≤ 1 / (2 * (K : ℝ)) := by
           rw [abs_le]
           constructor
@@ -546,8 +546,8 @@ private lemma approxMap_finitelySeparated (n : ℕ) :
         dsimp only [approxMap]
         simp only [hlt, ↓reduceIte]
         exact WithBot.coe_le_coe.mpr (sq_le_of_abs
-          (by dsimp [shiftSq, mkGrid, idx]; linarith)
-          (by dsimp [shiftSq, mkGrid, idx]; linarith))
+          (by dsimp only [shiftSq]; linarith)
+          (by dsimp only [shiftSq]; linarith))
       · have hkx1 : (kx_nat : ℝ) ≤ s.x * (K : ℝ) + 1 / 2 :=
           Nat.floor_le (by linarith [mul_nonneg s.hx₀ hK_pos.le])
         have hkx2 : s.x * (K : ℝ) + 1 / 2 < (kx_nat : ℝ) + 1 := Nat.lt_floor_add_one _
@@ -588,8 +588,8 @@ private lemma approxMap_finitelySeparated (n : ℕ) :
             div_le_div_of_nonneg_right (by linarith) hK_pos.le
           linarith
         exact WithBot.coe_le_coe.mpr (sq_le_of_abs
-          (by dsimp [mkGrid, idx]; linarith)
-          (by dsimp [mkGrid, idx]; linarith))
+          (by dsimp only; linarith)
+          (by dsimp only; linarith))
     · refine ⟨⊥, mem_insert_self _ _, ?_, bot_le⟩
       dsimp only [approxMap]
       simp only [hlt, ↓reduceIte, le_rfl]
@@ -650,13 +650,13 @@ private lemma isFinitelySeparatedDCPO_P :
             fun n hn => WithBot.coe_le_coe.mp (hge n hn)
           refine WithBot.coe_le_coe.mpr ⟨?_, ?_, ?_, ?_⟩
           · exact le_of_forall_sub_inv_le (n₀ := n₀) fun n hn => by
-              have := (hstep n hn).1; dsimp [shiftSq] at this; linarith
+              have := (hstep n hn).1; dsimp only [shiftSq] at this; linarith
           · exact le_of_forall_sub_inv_le (n₀ := n₀) fun n hn => by
-              have := (hstep n hn).2.1; dsimp [shiftSq] at this; linarith
+              have := (hstep n hn).2.1; dsimp only [shiftSq] at this; linarith
           · exact le_of_forall_sub_inv_le (n₀ := n₀) fun n hn => by
-              have := (hstep n hn).2.2.1; dsimp [shiftSq] at this; linarith
+              have := (hstep n hn).2.2.1; dsimp only [shiftSq] at this; linarith
           · exact le_of_forall_sub_inv_le (n₀ := n₀) fun n hn => by
-              have := (hstep n hn).2.2.2; dsimp [shiftSq] at this; linarith
+              have := (hstep n hn).2.2.2; dsimp only [shiftSq] at this; linarith
 
 /-! ### Part 4: Elementary utilities for finite chains and dyadic grids -/
 
@@ -802,9 +802,9 @@ private lemma phi_lip (F : Sq → Sq)
             · dsimp only [mkSq]
               rw [max_eq_left hr₀, max_eq_left hsub₀]
               linarith [le_max_right |a.x - b.x| |a.y - b.y|]
-          have hmr1 : (mkSq a r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+          have hmr1 : (mkSq a r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
           have hmr2 : (mkSq b (r - d)).r ≤ 1 := by
-            dsimp [mkSq]; rw [max_eq_left hsub₀]; exact hsub₁
+            dsimp only [mkSq]; rw [max_eq_left hsub₀]; exact hsub₁
           have hqb : q ≤ F (mkSq b (r - d)) := hq.trans (hF_mono _ _ hmr1 hmr2 hsq)
           have hmem : r - d ≤ phi F q b :=
             le_csSup (phi_bddAbove F q b) (Set.mem_insert_of_mem 0 ⟨hsub₀, hsub₁, hqb⟩)
@@ -841,9 +841,9 @@ private lemma psi_lip (F : Sq → Sq)
             · dsimp only [mkSq]
               rw [max_eq_left hr₀, max_eq_left hsub₀]
               linarith [le_max_right |a.x - b.x| |a.y - b.y|]
-          have hmr1 : (mkSq a r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+          have hmr1 : (mkSq a r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
           have hmr2 : (mkSq b (r - d)).r ≤ 1 := by
-            dsimp [mkSq]; rw [max_eq_left hsub₀]; exact hsub₁
+            dsimp only [mkSq]; rw [max_eq_left hsub₀]; exact hsub₁
           have hqb : q < F (mkSq b (r - d)) := lt_of_lt_of_le hq (hF_mono _ _ hmr1 hmr2 hsq)
           have hmem : r - d ≤ psi F q b :=
             le_csSup (psi_bddAbove F q b) (Set.mem_insert_of_mem 0 ⟨hsub₀, hsub₁, hqb⟩)
@@ -862,7 +862,7 @@ private lemma lam_lip (F : Sq → Sq)
   have h1 := phi_lip F hF_mono q u v
   have h2 := psi_lip F hF_mono q u v
   have hsub : lam F q u - lam F q v = (phi F q u - phi F q v) - (psi F q u - psi F q v) := by
-    dsimp [lam]; ring
+    dsimp only [lam]; ring
   rw [hsub]
   calc |(phi F q u - phi F q v) - (psi F q u - psi F q v)|
       ≤ |phi F q u - phi F q v| + |psi F q u - psi F q v| := abs_sub _ _
@@ -981,11 +981,11 @@ private lemma abelDiff_bound (F : Sq → Sq)
     have hdx_eq :
         dx (abelDiff F Sq.x (a :: b :: rest)) A B C D =
           (b.x - a.x) * dx (phi F b) A B C D + dx (abelDiff F Sq.x (b :: rest)) A B C D := by
-      dsimp [dx, abelDiff]; ring
+      dsimp only [abelDiff, dx]; ring
     have hdy_eq :
         dy (abelDiff F Sq.y (a :: b :: rest)) A B C D =
           (b.y - a.y) * dy (phi F b) A B C D + dy (abelDiff F Sq.y (b :: rest)) A B C D := by
-      dsimp [dy, abelDiff]; ring
+      dsimp only [abelDiff, dy]; ring
     have hphi_DA : |phi F b D - phi F b A| ≤ h := (phi_lip F hF_mono b D A).trans hDA
     have hphi_BC : |phi F b B - phi F b C| ≤ h := (phi_lip F hF_mono b B C).trans hBC
     have hlip : |dx (phi F b) A B C D| + |dy (phi F b) A B C D| ≤ h :=
@@ -1175,8 +1175,8 @@ private lemma card_hitsZero_add_badCells_le (F : Sq → Sq)
       · rintro ⟨hi', hj'⟩
         refine ⟨(⟨i'.val % 2 ^ k, Nat.mod_lt _ (by positivity)⟩,
                  ⟨j'.val % 2 ^ k, Nat.mod_lt _ (by positivity)⟩), ?_, ?_⟩
-        · dsimp [emb]; rw [← hi', mul_comm, Nat.div_add_mod]
-        · dsimp [emb]; rw [← hj', mul_comm, Nat.div_add_mod]
+        · dsimp only [emb]; rw [← hi', mul_comm, Nat.div_add_mod]
+        · dsimp only [emb]; rw [← hj', mul_comm, Nat.div_add_mod]
       · rintro ⟨⟨a, b⟩, h1, h2⟩
         dsimp only [emb] at h1 h2
         have hk_pos : 0 < 2 ^ k := by positivity
@@ -1244,12 +1244,12 @@ private lemma card_hitsZero_add_badCells_le (F : Sq → Sq)
           simp only [fiber, mem_filter, mem_univ, true_and, dyadicParent, Prod.ext_iff, Fin.ext_iff]
           exact ⟨hci, hcj⟩
         have hiL_div : iL.val / 2 ^ k = i.val := by
-          dsimp [iL]; exact Nat.mul_div_cancel i.val hk_pos
+          dsimp only [iL]; exact Nat.mul_div_cancel i.val hk_pos
         have hiR_div : iR.val / 2 ^ k = i.val := by
           dsimp only [iR]
           rw [mul_comm i.val, Nat.mul_add_div hk_pos, Nat.div_eq_of_lt (by omega), add_zero]
         have hjL_div : jL.val / 2 ^ k = j.val := by
-          dsimp [jL]; exact Nat.mul_div_cancel j.val hk_pos
+          dsimp only [jL]; exact Nat.mul_div_cancel j.val hk_pos
         have hjR_div : jR.val / 2 ^ k = j.val := by
           dsimp only [jR]
           rw [mul_comm j.val, Nat.mul_add_div hk_pos, Nat.div_eq_of_lt (by omega), add_zero]
@@ -1258,18 +1258,18 @@ private lemma card_hitsZero_add_badCells_le (F : Sq → Sq)
         have hpos_m : (0 : ℝ) < ((2 ^ m : ℕ) : ℝ) := by positivity
         have hpos_k : (0 : ℝ) < ((2 ^ k : ℕ) : ℝ) := by positivity
         have hxiL : (iL.val : ℝ) / ((2 ^ (m + k) : ℕ) : ℝ) = (i.val : ℝ) / ((2 ^ m : ℕ) : ℝ) := by
-          dsimp [iL]; rw [hpow]; push_cast; field_simp
+          dsimp only [iL]; rw [hpow]; push_cast; field_simp
         have hxiR : ((iR.val : ℝ) + 1) / ((2 ^ (m + k) : ℕ) : ℝ) =
             ((i.val : ℝ) + 1) / ((2 ^ m : ℕ) : ℝ) := by
-          have hnat : iR.val + 1 = (i.val + 1) * 2 ^ k := by dsimp [iR]; omega
+          have hnat : iR.val + 1 = (i.val + 1) * 2 ^ k := by dsimp only [iR]; omega
           have hreal : (iR.val : ℝ) + 1 = ((i.val : ℝ) + 1) * ((2 ^ k : ℕ) : ℝ) := by
             exact_mod_cast hnat
           rw [hreal, hpow]; field_simp
         have hyjL : (jL.val : ℝ) / ((2 ^ (m + k) : ℕ) : ℝ) = (j.val : ℝ) / ((2 ^ m : ℕ) : ℝ) := by
-          dsimp [jL]; rw [hpow]; push_cast; field_simp
+          dsimp only [jL]; rw [hpow]; push_cast; field_simp
         have hyjR : ((jR.val : ℝ) + 1) / ((2 ^ (m + k) : ℕ) : ℝ) =
             ((j.val : ℝ) + 1) / ((2 ^ m : ℕ) : ℝ) := by
-          have hnat : jR.val + 1 = (j.val + 1) * 2 ^ k := by dsimp [jR]; omega
+          have hnat : jR.val + 1 = (j.val + 1) * 2 ^ k := by dsimp only [jR]; omega
           have hreal : (jR.val : ℝ) + 1 = ((j.val : ℝ) + 1) * ((2 ^ k : ℕ) : ℝ) := by
             exact_mod_cast hnat
           rw [hreal, hpow]; field_simp
@@ -1465,21 +1465,21 @@ private lemma extract_slab_map (hFC : Opit1GeneralContinuaAlgCp.IsFinitelyContin
       have hqr : q.r ≤ (ag g).r := sq_le_r (WithBot.coe_le_coe.mp h1)
       have hlt : q.r < s.r + cConst := by
         have hltg := hag_lt g
-        dsimp [cConst, δ] at *; linarith
+        dsimp only [cConst, δ] at *; linarith
       exact ⟨q, rfl, hqs, hlt⟩
   let F : Sq → Sq := fun s => (f (s : P)).unbotD s
   have hF_eq : ∀ s : Sq, s.r ≤ 1 → (F s : P) = f (s : P) := by
     intro s hs1
     obtain ⟨q, hq, _, _⟩ := hf_slab s hs1
-    dsimp [F]; rw [hq]; rfl
+    dsimp only [F]; rw [hq]; rfl
   have hF_le : ∀ s : Sq, s.r ≤ 1 → F s ≤ s := by
     intro s hs1
     obtain ⟨q, hq, hqs, _⟩ := hf_slab s hs1
-    dsimp [F]; rw [hq]; exact hqs
+    dsimp only [F]; rw [hq]; exact hqs
   have hF_r : ∀ s : Sq, s.r ≤ 1 → (F s).r < s.r + cConst := by
     intro s hs1
     obtain ⟨q, hq, _, hqr⟩ := hf_slab s hs1
-    dsimp [F]; rw [hq]; exact hqr
+    dsimp only [F]; rw [hq]; exact hqr
   have hF_mono : ∀ a b : Sq, a.r ≤ 1 → b.r ≤ 1 → a ≤ b → F a ≤ F b := by
     intro a b ha hb hab
     exact WithBot.coe_le_coe.mp
@@ -1502,14 +1502,14 @@ private lemma cfin_lin (F : Sq → Sq) (R : Finset Sq)
   intro a ha b hb
   obtain ⟨ra, hra₀, hra₁, rfl⟩ := (mem_filter.mp ha).2
   obtain ⟨rb, hrb₀, hrb₁, rfl⟩ := (mem_filter.mp hb).2
-  have hmra : (mkSq v ra).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hra₀]; exact hra₁
-  have hmrb : (mkSq v rb).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hrb₀]; exact hrb₁
+  have hmra : (mkSq v ra).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hra₀]; exact hra₁
+  have hmrb : (mkSq v rb).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hrb₀]; exact hrb₁
   have hmk : ∀ r₁ r₂ : ℝ, 0 ≤ r₁ → 0 ≤ r₂ → r₁ ≤ r₂ → mkSq v r₂ ≤ mkSq v r₁ := by
     intro r₁ r₂ hr₁ hr₂ hle
     exact sq_le_of_abs
-      (by dsimp [mkSq]; rw [max_eq_left hr₁, max_eq_left hr₂, sub_self, abs_zero, zero_add]
+      (by dsimp only [mkSq]; rw [max_eq_left hr₁, max_eq_left hr₂, sub_self, abs_zero, zero_add]
           exact hle)
-      (by dsimp [mkSq]; rw [max_eq_left hr₁, max_eq_left hr₂, sub_self, abs_zero, zero_add]
+      (by dsimp only [mkSq]; rw [max_eq_left hr₁, max_eq_left hr₂, sub_self, abs_zero, zero_add]
           exact hle)
   rcases le_total ra rb with h | h
   · right; exact hF_mono _ _ hmrb hmra (hmk ra rb hra₀ hrb₀ h)
@@ -1522,7 +1522,7 @@ private lemma lam_zero_of_not_cfin (F : Sq → Sq) (R : Finset Sq)
   have hne : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → F (mkSq v r) ≠ q := by
     intro r hr₀ hr₁ heq
     apply hq
-    have hmr : (mkSq v r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+    have hmr : (mkSq v r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
     exact mem_filter.mpr ⟨heq ▸ hmem_R (mkSq v r) hmr, r, hr₀, hr₁, heq⟩
   have heq_set : {r : ℝ | 0 ≤ r ∧ r ≤ 1 ∧ q ≤ F (mkSq v r)} =
       {r : ℝ | 0 ≤ r ∧ r ≤ 1 ∧ q < F (mkSq v r)} := by
@@ -1560,7 +1560,7 @@ private lemma fiber_identities (F : Sq → Sq) (R : Finset Sq)
     intro hnil
     have h0 : F (mkSq v 0) ∈ Cfin F R v :=
       mem_filter.mpr ⟨hmem_R (mkSq v 0) (by dsimp [mkSq]; norm_num), 0, le_rfl, zero_le_one, rfl⟩
-    exact absurd ((hlmem _).mpr h0) (by rw [hnil]; simp)
+    exact absurd ((hlmem _).mpr h0) (by rw [hnil]; simp only [List.not_mem_nil, not_false_eq_true])
   have hchain_psi : adjChain (fun a b => psi F a v = phi F b v) l := by
     have hno_between : ∀ (l₁ : List Sq) (a b : Sq) (l₂ : List Sq),
         l = l₁ ++ a :: b :: l₂ → ∀ c ∈ Cfin F R v, c < b → c ≤ a := by
@@ -1598,7 +1598,7 @@ private lemma fiber_identities (F : Sq → Sq) (R : Finset Sq)
       constructor
       · rintro ⟨hr₀, hr₁, hlt⟩
         refine ⟨hr₀, hr₁, ?_⟩
-        have hmr : (mkSq v r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+        have hmr : (mkSq v r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
         have hFrC : F (mkSq v r) ∈ Cfin F R v :=
           mem_filter.mpr ⟨hmem_R _ hmr, r, hr₀, hr₁, rfl⟩
         have hbC : l[i + 1] ∈ Cfin F R v := (hlmem _).mp (List.getElem_mem hi)
@@ -1626,13 +1626,13 @@ private lemma fiber_identities (F : Sq → Sq) (R : Finset Sq)
       ext r
       simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       intro hr₀ hr₁ hlt
-      have hmr : (mkSq v r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+      have hmr : (mkSq v r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
       have hFrC : F (mkSq v r) ∈ Cfin F R v :=
         mem_filter.mpr ⟨hmem_R _ hmr, r, hr₀, hr₁, rfl⟩
       exact not_lt_of_ge (hmax _ hFrC) hlt
     have hins : insert (0 : ℝ) (∅ : Set ℝ) = {0} := by ext; simp only [insert_empty_eq,
         Set.mem_singleton_iff]
-    dsimp [psi]; rw [hemp, hins, csSup_singleton]
+    dsimp only [psi]; rw [hemp, hins, csSup_singleton]
   cases hle : l with
   | nil => exact absurd hle hl_ne
   | cons c₀ rest =>
@@ -1849,10 +1849,10 @@ private lemma suffix_abel_eq (F : Sq → Sq) (R Rstar Rbdy : Finset Sq)
                  fun ⟨h, hb⟩ => ⟨⟨h, hab.le.trans hb⟩, hb⟩⟩
         rw [hfb]
         exact Finset.sum_congr rfl fun q hq => by
-          dsimp [lastLe]; simp only [(mem_filter.mp hq).2, ↓reduceIte]
+          dsimp only [lastLe]; simp only [(mem_filter.mp hq).2, ↓reduceIte]
       · rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun q hq => by
-          dsimp [lastLe]; simp only [(mem_filter.mp hq).2, ↓reduceIte]
+          dsimp only [lastLe]; simp only [(mem_filter.mp hq).2, ↓reduceIte]
     simp only [List.map_cons, List.sum_cons, abelDiff] at ih_b ⊢
     rw [hlam_a, ih_b, hlast_split]; ring
 
@@ -1979,10 +1979,10 @@ private lemma top_abel_eq (F : Sq → Sq) (R Rstar Rbdy : Finset Sq)
         rw [← Finset.sum_filter_add_sum_filter_not Rbdy (q₁ ≤ ·)]
         congr 1
         · exact Finset.sum_congr rfl fun q hq => by
-            dsimp [lastLe]; simp only [(mem_filter.mp hq).2, ↓reduceIte]
+            dsimp only [lastLe]; simp only [(mem_filter.mp hq).2, ↓reduceIte]
         · rw [Finset.mul_sum]
           exact Finset.sum_congr rfl fun q hq => by
-            dsimp [lastLe]; simp only [(mem_filter.mp hq).2, ↓reduceIte]
+            dsimp only [lastLe]; simp only [(mem_filter.mp hq).2, ↓reduceIte]
       linarith
     simp only [List.map_cons, List.sum_cons, abelDiff] at hsuf_eq ⊢
     rw [hlam_q₀, hsuf_eq, hlast_split]; ring
@@ -2023,7 +2023,7 @@ private lemma cell_div_bound_cons (F : Sq → Sq) (R Rstar Rbdy : Finset Sq)
   let C := gridPt m i.castSucc j.succ
   let D := gridPt m i.succ j.succ
   let h : ℝ := 1 / ((2 ^ m : ℕ) : ℝ)
-  have hpos : 0 < h := by dsimp [h]; positivity
+  have hpos : 0 < h := by dsimp only [h]; positivity
   have hcorners := corners_mem_cellSet m i j
   have hDA : max |D.x - A.x| |D.y - A.y| ≤ h := cellSet_dist_le hcorners.2.2.2 hcorners.1
   have hBC : max |B.x - C.x| |B.y - C.y| ≤ h := cellSet_dist_le hcorners.2.1 hcorners.2.2.1
@@ -2054,10 +2054,10 @@ private lemma cell_div_bound_cons (F : Sq → Sq) (R Rstar Rbdy : Finset Sq)
   have hdxG : dx (Gfun F R) A B C D =
       dx (abelDiff F Sq.x (q₀ :: rest)) A B C D +
       ∑ q ∈ Rbdy, (q.x - lastLe Sq.x (q₀ :: rest) q) * dx (lam F q) A B C D := by
-    have hA := htop_abel Sq.x A (by simp)
-    have hB := htop_abel Sq.x B (by simp)
-    have hC := htop_abel Sq.x C (by simp)
-    have hD := htop_abel Sq.x D (by simp)
+    have hA := htop_abel Sq.x A (by simp only [mem_insert, mem_singleton, true_or])
+    have hB := htop_abel Sq.x B (by simp only [mem_insert, mem_singleton, true_or, or_true])
+    have hC := htop_abel Sq.x C (by simp only [mem_insert, mem_singleton, true_or, or_true])
+    have hD := htop_abel Sq.x D (by simp only [mem_insert, mem_singleton, or_true])
     dsimp only [dx, Gfun]
     rw [hA, hB, hC, hD]
     have hsum :
@@ -2074,10 +2074,10 @@ private lemma cell_div_bound_cons (F : Sq → Sq) (R Rstar Rbdy : Finset Sq)
   have hdyH : dy (Hfun F R) A B C D =
       dy (abelDiff F Sq.y (q₀ :: rest)) A B C D +
       ∑ q ∈ Rbdy, (q.y - lastLe Sq.y (q₀ :: rest) q) * dy (lam F q) A B C D := by
-    have hA := htop_abel Sq.y A (by simp)
-    have hB := htop_abel Sq.y B (by simp)
-    have hC := htop_abel Sq.y C (by simp)
-    have hD := htop_abel Sq.y D (by simp)
+    have hA := htop_abel Sq.y A (by simp only [mem_insert, mem_singleton, true_or])
+    have hB := htop_abel Sq.y B (by simp only [mem_insert, mem_singleton, true_or, or_true])
+    have hC := htop_abel Sq.y C (by simp only [mem_insert, mem_singleton, true_or, or_true])
+    have hD := htop_abel Sq.y D (by simp only [mem_insert, mem_singleton, or_true])
     dsimp only [dy, Hfun]
     rw [hA, hB, hC, hD]
     have hsum :
@@ -2098,7 +2098,7 @@ private lemma cell_div_bound_cons (F : Sq → Sq) (R Rstar Rbdy : Finset Sq)
     have hstep1 :
         (q₀.r - ((q₀ :: rest).getLast (List.cons_ne_nil q₀ rest)).r) * h ≤ (1 + cConst) * h :=
       mul_le_mul_of_nonneg_right (by linarith) hpos.le
-    have h1c_eq : (1 + cConst) * h = (1 + cConst) / ((2 ^ m : ℕ) : ℝ) := by dsimp [h]; ring
+    have h1c_eq : (1 + cConst) * h = (1 + cConst) / ((2 ^ m : ℕ) : ℝ) := by dsimp only [h]; ring
     exact (hmain.trans hstep1).trans h1c_eq.le
   have hlam_dx_le : ∀ q, |dx (lam F q) A B C D| ≤ cornerMax F q m i j := fun q =>
     abs_dx_le_max (lam_nonneg F q A) (lam_nonneg F q B) (lam_nonneg F q C) (lam_nonneg F q D)
@@ -2332,11 +2332,11 @@ private lemma boundary_bounds_GH (F : Sq → Sq) (R : Finset Sq)
       apply Finset.sum_le_sum; intro q _
       by_cases hqC : q ∈ Cfin F R v
       · obtain ⟨r, hr₀, hr₁, rfl⟩ := (mem_filter.mp hqC).2
-        have hmr : (mkSq v r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+        have hmr : (mkSq v r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
         have hx := abs_le.mp (sq_le_abs_x (hF_le (mkSq v r) hmr))
         have hqr := hF_r (mkSq v r) hmr
         have hmx : (mkSq v r).x = 1 := hvx
-        have hmr_eq : (mkSq v r).r = r := by dsimp [mkSq]; exact max_eq_left hr₀
+        have hmr_eq : (mkSq v r).r = r := by dsimp only [mkSq]; exact max_eq_left hr₀
         exact mul_le_mul_of_nonneg_right (by linarith) (lam_nonneg F _ v)
       · rw [lam_zero_of_not_cfin F R hmem_R v q hqC, mul_zero, mul_zero]
     rw [← Finset.mul_sum, h1, mul_one] at hle; exact hle
@@ -2346,11 +2346,11 @@ private lemma boundary_bounds_GH (F : Sq → Sq) (R : Finset Sq)
       apply Finset.sum_le_sum; intro q _
       by_cases hqC : q ∈ Cfin F R v
       · obtain ⟨r, hr₀, hr₁, rfl⟩ := (mem_filter.mp hqC).2
-        have hmr : (mkSq v r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+        have hmr : (mkSq v r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
         have hx := abs_le.mp (sq_le_abs_x (hF_le (mkSq v r) hmr))
         have hqr := hF_r (mkSq v r) hmr
         have hmx : (mkSq v r).x = 0 := hvx
-        have hmr_eq : (mkSq v r).r = r := by dsimp [mkSq]; exact max_eq_left hr₀
+        have hmr_eq : (mkSq v r).r = r := by dsimp only [mkSq]; exact max_eq_left hr₀
         exact mul_le_mul_of_nonneg_right (by linarith) (lam_nonneg F _ v)
       · rw [lam_zero_of_not_cfin F R hmem_R v q hqC, mul_zero, mul_zero]
     rw [← Finset.mul_sum, h1, mul_one] at hle; exact hle
@@ -2360,11 +2360,11 @@ private lemma boundary_bounds_GH (F : Sq → Sq) (R : Finset Sq)
       apply Finset.sum_le_sum; intro q _
       by_cases hqC : q ∈ Cfin F R v
       · obtain ⟨r, hr₀, hr₁, rfl⟩ := (mem_filter.mp hqC).2
-        have hmr : (mkSq v r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+        have hmr : (mkSq v r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
         have hy := abs_le.mp (sq_le_abs_y (hF_le (mkSq v r) hmr))
         have hqr := hF_r (mkSq v r) hmr
         have hmy : (mkSq v r).y = 1 := hvy
-        have hmr_eq : (mkSq v r).r = r := by dsimp [mkSq]; exact max_eq_left hr₀
+        have hmr_eq : (mkSq v r).r = r := by dsimp only [mkSq]; exact max_eq_left hr₀
         exact mul_le_mul_of_nonneg_right (by linarith) (lam_nonneg F _ v)
       · rw [lam_zero_of_not_cfin F R hmem_R v q hqC, mul_zero, mul_zero]
     rw [← Finset.mul_sum, h1, mul_one] at hle; exact hle
@@ -2374,11 +2374,11 @@ private lemma boundary_bounds_GH (F : Sq → Sq) (R : Finset Sq)
       apply Finset.sum_le_sum; intro q _
       by_cases hqC : q ∈ Cfin F R v
       · obtain ⟨r, hr₀, hr₁, rfl⟩ := (mem_filter.mp hqC).2
-        have hmr : (mkSq v r).r ≤ 1 := by dsimp [mkSq]; rw [max_eq_left hr₀]; exact hr₁
+        have hmr : (mkSq v r).r ≤ 1 := by dsimp only [mkSq]; rw [max_eq_left hr₀]; exact hr₁
         have hy := abs_le.mp (sq_le_abs_y (hF_le (mkSq v r) hmr))
         have hqr := hF_r (mkSq v r) hmr
         have hmy : (mkSq v r).y = 0 := hvy
-        have hmr_eq : (mkSq v r).r = r := by dsimp [mkSq]; exact max_eq_left hr₀
+        have hmr_eq : (mkSq v r).r = r := by dsimp only [mkSq]; exact max_eq_left hr₀
         exact mul_le_mul_of_nonneg_right (by linarith) (lam_nonneg F _ v)
       · rw [lam_zero_of_not_cfin F R hmem_R v q hqC, mul_zero, mul_zero]
     rw [← Finset.mul_sum, h1, mul_one] at hle; exact hle
@@ -2416,7 +2416,7 @@ private lemma hitsZero_cornerMax_bound (F : Sq → Sq)
           mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (by positivity)
       _ = 2 * (N : ℝ) / ((2 ^ k : ℕ) : ℝ) := by
           have hpow : ((2 ^ (m + k) : ℕ) : ℝ) = (N : ℝ) * ((2 ^ k : ℕ) : ℝ) := by
-            dsimp [N]; rw [pow_add]; push_cast; rfl
+            dsimp only [N]; rw [pow_add]; push_cast; rfl
           rw [hpow]; push_cast; field_simp
   have hbad_bound :
       ∑ p ∈ badCells F m k q, cornerMax F q m p.1 p.2 ≤
@@ -2436,7 +2436,7 @@ private lemma hitsZero_cornerMax_bound (F : Sq → Sq)
         have hdist := cellSet_dist_le hv hu
         have hmul := mul_le_mul_of_nonneg_left hdist (by norm_num : (0 : ℝ) ≤ 2)
         have heq : 2 * (1 / ((2 ^ m : ℕ) : ℝ)) = 2 / ((2 ^ m : ℕ) : ℝ) := by ring
-        dsimp [N]; linarith
+        dsimp only [N]; linarith
       dsimp only [cornerMax]
       exact max_le (max_le (hbound_pt _ hc.1) (hbound_pt _ hc.2.1))
                    (max_le (hbound_pt _ hc.2.2.1) (hbound_pt _ hc.2.2.2))
@@ -2507,15 +2507,15 @@ private lemma grid_global_ineq (F : Sq → Sq) (R : Finset Sq)
           (∑ i : Fin N, (G (gridPt m i.succ j.castSucc) - G (gridPt m i.castSucc j.castSucc)) +
            ∑ i : Fin N, (G (gridPt m i.succ j.succ) - G (gridPt m i.castSucc j.succ))) / 2 := by
         rw [← Finset.sum_add_distrib, Finset.sum_div]
-        exact Finset.sum_congr rfl fun i _ => by dsimp [dx]; ring
+        exact Finset.sum_congr rfl fun i _ => by dsimp only [dx]; ring
       rw [hrew, fin_sum_sub_telescope (2 ^ m) (fun i => G (gridPt m i j.castSucc)),
         fin_sum_sub_telescope (2 ^ m) (fun i => G (gridPt m i j.succ))]
       have hR1 : (gridPt m (Fin.last (2 ^ m)) j.castSucc).x = 1 := by
-        dsimp [gridPt]; exact div_self hN_pos.ne'
+        dsimp only [gridPt, Fin.val_last, Fin.val_castSucc]; exact div_self hN_pos.ne'
       have hL1 : (gridPt m 0 j.castSucc).x = 0 := by dsimp [gridPt]; simp only [CharP.cast_eq_zero,
           Nat.cast_pow, Nat.cast_ofNat, zero_div]
       have hR2 : (gridPt m (Fin.last (2 ^ m)) j.succ).x = 1 := by
-        dsimp [gridPt]; exact div_self hN_pos.ne'
+        dsimp only [gridPt, Fin.val_last, Fin.val_succ]; exact div_self hN_pos.ne'
       have hL2 : (gridPt m 0 j.succ).x = 0 := by dsimp [gridPt]; simp only [CharP.cast_eq_zero,
           Nat.cast_pow, Nat.cast_ofNat, zero_div]
       have hr1 := hG_right _ hR1
@@ -2544,15 +2544,15 @@ private lemma grid_global_ineq (F : Sq → Sq) (R : Finset Sq)
           (∑ j : Fin N, (H (gridPt m i.castSucc j.succ) - H (gridPt m i.castSucc j.castSucc)) +
            ∑ j : Fin N, (H (gridPt m i.succ j.succ) - H (gridPt m i.succ j.castSucc))) / 2 := by
         rw [← Finset.sum_add_distrib, Finset.sum_div]
-        exact Finset.sum_congr rfl fun j _ => by dsimp [dy]; ring
+        exact Finset.sum_congr rfl fun j _ => by dsimp only [dy]; ring
       rw [hrew, fin_sum_sub_telescope (2 ^ m) (fun j => H (gridPt m i.castSucc j)),
         fin_sum_sub_telescope (2 ^ m) (fun j => H (gridPt m i.succ j))]
       have hT1 : (gridPt m i.castSucc (Fin.last (2 ^ m))).y = 1 := by
-        dsimp [gridPt]; exact div_self hN_pos.ne'
+        dsimp only [gridPt, Fin.val_castSucc, Fin.val_last]; exact div_self hN_pos.ne'
       have hB1 : (gridPt m i.castSucc 0).y = 0 := by dsimp [gridPt]; simp only [CharP.cast_eq_zero,
           Nat.cast_pow, Nat.cast_ofNat, zero_div]
       have hT2 : (gridPt m i.succ (Fin.last (2 ^ m))).y = 1 := by
-        dsimp [gridPt]; exact div_self hN_pos.ne'
+        dsimp only [gridPt, Fin.val_succ, Fin.val_last]; exact div_self hN_pos.ne'
       have hB2 : (gridPt m i.succ 0).y = 0 := by dsimp [gridPt]; simp only [CharP.cast_eq_zero,
           Nat.cast_pow, Nat.cast_ofNat, zero_div]
       have ht1 := hH_top _ hT1
@@ -2689,7 +2689,7 @@ private lemma not_isFinitelyContinuousDCPO_P :
     push Not at hall
     have hsum_gt : (R.card : ℝ) < ∑ j : Fin T, (Atot (j.val * k) - Atot ((j.val + 1) * k)) := by
       have h1 : (Finset.univ : Finset (Fin T)).Nonempty :=
-        ⟨⟨0, by dsimp [T]; omega⟩, mem_univ _⟩
+        ⟨⟨0, by dsimp only [T]; omega⟩, mem_univ _⟩
       calc (R.card : ℝ)
           = ∑ _j : Fin T, ((R.card : ℝ) / (T : ℝ)) := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -2711,12 +2711,12 @@ private lemma not_isFinitelyContinuousDCPO_P :
   have hmul_eq : j.val * k + k = (j.val + 1) * k := by ring
   rw [hmul_eq] at hineq
   have hk_err : 8 * (R.card : ℝ) / ((2 ^ k : ℕ) : ℝ) < 1 / 12 := by
-    have h2k : 96 * R.card < 2 ^ k := lt_trans (by dsimp [k]; omega) Nat.lt_two_pow_self
+    have h2k : 96 * R.card < 2 ^ k := lt_trans (by dsimp only [k]; omega) Nat.lt_two_pow_self
     have h2k_r : 96 * (R.card : ℝ) < ((2 ^ k : ℕ) : ℝ) := by exact_mod_cast h2k
     rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
     linarith
   have hT_err : 8 * ((4 ^ k : ℕ) : ℝ) * ((R.card : ℝ) / (T : ℝ)) < 1 / 12 := by
-    have hT_lt : 96 * 4 ^ k * R.card < T := by dsimp [T]; omega
+    have hT_lt : 96 * 4 ^ k * R.card < T := by dsimp only [T]; omega
     have hT_r : 96 * ((4 ^ k : ℕ) : ℝ) * (R.card : ℝ) < (T : ℝ) := by exact_mod_cast hT_lt
     have hmul : 8 * ((4 ^ k : ℕ) : ℝ) * ((R.card : ℝ) / (T : ℝ)) =
         (8 * ((4 ^ k : ℕ) : ℝ) * (R.card : ℝ)) / (T : ℝ) := by ring

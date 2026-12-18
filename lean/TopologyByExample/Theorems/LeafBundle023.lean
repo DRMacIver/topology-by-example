@@ -82,7 +82,7 @@ theorem local_hausdorff [LocallyCompactSpace X] [LocallyHausdorffSpace X] :
       apply IsInducing.subtypeVal.isCompact_iff.mpr
       rw [show K n = _ from rfl, image_preimage_eq_of_subset]
       · exact (hc n).1
-      · simpa using ha (Nat.zero_le n)
+      · simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using ha (Nat.zero_le n)
     have he (n : ℕ) : (K n).Nonempty := by
       have hm := mem_of_mem_nhds (hv n)
       exact ⟨⟨_, ha (Nat.zero_le n) hm⟩, hm⟩
@@ -217,7 +217,7 @@ private theorem covers_of_strategy [Nonempty X] [h : StronglyChoquetSpace X] :
     rw [WellFounded.fix_eq]
   have hs (n : ℕ) (a : Fin n → Mark X) : D n (t n) a ⊆ interior (answer V n a) := by
     induction n with
-    | zero => simp [answer]
+    | zero => simp only [answer, interior_univ, subset_univ]
     | succ n ih =>
       let b (i : Fin n) := a i.castSucc
       apply (closure_mono _).trans
@@ -2196,7 +2196,7 @@ private theorem assemble (O : ℕ → Set X) (W : ℕ → U → Set X)
       iUnion_subset fun n ↦ sdiff_subset.trans (hw n _)⟩
   obtain ⟨n, hx⟩ := hc x
   induction n with
-  | zero => simp [he] at hx
+  | zero => simp only [he, mem_empty_iff_false] at hx
   | succ n ih =>
     by_cases hn : x ∈ O n
     · exact ih hn
@@ -2403,7 +2403,7 @@ theorem ultraparacompact_of_ultranormal [ParacompactSpace X] [UltranormalSpace X
   obtain ⟨C, he, hclosed, hsub⟩ := exists_iUnion_eq_closed_subset hv hl.point_finite hcov
   choose W hw ha hb using fun i ↦ UltranormalSpace.out _ _ (hclosed i)
     (hv i).isClosed_compl (disjoint_compl_right.mono_left (hsub i))
-  have hwv (i : ι) : W i ⊆ V i := by simpa using compl_subset_compl.mp (hb i)
+  have hwv (i : ι) : W i ⊆ V i := by simpa only using compl_subset_compl.mp (hb i)
   have hlf := hl.subset hwv
   let A (x : X) := {i | x ∈ W i}
   let D (x : X) := {y | A y = A x}

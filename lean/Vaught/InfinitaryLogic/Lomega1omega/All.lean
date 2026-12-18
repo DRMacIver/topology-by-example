@@ -1577,7 +1577,7 @@ private theorem relabelAux_insertLastBound_finSumFinEquiv (n k l : ℕ) (x : Fin
     simp only [relabelAux, Function.comp_apply, Sum.map_inr,
       Equiv.sumAssoc_apply_inr, Sum.elim_inr, id_eq, Fin.castLE, Fin.natAdd,
       finSumFinEquiv, Equiv.coe_fn_mk]
-    congr 1; exact Fin.ext (by simp; omega)
+    congr 1; exact Fin.ext (by simp only; omega)
 
 /-- Composing `relabel insertLastBound` and `relabel finSumFinEquiv.symm` at the formula level. -/
 theorem relabel_insertLastBound_comp_finSumFinEquiv (n k : ℕ) :

@@ -352,12 +352,12 @@ private theorem closed_lower [TopologicalSpace A] [OrderTopology A] [SuccOrder A
   · rw [show lower ⁻¹' Iio (toLex (a,(⊥ : B))) = Iio a from by
       ext b
       change toLex (b,(⊥ : B)) < toLex (a,(⊥ : B)) ↔ b < a
-      simp [toLex_lt_toLex]]
+      simp only [toLex_lt_toLex, lt_self_iff_false, and_false, or_false]]
     exact isOpen_Iio
   rw [show lower ⁻¹' Iio (toLex (a,t)) = Iic a from by
     ext b
     change toLex (b,(⊥ : B)) < toLex (a,t) ↔ b ≤ a
-    simp [toLex_lt_toLex,bot_lt_iff_ne_bot.mpr ht,le_iff_lt_or_eq]]
+    simp only [toLex_lt_toLex, bot_lt_iff_ne_bot.mpr ht, and_true, le_iff_lt_or_eq]]
   exact SuccOrder.isOpen_Iic
 
 
@@ -530,7 +530,7 @@ private theorem extreme (x : List J) (n : ℕ) :
     ∃ a ∈ level x n, ∃ b ∈ level x n, ∀ c ∈ level x n, a ≤ c ∧ c ≤ b := by
   induction n generalizing x with
   | zero =>
-    have hx : f x ∈ level x 0 := ⟨[], le_rfl, by simp⟩
+    have hx : f x ∈ level x 0 := ⟨[], le_rfl, by simp only [List.append_nil]⟩
     refine ⟨_, hx, _, hx, ?_⟩
     rintro _ ⟨u, h, rfl⟩
     simp only [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero h), List.append_nil, Std.le_refl,
@@ -616,7 +616,7 @@ private theorem no_straddle {c : C} (hc : ∀ x, f x ≠ c) (x : List J) (n : �
         (P := fun j ↦ ∃ v : List J, v.length ≤ n ∧ branch x false j v < c) ⟨i, u, hu, hyc⟩
       obtain ⟨_, -, b, hb, hmax⟩ := extreme (x ++ [(false, j)]) n
       have hv' : branch x false j v ∈ level (x ++ [(false, j)]) n :=
-        ⟨v, hv, by simp [branch]⟩
+        ⟨v, hv, by simp only [List.append_assoc, List.cons_append, List.nil_append, branch]⟩
       rcases lt_or_ge b c with hbc | hbc
       · obtain ⟨z, hz, hbz, hzc⟩ := h.1 _ hbc
         obtain ⟨k, w, hw, rfl⟩ := step hz
@@ -640,7 +640,7 @@ private theorem no_straddle {c : C} (hc : ∀ x, f x ≠ c) (x : List J) (n : �
         (P := fun j ↦ ∃ v : List J, v.length ≤ n ∧ c < branch x true j v) ⟨i, u, hu, hyc⟩
       obtain ⟨a, ha, _, -, hmin⟩ := extreme (x ++ [(true, j)]) n
       have hv' : branch x true j v ∈ level (x ++ [(true, j)]) n :=
-        ⟨v, hv, by simp [branch]⟩
+        ⟨v, hv, by simp only [List.append_assoc, List.cons_append, List.nil_append, branch]⟩
       rcases lt_or_ge c a with hca | hca
       · obtain ⟨z, hz, hzc, hza⟩ := h.2 _ hca
         obtain ⟨k, w, hw, rfl⟩ := step hz
@@ -786,7 +786,7 @@ private instance : RigidSpace Y where
       rintro y ⟨x, hx⟩
       obtain ⟨z, hz⟩ := old_image e x y hx.symm
       have he := LotCard.inj (le_antisymm (le_image e x z y hx hz)
-        (le_image e.symm z x (e y) hz (by simpa using hx)))
+        (le_image e.symm z x (e y) hz (by simpa only [Homeomorph.symm_apply_apply] using hx)))
       exact Subtype.ext (hz.symm.trans ((congrArg f he).trans hx))
     exact fun x ↦ closure_minimal he (isClosed_eq e.continuous continuous_id) (hd x)
 

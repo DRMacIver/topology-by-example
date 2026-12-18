@@ -516,13 +516,13 @@ theorem formLt_trans {φ ψ χ : ZFFormula} (h1 : formLt φ ψ) (h2 : formLt ψ 
         cases φ <;> cases ψ <;> cases χ
         all_goals
           try (simp only [formSubLt, formTag] at hs1 hs2 ⊢; omega)
-        · exact ih _ _ _ (by simp [formDepthNat] at hφ; omega) hs1 hs2
+        · exact ih _ _ _ (by simp only [formDepthNat, add_le_add_iff_right] at hφ; omega) hs1 hs2
         · rcases hs1 with h1' | ⟨rfl, h1'⟩ <;> rcases hs2 with h2' | ⟨rfl, h2'⟩
           · exact Or.inl (ih _ _ _ (by simp [formDepthNat] at hφ; omega) h1' h2')
           · exact Or.inl h1'
           · exact Or.inl h2'
           · exact Or.inr ⟨rfl, ih _ _ _ (by simp [formDepthNat] at hφ; omega) h1' h2'⟩
-        · exact ih _ _ _ (by simp [formDepthNat] at hφ; omega) hs1 hs2
+        · exact ih _ _ _ (by simp only [formDepthNat, add_le_add_iff_right] at hφ; omega) hs1 hs2
   exact hAux (formDepthNat φ) φ ψ χ le_rfl h1 h2
 
 theorem formLt_trichotomous (φ ψ : ZFFormula) :
@@ -562,7 +562,7 @@ theorem formLt_trichotomous (φ ψ : ZFFormula) :
         | not φ₁ =>
           cases ψ with
           | not ψ₁ =>
-            rcases ih _ (by simp [formDepthNat] at hφd; omega) φ₁ ψ₁ rfl with h | rfl | h
+            rcases ih _ (by simp only [formDepthNat] at hφd; omega) φ₁ ψ₁ rfl with h | rfl | h
             · exact Or.inl (Or.inr ⟨hd, h⟩)
             · exact Or.inr (Or.inl rfl)
             · exact Or.inr (Or.inr (Or.inr ⟨hd.symm, h⟩))
@@ -570,9 +570,9 @@ theorem formLt_trichotomous (φ ψ : ZFFormula) :
         | and φ₁ φ₂ =>
           cases ψ with
           | and ψ₁ ψ₂ =>
-            rcases ih _ (by simp [formDepthNat] at hφd; omega) φ₁ ψ₁ rfl with h | rfl | h
+            rcases ih _ (by simp only [formDepthNat] at hφd; omega) φ₁ ψ₁ rfl with h | rfl | h
             · exact Or.inl (Or.inr ⟨hd, Or.inl h⟩)
-            · rcases ih _ (by simp [formDepthNat] at hφd; omega) φ₂ ψ₂ rfl with h' | rfl | h'
+            · rcases ih _ (by simp only [formDepthNat] at hφd; omega) φ₂ ψ₂ rfl with h' | rfl | h'
               · exact Or.inl (Or.inr ⟨hd, Or.inr ⟨rfl, h'⟩⟩)
               · exact Or.inr (Or.inl rfl)
               · exact Or.inr (Or.inr (Or.inr ⟨hd.symm, Or.inr ⟨rfl, h'⟩⟩))
@@ -581,7 +581,7 @@ theorem formLt_trichotomous (φ ψ : ZFFormula) :
         | ex φ₁ =>
           cases ψ with
           | ex ψ₁ =>
-            rcases ih _ (by simp [formDepthNat] at hφd; omega) φ₁ ψ₁ rfl with h | rfl | h
+            rcases ih _ (by simp only [formDepthNat] at hφd; omega) φ₁ ψ₁ rfl with h | rfl | h
             · exact Or.inl (Or.inr ⟨hd, h⟩)
             · exact Or.inr (Or.inl rfl)
             · exact Or.inr (Or.inr (Or.inr ⟨hd.symm, h⟩))
@@ -630,8 +630,8 @@ theorem wellFounded_formLt : WellFounded formLt := by
               · simp only [formDepthNat, not_lt_zero] at hd
               · cases ψ with
                 | mem i'' j'' =>
-                  exact iht 0 (by simp [formTag] at hφt; omega) (.mem i'' j'')
-                    (by simpa [formDepthNat] using hφd) rfl
+                  exact iht 0 (by simp only [formTag] at hφt; omega) (.mem i'' j'')
+                    (by simpa only [formDepthNat] using hφd) rfl
                 | eq i'' j'' =>
                   exact ihp (i'', j'') (by
                     rcases hs with h1 | ⟨rfl, h2⟩
@@ -640,14 +640,14 @@ theorem wellFounded_formLt : WellFounded formLt := by
                 | _ => simp [formSubLt, formTag] at hs
         exact hEq (i, j)
       | not φ₁ =>
-        have h1 : Acc formLt φ₁ := ih _ (by simp [formDepthNat] at hφd; omega) _ rfl
+        have h1 : Acc formLt φ₁ := ih _ (by simp only [formDepthNat] at hφd; omega) _ rfl
         have hNot : ∀ x, Acc formLt x → formDepthNat x + 1 = d → Acc formLt (.not x) := by
           intro x hx; induction hx with
           | intro x _ ihx =>
             intro hxd
             refine Acc.intro _ fun ψ hψ => ?_
             rcases hψ with hd | ⟨heq, hs⟩
-            · exact ih _ (by simp [formDepthNat] at hd hxd; omega) _ rfl
+            · exact ih _ (by simp only [formDepthNat, Order.lt_add_one_iff] at hd hxd; omega) _ rfl
             · by_cases htag : formTag ψ = 2
               · cases ψ with
                 | not ψ₁ =>
@@ -655,12 +655,12 @@ theorem wellFounded_formLt : WellFounded formLt := by
                 | _ => simp [formTag] at htag
               · have hlt : formTag ψ < 2 := by
                   cases ψ <;> simp [formSubLt, formTag] at htag hs ⊢
-                exact iht (formTag ψ) (by simp [formTag] at hφt; omega) ψ
+                exact iht (formTag ψ) (by simp only [formTag] at hφt; omega) ψ
                   (heq.trans hxd) rfl
         exact hNot φ₁ h1 hφd
       | and φ₁ φ₂ =>
-        have h1 : Acc formLt φ₁ := ih _ (by simp [formDepthNat] at hφd; omega) _ rfl
-        have h2 : Acc formLt φ₂ := ih _ (by simp [formDepthNat] at hφd; omega) _ rfl
+        have h1 : Acc formLt φ₁ := ih _ (by simp only [formDepthNat] at hφd; omega) _ rfl
+        have h2 : Acc formLt φ₂ := ih _ (by simp only [formDepthNat] at hφd; omega) _ rfl
         have hAnd : ∀ x, Acc formLt x → ∀ y, Acc formLt y →
             max (formDepthNat x) (formDepthNat y) + 1 = d → Acc formLt (.and x y) := by
           intro x hx; induction hx with
@@ -682,18 +682,18 @@ theorem wellFounded_formLt : WellFounded formLt := by
                   | _ => simp [formTag] at htag
                 · have hlt : formTag ψ < 3 := by
                     cases ψ <;> simp [formSubLt, formTag] at htag hs ⊢
-                  exact iht (formTag ψ) (by simp [formTag] at hφt; omega) ψ
+                  exact iht (formTag ψ) (by simp only [formTag] at hφt; omega) ψ
                     (heq.trans hxyd) rfl
         exact hAnd φ₁ h1 φ₂ h2 hφd
       | ex φ₁ =>
-        have h1 : Acc formLt φ₁ := ih _ (by simp [formDepthNat] at hφd; omega) _ rfl
+        have h1 : Acc formLt φ₁ := ih _ (by simp only [formDepthNat] at hφd; omega) _ rfl
         have hEx : ∀ x, Acc formLt x → formDepthNat x + 1 = d → Acc formLt (.ex x) := by
           intro x hx; induction hx with
           | intro x _ ihx =>
             intro hxd
             refine Acc.intro _ fun ψ hψ => ?_
             rcases hψ with hd | ⟨heq, hs⟩
-            · exact ih _ (by simp [formDepthNat] at hd hxd; omega) _ rfl
+            · exact ih _ (by simp only [formDepthNat, Order.lt_add_one_iff] at hd hxd; omega) _ rfl
             · by_cases htag : formTag ψ = 4
               · cases ψ with
                 | ex ψ₁ =>
@@ -701,7 +701,7 @@ theorem wellFounded_formLt : WellFounded formLt := by
                 | _ => simp [formTag] at htag
               · have hlt : formTag ψ < 4 := by
                   cases ψ <;> simp [formSubLt, formTag] at htag hs ⊢
-                exact iht (formTag ψ) (by simp [formTag] at hφt; omega) ψ
+                exact iht (formTag ψ) (by simp only [formTag] at hφt; omega) ψ
                   (heq.trans hxd) rfl
         exact hEx φ₁ h1 hφd
     intro φ hφ; exact hSub (formTag φ) φ hφ rfl
@@ -844,7 +844,7 @@ theorem exists_formationSeq_in {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
       refine ⟨k, f', by
           have h1 : ¬ k ≤ k₁ := by omega
           have h2 : ¬ k ≤ k₁ + 1 + k₂ := by omega
-          simp [f', h1, h2, hf₁k, hf₂k]; rfl,
+          simp only [hf₁k, hf₂k, h1, ↓reduceIte, h2, f']; rfl,
         fun m _ => ?_, fun m hm => ?_⟩
       · dsimp only [f']; split_ifs with h1 h2
         · exact hf₁T m h1
@@ -1246,7 +1246,7 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
       · intro hlt
         exact Or.inr (Or.inl ⟨_, codeFormula_mem_codedFormulas _,
           _, codeFormula_mem_codedFormulas _, Or.inl ⟨rfl, rfl⟩,
-          (hIH _ _ (by simp [formDepthNat])).mpr hlt⟩)
+          (hIH _ _ (by simp only [formDepthNat, lt_add_iff_pos_right, Order.lt_one_iff])).mpr hlt⟩)
     · -- and / and
       simp only [formTag, lt_self_iff_false, false_or, formSubLt]
       constructor
@@ -1261,16 +1261,16 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
           obtain ⟨h2a, h2b⟩ := ZFSet.pair_inj.mp (ZFSet.pair_inj.mp h2).2
           rw [← h1a, ← h1b, ← h2a, ← h2b] at hord
           rcases hord with hL | ⟨heq, hR⟩
-          · exact Or.inl ((hIH _ _ (by dsimp [formDepthNat]; omega)).mp hL)
+          · exact Or.inl ((hIH _ _ (by dsimp only [formDepthNat]; omega)).mp hL)
           · exact Or.inr ⟨codeFormula_injective heq,
-              (hIH _ _ (by dsimp [formDepthNat]; omega)).mp hR⟩
+              (hIH _ _ (by dsimp only [formDepthNat]; omega)).mp hR⟩
       · intro hord
         refine Or.inr (Or.inr ⟨_, codeFormula_mem_codedFormulas _,
           _, codeFormula_mem_codedFormulas _, _, codeFormula_mem_codedFormulas _,
           _, codeFormula_mem_codedFormulas _, rfl, rfl, ?_⟩)
         rcases hord with hL | ⟨rfl, hR⟩
-        · exact Or.inl ((hIH _ _ (by dsimp [formDepthNat]; omega)).mpr hL)
-        · exact Or.inr ⟨rfl, (hIH _ _ (by dsimp [formDepthNat]; omega)).mpr hR⟩
+        · exact Or.inl ((hIH _ _ (by dsimp only [formDepthNat]; omega)).mpr hL)
+        · exact Or.inr ⟨rfl, (hIH _ _ (by dsimp only [formDepthNat]; omega)).mpr hR⟩
     · -- ex / ex
       simp only [formTag, lt_self_iff_false, false_or, formSubLt]
       constructor
@@ -1286,7 +1286,7 @@ theorem isFormOrder_iff {O : ZFSet.{u}} :
       · intro hlt
         exact Or.inr (Or.inl ⟨_, codeFormula_mem_codedFormulas _,
           _, codeFormula_mem_codedFormulas _, Or.inr ⟨rfl, rfl⟩,
-          (hIH _ _ (by simp [formDepthNat])).mpr hlt⟩)
+          (hIH _ _ (by simp only [formDepthNat, lt_add_iff_pos_right, Order.lt_one_iff])).mpr hlt⟩)
   constructor
   · rintro ⟨hSub, hRel⟩
     have hPair : ∀ d, ∀ φ ψ : ZFFormula, formDepthNat φ = d →
@@ -2620,7 +2620,7 @@ theorem sUnion_mem_lStage_succ {α : Ordinal.{u}} {x : ZFSet.{u}} (hx : x ∈ lS
     obtain ⟨w, hwx, hzw⟩ := ZFSet.mem_sUnion.mp hz
     exact isTransitive_lStage α _ (isTransitive_lStage α _ hx hwx) hzw
   refine mem_defPowerset_of_list hsub (ZFFormula.bex 1 (.mem 1 0)) [x]
-    (by simpa using hx) fun z _ => ?_
+    (by simpa only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] using hx) fun z _ => ?_
   rw [realize_bex_of_transitive (M := { z : ZFSet.{u} | z ∈ lStage α })
     (fun _ _ ha hb => isTransitive_lStage α _ ha hb)
     (by simpa [envOfList] using hx)]

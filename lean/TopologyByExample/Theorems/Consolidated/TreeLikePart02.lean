@@ -978,7 +978,7 @@ theorem Φ_eq_iff {z z' : H} {s s' : unitInterval} {a a' : A} :
     rcases eq_or_lt_of_le s.property.1 with hs0 | hs0
     · have hs : s = 0 := Subtype.ext hs0.symm
       subst hs
-      have hzz := hz (by simp)
+      have hzz := hz (by simp only [Icc.coe_zero, sub_zero, ne_eq, one_ne_zero, not_false_eq_true])
       subst hzz
       by_cases haa : a = a'
       · exact Or.inl (by rw [haa])
@@ -1041,17 +1041,17 @@ theorem F_of_gt {z : H} {s : unitInterval} {a : A} (h : ¬(s : ℝ) ≤ 1 / 2) :
 omit [CompactSpace H] [Nonempty H] in
 /-- `F` at the parameter `0`. -/
 theorem F_zero (z : H) (a : A) : F r w (z, 0, a) = (r z, 0, gm a) := by
-  rw [F_of_le r w (by simp)]
+  rw [F_of_le r w (by simp only [Icc.coe_zero, one_div, inv_nonneg, Nat.ofNat_nonneg])]
   congr 2
-  exact Subtype.ext (by simp)
+  exact Subtype.ext (by simp only [Icc.coe_zero, mul_zero])
 
 omit [CompactSpace H] [Nonempty H] in
 /-- `F` at the parameter `1`. -/
 theorem F_one (z : H) (a : A) :
     F r w (z, 1, a) = (w (eEndPt (gp a) (gp_ne_a0 _)), 0, gp a) := by
-  rw [F_of_gt r w (by simp; norm_num)]
+  rw [F_of_gt r w (by simp only [Icc.coe_one, one_div, not_le]; norm_num)]
   congr 2
-  exact Subtype.ext (by simp)
+  exact Subtype.ext (by simp only [Icc.coe_one, mul_one, sub_self, Icc.coe_zero])
 
 private theorem projIcc_eq {t : ℝ} (ht : t ∈ unitInterval) :
     (Set.projIcc (0 : ℝ) 1 zero_le_one t : unitInterval) = ⟨t, ht⟩ :=
@@ -2542,7 +2542,7 @@ theorem irrational_alpha : Irrational alpha := by
 
 /-- `1 < √2`. -/
 theorem one_lt_sqrt_two : (1 : ℝ) < √2 := by
-  rw [show (1 : ℝ) = √1 by simp]
+  rw [show (1 : ℝ) = √1 by simp only [sqrt_one]]
   exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
 
 /-- `√2 < 2`. -/

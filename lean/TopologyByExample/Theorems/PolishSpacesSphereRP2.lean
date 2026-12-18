@@ -176,7 +176,7 @@ private def planeBumpHomeomorph (q₀ : ℝ × ℝ) (r : ℝ) (hr : 0 < r) (v : 
     refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun z w ↦ ?_⟩
     rw [dist_eq_norm, dist_eq_norm]
     have heq : T y z - T y w = -(planeBump q₀ r z • v - planeBump q₀ r w • v) := by
-      dsimp [T]; abel
+      dsimp only [T]; abel
     rw [heq, norm_neg]
     exact hlip z w
   let g : ℝ × ℝ → ℝ × ℝ := fun y ↦ (hT y).fixedPoint (T y)
@@ -187,7 +187,7 @@ private def planeBumpHomeomorph (q₀ : ℝ × ℝ) (r : ℝ) (hr : 0 < r) (v : 
   have hleft : ∀ z, g (f z) = z := fun z ↦ by
     have hfix : IsFixedPt (T (f z)) z := by
       change f z - planeBump q₀ r z • v = z
-      dsimp [f]; abel
+      dsimp only [f]; abel
     exact ((hT (f z)).fixedPoint_unique hfix).symm
   have hf_cont : Continuous f :=
     continuous_id.add ((continuous_planeBump q₀ r).smul continuous_const)
@@ -264,7 +264,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
     ((hUo.inter hWo).preimage continuous_subtypeVal).preimage e.symm.continuous
   have hq₀U' : q₀ ∈ U' := by
     change (e.symm (e ⟨x, hxW⟩)).val ∈ U ∩ W
-    simpa using ⟨hxU, hxW⟩
+    simpa only [Homeomorph.symm_apply_apply, mem_inter_iff] using ⟨hxU, hxW⟩
   obtain ⟨r₀, hr₀, hball₀⟩ := Metric.isOpen_iff.1 hU'o q₀ hq₀U'
   let r : ℝ := r₀ / 2
   have hr : 0 < r := half_pos hr₀
@@ -283,7 +283,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
   have hb_fix : ∀ p ∉ Metric.ball q₀ r, hb p = p :=
     fun p hp ↦ planeBumpHomeomorph_eq_self q₀ r hr (q - q₀) hv hp
   have hb_symm_fix : ∀ p ∉ Metric.ball q₀ r, hb.symm p = p := fun p hp ↦
-    hb.injective (by simpa using (hb_fix p hp).symm)
+    hb.injective (by simpa only [Homeomorph.apply_symm_apply] using (hb_fix p hp).symm)
   let K : Set X := Subtype.val '' (e.symm '' Metric.closedBall q₀ r)
   have hKc : IsClosed K :=
     (((isCompact_closedBall q₀ r).image e.symm.continuous).image continuous_subtypeVal).isClosed
@@ -333,7 +333,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
         exact (e.symm (hb (e ⟨z, hzW⟩))).property
       simp only [bwd, hmemW, ↓reduceDIte]
       have hsub : (⟨fwd z, hmemW⟩ : W) = e.symm (hb (e ⟨z, hzW⟩)) :=
-        Subtype.ext (by simp [fwd, hzW])
+        Subtype.ext (by simp only [hzW, ↓reduceDIte, fwd])
       rw [hsub, e.apply_symm_apply, hb.symm_apply_apply, e.symm_apply_apply]
     · simp only [hzW, ↓reduceDIte, bwd, fwd]
   have hright : RightInverse bwd fwd := by
@@ -344,7 +344,7 @@ private theorem cdh_of_locally_plane {X : Type*} [TopologicalSpace X]
         exact (e.symm (hb.symm (e ⟨z, hzW⟩))).property
       simp only [fwd, hmemW, ↓reduceDIte]
       have hsub : (⟨bwd z, hmemW⟩ : W) = e.symm (hb.symm (e ⟨z, hzW⟩)) :=
-        Subtype.ext (by simp [bwd, hzW])
+        Subtype.ext (by simp only [hzW, ↓reduceDIte, bwd])
       rw [hsub, e.apply_symm_apply, hb.apply_symm_apply, e.symm_apply_apply]
     · simp only [hzW, ↓reduceDIte, fwd, bwd]
   let h : X ≃ₜ X :=
@@ -529,7 +529,7 @@ private theorem hairy_ball_smooth_approx (v : S² → E₃) (hv : Continuous v)
     have hdiff : ‖w (x : E₃) - v₀ x‖ < 1 / 2 := by
       have heq : w (x : E₃) - v₀ x =
           (p (x : E₃) - v₀ x) - inner ℝ (p (x : E₃)) (x : E₃) • (x : E₃) := by
-        dsimp [w]; abel
+        dsimp only [w]; abel
       rw [heq]
       calc ‖(p (x : E₃) - v₀ x) - inner ℝ (p (x : E₃)) (x : E₃) • (x : E₃)‖
           ≤ ‖p (x : E₃) - v₀ x‖ + ‖inner ℝ (p (x : E₃)) (x : E₃) • (x : E₃)‖ := norm_sub_le _ _
@@ -693,7 +693,7 @@ private theorem hairy_ball_image_shell {u : E₃ → E₃} {L : ℝ}
     · rintro _ ⟨z, hz, rfl⟩
       let y : E₃ := r • z
       have hy_norm : ‖y‖ = r * ‖z‖ := by
-        dsimp [y]; rw [norm_smul, Real.norm_of_nonneg hr_pos.le]
+        dsimp only [y]; rw [norm_smul, Real.norm_of_nonneg hr_pos.le]
       have hy_lo : 1 / 2 ≤ ‖y‖ := by rw [hy_norm]; nlinarith [hz.1]
       have hy_hi : ‖y‖ < 2 := by rw [hy_norm]; nlinarith [hz.2, hr_lt]
       have hB_closed : IsClosed B :=
@@ -718,7 +718,7 @@ private theorem hairy_ball_image_shell {u : E₃ → E₃} {L : ℝ}
         refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun x₁ x₂ ↦ ?_⟩
         rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm]
         have heq : (T x₁).val - (T x₂).val = -(t • (u x₁.val - u x₂.val)) := by
-          dsimp [T]; rw [smul_sub]; abel
+          dsimp only [T]; rw [smul_sub]; abel
         rw [heq, norm_neg, norm_smul, Real.norm_eq_abs]
         calc |t| * ‖u x₁.val - u x₂.val‖
             ≤ |t| * (L * ‖x₁.val - x₂.val‖) :=
@@ -824,7 +824,7 @@ private theorem hairy_ball_volume_poly {u : E₃ → E₃} {L : ℝ} (hL_pos : 0
         matU x 0 0 * matU x 1 1 * matU x 2 2 - matU x 0 0 * matU x 1 2 * matU x 2 1 -
         matU x 0 1 * matU x 1 0 * matU x 2 2 + matU x 0 1 * matU x 1 2 * matU x 2 0 +
         matU x 0 2 * matU x 1 0 * matU x 2 1 - matU x 0 2 * matU x 1 1 * matU x 2 0 := by
-      ext x; dsimp [a₃]; rw [Matrix.det_fin_three]
+      ext x; dsimp only [Fin.isValue, a₃]; rw [Matrix.det_fin_three]
     rw [heq]
     exact (((((((hmatU_cont 0 0).mul (hmatU_cont 1 1)).mul (hmatU_cont 2 2)).sub
       (((hmatU_cont 0 0).mul (hmatU_cont 1 2)).mul (hmatU_cont 2 1))).sub
@@ -910,7 +910,7 @@ private theorem hairy_ball_volume_poly {u : E₃ → E₃} {L : ℝ} (hL_pos : 0
             · exact (mul_le_mul_of_nonneg_right h3 (by positivity)).trans
                 (mul_le_mul_of_nonneg_left ht3 (le_max_right C₃ 0))
         _ ≤ Ctot * |t| := by
-            dsimp [Ctot]; nlinarith [abs_nonneg t]
+            dsimp only [Ctot]; nlinarith [abs_nonneg t]
         _ ≤ Ctot * ε := mul_le_mul_of_nonneg_left ht.le hCtot_pos.le
         _ ≤ 1 / 2 := by linarith
     linarith [neg_abs_le (a₁ x * t + a₂ x * t ^ 2 + a₃ x * t ^ 3)]
@@ -1292,7 +1292,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
         rw [hYq, norm_zero]
         exact hδpos
       filter_upwards [hnhds] with q' hq'
-      have hrq : r q = p₀ := by dsimp [r]; simp [Y] at hYq; simp [hYq]
+      have hrq : r q = p₀ := by dsimp only [r]; simp only [Y] at hYq; simp only [hYq, ↓reduceDIte]
       rw [hrq]
       by_cases hYq' : Y q' = 0
       · have hrq' : r q' = p₀ := by dsimp [r]; simp [Y] at hYq'; simp [hYq']
@@ -1400,7 +1400,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
       rw [dite_eq_right (fun h ↦ (hy_ne h).elim)]
       congr 1
       apply Prod.ext
-      · exact Subtype.ext (by simp [y, hy_norm])
+      · exact Subtype.ext (by simp only [hy_norm, sub_self, Icc.coe_zero, y])
       · rfl
     rw [hrq', H.apply_zero]
     rfl
@@ -1475,7 +1475,7 @@ theorem sphere_countableDenseHomogeneous : CountableDenseHomogeneousSpace S² :=
   have hg_cont : Continuous g := by
     have hcomp : OnePoint.some ∘ g = fun z : W ↦ e.symm (h.symm z.val) := by
       funext z
-      dsimp [g]
+      dsimp only [comp_apply, g]
       cases hval : e.symm (h.symm z.val) with
       | infty => exact (hpre_ne z hval).elim
       | coe q => rfl
@@ -2188,7 +2188,7 @@ theorem exists_continuous_lift_ofSphere (g : S² → RealProjectivePlane) (hg : 
         rw [hs0, hq₀])
     refine ⟨fun z ↦ Hlift (1, z),
       hHlift_cont.comp (continuous_const.prodMk continuous_id), fun z ↦ ?_⟩
-    have hs1 : scale (1, z) = z := Subtype.ext (by simp [scale])
+    have hs1 : scale (1, z) = z := Subtype.ext (by simp only [Icc.coe_one, one_smul, scale])
     rw [hHlift_lift (1, z), hs1]
   obtain ⟨fPos, hfPos_cont, hfPos_lift⟩ := hlift_hemi 1 (by norm_num)
   obtain ⟨fNeg, hfNeg_cont, hfNeg_lift⟩ := hlift_hemi (-1) (by norm_num)
@@ -2283,21 +2283,21 @@ theorem exists_continuous_lift_ofSphere (g : S² → RealProjectivePlane) (hg : 
   -- Glue `gPos` on `{x 2 ≥ 0}` and `gNeg'` (either `gNeg` or `-gNeg`) on `{x 2 ≤ 0}`.
   let gNeg' : S² → S² := if ∀ x ∈ EqSet, gNeg x = gPos x then gNeg else sphereAntipodal ∘ gNeg
   have hgNeg'_cont : Continuous gNeg' := by
-    dsimp [gNeg']; split_ifs
+    dsimp only [Subtype.forall, mem_sphere_iff_norm, sub_zero, gNeg']; split_ifs
     · exact hgNeg_cont
     · exact sphereAntipodal.continuous.comp hgNeg_cont
   have hgNeg'_lift : ∀ x : S², (x : E₃) 2 ≤ 0 → RealProjectivePlane.ofSphere (gNeg' x) = g x := by
     intro x hx
     have hbase : RealProjectivePlane.ofSphere (gNeg x) = g x := by
-      dsimp [gNeg]; rw [hfNeg_lift, hemiMap_neg_sphereProjDisk hx]
-    dsimp [gNeg']; split_ifs
+      dsimp only [comp_apply, gNeg]; rw [hfNeg_lift, hemiMap_neg_sphereProjDisk hx]
+    dsimp only [Subtype.forall, mem_sphere_iff_norm, sub_zero, gNeg']; split_ifs
     · exact hbase
     · change RealProjectivePlane.ofSphere (sphereAntipodal (gNeg x)) = g x
       rw [← hbase]
       exact (RealProjectivePlane.ofSphere_eq_iff _ _).2 (Or.inr rfl)
   have hg_agree : ∀ x : S², (x : E₃) 2 = 0 → gNeg' x = gPos x := by
     intro x hx
-    dsimp [gNeg']; split_ifs with h
+    dsimp only [Subtype.forall, mem_sphere_iff_norm, sub_zero, gNeg']; split_ifs with h
     · exact h x hx
     · exact (hsign.resolve_left h) x hx
   let glift : S² → S² := fun x ↦ if 0 ≤ (x : E₃) 2 then gPos x else gNeg' x
@@ -2380,7 +2380,7 @@ theorem realProjectivePlane_not_contractible : ¬ContractibleSpace RealProjectiv
     (fun q : unitInterval × S² ↦ H (q.1, RealProjectivePlane.ofSphere q.2))
     (H.continuous.comp (continuous_fst.prodMk
       (RealProjectivePlane.continuous_ofSphere.comp continuous_snd)))
-    id continuous_id (fun x ↦ by simp [H.apply_zero])
+    id continuous_id (fun x ↦ by simp only [id_eq, H.apply_zero, ContinuousMap.id_apply])
   obtain ⟨q₀, hq₀⟩ := RealProjectivePlane.surjective_ofSphere p₀
   have _ : PathConnectedSpace S² := Sphere.pathConnectedSpace
   have hconst : ∀ x : S², Hlift (1, x) = q₀ ∨ Hlift (1, x) = sphereAntipodal q₀ := fun x ↦ by

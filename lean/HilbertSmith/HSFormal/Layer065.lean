@@ -143,7 +143,7 @@ theorem hatModulus_nonneg' (m : ℕ) : 0 ≤ d.hatModulus (mesh 16 m / 2) :=
 
 theorem tendsto_ω₁ : Tendsto (fun m : ℕ ↦ d.hatModulus (mesh 16 m / 2)) atTop (𝓝 0) :=
   d.tendsto_hatModulus (fun m ↦ by linarith [mesh_nonneg m]) (by
-    simpa using tendsto_mesh_atTop.div_const 2)
+    simpa only [zero_div] using tendsto_mesh_atTop.div_const 2)
 
 theorem sA_mul_le (m : ℕ) :
     (d.sA m : ℝ) * mesh 16 m ≤ d.hatModulus (mesh 16 m / 2) + 2 * mesh 16 m := by
@@ -656,7 +656,7 @@ theorem BW_h {a b c : ℤ_[p]} (ha : a ∈ d.H) (hb : b ∈ d.H) (hc : c ∈ d.H
 theorem BW_ne_zero {a b c : ℤ_[p]} (ha : a ∈ d.H) (hb : b ∈ d.H) (hc : c ∈ d.H)
     {ρ σ : (torusCP m n).X} (h : (d.BW hG ha hb hc).h ρ σ ≠ 0) :
     (d.BT hG ha hb hc).h ρ.1 σ.1 ≠ 0 :=
-  left_ne_zero_of_mul (by simpa [BW_h, kronecker_apply] using h)
+  left_ne_zero_of_mul (by simpa only [ne_eq, mul_eq_zero, not_or, BW_h, kroneckerMap_apply] using h)
 
 /-- The map `a φ_W a^*` of (8.6) on `W`. -/
 def aphiaW {a : ℤ_[p]} (ha : a ∈ d.H) :

@@ -58,11 +58,11 @@ theorem InIdeal.mono_family {𝒜 ℬ : Set (Set ℕ)} {X : Set ℕ} (h : InIdea
   exact ⟨F, hF.trans h𝒜, hfin⟩
 
 theorem inIdeal_of_finite {𝒜 : Set (Set ℕ)} {X : Set ℕ} (h : X.Finite) : InIdeal 𝒜 X :=
-  ⟨∅, by simp, h.subset sdiff_subset⟩
+  ⟨∅, by simp only [Finset.coe_empty, empty_subset], h.subset sdiff_subset⟩
 
 theorem inIdeal_of_mem {𝒜 : Set (Set ℕ)} {A : Set ℕ} (h : A ∈ 𝒜) : InIdeal 𝒜 A := by
   classical
-  refine ⟨{A}, by simpa using h, ?_⟩
+  refine ⟨{A}, by simpa only [Finset.coe_singleton, singleton_subset_iff] using h, ?_⟩
   simp only [Finset.mem_singleton, iUnion_iUnion_eq_left, _root_.sdiff_self, bot_eq_empty,
       finite_empty]
 
@@ -71,7 +71,7 @@ theorem InIdeal.union {𝒜 : Set (Set ℕ)} {X Y : Set ℕ} (hX : InIdeal 𝒜 
   classical
   obtain ⟨F, hF, hfin⟩ := hX
   obtain ⟨G, hG, hgin⟩ := hY
-  refine ⟨F ∪ G, by simpa [Finset.coe_union] using union_subset hF hG, ?_⟩
+  refine ⟨F ∪ G, by simpa only [Finset.coe_union, sup_le_iff] using union_subset hF hG, ?_⟩
   refine (hfin.union hgin).subset ?_
   rintro x ⟨hx, hn⟩
   have hF' : x ∉ ⋃ a ∈ F, a := fun h => hn (by
@@ -181,7 +181,7 @@ theorem mad_pairwiseAD {𝒜 : Set (Set ℕ)} (h : IsMADFamily 𝒜) : PairwiseA
 theorem mad_exists_infinite_inter {𝒜 : Set (Set ℕ)} (h : IsMADFamily 𝒜) {Y : Set ℕ}
     (hY : Y.Infinite) : ∃ A ∈ 𝒜, (Y ∩ A).Infinite := by
   by_contra! hfin
-  have hYn : Y ∉ 𝒜 := fun hY𝒜 => hY (by simpa using hfin Y hY𝒜)
+  have hYn : Y ∉ 𝒜 := fun hY𝒜 => hY (by simpa only [Std.le_refl, inf_of_le_left] using hfin Y hY𝒜)
   have had : CardinalCharacteristics.IsAlmostDisjointFamily (insert Y 𝒜) := by
     refine ⟨?_, ?_⟩
     · rintro x (rfl | hx)
@@ -484,7 +484,7 @@ theorem prune_subset (q : Set (List ℕ)) (P : List ℕ → ℕ → Prop) : prun
 theorem append_singleton_inj {u s : List ℕ} {j k : ℕ} (h : u ++ [j] = s ++ [k]) :
     u = s ∧ j = k := by
   have := List.append_inj' h rfl
-  exact ⟨this.1, by simpa using this.2⟩
+  exact ⟨this.1, by simpa only [List.cons.injEq, and_true] using this.2⟩
 
 theorem prune_append_iff {q : Set (List ℕ)} (hq : IsTree q) {P : List ℕ → ℕ → Prop}
     {s : List ℕ} {k : ℕ} :
@@ -745,7 +745,7 @@ theorem capNodes_level_finite {q : Set (List ℕ)} (hq : IsTree q) (H : List ℕ
       rcases List.eq_nil_or_concat s with h | ⟨L, b, h⟩
       · subst h; simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
           and_false] at hlen
-      · exact ⟨L, b, by simpa using h⟩
+      · exact ⟨L, b, by simpa only [List.concat_eq_append] using h⟩
     by_cases hts' : t <+: s'
     · right
       have hs'len : s'.length = ℓ := by simpa only [List.length_append, List.length_cons,
@@ -1367,7 +1367,7 @@ private theorem exists_concat_prefix {x y : List ℕ} (h : x <+: y) (hne : x ≠
   obtain ⟨r, rfl⟩ := h
   cases r with
   | nil => simp only [List.append_nil, ne_eq, not_true_eq_false] at hne
-  | cons c r => exact ⟨c, r, by simp⟩
+  | cons c r => exact ⟨c, r, by simp only [List.append_assoc, List.cons_append, List.nil_append]⟩
 
 variable (hw₀ : w₀ ∈ W) (hP : ∀ s ∈ W, ∀ i, t s i ∈ W ∧ s ++ [e s i] <+: t s i)
   (he : ∀ s ∈ W, Function.Injective (e s))
@@ -1893,7 +1893,7 @@ theorem inIdeal_opp_of_lt_alpha (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) 
   · have hb : bitsOf 𝒜 S X ζ = false := by simp only [bitsOf, h, decide_false]
     rw [hb]
     by_contra h'
-    exact h (hnot hζd (by simpa [side] using h'))
+    exact h (hnot hζd (by simpa only [side, Bool.not_false, ↓reduceIte] using h'))
 
 
 theorem bitsOf_eq_true {X : Set ℕ} {ζ : Ordinal.{0}} :
@@ -2064,7 +2064,7 @@ theorem codeLE_etaG (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) {X : Set ℕ
       exact this hm
   · symm
     rw [bitsOf_eq_true] at hbit
-    simpa using ⟨n, hbit⟩
+    simpa only [decide_eq_true_eq] using ⟨n, hbit⟩
 
 theorem exists_lt_alpha_of_lt_etaG (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) {X : Set ℕ}
     (hX : ¬ InIdeal 𝒜 X) (g : ℕ → Bool) {ζ : Ordinal.{0}} (hζ : ζ < (etaG 𝒜 S X g).1) :
@@ -2158,7 +2158,7 @@ theorem mk_prefixes_lt {S : Ordinal.{0} → Set ℕ} {G : Set (Set ℕ × Code)}
     have hlt : p.2.1 < Order.succ η.1 := Order.lt_succ_of_le hp.2.1
     refine ⟨Ordinal.ToType.mk ⟨p.2.1, hlt⟩, ?_⟩
     have hex : ∃ p' ∈ W, p'.2.1 = (Ordinal.ToType.mk.symm
-        (Ordinal.ToType.mk ⟨p.2.1, hlt⟩)).val := ⟨p, hp, by simp⟩
+        (Ordinal.ToType.mk ⟨p.2.1, hlt⟩)).val := ⟨p, hp, by simp only [OrderIso.symm_apply_apply]⟩
     simp only [h1, hex, ↓reduceDIte]
     obtain ⟨hp'W, hp'len⟩ := Classical.choose_spec hex
     set p' := Classical.choose hex
@@ -2394,7 +2394,7 @@ theorem exists_partition {Y : Set ℕ} (hY : Y.Infinite) :
       have := congrArg (fun j => (Nat.unpair j).2) (hy h)
       simpa only [Nat.unpair_pair] using this
     · intro m
-      exact ⟨Nat.pair n m, by simp, rfl⟩
+      exact ⟨Nat.pair n m, by simp only [mem_ofPred_eq, Nat.unpair_pair], rfl⟩
   · intro m n hmn
     ext x
     simp only [mem_inter_iff, mem_image, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
@@ -2873,7 +2873,7 @@ theorem codeLE_limCode {c : ℕ → Code} (hc : ∀ n, CodeLE (c n) (c (n + 1)))
       rw [hcm, h] at this
       exact Bool.noConfusion this
   · symm
-    simpa using ⟨n, hζ, h⟩
+    simpa only [decide_eq_true_eq] using ⟨n, hζ, h⟩
 
 theorem exists_lt_of_lt_limCode {c : ℕ → Code} (hb : BddAbove (range fun n => (c n).1))
     {ζ : Ordinal.{0}} (h : ζ < (limCode c).1) : ∃ n, ζ < (c n).1 :=

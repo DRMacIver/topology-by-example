@@ -58,7 +58,7 @@ theorem exists_thinning (L : OmegaOne → Finset OmegaOne) :
   obtain ⟨α, -, hα⟩ := OmegaOne.exists_gt_and_forall_gt γ₀ fun m ↦ C (γ m)
   have hx : ∀ m, ∃ x ∈ L α, γ m < x ∧ x ≤ γ (m + 1) := fun m ↦ by
     obtain ⟨x, hx, h1, h2⟩ := hBC (γ m) α (hα m)
-    exact ⟨x, hx, h1, by simpa [γ, Function.iterate_succ_apply'] using h2⟩
+    exact ⟨x, hx, h1, by simpa only [Function.iterate_succ_apply', γ] using h2⟩
   choose x hxL hx1 hx2 using hx
   have hmono : StrictMono x := strictMono_nat_of_lt_succ fun m ↦ (hx2 m).trans_lt (hx1 (m + 1))
   exact (Set.infinite_range_of_injective hmono.injective).not_finite
@@ -122,12 +122,12 @@ private theorem exists_neighbor {n : ℕ} (hn : 2 ≤ n) (v w : Vertex n) (hw : 
     cases w with
     | none =>
       have hk : k = 0 := hw
-      exact ⟨⟨1, by omega⟩, by simp [neighbor, hk]⟩
+      exact ⟨⟨1, by omega⟩, by simp only [neighbor, one_ne_zero, ↓reduceIte, hk]⟩
     | some w =>
       obtain ⟨i, l⟩ := w
       obtain ⟨rfl, h | h⟩ := hw
-      · exact ⟨⟨0, by omega⟩, by simp [neighbor, h]⟩
-      · exact ⟨⟨1, by omega⟩, by simp [neighbor, ← h]⟩
+      · exact ⟨⟨0, by omega⟩, by simp only [neighbor, ↓reduceIte, h]⟩
+      · exact ⟨⟨1, by omega⟩, by simp only [neighbor, one_ne_zero, ↓reduceIte, ← h]⟩
 
 /-- The differently marked endpoints of an (n + 1)-star cannot all map to distinct neighbors
 of the image of its hub in the n-od. This is the initial obstruction in Lemma 7.4. -/
@@ -241,7 +241,7 @@ theorem eventually_prefix (b : OmegaOne) : ∀ a < b, ∀ᶠ n in atTop, row a n
         (Finset.mem_image.mpr ⟨(i : ℕ),Finset.mem_range.mpr i.isLt,rfl⟩)
       rcases hi.lt_or_eq with h|h
       · exact ih top.val top.property _ h
-      · exact Filter.Eventually.of_forall (fun _ ↦ by simp [s,h])
+      · exact Filter.Eventually.of_forall (fun _ ↦ by simp only [h, List.prefix_rfl, s])
     filter_upwards [eventually_ge_atTop j, (Filter.eventually_all).mpr hit] with n jn h
     have ok : Compat s j n := ⟨row top.val n,fun i hi ↦ h ⟨i,Nat.lt_succ_of_le hi⟩⟩
     have hh := (diag_spec s j n jn ok).trans (List.prefix_append _ [b])
@@ -293,7 +293,7 @@ theorem realize_relation [CompactSpace X] (K : Set (X × X)) (hK : IsCompact K)
     (s := (univ : Set (X × X))) univ_nonempty
     (continuous_fst.dist continuous_snd).continuousOn
   let r := dist p.1 p.2 + 1
-  have hr : 0 < r := by dsimp [r]; positivity
+  have hr : 0 < r := by dsimp only [r]; positivity
   have hbound (x y : X) : dist x y < r :=
     ((show dist x y ≤ dist p.1 p.2 from hmax (mem_univ (x, y)))).trans_lt (by dsimp [r]; linarith)
   have hden (x : X) (k : K) : 0 < dist x k.val.1 + dist x k.val.2 := by
@@ -431,8 +431,8 @@ theorem nsmul_coe_eq_zero_and_ne {z : ℝ} {p : ℕ} (hp : p.Prime)
   constructor
   · rw [← AddCircle.coe_nsmul, nsmul_eq_mul, AddCircle.coe_eq_zero_iff]
     rcases hz with hz | hz
-    · exact ⟨1, by simp [hz]⟩
-    · exact ⟨-1, by simp [hz]⟩
+    · exact ⟨1, by simp only [one_smul, hz]⟩
+    · exact ⟨-1, by simp only [Int.reduceNeg, neg_smul, one_smul, hz]⟩
   · intro h0
     obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp h0
     simp only [zsmul_eq_mul, mul_one] at hn
@@ -492,7 +492,7 @@ theorem exists_prime_nsmul_eq_zero_circle (H : AddSubgroup Circ) (hc : IsClosed 
         rw [AddCircle.coe_eq_zero_iff]
         exact ⟨-m, by
           have : a = -1 := by push_cast at hk; linarith
-          simp [hm, this]⟩
+          simp only [neg_smul, zsmul_eq_mul, mul_one, hm, this, mul_neg]⟩
     set p := k.natAbs.minFac
     have hp : p.Prime := Nat.minFac_prime (by omega)
     obtain ⟨q, hq⟩ := Nat.minFac_dvd k.natAbs
@@ -598,7 +598,7 @@ theorem exists_coe_eq_abs_eq_norm (x : UnitAddCircle) :
   obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective x
   refine ⟨s - round s, ?_, ?_⟩
   · have h : ((round s : ℝ) : UnitAddCircle) = 0 :=
-      (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).2 ⟨round s, by simp⟩
+      (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).2 ⟨round s, by simp only [zsmul_eq_mul, mul_one]⟩
     change ((s - round s : ℝ) : UnitAddCircle) = (s : UnitAddCircle)
     rw [AddCircle.coe_sub, h, sub_zero]
   · change |s - round s| = ‖((s : ℝ) : UnitAddCircle)‖
@@ -1075,7 +1075,7 @@ lemma dQ_good : (∀ i, dQ i i = 0) ∧ (∀ i j, dQ i j = dQ j i) ∧
 lemma realise {n : ℕ} (hv : Valid n (mat n) (req n)) {p : ℕ × ℚ} (hp : p ∈ req n) :
     dQ n p.1 = p.2 := by
   obtain ⟨-, hL, hK⟩ := hv
-  have hv' : Valid n (mat n) (req n) := ⟨by rintro h; simp [h] at hp, hL, hK⟩
+  have hv' : Valid n (mat n) (req n) := ⟨by rintro h; simp only [h, List.not_mem_nil] at hp, hL, hK⟩
   rw [← mat_eq_dQ (n := n + 1) (by omega) (by have := (hL p hp).1; omega),
     mat_succ_left (hL p hp).1, newRow]
   simp only [hv', ↓reduceIte]
@@ -1178,7 +1178,7 @@ lemma approx_realise (G : Finset ℕ) (g : ℕ → ℝ)
     have : gl a - η > 0 := by simp only [gl]; nlinarith
     linarith [h1.1]
   by_cases hG : G = ∅
-  · exact ⟨0, by simp [hG]⟩
+  · exact ⟨0, by simp only [hG, notMem_empty, IsEmpty.forall_iff, implies_true]⟩
   have hd1 : ∀ a b, (dQ a b : ℝ) ≤ 1 := fun a b ↦ by exact_mod_cast dQ_good.2.2.2.2 a b
   have hd0 : ∀ a b, (0 : ℝ) ≤ dQ a b := fun a b ↦ by
     have := dQ_good.2.2.1 a b a; rw [dQ_good.1, dQ_good.2.1 b a] at this
@@ -1190,7 +1190,7 @@ lemma approx_realise (G : Finset ℕ) (g : ℕ → ℝ)
   obtain ⟨n, hn⟩ := exists_realise L (by
       intro h
       apply hG
-      simpa [L] using h)
+      simpa only [List.map_eq_nil_iff, toList_eq_nil, L] using h)
     (fun p hp ↦ by
       obtain ⟨ha, hpr⟩ := hmemL p hp
       rw [hpr]
@@ -1216,7 +1216,7 @@ lemma approx_realise (G : Finset ℕ) (g : ℕ → ℝ)
       have hgb := h01 p'.1 hb
       by_cases hab : p.1 = p'.1
       · rw [hab, dQ_good.1]
-        refine ⟨by simp, ?_⟩
+        refine ⟨by simp only [sub_self, abs_zero, Std.le_refl], ?_⟩
         exact_mod_cast (by linarith [hrpos _ hb] : (0 : ℝ) ≤ r p'.1 + r p'.1)
       have hmab := hm p.1 ha p'.1 hb hab
       constructor
@@ -1419,7 +1419,7 @@ lemma step_UU {F : Finset UU} (hF : F.Nonempty) {f : UU → ℝ} (hK : IsKat F f
 theorem hasExt_UU : HasExt UU := by
   intro F f hK
   rcases F.eq_empty_or_nonempty with rfl | hF
-  · exact ⟨cU 0, by simp⟩
+  · exact ⟨cU 0, by simp only [notMem_empty, IsEmpty.forall_iff, implies_true]⟩
   have P0 : ∀ a ∈ F, |dist (cU 0) a - f a| ≤ (1 / 2) ^ 0 := by
     intro a ha
     rw [pow_zero, abs_le]
@@ -1781,7 +1781,7 @@ theorem pt_mem_of_mem {s r : ℚ} (hsr : s ≠ r) {U : Set Carrier} (hUs : IsOpe
     have h0 := proj_eq_zero_of_phi hsr h.1 h.2
     let w : Carrier := Sum.inl (1, s)
     have hw : w ∈ U := by
-      refine hUs ⟨by rw [h.1]; simp [phi, w, proj], Or.inr (Or.inl ?_)⟩ hx
+      refine hUs ⟨by rw [h.1]; simp only [phi, proj, mul_one, sub_self, w], Or.inr (Or.inl ?_)⟩ hx
       rw [lev_of_proj_eq_zero h0]
       norm_num [lev, w, proj]
     refine key w hw (Or.inr ?_)

@@ -1758,7 +1758,7 @@ theorem compact_initial (x : X) : IsCompact (Iic x) := by
     · obtain ⟨j, hj, hzj⟩ := mem_iUnion₂.mp (hf h)
       exact mem_iUnion₂.mpr ⟨j, Finset.mem_insert_of_mem hj, hzj⟩
     exact mem_iUnion₂.mpr ⟨i, Finset.mem_insert_self _ _, ht ⟨h, hz⟩⟩
-  · refine ⟨{i}, fun y hy ↦ mem_iUnion₂.mpr ⟨i, by simp, ?_⟩⟩
+  · refine ⟨{i}, fun y hy ↦ mem_iUnion₂.mpr ⟨i, by simp only [Finset.mem_singleton], ?_⟩⟩
     exact (le_antisymm hy (le_of_not_gt fun h ↦ he ⟨y, h⟩)).symm ▸ hi
 
 private theorem based (x : X) : RadialMore.Based (𝓝 x) := by
@@ -2283,7 +2283,7 @@ private theorem near_member [NormalSpace X] [hb : BelowMeasurable X]
     apply eq_empty_of_forall_notMem
     intro x hx
     obtain ⟨v, h, h'⟩ := mem_sUnion.mp (hv.symm ▸ mem_univ x)
-    have he := hx {v} (by simpa using And.intro h h')
+    have he := hx {v} (by simpa only [Finset.mem_singleton, forall_eq] using And.intro h h')
     simp only [Finset.card_singleton, nonpos_iff_eq_zero, one_ne_zero] at he
   have hp := Nat.find_spec hn
   have hm := fun k (h : k < Nat.find hn) ↦ Nat.find_min hn h

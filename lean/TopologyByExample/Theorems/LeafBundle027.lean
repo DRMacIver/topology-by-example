@@ -329,7 +329,7 @@ theorem not_closed_retracts (h : ¬ Finite X) : ¬ ClosedRetracts X := by
     refine (hf.insert x).subset fun a ha ↦ ?_
     by_cases he : a = x
     · exact Or.inl he
-    · exact Or.inr (by simpa [f, he] using ha)
+    · exact Or.inr (by simpa only [mem_compl_iff, mem_preimage, he, ↓reduceIte, f] using ha)
   apply not_closed_compl h x
   refine hr.out _ f hc (fun z ↦ ?_) (fun z hz ↦ ite_eq_right (show z ≠ x from hz))
   change f z ≠ x
@@ -441,7 +441,7 @@ private theorem below_chain (u : ℕ → X) (C : Set Indices) (hc : IsChain (ref
   have hmin (F : Finset (Set ℕ)) (hf : ↑F ⊆ range g) :
       ∃ s : C, ∀ a ∈ F, s.val.val ⊆* a := by
     induction F using Finset.induction_on with
-    | empty => exact ⟨f 0, by simp⟩
+    | empty => exact ⟨f 0, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
     | @insert a F _ ih =>
       obtain ⟨n, rfl⟩ := hf (Finset.mem_insert_self a F)
       obtain ⟨s, hs⟩ := ih (fun _ h ↦ hf (Finset.mem_insert_of_mem h))
@@ -637,7 +637,7 @@ private theorem retract {F : Set X → Set C(X, ℝ)} (hm : Monotone F)
   have hex (x : X) : ∃ y ∈ closure A, agrees (F A) x y := by
     let I := {T : Finset X // ↑T ⊆ A}
     let K (T : I) := closure A ∩ {y | agrees (F T.val) x y}
-    let z : I := ⟨∅, by simp⟩
+    let z : I := ⟨∅, by simp only [Finset.coe_empty, empty_subset]⟩
     have : Nonempty I := ⟨z⟩
     have hc (T : I) : IsClosed (K T) := by
       have he : {y | agrees (F T.val) x y} =
@@ -906,7 +906,7 @@ private theorem corson [FrechetUrysohnSpace X] (s : Scheme X) : CorsonCompactSpa
             ((add_one_eq h₃).trans_lt (max_lt h₁ hlt))
         exact (hb _).trans_lt (max_lt (mk_image_le.trans_lt h₂) hlt)
       have hz' : (F Z).Countable := hc _ (le_aleph0_iff_set_countable.mp
-        ((hb ∅).trans (by simp)))
+        ((hb ∅).trans (by simp only [mk_eq_zero, zero_le, sup_of_le_right, Std.le_refl])))
       have hg' (i) : Good W (before A Z i) := by
         intro T ht
         rcases before_finite ha hz i ht with h | ⟨j, hj, h⟩
@@ -1019,8 +1019,8 @@ theorem proximal [h : ProximalSpace X] : CorsonCompactSpace X := by
     SetRel.symm _ (hσ n).1.1
   obtain ⟨w, hw⟩ := hwin z (fun n ↦ ht n _ ⟨x, hz n, (hσ (n+1)).1.2⟩) x
     (fun n ↦ ht n _ ⟨x, hz n, refl_mem_uniformity (hm n _)⟩)
-  have even : StrictMono (fun n : ℕ ↦ 2*n) := fun _ _ h ↦ by dsimp; omega
-  have odd : StrictMono (fun n : ℕ ↦ 2*n+1) := fun _ _ h ↦ by dsimp; omega
+  have even : StrictMono (fun n : ℕ ↦ 2*n) := fun _ _ h ↦ by dsimp only; omega
+  have odd : StrictMono (fun n : ℕ ↦ 2*n+1) := fun _ _ h ↦ by dsimp only; omega
   have hwK := hkc.mem_of_tendsto (hw.comp even.tendsto_atTop) (Eventually.of_forall fun n ↦
     show z (2*n) ∈ K by simpa [z, W] using (hσ (2*n)).2)
   have hwL := hlc.mem_of_tendsto (hw.comp odd.tendsto_atTop) (Eventually.of_forall fun n ↦
@@ -2132,9 +2132,9 @@ private theorem control (K : Set X) (hr : relative K) (n : ℕ) (U : Set (Set X)
     rintro (_ | ⟨x, l⟩) hl hs
     · simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
         and_false] at hl
-    obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (hs x (by simp)).1
+    obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (hs x (by simp only [List.mem_cons, true_or])).1
     obtain ⟨u, hu, hux⟩ := hctrl i l (by simpa using hl) fun y hy ↦
-      mem_iInter₂.mp (hs y (by simp [hy])).2 i hi
+      mem_iInter₂.mp (hs y (by simp only [List.mem_cons, hy, or_true])).2 i hi
     refine ⟨u, mem_iUnion₂.mpr ⟨i, hi, hu⟩, fun y hy ↦ ?_⟩
     rcases List.mem_cons.mp hy with rfl | hy
     · exact mem_iInter₂.mp hxi u hu
@@ -2210,7 +2210,7 @@ theorem markovK_of_anticompact [AnticompactSpace X] (h : Wins .point .fin .curre
   have hl (x : X) : x ∈ l ↔ x ∈ A := by simp only [Finset.mem_toList, Finite.mem_toFinset, l]
   obtain ⟨u, hu', hx⟩ := hc (n, l.length) _ (hu (Nat.pair n l.length)) l rfl fun x hxl ↦
     mem_iUnion₂.mpr ⟨f x, hn (mem_image_of_mem f ((hl x).mp hxl)), hf' x⟩
-  exact ⟨u, mem_iUnion.mpr ⟨Nat.pair n l.length, by simpa using hu'⟩,
+  exact ⟨u, mem_iUnion.mpr ⟨Nat.pair n l.length, by simpa only [Nat.unpair_pair] using hu'⟩,
     fun x hxa ↦ hx x ((hl x).mpr hxa)⟩
 
 end TopologyByExample.CoverGames

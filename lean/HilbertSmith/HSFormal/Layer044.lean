@@ -255,7 +255,7 @@ theorem reindex (hu : GraphTendsto buf θ u a b) (e : ∀ i, J' i → J i) :
 
 theorem add (hu : GraphTendsto buf θ u a b) (hu' : GraphTendsto buf θ u' a b) :
     GraphTendsto buf θ (fun i j ↦ u i j + u' i j) a b :=
-  tendsto_zero_of_le (by simpa using hu.max hu') fun i ↦ iSup_le fun j ↦
+  tendsto_zero_of_le (by simpa only [max_self] using hu.max hu') fun i ↦ iSup_le fun j ↦
     propOn_add_le.trans (max_le_max (graphPropOn_le_graphErr i j) (graphPropOn_le_graphErr i j))
 
 /-- Coefficients are unrestricted (manuscript §2). -/
@@ -561,7 +561,7 @@ theorem graphHom_eq_zero (hu) {r r' : ℤ}
 theorem hom_eq_graphHom (u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ) (hu : PropTendsto u A.label B.label)
     (r r' : ℤ) :
     hom π u hu r r' = graphHom π (J := fun _ ↦ Unit) (fun _ _ ↦ 1) (fun i _ ↦ u i)
-      (by simpa using (hu.on (fun _ _ ↦ True)).graphTendsto (H := H)) r r' :=
+      (by simpa only [map_one] using (hu.on (fun _ _ ↦ True)).graphTendsto (H := H)) r r' :=
   hom_ext fun i ↦ by simp [graphHom_val, hom_val]; rfl
 
 theorem graphHom_add (hu hu') (r r' : ℤ) :
@@ -730,7 +730,7 @@ def GraphHtpy.toHomotopy {F F' : GraphHom π τ A B} (K : GraphHtpy π F F') :
     have := (K.h i j).deg1 κ σ hne; change r + 1 = r'; omega)
   comm r := by
     rw [dNext_eq _ (show (ComplexShape.down ℤ).Rel r (r - 1) by simp),
-      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp)]
+      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp only [ComplexShape.down_Rel])]
     change graphHom π τ _ F.tendsto r r =
       hom π (fun i ↦ (A.C i).d) A.tendsto_d r (r - 1) ≫ graphHom π τ _ K.tendsto (r - 1) r +
         graphHom π τ _ K.tendsto r (r + 1) ≫ hom π (fun i ↦ (B.C i).d) B.tendsto_d (r + 1) r +
@@ -1273,7 +1273,7 @@ theorem compress_graphHom (u : ∀ i, J i → Matrix (D'.C i).X (D.C i).X ℚ) (
 
 theorem farProj_ne_zero {α : Type*} [Fintype α] {far : α → Prop} {κ σ : α}
     (h : farProj far κ σ ≠ 0) : κ = σ := by
-  by_contra h'; exact h (by simp [farProj, h'])
+  by_contra h'; exact h (by simp only [farProj, ne_eq, h', not_false_eq_true, diagonal_apply_ne])
 
 /-- **Residual words through the far projection** (Lemma 9.1): the word `σ u P v π` of
 Compression's formulas is the shifted sum of the restricted matrices `π v P u σ`, over all pairs

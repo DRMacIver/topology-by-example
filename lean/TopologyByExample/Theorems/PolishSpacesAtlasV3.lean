@@ -165,7 +165,7 @@ theorem dyadicSolenoid_not_countableDenseHomogeneous :
   have hD₂d : Dense D₂ := hD₁d.mono (subset_insert w D₁)
   obtain ⟨h, hh⟩ := hcdh D₁ D₂ hD₁c hD₁d hD₂c hD₂d
   have hw_img : w ∈ h '' D₁ := hh.symm ▸ mem_insert w D₁
-  have h0_img : wind 0 ∈ h '' D₁ := hh.symm ▸ mem_insert_of_mem w ⟨0, by simp⟩
+  have h0_img : wind 0 ∈ h '' D₁ := hh.symm ▸ mem_insert_of_mem w ⟨0, by simp only [Rat.cast_zero]⟩
   obtain ⟨a, ha, haEq⟩ := h0_img
   obtain ⟨b, hb, hbEq⟩ := hw_img
   have hj : Joined (wind 0) w := by
@@ -298,7 +298,7 @@ private theorem isPreconnected_compl_ofErdos (a : CompleteErdosSpace) :
     linarith
   by_cases hpt : pt ∈ U
   · right
-    have he := hempty Uᶜ hU.compl (by simpa using hpt)
+    have he := hempty Uᶜ hU.compl (by simpa only [mem_compl_iff, not_not] using hpt)
     exact compl_empty_iff.1 he
   · exact Or.inl (hempty U hU hpt)
 
@@ -448,7 +448,7 @@ private theorem sin_inv_lt_one_between {x : ℝ}
     (hx : x ∈ Ioo (Real.pi / 2 + 2 * Real.pi)⁻¹ (Real.pi / 2)⁻¹) : Real.sin x⁻¹ < 1 := by
   have hx₁pos : 0 < (Real.pi / 2 + 2 * Real.pi)⁻¹ := inv_pos.2 (by linarith [Real.pi_pos])
   have hxpos : 0 < x := hx₁pos.trans hx.1
-  have hinv1 : Real.pi / 2 < x⁻¹ := by simpa using inv_strictAnti₀ hxpos hx.2
+  have hinv1 : Real.pi / 2 < x⁻¹ := by simpa only [inv_div] using inv_strictAnti₀ hxpos hx.2
   have hinv2 : x⁻¹ < Real.pi / 2 + 2 * Real.pi := by simpa using inv_strictAnti₀ hx₁pos hx.1
   have hne : Real.sin x⁻¹ ≠ 1 := by
     intro heq
@@ -905,7 +905,7 @@ theorem warsawCircle_not_contractible : ¬ContractibleSpace WarsawCircle := by
     exact hsub ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
   let p₀ : WarsawCircle := ⟨(0, -1), Or.inl (Or.inr ⟨rfl, le_rfl, by norm_num⟩)⟩
   let p₁ : WarsawCircle := ⟨(1, Real.sin 1),
-    Or.inl (Or.inl (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
+    Or.inl (Or.inl (by simpa only [inv_one] using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
   have hp₀_cl : p₀ ∈ Fcl := Or.inr ⟨rfl, le_rfl, by norm_num⟩
   have hp₁_cl : p₁ ∈ Fcl := Or.inl (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩)
   have hp₀_arc : p₀ ∈ Farc := Or.inl (Or.inl ⟨rfl, by norm_num, by norm_num⟩)
@@ -1346,7 +1346,7 @@ private theorem warsawCircle_compl_tail_image_I {δ : ℝ} (hδ0 : 0 < δ) (hδ1
           Subtype.ext (by
             change max (0 : ℝ) (min 1 (3 * ((2 + u) / 3) - 1)) = 1; rw [hu0']; norm_num)
         rw [harg, hlow1]
-        exact Prod.ext hp1.symm (by simpa [hp1] using hy.symm)
+        exact Prod.ext hp1.symm (by simpa only [hp1, inv_one] using hy.symm)
       · simp only [hnot1, hle2, ↓reduceIte, seg3, x3]
         have hmul : 1 - (3 * ((2 + u) / 3) - 2) * (1 - δ) = p.val.1 := by
           have : 3 * ((2 + u) / 3) - 2 = u := by ring
@@ -1646,11 +1646,11 @@ private theorem warsawCircle_scaled_closedSineCurve_fpp {b : ℝ} (hb0 : 0 < b) 
   have hBF : FixedPointProperty B := by
     let ψ : unitInterval → B := fun t ↦
       let x := a + (t : ℝ) * (b - a)
-      have hx0 : 0 < x := by have := t.property.1; dsimp [x]; nlinarith
-      have hxb : x ≤ b := by have := t.property.2; dsimp [x]; nlinarith
+      have hx0 : 0 < x := by have := t.property.1; dsimp only [x]; nlinarith
+      have hxb : x ≤ b := by have := t.property.2; dsimp only [x]; nlinarith
       ⟨⟨⟨(x, Real.sin x⁻¹), Or.inl (Or.inl (SineCurves.mk_mem_graph ⟨hx0, hxb.trans hb1⟩))⟩,
         Or.inr ⟨SineCurves.mk_mem_graph ⟨hx0, hxb.trans hb1⟩, hxb⟩⟩,
-        by change a ≤ x; have := t.property.1; dsimp [x]; nlinarith⟩
+        by change a ≤ x; have := t.property.1; dsimp only [x]; nlinarith⟩
     have hψ_cont : Continuous ψ := by
       have hx_cont : Continuous fun t : unitInterval ↦ a + (t : ℝ) * (b - a) := by fun_prop
       have hx_ne : ∀ t : unitInterval, a + (t : ℝ) * (b - a) ≠ 0 := fun t ↦ by
@@ -1835,9 +1835,9 @@ private theorem warsawCircle_surj_fixedPoint (f : C(WarsawCircle, WarsawCircle))
       (continuous_const.prodMk (by fun_prop)).subtype_mk _⟩
   obtain ⟨δ₁, hδ₁0, hδ₁half, hLmiss⟩ := warsawCircle_path_misses_tail (f.comp L_arc)
   let x₀ : ℝ := δ₁ / 2
-  have hx₀0 : 0 < x₀ := by dsimp [x₀]; linarith
-  have hx₀lt : x₀ < δ₁ := by dsimp [x₀]; linarith
-  have hx₀half : x₀ < 1 / 2 := by dsimp [x₀]; linarith
+  have hx₀0 : 0 < x₀ := by dsimp only [x₀]; linarith
+  have hx₀lt : x₀ < δ₁ := by dsimp only [x₀]; linarith
+  have hx₀half : x₀ < 1 / 2 := by dsimp only [x₀]; linarith
   let q : WarsawCircle := ⟨(x₀, Real.sin x₀⁻¹),
     Or.inl (Or.inl (SineCurves.mk_mem_graph ⟨hx₀0, by linarith⟩))⟩
   have hL_not_q : ∀ p : WarsawCircle, p.val.1 = 0 → f p ≠ q := by
@@ -1943,9 +1943,9 @@ private theorem warsawCircle_surj_fixedPoint (f : C(WarsawCircle, WarsawCircle))
     obtain ⟨α, hα⟩ := warsawCircle_compl_tail_image_I hε0 (by linarith)
     obtain ⟨η, hη0, -, hα_miss⟩ := warsawCircle_path_misses_tail (f.comp α)
     let x' : ℝ := min x₀ η / 2
-    have hx'0 : 0 < x' := by dsimp [x']; positivity
-    have hx'x₀ : x' < x₀ := by have := min_le_left x₀ η; dsimp [x']; linarith
-    have hx'η : x' < η := by have := min_le_right x₀ η; dsimp [x']; linarith
+    have hx'0 : 0 < x' := by dsimp only [x']; positivity
+    have hx'x₀ : x' < x₀ := by have := min_le_left x₀ η; dsimp only [x']; linarith
+    have hx'η : x' < η := by have := min_le_right x₀ η; dsimp only [x']; linarith
     let w : WarsawCircle := ⟨(x', Real.sin x'⁻¹),
       Or.inl (Or.inl (SineCurves.mk_mem_graph ⟨hx'0, by linarith⟩))⟩
     obtain ⟨u, hu⟩ := hsurj w
@@ -2106,7 +2106,7 @@ private theorem warsawCircle_lowerArc_union_graphTail_fpp {c : ℝ} (hc0 : 0 < c
         (continuous_subtypeVal.comp continuous_subtypeVal)
   have hBcov : B₁ ∪ B₂ = univ := eq_univ_of_forall fun z ↦ z.property
   let p₁W : WarsawCircle := ⟨(1, Real.sin 1),
-    Or.inl (Or.inl (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
+    Or.inl (Or.inl (by simpa only [inv_one] using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))⟩
   let p₁ : S := ⟨p₁W, Or.inr ⟨by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩, hc1.le⟩⟩
   have hp₁B₁ : p₁ ∈ B₁ := by
     change (1, Real.sin 1) ∈ range warsawLowerArcParam
@@ -2124,7 +2124,7 @@ private theorem warsawCircle_lowerArc_union_graphTail_fpp {c : ℝ} (hc0 : 0 < c
       · have : z.val.val.2 = -2 := hm2; rw [hy] at this
         linarith [Real.neg_one_le_sin z.val.val.1⁻¹]
       · have hx : z.val.val.1 = 1 := h1
-        exact Subtype.ext (Subtype.ext (Prod.ext hx (by simpa [hx] using hy)))
+        exact Subtype.ext (Subtype.ext (Prod.ext hx (by simpa only [hx, inv_one] using hy)))
     · rintro rfl; exact ⟨hp₁B₁, hp₁B₂⟩
   have hB₁F : FixedPointProperty B₁ := by
     have hmemW : ∀ t : unitInterval, warsawLowerArcParam t ∈ SineCurves.warsawCircle := fun t ↦ by
@@ -2150,9 +2150,9 @@ private theorem warsawCircle_lowerArc_union_graphTail_fpp {c : ℝ} (hc0 : 0 < c
       let x := c + (t : ℝ) * (1 - c)
       have ht0 : (0 : ℝ) ≤ t := t.property.1
       have ht1 : (t : ℝ) ≤ 1 := t.property.2
-      have hx0 : 0 < x := by dsimp [x]; nlinarith
-      have hx1 : x ≤ 1 := by dsimp [x]; nlinarith
-      have hxc : c ≤ x := by dsimp [x]; nlinarith
+      have hx0 : 0 < x := by dsimp only [x]; nlinarith
+      have hx1 : x ≤ 1 := by dsimp only [x]; nlinarith
+      have hxc : c ≤ x := by dsimp only [x]; nlinarith
       ⟨⟨⟨(x, Real.sin x⁻¹), Or.inl (Or.inl (SineCurves.mk_mem_graph ⟨hx0, hx1⟩))⟩,
         Or.inr ⟨SineCurves.mk_mem_graph ⟨hx0, hx1⟩, hxc⟩⟩,
         ⟨SineCurves.mk_mem_graph ⟨hx0, hx1⟩, hxc⟩⟩
@@ -2398,7 +2398,7 @@ private theorem warsawCircle_fixedPoint_of_miss_lower_arc (f : C(WarsawCircle, W
   have hp₁M₁ : p₁ ∈ M₁ := Or.inl (by
     change (lowW 1).val ∈ SineCurves.closedSineCurve
     rw [hlow_val 1, hlow1]
-    exact Or.inl (by simpa using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))
+    exact Or.inl (by simpa only [inv_one] using SineCurves.mk_mem_graph ⟨zero_lt_one, le_rfl⟩))
   have hp₁M₂ : p₁ ∈ M₂ := ⟨1, ⟨le_top, le_rfl⟩, rfl⟩
   have hMinter : M₁ ∩ M₂ = {p₁} := by
     ext z; simp only [M₁, M₂, mem_inter_iff, mem_ofPred_eq, mem_singleton_iff]
@@ -2524,9 +2524,9 @@ private theorem warsawCircle_non_surj_fixedPoint (f : C(WarsawCircle, WarsawCirc
     let c : ℝ := w₀.val.1 + δ
     have hδb : δ ≤ w₀.val.1 / 2 := (min_le_right _ _).trans (min_le_left _ _)
     have hδc : δ ≤ (1 - w₀.val.1) / 2 := (min_le_right _ _).trans (min_le_right _ _)
-    have hb0 : 0 < b := by dsimp [b]; linarith
-    have hbc : b < c := by dsimp [b, c]; linarith
-    have hc1 : c < 1 := by dsimp [c]; linarith
+    have hb0 : 0 < b := by dsimp only [b]; linarith
+    have hbc : b < c := by dsimp only [b, c]; linarith
+    have hc1 : c < 1 := by dsimp only [c]; linarith
     refine warsawCircle_fixedPoint_of_miss_graph_interval f hb0 hbc hc1 fun p ⟨h1, h2, h3⟩ ↦ ?_
     have hdist : (f p).val.1 ∈ Metric.ball w₀.val.1 r := by
       rw [Metric.mem_ball, Real.dist_eq, abs_lt]
@@ -2563,7 +2563,7 @@ private theorem warsawCircle_non_surj_fixedPoint (f : C(WarsawCircle, WarsawCirc
             (continuousAt_inv₀ one_ne_zero))
         obtain ⟨δ, hδpos, hδ⟩ := Metric.continuousAt_iff.1 hcont r hrpos
         let x : ℝ := 1 - min (δ / 2) (1 / 2)
-        have hx0 : 0 < x := by have := min_le_right (δ / 2) (1 / 2); dsimp [x]; linarith
+        have hx0 : 0 < x := by have := min_le_right (δ / 2) (1 / 2); dsimp only [x]; linarith
         have hx1 : x < 1 := by
           have : 0 < min (δ / 2) (1 / 2) := lt_min (by linarith) (by norm_num); dsimp [x]; linarith
         have hxV : (x, Real.sin x⁻¹) ∈ V := by
@@ -2622,9 +2622,9 @@ private theorem warsawCircle_non_surj_fixedPoint (f : C(WarsawCircle, WarsawCirc
       by have : (t₀ : ℝ) ≤ 1 := t₀.property.2; linarith⟩
     let t₂ : unitInterval := ⟨(t₀ : ℝ) + δ,
       by have : (0 : ℝ) ≤ t₀ := t₀.property.1; linarith, by linarith⟩
-    have ht₁0 : (0 : ℝ) < t₁ := by dsimp [t₁]; linarith
-    have ht₁t₂ : (t₁ : ℝ) < t₂ := by dsimp [t₁, t₂]; linarith
-    have ht₂1 : (t₂ : ℝ) < 1 := by dsimp [t₂]; linarith
+    have ht₁0 : (0 : ℝ) < t₁ := by dsimp only [t₁]; linarith
+    have ht₁t₂ : (t₁ : ℝ) < t₂ := by dsimp only [t₁, t₂]; linarith
+    have ht₂1 : (t₂ : ℝ) < 1 := by dsimp only [t₂]; linarith
     refine warsawCircle_fixedPoint_of_miss_lower_arc f lowW (fun _ ↦ rfl) ht₁0 ht₁t₂ ht₂1
       fun p s hsEq ↦ ?_
     by_cases h1 : s ≤ t₁

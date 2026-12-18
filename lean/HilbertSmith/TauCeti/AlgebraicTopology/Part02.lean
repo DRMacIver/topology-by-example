@@ -784,7 +784,7 @@ lemma shortExact_singularChainComplexShortComplex :
 @[no_expose]
 noncomputable def singularHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
     (outerPair.obj T).singularHomology R n ⟶ (innerPair.obj T).singularHomology R m :=
-  (T.shortExact_singularChainComplexShortComplex R).δ n m (by simpa)
+  (T.shortExact_singularChainComplexShortComplex R).δ n m (by simpa only [ComplexShape.down_Rel])
 
 @[reassoc (attr := simp)]
 lemma singularHomologyδ_comp (n m : ℕ) (h : m + 1 = n := by lia) :
@@ -829,7 +829,7 @@ lemma singularHomologyδ_eq_comp_singularHomologyπ (n m : ℕ) (h : m + 1 = n :
   have key := HomologicalComplex.HomologySequence.δ_naturality
     (outerPairToShortComplexMap T R)
     ((outerPair.obj T).shortExact_singularChainComplexShortComplex R)
-    (T.shortExact_singularChainComplexShortComplex R) n m (by simpa)
+    (T.shortExact_singularChainComplexShortComplex R) n m (by simpa only [ComplexShape.down_Rel])
   simp only [outerPairToShortComplexMap_τ₁, outerPairToShortComplexMap_τ₃,
     HomologicalComplex.homologyMap_id, Category.id_comp] at key
   exact key.symm
@@ -846,7 +846,7 @@ lemma singularHomologyδ_naturality {T T' : TopTriple.{w}} (φ : T ⟶ T') (R : 
   HomologicalComplex.HomologySequence.δ_naturality
     (singularChainComplexShortComplexMap φ R)
     (T.shortExact_singularChainComplexShortComplex R)
-    (T'.shortExact_singularChainComplexShortComplex R) n m (by simpa)
+    (T'.shortExact_singularChainComplexShortComplex R) n m (by simpa only [ComplexShape.down_Rel])
 
 /-- The map `H₀(X, B) ⟶ H₀(X, A)` at the end of the long exact sequence of a triple is an
 epimorphism. -/

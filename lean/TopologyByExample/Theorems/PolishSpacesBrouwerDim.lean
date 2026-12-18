@@ -173,9 +173,9 @@ private theorem even_card_of_fixedPointFree_invol {α : Type*}
         have hxs : x ∈ s := (Finset.mem_erase.1 hx2).2
         refine Finset.mem_erase.2 ⟨?_, Finset.mem_erase.2 ⟨?_, hmem x hxs⟩⟩
         · intro hfx
-          exact hx3 (by simpa [hinvol x hxs, hinvol a ha] using congrArg f hfx)
+          exact hx3 (by simpa only [hinvol x hxs, hinvol a ha] using congrArg f hfx)
         · intro hfx
-          exact hx1 (by simpa [hinvol x hxs] using congrArg f hfx)
+          exact hx1 (by simpa only [hinvol x hxs] using congrArg f hfx)
       have hsub : s' ⊆ s := (Finset.erase_subset _ _).trans (Finset.erase_subset _ _)
       have hfa_er : f a ∈ s.erase a := Finset.mem_erase.2 ⟨hne_a, hfa⟩
       have hcard' : s'.card + 2 = s.card := by
@@ -640,7 +640,7 @@ private lemma even_card_interior_doors {n m : ℕ}
         simp only [Equiv.Perm.coe_mul, comp_apply, cyclePerm_last]
       have hb0' : 0 < (Function.update p.1.1 (p.1.2 0) ⟨(p.1.1 (p.1.2 0)).val + 1, by omega⟩
           ((p.1.2 * cyclePerm n) (Fin.last n))).val := by
-        rw [hπlast, Function.update_self]; dsimp; omega
+        rw [hπlast, Function.update_self]; dsimp only; omega
       simp only [doorPair, Fin.val_last, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceDIte,
         lt_self_iff_false, hb0']
       refine Prod.ext (Prod.ext ?_ ?_) (Fin.ext hj0.symm)
@@ -724,7 +724,7 @@ private def restrictTopColor {n m : ℕ} {c : (Fin (n + 1) → Fin (m + 2)) → 
   ⟨(c (Fin.snoc (α := fun _ ↦ Fin (m + 2)) y (Fin.last (m + 1)))).val, by
     have hle : c (Fin.snoc (α := fun _ ↦ Fin (m + 2)) y (Fin.last (m + 1))) ≤
         (Fin.last n).castSucc :=
-      hc.2 _ (Fin.last n) (by simp)
+      hc.2 _ (Fin.last n) (by simp only [Fin.snoc_last])
     have : (c (Fin.snoc (α := fun _ ↦ Fin (m + 2)) y (Fin.last (m + 1)))).val ≤ n := hle
     omega⟩
 
@@ -813,7 +813,7 @@ private lemma card_topBoundary_doors_eq {n m : ℕ}
               p.1.2.symm r.castSucc := by
             apply Fin.ext
             have := hpos_bwd r
-            simp; omega
+            simp only [Fin.succ_mk]; omega
           rw [hsucc, Equiv.apply_symm_apply]
           rfl }
     have hb_eq : Fin.snoc (α := fun _ ↦ Fin (m + 1)) b' (Fin.last m) = p.1.1 := by
@@ -918,7 +918,7 @@ private lemma exists_panchromatic_kuhnSimplex {n m : ℕ}
     ∃ σ : KuhnSimplex n m, IsPanchromatic c σ := by
   have hodd := odd_card_panchromatic_kuhnSimplex n m c hc
   have hpos : 0 < (Finset.univ.filter (fun σ : KuhnSimplex n m ↦ IsPanchromatic c σ)).card :=
-    Nat.pos_of_ne_zero (fun h ↦ by simp [h] at hodd)
+    Nat.pos_of_ne_zero (fun h ↦ by simp only [h, Nat.not_odd_zero] at hodd)
   obtain ⟨σ, hσ⟩ := Finset.card_pos.1 hpos
   exact ⟨σ, (Finset.mem_filter.1 hσ).2⟩
 
@@ -1277,7 +1277,7 @@ theorem not_dimAtMostOneSpace_torus : ¬DimAtMostOneSpace (Circle × Circle) := 
       · have hk_ge : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hgt
         nlinarith
     subst hk0
-    exact Subtype.ext (by simpa using hre)
+    exact Subtype.ext (by simpa only [Int.cast_zero, zero_mul, add_zero] using hre)
   let f : unitInterval × unitInterval → Circle × Circle := Prod.map g g
   have hf : Topology.IsClosedEmbedding f :=
     (hg_cont.prodMap hg_cont).isClosedEmbedding (hg_inj.prodMap hg_inj)
@@ -1481,9 +1481,9 @@ theorem not_weaklyInfiniteDimensionalSpace_hilbertCube :
         hUo.preimage (continuous_padCube N), hVo.preimage (continuous_padCube N),
         hUV.preimage (padCube N), ?_, ?_, ?_⟩
       · intro y hy
-        exact hAU (by simpa [A, padCube, i.isLt] using hy)
+        exact hAU (by simpa only [mem_ofPred_eq, padCube, i.isLt, ↓reduceDIte, Fin.eta, A] using hy)
       · intro y hy
-        exact hBV (by simpa [B, padCube, i.isLt] using hy)
+        exact hBV (by simpa only [mem_ofPred_eq, padCube, i.isLt, ↓reduceDIte, Fin.eta, B] using hy)
       · rw [← preimage_union, hUVL, preimage_compl]
     obtain ⟨y, hy⟩ := cube_partition_nonempty_iInter N (fun i ↦ padCube N ⁻¹' L i.val) hpartN
     refine ⟨padCube N y, mem_iInter₂.2 fun n hn ↦ ?_⟩

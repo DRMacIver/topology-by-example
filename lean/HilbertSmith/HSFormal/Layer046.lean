@@ -97,9 +97,9 @@ lemma zero : P.IsReducing 0 := ⟨by simp, by simp, by simp⟩
 /-- The sum of orthogonal reducing idempotents. -/
 lemma add (he : P.IsReducing e) (he' : P.IsReducing e') (h : e ≫ e' = 0) (h' : e' ≫ e = 0) :
     P.IsReducing (e + e') :=
-  ⟨by simp [add_comp, comp_add, he.idem, he'.idem, h, h'],
-    by simp [add_comp, comp_add, he.comm, he'.comm],
-    by simp [add_comp, comp_add, he.adj, he'.adj]⟩
+  ⟨by simp only [comp_add, add_comp, he.idem, h', add_zero, h, he'.idem, zero_add],
+    by simp only [add_comp, he.comm, he'.comm, comp_add],
+    by simp only [dualHom_add, add_comp, he.adj, he'.adj, comp_add]⟩
 
 /-- Finite sums of pairwise orthogonal reducing idempotents are reducing. -/
 lemma sum {ι : Type*} (s : Finset ι) {e : ι → (P.C ⟶ P.C)} (he : ∀ i, P.IsReducing (e i))
@@ -288,8 +288,8 @@ lemma cls_cut_eq {P : SymPoincare A.inv N} {e e' : P.C ⟶ P.C} (he : P.IsReduci
   cls_eq_of_isometry (P.cutCongr he he' h)
 
 lemma cls_cut_zero (P : SymPoincare A.inv N) : cls (P.cut .zero) = 0 := by
-  have h := cls_cut_add P .zero .zero (by simp) (by simp)
-  rwa [cls_cut_eq _ .zero (by simp), left_eq_add] at h
+  have h := cls_cut_add P .zero .zero (by simp only [comp_zero]) (by simp only [comp_zero])
+  rwa [cls_cut_eq _ .zero (by simp only [add_zero]), left_eq_add] at h
 
 lemma cls_eq_zero_of_p_eq_zero {P : SymPoincare A.inv N} (h : P.p = 0) : cls P = 0 := by
   rw [cls_eq_of_isometry (SymPoincare.isometryOfPEqZero h (by simp : (P.cut .zero).p = 0)),
@@ -419,11 +419,11 @@ lemma map_cls (Φ : A ⟶ B) (P : SymPoincare A.inv N) : map Φ (cls P) = cls (P
 
 @[simp]
 lemma map_id : map (𝟙 A) = AddMonoidHom.id (Lconc A N) := by
-  ext P; simp; rfl
+  ext P; simp only [AddMonoidHom.id_apply]; rfl
 
 lemma map_comp (Φ : A ⟶ B) (Ψ : B ⟶ C) :
     map (Φ ≫ Ψ) = (map Ψ).comp (map Φ : Lconc A N →+ _) := by
-  ext P; simp; rfl
+  ext P; simp only [AddMonoidHom.coe_comp, Function.comp_apply]; rfl
 
 lemma map_retract {Φ Ψ : A ⟶ B} (ι : Ψ.F ⟶ Φ.F)
     (hι : ∀ X, ι.app X ≫ B.inv.star (ι.app X) = 𝟙 _) (P : SymPoincare A.inv N) :
@@ -866,7 +866,7 @@ lemma exists_support (P : SymPoincare (finSupp A).inv N) :
   by_cases hr : r ∈ Finset.Icc 0 N
   · refine IsZero.eq_of_src (by_contra fun h ↦ hj (Finset.mem_biUnion.mpr ⟨r, hr, ?_⟩)) _ _
     exact (Set.Finite.mem_toFinset _).mpr h
-  · rw [P.support r (by simp at hr; omega)]; rfl
+  · rw [P.support r (by simp only [Finset.mem_Icc, not_and, not_le] at hr; omega)]; rfl
 
 lemma finSuppComparison_cls_eq_zero (P : SymPoincare (finSupp A).inv N) {S : Finset ι}
     (hS : ∀ r j, j ∉ S → (P.p.f r).hom j = 0) {j : ι} (hj : j ∉ S) :

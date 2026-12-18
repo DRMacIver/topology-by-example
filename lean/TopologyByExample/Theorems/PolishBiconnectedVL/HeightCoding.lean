@@ -123,7 +123,7 @@ theorem binVal_pos_of_mem_true {s : List Bool} (h : true ∈ s) : 0 < binVal s :
 theorem binVal_exists_nat_div (s : List Bool) :
     ∃ m : ℕ, binVal s = (m : ℝ) / (2 : ℝ) ^ s.length := by
   induction s with
-  | nil => exact ⟨0, by simp [binVal]⟩
+  | nil => exact ⟨0, by simp only [binVal, CharP.cast_eq_zero, List.length_nil, pow_zero, div_one]⟩
   | cons b s ih =>
     obtain ⟨m, hm⟩ := ih
     refine ⟨(if b then 2 ^ s.length else 0) + m, ?_⟩
@@ -656,7 +656,7 @@ theorem mem_cylinder_childCyl_iff {V : List Bool} {x y : Cantor} {i : ℕ} :
       · have hj : k - V.length < i := by omega
         have hget : (childCyl V x i)[k]'hk = x (V.length + (k - V.length)) := by
           simp only [childCyl]
-          rw [List.getElem_append_left (by simp; omega),
+          rw [List.getElem_append_left (by simp only [List.length_append, List.length_ofFn]; omega),
             List.getElem_append_right (by omega)]
           simp only [List.getElem_ofFn]
         rw [hget, ← hagree (k - V.length) hj, Nat.add_sub_cancel' (by omega)]
@@ -984,7 +984,7 @@ theorem pickBluePt_spec {V s : List Bool} (hs : true ∈ s) :
   have hex : ∃ n : ℕ, pickPt n ∈ cylinder V ∧ (markedHeight n).val = binVal s := by
     obtain ⟨x, hxV, ⟨n, hnq, rfl⟩⟩ :=
       (dense_iff_inter_open.mp (dense_Dq q)) (cylinder V) (isOpen_cylinder V) (nonempty_cylinder V)
-    exact ⟨n, hxV, by simp [markedHeight, hnq, q]⟩
+    exact ⟨n, hxV, by simp only [markedHeight, hnq, q]⟩
   simp only [pickBluePt, dite_eq_left hex]
   exact Nat.find_spec hex
 
@@ -1712,7 +1712,7 @@ theorem continuous_graphVal (a : Cantor) (c : ℕ → Bool) (side : Bool) :
       rw [mem_cylinder_iff]
       intro k hk
       have hxV' := (traceStep_spec hx (m - 1) p hp).2
-      have hk' : k < Wword.length := by simp [Wword]; omega
+      have hk' : k < Wword.length := by simp only [List.length_ofFn, Wword]; omega
       have h1 := mem_cylinder_iff.mp hy k hk'
       simp only [Wword, List.getElem_ofFn] at h1
       rw [h1, mem_cylinder_iff.mp hxV' k hk]
@@ -2098,7 +2098,7 @@ theorem codePair_monochromatic (a : Cantor) (c : ℕ → Bool) :
       exact congrArg Prod.fst (openChart_injective hEq)
     have hn_eq : (nodeData a c side p).2.1 = n := by
       by_contra hne
-      exact distinct_orbits_pickPt hne 0 (by simpa using hxn)
+      exact distinct_orbits_pickPt hne 0 (by simpa only [odometerPow_zero] using hxn)
     rw [← hn_eq]
     exact (nodeData_invariants a c side p).2.1
   rcases hn with ⟨x, hx⟩ | ⟨x, hx⟩
@@ -2170,7 +2170,7 @@ theorem measurable_next110 (start : ℕ) : Measurable fun β : Cantor ↦ next11
         ext β
         simp only [mem_preimage, mem_singleton_iff, mem_empty_iff_false, iff_false, next110]
         split_ifs
-        · simp; omega
+        · simp only [ge_iff_le, Option.some.injEq]; omega
         · simp only [not_false_eq_true]
       rw [hEq]; exact MeasurableSet.empty
     · have hEq : (fun β ↦ next110 β start) ⁻¹' {some m} =
@@ -2406,16 +2406,16 @@ private theorem decode_red_step {β : Cantor} {s v : List Bool} {bit : Bool} {ga
     rw [hβ_lt q (by omega)]
     simp only [prescribed, List.append_assoc]
     rw [List.getElem_append_right hq1,
-      List.getElem_append_left (by simp [marker] at hq2 ⊢; omega),
+      List.getElem_append_left (by simp only [List.length_replicate, marker] at hq2 ⊢; omega),
       List.getElem_replicate]
   have hget_off : ∀ j (hj : j < 6),
       β (marker + j) = ([true, true, false, bit, false, false] : List Bool)[j]'hj := by
     intro j hj
     rw [hβ_lt (marker + j) (by omega)]
     simp only [prescribed, List.append_assoc]
-    rw [List.getElem_append_right (by simp [marker]; omega),
-      List.getElem_append_right (by simp [marker]; omega)]
-    have hidx : marker + j - s.length - gap = j := by simp [marker]; omega
+    rw [List.getElem_append_right (by simp only [marker]; omega),
+      List.getElem_append_right (by simp only [List.length_replicate, marker]; omega)]
+    have hidx : marker + j - s.length - gap = j := by simp only [marker]; omega
     simp only [List.length_replicate, hidx]
     change ([true, true, false, bit, false, false] ++ (v ++ [false]))[j]'_ = _
     rw [List.getElem_append_left (by simp; omega)]

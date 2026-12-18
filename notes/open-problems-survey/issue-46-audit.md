@@ -96,10 +96,12 @@ A later pass went through every remaining report in the issue and in the sweep's
 on main. About forty statements were corrected in place, among them TBE-OP-0220, 0625, 1248, 1725,
 1817, 2271, 2405, 2624, 2954, 2995, 3024, 3365, 3383, 3844, 4045, 4056, 4236, 4714, 4740 and 4742.
 Resolved problems keep their statements. TBE-OP-1957, 3999 and 4245 depend on a slip, so their notes
-now say how each differs from the source, and follow-ups 11259, 11262 and 11266 state the source's
-form. Follow-ups 11260, 11261, 11263, 11264 and 11265 give the probably intended form of questions
+now say how each differs from the source, and follow-ups 11263, 11267 and 11268 state the source's
+form. Follow-ups 11265, 11264, 11266, 11262 and 11269 give the probably intended form of questions
 that are trivial as printed (3685, 2889, 3780, 1229, 4307). Findings that need a source not
 available to that pass are recorded as unchecked in each entry's notes.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The section "Final disposition" was added by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.

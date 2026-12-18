@@ -427,7 +427,7 @@ theorem no_four_walks (r : V) (f : Fin 4 → ℕ → V) (hr : ∀ i, f i 0 = r)
       omega
   have hs (i : Fin 4) {k : ℕ} (hk : k ≤ 8) : safe t (f i k) := by
     have := hbound i hk
-    dsimp [safe, t]
+    dsimp only [safe, t]
     omega
   have hgmem (i : Fin 4) : word (g i) 8 ∈ walks (shift t r) 8 := by
     have := word_mem (g i) (k := 8) le_rfl
@@ -454,7 +454,7 @@ theorem no_four_walks (r : V) (f : Fin 4 → ℕ → V) (hr : ∀ i, f i 0 = r)
       rw [ev _ hp₁, ev _ hp₁, ev _ hp₂, ev _ hp₃]
       rcases ht i j hij p hp with h | h | h
       · exact Or.inl (fun heq ↦ h (shift_inj (hs i (by omega)) (hs j (by omega)) heq))
-      · exact Or.inr (Or.inl (by simp [g, h, shift]))
+      · exact Or.inr (Or.inl (by simp only [shift, h, g]))
       · exact Or.inr (Or.inr (congrArg (shift t) h))
   have hcheck := computed_shift r
   change obstructed (shift t r) = true at hcheck
@@ -712,7 +712,7 @@ theorem two_step (h0 : ∀ n k, 0 ≤ x n k) (h2 : ∀ n k, x n k ≤ 2)
   rcases abs_le.1 hk with ⟨hl, hu⟩
   have : k = k' - 1 ∨ k = k' ∨ k = k' + 1 := by omega
   rcases this with rfl | rfl | rfl
-  · have hc := os (k' - 1 + 1) (by simp)
+  · have hc := os (k' - 1 + 1) (by simp only [sub_add_cancel, sub_self, abs_zero, zero_le_one])
     -- `x (n+1) (k'-2) ≤ 2`, `x (n+1) (k'-1) ≤ 16 x`, `x (n+1) k' ≤ 16 x`
     have e1 : 4 * x (n + 1) (k' - 1 - 1) * x (n + 1) (k' - 1) ≤ 8 * (16 * x n k') := by
       nlinarith [mul_le_mul_of_nonneg_left hb a]
@@ -751,7 +751,7 @@ theorem spread_of_small (h0 : ∀ n k, 0 ≤ x n k) (h2 : ∀ n k, x n k ≤ 2)
       · exact ⟨k + 1, abs_le.2 ⟨by omega, by omega⟩, abs_le.2 ⟨by omega, by omega⟩⟩
       · by_cases h3 : (j : ℤ) + 1 ≤ k - k₀
         · exact ⟨k - 1, abs_le.2 ⟨by omega, by omega⟩, abs_le.2 ⟨by omega, by omega⟩⟩
-        · exact ⟨k, abs_le.2 ⟨by omega, by omega⟩, by simp⟩
+        · exact ⟨k, abs_le.2 ⟨by omega, by omega⟩, by simp only [sub_self, abs_zero, zero_le_one]⟩
     have hx := ih k' hk'₀
     have hx0 := h0 (n₀ + 2 * j) k'
     have hts := two_step h0 h2 hrec (n := n₀ + 2 * j) hkk'
@@ -881,7 +881,7 @@ private theorem label_cut {u : ℕ → ℝ} (hu : StrictMono u) (x : ℝ) (n : �
   constructor
   · intro hx
     have he : ∃ k, x < u k := ⟨n, hx⟩
-    exact ⟨Nat.find he, Nat.find_min' he hx, by simp [label, he]⟩
+    exact ⟨Nat.find he, Nat.find_min' he hx, by simp only [label, he, ↓reduceDIte]⟩
   · rintro ⟨k, hk, hh⟩
     exact (label_some.mp hh).1.trans_le (hu.monotone hk)
 
@@ -1058,11 +1058,11 @@ theorem isOpenMap_of_continuous_surjective {H : Type*} [Group H] [TopologicalSpa
     · filter_upwards [this] with h hh t using hh t (mem_univ t)
     intro t _
     have hc : Continuous fun p : H × Circle ↦ ψ p.2 * p.1 * (ψ p.2)⁻¹ := by fun_prop
-    exact hc.continuousAt.preimage_mem_nhds (by simpa using hV)
+    exact hc.continuousAt.preimage_mem_nhds (by simpa only [mul_one, mul_inv_cancel] using hV)
   have hconj : ∀ (t : Circle) (z : ℂ), φ (trans (t * z)) = ψ t * φ (trans z) * (ψ t)⁻¹ := by
     intro t z
     rw [← rot_mul_trans_mul_rot_inv]
-    simp [hψdef, map_mul, map_inv]
+    simp only [map_mul, map_inv, hψdef]
   -- the image of the translation by `1` lies in every neighbourhood of `1`
   have hii : ∀ V ∈ 𝓝 (1 : H), φ (trans 1) ∈ V := by
     intro V hV
@@ -1131,7 +1131,7 @@ theorem isOpenMap_of_continuous_surjective {H : Type*} [Group H] [TopologicalSpa
   have : φ '' {g : PlaneMotion | ‖g.z‖ ≤ 1} = univ := by
     refine eq_univ_of_forall fun h ↦ ?_
     obtain ⟨g, rfl⟩ := hs h
-    refine ⟨rot g.r, by simp, ?_⟩
+    refine ⟨rot g.r, by simp only [mem_ofPred_eq, rot_z, norm_zero, zero_le_one], ?_⟩
     conv_rhs => rw [eq_trans_mul_rot g]
     rw [map_mul, hall, one_mul]
   rw [this]

@@ -557,7 +557,7 @@ noncomputable def clopenInd {K : Type} [TopologicalSpace K]
       simp only [hy, indicator_of_mem, hx]
     · filter_upwards [hU.1.isOpen_compl.mem_nhds hx] with y hy
       have hy' : y ∉ U := hy
-      simp [hx, hy']⟩
+      simp only [hy', not_false_eq_true, indicator_of_notMem, hx]⟩
 
 @[simp]
 lemma clopenInd_apply {K : Type} [TopologicalSpace K]
@@ -1099,7 +1099,7 @@ lemma mu_eq_of_data_eq (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
     rw [hformula φ₁, hformula φ₂, hatom, hweight]
   by_cases hinf : ∞ ∈ U
   · have hcompl : φ₁.mu Uᶜ hU.compl = φ₂.mu Uᶜ hU.compl :=
-      hnotMem Uᶜ hU.compl (by simp [hinf])
+      hnotMem Uᶜ hU.compl (by simp only [mem_compl_iff, hinf, not_true_eq_false, not_false_eq_true])
     have h1 := φ₁.mu_compl hU
     have h2 := φ₂.mu_compl hU
     linarith
@@ -1193,9 +1193,9 @@ lemma eq_of_mu_eq (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
     congr 1
     exact hmu (D i) (hDcl i)
   have h1 : |φ₁.toFun (f - g)| ≤ M₁ * ε :=
-    hM₁ (f - g) ε (le_of_lt hε) (fun y => by simpa using hfg y)
+    hM₁ (f - g) ε (le_of_lt hε) (fun y => by simpa only [ContinuousMap.sub_apply] using hfg y)
   have h2 : |φ₂.toFun (f - g)| ≤ M₂ * ε :=
-    hM₂ (f - g) ε (le_of_lt hε) (fun y => by simpa using hfg y)
+    hM₂ (f - g) ε (le_of_lt hε) (fun y => by simpa only [ContinuousMap.sub_apply] using hfg y)
   have heq : φ₁.toFun f - φ₂.toFun f = φ₁.toFun (f - g) - φ₂.toFun (f - g) := by
     rw [φ₁.map_sub, φ₂.map_sub, hge]
     ring
@@ -1475,14 +1475,14 @@ private theorem scale_pos (n : ℕ) : 0 < scale n := by unfold scale; positivity
 
 private def grid : AddSubgroup Seq where
   carrier := {f | ∀ n : ℕ, scale n * f n ∈ range ((↑) : ℤ → ℝ)}
-  zero_mem' n := ⟨0, by simp⟩
+  zero_mem' n := ⟨0, by simp only [Int.cast_zero, ContinuousMap.zero_apply, mul_zero]⟩
   add_mem' {f g} hf hg n := by
     obtain ⟨k, hk⟩ := hf n
     obtain ⟨l, hl⟩ := hg n
-    exact ⟨k + l, by simp [hk, hl, mul_add]⟩
+    exact ⟨k + l, by simp only [Int.cast_add, hk, hl, ContinuousMap.add_apply, mul_add]⟩
   neg_mem' {f} hf n := by
     obtain ⟨k, hk⟩ := hf n
-    exact ⟨-k, by simp [hk]⟩
+    exact ⟨-k, by simp only [Int.cast_neg, hk, ContinuousMap.neg_apply, mul_neg]⟩
 
 private abbrev X := ↥grid
 
@@ -1517,7 +1517,7 @@ private theorem coord_gap (x y : X) (n : ℕ) (h : x.val n ≠ y.val n) :
     omega
   have hreal : (1 : ℝ) ≤ |(i : ℝ) - (j : ℝ)| := by exact_mod_cast habs
   rw [hi, hj, ← mul_sub, abs_mul, abs_of_pos (scale_pos n)] at hreal
-  exact ((div_le_iff₀ (scale_pos n)).mpr (by simpa [Real.dist_eq, mul_comm] using hreal)).trans
+  exact ((div_le_iff₀ (scale_pos n)).mpr (by simpa only [Real.dist_eq, mul_comm] using hreal)).trans
     (ContinuousMap.dist_apply_le_dist (n : OnePoint ℕ) (f := x.val) (g := y.val))
 
 private theorem separated : IsTotallyDDisconnected X := by
@@ -1823,7 +1823,7 @@ theorem stronglyZeroDimensional (b : Bool) : StronglyZeroDimensional (Point b) :
       exact ⟨r, hr, fun x hx ↦ by simpa [V, hS x hx] using mt ht.mpr h⟩
     · apply open_iff_tip.mpr
       intro h
-      exact ⟨r, hr, fun x hx ↦ by simpa [V, hS x hx] using ht.mp h⟩
+      exact ⟨r, hr, fun x hx ↦ by simpa only [mem_ofPred_eq, hS x hx, ↓reduceIte, V] using ht.mp h⟩
   · intro x hx
     change (if x ∈ S then i tip else i x) = j at hx
     split at hx
@@ -1842,7 +1842,7 @@ theorem not_separableSpace (b : Bool) : ¬ TopologicalSpace.SeparableSpace (Poin
   exact (not_countable (α := Label)) (Function.Injective.countable
     (f := fun a : Label ↦ (⟨node 0 a, h a⟩ : D)) (by
       intro a c e
-      simpa using congrArg Subtype.val e))
+      simpa only [node.injEq, true_and] using congrArg Subtype.val e))
 
 /-- Points preferred over the specified node, including the tip and every deeper level. -/
 def earlier {b : Bool} (n : ℕ) (a : Label) : Set (Point b) :=
@@ -2136,7 +2136,7 @@ private lemma t1Space_counterGroup : T1Space CounterGroup := by
   obtain ⟨a₀, ha₀, hnot⟩ := exists_posCone_not_dominated ((x⁻¹ * y).toFinsupp n₀)
   refine ⟨{g | x⁻¹ * g ∈ basicNhd {n₀} (fun _ => a₀)},
     isOpen_translate_basicNhd x {n₀} (fun _ => a₀) (fun _ _ => ha₀),
-    by simpa using one_mem_basicNhd {n₀} (fun _ => a₀), ?_⟩
+    by simpa only [mem_ofPred_eq, inv_mul_cancel] using one_mem_basicNhd { n₀ } (fun _ => a₀), ?_⟩
   intro hy
   rcases hy n₀ (Finset.mem_singleton_self n₀) with h0 | hpos
   · exact hn₀ h0
@@ -2157,7 +2157,7 @@ private lemma open_inter_nonempty {W₁ W₂ : Set CounterGroup}
       1 + max (x₁.toFinsupp n k + a₁ n k) (x₂.toFinsupp n k + a₂ n k)
     else 0
   let z : CounterGroup := ⟨Finsupp.onFinset F f (fun n hn => by
-    by_contra hnF; exact hn (by simp [f, hnF]))⟩
+    by_contra hnF; exact hn (by simp only [hnF, ↓reduceIte, f]))⟩
   have hz_eval : ∀ n ∈ F, z.toFinsupp n = fun k =>
       1 + max (x₁.toFinsupp n k + a₁ n k) (x₂.toFinsupp n k + a₂ n k) := fun n hn => by
     change f n = _
@@ -2242,7 +2242,7 @@ private lemma not_leftMeager_counterGroup :
   choose b _ hdom using hchoose
   let f : ℕ → ℕ → ℤ := fun n => if n ∈ F then b n else 0
   let z : CounterGroup := ⟨Finsupp.onFinset F f (fun n hn => by
-    by_contra hnF; exact hn (by simp [f, hnF]))⟩
+    by_contra hnF; exact hn (by simp only [hnF, ↓reduceIte, f]))⟩
   obtain ⟨gA, hgA, c, hc, hzeq⟩ := hcov z
   have hu : x₀⁻¹ * gA ∈ basicNhd F a := by
     intro n hn
@@ -2388,7 +2388,7 @@ lemma isCountableSupp_add {b₁ b₂ : ℝ → ℝ}
   refine (h₁.union h₂).mono fun r hr => ?_
   by_contra h
   simp only [mem_union, mem_ofPred_eq, not_or, not_not] at h
-  exact hr (by simp [h.1, h.2])
+  exact hr (by simp only [Pi.add_apply, h.1, h.2, add_zero])
 
 lemma isCountableSupp_neg {b : ℝ → ℝ} (h : IsCountableSupp b) : IsCountableSupp (-b) := by
   refine h.mono fun r hr => ?_
@@ -2468,7 +2468,7 @@ structure TSub where
   prop : InT val
 
 instance : CommGroup TSub where
-  one := ⟨0, ⟨0, 0, isCountableSupp_zero, by ext; simp⟩⟩
+  one := ⟨0, ⟨0, 0, isCountableSupp_zero, by ext; simp only [Pi.zero_apply, add_zero]⟩⟩
   mul t₁ t₂ := ⟨t₁.val + t₂.val, by
     rcases t₁.prop with ⟨s₁, b₁, hb₁, h₁⟩
     rcases t₂.prop with ⟨s₂, b₂, hb₂, h₂⟩
@@ -2513,7 +2513,7 @@ instance : CommGroup CodH where
 def projHom : DomG →* CodH where
   toFun g := ⟨g.1.val + g.2.1.val, ⟨fun r => g.1.val + g.2.2.val r, by
     rcases g.2.2.prop with ⟨q, b, hb, ha⟩
-    exact ⟨g.1.val + (q : ℝ), b, hb, by ext r; simp [ha]; ring⟩⟩⟩
+    exact ⟨g.1.val + (q : ℝ), b, hb, by ext r; simp only [ha]; ring⟩⟩⟩
   map_one' := CodH.ext (by change (0 : ℝ) + 0 = 0; ring)
     (TSub.ext (by ext r; change (0 : ℝ) + 0 = 0; ring))
   map_mul' g₁ g₂ := CodH.ext (by change (g₁.1.val + g₂.1.val) + (g₁.2.1.val + g₂.2.1.val) =
@@ -2526,7 +2526,7 @@ def projHom : DomG →* CodH where
 
 private lemma surjective_projHom : Function.Surjective projHom := by
   rintro ⟨u, ⟨t, ⟨s, b, hb, rfl⟩⟩⟩
-  refine ⟨(⟨s⟩, ⟨u - s⟩, ⟨b, ⟨0, b, hb, by ext r; simp⟩⟩), ?_⟩
+  refine ⟨(⟨s⟩, ⟨u - s⟩, ⟨b, ⟨0, b, hb, by ext r; simp only [Rat.cast_zero, zero_add]⟩⟩), ?_⟩
   exact CodH.ext (by change s + (u - s) = u; ring) (TSub.ext (by ext r; rfl))
 
 /-- Equip `CodH` with the quotient topology coinduced by `projHom`. -/
@@ -2707,7 +2707,7 @@ private lemma hausdorffNumber_domG_le : hausdorffNumber DomG ≤ ℵ₀ := by
   have hV1 : ∀ n, (1 : DomG) ∈ V n := fun n =>
     ⟨⟨le_rfl, by positivity⟩, ⟨le_rfl, by positivity⟩,
      fun r _ => by change |(0 : ℝ)| < ε / 2; rw [abs_zero]; positivity⟩
-  refine ⟨range V, mk_range_le.trans (by simp), ?_, ?_⟩
+  refine ⟨range V, mk_range_le.trans (by simp only [mk_eq_aleph0, Std.le_refl]), ?_, ?_⟩
   · rintro _ ⟨n, rfl⟩
     exact ⟨hVopen n, hV1 n⟩
   · intro z hz
@@ -2810,7 +2810,7 @@ private lemma hausdorffNumber_codH_nonempty :
       isParatopologicalGroup_codH.comp (continuous_const.prodMk continuous_id)
     let V : Set CodH := O₁ ∩ (fun x : CodH => z * x) ⁻¹' O₂
     have hVo : IsOpen V := hO₁.inter (hO₂.preimage hmul_cont)
-    have hV1 : (1 : CodH) ∈ V := ⟨h1O₁, by simpa using hzO₂⟩
+    have hV1 : (1 : CodH) ∈ V := ⟨h1O₁, by simpa only [mem_preimage, mul_one] using hzO₂⟩
     rcases mem_iInter₂.mp hz V ⟨hVo, hV1⟩ with ⟨x, hxV, y, hyV, hzeq⟩
     have hxO₁ : x ∈ O₁ := hxV.1
     have hxO₂ : x ∈ O₂ := by
@@ -2834,7 +2834,7 @@ private lemma not_hausdorffNumber_codH_le_aleph0 : ¬ hausdorffNumber CodH ≤ �
   have h𝒱count : 𝒱.Countable := Cardinal.mk_le_aleph0_iff.mp (h𝒱card.trans hle)
   have hchoose : ∀ V : 𝒱, ∃ (ε : ℝ) (F : Finset ℝ), 0 < ε ∧ domBox ε F ⊆ projHom ⁻¹' V.val :=
     fun V => exists_domBox_subset ((h𝒱open V.val V.property).1.preimage continuous_projHom)
-      (by simpa [map_one] using (h𝒱open V.val V.property).2)
+      (by simpa only [mem_preimage, map_one] using (h𝒱open V.val V.property).2)
   choose εV FV hεV hBV using hchoose
   let F : Set ℝ := ⋃ V : 𝒱, (FV V : Set ℝ)
   have : Countable 𝒱 := h𝒱count.to_subtype
@@ -2843,7 +2843,7 @@ private lemma not_hausdorffNumber_codH_le_aleph0 : ¬ hausdorffNumber CodH ≤ �
   have hbStar : IsCountableSupp bStar := by
     refine hFcount.mono fun r hr => ?_
     by_contra hrF
-    exact hr (by simp [bStar, hrF])
+    exact hr (by simp only [hrF, ↓reduceIte, bStar])
   let zStar : CodH := ⟨0, ⟨fun r => Real.sqrt 2 + bStar r, ⟨Real.sqrt 2, bStar, hbStar, rfl⟩⟩⟩
   have hzNotU : zStar ∉ U := by
     rintro ⟨g, hgW₀, hge⟩
@@ -3053,7 +3053,7 @@ variable {s t : List Bool} {b c : ℕ → Bool}
     · exact lt_of_le_of_ne hle fun he => hne (Encodable.encode_injective he)
     · exact absurd (Pt.str.inj h).symm hne
   · intro h
-    exact ⟨fun he => by subst he; exact lt_irrefl _ h, by simp [h.le]⟩
+    exact ⟨fun he => by subst he; exact lt_irrefl _ h, by simp only [h.le, ↓reduceIte]⟩
 
 @[simp] theorem str_mem_rayR_str :
     Pt.str t ∈ rayR (.str s) ↔ Encodable.encode s < Encodable.encode t := by
@@ -3065,7 +3065,7 @@ variable {s t : List Bool} {b c : ℕ → Bool}
     · exact lt_of_le_of_ne hle fun he => hne (Encodable.encode_injective he).symm
     · exact absurd (Pt.str.inj h) hne
   · intro h
-    exact ⟨fun he => by subst he; exact lt_irrefl _ h, by simp [h.le]⟩
+    exact ⟨fun he => by subst he; exact lt_irrefl _ h, by simp only [h.le, ↓reduceIte]⟩
 
 @[simp] theorem br_mem_rayL_str : Pt.br c ∈ rayL (.str s) ↔ IsPre s c := by
   classical
@@ -3106,7 +3106,7 @@ variable {s t : List Bool} {b c : ℕ → Bool}
     · exact lt_of_le_of_ne hle fun he => hne (toLex.injective he)
     · exact absurd (Pt.br.inj h).symm hne
   · intro h
-    exact ⟨fun he => by subst he; exact lt_irrefl _ h, by simp [h.le]⟩
+    exact ⟨fun he => by subst he; exact lt_irrefl _ h, by simp only [h.le, ↓reduceIte]⟩
 
 @[simp] theorem br_mem_rayR_br : Pt.br c ∈ rayR (.br b) ↔ toLex b < toLex c := by
   classical
@@ -3117,7 +3117,7 @@ variable {s t : List Bool} {b c : ℕ → Bool}
     · exact lt_of_le_of_ne hle fun he => hne (toLex.injective he).symm
     · exact absurd (Pt.br.inj h) hne
   · intro h
-    exact ⟨fun he => by subst he; exact lt_irrefl _ h, by simp [h.le]⟩
+    exact ⟨fun he => by subst he; exact lt_irrefl _ h, by simp only [h.le, ↓reduceIte]⟩
 
 end rays
 

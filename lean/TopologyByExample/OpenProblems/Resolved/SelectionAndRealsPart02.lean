@@ -115,13 +115,13 @@ private lemma cyl_nil : cyl [] = univ := by
 private lemma cyl_antitone_prefix {s t : List Bool} (h : s <+: t) : cyl t ⊆ cyl s := by
   obtain ⟨u, rfl⟩ := h
   intro x hx i hi
-  have hi' : i < (s ++ u).length := by simp; omega
+  have hi' : i < (s ++ u).length := by simp only [List.length_append]; omega
   simpa only [List.getElem_append_left hi] using hx i hi'
 
 private lemma prefix_takeSeq_of_mem_cyl {s : List Bool} {x : Cantor} {n : ℕ}
     (hx : x ∈ cyl s) (hn : s.length ≤ n) : s <+: takeSeq x n := by
   rw [List.prefix_iff_getElem]
-  refine ⟨by simpa [takeSeq_length] using hn, fun i hi => ?_⟩
+  refine ⟨by simpa only [takeSeq_length] using hn, fun i hi => ?_⟩
   rw [takeSeq_getElem]
   exact (hx i hi).symm
 
@@ -291,7 +291,7 @@ private lemma eq_of_val_eq_of_notMem_eventuallyConst {x y : Cantor}
   have hn : x n ≠ y n := Nat.find_spec hex
   have hlt : ∀ i < n, x i = y i := fun i hi =>
     by_contra fun h => Nat.find_min hex hi h
-  have hblk : blk x 0 n = blk y 0 n := blk_eq_iff.2 (by simpa using hlt)
+  have hblk : blk x 0 n = blk y 0 n := blk_eq_iff.2 (by simpa only [zero_add] using hlt)
   have hsplit := (summable_term x).sum_add_tsum_nat_add (n + 1)
   have hsum : ∑ i ∈ Finset.range (n + 1), term i (x i) =
       (blk x 0 (n + 1) : ℝ) / 2 ^ (n + 1) := partialSum_eq x (n + 1)
@@ -721,7 +721,7 @@ private lemma exists_mem_cyl_inter_good_notMem {I : Type} {C : I → Set Cantor}
     have hr' : n ≤ (q r).word.length := hr
     have hpre : takeSeq x n <+: (q r).word := by
       rw [List.prefix_iff_getElem]
-      refine ⟨by simpa [takeSeq_length] using hr', fun k hk => ?_⟩
+      refine ⟨by simpa only [takeSeq_length] using hr', fun k hk => ?_⟩
       rw [takeSeq_getElem]
       exact hx_cyl r k (by rw [takeSeq_length] at hk; exact lt_of_lt_of_le hk hr')
     obtain ⟨y, hy1, hy2⟩ := (q r).nonempty
@@ -1017,8 +1017,8 @@ public theorem disproved : ¬ CofCovMeagreCanBeCountable := by
     · intro s _
       let x₀ : Cantor := fun i => if h : i < s.length then s[i] else false
       let x₁ : Cantor := fun i => if h : i < s.length then s[i] else true
-      refine ⟨x₀, ⟨fun i hi => by simp [x₀, hi], trivial⟩,
-        x₁, ⟨fun i hi => by simp [x₁, hi], trivial⟩, ?_⟩
+      refine ⟨x₀, ⟨fun i hi => by simp only [hi, ↓reduceDIte, x₀], trivial⟩,
+        x₁, ⟨fun i hi => by simp only [hi, ↓reduceDIte, x₁], trivial⟩, ?_⟩
       intro heq
       have h := congr_fun heq s.length
       simp only [lt_self_iff_false, ↓reduceDIte, Bool.false_eq_true, x₀, x₁] at h
@@ -1029,7 +1029,7 @@ public theorem disproved : ¬ CofCovMeagreCanBeCountable := by
         interior_maximal (fun x hx => hall x ⟨hx, trivial⟩) (isOpen_cyl s)
       rw [← (hC_closed i).closure_eq, hC_nwd i] at hsub
       let x₀ : Cantor := fun k => if h : k < s.length then s[k] else false
-      exact hsub (show x₀ ∈ cyl s from fun k hk => by simp [x₀, hk])
+      exact hsub (show x₀ ∈ cyl s from fun k hk => by simp only [hk, ↓reduceDIte, x₀])
   -- Inductively shrink good sets to avoid `I_n n`
   have hstep : ∀ (n : ℕ) (Q : {Q : Set Cantor // IsGood C Q}),
       ∃ P : {P : Set Cantor // IsGood C P},

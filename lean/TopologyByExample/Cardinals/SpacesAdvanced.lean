@@ -1053,12 +1053,12 @@ open scoped SorgenfreyLine
 noncomputable def sorgenfreySubset (κ : Cardinal.{0}) (hκ : κ ≤ Cardinal.continuum) :
     Set ℝₗ :=
   (Cardinal.le_mk_iff_exists_set.mp
-    (show κ ≤ #ℝₗ by simpa [SorgenfreyLine, Cardinal.mk_real] using hκ)).choose
+    (show κ ≤ #ℝₗ by simpa only [SorgenfreyLine, mk_real] using hκ)).choose
 
 theorem mk_sorgenfreySubset {κ : Cardinal.{0}} (hκ : κ ≤ Cardinal.continuum) :
     #(sorgenfreySubset κ hκ) = κ :=
   (Cardinal.le_mk_iff_exists_set.mp
-    (show κ ≤ #ℝₗ by simpa [SorgenfreyLine, Cardinal.mk_real] using hκ)).choose_spec
+    (show κ ≤ #ℝₗ by simpa only [SorgenfreyLine, mk_real] using hκ)).choose_spec
 
 /-- Carrier of `SorgenfreySub κ`: `ℚ` together with a `κ`-sized subset of `ℝₗ`. -/
 noncomputable def sorgenfreySubCarrier (κ : Cardinal.{0}) (hκ : κ ≤ Cardinal.continuum) :
@@ -1162,12 +1162,12 @@ end SorgenfreySub
 /-- Chosen subset of `ℝ` of cardinality `κ` for `κ ≤ 𝔠`. -/
 noncomputable def realSubset (κ : Cardinal.{0}) (hκ : κ ≤ Cardinal.continuum) : Set ℝ :=
   (Cardinal.le_mk_iff_exists_set.mp
-    (show κ ≤ #ℝ by simpa [Cardinal.mk_real] using hκ)).choose
+    (show κ ≤ #ℝ by simpa only [mk_real] using hκ)).choose
 
 theorem mk_realSubset {κ : Cardinal.{0}} (hκ : κ ≤ Cardinal.continuum) :
     #(realSubset κ hκ) = κ :=
   (Cardinal.le_mk_iff_exists_set.mp
-    (show κ ≤ #ℝ by simpa [Cardinal.mk_real] using hκ)).choose_spec
+    (show κ ≤ #ℝ by simpa only [mk_real] using hκ)).choose_spec
 
 /-- The countable dense set of rational points in the open upper half-plane of `Niemytzki`. -/
 noncomputable def niemytzkiRatUpper : Set Niemytzki :=
@@ -1494,7 +1494,7 @@ private theorem sep_pt_ofN (b : Niemytzki) :
         intro hEq
         apply hp.2
         exact Finset.mem_coe.mpr (Finset.mem_singleton.mpr
-          (indepRealEquiv.injective (by simpa using hEq)))
+          (indepRealEquiv.injective (by simpa only [Equiv.apply_symm_apply] using hEq)))
       exact Or.inr ⟨Niemytzki.axisPt (indepRealEquiv p),
         mem_iUnion₂.mpr ⟨indepRealEquiv p, hpx, mem_insert _ _⟩, rfl⟩
     · rw [Set.disjoint_left]
@@ -1721,7 +1721,7 @@ theorem character_eq :
     · have h1 : q = Niemytzki.axisPt (indepRealEquiv p) := ofN_injective hqp
       subst h1
       rcases hqW with hnotax | ⟨x, ⟨r, hrs, rfl⟩, hxEq⟩
-      · exact hnotax (by simp [Niemytzki.axis])
+      · exact hnotax (by simp only [Niemytzki.axis, mem_ofPred_eq, Niemytzki.toPlane_axisPt])
       · have h2 := congrArg (fun v : Niemytzki ↦ v.toPlane.1) hxEq
         have hrp : r = p := indepRealEquiv.injective (by simpa using h2)
         exact mem_iInter₂.mp hpN s (Finset.mem_singleton_self s) (hrp ▸ hrs)

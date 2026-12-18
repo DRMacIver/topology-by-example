@@ -114,7 +114,14 @@ witnesses are computed and have no Lean certificates.
    - For *Non-Hausdorff & Domain Theory*, *Polish Spaces* and *Homeomorphism Groups*, pursue the remaining cases using operator transfers, textbook theorems (`tools/lean_index.py harvest`) and targeted ZFC or conditional constructions. Promote *Non-Hausdorff & Domain Theory* when ready.
 3. **Open Problems desk & forcing extensions:** Continue accepting and producing kernel-verified solutions in `lean/TopologyByExample/OpenProblems/Solutions/` + `data/open-problems/solutions/`, expanding `TopologyByExample/Forcing/` to fill remaining simultaneous-satisfiability cells in *Set Theory by Example* (73 / 330 remaining) and support Type C independence proofs.
 4. **Tier-2 textbook bridges:** Prove `Bridge.lean` equivalences in `lean/Textbooks/Engelking/` and `Halbeisen/` on demand whenever harvesting a theorem resolves a study candidate or open problem.
-5. **Partial-profile policy:** Continue prioritising study-relevant coordinates for new spaces without forcing full-grid settlement; leave missing facts honestly as "currently unknown" and distinguish researched open problems from unformalised gaps.
+5. **Lipham spaces under V = L (owner, 2026-12-18; first pass done, paused):** groundwork for a
+   complete theory of nondegenerate T1 biconnected spaces without a dispersion point, using ZFC
+   and the formalised consequences of V = L. Every free unit literal is settled except
+   `uniquely-homogeneous` (TBE-OP-11259) and the four properties the owner excluded; about 13,100
+   pairs remain open, clustered on compactness and countability hubs. State, obstructions and
+   next steps: [the programme note](lipham-spaces-study/vl-programme.md). Next: pick an owner-chosen
+   pair subset; countable Hausdorff examples; lemma KL (TBE-OP-5173).
+6. **Partial-profile policy:** Continue prioritising study-relevant coordinates for new spaces without forcing full-grid settlement; leave missing facts honestly as "currently unknown" and distinguish researched open problems from unformalised gaps.
 
 ### Later plans
 

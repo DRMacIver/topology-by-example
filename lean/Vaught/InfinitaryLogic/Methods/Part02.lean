@@ -662,7 +662,7 @@ theorem relInst_congr (hsc : HenkinComplete U S) {l : ℕ} (R : L.Relations l) (
     by_cases hk : k < l
     · have key := HenkinComplete.rel_congr hsc l R
         (fun i : Fin l => if (i : ℕ) < k then g' i else g i) ⟨k, hk⟩ (g' ⟨k, hk⟩) ih
-        (by simpa using h ⟨k, hk⟩)
+        (by simpa only [lt_self_iff_false, ↓reduceIte] using h ⟨k, hk⟩)
       have hupd : Function.update (fun i : Fin l => if (i : ℕ) < k then g' i else g i)
             (⟨k, hk⟩ : Fin l) (g' ⟨k, hk⟩)
             = (fun i : Fin l => if (i : ℕ) < k + 1 then g' i else g i) := by
@@ -4290,7 +4290,7 @@ theorem Term.realize_eq_of_eq_on_varFinset {L' : Language} {M' : Type} [L'.Struc
     ∀ t : L'.Term α, (∀ x ∈ t.varFinset, v x = w x) → t.realize v = t.realize w := by
   intro t
   induction t with
-  | var i => intro h; exact h i (by simp [Term.varFinset])
+  | var i => intro h; exact h i (by simp only [varFinset, Finset.mem_singleton])
   | func f ts ih =>
     intro h
     simp only [Term.realize]

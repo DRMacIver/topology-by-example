@@ -159,7 +159,7 @@ theorem rothberger_isGδ_of_cardinal_lt_boundingNumber {Y C : Set (ℕ → ℤ)}
     ∃ G : Set (ℕ → ℤ), IsGδ G ∧ C = Y ∩ G := by
   classical
   by_cases hCe : C = ∅
-  · exact ⟨∅, isOpen_empty.isGδ, by simp [hCe]⟩
+  · exact ⟨∅, isOpen_empty.isGδ, by simp only [hCe, empty_subset, inf_of_le_right]⟩
   -- Enumerate `C` with every element repeated infinitely often: `e (Nat.pair i j) = c i`.
   have hCne : C.Nonempty := ne_empty_iff_nonempty.mp hCe
   have : Countable C := hC.to_subtype
@@ -312,7 +312,7 @@ theorem domSeq_dom (α : Iio boundingNumber.ord) (s : Finset (Iio boundingNumber
           have : c β = 0 := by simp only [Finsupp.onFinset_apply, h, ↓reduceIte, c]
           exact Finsupp.mem_support_iff.mp hβ this
         exact Finset.mem_map.mpr ⟨⟨β.val, hmem⟩, Finset.mem_attach _ _, rfl⟩) _
-        (fun _ _ ↦ by simp)
+        (fun _ _ ↦ by simp only [CharP.cast_eq_zero, zero_mul])
     rw [h1, Finset.sum_map, ← Finset.sum_attach s (fun β ↦ (k β : ℤ) * domSeq β n)]
     refine Finset.sum_congr rfl fun x _ ↦ ?_
     have hemb : (emb x).val = x.val := rfl
@@ -351,7 +351,7 @@ def amzGroup : AddSubgroup (ℕ → ℤ) :=
 
 theorem domSeq_mem_amzGroup (α : Iio boundingNumber.ord) : domSeq α ∈ amzGroup := by
   refine AddSubgroup.mem_sup_right ?_
-  exact ⟨Finsupp.single α 1, by simp⟩
+  exact ⟨Finsupp.single α 1, by simp only [Finsupp.linearCombination_single, one_smul]⟩
 
 theorem finSuppSubgroup_le_amzGroup : finSuppSubgroup ≤ amzGroup :=
   le_sup_left
@@ -620,7 +620,7 @@ theorem amzGroup_isLambdaSet (C : Set amzGroup) (hC : C.Countable) : IsGδ C := 
               cA] using Finsupp.mem_support_iff.mp hβ
           exact Finset.mem_map.mpr
             ⟨⟨β.val, Finsupp.mem_support_iff.mpr hc0⟩, Finset.mem_attach _ _, rfl⟩) _
-          (fun _ _ ↦ by simp)
+          (fun _ _ ↦ by simp only [zero_mul])
       change (cA.sum fun β v ↦ v * domSeq β.val n) = ∑ β ∈ c.support, c β * domSeq β n
       rw [h1, Finset.sum_map, ← Finset.sum_attach c.support (fun β ↦ c β * domSeq β n)]
       refine Finset.sum_congr rfl fun x _ ↦ by
@@ -849,7 +849,7 @@ theorem amzGroup_not_locallyPrecompact :
     rw [← hW₀eq]
     exact hsub₀ fun i hi ↦ by
       have him : i ≠ m := fun h ↦ hm_not (h ▸ hi)
-      simpa [zx, z, him] using (hV₀ i hi).2
+      simpa only [him, ↓reduceIte, Pi.zero_apply, z, zx] using (hV₀ i hi).2
   obtain ⟨a, haF, v, hvV, hEq⟩ := mem_iUnion₂.mp (hF hzxU)
   have hm_eq : a.val m + v.val m = k := by
     have h1 := congrArg (fun w : amzGroup ↦ w.val m) hEq
@@ -881,7 +881,7 @@ theorem exists_homeo_sub_id_uncountable {G : Type*} [TopologicalSpace G] [AddGro
         refine AddSubgroup.closure_induction (p := fun y _ ↦ y ∈ ⋃ l : List (S ⊕ S),
             {(l.map fun s ↦ Sum.elim Subtype.val (fun z ↦ -z.val) s).sum})
           (fun y hy ↦ mem_iUnion.mpr ⟨[Sum.inl ⟨y, hy⟩], by simp⟩)
-          (mem_iUnion.mpr ⟨[], by simp⟩)
+          (mem_iUnion.mpr ⟨[], by simp only [List.map_nil, List.sum_nil, mem_singleton_iff]⟩)
           (fun a b _ _ iha ihb ↦ by
             obtain ⟨la, rfl⟩ := mem_iUnion.mp iha
             obtain ⟨lb, rfl⟩ := mem_iUnion.mp ihb
@@ -1042,15 +1042,15 @@ private structure Height where
 private def Height.move (h : Height) (p : SimplifiedArensSquare) : SimplifiedArensSquare :=
   ⟨(1 - p.toPlane.1, h.f p.toPlane.2), by
     rcases p.cases with rfl | rfl | ⟨hx, hx', hy, hy'⟩
-    · exact .inr (.inl (by simp [h.zero]))
-    · exact .inl (by simp [h.zero])
+    · exact .inr (.inl (by simp only [toPlane_left, sub_zero, h.zero]))
+    · exact .inl (by simp only [toPlane_right, sub_self, h.zero])
     · exact .inr (.inr ⟨sub_pos.mpr hx', sub_lt_self _ hx, h.bounds _ hy hy'⟩)⟩
 
 private theorem Height.move_left (h : Height) : h.move left = right :=
-  toPlane_injective (show (1 - (0 : ℝ), h.f 0) = (1, 0) by simp [h.zero])
+  toPlane_injective (show (1 - (0 : ℝ), h.f 0) = (1, 0) by simp only [sub_zero, h.zero])
 
 private theorem Height.move_right (h : Height) : h.move right = left :=
-  toPlane_injective (show (1 - (1 : ℝ), h.f 0) = (0, 0) by simp [h.zero])
+  toPlane_injective (show (1 - (1 : ℝ), h.f 0) = (0, 0) by simp only [sub_self, h.zero])
 
 private theorem Height.pos (h : Height) {p : SimplifiedArensSquare} (hp : p.toPlane.2 ≠ 0) :
     0 < (h.move p).toPlane.2 :=
@@ -1100,7 +1100,7 @@ private def root : Height where
   f := Real.sqrt
   cont := Real.continuous_sqrt
   zero := Real.sqrt_zero
-  bounds y hy hy' := ⟨Real.sqrt_pos.mpr hy, (Real.sqrt_lt' one_pos).mpr (by simpa)⟩
+  bounds y hy hy' := ⟨Real.sqrt_pos.mpr hy, (Real.sqrt_lt' one_pos).mpr (by simpa only [one_pow])⟩
 
 /-- Reflection in the vertical midline combined with squaring the height. -/
 def reflectSquare : SimplifiedArensSquare ≃ₜ SimplifiedArensSquare where
@@ -2095,7 +2095,7 @@ theorem arcFromApproach {U : Set (Pt Y)} (hU : IsOpen U) {a w c : Y} (α : Path 
     { toFun := fun t ↦ shadow (φ t)
       continuous_toFun := continuousShadow hφ
       source' := by simp only [hφ0]
-      target' := by simp [hφ1] }
+      target' := by simp only [hφ1] }
   have hq : Injective q := fun s t h ↦ hφ (shadowInjective h)
   refine ⟨(approach α).trans q, injectiveTrans _ _ (approachInjective α hα) hq ?_,
     transForall _ _ (fun x ↦ x ∈ U ∧ ((∃ z, x = shadow z) ∨
@@ -2125,7 +2125,7 @@ theorem injectivelyPathConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y
       exact ⟨{ toFun := fun t ↦ shadow (φ t)
                continuous_toFun := continuousShadow hφ
                source' := by simp only [hφ0]
-               target' := by simp [hφ1] }, fun s t h ↦ hφ (shadowInjective h), hφS⟩
+               target' := by simp only [hφ1] }, fun s t h ↦ hφ (shadowInjective h), hφS⟩
   refine injectivelyPathConnectedSpaceOf U fun x hx y hy hxy ↦ ?_
   cases y with
   | shadow c => exact key x hx _ hy hxy ⟨c, rfl⟩
