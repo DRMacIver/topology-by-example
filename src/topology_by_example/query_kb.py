@@ -649,6 +649,13 @@ _FILE_TEXT_CACHE: dict[Path, list[str]] = {}
 def _extract_exact_decl_sig(mod: str, full_decl: str) -> str | None:
     """Return the normalized signature text (between declaration name and `:=`/`where`)
     for the exact namespace-qualified Lean theorem `full_decl` in module `mod`."""
+    from .content_lean import _hand_written_decl_sigs
+
+    sigs = _hand_written_decl_sigs(LEAN_DIR)
+    if sigs:
+        hit = sigs.get((mod, full_decl))
+        if hit is not None:
+            return hit
     path = LEAN_DIR.joinpath(*mod.split(".")).with_suffix(".lean")
     if not path.exists():
         return None
@@ -1929,13 +1936,58 @@ def compile_kb(
     return payload
 
 
+def _kb_inputs_stat_key(*, lean_only: bool, include_open_problems: bool) -> str:
+    """Fast stat-based fingerprint of KB source files for on-disk JSON caching."""
+    prefix = f"v{KB_VERSION}:lean={int(lean_only)}:op={int(include_open_problems)}\n"
+    roots: list[Path] = [Path(__file__), REPO_ROOT / "content"]
+    if include_open_problems:
+        roots.extend([
+            REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json",
+            REPO_ROOT / "data" / "open-problems" / "solutions",
+        ])
+    try:
+        from . import _query
+
+        return _query.stat_fingerprint(prefix, [str(r) for r in roots])[:16]
+    except Exception:
+        pass
+    h = hashlib.sha256()
+    h.update(prefix.encode())
+    for root in roots:
+        if root.is_file():
+            st = root.stat()
+            h.update(f"{root.relative_to(REPO_ROOT)}:{st.st_mtime_ns}:{st.st_size}\n".encode())
+        elif root.is_dir():
+            entries = sorted(root.rglob("*"))
+            for p in entries:
+                if p.is_file():
+                    st = p.stat()
+                    h.update(f"{p.relative_to(REPO_ROOT)}:{st.st_mtime_ns}:{st.st_size}\n".encode())
+    return h.hexdigest()[:16]
+
+
 def compile_kb_json(
     content: Content | None = None,
     *,
     lean_only: bool = True,
     include_open_problems: bool = True,
+    use_cache: bool = True,
 ) -> str:
-    return json.dumps(
+    cache_path: Path | None = None
+    if content is None and use_cache:
+        try:
+            key = _kb_inputs_stat_key(
+                lean_only=lean_only,
+                include_open_problems=include_open_problems,
+            )
+            cache_dir = REPO_ROOT / "work" / "query_kb_cache"
+            cache_path = cache_dir / f"kb_{int(lean_only)}_{int(include_open_problems)}_{key}.json"
+            if cache_path.is_file():
+                return cache_path.read_text(encoding="utf-8")
+        except OSError:
+            cache_path = None
+
+    raw = json.dumps(
         compile_kb(
             content,
             lean_only=lean_only,
@@ -1944,6 +1996,19 @@ def compile_kb_json(
         separators=(",", ":"),
         ensure_ascii=False,
     )
+    if cache_path is not None:
+        try:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            prefix = f"kb_{int(lean_only)}_{int(include_open_problems)}_"
+            for old in cache_path.parent.glob(f"{prefix}*.json"):
+                if old != cache_path:
+                    old.unlink(missing_ok=True)
+            tmp = cache_path.with_suffix(".json.tmp")
+            tmp.write_text(raw, encoding="utf-8")
+            tmp.replace(cache_path)
+        except OSError:
+            pass
+    return raw
 
 
 def write_kb(out_path: Path | str, *, lean_only: bool = True, include_open_problems: bool = True) -> Path:
