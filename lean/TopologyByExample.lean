@@ -1646,6 +1646,7 @@ public import TopologyByExample.Theorems.FiniteComponentRange
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
+public import TopologyByExample.Theorems.FiniteOrderRefinements
 public import TopologyByExample.Theorems.FiniteRemainder
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.FiniteZeroCover
