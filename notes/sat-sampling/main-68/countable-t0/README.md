@@ -374,6 +374,68 @@ still contains 15,730 candidates, with **10,798 unresolved**.
 The 233 remaining minimal triple gaps cover 926 rows. The largest
 now affects 98.
 
+## Conjunctions of any length
+
+At `f13c36257` no missing triple affected 100 unresolved rows. Allowing
+more signs gave **1,180** distinct inclusion-maximal sets of at least
+100 unresolved rows described by unwitnessed conjunctions. They
+overlap. The largest contained 1,494 rows, for semiregular, locally
+connected, sequential spaces that fail local path connectedness.
+
+Several theorems exclude whole sets of rows. For example, every
+[scattered first-countable locally connected space is locally path connected](../../../../content/theorems/scattered-first-countable-locally-connected-implies-locally-path-connected.md),
+excluding 366 rows. Another 104 are excluded by
+[Hausdorff separation](../../../../content/theorems/countable-t1-coherent-semiregular-locally-compact-implies-t2.md)
+for coherent semiregular locally compact countable T₁ spaces. Other
+exclusions use [extremal disconnectedness](../../../../content/theorems/extremally-disconnected-countably-paracompact-pseudocompact-implies-countably-compact.md),
+the [Baire property](../../../../content/theorems/countable-t1-semiregular-weakly-locally-compact-implies-baire.md)
+and the existence of a [focal point](../../../../content/theorems/countable-semiregular-weakly-locally-compact-dispersion-focal.md).
+
+Three constructions illustrate the remaining difficulties.
+
+* The [double lower Vietoris extension](../../../../content/spaces/double-lower-mad/index.md)
+  contains a closed nonsequential subspace while remaining compact,
+  locally compact, coherent and semiregular.
+* The [shrinking wedge of ultrafilter trees](../../../../content/spaces/shrinking-tree-wedge/index.md)
+  is locally connected, semiregular and KC. Taking one non-root point
+  from each arm gives a sequence of distinct points converging to the root.
+* The [private extension of the parity tree](../../../../content/spaces/parity-tree-private/index.md)
+  is coherent, semiregular, locally compact and locally connected.
+  It fails local path connectedness. A putative path in the tree would
+  give [nested closed time intervals](../../../../content/spaces/parity-tree/locally-path-connected.md)
+  on which its values lie at ever greater depths. A time common to
+  them all would require a point of infinite depth.
+
+The comparison below uses the same 68 main properties at both
+checkpoints. The second line uses the mathematical inputs at
+`b04a0a517` with the expanded search described below.
+
+| Inputs | Projected rows | Complete witnesses | Unresolved | Maximal gaps of at least 100 |
+| --- | ---: | ---: | ---: | ---: |
+| After the triple search | 15,730 | 4,932 | 10,798 | 1,180 |
+| After the unrestricted search | 14,428 | 10,240 | 4,188 | 0 |
+
+The theorems removed 1,302 rows. The constructions and the expanded
+closure search supplied 5,308 additional complete profiles, preserving
+all 4,932 earlier ones. Of the 1,494 rows in the largest original group,
+316 were excluded and 768 gained a complete witness, leaving 410.
+
+The last two large gaps in the search were the local path question
+for coherent semiregular locally compact locally connected spaces
+(208 rows) and the question whether semiregular locally connected KC
+spaces must be sequentially discrete (100 rows). The parity tree
+extension and related constructions realised 110 rows in the former
+group. The shrinking wedge settles the latter question even though
+all 100 complete profiles in that group remain unresolved.
+
+With only complete profiles as witnesses there would still be 14
+maximal gaps at the 100-row threshold. Including partial witnesses,
+the largest gap affects **99** rows. One description is Fréchet–Urysohn
+and biconnected, failing semiregularity, compactness, the KC property
+of the square, local compactness and local path connectedness.
+There are 227 minimal missing triples affecting 723 rows in total,
+with a maximum of 96 rows for one triple.
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional
@@ -396,6 +458,26 @@ pool without enumerating their parenthesisations. The actual evidence
 comes from replaying each chosen recipe with the pair-audit evaluator,
 taking SAT consequences at every step and checking all 68 signs. Neither
 the search nor the gap counts certify exhaustion of the constructions.
+
+The expanded search also uses finite wedges of connected spaces with
+closed points. It predicts some signs from the factors, replays the
+proposals under the full theory and tries wedges and sums again after
+extending the complete profiles.
+
+Run `uv run tools/countable_t0.py --minimum-rows 80` to include groups
+just below the threshold. The default is 100. The
+[audit](../../../../src/topology_by_example/large_gaps.py) writes one
+representative per maximal set of matching unresolved rows to
+`work/countable-t0/large-gaps.csv`. It intersects the sets of matching
+rows and matching witnesses together. At each step choose a surviving
+witness. Every unwitnessed refinement must add some sign missing from
+that witness, so these signs suffice for branching. Stop when too few
+rows remain or every witness has been excluded. In the latter case
+no further refinement could give a larger set.
+
+A partial profile witnesses a conjunction only if it establishes
+every requested sign on the same space. This suffices to disprove the
+proposed obstruction. Counting a row as witnessed requires all 68 signs.
 
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
