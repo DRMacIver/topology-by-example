@@ -202,25 +202,27 @@ def test_count_study_distinct_profiles_includes_incompatible_partials():
 
 @pytest.fixture(scope="module")
 def real():
-    """The real content and its theory, loaded once for the tests below."""
+    """The real content, its theory and an operator engine (a cache of compiled operators and
+    solvers, which no test changes), made once for the tests below."""
     c = load_content()
-    return c, extract_theory_cnf(c)
+    theory = extract_theory_cnf(c)
+    with OperatorEngine(c, theory) as engine:
+        yield c, theory, engine
 
 
 @pytest.mark.integration
 def test_profile_dag_on_real_weak_separation_slice(real):
-    c, theory = real
+    c, theory, engine = real
     s = c.slices["weak-separation"]
-    with OperatorEngine(c, theory) as engine:
-        rep = build_profile_dag(
-            c,
-            s.properties,
-            s.ambient,
-            label="slice:weak-separation",
-            theory=theory,
-            engine=engine,
-        )
-        reds = discover_symbolic_reductions(engine, s.properties, s.ambient, count_collapsed=False)
+    rep = build_profile_dag(
+        c,
+        s.properties,
+        s.ambient,
+        label="slice:weak-separation",
+        theory=theory,
+        engine=engine,
+    )
+    reds = discover_symbolic_reductions(engine, s.properties, s.ambient, count_collapsed=False)
     assert not rep.truncated
     assert rep.u_zfc == 249
     assert rep.witnessed_zfc_closure >= 200
@@ -234,24 +236,23 @@ def test_profile_dag_on_real_weak_separation_slice(real):
 
 @pytest.mark.integration
 def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68(real):
-    c, theory = real
+    c, theory, engine = real
     main_props = tuple(sorted(pid for pid, p in c.properties.items() if p.main))
-    with OperatorEngine(c, theory) as engine:
-        compiled = compile_bitwise_sum(engine, main_props)
-        assert compiled is not None
-        assert compiled.is_complete
-        # Spot-check bitwise sum matches exact SAT engine on two concrete spaces
-        from topology_by_example.content import space_row
+    compiled = compile_bitwise_sum(engine, main_props)
+    assert compiled is not None
+    assert compiled.is_complete
+    # Spot-check bitwise sum matches exact SAT engine on two concrete spaces
+    from topology_by_example.content import space_row
 
-        ra = dict(space_row(c, "real-line").values)
-        rb = dict(space_row(c, "two-point-indiscrete").values)
-        sat_bits = engine.evaluate_edge_on_slice("sum", ra, main_props, arg2_vals=rb)
-        assert sat_bits is not None
-        bit_bits = compiled.apply(encode_profile(ra, main_props), encode_profile(rb, main_props))
-        assert bit_bits == sat_bits
+    ra = dict(space_row(c, "real-line").values)
+    rb = dict(space_row(c, "two-point-indiscrete").values)
+    sat_bits = engine.evaluate_edge_on_slice("sum", ra, main_props, arg2_vals=rb)
+    assert sat_bits is not None
+    bit_bits = compiled.apply(encode_profile(ra, main_props), encode_profile(rb, main_props))
+    assert bit_bits == sat_bits
 
-        reds = discover_symbolic_reductions(engine, main_props, count_collapsed=False)
-        assert any(
-            r.verified and r.canonical_op == "kolmogorov-quotient" and r.inverse_op == "single-point-blowup"
-            for r in reds
-        )
+    reds = discover_symbolic_reductions(engine, main_props, count_collapsed=False)
+    assert any(
+        r.verified and r.canonical_op == "kolmogorov-quotient" and r.inverse_op == "single-point-blowup"
+        for r in reds
+    )

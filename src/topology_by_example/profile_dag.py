@@ -512,7 +512,8 @@ class OperatorEngine:
         self.theory = theory
         self.operators: dict[str, CompiledOperator] = {}
         self._solvers: dict[str, Solver] = {}
-        #: the solvers of :func:`verify_symbolic_reduction`, by its operators, ambient and properties
+        #: the solvers of :func:`verify_symbolic_reduction` and their clauses, by its canonical
+        #: operator, ambient and properties (the solvers themselves under ``"solvers"``)
         self._reduction_solvers: dict[tuple, dict[str, Any]] = {}
         self._compile_all()
 
@@ -521,9 +522,8 @@ class OperatorEngine:
             s.delete()
         self._solvers.clear()
         for held in self._reduction_solvers.values():
-            for name, s in held.items():
-                if name != "clauses":
-                    s.delete()
+            for s in held["solvers"].values():
+                s.delete()
         self._reduction_solvers.clear()
 
     def __enter__(self) -> OperatorEngine:
@@ -663,6 +663,62 @@ class OperatorEngine:
             self._solvers[op_id] = s
         return s
 
+    def arg_literals(self, vals: Mapping[str, bool], offset: int = 0) -> list[int]:
+        """The assumption literals stating ``vals`` of the argument whose variables start after
+        ``offset`` (0 for the first argument, ``theory.nvars`` for the second of a binary
+        operator). They depend on the offset only, not on the operator, so a caller applying
+        many operators to one row makes them once (:meth:`evaluate_edge_literals`)."""
+        var = self.theory.var
+        return [
+            (offset + var[p]) if v else -(offset + var[p]) for p, v in vals.items() if p in var
+        ]
+
+    def slice_plan(
+        self, target_props: Sequence[str], ambient: Sequence[str] = ()
+    ) -> tuple[tuple[int, ...], tuple[int, ...]] | None:
+        """What :meth:`evaluate_edge_literals` reads off a propagation for a slice: the signed
+        theory literals the ambient hypotheses require of the result, and the theory variables
+        of ``target_props`` in order. ``None`` if one of them is not a property of the theory
+        (then no result is ever forced on the whole slice)."""
+        var = self.theory.var
+        amb: list[int] = []
+        for a in ambient:
+            name = a[1:] if a.startswith("~") else a
+            if name not in var:
+                return None
+            amb.append(-var[name] if a.startswith("~") else var[name])
+        if any(p not in var for p in target_props):
+            return None
+        return tuple(amb), tuple(var[p] for p in target_props)
+
+    def evaluate_edge_literals(
+        self,
+        op_id: str,
+        assumps: list[int],
+        plan: tuple[tuple[int, ...], tuple[int, ...]] | None,
+    ) -> ProfileBits | None:
+        """:meth:`evaluate_edge_on_slice` by unit propagation, for arguments given as
+        :meth:`arg_literals` and a slice given as its :meth:`slice_plan`."""
+        if plan is None:
+            return None
+        ok, prop_lits = self._solver(op_id).propagate(assumptions=assumps)
+        if not ok:
+            return None
+        res_off = self.operators[op_id].result_offset
+        forced = set(prop_lits)
+        amb, targets = plan
+        for l in amb:
+            if (l + res_off if l > 0 else l - res_off) not in forced:
+                return None
+        bits = 0
+        for i, v in enumerate(targets):
+            v += res_off
+            if v in forced:
+                bits |= 1 << i
+            elif -v not in forced:
+                return None
+        return bits
+
     def forced_result_literals(
         self,
         op_id: str,
@@ -681,13 +737,10 @@ class OperatorEngine:
         """
         op = self.operators[op_id]
         solver = self._solver(op_id)
-        assumps: list[int] = [
-            op.lit_for("arg1", self.theory.var[p], v) for p, v in arg1_vals.items() if p in self.theory.var
-        ]
+        assumps = self.arg_literals(arg1_vals, op.arg1_offset)
         if arg2_vals is not None:
-            assumps.extend(
-                op.lit_for("arg2", self.theory.var[p], v) for p, v in arg2_vals.items() if p in self.theory.var
-            )
+            assert op.arg2_offset is not None
+            assumps += self.arg_literals(arg2_vals, op.arg2_offset)
 
         ok, prop_lits = solver.propagate(assumptions=assumps)
         if not ok:
@@ -738,6 +791,13 @@ class OperatorEngine:
         full_sat_backbone: bool = False,
     ) -> ProfileBits | None:
         """Return target bitmask ``r'`` if ``op(arg1[, arg2])`` forces all of ``target_props`` + ``ambient``."""
+        if not full_sat_backbone:
+            op = self.operators[op_id]
+            assumps = self.arg_literals(arg1_vals, op.arg1_offset)
+            if arg2_vals is not None:
+                assert op.arg2_offset is not None
+                assumps += self.arg_literals(arg2_vals, op.arg2_offset)
+            return self.evaluate_edge_literals(op_id, assumps, self.slice_plan(target_props, ambient))
         amb_req: list[tuple[str, bool]] = []
         for a in ambient:
             if a.startswith("~"):
@@ -1119,38 +1179,74 @@ def verify_symbolic_reduction(
     # (which hold several copies of the whole theory) serve every guard tried for these operators.
     guard_3 = [th.lit(p, v) for p, v in guard]
     guard_6 = guard_3 + [l + 3 * n if l > 0 else l - 3 * n for l in guard_3]
-    key = (canonical_op, inverse_op, tuple(ambient), tuple(target_props))
-    solvers = engine._reduction_solvers.setdefault(key, {})
-
-    def base_3() -> list[Clause]:
+    # One 3-copy and one 6-copy solver serve every inverse operator tried with this canonical
+    # operator on this slice: the theory, the ambient hypotheses and the canonical operator's
+    # clauses are held once, the clauses peculiar to an inverse operator carry the negation of
+    # a selector variable of that operator, and each call assumes its own operator's selector
+    # (and the negations of the others, so that their clauses are satisfied at once).
+    key = (canonical_op, tuple(ambient), tuple(target_props))
+    state = engine._reduction_solvers.get(key)
+    if state is None:
         # 3-copy CNF: copy 0 = X (0), copy 1 = Q = F(X) (n), copy 2 = Y = G(Q) (2n)
-        base = solvers.get("clauses")
-        if base is None:
-            # (each operator's clauses hold the theory of its argument and of its result, so
-            # the copies of the theory about X and about Q come more than once: kept once)
-            base = solvers["clauses"] = list(dict.fromkeys([
-                *th.zfc_clauses, *amb_units,
-                *_unary_transfer_clauses(engine, canonical_op, 0, n),
-                *_unary_transfer_clauses(engine, inverse_op, n, 2 * n),
-            ]))
-        return base
+        # (each operator's clauses hold the theory of its argument and of its result, so the
+        # copies of the theory about X and about Q come more than once: kept once)
+        common = list(dict.fromkeys([
+            *th.zfc_clauses, *amb_units,
+            *_unary_transfer_clauses(engine, canonical_op, 0, n),
+            *_shift_clauses(th.zfc_clauses, 2 * n),
+        ]))
+        state = engine._reduction_solvers[key] = {
+            "common": common, "common_set": frozenset(common), "selectors": {}, "extra": {}, "solvers": {},
+        }
+    solvers: dict[str, Solver] = state["solvers"]
+    selectors: dict[str, int] = state["selectors"]
+    # the selector variables of the two ways of tying the copies of a 6-copy solver together
+    tie_q, tie_f = 6 * n + 1, 6 * n + 2
 
-    def solver(name: str, tied: int | None) -> Solver:
-        """The solver ``name``: one copy of the base, or two with the target properties of the
-        copies at offset ``tied`` (and ``tied + 3n``) forced to agree."""
+    def guarded(op: str, doubled: bool) -> list[Clause]:
+        """The clauses of the inverse operator ``op`` that the common part does not hold,
+        guarded by its selector, for the 3-copy solver or (``doubled``) the 6-copy one."""
+        extra = state["extra"][op]
+        guard_lit = -selectors[op]
+        out = [(*cl, guard_lit) for cl in extra]
+        if doubled:
+            out.extend((*cl, guard_lit) for cl in _shift_clauses(extra, 3 * n))
+        return out
+
+    if inverse_op not in selectors:
+        common_set = state["common_set"]
+        state["extra"][inverse_op] = [
+            cl for cl in dict.fromkeys(_unary_transfer_clauses(engine, inverse_op, n, 2 * n))
+            if cl not in common_set
+        ]
+        selectors[inverse_op] = 6 * n + 3 + len(selectors)
+        for name, held in solvers.items():
+            held.append_formula(guarded(inverse_op, name == "s6"))
+    select = [selectors[inverse_op], *(-v for op, v in selectors.items() if op != inverse_op)]
+
+    def solver(name: str) -> Solver:
+        """The solver ``name``: ``s3`` holds one copy of the base; ``s6`` holds two, with the
+        target properties of the copies at offset ``n`` (and ``4n``) forced to agree under the
+        selector ``tie_q``, and those at offset 0 (and ``3n``) under ``tie_f``."""
         s = solvers.get(name)
         if s is None:
-            clauses: list[Clause] = list(base_3())
-            if tied is not None:
-                clauses.extend(_shift_clauses(base_3(), 3 * n))
-                for p in target_props:
-                    a, b = th.var[p] + tied, th.var[p] + tied + 3 * n
-                    clauses.append((-a, b))
-                    clauses.append((-b, a))
+            clauses: list[Clause] = list(state["common"])
+            if name == "s6":
+                clauses.extend(_shift_clauses(state["common"], 3 * n))
+                for tie, tied in ((tie_q, n), (tie_f, 0)):
+                    for p in target_props:
+                        a, b = th.var[p] + tied, th.var[p] + tied + 3 * n
+                        clauses.append((-a, b, -tie))
+                        clauses.append((-b, a, -tie))
+            for op in selectors:
+                clauses.extend(guarded(op, name == "s6"))
             s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
         return s
 
-    s3 = solver("s3", None)
+    guard_3 = [*select, *guard_3]
+    guard_6q = [*select, tie_q, -tie_f, *guard_6]
+    guard_6f = [*select, -tie_q, tie_f, *guard_6]
+    s3 = solver("s3")
     # Must be non-vacuously satisfiable (otherwise guard is empty, still trivially sound but useless)
     # Check 1a: guard(X) implies ¬canonical_lit(X)
     if s3.solve(assumptions=[*guard_3, canon_l]):
@@ -1178,20 +1274,19 @@ def verify_symbolic_reduction(
     # Check 3: inverse-determinism on target_props over Q = F(X)
     # Two copies (X1, Q1, Y1) at offsets (0, n, 2n) and (X2, Q2, Y2) at offsets (3n, 4n, 5n)
     # constrained so Q1 and Q2 agree on all target_props -> Y1 and Y2 must agree on all target_props!
-    s6 = solver("s6", n)
+    s6 = solver("s6")
     for p in target_props:
         y1 = th.var[p] + 2 * n
         y2 = th.var[p] + 5 * n
-        if s6.solve(assumptions=[*guard_6, y1, -y2]) or s6.solve(assumptions=[*guard_6, -y1, y2]):
+        if s6.solve(assumptions=[*guard_6q, y1, -y2]) or s6.solve(assumptions=[*guard_6q, -y1, y2]):
             return False, [f"<inv_nondet:{p}>"], False
 
     # Optional bonus check: is forward map F also deterministic on target_props (literal 1-to-1 SCC)?
     det_fwd = True
-    sf = solver("sf", 0)
     for p in target_props:
         q1 = th.var[p] + n
         q2 = th.var[p] + 4 * n
-        if sf.solve(assumptions=[*guard_6, q1, -q2]) or sf.solve(assumptions=[*guard_6, -q1, q2]):
+        if s6.solve(assumptions=[*guard_6f, q1, -q2]) or s6.solve(assumptions=[*guard_6f, -q1, q2]):
             det_fwd = False
             break
 
@@ -1317,14 +1412,17 @@ def discover_symbolic_reductions(
                         return None
                 else:
                     # Quick SAT check that guard is actually satisfiable under ambient
-                    amb_u = th.ambient_units(ambient)
-                    g_u = [(th.lit(p, v),) for p, v in g_tuple]
-                    with Solver(
-                        name="g4",
-                        bootstrap_with=[list(cl) for cl in (*th.zfc_clauses, *amb_u, *g_u)],
-                    ) as sg:
-                        if not sg.solve():
-                            return None
+                    # (one solver of the theory and the ambient hypotheses, kept on the engine,
+                    # with the guard assumed instead of added as unit clauses)
+                    held = engine._reduction_solvers.setdefault(("<guard>", tuple(ambient)), {"solvers": {}})
+                    sg = held["solvers"].get("sg")
+                    if sg is None:
+                        sg = held["solvers"]["sg"] = Solver(
+                            name="g4",
+                            bootstrap_with=[*th.zfc_clauses, *th.ambient_units(ambient)],
+                        )
+                    if not sg.solve(assumptions=[th.lit(p, v) for p, v in g_tuple]):
+                        return None
                 return SymbolicReduction(
                     canonical_op="kolmogorov-quotient",
                     inverse_op=inv_op,
@@ -2534,9 +2632,13 @@ def _close_witnesses_on_slice(
 
     # First apply unary ops from deduplicated named ZFC spaces (even ones outside ambient: e.g.,
     # one-point compactification turns a locally compact non-compact space into compact T2!)
+    # (each row's assumption literals are made once and shared by every operator applied to it)
+    plan = engine.slice_plan(target_props, ambient)
+    n = engine.theory.nvars
     for _sid, vals in dedup_full:
+        lits = engine.arg_literals(vals)
         for op_id in unary_ops:
-            img = engine.evaluate_edge_on_slice(op_id, vals, target_props, ambient)
+            img = engine.evaluate_edge_literals(op_id, lits, plan)
             if img is not None:
                 witnessed.add(img)
 
@@ -2546,10 +2648,13 @@ def _close_witnesses_on_slice(
         new_found: set[ProfileBits] = set()
         frontier_list = sorted(frontier)[:max_frontier_per_round]
         # Unary operators on frontier rows
-        for bits in frontier_list:
-            row_vals = {**amb_vals, **decode_profile(bits, target_props)}
+        frontier_lits = [
+            engine.arg_literals({**amb_vals, **decode_profile(bits, target_props)})
+            for bits in frontier_list
+        ]
+        for l1 in frontier_lits:
             for op_id in unary_ops:
-                img = engine.evaluate_edge_on_slice(op_id, row_vals, target_props, ambient)
+                img = engine.evaluate_edge_literals(op_id, l1, plan)
                 if img is not None and img not in witnessed:
                     new_found.add(img)
         # Binary operators: frontier x (capped witnessed pool merged with anchor seeds)
@@ -2559,11 +2664,11 @@ def _close_witnesses_on_slice(
         ]
         for _sid, r2 in dedup_full[: max(10, max_binary_seeds // 2)]:
             bin_rows.append(r2)
-        for bits in frontier_list:
-            r1 = {**amb_vals, **decode_profile(bits, target_props)}
+        bin_lits = [engine.arg_literals(r2, n) for r2 in bin_rows]
+        for l1 in frontier_lits:
             for op_id in binary_ops:
-                for r2 in bin_rows:
-                    img = engine.evaluate_edge_on_slice(op_id, r1, target_props, ambient, arg2_vals=r2)
+                for l2 in bin_lits:
+                    img = engine.evaluate_edge_literals(op_id, l1 + l2, plan)
                     if img is not None and img not in witnessed:
                         new_found.add(img)
         if not new_found:

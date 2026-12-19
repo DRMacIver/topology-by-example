@@ -638,20 +638,26 @@ def generate_frontier_table(c, m, cond_by_pat) -> str:
     if not f2:
         f3 = []
         n_props = len(props)
+
+        def literal_sets(patterns):
+            """For each coordinate and value, the patterns with that value there, as a bit set
+            (bit ``n`` for the ``n``-th pattern): a triple of literals is counted by one
+            intersection instead of a pass over all the patterns."""
+            sets = [{"0": 0, "1": 0} for _ in range(n_props)]
+            for n, pat in enumerate(patterns):
+                for i in range(n_props):
+                    sets[i][pat[i]] |= 1 << n
+            return sets
+
+        cand_sets, wit_sets = literal_sets(cands), literal_sets(all_w)
         for i in range(n_props):
             for j in range(i + 1, n_props):
                 for k in range(j + 1, n_props):
                     for vi in ("0", "1"):
                         for vj in ("0", "1"):
                             for vk in ("0", "1"):
-                                cnt = sum(
-                                    1 for pat in cands
-                                    if pat[i] == vi and pat[j] == vj and pat[k] == vk
-                                )
-                                if cnt > 0 and not any(
-                                    pat[i] == vi and pat[j] == vj and pat[k] == vk
-                                    for pat in all_w
-                                ):
+                                cnt = (cand_sets[i][vi] & cand_sets[j][vj] & cand_sets[k][vk]).bit_count()
+                                if cnt > 0 and not wit_sets[i][vi] & wit_sets[j][vj] & wit_sets[k][vk]:
                                     f3.append((cnt, props[i], vi, props[j], vj, props[k], vk))
         f3.sort(reverse=True)
         shown_phrase = (
