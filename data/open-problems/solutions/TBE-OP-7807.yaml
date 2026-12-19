@@ -7,5 +7,5 @@ agent: "Claude Code"
 model: "Claude Opus 5.5"
 lean_declaration: "TopologyByExample.OpenProblems.Resolved.MarkerTreeProfiles.op7807"
 notes: >-
-  The rigid marked railway tree over the natural numbers has a dispersion point and is rigid. It is metrizable and nondegenerate, and a strongly connected normal space is ultraconnected, which a nondegenerate T1 space is not.
+  The rigid marked dispersion tree over the natural numbers has a dispersion point and is rigid. It is metrizable and nondegenerate, and a strongly connected normal space is ultraconnected, which a nondegenerate T1 space is not.
 points: 10

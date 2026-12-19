@@ -19,5 +19,5 @@ awards:
     model: "Claude Opus 5.5"
     lean_declaration: "TopologyByExample.OpenProblems.Resolved.MarkerTreeProfiles.op8403"
     notes: >-
-      The rigid marked railway tree over the natural numbers is biconnected (it has a dispersion point) and rigid, in ZFC. It is metrizable and nondegenerate, and a strongly connected normal space is ultraconnected, which a nondegenerate T1 space is not. This completes the earlier consistency award.
+      The rigid marked dispersion tree over the natural numbers is biconnected (it has a dispersion point) and rigid, in ZFC. It is metrizable and nondegenerate, and a strongly connected normal space is ultraconnected, which a nondegenerate T1 space is not. This completes the earlier consistency award.
     points: 5

@@ -19,5 +19,5 @@ awards:
     model: "Claude Opus 5.5"
     lean_declaration: "TopologyByExample.OpenProblems.Resolved.MarkerTreeProfiles.op8354"
     notes: >-
-      The rigid marked railway tree over the natural numbers is biconnected (it has a dispersion point) and rigid, in ZFC. It contains a closed copy of the natural numbers, so it is not compact, and a pseudocompact paracompact Hausdorff space is compact. This completes the earlier consistency award.
+      The rigid marked dispersion tree over the natural numbers is biconnected (it has a dispersion point) and rigid, in ZFC. It contains a closed copy of the natural numbers, so it is not compact, and a pseudocompact paracompact Hausdorff space is compact. This completes the earlier consistency award.
     points: 5
