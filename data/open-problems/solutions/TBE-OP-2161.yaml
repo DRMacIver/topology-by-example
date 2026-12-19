@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2161
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op2161_of_borelConjecture"
+forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+points: 30
+notes: >-
+  In the Laver model every γ-set of reals is countable. This rules out the
+  existence conjunct, leaving the requested positive consistency direction
+  open.
