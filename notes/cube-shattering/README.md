@@ -835,6 +835,40 @@ half its assignments or has an impossible background from these rules.
 | Union of the original maxima | 489,832,430,174,208 | 456,067,846,766,592 | 6.89% |
 | Full profiles before operator reductions | 9,679,277,954,984,467,629 | 9,649,821,010,678,109,725 | 0.30% |
 
+## Compact closures and finite exceptions
+
+The [forty implications](compact-closures-40.txt) include three ways
+to extend the torsion obstruction. Countable paracompactness gives
+[countably compact closures](../../content/theorems/countably-paracompact-compact-closure-countably-compact.md)
+of compact sets, enough in the presence of any of three covering
+conditions. A [retraction in the Kolmogorov quotient](../../content/theorems/pseudonormal-countable-classes-compact-closures.md)
+gives compact closures in the pseudonormal case. Finally,
+[finitely many exceptions](../../content/theorems/aspherical-torsion-finite-exceptions.md)
+to the closed specialisation hypothesis cost only a fixed number of
+extra neighbourhoods in the chain comparison.
+
+Three independent groups of restrictions apply in the
+[saved 40-dimensional cube](cube-b643b7654.json).
+
+* Asphericity forces a torsion-free fundamental group, leaving $3/4$.
+* Hereditary paracompactness and well-filteredness would give
+  [quasi-sobriety](../../content/theorems/hereditarily-paracompact-well-filtered-quasi-sober.md),
+  fixed false. This leaves $3/4$.
+* Collectionwise Hausdorffness together with a countable homeomorphism
+  group would force strong paracompactness and rule out pseudocompactness.
+  On the quarter where both hypotheses hold, only one of four choices
+  remains. This leaves $13/16$ overall on these four coordinates.
+
+Thus **502,511,173,632** assignments survive, a fraction $117/256$.
+This happens in **520** cubes, exactly those losing at least half.
+The largest surviving dimension is 37 in 1,040 cubes, 38 in 5,400,
+39 in 27,200 and 40 in **115,170**. No fixed background is eliminated.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 6,704,861,634,625,536 | 6,370,087,724,384,256 | 4.99% |
+| Full profiles before operator reductions | 9,649,821,010,678,109,725 | 9,253,318,243,978,400,121 | 4.11% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -863,6 +897,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbi
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-and-torsion.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/refined-paths.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures-40.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

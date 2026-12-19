@@ -817,11 +817,17 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.CompactClosuresAndCuts
+public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
 public import TopologyByExample.Theorems.CompactIdealLayers
+public import TopologyByExample.Theorems.CompactOpenTraces
 public import TopologyByExample.Theorems.CompactTraceSelection
 public import TopologyByExample.Theorems.CoreWeight
+public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.IdealSelections
+public import TopologyByExample.Theorems.OpenOrbitCellularity
+public import TopologyByExample.Theorems.ParacompactFiniteExceptions
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
