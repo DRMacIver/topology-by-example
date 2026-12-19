@@ -21,8 +21,14 @@ and both are equivalent to countability of $X$.
 [Countable tightness](../theorems/cp-countable-tightness-finite-powers.md)
 instead depends on whether all finite powers of $X$ are Lindelöf.
 
+For Tychonoff $X$, the [Gerlits–Nagy theorem](../theorems/gerlits-nagy-pointwise-functions.md)
+characterises the Fréchet–Urysohn property of $C_p(X)$ by the selection
+property $S_1(\Omega,\Gamma)$ of $X$. For compact Hausdorff $X$,
+[sequentiality and the Fréchet–Urysohn property](../theorems/cp-sequential-compact-domain.md)
+are both equivalent to scatteredness of $X$.
+
 For example, [the rationals](../spaces/cp-rationals/index.md) give a
 metrizable meagre function space. The [unit interval](../spaces/cp-unit-interval/index.md)
-gives countable tightness without first countability, and the
+gives countable tightness without sequentiality, and the
 [Sorgenfrey line](../spaces/cp-sorgenfrey-line/index.md) gives separability
 without countable tightness.

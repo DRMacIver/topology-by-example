@@ -2089,6 +2089,13 @@ operations, contractions and full products on discrete domains.
 `CpOrdinalLinear.lean` proves linearity of pullback and shows that extension
 to the terminal ordinal is discontinuous.
 
+`Theorems/GammaSelection.lean` gives the indexed selection theorem used by
+`CpGamma.lean` in the Gerlits–Nagy characterisation. For compact Hausdorff
+domains, `CpCompact.lean` characterises both sequentiality and the
+Fréchet–Urysohn property by scatteredness. The proof uses scattered images
+and countable joint evaluations in one direction, a dyadic system and the
+outer measure of the image of a cozero set in the other.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and

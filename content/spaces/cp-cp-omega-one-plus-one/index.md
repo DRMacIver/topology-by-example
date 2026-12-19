@@ -22,6 +22,8 @@ functions $f \in E$ to open intervals containing those values.
 
 The [Arhangel’skii–Pytkeev theorem](../../theorems/cp-countable-tightness-finite-powers.md)
 gives countable tightness of $E$, since all finite powers of $[0,\omega_1]$
-are compact. As $E$ is [completely regular](../../theorems/pointwise-function-space-completely-regular.md),
-the same theorem gives uncountable tightness of $C_p(E)$,
+are compact. In fact $E$ is [Fréchet–Urysohn](../../theorems/pointwise-function-space-compact-scattered.md)
+because the closed ordinal interval is scattered.
+As $E$ is [completely regular](../../theorems/pointwise-function-space-completely-regular.md),
+the Arhangel’skii–Pytkeev theorem gives uncountable tightness of $C_p(E)$,
 since $E$ itself [is not Lindelöf](../cp-omega-one-plus-one/lindelof.md).
