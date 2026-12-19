@@ -254,6 +254,15 @@
     54C30. The space formalised here (mysior-space) is the paper's space,
     with the extra point a written as infinity.
 
+- id: bardyla-supina-zdomskyy-functional
+  kind: reference
+  authors: [Serhii Bardyla, Jaroslav Šupina, Lyubomyr Zdomskyy]
+  title: Ideal approach to convergence in functional spaces
+  year: 2023
+  publisher: arXiv
+  url: https://arxiv.org/abs/2111.05049
+  notes: "Version 3, 11 May 2023. Theorem 3.1 and its application to the Pytkeev property."
+
 - id: bardyla-nyikos-zdomskyy-2025
   kind: reference
   authors:
