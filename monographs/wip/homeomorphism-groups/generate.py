@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import re
 import sys
 from pathlib import Path
@@ -84,6 +85,8 @@ OP_DISPLAY = {
     "wedge": r"\vee",
     "countable-power": r"(-)^{\omega}",
     "closed-extension": r"\mathrm{Ext}_{\mathrm{cl}}",
+    "cofinite-point": r"\mathrm{Cof}_1",
+    "double-cofinite-point": r"\mathrm{Cof}_2",
     "open-extension": r"\mathrm{Ext}_{\mathrm{op}}",
     "one-point-compactification": r"\alpha",
 }
@@ -774,6 +777,35 @@ def generate_bib(bib_entries: list[dict]) -> str:
     return "\n".join(out)
 
 
+def generate_questions(study, content, gap: set[str]) -> str:
+    records = json.loads((ROOT / "notes/homeomorphism-groups-study/obstructions.json").read_text())
+    pages = set(slice_problems(content, study))
+    covered = set()
+    counts = []
+    for q in records:
+        pattern = q["pattern"]
+        signed = tuple((p, b == "1") for p, b in zip(study.properties, pattern, strict=True) if b != "?")
+        pages.remove((q["page"], signed))
+        hits = {w for w in gap if all(b == "?" or a == b for a, b in zip(w, pattern))}
+        covered.update(hits)
+        counts.append((q["id"], signed, len(hits)))
+    if pages or covered != gap:
+        raise ValueError("incomplete question index")
+    lines = [
+        r"\begingroup\small",
+        r"\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{8.5cm} r@{}}",
+        r"\toprule",
+        r"Question & Required properties of a $\Tzero$ space & Profiles \\",
+        r"\midrule\endhead",
+        r"\bottomrule\endfoot",
+    ]
+    for pid, signed, number in counts:
+        link = rf"\href{{https://topologybyexample.com/problems/{pid.lower()}.html}}{{{pid}}}"
+        text = ", ".join(PROP_SHORT[p] if v else r"$\neg " + PROP_SHORT[p][1:] for p, v in signed)
+        lines.append(rf"{link} & {text} & {number} \\")
+    return "\n".join([*lines, r"\end{longtable}", r"\endgroup", ""])
+
+
 def build_all() -> dict[str, str]:
     c = load_content()
     m = c.slices[STUDY_ID].sparse.manifest
@@ -794,12 +826,15 @@ def build_all() -> dict[str, str]:
         if not words or words & witnesses:
             raise ValueError(f"question {pid} is excluded or already witnessed")
         opened.update(words)
+    if opened != candidates - witnesses:
+        raise ValueError("unassigned homeomorphism profile")
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {
         "meta.tex": generate_meta(m, len(opened)),
         "summary_tables.tex": generate_summary_tables(c, m),
         "bucket_tables.tex": generate_bucket_tables(c, m),
+        "question_index.tex": generate_questions(study, c, opened),
         "frontier_triage.tex": generate_frontier_triage(m),
         "hasse_diagram.tex": generate_hasse_diagram(),
         "appendix_zfc.tex": generate_zfc_appendix(c, m, space_names),
