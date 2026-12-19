@@ -2242,6 +2242,7 @@ public import TopologyByExample.Theorems.LiphamCategoryCones
 public import TopologyByExample.Theorems.LiphamCdhDispersion
 public import TopologyByExample.Theorems.LiphamCdhRegular
 public import TopologyByExample.Theorems.LiphamCompactCone
+public import TopologyByExample.Theorems.LiphamCompactSymmetry
 public import TopologyByExample.Theorems.LiphamCompleteCone
 public import TopologyByExample.Theorems.LiphamCozero
 public import TopologyByExample.Theorems.LiphamGeneral

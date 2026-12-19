@@ -2474,6 +2474,9 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   countability criterion for such spaces via compact covers.
 - `Theorems/LiphamBaire.lean` rules out the locally connected Baire case
   below the first measurable cardinal.
+- `Theorems/LiphamCompactSymmetry.lean` constructs disjoint dense sets in
+  infinite compact and uncountable σ-compact homogeneous spaces, then applies
+  these results to locally connected biconnected spaces.
 - `Theorems/LiphamCategoryCones.lean`, `Theorems/LiphamCompactCone.lean` and
   `Theorems/LiphamCompleteCone.lean` transfer Baire category, paracompactness
   for compact fibres and complete metrizability through cone blow-ups.
