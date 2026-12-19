@@ -787,19 +787,23 @@ class Site:
         self._scan_resources = False
         self._data_written = False
         self.exclusions = Exclusions()
-        self._load_lean()
-        self.answer_paths = {}
-        self.answer_proofs = {}
-        if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
-            names = {p.id: p.lean_name for p in self.catalogue.problems}
-            report = read_links(names, (d for _, d in self.lean_decl.values()))
-            records = {p.id: p.solution.resolution for p in self.catalogue.problems
-                       if p.solution is not None}
-            self.answer_proofs = link_proofs(report)
-            for hub in consequences(report, records)['hubs']:
-                self.answer_paths[hub['id']] = hub['if_proved']
-                self.answer_paths[negate(hub['id'])] = hub['if_disproved']
-        self._compute()
+
+        def lean() -> None:
+            self._load_lean()
+            self.answer_paths = {}
+            self.answer_proofs = {}
+            if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
+                names = {p.id: p.lean_name for p in self.catalogue.problems}
+                report = read_links(names, (d for _, d in self.lean_decl.values()))
+                records = {p.id: p.solution.resolution for p in self.catalogue.problems
+                           if p.solution is not None}
+                self.answer_proofs = link_proofs(report)
+                for hub in consequences(report, records)['hubs']:
+                    self.answer_paths[hub['id']] = hub['if_proved']
+                    self.answer_paths[negate(hub['id'])] = hub['if_disproved']
+
+        # (the model's other processes do not read the library: it is loaded while they work)
+        self._compute(lean)
         self._compute_citations()
         self._resolve_lean_links()
         if not config.full_lean_pages:
@@ -934,8 +938,12 @@ class Site:
 
         return finish
 
-    def _compute(self) -> None:
+    def _compute(self, meanwhile: Callable[[], None]) -> None:
+        """The model. ``meanwhile`` is work of this process that the other processes of the model
+        do not need: it is done while they run (first, if there are none)."""
         full = self.full
+        if not self._aside:
+            meanwhile()
         ex = self.exclusions
         order = self._space_order(full)
         # Verified values and formal carriers, including partial space profiles.
@@ -994,6 +1002,7 @@ class Site:
             waits = [_aside(lambda part=part: derived_case_table(c, part)) for part in parts]
             for sid in c.spaces:
                 space_row(c, sid)
+            meanwhile()
             for part, cases_done in zip(parts, waits):
                 done = cases_done()
                 adopt_derived_cases(c, part, derived_case_table(c, part) if done is None else done[0])

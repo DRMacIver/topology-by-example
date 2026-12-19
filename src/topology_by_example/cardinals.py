@@ -676,24 +676,36 @@ class Order:
         self.before = {k: [k] for k in SYMBOLS}
         self.after = {k: [k] for k in SYMBOLS}
 
+    def copy(self) -> Order:
+        new = Order.__new__(Order)
+        new.paths = dict(self.paths)
+        new.before = {k: list(v) for k, v in self.before.items()}
+        new.after = {k: list(v) for k, v in self.after.items()}
+        return new
+
     def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
         old = self.paths.get((a, b))
         if old and old[0] >= strict:
             return
         if (b, a) in self.paths and (strict or self.paths[b, a][0]):
             raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {self.paths[b, a]}")
-        for x in tuple(self.before[a]):
-            sx, px = self.paths[x, a]
-            for y in self.after[b]:
-                sy, py = self.paths[b, y]
-                stronger = strict or sx or sy
-                old = self.paths.get((x, y))
+        # (the hot loop of the cardinal tables: the lists are read as they grow)
+        paths, before = self.paths, self.before
+        get, after_b = paths.get, self.after[b]
+        for x in tuple(before[a]):
+            sx, px = paths[x, a]
+            after_x = self.after[x]
+            base = strict or sx
+            for y in after_b:
+                sy, py = paths[b, y]
+                stronger = base or sy
+                old = get((x, y))
                 if old is None:
-                    self.before[y].append(x)
-                    self.after[x].append(y)
+                    before[y].append(x)
+                    after_x.append(y)
                 elif old[0] >= stronger:
                     continue
-                self.paths[x, y] = stronger, px + proof + py
+                paths[x, y] = stronger, px + proof + py
 
     def compare(self, a: str, b: str) -> str:
         if (a, b) in self.paths:
@@ -748,10 +760,9 @@ class Profile:
     values: dict[str, Value]
 
 
-def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
-    """Compute in one fixed hypothesis context. A leading ~ negates a property."""
-    if any("~" + pid in facts for pid in facts):
-        raise ValueError("inconsistent cardinal premises")
+@lru_cache(maxsize=1)
+def _base_order() -> Order:
+    """The order every hypothesis context starts from (:func:`deduce` copies it)."""
     g = Order()
     for a, b in zip(SMALL, (*SMALL[1:], "aleph0")):
         g.add(a, b, Trail(), True)
@@ -767,6 +778,14 @@ def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] 
     g.add("dominatingReal", "power", Trail(results=(STANDARD + "dominatingReal_le_power",)))
     g.add("c", "uniformWeight", Trail())
     g.add("uniformCharacter", "uniformWeight", Trail())
+    return g
+
+
+def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
+    """Compute in one fixed hypothesis context. A leading ~ negates a property."""
+    if any("~" + pid in facts for pid in facts):
+        raise ValueError("inconsistent cardinal premises")
+    g = _base_order().copy()
     # The selected axioms already include construction requirements and
     # their verified consequences. Keep them separate from binary facts.
     if "@ch" in facts:
