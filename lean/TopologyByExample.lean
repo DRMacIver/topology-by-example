@@ -1800,6 +1800,16 @@ public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPointOrbits
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.CutGroupRecognition
+public import TopologyByExample.Theorems.CwManifold
+public import TopologyByExample.Theorems.CwManifoldAcyclic
+public import TopologyByExample.Theorems.CwManifoldClasses
+public import TopologyByExample.Theorems.CwManifoldCoefficients
+public import TopologyByExample.Theorems.CwManifoldConvex
+public import TopologyByExample.Theorems.CwManifoldCycles
+public import TopologyByExample.Theorems.CwManifoldKernel
+public import TopologyByExample.Theorems.CwManifoldMonodromy
+public import TopologyByExample.Theorems.CwManifoldOrientation
+public import TopologyByExample.Theorems.CwManifoldRational
 public import TopologyByExample.Theorems.CyclicFilling
 public import TopologyByExample.Theorems.CylinderConnected
 public import TopologyByExample.Theorems.DeLaVega

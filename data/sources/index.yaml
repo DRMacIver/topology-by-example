@@ -470,6 +470,13 @@
     Page 556 restates Roy’s construction with positive line numbers and gives
     the boundary neighbourhoods on lines one and two explicitly.
 
+- id: hatcher-algebraic-topology
+  kind: reference
+  authors: [Allen Hatcher]
+  title: Algebraic Topology
+  year: 2002
+  publisher: Cambridge University Press
+  url: https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf#page=52
 - id: hart-2023-modified-cocountable
   kind: reference
   authors: [K. P. Hart]
