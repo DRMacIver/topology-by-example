@@ -1482,6 +1482,46 @@ applications to the $k$-Menger game. The remaining exclusions bound
 [density from countable spread](../../content/theorems/countable-spread-exteriors-density.md)
 and [cardinality from density and the action of homeomorphisms](../../content/theorems/sequential-semiregular-abelian-finite-orbits-density-bound.md).
 
+## Covering and character bounds
+
+From `fae0b4a5a`, [fifteen implications](covering-and-character-bounds.txt)
+reduce the full ZFC count from **4,709,038,037,527,375,250** to
+**4,460,933,048,153,677,686**, a reduction of **5.269%** or **0.07809
+effective bits**. All 67,860 maximum cubes of dimension 40 survive.
+
+* In a [hereditarily separable space](../../content/theorems/hereditarily-separable-cardinality-at-most-c-weight-at-most-c.md)
+  each closed set is the closure of a countable set. At cardinality at
+  most the continuum this bounds the number of open sets by the continuum.
+  This implication alone excludes 88,305,909,717,184,322 assignments.
+* [Hereditary Lindelöfness](../../content/theorems/countable-dimensional-hereditarily-lindelof-small-classes.md)
+  or [countable spread and the Fréchet–Urysohn property](../../content/theorems/countable-dimensional-frechet-spread-small-classes.md)
+  bound the size of a countable-dimensional space with countable classes
+  of topologically indistinguishable points. Eleven implications give
+  sufficient conditions on the classes.
+* A [diagonal argument](../../content/theorems/gdelta-diagonal-countable-extent-cardinality.md)
+  uses countable extent. With only $G_\delta$ points, we use
+  [a network of exterior samples](../../content/theorems/semi-hausdorff-exterior-network.md)
+  or [a chain of closed sets](../../content/theorems/hausdorff-lindelof-tight-gdelta-cardinality.md).
+
+## Sequential and radial layers
+
+From `393358e50`, [sixteen implications](sequential-and-radial-layers.txt)
+reduce the full ZFC count from **4,460,933,048,153,677,686** to
+**4,410,498,373,959,213,680**, a reduction of **1.131%** or **0.01640
+effective bits**. All 67,860 maximum cubes remain intact.
+
+* To [count a Hausdorff subspace](../../content/theorems/sequential-hausdorff-subspace-continuum.md)
+  of a sequential space, apply the sequential covering argument in
+  its closure. This avoids assuming the subspace itself is sequential.
+* In a [pseudoradial space of countable spread](../../content/theorems/pseudoradial-spread-r1-tightness.md),
+  either $R_1$ or local Hausdorffness gives countable tightness.
+  On a zero-dimensional subspace of a radial space this gives the
+  Fréchet–Urysohn property when the spread is countable.
+* For [compactly generated well-filtered $R_0$ spaces](../../content/theorems/compact-tests-well-filtered-r0.md),
+  compact intersections suffice to prove that a sequentially closed
+  set is closed. This yields two sequentiality criteria and a
+  countable tightness criterion.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1534,6 +1574,8 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-extensions.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/minimal-specialisations-and-covers.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/local-bases-and-sequential-orbits.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/covering-and-character-bounds.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/sequential-and-radial-layers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

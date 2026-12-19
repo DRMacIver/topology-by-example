@@ -1027,6 +1027,7 @@ public import TopologyByExample.Theorems.CompactRadialOrbits
 public import TopologyByExample.Theorems.CompactTestConstraints
 public import TopologyByExample.Theorems.CompactTestDispersion
 public import TopologyByExample.Theorems.CompactTestLayers
+public import TopologyByExample.Theorems.CompactTestSpecialisations
 public import TopologyByExample.Theorems.CompactTestTightness
 public import TopologyByExample.Theorems.CompactTraceChoices
 public import TopologyByExample.Theorems.CompactTraceSelection
@@ -1044,8 +1045,11 @@ public import TopologyByExample.Theorems.CutPointPaths
 public import TopologyByExample.Theorems.CutPointRegular
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
+public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.DiagonalFiniteStars
+public import TopologyByExample.Theorems.DimensionCardinality
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
+public import TopologyByExample.Theorems.ExteriorNetworks
 public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.GDeltaRadial
@@ -1982,8 +1986,11 @@ public import TopologyByExample.Theorems.TorontoOrderProps
 public import TopologyByExample.Theorems.TorontoTypes
 public import TopologyByExample.Theorems.SumRigidSeparation
 public import TopologyByExample.Theorems.RadialSplicing
+public import TopologyByExample.Theorems.RadialSpread
 public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.RelativeCompactTraces
+public import TopologyByExample.Theorems.SeparableWeight
+public import TopologyByExample.Theorems.SequentialLayers
 public import TopologyByExample.Theorems.SequentialOrbitCodes
 public import TopologyByExample.Theorems.SingleCompactChoices
 public import TopologyByExample.Theorems.SpreadExteriorDensity

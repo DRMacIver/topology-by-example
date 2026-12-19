@@ -22,6 +22,29 @@ recipe give each explicit assumption with `--assume`. The command writes
 literals. It fails on contradictory premises or an unsupported conclusion.
 The result is an external deduction. It does not introduce a Lean theorem.
 
+## Recheck the frontier after adding a theorem
+
+Run `uv run tools/forcing_discovery.py frontier-crossjoin --leads-only`.
+Add `--format json` to get the signed requirements, the theorem dependencies
+returned by SAT, the hypotheses and their forcing models, and the sides
+already recorded. Without `--leads-only` the report includes parsed questions
+with no match.
+
+The search reads the original declarations in the frontier modules and
+the supplemental mined profiles. For an existence question it tests the
+whole conjunction against named spaces and the implication clauses. For a
+universal implication it does the same with the premises and negated
+conclusion, so a witness is a counterexample. For a question about one
+named space it checks that space's unconditional profile. Unsupported
+expressions are skipped as a whole. The conditional search tests the
+assumptions of individual implication theorems and suppresses a direction
+already awarded. It does not enumerate all joint axiom choices or all
+possible constructed spaces.
+
+These are leads. Read the original Lean statement and verify the proof and
+any required forcing declaration before recording a result. An unsatisfiable
+core may use several lemmas and side conditions.
+
 ## Investigating a gap
 
 `problem_implications.py` searches for inclusion of hypotheses, projections
