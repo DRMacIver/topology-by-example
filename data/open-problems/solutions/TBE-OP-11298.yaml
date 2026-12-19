@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11298
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EscapingStrip.triple178
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 5
+notes: >-
+  Under diamond the descending strip is core-compact and k-Rothberger.
+  Every compact set projects onto only countably many ordinals,
+  ruling out a countable cofinal family.
