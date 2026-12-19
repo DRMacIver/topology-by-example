@@ -2236,8 +2236,11 @@ public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinearHomeomorphisms
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkRefinements
+public import TopologyByExample.Theorems.LiphamBaire
 public import TopologyByExample.Theorems.LiphamBouquet
 public import TopologyByExample.Theorems.LiphamCategoryCones
+public import TopologyByExample.Theorems.LiphamCdhDispersion
+public import TopologyByExample.Theorems.LiphamCdhRegular
 public import TopologyByExample.Theorems.LiphamCompactCone
 public import TopologyByExample.Theorems.LiphamCompleteCone
 public import TopologyByExample.Theorems.LiphamCozero
@@ -2246,6 +2249,7 @@ public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LiphamMillerDim
 public import TopologyByExample.Theorems.LiphamPerfectDispersion
 public import TopologyByExample.Theorems.LiphamSeedProfiles
+public import TopologyByExample.Theorems.LiphamSigmaCompact
 public import TopologyByExample.Theorems.LiphamUnits
 public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.ConeBlowUp

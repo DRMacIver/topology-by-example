@@ -2467,6 +2467,13 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   prove countable dispersion under CH for separable homogeneous Lindelöf biconnected
   T₁ spaces and for perfectly normal Lindelöf biconnected spaces that are separable
   or first countable and T₁.
+- `Theorems/LiphamCdhDispersion.lean` uses point stabilisers to extend countable
+  dispersion under CH to separable CDH biconnected T₁ spaces.
+  `Theorems/LiphamCdhRegular.lean` proves regularity for first-countable
+  separable Hausdorff CDH spaces. `Theorems/LiphamSigmaCompact.lean` gives a
+  countability criterion for such spaces via compact covers.
+- `Theorems/LiphamBaire.lean` rules out the locally connected Baire case
+  below the first measurable cardinal.
 - `Theorems/LiphamCategoryCones.lean`, `Theorems/LiphamCompactCone.lean` and
   `Theorems/LiphamCompleteCone.lean` transfer Baire category, paracompactness
   for compact fibres and complete metrizability through cone blow-ups.

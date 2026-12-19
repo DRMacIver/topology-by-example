@@ -56,14 +56,15 @@ theorem survives [HomogeneousSpace X] [LindelofSpace X] (h : ¬HasCountableDispe
   rintro _ ⟨z, hz, rfl⟩ hzd
   exact hb hz (mem_iUnion₂.mpr ⟨x, hx, hzd⟩)
 
-variable [BiconnectedSpace X] [HomogeneousSpace X] [LindelofSpace X]
+variable [BiconnectedSpace X]
 
-private theorem large_boundary (h : ¬HasCountableDispersionSet X)
+private theorem large_boundary (survive : ∀ {D U : Set X}, D.Countable → IsOpen U →
+    U.Nonempty → ∃ C : Set X, C ⊆ Dᶜ ∧ IsPreconnected C ∧ C.Nontrivial ∧ (C ∩ U).Nonempty)
     {F : Set X} (hf : IsClosed F) (hi : (interior F).Nonempty) (he : Fᶜ.Nonempty) :
     ¬(F \ interior F).Countable := by
   intro hc
-  obtain ⟨A, ha, hac, han, hai⟩ := survives h hc isOpen_interior hi
-  obtain ⟨B, hb, hbc, hbn, hbe⟩ := survives h hc hf.isOpen_compl he
+  obtain ⟨A, ha, hac, han, hai⟩ := survive hc isOpen_interior hi
+  obtain ⟨B, hb, hbc, hbn, hbe⟩ := survive hc hf.isOpen_compl he
   have cover {C : Set X} (hs : C ⊆ (F \ interior F)ᶜ) : C ⊆ interior F ∪ Fᶜ := by
     intro x hx
     exact or_iff_not_imp_left.mpr fun hn hxf ↦ hs hx ⟨hxf, hn⟩
@@ -75,7 +76,7 @@ private theorem large_boundary (h : ¬HasCountableDispersionSet X)
 
 variable [SeparableSpace X]
 
-omit [BiconnectedSpace X] [HomogeneousSpace X] [LindelofSpace X] in
+omit [BiconnectedSpace X] in
 private theorem few_boundaries :
     #{S : Set X | ∃ U : Set X, IsOpen U ∧ S = closure U \ interior (closure U)} ≤ 𝔠 := by
   obtain ⟨D, hc, hd⟩ := exists_countable_dense X
@@ -95,7 +96,7 @@ private def boundaries (X : Type u) [TopologicalSpace X] : Set (Set X) :=
   {S | ∃ U : Set X, IsOpen U ∧ U.Nonempty ∧ (closure U)ᶜ.Nonempty ∧
     S = closure U \ interior (closure U)}
 
-omit [BiconnectedSpace X] [HomogeneousSpace X] [LindelofSpace X] [SeparableSpace X] in
+omit [BiconnectedSpace X] [SeparableSpace X] in
 private theorem connected_of_hits {A : Set X} (hd : Dense A)
     (hit : ∀ S ∈ boundaries X, (A ∩ S).Nonempty) : IsPreconnected A := by
   rintro U V hu hv hcov ⟨x, -, hx⟩ ⟨y, -, hy⟩
@@ -132,9 +133,11 @@ private theorem representatives {I Y : Type u} (S : I → Set Y) (h : ∀ i, #I 
   exact (lt_or_gt_of_ne hne).elim (fun hlt ↦ (spec j).2 i hlt he.symm)
     (fun hlt ↦ (spec i).2 j hlt he)
 
-/-- Under CH, separable homogeneous Lindelöf biconnected T₁ spaces have
-countable dispersion sets. -/
-theorem countable_dispersion [T1Space X] (hCH : continuum.{0} = aleph 1) :
+/-- Under CH it suffices to show that, in the absence of a countable dispersion set,
+nondegenerate connected sets survive countable deletion at every nonempty open set. -/
+theorem dispersion_of_survival [T1Space X] (hCH : continuum.{0} = aleph 1)
+    (survive : ¬HasCountableDispersionSet X → ∀ {D U : Set X}, D.Countable → IsOpen U →
+      U.Nonempty → ∃ C : Set X, C ⊆ Dᶜ ∧ IsPreconnected C ∧ C.Nontrivial ∧ (C ∩ U).Nonempty) :
     HasCountableDispersionSet X := by
   by_contra h
   obtain ⟨D, hc, hd⟩ := exists_countable_dense X
@@ -156,7 +159,8 @@ theorem countable_dispersion [T1Space X] (hCH : continuum.{0} = aleph 1) :
     have hs : S.val.Countable := (hsc.union hc).mono (subset_sdiff_union _ _)
     obtain ⟨U, ho, hu, hext, heq⟩ := S.property
     rw [heq] at hs
-    exact large_boundary h isClosed_closure (hu.mono (interior_maximal subset_closure ho)) hext hs
+    exact large_boundary (survive h) isClosed_closure
+      (hu.mono (interior_maximal subset_closure ho)) hext hs
   obtain ⟨f, hf, hmem⟩ := representatives (fun p : I × boundaries X ↦ p.2.val \ D)
     (fun p ↦ hsize.trans (hlarge p.2))
   let A (i : I) := D ∪ range (fun S ↦ f (i, S))
@@ -173,7 +177,7 @@ theorem countable_dispersion [T1Space X] (hCH : continuum.{0} = aleph 1) :
       · exact hy
       · exact (outside hij S (interior_subset hyi)).elim
     obtain ⟨C, hs, -, -, z, hz, hz'⟩ :=
-      survives h hc (isOpen_interior.inter isOpen_interior) ⟨x, hxi, hxj⟩
+      survive h hc (isOpen_interior.inter isOpen_interior) ⟨x, hxi, hxj⟩
     exact hs hz (hsub hz')
   have hu : ¬Countable I := by
     intro ht
@@ -196,5 +200,11 @@ theorem countable_dispersion [T1Space X] (hCH : continuum.{0} = aleph 1) :
     exact h ⟨C, hs.countable, by rw [heq, compl_univ]; exact isTotallyDisconnected_empty⟩
   exact (BiconnectedSpace.subsingleton_or_subsingleton hac hbc disjoint_compl_right).elim
     (big ha) (big hb)
+
+/-- Under CH, separable homogeneous Lindelöf biconnected T₁ spaces have
+countable dispersion sets. -/
+theorem countable_dispersion [T1Space X] [HomogeneousSpace X] [LindelofSpace X]
+    (hCH : continuum.{0} = aleph 1) : HasCountableDispersionSet X :=
+  dispersion_of_survival hCH fun h ↦ survives h
 
 end TopologyByExample.HomogeneousDispersion
