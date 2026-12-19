@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4995
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.FrontierConsequences.not_op4995"
+points: 20
+notes: >-
+  A compact homogeneous CW complex with two distinct points cannot be
+  contractible.
