@@ -1422,6 +1422,12 @@ public import TopologyByExample.Spaces.CayleyCompactRelabel
 public import TopologyByExample.Spaces.CayleyCompactRigidity
 public import TopologyByExample.Spaces.CayleyCompactTranslation
 public import TopologyByExample.Spaces.CayleyCompactVertices
+public import TopologyByExample.Spaces.CayleyProfiniteAction
+public import TopologyByExample.Spaces.CayleyProfiniteClassification
+public import TopologyByExample.Spaces.CayleyProfiniteDiagram
+public import TopologyByExample.Spaces.CayleyProfiniteExamples
+public import TopologyByExample.Spaces.CayleyProfiniteTranslation
+public import TopologyByExample.Spaces.CountableActionsConeTips
 public import TopologyByExample.Spaces.RisingTori
 public import TopologyByExample.Theorems.LocalActionsCompactSums
 public import TopologyByExample.Theorems.LocalActionsMotionSums

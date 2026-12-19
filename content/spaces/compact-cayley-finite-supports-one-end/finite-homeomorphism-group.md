@@ -21,14 +21,16 @@ its single edge the component before deletion is open in $K$ by local
 connectedness. After deletion the remaining components are again
 open in $K$, hence countably many by second countability.
 
-At a source vertex take any open neighbourhood missing all target
-vertices. The source projection there is continuous, so the component
-through the vertex contains no other vertex. It meets the interior of
-each incident edge by local connectedness of $K$. Every vertex is
-incident with an edge since both projections of $R$ onto $B$ are
-compact and contain the dense set $G$. Varying $j$ gives uncountably
-many incident edges. After deleting the vertex, distinct open edges
-give distinct components. The argument at target vertices is the same.
+At a source vertex, choose an open neighbourhood disjoint from the
+compact set of target vertices. The source projection is continuous
+there and $B$ is totally disconnected, so the component through the
+vertex contains no other vertex. It meets each incident edge away from
+the endpoints since $K$ is locally connected and has no isolated points.
+The two projections of $R$ onto $B$ have compact images containing the
+dense set $G$. Thus every vertex has an incident edge, and varying $j$
+gives uncountably many. Once we delete the vertex, no connected subset
+of what remains can meet two distinct edges. The same argument applies
+to target vertices.
 
 Homeomorphisms therefore preserve the vertices and permute the
 closures of the components off them. These closures are embedded

@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $H=\bigoplus_{\mathbb N} C_2 \times S_3$ and let $F$ be the trivial group.
+Let $H=(\bigoplus_{\mathbb N} C_2) \times S_3$ and let $F$ be the trivial group.
 Here $C_2$ denotes the group of order two.
 Write $G=H\times F$ multiplicatively and give both factors the discrete
 topology. Put $B=H^*\times F$, where $H^*$ is the one-point compactification.

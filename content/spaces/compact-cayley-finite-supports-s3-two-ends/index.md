@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $H=\bigoplus_{\mathbb N} C_2 \times S_3$ and let $F$ be the cyclic group $C_2$ of order two.
+Let $H=(\bigoplus_{\mathbb N} C_2) \times S_3$ and let $F$ be the cyclic group $C_2$ of order two.
 Write $G=H\times F$ multiplicatively and give both factors the discrete
 topology. Put $B=H^*\times F$, where $H^*$ is the one-point compactification.
 Use two disjoint copies of $B$ for the source and target vertices. On each
