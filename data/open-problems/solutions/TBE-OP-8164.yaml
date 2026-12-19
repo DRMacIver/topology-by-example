@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8164
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.wideFullyT4
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH the row space of a Cantor cube has weight greater than the
+  continuum. It is fully T₄, T₁ and hereditarily Lindelöf.
