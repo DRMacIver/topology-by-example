@@ -2463,6 +2463,10 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   a `T₁` space, homogeneity criteria from points not separated by disjoint neighbourhoods, a Baire
   criterion for spaces covered by open images of Baire spaces, and the failure of first
   countability at every point of an uncountable power of `ℕ`.
+- `Theorems/HomogeneousDispersion.lean` and `Theorems/LiphamPerfectDispersion.lean`
+  prove countable dispersion under CH for separable homogeneous Lindelöf biconnected
+  T₁ spaces and for perfectly normal Lindelöf biconnected spaces that are separable
+  or first countable and T₁.
 - `TopologyByExample/Theorems/PortBouquetSeparation.lean` and `SharpBouquetSeparation.lean`: port
   bouquets and product-collar bouquets are Hausdorff, regular or completely regular when the base
   and the fibre are; over an infinite fibre the shared ports of a port bouquet are not first
