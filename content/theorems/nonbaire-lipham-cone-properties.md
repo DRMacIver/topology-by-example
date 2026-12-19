@@ -27,9 +27,11 @@ clauses:
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~result.first-countable, arg1.first-countable]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~arg1.first-countable, result.first-countable]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~result.second-countable, arg1.second-countable]
+  - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~arg1.second-countable, result.second-countable]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~result.lindelof, arg1.lindelof]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~arg1.lindelof, result.lindelof]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~result.paracompact, arg1.paracompact]
+  - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~arg1.compact, result.paracompact]
 status: lean
 lean: TopologyByExample.LiphamCategoryCones.properties
 lean_proof: >-
@@ -49,9 +51,9 @@ lean_proof: >-
   fun a b c d ↦ (P a b c d).normal.mp, fun a b c d ↦ (P a b c d).normal.mpr,
   fun a b c d ↦ (P a b c d).perfect.mp, fun a b c d ↦ (P a b c d).perfect.mpr,
   fun a b c d ↦ (P a b c d).first.mp, fun a b c d ↦ (P a b c d).first.mpr,
-  fun a b c d ↦ (P a b c d).second,
+  fun a b c d ↦ (P a b c d).second.mp, fun a b c d ↦ (P a b c d).second.mpr,
   fun a b c d ↦ (P a b c d).lind.mp, fun a b c d ↦ (P a b c d).lind.mpr,
-  fun a b c d ↦ (P a b c d).para⟩
+  fun a b c d ↦ (P a b c d).para, fun a b c d ↦ (P a b c d).compact⟩
 ---
 ## Statement
 
@@ -65,8 +67,8 @@ $X$ has the following properties.
   and no [dispersion point](../properties/has-dispersion-point.md).
 - It fails to be Baire, $\sigma$-compact or locally connected.
 - It is Hausdorff, regular, completely regular, normal, perfectly normal,
-  first countable or Lindelöf exactly when $X$ has the corresponding property.
-- Second countability and paracompactness each pass from the blow-up to $X$.
+  first countable, second countable or Lindelöf exactly when $X$ has the corresponding property.
+- Paracompactness passes from the blow-up to $X$. If $X$ is compact the blow-up is paracompact.
   Homogeneity of the blow-up implies [local metrizability](../properties/locally-metrizable.md) of $X$.
 
 ## Proof

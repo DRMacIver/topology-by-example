@@ -863,6 +863,7 @@ public import TopologyByExample.Spaces.LiphamMultipliedWitnesses
 public import TopologyByExample.Spaces.LiphamPolWitnesses
 public import TopologyByExample.Spaces.LiphamPolishCone
 public import TopologyByExample.Spaces.LiphamPortWitnesses
+public import TopologyByExample.Spaces.LiphamRationalFibre
 public import TopologyByExample.Spaces.LiphamRationalSheets
 public import TopologyByExample.Spaces.LiphamRefinedWitnesses
 public import TopologyByExample.Spaces.LiphamSeparationWitnesses
@@ -1854,6 +1855,7 @@ public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CountableObstructions
 public import TopologyByExample.Theorems.CountableOpenOrbits
+public import TopologyByExample.Theorems.CountablePowerLocalMetrizable
 public import TopologyByExample.Theorems.CountableProduct
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
@@ -2236,6 +2238,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkRefinements
 public import TopologyByExample.Theorems.LiphamBouquet
 public import TopologyByExample.Theorems.LiphamCategoryCones
+public import TopologyByExample.Theorems.LiphamCompactCone
 public import TopologyByExample.Theorems.LiphamCompleteCone
 public import TopologyByExample.Theorems.LiphamCozero
 public import TopologyByExample.Theorems.LiphamGeneral

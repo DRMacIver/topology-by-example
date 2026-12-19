@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Theorems.ConeBlowUp
 public import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.LiphamCompactCone
+import TopologyByExample.Theorems.TinyBundle044
 
 /-!
 # Cone blow-ups with prescribed category
@@ -106,12 +108,14 @@ structure Properties (b : Bool) (Z : Type u) [TopologicalSpace Z] : Prop where
   perfect : PerfectlyNormalSpace Z ↔ PerfectlyNormalSpace D
   /-- Transfer of first countability. -/
   first : FirstCountableTopology Z ↔ FirstCountableTopology D
-  /-- The fibre is a subspace. -/
-  second : SecondCountableTopology Z → SecondCountableTopology D
+  /-- Transfer of second countability. -/
+  second : SecondCountableTopology Z ↔ SecondCountableTopology D
   /-- Transfer of the Lindelöf property. -/
   lind : LindelofSpace Z ↔ LindelofSpace D
   /-- The fibre is closed. -/
   para : ParacompactSpace Z → ParacompactSpace D
+  /-- A compact fibre can be covered by finitely many members of any open cover. -/
+  compact : CompactSpace D → ParacompactSpace Z
 
 open ConeBlowUp
 
@@ -148,10 +152,13 @@ theorem properties_model (m : Model b) :
       perfect := ⟨fun _ ↦ e.isInducing.perfectlyNormalSpace, fun _ ↦ inferInstance⟩
       first := ⟨fun _ ↦ e.isEmbedding.firstCountableTopology,
         fun _ ↦ ConeBlowUp.firstCountableTopology⟩
-      second := fun _ ↦ e.isEmbedding.secondCountableTopology
+      second := ⟨fun _ ↦ e.isEmbedding.secondCountableTopology, fun _ ↦ by
+        have := UniformCone.secondCountableTopology (X := D)
+        infer_instance⟩
       lind := ⟨fun _ ↦ ⟨by simpa using e.isLindelof_preimage isLindelof_univ⟩,
         fun _ ↦ ConeBlowUp.lindelofSpace⟩
-      para := fun _ ↦ e.paracompactSpace }
+      para := fun _ ↦ e.paracompactSpace
+      compact := fun _ ↦ ConeBlowUp.paracompactSpace_of_compact }
   · rw [← m.category]
     have hg := isOpenEmbedding_graph (M := m.M) (p := m.point) (D := D)
     constructor

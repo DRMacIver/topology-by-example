@@ -2467,8 +2467,12 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   prove countable dispersion under CH for separable homogeneous Lindelöf biconnected
   T₁ spaces and for perfectly normal Lindelöf biconnected spaces that are separable
   or first countable and T₁.
-- `Theorems/LiphamCategoryCones.lean` and `Theorems/LiphamCompleteCone.lean`
-  transfer Baire category and complete metrizability through cone blow-ups.
+- `Theorems/LiphamCategoryCones.lean`, `Theorems/LiphamCompactCone.lean` and
+  `Theorems/LiphamCompleteCone.lean` transfer Baire category, paracompactness
+  for compact fibres and complete metrizability through cone blow-ups.
+  `Spaces/LiphamRationalFibre.lean` supplies a second-countable nonregular fibre
+  and `Theorems/CountablePowerLocalMetrizable.lean` detects nonmetrizability
+  in every nonempty open set of a countable power.
   `Spaces/LiphamRationalSheets.lean`, `Spaces/LiphamPolishCone.lean` and
   `Spaces/LiphamCategoryModels.lean` give nonhomogeneous non-Baire and Polish
   examples under coanalytic induction and supply the two models for these cones.

@@ -27,9 +27,11 @@ clauses:
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~result.first-countable, arg1.first-countable]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~arg1.first-countable, result.first-countable]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~result.second-countable, arg1.second-countable]
+  - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~arg1.second-countable, result.second-countable]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~result.lindelof, arg1.lindelof]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~arg1.lindelof, result.lindelof]
   - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~result.paracompact, arg1.paracompact]
+  - [~arg1.nondegenerate, ~arg1.separable, ~arg1.t1, ~arg1.totally-disconnected, ~arg1.compact, result.paracompact]
 status: lean
 lean: TopologyByExample.LiphamCategoryCones.properties
 lean_proof: >-
@@ -49,9 +51,9 @@ lean_proof: >-
   fun a b c d ↦ (P a b c d).normal.mp, fun a b c d ↦ (P a b c d).normal.mpr,
   fun a b c d ↦ (P a b c d).perfect.mp, fun a b c d ↦ (P a b c d).perfect.mpr,
   fun a b c d ↦ (P a b c d).first.mp, fun a b c d ↦ (P a b c d).first.mpr,
-  fun a b c d ↦ (P a b c d).second,
+  fun a b c d ↦ (P a b c d).second.mp, fun a b c d ↦ (P a b c d).second.mpr,
   fun a b c d ↦ (P a b c d).lind.mp, fun a b c d ↦ (P a b c d).lind.mpr,
-  fun a b c d ↦ (P a b c d).para⟩
+  fun a b c d ↦ (P a b c d).para, fun a b c d ↦ (P a b c d).compact⟩
 ---
 ## Statement
 
@@ -66,8 +68,8 @@ the following properties.
   and no [dispersion point](../properties/has-dispersion-point.md).
 - It is neither $\sigma$-compact nor locally connected.
 - It is Hausdorff, regular, completely regular, normal, perfectly normal,
-  first countable or Lindelöf exactly when $X$ has the corresponding property.
-- Second countability and paracompactness each pass from the blow-up to $X$.
+  first countable, second countable or Lindelöf exactly when $X$ has the corresponding property.
+- Paracompactness passes from the blow-up to $X$. If $X$ is compact the blow-up is paracompact.
   Homogeneity of the blow-up implies [local metrizability](../properties/locally-metrizable.md) of $X$.
 
 ## Proof
@@ -114,14 +116,32 @@ singleton, since the space is connected, nondegenerate and $T_1$.
 
 *Subspaces and products.* The uniform-height cone preserves
 [$T_1$](uniform-cone-t1.md), [Hausdorffness](uniform-cone-t2.md),
-[regularity](uniform-cone-regular.md), [complete regularity](uniform-cone-completely-regular.md)
-and [first countability](uniform-cone-first-countable.md).
+[regularity](uniform-cone-regular.md), [complete regularity](uniform-cone-completely-regular.md),
+[first countability](uniform-cone-first-countable.md) and
+[second countability](uniform-cone-second-countable.md).
 These pass to the product with $M$ and then to the blow-up. The graph
 is second countable, so if $X$ is Lindelöf the two subspaces $G,F$
 have Lindelöf union. All the properties claimed to pass to $X$ are
 inherited by the closed subspace $F$. If the blow-up is homogeneous,
 every point has an open metrizable neighbourhood by translation of $G$.
 Intersecting these neighbourhoods with $F$ proves the assertion about $X$.
+
+*Compact fibre.* Suppose $X$ is compact. In any open cover finitely many
+members suffice to cover $F$. Their union $W$ contains a closed neighbourhood
+$H$ of $F$. Indeed, lift $W$ to an ambient open set containing the entire
+fibre at $(p,1)$ of the map $(y,z)\mapsto(y,\operatorname{height}(z))$.
+This map is closed since the uniform cone is compact and the height coordinate
+is Hausdorff. To see this, intersect the product of the ambient closed set
+and the height line with the closed graph of height, then project out the
+compact cone coordinate. Take a closed neighbourhood of $(p,1)$ missing the
+image of the complement of the ambient open set. Its preimage restricted
+to the blow-up gives $H$.
+
+Refine the cover on the metrizable open graph by a locally finite open cover.
+Remove $H$ from each member of this refinement. The resulting sets remain
+locally finite on the graph and miss a neighbourhood of $F$. Adjoining the
+finitely many original members covering $F$ gives a locally finite open
+refinement of the whole cover.
 
 *Normality.* Suppose $X$ is normal and $A,B$ are disjoint closed sets in the
 blow-up. Separate their traces on $F$ by disjoint open sets $U_A,U_B$ of $X$.

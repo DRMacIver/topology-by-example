@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.LiphamCompleteCone
 public import TopologyByExample.Theorems.PolishBiconnectedVL.MetricIdentification
 public import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Theorems.StripDimension
+import TopologyByExample.Theorems.CountablePowerLocalMetrizable
 import TopologyByExample.Operators.CountablePower
 
 /-!
@@ -34,23 +35,6 @@ abbrev Fibre := ℕ → RSWSpace
 local instance : Infinite RSWSpace := rswSpace_infinite
 local instance : IsCompletelyMetrizableSpace RSWSpace := rswSpace_completelyMetrizable
 local instance : TotallyDisconnectedSpace RSWSpace := rswSpace_totallyDisconnected
-
-/-- Any nonempty open subset of a countable power contains a copy of the factor. -/
-private theorem contains_factor {X : Type} [TopologicalSpace X] {U : Set (ℕ → X)}
-    (ho : IsOpen U) (hu : U.Nonempty) :
-    ∃ f : X → (ℕ → X), IsInducing f ∧ ∀ x, f x ∈ U := by
-  obtain ⟨a, ha⟩ := hu
-  obtain ⟨I, s, hs, hsub⟩ := isOpen_pi_iff.mp ho a ha
-  obtain ⟨n, hn⟩ := I.finite_toSet.exists_notMem
-  let f : X → ℕ → X := Function.update a n
-  refine ⟨f, ?_, fun x ↦ hsub fun i hi ↦ ?_⟩
-  · have hc : Continuous f := continuous_const.update n continuous_id
-    refine IsInducing.of_comp hc (continuous_apply n) ?_
-    have he : (fun z : ℕ → X ↦ z n) ∘ f = id := by ext; simp [f]
-    rw [he]
-    exact IsInducing.id
-  · have hne : i ≠ n := fun h ↦ hn (h ▸ hi)
-    simpa only [f, Function.update_of_ne hne] using (hs i hi).2
 
 /-- The unmarked part of the metric identification embeds in a strip. -/
 private theorem strip :
@@ -94,13 +78,13 @@ theorem not_homogeneous (hp : p ∉ setDX data) : ¬HomogeneousSpace (Blow data 
   have hk : IsEmbedding k := ConeBlowUp.isClosedEmbedding_fibre.isEmbedding
   let a : Fibre := Classical.arbitrary _
   obtain ⟨e, he⟩ := hh.out (k a) (g w)
-  obtain ⟨f, hf, hsub⟩ := contains_factor
+  obtain ⟨f, hf, hsub⟩ := exists_embedding_into_open_pi_nat
     (hg.isOpen_range.preimage (e.continuous.comp hk.continuous)) ⟨a, w, he.symm⟩
   choose r hr using hsub
   have hri : IsInducing r := by
     apply hg.isInducing.of_comp_iff.mp
     rw [show g ∘ r = e ∘ k ∘ f from funext hr]
-    exact e.isInducing.comp (hk.isInducing.comp hf)
+    exact e.isInducing.comp (hk.isInducing.comp hf.isInducing)
   obtain ⟨t, ht⟩ := strip
   exact rswSpace_not_dimAtMostOne
     (PolishSpaces.dimAtMostOne_of_strip (ht.comp (IsInducing.subtypeVal.comp hri)))

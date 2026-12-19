@@ -123,6 +123,28 @@ sparse:
     axioms: [vidnyanszky-coanalytic-induction]
   - recipe: nonbaire-lipham-cone(sorgenfrey-line)
     axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(countable-power(k-topology-on-the-rationals))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(countable-power(k-topology-on-the-rationals))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(countable-power(k-topology-on-the-rationals), two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(countable-power(k-topology-on-the-rationals), two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(countable-power(two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(two-limit-sequence, strong-parallel-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(two-limit-sequence, strong-parallel-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(two-limit-sequence, double-arrow))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(two-limit-sequence, double-arrow))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(two-limit-sequence, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(two-limit-sequence, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
 ---
 This work-in-progress collection investigates nineteen properties of **Lipham spaces** —
 [nondegenerate](../properties/nondegenerate.md), [T₁](../properties/t1.md),
@@ -270,7 +292,7 @@ or homogeneous. Countable dense homogeneity holds vacuously.
 
 Only the amalgam bouquets are Baire. The amalgam and countable bridge bouquets
 have countable dispersion sets, while the uniform bridge bouquets have none.
-Using a [discrete index space of cardinality greater than the continuum](../spaces/discrete-supercontinuum/index.md)
+Using the [discrete double power set of the reals](../spaces/discrete-supercontinuum/index.md)
 for the two bridge trees gives two more examples. These retain the properties of
 the perfectly normal bridge bouquets above except that both are now metrizable
 and paracompact.
@@ -310,10 +332,13 @@ are separable, metrizable and nonhomogeneous.
 These two modifications do not decide homogeneity of the original space.
 The [Baire](../theorems/baire-lipham-cone-properties.md) and
 [non-Baire](../theorems/nonbaire-lipham-cone-properties.md) cone constructions
-give 37 further combinations under $V=L$. For example, the
+give 48 further combinations under $V=L$. For example, the
 [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) as fibre gives two
 separable first-countable completely regular nonnormal spaces which differ
-only in the Baire property among the nineteen properties. The examples using
+only in the Baire property among the nineteen properties. The countable power
+of the [rational line with the $K$-topology](../spaces/k-topology-on-the-rationals/index.md)
+gives two second-countable Hausdorff examples that fail regularity.
+The examples using
 the [scattered plane with a line collapsed](../spaces/scattered-plane-line-quotient/index.md)
 and [Todorčević's strong S-space](../spaces/todorcevic-strong-s-space/index.md)
 also use the continuum hypothesis.
