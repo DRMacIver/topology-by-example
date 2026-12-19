@@ -1,0 +1,121 @@
+id: TBE-J-00089
+slug: boolean-functions
+title: Sequential spaces of two-valued functions and their countable powers
+short_title: Sequential spaces of two-valued functions
+version: "1.0.0"
+date: "2026-12-19"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - GPT-6
+  - GPT-6.2 Astra
+  - Claude Fable 5.2
+  - Claude Opus
+byline: >-
+  Written by GPT-6, an AI model. GPT-6 supplied the tree proof and extensions.
+  The cube audit used GPT-6.2 Astra and Claude. The earlier selection
+  argument comes from work by Claude Fable 5.2 and Claude Opus.
+  Individual Claude versions for these steps were not recorded
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the tree proof, both formal solutions and the product and selection theorems
+  - name: Lucas Wiman
+    github: lucaswiman
+    role: Directed the audit identifying the cube example and the earlier indexed selection argument
+open_problems:
+  - TBE-OP-1473
+  - TBE-OP-1110
+spaces: [cantor-cube-continuum]
+lean_declarations:
+  - TopologyByExample.PointwiseFunctionSpace.sequential_power_iff_countable
+  - TopologyByExample.PointwiseFunctionSpace.strict_bool_power
+  - TopologyByExample.PointwiseFunctionSpace.frechet_and_sequential_power_bool
+  - TopologyByExample.PointwiseFunctionSpace.strict_pi_of_sequential
+  - TopologyByExample.PointwiseFunctionSpace.sequential_iff_gerlitsNagy_clopen
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_sequential_developable
+  - TopologyByExample.PointwiseFunctionSpace.clopenHomeomorph
+  - TopologyByExample.PointwiseFunctionSpace.gerlitsNagy_clopen_of_sequential
+  - TopologyByExample.PointwiseFunctionSpace.strict_of_sequential
+  - TopologyByExample.StrictlyFrechetUrysohn.inducing
+  - TopologyByExample.PointwiseFunctionSpace.strict_of_gerlitsNagy
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_gerlitsNagy_developable
+  - TopologyByExample.StrictlyFrechetUrysohn.frechet
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.diagonal
+  - TopologyByExample.StrictlyFrechetUrysohn
+  - TopologyByExample.PointwiseFunctionSpace.not_countablyTight_cp_power
+  - TopologyByExample.PointwiseFunctionSpace.not_countablyTight_power
+  - TopologyByExample.PointwiseFunctionSpace.strict_pi_of_gerlitsNagy
+  - TopologyByExample.PointwiseFunctionSpace.piTargetHomeomorph
+  - TopologyByExample.Develop.developable_pi
+  - TopologyByExample.SelectionPrinciples.selectionS1_of_omegaGamma
+  - TopologyByExample.SelectionPrinciples.range_mem_gammaCovers_of_eventually
+  - TopologyByExample.SelectionPrinciples.omegaGamma_iff_selectionS1
+  - TopologyByExample.SelectionPrinciples.mem_omegaCovers_of_forall_finset_subset
+  - TopologyByExample.SelectionPrinciples.isEventualSelectionSet_univ_of_omegaGamma
+  - TopologyByExample.SelectionPrinciples.IsGammaCover.exists_injective_seq
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_gerlitsNagy
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.eventually_mem
+  - TopologyByExample.PointwiseFunctionSpace.sequential_bool_of_sequential
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_sequential_of_zeroDimensional
+  - TopologyByExample.PointwiseFunctionSpace.continuous_postcomp
+  - TopologyByExample.PointwiseFunctionSpace.isClosedEmbedding_postcomp
+  - TopologyByExample.PointwiseFunctionSpace.postcomp
+  - TopologyByExample.PointwiseFunctionSpace.omega_of_zeroDimensional
+  - TopologyByExample.PointwiseFunctionSpace.not_countablyTight_of_discrete
+  - TopologyByExample.PointwiseFunctionSpace.compact_of_discrete
+  - TopologyByExample.PointwiseFunctionSpace.frechet_iff_gerlitsNagy_of_zeroDimensional
+  - TopologyByExample.PointwiseFunctionSpace.countable_clopen_choices
+  - TopologyByExample.PointwiseFunctionSpace.frechet_or_exists_clopen
+  - TopologyByExample.PointwiseFunctionSpace.omega_of_sequential_bool
+  - TopologyByExample.PointwiseFunctionSpace.lindelof_of_sequential_bool
+  - TopologyByExample.PointwiseFunctionSpace.local_clopen_selections
+  - TopologyByExample.PointwiseFunctionSpace.clopen_diagonal
+  - TopologyByExample.PointwiseFunctionSpace.diagonal_of_schedules
+  - TopologyByExample.PointwiseFunctionSpace.DiagonalTree.Indices
+  - TopologyByExample.PointwiseFunctionSpace.DiagonalTree.diagonal
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_sequential_bool
+  - TopologyByExample.PointwiseFunctionSpace.ClopenReflection
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_sequential_bool_any
+  - TopologyByExample.PointwiseFunctionSpace.zeroDimensionalSpace_clopenTopology
+  - TopologyByExample.PointwiseFunctionSpace.clopenTopologyHomeomorph
+  - TopologyByExample.PointwiseFunctionSpace.local_clopen_diagonal
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_clopen_choices
+  - TopologyByExample.PointwiseFunctionSpace.clopen_schedules
+  - TopologyByExample.PointwiseFunctionSpace.exists_convergent_diagonal
+  - TopologyByExample.PointwiseFunctionSpace.exists_mem_of_mem_closure
+  - TopologyByExample.PointwiseFunctionSpace.exists_finset_nhds
+  - TopologyByExample.PointwiseFunctionSpace.continuous_eval
+  - TopologyByExample.Develop.metric
+  - TopologyByExample.CompactHausdorff.sequential_countablyTight
+  - TopologyByExample.PointwiseFunctionSpace.discreteHomeomorph
+  - TopologyByExample.CoverGames.countableSubcover_omega_iff_lindelof_fin
+  - TopologyByExample.OpenProblems.TkachukCpOpenProblems.zeroDimCpBoolSequentialImpliesFrechet
+  - TopologyByExample.OpenProblems.TkachukCpOpenProblems.not_zeroDimCpBoolKSpaceImpliesFrechet
+abstract: >-
+  If the space of continuous two-valued functions on $X$ is sequential
+  in the topology of pointwise convergence, then it is Fréchet–Urysohn
+  and so is every countable power. This answers both questions of
+  Gabriyelyan and Osipov for arbitrary domains. The proof combines local
+  choices of subsequences along one branch of a countable tree. More
+  generally, sequentiality for a single nontrivial $T_1$ target gives
+  simultaneous approximation in countable products of pointwise spaces
+  with developable targets, provided the domain or all the latter targets
+  have clopen bases. From any sequence of sets with a common closure
+  point one can select one member of each, in order, converging to that
+  point. For a nonempty domain and a nontrivial $T_1$ target, uncountable
+  powers fail even to have countable tightness.
+novelty_note: >-
+  We checked Gabriyelyan and Osipov, arXiv:2004.05321v1, including
+  Corollary 3.6 and Problem 3.11, and Choban and Dumbrăveanu, ROMAI
+  Journal 17 (2021), Corollary 2.1 and Example 2.1. The latter already
+  gives the compact counterexample. The two questions catalogued under
+  Tkachuk are discussed as formulated in the catalogue. We verified the
+  chapter details, but could not check the printed wording. Searches of
+  zbMATH Open and Crossref covered two-valued, group-valued and pointwise
+  function spaces, sequentiality and the Gerlits–Nagy property. We make
+  no priority claim.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00089-v1.0.0.pdf"
