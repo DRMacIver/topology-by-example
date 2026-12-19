@@ -239,24 +239,113 @@ def _member_inherited_proof(content: Content, sid: str, fv) -> str | None:
     return f"(by {joined}; exact {body_proof})"
 
 
+#: what the two readers below last read, with the signature of the files it was read from: a
+#: process that compiles the query data for many sites (the test suite) reads the repository's
+#: catalogue and its solutions once, and again only when one of those files has changed
+_READ: dict[str, tuple[Any, Any]] = {}
+
+
+def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
+    """The problems with a solution file that fully resolves them (a half award leaves one open)."""
+    import os
+
+    try:
+        with os.scandir(sol_dir) as entries:
+            files = sorted((e.name, (st := e.stat()).st_mtime_ns, st.st_size) for e in entries
+                           if e.name.endswith(".yaml"))
+    except OSError:
+        return frozenset()
+    signature = (str(sol_dir), tuple(files))
+    known = _READ.get("solutions")
+    if known is not None and known[0] == signature:
+        return known[1]
+    resolved: set[str] = set()
+    for name, _, _ in files:
+        stem = name[:-len(".yaml")]
+        try:
+            txt = (sol_dir / name).read_text(encoding="utf-8")
+            # Only count full resolutions as resolved; half-solved remain open.
+            if "side: consistent" in txt and "awards:" not in txt:
+                continue
+            resolved.add(stem)
+        except Exception:
+            resolved.add(stem)
+    result = frozenset(resolved)
+    _READ["solutions"] = (signature, result)
+    return result
+
+
+def _catalogue_meta(catalogue_path: Path) -> dict[str, dict[str, Any]]:
+    """The catalogue's entries by id (read only: the same mapping is handed to every caller)."""
+    try:
+        st = catalogue_path.stat()
+    except OSError:
+        return {}
+    signature = (str(catalogue_path), st.st_mtime_ns, st.st_size)
+    known = _READ.get("catalogue")
+    if known is not None and known[0] == signature:
+        return known[1]
+    meta_by_id: dict[str, dict[str, Any]] = {}
+    try:
+        cat = json.loads(catalogue_path.read_text(encoding="utf-8"))
+        for item in cat.get("problems", ()):
+            meta_by_id[item["id"]] = item
+    except Exception:
+        pass
+    _READ["catalogue"] = (signature, meta_by_id)
+    return meta_by_id
+
+
+def _catalogue_bodies(meta_by_id: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """The right-hand side of each catalogue problem's Lean statement, on one line, by problem id
+    (the problems whose statement is not found are left out). Read again only when the catalogue
+    or one of the Lean files it names has changed."""
+    import os
+
+    names = sorted({lf for meta in meta_by_id.values() if (lf := meta.get("lean_file"))})
+    stats = []
+    for lf in names:
+        try:
+            st = os.stat(REPO_ROOT / lf)
+            stats.append((lf, st.st_mtime_ns, st.st_size))
+        except OSError:
+            stats.append((lf, None, None))
+    known = _READ.get("bodies")
+    if known is not None and known[0][0] is meta_by_id and known[0][1] == stats:
+        return known[1]
+    file_cache: dict[str, list[str]] = {}
+    bodies: dict[str, str] = {}
+    for qid, meta in meta_by_id.items():
+        lf = meta.get("lean_file")
+        if not lf:
+            continue
+        if lf not in file_cache:
+            path = REPO_ROOT / lf
+            file_cache[lf] = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        lines = file_cache[lf]
+        if not lines:
+            continue
+        ln = max(0, int(meta.get("lean_line", 1)) - 1)
+        out_lines = []
+        for i in range(ln, min(len(lines), ln + 25)):
+            line = lines[i]
+            if i > ln and line.startswith(("def ", "theorem ", "/--", "end ", "section ", "noncomputable def ")):
+                break
+            out_lines.append(line)
+        m_body = re.search(r":=\s*(.*)", "\n".join(out_lines), re.S)
+        if m_body:
+            bodies[qid] = " ".join(m_body.group(1).split())
+    _READ["bodies"] = ((meta_by_id, stats), bodies)
+    return bodies
+
+
 def _extract_catalogue_profiles(
     content: Content,
     meta_by_id: dict[str, dict[str, Any]],
     seen_ids: set[str],
 ) -> list[dict[str, Any]]:
     """Statically extract single-space existence/universal and ground-cell profiles from catalogue.json."""
-    sol_dir = REPO_ROOT / "data" / "open-problems" / "solutions"
-    resolved_ids: set[str] = set()
-    if sol_dir.exists():
-        for p in sol_dir.glob("*.yaml"):
-            # Only count full resolutions as resolved; half-solved remain open.
-            try:
-                txt = p.read_text(encoding="utf-8")
-                if "side: consistent" in txt and "awards:" not in txt:
-                    continue
-                resolved_ids.add(p.stem)
-            except Exception:
-                resolved_ids.add(p.stem)
+    resolved_ids = _resolved_solution_ids(REPO_ROOT / "data" / "open-problems" / "solutions")
 
     valid_props = set(content.properties.keys())
     # Map exact Lean predicate string (on variable X) -> list of (prop_id, bool) literals.
@@ -346,32 +435,15 @@ def _extract_catalogue_profiles(
                 return [(p, not v)]
         return None
 
-    file_cache: dict[str, list[str]] = {}
     extracted: list[dict[str, Any]] = []
+    bodies = _catalogue_bodies(meta_by_id)
 
     for qid, meta in sorted(meta_by_id.items()):
         if qid in seen_ids:
             continue
-        lf = meta.get("lean_file")
-        if not lf:
+        b = bodies.get(qid)
+        if b is None:
             continue
-        if lf not in file_cache:
-            path = REPO_ROOT / lf
-            file_cache[lf] = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-        lines = file_cache[lf]
-        if not lines:
-            continue
-        ln = max(0, int(meta.get("lean_line", 1)) - 1)
-        out_lines = []
-        for i in range(ln, min(len(lines), ln + 25)):
-            line = lines[i]
-            if i > ln and line.startswith(("def ", "theorem ", "/--", "end ", "section ", "noncomputable def ")):
-                break
-            out_lines.append(line)
-        m_body = re.search(r":=\s*(.*)", "\n".join(out_lines), re.S)
-        if not m_body:
-            continue
-        b = " ".join(m_body.group(1).split())
         if qid in resolved_ids:
             continue
         resolved = None
@@ -556,14 +628,7 @@ def _load_open_problems_for_kb(content: Content) -> tuple[list[dict[str, Any]], 
 
     snapshot_path = REPO_ROOT / "work" / "theory" / "snapshot.json"
     catalogue_path = REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json"
-    meta_by_id: dict[str, dict[str, Any]] = {}
-    if catalogue_path.exists():
-        try:
-            cat = json.loads(catalogue_path.read_text(encoding="utf-8"))
-            for item in cat.get("problems", ()):
-                meta_by_id[item["id"]] = item
-        except Exception:
-            pass
+    meta_by_id = _catalogue_meta(catalogue_path)
 
     if snapshot_path.exists():
         try:

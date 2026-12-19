@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator
 from urllib.parse import urlsplit
 
-from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
+from jinja2 import BytecodeCache, Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
 from markupsafe import Markup, escape
 
 from .. import REPO_ROOT, SOURCES_DIR, _query
@@ -616,6 +616,27 @@ class StudyView:
         return sorted(out.items())
 
 
+class _CompiledTemplates(BytecodeCache):
+    """The compiled templates, kept for the life of the process: every :class:`Site` has its own
+    environment (its globals name the site), and without this each one would parse and compile
+    every template it uses again, which is most of the time of a small build. A template whose
+    source has changed is compiled again (the bucket's checksum is of the source)."""
+
+    def __init__(self) -> None:
+        self.codes: dict[str, tuple[str, object]] = {}
+
+    def load_bytecode(self, bucket) -> None:
+        known = self.codes.get(bucket.key)
+        if known is not None and known[0] == bucket.checksum:
+            bucket.code = known[1]
+
+    def dump_bytecode(self, bucket) -> None:
+        self.codes[bucket.key] = (bucket.checksum, bucket.code)
+
+
+_COMPILED = _CompiledTemplates()
+
+
 class Site:
     """The site model. ``full`` is the whole content; ``c`` is what the site lists: in a
     publishing build, the Lean-verified part (:func:`.publish.lean_only`, restricted to listed
@@ -826,6 +847,7 @@ class Site:
             trim_blocks=True,
             lstrip_blocks=True,
             auto_reload=False,  # (a build reads each template once: no check of its file per page)
+            bytecode_cache=_COMPILED,
         )
         self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK,
                                 LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
