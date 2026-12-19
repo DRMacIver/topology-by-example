@@ -930,6 +930,9 @@ public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSeparation
 public import TopologyByExample.Theorems.CofiniteSymmetry
 public import TopologyByExample.Theorems.CountableToronto
+public import TopologyByExample.Theorems.DispersionMinimal
+public import TopologyByExample.Theorems.DispersionSmallTests
+public import TopologyByExample.Theorems.MinimalCompact
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
