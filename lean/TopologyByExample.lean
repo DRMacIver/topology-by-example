@@ -699,6 +699,7 @@ public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Moves
 public import TopologyByExample.Spaces.FixedPointLoops
+public import TopologyByExample.Spaces.FixedFreeGroup
 public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
