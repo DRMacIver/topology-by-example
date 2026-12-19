@@ -20,8 +20,10 @@ between these coarsenings. Spheres of dimension at least two gain
 the fixed-point property and the real projective plane retains
 its order-two torsion. A more general continuity test with countable
 closed sets answers the first of two questions of Lattenero.
-The extended real line with reentry is $k_2$-Hausdorff. For the
-second, a cone gives a compact contractible space with unique
+The extended real line with reentry is $k_2$-Hausdorff, meaning
+that continuous maps from a common compact Hausdorff space have
+closed coincidence sets. For the second question, a cone gives
+a compact contractible space with unique
 sequential limits that fails this property. Finally we coarsen at
 every point and give an exact test for continuity of families of maps.
 \end{abstract}
@@ -69,9 +71,9 @@ coarsening the following hold.
 \item The convergent sequences and their limits, all continuous maps
 from sequential spaces, all singular simplices, and all homotopies
 of based cubes relative to their boundaries are unchanged.
-\item The homotopy groups and singular homology groups over any
-commutative coefficient ring agree in the two topologies at
-corresponding basepoints and degrees.
+\item The homotopy groups at corresponding basepoints agree in
+the two topologies, as do the singular homology groups with
+coefficients in any commutative ring.
 \item Every subset compact in the coarsening is closed in $X$.
 If $X$ is compact, the compact subsets of the two topologies
 coincide.
@@ -330,7 +332,8 @@ real line meets the hypotheses, being a compact metrizable interval
 without isolated points.
 \end{proof}
 
-Lattenero proves the kernel condition for first-countable compact
+For the extended real line with reentry, Lattenero proves the
+kernel condition for first-countable compact
 Hausdorff domains and credits a referee for suggesting the general
 conclusion \cite[Theorem 5.5 and Remark 5.6]{Lattenero}.
 Here the countable subsets enter on the target side. The compact
@@ -697,7 +700,8 @@ nothing to $E_y$.
 \begin{theorem}\label{family}
 Suppose $T$ is compact, regular and hereditarily Lindelöf
 (every subspace is Lindelöf), and $Y$ is $T_1$. In particular,
-$T$ may be the unit interval. Then
+$T$ may be the unit interval. Suppose $H$ is jointly continuous
+in the original topologies. Then
 \[
  H\colon T\times\Glob X\longrightarrow\Glob Y
  \quad\text{is continuous}\quad\Longleftrightarrow\quad
@@ -766,8 +770,8 @@ and at time one the constant zero array.
 For $0<t<1$ we can recover $x$ from $H(t,x)$ when $t$ is known.
 If $a_i(t)>0$ solve along the row starting at column zero, using
 the known entry $x_{i,-1}$. If $a_i(t)=0$ recover $x_{ij}$ by
-dividing the entry in column $j+1$ by $b(t)>0$. Moreover for all
-sufficiently high rows $i$ we have $a_i(t)=0$, so the entry in
+dividing the entry in column $j+1$ by $b(t)>0$. Choose $i$ with $(i+1)t\ge1$.
+Then $a_i(t)=0$, so the entry in
 column zero is exactly $b(t)$. For a given output array $y$ this
 restricts $t$ to a countable set, since $b(t)$ must occur in its
 first column and each value gives at most two times. Including
@@ -781,8 +785,8 @@ many different rows occur. Choose $r\in I^\N$ outside that list.
 Any array with even one row equal to $r$ belongs to $U$. Fix $x\in U$.
 Ordinary product openness gives a basic neighbourhood of $x$
 in $U$ restricting only finitely many coordinates. Choose a row
-outside those coordinates and move it linearly to $r$, holding
-the other rows fixed. Then move all other rows linearly to $r$,
+outside those coordinates and move that row along a path to $r$, holding
+the other rows fixed. Then move the other rows along paths to $r$,
 leaving the chosen one unchanged. These are ordinary paths inside
 $U$, hence also paths in the coarsening. Every point can thus be
 joined to the same array with all rows $r$.

@@ -17,8 +17,10 @@ is closed in $K^2$.
 
 ## Proof
 
-Take the coincidence set of the projections $K^2\to K$ followed
-by $f$. Conversely, for two continuous maps $g,h\colon K\to X$
+*Closed kernels.* Take the coincidence set of the projections $K^2\to K$ followed
+by $f$.
+
+*Closed coincidence sets.* For two continuous maps $g,h\colon K\to X$
 form the map on $K\sqcup K$ restricting to $g,h$ on the two
 copies. This disjoint sum is compact Hausdorff. Pulling the kernel
 back along the continuous map sending a point to the ordered pair

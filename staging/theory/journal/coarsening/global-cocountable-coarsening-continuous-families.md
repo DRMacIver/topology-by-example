@@ -21,7 +21,7 @@ if and only if every $E_y$ is countable.
 
 ## Proof
 
-For necessity, fix $y$ and consider all $t$ for which some
+*Necessity.* Fix $y$ and consider all $t$ for which some
 $H(t,z)\ne y$. The complement of $\{y\}$ remains open. Around
 each such $(t,z)$ take an open rectangle $U_t\times V_t$ in the
 new product whose image misses $y$. Countably many of the $U_t$
@@ -29,7 +29,7 @@ cover the indicated times. If $H(s,x)=y$ at one of these times
 with $s\in U_t$, then $x\notin V_t$. Hence $E_y$ lies in the
 countable union of the selected countable complements.
 
-Conversely, take $H(t,x)$ in a retained open set with complement
+*Sufficiency.* Take $H(t,x)$ in a retained open set with complement
 $K$. Choose a closed neighbourhood $S$ of $t$ with $H(s,x)$
 outside $K$ for all $s\in S$. In the old space $X$ the set
 $B=\{z:\exists s\in S,\ H(s,z)\in K\}$ is closed by projection

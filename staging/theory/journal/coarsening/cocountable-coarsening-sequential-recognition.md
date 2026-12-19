@@ -18,12 +18,13 @@ homeomorphism $X\to Y$ carries $p$ to $q$.
 
 ## Proof
 
-Any homeomorphism of the coarsenings preserves sequences and
+*Recovering the marked spaces.* Any homeomorphism of the coarsenings preserves sequences and
 their limits in both directions. These are the
 [original sequences and limits](cocountable-coarsening-sequential-input.md),
 so sequentiality gives a homeomorphism of the original spaces.
 The [criterion for maps between coarsenings](cocountable-coarsening-continuous-between.md)
 forces $p$ to go to $q$, since an injection with uncountable
-domain cannot be constant off a countable set. Conversely, a
-homeomorphism preserving the marks and its inverse preserve
+domain cannot be constant off a countable set.
+
+*Recovering the coarsenings.* A homeomorphism preserving the marks and its inverse preserve
 openness and countability of complements. $\blacksquare$

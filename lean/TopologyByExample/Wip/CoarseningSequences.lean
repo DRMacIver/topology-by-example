@@ -135,11 +135,11 @@ theorem isClosed_image_of_countable_closed_preimages {f : Y → X}
   obtain ⟨y, hy, he⟩ := hu n
   exact ⟨y, ⟨hy, show f y ∈ D from Or.inr ⟨n, he.symm⟩⟩, he⟩
 
-/-- A map passing the countable closed set test preserves countable compact sets. -/
+/-- A countable image of a compact set is compact under the countable closed set test. -/
 theorem isCompact_image_of_countable_closed_preimages {f : Y → X}
     (h : ∀ D : Set X, D.Countable → IsClosed D → IsClosed (f ⁻¹' D))
-    {K : Set Y} (hc : K.Countable) (hk : IsCompact K) : IsCompact (f '' K) :=
-  hk.image_of_continuousOn ((continuousOn_preimage_of_countable_closed_preimages h (hc.image f)
+    {K : Set Y} (hc : (f '' K).Countable) (hk : IsCompact K) : IsCompact (f '' K) :=
+  hk.image_of_continuousOn ((continuousOn_preimage_of_countable_closed_preimages h hc
     (isClosed_image_of_countable_closed_preimages h hk)).mono (subset_preimage_image f K))
 
 end Tests

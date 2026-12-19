@@ -16,9 +16,11 @@ $u_n\to u$ implies $f(u_n)\to f(u)$.
 
 ## Proof
 
-Suppose $u_n\to u$ and pass to a subsequence whose images all lie
-in a closed set $F$ missing $f(u)$. Their range $B$ is countable and
-cannot be closed, since its inverse image would contain the sequence
+Suppose $u_n\to u$ but $f(u_n)$ fails to converge to $f(u)$.
+Infinitely many images miss some open neighbourhood of $f(u)$.
+Take the corresponding subsequence. Its images lie in the closed
+complement $F$ of that neighbourhood. Their range $B$ is countable and
+cannot be closed, since its inverse image would contain the subsequence
 and miss the limit. By sequentiality a sequence $w_n$ in $B$ converges
 to some $z\notin B$.
 

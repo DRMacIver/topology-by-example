@@ -22,17 +22,17 @@ at $p$. The following are equivalent.
 
 ## Proof
 
-Uniqueness of limits for constant sequences gives $T_1$.
+*Connectedness rules out other isolated points.* Uniqueness of limits for constant sequences gives $T_1$.
 An isolated point other than $p$ would remain a proper clopen
 singleton, so (1) implies (2).
 
-Assume (2). A continuous self-map $f$ moving $p$ is
+*Fixed points.* Assume (2). A continuous self-map $f$ moving $p$ is
 [originally continuous and constant off a countable set](cocountable-coarsening-continuous-between.md).
 More precisely, the set where $f$ differs from $f(p)$ is countable
 and open in $X$. Each of its points is nonisolated, so its singleton
 is nowhere dense. By the Baire property the exceptional set is
 empty. The constant value is fixed, proving (3).
 
-A partition into two nonempty clopen sets would give a continuous
+*Connectedness.* A partition into two nonempty clopen sets would give a continuous
 self-map without fixed points by sending each part to a point
 of the other. Thus (3) implies (1). $\blacksquare$

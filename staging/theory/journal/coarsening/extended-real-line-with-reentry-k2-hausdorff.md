@@ -5,6 +5,8 @@ concerns:
   properties: [k2-hausdorff, compact, t2]
 status: lean
 lean: TopologyByExample.extendedRealLineWithReentry_kTwoHausdorff
+references:
+  - {source: lattenero-reentry, locator: "Definition 2.1 and Open Problem 7.1(1)", note: Construction and question}
 ---
 ## Statement
 

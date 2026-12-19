@@ -10,7 +10,7 @@ lean: TopologyByExample.continuous_of_compactlyGenerated_of_countable_closed_pre
 
 Let $X$ be [sequential](../properties/sequential.md) with
 [unique sequential limits](../properties/unique-sequential-limits.md).
-Suppose every closed countably compact subset of $X$ is compact.
+Suppose every closed [countably compact](../properties/countably-compact.md) subset of $X$ is compact.
 If $Y$ is [compactly generated](../properties/k2-space.md) and
 $f\colon Y\to X$ has closed inverse images of countable closed
 sets, then $f$ is continuous.

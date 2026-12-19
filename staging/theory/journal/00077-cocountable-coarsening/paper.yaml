@@ -172,13 +172,17 @@ abstract: >-
   the fixed-point property and the real projective plane retains
   its order-two torsion. A more general continuity test with countable
   closed sets answers the first of two questions of Lattenero.
-  The extended real line with reentry is $k_2$-Hausdorff. For the
-  second, a cone gives a compact contractible space with unique
+  The extended real line with reentry is $k_2$-Hausdorff, meaning
+  that continuous maps from a common compact Hausdorff space have
+  closed coincidence sets. For the second question, a cone gives
+  a compact contractible space with unique
   sequential limits that fails this property. Finally we coarsen at
   every point and give an exact test for continuity of families of maps.
 novelty_note: >-
-  Both questions are from Damian Rafael Lattenero’s arXiv:2603.03228v6,
-  Open Problem 7.1. We checked his density modification, Theorem 5.5
+  Both questions are from Damián Rafael Lattenero’s arXiv:2603.03228v6,
+  Open Problem 7.1. The revision notice for version 6 withdraws the
+  unrestricted claim in the earlier versions and asks the question.
+  We checked his density modification, Theorem 5.5
   for first-countable domains, and the referee’s suggestion credited
   in Remark 5.6. The cone is the example already used for TBE-OP-9391.
   We checked the earlier pointed construction and Pavlov’s contraction,

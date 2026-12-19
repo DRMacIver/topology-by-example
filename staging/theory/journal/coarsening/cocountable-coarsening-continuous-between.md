@@ -22,7 +22,7 @@ and satisfies the applicable condition below.
 
 ## Proof
 
-Suppose $f$ is continuous between the coarsenings. Precompose
+*Necessity.* Suppose $f$ is continuous between the coarsenings. Precompose
 with the continuous identity from $X$. The coarsening of $Y$
 [preserves sequences and limits](cocountable-coarsening-sequential-input.md),
 so $f$ is originally continuous by sequentiality of $X$.
@@ -35,7 +35,7 @@ sequence of open sets, deleting $q$ from each. These sets are
 open in the coarsening. Their inverse images have countable
 complements, hence so does the intersection.
 
-Conversely, the inverse image of any retained open set is originally
+*Sufficiency.* The inverse image of any retained open set is originally
 open. If it contains $p$ and $f(p)=q$, its complement is a countable
 union of countable fibres. If it contains $p$ and $f(p)\ne q$,
 its complement lies inside the exceptional set. $\blacksquare$

@@ -15,7 +15,8 @@ $L$.
 
 ## Proof
 
-Enumerate $L$. Start with empty open pieces, one for each index.
+If $L$ is empty take all $V_i$ empty. Otherwise list its points,
+repeating entries if $L$ is finite. Start with empty open pieces, one for each index.
 After each finite stage require pairwise disjoint closures, each
 contained in the corresponding $U_i$. If the next point is already
 in one closure, choose that index. Otherwise choose any $i$ with

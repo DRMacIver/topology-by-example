@@ -5,6 +5,8 @@ concerns:
   properties: [compact, t2, sequential, k2-hausdorff, has-isolated-point]
 status: lean
 lean: TopologyByExample.DensityCollapse.kTwoHausdorff
+references:
+  - {source: lattenero-reentry, locator: "Definition 5.1", note: Construction}
 ---
 ## Statement
 

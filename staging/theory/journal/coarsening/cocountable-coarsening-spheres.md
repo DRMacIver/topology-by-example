@@ -13,9 +13,9 @@ Let $S^d$ be the unit sphere in $\mathbb R^{d+1}$ with $d\ge2$.
 It has dimension greater than one and lacks the
 [fixed-point property](../properties/fixed-point-property.md).
 Its [cocountable coarsening](../operators/cocountable-coarsening.md)
-at any point is compact of dimension at most one with unique
+at any point is compact of [dimension at most one](../properties/dim-at-most-one.md) with unique
 sequential limits and the fixed-point property. It is neither
-[aspherical](../properties/aspherical.md), sequential nor weak Hausdorff.
+[aspherical](../properties/aspherical.md), [sequential](../properties/sequential.md) nor [weak Hausdorff](../properties/weak-hausdorff.md).
 
 ## Proof
 
@@ -33,5 +33,5 @@ cannot be nullhomotopic relative to the boundary. Such a homotopy
 would descend to a nullhomotopy of the identity on $S^d$, since
 the product of the collapse map with the interval identity is a
 quotient map by compactness. The identity acts nontrivially on
-degree-$d$ integral homology. The resulting nonzero homotopy class
+[degree-$d$ integral homology](cocountable-coarsening-sphere-top-homology.md). The resulting nonzero homotopy class
 survives by [preservation of homotopy groups](sequential-equivalence-homotopy-groups.md). $\blacksquare$

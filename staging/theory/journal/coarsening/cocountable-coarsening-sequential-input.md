@@ -17,7 +17,9 @@ is equivalent in $X$ and its
 
 ## Proof
 
-The coarser topology retains all old limits. Every countable closed
+*Convergence in the coarsening.* The coarser topology retains all old limits.
+
+*Convergence in the original space.* Every countable closed
 set remains closed, since its complement is open with countable
 complement. The reverse identity is therefore
 [sequentially continuous](countable-closed-test-sequential-continuity.md)

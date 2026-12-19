@@ -18,9 +18,9 @@ remain closed. Suppose a sequence converges in the coarser topology
 and fails to converge to the same point in the old one. In the old
 sphere, pass to a subsequence staying away from the proposed limit,
 then to a further subsequence converging to another point. Its range
-together with that other point is a countable closed set. It misses
-the proposed limit but contains infinitely many terms. That is
-impossible in either topology. The paper gives a version of this
+together with that other point is a countable closed set. It contains infinitely many terms, yet its
+complement is a neighbourhood of the proposed limit even in the
+coarsening. The paper gives a version of this
 argument that works even without metrizability or compactness.
 
 Now take any finite open cover. One member covers the pole, leaving
@@ -41,7 +41,7 @@ closed neighbourhood against countable closed sets
 in the sphere. Those images turn out to be closed. A finite
 subcover argument then gives continuity.
 
-This also answers a question of Damian Rafael Lattenero
+This also answers a question of Damián Rafael Lattenero
 in [Open Problem 7.1](https://arxiv.org/abs/2603.03228v6).
 Identify the two ends and the zero of the extended real line
 to form one point. At this point keep just the open neighbourhoods
@@ -60,7 +60,7 @@ maps agreeing everywhere except at the last point, so their
 coincidence set is not closed. A sequence converging to both
 endpoints would eventually avoid both, leaving only countably many
 smaller ordinals, bounded below $\omega_1$. Taking the cone gives paths
-between any two points and preserves both uniqueness of limits
+between any two points and preserves both uniqueness of sequential limits
 and failure of the test. The cone was chosen in the solution of
 TBE-OP-9391 directed by Deklan Webster.
 

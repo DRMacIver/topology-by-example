@@ -15,7 +15,8 @@ inverse image of every countable closed set is closed.
 
 ## Proof
 
-Continuity gives the inverse image condition immediately. Conversely,
-the condition gives [sequential continuity](countable-closed-test-sequential-continuity.md).
+*Necessity.* Continuity gives the inverse image condition.
+
+*Sufficiency.* The condition gives [sequential continuity](countable-closed-test-sequential-continuity.md).
 Thus the inverse image of any closed set contains all limits of
 sequences of its points. Sequentiality of $Y$ makes it closed. $\blacksquare$

@@ -13,7 +13,7 @@ The [cocountable coarsening](../operators/cocountable-coarsening.md)
 of the [real projective plane](../spaces/real-projective-plane/index.md)
 at any point is compact of [dimension at most one](../properties/dim-at-most-one.md)
 with [unique sequential limits](../properties/unique-sequential-limits.md).
-It is neither sequential nor weak Hausdorff. Its fundamental group
+It is neither [sequential](../properties/sequential.md) nor [weak Hausdorff](../properties/weak-hausdorff.md). Its fundamental group
 at every point and its first integral singular homology group
 are both cyclic of order two.
 
@@ -25,7 +25,7 @@ metrizable space. The coarser topology retains compactness and
 Apply the [dimension bound](cocountable-coarsening-regular-dimension.md)
 and the [failure of weak Hausdorffness and sequentiality](cocountable-coarsening-weak-hausdorff-failure.md).
 
-The ordinary plane has universal cover $S^2$, by identifying
+The original projective plane has universal cover $S^2$, by identifying
 antipodes. Indeed the two open hemispheres cut out by a plane
 through the origin each map homeomorphically onto the same open
 set, and the sphere is simply connected. At any point the

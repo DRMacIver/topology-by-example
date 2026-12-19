@@ -17,6 +17,8 @@ at any chosen point.
 
 ## Proof
 
-One direction follows from continuity of the identity to the
-coarser topology. Every countable closed set remains closed, so
+*Compactness in the coarsening.* Use continuity of the identity to the
+coarser topology.
+
+*Compactness in the original space.* Every countable closed set remains closed, so
 the reverse identity [preserves countable compact sets](countable-closed-test-countable-compact-images.md). $\blacksquare$
