@@ -1650,7 +1650,9 @@ public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AnticompactRadialPSpace
 public import TopologyByExample.Theorems.ApexConsequences
+public import TopologyByExample.Theorems.ArcCardinalSpectrum
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ArcHulls
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.ArcPathTools
