@@ -56,6 +56,11 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
     newly listed problem, land the checked catalogue first and recheck the solution against the
     updated base. Keep the original opening order for award priority.
 - **Content, monographs, and journal**:
+  - Every finite space needs an exact size and a Lean-verified finite cardinal profile. Check
+    `content/cardinals.yaml` and `content/finite-cardinals.yaml` when a PR adds a finite space or
+    establishes finiteness for an existing one. Include any new exact size in the ordered
+    `SMALL` constants in `src/topology_by_example/cardinals.py`. After building, run
+    `uv run python -m topology_by_example.catalogue cardinals --only <space-id>` for the new claims.
   - No hand-edited generated files, no files under `work/` or `references/`.
   - No modified or deleted existing journal release PDFs (`journal/build.py --check-releases`).
 - **Scope of fixes**:
@@ -161,10 +166,12 @@ uv run tools/check_no_wip_imports.py
 uv run python -m topology_by_example.query --compile-kb work/query_kb.json
 cargo test --manifest-path rust/Cargo.toml -p tbe-query-core
 
-# 4. Journal and monograph validation (when journal/ or monographs/ files changed)
+# 4. Check the journal and monographs when their files or data/sources/index.yaml change.
+# A newly indexed source may replace a local extra_refs.bib entry in a cited work.
 uv run python journal/build.py --check
 uv run python journal/build.py --check-releases --base origin/main
 uv run python monographs/build.py --check-versions-against origin/main
+uv run python monographs/build.py --all --check
 
 # 5. Full Python test suite (includes content validation, slice replay, strict/draft site builds)
 TBX_SITE_JOBS=1 uv run pytest

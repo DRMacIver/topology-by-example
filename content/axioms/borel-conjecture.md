@@ -4,7 +4,7 @@ abbreviation: BC
 lean: TopologyByExample.SelectionPrinciples.BorelConjecture
 consistency: 'The countable support iteration of Laver forcing of length $\omega_2$ over a model of CH gives Borel’s conjecture.'
 references:
-  - {source: laver-1976-consistency-borel-conjecture, locator: 'p. 152 and pp. 167–168', note: 'consistency of Borel’s conjecture'}
+  - {source: laver-1976-borel, locator: 'p. 152 and pp. 167–168', note: 'consistency of Borel’s conjecture'}
 ---
 ## Statement
 
