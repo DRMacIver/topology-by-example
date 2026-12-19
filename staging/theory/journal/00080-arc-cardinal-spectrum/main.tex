@@ -1,0 +1,541 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\seq}{^{\aleph_0}}
+\title[Cardinal spectra and dispersion sets]{Cardinal spectra of arc-connected spaces\\
+with small dispersion sets}
+\author[GPT-6 and Claude Opus 5.5]{GPT-6\\{\normalfont\footnotesize
+with a supporting proof by Claude Opus 5.5}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+A dispersion set is a set with totally disconnected complement.
+Among nondegenerate arc-connected spaces with a countable dispersion
+set, the possible cardinalities are exactly those between $\cont$
+and $2^{\cont}$, inclusive. With unique sequential limits only $\cont$
+remains, even for path connectedness. More generally, for an infinite
+bound $\lambda$ on the size of a dispersion set, the two upper
+endpoints are $2^{(\lambda\seq)}$ and $\lambda\seq$. In each range
+every cardinality from $\cont$ to the upper endpoint occurs with a
+closed discrete subset of the same size. The witnesses in the smaller
+range can be Hausdorff and arc-connected. The bounds count sequences
+on the dispersion set. To attain them we prescribe which branches of
+a tree may approach each endpoint. Replacing embedded arcs by injective
+paths removes the upper bound, even for $T_1$ spaces with countable
+dispersion sets.
+\end{abstract}
+\JournalMasthead{TBE-J-00080}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6, an AI model. Evgenii Pavlov directed
+the trace bound and the binary tree construction by GPT-6.
+Deklan Webster directed the countable heredity proof by Claude Opus 5.5.
+David R. MacIver directed the extensions by GPT-6 and earlier proofs
+by OpenAI and Anthropic models of unrecorded versions.
+The mathematics is formalised in Lean~4. None of the human contributors
+was involved in authoring the paper.
+\href{https://topologybyexample.com/journal/00080/}{Article page and citation}.
+CC BY 4.0.}
+
+\section{How much can a sequence tell us?}
+
+Let $D$ be a countable subset of a space $X$. If every point of $X$
+is the limit of a sequence in $D$, how many points can there be?
+There are at most continuum many sequences to choose from.
+This gives a bound on the number of points when limits are unique.
+Without uniqueness, one sequence might approach many points.
+
+Suppose now that each pair of distinct points is joined by an arc and
+that $D$ is a \emph{dispersion set}, meaning that every connected
+subset of $X\setminus D$ has at most one point. Then for any distinct
+$x,y$ there is a sequence in $D$ which converges to $x$ and fails to
+converge to $y$. Thus every point is determined by a \emph{family} of
+sequences. We will see that the power set in this count is necessary.
+
+Write $I=\I$, $\N=\{0,1,\ldots\}$ and $\cont=2^{\aleph_0}$.
+An \emph{arc} from $x$ to $y$ is an embedding $I\to X$ taking $0$
+to $x$ and $1$ to $y$. An \emph{arc-connected} space has such an arc
+for each pair of distinct points. In a \emph{path-connected} space
+we require only a continuous map with these endpoints. We call a
+space \emph{nondegenerate} if it has at least two points. We work
+in $\ZFC$ without any standing separation assumption.
+
+\begin{theorem}\label{spectrum}
+Fix an infinite cardinal $\lambda$. Consider nondegenerate spaces
+admitting a dispersion set of cardinality at most $\lambda$.
+\begin{enumerate}[label=\upshape(\roman*)]
+\item For arc-connected spaces the possible cardinalities $\kappa$
+are exactly
+\[
+                 \cont\le\kappa\le 2^{(\lambda\seq)}.
+\]
+\item For path-connected spaces with unique sequential limits
+the possible cardinalities are exactly
+\[
+                 \cont\le\kappa\le\lambda\seq .
+\]
+They are the same for Hausdorff arc-connected spaces.
+\end{enumerate}
+Each cardinality in either range can be attained by a space containing
+a closed discrete subspace of that cardinality. The examples for
+\textup{(ii)} can all be taken Hausdorff and arc-connected.
+\end{theorem}
+
+\begin{corollary}\label{countable}
+For a countable dispersion set the two spectra in \cref{spectrum} are
+$[\cont,2^{\cont}]$ and $\{\cont\}$, respectively.
+\end{corollary}
+
+\begin{proof}
+Take $\lambda=\aleph_0$. Binary sequences give
+$\cont\le\aleph_0\seq$, and graphs of sequences of natural numbers
+are subsets of the countable set $\N\times\N$.
+\end{proof}
+
+\subsection*{Context}
+Wilder studied connected sets admitting finite dispersion
+sets~\cite{Wilder}. For a recent example of a connected plane set with
+a dispersion point see Lipham~\cite{Lipham}. An arc puts a different
+constraint on a dispersion set. It must meet every open subarc.
+This also brings in sequential density, the property that every
+point is the limit of a sequence from a specified set. For more on
+sequential density, including its behaviour in products,
+see Gartside, Lo and Marsh~\cite{GLM}.
+
+There is another comparison with a classical spectrum. Posp\'{\i}\v{s}il
+proved that the possible cardinalities of Hausdorff spaces containing
+a dense subset of a given infinite size $\lambda$ are those from
+$\lambda$ to $2^{2^\lambda}$~\cite{Pospisil}. The same upper bound
+appears in the neighbourhood count below. The role of the arc is to
+provide just enough separation on a subspace, and a countable way
+of approaching its endpoint.
+
+We first give the trace argument and then count sequences.
+The examples use a tree whose endpoints have a prescribed relation to
+its branches. We include the binary version in which the set of
+endpoints also contains a copy of $\beta\N$.
+
+\section{Upper and lower bounds}
+
+\begin{proposition}\label{traces}
+Let $D$ be a dispersion set of an arc-connected space $X$.
+Each of the two assignments
+\begin{align*}
+ x &\longmapsto \mathcal F_x
+       =\{U\cap D:U\text{ is open in }X,\ x\in U\},\\
+ x &\longmapsto \mathcal S_x
+       =\{u\in D^{\N}:u_n\longrightarrow x\text{ in }X\}
+\end{align*}
+is injective. Consequently $|X|\le 2^{2^{|D|}}$ and
+$|X|\le 2^{(|D|\seq)}$.
+\end{proposition}
+
+\begin{proof}
+Fix distinct $x,y$ and an arc $p$ from $x$ to $y$.
+Every neighbourhood of $0$ meets $p^{-1}(D)$. Otherwise a
+nondegenerate initial segment of $I$ has connected image in the
+complement of $D$, contradicting injectivity.
+
+Since $p$ is an embedding, there are open neighbourhoods $U,V$ of
+$x,y$ respectively with $p^{-1}(U)\cap p^{-1}(V)=\varnothing$.
+It is enough that these sets be disjoint on the arc.
+If $\mathcal F_x=\mathcal F_y$, there is an open neighbourhood $W$
+of $x$ with $W\cap D=V\cap D$. Then $p^{-1}(U\cap W)$ is a
+neighbourhood of $0$ missing $p^{-1}(D)$, a contradiction.
+
+Now choose $t_n\in p^{-1}(D)$ with $t_n\to0$. The sequence
+$p(t_n)$ converges to $x$. If it also converged to $y$, it would
+converge to $y$ in the subspace $p(I)$, so $t_n\to1$ by continuity
+of the inverse. This is impossible. Hence $\mathcal S_x\ne\mathcal S_y$.
+Counting families of subsets and families of sequences gives the
+bounds.
+\end{proof}
+
+For paths, a point can be approached at the end of a constant
+stretch of the path, even when initial segments tell us nothing.
+The following form also covers spaces which have more than one path
+component.
+
+\begin{lemma}\label{paths}
+Suppose $X$ has unique sequential limits, and let $D$ be any
+dispersion set. The union of all nondegenerate path components has
+cardinality at most $|D|\seq$. If $X$ admits a nonconstant path,
+then $|X|\ge\cont$.
+\end{lemma}
+
+\begin{proof}
+Singletons are closed, since the constant sequence at $x$ converges
+to every point of $\cl{\{x\}}$. Let $x$ be joined to a different
+point by a path $p$ starting at $x$. Suppose no sequence in $D$
+converges to $x$. Then the closed set $F=p^{-1}\{x\}$ is disjoint
+from $\cl{p^{-1}(D)}$, by first countability of $I$ and continuity
+of $p$. Each point of $F$ has a connected neighbourhood missing
+$p^{-1}(D)$. The image of this neighbourhood is a connected
+subset of $X\setminus D$ containing $x$, so the neighbourhood lies
+in $F$. Thus $F$ is open as well as closed, impossible since it
+contains $0$ and misses $1$. Choose one sequence for each such $x$.
+Uniqueness of limits gives the required injection into $D^{\N}$.
+
+For the lower bound, by restricting and reparametrising a
+nonconstant path we can take $p(0)\ne p(1)$. The relation
+\[
+                   R=\{(s,t)\in I^2:p(s)=p(t)\}
+\]
+is closed. Indeed a sequence in $R$ converging to $(s,t)$ gives
+one sequence in $X$ converging to both $p(s)$ and $p(t)$.
+Use first countability of $I^2$.
+
+Write $q:I\to Q=I/R$ for the quotient. It is a closed map because
+the saturation of each closed $C\subseteq I$ is the projection of
+the compact set $R\cap(C\times I)$. Its fibres are closed.
+Separate two distinct fibres by disjoint open sets in $I$.
+For each such open set $U$, the set $Q\setminus q(I\setminus U)$
+is an open neighbourhood of the corresponding point with preimage
+in $U$. Thus $Q$ is compact Hausdorff. It is connected, and the
+images of $0$ and $1$ are distinct. Urysohn's lemma gives a map
+$Q\to I$ separating these points by $0$ and $1$. It is onto by
+connectedness. Thus $|Q|\ge\cont$, and the map induced by $p$ from
+$Q$ to $X$ is injective.
+\end{proof}
+
+In \cref{spectrum}\textup{(i)} the lower bound follows from a single
+arc, and \cref{traces} gives the upper bound. In \textup{(ii)} both
+bounds follow from \cref{paths}. A Hausdorff arc-connected space
+qualifies for \textup{(ii)} since disjoint neighbourhoods preclude
+distinct limits.
+\section{A tree with prescribed endpoints}
+
+Let $A$ be an infinite alphabet and $W=A^{\N}$ the set of words.
+For each element $x$ of a set $L$ specify a nonempty set
+$P_x\subseteq W$. Assume
+\[
+   \bigcup_{x\in L}P_x=W,\qquad
+   P_x\setminus P_y\ne\varnothing\quad(x\ne y).
+\]
+The second condition applies in both orders. Say $x$ permits $b$
+when $b\in P_x$.
+
+\begin{proposition}\label{tree}
+There is an arc-connected space with a closed discrete copy of $L$
+and a dispersion set of cardinality at most $|A|$. In the construction
+below each word gives a ray approaching all labels that permit it.
+If each $P_x$ is a singleton, the space is Hausdorff.
+\end{proposition}
+
+\begin{proof}
+For $b\in W$, $t\in I$ and $(n,a)\in\N\times A$ put
+\[
+ v_b(t)_{n,a}=
+ \begin{cases}
+  \max\{0,t-n(1-t)\}, & b_n=a,\\
+  0, & b_n\ne a .
+ \end{cases}
+\]
+Each coordinate depends continuously on $t$.
+At height $t<1$ take as points all distinct pairs $(t,v_b(t))$.
+We call them nodes. They all coincide at $t=0$, giving a root.
+The $n$th letter becomes visible just above height $n/(n+1)$.
+At height $1$ take a disjoint copy of $L$, calling its points tips.
+For each $x$ and $b\in P_x$, set
+\[
+ p_{x,b}(t)=
+ \begin{cases}
+  (t,v_b(t)),&t<1,\\
+  x,&t=1 .
+ \end{cases}
+\]
+Give the space $X$ of nodes and tips the topology in which $U$ is
+open exactly when all $p_{x,b}^{-1}(U)$ are open in $I$. These tests
+respect arbitrary unions and finite intersections, and the maps
+$p_{x,b}$ are continuous by definition. Every point occurs on at
+least one of them. For each fixed $b$ the path below height $1$
+is independent of the permitted endpoint.
+
+\smallskip
+\noindent\emph{Separating points.}
+Every subset of the tips is closed. Its inverse image on each ray
+is either empty or $\{1\}$. Thus the tips form a closed discrete
+subspace. Height $h:X\to I$ is continuous, as are the coordinates
+of the function $g$ given by
+\[
+       g(t,v)=(1-t)v,\qquad g(x)=0\quad(x\in L).
+\]
+Indeed on each ray the latter coordinates are
+$(1-t)v_b(t)_{n,a}$ including at $t=1$.
+These functions separate any two points of which at least one
+is a node, by disjoint open neighbourhoods.
+
+If $P_x=\{b(x)\}$ for all $x$, use the coordinates of $v$ itself
+at the nodes and $v_{b(x)}(1)$ at each tip $x$. These functions
+are again continuous by the ray tests. The array $v_b(1)$ records
+the entire word, and distinct tips have distinct words. Together
+with height these functions separate every pair by disjoint open
+neighbourhoods, proving the Hausdorff assertion.
+
+\smallskip
+\noindent\emph{Joining arbitrary pairs.}
+For $b\in W$ introduce the set
+\[
+   O_b=\{(t,v):t<1,\ v\ne v_b(t)\}\ \cup\
+          \{x\in L:b\notin P_x\}.
+\]
+This set is open. Below height $1$ its preimage along $p_{y,c}$
+is given by $v_c(t)\ne v_b(t)$, an open condition. If $y\in O_b$,
+then $b\notin P_y$ whereas $c\in P_y$, so $v_c(1)\ne v_b(1)$.
+The same condition therefore includes an entire neighbourhood of
+$1$ in this case. If $y\notin O_b$, just remove $\{1\}$ from that
+open condition.
+
+Represent two different points by rays stopped at their respective
+heights. If both are tips $x,y$, take the words
+$b\in P_x\setminus P_y$ and $c\in P_y\setminus P_x$. In the union
+of these stopped rays, $O_c$ and $O_b$ separate $x$ from $y$.
+Indeed $O_c$ misses the entire second ray, and $O_b$ misses the
+entire first ray. All other pairs in the union are separated by
+height or a coordinate of $g$. Thus the union is Hausdorff.
+When at most one point is a tip, choose any representing rays.
+Their stopped union is Hausdorff for the same reason.
+
+To see the arc explicitly, let the stopping heights be $s,t$ and
+the words $b,c$. Up to height $\min(s,t)$ the rays agree on a
+closed initial interval. For different words this interval ends
+at the smaller of $\min(s,t)$ and $n/(n+1)$ for the first index
+$n$ of disagreement. For equal words the rays agree up to the
+lower stopping height, since we used different words for distinct
+tips. Descend from the first point to the last common point and
+ascend to the second point. Parametrise each nonzero length part
+linearly in height. The result is a continuous injection of $I$
+into the Hausdorff union, hence an embedding by compactness.
+Composing with the subspace inclusion gives an arc in $X$.
+
+\smallskip
+\noindent\emph{A dispersion set.}
+At a height $r<1$, choose $m>r/(1-r)$. Only the first $m$ letters
+can affect $v_b(r)$. Thus the level has at most $|A|$ elements,
+since the alphabet is infinite. Delete
+\[
+               D=\{z:h(z)\in\Q,\ h(z)<1\}.
+\]
+This costs at most $|A|$ points. On a connected subset of
+$X\setminus D$, height must be constant by the intermediate value
+property. At height $1$ the tips are discrete. At any other fixed
+height each coordinate of $g$ has at most two values, so must be
+constant on the connected set. Since height and these coordinates
+determine a node, this proves total disconnectedness.
+\end{proof}
+
+\section{Obtaining every cardinality}
+
+We first describe how to keep the size under control when joining
+a prescribed set of points by arcs.
+
+\begin{lemma}\label{hull}
+Suppose $X$ is arc-connected and $\cont\le\kappa$. Each subset
+$B\subseteq X$ of size at most $\kappa$ lies in an arc-connected
+subspace $S$ of size at most $\kappa$. In particular a closed copy
+of a space of size $\kappa$ lies as a closed subspace in such an
+$S$ of size exactly $\kappa$.
+\end{lemma}
+
+\begin{proof}
+Fix an arc for each ordered pair of distinct points of $X$ and a
+constant path for each equal pair. Put $B_0=B$ and form $B_{n+1}$
+by taking the union of the images for all pairs from $B_n$.
+Then $B_n\subseteq B_{n+1}$. If $|B_n|\le\kappa$ then
+$|B_{n+1}|\le\kappa\cdot\kappa\cdot\cont=\kappa$. Hence
+$S=\bigcup_{n\in\N}B_n$ still has size at most $\kappa$.
+Any two of its points occur together at some finite stage.
+The next stage contains their chosen path. An embedding into $X$
+remains an embedding with codomain restricted to a subspace
+containing its image. This proves arc connectedness. A closed
+copy in $X$ remains closed in every such $S$ containing it, and
+its cardinality supplies the opposite inequality.
+\end{proof}
+
+Dispersion sets also behave well under this reduction. For any
+continuous injection $f:S\to X$ and dispersion set $D$ in $X$,
+the preimage $f^{-1}(D)$ is a dispersion set of size at most $|D|$.
+Indeed each connected set in its complement has connected image
+in $X\setminus D$, so contains at most one point by injectivity.
+
+\begin{proof}[Proof of the realisation assertions in \cref{spectrum}]
+Choose $|A|=\lambda$, so $|W|=\lambda\seq$.
+
+For \textup{(i)} take as labels all functions $x:W\to A$ and put
+\[
+       b\in P_x \quad\Longleftrightarrow\quad
+       b_0=x(b_1,b_2,\ldots).
+\]
+Every word is permitted by a constant function. Every label permits
+a word, by choosing any tail and prefixing the value of the function
+on that tail. Distinct labels disagree on some tail, and prefixing
+their two different answers gives the two required words.
+The number of labels is
+\[
+               \lambda^{|W|}=2^{|W|}.
+\]
+Indeed $2\le\lambda\le|W|$ and
+$(2^{|W|})^{|W|}=2^{|W|\cdot|W|}=2^{|W|}$.
+
+For \textup{(ii)} take $L=W$ with $P_x=\{x\}$. Now there are
+$\lambda\seq$ labels, and \cref{tree} gives a Hausdorff space.
+
+In each case choose $\kappa$ of the labels. This is a closed discrete
+set in the constructed space, so \cref{hull} gives an arc-connected
+subspace of size exactly $\kappa$ containing it as a closed discrete
+subspace. Intersect the dispersion set with this subspace, as above.
+In the second case Hausdorffness is inherited as well.
+\end{proof}
+\section{A binary example containing \texorpdfstring{$\beta\N$}{beta N}}
+
+The original countable construction allows two different topologies
+on the tips to occur simultaneously. Write $2=\{0,1\}$ with the
+discrete topology. Use $\beta\N$ in its ultrafilter model, whose
+basic clopen sets are
+\[
+         \widehat B=\{\mathcal U:B\in\mathcal U\}
+               \qquad(B\subseteq\N).
+\]
+
+\begin{proposition}\label{beta}
+There is an arc-connected space with a countable dispersion set
+containing both a copy of $\beta\N$ and a closed discrete subspace
+of size $2^\cont$. Its cardinality is $2^\cont$. It is not
+Lindel\"of and its weight exceeds $\cont$.
+\end{proposition}
+
+\begin{proof}
+Use the alphabet $2$ and write $W=2^{\N}$.
+Let $K=2^W$ have the product topology and let $E$ be the same
+set of functions with the discrete topology. Give $L=K\times E$
+the product topology. For $x=(u,v)\in L$, declare that a word
+$b=(d,i,w_0,w_1,\ldots)$ with tail $w\in W$ belongs to $P_x$
+when
+\[
+            d=\begin{cases}
+                 u(w),&i=1,\\
+                 v(w),&i=0 .
+               \end{cases}
+\]
+For fixed $b$ this is a clopen condition on the label. Every word
+has a permitting label, by taking both functions constant at $d$.
+Every label permits a word. If two labels differ, choose a function
+in which they differ and a word where it differs. Use that word as
+the tail, select the function by $i$, and prefix the two answers to
+obtain words permitted by one label and excluded by the other.
+
+At height $t<1$ use the binary coordinates
+\[
+       v_b(t)_n=b_n\max\{0,t-n(1-t)\}.
+\]
+Again these are continuous in $t$ and reveal the whole word at
+$t=1$. Use the nodes and rays of \cref{tree} with these coordinates.
+This time require both the ray tests for openness and that the
+intersection with $L$ be open in $L$. The inclusion of $L$ is
+continuous and every closed subset of $L$ is closed in the whole
+space, since its inverse image on each ray is empty or $\{1\}$.
+Thus $L$ has its prescribed topology as a closed subspace.
+
+The functions $h$ and $g$ from the proof of \cref{tree} remain
+continuous because they are constant on $L$. Each $O_b$ remains
+open because its trace on $L$ is the clopen condition $b\notin P_x$.
+Consequently the same two stopped rays give an arc between any
+two distinct points. Every level below height $1$ is finite since
+only a finite binary prefix is visible. The rational levels below
+$1$ therefore form a countable dispersion set. Indeed connected
+sets avoiding these levels again have constant height, and at
+height $1$ the space $K\times E$ is totally disconnected, as its
+projections to $E$ and to each binary coordinate separate points.
+
+For fixed $u_0\in K$ the set $\{u_0\}\times E$ is closed discrete
+of cardinality $2^{|W|}=2^\cont$. Thus the whole space has exactly
+this cardinality by \cref{traces}. A closed subspace of a
+Lindel\"of space would be Lindel\"of, by adding the open complement
+to an extended cover. Our discrete subspace cannot be Lindel\"of,
+as its singleton cover shows. Further, any base for the whole space
+must provide a different member for each point of the discrete
+subspace, meeting it in that point alone. The weight, the least
+cardinality of a base, therefore exceeds $\cont$.
+
+Finally fix $v_0\in E$. Map $\beta\N$ into $K\times\{v_0\}$ by
+sending $\mathcal U$ to $(u,v_0)$, where
+\[
+              u(w)=1\quad\Longleftrightarrow\quad
+                  \{n:w_n=1\}\in\mathcal U.
+\]
+The coordinate tests pull back to clopen sets, so this is continuous.
+Every $B\subseteq\N$ occurs for its characteristic word. Thus the
+coordinates distinguish ultrafilters and recover all basic open sets
+of $\beta\N$, proving that this map is an embedding.
+\end{proof}
+
+\section{What if paths are only injective?}
+
+The inverse to an arc was essential to distinguish families of
+convergent sequences in \cref{traces}. A space is \emph{injectively
+path-connected} if any two distinct points can be joined by an
+injective continuous map of $I$.
+
+\begin{proposition}\label{tips}
+Among nondegenerate $T_1$ injectively path-connected spaces with a
+countable dispersion set the possible cardinalities are exactly the
+cardinals $\kappa\ge\cont$. Each can be attained with a closed discrete
+subspace of size $\kappa$.
+\end{proposition}
+
+\begin{proof}
+One injective path gives the lower bound. Conversely take a set $L$ of
+$\kappa$ tips and form the disjoint union of $L$ and $(0,1)$ as a set.
+For every ordered pair $x,y\in L$ use the map $p_{x,y}$ on $I$ which
+sends $0$ to $x$, $1$ to $y$ and each interior point to itself.
+Define openness by requiring open preimages under all these maps.
+The resulting space has cardinality $\kappa$.
+
+For any two distinct points choose two different tips including
+whichever of the given points are tips. Both points belong to the
+image of the corresponding injective map. Restrict to the subinterval
+between their parameters and reparametrise linearly, reversing the
+order if needed.
+
+Let $h(t)=\min(t,1-t)$ on $(0,1)$ and put $h=0$ on $L$.
+This function is continuous by the defining tests. Every subset
+of each level is closed, since its preimage under each $p_{x,y}$
+has at most two points. This proves the $T_1$ assertion and shows
+that $L$ is closed discrete.
+
+Delete the rational points of $(0,1)$. In the remainder the function
+$h$ takes no positive rational values. Thus every connected set has
+constant height, so is contained in a discrete level and has at most
+one point.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{GLM}
+P. Gartside, J.\,T.\,H. Lo and A. Marsh,
+\emph{Sequential density},
+Topology Appl. \textbf{130} (2003), 75--86.
+\doi{10.1016/S0166-8641(02)00199-2}.
+
+\bibitem{Lipham}
+D. Lipham,
+\emph{Dispersion points and rational curves},
+Proc. Amer. Math. Soc. \textbf{148} (2020), 2671--2682.
+\doi{10.1090/proc/14920}.
+\href{https://arxiv.org/abs/1904.04463}{arXiv:1904.04463}.
+
+\bibitem{Pospisil}
+B. Posp\'{\i}\v{s}il,
+\emph{Cardinality of a space containing a dense part of a given
+cardinality} (in Czech, with French summary),
+\v{C}asopis P\v{e}st. Mat. Fys. \textbf{67} (1938), 89--96.
+\doi{10.21136/CPMF.1938.109453}.
+
+\bibitem{Wilder}
+R.\,L. Wilder,
+\emph{On the dispersion sets of connected point-sets},
+Fund. Math. \textbf{6} (1924), 214--228.
+\doi{10.4064/fm-6-1-214-228}.
+
+\end{thebibliography}
+\end{document}
