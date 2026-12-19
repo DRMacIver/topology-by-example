@@ -3908,6 +3908,50 @@
     {
       "pattern": "1000010000011000001000000000000",
       "recipe": "dispersion-cycle(erdos-star)"
+    },
+    {
+      "pattern": "0000011000011000001000001001111",
+      "recipe": "marked-railway(discrete-naturals)"
+    },
+    {
+      "pattern": "0000011000011000001000001000111",
+      "recipe": "marked-railway(rsw-two-coordinate-section)"
+    },
+    {
+      "pattern": "0000011000011000001000001000011",
+      "recipe": "marked-railway(rsw-section-sum)"
+    },
+    {
+      "pattern": "0000011000011000001000001000000",
+      "recipe": "marked-railway(rsw-space)"
+    },
+    {
+      "pattern": "0000011000011000000100001001111",
+      "recipe": "sum(marked-railway(discrete-naturals), one-point-space)"
+    },
+    {
+      "pattern": "0000011000011000000100001000111",
+      "recipe": "sum(marked-railway(rsw-two-coordinate-section), one-point-space)"
+    },
+    {
+      "pattern": "0000011000011000000100001000011",
+      "recipe": "sum(marked-railway(rsw-section-sum), one-point-space)"
+    },
+    {
+      "pattern": "0000011000011000000100001000000",
+      "recipe": "sum(marked-railway(rsw-space), one-point-space)"
+    },
+    {
+      "pattern": "0000011000011000001000000000111",
+      "recipe": "sum(marked-railway(rsw-two-coordinate-section), baire-space)"
+    },
+    {
+      "pattern": "0000011000011000001000000000011",
+      "recipe": "sum(marked-railway(rsw-section-sum), baire-space)"
+    },
+    {
+      "pattern": "0000011000011000001000000000000",
+      "recipe": "sum(marked-railway(rsw-space), baire-space)"
     }
   ]
 }

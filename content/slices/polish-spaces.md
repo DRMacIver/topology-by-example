@@ -135,6 +135,14 @@ Its [nontrivial point stabilizers](../spaces/arcless-frame/nontrivial-point-stab
 also [rule out rigidity](../theorems/wedge-nontrivial-point-stabilizers.md)
 when the frame is wedged with any nonempty Polish space.
 
+The [marked railway tree](../operators/marked-railway.md) illustrates
+the distinction between total disconnectedness and total separation.
+Over an infinite totally separated Polish space it is
+[Polish](../theorems/marked-railway-topology.md), rigid and totally
+disconnected. Its [finite markers](../theorems/marked-railway-markers.md)
+are the nonsingleton quasi-components. The closed root determines the
+[dimension bounds above zero](../theorems/marked-railway-dimension.md).
+
 The [double away from a dispersion point](../operators/dispersion-double.md)
 shows how the choice of gluing points affects connectedness.
 Two copies of the [complete Erdős dispersion space](../spaces/complete-erdos-dispersion-space/index.md)
