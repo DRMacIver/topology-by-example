@@ -1052,6 +1052,7 @@ public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.AlephOneWeight
+public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
 public import TopologyByExample.Theorems.CutStabilizers
 public import TopologyByExample.Theorems.DisconnectedStabilizers
@@ -1142,6 +1143,7 @@ public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.PointedContractionLaws
 public import TopologyByExample.Theorems.PseudoradialFan
+public import TopologyByExample.Theorems.PytkeevFan
 public import TopologyByExample.Theorems.ScottCovers
 public import TopologyByExample.Theorems.ScottMinima
 public import TopologyByExample.Theorems.PSpaceCovers
@@ -1328,6 +1330,7 @@ public import TopologyByExample.Theorems.DimensionOneCompactSupports
 public import TopologyByExample.Theorems.DimensionOneTorsion
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
+public import TopologyByExample.Theorems.MeasurableCoverBounds
 public import TopologyByExample.Theorems.ExtremalCellularity
 public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteClosedSpecialisations
