@@ -2090,6 +2090,24 @@ fn cardinal_general_rule_lean_lines(
         }
         return out;
     }
+    // The separation hypothesis may be an instance on a named space or a
+    // proposition established by the surrounding proof on a variable space.
+    let separation = match lean {
+        "TopologyByExample.Cardinals.pseudocharacter_le_character"
+        | "TopologyByExample.Cardinals.pseudocharacter_le_card" => Some("T1Space"),
+        "TopologyByExample.Cardinals.pseudocharacter_le_hereditaryLindelof" => Some("T2Space"),
+        _ => None,
+    };
+    if let Some(class) = separation {
+        imports.insert("TopologyByExample.Cardinals.Inequalities".to_string());
+        let k = *step_counter;
+        *step_counter += 1;
+        out.push(format!(
+            "have _cr{k} := fun (h : {class} ({sp_lean})) ↦ @{lean} ({sp_lean}) inferInstance h"
+        ));
+        out.push(format!("try have _bound{k} := _cr{k} inferInstance"));
+        return out;
+    }
     if !guards.is_empty() {
         return out;
     }

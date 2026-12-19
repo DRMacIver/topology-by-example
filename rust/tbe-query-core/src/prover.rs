@@ -671,6 +671,37 @@ impl<'a> ProverState<'a> {
                         _ => true,
                     });
                 }
+                // A constructed witness can require a long transfer proof through
+                // several factors. For a conjunction prefer a named witness with
+                // recorded proofs of every literal, keeping the other candidates
+                // available if proving that witness fails.
+                let first_is_construction = matches!(candidates.first(),
+                    Some(SpaceExpr::Named { id }) if self.kb.space_idx.get(id)
+                        .is_some_and(|&si| self.kb.kb.spaces[si].construction.is_some()));
+                if first_is_construction && !inside_forall && matches!(body.as_ref(), Formula::And(_)) {
+                    let mut parts = Vec::new();
+                    flatten_and_conjuncts(body, &mut parts);
+                    let literals: Option<Vec<_>> = parts.iter()
+                        .map(|part| exact_prop_lit_for_var(var, part, self.kb))
+                        .collect();
+                    if let Some(lits) = literals {
+                        let kb = self.kb;
+                        let direct = candidates.iter().position(|candidate| {
+                            let SpaceExpr::Named { id } = candidate else { return false };
+                            let Some(&si) = kb.space_idx.get(id) else { return false };
+                            let sp = &kb.kb.spaces[si];
+                            sp.requires.is_empty() && lits.iter().all(|&(pi, value)| {
+                                sp.facts.iter().any(|fact| {
+                                    fact.direct && fact.value == value
+                                        && fact.property == kb.kb.properties[pi].id
+                                })
+                            })
+                        });
+                        if let Some(i) = direct {
+                            candidates[..=i].rotate_right(1);
+                        }
+                    }
+                }
                 if inside_forall && !has_inner_forall {
                     let mut named_kept = 0usize;
                     let mut struct_kept = 0usize;
