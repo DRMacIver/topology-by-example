@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11482
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BingConeRefinements.triple915
+points: 10
+notes: >-
+  The uniform cone over Bing’s Example H is contractible and perfectly
+  normal. Its closed base fails collectionwise normality, so the cone
+  fails both hereditary and strong collectionwise normality.
