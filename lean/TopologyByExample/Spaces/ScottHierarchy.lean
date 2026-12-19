@@ -26,6 +26,7 @@ namespace TopologyByExample.ScottLadder
 
 open OrdinalCombinatorics
 
+/-- Zero is the least countable ordinal. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 variable (d : System)
