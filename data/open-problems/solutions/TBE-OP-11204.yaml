@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11204
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ArcDispersionCardinality.op11204"
+points: 10
+notes: >-
+  Distinct points admit neighbourhoods with disjoint traces on an embedded
+  arc joining them. A dispersion set meets every open segment of that arc,
+  so the families of neighbourhood traces on the dispersion set distinguish
+  the endpoints. A countable set admits at most 2^c such families.

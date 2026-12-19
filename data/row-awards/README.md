@@ -38,6 +38,14 @@ logarithmic bits of the combinatorial bounds gap on `main` (see
 
 ## How to claim a row award
 
+The automated snapshots measure progress. Only an award file credits a contributor.
+`uv run tools/scoring.py check` reports unclaimed steps worth at least one point
+since the first paying global award. Review the changes between the two snapshot
+commits before assigning credit. A merge can combine several contributors' work,
+and an incoming branch snapshot may predate the main snapshot that precedes it
+in the ledger. Do not infer authorship from the merge commit or add overlapping
+awards. A warning leaves the snapshot workflow free to publish the measurement.
+
 1. Formalize your new implications, space profiles, operator transfer theorems,
    or row-equivalence reductions in `lean/TopologyByExample/` and wire them into
    `content/`, verifying locally:
@@ -77,7 +85,7 @@ logarithmic bits of the combinatorial bounds gap on `main` (see
    points: 1260                      # floor(3000 * (delta_bits_mature + delta_bits_cooldown))
    waived: false                     # set true (with points: 0) to waive leaderboard credit
    commit: abcdef123                 # optional short commit SHA
-   pr_url: "https://github.com/..."  # optional
+   pr: 123                           # optional pull request number
    notes: "Brief summary of the Lean theorems, spaces, or operator transfers added."
    ```
 4. Validate before opening your PR:

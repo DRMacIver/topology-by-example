@@ -155,6 +155,21 @@ def test_catalogue_inputs_include_all_theorems_and_cases(content):
                 assert f"{sid}/{pid}" in space_checks
 
 
+def test_projection_inputs_replay_without_enumerating_unions(content):
+    from topology_by_example.catalogue import profile_families
+    from topology_by_example.profile_dag import family_witness
+
+    family = content.profile_families["independent-projection"]
+    proofs = {record["proof"] for record in profile_families(content)}
+    terms = {g.lean: set(g.changes) for g in family.generators}
+    assert len(set(map(frozenset, terms.values()))) >= 51
+    assert terms.keys() <= proofs and family.realise_lean in proofs
+    for g in family.generators:
+        request = {p: sign != (i in g.changes) for i, (p, sign) in enumerate(family.initial, 1)}
+        witness = family_witness(family, request, g.axiom)
+        assert witness and set().union(*(terms[proof] for proof in witness)) == set(g.changes)
+
+
 def test_references_render(content):
     from topology_by_example.content_references import all_record_references, load_reference_context
 

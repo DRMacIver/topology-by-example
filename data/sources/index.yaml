@@ -3097,3 +3097,13 @@
   publisher: Charles University
   url: https://dspace.cuni.cz/handle/20.500.11956/207845
   notes: Master's thesis.
+
+- id: eda-kawamura-2000
+  kind: reference
+  authors: [Katsuya Eda, Kazuhiro Kawamura]
+  title: The singular homology of the Hawaiian earring
+  year: 2000
+  journal: Journal of the London Mathematical Society
+  volume: 62
+  pages: 305–310
+  url: https://people.math.rochester.edu/faculty/doug/otherpapers/eda-kawamura2.pdf

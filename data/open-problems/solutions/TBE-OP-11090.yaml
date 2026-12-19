@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11090
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CofiniteArcs.op11090"
+points: 10
+notes: >-
+  Take the complete arc space over the cofinite natural numbers. Passing
+  first to discrete vertices gives embedded arcs that stay embedded in the
+  original graph. Path components of open sets computed that way are still
+  open, giving local arc connectedness. Removing vertices and rational edge
+  points leaves a totally disconnected space. Well-filteredness would
+  descend to the cofinite vertex set.
