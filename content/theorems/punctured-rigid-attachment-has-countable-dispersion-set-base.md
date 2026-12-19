@@ -12,10 +12,14 @@ clauses:
 status: lean
 lean: TopologyByExample.PuncturedRigidAttachmentOp.hasCountableDispersionSet_transfer_base
 ---
+
 ## Statement
 
-Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal N(K)$ be its [punctured rigid attachment](../operators/punctured-rigid-attachment.md). If $\mathcal N(K)$ [has countable dispersion set](../properties/has-countable-dispersion-set.md), so does $K$.
+Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal N(K)$ be its [punctured rigid attachment](../operators/punctured-rigid-attachment.md). If $\mathcal N(K)$ [has a countable dispersion set](../properties/has-countable-dispersion-set.md), so does $K$.
 
 ## Proof
 
-$K$ embeds as a closed subspace of $\mathcal N(K)$, and having a countable dispersion set passes to spaces that map injectively and continuously into a space with one. $\blacksquare$
+Let $D$ be a countable dispersion set of $\mathcal N(K)$, and put
+$E = \{k \in K : (k, 0) \in D\}$, a countable set. The map $k \mapsto (k, 0)$
+embeds $K \setminus E$ in $\mathcal N(K) \setminus D$, which is totally
+disconnected. So $K \setminus E$ is totally disconnected. $\blacksquare$

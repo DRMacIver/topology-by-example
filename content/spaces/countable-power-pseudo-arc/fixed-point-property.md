@@ -3,6 +3,27 @@ value: true
 status: lean
 lean: TopologyByExample.PseudoArcConstruction.countablePower_fixedPointProperty
 ---
-Let $P$ be the pseudo-arc and $f : P^{\mathbb N} \to P^{\mathbb N}$ continuous. Since $P$ is compact, it suffices to find, for every $\varepsilon > 0$, a point $x$ with $d(x_i, f(x)_i) < \varepsilon$ for all $i$. As $P$ is arc-like, there is a surjection $\varphi : P \to [0,1]$ whose fibres have diameter less than $\varepsilon$, so it suffices to find $x$ with $\varphi(x_i) = \varphi(f(x)_i)$ for all $i$.
 
-Embed $P$ in the Hilbert cube $Q$ and extend $\varphi$ to $G : Q \to [0,1]$ and $x \mapsto (\varphi(f(x)_i))_i$ to $H : Q^{\mathbb N} \to [0,1]^{\mathbb N}$ (Tietze). By compactness it is enough to find, for every open neighbourhood $V$ of $P$ in $Q$, a point $y \in V^{\mathbb N}$ with $G(y_i) = H(y)_i$ for all $i$. As $Q$ is locally path connected and $P$ is connected, $V$ contains a path $\gamma$ from a point of $\varphi^{-1}(0)$ to a point of $\varphi^{-1}(1)$. The maps $t \mapsto (G(\gamma(t_i)))_i$ and $t \mapsto H((\gamma(t_i))_i)$ on $[0,1]^{\mathbb N}$ have a coincidence, because the first sends each face $t_i = 0$ or $t_i = 1$ into the corresponding face; it gives the point $y$. $\blacksquare$
+Let $P$ be the [pseudo-arc](../pseudo-arc/index.md), let
+$f : P^{\mathbb N} \to P^{\mathbb N}$ be continuous, and fix a metric $d$ on $P$.
+Since $P^{\mathbb N}$ is compact, it suffices to find, for every
+$\varepsilon > 0$, a point $x$ with $d(x_i, f(x)_i) < \varepsilon$ for all $i$.
+The pseudo-arc is arc-like: there is a
+[continuous surjection $\varphi : P \to [0, 1]$ whose fibres have diameter less than $\varepsilon$](../pseudo-arc/results/arc-like.md).
+So it is enough to find $x$ with $\varphi(x_i) = \varphi(f(x)_i)$ for all $i$.
+
+Embed $P$ in the Hilbert cube $Q$. By the Tietze theorem, extend $\varphi$ to a
+map $G : Q \to [0, 1]$, and extend the map
+$P^{\mathbb N} \to [0, 1]^{\mathbb N}$, $x \mapsto (\varphi(f(x)_i))_i$, to a map
+$H : Q^{\mathbb N} \to [0, 1]^{\mathbb N}$. By compactness it suffices to find,
+for every open neighbourhood $V$ of $P$ in $Q$, a point $y \in V^{\mathbb N}$
+with $G(y_i) = H(y)_i$ for all $i$.
+
+Since $Q$ is locally path connected and $P$ is connected, there is a path
+$\gamma$ in $V$ from a point of $\varphi^{-1}(0)$ to a point of
+$\varphi^{-1}(1)$. Compare the two maps of $[0, 1]^{\mathbb N}$ into itself
+given by $t \mapsto (G(\gamma(t_i)))_i$ and
+$t \mapsto H((\gamma(t_i))_i)$. The $i$-th coordinate of the first is $0$ on the
+face $t_i = 0$ and $1$ on the face $t_i = 1$. So by the Poincaré–Miranda theorem
+on finite-dimensional cubes, together with compactness, the two maps agree at
+some $t$. The point $y = (\gamma(t_i))_i$ is as required. $\blacksquare$

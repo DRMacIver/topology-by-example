@@ -18,10 +18,17 @@ clauses:
 status: lean
 lean: TopologyByExample.RigidAttachmentOp.pathConnected_transfer
 ---
+
 ## Statement
 
 Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal R(K)$ be its [rigid attachment](../operators/rigid-attachment.md). Then $\mathcal R(K)$ is [path connected](../properties/path-connected.md) if and only if $K$ is.
 
 ## Proof
 
-Every point $(k, z)$ is joined to $(k, 0)$ by a path inside its branch, so paths in $K \times \{0\}$ give paths in $\mathcal R(K)$. Conversely the retraction $r$ maps a path between $(a, 0)$ and $(b, 0)$ to a path between $a$ and $b$. $\blacksquare$
+*If.* Each point $(k, z)$ is joined to $(k, 0)$ by a path, trivially if
+$z = 0$ and inside $\{d_n\} \times T_n$ if $k = d_n$ and $z \ne 0$. Any two
+points of $K \times \{0\}$ are joined by a path, since $K$ is path connected.
+
+*Only if.* $K$ is the image of $\mathcal R(K)$ under the continuous projection
+$r(k, z) = k$, and continuous images of path-connected spaces are path
+connected. $\blacksquare$

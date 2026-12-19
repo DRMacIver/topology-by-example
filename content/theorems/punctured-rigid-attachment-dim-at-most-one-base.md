@@ -12,10 +12,12 @@ clauses:
 status: lean
 lean: TopologyByExample.PuncturedRigidAttachmentOp.dimAtMostOne_transfer_base
 ---
+
 ## Statement
 
-Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal N(K)$ be its [punctured rigid attachment](../operators/punctured-rigid-attachment.md). If $\mathcal N(K)$ has [dim at most one](../properties/dim-at-most-one.md), so has $K$.
+Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal N(K)$ be its [punctured rigid attachment](../operators/punctured-rigid-attachment.md). If $\mathcal N(K)$ has [covering dimension at most one](../properties/dim-at-most-one.md), so has $K$.
 
 ## Proof
 
-$K$ is homeomorphic to a closed subspace of $\mathcal N(K)$, and covering dimension does not increase on closed subspaces. $\blacksquare$
+$K \times \{0\}$ is a retract of $\mathcal N(K)$, hence a closed copy of $K$ in
+it, and covering dimension does not increase on closed subspaces. $\blacksquare$

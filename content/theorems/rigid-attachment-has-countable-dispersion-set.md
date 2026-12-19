@@ -12,10 +12,26 @@ clauses:
 status: lean
 lean: TopologyByExample.RigidAttachmentOp.hasCountableDispersionSet_transfer
 ---
+
 ## Statement
 
 Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal R(K)$ be its [rigid attachment](../operators/rigid-attachment.md). If $K$ has a [countable dispersion set](../properties/has-countable-dispersion-set.md), so has $\mathcal R(K)$.
 
 ## Proof
 
-Let $D_K$ be a countable dispersion set of $K$ and $D_n$ one of the branch $T_n$ (a subcontinuum of a dendrite with a countable dispersion set). The set $D = (D_K \times \{0\}) \cup \{(d_n, 0) : n\} \cup \bigcup_n \{d_n\} \times D_n$ is countable. Let $P_n$ be the set of points of $\{d_n\} \times T_n$ other than $(d_n, 0)$: it is open in $\mathcal R(K)$, and its closure adds only $(d_n, 0) \in D$. So a connected subset $C$ of $\mathcal R(K) \setminus D$ that meets $P_n$ lies in $P_n$, hence is a connected subset of $T_n \setminus D_n$, and has at most one point. If $C$ meets no $P_n$ it lies in the copy of $K$ and avoids $D_K$, so again it has at most one point. $\blacksquare$
+Let $D_K$ be a countable dispersion set of $K$. The
+[rigid dendrite has a countable dispersion set](../spaces/rigid-dendrite/has-countable-dispersion-set.md),
+and $T_n$ is homeomorphic to a subspace of it, so $T_n$ has a countable
+dispersion set $D_n$. The set
+
+$$D = (D_K \times \{0\}) \cup \{(d_n, 0) : n \in \mathbb N\} \cup \bigcup_n \{d_n\} \times D_n$$
+
+is countable. Put $P_n = \{d_n\} \times (T_n \setminus \{0\})$. It is open in
+$\mathcal R(K)$, and its closure adds only the point $(d_n, 0)$, which lies in
+$D$.
+
+Let $C$ be a connected subset of $\mathcal R(K) \setminus D$. If $C$ meets $P_n$,
+then $C \cap P_n$ is non-empty and clopen in $C$, so $C \subseteq P_n$. Thus $C$
+is a connected subset of a copy of $T_n \setminus D_n$, and has at most one
+point. If $C$ meets no $P_n$, then it lies in $K \times \{0\}$ and misses
+$D_K \times \{0\}$, so again it has at most one point. $\blacksquare$

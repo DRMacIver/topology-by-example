@@ -3,4 +3,17 @@ value: false
 status: lean
 lean: TopologyByExample.ErdosNormExtension.not_homogeneousSpace
 ---
-Let $z \in Y$ be a point other than $p$ and $g(0)$, and let $w \ne z$. The coordinates of $z$ and $w$ differ in some place: otherwise one of them would be $p$ and the other $g(0)$, since $g$ is injective and $p$ shares its coordinates only with $g(0)$. Since the coordinates take values in the countable, hence zero-dimensional, set $C$, the coordinate map $Y \to C^{\mathbb N}$ separates $z$ from $w$ by a clopen set. On the other hand every clopen set containing $p$ contains $g(0)$, as shown for [total separatedness](totally-separated.md). So a homeomorphism of $Y$ maps $p$ to $p$ or to $g(0)$, and no homeomorphism maps $p$ to $g(e_0)$. $\blacksquare$
+
+Let $z$ be a point of $Y$ other than $p$ and $g(0)$, and let $w \ne z$. The first
+components of $z$ and $w$ in $\mathbb R^{\mathbb N} \times \mathbb R$ are
+different sequences: two distinct points of $Y$ with the same sequence are $p$
+and $g(0)$, because $g$ is injective and $p$ shares its sequence only with
+$g(0)$. These sequences have their entries in the countable, hence
+zero-dimensional, set $C$, so a clopen subset of $C^{\mathbb N}$ contains one and
+not the other, and its preimage in $Y$ separates $z$ from $w$.
+
+On the other hand, [no clopen set separates $p$ from $g(0)$](totally-separated.md).
+So $\{p, g(0)\}$ is the only pair of distinct points of $Y$ that clopen sets do
+not separate, and every self-homeomorphism of $Y$ maps it onto itself. In
+particular no self-homeomorphism maps $p$ to $g(e_0)$, where $e_0$ is the first
+unit vector. $\blacksquare$
