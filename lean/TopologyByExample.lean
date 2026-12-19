@@ -817,9 +817,11 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.ChoquetSplicing
 public import TopologyByExample.Theorems.CompactClosuresAndCuts
 public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
+public import TopologyByExample.Theorems.CompactGameSelections
 public import TopologyByExample.Theorems.CompactIdealLayers
 public import TopologyByExample.Theorems.CompactOpenTraces
 public import TopologyByExample.Theorems.CompactTestLayers
