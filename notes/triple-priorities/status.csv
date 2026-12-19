@@ -163,7 +163,7 @@ rank,a,b,c,outcome,evidence,assumption,problem,bounty
 162,~markov-rothberger,omega-rothberger,scott,open,,,TBE-OP-11294,10
 163,k2-hausdorff,submetacompact,~subparacompact,witness,cofinite-point(cocountable-aleph-one),,,
 164,nowhere-locally-compact,~regular,shrinking,informal witness,triple-covers.md,,,
-165,~cardinality-less-than-2-to-c,has-countable-dispersion-set,hereditarily-lindelof,open,,,TBE-OP-11295,10
+165,~cardinality-less-than-2-to-c,has-countable-dispersion-set,hereditarily-lindelof,impossible,hereditarily-lindelof-countable-dispersion-continuum at-most-c-implies-less-than-2-to-c,,TBE-OP-11295,
 166,~baire,cut-point-space,second-category,informal witness,triple-cut-points.md,,,
 167,collectionwise-normal,~shrinking,van-douwen-d-space,open,,,TBE-OP-11296,10
 168,countably-metacompact,~metacompact,para-lindelof,open,,,TBE-OP-11297,10
@@ -469,7 +469,7 @@ rank,a,b,c,outcome,evidence,assumption,problem,bounty
 468,~hereditarily-lindelof,markov-k-menger,nowhere-locally-compact,informal witness,triple-covers.md,,,
 469,~countable-spread,gdelta-diagonal,menger,open,,,TBE-OP-11355,10
 470,closed-retracts,locally-simply-connected,~semi-hausdorff,informal witness,triple-paths.md,,,
-471,2-markov-menger,p-space,~strategically-rothberger,informal exclusion,triple-covers.md,,,
+471,2-markov-menger,p-space,~strategically-rothberger,impossible,2-markov-menger-implies-strategically-menger strategically-menger-implies-menger menger-implies-lindelof lindelof-p-space-implies-omega-rothberger omega-rothberger-implies-rothberger rothberger-strategically-menger-implies-strategically-rothberger,,,
 472,~r1,semiregular,strongly-locally-homogeneous,open,,,TBE-OP-11356,10
 473,~alpha-2,semiregular,weakly-first-countable,open,,,TBE-OP-11357,10
 474,countable-homeomorphism-group,~pseudocompact,scott,informal witness,rigid.md,,,
@@ -950,7 +950,7 @@ rank,a,b,c,outcome,evidence,assumption,problem,bounty
 949,cgwh,finitely-generated-homology,~r1,informal witness,triple-compact.md,,,
 950,~locally-relatively-compact,weak-hausdorff,weakly-locally-compact,informal witness,triple-compact.md,,,
 951,~k-lindelof,lc,omega-lindelof,witness,closed-extension(branch-fan),,,
-952,p-space,strategically-k-menger,~strategically-rothberger,informal exclusion,triple-covers.md,,,
+952,p-space,strategically-k-menger,~strategically-rothberger,impossible,strategically-k-menger-implies-strategically-menger strategically-menger-implies-menger menger-implies-lindelof lindelof-p-space-implies-omega-rothberger omega-rothberger-implies-rothberger rothberger-strategically-menger-implies-strategically-rothberger,,,
 953,~meta-lindelof,normal,van-douwen-d-space,informal witness,triple-covers.md,,,
 954,countable-spread,kc-space,~strongly-kc,conditional candidate,triple-compact.md,diamond,TBE-OP-11489,10
 955,~alpha-3,k3-space,weakly-first-countable,open,,,TBE-OP-11490,10

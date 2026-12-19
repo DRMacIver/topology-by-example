@@ -19,15 +19,15 @@ can coexist with it.
 | Outcome | Ranks | Evidence |
 | --- | ---: | --- |
 | Witness | 104 | Unconditional profiles from checked space facts, implications and operator rules |
-| Impossible | 52 | The cited ZFC clauses contradict the three signs |
+| Impossible | 55 | The cited ZFC clauses contradict the three signs |
 | Informal witness | 608 | Candidate construction and argument |
-| Informal exclusion | 4 | Arguments at ranks 375, 395, 471 and 952 |
+| Informal exclusion | 2 | Arguments at ranks 375 and 395 |
 | Conditional witness | 1 | The Suslin line at rank 353, assuming a normal binary Souslin tree |
 | Conditional candidate | 4 | Informal examples under CH at 365, 397 and 855, and under diamond at 954 |
-| Open | 227 | Neither direction settled in the search |
+| Open | 226 | Neither direction settled in the search |
 
 The first two rows are consequences of the verified library. A replay
-combines the original facts externally. It does not certify all 156
+combines the original facts externally. It does not certify all 159
 conjunctions as separate Lean declarations. The informal arguments
 need checking and formalisation. None was used to change the bound.
 At ranks 1 and 3 we found witnesses, although excluding either one
@@ -35,8 +35,19 @@ would have removed a large fraction of the initial models. The
 [closed extension of the branching fan](../../content/spaces/closed-extension-branch-fan/index.md)
 alone accounts for 30 of the 104 witness entries.
 
-The [catalogue](../open-problems-survey/catalogue.json) lists all 232
+The [catalogue](../open-problems-survey/catalogue.json) lists all 231
 unresolved ZFC questions, including the five with conditional evidence.
+The [continuum bound for hereditarily Lindelöf spaces with a countable
+dispersion set](../../content/theorems/hereditarily-lindelof-countable-dispersion-continuum.md)
+settles rank 165 (TBE-OP-11295). Cantor’s theorem puts the cardinality of
+any such space strictly below the required minimum. At ranks 471 and 952 the
+given strategy implies strategic Menger and hence Lindelöfness. A
+[Lindelöf P-space](../../content/theorems/lindelof-p-space-implies-omega-rothberger.md)
+is ω-Rothberger and therefore Rothberger. Together with strategic Menger
+this gives [strategic Rothberger](../../content/theorems/rothberger-strategically-menger-implies-strategically-rothberger.md).
+These three exclusions came after the numerical comparisons below and
+are absent from those figures.
+
 Rank 372 reuses TBE-OP-9503. TBE-OP-11270 through TBE-OP-11500 carry
 10 points apiece, the same as the existing question. Each new record
 gives three pair witnesses. The last digits of a `RankedTriple` Lean
@@ -294,9 +305,9 @@ The ZFC upper bound falls by **529,276,734,604,435,630 profiles
 (12.0234%)**, from 4,402,043,892,168,034,405 to 3,872,767,157,563,598,775
 on a common base. This measures the implications established during
 the investigation, including consequences stronger than the target
-triples. Of the 52 impossible ranks, 14 were already excluded on the
-comparison base without these contributions. The other 38 are
-additional. The count with conditional clauses falls from
+triples. Of the 52 ranks excluded at the time of that comparison,
+14 were already excluded on the comparison base without these
+contributions. The other 38 are additional. The count with conditional clauses falls from
 1,574,005,008,825,132,704 to 1,393,093,315,300,223,944.
 
 We held unrelated changes fixed at `75da15626`. To reconstruct the

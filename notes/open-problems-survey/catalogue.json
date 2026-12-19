@@ -321734,7 +321734,7 @@
       "source_id": "Topology by Example",
       "locator": "Ranked triples, rank 165",
       "axioms_or_forcing_note": "",
-      "status_notes": "Taking the three conditions in order, the first two hold on “Novak space”, the first and third on “Cofinite power set of the reals”, and the last two on “Circle”. The conjunction is compatible with the recorded ZFC implications.",
+      "status_notes": "Taking the three conditions in order, the first two hold on “Novak space”, the first and third on “Cofinite power set of the reals”, and the last two on “Circle”. Hereditary Lindelöfness and a countable dispersion set together bound the cardinality by the continuum, ruling out the conjunction.",
       "rank": 11248,
       "id": "TBE-OP-11295",
       "bounty": 10,
