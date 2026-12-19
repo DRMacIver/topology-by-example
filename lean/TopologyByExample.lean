@@ -1895,6 +1895,7 @@ public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LiphamUnits
 public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LocalExtremal
+public import TopologyByExample.Theorems.LocalHausdorffBumps
 public import TopologyByExample.Theorems.LocalHausdorffCategory
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalOrderCover
@@ -1925,6 +1926,7 @@ public import TopologyByExample.Theorems.MediumCluster6MainClosures
 public import TopologyByExample.Theorems.MediumCluster7MainClosures
 public import TopologyByExample.Theorems.MediumCluster8MainClosures
 public import TopologyByExample.Theorems.MediumCluster9MainClosures
+public import TopologyByExample.Theorems.MengerCategory
 public import TopologyByExample.Theorems.MengerClosed
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.MengerTree
@@ -2060,6 +2062,8 @@ public import TopologyByExample.Theorems.PathlessGraph
 public import TopologyByExample.Theorems.PathlessNetwork
 public import TopologyByExample.Theorems.PathlessPlacement
 public import TopologyByExample.Theorems.PathsWithoutSequences
+public import TopologyByExample.Theorems.PerfectDiagonal
+public import TopologyByExample.Theorems.PerfectRefinements
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PiCharts
