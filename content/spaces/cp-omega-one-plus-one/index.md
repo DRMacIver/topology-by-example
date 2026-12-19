@@ -23,6 +23,9 @@ metacompact. The indicator functions of the initial segments $[0, \alpha]$, $\al
 form an uncountable closed discrete set, so the space is not Lindelöf; the same functions show
 that it is not realcompact.
 
+Every nonempty subset of this compact ordinal interval has a least point,
+isolated in that subset. The interval is therefore scattered, so the function
+space is [Fréchet–Urysohn](../../theorems/pointwise-function-space-compact-scattered.md).
 The domain is uncountable, so this function space
 [fails to be first countable](../../theorems/pointwise-function-space-first-countable-domain.md).
 [Restriction to the countable ordinals](../cp-omega-one/results/restriction.md)

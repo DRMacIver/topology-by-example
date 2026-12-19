@@ -472,6 +472,76 @@ in compact Polish groups, and weak infinite dimensionality implies
 finite dimension since it passes to closed subspaces and fails for the
 Hilbert cube.
 
+\section{Passing to locally compact groups}
+
+Both embedding conclusions extend to locally compact Polish groups
+\cite[Theorem~4.2]{hofmann-morris-2000-dimension}. Here is how the
+compact case and estimates on powers give the two obstructions.
+
+\paragraph{Arcs.}
+Suppose the identity component is nontrivial. If some compact subgroup
+has a nontrivial identity component, it already supplies the arc.
+Otherwise all compact subgroups are totally disconnected. Comparing
+escape times gives the following estimate. Given a compact identity neighbourhood $K$ and a
+symmetric closed identity neighbourhood $U$, there is an integer $m>0$
+such that for $x$ sufficiently close to $1$ and all integers $r\geq 0$,
+\[
+  x^j\in K\ (0\leq j\leq mr) \quad\Longrightarrow\quad x^r\in U.
+\]
+We can choose $K$ so that arbitrarily close to $1$ there are elements
+whose powers leave $K$. Indeed, all elements with powers in a sufficiently
+small neighbourhood belong to a fixed compact subgroup. If this subgroup
+were open it would contain the identity component, a contradiction.
+
+Take limits along an ultrafilter on these escaping elements tending to $1$.
+Let $n=n(x)$ be the last index before first exit. Then $n$ tends to
+infinity, and $f(t)=\lim_x x^{\lfloor nt\rfloor}$ exists in $K$ for
+$0\leq t\leq 1$. The escape estimate with
+$r=|\lfloor nt\rfloor-\lfloor ns\rfloor|$ gives continuity.
+Indeed, when $|t-s|<1/(2m)$ we eventually have
+$r\leq n|t-s|+1\leq n/m$. Closedness and symmetry give
+$f(s)^{-1}f(t)\in U$. The endpoint $f(1)=\lim_x x^{n+1}$ is outside the
+interior of $K$. The resulting path contains an arc.
+
+\paragraph{Cubes.}
+Suppose there is no closed Hilbert cube. Trapping gives a compact subgroup
+$H$ containing every element whose nonnegative powers stay in a fixed
+identity neighbourhood. In $H$ there are arbitrarily small totally disconnected
+closed subgroups detected by powers. Such a subgroup consists exactly
+of the elements whose nonnegative powers all lie in a suitable open
+neighbourhood of the subgroup in $H$. Kernels of finite-dimensional
+unitary representations have this property by repeated squaring near
+the identity matrix. The property persists under finite intersections.
+If no such subgroup inside some identity neighbourhood were totally
+disconnected, the nested coset construction could start in that
+neighbourhood and continue inside $H$. Choose a totally disconnected
+subgroup $N$ of this kind inside the interior of the trapping
+neighbourhood. Lift its detecting neighbourhood to an open set $W$ in
+the whole group, shrinking it within the trapping neighbourhood. Then
+\[
+ N=\{x:x^j\in W\text{ for every }j\geq 0\}.
+\]
+Indeed, the condition on powers forces $x$ into $H$ and then into $N$. By compactness,
+conjugation by any element sufficiently near $1$ carries $N$ into $W$
+and hence into $N$. Apply this also to the inverse. The normaliser $A$
+is thus open. The quotient $A/N$ has no small subgroups, as is seen by
+projecting an open identity neighbourhood $V$ in $A$ with $VN\subseteq W$.
+
+For a locally compact Hausdorff group without small subgroups,
+average a continuous cutoff function against Haar measure with weights
+built from products of small neighbourhoods. Sampling finitely many
+translates of these averages gives maps of a compact identity neighbourhood
+into a fixed finite cube with arbitrarily small fibre components. Monotone--light factorisation and the dimension bound
+for light maps now bound its covering dimension by that of the cube.
+Translates give the same bound on the whole group by the countable
+closed sum theorem and separability in the Polish case.
+
+Apply this to $A/N$, which is locally compact, Hausdorff and second
+countable since $N$ is closed and the projection is open. On any compact identity neighbourhood inside $A$
+the quotient map has totally disconnected fibres, so the light map
+bound applies once more. Thus the original group has finite covering
+dimension. This proves the Hilbert cube assertion by contraposition.
+
 \section{Finite stabilisers and locally connected CDH spaces}
 
 A connected, locally connected Polish CDH space is strongly

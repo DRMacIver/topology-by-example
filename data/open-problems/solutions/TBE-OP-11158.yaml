@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11158
+resolution: proved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FrechetGap.op11158
+points: 180
+notes: >-
+  A normal Fréchet–Urysohn example for the catalogue follow-up to
+  M. Hrušák and A. Shibakov, Convergent sequences in groups
+  and ideals, Question 20(b), p. 41. Use two copies of ω₁ × ℕ with one
+  common limit point. The neighbourhoods are defined by orthogonality
+  to the graphs of a coherent family of finite-to-one functions and
+  their complements in countable initial segments. In a group embedding
+  the identity is in the closure of the differences of corresponding
+  points but no countable subfamily suffices. This contradicts countable
+  tightness of a sequential group.

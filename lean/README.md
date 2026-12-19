@@ -79,17 +79,18 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   complete decision procedures backing the *Topology by Example* monographs — Volume 1
   (*Separation, Connectedness, and Covering*: 30 properties, complete at 1,448 ZFC + 19
   conditional), Volume 2 (*Compact Hausdorff Spaces*: 28 properties under `CompactSpace` + `T2Space`,
-  438/598 resolved + 154/160 conditionally refuted), and the WIP monographs (*Non-Hausdorff
+  462/598 witnessed and conditional exclusions for the other 136 across the library), and the WIP monographs (*Non-Hausdorff
   Topology and Domain Theory*, *Polish Spaces*, *Homeomorphism Groups*, *Other Properties*),
   alongside the six foundational studies `S1`–`S6`.
-- **`Forcing/` (49 files, ~171k lines) & `Axioms/` (15 files, ~6.5k lines):** The countable
+- **`Forcing/` and `Axioms/`** The countable
   transitive model (CTM) forcing and combinatorial set-theory library backing the companion
   monograph *Set Theory by Example* (`v0.5.0`). Constructs 15 flagship models of ZFC (including
   Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV
   model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
-  cardinal), verifies 257/330 simultaneous-satisfiability matrix cells, proves syntactic ZFC
-  independence for 19 core axioms, and certifies all 15/15 joint-consistency regimes in
-  `content/consistency.yaml`.
+  cardinal), proves syntactic ZFC independence for 19 core axioms, and certifies the
+  joint-consistency regimes in `content/consistency.yaml`. The discovery tool extends the
+  companion's 257/330 matrix with the two-column principle in Model 2. It has 258/345
+  verified entries across 23 columns.
 - **`Cardinals/` (8 files, ~12.6k lines):** Fifteen classical topological cardinal functions under
   the $\aleph_0$-floor convention, their ZFC Hasse web, the exponential inequalities of Pospíšil,
   Arhangel'skiĭ, and Hajnal–Juhász, tropical operator laws, and the Classic Six classification
@@ -250,6 +251,11 @@ correct and complete for witnesses combined by any `Combinator` (`solve_correct_
 it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Forbidden triples
+
+`Theorems/RothbergerCompact.lean` proves that compact subsets of a Rothberger space with
+countable pseudocharacter are countable. It follows that every path in the space is constant.
+`Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
+compactly coherent.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
@@ -1569,6 +1575,13 @@ a transitive model of CH. `Principle.lean` uses common supports and
 identical patterns of conditions to select independent rows in a
 Cohen extension for any countable ground set of columns.
 
+`Forcing/CohenSymmetry/Model.lean` establishes the two-column principle
+and the coding of tagged subsets in the extension adding ℵ₂ Cohen reals
+to a countable transitive model of GCH. `Axioms/Independence/CohenTwoColumns.lean`
+combines its first-order sentence and faithfulness proof with this model.
+The conditional topological application is `CompactHausdorff.Cohen.containsBetaNat`
+in `Theorems/Consolidated/GeneralLayer025.lean`.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
@@ -2089,6 +2102,13 @@ operations, contractions and full products on discrete domains.
 `CpOrdinalLinear.lean` proves linearity of pullback and shows that extension
 to the terminal ordinal is discontinuous.
 
+`Theorems/GammaSelection.lean` gives the indexed selection theorem used by
+`CpGamma.lean` in the Gerlits–Nagy characterisation. For compact Hausdorff
+domains, `CpCompact.lean` characterises both sequentiality and the
+Fréchet–Urysohn property by scatteredness. The proof uses scattered images
+and countable joint evaluations in one direction, a dyadic system and the
+outer measure of the image of a cozero set in the other.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
@@ -2529,6 +2549,13 @@ neighbourhood of the identity and its relative version can fix a further
 disjoint Z-set. The proof combines coordinate approximations on faces
 with a complete metric controlling both homeomorphisms and their inverses.
 
+`UnknotMatch.lean` matches labelled families by a back-and-forth argument.
+`UnknotDenseFamily.lean` and `UnknotVanMill.lean` apply this to a countable
+family of disjoint cubes and its complement. `UnknotTraces.lean` shows that
+homeomorphisms preserve the traces of suitable complementary pieces up to
+permutation. `UnknotRigid.lean` uses their multiplicities to construct a
+dense connected rigid open subspace of the complement.
+
 ## Polish spaces: rigid attachments, rigid sums and wedges
 
 - `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
@@ -2579,6 +2606,13 @@ subgroup with a nontrivial identity component contains an arc through the
 identity. The three `CompactCube` modules use nested compact cosets to
 embed the Hilbert cube in every infinite-dimensional first-countable
 compact Hausdorff group.
+
+The `LocalGroup` modules extend the two embeddings to locally compact
+Hausdorff groups. `LocalGroupArc.lean` uses rescaled powers when all compact
+subgroups are totally disconnected. `LocalGroupCube.lean` combines an
+open normaliser construction, finite-dimensionality of groups without
+small subgroups and the dimension bound for light maps. The cube theorem
+needs first countability and the arc theorem does not.
 
 ## Rays with repeated attachments
 

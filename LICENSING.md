@@ -204,6 +204,14 @@ their text is not reproduced.
   elaboration and simplification changes, source notices, and restricting the final assembly
   to p-adic exclusion. See the [port notes](lean/HilbertSmith/README.md).
 
+- **A monothetic Polish group answering Glasner’s question** (proof produced by OpenAI
+  Codex, maintained by Sohail Farhangi, [upstream source](https://github.com/Sohail-Farhangi/Lean-Certificates/tree/edd249e3a16cdc65c8fc4aa1650309e15cfd32ec),
+  [Apache 2.0](lean/Farhangi/LICENSE)). The 196 modules under [lean/Farhangi/](lean/Farhangi/)
+  form the import closure of `Glasner.Result`, including the finite constructions in
+  `Katznelson` and `NilBohr`. The port adds source notices and adapts imports, API names,
+  proofs and layout to this project's Lean and Mathlib versions. The two catalogue
+  applications are separate. See the [port notes](lean/Farhangi/README.md).
+
 - **The Formal Conjectures Authors, via OpenAI** (Copyright 2026 The Formal Conjectures Authors,
   [Apache-2.0](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/LICENSE)).
   From [OpenAI's topology modules](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Topology),
