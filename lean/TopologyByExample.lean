@@ -2522,6 +2522,17 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
 public import TopologyByExample.Theorems.OmegaLindelofPowers
+public import TopologyByExample.Theorems.OmegaSelectionPowers
+public import TopologyByExample.Theorems.FreeSelectionWords
+public import TopologyByExample.Theorems.FreeSelectionReflection
+public import TopologyByExample.Theorems.FreeSelection
+public import TopologyByExample.Theorems.CpFan
+public import TopologyByExample.Theorems.CpFanAlpha
+public import TopologyByExample.Theorems.CpFanCompact
+public import TopologyByExample.Theorems.CpFanIndexed
+public import TopologyByExample.Theorems.CpFanOperators
+public import TopologyByExample.Theorems.CpFanSelection
+public import TopologyByExample.Theorems.FreeCpSelection
 public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OpcSquare
 public import TopologyByExample.Theorems.OpenColouringFibres
