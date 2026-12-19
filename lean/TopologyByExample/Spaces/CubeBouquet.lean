@@ -43,8 +43,6 @@ namespace TopologyByExample.OpenProblems.Solutions.Sweep30F2Witnesses.BouquetOfC
 
 open TopologyByExample.PolishSpaces
 
-theorem two_dvd_mul_succ (n : ℕ) : 2 ∣ n * (n + 1) := (Nat.even_mul_succ_self n).two_dvd
-
 theorem mem_cubeBlock_zero {k : ℕ} : k ∈ cubeBlock 0 ↔ k = 0 := by
   simp only [cubeBlock, mem_ofPred_eq]; omega
 
@@ -89,8 +87,8 @@ theorem continuous_cubeProj (n : ℕ) : Continuous (cubeProj n) :=
   continuous_pi fun _ ↦ (continuous_apply _).comp continuous_subtypeVal
 
 theorem mem_cubeBlock_add (n : ℕ) (i : Fin (n + 1)) : n * (n + 1) / 2 + i ∈ cubeBlock n := by
-  have h1 := two_dvd_mul_succ n
-  have h2 := two_dvd_mul_succ (n + 1)
+  have h1 := Nat.two_dvd_mul_add_one n
+  have h2 := Nat.two_dvd_mul_add_one (n + 1)
   have h3 : (n + 1) * (n + 2) = n * (n + 1) + 2 * (n + 1) := by ring
   have hi := i.isLt
   simp only [cubeBlock, mem_ofPred_eq]
