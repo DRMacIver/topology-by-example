@@ -1,16 +1,31 @@
 problem_id: TBE-OP-4944
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.compactHausdorffFrontierCardAtMostCNotSeqCompact_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Half-award independence resolution (consistent_not) under CH (c = aleph_1): a ZFC 2^{<omega_1}
-  splitting tree of infinite subsets of N with disjoint cluster-point neighborhoods proves every
-  compact Hausdorff space that is not sequentially compact has cardinality >= 2^{aleph_1}, which
-  exceeds c = aleph_1 under CH.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.compactHausdorffFrontierCardAtMostCNotSeqCompact_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1): a ZFC 2^{<omega_1}
+      splitting tree of infinite subsets of N with disjoint cluster-point neighborhoods proves every
+      compact Hausdorff space that is not sequentially compact has cardinality >= 2^{aleph_1}, which
+      exceeds c = aleph_1 under CH.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactFrontierRecheck.op4944"
+    forcing_declaration: "TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC"
+    points: 30
+    notes: >-
+      Under the two certified cardinal hypotheses the connected Fedorchuk compactum
+      is infinite, has size at most the continuum and has no nontrivial convergent
+      sequence.
