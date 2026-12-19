@@ -585,6 +585,7 @@ public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CubeBouquet
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
+public import TopologyByExample.Spaces.DeltaSet
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedFortCube
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
@@ -967,6 +968,14 @@ public import TopologyByExample.Theorems.GammaPairPatterns
 public import TopologyByExample.Theorems.GammaPairReal
 public import TopologyByExample.Theorems.GammaPairSeparation
 public import TopologyByExample.Theorems.GammaPairTower
+public import TopologyByExample.Theorems.DeltaBlocks
+public import TopologyByExample.Theorems.DeltaMatrix
+public import TopologyByExample.Theorems.DeltaTall
+public import TopologyByExample.Theorems.DeltaReal
+public import TopologyByExample.Theorems.DeltaPytkeevCover
+public import TopologyByExample.Theorems.DeltaPytkeev
+public import TopologyByExample.Theorems.DeltaPytkeevProperty
+public import TopologyByExample.Theorems.DeltaPytkeevClopen
 public import TopologyByExample.Theorems.CpBoolCompact
 public import TopologyByExample.Theorems.CpBoolCover
 public import TopologyByExample.Theorems.CpBoolCriterion
