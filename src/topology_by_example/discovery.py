@@ -153,7 +153,7 @@ def study_sources(view):
     from .construction_queries import parse_recipe
     from .content import evaluate
     from .recipe_validation import validate_recipe
-    from .sparse_studies import solution_id
+    from .sparse_studies import solution_ids
 
     sources = {}
     for study in view.slices.values():
@@ -161,7 +161,7 @@ def study_sources(view):
             continue
         for witness in study.sparse.manifest['witnesses']:
             key = witness['recipe']
-            if key in view.spaces or key in sources or solution_id(key):
+            if key in view.spaces or key in sources or solution_ids(key):
                 continue
             expr = parse_recipe(key)
             validate_recipe(view, expr)

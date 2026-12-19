@@ -76,7 +76,8 @@ private theorem incl_injective : Injective (incl p) := by
     exact congrArg (Sigma.mk i) (Subtype.ext he)
   · exact (x.property (he.trans (update_of_ne hne _ _))).elim
 
-private theorem range_incl [Nonempty ι] : range (incl p) = {centre p}ᶜ := by
+/-- The punctured arms cover exactly the complement of the centre. -/
+theorem range_incl [Nonempty ι] : range (incl p) = {centre p}ᶜ := by
   ext f
   constructor
   · rintro ⟨⟨i, x⟩, rfl⟩ he
@@ -139,7 +140,8 @@ theorem preconnectedSpace [Nonempty ι] [PreconnectedSpace K] : PreconnectedSpac
 
 variable [Uncountable ι] [SeparableSpace K]
 
-private theorem fixes_centre (hn : ∀ i, ¬IsOpen ({p i} : Set K))
+/-- Every homeomorphism fixes the centre if all the attaching points are nonisolated. -/
+theorem fixes_centre (hn : ∀ i, ¬IsOpen ({p i} : Set K))
     (e : Space p ≃ₜ Space p) : e (centre p) = centre p := by
   by_contra he
   let U (i : ι) := range (fun x : ↥({p i}ᶜ : Set K) ↦ arm p i x.val)

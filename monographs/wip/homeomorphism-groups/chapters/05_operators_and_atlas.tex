@@ -4,7 +4,13 @@
 Of the \HomeoZfcCount\ realised profiles, \HomeoConstructionCount\ are represented
 by named spaces or combinations of them. We describe how to recover information
 about $\Homeo(X)$ from the ingredients of these constructions. The remaining
-\HomeoSolutionCount\ witnesses are indexed by their existence theorems in the appendix.
+\HomeoSolutionCount\ use spaces supplied by existence theorems. For example,
+a positive answer to an existence question about a connected space $Y$
+can also settle a question about a disconnected space. If $D$ consists of
+two discrete points, then $D\times Y$ consists of two clopen copies of
+$Y$. The interchange destroys the homeomorphism fixed-point property,
+while each homeomorphism of the product must permute the two components
+when $Y$ is nonempty.
 
 \section{Operator Transfers for Homeomorphism Groups}
 
@@ -67,6 +73,35 @@ $\mathrm{SLH}$ space is $\mathrm{SLH}$ by the disjoint sum description. For coun
 powers $X^{\omega}$, a nonempty factor with a nontrivial symmetry yields $\neg\mathrm{Rig}$,
 while coordinate permutations immediately yield $\neg\mathrm{FinH}$, $\neg\mathrm{CntH}$,
 $\neg\mathrm{AbH}$, and $\neg\mathrm{TorH}$ as soon as $|X| \ge 2$.
+
+\subsection{Recovering a factor}
+
+The compact-open group property passes to each factor of a nonempty
+product, even without separation hypotheses. The key is continuity of
+$g\mapsto 1_X\times g$ for the compact-open topologies. Suppose
+$(1_X\times g)[K]\subseteq U$ for compact $K$ and open $U$.
+Cover this image by finitely many rectangles $A_i\times B_i\subseteq U$,
+$i\in I$. For each $J\subseteq I$, put
+\[
+ C_J=\pi_Y\bigl[K\cap((X\setminus\bigcup_{i\notin J} A_i)\times Y)\bigr].
+\]
+These sets are compact. Impose the finitely many tests
+$g'[C_J]\subseteq\bigcup_{i\in J} B_i$, all satisfied by $g$.
+For $(x,y)\in K$, use $J=\{i:x\in A_i\}$ to see that $(x,g'(y))\in U$.
+Restriction to a fixed copy of $Y$ followed by projection gives a
+continuous left inverse. Thus composition and inversion restrict to
+continuous operations on $\Homeo(Y)$.
+
+Suppose also that $X$ is rigid and every continuous map $X\to Y$ is
+constant. This happens, for example, if some point of $X$ has only
+dense neighbourhoods and $Y$ is Hausdorff. Each homeomorphism of
+$X\times Y$ maps each fibre over $Y$ into a fibre. Applying this to
+the inverse as well gives a permutation of fibres. Its restriction to
+a fibre must preserve the $X$-coordinate by rigidity. Consequently all
+homeomorphisms have the form $1_X\times g$, and the two homeomorphism
+groups are isomorphic with their compact-open topologies. In particular,
+one can vary separation, compactness and separability while keeping the
+same group and the same fixed-point behaviour.
 
 \section{Atlas of Landmark Spaces}
 
@@ -203,3 +238,45 @@ which is the identity by rigidity. It follows that the two deleted
 points coincide and the homeomorphism fixes the component pointwise.
 Hence the entire bouquet is rigid. Its nonseparability gives
 $\mathrm{CDH}$ vacuously.
+
+\section{Repeating a puncture}
+
+Take two or three copies at each height in the metric bouquet above.
+A homeomorphism can now permute the copies at any one height.
+Every family of such permutations acts by an isometry, and the extension
+argument on punctured components rules out further motions. The resulting
+group is the product of continuum many copies of the symmetric group on
+two or three letters. In both cases every element has finite order,
+although the group is uncountable. Repeating the puncture at just one
+height instead gives a finite group.
+
+For the compact version take the one-point compactification of the sum of
+the punctured copies. With continuum many heights the point at infinity
+is again distinguished by the absence of a separable neighbourhood.
+Independent permutations extend across this point. The compact and metric
+constructions thus separate compactness from the choice between the
+abelian and nonabelian permutation groups.
+
+\section{A discontinuity at the cofinite point}
+
+Let $X$ be a homogeneous zero-dimensional Hausdorff space containing
+an infinite compact set $L$ but having no compact neighbourhoods.
+The rationals give an example. Adjoin a point $p$ with the cofinite
+neighbourhoods. We show that composition fails to be continuous at
+the identity on the resulting homeomorphism group.
+
+Choose a nonempty clopen set $B$ disjoint from $L$. Consider finitely
+many compact-open tests $h[K]\subseteq U$ at the identity. We use motions
+of $X$ extended by fixing $p$. For tests with $p\in K$, fixing the finite
+complement of $U$ suffices. Write $F$ for the union of these complements
+and $C$ for its union with the other compact test sets.
+
+Choose $x\in L\setminus F$. In a small open neighbourhood $V$ of $x$
+missing $F$, each remaining test either has domain disjoint from $V$
+or has target containing $V$. Move $x$ within $V$ to a point outside $C$,
+and then move that point within $X\setminus C$ into $B\setminus C$.
+Both choices are possible since compact sets have empty interior.
+For a motion inside an open set, take a homeomorphism carrying the
+first point to the second and interchange a small clopen neighbourhood
+with its disjoint image inside the given set. Both motions meet all
+the tests, yet the composite fails $h[L]\subseteq X\setminus B$.

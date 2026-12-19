@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from topology_by_example.content import load_content, parse_expr, space_requirements
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
 from topology_by_example.slices import slice_problems
-from topology_by_example.sparse_studies import solution_id
+from topology_by_example.sparse_studies import solution_id, solution_ids
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "homeomorphism-groups"
@@ -266,7 +266,8 @@ def generate_meta(m: dict, n_open: int) -> str:
     n_cands = len(m["candidate_patterns"])
     n_zfc = len(m["witnesses"])
     n_unres = n_cands - n_zfc
-    n_solutions = sum(solution_id(w["recipe"]) is not None for w in m["witnesses"])
+    n_direct = sum(solution_id(w["recipe"]) is not None for w in m["witnesses"])
+    n_solutions = sum(bool(solution_ids(w["recipe"])) for w in m["witnesses"])
     return "\n".join([
         "% Auto-generated from monograph.yaml and the projected study",
         f"\\newcommand{{\\MonographSeriesHeader}}{{{series} --- Work in Progress}}",
@@ -280,6 +281,8 @@ def generate_meta(m: dict, n_open: int) -> str:
         f"\\newcommand{{\\HomeoZfcCount}}{{{n_zfc:,}}}",
         f"\\newcommand{{\\HomeoConstructionCount}}{{{n_zfc - n_solutions:,}}}",
         f"\\newcommand{{\\HomeoSolutionCount}}{{{n_solutions:,}}}",
+        f"\\newcommand{{\\HomeoDirectCount}}{{{n_direct:,}}}",
+        f"\\newcommand{{\\HomeoNestedCount}}{{{n_solutions - n_direct:,}}}",
         f"\\newcommand{{\\HomeoOpenCount}}{{{n_open:,}}}",
         f"\\newcommand{{\\HomeoUnassignedCount}}{{{n_unres - n_open:,}}}",
         f"\\newcommand{{\\HomeoUnresCount}}{{{n_unres:,}}}",
@@ -593,7 +596,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified $T_0$ homeomorphism-group profiles in this study. A linked problem number identifies a proved existence statement supplying all the indicated signs. Each 23-bit string records truth values in the canonical property order of Table~\\ref{{tab:homeo-property-coverage}}, grouped into the four thematic blocks ($6 + 7 + 3 + 7$).",
+        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified $T_0$ homeomorphism-group profiles in this study. A linked number stands for a space supplied by a proved existence theorem. In a sum or product its properties apply to the indicated factor. Each 23-bit string records truth values in the canonical property order of Table~\\ref{{tab:homeo-property-coverage}}, grouped into the four thematic blocks ($6 + 7 + 3 + 7$).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{6.2cm}@{}}",
