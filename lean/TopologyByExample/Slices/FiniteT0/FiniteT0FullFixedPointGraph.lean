@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Girth
 public import Mathlib.Combinatorics.SimpleGraph.Metric
-public import TopologyByExample.Wip.FiniteT0FullFixedPointCrown
+public import TopologyByExample.Slices.FiniteT0.FiniteT0FullFixedPointCrown
 
 /-!
 # Shortest cycles of the minimal-point graph and the fixed-point property
