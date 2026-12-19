@@ -1649,6 +1649,16 @@ and `Proper/LaverSlalomSequence` give pure decision, simultaneous pruning
 at all nodes and localization of sequences of finite choices for one step
 of Laver forcing.
 
+`Forcing/Laver/TailLocalization` proves the Laver property relative to
+any intermediate stage of the countable support iteration. For a real
+of the final extension and a bound in the earlier extension, an earlier
+sequence of finite sets captures every value below or equal to its bound.
+One real in the original ground model bounds the sizes of these sets.
+The proof combines fusion on countably many coordinates with a finite
+list of possibilities at each protected level. `Laver/Prefix` keeps these
+possibilities available densely below the earlier restriction, and
+`Laver/Extract` makes the sequence of choices in that extension.
+
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
 ground sets. `Forces.lean` transports forced membership by partial
 renamings. `Delta.lean` proves the countable Δ-system theorem inside
