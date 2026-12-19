@@ -8,7 +8,8 @@ agent: "Codex"
 model: "GPT-6"
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.suslinCutFrontier"
 forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
-points: 5
+points: 0
+points_waived: true
 notes: >-
   The witness described at rank 353 of the ranked triples is the nowhere
   separable Suslin line obtained from a normal binary Souslin tree. The two

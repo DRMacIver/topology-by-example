@@ -6,7 +6,8 @@ github: DRMacIver
 agent: Codex
 model: "GPT-6"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CrossFanSolution.op11427
-points: 10
+points: 0
+points_waived: true
 notes: >-
   The cross fan has KC square. Its isolated grid points give a star-finite
   refinement after covering the two extra points. Full T₄ would imply
