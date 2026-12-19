@@ -1834,6 +1834,30 @@ out finitely generated total homology. If all the fundamental groups
 are finite, rational homology vanishes in positive degrees, so the
 integral homology cannot be torsion-free either.
 
+## Strong Choquet plays at cardinality $\aleph_1$
+
+On the theory at `96e5e2394` the [two implications](aleph-choquet.txt)
+cut 480 of 67,860 maximum cubes. Each cuts 360 cubes and 240 are common
+to both. The [saved cube](cube-96e5e2394.json) loses $3/64$ of its
+assignments. Each affected cube still contains a surviving face of
+dimension 39. The other 67,380 cubes keep the maximum dimension at 40.
+
+Counting overlaps only once, the union of the original maximum cubes
+contains 2,299,413,821,128,704 assignments, of which 2,297,674,359,373,824
+still satisfy the strengthened theory. The union of the surviving
+maximum cubes contains 2,243,751,044,972,544 assignments. The full ZFC
+count falls from 2,924,316,524,609,272,773 to 2,921,851,831,721,301,787
+(0.001216 effective bits).
+
+The common idea is to play open neighbourhoods way below the opponent's
+moves. In a coherent core-compact $d$-space of size $\aleph_1$,
+a play with empty intersection forces all replies to be dense in some
+one of them, ruling out the [Baire case](../../content/theorems/aleph-one-baire-coherent-core-compact-choquet.md).
+Such a play would also make every union of finite selections from the
+replies compact. In a [$k$-Menger space](../../content/theorems/aleph-one-k-menger-coherent-core-compact-choquet.md)
+some reply would then lie in a compact set, ruling out nowhere local
+compactness.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1904,6 +1928,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fini
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-curve-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/order-two-refinements.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-fundamental-homology.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-choquet.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
