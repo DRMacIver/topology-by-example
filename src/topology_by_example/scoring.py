@@ -59,7 +59,7 @@ import math
 import re
 import warnings
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -483,7 +483,11 @@ def capture_bounds_snapshot(
     values are added.
     """
     _parse_iso_date(date, field_name="snapshot.date")
+    from .profile_clauses import irredundant_prefix
+
     th = extract_theory_cnf(c)
+    # An equivalent small CNF is much cheaper for repeated model counts.
+    th = replace(th, zfc_clauses=irredundant_prefix(th.zfc_clauses))
     rows_cache: SpaceRowCache = precompute_space_rows(c)
     with OperatorEngine(c, th) as eng:
         main_props = tuple(sorted(pid for pid, p in c.properties.items() if p.main))
@@ -495,6 +499,7 @@ def capture_bounds_snapshot(
             engine=eng,
             space_rows=rows_cache,
             run_symbolic_reductions=True,
+            count_strata=False,
             run_unary_and_sum_closure=include_closure,
             run_profile_families=include_closure,
             closure_cap=closure_cap,
@@ -536,6 +541,7 @@ def capture_bounds_snapshot(
                 engine=eng,
                 space_rows=rows_cache,
                 run_symbolic_reductions=True,
+                count_strata=False,
                 run_unary_and_sum_closure=False,
                 run_profile_families=include_closure,
             )

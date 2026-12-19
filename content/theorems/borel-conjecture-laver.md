@@ -4,7 +4,7 @@ kind: general
 status: lean
 lean: TopologyByExample.Forcing.borelIn_laver
 references:
-  - {source: laver-1976-consistency-borel-conjecture, locator: 'pp. 152–168', note: 'iteration of Laver forcing and the proof of consistency'}
+  - {source: laver-1976-borel, locator: 'pp. 152–168', note: 'iteration of Laver forcing and the proof of consistency'}
 ---
 ## Statement
 

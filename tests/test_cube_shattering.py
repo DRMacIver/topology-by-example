@@ -13,6 +13,29 @@ spec = spec_from_file_location(
 search = module_from_spec(spec)
 spec.loader.exec_module(search)
 
+itemsets_spec = spec_from_file_location("cube_itemsets", Path(search.__file__).with_name("itemsets.py"))
+itemsets = module_from_spec(itemsets_spec)
+itemsets_spec.loader.exec_module(itemsets)
+
+
+def test_rule_ranking_prefers_breadth_then_loss(tmp_path):
+    path = tmp_path / "cubes.jsonl"
+    path.write_text(
+        '{"true":["b","d","e"],"free":["a","c"]}\n'
+        '{"true":["e"],"free":["a","c"]}\n'
+        '{"true":[],"free":["b","d"]}\n',
+        encoding="utf-8",
+    )
+    census = itemsets.Census.read(path, list("abcde"))
+    ranked = census.rank(["b => ~e", "a => ~c", "a => a", "e => ~a"])
+    assert [(r["rule"], r["cubes_cut"], r["mean_loss"]) for r in ranked] == [
+        ("e => ~a", 2, "1/2"),
+        ("a => ~c", 2, "1/4"),
+        ("b => ~e", 1, "1"),
+        ("a => a", 0, None),
+    ]
+    assert [r["fixed_contradictions"] for r in ranked] == [0, 0, 1, 0]
+
 
 def test_full_projection_does_not_give_a_strong_cube():
     # Either bit can vary if the other follows it, but neither can vary alone.

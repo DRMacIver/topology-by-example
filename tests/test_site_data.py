@@ -335,6 +335,16 @@ def test_sparse_study_explains_the_verification_boundary(built):
 
 
 @pytest.mark.integration
+def test_sparse_named_witnesses_link_to_their_solution_proofs(built):
+    site = built.site
+    page = (built.out / site.page_path("slice", "homeomorphism-groups")).read_text()
+    for number in (5698, 5700, 5724):
+        key = f"TBE-OP-{number}"
+        entry = site.catalogue.by_id[key]
+        assert f'{entry.page_path}">' in page and f'({key})</a>' in page
+
+
+@pytest.mark.integration
 def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() if not st.ambient for p in st.properties} <= set(c.main_properties)
@@ -677,6 +687,7 @@ def test_cardinal_functions(built):
     assert t.unfloored["empty-space"].values == dict.fromkeys(t.functions, 0)
     assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
     assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
+    assert t.unfloored["disc-face-space"].parameters == (84, 84, 27, 15, 42, 15)
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
     assert t.unfloored["nonzero-sign-triples"].parameters == (26, 26, 8, 6, 12, 6)
     assert t.unfloored["antipodal-sign-triples"].parameters == (13, 13, 4, 3, 6, 3)

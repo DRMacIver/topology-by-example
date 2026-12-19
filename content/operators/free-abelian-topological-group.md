@@ -29,3 +29,12 @@ On a completely regular space, $A(X)$ and the
 [free topological group](free-topological-group.md)
 [are Lindelöf under the same condition](../theorems/free-groups-and-pointwise-tightness.md),
 namely that every finite power of $X$ is Lindelöf.
+
+For Tychonoff $X$, $A(X)$ has a
+[countable network](../theorems/free-abelian-topological-group-countable-network.md)
+exactly when $X$ does, and the same holds for
+[separability](../theorems/free-abelian-topological-group-separable.md).
+As soon as $X$ has a nonisolated point, $A(X)$ is
+[meagre](../theorems/free-abelian-topological-group-baire.md),
+[has no countable local base](../theorems/free-abelian-topological-group-first-countable.md)
+and [has no compact neighbourhood](../theorems/free-abelian-topological-group-locally-compact.md).
