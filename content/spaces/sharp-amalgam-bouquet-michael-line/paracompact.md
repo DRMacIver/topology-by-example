@@ -18,7 +18,9 @@ collars $G_j = C(U_{b(j)}, W_j)$ form a locally finite family.
 member of the cover. These form a discrete family.
 
 *The rest.* Shrink the sets $G_j$ and $\pi^{-1}(U_k)$ to open sets whose closures lie inside them and
-which still cover $B \cup K$. Each $\iota_b(Y \setminus P)$ is metrizable, hence paracompact, so it has a
+which still cover $B \cup K$: shrink the cover $(W_j)$ of the paracompact Hausdorff, hence normal,
+space $B$, and the sets $U_{b(j)}$ and $U_k$ in $Y$; the closure of a collar $C(U', W')$ with
+$\overline{U'} \subseteq U_{b(j)}$ and $\overline{W'} \subseteq W_j$ lies in $G_j$. Each $\iota_b(Y \setminus P)$ is metrizable, hence paracompact, so it has a
 locally finite open cover refining the given one; remove from its members the closure of the union of the
 shrunken sets.
 

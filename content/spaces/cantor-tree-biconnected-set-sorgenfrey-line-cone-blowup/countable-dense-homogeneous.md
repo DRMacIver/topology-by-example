@@ -5,7 +5,7 @@ lean: TopologyByExample.LiphamCone.SorgenfreyCone.not_countableDenseHomogeneousS
 ---
 ## Proof
 
-Let $f$ be a point of the Sorgenfrey line summand. No open neighbourhood of $f$ is metrizable:
+Let $f$ be a point of the Sorgenfrey line $F$. No open neighbourhood of $f$ is metrizable:
 it contains an interval $[a, b)$, which is separable but not second countable.
 
 Consequently the point $z = (p, (f, 1))$ has no metrizable open neighbourhood in $X$, since $\Phi$ is a

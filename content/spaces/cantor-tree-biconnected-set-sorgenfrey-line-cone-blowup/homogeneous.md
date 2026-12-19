@@ -8,7 +8,7 @@ lean: TopologyByExample.LiphamCone.SorgenfreyCone.not_homogeneousSpace
 Every point of $G$ has the metrizable open neighbourhood $G$. We find a point of $\Phi$ with no
 metrizable open neighbourhood.
 
-Let $f$ be a point of the Sorgenfrey line summand. No open neighbourhood of $f$ is metrizable:
+Let $f$ be a point of the Sorgenfrey line $F$. No open neighbourhood of $f$ is metrizable:
 it contains an interval $[a, b)$, which is separable but not second countable.
 
 Consequently the point $z = (p, (f, 1))$ of $\Phi$ has no metrizable open neighbourhood $U$ in $X$, for

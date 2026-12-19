@@ -7,7 +7,7 @@ lean: TopologyByExample.LiphamConeCorkscrew.CorkscrewCone.not_countableDenseHomo
 
 Let $f$ be the remaining ideal end of the corkscrew. No open neighbourhood $W$ of $f$ is
 completely regular, hence none is metrizable. Suppose that $W$ were. The corkscrew is regular and
-Hausdorff, so $f$ has a neighbourhood $N$ whose closure lies in $W$ and which misses some
+the full corkscrew is Hausdorff, so $f$ has an open neighbourhood $N$ whose closure lies in $W$ and which misses some
 neighbourhood, in the full corkscrew, of the deleted end. Complete regularity of $W$ gives a continuous
 function on $W$ that vanishes at $f$ and equals $1$ outside $N$; give it the value $1$ everywhere else,
 including at the deleted end. The result is a continuous function on the full corkscrew separating its
