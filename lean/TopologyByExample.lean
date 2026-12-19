@@ -2307,7 +2307,6 @@ public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
 public import TopologyByExample.Theorems.RationalProducts
 public import TopologyByExample.Theorems.SemiregularStabilizers
-public import TopologyByExample.Theorems.TrivialStabilizers
 public import TopologyByExample.Theorems.StrongLocalComponents
 public import TopologyByExample.Theorems.StrongLocalCones
 public import TopologyByExample.Theorems.StrongLocalConnected
@@ -3356,6 +3355,7 @@ public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TripleCW
+public import TopologyByExample.Theorems.TrivialStabilizers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoDiscreteLayers
 public import TopologyByExample.Theorems.UltraHomotopy
