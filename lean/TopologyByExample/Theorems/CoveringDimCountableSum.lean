@@ -225,7 +225,7 @@ theorem coveringDimLe_range {Y : Type*} [TopologicalSpace Y] {f : Y → X} (hf :
   coveringDimLe_of_isClosedEmbedding (hf.toHomeomorph.symm.isClosedEmbedding) h
 
 /-- Zero-dimensionality passes to images under embeddings. -/
-theorem zeroDimensionalSpace_image {Y : Type*} [TopologicalSpace Y] {f : Y → X}
+theorem zeroDimensionalSpace_image_of_isEmbedding {Y : Type*} [TopologicalSpace Y] {f : Y → X}
     (hf : IsEmbedding f) {Z : Set Y} [ZeroDimensionalSpace Z] : ZeroDimensionalSpace (f '' Z) := by
   have e : Z ≃ₜ f '' Z :=
     ((hf.comp IsEmbedding.subtypeVal).toHomeomorph).trans

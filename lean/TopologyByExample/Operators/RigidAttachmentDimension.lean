@@ -134,9 +134,10 @@ theorem countableDimensionalSpace [CountableDimensionalSpace K] :
   have hC : ∀ c, ZeroDimensionalSpace (C c) := by
     rintro (j | ⟨n, j⟩)
     · have := hAzd j
-      exact PolishSpaces.zeroDimensionalSpace_image isClosedEmbedding_baseIncl.isEmbedding
+      exact PolishSpaces.zeroDimensionalSpace_image_of_isEmbedding
+        isClosedEmbedding_baseIncl.isEmbedding
     · have := hBzd n j
-      exact PolishSpaces.zeroDimensionalSpace_image (isEmbedding_fiberIncl n)
+      exact PolishSpaces.zeroDimensionalSpace_image_of_isEmbedding (isEmbedding_fiberIncl n)
   have hCcov : ∀ x, ∃ c, x ∈ C c := by
     intro x
     obtain ⟨k, hk⟩ := mem_piece x
