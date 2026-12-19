@@ -9,7 +9,7 @@ priority clashes, and merge them into one unified pull request on top of the lat
 1. Fetch the latest `origin/main` and list all open PRs:
    ```sh
    git fetch origin
-   gh pr list --state open --limit 100 \
+   gh pr list --state open --limit 1000 \
      --json number,title,isDraft,author,createdAt,headRefName,headRefOid,mergeable,statusCheckRollup,url
    ```
 2. Exclude draft PRs (`isDraft: true`) and sort the remaining non-draft PRs in **chronological order of
@@ -19,7 +19,10 @@ priority clashes, and merge them into one unified pull request on top of the lat
    ```sh
    git fetch origin pull/<N>/head:pr-<N> ...
    ```
-4. Inspect commit counts, file overlaps across open PRs, and file overlaps with `origin/main` since each PR's
+4. Verify each fetched SHA against `headRefOid` and check for stacked heads with
+   `git merge-base --is-ancestor`. Review shared commits once. Recheck the heads before merging and
+   never close a PR whose current head is missing from the merged history.
+5. Inspect commit counts, file overlaps across open PRs, and file overlaps with `origin/main` since each PR's
    `merge-base`:
    - `git merge-base origin/main pr-<N>`
    - `git diff --name-only <base>..pr-<N>` vs `git diff --name-only <base>..origin/main`
@@ -118,15 +121,14 @@ verification run in parallel:
 3. **Do not** run `gh pr merge --auto`: because the repository ruleset / branch protection on `main` is
    disabled, `--auto` merges immediately without waiting for CI. Leave the unified PR open while CI and local
    verification run, and merge it manually once all checks are green (Section 7).
-4. Cancel any in-progress or queued GitHub Actions workflow runs on the superseded PR branches so they do not
-   compete for runners with the unified PR:
+4. Cancel only superseded pull-request Checks runs. Branch names can coincide across forks.
+   For each included PR, use its reviewed head SHA and verify the PR number in the run details
+   before cancelling. Leave unrelated workflows and runs for newer commits alone.
    ```sh
-   for branch in <superseded-head-branches>; do
-     for run_id in $(gh run list --branch "$branch" --status in_progress --json databaseId --jq '.[].databaseId') \
-                   $(gh run list --branch "$branch" --status queued --json databaseId --jq '.[].databaseId'); do
-       gh run cancel "$run_id"
-     done
-   done
+   gh run list --workflow Checks --event pull_request --commit "$sha" --json databaseId,status,url
+   gh api "repos/{owner}/{repo}/actions/runs/$run_id" --jq '.pull_requests[].number'
+   # Only for a confirmed match still queued or in progress
+   gh run cancel "$run_id"
    ```
 
 ## 6. Run the full local verification suite in parallel with CI
