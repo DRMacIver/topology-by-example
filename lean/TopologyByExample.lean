@@ -1788,6 +1788,10 @@ public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.Torus
+public import TopologyByExample.Spaces.TowerChoices
+public import TopologyByExample.Spaces.TowerFan
+public import TopologyByExample.Spaces.TowerFusion
+public import TopologyByExample.Spaces.TowerRecursion
 public import TopologyByExample.Spaces.TowerSeqGraph
 public import TopologyByExample.Spaces.TraceCodeSpace
 public import TopologyByExample.Spaces.TreeIncidence
