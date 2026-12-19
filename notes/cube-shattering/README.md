@@ -1882,6 +1882,30 @@ sets. The [sequence argument](../../content/theorems/aleph-one-way-below-stabili
 forces the closed sets to stabilise in the shrinking neighbourhoods.
 This contradicts the failure of the basis condition.
 
+## Pointed contractions and the return to dimension 41
+
+The [five implications](pointed-contractions.txt) halve every one of
+the 67,140 maximum cubes at `68881dfba`. As in the
+[saved example](cube-68881dfba.json), every cube fixes nonemptiness
+and failure of contractibility. A contraction fixing each prescribed
+point would in particular [give a contraction](../../content/theorems/nonempty-pointed-contractions-contractible.md).
+The remaining half of each cube is intact.
+
+The new maximum is **41**. Forcing pointed contractions gives maximum
+dimension 34. Requiring the coordinate to be free gives maximum dimension
+35, computed by deleting that literal in both signs from all clauses
+while keeping the coordinate. If it is fixed false, releasing it in
+the old theory gives a strong cube one dimension larger, since the old
+clauses never mention it. Thus the **67,140** surviving faces are
+exactly the new maxima. Their union has **4,413,285,055,070,208**
+assignments, down from 8,826,570,110,140,416.
+
+The full ZFC count goes from 9,356,728,644,427,249,776 to
+4,681,717,051,332,456,614 (0.998966 effective bits). Each assignment
+to the other coordinates allowed by the old theory still has at least
+one extension. Exactly 3,352,729,118,831,726 have two. This large change
+measures how much freedom disappears from a newly introduced coordinate.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1954,6 +1978,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orde
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-fundamental-homology.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-choquet.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/hausdorff-layers-weight.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pointed-contractions.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
