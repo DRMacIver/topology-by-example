@@ -31,27 +31,31 @@ namespace TopologyByExample
 
 variable {X : Type*} [TopologicalSpace X] {U : Set (Set X)}
 
-/-- In every open region some refining cover meets a smaller open region
-in just finitely many members. -/
-private theorem finiteMeeting_region [BaireSpace X] {V : ℕ → Set (Set X)}
+/-- In every nonmeagre open region some refining cover meets a smaller
+open region in just finitely many members. -/
+theorem finiteMeeting_region {V : ℕ → Set (Set X)}
     (hv : ∀ n, OpenRefinement U (V n))
     (hf : ∀ x, ∃ n, {v ∈ V n | x ∈ v}.Finite)
-    {O : Set X} (ho : IsOpen O) (hne : O.Nonempty) :
+    {O : Set X} (ho : IsOpen O) (hm : ¬ IsMeagre O) :
     ∃ n W, IsOpen W ∧ W.Nonempty ∧ W ⊆ O ∧ {v ∈ V n | (W ∩ v).Nonempty}.Finite := by
   classical
   let F (p : ℕ × ℕ) := {x : X | ∃ s : Finset (Set X),
     s.card = p.2 ∧ ∀ v, v ∈ s ↔ v ∈ V p.1 ∧ x ∈ v}
-  have hc : ⋃ p, closure (F p) = univ := by
-    refine eq_univ_of_forall fun x ↦ ?_
+  have hc : O ⊆ ⋃ p, O ∩ F p := by
+    intro x hx
     obtain ⟨n, h⟩ := hf x
-    exact mem_iUnion.mpr ⟨(n, h.toFinset.card), subset_closure ⟨h.toFinset, rfl,
-      fun _ ↦ h.mem_toFinset⟩⟩
-  obtain ⟨y, hyo, hy⟩ :=
-    (dense_iUnion_interior_of_closed (fun _ ↦ isClosed_closure) hc).inter_open_nonempty O ho hne
-  obtain ⟨p, hyp⟩ := mem_iUnion.mp hy
+    exact mem_iUnion.mpr ⟨(n, h.toFinset.card), hx, h.toFinset, rfl,
+      fun _ ↦ h.mem_toFinset⟩
+  obtain ⟨p, y, hy⟩ : ∃ p, (interior (closure (O ∩ F p))).Nonempty := by
+    by_contra! h
+    exact hm ((isMeagre_iUnion fun p ↦
+      IsNowhereDense.isMeagre (s := O ∩ F p) (h p)).mono hc)
+  obtain ⟨z, hz, hzo, -⟩ := mem_closure_iff.mp (interior_subset hy)
+    _ isOpen_interior hy
+  have hyp := interior_mono (closure_mono (inter_subset_right (s := O) (t := F p))) hz
   let G := O ∩ interior (closure (F p))
   have hg : IsOpen G := ho.inter isOpen_interior
-  obtain ⟨x, hxg, s, hs, hmem⟩ := mem_closure_iff.mp (interior_subset hyp) G hg ⟨hyo, hyp⟩
+  obtain ⟨x, hxg, s, hs, hmem⟩ := mem_closure_iff.mp (interior_subset hyp) G hg ⟨hzo, hyp⟩
   let W := G ∩ ⋂ v ∈ s, v
   have hw : IsOpen W := hg.inter
     (isOpen_biInter_finset fun v h ↦ (hv _).isOpen v ((hmem v).mp h).1)
@@ -114,7 +118,8 @@ theorem weaklyLindelof_of_pseudocompact_submetacompact [SubmetacompactSpace X] :
   have : Countable S := hct.to_subtype
   refine ⟨range f, range_subset_iff.mpr hu, countable_range _, dense_iff_inter_open.mpr ?_⟩
   intro O hO hn
-  obtain ⟨n, W, hw, hwne, hwo, hwf⟩ := finiteMeeting_region hv hf hO hn
+  obtain ⟨n, W, hw, hwne, hwo, hwf⟩ :=
+    finiteMeeting_region hv hf hO (not_isMeagre_of_isOpen hO hn)
   obtain ⟨v, hvs, hv', x, hx, hxv⟩ := hs n W hw hwne hwf
   let i : S := ⟨v, mem_iUnion.mpr ⟨n, hvs, hv'⟩⟩
   exact ⟨x, hwo hx, mem_sUnion.mpr ⟨f i, mem_range_self _, hfu i hxv⟩⟩
