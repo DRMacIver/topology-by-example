@@ -1090,6 +1090,7 @@ public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.DimensionCardinality
 public import TopologyByExample.Theorems.DispersionCardinality
+public import TopologyByExample.Theorems.DimensionOneTorsion
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
 public import TopologyByExample.Theorems.ExtremalCellularity

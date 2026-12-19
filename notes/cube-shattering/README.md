@@ -1625,6 +1625,26 @@ With countably many orbits, countable π-character then gives
 [Local covering conditions](../../content/theorems/abelian-torsion-spread-relative-lindelof-neighbourhoods.md)
 give Lindelöfness by the same orbit argument.
 
+## Dimension one and torsion
+
+The [nineteen implications](dimension-one-fundamental-groups.txt) reduce the
+full ZFC count on `2c9c1b8af` (#1171) from 4,232,154,132,942,873,403 to
+4,156,114,619,440,787,899. This removes 1.79671% of the assignments
+(0.026157 effective bits). All 67,860 maximum cubes of dimension 40 survive.
+
+For [dimension at most one](../../content/theorems/dimension-one-refined-path-torsion.md)
+we need only three chains in the periodic comparison. A path joining a
+vertex to its translate gives a cycle on summing over the cyclic group.
+Simple connectivity of the path cover makes that cycle a boundary, and
+a refinement of multiplicity at most two makes the degree-two comparison
+vanish. There is also a [based loop version](../../content/theorems/dimension-one-separated-specialisations.md)
+using separation of closed specialisations.
+
+As a sensitivity check, adjoining the clauses on the integration branch
+at `0f53b4391` to both counts gives 3,719,387,824,410,739,807 before and
+3,653,451,660,590,299,213 after (0.025805 bits). All 67,320 maximum cubes
+in that comparison survive too.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1684,6 +1704,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cell
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pi-bases-and-extent.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/density-and-measurable-bounds.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/periodic-translates.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-one-fundamental-groups.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
