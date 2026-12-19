@@ -353,6 +353,7 @@ public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.CoverRefinementRetracts
 public import TopologyByExample.Operators.DecoratedSuspension
 public import TopologyByExample.Operators.DecoratedSuspensionCDH
+public import TopologyByExample.Operators.DenseAttachment
 public import TopologyByExample.Operators.DiscreteProductTransfers
 public import TopologyByExample.Operators.DiscreteProductTransfers.Records
 public import TopologyByExample.Operators.DuplicateTransfers

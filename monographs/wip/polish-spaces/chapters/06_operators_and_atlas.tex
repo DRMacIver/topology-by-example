@@ -977,6 +977,43 @@ A wedge of a nonempty Polish space with $T$ is nonrigid and is contractible when
 the other summand is contractible. If both summands are nowhere locally
 compact, the wedge remains nowhere locally compact.
 
+\subsection{Repeated dense attachment}
+
+Let $X$ and $T$ be nondegenerate Polish spaces. Choose a sequence
+$(x_k)$ dense in $X$ and a point $t$ of $T$. Put $d_{2k}=d_{2k+1}=x_k$.
+In $X\times T^{\N}$ form the closed subspace $\mathcal D(X,T)$ of pairs
+$(x,z)$ satisfying
+\[
+  z_n\ne t\ \Longrightarrow\
+  x=d_n\quad\text{and}\quad z_m=t\text{ for all }m\ne n.
+\]
+The copy of $X$ with all coordinates equal to $t$ is the core. Each
+index gives a leaf homeomorphic to $T$, with coordinate $n$ free over
+$d_n$. The leaves in each pair may be exchanged, so the result is
+nonrigid. Every nonempty open set meets a leaf by density of the roots.
+If $T$ is nowhere locally compact, a compact neighbourhood would project
+onto a compact set containing an open subset of a leaf. Thus the
+attachment is nowhere locally compact as well.
+
+Suppose $T$ has the fixed-point property. So does the attachment exactly
+when $X$ does. The core is a retract, giving necessity. Conversely, let
+$f$ be a continuous self-map. Restrict $f$ to the core and project back to obtain
+a fixed point $x$ of this composite. If $f$ moves $x$, its image lies
+off the root in a leaf attached at $x$. Restrict $f$ to that leaf and
+project onto its varying coordinate. The resulting self-map of $T$ moves
+$t$, so it has a fixed point different from $t$. The corresponding
+coordinate determines the entire point of the attachment, which must
+therefore be fixed by $f$.
+
+When $\dim T\le1$, the countable closed cover by the core and leaves
+preserves the four dimension bounds from dimension at most one through
+weak infinite dimension. Each of these bounds passes back to the closed
+core. In particular, attaching the complete rationally branching tree
+to the Hilbert cube gives a nowhere locally compact example with the
+fixed-point property which is strongly infinite-dimensional. The
+pointed contractions of the tree deform this attachment onto its core
+by applying the same contraction in every leaf coordinate.
+
 \subsection{A Peano continuum containing Pol's compactum}
 
 A different extension of Pol's compactum gives a locally connected
