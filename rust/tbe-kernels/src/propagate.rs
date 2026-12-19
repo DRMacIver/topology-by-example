@@ -15,6 +15,11 @@ use std::cmp::Ordering;
 /// The number of statuses (`content.STATUSES`).
 pub const N_STATUS: usize = 3;
 
+/// In a clause's state during propagation: the bit that says it is satisfied or blocked. The
+/// rest counts its literals not known false, so a clause has at most `COUNT` literals.
+const DONE: u16 = 1 << 15;
+const COUNT: u32 = (DONE - 1) as u32;
+
 /// A set of ground clauses, prepared once and propagated from many sets of facts.
 #[derive(Clone, Debug)]
 pub struct ClauseSet {
@@ -41,10 +46,12 @@ pub struct ClauseSet {
     has_deferred: bool,
     /// per key: its occurrences (clause, value), in clause order, one per occurrence
     occ_start: Vec<u32>,
-    occ_clause: Vec<u32>,
-    occ_val: Vec<bool>,
-    /// per (level, phase): which clauses are blocked before any value is known
-    phase_blocked: Vec<Vec<bool>>,
+    /// (each occurrence as twice its clause, plus one where the literal is positive)
+    occ: Vec<u32>,
+    /// per clause: its number of literals (the state every propagation starts from)
+    len_state: Vec<u16>,
+    /// per (level, phase): the same, with `DONE` on the clauses blocked before any value is known
+    phase_state: Vec<Vec<u16>>,
 }
 
 /// The result of [`ClauseSet::propagate`].
@@ -133,27 +140,32 @@ impl ClauseSet {
         }
         let occ_start = counts.clone();
         let mut fill = counts;
-        let mut occ_clause = vec![0u32; lit_key.len()];
-        let mut occ_val = vec![false; lit_key.len()];
+        if n_clauses >= 1 << 31 || clause_start.windows(2).any(|w| w[1] - w[0] > COUNT) {
+            return Err("too many clauses, or a clause with too many literals".into());
+        }
+        let mut occ = vec![0u32; lit_key.len()];
         for j in 0..n_clauses {
             for l in clause_start[j] as usize..clause_start[j + 1] as usize {
                 let k = lit_key[l] as usize;
                 let at = fill[k] as usize;
-                occ_clause[at] = j as u32;
-                occ_val[at] = lit_val[l];
+                occ[at] = (j as u32) << 1 | lit_val[l] as u32;
                 fill[k] += 1;
             }
         }
-        let mut phase_blocked = Vec::with_capacity(N_STATUS * 2);
+        let len_state: Vec<u16> = (0..n_clauses)
+            .map(|j| (clause_start[j + 1] - clause_start[j]) as u16)
+            .collect();
+        let mut phase_state = Vec::with_capacity(N_STATUS * 2);
         for level in 0..N_STATUS {
             for phase in 0..2 {
-                phase_blocked.push(
+                phase_state.push(
                     (0..n_clauses)
                         .map(|j| {
                             let st = clause_status[j];
-                            !(st >= 0
+                            let open = st >= 0
                                 && st as usize >= level
-                                && (phase == 1 || !clause_deferred[j]))
+                                && (phase == 1 || !clause_deferred[j]);
+                            len_state[j] | if open { 0 } else { DONE }
                         })
                         .collect(),
                 );
@@ -173,9 +185,9 @@ impl ClauseSet {
             clause_deferred,
             has_deferred,
             occ_start,
-            occ_clause,
-            occ_val,
-            phase_blocked,
+            occ,
+            len_state,
+            phase_state,
         })
     }
 
@@ -276,18 +288,17 @@ impl ClauseSet {
         known: &mut [Option<Known>],
     ) -> Result<(Vec<(u32, u32)>, Vec<u32>), UnknownStatus> {
         let n = self.n_clauses();
-        let mut unknown: Vec<u32> = (0..n)
-            .map(|j| self.clause_start[j + 1] - self.clause_start[j])
-            .collect();
-        let mut satisfied = vec![false; n];
+        // per clause: how many of its literals are not known false, and `DONE` once it is
+        // satisfied (or has given its value)
+        let mut state = self.len_state.clone();
         for k in 0..self.n_keys {
             if let Some(d) = known[k] {
-                for o in self.occurs(k) {
-                    let j = self.occ_clause[o] as usize;
-                    if d.value == self.occ_val[o] {
-                        satisfied[j] = true;
+                for &e in &self.occ[self.occurs(k)] {
+                    let j = (e >> 1) as usize;
+                    if d.value == (e & 1 == 1) {
+                        state[j] |= DONE;
                     } else {
-                        unknown[j] -= 1;
+                        state[j] -= 1;
                     }
                 }
             }
@@ -302,7 +313,7 @@ impl ClauseSet {
         let mut later = vec![0u64; words];
         let mut any = false;
         for j in 0..n {
-            if unknown[j] <= 1 && !satisfied[j] {
+            if state[j] <= 1 {
                 pending[j / 64] |= 1 << (j % 64);
                 any = true;
             }
@@ -318,7 +329,7 @@ impl ClauseSet {
                 let bit = pending[word].trailing_zeros() as usize;
                 pending[word] &= pending[word] - 1;
                 let j = word * 64 + bit;
-                if satisfied[j] {
+                if state[j] & DONE != 0 {
                     continue;
                 }
                 let mut n_open = 0;
@@ -338,13 +349,13 @@ impl ClauseSet {
                     }
                 }
                 if sat {
-                    satisfied[j] = true;
+                    state[j] |= DONE;
                     continue;
                 }
                 if n_open == 0 {
                     violations.push(j as u32);
                 } else if n_open == 1 {
-                    satisfied[j] = true;
+                    state[j] |= DONE;
                     let (ok, ov) = (self.lit_key[open], self.lit_val[open]);
                     let mut st = self.clause_status[j];
                     for l in self.lits(j) {
@@ -361,17 +372,18 @@ impl ClauseSet {
                         status: st,
                     });
                     order.push((ok, j as u32));
-                    for o in self.occurs(ok as usize) {
-                        let q = self.occ_clause[o] as usize;
-                        if satisfied[q] {
+                    for &e in &self.occ[self.occurs(ok as usize)] {
+                        let q = (e >> 1) as usize;
+                        let st = state[q];
+                        if st & DONE != 0 {
                             continue;
                         }
-                        if self.occ_val[o] == ov {
-                            satisfied[q] = true;
+                        if (e & 1 == 1) == ov {
+                            state[q] = st | DONE;
                             continue;
                         }
-                        unknown[q] -= 1;
-                        if unknown[q] <= 1 {
+                        state[q] = st - 1;
+                        if st <= 2 {
                             if q <= j {
                                 later[q / 64] |= 1 << (q % 64);
                                 any_later = true;
@@ -469,20 +481,19 @@ impl ClauseSet {
                     continue;
                 }
                 let threshold = level as i8;
-                let mut unknown: Vec<u32> = (0..n)
-                    .map(|j| self.clause_start[j + 1] - self.clause_start[j])
-                    .collect();
-                let mut blocked = self.phase_blocked[level * 2 + phase].clone();
+                // per clause: its literals not known false, and `DONE` when it is blocked
+                let mut state = self.phase_state[level * 2 + phase].clone();
                 for &k in &known_keys {
                     let d = known[k as usize].unwrap();
                     let low = d.status < threshold;
-                    for o in self.occurs(k as usize) {
-                        let j = self.occ_clause[o] as usize;
-                        if !blocked[j] {
-                            if low || d.value == self.occ_val[o] {
-                                blocked[j] = true;
+                    for &e in &self.occ[self.occurs(k as usize)] {
+                        let j = (e >> 1) as usize;
+                        let st = state[j];
+                        if st & DONE == 0 {
+                            if low || d.value == (e & 1 == 1) {
+                                state[j] = st | DONE;
                             } else {
-                                unknown[j] -= 1;
+                                state[j] = st - 1;
                             }
                         }
                     }
@@ -557,7 +568,7 @@ impl ClauseSet {
                     Ok(())
                 };
                 for j in 0..n {
-                    if unknown[j] == 1 && !blocked[j] {
+                    if state[j] == 1 {
                         consider(j, &mut best, &mut first, &mut best_keys, known, &depth)?;
                     }
                 }
@@ -596,14 +607,15 @@ impl ClauseSet {
                         result[k] = Some((d, s.clause));
                         remaining -= 1;
                         let low = d.status < threshold;
-                        for o in self.occurs(k) {
-                            let j = self.occ_clause[o] as usize;
-                            if !blocked[j] {
-                                if low || d.value == self.occ_val[o] {
-                                    blocked[j] = true;
+                        for &e in &self.occ[self.occurs(k)] {
+                            let j = (e >> 1) as usize;
+                            let st = state[j];
+                            if st & DONE == 0 {
+                                if low || d.value == (e & 1 == 1) {
+                                    state[j] = st | DONE;
                                 } else {
-                                    unknown[j] -= 1;
-                                    if unknown[j] == 1 {
+                                    state[j] = st - 1;
+                                    if st == 2 {
                                         ready.push(j);
                                     }
                                 }
@@ -611,7 +623,7 @@ impl ClauseSet {
                         }
                     }
                     for j in ready {
-                        if !blocked[j] && unknown[j] == 1 {
+                        if state[j] == 1 {
                             consider(j, &mut best, &mut first, &mut best_keys, known, &depth)?;
                         }
                     }
