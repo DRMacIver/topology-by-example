@@ -651,3 +651,62 @@ by homogeneity. They are clopen and inherit the CDH property. Within
 one component extend a swap by the identity. For points in different
 components, exchange the components using a homeomorphism carrying one
 point to the other and its inverse.
+
+\section{Homogeneous Polish spaces with a cut point}
+\label{sec:polish-homogeneous-cuts}
+
+The real-line conclusion in \Cref{sec:polish-cdh-pairs} needs only
+homogeneity in place of CDH. We give a second proof that replaces
+finite stabilisers by two counting arguments and the Baire theorem.
+
+Let $X$ be a homogeneous Polish space with a cut point and $D$ a countable
+dense subset. Every point cuts $X$. Since $X$ is connected and nontrivial,
+it has no isolated points and is uncountable by the Baire theorem.
+
+\paragraph{Two sides.}
+Suppose a puncture splits into three nonempty open parts. Homogeneity
+gives such a partition at every $p$. A choice of one point of $D$ in
+each part determines $p$, since for any other $q$ two of the parts
+together with $p$ form a connected set missing $q$. This would inject
+$X$ into $D^3$. Thus each puncture has exactly two connected open sides.
+
+\paragraph{Closed connected sets within a side.}
+We claim that any two points $x,y$ on the same side of $p$ lie in a
+closed connected subset of $X$ missing $p$. If this fails anywhere,
+it fails at every $p$. Choose such $x,y$ on the side $A$ of $p$ and
+write $B$ for the other side. Pick $d\in D$ on the side of $x$ away
+from $p$ and $e\in D$ on the side of $y$ away from $p$. The first
+of these sides together with $x$ is closed and connected, misses $p$
+and lies in $A$. The same holds for the second with $y$. Hence any
+closed connected set containing $d,e$ must contain $p$, since otherwise
+adjoining these two closed sides would contradict our choice of $x,y$.
+
+Pick $f\in D\cap B$. Again $d,e,f$ determine $p$. If the same triple
+served for $q\ne p$, then $q\in A$, since $A\cup\{p\}$ is closed and
+connected and contains $d,e$. Likewise $p$ would belong to the side of
+$q$ containing $d,e$. Yet $B\cup\{p\}$ is connected, misses $q$ and
+contains $p,f$, a contradiction. This proves the claim.
+
+\paragraph{Separators.}
+Let $L(x,y)$ be the set of points separating $x$ from $y$. The complement
+of $L(x,y)\cup\{x,y\}$ is open by the claim, since a closed connected
+set containing $x,y$ and missing a nonseparator also misses a whole
+neighbourhood of it.
+
+Every cut separates some pair in $D$. By the Baire theorem, one of
+the countably many sets $\overline{L(a,b)}$ with $a,b\in D$ has interior.
+Removing $a,b$ from that interior leaves a nonempty open subset of
+$L(a,b)$. By homogeneity each $p$ thus lies in the interior of some
+$L(a,b)$ with $a,b$ now in $X$. If $p$ separates
+$x,y$, name $a,b$ so that $a,x$ lie on one side and $b,y$ on the other.
+Choose closed connected sets joining $a$ to $x$ and $b$ to $y$ and
+missing $p$. Every point of $L(a,b)$ outside both sets also separates
+$x,y$. Hence $L(x,y)$ is open.
+
+For $x\ne y$, pick $b$ on the side of $y$ away from $x$. The side
+containing $x$ accumulates at $y$ by connectedness and thus meets the
+open neighbourhood $L(x,b)$ of $y$. Every point in this intersection
+separates $x,y$, since the other side together with $y$ joins $y$ to $b$.
+The separators therefore form a nonempty clopen set in the complement
+of each distinct pair. The betweenness and order topology arguments of
+\Cref{sec:polish-cdh-pairs} now give $X\cong\R$.

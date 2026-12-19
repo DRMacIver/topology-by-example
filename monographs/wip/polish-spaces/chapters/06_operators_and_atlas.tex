@@ -55,15 +55,34 @@ The following properties govern the constructions in the atlas.
     non-$\mathrm{NLC}$, preserves $\mathrm{CDS}$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and
     $\mathrm{WID}$ (for normal locally compact bases), and embeds in $\R$ whenever $X$ is
     countable and discrete.
-  \item \textbf{Closed-point wedges ($X \vee Y$).} Newly formalised in
-    \texttt{PolishSpacesAtlasV3} and \texttt{PolishSpacesZeroDimClose}, the wedge operator
-    preserves $\mathrm{C}$, $\mathrm{PC}$, $\mathrm{LC}$, $\mathrm{Ctr}$, $\mathrm{FPP}$,
+  \item \textbf{Closed-point wedges ($X \vee Y$).} The wedge preserves
+    $\mathrm{C}$, $\mathrm{PC}$, $\mathrm{LC}$, $\mathrm{FPP}$,
     $\mathrm{CDS}$, $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, $\mathrm{WID}$, $\mathrm{Cmp}$,
     $\mathrm{LCmp}$, and $\sigma\mathrm{C}$ (under standard closed-point and Hausdorff
     hypotheses), reflects $\mathrm{Ctr}$, $\mathrm{FPP}$, $\mathrm{CDS}$, $\hookrightarrow\R$,
     $\dim{\le}1$, $\mathrm{FD}$, $\mathrm{CD}$, and $\mathrm{WID}$, preserves crowdedness, and
     refutes $\mathrm{NLC}$, $\mathrm{Hom}$, and $\mathrm{CDH}$ whenever a crowded locally compact
     Hausdorff summand is wedged with a nowhere locally compact summand.
+
+    For two nontrivial connected summands, the glued point cuts the wedge.
+    Its removal leaves two nonempty disjoint open subspaces. Thus a
+    homogeneous Polish wedge of this kind must be homeomorphic to $\R$
+    by \Cref{sec:polish-homogeneous-cuts}. For example, the wedge of two
+    pseudo-arcs is compact and nontrivial, so it cannot be homogeneous.
+
+    Suppose both summands are contractible and one, say $Y$, carries
+    a compatible group structure. For a contraction $F_t$ of $Y$ and
+    basepoint $b$, the formula
+    \[
+      G_t(y)=F_t(y)F_t(b)^{-1}b
+    \]
+    contracts $Y$ to $b$ while fixing $b$ throughout. Extend by the
+    identity on $X$. The two maps into the space of paths agree at
+    the basepoints and hence descend to the wedge. Evaluation gives
+    a continuous homotopy since the time interval is locally compact
+    Hausdorff. Its final image lies in $X$, which we can now contract.
+    In particular, wedging the comb space with the plane gives a
+    contractible space.
   \item \textbf{Uniform-height cones ($\mathrm{Cone}(X)$).} Every uniform-height cone is
     contractible and reflects rigidity to its base space $X$.
 \end{enumerate}
