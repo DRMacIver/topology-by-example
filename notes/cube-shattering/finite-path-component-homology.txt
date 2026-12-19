@@ -1,0 +1,3 @@
+aspherical-free-abelian-euler-fg-homology
+aspherical-free-abelian-open-paths-fg-homology
+h-space-rationally-acyclic-fg-homology-acyclic
