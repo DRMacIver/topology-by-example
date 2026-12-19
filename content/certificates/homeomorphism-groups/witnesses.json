@@ -4076,6 +4076,30 @@
     {
       "pattern": "11111111111111111111111",
       "recipe": "one-point-space"
+    },
+    {
+      "recipe": "right-order-reals-times-discrete-reals",
+      "pattern": "00000010001101100000000"
+    },
+    {
+      "recipe": "product(countable-power-pseudo-arc,baire-space)",
+      "pattern": "00000011001100001100100"
+    },
+    {
+      "recipe": "product(product(circle-cross-real-projective-plane, dyadic-solenoid), real-power)",
+      "pattern": "00000011001100001101100"
+    },
+    {
+      "recipe": "pseudo-arc",
+      "pattern": "00000111001110001111100"
+    },
+    {
+      "recipe": "product(circle, long-line)",
+      "pattern": "00000111101101101101000"
+    },
+    {
+      "recipe": "cp-bool-cantor",
+      "pattern": "00000011101101011100000"
     }
   ]
 }
