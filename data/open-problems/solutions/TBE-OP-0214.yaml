@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0214
+resolution: literature_resolution
+side: consistent
+date: '2026-12-19'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HusekSequences.tall
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  The countably tight case of A. Hajnal and I. Juhász, Remarks on the
+  cardinality of compact spaces and their Lindelöf subspaces (1976),
+  https://doi.org/10.1090/S0002-9939-1976-0423283-7. Under CH, take the
+  closure of an ω₁-sized set. By countable tightness it is covered by
+  the closures of the countable initial segments. If one such closure
+  has size above the continuum, it has a non-Gδ point and hence contains
+  a convergent ω₁-sequence, Lindelöf together with its limit.
+  Otherwise the original closure itself works. Only the positive
+  consistency direction is proved.

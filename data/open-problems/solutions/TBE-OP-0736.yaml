@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0736
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallClosedSets.no_pseudocompact_manifold
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  The negative side under CH uses the same weight bound as TBE-OP-0529.
+  For any connected Hausdorff manifold, closing off under charts and sequence
+  limits gives a cardinal bound of the continuum, and first countability
+  gives the weight bound. See P. Nyikos, The theory of nonmetrizable
+  manifolds, Handbook of Set-Theoretic Topology (1984), Theorem 2.9.
+  Pseudocompactness is unnecessary for the bound.
