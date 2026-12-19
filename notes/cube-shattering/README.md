@@ -1219,6 +1219,26 @@ a drop of **2.172%** or **0.03168 effective bits**.
   The three consequences for covering and local compactness remove
   another 109,001,351,842,099,103 assignments.
 
+## Countable networks and dense sets
+
+Starting from `6999363d2`, the
+[seven implications](diagonal-and-dense-sets.txt) reduce the ZFC
+count from **6,880,484,819,782,652,472** to **6,587,208,967,611,407,204**.
+This is **4.262%** or **0.06284 effective bits**. All 68,660
+dimension-40 cubes survive.
+
+* With a $G_\delta$ diagonal, $\sigma$-relative compactness gives a
+  [countable network](../../content/theorems/sigma-relative-diagonal-countable-network.md).
+  Compact subspaces therefore have countable networks, giving
+  countable tightness under compact coherence and two consequences
+  of having compact neighbourhoods.
+* A countable dense set supplies a network in a locally connected
+  cut-point space by [taking pairs](../../content/theorems/cut-point-network-dense-pairs.md).
+  Conversely, in a weakly Lindelöf Baire space a $\sigma$-locally
+  finite network supplies a countable dense set.
+* In a nondegenerate injectively path connected space every
+  dispersion set is dense.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1258,6 +1278,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/radi
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-one-and-compact-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cut-points-and-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/network-and-fan-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/diagonal-and-dense-sets.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
