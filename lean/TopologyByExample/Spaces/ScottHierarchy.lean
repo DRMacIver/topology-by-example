@@ -26,6 +26,7 @@ namespace TopologyByExample.ScottLadder
 
 open OrdinalCombinatorics
 
+/-- The least countable ordinal supplies the initial stage. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 variable (d : System)

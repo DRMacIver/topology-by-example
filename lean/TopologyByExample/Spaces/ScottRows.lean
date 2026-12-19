@@ -29,6 +29,7 @@ open OrdinalCombinatorics
 /-- The countable ordinals. -/
 abbrev I := OmegaOne
 
+/-- The least countable ordinal supplies the initial stage. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 /-- Blocks separated from one another and escaping every earlier ordinal. -/

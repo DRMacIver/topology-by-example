@@ -30,6 +30,7 @@ namespace TopologyByExample.ScottLadder
 
 open OrdinalCombinatorics CoverGames
 
+/-- The least countable ordinal supplies the initial stage. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 /-- A support from one of the finite stages. -/
