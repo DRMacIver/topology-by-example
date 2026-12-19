@@ -1058,6 +1058,7 @@ public import TopologyByExample.Theorems.CutPointPaths
 public import TopologyByExample.Theorems.CutPointRegular
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
+public import TopologyByExample.Theorems.DensityBelowMeasurable
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.DimensionCardinality
@@ -1077,6 +1078,7 @@ public import TopologyByExample.Theorems.LocalPiBases
 public import TopologyByExample.Theorems.MeasurablePoints
 public import TopologyByExample.Theorems.MinimalCoverRefinements
 public import TopologyByExample.Theorems.NetworkHemicompact
+public import TopologyByExample.Theorems.NormalDisjointExtent
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.OpenOrbitCompactGames
 public import TopologyByExample.Theorems.OpenOrbitStrategies

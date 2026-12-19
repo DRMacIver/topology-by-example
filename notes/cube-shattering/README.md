@@ -1585,6 +1585,28 @@ of countably many local π-bases give separability when the orbits
 are open and the space is Lindelöf, or when there are finitely many
 orbits and the space is hereditarily Lindelöf.
 
+## Density and measurable bounds
+
+From `0c3e86a10`, [fourteen implications](density-and-measurable-bounds.txt)
+reduce the full ZFC count from **4,260,462,550,219,529,337** to
+**4,236,404,499,949,294,929**, a reduction of **0.565%** or **0.00817
+effective bits**. Each implication excludes additional assignments in the
+order of the sorted clauses. All 67,860 maximum cubes remain. Including
+the additional clauses from `0f53b4391`, the count falls from
+**3,743,139,776,015,456,485** to **3,723,328,481,394,493,749** with
+all 67,320 maximum cubes intact.
+
+[Normality and disjoint neighbourhoods](../../content/theorems/normal-weakly-lindelof-collectionwise-hausdorff-extent.md)
+give countable extent in weakly Lindelöf collectionwise Hausdorff spaces.
+That clause removes 8,970,080,994,050,410 assignments on its own.
+
+Given a dense subset of size at most the continuum, neighbourhood
+traces on it distinguish points up to finite ambiguity in
+[finite-dimensional $T_1$ spaces](../../content/theorems/t1-finite-dimensional-density-below-measurable.md).
+This bounds the cardinality below every measurable cardinal.
+[Countable fibres](../../content/theorems/below-measurable-countable-fibres.md)
+let us lift bounds of this kind from the Kolmogorov quotient.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1642,6 +1664,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/sequ
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/lindelof-cardinal-constraints.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cellularity-and-irreducible-sets.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pi-bases-and-extent.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/density-and-measurable-bounds.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
