@@ -44,71 +44,76 @@ private theorem finite_cut (x : RigidSquare) :
   exact ⟨2, nonTreeBranchPt_complement_le_two
     Spaces.RigidCompactCombAttachment.preconnected_punctured_product injective_roots h⟩
 
-variable {J : Type} (p : J ↪ Height) (n : ℕ)
+namespace Indexed
 
-/-- Compactify the sum of punctured squares by one point. -/
-abbrev Space := OnePoint (Arms p n)
+variable {J : Type} (t : J → I)
+
+/-- The sum with an arbitrary assignment of puncture heights. -/
+abbrev Branches := Σ j, Fiber (t j)
+
+/-- Join all the punctures at infinity. -/
+abbrev Space := OnePoint (Branches t)
 
 local instance : T2Space RigidSquare := RigidSquare.t2Space
 local instance : CompactSpace RigidSquare := RigidSquare.compactSpace
 local instance : PreconnectedSpace RigidSquare := RigidSquare.preconnectedSpace
 
-local instance piece_lc (i : J ⊕ Fin n) : LocallyCompactSpace (Fiber (height p n i)) :=
+local instance piece_lc (i : J) : LocallyCompactSpace (Fiber (t i)) :=
   isOpen_compl_singleton.locallyCompactSpace
 
-local instance arms_lc : WeaklyLocallyCompactSpace (Arms p n) := by
+local instance arms_lc : WeaklyLocallyCompactSpace (Branches t) := by
   constructor
   rintro ⟨j, x⟩
   obtain ⟨K, hK, hx⟩ := exists_compact_mem_nhds x
   exact ⟨Sigma.mk j '' K, hK.image continuous_sigmaMk, isOpenMap_sigmaMk.image_mem_nhds hx⟩
 
 /-- The original sum is locally compact and Hausdorff. -/
-theorem t2 : T2Space (Space p n) := inferInstance
+theorem t2 : T2Space (Space t) := inferInstance
 
 /-- With countably many arms the compactification is second countable. -/
-theorem metrizable [Countable J] : MetrizableSpace (Space p n) := by
+theorem metrizable [Countable J] : MetrizableSpace (Space t) := by
   let := RigidSquare.secondCountableTopology
-  have : LocallyCompactSpace (Arms p n) := inferInstance
-  have : SecondCountableTopology (Space p n) :=
+  have : LocallyCompactSpace (Branches t) := inferInstance
+  have : SecondCountableTopology (Space t) :=
     TopologyByExample.OnePoint.secondCountableTopology_of
   infer_instance
 
-private def recover (i : J ⊕ Fin n) : OnePoint (Fiber (height p n i)) ≃ₜ RigidSquare :=
+private def recover (i : J) : OnePoint (Fiber (t i)) ≃ₜ RigidSquare :=
   OnePoint.equivOfIsEmbeddingOfRangeEq _ Subtype.val IsEmbedding.subtypeVal Subtype.range_val
 
-private def piece (i : J ⊕ Fin n) : RigidSquare → Space p n :=
-  OnePoint.map (Sigma.mk i) ∘ (recover p n i).symm
+private def piece (i : J) : RigidSquare → Space t :=
+  OnePoint.map (Sigma.mk i) ∘ (recover t i).symm
 
-private theorem piece_continuous (i : J ⊕ Fin n) : Continuous (piece p n i) := by
-  refine (OnePoint.continuous_map continuous_sigmaMk ?_).comp (recover p n i).symm.continuous
+private theorem piece_continuous (i : J) : Continuous (piece t i) := by
+  refine (OnePoint.continuous_map continuous_sigmaMk ?_).comp (recover t i).symm.continuous
   rw [Filter.coclosedCompact_eq_cocompact, Filter.coclosedCompact_eq_cocompact]
   exact IsClosedEmbedding.sigmaMk.tendsto_cocompact
 
-private theorem piece_injective (i : J ⊕ Fin n) : Injective (piece p n i) := by
+private theorem piece_injective (i : J) : Injective (piece t i) := by
   intro x y h
-  apply (recover p n i).symm.injective
+  apply (recover t i).symm.injective
   unfold piece at h
   simp only [comp_apply] at h
-  generalize (recover p n i).symm x = a, (recover p n i).symm y = b at *
+  generalize (recover t i).symm x = a, (recover t i).symm y = b at *
   induction a using OnePoint.rec <;> induction b using OnePoint.rec
   · rfl
   · exact (coe_ne_infty _ h.symm).elim
   · exact (coe_ne_infty _ h).elim
-  · have hi : Injective (Sigma.mk (β := fun s ↦ Fiber (height p n s)) i) := sigma_mk_injective
+  · have hi : Injective (Sigma.mk (β := fun s ↦ Fiber (t s)) i) := sigma_mk_injective
     exact congrArg _ (hi (coe_injective h))
 
-private theorem piece_base (i : J ⊕ Fin n) :
-    piece p n i (puncture (height p n i)) = ∞ := by
-  change piece p n i (recover p n i ∞) = _
+private theorem piece_base (i : J) :
+    piece t i (puncture (t i)) = ∞ := by
+  change piece t i (recover t i ∞) = _
   simp only [piece, comp_apply, Homeomorph.symm_apply_apply, map_infty]
 
-private theorem piece_value (i : J ⊕ Fin n) (x : Fiber (height p n i)) :
-    piece p n i x.val = (⟨i, x⟩ : Arms p n) := by
-  change piece p n i (recover p n i x) = _
+private theorem piece_value (i : J) (x : Fiber (t i)) :
+    piece t i x.val = (⟨i, x⟩ : Branches t) := by
+  change piece t i (recover t i x) = _
   simp only [piece, comp_apply, Homeomorph.symm_apply_apply, map_some]
 
 /-- The compactification consists of connected copies of the whole square with a common point. -/
-theorem preconnected : PreconnectedSpace (Space p n) := by
+theorem preconnected : PreconnectedSpace (Space t) := by
   constructor
   apply isPreconnected_of_forall ∞
   intro y _
@@ -116,31 +121,31 @@ theorem preconnected : PreconnectedSpace (Space p n) := by
   | infty => exact ⟨{∞}, subset_univ _, rfl, rfl, isPreconnected_singleton⟩
   | coe a =>
     obtain ⟨j, x⟩ := a
-    exact ⟨range (piece p n j), subset_univ _, ⟨_, piece_base p n j⟩,
-      ⟨_, piece_value p n j x⟩, isPreconnected_range (piece_continuous p n j)⟩
+    exact ⟨range (piece t j), subset_univ _, ⟨_, piece_base t j⟩,
+      ⟨_, piece_value t j x⟩, isPreconnected_range (piece_continuous t j)⟩
 
-private def arm (i : J ⊕ Fin n) : Set (Space p n) :=
-  ((↑) : Arms p n → Space p n) '' range (Sigma.mk i)
+private def arm (i : J) : Set (Space t) :=
+  ((↑) : Branches t → Space t) '' range (Sigma.mk i)
 
-private theorem arm_open (i : J ⊕ Fin n) : IsOpen (arm p n i) :=
+private theorem arm_open (i : J) : IsOpen (arm t i) :=
   isOpenEmbedding_coe.isOpenMap _ isOpen_range_sigmaMk
 
-private theorem reaches (i : J ⊕ Fin n) : ∞ ∈ closure (arm p n i) := by
-  have hd : Dense ({puncture (height p n i)}ᶜ : Set RigidSquare) :=
+private theorem reaches (i : J) : ∞ ∈ closure (arm t i) := by
+  have hd : Dense ({puncture (t i)}ᶜ : Set RigidSquare) :=
     dense_compl_singleton_iff_not_open.mpr fun h ↦ RigidSquare.not_hasIsolatedPoint ⟨_, h⟩
-  rw [← piece_base p n i]
-  apply closure_mono _ (image_closure_subset_closure_image (piece_continuous p n i)
+  rw [← piece_base t i]
+  apply closure_mono _ (image_closure_subset_closure_image (piece_continuous t i)
     ⟨_, hd _, rfl⟩)
   rintro _ ⟨x, hx, rfl⟩
-  exact ⟨_, ⟨⟨x, hx⟩, rfl⟩, (piece_value p n i ⟨x, hx⟩).symm⟩
+  exact ⟨_, ⟨⟨x, hx⟩, rfl⟩, (piece_value t i ⟨x, hx⟩).symm⟩
 
-private theorem at_most_one {U : Set (Space p n)} (hc : IsPreconnected U) (h : ∞ ∉ U)
-    {i j : J ⊕ Fin n} (hi : (U ∩ arm p n i).Nonempty) (hj : (U ∩ arm p n j).Nonempty) :
+private theorem at_most_one {U : Set (Space t)} (hc : IsPreconnected U) (h : ∞ ∉ U)
+    {i j : J} (hi : (U ∩ arm t i).Nonempty) (hj : (U ∩ arm t j).Nonempty) :
     i = j := by
   by_contra he
-  let V := ((↑) : Arms p n → Space p n) '' (range (Sigma.mk i))ᶜ
+  let V := ((↑) : Branches t → Space t) '' (range (Sigma.mk i))ᶜ
   have hv : IsOpen V := isOpenEmbedding_coe.isOpenMap _ isClosed_range_sigmaMk.isOpen_compl
-  have hsub : U ⊆ arm p n i ∪ V := by
+  have hsub : U ⊆ arm t i ∪ V := by
     intro z hz
     obtain ⟨x, rfl⟩ := ne_infty_iff_exists.mp (show z ≠ ∞ from fun e ↦ h (e ▸ hz))
     by_cases hx : x ∈ range (Sigma.mk i)
@@ -148,39 +153,59 @@ private theorem at_most_one {U : Set (Space p n)} (hc : IsPreconnected U) (h : �
     · exact Or.inr ⟨_, hx, rfl⟩
   obtain ⟨_, hz, _, ⟨y, rfl⟩, rfl⟩ := hj
   have hv' : (U ∩ V).Nonempty := ⟨_, hz, _, fun ⟨_, he'⟩ ↦ he (congrArg Sigma.fst he'), rfl⟩
-  obtain ⟨_, _, ⟨x, hx, rfl⟩, z, hz', he'⟩ := hc _ _ (arm_open p n i) hv hsub hi hv'
+  obtain ⟨_, _, ⟨x, hx, rfl⟩, z, hz', he'⟩ := hc _ _ (arm_open t i) hv hsub hi hv'
   exact hz' ((coe_injective he').symm ▸ hx)
 
 /-- Infinity is characterised by having infinitely many complementary components. -/
-theorem fixes [Infinite J] (h : Space p n ≃ₜ Space p n) : h ∞ = ∞ := by
+theorem fixes [Infinite J] (h : Space t ≃ₜ Space t) : h ∞ = ∞ := by
   by_contra he
   obtain ⟨⟨i, x⟩, hx⟩ := ne_infty_iff_exists.mp he
-  let f := h.symm ∘ piece p n i
+  let f := h.symm ∘ piece t i
   obtain ⟨k, U, hc, hU⟩ := finite_cut x.val
-  have touch (j : J) : ∃ r : Fin k, (f '' U r ∩ arm p n (.inl j)).Nonempty := by
-    have hm : ∞ ∈ h ⁻¹' arm p n i := ⟨_, ⟨x, rfl⟩, hx⟩
-    obtain ⟨z, ⟨_, ⟨y, rfl⟩, hy⟩, hz⟩ := mem_closure_iff.mp (reaches p n (.inl j)) _
-      ((arm_open p n i).preimage h.continuous) hm
+  have touch (j : J) : ∃ r : Fin k, (f '' U r ∩ arm t j).Nonempty := by
+    have hm : ∞ ∈ h ⁻¹' arm t i := ⟨_, ⟨x, rfl⟩, hx⟩
+    obtain ⟨z, ⟨_, ⟨y, rfl⟩, hy⟩, hz⟩ := mem_closure_iff.mp (reaches t j) _
+      ((arm_open t i).preimage h.continuous) hm
     have hv : y.val ≠ x.val := by
       intro hxy
       have h1 : y = x := Subtype.ext hxy
       subst y
       exact infty_notMem_image_coe (h.injective (hy.symm.trans hx) ▸ hz)
     obtain ⟨r, hr⟩ := mem_iUnion.mp (hU.symm ▸ (show y.val ∈ ({x.val}ᶜ : Set RigidSquare) from hv))
-    exact ⟨r, z, ⟨_, hr, h.symm_apply_eq.mpr ((piece_value p n i y).trans hy)⟩, hz⟩
+    exact ⟨r, z, ⟨_, hr, h.symm_apply_eq.mpr ((piece_value t i y).trans hy)⟩, hz⟩
   have hn (r) : ∞ ∉ f '' U r := by
     rintro ⟨y, hy, he'⟩
-    have heq : y = x.val := piece_injective p n i
-      ((h.symm_apply_eq.mp he').trans (hx.symm.trans (piece_value p n i x).symm))
+    have heq : y = x.val := piece_injective t i
+      ((h.symm_apply_eq.mp he').trans (hx.symm.trans (piece_value t i x).symm))
     exact (show y ∈ ({x.val}ᶜ : Set RigidSquare) by rw [← hU]; exact mem_iUnion.mpr ⟨r, hy⟩) heq
   choose r hr using touch
   have hinj : Injective r := by
     intro a b hab
-    apply Sum.inl_injective (β := Fin n)
-    exact at_most_one p n ((hc _).image f
-      (h.symm.continuous.comp (piece_continuous p n i)).continuousOn) (hn _) (hr a)
+    exact at_most_one t ((hc _).image f
+      (h.symm.continuous.comp (piece_continuous t i)).continuousOn) (hn _) (hr a)
       (hab.symm ▸ hr b)
   exact (inferInstance : Infinite J).not_finite (Finite.of_injective r hinj)
+end Indexed
+
+variable {J : Type} (p : J ↪ Height) (n : ℕ)
+
+/-- Compactify the sum of punctured squares by one point. -/
+abbrev Space := OnePoint (Arms p n)
+
+/-- The original sum is locally compact and Hausdorff. -/
+theorem t2 : T2Space (Space p n) := Indexed.t2 (height p n)
+
+/-- With countably many arms the compactification is metrizable. -/
+theorem metrizable [Countable J] : MetrizableSpace (Space p n) :=
+  Indexed.metrizable (height p n)
+
+/-- The copies of the rigid square share a common point. -/
+theorem preconnected : PreconnectedSpace (Space p n) := Indexed.preconnected (height p n)
+
+/-- Infinity is the only point whose deletion leaves infinitely many components. -/
+theorem fixes [Infinite J] (h : Space p n ≃ₜ Space p n) : h ∞ = ∞ :=
+  Indexed.fixes (height p n) h
+
 
 private theorem continuous_move (s : Perm (Fin n)) : Continuous (move p s) := by
   apply continuous_sigma

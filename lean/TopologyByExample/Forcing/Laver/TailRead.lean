@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Laver.TailSuccess
+public import TopologyByExample.Forcing.Laver.ExtractTable
 
 /-!
 # Reading a bounded slalom in an initial extension
@@ -19,6 +20,8 @@ David R. MacIver.
 universe u
 
 namespace TopologyByExample.Forcing.TailLocalization
+
+attribute [local instance] laverTreeIteration
 
 variable (N : CTM.{u}) {δ : ZFSet.{u}}
   (hδ : δ ∈ insert (aleph2In N.carrier) (aleph2In N.carrier))
@@ -43,7 +46,7 @@ private theorem table_def (hq : q ∈ N.carrier) (hw : w ∈ N.carrier)
   have hlist := hL.reindex (fun | 0 => 4 | 1 => 1 | 2 => 5 | 3 => 0 | _ => 6)
   have h := ((DefinablePred.bex_const ht hω
     ((Delta0Pred.pair_mem_const ht hn hw 3 0).toDefinable.and
-      (DefinablePred.ex ((LaverIterPrefix.concat_formula 5 2 3 0).toPureFormula.toDefinablePred.and
+      (DefinablePred.ex ((TreeIterPrefix.concat_formula 5 2 3 0).toPureFormula.toDefinablePred.and
         hlist)))).spec hδM).spec hq
   refine (hprefix.and h).of_iff fun ρ hρ => ?_
   simp only [Function.comp_apply, envCons_zero, envCons_succ, Table]
@@ -70,7 +73,7 @@ private theorem table_total (hG : IsGeneric (laverIterPoset N) G)
     (hs : σ ∈ N.carrier) (hsn : IsName (csIterPoset N (laverIterSpec N) hδ).P σ)
     (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega (val (laverStageGeneric N hδ G) σ))
     (hq : q ∈ G) (hw : w ∈ omegaFunsIn N.carrier)
-    (hd : ∀ n ∈ ZFSet.omega, LaverPrefixDense N hδ (Success N hδ σ τ) n (apply w n) q)
+    (hd : ∀ n ∈ ZFSet.omega, TreePrefixDense N hδ (Success N hδ σ τ) n (apply w n) q)
     (hD : Definable3 N.carrier (Success N hδ σ τ)) (n) (hn : n ∈ ZFSet.omega) :
     ∃ s ∈ laverStageGeneric N hδ G, ∃ A ∈ TransitiveModel.powersetIn N.carrier ZFSet.omega,
       Table N hδ σ τ q w n s A := by
@@ -106,7 +109,7 @@ theorem read (hG : IsGeneric (laverIterPoset N) G) {σ τ q w : ZFSet.{u}}
     (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega (val (laverStageGeneric N hδ G) σ))
     (hg : ZFSet.IsFunc ZFSet.omega ZFSet.omega (val G τ))
     (hq : q ∈ G) (hw : w ∈ omegaFunsIn N.carrier)
-    (hd : ∀ n ∈ ZFSet.omega, LaverPrefixDense N hδ (Success N hδ σ τ) n (apply w n) q) :
+    (hd : ∀ n ∈ ZFSet.omega, TreePrefixDense N hδ (Success N hδ σ τ) n (apply w n) q) :
     let Nδ := N.extend (csIterPoset N (laverIterSpec N) hδ) (laverStageGeneric_isGeneric N hδ hG)
     let f := val (laverStageGeneric N hδ G) σ
     let g := val G τ
@@ -123,7 +126,7 @@ theorem read (hG : IsGeneric (laverIterPoset N) G) {σ τ q w : ZFSet.{u}}
   refine ⟨A, hAN, hAF, hdom, fun n hn => ?_⟩
   obtain ⟨s, hsK, ha, hsq, b, _, hbw, m, hm, hsv, hsub, ⟨i, hi, hι⟩, hsmall⟩ := hall n hn
   have haM := ((TransitiveModel.mem_powersetIn TransitiveModel.omega_mem).mp ha).1
-  have huG := laverIter_concat_mem N hδ hG hq hsK hsq
+  have huG := treeIter_concat_mem N hδ hG hq hsK hsq
   have hval := (value_iff hK hs hsn hn hm).mpr ⟨_, hsK, hsv⟩
   have heq := apply_eq_of_mem (isFunction_of_isFunc hf) hval
   have hbeq := apply_eq_of_mem (isFunction_of_isFunc (mem_omegaFunsIn.mp hw).2) hbw

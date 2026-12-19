@@ -13,18 +13,18 @@ A topological space $X$ is a \emph{Lipham space} if it satisfies four standing h
     disconnected.
 \end{enumerate}
 
-Under this ambient hypothesis alone, forty-seven properties in our library are already completely
-resolved. Every Lipham space is automatically connected and totally path disconnected (hence
-simply connected and with trivial fundamental group), while no Lipham space can be finite,
-discrete, scattered, Alexandrov, path connected, arc connected, locally path connected,
-contractible, linearly orderable, embeddable in $\mathbb{R}$, zero-dimensional, totally
-disconnected, totally separated, ultraconnected, or possess an isolated point.
+Every Lipham space is connected and totally path disconnected. In particular
+it is neither path connected nor contractible. No Lipham space is finite,
+scattered, linearly orderable, zero-dimensional or totally disconnected.
 
 \section{Polish-forced properties and current status}
 
-By contrast, seventy-five properties that would be forced by a hypothetical \emph{Polish} Lipham
-space still vary over general Lipham spaces. This monograph selects nineteen core properties
-tracing the exact progression toward a Polish example. Our Lean~4 implication library restricts
+A Polish Lipham space has all five separation properties and all five
+countability and metrizability properties. It is Lindel\"of, paracompact
+and Baire, has a countable dispersion set, and is neither compact,
+$\sigma$-compact nor locally connected.
+
+Our Lean~4 implication library restricts
 the $2^{19} = 524{,}288$ Boolean assignments to \LipCandCount\ candidate profiles, of which only
 \LipPolishCandCount\ satisfy both complete metrizability and separability (distinguished solely by
 homogeneity and countable dense homogeneity). Tables~\ref{tab:lip-status} and

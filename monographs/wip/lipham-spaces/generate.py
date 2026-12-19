@@ -2,7 +2,7 @@
 of Topology by Example WIP: Lipham Spaces.
 
 Reads canonical data from content/, data/sources/index.yaml, and
-content/certificates/lipham-spaces/manifest.json.
+content/certificates/lipham-spaces/witnesses.json.
 """
 from __future__ import annotations
 
@@ -17,8 +17,9 @@ MONOGRAPH_DIR = Path(__file__).resolve().parent
 ROOT = MONOGRAPH_DIR.parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from topology_by_example.content import load_content, parse_expr, space_requirements
+from topology_by_example.content import axiom_closure, load_content, parse_expr, space_requirements
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
+from topology_by_example.sparse_studies import conditional_refutations, conditional_witnesses
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "lipham-spaces"
@@ -75,6 +76,9 @@ PROP_GROUPS = [
 ]
 
 OP_DISPLAY = {
+    "sharp-amalgam-bouquet": r"A^{\sharp}",
+    "sharp-countable-metric-bridge-bouquet": r"M_c^{\sharp}",
+    "sharp-uniform-metric-bridge-bouquet": r"M_u^{\sharp}",
     "sum": r"\oplus",
     "product": r"\times",
     "wedge": r"\vee",
@@ -291,7 +295,25 @@ def generate_summary_tables(c, m) -> str:
     zfc_set = {w["pattern"] for w in m["witnesses"]}
     n_cands = len(cands)
     n_zfc = len(zfc_set)
-    n_unres = n_cands - n_zfc
+    study = c.slices[STUDY_ID]
+    assumptions = axiom_closure(c, [
+        "diamond", "diamond-for-stationary-systems", "gch",
+        "no-measurable-cardinals", "vidnyanszky-coanalytic-induction",
+    ])
+
+    def applicable(entries, hypotheses):
+        return {row for row, results in entries.items()
+                if any(set(hypotheses(result)) <= assumptions for result in results)}
+
+    unconditional = set(study.sparse.witnesses)
+    extra = applicable(conditional_witnesses(c, study), lambda w: w.requires) - unconditional
+    excluded = applicable(conditional_refutations(c, study), lambda r: r.axioms)
+    if excluded & (unconditional | extra):
+        raise ValueError("Incompatible Lipham witness and exclusion under V=L")
+    remaining = set(study.sparse.candidates) - unconditional - extra - excluded
+
+    def summary_row(label, count):
+        return rf"{label} & {count:,} & {100 * count / n_cands:.2f}\% \\"
 
     lines = [
         "% Auto-generated summary and per-property coverage tables",
@@ -304,8 +326,10 @@ def generate_summary_tables(c, m) -> str:
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
-        f"Realised in $\\ZFC$ (verified by replay) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
-        f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.2f}\\% \\\\",
+        summary_row(r"Realised in $\ZFC$", n_zfc),
+        summary_row(r"Further examples under $V=L$", len(extra)),
+        summary_row(r"Excluded under $V=L$", len(excluded)),
+        summary_row(r"Unresolved under $V=L$", len(remaining)),
         r"\bottomrule",
         r"\end{tabular}",
         r"\end{table}",
@@ -415,7 +439,7 @@ def generate_bucket_tables(c, m) -> str:
             r"\footnotesize",
             r"\begin{tabular}{@{}l r r r r@{}}",
             r"\toprule",
-            r"Stratum & Candidates & $\ZFC$ witnesses & Unresolved & Share realised \\",
+            r"Stratum & Candidates & $\ZFC$ witnesses & No $\ZFC$ witness & Share realised \\",
             r"\midrule",
         ]
         tot_c = tot_w = 0
@@ -480,7 +504,7 @@ def generate_frontier_triage(m) -> str:
     buckets = [
         (
             r"Polish Lipham ($\mathrm{CM} \land \mathrm{Sep}$)",
-            r"Lipham's dispersion-point question (open in ZFC; 3 symmetry profiles)",
+            r"Lipham's question in $\ZFC$ and the three symmetry profiles",
             lambda p: p[idx["completely-metrizable"]] == "1" and p[idx["separable"]] == "1",
         ),
         (
@@ -511,15 +535,15 @@ def generate_frontier_triage(m) -> str:
     ]
 
     lines = [
-        "% Auto-generated disjoint frontier triage of all unresolved candidates",
+        "% Auto-generated partition of candidates without ZFC witnesses",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Disjoint priority triage partitioning all " + f"{n_unres:,}" + r" remaining unresolved Lipham-space profiles (each profile is assigned to the first matching row).}",
+        r"\caption{Partition of the " + f"{n_unres:,}" + r" profiles without a $\ZFC$ witness, assigned to the first matching category.}",
         r"\label{tab:lip-frontier-triage}",
         r"\scriptsize",
         r"\begin{tabular}{@{}l l r r@{}}",
         r"\toprule",
-        r"Priority sector & Mathematical frontier & Unresolved & Share \\",
+        r"Priority sector & Mathematical frontier & Profiles & Share \\",
         r"\midrule",
     ]
     rem = list(unres)
@@ -534,7 +558,7 @@ def generate_frontier_triage(m) -> str:
     assert tot == n_unres and not rem, f"Triage partition mismatch: {tot} != {n_unres}"
     lines += [
         r"\midrule",
-        f"Total unresolved candidates & Disjoint cover of frontier & {tot:,} & 100.0\\% \\\\",
+        f"Total without a $\\ZFC$ witness & & {tot:,} & 100.0\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
         r"\end{table}",
@@ -547,7 +571,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified Lipham-space profiles obtained by replaying constructions with the verified library. Each 19-bit string records truth values in the canonical property order of Table~\\ref{{tab:lip-property-coverage}}, grouped into the five thematic blocks ($5 + 5 + 4 + 3 + 2$).",
+        f"This appendix lists all {len(witnesses)} Lipham-space profiles obtained by replaying the $\\ZFC$ constructions with the verified library. Each 19-bit string records truth values in the canonical property order of Table~\\ref{{tab:lip-property-coverage}}, grouped into the five thematic blocks ($5 + 5 + 4 + 3 + 2$).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{6.5cm}@{}}",
@@ -578,7 +602,7 @@ def generate_spaces_appendix(c, m, space_names) -> str:
     all_spaces = sorted(zfc_spaces, key=lambda sid: (space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists the {len(all_spaces)} catalogue spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their Lean carrier types or catalogue identifiers.",
+        f"This appendix lists the {len(all_spaces)} spaces used in the {len(m['witnesses'])} $\\ZFC$ constructions, including the index spaces of bouquets, together with their Lean carrier types or catalogue identifiers.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}",
@@ -637,7 +661,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient Lipham-space hypothesis, the verified implications and further exclusions restrict all spaces to {len(m['candidate_patterns']):,} candidate combinations after SAT projection. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 19 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_0$, connectedness, hyperconnectedness, and total path disconnectedness).",
+        f"Under the ambient Lipham-space hypothesis, projecting the verified implications and further exclusions onto the nineteen properties by Boolean satisfiability leaves {len(m['candidate_patterns']):,} candidate combinations. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 19 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_0$, connectedness, hyperconnectedness, and total path disconnectedness).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",

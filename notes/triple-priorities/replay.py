@@ -90,12 +90,16 @@ def check(content, ranked):
     # Preserve the historical ledger. Check the later resolutions separately
     # against both the catalogue and the now available space facts.
     later = {
+        "30": "scott-tower",
+        "88": "scott-tower",
         "96": "bounded-prefixes",
         "138": "two-ended-spines",
         "168": "bounded-prefixes",
+        "222": "scott-tower",
         "329": "iterated-bing",
         "376": "cofinite-descending-circles",
         "401": "cofinite-descending-circles",
+        "416": "scott-tower",
         "473": "attached-lines-split-line-fan",
         "501": "iterated-bing",
         "511": "uniform-cone-bing-example-h",

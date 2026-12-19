@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Laver.TailSuccess
 public import TopologyByExample.Forcing.Laver.TailColours
-import TopologyByExample.Forcing.Laver.Prefix
+import TopologyByExample.Forcing.TreeIteration.Prefix
 
 /-!
 # Preserving a finite set of coordinates while localizing at an earlier stage
@@ -22,6 +22,8 @@ universe u
 
 namespace TopologyByExample.Forcing.TailLocalization
 
+attribute [local instance] laverTreeIteration
+
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 variable (N : CTM.{u}) {δ : ZFSet.{u}}
@@ -35,7 +37,7 @@ private theorem step (σ : ZFSet.{u}) (ht : τ ∈ N.carrier) (n : ℕ)
     ∃ u, (laverIterPoset N).Le u p ∧
       (csIterPoset N (laverIterSpec N) hδ).Le (restrict u δ) r ∧
       Success N hδ σ τ (zfNat n) (zfNat (laverWidth n ^ L.card)) u ∧
-      ∀ ξ (hξ : ξ ∈ aleph2In N.carrier), ξ ∈ L → LaverIterKeep N hξ (zfNat n) u p := by
+      ∀ ξ (hξ : ξ ∈ aleph2In N.carrier), ξ ∈ L → TreeIterKeep N hξ (zfNat n) u p := by
   let S := laverIterSpec N
   let Q := csIterPoset N S hδ
   have hβ : aleph2In N.carrier ∈ insert (aleph2In N.carrier) (aleph2In N.carrier) :=
@@ -56,7 +58,7 @@ private theorem step (σ : ZFSet.{u}) (ht : τ ∈ N.carrier) (n : ℕ)
     narrow N hv ht n hm L fun ξ hξ ↦ hdom (hL ξ hξ).1
   have hur := csIter_le_restrict S hδ hβ hu
   rw [hres] at hur
-  refine ⟨u, hu.trans hvp, hur.trans hs, ?_, (LaverIterPrefix.protect_concat
+  refine ⟨u, hu.trans hvp, hur.trans hs, ?_, (TreeIterPrefix.protect_concat
     ((mem_csIterP S hβ).mp hp).2.1 ((mem_csIterP S hβ).mp hv).2.1 hL).mp hk⟩
   rcases hdec with hd | hd
   · left
@@ -69,8 +71,8 @@ width fixed before that generic is chosen. -/
 theorem dense (hs : σ ∈ N.carrier) (ht : τ ∈ N.carrier) (n : ℕ)
     (hp : p ∈ (laverIterPoset N).P) (F : Finset ZFSet.{u}) (hF : ∀ ξ ∈ F, ξ ∈ dom p) :
     ∃ q, (laverIterPoset N).Le q p ∧
-      (∀ ξ (hξ : ξ ∈ aleph2In N.carrier), ξ ∈ F → LaverIterKeep N hξ (zfNat n) q p) ∧
-      ∃ b ∈ ZFSet.omega, LaverPrefixDense N hδ (Success N hδ σ τ) (zfNat n) b q := by
+      (∀ ξ (hξ : ξ ∈ aleph2In N.carrier), ξ ∈ F → TreeIterKeep N hξ (zfNat n) q p) ∧
+      ∃ b ∈ ZFSet.omega, TreePrefixDense N hδ (Success N hδ σ τ) (zfNat n) b q := by
   classical
   let E := F.filter fun ξ ↦ ξ ∈ δ
   let L := F.filter fun ξ ↦ ξ ∉ δ
@@ -85,7 +87,7 @@ theorem dense (hs : σ ∈ N.carrier) (ht : τ ∈ N.carrier) (n : ℕ)
     (P := Success N hδ σ τ (zfNat n) b) (((success_def N hδ hs ht).spec
       (N.model.trans hw (zfNat_mem_omega n))).spec (N.model.trans hw (zfNat_mem_omega _)))
     (laverIterPoset N).P_mem
-  obtain ⟨q, hq, hk, hd⟩ := laverIter_prefix N hδ (ZFSet.mem_insert _ _)
+  obtain ⟨q, hq, hk, hd⟩ := treeIter_prefix N hδ (ZFSet.mem_insert _ _)
     (csIter_subset_kappa (laverIterSpec N) hδ) n E L hE hL hp hD (by
       intro r hr
       obtain ⟨u, hu, hur, hsu, hk⟩ := step N hδ σ ht n hp L hL r hr

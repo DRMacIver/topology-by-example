@@ -2800,6 +2800,7 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "indiscrete-tail-blowup"): "always",
     (NONEMPTY, "indiscrete-loop-blowup"): "always",
     (NONEMPTY, "cofinite-point"): "always",
+    (NONEMPTY, "double-cofinite-point"): "always",
     (NONEMPTY, "asymmetric-suspension"): "always",
     (NONEMPTY, "s3-decorated-suspension"): "always",
     (NONEMPTY, "two-pole-extension"): "always",

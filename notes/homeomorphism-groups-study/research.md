@@ -1,5 +1,8 @@
 # Checking the Homeomorphism Groups frontier
 
+For the current counts and question index see [the obstruction analysis](obstructions.md).
+The figures below record earlier checkpoints.
+
 The 0.17.0 tables give 3,044 candidates and 466 unconditional examples for
 the same 23 signs over T₀ spaces. These are respectively an upper and a
 lower bound. In particular the two unfilled rigid cases, 768 unfilled

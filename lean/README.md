@@ -86,6 +86,25 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   (compact invariant sets and repeated rigid squares),
   `Theorems/RigidGapCentre`, `Spaces/RigidGapFinite{,Metric,Compact}` and
   `Spaces/RigidGapTorsion` (finite actions and metric examples),
+  `Spaces/CayleyNetwork` through `Spaces/CayleyExamples` (metrizable and weak topologies on labelled networks),
+  `Spaces/CayleyCompact*` (compact networks with prescribed countable action),
+  `Spaces/CayleyProfinite*` (profinite actions on compact networks),
+  `Spaces/ParallelSquares*` (independent finite permutations on metric networks),
+  `Spaces/Layered*` (independent shifts and compact-open operations),
+  `Spaces/CantorFan*` (cones and suspensions on large Cantor cubes),
+  `Spaces/CirclePowerCylinder` (noncompact group examples),
+  `Spaces/UpperRationalRay` (supported order automorphisms),
+  `Spaces/CountableActionsTree*` (local actions and fixed points on branching rays),
+  `Spaces/CofinalRows` (cofinal tails of discrete rows),
+  `Spaces/UniformSpikes*` (metric hedgehogs, suspensions and their products),
+  `Spaces/CountableActionsSpi*` (compact tests on a hedgehog),
+  `Theorems/LocalActionsCharts` and `Spaces/SpherePowerProducts` (local motions on products),
+  `Theorems/CountableActionsThick` and `Spaces/CayleyThickExamples`
+  (large rigid attachments preserving the full action),
+  `Theorems/LocalActionsGroup*` (compact separators and complete metrizability),
+  `Spaces/CountableActionsConeTips` (fixed and interchangeable cone points),
+  `Spaces/RisingTori`, `Theorems/LocalActions{Compact,Motion}Sums` (clopen orbit sums),
+  `Theorems/CountableActions{Cofinite,Escape}` (iterated cofinite extensions),
   `Theorems/CountableActionsRigidProduct` and `Spaces/OppositeOrdinalProduct`
   (products preserving the action on one factor),
   `Spaces/CountableActionsShift` (the integer action on a chain of rigid squares),
@@ -93,6 +112,18 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Spaces/CountableActionsAffine` (a noncommutative regular action),
   `Theorems/CountableActionsProduct` (hyperconnected factors),
   `Theorems/CountableActionsReflection` (compact-open topology on factors),
+  `Theorems/CountableActionsSplit` (splitting product homeomorphisms),
+  `Theorems/CountableActionsNoetherian` (products with a Noetherian factor),
+  `Theorems/CountableActionsSierpinski` (Sierpiński partitions and product actions),
+  `Theorems/CountableActionsLines` (Noetherian planes and interchange of axes),
+  `Theorems/CountableActionsPoint` (cofinite extensions),
+  `Theorems/LocalActionsLongRay` and `Theorems/LocalActionsConnectedFibre`
+  (long rational rays and the component action),
+  `Theorems/LocalActionsPiWeight` (local motions in hyperconnected spaces),
+  `Theorems/HomeomorphismQuestions` (two reductions for local homogeneity),
+  `Theorems/LocalActions{Dense,Frontier}` and `Spaces/SaturatedRationalGrid`
+  (compact-open control via connected sets),
+  `Theorems/LocalActionsOrder` and `Theorems/LocalActionsMetric` (point swaps and cut points),
   `Theorems/InseparablePoint` and `Spaces/InseparablePointExamples` (constant Hausdorff images),
   `Theorems/ContinuumPowerCDH`, `Theorems/ProductOpenComponents`,
   `Spaces/LargeCirclePower` and `Spaces/RisingRealPowers` (large products and sums),
@@ -1654,7 +1685,7 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
 
-## Symmetries of Cohen names
+## Proper forcing and the Laver model
 
 `Forcing/Proper/CountableCover` proves countable covering for proper forcing.
 Every countable subset of a ground-model set in the extension is covered by
@@ -1672,9 +1703,9 @@ of the final extension and a bound in the earlier extension, an earlier
 sequence of finite sets captures every value below or equal to its bound.
 One real in the original ground model bounds the sizes of these sets.
 The proof combines fusion on countably many coordinates with a finite
-list of possibilities at each protected level. `Laver/Prefix` keeps these
+list of possibilities at each protected level. `TreeIteration/Prefix` keeps these
 possibilities available densely below the earlier restriction, and
-`Laver/Extract` makes the sequence of choices in that extension.
+`TreeIteration/Extract` makes the sequence of choices in that extension.
 
 In `Forcing/Laver/SparseAgreement` the next Laver real after a family
 has been captured witnesses sparse agreement. The proof combines
@@ -1689,6 +1720,49 @@ certificates in `Axioms/Independence` are `sparseAgreementConsistent` and
 prefix metric on sequences over any countable alphabet. The applications
 to integer sequences and to ordinal-length Rothberger games are in
 `OpenProblems/Resolved/BorelFurther` and `BorelSpectrum`.
+
+## Fusion in countable support iterations
+
+`Forcing/TreeIteration/Basic` gives a common interface for the Laver and
+Miller iterations. At each coordinate we need fusion, a uniform test of
+the fusion order and a finite bound on the number of colours needed to
+refine a predense antichain. The instances in `Laver` and `Miller` are
+local, so that the two iterations can be used in the same library.
+
+`Fusion` assembles the coordinatewise lower bounds, `Local` preserves
+a finite set of coordinates while reducing the possible decisions and
+`Prefix` handles requirements over an initial segment. `MixRange`
+allows an arbitrary antichain of prefixes provided only countably
+many distinct continuations are needed. `Schedule` meets a sequence
+of requirements while eventually protecting every active coordinate.
+
+## Miller forcing
+
+`Forcing/Miller/Tree` defines Miller trees on finite sequences of natural
+numbers. The fusion orders in `Le` retain the first split above each
+bounded prefix and finitely many of its children. `Fusion`, `Antichain`
+and `Proper` prove Axiom A and properness. `Real` constructs the generic
+branch and proves that no function in the ground model eventually bounds
+it. `Narrow` gives a finite bound on colours compatible with a refinement
+at a fixed fusion level.
+
+`Spec` defines the countable support iteration of length ω₂.
+`ChainCondition` proves the ℵ₂ chain condition over CH. The general
+argument in `Forcing/Iteration/CH` and its application in
+`Forcing/Miller/CH` give CH in every strictly earlier extension.
+
+The `Forcing/PPoint` modules construct a P-point under CH and prove
+preservation at limits of countable support iterations. The argument
+uses `Iteration/Mix` to mix countably many possible continuations
+along an antichain of initial conditions. `Iteration/Succ` identifies
+the extension at a successor stage with the two successive extensions.
+
+`Miller/PPoint` proves preservation at one Miller step. Thus the
+ultrafilter generated by a ground-model P-point survives the entire
+iteration. In particular `Miller/IterationReaping` supplies a reaping
+family of size at most ℵ₁ in the final extension.
+
+## Symmetries of Cohen names
 
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
 ground sets. `Forces.lean` transports forced membership by partial
@@ -2671,6 +2745,34 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   a `T₁` space, homogeneity criteria from points not separated by disjoint neighbourhoods, a Baire
   criterion for spaces covered by open images of Baire spaces, and the failure of first
   countability at every point of an uncountable power of `ℕ`.
+- `Theorems/HomogeneousDispersion.lean` and `Theorems/LiphamPerfectDispersion.lean`
+  prove countable dispersion under CH for separable homogeneous Lindelöf biconnected
+  T₁ spaces and for perfectly normal Lindelöf biconnected spaces that are separable
+  or first countable and T₁.
+- `Theorems/LiphamCdhDispersion.lean` uses point stabilisers to extend countable
+  dispersion under CH to separable CDH biconnected T₁ spaces.
+  `Theorems/LiphamCdhRegular.lean` proves regularity for first-countable
+  separable Hausdorff CDH spaces. `Theorems/LiphamSigmaCompact.lean` gives a
+  countability criterion for such spaces via compact covers.
+- `Theorems/LiphamBaire.lean` rules out the locally connected Baire case
+  below the first measurable cardinal.
+- `Theorems/LiphamCompactSymmetry.lean` constructs disjoint dense sets in
+  infinite compact and uncountable σ-compact homogeneous spaces, then applies
+  these results to locally connected biconnected spaces.
+  `Theorems/LiphamLindelofSymmetry.lean` extends the uncountable case to
+  homogeneous Lindelöf spaces under GCH.
+- `Theorems/LiphamPortProducts.lean` treats products of marked spaces with
+  totally disconnected labels, with each marked fibre collapsed separately.
+  A countable base at a mark forces countable compactness of the labels.
+- `Theorems/LiphamCategoryCones.lean`, `Theorems/LiphamCompactCone.lean` and
+  `Theorems/LiphamCompleteCone.lean` transfer Baire category, paracompactness
+  for compact fibres and complete metrizability through cone blow-ups.
+  `Spaces/LiphamRationalFibre.lean` supplies a second-countable nonregular fibre
+  and `Theorems/CountablePowerLocalMetrizable.lean` detects nonmetrizability
+  in every nonempty open set of a countable power.
+  `Spaces/LiphamRationalSheets.lean`, `Spaces/LiphamPolishCone.lean` and
+  `Spaces/LiphamCategoryModels.lean` give nonhomogeneous non-Baire and Polish
+  examples under coanalytic induction and supply the two models for these cones.
 - `TopologyByExample/Theorems/PortBouquetSeparation.lean` and `SharpBouquetSeparation.lean`: port
   bouquets and product-collar bouquets are Hausdorff, regular or completely regular when the base
   and the fibre are; over an infinite fibre the shared ports of a port bouquet are not first
@@ -2698,6 +2800,8 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   Arens square, the deleted rational Bernstein–Niemytzki corkscrew, the Tychonoff corkscrew and
   plank, the Sorgenfrey line, `ℕ ^ 𝔠`, the double arrow square, the rational sequence topology and
   Pol's space, which is totally disconnected).
+- `TopologyByExample/Spaces/LiphamSharpSymmetry.lean` proves nonhomogeneity of sharp
+  bouquets and metrizability of sharp bridge bouquets over discrete spaces.
 - `TopologyByExample/Spaces/LiphamSharpWitnesses.lean`, `LiphamAmalgamWitnesses.lean`,
   `LiphamPortWitnesses.lean`, `LiphamSeparationWitnesses.lean`,
   `LiphamUniformPortWitnesses.lean` and `LiphamPolWitnesses.lean`: product-collar and port bouquets

@@ -64,7 +64,7 @@ theorem sorgenfreyLine_paracompactSpace : ParacompactSpace SorgenfreyLine :=
 section General
 
 variable {A : Type} [FanTests.System A] [Infinite A]
-variable (B : Type) [TopologicalSpace B]
+variable (B : Type*) [TopologicalSpace B]
 
 omit [TopologicalSpace B] in
 theorem nontrivial [Nonempty B] : Nontrivial (PlainOver (A := A) false B) := by
@@ -216,7 +216,7 @@ neighbourhood, an open copy of the complement of the ports, and a homeomorphism 
 the base point would restrict to a metrizable open neighbourhood of that point in the closed
 copy of the fibre. -/
 theorem not_homogeneousSpace_of_notMem {Y : Type} [TopologicalSpace Y] [MetrizableSpace Y]
-    {P : Set Y} {p₀ : P} {p₁ : PortBouquet.Other p₀} {loose : Bool} (B : Type)
+    {P : Set Y} {p₀ : P} {p₁ : PortBouquet.Other p₀} {loose : Bool} (B : Type*)
     [TopologicalSpace B] (hP : ∀ s ⊆ P, IsClosed s) {y : Y} (hy : y ∉ P) {b : B}
     (hb : ∀ V : Set B, IsOpen V → b ∈ V → ¬MetrizableSpace V) :
     ¬HomogeneousSpace (SharpBouquet.Space B p₀ p₁ loose) := by
@@ -257,7 +257,7 @@ theorem not_homogeneousSpace_of_notMem {Y : Type} [TopologicalSpace Y] [Metrizab
     IsEmbedding.subtypeVal).codRestrict N fun v ↦ v.property).metrizableSpace
 
 variable {A : Type} [FanTests.System A] [Infinite A] [Scale A]
-variable (B : Type) [TopologicalSpace B]
+variable (B : Type*) [TopologicalSpace B]
 
 /-- If some point of the fibre has no metrizable open neighbourhood, the bouquet over a metric
 bridge tree is not homogeneous. -/

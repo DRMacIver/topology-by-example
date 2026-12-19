@@ -45,6 +45,140 @@ sparse:
   - recipe: metric-port-bouquet-ordinal
     axioms:
     - ch
+  - recipe: polish-lipham-cone
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: rational-sheet-lipham-space
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(double-novak)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(double-novak)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(compact-leaf-limit)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(compact-leaf-limit)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(cofinite-left-ray-omega-one)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(tight-novak)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(tight-novak)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(refined-rigid-tree)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(refined-rigid-tree)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(rational-extension-plane, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(rational-extension-plane, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(strong-parallel-line)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(strong-parallel-line)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(deleted-rational-bernstein-niemytzki-corkscrew, branch-fan))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(deleted-rational-bernstein-niemytzki-corkscrew, branch-fan))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(deleted-rational-bernstein-niemytzki-corkscrew)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(deleted-rational-bernstein-niemytzki-corkscrew)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(naturals-continuum-power)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(naturals-continuum-power)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sorgenfrey-plane)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sorgenfrey-plane)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(franklin-rajagopalan-plus-compactification)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(franklin-rajagopalan-plus-compactification)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(cofinal-flips)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(cofinal-flips)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(franklin-rajagopalan-initial, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(franklin-rajagopalan-initial, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(double-arrow-square)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(double-arrow-square)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(scattered-plane-line-quotient)
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: nonbaire-lipham-cone(scattered-plane-line-quotient)
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: baire-lipham-cone(branch-fan)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(branch-fan)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(todorcevic-strong-s-space, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: nonbaire-lipham-cone(sum(todorcevic-strong-s-space, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: baire-lipham-cone(sorgenfrey-line)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sorgenfrey-line)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(countable-power(k-topology-on-the-rationals))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(countable-power(k-topology-on-the-rationals))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(countable-power(k-topology-on-the-rationals), two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(countable-power(k-topology-on-the-rationals), two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(countable-power(two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(two-limit-sequence, strong-parallel-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(two-limit-sequence, strong-parallel-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(two-limit-sequence, double-arrow))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(two-limit-sequence, double-arrow))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(two-limit-sequence, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(two-limit-sequence, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-arens-port-product(alexandroff-duplicate-cantor)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-arens-port-product(sum(alexandroff-duplicate-cantor, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-arens-port-product(sum(alexandroff-duplicate-cantor, two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-arens-port-product(sum(alexandroff-duplicate-cantor, sum(cantor-cube-omega-one, two-limit-sequence)))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(suslin-double-arrow, one-point-space))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(alexandroff-duplicate-cantor)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(alexandroff-duplicate-cantor, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(alexandroff-duplicate-cantor, two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(alexandroff-duplicate-cantor, sum(cantor-cube-omega-one, two-limit-sequence)))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-arens-port-product(alexandroff-duplicate-cantor)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-arens-port-product(sum(alexandroff-duplicate-cantor, two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(sum(suslin-double-arrow, one-point-space))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(alexandroff-duplicate-cantor)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(sum(alexandroff-duplicate-cantor, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(sum(alexandroff-duplicate-cantor, two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(suslin-double-arrow, discrete-naturals))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(sum(suslin-double-arrow, discrete-naturals))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
 ---
 This work-in-progress collection investigates nineteen properties of **Lipham spaces** —
 [nondegenerate](../properties/nondegenerate.md), [T₁](../properties/t1.md),
@@ -74,16 +208,17 @@ the incremental path toward a Polish example:
 Every Lipham space is already connected and totally path disconnected, and none can be path
 connected, injectively path connected, contractible, scattered, discrete, finite, linearly orderable,
 embeddable in the real line, zero-dimensional, totally disconnected, or ultraconnected. Every
-Polish Lipham space would be simultaneously completely metrizable, separable, perfectly normal,
-paracompact, Lindelöf, Baire, non-compact, non-$\sigma$-compact, not locally connected, and would
-have a countable dispersion set; studying these properties over general Lipham spaces maps the
-exact obstructions and constructions along the road toward (or ruling out) a Polish example.
+Polish Lipham space is completely metrizable, separable, perfectly normal, paracompact,
+Lindelöf and Baire. It has a countable dispersion set and is neither $\sigma$-compact
+nor locally connected. This leaves three possibilities for its symmetry properties.
 
 Every [separable](../properties/separable.md) [countable dense homogeneous](../properties/countable-dense-homogeneous.md) space has [open homeomorphism orbits](../theorems/separable-cdh-implies-open-orbits.md), and a [connected space with open orbits is homogeneous](../theorems/open-orbits-connected-implies-homogeneous.md). So a separable countable dense homogeneous Lipham space is homogeneous. In fact, since [a biconnected space cannot be a cut-point space](../theorems/biconnected-implies-not-cut-point-space.md), it is [strongly $2$-homogeneous](../theorems/connected-separable-cdh-not-cut-point-space-implies-strongly-2-homogeneous.md).
+If it is also first countable and Hausdorff, it is
+[regular](../theorems/first-countable-separable-t2-cdh-implies-regular.md).
 
 ## Examples in ZFC
 
-The examples below realise 64 distinct combinations in ZFC. Each example is followed by exactly those of the nineteen properties that it has; it lacks all the others. Among these examples every property takes both truth values except second countability and complete metrizability, which all of them lack.
+The examples below realise 75 distinct combinations in ZFC. The individual lists give exactly the properties each example has. Every property takes both truth values except second countability and complete metrizability, which all these examples lack.
 
 ### Ultrafilter topologies
 
@@ -178,6 +313,26 @@ Copies of a metric bridge tree are attached to the points of a second space. All
 - [Sharp uniform bouquet over the Michael line](../spaces/sharp-uniform-metric-bridge-bouquet-michael-line/index.md): Hausdorff, regular, completely regular, normal, first countable, paracompact, countable dense homogeneous.
 - [Sharp uniform bouquet over the Sorgenfrey line](../spaces/sharp-uniform-metric-bridge-bouquet-sorgenfrey-line/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, first countable, paracompact, countable dense homogeneous.
 
+### Varying the index space of a sharp bouquet
+
+Consider the sharp bouquets of the [complete metric amalgam](../operators/sharp-amalgam-bouquet.md),
+the [countable bridge tree](../operators/sharp-countable-metric-bridge-bouquet.md)
+and the [uniform bridge tree](../operators/sharp-uniform-metric-bridge-bouquet.md).
+For each of the following three index spaces the bouquets are first countable,
+nonseparable and nonmetrizable. None is paracompact, Lindelöf, locally connected
+or homogeneous. Countable dense homogeneity holds vacuously.
+
+- The [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) gives completely regular nonnormal bouquets.
+- The sum of [$\omega_1$](../spaces/omega-one/index.md) and the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) gives normal bouquets that are not perfectly normal.
+- The sum of [Pol's space](../spaces/pol-space/index.md) and the Sorgenfrey line gives perfectly normal bouquets.
+
+Only the amalgam bouquets are Baire. The amalgam and countable bridge bouquets
+have countable dispersion sets, while the uniform bridge bouquets have none.
+Using the [discrete double power set of the reals](../spaces/discrete-supercontinuum/index.md)
+for the two bridge trees gives two more examples. These retain the properties of
+the perfectly normal bridge bouquets above except that both are now metrizable
+and paracompact.
+
 ### A refined product
 
 This one is Hausdorff and not regular.
@@ -195,9 +350,95 @@ Under the [continuum hypothesis](../axioms/ch.md), four further candidate combin
 
 With these, all nineteen properties take both truth values. The [metric port bouquet over $\omega_1$](../spaces/metric-port-bouquet-ordinal/index.md), constructed under the continuum hypothesis, has the same combination as the amalgam port bouquet over $\omega_1$ above.
 
-Under [Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md), which holds in $V = L$, the [Polish biconnected space without a dispersion point](../spaces/polish-biconnected-vl/index.md) is a Polish Lipham space: it is completely metrizable, separable and Baire, with a countable dispersion set. Whether it is homogeneous or countable dense homogeneous is not settled here.
+### Examples from coanalytic induction
+
+[Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md)
+holds in $V=L$. It gives a [Polish Lipham space](../spaces/polish-biconnected-vl/index.md)
+with a countable closed set of marked points. Two modifications of this space
+are separable, metrizable and nonhomogeneous.
+
+- The [Polish Lipham cone](../spaces/polish-lipham-cone/index.md) is completely
+  metrizable. Every neighbourhood of a point in the exceptional fibre contains
+  a copy of the Rubin–Schori–Walsh space, while a nonempty open part of the
+  graph has dimension at most one.
+- The [rational sheets](../spaces/rational-sheet-lipham-space/index.md) share
+  only the marked points. They give a non-Baire example with a nonempty
+  open Baire subspace.
+
+These two modifications do not decide homogeneity of the original space.
+The [Baire](../theorems/baire-lipham-cone-properties.md) and
+[non-Baire](../theorems/nonbaire-lipham-cone-properties.md) cone constructions
+give 48 further combinations under $V=L$. For example, the
+[Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) as fibre gives two
+separable first-countable completely regular nonnormal spaces which differ
+only in the Baire property among the nineteen properties. The countable power
+of the [rational line with the $K$-topology](../spaces/k-topology-on-the-rationals/index.md)
+gives two second-countable Hausdorff examples that fail regularity.
+The examples using
+the [scattered plane with a line collapsed](../spaces/scattered-plane-line-quotient/index.md)
+and [Todorčević's strong S-space](../spaces/todorcevic-strong-s-space/index.md)
+also use the continuum hypothesis.
+
+### Nonseparable Lindelöf examples
+
+Assume [Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md).
+Take the product of a marked space with a nonempty totally disconnected
+space $X$ of labels. Over each
+mark identify the whole fibre to one point. In the port products of the
+[Polish space](../operators/polish-lipham-port-product.md) and of the
+[rational sheets](../operators/sheet-lipham-port-product.md), the marks
+still meet the intersection of any two nondegenerate connected sets.
+Off the marks, the product retains a copy of $X$ over each point.
+
+For example, the [Alexandroff duplicate of the Cantor set](../spaces/alexandroff-duplicate-cantor/index.md)
+gives nonseparable first-countable Lindelöf spaces, one Baire and one
+non-Baire. First replacing an unmarked point by the Arens square gives
+[Baire](../operators/polish-arens-port-product.md) and
+[non-Baire](../operators/sheet-arens-port-product.md) Hausdorff examples
+which fail regularity.
+
+Under $V=L$ there is also a [normal binary Souslin tree](../axioms/binary-souslin-tree.md).
+Take the sum of the [Suslin double arrow](../spaces/suslin-double-arrow/index.md)
+with a single point or with a countably infinite discrete space as label
+space. All four resulting port products are perfectly normal. The first pair
+is first countable. The second pair fails first countability because a
+countable neighbourhood base at a mark would force the label space to be
+countably compact, both for the [Polish space](../theorems/polish-lipham-port-product-hereditarily-lindelof.md)
+and for the [rational sheets](../theorems/sheet-lipham-port-product-hereditarily-lindelof.md).
+
+## Countable dispersion under CH
+
+Under the continuum hypothesis, every
+[second-countable](../theorems/ch-second-countable-biconnected-implies-countable-dispersion-set.md)
+Lipham space has a countable dispersion set. So does every
+[separable homogeneous Lindelöf](../theorems/ch-biconnected-homogeneous-dispersion.md)
+Lipham space. In the separable case,
+[countable dense homogeneity](../theorems/ch-separable-cdh-biconnected-dispersion.md)
+alone suffices, since homeomorphisms fixing a point can move a countable set
+missing it into a given countable dense set. For perfectly normal Lindelöf Lipham spaces it suffices to assume
+either [separability](../theorems/ch-separable-perfectly-normal-lindelof-biconnected-dispersion.md)
+or [first countability](../theorems/ch-first-countable-perfectly-normal-lindelof-biconnected-dispersion.md).
+
+## Locally connected spaces
+
+Every locally connected Lipham space is
+[hyperconnected](../theorems/t1-locally-connected-biconnected-implies-hyperconnected.md).
+Its dense subsets are connected and no two are disjoint. Under $V=L$ there
+are [no measurable cardinals](../axioms/no-measurable-cardinals.md), so
+[none of these spaces is Baire](../theorems/no-measurable-cardinals-locally-connected-biconnected-not-baire.md).
+
+In ZFC, such a space cannot be
+[both compact and homogeneous](../theorems/compact-locally-connected-t1-nondegenerate-biconnected-implies-not-homogeneous.md).
+If it is [homogeneous and $\sigma$-compact](../theorems/sigma-compact-homogeneous-locally-connected-t1-nondegenerate-biconnected-implies-countable.md),
+it is countable. Under the generalized continuum hypothesis the same is true
+if it is [homogeneous and Lindelöf](../theorems/gch-lindelof-homogeneous-locally-connected-biconnected-implies-countable.md).
 
 ## Status of the classification
 
-The classification is partial. A combination left unresolved may still
+Of the 668 combinations left by the ZFC obstructions, 75 are realised in
+ZFC. Under $V=L$, 71 further combinations are realised and 110 are
+excluded. This settles the locally connected case, with twelve distinct
+combinations, all realised in ZFC.
+
+The other 412 combinations remain unresolved here. A combination left unresolved may still
 have a known example or obstruction in the literature.

@@ -11,7 +11,7 @@ public import TopologyByExample.Theorems.RigidGapOrbit
 /-!
 # Finite multiplicities in a bouquet of rigid squares
 
-Repeat each puncture on the left edge of the rigid square a fixed number of
+Repeat each selected puncture on the left edge of the rigid square a fixed number of
 times. Homeomorphisms of the resulting sum permute only the copies with the
 same puncture. We study spaces formed by joining all the punctures at a
 single point fixed by every homeomorphism.
@@ -28,23 +28,23 @@ namespace TopologyByExample.RepeatedBouquet
 open PuncturedRigidSquareSum (puncture Fiber connected_fiber puncture_injective)
 
 /-- The disjoint union left after deletion of the centre. -/
-abbrev Arms (n : ℕ) := Σ j : I × Fin n, Fiber j.1
+abbrev Arms {J : Type} (p : J ↪ I) (n : ℕ) := Σ j : J × Fin n, Fiber (p j.1)
 
-variable {n : ℕ}
+variable {J : Type} {p : J ↪ I} {n : ℕ}
 
 /-- The action of the independent permutations of the copies of each puncture. -/
-def permute (π : I → Perm (Fin n)) : Arms n ≃ₜ Arms n where
+def permute (p : J ↪ I) (π : J → Perm (Fin n)) : Arms p n ≃ₜ Arms p n where
   toFun a := ⟨⟨a.1.1, π a.1.1 a.1.2⟩, a.2⟩
   invFun a := ⟨⟨a.1.1, (π a.1.1).symm a.1.2⟩, a.2⟩
   left_inv := by rintro ⟨⟨i, j⟩, x⟩; simp
   right_inv := by rintro ⟨⟨i, j⟩, x⟩; simp
   continuous_toFun := continuous_sigma fun j ↦
-    continuous_sigmaMk («σ» := fun v : I × Fin n ↦ Fiber v.1) (i := (j.1, π j.1 j.2))
+    continuous_sigmaMk («σ» := fun v : J × Fin n ↦ Fiber (p v.1)) (i := (j.1, π j.1 j.2))
   continuous_invFun := continuous_sigma fun j ↦
-    continuous_sigmaMk («σ» := fun v : I × Fin n ↦ Fiber v.1) (i := (j.1, (π j.1).symm j.2))
+    continuous_sigmaMk («σ» := fun v : J × Fin n ↦ Fiber (p v.1)) (i := (j.1, (π j.1).symm j.2))
 
-private theorem preserves (h : Arms n ≃ₜ Arms n) (i : I) (j : Fin n) :
-    ∃ k : Fin n, ∀ x : Fiber i, h ⟨(i, j), x⟩ = ⟨(i, k), x⟩ := by
+private theorem preserves (h : Arms p n ≃ₜ Arms p n) (i : J) (j : Fin n) :
+    ∃ k : Fin n, ∀ x : Fiber (p i), h ⟨(i, j), x⟩ = ⟨(i, k), x⟩ := by
   let := RigidSquare.t2Space
   let := RigidSquare.compactSpace
   let := RigidSquare.rigidSpace
@@ -55,13 +55,13 @@ private theorem preserves (h : Arms n ≃ₜ Arms n) (i : I) (j : Fin n) :
     (h.symm.continuous.comp (continuous_sigmaMk (i := (t, k)))).exists_lift_sigma
   have a (x) : h ⟨(i, j), x⟩ = ⟨(t, k), f x⟩ := congrFun ef x
   have b (y) : h.symm ⟨(t, k), y⟩ = ⟨u, g y⟩ := congrFun eg y
-  have c (x) : (⟨u, g (f x)⟩ : Arms n) = ⟨(i, j), x⟩ := by
+  have c (x) : (⟨u, g (f x)⟩ : Arms p n) = ⟨(i, j), x⟩ := by
     rw [← b, ← a, h.symm_apply_apply]
-  obtain ⟨x⟩ := (connected_fiber i).toNonempty
+  obtain ⟨x⟩ := (connected_fiber (p i)).toNonempty
   obtain rfl : u = (i, j) := congrArg Sigma.fst (c x)
-  have inj (v) : Injective (Sigma.mk (β := fun s : I × Fin n ↦ Fiber s.1) v) :=
+  have inj (v) : Injective (Sigma.mk (β := fun s : J × Fin n ↦ Fiber (p s.1)) v) :=
     sigma_mk_injective
-  let e : Fiber i ≃ₜ Fiber t :=
+  let e : Fiber (p i) ≃ₜ Fiber (p t) :=
     { toFun := f
       invFun := g
       left_inv := fun z ↦ inj _ (c z)
@@ -69,26 +69,26 @@ private theorem preserves (h : Arms n ≃ₜ Arms n) (i : I) (j : Fin n) :
       continuous_toFun := hf
       continuous_invFun := hg }
   obtain ⟨he, hfix⟩ := RigidSpace.puncture_homeomorph e
-  obtain rfl := puncture_injective he
+  obtain rfl := p.injective (puncture_injective he)
   exact ⟨k, fun z ↦ (a z).trans (congrArg (Sigma.mk (i, k)) (Subtype.ext (hfix z)))⟩
 
 /-- Each puncture type is preserved, and only the label of the copy may change. -/
-theorem classification (h : Arms n ≃ₜ Arms n) : ∃ π, h = permute π := by
+theorem classification (h : Arms p n ≃ₜ Arms p n) : ∃ π, h = permute p π := by
   choose f hf using preserves h
-  have hinj (i : I) : Injective (f i) := by
+  have hinj (i : J) : Injective (f i) := by
     intro j k hjk
-    obtain ⟨x⟩ := (connected_fiber i).toNonempty
+    obtain ⟨x⟩ := (connected_fiber (p i)).toNonempty
     have a : h ⟨(i, j), x⟩ = h ⟨(i, k), x⟩ := by rw [hf, hf, hjk]
-    exact congrArg (fun z : Arms n ↦ z.1.2) (h.injective a)
+    exact congrArg (fun z : Arms p n ↦ z.1.2) (h.injective a)
   refine ⟨fun i ↦ Equiv.ofBijective (f i) (Finite.injective_iff_bijective.mp (hinj i)), ?_⟩
   exact Homeomorph.ext fun ⟨⟨i, j⟩, x⟩ ↦ hf i j x
 
 /-- A bouquet admitting all permutations of equal arms, with an invariant centre. -/
-structure Chart (n : ℕ) (Y : Type) [TopologicalSpace Y] where
+structure Chart (p : J ↪ I) (n : ℕ) (Y : Type) [TopologicalSpace Y] where
   /-- Common point of the arms. -/
   centre : Y
   /-- The punctured arms. -/
-  incl : Arms n → Y
+  incl : Arms p n → Y
   /-- Punctured arms have the disjoint sum topology. -/
   emb : IsOpenEmbedding incl
   /-- Only the centre lies outside the punctured arms. -/
@@ -96,23 +96,23 @@ structure Chart (n : ℕ) (Y : Type) [TopologicalSpace Y] where
   /-- Every homeomorphism fixes the centre. -/
   fixes : ∀ h : Y ≃ₜ Y, h centre = centre
   /-- Every permutation of equal copies extends across the centre. -/
-  extend : ∀ π, ∃ h : Y ≃ₜ Y, ∀ x, h (incl x) = incl (permute π x)
+  extend : ∀ π, ∃ h : Y ≃ₜ Y, ∀ x, h (incl x) = incl (permute p π x)
 
 namespace Chart
 
-variable {Y : Type} [TopologicalSpace Y] (c : Chart n Y)
+variable {Y : Type} [TopologicalSpace Y] (c : Chart p n Y)
 
 include c
 
 private theorem acts (h : Y ≃ₜ Y) :
-    ∃ π, ∀ x, h (c.incl x) = c.incl (permute π x) := by
+    ∃ π, ∀ x, h (c.incl x) = c.incl (permute p π x) := by
   have hi : h '' range c.incl = range c.incl := by
     rw [c.cover, h.image_compl, image_singleton, c.fixes]
   let a := c.emb.toIsEmbedding.toHomeomorph
   let b := (h.image (range c.incl)).trans (Homeomorph.setCongr hi)
   obtain ⟨π, hπ⟩ := classification (a.trans (b.trans a.symm))
   refine ⟨π, fun x ↦ ?_⟩
-  have ht : a.symm (b (a x)) = permute π x := DFunLike.congr_fun hπ x
+  have ht : a.symm (b (a x)) = permute p π x := DFunLike.congr_fun hπ x
   exact congrArg Subtype.val (a.symm_apply_eq.mp ht)
 
 private theorem cases (y : Y) : y = c.centre ∨ ∃ x, c.incl x = y := by
@@ -170,7 +170,7 @@ theorem infinitelyManyOrbits [Infinite Y] : ¬FinitelyManyOrbitsSpace Y := by
 
 omit c in
 /-- Two copies of each puncture give an abelian group. -/
-theorem abelian (b : Chart 2 Y) : AbelianHomeomorphismGroup Y := by
+theorem abelian (b : Chart p 2 Y) : AbelianHomeomorphismGroup Y := by
   constructor
   intro f g
   obtain ⟨π, hp⟩ := b.acts f
@@ -186,39 +186,43 @@ theorem abelian (b : Chart 2 Y) : AbelianHomeomorphismGroup Y := by
 
 omit c in
 /-- Three copies permit two transpositions which do not commute. -/
-theorem nonabelian (b : Chart 3 Y) : ¬AbelianHomeomorphismGroup Y := by
+theorem nonabelian [Nonempty J] (b : Chart p 3 Y) : ¬AbelianHomeomorphismGroup Y := by
   intro h
   obtain ⟨f, hf⟩ := b.extend (fun _ ↦ swap 0 1)
   obtain ⟨g, hg⟩ := b.extend (fun _ ↦ swap 1 2)
-  obtain ⟨x⟩ := (connected_fiber 0).toNonempty
-  have a := DFunLike.congr_fun (h.out f g) (b.incl ⟨(0, 0), x⟩)
+  obtain ⟨i⟩ := (inferInstance : Nonempty J)
+  obtain ⟨x⟩ := (connected_fiber (p i)).toNonempty
+  have a := DFunLike.congr_fun (h.out f g) (b.incl ⟨(i, 0), x⟩)
   rw [Homeomorph.trans_apply, Homeomorph.trans_apply, hf, hg, hg, hf] at a
-  have eq := congrArg (fun z : Arms 3 ↦ z.1.2) (b.emb.injective a)
+  have eq := congrArg (fun z : Arms p 3 ↦ z.1.2) (b.emb.injective a)
   exact (by decide : swap (1 : Fin 3) 2 (swap 0 1 0) ≠ swap 0 1 (swap 1 2 0)) eq
 
-/-- Distinct heights give distinct swaps, so the group is uncountable. -/
-theorem uncountableHomeo (hn : 2 ≤ n) : ¬ CountableHomeomorphismGroup Y := by
+/-- Independently swapping the first two copies on any subset of the heights
+gives uncountably many homeomorphisms even for a countable family of heights. -/
+theorem uncountableHomeo [Infinite J] (hn : 2 ≤ n) : ¬ CountableHomeomorphismGroup Y := by
   classical
   intro h
   let a : Fin n := ⟨0, by omega⟩
   let b : Fin n := ⟨1, by omega⟩
   have hab : b ≠ a := by simp [a, b]
-  let π (i j : I) : Perm (Fin n) := if i = j then swap a b else 1
-  choose f hf using fun i ↦ c.extend (π i)
+  let π (s : Set J) (i : J) : Perm (Fin n) := if i ∈ s then swap a b else 1
+  choose f hf using fun s ↦ c.extend (π s)
   have hinj : Injective f := by
-    intro i j he
-    by_contra hij
-    obtain ⟨x⟩ := (connected_fiber i).toNonempty
-    have h1 := hf i ⟨(i, a), x⟩
+    intro s t he
+    ext i
+    obtain ⟨x⟩ := (connected_fiber (p i)).toNonempty
+    have h1 := hf s ⟨(i, a), x⟩
     rw [he, hf] at h1
-    have h2 : π j i a = π i i a :=
-      congrArg (fun z : Arms n ↦ z.1.2) (c.emb.injective h1)
-    exact hab (by simpa [π, Ne.symm hij] using h2.symm)
+    have h2 : π t i a = π s i a :=
+      congrArg (fun z : Arms p n ↦ z.1.2) (c.emb.injective h1)
+    have test (v : Set J) : π v i a = b ↔ i ∈ v := by
+      by_cases hv : i ∈ v <;> simp [π, hv, Ne.symm hab]
+    rw [← test s, ← test t, h2]
   have := h.out
-  have : Uncountable I := by
-    rw [← Cardinal.aleph0_lt_mk_iff, Cardinal.mk_Icc_real zero_lt_one]
-    exact Cardinal.aleph0_lt_continuum
-  exact not_countable (α := I) hinj.countable
+  have : Uncountable (Set J) := by
+    rw [← Cardinal.aleph0_lt_mk_iff, Cardinal.mk_set]
+    exact (Cardinal.aleph0_le_mk J).trans_lt (Cardinal.cantor _)
+  exact not_countable (α := Set J) hinj.countable
 
 end Chart
 
