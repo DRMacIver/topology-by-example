@@ -534,6 +534,7 @@ public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.CompactUncountableStar
+public import TopologyByExample.Spaces.CompatibleColours
 public import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
