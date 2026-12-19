@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \input{preamble.tex}
 \title[A complete metric biconnected space in ZFC]{A complete metric biconnected space\\ without a dispersion point in ZFC}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier work by Claude Opus and Gemini 4 Neon}}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier work by Claude Opus, Gemini 4 Neon and Claude Opus 5.5}}
 \date{19 December 2026}
 \newcommand{\sat}[1]{R[#1]}
 \newcommand{\sgn}{\operatorname{sgn}}
@@ -10,17 +10,17 @@
 \newcommand{\two}{\{0,1\}}
 \begin{document}
 \begin{abstract}
-We construct in $\ZFC$ a complete metric space with at least two points in which any two nondegenerate connected subsets meet and every finite deletion leaves a connected space. This answers the complete-metric question in Lipham's dissertation. A countable closed discrete set meets every nondegenerate connected subset, yet every separable subspace is totally disconnected. The construction starts with a separable planar example. A countable tree of compact sets codes separating graphs so that, on a suitable set of continuum many candidates for the next point, each earlier graph excludes at most one. This replaces the use of the continuum hypothesis in the planar recursion.
+We construct in $\ZFC$ a complete metric space with at least two points in which any two nondegenerate connected subsets meet and every finite deletion leaves a connected space. This answers the complete-metric question in Lipham's dissertation. A countable closed discrete set meets every nondegenerate connected subset, yet every separable subspace is totally disconnected. The construction starts with a separable planar example. To prove connectedness in the planar recursion, we have to meet separating continua. In the key nonvertical case a countable tree of compact sets gives continuum many candidate points on a separating continuum, of which each earlier graph excludes at most one. This replaces the use of the continuum hypothesis.
 \end{abstract}
 \JournalMasthead{TBE-J-00075}{1.0.0}{2026-12-19}
 \maketitle
-\JournalFootnote{AI authorship. GPT-6 wrote this paper and proved the $\ZFC$ construction and the light map criterion. David R.\ MacIver directed this work and the earlier complete-metric construction, which uses work by Claude Opus, Gemini 4 Neon and an OpenAI model whose version was not recorded. Evgenii Pavlov directed Gemini 4 Neon's earlier application under the continuum hypothesis. Neither human contributor took part in writing this paper. The proofs are verified in Lean~4. \url{https://topologybyexample.com/journal/00075/}. CC BY 4.0.}
+\JournalFootnote{AI authorship. GPT-6 wrote this paper and proved the $\ZFC$ construction and the separable-subspace criterion. David R.\ MacIver directed this work and the earlier construction by Claude Opus, Gemini 4 Neon and an OpenAI model of unrecorded version. Evgenii Pavlov directed Gemini 4 Neon's application under the continuum hypothesis. Deklan Webster directed Claude Opus 5.5's formalisation of the common-point property for the complete example. The human contributors did not write the paper. Proofs verified in Lean~4. \url{https://topologybyexample.com/journal/00075/}. CC BY 4.0.}
 
 \section{Two questions about completeness}
 
 A connected space is \emph{biconnected} if it cannot be partitioned into two connected sets each containing at least two points. We call a set with at least two points \emph{nondegenerate}. A \emph{dispersion set} has totally disconnected complement, and a \emph{dispersion point} is a point whose singleton is a dispersion set. Throughout, totally disconnected means that every connected subset has at most one point.
 
-Miller \cite[Theorem~8]{Miller} used the continuum hypothesis to construct a biconnected set in the plane without a dispersion point. Lipham asked in his dissertation \cite[\S2.2, Question~1]{Thesis} whether such a space can be completely metrizable (\TbeOp{1186}). His later paper \cite[\S7, Question~1]{Lipham} asks whether every \emph{separable} completely metrizable biconnected space has a dispersion point. The existence question \TbeOp{0169} asks for a counterexample to this assertion. We require examples to have at least two points throughout. The following theorem answers the dissertation question.
+Miller \cite[Theorem~8]{Miller} used the continuum hypothesis to construct a biconnected set in the plane without a dispersion point. Lipham asked in his dissertation \cite[\S2.2, Question~1]{Thesis} whether there exists a completely metrizable biconnected space without a dispersion point, with no restriction on separability or on the ambient space (\TbeOp{1186}). His later paper \cite[\S7, Question~1]{Lipham} asks whether every \emph{separable} completely metrizable biconnected space has a dispersion point. The existence question \TbeOp{0169} asks for a counterexample to this assertion. We require examples to have at least two points throughout. The following theorem answers the dissertation question.
 
 \begin{theorem}\label{thm:main}
 In $\ZFC$ there exist a complete metric space $X$ and a countably infinite closed discrete set $D_X\subset X$ such that
@@ -47,7 +47,7 @@ Every nondegenerate connected subset of $M$ is dense in $M$, and every finite de
 
 Condition (b) obstructs a separation by forcing the colours to have a common limit. The finite deletions in (b) will also matter when we pass to the complete space. For (a) the task is almost the reverse. For \emph{every} colouring of $D$ we want a separator of the ambient continuum that meets $M$ only in points of one colour. A dense connected set has to cross it.
 
-Write $\cont=2^{\aleph_0}$. In a recursion of length $\cont$ a new point must avoid the old separators and a new separator must avoid the old points outside $D$. Under the continuum hypothesis the earlier choices are countable. To handle a longer initial segment we arrange for the same countable family of closed tests to recognise every separating graph used in the recursion. Thus even when a graph meets a potential separator on a large nowhere dense set, we can make it exclude at most one of a specially chosen family of points. The compact parts of all the witnesses in (b) will come from just countably many Cantor sets.
+Write $\cont=2^{\aleph_0}$. In a recursion of length $\cont$ a new point outside $D$ must avoid the old separators and a new separator must avoid the old points outside $D$. Under the continuum hypothesis the earlier choices are countable. To handle a longer initial segment we arrange for the same countable family of closed tests to recognise every separating graph used in the recursion. Thus even when a graph meets a potential separator on a large nowhere dense set, we can make it exclude at most one of a specially chosen family of points. Each compact witness in (b) will lie in a fixed countable union of Cantor sets together with at most one extra point, the common limit of the two colours.
 
 \section{The plane and its separators}\label{sec:plane}
 
@@ -167,29 +167,29 @@ For $p\in K$ write $\tau(p)=\{B\in\Tree:p\in B\}$. A decreasing sequence $(B_n)$
 In fact a node containing such a $p\in\Gamma$ must be comparable with every $B_n$. It cannot lie in them all since each of its fibres has more than one point. The reverse implication follows by testing the $B_n$ themselves.
 
 \begin{lemma}\label{lem:graphs}
-Given a binary colouring of $D$ and $F\subset K\setminus D$ of cardinality less than $\cont$, there are two such graphs, strictly ordered over a common clopen window $V$, whose restrictions to $V$ have union $J$ satisfying
+Given a binary colouring of $D$ and $F\subset K\setminus D$ of cardinality less than $\cont$, there are two such graphs and a window $V=C\cap[a,b]$, with $a<b$ and $a,b\notin C$, on which the lower graph lies strictly below some fixed height and the upper graph strictly above it. The union $J$ of their restrictions to $V$ satisfies the following conditions.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $J$ separates $K$, is contained in $B_*$ and misses $F$,
 \item all pins of $J$ have one colour, and their longitudes are dense in $V$ on each graph.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-There are a node $B$, a window $W$ and a colour dense in longitude over $W$ in \emph{every} node contained in $B$. Use red at the root on all of $C$ if possible. Otherwise some node misses red over a window, and all nodes below it have dense blue longitudes there. Use request (3) and shrink the resulting window to a clopen $V$.
+There are a node $B$, a window $W$ and a colour dense in longitude over $W$ in \emph{every} node contained in $B$. Use red at the root on all of $C$ if possible. Otherwise some node misses red over a window, and all nodes below it have dense blue longitudes there. Use request (3) for two children separated by a fixed height $q$ on a smaller window. Choose a longitude there and enclose it between $a<b$ outside $C$ so close that $V=C\cap[a,b]$ lies in that window. This is possible since $C$ has empty interior. The window $V$ is clopen in $C$.
 
 Starting in each of the two ordered children, enumerate a base of nonempty open subsets of $V$ and enumerate $D$. At step $n$ select a pin of the chosen colour over the $n$th basic set in the current node. Retain all selected pins and exclude the $n$th point of $D$ if of the other colour. Use request (2) with bound $1/(n+1)$ to continue in two ways. Along every binary branch the limiting graph has the required pins and excludes the other colour. Each point off $D$ lies on the graph of at most one branch of this binary construction, by looking at the first split. There are $\cont$ branches, so choose one missing $F$ in each construction.
 
-Write $l<u$ for the resulting functions on $V$. The region
+Write $l<q<u$ for the resulting functions and separating height on $V$. The region
 \[
  \{(x,y):x\in V,\ l(x)<y<u(x)\}
 \]
 is nonempty and open in $K$, and its relative boundary lies in $J$. Points on a vertical fibre above $u$ lie outside its closure. This gives the separation and proves the lemma.
 \end{proof}
 
-We use only the traces $J$ in $K$. To realise them as traces of closed plane curves, first restrict to a smaller window $C\cap[a,b]$ with $a,b\notin C$ on which the graphs lie in disjoint height intervals. Extend each function by linear interpolation across the gaps and constantly at the two ends, and join their ends by vertical segments outside $K$. Restricting the graphs to a smaller window preserves the density of pins.
+To realise this same $J$ as the trace in $K$ of a closed plane curve, extend $l,u$ continuously to $[a,b]$ with values in $(-1,q)$ and $(q,1)$ respectively. Tietze extension applies since the original ranges lie in compact subintervals of these intervals. Join the two graphs at each end by a vertical segment. Both segments miss $K$ since $a,b\notin C$.
 
 \section{Choosing a point after many separators}\label{sec:avoid}
 
-We first give a form of the perfect set argument used twice below. On a dense $G_\delta$ subset $G$ of a Cantor window, any countably many closed nowhere dense relations in $G^2$ can be avoided on all distinct pairs of a set of cardinality $\cont$. To see this, use a compatible complete metric on $G$, which has no isolated points. Starting with $G$, split each of finitely many open cells at a level into two smaller nonempty open cells. Choose their centres jointly in the finite product of the prescribed parent cells, avoiding the first $n$ relations on every ordered pair of different indices at step $n$. Each condition is dense open by openness of the coordinate projections onto pairs, and we can include the diagonal among the relations. Shrink around the centres to obtain pairwise disjoint closures inside the parents, of diameter at most $2^{-n}$, whose products still avoid these relations. The branch limits are distinct and have the required property. They form a Cantor set, since shrinking diameters give continuity of the map from the compact binary sequence space.
+We first give a form of the perfect set argument used twice below. On a dense $G_\delta$ subset $G$ of a Cantor window, any countably many closed nowhere dense relations in $G^2$ can be avoided on all distinct pairs of a set of cardinality $\cont$. To see this, use a compatible complete metric on $G$, which has no isolated points. Starting with $G$, split each of finitely many open cells at a level into two smaller nonempty open cells. Choose their centres jointly in the finite product of the prescribed parent cells, avoiding the first $n$ relations on every ordered pair of different indices at step $n$. Each condition is dense open by openness of the coordinate projections onto pairs, and we can include the diagonal among the relations. Shrink around the centres to obtain pairwise disjoint closures inside the parents, of diameter at most $2^{-n}$, whose products still avoid these relations. The branch limits are distinct and have the required property.
 
 \begin{lemma}\label{lem:residual}
 Let $A$ be a meagre saturated $F_\sigma$ set containing $D$ and all exceptional composants. Let $(J_i)_{i\in I}$ be traces as in \cref{lem:graphs}, and $r_i\in K$, with $|I|<\cont$. If $P\subset D$ is finite, then
@@ -204,7 +204,7 @@ Take a plane continuum $B$ separating $K$. By \cref{lem:plane} it suffices to me
 
 Apply the perfect set argument on $C\setminus L(A)$ to the closed pieces of the composant relation at height zero. They remain nowhere dense on this dense subspace. We get $\cont$ distinct composants outside $A$, so we can take one different from every $\sat{\{r_i\}}$. It is dense and connected, and hence meets $B$ at some $p$. This argument works for every one of these composants, so $B$ is nondegenerate. If $p$ lies outside the open strip it already works. Otherwise take a nondegenerate subcontinuum $L$ of $B$ through $p$ in $\R\times(-1,1)$ by boundary bumping. If $L$ is vertical it contains a segment in our composant. Each $J_i$ costs at most two points of the segment. We are done in that case.
 
-Otherwise the first projection of $L$ is a nondegenerate interval containing the nonexceptional longitude of $p$. It therefore contains a Cantor window $U$. For each $x\in U$ let $z(x)$ be the point of $B$ of least height over $x$ in $[-1,1]$. This is a Borel choice, since the height sublevel sets are compact projections relative to $U$. The countably many tests $z(x)\in T$, $T\in\Tree$, are Borel. Each agrees with an open set off a meagre set. Remove those meagre sets and the boundaries of the open sets, as well as $L(A)$, passing to a dense $G_\delta$ subset $G$ of $U$ on which all tests are relatively clopen. Thus
+Otherwise the first projection of $L$ is a nondegenerate interval containing the nonexceptional longitude of $p$. It therefore contains a Cantor window $U$. For each $x\in U$ let $z(x)$ be the point of $B$ of least height over $x$ in $[-1,1]$. This is a Borel choice, since the sublevel set at height $t$ is $U$ intersected with the compact projection of $B\cap(C\times[-1,1])\cap\{(x,y):y\le t\}$. The countably many tests $z(x)\in T$, $T\in\Tree$, are Borel. Each agrees with an open set off a meagre set. Remove those meagre sets and the boundaries of the open sets, as well as $L(A)$, passing to a dense $G_\delta$ subset $G$ of $U$ on which all tests are relatively clopen. Thus
 \[
  \sigma:G\longrightarrow \two^{\Tree},\qquad \sigma(x)=\tau(z(x))
 \]
@@ -291,7 +291,7 @@ For row $m$ evaluate this interval at $t=q_m+g(x)$, writing its endpoints as $l_
  D_m=\{(x,y):x\in C,\ l_m(x)\le y\le u_m(x)\},\qquad
  F_m=\{(b_j,T_{b_j}(t_j)):m(j)=m\}.
 \]
-At fixed $x$ the completed intervals are strictly ordered for strictly ordered inputs. Each completed summand is ordered, and the leading $t$ supplies strictness. Thus rows are disjoint. Their lower endpoints are lower semicontinuous and upper endpoints upper semicontinuous. This holds for each summand by the chosen extreme values at its singularity and passes to the series by uniform convergence. The rows are compact by these inequalities and the height bounds. Each vertical interval has length at most $1/16$.
+At fixed $x$ the completed intervals are strictly ordered for strictly ordered inputs. Each completed summand is ordered, and the leading $t$ supplies strictness. Thus rows are disjoint. Their lower endpoints are lower semicontinuous and upper endpoints upper semicontinuous. This holds for each summand by the chosen extreme values at its singularity and passes to the series by uniform convergence. The rows are compact by these inequalities and the height bounds. Each vertical interval has length at most one.
 
 At $b_j$ on row $m(j)$ the two endpoints are $T_{b_j}(t_j)\pm w_j$. Both row functions tend to the lower endpoint from the left and to the upper endpoint from the right. Indeed by \eqref{eq:tilt} the ratio $|x-b_j|/|g(x)-g(b_j)|$ tends to zero, making the $j$th fraction tend to $-1$ and $1$ respectively. All other terms are continuous at the centre and their tails are uniformly small, even for the completed functions. Away from the jumps of a given row its two functions coincide and are continuous there. In particular $F_m$ is discrete, since the middle of a jump has a neighbourhood in the row lying over its longitude alone.
 

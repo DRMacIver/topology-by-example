@@ -8,10 +8,10 @@ lean: TopologyByExample.CurveTests.Separates.factors
 ---
 ## Statement
 
-Suppose every point of $X$ has a closed specialisation and closed
+Suppose every point of $X$ has a [closed specialisation](closed-specialisations-countable-discrete.md) and closed
 points can be separated by disjoint open sets from countable closed
-discrete sets missing them. If $\dim X\le1$ or $X$ has a countable
-dispersion set, then $X$ passes the
+discrete sets missing them. If [$\dim X\le1$](../properties/dim-at-most-one.md) or $X$ has a [countable
+dispersion set](../properties/has-countable-dispersion-set.md), then $X$ passes the
 [one-dimensional compact test](compact-curve-test-homotopy.md).
 
 ## Proof

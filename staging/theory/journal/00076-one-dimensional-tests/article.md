@@ -47,4 +47,6 @@ whose singleton is closed. If a closed point and a countable closed
 discrete set missing it can always be separated by disjoint open
 sets, we can move each value $x$ of a test map to such a $y$ at the
 very last instant. The resulting map is continuous and has Hausdorff
-image.
+image. If the original space has dimension at most one or a countable
+dispersion set, this compact image has dimension at most one, so the
+test applies.

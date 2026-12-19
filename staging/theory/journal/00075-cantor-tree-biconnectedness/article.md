@@ -27,20 +27,31 @@ other on $D$, we could give their traces opposite colours. Each is dense
 in the surrounding continuum and hence has to cross the separator,
 making the prescribed colour impossible for one of them.
 
-There is a competing demand. To keep the planar set connected, we need
-points where the two colours come arbitrarily close together. Each such
-point chosen outside $D$ must avoid all earlier separators. In the
-[earlier construction](https://topologybyexample.com/journal/00002/)
-the continuum hypothesis made this a countable avoidance problem. Without
-it, the earlier stages might already number uncountably many.
+To keep the planar set connected, whenever both colours occur we also
+need a common limit of the two colours. It may already be in $D$. If it
+lies outside $D$ it must avoid all earlier separators. How can we be sure
+that the points still available contain a common limit? We first prove that the available set is connected.
+Since the surviving points of $D$ are dense there, the closures of the
+two colours cover this set and must meet in it.
 
-We choose the separating graphs from branches of one countable tree of
-compact sets. Away from $D$ a point on a branch has a code, the list of
-tree nodes containing it. Within the window of a given graph, this code
-identifies membership in the graph. On a suitable perfect set we can
-separate the codes that matter. Each earlier graph then rules out at most
-one candidate. Even after discarding one candidate per graph there are
-points left, since the perfect set has the size of the continuum.
+To prove this connectedness it suffices to meet each continuum that
+separates the surrounding space. In the
+[earlier construction](https://topologybyexample.com/journal/00002/)
+the continuum hypothesis made avoidance of earlier choices a countable
+problem. Without it there might already be uncountably many such choices.
+
+Our separating graphs come from branches of one countable tree of compact
+sets. Away from $D$ a point on a branch has a code, the list of tree nodes
+containing it. Within the window of a given graph, this code identifies
+membership in the graph. In the key case, a piece of the separating
+continuum extends across a range of longitudes. We choose continuum many
+longitudes and a point over each, arranging that each earlier graph
+contains at most one of these points. Each earlier stage used two graphs
+and also excluded one *composant* outside $D$. Two points are in the
+same composant if some proper compact connected subset of the ambient
+continuum contains them both. Our candidates are in distinct composants.
+An earlier stage therefore rules out at most three of them. Some candidate
+survives because there have been fewer than continuum many stages.
 
 ## Where separability is lost
 

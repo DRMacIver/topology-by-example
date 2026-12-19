@@ -85,10 +85,11 @@ abstract: >-
   homology groups of $X$ are torsion-free. Homotopy and integral homology
   vanish in degrees at least two. The test works for weak Hausdorff spaces
   of dimension at most one and for spaces with unique sequential limits
-  and a countable dispersion set. We also obtain the conclusions by moving
-  a map to closed specialisations of its values. The underlying transfer
-  argument tests each homotopy degree and each possible torsion relation
-  separately.
+  and a countable dispersion set. Under a separation condition on closed
+  points, moving values to closed specialisations gives the same test
+  when the space has dimension at most one or a countable dispersion set.
+  The transfer argument tests each positive homotopy degree and each
+  possible torsion relation separately.
 novelty_note: >-
   Eda and Kawamura proved the integral homology conclusions for
   one-dimensional normal Hausdorff spaces, following earlier work

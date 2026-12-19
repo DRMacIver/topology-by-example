@@ -17,10 +17,11 @@ dimension at most one. Then all fundamental groups and integral singular
 homology groups of $X$ are torsion-free. Homotopy and integral homology
 vanish in degrees at least two. The test works for weak Hausdorff spaces
 of dimension at most one and for spaces with unique sequential limits
-and a countable dispersion set. We also obtain the conclusions by moving
-a map to closed specialisations of its values. The underlying transfer
-argument tests each homotopy degree and each possible torsion relation
-separately.
+and a countable dispersion set. Under a separation condition on closed
+points, moving values to closed specialisations gives the same test
+when the space has dimension at most one or a countable dispersion set.
+The transfer argument tests each positive homotopy degree and each
+possible torsion relation separately.
 \end{abstract}
 \JournalMasthead{TBE-J-00076}{1.0.0}{2026-12-19}
 \maketitle
@@ -36,7 +37,7 @@ Neither human contributor was involved in authoring the paper.
 A loop represents a possible torsion element of a fundamental group.
 To test the relation $a^m=1$ one needs two pieces of information,
 the loop and a disk filling its $m$-fold traversal. A factorisation
-of the loop alone may lose the disk. Attaching the disk first gives a
+of the loop alone does not specify a filling. Attaching the disk first gives a
 single map on a compact domain, and any factorisation of that map
 retains the relation. The same principle works for a singular cycle
 and a chain bounding a multiple of it.
@@ -187,7 +188,7 @@ Write $f\simeq i g$. Then $g_*w$ satisfies the same relation on $Y$,
 so it vanishes. Hence $v=i_*g_*w=0$.
 \end{proof}
 
-\section{A finite domain for a homology relation}
+\section{Gluing finitely many simplices for a homology relation}
 
 A space is \emph{semilocally simply connected} if each point $a$ has a
 neighbourhood in which every loop based at $a$ contracts in the whole
@@ -255,7 +256,7 @@ $\partial z'=0$ and $\partial c'=mz'$. Put $w=[z']$.
 
 We check the remaining local assertion. Fix $a\in A$. Its
 representatives in $B$ are finite in number. Take disjoint open
-intervals around their distinct coordinate values, including zero
+intervals centred at their distinct coordinate values, including zero
 among the values considered. In each summand take the open coordinate
 boxes around its representatives using these intervals. There is a
 closed neighbourhood $W$ of $a$ whose full preimage lies in this
@@ -269,7 +270,9 @@ original supporting face. Consequently equivalent points remain
 equivalent throughout the interpolation. Composing with $p$ gives
 a homotopy descending to $I\times W$ since the product quotient
 is a compact-to-Hausdorff surjection. It contracts the inclusion
-$W\hookrightarrow A$ to $a$ and fixes $a$ throughout.
+$W\hookrightarrow A$ to $a$. Thus every loop in $W$ based at $a$
+contracts in $A$ by cancellation of the basepoint path as in
+\cref{transfer}.
 \end{proof}
 
 \begin{lemma}\label{fg}
@@ -545,9 +548,8 @@ in \cref{transfer}, so the restriction contracts and $a=1$.
 
 \section{Homology in dimension one}
 
-For the domains of \cref{model}, the intermediate quotient in
-\cref{light} may contain circles. It suffices to exclude them in
-a neighbourhood of each point.
+For homology it suffices to exclude simple closed curves locally
+in the intermediate quotient of \cref{light}.
 
 \begin{lemma}\label{small}
 Suppose $p:A\to Y$ is a monotone surjection, $A$ is compact and

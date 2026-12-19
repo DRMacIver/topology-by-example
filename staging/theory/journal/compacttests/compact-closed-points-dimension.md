@@ -12,7 +12,8 @@ Suppose distinct closed points of $X$ have disjoint open
 neighbourhoods. Let $K$ be a compact subset of $X$ consisting of
 closed points. Assume each $x\in\overline K$ has a closed
 specialisation, meaning a point $y\in\overline{\{x\}}$ with
-$\{y\}$ closed. If $\dim X\le n$ then $\dim K\le n$ for each
+$\{y\}$ closed. If the [covering dimension](../properties/dim-at-most-one.md)
+satisfies $\dim X\le n$ then $\dim K\le n$ for each
 nonnegative integer $n$.
 
 ## Proof

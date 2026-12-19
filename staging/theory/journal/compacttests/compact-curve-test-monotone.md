@@ -13,7 +13,7 @@ For every continuous $f:A\to X$ on a compact metrizable locally
 connected space one can choose $f\simeq qp$ with
 $p:A\to Y$ a continuous surjection with connected fibres, $q:Y\to X$
 continuous and $Y$ compact metrizable locally connected of dimension
-at most one. If all fundamental groups of $A$ are finitely generated,
+at most one. If all [fundamental groups of $A$ are finitely generated](../properties/finitely-generated-fundamental-group.md),
 each point of $Y$ has a neighbourhood containing no simple closed curve.
 
 ## Proof

@@ -8,11 +8,13 @@ lean: TopologyByExample.CurveTests.Separates.conclusion
 ---
 ## Statement
 
-Suppose every point of $X$ has a closed specialisation and each
+Suppose every point of $X$ has a [closed specialisation](closed-specialisations-countable-discrete.md) and each
 closed point can be separated by disjoint open sets from any countable
-closed discrete set missing it. Suppose also that $\dim X\le1$ or
-$X$ has a countable dispersion set. Then $X$ is aspherical, all its
-fundamental groups and integral homology groups are torsion-free,
+closed discrete set missing it. Suppose also that [$\dim X\le1$](../properties/dim-at-most-one.md) or
+$X$ has a [countable dispersion set](../properties/has-countable-dispersion-set.md).
+Then $X$ is [aspherical](../properties/aspherical.md), has
+[torsion-free fundamental groups](../properties/torsion-free-fundamental-group.md) and
+[torsion-free integral homology](../properties/torsion-free-homology.md),
 and $H_j(X;\mathbb Z)=0$ for $j\ge2$.
 
 ## Proof

@@ -2,15 +2,16 @@
 name: "Exact compact models of dimension at most one"
 kind: general
 concerns:
-  properties: [aspherical, compact, dim-at-most-one, unique-sequential-limits, has-countable-dispersion-set, weak-hausdorff]
+  properties: [first-countable, compact, dim-at-most-one, unique-sequential-limits, has-countable-dispersion-set, weak-hausdorff]
 status: lean
 lean: TopologyByExample.CurveTests.injective_model
 ---
 ## Statement
 
-Let $A$ be compact first-countable Hausdorff. Suppose $X$ is weak
-Hausdorff of dimension at most one, or $X$ has unique sequential limits
-and a countable dispersion set. Each continuous map $f:A\to X$ is a
+Let $A$ be compact first-countable Hausdorff. Suppose $X$ is [weak
+Hausdorff](../properties/weak-hausdorff.md) of [dimension at most one](../properties/dim-at-most-one.md),
+or $X$ has [unique sequential limits](../properties/unique-sequential-limits.md)
+and a [countable dispersion set](../properties/has-countable-dispersion-set.md). Each continuous map $f:A\to X$ is a
 composite $ig$ with $g:A\to Y$ continuous and $i:Y\to X$ continuous
 and injective, where $Y$ is compact Hausdorff of dimension at most one.
 
