@@ -264,3 +264,10 @@ Any code adapted from other Apache-2.0 projects will be listed here, with its
 source and a statement of the changes made.
 
 We attribute our sources whether or not a licence requires it.
+
+## The Katowice problem for discrete spaces
+
+Vinicius de Oliveira Rodrigues authorised use of the accompanying Lean development
+under Apache-2.0. He obtained the original proof by prompting Astra 6.3.
+`lean/TopologyByExample/Theorems/Katowice.lean` combines the supplied modules,
+ports them to the pinned Mathlib, and adapts the discrete topology arguments.

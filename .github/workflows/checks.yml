@@ -85,12 +85,15 @@ jobs:
       # Includes canonical content/prose/grid/studies, witness replay and SAT enumeration,
       # and strict published + draft site builds. Do not repeat those same checks as standalone
       # CLI commands. Tests requiring Mathlib or compiled modules run in the Lean job.
+      # Keep wall-clock query deadlines independent of the site builds and
+      # catalogue enumerations. Report slow cases even if another step fails.
+      - name: Query engine tests
+        run: uv run pytest -n 0 tests/test_query_engine.py --durations=10
+
       - name: Tests
-        run: uv run pytest --durations=20
-        # pytest-xdist already keeps every CPU of the runner busy, and inside an xdist worker a
-        # site build spawns its render processes and sends each a pickled copy of the site. One
-        # render process per build cut the suite's peak memory to about a third, at no cost in
-        # time with four workers; without it the runner ran out of memory and cancelled the step.
+        run: uv run pytest -n 3 --ignore=tests/test_query_engine.py --durations=20
+        # Each worker can retain a complete catalogue. Leave room for native
+        # solvers and use one render process for each site build.
         env:
           TBX_SITE_JOBS: "1"
 
