@@ -1954,6 +1954,9 @@ public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.PolishBaseEmbedding
+public import TopologyByExample.Theorems.PolishPath
+public import TopologyByExample.Theorems.PolishPathOpen
+public import TopologyByExample.Theorems.PolishPathStudy
 public import TopologyByExample.Theorems.PuncturedPlaneHomeomorphisms
 public import TopologyByExample.Theorems.PolishSpacesPlaneValues
 public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues

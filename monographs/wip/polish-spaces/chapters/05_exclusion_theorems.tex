@@ -565,3 +565,34 @@ Within one component extend a swap by the identity. For points in
 different components, restrict a homeomorphism carrying the first point
 to the second to the first component, use its inverse on the second,
 and fix all remaining components.
+
+\section{Open endpoint maps in Polish groups}
+
+\begin{theorem}
+A path connected Polish group is locally path connected.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be such a group. Give the space of continuous paths $[0,1]\to G$
+the compact-open topology and pointwise multiplication. This is a Polish
+group. Indeed, uniform convergence for a compatible complete metric on
+$G$ gives a complete metric on the path space, and the compact-open
+topology is second countable. The paths starting at the identity form
+a closed subgroup $P$.
+
+The endpoint map $e\colon P\to G$ is a continuous homomorphism.
+Path connectedness makes it surjective. Thus $P$ acts transitively
+on $G$ by $\gamma\cdot x=e(\gamma)x$. By the open mapping theorem
+for Polish group actions \cite{effros-1965}, the orbit map at the
+identity is open. This orbit map is $e$.
+
+Given an open neighbourhood $U$ of the identity, the paths in $P$
+with image in $U$ form an open set by compactness of the interval.
+Their endpoints form precisely the path component of the identity
+in $U$, which is therefore open. Translation gives the same conclusion
+at every point, and these open path components give a neighbourhood
+basis.
+\end{proof}
+
+In particular, a path connected Polish space that fails to be locally
+connected cannot support a compatible group operation.
