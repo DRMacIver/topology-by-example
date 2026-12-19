@@ -493,7 +493,9 @@ def test_real_content_kb_queries() -> None:
     assert engine.run("forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))")["status"] == "yes"
     assert engine.run("forall(x, exists(y, contractible(y) & embeds(closed, x, y)))")["status"] == "yes"
     assert engine.run("forall(x, compact(x) & metrizable(x) & ~empty-space-property(x) -> surjects(cantor-set, x))")["status"] == "yes"
-    assert engine.run("exists(x, polish(x) & menger(x) & ~sigma-compact(x))")["status"] == "unknown"
+    # Polish spaces are strongly Choquet and paracompact, so Menger gives
+    # a winning strategy, hence sigma-compactness in this metrizable case.
+    assert engine.run("exists(x, polish(x) & menger(x) & ~sigma-compact(x))")["status"] == "no"
     assert engine.run("|omega_1| < |I|")["status"] == "independent"
 
     # Regression: axiom sweep must NEVER combine incompatible base+extra axioms (e.g. ch + pfa)!
