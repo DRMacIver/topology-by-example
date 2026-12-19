@@ -1,0 +1,10 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.Cayley.homeo_abelian
+lean_proof: >-
+  TopologyByExample.Cayley.homeo_abelian
+    TopologyByExample.Cayley.Cyclic 0 ℝ true mul_comm
+---
+By the [classification of homeomorphisms](finite-homeomorphism-group.md),
+composition is multiplication in the abelian group $G$. $\blacksquare$

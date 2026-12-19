@@ -1727,6 +1727,15 @@
   publisher: Atlantis Press / Springer
   isbn: 978-94-6239-023-2
   notes: Third survey volume covering post-OPIT-II progress and updated open problem lists (2002-2013)
+- id: kuperberg-1990-knaster
+  kind: reference
+  authors: [Krystyna Kuperberg]
+  title: On the bihomogeneity problem of Knaster
+  year: 1990
+  journal: Transactions of the American Mathematical Society
+  volume: 321
+  pages: 129–143
+
 - id: hrusak-van-mill-2018-cdh-open-problems
   kind: reference
   authors:

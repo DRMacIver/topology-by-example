@@ -80,7 +80,7 @@ The compact-open group property passes to each factor of a nonempty
 product, even without separation hypotheses. The key is continuity of
 $g\mapsto 1_X\times g$ for the compact-open topologies. Suppose
 $(1_X\times g)[K]\subseteq U$ for compact $K$ and open $U$.
-Cover this image by finitely many rectangles $A_i\times B_i\subseteq U$,
+Cover this image by finitely many open rectangles $A_i\times B_i\subseteq U$,
 $i\in I$. For each $J\subseteq I$, put
 \[
  C_J=\pi_Y\bigl[K\cap((X\setminus\bigcup_{i\notin J} A_i)\times Y)\bigr].
@@ -93,7 +93,7 @@ continuous left inverse. Thus composition and inversion restrict to
 continuous operations on $\Homeo(Y)$.
 
 Suppose also that $X$ is rigid and every continuous map $X\to Y$ is
-constant. This happens, for example, if some point of $X$ has only
+constant. The constancy condition holds, for example, if some point of $X$ has only
 dense neighbourhoods and $Y$ is Hausdorff. Each homeomorphism of
 $X\times Y$ maps each fibre over $Y$ into a fibre. Applying this to
 the inverse as well gives a permutation of fibres. Its restriction to
@@ -102,6 +102,15 @@ homeomorphisms have the form $1_X\times g$, and the two homeomorphism
 groups are isomorphic with their compact-open topologies. In particular,
 one can vary separation, compactness and separability while keeping the
 same group and the same fixed-point behaviour.
+
+\subsection{Adjoining cofinite points}
+
+The notation $\mathrm{Cof}_1(X)$ in the tables means adjoining a point
+$p$ to $X$. An open set has open trace on $X$ and, if it contains $p$,
+finite complement. Applying this operation twice gives $\mathrm{Cof}_2(X)$.
+Equivalently, the complement must be finite whenever the set contains
+either added point. Interchanging the two new points always gives a
+homeomorphism.
 
 \section{Atlas of Landmark Spaces}
 
@@ -280,3 +289,191 @@ For a motion inside an open set, take a homeomorphism carrying the
 first point to the second and interchange a small clopen neighbourhood
 with its disjoint image inside the given set. Both motions meet all
 the tests, yet the composite fails $h[L]\subseteq X\setminus B$.
+
+\section{Recovering a group from a connected network}
+
+A copy of the rigid square can record both the direction of an edge
+and a label. Use two marked points on the left side of the square,
+$p(t)$ at the source and $p(0)$ at the target, where $t>0$. An
+identification between two entire copies by a homeomorphism must
+preserve the square coordinate. It therefore recovers the direction
+and the number $t$, provided we can first recognise the copies in the
+resulting space.
+
+\subsection{Compact networks}
+
+Let $G$ be a second-countable profinite group, possibly finite. Take two
+disjoint copies of $G$ as vertex sets and write $C=\{0,1\}^{\mathbb N}$.
+For every $g,h\in G$ and $j\in C$ draw an edge from source $g$ to
+target $h$. Its label is $(g^{-1}h,j)$. Encode the labels by a
+continuous injection into $[1/2,1]$, using a countable clopen base to
+embed the label space in the Cantor set. Use the encoded number as
+$t$. The network is the quotient of $G\times G\times C\times K$,
+where $K$ is the rigid square, by the indicated endpoint identifications.
+
+The relation is closed. Besides the diagonal it consists of two closed
+relations on the marked points, given by equality of the corresponding
+endpoint coordinates. The quotient is compact Hausdorff and metrizable.
+It is connected since the edges are connected and any two can be
+joined by a chain of incident edges.
+
+Off the vertices the components are exactly the twice punctured squares.
+Indeed the edge index space is totally disconnected, and removing the
+two marked points leaves a connected set in each copy. The portion of
+the base square with positive first coordinate, together with the
+attached trees, is connected and dense in this set.
+
+Here is why the vertices are intrinsic. At a point $x$ take the component
+containing $x$ in an open neighbourhood, then delete $x$ from that
+component. At a nonvertex, in every sufficiently small neighbourhood
+the component before deletion is an open part of one square, by local
+connectedness of $K$. After deletion its components are again open in
+$K$, hence at most countably many. At a source vertex take any open
+neighbourhood missing the compact set of targets. The continuous source
+projection is constant on the component through the vertex. Thus this
+component contains no other vertex. It meets every incident edge away
+from its endpoints, since in each copy the marked point has connected
+neighbourhoods and is not isolated. Once the vertex is deleted no
+connected subset can meet two of the resulting punctured edges.
+Varying $j$ therefore gives uncountably many components. The argument
+at a target is the same.
+
+Every homeomorphism now permutes the closures of the twice punctured
+squares. Each closure is an embedded copy of $K$ by compactness.
+Rigidity recovers the labels and the two vertex classes. If $a,b$
+are the induced permutations, then
+\[
+             a(g)^{-1}b(h)=g^{-1}h.
+\]
+First put $h=g$, then put $g=1$. Both permutations are left translation
+by $a(1)$. The endpoints and label determine the edge uniquely, so no
+further choice remains. Conversely simultaneous left translation
+descends to the quotient, leaving $j$ and the square coordinate
+unchanged. In particular every nonidentity translation is fixed-point
+free. Adding one separately labelled extra vertex on each side gives
+common fixed points instead. In this variant record the types of both
+endpoints in the label and use a constant in place of the difference
+when either endpoint is extra.
+
+\subsection{Countable groups and ends}
+
+For a countably infinite discrete group $H$ and a finite group $F$, put
+$G=H\times F$ and use $B=H^*\times F$ for each vertex class, where
+$H^*$ is the one-point compactification. Choose an injection
+$\ell:G\to C$. In place of the graph of a continuous difference label,
+use the compact set
+\[
+ R=\overline{\{(g,h,\ell(g^{-1}h)):g,h\in G\}}
+       \subseteq B\times B\times C.
+\]
+Use $R\times C$ as the edge set and encode the last two Cantor
+coordinates together. The ordinary edges still give a connected dense
+subspace. Both projections of $R$ onto $B$ are surjective by compactness,
+so the vertex argument still applies. In each vertex class the ordinary
+vertices are exactly the isolated points. Between two such vertices the
+closure adds no new label. The calculation above therefore forces a
+translation on a dense subspace and hence determines the entire map.
+Conversely the translation on $B$ extends by fixing infinity in the
+first coordinate. It preserves the closed relation $R$ and thus acts
+on the network. With $F$ trivial the ends are fixed. With $F$ of order
+two its nonidentity element moves every vertex and every edge.
+
+\subsection{Increasing the weight without changing the action}
+
+Let $X$ be one of these compact metric networks and $S$ its sources.
+Take the large rigid dyadic continuum $L$ with its distinguished point
+$o$, the image of the zero vector. Form the subspace
+\[
+          (X\times\{o\})\cup(S\times L)\subseteq X\times L.
+\]
+Both pieces are compact and each attached copy of $L$ meets the connected
+core. Projection onto $L$ precludes separability and hence metrizability
+of this compact space.
+
+The two properties of $L$ used to recognise the core are that
+$L\setminus\{o\}$ is connected and every nonempty open set of $L$ has
+cardinality greater than the continuum. For the first, raise every cube
+coordinate towards one, remaining off the zero fibre. For the second,
+a basic open box in the preimage leaves all but finitely many of the
+reserved coordinates unrestricted, and the quotient identifies no two
+points differing on a reserved coordinate.
+
+Off the attachments there are open neighbourhoods of cardinality at
+most the continuum. Such points are dense in the core, since every
+source is approached along an edge. At any point over $S$ even the
+trace of a neighbourhood on its own attachment exceeds that bound.
+Thus the core is the closure of the points with small neighbourhoods
+in this sense. The components of its complement are the individual
+punctured copies of $L$, since $S$ is totally disconnected. Their
+closures are rigid and meet the core in single points. Restriction
+to the core therefore determines a homeomorphism, and conversely
+every homeomorphism of $X$ extends by acting on just the first
+coordinate. This preserves the group and the fixed-point requirement.
+
+\section{Two tests for the compact-open topology}
+
+\subsection{A moving arm}
+
+Let $J$ be countably infinite or of cardinality continuum. Use the
+supremum metric on $[0,1]^J$ and let $e_j$ denote the indicator of
+$\{j\}$. Inside $[0,1]\times[0,1]^J$ take the union of the arms
+\[
+ a_j(t)=(t,w(t)e_j),\qquad 0\leq t\leq1.
+\]
+With $w(t)=t$ this is a metric hedgehog. With $w(t)=\min(t,1-t)$
+it is a metric suspension, with the upper endpoints also identified.
+In either case every compact set in the band $\delta\leq t\leq1/2$,
+where $\delta>0$, meets only finitely many arms. Points on distinct
+arms in the band have distance at least $\delta$.
+
+Choose distinct $j_n$. On arm $j_n$ change the height by
+\[
+ f_n(t)=\min\bigl(t,\max(t^{n+2},2t-1/2)\bigr)
+\]
+and fix the remaining arms. Each $f_n$ is an increasing homeomorphism
+fixing $[1/2,1]$ pointwise. The resulting maps converge to the identity
+in the compact-open topology. Indeed, given $K\subseteq U$ with $K$
+compact and $U$ open, a small band about height zero either lies in $U$
+or misses $K$. Heights only decrease. On the remaining part of $K$
+below height $1/2$ the changed arm is eventually absent.
+
+The inverses fail the test on the compact set consisting of the lower
+pole and the images of $a_{j_n}(1/4)$ under the respective maps.
+Those images converge to the pole and have height strictly below $1/4$,
+whereas the inverse at step $n$ brings the corresponding image back
+to height $1/4$.
+
+\subsection{Two branches determine a point}
+
+Let $L$ be $\Q$ or the reverse of the lexicographic order on
+$\omega_1\times([0,1)\cap\Q)$ with its original least point removed.
+A node is a height $t\in L$ with a history $f:L\to\R$ vanishing at
+and above $t$ and sufficiently far below $t$. Order nodes by
+\[
+ (t,f)<(u,g)\quad\Longleftrightarrow\quad t<u
+ \quad\text{and}\quad f|_{(-\infty,t)}=g|_{(-\infty,t)}.
+\]
+Take the strict upper cones as a base. The specialisation order recovers
+this order, since between any two heights there is an intermediate height.
+
+Fix a node $x$ at height $t$. Choose two descendants whose histories
+differ at $t$. Every pair of points, one in each of their strict upper
+cones, has greatest common lower bound $x$. Write $C(y),C(z)$ for the two cones and choose
+$u\in C(y)$ and $v\in C(z)$. Given a homeomorphism $g$, the tests
+$f(u)\in g[C(y)]$ and $f(v)\in g[C(z)]$ force $f(x)=g(x)$.
+Conversely, if $g[K]\subseteq U$ with $K$ compact and $U$ open, cover
+$K$ by finitely many cones rooted in $g^{-1}[U]$. Agreement with $g$
+on their roots ensures $f[K]\subseteq U$. Thus the topology
+on the group is that of agreement on finite sets, for which both
+operations are continuous.
+
+Translation $t\mapsto t+1$ of rational heights, with the corresponding reindexing of
+histories, has no fixed point. On the reverse long order, let $x_\alpha$
+be the node of height $(\alpha,0)$ with zero history, for $0<\alpha<\omega_1$.
+For any homeomorphism $h$ choose increasing indices so that each
+successive node lies below its predecessor and both the image and
+preimage of that predecessor. This is possible because histories
+vanish sufficiently far down. At the supremum of these indices the
+zero-history node $x$ is the infimum of the sequence. Both $h(x)$ and
+$h^{-1}(x)$ are lower bounds for the sequence. Hence $h(x)\leq x$
+and $x\leq h(x)$.
