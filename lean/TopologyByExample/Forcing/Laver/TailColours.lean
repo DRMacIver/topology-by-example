@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Laver.TailValues
-public import TopologyByExample.Forcing.Laver.Local
+public import TopologyByExample.Forcing.TreeIteration.Laver
+public import TopologyByExample.Forcing.TreeIteration.Local
 public import TopologyByExample.Forcing.Examples.LaverModel
 import TopologyByExample.Forcing.Proper.LaverSlalomFinite
 
@@ -23,9 +24,11 @@ universe u
 
 namespace TopologyByExample.Forcing.TailLocalization
 
+attribute [local instance] laverTreeIteration
+
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-open LaverIterLocal
+open TreeIterLocal
 
 /-- A finite list in the ground model suffices at one coordinate. Its length
 bound is independent of the bound on the value of the name. -/
@@ -33,7 +36,7 @@ theorem narrow (N : CTM.{u}) {p τ m : ZFSet.{u}} (hp : p ∈ (laverIterPoset N)
     (ht : τ ∈ N.carrier) (n : ℕ) (hm : m ∈ ZFSet.omega)
     (F : Finset ZFSet.{u}) (hF : ∀ ξ ∈ F, ξ ∈ dom p) :
     ∃ q, (laverIterPoset N).Le q p ∧
-      (∀ ξ (hξ : ξ ∈ aleph2In N.carrier), ξ ∈ F → LaverIterKeep N hξ (zfNat n) q p) ∧
+      (∀ ξ (hξ : ξ ∈ aleph2In N.carrier), ξ ∈ F → TreeIterKeep N hξ (zfNat n) q p) ∧
       ∃ A ∈ N.carrier, A ⊆ insert m m ∧ HasInjectionIn N.carrier A (zfNat (laverWidth n ^ F.card)) ∧
         Small (laverIterPoset N) τ (zfNat n) m A q := by
   obtain ⟨j, rfl⟩ := mem_omega_iff.mp hm
@@ -57,7 +60,7 @@ theorem narrow (N : CTM.{u}) {p τ m : ZFSet.{u}} (hp : p ∈ (laverIterPoset N)
     let k : Fin (j + 1) := ⟨i, Nat.lt_succ_of_le (zfNat_subset_iff.mp haj)⟩
     exact ⟨v, mem_colours.mpr ⟨k, ZFSet.mem_sep.mpr ⟨hv, Or.inl ha'⟩⟩,
       v, hv, hvu, .refl hv⟩
-  obtain ⟨q, hq, hk, f, hf⟩ := laverIter_keep_predense N (ZFSet.mem_insert _ _) hp n F hF D hD hd
+  obtain ⟨q, hq, hk, f, hf⟩ := treeIter_keep_predense N (ZFSet.mem_insert _ _) hp n F hF D hD hd
   have hcf (i) : (c ∘ f) i ∈ N.carrier := hnat (f i).val
   refine ⟨q, hq, hk, ZFSet.range (c ∘ f), TransitiveModel.finite_range_mem hcf,
     ?_, hasInjectionIn_fin_range hcf, ?_⟩

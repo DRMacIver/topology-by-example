@@ -1655,9 +1655,9 @@ of the final extension and a bound in the earlier extension, an earlier
 sequence of finite sets captures every value below or equal to its bound.
 One real in the original ground model bounds the sizes of these sets.
 The proof combines fusion on countably many coordinates with a finite
-list of possibilities at each protected level. `Laver/Prefix` keeps these
+list of possibilities at each protected level. `TreeIteration/Prefix` keeps these
 possibilities available densely below the earlier restriction, and
-`Laver/Extract` makes the sequence of choices in that extension.
+`TreeIteration/Extract` makes the sequence of choices in that extension.
 
 In `Forcing/Laver/SparseAgreement` the next Laver real after a family
 has been captured witnesses sparse agreement. The proof combines
@@ -1667,6 +1667,21 @@ with Borel’s conjecture for sets of reals. The `BorelIn` modules in
 `Forcing/Bridge` express this formulation in set theory. The resulting
 certificates in `Axioms/Independence` are `sparseAgreementConsistent` and
 `borelConjectureConsistent`.
+
+## Fusion in countable support iterations
+
+`Forcing/TreeIteration/Basic` gives a common interface for the Laver and
+Miller iterations. At each coordinate we need fusion, a uniform test of
+the fusion order and a finite bound on the number of colours needed to
+refine a predense antichain. The instances in `Laver` and `Miller` are
+local, so that the two iterations can be used in the same library.
+
+`Fusion` assembles the coordinatewise lower bounds, `Local` preserves
+a finite set of coordinates while reducing the possible decisions and
+`Prefix` handles requirements over an initial segment. `MixRange`
+allows an arbitrary antichain of prefixes provided only countably
+many distinct continuations are needed. `Schedule` meets a sequence
+of requirements while eventually protecting every active coordinate.
 
 ## Miller forcing
 
