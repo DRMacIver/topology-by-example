@@ -5,4 +5,4 @@ when: [everywhere]
 status: lean
 lean: TopologyByExample.RigidSlots.onePoint_not_hasIsolatedPoint
 ---
-A point of a slot is not isolated in its open slot. The point at infinity is not isolated, because the sum of infinitely many slots is not compact. $\blacksquare$
+If every multiplicity is positive, each [basic neighbourhood of $\infty$](../index.md) contains whole slots, since it omits only finitely many. Points of the sum [are not isolated even in the sum](../../rigid-slot-sums/values/has-isolated-point-false.md). $\blacksquare$

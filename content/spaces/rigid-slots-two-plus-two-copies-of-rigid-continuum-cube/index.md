@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the sum with two slots of one type](../rigid-slots-two/index.md) and [two copies of the rigid continuum cube](../two-copies-of-rigid-continuum-cube/index.md).
+Take the [disjoint sum](../../operators/sum.md) of [two copies of the first rigid dendrite](../rigid-slots-two/index.md) and [two copies of the rigid continuum cube](../two-copies-of-rigid-continuum-cube/index.md).
+A subset is open precisely when its intersection with each summand is open in that summand.
+
+## Description
+
+The two copies of the first dendrite can be interchanged while fixing every other point. Each copy is clopen in the sum.

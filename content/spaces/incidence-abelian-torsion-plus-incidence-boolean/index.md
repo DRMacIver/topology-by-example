@@ -9,4 +9,14 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [an incidence space of a non-Boolean abelian torsion group](../incidence-abelian-torsion/index.md) and [an incidence space of a Boolean group](../incidence-boolean/index.md).
+Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y$ of the following spaces.
+
+- $X$ is [the incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$](../incidence-abelian-torsion/index.md).
+- $Y$ is [the incidence space of $\bigoplus_{n\in\mathbb{N}} C_2$](../incidence-boolean/index.md).
+
+A set is open exactly when its intersection with each summand is open in that summand.
+
+## Description
+
+The nonempty clopen summands separate the space, so the
+[sum is disconnected](../../theorems/sum-not-connected.md).

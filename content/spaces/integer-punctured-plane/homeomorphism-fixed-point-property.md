@@ -3,4 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.IntegerPuncturedPlane.not_homeomorphismFixedPointProperty
 ---
-The translation $(x, y) \mapsto (x + 1, y)$ maps the integer-punctured plane onto itself and has no fixed point. $\blacksquare$
+Translation by $(1,0)$ permutes the deleted points, so it restricts to a homeomorphism
+of the integer-punctured plane with inverse translation by $(-1,0)$. It increases the
+first coordinate by one and hence has no fixed point. $\blacksquare$

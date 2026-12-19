@@ -5,4 +5,4 @@ when: [bounded]
 status: lean
 lean: TopologyByExample.RigidSlots.torsionHomeomorphismGroup_of
 ---
-If every multiplicity is at most $K$, every element of the product of symmetric groups has order dividing $K!$. $\blacksquare$
+Suppose the multiplicities are bounded. Choose an integer bound $K$. Each cycle in each [slot permutation](../index.md) has length at most $K$, hence dividing $K!$. Thus the $K!$-th power of every homeomorphism is the identity. $\blacksquare$

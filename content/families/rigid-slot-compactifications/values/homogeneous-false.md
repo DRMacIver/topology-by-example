@@ -5,4 +5,4 @@ when: [occupied]
 status: lean
 lean: TopologyByExample.RigidSlots.onePoint_not_homogeneousSpace
 ---
-Every orbit meets a slot in at most one point, so there are uncountably many orbits. $\blacksquare$
+If a slot is present, the compactification [has infinitely many orbits](finitely-many-orbits-false.md). This rules out homogeneity, since [homogeneous spaces have finitely many orbits](../../../theorems/homogeneous-implies-finitely-many-orbits.md). $\blacksquare$

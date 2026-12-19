@@ -5,4 +5,4 @@ when: [everywhere]
 status: lean
 lean: TopologyByExample.RigidSlots.not_compactSpace_of
 ---
-The slots form an infinite open cover with no proper subcover. $\blacksquare$
+If every multiplicity is positive, the slots form an infinite disjoint open cover by nonempty sets. No finite subfamily covers the sum. $\blacksquare$

@@ -5,4 +5,4 @@ when: [inf-moving]
 status: lean
 lean: TopologyByExample.RigidSlots.onePoint_not_countableHomeomorphismGroup
 ---
-The autohomeomorphisms of the sum of slots extend injectively, and there are uncountably many of them. $\blacksquare$
+If infinitely many types have at least two slots, the homeomorphism group of the slot sum is [uncountable](../../rigid-slot-sums/values/countable-homeomorphism-group-false.md). The [restriction isomorphism](../index.md) gives the same conclusion for the compactification. $\blacksquare$

@@ -24,4 +24,10 @@ forms:
 ---
 ## Definition
 
-The [sum of rigid dendrite slots](../../families/rigid-slot-sums/index.md) with one slot of each type.
+For each $n\in\mathbb{N}$ take one copy of the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md).
+Form the disjoint sum of all these copies, each open with its original topology.
+
+## Description
+
+Every autohomeomorphism preserves each type.
+With only one copy of each rigid dendrite, the space is [rigid](../../families/rigid-slot-sums/values/rigid.md).

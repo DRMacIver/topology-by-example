@@ -24,4 +24,11 @@ forms:
 ---
 ## Definition
 
-The [sum of rigid dendrite slots](../../families/rigid-slot-sums/index.md) with $n+2$ slots of the $n$-th type.
+For each $n\in\mathbb{N}$ take the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md) with multiplicity $m(n)$.
+Let every $m(n)$ be at least two and the multiplicities be unbounded. For example, take $m(n)=n+2$.
+Form the disjoint sum of all these copies, each open with its original topology.
+
+## Description
+
+Cycling the copies of each type simultaneously gives an
+[autohomeomorphism of infinite order](../../families/rigid-slot-sums/values/torsion-homeomorphism-group-false.md).

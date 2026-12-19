@@ -14,22 +14,22 @@ Then $X$ is [strongly 2-homogeneous](../properties/strongly-2-homogeneous.md).
 
 ## Proof
 
-By the [cut-point criterion](connected-t1-slh-not-cut-point-space-implies-strongly-2-homogeneous.md) it is enough to
-find a point $x$ that does not disconnect $X$; we show that no point does. Suppose that
+If $X$ is empty there are no ordered pairs to consider. Otherwise, by the [cut-point criterion](connected-t1-slh-not-cut-point-space-implies-strongly-2-homogeneous.md) it is enough to
+find a point $x$ that does not disconnect $X$. In fact no point does. Suppose that
 $X \setminus \{x\} = A \cup B$ with $A$ and $B$ disjoint, nonempty and open in $X \setminus \{x\}$, hence open in $X$
 because $\{x\}$ is closed.
 
-The set $A \cup \{x\} = X \setminus B$ is connected. Indeed, if it met disjoint open sets $U \ni x$ and $V$
-and were covered by them, its trace on $V$ would be contained in $A$, so it would equal $A \cap V$ and be open; it
+*Connectedness of the two sides with $x$ restored.* The set $A \cup \{x\} = X \setminus B$ is connected. Indeed, if it met disjoint open sets $U \ni x$ and $V$
+and were covered by them, its trace on $V$ would be contained in $A$, so it would equal $A \cap V$ and be open. It
 would also equal $(X \setminus B) \setminus U$ and be closed. A nonempty open and closed proper subset of $X$ is
 impossible. Likewise $B \cup \{x\}$ is connected. Consequently a connected subset of $X \setminus \{x\}$ lies in
 $A$ or in $B$.
 
-Choose $a \in A$ and $b \in B$. The point $x$ is not isolated, since $\{x\}$ is closed and $X$ is connected with
+*A homeomorphism of infinite order.* Choose $a \in A$ and $b \in B$. The point $x$ is not isolated, since $\{x\}$ is closed and $X$ is connected with
 more than one point. Strong local homogeneity inside the open set $X \setminus \{a, b\}$ gives a homeomorphism $h$
-fixing $a$ and $b$ with $h(x) = y \neq x$; exchanging the roles of $A$ and $B$ if necessary, $y \in A$.
+fixing $a$ and $b$ with $h(x) = y \neq x$. Exchanging the roles of $A$ and $B$ if necessary, $y \in A$.
 The connected set $h(B \cup \{x\})$ contains $b \in B$ and $y \in A$, so it contains $x$, and therefore
 $x \notin h(A)$. Then $h(A \cup \{x\})$ is a connected subset of $X \setminus \{x\}$ containing $a$, so
 $h(A) \subseteq A$. Since $y = h(x)$ is in $A$ but not in $h(A)$, every power $h^n$ with $n \geq 1$ maps $A$
-into $h(A)$, a set that misses $y \in A$; so no positive power of $h$ is the identity, contradicting the
+into $h(A)$, a set that misses $y \in A$. Hence no positive power of $h$ is the identity, contradicting the
 hypothesis. $\blacksquare$

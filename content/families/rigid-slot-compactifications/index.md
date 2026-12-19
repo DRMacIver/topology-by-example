@@ -23,10 +23,8 @@ forms:
 ---
 ## Definition
 
-The one-point compactification of a [sum of rigid dendrite slots](../rigid-slot-sums/index.md) with
-multiplicities $m$.
+Let $X_m$ be the [sum of rigid dendrite slots](../rigid-slot-sums/index.md) with $m(n)$ slots of type $n$ for each $n \in \mathbb{N}$. Form its [one-point compactification](../../operators/one-point-compactification.md) $X_m^* = X_m \cup \{\infty\}$. Keep $X_m$ open with its original topology. A neighbourhood base at $\infty$ consists of the complements in $X_m^*$ of finite unions of slots. Indeed, these unions are compact and every compact subset of $X_m$ meets only finitely many slots, since the slots form an open cover.
 
 ## Description
 
-The point at infinity is the only point whose component is a single point, so every
-autohomeomorphism fixes it, and the homeomorphism group is that of the sum of slots.
+Each slot remains clopen, so $\{\infty\}$ is the only singleton component. Every homeomorphism therefore [fixes $\infty$](values/homeomorphism-fixed-point-property.md). Conversely every homeomorphism of $X_m$ permutes slots, so extending it to fix $\infty$ preserves the neighbourhood base at $\infty$ in both directions. Restriction thus identifies the homeomorphism group with [that of the sum](../rigid-slot-sums/index.md), the product of the symmetric groups on the slots of each type. $\blacksquare$

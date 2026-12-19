@@ -9,4 +9,11 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-then-two-plus-c](../rigid-slots-one-then-two-plus-c/index.md) and [nonseparable-rigid-cw-complex-component](../nonseparable-rigid-cw-complex-component/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-one-then-two/index.md) with one copy of type $0$ and two of each remaining type.
+Form the [disjoint sum](../../operators/sum.md) of $X$, the [four-point crown](../four-point-crown/index.md) and the [component of the nonseparable rigid CW complex](../nonseparable-rigid-cw-complex-component/index.md).
+
+## Description
+
+The homeomorphism group of $X$ [is uncountable](../../families/rigid-slot-sums/values/countable-homeomorphism-group-false.md). [Extending by the identity](../../theorems/sum-countable-homeo-reflects.md) on the complement of $X$ gives the same conclusion for the whole sum.
+The crown is [not rigid](../four-point-crown/rigid.md), so [neither is the sum](../../theorems/sum-not-rigid-clauses.md).
+The CW complex component is [not separable](../nonseparable-rigid-cw-complex-component/separable.md), so [neither is the sum](../../theorems/sum-separable.md).

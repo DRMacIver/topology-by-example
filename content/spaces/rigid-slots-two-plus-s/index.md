@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-two](../rigid-slots-two/index.md) and [sierpinski-space](../sierpinski-space/index.md).
+Take the [disjoint sum](../../operators/sum.md) of [two copies of the first rigid dendrite](../rigid-slots-two/index.md) and [the Sierpiński space](../sierpinski-space/index.md).
+A subset is open precisely when its intersection with each summand is open in that summand.
+
+## Description
+
+The two copies of the first dendrite can be interchanged while fixing every other point. Each copy is clopen in the sum.

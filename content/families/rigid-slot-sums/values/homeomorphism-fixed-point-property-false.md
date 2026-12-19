@@ -5,4 +5,4 @@ when: [no-fixed]
 status: lean
 lean: TopologyByExample.RigidSlots.not_homeomorphismFixedPointProperty
 ---
-Rotate the slots of every type cyclically; no slot is fixed, so no point is fixed. $\blacksquare$
+If no multiplicity equals one, every type present has at least two slots. Cycling the slots of each such type gives a [homeomorphism](../index.md) moving every point to a different slot. For the empty sum the identity itself has no fixed point. $\blacksquare$

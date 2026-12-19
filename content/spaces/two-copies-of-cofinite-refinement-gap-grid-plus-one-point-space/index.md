@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [two copies of the gap grid with finite deletions](../two-copies-of-cofinite-refinement-gap-grid/index.md) and [the one-point space](../one-point-space/index.md).
+Take the [disjoint sum](../../operators/sum.md) of [two copies of the gap grid with finite deletions](../two-copies-of-cofinite-refinement-gap-grid/index.md) and [the one-point space](../one-point-space/index.md).
+A subset is open precisely when its intersection with each summand is open in that summand.
+
+## Description
+
+Both summands are clopen, so self-homeomorphisms of the two summands can be chosen independently and combined into a homeomorphism of the sum.

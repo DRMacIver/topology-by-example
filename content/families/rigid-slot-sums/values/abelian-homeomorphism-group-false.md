@@ -5,4 +5,4 @@ when: [three]
 status: lean
 lean: TopologyByExample.RigidSlots.not_abelianHomeomorphismGroup_of
 ---
-On three slots of one type the transpositions of the first two and of the last two do not commute. $\blacksquare$
+Suppose some type has at least three slots. Label three of them $A,B,C$. The [slot permutations](../index.md) interchanging $A,B$ and $B,C$ do not commute, since the two orders of composition send $A$ to different slots. $\blacksquare$

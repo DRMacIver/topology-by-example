@@ -4,4 +4,4 @@ value: true
 status: lean
 lean: TopologyByExample.RigidSlots.onePoint_compactSpace
 ---
-A one-point compactification is compact. $\blacksquare$
+The space is compact by [compactness of the one-point compactification](../../../theorems/one-point-compactification-compact.md). $\blacksquare$

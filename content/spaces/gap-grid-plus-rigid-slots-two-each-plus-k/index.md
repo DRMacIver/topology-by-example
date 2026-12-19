@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the gap grid](../gap-grid/index.md) and [the sum of the sum with two slots of each type and the rigid continuum cube](../rigid-slots-two-each-plus-k/index.md).
+Let $X$ be [the gap grid](../gap-grid/index.md) and let $Y$ be [the disjoint union of the slot sum with two slots of each type and the rigid continuum cube](../rigid-slots-two-each-plus-k/index.md).
+In the [disjoint sum](../../operators/sum.md) $X \sqcup Y$, a set is open exactly when its intersections with $X$ and $Y$ are open in their respective spaces.
+
+## Description
+
+Both summands are nonempty, so the sum is [disconnected](../../theorems/sum-not-connected.md).

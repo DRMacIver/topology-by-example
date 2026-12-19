@@ -24,4 +24,10 @@ forms:
 ---
 ## Definition
 
-The [sum of rigid dendrite slots](../../families/rigid-slot-sums/index.md) with two slots of the first type and one of each other type.
+In the [family of rigid dendrite sums](../../families/rigid-slot-sums/index.md), take one or two copies of $D_{2n}$ for each $n\in\mathbb{N}$, doubling a finite nonempty set of types. Form their disjoint sum, so each copy is open and carries its original topology.
+
+For example, take $m(0)=2$ and $m(n)=1$ for $n\ge 1$.
+
+## Description
+
+The two copies of any doubled type can be interchanged, so the space is [not rigid](../../families/rigid-slot-sums/values/rigid-false.md). Its [homeomorphism group is finite](../../families/rigid-slot-sums/values/finite-homeomorphism-group.md), since only finitely many types occur more than once.

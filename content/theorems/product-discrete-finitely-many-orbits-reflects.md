@@ -18,4 +18,10 @@ Let $D$ be a [discrete](../properties/discrete.md) space and $X$ a [connected](.
 
 ## Proof
 
-Each slice $\{d\} \times X$ is connected, and it is open because $D$ is discrete. A homeomorphism $h$ of $D \times X$ maps a slice onto a connected set, which lies in a single slice; so there are a permutation $\sigma$ of $D$ and homeomorphisms $h_d$ of $X$ with $h(d, x) = (\sigma(d), h_d(x))$, and $h$ is determined by $\sigma$ and the family $(h_d)$. Conversely every permutation of $D$, acting on the first coordinate, and every family of homeomorphisms of $X$, acting slice by slice, is a homeomorphism of $D \times X$. Let $S$ be a finite set meeting every orbit of $D \times X$, and let $S_2$ be the set of second coordinates of its points. Given $x \in X$ and $d \in D$, some homeomorphism $h$ maps a point $(e, s)$ of $S$ to $(d, x)$; then $h_e(s) = x$. So the finite set $S_2$ meets every orbit of $X$. $\blacksquare$
+The copies $\{d\}\times X$ are exactly the connected components, since each is connected and clopen. A homeomorphism $h$ therefore permutes them and has the form
+$$
+h(d,x)=(\sigma(d),h_d(x)),
+$$
+where $\sigma$ permutes $D$ and each $h_d$ is a homeomorphism of $X$.
+
+Let $S$ be a finite set meeting every orbit of $D \times X$, and let $S_2$ be the set of second coordinates of its points. Given $x \in X$ and $d \in D$, some homeomorphism $h$ maps a point $(e, s)$ of $S$ to $(d, x)$. Then $h_e(s) = x$. So the finite set $S_2$ meets every orbit of $X$. $\blacksquare$

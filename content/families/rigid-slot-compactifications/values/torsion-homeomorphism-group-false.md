@@ -5,4 +5,4 @@ when: [unbounded]
 status: lean
 lean: TopologyByExample.RigidSlots.onePoint_not_torsionHomeomorphismGroup
 ---
-The cyclic rotation of the slots of every type extends to the compactification and has infinite order. $\blacksquare$
+If the multiplicities are unbounded, the homeomorphism group of the slot sum is [non-torsion](../../rigid-slot-sums/values/torsion-homeomorphism-group-false.md). The [restriction isomorphism](../index.md) gives the same conclusion for the compactification. $\blacksquare$

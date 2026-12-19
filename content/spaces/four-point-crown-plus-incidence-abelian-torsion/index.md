@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the four-point crown](../four-point-crown/index.md) and [an incidence space of a non-Boolean abelian torsion group](../incidence-abelian-torsion/index.md).
+Let $X$ be [the four-point crown](../four-point-crown/index.md) and let $Y$ be [an incidence space of a non-Boolean abelian torsion group](../incidence-abelian-torsion/index.md).
+In the [disjoint sum](../../operators/sum.md) $X \sqcup Y$, a set is open exactly when its intersections with $X$ and $Y$ are open in their respective spaces.
+
+## Description
+
+Both summands are nonempty, so the sum is [disconnected](../../theorems/sum-not-connected.md).

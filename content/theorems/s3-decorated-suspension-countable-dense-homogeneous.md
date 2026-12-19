@@ -12,8 +12,10 @@ lean: TopologyByExample.DecoratedSuspension.s3DecoratedSuspension_cdh
 ---
 ## Statement
 
-Let $X$ be a nonempty [separable](../properties/separable.md) space. Then its [$S_3$-decorated suspension](../operators/s3-decorated-suspension.md) $S_{S_3}(X)$ is not [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
+Let $X$ be a nonempty [separable](../properties/separable.md) space. Then its [$S_3$-decorated suspension](../operators/s3-decorated-suspension.md) $S_{S_3}(X)$ is [not countable dense homogeneous](../properties/countable-dense-homogeneous.md).
 
 ## Proof
 
-A set containing a countable dense subset $D_0$ of $X$ is dense, because every open set that contains a new point contains all of $X$. So $D_0$ and $D_0 \cup \{p\}$ are countable dense subsets of $S_{S_3}(X)$. Every homeomorphism of $S_{S_3}(X)$ maps $X$ onto itself: the bottom points of the two decorating posets are the only closed points, so a homeomorphism permutes them, and the points of $X$ are exactly the points whose closure contains both of them; so no homeomorphism carries $D_0$ onto $D_0 \cup \{p\}$. $\blacksquare$
+Let $D$ be a countable dense subset of $X$. Every open set meeting the added points contains all of $X$, so meets $D$ since $X$ is nonempty. Thus $D$ and $D\cup\{p\}$ are both countable and dense, where $p$ is one of the added points.
+
+The closed points are precisely $p$ and $q_0$. Each has open complement, every other added point has $q_0$ in its closure, and the closure of each point of $X$ contains both $p$ and $q_0$. Thus $D$ contains no closed point and $D\cup\{p\}$ contains one. No homeomorphism carries the first set onto the second. $\blacksquare$

@@ -9,5 +9,9 @@ forms:
 ---
 ## Definition
 
-The product of [the countably infinite discrete space](../discrete-naturals/index.md) and [the dyadic solenoid](../dyadic-solenoid/index.md): the disjoint sum of
-countably many copies of the dyadic solenoid.
+Let $D$ be [the countably infinite discrete space](../discrete-naturals/index.md) and let $X$ be [the dyadic solenoid](../dyadic-solenoid/index.md).
+Give $D \times X$ the [product topology](../../operators/product.md). Equivalently, take one disjoint copy of $X$ for each $d \in D$. Since each singleton in $D$ is open, a set is open precisely when its trace on each copy is open there.
+
+## Description
+
+Since $D$ is infinite and discrete, it [admits a homeomorphism of infinite order](../../theorems/discrete-torsion-homeo-implies-finite.md). Acting on the first coordinate [preserves the order](../../theorems/product-torsion-homeo-reflects.md) because $X$ is nonempty.

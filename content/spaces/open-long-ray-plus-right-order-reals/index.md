@@ -9,4 +9,15 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the open long ray](../open-long-ray/index.md) and [the right order topology on a set of reals with no least and no greatest element](../right-order-reals/index.md).
+Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y$ of the following spaces.
+
+- $X$ is [the open long ray](../open-long-ray/index.md).
+- $Y$ is [$\mathbb{R}$ with the right order topology](../right-order-reals/index.md).
+
+A set is open exactly when its intersection with each summand is open in that summand.
+
+## Description
+
+An [autohomeomorphism of infinite order](../right-order-reals/torsion-homeomorphism-group.md) of $Y$
+extends by the identity on the complement. Thus the
+[sum has an autohomeomorphism of infinite order](../../theorems/sum-torsion-homeo-reflects.md).

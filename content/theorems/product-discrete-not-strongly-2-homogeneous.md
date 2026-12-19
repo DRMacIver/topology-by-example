@@ -13,8 +13,14 @@ lean: TopologyByExample.HomeoGroups.prodDiscrete_not_strongly_2_homogeneous
 ---
 ## Statement
 
-Let $D$ be a [discrete](../properties/discrete.md) space and $X$ a [connected](../properties/connected.md) space, both with at least two points. Then $D \times X$ is not [strongly 2-homogeneous](../properties/strongly-2-homogeneous.md).
+Let $D$ be a [discrete](../properties/discrete.md) space and $X$ a [connected](../properties/connected.md) space, both with at least two points. Then $D \times X$ is [not strongly 2-homogeneous](../properties/strongly-2-homogeneous.md).
 
 ## Proof
 
-Each slice $\{d\} \times X$ is connected, and it is open because $D$ is discrete. A homeomorphism $h$ of $D \times X$ maps a slice onto a connected set, which lies in a single slice; so there are a permutation $\sigma$ of $D$ and homeomorphisms $h_d$ of $X$ with $h(d, x) = (\sigma(d), h_d(x))$, and $h$ is determined by $\sigma$ and the family $(h_d)$. Conversely every permutation of $D$, acting on the first coordinate, and every family of homeomorphisms of $X$, acting slice by slice, is a homeomorphism of $D \times X$. Two distinct points of one slice cannot be mapped to points of two different slices. $\blacksquare$
+The copies $\{d\}\times X$ are exactly the connected components, since each is connected and clopen. A homeomorphism $h$ therefore permutes them and has the form
+$$
+h(d,x)=(\sigma(d),h_d(x)),
+$$
+where $\sigma$ permutes $D$ and each $h_d$ is a homeomorphism of $X$.
+
+Two distinct points of one slice cannot be mapped to points of two different slices. $\blacksquare$

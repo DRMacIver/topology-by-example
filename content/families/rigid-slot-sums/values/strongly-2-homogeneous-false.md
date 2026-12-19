@@ -5,4 +5,4 @@ when: [occupied]
 status: lean
 lean: TopologyByExample.RigidSlots.not_stronglyTwoHomogeneousSpace_of
 ---
-A strongly 2-homogeneous space is bihomogeneous, hence homogeneous. $\blacksquare$
+If a slot is present, the sum [fails to be bihomogeneous](bihomogeneous-false.md). This rules out strong $2$-homogeneity, since [strongly $2$-homogeneous spaces are bihomogeneous](../../../theorems/strongly-2-homogeneous-implies-bihomogeneous.md). $\blacksquare$

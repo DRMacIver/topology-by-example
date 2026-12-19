@@ -24,4 +24,10 @@ forms:
 ---
 ## Definition
 
-The [sum of rigid dendrite slots](../../families/rigid-slot-sums/index.md) with one slot of the first type and $n+2$ of the $n$-th type for $n \ge 1$.
+For each $n \in \mathbb{N}$ take $m(n) \in \mathbb{N}$ copies of the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md) and form their disjoint sum. Every type occurs and at least one occurs just once. The multiplicities are unbounded.
+
+For example, take one copy of type $0$ and $n+2$ copies of type $n$ for $n \ge 1$.
+
+## Description
+
+The homeomorphism group is [uncountable](../../families/rigid-slot-sums/values/countable-homeomorphism-group-false.md) and [nonabelian](../../families/rigid-slot-sums/values/abelian-homeomorphism-group-false.md). It [contains an element of infinite order](../../families/rigid-slot-sums/values/torsion-homeomorphism-group-false.md).

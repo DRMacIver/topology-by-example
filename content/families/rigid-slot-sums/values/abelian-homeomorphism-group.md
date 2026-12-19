@@ -5,4 +5,4 @@ when: [le-two]
 status: lean
 lean: TopologyByExample.RigidSlots.abelianHomeomorphismGroup
 ---
-The group is a product of symmetric groups on at most two letters, each abelian. $\blacksquare$
+Suppose every multiplicity is at most two. Each factor in the [product of symmetric groups](../index.md) has order one or two. Hence the factors are abelian and the homeomorphisms commute coordinate by coordinate. $\blacksquare$

@@ -9,4 +9,10 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-each-plus-s](../rigid-slots-one-each-plus-s/index.md) and [large-rigid-dyadic-continuum](../large-rigid-dyadic-continuum/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-one-each/index.md) with one copy of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$, the [Sierpiński space](../sierpinski-space/index.md) and the [large rigid dyadic continuum](../large-rigid-dyadic-continuum/index.md).
+
+## Description
+
+The Sierpiński space is [not T₁](../sierpinski-space/t1.md), so [neither is the sum](../../theorems/sum-t1.md).
+The dyadic continuum is [not separable](../large-rigid-dyadic-continuum/separable.md), so [neither is the sum](../../theorems/sum-separable.md).

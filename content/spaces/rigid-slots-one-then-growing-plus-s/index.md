@@ -9,4 +9,10 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-then-growing](../rigid-slots-one-then-growing/index.md) and [sierpinski-space](../sierpinski-space/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-one-then-growing/index.md) with one copy of type $0$ and $n+2$ copies of type $n$ for $n \ge 1$.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [Sierpiński space](../sierpinski-space/index.md).
+
+## Description
+
+The homeomorphism group of $X$ [contains an element of infinite order](../../families/rigid-slot-sums/values/torsion-homeomorphism-group-false.md). [Extending by the identity](../../theorems/sum-torsion-homeo-reflects.md) on the complement of $X$ gives the same conclusion for the whole sum.
+The Sierpiński space is [not T₁](../sierpinski-space/t1.md), so [neither is the sum](../../theorems/sum-t1.md).

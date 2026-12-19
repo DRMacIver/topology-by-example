@@ -24,4 +24,8 @@ forms:
 ---
 ## Definition
 
-The [sum of rigid dendrite slots](../../families/rigid-slot-sums/index.md) with two slots of each type.
+For each $n \in \mathbb{N}$ take $m(n) \in \mathbb{N}$ copies of the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md) and form their disjoint sum. Set $m(n)=2$ for every $n$.
+
+## Description
+
+The homeomorphism group is [uncountable](../../families/rigid-slot-sums/values/countable-homeomorphism-group-false.md) and [abelian](../../families/rigid-slot-sums/values/abelian-homeomorphism-group.md). There is [an autohomeomorphism without fixed points](../../families/rigid-slot-sums/values/homeomorphism-fixed-point-property-false.md).

@@ -9,4 +9,16 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-growing-compactified-plus-s](../rigid-slots-growing-compactified-plus-s/index.md) and [nonseparable-rigid-cw-complex-component](../nonseparable-rigid-cw-complex-component/index.md).
+Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y \sqcup Z$ of the following spaces.
+
+- $X$ is [the one-point compactification of the rigid dendrite sum with $n+2$ slots of the $n$-th type](../rigid-slots-growing-compactified/index.md).
+- $Y$ is [the Sierpiński space](../sierpinski-space/index.md).
+- $Z$ is [the component of the nonseparable rigid CW complex](../nonseparable-rigid-cw-complex-component/index.md).
+
+A set is open exactly when its intersection with each summand is open in that summand.
+
+## Description
+
+An [autohomeomorphism of infinite order](../../families/rigid-slot-compactifications/values/torsion-homeomorphism-group-false.md) of $X$
+extends by the identity on the complement. Thus the
+[sum has an autohomeomorphism of infinite order](../../theorems/sum-torsion-homeo-reflects.md).

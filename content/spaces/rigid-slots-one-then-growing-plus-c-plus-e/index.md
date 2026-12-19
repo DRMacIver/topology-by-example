@@ -9,4 +9,11 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-then-growing-plus-c](../rigid-slots-one-then-growing-plus-c/index.md) and [large-rigid-dyadic-continuum](../large-rigid-dyadic-continuum/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-one-then-growing/index.md) with one copy of type $0$ and $n+2$ copies of type $n$ for $n \ge 1$.
+Form the [disjoint sum](../../operators/sum.md) of $X$, the [four-point crown](../four-point-crown/index.md) and the [large rigid dyadic continuum](../large-rigid-dyadic-continuum/index.md).
+
+## Description
+
+The homeomorphism group of $X$ [contains an element of infinite order](../../families/rigid-slot-sums/values/torsion-homeomorphism-group-false.md). [Extending by the identity](../../theorems/sum-torsion-homeo-reflects.md) on the complement of $X$ gives the same conclusion for the whole sum.
+The crown is [not rigid](../four-point-crown/rigid.md), so [neither is the sum](../../theorems/sum-not-rigid-clauses.md).
+The dyadic continuum is [not separable](../large-rigid-dyadic-continuum/separable.md), so [neither is the sum](../../theorems/sum-separable.md).

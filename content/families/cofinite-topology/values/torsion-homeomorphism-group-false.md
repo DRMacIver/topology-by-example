@@ -5,4 +5,4 @@ when: [infinite]
 status: lean
 lean: TopologyByExample.CofiniteTopology.not_torsionHomeomorphismGroup
 ---
-Every permutation of $X$ is a homeomorphism, since preimages of finite sets under a bijection are finite. An infinite set carries a permutation with an infinite orbit, and no positive power of it is the identity. $\blacksquare$
+For infinite $X$, choose distinct points $x_i$ indexed by $i \in \mathbb{Z}$. Send $x_i$ to $x_{i+1}$ and fix all remaining points. This permutation is a homeomorphism since it preserves finite complements in both directions, and no positive iterate fixes $x_0$. $\blacksquare$

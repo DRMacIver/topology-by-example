@@ -22,4 +22,10 @@ forms:
 ---
 ## Definition
 
-The [one-point compactification](../../families/rigid-slot-compactifications/index.md) of the sum with two slots of the first type and one of each other type.
+Take the [one-point compactification](../../families/rigid-slot-compactifications/index.md)
+of a [rigid dendrite sum](../rigid-slots-two-then-one/index.md) in which every type occurs once or twice and the set of doubled types is finite and nonempty. For example, double just type $0$.
+Keep the open sets of the sum. A neighbourhood base at the new point $\infty$ consists of the complements of compact closed subsets of the sum.
+
+## Description
+
+The two copies of any doubled type can be interchanged, so the space is [not rigid](../../families/rigid-slot-compactifications/values/rigid-false.md). Its [homeomorphism group is finite](../../families/rigid-slot-compactifications/values/finite-homeomorphism-group.md), since only finitely many types occur more than once.

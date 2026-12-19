@@ -4,4 +4,4 @@ value: false
 status: lean
 lean: TopologyByExample.RigidSlots.not_hasIsolatedPoint
 ---
-A slot is open and has no isolated point, being a connected space with more than one point. $\blacksquare$
+Any isolated point would be isolated in its [slot](../index.md). Its singleton would be clopen there, contradicting connectedness since the slot contains more than one point. $\blacksquare$

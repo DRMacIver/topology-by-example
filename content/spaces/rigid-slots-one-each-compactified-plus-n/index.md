@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-each-compactified](../rigid-slots-one-each-compactified/index.md) and [cofinite-point-kannan-rajagopalan-hart](../cofinite-point-kannan-rajagopalan-hart/index.md).
+Let $X$ be the [one-point compactification](../rigid-slots-one-each-compactified/index.md) of the rigid dendrite sum with one copy of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [cofinite-point extension of the Kannan–Rajagopalan–Hart space](../cofinite-point-kannan-rajagopalan-hart/index.md). The point at infinity belongs to the clopen summand $X$.
+
+## Description
+
+The extension is [compact](../../theorems/cofinite-point-compact.md). Since $X$ is [compact](../../families/rigid-slot-compactifications/values/compact.md), the [sum is compact](../../theorems/sum-compact.md).

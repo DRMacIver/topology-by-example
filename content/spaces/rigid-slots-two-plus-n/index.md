@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-two](../rigid-slots-two/index.md) and [cofinite-point-kannan-rajagopalan-hart](../cofinite-point-kannan-rajagopalan-hart/index.md).
+Take the [disjoint sum](../../operators/sum.md) of [two copies of the first rigid dendrite](../rigid-slots-two/index.md) and [the cofinite-point extension of the Kannan–Rajagopalan–Hart space](../cofinite-point-kannan-rajagopalan-hart/index.md).
+A subset is open precisely when its intersection with each summand is open in that summand.
+
+## Description
+
+The two copies of the first dendrite can be interchanged while fixing every other point. Each copy is clopen in the sum.

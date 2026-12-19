@@ -5,4 +5,4 @@ when: [occupied]
 status: lean
 lean: TopologyByExample.RigidSlots.not_finitelyManyOrbitsSpace_of
 ---
-Points of one slot with different coordinates lie in different orbits, and a slot is infinite. $\blacksquare$
+If a slot is present, its points lie in distinct [orbits](../index.md) since homeomorphisms preserve the coordinate within a slot. The slot contains an interval, so there are infinitely many orbits. $\blacksquare$

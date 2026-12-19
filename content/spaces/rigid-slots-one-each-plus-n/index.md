@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-each](../rigid-slots-one-each/index.md) and [cofinite-point-kannan-rajagopalan-hart](../cofinite-point-kannan-rajagopalan-hart/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-one-each/index.md) with one copy of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [cofinite-point extension of the Kannan–Rajagopalan–Hart space](../cofinite-point-kannan-rajagopalan-hart/index.md).
+
+## Description
+
+The extension is [compact](../../theorems/cofinite-point-compact.md). Since $X$ is [not compact](../../families/rigid-slot-sums/values/compact-false.md), the [sum is not compact](../../theorems/sum-compact.md).

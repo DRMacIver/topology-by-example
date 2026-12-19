@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-each](../rigid-slots-one-each/index.md) and [sierpinski-space](../sierpinski-space/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-one-each/index.md) with one copy of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [Sierpiński space](../sierpinski-space/index.md).
+
+## Description
+
+The Sierpiński space is [not T₁](../sierpinski-space/t1.md), so [neither is the sum](../../theorems/sum-t1.md).

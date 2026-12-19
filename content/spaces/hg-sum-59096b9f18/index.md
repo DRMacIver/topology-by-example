@@ -9,4 +9,15 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the cofinite-point extension of van Mill’s Boolean group](../cofinite-point-van-mill-boolean-group/index.md) and [the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube](../t2-cyclic-torsion-non-compact-open-space-plus-rigid-continuum-cube/index.md).
+Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y \sqcup Z$ of the following spaces.
+
+- $X$ is [the cofinite-point extension of van Mill’s Boolean group](../cofinite-point-van-mill-boolean-group/index.md).
+- $Y$ is [the Hausdorff cyclic-torsion non-compact-open space](../t2-cyclic-torsion-non-compact-open-space/index.md).
+- $Z$ is [the rigid continuum cube](../rigid-continuum-cube/index.md).
+
+A set is open exactly when its intersection with each summand is open in that summand.
+
+## Description
+
+The nonempty clopen summands separate the space, so the
+[sum is disconnected](../../theorems/sum-not-connected.md).

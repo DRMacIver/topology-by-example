@@ -9,4 +9,10 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-two](../rigid-slots-two/index.md) and [four-point-crown](../four-point-crown/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-two/index.md) with two copies of type $0$ only.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [four-point crown](../four-point-crown/index.md).
+
+## Description
+
+The homeomorphism group of $X$ [is nontrivial](../../families/rigid-slot-sums/values/rigid-false.md). [Extending by the identity](../../theorems/sum-not-rigid-clauses.md) on the complement of $X$ gives the same conclusion for the whole sum.
+The crown is [not rigid](../four-point-crown/rigid.md), so [neither is the sum](../../theorems/sum-not-rigid-clauses.md).

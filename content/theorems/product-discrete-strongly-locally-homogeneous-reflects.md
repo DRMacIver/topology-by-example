@@ -18,4 +18,10 @@ Let $D$ be a [discrete](../properties/discrete.md) space and $X$ a [connected](.
 
 ## Proof
 
-Each slice $\{d\} \times X$ is connected, and it is open because $D$ is discrete. A homeomorphism $h$ of $D \times X$ maps a slice onto a connected set, which lies in a single slice; so there are a permutation $\sigma$ of $D$ and homeomorphisms $h_d$ of $X$ with $h(d, x) = (\sigma(d), h_d(x))$, and $h$ is determined by $\sigma$ and the family $(h_d)$. Conversely every permutation of $D$, acting on the first coordinate, and every family of homeomorphisms of $X$, acting slice by slice, is a homeomorphism of $D \times X$. Fix $d \in D$, a point $x$ and an open set $W \ni x$ of $X$. The set $\{d\} \times W$ is open, so it contains an open $U \ni (d, x)$ such that any two points of $U$ are exchanged by a homeomorphism that is the identity off $U$. Let $V = \{y : (d, y) \in U\}$, an open subset of $W$ containing $x$. For $a, b \in V$ such a homeomorphism $h$ with $h(d, a) = (d, b)$ has $h_d(a) = b$, and $h_d$ is the identity off $V$. $\blacksquare$
+The copies $\{d\}\times X$ are exactly the connected components, since each is connected and clopen. A homeomorphism $h$ therefore permutes them and has the form
+$$
+h(d,x)=(\sigma(d),h_d(x)),
+$$
+where $\sigma$ permutes $D$ and each $h_d$ is a homeomorphism of $X$.
+
+Fix $d\in D$. Inside each neighbourhood $\{d\}\times W$ of $(d,x)$ choose a basic open set $\{d\}\times V$ containing $(d,x)$ on which homeomorphisms fixing the exterior act transitively. Each such map preserves this copy of $X$ and restricts to a homeomorphism fixing $X\setminus V$ pointwise. Thus the sets $V$ form the required base. $\blacksquare$

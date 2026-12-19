@@ -9,4 +9,14 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the open long ray](../open-long-ray/index.md) and [the sum of finitely punctured tori](../punctured-tori/index.md).
+Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y$ of the following spaces.
+
+- $X$ is [the open long ray](../open-long-ray/index.md).
+- $Y$ is [the sum of finitely punctured tori](../punctured-tori/index.md).
+
+A set is open exactly when its intersection with each summand is open in that summand.
+
+## Description
+
+The nonempty clopen summands separate the space, so the
+[sum is disconnected](../../theorems/sum-not-connected.md).

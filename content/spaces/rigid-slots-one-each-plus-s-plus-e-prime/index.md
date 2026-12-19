@@ -9,4 +9,10 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-each-plus-s](../rigid-slots-one-each-plus-s/index.md) and [nonseparable-rigid-cw-complex-component](../nonseparable-rigid-cw-complex-component/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-one-each/index.md) with one copy of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$, the [Sierpiński space](../sierpinski-space/index.md) and the [component of the nonseparable rigid CW complex](../nonseparable-rigid-cw-complex-component/index.md).
+
+## Description
+
+The Sierpiński space is [not T₁](../sierpinski-space/t1.md), so [neither is the sum](../../theorems/sum-t1.md).
+The CW complex component is [not separable](../nonseparable-rigid-cw-complex-component/separable.md), so [neither is the sum](../../theorems/sum-separable.md).

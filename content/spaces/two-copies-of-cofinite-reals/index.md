@@ -9,5 +9,9 @@ forms:
 ---
 ## Definition
 
-The product of [the two-point discrete space](../finite-discrete/index.md) and [the cofinite topology on a set of at least continuum size](../cofinite-reals/index.md): the disjoint sum of
-two copies of the cofinite topology on a set of at least continuum size.
+Let $X$ be [the cofinite real line](../cofinite-reals/index.md) and give $D=\{0,1\}$ the [discrete topology](../finite-discrete/index.md).
+Take the [product](../../operators/product.md) $D \times X$. A set $U$ is open precisely when $\{x \in X : (d,x) \in U\}$ is open in $X$ for every $d \in D$.
+
+## Description
+
+The sets $\{d\}\times X$ are clopen copies of $X$. Interchanging the two copies by $(d,x)\mapsto(1-d,x)$ preserves the open sets in both directions.

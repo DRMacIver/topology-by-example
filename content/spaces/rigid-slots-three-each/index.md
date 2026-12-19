@@ -24,4 +24,10 @@ forms:
 ---
 ## Definition
 
-The [sum of rigid dendrite slots](../../families/rigid-slot-sums/index.md) with three slots of each type.
+For each $n \in \mathbb{N}$ take $m(n) \in \mathbb{N}$ copies of the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md) and form their disjoint sum. Every type occurs at least twice and some type occurs at least three times. The multiplicities are bounded.
+
+For example, take three copies of each type.
+
+## Description
+
+The homeomorphism group is [uncountable](../../families/rigid-slot-sums/values/countable-homeomorphism-group-false.md) and [nonabelian](../../families/rigid-slot-sums/values/abelian-homeomorphism-group-false.md). Yet [every element has finite order](../../families/rigid-slot-sums/values/torsion-homeomorphism-group.md).

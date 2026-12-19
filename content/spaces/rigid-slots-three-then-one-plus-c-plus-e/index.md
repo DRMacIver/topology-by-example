@@ -9,4 +9,11 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-three-then-one-plus-c](../rigid-slots-three-then-one-plus-c/index.md) and [large-rigid-dyadic-continuum](../large-rigid-dyadic-continuum/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-three-then-one/index.md) with three copies of type $0$ and one of each remaining type.
+Form the [disjoint sum](../../operators/sum.md) of $X$, the [four-point crown](../four-point-crown/index.md) and the [large rigid dyadic continuum](../large-rigid-dyadic-continuum/index.md).
+
+## Description
+
+The homeomorphism group of $X$ [is nonabelian](../../families/rigid-slot-sums/values/abelian-homeomorphism-group-false.md). [Extending by the identity](../../theorems/sum-abelian-homeo-reflects.md) on the complement of $X$ gives the same conclusion for the whole sum.
+The crown is [not rigid](../four-point-crown/rigid.md), so [neither is the sum](../../theorems/sum-not-rigid-clauses.md).
+The dyadic continuum is [not separable](../large-rigid-dyadic-continuum/separable.md), so [neither is the sum](../../theorems/sum-separable.md).

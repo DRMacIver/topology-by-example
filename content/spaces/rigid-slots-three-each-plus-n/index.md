@@ -9,4 +9,10 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-three-each](../rigid-slots-three-each/index.md) and [cofinite-point-kannan-rajagopalan-hart](../cofinite-point-kannan-rajagopalan-hart/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-three-each/index.md) with three copies of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [cofinite-point extension of the Kannan–Rajagopalan–Hart space](../cofinite-point-kannan-rajagopalan-hart/index.md).
+
+## Description
+
+The homeomorphism group of $X$ [is nonabelian](../../families/rigid-slot-sums/values/abelian-homeomorphism-group-false.md). [Extending by the identity](../../theorems/sum-abelian-homeo-reflects.md) on the complement of $X$ gives the same conclusion for the whole sum.
+The extension is [compact](../../theorems/cofinite-point-compact.md). Since $X$ is [not compact](../../families/rigid-slot-sums/values/compact-false.md), the [sum is not compact](../../theorems/sum-compact.md).

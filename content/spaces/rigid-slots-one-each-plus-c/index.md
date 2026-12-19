@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-each](../rigid-slots-one-each/index.md) and [four-point-crown](../four-point-crown/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-one-each/index.md) with one copy of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [four-point crown](../four-point-crown/index.md).
+
+## Description
+
+The crown is [not rigid](../four-point-crown/rigid.md), so [neither is the sum](../../theorems/sum-not-rigid-clauses.md).

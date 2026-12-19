@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-two-then-one-plus-s](../rigid-slots-two-then-one-plus-s/index.md) and [nonseparable-rigid-cw-complex-component](../nonseparable-rigid-cw-complex-component/index.md).
+Take the [disjoint sum](../../operators/sum.md) of [the rigid dendrite sum with the first type doubled](../rigid-slots-two-then-one/index.md), [the Sierpiński space](../sierpinski-space/index.md), and [the component of the nonseparable rigid CW complex](../nonseparable-rigid-cw-complex-component/index.md).
+A subset is open precisely when its intersection with each summand is open in that summand.
+
+## Description
+
+The two copies of the first dendrite can be interchanged while fixing every other point. Each copy is clopen in the sum.

@@ -9,4 +9,11 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-two-each-plus-c](../rigid-slots-two-each-plus-c/index.md) and [large-rigid-dyadic-continuum](../large-rigid-dyadic-continuum/index.md).
+Let $X$ be the [sum of rigid dendrites](../rigid-slots-two-each/index.md) with two copies of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$, the [four-point crown](../four-point-crown/index.md) and the [large rigid dyadic continuum](../large-rigid-dyadic-continuum/index.md).
+
+## Description
+
+The homeomorphism group of $X$ [is uncountable](../../families/rigid-slot-sums/values/countable-homeomorphism-group-false.md). [Extending by the identity](../../theorems/sum-countable-homeo-reflects.md) on the complement of $X$ gives the same conclusion for the whole sum.
+The crown is [not rigid](../four-point-crown/rigid.md), so [neither is the sum](../../theorems/sum-not-rigid-clauses.md).
+The dyadic continuum is [not separable](../large-rigid-dyadic-continuum/separable.md), so [neither is the sum](../../theorems/sum-separable.md).

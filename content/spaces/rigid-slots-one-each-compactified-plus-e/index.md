@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-each-compactified](../rigid-slots-one-each-compactified/index.md) and [large-rigid-dyadic-continuum](../large-rigid-dyadic-continuum/index.md).
+Let $X$ be the [one-point compactification](../rigid-slots-one-each-compactified/index.md) of the rigid dendrite sum with one copy of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [large rigid dyadic continuum](../large-rigid-dyadic-continuum/index.md). The point at infinity belongs to the clopen summand $X$.
+
+## Description
+
+The dyadic continuum is [not separable](../large-rigid-dyadic-continuum/separable.md), so [neither is the sum](../../theorems/sum-separable.md).

@@ -5,4 +5,4 @@ when: [finitely-many]
 status: lean
 lean: TopologyByExample.RigidSlots.compactSpace_of
 ---
-A finite disjoint sum of compact spaces is compact. $\blacksquare$
+If the multiplicities eventually vanish, only finitely many types occur, each with finitely many slots. The sum is a finite union of [compact slots](../index.md), hence compact. $\blacksquare$

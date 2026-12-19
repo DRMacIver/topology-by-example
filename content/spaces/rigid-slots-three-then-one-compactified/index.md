@@ -22,4 +22,12 @@ forms:
 ---
 ## Definition
 
-The [one-point compactification](../../families/rigid-slot-compactifications/index.md) of the sum with three slots of the first type and one of each other type.
+For each $n \in \mathbb{N}$ take $m(n) \in \mathbb{N}$ copies of the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md) and form their disjoint sum. Every type occurs. All but finitely many occur just once and some type occurs at least three times.
+
+Take the [one-point compactification](../../families/rigid-slot-compactifications/index.md) of this sum. The sum is open and the complements of its compact subsets form a neighbourhood base at $\infty$.
+
+For example, take three copies of type $0$ and one of each remaining type before compactifying.
+
+## Description
+
+The homeomorphism group is [finite](../../families/rigid-slot-compactifications/values/finite-homeomorphism-group.md) and [nonabelian](../../families/rigid-slot-compactifications/values/abelian-homeomorphism-group-false.md). Every autohomeomorphism [has a fixed point](../../families/rigid-slot-compactifications/values/homeomorphism-fixed-point-property.md).

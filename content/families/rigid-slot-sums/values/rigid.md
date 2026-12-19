@@ -5,4 +5,4 @@ when: [rigid-mult]
 status: lean
 lean: TopologyByExample.RigidSlots.rigidSpace
 ---
-Every autohomeomorphism permutes the slots of each type and is the identity on coordinates; with one slot of each type there is nothing to permute. $\blacksquare$
+Suppose every multiplicity is at most one. Every factor in the [product of symmetric groups](../index.md) is trivial, so the identity is the only homeomorphism. $\blacksquare$

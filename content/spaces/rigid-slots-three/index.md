@@ -24,4 +24,10 @@ forms:
 ---
 ## Definition
 
-The [sum of rigid dendrite slots](../../families/rigid-slot-sums/index.md) with three slots of one type.
+For each $n \in \mathbb{N}$ take $m(n) \in \mathbb{N}$ copies of the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md) and form their disjoint sum. The set of types that occur is finite and nonempty. Each occurs at least twice and some type occurs at least three times.
+
+For example, take three copies of type $0$ only.
+
+## Description
+
+The homeomorphism group is [finite](../../families/rigid-slot-sums/values/finite-homeomorphism-group.md) and [nonabelian](../../families/rigid-slot-sums/values/abelian-homeomorphism-group-false.md). There is [an autohomeomorphism without fixed points](../../families/rigid-slot-sums/values/homeomorphism-fixed-point-property-false.md).

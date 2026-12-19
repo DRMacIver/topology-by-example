@@ -5,4 +5,4 @@ when: [le-two]
 status: lean
 lean: TopologyByExample.RigidSlots.onePoint_abelianHomeomorphismGroup
 ---
-The homeomorphism group is that of the sum of slots, a product of symmetric groups on at most two letters. $\blacksquare$
+If every multiplicity is at most two, the homeomorphism group of the slot sum is [abelian](../../rigid-slot-sums/values/abelian-homeomorphism-group.md). The [restriction isomorphism](../index.md) gives the same conclusion for the compactification. $\blacksquare$

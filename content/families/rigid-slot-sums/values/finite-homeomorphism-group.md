@@ -5,4 +5,4 @@ when: [ev-rigid]
 status: lean
 lean: TopologyByExample.RigidSlots.finiteHomeomorphismGroup_of
 ---
-The homeomorphism group is the product over the types of the symmetric groups on the slots of that type, and only finitely many factors are nontrivial. $\blacksquare$
+Suppose all but finitely many multiplicities are at most one. Only finitely many factors in the [product of symmetric groups](../index.md) can be nontrivial. Each is finite, so the group is finite. $\blacksquare$

@@ -9,4 +9,16 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the gap grid](../gap-grid/index.md) and [the sum of the sum with two slots of each type and two copies of the large rigid dyadic continuum](../rigid-slots-two-each-plus-two-copies-of-large-rigid-dyadic-continuum/index.md).
+Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y \sqcup Z$ of the following spaces.
+
+- $X$ is [the gap grid](../gap-grid/index.md).
+- $Y$ is [the rigid dendrite sum with two slots of each type](../rigid-slots-two-each/index.md).
+- $Z$ is [the disjoint sum of two copies of the large rigid dyadic continuum](../two-copies-of-large-rigid-dyadic-continuum/index.md).
+
+A set is open exactly when its intersection with each summand is open in that summand.
+
+## Description
+
+[Uncountably many distinct autohomeomorphisms](../../families/rigid-slot-sums/values/countable-homeomorphism-group-false.md) of $Y$
+extend by the identity on the complement. Thus the
+[sum has uncountably many autohomeomorphisms](../../theorems/sum-countable-homeo-reflects.md).

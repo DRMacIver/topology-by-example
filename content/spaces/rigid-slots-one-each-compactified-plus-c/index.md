@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [rigid-slots-one-each-compactified](../rigid-slots-one-each-compactified/index.md) and [four-point-crown](../four-point-crown/index.md).
+Let $X$ be the [one-point compactification](../rigid-slots-one-each-compactified/index.md) of the rigid dendrite sum with one copy of each type.
+Form the [disjoint sum](../../operators/sum.md) of $X$ and the [four-point crown](../four-point-crown/index.md). The point at infinity belongs to the clopen summand $X$.
+
+## Description
+
+The crown is [not rigid](../four-point-crown/rigid.md), so [neither is the sum](../../theorems/sum-not-rigid-clauses.md).

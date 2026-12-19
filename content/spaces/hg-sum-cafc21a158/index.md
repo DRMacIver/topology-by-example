@@ -9,4 +9,15 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the asymmetric suspension of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube](../hg-asymmetric-suspension-2e94329b94/index.md) and [the sum of the compactified sum with one slot of each type and the large rigid dyadic continuum](../rigid-slots-one-each-compactified-plus-e/index.md).
+Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y \sqcup Z$ of the following spaces.
+
+- $X$ is [the asymmetric suspension of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube](../hg-asymmetric-suspension-2e94329b94/index.md).
+- $Y$ is [the one-point compactification of the rigid dendrite sum with one slot of each type](../rigid-slots-one-each-compactified/index.md).
+- $Z$ is [the large rigid dyadic continuum](../large-rigid-dyadic-continuum/index.md).
+
+A set is open exactly when its intersection with each summand is open in that summand.
+
+## Description
+
+The summand $Z$ [is not separable](../large-rigid-dyadic-continuum/separable.md),
+so the [whole sum is not separable](../../theorems/sum-separable.md).

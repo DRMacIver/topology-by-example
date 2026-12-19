@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.UltrafilterTopology.not_torsionHomeomorphismGroup
 ---
-As for the countability of the homeomorphism group, every permutation of $\mathbb{N}$ fixing each point outside an infinite set $Z$ whose complement belongs to the ultrafilter is a homeomorphism. A permutation of $Z$ with an infinite orbit, extended by the identity, has no positive power equal to the identity. $\blacksquare$
+By the [parity argument](countable-homeomorphism-group.md), one of the two parity classes $Z$ admits arbitrary permutations extending by the identity to homeomorphisms. Index $Z$ by $\mathbb{Z}$ and shift each index by one. No positive iterate fixes any point of $Z$, so the homeomorphism group is not torsion. $\blacksquare$

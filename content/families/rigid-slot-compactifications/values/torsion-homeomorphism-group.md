@@ -5,4 +5,4 @@ when: [bounded]
 status: lean
 lean: TopologyByExample.RigidSlots.onePoint_torsionHomeomorphismGroup_of
 ---
-The homeomorphism group is that of the sum of slots, in which every element has order dividing $K!$ when the multiplicities are at most $K$. $\blacksquare$
+If the multiplicities are bounded, the homeomorphism group of the slot sum is [a torsion group](../../rigid-slot-sums/values/torsion-homeomorphism-group.md). The [restriction isomorphism](../index.md) gives the same conclusion for the compactification. $\blacksquare$

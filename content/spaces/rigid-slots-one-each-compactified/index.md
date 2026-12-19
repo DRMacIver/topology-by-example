@@ -22,4 +22,14 @@ forms:
 ---
 ## Definition
 
-The [one-point compactification](../../families/rigid-slot-compactifications/index.md) of the sum with one slot of each type.
+For each $n\in\mathbb{N}$ take one copy of the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md).
+Form the disjoint sum of all these copies, each open with its original topology.
+Take its [one-point compactification](../../families/rigid-slot-compactifications/index.md).
+A neighbourhood base at the added point $\infty$ consists of the complements of finite unions of whole copies.
+Indeed, each such union is compact, and any compact subset of the sum meets only finitely
+many copies since the copies form an open cover.
+
+## Description
+
+Every autohomeomorphism fixes $\infty$ and preserves each type.
+With only one copy of each rigid dendrite, the space is [rigid](../../families/rigid-slot-compactifications/values/rigid.md).

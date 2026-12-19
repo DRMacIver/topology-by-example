@@ -22,4 +22,15 @@ forms:
 ---
 ## Definition
 
-The [one-point compactification](../../families/rigid-slot-compactifications/index.md) of the sum with $n+2$ slots of the $n$-th type.
+For each $n\in\mathbb{N}$ take the [rigid dendrite of type $n$](../../families/rigid-slot-sums/index.md) with multiplicity $m(n)$.
+Let the multiplicities be positive and unbounded. For example, take $m(n)=n+2$.
+Form the disjoint sum of all these copies, each open with its original topology.
+Take its [one-point compactification](../../families/rigid-slot-compactifications/index.md).
+A neighbourhood base at the added point $\infty$ consists of the complements of finite unions of whole copies.
+Indeed, each such union is compact, and any compact subset of the sum meets only finitely
+many copies since the copies form an open cover.
+
+## Description
+
+Cycling the copies of each type simultaneously, fixing $\infty$, gives an
+[autohomeomorphism of infinite order](../../families/rigid-slot-compactifications/values/torsion-homeomorphism-group-false.md).

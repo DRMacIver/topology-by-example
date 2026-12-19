@@ -9,4 +9,15 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [the sum with three slots of each type](../rigid-slots-three-each/index.md) and [two copies of the cofinite-point extension of the Kannan–Rajagopalan–Hart space](../two-copies-of-cofinite-point-kannan-rajagopalan-hart/index.md).
+Take the [disjoint sum](../../operators/sum.md) $X \sqcup Y$ of the following spaces.
+
+- $X$ is [the rigid dendrite sum with three slots of each type](../rigid-slots-three-each/index.md).
+- $Y$ is [the disjoint sum of two copies of the cofinite-point extension of the Kannan–Rajagopalan–Hart space](../two-copies-of-cofinite-point-kannan-rajagopalan-hart/index.md).
+
+A set is open exactly when its intersection with each summand is open in that summand.
+
+## Description
+
+Two [noncommuting autohomeomorphisms](../../families/rigid-slot-sums/values/abelian-homeomorphism-group-false.md) of $X$
+extend by the identity on the complement. Thus the
+[sum has a nonabelian homeomorphism group](../../theorems/sum-abelian-homeo-reflects.md).

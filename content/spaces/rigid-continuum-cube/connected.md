@@ -3,4 +3,9 @@ value: true
 status: lean
 lean: TopologyByExample.Spaces.RigidContinuumCube.preconnectedSpace
 ---
-Every power of a contractible space is contractible, so the base $I^I\times I$ of the rigid dendrite attachment is contractible, and the attachment over a contractible base is connected. $\blacksquare$
+In $I^I\times I$ any two points are joined by a straight line segment, continuous
+in each coordinate and hence in the product topology. Each point of an attached
+dendrite can be joined within that dendrite by an arc to its point of attachment
+unless it is already there. Concatenating these paths gives path connectedness,
+and [path connected spaces are connected](../../theorems/path-connected-implies-connected.md).
+$\blacksquare$

@@ -9,4 +9,9 @@ forms:
 ---
 ## Definition
 
-The disjoint sum of [two copies of the free ultrafilter topology](../two-copies-of-free-ultrafilter-topology/index.md) and [the sum of finitely punctured tori](../punctured-tori/index.md).
+Take the [disjoint sum](../../operators/sum.md) of [two copies of the free ultrafilter space](../two-copies-of-free-ultrafilter-topology/index.md) and [the sum of finitely punctured tori](../punctured-tori/index.md).
+A subset is open precisely when its intersection with each summand is open in that summand.
+
+## Description
+
+Both summands are clopen, so self-homeomorphisms of the two summands can be chosen independently and combined into a homeomorphism of the sum.

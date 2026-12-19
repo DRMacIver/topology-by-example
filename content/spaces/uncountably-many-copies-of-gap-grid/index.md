@@ -9,5 +9,9 @@ forms:
 ---
 ## Definition
 
-The product of [an uncountable discrete space](../discrete-reals/index.md) and [the gap grid](../gap-grid/index.md): the disjoint sum of
-uncountably many copies of the gap grid.
+Let $X$ be [the gap grid](../gap-grid/index.md) and give $D=\mathbb{R}$ the [discrete topology](../discrete-reals/index.md).
+Take the [product](../../operators/product.md) $D \times X$. A set $U$ is open precisely when $\{x \in X : (d,x) \in U\}$ is open in $X$ for every $d \in D$.
+
+## Description
+
+The sets $\{d\}\times X$ are clopen copies of $X$. As $X$ is nonempty, the [homeomorphism group is uncountable and contains an element of infinite order](../../theorems/product-discrete-infinite-factor.md).

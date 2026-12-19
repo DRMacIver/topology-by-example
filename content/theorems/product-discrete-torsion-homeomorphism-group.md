@@ -19,4 +19,10 @@ Let $D$ be a [discrete](../properties/discrete.md) space and $X$ a [connected](.
 
 ## Proof
 
-Each slice $\{d\} \times X$ is connected, and it is open because $D$ is discrete. A homeomorphism $h$ of $D \times X$ maps a slice onto a connected set, which lies in a single slice; so there are a permutation $\sigma$ of $D$ and homeomorphisms $h_d$ of $X$ with $h(d, x) = (\sigma(d), h_d(x))$, and $h$ is determined by $\sigma$ and the family $(h_d)$. Conversely every permutation of $D$, acting on the first coordinate, and every family of homeomorphisms of $X$, acting slice by slice, is a homeomorphism of $D \times X$. Let $h$ be a homeomorphism of $D \times X$ and $k \geq 1$ the order of its permutation $\sigma$, which is finite because $D$ is. Then $g = h^k$ maps every slice onto itself, $g(d, x) = (d, g_d(x))$, and $g^n(d, x) = (d, g_d^n(x))$ for every $n$. Each $g_d$ has some finite order $n_d \geq 1$, so with $N = \prod_{d \in D} n_d$ we get $g^N = \mathrm{id}$ and $h^{kN} = \mathrm{id}$. $\blacksquare$
+The copies $\{d\}\times X$ are exactly the connected components, since each is connected and clopen. A homeomorphism $h$ therefore permutes them and has the form
+$$
+h(d,x)=(\sigma(d),h_d(x)),
+$$
+where $\sigma$ permutes $D$ and each $h_d$ is a homeomorphism of $X$.
+
+Let $h$ be a homeomorphism of $D \times X$ and $k \geq 1$ the order of its permutation $\sigma$, which is finite because $D$ is. Then $g = h^k$ maps every slice onto itself, $g(d, x) = (d, g_d(x))$, and $g^n(d, x) = (d, g_d^n(x))$ for every $n$. Each $g_d$ has some finite order $n_d \geq 1$, so with $N = \prod_{d \in D} n_d$ we get $g^N = \mathrm{id}$ and $h^{kN} = \mathrm{id}$. $\blacksquare$
