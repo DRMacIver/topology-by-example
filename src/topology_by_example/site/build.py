@@ -6525,7 +6525,7 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
 
     r, w = os.pipe()
     with warnings.catch_warnings():
-        # (CPython warns of a fork while other threads run: see parallel.aside_method)
+        # (CPython warns of a fork while other threads run: see parallel.start_method)
         warnings.simplefilter("ignore", DeprecationWarning)
         pid = os.fork()
     if pid == 0:
@@ -6657,7 +6657,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             return SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
                              + "\n  ".join(problems))
 
-        if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.aside_method() == "fork":
+        if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
             # a large content is validated by another process while this one computes the model
             wait = _aside(lambda: validate_content(c, sources.refs))
             validated = lambda: validate_content(c, sources.refs) if (done := wait()) is None else done[0]  # noqa: E731

@@ -157,12 +157,15 @@ and the rows under each axiom (`content.derived_case_table`, `CASE_PROCESSES` pr
 with `adopt_derived_cases`), while the parent derives the rows in ZFC and then loads the Lean
 library (the `meanwhile` of `_compute`: work the other processes do not read). A part may be moved
 to a process only if nothing computed before it joins reads what it sets. A build given `jobs=1`
-computes everything in order in one process. The parts are forked when no other thread runs
-(`parallel.aside_method`), or, with `TBX_SITE_ASIDE=fork`, whatever threads run: such a process
-lives a few seconds, starts no thread, uses no thread pool and writes only to its pipe, and one
-that got stuck is killed after `ASIDE_TIMEOUT` and its part computed in the parent. The test
-suite sets it in its pytest-xdist workers (`tests/conftest.py`), which always have other threads;
-their build still renders in one process (`TBX_SITE_JOBS=1`).
+computes everything in order in one process. Processes are forked when no other thread runs
+(`parallel.start_method`), or, with `TBX_SITE_FORK=1`, whatever threads run: a part of the model
+lives a few seconds and writes only to its pipe, a rendering worker renders its pages one by one
+without the extension's thread pool, and all are forked before the parent starts its own
+rendering threads. One that got stuck all the same is killed: a part of the model after
+`ASIDE_TIMEOUT` (the parent computes it), the rendering workers after
+`parallel.FORCED_FORK_TIMEOUT` (the build fails). The test suite sets it in its pytest-xdist
+workers, which always have other threads, with `TBX_SITE_JOBS=2` (`tests/conftest.py` gives the
+measurements).
 
 **The garbage collector.** Loading, validating and the model run without the cyclic collector
 (`content.no_collection`, which `load_content`, `validate_content` and `all_facts` hold

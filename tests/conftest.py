@@ -10,20 +10,21 @@ from result_cache import pytest_addoption, pytest_configure, pytest_configure_no
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
-# A real-site build renders its pages in TBX_SITE_JOBS processes (site/parallel.py). A pytest-xdist
-# worker has other threads, so it could only start them with ``spawn``: each would unpickle the
-# site for itself (about 9 s and 1.4 GB each, measured 2026-12-19; forked ones still take about
-# 1.2 GB each as reference counts un-share the pages), while the other test workers already use
-# every core. So the test suite renders in one process unless told otherwise; that build writes
-# and scans its pages on a thread of the extension (``build.PAGE_SINK``).
-if os.environ.get("PYTEST_XDIST_WORKER") and "TBX_SITE_JOBS" not in os.environ:
-    os.environ["TBX_SITE_JOBS"] = "1"
-# The model's independent parts (validation, the studies, the cardinal tables, the rows under
-# each axiom) are another matter: forked processes compute them in a few seconds each while the
-# worker computes the rest, which takes ten seconds off the one build every site test waits for
-# (``parallel.aside_method`` says why the worker's other threads do not matter to them).
+# A real-site build renders its pages in TBX_SITE_JOBS processes (site/parallel.py) and computes
+# independent parts of its model in forked processes. A pytest-xdist worker has other threads, so
+# by default a build in it would do neither by fork: it would start rendering processes with
+# ``spawn``, each unpickling the site for itself (about 9 s and 1.4 GB each, measured 2026-12-19),
+# and compute the model in order. TBX_SITE_FORK=1 has it fork all the same
+# (``parallel.start_method`` says why that is sound), and two rendering processes beside the
+# worker's own rendering are what pays while the other workers use the other cores: the cold
+# suite took 105 s with one process, 94 s with two or with three (and about 1.2 GB more for each,
+# as reference counts un-share the pages).
 if os.environ.get("PYTEST_XDIST_WORKER"):
-    os.environ.setdefault("TBX_SITE_ASIDE", "fork")
+    os.environ.setdefault("TBX_SITE_FORK", "1")
+    if os.environ["TBX_SITE_FORK"] == "1":
+        os.environ.setdefault("TBX_SITE_JOBS", "2")
+    else:
+        os.environ.setdefault("TBX_SITE_JOBS", "1")
 
 
 @pytest.fixture(scope="session")

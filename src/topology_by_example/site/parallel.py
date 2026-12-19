@@ -22,6 +22,7 @@ import gc
 import os
 import pickle
 import threading
+import warnings
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass
@@ -56,12 +57,35 @@ def default_jobs() -> int:
     return max(1, min(cpus or 1, MAX_DEFAULT_JOBS))
 
 
+#: how long the workers of a build may take over all its pages when they were forked from a
+#: process with other threads (seconds): see :func:`start_method`
+FORCED_FORK_TIMEOUT = 1800.0
+
+
+def forced_fork() -> bool:
+    """Whether ``TBX_SITE_FORK=1`` asks for forked processes even while other threads run."""
+    return os.environ.get("TBX_SITE_FORK") == "1"
+
+
 def start_method() -> str:
-    """``fork`` if it is available and this process runs no other thread, else ``spawn``."""
+    """``fork`` if it is available and this process runs no other thread, else ``spawn``; with
+    ``TBX_SITE_FORK=1``, ``fork`` wherever it is available.
+
+    A forked process has only the thread that forked it, so it must not wait for anything
+    another thread held. The processes of a build do not: the parts of the model
+    (``build._aside``) derive rows and return them through a pipe; a rendering worker renders its
+    pages one by one without the extension's thread pool (``_render_chunk``), and all the workers
+    are forked before this process starts its own rendering threads. The interpreter and the
+    allocator see to their own locks. So the test suite, whose pytest-xdist workers always have
+    other threads, sets ``TBX_SITE_FORK=1`` (``tests/conftest.py``). In case one should get stuck
+    all the same, a part of the model is given up after ``build.ASIDE_TIMEOUT`` and computed by
+    the parent, and rendering fails after :data:`FORCED_FORK_TIMEOUT`."""
     import multiprocessing
 
     if "fork" not in multiprocessing.get_all_start_methods():
         return "spawn"
+    if forced_fork():
+        return "fork"
     try:
         import _thread
 
@@ -69,25 +93,6 @@ def start_method() -> str:
     except (ImportError, AttributeError):
         return "spawn"
     return "fork" if others == 0 and threading.active_count() == 1 else "spawn"
-
-
-def aside_method() -> str:
-    """``fork`` if the model may compute its independent parts in forked processes
-    (``build._aside``), else ``spawn`` (it computes them itself).
-
-    As :func:`start_method`, except that ``TBX_SITE_ASIDE=fork`` allows the fork while other
-    threads run. A forked process of the model lives for a few seconds, derives rows and returns
-    them through a pipe: it starts no thread, uses no thread pool and writes to nothing it
-    shares, so the threads it lacks cannot hold anything it waits for (a rendering worker, which
-    lives as long as the build and renders with the extension's threads, is another matter).
-    One that did get stuck is killed after ``build.ASIDE_TIMEOUT`` and its task done here. The
-    test suite sets it, for a pytest-xdist worker always has other threads."""
-    if os.environ.get("TBX_SITE_ASIDE") == "fork" and hasattr(os, "fork"):
-        import multiprocessing
-
-        if "fork" in multiprocessing.get_all_start_methods():
-            return "fork"
-    return start_method()
 
 
 @dataclass
@@ -187,7 +192,11 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,
                                initargs=(state,))
     try:
-        results = pool.map(_render_chunk, _chunks(list(range(stop)), jobs))
+        with warnings.catch_warnings():
+            # (CPython warns of a fork while other threads run: see start_method)
+            warnings.simplefilter("ignore", DeprecationWarning)
+            results = pool.map(_render_chunk, _chunks(list(range(stop)), jobs),
+                               timeout=FORCED_FORK_TIMEOUT if method == "fork" and forced_fork() else None)
         later: dict[str, list] = {}
         if meanwhile is not None:
             before = {f.name: len(getattr(ex, f.name)) for f in dataclasses.fields(ex)}
@@ -215,6 +224,10 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
             current.extend(x for x in items if name != "links" or x not in current)
     except BrokenProcessPool as exc:
         raise SiteError(f"a process rendering pages stopped unexpectedly ({exc})") from exc
+    except TimeoutError as exc:
+        for process in list(getattr(pool, "_processes", {}).values()):
+            process.kill()  # (stuck: shutting the pool down would wait for them for ever)
+        raise SiteError(f"the processes rendering pages took over {FORCED_FORK_TIMEOUT:.0f} s") from exc
     finally:
         pool.shutdown(wait=True, cancel_futures=True)
     if stop < len(specs):
