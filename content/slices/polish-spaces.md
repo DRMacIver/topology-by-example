@@ -82,10 +82,11 @@ Lindelöf; restricting to this ambient class collapses the standard separation, 
 covering hierarchies and concentrates attention on homotopy, local compactness, homogeneity,
 groupability, orderability and infinite-dimensional theory.
 
-For instance, a connected locally connected countable dense homogeneous Polish
-space is [strongly $2$-homogeneous](../theorems/connected-locally-connected-polish-cdh-implies-strongly-2-homogeneous.md).
-Even without connectedness, homogeneity together with the other hypotheses
-[allows any two points to be swapped](../theorems/homogeneous-locally-connected-polish-cdh-implies-bihomogeneous.md).
+A connected countable dense homogeneous Polish
+space is [strongly $2$-homogeneous](../theorems/connected-polish-cdh-implies-strongly-2-homogeneous.md).
+If it has a cut point, it is [homeomorphic to the real line](../theorems/polish-cdh-cut-point-characterisation.md).
+More generally, any homogeneous countable dense homogeneous Polish space
+[allows any two points to be swapped](../theorems/homogeneous-polish-cdh-implies-bihomogeneous.md).
 
 In any countable dense homogeneous Polish space, points in different
 components [can be separated by a clopen set](../theorems/separable-cdh-quasicomponents.md).

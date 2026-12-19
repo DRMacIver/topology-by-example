@@ -542,29 +542,88 @@ the quotient map has totally disconnected fibres, so the light map
 bound applies once more. Thus the original group has finite covering
 dimension. This proves the Hilbert cube assertion by contraposition.
 
-\section{Finite stabilisers and locally connected CDH spaces}
+\section{Finite stabilisers and ordered pairs}
+\label{sec:polish-cdh-pairs}
 
-A connected, locally connected Polish CDH space is strongly
-$2$-homogeneous \cite[Corollary~5.5]{van-mill-2013-n-homogeneity}.
-Thus any ordered pair of distinct points can be carried to any other
-by a homeomorphism. This holds vacuously for spaces of size at most one.
-Otherwise the space is homogeneous. If one point cuts the space, every
-point does, and the cut-point characterisation gives the real line.
-An affine map then moves the two points as prescribed.
+A connected Polish CDH space is strongly $2$-homogeneous. In other words,
+a homeomorphism can carry any ordered pair of distinct points to any
+other such pair. The locally connected case follows from
+\cite[Corollary~5.5]{van-mill-2013-n-homogeneity}. We give the argument
+without that hypothesis.
 
-In the remaining case first move the first point to its destination $p$.
-For a Tychonoff separable CDH space without isolated points, the
-orbits of the pointwise stabiliser of a finite set are open in its
-complement \cite[Corollary~3.3]{van-mill-2013-n-homogeneity}.
-The complement of $\{p\}$ is connected,
-so consists of one orbit. This moves the second point while fixing $p$.
+The assertion is vacuous for spaces of size at most one. Otherwise our
+space $X$ has no isolated points and is homogeneous, since the
+homeomorphism orbits are open. More generally, the pointwise stabiliser
+of a finite set $F$ has open orbits in its complement
+\cite[Corollary~3.3]{van-mill-2013-n-homogeneity}. Thus any two points
+in a connected subset of the complement lie in the same orbit.
+If no point cuts $X$, move the first point to its destination $p$.
+The stabiliser of $p$ acts transitively on the connected puncture,
+so we can now move the second point.
 
-Even a disconnected homogeneous locally connected Polish CDH space is
-bihomogeneous. Its components are clopen and inherit the CDH property.
-Within one component extend a swap by the identity. For points in
-different components, restrict a homeomorphism carrying the first point
-to the second to the first component, use its inverse on the second,
-and fix all remaining components.
+\subsection{The cut-point case}
+
+Suppose one point cuts $X$. By homogeneity every point does. We show
+that $X$ is homeomorphic to $\R$, where affine maps suffice to move
+ordered pairs.
+
+If $X\setminus\{p\}$ splits into two open parts, adjoining
+$p$ to either part makes it connected. Indeed, a separation would leave
+a nonempty piece away from $p$ clopen in $X$.
+
+Suppose $X\setminus\{p\}$ splits into three nonempty open sets $A,B,C$.
+Fix one point in each and move $p$ by a homeomorphism $g$ fixing those
+three points, since its orbit is open. Say $g(p)\in A$.
+Then $g^{-1}(B\cup C\cup\{p\})$ is connected and misses $p$, yet meets
+both $B$ and $C$. This contradiction shows that each puncture has exactly
+two open connected sides.
+
+Given distinct $x,y$, choose $b$ on the side of $y$
+opposite $x$. This side together with $y$ is connected and misses $x$.
+Move $b$ to $y$ while fixing $x$. The image of $y$ separates $x$ from
+$y$, so the set $L$ of all such separators is nonempty. Both $L$ and
+$M=X\setminus(L\cup\{x,y\})$ are open by invariance under the stabiliser
+of $x,y$.
+
+Among any three distinct points one separates the other two. To see this,
+take $z\in M$ and $p\in L$. Write $A,B$ for the sides of $p$ containing
+$x,y$ respectively, interchanging the names of $x,y$ if needed so that
+$z\in A$. The disjoint open sets $M\cap A$ and $L\cup B$ cover
+$X\setminus\{x\}$ and separate $z$ from $y$. Thus $x$ separates them.
+
+Orient the two sides at a fixed point as left and right. At a point on
+the right, call its side containing the fixed point left, and conversely
+on the other side. This gives a linear order with exactly those sides as
+open rays. Indeed, for two points on the same side of the fixed point,
+one separates the other from the fixed point, and the two alternatives
+are exclusive since either side together with its endpoint is connected.
+Write $x<y$ if $x$ lies in the left side $L_y$ of $y$.
+If $x<y<z$, then $z$ is on the right of $y$. The connected set
+$L_y\cup\{y\}$ misses $z$ and contains $y$, so lies in $L_z$. Hence $x<z$.
+
+\subsection{Recovering the topology}
+
+Write $Y$ for the same set with its order
+topology. The identity $e:X\to Y$ is continuous, so $Y$ is connected.
+A connected linear order has the least upper bound property, hence compact
+closed bounded intervals. Thus $Y$ is locally compact Hausdorff and Baire.
+Each self-homeomorphism of $X$ permutes the sides of punctures, so acts
+by a homeomorphism of $Y$ as well.
+
+Every nonempty open set of $X$ has nonmeagre image in $Y$, since countably
+many translates cover $X$ by homogeneity and the Lindelöf property. For each
+member $U$ of a countable base of $X$, the image $e(\overline U)$ is Borel
+by Lusin--Souslin. It differs from some open $V_U$ by a meagre set. In fact
+$V_U\subseteq e(\overline U)$, since the excess has open preimage in $X$
+and is meagre. Outside the union of the exceptional sets, $e^{-1}$ is
+continuous. Indeed, given a neighbourhood of $e^{-1}(y)$ choose $U$
+containing this point with closure in the neighbourhood. Then $V_U$ is a
+neighbourhood of $y$ mapping back inside it. Such a point of continuity
+exists by the Baire property, and homogeneity transports continuity to
+every point.
+
+Thus $X$ has its order topology. A nontrivial connected separable
+homogeneous linearly ordered space is homeomorphic to $\R$.
 
 \subsection{Clopen separators}
 
@@ -581,3 +640,14 @@ Thus each nontrivial quasicomponent is clopen. It is connected, since
 otherwise a clopen part containing $x$ would miss some of $Q$. The
 quasicomponents therefore coincide with the components. In particular
 a totally disconnected separable CDH space is totally separated.
+
+Consequently every homogeneous Polish CDH space is bihomogeneous.
+For distinct points in a totally separated space, choose a homeomorphism
+carrying one point
+to the other and shrink a clopen neighbourhood of the first point until
+it misses its image. Exchange these clopen sets by the given map and
+its inverse, fixing the rest. Otherwise all components are nontrivial
+by homogeneity. They are clopen and inherit the CDH property. Within
+one component extend a swap by the identity. For points in different
+components, exchange the components using a homeomorphism carrying one
+point to the other and its inverse.

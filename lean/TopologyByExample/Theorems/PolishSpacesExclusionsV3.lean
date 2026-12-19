@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.TinyBundle053
+import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -26,6 +27,8 @@ This file proves structural exclusion theorems for the Polish spaces study:
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The separation-order argument was generalised by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -2052,10 +2055,9 @@ private theorem not_mutual_branch_of_two_components
   · exact hp_notB (DendriteTheory.arcHull_subset hBc.isPreconnected hx₀B hxB hp_x₀x)
   · exact hp_notB (DendriteTheory.arcHull_subset hBc.isPreconnected hx₀B hxB hp_x₀x)
 
-/-- Build a `LinearOrder X` with `OrderTopology X` from a consistent orientation `L, R` of the
-two open connected complementary components of every point. -/
-private theorem linearOrder_orderTopology_of_LR
-    [PreconnectedSpace X] [LocallyConnectedSpace X]
+/-- A coherent orientation of the two sides gives a linear order. Local connectedness
+is needed only for the last step of identifying the topology. -/
+private theorem linearOrder_openRays_of_LR [PreconnectedSpace X]
     (L R : X → Set X)
     (hLo : ∀ x, IsOpen (L x)) (hRo : ∀ x, IsOpen (R x))
     (hLc : ∀ x, IsConnected (L x)) (hRc : ∀ x, IsConnected (R x))
@@ -2066,7 +2068,9 @@ private theorem linearOrder_orderTopology_of_LR
       (∀ u ∈ S, u ∈ L x → S ⊆ L x) ∧ (∀ u ∈ S, u ∈ R x → S ⊆ R x))
     (hmem_iff : ∀ {x y : X}, x ≠ y → (x ∈ L y ↔ y ∈ R x))
     (hL_trans : ∀ {x y z : X}, x ∈ L y → y ∈ L z → x ∈ L z) :
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder := by
+    ∃ o : LinearOrder X, (∀ a : X, IsOpen (Iio a) ∧ IsConnected (Iio a) ∧
+      IsOpen (Ioi a) ∧ IsConnected (Ioi a)) ∧
+      (LocallyConnectedSpace X → @OrderTopology X _ o.toPreorder) := by
   classical
   have hL_irrefl : ∀ x : X, x ∉ L x := fun x hx ↦ (hLRu x).subset (Or.inl hx) rfl
   have hL_asymm : ∀ {x y : X}, x ∈ L y → y ∉ L x := fun {x y} hxy hyx ↦
@@ -2115,6 +2119,9 @@ private theorem linearOrder_orderTopology_of_LR
     · rw [← hax]
       exact ⟨fun h ↦ (hL_irrefl a h).elim, fun h ↦ ((hLRu a).subset (Or.inr h) rfl).elim⟩
     · exact hmem_iff hax
+  refine ⟨fun a ↦ ?_, fun _ ↦ ?_⟩
+  · rw [hIio_eq, hIoi_eq]
+    exact ⟨hLo a, hLc a, hRo a, hRc a⟩
   refine @OrderTopology.mk X _ o.toPreorder ?_
   apply le_antisymm
   · change _ ≤ generateFrom _
@@ -2177,22 +2184,19 @@ private theorem linearOrder_orderTopology_of_LR
     have hIoo_nhds : Ioo a b ∈ @nhds X τ_ord x := @IsOpen.mem_nhds X τ_ord _ _ hIoo_open hx_Ioo
     exact Filter.mem_of_superset hIoo_nhds (hIoo_sub.trans (hWV.trans hVU))
 
-/-- Every nontrivial connected locally connected homogeneous Polish space with a cut point is
-linearly orderable. -/
-theorem connected_locallyConnected_homogeneous_polish_of_cutPoint_linearlyOrderable
-    [IsCompletelyMetrizableSpace X] [SeparableSpace X]
-    [PreconnectedSpace X] [LocallyConnectedSpace X] [HomogeneousSpace X] [Nontrivial X]
-    (hcut_one : ∃ p : X, ¬IsPreconnected (({p} : Set X)ᶜ)) :
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder := by
+/-- If each puncture has two open connected sides and one of every three distinct points
+separates the other two, the sides are exactly the open rays of a linear order. -/
+theorem linearOrder_openRays_of_two_sides [ConnectedSpace X]
+    (htwo : ∀ x : X, ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ IsConnected A ∧ IsConnected B ∧
+      Disjoint A B ∧ A ∪ B = ({x} : Set X)ᶜ)
+    (hsep : ∀ {x₀ x y : X} {S₁ S₂ S₃ : Set X},
+      IsPreconnected S₁ → x₀ ∈ S₁ → y ∈ S₁ → x ∉ S₁ →
+      IsPreconnected S₂ → x₀ ∈ S₂ → x ∈ S₂ → y ∉ S₂ →
+      IsPreconnected S₃ → x ∈ S₃ → y ∈ S₃ → x₀ ∉ S₃ → False) :
+    ∃ o : LinearOrder X, (∀ a : X, IsOpen (Iio a) ∧ IsConnected (Iio a) ∧
+      IsOpen (Ioi a) ∧ IsConnected (Ioi a)) ∧
+      (LocallyConnectedSpace X → @OrderTopology X _ o.toPreorder) := by
   classical
-  let _ := upgradeIsCompletelyMetrizable X
-  have _ : LocallyPathConnectedSpace X :=
-    locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
-  have _ : PathPreconnectedSpace X :=
-    pathPreconnectedSpace_iff_preconnectedSpace.2 inferInstance
-  have _ : InjectivelyPathConnectedSpace X := injectivelyPathConnectedSpace_of_t2_pathPreconnected
-  obtain ⟨hcut, htwo⟩ := exists_exact_two_components_of_cutPoint hcut_one
-  have hnscc : NoSimpleClosedCurve X := noSimpleClosedCurve_of_forall_cutPoint hcut
   -- Choose a basepoint `x₀` and its two components `L₀, R₀`.
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
   obtain ⟨L₀, R₀, hL₀o, hR₀o, hL₀c, hR₀c, hL₀R₀, hL₀R₀u⟩ := htwo x₀
@@ -2241,17 +2245,12 @@ theorem connected_locallyConnected_homogeneous_polish_of_cutPoint_linearlyOrdera
       · exact (Set.disjoint_left.1 hUV haU
           (hsubV (mem_connectedComponentIn (hUVu.subset (Or.inl haU))))).elim
     · exact hUc.isPreconnected.subset_connectedComponentIn haU (subset_union_left.trans hUVu.subset)
-  have hins_L : ∀ x : X, IsPreconnected (insert x (L x)) := fun x ↦ by
-    obtain ⟨a, ha⟩ := (hLc x).nonempty
-    have ha_compl : a ∈ ({x} : Set X)ᶜ := (hLRu x).subset (Or.inl ha)
-    have hEq := hcomp_eq (hLo x) (hRo x) (hLc x) (hRc x) (hLR x) (hLRu x) ha
-    exact hEq ▸ isPreconnected_insert_component_compl ha_compl
-  have hins_R : ∀ x : X, IsPreconnected (insert x (R x)) := fun x ↦ by
-    obtain ⟨a, ha⟩ := (hRc x).nonempty
-    have ha_compl : a ∈ ({x} : Set X)ᶜ := (hLRu x).subset (Or.inr ha)
-    have hEq := hcomp_eq (hRo x) (hLo x) (hRc x) (hLc x) (hLR x).symm
-      (by rw [union_comm, hLRu x]) ha
-    exact hEq ▸ isPreconnected_insert_component_compl ha_compl
+  have hins_L : ∀ x : X, IsPreconnected (insert x (L x)) := fun x ↦
+    isPreconnected_insert_of_separatedPair ((union_comm _ _).trans (hLRu x))
+      ⟨(hLR x).symm.closure_right (hRo x), (hLR x).closure_right (hLo x)⟩
+  have hins_R : ∀ x : X, IsPreconnected (insert x (R x)) := fun x ↦
+    isPreconnected_insert_of_separatedPair (hLRu x)
+      ⟨(hLR x).closure_right (hLo x), (hLR x).symm.closure_right (hRo x)⟩
   have hsub_of_conn : ∀ {x : X} {S : Set X}, IsPreconnected S → x ∉ S →
       (∀ u ∈ S, u ∈ L x → S ⊆ L x) ∧ (∀ u ∈ S, u ∈ R x → S ⊆ R x) := fun {x S} hSc hxS ↦ by
     have hSsub : S ⊆ ({x} : Set X)ᶜ := fun z hz hzx ↦ hxS (mem_singleton_iff.1 hzx ▸ hz)
@@ -2290,7 +2289,7 @@ theorem connected_locallyConnected_homogeneous_polish_of_cutPoint_linearlyOrdera
           have hx_in : x ∈ L y ∪ R y := (hLRu y) ▸ hxy
           have hy_in : y ∈ L x ∪ R x := (hLRu x) ▸ hxy.symm
           have hnot_RR : ¬(x ∈ R y ∧ y ∈ R x) := fun ⟨hxyR, hyxR⟩ ↦
-            not_mutual_branch_of_two_components hnscc htwo
+            hsep
               (hRc x).isPreconnected (hL_right x hxL) hyxR (fun h ↦ (hLRu x).subset (Or.inr h) rfl)
               (hRc y).isPreconnected (hL_right y hyL) hxyR (fun h ↦ (hLRu y).subset (Or.inr h) rfl)
               hL₀c.isPreconnected hxL hyL (fun h ↦ (hL₀R₀u.subset (Or.inl h)) rfl)
@@ -2341,7 +2340,7 @@ theorem connected_locallyConnected_homogeneous_polish_of_cutPoint_linearlyOrdera
           have hx_in : x ∈ L y ∪ R y := (hLRu y) ▸ hxy
           have hy_in : y ∈ L x ∪ R x := (hLRu x) ▸ hxy.symm
           have hnot_LL : ¬(x ∈ L y ∧ y ∈ L x) := fun ⟨hxyL, hyxL⟩ ↦
-            not_mutual_branch_of_two_components hnscc htwo
+            hsep
               (hLc x).isPreconnected (hR_left x hxR) hyxL (fun h ↦ (hLRu x).subset (Or.inl h) rfl)
               (hLc y).isPreconnected (hR_left y hyR) hxyL (fun h ↦ (hLRu y).subset (Or.inl h) rfl)
               hR₀c.isPreconnected hxR hyR (fun h ↦ (hL₀R₀u.subset (Or.inr h)) rfl)
@@ -2370,8 +2369,28 @@ theorem connected_locallyConnected_homogeneous_polish_of_cutPoint_linearlyOrdera
       · exact hyz_ne rfl
       · exact Set.disjoint_left.1 (hLR y) hzL hzyR
     exact (hsub_of_conn (hins_L y) hz_not).1 y (mem_insert _ _) hyz (Or.inr hxy)
-  exact linearOrder_orderTopology_of_LR L R hLo hRo hLc hRc hLR hLRu hcomp_eq hsub_of_conn
+  exact linearOrder_openRays_of_LR L R hLo hRo hLc hRc hLR hLRu hcomp_eq hsub_of_conn
     hmem_iff hL_trans
+
+/-- Every nontrivial connected locally connected homogeneous Polish space with a cut point is
+linearly orderable. -/
+theorem connected_locallyConnected_homogeneous_polish_of_cutPoint_linearlyOrderable
+    [IsCompletelyMetrizableSpace X] [SeparableSpace X]
+    [PreconnectedSpace X] [LocallyConnectedSpace X] [HomogeneousSpace X] [Nontrivial X]
+    (hcut_one : ∃ p : X, ¬IsPreconnected (({p} : Set X)ᶜ)) :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder := by
+  let _ := upgradeIsCompletelyMetrizable X
+  have _ : LocallyPathConnectedSpace X :=
+    locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
+  have _ : PathPreconnectedSpace X :=
+    pathPreconnectedSpace_iff_preconnectedSpace.2 inferInstance
+  have _ : InjectivelyPathConnectedSpace X := injectivelyPathConnectedSpace_of_t2_pathPreconnected
+  obtain ⟨hcut, htwo⟩ := exists_exact_two_components_of_cutPoint hcut_one
+  have hnscc : NoSimpleClosedCurve X := noSimpleClosedCurve_of_forall_cutPoint hcut
+  have : ConnectedSpace X := { ‹PreconnectedSpace X› with toNonempty := inferInstance }
+  obtain ⟨o, -, ho⟩ := linearOrder_openRays_of_two_sides htwo
+    (not_mutual_branch_of_two_components hnscc htwo)
+  exact ⟨o, ho inferInstance⟩
 
 /-- Every connected locally connected homogeneous Polish space with a cut point is bihomogeneous. -/
 theorem connected_locallyConnected_homogeneous_polish_of_cutPoint_bihomogeneous
