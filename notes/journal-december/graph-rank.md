@@ -30,4 +30,23 @@ an extra circle with a different image, which contradicts the
 two-circle bound. This gives a circle criterion without a hypothesis
 on the fundamental group or any other homology group.
 
+## A homological proof, before formalisation
+
+In either compact test of CurveRank, two continuous injections of the
+circle with equal fundamental classes in H₁ over a nonzero commutative
+ring must have the same image. An unshared point would mark the first
+in a list of two circles, and their independence from GraphHomology
+would contradict equality. In particular freely homotopic circles have
+equal images by naturality and homotopy invariance. This forces every
+self-map homotopic to the identity and injective on the given circle
+to preserve its image.
+
+For a topological group under either test take an injective circle e
+and the translates x e(1)⁻¹ e. Translates associated with path-joined
+points are homotopic by translating along the path. Thus the circle
+through x contains each point path-joined to x, and equals the path
+component. A nontrivial loop supplies such a circle by the compact
+test theorem. This also proves the conclusion in weak Hausdorff groups
+of dimension at most one without a dispersion hypothesis.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

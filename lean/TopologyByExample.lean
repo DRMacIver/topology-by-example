@@ -1031,6 +1031,7 @@ public import TopologyByExample.Theorems.CurveRankCyclic
 public import TopologyByExample.Theorems.CurveRankEuler
 public import TopologyByExample.Theorems.CurveRankLoops
 public import TopologyByExample.Theorems.CurveRankTest
+public import TopologyByExample.Theorems.CountableCosetSection
 public import TopologyByExample.Theorems.DispersionCosets
 public import TopologyByExample.Theorems.DispersionCosetsIff
 public import TopologyByExample.Theorems.DispersionCosetsProduct
@@ -1058,6 +1059,7 @@ public import TopologyByExample.Theorems.GraphInjection
 public import TopologyByExample.Theorems.GraphInjectionHomology
 public import TopologyByExample.Theorems.GraphInjectionLoops
 public import TopologyByExample.Theorems.GraphPatches
+public import TopologyByExample.Theorems.CircleHomotopyRigidity
 public import TopologyByExample.Theorems.GraphHomology
 public import TopologyByExample.Theorems.GraphRank
 public import TopologyByExample.Theorems.GraphRealisation
