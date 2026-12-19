@@ -2536,6 +2536,13 @@ neighbourhood of the identity and its relative version can fix a further
 disjoint Z-set. The proof combines coordinate approximations on faces
 with a complete metric controlling both homeomorphisms and their inverses.
 
+`UnknotMatch.lean` matches labelled families by a back-and-forth argument.
+`UnknotDenseFamily.lean` and `UnknotVanMill.lean` apply this to a countable
+family of disjoint cubes and its complement. `UnknotTraces.lean` shows that
+homeomorphisms preserve the traces of suitable complementary pieces up to
+permutation. `UnknotRigid.lean` uses their multiplicities to construct a
+dense connected rigid open subspace of the complement.
+
 ## Polish spaces: rigid attachments, rigid sums and wedges
 
 - `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
