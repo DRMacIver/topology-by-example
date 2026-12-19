@@ -104,6 +104,7 @@ private partial def formula (j : Json) : TermElabM Term := do
   | "homeo" => `(Nonempty ($x ≃ₜ $(← formula a[2]!)))
   | "and" => `($x ∧ $(← formula a[2]!))
   | "or" => `($x ∨ $(← formula a[2]!))
+  | "mem" => `($x ∈ $(← formula a[2]!))
   | "iff" => `($x ↔ $(← formula a[2]!))
   | "implies" => `($x → $(← formula a[2]!))
   | "apply" => `($x $(← formula a[2]!))
@@ -120,16 +121,26 @@ private def standard (verified : IO.Ref (Std.HashSet Name)) (n : Name) : TermEla
   unless bad.isEmpty do throwError "{n} depends on {bad}"
   verified.modify (·.insert n)
 
-private def verify (verified : IO.Ref (Std.HashSet Name)) (c : Claim) (xs : Array Expr) :
-    TermElabM Unit := do
-  let expected ← elabType (← formula c.target)
+private def proofTerm (c : Claim) : TermElabM Term := do
   let mut pr ← parse c.proof
+  -- Keep an explicit application in one syntax node. In ((@f X) t), the
+  -- elaborator may insert implicit arguments after X before it sees t.
+  if let `(@$f:ident) := pr then
+    if c.args.all (fun n ↦ n != "_" && n != "@X") then
+      let args : Array Term := c.args.map fun n ↦ mkIdent n.toName
+      return ← `(@$f $args*)
   for name in c.args do
     let v := mkIdent name.toName
     pr ← match name with
       | "@X" => `($pr (X := $(mkIdent `X)))
       | "_" => `($pr _)
       | _ => `($pr $v)
+  return pr
+
+private def verify (verified : IO.Ref (Std.HashSet Name)) (c : Claim) (xs : Array Expr) :
+    TermElabM Unit := do
+  let expected ← elabType (← formula c.target)
+  let pr ← proofTerm c
   let e ← elabTermEnsuringType pr expected
   synthesizeSyntheticMVarsNoPostponing
   -- Check the expected type and its inhabitant together, in a closed context.

@@ -39,7 +39,8 @@ def test_selected_witnesses_match_exact_candidate_projection(sparse_content):
 
 def test_compact_construction_premises(sparse_content):
     """Check the hypotheses of the four hand-written compact Hausdorff arguments."""
-    from pysat.solvers import Solver
+    from topology_by_example.compact_profiles import construction_words
+    from topology_by_example.profile_dag import _collect_study_witness_bits
 
     study = sparse_content.slices["compact-hausdorff"]
     directory = LEAN_DIR / "TopologyByExample/StudyCertificates"
@@ -55,25 +56,10 @@ def test_compact_construction_premises(sparse_content):
     assert len(partners) == 12
     assert set(map(int, partners)) <= set(study.sparse.witnesses)
 
-    # Compatible is an existential conjunction of implications over the study
-    # flags r and auxiliary flags a. Check extendability for every projected row.
-    body = source.split("∃ a : Fin 24 → Prop,", 1)[1].split("/--", 1)[0]
-    body = re.sub(r"--[^\n]*", "", body).strip()
-
-    def literal(term):
-        match = re.fullmatch(r"([ar]) (\d+)(?: = (true|false))?", term)
-        assert match, term
-        kind, index, sign = match.groups()
-        i = int(index)
-        assert 0 <= i < (28 if kind == "r" else 24)
-        return (-1 if sign == "false" else 1) * (i + (1 if kind == "r" else 29))
-
-    with Solver() as solver:
-        for clause in body.split("∧"):
-            parts = [literal(term) for term in clause.strip().removeprefix("(").removesuffix(")").split(" → ")]
-            solver.add_clause([-i for i in parts[:-1]] + [parts[-1]])
-        for pattern in study.sparse.candidates.values():
-            assert solver.solve(assumptions=[i if b == "1" else -i for i, b in enumerate(pattern, 1)]), pattern
+    with pytest.raises(ValueError, match="partners"):
+        construction_words(study.sparse.candidates, set())
+    with pytest.raises(ValueError, match="violates Compatible"):
+        construction_words({1: "1" + "0" * 27}, set(study.sparse.witnesses))
 
     # The four construction theorems provide ten more profiles. Count them
     # against the current witnesses, independently of inventory order.
@@ -82,4 +68,7 @@ def test_compact_construction_premises(sparse_content):
                   for name in ("ray_profiles", "cone_profiles", "tree_profiles", "product_profile")]
     words = {int(n) for s in statements for n in re.findall(r"bits (\d+) ∈ realisedRows", s)}
     assert len(words) == 10 and words <= set(study.sparse.candidates)
-    assert len(words | set(study.sparse.witnesses)) >= 189
+    assert construction_words(study.sparse.candidates, set(study.sparse.witnesses)) == words
+    zfc, guarded = _collect_study_witness_bits(sparse_content, study.properties, study.ambient)
+    assert zfc == words | set(study.sparse.witnesses)
+    assert len(zfc) >= 189 and zfc.isdisjoint(guarded)

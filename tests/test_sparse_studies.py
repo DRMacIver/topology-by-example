@@ -475,6 +475,7 @@ def test_sparse_source_projection_respects_signed_coordinates_and_cap(tmp_path, 
 
 def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
     from topology_by_example import reconstruction
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
     from select_study_witnesses import add_solution
 
     root, c, _, old = fixture(tmp_path, monkeypatch, allow_unresolved=True)
@@ -514,9 +515,22 @@ def test_malformed_solution_recipe(recipe):
         sparse.solution_id(recipe)
 
 
+def test_profile_dag_keeps_conditional_examples_out_of_zfc_seeds(tmp_path, monkeypatch):
+    from topology_by_example.profile_dag import _collect_study_witness_bits
+
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True)
+    s = c.slices["toy"]
+    guarded = s.sparse.conditional_recipes[0]
+    s.sparse.conditional_recipes = (guarded, guarded,
+                                    sparse.ConditionalRecipe("s110", ("toy-axiom",)))
+    assert _collect_study_witness_bits(c, s.properties, ()) == ({3}, {4})
+    assert _collect_study_witness_bits(c, s.properties, ("extra",)) == (set(), set())
+
+
 def test_solution_replay_reads_catalogue_once_per_batch(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from topology_by_example import reconstruction
+    from topology_by_example.profile_dag import _collect_study_witness_bits
     from topology_by_example.study_replay import replay
 
     root, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
@@ -537,10 +551,18 @@ def test_solution_replay_reads_catalogue_once_per_batch(tmp_path, monkeypatch):
     monkeypatch.setattr(reconstruction, "catalogue_rows", read_catalogue)
     assert replay(c, s).unconditional == {3, 4}
     assert len(reads) == 1
+    c = load_content(root)
+    s = c.slices["toy"]
+    reads.clear()
+    assert _collect_study_witness_bits(c, s.properties, ()) == ({3, 4}, set())
+    assert len(reads) == 1
     del patterns["TBE-OP-0002"]
     with pytest.raises(ValueError, match="not a proved single-carrier"):
         replay(c, s)
     assert len(reads) == 2
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        _collect_study_witness_bits(c, s.properties, ())
+    assert len(reads) == 3
 
 
 def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):

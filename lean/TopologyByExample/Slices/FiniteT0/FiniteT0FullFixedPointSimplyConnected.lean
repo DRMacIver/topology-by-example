@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Slices.FiniteT0.BundlePart06
-public import TopologyByExample.Wip.FiniteT0FullFixedPointCoboundary
-public import TopologyByExample.Wip.FiniteT0FullFixedPointForest
-public import TopologyByExample.Wip.FiniteT0FullFixedPointPotential
+public import TopologyByExample.Slices.FiniteT0.FiniteT0FullFixedPointCoboundary
+public import TopologyByExample.Slices.FiniteT0.FiniteT0FullFixedPointForest
+public import TopologyByExample.Slices.FiniteT0.FiniteT0FullFixedPointPotential
+public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 
 /-!
 # Finite spaces of dimension at most one with the fixed-point property are simply connected

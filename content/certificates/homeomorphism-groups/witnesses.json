@@ -582,8 +582,8 @@
       "recipe": "right-order-reals"
     },
     {
-      "pattern": "00000010001101100000000",
-      "recipe": "product(discrete-reals, right-order-reals)"
+      "recipe": "right-order-reals-times-discrete-reals",
+      "pattern": "00000010001101100000000"
     },
     {
       "pattern": "00000010001110100000000",
@@ -654,16 +654,16 @@
       "recipe": "product(solution(tbe-op-6262), rationals)"
     },
     {
-      "pattern": "00000011001100001100100",
-      "recipe": "product(sphere, rationals)"
+      "recipe": "product(countable-power-pseudo-arc,baire-space)",
+      "pattern": "00000011001100001100100"
     },
     {
       "pattern": "00000011001100001101000",
       "recipe": "product(product(dyadic-solenoid, real-direct-sum), sphere)"
     },
     {
-      "pattern": "00000011001100001101100",
-      "recipe": "product(product(dyadic-solenoid, real-power), sphere)"
+      "recipe": "product(product(circle-cross-real-projective-plane, dyadic-solenoid), real-power)",
+      "pattern": "00000011001100001101100"
     },
     {
       "pattern": "00000011001100011100000",
@@ -770,8 +770,8 @@
       "recipe": "product(baire-metric-c, erdos-space)"
     },
     {
-      "pattern": "00000011101101011100000",
-      "recipe": "cp-bool-cantor"
+      "recipe": "cp-bool-cantor",
+      "pattern": "00000011101101011100000"
     },
     {
       "pattern": "00000011101101011100100",
@@ -1742,6 +1742,10 @@
       "recipe": "product(finite-discrete, circle)"
     },
     {
+      "recipe": "pseudo-arc",
+      "pattern": "00000111001110001111100"
+    },
+    {
       "pattern": "00000111101101001011000",
       "recipe": "cofinite-naturals"
     },
@@ -1754,8 +1758,8 @@
       "recipe": "cofinite-double-power-set-reals"
     },
     {
-      "pattern": "00000111101101101101000",
-      "recipe": "product(circle, long-line)"
+      "recipe": "product(circle, long-line)",
+      "pattern": "00000111101101101101000"
     },
     {
       "pattern": "00000111101101101101100",
