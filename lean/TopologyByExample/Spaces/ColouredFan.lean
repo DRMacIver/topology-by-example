@@ -30,7 +30,7 @@ namespace TopologyByExample.Coloured
 open CoverGames
 
 /-- The fan associated to a system of coloured supports. -/
-inductive Fan (d : System)
+inductive Fan (d : Supports)
   /-- The common limit of supports of a given colour. -/
   | tip (n : ℕ)
   /-- An isolated ordinal. -/
@@ -38,7 +38,7 @@ inductive Fan (d : System)
 
 open Fan
 
-variable {d : System}
+variable {d : Supports}
 
 instance : Nontrivial (Fan d) := ⟨tip 0, tip 1, by simp⟩
 
@@ -127,7 +127,7 @@ theorem strategicRothberger : Wins .point .one .history (Fan d) := by
   · exact Or.inl (mem_range_self n)
   exact Or.inr ⟨a, hx, rfl⟩
 
-private def piece (d : System) (i : I) : Set (Fan d) :=
+private def piece (d : Supports) (i : I) : Set (Fan d) :=
   insert (tip (d.t i)) (pt '' d.A i)
 
 private theorem compact_piece (i : I) : IsCompact (piece d i) := by
@@ -339,8 +339,10 @@ private theorem finite_options {U : Set (Set (Fan d))} (hu : Legal .compact U)
       mem_insert_of_mem _ (mem_image_of_mem _ hai)⟩)
   exact hm (hp a ha)
 
-private theorem select (U : ℕ → Set (Set (Fan d))) (hu : ∀ m, Legal .compact (U m)) :
-    ∃ V : ℕ → Set (Set (Fan d)), (∀ m, V m ⊆ U m ∧ (V m).Finite) ∧
+variable {d : System}
+
+private theorem select (U : ℕ → Set (Set (Fan d.toSupports))) (hu : ∀ m, Legal .compact (U m)) :
+    ∃ V : ℕ → Set (Set (Fan d.toSupports)), (∀ m, V m ⊆ U m ∧ (V m).Finite) ∧
       ∀ K, IsCompact K → ∃ m, ∃ u ∈ V m, K ⊆ u := by
   classical
   have small (m : ℕ) : ∀ s ∈ exceptions m (U m), s.Countable := by
@@ -375,7 +377,7 @@ private theorem select (U : ℕ → Set (Set (Fan d))) (hu : ∀ m, Legal .compa
 
 /-- Finite selections from a sequence of compact covers together cover every
 compact subset in a single member. -/
-theorem kMenger : Wins .compact .fin .sequence (Fan d) := by
+theorem kMenger : Wins .compact .fin .sequence (Fan d.toSupports) := by
   classical
   choose! V hv hc using select (d := d)
   refine ⟨V, ?_, ?_⟩
