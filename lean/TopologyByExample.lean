@@ -999,6 +999,7 @@ public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.BaireNetwork
 public import TopologyByExample.Theorems.ChoquetSplicing
 public import TopologyByExample.Theorems.ClosedPointBumps
+public import TopologyByExample.Theorems.CollectionwiseGameBounds
 public import TopologyByExample.Theorems.CompactClosuresAndCuts
 public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
@@ -1956,6 +1957,7 @@ public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
 public import TopologyByExample.Theorems.StrategicHemicompact
 public import TopologyByExample.Theorems.SubparacompactPaths
+public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity

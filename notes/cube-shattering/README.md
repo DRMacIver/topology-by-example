@@ -1275,6 +1275,21 @@ effective bits**. All 68,660 dimension-40 cubes remain intact.
   by taking finite unions and intersections and enlarging the
   compactly bounded members.
 
+## Compact closures from strategies and the H-space unit
+
+From `83eb6c492`, the [five implications](strategy-closures-and-h-spaces.txt)
+reduce the full ZFC count from **6,245,833,970,693,898,614** to
+**6,127,196,893,214,141,040**, a drop of **1.899%** or **0.02767
+effective bits**. The 68,660 dimension-40 cubes remain intact.
+
+* In a collectionwise Hausdorff D-space, a closed set is compact if
+  every open cover of the space has a finite subfamily whose union
+  has [closure containing the set](../../content/theorems/collectionwise-d-compact-finite-closures.md).
+  This applies to the Menger and $k$-Menger games.
+* The [fundamental group at the unit](../../content/theorems/h-space-abelian-unit.md)
+  of an H-space is abelian. Homogeneity transports commutativity
+  to all basepoints, even in different path components.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1317,6 +1332,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/netw
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/diagonal-and-dense-sets.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/star-finite-covers.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-path-covers.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/strategy-closures-and-h-spaces.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
