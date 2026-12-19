@@ -11,5 +11,6 @@ the other simplices. This gives finitely many orbits under maps fixing the marke
 
 In the complex projective plane, changes of basis fixing the marked line act transitively on all
 other lines. Products of the resulting homeomorphisms fix the attaching point and extend by the
-identity over the arc. The arc adds at most two orbits, its interior and its free end.
+identity over the arc. Increasing homeomorphisms of the arc extend by the identity on
+$Y$ and act transitively on the interior of the arc. Only the free end remains.
 $\blacksquare$

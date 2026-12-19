@@ -69,7 +69,9 @@ All eight candidate combinations in covering dimension at most one occur. Such c
 placement of branch points affects fixed points. The
 [tadpole](../spaces/tadpole/index.md) and the
 [figure-eight](../spaces/figure-eight/index.md) each have a unique branch
-point. The [twin-tailed circle](../spaces/twin-tailed-circle/index.md) and
+point. Locally three arcs meet there in the tadpole and four in the
+figure-eight. Every homeomorphism therefore fixes that point.
+The [twin-tailed circle](../spaces/twin-tailed-circle/index.md) and
 the [theta graph](../spaces/theta-graph/index.md) each admit a homeomorphism
 that moves every point.
 
@@ -77,7 +79,8 @@ that moves every point.
 
 A [rationally acyclic compact CW-complex has the fixed-point property](../theorems/cw-compact-rationally-acyclic-implies-fixed-point-property.md).
 The [real projective plane](../spaces/real-projective-plane/index.md)
-illustrates this even though its first integral homology group has order two.
+is [rationally acyclic](../spaces/real-projective-plane/rationally-acyclic.md) even though its
+[first integral homology group has order two](../spaces/real-projective-plane/trivial-first-homology.md).
 Both it and the [two-sphere](../spaces/sphere/index.md) have nonzero Euler
 characteristic and fail to be contractible. Neither can be an H-space, since
 [a noncontractible compact connected CW H-space has Euler characteristic zero](../theorems/cw-compact-connected-h-space-not-contractible-implies-euler-zero.md).
@@ -86,8 +89,8 @@ The [oscillating mapping cylinder](../spaces/oscillating-cylinder/index.md)
 has a finite cell structure and infinitely many homeomorphism orbits.
 Attaching it to a [torus](../spaces/torus/index.md) at a single point gives
 [a space homotopy equivalent to the torus](../spaces/torus-oscillating-wedge/index.md)
-in which every homeomorphism fixes the attachment point, but some continuous
-self-maps have no fixed point.
+in which every homeomorphism [fixes the attachment point](../spaces/torus-oscillating-wedge/homeomorphism-fixed-point-property.md),
+but [some continuous self-maps have no fixed point](../spaces/torus-oscillating-wedge/fixed-point-property.md).
 
 ## Orbits and fixed points
 

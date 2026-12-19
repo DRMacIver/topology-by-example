@@ -3,8 +3,9 @@ value: true
 status: lean
 lean: TopologyByExample.SuspensionSpheres.ESP2Stick.orbits
 ---
-Subdivide the figure-eight at its marked point. Homeomorphisms fixing the vertices act
-transitively within each open edge. On the sphere and on the projective plane, homeomorphisms
+Subdivide the figure-eight at its marked point. Reparametrisations of each edge fixing
+its endpoints act transitively on its interior and extend by the identity on the other edges.
+On the sphere and on the projective plane, homeomorphisms
 fixing a point are transitive away from it, by stereographic projection and by changes of basis
 respectively. Represent the marked suspension coordinate by $(p,t)$, even at a pole.
 Homeomorphisms fixing $p$ and increasing interval homeomorphisms fixing $t$ descend to the
