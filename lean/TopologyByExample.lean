@@ -1010,6 +1010,7 @@ public import TopologyByExample.Theorems.LocalGDelta
 public import TopologyByExample.Theorems.CoherentKThree
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
+public import TopologyByExample.Theorems.PointedContractionLaws
 public import TopologyByExample.Theorems.ScottMinima
 public import TopologyByExample.Theorems.PSpaceCovers
 public import TopologyByExample.Theorems.PCompactTests
