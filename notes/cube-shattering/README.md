@@ -503,6 +503,36 @@ The maximum dimension stays at 41 with **120,540** cubes. Each of the
 | Union of the original maxima | 16,938,704,622,845,952 | 15,020,454,001,508,352 | 11.32% |
 | Full profiles before operator reductions | 15,176,397,443,344,811,418 | 14,315,074,325,471,658,682 | 5.68% |
 
+## The Menger game, local Hausdorffness and open refinements
+
+The [saved cube](cube-7f05ba90d.json) at `7f05ba90d` fixes paracompactness,
+second category and a winning Menger strategy. After each finite history
+the intersection of all possible next response closures is compact.
+If all these sets had empty interior, one could build successive dense
+unions of disjoint open sets, each missed by a response extending the
+previous history. A point in all levels would trace a losing play. Thus
+[some compact set has interior](../../content/theorems/paracompact-strategically-menger-second-category-implies-not-nowhere-locally-compact.md).
+
+This halves the cube. It also satisfies the countable chain condition
+and fails compactness. In the locally Hausdorff half, continuous bump
+functions force [cozero complementation](../../content/theorems/paracompact-locally-hausdorff-ccc-implies-cozero-complemented.md)
+and [rule out pseudocompactness](../../content/theorems/paracompact-locally-hausdorff-pseudocompact-implies-compact.md).
+Hence the surviving fraction is $(1/2)(1/2+1/8)=5/16$, or
+**687,194,767,360** assignments. The largest remaining face has dimension 39.
+
+The [six implications](perfect-covers.txt) also include two consequences
+of a $G_\delta$ diagonal for networks and tightness and a refinement
+argument giving subparacompactness. Each clause excludes profiles allowed
+by the other five. Of **120,540** maximum cubes, **1,890** lose at least
+half their assignments and **5,050** lose a smaller fraction. No fixed
+background is excluded. The largest surviving faces have dimension 39
+in 540 cubes and 40 in 6,400. The other **113,600** remain 41-dimensional.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 12,464,635,043,119,104 | 12,063,708,435,972,096 | 3.22% |
+| Full profiles before operator reductions | 14,315,074,325,471,658,682 | 13,387,211,057,995,159,917 | 6.48% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -521,6 +551,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rela
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-points.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/path-dispersion.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/quotient-curves.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/perfect-covers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -570,6 +601,10 @@ baseline fingerprint
 The quasi-sobriety and dimension one comparison uses the 20,032-clause
 theory and baseline fingerprint
 `b105eb73786fd6d00d6450e7ad23d2120e12d062b81b53029083d456de16c020`.
+
+The Menger game and refinements comparison uses the 20,038-clause theory
+and baseline fingerprint
+`42756bf21429cdba466ec30f58965b6a5464294094589cf56276d454bdb8c917`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
