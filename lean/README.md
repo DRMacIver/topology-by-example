@@ -2670,6 +2670,9 @@ dense connected rigid open subspace of the complement.
 
 ## Polish spaces: rigid attachments, rigid sums and wedges
 
+- `Operators/DenseAttachment.lean` attaches pairs of identical rooted spaces at a dense
+  sequence. The transfer theorems cover fixed points, paths, local connectedness, cut points,
+  countable dispersion, punctiformity, rigidity and dimension.
 - `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
   (compactness, local compactness, σ-compactness, local connectedness), along continuous
   injections (total path disconnectedness, being punctiform, a countable dispersion set) and along
