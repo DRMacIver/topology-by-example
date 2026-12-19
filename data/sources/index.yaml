@@ -3230,3 +3230,17 @@
   title: The Katowice problem for discrete spaces
   year: 2026
   notes: Manuscript communicated privately. Vinicius de Oliveira Rodrigues obtained the original proof by prompting Astra 6.3.
+
+- id: miller-tsaban-zdomskyy-products
+  kind: reference
+  authors:
+  - Arnold W. Miller
+  - Boaz Tsaban
+  - Lyubomyr Zdomskyy
+  title: 'Selective covering properties of product spaces, II: γ spaces'
+  edition: arXiv version 1310.8622v4
+  year: 2018
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/1310.8622v4
+  notes: Theorem 3.2 and the proof of Theorem 4.2 give stronger results for countable Borel ω-covers. The free coordinates in Definition 3.3 are used here for open covers.

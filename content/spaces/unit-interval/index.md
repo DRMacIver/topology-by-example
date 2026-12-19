@@ -6,6 +6,7 @@ cross_ids:
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: unitInterval
   module: TopologyByExample.Spaces.UnitInterval

@@ -32,9 +32,17 @@ def solution_literals(properties, pattern, ambient=()):
     return [(p, True) for p in ambient] + [(p, b == "1") for p, b in zip(properties, pattern)]
 
 
-def check_solution(content, problem_id, properties, pattern, ambient=()):
+def solution_catalogue(content, witnesses):
+    """Read the statement and award files once per batch, never across checks."""
+    if any(solution_id(w["recipe"]) for w in witnesses):
+        from .reconstruction import catalogue_rows
+        return catalogue_rows(content)
+
+
+def check_solution(content, problem_id, properties, pattern, ambient=(), *, catalogue=None):
     from .reconstruction import can_reconstruct
-    if not can_reconstruct(content, problem_id, solution_literals(properties, pattern, ambient)):
+    wanted = solution_literals(properties, pattern, ambient)
+    if not can_reconstruct(content, problem_id, wanted, catalogue=catalogue):
         raise ValueError(f"{problem_id} does not establish the full study pattern and ambient hypotheses")
 
 
@@ -68,6 +76,12 @@ def input_digest(content) -> str:
     payload = {k: _mathematical(getattr(content, k)) for k in
                ("properties", "operators", "axioms", "spaces", "theorems", "conditions",
                 "families", "property_order", "consistency")}
+    from .profile_clauses import checked_clauses
+    from .reuse_evidence import named_facts
+
+    numbers = {p: i for i, p in enumerate(sorted(content.properties), 1)}
+    payload["profile_clauses"] = list(checked_clauses(content, numbers))
+    payload["named_evidence"] = list(named_facts(content))
     return json_digest(payload)
 
 
@@ -173,6 +187,8 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
             theory._v(p)
         for p in ambient:
             clauses.append([theory._lit(p, True)])
+        from .profile_clauses import checked_clauses
+        clauses.extend(checked_clauses(content, theory.var))
         coords = [theory.var[p] for p in properties]
     finally:
         theory.close()
@@ -354,6 +370,9 @@ def projection_laws(c):
         for _, cid in t.conditions:
             premises.append(numbers.setdefault("?" + cid, len(numbers) + 1))
         yield t.id, (premises, literal(*t.conclusion) if t.conclusion else 0)
+    from .profile_clauses import checked_clauses
+    for index, clause in enumerate(checked_clauses(c, numbers)):
+        yield f"profile-clause-{index}", ([-lit for lit in clause], 0)
     for cond in c.conditions.values():
         v = numbers.setdefault("?" + cond.id, len(numbers) + 1)
         for p, sign in cond.implied_by:
@@ -392,16 +411,14 @@ def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[i
     if not consistency_covered(c, axioms):
         raise ValueError("recipe axioms have no recorded joint consistency")
     row = evaluate(c, expression, tuple(axioms))
-    if row.contradictions:
-        raise ValueError("contradictory sparse witness recipe")
+    from .profile_seeds import witness_values
+    values = witness_values(c, expression, row, (*properties, *ambient))
     for ap in ambient:
-        ad = row.derivations.get(ap)
-        if ad is None or ad.status != "lean" or not ad.value:
+        if not values.get(ap):
             raise ValueError(f"sparse witness recipe does not satisfy ambient hypothesis {ap!r}")
-    values = [row.derivations.get(p) for p in properties]
-    if any(d is None or d.status != "lean" for d in values):
+    if not values.keys() >= set(properties):
         raise ValueError("sparse witness recipe has an unverified or unknown property")
-    return sum(bool(d.value) << i for i, d in enumerate(values)), expression
+    return sum(values[p] << i for i, p in enumerate(properties)), expression
 
 
 def conditional_witnesses(c, s) -> dict[int, list]:
@@ -413,11 +430,11 @@ def conditional_witnesses(c, s) -> dict[int, list]:
     return out
 
 
-def check_witness(c, s, witness):
+def check_witness(c, s, witness, *, catalogue=None):
     """Revalidate an unconditional manifest witness against its exact signed row."""
     recipe, pattern = witness["recipe"], witness["pattern"]
     if problem_id := solution_id(recipe):
-        check_solution(c, problem_id, s.properties, pattern, s.ambient)
+        check_solution(c, problem_id, s.properties, pattern, s.ambient, catalogue=catalogue)
     elif recipe_pattern(c, s.properties, recipe, ambient=s.ambient)[0] != word(pattern):
         raise ValueError("sparse witness pattern does not match its recipe")
 
@@ -461,9 +478,10 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
     problems = list(prechecked_problems) if prechecked_problems is not None else proof_problems(c, s, lean_dir)
     rep = SliceReport(s.id, {}, problems)
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
+    catalogue = solution_catalogue(c, witnesses.values())
     for row, witness in witnesses.items():
         try:
-            check_witness(c, s, witness)
+            check_witness(c, s, witness, catalogue=catalogue)
         except (ValueError, KeyError) as exc:
             problems.append(f"{witness['pattern']}: {exc}")
     try:

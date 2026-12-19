@@ -73,6 +73,7 @@ PROP_SHORT = {
 }
 
 OP_DISPLAY = {
+    "alexandroff-duplicate": "D",
     "sum": r"\oplus",
     "product": r"\times",
     "wedge": r"\vee",
@@ -344,7 +345,7 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
         r"\small",
         r"\begin{tabular}{@{}lrrrrr@{}}",
         r"\toprule",
-        r"\textbf{Earlier collection} & \textbf{Props} & \textbf{$\ZFC$} & \textbf{Cond.} & \textbf{Projected} & \textbf{In Vol.~1?} \\",
+        r"\textbf{Earlier collection} & \textbf{Props} & \textbf{$\ZFC$} & \textbf{Cond.} & \textbf{Candidates} & \textbf{In Vol.~1?} \\",
         r"\midrule",
     ]
     vol1_props = set(c.slices["connectedness-separation-covering"].properties)
@@ -385,6 +386,7 @@ def generate_operator_table(c, m) -> str:
             walk(parse_expr(w["recipe"]))
 
     notes = {
+        "alexandroff-duplicate": "Preserves and reflects compactness and countable compactness",
         "product": "Finite Cartesian product $X \\times Y$; adds projection reflection for $\\mathrm{CC}$",
         "sum": "Finite disjoint union $X \\oplus Y$; preserves/reflects all 24 properties other than $\\mathrm{C}$ and $\\mathrm{P}$ (nonempty summands)",
         "indiscrete-loop-blowup": "Wedge with $S^1$ + doubled antipode; preserves/reflects all 8 new properties",
@@ -540,16 +542,16 @@ def generate_spaces_appendix(c, m, cond_by_pat, space_names) -> str:
     all_spaces = sorted(zfc_spaces | cond_spaces, key=lambda sid: (0 if sid in zfc_spaces else 1, space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists all {len(all_spaces)} base spaces appearing in the {len(m['witnesses']):,} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and {len(cond_by_pat):,} conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {n_cond_zfc} $\\ZFC$ spaces used as partners in conditional constructions), with their canonical Lean~4 identifiers.",
+        f"This appendix lists all {len(all_spaces)} catalogue spaces appearing in the {len(m['witnesses']):,} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ named spaces) and {len(cond_by_pat):,} conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {n_cond_zfc} $\\ZFC$ spaces used as partners in conditional constructions), with their Lean carrier types or catalogue identifiers.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r p{5.4cm} l p{5.5cm}@{}}",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -598,7 +600,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"The 26-property candidate cover uses the full canonical Lean~4 implication library to restrict every topological space to {len(m['candidate_patterns']):,} candidate combinations. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 26 study properties (additional multi-step exclusions pass through auxiliary properties such as $R_0$, Fr\\'echet--Urysohn, sequential, completely metrizable, and paracompact, and are checked automatically in \\texttt{{TopologyByExample.Slices.OtherProperties.CandidateCoverage}}).",
+        f"SAT projection using the verified implications and further exclusions restricts every topological space to {len(m['candidate_patterns']):,} candidate combinations. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 26 study properties (additional multi-step exclusions pass through auxiliary properties such as $R_0$, Fr\\'echet--Urysohn, sequential, completely metrizable, and paracompact and are included in the SAT projection).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r p{5.0cm} p{5.8cm} p{2.8cm}@{}}",

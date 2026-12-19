@@ -17,11 +17,11 @@ All scores are on the ``all`` scope that row awards use (every property), in eff
 * ``implication``: for each proposed Lean-style implication (hypothesis literals, ``~`` for
   negation, joined by ``&``; ``->``; one conclusion literal), whether the theory already implies
   it, the recorded ZFC spaces that refute it (if any: then it is false), and the exact drop of the
-  upper bound if it were added (half from ``U_ZFC``, half from ``U_cons``). About 15 s each.
+  upper bound if it were added (half from ``U_ZFC``, half from ``U_cons``). Allow several minutes per case.
 * ``values``: the exact rise of the sum-semilattice lower bound if the given space values were
-  recorded (``space:property=true|false``, several allowed). About 15 s.
+  recorded (``space:property=true|false``, several allowed). Allow several minutes.
 * ``sum-rule``: the exact rise of that bound if a property were proved to transfer through binary
-  disjoint sums as ``AND`` (``p(X ⊕ Y) ↔ p(X) ∧ p(Y)``) or ``OR``. About 15 s each.
+  disjoint sums as ``AND`` (``p(X ⊕ Y) ↔ p(X) ∧ p(Y)``) or ``OR``. Allow several minutes per case.
 * ``rank``: samples models of the ZFC theory (CMSGen, near-uniform) and lists pairs of literals
   that no recorded ZFC space realises together, by sampled frequency, with the approximate upper
   bound gain ``-log2(1 - freq)`` of a theorem forbidding the pair, and ``tested``: how many
@@ -124,27 +124,6 @@ def _previous_keep() -> list[list[str]]:
     return []
 
 
-def _semilattice(eng, props, rows, keeps, extra_ao=()):
-    if not extra_ao:
-        return exact_sum_semilattice_count(eng, props, rows, extra_keep_sets=keeps)
-    import inspect
-
-    import topology_by_example.profile_dag as PD
-
-    src = inspect.getsource(PD.exact_sum_semilattice_count)
-    marker = "    if not ao_props:\n        return 0, {}"
-    src = src.replace(
-        marker,
-        "    for _p, _r in EXTRA_AO:\n        if _p not in ao_props:\n"
-        "            ao_props.append(_p)\n            ao_rules.append(_r)\n" + marker,
-        1,
-    )
-    ns = dict(vars(PD))
-    ns["EXTRA_AO"] = list(extra_ao)
-    exec(src, ns)  # a copy of the counter that treats the extra properties as AND/OR columns
-    return ns["exact_sum_semilattice_count"](eng, props, rows, extra_keep_sets=keeps)
-
-
 def cmd_values(args) -> int:
     c = load_content()
     th = extract_theory_cnf(c)
@@ -188,7 +167,9 @@ def cmd_sum_rule(args) -> int:
             p, _, rule = item.partition(":")
             if p not in c.properties or rule not in ("AND", "OR"):
                 raise SystemExit(f"expected property:AND|OR, got {item!r}")
-            n1, _ = _semilattice(eng, props, rows, keeps, extra_ao=[(p, rule)])
+            n1, _ = exact_sum_semilattice_count(
+                eng, props, rows, extra_keep_sets=keeps, trial_rules=[(p, rule)]
+            )
             g = math.log2(n1) - math.log2(n0)
             print(f"  {p} {rule}: +{g:.4f} bits (~{int(g * POINTS_PER_BIT):,} points)", flush=True)
     return 0

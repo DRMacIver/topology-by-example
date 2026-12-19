@@ -82,10 +82,25 @@ Lindelöf; restricting to this ambient class collapses the standard separation, 
 covering hierarchies and concentrates attention on homotopy, local compactness, homogeneity,
 groupability, orderability and infinite-dimensional theory.
 
-For instance, a connected locally connected countable dense homogeneous Polish
-space is [strongly $2$-homogeneous](../theorems/connected-locally-connected-polish-cdh-implies-strongly-2-homogeneous.md).
-Even without connectedness, homogeneity together with the other hypotheses
-[allows any two points to be swapped](../theorems/homogeneous-locally-connected-polish-cdh-implies-bihomogeneous.md).
+A connected countable dense homogeneous Polish
+space is [strongly $2$-homogeneous](../theorems/connected-polish-cdh-implies-strongly-2-homogeneous.md).
+More generally, any homogeneous countable dense homogeneous Polish space
+[allows any two points to be swapped](../theorems/homogeneous-polish-cdh-implies-bihomogeneous.md).
+
+In any countable dense homogeneous Polish space, points in different
+components [can be separated by a clopen set](../theorems/separable-cdh-quasicomponents.md).
+In particular, total disconnectedness implies total separation in this class.
+
+A homogeneous Polish space with a cut point is
+[homeomorphic to the real line](../theorems/homogeneous-polish-cut-point-characterisation.md).
+For example, the wedge of two [pseudo-arcs](../spaces/pseudo-arc/index.md)
+is compact and [has a cut point](../theorems/wedge-has-cut-point.md),
+so it cannot be homogeneous.
+
+In a locally connected contractible Polish space,
+[a countable dispersion set forces dimension at most one](../theorems/polish-locally-connected-contractible-dispersion-dimension.md),
+and [the converse holds](../theorems/polish-locally-connected-contractible-dimension-dispersion.md).
+In either case there is a unique arc between any two distinct points.
 
 Two embeddings constrain locally compact Polish groups. A nontrivial connected
 component gives [an arc through the identity](../theorems/locally-compact-group-arc.md).
@@ -113,7 +128,45 @@ rigid dendrites ([rigid compact dendrite](../spaces/rigid-dendrite/index.md),
 [Hilbert cube with an attached interval](../spaces/hilbert-cube-with-tail/index.md),
 [countable power of the real line](../spaces/real-power/index.md)).
 
+In the [arcless frame](../spaces/arcless-frame/index.md), every path is
+constant, but cyclic permutation of the four coordinates moves every
+point. The frame is compact and connected and has a countable dispersion set.
+Its [nontrivial point stabilizers](../spaces/arcless-frame/nontrivial-point-stabilizers.md)
+also [rule out rigidity](../theorems/wedge-nontrivial-point-stabilizers.md)
+when the frame is wedged with any nonempty Polish space.
+
+The [double away from a dispersion point](../operators/dispersion-double.md)
+shows how the choice of gluing points affects connectedness.
+Two copies of the [complete Erdős dispersion space](../spaces/complete-erdos-dispersion-space/index.md)
+joined away from their dispersion points still have the
+[fixed-point property](../theorems/dispersion-double-fixed-point-property.md),
+but [fail to be biconnected](../theorems/dispersion-double-connectedness.md).
+Starting with the [rigid marked tree over the natural numbers](../spaces/marker-tree-nat-rigid/index.md)
+and choosing different gluing points gives a
+[rigid example](../theorems/dispersion-double-rigidity.md).
+
+The [cone](../operators/uniform-cone.md) gives two contrasting
+infinite-dimensional examples. Over the
+[Rubin–Schori–Walsh space](../spaces/rsw-space/index.md) it has the
+[fixed-point property](../theorems/uniform-cone-fixed-point-property.md)
+and is strongly infinite-dimensional. Over
+[Pol's compactum](../spaces/pol-compactum/index.md) it is
+[weakly infinite-dimensional](../theorems/uniform-cone-weakly-infinite-dimensional.md)
+but fails to be [countable-dimensional](../theorems/uniform-cone-countable-dimensional.md).
+The latter construction uses the
+[product theorem](../theorems/product-weakly-infinite-dimensional-countable-dimensional.md)
+on the part of positive height.
+
 ## Status of the classification
 
 The classification is partial. A combination left unresolved may still
 have a known example or obstruction in the literature.
+
+Two questions concern the dimension bound for Polish spaces with
+countable dispersion. Does it hold for
+[contractible spaces without assuming local connectedness](../problems/polish-contractible-countable-dispersion-dimension.md)?
+Does it hold for [locally connected spaces with the fixed-point property](../problems/polish-fixed-point-countable-dispersion-dimension.md)?
+
+Other questions concern [local connectedness in connected CDH spaces](../problems/polish-connected-cdh-local-connectedness.md),
+[biconnected spaces without a dispersion point](../problems/polish-biconnected-no-dispersion-point.md)
+and [fixed points of maps on spaces with a dispersion point](../problems/polish-dispersion-point-fixed-points.md).

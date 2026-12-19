@@ -1,0 +1,34 @@
+---
+name: Strong local homogeneity with countably infinitely many homeomorphisms
+origin: here
+status: open
+literature_search: 'We checked the homeomorphism group problem catalogue and the monograph bibliography without finding a resolution, but have not made a systematic literature search.'
+studies: [homeomorphism-groups]
+properties: [t0, strongly-locally-homogeneous, countable-homeomorphism-group, finite-homeomorphism-group]
+combinations: [[strongly-locally-homogeneous, countable-homeomorphism-group, ~finite-homeomorphism-group]]
+notes: [notes/homeomorphism-groups-study/research.md]
+---
+## Statement
+
+Can a [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md)
+[$T_0$ space](../properties/t0.md) have countably infinitely many homeomorphisms?
+
+## Restrictions
+
+The orbits are open by strong local homogeneity and hence
+[finite in number](../theorems/countable-homeo-open-orbits-implies-finitely-many-orbits.md).
+Each orbit is countable, so the whole space is countable. It is
+[$R_0$](../theorems/countable-slh-countable-homeo-implies-r0.md) and therefore
+$T_1$. If it were Hausdorff it would be
+[finite](../theorems/countable-t2-slh-countable-homeo-implies-finite.md),
+contrary to the size of the group.
+
+Two distinct points without disjoint neighbourhoods thus give an
+[open and closed hyperconnected component](../theorems/strong-local-separation-component.md).
+This component is infinite since every finite $T_1$ space is discrete.
+It inherits [strong local homogeneity](../theorems/open-subspace-strongly-locally-homogeneous.md).
+Every homeomorphism of the component extends by the identity off it, so
+there are at most countably many. Its orbits are open, hence there is
+only one by connectedness. Transitivity on an infinite set requires
+infinitely many homeomorphisms. Thus it suffices to consider countably
+infinite hyperconnected $T_1$ spaces.

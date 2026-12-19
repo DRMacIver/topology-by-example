@@ -1,5 +1,5 @@
 ---
-name: "Rigid attachments of spaces without cut points are rigid"
+name: "Rigid attachments are rigid"
 kind: transfer
 operator: rigid-attachment
 clauses:
@@ -7,7 +7,6 @@ clauses:
   - arg1.subsingleton
   - ~arg1.metrizable
   - ~arg1.separable
-  - arg1.has-cut-point
   - result.rigid
 status: lean
 lean: TopologyByExample.RigidAttachmentOp.rigid_transfer
@@ -15,7 +14,7 @@ lean: TopologyByExample.RigidAttachmentOp.rigid_transfer
 
 ## Statement
 
-Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal R(K)$ be its [rigid attachment](../operators/rigid-attachment.md). If $K$ has no [cut point](../properties/has-cut-point.md), then $\mathcal R(K)$ is [rigid](../properties/rigid.md).
+Let $K$ be a [connected](../properties/connected.md) [separable](../properties/separable.md) [metrizable](../properties/metrizable.md) space with at least two points, and let $\mathcal R(K)$ be its [rigid attachment](../operators/rigid-attachment.md). Then $\mathcal R(K)$ is [rigid](../properties/rigid.md).
 
 ## Proof
 
@@ -34,21 +33,19 @@ the set, to a point of the segment of $c_j$ or of $p$ next to $b$; and each poin
 of $W$ is joined inside $W$ to $K \times \{0\}$, which is connected and contained
 in $W$. So $b$ is a point whose complement has exactly $k + 3$ components.
 
-The complement of any other point $x$ has at most two components. If $x$ is
-an inner point of an edge $p$, at a height $h$ where no edge starts, they are the
-parts
-$\{y_p > h\}$ and $\{y_p < h\}$. If $x$ is the far end of an edge, or a point
-reached only after infinitely many edges, its complement is connected. If
-$x = (k', 0)$, its complement consists of $(K \setminus \{k'\}) \times \{0\}$,
-which is connected because $K$ has no cut point, together with the branches, all
-of which are attached to this set except possibly one attached at $k'$.
+Write $O=\mathcal R(K)\setminus(K\times\{0\})$. For any other point of $O$
+the complement has at most two components. At an interior point of an
+edge $p$ of height $h$ where no new edge starts, the two parts are
+$\{y_p>h\}$ and $\{y_p<h\}$. Deleting a tip or a point reached only after
+infinitely many edges leaves the space connected.
 
-The number $k$ determines the edge $p$, and with it $n$, as well as the position
-of the point on $p$; this is how the
-[rigid dendrite](../spaces/rigid-dendrite/index.md) is built. A
-self-homeomorphism $h$ of $\mathcal R(K)$ preserves the number of components of
-the complement of a point, so $h(b)$ is again a point where edges start, with the
-same $k$; that is, $h(b) = b$. These
-points are dense in every branch, and the branches accumulate on
-$K \times \{0\}$ because the attachment points are dense in $K$. Hence $h$ is the
-identity on a dense set, and therefore everywhere. $\blacksquare$
+The [rigid dendrite](../spaces/rigid-dendrite/index.md) uses each index $k$
+only once, so $b$ is the unique point of $O$ whose deletion leaves exactly
+$k+3$ components. A self-homeomorphism $g$ must therefore fix $b$ whenever
+$g(b)\in O$.
+
+The branch points are dense in each attached tree, and the roots are dense
+in the base. In particular $O$ is dense and open, so $g^{-1}(O)$ is dense
+and open too. The branch points in $g^{-1}(O)$ are dense in the whole
+space. Since $g$ fixes them and the space is Hausdorff, $g$ is the identity.
+$\blacksquare$

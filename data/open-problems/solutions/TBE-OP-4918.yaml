@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4918
+resolution: equivalent
+equivalent_to: TBE-OP-2637
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CdhProblemEquivalences.op4918_iff_op2637"
+points: 60
+notes: >-
+  The empty space is locally connected. For nonempty spaces the two
+  connectedness hypotheses agree, and separability is included in the older
+  definition of CDH.

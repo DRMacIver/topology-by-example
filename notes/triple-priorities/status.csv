@@ -1,0 +1,1001 @@
+rank,a,b,c,outcome,evidence,assumption,problem,bounty
+1,lindelof,paracompact,~strongly-paracompact,witness,countable-fence-fan,,,
+2,lc-one,~locally-arc-connected,semi-hausdorff,informal witness,triple-paths.md,,,
+3,k1-space,~k2-space,nowhere-locally-compact,witness,mad-rational-cylinder,,,
+4,closed-retracts,k2-space,~k3-space,informal witness,triple-compact.md,,,
+5,lc-one,~locally-injectively-path-connected,t1,informal witness,triple-paths.md,,,
+6,~arc-connected,closed-retracts,path-connected,informal witness,triple-paths.md,,,
+7,closed-retracts,~locally-arc-connected,locally-injectively-path-connected,informal witness,triple-paths.md,,,
+8,gdelta-points,lc-one,~sober,informal witness,triple-paths.md,,,
+9,~cardinality-less-than-2-to-c,gdelta-points,k-lindelof,open,,,TBE-OP-11270,10
+10,countably-metacompact,meta-lindelof,~submetacompact,informal witness,triple-covers.md,,,
+11,gdelta-diagonal,lc-one,~locally-hausdorff,informal witness,triple-paths.md,,,
+12,countable-tightness,~k1-space,pseudoradial,informal witness,triple-compact.md,,,
+13,countable-homeomorphism-group,~markov-menger,strategically-menger,informal witness,triple-covers.md,,,
+14,lc,~locally-arc-connected,t1,witness,cofinite-double-power-set-reals,,,
+15,k2-hausdorff,~locally-arc-connected,locally-path-connected,informal witness,triple-paths.md,,,
+16,~arc-connected,rationally-acyclic,semi-hausdorff,informal witness,triple-paths.md,,,
+17,~k-lindelof,pseudocompact,strongly-paracompact,informal witness,triple-covers.md,,,
+18,locally-injectively-path-connected,semilocally-simply-connected,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+19,nowhere-locally-compact,strongly-paracompact,~subparacompact,informal witness,triple-covers.md,,,
+20,~locally-injectively-path-connected,locally-path-connected,semi-hausdorff,informal witness,triple-paths.md,,,
+21,gdelta-points,rothberger,~totally-path-disconnected,impossible,rothberger-gdelta-paths,,,
+22,lc-one,~locally-arc-connected,unique-sequential-limits,informal witness,triple-paths.md,,,
+23,meta-lindelof,~metacompact,submetacompact,witness,odd-support-bing-h,,,
+24,contains-beta-nat,k-lindelof,~k-rothberger,witness,"sum(rationals, stone-cech-naturals)",,,
+25,locally-injectively-path-connected,~markov-k-menger,omega-rothberger,witness,"product(countable-power-indiscrete-pair, fork-power)",,,
+26,abelian-homeomorphism-group,~sigma-compact,strategically-menger,informal witness,triple-covers.md,,,
+27,~arc-connected,fixed-point-property,locally-arc-connected,witness,corner-cube,,TBE-OP-11129,
+28,has-cut-point,lc-one,~strongly-choquet,informal witness,triple-paths.md,,,
+29,~density-at-most-c,finitely-many-orbits,torsion-homeomorphism-group,informal witness,orbits.md,,,
+30,~hemicompact,omega-menger,scott,open,,,TBE-OP-11271,10
+31,has-countable-dispersion-set,locally-injectively-path-connected,~van-douwen-d-space,informal witness,triple-paths.md,,,
+32,hereditarily-paracompact,~quasi-sober,well-filtered,impossible,hereditarily-paracompact-well-filtered-quasi-sober,,,
+33,~sigma-relatively-compact,strategically-menger,torsion-homeomorphism-group,informal witness,triple-covers.md,,,
+34,~arc-connected,has-cut-point,injectively-path-connected,informal witness,triple-paths.md,,,
+35,~countable-dimensional,rothberger,semi-hausdorff,informal witness,triple-covers.md,,,
+36,countable-homeomorphism-group,locally-injectively-path-connected,~torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+37,countably-paracompact,~para-lindelof,submetacompact,informal witness,triple-covers.md,,,
+38,~cardinality-less-than-2-to-c,countable-extent,gdelta-diagonal,impossible,gdelta-diagonal-countable-extent-cardinality at-most-c-implies-less-than-2-to-c,,,
+39,~finite-fundamental-group,r0,rothberger,informal witness,triple-paths.md,,,
+40,locally-injectively-path-connected,~t0,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+41,~k3-space,semi-hausdorff,weakly-first-countable,informal witness,triple-compact.md,,,
+42,k-menger,sigma-compact,~strategically-k-rothberger,informal witness,triple-covers.md,,,
+43,~countable-chain-condition,sigma-locally-finite-network,weakly-lindelof,informal witness,other-witnesses.md,,,
+44,k3-space,~locally-arc-connected,locally-simply-connected,informal witness,triple-paths.md,,,
+45,~density-at-most-c,gdelta-diagonal,weakly-lindelof,informal witness,triple-compact.md,,,
+46,omega-lindelof,t1,~van-douwen-d-space,open,,,TBE-OP-11272,10
+47,nowhere-locally-compact,second-category,sigma-compact,informal witness,other-witnesses.md,,,
+48,countable-homeomorphism-group,~markov-k-menger,strategically-k-menger,informal witness,triple-covers.md,,,
+49,~countable-extent,has-cut-point,locally-relatively-compact,informal witness,triple-paths.md,,,
+50,has-cut-point,~weakly-locally-contractible,weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+51,core-compact,k-menger,~markov-k-menger,open,,,TBE-OP-11273,10
+52,cardinality-2-to-c,omega-lindelof,~omega-menger,witness,"sum(real-power, cofinite-power-set-reals)",,,
+53,~gdelta-points,hereditarily-lindelof,semi-hausdorff,informal witness,triple-compact.md,,,
+54,lc-one,~locally-simply-connected,weakly-locally-simply-connected,informal witness,triple-homotopy.md,,,
+55,has-cut-point,r0,~t1,informal witness,triple-paths.md,,,
+56,countable-homeomorphism-group,k-menger,~sigma-compact,informal witness,triple-covers.md,,,
+57,~dim-at-most-one,extremally-disconnected,finite-dimensional,witness,particular-point-four,,,
+58,countable-chain-condition,~countable-extent,countably-paracompact,informal witness,triple-covers.md,,,
+59,injectively-path-connected,omega-rothberger,~strategically-k-rothberger,witness,"product(countable-power-indiscrete-pair, rationals-closed-extension)",,,
+60,paracompact,semi-hausdorff,~subparacompact,informal witness,triple-compact.md,,,
+61,k-menger,~k-rothberger,k1-space,open,,,TBE-OP-11274,10
+62,~closed-retracts,locally-injectively-path-connected,unique-sequential-limits,informal witness,triple-paths.md,,,
+63,has-cut-point,locally-injectively-path-connected,~r0,informal witness,triple-paths.md,,,
+64,injectively-path-connected,semilocally-simply-connected,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+65,~injectively-path-connected,nowhere-locally-compact,path-connected,informal witness,triple-paths.md,,,
+66,scott,strategically-menger,~strategically-rothberger,informal witness,other-witnesses.md,,,
+67,lc-one,~locally-injectively-path-connected,nowhere-locally-compact,informal witness,triple-paths.md,,,
+68,~k3-space,locally-arc-connected,pseudoradial,witness,cocountable-hedgehog,,,
+69,euler-characteristic-zero,~lc,semilocally-contractible,informal witness,triple-paths.md,,,
+70,completely-normal,~completely-regular,nowhere-locally-compact,open,,,TBE-OP-11275,10
+71,collectionwise-hausdorff,~countable-extent,weakly-lindelof,informal witness,triple-covers.md,,,
+72,locally-injectively-path-connected,semilocally-contractible,~weakly-locally-contractible,informal witness,triple-paths.md,,,
+73,~k1-space,pseudoradial,sigma-compact,impossible,pseudoradial-sigma-compact-implies-k1-space,,,
+74,gdelta-diagonal,~sober,strongly-choquet,impossible,gdelta-points-strongly-choquet-implies-sober gdelta-diagonal-implies-gdelta-points,,,
+75,~cardinality-at-most-2-to-c,gdelta-points,pseudocompact,informal witness,triple-compact.md,,,
+76,nowhere-locally-compact,~semiregular,strongly-paracompact,informal witness,triple-covers.md,,,
+77,closed-retracts,~semi-hausdorff,semilocally-contractible,informal witness,triple-paths.md,,,
+78,countably-paracompact,sigma-locally-finite-network,~submetacompact,open,,,TBE-OP-11276,10
+79,k1-space,strategically-k-menger,~strategically-k-rothberger,open,,,TBE-OP-11277,10
+80,injectively-path-connected,~markov-k-menger,rothberger,witness,"product(countable-power-indiscrete-pair, fork-power)",,,
+81,hereditarily-lindelof,k3-space,~sequential,impossible,hereditarily-lindelof-k3-space-implies-sequential,,,
+82,~countable-dimensional,finite-dimensional,gdelta-diagonal,open,,,TBE-OP-11278,10
+83,markov-menger,rothberger,~sigma-compact,informal witness,triple-covers.md,,,
+84,collectionwise-hausdorff,~countably-paracompact,van-douwen-d-space,informal witness,triple-covers.md,,,
+85,injectively-path-connected,k-menger,~sigma-relatively-compact,witness,"product(countable-power-indiscrete-pair, fork-power)",,,
+86,~metacompact,semi-hausdorff,sigma-compact,informal witness,triple-compact.md,,,
+87,k2-space,~sequential,sigma-locally-finite-network,open,,,TBE-OP-11279,10
+88,~markov-k-menger,menger,scott,open,,,TBE-OP-11280,10
+89,closed-retracts,lc-one,~locally-arc-connected,informal witness,triple-paths.md,,,
+90,normal,~strongly-collectionwise-normal,torsion-homeomorphism-group,informal witness,rigid.md,,,
+91,~k-lindelof,limit-point-compact,lindelof,informal witness,triple-covers.md,,,
+92,~limit-point-compact,pseudonormal,strongly-connected,open,,,TBE-OP-11281,10
+93,~cardinality-at-most-c,has-cut-point,hereditarily-lindelof,informal witness,triple-cut-points.md,,,
+94,core-compact,~strongly-choquet,unique-sequential-limits,open,,,TBE-OP-11282,10
+95,~lc,lc-one,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+96,countably-paracompact,para-lindelof,~paracompact,open,,,TBE-OP-11283,10
+97,cardinality-2-to-c,lc-one,~locally-contractible,informal witness,triple-paths.md,,,
+98,countably-paracompact,~metacompact,van-douwen-d-space,witness,odd-support-bing-h,,,
+99,~cardinality-at-most-c,countable-spread,locally-arc-connected,informal witness,triple-paths.md,,,
+100,k-menger,locally-injectively-path-connected,~markov-menger,witness,"product(countable-power-indiscrete-pair, fork-power)",,,
+101,k-rothberger,semi-hausdorff,~submetacompact,informal witness,triple-compact.md,,,
+102,locally-arc-connected,unique-sequential-limits,~weak-hausdorff,informal witness,triple-paths.md,,,
+103,hereditarily-lindelof,k2-space,~pseudoradial,open,,,TBE-OP-11284,10
+104,k3-space,~locally-injectively-path-connected,locally-path-connected,informal witness,triple-paths.md,,,
+105,frechet-urysohn,~k3-space,semi-hausdorff,informal witness,triple-compact.md,,,
+106,euler-characteristic-zero,omega-menger,~sigma-relatively-compact,witness,"product(fork-power, pseudocircle)",,,
+107,finitely-generated-homology,~k-lindelof,strongly-paracompact,informal witness,triple-covers.md,,,
+108,~closed-retracts,locally-arc-connected,zero-set-f-space,open,,,TBE-OP-11285,10
+109,~d-space,locally-injectively-path-connected,t-d,informal witness,triple-paths.md,,,
+110,core-compact,~k-omega-1-space,strategically-k-menger,informal witness,triple-covers.md,,,
+111,gdelta-points,lc,~locally-hausdorff,informal witness,triple-paths.md,,,
+112,scott,subparacompact,~ultraparacompact,impossible,scott-subparacompact-implies-ultraparacompact,,,
+113,~cardinality-at-most-2-to-c,countable-chain-condition,gdelta-diagonal,informal witness,triple-compact.md,,,
+114,has-cut-point,limit-point-compact,~pseudocompact,informal witness,triple-paths.md,,,
+115,~k-rothberger,locally-injectively-path-connected,rothberger,witness,"product(countable-power-indiscrete-pair, rationals-closed-extension)",,,
+116,~arc-connected,k2-hausdorff,path-connected,informal witness,triple-paths.md,,,
+117,~markov-menger,strategically-k-menger,weakly-first-countable,impossible,weakly-first-countable-implies-sequential tight-pseudoradial-strategic-k-menger-sigma-compact sigma-relatively-compact-implies-markov-menger sigma-compact-implies-sigma-relatively-compact sequential-implies-countable-tightness sequential-implies-pseudoradial,,,
+118,locally-simply-connected,~r1,unique-sequential-limits,informal witness,triple-paths.md,,,
+119,closed-discrete-continuum,finite-dimensional,pseudocompact,informal witness,triple-compact.md,,,
+120,hereditarily-separable,~sigma-relatively-compact,strategically-menger,open,,,TBE-OP-11286,10
+121,~has-closed-point,homeomorphism-fixed-point-property,semiregular,informal witness,triple-fixed-points.md,,,
+122,lc,~t2,unique-sequential-limits,informal witness,triple-paths.md,,,
+123,2-markov-menger,~sigma-compact,torsion-homeomorphism-group,informal witness,triple-covers.md,,,
+124,has-countable-dispersion-set,injectively-path-connected,~separable,impossible,injective-paths-countable-dispersion-separable,,,
+125,cut-point-space,~frechet-urysohn,lc-one,informal witness,triple-compact.md,,,
+126,k2-hausdorff,lc-one,~r1,informal witness,triple-paths.md,,,
+127,gdelta-points,~locally-arc-connected,locally-simply-connected,informal witness,triple-paths.md,,,
+128,countable-dense-homogeneous,~markov-k-menger,markov-rothberger,witness,"product(either-or, kirch-space)",,,
+129,cut-point-space,~markov-menger,omega-menger,informal witness,triple-compact.md,,,
+130,countable-homeomorphism-group,~hemicompact,strategically-k-rothberger,informal witness,triple-covers.md,,,
+131,countable-homeomorphism-group,semiregular,~torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+132,locally-simply-connected,~sober,t1,witness,cofinite-double-power-set-reals,,,
+133,lc,~locally-contractible,weakly-locally-simply-connected,informal witness,triple-homotopy.md,,,
+134,closed-discrete-continuum,countable-chain-condition,meta-lindelof,witness,real-upper-faces,,,
+135,locally-arc-connected,rothberger,~w-space,informal witness,triple-paths.md,,,
+136,~alpha-1,injectively-path-connected,weakly-first-countable,open,,,TBE-OP-11287,10
+137,euler-characteristic-zero,k-menger,~markov-k-rothberger,witness,"product(fork-power, pseudocircle)",,,
+138,~countable-extent,pseudocompact,pseudonormal,open,,,TBE-OP-11288,10
+139,~k-lindelof,lc-one,menger,witness,closed-extension(branch-fan),,,
+140,~semi-hausdorff,unique-sequential-limits,weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+141,closed-retracts,rothberger,~trivial-first-homology,informal witness,triple-paths.md,,,
+142,h-space,rationally-acyclic,~weakly-contractible,informal witness,triple-homotopy.md,,,
+143,arc-connected,~k2-space,pseudoradial,witness,cocountable-hedgehog,,,
+144,~cardinality-at-most-c,gdelta-points,k-menger,open,,,TBE-OP-11289,10
+145,rationally-acyclic,~simply-connected,torsion-free-fundamental-group,informal witness,triple-homotopy.md,,,
+146,~k-omega-1-space,rothberger,scott,open,,,TBE-OP-11290,10
+147,2-markov-menger,gdelta-points,~weight-at-most-c,open,,,TBE-OP-11291,10
+148,k-rothberger,~markov-k-menger,sigma-compact,informal witness,triple-covers.md,,,
+149,k2-space,~k3-space,unique-sequential-limits,witness,cocompact-countable-ordinals,,,
+150,lc-one,omega-rothberger,~strategically-k-menger,witness,closed-extension(branch-fan),,,
+151,connected,~strongly-collectionwise-normal,weakly-infinite-dimensional,informal witness,triple-covers.md,,,
+152,~finite-fundamental-group,gdelta-diagonal,strongly-zero-dimensional,informal witness,triple-compact.md,,,
+153,strongly-zero-dimensional,subparacompact,~torsion-free-fundamental-group,informal witness,triple-compact.md,,,
+154,countable-dense-homogeneous,lc-one,~locally-simply-connected,informal witness,triple-homotopy.md,,,
+155,hereditarily-paracompact,semi-hausdorff,~semiregular,informal witness,triple-covers.md,,,
+156,~locally-relatively-compact,paracompact,scott,open,,,TBE-OP-11292,10
+157,locally-relatively-compact,para-lindelof,~strongly-paracompact,impossible,para-lindelof-locally-relatively-compact-implies-strongly-paracompact,,,
+158,k-menger,~omega-rothberger,scott,informal witness,other-witnesses.md,,,
+159,injectively-path-connected,~k1-space,radial,witness,cocountable-hedgehog,,,
+160,gdelta-diagonal,~has-countable-dispersion-set,rothberger,open,,,TBE-OP-11293,10
+161,~k-lindelof,omega-menger,semilocally-contractible,witness,closed-extension(branch-fan),,,
+162,~markov-rothberger,omega-rothberger,scott,open,,,TBE-OP-11294,10
+163,k2-hausdorff,submetacompact,~subparacompact,witness,cofinite-point(cocountable-aleph-one),,,
+164,nowhere-locally-compact,~regular,shrinking,informal witness,triple-covers.md,,,
+165,~cardinality-less-than-2-to-c,has-countable-dispersion-set,hereditarily-lindelof,impossible,hereditarily-lindelof-countable-dispersion-continuum at-most-c-implies-less-than-2-to-c,,TBE-OP-11295,
+166,~baire,cut-point-space,second-category,informal witness,triple-cut-points.md,,,
+167,collectionwise-normal,~shrinking,van-douwen-d-space,open,,,TBE-OP-11296,10
+168,countably-metacompact,~metacompact,para-lindelof,open,,,TBE-OP-11297,10
+169,euler-characteristic-zero,~locally-simply-connected,weakly-locally-contractible,informal witness,triple-homotopy.md,,,
+170,has-cut-point,nowhere-locally-compact,~well-filtered,informal witness,triple-cut-points.md,,,
+171,countable-homeomorphism-group,nowhere-locally-compact,~t1,informal witness,triple-paths.md,,,
+172,gdelta-space,lc-one,~quasi-sober,informal witness,triple-paths.md,,,
+173,locally-injectively-path-connected,~strategically-k-rothberger,strategically-rothberger,witness,"product(countable-power-indiscrete-pair, rationals-closed-extension)",,,
+174,locally-injectively-path-connected,~semi-hausdorff,weak-hausdorff,informal witness,triple-paths.md,,,
+175,basically-disconnected,gdelta-diagonal,~trivial-first-homology,informal witness,triple-compact.md,,,
+176,countable-dense-homogeneous,lc,~weakly-locally-contractible,informal witness,triple-homotopy.md,,,
+177,injectively-path-connected,~locally-injectively-path-connected,locally-simply-connected,informal witness,triple-paths.md,,,
+178,core-compact,~hemicompact,k-rothberger,open,,,TBE-OP-11298,10
+179,hereditarily-paracompact,nowhere-locally-compact,~subparacompact,informal witness,triple-covers.md,,,
+180,~abelian-fundamental-group,subparacompact,zero-set-f-space,informal witness,triple-compact.md,,,
+181,~alpha-1-5,locally-injectively-path-connected,weakly-first-countable,open,,,TBE-OP-11299,10
+182,~finite-fundamental-group,fixed-point-property,h-space,open,,,TBE-OP-11300,10
+183,~cardinality-at-most-c,gdelta-diagonal,lindelof,impossible,lindelof-implies-countable-extent gdelta-diagonal-countable-extent-cardinality,,,
+184,closed-retracts,~gdelta-points,weakly-first-countable,open,,,TBE-OP-11301,10
+185,~finite-fundamental-group,gdelta-points,strongly-connected,informal witness,triple-compact.md,,,
+186,abelian-fundamental-group,~finitely-generated-fundamental-group,semilocally-simply-connected,informal witness,triple-homotopy.md,,,
+187,core-compact,k2-hausdorff,~locally-relatively-compact,open,,,TBE-OP-11302,10
+188,countable-spread,~countable-tightness,k3-space,impossible,countable-spread-k3-space-implies-countable-tightness,,,
+189,~cardinality-less-than-2-to-c,countable-spread,has-cut-point,informal witness,triple-cut-points.md,,,
+190,k-rothberger,~sigma-compact,sigma-relatively-compact,open,,,TBE-OP-11303,10
+191,collectionwise-hausdorff,fixed-point-property,~pseudonormal,informal witness,triple-fixed-points.md,,,
+192,k1-space,~markov-menger,strategically-rothberger,open,,,TBE-OP-11304,10
+193,~aspherical,has-countable-dispersion-set,semi-hausdorff,open,,,TBE-OP-11305,10
+194,euler-characteristic-zero,has-cut-point,~sober,witness,"attached-lines(product(torus, cofinite-reals))",,,
+195,~markov-k-menger,strategically-k-menger,torsion-homeomorphism-group,informal witness,triple-covers.md,,,
+196,k1-space,p-space,~weakly-locally-compact,informal witness,triple-compact.md,,,
+197,meta-lindelof,~para-lindelof,semilocally-contractible,witness,real-upper-faces,,,
+198,~basically-disconnected,locally-countable,open-path-components,impossible,locally-countable-open-path-components-implies-basically-disconnected,,,
+199,~k-menger,omega-rothberger,semilocally-contractible,witness,closed-extension(branch-fan),,,
+200,gdelta-space,omega-lindelof,~weight-at-most-c,open,,,TBE-OP-11306,10
+201,closed-retracts,~k3-space,locally-compact,open,,,TBE-OP-11307,10
+202,~k2-hausdorff,locally-path-connected,unique-sequential-limits,informal witness,triple-compact.md,,,
+203,~collectionwise-normal,lindelof,normal,impossible,lindelof-normal-implies-collectionwise-normal,,,
+204,r0,semilocally-contractible,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+205,k-menger,limit-point-compact,~strategically-k-rothberger,informal witness,triple-covers.md,,,
+206,k-menger,~k-omega-1-space,symmetrizable,open,,,TBE-OP-11308,10
+207,abelian-homeomorphism-group,locally-injectively-path-connected,~t0,informal witness,triple-paths.md,,,
+208,countably-metacompact,sigma-locally-finite-k-network,~submetacompact,open,,,TBE-OP-11309,10
+209,nowhere-locally-compact,semilocally-contractible,~weakly-locally-contractible,informal witness,triple-paths.md,,,
+210,homeomorphism-fixed-point-property,homogeneous,~weight-at-most-c,informal witness,triple-fixed-points.md,,,
+211,f-space,subparacompact,~torsion-free-homology,informal witness,triple-compact.md,,,
+212,locally-hausdorff,nowhere-locally-compact,~semi-hausdorff,informal witness,triple-compact.md,,,
+213,finite-dimensional,~locally-hausdorff,symmetrizable,informal witness,triple-compact.md,,,
+214,~countable-dimensional,scott,semiregular,informal witness,scott.md,,,
+215,countable-dense-homogeneous,~k-rothberger,strategically-rothberger,witness,"product(either-or, kirch-space)",,,
+216,abelian-homeomorphism-group,~weakly-locally-contractible,weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+217,arc-connected,euler-characteristic-zero,~unique-sequential-limits,informal witness,triple-paths.md,,,
+218,cut-point-space,~hereditarily-lindelof,lindelof,informal witness,triple-compact.md,,,
+219,normal,path-connected,~strongly-collectionwise-normal,informal witness,triple-covers.md,,,
+220,finite-dimensional,~meta-lindelof,submetacompact,informal witness,triple-covers.md,,,
+221,dispersion-free,~k-rothberger,strategically-k-menger,informal witness,triple-covers.md,,,
+222,menger,scott,~sigma-compact,open,,,TBE-OP-11310,10
+223,k2-hausdorff,semilocally-contractible,~weak-hausdorff,informal witness,triple-paths.md,,,
+224,~countable-extent,injectively-path-connected,weakly-locally-compact,informal witness,triple-paths.md,,,
+225,fixed-point-property,~injectively-path-connected,locally-injectively-path-connected,informal witness,triple-fixed-points.md,,,
+226,metacompact,~para-lindelof,weakly-locally-simply-connected,witness,real-upper-faces,,,
+227,~closed-retracts,semilocally-contractible,unique-sequential-limits,informal witness,triple-paths.md,,,
+228,gdelta-space,pseudoradial,~sequential,impossible,gdelta-space-pseudoradial-implies-sequential,,,
+229,omega-rothberger,t1,~trivial-first-homology,informal witness,triple-paths.md,,,
+230,~countable-spread,gdelta-diagonal,omega-lindelof,open,,,TBE-OP-11311,10
+231,nowhere-locally-compact,~r0,subparacompact,informal witness,triple-covers.md,,,
+232,~countably-paracompact,finite-dimensional,locally-arc-connected,informal witness,triple-homotopy.md,,,
+233,countably-paracompact,meta-lindelof,~metacompact,witness,odd-support-bing-h,,,
+234,abelian-homeomorphism-group,arc-connected,~torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+235,open-orbits,torsion-homeomorphism-group,~well-based,open,,,TBE-OP-11312,10
+236,abelian-homeomorphism-group,~lc,lc-one,informal witness,triple-paths.md,,,
+237,compact-open-basis,~has-countable-dispersion-set,semi-hausdorff,informal witness,triple-covers.md,,,
+238,~countable-network,locally-arc-connected,omega-rothberger,informal witness,triple-paths.md,,,
+239,locally-simply-connected,torsion-homeomorphism-group,~weakly-locally-contractible,informal witness,triple-paths.md,,,
+240,locally-injectively-path-connected,~sigma-compact,strategically-k-menger,informal witness,triple-covers.md,,,
+241,omega-rothberger,semi-hausdorff,~subparacompact,informal witness,triple-compact.md,,,
+242,arc-connected,~locally-relatively-compact,weakly-locally-compact,informal witness,triple-paths.md,,,
+243,~closed-retracts,k3-space,strongly-connected,informal witness,triple-compact.md,,,
+244,~density-at-most-c,gdelta-points,k-lindelof,open,,,TBE-OP-11313,10
+245,~paracompact,submetacompact,weakly-infinite-dimensional,witness,odd-support-bing-h,,,
+246,collectionwise-hausdorff,k-menger,~k-rothberger,informal witness,triple-covers.md,,,
+247,~markov-menger,omega-rothberger,torsion-homeomorphism-group,informal witness,triple-covers.md,,,
+248,f-space,~finite-fundamental-group,gdelta-space,informal witness,triple-compact.md,,,
+249,lc,locally-injectively-path-connected,~locally-simply-connected,informal witness,triple-homotopy.md,,,
+250,collectionwise-hausdorff,~collectionwise-normal,van-douwen-d-space,informal witness,triple-covers.md,,,
+251,~baire,locally-compact,semi-hausdorff,open,,,TBE-OP-11314,10
+252,~quasi-sober,weakly-first-countable,well-filtered,open,,,TBE-OP-11315,10
+253,closed-discrete-continuum,countably-paracompact,weakly-lindelof,informal witness,triple-covers.md,,,
+254,~d-space,injectively-path-connected,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+255,countable-chain-condition,~separable,sigma-locally-finite-network,open,,,TBE-OP-11316,10
+256,nowhere-locally-compact,~quasi-sober,strongly-paracompact,informal witness,triple-covers.md,,,
+257,~baire,core-compact,locally-arc-connected,open,,,TBE-OP-11317,10
+258,locally-injectively-path-connected,rothberger,~strategically-k-menger,witness,"product(countable-power-indiscrete-pair, rationals-closed-extension)",,,
+259,injectively-path-connected,~markov-menger,strategically-menger,informal witness,triple-paths.md,,,
+260,lc-one,~radial,weakly-first-countable,informal witness,triple-homotopy.md,,,
+261,has-countable-dispersion-set,locally-injectively-path-connected,~torsion-free-homology,open,,,TBE-OP-11318,10
+262,closed-retracts,~locally-injectively-path-connected,locally-path-connected,open,,,TBE-OP-11319,10
+263,~countable-extent,locally-relatively-compact,path-connected,informal witness,triple-paths.md,,,
+264,countable-dense-homogeneous,markov-rothberger,~strategically-k-rothberger,witness,"product(either-or, kirch-space)",,,
+265,cardinality-less-than-c,r0,~trivial-first-homology,open,,,TBE-OP-11320,10
+266,~anticompact,cut-point-space,strongly-connected,informal witness,triple-compact.md,,,
+267,cut-point-space,~kc-square,unique-sequential-limits,informal witness,triple-paths.md,,,
+268,~cardinality-at-most-c,markov-k-menger,nowhere-locally-compact,informal witness,triple-covers.md,,,
+269,~locally-contractible,locally-simply-connected,semilocally-contractible,informal witness,triple-paths.md,,,
+270,cut-point-space,~strongly-choquet,weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+271,countable-homeomorphism-group,omega-rothberger,~sigma-relatively-compact,informal witness,triple-covers.md,,,
+272,cut-point-space,path-connected,~semiregular,informal witness,triple-cut-points.md,,,
+273,cut-point-space,separable,~weight-at-most-c,informal witness,triple-cut-points.md,,,
+274,hereditarily-paracompact,k2-space,~pseudoradial,open,,,TBE-OP-11321,10
+275,~closed-retracts,locally-arc-connected,nowhere-locally-compact,informal witness,triple-compact.md,,,
+276,injectively-path-connected,~limit-point-compact,scott,informal witness,scott.md,,,
+277,closed-retracts,sigma-compact,~submetacompact,informal witness,triple-covers.md,,,
+278,~omega-lindelof,path-connected,strongly-paracompact,informal witness,triple-covers.md,,,
+279,locally-countable,sigma-connected,~zero-set-f-space,open,,,TBE-OP-11322,10
+280,~countable-dimensional,gdelta-points,omega-rothberger,open,,,TBE-OP-11323,10
+281,open-orbits,semiregular,~well-filtered,informal witness,orbits.md,,,
+282,arc-connected,~cardinality-at-most-c,finite-dimensional,informal witness,triple-compact.md,,,
+283,open-orbits,~r0,well-filtered,impossible,open-orbits-well-filtered-implies-r0,,,
+284,euler-characteristic-zero,lc-one,~weakly-locally-contractible,informal witness,triple-homotopy.md,,,
+285,~k-rothberger,omega-rothberger,weakly-locally-contractible,witness,closed-extension(branch-fan),,,
+286,cut-point-space,~k1-hausdorff,nowhere-locally-compact,informal witness,triple-cut-points.md,,,
+287,~arc-connected,semi-hausdorff,unique-path-class,informal witness,triple-paths.md,,,
+288,cut-point-space,k1-space,~k2-space,informal witness,triple-compact.md,,,
+289,semilocally-contractible,~strategically-k-menger,strategically-rothberger,witness,closed-extension(branch-fan),,,
+290,euler-characteristic-zero,~k-lindelof,omega-lindelof,informal witness,triple-covers.md,,,
+291,lc-one,second-category,~weakly-locally-simply-connected,informal witness,triple-homotopy.md,,,
+292,~countably-metacompact,k2-hausdorff,sigma-compact,informal witness,triple-compact.md,,,
+293,compact-open-basis,~totally-path-disconnected,unique-sequential-limits,open,,,TBE-OP-11324,10
+294,~countably-metacompact,finite-dimensional,fixed-point-property,informal witness,triple-fixed-points.md,,,
+295,lc-one,~locally-contractible,weakly-locally-contractible,informal witness,triple-paths.md,,,
+296,cut-point-space,locally-path-connected,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+297,~alpha-1,fixed-point-property,nowhere-locally-compact,informal witness,triple-fixed-points.md,,,
+298,~gdelta-points,k3-space,sigma-locally-finite-network,informal witness,triple-compact.md,,,
+299,locally-compact,~strongly-choquet,well-filtered,open,,,TBE-OP-11325,10
+300,~k1-space,locally-injectively-path-connected,pseudoradial,witness,cocountable-hedgehog,,,
+301,cut-point-space,has-nontrivial-convergent-sequence,~t1,informal witness,triple-cut-points.md,,,
+302,~arc-connected,cut-point-space,locally-injectively-path-connected,informal witness,triple-paths.md,,,
+303,~markov-k-menger,sigma-relatively-compact,strategically-k-rothberger,informal witness,triple-covers.md,,,
+304,lc-one,~regular,weak-hausdorff,informal witness,triple-paths.md,,,
+305,~alpha-1,cut-point-space,pseudocompact,informal witness,triple-cut-points.md,,,
+306,countable-homeomorphism-group,lc-one,~semilocally-contractible,informal witness,triple-paths.md,,,
+307,~compact-open-basis,k2-space,p-space,impossible,k2-space-p-space-implies-alexandrov b-space-implies-compact-open-basis alexandrov-implies-b-space,,,
+308,locally-hausdorff,omega-rothberger,~totally-path-disconnected,open,,,TBE-OP-11326,10
+309,2-markov-menger,injectively-path-connected,~sigma-compact,witness,"product(countable-power-indiscrete-pair, closed-extension(hofmann-lawson-space))",,,
+310,collectionwise-hausdorff,strategically-k-menger,~strategically-k-rothberger,informal witness,triple-covers.md,,,
+311,gdelta-space,strongly-zero-dimensional,~trivial-first-homology,informal witness,triple-compact.md,,,
+312,finitely-generated-homology,~path-connected,strongly-connected,informal witness,triple-compact.md,,,
+313,countable-homeomorphism-group,injectively-path-connected,~t0,informal witness,triple-paths.md,,,
+314,~density-at-most-c,gdelta-space,weakly-lindelof,informal witness,triple-compact.md,,,
+315,f-space,~k3-space,locally-arc-connected,informal witness,triple-paths.md,,,
+316,gdelta-diagonal,k-lindelof,~weight-at-most-c,open,,,TBE-OP-11327,10
+317,k2-hausdorff,locally-arc-connected,~semi-hausdorff,informal witness,triple-paths.md,,,
+318,locally-arc-connected,semiregular,~unique-sequential-limits,witness,branching-line,,,
+319,~closed-retracts,open-path-components,weak-hausdorff,informal witness,triple-compact.md,,,
+320,~completely-regular,cut-point-space,pseudonormal,informal witness,triple-cut-points.md,,,
+321,~countable-chain-condition,extremally-disconnected,finitely-generated-homology,open,,,TBE-OP-11328,10
+322,k1-space,~sigma-compact,strategically-k-rothberger,impossible,strategically-k-rothberger-implies-strategically-k-menger k1-strategic-k-menger-sigma-compact,,,
+323,~separable,sigma-locally-finite-k-network,weakly-lindelof,open,,,TBE-OP-11329,10
+324,~aspherical,rothberger,subparacompact,informal witness,triple-homotopy.md,,,
+325,abelian-homeomorphism-group,~markov-k-rothberger,strategically-k-rothberger,informal witness,triple-covers.md,,,
+326,has-cut-point,~shrinking,strongly-collectionwise-normal,informal witness,triple-cut-points.md,,,
+327,gdelta-space,~sigma-locally-finite-network,strongly-connected,informal witness,triple-compact.md,,,
+328,abelian-homeomorphism-group,~frechet-urysohn,weakly-first-countable,informal witness,rigid.md,,,
+329,countable-chain-condition,~countable-extent,finite-dimensional,open,,,TBE-OP-11330,10
+330,extremally-disconnected,~k-menger,strategically-menger,witness,closed-extension(branch-fan),,,
+331,cut-point-space,k-menger,~markov-k-menger,informal witness,triple-compact.md,,,
+332,nowhere-locally-compact,~t0,van-douwen-d-space,informal witness,triple-covers.md,,,
+333,has-cut-point,~rationally-acyclic,scott,informal witness,triple-cut-points.md,,,
+334,lc-one,~semi-hausdorff,unique-sequential-limits,informal witness,triple-paths.md,,,
+335,~countable-dimensional,finite-dimensional,unique-sequential-limits,open,,,TBE-OP-11331,10
+336,omega-menger,~rothberger,scott,informal witness,other-witnesses.md,,,
+337,aspherical,euler-characteristic-zero,~torsion-free-fundamental-group,informal witness,triple-homotopy.md,,,
+338,~markov-k-menger,markov-menger,p-space,impossible,p-space-sigma-relatively-compact-implies-markov-k-rothberger markov-menger-implies-sigma-relatively-compact markov-k-rothberger-implies-markov-k-menger,,,
+339,~gdelta-diagonal,locally-arc-connected,sigma-locally-finite-k-network,informal witness,triple-compact.md,,,
+340,countable-dimensional,countable-spread,~weight-at-most-c,open,,,TBE-OP-11332,10
+341,has-cut-point,locally-arc-connected,~locally-hausdorff,informal witness,triple-paths.md,,,
+342,dim-at-most-one,semiregular,~torsion-free-homology,informal witness,triple-homotopy.md,,,
+343,finite-dimensional,~pseudonormal,strongly-locally-homogeneous,open,,,TBE-OP-11333,10
+344,~hereditarily-separable,locally-arc-connected,rothberger,informal witness,triple-paths.md,,,
+345,limit-point-compact,torsion-homeomorphism-group,~weakly-lindelof,informal witness,rigid.md,,,
+346,omega-lindelof,~omega-rothberger,p-space,impossible,lindelof-p-space-implies-omega-rothberger omega-lindelof-implies-lindelof,,,
+347,~aspherical,gdelta-diagonal,zero-set-f-space,informal witness,triple-compact.md,,,
+348,countable-dimensional,unique-sequential-limits,~well-filtered,open,,,TBE-OP-11334,10
+349,cut-point-space,h-space,~t2,informal witness,triple-cut-points.md,,,
+350,countable-homeomorphism-group,~lc,locally-simply-connected,informal witness,triple-paths.md,,,
+351,abelian-homeomorphism-group,~density-at-most-c,finitely-many-orbits,informal witness,orbits.md,,,
+352,injectively-path-connected,lc,~locally-injectively-path-connected,informal witness,triple-paths.md,,,
+353,countable-chain-condition,cut-point-space,~has-countable-dispersion-set,conditional witness,suslin-line,binary-souslin-tree,TBE-OP-11335,10
+354,kc-space,~kc-square,nowhere-locally-compact,informal witness,triple-compact.md,,,
+355,~locally-hausdorff,locally-injectively-path-connected,strongly-kc,informal witness,triple-paths.md,,,
+356,k3-space,~locally-arc-connected,locally-injectively-path-connected,informal witness,triple-paths.md,,,
+357,coherent,~kc-space,locally-arc-connected,witness,one-point-compactification(weak-hilbert-space),,,
+358,~k-lindelof,menger,weakly-locally-simply-connected,witness,closed-extension(branch-fan),,,
+359,k-menger,r1,~subparacompact,informal witness,triple-covers.md,,,
+360,fixed-point-property,~metacompact,subparacompact,informal witness,triple-fixed-points.md,,,
+361,arc-connected,~sigma-compact,strategically-menger,informal witness,triple-paths.md,,,
+362,~cardinality-at-most-c,gdelta-points,strategically-menger,open,,,TBE-OP-11336,10
+363,gdelta-space,strongly-choquet,~well-filtered,impossible,gdelta-space-strongly-choquet-implies-quasi-sober quasi-sober-implies-well-filtered,,,
+364,closed-retracts,hereditarily-paracompact,~subparacompact,informal witness,triple-compact.md,,,
+365,alpha-4,contains-beta-nat,pseudoradial,conditional candidate,triple-compact.md,ch,TBE-OP-11337,10
+366,~gdelta-diagonal,gdelta-points,sigma-locally-finite-network,informal witness,triple-compact.md,,,
+367,~countable-chain-condition,gdelta-space,pseudocompact,informal witness,triple-compact.md,,,
+368,cut-point-space,~locally-compact,weakly-locally-compact,informal witness,triple-cut-points.md,,,
+369,rothberger,~trivial-first-homology,unique-sequential-limits,informal witness,triple-paths.md,,,
+370,~markov-rothberger,scott,sigma-compact,informal witness,other-witnesses.md,,,
+371,~density-at-most-c,pseudocompact,sigma-locally-finite-network,informal witness,triple-compact.md,,,
+372,~countable-tightness,hereditarily-lindelof,semiregular,open,,,TBE-OP-9503,10
+373,arc-connected,has-cut-point,~semi-hausdorff,informal witness,triple-paths.md,,,
+374,abelian-homeomorphism-group,~d-space,nowhere-locally-compact,informal witness,triple-paths.md,,,
+375,p-space,~strategically-k-menger,strategically-menger,informal exclusion,triple-covers.md,,,
+376,lc-one,~locally-simply-connected,r0,open,,,TBE-OP-11338,10
+377,fixed-point-property,~shrinking,weakly-infinite-dimensional,informal witness,triple-fixed-points.md,,,
+378,~countably-metacompact,semi-hausdorff,strategically-k-menger,informal witness,triple-covers.md,,,
+379,has-cut-point,has-isolated-point,~trivial-first-homology,informal witness,triple-paths.md,,,
+380,extremally-disconnected,markov-menger,~strategically-k-menger,witness,closed-extension(branch-fan),,,
+381,countable-extent,~density-at-most-c,gdelta-diagonal,impossible,gdelta-diagonal-countable-extent-cardinality cardinality-at-most-c-implies-density-at-most-c,,,
+382,cardinality-2-to-c,hereditarily-lindelof,~k-lindelof,informal witness,triple-compact.md,,,
+383,~aspherical,dim-at-most-one,gdelta-points,open,,,TBE-OP-11339,10
+384,k-rothberger,scott,~strategically-rothberger,informal witness,other-witnesses.md,,,
+385,abelian-homeomorphism-group,~markov-k-menger,strategically-k-menger,informal witness,triple-covers.md,,,
+386,core-compact,k-menger,~sigma-compact,informal witness,triple-covers.md,,,
+387,open-orbits,~torsion-free-homology,trivial-first-homology,informal witness,triple-homotopy.md,,,
+388,~dim-at-most-one,locally-countable,normal,open,,,TBE-OP-11340,10
+389,arc-connected,~density-at-most-c,strongly-zero-dimensional,informal witness,triple-paths.md,,,
+390,k1-space,~k3-space,kc-space,open,,,TBE-OP-11341,10
+391,euler-characteristic-zero,~finitely-generated-fundamental-group,finitely-generated-homology,witness,icosahedral-ray-cross-circle,,,
+392,~abelian-fundamental-group,rothberger,t1,informal witness,triple-paths.md,,,
+393,~gdelta-points,hereditarily-lindelof,locally-hausdorff,impossible,hereditarily-lindelof-locally-hausdorff-implies-gdelta-points,,,
+394,coherent,k3-space,~unique-sequential-limits,impossible,kc-implies-unique-sequential-limits coherent-k3-space-implies-kc-space,,,
+395,locally-relatively-compact,~metacompact,sigma-locally-finite-k-network,informal exclusion,triple-covers.md,,,
+396,cardinality-2-to-c,countable-spread,fixed-point-property,informal witness,triple-fixed-points.md,,,
+397,fixed-point-property,submetacompact,~van-douwen-d-space,conditional candidate,triple-fixed-points.md,ch,TBE-OP-11342,10
+398,frechet-urysohn,scott,~weakly-first-countable,informal witness,scott.md,,,
+399,~hemicompact,p-space,sigma-compact,impossible,p-space-sigma-relatively-compact-implies-markov-k-rothberger sigma-compact-implies-sigma-relatively-compact markov-k-rothberger-implies-hemicompact,,,
+400,gdelta-points,rothberger,~subparacompact,open,,,TBE-OP-11343,10
+401,lc,~locally-contractible,r0,open,,,TBE-OP-11344,10
+402,has-cut-point,locally-injectively-path-connected,~quasi-sober,informal witness,triple-paths.md,,,
+403,~closed-retracts,euler-characteristic-zero,t1,informal witness,triple-compact.md,,,
+404,locally-arc-connected,~sober,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+405,abelian-homeomorphism-group,semi-hausdorff,~sober,informal witness,triple-paths.md,,,
+406,~k-menger,omega-rothberger,weakly-locally-simply-connected,witness,closed-extension(branch-fan),,,
+407,extremally-disconnected,~k-rothberger,sigma-compact,witness,closed-extension(branch-fan),,,
+408,gdelta-points,kc-space,~strongly-kc,informal witness,triple-compact.md,,,
+409,~abelian-fundamental-group,omega-rothberger,r0,informal witness,triple-paths.md,,,
+410,cardinality-2-to-c,cut-point-space,~finitely-many-orbits,informal witness,triple-cut-points.md,,,
+411,arc-connected,lc-one,~locally-arc-connected,informal witness,triple-paths.md,,,
+412,gdelta-space,menger,~weight-at-most-c,open,,,TBE-OP-11345,10
+413,abelian-homeomorphism-group,completely-normal,~strongly-collectionwise-normal,informal witness,rigid.md,,,
+414,bihomogeneous,finite-dimensional,~r1,informal witness,triple-compact.md,,,
+415,~aspherical,closed-retracts,omega-rothberger,informal witness,triple-paths.md,,,
+416,menger,scott,~strategically-k-rothberger,open,,,TBE-OP-11346,10
+417,~countable-dimensional,dim-at-most-one,semi-hausdorff,open,,,TBE-OP-11347,10
+418,nowhere-locally-compact,~r0,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+419,arc-connected,rothberger,~separable,informal witness,triple-paths.md,,,
+420,meta-lindelof,shrinking,~subparacompact,open,,,TBE-OP-11348,10
+421,countable-spread,cut-point-space,~k-lindelof,informal witness,triple-cut-points.md,,,
+422,~cardinality-less-than-2-to-c,gdelta-points,menger,open,,,TBE-OP-11349,10
+423,countable-homeomorphism-group,cut-point-space,~van-douwen-d-space,informal witness,triple-paths.md,,,
+424,~semilocally-contractible,torsion-homeomorphism-group,weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+425,abelian-homeomorphism-group,~finite-dimensional,scott,informal witness,rigid.md,,,
+426,arc-connected,core-compact,~locally-compact,open,,,TBE-OP-11350,10
+427,below-measurable,~k-rothberger,strategically-k-menger,informal witness,triple-covers.md,,,
+428,homogeneous,torsion-homeomorphism-group,~trivial-first-homology,open,,,TBE-OP-11351,10
+429,k3-space,~metacompact,rothberger,informal witness,triple-covers.md,,,
+430,countably-paracompact,~meta-lindelof,sigma-locally-finite-network,informal witness,triple-covers.md,,,
+431,~countable-tightness,gdelta-space,k1-space,open,,,TBE-OP-11352,10
+432,lc,~sober,t1,witness,cofinite-double-power-set-reals,,,
+433,~f-space,locally-connected,locally-countable,impossible,zero-set-f-space-implies-f-space locally-countable-locally-connected-implies-basically-disconnected basically-disconnected-implies-zero-set-f-space,,,
+434,contains-beta-nat,~menger,omega-lindelof,witness,"sum(real-power, stone-cech-naturals)",,,
+435,rothberger,semi-hausdorff,~torsion-free-homology,informal witness,triple-homotopy.md,,,
+436,dispersion-free,markov-k-menger,~strategically-k-rothberger,informal witness,triple-covers.md,,,
+437,~k-rothberger,omega-menger,p-space,impossible,lindelof-p-space-implies-k-rothberger omega-menger-implies-omega-lindelof omega-lindelof-implies-lindelof,,,
+438,~hemicompact,locally-arc-connected,strategically-k-menger,informal witness,triple-compact.md,,,
+439,~2-markov-menger,cut-point-space,menger,informal witness,triple-cut-points.md,,,
+440,k2-hausdorff,locally-injectively-path-connected,~weak-hausdorff,informal witness,triple-paths.md,,,
+441,finitely-generated-homology,meta-lindelof,~para-lindelof,witness,real-upper-faces,,,
+442,~cardinality-less-than-2-to-c,cut-point-space,homeomorphism-fixed-point-property,informal witness,triple-compact.md,,,
+443,injectively-path-connected,~k-rothberger,rothberger,witness,"product(countable-power-indiscrete-pair, rationals-closed-extension)",,,
+444,finitely-many-orbits,sober,~t-d,informal witness,orbits.md,,,
+445,basically-disconnected,~closed-retracts,locally-hausdorff,informal witness,triple-compact.md,,,
+446,euler-characteristic-zero,~strongly-collectionwise-normal,weakly-infinite-dimensional,informal witness,triple-covers.md,,,
+447,locally-injectively-path-connected,~sigma-relatively-compact,strategically-menger,informal witness,triple-paths.md,,,
+448,abelian-homeomorphism-group,countable-extent,~weakly-lindelof,informal witness,rigid.md,,,
+449,abelian-homeomorphism-group,~collectionwise-normal,normal,informal witness,rigid.md,,,
+450,lc-one,metacompact,~para-lindelof,witness,real-upper-faces,,,
+451,~countable-pi-character,torsion-homeomorphism-group,w-space,informal witness,rigid.md,,,
+452,gdelta-points,strongly-connected,~van-douwen-d-space,informal witness,triple-compact.md,,,
+453,~coherent,k2-hausdorff,open-path-components,informal witness,triple-compact.md,,,
+454,countable-dimensional,locally-arc-connected,~quasi-sober,informal witness,triple-paths.md,,,
+455,arc-connected,~hemicompact,omega-rothberger,informal witness,triple-paths.md,,,
+456,gdelta-diagonal,paracompact,~subparacompact,open,,,TBE-OP-11353,10
+457,~acyclic,cut-point-space,rationally-acyclic,informal witness,triple-cut-points.md,,,
+458,~countable,cut-point-space,rothberger,informal witness,triple-cut-points.md,,,
+459,euler-characteristic-zero,k3-space,~locally-hausdorff,informal witness,triple-paths.md,,,
+460,locally-countable,~ultranormal,weakly-infinite-dimensional,open,,,TBE-OP-11354,10
+461,connected,has-isolated-point,~sigma-connected,informal witness,more-examples.md,,,
+462,~k-rothberger,lc-one,strategically-rothberger,witness,closed-extension(branch-fan),,,
+463,basically-disconnected,cut-point-space,~submetacompact,informal witness,triple-cut-points.md,,,
+464,~gdelta-points,semi-hausdorff,sigma-locally-finite-k-network,informal witness,triple-compact.md,,,
+465,abelian-homeomorphism-group,~locally-contractible,locally-simply-connected,informal witness,triple-paths.md,,,
+466,cut-point-space,injectively-path-connected,~semi-hausdorff,impossible,cut-point-space-t1-semi-hausdorff subsingleton-characterisation injectively-path-connected-isolated-implies-subsingleton cut-point-space-without-isolated-points-t1,,,
+467,~finitely-generated-fundamental-group,h-space,has-cut-point,informal witness,triple-cut-points.md,,,
+468,~hereditarily-lindelof,markov-k-menger,nowhere-locally-compact,informal witness,triple-covers.md,,,
+469,~countable-spread,gdelta-diagonal,menger,open,,,TBE-OP-11355,10
+470,closed-retracts,locally-simply-connected,~semi-hausdorff,informal witness,triple-paths.md,,,
+471,2-markov-menger,p-space,~strategically-rothberger,impossible,2-markov-menger-implies-strategically-menger strategically-menger-implies-menger menger-implies-lindelof lindelof-p-space-implies-omega-rothberger omega-rothberger-implies-rothberger rothberger-strategically-menger-implies-strategically-rothberger,,,
+472,~r1,semiregular,strongly-locally-homogeneous,open,,,TBE-OP-11356,10
+473,~alpha-2,semiregular,weakly-first-countable,open,,,TBE-OP-11357,10
+474,countable-homeomorphism-group,~pseudocompact,scott,informal witness,rigid.md,,,
+475,hereditarily-paracompact,~strongly-kc,weak-hausdorff,informal witness,triple-compact.md,,,
+476,arc-connected,unique-sequential-limits,~weak-hausdorff,informal witness,triple-paths.md,,,
+477,countable-spread,~density-at-most-c,semiregular,open,,,TBE-OP-11358,10
+478,closed-retracts,has-countable-dispersion-set,~torsion-free-fundamental-group,open,,,TBE-OP-11359,10
+479,arc-connected,trivial-first-homology,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+480,~core-compact,locally-arc-connected,omega-rothberger,informal witness,triple-paths.md,,,
+481,~k-lindelof,rationally-acyclic,strongly-paracompact,informal witness,triple-covers.md,,,
+482,has-cut-point,~k2-hausdorff,unique-sequential-limits,informal witness,triple-cut-points.md,,,
+483,hemicompact,nowhere-locally-compact,~weight-at-most-c,informal witness,triple-compact.md,,,
+484,countable-spread,~hereditarily-lindelof,locally-arc-connected,open,,,TBE-OP-11360,10
+485,closed-discrete-continuum,finitely-generated-homology,locally-relatively-compact,informal witness,triple-paths.md,,,
+486,abelian-homeomorphism-group,locally-arc-connected,~van-douwen-d-space,informal witness,triple-paths.md,,,
+487,cardinality-2-to-c,finitely-generated-homology,gdelta-diagonal,informal witness,triple-compact.md,,,
+488,strongly-connected,w-space,~weakly-first-countable,informal witness,triple-compact.md,,,
+489,~compact-open-homeo-group,countable-homeomorphism-group,locally-injectively-path-connected,informal witness,triple-paths.md,,,
+490,cut-point-space,~second-category,semilocally-contractible,informal witness,triple-paths.md,,,
+491,open-orbits,torsion-homeomorphism-group,~weakly-first-countable,open,,,TBE-OP-11361,10
+492,closed-discrete-continuum,lc-one,~weakly-locally-contractible,informal witness,triple-paths.md,,,
+493,~alpha-1-5,cut-point-space,k-lindelof,informal witness,triple-cut-points.md,,,
+494,collectionwise-hausdorff,~countable-extent,pseudocompact,informal witness,triple-covers.md,,,
+495,arc-connected,dim-at-most-one,~semiregular,informal witness,triple-homotopy.md,,,
+496,~aspherical,has-countable-dispersion-set,injectively-path-connected,open,,,TBE-OP-11362,10
+497,~aspherical,basically-disconnected,gdelta-space,informal witness,triple-compact.md,,,
+498,~cardinality-at-most-2-to-c,gdelta-points,omega-lindelof,open,,,TBE-OP-11363,10
+499,~coherent,cut-point-space,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+500,cut-point-space,euler-characteristic-zero,~r1,witness,"attached-lines(product(torus, cofinite-reals))",,,
+501,~countable-extent,weakly-infinite-dimensional,weakly-lindelof,open,,,TBE-OP-11364,10
+502,open-orbits,scott,~ultranormal,informal witness,orbits.md,,,
+503,arc-connected,fixed-point-property,~well-filtered,informal witness,triple-fixed-points.md,,,
+504,arc-connected,k2-hausdorff,~kc-space,informal witness,triple-paths.md,,,
+505,cut-point-space,~w-space,weakly-first-countable,informal witness,triple-cut-points.md,,,
+506,countable-homeomorphism-group,~sigma-compact,strategically-rothberger,informal witness,triple-covers.md,,,
+507,arc-connected,~coherent,subparacompact,informal witness,triple-compact.md,,,
+508,semilocally-contractible,t1,~weakly-locally-contractible,informal witness,triple-paths.md,,,
+509,collectionwise-normal,sigma-connected,~strongly-collectionwise-normal,informal witness,triple-covers.md,,,
+510,~radial,torsion-homeomorphism-group,weakly-first-countable,informal witness,rigid.md,,,
+511,completely-normal,~hereditarily-collectionwise-normal,path-connected,open,,,TBE-OP-11365,10
+512,~bihomogeneous,locally-arc-connected,strategically-rothberger,informal witness,triple-paths.md,,,
+513,subparacompact,~torsion-free-fundamental-group,zero-set-f-space,informal witness,triple-compact.md,,,
+514,~coherent,gdelta-points,unique-sequential-limits,open,,,TBE-OP-11366,10
+515,basically-disconnected,~finite-fundamental-group,symmetrizable,informal witness,triple-compact.md,,,
+516,cut-point-space,~separable,sigma-compact,informal witness,triple-cut-points.md,,,
+517,countably-metacompact,~submetacompact,van-douwen-d-space,informal witness,triple-covers.md,,,
+518,hereditarily-paracompact,k3-space,~sequential,impossible,hereditarily-paracompact-k3-space-implies-sequential,,,
+519,~completely-regular,lc-one,r1,informal witness,triple-homotopy.md,,,
+520,closed-retracts,cut-point-space,~weak-hausdorff,informal witness,triple-paths.md,,,
+521,~cardinality-at-most-c,countable-pi-weight,cut-point-space,impossible,cut-point-separable-cardinality countable-pi-weight-implies-separable,,,
+522,arc-connected,torsion-homeomorphism-group,~van-douwen-d-space,informal witness,triple-paths.md,,,
+523,compact-open-basis,~countable-extent,countable-homeomorphism-group,informal witness,rigid.md,,,
+524,countable-tightness,~sigma-relatively-compact,strategically-rothberger,open,,,TBE-OP-11367,10
+525,cgwh,~r1,semilocally-contractible,informal witness,triple-compact.md,,,
+526,~locally-hausdorff,sober,strongly-locally-homogeneous,open,,,TBE-OP-11368,10
+527,finite-dimensional,~sigma-compact,sigma-relatively-compact,open,,,TBE-OP-11369,10
+528,locally-relatively-compact,meta-lindelof,~submetacompact,informal witness,triple-covers.md,,,
+529,~locally-contractible,p-space,separable,open,,,TBE-OP-11370,10
+530,~cozero-complemented,lc-one,omega-menger,informal witness,triple-homotopy.md,,,
+531,d-space,semilocally-contractible,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+532,~abelian-fundamental-group,strongly-zero-dimensional,subparacompact,informal witness,triple-compact.md,,,
+533,closed-retracts,~countably-metacompact,strategically-rothberger,open,,,TBE-OP-11371,10
+534,~collectionwise-normal,open-path-components,weakly-infinite-dimensional,informal witness,triple-covers.md,,,
+535,finitely-generated-homology,~k-menger,strategically-rothberger,witness,closed-extension(branch-fan),,,
+536,~paracompact,strongly-collectionwise-normal,van-douwen-d-space,open,,,TBE-OP-11372,10
+537,countable-dense-homogeneous,countable-pi-weight,~t2,open,,,TBE-OP-11373,10
+538,compact-open-basis,~dim-at-most-one,weakly-infinite-dimensional,open,,,TBE-OP-11374,10
+539,acyclic,aspherical,~simply-connected,informal witness,triple-homotopy.md,,,
+540,2-markov-menger,k1-space,~sigma-relatively-compact,open,,,TBE-OP-11375,10
+541,k3-space,strategically-rothberger,~totally-path-disconnected,open,,,TBE-OP-11376,10
+542,countable-homeomorphism-group,injectively-path-connected,~torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+543,countable-homeomorphism-group,simply-connected,~weakly-locally-contractible,informal witness,triple-paths.md,,,
+544,rothberger,strategically-k-menger,~strategically-k-rothberger,informal witness,triple-covers.md,,,
+545,closed-discrete-continuum,~countable-pi-character,fixed-point-property,informal witness,triple-fixed-points.md,,,
+546,homeomorphism-fixed-point-property,lc-one,~weakly-locally-simply-connected,informal witness,triple-homotopy.md,,,
+547,~collectionwise-hausdorff,locally-injectively-path-connected,scott,informal witness,scott.md,,,
+548,cgwh,~t2,weakly-locally-simply-connected,informal witness,triple-compact.md,,,
+549,~countably-paracompact,cut-point-space,lc-one,informal witness,triple-cut-points.md,,,
+550,~completely-regular,locally-simply-connected,weak-hausdorff,informal witness,triple-paths.md,,,
+551,cut-point-space,finite-dimensional,~finite-fundamental-group,informal witness,triple-cut-points.md,,,
+552,locally-arc-connected,locally-compact,~strongly-choquet,open,,,TBE-OP-11377,10
+553,below-measurable,~cardinality-at-most-2-to-c,countable-spread,witness,cofinite-double-power-set-reals,,,
+554,f-space,~pseudocompact,sigma-connected,open,,,TBE-OP-11378,10
+555,markov-menger,semiregular,~sigma-compact,open,,,TBE-OP-11379,10
+556,locally-relatively-compact,~paracompact,scott,open,,,TBE-OP-11380,10
+557,~cardinality-at-most-c,symmetrizable,weight-at-most-c,open,,,TBE-OP-11381,10
+558,core-compact,nowhere-locally-compact,second-category,informal witness,triple-covers.md,,,
+559,~countable-tightness,markov-k-rothberger,nowhere-locally-compact,informal witness,triple-compact.md,,,
+560,~k-rothberger,lc,omega-rothberger,witness,closed-extension(branch-fan),,,
+561,gdelta-space,~trivial-first-homology,zero-set-f-space,informal witness,triple-compact.md,,,
+562,~cardinality-at-most-2-to-c,closed-retracts,separable,open,,,TBE-OP-11382,10
+563,~lc,lc-one,rothberger,informal witness,triple-homotopy.md,,,
+564,cut-point-space,locally-injectively-path-connected,~semilocally-contractible,informal witness,triple-paths.md,,,
+565,lc-one,lindelof,~omega-lindelof,open,,,TBE-OP-11383,10
+566,arc-connected,k-menger,~metacompact,informal witness,triple-covers.md,,,
+567,compact-open-basis,has-cut-point,~weakly-lindelof,informal witness,triple-cut-points.md,,,
+568,contains-beta-nat,sigma-compact,~strategically-k-menger,witness,"sum(branch-fan, sierpinski-continuum-power)",,,
+569,locally-compact,sigma-locally-finite-k-network,~weakly-first-countable,open,,,TBE-OP-11384,10
+570,~k-omega-1-space,strategically-k-rothberger,weakly-first-countable,open,,,TBE-OP-11385,10
+571,countable-extent,~hereditarily-separable,symmetrizable,open,,,TBE-OP-11386,10
+572,cut-point-space,~hereditarily-collectionwise-normal,weakly-infinite-dimensional,informal witness,triple-cut-points.md,,,
+573,f-space,~finite-fundamental-group,gdelta-diagonal,informal witness,triple-compact.md,,,
+574,countably-paracompact,cut-point-space,~semiregular,informal witness,triple-cut-points.md,,,
+575,cardinality-at-most-2-to-c,k-menger,~k-rothberger,informal witness,triple-covers.md,,,
+576,~k-lindelof,omega-lindelof,weakly-locally-contractible,witness,closed-extension(branch-fan),,,
+577,semi-hausdorff,weakly-locally-simply-connected,~well-filtered,informal witness,triple-paths.md,,,
+578,2-markov-menger,countable-spread,~markov-menger,informal witness,triple-covers.md,,,
+579,injectively-path-connected,~limit-point-compact,markov-rothberger,informal witness,triple-covers.md,,,
+580,lc,~locally-simply-connected,second-category,informal witness,triple-homotopy.md,,,
+581,arc-connected,baire,~closed-retracts,informal witness,triple-paths.md,,,
+582,finite-homeomorphism-group,has-cut-point,~homeomorphism-fixed-point-property,informal witness,triple-paths.md,,,
+583,finite-dimensional,kc-square,~t2,open,,,TBE-OP-11387,10
+584,locally-arc-connected,rothberger,~weakly-first-countable,informal witness,triple-paths.md,,,
+585,~kc-space,semi-hausdorff,weak-hausdorff,informal witness,triple-compact.md,,,
+586,abelian-homeomorphism-group,open-orbits,~radial,open,,,TBE-OP-11388,10
+587,compact-open-basis,~countable-dimensional,semiregular,open,,,TBE-OP-11389,10
+588,completely-normal,has-cut-point,~semiregular,informal witness,triple-cut-points.md,,,
+589,cut-point-space,~rationally-acyclic,weakly-locally-contractible,informal witness,triple-paths.md,,,
+590,gdelta-points,strategically-k-menger,~weight-at-most-c,open,,,TBE-OP-11390,10
+591,bihomogeneous,~finite-fundamental-group,torsion-homeomorphism-group,open,,,TBE-OP-11391,10
+592,locally-simply-connected,rothberger,~weakly-locally-contractible,informal witness,triple-homotopy.md,,,
+593,~locally-relatively-compact,scott,subparacompact,impossible,scott-subparacompact-implies-locally-relatively-compact,,,
+594,sigma-compact,~subparacompact,weak-hausdorff,informal witness,triple-compact.md,,,
+595,core-compact,~k3-space,weak-hausdorff,open,,,TBE-OP-11392,10
+596,k1-space,p-space,~weakly-locally-contractible,informal witness,triple-compact.md,,,
+597,cut-point-space,strategically-menger,~trivial-first-homology,informal witness,triple-cut-points.md,,,
+598,nowhere-locally-compact,rationally-acyclic,rothberger,informal witness,triple-homotopy.md,,,
+599,baire,~r0,strongly-locally-homogeneous,open,,,TBE-OP-11393,10
+600,core-compact,~countable-extent,injectively-path-connected,open,,,TBE-OP-11394,10
+601,cut-point-space,omega-rothberger,~sigma-locally-finite-k-network,informal witness,triple-cut-points.md,,,
+602,homogeneous,~quasi-sober,semiregular,open,,,TBE-OP-11395,10
+603,~hemicompact,markov-k-menger,torsion-homeomorphism-group,informal witness,triple-covers.md,,,
+604,~abelian-fundamental-group,has-cut-point,nowhere-locally-compact,informal witness,triple-paths.md,,,
+605,~countable-network,cut-point-space,hereditarily-separable,informal witness,triple-cut-points.md,,,
+606,~markov-k-rothberger,sigma-compact,strategically-k-rothberger,informal witness,triple-covers.md,,,
+607,~markov-k-menger,markov-rothberger,semilocally-contractible,witness,closed-extension(branch-fan),,,
+608,~collectionwise-hausdorff,p-space,subparacompact,impossible,ultraparacompact-implies-strongly-paracompact ultraparacompact-implies-ultranormal ultranormal-implies-normal p-space-subparacompact-implies-ultraparacompact strongly-paracompact-implies-paracompact strongly-collectionwise-normal-implies-collectionwise-normal normal-paracompact-implies-fully-t4 fully-t4-implies-strongly-collectionwise-normal collectionwise-normal-implies-collectionwise-hausdorff,,,
+609,omega-rothberger,~torsion-free-homology,unique-sequential-limits,informal witness,triple-paths.md,,,
+610,~hemicompact,locally-injectively-path-connected,strategically-k-rothberger,open,,,TBE-OP-11396,10
+611,~countable-chain-condition,symmetrizable,weakly-lindelof,open,,,TBE-OP-11397,10
+612,second-category,~sigma-connected,strongly-connected,informal witness,triple-compact.md,,,
+613,gdelta-diagonal,strongly-zero-dimensional,~torsion-free-homology,informal witness,triple-compact.md,,,
+614,gdelta-space,sigma-locally-finite-network,~subparacompact,impossible,gdelta-space-sigma-locally-finite-network-implies-subparacompact,,,
+615,baire,lc,~weakly-locally-contractible,informal witness,triple-homotopy.md,,,
+616,aspherical,dim-at-most-one,~torsion-free-fundamental-group,open,,,TBE-OP-11398,10
+617,fixed-point-property,h-space,~trivial-first-homology,open,,,TBE-OP-11399,10
+618,~countably-metacompact,van-douwen-d-space,weakly-infinite-dimensional,open,,,TBE-OP-11400,10
+619,~normal,pseudonormal,van-douwen-d-space,informal witness,triple-covers.md,,,
+620,~semilocally-simply-connected,torsion-free-fundamental-group,trivial-first-homology,open,,,TBE-OP-11401,10
+621,cut-point-space,locally-arc-connected,~weakly-locally-contractible,informal witness,triple-paths.md,,,
+622,~first-countable,scott,semiregular,informal witness,scott.md,,,
+623,lc-one,shrinking,~strongly-collectionwise-normal,open,,,TBE-OP-11402,10
+624,~aspherical,r0,strategically-rothberger,informal witness,triple-paths.md,,,
+625,has-cut-point,injectively-path-connected,~well-filtered,informal witness,triple-paths.md,,,
+626,normal,pseudocompact,~strongly-collectionwise-normal,informal witness,triple-covers.md,,,
+627,~k1-hausdorff,strongly-kc,weakly-locally-simply-connected,informal witness,triple-compact.md,,,
+628,arc-connected,~countable-pi-character,weakly-first-countable,open,,,TBE-OP-11403,10
+629,h-space,strongly-connected,~torsion-free-fundamental-group,open,,,TBE-OP-11404,10
+630,menger,p-space,~rothberger,impossible,lindelof-p-space-implies-omega-rothberger omega-rothberger-implies-rothberger menger-implies-lindelof,,,
+631,extremally-disconnected,pseudocompact,~weakly-lindelof,open,,,TBE-OP-11405,10
+632,gdelta-diagonal,omega-menger,~weight-at-most-c,open,,,TBE-OP-11406,10
+633,countable-pi-character,~countable-tightness,cut-point-space,informal witness,triple-compact.md,,,
+634,cut-point-space,finitely-generated-homology,~strongly-choquet,informal witness,triple-paths.md,,,
+635,extremally-disconnected,quasi-sober,~trivial-first-homology,open,,,TBE-OP-11407,10
+636,~collectionwise-hausdorff,open-path-components,pseudonormal,informal witness,triple-covers.md,,,
+637,path-connected,~semi-hausdorff,unique-sequential-limits,informal witness,triple-paths.md,,,
+638,euler-characteristic-zero,~markov-menger,rothberger,witness,"product(fork-power, pseudocircle)",,,
+639,cardinality-less-than-c,~finite-fundamental-group,r0,open,,,TBE-OP-11408,10
+640,hereditarily-lindelof,~omega-lindelof,semilocally-contractible,open,,,TBE-OP-11409,10
+641,~limit-point-compact,scott,torsion-homeomorphism-group,informal witness,rigid.md,,,
+642,locally-arc-connected,~locally-hausdorff,subparacompact,informal witness,triple-paths.md,,,
+643,countable-chain-condition,~metacompact,omega-bounded,informal witness,triple-covers.md,,,
+644,k1-hausdorff,~locally-hausdorff,locally-path-connected,informal witness,triple-paths.md,,,
+645,euler-characteristic-zero,~finitely-generated-fundamental-group,trivial-first-homology,witness,icosahedral-ray-cross-three-sphere,,,
+646,countable-pi-character,locally-arc-connected,~well-filtered,informal witness,triple-paths.md,,,
+647,2-markov-menger,euler-characteristic-zero,~sigma-compact,witness,"product(circle-cross-real-projective-plane-paired-cylinders, closed-extension(hofmann-lawson-space))",,,
+648,~para-lindelof,shrinking,van-douwen-d-space,informal witness,triple-covers.md,,,
+649,countable-dense-homogeneous,cut-point-space,~r0,informal witness,triple-cut-points.md,,,
+650,~completely-regular,strongly-locally-homogeneous,torsion-homeomorphism-group,open,,,TBE-OP-11410,10
+651,abelian-homeomorphism-group,euler-characteristic-zero,~t-d,informal witness,triple-paths.md,,,
+652,~k-lindelof,path-connected,strategically-menger,witness,closed-extension(branch-fan),,,
+653,~alpha-2,cut-point-space,weakly-lindelof,informal witness,triple-cut-points.md,,,
+654,arc-connected,has-countable-dispersion-set,~subparacompact,open,,,TBE-OP-11411,10
+655,lc,~weakly-locally-simply-connected,well-filtered,informal witness,triple-homotopy.md,,,
+656,homeomorphism-fixed-point-property,locally-simply-connected,~semilocally-contractible,informal witness,triple-paths.md,,,
+657,k2-hausdorff,~k3-space,locally-compact,open,,,TBE-OP-11412,10
+658,~abelian-homeomorphism-group,cut-point-space,f-space,informal witness,triple-cut-points.md,,,
+659,f-space,symmetrizable,~trivial-first-homology,informal witness,triple-compact.md,,,
+660,core-compact,~countable-pi-character,sigma-locally-finite-k-network,open,,,TBE-OP-11413,10
+661,countable-homeomorphism-group,~frechet-urysohn,weakly-first-countable,informal witness,rigid.md,,,
+662,~countable-dimensional,locally-hausdorff,rothberger,open,,,TBE-OP-11414,10
+663,cut-point-space,semi-hausdorff,~unique-sequential-limits,witness,branching-line,,,
+664,core-compact,semi-hausdorff,~weakly-locally-compact,open,,,TBE-OP-11415,10
+665,gdelta-diagonal,k-rothberger,~metacompact,open,,,TBE-OP-11416,10
+666,~closed-retracts,finite-dimensional,kc-space,open,,,TBE-OP-11417,10
+667,~kc-square,semilocally-contractible,strongly-kc,informal witness,triple-compact.md,,,
+668,compact-open-basis,~finite-fundamental-group,normal,open,,,TBE-OP-11418,10
+669,~alpha-1,locally-arc-connected,weakly-first-countable,open,,,TBE-OP-11419,10
+670,~closed-retracts,fixed-point-property,k3-space,informal witness,triple-fixed-points.md,,,
+671,~gdelta-points,sigma-locally-finite-network,weak-hausdorff,informal witness,triple-compact.md,,,
+672,closed-retracts,lc,~locally-hausdorff,informal witness,triple-paths.md,,,
+673,cut-point-space,~dim-at-most-one,fixed-point-property,informal witness,triple-cut-points.md,,,
+674,~basically-disconnected,countable-spread,f-space,open,,,TBE-OP-11420,10
+675,~closed-retracts,nowhere-locally-compact,semi-hausdorff,informal witness,triple-compact.md,,,
+676,~cozero-complemented,lc,pseudocompact,informal witness,triple-homotopy.md,,,
+677,countable-dense-homogeneous,~strategically-k-menger,strategically-rothberger,witness,"product(either-or, kirch-space)",,,
+678,euler-characteristic-zero,fixed-point-property,~r0,informal witness,triple-fixed-points.md,,,
+679,p-space,sigma-relatively-compact,~strategically-k-rothberger,impossible,p-space-sigma-relatively-compact-implies-markov-k-rothberger markov-k-rothberger-implies-strategically-k-rothberger,,,
+680,~basically-disconnected,finitely-generated-homology,locally-countable,open,,,TBE-OP-11421,10
+681,closed-retracts,rationally-acyclic,~unique-sequential-limits,open,,,TBE-OP-11422,10
+682,~connected,euler-characteristic-zero,extremally-disconnected,open,,,TBE-OP-11423,10
+683,~cardinality-at-most-c,closed-retracts,hereditarily-lindelof,open,,,TBE-OP-11424,10
+684,finitely-generated-homology,locally-connected,~open-path-components,open,,,TBE-OP-11425,10
+685,~k-lindelof,lindelof,scott,open,,,TBE-OP-11426,10
+686,cut-point-space,~markov-k-rothberger,strategically-k-menger,informal witness,triple-covers.md,,,
+687,~fully-t4,kc-square,strongly-paracompact,open,,,TBE-OP-11427,10
+688,euler-characteristic-zero,menger,~strategically-menger,open,,,TBE-OP-11428,10
+689,~k-lindelof,open-path-components,sigma-compact,witness,closed-extension(branch-fan),,,
+690,has-cut-point,locally-injectively-path-connected,omega-rothberger,informal witness,triple-cut-points.md,,,
+691,cardinality-less-than-c,hereditarily-paracompact,~strongly-paracompact,witness,countable-fence-fan,,,
+692,finite-homeomorphism-group,~sigma-compact,strategically-menger,informal witness,triple-covers.md,,,
+693,closed-discrete-continuum,strongly-connected,subparacompact,informal witness,triple-compact.md,,,
+694,k-lindelof,~k-menger,p-space,impossible,lindelof-p-space-implies-k-rothberger k-rothberger-implies-k-menger k-lindelof-implies-lindelof,,,
+695,hereditarily-separable,semi-hausdorff,~weight-at-most-c,open,,,TBE-OP-11429,10
+696,closed-discrete-continuum,cut-point-space,~gdelta-space,informal witness,triple-compact.md,,,
+697,cut-point-space,~frechet-urysohn,sequential,informal witness,triple-cut-points.md,,,
+698,cardinality-2-to-c,~d-space,has-cut-point,witness,"closed-extension(sum(odd-even, continuum-cube))",,,
+699,countable-chain-condition,~density-at-most-c,symmetrizable,informal witness,triple-compact.md,,,
+700,injectively-path-connected,~pseudonormal,scott,informal witness,scott.md,,,
+701,f-space,fixed-point-property,~strongly-connected,informal witness,triple-fixed-points.md,,,
+702,k1-hausdorff,locally-hausdorff,~r1,informal witness,triple-compact.md,,,
+703,gdelta-points,strongly-choquet,~well-filtered,impossible,gdelta-points-strongly-choquet-implies-sober sober-implies-well-filtered,,,
+704,abelian-homeomorphism-group,finitely-many-orbits,~open-components,impossible,abelian-finitely-many-orbits-open-components,,,
+705,~compact-open-basis,hereditarily-paracompact,scott,open,,,TBE-OP-11430,10
+706,cardinality-2-to-c,markov-k-menger,~markov-k-rothberger,informal witness,triple-covers.md,,,
+707,~k2-space,locally-arc-connected,strongly-choquet,witness,cocountable-hedgehog,,,
+708,injectively-path-connected,lc-one,~locally-simply-connected,informal witness,triple-homotopy.md,,,
+709,completely-normal,countable-homeomorphism-group,~strongly-collectionwise-normal,informal witness,rigid.md,,,
+710,~density-at-most-c,hereditarily-lindelof,well-filtered,open,,,TBE-OP-11431,10
+711,countable-homeomorphism-group,semi-hausdorff,~sober,informal witness,triple-paths.md,,,
+712,finite-dimensional,~metacompact,subparacompact,witness,odd-support-bing-h,,,
+713,euler-characteristic-zero,k-lindelof,~omega-menger,informal witness,triple-covers.md,,,
+714,euler-characteristic-zero,~t0,van-douwen-d-space,informal witness,triple-covers.md,,,
+715,~k-rothberger,markov-rothberger,weakly-locally-simply-connected,witness,closed-extension(branch-fan),,,
+716,k-menger,nowhere-locally-compact,~semilocally-simply-connected,informal witness,triple-compact.md,,,
+717,~k-rothberger,markov-k-menger,metacompact,open,,,TBE-OP-11432,10
+718,~k-lindelof,rothberger,semilocally-contractible,witness,closed-extension(branch-fan),,,
+719,arc-connected,~k3-space,rothberger,informal witness,triple-paths.md,,,
+720,finite-dimensional,lc-one,~semilocally-contractible,informal witness,triple-homotopy.md,,,
+721,countable-homeomorphism-group,limit-point-compact,~weakly-lindelof,informal witness,rigid.md,,,
+722,~closed-retracts,injectively-path-connected,unique-sequential-limits,informal witness,triple-paths.md,,,
+723,nowhere-locally-compact,~strongly-collectionwise-normal,weakly-infinite-dimensional,informal witness,triple-covers.md,,,
+724,euler-characteristic-zero,~weakly-locally-contractible,weakly-locally-simply-connected,informal witness,triple-homotopy.md,,,
+725,gdelta-space,meta-lindelof,~metacompact,witness,odd-support-bing-h,,,
+726,~aspherical,dim-at-most-one,k3-space,open,,,TBE-OP-11433,10
+727,arc-connected,k-rothberger,~markov-k-menger,open,,,TBE-OP-11434,10
+728,symmetrizable,~w-space,weakly-locally-simply-connected,open,,,TBE-OP-11435,10
+729,~countable-extent,finite-dimensional,strongly-connected,informal witness,triple-compact.md,,,
+730,~aspherical,strongly-locally-homogeneous,strongly-zero-dimensional,open,,,TBE-OP-11436,10
+731,omega-rothberger,rationally-acyclic,~strategically-k-menger,witness,closed-extension(branch-fan),,,
+732,~open-components,sequential,zero-set-f-space,impossible,zero-set-f-space-implies-f-space sequential-implies-k2-space sequential-implies-pseudoradial f-space-k1-pseudoradial-open-components k2-space-implies-k1-space,,,
+733,has-countable-dispersion-set,k3-space,~torsion-free-homology,open,,,TBE-OP-11437,10
+734,compact-open-basis,sigma-locally-finite-k-network,~w-space,open,,,TBE-OP-11438,10
+735,~density-at-most-c,gdelta-points,omega-menger,open,,,TBE-OP-11439,10
+736,euler-characteristic-zero,~has-closed-point,homeomorphism-fixed-point-property,informal witness,triple-paths.md,,,
+737,euler-characteristic-zero,~markov-k-menger,strategically-rothberger,witness,"product(pseudocircle-cofinite-extension, rationals-closed-extension)",,,
+738,arc-connected,cardinality-2-to-c,countable-spread,informal witness,triple-paths.md,,,
+739,arc-connected,~locally-injectively-path-connected,locally-path-connected,informal witness,triple-paths.md,,,
+740,extremally-disconnected,~markov-k-menger,sigma-compact,witness,closed-extension(branch-fan),,,
+741,~finite-dimensional,locally-countable,pseudonormal,open,,,TBE-OP-11440,10
+742,nowhere-locally-compact,~t-d,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+743,fixed-point-property,locally-arc-connected,~semi-hausdorff,informal witness,triple-paths.md,,,
+744,extremally-disconnected,~finite-fundamental-group,sober,open,,,TBE-OP-11441,10
+745,countably-paracompact,~para-lindelof,sigma-locally-finite-k-network,informal witness,triple-covers.md,,,
+746,locally-injectively-path-connected,rothberger,~sigma-relatively-compact,witness,"product(countable-power-indiscrete-pair, fork-power)",,,
+747,kc-square,lc-one,~tychonoff-space,informal witness,triple-paths.md,,,
+748,2-markov-menger,~k-lindelof,nowhere-locally-compact,informal witness,triple-compact.md,,,
+749,injectively-path-connected,~markov-k-menger,strategically-k-rothberger,open,,,TBE-OP-11442,10
+750,~k3-space,nowhere-locally-compact,symmetrizable,informal witness,triple-compact.md,,,
+751,k2-hausdorff,rothberger,~totally-path-disconnected,informal witness,triple-paths.md,,,
+752,metacompact,r1,~subparacompact,witness,misra-all-pairs-limit,,,
+753,~countable-pi-weight,cut-point-space,separable,informal witness,triple-cut-points.md,,,
+754,nowhere-locally-compact,scott,~unique-path-class,witness,"product(discrete-power-set-reals, countable-power(divisor-topology))",,,
+755,~collectionwise-normal,countable-homeomorphism-group,normal,informal witness,rigid.md,,,
+756,euler-characteristic-zero,finite-homeomorphism-group,~well-filtered,informal witness,triple-paths.md,,,
+757,below-measurable,markov-k-menger,~strategically-k-rothberger,informal witness,triple-covers.md,,,
+758,cut-point-space,pseudoradial,~sequential,informal witness,triple-compact.md,,,
+759,~alpha-1,has-cut-point,open-orbits,informal witness,triple-cut-points.md,,,
+760,~frechet-urysohn,open-orbits,torsion-homeomorphism-group,open,,,TBE-OP-11443,10
+761,abelian-homeomorphism-group,cut-point-space,~sigma-locally-finite-network,informal witness,triple-cut-points.md,,,
+762,k-menger,locally-arc-connected,~markov-k-menger,informal witness,triple-compact.md,,,
+763,contains-beta-nat,density-at-most-c,pseudoradial,witness,sierpinski-continuum-power,,,
+764,collectionwise-hausdorff,cut-point-space,~r1,impossible,t2-implies-r1 collectionwise-hausdorff-t1-implies-t2 cut-point-space-collectionwise-hausdorff-t1,,,
+765,gdelta-diagonal,~hereditarily-lindelof,omega-rothberger,open,,,TBE-OP-11444,10
+766,omega-rothberger,semi-hausdorff,~torsion-free-fundamental-group,informal witness,triple-homotopy.md,,,
+767,~cozero-complemented,f-space,nowhere-locally-compact,open,,,TBE-OP-11445,10
+768,~gdelta-points,symmetrizable,torsion-homeomorphism-group,open,,,TBE-OP-11446,10
+769,collectionwise-normal,lindelof,~strongly-collectionwise-normal,informal witness,triple-covers.md,,,
+770,locally-contractible,~regular,unique-sequential-limits,informal witness,triple-paths.md,,,
+771,k3-space,nowhere-locally-compact,~semi-hausdorff,informal witness,triple-compact.md,,,
+772,euler-characteristic-zero,has-cut-point,~sigma-locally-finite-network,witness,"attached-lines(product(torus, continuum-cube))",,,
+773,cut-point-space,~has-countable-dispersion-set,lindelof,informal witness,triple-compact.md,,,
+774,~closed-retracts,finitely-generated-homology,weak-hausdorff,informal witness,triple-compact.md,,,
+775,lc-one,uniquely-homogeneous,~w-space,open,,,TBE-OP-11447,10
+776,injectively-path-connected,metacompact,~para-lindelof,witness,indiscrete-continuum-prod(real-upper-faces),,,
+777,compact-open-basis,gdelta-diagonal,~totally-path-disconnected,open,,,TBE-OP-11448,10
+778,gdelta-points,~has-countable-dispersion-set,omega-rothberger,open,,,TBE-OP-11449,10
+779,contains-beta-nat,lc-one,~locally-contractible,informal witness,triple-paths.md,,,
+780,~countable-pi-character,cut-point-space,locally-simply-connected,informal witness,triple-cut-points.md,,,
+781,locally-contractible,r0,~well-filtered,witness,cofinite-double-power-set-reals,,,
+782,arc-connected,finite-dimensional,~k2-hausdorff,informal witness,triple-compact.md,,,
+783,sequential,~sigma-compact,strategically-rothberger,open,,,TBE-OP-11450,10
+784,finitely-generated-homology,ultranormal,~weakly-locally-contractible,open,,,TBE-OP-11451,10
+785,kc-space,open-path-components,~semi-hausdorff,informal witness,triple-paths.md,,,
+786,countable-dimensional,strongly-collectionwise-normal,~weakly-infinite-dimensional,open,,,TBE-OP-11452,10
+787,gdelta-space,k2-space,~sequential,impossible,gdelta-space-k2-sequential,,,
+788,hereditarily-paracompact,nowhere-locally-compact,~semiregular,informal witness,triple-covers.md,,,
+789,~gdelta-space,subparacompact,symmetrizable,informal witness,triple-covers.md,,,
+790,scott,~semilocally-contractible,semilocally-simply-connected,informal witness,triple-homotopy.md,,,
+791,~collectionwise-normal,fixed-point-property,pseudonormal,informal witness,triple-fixed-points.md,,,
+792,finitely-generated-homology,~k2-hausdorff,unique-sequential-limits,informal witness,triple-compact.md,,,
+793,~gdelta-space,homogeneous,torsion-homeomorphism-group,open,,,TBE-OP-11453,10
+794,~alpha-1,cut-point-space,zero-set-f-space,informal witness,triple-cut-points.md,,,
+795,scott,~sigma-locally-finite-k-network,sigma-locally-finite-network,open,,,TBE-OP-11454,10
+796,~injectively-path-connected,locally-arc-connected,strongly-connected,informal witness,triple-paths.md,,,
+797,arc-connected,f-space,~k1-space,informal witness,triple-paths.md,,,
+798,abelian-homeomorphism-group,~countable-pi-character,w-space,informal witness,rigid.md,,,
+799,closed-retracts,~countable-dimensional,dim-at-most-one,open,,,TBE-OP-11455,10
+800,r0,rothberger,~semilocally-simply-connected,informal witness,triple-paths.md,,,
+801,~cozero-complemented,locally-simply-connected,menger,open,,,TBE-OP-11456,10
+802,rothberger,~torsion-free-fundamental-group,unique-sequential-limits,informal witness,triple-paths.md,,,
+803,finite-dimensional,~finitely-generated-fundamental-group,finitely-generated-homology,witness,icosahedral-ray,,,
+804,countable-dimensional,scott,~sequential,informal witness,scott.md,,,
+805,finitely-generated-fundamental-group,semilocally-contractible,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+806,~finitely-many-orbits,limit-point-compact,open-orbits,informal witness,orbits.md,,,
+807,~collectionwise-normal,finitely-generated-homology,weakly-infinite-dimensional,informal witness,triple-covers.md,,,
+808,~cardinality-at-most-2-to-c,cut-point-space,density-at-most-c,impossible,cut-point-small-density-cardinality,,,
+809,fixed-point-property,nowhere-locally-compact,~t1,informal witness,triple-fixed-points.md,,,
+810,~finite-fundamental-group,omega-rothberger,strongly-locally-homogeneous,open,,,TBE-OP-11457,10
+811,~sigma-relatively-compact,strategically-k-menger,w-space,impossible,weakly-locally-compact-implies-k1-space w-space-k-menger-weakly-locally-compact k1-strategic-k-menger-sigma-relative strategically-k-menger-implies-k-menger,,,
+812,has-cut-point,~lc,locally-simply-connected,informal witness,triple-paths.md,,,
+813,~countably-paracompact,fixed-point-property,strongly-collectionwise-normal,informal witness,triple-fixed-points.md,,,
+814,countable-spread,~density-at-most-c,nowhere-locally-compact,informal witness,triple-compact.md,,,
+815,cut-point-space,~locally-path-connected,weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+816,abelian-homeomorphism-group,cardinality-2-to-c,~has-closed-point,informal witness,rigid.md,,,
+817,~cardinality-at-most-2-to-c,countable-spread,has-countable-dispersion-set,open,,,TBE-OP-11458,10
+818,bihomogeneous,homeomorphism-fixed-point-property,~unique-sequential-limits,informal witness,triple-fixed-points.md,,,
+819,~coherent,cut-point-space,para-lindelof,informal witness,triple-cut-points.md,,,
+820,hereditarily-lindelof,~k-lindelof,lc-one,witness,closed-extension(branch-fan),,,
+821,euler-characteristic-zero,omega-rothberger,~strategically-k-rothberger,witness,"product(pseudocircle-cofinite-extension, rationals-closed-extension)",,,
+822,has-cut-point,~k2-space,locally-compact,witness,"closed-extension(sum(odd-even, noetherian-mad))",,,
+823,core-compact,k-lindelof,~k1-space,informal witness,triple-covers.md,,,
+824,core-compact,~finitely-many-orbits,nowhere-locally-compact,informal witness,triple-covers.md,,,
+825,~alpha-3,countable-extent,cut-point-space,informal witness,triple-cut-points.md,,,
+826,~closed-retracts,core-compact,k2-hausdorff,open,,,TBE-OP-11459,10
+827,cut-point-space,~markov-rothberger,strongly-connected,informal witness,triple-compact.md,,,
+828,countable-dense-homogeneous,has-cut-point,~semilocally-simply-connected,witness,"attached-lines(product(continuum-cube, hawaiian-earring))",,,
+829,countable-pi-weight,w-space,~weakly-first-countable,open,,,TBE-OP-11460,10
+830,~coherent,k2-hausdorff,sigma-connected,informal witness,triple-compact.md,,,
+831,countable-homeomorphism-group,locally-arc-connected,~quasi-sober,informal witness,triple-paths.md,,,
+832,~countable-homeomorphism-group,cut-point-space,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
+833,finitely-many-orbits,torsion-homeomorphism-group,~weakly-lindelof,informal witness,orbits.md,,,
+834,markov-menger,normal,~sigma-compact,open,,,TBE-OP-11461,10
+835,cardinality-2-to-c,cut-point-space,~k2-hausdorff,informal witness,triple-paths.md,,,
+836,locally-arc-connected,strategically-rothberger,~symmetrizable,informal witness,triple-paths.md,,,
+837,cut-point-space,euler-characteristic-zero,~injectively-path-connected,informal witness,triple-paths.md,,,
+838,k1-space,~sequential,strongly-kc,open,,,TBE-OP-11462,10
+839,~coherent,sigma-locally-finite-network,unique-sequential-limits,impossible,sigma-locally-finite-network-unique-sequential-limits-implies-coherent,,,
+840,countable-spread,~k-rothberger,strategically-k-menger,informal witness,triple-covers.md,,,
+841,k-menger,~strategically-k-rothberger,strategically-rothberger,informal witness,triple-covers.md,,,
+842,~b-space,p-space,scott,informal witness,scott.md,,,
+843,baire,cut-point-space,~pseudoradial,informal witness,triple-compact.md,,,
+844,~collectionwise-normal,shrinking,weakly-locally-compact,open,,,TBE-OP-11463,10
+845,cardinality-2-to-c,gdelta-diagonal,injectively-path-connected,informal witness,triple-compact.md,,,
+846,finite-dimensional,semilocally-contractible,~weakly-locally-contractible,informal witness,triple-paths.md,,,
+847,k-rothberger,locally-arc-connected,~sigma-compact,informal witness,triple-compact.md,,,
+848,abelian-homeomorphism-group,~gdelta-diagonal,symmetrizable,open,,,TBE-OP-11464,10
+849,compact-open-basis,~frechet-urysohn,locally-arc-connected,open,,,TBE-OP-11465,10
+850,collectionwise-hausdorff,markov-k-menger,~sigma-compact,informal witness,triple-covers.md,,,
+851,~k-lindelof,locally-path-connected,markov-menger,witness,closed-extension(branch-fan),,,
+852,hereditarily-lindelof,~metacompact,symmetrizable,informal witness,triple-covers.md,,,
+853,lc-one,~sober,unique-sequential-limits,informal witness,triple-paths.md,,,
+854,completely-normal,euler-characteristic-zero,~hereditarily-collectionwise-normal,open,,,TBE-OP-11466,10
+855,cut-point-space,meta-lindelof,~van-douwen-d-space,conditional candidate,triple-cut-points.md,ch,TBE-OP-11467,10
+856,~gdelta-diagonal,k3-space,sigma-locally-finite-k-network,informal witness,triple-compact.md,,,
+857,basically-disconnected,gdelta-diagonal,~torsion-free-fundamental-group,informal witness,triple-compact.md,,,
+858,arc-connected,~closed-retracts,countable-homeomorphism-group,informal witness,triple-paths.md,,,
+859,dim-at-most-one,locally-arc-connected,~semiregular,informal witness,triple-homotopy.md,,,
+860,lc,~locally-simply-connected,nowhere-locally-compact,informal witness,triple-homotopy.md,,,
+861,euler-characteristic-zero,~locally-contractible,locally-simply-connected,informal witness,triple-homotopy.md,,,
+862,cut-point-space,pseudonormal,~strongly-collectionwise-normal,informal witness,triple-cut-points.md,,,
+863,arc-connected,k-omega-1-space,~strongly-paracompact,informal witness,triple-compact.md,,,
+864,compact-open-basis,semi-hausdorff,~strongly-choquet,open,,,TBE-OP-11468,10
+865,~collectionwise-normal,completely-normal,lc-one,informal witness,triple-homotopy.md,,,
+866,gdelta-points,strongly-connected,~trivial-first-homology,informal witness,triple-compact.md,,,
+867,locally-arc-connected,~locally-contractible,omega-rothberger,informal witness,triple-paths.md,,,
+868,~countable-extent,dim-at-most-one,pseudocompact,informal witness,triple-compact.md,,,
+869,abelian-homeomorphism-group,open-orbits,~sequential,open,,,TBE-OP-11469,10
+870,locally-hausdorff,strongly-connected,~unique-sequential-limits,informal witness,triple-compact.md,,,
+871,gdelta-points,k-rothberger,~weight-at-most-c,open,,,TBE-OP-11470,10
+872,has-cut-point,~has-isolated-point,scott,informal witness,triple-cut-points.md,,,
+873,countably-paracompact,k-menger,~k-rothberger,open,,,TBE-OP-11471,10
+874,arc-connected,basically-disconnected,~countable-extent,informal witness,triple-paths.md,,,
+875,cardinality-2-to-c,~k-lindelof,omega-rothberger,informal witness,triple-compact.md,,,
+876,~gdelta-points,semi-hausdorff,weakly-first-countable,open,,,TBE-OP-11472,10
+877,~basically-disconnected,countable-chain-condition,zero-set-f-space,open,,,TBE-OP-11473,10
+878,finite-dimensional,locally-countable,~strongly-zero-dimensional,open,,,TBE-OP-11474,10
+879,cgwh,~locally-hausdorff,open-path-components,informal witness,triple-compact.md,,,
+880,closed-retracts,rothberger,~torsion-free-homology,informal witness,triple-paths.md,,,
+881,arc-connected,cut-point-space,~locally-hausdorff,informal witness,triple-paths.md,,,
+882,~countable-network,k-omega-1-space,nowhere-locally-compact,informal witness,triple-compact.md,,,
+883,collectionwise-hausdorff,lc-one,~weakly-locally-simply-connected,open,,,TBE-OP-11475,10
+884,~aspherical,has-countable-dispersion-set,locally-injectively-path-connected,open,,,TBE-OP-11476,10
+885,has-cut-point,meta-lindelof,~para-lindelof,informal witness,triple-covers.md,,,
+886,~k-lindelof,sigma-connected,sigma-relatively-compact,witness,closed-extension(branch-fan),,,
+887,closed-retracts,extremally-disconnected,~totally-path-disconnected,open,,,TBE-OP-11477,10
+888,locally-arc-connected,trivial-first-homology,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+889,strategically-rothberger,t1,~torsion-free-homology,informal witness,triple-paths.md,,,
+890,rationally-acyclic,semiregular,~weakly-locally-simply-connected,informal witness,triple-paths.md,,,
+891,countable-dimensional,~r0,strongly-locally-homogeneous,open,,,TBE-OP-11478,10
+892,~locally-connected,open-orbits,semilocally-contractible,open,,,TBE-OP-11479,10
+893,homeomorphism-fixed-point-property,lc,~weakly-locally-contractible,informal witness,triple-homotopy.md,,,
+894,k2-hausdorff,semi-hausdorff,~weak-hausdorff,informal witness,triple-paths.md,,,
+895,~completely-regular,kc-space,lc,informal witness,triple-paths.md,,,
+896,semi-hausdorff,semilocally-contractible,~well-filtered,informal witness,triple-paths.md,,,
+897,abelian-homeomorphism-group,~hemicompact,markov-k-menger,informal witness,triple-covers.md,,,
+898,abelian-homeomorphism-group,injectively-path-connected,~t0,informal witness,triple-paths.md,,,
+899,~countably-metacompact,cut-point-space,pseudocompact,informal witness,triple-cut-points.md,,,
+900,has-countable-dispersion-set,locally-arc-connected,~torsion-free-fundamental-group,open,,,TBE-OP-11480,10
+901,~cardinality-less-than-2-to-c,locally-countable,weight-at-most-c,impossible,locally-countable-weight-at-most-c-implies-cardinality-at-most-c at-most-c-implies-less-than-2-to-c,,,
+902,k3-space,rothberger,~trivial-first-homology,open,,,TBE-OP-11481,10
+903,lc-one,~markov-k-menger,markov-rothberger,witness,closed-extension(branch-fan),,,
+904,~markov-rothberger,scott,strategically-k-menger,informal witness,other-witnesses.md,,,
+905,2-markov-menger,limit-point-compact,~markov-menger,informal witness,triple-covers.md,,,
+906,euler-characteristic-zero,has-isolated-point,locally-injectively-path-connected,informal witness,triple-paths.md,,,
+907,~density-at-most-c,sigma-locally-finite-network,weakly-lindelof,informal witness,triple-compact.md,,,
+908,has-cut-point,injectively-path-connected,strategically-rothberger,informal witness,triple-cut-points.md,,,
+909,~gdelta-points,locally-arc-connected,well-based,impossible,well-based-r0-open-path-components-implies-first-countable first-countable-t1-implies-gdelta-points t1-implies-r0 locally-path-connected-implies-open-path-components locally-injectively-path-connected-implies-locally-path-connected locally-arc-connected-implies-locally-injectively-path-connected locally-arc-connected-implies-t1,,,
+910,compact-open-basis,strongly-collectionwise-normal,~ultranormal,informal witness,triple-covers.md,,,
+911,bihomogeneous,~semi-hausdorff,sober,informal witness,triple-compact.md,,,
+912,scott,w-space,~well-based,informal witness,scott.md,,,
+913,~alexandrov,cut-point-space,has-isolated-point,informal witness,triple-cut-points.md,,,
+914,~finitely-generated-homology,unique-path-class,well-filtered,witness,moore-ray,,,
+915,semilocally-contractible,shrinking,~strongly-collectionwise-normal,open,,,TBE-OP-11482,10
+916,~k-lindelof,menger,torsion-homeomorphism-group,informal witness,triple-covers.md,,,
+917,~extremally-disconnected,open-orbits,scott,informal witness,orbits.md,,,
+918,gdelta-points,hereditarily-paracompact,~subparacompact,open,,,TBE-OP-11483,10
+919,finitely-generated-homology,markov-rothberger,~strategically-k-menger,witness,closed-extension(branch-fan),,,
+920,arc-connected,quasi-sober,~semi-hausdorff,informal witness,triple-paths.md,,,
+921,has-isolated-point,lc-one,~weakly-locally-contractible,informal witness,triple-homotopy.md,,,
+922,~collectionwise-hausdorff,nowhere-locally-compact,strongly-paracompact,informal witness,triple-covers.md,,,
+923,locally-path-connected,p-space,~semilocally-contractible,informal witness,triple-paths.md,,,
+924,contains-beta-nat,~markov-k-menger,omega-rothberger,witness,"sum(branch-fan, sierpinski-continuum-power)",,,
+925,~countable-extent,fixed-point-property,locally-relatively-compact,informal witness,triple-fixed-points.md,,,
+926,k1-space,~k2-space,r1,impossible,k1-space-r1-implies-k2-space,,,
+927,abelian-fundamental-group,~finitely-generated-fundamental-group,torsion-homeomorphism-group,informal witness,rigid.md,,,
+928,locally-hausdorff,~punctiform,strategically-rothberger,open,,,TBE-OP-11484,10
+929,~collectionwise-hausdorff,open-components,weakly-infinite-dimensional,informal witness,triple-covers.md,,,
+930,~cardinality-less-than-2-to-c,gdelta-diagonal,strongly-connected,informal witness,triple-compact.md,,,
+931,~countable-chain-condition,open-orbits,rothberger,witness,cofinite-refinement(lex-finitely-supported-integer-functions),,,
+932,hereditarily-lindelof,~omega-lindelof,weakly-locally-simply-connected,informal witness,triple-compact.md,,,
+933,cut-point-space,hereditarily-lindelof,~weight-at-most-c,informal witness,triple-cut-points.md,,,
+934,~cardinality-at-most-2-to-c,locally-arc-connected,separable,informal witness,triple-paths.md,,,
+935,arc-connected,~compact-open-basis,strategically-rothberger,informal witness,triple-paths.md,,,
+936,arc-connected,closed-retracts,~coherent,open,,,TBE-OP-11485,10
+937,bihomogeneous,finite-dimensional,~semiregular,informal witness,triple-compact.md,,,
+938,contains-beta-nat,has-cut-point,~homeomorphism-fixed-point-property,informal witness,triple-cut-points.md,,,
+939,finitely-many-orbits,fixed-point-property,~t-d,informal witness,triple-fixed-points.md,,,
+940,hereditarily-collectionwise-normal,~subparacompact,van-douwen-d-space,open,,,TBE-OP-11486,10
+941,~kc-space,torsion-homeomorphism-group,weak-hausdorff,open,,,TBE-OP-11487,10
+942,collectionwise-normal,~completely-normal-hausdorff,cut-point-space,informal witness,triple-cut-points.md,,,
+943,~alpha-1,countable-pi-character,strongly-locally-homogeneous,open,,,TBE-OP-11488,10
+944,extremally-disconnected,locally-arc-connected,~open-orbits,informal witness,triple-paths.md,,,
+945,dim-at-most-one,~metacompact,submetacompact,witness,odd-support-bing-h,,,
+946,has-cut-point,locally-countable,~weakly-lindelof,informal witness,triple-cut-points.md,,,
+947,~cardinality-at-most-2-to-c,has-cut-point,weight-at-most-c,informal witness,triple-cut-points.md,,,
+948,cut-point-space,r0,~semi-hausdorff,impossible,cut-point-space-t1-semi-hausdorff r0-t0-implies-t1 d-space-implies-t0 cut-point-space-implies-d-space,,,
+949,cgwh,finitely-generated-homology,~r1,informal witness,triple-compact.md,,,
+950,~locally-relatively-compact,weak-hausdorff,weakly-locally-compact,informal witness,triple-compact.md,,,
+951,~k-lindelof,lc,omega-lindelof,witness,closed-extension(branch-fan),,,
+952,p-space,strategically-k-menger,~strategically-rothberger,impossible,strategically-k-menger-implies-strategically-menger strategically-menger-implies-menger menger-implies-lindelof lindelof-p-space-implies-omega-rothberger omega-rothberger-implies-rothberger rothberger-strategically-menger-implies-strategically-rothberger,,,
+953,~meta-lindelof,normal,van-douwen-d-space,informal witness,triple-covers.md,,,
+954,countable-spread,kc-space,~strongly-kc,conditional candidate,triple-compact.md,diamond,TBE-OP-11489,10
+955,~alpha-3,k3-space,weakly-first-countable,open,,,TBE-OP-11490,10
+956,locally-injectively-path-connected,~strongly-collectionwise-normal,ultranormal,impossible,open-components-ultranormal-implies-strongly-collectionwise-normal open-path-components-implies-open-components locally-path-connected-implies-open-path-components locally-injectively-path-connected-implies-locally-path-connected,,,
+957,cut-point-space,limit-point-compact,~sequentially-compact,informal witness,triple-cut-points.md,,,
+958,countable-pi-weight,open-orbits,~weight-at-most-c,informal witness,orbits.md,,,
+959,~density-at-most-c,gdelta-diagonal,pseudocompact,informal witness,triple-compact.md,,,
+960,r0,strategically-rothberger,~trivial-first-homology,informal witness,triple-paths.md,,,
+961,~countable-tightness,gdelta-diagonal,lc-one,informal witness,triple-compact.md,,,
+962,~closed-retracts,coherent,locally-arc-connected,informal witness,triple-paths.md,,,
+963,abelian-homeomorphism-group,k2-hausdorff,~well-filtered,open,,,TBE-OP-11491,10
+964,~locally-contractible,locally-path-connected,uniquely-homogeneous,open,,,TBE-OP-11492,10
+965,cgwh,k-menger,~subparacompact,informal witness,triple-compact.md,,,
+966,~countable-chain-condition,scott,torsion-homeomorphism-group,informal witness,rigid.md,,,
+967,omega-rothberger,subparacompact,~torsion-free-homology,informal witness,triple-homotopy.md,,,
+968,cardinality-2-to-c,hereditarily-lindelof,~menger,witness,"sum(real-power, cofinite-power-set-reals)",,,
+969,countably-paracompact,strategically-k-menger,~strategically-k-rothberger,impossible,countably-paracompact-strategic-k-menger-strategic-k-rothberger,,,
+970,compact-open-basis,~locally-relatively-compact,unique-sequential-limits,open,,,TBE-OP-11493,10
+971,~countable-chain-condition,cut-point-space,has-countable-dispersion-set,informal witness,triple-cut-points.md,,,
+972,~countable-pi-character,k3-space,symmetrizable,informal witness,triple-compact.md,,,
+973,gdelta-space,~separable,strongly-connected,informal witness,triple-compact.md,,,
+974,locally-arc-connected,~semilocally-contractible,strongly-zero-dimensional,open,,,TBE-OP-11494,10
+975,~alpha-1-5,basically-disconnected,strongly-locally-homogeneous,open,,,TBE-OP-11495,10
+976,countable-chain-condition,normal,~strongly-collectionwise-normal,informal witness,triple-covers.md,,,
+977,has-cut-point,k3-space,~sober,informal witness,triple-cut-points.md,,,
+978,bihomogeneous,~regular,semiregular,informal witness,triple-compact.md,,,
+979,semi-hausdorff,strategically-k-rothberger,~subparacompact,informal witness,triple-compact.md,,,
+980,aspherical,cardinality-less-than-c,~torsion-free-homology,informal witness,triple-homotopy.md,,,
+981,arc-connected,~hereditarily-paracompact,omega-rothberger,informal witness,triple-paths.md,,,
+982,aspherical,menger,~torsion-free-fundamental-group,informal witness,triple-homotopy.md,,,
+983,cut-point-space,~gdelta-points,h-space,informal witness,triple-cut-points.md,,,
+984,~gdelta-points,lc-one,strongly-kc,informal witness,triple-paths.md,,,
+985,~markov-rothberger,p-space,sigma-compact,impossible,p-space-sigma-relatively-compact-implies-markov-rothberger sigma-compact-implies-sigma-relatively-compact,,,
+986,compact-open-homeo-group,nowhere-locally-compact,~r0,informal witness,triple-paths.md,,,
+987,finitely-generated-homology,~k-lindelof,omega-menger,witness,closed-extension(branch-fan),,,
+988,gdelta-diagonal,~separable,sigma-compact,impossible,sigma-relative-diagonal-countable-network sigma-compact-implies-sigma-relatively-compact hereditarily-separable-implies-separable countable-network-implies-hereditarily-separable,,,
+989,~cardinality-at-most-2-to-c,k3-space,strongly-connected,informal witness,triple-compact.md,,,
+990,~collectionwise-hausdorff,finite-dimensional,uniquely-homogeneous,open,,,TBE-OP-11496,10
+991,normal,omega-bounded,~shrinking,open,,,TBE-OP-11497,10
+992,cut-point-space,~finite-fundamental-group,trivial-first-homology,informal witness,triple-paths.md,,,
+993,~cozero-complemented,k-lindelof,lc-one,informal witness,triple-homotopy.md,,,
+994,finitely-generated-homology,lc,~weakly-locally-simply-connected,informal witness,triple-homotopy.md,,,
+995,core-compact,k3-space,~locally-compact,open,,,TBE-OP-11498,10
+996,~k-rothberger,semilocally-contractible,strategically-rothberger,witness,closed-extension(branch-fan),,,
+997,~basically-disconnected,f-space,rothberger,open,,,TBE-OP-11499,10
+998,dim-at-most-one,gdelta-points,~torsion-free-homology,open,,,TBE-OP-11500,10
+999,~coherent,locally-connected,weak-hausdorff,informal witness,triple-compact.md,,,
+1000,~semi-hausdorff,semilocally-contractible,weak-hausdorff,informal witness,triple-paths.md,,,

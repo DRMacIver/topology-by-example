@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0286
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.GammaPair.not_gamma_rothberger_product_of_ch"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 90
+notes: >-
+  Under CH use the pair adapted from Miller, Tsaban and Zdomskyy, Theorems 3.2
+  and 4.2. One γ-set and a second Rothberger set (also a γ-set) have a product
+  which fails the Menger property and hence is not Rothberger.

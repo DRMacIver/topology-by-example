@@ -1,10 +1,9 @@
 \chapter{Constructions and Examples}
 \label{chap:atlas}
 
-To realise the \CwCandCount\ allowed combinations of properties, this chapter combines
-constructions on CW-complexes, with their effect on the properties, with a list of compact
-connected CW-complexes serving as examples. Each statement in this chapter has a complete
-Lean~4 proof using only Lean's standard axioms.
+The examples in \Cref{app:zfc} realise \CwZfcCount\ of the \CwCandCount\ candidate profiles.
+Two useful operations are taking products and attaching an interval. The latter can change
+the action of the homeomorphism group while preserving the homotopy type.
 
 \section{Whitehead's Product Theorem and Homotopy--Homology Transfers}
 
@@ -99,3 +98,329 @@ of its orbit set. Attaching the oscillating cylinder instead retains the same
 homotopy type and again forces a fixed point for every homeomorphism, but now
 the orbit set is infinite. Both attachments still allow fixed-point-free
 continuous maps obtained by retracting to the torus and translating there.
+
+\section{Acyclic factors and four ways to change the symmetries}
+\label{sec:acyclic-products}
+
+Let $K$ denote the acyclic binary icosahedral complex, and put $W=K\vee K$.
+Let $A$ be the acyclic order complex on 84 vertices with Higman fundamental
+group. Its numbers of simplices, starting with the vertices, are
+$84,515,781,437,88$. The four positive-degree integral boundary matrices
+have ranks $83,432,349,88$ respectively, with all nonzero Smith entries
+equal to one. Collapsing a maximal tree in the edge presentation and
+eliminating generators by the triangle relations gives
+\[
+ \pi_1(A)=\langle x_i\ (i\in\Z/4)\mid
+ x_{i+1}x_i x_{i+1}^{-1}=x_i^2\rangle .
+\]
+This group is infinite, nonabelian and torsion-free. Indeed the first two
+relations amalgamate two copies of the group
+$\langle u,v\mid vuv^{-1}=u^2\rangle$ over the shared infinite cyclic
+subgroup. In this amalgam $x_0$ and $x_2$ freely generate, by normal form.
+The last two relations give a second amalgam with the same free subgroup.
+Amalgamating along it gives the displayed group. Finite-order elements
+are conjugate into vertex groups, first in these amalgams and then in
+the ascending HNN extension of $\Z$ defining each two-generator group.
+
+Write $R=\mathbb{RP}^2$, $T=\Sigma R$ and $P=\mathbb{CP}^2$.
+The factor $T$ is simply connected and has just one nonzero reduced
+integral homology group, $\Z/2$ in degree two. In particular passing
+from $A$ to $A\times T$ introduces torsion while preserving rational
+acyclicity and the fundamental group. Multiplication by $S^2$ gives
+Euler characteristic two, and multiplication by $S^3$ gives zero.
+
+\begin{table}[htbp]
+\centering
+\caption{Thirty-one profiles from products with acyclic factors.
+An arc or one oscillating cylinder is attached at a vertex $v$ of $Y$.
+For a pair, identify the left base endpoints with $(v,0)$ and $(v,1)$
+in the prism over $Y$.}
+\label{tab:acyclic-products}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Products $Y$ & Constructions & Profiles \\
+\midrule
+$B\times S^n$, $B=A,A\times T$, $n=2,3$ & All four & 16 \\
+$B\times P$, $B=A,A\times T$ & Arc or one cylinder & 4 \\
+$A\times T,\ K\times R,\ K\times T$ & Prism or one cylinder & 6 \\
+$K\times S^1$ & Arc & 1 \\
+$W\times T\times S^n$, $n=2,3$ & Arc & 2 \\
+$W\times R\times P,\ W\times T\times P$ & Arc & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first line of \Cref{tab:acyclic-products} the sphere is a retract.
+Its antipodal map supplies a fixed-point-free continuous map in each
+case. Nevertheless the two decisions about homeomorphisms are independent.
+
+\begin{itemize}
+\item The prism $Y\times[0,1]$ and the space with an arc have finitely
+many orbits. Each factor admits a finite triangulation. After subdividing
+at the marked coordinate, homeomorphisms fixing the vertex act transitively
+within each open simplex, by coning and extending over cofaces.
+An oscillating cylinder gives infinitely many orbits, even in the pair.
+The gluing points are exactly the cut points in these cylinder attachments.
+Any homeomorphism taking one non-gluing point of a cylinder to another
+point of that cylinder preserves the cylinder, as is seen by deleting
+its gluing point and then taking the closure of the corresponding component.
+\item An arc or a single cylinder forces every homeomorphism to fix the
+gluing point. For the prism, with or without the pair of cylinders, choose
+a continuous family $g_s$ of homeomorphisms of the sphere with $g_0$ fixing
+the marked coordinate and $g_1$ antipodal. On $S^2$ rotate through $\pi s$
+in a plane containing that direction and negate the orthogonal coordinate.
+On $S^3\subset\mathbb C^2$ multiply by $e^{i\pi s}$. Acting trivially on
+the other factors, the map
+\[
+ (y,t)\longmapsto (g_{1-|2t-1|}(y),1-t)
+\]
+exchanges the marked ends and extends by exchanging the two cylinders.
+A fixed point would lie at height $1/2$, where $g_1$ has none.
+\end{itemize}
+
+The rationally acyclic products in the third line give Lefschetz number
+one. In the lines involving $P$ the rational cohomology ring is
+$\Q[u]/(u^3)$ with $|u|=2$, even after the attachments. A self-map sending
+$u$ to $du$ has Lefschetz number $1+d+d^2>0$. This proves the fixed-point
+property in each of those cases.
+
+To distinguish the lines, the $A$ products have infinite torsion-free
+fundamental group. The two $K$ products in the third line have finite
+fundamental group, and the last three lines have infinite fundamental
+group with torsion. In those last lines the circle contributes free first
+homology, $R$ contributes torsion in degree one and $T$ contributes torsion
+in degree two. The fixed-point property separates the products with $P$
+from those with a sphere. Within each line, finiteness of the fundamental
+group, vanishing of the Euler characteristic, the two tests for integral
+homology and the two decisions about homeomorphisms separate the choices.
+
+\section{Torsion in the group and in homology}
+
+Let $L=S^1\vee S^2$. With $K$ and $T$ as in \Cref{sec:acyclic-products},
+consider the four bases below. The group $G$ is binary icosahedral.
+\begin{center}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+$B$ & $\pi_1(B)$ & $H_1(B;\Z)$ & Torsion in $H_*(B;\Z)$ \\
+\midrule
+$L$ & $\Z$ & $\Z$ & No \\
+$L\times T$ & $\Z$ & $\Z$ & Yes \\
+$M$ & $\Z\times\Z/2$ & $\Z\times\Z/2$ & Yes \\
+$L\vee K$ & $\Z*G$ & $\Z$ & No \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $M$ is the order complex of a poset on $0,\ldots,27$. In order from
+$5$ to $27$, the sets of immediate predecessors are as follows. We write
+$01$ for $\{0,1\}$ and use commas inside braces for larger labels.
+\[
+\begin{array}{l}
+01,\ 03,\ 03,\ 12,\ 23,\ 23,\ 24,\ 24,\ 14,\ 14,\ 34,\ 34,\ 012,\\
+\{8,12,13\},\ \{9,11,15\},\ \{10,11,16\},\ \{12,14,17\},\\
+\{5,6,13,15\},\ \{5,7,14,15\},\ \{8,9,14,16\},\\
+\{6,13,16,17\},\ \{7,14,16,17\},\ \{10,13,15,17\}.
+\end{array}
+\]
+Take the breadth-first tree of the comparability graph from $0$, visiting
+neighbours in increasing order. Set its edge labels equal to the identity
+and write $a=g_{2,8}$ and $b=g_{3,7}$. Repeatedly solve the triangle
+equations $g_{ij}g_{jk}=g_{ik}$ whenever two labels are known, scanning
+in lexicographic order. This labels all 103 edges. The only nontrivial
+relators after cyclic reduction come from $(4,11,19)$ and $(4,16,26)$
+and are $b^{-1}a^{-1}b^{-3}a^{-1}$ and $ab^{-1}a^{-1}b$. Thus $b$ and
+$ab^2$ commute and the latter has order two, with no further relations.
+
+The other three lines follow by van Kampen, abelianisation and the homology
+of a wedge or product. In particular $T$ contributes torsion in degree two
+while $G$ contributes none to the abelianisation. Each base has Euler
+characteristic one, by the wedge and product formulae and the count
+$28-103+76=1$ for $M$.
+
+Now take $B\times S^2$ and make each of the four modifications of
+\Cref{sec:acyclic-products}. The sphere is a retract, so the fixed-point
+property fails. The Euler characteristic is two, and the tests in the
+table are unchanged. The four choices of the pair
+$(\mathrm{FinO},\mathrm{HFPP})$ therefore give sixteen distinct profiles.
+
+\section{An octahedron in the universal cover}
+
+The acyclic complex $A$ of \Cref{sec:acyclic-products} has an infinite,
+torsion-free fundamental group. These facts leave its asphericity
+undecided. We can detect a sphere by passing to its universal cover.
+
+The vertices are numbered from $0$ to $83$. The first 25 are minimal.
+The table lists the immediate predecessors of each remaining vertex.
+\begin{center}\footnotesize
+\begin{tabular}{@{}rllrl@{}}
+\toprule
+$v$ & Predecessors & \qquad & $v$ & Predecessors \\
+\midrule
+25 & $ 0,24 $ & & 54 & $ 20,23 $ \\
+26 & $ 2,14 $ & & 55 & $ 20,24 $ \\
+27 & $ 1,16 $ & & 56 & $ 21,23 $ \\
+28 & $ 8,24 $ & & 57 & $ 22,23 $ \\
+29 & $ 10,17 $ & & 58 & $ 21,23 $ \\
+30 & $ 12,14 $ & & 59 & $ 22,23 $ \\
+31 & $ 11,15 $ & & 60 & $ 20,24 $ \\
+32 & $ 13,15 $ & & 61 & $ 21,22,24 $ \\
+33 & $ 11,17 $ & & 62 & $ 55,60 $ \\
+34 & $ 12,17 $ & & 63 & $ 6,9,52 $ \\
+35 & $ 13,17 $ & & 64 & $ 0,10,51,52 $ \\
+36 & $ 11,24 $ & & 65 & $ 56,57,58,59 $ \\
+37 & $ 0,3,16 $ & & 66 & $ 49,50,52,55 $ \\
+38 & $ 4,5,16 $ & & 67 & $ 48,52,53,56 $ \\
+39 & $ 1,11,12 $ & & 68 & $ 12,48,51,53,59 $ \\
+40 & $ 9,12,13 $ & & 69 & $ 15,52,53,57,58 $ \\
+41 & $ 3,4,9 $ & & 70 & $ 7,16,49,50,51,60 $ \\
+42 & $ 2,5,17 $ & & 71 & $ 54,55,56,57,61 $ \\
+43 & $ 1,10,15 $ & & 72 & $ 54,58,59,60,61 $ \\
+44 & $ 11,13,14 $ & & 73 & $ 62,65,71,72 $ \\
+45 & $ 3,5,6,8 $ & & 74 & $ 62,65,66,67,68,69,70 $ \\
+46 & $ 2,4,7,13 $ & & 75 & $ 25,28,37,41,43,47,63,69 $ \\
+47 & $ 7,8,10,14 $ & & 76 & $ 27,29,30,33,43,44,68,70 $ \\
+48 & $ 18,23 $ & & 77 & $ 26,31,32,34,36,40,42,47,70 $ \\
+49 & $ 18,20 $ & & 78 & $ 6,72 $ \\
+50 & $ 19,24 $ & & 79 & $ 8,72 $ \\
+51 & $ 18,19 $ & & 80 & $ 9,14,15,16,17,71,72 $ \\
+52 & $ 18,19 $ & & 81 & $ 35,38,41,42,44,47,63,78,79 $ \\
+53 & $ 19,21,22 $ & & 82 & $ 25,27,29,31,39,40,41,42,44,45,46,47,64,67,68,69,78,80 $ \\
+83 & \multicolumn{4}{l}{$26,28,30,32,33,34,35,36,37,38,39,43,45,46,63,64,66,70,79,80$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take the breadth-first tree from
+vertex $56$, ordering neighbours increasingly. Label tree edges by $1$
+and put
+\[
+ (g_{45,83},g_{46,83},g_{11,83},g_{18,83})=(x_0,x_1,x_2^{-1},x_3).
+\]
+Scan triangles in lexicographic order, using $g_{ij}g_{jk}=g_{ik}$
+to label a third edge immediately whenever two labels are known. After
+nine scans all edges are labelled. Among chains $a<b<c<d$, the initial
+label $g_{ab}$ is trivial in 425 cases. In the other twelve, $(a,b)$
+is $(20,49)$ or $(24,50)$ and the label is $t=x_3^{-1}$.
+
+Take the octahedron with opposite pairs $(20,24),(55,60),(62,80)$.
+The edge labels on it are trivial. Over $\mathbb F_3$ take one variable
+$u_{abc}$ per triangle and impose a row for each tetrahedron,
+\[
+ \epsilon_{ab}u_{bcd}-u_{acd}+u_{abd}-u_{abc}=0,
+ \qquad \epsilon_{ab}=
+ \begin{cases}
+ -1 & \text{if }g_{ab}=t,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+The matrix has rank 348 by elimination modulo three. Adjoining the eight
+coordinate rows of the octahedron raises the rank to 356. Thus we can
+give $u$ value one on $(24,60,80)$ and zero on the other seven faces.
+
+Lift the sphere. The labels integrate on the universal cover to vertex
+values $q$, with $q(\tilde b)=q(\tilde a)g_{ab}$. This follows by
+simple connectivity and the triangle relations. Start with $q=1$ at
+the lift of $55$ in the sphere. Since $t$ has infinite order, setting
+$w(t^n)=(-1)^n$ and $w(g)=0$ off $\langle t\rangle$ gives a function
+with $w(gt)=-w(g)$. Then $w(q(\tilde a))u_{abc}$ on each lifted
+triangle is a cocycle by the tetrahedron equations. Its value on the
+lifted sphere is $\pm1$. Thus the universal cover has nonzero second
+homology and $A$ is not aspherical.
+
+Use $A$ itself and its prism with one oscillating cylinder attached at a
+vertex. These have the same homotopy type and both have the fixed-point
+property by acyclicity. The first has finitely many homeomorphism orbits
+by triangulation. The second has infinitely many by the cut point argument
+of \Cref{sec:acyclic-products}, since the prism has no cut point.
+
+\section{An aspherical product with torsion in homology}
+
+Give a torus the product cellulation of a four-edge circle and a two-edge
+circle. Divide by the simultaneous half-turn in the first circle and
+reflection fixing the two vertices in the second. The result is a Klein
+bottle, with a cellulation by four rectangles. Subdivide barycentrically
+and wedge a circle to it at a vertex. Call the resulting complex $D$.
+It is aspherical. Its universal cover is a tree of planes and lines joined
+at points. Each finite subtree gives a contractible union, and the image
+of a sphere lies in such a union by local finiteness and compactness.
+The Klein bottle contributes a summand of order two in first homology,
+by abelianising $\langle a,b\mid aba^{-1}=b^{-1}\rangle$.
+
+Let $\Theta$ be the theta graph with branch vertices $p,q$. Both $D$ and
+$\Theta$ have Euler characteristic $-1$. Thus $Y=D\times\Theta$ has
+Euler characteristic one. It is aspherical, with torsion in homology
+and an infinite nonabelian fundamental group. Cycling the three edges
+of $\Theta$ and interchanging $p$ and $q$ gives a homeomorphism without
+fixed points.
+
+As in \Cref{sec:acyclic-products}, attach an arc or one oscillating
+cylinder, or take the prism with or without two oscillating cylinders.
+In the paired case use $(v,p,0)$ and $(v,q,1)$, where $v$ is a vertex
+of $D$. The graph symmetry combined with reflection in the interval
+exchanges these points, so extends by interchanging the cylinders.
+This gives all four combinations of $\mathrm{FinO}$ and $\mathrm{HFPP}$,
+with FPP false throughout since the graph is a retract.
+
+\section{Completing the acyclic cases}
+
+A second finite complex $E$ has the same homology and fundamental group
+as $A$ but is aspherical. It is convenient to describe the construction
+before the subdivision into simplices.
+
+Write $C$ for the face order of a four-edge circle. Its vertices are $c_i$
+and the edge $d_i$ joins $c_i$ to $c_{i+1}$, with indices modulo four.
+Let $J$ have order $0<1>2<3>4$. Take four copies of $C\times J$, indexed
+by $b\in\Z/4$, and one extra point $v$. For each $b$ put
+$z_j=(b-1,c_0,j)$. The six points $v,z_0,\ldots,z_4$ form the suborder
+$L_b$ with $v<z_0,z_4$ and the comparisons of $J$ on the $z_j$.
+Use the following two maps to $L_b$.
+\[
+\begin{array}{c|cccccccc}
+ & c_0 & d_0 & c_1 & d_1 & c_2 & d_2 & c_3 & d_3\\
+\hline
+ f_0 & v & z_1 & z_2 & z_3 & v & v & v & v\\
+ f_4 & v & z_1 & z_2 & z_3 & v & z_1 & z_2 & z_3
+\end{array}
+\]
+Adjoin the comparisons $f_j(c)<(b,c,j)$ for $c\in C$ and $j=0,4$,
+and take transitive closure. The complex $E$ is the order complex of
+these $1+4\cdot 40=161$ points.
+
+Each block consists of the $b$th copy and $L_b$. Its order complex
+is a union of two subcomplexes. The first uses $L_b$ and levels
+$0,1,3,4$. Lower levels $1,3$ to $0,4$ respectively and then send the
+end levels to $L_b$ by $f_0,f_4$. These order maps decrease each point,
+so give a homotopy retraction. The second subcomplex uses levels $1,2,3$
+and similarly retracts to level $2$. The intersection consists of the
+two circles at levels $1,3$. The maps to level $2$ both have degree one.
+In the order complex of $L_b$, sending $z_0,z_4$ to $v$ collapses
+the triangles $[v,z_0,z_1]$ and $[v,z_4,z_3]$ onto the corresponding
+edges of the circle $S_b=(v,z_1,z_2,z_3,v)$. After this retraction
+the two maps to $S_b$ have degrees one and two, by the displayed table.
+
+It follows that the block is aspherical. Its universal cover is a tree
+of contractible pieces meeting along contractible lifts of circles,
+since all four circle maps induce injections on fundamental groups.
+Van Kampen gives the group $\langle a,t\mid tat^{-1}=a^2\rangle$.
+Here $a$ runs round $S_b$ and the stable letter $t$ runs round
+$S_{b+1}$, oriented to conjugate $a$ to its square. The abelianisation
+is infinite cyclic on $t$. There is no higher homology, since the two
+columns in the Mayer--Vietoris map on first homology are $(1,-1)$ and
+$(2,-1)$.
+
+Combine blocks $0,1$ and blocks $2,3$ separately. In each pair the
+intersection retracts to a circle representing the stable letter in
+the first block and the base generator in the second. The two pairs
+meet in $L_0\vee L_2$, which retracts to $S_0\vee S_2$.
+The fundamental group injections follow from the amalgam normal forms
+in \Cref{sec:acyclic-products}. Thus the same tree argument gives
+asphericity at both steps, and the resulting fundamental group is
+Higman's group. In each pair only the second stable letter survives
+in positive homology. The classes of $S_0,S_2$ map to generators of
+the two different cyclic summands. Mayer--Vietoris now gives acyclicity.
+
+As with $A$, take both $E$ and a prism over $E$ with one oscillating
+cylinder attached. Once again these have the fixed-point property and
+differ in finiteness of their orbit sets. They realise the last two
+acyclic profiles. All twelve acyclic candidates occur.

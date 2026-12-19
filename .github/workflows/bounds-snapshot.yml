@@ -34,7 +34,8 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Replay compound witnesses and count both fixed-point classes as well as the upper sets.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
         with:
@@ -80,8 +81,8 @@ jobs:
           hhmm=$(date -u +%H%M)
           snap_id="${date_str}-${hhmm}-${head_short}"
           label="${CUSTOM_LABEL:-${date_str} ${ts:11:5} UTC (${head_short})}"
-          PYTHONPATH=src uv run --no-project --python 3.13 \
-            --with pyganak --with python-sat --with pyyaml --with jinja2 --with markdown --with latex2mathml \
+          # Build the project's Rust evaluator for the thousands of compound recipes.
+          uv run --locked --no-dev --python 3.13 --with pyganak \
             python tools/scoring.py snapshot \
             --id "$snap_id" \
             --date "$date_str" \
@@ -89,8 +90,7 @@ jobs:
             --commit "$head_short" \
             --label "$label" \
             --append
-          PYTHONPATH=src uv run --no-project --python 3.13 \
-            --with pyyaml --with python-sat --with jinja2 --with markdown --with latex2mathml \
+          uv run --locked --no-dev --python 3.13 \
             python tools/scoring.py check
 
       - name: Commit and push updated snapshots.yaml to main

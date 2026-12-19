@@ -6,8 +6,6 @@ Each of the \CwUnresCount\ remaining combinations needs either an example or
 an exclusion. The table assigns each of them to the first applicable
 family. A gap in this inventory need not be an open problem in the literature.
 
-\input{generated/frontier_triage}
-
 \section{What the algebraic obstructions decide}
 
 A simply connected aspherical CW-complex contracts by extending a contraction
@@ -71,11 +69,34 @@ Mayer--Vietoris therefore bounds the first Betti number of the complement
 between $m-2$ and $m+1$. Points in a common orbit have homeomorphic
 complements, so the cylinder has infinitely many orbits.
 
-\section{Further examples to investigate}
+\section{Two questions about homogeneous complexes}
 
-The algebraic constraints leave room for nontrivial perfect fundamental
-groups. Acyclic presentation complexes and homology spheres test different
-parts of this region. Suspensions of spaces with torsion in homology offer
-a separate source of simply connected examples. For each homotopy type,
-the behaviour of homeomorphisms can then be varied by controlling the local
-topology at the points of attachment.
+A top-dimensional open cell in a nonempty finite complex gives a Euclidean
+chart. Homogeneity carries that chart to every point. We must therefore
+look among closed topological manifolds, keeping the requirement of a
+finite cell structure.
+
+\paragraph{Fixed points at Euler characteristic zero.}
+Does every nonempty homogeneous compact connected CW-complex with $\chi=0$
+admit a fixed-point-free homeomorphism? An affirmative answer would
+exclude the entire first line of \Cref{tab:cw-frontier-triage}. The
+distinction between the two fixed-point properties matters. A map with
+no fixed points would dispose only of the cases requiring FPP.
+The translations available on topological groups need a multiplication
+which homogeneity alone does not supply.
+
+\paragraph{Rational acyclicity and asphericity.}
+Can a homogeneous compact connected CW-complex with at least two
+points be both rationally acyclic and aspherical? Here there is no
+condition on $\chi$ in the question. Rational acyclicity forces $\chi=1$
+and the fixed-point property. Vanishing first integral homology would
+contradict the top homology obstruction for compact manifolds. Thus the
+first integral homology is finite and nonzero. Asphericity forces the
+fundamental group to be torsion-free, so it must be infinite and
+nonabelian. In fact these requirements select a single surviving profile,
+\[
+  \texttt{0000110\,010001\,001011}.
+\]
+Neither question presumes that the answer is unknown in the literature.
+
+\input{generated/frontier_triage}

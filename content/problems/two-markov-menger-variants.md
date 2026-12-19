@@ -1,7 +1,11 @@
 ---
 name: Two-cover memory under stronger game hypotheses
 origin: here
-status: open
+status: solved-here
+settled_by: 'The square of the fortissimo space of cardinality $\aleph_1$ witnesses all three combinations.'
+lean:
+  - declaration: TopologyByExample.FortissimoSquare.separation
+    statement: 'On the fortissimo square the second player wins the Rothberger, Menger, $k$-Rothberger and $k$-Menger games, but has no winning 2-Markov Menger strategy.'
 literature_search: 'The paper of Clontz and Dow asks the unrestricted question. A search for 2-Markov Menger strategies and the one-point Lindelöfification did not yield a resolution of these variants.'
 properties: [strategically-rothberger, strategically-k-menger, strategically-k-rothberger, 2-markov-menger]
 combinations:
@@ -18,11 +22,11 @@ if the second player has a winning strategy in the Rothberger game?
 What if the hypothesis is instead a winning strategy in the $k$-Menger
 game, or in the $k$-Rothberger game?
 
-## Discussion
+## Solution
 
-A positive answer to any of the three questions would also give a
-positive answer to the [ordinary Menger question](two-markov-menger.md).
-A winning [Rothberger strategy](../theorems/strategically-rothberger-implies-strategically-menger.md)
-or [compact-cover Menger strategy](../theorems/strategically-k-menger-implies-strategically-menger.md)
-suffices to win the ordinary Menger game. A winning $k$-Rothberger strategy
-[also wins the $k$-Menger game](../theorems/strategically-k-rothberger-implies-strategically-k-menger.md).
+Yes in all three cases. The [fortissimo square](../spaces/fortissimo-square/results/separation.md)
+that answers the [ordinary Menger question](two-markov-menger.md)
+already admits a [winning Rothberger strategy](../spaces/fortissimo-square/strategically-rothberger.md).
+Its compact sets are finite, so the second player also
+[wins the $k$-Rothberger game](../spaces/fortissimo-square/strategically-k-rothberger.md)
+and hence [the $k$-Menger game](../theorems/strategically-k-rothberger-implies-strategically-k-menger.md).
