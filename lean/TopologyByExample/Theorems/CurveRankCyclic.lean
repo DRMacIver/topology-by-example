@@ -223,14 +223,11 @@ theorem fg_of_abelian (ht : Test X) [h : AbelianFundamentalGroupSpace X] :
   obtain ⟨n, rfl⟩ := hg a
   exact Subgroup.zpow_mem _ (Subgroup.subset_closure (mem_singleton _)) _
 
-/-- In the path connected case, finite generation of the fundamental group
-ensures finite generation of total integral homology. -/
-theorem fg_homology (ht : Test X) [PathPreconnectedSpace X]
+/-- For a path connected space with vanishing higher integral homology,
+finite generation of the fundamental group suffices for finite generation of homology. -/
+theorem fg_homology_of_higher (zero : ∀ n, Subsingleton (SingularHomology ℤ X (n + 2)))
+    [PathPreconnectedSpace X]
     [FinitelyGeneratedFundamentalGroupSpace X] : FinitelyGeneratedHomologySpace X := by
-  have zero (n : ℕ) : Subsingleton (SingularHomology ℤ X (n + 2)) := by
-    rcases ht with ⟨hw, hd⟩ | ⟨hu, hc⟩
-    · exact CurveHomology.higher n
-    · exact CurveHomology.dispersion_higher n
   have fg (n : ℕ) [Subsingleton (SingularHomology ℤ X n)] :
       Module.Finite ℤ (SingularHomology ℤ X n) :=
     ⟨⟨∅, by ext x; simp [Subsingleton.elim x 0]⟩⟩
@@ -248,5 +245,14 @@ theorem fg_homology (ht : Test X) [PathPreconnectedSpace X]
       | k + 2 =>
         have := zero k
         exact fg _
+
+/-- In the path connected case, finite generation of the fundamental group
+ensures finite generation of total integral homology under the compact tests. -/
+theorem fg_homology (ht : Test X) [PathPreconnectedSpace X]
+    [FinitelyGeneratedFundamentalGroupSpace X] : FinitelyGeneratedHomologySpace X := by
+  apply fg_homology_of_higher
+  rcases ht with ⟨hw, hd⟩ | ⟨hu, hc⟩
+  · exact CurveHomology.higher
+  · exact CurveHomology.dispersion_higher
 
 end TopologyByExample.CurveRank
