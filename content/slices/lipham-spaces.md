@@ -381,6 +381,7 @@ also use the continuum hypothesis.
 
 ### Nonseparable Lindelöf examples
 
+Assume [Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md).
 Take the product of a marked space with a nonempty totally disconnected
 space $X$ of labels. Over each
 mark identify the whole fibre to one point. In the port products of the
