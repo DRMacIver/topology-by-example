@@ -650,6 +650,13 @@ public import TopologyByExample.Spaces.ErdosSplit
 public import TopologyByExample.Spaces.EventuallyConstantOmegaOneENat
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExceptionWedge
+public import TopologyByExample.Spaces.FaceDisc
+public import TopologyByExample.Spaces.FaceDiscCochains
+public import TopologyByExample.Spaces.FaceDiscFixed
+public import TopologyByExample.Spaces.FaceDiscLoops
+public import TopologyByExample.Spaces.FaceDiscLoopsTree
+public import TopologyByExample.Spaces.FaceDiscPaths
+public import TopologyByExample.Spaces.FaceDiscTrace
 public import TopologyByExample.Spaces.FanBridgeTreeLabels
 public import TopologyByExample.Spaces.FanCantorDeletion
 public import TopologyByExample.Spaces.FanCover
