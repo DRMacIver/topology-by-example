@@ -854,6 +854,10 @@
       "recipe": "product(discrete-three, reals-continuum-power)"
     },
     {
+      "pattern": "00000011001101011100100",
+      "recipe": "product(discrete-three, finite-support-sequences)"
+    },
+    {
       "pattern": "00000011001101101000000",
       "recipe": "two-copies-of-cocountable-reals"
     },
@@ -900,6 +904,10 @@
     {
       "pattern": "00000011101101011101000",
       "recipe": "reals-continuum-power"
+    },
+    {
+      "pattern": "00000011101101011101100",
+      "recipe": "finite-support-sequences"
     },
     {
       "pattern": "00000011101101101001000",
@@ -1164,6 +1172,10 @@
     {
       "pattern": "00000100000010101110000",
       "recipe": "sum(rigid-dendrite, sum(cantor-cube-two-to-c, cantor-set))"
+    },
+    {
+      "pattern": "00000100000010101111000",
+      "recipe": "large-profinite-cayley-cyclic-product-s3-fixed"
     },
     {
       "pattern": "00000100000100000000000",
@@ -1562,6 +1574,10 @@
       "recipe": "sum(continuum-circle-power, plane)"
     },
     {
+      "pattern": "00000100001101001100100",
+      "recipe": "sum(saturated-rational-grid, torus)"
+    },
+    {
       "pattern": "00000100001101001110000",
       "recipe": "sum(continuum-circle-power, torus)"
     },
@@ -1652,6 +1668,10 @@
     {
       "pattern": "00000100001111001100000",
       "recipe": "sum(continuum-circle-power, real-line-plus-point)"
+    },
+    {
+      "pattern": "00000100001111001100100",
+      "recipe": "sum(saturated-rational-grid, one-point-space)"
     },
     {
       "pattern": "00000100001111001110000",
@@ -1928,6 +1948,10 @@
     {
       "pattern": "00000111001101001010000",
       "recipe": "two-copies-of-cofinite-naturals"
+    },
+    {
+      "pattern": "00000111001101001100100",
+      "recipe": "product(discrete-three, saturated-rational-grid)"
     },
     {
       "pattern": "00000111001101011100000",
@@ -2592,6 +2616,10 @@
     {
       "pattern": "00001100000000101110000",
       "recipe": "double-compact-rigid-square-bouquet-three"
+    },
+    {
+      "pattern": "00001100000000101111000",
+      "recipe": "large-profinite-cayley-binary-sequences-s3"
     },
     {
       "pattern": "00001100000010000000000",
@@ -3506,6 +3534,14 @@
       "recipe": "cayley-reals"
     },
     {
+      "pattern": "00010100000000101110000",
+      "recipe": "sum(large-profinite-cayley-cyclic-product, finite-discrete)"
+    },
+    {
+      "pattern": "00010100000000101111000",
+      "recipe": "large-profinite-cayley-cyclic-product"
+    },
+    {
       "pattern": "00010100000010000000000",
       "recipe": "sum(rigid-square, hg-closed-extension-136c741379)"
     },
@@ -3616,6 +3652,10 @@
     {
       "pattern": "00010100000010101110000",
       "recipe": "sum(compact-cayley-integers-one-end, compact-rigid-square-bouquet-two)"
+    },
+    {
+      "pattern": "00010100000010101111000",
+      "recipe": "large-profinite-cayley-cyclic-product-fixed"
     },
     {
       "pattern": "00010100000100001000000",
@@ -4336,6 +4376,14 @@
     {
       "pattern": "00011100000000101101100",
       "recipe": "cayley-binary-sequences"
+    },
+    {
+      "pattern": "00011100000000101110000",
+      "recipe": "sum(large-profinite-cayley-binary-sequences, finite-discrete)"
+    },
+    {
+      "pattern": "00011100000000101111000",
+      "recipe": "large-profinite-cayley-binary-sequences"
     },
     {
       "pattern": "00011100000010000000000",
@@ -5174,6 +5222,10 @@
       "recipe": "sum(compact-cayley-integers-s3-two-ends, two-copies-of-large-rigid-dyadic-continuum)"
     },
     {
+      "pattern": "00100100000000101111000",
+      "recipe": "large-compact-cayley-integers-s3-two-ends"
+    },
+    {
       "pattern": "00100100000010000000000",
       "recipe": "sum(rigid-square, closed-extension-of-two-copies-of-sparse-gap-grid)"
     },
@@ -5284,6 +5336,10 @@
     {
       "pattern": "00100100000010101110000",
       "recipe": "sum(compact-cayley-integers-s3-one-end, rigid-slots-two-plus-e)"
+    },
+    {
+      "pattern": "00100100000010101111000",
+      "recipe": "large-compact-cayley-integers-s3-one-end"
     },
     {
       "pattern": "00100100001000000000000",
@@ -5898,6 +5954,10 @@
       "recipe": "sum(compact-cayley-finite-supports-s3-two-ends, two-copies-of-large-rigid-dyadic-continuum)"
     },
     {
+      "pattern": "00101100000000101111000",
+      "recipe": "large-compact-cayley-finite-supports-s3-two-ends"
+    },
+    {
       "pattern": "00101100000010000000000",
       "recipe": "sum(open-rigid-dendrite, incidence-abelian-torsion-plus-sierpinski-cube)"
     },
@@ -6008,6 +6068,10 @@
     {
       "pattern": "00101100000010101110000",
       "recipe": "sum(compact-cayley-finite-supports-s3-two-ends, rigid-slots-two-plus-e)"
+    },
+    {
+      "pattern": "00101100000010101111000",
+      "recipe": "large-compact-cayley-finite-supports-s3-one-end"
     },
     {
       "pattern": "00101100001000000000000",
@@ -6550,6 +6614,14 @@
       "recipe": "cayley-integers-wide"
     },
     {
+      "pattern": "00110100000000101110000",
+      "recipe": "sum(large-compact-cayley-integers-two-ends, finite-discrete)"
+    },
+    {
+      "pattern": "00110100000000101111000",
+      "recipe": "large-compact-cayley-integers-two-ends"
+    },
+    {
       "pattern": "00110100000010000000000",
       "recipe": "sum(open-rigid-dendrite, four-point-crown-plus-incidence-abelian-nontorsion)"
     },
@@ -6660,6 +6732,10 @@
     {
       "pattern": "00110100000010101110000",
       "recipe": "sum(compact-cayley-integers-one-end, large-rigid-dyadic-continuum)"
+    },
+    {
+      "pattern": "00110100000010101111000",
+      "recipe": "large-compact-cayley-integers-one-end"
     },
     {
       "pattern": "00110100001000000000000",
@@ -7146,6 +7222,14 @@
       "recipe": "cayley-finite-supports-wide"
     },
     {
+      "pattern": "00111100000000101110000",
+      "recipe": "sum(large-compact-cayley-finite-supports-two-ends, finite-discrete)"
+    },
+    {
+      "pattern": "00111100000000101111000",
+      "recipe": "large-compact-cayley-finite-supports-two-ends"
+    },
+    {
       "pattern": "00111100000010000000000",
       "recipe": "sum(open-rigid-dendrite, four-point-crown-plus-incidence-abelian-torsion)"
     },
@@ -7256,6 +7340,10 @@
     {
       "pattern": "00111100000010101110000",
       "recipe": "sum(compact-cayley-finite-supports-one-end, large-rigid-dyadic-continuum)"
+    },
+    {
+      "pattern": "00111100000010101111000",
+      "recipe": "large-compact-cayley-finite-supports-one-end"
     },
     {
       "pattern": "00111100001000000000000",
@@ -7496,6 +7584,10 @@
     {
       "pattern": "01101100000000101110000",
       "recipe": "three-copies-of-large-rigid-dyadic-continuum"
+    },
+    {
+      "pattern": "01101100000000101111000",
+      "recipe": "large-profinite-cayley-cyclic-two-s3"
     },
     {
       "pattern": "01101100000010000000000",
@@ -7744,6 +7836,10 @@
     {
       "pattern": "01111100000000101110000",
       "recipe": "two-copies-of-large-rigid-dyadic-continuum"
+    },
+    {
+      "pattern": "01111100000000101111000",
+      "recipe": "large-profinite-cayley-cyclic-two"
     },
     {
       "pattern": "01111100000010000000000",

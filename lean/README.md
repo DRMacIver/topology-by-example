@@ -91,6 +91,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Spaces/CayleyProfinite*` (profinite actions on compact networks),
   `Spaces/ParallelSquares*` (independent finite permutations on metric networks),
   `Spaces/Layered*` (independent shifts and compact-open operations),
+  `Theorems/CountableActionsThick` and `Spaces/CayleyThickExamples`
+  (large rigid attachments preserving the full action),
+  `Theorems/LocalActionsGroup*` (compact separators and complete metrizability),
   `Spaces/CountableActionsConeTips` (fixed and interchangeable cone points),
   `Spaces/RisingTori`, `Theorems/LocalActions{Compact,Motion}Sums` (clopen orbit sums),
   `Theorems/CountableActions{Cofinite,Escape}` (iterated cofinite extensions),

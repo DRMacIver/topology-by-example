@@ -2046,6 +2046,10 @@ public import TopologyByExample.Theorems.LocalActionsLongRay
 public import TopologyByExample.Theorems.LocalActionsPiWeight
 public import TopologyByExample.Theorems.LocalActionsDense
 public import TopologyByExample.Theorems.LocalActionsFrontier
+public import TopologyByExample.Theorems.LocalActionsGroupComplete
+public import TopologyByExample.Theorems.LocalActionsGroup
+public import TopologyByExample.Theorems.CountableActionsThick
+public import TopologyByExample.Spaces.CayleyThickExamples
 public import TopologyByExample.Spaces.SaturatedRationalGrid
 public import TopologyByExample.Theorems.LocalActionsConnectedFibre
 public import TopologyByExample.Theorems.InseparablePoint
