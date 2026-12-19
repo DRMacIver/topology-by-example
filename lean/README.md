@@ -2089,6 +2089,13 @@ operations, contractions and full products on discrete domains.
 `CpOrdinalLinear.lean` proves linearity of pullback and shows that extension
 to the terminal ordinal is discontinuous.
 
+`Theorems/GammaSelection.lean` gives the indexed selection theorem used by
+`CpGamma.lean` in the Gerlits–Nagy characterisation. For compact Hausdorff
+domains, `CpCompact.lean` characterises both sequentiality and the
+Fréchet–Urysohn property by scatteredness. The proof uses scattered images
+and countable joint evaluations in one direction, a dyadic system and the
+outer measure of the image of a cozero set in the other.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
@@ -2529,6 +2536,13 @@ neighbourhood of the identity and its relative version can fix a further
 disjoint Z-set. The proof combines coordinate approximations on faces
 with a complete metric controlling both homeomorphisms and their inverses.
 
+`UnknotMatch.lean` matches labelled families by a back-and-forth argument.
+`UnknotDenseFamily.lean` and `UnknotVanMill.lean` apply this to a countable
+family of disjoint cubes and its complement. `UnknotTraces.lean` shows that
+homeomorphisms preserve the traces of suitable complementary pieces up to
+permutation. `UnknotRigid.lean` uses their multiplicities to construct a
+dense connected rigid open subspace of the complement.
+
 ## Polish spaces: rigid attachments, rigid sums and wedges
 
 - `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
@@ -2579,6 +2593,13 @@ subgroup with a nontrivial identity component contains an arc through the
 identity. The three `CompactCube` modules use nested compact cosets to
 embed the Hilbert cube in every infinite-dimensional first-countable
 compact Hausdorff group.
+
+The `LocalGroup` modules extend the two embeddings to locally compact
+Hausdorff groups. `LocalGroupArc.lean` uses rescaled powers when all compact
+subgroups are totally disconnected. `LocalGroupCube.lean` combines an
+open normaliser construction, finite-dimensionality of groups without
+small subgroups and the dimension bound for light maps. The cube theorem
+needs first countability and the arc theorem does not.
 
 ## Rays with repeated attachments
 

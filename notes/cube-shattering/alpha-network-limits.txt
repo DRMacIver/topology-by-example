@@ -1,0 +1,8 @@
+alpha-4-sigma-locally-finite-k-network-implies-alpha-1
+alpha-4-sigma-locally-finite-k-network-sequential-implies-weakly-first-countable
+alpha-4-sigma-locally-finite-k-network-frechet-urysohn-implies-first-countable
+weakly-first-countable-t1-finite-dimensional-implies-alpha-1
+weakly-first-countable-t1-finite-dimensional-frechet-urysohn-implies-first-countable
+weakly-first-countable-locally-hausdorff-implies-alpha-1
+weakly-first-countable-locally-hausdorff-frechet-urysohn-implies-first-countable
+open-orbits-baire-countably-paracompact-strategically-menger-implies-locally-relatively-compact
