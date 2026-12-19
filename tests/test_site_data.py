@@ -342,11 +342,12 @@ def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() if not st.ambient for p in st.properties} <= set(c.main_properties)
     for sid in c.spaces:
-        html = space_html(built, sid)
+        # (the ids of the page once, not a search of the page for each property)
+        ids = set(re.findall(r'id="p-([^"]*)"', space_html(built, sid)))
         for pid in c.main_properties:
-            assert f'id="p-{pid}"' in html
+            assert pid in ids, (sid, pid)
         for cell in built.site.shown_facts[sid]:
-            assert f'id="p-{cell.property}"' in html
+            assert cell.property in ids, (sid, cell.property)
 
 
 def _facts_listed(html: str) -> list[str]:
