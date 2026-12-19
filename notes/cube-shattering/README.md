@@ -1446,6 +1446,21 @@ dimension-40 cubes remain intact.
   response closures determines what the chosen open set must contain.
   Lindelöfness then leaves only countably many continuations to schedule.
 
+## Minimal specialisations and covers
+
+From `307def604`, [three implications](minimal-specialisations-and-covers.txt)
+reduce the full ZFC count from **4,855,618,722,319,982,224** to
+**4,818,352,920,019,526,356**, a reduction of **0.767%** or **0.01112
+effective bits**. All 67,980 maximum cubes survive.
+
+In a pseudonormal Lindelöf space it suffices that each point specialise
+to a point whose closure is a [countable class of indistinguishable
+points](../../content/theorems/countable-minimal-specialisations-paracompact.md).
+Pseudonormality then lets us shrink a cover at the class, obtaining
+paracompactness. Closed specialisations work for van Douwen D-spaces
+and for spaces with the fixed-point property. Finitely many orbits
+and periodic homeomorphisms give the more general condition.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1496,6 +1511,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbit-minima-and-w-spaces.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-selectors.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-extensions.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/minimal-specialisations-and-covers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
