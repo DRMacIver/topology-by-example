@@ -13,6 +13,7 @@ public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.SparseTwin024
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
+public import TopologyByExample.Theorems.EmbeddingHeredity
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001`
@@ -195,14 +196,13 @@ open TopologyByExample Set Topology TopologicalSpace
 open scoped unitInterval
 
 /-- If `Y` admits a continuous injection into a space with a countable dispersion set, then `Y`
-has a countable dispersion set (pull the set back). -/
+has a countable dispersion set (pull the set back). This is
+`TopologyByExample.hasCountableDispersionSet_of_injective` with the hypotheses in this file's
+order. -/
 theorem hasCountableDispersionSet_of_injective {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : Y → X} (hf : Continuous f) (hinj : Function.Injective f)
-    [h : HasCountableDispersionSet X] : HasCountableDispersionSet Y := by
-  obtain ⟨D, hDc, hDtd⟩ := h.exists_set
-  refine ⟨f ⁻¹' D, hDc.preimage hinj, fun s hs hsc a ha b hb ↦ ?_⟩
-  have himg : f '' s ⊆ Dᶜ := by rintro _ ⟨x, hx, rfl⟩; exact hs hx
-  exact hinj (hDtd _ himg (hsc.image _ hf.continuousOn) ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩)
+    [HasCountableDispersionSet X] : HasCountableDispersionSet Y :=
+  TopologyByExample.hasCountableDispersionSet_of_injective hinj hf
 
 /-- A continuous injection of the real line into the unit interval, `x ↦ (arctan x + π/2) / π`. -/
 noncomputable def squash (x : ℝ) : I :=

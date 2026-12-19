@@ -2331,3 +2331,42 @@ remaining separable question.
   `not_normalSpace_box_omegaPlusOne` (the box product of `ω₁` copies of `ω + 1` is not normal) and,
   under `2 ^ ℵ₁ = 𝔠`, `not_normalSpace_sigma_box_omegaPlusOne` for its `Σ`-subproduct. The proof is
   a reorganisation of Lawrence's argument.
+
+## Polish spaces: rigid attachments, rigid sums and wedges
+
+- `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
+  (compactness, local compactness, σ-compactness, local connectedness), along continuous
+  injections (total path disconnectedness, being punctiform, a countable dispersion set) and along
+  embeddings (embeddability in the real line); homeomorphic images of totally disconnected sets; a
+  retract of a contractible space is contractible.
+- `Theorems/DenseInjectiveSequence.lean`: a preconnected separable `T₁` space with at least two
+  points has an injective sequence with dense range; separable metrizable spaces are second
+  countable.
+- `Theorems/PreconnectedCover.lean`: a space covered by `m` disjoint nonempty open sets and by `n`
+  preconnected sets has `m ≤ n` (moved out of `Spaces/RigidDendrite.lean`, whose copy in
+  `Spaces/RigidAttachments.lean` is gone).
+- `Theorems/CoveringDimCountableSum.lean`: the countable closed sum theorem for covering dimension
+  in normal spaces, with the swelling lemmas it uses.
+- `Operators/SumPreconnected.lean`: a preconnected sum has a summand with at most one point.
+- `Theorems/SumRigidSeparation.lean`: a sum of rigid spaces is rigid when a preconnected summand
+  has no clopen copy in the other; the seventeen separations by clopen-hereditary properties.
+- `Operators/RigidAttachmentGeneral.lean`, `RigidAttachmentOp.lean`, `RigidAttachmentDimension.lean`
+  and `RigidAttachmentDispersion.lean`: the rigid-attachment operator `RigidAttachmentOp`
+  (rigid-dendrite subtrees attached along a dense injective sequence) and its transfer theorems.
+- `Operators/PuncturedRigidAttachment.lean`, `…Dense.lean`, `…Rigid.lean`, `…Dim.lean` and
+  `…Op.lean`: the punctured rigid attachment `PuncturedRigidAttachmentOp` (the free ends of the
+  attached edges removed) and its transfer theorems.
+- `Operators/WedgeAtHomeomorph.lean`: homeomorphisms of a summand fixing the basepoint extend to
+  the wedge. `Operators/WedgeRigidity.lean`: closed-point wedges with a summand that has a
+  dispersion point, is homogeneous, or is strongly locally homogeneous are not rigid.
+- `Theorems/ProductNonGroup.lean`: if the product of a preconnected space and a totally
+  disconnected space admits a topological group structure, so does the preconnected factor.
+- `Spaces/CubeBouquet.lean`: the convergent bouquet of cubes `[0, 1]^m`, which meet only at the
+  origin and converge to it.
+- `Spaces/DyadicL2GroupDimension.lean`, `Theorems/PolishSpacesPlaneValues.lean`,
+  `Spaces/ErdosNormExtensionValues.lean` and `Theorems/PolishSpacesPseudoArcValues.lean`: values of
+  the dyadic `ℓ²` group, the integer-punctured and irrational-coordinate planes, the Erdős
+  norm-graph extension, and the pseudo-arc and its countable power.
+- `Theorems/PseudoArcExtensionSwaps.lean` and `Theorems/PseudoArcExtensionPower.lean`: the swap
+  and countable-power fixed-point arguments of the pseudo-arc solutions, moved from
+  `OpenProblems/Resolved/` into the main library.

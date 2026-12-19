@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PreconnectedCover
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -45,11 +46,13 @@ def dyadic (m : ℕ) : ℝ :=
   let a := m + 1 - 2 ^ r
   ((2 * a + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1)
 
-private theorem dyadic_pos (m : ℕ) : 0 < dyadic m := by
+/-- Every dyadic enumeration value is strictly positive. -/
+theorem dyadic_pos (m : ℕ) : 0 < dyadic m := by
   unfold dyadic
   positivity
 
-private theorem dyadic_lt_one (m : ℕ) : dyadic m < 1 := by
+/-- Every dyadic enumeration value is strictly less than `1`. -/
+theorem dyadic_lt_one (m : ℕ) : dyadic m < 1 := by
   unfold dyadic
   dsimp only
   set r := Nat.log 2 (m + 1)
@@ -1088,7 +1091,8 @@ private theorem coord_geodesic_zero_convex_eq (x : RigidDendrite) (t : I) :
   have h := coord_geodesic_convex_eq x 0 t
   rwa [hpre0, zero_add] at h
 
-private theorem lt_convex_comb {a b c s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
+/-- A convex combination of two numbers above `c` is above `c`. -/
+theorem lt_convex_comb {a b c s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (ha : c < a) (hb : c < b) : c < (1 - s) * a + s * b := by
   by_cases hs : s = 0
   · subst hs; linarith
@@ -1274,44 +1278,6 @@ private theorem isPreconnected_lower_open (e : ℕ) {c : ℝ} (hc : 0 < c) :
     · exact hγ2 _
 
 /-! ### Component counting and rigidity machinery -/
-
-/-- If a space `Y` is covered by `m` pairwise disjoint nonempty open sets and also covered by `n`
-preconnected sets, then `m ≤ n`. -/
-private theorem card_le_of_open_disjoint_and_preconnected_cover {Y : Type*} [TopologicalSpace Y]
-    {m n : ℕ} (U : Fin m → Set Y) (hUo : ∀ i, IsOpen (U i))
-    (hUne : ∀ i, (U i).Nonempty) (hUdisj : Pairwise (Disjoint on U)) (hUcov : (⋃ i, U i) = univ)
-    (V : Fin n → Set Y) (hVc : ∀ j, IsPreconnected (V j)) (hVcov : (⋃ j, V j) = univ) :
-    m ≤ n := by
-  have hUcl : ∀ i, IsClopen (U i) := fun i ↦ by
-    refine ⟨?_, hUo i⟩
-    have hcomp : (U i)ᶜ = ⋃ (k : Fin m) (_ : k ≠ i), U k := by
-      ext y
-      simp only [mem_compl_iff, mem_iUnion, exists_prop]
-      constructor
-      · intro hy
-        obtain ⟨k, hk⟩ := mem_iUnion.1 (hUcov ▸ mem_univ y)
-        exact ⟨k, fun h ↦ hy (h ▸ hk), hk⟩
-      · rintro ⟨k, hki, hk⟩ hy
-        exact Set.disjoint_left.1 (hUdisj hki) hk hy
-    rw [← isOpen_compl_iff, hcomp]
-    exact isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦ hUo k
-  have hpick : ∀ i : Fin m, ∃ j : Fin n, (U i ∩ V j).Nonempty := fun i ↦ by
-    obtain ⟨y, hy⟩ := hUne i
-    obtain ⟨j, hj⟩ := mem_iUnion.1 (hVcov ▸ mem_univ y)
-    exact ⟨j, y, hy, hj⟩
-  choose f hf using hpick
-  have hfinj : Injective f := fun i₁ i₂ hfeq ↦ by
-    obtain ⟨y₁, hy₁U, hy₁V⟩ := hf i₁
-    obtain ⟨y₂, hy₂U, hy₂V⟩ := hf i₂
-    rw [← hfeq] at hy₂V
-    by_contra hne12
-    have hy₂c : y₂ ∈ (U i₁)ᶜ := fun hy₂U1 ↦ Set.disjoint_left.1 (hUdisj hne12) hy₂U1 hy₂U
-    obtain ⟨z, -, hz1, hz2⟩ := hVc (f i₁) (U i₁) (U i₁)ᶜ
-      (hUcl i₁).isOpen (hUcl i₁).isClosed.isOpen_compl
-      (by rw [union_compl_self]; exact subset_univ _)
-      ⟨y₁, hy₁V, hy₁U⟩ ⟨y₂, hy₂V, hy₂c⟩
-    exact hz2 hz1
-  simpa only [ge_iff_le, Fintype.card_fin] using Fintype.card_le_of_injective f hfinj
 
 /-- Every `RigidDendrite \ {branchPoint k}` splits into `k + 3` pairwise disjoint nonempty open
 preconnected subsets (and the same holds in `OpenRigidDendrite`). -/

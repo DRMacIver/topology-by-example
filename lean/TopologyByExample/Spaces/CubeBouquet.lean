@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.CoveringDimCountableSum
+public import TopologyByExample.Theorems.CoveringDimCountableSum
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CutPoints
 

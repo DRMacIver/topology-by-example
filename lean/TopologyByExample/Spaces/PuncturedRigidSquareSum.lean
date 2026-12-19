@@ -114,7 +114,8 @@ private theorem connected_fiber (t : I) : ConnectedSpace (Fiber t) := by
   · let a (z : RigidSubtree n) : RigidSquare :=
       ⟨(squareDenseSeq n, z.val), Or.inr ⟨n, rfl, z.property⟩⟩
     have hne : squareDenseSeq n ≠ (0, t) := fun h ↦
-      (dyadic_pos (Nat.unpair n).1).ne' (congrArg (fun u : I × I ↦ (u.1 : ℝ)) h)
+      (RigidDendriteConstruction.dyadic_pos (Nat.unpair n).1).ne'
+        (congrArg (fun u : I × I ↦ (u.1 : ℝ)) h)
     have htree : range a ⊆ {puncture t}ᶜ := by
       rintro _ ⟨z, rfl⟩ h
       exact hne (congrArg RigidAttachment.baseRetract h)

@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Deklan Webster. All rights reserved.
+Copyright (c) 2026 Lucas Wiman, Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Deklan Webster
+Authors: Lucas Wiman, Deklan Webster
 -/
 module
 
@@ -31,12 +31,14 @@ The Erdős norm-graph extension `Y = g[E_d] ∪ {p}` is the norm graph of dyadic
 * `Y` has covering dimension at most one: `Y ∖ {p} ≅ E_d` has small inductive dimension at most
   one, so it is the union of two zero-dimensional subspaces, and so is `Y`.
 
-The non-homogeneity and dimension arguments follow the open-problem solutions TBE-OP-5605 and
-TBE-OP-5604 in `OpenProblems/Resolved/FrontierMinedNamedDEF.lean`, restated here so that the main
-library does not depend on `OpenProblems`.
+The non-homogeneity argument (`exists_isClopen_sep`, `image_point_mem_pair`) and the dimension
+argument come from the solutions of TBE-OP-5605 and TBE-OP-5604, which now apply the versions here
+(`OpenProblems/Resolved/FrontierMinedNamedDEF.lean`).
 
-This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+The non-homogeneity argument was written by Gemini (Google DeepMind's AI model, via Antigravity)
+and the dimension argument by Claude (Anthropic's AI model), both working under the direction of
+Lucas Wiman. The rest of this file was written, and those arguments moved here, by Claude Opus 5.5
+(Anthropic's AI model) working under the direction of Deklan Webster.
 -/
 
 @[expose] public noncomputable section

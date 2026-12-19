@@ -6,6 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Operators.WedgeAtHomeomorph
+public import TopologyByExample.Theorems.EmbeddingHeredity
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import Mathlib.Tactic.TypeStar
@@ -46,53 +48,6 @@ universe u v
 
 namespace TopologyByExample
 
-namespace WedgeAt
-
-variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {x₀ : X} {y₀ : Y}
-
-omit [TopologicalSpace X] [TopologicalSpace Y] in
-theorem exists_inl_or_inr (z : WedgeAt X Y x₀ y₀) : (∃ x, z = inl x) ∨ ∃ y, z = inr y := by
-  rcases z with _ | ⟨x, hx⟩ | ⟨y, hy⟩
-  · exact Or.inl ⟨x₀, (inl_base).symm⟩
-  · exact Or.inl ⟨x, (inl_of_ne hx).symm⟩
-  · exact Or.inr ⟨y, (inr_of_ne hy).symm⟩
-
-/-- A homeomorphism of `X` fixing `x₀`, extended to the wedge by the identity on `Y`. -/
-def extendLeft (φ : X ≃ₜ X) (hφ : φ x₀ = x₀) : WedgeAt X Y x₀ y₀ ≃ₜ WedgeAt X Y x₀ y₀ :=
-  have hφ' : φ.symm x₀ = x₀ := by rw [φ.symm_apply_eq, hφ]
-  have hb : ∀ ψ : X ≃ₜ X, ψ x₀ = x₀ →
-      (inl ∘ ψ) x₀ = (inr : Y → WedgeAt X Y x₀ y₀) y₀ := fun ψ hψ ↦ by
-    simp [hψ]
-  have key : ∀ ψ χ : X ≃ₜ X, ψ x₀ = x₀ → χ x₀ = x₀ → (∀ x, χ (ψ x) = x) →
-      ∀ z : WedgeAt X Y x₀ y₀, paste (inl ∘ χ) inr (paste (inl ∘ ψ) inr z) = z := by
-    intro ψ χ hψ hχ hχψ z
-    rcases exists_inl_or_inr z with ⟨x, rfl⟩ | ⟨y, rfl⟩
-    · simp [hχψ]
-    · rw [paste_inr _ _ (hb ψ hψ), paste_inr _ _ (hb χ hχ)]
-  { toFun := paste (inl ∘ φ) inr
-    invFun := paste (inl ∘ φ.symm) inr
-    left_inv := key φ φ.symm hφ hφ' (by simp)
-    right_inv := key φ.symm φ hφ' hφ (by simp)
-    continuous_toFun := continuous_paste (continuous_inl.comp φ.continuous) continuous_inr
-      (hb φ hφ)
-    continuous_invFun := continuous_paste (continuous_inl.comp φ.symm.continuous)
-      continuous_inr (hb φ.symm hφ') }
-
-theorem extendLeft_inl (φ : X ≃ₜ X) (hφ : φ x₀ = x₀) (x : X) :
-    extendLeft (Y := Y) (y₀ := y₀) φ hφ (inl x) = inl (φ x) :=
-  paste_inl _ _ x
-
-/-- If `X` has a homeomorphism other than the identity fixing `x₀`, the wedge is not rigid. -/
-theorem not_rigidSpace_of_fix_left (φ : X ≃ₜ X) (hφ : φ x₀ = x₀)
-    (hne : φ ≠ Homeomorph.refl X) : ¬RigidSpace (WedgeAt X Y x₀ y₀) := fun h ↦ hne <| by
-  have hΦ := h.out (extendLeft φ hφ)
-  ext x
-  have := congrArg (fun f : WedgeAt X Y x₀ y₀ ≃ₜ WedgeAt X Y x₀ y₀ ↦ f (inl x)) hΦ
-  simp only [extendLeft_inl, Homeomorph.refl_apply] at this
-  exact inl_injective this
-
-end WedgeAt
-
 namespace ClosedPointWedge
 
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
@@ -118,17 +73,6 @@ theorem not_rigidSpace_of_fix_right [hX : HasClosedPoint X] [hY : HasClosedPoint
   not_rigidSpace_of_fix_left (Y := X) ψ hψ hne ((Homeomorph.rigidSpace_iff wedgeComm).1 h)
 
 /-! ### Dispersion points -/
-
-/-- The image of a totally disconnected set under a homeomorphism is totally disconnected. -/
-theorem _root_.IsTotallyDisconnected.image_homeomorph {s : Set X} (hs : IsTotallyDisconnected s)
-    (φ : X ≃ₜ X) : IsTotallyDisconnected (φ '' s) := by
-  intro t hts ht
-  have hpre : φ.symm '' t ⊆ s := by
-    rintro _ ⟨y, hy, rfl⟩
-    obtain ⟨x, hx, rfl⟩ := hts hy
-    simpa using hx
-  have := (hs _ hpre (ht.image _ φ.symm.continuous.continuousOn)).image φ
-  simpa [Set.image_image] using this
 
 /-- In a preconnected `T₁` space, two points with totally disconnected complements coincide. -/
 theorem eq_of_isTotallyDisconnected_compl [T1Space X] [PreconnectedSpace X]

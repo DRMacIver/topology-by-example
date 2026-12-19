@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.PuncturedRigidAttachmentDense
+public import TopologyByExample.Operators.PuncturedRigidAttachmentDense
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 import Mathlib.Tactic.TypeStar

@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.RigidAttachmentDimension
-public import TopologyByExample.Wip.RigidAttachmentDispersion
+public import TopologyByExample.Operators.RigidAttachmentDimension
+public import TopologyByExample.Operators.RigidAttachmentDispersion
 import Mathlib.Tactic.TypeStar
 
 /-!

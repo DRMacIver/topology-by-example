@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.PuncturedRigidAttachmentDense
-public import TopologyByExample.Wip.PuncturedRigidAttachmentDim
-public import TopologyByExample.Wip.PuncturedRigidAttachmentRigid
+public import TopologyByExample.Operators.PuncturedRigidAttachmentDense
+public import TopologyByExample.Operators.PuncturedRigidAttachmentDim
+public import TopologyByExample.Operators.PuncturedRigidAttachmentRigid
 
 /-!
 # The punctured rigid-attachment operator
@@ -78,7 +78,7 @@ theorem separable_transfer :
     PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
       Subsingleton K ∨ SeparableSpace (PuncturedRigidAttachmentOp K) := by
   intro _ _ _
-  have := RigidAttachmentOp.secondCountableTopology_of_metrizable (K := K)
+  have := secondCountableTopology_of_metrizable (X := K)
   rcases setting_cases (K := K) with hK | ⟨d, -, -, hP⟩
   · exact Or.inl hK
   · have := PuncturedRigidAttachment.secondCountableTopology (K := K) (d := d)

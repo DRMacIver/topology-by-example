@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.RigidAttachmentDimension
+public import TopologyByExample.Operators.RigidAttachmentDimension
 
 /-!
 # Countable dispersion sets of rigid attachments

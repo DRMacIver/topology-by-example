@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.EmbeddingHeredity
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -25,8 +26,8 @@ so it lies in one summand; if it lay in the right one, it would be a clopen copy
 
 A property `P` that passes from a space to every subspace onto which some space embeds as a
 clopen set gives such a separation: if `P Y` holds and `P X` fails, then `X` has no clopen
-copy in `Y`. The lemmas `*_of_isEmbedding_isClopen_range` prove this heredity for seventeen
-properties (compactness, local compactness, σ-compactness, local connectedness, five
+copy in `Y`. Heredity lemmas, most of them in `Theorems/EmbeddingHeredity.lean`, give this
+for seventeen properties (compactness, local compactness, σ-compactness, local connectedness, five
 disconnectedness properties, a countable dispersion set, embeddability in the real line, four
 dimension properties, discreteness and scatteredness). For each of them
 `sum_rigid_*_separation` states both clauses "if one summand is preconnected, both are rigid,
@@ -124,84 +125,6 @@ theorem sum_rigid_separation_clauses {PX PY : Prop}
         (rigidSpace_sum_of_forall_not_isClopen_right fun f hf hc ↦ hPY (hYX f hf hc hPX))
 
 end TopologyByExample.HomeoGroups
-
-/-! ### Properties inherited by clopen copies -/
-
-namespace TopologyByExample
-
-universe u v
-
-variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
-
-/-- An embedding with clopen range is a closed embedding. -/
-theorem isClosedEmbedding_of_isEmbedding_isClopen_range (hf : IsEmbedding f)
-    (hc : IsClopen (range f)) : IsClosedEmbedding f :=
-  ⟨hf, hc.isClosed⟩
-
-/-- An embedding with clopen range is an open embedding. -/
-theorem isOpenEmbedding_of_isEmbedding_isClopen_range (hf : IsEmbedding f)
-    (hc : IsClopen (range f)) : IsOpenEmbedding f :=
-  ⟨hf, hc.isOpen⟩
-
-theorem compactSpace_of_isEmbedding_isClopen_range [CompactSpace Y] (hf : IsEmbedding f)
-    (hc : IsClopen (range f)) : CompactSpace X :=
-  (isClosedEmbedding_of_isEmbedding_isClopen_range hf hc).compactSpace
-
-theorem locallyCompactSpace_of_isEmbedding_isClopen_range [LocallyCompactSpace Y]
-    (hf : IsEmbedding f) (hc : IsClopen (range f)) : LocallyCompactSpace X :=
-  (isClosedEmbedding_of_isEmbedding_isClopen_range hf hc).locallyCompactSpace
-
-theorem sigmaCompactSpace_of_isEmbedding_isClopen_range [SigmaCompactSpace Y]
-    (hf : IsEmbedding f) (hc : IsClopen (range f)) : SigmaCompactSpace X :=
-  (isClosedEmbedding_of_isEmbedding_isClopen_range hf hc).sigmaCompactSpace
-
-theorem locallyConnectedSpace_of_isEmbedding_isClopen_range [LocallyConnectedSpace Y]
-    (hf : IsEmbedding f) (hc : IsClopen (range f)) : LocallyConnectedSpace X :=
-  (isOpenEmbedding_of_isEmbedding_isClopen_range hf hc).locallyConnectedSpace
-
-/-- A space with a continuous injection into a totally path disconnected space is totally path
-disconnected. -/
-theorem totallyPathDisconnectedSpace_of_injective [TotallyPathDisconnectedSpace Y]
-    (hinj : Function.Injective f) (hf : Continuous f) : TotallyPathDisconnectedSpace X :=
-  ⟨fun _ _ hxy ↦ hinj (TotallyPathDisconnectedSpace.eq_of_joined _ _ (hxy.map hf))⟩
-
-/-- A space with a continuous injection into a punctiform space is punctiform. -/
-theorem punctiformSpace_of_injective [PunctiformSpace Y] (hinj : Function.Injective f)
-    (hf : Continuous f) : PunctiformSpace X :=
-  ⟨fun K hK hKc ↦
-    ((PunctiformSpace.out (f '' K) (hK.image hf) (hKc.image f hf.continuousOn)).preimage
-      hinj).anti (subset_preimage_image f K)⟩
-
-/-- A space with a continuous injection into a space with a countable dispersion set has one.
-(The same statement is proved in an open-problem helper that the main library cannot import; at
-integration this lemma belongs in `Theorems/CountableDispersionSet.lean`.) -/
-theorem hasCountableDispersionSet_of_injective [HasCountableDispersionSet Y]
-    (hinj : Function.Injective f) (hf : Continuous f) : HasCountableDispersionSet X := by
-  obtain ⟨D, hD, hDtd⟩ := HasCountableDispersionSet.exists_set (X := Y)
-  refine ⟨⟨f ⁻¹' D, hD.preimage hinj, fun s hs hsc x hx y hy ↦ hinj ?_⟩⟩
-  refine hDtd (f '' s) ?_ (hsc.image f hf.continuousOn) (mem_image_of_mem f hx)
-    (mem_image_of_mem f hy)
-  rintro _ ⟨z, hz, rfl⟩
-  exact hs hz
-
-/-- A space embedding into a space that embeds in the real line embeds in the real line. -/
-theorem embeddableInRealLine_of_isEmbedding [EmbeddableInRealLine Y] (hf : IsEmbedding f) :
-    EmbeddableInRealLine X := by
-  obtain ⟨g, hg⟩ := EmbeddableInRealLine.out (X := Y)
-  exact ⟨⟨g ∘ f, hg.comp hf⟩⟩
-
-/-- A disjoint sum of two spaces, each with at least two points, is not connected. This is the
-form of `not_preconnectedSpace_sum` with no side conditions: if the sum is preconnected then one
-summand is a subsingleton. -/
-theorem subsingleton_or_subsingleton_of_preconnectedSpace_sum {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] : PreconnectedSpace (X ⊕ Y) → Subsingleton X ∨ Subsingleton Y := by
-  intro h
-  by_contra hXY
-  rw [not_or, not_subsingleton_iff_nontrivial, not_subsingleton_iff_nontrivial] at hXY
-  obtain ⟨_, _⟩ := hXY
-  exact not_preconnectedSpace_sum h
-
-end TopologyByExample
 
 /-! ### The seventeen separations -/
 

@@ -16,7 +16,7 @@ If `X` is preconnected and `Z` is totally disconnected, the connected component 
 `(x, z)` of `X × Z` is `X × {z}`. When `X × Z` carries a topological group structure, the
 connected component of the identity is a subgroup, which with the subspace topology is a
 topological group homeomorphic to `X`. So `X` admits a topological group structure whenever
-`X × Z` does (`not_admitsTopologicalGroupStructure_prod`).
+`X × Z` does (`admitsTopologicalGroupStructure_of_prod_left`).
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.

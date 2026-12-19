@@ -43,7 +43,8 @@ private theorem edge {x : RigidSquare} (h : (proj x).1 = 0) :
   rcases x.property with hx | ⟨n, hn, _⟩
   · exact Subtype.ext (Prod.ext rfl hx)
   have he : (squareDenseSeq n).1 = 0 := by rw [← hn]; exact h
-  exact ((dyadic_pos (Nat.unpair n).1).ne' (congrArg Subtype.val he)).elim
+  exact ((RigidDendriteConstruction.dyadic_pos (Nat.unpair n).1).ne'
+    (congrArg Subtype.val he)).elim
 
 private def ht (x : RigidSquare) : ℝ := (proj x).1
 

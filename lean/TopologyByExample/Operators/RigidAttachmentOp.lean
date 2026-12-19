@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.RigidAttachmentGeneral
+public import TopologyByExample.Operators.RigidAttachmentGeneral
 
 /-!
 # The rigid-attachment operator
@@ -39,29 +39,6 @@ universe u
 namespace TopologyByExample
 
 open RigidAttachmentsConstruction
-
-/-- A preconnected `T₁` separable space with at least two points has an injective sequence
-with dense range: a countable dense set is infinite, since a finite dense set is everything and
-a finite `T₁` space is discrete. -/
-theorem exists_injective_denseRange (K : Type*) [TopologicalSpace K] [T1Space K]
-    [SeparableSpace K] [PreconnectedSpace K] [Nontrivial K] :
-    ∃ d : ℕ → K, Injective d ∧ DenseRange d := by
-  obtain ⟨S, hSc, hSd⟩ := exists_countable_dense K
-  have hSi : S.Infinite := by
-    intro hfin
-    have hS : S = univ := by rw [← hSd.closure_eq, hfin.isClosed.closure_eq]
-    obtain ⟨x, -, -⟩ := exists_pair_ne K
-    apply not_isOpen_singleton_of_preconnected x
-    rw [← compl_compl ({x} : Set K)]
-    exact (hfin.subset (by simp [hS])).isClosed.isOpen_compl
-  have : Countable S := hSc.to_subtype
-  have : Infinite S := hSi.to_subtype
-  let := Encodable.ofCountable S
-  let := Denumerable.ofEncodableOfInfinite S
-  refine ⟨fun n ↦ ((Denumerable.eqv S).symm n : K),
-    Subtype.val_injective.comp (Denumerable.eqv S).symm.injective, ?_⟩
-  change Dense (range (Subtype.val ∘ (Denumerable.eqv S).symm))
-  rwa [(Denumerable.eqv S).symm.surjective.range_comp, Subtype.range_coe]
 
 /-- The canonical attachment sequence: a chosen injective sequence with dense range if there is
 one, and the empty sequence otherwise. -/
@@ -112,12 +89,6 @@ theorem setting_cases [PreconnectedSpace K] [MetrizableSpace K] [SeparableSpace 
   refine Or.inr ⟨h.choose, h.choose_spec.1, h.choose_spec.2, fun P ↦ ?_⟩
   change P (Subtype (IsRigidAttachmentOpPoint K)) ↔ P (Subtype (IsRigidAttachmentPoint h.choose))
   rw [isRigidAttachmentOpPoint_eq h]
-
-/-- A separable metrizable space is second countable. -/
-theorem secondCountableTopology_of_metrizable [MetrizableSpace K] [SeparableSpace K] :
-    SecondCountableTopology K := by
-  let := metrizableSpaceMetric K
-  infer_instance
 
 /-! ### Transfer statements -/
 
@@ -385,7 +356,7 @@ theorem linearlyOrderable_transfer :
       (∃ o : LinearOrder (RigidAttachmentOp K), @OrderTopology (RigidAttachmentOp K) _
         o.toPreorder) → Subsingleton K := by
   intro _ _ _ hR
-  have := secondCountableTopology_of_metrizable (K := K)
+  have := secondCountableTopology_of_metrizable (X := K)
   rcases setting_cases (K := K) with hK | ⟨d, -, -, hP⟩
   · exact hK
   · exact (RigidAttachment.not_linearlyOrderable_attachment (d := d)
@@ -463,7 +434,7 @@ theorem countableDenseHomogeneous_transfer :
       CountableDenseHomogeneousSpace (RigidAttachmentOp K) →
         Subsingleton K ∨ HasCutPoint K := by
   intro _ _ _ hR
-  have := secondCountableTopology_of_metrizable (K := K)
+  have := secondCountableTopology_of_metrizable (X := K)
   by_cases hK : Subsingleton K
   · exact Or.inl hK
   by_cases hcut : HasCutPoint K
@@ -554,7 +525,7 @@ theorem separable_transfer :
     PreconnectedSpace K → MetrizableSpace K → SeparableSpace K →
       Subsingleton K ∨ SeparableSpace (RigidAttachmentOp K) := by
   intro _ _ _
-  have := secondCountableTopology_of_metrizable (K := K)
+  have := secondCountableTopology_of_metrizable (X := K)
   rcases setting_cases (K := K) with hK | ⟨d, -, -, hP⟩
   · exact Or.inl hK
   · exact Or.inr ((hP fun Y _ ↦ SeparableSpace Y).2 RigidAttachment.separableSpace)

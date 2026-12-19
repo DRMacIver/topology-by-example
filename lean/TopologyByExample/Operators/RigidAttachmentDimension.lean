@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.RigidAttachmentOp
-public import TopologyByExample.Wip.CoveringDimCountableSum
+public import TopologyByExample.Operators.RigidAttachmentOp
+public import TopologyByExample.Theorems.CoveringDimCountableSum
 
 /-!
 # Dimension of rigid attachments

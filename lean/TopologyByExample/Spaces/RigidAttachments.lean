@@ -59,25 +59,6 @@ namespace RigidAttachmentsConstruction
 
 /-! ### Helper lemmas on `RigidDendriteConstruction` primitives -/
 
-/-- Every dyadic enumeration value is strictly positive. -/
-theorem dyadic_pos (m : ℕ) : 0 < dyadic m := by
-  unfold dyadic
-  positivity
-
-/-- Every dyadic enumeration value is strictly less than `1`. -/
-theorem dyadic_lt_one (m : ℕ) : dyadic m < 1 := by
-  unfold dyadic
-  dsimp only
-  set r := Nat.log 2 (m + 1)
-  have h1 : 2 ^ r ≤ m + 1 := Nat.pow_log_le_self 2 (Nat.succ_ne_zero m)
-  have h2 : m + 1 < 2 ^ (r + 1) := Nat.lt_pow_succ_log_self (by norm_num) (m + 1)
-  have ha : 2 * (m + 1 - 2 ^ r) + 1 < 2 ^ (r + 1) := by
-    have hp : 2 ^ (r + 1) = 2 * 2 ^ r := by ring
-    omega
-  have hpos : (0 : ℝ) < (2 : ℝ) ^ (r + 1) := by positivity
-  rw [div_lt_one hpos]
-  exact_mod_cast ha
-
 /-! ### Ancestors in the rooted edge tree -/
 
 /-! ### Pairwise-disjoint stem edges on edge `0` -/
@@ -1996,51 +1977,6 @@ theorem branchParent_ne_zero_of_isTreeBranch {n k : ℕ} (hk : IsTreeBranch n k)
   intro h0
   rw [IsTreeBranch, h0, ancestors, dite_eq_left rfl, Finset.mem_singleton] at hk
   exact stemEdge_ne_zero n hk
-
-theorem card_le_of_open_disjoint_and_preconnected_cover {Y : Type*} [TopologicalSpace Y]
-    {m n : ℕ} (U : Fin m → Set Y) (hUo : ∀ i, IsOpen (U i))
-    (hUne : ∀ i, (U i).Nonempty) (hUdisj : Pairwise (Disjoint on U)) (hUcov : (⋃ i, U i) = univ)
-    (V : Fin n → Set Y) (hVc : ∀ j, IsPreconnected (V j)) (hVcov : (⋃ j, V j) = univ) :
-    m ≤ n := by
-  have hUcl : ∀ i, IsClopen (U i) := fun i ↦ by
-    refine ⟨?_, hUo i⟩
-    have hcomp : (U i)ᶜ = ⋃ (k : Fin m) (_ : k ≠ i), U k := by
-      ext y
-      simp only [mem_compl_iff, mem_iUnion, exists_prop]
-      constructor
-      · intro hy
-        obtain ⟨k, hk⟩ := mem_iUnion.1 (hUcov ▸ mem_univ y)
-        exact ⟨k, fun h ↦ hy (h ▸ hk), hk⟩
-      · rintro ⟨k, hki, hk⟩ hy
-        exact Set.disjoint_left.1 (hUdisj hki) hk hy
-    rw [← isOpen_compl_iff, hcomp]
-    exact isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦ hUo k
-  have hpick : ∀ i : Fin m, ∃ j : Fin n, (U i ∩ V j).Nonempty := fun i ↦ by
-    obtain ⟨y, hy⟩ := hUne i
-    obtain ⟨j, hj⟩ := mem_iUnion.1 (hVcov ▸ mem_univ y)
-    exact ⟨j, y, hy, hj⟩
-  choose f hf using hpick
-  have hfinj : Injective f := fun i₁ i₂ hfeq ↦ by
-    obtain ⟨y₁, hy₁U, hy₁V⟩ := hf i₁
-    obtain ⟨y₂, hy₂U, hy₂V⟩ := hf i₂
-    rw [← hfeq] at hy₂V
-    by_contra hne12
-    have hy₂c : y₂ ∈ (U i₁)ᶜ := fun hy₂U1 ↦ Set.disjoint_left.1 (hUdisj hne12) hy₂U1 hy₂U
-    obtain ⟨z, -, hz1, hz2⟩ := hVc (f i₁) (U i₁) (U i₁)ᶜ
-      (hUcl i₁).isOpen (hUcl i₁).isClosed.isOpen_compl
-      (by rw [union_compl_self]; exact subset_univ _)
-      ⟨y₁, hy₁V, hy₁U⟩ ⟨y₂, hy₂V, hy₂c⟩
-    exact hz2 hz1
-  simpa only [ge_iff_le, Fintype.card_fin] using Fintype.card_le_of_injective f hfinj
-
-private theorem lt_convex_comb {a b c s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
-    (hc1 : c < a) (hc2 : c < b) : c < (1 - s) * a + s * b := by
-  by_cases hs : s = 0
-  · subst hs; linarith
-  · have hspos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm hs)
-    have h1 : (1 - s) * c ≤ (1 - s) * a := mul_le_mul_of_nonneg_left hc1.le (by linarith)
-    have h2 : s * c < s * b := mul_lt_mul_of_pos_left hc2 hspos
-    linarith
 
 /-- The upper open half-space `{x | c < x.2 e}` in `RigidAttachment K d` is preconnected for
 `0 ≤ c < edgeLen e` and `stemEdge n ∈ ancestors e`. -/

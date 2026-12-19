@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Wip.PolishSumRigidSeparation
+public import TopologyByExample.Theorems.EmbeddingHeredity
+public import TopologyByExample.Theorems.DenseInjectiveSequence
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -43,27 +44,6 @@ open TopologyByExample.RigidDendriteConstruction
 namespace TopologyByExample
 
 open RigidAttachmentsConstruction
-
-/-- In a preconnected `T₁` space with at least two points no singleton is open. -/
-theorem not_isOpen_singleton_of_preconnected {X : Type*} [TopologicalSpace X] [T1Space X]
-    [PreconnectedSpace X] [Nontrivial X] (x : X) : ¬IsOpen ({x} : Set X) := fun ho ↦ by
-  rcases isClopen_iff.1 ⟨isClosed_singleton, ho⟩ with h | h
-  · exact (singleton_nonempty x).ne_empty h
-  · obtain ⟨y, hy⟩ := exists_ne x
-    exact hy (by simpa [← h] using mem_univ y)
-
-/-- A retract of a contractible space is contractible. -/
-theorem contractibleSpace_of_retract {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [ContractibleSpace Y] (i : C(X, Y)) (r : C(Y, X)) (hri : ∀ x, r (i x) = x) :
-    ContractibleSpace X := by
-  obtain ⟨y₀, ⟨H⟩⟩ := id_nullhomotopic Y
-  refine (contractible_iff_id_nullhomotopic X).2 ⟨r y₀, ⟨?_⟩⟩
-  exact
-    { toFun := fun p ↦ r (H (p.1, i p.2))
-      continuous_toFun := r.continuous.comp
-        (H.continuous.comp (continuous_fst.prodMk (i.continuous.comp continuous_snd)))
-      map_zero_left := fun x ↦ by simp [hri]
-      map_one_left := fun x ↦ by simp }
 
 namespace RigidAttachment
 

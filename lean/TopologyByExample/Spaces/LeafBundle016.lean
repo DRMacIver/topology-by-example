@@ -1200,11 +1200,11 @@ private theorem isPreconnected_rigidSquare_diff_AB :
       · rintro (h | h)
         · have h1 : RigidDendriteConstruction.dyadic (Nat.unpair n).1 = 0 :=
             congrArg (fun p : RigidSquare ↦ (p.val.1.1 : ℝ)) h
-          have hpos := RigidAttachmentsConstruction.dyadic_pos (Nat.unpair n).1
+          have hpos := RigidDendriteConstruction.dyadic_pos (Nat.unpair n).1
           linarith
         · have h1 : RigidDendriteConstruction.dyadic (Nat.unpair n).1 = 1 :=
             congrArg (fun p : RigidSquare ↦ (p.val.1.1 : ℝ)) h
-          have hlt := RigidAttachmentsConstruction.dyadic_lt_one (Nat.unpair n).1
+          have hlt := RigidDendriteConstruction.dyadic_lt_one (Nat.unpair n).1
           linarith
   rw [hcover]
   have htree : ∀ n : ℕ, IsPreconnected ((fun z : RigidSubtree n ↦
@@ -1218,11 +1218,11 @@ private theorem isPreconnected_rigidSquare_diff_AB :
     rintro (h | h)
     · have h1 : RigidDendriteConstruction.dyadic (Nat.unpair n).1 = 0 :=
         congrArg (fun p : I × I ↦ (p.1 : ℝ)) h
-      have hpos := RigidAttachmentsConstruction.dyadic_pos (Nat.unpair n).1
+      have hpos := RigidDendriteConstruction.dyadic_pos (Nat.unpair n).1
       linarith
     · have h1 : RigidDendriteConstruction.dyadic (Nat.unpair n).1 = 1 :=
         congrArg (fun p : I × I ↦ (p.1 : ℝ)) h
-      have hlt := RigidAttachmentsConstruction.dyadic_lt_one (Nat.unpair n).1
+      have hlt := RigidDendriteConstruction.dyadic_lt_one (Nat.unpair n).1
       linarith
   have hmeet : ∀ n : ℕ, baseIncl (RigidAttachmentsConstruction.squareDenseSeq n) ∈
       (fun z : RigidSubtree n ↦ (⟨(RigidAttachmentsConstruction.squareDenseSeq n, z.val),
