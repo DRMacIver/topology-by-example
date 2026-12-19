@@ -1552,6 +1552,10 @@ arc connectedness of indiscrete locally arc-connected spaces.
   - `TopologyByExample/Spaces/OrderOctahedron.lean`, `HigmanCocycle.lean` and
     `HigmanObstruction.lean` detect a lifted sphere in the universal cover of the
     84-vertex complex. `HigmanCylinder.lean` adds a prism and an oscillating cylinder.
+  - The four-block construction in `TopologyByExample/Spaces/HigmanAspherical.lean`
+    gives the aspherical 161-point model. `HigmanDismantling.lean` reduces the
+    homology calculation to a 97-point core. `HigmanAsphericalRealization.lean` and
+    `HigmanAsphericalCylinder.lean` realise the last two acyclic CW profiles.
   - `TopologyByExample/Spaces/KleinOrder.lean` and `KleinCircleOrder.lean` construct
     an aspherical complex with torsion in homology and Euler characteristic −1.
     `ThetaTwins.lean` and `KleinTheta.lean` use a theta graph symmetry on its product.

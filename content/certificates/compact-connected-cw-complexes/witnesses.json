@@ -964,6 +964,14 @@
     {
       "pattern": "0000100111101000011",
       "recipe": "higman-order-complex"
+    },
+    {
+      "pattern": "0000110111101000001",
+      "recipe": "higman-four-block-complex-prism-oscillating-wedge"
+    },
+    {
+      "pattern": "0000110111101000011",
+      "recipe": "higman-four-block-complex"
     }
   ]
 }
