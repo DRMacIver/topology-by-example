@@ -257,6 +257,19 @@ countable pseudocharacter are countable. It follows that every path in the space
 `Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
 compactly coherent.
 
+The [ranked triples](../notes/triple-priorities/investigation.md) also use
+`Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
+`Theorems/WellBasedPaths.lean` for exclusions. Witnesses use
+`Theorems/CofiniteContractible.lean`, `Operators/SumCompactCovers.lean` and
+the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgehog`,
+`OddSupportBingH`, `RealUpperFaces` and `SierpinskiPowerGeneric`.
+`Operators/ClosedExtensionK.lean` transfers the k-Lindelöf property across a closed
+extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
+relative compactness and para-Lindelöfness.
+`Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
+compact Hausdorff subsets. `Spaces/CornerCube.lean` modifies the cube topology
+at one corner to separate local arc connectedness from arc connectedness.
+
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
 For each identifier `Tnnn`, the namespace `TopologyByExample.ForbiddenTriples`

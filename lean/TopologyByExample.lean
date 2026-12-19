@@ -225,6 +225,7 @@ public import TopologyByExample.Forcing.Layer039
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Proper.Laver
 public import TopologyByExample.Forcing.Soundness
+public import TopologyByExample.Operators.ClosedExtensionK
 public import TopologyByExample.Operators.AlphaTransfers
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
@@ -286,6 +287,7 @@ public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Operators.StrategicMenger
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.SumCompactCovers
 public import TopologyByExample.Operators.SumExtendedTransfers
 public import TopologyByExample.Operators.SumReflection
 public import TopologyByExample.Operators.SumPreconnected
@@ -352,6 +354,13 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.CornerCube
+public import TopologyByExample.Spaces.SierpinskiPowerGeneric
+public import TopologyByExample.Spaces.RealUpperFaces
+public import TopologyByExample.Spaces.OddSupportBingH
+public import TopologyByExample.Spaces.CocountableHedgehog
+public import TopologyByExample.Spaces.MADRationalCylinder
+public import TopologyByExample.Spaces.CountableFenceFan
 public import TopologyByExample.Spaces.AcyclicProductGadgets
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.AlphaBranches
@@ -954,6 +963,9 @@ public import TopologyByExample.Theorems.HomogeneousBaire
 public import TopologyByExample.Theorems.HomogeneousCuts
 public import TopologyByExample.Theorems.HomogeneousLine
 public import TopologyByExample.Theorems.HomogeneousOrder
+public import TopologyByExample.Theorems.KThreeTight
+public import TopologyByExample.Theorems.KThreeSequential
+public import TopologyByExample.Theorems.LocalCompactStars
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
@@ -1044,6 +1056,7 @@ public import TopologyByExample.Theorems.NetworkCompactTests
 public import TopologyByExample.Theorems.NetworkExtent
 public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSeparation
+public import TopologyByExample.Theorems.CofiniteContractible
 public import TopologyByExample.Theorems.CofiniteSymmetry
 public import TopologyByExample.Theorems.CountableToronto
 public import TopologyByExample.Theorems.DispersionMinimal
@@ -1086,6 +1099,7 @@ public import TopologyByExample.Theorems.CompactTestDispersion
 public import TopologyByExample.Theorems.CompactTestLayers
 public import TopologyByExample.Theorems.CompactTestSpecialisations
 public import TopologyByExample.Theorems.CompactTestTightness
+public import TopologyByExample.Theorems.CompactTestsR1
 public import TopologyByExample.Theorems.CompactTraceChoices
 public import TopologyByExample.Theorems.CompactTraceSelection
 public import TopologyByExample.Theorems.CompactTupleSelections
@@ -2730,6 +2744,7 @@ public import TopologyByExample.Theorems.PseudonormalCurves
 public import TopologyByExample.Theorems.PseudonormalPaths
 public import TopologyByExample.Theorems.PseudonormalR0
 public import TopologyByExample.Theorems.PseudoradialCompact
+public import TopologyByExample.Theorems.PseudoradialGDelta
 public import TopologyByExample.Theorems.PseudoradialSequences
 public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedLoops
@@ -3115,6 +3130,7 @@ public import TopologyByExample.Theorems.WedgeGames
 public import TopologyByExample.Theorems.WedgeHomology
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WeissCountablyCompact
+public import TopologyByExample.Theorems.WellBasedPaths
 public import TopologyByExample.Theorems.WellOrderLowerSet
 public import TopologyByExample.Theorems.WellOrderUpperSets
 public import TopologyByExample.Theorems.ZeroDimAndScatteredChar

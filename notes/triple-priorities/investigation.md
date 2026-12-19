@@ -64,5 +64,38 @@ further ZFC rows removed (2.7838% of the remainder), leaving
 is 59,698,738,007,554,348 rows. The counts for rank 73 alone on `ecad5720a`
 are identical, so the two checkpoints have disjoint effects.
 
+## Third checkpoint
+
+After integrating `a32e97b9a` the first two checkpoints together exclude
+225,230,698,749,227,928 ZFC profiles and 68,115,230,316,090,591 with
+the conditional clauses. These replace the earlier measurements when
+using the new base. On that base the next seven implications give the
+following **additional** exact reductions in this order.
+
+| Rank | Implication | ZFC | With conditional clauses |
+| ---: | --- | ---: | ---: |
+| 228 | [Pseudoradial Gδ spaces are sequential](../../content/theorems/gdelta-space-pseudoradial-implies-sequential.md) | 12,397,323,763,929,588 | 4,350,907,868,767,518 |
+| 926 | [Compact coherence and R₁ imply compact generation](../../content/theorems/k1-space-r1-implies-k2-space.md) | 7,123,261,411,404,148 | 2,826,104,208,722,320 |
+| 909 | [Well-based R₀ spaces with open path components are first countable](../../content/theorems/well-based-r0-open-path-components-implies-first-countable.md) | 13,402,553,737,341,876 | 4,966,980,554,978,186 |
+| 157 | [Local relative compactness and para-Lindelöfness imply strong paracompactness](../../content/theorems/para-lindelof-locally-relatively-compact-implies-strongly-paracompact.md) | 15,845,779,162,590,106 | 4,851,575,481,434,544 |
+| 81 | [Hereditarily Lindelöf k₃-spaces are sequential](../../content/theorems/hereditarily-lindelof-k3-space-implies-sequential.md) | 4,135,636,045,671,018 | 1,607,972,508,563,468 |
+| 518 | [Hereditarily paracompact k₃-spaces are sequential](../../content/theorems/hereditarily-paracompact-k3-space-implies-sequential.md) | 4,551,068,582,611,670 | 1,903,227,105,761,802 |
+| 188 | [Countable spread in k₃-spaces implies countable tightness](../../content/theorems/countable-spread-k3-space-implies-countable-tightness.md) | 2,894,867,618,242,964 | 1,182,442,907,410,632 |
+| | **Total** | **60,350,490,321,791,370** | **21,689,210,635,638,470** |
+
+The new theory entails all clauses of the previous one by SAT checks
+on both formulas. Thus the ZFC denominator after the first two
+checkpoints is at most 5,397,160,456,303,419,513 and the reduction at
+this checkpoint is at least 1.118%. The count at rank 909 uses the
+stronger R₀ theorem, including the case where T₁ fails.
+
+The [countable fan of fences](../../content/spaces/countable-fence-fan/index.md)
+answers rank 1, the [rational cylinder](../../content/spaces/mad-rational-cylinder/index.md)
+answers rank 3 and the [modified cube](../../content/spaces/corner-cube/index.md)
+answers rank 27, which is also TBE-OP-11129. The
+[closed extension of the branching fan](../../content/spaces/closed-extension-branch-fan/index.md)
+alone supplies 30 signed triples, some with other known witnesses.
+These examples do not contribute to the reductions in the table.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
