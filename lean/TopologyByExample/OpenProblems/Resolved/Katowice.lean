@@ -47,69 +47,73 @@ theorem op0068 :
     ¬ SetTheoreticFlagship.SzymanskiOmegaStarHomeomorphicOmega1Star :=
   noOmega (X := TopologyByExample.OmegaOne)
 
+/-- The common hypothesis of the Nyikos implications is impossible in ZFC. -/
+theorem not_axiomOmega : ¬ Opit2Ch18To37.AxiomOmegaProp :=
+  noOmega
+
 /-- TBE-OP-1301. The two remainders cannot be homeomorphic. -/
 theorem op1301 :
     BetaNatAndUltrafilters.AxiomOmegaImpliesExistsPPoint :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-2600. The two remainders cannot be homeomorphic. -/
 theorem op2600 :
     Opit2Ch18To37.NyikosAxiomOmegaNegatesClub :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-3001. The two remainders cannot be homeomorphic. -/
 theorem op3001 :
     Opit2Ch18To37.NyikosAxiomOmegaImpliesContinuumAlephTwo :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-3002. The two remainders cannot be homeomorphic. -/
 theorem op3002 :
     Opit2Ch18To37.NyikosAxiomOmegaNegatesStick :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-3422. The two remainders cannot be homeomorphic. -/
 theorem op3422 :
     Opit2Ch18To37.NyikosAxiomOmegaImpliesNoPPoints :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-3731. The two remainders cannot be homeomorphic. -/
 theorem op3731 :
     BetaNatAndUltrafilters.AxiomOmegaImpliesNoOmega2Ovals :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-4083. The two remainders cannot be homeomorphic. -/
 theorem op4083 :
     BetaNatAndUltrafilters.AxiomOmegaImpliesDualOmega1Ovals :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-4085. The two remainders cannot be homeomorphic. -/
 theorem op4085 :
     Opit2Ch18To37.NyikosAxiomOmegaImpliesAlmostDisjointAlephOne :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-4086. The two remainders cannot be homeomorphic. -/
 theorem op4086 :
     Opit2Ch18To37.NyikosAxiomOmegaImpliesReapingAlephOne :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-4087. The two remainders cannot be homeomorphic. -/
 theorem op4087 :
     Opit2Ch18To37.NyikosAxiomOmegaImpliesUltrafilterAlephOne :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-4270. The two remainders cannot be homeomorphic. -/
 theorem op4270 :
     Opit2Ch18To37.NyikosAxiomOmegaImpliesIndependenceAlephOne :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-4271. The two remainders cannot be homeomorphic. -/
 theorem op4271 :
     Opit2Ch18To37.NyikosAxiomOmegaImpliesNonMeagreAlephOne :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 /-- TBE-OP-4621. The two remainders cannot be homeomorphic. -/
 theorem op4621 :
     BetaNatAndUltrafilters.AxiomOmegaImpliesDisjointClopenFamilyMeetingUOmega1 :=
-  fun h ↦ (noOmega h).elim
+  fun h ↦ (not_axiomOmega h).elim
 
 end TopologyByExample.OpenProblems.Solutions.Katowice
