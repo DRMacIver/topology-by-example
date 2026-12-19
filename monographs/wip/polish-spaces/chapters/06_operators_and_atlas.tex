@@ -516,6 +516,81 @@ just one leaf. For instance, applying $\mathcal A$ to the pseudo-arc
 and to the arcless frame gives two rigid arcless continua separated
 by the fixed-point property.
 
+\subsection{Preserving a countable dispersion set}
+
+Every leaf of $\mathcal A(X)$ contains a pseudo-arc, so a countable
+dispersion set is impossible. Replace the pseudo-arc in the triangular
+schedule by a frame $B$ as follows. Choose a minimal subcontinuum $K$
+joining the two points $p,q$ used in the arcless frame and take
+the same twelve edges with $K$ as the model edge.
+
+The choice of $K$ is possible.
+Every nonempty chain of subcontinua containing $p,q$ has compact
+intersection containing both. If the intersection were disconnected,
+separate its two closed parts by disjoint open sets. By compactness
+some member of the chain would lie in their union, meeting both.
+This contradicts connectedness, so Zorn's lemma applies.
+
+For $x\in K$ every nonempty clopen part of $K\setminus\{x\}$
+contains a surviving endpoint. Otherwise its complement together
+with $x$ is a proper closed subset containing $p,q$. It is connected,
+since in a separation the part missing $x$ would be clopen in $K$.
+This contradicts minimality.
+
+Now delete a tuple $z$ from the frame $B$. The four vertices with a
+single $q$ and the other coordinates $p$ are joined in pairs by two
+edges meeting at a vertex with two entries $q$. Choose $k$ with
+$z_k=p$. The three edges with the $k$th coordinate fixed at $q$
+survive intact and meet at a single vertex. Each other surviving
+single-$q$ vertex joins this union by varying the $k$th coordinate,
+since only that vertex itself has $k$th coordinate $p$ on this edge.
+At each surviving double-$q$ vertex at least one incident edge is
+intact. Thus all surviving vertices lie in the same connected
+component. Any nonempty clopen part of the punctured frame must meet
+a surviving vertex by the endpoint property on a punctured edge
+and connectedness on an intact edge. This proves connectedness of
+the punctured frame.
+
+The proof by puncture counts gives a rigid tree $T$ of copies of $B$.
+Attaching copies of $T$ to a nondegenerate Polish space $X$ along a
+repeated dense sequence with distinct noncut roots gives the rigid
+frame attachment $\mathcal F(X)$. Projection onto the first leaf
+followed by projection onto its initial frame gives a retraction
+onto $B$. Composing with the rotation of $B$ and inclusion gives a
+fixed-point-free self-map of $\mathcal F(X)$.
+
+The frame $B$ inherits a countable dispersion set from the original
+arcless frame by restriction.
+
+Choose a countable dispersion set $D$ in $B$. Remove its copy from
+every piece of the marked tree. Let $S$ be a connected subset of
+the remainder. If its $n$th projection misses $D$, that projection
+is constant. Otherwise take a value $v\in D$ of this projection.
+Its fibre in $S$ is closed and also open. Indeed, no point of this
+fibre lies in the $n$th piece. If a later coordinate differs from
+the basepoint, this open condition determines all earlier coordinates
+by the attachment rules. If no later coordinate differs, the $n$th
+coordinate must be the basepoint and the earlier coordinates differ
+from the tuple at which piece $n$ attaches. This inequality persists
+on a neighbourhood and forces coordinate $n$ to remain at the
+basepoint. Thus the fibre is open, as asserted. By connectedness
+the projection is constant in either case. This works for every $n$,
+so $S$ has at most one point.
+
+If $X$ has a countable dispersion set, remove it from the core along with all the
+points of attachment and a countable dispersion set from each leaf.
+Each leaf meets the remainder in a clopen set. Thus a connected
+subset lies in one such set or in the remaining core. In either
+case it has at most one point.
+
+Consequently $T$ also has dimension at most one by compactness.
+The same dimension and compactness arguments as for $\mathcal A$
+apply. For a disconnected rigid example take $T\sqcup\mathcal F(T)$.
+Every puncture of $T$ has finitely many components, while deleting
+a point of attachment from $\mathcal F(T)$ gives infinitely many
+disjoint nonempty clopen sets. Thus the two components cannot be
+exchanged, and each is rigid.
+
 \subsection{A product obstruction from one compact factor}
 
 Suppose a metrizable space contains a nondegenerate connected set

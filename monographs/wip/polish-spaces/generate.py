@@ -99,6 +99,7 @@ OP_DISPLAY = {
     "sum": r"\oplus",
     "product": r"\times",
     "wedge": r"\vee",
+    "frame-attachment": r"\mathcal{F}",
     "arcless-attachment": r"\mathcal{A}",
     "dispersion-double": r"\Delta",
     "rigid-attachment": r"\mathcal{R}",

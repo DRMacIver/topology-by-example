@@ -167,6 +167,19 @@ To force dimension greater than one, one can take a
 A nondegenerate connected subset in the other factor suffices, even
 if it contains no nondegenerate compact connected subset.
 
+In the [frame attachment](../operators/frame-attachment.md), the
+building blocks are frames whose edges are minimal continua joining
+their endpoints. The [rigidity argument](../theorems/frame-attachment-rigidity.md)
+still works. This construction preserves
+[countable dispersion](../theorems/frame-attachment-dispersion.md)
+and always admits a [fixed-point-free self-map](../theorems/frame-attachment-fixed-points.md).
+
+A nonempty homogeneous locally connected Polish space with countable
+dispersion [admits a compatible group structure](../theorems/homogeneous-polish-dispersion-admits-group.md).
+If it has no isolated points, it has [local real coordinates](../theorems/homogeneous-dispersion-one-manifold.md).
+Its components are then open copies of the same line or circle, and
+the discrete component index can be made into a cyclic group.
+
 ## Status of the classification
 
 The classification is partial. A combination left unresolved may still

@@ -3684,6 +3684,94 @@
     {
       "pattern": "0000010000000001110100001000111",
       "recipe": "sum(arcless-attachment(product(arcless-frame, pseudo-arc)), one-point-space)"
+    },
+    {
+      "pattern": "0000010000001000000000001000000",
+      "recipe": "sum(frame-attachment(erdos-star), marker-tree-cut-rigid)"
+    },
+    {
+      "pattern": "1000010000001000000000001000000",
+      "recipe": "frame-attachment(erdos-star)"
+    },
+    {
+      "pattern": "0000010000001000000100001000000",
+      "recipe": "sum(frame-attachment(erdos-star), one-point-space)"
+    },
+    {
+      "pattern": "0000010000001000000000001000011",
+      "recipe": "sum(frame-attachment(arcless-frame), marker-tree-sum-rigid)"
+    },
+    {
+      "pattern": "1000010000001000000000001000011",
+      "recipe": "frame-attachment(countable-dimensional-erdos-star)"
+    },
+    {
+      "pattern": "0000010000001000000100001000011",
+      "recipe": "sum(frame-attachment(countable-dimensional-erdos-star), one-point-space)"
+    },
+    {
+      "pattern": "0000010000001000000000001000111",
+      "recipe": "sum(frame-attachment(arcless-frame), marker-tree-cut-rigid)"
+    },
+    {
+      "pattern": "1000010000001000000000001000111",
+      "recipe": "frame-attachment(finite-erdos-star)"
+    },
+    {
+      "pattern": "0000010000001000000100001000111",
+      "recipe": "sum(frame-attachment(finite-erdos-star), one-point-space)"
+    },
+    {
+      "pattern": "0000010000001000000000001001111",
+      "recipe": "sum(frame-attachment(arcless-frame), marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "1000010000001000000000001001111",
+      "recipe": "frame-attachment(dispersion-point-double)"
+    },
+    {
+      "pattern": "0000010000001000010000001001111",
+      "recipe": "sum(frame-attachment(deleted-arcless-comb), frame-attachment(arcless-frame))"
+    },
+    {
+      "pattern": "1000010000001000010000001001111",
+      "recipe": "frame-attachment(wedge(deleted-arcless-comb, arcless-frame))"
+    },
+    {
+      "pattern": "0000010000001000110000001001111",
+      "recipe": "sum(frame-attachment(punctured-arcless-comb), frame-attachment(arcless-frame))"
+    },
+    {
+      "pattern": "1000010000001000110000001001111",
+      "recipe": "frame-attachment(wedge(punctured-arcless-comb, arcless-frame))"
+    },
+    {
+      "pattern": "0000010000000001110000001001111",
+      "recipe": "sum(frame-attachment(arcless-frame), frame-attachment(pseudo-arc))"
+    },
+    {
+      "pattern": "1000010000001001110000001001111",
+      "recipe": "frame-attachment(arcless-frame)"
+    },
+    {
+      "pattern": "0000010000001000000100001001111",
+      "recipe": "sum(frame-attachment(dispersion-point-double), one-point-space)"
+    },
+    {
+      "pattern": "0000010000001000010100001001111",
+      "recipe": "sum(frame-attachment(deleted-arcless-comb), one-point-space)"
+    },
+    {
+      "pattern": "0000010000001000110100001001111",
+      "recipe": "sum(frame-attachment(punctured-arcless-comb), one-point-space)"
+    },
+    {
+      "pattern": "0000010000001001110100001001111",
+      "recipe": "sum(frame-attachment(arcless-frame), one-point-space)"
+    },
+    {
+      "pattern": "0000010000001001110000001001111",
+      "recipe": "rigid-frame-pair"
     }
   ]
 }
