@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamGeneral
+public import TopologyByExample.Theorems.LiphamGeneral
 public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.CantorTreeBiconnected
 public import TopologyByExample.Theorems.SharpBouquet

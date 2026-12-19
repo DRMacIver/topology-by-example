@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamConeWitnesses
-public import TopologyByExample.Spaces.SparseTwin007
-public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.LiphamConeWitnesses
+public import TopologyByExample.Spaces.LiphamFibres
+public import TopologyByExample.Operators.SumReflection
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 import Mathlib.Tactic.TypeStar
@@ -20,12 +21,9 @@ Arens square as one summand.
 
 ## Main results
 
-* `ArensPlane.IsArensSet.not_regularSpace_of_mid`: in an Arens-type subspace whose points on the
-  line `x = 1/2` have dense heights, no open set containing such a point is regular, since
-  every horizontal strip around a point of the line crosses every square around a nearby ordinary
-  point.
-* `LiphamConeSums.arensSquare_exists_not_metrizableSpace`: some point of the Arens square has no
-  metrizable open neighbourhood.
+The facts about the Arens square used here (`ArensSquare.exists_not_metrizableSpace`: some point
+of the middle line has no metrizable open neighbourhood) are in `Spaces/LiphamFibres.lean`.
+
 * `LiphamConeSums.ArensNatPowerCone` (row `100000100000?100000`),
   `LiphamConeSums.ArensSorgenfreyCone` (row `100001100010?100000`) and
   `LiphamConeSums.ArensSorgenfreyPlaneCone` (row `100001100000?100000`).
@@ -42,140 +40,16 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample
 
-namespace ArensPlane.IsArensSet
-
-variable {A : Set ArensPlane}
-
-/-- In an Arens-type subspace whose points on the line `x = 1/2` have dense heights, no open set
-containing a point of that line is regular: the closure of every neighbourhood of a nearby
-ordinary point picks up points of the line, which ordinary neighbourhoods miss. -/
-theorem not_regularSpace_of_mid (hA : IsArensSet A)
-    (hmid : ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∃ m ∈ A, m.x = 1 / 2 ∧ a < m.y ∧ m.y < b)
-    (m : A) (hmx : m.val.x = 1 / 2) (hm0 : 0 < m.val.y) (hm1 : m.val.y < 1)
-    {V : Set A} (hV : IsOpen V) (hmV : m ∈ V) : ¬RegularSpace V := by
-  intro _
-  obtain ⟨ε, hε, hεV⟩ := (hasBasis_nhds_sub m).mem_iff.1 (hV.mem_nhds hmV)
-  rw [basic_mid hm0.ne' hmx] at hεV
-  set η := min (ε / 2) (min m.val.y (1 - m.val.y)) with hη
-  have hη0 : 0 < η := lt_min (half_pos hε) (lt_min hm0 (by linarith))
-  have hηε : η ≤ ε / 2 := min_le_left _ _
-  have hηm : η ≤ m.val.y := (min_le_right _ _).trans (min_le_left _ _)
-  have hη1 : η ≤ 1 - m.val.y := (min_le_right _ _).trans (min_le_right _ _)
-  obtain ⟨z, hzA, hz1, hz2, hz3, hz4, hzx⟩ := hA.dense (3 / 8) (5 / 8) (m.val.y - η / 2)
-    (m.val.y + η / 2) (by norm_num) (by norm_num) (by norm_num) (by linarith) (by linarith)
-    (by linarith)
-  have hz0 : 0 < z.y := by linarith
-  have hzV : (⟨z, hzA⟩ : A) ∈ V := hεV ⟨by linarith, by linarith, hz0.ne',
-    abs_lt.2 ⟨by linarith, by linarith⟩⟩
-  let zz : V := ⟨⟨z, hzA⟩, hzV⟩
-  have hN : {w : V | w.val.val ∈ basic z 1} ∈ 𝓝 zz :=
-    ((isOpen_basic z one_pos).preimage
-      (continuous_subtypeVal.comp continuous_subtypeVal)).mem_nhds (mem_basic_self z one_pos)
-  obtain ⟨C, ⟨hCn, hCc⟩, hCN⟩ := (closed_nhds_basis zz).mem_iff.1 hN
-  have hC' : ((↑) : V → A) '' C ∈ 𝓝 (⟨z, hzA⟩ : A) := by
-    rw [← hV.isOpenEmbedding_subtypeVal.map_nhds_eq zz]
-    exact image_mem_map hCn
-  obtain ⟨δ, hδ, hδC⟩ := (hasBasis_nhds_sub _).mem_iff.1 hC'
-  set θ := min δ (ε / 4) with hθ
-  have hθ0 : 0 < θ := lt_min hδ (by linarith)
-  have hθδ : θ ≤ δ := min_le_left _ _
-  have hθε : θ ≤ ε / 4 := min_le_right _ _
-  obtain ⟨m', hm'A, hm'x, hm'1, hm'2⟩ := hmid (max 0 (z.y - θ)) (min 1 (z.y + θ))
-    (le_max_left _ _) (max_lt (lt_min one_pos (by linarith)) (lt_min (by linarith) (by linarith)))
-    (min_le_left _ _)
-  have hm'0 : 0 < m'.y := (le_max_left _ _).trans_lt hm'1
-  have hm'lo : z.y - θ < m'.y := (le_max_right _ _).trans_lt hm'1
-  have hm'hi : m'.y < z.y + θ := hm'2.trans_le (min_le_right _ _)
-  have hm'u : m'.y < 1 := hm'2.trans_le (min_le_left _ _)
-  have hm'V : (⟨m', hm'A⟩ : A) ∈ V := hεV ⟨by rw [hm'x]; norm_num, by rw [hm'x]; norm_num,
-    hm'0.ne', abs_lt.2 ⟨by linarith, by linarith⟩⟩
-  have hcl : (⟨m', hm'A⟩ : A) ∈ closure (((↑) : A → ArensPlane) ⁻¹' basic z δ) :=
-    hA.mid_mem_closure_basic_ord ⟨m', hm'A⟩ hm'x hm'0 hm'u hz0 hzx (by linarith) (by linarith)
-      (abs_lt.2 ⟨by linarith, by linarith⟩)
-  have hmem : (⟨⟨m', hm'A⟩, hm'V⟩ : V) ∈ closure C := by
-    rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image]
-    exact closure_mono hδC hcl
-  have hmN : m' ∈ basic z 1 := hCN (hCc.closure_eq ▸ hmem)
-  rw [basic_ord hz0.ne' hzx] at hmN
-  exact hmN.2.2.2 hm'x
-
-end ArensPlane.IsArensSet
-
 namespace LiphamConeSums
 
 open MetricZFC LiphamDoubled SorgenfreyLine LiphamCone
 
-/-! ### The Arens square -/
-
-theorem arensSet_exists_mid {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1) :
-    ∃ m ∈ arensSet, m.x = 1 / 2 ∧ a < m.y ∧ m.y < b := by
-  have hs : (0 : ℝ) < √2 := by positivity
-  obtain ⟨r, h1, h2⟩ := exists_rat_btwn (div_lt_div_of_pos_right hab hs)
-  have h1' : a < r * √2 := by rwa [div_lt_iff₀ hs] at h1
-  have h2' : r * √2 < b := by rwa [lt_div_iff₀ hs] at h2
-  exact ⟨ArensPlane.mk (1 / 2) (r * √2), .inr (.inr (.inr ⟨r, rfl, by linarith, by linarith⟩)),
-    rfl, h1', h2'⟩
-
-/-- Some point of the Arens square, on the line `x = 1/2`, has no metrizable (indeed no
-regular) open neighbourhood. -/
-theorem arensSquare_exists_not_metrizableSpace :
-    ∃ m : ArensSquare, ∀ V : Set ArensSquare, IsOpen V → m ∈ V → ¬MetrizableSpace V := by
-  obtain ⟨m, hmA, hmx, hm0, hm1⟩ := arensSet_exists_mid (a := 0) (b := 1) le_rfl one_pos le_rfl
-  refine ⟨⟨m, hmA⟩, fun V hV hmV _ ↦ ?_⟩
-  let := metrizableSpaceMetric V
-  have hreg : RegularSpace V := inferInstance
-  exact ArensSquare.isArensSet.not_regularSpace_of_mid
-    (fun _ _ ha hab hb ↦ arensSet_exists_mid ha hab hb) ⟨m, hmA⟩ hmx hm0 hm1 hV hmV hreg
-
-theorem arensSquare_not_regularSpace : ¬RegularSpace ArensSquare := fun _ ↦
-  ArensSquare.not_t25Space inferInstance
-
-/-! ### Sums -/
-
-section Sum
-
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-theorem sum_inl_not_metrizableSpace {x : X}
-    (hx : ∀ V : Set X, IsOpen V → x ∈ V → ¬MetrizableSpace V) (V : Set (X ⊕ Y))
-    (hV : IsOpen V) (hxV : Sum.inl x ∈ V) : ¬MetrizableSpace V := fun _ ↦
-  hx (Sum.inl ⁻¹' V) (hV.preimage continuous_inl) hxV
-    ((V.restrictPreimage_isEmbedding
-      (IsEmbedding.inl : IsEmbedding (Sum.inl : X → X ⊕ Y))).metrizableSpace)
-
-theorem sum_inr_not_metrizableSpace {y : Y}
-    (hy : ∀ V : Set Y, IsOpen V → y ∈ V → ¬MetrizableSpace V) (V : Set (X ⊕ Y))
-    (hV : IsOpen V) (hyV : Sum.inr y ∈ V) : ¬MetrizableSpace V := fun _ ↦
-  hy (Sum.inr ⁻¹' V) (hV.preimage continuous_inr) hyV
-    ((V.restrictPreimage_isEmbedding
-      (IsEmbedding.inr : IsEmbedding (Sum.inr : Y → X ⊕ Y))).metrizableSpace)
-
-theorem not_regularSpace_sum_of_left (h : ¬RegularSpace X) : ¬RegularSpace (X ⊕ Y) := fun _ ↦
-  h (IsEmbedding.inl : IsEmbedding (Sum.inl : X → X ⊕ Y)).isInducing.regularSpace
-
-theorem not_firstCountableTopology_sum_of_right (h : ¬FirstCountableTopology Y) :
-    ¬FirstCountableTopology (X ⊕ Y) := fun _ ↦
-  h (IsEmbedding.inr : IsEmbedding (Sum.inr : Y → X ⊕ Y)).firstCountableTopology
-
-theorem not_secondCountableTopology_sum_of_right (h : ¬SecondCountableTopology Y) :
-    ¬SecondCountableTopology (X ⊕ Y) := fun _ ↦
-  h (IsEmbedding.inr : IsEmbedding (Sum.inr : Y → X ⊕ Y)).secondCountableTopology
-
-theorem not_lindelofSpace_sum_of_right (h : ¬LindelofSpace Y) : ¬LindelofSpace (X ⊕ Y) :=
-  fun _ ↦ h ⟨by
-    simpa using (IsClosedEmbedding.inr : IsClosedEmbedding (Sum.inr : Y → X ⊕ Y))
-      |>.isLindelof_preimage (isLindelof_univ (X := X ⊕ Y))⟩
-
-end Sum
-
-theorem natPower_not_lindelofSpace : ¬LindelofSpace NaturalsContinuumPower := fun _ ↦
-  NaturalsContinuumPower.not_normalSpace inferInstance
-
-attribute [local instance] NaturalsContinuumPower.separableSpace
+attribute [local instance] ArensSquare.nonempty NaturalsContinuumPower.separableSpace
 
 /-! ### The witnesses -/
 
 attribute [local instance] planar_infinite
+  LiphamMultiplied.planarPoint_neBot SorgenfreyLine.nontrivial
 
 /-! Shared values of the cone blow-ups of the planar space below. -/
 
@@ -212,7 +86,7 @@ theorem not_hasDispersionPoint : ¬HasDispersionPoint ArensNatPowerCone :=
 theorem t2Space : T2Space ArensNatPowerCone := inferInstance
 
 theorem not_regularSpace : ¬RegularSpace ArensNatPowerCone :=
-  not_regularSpace' (not_regularSpace_sum_of_left arensSquare_not_regularSpace)
+  not_regularSpace' (not_regularSpace_sum_of_left ArensSquare.not_regularSpace)
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace ArensNatPowerCone := fun _ ↦
   not_regularSpace inferInstance
@@ -239,7 +113,8 @@ theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace ArensNat
   fun _ ↦ not_metrizableSpace inferInstance
 
 theorem not_lindelofSpace : ¬LindelofSpace ArensNatPowerCone :=
-  ConeBlowUp.not_lindelofSpace_of_not (not_lindelofSpace_sum_of_right natPower_not_lindelofSpace)
+  ConeBlowUp.not_lindelofSpace_of_not
+    (not_lindelofSpace_sum_of_right NaturalsContinuumPower.not_lindelofSpace)
 
 theorem not_paracompactSpace : ¬ParacompactSpace ArensNatPowerCone := fun _ ↦
   not_normalSpace inferInstance
@@ -258,12 +133,12 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace ArensNatPowerCone :=
   ConeBlowUp.not_locallyConnectedSpace
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace ArensNatPowerCone := by
-  obtain ⟨m, hm⟩ := arensSquare_exists_not_metrizableSpace
+  obtain ⟨m, hm⟩ := ArensSquare.exists_not_metrizableSpace
   exact ConeBlowUp.not_homogeneousSpace (sum_inl_not_metrizableSpace hm)
 
 theorem not_countableDenseHomogeneousSpace :
     ¬CountableDenseHomogeneousSpace ArensNatPowerCone := by
-  obtain ⟨m, hm⟩ := arensSquare_exists_not_metrizableSpace
+  obtain ⟨m, hm⟩ := ArensSquare.exists_not_metrizableSpace
   exact ConeBlowUp.not_countableDenseHomogeneousSpace (sum_inl_not_metrizableSpace hm)
 
 end ArensNatPowerCone
@@ -285,7 +160,7 @@ theorem not_hasDispersionPoint : ¬HasDispersionPoint ArensSorgenfreyCone :=
 theorem t2Space : T2Space ArensSorgenfreyCone := inferInstance
 
 theorem not_regularSpace : ¬RegularSpace ArensSorgenfreyCone :=
-  not_regularSpace' (not_regularSpace_sum_of_left arensSquare_not_regularSpace)
+  not_regularSpace' (not_regularSpace_sum_of_left ArensSquare.not_regularSpace)
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace ArensSorgenfreyCone := fun _ ↦
   not_regularSpace inferInstance
@@ -333,12 +208,12 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace ArensSorgenfreyCone 
   ConeBlowUp.not_locallyConnectedSpace
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace ArensSorgenfreyCone := by
-  obtain ⟨m, hm⟩ := arensSquare_exists_not_metrizableSpace
+  obtain ⟨m, hm⟩ := ArensSquare.exists_not_metrizableSpace
   exact ConeBlowUp.not_homogeneousSpace (sum_inl_not_metrizableSpace hm)
 
 theorem not_countableDenseHomogeneousSpace :
     ¬CountableDenseHomogeneousSpace ArensSorgenfreyCone := by
-  obtain ⟨m, hm⟩ := arensSquare_exists_not_metrizableSpace
+  obtain ⟨m, hm⟩ := ArensSquare.exists_not_metrizableSpace
   exact ConeBlowUp.not_countableDenseHomogeneousSpace (sum_inl_not_metrizableSpace hm)
 
 end ArensSorgenfreyCone
@@ -361,7 +236,7 @@ theorem not_hasDispersionPoint : ¬HasDispersionPoint ArensSorgenfreyPlaneCone :
 theorem t2Space : T2Space ArensSorgenfreyPlaneCone := inferInstance
 
 theorem not_regularSpace : ¬RegularSpace ArensSorgenfreyPlaneCone :=
-  not_regularSpace' (not_regularSpace_sum_of_left arensSquare_not_regularSpace)
+  not_regularSpace' (not_regularSpace_sum_of_left ArensSquare.not_regularSpace)
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace ArensSorgenfreyPlaneCone :=
   fun _ ↦ not_regularSpace inferInstance
@@ -409,12 +284,12 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace ArensSorgenfreyPlane
   ConeBlowUp.not_locallyConnectedSpace
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace ArensSorgenfreyPlaneCone := by
-  obtain ⟨m, hm⟩ := arensSquare_exists_not_metrizableSpace
+  obtain ⟨m, hm⟩ := ArensSquare.exists_not_metrizableSpace
   exact ConeBlowUp.not_homogeneousSpace (sum_inl_not_metrizableSpace hm)
 
 theorem not_countableDenseHomogeneousSpace :
     ¬CountableDenseHomogeneousSpace ArensSorgenfreyPlaneCone := by
-  obtain ⟨m, hm⟩ := arensSquare_exists_not_metrizableSpace
+  obtain ⟨m, hm⟩ := ArensSquare.exists_not_metrizableSpace
   exact ConeBlowUp.not_countableDenseHomogeneousSpace (sum_inl_not_metrizableSpace hm)
 
 end ArensSorgenfreyPlaneCone
@@ -425,9 +300,6 @@ abbrev FranklinSorgenfreyCone :=
   ConeBlowUp Planar planarPoint (FranklinRajagopalanInitial ⊕ ℝₗ)
 
 namespace FranklinSorgenfreyCone
-
-theorem franklin_not_paracompactSpace : ¬ParacompactSpace FranklinRajagopalanInitial := fun _ ↦
-  FranklinRajagopalanInitial.not_fullyT4Space fullyT4Space_of_normalSpace_of_paracompactSpace
 
 theorem nontrivial : Nontrivial FranklinSorgenfreyCone := inferInstance
 
@@ -472,7 +344,7 @@ theorem not_lindelofSpace : ¬LindelofSpace FranklinSorgenfreyCone :=
     FranklinRajagopalanInitial.not_lindelofSpace (lindelofSpace_sum_iff.1 h).1
 
 theorem not_paracompactSpace : ¬ParacompactSpace FranklinSorgenfreyCone :=
-  ConeBlowUp.not_paracompactSpace_of_not fun _ ↦ franklin_not_paracompactSpace
+  ConeBlowUp.not_paracompactSpace_of_not fun _ ↦ FranklinRajagopalanInitial.not_paracompactSpace
     ((IsClosedEmbedding.inl : IsClosedEmbedding (Sum.inl : FranklinRajagopalanInitial → _ ⊕ ℝₗ))
       |>.paracompactSpace)
 

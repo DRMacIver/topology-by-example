@@ -32,6 +32,15 @@ collects small general facts used to settle property values of such spaces.
   Hausdorff biconnected space is not locally connected.
 * `TopologyByExample.not_countableDenseHomogeneousSpace_of_not_homogeneousSpace`: a preconnected
   second-countable countable dense homogeneous space is homogeneous.
+* `TopologyByExample.not_homogeneousSpace_of_not_disjoint_nhds`,
+  `TopologyByExample.not_countableDenseHomogeneousSpace_of_not_disjoint_nhds`: a point that is not
+  separated from some other point, while some point (or a countable dense set of points) is
+  separated from every other point, rules out homogeneity (countable dense homogeneity).
+* `TopologyByExample.baireSpace_of_dense_iUnion_range`: a space covered, up to a dense set, by
+  the images of open continuous maps from Baire spaces is a Baire space.
+* `TopologyByExample.not_isCountablyGenerated_nhds_pi`: an uncountable power of `ℕ` is first
+  countable at no point; `not_metrizableSpace_of_not_isCountablyGenerated`: such a point has no
+  metrizable open neighbourhood.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -148,6 +157,120 @@ theorem countablyTightSpace_of_firstCountableTopology [FirstCountableTopology X]
   obtain ⟨u, hu, hlim⟩ := mem_closure_iff_seq_limit.mp hx
   exact ⟨range u, range_subset_iff.mpr hu, countable_range u,
     mem_closure_of_tendsto hlim (Eventually.of_forall fun n ↦ mem_range_self n)⟩
+
+/-! ### Homogeneity and points that are not Hausdorff-separated -/
+
+section NotSeparated
+
+variable {Z : Type*} [TopologicalSpace Z]
+
+theorem disjoint_nhds_homeomorph (e : Z ≃ₜ Z) {a b : Z} :
+    Disjoint (𝓝 (e a)) (𝓝 (e b)) ↔ Disjoint (𝓝 a) (𝓝 b) := by
+  rw [← e.map_nhds_eq, ← e.map_nhds_eq, Filter.disjoint_map e.injective]
+
+/-- If a point is not separated by disjoint neighbourhoods from some other point, while another
+point is separated from every other point, the space is not homogeneous. -/
+theorem not_homogeneousSpace_of_not_disjoint_nhds {s w z : Z} (hw : w ≠ s)
+    (hs : ¬Disjoint (𝓝 s) (𝓝 w)) (hz : ∀ v, v ≠ z → Disjoint (𝓝 z) (𝓝 v)) :
+    ¬HomogeneousSpace Z := by
+  intro hh
+  obtain ⟨e, he⟩ := hh.out s z
+  apply hs
+  rw [← disjoint_nhds_homeomorph e, he]
+  exact hz _ (by rw [← he]; exact e.injective.ne hw)
+
+/-- If a countable dense set consists of points separated from every other point, and some point
+is not separated from another one, the space is not countable dense homogeneous. -/
+theorem not_countableDenseHomogeneousSpace_of_not_disjoint_nhds {Q : Set Z} (hQc : Q.Countable)
+    (hQd : Dense Q) {s w : Z} (hw : w ≠ s) (hs : ¬Disjoint (𝓝 s) (𝓝 w))
+    (hQ : ∀ z ∈ Q, ∀ v, v ≠ z → Disjoint (𝓝 z) (𝓝 v)) : ¬CountableDenseHomogeneousSpace Z := by
+  intro hc
+  obtain ⟨e, he⟩ := hc.out (insert s Q) Q (hQc.insert s) (hQd.mono (subset_insert s Q)) hQc hQd
+  have hes : e s ∈ Q := he ▸ mem_image_of_mem e (mem_insert s Q)
+  apply hs
+  rw [← disjoint_nhds_homeomorph e]
+  exact hQ _ hes _ (e.injective.ne hw)
+
+end NotSeparated
+
+/-- A non-isolated point has a nontrivial punctured neighbourhood filter. -/
+theorem neBot_of_not_isOpen {X : Type*} [TopologicalSpace X] {p : X}
+    (hni : ¬IsOpen ({p} : Set X)) : (𝓝[≠] p).NeBot :=
+  ⟨fun h ↦ hni ((isOpen_singleton_iff_punctured_nhds p).mpr h)⟩
+
+/-! ### Further general facts -/
+
+/-- A finite `T₁` space is discrete, so a `T₁` space failing a property of discrete spaces is
+infinite. -/
+theorem infinite_of_not_of_discreteTopology {X : Type*} [TopologicalSpace X] [T1Space X]
+    {C : Prop} (h : ¬C) (hC : DiscreteTopology X → C) : Infinite X := by
+  by_contra hX
+  rw [not_infinite_iff_finite] at hX
+  exact h (hC inferInstance)
+
+/-- A space in which the union of the ranges of a family of continuous open maps out of Baire
+spaces is dense is a Baire space. -/
+theorem baireSpace_of_dense_iUnion_range {X ι : Type*} [TopologicalSpace X] {Z : ι → Type*}
+    [∀ i, TopologicalSpace (Z i)] [∀ i, BaireSpace (Z i)] (e : ∀ i, Z i → X)
+    (hc : ∀ i, Continuous (e i)) (ho : ∀ i, IsOpenMap (e i)) (hd : Dense (⋃ i, range (e i))) :
+    BaireSpace X := by
+  refine ⟨fun f hof hdf ↦ dense_iff_inter_open.mpr fun O hO hne ↦ ?_⟩
+  obtain ⟨_, hxO, hx⟩ := hd.inter_open_nonempty O hO hne
+  obtain ⟨i, z, rfl⟩ := mem_iUnion.mp hx
+  have hdense : Dense (⋂ n, e i ⁻¹' f n) :=
+    dense_iInter_of_isOpen_nat (fun n ↦ (hof n).preimage (hc i)) fun n ↦ (hdf n).preimage (ho i)
+  obtain ⟨z', hz'O, hz'⟩ := hdense.inter_open_nonempty (e i ⁻¹' O) (hO.preimage (hc i)) ⟨z, hxO⟩
+  exact ⟨e i z', hz'O, mem_iInter.mpr fun n ↦ mem_iInter.mp hz' n⟩
+
+/-- In a space without isolated points, a nonempty open set is not contained in a set all of
+whose subsets are closed. -/
+theorem exists_notMem_of_isOpen {X : Type*} [TopologicalSpace X] {P : Set X}
+    (hP : ∀ s ⊆ P, IsClosed s) (hiso : ∀ x : X, ¬IsOpen ({x} : Set X)) {U : Set X}
+    (hU : IsOpen U) {x : X} (hx : x ∈ U) : ∃ y ∈ U, y ∉ P := by
+  by_contra! h
+  apply hiso x
+  have : U ∩ (P \ {x})ᶜ = {x} := by
+    refine Subset.antisymm (fun z hz ↦ ?_) (singleton_subset_iff.mpr ⟨hx, fun h' ↦ h'.2 rfl⟩)
+    by_contra hzx
+    exact hz.2 ⟨h z hz.1, hzx⟩
+  rw [← this]
+  exact hU.inter (hP _ sdiff_subset).isOpen_compl
+
+/-- An uncountable power of `ℕ` is first countable at no point: countably many basic cylinders
+restrict only countably many coordinates. -/
+theorem not_isCountablyGenerated_nhds_pi {ι : Type*} (hι : ¬Countable ι) (x : ι → ℕ) :
+    ¬(𝓝 x).IsCountablyGenerated := by
+  classical
+  intro _
+  obtain ⟨B, hB⟩ := (𝓝 x).exists_antitone_basis
+  have hmem : ∀ n, ∃ I : Set ι, I.Finite ∧ ∃ U : ι → Set ℕ, (∀ i, U i ∈ 𝓝 (x i)) ∧
+      I.pi U ⊆ B n := fun n ↦ by
+    have := hB.mem n
+    rwa [nhds_pi, Filter.mem_pi] at this
+  choose I hI U hU hIU using hmem
+  obtain ⟨j, hj⟩ : ∃ j, j ∉ ⋃ n, I n := by
+    by_contra! h
+    exact hι (countable_univ_iff.mp
+      ((countable_iUnion fun n ↦ (hI n).countable).mono fun j _ ↦ h j))
+  have hS : (fun y : ι → ℕ ↦ y j) ⁻¹' {x j} ∈ 𝓝 x :=
+    ((isOpen_discrete _).preimage (continuous_apply j)).mem_nhds rfl
+  obtain ⟨n, hn⟩ := hB.mem_iff.1 hS
+  have hy : Function.update x j (x j + 1) ∈ (I n).pi (U n) := fun i hi ↦ by
+    have hij : i ≠ j := fun h ↦ hj (mem_iUnion.2 ⟨n, h ▸ hi⟩)
+    rw [Function.update_of_ne hij]
+    exact mem_of_mem_nhds (hU n i)
+  have := hn (hIU n hy)
+  simp at this
+
+/-- A point whose neighbourhood filter is not countably generated has no metrizable open
+neighbourhood. -/
+theorem not_metrizableSpace_of_not_isCountablyGenerated {X : Type*} [TopologicalSpace X] {x : X}
+    (hx : ¬(𝓝 x).IsCountablyGenerated) (V : Set X) (hV : IsOpen V) (hxV : x ∈ V) :
+    ¬MetrizableSpace V := fun _ ↦ by
+  let := metrizableSpaceMetric V
+  apply hx
+  rw [← hV.isOpenEmbedding_subtypeVal.map_nhds_eq ⟨x, hxV⟩]
+  infer_instance
 
 /-! ### Consequences of failing the Hausdorff axiom in a `T₁` space -/
 

@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.Theorems.ThinProductSigma
 public import TopologyByExample.Theorems.SigmaCompactDispersion
-public import TopologyByExample.Wip.LiphamMultipliedWitnesses
-public import TopologyByExample.Wip.LiphamDoubledWitnesses
-public import TopologyByExample.Wip.LiphamRefinedWitnesses
+public import TopologyByExample.Spaces.LiphamMultipliedWitnesses
+public import TopologyByExample.Spaces.LiphamDoubledWitnesses
+public import TopologyByExample.Spaces.LiphamRefinedWitnesses
 
 /-!
 # Point operations on the thin bridge product over the σ-product

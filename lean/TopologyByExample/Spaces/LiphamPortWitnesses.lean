@@ -5,12 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamAmalgamWitnesses
+public import TopologyByExample.Spaces.LiphamAmalgamWitnesses
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Spaces.AlexandroffPlank
-public import TopologyByExample.Wip.LiphamSeparation
+public import TopologyByExample.Theorems.SharpBouquetSeparation
 
 /-!
 # Baire Lipham port bouquets over the complete metric amalgam

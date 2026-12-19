@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamSharpWitnesses
-public import TopologyByExample.Wip.LiphamDoubledWitnesses
+public import TopologyByExample.Spaces.LiphamSharpWitnesses
+public import TopologyByExample.Spaces.LiphamDoubledWitnesses
 
 /-!
 # First-countable Hausdorff Baire Lipham spaces over the complete metric amalgam
@@ -19,12 +19,14 @@ the study properties for the fibres `ArensSquare`, `OmegaOne`, `MichaelLine` and
 `SorgenfreyLine`: each bouquet is a nondegenerate `T₁` biconnected space without a dispersion
 point, Hausdorff and first countable, not separable, not Lindelöf, a Baire space, not locally
 connected, countable dense homogeneous and with a countable dispersion set; the separation axioms
-and paracompactness follow the fibre.
+and paracompactness follow the fibre. The Baire criterion used here,
+`baireSpace_of_dense_iUnion_range`, is in `Theorems/LiphamGeneral.lean`.
 
 ## Main declarations
 
-* `TopologyByExample.baireSpace_of_dense_iUnion_range`: a space covered, up to a dense set, by
-  the images of open continuous maps from Baire spaces is a Baire space.
+* `TopologyByExample.LiphamAmalgam.not_homogeneousSpace`: a bouquet is not homogeneous when some
+  point of the fibre has no metrizable open neighbourhood; this settles homogeneity for
+  `AmalgamArens`.
 * `TopologyByExample.LiphamAmalgam.Over`: the bouquet of copies of the amalgam over `B`.
 * `TopologyByExample.LiphamAmalgam.baireSpace`: the bouquet is a Baire space.
 * `TopologyByExample.LiphamAmalgam.hasCountableDispersionSet`: the bouquet has a countable
@@ -42,37 +44,11 @@ open Set Topology TopologicalSpace
 
 namespace TopologyByExample
 
-/-- A space in which the union of the ranges of a family of continuous open maps out of Baire
-spaces is dense is a Baire space. -/
-theorem baireSpace_of_dense_iUnion_range {X ι : Type*} [TopologicalSpace X] {Z : ι → Type*}
-    [∀ i, TopologicalSpace (Z i)] [∀ i, BaireSpace (Z i)] (e : ∀ i, Z i → X)
-    (hc : ∀ i, Continuous (e i)) (ho : ∀ i, IsOpenMap (e i)) (hd : Dense (⋃ i, range (e i))) :
-    BaireSpace X := by
-  refine ⟨fun f hof hdf ↦ dense_iff_inter_open.mpr fun O hO hne ↦ ?_⟩
-  obtain ⟨_, hxO, hx⟩ := hd.inter_open_nonempty O hO hne
-  obtain ⟨i, z, rfl⟩ := mem_iUnion.mp hx
-  have hdense : Dense (⋂ n, e i ⁻¹' f n) :=
-    dense_iInter_of_isOpen_nat (fun n ↦ (hof n).preimage (hc i)) fun n ↦ (hdf n).preimage (ho i)
-  obtain ⟨z', hz'O, hz'⟩ := hdense.inter_open_nonempty (e i ⁻¹' O) (hO.preimage (hc i)) ⟨z, hxO⟩
-  exact ⟨e i z', hz'O, mem_iInter.mpr fun n ↦ mem_iInter.mp hz' n⟩
-
-/-- In a space without isolated points, a nonempty open set is not contained in a set all of
-whose subsets are closed. -/
-theorem exists_notMem_of_isOpen {X : Type*} [TopologicalSpace X] {P : Set X}
-    (hP : ∀ s ⊆ P, IsClosed s) (hiso : ∀ x : X, ¬IsOpen ({x} : Set X)) {U : Set X}
-    (hU : IsOpen U) {x : X} (hx : x ∈ U) : ∃ y ∈ U, y ∉ P := by
-  by_contra! h
-  apply hiso x
-  have : U ∩ (P \ {x})ᶜ = {x} := by
-    refine Subset.antisymm (fun z hz ↦ ?_) (singleton_subset_iff.mpr ⟨hx, fun h' ↦ h'.2 rfl⟩)
-    by_contra hzx
-    exact hz.2 ⟨h z hz.1, hzx⟩
-  rw [← this]
-  exact hU.inter (hP _ sdiff_subset).isOpen_compl
-
 namespace LiphamAmalgam
 
 open SharpBouquet LiphamDoubled LiphamSharp
+
+attribute [local instance] ArensSquare.nonempty
 
 /-! ### The ports of the amalgam -/
 
@@ -306,7 +282,7 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet AmalgamArens :=
   LiphamAmalgam.hasCountableDispersionSet _
 
 theorem not_regularSpace : ¬RegularSpace AmalgamArens :=
-  LiphamAmalgam.not_regularSpace _ arensSquare_not_regularSpace
+  LiphamAmalgam.not_regularSpace _ ArensSquare.not_regularSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace AmalgamArens := fun _ ↦
   not_regularSpace inferInstance
@@ -327,6 +303,11 @@ theorem not_metrizableSpace : ¬MetrizableSpace AmalgamArens := fun _ ↦
 
 theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace AmalgamArens :=
   fun _ ↦ not_metrizableSpace inferInstance
+
+/-- The sharp amalgam bouquet over the Arens square is not homogeneous: a point of the middle line
+of the Arens square has no metrizable open neighbourhood. -/
+theorem not_homogeneousSpace : ¬HomogeneousSpace AmalgamArens :=
+  LiphamAmalgam.not_homogeneousSpace _ ArensSquare.exists_not_metrizableSpace.choose_spec
 
 end AmalgamArens
 

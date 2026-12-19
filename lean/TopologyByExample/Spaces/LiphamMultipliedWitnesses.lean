@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamPortWitnesses
+public import TopologyByExample.Spaces.LiphamPortWitnesses
 
 /-!
 # Multiplying a point of a Lipham space
@@ -48,46 +48,6 @@ Deklan Webster.
 open Set Topology TopologicalSpace Filter
 
 namespace TopologyByExample
-
-/-! ### Points that are not Hausdorff-separated -/
-
-section NotSeparated
-
-variable {Z : Type*} [TopologicalSpace Z]
-
-theorem disjoint_nhds_homeomorph (e : Z ≃ₜ Z) {a b : Z} :
-    Disjoint (𝓝 (e a)) (𝓝 (e b)) ↔ Disjoint (𝓝 a) (𝓝 b) := by
-  rw [← e.map_nhds_eq, ← e.map_nhds_eq, Filter.disjoint_map e.injective]
-
-/-- If a point is not separated by disjoint neighbourhoods from some other point, while another
-point is separated from every other point, the space is not homogeneous. -/
-theorem not_homogeneousSpace_of_not_disjoint_nhds {s w z : Z} (hw : w ≠ s)
-    (hs : ¬Disjoint (𝓝 s) (𝓝 w)) (hz : ∀ v, v ≠ z → Disjoint (𝓝 z) (𝓝 v)) :
-    ¬HomogeneousSpace Z := by
-  intro hh
-  obtain ⟨e, he⟩ := hh.out s z
-  apply hs
-  rw [← disjoint_nhds_homeomorph e, he]
-  exact hz _ (by rw [← he]; exact e.injective.ne hw)
-
-/-- If a countable dense set consists of points separated from every other point, and some point
-is not separated from another one, the space is not countable dense homogeneous. -/
-theorem not_countableDenseHomogeneousSpace_of_not_disjoint_nhds {Q : Set Z} (hQc : Q.Countable)
-    (hQd : Dense Q) {s w : Z} (hw : w ≠ s) (hs : ¬Disjoint (𝓝 s) (𝓝 w))
-    (hQ : ∀ z ∈ Q, ∀ v, v ≠ z → Disjoint (𝓝 z) (𝓝 v)) : ¬CountableDenseHomogeneousSpace Z := by
-  intro hc
-  obtain ⟨e, he⟩ := hc.out (insert s Q) Q (hQc.insert s) (hQd.mono (subset_insert s Q)) hQc hQd
-  have hes : e s ∈ Q := he ▸ mem_image_of_mem e (mem_insert s Q)
-  apply hs
-  rw [← disjoint_nhds_homeomorph e]
-  exact hQ _ hes _ (e.injective.ne hw)
-
-end NotSeparated
-
-/-- A non-isolated point has a nontrivial punctured neighbourhood filter. -/
-theorem neBot_of_not_isOpen {X : Type*} [TopologicalSpace X] {p : X}
-    (hni : ¬IsOpen ({p} : Set X)) : (𝓝[≠] p).NeBot :=
-  ⟨fun h ↦ hni ((isOpen_singleton_iff_punctured_nhds p).mpr h)⟩
 
 /-! ### Multiplying a point -/
 
@@ -606,20 +566,23 @@ namespace LiphamMultiplied
 open LiphamDoubled MultipliedPoint BaireMiller
 
 /-- The chosen point of the planar Cantor tree set is not isolated. -/
-instance planarPoint_neBot : (𝓝[≠] planarPoint).NeBot :=
+theorem planarPoint_neBot : (𝓝[≠] planarPoint).NeBot :=
   neBot_of_not_isOpen DoubledPlanar.not_isOpen_singleton
 
 /-- The chosen point of the amalgam is not isolated. -/
-instance amalgamPoint_neBot : (𝓝[≠] amalgamPoint).NeBot :=
+theorem amalgamPoint_neBot : (𝓝[≠] amalgamPoint).NeBot :=
   neBot_of_not_isOpen DoubledAmalgam.not_isOpen_singleton
 
 /-- The chosen point of the countable metric bridge tree is not isolated. -/
-instance countableBridgePoint_neBot : (𝓝[≠] bridgePoint ℕ).NeBot :=
+theorem countableBridgePoint_neBot : (𝓝[≠] bridgePoint ℕ).NeBot :=
   neBot_of_not_isOpen DoubledCountableBridge.not_isOpen_singleton
 
 /-- The chosen point of the uniform metric bridge tree is not isolated. -/
-instance uniformBridgePoint_neBot : (𝓝[≠] bridgePoint SequentialBridge.I).NeBot :=
+theorem uniformBridgePoint_neBot : (𝓝[≠] bridgePoint SequentialBridge.I).NeBot :=
   neBot_of_not_isOpen DoubledUniformMetricBridge.not_isOpen_singleton
+
+attribute [local instance] planarPoint_neBot amalgamPoint_neBot countableBridgePoint_neBot
+  uniformBridgePoint_neBot
 
 /-- The planar Cantor tree set with a non-core point replaced by countably many copies. -/
 abbrev MultipliedPlanar := MultipliedPoint MetricZFC.Planar planarPoint ℕ

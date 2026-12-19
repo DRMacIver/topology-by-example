@@ -5,13 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamSeparation
-public import TopologyByExample.Wip.LiphamPortWitnesses
+public import TopologyByExample.Theorems.SharpBouquetSeparation
+public import TopologyByExample.Spaces.LiphamPortWitnesses
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.MADPsiSpace
-public import TopologyByExample.Theorems.Consolidated.Sweep29
+public import TopologyByExample.Spaces.LiphamFibres
 
 /-!
 # Lipham bouquets over fibres low on the separation ladder
@@ -54,53 +54,11 @@ open Set Topology TopologicalSpace Filter
 
 namespace TopologyByExample
 
-/-- A finite `T₁` space is discrete, so a `T₁` space failing a property of discrete spaces is
-infinite. -/
-theorem infinite_of_not_of_discreteTopology {X : Type*} [TopologicalSpace X] [T1Space X]
-    {C : Prop} (h : ¬C) (hC : DiscreteTopology X → C) : Infinite X := by
-  by_contra hX
-  rw [not_infinite_iff_finite] at hX
-  exact h (hC inferInstance)
-
 /-! ### The fibres -/
 
-open OpenProblemFrontierSpaces in
-/-- The deleted rational Bernstein–Niemytzki corkscrew is first countable. -/
-instance deletedRatNiemytzkiCorkscrew_firstCountableTopology :
-    FirstCountableTopology DeletedRatNiemytzkiCorkscrew :=
-  deletedRatNiemytzkiCorkscrew_firstCountable
-
-attribute [local instance] OpenProblems.Solutions.Sweep29E1.deletedRatNiemytzkiCorkscrew_nonempty
-
-open OpenProblemFrontierSpaces in
-/-- The deleted rational Bernstein–Niemytzki corkscrew is not completely regular. -/
-theorem ratCorkscrew_not_completelyRegularSpace :
-    ¬CompletelyRegularSpace DeletedRatNiemytzkiCorkscrew :=
-  deletedRatNiemytzkiCorkscrew_not_completelyRegular
-
-/-- The Arens square is infinite, not being regular. -/
-instance arensSquare_infinite : Infinite ArensSquare :=
-  infinite_of_not_of_discreteTopology LiphamSharp.arensSquare_not_regularSpace fun _ ↦ inferInstance
-
-/-- The Tychonoff corkscrew is totally disconnected, being a scattered `T₁` space. -/
-instance tychonoffCorkscrew_totallyDisconnectedSpace :
-    TotallyDisconnectedSpace TychonoffCorkscrew.Space :=
-  haveI := TychonoffCorkscrew.scatteredSpace
-  inferInstance
-
-/-- The Tychonoff corkscrew is not completely regular: it is not functionally Hausdorff. -/
-theorem tychonoffCorkscrew_not_completelyRegularSpace :
-    ¬CompletelyRegularSpace TychonoffCorkscrew.Space := fun _ ↦
-  TychonoffCorkscrew.not_functionallyHausdorffSpace inferInstance
-
-/-- The Tychonoff corkscrew is infinite, not being completely regular. -/
-instance tychonoffCorkscrew_infinite : Infinite TychonoffCorkscrew.Space :=
-  infinite_of_not_of_discreteTopology tychonoffCorkscrew_not_completelyRegularSpace
-    fun _ ↦ inferInstance
-
-/-- The deleted Tychonoff plank is infinite, not being normal. -/
-instance deletedTychonoffPlank_infinite : Infinite DeletedTychonoffPlank :=
-  infinite_of_not_of_discreteTopology DeletedTychonoffPlank.not_normalSpace fun _ ↦ inferInstance
+attribute [local instance] S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.nonempty
+  ArensSquare.nonempty ArensSquare.infinite TychonoffCorkscrew.totallyDisconnectedSpace
+  TychonoffCorkscrew.infinite DeletedTychonoffPlank.infinite
 
 /-! ### Port bouquets over the complete metric amalgam -/
 
@@ -191,7 +149,7 @@ theorem countableDenseHomogeneousSpace : CountableDenseHomogeneousSpace PortAren
   not_separable_countableDenseHomogeneous not_separableSpace
 
 theorem not_regularSpace : ¬RegularSpace PortArens :=
-  LiphamPort.not_regularSpace _ LiphamSharp.arensSquare_not_regularSpace
+  LiphamPort.not_regularSpace _ ArensSquare.not_regularSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace PortArens := fun _ ↦
   not_regularSpace inferInstance
@@ -264,7 +222,7 @@ theorem countableDenseHomogeneousSpace : CountableDenseHomogeneousSpace PortCork
   not_separable_countableDenseHomogeneous not_separableSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace PortCorkscrew :=
-  LiphamPort.not_completelyRegularSpace _ tychonoffCorkscrew_not_completelyRegularSpace
+  LiphamPort.not_completelyRegularSpace _ TychonoffCorkscrew.not_completelyRegularSpace
 
 theorem not_normalSpace : ¬NormalSpace PortCorkscrew := fun _ ↦
   haveI := t1Space
@@ -516,7 +474,7 @@ theorem countableDenseHomogeneousSpace : CountableDenseHomogeneousSpace UniformP
   not_separable_countableDenseHomogeneous not_separableSpace
 
 theorem not_regularSpace : ¬RegularSpace UniformPortArens :=
-  LiphamUniformPort.not_regularSpace _ LiphamSharp.arensSquare_not_regularSpace
+  LiphamUniformPort.not_regularSpace _ ArensSquare.not_regularSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace UniformPortArens := fun _ ↦
   not_regularSpace inferInstance
@@ -592,7 +550,7 @@ theorem countableDenseHomogeneousSpace : CountableDenseHomogeneousSpace UniformP
   not_separable_countableDenseHomogeneous not_separableSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace UniformPortCorkscrew :=
-  LiphamUniformPort.not_completelyRegularSpace _ tychonoffCorkscrew_not_completelyRegularSpace
+  LiphamUniformPort.not_completelyRegularSpace _ TychonoffCorkscrew.not_completelyRegularSpace
 
 theorem not_normalSpace : ¬NormalSpace UniformPortCorkscrew := fun _ ↦
   haveI := t1Space
@@ -768,7 +726,8 @@ theorem countableDenseHomogeneousSpace : CountableDenseHomogeneousSpace AmalgamR
   not_separable_countableDenseHomogeneous not_separableSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace AmalgamRatCorkscrew :=
-  LiphamAmalgam.not_completelyRegularSpace _ ratCorkscrew_not_completelyRegularSpace
+  LiphamAmalgam.not_completelyRegularSpace _
+    OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular
 
 theorem not_normalSpace : ¬NormalSpace AmalgamRatCorkscrew := fun _ ↦
   haveI := t1Space
@@ -786,6 +745,13 @@ theorem not_metrizableSpace : ¬MetrizableSpace AmalgamRatCorkscrew := fun _ ↦
 
 theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace AmalgamRatCorkscrew :=
   fun _ ↦ not_metrizableSpace inferInstance
+
+/-- The sharp amalgam bouquet over the deleted rational Bernstein–Niemytzki corkscrew is not
+homogeneous: the upper end of the corkscrew has no metrizable open neighbourhood. -/
+theorem not_homogeneousSpace : ¬HomogeneousSpace AmalgamRatCorkscrew :=
+  LiphamAmalgam.not_homogeneousSpace _
+    (b := S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.top)
+    S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.not_metrizableSpace_of_mem
 
 end AmalgamRatCorkscrew
 
@@ -951,7 +917,8 @@ theorem countableDenseHomogeneousSpace : CountableDenseHomogeneousSpace Countabl
   not_separable_countableDenseHomogeneous not_separableSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace CountableRatCorkscrew :=
-  LiphamSharp.not_completelyRegularSpace _ ratCorkscrew_not_completelyRegularSpace
+  LiphamSharp.not_completelyRegularSpace _
+    OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular
 
 theorem not_normalSpace : ¬NormalSpace CountableRatCorkscrew := fun _ ↦
   haveI := t1Space
@@ -969,6 +936,14 @@ theorem not_metrizableSpace : ¬MetrizableSpace CountableRatCorkscrew := fun _ �
 
 theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace CountableRatCorkscrew :=
   fun _ ↦ not_metrizableSpace inferInstance
+
+/-- The sharp countable metric bridge bouquet over the deleted rational Bernstein–Niemytzki
+corkscrew is not homogeneous: the upper end of the corkscrew has no metrizable open
+neighbourhood. -/
+theorem not_homogeneousSpace : ¬HomogeneousSpace CountableRatCorkscrew :=
+  LiphamSharp.not_homogeneousSpace _
+    (b := S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.top)
+    S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.not_metrizableSpace_of_mem
 
 end CountableRatCorkscrew
 
@@ -1084,7 +1059,8 @@ theorem countableDenseHomogeneousSpace : CountableDenseHomogeneousSpace UniformR
   not_separable_countableDenseHomogeneous not_separableSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace UniformRatCorkscrew :=
-  LiphamSharp.not_completelyRegularSpace _ ratCorkscrew_not_completelyRegularSpace
+  LiphamSharp.not_completelyRegularSpace _
+    OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular
 
 theorem not_normalSpace : ¬NormalSpace UniformRatCorkscrew := fun _ ↦
   haveI := t1Space
@@ -1102,6 +1078,13 @@ theorem not_metrizableSpace : ¬MetrizableSpace UniformRatCorkscrew := fun _ ↦
 
 theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace UniformRatCorkscrew :=
   fun _ ↦ not_metrizableSpace inferInstance
+
+/-- The sharp uniform metric bridge bouquet over the deleted rational Bernstein–Niemytzki corkscrew
+is not homogeneous: the upper end of the corkscrew has no metrizable open neighbourhood. -/
+theorem not_homogeneousSpace : ¬HomogeneousSpace UniformRatCorkscrew :=
+  LiphamSharp.not_homogeneousSpace _
+    (b := S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.top)
+    S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.not_metrizableSpace_of_mem
 
 end UniformRatCorkscrew
 

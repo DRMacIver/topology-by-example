@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamSeparationWitnesses
+public import TopologyByExample.Spaces.LiphamSeparationWitnesses
 
 /-!
 # Port bouquets of the uniform metric bridge tree over normal fibres

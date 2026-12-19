@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamConeBlowUp
-public import TopologyByExample.Wip.LiphamGluedWitnesses
+public import TopologyByExample.Theorems.ConeBlowUp
+public import TopologyByExample.Spaces.LiphamGluedWitnesses
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.TinyBundle024
@@ -32,10 +32,9 @@ set, because the planar space is widely connected.
   `111001100000?100000`.
 * `LiphamCone.AmalgamRatCone`: the blow-up of the complete metric amalgam at a non-core point with
   fibre the rationals, row `1111110010011100001`.
-* `LiphamCone.not_isCountablyGenerated_nhds_pi`: an uncountable power of `ℕ` is first countable at
-  no point.
 * `LiphamCone.NatPowerCone`: the blow-up of the planar space with fibre `ℕ ^ 𝔠`, the library's
-  `NaturalsContinuumPower`, row `111000100000?100000`.
+  `NaturalsContinuumPower`, row `111000100000?100000`; that `ℕ ^ 𝔠` is first countable at no
+  point is `not_isCountablyGenerated_nhds_pi` in `Theorems/LiphamGeneral.lean`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -83,7 +82,8 @@ theorem planar_infinite : Infinite Planar := by
   exact not_subsingleton Planar
     ⟨fun a b ↦ isPreconnected_univ.subsingleton (mem_univ a) (mem_univ b)⟩
 
-attribute [local instance] planar_infinite
+attribute [local instance] planar_infinite LiphamMultiplied.planarPoint_neBot
+  SorgenfreyLine.nontrivial
 
 /-! ### Fibres -/
 
@@ -231,44 +231,6 @@ end AmalgamRatCone
 
 /-! ### An uncountable power of the naturals as fibre -/
 
-theorem unitInterval_not_countable : ¬Countable unitInterval := fun _ ↦ by
-  have hle := Cardinal.mk_le_aleph0 (α := unitInterval)
-  rw [Cardinal.mk_unitInterval] at hle
-  exact not_le_of_gt Cardinal.aleph0_lt_continuum hle
-
-/-- An uncountable power of `ℕ` is first countable at no point: countably many basic cylinders
-restrict only countably many coordinates. -/
-theorem not_isCountablyGenerated_nhds_pi {ι : Type*} (hι : ¬Countable ι) (x : ι → ℕ) :
-    ¬(𝓝 x).IsCountablyGenerated := by
-  classical
-  intro _
-  obtain ⟨B, hB⟩ := (𝓝 x).exists_antitone_basis
-  have hmem : ∀ n, ∃ I : Set ι, I.Finite ∧ ∃ U : ι → Set ℕ, (∀ i, U i ∈ 𝓝 (x i)) ∧
-      I.pi U ⊆ B n := fun n ↦ by
-    have := hB.mem n
-    rwa [nhds_pi, Filter.mem_pi] at this
-  choose I hI U hU hIU using hmem
-  obtain ⟨j, hj⟩ : ∃ j, j ∉ ⋃ n, I n := by
-    by_contra! h
-    exact hι (countable_univ_iff.mp
-      ((countable_iUnion fun n ↦ (hI n).countable).mono fun j _ ↦ h j))
-  have hS : (fun y : ι → ℕ ↦ y j) ⁻¹' {x j} ∈ 𝓝 x :=
-    ((isOpen_discrete _).preimage (continuous_apply j)).mem_nhds rfl
-  obtain ⟨n, hn⟩ := hB.mem_iff.1 hS
-  have hy : Function.update x j (x j + 1) ∈ (I n).pi (U n) := fun i hi ↦ by
-    have hij : i ≠ j := fun h ↦ hj (mem_iUnion.2 ⟨n, h ▸ hi⟩)
-    rw [Function.update_of_ne hij]
-    exact mem_of_mem_nhds (hU n i)
-  have := hn (hIU n hy)
-  simp at this
-
-theorem natPower_not_metrizableSpace_of_mem {ι : Type*} (hι : ¬Countable ι) {V : Set (ι → ℕ)}
-    (hV : IsOpen V) {x : ι → ℕ} (hx : x ∈ V) : ¬MetrizableSpace V := fun _ ↦ by
-  let := metrizableSpaceMetric V
-  apply not_isCountablyGenerated_nhds_pi hι x
-  rw [← hV.isOpenEmbedding_subtypeVal.map_nhds_eq ⟨x, hx⟩]
-  infer_instance
-
 attribute [local instance] NaturalsContinuumPower.separableSpace
 
 /-- The cone blow-up of the planar Lipham space at `planarPoint` with fibre `ℕ ^ 𝔠`. -/
@@ -334,11 +296,13 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace NatPowerCone :=
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace NatPowerCone :=
   ConeBlowUp.not_homogeneousSpace (d := fun _ ↦ 0) fun _ hV h0 ↦
-    natPower_not_metrizableSpace_of_mem unitInterval_not_countable hV h0
+    not_metrizableSpace_of_not_isCountablyGenerated
+      (not_isCountablyGenerated_nhds_pi unitInterval_not_countable _) _ hV h0
 
 theorem not_countableDenseHomogeneousSpace : ¬CountableDenseHomogeneousSpace NatPowerCone :=
   ConeBlowUp.not_countableDenseHomogeneousSpace (d := fun _ ↦ 0) fun _ hV h0 ↦
-    natPower_not_metrizableSpace_of_mem unitInterval_not_countable hV h0
+    not_metrizableSpace_of_not_isCountablyGenerated
+      (not_isCountablyGenerated_nhds_pi unitInterval_not_countable _) _ hV h0
 
 end NatPowerCone
 

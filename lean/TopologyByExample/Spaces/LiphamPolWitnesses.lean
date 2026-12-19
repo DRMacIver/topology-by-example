@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamAmalgamWitnesses
-public import TopologyByExample.Spaces.PolSpace
+public import TopologyByExample.Spaces.LiphamAmalgamWitnesses
+public import TopologyByExample.Spaces.LiphamFibres
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Theorems.LeafBundle016
 public import TopologyByExample.Theorems.Refinements
@@ -23,7 +23,8 @@ it gives first-countable, perfectly normal, non-paracompact Lipham spaces.
 
 ## Main declarations
 
-* `TopologyByExample.LiphamPol.totallyDisconnectedSpace`: Pol's space is totally disconnected.
+* `TopologyByExample.Pol.totallyDisconnectedSpace` (in `Spaces/LiphamFibres.lean`): Pol's space
+  is totally disconnected.
 * `TopologyByExample.LiphamPol.AmalgamPol`, `CountablePol`, `UniformPol`: the bouquets over the
   complete metric amalgam and the countable and uniform metric bridge trees. Their study rows are
   `11111100000011000?1`, `11111100000001000?1` and `11111100000000000?1` (homogeneity is not
@@ -43,29 +44,6 @@ open MetricBridge SharpBouquet LiphamBouquet LiphamSharp
 
 /-! ### Pol's space -/
 
-section Pol
-
-/-- The coordinate ordinals carry the discrete topology. -/
-local instance levelTopology : TopologicalSpace Pol.Level := ⊥
-
-local instance : DiscreteTopology Pol.Level := ⟨rfl⟩
-
-theorem continuous_coord : Continuous Pol.Space.coord :=
-  continuous_iff_le_induced.mpr inf_le_left
-
-/-- Pol's space is totally disconnected: the coordinate map is a continuous injection into a
-product of discrete spaces. -/
-theorem totallyDisconnectedSpace : TotallyDisconnectedSpace Pol.Space := by
-  refine ⟨fun s _ hs ↦ ?_⟩
-  have h := isTotallyDisconnected_of_totallyDisconnectedSpace _ _ (subset_univ _)
-    (hs.image _ continuous_coord.continuousOn)
-  intro x hx y hy
-  cases x
-  cases y
-  exact congrArg Pol.Space.mk (h ⟨_, hx, rfl⟩ ⟨_, hy, rfl⟩)
-
-end Pol
-
 theorem t1Space : T1Space Pol.Space := Pol.perfectlyNormalT1.2
 
 theorem perfectlyNormalSpace : PerfectlyNormalSpace Pol.Space := Pol.perfectlyNormalT1.1
@@ -84,7 +62,7 @@ theorem not_paracompactSpace : ¬ParacompactSpace Pol.Space := fun _ ↦
 
 theorem nonempty : Nonempty Pol.Space := ⟨⟨fun _ ↦ Ordinal.ToType.mk ⟨0, Ordinal.omega_pos 1⟩⟩⟩
 
-attribute [local instance] totallyDisconnectedSpace t1Space perfectlyNormalSpace t2Space
+attribute [local instance] Pol.totallyDisconnectedSpace t1Space perfectlyNormalSpace t2Space
   firstCountableTopology nonempty
 
 /-! ### The bouquets -/

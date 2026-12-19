@@ -5,11 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamGeneral
+public import TopologyByExample.Theorems.LiphamGeneral
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import Mathlib.Combinatorics.Hindman
+public import TopologyByExample.Theorems.IdempotentUltrafilter
+public import TopologyByExample.Theorems.KCSquareSober
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -65,35 +65,13 @@ attribute [local instance] Ultrafilter.add Ultrafilter.addSemigroup
 
 /-! ### A free idempotent ultrafilter on the integers -/
 
-/-- A finite sum of a sequence of positive integers is positive. -/
-theorem pos_of_FS {a : Stream' ℤ} (ha : ∀ n, 0 < a.get n) {m : ℤ} (hm : Hindman.FS a m) :
-    0 < m := by
-  induction hm with
-  | head a => exact ha 0
-  | of_tail a m _ ih => exact ih fun n ↦ ha (n + 1)
-  | cons a m _ ih => exact add_pos (ha 0) (ih fun n ↦ ha (n + 1))
-
-/-- There is a free idempotent ultrafilter on `ℤ`. -/
-theorem exists_free_idempotent :
-    ∃ p : Ultrafilter ℤ, p + p = p ∧ ∀ k : ℤ, ∀ᶠ x in (p : Filter ℤ), x ≠ k := by
-  obtain ⟨U, hU, hFS⟩ := Hindman.exists_idempotent_ultrafilter_le_FS (Stream'.const (1 : ℤ))
-  refine ⟨U, hU, fun k ↦ ?_⟩
-  by_contra h
-  have hk : ∀ᶠ x in (U : Filter ℤ), x = k := by
-    simpa using Ultrafilter.eventually_not.2 h
-  have h2 : ∀ᶠ x in (U : Filter ℤ), ∀ᶠ y in (U : Filter ℤ), x + y = k :=
-    (Ultrafilter.eventually_add U U fun m ↦ m = k).1 (by rw [hU]; exact hk)
-  obtain ⟨x, hx, hxk, hFSx⟩ := (h2.and (hk.and hFS)).exists
-  obtain ⟨y, hy, hyk⟩ := (hx.and hk).exists
-  have := pos_of_FS (fun _ ↦ one_pos) hFSx
-  omega
-
 /-- A fixed free idempotent ultrafilter on `ℤ`. -/
-noncomputable def p : Ultrafilter ℤ := exists_free_idempotent.choose
+noncomputable def p : Ultrafilter ℤ := exists_free_idempotent_ultrafilter_int.choose
 
-theorem p_add_p : p + p = p := exists_free_idempotent.choose_spec.1
+theorem p_add_p : p + p = p := exists_free_idempotent_ultrafilter_int.choose_spec.1
 
-theorem p_ne (k : ℤ) : ∀ᶠ x in (p : Filter ℤ), x ≠ k := exists_free_idempotent.choose_spec.2 k
+theorem p_ne (k : ℤ) : ∀ᶠ x in (p : Filter ℤ), x ≠ k :=
+  exists_free_idempotent_ultrafilter_int.choose_spec.2 k
 
 /-- Idempotence of `p`, in the form used below. -/
 theorem p_idem {P : ℤ → Prop} (h : ∀ᶠ x in (p : Filter ℤ), P x) :
@@ -108,20 +86,9 @@ theorem p_notMem_finite {s : Set ℤ} (hs : s.Finite) : ∀ᶠ x in (p : Filter 
   rw [hx] at this
   simp at this
 
-/-- `p` contains every subgroup `nℤ` with `n ≠ 0`: its image in `ℤ/n` is an idempotent
-ultrafilter on a finite group, hence the point mass at `0`. -/
-theorem p_zmod (n : ℕ) [NeZero n] : ∀ᶠ x in (p : Filter ℤ), ((x : ℤ) : ZMod n) = 0 := by
-  obtain ⟨r, hr⟩ := (p.map ((↑) : ℤ → ZMod n)).eq_pure_of_finite
-  have h : ∀ᶠ x in (p : Filter ℤ), ((x : ℤ) : ZMod n) = r := by
-    have : {r} ∈ p.map ((↑) : ℤ → ZMod n) := by
-      rw [hr]
-      exact Ultrafilter.mem_pure.2 rfl
-    exact Ultrafilter.mem_map.1 this
-  filter_upwards [p_idem h] with x hx
-  obtain ⟨y, hxy, hy⟩ := (hx.and h).exists
-  push_cast at hxy
-  rw [hy] at hxy
-  simpa using hxy
+/-- `p` contains every subgroup `nℤ` with `n ≠ 0`. -/
+theorem p_zmod (n : ℕ) [NeZero n] : ∀ᶠ x in (p : Filter ℤ), ((x : ℤ) : ZMod n) = 0 :=
+  eventually_intCast_zmod_eq_zero_of_add_self p_add_p n
 
 /-! ### The indices and the ultrafilter `F` -/
 
@@ -461,24 +428,8 @@ theorem not_compactSpace : ¬CompactSpace UltrafilterCopies := fun _ ↦
 theorem not_sigmaCompactSpace : ¬SigmaCompactSpace UltrafilterCopies := fun _ ↦
   not_lindelofSpace inferInstance
 
-/-- An irreducible paracompact space is compact: a locally finite family of nonempty open sets in
-an irreducible space is finite. -/
-theorem compactSpace_of_paracompactSpace (_ : ParacompactSpace UltrafilterCopies) :
-    CompactSpace UltrafilterCopies := by
-  refine ⟨isCompact_of_finite_subcover fun {ι} U hU hcov ↦ ?_⟩
-  obtain ⟨v, hvo, hvc, hvlf, hvu⟩ := precise_refinement U hU (univ_subset_iff.1 hcov)
-  obtain ⟨x₀⟩ := (inferInstance : Nonempty UltrafilterCopies)
-  obtain ⟨W, hW, hWfin⟩ := hvlf x₀
-  obtain ⟨W', hW'W, hW'o, hx₀⟩ := mem_nhds_iff.1 hW
-  have hF : {i | (v i).Nonempty}.Finite := hWfin.subset fun i hi ↦
-    (nonempty_preirreducible_inter (hvo i) hW'o hi ⟨x₀, hx₀⟩).mono
-      (inter_subset_inter_right _ hW'W)
-  refine ⟨hF.toFinset, fun x _ ↦ ?_⟩
-  obtain ⟨i, hi⟩ := mem_iUnion.1 (hvc ▸ mem_univ x : x ∈ ⋃ i, v i)
-  exact mem_biUnion (hF.mem_toFinset.2 ⟨x, hi⟩) (hvu i hi)
-
 theorem not_paracompactSpace : ¬ParacompactSpace UltrafilterCopies := fun _ ↦
-  not_compactSpace (compactSpace_of_paracompactSpace ‹_›)
+  not_compactSpace KCSquareSober.compactSpace_of_paracompact_irreducible
 
 /-! ### First countability -/
 

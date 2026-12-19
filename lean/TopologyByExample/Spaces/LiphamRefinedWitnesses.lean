@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamDoubledWitnesses
+public import TopologyByExample.Spaces.LiphamDoubledWitnesses
 public import TopologyByExample.Theorems.SparseTwin001
 
 /-!
@@ -633,10 +633,12 @@ section Planar
 
 open MetricZFC LiphamDoubled Refined
 
-instance planar_neBot (x : Planar) : (𝓝[≠] x).NeBot :=
+theorem planar_neBot (x : Planar) : (𝓝[≠] x).NeBot :=
   haveI : ConnectedSpace Planar :=
     { toPreconnectedSpace := inferInstance, toNonempty := inferInstance }
   inferInstance
+
+attribute [local instance] planar_neBot
 
 /-- A sequence converging to `planarPoint` from outside. -/
 def planarSeq : ℕ → Planar := (exists_seq_tendsto (𝓝[≠] planarPoint)).choose

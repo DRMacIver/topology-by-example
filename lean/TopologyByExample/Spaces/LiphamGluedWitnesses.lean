@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamRefinedWitnesses
-public import TopologyByExample.Wip.LiphamMultipliedWitnesses
-public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Spaces.LiphamRefinedWitnesses
+public import TopologyByExample.Spaces.LiphamMultipliedWitnesses
+public import TopologyByExample.Spaces.LiphamFibres
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 
@@ -36,8 +36,8 @@ Over the planar Cantor tree set this gives three separable, non-Hausdorff Lipham
 * `LiphamGlued.DoubleArrowPlanar` (fibre the double arrow), row `000001100011?100000`;
 * `LiphamGlued.CantorCubePlanar` (fibre the Cantor cube `2 ^ ω₁`), row `000000100011?100000`.
 
-`LiphamGlued.sorgenfreyLine_nontrivial` is the one global `Nontrivial ℝₗ` instance used by the
-Lipham files.
+The Lipham files use `SorgenfreyLine.nontrivial` (`Spaces/LiphamFibres.lean`) as a local
+instance.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -587,8 +587,7 @@ section Witnesses
 
 open MetricZFC LiphamDoubled SorgenfreyLine
 
-/-- The Sorgenfrey line is nontrivial. -/
-instance sorgenfreyLine_nontrivial : Nontrivial ℝₗ := toReal.injective.nontrivial
+attribute [local instance] SorgenfreyLine.nontrivial LiphamMultiplied.planarPoint_neBot
 
 /-- The planar Lipham space with the point `planarPoint` blown up into a Sorgenfrey line. -/
 abbrev SorgenfreyPlanar := Glued Planar planarPoint ℝₗ

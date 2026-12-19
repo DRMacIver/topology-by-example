@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.MillerConeBlowUp
-public import TopologyByExample.Wip.LiphamGeneral
+public import TopologyByExample.Theorems.LiphamGeneral
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Theorems.UniformConeCovering
@@ -45,6 +45,14 @@ oscillating curve is reused from that file.
   `ConeBlowUp.not_homogeneousSpace_of_isCompletelyMetrizableSpace`: if some point of `D` has no
   metrizable (completely metrizable, over a completely metrizable `M`) open neighbourhood, the
   blow-up is not homogeneous, and not countable dense homogeneous over a separable `M`.
+
+## Relation to `MillerConeBlowUp`
+
+The graph, embedding, collar and normality arguments here repeat those of
+`Theorems/MillerConeBlowUp.lean` over a general metric base. Both are kept: the CH blow-ups of
+Miller's set are defined there under a CH hypothesis and with their own base point, and their
+records and downstream files cite those declarations. Deriving them as instances of the generic
+construction would change a widely imported file without changing any result.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.

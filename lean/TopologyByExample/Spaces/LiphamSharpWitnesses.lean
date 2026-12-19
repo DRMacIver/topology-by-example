@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Theorems.SharpBouquet
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Wip.LiphamGeneral
-public import TopologyByExample.Spaces.SparseTwin007
+public import TopologyByExample.Theorems.LiphamGeneral
+public import TopologyByExample.Spaces.LiphamFibres
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.SorgenfreyLine
@@ -49,12 +49,7 @@ open PrunedFan (Scale)
 
 /-! ### General facts -/
 
-/-- The Arens square is nonempty. -/
-instance arensSquare_nonempty : Nonempty ArensSquare := ⟨ArensSquare.p₁⟩
-
-/-- The Arens square is not regular: a regular Hausdorff space is a Urysohn space. -/
-theorem arensSquare_not_regularSpace : ¬RegularSpace ArensSquare := fun _ ↦
-  ArensSquare.not_t25Space inferInstance
+attribute [local instance] ArensSquare.nonempty
 
 /-- The countable ordinals are not paracompact: they are countably compact and not compact. -/
 theorem omegaOne_not_paracompactSpace : ¬ParacompactSpace OmegaOne := fun _ ↦
@@ -342,7 +337,7 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet CountableArens :=
   frame_countableDispersion _ false _
 
 theorem not_regularSpace : ¬RegularSpace CountableArens :=
-  LiphamSharp.not_regularSpace _ arensSquare_not_regularSpace
+  LiphamSharp.not_regularSpace _ ArensSquare.not_regularSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace CountableArens := fun _ ↦
   not_regularSpace inferInstance
@@ -363,6 +358,11 @@ theorem not_metrizableSpace : ¬MetrizableSpace CountableArens := fun _ ↦
 
 theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace CountableArens :=
   fun _ ↦ not_metrizableSpace inferInstance
+
+/-- The sharp countable metric bridge bouquet over the Arens square is not homogeneous: a point of
+the middle line of the Arens square has no metrizable open neighbourhood. -/
+theorem not_homogeneousSpace : ¬HomogeneousSpace CountableArens :=
+  LiphamSharp.not_homogeneousSpace _ ArensSquare.exists_not_metrizableSpace.choose_spec
 
 end CountableArens
 
@@ -632,7 +632,7 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet UniformArens
   sharpUniformPlain_noCountable false _
 
 theorem not_regularSpace : ¬RegularSpace UniformArens :=
-  LiphamSharp.not_regularSpace _ arensSquare_not_regularSpace
+  LiphamSharp.not_regularSpace _ ArensSquare.not_regularSpace
 
 theorem not_completelyRegularSpace : ¬CompletelyRegularSpace UniformArens := fun _ ↦
   not_regularSpace inferInstance
@@ -653,6 +653,11 @@ theorem not_metrizableSpace : ¬MetrizableSpace UniformArens := fun _ ↦
 
 theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace UniformArens :=
   fun _ ↦ not_metrizableSpace inferInstance
+
+/-- The sharp uniform metric bridge bouquet over the Arens square is not homogeneous: a point of
+the middle line of the Arens square has no metrizable open neighbourhood. -/
+theorem not_homogeneousSpace : ¬HomogeneousSpace UniformArens :=
+  LiphamSharp.not_homogeneousSpace _ ArensSquare.exists_not_metrizableSpace.choose_spec
 
 end UniformArens
 

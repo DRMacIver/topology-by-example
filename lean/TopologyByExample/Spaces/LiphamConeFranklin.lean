@@ -5,10 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.LiphamConeSums
+public import TopologyByExample.Spaces.LiphamConeSums
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
-public import TopologyByExample.Spaces.RationalSequenceCompactification
-public import TopologyByExample.Theorems.Paracompactness
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -19,11 +17,10 @@ space with the one-point compactification of the rational sequence topology.
 
 ## Main results
 
-* `LiphamConeFranklin.not_metrizableSpace_of_not_isCountablyGenerated`: a point whose
-  neighbourhood filter is not countably generated has no metrizable open neighbourhood.
-* `LiphamConeFranklin.onePoint_rationalSequence_not_isCountablyGenerated`: the point at infinity
-  of the one-point compactification of the rational sequence topology has no countable
-  neighbourhood base.
+The facts about the fibres are elsewhere: the Franklin–Rajagopalan space is not paracompact or
+Lindelöf (`Spaces/FranklinRajagopalanSums.lean`), and the point at infinity of the
+compactification has no countable neighbourhood base (`Spaces/LiphamFibres.lean`).
+
 * `LiphamConeFranklin.FranklinPlusCone`: the witness, row `111100100000?100000`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
@@ -40,34 +37,8 @@ namespace LiphamConeFranklin
 
 open MetricZFC LiphamDoubled LiphamCone LiphamConeSums
 
-/-- A point whose neighbourhood filter is not countably generated has no metrizable open
-neighbourhood. -/
-theorem not_metrizableSpace_of_not_isCountablyGenerated {X : Type*} [TopologicalSpace X] {x : X}
-    (hx : ¬(𝓝 x).IsCountablyGenerated) (V : Set X) (hV : IsOpen V) (hxV : x ∈ V) :
-    ¬MetrizableSpace V := fun _ ↦ by
-  let := metrizableSpaceMetric V
-  apply hx
-  rw [← hV.isOpenEmbedding_subtypeVal.map_nhds_eq ⟨x, hxV⟩]
-  infer_instance
-
-/-- The point at infinity of the one-point compactification of the rational sequence topology
-has no countable neighbourhood base: every other point has one. -/
-theorem onePoint_rationalSequence_not_isCountablyGenerated :
-    ¬(𝓝 (∞ : OnePoint RationalSequence)).IsCountablyGenerated := fun h ↦
-  RationalSequence.not_firstCountableTopology_onePoint ⟨fun x ↦ by
-    induction x using OnePoint.rec with
-    | infty => exact h
-    | coe a =>
-      rw [← isOpenEmbedding_coe.map_nhds_eq]
-      infer_instance⟩
-
-theorem franklin_not_paracompactSpace : ¬ParacompactSpace FranklinRajagopalan := fun _ ↦
-  FranklinRajagopalan.not_compactSpace compactSpace_of_paracompactSpace_of_countablyCompactSpace
-
-theorem franklin_not_lindelofSpace : ¬LindelofSpace FranklinRajagopalan := fun _ ↦
-  franklin_not_paracompactSpace inferInstance
-
 attribute [local instance] RationalSequence.scatteredSpace planar_infinite
+  LiphamMultiplied.planarPoint_neBot
 
 /-- The cone blow-up of the planar space with fibre the Franklin–Rajagopalan space plus the
 one-point compactification of the rational sequence topology. -/
@@ -114,10 +85,10 @@ theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace Franklin
 
 theorem not_lindelofSpace : ¬LindelofSpace FranklinPlusCone :=
   ConeBlowUp.not_lindelofSpace_of_not fun h ↦
-    franklin_not_lindelofSpace (lindelofSpace_sum_iff.1 h).1
+    FranklinRajagopalan.not_lindelofSpace (lindelofSpace_sum_iff.1 h).1
 
 theorem not_paracompactSpace : ¬ParacompactSpace FranklinPlusCone :=
-  ConeBlowUp.not_paracompactSpace_of_not fun _ ↦ franklin_not_paracompactSpace
+  ConeBlowUp.not_paracompactSpace_of_not fun _ ↦ FranklinRajagopalan.not_paracompactSpace
     ((IsClosedEmbedding.inl : IsClosedEmbedding
       (Sum.inl : FranklinRajagopalan → _ ⊕ OnePoint RationalSequence)).paracompactSpace)
 
@@ -137,12 +108,12 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace FranklinPlusCone :=
 theorem not_homogeneousSpace : ¬HomogeneousSpace FranklinPlusCone :=
   ConeBlowUp.not_homogeneousSpace (d := Sum.inr ∞) (sum_inr_not_metrizableSpace
     (not_metrizableSpace_of_not_isCountablyGenerated
-      onePoint_rationalSequence_not_isCountablyGenerated))
+      RationalSequence.onePoint_not_isCountablyGenerated_nhds_infty))
 
 theorem not_countableDenseHomogeneousSpace : ¬CountableDenseHomogeneousSpace FranklinPlusCone :=
   ConeBlowUp.not_countableDenseHomogeneousSpace (d := Sum.inr ∞) (sum_inr_not_metrizableSpace
     (not_metrizableSpace_of_not_isCountablyGenerated
-      onePoint_rationalSequence_not_isCountablyGenerated))
+      RationalSequence.onePoint_not_isCountablyGenerated_nhds_infty))
 
 end FranklinPlusCone
 
