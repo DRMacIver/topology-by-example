@@ -2182,6 +2182,15 @@ and compactness tests, including the two constant Boolean functions on the
 interval. `CpSigmaCompact` uses Baire category in the uniform norm to test
 σ-compactness of real and interval-valued pointwise function spaces.
 
+`OmegaSelectionPowers` gives the Menger and Rothberger versions of the
+finite-power criterion. `FreeSelectionWords`, `FreeSelectionReflection`
+and `FreeSelection` apply them to both Markov free groups. The `CpFan`
+modules treat ordinary and strong countable fan tightness, including
+their behaviour under constructions, the α₄ criterion for Fréchet–Urysohn
+spaces and the compact cover application. `FreeCpSelection` identifies
+the two selection principles on the groups with the corresponding fan
+tightness properties of the space of continuous real functions.
+
 `Theorems/CpCountability.lean` and `CpSeparable.lean` treat countable
 networks, local bases, separability, and pullback along injections and
 quotient maps. `CpInterpolation.lean` prescribes values on a finite set.
