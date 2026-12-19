@@ -681,6 +681,8 @@ public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
 public import TopologyByExample.Spaces.FortissimoSierpinski
+public import TopologyByExample.Spaces.FortissimoSquare
+public import TopologyByExample.Spaces.FortissimoSquareObstruction
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
@@ -1057,6 +1059,8 @@ public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.AbelianClopens
+public import TopologyByExample.Theorems.AbelianCoinvariants
+public import TopologyByExample.Theorems.AbelianCoverHomology
 public import TopologyByExample.Theorems.AdaptiveSelections
 public import TopologyByExample.Theorems.AdaptiveTargetCovers
 public import TopologyByExample.Theorems.AlephOneSequences
@@ -1086,6 +1090,7 @@ public import TopologyByExample.Theorems.CompactTestSpecialisations
 public import TopologyByExample.Theorems.CompactTestTightness
 public import TopologyByExample.Theorems.CompactTraceChoices
 public import TopologyByExample.Theorems.CompactTraceSelection
+public import TopologyByExample.Theorems.CompactTupleSelections
 public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
 public import TopologyByExample.Theorems.CountableWeakBases
@@ -1118,6 +1123,7 @@ public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
 public import TopologyByExample.Theorems.LocalPiBases
+public import TopologyByExample.Theorems.MarkedSingularChains
 public import TopologyByExample.Theorems.MeasurablePoints
 public import TopologyByExample.Theorems.MinimalCoverRefinements
 public import TopologyByExample.Theorems.NetworkHemicompact
@@ -1128,6 +1134,7 @@ public import TopologyByExample.Theorems.OpenOrbitStrategies
 public import TopologyByExample.Theorems.OrbitMinima
 public import TopologyByExample.Theorems.OrbitTranslates
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
+public import TopologyByExample.Theorems.PathComponentTorsion
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -2019,6 +2026,7 @@ public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.PolishBaseEmbedding
+public import TopologyByExample.Theorems.PolishCdhComponents
 public import TopologyByExample.Theorems.PolishCutLine
 public import TopologyByExample.Theorems.PolishPath
 public import TopologyByExample.Theorems.PolishPathOpen
@@ -2069,6 +2077,8 @@ public import TopologyByExample.Theorems.SeparableWeight
 public import TopologyByExample.Theorems.SequentialLayers
 public import TopologyByExample.Theorems.SequentialOrbitCodes
 public import TopologyByExample.Theorems.SingleCompactChoices
+public import TopologyByExample.Theorems.SmallCompactSelections
+public import TopologyByExample.Theorems.SmallCoverStrategies
 public import TopologyByExample.Theorems.SpreadExteriorDensity
 public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StickyApplications
