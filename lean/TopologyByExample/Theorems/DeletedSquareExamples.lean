@@ -5,10 +5,10 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Wip.DeletedSquareCuts
-public import TopologyByExample.Wip.DeletedSquareFrechet
-public import TopologyByExample.Wip.DeletedSquareLimits
-public import TopologyByExample.Wip.DeletedSquareSupport
+public import TopologyByExample.Theorems.DeletedSquareCuts
+public import TopologyByExample.Theorems.DeletedSquareFrechet
+public import TopologyByExample.Theorems.DeletedSquareLimits
+public import TopologyByExample.Theorems.DeletedSquareSupport
 import Mathlib.Analysis.Real.Cardinality
 
 /-!

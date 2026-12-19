@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.PsiCompact
+public import TopologyByExample.Theorems.DeletedSquareSpace
 import Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
@@ -19,11 +19,13 @@ have at most two points. The labels take values in the compact extended real lin
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction of
 Evgenii Pavlov.
+This file was extracted and adapted by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
 -/
 
 open Set Filter Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.PsiCompact
+namespace TopologyByExample.DeletedSquare.PsiCompact
 
 /-- Finite fibres and finitely many discontinuities suffice to lift the Fréchet–Urysohn
 property between compact Hausdorff spaces. -/
@@ -91,4 +93,38 @@ public theorem frechet (A : Set (Set ℝ)) [T2Space (Space A)] (l : A → ℝ) (
       · simp
     exact mem_of_superset (hpre.mem_nhds ⟨hu, hx⟩) inter_subset_left
 
-end TopologyByExample.OpenProblems.Resolved.PsiCompact
+/-- Maximality against infinite subsets precludes convergence from the isolated
+points to infinity. -/
+public theorem not_tendsto_star {D : Type} {A : Set (Set D)}
+    (had : ∀ a b : A, a ≠ b → (a.val ∩ b.val).Finite)
+    (hm : ∀ s : Set D, s.Infinite → ∃ a : A, (s ∩ a.val).Infinite) (u : ℕ → D) :
+    ¬ Tendsto (fun n ↦ pt (𝒜 := A) (u n)) atTop (𝓝 Space.star) := by
+  intro hu
+  have : T2Space (Space A) := hausdorff had
+  have hi : (range u).Infinite := by
+    intro hf
+    have hmem := (hf.image (pt (𝒜 := A))).isClosed.mem_of_tendsto hu
+      (Eventually.of_forall fun n ↦ mem_image_of_mem _ (mem_range_self n))
+    obtain ⟨_, _, he⟩ := hmem
+    cases he
+  obtain ⟨a, ha⟩ := hm _ hi
+  obtain ⟨n, hn⟩ := eventually_atTop.1
+    (hu ((clopen_block had a).isClosed.isOpen_compl.mem_nhds (star_notMem_block a)))
+  apply ha
+  apply ((finite_Iio n).image u).subset
+  rintro _ ⟨⟨m, rfl⟩, hm⟩
+  exact ⟨m, lt_of_not_ge fun h ↦ hn m h (pt_mem_block.mpr hm), rfl⟩
+
+/-- On an uncountable discrete set a maximal almost disjoint family of countably
+infinite sets gives a compactification which fails the Fréchet–Urysohn property. -/
+public theorem not_frechet {D : Type} [Uncountable D] {A : Set (Set D)}
+    (hc : ∀ a : A, a.val.Countable) (hi : ∀ a : A, a.val.Infinite)
+    (had : ∀ a b : A, a ≠ b → (a.val ∩ b.val).Finite)
+    (hm : ∀ s : Set D, s.Infinite → ∃ a : A, (s ∩ a.val).Infinite) :
+    ¬ FrechetUrysohnSpace (Space A) := by
+  intro h
+  obtain ⟨v, hv, ht⟩ := mem_closure_iff_seq_limit.mp (dense_pt hc hi Space.star)
+  choose u hu using hv
+  exact not_tendsto_star had hm u ((funext hu).symm ▸ ht)
+
+end TopologyByExample.DeletedSquare.PsiCompact

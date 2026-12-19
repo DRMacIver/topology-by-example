@@ -2101,6 +2101,15 @@ public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
 public import TopologyByExample.Theorems.DeLaVega.Pseudobase
 public import TopologyByExample.Theorems.DeLaVega.Traces
 public import TopologyByExample.Theorems.DeLaVega.VanMill
+public import TopologyByExample.Theorems.DeletedSquareBaire
+public import TopologyByExample.Theorems.DeletedSquareCriterion
+public import TopologyByExample.Theorems.DeletedSquareCuts
+public import TopologyByExample.Theorems.DeletedSquareExamples
+public import TopologyByExample.Theorems.DeletedSquareFrechet
+public import TopologyByExample.Theorems.DeletedSquareLimits
+public import TopologyByExample.Theorems.DeletedSquareMatching
+public import TopologyByExample.Theorems.DeletedSquareSpace
+public import TopologyByExample.Theorems.DeletedSquareSupport
 public import TopologyByExample.Theorems.DendriteArcAttachments
 public import TopologyByExample.Theorems.DendriteBranchExtensions
 public import TopologyByExample.Theorems.DendriteComponents

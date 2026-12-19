@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.DeletedSquareCriterion
+public import TopologyByExample.Theorems.DeletedSquareCriterion
 public import Mathlib.Topology.Baire.Lemmas
 
 /-!

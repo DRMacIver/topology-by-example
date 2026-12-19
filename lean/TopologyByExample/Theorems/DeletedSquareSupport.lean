@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Wip.DeletedSquareMatching
+public import TopologyByExample.Theorems.DeletedSquareMatching
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.GDelta.MetrizableSpace
 

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.DeletedSquareSupport
+public import TopologyByExample.Theorems.DeletedSquareSupport
 public import Mathlib.Topology.Metrizable.Real
 import Mathlib.Analysis.Real.Cardinality
 
