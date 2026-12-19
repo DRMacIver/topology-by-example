@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11330
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedBingSolutions.tbe_op_11330
+points: 10
+notes: >-
+  The iterated Bing space is ultranormal, hence finite-dimensional. It has
+  the countable chain condition and a closed discrete set of cardinality
+  continuum.
