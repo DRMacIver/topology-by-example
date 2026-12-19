@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ArcSizeBounds
-public import TopologyByExample.Wip.ArcSizeTree
+public import TopologyByExample.Theorems.ArcSizeBounds
+public import TopologyByExample.Theorems.ArcSizeTree
 import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!

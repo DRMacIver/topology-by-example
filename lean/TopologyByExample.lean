@@ -1679,6 +1679,11 @@ public import TopologyByExample.Theorems.ApexConsequences
 public import TopologyByExample.Theorems.ArcCardinalSpectrum
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcHulls
+public import TopologyByExample.Theorems.ArcSizeBounds
+public import TopologyByExample.Theorems.ArcSizeCorollaries
+public import TopologyByExample.Theorems.ArcSizeSpectrum
+public import TopologyByExample.Theorems.ArcSizeTips
+public import TopologyByExample.Theorems.ArcSizeTree
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.ArcPathTools

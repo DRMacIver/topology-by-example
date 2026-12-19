@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ArcSizeSpectrum
+public import TopologyByExample.Theorems.ArcSizeSpectrum
 public import TopologyByExample.Theorems.ArcCardinalSpectrum
 
 /-!
