@@ -1342,6 +1342,7 @@ public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedPointActions
 public import TopologyByExample.Theorems.ClosedPointCompactness
 public import TopologyByExample.Theorems.ClosedPointCovering
+public import TopologyByExample.Theorems.ClosedPointCurves
 public import TopologyByExample.Theorems.ClosedPointQuotient
 public import TopologyByExample.Theorems.ClosedPointShrinking
 public import TopologyByExample.Theorems.ClosedPointSobriety
@@ -1356,6 +1357,7 @@ public import TopologyByExample.Theorems.CofiniteTip
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
 public import TopologyByExample.Theorems.CoherentPaths
+public import TopologyByExample.Theorems.CoherentQuotientCurves
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
@@ -1975,6 +1977,7 @@ public import TopologyByExample.Theorems.FibreRecognition
 public import TopologyByExample.Theorems.QuotientLifts
 public import TopologyByExample.Theorems.QuotientCardinality
 public import TopologyByExample.Theorems.QuotientRadial
+public import TopologyByExample.Theorems.QuotientSobriety
 public import TopologyByExample.Theorems.QuotientWeight
 public import TopologyByExample.Theorems.DoubleRecognition
 public import TopologyByExample.Theorems.NetworkPairs
@@ -2251,6 +2254,7 @@ public import TopologyByExample.Theorems.PseudoExtremal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactBaire
 public import TopologyByExample.Theorems.PseudocompactMeta
+public import TopologyByExample.Theorems.PseudonormalCurves
 public import TopologyByExample.Theorems.PseudonormalPaths
 public import TopologyByExample.Theorems.PseudonormalR0
 public import TopologyByExample.Theorems.PunctiformActions
