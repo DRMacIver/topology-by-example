@@ -1256,6 +1256,25 @@ effective bits**. The 68,660 dimension-40 cubes remain intact.
   set together with the isolated points is dense. Either countable
   extent or weak Lindelöfness makes this a countable dense set.
 
+## Commuting homeomorphisms, paths and compact bounds
+
+Starting from `38c071ece`, these
+[eight implications](orbits-and-path-covers.txt) reduce the full
+ZFC count from **6,449,682,729,743,765,196** to
+**6,245,833,970,693,898,614**, a drop of **3.161%** or **0.04633
+effective bits**. All 68,660 dimension-40 cubes remain intact.
+
+* If homeomorphisms commute, each orbit meets
+  [at most two quasicomponents](../../content/theorems/abelian-orbit-quasicomponents.md).
+  Either open orbits or finitely many orbits give open components.
+* In a cut-point space any dense connected subset is the whole space.
+  When the space is path connected, [paths to a dense set](../../content/theorems/cut-point-path-cover.md)
+  give cardinality, network and compactness bounds.
+* In a $k$-Menger space a $\sigma$-locally finite $k$-network gives
+  [hemicompactness](../../content/theorems/sigma-locally-finite-k-network-k-menger-hemicompact.md)
+  by taking finite unions and intersections and enlarging the
+  compactly bounded members.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1297,6 +1316,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cut-
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/network-and-fan-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/diagonal-and-dense-sets.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/star-finite-covers.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-path-covers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
