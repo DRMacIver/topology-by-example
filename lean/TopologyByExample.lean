@@ -991,6 +991,8 @@ public import TopologyByExample.Theorems.CompactTraceSelection
 public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
 public import TopologyByExample.Theorems.CozeroIsolation
+public import TopologyByExample.Theorems.CutPointPaths
+public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.FiniteDenseCovers
@@ -1906,7 +1908,9 @@ public import TopologyByExample.Theorems.RadialSplicing
 public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
+public import TopologyByExample.Theorems.StrategicHemicompact
 public import TopologyByExample.Theorems.SubparacompactPaths
+public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
