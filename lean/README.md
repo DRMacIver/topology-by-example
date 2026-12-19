@@ -1654,7 +1654,7 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
 
-## Symmetries of Cohen names
+## Proper forcing and the Laver model
 
 `Forcing/Proper/CountableCover` proves countable covering for proper forcing.
 Every countable subset of a ground-model set in the extension is covered by
@@ -1689,6 +1689,23 @@ certificates in `Axioms/Independence` are `sparseAgreementConsistent` and
 prefix metric on sequences over any countable alphabet. The applications
 to integer sequences and to ordinal-length Rothberger games are in
 `OpenProblems/Resolved/BorelFurther` and `BorelSpectrum`.
+
+## Miller forcing
+
+`Forcing/Miller/Tree` defines Miller trees on finite sequences of natural
+numbers. The fusion orders in `Le` retain the first split above each
+bounded prefix and finitely many of its children. `Fusion`, `Antichain`
+and `Proper` prove Axiom A and properness. `Real` constructs the generic
+branch and proves that no function in the ground model eventually bounds
+it. `Narrow` gives a finite bound on colours compatible with a refinement
+at a fixed fusion level.
+
+`Spec` defines the countable support iteration of length ω₂.
+`ChainCondition` proves the ℵ₂ chain condition over CH. The general
+argument in `Forcing/Iteration/CH` and its application in
+`Forcing/Miller/CH` give CH in every strictly earlier extension.
+
+## Symmetries of Cohen names
 
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
 ground sets. `Forces.lean` transports forced membership by partial
