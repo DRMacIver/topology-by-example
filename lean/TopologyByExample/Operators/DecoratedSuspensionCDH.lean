@@ -35,6 +35,10 @@ open Set TopologicalSpace
 
 namespace OrdinalSumLeft
 
+/-- An ordinal sum with a nonempty top is nonempty, whatever its base. -/
+instance instNonempty {P X : Type*} [Nonempty P] : Nonempty (OrdinalSumLeft P X) :=
+  ⟨top (Classical.arbitrary P)⟩
+
 /-- If `X` is nonempty, a subset of `OrdinalSumLeft P X` containing the image of a dense subset of
 `X` is dense. -/
 theorem dense_of_image_base_subset {P X : Type*} [Preorder P] [TopologicalSpace X] [Nonempty X]
@@ -70,6 +74,12 @@ theorem not_countableDenseHomogeneousSpace [Nonempty X] [SeparableSpace X]
   obtain ⟨y, hy⟩ := homeo_maps_base h x
   rw [hy] at hx
   nomatch hx
+
+/-- The asymmetric suspension of any space is nonempty: it contains its decoration points. -/
+instance asymmetricSuspension_nonempty : Nonempty (AsymmetricSuspension X) := inferInstance
+
+/-- The `S₃`-decorated suspension of any space is nonempty: it contains its decoration points. -/
+instance s3DecoratedSuspension_nonempty : Nonempty (S3DecoratedSuspension X) := inferInstance
 
 /-- Catalogue form of the transfer `asymmetric-suspension-countable-dense-homogeneous`. -/
 theorem asymmetricSuspension_cdh [Nonempty X] :

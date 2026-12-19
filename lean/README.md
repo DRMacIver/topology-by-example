@@ -2331,3 +2331,35 @@ remaining separable question.
   `not_normalSpace_box_omegaPlusOne` (the box product of `ω₁` copies of `ω + 1` is not normal) and,
   under `2 ^ ℵ₁ = 𝔠`, `not_normalSpace_sigma_box_omegaPlusOne` for its `Σ`-subproduct. The proof is
   a reorganisation of Lawrence's argument.
+
+## Homeomorphism groups: rigid slot sums, invariant summands and copies
+
+- `Spaces/RigidSlots.lean`: the sums `RigidSlots.Space m` of `m n` copies of the `2n`-th rigid
+  dendrite; every homeomorphism permutes the slots of each type, so `Homeo` is the product of the
+  symmetric groups (`eq_slotHomeo`); group properties, compact-open group, orbits, separability and
+  metrizability read off from `m`. `Spaces/RigidSlots/Family.lean`: the family's conditions and
+  member witnesses. `Spaces/RigidSlots/Compact.lean`: one-point compactifications, whose point at
+  infinity every homeomorphism fixes.
+- `Theorems/HomeomorphismGroupSums.lean`: a preconnected summand lacking a clopen-hereditary
+  property of the other summand is invariant under every homeomorphism of the sum, so the group
+  splits; `Theorems/HomeomorphismGroupSums/Records.lean` states the resulting transfers.
+- `Operators/CofinitePointHomeoTransfers.lean`: in the cofinite-point extension of an infinite
+  Hausdorff space without isolated points, the added point is fixed, so the homeomorphism groups
+  agree; `…/Records.lean` states the transfers.
+- `Operators/DiscreteProductTransfers.lean`: the homeomorphisms of `D × X` with `D` discrete and `X`
+  connected, decomposed into a permutation of `D` and slice homeomorphisms; `…/Records.lean` states
+  the transfers.
+- `Operators/DecoratedSuspensionCDH.lean`: decorated suspensions and two-pole extensions of nonempty
+  separable spaces are not countable dense homogeneous; their unconditional `Nonempty` instances.
+- `Theorems/HomeomorphismGroupNonHausdorff.lean`: a homogeneous, strongly locally homogeneous
+  non-Hausdorff space is bihomogeneous, strongly 2-homogeneous when connected, and lacks the fixed
+  point property when disconnected. `Theorems/HomeomorphismGroupCutPoint.lean`: a connected `T₁`
+  strongly locally homogeneous space with torsion homeomorphism group is not a cut-point space and is
+  strongly 2-homogeneous.
+- `Theorems/InfinitePermutation.lean`: a permutation of infinite order on an infinite type.
+- `Theorems/CofiniteTopologyHomeomorphisms.lean`, `Spaces/FreeUltrafilterTopologyHomeomorphisms.lean`,
+  `Theorems/PuncturedPlaneHomeomorphisms.lean`: homeomorphism-group values of the cofinite topology,
+  the ultrafilter topology on `ℕ` and the integer-punctured plane.
+- `Spaces/RigidContinuumCube/Connected.lean`: the rigid continuum cube is connected (powers of
+  contractible spaces are contractible). `Spaces/RigidCubeQuotient/Nonempty.lean`: the large rigid
+  dyadic continuum is nonempty.

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.HGCopies
+public import TopologyByExample.Operators.DiscreteProductTransfers
 
 /-!
 # Catalogue forms of the transfers for products with a discrete factor

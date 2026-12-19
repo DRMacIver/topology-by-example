@@ -7,8 +7,9 @@ module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Wip.HGLibraryValues
-public import TopologyByExample.Wip.HGCofinitePoint
+public import TopologyByExample.Theorems.InfinitePermutation
+public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 
 /-!
 # Homeomorphisms of `D × X` for discrete `D` and connected `X`

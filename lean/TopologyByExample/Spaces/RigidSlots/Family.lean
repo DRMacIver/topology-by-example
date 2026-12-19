@@ -5,12 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.HGRigidSlots
+public import TopologyByExample.Spaces.RigidSlots
 
 /-!
 # The rigid-slot-sum family: statements by condition and the members
 
-The properties of the slot sums `RigidSlots.Space m` of `Wip/HGRigidSlots.lean`, stated under the
+The properties of the slot sums `RigidSlots.Space m` of `Spaces/RigidSlots.lean`, stated under the
 conditions on `m` used by the family `rigid-slot-sums`, and the multiplicity functions of its
 members.
 

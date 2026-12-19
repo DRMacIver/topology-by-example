@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.HGRigidSlotsFamily
+public import TopologyByExample.Spaces.RigidSlots.Family
 public import TopologyByExample.Theorems.TinyBundle055
 
 /-!

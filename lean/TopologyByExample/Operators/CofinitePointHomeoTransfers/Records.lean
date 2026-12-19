@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.HGCofinitePoint
+public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 
 /-!
 # Catalogue forms of the transfers for cofinite-point extensions

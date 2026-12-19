@@ -5,14 +5,14 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.HGInvariantSum
+public import TopologyByExample.Theorems.HomeomorphismGroupSums
 
 /-!
 # Catalogue forms of the invariant-summand transfers for sums
 
 Each theorem here states, clause by clause, one transfer record for the disjoint sum: for each of
 the six properties T₁, Hausdorff, compact, metrizable, finite and separable, and each choice of the
-preconnected summand, the certificate of `HGInvariantSum` gives invariant summands, and the
+preconnected summand, the certificate of `HomeomorphismGroupSums` gives invariant summands, and the
 corresponding entry of the invariant-summand table follows. The statements have exactly the
 shape in which the catalogue verifier states a multi-clause transfer record.
 
