@@ -3126,3 +3126,10 @@
   volume: 3
   pages: 461–471
   url: https://topology.nipissingu.ca/tp/reprints/v03/tp03210.pdf
+
+- id: rodrigues-katowice
+  kind: reference
+  authors: [Vinicius de Oliveira Rodrigues]
+  title: The Katowice problem for discrete spaces
+  year: 2026
+  notes: Manuscript communicated privately. Vinicius de Oliveira Rodrigues obtained the original proof by prompting Astra 6.3.
