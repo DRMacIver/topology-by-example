@@ -1472,7 +1472,6 @@ public import TopologyByExample.Theorems.ChainProfiles
 public import TopologyByExample.Theorems.ChenDimension
 public import TopologyByExample.Theorems.ChenPaths
 public import TopologyByExample.Theorems.ChoquetPairs
-public import TopologyByExample.Theorems.ChoquetPartitions
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
@@ -1940,14 +1939,12 @@ public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteOrderRefinements
 public import TopologyByExample.Theorems.FinitePathContractions
 public import TopologyByExample.Theorems.FinitePathCriteria
-public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FiniteRemainder
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.FiniteT0Biconnected
 public import TopologyByExample.Theorems.FiniteZeroCover
 public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
 public import TopologyByExample.Theorems.FixedMore
-public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.FixedSpecializations
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.ForcingBaseTwin092
@@ -2060,7 +2057,6 @@ public import TopologyByExample.Theorems.LeafBundle032
 public import TopologyByExample.Theorems.LeafBundle033
 public import TopologyByExample.Theorems.LexFibreProjection
 public import TopologyByExample.Theorems.LindelofCharacterBound
-public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinearHomeomorphisms
 public import TopologyByExample.Theorems.LinesWithOrigins
