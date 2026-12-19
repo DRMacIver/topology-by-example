@@ -142,13 +142,21 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
     for sd in src_dirs:
         if not sd.is_dir():
             continue
-        for p in sorted(sd.rglob("*.lean")):
-            rel = p.relative_to(sd)
-            parts = list(rel.with_suffix("").parts)
-            if not parts or parts[0].startswith(".") or "Wip" in parts:
+        # The files in the order of their sorted paths, without entering hidden top-level
+        # directories (the build directory) or ``Wip``.
+        found: list[tuple[str, ...]] = []
+        top = str(sd)
+        for dirpath, dirnames, filenames in os.walk(top):
+            here = tuple(Path(dirpath).relative_to(sd).parts)
+            dirnames[:] = [d for d in dirnames if d != "Wip" and not (not here and d.startswith("."))]
+            found.extend(here + (f,) for f in filenames if f.endswith(".lean"))
+        for rel in sorted(found):
+            name = rel[-1]
+            parts = [*rel[:-1], name if name == ".lean" else name[:-5]]
+            if parts[0].startswith(".") or "Wip" in parts:
                 continue
             mod = ".".join(parts)
-            mod_to_path.setdefault(mod, p)
+            mod_to_path.setdefault(mod, sd.joinpath(*rel))
 
     default_set = set(default_targets)
     root_globs: set[str] = set()
@@ -208,6 +216,22 @@ def _scan_header_imports(raw: bytes) -> tuple[set[str], bool]:
     return ds, False
 
 
+#: path -> (its modification time and size, its imports, its line count): a file read once is
+#: not read again by a later plan of the same process while it is unchanged
+_FILE_SCANS: dict[str, tuple[tuple[int, int], frozenset[str], int]] = {}
+
+
+def _file_imports_and_lines(p: Path) -> tuple[frozenset[str], int]:
+    key = os.fspath(p)
+    st = os.stat(key)
+    stamp = (st.st_mtime_ns, st.st_size)
+    hit = _FILE_SCANS.get(key)
+    if hit is None or hit[0] != stamp:
+        raw = p.read_bytes()
+        hit = _FILE_SCANS[key] = (stamp, frozenset(_scan_header_imports(raw)[0]), raw.count(b"\n") + 1)
+    return hit[1], hit[2]
+
+
 def _build_graph(
     mod_to_path: dict[str, Path],
     root_globs: set[str],
@@ -219,9 +243,7 @@ def _build_graph(
     timings = known_timings or {}
 
     for m, p in mod_to_path.items():
-        raw = p.read_bytes()
-        imps, _ = _scan_header_imports(raw)
-        lines_map[m] = raw.count(b"\n") + 1
+        imps, lines_map[m] = _file_imports_and_lines(p)
         raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
 
     reachable: set[str] = set()
@@ -891,6 +913,7 @@ def _pack_wave_cp_first(
     k = len(speeds)
     wnodes: list[set[str]] = [set() for _ in range(k)]
     wcpu: list[float] = [0.0] * k
+    wheavy: list[float] = [0.0] * k
     wfcp: list[dict[str, float]] = [{} for _ in range(k)]
     wmax_cp: list[float] = [0.0] * k
     owner: dict[str, int] = {}
@@ -938,6 +961,8 @@ def _pack_wave_cp_first(
                 if x not in wnodes[i]:
                     wnodes[i].add(x)
                     wcpu[i] += cpu[x]
+                    if cpu[x] >= 25.0:
+                        wheavy[i] += cpu[x]
                     xf = cpu[x] + max(
                         (wfcp[i][v] for v in deps[x] if v in wfcp[i]), default=0.0
                     )
@@ -977,9 +1002,18 @@ def _pack_wave_cp_first(
                 if nw <= budget:
                     # Near budget cap, verify exact 4-CPU schedule to prevent chain-shape stragglers.
                     if nw > budget * 0.85 and len(wnodes[i]) >= 4:
-                        _, _, sim_w = _sim_4cpu(wnodes[i] | {u}, deps, cpu, topo_rank)
-                        if sim_w * speeds[i] > budget:
+                        # The simulated wall lies between ``eff`` and ``bound`` (a greedy schedule
+                        # on m cores ends by total/m + (1 - 1/m) * critical path), so simulate
+                        # only where those do not decide.
+                        eff = (ncpu + 0.18 * (wheavy[i] + (cpu[u] if cpu[u] >= 25.0 else 0.0))
+                               ) / EFF_CORES_PER_RUNNER
+                        if eff * speeds[i] > budget + 1e-6:
                             continue
+                        bound = max(ncp, eff, ncpu / 4 + 0.75 * ncp)
+                        if bound * speeds[i] > budget - 1e-6:
+                            _, _, sim_w = _sim_4cpu(wnodes[i] | {u}, deps, cpu, topo_rank)
+                            if sim_w * speeds[i] > budget:
+                                continue
                     chosen = (i, uf, ncp, ncpu)
                     break
 
@@ -1001,6 +1035,8 @@ def _pack_wave_cp_first(
             wfcp[i][u] = uf
             wmax_cp[i] = ncp
             wcpu[i] = ncpu
+            if cpu[u] >= 25.0:
+                wheavy[i] += cpu[u]
             in_wave_rem.remove(u)
 
         for w in rdeps[u]:

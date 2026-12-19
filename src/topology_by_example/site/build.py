@@ -2086,6 +2086,30 @@ class Site:
         out.append("      </ul>\n")
         return Markup("".join(out))
 
+    def cell_plain_html(self, sid: str, cell: Cell, root: str, h: str) -> Markup:
+        """The whole section of a value among a space's proofs (``_space_body.html``) where the
+        value has no recorded proof and no case: unknown, or the last step of its derivation.
+        Made here, not in the template, for most of the sections of most pages are these."""
+        d = cell.derivation
+        if d is not None:
+            body = self.derived_step_html(sid, cell, root)
+        elif cell.explained:
+            body = f'      <p class="how">An open question, asked in “{self.link("problem", cell.problem, root)}”.</p>\n'
+        else:
+            body = '      <p class="how">Currently unknown here. No verified value is recorded.</p>\n'
+        return Markup(f'{self.cell_section_open(sid, cell, root, h)}{body}'
+                      + ("</details>" if cell.value != "unknown" else "") + "  </section>\n")
+
+    def derived_uses_html(self, cells: list[Cell], root: str) -> Markup:
+        """The items of a theorem page's list of the values it gives (``theorem.html``): the
+        space, and what it is shown to be, linked to the proof on the space's page."""
+        link, href, predicate, draft = self.link, self.href, self.predicate, self.draft_html
+        return Markup("".join(
+            f'    <li>{link("space", cell.space, root)}: '
+            f'<a href="{escape(root)}{escape(href("space", cell.space, "p-" + cell.property))}">'
+            f'{escape(predicate(cell.property, cell.value == "true", subject="it"))}</a> {draft(cell.status)}</li>\n'
+            for cell in cells))
+
     def property_column_rows(self, pid: str, root: str) -> Markup:
         """The rows of the table of a property's value on every space (``property.html``): each
         space (linked to the proof on its page), the value, and how it is known, as the ``how``

@@ -83,6 +83,7 @@
 <section aria-labelledby="{{ A('details-h') }}">
   <{{ h2 }} id="{{ A('details-h') }}">Proofs</{{ h2 }}>
   {% for cell in site.cells_for_space(rid) + site.shown_facts[rid] %}{% set p = cell.property %}{% set v = sp.values.get(p) %}{% set d = cell.derivation %}
+{% if not v and not cell.cases and (d is none or not d.asserted) %}{{ site.cell_plain_html(rid, cell, root, h3) }}{% else %}
 {{ site.cell_section_open(rid, cell, root, h3) }}{% if cell.value == "independent" and v %}
       <p class="how">Independent of ZFC. Its value in each case:</p>
       <ul class="cases">{% for cs in v.cases %}{% set case_id = rid ~ "/" ~ p ~ "/" ~ loop.index %}<li>{{ site.value_html("true" if cs.value else "false") }} assuming {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{{ site.draft_html(cs.status) }}{% if site.lean_href("case", case_id, root) %} {{ site.see_lean("case", case_id, root) }}{% endif %}</li>{% endfor %}</ul>
@@ -106,6 +107,7 @@
     {% endif %}
     {% if cell.value != "unknown" %}</details>{% endif %}
   </section>
+{% endif %}
   {% endfor %}
 </section>
 

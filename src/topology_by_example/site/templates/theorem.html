@@ -47,10 +47,7 @@
   {% if uses.derived %}
   <h3>Properties of spaces it gives</h3>
   <ul>
-  {% for cell in uses.derived %}
-    <li>{{ site.link("space", cell.space, root) }}: <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.predicate(cell.property, cell.value == "true", subject="it") }}</a> {{ site.draft_html(cell.status) }}</li>
-  {% endfor %}
-  </ul>
+{{ site.derived_uses_html(uses.derived, root) }}  </ul>
   {% endif %}
   {{ m.citations(cited) }}
 </section>
