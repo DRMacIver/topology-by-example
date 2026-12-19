@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.CompactHausdorffCore
 
 /-!
 # Implications used to complete partial compact Hausdorff profiles

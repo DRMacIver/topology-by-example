@@ -7,9 +7,41 @@ cube. We favour theorems that affect many cubes or exclude a large fraction
 of their assignments. The early experiments also tracked how often at least
 half of a cube was excluded.
 
-All experiments use all 305 properties. Every count is an external
+Each experiment uses the full property list at its stated revision.
+The initial list had 305 properties. Every count is an external
 computation on the Lean-verified implications and clauses induced by
 characterisations. A surviving assignment still needs a topological witness.
+
+## Fan tightness and networks on 309 properties
+
+The [six implications](fan-tightness.txt) cut **81,720** of the
+148,800 dimension-42 maxima at `5bd6f4c55`. This revision includes
+the two fan-tightness properties. It predates the implications about
+pointed contractions and point stabilizers.
+
+The largest cut comes from [thinning finite choices to singletons in a
+pseudoradial space](../../content/theorems/pseudoradial-countable-fan-tightness-implies-countable-strong-fan-tightness.md).
+This removes a quarter of each of 81,640 cubes. In another direction,
+[core compactness](../../content/theorems/core-compact-countable-tightness-fan.md)
+upgrades countable tightness to countable fan tightness. The remaining
+implications concern a σ-locally finite network. They give a
+[compact test for a limit](../../content/theorems/network-fan-compact-trace.md),
+[cardinality bounds](../../content/theorems/network-cardinality-closed-points.md)
+and [subparacompactness](../../content/theorems/pseudonormal-network-d-space-subparacompact.md).
+
+No fixed background alone is excluded. The [saved cube](cube-5bd6f4c55.json)
+retains 111/256 of its assignments, with largest intact face of dimension
+40. Across all original maxima the number of distinct assignments still
+allowed falls from 17,271,656,930,082,816 to 14,330,653,361,307,648.
+The **67,080** intact maxima still have dimension **42** and cover
+**8,789,461,592,702,976** assignments. The full ZFC count falls from
+17,109,689,091,822,377,180 to 14,239,164,806,369,638,236 (0.264949 bits).
+
+To replay at the revision adding this batch, run
+
+```sh
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fan-tightness.txt --census
+```
 
 ## Retiring a cube from the search
 
@@ -985,7 +1017,12 @@ and 40 in **99,600**. The full ZFC count falls from
 Run the following with a census and property list from the same
 revision. The default search uses the support and size limits above.
 Use `--min-support` and `--max-seed` to change them. Repeat `--score`
-to rank several proposals. A tilde negates a property.
+to rank several proposals. A tilde negates a property. Rank first by
+the number of maximum cubes cut and break ties by the mean fraction
+excluded on those cubes. The output retains the sum of those fractions
+as `score` and reports how many cubes have a contradictory fixed
+background. A zero-hit rule has no mean loss. Only pursue a separate
+search target if it cuts at least one current unretired maximum cube.
 
 ```sh
 uv run python notes/cube-shattering/itemsets.py work/maxima.jsonl > work/families.jsonl
@@ -1858,6 +1895,87 @@ replies compact. In a [$k$-Menger space](../../content/theorems/aleph-one-k-meng
 some reply would then lie in a compact set, ruling out nowhere local
 compactness.
 
+## Controlling weight with Hausdorff subspaces
+
+At `31063a49e` the theory has 307 properties. The two new coordinates,
+pointed contractions and nontrivial point stabilizers, are free in every
+maximum cube. There are 67,160 maxima of dimension 42, with a union of
+8,863,678,627,577,856 assignments.
+
+The [weight bound](hausdorff-layers-weight.txt) cuts 20 cubes, each by
+$1/64$. In the [saved example](cube-31063a49e.json) and the other
+19 affected cubes all six coordinates of the clause are free. Each
+contains a surviving 41-dimensional face. There are **67,140** intact
+maxima of dimension 42, covering **8,826,570,110,140,416** assignments.
+The old union retains 8,863,098,806,992,896 consistent assignments.
+The full ZFC count decreases by 3,834,944,374,455,868, from
+9,360,563,588,801,705,644 to 9,356,728,644,427,249,776.
+
+For a coherent core-compact $d$-space of size $\aleph_1$, countable
+dimension provides a cover by [countably many Hausdorff subspaces](../../content/theorems/aleph-one-hausdorff-layers-weight.md).
+If a suitable family of at most continuum many open sets fails to be
+a basis, eliminate these subspaces in turn by shrinking open and closed
+sets. The [sequence argument](../../content/theorems/aleph-one-way-below-stability.md)
+forces the closed sets to stabilise in the shrinking neighbourhoods.
+This contradicts the failure of the basis condition.
+
+## Pointed contractions and the return to dimension 41
+
+The [five implications](pointed-contractions.txt) halve every one of
+the 67,140 maximum cubes at `68881dfba`. As in the
+[saved example](cube-68881dfba.json), every cube fixes nonemptiness
+and failure of contractibility. A contraction fixing each prescribed
+point would in particular [give a contraction](../../content/theorems/nonempty-pointed-contractions-contractible.md).
+The remaining half of each cube is intact.
+
+The new maximum is **41**. Forcing pointed contractions gives maximum
+dimension 34. Requiring the coordinate to be free gives maximum dimension
+35, computed by deleting that literal in both signs from all clauses
+while keeping the coordinate. If it is fixed false, releasing it in
+the old theory gives a strong cube one dimension larger, since the old
+clauses never mention it. Thus the **67,140** surviving faces are
+exactly the new maxima. Their union has **4,413,285,055,070,208**
+assignments, down from 8,826,570,110,140,416.
+
+The full ZFC count goes from 9,356,728,644,427,249,776 to
+4,681,717,051,332,456,614 (0.998966 effective bits). Each assignment
+to the other coordinates allowed by the old theory still has at least
+one extension. Exactly 3,352,729,118,831,726 have two. This large change
+measures how much freedom disappears from a newly introduced coordinate.
+
+## Point stabilizers, clopen sets and cut points
+
+At `601316c44`, all 67,140 maxima leave nontrivial point stabilizers
+free. The [twelve implications](point-stabilizers.txt) cut 15,120
+of them in two families.
+
+* In a disconnected space, a clopen set missing a point with trivial
+  stabilizer [meets each orbit at most once](../../content/theorems/trivial-stabilizer-clopen-orbit-intersection.md).
+  If the point’s orbit crosses the partition, the
+  [group has at most two elements](../../content/theorems/trivial-stabilizer-crossing-clopen.md).
+  This rules out a quarter of each of the 10,260 disconnected cubes.
+  In 1,620 of them we can also use finitely many orbits, bringing the
+  loss to three eighths, as in the [saved example](cube-601316c44.json).
+* In the 4,860 connected cubes allowing finitely many orbits, a cut
+  point and [torsion](../../content/theorems/torsion-cut-stabilizers.md)
+  suffice. For a [globally fixed cut point](../../content/theorems/fixed-cut-point-stabilizers.md)
+  we can patch maps across the cut. If it moves, torsion ensures
+  that one side misses its orbit and every homeomorphism moving
+  the cut point takes that side off itself. Further
+  restrictions for abelian groups include a
+  [semiregular case](../../content/theorems/semiregular-abelian-finite-orbits-cut.md)
+  which increases the loss in 2,025 cubes.
+
+No fixed background alone gives a contradiction here. Every affected
+cube retains a 40-dimensional face. The old union falls from
+4,413,285,055,070,208 to 4,065,321,736,470,528 assignments. The
+**52,020** intact maxima, still of dimension **41**, cover
+**3,045,217,712,209,920** distinct assignments. They all require
+connectedness and infinitely many orbits.
+
+The full ZFC count falls from 4,681,717,051,332,456,614 to
+4,136,116,633,152,692,212 (0.178761 effective bits).
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1929,11 +2047,25 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/order-two-refinements.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-fundamental-homology.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-choquet.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/hausdorff-layers-weight.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pointed-contractions.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/point-stabilizers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
 `--save-maxima work/maxima.jsonl` with a fresh file name to record every
 current maximum, one JSON object per line. Unlisted properties are false.
+Use `--current-census` to count the maximum cubes and the distinct
+assignments in their union without replaying a batch. This also works with
+`--retirements`. An assignment shared with a retired cube still counts
+if an unretired maximum contains it.
+
+In a batch replay, `--census` reports both how many assignments in the
+old union satisfy the new clauses and the size of the new union of
+maxima. If the dimension stays the same, only intact old maxima
+contribute to the latter count. If it falls, the search enumerates
+the new maxima afresh. Some can lie outside the old union.
+
 `--batch` takes a list of implication IDs to remove and restore. The
 Scott and orbits comparison uses the 19,876-clause theory and a baseline
 with fingerprint

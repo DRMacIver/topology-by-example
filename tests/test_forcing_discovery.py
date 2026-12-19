@@ -26,10 +26,27 @@ def test_every_forcing_axiom_is_bridged():
         if aid == "cohen-two-columns":
             assert b.kind == "consistent"
             assert b.declaration == "TopologyByExample.Forcing.cohenTwoColumnsConsistent"
+        elif aid == "borel-conjecture":
+            assert b.kind == "consistent"
+            assert b.declaration == "TopologyByExample.Forcing.borelConjectureConsistent"
         elif aid == "pfa":
             assert b.kind == "relative-supercompact"
         else:
             assert b.kind == "independent"
+
+
+def test_borel_conjecture_in_the_laver_model():
+    res = query_joint_consistency(["borel-conjecture", "~ch", "continuum-aleph-two"])
+    assert [m.id for m in res.pure_zfc_models] == ["model11-laver"]
+    assert not query_joint_consistency(["borel-conjecture", "ch"]).certified_with_lc
+    assert "borel-conjecture" in detect_axioms_in_text("Assume Borel’s conjecture.")
+    for text in (
+        "BorelConjectureAsphericalManifolds",
+        "Borel’s conjecture for closed aspherical manifolds",
+        "Borel's Conjecture for S_fin(ℬ, ℬ)",
+        "Borel’s conjecture for S₁(ℬ_Γ, ℬ_Ω)",
+    ):
+        assert "borel-conjecture" not in detect_axioms_in_text(text)
 
 
 def test_cohen_two_columns_is_certified_only_on_the_known_side():

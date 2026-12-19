@@ -220,6 +220,85 @@ in the totally disconnected space $K\setminus D$, and each other
 coordinate takes values in $\{p,q\}$. The connected subset therefore
 has at most one point.
 
+\subsection{An arcless resolution of Pol's compactum}
+\label{sec:pol-resolution}
+
+There is a weakly infinite-dimensional continuum in which every path
+is constant and which is not countable-dimensional. We describe the
+construction, starting from Pol's compactum $K$ and its copy $M$ of
+the Rubin--Schori--Walsh space (\Cref{thm:rsw-pol}).
+
+Choose a continuous surjection $q$ of the Cantor set $C$ onto $K$
+and an embedding $e$ of $K$ in the Hilbert cube. Let $Y$ be the image
+of $C\times[0,1]$ under
+\[
+  (c,t)\longmapsto \bigl(t,t(1-t)c,(1-t)e(q(c))\bigr).
+\]
+The curves with $c$ fixed share the tip at $t=1$, so $Y$ is connected.
+Identify $K$ with the base at $t=0$. Cover $Y\setminus M$ by countably
+many closed pieces as follows.
+\begin{itemize}
+  \item Above the base use the bands $n\le 1/t\le n+1$, $n\ge0$.
+    The first two coordinates separate points on each band.
+  \item In $K\setminus M$ fix the last positive distance coordinate
+    $d_m$ of Pol's map and impose $k\le 1/d_m\le k+1$, $k\ge0$.
+    Both coordinate sequences vanish past $m$, so each piece embeds
+    in a finite cube.
+\end{itemize}
+Use as cuts the pieces and the rational levels of their separating
+coordinates within each piece. Each point lies in only finitely many
+cuts. Write them as zero sets of continuous maps $u_i:Y\to[0,1]$.
+A connected subset meeting each cut either everywhere or nowhere
+is a singleton if nonempty. Indeed, it lies in the totally disconnected
+space $M$ or in one piece on which all its coordinates are constant.
+
+We need a compact metrizable space $G$ mapping onto $[0,1]$ by a map
+$b$ with connected fibres, singleton fibres over positive numbers,
+and no nonconstant path meeting $b^{-1}(0)$. Mark $0$ in the interval.
+Given a stage $A$ with compatible metric $d$ and countable marked set $D$,
+take the closed subspace of $A\times[-1,1]^D$ given by
+\[
+ h_p=\sin(1/d(x,p))\qquad(p\in D,\ x\ne p).
+\]
+Mark the rational heights in each inserted interval. Pass to the inverse
+limit $G$ and let $b$ project to the initial interval. Fibres are
+connected by the inverse limit theorem, and each unmarked point lifts
+uniquely. A path cannot leave a marked point in projection, since its
+height at the next stage would oscillate arbitrarily close to departure.
+Thus a path meeting $b^{-1}(0)$ projects to $0$. Inductively it projects
+to a point at each stage, since any variation within one inserted
+interval would encounter a marked height.
+
+Moreover $G$ has a countable dispersion set. Choose countable dense
+sets of unmarked points in the initial interval and of irrational heights
+in each inserted interval. A connected set missing all their unique lifts
+projects to a point, first in the initial interval and then at each
+successive stage. Thus $G$ is countable-dimensional.
+
+Form the compact metrizable space
+\[
+  Z=\{(y,(z_i))\in Y\times G^{\N}: b(z_i)=u_i(y)\ \text{for all }i\}.
+\]
+Its projection to $Y$ is closed with connected fibres, so $Z$ is connected.
+A path projects either inside or outside each cut throughout, so its
+projection is constant. It is then constant in every coordinate.
+The projection restricts to a homeomorphism over $M$, ruling out
+countable dimension.
+
+Above any piece, group points by the finite set of cuts through their
+projections. Each group embeds in the product of the piece and finitely
+many copies of $G$. Indeed, retaining these coordinates and the projection
+gives a map of the compact space $Z$ whose fibres at the images of group
+members are singletons. This gives continuity of the inverse on the group.
+The complement of the copy of $M$ is therefore countable-dimensional.
+As for Pol's compactum, partitions for all but the first closed pair can
+avoid this complement in their common intersection. That intersection
+is compact and totally disconnected, so the first partition can miss it.
+
+Wedging $Z$ with the arcless frame gives a nonrigid example with a
+fixed-point-free map. The frame attachment to $Z$ gives a rigid one.
+Both retain the dimension properties and have only constant paths.
+
 \subsection{Manifolds, Milnor's Hairy-Ball Theorem, and Real-Line Subspaces}
 
 The module
@@ -395,6 +474,43 @@ is rigid. The dimension class is unchanged. One can also take two trees
 of different dimension classes. A homeomorphism must permute the two
 connected components, and their dimensions prevent an interchange.
 
+\subsection{Before adjoining the dispersion point}
+
+Write $\mathcal W(Z)$ for the \href{https://github.com/DRMacIver/topology-by-example/blob/main/content/spaces/marker-tree-nat-rigid/index.md}{marked railway tree} with root $Z$,
+before adjoining the point at infinity. Here $Z$ is an infinite
+totally separated Polish space. Each nonroot piece carries a finite
+marker of size at least two, and these sizes are all distinct.
+The nonsingleton quasi-components of the tree are precisely these
+markers. Thus every connected subset is a singleton or empty, but
+no clopen set separates two points on the same marker.
+
+A homeomorphism preserves each marker setwise. The sites on a nonroot
+piece where children are attached are dense even after discarding
+any finite number. Each such site belongs to the corresponding
+child's marker. Since the marker diameters tend to zero, continuity
+forces every point of the piece to be fixed. The nonroot pieces have
+dense union. Hence $\mathcal W(Z)$ itself is rigid.
+
+Every nonempty clopen subset of the tree is unbounded in the ambient
+$\ell^1$ norm. Indeed, it meets some nonroot piece, hence contains
+the point at which a further child is attached. Its trace on the
+complete Erd\H{o}s space through the origin of that child is nonempty
+and clopen there, hence unbounded. On the other hand a compact
+neighbourhood, being totally disconnected, would contain a nonempty
+compact open subset of the tree. Thus the tree is nowhere locally
+compact.
+
+The root is closed. Off the root, the root coordinate belongs to
+the countable set of attachment sites. As in the \href{https://github.com/DRMacIver/topology-by-example/blob/main/content/spaces/marker-tree-nat-rigid/dim-at-most-one.md}{two-piece decomposition}
+for the marked tree over $\mathbb N$, the part with root coordinate
+in that countable set is a union of two zero-dimensional subspaces.
+The complement of the root is a countable union of closed subsets
+of the tree, each of dimension at most one. Consequently the tree
+and the root satisfy the same positive integer upper bounds on
+covering dimension. The same decomposition preserves countable
+dimension and weak infinite dimension, and both pass back to the
+closed root.
+
 \subsection{Doubling away from a dispersion point}
 
 The choice of gluing points matters. Take two copies of a nondegenerate
@@ -438,6 +554,293 @@ cover, so the dimension bounds are unchanged. This gives both a rigid
 and a nonrigid punctiform example in each of the four dimension
 classes, all with the fixed-point property and none biconnected.
 
+\subsection{Dispersion cycles}
+
+The same eight spaces also give examples without the fixed-point
+property. Choose a separation $U,V$ of $X\setminus\{p\}$ and points
+$a\in U$, $b\in V$. In three copies $L,R,T$ make the identifications
+\[
+   L(a)=R(b)=T(c),\qquad L(b)=R(a).
+\]
+For a rigid space choose $c$ outside $\{p,a,b\}$, and otherwise take
+$c=p$. Write $\Gamma(X)$ for this space.
+
+The union $L\cup R$ is a cycle in the sense of the pattern of
+identifications. In fact no nondegenerate continuum occurs anywhere
+in $\Gamma(X)$. Deleting the junctions and the three copies of $p$
+leaves a disjoint sum of totally disconnected spaces. If a compact
+connected subspace meets the complement of this finite set, its
+intersection with the complement is locally compact and totally
+disconnected. Hence it is zero-dimensional, so a point of the
+intersection has a clopen neighbourhood inside a compact neighbourhood.
+That clopen neighbourhood is compact and therefore clopen in the
+whole subspace, forcing the subspace to lie in the complement and
+thus to be a singleton. A connected subspace contained in the
+finite deleted set also has at most one point.
+
+Use a complete metric $d$ on each copy. The distance from $L(x)$ to
+$R(y)$ is the smaller of $d(x,a)+d(y,b)$ and $d(x,b)+d(y,a)$. This
+gives a metric on the cycle since the distance between the junctions
+is the same in each copy. Attach $T$ by the wedge metric. The three
+closed copies give completeness, separability and the same dimension
+bounds as before. The two sets $T$ and $(L\cup R)\setminus\{L(a)\}$
+partition the space into nondegenerate connected sets.
+Collapsing $T$ onto the triple point and then interchanging $L(x)$
+and $R(x)$ gives a fixed-point-free map. In particular the two
+junctions are exchanged.
+
+If $X$ is nonrigid, a nonidentity homeomorphism of $T$ fixes $T(p)$
+and extends by the identity. For rigid $X$ the following argument
+recovers the copies. A connected set missing $L(p)$ meets $L$ in
+only finitely many points. Indeed, if it lies in $L$ this follows
+from total disconnectedness. Otherwise its trace on $L(U)$ together
+with $L(a)$ is connected. In a separation of that enlarged trace,
+the part missing $L(a)$ would be clopen in the original set, by
+pasting on the relatively closed pieces $L(U)$, $L(V)$ and $R\cup T$
+of the punctured space. Thus only $L(a)$ can occur on this side.
+The other side gives only $L(b)$. The argument works for $R$ as well,
+and for $T$ with its single site.
+
+Consequently the three copies of $p$ alone form a dispersion set.
+Every finite dispersion set contains all three, since deleting
+finitely many points away from $p$ in $X$ leaves it connected and
+infinite. Thus a homeomorphism permutes the three copies of $p$.
+The image of a piece must lie in the piece containing the corresponding
+image of $p$, except possibly for finitely many points. These exceptions
+would form a clopen subset of the image. Applying the same argument
+to the inverse shows that whole pieces are permuted. Rigidity of $X$
+forces preservation of the labels on each piece. At the sole point
+common to all three the labels $a,b,c$ are distinct, so all three
+pieces are fixed pointwise.
+
+\subsection{Rigid attachments without new paths}
+
+To make a space rigid while preserving total path disconnectedness,
+replace the dendrites by a tree $T$ of pseudo-arcs. In a pseudo-arc
+$P$ choose a basepoint $o$ and a dense sequence of distinct marks
+$m_k$ avoiding $o$. Enumerate pairs $(i,k)$ by
+\[
+  c(i,k)=
+    \begin{cases}
+       k^2+i & i<k,\\
+       i^2+i+k & i\ge k .
+    \end{cases}
+\]
+Start with copy $0$ of $P$. At step $b=c(i,k)$ add $b+1$ copies of
+$P$, each with $o$ identified with mark $m_k$ in copy $i$. Number
+the new copies consecutively. Since $i\le b$, the parent already
+exists. Take the inverse limit of the finite stages, collapsing
+each added copy to its attachment point. Equivalently, in $P^{\N}$
+a noninitial coordinate different from $o$ forces the parent
+coordinate to be the corresponding mark, and at most one child
+of each parent may differ from $o$.
+
+The tree is compact, connected and totally path disconnected. Its
+finite stages have dimension at most one by the closed sum theorem,
+and any finite open cover of the limit can be refined by cylinders
+from a common finite stage. It also has the fixed-point property.
+For a single attachment, project a self-map restricted to the old
+space back onto that space. If a fixed point of this projection is
+moved by the original map, it must be the attachment point and its
+image lies in the new copy. Project onto the new copy instead.
+Its projected self-map moves the root, so a fixed point there has
+a singleton fibre and is fixed by the original map. This proves
+the finite-stage assertion by induction. For a self-map $f$ of the
+limit and the stage projections $p_n$, the closed sets
+$\{t:p_n f(t)=p_n(t)\}$ are therefore nonempty. They decrease, so
+compactness gives a common point, fixed by $f$.
+
+Deleting the mark indexed by $b$ leaves $b+2$ components, one on
+the original side and one for each added copy. Indeed a punctured
+pseudo-arc is connected. The partition at the end of step $b$ pulls
+back to a relatively clopen partition of the punctured limit, since
+no later copy attaches at the deleted point. Each part stays connected
+by density of its increasing finite stages. The same argument gives
+connected complement for an unmarked point of a finite stage. For a
+point on an infinite branch the dense connected union of all finite
+stages already misses it. The marks thus have distinct puncture counts
+and form a dense set, proving rigidity.
+
+Now let $X$ be a nondegenerate Polish space. Repeat every term of a
+dense sequence infinitely often to obtain $(d_n)$. Choose distinct
+unmarked roots $r_n$ of $T$. Put
+\[
+  \mathcal A(X)=(X\times\{r\})\cup\bigcup_n L_n
+  \ \subseteq X\times T^{\N},\qquad
+  L_n=\{(d_n,t):t_j=r_j\text{ for }j\ne n\}.
+\]
+Each punctured leaf is open. A homeomorphism cannot take a point
+of attachment into a punctured leaf. Otherwise infinitely many
+punctured leaves accumulating at that point would map to sets
+meeting the target leaf, clopen after removal of the image point.
+Their traces contradict the finiteness of the puncture count there.
+By density and the inverse homeomorphism the core is invariant.
+The components off it are the punctured leaves. A homeomorphism
+must carry their closures to one another by the identity in $T$
+coordinates. The distinct roots rule out all permutations except
+the identity. This fixes every leaf pointwise and hence the core.
+
+The attachment is closed in the product and is Polish. It preserves
+and reflects compactness and local compactness by the closed core
+and compactness of $T$. The countable closed cover by the core
+and leaves gives the same equivalence for $\sigma$-compactness
+and for each of our four dimension bounds. Paths can vary only
+in the core coordinate. The fixed-point argument for a single
+attachment still works, since an image outside the core lies in
+just one leaf. For instance, applying $\mathcal A$ to the pseudo-arc
+and to the arcless frame gives two rigid arcless continua separated
+by the fixed-point property.
+
+\subsection{Preserving a countable dispersion set}
+
+Every leaf of $\mathcal A(X)$ contains a pseudo-arc, so a countable
+dispersion set is impossible. Replace the pseudo-arc in the triangular
+schedule by a frame $B$ as follows. Choose a minimal subcontinuum $K$
+joining the two points $p,q$ used in the arcless frame and take
+the same twelve edges with $K$ as the model edge.
+
+The choice of $K$ is possible.
+Every nonempty chain of subcontinua containing $p,q$ has compact
+intersection containing both. If the intersection were disconnected,
+separate its two closed parts by disjoint open sets. By compactness
+some member of the chain would lie in their union, meeting both.
+This contradicts connectedness, so Zorn's lemma applies.
+
+For $x\in K$ every nonempty clopen part of $K\setminus\{x\}$
+contains a surviving endpoint. Otherwise its complement together
+with $x$ is a proper closed subset containing $p,q$. It is connected,
+since in a separation the part missing $x$ would be clopen in $K$.
+This contradicts minimality.
+
+Now delete a tuple $z$ from the frame $B$. The four vertices with a
+single $q$ and the other coordinates $p$ are joined in pairs by two
+edges meeting at a vertex with two entries $q$. Choose $k$ with
+$z_k=p$. The three edges with the $k$th coordinate fixed at $q$
+survive intact and meet at a single vertex. Each other surviving
+single-$q$ vertex joins this union by varying the $k$th coordinate,
+since only that vertex itself has $k$th coordinate $p$ on this edge.
+At each surviving double-$q$ vertex at least one incident edge is
+intact. Thus all surviving vertices lie in the same connected
+component. Any nonempty clopen part of the punctured frame must meet
+a surviving vertex by the endpoint property on a punctured edge
+and connectedness on an intact edge. This proves connectedness of
+the punctured frame.
+
+The proof by puncture counts gives a rigid tree $T$ of copies of $B$.
+Attaching copies of $T$ to a nondegenerate Polish space $X$ along a
+repeated dense sequence with distinct noncut roots gives the rigid
+frame attachment $\mathcal F(X)$. Projection onto the first leaf
+followed by projection onto its initial frame gives a retraction
+onto $B$. Composing with the rotation of $B$ and inclusion gives a
+fixed-point-free self-map of $\mathcal F(X)$.
+
+The frame $B$ inherits a countable dispersion set from the original
+arcless frame by restriction.
+
+Choose a countable dispersion set $D$ in $B$. Remove its copy from
+every piece of the marked tree. Let $S$ be a connected subset of
+the remainder. If its $n$th projection misses $D$, that projection
+is constant. Otherwise take a value $v\in D$ of this projection.
+Its fibre in $S$ is closed and also open. Indeed, no point of this
+fibre lies in the $n$th piece. If a later coordinate differs from
+the basepoint, this open condition determines all earlier coordinates
+by the attachment rules. If no later coordinate differs, the $n$th
+coordinate must be the basepoint and the earlier coordinates differ
+from the tuple at which piece $n$ attaches. This inequality persists
+on a neighbourhood and forces coordinate $n$ to remain at the
+basepoint. Thus the fibre is open, as asserted. By connectedness
+the projection is constant in either case. This works for every $n$,
+so $S$ has at most one point.
+
+If $X$ has a countable dispersion set, remove it from the core along with all the
+points of attachment and a countable dispersion set from each leaf.
+Each leaf meets the remainder in a clopen set. Thus a connected
+subset lies in one such set or in the remaining core. In either
+case it has at most one point.
+
+Consequently $T$ also has dimension at most one by compactness.
+The same dimension and compactness arguments as for $\mathcal A$
+apply. For a disconnected rigid example take $T\sqcup\mathcal F(T)$.
+Every puncture of $T$ has finitely many components, while deleting
+a point of attachment from $\mathcal F(T)$ gives infinitely many
+disjoint nonempty clopen sets. Thus the two components cannot be
+exchanged, and each is rigid.
+
+\subsection{Removing a dense set of infinite branches}
+
+The compact leaves of $\mathcal F(X)$ supply compact neighbourhoods
+off the core. We can eliminate them without losing the initial frame.
+Every nonempty open set of the tree $T$ contains a mark. A child
+attached there meets the open set and has a mark in it too.
+Iterating gives marks on pieces of arbitrarily high index. Such a
+mark has a nonbase coordinate at its own index. Thus each finite
+stage is closed with empty interior. By the Baire theorem and second
+countability we can choose a countable dense set $D$ outside all
+finite stages.
+
+Put $T_*=T\setminus D$. This is a dense Polish subspace and is nowhere
+locally compact. Indeed, any compact subset is closed in $T$. If it
+contained a nonempty relatively open set, density of $T_*$ would force
+it to contain a nonempty open subset of $T$ and hence to meet $D$.
+
+To see that the puncture counts are unchanged, consider a connected
+subset $C$ of $T$ preserved by all sufficiently late truncations.
+Then $C\cap T_*$ is connected. Given points on opposite sides of
+a separation, their truncations still lie on opposite sides at a
+sufficiently late common stage. Yet both belong to the connected
+image of $C$ in that finite stage, contained in $C\cap T_*$.
+
+For a point of finite depth take a stage containing it and all
+copies directly attached there. Each component of the punctured
+stage has connected inverse image in $T$ as before. Later truncations
+preserve each inverse image, so the preceding observation applies.
+At infinite depth the complement still contains the dense connected
+union of the finite stages. Hence all marks retain their distinguishing
+counts and $T_*$ is rigid.
+
+For the dimension bound, in any $\sigma$-compact metric space with a
+countable dispersion set, take balls with radii avoiding the distances
+from their centres to that set. Their frontiers are closed, totally
+disconnected and $\sigma$-compact, hence zero-dimensional. The traces
+of these balls on any subspace have zero-dimensional relative frontiers.
+Thus small inductive dimension is at most one and so is covering
+dimension by the separable metric dimension theorem.
+
+Use $T_*$ for the leaves of $\mathcal F_*(X)$, with distinct noncut
+roots as before. Every nonempty open set meets a closed leaf, so
+the whole space is nowhere locally compact. The initial frame still
+gives a nondegenerate continuum and a fixed-point-free map by
+retraction. The proofs for rigidity, countable dispersion and the
+four dimension bounds go through unchanged. In particular applying
+$\mathcal F_*$ to an Erd\H{o}s star keeps its dimension class and
+makes it rigid while introducing a continuum.
+
+\subsection{A product obstruction from one compact factor}
+
+Suppose a metrizable space contains a nondegenerate connected set
+and a second metrizable space contains a nondegenerate continuum.
+Their product has dimension greater than one. To see why compactness
+on just one side suffices, pass to the closed product $C\times K$
+of the closure of the first set and the continuum. Choose distinct
+$p,q\in C$ and distinct $a,b\in K$. Take a continuous
+$g:K\to[0,2\pi]$ with $g(a)=0$ and $g(b)=2\pi$.
+
+In dimension at most one, the circle extension theorem would give
+$F:C\times K\to S^1$ equal to $1$ on $C\times\{a,b\}$ and
+$\{p\}\times K$, with $F(q,y)=e^{ig(y)}$. Having a continuous
+argument vanishing at $a,b$ is a locally constant condition on the
+sections $F(x,\cdot)$. Indeed, for $z$ near $x$ the quotient
+$F(z,y)/F(x,y)$ lies in the open right half-plane for every $y$
+by compactness of $K$. Its principal argument vanishes at both
+points, so one can pass between arguments by addition or subtraction.
+Connectedness of $C$ carries the condition from $p$ to $q$. This
+is impossible since every argument at $q$ differs from $g$ by a
+constant multiple of $2\pi$ by connectedness of $K$.
+
+In particular the first connected set may be punctiform. Taking a
+product of an Erd\H{o}s star with the arcless frame thus forces
+dimension above one without introducing a nonconstant path.
+
 \subsection{Classic Continua, Solenoids, and Erd\H{o}s Spaces Completed}
 
 The module \texttt{PolishSpacesAtlasV3} (together with \texttt{RigidAttachments} and
@@ -464,53 +867,118 @@ classical Polish spaces in the repository:
     $\R^2 \setminus \Q^2$, and rational tangent disc topology.
 \end{itemize}
 
-\subsection{Infinite-Dimensional Strata: Rubin--Schori--Walsh and Pol's Compactum}
+\subsection{Rubin--Schori--Walsh and Pol's compactum}
 
-Version~\MonographVersion\ populates the two remaining deep dimension-theoretic cells---totally
-separated strongly infinite-dimensional Polish spaces ($\mathrm{TS} \land \neg\mathrm{WID}$) and
-weakly infinite-dimensional non-countable-dimensional compacta ($\mathrm{WID} \land
-\neg\mathrm{CD}$)---in the new module
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Spaces.\allowbreak{}RSWPol}:
-
-\begin{theorem}[Rubin--Schori--Walsh \cite{rubin-schori-walsh-1979} and Pol's Compactum \cite{pol-1981} in Lean~4]
+\begin{theorem}[Rubin--Schori--Walsh \cite{rubin-schori-walsh-1979} and Pol \cite{pol-1981}]
 \label{thm:rsw-pol}
 \begin{enumerate}
-  \item \textbf{Rubin--Schori--Walsh space ($\mathrm{RSWSpace}$):} There exists a totally
-    separated (hence totally disconnected, punctiform, and $\mathrm{CDS}$), nowhere locally
-    compact, non-$\sigma$-compact, strongly infinite-dimensional ($\neg\mathrm{WID}$) Polish
-    space.
-  \item \textbf{Roman Pol's compactum ($\mathrm{PolCompactum}$):} There exists a compact
-    metrizable space that is weakly infinite-dimensional ($\mathrm{WID}$) yet not
-    countable-dimensional ($\neg\mathrm{CD}$).
+  \item There exists a totally separated, strongly infinite-dimensional
+    Polish space $M$ with isolated points. It is not $\sigma$-compact.
+  \item There exists a weakly infinite-dimensional compact metrizable
+    space $K$ which is not countable-dimensional.
 \end{enumerate}
 \end{theorem}
 
 \noindent\textit{Proof sketch.}
-For~(1), inside $Q \times \{0, 1\}^{\N}$ (with $Q = [0, 1]^{\N}$), a Cantor-scheme intersection of
-hereditarily continuum-blocking clopen-projected $G_\delta$ sets eliminates every nondegenerate
-continuum (indeed separates every pair of points by clopen sets via the projection onto
-$\{0, 1\}^{\N}$ combined with a totally separated family of continuum-avoiding sections) while
-forcing every sequence of partitions separating opposite faces of $Q$ to have nonempty
-intersection in the surviving $G_\delta$ set. Thus $\mathrm{RSWSpace}$ is Polish, totally
-separated, $\mathrm{NLC}$, and fails $\mathrm{WID}$.
+Let $Q=[0,1]^{\N}$, let $C$ be a Cantor coding space, and put
+$S=\{0\}\cup\{1/(j+1):j\in\N\}$. Use a countable base to code sequences
+of pairs of open sets of $Q\times C\times S$ by elements $c\in C$.
+Take their sections $U_n(c),V_n(c)$ at $(c,0)$. Retain the codes for
+which the two sections are disjoint for each $n$, with $U_n(c)$ missing
+the face $x_n=1$ and $V_n(c)$ missing the face $x_n=0$.
+These conditions are closed in the code, since violations are open.
 
-For~(2), following Pol's 1981 construction \cite{pol-1981} and Lelek's zero-dimensional
-compactification \cite{lelek-1965}, start from the totally separated strongly infinite-dimensional
-Polish space $M = \mathrm{RSWSpace}$ (which admits a continuous bijection onto a subset of $Q$,
-hence a compactification $X = M \cup R$ whose remainder $R = X \setminus M$ is countable-dimensional
-and indeed a countable union of compact zero-dimensional sets). Because $M$ is a closed-subspace
-witness to $\neg\mathrm{CD}$ (every countable-dimensional metrizable space is $\mathrm{WID}$ on
-subsets in the sense that $M$ cannot be written as a countable union of zero-dimensional subspaces
-without contradicting essentiality of the face-pairs), $X$ fails $\mathrm{CD}$. Yet given any
-sequence of closed partitions $(L_n)$ separating pairs $(A_n, B_n)$ in compact $X$, the first
-partition splits off the zero-dimensional compact pieces of $R$ inductively while the remaining
-partitions separate the totally separated $G_\delta$ set $M$, producing $\bigcap_n L_n = \emptyset$
-and verifying $\mathrm{WID}$. $\blacksquare$
+For each retained code the compact set
+\[
+  Q\setminus\bigcup_n\bigl(U_n(c)\cup V_n(c)\bigr)
+\]
+is nonempty by the finite cube covering theorem and compactness.
+At height zero take its lexicographically least point together with
+the code. The graph is $G_\delta$. Indeed the relation before selection
+is closed, and a point fails minimality if a competitor agrees on every earlier
+coordinate and improves the chosen coordinate by at least $1/k$ for some positive integer
+$k$. For fixed coordinate and $k$ the existence of such a competitor
+is a closed condition by compactness.
 
-Together with disjoint and compactified finite cubes ($\mathrm{CD} \land \neg\mathrm{FD}$, $14$
-witnesses), $\R^{\N}$, $[0, 1]^{\N}$, and $Q_{\mathrm{tail}}$ ($\neg\mathrm{WID}$, $62$ witnesses),
-every single one of the six dimension strata in \Cref{tab:polish-dim-strata} is now populated by
-Lean-verified $\ZFC$ witnesses.
+Adjoin one point at each positive height. For their projections to
+$Q\times C$, interleave a dense sequence with its projections onto
+each coordinate face times $C$, repeating each term infinitely often. The resulting $M$ is still $G_\delta$,
+since the height-zero condition is $G_\delta$ and each positive level
+is clopen. The code separates distinct points at height zero by clopen
+sets, and the other points are isolated. Thus $M$ is totally separated.
+
+Consider partitions of $M$ between the traces of the opposite faces.
+Extend each pair of disjoint open sides to disjoint open subsets of the
+ambient metric space, and let $c$ code the resulting sequence.
+Neither section can meet the wrong face, since an open neighbourhood
+there would contain an isolated point of that face belonging to the
+opposite side. Hence $c$ is retained and its selected point lies in every
+partition. This proves strong infinite dimension and rules out countable
+dimension. Each compact subspace of $M$ is zero-dimensional, so $M$
+cannot be $\sigma$-compact.
+
+For~(2), embed the compact ambient closure of $M$ in $Q$. Exhaust the
+remainder by increasing nonempty compact sets $F_n$ for $n\ge1$.
+Put $d_0=1$ and $d_n(x)=\min(1,\operatorname{dist}(x,F_n))$ for $n\ge1$.
+Following \cite{lelek-1965,pol-1981}, take the image $K$ of the closure
+under
+\[
+  x\longmapsto\bigl((d_n(x))_n,(d_n(x)x_n)_n\bigr).
+\]
+All the weights on $M$ are positive, so division recovers each coordinate
+continuously there. Countable dimension passes to subspaces, hence $K$
+cannot be countable-dimensional. The image of each $F_n$ embeds in a
+finite cube since both coordinate sequences vanish from index $n$ on.
+The remainder is therefore countable-dimensional.
+
+Given a sequence of disjoint closed pairs in $K$, choose partitions for
+indices $n\ge1$ avoiding in turn the members of a countable cover of the
+remainder by zero-dimensional sets. The intersection of these partitions
+is compact and lies in the copy of $M$, hence is zero-dimensional. Choose
+the partition for index zero to miss this intersection. This proves weak
+infinite dimension. $\blacksquare$
+
+\Cref{tab:polish-dim-strata} gives the witness counts for all six
+dimension strata.
+
+\subsection{A Peano continuum containing Pol's compactum}
+
+A different extension of Pol's compactum gives a locally connected
+example. As before, choose a surjection $q:C\to K$ from the Cantor
+set and an embedding $e$ of $K$ into the Hilbert cube, with both maps
+continuous. Extend each real coordinate of $e\circ q$ by Tietze's
+theorem to obtain $E:[0,1]\to\R^{\N}$. With
+$d(t)=\operatorname{dist}(t,C)$, take the image $P$ of $[0,1]$ under
+\[
+ t\longmapsto\bigl(d(t),t d(t),E(t)\bigr).
+\]
+The image is a compact path connected metric space. The parametrisation
+is a quotient map. For every open set in $P$, the preimage of each
+component is a union of components of the open preimage. These are open
+in the interval, so the components of open sets in $P$ are open.
+
+At first coordinate zero we recover $K$. In particular $P$ is not
+countable-dimensional. Where $d(t)>0$, division recovers $t$ from the
+first two coordinates. Each compact band
+$n d(t)\le1\le(n+1)d(t)$ thus embeds in the plane. Together with
+the remainder in Pol's construction these bands give a countable-dimensional
+complement to the totally separated space $M$ of \Cref{thm:rsw-pol}.
+The same partition argument proves weak infinite dimension of $P$.
+
+For example, wedging $P$ with a circle gives a locally connected
+continuum. Retracting to the circle and following by the antipodal map
+and inclusion gives a fixed-point-free map. A reflection fixing the point
+of attachment extends by the identity on $P$ to a nonidentity
+homeomorphism. The rigid attachment to this wedge retains local connectedness,
+the failure of the fixed-point property and both dimension properties.
+
+There is a complementary use for the arcless space $Z$ of
+\Cref{sec:pol-resolution}. Its uniform-height cone has the fixed-point
+property since every path in $Z$ is constant. The cone is contractible,
+weakly infinite-dimensional and not countable-dimensional.
+Wedging it with the real projective plane preserves the fixed-point
+property and both dimension properties, while the retraction onto the
+projective plane rules out contractibility.
 
 \section{Orderability of sums inside the real line}
 

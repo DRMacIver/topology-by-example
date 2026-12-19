@@ -26,3 +26,11 @@ $1,1/2,1/3,\ldots$ makes the space
 [meagre](../../theorems/pointwise-function-space-meagre.md).
 For comparison, using the discrete natural numbers as domain gives
 [the full space of real sequences](../real-power/results/pointwise-functions.md).
+
+Each finite power of $\mathbb Q$ is countable and therefore
+[Rothberger](../../theorems/countable-rothberger.md).
+Consequently $C_p(\mathbb Q)$ has
+[countable strong fan tightness](../../theorems/free-groups-and-fan-tightness.md).
+For comparison, the function space on the
+[unit interval](../cp-unit-interval/index.md) has only the weaker form
+of fan tightness.
