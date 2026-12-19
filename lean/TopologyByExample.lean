@@ -905,6 +905,10 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.FreeGroupCovering
+public import TopologyByExample.Theorems.FreeLindelof
+public import TopologyByExample.Theorems.FreeLindelofReflection
+public import TopologyByExample.Theorems.FreeLindelofWords
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
