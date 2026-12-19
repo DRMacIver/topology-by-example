@@ -4,6 +4,9 @@ aliases: []
 construction:
   operator: product
   args: [finite-discrete, four-point-crown]
+lean:
+  type: "Bool × TopologyByExample.FourPointCrown"
+  module: TopologyByExample.Spaces.HomeomorphismGroupSpaces
 forms:
   subject: 'two copies of the four-point crown'
 ---

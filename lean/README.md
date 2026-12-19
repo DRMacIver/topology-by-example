@@ -2357,6 +2357,8 @@ remaining separable question.
   strongly locally homogeneous space with torsion homeomorphism group is not a cut-point space and is
   strongly 2-homogeneous.
 - `Theorems/InfinitePermutation.lean`: a permutation of infinite order on an infinite type.
+- `Cardinals/FiniteProfileCopies.lean`: the finite cardinal profiles of two copies of the four-point
+  crown and of the open extension of a point.
 - `Theorems/CofiniteTopologyHomeomorphisms.lean`, `Spaces/FreeUltrafilterTopologyHomeomorphisms.lean`,
   `Theorems/PuncturedPlaneHomeomorphisms.lean`: homeomorphism-group values of the cofinite topology,
   the ultrafilter topology on `ℕ` and the integer-punctured plane.

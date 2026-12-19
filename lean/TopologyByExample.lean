@@ -39,6 +39,7 @@ public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.FiniteProfileBounds
+public import TopologyByExample.Cardinals.FiniteProfileCopies
 public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Cardinals.ForcingBaseTwin006

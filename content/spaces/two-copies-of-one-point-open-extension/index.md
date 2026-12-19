@@ -4,6 +4,9 @@ aliases: []
 construction:
   operator: product
   args: [finite-discrete, one-point-open-extension]
+lean:
+  type: "Bool × TopologyByExample.OpenExtension Unit"
+  module: TopologyByExample.Operators.SparseTwin001
 forms:
   subject: 'two copies of the open extension of the one-point space'
 ---
