@@ -92,12 +92,12 @@ theorem algebra {free zero : Bool}
     (rat : ¬RationallyAcyclicSpace M) (eu : EulerCharacteristicZeroSpace M ↔ zero)
     (first : TrivialFirstHomologySpace (B × M))
     (hom : TorsionFreeHomologySpace (B × M) ↔ free) :
-    Algebra ⟨false, true, free, zero, false⟩ (B × M) where
-  nonabelian h := na (prod_abelianFundamentalGroup_iff.mp h).1
+    Algebra (acyclicFactors false true free zero false) (B × M) where
+  abelian := no fun h ↦ na (prod_abelianFundamentalGroup_iff.mp h).1
   asph h := asph (prod_aspherical_iff.mp h).2
   finite := no fun h ↦ inf (prod_finiteFundamentalGroup_iff.mp h).1
-  torsionFree := iff_of_true (prod_torsionFreeFundamentalGroup_iff.mpr
-    ⟨tf, simplyConnected_torsionFreeFundamentalGroup⟩) Bool.false_ne_true
+  torsionFree := yes (prod_torsionFreeFundamentalGroup_iff.mpr
+    ⟨tf, simplyConnected_torsionFreeFundamentalGroup⟩)
   first := yes first
   homology := hom
   euler := by
@@ -111,7 +111,7 @@ variable [HomogeneousSpace M]
 def sphereProduct {j : ℕ} {zero : Bool} (s : M ≃ₜ EuclSphere (j + 2))
     (asph : ¬AsphericalSpace M) (rat : ¬RationallyAcyclicSpace M)
     (eu : EulerCharacteristicZeroSpace M ↔ zero) (move : ∀ x : M, ∃ g, IsFreeMotion x g)
-    (susp o a : Bool) : Example ⟨false, true, !susp, zero, false⟩ o a false := by
+    (susp o a : Bool) : Example (acyclicFactors false true (!susp) zero false) o a false := by
   cases susp
   · let z := point (A × M)
     have hg := (move z.2).choose_spec
@@ -138,7 +138,7 @@ def withPlane {free : Bool}
     (tf : TorsionFreeFundamentalGroupSpace B)
     (hom : TorsionFreeHomologySpace (B × Plane) ↔ free)
     (hs : FiniteStabilizerOrbits (point (B × Plane))) (o : Bool) :
-    Example ⟨false, true, free, false, false⟩ o true true := by
+    Example (acyclicFactors false true free false false) o true true := by
   have first := (trivialFirstHomologySpace_iff_of_homotopyEquiv
     (Homeomorph.prodComm B Plane).toHomotopyEquiv).mpr (plane_prod_trivialFirst B)
   have := plane_prod_fixedPoint B
@@ -148,7 +148,7 @@ def withPlane {free : Bool}
 
 /-- Mark the Higman product with the complex projective plane. -/
 def planeProduct (susp o : Bool) :
-    Example ⟨false, true, !susp, false, false⟩ o true true := by
+    Example (acyclicFactors false true (!susp) false false) o true true := by
   cases susp
   · let z := point (A × Plane)
     exact withPlane HigmanRealization.nonabelian HigmanRealization.infinite
@@ -169,11 +169,11 @@ def planeProduct (susp o : Bool) :
 end Products
 
 /-- The suspended factor adds torsion to the rationally acyclic complex. -/
-theorem higmanSuspension : Algebra ⟨false, true, false, false, true⟩ D where
-  nonabelian := HigmanRealization.Suspended.nonabelian
+theorem higmanSuspension : Algebra (acyclicFactors false true false false true) D where
+  abelian := no HigmanRealization.Suspended.nonabelian
   asph := HigmanRealization.Suspended.asph
   finite := no HigmanRealization.Suspended.infinite
-  torsionFree := iff_of_true HigmanRealization.Suspended.torsionFree Bool.false_ne_true
+  torsionFree := yes HigmanRealization.Suspended.torsionFree
   first := yes HigmanRealization.Suspended.trivialFirst
   homology := no HigmanRealization.Suspended.homology
   euler := no HigmanRealization.Suspended.euler
@@ -184,13 +184,14 @@ theorem icosahedral {M : Type} [TopologicalSpace M] [Nonempty M] {first : Bool}
     (fin : FiniteFundamentalGroupSpace M) (asph : ¬AsphericalSpace M)
     (h : TrivialFirstHomologySpace (K × M) ↔ first) (ht : ¬TorsionFreeHomologySpace M)
     (rat : RationallyAcyclicSpace (K × M)) :
-    Algebra ⟨true, first, false, false, true⟩ (K × M) where
-  nonabelian a := IcosahedralWitnesses.K.not_abelian (prod_abelianFundamentalGroup_iff.mp a).1
+    Algebra (acyclicFactors true first false false true) (K × M) where
+  abelian := no fun a ↦
+    IcosahedralWitnesses.K.not_abelian (prod_abelianFundamentalGroup_iff.mp a).1
   asph a := asph (prod_aspherical_iff.mp a).2
   finite := yes (prod_finiteFundamentalGroup_iff.mpr
     ⟨PoincareMinusBall.finiteFundamentalGroup, fin⟩)
-  torsionFree := iff_of_false (fun a ↦ IcosahedralWitnesses.K.not_torsionFree
-    (prod_torsionFreeFundamentalGroup_iff.mp a).1) (not_not.mpr rfl)
+  torsionFree := no fun a ↦ IcosahedralWitnesses.K.not_torsionFree
+    (prod_torsionFreeFundamentalGroup_iff.mp a).1
   first := h
   homology := no fun a ↦ ht (prod_torsionFreeHomology_reflect.2 a)
   euler := no (rationallyAcyclic_not_eulerCharacteristicZero (h := rat))
@@ -198,7 +199,7 @@ theorem icosahedral {M : Type} [TopologicalSpace M] [Nonempty M] {first : Bool}
 
 /-- Use the real projective plane or its suspension to choose the first homology. -/
 def icosahedralProduct (susp o : Bool) :
-    Example ⟨true, susp, false, false, true⟩ o true true := by
+    Example (acyclicFactors true susp false false true) o true true := by
   have := k_hasFiniteIsotopyReps.finitelyManyOrbits
   cases susp
   · have := HomeoGroups.homogeneous_finitelyManyOrbits (X := RealProjectivePlane)
@@ -227,10 +228,10 @@ inductive Model
 
 /-- Homotopy invariants as a function of the product factors. -/
 def Model.invariants : Model → Invariants
-  | .sphere s odd _ _ => ⟨false, true, !s, odd, false⟩
-  | .plane s _ => ⟨false, true, !s, false, false⟩
-  | .higman _ => ⟨false, true, false, false, true⟩
-  | .binary s _ => ⟨true, s, false, false, true⟩
+  | .sphere s odd _ _ => acyclicFactors false true (!s) odd false
+  | .plane s _ => acyclicFactors false true (!s) false false
+  | .higman _ => acyclicFactors false true false false true
+  | .binary s _ => acyclicFactors true s false false true
 
 /-- Whether the construction avoids oscillating cylinders. -/
 def Model.plain : Model → Bool
@@ -288,7 +289,9 @@ theorem nonempty : Nonempty (Space m) := (realize m).nonempty
 theorem nonhomogeneous : ¬HomogeneousSpace (Space m) := (realize m).nonhomogeneous
 
 /-- The nonabelian fundamental group of the first factor survives. -/
-theorem nonabelian : ¬AbelianFundamentalGroupSpace (Space m) := (realize m).algebra.nonabelian
+theorem nonabelian : ¬AbelianFundamentalGroupSpace (Space m) := by
+  have h : m.invariants.abelian = false := by cases m <;> rfl
+  exact fun a ↦ Bool.false_ne_true (h.symm.trans ((realize m).algebra.abelian.mp a))
 
 /-- Higher homotopy is detected by a retract. -/
 theorem asph : ¬AsphericalSpace (Space m) := (realize m).algebra.asph
@@ -299,7 +302,7 @@ theorem finite : FiniteFundamentalGroupSpace (Space m) ↔ m.invariants.finite :
 
 /-- Exactly the Higman products have torsion-free fundamental group. -/
 theorem torsionFree : TorsionFreeFundamentalGroupSpace (Space m) ↔ ¬m.invariants.finite :=
-  (realize m).algebra.torsionFree
+  (realize m).algebra.torsionFree.trans (by cases m <;> simp [Model.invariants, acyclicFactors])
 
 /-- The unsuspended real projective plane is the only source of first homology. -/
 theorem first : TrivialFirstHomologySpace (Space m) ↔ m.invariants.first :=

@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Compact Connected CW-Complexes
 subtitle: A Work-in-Progress Partial Classification of Nineteen Algebraic, Dimensional, and Symmetry Properties of Finite Connected CW-Complexes
-version: "0.5.0"
+version: "0.6.0"
 date: "2026-12-19"
 slice: compact-connected-cw-complexes
 summary: >-
@@ -29,7 +29,9 @@ summary: >-
   fixed-point dichotomies, the characterisation of homogeneous nontrivial
   connected finite graphs as the circle, and top homology obstructions for
   homogeneous complexes---restrict all compact connected CW-complexes from 524,288 truth
-  assignments to 443 candidate profiles. Examples in ZFC realise 219 of these,
-  leaving 224 unresolved. The classification is complete in covering dimension
+  assignments to 443 candidate profiles. Examples in ZFC realise 235 of these,
+  leaving 208 unresolved. The classification is complete in covering dimension
   at most one. Higher-dimensional examples include a contractible finite
-  complex with infinitely many homeomorphism orbits.
+  complex with infinitely many homeomorphism orbits. Products with a sphere
+  distinguish torsion in the fundamental group from torsion in homology.
+  A separate index lists every unresolved profile.

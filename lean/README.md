@@ -1546,6 +1546,9 @@ arc connectedness of indiscrete locally arc-connected spaces.
     applies these constructions to nine products with the Higman and icosahedral complexes.
   - `TopologyByExample/Spaces/MoreCWSticks.lean` attaches arcs to `K × S¹` and products of
     `K ∨ K` with projective planes, suspensions and spheres.
+  - `TopologyByExample/Spaces/AbelianOrderBases.lean` and `TorsionOrderBases.lean` give
+    four complexes of Euler characteristic one with infinite fundamental groups.
+    `InfiniteSphereProducts.lean` modifies their products with the two-sphere.
   - `TopologyByExample/Spaces/HSpaceTransferGadgets.lean`: `ΣℝP² × S³` and `S¹ × ΣℝP² × S²`.
   - `TopologyByExample/Spaces/SuspendedWedgeGadgets.lean`: `(K ∨ K) ∨ ΣℝP²`, alone and times
     `ℂP²`, `S²` and `S³`.

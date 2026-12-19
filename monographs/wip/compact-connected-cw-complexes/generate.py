@@ -480,91 +480,114 @@ def generate_bucket_tables(c, m) -> str:
 
 
 def generate_frontier_triage(m) -> str:
-    props = m["properties"]
-    idx = {p: i for i, p in enumerate(props)}
-    wit_set = {w["pattern"] for w in m["witnesses"]}
-    unres = [p for p in m["candidate_patterns"] if p not in wit_set]
-    n_unres = len(unres)
+    """Partition the residual set and print every missing pattern once."""
+    realised = {w["pattern"] for w in m["witnesses"]}
+    missing = set(m["candidate_patterns"]) - realised
+    idx = {p: i for i, p in enumerate(m["properties"])}
 
-    buckets = [
-        (
-            r"Finite graphs ($\dim\le 1$)",
-            r"All eight profiles realised",
-            lambda p: p[idx["dim-at-most-one"]] == "1",
-        ),
-        (
-            r"Contractible ($\mathrm{Ctr}$)",
-            r"Homogeneity and local homology of closed manifolds",
-            lambda p: p[idx["contractible"]] == "1",
-        ),
-        (
-            r"Simply connected, noncontractible",
-            r"Complex projective spaces and suspensions",
-            lambda p: p[idx["simply-connected"]] == "1",
-        ),
-        (
-            r"Non-trivial finite $\pi_1$ ($\mathrm{Fin}\pi_1$)",
-            r"Lens spaces and homology spheres",
-            lambda p: p[idx["finite-fundamental-group"]] == "1",
-        ),
-        (
-            r"Aspherical ($\mathrm{Asph}$)",
-            r"Closed surfaces and higher-dimensional $K(G, 1)$ manifolds",
-            lambda p: p[idx["aspherical"]] == "1",
-        ),
-        (
-            r"H-spaces ($\mathrm{HSp}$)",
-            r"Compact Lie groups and octonionic $S^7$",
-            lambda p: p[idx["h-space"]] == "1",
-        ),
-        (
-            r"Homogeneous non-H-space ($\mathrm{Hom}$)",
-            r"Higher-genus surfaces and projective spaces",
-            lambda p: p[idx["homogeneous"]] == "1",
-        ),
-        (
-            r"Other finite orbit counts ($\mathrm{FinO}$)",
-            r"Nonhomogeneous finite $2$- and $3$-complexes",
-            lambda p: p[idx["finitely-many-orbits"]] == "1",
-        ),
-        (
-            r"Other infinite orbit counts ($\neg\mathrm{FinO}$)",
-            r"Finite complexes with non-PL attaching maps",
-            lambda p: True,
-        ),
+    def matches(pattern, properties):
+        return all(pattern[idx[p]] == "1" for p in properties)
+
+    sectors = [
+        (r"Homogeneous, $\chi=0$, HFPP",
+         ("homogeneous", "euler-characteristic-zero", "homeomorphism-fixed-point-property")),
+        ("Other homogeneous complexes", ("homogeneous",)),
+        ("Aspherical", ("aspherical",)),
+        (r"FPP with $\chi=0$", ("fixed-point-property", "euler-characteristic-zero")),
+        ("Other complexes with FPP", ("fixed-point-property",)),
+        ("Remaining complexes", ()),
     ]
-
     lines = [
-        "% Auto-generated disjoint frontier triage of all unresolved candidates",
+        "% Auto-generated partition and complete index of unresolved candidates",
         r"\begin{table}[htbp]",
-        r"\centering",
-        r"\caption{Disjoint priority triage partitioning all " + f"{n_unres:,}" + r" remaining unresolved compact connected CW-complex profiles (each profile is assigned to the first matching row).}",
+        r"\centering\small",
+        r"\caption{Unresolved profiles, counted at the first applicable line.}",
         r"\label{tab:cw-frontier-triage}",
-        r"\scriptsize",
-        r"\begin{tabular}{@{}l l r r@{}}",
+        r"\begin{tabular}{@{}lr@{}}",
         r"\toprule",
-        r"Priority sector & Mathematical frontier & Unresolved & Share \\",
+        r"Condition & Profiles \\",
         r"\midrule",
     ]
-    rem = list(unres)
-    tot = 0
-    for label, frontier, fn in buckets:
-        matched = [p for p in rem if fn(p)]
-        rem = [p for p in rem if not fn(p)]
-        cnt = len(matched)
-        tot += cnt
-        pct = f"{100.0 * cnt / n_unres:.1f}\\%" if n_unres else "---"
-        lines.append(f"{label} & {frontier} & {cnt:,} & {pct} \\\\")
-    assert tot == n_unres and not rem, f"Triage partition mismatch: {tot} != {n_unres}"
+    remaining = missing.copy()
+    for name, conditions in sectors:
+        subset = {p for p in remaining if matches(p, conditions)}
+        lines.append(rf"{name} & {len(subset):,} \\")
+        remaining -= subset
     lines += [
         r"\midrule",
-        f"Total unresolved candidates & Disjoint cover of frontier & {tot:,} & 100.0\\% \\\\",
+        rf"Total & {len(missing):,} \\",
         r"\bottomrule",
         r"\end{tabular}",
         r"\end{table}",
         "",
     ]
+    if not missing:
+        return "\n".join(lines)
+
+    # Split before FPP, so the first twelve coordinates are homotopy invariants.
+    cut = idx["fixed-point-property"]
+    heads = sorted({p[:cut] for p in missing})
+    tails = sorted({p[cut:] for p in missing})
+    labels = [chr(ord("A") + i) for i in range(len(tails))]
+    lines += [
+        r"\clearpage",
+        r"\section{Index of unresolved profiles}",
+        r"Use the property order in \Cref{tab:cw-property-coverage}. Each prefix",
+        r"gives the first twelve answers, ending with $\chi{=}0$. Each letter",
+        r"gives the last seven, beginning with FPP. Append the indicated suffix",
+        r"at every dot. Each $n$ counts the dots for one prefix. Blank entries are either excluded or already realised.",
+        r"\begin{center}\small",
+        r"\begin{tabular}{@{}l*{" + str(len(tails)) + r"}{c}@{}}",
+        r"\toprule",
+        "Suffix & " + " & ".join(labels) + r" \\",
+        r"\midrule",
+    ]
+    for j, prop in enumerate(m["properties"][cut:]):
+        lines.append(PROP_SHORT[prop] + " & " + " & ".join(t[j] for t in tails) + r" \\")
+    lines += [
+        r"\midrule",
+        "Count & " + " & ".join(str(sum(p.endswith(t) for p in missing)) for t in tails) + r" \\",
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{center}",
+        r"\begin{center}\footnotesize",
+        r"\setlength{\tabcolsep}{2.4pt}",
+        r"\begin{tabular}{@{}l*{" + str(len(tails)) + r"}{c}r@{\qquad}l*{" + str(len(tails)) + r"}{c}r@{}}",
+        r"\toprule",
+        " & ".join(["Prefix", *labels, r"$n$"] * 2) + r" \\",
+        r"\midrule",
+    ]
+    printed = set()
+
+    def cells(head):
+        if head is None:
+            return [""] * (len(tails) + 2)
+        prefix = rf"\texttt{{{head[:7]}\,{head[7:]}}}"
+        marks = []
+        for tail in tails:
+            if head + tail in missing:
+                printed.add(head + tail)
+                marks.append(r"$\bullet$")
+            else:
+                marks.append("")
+        return [prefix, *marks, str(sum(bool(mark) for mark in marks))]
+
+    half = (len(heads) + 1) // 2
+    for i, left in enumerate(heads[:half]):
+        if i and i % 7 == 0:
+            lines.append(r"\addlinespace")
+        right = heads[half + i] if half + i < len(heads) else None
+        lines.append(" & ".join(cells(left) + cells(right)) + r" \\")
+    if printed != missing:
+        raise ValueError("Incomplete index of unresolved CW profiles")
+    lines += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{center}",
+        "",
+    ]
     return "\n".join(lines)
+
 
 
 def generate_zfc_appendix(c, m, space_names) -> str:
