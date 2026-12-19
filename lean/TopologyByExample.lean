@@ -1050,6 +1050,7 @@ public import TopologyByExample.Theorems.CompactGameSelections
 public import TopologyByExample.Theorems.CompactIdealLayers
 public import TopologyByExample.Theorems.CompactLayerCharts
 public import TopologyByExample.Theorems.CompactOpenTraces
+public import TopologyByExample.Theorems.CompactPiRegions
 public import TopologyByExample.Theorems.CompactRadialOrbits
 public import TopologyByExample.Theorems.CompactTestConstraints
 public import TopologyByExample.Theorems.CompactTestDispersion
@@ -1081,6 +1082,7 @@ public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
+public import TopologyByExample.Theorems.LocalPiBases
 public import TopologyByExample.Theorems.MinimalCoverRefinements
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.OpenOrbitCellularity
@@ -2011,7 +2013,9 @@ public import TopologyByExample.Theorems.SumRigidSeparation
 public import TopologyByExample.Theorems.RadialSplicing
 public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.RelativeCompactTraces
+public import TopologyByExample.Theorems.SequentialOrbitCodes
 public import TopologyByExample.Theorems.SingleCompactChoices
+public import TopologyByExample.Theorems.SpreadExteriorDensity
 public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels

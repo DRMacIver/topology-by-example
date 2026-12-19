@@ -1461,6 +1461,27 @@ paracompactness. Closed specialisations work for van Douwen D-spaces
 and for spaces with the fixed-point property. Finitely many orbits
 and periodic homeomorphisms give the more general condition.
 
+## Local bases and sequential orbits
+
+From `5876155fd`, [seven implications](local-bases-and-sequential-orbits.txt)
+reduce the full ZFC count from **4,818,352,920,019,526,356** to
+**4,709,038,037,527,375,250**, a reduction of **2.269%** or **0.03311
+effective bits**.
+
+The [local π-base theorem](../../content/theorems/core-compact-semiregular-tightness-pi-character.md)
+cuts **120 of 67,980** maximum cubes. All four properties in that clause
+were free in each affected cube, including the [saved cube](cube-5876155fd.json).
+Each retains 15/16 of its assignments (1,030,792,151,040) and has largest
+surviving dimension 39. The other 67,860 remain strong cubes of dimension
+40. Counting overlaps only once, the union of the old maximum cubes
+falls from 2,306,371,668,148,224 to 2,304,632,206,393,344 assignments.
+
+A [somewhere dense compact set](../../content/theorems/compact-somewhere-dense-local-pi-base.md)
+suffices to get a countable local π-base at one point, which gives two
+applications to the $k$-Menger game. The remaining exclusions bound
+[density from countable spread](../../content/theorems/countable-spread-exteriors-density.md)
+and [cardinality from density and the action of homeomorphisms](../../content/theorems/sequential-semiregular-abelian-finite-orbits-density-bound.md).
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1512,6 +1533,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbi
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-selectors.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-extensions.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/minimal-specialisations-and-covers.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/local-bases-and-sequential-orbits.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

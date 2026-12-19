@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6534
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CdhBiconnectedProfiles.op6534"
+points: 120
+notes: >-
+  In a biconnected space without a dispersion point every puncture is connected.
+  The point stabiliser theorem for connected separable CDH spaces then gives
+  strong 2-homogeneity, so any two points can be interchanged.
