@@ -646,6 +646,165 @@ are exactly the remaining maxima. Realisability remains open.
 | Union of the original maxima | 7,890,198,520,135,680 | 6,916,969,668,280,320 | 12.33% |
 | Full profiles before operator reductions | 12,426,981,623,326,740,267 | 11,461,930,201,107,493,465 | 7.77% |
 
+## Countable spread and the Kolmogorov quotient
+
+The [saved cube](cube-539142315.json) fixes connectedness,
+submetacompactness, failure of $T_0$ and failure of finiteness of the
+fundamental groups. Countability, commutativity or torsion of the
+homeomorphism group would each force the classes of indistinguishable
+points to be countable. Together with pseudonormality this gives
+[a Hausdorff retract of the Kolmogorov quotient](../../content/theorems/pseudonormal-countable-classes-retraction.md)
+homotopy equivalent to the space. There is also an
+[injective path criterion](../../content/theorems/pseudonormal-countable-classes-injective-paths.md)
+in the original space.
+
+The probability of pseudonormality and at least one of the three group
+conditions under a uniform assignment is $7/16$. In that case only three
+out of four choices for local and global injective path connectedness
+remain. In dimension at most one we must also have asphericity,
+torsion-free fundamental groups, torsion-free homology and nontrivial
+first homology. The fraction left is therefore
+$9/16+(7/16)(3/4)(1/2+1/32)=1509/2048$, or **1,620,276,412,416**
+assignments.
+
+These restrictions affect all 960 non-$T_0$ maxima. The
+[countable spread bounds](../../content/theorems/countable-dimensional-countable-spread-implies-density-at-most-c.md)
+affect 720 other cubes. A countable-dimensional space of countable
+spread has density at most $\mathfrak c$, and under $T_0$ its cardinality
+is at most $2^{\mathfrak c}$. The [62 implications](spread-and-quotients.txt)
+leave a 40-dimensional face in each of the 1,680 affected cubes. None loses
+half its assignments. All **57,720** surviving 41-dimensional cubes
+fix $T_0$ to true.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 5,921,127,813,611,520 | 5,839,570,159,534,080 | 1.38% |
+| Full profiles before operator reductions | 11,461,930,201,107,493,465 | 10,984,391,959,704,053,879 | 4.17% |
+
+## Locally countable refinements
+
+The [saved cube](cube-801254e91.json) fixes $T_0$ and
+submetacompactness. Pseudonormality, the para-Lindelöf property and
+subparacompactness are free. The
+[covering theorem](../../content/theorems/pseudonormal-para-lindelof-submetacompact-t0-subparacompact.md)
+forbids exactly one choice of these three bits. The first two cannot
+both hold if the third fails. The same calculation applies to every
+affected cube, leaving $7/8$ or **1,924,145,348,608** assignments.
+
+The [nine implications](closed-refinements.txt) affect 13,440 of the
+57,720 original maxima. Each affected cube retains a 40-dimensional
+face and none loses half its assignments. Exactly **44,280** cubes
+remain of dimension 41. All of them fix the para-Lindelöf property.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 5,628,898,238,791,680 | 5,375,284,714,930,176 | 4.51% |
+| Full profiles before operator reductions | 10,984,391,959,704,053,879 | 10,964,656,747,828,838,647 | 0.18% |
+
+## Cut points and the size of closed discrete sets
+
+The [saved cube](cube-8e14a5a37.json) fixes a closed discrete set
+of size continuum. The
+[countably paracompact version of the counting argument](../../content/theorems/weakly-lindelof-small-weight-countably-paracompact-extent.md)
+rules out the conjunction of weak Lindelöfness, countable paracompactness
+and weight at most $\mathfrak c$. This leaves $7/8$ of the assignments.
+
+Independently, consider having a cut point, having finitely many
+orbits, commutativity of the homeomorphism group and failure of the
+homeomorphism fixed-point property. This event has probability $1/16$.
+It excludes [torsion](../../content/theorems/abelian-torsion-finite-orbits-cut-point-fixed.md).
+It also excludes nowhere local compactness in the presence of either
+[pseudonormality](../../content/theorems/pseudonormal-finite-orbits-abelian-moving-cut.md)
+or [collectionwise Hausdorffness](../../content/theorems/collectionwise-hausdorff-finite-orbits-abelian-moving-cut.md).
+The fraction left by these three implications is therefore
+$1-(1/16)(1/2+(1/2)(1/2)(3/4))=245/256$.
+
+Together the [four implications](orbits-and-extent.txt) leave
+$1715/2048$, or **1,841,467,228,160** assignments, in this cube.
+Of the original 44,280 maxima, 1,080 drop to dimension 39 inside
+the original cube and 16,200 to dimension 40. None loses half its
+assignments. There are **27,000** remaining maxima of dimension 41.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 4,614,444,143,345,664 | 4,446,186,249,388,032 | 3.65% |
+| Full profiles before operator reductions | 10,964,656,747,828,838,647 | 10,864,985,237,907,423,839 | 0.91% |
+
+## Finite dimension and torsion
+
+Suppose a locally path connected, semilocally simply connected
+aspherical space has finite covering dimension. If every singular
+simplex has image with compact closure, the
+[fundamental group is torsion-free](../../content/theorems/aspherical-compact-simplex-closures-torsion.md).
+The [covering argument](../../content/theorems/acyclic-covering-dimension-torsion.md)
+only needs an acyclic total space. A finite cyclic subgroup would
+give chains in all degrees with alternating boundary equations.
+After subdivision a cover of bounded multiplicity forces the images
+of these chains in the periodic resolution to terminate, contradicting
+the augmentation of the initial vertex.
+
+The fifteen specialisations use three direct compactness criteria
+and six sources of closed specialisations paired with two separation
+properties. They affect 19,800 of the 27,000 maximum cubes. In the
+remaining 7,200, local path connectedness is fixed false in 3,240
+and the compactness criteria are unavailable in the other 3,960.
+
+The [saved cube](cube-3c25c8c1e.json) is in this second group. It fixes
+the Baire property and denies density at most the continuum. The
+[density bound](../../content/theorems/baire-countable-dimension-pi-character-density.md)
+therefore rules out the conjunction of countable dimension, countable
+π-character and the countable chain condition. This leaves $7/8$, or
+**1,924,145,348,608** assignments, the strongest cut in this batch.
+
+Together the [sixteen implications](dimension-and-torsion.txt) lower the
+dimension inside 20,760 of the original cubes from 41 to 40. They leave
+**6,240** maximum cubes of dimension 41 intact. No fixed background is
+eliminated and no individual cube loses half its assignments.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 3,064,235,827,396,608 | 2,868,923,489,845,248 | 6.37% |
+| Full profiles before operator reductions | 10,864,985,237,907,423,839 | 10,683,493,849,722,381,817 | 1.67% |
+
+## Compact bounds from k-cover games
+
+Take a strategically $k$-Menger, $k$-Rothberger space. For a sequence,
+the sets of indices whose images lie in compact sets form an ideal.
+The strategy covers this ideal by countably many hereditary families
+of finite character. The selection principle lets us choose one index
+from each of countably many positive sets with positive range. The
+[ideal argument](../../content/theorems/tall-ideal-positive-selections.md)
+then gives a [compact bound on the entire sequence](../../content/theorems/compact-bounds-sequences-k-games.md)
+if every infinite subsequence has an infinite part with a compact bound.
+
+In both [$k_1$-spaces](../../content/theorems/compact-bounds-k1.md) and
+[pseudoradial spaces](../../content/theorems/compact-bounds-pseudoradial.md)
+this puts each relatively compact set inside a compact set. The
+[saved cube](cube-01f4fac51.json) fixes the two game properties,
+compact coherence and σ-relative compactness. It denies weak local
+compactness and hemicompactness. This forces three choices.
+
+* A relatively compact cover gives a **σ-compact** space.
+* Core compactness would give compact neighbourhoods, so it fails.
+* A Markov strategy would give a countable family of relatively compact
+  sets cofinal among compact sets, so no such strategy exists.
+
+Exactly **274,877,906,944** assignments remain, one eighth of the
+original cube. The [eight implications](compact-games.txt) also include
+a weight bound for semiregular core compact spaces and sequential
+compactness for countably compact pseudoradial spaces.
+
+Of the 6,240 original maxima, **1,060** lose at least half their
+assignments, including **500** that lose seven eighths. No fixed
+background is ruled out. The largest surviving subcube has dimension
+38 in 620 cases, 39 in 860 and 40 in 1,520. The other **3,240** remain
+maximum cubes of dimension 41.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 921,218,945,384,448 | 755,825,123,524,608 | 17.95% |
+| Full profiles before operator reductions | 10,683,493,849,722,381,817 | 9,679,277,954,984,467,629 | 9.40% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -668,6 +827,11 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/perf
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-paths.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fixed-points-partitions.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/spread-and-quotients.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-refinements.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-extent.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-and-torsion.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-games.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -733,6 +897,18 @@ and baseline fingerprint
 The fixed points and partitions comparison uses the 20,100-clause theory
 and baseline fingerprint
 `578afbec2a55171cda60add637c5c5c3a7e02a235a856fc1b63cfea04c3ba196`.
+
+The spread and quotient comparison uses the 20,162-clause theory
+and baseline fingerprint
+`553cf315b0e16c13026f36dbf8e34b1e379edbb064368fc3a9a50b674b1ceddb`.
+
+The locally countable refinement comparison uses the 20,171-clause
+theory and baseline fingerprint
+`673eef86c98cfdadfb1578ada1a3a089c6db7ebd807bcf2b9c6bbcf0bbd6fac7`.
+
+The orbits and extent comparison uses the 20,175-clause theory and
+baseline fingerprint
+`888f107825f28d330f499af9945f3b9c53f981bba36e682ccf9d05f53d4a8ecf`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological

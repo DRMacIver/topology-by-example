@@ -1,0 +1,17 @@
+---
+name: 'Cofinite-point extension of (Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube)'
+aliases: []
+construction:
+  operator: cofinite-point
+  args: [t2-cyclic-torsion-non-compact-open-space-plus-rigid-continuum-cube]
+forms:
+  subject: 'the cofinite-point extension of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube'
+---
+## Definition
+
+Let $X$ be [the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube](../t2-cyclic-torsion-non-compact-open-space-plus-rigid-continuum-cube/index.md).
+Form the [cofinite-point extension](../../operators/cofinite-point.md) by adjoining a point $p$. The open sets are the open subsets of $X$ together with the sets $U \cup \{p\}$ for which $U$ is open in $X$ and $X \setminus U$ is finite.
+
+## Description
+
+The extension is [compact](../../theorems/cofinite-point-compact.md). In any open cover, a member containing $p$ leaves only finitely many points to cover.

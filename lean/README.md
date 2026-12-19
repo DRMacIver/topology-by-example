@@ -672,7 +672,9 @@ and have a non-Menger square.
   space and of its countable power with `OnePoint RationalSequence`: the first is normal, neither
   is completely or perfectly normal, and the second is normal iff the power is; and the sum
   `FR₁ ⊕ ℕ` of the first `ω₁` levels with the discrete naturals: normal, first countable,
-  separable, not Lindelöf and not countably compact in ZFC.
+  separable, not Lindelöf and not countably compact in ZFC. It also shows that the
+  Franklin–Rajagopalan space is neither paracompact nor Lindelöf and that the initial space is
+  not paracompact.
 - `TopologyByExample/Spaces/FranklinRajagopalanPowerNormal.lean`: the countable power
   `ℕ → FranklinRajagopalan` is normal in ZFC (`FranklinRajagopalanPower.instNormalSpace`), and so
   is its sum with `OnePoint RationalSequence`: disjoint closed sets have disjoint closures in the
@@ -1427,6 +1429,47 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/CWSubmetrizable.lean`: every CW-complex is
   submetrizable, by a continuous injection into a normed space built by recursion
   on the dimension of the cells.
+- Compact connected CW-complexes: general results.
+  - `TopologyByExample/Theorems/OrderRealizationCW.lean`: the geometric realization of a finite
+    poset (`McCord.Realization`) is a finite CW-complex, one cell per chain.
+  - `TopologyByExample/Theorems/OrderRealizationOrbits.lean`: such a realization has finitely
+    many homeomorphism orbits, each point reached from one of finitely many representatives by
+    an isotopy starting at the identity.
+  - `TopologyByExample/Theorems/CWSphereGadgets.lean`: finite isotopy representatives,
+    stabilizer orbits of products `B × M`, homology of products with spheres, and the profile
+    of a space homotopy equivalent to a product.
+  - `TopologyByExample/Theorems/CWAcyclicProducts.lean`: Mayer–Vietoris in degree one, the
+    homology of `ℂP² × B` for acyclic `B`, the fixed-point property of `ℂP² × B` for rationally
+    acyclic compact CW-complexes `B` (Lefschetz number `1 + d + d²`), and motions of `ℂP²`.
+  - `TopologyByExample/Theorems/RationalProducts.lean`: rational acyclicity from Mayer–Vietoris
+    covers; `ℝP² × Y` and `ΣX × Y` are rationally acyclic for rationally acyclic `Y`.
+  - `TopologyByExample/Theorems/HSpaceTransfer.lean`: retractions onto a point, transfer of an
+    H-space structure without homogeneity, and Euclidean charts at every point of `ΣℝP²`.
+  - `TopologyByExample/Theorems/WedgeHomology.lean`: fundamental groups of retracts,
+    Mayer–Vietoris for one-point unions (`WedgeAt`), arcs and stabilizer orbits at the joining
+    point, torsion-free homology of a wedge, and the compact CW-complex `(K ∨ K) ∨ ΣℝP²`.
+- Compact connected CW-complexes: spaces built from mapping cylinders, attached arcs and
+  products with spheres over the bases above.
+  - `TopologyByExample/Spaces/CWGadgetVariants.lean`: free motions of spheres and groups, and
+    these constructions on ten products of graphs, surfaces, projective spaces and spheres.
+  - `TopologyByExample/Spaces/CWComplexPlaneWitnesses.lean`: `ℂP²` with an attached arc and with
+    an oscillating cylinder; the fixed-point property of the oscillating cylinder.
+  - `TopologyByExample/Spaces/IcosahedralComplexCW.lean`: the acyclic binary icosahedral
+    2-complex `K` and `K ∨ K` as compact CW-complexes, and the oscillating cylinder attached
+    to the prisms `I × K` and `I × (K ∨ K)`.
+  - `TopologyByExample/Spaces/IcosahedralSphereGadgets.lean`: `K × Sᵐ` and `(K ∨ K) × Sᵐ`.
+  - `TopologyByExample/Spaces/SuspensionSphereGadgets.lean`: `ΣℝP² × S²`, `ΣℝP² × S³`,
+    `S¹ × ΣℝP² × S²`, figure-eight `× ΣℝP² × S²` and `ℝP² × K × Sᵐ`.
+  - `TopologyByExample/Spaces/AcyclicProductGadgets.lean`: `K × ℂP²`, `(K ∨ K) × ℂP²`,
+    `ℝP² × ℂP²`, `ΣℝP² × ℂP²` and `K × ΣℝP² × Sᵐ`.
+  - `TopologyByExample/Spaces/ProjectiveWedgeGadgets.lean` and `ProjectiveWedgeStick.lean`:
+    `ℝP² ∨ ℝP²`.
+  - `TopologyByExample/Spaces/RationalProductGadgets.lean`: `K × ℝP² × ℂP²` and
+    `K × ΣℝP² × ℂP²`.
+  - `TopologyByExample/Spaces/HSpaceTransferGadgets.lean`: `ΣℝP² × S³` and `S¹ × ΣℝP² × S²`.
+  - `TopologyByExample/Spaces/SuspendedWedgeGadgets.lean`: `(K ∨ K) ∨ ΣℝP²`, alone and times
+    `ℂP²`, `S²` and `S³`.
+  - `TopologyByExample/Spaces/CircleWedgeGadgets.lean`: `S¹ ∨ K` and `(S¹ ∨ K) × S³`.
 
 - `TopologyByExample/Theorems/DispersionT0.lean`: a space with a dispersion
   point that is not T₀ is indiscrete.
@@ -2234,6 +2277,22 @@ perfectly normal, Hausdorff, scattered, non-zero-dimensional spaces (both totall
 non-totally-separated) under $\diamondsuit$. `Theorems/Miller*` and `Spaces/MillerBiconnectedSet`
 complete the CH construction of Miller's (1937) planar biconnected set without a dispersion point.
 
+`Theorems/MarkerTree`, `MarkerRigidity`, `MarkerPiece`, `MarkerSpace`, `MarkerDim`,
+`MarkerPieceDim`, `MarkerSpaceDim` and `MarkerSpaceFin` build rigid biconnected Polish spaces with a
+dispersion point: a railway tree in `ℓ¹` of marked pieces (complete Erdős space wedged with a
+bridge whose ends no clopen set splits) over a totally separated Polish base, its point at
+infinity `H Z`, and its double `H₂ Z`, whose homeomorphism group is abelian and uncountable; the
+dimension of the base passes to both. `Theorems/NormInfinityExtension` adds a point at infinity to
+an embedded space and transfers connectedness, a dispersion point, rigidity and commutativity of
+the homeomorphism group; `Theorems/PolishBaseEmbedding` embeds a Polish space in the unit ball of
+`ℓ^∞` with `G_δ` range; `Theorems/ZeroDimensionalUnions` collects transfers of zero-dimensional
+pieces for countable and doubled covers. `Spaces/MarkerRSW`, `MarkerNat`, `MarkerSum` and
+`MarkerCut` instantiate the base as the Rubin–Schori–Walsh–Pol space, `ℕ`, the sum of its
+finite-coordinate sections and its two-coordinate section. All eight spaces have the fixed-point
+property: `Theorems/ErdosInfinityBranches` shows that continuous copies of the complete Erdős
+dispersion space through a dispersion point, with dense union, force every self-map moving that
+point to be constant.
+
 `Theorems/CorkscrewDispersionTreeSeparation` extends `CorkscrewDispersionTree` to preserve `T₂`,
 `Urysohn`, and dispersion-point status over any totally disconnected base, instantiated in
 `Spaces/CorkscrewDispersionTreeTwoLimitRudin`, `Spaces/CorkscrewDispersionTreeNonUrysohn`,
@@ -2331,3 +2390,125 @@ remaining separable question.
   `not_normalSpace_box_omegaPlusOne` (the box product of `ω₁` copies of `ω + 1` is not normal) and,
   under `2 ^ ℵ₁ = 𝔠`, `not_normalSpace_sigma_box_omegaPlusOne` for its `Σ`-subproduct. The proof is
   a reorganisation of Lawrence's argument.
+
+## Lipham spaces: witnesses
+
+Nondegenerate `T₁` biconnected spaces without a dispersion point realising rows of the
+`lipham-spaces` study.
+
+- `TopologyByExample/Theorems/LiphamGeneral.lean`: the core intersection property and the
+  countable dispersion sets it gives, the failures implied by a failure of the Hausdorff axiom in
+  a `T₁` space, homogeneity criteria from points not separated by disjoint neighbourhoods, a Baire
+  criterion for spaces covered by open images of Baire spaces, and the failure of first
+  countability at every point of an uncountable power of `ℕ`.
+- `TopologyByExample/Theorems/PortBouquetSeparation.lean` and `SharpBouquetSeparation.lean`: port
+  bouquets and product-collar bouquets are Hausdorff, regular or completely regular when the base
+  and the fibre are; over an infinite fibre the shared ports of a port bouquet are not first
+  countable.
+- `TopologyByExample/Theorems/SeparableCdhOrbits.lean`: every homeomorphism orbit of a separable
+  countable dense homogeneous space is open, so a preconnected one is homogeneous. The
+  countable-tightness version in `TightCdhOrbits.lean` is now its corollary.
+- `TopologyByExample/Theorems/ConeBlowUp.lean`: the cone blow-up of a metric space at a point
+  with a separable fibre, generalising `MillerConeBlowUp.lean`, with the transfer and reflection
+  of separation, countability, covering, metrizability, Baire and homogeneity properties.
+- `TopologyByExample/Theorems/DoubleJonesLocal.lean`: the Jones argument localised at the upper end
+  of a deleted double Jones space.
+- `TopologyByExample/Theorems/IdempotentUltrafilter.lean`: a free idempotent ultrafilter on `ℤ`
+  contains every subgroup `nℤ`, `n ≠ 0`.
+- `TopologyByExample/Operators/SumReflection.lean`: a sum is not regular, completely regular, first
+  or second countable or Lindelöf when a summand is not, and a point of a summand with no
+  metrizable open neighbourhood has none in the sum.
+- `TopologyByExample/Spaces/LiphamFibres.lean`: facts about the library spaces used as fibres (the
+  Arens square, the deleted rational Bernstein–Niemytzki corkscrew, the Tychonoff corkscrew and
+  plank, the Sorgenfrey line, `ℕ ^ 𝔠`, the double arrow square, the rational sequence topology and
+  Pol's space, which is totally disconnected).
+- `TopologyByExample/Spaces/LiphamSharpWitnesses.lean`, `LiphamAmalgamWitnesses.lean`,
+  `LiphamPortWitnesses.lean`, `LiphamSeparationWitnesses.lean`,
+  `LiphamUniformPortWitnesses.lean` and `LiphamPolWitnesses.lean`: product-collar and port bouquets
+  over the metric bridge trees and the complete metric amalgam.
+- `TopologyByExample/Spaces/LiphamDoubledWitnesses.lean`: doubling a point of a Lipham space keeps
+  it a Lipham space; the planar Cantor tree set and the complete metric amalgam have countable
+  dispersion sets.
+- `TopologyByExample/Spaces/LiphamMultipliedWitnesses.lean`,
+  `LiphamRefinedWitnesses.lean` and `LiphamGluedWitnesses.lean`: a point replaced by many copies,
+  the topology refined at a point, and a point blown up into a fibre space, with their witnesses.
+- `TopologyByExample/Spaces/LiphamThinProductWitnesses.lean`: witnesses over the thin bridge
+  product over `σ(2 ^ ℝ)`.
+- `TopologyByExample/Spaces/LiphamConeWitnesses.lean`, `LiphamConeSums.lean`,
+  `LiphamConeFranklin.lean`, `LiphamConeDoubleArrow.lean` and `LiphamConeCorkscrew.lean`: cone
+  blow-ups of the planar Cantor tree set and the complete metric amalgam.
+- `TopologyByExample/Spaces/LiphamUltrafilter.lean`: copies of `ℤ` with the topology of a free
+  idempotent ultrafilter, indexed by `ℕ ⊕ ℝ` and glued along a sum ultrafilter; a homogeneous,
+  separable, locally connected Lipham space that is not countable dense homogeneous.
+
+## Homeomorphism groups: rigid slot sums, invariant summands and copies
+
+- `Spaces/RigidSlots.lean`: the sums `RigidSlots.Space m` of `m n` copies of the `2n`-th rigid
+  dendrite; every homeomorphism permutes the slots of each type, so `Homeo` is the product of the
+  symmetric groups (`eq_slotHomeo`); group properties, compact-open group, orbits, separability and
+  metrizability read off from `m`. `Spaces/RigidSlots/Family.lean`: the family's conditions and
+  member witnesses. `Spaces/RigidSlots/Compact.lean`: one-point compactifications, whose point at
+  infinity every homeomorphism fixes.
+- `Theorems/HomeomorphismGroupSums.lean`: a preconnected summand lacking a clopen-hereditary
+  property of the other summand is invariant under every homeomorphism of the sum, so the group
+  splits; `Theorems/HomeomorphismGroupSums/Records.lean` states the resulting transfers.
+- `Operators/CofinitePointHomeoTransfers.lean`: in the cofinite-point extension of an infinite
+  Hausdorff space without isolated points, the added point is fixed, so the homeomorphism groups
+  agree; `…/Records.lean` states the transfers.
+- `Operators/DiscreteProductTransfers.lean`: the homeomorphisms of `D × X` with `D` discrete and `X`
+  connected, decomposed into a permutation of `D` and slice homeomorphisms; `…/Records.lean` states
+  the transfers.
+- `Operators/DecoratedSuspensionCDH.lean`: decorated suspensions and two-pole extensions of nonempty
+  separable spaces are not countable dense homogeneous; their unconditional `Nonempty` instances.
+- `Theorems/HomeomorphismGroupNonHausdorff.lean`: a homogeneous, strongly locally homogeneous
+  non-Hausdorff space is bihomogeneous, strongly 2-homogeneous when connected, and lacks the fixed
+  point property when disconnected.
+- `Theorems/InfinitePermutation.lean`: a permutation of infinite order on an infinite type.
+- `Cardinals/FiniteProfileCopies.lean`: the finite cardinal profiles of two copies of the four-point
+  crown and of the open extension of a point.
+- `Theorems/CofiniteTopologyHomeomorphisms.lean`, `Spaces/FreeUltrafilterTopologyHomeomorphisms.lean`,
+  `Theorems/PuncturedPlaneHomeomorphisms.lean`: homeomorphism-group values of the cofinite topology,
+  the ultrafilter topology on `ℕ` and the integer-punctured plane.
+- `Spaces/RigidContinuumCube/Connected.lean`: the rigid continuum cube is connected (powers of
+  contractible spaces are contractible). `Spaces/RigidCubeQuotient/Nonempty.lean`: the large rigid
+  dyadic continuum is nonempty.
+
+## Polish spaces: rigid attachments, rigid sums and wedges
+
+- `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
+  (compactness, local compactness, σ-compactness, local connectedness), along continuous
+  injections (total path disconnectedness, being punctiform, a countable dispersion set) and along
+  embeddings (embeddability in the real line); homeomorphic images of totally disconnected sets; a
+  retract of a contractible space is contractible.
+- `Theorems/DenseInjectiveSequence.lean`: a preconnected separable `T₁` space with at least two
+  points has an injective sequence with dense range; separable metrizable spaces are second
+  countable.
+- `Theorems/PreconnectedCover.lean`: a space covered by `m` disjoint nonempty open sets and by `n`
+  preconnected sets has `m ≤ n` (moved out of `Spaces/RigidDendrite.lean`, whose copy in
+  `Spaces/RigidAttachments.lean` is gone).
+- `Theorems/CoveringDimCountableSum.lean`: the countable closed sum theorem for covering dimension
+  in normal spaces, with the swelling lemmas it uses.
+- `Operators/SumPreconnected.lean`: a preconnected sum has a summand with at most one point.
+- `Theorems/SumRigidSeparation.lean`: a sum of rigid spaces is rigid when a preconnected summand
+  has no clopen copy in the other; the seventeen separations by clopen-hereditary properties.
+- `Operators/RigidAttachmentGeneral.lean`, `RigidAttachmentOp.lean`, `RigidAttachmentDimension.lean`
+  and `RigidAttachmentDispersion.lean`: the rigid-attachment operator `RigidAttachmentOp`
+  (rigid-dendrite subtrees attached along a dense injective sequence) and its transfer theorems.
+- `Operators/PuncturedRigidAttachment.lean`, `…Dense.lean`, `…Rigid.lean`, `…Dim.lean` and
+  `…Op.lean`: the punctured rigid attachment `PuncturedRigidAttachmentOp` (the free ends of the
+  attached edges removed) and its transfer theorems.
+- `Operators/WedgeAtHomeomorph.lean`: homeomorphisms of a summand fixing the basepoint extend to
+  the wedge. `Operators/WedgeRigidity.lean`: closed-point wedges with a summand that has a
+  dispersion point, is homogeneous, or is strongly locally homogeneous are not rigid.
+- `Theorems/ProductNonGroup.lean`: if the product of a preconnected space and a totally
+  disconnected space admits a topological group structure, so does the preconnected factor.
+- `Spaces/CubeBouquet.lean`: the convergent bouquet of cubes, main's shrinking bouquet
+  `Sweep30F2Witnesses.BouquetOfCubes` (`Theorems/Consolidated/Sweep30Part05.lean`): it is metrizable,
+  has the fixed-point property, has the origin as a cut point and is not rigid.
+- `Spaces/DyadicL2GroupDimension.lean`, `Theorems/PolishSpacesPlaneValues.lean`,
+  `Spaces/ErdosNormExtensionValues.lean` and `Theorems/PolishSpacesPseudoArcValues.lean`: values of
+  the dyadic `ℓ²` group, the integer-punctured and irrational-coordinate planes, the Erdős
+  norm-graph extension, and the pseudo-arc and its countable power.
+- `Theorems/PseudoArcExtensionSwaps.lean` and `Theorems/PseudoArcExtensionPower.lean`: the swap
+  and countable-power fixed-point arguments of the pseudo-arc solutions, moved from
+  `OpenProblems/Resolved/` into the main library.

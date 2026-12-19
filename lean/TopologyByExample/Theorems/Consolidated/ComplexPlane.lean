@@ -865,6 +865,23 @@ theorem plane_homogeneous : HomogeneousSpace Plane := by
       f.toLinearMap.continuous_of_finiteDimensional
   exact ⟨⟨MulAction.toPerm g, hcont g, hcont g⁻¹⟩, hg⟩
 
+/-- The complex projective plane has two distinct points. -/
+theorem plane_nontrivial : Nontrivial Plane := by
+  refine ⟨⟨Projectivization.mk ℂ (Pi.single 0 1) (by simp),
+    Projectivization.mk ℂ (Pi.single 1 1) (by simp), ?_⟩⟩
+  rw [Ne, Projectivization.mk_eq_mk_iff]
+  rintro ⟨a, ha⟩
+  have h := congrFun ha 0
+  simp at h
+
+/-- The complex projective plane is nonempty. -/
+theorem plane_nonempty : Nonempty Plane := plane_path.nonempty
+
+/-- The complex projective plane is connected. -/
+theorem plane_connected : PreconnectedSpace Plane := by
+  have := plane_path
+  infer_instance
+
 private def affine (z : ℂ) : Line := OnePoint.equivProjectivization ℂ z
 
 private theorem continuous_affine : Continuous affine := by

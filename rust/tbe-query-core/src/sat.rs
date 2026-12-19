@@ -209,21 +209,26 @@ impl SatSolver {
             }
         }
         // Filter level-0 assigned literals.
-        let mut filtered = Vec::with_capacity(lits.len());
-        for lit in lits {
-            match self.lit_val(lit) {
+        // Keep the original allocation for the two watched literals and the tail.
+        let mut kept = 0;
+        for i in 0..lits.len() {
+            match self.lit_val(lits[i]) {
                 Val::True => return true,
                 Val::False => {}
-                Val::Unassigned => filtered.push(lit),
+                Val::Unassigned => {
+                    lits[kept] = lits[i];
+                    kept += 1;
+                }
             }
         }
-        match filtered.len() {
+        lits.truncate(kept);
+        match lits.len() {
             0 => {
                 self.ok = false;
                 false
             }
             1 => {
-                self.enqueue(filtered[0], None);
+                self.enqueue(lits[0], None);
                 if self.propagate().is_some() {
                     self.ok = false;
                     return false;
@@ -232,9 +237,9 @@ impl SatSolver {
             }
             _ => {
                 let cid = self.clauses.len();
-                let l0 = filtered[0];
-                let l1 = filtered[1];
-                self.clauses.push(Clause { lits: filtered });
+                let l0 = lits[0];
+                let l1 = lits[1];
+                self.clauses.push(Clause { lits });
                 self.watches[l0.not().0 as usize].push(cid);
                 self.watches[l1.not().0 as usize].push(cid);
                 true

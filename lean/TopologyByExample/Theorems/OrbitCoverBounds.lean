@@ -12,6 +12,7 @@ import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.SparseTwin062
 public import TopologyByExample.Theorems.WeaklyLindelof
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.TinyBundle018
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
@@ -194,16 +195,13 @@ private theorem smallCodes {α : Type*} (ha : #α ≤ 𝔠) :
   (mk_bounded_set_le α ℵ₀).trans
     ((power_le_power_right (max_le ha aleph0_le_continuum)).trans_eq continuum_power_aleph0)
 
-/-- In a weakly Lindelöf space, a countable selection of basis elements
-can separate a pair of closed sets that have disjoint open neighbourhoods. -/
-private theorem separateByCode [WeaklyLindelofSpace X] [NormalSpace X]
-    {B : Set (Set X)} (hb : IsTopologicalBasis B) {s t : Set X}
-    (hs : IsClosed s) (ht : IsClosed t) (hd : Disjoint s t) :
-    ∃ C : {c : Set B // #c ≤ ℵ₀}, s ⊆ closure (⋃ b ∈ C.val, b.val) ∧
-      Disjoint (closure (⋃ b ∈ C.val, b.val)) t := by
-  obtain ⟨U, ho, hsu, hut⟩ := normal_exists_closure_subset hs ht.isOpen_compl
-    (disjoint_left.mp hd)
-  obtain ⟨V, hv, hsv, hvu⟩ := normal_exists_closure_subset hs ho hsu
+/-- Insert the closure of a countable union of basic sets between the inner open
+set and the closure of the outer one. -/
+private theorem betweenByCode [WeaklyLindelofSpace X]
+    {B : Set (Set X)} (hb : IsTopologicalBasis B) {V U : Set X}
+    (hv : IsOpen V) (ho : IsOpen U) (hvu : closure V ⊆ U) :
+    ∃ C : {c : Set B // #c ≤ ℵ₀}, V ⊆ closure (⋃ b ∈ C.val, b.val) ∧
+      closure (⋃ b ∈ C.val, b.val) ⊆ closure U := by
   have pick : ∀ x : X, ∃ b : B, x ∈ b.val ∧ (b.val ⊆ U ∨ b.val ⊆ (closure V)ᶜ) := by
     intro x
     by_cases h : x ∈ closure V
@@ -219,12 +217,22 @@ private theorem separateByCode [WeaklyLindelofSpace X] [NormalSpace X]
   refine ⟨⟨C, le_aleph0_iff_set_countable.mpr ((hS.image b).mono (sep_subset _ _))⟩,
     fun x hxs ↦ mem_closure_iff.mpr fun W hw hxw ↦ ?_, ?_⟩
   · obtain ⟨z, ⟨hz, hzv⟩, hzb⟩ := hD.inter_open_nonempty (W ∩ V) (hw.inter hv)
-      ⟨x, hxw, hsv hxs⟩
+      ⟨x, hxw, hxs⟩
     obtain ⟨i, hi, hzi⟩ := mem_iUnion₂.mp hzb
     have h := (hu i).resolve_right fun hh ↦ hh hzi (subset_closure hzv)
     exact ⟨z, hz, mem_iUnion₂.mpr ⟨b i, ⟨mem_image_of_mem b hi, h⟩, hzi⟩⟩
-  · exact disjoint_left.mpr fun _ h ↦ hut (closure_mono
-      (iUnion₂_subset fun a (ha : a ∈ C) ↦ ha.2) h)
+  · exact closure_mono (iUnion₂_subset fun a (ha : a ∈ C) ↦ ha.2)
+
+private theorem separateByCode [WeaklyLindelofSpace X] [NormalSpace X]
+    {B : Set (Set X)} (hb : IsTopologicalBasis B) {s t : Set X}
+    (hs : IsClosed s) (ht : IsClosed t) (hd : Disjoint s t) :
+    ∃ C : {c : Set B // #c ≤ ℵ₀}, s ⊆ closure (⋃ b ∈ C.val, b.val) ∧
+      Disjoint (closure (⋃ b ∈ C.val, b.val)) t := by
+  obtain ⟨U, ho, hsu, hut⟩ := normal_exists_closure_subset hs ht.isOpen_compl
+    (disjoint_left.mp hd)
+  obtain ⟨V, hv, hsv, hvu⟩ := normal_exists_closure_subset hs ho hsu
+  obtain ⟨C, hc, hcu⟩ := betweenByCode hb hv ho hvu
+  exact ⟨C, hsv.trans hc, disjoint_left.mpr fun _ h ↦ hut (hcu h)⟩
 
 /-- Jones's counting argument using a weak Lindelöf cover and a basis of size at most
 the continuum in place of a countable dense set. -/
@@ -264,6 +272,51 @@ private theorem small_functions {α : Type*} {β : Type*} [Countable α] (hb : #
   rw [lift_continuum]
   exact (power_le_power_left (aleph0_lt_continuum.trans_le le_rfl).ne_bot ha).trans_eq
     continuum_power_aleph0
+
+/-- The countably paracompact form of Jones's argument. Two successive open
+expansions leave room to insert countable unions of basis elements. -/
+theorem WeaklyLindelofSpace.no_large_discrete_of_countablyParacompact
+    [WeaklyLindelofSpace X] [CountablyParacompactSpace X] [hw : WeightAtMostContinuum X] :
+    ¬ ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ 𝔠 ≤ #D := by
+  rintro ⟨D, hc, hd, hD⟩
+  obtain ⟨B, hb, hB⟩ := hw.out
+  let Code := {c : Set B // #c ≤ ℵ₀}
+  let T (c : Code) := closure (⋃ b ∈ c.val, b.val)
+  let A := {a : ℕ → Code // ⋂ n, T (a n) = ∅}
+  have ha : #A ≤ #D :=
+    (mk_le_of_injective (Subtype.val_injective (p := fun a : ℕ → Code ↦
+      ⋂ n, T (a n) = ∅))).trans ((small_functions (smallCodes hB)).trans hD)
+  obtain ⟨d⟩ := (Cardinal.le_def _ _).mp ha
+  let F (n : ℕ) := {x : X | ∃ a : A, (d a).val = x ∧ ∀ k < n, x ∈ T (a.val k)}
+  have hf (n) : IsClosed (F n) := by
+    apply isClosed_of_subset_discrete_closed _ hd hc
+    rintro _ ⟨a, rfl, -⟩
+    exact (d a).property
+  have hanti : Antitone F := by
+    rintro i j hij x ⟨a, h, he⟩
+    exact ⟨a, h, fun k hk ↦ he k (hk.trans_le hij)⟩
+  have he : ⋂ n, F n = ∅ := by
+    refine eq_empty_of_forall_notMem fun x hx ↦ ?_
+    obtain ⟨a, ha, -⟩ := mem_iInter.mp hx 0
+    apply eq_empty_iff_forall_notMem.mp a.property x
+    refine mem_iInter.mpr fun k ↦ ?_
+    obtain ⟨b, h, hb⟩ := mem_iInter.mp hx (k + 1)
+    obtain rfl := d.injective (Subtype.ext (h.trans ha.symm))
+    exact hb k (Nat.lt_succ_self k)
+  obtain ⟨G, hg, hfg, hga, hge⟩ :=
+    CountablyParacompactSpace.exists_open_iInter_closure_eq_empty hf hanti he
+  obtain ⟨H, hh, hgh, -, hhe⟩ :=
+    CountablyParacompactSpace.exists_open_iInter_closure_eq_empty
+      (fun _ ↦ isClosed_closure) (fun _ _ h ↦ closure_mono (hga h)) hge
+  choose a hga hah using fun n ↦ betweenByCode hb (hg n) (hh n) (hgh n)
+  have hta : ⋂ n, T (a n) = ∅ :=
+    eq_empty_of_subset_empty ((iInter_mono hah).trans hhe.subset)
+  let b : A := ⟨a, hta⟩
+  apply eq_empty_iff_forall_notMem.mp hta (d b).val
+  apply mem_iInter.mpr
+  intro n
+  induction n using Nat.strong_induction_on with
+  | ind n ih => exact hga n (hfg n ⟨b, rfl, ih⟩)
 
 /-- In a radial space with countable π-character, points are limits of sequences
 in any given dense set, provided singletons are closed. -/

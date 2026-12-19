@@ -1,0 +1,17 @@
+---
+name: 'Boolean incidence sum $\sqcup$ gap grid'
+aliases: []
+construction:
+  operator: sum
+  args: [boolean-incidence-sum, gap-grid]
+forms:
+  subject: 'the sum of the Boolean incidence sum and the gap grid'
+---
+## Definition
+
+Let $X$ be [the Boolean incidence sum](../boolean-incidence-sum/index.md) and let $Y$ be [the gap grid](../gap-grid/index.md).
+In the [disjoint sum](../../operators/sum.md) $X \sqcup Y$, a set is open exactly when its intersections with $X$ and $Y$ are open in their respective spaces.
+
+## Description
+
+Both summands are nonempty, so the sum is [disconnected](../../theorems/sum-not-connected.md). The homeomorphism group of $X$ [is uncountable](../boolean-incidence-sum/countable-homeomorphism-group.md). It [embeds in the homeomorphism group of the sum](../../theorems/sum-countable-homeo-reflects.md) by extending each map by the identity on the other summand.

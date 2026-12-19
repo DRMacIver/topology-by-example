@@ -11,6 +11,8 @@
 - [sierpinski-square, size, '=', '4', TopologyByExample.Cardinals.Sizes.sierpinskiSquare]
 - [sign-triple-symmetry-quotient, size, '=', '2197', TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral_size]
 - [three-point-discrete, size, '=', '3', TopologyByExample.SmallCardinalities.fin_three]
+- [two-copies-of-four-point-crown, size, '=', '8', TopologyByExample.Cardinals.Sizes.twoCopiesFourPointCrown]
+- [two-copies-of-one-point-open-extension, size, '=', '4', TopologyByExample.Cardinals.Sizes.twoCopiesOnePointOpenExtension]
 - [two-indiscrete-pairs, size, '=', '4', TopologyByExample.Cardinals.Sizes.twoIndiscretePairs]
 - [two-point-indiscrete, size, '=', '2', TopologyByExample.SmallCardinalities.pair]
 - [two-pole-antipodal-sign-triples, size, '=', '15', TopologyByExample.Cardinals.Unfloored.SignRanks.twoPole_size]

@@ -331,6 +331,24 @@ theorem FiniteStabilizerOrbits.stick {X : Type*} [TopologicalSpace X] {p : X}
   obtain ⟨_, hs, hf⟩ := hp
   exact cwStick_finitelyManyOrbits_of_stabilizer hs fun x _ ↦ hf x
 
+/-- A stabilizer with finitely many orbits gives finitely many orbits. -/
+theorem FiniteStabilizerOrbits.finitelyManyOrbits
+    {X : Type*} [TopologicalSpace X] {p : X} (h : FiniteStabilizerOrbits p) :
+    FinitelyManyOrbitsSpace X := by
+  obtain ⟨S, hS, hx⟩ := h
+  refine finitelyManyOrbitsSpace_iff_exists_finite_set.mpr ⟨S, hS, fun x ↦ ?_⟩
+  obtain ⟨a, ha, f, -, hf⟩ := hx x
+  exact ⟨a, ha, f, hf⟩
+
+/-- Stabilizers with finitely many orbits are carried along by homeomorphisms. -/
+theorem FiniteStabilizerOrbits.map
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p : X} (e : X ≃ₜ Y)
+    (h : FiniteStabilizerOrbits p) : FiniteStabilizerOrbits (e p) := by
+  obtain ⟨S, hS, hx⟩ := h
+  refine ⟨e '' S, hS.image _, fun y ↦ ?_⟩
+  obtain ⟨a, ha, f, hf₁, hfa⟩ := hx (e.symm y)
+  exact ⟨e a, mem_image_of_mem _ ha, (e.symm.trans f).trans e, by simp [hf₁], by simp [hfa]⟩
+
 private def rescale (a b : ℝ) (t : I) : I :=
   projIcc 0 1 zero_le_one ((t.val - a) / (b - a))
 

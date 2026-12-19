@@ -57,6 +57,7 @@ import datetime as dt
 import html
 import math
 import re
+import warnings
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -95,6 +96,11 @@ POINTS_PER_BIT_MAIN: int = POINTS_PER_BIT
 
 #: Cooldown window (in calendar days) for newly added properties.
 NEW_PROPERTY_COOLDOWN_DAYS: int = 7
+
+#: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed every
+#: study's U: a truncated enumeration drops witnesses and the partial-profile and meta-DAG
+#: counts. Both enumerations in :func:`capture_bounds_snapshot` use it.
+STUDY_ROW_CAP: int = 10_000
 
 #: Default repository data paths (relative to repo root).
 DEFAULT_SNAPSHOTS_REL = Path("data/bounds-history/snapshots.yaml")
@@ -591,7 +597,7 @@ def capture_bounds_snapshot(
                     theory=th,
                     engine=eng,
                     space_rows=rows_cache,
-                    max_rows=2500,
+                    max_rows=STUDY_ROW_CAP,
                     binary_section_ops=("sum",),
                     max_section_spaces=10,
                 )
@@ -610,11 +616,29 @@ def capture_bounds_snapshot(
                 # (e.g. biconnected-polish-spaces where several ZFC spaces have partial profiles).
                 # When complete rows are enumerated, seed with all complete witnessed rows so
                 # extra partial spaces are only added if provably incompatible with every one.
+                # A study whose U exceeds STUDY_ROW_CAP gets a truncated profile DAG. That case
+                # is scored by the fallback below (no seeding with complete rows, no meta-DAG
+                # reduction), which undercounts L; it is reported with a warning rather than
+                # silently, and `test_study_row_cap_exceeds_every_study_upper_bound` keeps every
+                # current study below the cap.
                 if not dag_rep.truncated:
-                    all_enum, _ = th.enumerate_models(s.properties, s.ambient, limit=2500)
+                    all_enum, enum_truncated = th.enumerate_models(
+                        s.properties, s.ambient, limit=STUDY_ROW_CAP
+                    )
+                    if enum_truncated:
+                        # Cannot happen when the DAG (same rows, same cap) was not truncated.
+                        raise RuntimeError(
+                            f"study {sid}: enumeration of candidate rows truncated at "
+                            f"STUDY_ROW_CAP={STUDY_ROW_CAP} although its profile DAG was not"
+                        )
                     unres_set = set(dag_rep.unresolved_zfc_rows)
                     comp_zfc_bits = [b for b in all_enum if b not in unres_set]
                 else:
+                    warnings.warn(
+                        f"study {sid}: more than STUDY_ROW_CAP={STUDY_ROW_CAP} candidate rows; "
+                        "its bounds use the truncated fallback and undercount L",
+                        stacklevel=2,
+                    )
                     comp_zfc_bits = []
                 l_zfc_named_p, l_zfc_total_p, _l_cons_named_p, l_cons_total_p = (
                     count_study_distinct_profiles(

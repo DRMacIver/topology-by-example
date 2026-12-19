@@ -671,6 +671,37 @@ impl<'a> ProverState<'a> {
                         _ => true,
                     });
                 }
+                // A constructed witness can require a long transfer proof through
+                // several factors. For a conjunction prefer a named witness with
+                // recorded proofs of every literal, keeping the other candidates
+                // available if proving that witness fails.
+                let first_is_construction = matches!(candidates.first(),
+                    Some(SpaceExpr::Named { id }) if self.kb.space_idx.get(id)
+                        .is_some_and(|&si| self.kb.kb.spaces[si].construction.is_some()));
+                if first_is_construction && !inside_forall && matches!(body.as_ref(), Formula::And(_)) {
+                    let mut parts = Vec::new();
+                    flatten_and_conjuncts(body, &mut parts);
+                    let literals: Option<Vec<_>> = parts.iter()
+                        .map(|part| exact_prop_lit_for_var(var, part, self.kb))
+                        .collect();
+                    if let Some(lits) = literals {
+                        let kb = self.kb;
+                        let direct = candidates.iter().position(|candidate| {
+                            let SpaceExpr::Named { id } = candidate else { return false };
+                            let Some(&si) = kb.space_idx.get(id) else { return false };
+                            let sp = &kb.kb.spaces[si];
+                            sp.requires.is_empty() && lits.iter().all(|&(pi, value)| {
+                                sp.facts.iter().any(|fact| {
+                                    fact.direct && fact.value == value
+                                        && fact.property == kb.kb.properties[pi].id
+                                })
+                            })
+                        });
+                        if let Some(i) = direct {
+                            candidates[..=i].rotate_right(1);
+                        }
+                    }
+                }
                 if inside_forall && !has_inner_forall {
                     let mut named_kept = 0usize;
                     let mut struct_kept = 0usize;
@@ -1023,6 +1054,33 @@ impl<'a> ProverState<'a> {
                         return None;
                     }
                     _ => {}
+                }
+            }
+        }
+
+        // No surjection from the empty space reaches a nonempty target.
+        if let Atom::Surjects { source, target, quals } = atom {
+            if !positive && *quals == MapQuals::CONTINUOUS
+                && matches!(source, SpaceExpr::Named { .. })
+                && render_space_lean(source, self.kb) == "Empty"
+            {
+                let nonempty = Formula::Not(Box::new(Formula::Atom(Atom::Prop {
+                    prop: "empty-space-property".to_string(),
+                    space: target.clone(),
+                })));
+                if self.kb.prop_idx.contains_key("empty-space-property") {
+                    if let Some(proof) = self.prove_qf_by_dpll(env, &nonempty) {
+                        let ty = render_space_lean(target, self.kb);
+                        return Some(ProofNode::WithLemmas {
+                            lemmas: vec![LocalLemma { formula: nonempty, is_class: false, proof }],
+                            body: Box::new(ProofNode::DirectAtom {
+                                atom: format!("~({atom})"),
+                                english: "The image of the empty space is empty.".into(),
+                                lean_term: format!("by\nrintro ⟨f, _, hs⟩\nhave : IsEmpty ({ty}) := ⟨fun y ↦ isEmptyElim (hs y).choose⟩\ncontradiction"),
+                                imports: vec![], cited_theorems: vec![], cited_spaces: vec![],
+                            }),
+                        });
+                    }
                 }
             }
         }
@@ -3617,12 +3675,20 @@ fn collect_matches_for_formula(
     }
 
     let base_env_screen = DpllEnv::new(kb, base_closed.clone());
-    let (screen_pos, screen_neg, _, _, _) = extract_var_hints(&base_env_screen, var, body, kb);
+    let (screen_pos, screen_neg, _, _, card_funcs) = extract_var_hints(&base_env_screen, var, body, kb);
 
     let mut space_order: Vec<usize> = (0..kb.kb.spaces.len()).collect();
     space_order.sort_by_key(|&si| {
         let sp = &kb.kb.spaces[si];
-        (sp.simplicity_rank, sp.id.len(), &sp.id)
+        // Preserve the canonical spaces (ranks below the elementary families in
+        // query_kb.py). Their bounds can follow indirectly from other invariants.
+        // Then try spaces with relevant cardinal data before the remaining tail.
+        let defer = sp.simplicity_rank >= 100
+            && !card_funcs.is_empty()
+            && !sp.cardinals.iter().any(|cf| {
+                card_funcs.iter().any(|f| cf.left == *f || cf.right == *f)
+            });
+        (defer, sp.simplicity_rank, sp.id.len(), &sp.id)
     });
 
     // Soft deadline for extra-conjunct prover checks so collection never triggers a timeout error.

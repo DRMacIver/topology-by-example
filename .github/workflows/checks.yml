@@ -48,7 +48,7 @@ jobs:
     # The scheduled run exists for the clean Lean build only.
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
 
@@ -86,7 +86,7 @@ jobs:
       # and strict published + draft site builds. Do not repeat those same checks as standalone
       # CLI commands. Tests requiring Mathlib or compiled modules run in the Lean job.
       - name: Tests
-        run: uv run pytest
+        run: uv run pytest --durations=20
         # pytest-xdist already keeps every CPU of the runner busy, and inside an xdist worker a
         # site build spawns its render processes and sends each a pickled copy of the site. One
         # render process per build cut the suite's peak memory to about a third, at no cost in

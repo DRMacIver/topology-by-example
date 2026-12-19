@@ -202,7 +202,9 @@ namespace TopologyByExample.Cardinals.Unfloored
 
 namespace Examples
 
-private theorem crown_iff (x y : FourPointCrown) :
+/-- Specialization in the four-point crown: a point specializes to itself, and a top point to each
+bottom point. -/
+theorem crown_iff (x y : FourPointCrown) :
     x ⤳ y ↔ x = y ∨ (y.top = false ∧ x.top = true) := by
   rw [specializes_iff_forall_open]
   constructor
@@ -217,7 +219,8 @@ private theorem crown_iff (x y : FourPointCrown) :
     · exact h
     · exact hv y h hy x hx
 
-private def crown : Table (Bool × Bool) FourPointCrown where
+/-- The specialization table of the four-point crown, indexed by (top, side). -/
+def crown : Table (Bool × Bool) FourPointCrown where
   point := ⟨fun i ↦ ⟨i.1, i.2⟩, fun x ↦ (x.top, x.side), fun _ ↦ rfl, fun _ ↦ rfl⟩
   rel i j := decide (i = j ∨ (j.1 = false ∧ i.1 = true))
   spec i j := by

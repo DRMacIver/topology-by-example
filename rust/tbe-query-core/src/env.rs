@@ -390,7 +390,7 @@ impl DpllEnv {
         let mut deferred_construction: Option<(String, Vec<String>)> = None;
         if let Some(ref sp_id) = named_id.as_ref().or(defeq_named_id.as_ref()) {
             if let Some(&sp_i) = kb.space_idx.get(*sp_id) {
-                let sp = kb.kb.spaces[sp_i].clone();
+                let sp = &kb.kb.spaces[sp_i];
                 let reqs_met = sp.requires.iter().all(|r| self.axioms.contains(r));
                 if reqs_met {
                     for fact in &sp.facts {
@@ -476,11 +476,11 @@ impl DpllEnv {
             if !cimp.axioms.is_empty() && !cimp.axioms.iter().all(|a| self.axioms.contains(a)) {
                 continue;
             }
-            let clause: Vec<Lit> = cimp
-                .clause
-                .iter()
-                .map(|&(off, pos)| Lit::from_signed(sat_base + off, pos))
-                .collect();
+            // add_guarded_clause appends a selector to every implication.
+            let mut clause = Vec::with_capacity(cimp.clause.len() + 1);
+            clause.extend(cimp.clause.iter().map(|&(off, pos)| {
+                Lit::from_signed(sat_base + off, pos)
+            }));
             self.add_labelled(
                 clause,
                 ClauseLabel::Implication {

@@ -1,0 +1,9 @@
+normal-para-lindelof-submetacompact-implies-subparacompact
+pseudonormal-d-space-para-lindelof-submetacompact-implies-subparacompact
+pseudonormal-para-lindelof-submetacompact-abelian-homeomorphism-group-subparacompact
+pseudonormal-para-lindelof-submetacompact-countable-homeomorphism-group-subparacompact
+pseudonormal-para-lindelof-submetacompact-has-countable-dispersion-set-subparacompact
+pseudonormal-para-lindelof-submetacompact-no-has-nontrivial-convergent-sequence-subparacompact
+pseudonormal-para-lindelof-submetacompact-t0-subparacompact
+pseudonormal-para-lindelof-submetacompact-torsion-homeomorphism-group-subparacompact
+regular-para-lindelof-submetacompact-implies-subparacompact

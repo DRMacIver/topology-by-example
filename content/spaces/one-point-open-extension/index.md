@@ -3,6 +3,8 @@ name: Open extension of the one-point space
 construction:
   operator: open-extension
   args: [one-point-space]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OpenExtension Unit"
   module: TopologyByExample.Operators.SparseTwin001

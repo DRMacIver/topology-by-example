@@ -10,6 +10,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
 public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
+public import TopologyByExample.Spaces.ErdosNormExtensionValues
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
 public import TopologyByExample.Theorems.ScatteredOpenOrbits
 public import TopologyByExample.Theorems.TinyBundle058
@@ -156,6 +157,8 @@ it is the union of two zero-dimensional subspaces; adjoining one point to a sepa
 of this kind again gives a union of two zero-dimensional subspaces. Hence the space has covering
 dimension at most `1`, and a second-countable regular space of covering dimension at most `1` is
 countable-dimensional. A short argument from the library's dimension theory; not claimed as new.
+The dimension argument has moved to the main library (`ErdosNormExtension.dimAtMostOneSpace` in
+`Spaces/ErdosNormExtensionValues.lean`); this section applies it.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).
@@ -171,25 +174,7 @@ open ErdosNormExtension
 /-- TBE-OP-5604 holds: the Erdős norm-graph extension is countable-dimensional. -/
 theorem proved : FrontierMined.PartialMatchErdosNormExtensionHasCountableDimensional := by
   unfold FrontierMined.PartialMatchErdosNormExtensionHasCountableDimensional
-  have hemb : IsEmbedding ofErdos := by
-    exact isEmbedding_embed.codRestrict carrier (fun x ↦ Or.inl ⟨x, rfl⟩)
-  have hE : HasSmallInductiveDimensionLE CompleteErdosSpace 1 :=
-    CompleteErdosSpace.isometry_inclusion.isEmbedding.isInducing.hasSmallInductiveDimensionLT
-      ErdosSpace.smallInductiveDimensionLE_one
-  let Y := {z : ErdosNormExtension // z ≠ point}
-  have hmem : ∀ z : Y, z.val ∈ range ofErdos := fun z ↦
-    (eq_point_or_mem_range z.val).resolve_left z.property
-  let g : Y → range ofErdos := fun z ↦ ⟨z.val, hmem z⟩
-  have hg : IsInducing g :=
-    (IsInducing.of_comp_iff IsInducing.subtypeVal).mp
-      (IsInducing.subtypeVal (t := {z | z ≠ point}))
-  have hY : HasSmallInductiveDimensionLE Y 1 :=
-    (hemb.toHomeomorph.symm.isInducing.comp hg).hasSmallInductiveDimensionLE hE
-  let _ := metrizableSpaceMetric ErdosNormExtension
-  obtain ⟨T₁, T₂, hcov, h1, h2⟩ :=
-    PolishSpaces.exists_two_zeroDimensional_cover_insert_point point
-      (PolishSpaces.exists_two_zeroDimensional_cover_of_ind_le_one (X := Y))
-  have := PolishSpaces.dimAtMostOne_of_union_two_zeroDimensional T₁ T₂ hcov
+  have := ErdosNormExtension.dimAtMostOneSpace
   exact PolishSpaces.dimAtMostOne_secondCountable_regular_countableDimensional
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5604
@@ -210,6 +195,9 @@ map `ErdosNormExtension.coordinates : ErdosNormExtension → (ℕ → dyadicValu
 zero-dimensional Hausdorff space, and therefore can be separated from every other point by a clopen
 set. Since this property is preserved by homeomorphisms, no autohomeomorphism maps `point` to any
 point outside `{point, ofErdos 0}`. A short argument; not claimed as new.
+The argument has moved to the main library (`ErdosNormExtension.image_point_mem_pair` and
+`ErdosNormExtension.not_homogeneousSpace` in `Spaces/ErdosNormExtensionValues.lean`); this
+section applies it.
 
 This file was written by Gemini (Google DeepMind's AI model, via Antigravity) working
 under the direction of Lucas Wiman (lucaswiman).
@@ -223,54 +211,9 @@ open TopologyByExample TopologyByExample.OpenProblems Set Topology
 open scoped lp
 open ErdosNormExtension
 
-/-- Any point `z` of `ErdosNormExtension` outside `{point, ofErdos 0}` can be separated from any
-other point `w ≠ z` by a clopen set. -/
-theorem exists_isClopen_sep {z w : ErdosNormExtension}
-    (hzp : z ≠ point) (hz0 : z ≠ ofErdos 0) (hzw : z ≠ w) :
-    ∃ U : Set ErdosNormExtension, IsClopen U ∧ z ∈ U ∧ w ∉ U := by
-  have hcoord_ne : coordinates z ≠ coordinates w := by
-    intro hEq
-    rcases eq_point_or_mem_range z with rfl | ⟨x, rfl⟩
-    · exact hzp rfl
-    rcases eq_point_or_mem_range w with rfl | ⟨y, rfl⟩
-    · apply hz0
-      congr 1
-      apply Subtype.ext
-      apply lp.ext
-      funext n
-      exact congrArg Subtype.val (congrFun hEq n)
-    · exact hzw (congrArg ofErdos (original_eq_of_coordinates_eq hEq))
-  have hd : dyadicValues.Countable := (Set.countable_range _).insert 0
-  let _ : ZeroDimensionalSpace dyadicValues := hd.zeroDimensionalSpace
-  obtain ⟨V, hVcl, hzV, hwV⟩ :=
-    exists_isClopen_mem_of_isOpen (isOpen_ne (x := coordinates w)) hcoord_ne
-  exact ⟨coordinates ⁻¹' V, hVcl.preimage continuous_coordinates, hzV, fun hw ↦ hwV hw rfl⟩
-
-/-- Every autohomeomorphism of `ErdosNormExtension` sends `point` into `{point, ofErdos 0}`. -/
-theorem image_point_mem_pair (h : ErdosNormExtension ≃ₜ ErdosNormExtension) :
-    h point = point ∨ h point = ofErdos 0 := by
-  by_contra hnot
-  push Not at hnot
-  have hne : h point ≠ h (ofErdos 0) := h.injective.ne (ofErdos_ne_point 0).symm
-  obtain ⟨U, hUcl, hpU, h0U⟩ := exists_isClopen_sep hnot.1 hnot.2 hne
-  exact h0U (zero_mem_of_isClopen (hUcl.preimage h.continuous) hpU)
-
 /-- TBE-OP-5605: `ErdosNormExtension` is not homogeneous. -/
-theorem disproved : ¬ FrontierMined.PartialMatchErdosNormExtensionHasHomogeneous := by
-  intro hhom
-  let e0 : CompleteErdosSpace :=
-    ⟨lp.single 2 (0 : ℕ) (1 : ℝ), fun n ↦ by
-      by_cases hn : n = 0
-      · subst hn; right; exact ⟨0, by simp⟩
-      · left; simp [lp.single_apply, hn]⟩
-  let z0 : ErdosNormExtension := ofErdos e0
-  obtain ⟨h, hh⟩ := hhom.out point z0
-  rcases image_point_mem_pair h with hp | h0
-  · exact ofErdos_ne_point e0 (hh.symm.trans hp)
-  · have heq := congrArg (fun z : ErdosNormExtension ↦ z.val.1 0) (hh.symm.trans h0)
-    change (lp.single 2 (0 : ℕ) (1 : ℝ) : ℓ²(ℕ, ℝ)) 0 = (0 : ℓ²(ℕ, ℝ)) 0 at heq
-    simp only [lp.single_apply, Pi.single_eq_same, ZeroMemClass.coe_zero, PreLp.zero_apply,
-        one_ne_zero] at heq
+theorem disproved : ¬ FrontierMined.PartialMatchErdosNormExtensionHasHomogeneous :=
+  ErdosNormExtension.not_homogeneousSpace
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5605
 
@@ -971,8 +914,9 @@ section _Consolidated_019
 isolated (if either singleton were open it would be clopen, contradicting
 `ErdosNormExtension.zero_mem_of_isClopen`). Taking any countable dense set `D₀`, both
 `D₁ = insert point D₀` and `D₂ = D₀ \ {point, ofErdos 0}` are countable dense subsets. By
-`TbeOp5605.image_point_mem_pair`, every autohomeomorphism maps `point` into `{point, ofErdos 0}`,
-so no autohomeomorphism can carry `D₁` onto `D₂`. A short argument; not claimed as new.
+`ErdosNormExtension.image_point_mem_pair`, every autohomeomorphism maps `point` into
+`{point, ofErdos 0}`, so no autohomeomorphism can carry `D₁` onto `D₂`. A short argument; not
+claimed as new.
 
 This file was written by Gemini (Google DeepMind's AI model, via Antigravity) working
 under the direction of Lucas Wiman (lucaswiman).
@@ -1035,7 +979,7 @@ theorem disproved : ¬ FrontierMined.PartialMatchErdosNormExtensionHasCountableD
     exact ⟨y, hyU'.1, hyD₀, hyU'.2⟩
   obtain ⟨h, hh⟩ := hcdh.out D₁ D₂ hD₁c hD₁d hD₂c hD₂d
   have hmem : h point ∈ D₂ := hh ▸ ⟨point, mem_insert point D₀, rfl⟩
-  rcases TbeOp5605.image_point_mem_pair h with hp | h0
+  rcases ErdosNormExtension.image_point_mem_pair h with hp | h0
   · exact hmem.2 (Or.inl hp)
   · exact hmem.2 (Or.inr h0)
 
