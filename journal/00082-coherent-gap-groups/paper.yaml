@@ -30,8 +30,6 @@ open_problems:
   - TBE-OP-2803
   - TBE-OP-3242
   - TBE-OP-2389
-  - TBE-OP-11240
-  - TBE-OP-11241
 spaces: []
 lean_declarations:
   - TopologyByExample.OmegaOne.bddAbove_of_countable
