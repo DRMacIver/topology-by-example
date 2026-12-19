@@ -2875,6 +2875,16 @@
     From a combinatorial principle of V = L, a first countable paranormal
     space with a closed discrete set that is not a regular G-delta; p. 222-223
     discuss Watson's theorem on countably paracompact spaces.
+- id: laver-1976-borel
+  kind: reference
+  authors: [Richard Laver]
+  title: On the consistency of Borel's conjecture
+  year: 1976
+  journal: Acta Mathematica
+  volume: 137
+  pages: 151–169
+  doi: 10.1007/BF02392416
+
 - id: lawrence-1996-box-product-uncountably-many-real-lines
   kind: reference
   authors: [L. Brian Lawrence]

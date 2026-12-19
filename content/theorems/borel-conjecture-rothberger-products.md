@@ -2,12 +2,13 @@
 name: Borel’s conjecture and products of metrizable Rothberger spaces
 kind: general
 status: lean
+axioms: [borel-conjecture]
 lean: TopologyByExample.SelectionPrinciples.BorelConjecture.rothberger_product
 concerns: {properties: [metrizable, rothberger]}
 ---
 ## Statement
 
-If [Borel’s conjecture](borel-conjecture-delta-images.md) holds
+If [Borel’s conjecture](../axioms/borel-conjecture.md) holds
 and $X,Y$ are metrizable [Rothberger](../properties/rothberger.md)
 spaces, then $X\times Y$ is both Hurewicz and Rothberger.
 

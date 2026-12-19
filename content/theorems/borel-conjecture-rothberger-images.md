@@ -2,12 +2,13 @@
 name: Borel’s conjecture and metrizable images of Rothberger spaces
 kind: general
 status: lean
+axioms: [borel-conjecture]
 lean: TopologyByExample.SelectionPrinciples.Rothberger.countable_range
 concerns: {properties: [rothberger, metrizable, countable]}
 ---
 ## Statement
 
-If [Borel’s conjecture](borel-conjecture-delta-images.md) holds,
+If [Borel’s conjecture](../axioms/borel-conjecture.md) holds,
 every continuous map from a [Rothberger](../properties/rothberger.md)
 space to a metrizable space has countable range.
 

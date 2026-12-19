@@ -1659,6 +1659,15 @@ list of possibilities at each protected level. `Laver/Prefix` keeps these
 possibilities available densely below the earlier restriction, and
 `Laver/Extract` makes the sequence of choices in that extension.
 
+In `Forcing/Laver/SparseAgreement` the next Laver real after a family
+has been captured witnesses sparse agreement. The proof combines
+localization with avoidance of finite lists at a single Laver step.
+`Theorems/BorelSequencesEquiv` identifies the nested partition formulation
+with Borel’s conjecture for sets of reals. The `BorelIn` modules in
+`Forcing/Bridge` express this formulation in set theory. The resulting
+certificates in `Axioms/Independence` are `sparseAgreementConsistent` and
+`borelConjectureConsistent`.
+
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
 ground sets. `Forces.lean` transports forced membership by partial
 renamings. `Delta.lean` proves the countable Δ-system theorem inside

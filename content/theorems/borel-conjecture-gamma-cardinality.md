@@ -2,12 +2,13 @@
 name: Borel’s conjecture bounds the size of metrizable γ-spaces
 kind: general
 status: lean
+axioms: [borel-conjecture]
 lean: TopologyByExample.SelectionPrinciples.GerlitsNagy.cardinal_lt_pseudoIntersectionNumber
 concerns: {properties: [metrizable, countable]}
 ---
 ## Statement
 
-If [Borel’s conjecture](borel-conjecture-delta-images.md) holds,
+If [Borel’s conjecture](../axioms/borel-conjecture.md) holds,
 every metrizable space $X$ satisfying
 [$S_1(\Omega,\Gamma)$](gamma-cover-diagonal-selection.md)
 has cardinality strictly below the

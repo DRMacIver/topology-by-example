@@ -9,8 +9,10 @@ and the open-problem certificates discovered and verified in Lean 4 during its i
 [two-column principle with coding](../../content/axioms/cohen-two-columns.md)
 to the companion's 22 columns. [The Cohen extension](../../content/theorems/cohen-two-columns-extension.md)
 gives the positive entry for Model 2. The other entries in that column
-remain unknown in the matrix. All 23 columns have bridges, with 258 of
-345 cells verified. The counts below describe the inaugural run.
+remain unknown in the matrix. [Borel’s conjecture](../../content/axioms/borel-conjecture.md)
+adds a further column, verified for [Model 11](../../content/theorems/borel-conjecture-laver.md).
+All 24 columns have bridges, with 259 of 360 cells verified. The counts below
+describe the inaugural run.
 
 ## 1. Architecture
 
