@@ -837,6 +837,7 @@ public import TopologyByExample.Theorems.CompactTestConstraints
 public import TopologyByExample.Theorems.CompactTestDispersion
 public import TopologyByExample.Theorems.CompactTestLayers
 public import TopologyByExample.Theorems.CompactTestTightness
+public import TopologyByExample.Theorems.CompactTraceChoices
 public import TopologyByExample.Theorems.CompactTraceSelection
 public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
@@ -1734,6 +1735,8 @@ public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
+public import TopologyByExample.Theorems.StrategicCompactBounds
+public import TopologyByExample.Theorems.StrategicCompactRegions
 public import TopologyByExample.Theorems.StrategicHemicompact
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.UnitCommutativity
