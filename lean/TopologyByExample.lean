@@ -983,6 +983,7 @@ public import TopologyByExample.Theorems.LocalGDelta
 public import TopologyByExample.Theorems.CoherentKThree
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
+public import TopologyByExample.Theorems.ScottCovers
 public import TopologyByExample.Theorems.ScottMinima
 public import TopologyByExample.Theorems.PSpaceCovers
 public import TopologyByExample.Theorems.PCompactTests
@@ -1394,6 +1395,10 @@ public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
+public import TopologyByExample.Spaces.ScottHierarchy
+public import TopologyByExample.Spaces.ScottLadder
+public import TopologyByExample.Spaces.ScottReduction
+public import TopologyByExample.Spaces.ScottRows
 public import TopologyByExample.Spaces.SectionIdeal
 public import TopologyByExample.Spaces.SeparableLevelsConnected
 public import TopologyByExample.Spaces.SeparableRigidCW
