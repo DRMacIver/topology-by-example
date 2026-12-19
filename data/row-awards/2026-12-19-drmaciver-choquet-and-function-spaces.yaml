@@ -1,0 +1,17 @@
+id: 2026-12-19-drmaciver-choquet-and-function-spaces
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+scope: all
+base_snapshot: 2026-12-19-1352-9a0fbb632
+head_snapshot: 2026-12-19-1526-f41c45cf7
+delta_bits_mature: 0.447740
+delta_bits_cooldown: 0.0
+points: 1343
+commit: f41c45cf7
+notes: >-
+  The content changes in #1160 and #1185 include bounds on weight and
+  cardinality, compact tests, Choquet strategies and the free group and
+  pointwise function space constructions. All 19 content commits in
+  the measured interval were directed by David R. MacIver.
