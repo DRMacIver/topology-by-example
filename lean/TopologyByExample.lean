@@ -1427,6 +1427,9 @@ public import TopologyByExample.Spaces.CayleyProfiniteClassification
 public import TopologyByExample.Spaces.CayleyProfiniteDiagram
 public import TopologyByExample.Spaces.CayleyProfiniteExamples
 public import TopologyByExample.Spaces.CayleyProfiniteTranslation
+public import TopologyByExample.Spaces.ParallelSquares
+public import TopologyByExample.Spaces.ParallelSquaresAction
+public import TopologyByExample.Spaces.ParallelSquaresExamples
 public import TopologyByExample.Spaces.CountableActionsConeTips
 public import TopologyByExample.Spaces.RisingTori
 public import TopologyByExample.Theorems.LocalActionsCompactSums

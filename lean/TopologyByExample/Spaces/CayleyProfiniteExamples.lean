@@ -60,4 +60,15 @@ instance : TopologicalSpace DiscreteTriangle := ⊥
 
 instance : DiscreteTopology DiscreteTriangle := ⟨rfl⟩
 
+variable (G : Type) (n : ℕ) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] [SecondCountableTopology G]
+
+theorem homeo_finite [Finite G] : FiniteHomeomorphismGroup (Space G n) :=
+  ⟨Finite.of_surjective _ (shift_surjective G n)⟩
+
+theorem homeo_nontrivial [Nontrivial G] : ¬RigidSpace (Space G n) := by
+  intro h
+  obtain ⟨a, b, hab⟩ := exists_pair_ne G
+  exact hab (shift_injective G n ((h.out _).trans (h.out _).symm))
+
 end TopologyByExample.Cayley.Compact.Profinite

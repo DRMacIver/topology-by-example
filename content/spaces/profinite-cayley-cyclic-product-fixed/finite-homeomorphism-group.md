@@ -32,7 +32,7 @@ As $B$ is totally disconnected, the component through the vertex
 contains no other vertex. It meets every incident edge away from the
 endpoints, since $K$ is locally connected and has no isolated points.
 Varying $j$ gives uncountably many such edges. After deleting the
-vertex no connected subset can meet two of these open edges, so
+vertex no connected subset can meet two of these twice punctured edges, so
 there are uncountably many components. At a target vertex use
 neighbourhoods missing all sources and project onto the target.
 
