@@ -1396,6 +1396,11 @@ public import TopologyByExample.Spaces.RigidGapArms
 public import TopologyByExample.Spaces.RigidGapCompact
 public import TopologyByExample.Spaces.RigidGapUniform
 public import TopologyByExample.Spaces.RigidGapDouble
+public import TopologyByExample.Spaces.OppositeOrdinalProduct
+public import TopologyByExample.Spaces.RigidGapFinite
+public import TopologyByExample.Spaces.RigidGapFiniteMetric
+public import TopologyByExample.Spaces.RigidGapFiniteCompact
+public import TopologyByExample.Spaces.RigidGapTorsion
 public import TopologyByExample.Spaces.RigidSquareBouquet
 public import TopologyByExample.Spaces.RigidTreeAttachment
 public import TopologyByExample.Spaces.RigidTreeExamples
@@ -2860,6 +2865,8 @@ public import TopologyByExample.Theorems.RightSize
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidEnvelopeProperties
 public import TopologyByExample.Theorems.RigidGapOrbit
+public import TopologyByExample.Theorems.CountableActionsRigidProduct
+public import TopologyByExample.Theorems.RigidGapCentre
 public import TopologyByExample.Theorems.RigidMetricBouquet
 public import TopologyByExample.Theorems.RigidRetraction
 public import TopologyByExample.Theorems.RigidStarTree

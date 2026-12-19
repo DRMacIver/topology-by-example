@@ -1,0 +1,10 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.ThinBouquet.Uniform.preconnected
+lean_proof: >-
+  TopologyByExample.ThinBouquet.Uniform.preconnected
+    TopologyByExample.ThinBouquet.sequence 3
+---
+The copies are isometric to the [rigid square](../rigid-square/index.md).
+They are connected and have the centre in common. $\blacksquare$

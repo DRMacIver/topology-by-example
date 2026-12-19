@@ -63,7 +63,8 @@ private def first (e : X × Y ≃ₜ X × Y) (a : X) (y : Y) : X ≃ₜ X where
 variable [Nonempty X] [Nonempty Y] [T1Space X] [NoetherianSpace X] [UniquelyHomogeneousSpace X]
   [PreconnectedSpace Y]
 
-private theorem splits (e : X × Y ≃ₜ X × Y) :
+/-- Every homeomorphism of this product acts separately on the two coordinates. -/
+theorem splits (e : X × Y ≃ₜ X × Y) :
     ∃ (f : X ≃ₜ X) (g : Y ≃ₜ Y), e = f.prodCongr g := by
   obtain ⟨a⟩ := ‹Nonempty X›
   obtain ⟨b⟩ := ‹Nonempty Y›

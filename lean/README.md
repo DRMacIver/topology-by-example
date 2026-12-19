@@ -84,6 +84,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Spaces/CountableActionsCyclic` (two countably infinite group examples),
   `Theorems/RigidGapOrbit` and `Spaces/RigidGap{Arms,Compact,Uniform,Double}`
   (compact invariant sets and repeated rigid squares),
+  `Theorems/RigidGapCentre`, `Spaces/RigidGapFinite{,Metric,Compact}` and
+  `Spaces/RigidGapTorsion` (finite actions and metric examples),
+  `Theorems/CountableActionsRigidProduct` and `Spaces/OppositeOrdinalProduct`
+  (products preserving the action on one factor),
   `Spaces/CountableActionsShift` (the integer action on a chain of rigid squares),
   `Spaces/CountableActionsIntervals` (the induced rational order action),
   `Spaces/CountableActionsAffine` (a noncommutative regular action),
