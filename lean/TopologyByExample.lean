@@ -568,6 +568,7 @@ public import TopologyByExample.Spaces.CountableActionsCyclic
 public import TopologyByExample.Spaces.CountableActionsIntervals
 public import TopologyByExample.Spaces.CountableActionsPlane
 public import TopologyByExample.Spaces.CountableActionsShift
+public import TopologyByExample.Spaces.InseparablePointExamples
 public import TopologyByExample.Spaces.LargeCirclePower
 public import TopologyByExample.Spaces.RisingRealPowers
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
@@ -1973,6 +1974,8 @@ public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorsonPerfectlyNormal
 public import TopologyByExample.Theorems.CountableActions
 public import TopologyByExample.Theorems.CountableActionsProduct
+public import TopologyByExample.Theorems.CountableActionsReflection
+public import TopologyByExample.Theorems.InseparablePoint
 public import TopologyByExample.Theorems.DoubleReflections
 public import TopologyByExample.Theorems.ContinuumPowerCDH
 public import TopologyByExample.Theorems.ProductOpenComponents

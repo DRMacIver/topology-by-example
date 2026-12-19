@@ -2,6 +2,10 @@
 name: Dense-point extension of the rigid cardinal-labelled tree
 aliases: []
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: inseparable-point, status: lean, lean: TopologyByExample.densePoint_inseparable}
 lean:
   type: TopologyByExample.Spaces.RigidTree.DenseExtension
   module: TopologyByExample.Spaces.RigidTreeProperties

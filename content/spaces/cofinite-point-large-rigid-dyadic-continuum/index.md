@@ -4,6 +4,12 @@ aliases: []
 construction:
   operator: cofinite-point
   args: [large-rigid-dyadic-continuum]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: inseparable-point, status: lean, lean: TopologyByExample.rigidCube_inseparable}
+lean:
+  type: TopologyByExample.CofinitePoint TopologyByExample.RigidCubeQuotient.Continuum
+  module: TopologyByExample.Spaces.InseparablePointExamples
 forms:
   subject: 'the cofinite-point extension of the large rigid dyadic continuum'
 ---
