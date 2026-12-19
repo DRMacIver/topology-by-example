@@ -168,7 +168,7 @@
            cofinite-with-discrete-tail]
 - id: polish-and-rigid
   name: Polish, infinite-dimensional, and rigid spaces
-  spaces: [pol-compactum, rsw-space, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
+  spaces: [pol-compactum, rsw-space, van-mill-remainder, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
            compact-uncountable-star, uncountable-petal-bouquet, rigid-dendrite,
            open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square, rigid-bouquet-plane, rigid-rationals, rigid-fan-earring-extension,
            weighted-integer-group, van-mill-boolean-group, punctured-van-mill-group,

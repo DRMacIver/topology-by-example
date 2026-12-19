@@ -1275,6 +1275,61 @@ effective bits**. All 68,660 dimension-40 cubes remain intact.
   by taking finite unions and intersections and enlarging the
   compactly bounded members.
 
+## Compact closures from strategies and the H-space unit
+
+From `83eb6c492`, the [five implications](strategy-closures-and-h-spaces.txt)
+reduce the full ZFC count from **6,245,833,970,693,898,614** to
+**6,127,196,893,214,141,040**, a drop of **1.899%** or **0.02767
+effective bits**. The 68,660 dimension-40 cubes remain intact.
+
+* In a collectionwise Hausdorff D-space, a closed set is compact if
+  every open cover of the space has a finite subfamily whose union
+  has [closure containing the set](../../content/theorems/collectionwise-d-compact-finite-closures.md).
+  This applies to the Menger and $k$-Menger games.
+* The [fundamental group at the unit](../../content/theorems/h-space-abelian-unit.md)
+  of an H-space is abelian. Homogeneity transports commutativity
+  to all basepoints, even in different path components.
+
+## Weak bases and convergence
+
+From `3f9d1ff7f`, the [eight implications](alpha-network-limits.txt)
+reduce the full ZFC count from **6,127,196,893,214,141,040** to
+**5,824,696,292,814,454,887**, a drop of **4.937%** or **0.07304
+effective bits**. All 68,660 dimension-40 cubes survive intact.
+
+* With a σ-locally finite $k$-network, $\alpha_4$ gives a decreasing
+  sequence of sets at each point that [absorb converging sets](../../content/theorems/alpha-4-sigma-locally-finite-k-network-implies-alpha-1.md).
+  This gives $\alpha_1$, weak first countability in sequential spaces
+  and first countability in Fréchet–Urysohn spaces.
+* In a $T_1$ space, failure of a weak basic set to absorb a converging
+  set leads to [arbitrarily many simultaneous limits](../../content/theorems/weak-base-many-limits.md).
+  Finite covering dimension rules this out. A local version of the
+  argument works in Hausdorff neighbourhoods.
+* A Baire countably paracompact strategically Menger space with open
+  orbits has open neighbourhoods with compact closure at every point.
+
+## Cozero sets, weak bases and compactness on orbits
+
+From `8e81c98b7`, the [thirteen implications](compact-orbit-bounds.txt)
+reduce the full ZFC count from **5,824,696,292,814,454,887** to
+**5,709,363,486,980,589,307**, a drop of **1.980%** or **0.02885
+effective bits**. All 68,660 dimension-40 cubes survive intact.
+
+* In an F-space, cozero sets are closed under either
+  [pseudoradiality](../../content/theorems/pseudoradial-f-space-closed-cozeros.md)
+  or [local connectedness](../../content/theorems/locally-connected-f-space-closed-cozeros.md).
+* On a countable space a [countable weak base gives a countable
+  $k$-network](../../content/theorems/countable-weakly-first-countable-implies-countable-k-network.md).
+  Apply this on countable open neighbourhoods in $\alpha_4$ spaces.
+* In a pseudonormal space, a countably infinite set without accumulation
+  points yields a [locally finite open expansion](../../content/theorems/pseudonormal-locally-finite-open-limit-points.md).
+  Pseudocompactness precludes this under either extremal disconnectedness
+  or complete regularity.
+* In strategically $k$-Menger spaces with countable $\pi$-character,
+  compact coherence or pseudoradiality gives [open sets with finite
+  subcover bounds](../../content/theorems/open-relative-region-pi-character.md).
+  Open orbits make these available at every point.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1317,6 +1372,9 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/netw
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/diagonal-and-dense-sets.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/star-finite-covers.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-path-covers.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/strategy-closures-and-h-spaces.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/alpha-network-limits.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-orbit-bounds.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
