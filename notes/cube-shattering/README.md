@@ -1,0 +1,373 @@
+# Cube shattering
+
+A strong cube fixes some properties so that **every** choice of the others
+satisfies the full SAT theory. We look for cubes with as many free properties
+as possible, then try to prove missing implications that rule out at least
+half the assignments in a cube.
+
+All experiments use all 305 properties. Every count is an external
+computation on the Lean-verified implications and clauses induced by
+characterisations. A surviving assignment still needs a topological witness.
+
+## The first 45 implications together
+
+Adding the 45 implications to the same baseline, `6e90a6575`, reduces
+the maximum dimension from **44 to 43**. The exact ZFC counts before
+operator reductions are as follows.
+
+| Quantity | Before | After |
+| --- | ---: | ---: |
+| Clauses | 19,812 | 19,857 |
+| Full profiles | 43,448,424,228,365,754,661 | 34,288,459,336,299,655,162 |
+| Profiles in the union of the original maxima | 9,643,575,969,054,720 | 3,374,623,752,192,000 |
+| Number of cubes of maximum dimension | 15,040 | 14,400 |
+
+This removes **21.08%** of all profiles and **65.01%** of the union of
+the old maxima, counting overlaps once. All 15,040 cubes lose assignments,
+and 12,640 lose at least half. The largest subcube surviving inside any
+of them has dimension 42. No old maximum contains a new maximum.
+
+Each implication rules out a profile admitted by the original theory.
+Of the 45 implications, 42 still do so when the other 44 are assumed.
+Two overlaps are explained [below](#elementary-exclusions). The third
+is the countable network conclusion for a connected core-compact
+meta-Lindelöf space with a σ-locally finite network. The network gives
+[para-Lindelöfness](../../content/theorems/core-compact-network-meta-lindelof-implies-para-lindelof.md),
+then [Lindelöfness](../../content/theorems/connected-core-compact-para-lindelof-implies-lindelof.md),
+so each locally finite layer of nonempty sets is countable.
+
+The experiments below used successive versions of the library. Their
+percentages describe different baselines and cannot be added.
+
+## The first cube
+
+In [the saved assignment](cube.json), 30 properties are true, 46 are free
+and the other 229 are false. Every one of the 3,568 unconditional clauses
+already has a true literal among those fixed. This is stronger than a
+free projection, as investigated in [PR #1017](https://github.com/DRMacIver/topology-by-example/pull/1017).
+Here the same 259 choices work for every completion.
+
+Two independent calculations give the surviving fraction.
+
+* The space is weakly locally compact and meta-Lindelöf, but fails to be
+  para-Lindelöf. A [σ-locally finite network would make it para-Lindelöf](../../content/theorems/weakly-locally-compact-network-meta-lindelof-implies-para-lindelof.md).
+  Indeed, a compact neighbourhood has a countable dense subset that meets
+  every open set meeting the neighbourhood. Thus a point-countable open
+  refinement is locally countable. The network property must be false,
+  leaving **one half**.
+* The space is connected and has more than one point. An isolated point
+  rules out both [injective path connectedness](../../content/theorems/injectively-path-connected-isolated-implies-subsingleton.md)
+  and [its local form](../../content/theorems/connected-locally-injectively-path-connected-isolated-implies-subsingleton.md).
+  Its inverse image under an injective path starting there would be the
+  non-open singleton $\{0\}$. In the local case every other point has a
+  neighbourhood missing the isolated point, making that singleton clopen.
+  Of the eight triples, four survive without an isolated point and one
+  with an isolated point. This leaves **five eighths**.
+
+Consequently $5/16$ of the cube survives, or **21,990,232,555,520** out
+of **70,368,744,177,664**. Fixing both the network and the isolated point
+properties false gives a surviving 44-dimensional subcube.
+
+The fourth implication matters on other maxima. A
+[$k_1$-space with a σ-locally finite network has countable tightness](../../content/theorems/k1-space-network-implies-countable-tightness.md).
+Each compact subspace has a countable network and hence countable tightness.
+Testing closedness on compact subspaces transfers the result to the whole
+space. On the first cube this gives no further reduction once the network
+property is false.
+
+The Lean proofs are in [CompactNetworkTests](../../lean/TopologyByExample/Theorems/CompactNetworkTests.lean)
+and [IsolatedInjectivePaths](../../lean/TopologyByExample/Theorems/IsolatedInjectivePaths.lean).
+The global path argument uses an existing lemma about nonempty open sets
+in a nontrivial injectively path connected space.
+
+## All original maxima
+
+The 7,680 cubes have distinct sets of free coordinates. Exactly 32
+coordinates are free throughout. The four implications involve eleven
+coordinates whose possible states across the maxima have a short description.
+
+| State | Properties |
+| --- | --- |
+| True | Connected, $k_1$ |
+| False | Para-Lindelöf, at most one point |
+| Free | Countable tightness, injectively path connected, locally injectively path connected |
+| True or free | Has an isolated point, has a σ-locally finite network, weakly locally compact, meta-Lindelöf |
+
+All 16 patterns in the last line occur. The least restrictive case
+leaves all four choices free. The path fraction is then $5/8$. Without
+the network the other implications impose no restriction. With the network,
+countable tightness is compulsory and at most one of weak local compactness
+and the meta-Lindelöf property can hold. The fraction left on these four
+coordinates is $1/2 + (1/2)(1/2)(3/4) = 11/16$. Fixing any of the four
+optional properties true can only decrease the fraction, since changing
+one of them from true to false preserves these restrictions. Thus **every
+maximum cube loses at least $73/128$**. In 960 cubes the three hypotheses
+of the para-Lindelöf implication are fixed true, eliminating the entire cube.
+
+The union falls from **22,543,424,343,244,800** to **5,635,856,085,811,200**
+different assignments. The count takes overlaps into account.
+
+## Repeat after more theorems landed
+
+The theory on `c10162590` already has maximum dimension **44**. The first
+optimum found in this run loses 37.5%. Choosing a tied optimum
+[with an isolated point](cube-c10162590.json) leaves both path properties
+free and forces both false after the proofs. This removes **75%** of the
+assignments, leaving $2^{42}$.
+
+All 15,040 maxima here have the network property fixed false. The path
+properties remain free in all of them. Of these cubes, 6,560 have an
+isolated point fixed true, 6,560 leave it free and 1,920 fix it false.
+The last group survives intact, so the maximum is still 44. Counting
+overlaps once, the union falls from 9,643,575,969,054,720 to
+5,604,545,774,223,360 assignments, a reduction of **41.88%**.
+This comparison measures the same four implications against a different
+baseline. The reductions cannot be added.
+
+## Effect across all profiles
+
+The following are exact model counts for the full CNFs, before any
+reductions by operators. The second row adds all 37 conditional clauses
+to the original theory. It tests whether a complete profile survives
+each axiom context separately, without asserting joint consistency of
+the axioms. There are no hidden property coordinates in this comparison.
+
+| Baseline | Maximum before → after | Profiles before | Profiles after | Removed |
+| --- | ---: | ---: | ---: | ---: |
+| `915699505`, ZFC | 46 → 44 | 95,721,372,733,945,895,732 | 80,372,940,522,081,924,544 | 16.03% |
+| `915699505`, all contexts | 45 → 44 | 39,104,803,159,504,339,589 | 32,760,054,875,645,157,115 | 16.22% |
+| `c10162590`, ZFC | 44 → 44 | 43,946,855,888,203,412,361 | 37,757,624,989,422,883,037 | 14.08% |
+
+On the first baseline the union of maximum cubes accounts for only
+0.024% of the theory. Nearly all the excluded assignments therefore
+lie outside that union. The value of a maximum cube in this experiment
+was to expose missing implications that apply much more widely.
+
+## Elementary exclusions
+
+Starting from `0fdca3478`, which already includes the four implications
+above, we tested twenty more implications. For each one the original SAT
+theory admitted a profile satisfying the hypotheses and denying the
+conclusion. Eighteen still pass this test when the other nineteen are
+added. The two overlaps have short explanations.
+
+* In a T₀ space a focal point is closed, and the space is ultraconnected.
+  Thus the [fixed-point result for closed points](../../content/theorems/ultraconnected-closed-point-implies-homeomorphism-fixed-point.md)
+  also covers focal points.
+* In the [countable $\pi$-weight result](../../content/theorems/locally-countable-baire-td-ccc-implies-countable-pi-weight.md),
+  the countable chain condition gives weak Lindelöfness. Local countability
+  then gives [separability](../../content/theorems/weakly-lindelof-locally-countable-implies-separable.md).
+  Together with [countable $\pi$-character](../../content/theorems/locally-countable-baire-td-implies-countable-pi-character.md)
+  this suffices. Take the union of local $\pi$-bases at a countable dense set.
+
+The first nine concern the two local injective path implications, a
+generic point in a $T_D$ space, a one-element $\pi$-base, four fixed-point
+criteria and the [$d$-space criterion](../../content/theorems/t0-torsion-finitely-many-orbits-implies-d-space.md).
+The other eleven use the same arguments for closed points, isolated
+points in Baire spaces, separable neighbourhoods and countable networks.
+The table counts all ZFC profiles before operator reductions.
+
+| Theory | Clauses | Profiles | Removed from baseline |
+| --- | ---: | ---: | ---: |
+| Baseline | 18,868 | 37,757,624,989,422,883,037 | — |
+| First nine | 18,877 | 36,932,724,067,973,671,357 | 2.18% |
+| All twenty | 18,888 | 35,559,684,155,558,156,614 | 5.82% |
+
+Only the $d$-space criterion cuts any of the 1,920 maximum cubes.
+All fix T₀ true. In 960 cubes the torsion, finitely many orbits and
+$d$-space properties are free. The combination of the first two with
+the negation of the third is impossible, removing one eighth of each
+cube. The other 960 fix finitely many orbits false and survive intact,
+so the maximum dimension remains 44.
+
+Counting overlaps once, the union drops from 2,504,824,927,027,200 to
+2,296,089,516,441,600 profiles, a loss of exactly one twelfth.
+The eleven follow-up implications leave that union unchanged but exclude
+another 1,373,039,912,415,514,743 profiles elsewhere.
+
+## Shattering the remaining 44-dimensional cubes
+
+On `26f2d88f3`, after eleven further implications, the 18,899 ZFC clauses
+admit 960 maximum cubes. We chose [one with para-Lindelöfness free](cube-26f2d88f3.json).
+Its 24 positive and 237 negative literals already satisfy every clause.
+The space is connected, T₀ and submetacompact. It is neither Lindelöf
+nor locally relatively compact.
+
+Ten implications reduce to just four constraints on this cube.
+
+* [Connected core-compact para-Lindelöf spaces are Lindelöf](../../content/theorems/connected-core-compact-para-lindelof-implies-lindelof.md).
+  Take a locally countable refinement by nonempty open sets way below
+  members of the original cover. Each meets only countably many others.
+  Since the intersection graph is connected, the refinement is countable.
+  Thus core-compactness rules out para-Lindelöfness here.
+* [Pseudonormality and core-compactness give local relative compactness](../../content/theorems/core-compact-pseudonormal-t0-submetacompact-implies-locally-relatively-compact.md)
+  under the fixed hypotheses. Each point specialises to a closed point,
+  where one can shrink an open neighbourhood to one with compact closure.
+  Thus core-compactness also rules out pseudonormality.
+* [Pseudonormality makes local injective path connectedness imply its global form](../../content/theorems/pseudonormal-t0-submetacompact-connected-locally-injectively-path-connected-implies-injectively-path-connected.md)
+  here. The key to splicing paths is that the pairs of points with
+  intersecting closures form a closed subset of the square. To see this,
+  separate a closed specialisation of the first point from the closure
+  of the second, then a closed specialisation of the second from the
+  closure of the first neighbourhood.
+* [Semiregularity and density at most the continuum force cardinality below every measurable cardinal](../../content/theorems/t0-semiregular-density-at-most-c-implies-below-measurable.md).
+  The regular opens distinguish points and are determined by their traces
+  on a dense set. The bound follows by taking power sets twice.
+
+On the first five coordinates, core-compactness leaves four choices
+for the two path properties and forces both other properties false.
+Without core-compactness there are eight choices when pseudonormality
+fails and six when it holds. The last constraint independently allows
+seven of eight triples. Thus the surviving fraction is
+$(4+8+6)/32\cdot 7/8=63/128$. This excludes **8,933,531,975,680**
+of $2^{44}$ assignments, or **50.78125%**.
+
+The first, third and fourth constraints use disjoint coordinates, so a
+surviving subcube must fix at least three more properties. Fixing
+core-compactness, pseudonormality and semiregularity false suffices.
+The fixed assignment therefore still has SAT extensions. Whether any
+of them is realised by a space remains open in this experiment.
+
+The other implications use the same arguments with alternative sources
+of closed points or regular open sets. All ten are individually necessary
+in the full theory, as witnessed by SAT assignments violating each one
+while satisfying the other nine and all the old clauses.
+
+| Former maxima | Fraction left in each | Largest subcube left |
+| ---: | ---: | ---: |
+| 240 | $63/128$ | 41 |
+| 480 | $77/128$ | 42 |
+| 240 | $637/1024$ | 42 |
+
+The maximum dimension is now **43**, so no current maximum is contained
+in any of the old maxima. Counting overlaps once, their union falls from
+1,669,883,284,684,800 to 945,180,031,057,920 profiles, a loss of **43.40%**.
+Across all 305 properties the full ZFC count before operator reductions
+falls from 35,381,245,975,625,434,334 to 34,751,598,602,649,724,520,
+a loss of **629,647,372,975,709,814** profiles (**1.78%**).
+
+## Scott topology and finite orbits
+
+Starting from `b3c84db49`, [nineteen implications](scott-and-orbits.txt)
+reduce the maximum dimension from **43 to 42**. Every one of the 14,400
+former maxima is cut. In 8,640 of them, including the
+[saved cube](cube-b3c84db49.json), the Scott topology is free. The other
+5,760 fix it false.
+
+Each of the 14,400 cubes describes a connected submetacompact space which
+is neither compact nor sequential. It is not ultraconnected and its
+topology is neither Alexandrov nor a partition topology. Of the 26
+properties free in all these cubes, only seven are needed, together
+with the Scott coordinate, to account for the entire effect of the batch.
+
+* [An abelian homeomorphism group, finitely many orbits and limit point compactness would imply compactness](../../content/theorems/abelian-finite-orbits-submetacompact-limit-point-compact-implies-compact.md).
+  Swapping two indistinguishable points commutes with every homeomorphism,
+  so such a pair is an entire orbit. This leaves only finitely many
+  points with an indistinguishable partner. Submetacompactness makes
+  singleton closures compact, so every point specialises to one of these
+  exceptions or to a closed point. A countable cover with no finite
+  subcover would then give an infinite set of closed points without a
+  limit point.
+* With the Scott topology, [$R_0$ would give a partition topology](../../content/theorems/r0-scott-implies-partition-topology.md),
+  [countable tightness would give sequentiality](../../content/theorems/countable-tightness-scott-implies-sequential.md)
+  and [subparacompactness would give ultraconnectedness](../../content/theorems/scott-connected-subparacompact-implies-ultraconnected.md).
+  Also, [torsion of the homeomorphism group together with finitely many orbits would give an Alexandrov topology](../../content/theorems/scott-torsion-finitely-many-orbits-implies-alexandrov.md).
+
+With Scott false, the first restriction leaves 112 of 128 choices.
+With Scott true, $R_0$, countable tightness and subparacompactness are
+forced false. Infinitely many orbits then allow eight choices on the
+other three coordinates. Finitely many orbits force torsion false and
+allow three choices for the abelian and limit point compact properties.
+Thus **123 of 256** choices survive when Scott is free. This rules out
+4,569,845,202,944 of the $2^{43}$ assignments in each such cube.
+
+| Former maxima | Fraction left in each | Largest subcube left |
+| ---: | ---: | ---: |
+| 8,640 | $123/256$ | 41 |
+| 5,760 | $7/8$ | 42 |
+
+Fixing Scott and finitely many orbits false suffices in both cases.
+When Scott is free, losing two dimensions is unavoidable since the
+first restriction and the one involving Scott and $R_0$ have disjoint
+coordinates. No fixed background has been ruled out in its entirety.
+
+Counting overlaps once, the union falls from 9,935,805,543,874,560
+to 6,453,837,976,043,520 assignments (**35.04%** removed). Across
+all 305 properties the ZFC count before operator reductions falls from
+34,288,459,336,299,655,162 to 31,932,806,390,334,081,940 (**6.87%**
+removed). Each implication excludes a profile admitted by the baseline.
+Fifteen still do so in the presence of the other eighteen.
+
+## How to repeat the experiment
+
+Run from the repository root.
+
+```sh
+uv run python notes/cube-shattering/search.py
+uv run python notes/cube-shattering/search.py --combined --census
+uv run python notes/cube-shattering/search.py --replay
+uv run python notes/cube-shattering/search.py --census
+uv run python notes/cube-shattering/search.py --census --all-contexts
+uv run python notes/cube-shattering/search.py --elementary --census
+uv run python notes/cube-shattering/search.py --shatter-44 --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/scott-and-orbits.txt --census
+```
+
+The default prints one maximum cube for the current checkout. Add
+`--save-maxima work/maxima.jsonl` with a fresh file name to record every
+current maximum, one JSON object per line. Unlisted properties are false.
+`--batch` takes a list of implication IDs to remove and restore. The
+Scott and orbits comparison uses the 19,876-clause theory and a baseline
+with fingerprint
+`b6b978742583a1cd140edfff62163ca19f73383632e848185fcec190aa24d0fa`.
+
+Use `--combined --census` with the content at `77d1e3dbf` for the combined
+result. It removes all 45 records in memory and restores them together.
+The baseline fingerprint is
+`b705da9ea212c050516780b58af04f130f548d55a96eb344b3715e99d3f8e643`.
+Add `--patterns` to see each pattern of affected coordinates.
+
+The original `--replay` mode
+removes the four records in memory, recomputes the induced clauses, and
+measures the effect of restoring the records. It prints the baseline
+fingerprint and checks the corresponding saved cube when it recognises
+the input. Use the content at `3fa5d5fbd` for the first comparison and the
+content at `c10162590` with the four records added for the second. The
+script uses the checkout's own loader. Use `--elementary` with the content
+at `6f2288a14` to remove and restore the twenty follow-up implications
+instead. Its baseline fingerprint is
+`fc28cd9424aee05d5a15a71f8fbd3d3c4f48a44ef8537e16bda45f6c37b0cd3f`.
+Use `--shatter-44` with the content at `fe03a41cf`. The baseline
+fingerprint is
+`c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0`.
+
+The solver introduces two selectors per property, fixing it true or
+fixing it false. At most one may be selected. Each non-tautological
+clause must have a selected literal, since otherwise its free literals
+can all be falsified at once. Conversely this condition suffices.
+RC2 minimises the number of selected literals. Each reported cube is
+checked directly against every input clause.
+
+Replay blocks successive patterns of fixed and free choices on the
+properties in the selected clauses until the optimum worsens or the search is
+exhausted. It counts the remaining assignments by enumerating only the
+affected free bits. The census blocks whole cubes instead. It also
+minimises the number of additional fixed literals needed to satisfy the
+new clauses inside each surviving pattern. To count
+their union, start with the literals common to all of them and subtract
+the count satisfying the negation of every cube. Repeat with the
+extra clauses imposed in both counts.
+
+For the global counts use the optional exact counter, as in the bounds
+workflow. Add `--combined` for all 45 implications together,
+`--all-contexts` for the conditional comparison or
+`--elementary` for the three counts in the elementary exclusions table.
+
+```sh
+PYTHONPATH=src uv run --no-project --python 3.13 --with pyganak --with python-sat \
+  --with pyyaml --with jinja2 --with markdown --with latex2mathml \
+  python notes/cube-shattering/search.py --global-count
+```
+
+This note was written by Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.

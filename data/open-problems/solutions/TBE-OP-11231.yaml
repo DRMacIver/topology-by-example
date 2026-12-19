@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11231
+resolution: proved
+date: "2026-12-18"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.projectionEdgeGlobal
+notes: >-
+  Refine the topology of the rigid square at one corner by allowing
+  neighbourhoods there to omit the rest of the left edge. This is the
+  unique point without a base of regular open neighbourhoods. Every
+  homeomorphism fixes it and acts trivially on its complement.
+  The connected complement of the corner remains dense.
+  Hausdorffness allows paths to be replaced by embedded arcs.
+points: 10

@@ -1,0 +1,19 @@
+id: 2026-12-18-drmaciver-characterisations
+date: "2026-12-18"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity / Codex"
+model: "Gemini 4 Neon / GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-codes
+head_snapshot: 2026-12-18-2113-c10162590
+delta_bits_mature: 0.152291
+delta_bits_cooldown: 0.0
+points: 456
+pr: 1002
+commit: c10162590
+notes: >-
+  Small and countable spaces, scattered and biconnected examples, and
+  characterisations of ordered spaces, curves and manifolds. The comparison
+  starts at the last snapshot on the incoming branch, so it includes the
+  intervening work on main as well as the characterisations merged in #1002.

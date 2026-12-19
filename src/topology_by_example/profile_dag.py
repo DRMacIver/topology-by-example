@@ -49,7 +49,9 @@ from pysat.solvers import Solver
 
 from .content import (
     Content,
+    ProfileFamily,
     Theorem,
+    consistency_covered,
     induced_clauses,
     space_requirements,
     space_row,
@@ -98,6 +100,68 @@ def exact_model_count(
         return int(cnt.count()), "pyganak"
     n, _stats = _fallback_count_models(clauses, nvars, sampling_set)
     return int(n), "modelcount"
+
+
+def count_profile_family(family: ProfileFamily, target_props: Iterable[str],
+                         assume: str | None = None) -> int:
+    """Count distinct unions projected to the requested coordinates, including the empty union.
+
+    The auxiliary bit for a generator says that *all* its projected changes
+    are present. It is determined by the output. Requiring every changed
+    bit to be covered counts outputs once even with redundant generators.
+    Properties outside the family need no values for this lower bound.
+    """
+    requested = set(target_props)
+    labels = {i for i, (p, _) in enumerate(family.initial, 1) if p in requested}
+    terms = {tuple(sorted(labels.intersection(g.changes))) for g in family.active(assume)}
+    terms.discard(())
+    active = sorted({i for term in terms for i in term})
+    if not active:
+        return 1
+    var = {label: i for i, label in enumerate(active, 1)}
+    covers = {i: [] for i in active}
+    clauses: list[Clause] = []
+    for bit, term in enumerate(sorted(terms), len(var) + 1):
+        for i in term:
+            covers[i].append(bit)
+            clauses.append((-bit, var[i]))
+        clauses.append((bit, *(-var[i] for i in term)))
+    clauses.extend((-var[i], *covers[i]) for i in active)
+    return exact_model_count(len(var) + len(terms), clauses)[0]
+
+
+def _family_guards(c: Content, family: ProfileFamily) -> list[str]:
+    guards = sorted({g.axiom for g in family.generators if g.axiom})
+    return [guard for guard in guards if consistency_covered(c, [guard])]
+
+
+def profile_family_counts(c: Content, target_props: Sequence[str]) -> dict[str, dict[str, int]]:
+    """Each conditional count uses one consistent hypothesis throughout."""
+    results = {}
+    for fid, family in c.profile_families.items():
+        counts = {"zfc": count_profile_family(family, target_props)}
+        for guard in _family_guards(c, family):
+            counts[guard] = count_profile_family(family, target_props, guard)
+        results[fid] = counts
+    return results
+
+
+def family_witness(family: ProfileFamily, requested: Mapping[str, bool],
+                   assume: str | None = None) -> tuple[str, ...] | None:
+    """Return the proved inputs for an exact or partial request, or None if unavailable."""
+    if not requested.keys() <= dict(family.initial).keys():
+        return None
+    keep, change = set(), set()
+    for i, (pid, initial) in enumerate(family.initial, 1):
+        if pid in requested:
+            (keep if requested[pid] == initial else change).add(i)
+    # The largest permitted union covers the request iff any union does.
+    selected = []
+    for g in family.active(assume):
+        if keep.isdisjoint(g.changes) and not change.isdisjoint(g.changes):
+            selected.append(g.lean)
+            change.difference_update(g.changes)
+    return None if change else tuple(selected)
 
 
 # ---------------------------------------------------------------------------
@@ -2566,6 +2630,22 @@ def build_profile_dag(
         binary_ops = [oid for oid in binary_section_ops if oid in eng.operators and eng.operators[oid].arity == 2]
 
         seed_map = dict(zfc_named)
+        conditional_rows = set(cond_named)
+        # Only use complete evidence on the requested and ambient coordinates.
+        # Test the enumerated candidates without expanding the whole family.
+        required = {p.lstrip("~"): not p.startswith("~") for p in amb}
+        for family in c.profile_families.values():
+            if not (set(t_props) | required.keys()) <= dict(family.initial).keys():
+                continue
+            guards = _family_guards(c, family)
+            for row in all_rows:
+                if row in seed_map:
+                    continue
+                request = decode_profile(row, t_props) | required
+                if family_witness(family, request) is not None:
+                    seed_map[row] = family.id
+                elif any(family_witness(family, request, g) is not None for g in guards):
+                    conditional_rows.add(row)
         if include_study_witnesses:
             for sb in _collect_study_witness_bits(c, t_props, amb):
                 seed_map.setdefault(sb, "<study-witness>")
@@ -2576,7 +2656,7 @@ def build_profile_dag(
         # Keep only witnesses that actually belong to the enumerated model set (sanity)
         row_set = set(all_rows)
         witnessed_zfc_in_u = witnessed_zfc & row_set
-        cond_only = (set(cond_named.keys()) & row_set) - witnessed_zfc_in_u
+        cond_only = (conditional_rows & row_set) - witnessed_zfc_in_u
 
         unresolved_rows = tuple(r for r in all_rows if r not in witnessed_zfc_in_u)
         excluded_cons = _check_conditional_exclusions(th, t_props, amb, unresolved_rows)
@@ -2858,7 +2938,15 @@ class GlobalBoundsReport:
     symbolic_reductions: tuple[SymbolicReduction, ...] = ()
     l_closure_zfc: int | None = None
     l_closure_details: dict[str, int] = field(default_factory=dict)
+    family_counts: dict[str, dict[str, int]] = field(default_factory=dict)
     elapsed_seconds: float = 0.0
+
+    def closure_lower_cons(self, extra_zfc: int = 0) -> int | None:
+        """Different proof sources can overlap, so take their best individual bound."""
+        if not self.family_counts:
+            return None
+        return max(extra_zfc, self.l_closure_zfc or 0, self.l_named_complete_cons,
+                   self.l_named_distinct_cons, *(max(c.values()) for c in self.family_counts.values()))
 
     def to_summary_dict(self) -> dict:
         def b(n: int | None) -> float | None:
@@ -2895,6 +2983,7 @@ class GlobalBoundsReport:
                 round(math.log2(eff_u / best_l), 4) if best_l > 0 and eff_u > 0 else None
             ),
             "l_closure_details": dict(self.l_closure_details),
+            "family_counts": self.family_counts,
             "elapsed_seconds": round(self.elapsed_seconds, 3),
         }
 
@@ -2964,6 +3053,7 @@ def assess_global_bounds(
     space_rows: SpaceRowCache | None = None,
     run_symbolic_reductions: bool = True,
     run_unary_and_sum_closure: bool = False,
+    run_profile_families: bool = False,
     closure_cap: int = 500_000,
 ) -> GlobalBoundsReport:
     """Compute exact global #SAT bounds, symbolic SCC reductions, strata, and witness lower bounds."""
@@ -3042,6 +3132,10 @@ def assess_global_bounds(
         if own_engine and eng is not None:
             eng.close()
 
+    families = profile_family_counts(c, t_props) if run_profile_families else {}
+    if families:
+        l_closure = max(l_closure or 0, len(complete_zfc), l_dist_zfc,
+                        *(counts["zfc"] for counts in families.values()))
     return GlobalBoundsReport(
         scope=scope,
         n_props=len(t_props),
@@ -3057,6 +3151,7 @@ def assess_global_bounds(
         symbolic_reductions=tuple(reductions),
         l_closure_zfc=l_closure,
         l_closure_details=closure_details,
+        family_counts=families,
         elapsed_seconds=time.perf_counter() - t0,
     )
 

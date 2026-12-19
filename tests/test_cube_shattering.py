@@ -1,0 +1,71 @@
+"""Check the strong cube search and replay against small truth tables."""
+
+from importlib.util import module_from_spec, spec_from_file_location
+from itertools import product
+from pathlib import Path
+from random import Random
+
+import pytest
+
+spec = spec_from_file_location(
+    "cube_search", Path(__file__).parents[1] / "notes" / "cube-shattering" / "search.py"
+)
+search = module_from_spec(spec)
+spec.loader.exec_module(search)
+
+
+def test_full_projection_does_not_give_a_strong_cube():
+    # Either bit can vary if the other follows it, but neither can vary alone.
+    equality = [(-1, 2), (1, -2)]
+    with pytest.raises(ValueError, match="falsified"):
+        search.check(2, equality, {1})
+    assert sorted(map(sorted, search.maxima(2, equality))) == [[-2, -1], [1, 2]]
+
+
+def test_exclusion_can_kill_the_fixed_assignment():
+    cubes = list(search.maxima(3, [(1, 2)]))
+    assert search.union_count(3, cubes, []) == 6
+    assert search.union_count(3, cubes, [(-1,)]) == 2
+    assert search.surviving_dimension(3, {1}, [(-1,)]) is None
+    assert search.surviving_dimension(3, {2}, [(-1,)]) == 1
+
+
+def test_census_and_replay_against_all_completions():
+    rng = Random(20261218)
+    for n in range(1, 6):
+        def clauses():
+            return [tuple(rng.choice((-i, i)) for i in rng.sample(range(1, n + 1), rng.randint(1, n)))
+                    for _ in range(rng.randrange(8))]
+
+        def assignments(values):
+            return [frozenset(i * v for i, v in enumerate(a, 1) if v)
+                    for a in product(values, repeat=n)]
+
+        rows = assignments((-1, 1))
+        partial = assignments((-1, 0, 1))
+        completions = {f: {row for row in rows if f <= row} for f in partial}
+        for _ in range(12):
+            base, added = clauses(), clauses()
+            models = {row for row in rows if all(row.intersection(c) for c in base)}
+            valid = [f for f in partial if completions[f] <= models]
+            size = min(map(len, valid), default=None)
+            expected = [f for f in valid if len(f) == size]
+            found = list(search.maxima(n, base))
+            assert len(found) == len(expected)
+            assert set(map(frozenset, found)) == set(expected)
+            if not found:
+                continue
+
+            # Blocking a projected pattern has to distinguish fixed false from free.
+            projected = list(search.maxima(n, base, [1]))
+            states = [f.intersection({1, -1}) for f in expected]
+            assert len(projected) == len(set(states))
+            assert {frozenset(f & {1, -1}) for f in projected} == set(states)
+
+            left = {row for row in models if all(row.intersection(c) for c in added)}
+            union = set().union(*(completions[f] for f in expected))
+            assert search.union_count(n, found, added) == len(union & left)
+            for f in expected:
+                assert search.survivors(n, f, added) == len(completions[f] & left)
+                dimensions = [n - len(g) for g in valid if f <= g and completions[g] <= left]
+                assert search.surviving_dimension(n, f, added) == max(dimensions, default=None)
