@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11471
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SierpinskiSelections.triple873
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH a density refinement of a Sierpiński set is regular, Lindelöf
+  and ω-Menger but fails Rothberger. All compact subsets are finite.
