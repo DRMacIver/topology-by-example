@@ -85,7 +85,93 @@ The following properties govern the constructions in the atlas.
     contractible space.
   \item \textbf{Uniform-height cones ($\mathrm{Cone}(X)$).} Every uniform-height cone is
     contractible and reflects rigidity to its base space $X$.
+    The apex has a basis of path connected neighbourhoods given by
+    upper bounds on height. If the cone is homogeneous, it is therefore
+    locally connected. Projecting the open part of positive height
+    onto $X$ shows that $X$ too is locally connected.
+
+    For nonempty $X$, nowhere local compactness is equivalent for $X$
+    and its cone. A compact set with interior in $X$ gives such a set in
+    the cone by taking its product with $[1/2,1]$. Conversely, every
+    nonempty open set in the cone meets a positive height. Intersect
+    a compact set with interior with a closed horizontal slice through
+    such an interior point.
 \end{enumerate}
+
+\section{Cones, fixed points and dimension}
+
+\begin{theorem}
+The uniform-height cone on a totally path disconnected space has the
+fixed-point property.
+\end{theorem}
+\begin{proof}
+Suppose a continuous self-map $f$ moves the apex $v$. Let $\gamma(t)$
+be the point at height $t$ on the spine containing $f(v)$. Write $h$
+for height. The function $h(f(\gamma(t)))-t$ is positive at zero and
+nonpositive at one. Let $s$ be its first zero. Throughout $[0,s]$ the
+path $f\circ\gamma$ lies at positive height, so it projects to a path
+in the base. This projection is constant. Thus $f(\gamma(s))$ is on
+the original spine at height $s$, and $\gamma(s)$ is a fixed point.
+\end{proof}
+
+For example, the Rubin--Schori--Walsh space is totally separated.
+Its cone is a contractible Polish space with the fixed-point property
+which is strongly infinite-dimensional. Indeed, its closed copy of the
+base at height one rules out weak infinite dimension.
+
+\begin{theorem}
+Let $X,Y$ be Polish spaces. If $X$ is $\sigma$-compact and weakly
+infinite-dimensional and $Y$ is countable-dimensional, then
+$X\times Y$ is weakly infinite-dimensional.
+\end{theorem}
+\begin{proof}
+First suppose a metrizable space is covered by countably many weakly
+infinite-dimensional subspaces $S_k$. Given disjoint closed pairs
+$(A_n,B_n)$, divide the indices into infinite blocks $I_k$.
+Enlarge each pair to disjoint closed neighbourhoods $E_n,F_n$.
+For $n\in I_k$ choose disjoint relatively open sets $U_n,V_n$ in
+$S_k$ containing the respective traces of $E_n,F_n$, so that the
+unions $U_n\cup V_n$ for this block cover $S_k$.
+The sets $A_n\cup U_n$ and $B_n\cup V_n$ are separated in the ambient
+space. For instance, $\overline{U_n}$ misses $V_n$ by relative openness
+and misses $B_n$ since $U_n$ avoids $F_n$. Complete normality now gives
+disjoint open neighbourhoods of the two sets. Their unions cover the
+space as $n$ varies, so the associated partitions have empty intersection.
+
+Cover $X$ by countably many compact subspaces $K$ and $Y$ by countably
+many zero-dimensional subspaces $Z$. Each $K$ is closed in $X$.
+By the preceding argument it suffices to treat $K\times Z$.
+Given disjoint closed pairs in this product, fix $z\in Z$ and separate
+their sections by disjoint open pairs in $K$ whose unions cover $K$.
+Finitely many indices suffice for coverage by compactness. For each
+index the chosen pair still contains the corresponding sections in a
+neighbourhood of $z$, since projection onto $Z$ is closed.
+
+Use a disjoint clopen refinement of the resulting neighbourhoods on
+which all the finitely many choices work together. Such refinements
+exist because $Z$ is second countable and zero-dimensional. Take a
+countable clopen refinement and subtract earlier members from each
+member. On each piece keep the finitely many chosen pairs. For each
+unused index refine that piece separately in the same way to obtain
+valid locally constant choices for that index. These choices give
+disjoint open pairs in the product, and the finite choices on each
+piece ensure that their unions cover every fibre.
+\end{proof}
+
+Apply the product theorem to $X\times(0,1]$ and add the apex using
+the countable cover argument. For $\sigma$-compact Polish $X$, the
+cone is weakly infinite-dimensional exactly when $X$ is.
+Countable dimensionality passes both ways for every Polish base,
+by taking products of zero-dimensional pieces in one direction and
+restricting to height one in the other. For a zero-dimensional base
+the cone even has dimension at most one, by the countable closed sum
+theorem applied to the apex and the strips $X\times[1/n,1]$ for $n\ge1$.
+
+In particular, the cone on Pol's compactum is contractible and weakly
+infinite-dimensional but fails to be countable-dimensional. The last
+two properties also hold for its rigid and punctured rigid attachments.
+Each contains the cone and adds only countably many pieces of
+countable-dimensional trees.
 
 \section{Atlas of Landmark Polish Constructions}
 
