@@ -21,6 +21,7 @@ import re
 import select
 import shutil
 import signal
+import sys
 import threading
 import time
 import unicodedata
@@ -6495,6 +6496,8 @@ VALIDATE_ASIDE_MIN_SPACES = 200
 
 #: the collector's first threshold while a build in one process renders (Python's own is 2000)
 RENDER_GC_THRESHOLD = 100_000
+#: how long the rendering thread runs before it gives way to a waiting thread (seconds)
+RENDER_SWITCH_INTERVAL = 0.0005
 
 #: how long a forked process of the model may take before it is given up (seconds); the tasks
 #: take a few seconds each
@@ -6689,6 +6692,11 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                 # them in cycles: the collector looks at them a fraction as often
                 frozen.callback(gc.set_threshold, *gc.get_threshold())
                 gc.set_threshold(RENDER_GC_THRESHOLD, *gc.get_threshold()[1:])
+                # the native renderer's threads ask this process for what they leave to Python
+                # (a few thousand short questions): each waits for this thread to give way, which
+                # by default it does every 5 ms, so their pages would finish long after its own
+                frozen.callback(sys.setswitchinterval, sys.getswitchinterval())
+                sys.setswitchinterval(RENDER_SWITCH_INTERVAL)
                 site.build_pages()
             else:
                 # the workers render while this process renders the native pages and writes the data
