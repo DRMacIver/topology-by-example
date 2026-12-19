@@ -905,6 +905,10 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.HomogeneousBaire
+public import TopologyByExample.Theorems.HomogeneousCuts
+public import TopologyByExample.Theorems.HomogeneousLine
+public import TopologyByExample.Theorems.HomogeneousOrder
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
@@ -1946,6 +1950,7 @@ public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.PolishBaseEmbedding
+public import TopologyByExample.Theorems.PolishCutLine
 public import TopologyByExample.Theorems.PolishPath
 public import TopologyByExample.Theorems.PolishPathOpen
 public import TopologyByExample.Theorems.PolishPathStudy

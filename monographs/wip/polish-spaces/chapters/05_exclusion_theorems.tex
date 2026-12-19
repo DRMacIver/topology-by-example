@@ -596,3 +596,102 @@ basis.
 
 In particular, a path connected Polish space that fails to be locally
 connected cannot support a compatible group operation.
+
+\section{Recognising the line from a cut point}
+
+\begin{theorem}
+A connected homogeneous Polish space with a cut point is homeomorphic to $\R$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be such a space and fix a countable dense subset $D$.
+There are only countably many points whose removal leaves a partition
+into three nonempty open sets. Choose a point of $D$ in each part.
+The resulting triple determines the deleted point $p$. Each part with
+$p$ adjoined is connected, since a separation would extend to one of
+$X$ by putting the other parts on the side containing $p$. For any
+other proposed cut, the two parts missing that cut, together with $p$,
+would therefore keep two of the marked points together.
+
+By homogeneity every point is a cut point. As a nontrivial connected
+Polish space, $X$ has no isolated points and is uncountable by the Baire
+category theorem. Thus no puncture admits a three-part partition.
+The two open sets of any separation of a puncture must themselves be
+connected. Call these the sides at the deleted point. Two sides missing
+a common point are nested or disjoint. Indeed, a side together with its
+endpoint is connected and stays on one side of any cut that it misses.
+
+\emph{Separating pairs.}
+Suppose some pair cannot be separated by a third point. By homogeneity
+each $p$ has such a partner $q$. Label the sides at $p$ by $L,R$ and
+those at $q$ by $A,B$, with $q\in R$ and $p\in A$. Choose
+$a,b,c\in D$ in $L,R\cap A,B$ respectively. The middle choice is
+possible since $p$ is in the closure of $R$. Also $L\subseteq A$ and
+$B\subseteq R$. Again the triple determines $p$. For another candidate
+$p'$ the corresponding $R'$ contains $b,c$, so it contains $q$ by
+connectedness. If $p'\in R$, then $L\cup\{p\}$ lies on the side of
+$p'$ containing $a$. This separates $p$ from $q$. Hence $p'\notin R$
+and likewise $p\notin R'$. But then $R'$ is connected, misses $p$
+and contains $c$, so $R'\subseteq R$, and likewise $R\subseteq R'$.
+Their common boundary is both $\{p\}$ and $\{p'\}$. Thus the assignment
+of triples to points is injective, contradicting uncountability.
+
+\emph{Separating triples.}
+Fix $p$. Call a side far from $p$ if the opposite side contains $p$.
+Every point other than $p$ lies in a far side by the preceding argument.
+The union of all far sides containing a fixed $a\ne p$ is clopen in
+$X\setminus\{p\}$ by nesting. It follows that two points on the same side
+at $p$ lie together in some far side.
+
+Suppose no member of a triple of distinct points $a,b,c$ separates the
+other two. At every point $p$ some side contains two of the triple.
+By the preceding paragraph $p$ has an open side neighbourhood with two
+of the triple on the opposite side. The union of all sides containing
+$a$ with $b,c$ on the opposite side is open, contains $a$, and excludes
+$b$. For a point outside this union take the side neighbourhood just
+obtained. It misses $a$ and shares an omitted point with each side in the union.
+Nesting therefore makes it disjoint from the union. This contradicts
+connectedness.
+
+\emph{The order.}
+Choose left and right at a fixed origin. At any other point call the
+side containing the origin the right side if the point lies to the left
+of the origin, and the left side otherwise. Two distinct points on the same
+side of the origin are comparable by which one separates the other
+from the origin. Points on opposite sides are separated by the origin.
+Nesting gives transitivity, so these choices give a linear order with
+the prescribed open rays. The order topology is coarser. It is connected
+and separable, and every homeomorphism of $X$ still acts by homeomorphisms
+since it carries sides to sides. Thus the ordered space is homogeneous
+and hence homeomorphic to $\R$ by the classification of connected
+separable ordered spaces.
+
+\emph{Equality of topologies.}
+Write $f\colon X\to\R$ for the resulting continuous bijection. For a set
+$E\subseteq\R$ write $Q(E)$ for the union of open intervals on which
+$E$ is comeagre. If $E$ has the Baire property then $E\setminus Q(E)$
+is meagre. For each open $U\subseteq X$, the image $f(U)$ is analytic
+and has the Baire property. Taking $U$ in a countable base, choose
+$f(x)$ outside the union of these meagre exceptions. Thus $f(x)$ belongs
+to $Q(f(U))$ for every open neighbourhood $U$ of $x$. Homogeneity and
+preservation of sides transport this assertion to every point.
+
+Take an open neighbourhood $W$ of $x$ whose closure lies in $U$.
+The open neighbourhood $Q(f(W))$ of $f(x)$ misses
+$Q(f(X\setminus\overline W))$, since the two images are disjoint
+and cannot both be comeagre on a nonempty interval. It follows that
+$Q(f(W))\subseteq f(\overline W)\subseteq f(U)$. Hence $f$ is open.
+\end{proof}
+
+\begin{corollary}
+Every connected countable dense homogeneous Polish space is strongly
+$2$-homogeneous and hence bihomogeneous.
+\end{corollary}
+
+\begin{proof}
+The homeomorphism orbits are open, so in the nonempty case the space is
+homogeneous. If it has a cut point, apply the theorem and use affine maps
+on the line. Otherwise, after moving the first point to its target, the
+stabiliser of that target is transitive on the connected puncture and
+can move the second point as prescribed.
+\end{proof}
