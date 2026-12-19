@@ -856,6 +856,7 @@ public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteDenseCovers
+public import TopologyByExample.Theorems.GDeltaRadial
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
@@ -864,6 +865,7 @@ public import TopologyByExample.Theorems.NetworkSequences
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.OpenOrbitCompactGames
 public import TopologyByExample.Theorems.OpenOrbitStrategies
+public import TopologyByExample.Theorems.OrbitMinima
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
@@ -1736,6 +1738,7 @@ public import TopologyByExample.Theorems.StrategicHemicompact
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
+public import TopologyByExample.Theorems.WFiltered
 public import TopologyByExample.Theorems.WeakBaseLimits
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
