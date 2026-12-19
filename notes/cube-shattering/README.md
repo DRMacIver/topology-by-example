@@ -431,6 +431,40 @@ Fixing pseudocompactness and local connectedness false leaves a
 | Union of the original maxima | 25,721,691,552,350,208 | 23,795,917,136,068,608 | 7.49% |
 | Full profiles before operator reductions | 19,556,704,724,427,527,952 | 18,173,060,635,509,546,824 | 7.08% |
 
+## Path components and countable dispersion sets
+
+At `c0d24a887` the theory also incorporates 60 intervening ZFC clauses
+from main. These cut 14,816 of the preceding 295,116 maxima. The
+remaining **280,300** are the starting point for this comparison.
+
+In the [saved cube](cube-c0d24a887.json) the space is path-connected
+and meta-Lindelöf but fails to be Lindelöf. A countable dispersion set
+[would force Lindelöfness](../../content/theorems/path-connected-has-countable-dispersion-set-meta-lindelof-implies-lindelof.md).
+Indeed, add a representative of each path component to the dispersion
+set. Every point outside the closure of the enlarged set specialises
+to one of its members. Otherwise the point would be closed and every
+path starting there would be constant. Taking the stars of the enlarged
+set in a point-countable open refinement now yields a countable cover.
+
+The same proof works for countably many path components. Either finite
+generation of integral homology or vanishing Euler characteristic as
+defined here gives finitely many, by looking at degree zero. The
+[twelve implications](path-dispersion.txt) also bound the extent in
+collectionwise Hausdorff spaces, give separability under $R_0$, and
+give weak Lindelöfness without extra hypotheses.
+
+On the saved cube the only change is to force the absence of a
+countable dispersion set. Exactly **1,099,511,627,776** assignments
+remain. In all, **9,840** maxima lose half their assignments and
+59,040 more lose a smaller fraction. None loses its entire background.
+Each affected cube retains a 40-dimensional face. The **211,420**
+untouched cubes are exactly the new maxima.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 20,455,635,371,950,080 | 18,132,945,680,203,776 | 11.35% |
+| Full profiles before operator reductions | 15,610,909,048,862,943,232 | 15,176,397,443,344,811,418 | 2.78% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -447,6 +481,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/scot
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/coherence-and-cuts.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/relative-compactness.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-points.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/path-dispersion.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -488,6 +523,10 @@ and baseline fingerprint
 The closed points comparison uses the 19,930-clause theory and baseline
 fingerprint
 `4ca157e7c282bb47d967742c0a30569af761a7ba2a4699334e346fc364e4dc83`.
+
+The path components comparison uses the 20,002-clause theory and
+baseline fingerprint
+`5f03f9681b5d9c0ecf6b828c0f60c6c0b43d192e678e497e49118409af68e92d`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
