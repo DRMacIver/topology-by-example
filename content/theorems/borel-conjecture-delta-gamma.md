@@ -2,12 +2,13 @@
 name: Borel’s conjecture makes every Tychonoff δ-space a γ-space
 kind: general
 status: lean
+axioms: [borel-conjecture]
 lean: TopologyByExample.SelectionPrinciples.GerlitsNagyDelta.gerlitsNagy_of_borelConjecture
 concerns: {properties: [tychonoff-space, omega-lindelof]}
 ---
 ## Statement
 
-If [Borel’s conjecture](borel-conjecture-delta-images.md) holds,
+If [Borel’s conjecture](../axioms/borel-conjecture.md) holds,
 every [Tychonoff](../properties/tychonoff-space.md) space $X$ with
 the [$\delta$ property](delta-cover-by-finite-tests.md) satisfies
 [$S_1(\Omega,\Gamma)$](gamma-cover-diagonal-selection.md).

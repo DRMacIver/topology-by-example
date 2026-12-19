@@ -2,12 +2,13 @@
 name: Borel’s conjecture and metrizable images of δ-spaces
 kind: general
 status: lean
+axioms: [borel-conjecture]
 lean: TopologyByExample.SelectionPrinciples.GerlitsNagyDelta.countable_range
 concerns: {properties: [metrizable, countable]}
 ---
 ## Statement
 
-*Borel’s conjecture* asserts that every subset of the real line of
+[Borel’s conjecture](../axioms/borel-conjecture.md) asserts that every subset of the real line of
 [strong measure zero](delta-strong-measure-zero.md) is countable.
 
 If Borel’s conjecture holds, every continuous map from a space with
