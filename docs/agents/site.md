@@ -99,9 +99,10 @@ append, as in the serial build.
   the template against it, and add it to `VIEW_TEMPLATES`.
 - *Markdown bodies.* `Renderer.body` converts with `_query.markdown_links` (a port of the subset
   of Python-Markdown the content uses, links included; the Python resolver still decides each
-  target) and falls back to Python-Markdown for anything else (about one body in eight: lists,
-  tables, raw HTML). `extract_math` is native too. `tests/test_native_site.py` compares each
-  with its Python reference on random inputs.
+  target), tight bulleted and numbered lists included, and falls back to Python-Markdown for
+  anything else (about one body in seventy: nested or loose lists, tables, raw HTML).
+  `extract_math` is native too. `tests/test_native_site.py` compares each with its Python
+  reference on random inputs.
 
 Pure `Site` helpers that the pages call hundreds of thousands of times (`name`, `plain`,
 plain `link`s, `value_html`, fixed-subject `predicate`s, `filter_text`, the `reason` of a step
@@ -111,6 +112,33 @@ about the space itself) are remembered per rendering process (`_memo`). A helper
 A content of `VALIDATE_ASIDE_MIN_SPACES` spaces or more is validated in a forked process while
 the model is computed (`_validate_aside`); a failure of either reports the validation problems
 first, as before.
+
+**Forked parts of the model.** In the same builds (`Site(..., aside=True)`) the model computes its
+independent parts in forked processes (`_aside`: fork, pickle the result back; a part whose
+process fails is computed in the parent, which then fails with its error): every study's
+combinations and views (`_studies_aside`; `_STUDY_STATE` lists what it sets), the cardinal tables,
+and the rows under each axiom (`content.derived_case_table`, `CASE_PROCESSES` processes, adopted
+with `adopt_derived_cases`), while the parent derives the rows in ZFC and then loads the Lean
+library (the `meanwhile` of `_compute`: work the other processes do not read). A part may be moved
+to a process only if nothing computed before it joins reads what it sets. A build with `jobs=1`
+(the test suite's) computes everything in order in one process.
+
+**Hot loops outside the templates.** The loops that make most of a large page are `Site` methods
+returning the finished HTML, not template loops: `row_table_rows`, `cell_section_open` and
+`derived_step_html` (a space's table and derivations), `property_column_rows` (a property's
+column). Their markup is part of the page: change it there, and keep the output of a cold build
+the same unless the change is meant.
+
+**The check.** Each page is scanned as it is written (`check.scan_text`: the Rust scanner, with
+`html.parser` as the reference and the fallback), and its links are kept packed in one string
+(`check.Links`: the real site has seven million). `check_output` then resolves them in Rust
+(`_query.check_links`; the Python loop of `_check_site` is its reference and still words every
+problem it reports). `tests/test_site_scan.py` compares each with its reference on random inputs.
+
+**Where the time goes.** `TBX_SITE_TIMING=1` prints the seconds each phase of a build takes
+(load, model, render, write, check). On four cores a cold build of the real site takes about a
+minute (measured 2026-12-19: load 5 s, model 21 s, render 31 s, check 2 s); rendering the space,
+theorem and property pages through Jinja is most of what remains.
 
 **Memory.** Building the `Site` for the real content takes about 2.3 GB (measured 2026-12-19), and
 each spawned render worker holds a copy. What keeps it there:
