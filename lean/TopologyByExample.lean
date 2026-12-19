@@ -2022,7 +2022,9 @@ public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenTraces
 public import TopologyByExample.Theorems.OrbitCoverBounds
+public import TopologyByExample.Theorems.OrbitCutPoint
 public import TopologyByExample.Theorems.OrbitHeight
+public import TopologyByExample.Theorems.OrbitIntervals
 public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderCovers
