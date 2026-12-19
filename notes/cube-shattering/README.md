@@ -533,6 +533,40 @@ in 540 cubes and 40 in 6,400. The other **113,600** remain 41-dimensional.
 | Union of the original maxima | 12,464,635,043,119,104 | 12,063,708,435,972,096 | 3.22% |
 | Full profiles before operator reductions | 14,315,074,325,471,658,682 | 13,387,211,057,995,159,917 | 6.48% |
 
+## Finite path images and closed specialisations
+
+In the [saved cube](cube-2e4a95a57.json) at `2e4a95a57` the existence of
+an injective convergent sequence is free. In its absence every path
+has finite image. Countable metacompactness makes point closures
+countably compact, so a strictly descending sequence of specialisations
+would converge to a common specialisation. Thus each point has
+[a closed specialisation](../../content/theorems/t0-countably-metacompact-no-converging-injection-closed-point.md).
+
+Either pseudonormality or collectionwise Hausdorffness makes that
+specialisation unique. It is constant on every finite path image and
+hence on every path component. Jumping to it at the final instant
+[contracts each path component](../../content/theorems/t0-countably-metacompact-pseudonormal-no-converging-injection-finite-pi.md).
+This contradicts the prescribed failure of finiteness of fundamental
+groups. Independently, [pseudoradiality](../../content/theorems/pseudoradial-no-converging-injection-implies-p-space.md)
+would make the space a P-space, also forbidden.
+
+Thus the half with an injective convergent sequence survives intact,
+while the other half requires all three properties to be false. The
+surviving fraction is $1/2+1/16=9/16$, or **1,236,950,581,248** assignments.
+This falls short of a shattering. The [19 implications](finite-paths.txt)
+also cover D-spaces, a countable-dimensional criterion for closed
+specialisations, and a common fixed point for homeomorphisms.
+
+Of **113,600** maxima, **2,080** retain $9/16$, **160** retain $39/64$
+and **4,640** retain $29/32$. Every fixed background survives. In 160
+cubes the largest remaining face has dimension 39 and in 6,720 it has
+dimension 40. The remaining **106,720** cubes still have dimension 41.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 11,178,824,913,911,808 | 10,914,571,682,316,288 | 2.36% |
+| Full profiles before operator reductions | 13,387,211,057,995,159,917 | 13,099,481,522,187,679,036 | 2.15% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -552,6 +586,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/clos
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/path-dispersion.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/quotient-curves.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/perfect-covers.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-paths.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -605,6 +640,10 @@ theory and baseline fingerprint
 The Menger game and refinements comparison uses the 20,038-clause theory
 and baseline fingerprint
 `42756bf21429cdba466ec30f58965b6a5464294094589cf56276d454bdb8c917`.
+
+The finite path images comparison uses the 20,057-clause theory
+and baseline fingerprint
+`e39746cee34d9f89e7aab5f8e3dadd2b0c060484834dc3b91f63f3e5e184175b`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
