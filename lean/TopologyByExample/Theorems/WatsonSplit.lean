@@ -1,11 +1,11 @@
 /-
-Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Copyright (c) 2026 Evgenii Pavlov, David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Evgenii Pavlov
+Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.WatsonWeak
+public import TopologyByExample.Theorems.WatsonWeak
 
 /-!
 # Separating two countable families of weak P-points
@@ -13,25 +13,28 @@ public import TopologyByExample.OpenProblems.Resolved.WatsonWeak
 For each ultrafilter choose a member outside all the others. Enumerate the
 ultrafilters and remove from each chosen member the finitely many earlier
 members. The remainders are disjoint and still belong to their ultrafilters.
-To separate two assignments at a particular real number, iterate the
+To separate two assignments at a particular point, iterate the
 operation of adding countable supports, starting at that point. The union
 of the resulting stages is countable and carries both assignments.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction of
 Evgenii Pavlov.
+Generalised by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 open Set Filter
 
-namespace TopologyByExample.OpenProblems.Resolved.Watson
+namespace TopologyByExample.Watson
+
+variable {X : Type}
 
 /-- A single set separates disjoint countable collections of weak P-points. -/
-public theorem exists_split {s t : Set (Ultrafilter ℝ)} (hs : s.Countable) (ht : t.Countable)
+public theorem exists_split {s t : Set (Ultrafilter X)} (hs : s.Countable) (ht : t.Countable)
     (hd : Disjoint s t) (hw : ∀ p ∈ s ∪ t, Weak p) :
-    ∃ U : Set ℝ, (∀ p ∈ s, U ∈ p) ∧ ∀ p ∈ t, Uᶜ ∈ p := by
+    ∃ U : Set X, (∀ p ∈ s, U ∈ p) ∧ ∀ p ∈ t, Uᶜ ∈ p := by
   let C := s ∪ t
   have hc : C.Countable := hs.union ht
-  have sep (p : C) : ∃ U : Set ℝ, U ∈ p.val ∧ ∀ q : C, q ≠ p → U ∉ q.val := by
+  have sep (p : C) : ∃ U : Set X, U ∈ p.val ∧ ∀ q : C, q ≠ p → U ∉ q.val := by
     obtain ⟨U, hu, hout⟩ := (hw p.val p.property).2 (C \ {p.val}) (hc.mono sdiff_subset)
       fun q hq ↦ ⟨(hw q hq.1).1, hq.2⟩
     exact ⟨U, hu, fun q h ↦ hout q.val ⟨q.property, fun e ↦ h (Subtype.ext e)⟩⟩
@@ -39,7 +42,7 @@ public theorem exists_split {s t : Set (Ultrafilter ℝ)} (hs : s.Countable) (ht
   have : Countable C := hc
   obtain ⟨n, hn⟩ := Countable.exists_injective_nat C
   let earlier (p : C) := n ⁻¹' Iio (n p)
-  let V (p : C) : Set ℝ := U p ∩ ⋂ q ∈ earlier p, (U q)ᶜ
+  let V (p : C) : Set X := U p ∩ ⋂ q ∈ earlier p, (U q)ᶜ
   have hv (p : C) : V p ∈ p.val := by
     have hf : (earlier p).Finite := (finite_Iio (n p)).preimage hn.injOn
     exact inter_mem (hu p) ((biInter_mem hf).mpr fun q hq ↦
@@ -65,9 +68,9 @@ public theorem exists_split {s t : Set (Ultrafilter ℝ)} (hs : s.Countable) (ht
     · exact disjoint_left.mp (apart hlt) hz hzi
 
 /-- Close the initial point under the chosen countable supports. -/
-private theorem countable_carrier (K : ℝ → Set ℝ) (hk : ∀ y, (K y).Countable) (x : ℝ) :
-    ∃ C : Set ℝ, C.Countable ∧ x ∈ C ∧ ∀ y ∈ C, K y ⊆ C := by
-  let B : ℕ → Set ℝ := Nat.rec {x} (fun _ S ↦ ⋃ y ∈ S, K y)
+private theorem countable_carrier (K : X → Set X) (hk : ∀ y, (K y).Countable) (x : X) :
+    ∃ C : Set X, C.Countable ∧ x ∈ C ∧ ∀ y ∈ C, K y ⊆ C := by
+  let B : ℕ → Set X := Nat.rec {x} (fun _ S ↦ ⋃ y ∈ S, K y)
   have hb (n : ℕ) : (B n).Countable := by
     induction n with
     | zero => exact countable_singleton _
@@ -79,10 +82,10 @@ private theorem countable_carrier (K : ℝ → Set ℝ) (hk : ∀ y, (K y).Count
 
 /-- For two assignments with disjoint ranges, a countable set through any specified point
 carries disjoint large sets, one for each assignment. Both sets omit the specified point. -/
-public theorem split_at (p q : ℝ → Ultrafilter ℝ) (hp : ∀ y, Weak (p y)) (hq : ∀ y, Weak (q y))
+public theorem split_at (p q : X → Ultrafilter X) (hp : ∀ y, Weak (p y)) (hq : ∀ y, Weak (q y))
     (hne : ∀ y z, p y ≠ q z)
-    (hs : ∀ y, ∃ K : Set ℝ, K.Countable ∧ K ∈ p y ∧ K ∈ q y) (x : ℝ) :
-    ∃ C U V : Set ℝ, C.Countable ∧ x ∈ C ∧ U ⊆ C ∧ V ⊆ C ∧ x ∉ U ∧ x ∉ V ∧
+    (hs : ∀ y, ∃ K : Set X, K.Countable ∧ K ∈ p y ∧ K ∈ q y) (x : X) :
+    ∃ C U V : Set X, C.Countable ∧ x ∈ C ∧ U ⊆ C ∧ V ⊆ C ∧ x ∉ U ∧ x ∉ V ∧
       Disjoint U V ∧ ∀ y ∈ C, U ∈ p y ∧ V ∈ q y := by
   choose K hk hkp hkq using hs
   obtain ⟨C, hc, hx, hsub⟩ := countable_carrier K hk x
@@ -99,9 +102,9 @@ public theorem split_at (p q : ℝ → Ultrafilter ℝ) (hp : ∀ y, Weak (p y))
     inter_subset_left.trans sdiff_subset, inter_subset_left.trans sdiff_subset,
     fun h ↦ h.1.2 rfl, fun h ↦ h.1.2 rfl, disjoint_left.mpr (fun _ hu hv ↦ hv.2 hu.2), ?_⟩
   intro y hy
-  have hm (u : Ultrafilter ℝ) (hu : Weak u) (hku : K y ∈ u) : C \ {x} ∈ u :=
+  have hm (u : Ultrafilter X) (hu : Weak u) (hku : K y ∈ u) : C \ {x} ∈ u :=
     inter_mem (mem_of_superset hku (hsub y hy)) (hu.1 (finite_singleton x).compl_mem_cofinite)
   exact ⟨inter_mem (hm _ (hp y) (hkp y)) (hd₁ _ (mem_image_of_mem p hy)),
     inter_mem (hm _ (hq y) (hkq y)) (hd₂ _ (mem_image_of_mem q hy))⟩
 
-end TopologyByExample.OpenProblems.Resolved.Watson
+end TopologyByExample.Watson

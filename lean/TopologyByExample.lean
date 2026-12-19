@@ -2195,6 +2195,12 @@ public import TopologyByExample.Theorems.TwoShrinkings
 public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered
+public import TopologyByExample.Theorems.WatsonBlocks
+public import TopologyByExample.Theorems.WatsonBounds
+public import TopologyByExample.Theorems.WatsonSpectrum
+public import TopologyByExample.Theorems.WatsonSplit
+public import TopologyByExample.Theorems.WatsonTopology
+public import TopologyByExample.Theorems.WatsonWeak
 public import TopologyByExample.Theorems.WeakBaseLimits
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
