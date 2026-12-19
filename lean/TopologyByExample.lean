@@ -818,6 +818,8 @@ public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.IsolatedRationalsLine
+public import TopologyByExample.Spaces.IteratedBing
+public import TopologyByExample.Spaces.IteratedBingSize
 public import TopologyByExample.Spaces.JiaDcpo
 public import TopologyByExample.Spaces.KInterval
 public import TopologyByExample.Spaces.KModifiedMiller
