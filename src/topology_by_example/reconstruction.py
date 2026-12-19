@@ -223,8 +223,8 @@ def existence_profile(content: Content, problem_id: str) -> list[Literal]:
     return _solution(content, problem_id)[0]
 
 
-def can_reconstruct(content, problem_id, wanted):
-    seed = existence_profile(content, problem_id)
+def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
+    seed, _ = _solution(content, problem_id, catalogue)
     return set(wanted) <= propagate(canonical_rules(content), seed).keys()
 
 
