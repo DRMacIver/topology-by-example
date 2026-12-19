@@ -34,8 +34,9 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- A countable dispersion set suffices for the compact Hausdorff test
 of closedness of a stable set. -/
-theorem closed_of_dispersion [CompactlyGeneratedSpace X] [HasCountableDispersionSet X]
-    {A : Set X} (ha : Stable A) : IsClosed A := by
+theorem StableOnCompact.closed_of_dispersion [CompactlyGeneratedSpace X]
+    [HasCountableDispersionSet X]
+    {A : Set X} (ha : StableOnCompact A) : IsClosed A := by
   refine CompactlyGeneratedSpace.isClosed' fun K _ _ _ f hf ↦
     isClosed_of_closure_subset fun t ht ↦ ?_
   by_contra hn
@@ -75,11 +76,23 @@ theorem closed_of_dispersion [CompactlyGeneratedSpace X] [HasCountableDispersion
   obtain ⟨y, hy, hyu, -⟩ := meet U univ hu isOpen_univ ⟨_, htd, htu⟩ hdu
   exact hxu (hs hy hx ▸ hyu)
 
+/-- A countable dispersion set suffices for the compact Hausdorff test
+of closedness of a stable set. -/
+theorem closed_of_dispersion [CompactlyGeneratedSpace X] [HasCountableDispersionSet X]
+    {A : Set X} (ha : Stable A) : IsClosed A :=
+  StableOnCompact.closed_of_dispersion ha.onCompact
+
 /-- A hereditarily Lindelöf compactly generated space with a countable
 dispersion set is sequential. -/
 theorem sequential_of_dispersion [CompactlyGeneratedSpace X] [HasCountableDispersionSet X]
     [HereditarilyLindelofSpace X] : SequentialSpace X :=
   ⟨fun _ ha ↦ closed_of_dispersion (stable_seq ha)⟩
+
+/-- A compactly generated space with a σ-locally finite network and
+a countable dispersion set is sequential. -/
+theorem sequential_network_of_dispersion [CompactlyGeneratedSpace X]
+    [HasCountableDispersionSet X] [SigmaLocallyFiniteNetwork X] : SequentialSpace X :=
+  ⟨fun _ ha ↦ StableOnCompact.closed_of_dispersion (stable_network ha)⟩
 
 /-- A compactly generated space of countable spread with a countable
 dispersion set has countable tightness. -/
@@ -88,7 +101,7 @@ theorem tight_of_dispersion [CompactlyGeneratedSpace X] [HasCountableDispersionS
   tight_of_closed fun _ ha ↦ closed_of_dispersion (stable_omega ha)
 
 private theorem closed_of_kc [CompactlyCoherentSpace X] [KCSpace X] {A : Set X}
-    (ha : Stable A) : IsClosed A := by
+    (ha : StableOnCompact A) : IsClosed A := by
   refine (CompactlyCoherentSpace.isClosed_iff _).mpr fun K hk ↦ ?_
   have he : (Subtype.val : K → X) ⁻¹' A = Subtype.val ⁻¹' (A ∩ K) :=
     Set.ext fun x ↦ ⟨fun h ↦ ⟨h, x.property⟩, fun h ↦ h.1⟩
@@ -98,11 +111,16 @@ private theorem closed_of_kc [CompactlyCoherentSpace X] [KCSpace X] {A : Set X}
 /-- A hereditarily Lindelöf compactly coherent KC space is sequential. -/
 theorem sequential_of_kc [CompactlyCoherentSpace X] [KCSpace X]
     [HereditarilyLindelofSpace X] : SequentialSpace X :=
-  ⟨fun _ ha ↦ closed_of_kc (stable_seq ha)⟩
+  ⟨fun _ ha ↦ closed_of_kc (stable_seq ha).onCompact⟩
+
+/-- A compactly coherent KC space with a σ-locally finite network is sequential. -/
+theorem sequential_network_of_kc [CompactlyCoherentSpace X] [KCSpace X]
+    [SigmaLocallyFiniteNetwork X] : SequentialSpace X :=
+  ⟨fun _ ha ↦ closed_of_kc (stable_network ha)⟩
 
 /-- A compactly coherent KC space of countable spread has countable tightness. -/
 theorem tight_of_kc [CompactlyCoherentSpace X] [KCSpace X]
     [CountableSpread X] : CountablyTightSpace X :=
-  tight_of_closed fun _ ha ↦ closed_of_kc (stable_omega ha)
+  tight_of_closed fun _ ha ↦ closed_of_kc (stable_omega ha).onCompact
 
 end TopologyByExample.CompactRadialLayers

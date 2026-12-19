@@ -1560,6 +1560,15 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
 
+## Symmetries of Cohen names
+
+`Forcing/CohenSymmetry/` develops nice names for subsets of countable
+ground sets. `Forces.lean` transports forced membership by partial
+renamings. `Delta.lean` proves the countable Δ-system theorem inside
+a transitive model of CH. `Principle.lean` uses common supports and
+identical patterns of conditions to select independent rows in a
+Cohen extension for any countable ground set of columns.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
@@ -2511,6 +2520,14 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Spaces/RigidContinuumCube/Connected.lean`: the rigid continuum cube is connected (powers of
   contractible spaces are contractible). `Spaces/RigidCubeQuotient/Nonempty.lean`: the large rigid
   dyadic continuum is nonempty.
+
+## Hilbert cube Z-sets
+
+`Theorems/UnknotExtension.lean` extends homeomorphisms between Z-sets
+of the Hilbert cube. Its controlled version works in any prescribed
+neighbourhood of the identity and its relative version can fix a further
+disjoint Z-set. The proof combines coordinate approximations on faces
+with a complete metric controlling both homeomorphisms and their inverses.
 
 ## Polish spaces: rigid attachments, rigid sums and wedges
 

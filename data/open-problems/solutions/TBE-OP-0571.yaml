@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0571
+resolution: literature_resolution
+side: consistent
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongQSets.every_qSet_strong
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 90
+notes: >-
+  Formalizes the nonvacuous affirmative argument noted in the catalogue
+  after issue #46. Coding subsets by sequences of open sets bounds the
+  size of a Q-set strictly below 𝔠. In Model 7a every positive finite
+  power therefore has size ℵ₁ and admits a continuous injection into
+  the real line. Silver's theorem for sets of reals implies that every
+  subset of each such power is Gδ. The proof also produces an uncountable
+  Q-set in the same model. The opposite side is not addressed here.
