@@ -818,9 +818,13 @@ public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.AbelianClopens
+public import TopologyByExample.Theorems.AdaptiveSelections
 public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.AlphaNetworkLimits
 public import TopologyByExample.Theorems.BaireNetwork
+public import TopologyByExample.Theorems.ChoquetCompactRegions
+public import TopologyByExample.Theorems.ChoquetPiRegions
+public import TopologyByExample.Theorems.ChoquetSelectionRegions
 public import TopologyByExample.Theorems.ChoquetSplicing
 public import TopologyByExample.Theorems.ClosedPointBumps
 public import TopologyByExample.Theorems.CollectionwiseGameBounds

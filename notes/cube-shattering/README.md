@@ -1645,6 +1645,25 @@ at `0f53b4391` to both counts gives 3,719,387,824,410,739,807 before and
 3,653,451,660,590,299,213 after (0.025805 bits). All 67,320 maximum cubes
 in that comparison survive too.
 
+## Choquet games and selection principles
+
+The [ten implications](choquet-cover-selections.txt) reduce the full ZFC
+count on `05bcaa459` (#1175) from 4,156,114,619,440,787,899 to
+4,057,084,826,277,305,016, a gain of 2.38275% or 0.034792 effective bits.
+All 67,860 maximum cubes of dimension 40 survive. Including the clauses
+of the integration branch at `0f53b4391` on both sides gives a reduction
+from 3,653,451,660,590,299,213 to 3,573,740,426,755,743,818 (0.031825 bits),
+again with all 67,320 maximum cubes intact.
+
+The key is to [choose from covers that depend on earlier choices](../../content/theorems/adaptive-open-cover-selection.md).
+In a strongly Choquet Menger space every nonempty subset has a
+[nonempty relatively open part](../../content/theorems/choquet-relative-selection-region.md)
+contained in the ambient closure of the union of finitely many members
+of each open cover. Under the Rothberger hypothesis one member suffices.
+Applications give compact neighbourhoods, isolated points and countable
+π-bases. A separate [second category argument](../../content/theorems/second-category-strategic-rothberger-region.md)
+uses a winning Rothberger strategy.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1705,6 +1724,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pi-b
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/density-and-measurable-bounds.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/periodic-translates.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-one-fundamental-groups.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-cover-selections.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
