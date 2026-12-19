@@ -220,6 +220,85 @@ in the totally disconnected space $K\setminus D$, and each other
 coordinate takes values in $\{p,q\}$. The connected subset therefore
 has at most one point.
 
+\subsection{An arcless resolution of Pol's compactum}
+\label{sec:pol-resolution}
+
+There is a weakly infinite-dimensional continuum in which every path
+is constant and which is not countable-dimensional. We describe the
+construction, starting from Pol's compactum $K$ and its copy $M$ of
+the Rubin--Schori--Walsh space (\Cref{thm:rsw-pol}).
+
+Choose a continuous surjection $q$ of the Cantor set $C$ onto $K$
+and an embedding $e$ of $K$ in the Hilbert cube. Let $Y$ be the image
+of $C\times[0,1]$ under
+\[
+  (c,t)\longmapsto \bigl(t,t(1-t)c,(1-t)e(q(c))\bigr).
+\]
+The curves with $c$ fixed share the tip at $t=1$, so $Y$ is connected.
+Identify $K$ with the base at $t=0$. Cover $Y\setminus M$ by countably
+many closed pieces as follows.
+\begin{itemize}
+  \item Above the base use the bands $n\le 1/t\le n+1$, $n\ge0$.
+    The first two coordinates separate points on each band.
+  \item In $K\setminus M$ fix the last positive distance coordinate
+    $d_m$ of Pol's map and impose $k\le 1/d_m\le k+1$, $k\ge0$.
+    Both coordinate sequences vanish past $m$, so each piece embeds
+    in a finite cube.
+\end{itemize}
+Use as cuts the pieces and the rational levels of their separating
+coordinates within each piece. Each point lies in only finitely many
+cuts. Write them as zero sets of continuous maps $u_i:Y\to[0,1]$.
+A connected subset meeting each cut either everywhere or nowhere
+is a singleton if nonempty. Indeed, it lies in the totally disconnected
+space $M$ or in one piece on which all its coordinates are constant.
+
+We need a compact metrizable space $G$ mapping onto $[0,1]$ by a map
+$b$ with connected fibres, singleton fibres over positive numbers,
+and no nonconstant path meeting $b^{-1}(0)$. Mark $0$ in the interval.
+Given a stage $A$ with compatible metric $d$ and countable marked set $D$,
+take the closed subspace of $A\times[-1,1]^D$ given by
+\[
+ h_p=\sin(1/d(x,p))\qquad(p\in D,\ x\ne p).
+\]
+Mark the rational heights in each inserted interval. Pass to the inverse
+limit $G$ and let $b$ project to the initial interval. Fibres are
+connected by the inverse limit theorem, and each unmarked point lifts
+uniquely. A path cannot leave a marked point in projection, since its
+height at the next stage would oscillate arbitrarily close to departure.
+Thus a path meeting $b^{-1}(0)$ projects to $0$. Inductively it projects
+to a point at each stage, since any variation within one inserted
+interval would encounter a marked height.
+
+Moreover $G$ has a countable dispersion set. Choose countable dense
+sets of unmarked points in the initial interval and of irrational heights
+in each inserted interval. A connected set missing all their unique lifts
+projects to a point, first in the initial interval and then at each
+successive stage. Thus $G$ is countable-dimensional.
+
+Form the compact metrizable space
+\[
+  Z=\{(y,(z_i))\in Y\times G^{\N}: b(z_i)=u_i(y)\ \text{for all }i\}.
+\]
+Its projection to $Y$ is closed with connected fibres, so $Z$ is connected.
+A path projects either inside or outside each cut throughout, so its
+projection is constant. It is then constant in every coordinate.
+The projection restricts to a homeomorphism over $M$, ruling out
+countable dimension.
+
+Above any piece, group points by the finite set of cuts through their
+projections. Each group embeds in the product of the piece and finitely
+many copies of $G$. Indeed, retaining these coordinates and the projection
+gives a map of the compact space $Z$ whose fibres at the images of group
+members are singletons. This gives continuity of the inverse on the group.
+The complement of the copy of $M$ is therefore countable-dimensional.
+As for Pol's compactum, partitions for all but the first closed pair can
+avoid this complement in their common intersection. That intersection
+is compact and totally disconnected, so the first partition can miss it.
+
+Wedging $Z$ with the arcless frame gives a nonrigid example with a
+fixed-point-free map. The frame attachment to $Z$ gives a rigid one.
+Both retain the dimension properties and have only constant paths.
+
 \subsection{Manifolds, Milnor's Hairy-Ball Theorem, and Real-Line Subspaces}
 
 The module
@@ -788,53 +867,79 @@ classical Polish spaces in the repository:
     $\R^2 \setminus \Q^2$, and rational tangent disc topology.
 \end{itemize}
 
-\subsection{Infinite-Dimensional Strata: Rubin--Schori--Walsh and Pol's Compactum}
+\subsection{Rubin--Schori--Walsh and Pol's compactum}
 
-Version~\MonographVersion\ populates the two remaining deep dimension-theoretic cells---totally
-separated strongly infinite-dimensional Polish spaces ($\mathrm{TS} \land \neg\mathrm{WID}$) and
-weakly infinite-dimensional non-countable-dimensional compacta ($\mathrm{WID} \land
-\neg\mathrm{CD}$)---in the new module
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Spaces.\allowbreak{}RSWPol}:
-
-\begin{theorem}[Rubin--Schori--Walsh \cite{rubin-schori-walsh-1979} and Pol's Compactum \cite{pol-1981} in Lean~4]
+\begin{theorem}[Rubin--Schori--Walsh \cite{rubin-schori-walsh-1979} and Pol \cite{pol-1981}]
 \label{thm:rsw-pol}
 \begin{enumerate}
-  \item \textbf{Rubin--Schori--Walsh space ($\mathrm{RSWSpace}$):} There exists a totally
-    separated (hence totally disconnected, punctiform, and $\mathrm{CDS}$), nowhere locally
-    compact, non-$\sigma$-compact, strongly infinite-dimensional ($\neg\mathrm{WID}$) Polish
-    space.
-  \item \textbf{Roman Pol's compactum ($\mathrm{PolCompactum}$):} There exists a compact
-    metrizable space that is weakly infinite-dimensional ($\mathrm{WID}$) yet not
-    countable-dimensional ($\neg\mathrm{CD}$).
+  \item There exists a totally separated, strongly infinite-dimensional
+    Polish space $M$ with isolated points. It is not $\sigma$-compact.
+  \item There exists a weakly infinite-dimensional compact metrizable
+    space $K$ which is not countable-dimensional.
 \end{enumerate}
 \end{theorem}
 
 \noindent\textit{Proof sketch.}
-For~(1), inside $Q \times \{0, 1\}^{\N}$ (with $Q = [0, 1]^{\N}$), a Cantor-scheme intersection of
-hereditarily continuum-blocking clopen-projected $G_\delta$ sets eliminates every nondegenerate
-continuum (indeed separates every pair of points by clopen sets via the projection onto
-$\{0, 1\}^{\N}$ combined with a totally separated family of continuum-avoiding sections) while
-forcing every sequence of partitions separating opposite faces of $Q$ to have nonempty
-intersection in the surviving $G_\delta$ set. Thus $\mathrm{RSWSpace}$ is Polish, totally
-separated, $\mathrm{NLC}$, and fails $\mathrm{WID}$.
+Let $Q=[0,1]^{\N}$, let $C$ be a Cantor coding space, and put
+$S=\{0\}\cup\{1/(j+1):j\in\N\}$. Use a countable base to code sequences
+of pairs of open sets of $Q\times C\times S$ by elements $c\in C$.
+Take their sections $U_n(c),V_n(c)$ at $(c,0)$. Retain the codes for
+which the two sections are disjoint for each $n$, with $U_n(c)$ missing
+the face $x_n=1$ and $V_n(c)$ missing the face $x_n=0$.
+These conditions are closed in the code, since violations are open.
 
-For~(2), following Pol's 1981 construction \cite{pol-1981} and Lelek's zero-dimensional
-compactification \cite{lelek-1965}, start from the totally separated strongly infinite-dimensional
-Polish space $M = \mathrm{RSWSpace}$ (which admits a continuous bijection onto a subset of $Q$,
-hence a compactification $X = M \cup R$ whose remainder $R = X \setminus M$ is countable-dimensional
-and indeed a countable union of compact zero-dimensional sets). Because $M$ is a closed-subspace
-witness to $\neg\mathrm{CD}$ (every countable-dimensional metrizable space is $\mathrm{WID}$ on
-subsets in the sense that $M$ cannot be written as a countable union of zero-dimensional subspaces
-without contradicting essentiality of the face-pairs), $X$ fails $\mathrm{CD}$. Yet given any
-sequence of closed partitions $(L_n)$ separating pairs $(A_n, B_n)$ in compact $X$, the first
-partition splits off the zero-dimensional compact pieces of $R$ inductively while the remaining
-partitions separate the totally separated $G_\delta$ set $M$, producing $\bigcap_n L_n = \emptyset$
-and verifying $\mathrm{WID}$. $\blacksquare$
+For each retained code the compact set
+\[
+  Q\setminus\bigcup_n\bigl(U_n(c)\cup V_n(c)\bigr)
+\]
+is nonempty by the finite cube covering theorem and compactness.
+At height zero take its lexicographically least point together with
+the code. The graph is $G_\delta$. Indeed the relation before selection
+is closed, and a point fails minimality if a competitor agrees on every earlier
+coordinate and improves the chosen coordinate by at least $1/k$ for some positive integer
+$k$. For fixed coordinate and $k$ the existence of such a competitor
+is a closed condition by compactness.
 
-Together with disjoint and compactified finite cubes ($\mathrm{CD} \land \neg\mathrm{FD}$, $14$
-witnesses), $\R^{\N}$, $[0, 1]^{\N}$, and $Q_{\mathrm{tail}}$ ($\neg\mathrm{WID}$, $62$ witnesses),
-every single one of the six dimension strata in \Cref{tab:polish-dim-strata} is now populated by
-Lean-verified $\ZFC$ witnesses.
+Adjoin one point at each positive height. For their projections to
+$Q\times C$, interleave a dense sequence with its projections onto
+each coordinate face times $C$, repeating each term infinitely often. The resulting $M$ is still $G_\delta$,
+since the height-zero condition is $G_\delta$ and each positive level
+is clopen. The code separates distinct points at height zero by clopen
+sets, and the other points are isolated. Thus $M$ is totally separated.
+
+Consider partitions of $M$ between the traces of the opposite faces.
+Extend each pair of disjoint open sides to disjoint open subsets of the
+ambient metric space, and let $c$ code the resulting sequence.
+Neither section can meet the wrong face, since an open neighbourhood
+there would contain an isolated point of that face belonging to the
+opposite side. Hence $c$ is retained and its selected point lies in every
+partition. This proves strong infinite dimension and rules out countable
+dimension. Each compact subspace of $M$ is zero-dimensional, so $M$
+cannot be $\sigma$-compact.
+
+For~(2), embed the compact ambient closure of $M$ in $Q$. Exhaust the
+remainder by increasing nonempty compact sets $F_n$ for $n\ge1$.
+Put $d_0=1$ and $d_n(x)=\min(1,\operatorname{dist}(x,F_n))$ for $n\ge1$.
+Following \cite{lelek-1965,pol-1981}, take the image $K$ of the closure
+under
+\[
+  x\longmapsto\bigl((d_n(x))_n,(d_n(x)x_n)_n\bigr).
+\]
+All the weights on $M$ are positive, so division recovers each coordinate
+continuously there. Countable dimension passes to subspaces, hence $K$
+cannot be countable-dimensional. The image of each $F_n$ embeds in a
+finite cube since both coordinate sequences vanish from index $n$ on.
+The remainder is therefore countable-dimensional.
+
+Given a sequence of disjoint closed pairs in $K$, choose partitions for
+indices $n\ge1$ avoiding in turn the members of a countable cover of the
+remainder by zero-dimensional sets. The intersection of these partitions
+is compact and lies in the copy of $M$, hence is zero-dimensional. Choose
+the partition for index zero to miss this intersection. This proves weak
+infinite dimension. $\blacksquare$
+
+\Cref{tab:polish-dim-strata} gives the witness counts for all six
+dimension strata.
 
 \section{Orderability of sums inside the real line}
 
