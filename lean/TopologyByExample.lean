@@ -3077,6 +3077,7 @@ public import TopologyByExample.Theorems.OpenTraces
 public import TopologyByExample.Theorems.OrbitCoverBounds
 public import TopologyByExample.Theorems.OrbitCutPoint
 public import TopologyByExample.Theorems.OrbitHeight
+public import TopologyByExample.Theorems.LocallyClosedOrbits
 public import TopologyByExample.Theorems.OrbitIntervals
 public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
