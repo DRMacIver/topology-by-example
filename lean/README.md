@@ -2174,7 +2174,10 @@ operations, contractions and full products on discrete domains.
 to the terminal ordinal is discontinuous.
 
 `Theorems/GammaSelection.lean` gives the indexed selection theorem used by
-`CpGamma.lean` in the Gerlits–Nagy characterisation. For compact Hausdorff
+`CpGamma.lean` in the Gerlits–Nagy characterisation. `GerlitsNagyDelta.lean`
+proves that the liminf property passes to continuous images and implies
+ω-Lindelöfness. It reduces the γ question to separable metrizable images
+using a countable family of continuous functions. For compact Hausdorff
 domains, `CpCompact.lean` characterises both sequentiality and the
 Fréchet–Urysohn property by scatteredness. The proof uses scattered images
 and countable joint evaluations in one direction, a dyadic system and the
