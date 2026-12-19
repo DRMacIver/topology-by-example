@@ -1,6 +1,6 @@
 # Reusing formalised inputs in the profile bounds
 
-The [review](README.md) used an earlier revision. Two comparisons below
+The [review](README.md) used an earlier revision. The comparisons below
 hold the 305 properties and the underlying mathematical records fixed
 within each comparison. No award or historical snapshot was edited.
 
@@ -20,6 +20,24 @@ and Other properties 47. The homeomorphism-group study now has 1,025
 unconditional examples among 2,999 candidates. Its 812 explicit examples
 and 213 existence results are checked separately. Polish stays at 855
 among 2,351. The global comparisons below keep their original inputs.
+
+## Repeat calculation on 2,383 spaces
+
+The snapshot at `c75709ce0` records the baseline for `2e9dfbe77`. With
+those same 2,383 spaces and 8,769 theorem records, 44 of the reviewed
+54 exclusions still cut the ZFC upper set. All 54 follow after integration.
+Counting all 305 properties gives the following results.
+
+| Measure | Baseline | With reuse |
+| --- | ---: | ---: |
+| ZFC upper | 2,917,758,933,663,677,948 | 2,897,695,367,357,591,396 |
+| Intersection of conditional upper sets | 1,017,746,324,295,780,979 | 1,012,359,609,012,240,786 |
+| Unconditional lower, used for both | 1,533,568,591 | 12,596,270,858 |
+| Mean log₂ gap | 30.06558 | 27.01874 |
+
+The gain is **3.04684 bits**. The two fixed point classes contribute
+6,799,729,177 and 5,549,708,557 profiles before the group refinement,
+which adds 123,416,562 to each.
 
 ## Integration against the snapshot at cf7053e46
 
