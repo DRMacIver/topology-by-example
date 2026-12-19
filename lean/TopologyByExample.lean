@@ -1691,6 +1691,9 @@ public import TopologyByExample.Theorems.CompactCircleDetection
 public import TopologyByExample.Theorems.CompactCircleLocal
 public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
+public import TopologyByExample.Theorems.RefinementKernels
+public import TopologyByExample.Theorems.StickyApplications
+public import TopologyByExample.Theorems.StickyKernels
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity

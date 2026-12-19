@@ -1457,6 +1457,17 @@
     lattice with sober Scott space that is not C_σ-determined. Used in
     TBE-OP-2255.
 
+- id: gruenhage-2011-d-spaces
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: A survey of D-spaces
+  year: 2011
+  publisher: American Mathematical Society
+  url: https://webhome.auburn.edu/~gruengf/papers/dsurv5.pdf
+  notes: >-
+    Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
+    Locators refer to the linked manuscript.
+
 - id: tsaban-2026-d-space
   kind: reference
   authors: [Boaz Tsaban]

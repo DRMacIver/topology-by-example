@@ -950,6 +950,34 @@ uv run python notes/cube-shattering/itemsets.py work/maxima.jsonl \
   --score 'core-compact second-category submetacompact => ~nowhere-locally-compact'
 ```
 
+## Closed discrete kernels
+
+At `9899fa165`, **9,290** of the **99,600** maximum cubes leave
+meta-Lindelöfness, core-compactness and the D-space property of
+van Douwen jointly free. Under $T_0$ and countable metacompactness,
+the first two imply the third. Refine the cover by opens way below
+the whole space to a point-countable one and build a
+[sticky kernel](../../content/theorems/point-countable-way-below-kernel.md).
+Including cubes where some of these properties are fixed, this
+implication scores $2180/4+4130/8+5390/16=1398.125$.
+
+A different [refinement argument](../../content/theorems/submetacompact-closed-subspaces-kernel.md)
+applies to submetacompact $T_0$ spaces with compact neighbourhoods.
+It scores $460/2+3900/4+1720/8=1420$. In the
+[saved cube](cube-9899fa165.json) all three hypotheses already hold,
+so the D-space property is forced.
+
+Together the [nine implications](discrete-kernels.txt) halve **460**
+cubes, leaving **549,755,813,888** assignments in each. No fixed
+background is ruled out. The other affected cubes retain $5/8$,
+$23/32$, $3/4$, $55/64$, $29/32$ or $15/16$ of their assignments.
+In all **11,700** affected cubes the largest surviving subcube has
+dimension 39. The remaining **87,900** are still strong in dimension
+40. The union of the original 99,600 cubes shrinks from
+4,511,439,016,427,520 to **4,262,833,692,868,608** assignments,
+counting overlaps once. The full ZFC count falls from
+8,630,806,282,177,740,635 to **8,431,439,545,730,613,118**.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -981,6 +1009,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/refi
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures-40.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-regions.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/discrete-kernels.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
