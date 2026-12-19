@@ -1404,6 +1404,7 @@ public import TopologyByExample.Spaces.SeqCompactTychonoffCorkscrew
 public import TopologyByExample.Spaces.SeqDispersionFamily
 public import TopologyByExample.Spaces.SeqThinFamily
 public import TopologyByExample.Spaces.SeqUniformBridgeTree
+public import TopologyByExample.Spaces.SequenceCone
 public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
 public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
