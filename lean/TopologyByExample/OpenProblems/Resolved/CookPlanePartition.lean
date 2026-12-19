@@ -13,7 +13,7 @@ import TopologyByExample.Crosswalk.AssertDecl
 /-!
 # A lower bound for partitions of the plane under Martin's axiom for σ-centred orders
 
-A path joining two different pieces would give a nontrivial partition of the unit interval
+Any path joining different pieces of a closed partition gives a partition of the interval
 into closed sets. Remove their interiors. Each piece has nowhere dense trace on the remaining
 compact set by local connectedness. The nonempty open subsets form a σ-centred
 forcing order, so fewer than continuum many such traces cannot cover it.
@@ -145,24 +145,34 @@ theorem interval_of_ma {ι : Type} (hMA : MartinsAxiomSigmaCentredFull) (hι : #
     (fun i ↦ (hF i).preimage continuous_subtypeVal) (empty_interior_trace F hF hd hcov)
   rw [← preimage_iUnion, hcov, preimage_univ]
 
-/-- The positive consistency direction of TBE-OP-0915. A path from the origin to a
-point outside its compact piece would contradict the interval theorem. -/
+/-- A path stays in its starting piece of any closed partition of size below
+the continuum under MA for σ-centred orders. There are no separation assumptions
+on the ambient space. -/
+theorem mem_of_joined {X : Type*} [TopologicalSpace X] {ι : Type}
+    (hMA : MartinsAxiomSigmaCentredFull) (hι : #ι < 𝔠)
+    (F : ι → Set X) (hF : ∀ i, IsClosed (F i))
+    (hd : Pairwise fun i j ↦ Disjoint (F i) (F j)) (hcov : (⋃ i, F i) = univ)
+    {x y : X} (hxy : Joined x y) {i : ι} (hi : x ∈ F i) : y ∈ F i := by
+  obtain ⟨p⟩ := hxy
+  have h : p ⁻¹' F i = univ := interval_of_ma hMA hι (fun j ↦ p ⁻¹' F j)
+    (fun j ↦ (hF j).preimage p.continuous)
+    (fun _ _ h ↦ (hd h).preimage _) (by rw [← preimage_iUnion, hcov, preimage_univ])
+    i ⟨0, by simpa only [mem_preimage, Path.source] using hi⟩
+  have ht : p 1 ∈ F i := show 1 ∈ p ⁻¹' F i from h.symm ▸ mem_univ _
+  exact p.target ▸ ht
+
+/-- The positive consistency direction of TBE-OP-0915. A compact piece of a
+partition as in the question would have to contain the entire plane. -/
 theorem cook_of_ma (hMA : MartinsAxiomSigmaCentredFull) :
     HoustonAndNadlerContinua.CookPlanePartitionFewerThanContinuumContinua := by
   intro ι K hι hd hK hcov
   obtain ⟨i, hi⟩ := iUnion_eq_univ_iff.mp hcov 0
-  have hne : K i ≠ univ := by
-    intro he
-    exact not_compactSpace_iff.mpr inferInstance (isCompact_univ_iff.mp (he ▸ (hK i).1))
-  obtain ⟨y, hy⟩ := nonempty_compl.mpr hne
-  obtain ⟨p⟩ := PathConnectedSpace.joined 0 y
-  have h : p ⁻¹' K i = univ := interval_of_ma hMA hι (fun j ↦ p ⁻¹' K j)
-    (fun j ↦ (hK j).1.isClosed.preimage p.continuous)
-    (fun _ _ h ↦ (hd h).preimage _) (by rw [← preimage_iUnion, hcov, preimage_univ])
-    i ⟨0, by simpa only [mem_preimage, Path.source] using hi⟩
-  have ht : p 1 ∈ K i := show 1 ∈ p ⁻¹' K i from h.symm ▸ mem_univ _
-  exact hy (p.target ▸ ht)
+  have he : K i = univ := eq_univ_of_forall fun y ↦
+    mem_of_joined hMA hι K (fun j ↦ (hK j).1.isClosed) hd hcov
+      (PathConnectedSpace.joined 0 y) hi
+  exact not_compactSpace_iff.mpr inferInstance (isCompact_univ_iff.mp (he ▸ (hK i).1))
 
+assert_standard_axioms mem_of_joined
 assert_standard_axioms cook_of_ma
 
 end TopologyByExample.OpenProblems.Resolved.CookPlanePartition
