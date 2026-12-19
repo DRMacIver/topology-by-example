@@ -907,6 +907,7 @@ public import TopologyByExample.Spaces.MarkedBranchesLocal
 public import TopologyByExample.Spaces.MarkedBranchesProfile
 public import TopologyByExample.Spaces.MarkedExamples
 public import TopologyByExample.Spaces.MarkedFanWedge
+public import TopologyByExample.Spaces.MarkedLine
 public import TopologyByExample.Spaces.MarkedRationalFan
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MarkerCut
