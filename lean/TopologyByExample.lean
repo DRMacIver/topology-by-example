@@ -2261,7 +2261,10 @@ public import TopologyByExample.Theorems.FixedSpecializations
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.FortSpaces
+public import TopologyByExample.Theorems.FortissimoBounded
 public import TopologyByExample.Theorems.FortissimoEmbedding
+public import TopologyByExample.Theorems.FortissimoLookups
+public import TopologyByExample.Theorems.FortissimoPowers
 public import TopologyByExample.Theorems.FrechetCWBaire
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers

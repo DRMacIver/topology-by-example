@@ -26,8 +26,10 @@ selected members required to form a cover of the same kind.
 
 ## Proof
 
-The schedule using the current cover and its predecessor eventually
-forgets each cover. For the converse, let $S$ be a winning schedule
+*From two covers to eventual forgetting.* The schedule using the current
+cover and its predecessor eventually forgets each cover.
+
+*From eventual forgetting to two covers.* Let $S$ be a winning schedule
 with this property. Put $b_0=0$ and choose $b_{j+1}>b_j$ so large that
 no index below $b_j$ appears in any $S(n)$ for $n\ge b_{j+1}$.
 Only finitely many appearances have to be passed at each step.

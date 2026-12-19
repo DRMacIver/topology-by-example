@@ -29,7 +29,7 @@ contains every tuple obtained from $y$ by replacing any of its $\infty$
 entries with ordinals at least $a$.
 
 The cover from inning $i$ supplies such a threshold $a_i$. It gives us
-a countable list of tuples, those using only $\infty$ and ordinals below
+a countable list of tuples, allowing repetitions, using only $\infty$ and ordinals below
 $a_i$. At appointment $\langle i,j\rangle$ take the $j$th tuple from
 this list. Use the **current** cover to include all its replacements
 above or at the **current** threshold.
@@ -50,7 +50,8 @@ Suppose instead that a schedule, again fixed before play, eventually
 denies access to each individual cover. It can allow arbitrarily many
 covers at once. By grouping the innings into finite blocks we show that
 any finite-choice win of this kind reduces to a 2-Markov win. On the
-square, alternating two sorts of partitions defeats every such strategy.
+square, alternating two sorts of partitions defeats the resulting
+2-Markov strategy.
 
 Even the single factor has a further restriction. If the number of
 choices in each inning has a finite bound prescribed in advance, a
@@ -59,9 +60,11 @@ forces **any $T_1$ space to be countable**. So the 2-Markov win on one
 factor must sometimes make arbitrarily large finite selections in a
 fixed inning.
 
-The paper also asks TWO to cover every finite set, or every compact
-set, by a single selected member at some stage. The appointment schedule
-still works. But under either of these stronger requirements a win
-transfers to finite powers with exactly the same permitted information.
-The square obstruction therefore rules out the last-two strategy on
-the single factor already.
+In two further games the targets are all finite subsets, or all
+compact subsets. ONE must offer a family of proper open sets putting
+each target inside some member. TWO must achieve that same condition
+with the selected sets. The appointment schedule still works on every
+finite power. In either game, a win on a single factor transfers to
+finite powers with exactly the same permitted information. On the
+square this would give an ordinary Menger win with that same information.
+So the last-two strategy fails in these games even on the single factor.

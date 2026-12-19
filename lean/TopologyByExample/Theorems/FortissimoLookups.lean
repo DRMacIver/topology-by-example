@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FortissimoPowers
-import all TopologyByExample.Wip.FortissimoPowers
+public import TopologyByExample.Theorems.FortissimoPowers
+import all TopologyByExample.Theorems.FortissimoPowers
 import all TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.LeafBundle006
 import all TopologyByExample.Theorems.LeafBundle027

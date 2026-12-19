@@ -40,7 +40,7 @@ all $m$. Each nonempty finite target is the range of a tuple, hence
 lies in a retained member.
 
 Write $B_a(y)$ for the tuples obtained by replacing any of the
-$\infty$ entries of $y$ by ordinals at least $a$, allowing no changes.
+$\infty$ entries of $y$ by ordinals at least $a$, including the unchanged tuple.
 For each legal cover fix one countable ordinal $a$ such that for
 every target $T$ some cover member contains $\bigcup_{y\in T} B_a(y)$.
 To find it, form the family of open sets $V$ for which some cover
@@ -63,7 +63,7 @@ Otherwise choose any member.
 Fix a target $D$. Choose $i$ maximizing the number of positions
 $(x,r)$ with $x\in D$ and $x_r$ an ordinal below $a_i$.
 These sets of positions are nested and finite, so every ordinal
-entry at least $a_i$ is at least every $a_n$. Replace all such entries
+entry of a tuple of $D$ at least $a_i$ is at least every $a_n$. Replace all such entries
 in $D$ by $\infty$. The resulting target occurs at some index $j$
 on the list for $a_i$. At inning $\langle i,j\rangle$ the selection
 therefore contains all of $D$.

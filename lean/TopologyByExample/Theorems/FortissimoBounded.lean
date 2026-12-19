@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FortissimoLookups
+public import TopologyByExample.Theorems.FortissimoLookups
 public import Mathlib.Data.Set.Card
-import all TopologyByExample.Wip.FortissimoPowers
+import all TopologyByExample.Theorems.FortissimoPowers
 import all TopologyByExample.Theorems.CoverGames
 import Mathlib.Order.Filter.Ultrafilter.Basic
 
