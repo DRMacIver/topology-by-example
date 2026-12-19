@@ -980,6 +980,7 @@ public import TopologyByExample.Theorems.NetworkCoherence
 public import TopologyByExample.Theorems.PPointStars
 public import TopologyByExample.Theorems.NormalCovers
 public import TopologyByExample.Theorems.LocalGDelta
+public import TopologyByExample.Theorems.CohenConeNormal
 public import TopologyByExample.Theorems.CoherentKThree
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
@@ -1018,6 +1019,7 @@ public import TopologyByExample.Theorems.CofiniteTopologyHomeomorphisms
 public import TopologyByExample.Theorems.HomeomorphismGroupNonHausdorff
 public import TopologyByExample.Theorems.HomeomorphismGroupSums
 public import TopologyByExample.Theorems.HomeomorphismGroupSums.Records
+public import TopologyByExample.Theorems.IndiscreteExpansion
 public import TopologyByExample.Theorems.InfinitePermutation
 public import TopologyByExample.Theorems.BouquetExtension
 public import TopologyByExample.Theorems.CoarseningRecognition
