@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"built {len(res.pages)} pages in {res.out}" + (" (DRAFTS: includes unformalised material)"
                                                                  if config.drafts else ""))
-        print("\n".join(res.exclusions.lines()))
+        print("\n".join(res.exclusion_lines()))
         if args.cmd == "build":
             return 0
     out = args.out.resolve()

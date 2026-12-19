@@ -6,4 +6,6 @@ license.workspace = true
 description = "Hot inner loops of the Topology by Example Python tooling (derivation propagation, page scanning)."
 
 [dependencies]
+blake3 = "1"
+rayon = "1.12"
 rustc-hash = "2"

@@ -22,7 +22,7 @@ import threading
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 from urllib.parse import urlsplit
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
@@ -5898,12 +5898,29 @@ def _expr_leaves(e: Expr) -> Iterable[str]:
 class BuildResult:
     out: Path
     pages: list[Path]
-    site: Site
+    #: the site model; None for a build whose output was current, which loads the cached model
+    #: when :attr:`site` is first read
+    _site: Site | None
     #: the HTML pages the check of the output scanned and whose links it resolved (``check.check_output``)
     checked_pages: int = 0
     #: with ``scan_resources``: what the output would load from another host
     #: (``check.external_resources``, from the same parse of each page as the check)
     external_resources: tuple[str, ...] | None = None
+    site_loader: Callable[[], Site] | None = field(default=None, repr=False)
+    cached_exclusions: list[str] | None = field(default=None, repr=False)
+
+    @property
+    def site(self) -> Site:
+        if self._site is None:
+            assert self.site_loader is not None
+            self._site = self.site_loader()
+        return self._site
+
+    def exclusion_lines(self) -> list[str]:
+        """What was left out as not yet verified in Lean (``Exclusions.lines``)."""
+        if self._site is None and self.cached_exclusions is not None:
+            return self.cached_exclusions
+        return self.site.exclusions.lines()
 
     @property
     def exclusions(self) -> Exclusions:
@@ -5937,6 +5954,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     content_path = Path(content_dir)
     use_cache = incremental and sources is None
     resolved_cache: Path | None = None
+    fingerprints: dict[str, Any] | None = None
     if use_cache:
         resolved_cache = (
             Path(cache_dir).resolve() if cache_dir is not None
@@ -5948,6 +5966,9 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         )
         if hit is not None:
             return hit
+        # taken before the build reads its inputs: an edit made while it runs is seen by the next
+        fingerprints = inc_mod.compute_fingerprints(content_path, config, with_sources,
+                                                    stat_cache=inc_mod._stat_cache(resolved_cache))
     c = load_content(content_path)
     if sources is None:
         sources = load_sources() if with_sources else Sources()
@@ -5979,11 +6000,10 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         site.finish_cleanup()
     if check.problems:
         raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
-    if use_cache and resolved_cache is not None:
-        fps = inc_mod.compute_fingerprints(content_path, config, with_sources)
-        inc_mod.save_cache(resolved_cache, site, fps)
-    return BuildResult(site.out, pages, site, check.pages,
-                       None if check.resources is None else tuple(check.resources))
+    resources = None if check.resources is None else tuple(check.resources)
+    if use_cache and resolved_cache is not None and fingerprints is not None:
+        inc_mod.save_cache(resolved_cache, site, fingerprints, checked_pages=check.pages, resources=resources)
+    return BuildResult(site.out, pages, site, check.pages, resources)
 
 
 __all__ = ["BuildResult", "SiteConfig", "SiteError", "Sources", "build_site", "load_sources", "grid_totals"]

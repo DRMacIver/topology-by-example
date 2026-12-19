@@ -5,6 +5,9 @@ from pathlib import Path
 
 import pytest
 
+# Tests that passed with the same inputs before are not run again (see result_cache.py).
+from result_cache import pytest_addoption, pytest_configure, pytest_configure_node  # noqa: F401
+
 FIXTURES = Path(__file__).parent / "fixtures"
 
 # A real-site build renders its pages in TBX_SITE_JOBS processes (site/parallel.py). Each render
@@ -12,6 +15,25 @@ FIXTURES = Path(__file__).parent / "fixtures"
 # unless told otherwise: the build is slower but its memory stays near the cost of loading the site.
 if os.environ.get("PYTEST_XDIST_WORKER") and "TBX_SITE_JOBS" not in os.environ:
     os.environ["TBX_SITE_JOBS"] = "1"
+
+
+@pytest.fixture(scope="session")
+def real_site_dir(tmp_path_factory):
+    """Where a test builds the real site, as ``directory(name)``.
+
+    The directory is kept between runs (under ``work/test-site/``), so that a build whose inputs
+    have not changed since the last run is not made again (``build_site(..., incremental=True)``;
+    its cache is keyed by the content of everything the build reads). ``TBX_SITE_CACHE=0`` builds
+    in a temporary directory instead."""
+    if os.environ.get("TBX_SITE_CACHE", "1") == "0":
+        return lambda name: tmp_path_factory.mktemp(f"site-{name}") / "site"
+    root = Path(__file__).resolve().parents[1] / "work" / "test-site"
+
+    def directory(name: str) -> Path:
+        (root / name).mkdir(parents=True, exist_ok=True)
+        return root / name / "site"
+
+    return directory
 
 
 @pytest.fixture

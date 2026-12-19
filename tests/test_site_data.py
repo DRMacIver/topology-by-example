@@ -4,6 +4,7 @@ page agrees with the slice algorithm."""
 
 import html as html_lib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -21,11 +22,12 @@ SPARSE_STUDY = "connectedness-separation-covering"
 
 
 @pytest.fixture(scope="module")
-def built(tmp_path_factory):
+def built(real_site_dir):
     """The publishing build. The builder checks its links (failing on any problem) and, asked to,
-    scans what its pages load from the same parse of each page."""
-    return build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True),
-                      scan_resources=True)
+    scans what its pages load from the same parse of each page. The build is kept between runs
+    and made again only when one of its inputs has changed."""
+    return build_site(real_site_dir("strict"), config=SiteConfig(strict=True), scan_resources=True,
+                      incremental=os.environ.get("TBX_SITE_CACHE", "1") != "0")
 
 
 @pytest.fixture(scope="module")

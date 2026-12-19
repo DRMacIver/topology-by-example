@@ -361,3 +361,32 @@ pub fn index_lean_modules(
         out.decl_sigs,
     ))
 }
+
+/// Content digests of directory trees (see `tbe_kernels::fingerprint`): one per root, each root
+/// ``(path, excluded directory names, extensions)``. ``stat_cache`` is the file remembering the
+/// content hash of each file by its size and modification time.
+#[pyfunction]
+#[pyo3(signature = (roots, stat_cache=None))]
+pub fn tree_digests(
+    py: Python<'_>,
+    roots: Vec<(String, Vec<String>, Vec<String>)>,
+    stat_cache: Option<String>,
+) -> PyResult<Vec<String>> {
+    use tbe_kernels::fingerprint::{tree_digest, Filter, StatCache};
+    py.detach(|| {
+        let mut cache = match &stat_cache {
+            Some(p) => StatCache::load(std::path::Path::new(p)),
+            None => StatCache::default(),
+        };
+        let mut out = Vec::with_capacity(roots.len());
+        for (root, exclude_dirs, extensions) in roots {
+            let filter = Filter { exclude_dirs, extensions };
+            out.push(tree_digest(std::path::Path::new(&root), &filter, &mut cache)?);
+        }
+        if let Some(p) = &stat_cache {
+            cache.save(std::path::Path::new(p));
+        }
+        Ok::<_, String>(out)
+    })
+    .map_err(PyValueError::new_err)
+}
