@@ -254,6 +254,15 @@
     54C30. The space formalised here (mysior-space) is the paper's space,
     with the extra point a written as infinity.
 
+- id: bardyla-supina-zdomskyy-functional
+  kind: reference
+  authors: [Serhii Bardyla, Jaroslav Šupina, Lyubomyr Zdomskyy]
+  title: Ideal approach to convergence in functional spaces
+  year: 2023
+  publisher: arXiv
+  url: https://arxiv.org/abs/2111.05049
+  notes: "Version 3, 11 May 2023. Theorem 3.1 and its application to the Pytkeev property."
+
 - id: bardyla-nyikos-zdomskyy-2025
   kind: reference
   authors:
@@ -797,6 +806,14 @@
     characterization by the Boolean Cantor and Du Bois-Reymond separation conditions
     for perfect zero-dimensional compact spaces. CH is a standing hypothesis on p. 36.
     The equivalent F-space/G-delta formulation is checked in Handbook chapter 11, §1.2.
+
+- id: simon-tsaban-2006-pytkeev
+  kind: reference
+  authors: [Petr Simon, Boaz Tsaban]
+  title: On the Pytkeev property in spaces of continuous functions
+  year: 2006
+  publisher: arXiv
+  url: https://arxiv.org/abs/math/0606270
 
 - id: simon-1971-rudin
   kind: reference
@@ -2867,6 +2884,16 @@
     From a combinatorial principle of V = L, a first countable paranormal
     space with a closed discrete set that is not a regular G-delta; p. 222-223
     discuss Watson's theorem on countably paracompact spaces.
+- id: laver-1976-borel
+  kind: reference
+  authors: [Richard Laver]
+  title: On the consistency of Borel's conjecture
+  year: 1976
+  journal: Acta Mathematica
+  volume: 137
+  pages: 151–169
+  doi: 10.1007/BF02392416
+
 - id: lawrence-1996-box-product-uncountably-many-real-lines
   kind: reference
   authors: [L. Brian Lawrence]
@@ -3244,3 +3271,14 @@
   isbn: null
   url: https://arxiv.org/abs/1310.8622v4
   notes: Theorem 3.2 and the proof of Theorem 4.2 give stronger results for countable Borel ω-covers. The free coordinates in Definition 3.3 are used here for open covers.
+
+- id: arhangelskii-bella-fan-tightness
+  kind: reference
+  authors: ["A. V. Arhangel'skii", Angelo Bella]
+  title: Countable fan-tightness versus countable tightness
+  year: 1996
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 37
+  issue: 3
+  pages: 565–576
+  url: https://dml.cz/handle/10338.dmlcz/118863

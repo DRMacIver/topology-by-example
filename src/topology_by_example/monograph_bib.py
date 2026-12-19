@@ -68,7 +68,14 @@ def cited_entries(
     extra = mdir / "extra_refs.bib"
     available = {e["id"] for e in index_entries}
     if extra.is_file():
-        available |= bib_keys(extra.read_text(encoding="utf-8"))
+        manual = bib_keys(extra.read_text(encoding="utf-8"))
+        duplicates = sorted(cited & available & manual)
+        if duplicates:
+            raise BibliographyError(
+                f"{monograph_id}: remove duplicate key(s) from extra_refs.bib already "
+                f"in generated/references.bib: {', '.join(duplicates)}"
+            )
+        available |= manual
     missing = sorted(cited - available)
     if missing:
         raise BibliographyError(

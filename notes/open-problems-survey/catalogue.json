@@ -125181,7 +125181,7 @@
         "M. Sakai"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Sakai–Scheepers, Combinatorics of Open Covers, Sec. 4.5 (after Theorem 4.48), p. 768",
+      "locator": "Sakai–Scheepers, Combinatorics of Open Covers, Sec. 4.5 (after Theorem 4.48), p. 772",
       "axioms_or_forcing_note": "ZFC question.",
       "status_notes": "Companion question to the Reznichenko characterization of C_p(X) in Sec. 4.5.",
       "rank": 4359,
@@ -125200,7 +125200,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 76,
       "tier": "B",
-      "statement_prose": "For a Tychonoff space X whose function space C_p(X) has the Reznichenko (weakly Fréchet–Urysohn) property, must every open omega-cover U of X (not only omega-shrinkable ones) contain pairwise disjoint finite subfamilies F_n whose unions form an omega-cover of X?",
+      "statement_prose": "For a Tychonoff space X whose function space C_p(X) has the Reznichenko (weakly Fréchet–Urysohn) property, must every open omega-cover U of X (not only omega-shrinkable ones) contain pairwise disjoint finite subfamilies F_n such that each finite subset of X lies in one member of F_n for all but finitely many n?",
       "standing_assumptions": [
         "X is Tychonoff",
         "C_p(X) has the Reznichenko property"
@@ -125209,9 +125209,9 @@
         "M. Sakai"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
-      "locator": "Sakai–Scheepers, Combinatorics of Open Covers, Sec. 4.5 (after Theorem 4.48), p. 768",
+      "locator": "Sakai–Scheepers, Combinatorics of Open Covers, Sec. 4.5 (after Theorem 4.48), p. 772",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Sakai proved the equivalence using omega-shrinkable omega-covers and asked whether the omega-shrinkability restriction can be dropped. Formalization corrected on 2026-12-11 (issue #46). The Reznichenko condition applies to points outside the set.",
+      "status_notes": "Sakai proved the equivalence using omega-shrinkable omega-covers and asked whether the omega-shrinkability restriction can be dropped. Theorem 4.46 on p. 771 requires a single member in every sufficiently late block. Corrected on 2026-12-19 after checking the question on p. 772. This is the forward implication of TBE-OP-1773. Formalization corrected on 2026-12-11 (issue #46). The Reznichenko condition applies to points outside the set.",
       "rank": 4360,
       "id": "TBE-OP-4366"
     },

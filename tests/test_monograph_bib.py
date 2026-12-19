@@ -39,6 +39,13 @@ def test_extra_refs_satisfy_citation_without_entry(tmp_path):
     assert bib_keys("@article{k1,\n x\n}\n% @book{k2,\n") == {"k1"}
 
 
+def test_only_generated_keys_can_conflict_with_extra_refs(tmp_path):
+    mdir, gen = _monograph(tmp_path, r"\cite{b}", extra="@book{a, title={A}}")
+    assert cited_entries("m", mdir, None, gen, INDEX) == [{"id": "b"}]
+    with pytest.raises(BibliographyError, match=r"m: .*extra_refs\.bib.*references\.bib: a"):
+        cited_entries("m", mdir, None, {"t.tex": r"\cite{a}"}, INDEX)
+
+
 def test_missing_key_is_an_error_naming_key_and_monograph(tmp_path):
     mdir, gen = _monograph(tmp_path, r"\cite{a,nope}", generated={"t.tex": r"\cite{also-nope}"})
     with pytest.raises(BibliographyError, match=r"m: .*also-nope, nope"):
