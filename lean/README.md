@@ -1372,6 +1372,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
   simplified Arens square and compact-complement real line.
 - `TopologyByExample/Theorems/SquareConeArcs.lean` and `SineCurveArcs.lean`:
   global arcs in the two squares, extended sine curve and Warsaw circle.
+- `TopologyByExample/Theorems/CwManifold.lean` supplies a fixed-dimensional
+  manifold structure for compact homogeneous CW complexes. The companion
+  modules ending in `Classes` and `Orientation` prove top homology nonvanishing
+  modulo two and, when first integral homology vanishes, over every field.
+  `CwManifoldMonodromy` supplies the section theorem for abelian coverings.
+  `CwManifoldAcyclic` and `CwManifoldRational` give the acyclicity obstructions.
 - `TopologyByExample/Theorems/CountableRemainderMetacompact.lean`,
   `DeletedRadiusMetacompact.lean` and `DeletedDiameterMetacompact.lean`: point-finite
   refinements with countable or closed discrete remainders in modified planes.
