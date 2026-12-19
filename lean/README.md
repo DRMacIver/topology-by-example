@@ -254,6 +254,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 `Theorems/RothbergerCompact.lean` proves that compact subsets of a Rothberger space with
 countable pseudocharacter are countable. It follows that every path in the space is constant.
+`Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
+compactly coherent.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
