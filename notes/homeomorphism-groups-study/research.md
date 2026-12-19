@@ -132,4 +132,28 @@ Eight profiles meet both of the last two questions. The union contains
 78 profiles. The other 1,902 missing profiles have no question assigned
 to them. No claim about their status in the literature is intended.
 
+## Further restrictions on the countable case
+
+Here is an informal check on potential examples for the second question.
+Let $X$ be the reduced countably infinite hyperconnected $T_1$ space,
+with strong local homogeneity and countable homeomorphism group $G$.
+
+Every proper closed subspace $F$ is second countable. In fact the sets
+$F\setminus g^{-1}[F]$ for $g\in G$ form a base on $F$. Given $x\in F$
+and an open neighbourhood $U$ in $X$, take a basic neighbourhood
+$V\subseteq U$ on which the homeomorphisms supported in $V$ act
+transitively. Hyperconnectedness gives $y\in V\setminus F$. Choose
+such a homeomorphism $g$ sending $x$ to $y$. The indicated relatively
+open set contains $x$ and lies inside $V$, since $g$ fixes the exterior.
+
+In fact some proper closed subspace must be nondiscrete. If all were
+discrete and one were infinite, all permutations of that subspace would
+extend by the identity. They preserve closed sets in both directions
+since every subset of a proper closed set is then closed. If all proper
+closed sets were finite, every permutation of $X$ would work. Both
+cases contradict countability of $G$. A nonisolated point of a
+nondiscrete proper closed subspace is therefore the limit of a sequence
+of distinct other points. By homogeneity this holds at every point of
+$X$, even though $X$ cannot have a countable π-base.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
