@@ -1068,6 +1068,7 @@ public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.OpenOrbitCompactGames
 public import TopologyByExample.Theorems.OpenOrbitStrategies
 public import TopologyByExample.Theorems.OrbitMinima
+public import TopologyByExample.Theorems.OrbitTranslates
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
@@ -1964,6 +1965,7 @@ public import TopologyByExample.Theorems.PreconnectedCover
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
 public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
+public import TopologyByExample.Theorems.PiExtent
 public import TopologyByExample.Theorems.PointNetworkCompactness
 public import TopologyByExample.Theorems.PrespectralHomeomorphisms
 public import TopologyByExample.Theorems.PseudoRelative
