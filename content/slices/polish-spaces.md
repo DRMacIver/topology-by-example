@@ -145,6 +145,17 @@ Starting with the [rigid marked tree over the natural numbers](../spaces/marker-
 and choosing different gluing points gives a
 [rigid example](../theorems/dispersion-double-rigidity.md).
 
+Joining two copies at two points in opposite orders gives the cycle
+in the [dispersion cycle construction](../operators/dispersion-cycle.md).
+Exchanging the copies interchanges the junctions. Attaching a third
+copy at one junction retains a
+[fixed-point-free map](../theorems/dispersion-cycle-fixed-points.md)
+by retraction. The choice of attachment site on this copy ensures
+that [rigidity is preserved and reflected](../theorems/dispersion-cycle-rigidity.md).
+The resulting space is [punctiform](../theorems/dispersion-cycle-connectedness.md)
+and retains the [dimension bounds](../theorems/dispersion-cycle-dimension.md)
+of the original space.
+
 The [cone](../operators/uniform-cone.md) gives two contrasting
 infinite-dimensional examples. Over the
 [Rubin–Schori–Walsh space](../spaces/rsw-space/index.md) it has the

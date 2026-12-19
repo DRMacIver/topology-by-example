@@ -438,6 +438,65 @@ cover, so the dimension bounds are unchanged. This gives both a rigid
 and a nonrigid punctiform example in each of the four dimension
 classes, all with the fixed-point property and none biconnected.
 
+\subsection{Dispersion cycles}
+
+The same eight spaces also give examples without the fixed-point
+property. Choose a separation $U,V$ of $X\setminus\{p\}$ and points
+$a\in U$, $b\in V$. In three copies $L,R,T$ make the identifications
+\[
+   L(a)=R(b)=T(c),\qquad L(b)=R(a).
+\]
+For a rigid space choose $c$ outside $\{p,a,b\}$, and otherwise take
+$c=p$. Write $\Gamma(X)$ for this space.
+
+The union $L\cup R$ is a cycle in the sense of the pattern of
+identifications. In fact no nondegenerate continuum occurs anywhere
+in $\Gamma(X)$. Deleting the junctions and the three copies of $p$
+leaves a disjoint sum of totally disconnected spaces. If a compact
+connected subspace meets the complement of this finite set, its
+intersection with the complement is locally compact and totally
+disconnected. Hence it is zero-dimensional, so a point of the
+intersection has a clopen neighbourhood inside a compact neighbourhood.
+That clopen neighbourhood is compact and therefore clopen in the
+whole subspace, forcing the subspace to lie in the complement and
+thus to be a singleton. A connected subspace contained in the
+finite deleted set also has at most one point.
+
+Use a complete metric $d$ on each copy. The distance from $L(x)$ to
+$R(y)$ is the smaller of $d(x,a)+d(y,b)$ and $d(x,b)+d(y,a)$. This
+gives a metric on the cycle since the distance between the junctions
+is the same in each copy. Attach $T$ by the wedge metric. The three
+closed copies give completeness, separability and the same dimension
+bounds as before. The two sets $T$ and $(L\cup R)\setminus\{L(a)\}$
+partition the space into nondegenerate connected sets.
+Collapsing $T$ onto the triple point and then interchanging $L(x)$
+and $R(x)$ gives a fixed-point-free map. In particular the two
+junctions are exchanged.
+
+If $X$ is nonrigid, a nonidentity homeomorphism of $T$ fixes $T(p)$
+and extends by the identity. For rigid $X$ the following argument
+recovers the copies. A connected set missing $L(p)$ meets $L$ in
+only finitely many points. Indeed, if it lies in $L$ this follows
+from total disconnectedness. Otherwise its trace on $L(U)$ together
+with $L(a)$ is connected. In a separation of that enlarged trace,
+the part missing $L(a)$ would be clopen in the original set, by
+pasting on the relatively closed pieces $L(U)$, $L(V)$ and $R\cup T$
+of the punctured space. Thus only $L(a)$ can occur on this side.
+The other side gives only $L(b)$. The argument works for $R$ as well,
+and for $T$ with its single site.
+
+Consequently the three copies of $p$ alone form a dispersion set.
+Every finite dispersion set contains all three, since deleting
+finitely many points away from $p$ in $X$ leaves it connected and
+infinite. Thus a homeomorphism permutes the three copies of $p$.
+The image of a piece must lie in the piece containing the corresponding
+image of $p$, except possibly for finitely many points. These exceptions
+would form a clopen subset of the image. Applying the same argument
+to the inverse shows that whole pieces are permuted. Rigidity of $X$
+forces preservation of the labels on each piece. At the sole point
+common to all three the labels $a,b,c$ are distinct, so all three
+pieces are fixed pointwise.
+
 \subsection{Rigid attachments without new paths}
 
 To make a space rigid while preserving total path disconnectedness,
