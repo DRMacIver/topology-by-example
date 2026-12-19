@@ -563,3 +563,44 @@ def test_solution_replay_reads_catalogue_once_per_batch(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="not a proved single-carrier"):
         _collect_study_witness_bits(c, s.properties, ())
     assert len(reads) == 3
+
+
+def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from topology_by_example import reconstruction
+    from topology_by_example.study_replay import replay
+
+    root, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    records = {key: SimpleNamespace(resolution="proved", lean_declaration="Example.result")
+               for key in ["TBE-OP-0001", "TBE-OP-0002"]}
+    rows = {"TBE-OP-0001": [("gamma", False)], "TBE-OP-0002": [("beta", False)]}
+    monkeypatch.setattr(reconstruction, "catalogue_rows", lambda _: (rows, records))
+    recipe = "sum(solution(tbe-op-0001), sum(s001, solution(tbe-op-0002)))"
+    select(root / "certificates/toy.json", [
+        {"pattern": "000", "verified_witnesses": [recipe]},
+    ])
+    c = load_content(root)
+    s = c.slices["toy"]
+    original = set(c.spaces)
+    assert replay(c, s).unconditional == {0}
+    assert result_json(decide(c, s, 0))["expression"] == {"recipe": recipe}
+    assert set(c.spaces) == original
+    assert sparse.sparse_spaces(c, s) == ["s001"]
+    result = build_site(tmp_path / "site", root, SiteConfig(strict=True), with_sources=False)
+    page = (result.out / "monographs/toy.html").read_text()
+    assert all(key in page for key in records)
+    records["TBE-OP-0001"].resolution = "disproved"
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        replay(c, s)
+    records["TBE-OP-0001"].resolution = "proved"
+    rows["TBE-OP-0001"].clear()
+    with pytest.raises(ValueError, match="unknown property"):
+        replay(c, s)
+
+
+@pytest.mark.parametrize("text", ["sum(foo, solution(nope))",
+                                  "sum(solution(tbe-op-0001, foo), x)",
+                                  "sum(foo, solution(TBE-OP-0001))"])
+def test_invalid_solution_operand(text):
+    with pytest.raises(ValueError, match="invalid solution recipe"):
+        sparse.solution_ids(text)

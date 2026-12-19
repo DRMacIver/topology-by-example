@@ -1,0 +1,5 @@
+hereditarily-paracompact-dispersion-aspherical
+hereditarily-paracompact-dispersion-torsion-free
+hereditarily-paracompact-dispersion-acyclic
+hereditarily-paracompact-dispersion-fg-homology
+hereditarily-paracompact-dispersion-torsion-free-homology

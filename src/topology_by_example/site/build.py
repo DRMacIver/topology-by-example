@@ -2584,8 +2584,12 @@ class Site:
         by :meth:`arg_name` (a member by its example); sums and products infix ("A ⊔ B"), other
         constructions in words (:meth:`construction_html`), bracketed when not ``top``."""
         if isinstance(e, SolutionExpression):
-            entry = self.catalogue.by_id.get(e.problem_id) if self.catalogue else None
-            label = Markup("the witness for {}").format(e.problem_id)
+            from ..content import parse_expr
+            e = parse_expr(e.recipe)
+        if isinstance(e, tuple) and e[0] == "solution":
+            pid = e[1][0].upper()
+            entry = self.catalogue.by_id.get(pid) if self.catalogue else None
+            label = Markup("the witness for {}").format(pid)
             return Markup('<a href="{}">{}</a>').format(root + entry.page_path, label) if entry else label
         if isinstance(e, str):
             label = self.arg_name(e) if arg else None
@@ -5384,15 +5388,17 @@ class Site:
         return model
 
     def sparse_proofs(self, sid: str, rv: RowView, root: str) -> Markup:
-        """Link the exact catalogue answers used to complete a named example."""
+        """Link matching signed catalogue proofs, including independently derivable facts."""
         from ..reuse_evidence import named_support
 
         links = [self.see_lean("slice-witness", f"{sid}/{rv.row}", root, "Proof")]
         if isinstance(rv.expression, str) and self.catalogue:
             study = self.full.slices[sid]
-            known = evaluate(self.pub, rv.expression).derivations
-            missing = set((*study.properties, *study.ambient)) - known.keys()
-            for key, prop, _ in named_support(self.pub, rv.expression, missing):
+            signs = dict(zip(study.properties, rv.values, strict=True))
+            signs.update(dict.fromkeys(study.ambient, True))
+            for key, prop, truth in named_support(self.pub, rv.expression, set(signs)):
+                if signs[prop] != truth:
+                    continue
                 entry = self.catalogue.by_id[key]
                 links.append(Markup('<a href="{}">{} ({})</a>').format(
                     root + entry.page_path, self.name("property", prop), key))

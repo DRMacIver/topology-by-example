@@ -261,7 +261,12 @@ class Refuted:
 class SolutionExpression:
     """A space obtained existentially, without choosing a canonical carrier."""
     study: str
-    problem_id: str
+    recipe: str
+
+    @property
+    def problem_id(self):
+        from .catalogue_recipes import solution_id
+        return solution_id(self.recipe)
 
 
 @dataclass(frozen=True)
@@ -579,7 +584,7 @@ def pretty(e: Expr | SolutionExpression) -> str:
     """A sum of spaces as ``a + b + c``, a product as ``a × b × c``; anything else as
     :func:`expr_str`."""
     if isinstance(e, SolutionExpression):
-        return f"the witness for {e.problem_id}"
+        return f"the witness for {e.problem_id}" if e.problem_id else e.recipe
     if isinstance(e, tuple) and e[0] in PRETTY_INFIX and all(isinstance(a, str) or a[0] == e[0] for a in e[1]):
         return PRETTY_INFIX[e[0]].join(pretty(a) for a in e[1])
     return expr_str(e)
@@ -594,8 +599,11 @@ def result_json(r: Result) -> dict:
             out["theorems"] = list(r.theorems)
         return out
     if isinstance(r, Witness):
-        expression = ({"solution": r.expression.problem_id} if isinstance(r.expression, SolutionExpression)
-                      else expr_json(r.expression))
+        if isinstance(r.expression, SolutionExpression):
+            expression = ({"solution": r.expression.problem_id} if r.expression.problem_id
+                          else {"recipe": r.expression.recipe})
+        else:
+            expression = expr_json(r.expression)
         return {"kind": r.kind, "expression": expression, "text": pretty(r.expression),
                 "requires": list(r.requires)}
     if isinstance(r, Independent):

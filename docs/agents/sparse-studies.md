@@ -17,6 +17,16 @@ The file is relative to `content/`. Its `format` is
 has a `pattern` of zeros and ones and a `recipe`. Bit zero is the first
 property. An entry can name a canonical space, a composition of constructors,
 or a catalogue problem with a proved existential statement matching the row.
+A proof can also supply an operand. For example,
+`product(finite-discrete, solution(tbe-op-6213))` uses two copies of a
+space satisfying the proved statement. Each distinct problem supplies
+a separate carrier with only the stated signs. The checker applies the
+ordinary implication and operator laws, including any side conditions
+proved from those signs by the implications in `content/conditions.yaml`.
+It checks the ambient class and every target sign on the result. A
+half award or a refutation cannot supply a carrier. The temporary names
+exist only during replay and never enter the space catalogue.
+
 Assumptions for conditional constructions stay in the study record.
 
 ## Checking the installed studies

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11288
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoEndedSpines.triple138
+points: 10
+notes: >-
+  The two-ended cofinite spines form a pseudocompact pseudonormal space.
+  The private ends are a closed discrete subset of size continuum.

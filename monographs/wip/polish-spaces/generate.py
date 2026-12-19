@@ -99,6 +99,7 @@ OP_DISPLAY = {
     "sum": r"\oplus",
     "product": r"\times",
     "wedge": r"\vee",
+    "dense-attachment": r"\mathcal{D}",
     "pruned-frame-attachment": r"\mathcal{F}_{*}",
     "frame-attachment": r"\mathcal{F}",
     "arcless-attachment": r"\mathcal{A}",

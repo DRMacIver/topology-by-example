@@ -81,7 +81,24 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   (strong local homogeneity), `Theorems/RigidMetricBouquet` and `Spaces/RigidSquareBouquet`
   (a nonseparable rigid metric space), `Spaces/RefinedTreeApex` (a countable rigid
   non-Hausdorff space), and `Spaces/CountableActionsPlane` and
-  `Spaces/CountableActionsCyclic` (two countably infinite group examples).
+  `Spaces/CountableActionsCyclic` (two countably infinite group examples),
+  `Theorems/RigidGapOrbit` and `Spaces/RigidGap{Arms,Compact,Uniform,Double}`
+  (compact invariant sets and repeated rigid squares),
+  `Theorems/RigidGapCentre`, `Spaces/RigidGapFinite{,Metric,Compact}` and
+  `Spaces/RigidGapTorsion` (finite actions and metric examples),
+  `Theorems/CountableActionsRigidProduct` and `Spaces/OppositeOrdinalProduct`
+  (products preserving the action on one factor),
+  `Spaces/CountableActionsShift` (the integer action on a chain of rigid squares),
+  `Spaces/CountableActionsIntervals` (the induced rational order action),
+  `Spaces/CountableActionsAffine` (a noncommutative regular action),
+  `Theorems/CountableActionsProduct` (hyperconnected factors),
+  `Theorems/CountableActionsReflection` (compact-open topology on factors),
+  `Theorems/InseparablePoint` and `Spaces/InseparablePointExamples` (constant Hausdorff images),
+  `Theorems/ContinuumPowerCDH`, `Theorems/ProductOpenComponents`,
+  `Spaces/LargeCirclePower` and `Spaces/RisingRealPowers` (large products and sums),
+  `Operators/CofinitePointEscape` (failure of continuity of composition),
+  `Spaces/CWStarShift` (an infinite cyclic action on the spokes),
+  and `Theorems/DoubleReflections` (properties of a component of a product).
   Study coverage is computed externally from these and other checked claims.
 - **`Slices/` (164 files, ~762k lines):** Machine-checked sparse classification certificates and
   complete decision procedures backing the *Topology by Example* monographs — Volume 1
@@ -1668,6 +1685,11 @@ with Borel’s conjecture for sets of reals. The `BorelIn` modules in
 certificates in `Axioms/Independence` are `sparseAgreementConsistent` and
 `borelConjectureConsistent`.
 
+`Theorems/BorelWords` transfers the countability conclusion to the
+prefix metric on sequences over any countable alphabet. The applications
+to integer sequences and to ordinal-length Rothberger games are in
+`OpenProblems/Resolved/BorelFurther` and `BorelSpectrum`.
+
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
 ground sets. `Forces.lean` transports forced membership by partial
 renamings. `Delta.lean` proves the countable Δ-system theorem inside
@@ -2118,6 +2140,10 @@ the dimension argument. `Spaces/PolPeano.lean` embeds any nonempty compact metri
 space in a Peano continuum by extending a surjection from the Cantor set.
 `Spaces/PeanoPol.lean` applies this to Pol’s compactum and proves the dimension properties.
 
+`Spaces/BranchingPointed.lean` gives contractions fixing any chosen point of the complete
+rationally branching tree. `Spaces/BranchingStabilizers.lean` gives nonidentity
+homeomorphisms fixing such a point by permuting sibling subtrees.
+
 ### Order/cardinal bounds and van Douwen's space
 
 `Theorems/LocalCharacter.lean` constructs minimum-attaining neighbourhood bases.
@@ -2277,6 +2303,10 @@ the Pytkeev property for pointwise convergence on a δ-space, the clopen
 criterion on zero-dimensional spaces, and the transfers for the Pytkeev
 property. `Spaces/DeltaSet.lean` supplies a named example and its real
 function space, which is Pytkeev and fails to be Fréchet–Urysohn.
+In the opposite direction, `PytkeevTests` and `PytkeevBorel` give strong
+measure zero for every real image of a domain with Pytkeev real function
+space. For Tychonoff domains, Borel’s conjecture then gives the
+Fréchet–Urysohn property of the function space.
 
 `Reznichenko`, `ReznichenkoBasic` and `ReznichenkoMaps` treat disjoint
 finite selections at closure points. `OmegaGroupable`, `GroupableSubcovers`,
@@ -2736,6 +2766,9 @@ dense connected rigid open subspace of the complement.
 
 ## Polish spaces: rigid attachments, rigid sums and wedges
 
+- `Operators/DenseAttachment.lean` attaches pairs of identical rooted spaces at a dense
+  sequence. The transfer theorems cover fixed points, paths, local connectedness, cut points,
+  countable dispersion, punctiformity, rigidity and dimension.
 - `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
   (compactness, local compactness, σ-compactness, local connectedness), along continuous
   injections (total path disconnectedness, being punctiform, a countable dispersion set) and along
