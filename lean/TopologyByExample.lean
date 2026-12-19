@@ -236,6 +236,7 @@ public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofinitePointEscape
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers.Records
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -427,6 +428,7 @@ public import TopologyByExample.Spaces.CWGraphProducts
 public import TopologyByExample.Spaces.CWKlein
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWStar
+public import TopologyByExample.Spaces.CWStarShift
 public import TopologyByExample.Spaces.CWSuspendedPlane
 public import TopologyByExample.Spaces.CWTheta
 public import TopologyByExample.Spaces.CWThetaProductsCircle

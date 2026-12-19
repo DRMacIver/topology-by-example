@@ -90,6 +90,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/CountableActionsProduct` (hyperconnected factors),
   `Theorems/ContinuumPowerCDH`, `Theorems/ProductOpenComponents`,
   `Spaces/LargeCirclePower` and `Spaces/RisingRealPowers` (large products and sums),
+  `Operators/CofinitePointEscape` (failure of continuity of composition),
+  `Spaces/CWStarShift` (an infinite cyclic action on the spokes),
   and `Theorems/DoubleReflections` (properties of a component of a product).
   Study coverage is computed externally from these and other checked claims.
 - **`Slices/` (164 files, ~762k lines):** Machine-checked sparse classification certificates and
