@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.HomogeneousCutStabilizers
-public import TopologyByExample.Wip.HomogeneousCutLine
+public import TopologyByExample.Theorems.HomogeneousCutStabilizers
+public import TopologyByExample.Theorems.HomogeneousCutLine
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 import TopologyByExample.Theorems.HomeomorphInvariance

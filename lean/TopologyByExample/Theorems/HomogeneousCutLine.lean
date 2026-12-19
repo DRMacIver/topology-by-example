@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.HomogeneousCutMapping
+public import TopologyByExample.Theorems.HomogeneousCutMapping
 public import TopologyByExample.Theorems.HomogeneousOrder
 public import TopologyByExample.Theorems.HomogeneousLine
 import Mathlib.Analysis.Real.Cardinality

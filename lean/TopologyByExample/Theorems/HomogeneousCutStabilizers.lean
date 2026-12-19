@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.HomogeneousCutOrbits
+public import TopologyByExample.Theorems.HomogeneousCutOrbits
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.CutPoints
 import all TopologyByExample.Theorems.PolishSpacesSmallStrata

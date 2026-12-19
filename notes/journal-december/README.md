@@ -24,7 +24,7 @@ priority claims.
 | 15 | Complementary topologies | [85, traces, trees and countable powers](85-complements.md) |
 | 16 | Scattered quotients | [86, simultaneous open traces and prescribed quasicomponents](86-scattered.md) |
 | 17 | Paths in perfectly normal continua | [87, sphere fibres and open colouring](87-paths.md) |
-| 18 | Homogeneous spaces with a cut point | Apply the order representation to point stabilisers |
+| 18 | Homogeneous spaces with a cut point | [88, ordered pairs and analytic tests for the line](88-cut-point.md) |
 | 19 | Sequential Boolean function spaces | [89, clopen diagonals, developable targets and the sharp exponent](89-boolean.md) |
 | 20 | Joins of Fréchet group topologies | Give the sequence-group reduction from a bad square |
 | 21 | Katowice | Attribute the original proof and explain the cardinal reduction |

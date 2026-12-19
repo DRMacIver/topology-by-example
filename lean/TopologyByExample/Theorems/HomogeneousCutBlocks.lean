@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.HomogeneousCutStabilizers
+public import TopologyByExample.Theorems.HomogeneousCutStabilizers
 
 /-!
 # Inheriting countable dense homogeneity through open blocks

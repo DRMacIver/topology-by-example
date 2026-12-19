@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.HomogeneousCutPairs
+public import TopologyByExample.Theorems.HomogeneousCutPairs
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
 
 /-!

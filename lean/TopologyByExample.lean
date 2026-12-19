@@ -1167,6 +1167,13 @@ public import TopologyByExample.Theorems.FrechetJoinRows
 public import TopologyByExample.Theorems.JoinTightness
 public import TopologyByExample.Theorems.HomogeneousBaire
 public import TopologyByExample.Theorems.HomogeneousCuts
+public import TopologyByExample.Theorems.HomogeneousCutBlocks
+public import TopologyByExample.Theorems.HomogeneousCutLine
+public import TopologyByExample.Theorems.HomogeneousCutMapping
+public import TopologyByExample.Theorems.HomogeneousCutObstruction
+public import TopologyByExample.Theorems.HomogeneousCutOrbits
+public import TopologyByExample.Theorems.HomogeneousCutPairs
+public import TopologyByExample.Theorems.HomogeneousCutStabilizers
 public import TopologyByExample.Theorems.HomogeneousLine
 public import TopologyByExample.Theorems.HomogeneousOrder
 public import TopologyByExample.Theorems.CrossFanStars
