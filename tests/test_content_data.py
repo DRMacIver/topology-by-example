@@ -227,3 +227,25 @@ def test_pibase_theory(content, refs):
         unproved.clause("X")
     facts, conflicts = deduce([unproved], {"compact": True})
     assert not conflicts and "finite" not in facts
+
+
+def test_skipped_branches_decide_nothing_new(content):
+    """``derived_cases`` does not derive a space's row under an axiom literal when it is plain that
+    the literal decides nothing new for the space (``_branch_adds_nothing``): for every branch it
+    skipped on the real content, and on the content without its unverified results (where more is
+    undecided), the row under the literal has exactly the values of the row in ZFC."""
+    from topology_by_example.content import _axiom_cache, derived_cases, space_row
+    from topology_by_example.site.publish import lean_only
+
+    verified = lean_only(content)
+    for c in (content, verified):
+        for sid in c.spaces:
+            for pid in c.property_order:
+                derived_cases(c, sid, pid)
+        skipped = [k for k, (_, plain) in _axiom_cache(c).get("adds_nothing", {}).items() if plain]
+        assert skipped
+        for sid, literal in skipped:
+            base, branch = space_row(c, sid), space_row(c, sid, (literal,))
+            assert not branch.contradictions, (sid, literal)
+            assert ({p: d.value for p, d in branch.derivations.items()}
+                    == {p: d.value for p, d in base.derivations.items()}), (sid, literal)

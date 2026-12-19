@@ -616,6 +616,23 @@ class StudyView:
         return sorted(out.items())
 
 
+@contextlib.contextmanager
+def _no_collection() -> Iterator[None]:
+    """Without the cyclic garbage collector, for a computation that makes millions of objects it
+    keeps (the model's rows): every collection in between walks them all again, which was a
+    quarter of the time of computing the model. What becomes garbage meanwhile is freed by
+    reference counting, or by the collector afterwards."""
+    import gc
+
+    was = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if was:
+            gc.enable()
+
+
 class _CompiledTemplates(BytecodeCache):
     """The compiled templates, kept for the life of the process: every :class:`Site` has its own
     environment (its globals name the site), and without this each one would parse and compile
@@ -825,7 +842,8 @@ class Site:
                     self.answer_paths[negate(hub['id'])] = hub['if_disproved']
 
         # (the model's other processes do not read the library: it is loaded while they work)
-        self._compute(lean)
+        with _no_collection():  # (for a caller that builds a Site itself)
+            self._compute(lean)
         self._compute_citations()
         self._resolve_lean_links()
         if not config.full_lean_pages:
@@ -6366,32 +6384,34 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         fingerprints = inc_mod.compute_fingerprints(content_path, config, with_sources,
                                                     stat_cache=inc_mod._stat_cache(resolved_cache))
     lap = _laps()
-    c = load_content(content_path)
-    if sources is None:
-        sources = load_sources() if with_sources else Sources()
-    lap("load")
-    def invalid(problems: list[str]) -> SiteError:
-        return SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
-                         + "\n  ".join(problems))
+    # (loading, validating and the model make objects that are kept: see _no_collection)
+    with _no_collection():
+        c = load_content(content_path)
+        if sources is None:
+            sources = load_sources() if with_sources else Sources()
+        lap("load")
+        def invalid(problems: list[str]) -> SiteError:
+            return SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
+                             + "\n  ".join(problems))
 
-    if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
-        # a large content is validated by another process while this one computes the model
-        wait = _aside(lambda: validate_content(c, sources.refs))
-        validated = lambda: validate_content(c, sources.refs) if (done := wait()) is None else done[0]  # noqa: E731
-        # ... and another parses every formula of the prose once, for all the rendering processes
-        formulas = _aside(lambda: valid_formulas(_prose(c)))
-    else:
-        problems = validate_content(c, sources.refs)
-        if problems:
-            raise invalid(problems)
-        validated = None
-    try:
-        site = Site(c, out_path, config, sources, aside=validated is not None)
-    except BaseException:
-        problems = validated() if validated is not None else []
-        if problems:  # the model of an invalid content may well fail: say what is invalid
-            raise invalid(problems) from None
-        raise
+        if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
+            # a large content is validated by another process while this one computes the model
+            wait = _aside(lambda: validate_content(c, sources.refs))
+            validated = lambda: validate_content(c, sources.refs) if (done := wait()) is None else done[0]  # noqa: E731
+            # ... and another parses every formula of the prose once, for all the rendering processes
+            formulas = _aside(lambda: valid_formulas(_prose(c)))
+        else:
+            problems = validate_content(c, sources.refs)
+            if problems:
+                raise invalid(problems)
+            validated = None
+        try:
+            site = Site(c, out_path, config, sources, aside=validated is not None)
+        except BaseException:
+            problems = validated() if validated is not None else []
+            if problems:  # the model of an invalid content may well fail: say what is invalid
+                raise invalid(problems) from None
+            raise
     lap("model")
     if validated is not None:
         problems = validated()
@@ -6408,7 +6428,13 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     site.prepare_output(scan_resources)
     try:
         if jobs == 1:
-            site.build_pages()
+            import gc
+
+            gc.freeze()  # the model is read, never freed: the collector need not walk it per page
+            try:
+                site.build_pages()
+            finally:
+                gc.unfreeze()
         else:
             # the workers render while this process renders the native pages and writes the data
             parallel.render_pages(site, jobs, meanwhile=lambda: (site.build_native_pages(), site.write_data()))

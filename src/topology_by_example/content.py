@@ -4516,6 +4516,79 @@ class DerivedCase:
     derivation: Derivation
 
 
+def _branch_adds_nothing(c: Content, sid: str, lit: str) -> bool:
+    """Is it plain that the row of ``sid`` under the axiom literal ``lit`` decides exactly what its
+    row in ZFC decides? A sufficient test, made without deriving the row under ``lit``, for a
+    space with no requirements: the same holds of its arguments, none of its independent values
+    has a case under ``lit``, and none of the theorems that need an axiom ``lit`` gives (those
+    the row under ``lit`` has over the ZFC row) is violated or one literal short of concluding
+    on the ZFC values. The ZFC values are then closed under every theorem of the row under
+    ``lit``, so the two rows have the same values (their derivations may differ). Every clause of
+    such a theorem is tested, whether or not its side conditions are established, and anything
+    unusual answers False: the caller then derives the row."""
+    base = space_row(c, sid)
+    ac = _axiom_cache(c)
+    known = ac.setdefault("adds_nothing", {})
+    hit = known.get((sid, lit))
+    if hit is not None and hit[0] is base:
+        return hit[1]
+    known[(sid, lit)] = (base, False)  # (a construction cycle answers False)
+    answer = _plain_branch(c, sid, lit, base, ac)
+    known[(sid, lit)] = (base, answer)
+    return answer
+
+
+def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
+    sp = c.spaces[sid]
+    if base.contradictions or space_requirements(c, sid) or any(a not in c.spaces or a == sid for a in sp.args):
+        return False
+    extra = ac.setdefault("branch_theorems", {}).get(lit)
+    if extra is None:
+        allowed = axiom_consequences(c, lit)
+        implications = [(t, ()) for t in c.implications(allowed) if t.axioms]
+        implications += [(x.theorem, x.spaces) for x in induced_clauses(c)
+                         if x.theorem.axioms and set(x.theorem.axioms) <= allowed]
+        transfers: dict[str, list[Theorem]] = {}
+        for t in c.theorems.values():
+            if t.kind == "transfer" and t.axioms and set(t.axioms) <= allowed:
+                transfers.setdefault(t.operator, []).append(t)
+        extra = ac["branch_theorems"][lit] = (allowed, implications, transfers)
+    allowed, implications, transfers = extra
+    for v in sp.values.values():
+        if v.value == "independent" and any(cs.axioms and set(cs.axioms) <= allowed for cs in v.cases):
+            return False
+    if not all(_branch_adds_nothing(c, a, lit) for a in sp.args):
+        return False
+    rows = {"result": (sid, base.derivations)}
+    for i, a in enumerate(sp.args, start=1):
+        rows[f"arg{i}"] = (a, space_row(c, a).derivations)
+
+    def quiet(clause: Iterable[tuple[str, str, bool]]) -> bool:
+        """Is some literal of the clause true, or are two of them undecided? (Two roles may be
+        the same space: the literals are counted by space.)"""
+        open_literals = set()
+        for role, p, v in clause:
+            if role not in rows:
+                return False
+            subject, derivations = rows[role]
+            d = derivations.get(p)
+            if d is None:
+                open_literals.add((subject, p, v))
+            elif d.value == v:
+                return True
+        return len(open_literals) >= 2
+
+    plain = _COPY_SUFFIX_RE.sub("", sid)
+    for t, spaces in implications:
+        if plain not in spaces and not quiet(("result", p, v) for p, v in t.implication_clause()):
+            return False
+    if sp.operator is not None:
+        for t in transfers.get(sp.operator, ()):
+            if not all(quiet(cl) for cl in t.clauses):
+                return False
+    return True
+
+
 def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     """Find opposite derived values under a consistent axiom and its negation.
 
@@ -4619,6 +4692,8 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     answer = ()
     for aid in viable_aids:
         literals = (aid, '~' + aid)
+        if any(_branch_adds_nothing(c, sid, a) for a in literals):
+            continue  # (a branch that decides nothing new leaves pid undecided)
         branches = [space_row(c, sid, (a,)) for a in literals]
         ds = [branch.derivations.get(pid) for branch in branches]
         if any(branch.contradictions for branch in branches) or any(d is None for d in ds):
