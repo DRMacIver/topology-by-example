@@ -176,6 +176,8 @@ Four implications account for the additional reductions.
 The [four-point particular point space](../../content/spaces/particular-point-four/index.md)
 answers rank 57. Three neighbourhoods of ordinary points force a
 triple intersection at the particular point.
+The [cofinite double power set](../../content/spaces/cofinite-double-power-set-reals/below-measurable.md)
+answers rank 553 in ZFC by closure under taking power sets.
 
 ### Comparison on one base
 
