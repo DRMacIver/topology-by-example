@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11409
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedExtensionOmega.triple640
+points: 10
+notes: >-
+  The closed extension of the Sorgenfrey line is hereditarily Lindelöf
+  and semilocally contractible, but fails to be ω-Lindelöf.

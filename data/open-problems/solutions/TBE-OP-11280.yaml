@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11280
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScottLadder.triple88
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 5
+notes: >-
+  Under diamond the Scott space of the ladder system is ω-Rothberger.
+  A Markov k-Menger strategy would give σ-compactness by compact coherence.

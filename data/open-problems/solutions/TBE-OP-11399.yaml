@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11399
+resolution: proved
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UnitPseudocircle.triple617
+points: 10
+notes: >-
+  The pseudocircle with isolated points and a unit has a continuous
+  multiplication with strict unit. Every continuous self-map has a fixed
+  point, and the central pseudocircle injects on first homology.
