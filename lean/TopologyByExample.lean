@@ -928,6 +928,8 @@ public import TopologyByExample.Theorems.NetworkCompactTests
 public import TopologyByExample.Theorems.NetworkExtent
 public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSeparation
+public import TopologyByExample.Theorems.CofiniteSymmetry
+public import TopologyByExample.Theorems.CountableToronto
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1791,6 +1793,11 @@ public import TopologyByExample.Theorems.StrongLocalRegularity
 public import TopologyByExample.Theorems.StrongLocalSemiHausdorff
 public import TopologyByExample.Theorems.StrongLocalSeparation
 public import TopologyByExample.Theorems.StrongLocalTree
+public import TopologyByExample.Theorems.TorontoCategory
+public import TopologyByExample.Theorems.TorontoCovers
+public import TopologyByExample.Theorems.TorontoOrder
+public import TopologyByExample.Theorems.TorontoOrderProps
+public import TopologyByExample.Theorems.TorontoTypes
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
