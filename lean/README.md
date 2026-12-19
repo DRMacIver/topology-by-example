@@ -1685,6 +1685,20 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
 
+## Products of Menger spaces
+
+`Theorems/MillerProductPrinciples` states three combinatorial hypotheses.
+Reaping and grouping give a family of at most ℵ₁ pointwise bounds for
+natural-valued sequences with open sublevel sets in each coordinate.
+`Theorems/MillerProduct` combines this with simultaneous approximation
+to prove that products of second countable regular Menger spaces are
+Menger. The applications in `MillerConsequences`, `MillerConsequencesBorel`
+and `MillerConsequencesFree` cover finite products, countable unions for
+Borel ω-selection and transfer across free topological groups.
+
+`Theorems/CountableCoversSize` gives three selection results below the
+dominating number for countable covers with arbitrary member predicates.
+
 ## Proper forcing and the Laver model
 
 `Forcing/Proper/CountableCover` proves countable covering for proper forcing.

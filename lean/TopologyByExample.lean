@@ -2966,6 +2966,14 @@ public import TopologyByExample.Theorems.MediumCluster9MainClosures
 public import TopologyByExample.Theorems.MengerCategory
 public import TopologyByExample.Theorems.MengerClosed
 public import TopologyByExample.Theorems.MengerNotHurewicz
+public import TopologyByExample.Theorems.CountableCoversSize
+public import TopologyByExample.Theorems.MillerConsequences
+public import TopologyByExample.Theorems.MillerConsequencesBorel
+public import TopologyByExample.Theorems.MillerConsequencesFree
+public import TopologyByExample.Theorems.MillerProduct
+public import TopologyByExample.Theorems.MillerProductBound
+public import TopologyByExample.Theorems.MillerProductHeight
+public import TopologyByExample.Theorems.MillerProductPrinciples
 public import TopologyByExample.Theorems.MengerTree
 public import TopologyByExample.Theorems.MetaLindelofPoints
 public import TopologyByExample.Theorems.Metacompactness
