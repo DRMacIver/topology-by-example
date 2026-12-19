@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0775
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op0775_of_ch"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 90
+notes: >-
+  Under CH the δ-set of reals from the construction adapted from
+  Bardyla, Šupina and Zdomskyy, Theorem 3.1, has a Pytkeev pointwise
+  function space. Fréchet–Urysohn would imply the missing γ property.
