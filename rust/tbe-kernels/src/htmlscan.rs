@@ -66,14 +66,34 @@ pub struct Scan {
     pub resources: Vec<Resource>,
 }
 
-const VOID: &[&str] = &[
-    "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track",
-    "wbr",
-];
+/// The void elements.
+#[inline]
+fn is_void(tag: &str) -> bool {
+    matches!(
+        tag,
+        "area" | "base" | "br" | "col" | "embed" | "hr" | "img" | "input" | "link" | "meta" | "source" | "track"
+            | "wbr"
+    )
+}
 /// Raw-text elements. Python 3.14 reads all of these as raw text; earlier versions only
 /// `script` and `style`, so the others are scanned only when their content has no `<`.
-const CDATA_ELEMENTS: &[&str] = &["script", "style", "xmp", "iframe", "noembed", "noframes"];
-const RCDATA_ELEMENTS: &[&str] = &["textarea", "title"];
+#[inline]
+fn is_cdata(tag: &str) -> bool {
+    matches!(tag, "script" | "style" | "xmp" | "iframe" | "noembed" | "noframes")
+}
+#[inline]
+fn is_rcdata(tag: &str) -> bool {
+    matches!(tag, "textarea" | "title")
+}
+/// The attributes of an element that load something.
+#[inline]
+fn resource_attrs(tag: &str) -> Option<&'static [&'static str]> {
+    // (a tag of the table begins with one of these letters: most tags do not)
+    if !matches!(tag.as_bytes().first(), Some(b's' | b'l' | b'i' | b'e' | b'v' | b'a' | b't' | b'o' | b'u')) {
+        return None;
+    }
+    RESOURCE_ATTRS.iter().find(|(t, _)| *t == tag).map(|(_, k)| *k)
+}
 const RESOURCE_ATTRS: &[(&str, &[&str])] = &[
     ("script", &["src"]),
     ("link", &["href"]),
@@ -121,6 +141,15 @@ fn has_awkward(s: &str) -> bool {
     let b = s.as_bytes();
     let mut i = 0;
     while i < b.len() {
+        // eight bytes at once where none is a control character or beyond ASCII
+        if let Some(chunk) = b.get(i..i + 8) {
+            let w = u64::from_le_bytes(chunk.try_into().unwrap());
+            const HIGH: u64 = 0x8080_8080_8080_8080;
+            if (w | w.wrapping_sub(0x2020_2020_2020_2020)) & HIGH == 0 {
+                i += 8;
+                continue;
+            }
+        }
         let x = b[i];
         if x < 0x80 {
             if matches!(x, b'\0' | b'\x0b' | b'\x1c'..=b'\x1f') {
@@ -464,7 +493,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                 .push((tag.to_string(), None, None, None));
         }
         if !selfclosing {
-            if !VOID.contains(&tag.as_ref()) {
+            if !is_void(&tag) {
                 self.stack.push((tag.clone(), line));
             }
             if tag == "script" {
@@ -481,10 +510,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
 
     fn resource_tag(&mut self, tag: &str, attrs: &Attrs<'_>, line: u32) {
         if !attrs.is_empty() {
-            let res_keys = RESOURCE_ATTRS
-                .iter()
-                .find(|(t, _)| *t == tag)
-                .map(|(_, k)| *k);
+            let res_keys = resource_attrs(tag);
             if res_keys.is_some() || tag == "script" {
                 if let Some(keys) = res_keys {
                     let rels_not_loaded = if tag == "link" {
@@ -547,7 +573,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         }
         self.res_style = false;
         self.res_script = false;
-        if VOID.contains(&tag.as_ref()) {
+        if is_void(&tag) {
             return;
         }
         match self.stack.last() {
@@ -643,9 +669,8 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
                     }
                 }
                 let enters = !selfclosing
-                    && (CDATA_ELEMENTS.contains(&tag.as_ref())
-                        || RCDATA_ELEMENTS.contains(&tag.as_ref()));
-                let escapable = RCDATA_ELEMENTS.contains(&tag.as_ref());
+                    && (is_cdata(&tag) || is_rcdata(&tag));
+                let escapable = is_rcdata(&tag);
                 let name = tag.clone();
                 self.start_tag(tag, &attrs, line, selfclosing);
                 if enters {
