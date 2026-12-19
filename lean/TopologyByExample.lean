@@ -1267,6 +1267,7 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.AveragedCones
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
+public import TopologyByExample.Theorems.BaireDimensionDensity
 public import TopologyByExample.Theorems.BaireIsolated
 public import TopologyByExample.Theorems.BaireMetacompact
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
@@ -1633,6 +1634,7 @@ public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPointOrbits
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.CutGroupRecognition
+public import TopologyByExample.Theorems.CyclicFilling
 public import TopologyByExample.Theorems.CylinderConnected
 public import TopologyByExample.Theorems.DeLaVega
 public import TopologyByExample.Theorems.DeLaVega.ClosingOff
@@ -1654,6 +1656,7 @@ public import TopologyByExample.Theorems.CubeFactor
 public import TopologyByExample.Theorems.DendriteFactor
 public import TopologyByExample.Theorems.CurveHomology
 public import TopologyByExample.Theorems.CurveHomologyTransfer
+public import TopologyByExample.Theorems.FiniteDimensionTorsion
 public import TopologyByExample.Theorems.FiniteHomologyModel
 public import TopologyByExample.Theorems.FiniteHomologySupport
 public import TopologyByExample.Theorems.LocalCircleHomology
@@ -1687,6 +1690,7 @@ public import TopologyByExample.Theorems.DiamondScatteredConstruction
 public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.DimensionPairs
+public import TopologyByExample.Theorems.DimensionSheets
 public import TopologyByExample.Theorems.DimensionSpecializations
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
@@ -2025,6 +2029,7 @@ public import TopologyByExample.Theorems.OrbitCoverBounds
 public import TopologyByExample.Theorems.OrbitCutPoint
 public import TopologyByExample.Theorems.OrbitHeight
 public import TopologyByExample.Theorems.OrbitIntervals
+public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderCovers
@@ -2299,6 +2304,7 @@ public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularKernelConnected
 public import TopologyByExample.Theorems.RegularKernels
 public import TopologyByExample.Theorems.RelativeClosedPoints
+public import TopologyByExample.Theorems.SmallChainCovers
 public import TopologyByExample.Theorems.RightAttachment
 public import TopologyByExample.Theorems.RightCompact
 public import TopologyByExample.Theorems.RightDispersion
