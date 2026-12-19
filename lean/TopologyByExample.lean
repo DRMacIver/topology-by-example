@@ -965,6 +965,7 @@ public import TopologyByExample.Theorems.CompactGameSelections
 public import TopologyByExample.Theorems.CompactIdealLayers
 public import TopologyByExample.Theorems.CompactLayerCharts
 public import TopologyByExample.Theorems.CompactOpenTraces
+public import TopologyByExample.Theorems.CompactRadialOrbits
 public import TopologyByExample.Theorems.CompactTestLayers
 public import TopologyByExample.Theorems.CompactTestTightness
 public import TopologyByExample.Theorems.CompactTraceSelection
