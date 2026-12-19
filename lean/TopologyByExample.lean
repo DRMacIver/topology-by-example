@@ -1338,7 +1338,9 @@ public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClosedCompactSaturations
 public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedPointActions
+public import TopologyByExample.Theorems.ClosedPointCompactness
 public import TopologyByExample.Theorems.ClosedPointCovering
+public import TopologyByExample.Theorems.ClosedPointQuotient
 public import TopologyByExample.Theorems.ClosedPointShrinking
 public import TopologyByExample.Theorems.ClosedPointSobriety
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -1673,8 +1675,10 @@ public import TopologyByExample.Theorems.DispersionCovers
 public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionHomotopy
+public import TopologyByExample.Theorems.DispersionIsolatedCardinal
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionNetwork
+public import TopologyByExample.Theorems.DispersionOpenCovers
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DispersionSetWellFiltered
@@ -2014,6 +2018,7 @@ public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PairLoops
 public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaDirected
+public import TopologyByExample.Theorems.ParacompactClosedPoints
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.ParacompactRelative
 public import TopologyByExample.Theorems.ParacompactScattered
@@ -2085,6 +2090,7 @@ public import TopologyByExample.Theorems.PrueferPart02
 public import TopologyByExample.Theorems.PseudoExtremal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactBaire
+public import TopologyByExample.Theorems.PseudocompactMeta
 public import TopologyByExample.Theorems.PseudonormalPaths
 public import TopologyByExample.Theorems.PseudonormalR0
 public import TopologyByExample.Theorems.PunctiformActions
