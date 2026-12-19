@@ -1,11 +1,12 @@
 # Cube shattering
 
 A strong cube fixes some properties so that **every** choice of the others
-satisfies the full SAT theory. We look for cubes with as many free properties
-as possible. Any theorem excluding even one completion destroys the strong
-cube. We favour theorems that affect many cubes or exclude a large fraction
-of their assignments. The early experiments also tracked how often at least
-half of a cube was excluded.
+satisfies the full SAT theory. Any theorem excluding even one completion
+destroys the strong cube. The first experiments sought cubes of maximum
+dimension and tracked how often at least half a cube was excluded.
+The [assignment sampling experiment](anchored.md) finds a largest cube
+through each sampled assignment and ranks candidate theorems by their
+estimated effect on the full ZFC count.
 
 Each experiment uses the full property list at its stated revision.
 The initial list had 305 properties. Every count is an external
