@@ -1990,6 +1990,7 @@ public import TopologyByExample.Theorems.PreconnectedCover
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
 public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
+public import TopologyByExample.Theorems.PeriodicTranslates
 public import TopologyByExample.Theorems.PiExtent
 public import TopologyByExample.Theorems.PointNetworkCompactness
 public import TopologyByExample.Theorems.PrespectralHomeomorphisms
