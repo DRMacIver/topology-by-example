@@ -21,7 +21,7 @@ combinations:
   - [strongly-2-homogeneous, ~countable-dense-homogeneous, compact, ~connected]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 references:
-  - source: kuperberg-1990
+  - source: kuperberg-1990-knaster
     locator: pp. 129–143
 ---
 ## Statement
