@@ -964,6 +964,8 @@ public import TopologyByExample.Theorems.HomogeneousBaire
 public import TopologyByExample.Theorems.HomogeneousCuts
 public import TopologyByExample.Theorems.HomogeneousLine
 public import TopologyByExample.Theorems.HomogeneousOrder
+public import TopologyByExample.Theorems.DiagonalExtent
+public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.ScottMinima
 public import TopologyByExample.Theorems.PSpaceCovers
 public import TopologyByExample.Theorems.PCompactTests
@@ -1123,7 +1125,6 @@ public import TopologyByExample.Theorems.CutPointRegular
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
 public import TopologyByExample.Theorems.DensityBelowMeasurable
-public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.DimensionCardinality
 public import TopologyByExample.Theorems.DispersionCardinality

@@ -276,6 +276,8 @@ tests in a space with unique sequential limits.
 cover selection and Markov strategies for P-spaces.
 `Theorems/ScottMinima.lean` partitions subparacompact Scott spaces and C-spaces into
 compact clopen sets.
+`Theorems/DiagonalExtent.lean` and `Theorems/ChoquetSobriety.lean` apply Gδ
+hypotheses to cardinal bounds and generic points.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
