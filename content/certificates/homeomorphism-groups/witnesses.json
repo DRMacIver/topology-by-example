@@ -1298,6 +1298,10 @@
       "recipe": "sum(rising-tori,saturated-rational-grid)"
     },
     {
+      "pattern": "00000100000101100000000",
+      "recipe": "sum(branching-rational-ray, rising-tori)"
+    },
+    {
       "pattern": "00000100000101101000000",
       "recipe": "sum(rising-tori, cofinite-reals)"
     },
@@ -1352,6 +1356,10 @@
     {
       "pattern": "00000100000111001100100",
       "recipe": "sum(one-point-space,sum(rising-tori,saturated-rational-grid))"
+    },
+    {
+      "pattern": "00000100000111100000000",
+      "recipe": "sum(branching-rational-ray, open-long-ray-plus-punctured-tori)"
     },
     {
       "pattern": "00000100000111101000000",
@@ -1670,6 +1678,10 @@
       "recipe": "sum(continuum-circle-power, torus)"
     },
     {
+      "pattern": "00000100001101100000000",
+      "recipe": "sum(branching-rational-ray, plane)"
+    },
+    {
       "pattern": "00000100001101101000000",
       "recipe": "sum(cofinite-naturals, discrete-ordinal-limit-successors)"
     },
@@ -1766,6 +1778,10 @@
       "recipe": "sum(continuum-circle-power, one-point-space)"
     },
     {
+      "pattern": "00000100001111100000000",
+      "recipe": "sum(branching-rational-ray, long-line)"
+    },
+    {
       "pattern": "00000100001111101000000",
       "recipe": "cofinite-naturals-plus-open-long-ray"
     },
@@ -1860,6 +1876,10 @@
     {
       "pattern": "00000110001100101101000",
       "recipe": "product(solution(tbe-op-6248), large-circle-power)"
+    },
+    {
+      "pattern": "00000110001101100000000",
+      "recipe": "product(discrete-reals, branching-rational-ray)"
     },
     {
       "pattern": "00000110001101100001000",

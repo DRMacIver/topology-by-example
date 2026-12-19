@@ -2060,6 +2060,7 @@ public import TopologyByExample.Theorems.CountableActionsLines
 public import TopologyByExample.Theorems.CountableActionsPoint
 public import TopologyByExample.Theorems.LocalActionsLongRay
 public import TopologyByExample.Theorems.LocalActionsPiWeight
+public import TopologyByExample.Theorems.HomeomorphismQuestions
 public import TopologyByExample.Theorems.LocalActionsDense
 public import TopologyByExample.Theorems.LocalActionsFrontier
 public import TopologyByExample.Theorems.LocalActionsGroupComplete

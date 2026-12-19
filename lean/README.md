@@ -120,6 +120,7 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/LocalActionsLongRay` and `Theorems/LocalActionsConnectedFibre`
   (long rational rays and the component action),
   `Theorems/LocalActionsPiWeight` (local motions in hyperconnected spaces),
+  `Theorems/HomeomorphismQuestions` (two reductions for local homogeneity),
   `Theorems/LocalActions{Dense,Frontier}` and `Spaces/SaturatedRationalGrid`
   (compact-open control via connected sets),
   `Theorems/LocalActionsOrder` and `Theorems/LocalActionsMetric` (point swaps and cut points),
