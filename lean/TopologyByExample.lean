@@ -1854,6 +1854,9 @@ public import TopologyByExample.Theorems.TorontoOrder
 public import TopologyByExample.Theorems.TorontoOrderProps
 public import TopologyByExample.Theorems.TorontoTypes
 public import TopologyByExample.Theorems.SumRigidSeparation
+public import TopologyByExample.Theorems.RefinementKernels
+public import TopologyByExample.Theorems.StickyApplications
+public import TopologyByExample.Theorems.StickyKernels
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
