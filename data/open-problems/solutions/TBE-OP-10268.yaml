@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10268
+resolution: proved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.cpOrdinal_op10268"
+points: 10
+notes: >-
+  The real pointwise function space on the closed ordinal interval [0, ω₁]
+  is a metacompact topological group. It has the countable chain condition
+  by finite interpolation. Paracompactness would therefore imply Lindelöfness,
+  contradicting the ordinal example.
