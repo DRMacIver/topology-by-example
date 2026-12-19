@@ -1832,6 +1832,32 @@ set that has an ambient convergent subsequence also has
 This excludes such a copy under either pseudoradiality or sequential
 compactness.
 
+## Compact tests at small cardinalities
+
+On the 310-property theory at `db92c3930` the
+[nine implications](compact-sequence-tests.txt) remove 18,180 of 118,880 maximum
+cubes. The [saved cube](cube-db92c3930.json) retains one eighth of its
+assignments, with largest surviving faces of dimension 39. Each of the
+nine implications reaches a maximum cube. None contradicts the fixed
+background of any of these cubes.
+
+The union of the original maximum cubes contains 17,071,618,828,271,616
+assignments. Of these, 15,767,167,467,257,856 still satisfy the theory.
+The 100,700 intact cubes keep the dimension at 42 and their union
+contains 13,743,448,670,601,216 assignments. The full ZFC count falls
+from 17,434,863,855,289,971,524 to 16,621,605,077,294,341,492
+(0.068915 effective bits).
+
+One recurring obstruction is that at cardinality $\aleph_1$, compact
+subsets are sequentially compact. When limits of sequences are unique
+their intersections remain sequentially compact. A
+[compactness criterion](../../content/theorems/aleph-one-gdelta-separated-compact.md)
+lets us promote this to compactness under a local separation hypothesis.
+For [subparacompact spaces](../../content/theorems/aleph-one-us-subparacompact-coherent.md)
+apply it to the diagonal in a product of compact sets. A related
+[countable intersection argument](../../content/theorems/countable-intersections-us-well-filtered.md)
+handles filtered families of compact sets.
+
 ## Refining covers on compact sets in dimension one
 
 The [nine implications](order-two-refinements.txt) remove
@@ -2006,6 +2032,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/refined-paths.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures-40.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-sequence-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-regions.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/discrete-kernels.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-games.txt --census

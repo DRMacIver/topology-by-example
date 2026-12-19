@@ -1057,6 +1057,9 @@ public import TopologyByExample.Theorems.CutStabilizers
 public import TopologyByExample.Theorems.DisconnectedStabilizers
 public import TopologyByExample.Theorems.ClosedPointNetwork
 public import TopologyByExample.Theorems.CoreCompactFan
+public import TopologyByExample.Theorems.AlephOneCoherence
+public import TopologyByExample.Theorems.CompactRemainders
+public import TopologyByExample.Theorems.FilteredCompactSequences
 public import TopologyByExample.Theorems.FreeGroupCovering
 public import TopologyByExample.Theorems.FreeLindelof
 public import TopologyByExample.Theorems.FreeLindelofReflection
@@ -1076,6 +1079,8 @@ public import TopologyByExample.Theorems.CpExtraVector
 public import TopologyByExample.Theorems.CpHomeomorph
 public import TopologyByExample.Theorems.CpGammaProduct
 public import TopologyByExample.Theorems.CpSum
+public import TopologyByExample.Theorems.GDeltaCoincidence
+public import TopologyByExample.Theorems.GDeltaDiagonalCompact
 public import TopologyByExample.Theorems.GammaPair
 public import TopologyByExample.Theorems.GammaPairBoolean
 public import TopologyByExample.Theorems.GammaPairCardinal
@@ -2316,6 +2321,8 @@ public import TopologyByExample.Theorems.StrongLocalRegularity
 public import TopologyByExample.Theorems.StrongLocalSemiHausdorff
 public import TopologyByExample.Theorems.StrongLocalSeparation
 public import TopologyByExample.Theorems.StrongLocalTree
+public import TopologyByExample.Theorems.SubparacompactFiltered
+public import TopologyByExample.Theorems.SubparacompactPairs
 public import TopologyByExample.Theorems.TorontoCategory
 public import TopologyByExample.Theorems.TorontoCovers
 public import TopologyByExample.Theorems.TorontoOrder
@@ -2359,6 +2366,7 @@ public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered
 public import TopologyByExample.Theorems.WeakBaseLimits
+public import TopologyByExample.Theorems.WeakHausdorffLocalArcs
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
