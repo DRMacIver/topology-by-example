@@ -1488,6 +1488,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
     `ℝP² ∨ ℝP²`.
   - `TopologyByExample/Spaces/RationalProductGadgets.lean`: `K × ℝP² × ℂP²` and
     `K × ΣℝP² × ℂP²`.
+  - `TopologyByExample/Spaces/HigmanRealization.lean` transfers the homology and fundamental
+    group of the 84-point acyclic order to its realisation. `CWProductAttachments.lean`
+    treats arcs, prisms and single or paired oscillating cylinders. `HigmanProducts.lean`
+    applies these constructions to nine products with the Higman and icosahedral complexes.
+  - `TopologyByExample/Spaces/MoreCWSticks.lean` attaches arcs to `K × S¹` and products of
+    `K ∨ K` with projective planes, suspensions and spheres.
   - `TopologyByExample/Spaces/HSpaceTransferGadgets.lean`: `ΣℝP² × S³` and `S¹ × ΣℝP² × S²`.
   - `TopologyByExample/Spaces/SuspendedWedgeGadgets.lean`: `(K ∨ K) ∨ ΣℝP²`, alone and times
     `ℂP²`, `S²` and `S³`.
