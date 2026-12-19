@@ -516,6 +516,7 @@ public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.BoundedHedgehog
+public import TopologyByExample.Spaces.BoundedPrefixes
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.BranchComplements
 public import TopologyByExample.Spaces.BranchCover
