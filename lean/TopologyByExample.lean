@@ -909,6 +909,11 @@ public import TopologyByExample.Theorems.GraphRank
 public import TopologyByExample.Theorems.GraphRealisation
 public import TopologyByExample.Theorems.GraphRecognition
 public import TopologyByExample.Theorems.GraphSeparation
+public import TopologyByExample.Theorems.DispersionComponents
+public import TopologyByExample.Theorems.DispersionIsolated
+public import TopologyByExample.Theorems.DispersionPathCardinality
+public import TopologyByExample.Theorems.DispersionPathComponents
+public import TopologyByExample.Theorems.DispersionPathDensity
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
