@@ -1325,6 +1325,17 @@
   publisher: Topology and its Applications 35, 137–152
   url: https://doi.org/10.1016/0166-8641(90)90099-N
 
+- id: van-mill-2013-n-homogeneity
+  kind: reference
+  authors: [Jan van Mill]
+  title: On Countable Dense and n-homogeneity
+  year: 2013
+  journal: Canadian Mathematical Bulletin
+  volume: 56
+  number: 4
+  pages: 860–869
+  doi: 10.4153/CMB-2011-201-0
+  url: https://doi.org/10.4153/CMB-2011-201-0
 - id: van-mill-2013-unique-homogeneity
   kind: reference
   authors: [Jan van Mill]
@@ -1727,6 +1738,18 @@
   year: 2021
   url: https://arxiv.org/abs/2103.03153
   notes: Two problems concerning Eberlein compacta
+- id: markov-1945-free-topological-groups
+  kind: reference
+  authors:
+  - A. A. Markov
+  title: On free topological groups
+  year: 1945
+  journal: Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya
+  volume: 9
+  number: 1
+  pages: 3–64
+  url: https://www.mathnet.ru/eng/im3627
+  notes: In Russian, with an English summary.
 - id: mauldin-schlee-1989-borel-selections
   kind: reference
   authors:
@@ -2609,6 +2632,15 @@
   publisher: Birkhäuser
   isbn: 978-3-7643-8528-6
   notes: Definitive monograph on minimal walks, rho-functions, S/L spaces, and Aronszajn trees
+- id: sakai-2003-function-spaces
+  kind: reference
+  authors: [Masami Sakai]
+  title: The Pytkeev property and the Reznichenko property in function spaces
+  edition: null
+  year: 2003
+  publisher: Note di Matematica 22 (2), 43–52
+  isbn: null
+  url: https://ese-journals.unisalento.it/index.php/notemat/article/download/i15900932v22n2p43/985
 - id: tsaban-2003-selection-milestone
   kind: reference
   authors:
@@ -3144,13 +3176,3 @@
   title: The Katowice problem for discrete spaces
   year: 2026
   notes: Manuscript communicated privately. Vinicius de Oliveira Rodrigues obtained the original proof by prompting Astra 6.3.
-
-- id: sakai-2003-function-spaces
-  kind: reference
-  authors: [Masami Sakai]
-  title: The Pytkeev property and the Reznichenko property in function spaces
-  edition: null
-  year: 2003
-  publisher: Note di Matematica 22 (2), 43–52
-  isbn: null
-  url: https://ese-journals.unisalento.it/index.php/notemat/article/download/i15900932v22n2p43/985

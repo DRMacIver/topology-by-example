@@ -957,6 +957,7 @@ public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.ChoquetSplicing
+public import TopologyByExample.Theorems.ClosedPointBumps
 public import TopologyByExample.Theorems.CompactClosuresAndCuts
 public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
@@ -971,6 +972,7 @@ public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
 public import TopologyByExample.Theorems.CozeroIsolation
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
+public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
@@ -1487,6 +1489,9 @@ public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CdhPairs
+public import TopologyByExample.Theorems.CdhPairsComponents
+public import TopologyByExample.Theorems.CdhPairsStabilizers
 public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ChainProfiles
@@ -1860,6 +1865,7 @@ public import TopologyByExample.Theorems.TorontoOrder
 public import TopologyByExample.Theorems.TorontoOrderProps
 public import TopologyByExample.Theorems.TorontoTypes
 public import TopologyByExample.Theorems.SumRigidSeparation
+public import TopologyByExample.Theorems.RadialSplicing
 public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
@@ -2128,6 +2134,9 @@ public import TopologyByExample.Theorems.MADDiagonal
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MapConsequences
+public import TopologyByExample.Theorems.MarkovFree
+public import TopologyByExample.Theorems.MarkovFreeGenerators
+public import TopologyByExample.Theorems.MarkovFreeSeparation
 public import TopologyByExample.Theorems.MatrixGroup
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.MeasurePiCharacter

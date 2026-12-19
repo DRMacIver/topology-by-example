@@ -1105,6 +1105,34 @@ The union of the original cubes falls from 3,439,379,745,865,728 to
 **3,403,822,701,477,888** assignments. The full ZFC count falls from
 8,097,958,556,166,533,990 to **8,088,562,874,167,297,928**.
 
+## Closed points, compact neighbourhoods and paths
+
+At `bd1b86ca5`, **74,300** maximum cubes have dimension 40.
+The [eight implications](closed-point-bumps.txt) affect two disjoint
+families.
+
+* In the [saved cube](cube-bd1b86ca5.json), $T_0$ holds and limit point
+  compactness fails. [Bump functions at closed points](../../content/theorems/pseudocompact-bumps-limit-point.md)
+  exclude pseudonormality and pseudocompactness together with either
+  core compactness or weak local compactness. The four properties are
+  free, so the loss is $(1/4)(3/4)=3/16$, leaving **893,353,197,568**
+  assignments. This happens in 780 cubes. In another 60 the loss is
+  $3/32$.
+* A [Menger strategy in a space of second category](../../content/theorems/second-category-strategic-menger-region.md)
+  yields a nonempty open region on which each cover admits a finite
+  selection with dense union. In a semiregular space, hereditary
+  Lindelöfness or cardinality $\aleph_1$ then gives a countable local
+  $\pi$-base somewhere. Applying the compact neighbourhood arguments
+  for $k$-covers cuts 960 cubes, with losses from $3/256$ to $9/256$.
+
+Two further implications in this batch give injective paths in
+pseudoradial spaces and affect only assignments outside these maximum
+cubes. All 1,800 affected cubes retain a 39-dimensional face. No fixed
+background is excluded. **72,500** maximum cubes remain intact.
+The union of the original cubes falls from 2,770,498,719,055,872 to
+**2,739,473,787,912,192** assignments. The full ZFC count falls from
+8,088,562,874,167,297,928 to **8,028,957,634,554,967,864**.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1139,6 +1167,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/discrete-kernels.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/based-loops.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-point-bumps.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

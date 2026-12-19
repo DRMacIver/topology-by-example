@@ -1383,6 +1383,10 @@ arc connectedness of indiscrete locally arc-connected spaces.
   punctured Knaster–Kuratowski fan.
 - `TopologyByExample/Theorems/TowerCardinalityCases.lean`: tower-sized spaces
   and conditional comparisons with the continuum.
+- `TopologyByExample/Theorems/MarkovFree.lean` and its companions
+  `MarkovFreeSeparation.lean` and `MarkovFreeGenerators.lean` prove the Markov
+  universal properties on Tychonoff spaces, with closed generator embeddings
+  and compact word stages for compact spaces.
 - `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
   a power set of real numbers indexing its origins.
 
@@ -2414,6 +2418,12 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   bouquets and product-collar bouquets are Hausdorff, regular or completely regular when the base
   and the fibre are; over an infinite fibre the shared ports of a port bouquet are not first
   countable.
+- `Theorems/CdhPairsStabilizers.lean` shows that each connected subset of the complement
+  of a finite set lies in a single orbit of its pointwise stabiliser in a separable
+  perfect T₁ countable dense homogeneous space. `Theorems/CdhPairs.lean` deduces
+  transitivity on ordered pairs of distinct points in the compact connected separable
+  and the connected locally connected Polish cases. `Theorems/CdhPairsComponents.lean`
+  extends swaps across open components and is also used in `LeafBundle029.lean`.
 - `TopologyByExample/Theorems/SeparableCdhOrbits.lean`: every homeomorphism orbit of a separable
   countable dense homogeneous space is open, so a preconnected one is homogeneous. The
   countable-tightness version in `TightCdhOrbits.lean` is now its corollary.
