@@ -807,6 +807,14 @@
     for perfect zero-dimensional compact spaces. CH is a standing hypothesis on p. 36.
     The equivalent F-space/G-delta formulation is checked in Handbook chapter 11, §1.2.
 
+- id: simon-tsaban-2006-pytkeev
+  kind: reference
+  authors: [Petr Simon, Boaz Tsaban]
+  title: On the Pytkeev property in spaces of continuous functions
+  year: 2006
+  publisher: arXiv
+  url: https://arxiv.org/abs/math/0606270
+
 - id: simon-1971-rudin
   kind: reference
   authors:

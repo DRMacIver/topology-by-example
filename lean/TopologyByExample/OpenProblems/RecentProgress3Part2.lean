@@ -1898,10 +1898,10 @@ def GerlitsNagyMetricSigmaPropertyImpliesGammaSpace : Prop :=
 
 /-- Removing `ω`-shrinkability in the Reznichenko characterization of `C_p(X)`
 [hart-van-mill-simon-2014-recent-progress-iii, Sakai--Scheepers, Sec. 4.5 (after Theorem 4.48,
-Sakai), p. 768; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Reznichenko
+Sakai), p. 772; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Reznichenko
 (weakly Fréchet--Urysohn) property, must every open `ω`-cover `𝒰` of `X` (not only
-`ω`-shrinkable ones) admit pairwise disjoint finite subfamilies `ℱ_n ⊆ 𝒰` such that
-`{⋃₀ ℱ_n | n}` is an `ω`-cover of `X`? -/
+`ω`-shrinkable ones) admit disjoint finite blocks `ℱ_n ⊆ 𝒰` such that every finite subset of
+`X` is contained in one member of each sufficiently late block? -/
 def SakaiReznichenkoCpRemoveOmegaShrinkable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X →
@@ -1914,11 +1914,11 @@ def SakaiReznichenkoCpRemoveOmegaShrinkable : Prop :=
     ∀ 𝒰 ∈ omegaCovers X,
       ∃ ℱ : ℕ → Set (Set X),
         (∀ n, (ℱ n).Finite ∧ ℱ n ⊆ 𝒰) ∧ Pairwise (fun m n => Disjoint (ℱ m) (ℱ n)) ∧
-        IsOmegaCover (range (fun n => ⋃₀ ℱ n))
+        ∀ F : Finset X, ∀ᶠ n in atTop, ∃ U ∈ ℱ n, (F : Set X) ⊆ U
 
 /-- Removing `ω`-shrinkability in the Pytkeev characterization of `C_p(X)`
 [hart-van-mill-simon-2014-recent-progress-iii, Sakai--Scheepers, Sec. 4.5 (after Theorem 4.48,
-Sakai), p. 768; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Pytkeev property,
+Sakai), p. 772; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Pytkeev property,
 must every open `ω`-cover `𝒰` of `X` (not only `ω`-shrinkable ones) admit infinite subfamilies
 `𝒰_n ⊆ 𝒰` such that `{⋂₀ 𝒰_n | n}` is an `ω`-cover of `X`? -/
 def SakaiPytkeevCpRemoveOmegaShrinkable : Prop :=

@@ -2197,6 +2197,15 @@ criterion on zero-dimensional spaces, and the transfers for the Pytkeev
 property. `Spaces/DeltaSet.lean` supplies a named example and its real
 function space, which is Pytkeev and fails to be Fréchet–Urysohn.
 
+`Reznichenko`, `ReznichenkoBasic` and `ReznichenkoMaps` treat disjoint
+finite selections at closure points. `OmegaGroupable`, `GroupableSubcovers`,
+`SigmaCompactGroupable` and `ReznichenkoIndexed` treat groupings of open
+ω-covers. `CpReznichenko` transfers the grouping condition to pointwise
+convergence. The `ReznichenkoConverse` modules give the converse for
+functional shrinkings, a clopen characterisation on zero-dimensional
+T₁ domains, and a comparison with the Pytkeev property. `OmegaFiniteUnion`
+and `ReznichenkoUltrafilter` distinguish two conditions on finite blocks.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
