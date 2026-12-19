@@ -1,0 +1,8 @@
+weakly-lindelof-extremally-disconnected-components-ccc
+weakly-lindelof-extremally-disconnected-pi-ccc
+weakly-lindelof-extremally-disconnected-tightness-ccc
+quasi-sober-hereditarily-lindelof-density
+quasi-sober-hereditarily-lindelof-r0-abelian-continuum
+quasi-sober-hereditarily-lindelof-r0-countable-continuum
+quasi-sober-hereditarily-lindelof-r0-torsion-continuum
+quasi-sober-hereditarily-lindelof-td-continuum

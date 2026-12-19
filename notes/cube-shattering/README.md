@@ -1542,6 +1542,28 @@ $G_\delta$ containing a point is connected. Applying this in the
 complement of a [countable dispersion set](../../content/theorems/hereditarily-lindelof-countable-dispersion-continuum.md)
 bounds the cardinality of the whole space by the continuum.
 
+## Cellularity and irreducible sets
+
+From `937f09073`, [eight implications](cellularity-and-irreducible-sets.txt)
+reduce the full ZFC count from **4,349,888,928,502,387,354** to
+**4,283,621,575,826,674,813**, a gain of **1.523%** or **0.02215
+effective bits**. All 67,860 maximum cubes survive. On the combined
+theory of `0f53b4391` and the preceding batch the count falls from
+**3,821,586,164,479,303,396** to **3,763,491,459,287,994,577**.
+The 67,320 maximum cubes there also survive.
+
+A weakly Lindelöf extremally disconnected space satisfies the countable
+chain condition if it has open components, countable π-character or
+[countable tightness](../../content/theorems/weakly-lindelof-extremally-disconnected-tightness-ccc.md).
+The open components case alone rules out 37,978,981,601,532,016
+assignments on the branch.
+
+In a hereditarily Lindelöf quasi-sober space, at most continuum many
+[point closures](../../content/theorems/quasi-sober-hereditarily-lindelof-point-closures.md)
+suffice to cover the space even if one first intersects each closure
+with an assigned neighbourhood of its point. This bounds density by
+the continuum and gives the same bound on cardinality for $T_D$ spaces.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1597,6 +1619,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/loca
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/covering-and-character-bounds.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/sequential-and-radial-layers.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/lindelof-cardinal-constraints.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cellularity-and-irreducible-sets.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
