@@ -1770,6 +1770,7 @@ public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClosedCompactSaturations
 public import TopologyByExample.Theorems.ClosedCoverTransfers
+public import TopologyByExample.Theorems.ClosedExtensionOmega
 public import TopologyByExample.Theorems.ClosedPointActions
 public import TopologyByExample.Theorems.ClosedPointCompactness
 public import TopologyByExample.Theorems.ClosedPointCovering
