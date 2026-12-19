@@ -2512,3 +2512,16 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Theorems/PseudoArcExtensionSwaps.lean` and `Theorems/PseudoArcExtensionPower.lean`: the swap
   and countable-power fixed-point arguments of the pseudo-arc solutions, moved from
   `OpenProblems/Resolved/` into the main library.
+
+## Rays with repeated attachments
+
+`Spaces/AttachedRays` specialises the construction in `Spaces/AttachedRay/` to
+the acyclic binary icosahedral complex, the suspended real projective plane,
+and a wedge of both kinds of complex. The basepoint is a zero-cell. The
+construction includes the ray itself as well as the attached copies. The
+modules give a CW structure, dimension bounds, homeomorphisms supported on
+an edge, compact-stage induction and obstructions to finite generation.
+`Theorems/CompactVanishing` tests vanishing of singular homology and simple
+connectivity on subspaces containing arbitrary compact sets.
+`Theorems/SphereProductHomology` uses the sphere splitting to transfer finite
+generation and compute Euler characteristics without a compactness assumption.
