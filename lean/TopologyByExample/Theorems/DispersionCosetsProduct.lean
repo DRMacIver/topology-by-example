@@ -14,8 +14,9 @@ import Mathlib.Topology.Metrizable.Urysohn
 /-!
 # Products with countable coset spaces
 
-A closed normal subgroup of countable index in a first countable topological group
-is a topological factor. The complementary factor is either finite discrete,
+A compact first countable subgroup of countable index in a Hausdorff group is
+a topological factor. When the group is first countable and the subgroup is
+closed and normal, the complementary factor is either finite discrete,
 discrete countably infinite, or homeomorphic to the rationals.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -49,17 +50,17 @@ theorem countable_cosets [h : HasCountableDispersionSet G]
   rw [← he, QuotientGroup.mk_div, (QuotientGroup.eq_one_iff z).mpr (show z ∈ H from hz), div_one]
 
 /-- A continuous section of the projection recovers the group as a product of spaces. -/
-theorem product_of_section (H : Subgroup G) [H.Normal] (s : C(G ⧸ H, G))
+theorem product_of_section (H : Subgroup G) (s : C(G ⧸ H, G))
     (hs : ∀ q, (s q : G ⧸ H) = q) : Nonempty (G ≃ₜ H × (G ⧸ H)) := by
   let q : G → G ⧸ H := QuotientGroup.mk
   have hq : Continuous q := QuotientGroup.continuous_mk
-  have ha (x : G) : (s (q x))⁻¹ * x ∈ H := by
-    apply (QuotientGroup.eq_one_iff _).mp
-    rw [QuotientGroup.mk_mul, QuotientGroup.mk_inv, hs]
-    exact inv_mul_cancel _
+  have ha (x : G) : (s (q x))⁻¹ * x ∈ H := QuotientGroup.eq.mp (hs (q x))
   have hb (a : H × (G ⧸ H)) : q (s a.2 * a.1.val) = a.2 := by
-    unfold q
-    rw [QuotientGroup.mk_mul, hs, (QuotientGroup.eq_one_iff _).mpr a.1.property, mul_one]
+    refine Eq.trans ?_ (hs a.2)
+    symm
+    apply QuotientGroup.eq.mpr
+    rw [inv_mul_cancel_left]
+    exact a.1.property
   exact ⟨{
     toFun := fun x ↦ (⟨(s (q x))⁻¹ * x, ha x⟩, q x)
     invFun := fun a ↦ s a.2 * a.1.val
@@ -71,6 +72,28 @@ theorem product_of_section (H : Subgroup G) [H.Normal] (s : C(G ⧸ H, G))
     continuous_invFun := (s.continuous.comp continuous_snd).mul
       (continuous_subtypeVal.comp continuous_fst)
   }⟩
+
+/-- Each fibre of the coset projection inherits first countability from the subgroup. -/
+theorem firstCountable_fibre (H : Subgroup G) [FirstCountableTopology H] (y : G ⧸ H) :
+    FirstCountableTopology ((QuotientGroup.mk : G → G ⧸ H) ⁻¹' {y}) := by
+  obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective y
+  let D := (QuotientGroup.mk : G → G ⧸ H) ⁻¹' {(x : G ⧸ H)}
+  have he : IsEmbedding (fun z : D ↦ x⁻¹ * z.val) :=
+    (Homeomorph.mulLeft x⁻¹).isEmbedding.comp IsEmbedding.subtypeVal
+  have hm (z : D) : x⁻¹ * z.val ∈ H :=
+    QuotientGroup.eq.mp (show (x : G ⧸ H) = (z.val : G ⧸ H) from Eq.symm z.property)
+  exact (he.codRestrict (H : Set G) hm).firstCountableTopology
+
+/-- A Hausdorff group is homeomorphic to the product of a compact first countable
+subgroup of countable index with its coset space. Normality is unnecessary. -/
+theorem product_of_compact [T2Space G] (H : Subgroup G) [FirstCountableTopology H]
+    [Countable (G ⧸ H)] (hc : IsCompact (H : Set G)) :
+    Nonempty (G ≃ₜ H × (G ⧸ H)) := by
+  have hs : Surjective (QuotientGroup.mk : G → G ⧸ H) := QuotientGroup.mk_surjective
+  obtain ⟨s, h, -⟩ := extend_section_of_closed (p := surjInv hs) QuotientGroup.continuous_mk
+    QuotientGroup.isOpenMap_coe (QuotientGroup.isClosedMap_coe hc) hs (firstCountable_fibre H)
+    isClosed_empty (continuousOn_empty _) (fun y _ ↦ rightInverse_surjInv hs y)
+  exact product_of_section H s h
 
 /-- For a closed normal subgroup of countable index, a first countable group
 is homeomorphic to the product of the subgroup and the quotient. -/
