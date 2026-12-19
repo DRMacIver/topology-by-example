@@ -272,6 +272,10 @@ at one corner to separate local arc connectedness from arc connectedness.
 `Spaces/CocompactOrdinal.lean` separates the compact map and compact subspace
 tests in a space with unique sequential limits.
 `Theorems/CutPointDensity.lean` bounds the size of a cut-point space using a dense set.
+`Theorems/PCompactTests.lean` and `Theorems/PSpaceCovers.lean` analyse compact maps,
+cover selection and Markov strategies for P-spaces.
+`Theorems/ScottMinima.lean` partitions subparacompact Scott spaces and C-spaces into
+compact clopen sets.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
