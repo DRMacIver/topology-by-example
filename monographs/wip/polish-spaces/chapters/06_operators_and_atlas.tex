@@ -83,6 +83,21 @@ The following properties govern the constructions in the atlas.
     Hausdorff. Its final image lies in $X$, which we can now contract.
     In particular, wedging the comb space with the plane gives a
     contractible space.
+
+    The argument works whenever $Y$ admits a contraction to each
+    prescribed point fixing that point. For the interval, the square
+    and the Hilbert cube, interpolate linearly in each coordinate.
+    For the convergent bouquet of cubes, select a cube containing $b$.
+    First damp every coordinate outside that cube's block by the
+    factor $1-t$. The resulting projection has image in the chosen
+    cube, where we can interpolate to $b$. Both stages fix $b$.
+
+    Similarly, a nonidentity homeomorphism of $Y$ fixing $b$ extends
+    by the identity on $X$ and rules out rigidity of the wedge.
+    Every point of the interval has such a stabiliser. For an endpoint,
+    use an increasing piecewise linear homeomorphism moving the midpoint.
+    For an interior point, conjugate reflection by a homeomorphism
+    taking the midpoint to the prescribed point.
   \item \textbf{Uniform-height cones ($\mathrm{Cone}(X)$).} Every uniform-height cone is
     contractible and reflects rigidity to its base space $X$.
     The apex has a basis of path connected neighbourhoods given by
@@ -177,6 +192,33 @@ countable-dimensional trees.
 
 \Cref{app:spaces} lists the spaces used in the constructions. The examples
 below illustrate how their topological properties distinguish the profiles.
+
+\subsection{An arcless continuum with a fixed-point-free rotation}
+
+Take the iterated radial sine continuum $K$ and choose distinct points
+$p,q\in K$. In $K^4$ form the subspace $F$ of tuples having at least
+two entries equal to $p$ and at least one entry equal to $q$.
+Each ordered pair of distinct indices $i,j$ specifies a copy of $K$.
+Set coordinate $i$ equal to $q$, let coordinate $j$ vary, and set
+the others equal to $p$. These twelve compact connected sets cover $F$.
+Those with the same $i$ share a vertex, and the unions for $i$ and
+$j$ meet at the vertex with $q$ in both positions. Thus $F$ is a
+compact connected metric space.
+
+Every path in $F$ is constant, as can be checked in each coordinate.
+Nevertheless, cyclic rotation of the coordinates moves every point,
+since a fixed tuple would have all entries equal. At any given point,
+transposing two entries equal to $p$ fixes the point and moves a
+vertex. Hence the wedge of $F$ with any nonempty Polish space cannot
+be rigid.
+
+Let $D$ be a countable dispersion set of $K$. Delete from $F$ the
+countable set of tuples in $(D\cup\{p,q\})^4$. Each remaining tuple
+has exactly one entry outside $\{p,q\}$. Its index is locally constant
+and hence constant on a connected subset. That coordinate takes values
+in the totally disconnected space $K\setminus D$, and each other
+coordinate takes values in $\{p,q\}$. The connected subset therefore
+has at most one point.
 
 \subsection{Manifolds, Milnor's Hairy-Ball Theorem, and Real-Line Subspaces}
 
