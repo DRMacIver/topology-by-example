@@ -1267,6 +1267,7 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.AveragedCones
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
+public import TopologyByExample.Theorems.BaireClosedPartitions
 public import TopologyByExample.Theorems.BaireIsolated
 public import TopologyByExample.Theorems.BaireMetacompact
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
@@ -1996,6 +1997,7 @@ public import TopologyByExample.Theorems.NoetherianDispersion
 public import TopologyByExample.Theorems.NoetherianLocallyPathConnected
 public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NonRealcompactMeasurable
+public import TopologyByExample.Theorems.NormalClosedPartitions
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NormalDimension
 public import TopologyByExample.Theorems.NormalLocalBase
