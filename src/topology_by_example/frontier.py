@@ -361,6 +361,9 @@ class _CandidateEvaluator:
         self.implications = c.implications(axioms) + induced_implications(c, axioms)
         self.inputs: dict[Expr, tuple[int, frozenset[str]] | None] = {}
         self.programs: dict[tuple, tuple | None] = {}
+        self._implication_bits: dict[Any, list[int] | None] = {}
+        self._implications_own = all(role in (None, "result") for t in self.implications
+                                     for role, _ in t.conditions)
         self._cond_snap: dict | None = None
         self._op_conds: dict[str, tuple[tuple[str, str], ...] | None] = {}
 
@@ -409,8 +412,24 @@ class _CandidateEvaluator:
         if key in self.programs:
             return self.programs[key]
         roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        # The implications' clauses are about the constructed space alone, so (where their
+        # conditions are too) they are the same for every operator and arguments' conditions.
+        own = conditions[0] if self._implications_own else conditions
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._clause_bits(self.implications, conditions, roles)
+        more = None if clauses is None else self._clause_bits(self.c.transfers(op, self.axioms), conditions, roles)
+        if more is None:
+            self.programs[key] = None
+            return None
+        clauses = clauses + more
+        return self._compile(key, conditions, clauses)
+
+    def _clause_bits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
+        """The clauses of ``theorems`` that apply under ``conditions``, as bitsets of literals;
+        None where the ordinary evaluator is needed."""
         clauses = []
-        for t in self.implications + self.c.transfers(op, self.axioms):
+        for t in theorems:
             applicable = all(role in roles and cid in conditions[roles[role]]
                              for role, cid in t.conditions)
             source = ([tuple((None, p, v) for p, v in t.implication_clause())]
@@ -419,18 +438,18 @@ class _CandidateEvaluator:
                 if (t.kind == "implication" or t.clause_conditions(clause)) and not applicable:
                     continue
                 if not _good(t.status, self.min_status):
-                    self.programs[key] = None
                     return None
                 if any(role not in roles or p not in self.bits.prop for role, p, _ in clause):
-                    self.programs[key] = None
                     return None
                 indices = [roles[role] * self.width + 2 * self.bits.prop[p] + (not v)
                            for role, p, v in clause]
                 if len(set(indices)) != len(indices):
                     # The reference evaluator counts repeated unknown literals separately.
-                    self.programs[key] = None
                     return None
                 clauses.append(sum(1 << i for i in indices))
+        return clauses
+
+    def _compile(self, key: tuple, conditions: tuple[frozenset[str], ...], clauses: list[int]) -> tuple | None:
         unit_known = 0
         bin_adj: list[int] = [0] * (len(conditions) * self.width)
         long_clauses_list: list[int] = []
@@ -479,10 +498,12 @@ class _CandidateEvaluator:
                 todo ^= bit
         sat_closure = [0] * n_lits
         wake_closure = [0] * n_lits
+        # the literals that, or whose negations, occur in a long clause: the others add nothing
+        occurring = sum(1 << lit for lit in range(n_lits) if lit_clauses[lit] or lit_clauses[lit ^ 1])
         for lit in range(n_lits):
             s_mask = 0
             w_mask = 0
-            todo = bin_closure[lit]
+            todo = bin_closure[lit] & occurring
             while todo:
                 low = todo & -todo
                 idx = low.bit_length() - 1

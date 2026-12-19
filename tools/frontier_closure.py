@@ -133,8 +133,8 @@ def state_layout(n_props: int) -> tuple[int, int, int, int, int]:
 
 
 def int_to_u64s(val: int, n_words: int) -> list[int]:
-    mask = (1 << 64) - 1
-    return [(val >> (64 * i)) & mask for i in range(n_words)]
+    raw = (val & ((1 << (64 * n_words)) - 1)).to_bytes(8 * n_words, "little")
+    return list(struct.unpack(f"<{n_words}Q", raw))
 
 
 def compile_engine(
