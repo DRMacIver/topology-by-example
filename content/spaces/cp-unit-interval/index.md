@@ -23,4 +23,6 @@ The interval is second countable, so the function space has a
 [countable network](../../theorems/pointwise-function-space-countable-network.md).
 Every finite power of the interval is compact, giving
 [countable tightness](../../theorems/cp-countable-tightness-finite-powers.md).
-Yet [first countability would force the interval to be countable](../../theorems/pointwise-function-space-first-countable-domain.md).
+The interval has no isolated points, so it is not scattered. Consequently
+[the function space is not sequential](../../theorems/cp-sequential-compact-domain.md).
+One can also see directly that [first countability would force the interval to be countable](../../theorems/pointwise-function-space-first-countable-domain.md).

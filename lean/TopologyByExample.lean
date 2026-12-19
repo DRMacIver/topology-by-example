@@ -1766,9 +1766,13 @@ public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CoverPairs
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CpCompact
+public import TopologyByExample.Theorems.CpCompactScattered
 public import TopologyByExample.Theorems.CpCountability
+public import TopologyByExample.Theorems.CpGamma
 public import TopologyByExample.Theorems.CpInterpolation
 public import TopologyByExample.Theorems.CpLinear
+public import TopologyByExample.Theorems.CpMeasureSupport
 public import TopologyByExample.Theorems.CpOmegaOneIsolatedTopRealcompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.BoolValued
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
@@ -1993,6 +1997,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.FullyT4Pseudocompact
 public import TopologyByExample.Theorems.GDeltaProperties
+public import TopologyByExample.Theorems.GammaSelection
 public import TopologyByExample.Theorems.GenericFixedPoints
 public import TopologyByExample.Theorems.GenericPairs
 public import TopologyByExample.Theorems.GenericPoints
@@ -2539,9 +2544,11 @@ public import TopologyByExample.Theorems.Sapirovskii.Mapping
 public import TopologyByExample.Theorems.Sapirovskii.Splitting
 public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredClusters
+public import TopologyByExample.Theorems.ScatteredDyadic
 public import TopologyByExample.Theorems.ScatteredED
 public import TopologyByExample.Theorems.ScatteredEDCardinal
 public import TopologyByExample.Theorems.ScatteredEDReduction
+public import TopologyByExample.Theorems.ScatteredImages
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
 public import TopologyByExample.Theorems.ScatteredMetrization
 public import TopologyByExample.Theorems.ScatteredOpenOrbits
