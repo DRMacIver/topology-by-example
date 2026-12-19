@@ -941,6 +941,42 @@ infinite dimension. $\blacksquare$
 \Cref{tab:polish-dim-strata} gives the witness counts for all six
 dimension strata.
 
+\subsection{A nowhere locally compact tree and its wedges}
+
+Let $T$ be the complete rationally branching tree. Start with a unit
+edge and attach countably many edges of half its length at every rational
+interior position. Repeat on every new edge and take the metric completion.
+The tree has the fixed-point property and a countable dispersion set.
+Two additional features make it useful in wedges.
+
+For each edge $w$ write $r_w=2^{-|w|}$ for its length and $x_w$ for the
+distance travelled on that edge along the route from the origin to $x$.
+The supremum metric on these coordinates induces the tree topology.
+Indeed, truncating routes after depth $n$ omits length at most $2^{-n}$
+per route, and at each retained depth only two edges can contribute to
+the distance between the routes.
+
+Fix $a\in T$. Define a motion by
+\[
+  F(t,x,a)_w=\min\{x_w,\max\{a_w,2(r_w-t)\}\},
+  \qquad 0\le t\le1.
+\]
+If any coordinate changes, let $w$ be a shallowest changed edge.
+Then $t>r_w/2$, so at greater depths the threshold is negative.
+No deeper edge can belong to both routes, since it would determine
+the same coordinate on $w$ for both. Thus the image is on $w$.
+The formula is continuous by uniform Lipschitz bounds on the coordinates.
+It takes $x$ to the coordinatewise minimum of $x$ and $a$.
+Following $F(t,a,x)$ backwards from there completes a contraction to
+$a$ that fixes $a$ throughout.
+
+Also, at every rational site on the root edge different from the root
+coordinate of $a$, exchange the first two attached subtrees. This gives
+an isometry fixing $a$. Thus every point stabilizer is nontrivial.
+A wedge of a nonempty Polish space with $T$ is nonrigid and is contractible whenever
+the other summand is contractible. If both summands are nowhere locally
+compact, the wedge remains nowhere locally compact.
+
 \subsection{A Peano continuum containing Pol's compactum}
 
 A different extension of Pol's compactum gives a locally connected

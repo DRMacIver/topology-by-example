@@ -192,6 +192,13 @@ Its wedge with a circle [fails the fixed-point property](../theorems/wedge-fixed
 On the other hand, the cone on the arcless resolution
 [has the fixed-point property](../theorems/uniform-cone-fixed-point-property.md).
 
+The [complete rationally branching tree](../spaces/complete-q-branching-tree/index.md)
+has both [pointed contractions](../spaces/complete-q-branching-tree/pointed-contractions.md)
+and [nontrivial point stabilizers](../spaces/complete-q-branching-tree/nontrivial-point-stabilizers.md)
+at every point. Wedging it with a nonempty contractible Polish space
+[preserves contractibility](../theorems/wedge-pointed-contractions.md)
+and [rules out rigidity](../theorems/wedge-nontrivial-point-stabilizers.md).
+
 The [arcless attachment](../operators/arcless-attachment.md) uses
 a tree of pseudo-arcs to [force rigidity](../theorems/arcless-attachment-rigidity.md)
 while preserving [total path disconnectedness](../theorems/arcless-attachment-connectedness.md),

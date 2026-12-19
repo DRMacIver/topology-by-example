@@ -2118,6 +2118,10 @@ the dimension argument. `Spaces/PolPeano.lean` embeds any nonempty compact metri
 space in a Peano continuum by extending a surjection from the Cantor set.
 `Spaces/PeanoPol.lean` applies this to Pol’s compactum and proves the dimension properties.
 
+`Spaces/BranchingPointed.lean` gives contractions fixing any chosen point of the complete
+rationally branching tree. `Spaces/BranchingStabilizers.lean` gives nonidentity
+homeomorphisms fixing such a point by permuting sibling subtrees.
+
 ### Order/cardinal bounds and van Douwen's space
 
 `Theorems/LocalCharacter.lean` constructs minimum-attaining neighbourhood bases.

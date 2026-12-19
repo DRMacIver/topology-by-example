@@ -521,6 +521,8 @@ public import TopologyByExample.Spaces.BranchCover
 public import TopologyByExample.Spaces.BranchFacts
 public import TopologyByExample.Spaces.BranchMAD
 public import TopologyByExample.Spaces.BranchPair
+public import TopologyByExample.Spaces.BranchingPointed
+public import TopologyByExample.Spaces.BranchingStabilizers
 public import TopologyByExample.Spaces.BranchSpace
 public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.ButterflySpace
