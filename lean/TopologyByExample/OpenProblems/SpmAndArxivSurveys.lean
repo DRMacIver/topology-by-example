@@ -118,11 +118,12 @@ belonging to `ℬ`. -/
 abbrev ChooseCovers {X : Type u} (𝒜 ℬ : Set (Set (Set X))) : Prop :=
   ∀ 𝒰 ∈ 𝒜, ∃ 𝒱 ⊆ 𝒰, 𝒱 ∈ ℬ
 
-/-- Open `ω`-groupable covers `O_{ω-gp}` of `X`. -/
+/-- Open `Ωᵍᵖ` covers. Each finite set lies in one member of each sufficiently late
+block. See Simon--Tsaban, before Theorem 19, for this form of groupability. -/
 abbrev openOmegaGroupableCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | IsOpenCover 𝒰 ∧ ∃ P : ℕ → Set (Set X),
-    (∀ n, (P n).Finite ∧ P n ⊆ 𝒰) ∧ Pairwise (fun i j => Disjoint (P i) (P j)) ∧
-    ∀ F : Finset X, ∃ n, (F : Set X) ⊆ ⋃₀ (P n)}
+  {𝒰 | 𝒰 ∈ omegaCovers X ∧ ∃ P : ℕ → Set (Set X),
+    (∀ n, (P n).Finite ∧ (P n).Nonempty) ∧ Pairwise (fun i j => Disjoint (P i) (P j)) ∧
+    (⋃ n, P n) = 𝒰 ∧ ∀ F : Finset X, ∀ᶠ n in atTop, ∃ U ∈ P n, (F : Set X) ⊆ U}
 
 /-- Open `γ`-groupable covers `O_{γ-gp}` of `X`. -/
 abbrev openGammaGroupableCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
@@ -185,7 +186,7 @@ abbrev HasPytkeevProperty (X : Type u) [TopologicalSpace X] : Prop :=
       ∀ U : Set X, IsOpen U → x ∈ U → ∃ n, B n ⊆ U
 
 /-- A space `X` has the *Reznichenko property* (weakly Fréchet-Urysohn) if whenever
-`x ∈ closure A`, there is a pairwise disjoint sequence of finite subsets of `A` every
+`x ∈ closure A` and `x ∉ A`, there is a pairwise disjoint sequence of finite subsets of `A` every
 neighborhood of `x` meets all but finitely many of. -/
 abbrev HasReznichenkoProperty (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ (A : Set X) (x : X), x ∈ closure A → x ∉ A →
@@ -2256,7 +2257,7 @@ def TsabanRamseyOmegaPartitionEquivS1OmegaOmega : Prop :=
           ∀ U ∈ 𝒱₁, ∀ V ∈ 𝒱₂, c U V = a ∨ c U V = b
 
 /-- Sakai's problem: whether `C_p(X)` has the Reznichenko property if and only if `X` has
-`(Ω choose O_{ω-gp})` for Tychonoff spaces `X` [tsaban-2003-selection-milestone,
+`(Ω choose Ωᵍᵖ)` for Tychonoff spaces `X` [tsaban-2003-selection-milestone,
 Problem 16.1]. -/
 def TsabanSakaiReznichenkoCpEquivOmegaChooseOmegaGroupable : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [T35Space X],
