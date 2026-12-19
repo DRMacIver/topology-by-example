@@ -1365,6 +1365,26 @@ spread implication for basic disconnectedness is also a consequence
 of the other implications together with the earlier theory. The
 count measures their joint effect.
 
+## Finite orbits and neighbourhood games
+
+From `ca40af095`, the [nineteen implications](orbit-minima-and-w-spaces.txt)
+reduce the full ZFC count from **5,335,416,822,472,420,186** to
+**5,265,315,119,086,357,808**, a drop of **1.314%** or **0.01908
+effective bits**. The 68,660 dimension-40 cubes survive intact.
+
+* With finitely many orbits and periodic homeomorphisms, each point
+  has a [minimal specialisation](../../content/theorems/torsion-finite-orbits-minimal-specialisation.md).
+  Pseudonormality gives compact point closures. With commuting
+  homeomorphisms, only finitely many points have an indistinguishable
+  partner.
+* In a well-filtered $W$-space, [simultaneous neighbourhood games](../../content/theorems/w-space-irreducible-simultaneous-limits.md)
+  yield a generic point of each nonempty irreducible closed set.
+  The Hausdorff conclusion from unique sequential limits also follows
+  from the other results and the earlier theory.
+* In a pseudoradial $G_\delta$ space, countably many open sets defining
+  a point closure let us [extract a sequence](../../content/theorems/gdelta-space-pseudoradial-sequential.md)
+  witnessing failure of closedness.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1412,6 +1432,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/alph
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-orbit-bounds.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-coherence-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-f-space-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbit-minima-and-w-spaces.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
