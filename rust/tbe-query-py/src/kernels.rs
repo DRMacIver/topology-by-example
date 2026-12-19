@@ -399,3 +399,19 @@ pub fn tree_digests(
     })
     .map_err(PyValueError::new_err)
 }
+
+/// What each built page (a file) shows of Lean in the visible text of its main content, read in
+/// parallel: ``(has a <code> element, the text around a library namespace or Lean-only symbol or
+/// None, the words that are among names)``, or None for a page without the main element.
+#[pyfunction]
+#[allow(clippy::type_complexity)]
+pub fn reader_page_findings(
+    py: Python<'_>,
+    paths: Vec<String>,
+    names: Vec<String>,
+) -> PyResult<Vec<Option<(bool, Option<String>, Vec<String>)>>> {
+    let names: rustc_hash::FxHashSet<String> = names.into_iter().collect();
+    py.detach(|| tbe_kernels::readertext::findings_of_files(&paths, &names))
+        .map(|v| v.into_iter().map(|f| f.map(|f| (f.code, f.rule, f.names))).collect())
+        .map_err(PyValueError::new_err)
+}

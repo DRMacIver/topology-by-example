@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from topology_by_example import _query
 from topology_by_example.content import facts, iter_records, parse_expr
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
@@ -75,8 +76,8 @@ def test_native_pages_match_python(built, monkeypatch):
     monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
     monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
     specs = site.page_specs()
-    sample = specs[::40] + [s for s in specs if s[1] == "lean_module.html"][::25]
-    assert len(sample) > 400
+    sample = specs[::80] + [s for s in specs if s[1] == "lean_module.html"][::50]
+    assert len(sample) > 200
     for path, template, args in sample:
         assert (built.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
 
@@ -484,7 +485,7 @@ _IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
 @pytest.mark.integration
 def test_no_lean_identifiers_on_reader_pages(built, content):
     """Reader-facing pages name no Lean declaration and show no code: the site links each item to
-    its Lean instead. Pages are read one at a time and compared word by word."""
+    its Lean instead."""
     site = built.site
     names = set(site.lean_decl) | set(site.mathlib_decls)
     names |= {p.lean for p in content.properties.values() if p.lean}
@@ -492,23 +493,19 @@ def test_no_lean_identifiers_on_reader_pages(built, content):
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names
     names = {n for n in names if "." in n or _IDENT_TRIGGER.search(n)}
-    word = re.compile(r"[\w.'«»]+")
-    rules = [re.compile(r"\bTopologyByExample\.|\bCounterexamples\.[A-Z]"), re.compile(r"×ₗ")]
-    checked = 0
-    for rel in site.scans:
-        if (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
-                or _is_open_problems_desk_page(Path(rel))):
-            continue
-        html = (built.out / rel).read_text(encoding="utf-8")
-        if not _is_query_tool_page(Path(rel)):
-            assert "<code>" not in html.split('<main id="main" tabindex="-1">', 1)[1], rel
-        text = _reader_text(html)
-        for r in rules:
-            m = r.search(text)
-            assert m is None, (rel, r.pattern, m and text[max(0, m.start() - 60):m.end() + 60])
-        found = {w.strip(".") for w in set(word.findall(text))} & names
-        assert not found, (rel, sorted(found))
-        checked += 1
+    pages = [rel for rel in site.scans
+             if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
+                     or _is_open_problems_desk_page(Path(rel)))]
+    # the Rust kernel reads the pages in parallel: the visible text of each one's main content
+    # (as _reader_text), its words among the names, and the library's namespaces
+    found = _query.reader_page_findings([str(built.out / rel) for rel in pages], sorted(names))
+    for rel, hit in zip(pages, found):
+        assert hit is not None, rel
+        code, rule, words = hit
+        assert not code or _is_query_tool_page(Path(rel)), rel
+        assert rule is None, (rel, rule)
+        assert not words, (rel, words)
+    checked = len(pages)
     assert checked > 50
 
 

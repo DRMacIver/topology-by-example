@@ -307,6 +307,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::markdown_links, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::stat_fingerprint, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::reader_page_findings, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::index_lean_modules, m)?)?;
     m.add_class::<site::PyLeanPages>()?;
     m.add_class::<site::PyPageRenderer>()?;
