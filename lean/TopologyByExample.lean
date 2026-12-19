@@ -354,6 +354,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
 public import TopologyByExample.Spaces.SierpinskiPowerGeneric
 public import TopologyByExample.Spaces.RealUpperFaces
@@ -963,6 +964,10 @@ public import TopologyByExample.Theorems.HomogeneousBaire
 public import TopologyByExample.Theorems.HomogeneousCuts
 public import TopologyByExample.Theorems.HomogeneousLine
 public import TopologyByExample.Theorems.HomogeneousOrder
+public import TopologyByExample.Theorems.ScottMinima
+public import TopologyByExample.Theorems.PSpaceCovers
+public import TopologyByExample.Theorems.PCompactTests
+public import TopologyByExample.Theorems.CutPointDensity
 public import TopologyByExample.Theorems.KThreeTight
 public import TopologyByExample.Theorems.KThreeSequential
 public import TopologyByExample.Theorems.LocalCompactStars

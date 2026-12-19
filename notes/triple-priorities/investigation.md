@@ -84,9 +84,10 @@ following **additional** exact reductions in this order.
 | | **Total** | **60,350,490,321,791,370** | **21,689,210,635,638,470** |
 
 The new theory entails all clauses of the previous one by SAT checks
-on both formulas. Thus the ZFC denominator after the first two
-checkpoints is at most 5,397,160,456,303,419,513 and the reduction at
-this checkpoint is at least 1.118%. The count at rank 909 uses the
+on both formulas. The ZFC count at `a32e97b9a` is
+5,227,835,343,281,343,090. This leaves 5,002,604,644,532,115,162
+after the first two checkpoints and 4,942,254,154,210,323,792 after
+the third, a further 1.2064% reduction. The count at rank 909 uses the
 stronger R₀ theorem, including the case where T₁ fails.
 
 The [countable fan of fences](../../content/spaces/countable-fence-fan/index.md)
@@ -96,6 +97,29 @@ answers rank 27, which is also TBE-OP-11129. The
 [closed extension of the branching fan](../../content/spaces/closed-extension-branch-fan/index.md)
 alone supplies 30 signed triples, some with other known witnesses.
 These examples do not contribute to the reductions in the table.
+
+## Fourth checkpoint
+
+At `75da15626` the first two checkpoints are on main. Ranks 117,
+228, 322, 732 and 969 are now also excluded there. Recounting just
+the remaining effects of the third checkpoint gives 43,058,216,694,967,406
+ZFC profiles. After those exclusions, apply the following in order.
+
+| Ranks | Argument | Further ZFC rows removed |
+| --- | --- | ---: |
+| 521, 808 | [Cut points and density](../../content/theorems/cut-point-small-density-cardinality.md) | 1,109,344,453,204,580 |
+| 307 | [Compactly generated P-spaces](../../content/theorems/k2-space-p-space-implies-alexandrov.md) | 11,381,887,868,230,252 |
+| 437, 694 | [Lindelöf P-spaces and k-covers](../../content/theorems/lindelof-p-space-implies-k-rothberger.md) | 12,135,391,305,282,576 |
+| 346, 630 | [Lindelöf P-spaces and ω-covers](../../content/theorems/lindelof-p-space-implies-omega-rothberger.md) | 2,734,061,299,397,416 |
+| 338, 399, 679 | [Markov strategy for k-covers](../../content/theorems/p-space-sigma-relatively-compact-implies-markov-k-rothberger.md) | 1,191,363,017,325,812 |
+| 985 | [Markov strategy for open covers](../../content/theorems/p-space-sigma-relatively-compact-implies-markov-rothberger.md) | 426,806,070,647,584 |
+| 112, 593 | [Scott spaces](../../content/theorems/scott-subparacompact-implies-ultraparacompact.md) and [C-spaces](../../content/theorems/c-space-subparacompact-implies-ultraparacompact.md) | 22,535,282,545,090,423 |
+| | **Total** | **51,514,136,559,178,643** |
+
+The bound after the third checkpoint can only have decreased, as
+checked by SAT entailment of every earlier clause. Hence this is at
+least 1.0423% of the remaining rows. Rank 149 has a witness in the
+[countable ordinals with the cocompact topology](../../content/spaces/cocompact-countable-ordinals/index.md).
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
