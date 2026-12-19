@@ -3,6 +3,7 @@ value: false
 status: lean
 lean: TopologyByExample.LiphamDoubled.DoubledCountableBridge.not_baireSpace
 ---
-## Proof
-
-Placeholder.
+The space $X$ is [meagre](../countable-metric-bridge-tree/second-category.md), so it is a countable union of nowhere dense
+sets $N_n$. The preimage of a nowhere dense set under a continuous open map is
+nowhere dense. Hence $Y = \bigcup_n \pi^{-1}(N_n)$ is meagre in itself, and a
+nonempty Baire space is not meagre. $\blacksquare$

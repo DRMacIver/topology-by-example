@@ -3,8 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.Pol.totallyDisconnectedSpace
 ---
-## Proof
-
-Placeholder. (Draft for the prose pass: the coordinate map is a continuous injection of the space into a
-product of discrete spaces, which is totally disconnected, so every connected subset has a connected, hence
-singleton, image and is itself a singleton.)
+The identity map is a continuous injection of Pol's space into $\omega_1^{\mathbb N}$ with the product
+topology of discrete spaces, which is totally disconnected. The image of a connected set is connected,
+hence has at most one point, and so has the set itself. $\blacksquare$

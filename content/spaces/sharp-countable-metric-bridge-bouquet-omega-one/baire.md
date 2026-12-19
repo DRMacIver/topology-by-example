@@ -5,4 +5,4 @@ lean: TopologyByExample.LiphamSharp.CountableOmegaOne.not_baireSpace
 ---
 ## Proof
 
-Placeholder.
+The projection $\pi:X\to Y$ is continuous, open and surjective, and $Y$ is [meagre in itself](../countable-metric-bridge-tree/second-category.md). The preimage of a nowhere dense set under a continuous open map is nowhere dense, so $X$ is [meagre in itself](../../theorems/sharp-countable-metric-bridge-bouquet-dispersion.md). Since [a nonempty Baire space is of second category](../../theorems/baire-nonempty-implies-second-category.md), $X$ is not a Baire space. $\blacksquare$

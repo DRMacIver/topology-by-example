@@ -3,6 +3,5 @@ value: false
 status: lean
 lean: TopologyByExample.LiphamConeCorkscrew.CorkscrewCone.not_metrizableSpace
 ---
-## Proof
-
-Placeholder.
+The space is [not completely regular](completely-regular.md), and every metrizable space is
+completely regular. $\blacksquare$

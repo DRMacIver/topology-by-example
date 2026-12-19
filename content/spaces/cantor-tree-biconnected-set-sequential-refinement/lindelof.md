@@ -3,6 +3,5 @@ value: true
 status: lean
 lean: TopologyByExample.LiphamRefined.SequentialRefinement.lindelofSpace
 ---
-## Proof
-
-Placeholder.
+The space is [second countable](second-countable.md), and
+[second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md). $\blacksquare$

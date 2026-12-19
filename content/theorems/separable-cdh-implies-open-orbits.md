@@ -21,10 +21,10 @@ homeomorphism carrying $D$ onto $D\cup\{x\}$ sends some point of $D$ to $x$. Con
 an orbit $O$ the countable set $A\setminus O$ is not dense, so
 $V_O = X\setminus\overline{A\setminus O}$ is a nonempty open set with $A\cap V_O\subseteq O$.
 
-Suppose an orbit $O$ had empty interior. Then $Z = V_O\setminus O$ is dense in $V_O$. For each
-point $z$, pick $a\in A\cap V_{O_z}$, where $O_z$ is the orbit of $z$, and a homeomorphism $h_z$
-with $h_z(a) = z$. Then $U_z = h_z(V_{O_z})$ is an open neighbourhood of $z$, and
-$C_z = h_z(A\cap V_{O_z})$ is a countable subset of $O_z$ that is dense in $U_z$. Let
+Suppose an orbit $O$ had empty interior. Then $Z = V_O\setminus O$ is dense in $V_O$. For a point
+$z$ with orbit $O_z$, the nonempty open set $V_{O_z}$ contains a point $a\in A$; then $a\in O_z$,
+so some homeomorphism $h_z$ has $h_z(a) = z$. Thus $U_z = h_z(V_{O_z})$ is an open neighbourhood
+of $z$, and $C_z = h_z(A\cap V_{O_z})$ is a countable subset of $O_z$ that is dense in $U_z$. Let
 $G = \bigcup_{z\in Z} U_z$. For each point of $A\cap G$ choose one $z\in Z$ with that point in
 $U_z$, and let $C$ be the union of the corresponding countably many sets $C_z$. The closure of
 $C$ contains $A\cap G$, hence $G$ and $Z$, hence $V_O$. The countable set

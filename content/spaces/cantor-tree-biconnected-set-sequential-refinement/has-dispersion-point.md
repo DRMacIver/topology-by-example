@@ -3,6 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.LiphamRefined.SequentialRefinement.not_hasDispersionPoint
 ---
-## Proof
-
-Placeholder.
+For every point $x$, the set $M \setminus \{x\}$ is connected, since $M$
+[has no dispersion point](../cantor-tree-biconnected-set/has-dispersion-point.md). Since $X$
+[has the same connected sets as $M$](biconnected.md), $X \setminus \{x\}$ is connected too. $\blacksquare$

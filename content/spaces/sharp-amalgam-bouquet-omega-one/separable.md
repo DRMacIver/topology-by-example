@@ -3,6 +3,5 @@ value: false
 status: lean
 lean: TopologyByExample.LiphamAmalgam.AmalgamOmegaOne.not_separableSpace
 ---
-## Proof
-
-Placeholder.
+The projection $\pi$ maps $X$ continuously onto $Y$, which is
+[not separable](../cantor-tree-metric-amalgam/separable.md). $\blacksquare$

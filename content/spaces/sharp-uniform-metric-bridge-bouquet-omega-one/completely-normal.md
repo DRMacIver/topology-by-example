@@ -5,4 +5,4 @@ lean: TopologyByExample.LiphamSharp.UniformOmegaOne.completelyNormalSpace
 ---
 ## Proof
 
-Placeholder.
+The space $B=\omega_1$ is [linearly orderable](../omega-one/linearly-orderable.md), hence [completely normal](../../theorems/linearly-orderable-implies-completely-normal.md). The [bouquet over a completely normal space is completely normal](../../theorems/sharp-uniform-metric-bridge-bouquet-separation.md). $\blacksquare$

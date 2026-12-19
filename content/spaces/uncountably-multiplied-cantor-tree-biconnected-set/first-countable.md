@@ -5,4 +5,4 @@ lean: TopologyByExample.LiphamMultiplied.UncountablyMultipliedPlanar.firstCounta
 ---
 ## Proof
 
-Placeholder.
+The sheets are open, cover $Y$ and are homeomorphic to $X$, which is a subspace of the plane and so first countable. $\blacksquare$

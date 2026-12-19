@@ -5,4 +5,4 @@ lean: TopologyByExample.LiphamUniformPort.UniformPortPlank.not_lindelofSpace
 ---
 ## Proof
 
-Placeholder.
+The projection $\pi$ maps $X$ continuously onto $Y$, which is [not Lindelöf](../uniform-metric-bridge-tree/lindelof.md). Since [continuous images of Lindelöf spaces are Lindelöf](../../theorems/continuous-image-lindelof.md), $X$ is not Lindelöf. $\blacksquare$
