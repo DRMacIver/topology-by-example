@@ -913,6 +913,11 @@ public import TopologyByExample.Theorems.FreeGroupCovering
 public import TopologyByExample.Theorems.FreeLindelof
 public import TopologyByExample.Theorems.FreeLindelofReflection
 public import TopologyByExample.Theorems.FreeLindelofWords
+public import TopologyByExample.Theorems.FreeBounded
+public import TopologyByExample.Theorems.FreeBoundedCategory
+public import TopologyByExample.Theorems.FreeBoundedCriteria
+public import TopologyByExample.Theorems.FreeBoundedLength
+public import TopologyByExample.Theorems.FreeCountability
 public import TopologyByExample.Theorems.CpExtraCompression
 public import TopologyByExample.Theorems.CpExtraCube
 public import TopologyByExample.Theorems.CpExtraDensity
