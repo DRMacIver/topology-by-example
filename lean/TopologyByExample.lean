@@ -1950,6 +1950,7 @@ public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.PolishBaseEmbedding
+public import TopologyByExample.Theorems.PolishCdhComponents
 public import TopologyByExample.Theorems.PolishCutLine
 public import TopologyByExample.Theorems.PolishPath
 public import TopologyByExample.Theorems.PolishPathOpen
