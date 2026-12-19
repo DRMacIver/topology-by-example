@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.SuspensionSphereGadgets
+public import TopologyByExample.Spaces.SuspensionSphereGadgets
 
 /-!
 # Transferring H-space structures without homogeneity

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.CWAcyclicProducts
+public import TopologyByExample.Theorems.CWAcyclicProducts
 
 /-!
 # Rational acyclicity of products with `ℝP²` and with suspensions

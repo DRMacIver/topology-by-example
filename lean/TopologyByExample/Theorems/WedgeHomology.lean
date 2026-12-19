@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.SuspensionSphereGadgets
+public import TopologyByExample.Spaces.SuspensionSphereGadgets
 public import TopologyByExample.Spaces.RigidBouquetPlane
 public import TopologyByExample.Theorems.Consolidated.CWFirstHomology
 public import TopologyByExample.Theorems.RigidCountableHomotopy
@@ -207,66 +207,6 @@ section CW
 
 variable (cx : Topology.CWComplex (univ : Set X)) (cy : Topology.CWComplex (univ : Set Y))
   (ix : cx.cell 0) (iy : cy.cell 0)
-
-/-- The CW structure on two Hausdorff CW-complexes joined at `0`-cells: the cells of the left
-summand together with those of the right summand other than its chosen `0`-cell. -/
-@[instance_reducible]
-def cwComplex :
-    Topology.CWComplex (univ : Set (WedgeAt X Y (cx.map 0 ix 0) (cy.map 0 iy 0))) :=
-  { cell := wedgeCell cx cy iy
-    map := wedgeMap cx cy ix iy
-    source_eq := by
-      rintro n (i | j)
-      · exact cx.source_eq n i
-      · exact cy.source_eq n j.val
-    continuousOn := by
-      rintro n (i | j)
-      · exact continuous_inl.comp_continuousOn (cx.continuousOn n i)
-      · exact continuous_inr.comp_continuousOn (cy.continuousOn n j.val)
-    continuousOn_symm := by
-      rintro n (i | j)
-      · exact (cx.continuousOn_symm n i).comp continuous_retractLeft.continuousOn
-          (fun _ ⟨x, hx, h⟩ ↦ h ▸ (show retractLeft (inl x) ∈ _ from
-            (retractLeft_inl x).symm ▸ hx))
-      · exact (cy.continuousOn_symm n j.val).comp continuous_retractRight.continuousOn
-          (fun _ ⟨y, hy, h⟩ ↦ h ▸ (show retractRight (inr y) ∈ _ from
-            (retractRight_inr y).symm ▸ hy))
-    pairwiseDisjoint' := cwWedgeDisjoint cx cy ix iy
-    mapsTo' := by
-      rintro n (i | j)
-      · exact liftCWMapsTo cx (wedgeCell cx cy iy) (fun n c ↦ wedgeMap cx cy ix iy n c)
-          (fun _ ↦ Sum.inl) inl (wedgeMap_left cx cy ix iy) n i
-      · exact liftCWMapsTo cy (wedgeCell cx cy iy) (fun n c ↦ wedgeMap cx cy ix iy n c)
-          (rightWedgeIndex cx cy ix iy) inr (wedgeMap_right cx cy ix iy) n j.val
-    closed' := by
-      intro A _ hA
-      rw [isClosed_iff]
-      constructor
-      · refine cx.closed' _ (subset_univ _) (fun n i ↦ ?_)
-        apply isClosed_inter_cell_of_isClosed_lift inl continuous_inl inl_injective
-        rw [image_image]
-        exact hA n (.inl i)
-      · refine cy.closed' _ (subset_univ _) (fun n j ↦ ?_)
-        apply isClosed_inter_cell_of_isClosed_lift inr continuous_inr inr_injective
-        have hmap : ⇑(wedgeMap cx cy ix iy n (rightWedgeIndex cx cy ix iy n j)) =
-            (fun w ↦ inr (cy.map n j w)) := funext (wedgeMap_right cx cy ix iy n j)
-        rw [image_image, ← hmap]
-        exact hA n (rightWedgeIndex cx cy ix iy n j)
-    union' := by
-      apply eq_univ_of_forall
-      intro z
-      have hz : z ∈ range (inl (x₀ := cx.map 0 ix 0) (y₀ := cy.map 0 iy 0)) ∪ range inr := by
-        rw [range_inl_union_range_inr]; trivial
-      rcases hz with ⟨x, rfl⟩ | ⟨y, rfl⟩
-      · have hx : x ∈ ⋃ (n : ℕ) (i : cx.cell n), cx.map n i '' Metric.closedBall 0 1 := by
-          rw [cx.union']; trivial
-        obtain ⟨n, i, w, hw, rfl⟩ := by simpa only [mem_iUnion, mem_image] using hx
-        exact mem_iUnion₂.mpr ⟨n, .inl i, w, hw, rfl⟩
-      · have hy : y ∈ ⋃ (n : ℕ) (j : cy.cell n), cy.map n j '' Metric.closedBall 0 1 := by
-          rw [cy.union']; trivial
-        obtain ⟨n, j, w, hw, rfl⟩ := by simpa only [mem_iUnion, mem_image] using hy
-        exact mem_iUnion₂.mpr ⟨n, rightWedgeIndex cx cy ix iy n j, w, hw,
-          wedgeMap_right cx cy ix iy n j w⟩ }
 
 /-- An arc attached at the joining point of a wedge of Hausdorff CW-complexes joined at
 `0`-cells is a CW-complex: the joining point is a `0`-cell of `WedgeAt.cwComplex`. -/

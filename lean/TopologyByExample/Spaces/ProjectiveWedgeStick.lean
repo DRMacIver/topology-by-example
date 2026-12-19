@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.ProjectiveWedgeGadgets
-public import TopologyByExample.Wip.WedgeHomology
+public import TopologyByExample.Spaces.ProjectiveWedgeGadgets
+public import TopologyByExample.Theorems.WedgeHomology
 
 /-!
 # An arc attached to the wedge of two real projective planes
@@ -30,7 +30,6 @@ open scoped unitInterval
 namespace TopologyByExample.ProjectiveWedgeGadgets
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets AcyclicProducts
-  OpenProblems.Solutions.Sweep30GDoubleStick
 
 attribute [local instance] RealProjectivePlane.compactSpace RealProjectivePlane.t2Space
   RealProjectivePlane.nontrivial realProjectivePlane_cwComplexSpace realProjectivePlane_homogeneous

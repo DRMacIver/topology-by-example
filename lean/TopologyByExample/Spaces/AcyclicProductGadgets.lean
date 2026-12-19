@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.CWAcyclicProducts
+public import TopologyByExample.Theorems.CWAcyclicProducts
 
 /-!
 # Gadgets on products with the complex projective plane, and on `K × ΣRP² × Sᵐ`
@@ -32,7 +32,6 @@ namespace TopologyByExample.AcyclicProductGadgets
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets IcosahedralWitnesses
   IcosahedralSpheres SuspensionSpheres AcyclicProducts ComplexPlane ComplexPlaneWitnesses
-  OpenProblems.Solutions.Sweep30GDoubleStick
 
 attribute [local instance] PoincareMinusBall.cw PoincareMinusBall.compact WedgeTwoIcosahedral.cw
   WedgeTwoIcosahedral.compact unitInterval_cwComplexSpace sphere_cwComplexSpace
@@ -172,7 +171,7 @@ theorem hfpp : HomeomorphismFixedPointProperty KPOsc :=
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty KPOsc :=
   PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
-    ⟨KP.fixedPointProperty, ComplexPlaneWitnesses.cylinder_fixedPoint⟩
+    ⟨KP.fixedPointProperty, OscillatingCylinder.fixedPointProperty⟩
 
 /-- Collapsing the cylinder. -/
 def e : ContinuousMap.HomotopyEquiv KPOsc KP := attachEquiv _
@@ -377,7 +376,7 @@ theorem hfpp : HomeomorphismFixedPointProperty WPOsc :=
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty WPOsc :=
   PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
-    ⟨WP.fixedPointProperty, ComplexPlaneWitnesses.cylinder_fixedPoint⟩
+    ⟨WP.fixedPointProperty, OscillatingCylinder.fixedPointProperty⟩
 
 /-- Collapsing the cylinder. -/
 def e : ContinuousMap.HomotopyEquiv WPOsc WP := attachEquiv _
@@ -613,7 +612,7 @@ theorem hfpp : HomeomorphismFixedPointProperty PPOsc :=
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty PPOsc :=
   PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
-    ⟨PP.fixedPointProperty, ComplexPlaneWitnesses.cylinder_fixedPoint⟩
+    ⟨PP.fixedPointProperty, OscillatingCylinder.fixedPointProperty⟩
 
 /-- Collapsing the cylinder. -/
 def e : ContinuousMap.HomotopyEquiv PPOsc PP := attachEquiv _
@@ -812,7 +811,7 @@ theorem hfpp : HomeomorphismFixedPointProperty SPPOsc :=
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty SPPOsc :=
   PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
-    ⟨SPP.fixedPointProperty, ComplexPlaneWitnesses.cylinder_fixedPoint⟩
+    ⟨SPP.fixedPointProperty, OscillatingCylinder.fixedPointProperty⟩
 
 /-- Collapsing the cylinder. -/
 def e : ContinuousMap.HomotopyEquiv SPPOsc SPP := attachEquiv _

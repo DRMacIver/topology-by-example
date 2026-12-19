@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.WedgeHomology
+public import TopologyByExample.Theorems.WedgeHomology
 
 /-!
 # Gadgets on the wedge `S¹ ∨ K`
@@ -33,7 +33,7 @@ open scoped unitInterval
 namespace TopologyByExample.CircleWedgeGadgets
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets IcosahedralWitnesses
-  IcosahedralSpheres SuspensionSpheres OpenProblems.Solutions.Sweep30GDoubleStick
+  IcosahedralSpheres SuspensionSpheres
 
 attribute [local instance] PoincareMinusBall.cw PoincareMinusBall.compact
   unitInterval_cwComplexSpace threeSphere_cwComplexSpace threeSphere_pathConnectedSpace

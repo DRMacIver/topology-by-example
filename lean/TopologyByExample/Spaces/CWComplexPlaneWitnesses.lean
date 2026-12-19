@@ -30,6 +30,21 @@ Deklan Webster.
 open Set Topology
 open scoped unitInterval
 
+namespace TopologyByExample.OscillatingCylinder
+
+open CWComplexes
+
+/-- The oscillating mapping cylinder has the fixed-point property: it is a contractible compact
+CW-complex. -/
+theorem fixedPointProperty : FixedPointProperty OscillatingCylinder := by
+  have := cw
+  have := compact
+  have := contractible
+  have : RationallyAcyclicSpace OscillatingCylinder := contractible_rationallyAcyclic
+  exact cw_compact_rationallyAcyclic_fixedPointProperty
+
+end TopologyByExample.OscillatingCylinder
+
 namespace TopologyByExample.ComplexPlaneWitnesses
 
 open CWComplexes ComplexPlane Wild GraphStick
@@ -37,18 +52,6 @@ open CWComplexes ComplexPlane Wild GraphStick
 attribute [local instance] plane_t2 plane_compact plane_path plane_cw plane_homogeneous
 
 attribute [local instance] plane_nontrivial
-
-/-- Removing a point leaves the complex projective plane connected. -/
-theorem punctured (p : Plane) : IsPreconnected ({p}ᶜ : Set Plane) := homogeneous_noCut p
-
-/-- The oscillating mapping cylinder has the fixed-point property: it is a contractible compact
-CW-complex. -/
-theorem cylinder_fixedPoint : FixedPointProperty OscillatingCylinder := by
-  have := OscillatingCylinder.cw
-  have := OscillatingCylinder.compact
-  have := OscillatingCylinder.contractible
-  have : RationallyAcyclicSpace OscillatingCylinder := contractible_rationallyAcyclic
-  exact cw_compact_rationallyAcyclic_fixedPointProperty
 
 /-! ### The plane with an attached arc -/
 
@@ -98,7 +101,7 @@ theorem fpp : FixedPointProperty PlaneStick :=
 
 /-- Every homeomorphism fixes the attaching point, so none takes it to the free end. -/
 theorem nonhomogeneous : ¬HomogeneousSpace PlaneStick :=
-  cwStick_not_homogeneous (punctured _)
+  cwStick_not_homogeneous (homogeneous_noCut _)
 
 /-- The stabilizer of a point of the homogeneous plane is transitive on the other points. -/
 theorem orbits : FinitelyManyOrbitsSpace PlaneStick :=
@@ -123,14 +126,15 @@ theorem compact : CompactSpace PlaneOsc := attach_compact
 theorem connected : PreconnectedSpace PlaneOsc := attach_connected
 
 /-- The cylinder contributes infinitely many orbits. -/
-theorem orbits : ¬FinitelyManyOrbitsSpace PlaneOsc := attach_infinite punctured
+theorem orbits : ¬FinitelyManyOrbitsSpace PlaneOsc := attach_infinite homogeneous_noCut
 
 /-- Every homeomorphism fixes the gluing point. -/
-theorem hfpp : HomeomorphismFixedPointProperty PlaneOsc := attach_hfpp punctured
+theorem hfpp : HomeomorphismFixedPointProperty PlaneOsc := attach_hfpp homogeneous_noCut
 
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty PlaneOsc :=
-  PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr ⟨plane_fixedPoint, cylinder_fixedPoint⟩
+  PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
+    ⟨plane_fixedPoint, OscillatingCylinder.fixedPointProperty⟩
 
 /-- The plane is simply connected. -/
 theorem simply : SimplyConnectedSpace PlaneOsc := by

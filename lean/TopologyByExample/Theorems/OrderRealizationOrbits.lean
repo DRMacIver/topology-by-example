@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.OrderRealizationCW
+public import TopologyByExample.Theorems.OrderRealizationCW
 public import TopologyByExample.Spaces.TinyBundle020
 
 /-!

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.AcyclicProductGadgets
+public import TopologyByExample.Spaces.AcyclicProductGadgets
 public import TopologyByExample.Theorems.Consolidated.CWFirstHomology
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.TinyBundle013
@@ -287,7 +287,7 @@ theorem hfpp : HomeomorphismFixedPointProperty RWPOsc :=
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty RWPOsc :=
   PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
-    ⟨RWP.fixedPointProperty, ComplexPlaneWitnesses.cylinder_fixedPoint⟩
+    ⟨RWP.fixedPointProperty, OscillatingCylinder.fixedPointProperty⟩
 
 /-- Collapsing the cylinder. -/
 def e : ContinuousMap.HomotopyEquiv RWPOsc RWP := attachEquiv _

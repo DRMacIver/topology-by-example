@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.IcosahedralSphereGadgets
+public import TopologyByExample.Spaces.IcosahedralSphereGadgets
 public import TopologyByExample.Spaces.CWSuspendedPlane
 public import TopologyByExample.Theorems.CWHopf
 
@@ -33,7 +33,7 @@ open scoped unitInterval
 namespace TopologyByExample.SuspensionSpheres
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets IcosahedralWitnesses
-  IcosahedralSpheres OpenProblems.Solutions.Sweep30GDoubleStick
+  IcosahedralSpheres
 
 attribute [local instance] PoincareMinusBall.cw PoincareMinusBall.compact
   unitInterval_cwComplexSpace sphere_cwComplexSpace

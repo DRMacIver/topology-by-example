@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.WedgeHomology
-public import TopologyByExample.Wip.AcyclicProductGadgets
+public import TopologyByExample.Theorems.WedgeHomology
+public import TopologyByExample.Spaces.AcyclicProductGadgets
 
 /-!
 # Gadgets on the wedge `(K ∨ K) ∨ ΣRP²`
@@ -34,7 +34,7 @@ namespace TopologyByExample.SuspendedWedgeGadgets
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets IcosahedralWitnesses
   IcosahedralSpheres SuspensionSpheres AcyclicProducts ComplexPlane ComplexPlaneWitnesses
-  OpenProblems.Solutions.Sweep30GDoubleStick SuspendedWedge
+  SuspendedWedge
 
 attribute [local instance] unitInterval_cwComplexSpace sphere_cwComplexSpace
   Sphere.compactSpace sphere_simplyConnected threeSphere_cwComplexSpace
@@ -217,7 +217,7 @@ theorem hfpp : HomeomorphismFixedPointProperty BPOsc :=
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty BPOsc :=
   PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
-    ⟨BP.fixedPointProperty, ComplexPlaneWitnesses.cylinder_fixedPoint⟩
+    ⟨BP.fixedPointProperty, OscillatingCylinder.fixedPointProperty⟩
 
 /-- Collapsing the cylinder. -/
 def e : ContinuousMap.HomotopyEquiv BPOsc BP := attachEquiv _

@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.CWSphereGadgets
-public import TopologyByExample.Wip.IcosahedralComplexCW
+public import TopologyByExample.Theorems.CWSphereGadgets
+public import TopologyByExample.Spaces.IcosahedralComplexCW
 
 /-!
 # Gadgets on the acyclic binary icosahedral complexes and their products with spheres
@@ -36,7 +36,6 @@ open scoped unitInterval
 namespace TopologyByExample.IcosahedralSpheres
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets IcosahedralWitnesses
-  OpenProblems.Solutions.Sweep30GDoubleStick
 
 attribute [local instance] PoincareMinusBall.cw PoincareMinusBall.compact WedgeTwoIcosahedral.cw
   WedgeTwoIcosahedral.compact unitInterval_cwComplexSpace sphere_cwComplexSpace

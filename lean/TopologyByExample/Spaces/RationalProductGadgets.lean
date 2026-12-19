@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.AcyclicProductGadgets
-public import TopologyByExample.Wip.RationalProducts
+public import TopologyByExample.Spaces.AcyclicProductGadgets
+public import TopologyByExample.Theorems.RationalProducts
 
 /-!
 # Gadgets on `K × ℝP² × ℂP²` and `K × ΣRP² × ℂP²`
@@ -31,7 +31,7 @@ namespace TopologyByExample.RationalProductGadgets
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets IcosahedralWitnesses
   IcosahedralSpheres SuspensionSpheres AcyclicProducts ComplexPlane ComplexPlaneWitnesses
-  OpenProblems.Solutions.Sweep30GDoubleStick AcyclicProductGadgets RationalProducts
+  AcyclicProductGadgets RationalProducts
 
 attribute [local instance] PoincareMinusBall.cw PoincareMinusBall.compact WedgeTwoIcosahedral.cw
   WedgeTwoIcosahedral.compact unitInterval_cwComplexSpace sphere_cwComplexSpace
@@ -172,7 +172,7 @@ theorem hfpp : HomeomorphismFixedPointProperty KRPOsc :=
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty KRPOsc :=
   PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
-    ⟨KRP.fixedPointProperty, ComplexPlaneWitnesses.cylinder_fixedPoint⟩
+    ⟨KRP.fixedPointProperty, OscillatingCylinder.fixedPointProperty⟩
 
 /-- Collapsing the cylinder. -/
 def e : ContinuousMap.HomotopyEquiv KRPOsc KRP := attachEquiv _
@@ -399,7 +399,7 @@ theorem hfpp : HomeomorphismFixedPointProperty KSPPOsc :=
 /-- Both summands have the fixed-point property. -/
 theorem fpp : FixedPointProperty KSPPOsc :=
   PolishSpaces.wedgeAt_fixedPointProperty_iff.mpr
-    ⟨KSPP.fixedPointProperty, ComplexPlaneWitnesses.cylinder_fixedPoint⟩
+    ⟨KSPP.fixedPointProperty, OscillatingCylinder.fixedPointProperty⟩
 
 /-- Collapsing the cylinder. -/
 def e : ContinuousMap.HomotopyEquiv KSPPOsc KSPP := attachEquiv _

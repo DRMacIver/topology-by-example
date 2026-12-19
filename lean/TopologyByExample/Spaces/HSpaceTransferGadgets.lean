@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.HSpaceTransfer
+public import TopologyByExample.Theorems.HSpaceTransfer
 
 /-!
 # Gadgets on `ΣRP² × S³` and `S¹ × ΣRP² × S²` that are not H-spaces
@@ -28,7 +28,7 @@ open scoped unitInterval
 namespace TopologyByExample.HSpaceTransferGadgets
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets IcosahedralWitnesses
-  IcosahedralSpheres OpenProblems.Solutions.Sweep30GDoubleStick SuspensionSpheres HSpaceTransfer
+  IcosahedralSpheres SuspensionSpheres HSpaceTransfer
 
 attribute [local instance] PoincareMinusBall.cw PoincareMinusBall.compact
   unitInterval_cwComplexSpace sphere_cwComplexSpace

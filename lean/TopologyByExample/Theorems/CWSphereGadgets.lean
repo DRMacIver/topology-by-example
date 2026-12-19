@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.OrderRealizationOrbits
-public import TopologyByExample.Wip.CWGadgetVariants
+public import TopologyByExample.Theorems.OrderRealizationOrbits
+public import TopologyByExample.Spaces.CWGadgetVariants
 public import TopologyByExample.Theorems.TinyBundle066
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Theorems.TinyBundle069
@@ -297,6 +297,13 @@ theorem cwStick_hfpp {Y : Type} [TopologicalSpace Y] [T1Space Y] [PreconnectedSp
     [Nontrivial Y] (hY : ∀ y : Y, IsPreconnected ({y}ᶜ : Set Y)) (y₀ : Y) :
     HomeomorphismFixedPointProperty (CWStick Y y₀) :=
   ⟨fun h ↦ ⟨WedgeAt.glue, cwStick_homeo_fixes_glue_of_noCutPoints hY h⟩⟩
+
+/-- An arc attached at a point of a preconnected space gives a space that is not homogeneous: no
+homeomorphism takes the free end of the arc, which does not disconnect the space, to an interior
+point of the arc, which does. -/
+theorem cwStick_not_homogeneous_of_preconnected {Y : Type*} [TopologicalSpace Y]
+    [PreconnectedSpace Y] (y₀ : Y) : ¬HomogeneousSpace (CWStick Y y₀) :=
+  OpenProblems.Solutions.Sweep30GDoubleStick.cwStick_not_homogeneous_of_preconnected y₀
 
 /-! ### Products with a moving factor -/
 

@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.SuspensionSphereGadgets
-public import TopologyByExample.Wip.CWComplexPlaneWitnesses
+public import TopologyByExample.Spaces.SuspensionSphereGadgets
+public import TopologyByExample.Spaces.CWComplexPlaneWitnesses
 
 /-!
 # Products with an acyclic factor: homology, fixed points and motions
