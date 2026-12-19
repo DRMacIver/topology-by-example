@@ -2047,6 +2047,15 @@ not asserted by these modules.
 
 ### Cover selections and cardinal characteristics
 
+`Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
+when every finite power is Lindelöf. `Theorems/CpTightness.lean` applies this
+criterion to countable tightness of spaces of continuous functions with
+pointwise convergence. The forward transfer allows any metrizable target.
+The converse uses a nonconstant path in a T₁ target and complete regularity
+of the domain. `Theorems/CpOrdinalRestriction.lean` uses the real case to
+distinguish the pointwise function spaces on the open and closed ordinal
+intervals at ω₁, despite the continuous bijection given by restriction.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
