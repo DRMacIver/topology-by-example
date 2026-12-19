@@ -3160,6 +3160,12 @@ public import TopologyByExample.Theorems.ScatteredImages
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
 public import TopologyByExample.Theorems.ScatteredMetrization
 public import TopologyByExample.Theorems.ScatteredOpenOrbits
+public import TopologyByExample.Theorems.ScatteredQuotient
+public import TopologyByExample.Theorems.ScatteredQuotientExtension
+public import TopologyByExample.Theorems.ScatteredQuotientLocal
+public import TopologyByExample.Theorems.ScatteredQuotientNormal
+public import TopologyByExample.Theorems.ScatteredQuotientReflection
+public import TopologyByExample.Theorems.ScatteredQuotientSeparation
 public import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
 public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.ScatteredStudyObstructions

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ScatteredQuotientNormal
+public import TopologyByExample.Theorems.ScatteredQuotientNormal
 import Mathlib.Tactic.TypeStar
 
 /-!
