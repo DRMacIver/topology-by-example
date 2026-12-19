@@ -1,0 +1,28 @@
+problem_id: TBE-OP-4844
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactFrontierRecheck.op4844"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    points: 10
+    notes: >-
+      The diamond direction of LargeSequentialProfiles.split gives a hereditarily
+      separable sequentially compact Hausdorff compactum larger than the continuum.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactFrontierRecheck.not_op4844"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 10
+    notes: >-
+      The other direction of LargeSequentialProfiles.split rules out this profile
+      under Martin’s axiom for ℵ₁ dense sets.

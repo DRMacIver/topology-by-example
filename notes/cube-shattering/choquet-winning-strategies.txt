@@ -1,0 +1,3 @@
+choquet-collectionwise-d-menger-strategic
+choquet-collectionwise-d-rothberger-strategic
+choquet-paracompact-menger-strategic
