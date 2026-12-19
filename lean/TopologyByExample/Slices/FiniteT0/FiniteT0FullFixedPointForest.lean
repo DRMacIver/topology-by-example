@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.FinitePosetDimension
-public import TopologyByExample.Wip.FiniteT0FullFixedPointGraph
+public import TopologyByExample.Theorems.TinyBundle048
+public import TopologyByExample.Slices.FiniteT0.FiniteT0FullFixedPointGraph
 
 /-!
 # The minimal-point multigraph of a finite space with the fixed-point property

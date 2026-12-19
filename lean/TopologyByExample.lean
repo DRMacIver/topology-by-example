@@ -316,6 +316,7 @@ public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart06
+public import TopologyByExample.Slices.FiniteT0.FiniteProfileBridge
 public import TopologyByExample.Slices.FiniteT0.UpperBoundFinal
 public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 public import TopologyByExample.Slices.FiniteT0.Witnesses
@@ -1904,6 +1905,7 @@ public import TopologyByExample.Theorems.CurveHomologyTransfer
 public import TopologyByExample.Theorems.FiniteDimensionTorsion
 public import TopologyByExample.Theorems.FiniteHomologyModel
 public import TopologyByExample.Theorems.FiniteHomologySupport
+public import TopologyByExample.Theorems.FiniteSumMarker
 public import TopologyByExample.Theorems.LocalCircleHomology
 public import TopologyByExample.Theorems.MonotoneSmallCircles
 public import TopologyByExample.Theorems.LightDimension
