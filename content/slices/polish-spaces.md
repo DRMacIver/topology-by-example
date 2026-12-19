@@ -151,3 +151,12 @@ on the part of positive height.
 
 The classification is partial. A combination left unresolved may still
 have a known example or obstruction in the literature.
+
+Two questions concern the dimension bound for Polish spaces with
+countable dispersion. Does it hold for
+[contractible spaces without assuming local connectedness](../problems/polish-contractible-countable-dispersion-dimension.md)?
+Does it hold for [locally connected spaces with the fixed-point property](../problems/polish-fixed-point-countable-dispersion-dimension.md)?
+
+Other questions concern [local connectedness in connected CDH spaces](../problems/polish-connected-cdh-local-connectedness.md),
+[biconnected spaces without a dispersion point](../problems/polish-biconnected-no-dispersion-point.md)
+and [fixed points of maps on spaces with a dispersion point](../problems/polish-dispersion-point-fixed-points.md).
