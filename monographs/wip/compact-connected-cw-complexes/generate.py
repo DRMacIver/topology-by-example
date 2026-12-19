@@ -2,7 +2,7 @@
 of Topology by Example WIP: Compact Connected CW-Complexes.
 
 Reads canonical data from content/, data/sources/index.yaml, and
-content/certificates/compact-connected-cw-complexes/manifest.json.
+content/certificates/compact-connected-cw-complexes/witnesses.json.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ MONOGRAPH_DIR = Path(__file__).resolve().parent
 ROOT = MONOGRAPH_DIR.parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from topology_by_example.content import load_content, parse_expr, space_requirements
+from topology_by_example.content import chain_resolvent, load_content, parse_expr, space_requirements
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
 from topology_by_example.yaml_load import safe_load_yaml
 
@@ -268,7 +268,7 @@ def generate_meta(m: dict) -> str:
     n_zfc = len(m["witnesses"])
     n_unres = n_cands - n_zfc
     return "\n".join([
-        "% Auto-generated from monograph.yaml and manifest.json",
+        "% Auto-generated from monograph.yaml and the sparse study",
         f"\\newcommand{{\\MonographSeriesHeader}}{{{series} --- Work in Progress}}",
         f"\\newcommand{{\\MonographFullTitle}}{{{series} (WIP): {title}}}",
         f"\\newcommand{{\\MonographTitle}}{{{title}}}",
@@ -303,7 +303,7 @@ def generate_summary_tables(c, m) -> str:
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
-        f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
+        f"Realised in $\\ZFC$ by examples & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.2f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
@@ -416,6 +416,8 @@ def generate_bucket_tables(c, m) -> str:
             r"Stratum & Candidates & $\ZFC$ witnesses & Unresolved & Share realised \\",
             r"\midrule",
         ]
+        if any(sum(bool(fn(p)) for _, fn in rows) != 1 for p in cands):
+            raise ValueError(f"{label} is not a partition of the candidate cover")
         tot_c = tot_w = 0
         for name, fn in rows:
             nc = sum(1 for p in cands if fn(p))
@@ -438,7 +440,9 @@ def generate_bucket_tables(c, m) -> str:
     homotopy_rows = [
         (r"Contractible ($\mathrm{Ctr}$)", lambda p: p[idx["contractible"]] == "1"),
         (r"Simply connected, non-contractible ($\pi_1{=}0 \land \neg\mathrm{Ctr}$)", lambda p: p[idx["simply-connected"]] == "1" and p[idx["contractible"]] == "0"),
-        (r"Non-trivial finite $\pi_1$ ($\mathrm{Fin}\pi_1 \land \neg(\pi_1{=}0)$)", lambda p: p[idx["finite-fundamental-group"]] == "1" and p[idx["simply-connected"]] == "0"),
+        (r"Empty complex", lambda p: p[idx["subsingleton"]] == "1" and p[idx["contractible"]] == "0"),
+        (r"Non-trivial finite $\pi_1$", lambda p: p[idx["finite-fundamental-group"]] == "1"
+         and p[idx["simply-connected"]] == "0" and p[idx["subsingleton"]] == "0"),
         (r"Infinite abelian $\pi_1$ ($\mathrm{Ab}\pi_1 \land \neg\mathrm{Fin}\pi_1$)", lambda p: p[idx["abelian-fundamental-group"]] == "1" and p[idx["finite-fundamental-group"]] == "0"),
         (r"Infinite non-abelian $\pi_1$ ($\neg\mathrm{Ab}\pi_1 \land \neg\mathrm{Fin}\pi_1$)", lambda p: p[idx["abelian-fundamental-group"]] == "0" and p[idx["finite-fundamental-group"]] == "0"),
     ]
@@ -567,7 +571,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified compact connected CW-complex profiles currently certified in {lean_code_tex('TopologyByExample.Slices.CompactConnectedCWComplexes.AllWitnessRows')}. Each 19-bit string records truth values in the canonical property order of Table~\\ref{{tab:cw-property-coverage}}, grouped into the three thematic blocks ($7 + 6 + 6$).",
+        f"This appendix lists {len(witnesses)} distinct profiles realised in $\\ZFC$. Each 19-bit string records truth values in the order of Table~\\ref{{tab:cw-property-coverage}}, grouped into the three thematic blocks ($7 + 6 + 6$).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{6.5cm}@{}}",
@@ -626,6 +630,76 @@ def generate_spaces_appendix(c, m, space_names) -> str:
     return "\n".join(lines)
 
 
+# Keep this order in sync with the explanation in the appendix.
+CHAINS = [
+    ("cw-complex-connected-implies-path-connected", "path-connected-h-space-implies-abelian-fundamental-group"),
+    ("admits-topological-group-structure-implies-bihomogeneous", "bihomogeneous-implies-homogeneous"),
+    ("at-least-three-points-implies-nontrivial", "at-least-four-points-implies-at-least-three-points",
+     "not-at-least-four-points-implies-dim-at-most-one"),
+    ("subsingleton-implies-uniquely-homogeneous", "uniquely-homogeneous-implies-homogeneous"),
+    ("cw-compact-homogeneous-implies-manifold", "compact-manifold-trivial-first-homology-not-rationally-acyclic"),
+]
+
+
+def lit_tex(p: str, v: bool) -> str:
+    sym = PROP_SHORT[p]
+    return sym if v else r"$\neg(" + sym[1:-1] + ")$"
+
+
+def count_table(c, m, direct) -> list[str]:
+    """Independently sieve the Boolean cube using only the rules printed here."""
+    props = m["properties"]
+    if props != [p for _, group in PROP_GROUPS for p in group]:
+        raise ValueError("CW bit order disagrees with the property table")
+    bits = {p: 1 << i for i, p in enumerate(reversed(props))}
+    ambient = set(m["ambient"])
+
+    def masks(forbidden):
+        # An implication with a true ambient conclusion rules out nothing.
+        if any((p, False) in forbidden for p in ambient):
+            return None
+        mask = value = 0
+        for p, v in forbidden:
+            if p not in ambient:
+                mask |= bits[p]
+                if v:
+                    value |= bits[p]
+        return mask, value
+
+    rules = {masks(t.forbidden()) for t in direct if t.unconditional} - {None}
+    remaining = [x for x in range(1 << len(props))
+                 if all(x & mask != value for mask, value in rules)]
+    rows = [rf"Direct implications without side conditions & {len(remaining):,} \\"]
+    for chain in CHAINS:
+        if any(not c.theorems[t].zfc or c.theorems[t].status != "lean" for t in chain):
+            raise ValueError(f"Unverified CW implication chain: {chain}")
+        forbidden = chain_resolvent(c, chain)
+        mask, value = masks(forbidden)
+        remaining = [x for x in remaining if x & mask != value]
+        terms = [lit_tex(p, v) for p, v in sorted(forbidden) if p not in ambient]
+        rows.append("Exclude " + r" $\land$ ".join(terms) + rf" & {len(remaining):,} \\")
+
+    patterns = [format(x, f"0{len(props)}b") for x in remaining]
+    if patterns != sorted(m["candidate_patterns"]):
+        difference = set(patterns) ^ set(m["candidate_patterns"])
+        raise ValueError(f"CW exclusions disagree with the SAT projection: {sorted(difference)[:3]}")
+    witnesses = {w["pattern"] for w in m["witnesses"]}
+    if len(witnesses) != len(m["witnesses"]) or not witnesses.issubset(patterns):
+        raise ValueError("Expected distinct CW witnesses inside the candidate cover")
+    return [
+        r"\begin{center}\small",
+        r"\begin{tabular}{@{}lr@{}}",
+        r"\toprule",
+        r"Successive restrictions & Profiles left \\",
+        r"\midrule",
+        *rows,
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\end{center}",
+        "",
+    ]
+
+
 def generate_theorems_appendix(c, m) -> str:
     props = m["properties"]
     ambient = set(m.get("ambient") or ())
@@ -641,23 +715,30 @@ def generate_theorems_appendix(c, m) -> str:
                 continue
             direct.append(t)
 
-    def lit_tex(p: str, v: bool) -> str:
-        sym = PROP_SHORT.get(p, tex_escape(p))
-        return sym if v else r"$\neg$" + sym
-
     def thm_formula(t) -> str:
-        non_amb = [(p, v) for p, v in t.hypotheses if p not in ambient]
-        if not non_amb:
-            hyps = r"$\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$"
-        else:
-            hyps = " $\\land$ ".join(lit_tex(p, v) for p, v in non_amb)
+        conditions = {"nonempty": r"$X\ne\emptyset$", "nontrivial": r"$|X|>1$"}
+        terms = [conditions[cid] for _, cid in t.conditions]
+        terms.extend(lit_tex(p, v) for p, v in t.hypotheses if p not in ambient)
+        hyps = r" $\land$ ".join(terms) if terms else r"$\top$"
         if t.conclusion is None:
             return f"{hyps} $\\Rightarrow \\bot$"
         return f"{hyps} $\\Rightarrow$ {lit_tex(*t.conclusion)}"
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient compact connected CW-complex hypothesis, the canonical Lean~4 implication library restricts all compact connected CW-complexes to {len(m['candidate_patterns']):,} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.CompactConnectedCWComplexes.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 19 study properties and ambient compact connected CW-complex hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_2$, finite-dimensionality, finitely generated $\\pi_1$ and $H_*$, and strong local homogeneity).",
+        rf"The long table lists {len(direct)} direct implications under the standing hypotheses.",
+        r"To reproduce the upper bound, begin with all $2^{19}$ assignments and discard each",
+        r"assignment satisfying the hypotheses and falsifying the conclusion of any direct",
+        r"implication without side conditions. Leave aside the implications requiring",
+        r"$X\ne\emptyset$. The following additional exclusions suffice to recover the",
+        r"entire projection of the catalogue theory.",
+        "",
+        *count_table(c, m, direct),
+        r"The first exclusion uses path connectedness and the unit of an H-space.",
+        r"The second uses translations in a group. A space of at most one point has",
+        r"dimension at most one and is homogeneous, giving the next two exclusions.",
+        r"For the last, apply the fundamental class argument of \Cref{chap:exclusions}",
+        r"to the closed manifold supplied by homogeneity.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",
