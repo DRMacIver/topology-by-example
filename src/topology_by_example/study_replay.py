@@ -3,11 +3,9 @@
 from __future__ import annotations
 
 import argparse
-import contextlib
-import gc
 from dataclasses import dataclass
 
-from .content import load_content
+from .content import load_content, no_collection  # noqa: F401 (no_collection: used by callers too)
 from .sparse_studies import (
     candidate_theory,
     check_witness,
@@ -29,23 +27,6 @@ class Replay:
     @property
     def missing(self):
         return self.candidates - self.unconditional - self.conditional
-
-
-@contextlib.contextmanager
-def no_collection():
-    """Without the cyclic garbage collector, for a computation that makes millions of objects it
-    keeps (the rows of the recipes, which the content caches): every collection in between walks
-    them all again, which was a third of the time of a replay. What becomes garbage meanwhile is
-    freed by reference counting, or by the collector afterwards. (Each return to the collector
-    costs it a pass over everything made meanwhile, so a caller replaying several studies holds
-    this around them all; the uses nest.)"""
-    was = gc.isenabled()
-    gc.disable()
-    try:
-        yield
-    finally:
-        if was:
-            gc.enable()
 
 
 def replay(content, study, *, theory=None):

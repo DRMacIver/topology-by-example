@@ -18,6 +18,12 @@ FIXTURES = Path(__file__).parent / "fixtures"
 # and scans its pages on a thread of the extension (``build.PAGE_SINK``).
 if os.environ.get("PYTEST_XDIST_WORKER") and "TBX_SITE_JOBS" not in os.environ:
     os.environ["TBX_SITE_JOBS"] = "1"
+# The model's independent parts (validation, the studies, the cardinal tables, the rows under
+# each axiom) are another matter: forked processes compute them in a few seconds each while the
+# worker computes the rest, which takes ten seconds off the one build every site test waits for
+# (``parallel.aside_method`` says why the worker's other threads do not matter to them).
+if os.environ.get("PYTEST_XDIST_WORKER"):
+    os.environ.setdefault("TBX_SITE_ASIDE", "fork")
 
 
 @pytest.fixture(scope="session")

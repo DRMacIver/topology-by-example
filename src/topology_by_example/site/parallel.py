@@ -71,6 +71,25 @@ def start_method() -> str:
     return "fork" if others == 0 and threading.active_count() == 1 else "spawn"
 
 
+def aside_method() -> str:
+    """``fork`` if the model may compute its independent parts in forked processes
+    (``build._aside``), else ``spawn`` (it computes them itself).
+
+    As :func:`start_method`, except that ``TBX_SITE_ASIDE=fork`` allows the fork while other
+    threads run. A forked process of the model lives for a few seconds, derives rows and returns
+    them through a pipe: it starts no thread, uses no thread pool and writes to nothing it
+    shares, so the threads it lacks cannot hold anything it waits for (a rendering worker, which
+    lives as long as the build and renders with the extension's threads, is another matter).
+    One that did get stuck is killed after ``build.ASIDE_TIMEOUT`` and its task done here. The
+    test suite sets it, for a pytest-xdist worker always has other threads."""
+    if os.environ.get("TBX_SITE_ASIDE") == "fork" and hasattr(os, "fork"):
+        import multiprocessing
+
+        if "fork" in multiprocessing.get_all_start_methods():
+            return "fork"
+    return start_method()
+
+
 @dataclass
 class RenderedPage:
     """A page rendered, and written to the output, by a worker: its scan for the site check, and

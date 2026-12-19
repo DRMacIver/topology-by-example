@@ -22,6 +22,9 @@ The slice algorithm (``decide``), the slice check, the status roll-up and the CL
 
 from __future__ import annotations
 
+import contextlib
+import functools
+import gc
 import heapq
 import re
 from copy import deepcopy
@@ -1024,6 +1027,31 @@ class Content:
         return type(self)(**deepcopy(recorded))
 
 
+
+@contextlib.contextmanager
+def no_collection():
+    """Without the cyclic garbage collector, for a computation that makes millions of objects it
+    keeps (the records of the content, the rows it derives): every collection in between walks
+    them all again, a fifth to a third of the time of such a computation. What becomes garbage
+    meanwhile is freed by reference counting, or by the collector afterwards. The uses nest."""
+    was = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if was:
+            gc.enable()
+
+
+def _without_collection(function):
+    @functools.wraps(function)
+    def without_collection(*args, **kwargs):
+        with no_collection():
+            return function(*args, **kwargs)
+
+    return without_collection
+
+
 # ---------------------------------------------------------------------------
 # Loading
 
@@ -1231,6 +1259,7 @@ def _load_dir(root: Path, sub: str, content: Content, parse) -> None:
             content.problems.append(f"{rel}: {exc}")
 
 
+@_without_collection
 def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True) -> Content:
     """Load ``content/``. Malformed files are reported in ``Content.problems`` and skipped."""
     root = Path(root)
@@ -3609,6 +3638,7 @@ def book_expression_matches(c: Content, p: Property, expression: str | None) -> 
     return sorted(_conjuncts(expression)) == sorted(want)
 
 
+@_without_collection
 def validate_content(c: Content, refs: References | None = None) -> list[str]:
     """Every problem with the content (empty when valid). Cross-ids are checked against ``refs``
     where given."""
@@ -4871,6 +4901,7 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
     return sorted(out, key=lambda x: order[x.value])  # stable: content order within each group
 
 
+@_without_collection
 def all_facts(c: Content) -> list[Cell]:
     """:func:`facts` of every space, in content order (for looking up the premises of derivations
     that pass through secondary properties, together with :func:`grid`)."""

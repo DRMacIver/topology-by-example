@@ -156,8 +156,20 @@ combinations and views (`_studies_aside`; `_STUDY_STATE` lists what it sets), th
 and the rows under each axiom (`content.derived_case_table`, `CASE_PROCESSES` processes, adopted
 with `adopt_derived_cases`), while the parent derives the rows in ZFC and then loads the Lean
 library (the `meanwhile` of `_compute`: work the other processes do not read). A part may be moved
-to a process only if nothing computed before it joins reads what it sets. A build with `jobs=1`
-(the test suite's) computes everything in order in one process.
+to a process only if nothing computed before it joins reads what it sets. A build given `jobs=1`
+computes everything in order in one process. The parts are forked when no other thread runs
+(`parallel.aside_method`), or, with `TBX_SITE_ASIDE=fork`, whatever threads run: such a process
+lives a few seconds, starts no thread, uses no thread pool and writes only to its pipe, and one
+that got stuck is killed after `ASIDE_TIMEOUT` and its part computed in the parent. The test
+suite sets it in its pytest-xdist workers (`tests/conftest.py`), which always have other threads;
+their build still renders in one process (`TBX_SITE_JOBS=1`).
+
+**The garbage collector.** Loading, validating and the model run without the cyclic collector
+(`content.no_collection`, which `load_content`, `validate_content` and `all_facts` hold
+themselves: every collection walks the millions of records and rows made so far, a fifth to a
+third of the time). A build in one process then freezes the model (`gc.freeze`), renders with the
+collector's first threshold at `RENDER_GC_THRESHOLD`, and writes the data files and resolves the
+links without it.
 
 **Hot loops outside the templates.** The loops that make most of a large page are `Site` methods
 returning the finished HTML, not template loops: `row_table_rows`, `cell_section_open`,

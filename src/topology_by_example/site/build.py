@@ -18,9 +18,13 @@ import json
 import math
 import os
 import re
+import select
 import shutil
+import signal
 import threading
+import time
 import unicodedata
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator
@@ -6503,6 +6507,14 @@ CASE_PROCESSES = 2
 VALIDATE_ASIDE_MIN_SPACES = 200
 
 
+#: the collector's first threshold while a build in one process renders (Python's own is 2000)
+RENDER_GC_THRESHOLD = 100_000
+
+#: how long a forked process of the model may take before it is given up (seconds); the tasks
+#: take a few seconds each
+ASIDE_TIMEOUT = 600.0
+
+
 def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
     """Start ``task()`` in a forked process, which shares this one's memory as it is now. The
     function returned waits for it and gives ``(its result,)``; it raises the :class:`SiteError`
@@ -6512,7 +6524,10 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
     import pickle
 
     r, w = os.pipe()
-    pid = os.fork()
+    with warnings.catch_warnings():
+        # (CPython warns of a fork while other threads run: see parallel.aside_method)
+        warnings.simplefilter("ignore", DeprecationWarning)
+        pid = os.fork()
     if pid == 0:
         code = 1
         try:
@@ -6531,9 +6546,21 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
 
     def finish():
         if not done:
-            with os.fdopen(r, "rb") as f:
-                data = f.read()
+            chunks: list[bytes] = []
+            deadline = time.monotonic() + ASIDE_TIMEOUT
+            with os.fdopen(r, "rb", buffering=0) as f:
+                while True:
+                    left = deadline - time.monotonic()
+                    if left <= 0 or not select.select([f], [], [], left)[0]:
+                        os.kill(pid, signal.SIGKILL)  # stuck: the caller does the task itself
+                        chunks = []
+                        break
+                    chunk = f.read(1 << 20)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
             _, status = os.waitpid(pid, 0)
+            data = b"".join(chunks)
             done.append(pickle.loads(data) if status == 0 and data else None)
         if done[0] is None:
             return None
@@ -6564,7 +6591,6 @@ def _laps() -> Callable[[str], None]:
     """With ``TBX_SITE_TIMING`` set, a function that prints the time since its last call (or since
     this one) under a name, to stderr: where a build's time goes."""
     import sys
-    import time
 
     if not os.environ.get("TBX_SITE_TIMING"):
         return lambda name: None
@@ -6631,7 +6657,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             return SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
                              + "\n  ".join(problems))
 
-        if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
+        if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.aside_method() == "fork":
             # a large content is validated by another process while this one computes the model
             wait = _aside(lambda: validate_content(c, sources.refs))
             validated = lambda: validate_content(c, sources.refs) if (done := wait()) is None else done[0]  # noqa: E731
@@ -6673,19 +6699,25 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                 # (all of it, at once) before the build is over
                 gc.freeze()
                 frozen.callback(gc.unfreeze)
+                # ... and a page makes tens of thousands of short-lived containers, hardly any of
+                # them in cycles: the collector looks at them a fraction as often
+                frozen.callback(gc.set_threshold, *gc.get_threshold())
+                gc.set_threshold(RENDER_GC_THRESHOLD, *gc.get_threshold()[1:])
                 site.build_pages()
             else:
                 # the workers render while this process renders the native pages and writes the data
                 parallel.render_pages(site, jobs, meanwhile=lambda: (site.build_native_pages(), site.write_data()))
             lap("render")
-            pages = site.write()
+            with _no_collection():  # (the data files and the link check make objects, no garbage)
+                pages = site.write()
         except BaseException:
             site.discard_output()
             raise
         lap("write")
         # every page was scanned as it was rendered: the check only resolves the links
         try:
-            check = check_output(site.out, site.scans, scan_resources)
+            with _no_collection():
+                check = check_output(site.out, site.scans, scan_resources)
         finally:
             site.finish_cleanup()
         lap("check")
