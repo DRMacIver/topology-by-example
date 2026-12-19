@@ -2638,6 +2638,7 @@ public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Theorems.PrefixEscape
+public import TopologyByExample.Theorems.ProductPaths
 public import TopologyByExample.Theorems.ProfilePartialBinaryRows
 public import TopologyByExample.Theorems.ProfileSequentialBridgeTree
 public import TopologyByExample.Theorems.ProfileSequentialBridgeTreeAutomorphisms
