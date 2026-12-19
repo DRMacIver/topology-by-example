@@ -2114,7 +2114,9 @@ and singleton path components. No planar identification is asserted.
 compact metrizable space with singleton path components which is weakly infinite-dimensional
 and fails countable dimension. `PolFan` and `PolLayers` supply the point-finite cover,
 `SineGate` and `SineGateConnected` the interval resolution, and `Theorems/ArclessLiftDimension`
-the dimension argument.
+the dimension argument. `Spaces/PolPeano.lean` embeds any nonempty compact metrizable
+space in a Peano continuum by extending a surjection from the Cantor set.
+`Spaces/PeanoPol.lean` applies this to Pol’s compactum and proves the dimension properties.
 
 ### Order/cardinal bounds and van Douwen's space
 

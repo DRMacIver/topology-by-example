@@ -941,6 +941,45 @@ infinite dimension. $\blacksquare$
 \Cref{tab:polish-dim-strata} gives the witness counts for all six
 dimension strata.
 
+\subsection{A Peano continuum containing Pol's compactum}
+
+A different extension of Pol's compactum gives a locally connected
+example. As before, choose a surjection $q:C\to K$ from the Cantor
+set and an embedding $e$ of $K$ into the Hilbert cube, with both maps
+continuous. Extend each real coordinate of $e\circ q$ by Tietze's
+theorem to obtain $E:[0,1]\to\R^{\N}$. With
+$d(t)=\operatorname{dist}(t,C)$, take the image $P$ of $[0,1]$ under
+\[
+ t\longmapsto\bigl(d(t),t d(t),E(t)\bigr).
+\]
+The image is a compact path connected metric space. The parametrisation
+is a quotient map. For every open set in $P$, the preimage of each
+component is a union of components of the open preimage. These are open
+in the interval, so the components of open sets in $P$ are open.
+
+At first coordinate zero we recover $K$. In particular $P$ is not
+countable-dimensional. Where $d(t)>0$, division recovers $t$ from the
+first two coordinates. Each compact band
+$n d(t)\le1\le(n+1)d(t)$ thus embeds in the plane. Together with
+the remainder in Pol's construction these bands give a countable-dimensional
+complement to the totally separated space $M$ of \Cref{thm:rsw-pol}.
+The same partition argument proves weak infinite dimension of $P$.
+
+For example, wedging $P$ with a circle gives a locally connected
+continuum. Retracting to the circle and following by the antipodal map
+and inclusion gives a fixed-point-free map. A reflection fixing the point
+of attachment extends by the identity on $P$ to a nonidentity
+homeomorphism. The rigid attachment to this wedge retains local connectedness,
+the failure of the fixed-point property and both dimension properties.
+
+There is a complementary use for the arcless space $Z$ of
+\Cref{sec:pol-resolution}. Its uniform-height cone has the fixed-point
+property since every path in $Z$ is constant. The cone is contractible,
+weakly infinite-dimensional and not countable-dimensional.
+Wedging it with the real projective plane preserves the fixed-point
+property and both dimension properties, while the retraction onto the
+projective plane rules out contractibility.
+
 \section{Orderability of sums inside the real line}
 
 Two order constructions account for many of the witnesses in
