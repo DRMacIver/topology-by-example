@@ -1201,6 +1201,80 @@ exclusions outside the maximum cubes.
 * In a $W$-space the $k$-Menger selection property alone gives compact
   neighbourhoods.
 
+## Compact subspace tests and the $k$-Menger game
+
+Starting from `2a0e6a391`, the
+[eleven implications](network-and-fan-tests.txt) leave all 68,660
+dimension-40 cubes intact. The full ZFC count goes from
+**7,033,220,728,931,399,271** to **6,880,484,819,782,652,472**,
+a drop of **2.172%** or **0.03168 effective bits**.
+
+* The [compact subspace criterion](../../content/theorems/compact-subspaces-hereditarily-lindelof-tests.md)
+  only needs hereditary Lindelöfness on compact subspaces. This gives
+  sequentiality tests using local countability, $G_\delta$ closed
+  sets or a $\sigma$-locally finite network. Applying these eight
+  implications first removes 43,734,557,306,647,696 assignments.
+* In a Fréchet–Urysohn space with $\alpha_4$, a winning strategy in
+  the $k$-Menger game gives [relatively compact neighbourhoods](../../content/theorems/relative-k-game-frechet-alpha-four.md).
+  The three consequences for covering and local compactness remove
+  another 109,001,351,842,099,103 assignments.
+
+## Countable networks and dense sets
+
+Starting from `6999363d2`, the
+[seven implications](diagonal-and-dense-sets.txt) reduce the ZFC
+count from **6,880,484,819,782,652,472** to **6,587,208,967,611,407,204**.
+This is **4.262%** or **0.06284 effective bits**. All 68,660
+dimension-40 cubes survive.
+
+* With a $G_\delta$ diagonal, $\sigma$-relative compactness gives a
+  [countable network](../../content/theorems/sigma-relative-diagonal-countable-network.md).
+  Compact subspaces therefore have countable networks, giving
+  countable tightness under compact coherence and two consequences
+  of having compact neighbourhoods.
+* A countable dense set supplies a network in a locally connected
+  cut-point space by [taking pairs](../../content/theorems/cut-point-network-dense-pairs.md).
+  Conversely, in a weakly Lindelöf Baire space a $\sigma$-locally
+  finite network supplies a countable dense set.
+* In a nondegenerate injectively path connected space every
+  dispersion set is dense.
+
+## Star-finite refinements and closed networks
+
+From `a5fc2d464`, the [six implications](star-finite-covers.txt)
+reduce the ZFC count from **6,587,208,967,611,407,204** to
+**6,449,682,729,743,765,196**, a drop of **2.088%** or **0.03044
+effective bits**. The 68,660 dimension-40 cubes remain intact.
+
+* A winning $k$-Menger strategy gives [eventual coverage](../../content/theorems/eventual-compact-selections.md)
+  of each compact set. With countable paracompactness this yields
+  star-finite open refinements under compact coherence or pseudoradiality.
+* Submetacompactness, compact neighbourhoods and a $G_\delta$ diagonal
+  give a [closed network in locally finite layers](../../content/theorems/submetacompact-diagonal-closed-network.md).
+  In particular every closed set is $G_\delta$.
+* With local injective path connectedness, a countable dispersion
+  set together with the isolated points is dense. Either countable
+  extent or weak Lindelöfness makes this a countable dense set.
+
+## Commuting homeomorphisms, paths and compact bounds
+
+Starting from `38c071ece`, these
+[eight implications](orbits-and-path-covers.txt) reduce the full
+ZFC count from **6,449,682,729,743,765,196** to
+**6,245,833,970,693,898,614**, a drop of **3.161%** or **0.04633
+effective bits**. All 68,660 dimension-40 cubes remain intact.
+
+* If homeomorphisms commute, each orbit meets
+  [at most two quasicomponents](../../content/theorems/abelian-orbit-quasicomponents.md).
+  Either open orbits or finitely many orbits give open components.
+* In a cut-point space any dense connected subset is the whole space.
+  When the space is path connected, [paths to a dense set](../../content/theorems/cut-point-path-cover.md)
+  give cardinality, network and compactness bounds.
+* In a $k$-Menger space a $\sigma$-locally finite $k$-network gives
+  [hemicompactness](../../content/theorems/sigma-locally-finite-k-network-k-menger-hemicompact.md)
+  by taking finite unions and intersections and enlarging the
+  compactly bounded members.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1239,6 +1313,10 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/clos
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/radial-orbits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-one-and-compact-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cut-points-and-games.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/network-and-fan-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/diagonal-and-dense-sets.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/star-finite-covers.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-path-covers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

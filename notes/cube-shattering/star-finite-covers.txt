@@ -1,0 +1,6 @@
+submeta-compact-neighbourhoods-diagonal-network
+submeta-compact-neighbourhoods-diagonal-gdelta
+strategic-k-menger-countably-paracompact-k1-space-star-finite
+strategic-k-menger-countably-paracompact-pseudoradial-star-finite
+local-injective-paths-dispersion-weakly-lindelof-separable
+local-injective-paths-dispersion-countable-extent-separable

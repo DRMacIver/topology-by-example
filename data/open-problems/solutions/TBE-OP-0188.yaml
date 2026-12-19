@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0188
+resolution: literature_resolution
+side: consistent
+date: '2026-12-19'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NonmeagrePFilter.of_ma
+forcing_declaration: TopologyByExample.Forcing.martinAxiomSigmaCentredIndependentOfZFC
+points: 90
+notes: >-
+  Ketonen's theorem supplies a P-point when 𝔡 = 𝔠. Partition ℕ according to
+  the first failure of membership in a sequence of filter sets trimmed by
+  tails. The partition property produces a pseudointersection in the filter.
+  Bitwise complementation interchanges the ultrafilter and its complement
+  in Cantor space, so the Baire theorem rules out meagreness. See K. Kunen,
+  A. Medini and L. Zdomskyy, Seven characterizations of non-meager P-filters,
+  introduction, https://arxiv.org/abs/1311.1677. We use MA for σ-centred orders
+  for the consistency certificate. The ZFC existence question remains open here.

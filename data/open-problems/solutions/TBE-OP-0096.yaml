@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0096
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+points: 90
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaumgartnerDense.not_ba_of_continuum_eq
+forcing_declaration: TopologyByExample.Forcing.continuumEqAleph2IndependentOfZFC
+notes: >-
+  Negative consistency direction only, assuming 𝔠 = ℵ₂. A Bernstein recursion
+  splits every uncountable closed real set into two parts of size continuum.
+  Adjoining the Cantor set to the Bernstein set preserves continuum density
+  of both the set and its complement. The enlarged subspace admits no
+  continuous injection into the original, since the image of the Cantor
+  set would be uncountable, closed and contained in the Bernstein set.
+  Positive consistency of BA(ℝ, ℵ₂) remains open here.

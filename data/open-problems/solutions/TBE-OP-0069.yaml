@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0069
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MoorePlaneAtAlephTwo.not_tall_nmsc
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 270
+notes: >-
+  Model 7a retains 𝔠 = ℵ₂. Silver's Q-set theorem gives a Q-set of size
+  ℵ₁. The Niemytzki plane over it is a separable normal Moore space
+  with an uncountable closed discrete axis, so it cannot be metrizable.
+  See N. Kemoto, Higher separation axioms, on the classical construction.
+  This proves the negative side only. The consistency of the Normal Moore
+  Space Conjecture with 𝔠 = ℵ₂ remains open.

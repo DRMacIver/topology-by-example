@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0011
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.VanDouwenProduct.negative
+forcing_declaration: TopologyByExample.Forcing.pseudoIntersectionNumberEqContinuumIndependentOfZFC
+points: 1080
+notes: >-
+  Van Douwen's counterexample under 𝔟 = 𝔠 (The integers and topology, 1984,
+  Example 13.1), specialized to the certified hypothesis 𝔭 = 𝔠. For each free
+  ultrafilter a recursion in a Boolean cube gives a sequentially compact
+  Tychonoff factor omitting the prescribed ultrafilter limit. The proof
+  extends the two CH constructions in the library by using eventual domination
+  to shrink neighborhoods against fewer than continuum many earlier ones.
+  Model 7a certifies 𝔭 = 𝔠 = ℵ₂. The ZFC question remains open.

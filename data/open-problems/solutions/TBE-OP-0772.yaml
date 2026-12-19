@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0772
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+points: 90
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallOmegaCovers.not_borel_conjecture
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+notes: >-
+  Negative consistency direction only. We prove the lower bound in Scheepers
+  and Tsaban, The combinatorics of Borel covers, Theorem 27(3),
+  https://arxiv.org/pdf/math/0302322#page=14. Below 𝔡, the index sequences
+  selecting a covering set for each finite subset do not dominate all of
+  ℕ^ℕ. A single escaping function specifies finite initial segments retaining
+  the ω-cover property. The negative side of the forcing certificate gives
+  𝔡 ≠ ℵ₁, so every set of ℵ₁ reals is a counterexample. The positive
+  consistency question remains open here.

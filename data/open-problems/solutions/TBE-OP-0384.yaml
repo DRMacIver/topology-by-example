@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0384
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+points: 90
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SparseUltrafilter.not_rapid_without_qpoint
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+notes: >-
+  Negative consistency direction only. Mathias's Q-point theorem for 𝔡 = ℵ₁
+  (J. Verner, Ultrafilters and Independent Systems, Theorem 3.26) follows here
+  from a construction under 𝔡 ≤ 𝔱. A decreasing family modulo finite sets
+  supplies selectors for every partition into finite sets in a free ultrafilter.
+  We also prove that every Q-point is rapid. This leaves open the consistency
+  of a rapid ultrafilter with no Q-points.
