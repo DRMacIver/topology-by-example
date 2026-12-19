@@ -5387,6 +5387,21 @@ class Site:
             model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
         return model
 
+    def sparse_proofs(self, sid: str, rv: RowView, root: str) -> Markup:
+        """Link the exact catalogue answers used to complete a named example."""
+        from ..reuse_evidence import named_support
+
+        links = [self.see_lean("slice-witness", f"{sid}/{rv.row}", root, "Proof")]
+        if isinstance(rv.expression, str) and self.catalogue:
+            study = self.full.slices[sid]
+            known = evaluate(self.pub, rv.expression).derivations
+            missing = set((*study.properties, *study.ambient)) - known.keys()
+            for key, prop, _ in named_support(self.pub, rv.expression, missing):
+                entry = self.catalogue.by_id[key]
+                links.append(Markup('<a href="{}">{} ({})</a>').format(
+                    root + entry.page_path, self.name("property", prop), key))
+        return Markup(" · ").join(link for link in links if link)
+
     def sparse_decision(self, sid: str, rv: RowView, root: str) -> dict:
         """A checked candidate outcome; unmatched candidates are not literature claims."""
         s = self.full.slices[sid]
@@ -5394,7 +5409,7 @@ class Site:
         kind = "unresolved" if isinstance(res, Unresolved) else rv.kind
         if isinstance(res, Witness):
             text = Markup("Occurs: for example {}.").format(self.expr_html(res.expression, root))
-            text += Markup(' ') + self.see_lean('slice-witness', f'{sid}/{rv.row}', root, 'Proof')
+            text += Markup(' ') + self.sparse_proofs(sid, rv, root)
         elif isinstance(res, Independent):
             cds = self.studies[sid].sparse_conditionals.get(rv.row, [])
             text = Markup("Independent of ZFC. ") + Markup(' ').join(

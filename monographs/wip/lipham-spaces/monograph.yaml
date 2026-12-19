@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Lipham Spaces
 subtitle: A Work-in-Progress Partial Classification of Nineteen Properties of Nondegenerate Dispersion-Free Biconnected T1 Spaces
-version: "0.2.0"
+version: "0.3.0"
 date: "2026-12-19"
 slice: lipham-spaces
 summary: >-
@@ -19,6 +19,6 @@ summary: >-
   and countable dense homogeneity.
   Finite stabilisers show that a separable countable dense homogeneous
   Lipham space is strongly 2-homogeneous. The exclusion theorems leave
-  687 candidate profiles. The 64 profiles realised in ZFC include 12 of
+  683 candidate profiles. The 64 profiles realised in ZFC include 12 of
   the 24 locally connected candidates. Four further profiles are realised
   under the continuum hypothesis.

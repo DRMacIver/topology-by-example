@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.Audit
+public import TopologyByExample.Spaces.CWManifoldBase
 
 /-!
 # Easy exclusions for the homotopy coordinates of finite T₀ spaces

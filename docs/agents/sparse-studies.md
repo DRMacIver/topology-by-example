@@ -52,8 +52,13 @@ these visible without declaring new research problems.
 
 Use `uv run tools/select_study_witnesses.py --reselect-witnesses STUDY` to
 consider named alternatives. Use `--add-solution STUDY:TBE-OP-NNNN:BITS`
-to add an exact, proved catalogue witness. Both operations check each selected
-recipe before writing the small JSON file. No derived profiles, manifests or
+to add an exact, proved catalogue witness. To fill gaps, run
+`uv run tools/select_study_witnesses.py --share STUDY [STUDY ...]`.
+It tries named spaces first, then replays the unconditional compound examples
+from every sparse study. Each selection must meet the destination's ambient
+hypotheses and determine every requested property. An existential solution
+cannot serve as a named operand. Conditional recipes stay in their own contexts.
+All three operations check the selected recipes before writing the JSON file. No derived profiles, manifests or
 proof modules need refreshing. See [study updates](../study-update.md) for
 the research workflow.
 
