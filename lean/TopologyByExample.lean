@@ -2049,6 +2049,7 @@ public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.ParacompactStrategy
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessClosedCover
 public import TopologyByExample.Theorems.PathlessConeTransfers

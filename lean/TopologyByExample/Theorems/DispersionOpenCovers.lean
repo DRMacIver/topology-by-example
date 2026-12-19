@@ -100,29 +100,36 @@ private theorem hits [Nontrivial X] (hd : IsTotallyDisconnected Dᶜ)
   obtain ⟨y, hy, hxy⟩ := meets ho
   exact ⟨y, punctured_subset hd hx ⟨hxy, hy⟩, specializes_iff_mem_closure.mpr hxy⟩
 
-/-- Any countable choice of cover members covering the dispersion set has dense union. -/
-theorem weaklyLindelof : WeaklyLindelofSpace X := by
+private theorem exists_set :
+    ∃ A : Set X, A.Countable ∧ ∀ x : X, x ∈ closure A ∨ ∃ y ∈ A, x ⤳ y := by
   cases subsingleton_or_nontrivial X
-  · exact WeaklyLindelofSpace.of_lindelof
+  · exact ⟨univ, to_countable _, fun x ↦ Or.inl (subset_closure (mem_univ x))⟩
   obtain ⟨D, hc, hd⟩ := HasCountableDispersionSet.exists_set (X := X)
+  refine ⟨D, hc, fun x ↦ or_iff_not_imp_left.mpr fun hx ↦ ?_⟩
+  exact hits hd (isolated hd isClosed_closure.isOpen_compl hx
+    (fun ⟨_, hn, hm⟩ ↦ hn (subset_closure hm)))
+
+section Covers
+
+omit [LocallyConnectedSpace X] [PreconnectedSpace X] [HasCountableDispersionSet X]
+
+/-- If every point lies in the closure of a countable set or specialises
+into it, covering this set suffices for density. -/
+theorem weaklyLindelof_of_countable (hc : D.Countable)
+    (hd : ∀ x : X, x ∈ closure D ∨ ∃ y ∈ D, x ⤳ y) : WeaklyLindelofSpace X := by
   constructor
   intro U ho hu
   obtain ⟨V, hv, hvc, he⟩ := hc.isLindelof.elim_countable_subcover_image
     (c := id) ho (by simp only [id, ← sUnion_eq_biUnion, hu, subset_univ])
   simp only [id, ← sUnion_eq_biUnion] at he
-  refine ⟨V, hv, hvc, dense_iff_inter_open.mpr ?_⟩
-  rintro W hw ⟨x, hx⟩
-  by_cases hm : (W ∩ D).Nonempty
-  · obtain ⟨y, hy, hd'⟩ := hm
-    exact ⟨y, hy, he hd'⟩
-  obtain ⟨y, hy, hxy⟩ := hits hd (isolated hd hw hx hm)
-  exact ⟨x, hx, hxy.mem_open (isOpen_sUnion fun v h ↦ ho v (hv h)) (he hy)⟩
+  refine ⟨V, hv, hvc, fun x ↦ ?_⟩
+  rcases hd x with hx | ⟨y, hy, hxy⟩
+  · exact closure_mono he hx
+  exact subset_closure (hxy.mem_open (isOpen_sUnion fun v h ↦ ho v (hv h)) (he hy))
 
-/-- The refinement members meeting the dispersion set cover the entire space. -/
-theorem lindelof [h : MetaLindelofSpace X] : LindelofSpace X := by
-  cases subsingleton_or_nontrivial X
-  · infer_instance
-  obtain ⟨D, hc, hd⟩ := HasCountableDispersionSet.exists_set (X := X)
+/-- In a point-countable refinement the members meeting the countable set suffice. -/
+theorem lindelof_of_countable [h : MetaLindelofSpace X] (hc : D.Countable)
+    (hd : ∀ x : X, x ∈ closure D ∨ ∃ y ∈ D, x ⤳ y) : LindelofSpace X := by
   refine ⟨isLindelof_of_countable_subcover fun U ho hu ↦ ?_⟩
   obtain ⟨V, hv, hp⟩ := h.refineCover (range U) (forall_mem_range.mpr ho)
     (by rw [sUnion_range]; exact univ_subset_iff.mp hu)
@@ -142,31 +149,28 @@ theorem lindelof [h : MetaLindelofSpace X] : LindelofSpace X := by
   suffices ∃ v ∈ S, x ∈ v by
     obtain ⟨v, hvS, hx⟩ := this
     exact mem_iUnion₂.mpr ⟨_, mem_range_self ⟨v, hvS⟩, hf ⟨v, hvS⟩ hx⟩
-  obtain ⟨v, hvV, hx⟩ := hit x
-  by_cases hm : (v ∩ D).Nonempty
-  · obtain ⟨y, hyv, hy⟩ := hm
+  rcases hd x with hcl | ⟨y, hy, hxy⟩
+  · obtain ⟨v, hvV, hx⟩ := hit x
+    obtain ⟨y, hyv, hy⟩ := mem_closure_iff.mp hcl v ((hv 0).isOpen v hvV) hx
     exact ⟨v, mem_iUnion₂.mpr ⟨y, hy, hvV, hyv⟩, hx⟩
-  obtain ⟨y, hy, hxy⟩ := hits hd (isolated hd ((hv 0).isOpen v hvV) hx hm)
   obtain ⟨w, hw, hyw⟩ := hit y
   exact ⟨w, mem_iUnion₂.mpr ⟨y, hy, hw, hyw⟩, hxy.mem_open ((hv 0).isOpen w hw) hyw⟩
 
-/-- Disjoint neighbourhoods of closed discrete points meet the dispersion
+/-- Disjoint neighbourhoods of closed discrete points meet the countable
 set in disjoint nonempty sets. -/
-theorem countableExtent [CollectionwiseHausdorffSpace X] :
+theorem countableExtent_of_countable [CollectionwiseHausdorffSpace X] (hc : D.Countable)
+    (hd : ∀ x : X, x ∈ closure D ∨ ∃ y ∈ D, x ⤳ y) :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
   refine countableExtent_iff.mpr fun S hs hds ↦ ?_
-  cases subsingleton_or_nontrivial X
-  · exact to_countable _
-  obtain ⟨D, hc, hd⟩ := HasCountableDispersionSet.exists_set (X := X)
   obtain ⟨U, ho, hu, hp⟩ := CollectionwiseHausdorffSpace.expand S hs hds
   have hex (p : S) : (U p ∩ D).Nonempty := by
-    by_contra hm
-    obtain ⟨y, hy, hpy⟩ := meets (isolated hd (ho p) (hu p) hm)
+    rcases hd p.val with hcl | ⟨y, hy, hpy⟩
+    · exact mem_closure_iff.mp hcl _ (ho p) (hu p)
     have : DiscreteTopology S := isDiscrete_iff_discreteTopology.mp hds
     have hcl : IsClosed ({p.val} : Set X) := by
       simpa only [image_singleton] using
         hs.isClosedEmbedding_subtypeVal.isClosedMap _ (isClosed_singleton (x := p))
-    exact hy (hcl.closure_eq ▸ hpy : y ∈ ({p.val} : Set X))
+    exact ⟨y, (show y = p.val from hpy.mem_closed hcl rfl).symm ▸ hu p, hy⟩
   choose f hf using hex
   have : Countable D := hc.to_subtype
   refine countable_coe_iff.mp (Function.Injective.countable
@@ -175,5 +179,24 @@ theorem countableExtent [CollectionwiseHausdorffSpace X] :
   by_contra hn
   exact disjoint_left.mp (hp hn) (hf p).1
     ((show f p = f q from congrArg Subtype.val he).symm ▸ (hf q).1)
+
+end Covers
+
+/-- Any countable choice of cover members covering the dispersion set has dense union
+in a nontrivial connected locally connected space. -/
+theorem weaklyLindelof : WeaklyLindelofSpace X := by
+  obtain ⟨_, hc, hd⟩ := exists_set (X := X)
+  exact weaklyLindelof_of_countable hc hd
+
+/-- The point-countable refinement argument for a countable dispersion set. -/
+theorem lindelof [MetaLindelofSpace X] : LindelofSpace X := by
+  obtain ⟨_, hc, hd⟩ := exists_set (X := X)
+  exact lindelof_of_countable hc hd
+
+/-- Countable dispersion bounds the size of closed discrete subsets. -/
+theorem countableExtent [CollectionwiseHausdorffSpace X] :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  obtain ⟨_, hc, hd⟩ := exists_set (X := X)
+  exact countableExtent_of_countable hc hd
 
 end TopologyByExample.DispersionOpenCovers
