@@ -16,6 +16,11 @@ import re
 from .records import compact
 from .yaml_load import safe_load_yaml
 
+try:
+    from . import _query
+except ImportError:  # pragma: no cover - the extension is built by `uv sync`
+    _query = None  # type: ignore[assignment]
+
 
 @dataclass(frozen=True)
 class Function:
@@ -760,39 +765,46 @@ class Profile:
     values: dict[str, Value]
 
 
+def _base_edges() -> list[tuple[str, str, Trail, bool]]:
+    """The edges of the order every hypothesis context starts from, in the order they are added."""
+    edges: list[tuple[str, str, Trail, bool]] = []
+    for a, b in zip(SMALL, (*SMALL[1:], "aleph0")):
+        edges.append((a, b, Trail(), True))
+    for a, b in SUCCESSORS:
+        edges.append((a, b, Trail(), True))
+    for a, b in POWERS:
+        edges.append((a, b, Trail(), True))
+    for k, (lo, hi, lower, upper) in INTERVALS.items():
+        edges.append((lo, k, Trail(results=(lower,)), False))
+        edges.append((k, hi, Trail(results=(upper,)), False))
+    edges.append(("aleph1", "c", Trail(), False))
+    edges.append(("c", "dominatingReal", Trail(results=(STANDARD + "continuum_lt_dominatingReal",)), True))
+    edges.append(("dominatingReal", "power", Trail(results=(STANDARD + "dominatingReal_le_power",)), False))
+    edges.append(("c", "uniformWeight", Trail(), False))
+    edges.append(("uniformCharacter", "uniformWeight", Trail(), False))
+    return edges
+
+
 @lru_cache(maxsize=1)
 def _base_order() -> Order:
-    """The order every hypothesis context starts from (:func:`deduce` copies it)."""
+    """The order every hypothesis context starts from (:func:`deduce_reference` copies it)."""
     g = Order()
-    for a, b in zip(SMALL, (*SMALL[1:], "aleph0")):
-        g.add(a, b, Trail(), True)
-    for a, b in SUCCESSORS:
-        g.add(a, b, Trail(), True)
-    for a, b in POWERS:
-        g.add(a, b, Trail(), True)
-    for k, (lo, hi, lower, upper) in INTERVALS.items():
-        g.add(lo, k, Trail(results=(lower,)))
-        g.add(k, hi, Trail(results=(upper,)))
-    g.add("aleph1", "c", Trail())
-    g.add("c", "dominatingReal", Trail(results=(STANDARD + "continuum_lt_dominatingReal",)), True)
-    g.add("dominatingReal", "power", Trail(results=(STANDARD + "dominatingReal_le_power",)))
-    g.add("c", "uniformWeight", Trail())
-    g.add("uniformCharacter", "uniformWeight", Trail())
+    for a, b, proof, strict in _base_edges():
+        g.add(a, b, proof, strict)
     return g
 
 
-def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
-    """Compute in one fixed hypothesis context. A leading ~ negates a property."""
-    if any("~" + pid in facts for pid in facts):
-        raise ValueError("inconsistent cardinal premises")
-    g = _base_order().copy()
+def _premise_edges(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...], add) -> tuple[list, list]:
+    """Turn the premises of one hypothesis context into edges, handed to ``add`` in order.
+    Returns the inequations ``(a, b, proof)`` and the rules ``(rule, proof)`` that wait for
+    other paths, both of which the fixed point applies."""
     # The selected axioms already include construction requirements and
     # their verified consequences. Keep them separate from binary facts.
     if "@ch" in facts:
-        g.add("c", "aleph1", Trail(axioms=("ch",)))
+        add("c", "aleph1", Trail(axioms=("ch",)), False)
     if "~@ch" in facts:
-        g.add("aleph1", "c", Trail(axioms=("~ch",)), True)
-    g.add("zero", "size", Trail())
+        add("aleph1", "c", Trail(axioms=("~ch",)), True)
+    add("zero", "size", Trail(), False)
     unequal = []
     for pid, bridge in BRIDGES.items():
         a, op, b = bridge.left, bridge.op, bridge.right
@@ -804,30 +816,41 @@ def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] 
         link = () if bridge.proof == "Iff.rfl" else (bridge.proof,)
         proof = Trail(((pid if yes else "~" + pid),) + ((bridge.domain,) if bridge.domain else ()), link)
         if yes:
-            g.add(a, b, proof, op == "<")
+            add(a, b, proof, op == "<")
             if op == "=":
-                g.add(b, a, proof)
+                add(b, a, proof, False)
         elif op == "=":
             unequal.append((a, b, proof))
         else:
-            g.add(b, a, proof, op == "≤")
+            add(b, a, proof, op == "≤")
     for a, op, b, name in direct:
         if "pseudocharacter" in (a, b) and "t1" not in facts:
             raise ValueError("a pseudocharacter computation requires verified T₁")
-        g.add(a, b, Trail(results=(name,)), op == "<")
+        add(a, b, Trail(results=(name,)), op == "<")
         if op == "=":
-            g.add(b, a, Trail(results=(name,)))
+            add(b, a, Trail(results=(name,)), False)
     todo = []
-    for rule in RULES:
-        if any(guard not in facts for guard in rule.guards):
+    t1 = "t1" in facts
+    for rule, guards, pseudocharacter, proof in _RULE_TABLE:
+        if guards and not facts.issuperset(guards):
             continue
-        if "pseudocharacter" in (rule.left, rule.right) and "t1" not in facts:
+        if pseudocharacter and not t1:
             continue
-        proof = Trail(rule.guards, (NS + rule.theorem,))
         if rule.needs:
             todo.append((rule, proof))
         else:
-            g.add(rule.left, rule.right, proof)
+            add(rule.left, rule.right, proof, False)
+    return unequal, todo
+
+
+#: Each rule with its guards, whether it mentions the pseudocharacter, and its own trail.
+_RULE_TABLE = tuple((rule, rule.guards, "pseudocharacter" in (rule.left, rule.right),
+                     Trail(rule.guards, (NS + rule.theorem,))) for rule in RULES)
+
+
+def _close(g: Order, unequal: list, todo: list) -> None:
+    """Close ``g`` under the rules of the calculus (the reference for the Rust kernel's
+    ``Calculus::close``, which applies the same steps in the same order)."""
     while True:
         state = (len(g.paths), sum(s for s, _ in g.paths.values()))
         for a, b, proof in unequal:
@@ -852,7 +875,7 @@ def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] 
                     g.add(b, k, g.paths[a, k][1] + Trail(results=("Order.succ_le_iff",)))
                 if (k, a) not in g.paths and g.paths.get((k, b), (False,))[0]:
                     g.add(k, a, g.paths[k, b][1] + Trail(results=("Order.lt_succ_iff",)))
-        for a, b in zip(SMALL[:4], SMALL[1:5]):
+        for a, b in _SMALL_STEPS:
             if g.paths.get((a, "size"), (False,))[0]:
                 g.add(b, "size", g.paths[a, "size"][1])
             if g.paths.get(("size", b), (False,))[0]:
@@ -864,10 +887,146 @@ def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] 
                 g.add(rule.left, rule.right, proof)
         if state == (len(g.paths), sum(s for s, _ in g.paths.values())):
             break
-    values = {k: g.value(k) for k in FUNCTIONS}
+
+
+#: The consecutive small sizes between which a strict bound on the size moves one step.
+_SMALL_STEPS = tuple(zip(SMALL[:4], SMALL[1:5]))
+
+
+def _domain_values(facts: frozenset[str], values: dict[str, Value]) -> dict[str, Value]:
     if "t1" not in facts:
         values["pseudocharacter"] = Value(domain="Undefined outside T₁" if "~t1" in facts else "T₁ status unknown")
-    return Profile(g, values)
+    return values
+
+
+def deduce_reference(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
+    """:func:`deduce` in Python: the reference implementation of the Rust kernel, and what runs
+    where the extension lacks it."""
+    if any("~" + pid in facts for pid in facts):
+        raise ValueError("inconsistent cardinal premises")
+    g = _base_order().copy()
+    unequal, todo = _premise_edges(facts, direct, g.add)
+    _close(g, unequal, todo)
+    return Profile(g, _domain_values(facts, {k: g.value(k) for k in FUNCTIONS}))
+
+
+#: Whether :func:`deduce` closes the order with the Rust kernel (``_query.CardinalCalculus``,
+#: ``tbe_kernels::cardinals``) rather than :func:`deduce_reference`. The two give the same
+#: profiles (``tests/test_cardinals_native.py``).
+NATIVE_CARDINALS = hasattr(_query, "CardinalCalculus")
+
+_INDEX = {k: i for i, k in enumerate(SYMBOLS)}
+_NAMES = tuple(SYMBOLS)
+_N = len(_NAMES)
+_RELATIONS = "?<≤>≥="
+_FUNCTION_KEYS = [_INDEX[k] for k in FUNCTIONS]
+
+
+def _packed(proof: Trail) -> tuple:
+    return proof.facts, proof.results, proof.axioms
+
+
+@lru_cache(maxsize=1)
+def _calculus():
+    """The Rust calculus, holding the base order."""
+    return _query.CardinalCalculus(
+        _N, len(CONSTANTS),
+        [(_INDEX[a], _INDEX[b], _packed(proof), strict) for a, b, proof, strict in _base_edges()],
+        [_INDEX[k] for k in ("zero", "aleph0", "c", "size", "card", "uniformCharacter", "uniformWeight")],
+        [(_INDEX[a], _INDEX[b]) for a, b in POWERS],
+        [(_INDEX[a], _INDEX[b]) for a, b in SUCCESSORS],
+        [(_INDEX[a], _INDEX[b]) for a, b in _SMALL_STEPS],
+        [NS + "card", "Cardinal.power_le_power_left", "Order.succ_le_iff", "Order.lt_succ_iff"],
+    )
+
+
+class NativeOrder(Order):
+    """An order closed by the Rust kernel. Comparisons read a table of relations; the paths
+    (``paths``, ``before``, ``after``, as :class:`Order` has them) are made when first read."""
+
+    def __init__(self, closure):
+        self._closure = closure
+        self._codes = closure.codes()
+
+    def __getattr__(self, name: str):
+        if name not in ("paths", "before", "after"):
+            raise AttributeError(name)
+        closure = self._closure
+        names = _NAMES
+        trails: dict[int, Trail] = {}
+
+        def trail(t: int) -> Trail:
+            got = trails.get(t)
+            if got is None:
+                got = trails[t] = Trail(*closure.trail(t))
+            return got
+
+        self.paths = {(names[a], names[b]): (strict, trail(t)) for a, b, strict, t in closure.paths()}
+        self.before = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.before())}
+        self.after = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.after())}
+        return self.__dict__[name]
+
+    def compare(self, a: str, b: str) -> str:
+        # (once the paths are made they may be added to, so they are what is read)
+        if "paths" in self.__dict__:
+            return Order.compare(self, a, b)
+        try:
+            return _RELATIONS[self._codes[_INDEX[a] * _N + _INDEX[b]]]
+        except KeyError:
+            return "?"
+
+    def __reduce__(self):
+        if "paths" in self.__dict__:
+            return _plain_order, (self.paths, self.before, self.after)
+        return NativeOrder, (self._closure,)
+
+
+def _plain_order(paths: dict, before: dict, after: dict) -> Order:
+    new = Order.__new__(Order)
+    new.paths, new.before, new.after = paths, before, after
+    return new
+
+
+def _deduce_native(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...]) -> Profile | None:
+    """:func:`deduce` by the Rust kernel, or None where the reference raises."""
+    index = _INDEX
+    edges: list = []
+
+    def add(a: str, b: str, proof: Trail, strict: bool) -> None:
+        edges.append((index[a], index[b], (proof.facts, proof.results, proof.axioms), strict))
+
+    try:
+        unequal, todo = _premise_edges(facts, direct, add)
+    except ValueError:
+        return None
+    closure = _calculus().close(
+        edges,
+        [(index[a], index[b], _packed(proof)) for a, b, proof in unequal],
+        [(index[rule.left], index[rule.right], _packed(proof), [(index[a], index[b]) for a, b in rule.needs])
+         for rule, proof in todo],
+        _FUNCTION_KEYS,
+    )
+    if closure is None:
+        return None
+    names = _NAMES
+    values = {}
+    for key, (lo, hi) in zip(FUNCTIONS, closure.values()):
+        values[key] = Value(
+            Bound(names[lo[0]], lo[1], Trail(*closure.trail(lo[2]))) if lo else None,
+            Bound(names[hi[0]], hi[1], Trail(*closure.trail(hi[2]))) if hi else None)
+    return Profile(NativeOrder(closure), _domain_values(facts, values))
+
+
+def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
+    """Compute in one fixed hypothesis context. A leading ~ negates a property."""
+    if NATIVE_CARDINALS:
+        if any("~" + pid in facts for pid in facts):
+            raise ValueError("inconsistent cardinal premises")
+        found = _deduce_native(facts, direct)
+        if found is not None:
+            return found
+    # (also where the kernel reports a failure: the reference raises the error)
+    return deduce_reference(facts, direct)
 
 
 @lru_cache(maxsize=512)

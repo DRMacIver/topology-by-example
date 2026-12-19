@@ -3,6 +3,7 @@
 //! Each kernel reproduces a Python reference implementation exactly (same results, same order),
 //! and the Python test suite compares the two on the real content.
 
+pub mod cardinals;
 pub mod fingerprint;
 pub mod htmlscan;
 pub mod leanhl;

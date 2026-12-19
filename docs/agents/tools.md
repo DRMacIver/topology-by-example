@@ -330,7 +330,7 @@ named constructions, unknown values, caps and canonical re-evaluation.
 
 ## Rust kernels
 
-Two hot inner loops of the Python package run in Rust (`rust/tbe-kernels`, a pure Rust crate,
+Several hot inner loops of the Python package run in Rust (`rust/tbe-kernels`, a pure Rust crate,
 exposed through the PyO3 module `topology_by_example._query` built from `rust/tbe-query-py`; `uv
 sync` rebuilds it when a Rust source changes, by `[tool.uv] cache-keys` in `pyproject.toml`). Each
 reproduces a Python reference implementation exactly, which stays in the package, is selected by
@@ -343,6 +343,19 @@ a module flag, and is what the tests compare the kernel with:
   from which Python builds the `Derivation`s of the row. `tests/test_native_propagation.py`
   compares the two on random clause sets made to tie often, on the toy content and (integration)
   on every row of the real content.
+- **Cardinal-function deduction** (`cardinals.deduce`, flag `cardinals.NATIVE_CARDINALS`; reference
+  `cardinals.deduce_reference`, that is `Order.add` and the fixed point `_close`). Python turns the
+  premises into edges (`_premise_edges`, shared by both) and `_query.CardinalCalculus`
+  (`tbe_kernels::cardinals`), which holds the base order, adds them and closes the order in the
+  same sequence as the reference, so the trails agree item for item. The result stays in Rust
+  (`_query.CardinalClosure`, picklable): Python gets the values of the functions and a table of
+  relations for `compare`/`binary`, and a `NativeOrder` makes `paths`, `before` and `after` only
+  when they are read. Where the reference raises (inconsistent bounds, a pseudocharacter
+  computation without T₁) the kernel returns None and the reference is run for its error. About
+  0.35 ms a context against 2.2 ms; the site's cardinal tables take 0.55 s instead of 3 s.
+  `tests/test_cardinals_native.py` compares the two (paths in order of first relation, strictness,
+  trails, values, errors, pickling) on random contexts and (integration) on every context the real
+  content's validation and cardinal tables deduce from.
 - **Page scan for the site check** (`site/check.scan_text`, flag `check.NATIVE_SCAN`; reference
   `html.parser` with `check._PageAndResources`). The scanner covers a conservative subset of
   HTML and returns None (the page is parsed by `html.parser`) wherever `html.parser`'s behaviour is

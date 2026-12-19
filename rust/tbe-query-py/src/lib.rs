@@ -1,5 +1,6 @@
 //! PyO3 Python bindings (`topology_by_example._query`) for `tbe-query-core`.
 
+mod cardinals;
 mod kernels;
 mod site;
 mod theory;
@@ -300,6 +301,8 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<kernels::PyClauseSet>()?;
     m.add_class::<theory::PyTheoryTable>()?;
     m.add_class::<theory::PyGrounding>()?;
+    m.add_class::<cardinals::PyCardinalCalculus>()?;
+    m.add_class::<cardinals::PyCardinalClosure>()?;
     m.add_function(wrap_pyfunction!(kernels::scan_html, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::fast_unescape, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::escape_out, m)?)?;
