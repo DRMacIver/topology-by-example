@@ -381,6 +381,7 @@ public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
+public import TopologyByExample.Spaces.SierpinskiDensity
 public import TopologyByExample.Spaces.SierpinskiPowerGeneric
 public import TopologyByExample.Spaces.RealUpperFaces
 public import TopologyByExample.Spaces.OddSupportBingH
@@ -1500,6 +1501,7 @@ public import TopologyByExample.Spaces.SheetWedge
 public import TopologyByExample.Spaces.ShrinkingBouquet
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SierpinskiPowerWeight
+public import TopologyByExample.Spaces.SierpinskiSelections
 public import TopologyByExample.Spaces.SierpinskiSum
 public import TopologyByExample.Spaces.SigmaConnectedMillerSet
 public import TopologyByExample.Spaces.SigmaProduct.Extent
@@ -3019,6 +3021,7 @@ public import TopologyByExample.Theorems.SierpinskiProductDispersion
 public import TopologyByExample.Theorems.VectorRecognition
 public import TopologyByExample.Theorems.VectorQuotient
 public import TopologyByExample.Theorems.SierpinskiRationals
+public import TopologyByExample.Theorems.SierpinskiTuples
 public import TopologyByExample.Theorems.SigmaCompactDispersion
 public import TopologyByExample.Theorems.SigmaCompactHereditarySeparable
 public import TopologyByExample.Theorems.SigmaCompactPathlessRudin
