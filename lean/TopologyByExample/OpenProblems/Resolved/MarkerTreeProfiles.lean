@@ -17,10 +17,10 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.TinyBundle061
 
 /-!
-# Eight existence problems witnessed by the rigid marked railway trees
+# Eight existence problems witnessed by the rigid marked dispersion trees
 
-The marked railway tree over a base `Z`, with a point at infinity, is a separable completely
-metrizable space with a dispersion point; it is rigid and has the fixed-point property. Over the
+The rigid marked dispersion tree over a base `Z` is separable and completely metrizable.
+Its point at infinity is a dispersion point, and it has the fixed-point property. Over the
 Rubin–Schori–Walsh–Pol space, the sum of its finite-coordinate sections, its two-coordinate
 section and the discrete space `ℕ`, it is respectively not weakly infinite-dimensional,
 countable-dimensional but not finite-dimensional, finite-dimensional but not of dimension at most
@@ -57,7 +57,7 @@ theorem common {X : Type} [TopologicalSpace X] [T2Space X] (hd : HasDispersionPo
     fun h ↦ hh (@bihomogeneous_homogeneous X _
       (@admitsTopologicalGroupStructure_bihomogeneous X _ h))⟩
 
-/-- TBE-OP-6558: the rigid marked railway tree over the Rubin–Schori–Walsh–Pol space. -/
+/-- TBE-OP-6558: the rigid marked dispersion tree over the Rubin–Schori–Walsh–Pol space. -/
 theorem op6558 : PolishProfile1001110000011010001000001000000 := by
   open MarkerRSW MarkerRigidRSW in
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := common hasDispersionPoint not_homogeneousSpace
@@ -65,7 +65,7 @@ theorem op6558 : PolishProfile1001110000011010001000001000000 := by
     hasDispersionPoint, h3, h4, fixedPointProperty, not_homogeneousSpace, h5,
     not_countableDenseHomogeneousSpace, h6, rigidSpace, not_weaklyInfiniteDimensionalSpace⟩
 
-/-- TBE-OP-6560: the rigid marked railway tree over the sum of the finite-coordinate sections of
+/-- TBE-OP-6560: the rigid marked dispersion tree over the sum of the finite-coordinate sections of
 the Rubin–Schori–Walsh–Pol space. -/
 theorem op6560 : PolishProfile1001110000011010001000001000011 := by
   open MarkerSum MarkerRigidSum in
@@ -75,7 +75,7 @@ theorem op6560 : PolishProfile1001110000011010001000001000011 := by
     not_countableDenseHomogeneousSpace, h6, rigidSpace, not_finiteDimensionalSpace,
     countableDimensionalSpace⟩
 
-/-- TBE-OP-6561: the rigid marked railway tree over the two-coordinate section of the
+/-- TBE-OP-6561: the rigid marked dispersion tree over the two-coordinate section of the
 Rubin–Schori–Walsh–Pol space. -/
 theorem op6561 : PolishProfile1001110000011010001000001000111 := by
   open MarkerCut MarkerRigidCut in
@@ -85,7 +85,7 @@ theorem op6561 : PolishProfile1001110000011010001000001000111 := by
     not_countableDenseHomogeneousSpace, h6, rigidSpace, not_dimAtMostOneSpace,
     finiteDimensionalSpace⟩
 
-/-- TBE-OP-6562: the rigid marked railway tree over the discrete space `ℕ`. -/
+/-- TBE-OP-6562: the rigid marked dispersion tree over the natural numbers. -/
 theorem op6562 : PolishProfile1001110000011010001000001001111 := by
   open MarkerNat MarkerRigidNat in
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := common hasDispersionPoint not_homogeneousSpace
@@ -97,19 +97,20 @@ namespace MarkerRigidNat
 
 open MarkerNat MarkerNat.MarkerRigidNat
 
-/-- The rigid marked railway tree over `ℕ` is not compact: it contains a closed copy of `ℕ`. -/
+/-- The rigid marked dispersion tree over `ℕ` is not compact because it contains
+a closed copy of `ℕ`. -/
 theorem not_compactSpace : ¬CompactSpace MarkerRigidNat := fun hc ↦
   have : CompactSpace (MarkerSpace.H ℕ) := hc
   have : CompactSpace ℕ := (MarkerSpace.isClosedEmbedding_baseH ℕ).compactSpace
   not_compactSpace_iff.mpr inferInstance this
 
-/-- The rigid marked railway tree over `ℕ` is not pseudocompact: a pseudocompact paracompact
+/-- The rigid marked dispersion tree over `ℕ` is not pseudocompact: a pseudocompact paracompact
 Hausdorff space is compact. -/
 theorem not_pseudocompactSpace : ¬PseudocompactSpace MarkerRigidNat := fun hp ↦
   ForbiddenTriples.f9_1 MarkerRigidNat SatC.dieudonneComplete_of_paracompact_t2 hp
     not_compactSpace
 
-/-- The rigid marked railway tree over `ℕ` is not strongly connected: a strongly connected normal
+/-- The rigid marked dispersion tree over `ℕ` is not strongly connected: a strongly connected normal
 space is ultraconnected, which a nondegenerate `T₁` space is not. -/
 theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace MarkerRigidNat := by
   intro hs
