@@ -1850,6 +1850,9 @@ public import TopologyByExample.Theorems.DiamondScatteredConstruction
 public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.DimensionPairs
+public import TopologyByExample.Theorems.DimensionSmallClasses
+public import TopologyByExample.Theorems.DimensionPathSplicing
+public import TopologyByExample.Theorems.DimensionClosedCurves
 public import TopologyByExample.Theorems.DimensionSpecializations
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
