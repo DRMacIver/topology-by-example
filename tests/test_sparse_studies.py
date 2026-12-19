@@ -613,6 +613,7 @@ def test_solution_replay_reads_catalogue_once_per_batch(tmp_path, monkeypatch):
 def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from topology_by_example import reconstruction
+    from topology_by_example.profile_seeds import compound_rows
     from topology_by_example.study_replay import replay
 
     root, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
@@ -628,6 +629,7 @@ def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
     s = c.slices["toy"]
     original = set(c.spaces)
     assert replay(c, s).unconditional == {0}
+    assert dict(compound_rows(c))[recipe] == dict.fromkeys(s.properties, False)
     assert result_json(decide(c, s, 0))["expression"] == {"recipe": recipe}
     assert set(c.spaces) == original
     assert sparse.sparse_spaces(c, s) == ["s001"]
@@ -635,6 +637,8 @@ def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
     page = (result.out / "monographs/toy.html").read_text()
     assert all(key in page for key in records)
     records["TBE-OP-0001"].resolution = "disproved"
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        list(compound_rows(c))
     with pytest.raises(ValueError, match="not a proved single-carrier"):
         replay(c, s)
     records["TBE-OP-0001"].resolution = "proved"
