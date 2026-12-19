@@ -1336,6 +1336,7 @@ public import TopologyByExample.Spaces.RationalKTopology
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RationalSlopeErdos
 public import TopologyByExample.Spaces.RationalSlopeFan
+public import TopologyByExample.Spaces.RationalTails
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionComb
