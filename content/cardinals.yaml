@@ -1,4 +1,5 @@
 - [antipodal-sign-triples, size, '=', '13', TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal_size]
+- [disc-face-space, size, '=', '84', TopologyByExample.FaceDisc.size]
 - [finite-presentation-22851dff, size, '=', '93', TopologyByExample.Cardinals.Sizes.finitePresentation]
 - [four-point-crown, size, '=', '4', TopologyByExample.Cardinals.Sizes.fourPointCrown]
 - [indiscrete-three-closed-extension, size, '=', '4', TopologyByExample.Cardinals.Sizes.indiscreteThreeClosedExtension]
