@@ -1,0 +1,12 @@
+path-connected-has-countable-dispersion-set-implies-weakly-lindelof
+path-connected-has-countable-dispersion-set-meta-lindelof-implies-lindelof
+path-connected-has-countable-dispersion-set-collectionwise-hausdorff-implies-countable-extent
+path-connected-has-countable-dispersion-set-r0-implies-separable
+finitely-generated-homology-has-countable-dispersion-set-implies-weakly-lindelof
+finitely-generated-homology-has-countable-dispersion-set-meta-lindelof-implies-lindelof
+finitely-generated-homology-has-countable-dispersion-set-collectionwise-hausdorff-implies-countable-extent
+finitely-generated-homology-has-countable-dispersion-set-r0-implies-separable
+euler-characteristic-zero-has-countable-dispersion-set-implies-weakly-lindelof
+euler-characteristic-zero-has-countable-dispersion-set-meta-lindelof-implies-lindelof
+euler-characteristic-zero-has-countable-dispersion-set-collectionwise-hausdorff-implies-countable-extent
+euler-characteristic-zero-has-countable-dispersion-set-r0-implies-separable
