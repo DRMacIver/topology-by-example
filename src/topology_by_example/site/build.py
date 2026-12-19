@@ -2584,8 +2584,12 @@ class Site:
         by :meth:`arg_name` (a member by its example); sums and products infix ("A ⊔ B"), other
         constructions in words (:meth:`construction_html`), bracketed when not ``top``."""
         if isinstance(e, SolutionExpression):
-            entry = self.catalogue.by_id.get(e.problem_id) if self.catalogue else None
-            label = Markup("the witness for {}").format(e.problem_id)
+            from ..content import parse_expr
+            e = parse_expr(e.recipe)
+        if isinstance(e, tuple) and e[0] == "solution":
+            pid = e[1][0].upper()
+            entry = self.catalogue.by_id.get(pid) if self.catalogue else None
+            label = Markup("the witness for {}").format(pid)
             return Markup('<a href="{}">{}</a>').format(root + entry.page_path, label) if entry else label
         if isinstance(e, str):
             label = self.arg_name(e) if arg else None

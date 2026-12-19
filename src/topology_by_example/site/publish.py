@@ -237,11 +237,11 @@ def classify_row(full: Content, pub: Content, listed: set[str], props, row: str,
         return RowClass("expected", "refuted", missing)
     if isinstance(res, Witness):
         if isinstance(res.expression, SolutionExpression):
-            from ..sparse_studies import check_witness, proof_problems, solution_id, word
+            from ..sparse_studies import check_witness, proof_problems, word
             study = full.slices[res.expression.study]
             witness = study.sparse.witnesses.get(word(row)) if study.sparse else None
             if (witness and not res.requires and tuple(props) == tuple(study.properties)
-                    and solution_id(witness["recipe"]) == res.expression.problem_id
+                    and witness["recipe"] == res.expression.recipe
                     and (study.lean or study.sparse.manifest.get("external_sat"))
                     and (study is checked_study or not proof_problems(full, study))):
                 check_witness(pub, study, witness, catalogue=catalogue)
