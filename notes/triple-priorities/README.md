@@ -2,6 +2,10 @@
 
 [Ranked targets and pair witnesses](triples.csv) · inputs at `5fac2c6ac` · 305 properties
 
+**Follow-up.** The [investigation](investigation.md) records work on all 1,000 ranks.
+See [status.csv](status.csv) for outcomes and bounty IDs and [impact.csv](impact.csv)
+for exact counts by implication. The ranking below uses the original snapshot.
+
 **Start with the first 100.** In the working scenario they deliver about half
 the expected reduction of the whole list. The 1,000 rows use 202 distinct
 properties. Each row asks whether one space can

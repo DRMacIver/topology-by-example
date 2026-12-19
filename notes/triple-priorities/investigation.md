@@ -2,11 +2,107 @@
 
 The input ranks are frozen in [triples.csv](triples.csv). The ranking is
 evidence of a gap at `5fac2c6ac` within a bounded search. It supplies no
-proof of impossibility. The first comparison uses main at `158809e22`.
-A new main revision may already supply a witness or an exclusion. Measure
-each contribution against its own base, keeping changes on main separate.
+proof of impossibility. We kept the ranks fixed while incorporating
+new witnesses and exclusions from main. For the overall reductions
+see [the comparison with main](#effect-against-main) and
+[the comparison on one base](#comparison-on-one-base).
 
-## First parcels
+## Results for all 1,000 ranks
+
+[status.csv](status.csv) preserves the three signed properties in rank
+order. The evidence column gives a space or construction, a sufficient
+set of theorem identifiers, or a research note. The latter can be
+searched for the rank. A tilde negates a property. The outcome of a
+rank describes the best evidence found here. Other partial information
+can coexist with it.
+
+| Outcome | Ranks | Evidence |
+| --- | ---: | --- |
+| Witness | 104 | Unconditional profiles from checked space facts, implications and operator rules |
+| Impossible | 52 | The cited ZFC clauses contradict the three signs |
+| Informal witness | 608 | Candidate construction and argument |
+| Informal exclusion | 4 | Arguments at ranks 375, 395, 471 and 952 |
+| Conditional witness | 1 | The Suslin line at rank 353, assuming a normal binary Souslin tree |
+| Conditional candidate | 4 | Informal examples under CH at 365, 397 and 855, and under diamond at 954 |
+| Open | 227 | Neither direction settled in the search |
+
+The first two rows are consequences of the verified library. A replay
+combines the original facts externally. It does not certify all 156
+conjunctions as separate Lean declarations. The informal arguments
+need checking and formalisation. None was used to change the bound.
+At ranks 1 and 3 we found witnesses, although excluding either one
+would have removed a large fraction of the initial models. The
+[closed extension of the branching fan](../../content/spaces/closed-extension-branch-fan/index.md)
+alone accounts for 30 of the 104 witness entries.
+
+The [catalogue](../open-problems-survey/catalogue.json) lists all 232
+unresolved ZFC questions, including the five with conditional evidence.
+Rank 372 reuses TBE-OP-9503. TBE-OP-11270 through TBE-OP-11500 carry
+10 points apiece, the same as the existing question. Each new record
+gives three pair witnesses. The last digits of a `RankedTriple` Lean
+name give the original rank. The questions are in
+[part 1](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples01.lean),
+[part 2](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples02.lean)
+and [part 3](../../lean/TopologyByExample/OpenProblems/FrontierMined/RankedTriples03.lean).
+Rank 27 also has a catalogue ID because the corner cube
+[solves TBE-OP-11129](../../data/open-problems/solutions/TBE-OP-11129.yaml).
+
+### Search and replay
+
+For each conjunction we tested feasibility and forced signs against
+the ZFC rules, compared with existing existence questions up to SAT
+equivalence, and looked for witnesses in the library, the local
+π-Base snapshot and constructions. The search included sums,
+products, wedges and pointwise function spaces, testing both operand
+orders. We tried further operators on the resulting candidates.
+A consistent SAT profile by itself supplies no space. The absence
+of a witness in these finite searches leaves the question open.
+
+The research notes are grouped by [covers](triple-covers.md),
+[compact tests](triple-compact.md), [paths](triple-paths.md),
+[cut points](triple-cut-points.md), [fixed points](triple-fixed-points.md),
+[homotopy](triple-homotopy.md), [rigidity](rigid.md),
+[orbits](orbits.md), [Scott spaces](scott.md) and further
+[examples](other-witnesses.md) [including rank 461](more-examples.md).
+The status table supersedes earlier provisional lists in those notes.
+
+Run from the repository root with the project dependencies.
+
+```sh
+uv run python notes/triple-priorities/replay.py
+uv run python notes/triple-priorities/replay.py --search work/ranked-evidence.csv
+```
+
+The first command checks the recorded witnesses, exclusions, signed
+catalogue statements and bounties. For informal evidence it checks
+only that the note mentions the rank. The second repeats the wider
+library search, including conditional contexts, into a fresh file.
+It uses the [additional recipes](recipes.txt) together with the
+pair search. Later changes to the library can change the results.
+
+### Effect against main
+
+The [snapshot](../../data/bounds-history/snapshots.yaml) at `9a0fbb632`
+already includes the first two checkpoints. The remaining work reduces
+its 305-property ZFC bound by **8.2436%**. The [comparison on one base](#comparison-on-one-base)
+below measures the whole investigation, including those two checkpoints.
+These percentages overlap.
+
+| Counting context | Snapshot | After investigation | Additional profiles removed |
+| --- | ---: | ---: | ---: |
+| ZFC | 4,125,895,504,847,919,341 | 3,785,772,864,470,745,867 | 340,122,640,377,173,474 |
+| Including conditional clauses | 1,472,328,985,055,155,197 | 1,348,900,386,023,146,598 | 123,428,599,032,008,599 |
+
+For this comparison, take the common base through rank 433, then
+apply the seven intervening implications from main in theorem ID
+order, then the implication for rank 614. At each step count only
+models of the preceding formula which violate the next implication.
+We checked mutual SAT entailment between the resulting ZFC clauses
+before the last step and the library at `0605c48f8`. The last
+implication removes 7,083,308,376,988,920 ZFC profiles on that base.
+The counts above credit no changes made by other work.
+
+## Original investigation plan
 
 * Covers. Start with 1, 10, 17, 19 and 23. For 1, analyse the failure
   of shrinking in a nonregular Lindelöf space. Check whether local finiteness
@@ -179,10 +275,40 @@ triple intersection at the particular point.
 The [cofinite double power set](../../content/spaces/cofinite-double-power-set-reals/below-measurable.md)
 answers rank 553 in ZFC by closure under taking power sets.
 
-### Comparison on one base
+## Final implications
 
-Starting from `75da15626` keeps all unrelated changes fixed. The first
-two checkpoints were already present. Each percentage uses the ZFC
+The two [local countability arguments](more-examples.md) give
+basic disconnectedness. With [open path components](../../content/theorems/locally-countable-open-path-components-implies-basically-disconnected.md)
+they exclude rank 198 and remove 9,576,760,977,150,584 ZFC profiles.
+With [local connectedness](../../content/theorems/locally-countable-locally-connected-implies-basically-disconnected.md)
+they exclude rank 433 and remove another 763,506,082,180,152.
+
+At rank 614 a [$G_\delta$ space with a σ-locally finite network](../../content/theorems/gdelta-space-sigma-locally-finite-network-implies-subparacompact.md)
+is subparacompact. Intersecting network closures with closed pieces
+of open sets gives the families needed for the order-one refinement
+lemma. This removes 7,165,469,862,149,848 more ZFC profiles.
+
+## Comparison on one base
+
+The ZFC upper bound falls by **529,276,734,604,435,630 profiles
+(12.0234%)**, from 4,402,043,892,168,034,405 to 3,872,767,157,563,598,775
+on a common base. This measures the implications established during
+the investigation, including consequences stronger than the target
+triples. Of the 52 impossible ranks, 14 were already excluded on the
+comparison base without these contributions. The other 38 are
+additional. The count with conditional clauses falls from
+1,574,005,008,825,132,704 to 1,393,093,315,300,223,944.
+
+We held unrelated changes fixed at `75da15626`. To reconstruct the
+starting theory, omit the four implications of the first two
+checkpoints and the auxiliary result `rothberger-gdelta-compact-subsets`
+from that revision. Restoring the four clauses gives an equivalent
+formula in both counting contexts, checked by SAT in both directions.
+For each row of [impact.csv](impact.csv), count the models of the
+current formula satisfying the indicated conjunction, then add its
+negation before proceeding. This partitions the eliminated profiles
+by the first implication they violate. Two clauses have zero marginal
+effect. Each percentage uses the ZFC
 bound just before the indicated checkpoint. The last column repeats
 the marginal counts with the conditional clauses included. That
 column describes a SAT calculation only. It makes no joint consistency
@@ -190,12 +316,15 @@ claim about the axioms.
 
 | Checkpoint | ZFC removed | Share | ZFC remaining | Removed with conditional clauses |
 | --- | ---: | ---: | ---: | ---: |
+| 1 | 67,382,859,823,682,224 | 1.5307% | 4,334,661,032,344,352,181 | 10,242,380,204,118,638 |
+| 2 | 114,847,464,714,402,600 | 2.6495% | 4,219,813,567,629,949,581 | 44,414,379,131,798,494 |
 | 3 (remaining effect) | 43,058,216,694,967,406 | 1.0204% | 4,176,755,350,934,982,175 | 15,435,175,572,522,688 |
 | 4 | 51,514,136,559,178,643 | 1.2334% | 4,125,241,214,375,803,532 | 17,669,115,104,844,102 |
 | 5 | 57,354,538,809,106,322 | 1.3903% | 4,067,886,675,566,697,210 | 22,987,678,438,956,045 |
 | 6 | 59,725,926,887,331,122 | 1.4682% | 4,008,160,748,679,366,088 | 16,664,135,103,248,566 |
 | 7 | 85,807,548,122,995,901 | 2.1408% | 3,922,353,200,556,370,187 | 36,657,619,528,679,059 |
 | 8 | 32,080,306,071,290,828 | 0.8179% | 3,890,272,894,485,079,359 | 11,601,261,313,976,580 |
+| Final | 17,505,736,921,480,584 | 0.4500% | 3,872,767,157,563,598,775 | 5,239,949,126,764,588 |
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
