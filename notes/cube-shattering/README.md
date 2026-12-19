@@ -465,6 +465,44 @@ untouched cubes are exactly the new maxima.
 | Union of the original maxima | 20,455,635,371,950,080 | 18,132,945,680,203,776 | 11.35% |
 | Full profiles before operator reductions | 15,610,909,048,862,943,232 | 15,176,397,443,344,811,418 | 2.78% |
 
+## Quasi-sobriety and dimension one
+
+At `db944c480`, the [saved maximum cube](cube-db944c480.json) fixes
+finite covering dimension and failure of quasi-sobriety. The $R_0$
+coordinate appears free. But if it held, the Kolmogorov quotient would
+be a finite-dimensional $T_1$ space, hence sober. Generic points lift
+back to the original space, giving
+[quasi-sobriety](../../content/theorems/r0-finite-dimensional-implies-quasi-sober.md).
+This forces $R_0$ false and halves the cube.
+
+Two different homotopy equivalences give further restrictions in
+[the same batch](quotient-curves.txt).
+
+* For an $R_0$ space of dimension at most one that is coherent and
+  compactly generated, the [Kolmogorov quotient](../../content/theorems/r0-coherent-k2-dimension-one-aspherical.md)
+  is weak Hausdorff. Sobriety supplies well-filteredness, so coherence
+  and compact generation force compact sets to be closed.
+* In a pseudonormal space where every point specialises to a closed point,
+  the [closed-point retraction](../../content/theorems/t0-submetacompact-pseudonormal-dimension-one-aspherical.md)
+  is a homotopy equivalence. Keep each point fixed until the last instant,
+  then move it to its closed specialisation. The closed points are Hausdorff
+  and inherit the dimension bound.
+
+In both cases the dimension-one theorems force asphericity and
+torsion-free homology and fundamental groups. They also give tests for
+finiteness of fundamental groups and semilocal simple connectivity.
+
+Of the **211,420** maxima, **780** lose half their assignments, leaving
+1,099,511,627,776 each, and **90,100** lose a smaller fraction. Every
+affected cube retains a 40-dimensional face. No background is ruled out.
+The maximum dimension stays at 41 with **120,540** cubes. Each of the
+30 new clauses excludes some profiles even in the presence of the other 29.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 16,938,704,622,845,952 | 15,020,454,001,508,352 | 11.32% |
+| Full profiles before operator reductions | 15,176,397,443,344,811,418 | 14,315,074,325,471,658,682 | 5.68% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -482,6 +520,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cohe
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/relative-compactness.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-points.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/path-dispersion.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/quotient-curves.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -527,6 +566,10 @@ fingerprint
 The path components comparison uses the 20,002-clause theory and
 baseline fingerprint
 `5f03f9681b5d9c0ecf6b828c0f60c6c0b43d192e678e497e49118409af68e92d`.
+
+The quasi-sobriety and dimension one comparison uses the 20,032-clause
+theory and baseline fingerprint
+`b105eb73786fd6d00d6450e7ad23d2120e12d062b81b53029083d456de16c020`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
