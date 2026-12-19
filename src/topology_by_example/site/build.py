@@ -930,6 +930,10 @@ class Site:
         self.env.filters["notation_text"] = notation_text
 
     @property
+    def _cell_reasons(self) -> dict:
+        return self.__dict__.setdefault("_memos", {}).setdefault("cell_reason", {})
+
+    @property
     def _reasons(self) -> dict:
         return self.__dict__.setdefault("_memos", {}).setdefault("reason", {})
 
@@ -2599,6 +2603,18 @@ class Site:
         d = cell.derivation
         if d is None or d.asserted or cell.value == "independent":
             return None
+        # (a value's reason is asked for wherever the value is a premise: remembered by the cell,
+        # which the memo holds so that its identity stays its own)
+        cells = self._cell_reasons
+        hit = cells.get(id(cell))
+        if hit is not None and hit[0] is cell:
+            return hit[1]
+        out = self._reason_of(cell)
+        cells[id(cell)] = (cell, out)
+        return out
+
+    def _reason_of(self, cell: Cell) -> Markup:
+        d = cell.derivation
         # A step all about the space itself, by a theorem whose side conditions are the space's,
         # reads the same for every space ("because it is separable"): by its theorem and premises.
         key = None
@@ -5036,6 +5052,13 @@ class Site:
             src,
             follow_up_parent=self.catalogue.follow_up_parent(entry),
         )
+
+    @_memo
+    def catalogue_boards(self) -> tuple[dict[str, int], list, list]:
+        """The catalogue's resolution counts and its leaderboards of contributors and of agents:
+        the same on every page of the log of resolved problems (``problems_resolved.html``)."""
+        cat = self.catalogue
+        return cat.resolution_counts(), cat.contributor_leaderboard(), cat.agent_leaderboard()
 
     def catalogue_neighbours(self, entry: OpenProblemEntry) -> tuple[OpenProblemEntry | None, OpenProblemEntry | None]:
         if self.catalogue is None:

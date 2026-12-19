@@ -4327,17 +4327,16 @@ def _axiom_cache(c: Content) -> dict:
     """
     rows = c.__dict__.get("_rows")
     row_tok = next(iter(rows.values()), None) if rows else None
-    key = (
-        len(c.theorems),
-        len(c.axioms),
-        len(c.consistency),
-        id(row_tok),
-        tuple(id(a) for a in c.axioms.values()),
-        tuple(id(r) for r in c.consistency),
-    )
     cache = c.__dict__.get("_axiom_cache")
-    if cache is not None and cache["key"] == key:
-        return cache
+    if cache is not None:
+        # (asked hundreds of thousands of times in a build. The key holds the records themselves:
+        # lists compare by identity first, and a record replaced by an equal one changes nothing)
+        n_theorems, n_axioms, token, axioms, consistency = cache["key"]
+        if (n_theorems == len(c.theorems) and n_axioms == len(c.axioms) and token is row_tok
+                and len(consistency) == len(c.consistency) and consistency == c.consistency
+                and axioms == list(c.axioms.values())):
+            return cache
+    key = (len(c.theorems), len(c.axioms), row_tok, list(c.axioms.values()), list(c.consistency))
     impl = [t.axiom_implication for t in c.theorems.values()
             if t.kind == "general" and t.axiom_implication is not None and t.status == "lean"]
     thm_axiom_sets = [frozenset(t.axioms) for t in c.theorems.values()
