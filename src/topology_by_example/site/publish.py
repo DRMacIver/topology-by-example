@@ -189,7 +189,11 @@ def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr, a
         return False
     axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(pub, x)} | set(axioms))
     ev = evaluate(pub, e, axioms)
-    return not ev.contradictions and all(ev.get(p) == (ch == "1") for p, ch in zip(props, row))
+    if ev.contradictions or len(props) != len(row):
+        return False
+    from ..profile_seeds import witness_values
+    values = witness_values(pub, e, ev, props)
+    return all(values.get(p) == (ch == "1") for p, ch in zip(props, row))
 
 
 def witness_awaiting(full: Content, listed: set[str], e: Expr, axioms=()) -> list[tuple[str, str]]:

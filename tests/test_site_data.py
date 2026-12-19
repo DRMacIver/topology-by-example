@@ -335,6 +335,16 @@ def test_sparse_study_explains_the_verification_boundary(built):
 
 
 @pytest.mark.integration
+def test_sparse_named_witnesses_link_to_their_solution_proofs(built):
+    site = built.site
+    page = (built.out / site.page_path("slice", "homeomorphism-groups")).read_text()
+    for number in (5698, 5700, 5724):
+        key = f"TBE-OP-{number}"
+        entry = site.catalogue.by_id[key]
+        assert f'{entry.page_path}">' in page and f'({key})</a>' in page
+
+
+@pytest.mark.integration
 def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() if not st.ambient for p in st.properties} <= set(c.main_properties)

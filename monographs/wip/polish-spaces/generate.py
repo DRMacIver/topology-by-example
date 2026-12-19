@@ -637,16 +637,16 @@ def generate_spaces_appendix(c, m, space_names) -> str:
     all_spaces = sorted(zfc_spaces, key=lambda sid: (space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists the {len(all_spaces)} base Polish spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their canonical Lean~4 carrier types.",
+        f"This appendix lists the {len(all_spaces)} catalogue spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their Lean carrier types or catalogue identifiers.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -696,7 +696,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient Polish hypotheses $\\mathrm{{CMet}} \\land \\mathrm{{Sep}}$, the canonical Lean~4 implication library restricts all Polish spaces to {len(m['candidate_patterns']):,} candidate combinations by projection onto the study properties. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 31 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, second countability, complete normality, and the Baire property).",
+        f"Under the ambient Polish hypotheses $\\mathrm{{CMet}} \\land \\mathrm{{Sep}}$, the verified implications and further exclusions restrict all Polish spaces to {len(m['candidate_patterns']):,} candidate combinations by projection onto the study properties. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 31 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, second countability, complete normality, and the Baire property).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",

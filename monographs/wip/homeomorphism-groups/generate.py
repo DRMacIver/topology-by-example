@@ -306,7 +306,7 @@ def generate_summary_tables(c, m) -> str:
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
-        f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
+        f"Realised in $\\ZFC$ (verified by replay) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.2f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
@@ -683,7 +683,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient $T_0$ hypothesis, the canonical Lean~4 implication library restricts all $T_0$ spaces to {len(m['candidate_patterns']):,} candidate combinations by Boolean projection. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary properties such as subsingleton, path connectedness, total disconnectedness, separability, and local compactness).",
+        f"Under the ambient $T_0$ hypothesis, the verified implications and further exclusions restrict all $T_0$ spaces to {len(m['candidate_patterns']):,} candidate combinations after SAT projection. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary properties such as subsingleton, path connectedness, total disconnectedness, separability, and local compactness).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",
