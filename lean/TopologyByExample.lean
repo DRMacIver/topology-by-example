@@ -817,6 +817,11 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.CompactGameBounds
+public import TopologyByExample.Theorems.CompactIdealLayers
+public import TopologyByExample.Theorems.CompactTraceSelection
+public import TopologyByExample.Theorems.CoreWeight
+public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1667,6 +1672,7 @@ public import TopologyByExample.Theorems.MonotoneLight
 public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
+public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection

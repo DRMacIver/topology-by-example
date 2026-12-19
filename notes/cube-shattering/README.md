@@ -766,6 +766,45 @@ eliminated and no individual cube loses half its assignments.
 | Union of the original maxima | 3,064,235,827,396,608 | 2,868,923,489,845,248 | 6.37% |
 | Full profiles before operator reductions | 10,864,985,237,907,423,839 | 10,683,493,849,722,381,817 | 1.67% |
 
+## Compact bounds from k-cover games
+
+Take a strategically $k$-Menger, $k$-Rothberger space. For a sequence,
+the sets of indices whose images lie in compact sets form an ideal.
+The strategy covers this ideal by countably many hereditary families
+of finite character. The selection principle lets us choose one index
+from each of countably many positive sets with positive range. The
+[ideal argument](../../content/theorems/tall-ideal-positive-selections.md)
+then gives a [compact bound on the entire sequence](../../content/theorems/compact-bounds-sequences-k-games.md)
+if every infinite subsequence has an infinite part with a compact bound.
+
+In both [$k_1$-spaces](../../content/theorems/compact-bounds-k1.md) and
+[pseudoradial spaces](../../content/theorems/compact-bounds-pseudoradial.md)
+this puts each relatively compact set inside a compact set. The
+[saved cube](cube-01f4fac51.json) fixes the two game properties,
+compact coherence and σ-relative compactness. It denies weak local
+compactness and hemicompactness. This forces three choices.
+
+* A relatively compact cover gives a **σ-compact** space.
+* Core compactness would give compact neighbourhoods, so it fails.
+* A Markov strategy would give a countable family of relatively compact
+  sets cofinal among compact sets, so no such strategy exists.
+
+Exactly **274,877,906,944** assignments remain, one eighth of the
+original cube. The [eight implications](compact-games.txt) also include
+a weight bound for semiregular core compact spaces and sequential
+compactness for countably compact pseudoradial spaces.
+
+Of the 6,240 original maxima, **1,060** lose at least half their
+assignments, including **500** that lose seven eighths. No fixed
+background is ruled out. The largest surviving subcube has dimension
+38 in 620 cases, 39 in 860 and 40 in 1,520. The other **3,240** remain
+maximum cubes of dimension 41.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 921,218,945,384,448 | 755,825,123,524,608 | 17.95% |
+| Full profiles before operator reductions | 10,683,493,849,722,381,817 | 9,679,277,954,984,467,629 | 9.40% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -792,6 +831,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/spre
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-refinements.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-extent.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-and-torsion.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-games.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
