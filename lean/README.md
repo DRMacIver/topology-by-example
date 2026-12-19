@@ -1639,6 +1639,16 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 ## Symmetries of Cohen names
 
+`Forcing/Proper/CountableCover` proves countable covering for proper forcing.
+Every countable subset of a ground-model set in the extension is covered by
+a countable set in the ground model. `Examples/LaverCountable` applies this
+at each stage of the Laver iteration. The catching lemma in
+`Examples/LaverModel` captures a family of at most ℵ₁ reals as a set in an
+intermediate extension. `Proper/LaverDecision`, `Proper/LaverPureFusion`
+and `Proper/LaverSlalomSequence` give pure decision, simultaneous pruning
+at all nodes and localization of sequences of finite choices for one step
+of Laver forcing.
+
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
 ground sets. `Forces.lean` transports forced membership by partial
 renamings. `Delta.lean` proves the countable Δ-system theorem inside
