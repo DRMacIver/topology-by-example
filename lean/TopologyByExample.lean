@@ -2432,6 +2432,8 @@ public import TopologyByExample.Theorems.StickyKernels
 public import TopologyByExample.Theorems.StrategicCompactBounds
 public import TopologyByExample.Theorems.StrategicCompactRegions
 public import TopologyByExample.Theorems.StrategicHemicompact
+public import TopologyByExample.Theorems.RothbergerArcs
+public import TopologyByExample.Theorems.DiagonalStrategies
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.TwoShrinkings
 public import TopologyByExample.Theorems.UnitCommutativity
