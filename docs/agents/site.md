@@ -104,6 +104,14 @@ append, as in the serial build.
   `extract_math` is native too. `tests/test_native_site.py` compares each with its Python
   reference on random inputs.
 
+- *Lean code.* `tbe_kernels::leanhl` highlights a code block as `lean_pages.highlight` does:
+  its fast path byte for byte, and Pygments' lexer for block comments, docstrings, strings and
+  simple attributes. It hands back to Python only what it does not model (a construct never
+  closed, a keyword Pygments would read as a name).
+- *Formulas.* One forked process parses every formula of the prose with `latex2mathml` while the
+  model is computed (`render.valid_formulas`); the rendering processes start from what it
+  accepted (`accept_formulas`) and lint only what is new to them, failing where a page shows it.
+
 Pure `Site` helpers that the pages call hundreds of thousands of times (`name`, `plain`,
 plain `link`s, `value_html`, fixed-subject `predicate`s, `filter_text`, the `reason` of a step
 about the space itself) are remembered per rendering process (`_memo`). A helper may be given
