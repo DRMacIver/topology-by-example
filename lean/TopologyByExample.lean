@@ -713,6 +713,7 @@ public import TopologyByExample.Spaces.CoveredLadder
 public import TopologyByExample.Spaces.CpBoolExamples
 public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CubeBouquet
+public import TopologyByExample.Spaces.CubePairs
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeltaSet
