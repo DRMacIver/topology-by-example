@@ -1018,6 +1018,9 @@ public import TopologyByExample.Theorems.CompactTraceSelection
 public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
 public import TopologyByExample.Theorems.CountableWeakBases
+public import TopologyByExample.Theorems.CozeroCompactBounds
+public import TopologyByExample.Theorems.CozeroCompactTests
+public import TopologyByExample.Theorems.CozeroComponents
 public import TopologyByExample.Theorems.CozeroIsolation
 public import TopologyByExample.Theorems.CozeroLimits
 public import TopologyByExample.Theorems.CutPointNetwork
