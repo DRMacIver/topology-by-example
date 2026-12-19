@@ -97,3 +97,31 @@ def test_catalogue_profile_shapes():
         assert rows
         for name, body in rows:
             assert parse_frontier_literals(body), name
+
+
+def test_construction_profiles():
+    from topology_by_example.forcing_discovery import _construction_witnesses
+
+    c = load_content(Path(__file__).parent / "fixtures/content")
+    c.spaces["s001"] = replace(c.spaces["s001"], requires=("ch",))
+    # Toy values lack Lean status until explicitly promoted here.
+    c.spaces["s110"].values["alpha"] = replace(c.spaces["s110"].values["alpha"], status="lean")
+    c.theorems["sum-alpha"] = replace(c.theorems["sum-alpha"], status="lean")
+    queries = {"hit": (("alpha", True),), "missing": (("alpha", True), ("gamma", False))}
+    recipes = ["sum(X, sum(s110, X))", "sum(X,sum(s110,X))"]
+    hits = list(_construction_witnesses(c, queries, recipes))
+    assert ("hit", "sum(s110, sum(s110, s110))") in hits
+    assert len(hits) == len(set(hits))
+    assert all(pid == "hit" and "pair" not in expr and "s001" not in expr for pid, expr in hits)
+
+
+@pytest.mark.parametrize("text", [
+    "X", "sum(s110, s110)", "sum(X)", "sum(X, no-such-space)", "sum(X,X)!", "sum(X, pair)",
+])
+def test_reject_invalid_or_conditional_constructions(text):
+    from topology_by_example.forcing_discovery import _construction_witnesses
+
+    c = load_content(Path(__file__).parent / "fixtures/content")
+    c.spaces["s001"] = replace(c.spaces["s001"], requires=("ch",))
+    with pytest.raises(ValueError):
+        list(_construction_witnesses(c, {"question": (("alpha", True),)}, [text]))
