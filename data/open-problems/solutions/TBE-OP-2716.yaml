@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2716
+resolution: disproved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PuncturedMad.frechet_counterexample
+points: 60
+notes: >-
+  This is the Fréchet–Urysohn restriction of TBE-OP-0827, corresponding to
+  Problem 76 of V. V. Tkachuk, Cₚ-theory in 2022, QAGT 41 (2023), p. 120.
+  Use a different almost disjoint family. A perfect matching in the closure
+  of a countable sample supplies fresh real limits at each stage of a recursion.
+  The resulting sequences retain the matching property for functional countability.
+  Labeling the isolated points by themselves and the new limit points by their
+  real limits gives a finite-to-one map to the compact extended reals, continuous
+  except at infinity. This implies the Fréchet–Urysohn property.

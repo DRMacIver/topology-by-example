@@ -1,0 +1,7 @@
+hereditarily-lindelof-core-strategic-k-menger-weakly-locally-compact
+hereditarily-lindelof-markov-k-menger-hemicompact
+hereditarily-lindelof-sigma-relative-strategic-k-menger-sigma-compact
+sigma-compact-core-strategic-k-menger-weakly-locally-compact
+sigma-compact-markov-k-menger-hemicompact
+collectionwise-d-strategic-k-menger-strategic-k-rothberger
+countably-paracompact-strategic-k-menger-strategic-k-rothberger

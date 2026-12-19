@@ -1330,6 +1330,137 @@ effective bits**. All 68,660 dimension-40 cubes survive intact.
   subcover bounds](../../content/theorems/open-relative-region-pi-character.md).
   Open orbits make these available at every point.
 
+## Strategic covers and compact coherence
+
+From `34e201b91`, the [five implications](compact-coherence-games.txt)
+reduce the full ZFC count from **5,709,363,486,980,589,307** to
+**5,366,756,019,914,359,915**, a drop of **6.001%** or **0.08928
+effective bits**. All 68,660 dimension-40 cubes survive intact.
+
+The [strategic $k$-Menger bound for $k_1$-spaces](../../content/theorems/k1-strategic-k-menger-sigma-relative.md)
+alone removes 286,681,268,440,615,296 assignments. Failure of σ-relative
+compactness would let the first player force the strategy to miss
+successive points of an uncountable family. Some compact set contains
+infinitely many of these points, giving a losing play. The same argument
+works for [countably tight pseudoradial spaces](../../content/theorems/tight-pseudoradial-strategic-k-menger-sigma-relative.md).
+
+For $k$-Menger spaces with a σ-locally finite network, apply the
+compact bound lemma at singletons to obtain σ-compactness.
+Separately, pseudocompactness and closed cozero sets give open
+components, covering P-spaces and pseudoradial F-spaces.
+
+## Compact tests for cozero sets in F-spaces
+
+From `09f0167c5`, the [eleven implications](compact-f-space-tests.txt)
+reduce the full ZFC count from **5,366,756,019,914,359,915** to
+**5,335,416,822,472,420,186**, a drop of **0.584%** or **0.00845
+effective bits**. The 68,660 dimension-40 cubes remain intact.
+
+A nonclosed cozero set detected by a compact test yields a
+[compact subspace mapping onto $\beta\mathbb N$](../../content/theorems/f-space-cozero-compact-surjection.md).
+For a compact Hausdorff test the map has a continuous section. This
+gives basic disconnectedness and open components under several
+hypotheses ruling out the surjection or the embedding. The countable
+spread implication for basic disconnectedness is also a consequence
+of the other implications together with the earlier theory. The
+count measures their joint effect.
+
+## Finite orbits and neighbourhood games
+
+From `ca40af095`, the [nineteen implications](orbit-minima-and-w-spaces.txt)
+reduce the full ZFC count from **5,335,416,822,472,420,186** to
+**5,265,315,119,086,357,808**, a drop of **1.314%** or **0.01908
+effective bits**. The 68,660 dimension-40 cubes survive intact.
+
+* With finitely many orbits and periodic homeomorphisms, each point
+  has a [minimal specialisation](../../content/theorems/torsion-finite-orbits-minimal-specialisation.md).
+  Pseudonormality gives compact point closures. With commuting
+  homeomorphisms, only finitely many points have an indistinguishable
+  partner.
+* In a well-filtered $W$-space, [simultaneous neighbourhood games](../../content/theorems/w-space-irreducible-simultaneous-limits.md)
+  yield a generic point of each nonempty irreducible closed set.
+  The Hausdorff conclusion from unique sequential limits also follows
+  from the other results and the earlier theory.
+* In a pseudoradial $G_\delta$ space, countably many open sets defining
+  a point closure let us [extract a sequence](../../content/theorems/gdelta-space-pseudoradial-sequential.md)
+  witnessing failure of closedness.
+
+## Compact trace selectors
+
+From `ac778ae5b`, the [nineteen implications](compact-trace-selectors.txt)
+reduce the full ZFC count from **5,265,315,119,086,357,808** to
+**4,964,003,133,882,067,694**. This removes **301,311,985,204,290,114**
+assignments, or **5.723%** and **0.08502 effective bits**. The countable
+tightness corollary follows jointly from the other rules and the earlier
+theory.
+
+For a sequence, call an index set positive when its image has no compact
+bound. The key step is that the [$k$-Menger property alone](../../content/theorems/compact-traces-select-k-menger.md)
+lets us choose one index from each of a sequence of positive sets with
+the chosen indices still positive. This replaces a $k$-Rothberger
+hypothesis in the argument [bounding sequences](../../content/theorems/compact-bounds-strategic-sequences.md)
+from a winning strategy. In particular a strategically $k$-Menger
+$k_1$-space is $\sigma$-compact. A Markov strategy gives hemicompactness
+in a $k_1$-space or a pseudoradial space.
+
+Of the 68,660 maximum cubes, **680** are cut and **67,980** remain
+of dimension 40. The table counts cubes separately, including overlaps.
+
+| Fraction left | Cubes | Largest surviving dimension |
+|---:|---:|---:|
+| 3/32 | 140 | 36 |
+| 27/128 | 120 | 37 |
+| 41/128 | 80 | 38 |
+| 19/32 | 140 | 39 |
+| 83/128 | 120 | 39 |
+| 89/128 | 80 | 39 |
+
+In the [saved cube](cube-ac778ae5b.json), strategically $k$-Menger
+and $k_1$ hold, while hemicompactness and weak local compactness fail.
+This forces $\sigma$-compactness and rules out both Markov $k$-Menger
+and core compactness. Countable $\pi$-character and nowhere local
+compactness cannot both hold. Exactly **103,079,215,104** assignments
+survive. Counting the entire old union without multiplicity, the number
+of assignments falls from **2,374,790,497,173,504** to
+**2,320,776,585,805,824**.
+
+## Relative compactness and single choices
+
+Starting at `1f7e6a24d`, the [seven implications](compact-trace-extensions.txt)
+reduce the full ZFC count from **4,964,003,133,882,067,694** to
+**4,855,618,722,319,982,224**. This removes **108,384,411,562,085,470**
+assignments, or **2.183%** and **0.03185 effective bits**. All 67,980
+dimension-40 cubes remain intact.
+
+* In a $\sigma$-compact space, every sequence in a relatively compact
+  set has [infinitely many terms in a compact set](../../content/theorems/sigma-compact-infinite-compact-traces.md).
+  Hereditary Lindelöfness gives a [convergent subsequence](../../content/theorems/hereditarily-lindelof-relative-subsequence.md).
+  Applying the compact trace argument gives hemicompactness for Markov
+  $k$-Menger spaces under either hypothesis. The hereditary Lindelöf
+  consequences for Markov strategies and core compactness also follow
+  jointly from the other implications and the earlier theory.
+* Countable paracompactness or the collectionwise Hausdorff property
+  together with van Douwen's D-space property allows a winning
+  $k$-Menger strategy to be [converted to single choices](../../content/theorems/k-cover-strategy-finite-closures.md).
+  Each turn simulates a finite history. The compact intersection of
+  response closures determines what the chosen open set must contain.
+  Lindelöfness then leaves only countably many continuations to schedule.
+
+## Minimal specialisations and covers
+
+From `307def604`, [three implications](minimal-specialisations-and-covers.txt)
+reduce the full ZFC count from **4,855,618,722,319,982,224** to
+**4,818,352,920,019,526,356**, a reduction of **0.767%** or **0.01112
+effective bits**. All 67,980 maximum cubes survive.
+
+In a pseudonormal Lindelöf space it suffices that each point specialise
+to a point whose closure is a [countable class of indistinguishable
+points](../../content/theorems/countable-minimal-specialisations-paracompact.md).
+Pseudonormality then lets us shrink a cover at the class, obtaining
+paracompactness. Closed specialisations work for van Douwen D-spaces
+and for spaces with the fixed-point property. Finitely many orbits
+and periodic homeomorphisms give the more general condition.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1375,6 +1506,12 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbi
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/strategy-closures-and-h-spaces.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/alpha-network-limits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-orbit-bounds.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-coherence-games.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-f-space-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbit-minima-and-w-spaces.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-selectors.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-extensions.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/minimal-specialisations-and-covers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
