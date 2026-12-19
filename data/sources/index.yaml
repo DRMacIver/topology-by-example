@@ -737,6 +737,12 @@
   notes: The publisher’s primary PDF was checked, especially §4. It gives Simon’s
     finite-function independent linked matrix and the finite-column OK-filter recursion.
     The row-lifted initial filter used here is proved directly.
+- id: hoehn-maldonado-garcia-2025-graphs
+  kind: reference
+  authors: [Logan C. Hoehn, Hugo Adrian Maldonado-Garcia]
+  title: Combinatorial n-od covers of graphs
+  year: 2025
+  url: https://arxiv.org/abs/2506.11979
 - id: hart-van-mill-2025
   kind: reference
   authors:
