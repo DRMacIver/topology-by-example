@@ -128,6 +128,13 @@ rigid dendrites ([rigid compact dendrite](../spaces/rigid-dendrite/index.md),
 [Hilbert cube with an attached interval](../spaces/hilbert-cube-with-tail/index.md),
 [countable power of the real line](../spaces/real-power/index.md)).
 
+In the [arcless frame](../spaces/arcless-frame/index.md), every path is
+constant, but cyclic permutation of the four coordinates moves every
+point. The frame is compact and connected and has a countable dispersion set.
+Its [nontrivial point stabilizers](../spaces/arcless-frame/nontrivial-point-stabilizers.md)
+also [rule out rigidity](../theorems/wedge-nontrivial-point-stabilizers.md)
+when the frame is wedged with any nonempty Polish space.
+
 The [cone](../operators/uniform-cone.md) gives two contrasting
 infinite-dimensional examples. Over the
 [Rubin–Schori–Walsh space](../spaces/rsw-space/index.md) it has the

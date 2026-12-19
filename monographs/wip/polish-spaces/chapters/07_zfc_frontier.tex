@@ -132,9 +132,11 @@ with at least two points.
     metrizable, not completely metrizable) dispersion-free biconnected space, while the
     repository's Lean-verified $\CH$ amalgam
     (\texttt{Complete\allowbreak{}Metric\allowbreak{}Biconnected}) is completely metrizable and
-    dispersion-free biconnected, yet non-separable. Whether a nondegenerate \emph{Polish} dispersion-free
-    biconnected space exists in $\ZFC$ remains open \cite{van-mill-reed-1990-open-problems} and,
-    by \Cref{tab:polish-complexity}, sits at third-order complexity $\Pi^2_1$.
+    dispersion-free biconnected, yet non-separable. Under $V=L$,
+    Rodrigues's construction gives a nondegenerate Polish biconnected
+    space without a dispersion point \cite{rodrigues-2026-polish-biconnected-vl}.
+    The existence question in $\ZFC$ remains open. The conditional
+    construction contributes no unconditional witness.
   \item \textbf{The Fitzpatrick--Zhou non-locally-compact $\mathrm{CDH}$ problem
     ($\mathrm{C} \land \neg\mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$) \cite{fitzpatrick-zhou-1992,mill-2004-cdh}:}
     Ungar's theorem (\Cref{thm:exclusions-v3}(3)) excludes the locally
@@ -143,17 +145,20 @@ with at least two points.
     Polish CDH space forces local connectedness. By
     \Cref{sec:polish-homogeneous-cuts} it is also strongly $2$-homogeneous
     and has no cut point, since the real line is locally connected.
-  \item \textbf{Bing's fixed-point problem for low-dimensional or contractible homogeneous
-    continua \cite{bing-1959-fpp}:} Earlier versions of this monograph asked whether any
-    nondegenerate $\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom} \land \mathrm{FPP}$ Polish
-    space exists; our Lean-verified proof of \Cref{thm:hairy-ball-rp2}(2) shows that $\R P^2$
-    (in dimension~$2$) and $[0,1]^{\N}$ (in infinite dimension, via \Cref{thm:keller-bing}(1))
-    both realise that unconstrained cell! Bing's genuine open problem is therefore the sharpened
-    question in \emph{dimension~$1$} ($\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom} \land
-    \mathrm{FPP} \land \dim{\le}1$) or for \emph{contractible
-    finite-dimensional} homogeneous continua ($\mathrm{Cmp} \land \mathrm{LC} \land \mathrm{Hom}
-    \land \mathrm{FPP} \land \mathrm{Ctr} \land \mathrm{FD}$, tied
-    directly to the Bing--Borsuk conjecture \cite{bing-1951-continua,van-mill-1994-problems}).
+  \item \textbf{Finite-dimensional contractible homogeneous continua
+    with the fixed-point property \cite{bing-1959-fpp,bing-1951-continua}:}
+    Consider a nondegenerate locally connected homogeneous Polish continuum
+    with the fixed-point property. Dimension at most one is impossible.
+    Indeed, a circle would be a retract by the circle extension theorem,
+    and retraction followed by a half-turn would give a fixed-point-free
+    map. In the absence of a circle every pair of distinct points is joined
+    by a unique arc, as in \Cref{thm:polish-arc-dimension}. Any interior
+    point of such an arc is a cut point. By \Cref{sec:polish-homogeneous-cuts}
+    the space would be the real line, contradicting compactness.
+    The finite-dimensional real projective plane $\R P^2$ has the fixed-point property
+    (\Cref{thm:hairy-ball-rp2}) but is not contractible. The Hilbert cube
+    is contractible and infinite-dimensional. Can a finite-dimensional
+    example be contractible?
   \item \textbf{Non-compact homogeneous or $\mathrm{CDH}$ fixed-point spaces:} By
     \Cref{thm:exclusions-v3}(1), no locally compact locally connected non-compact Polish space can
     have $\mathrm{FPP}$. Any non-compact homogeneous Polish space with $\mathrm{FPP}$ must
