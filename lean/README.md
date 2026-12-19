@@ -251,6 +251,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Forbidden triples
 
+`Theorems/RothbergerCompact.lean` proves that compact subsets of a Rothberger space with
+countable pseudocharacter are countable. It follows that every path in the space is constant.
+
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
 For each identifier `Tnnn`, the namespace `TopologyByExample.ForbiddenTriples`

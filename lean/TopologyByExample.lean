@@ -2651,6 +2651,7 @@ public import TopologyByExample.Theorems.RigidRetraction
 public import TopologyByExample.Theorems.RigidStarTree
 public import TopologyByExample.Theorems.RigidT0
 public import TopologyByExample.Theorems.RimTree
+public import TopologyByExample.Theorems.RothbergerCompact
 public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.Sapirovskii.Basic
 public import TopologyByExample.Theorems.Sapirovskii.Dyadic
