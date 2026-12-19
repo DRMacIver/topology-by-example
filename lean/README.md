@@ -282,6 +282,11 @@ hypotheses to cardinal bounds and generic points.
 on compact Hausdorff subspaces.
 `Theorems/LocalGDelta.lean` obtains countable pseudocharacter from Hausdorff charts.
 `Theorems/NormalCovers.lean` treats collectionwise separation.
+`Theorems/PPointStars.lean` and `Theorems/NetworkCoherence.lean` give criteria
+for ultraparacompactness and coherence. `Theorems/FilteredOrbits.lean` uses
+maximal points of the specialisation preorder in well-filtered spaces.
+`Spaces/ParticularFour.lean` gives the four-point witness at rank 57.
+`Theorems/LocalWeight.lean` bounds the size of a locally countable space from a basis.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).

@@ -116,9 +116,9 @@ ZFC profiles. After those exclusions, apply the following in order.
 | 112, 593 | [Scott spaces](../../content/theorems/scott-subparacompact-implies-ultraparacompact.md) and [C-spaces](../../content/theorems/c-space-subparacompact-implies-ultraparacompact.md) | 22,535,282,545,090,423 |
 | | **Total** | **51,514,136,559,178,643** |
 
-The bound after the third checkpoint can only have decreased, as
-checked by SAT entailment of every earlier clause. Hence this is at
-least 1.0423% of the remaining rows. Rank 149 has a witness in the
+The exact ZFC bound at `75da15626` is 4,219,813,567,629,949,581.
+It falls to 4,176,755,350,934,982,175 after the third checkpoint.
+The fourth checkpoint removes 1.2334% of that remainder. Rank 149 has a witness in the
 [countable ordinals with the cocompact topology](../../content/spaces/cocompact-countable-ordinals/index.md).
 
 ## Fifth checkpoint
@@ -133,7 +133,7 @@ the following marginal exclusions.
 | 363 | [Strongly Choquet with Gδ closed sets](../../content/theorems/gdelta-space-strongly-choquet-implies-quasi-sober.md) | 611,756,100,735,112 |
 | | **Total** | **57,354,538,809,106,322** |
 
-This removes at least 1.1727% of the remaining ZFC rows.
+This removes 1.3903% of the remaining ZFC rows.
 The diagonal argument closes a small set of centres under countable
 families of diagonal sections. The Choquet argument forces each
 nonempty irreducible closed set to be a point closure.
@@ -143,12 +143,12 @@ nonempty irreducible closed set to be a point closure.
 Rank 394 follows from [coherent k₃-spaces being KC](../../content/theorems/coherent-k3-space-implies-kc-space.md).
 Each compact subset meets every compact Hausdorff test space in a
 compact, hence relatively closed, subset. This one implication removes
-59,725,926,887,331,122 further ZFC profiles on the same base, at least
-1.2356% of the remainder.
+59,725,926,887,331,122 further ZFC profiles on the same base,
+1.4682% of the remainder.
 
 ## Seventh checkpoint
 
-The next three implications on the same base remove at least 1.7975%
+The next three implications on the same base remove 2.1408%
 of the remaining ZFC profiles.
 
 | Rank | Argument | Further ZFC rows removed |
@@ -161,6 +161,41 @@ of the remaining ZFC profiles.
 A [Suslin line](../../content/spaces/suslin-line/index.md) supplies rank
 353 under the binary Souslin tree assumption. This is conditional
 evidence only.
+
+## Eighth checkpoint
+
+Four implications account for the additional reductions.
+
+| Rank | Argument | Further ZFC rows removed |
+| --- | --- | ---: |
+| 608 | [Subparacompact P-spaces](../../content/theorems/p-space-subparacompact-implies-ultraparacompact.md) | 860,730,702,496,736 |
+| 839 | [Locally finite network layers](../../content/theorems/sigma-locally-finite-network-unique-sequential-limits-implies-coherent.md) | 13,626,030,946,447,008 |
+| 283 | [Open orbits in well-filtered spaces](../../content/theorems/open-orbits-well-filtered-implies-r0.md) | 14,451,911,124,060,820 |
+| 901 | [Countable basis elements](../../content/theorems/locally-countable-weight-at-most-c-implies-cardinality-at-most-c.md) | 3,141,633,298,286,264 |
+
+The [four-point particular point space](../../content/spaces/particular-point-four/index.md)
+answers rank 57. Three neighbourhoods of ordinary points force a
+triple intersection at the particular point.
+The [cofinite double power set](../../content/spaces/cofinite-double-power-set-reals/below-measurable.md)
+answers rank 553 in ZFC by closure under taking power sets.
+
+### Comparison on one base
+
+Starting from `75da15626` keeps all unrelated changes fixed. The first
+two checkpoints were already present. Each percentage uses the ZFC
+bound just before the indicated checkpoint. The last column repeats
+the marginal counts with the conditional clauses included. That
+column describes a SAT calculation only. It makes no joint consistency
+claim about the axioms.
+
+| Checkpoint | ZFC removed | Share | ZFC remaining | Removed with conditional clauses |
+| --- | ---: | ---: | ---: | ---: |
+| 3 (remaining effect) | 43,058,216,694,967,406 | 1.0204% | 4,176,755,350,934,982,175 | 15,435,175,572,522,688 |
+| 4 | 51,514,136,559,178,643 | 1.2334% | 4,125,241,214,375,803,532 | 17,669,115,104,844,102 |
+| 5 | 57,354,538,809,106,322 | 1.3903% | 4,067,886,675,566,697,210 | 22,987,678,438,956,045 |
+| 6 | 59,725,926,887,331,122 | 1.4682% | 4,008,160,748,679,366,088 | 16,664,135,103,248,566 |
+| 7 | 85,807,548,122,995,901 | 2.1408% | 3,922,353,200,556,370,187 | 36,657,619,528,679,059 |
+| 8 | 32,080,306,071,290,828 | 0.8179% | 3,890,272,894,485,079,359 | 11,601,261,313,976,580 |
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
