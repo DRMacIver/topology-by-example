@@ -75,6 +75,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   11 topological constructions, and 2,005 canonical theorems spanning separation, covering,
   compactness, connectedness, compact Hausdorff / Banach-space compacta, Polish spaces,
   non-Hausdorff / domain theory, and homeomorphism groups.
+  For the homeomorphism group study, see the independent modules
+  `Theorems/ClopenCompression` (compact-open inversion),
+  `Theorems/CountableActions`, `Theorems/LocalActions` and `Theorems/LocalActionsSwaps`
+  (strong local homogeneity), `Theorems/RigidMetricBouquet` and `Spaces/RigidSquareBouquet`
+  (a nonseparable rigid metric space), `Spaces/RefinedTreeApex` (a countable rigid
+  non-Hausdorff space), and `Spaces/CountableActionsPlane` and
+  `Spaces/CountableActionsCyclic` (two countably infinite group examples).
+  Study coverage is computed externally from these and other checked claims.
 - **`Slices/` (164 files, ~762k lines):** Machine-checked sparse classification certificates and
   complete decision procedures backing the *Topology by Example* monographs — Volume 1
   (*Separation, Connectedness, and Covering*: 30 properties, complete at 1,448 ZFC + 19

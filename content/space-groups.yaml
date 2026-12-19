@@ -170,7 +170,7 @@
   name: Polish, infinite-dimensional, and rigid spaces
   spaces: [pol-compactum, rsw-space, van-mill-remainder, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
            compact-uncountable-star, uncountable-petal-bouquet, rigid-dendrite,
-           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square, rigid-bouquet-plane, rigid-rationals, rigid-fan-earring-extension,
+           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square, rigid-square-bouquet, two-rigid-square-bouquets, three-rigid-square-bouquets, rigid-bouquet-plane, rigid-rationals, rigid-fan-earring-extension,
            weighted-integer-group, van-mill-boolean-group, punctured-van-mill-group,
            large-rigid-dyadic-continuum, punctured-large-rigid-dyadic-continuum, nonseparable-rigid-cw-complex-component, nonseparable-rigid-cw-complex, punctured-rigid-square-sum, rigid-rational-sequence-space]
 - id: scattered-and-dowker
@@ -276,7 +276,7 @@
            reverse-nat-extension-cantor, reverse-nat-extension-omega-one]
 - id: rigid-trees
   name: Rigid trees and rigid tree layers
-  spaces: [rigid-cardinal-tree, rigid-cardinal-tree-dense-point-extension, dense-open-rigid-cardinal-tree, rigid-ordered-tree, rigid-tree-layer, rigid-tree-layer-with-apex, open-extension-rigid-tree-layer, closed-extension-rigid-tree-layer, refined-rigid-tree, rigid-tree-naturals-continuum-power, rigid-tree-stone-cech-naturals, large-rigid-tree-continuum, large-rigid-tree-2-to-c, large-rigid-tree-2-to-2-to-c]
+  spaces: [rigid-cardinal-tree, rigid-cardinal-tree-dense-point-extension, dense-open-rigid-cardinal-tree, rigid-ordered-tree, rigid-tree-layer, rigid-tree-layer-with-apex, open-extension-rigid-tree-layer, closed-extension-rigid-tree-layer, refined-rigid-tree, refined-tree-apex, rigid-tree-naturals-continuum-power, rigid-tree-stone-cech-naturals, large-rigid-tree-continuum, large-rigid-tree-2-to-c, large-rigid-tree-2-to-2-to-c]
 - id: list-spaces-and-wedges
   name: Countable list spaces and their wedges
   spaces: [list-dispersion-space, list-wedge-deleted-plank-bouquet, list-wedge-large-discrete-bouquet, list-wedge-solomon-bouquet, list-wedge-stone-cech-bouquet]
