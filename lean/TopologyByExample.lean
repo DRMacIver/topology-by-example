@@ -837,10 +837,12 @@ public import TopologyByExample.Theorems.ChoquetSelectionRegions
 public import TopologyByExample.Theorems.ChoquetSplicing
 public import TopologyByExample.Theorems.ChoquetWinningStrategies
 public import TopologyByExample.Theorems.ClosedPointBumps
+public import TopologyByExample.Theorems.CoherentSubsequences
 public import TopologyByExample.Theorems.CollectionwiseGameBounds
 public import TopologyByExample.Theorems.CompactClosuresAndCuts
 public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactCoherenceStrategies
+public import TopologyByExample.Theorems.CompactCurveTests
 public import TopologyByExample.Theorems.CompactGameBounds
 public import TopologyByExample.Theorems.CompactGameSelections
 public import TopologyByExample.Theorems.CompactIdealLayers
@@ -864,6 +866,7 @@ public import TopologyByExample.Theorems.CozeroCompactTests
 public import TopologyByExample.Theorems.CozeroComponents
 public import TopologyByExample.Theorems.CozeroIsolation
 public import TopologyByExample.Theorems.CozeroLimits
+public import TopologyByExample.Theorems.CurveTestApplications
 public import TopologyByExample.Theorems.CutPointNetwork
 public import TopologyByExample.Theorems.CutPointPathCover
 public import TopologyByExample.Theorems.CutPointPaths

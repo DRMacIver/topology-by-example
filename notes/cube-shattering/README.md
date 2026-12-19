@@ -1770,6 +1770,31 @@ gives Euler characteristic one over each prime field. The trace argument
 then rules out positive-degree homology over each of these fields,
 which forces integral acyclicity.
 
+## Compact tests with closed specialisations
+
+The [56 implications](compact-curve-tests.txt) reduce the full ZFC
+count from 3,111,933,497,768,371,999 to 3,054,346,193,626,743,286.
+They remove 57,587,304,141,628,713 assignments (0.026948 effective bits).
+All 67,860 maximum cubes of dimension 40 on this branch survive.
+Including the extra clauses on main at `f41c45cf7`, the same batch
+removes 35,995,073,309,686,147 assignments (0.018899 bits), again
+leaving all 67,320 maximum cubes intact.
+
+The [compact support argument](../../content/theorems/compact-curves-aspherical.md)
+works for a single based sphere, a loop together with a contraction of
+a power, or a homology class together with a torsion relation. In each
+case the closure of the image retracts to a compact Hausdorff space of
+dimension at most one. This works even with a countable dispersion set
+in place of the dimension bound. It gives 54 implications across the
+different hypotheses supplying separation and closed specialisations.
+
+The other two implications concern copies of the Stone–Čech compactification
+of the natural numbers. In a coherent $R_0$ space, a sequence in a compact
+set that has an ambient convergent subsequence also has
+[a subsequence converging in that set](../../content/theorems/coherent-r0-subsequence-in-compact.md).
+This excludes such a copy under either pseudoradiality or sequential
+compactness.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1837,6 +1862,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/asph
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compact-tuples.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-ranks.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-path-component-homology.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-curve-tests.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
