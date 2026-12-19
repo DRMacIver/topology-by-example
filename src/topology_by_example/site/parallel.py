@@ -77,7 +77,7 @@ class RenderedPage:
     what rendering appended to the exclusions (field -> items)."""
 
     path: str
-    scan: PageScan
+    scan: PageScan | None
     exclusions: dict[str, list]
 
 
@@ -103,14 +103,20 @@ def _init_worker(site: Site | bytes) -> None:
 def _render_chunk(indices: list[int]) -> list[RenderedPage]:
     site, specs, base = _WORKER["site"], _WORKER["specs"], _WORKER["base"]
     ex = site.exclusions
-    out = []
+    out: list[RenderedPage] = []
+    views: list[tuple[int, tuple[str, str, dict]]] = []  # (place in out, page rendered from its view)
     for i in indices:
         path, template, args = specs[i]
         # every page starts from the state the parent had before rendering, so that what a page
         # records does not depend on which pages this worker rendered before it
         for name, items in base.items():
             setattr(ex, name, list(items))
-        scan = site.write_page(path, site.render_html(path, template, **args()))
+        if site.is_view_page(template):
+            # what the page records, it records while its view is made
+            views.append((len(out), (path, template, args())))
+            scan = None
+        else:
+            scan = site.write_page(path, site.render_html(path, template, **args()))
         added = {}
         for name, items in base.items():
             now = getattr(ex, name)
@@ -119,6 +125,10 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
             if len(now) > len(items):
                 added[name] = now[len(items):]
         out.append(RenderedPage(path, scan, added))
+    if views:
+        # a forked process has no thread pool: the worker's pages are rendered one by one
+        for (k, _), scan in zip(views, site.write_view_pages([v for _, v in views], parallel=False)):
+            out[k].scan = scan
     return out
 
 

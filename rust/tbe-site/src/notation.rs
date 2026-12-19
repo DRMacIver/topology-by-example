@@ -1,0 +1,305 @@
+//! `render.notation_html`: the open-problems catalogue's informal notation (`X_i`, `2^{aleph_0}`,
+//! `omega_1`, `<=`) as HTML, exactly as the Python builder writes it. The tables (words,
+//! operators, single-symbol arguments) and Python's classification of the non-ASCII characters
+//! come from the builder, so that there is one definition of each.
+
+use rustc_hash::FxHashMap;
+use serde::Deserialize;
+
+use crate::mathtext::{extract_math, py_space, restore_math, TexLint};
+use crate::{Host, RenderError};
+
+/// `str.isalnum` and `str.isalpha` of a character, as Python answers.
+const ALNUM: u8 = 1;
+const ALPHA: u8 = 2;
+
+/// The builder's tables (`render._NOTATION_WORDS`, `_NOTATION_OPS`, `_NOTATION_SINGLE`) and, for
+/// each non-ASCII character of the texts, Python's `isalnum` (1) and `isalpha` (2).
+#[derive(Deserialize, Default)]
+pub struct Tables {
+    pub words: FxHashMap<String, String>,
+    pub ops: Vec<(String, String)>,
+    pub single: String,
+    /// grows as the builder hands over pages with characters not seen before
+    #[serde(default)]
+    pub chars: std::sync::RwLock<FxHashMap<char, u8>>,
+}
+
+impl Tables {
+    fn alnum(&self, c: char) -> bool {
+        if c.is_ascii() {
+            c.is_ascii_alphanumeric()
+        } else {
+            match self.chars.read().unwrap().get(&c) {
+                Some(f) => f & ALNUM != 0,
+                None => c.is_alphanumeric(),
+            }
+        }
+    }
+
+    fn alpha(&self, c: char) -> bool {
+        if c.is_ascii() {
+            c.is_ascii_alphabetic()
+        } else {
+            match self.chars.read().unwrap().get(&c) {
+                Some(f) => f & ALPHA != 0,
+                None => c.is_alphabetic(),
+            }
+        }
+    }
+
+    /// `\w` of Python's `re` on a string.
+    fn word(&self, c: char) -> bool {
+        c == '_' || self.alnum(c)
+    }
+}
+
+fn esc_into(out: &mut String, s: &[char]) {
+    for &c in s {
+        match c {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            c => out.push(c),
+        }
+    }
+}
+
+fn find(s: &[char], c: char, from: usize) -> Option<usize> {
+    (from..s.len()).find(|&j| s[j] == c)
+}
+
+fn starts_with(s: &[char], i: usize, pat: &str) -> bool {
+    let mut j = i;
+    for c in pat.chars() {
+        if s.get(j) != Some(&c) {
+            return false;
+        }
+        j += 1;
+    }
+    true
+}
+
+/// `_notation_arg(s, i)`: the argument (as a range of `s`) and the index after it.
+fn arg(t: &Tables, s: &[char], i: usize) -> Option<((usize, usize), usize)> {
+    let ch = *s.get(i)?;
+    if ch == '{' || ch == '(' {
+        let close = if ch == '{' { '}' } else { ')' };
+        let mut depth = 0i32;
+        for j in i..s.len() {
+            depth += (s[j] == ch) as i32 - (s[j] == close) as i32;
+            if depth == 0 {
+                return Some((if ch == '{' { (i + 1, j) } else { (i, j + 1) }, j + 1));
+            }
+        }
+        return None;
+    }
+    if ch == '|' {
+        let j = find(s, '|', i + 1)?;
+        return (j > i + 1 && !s[i..j].contains(&' ')).then_some(((i, j + 1), j + 1));
+    }
+    // [-+−]?[^\W_]+
+    let mut j = i;
+    if matches!(ch, '-' | '+' | '−') {
+        j += 1;
+    }
+    let start = j;
+    while j < s.len() && t.alnum(s[j]) {
+        j += 1;
+    }
+    if j > start {
+        return Some(((i, j), j));
+    }
+    if t.single.contains(ch) {
+        return Some(((i, i + 1), i + 1));
+    }
+    None
+}
+
+/// The end of a match of `_NOTATION_PROTECT` at `i`, if any.
+fn protect(t: &Tables, s: &[char], i: usize) -> Option<usize> {
+    let n = s.len();
+    // https?://\S+
+    for scheme in ["http://", "https://"] {
+        if starts_with(s, i, scheme) {
+            let start = i + scheme.len();
+            let mut j = start;
+            while j < n && !py_space(s[j]) {
+                j += 1;
+            }
+            if j > start {
+                return Some(j);
+            }
+        }
+    }
+    // [A-Za-z]\w*(?:\.[A-Za-z_]\w*)+\b
+    if s[i].is_ascii_alphabetic() {
+        let mut j = i + 1;
+        while j < n && t.word(s[j]) {
+            j += 1;
+        }
+        let mut groups = 0;
+        while j + 1 < n && s[j] == '.' && (s[j + 1].is_ascii_alphabetic() || s[j + 1] == '_') {
+            j += 2;
+            while j < n && t.word(s[j]) {
+                j += 1;
+            }
+            groups += 1;
+        }
+        if groups > 0 {
+            return Some(j);
+        }
+    }
+    // (?<![^\W_])[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)+(?![^\W_])
+    if s[i].is_ascii_lowercase() && !(i > 0 && t.alnum(s[i - 1])) {
+        let run = |mut j: usize| {
+            while j < n && (s[j].is_ascii_lowercase() || s[j].is_ascii_digit()) {
+                j += 1;
+            }
+            j
+        };
+        let mut j = run(i + 1);
+        let mut ends = Vec::new();
+        while j + 1 < n && s[j] == '_' && s[j + 1].is_ascii_lowercase() {
+            j = run(j + 2);
+            ends.push(j);
+        }
+        // the longest match: the last group after which no letter or digit follows
+        for &e in ends.iter().rev() {
+            if !(e < n && t.alnum(s[e])) {
+                return Some(e);
+            }
+        }
+    }
+    None
+}
+
+/// `_protected(token)`.
+fn protected(t: &Tables, token: &[char]) -> bool {
+    let tok: String = token.iter().collect();
+    if tok.starts_with("http://") || tok.starts_with("https://") {
+        return true;
+    }
+    if tok.contains('.') {
+        return tok.contains('_') || tok.matches('.').count() >= 2;
+    }
+    tok.split('_').all(|p| p.chars().count() >= 2 && !t.words.contains_key(p))
+}
+
+/// `_notation(s, html=True)`.
+fn notation_into(t: &Tables, s: &[char], out: &mut String) {
+    let n = s.len();
+    let mut i = 0;
+    while i < n {
+        let ch = s[i];
+        let prev = if i > 0 { s[i - 1] } else { ' ' };
+        if ch == '`' {
+            if let Some(j) = find(s, '`', i + 1) {
+                if j > i + 1 {
+                    notation_into(t, &s[i + 1..j], out);
+                    i = j + 1;
+                    continue;
+                }
+            }
+        }
+        if (ch == '_' || ch == '^') && !py_space(prev) {
+            if let Some(((a, b), next)) = arg(t, s, i + 1) {
+                let tag = if ch == '_' { "sub" } else { "sup" };
+                out.push('<');
+                out.push_str(tag);
+                out.push('>');
+                notation_into(t, &s[a..b], out);
+                out.push_str("</");
+                out.push_str(tag);
+                out.push('>');
+                i = next;
+                continue;
+            }
+        }
+        if !(t.alnum(prev) || prev == '_' || prev == '.') {
+            if let Some(end) = protect(t, s, i) {
+                if protected(t, &s[i..end]) {
+                    esc_into(out, &s[i..end]);
+                    i = end;
+                    continue;
+                }
+            }
+        }
+        if let Some((op, sym)) = t.ops.iter().find(|(op, _)| starts_with(s, i, op)) {
+            out.push_str(sym);
+            i += op.chars().count();
+            continue;
+        }
+        if t.alpha(ch) && !t.alnum(prev) && ch.is_ascii_alphabetic() {
+            let mut end = i;
+            while end < n && s[end].is_ascii_alphabetic() {
+                end += 1;
+            }
+            let word: String = s[i..end].iter().collect();
+            let next = if end < n { s[end] } else { ' ' };
+            match t.words.get(&word) {
+                Some(sym) if !t.alnum(next) => out.push_str(sym),
+                _ => esc_into(out, &s[i..end]),
+            }
+            i = end;
+            continue;
+        }
+        esc_into(out, &s[i..i + 1]);
+        i += 1;
+    }
+}
+
+/// `notation_html(text, where)`.
+pub fn notation_html(
+    t: &Tables,
+    text: &str,
+    place: &str,
+    lint: &TexLint,
+    host: &dyn Host,
+) -> Result<String, RenderError> {
+    let (stripped, spans) = if text.contains('$') {
+        extract_math(text, place)?
+    } else {
+        (text.to_string(), Vec::new())
+    };
+    let chars: Vec<char> = stripped.chars().collect();
+    let mut html = String::with_capacity(stripped.len() + 16);
+    notation_into(t, &chars, &mut html);
+    if spans.is_empty() {
+        Ok(html)
+    } else {
+        restore_math(&html, &spans, place, lint, host)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn tables() -> Tables {
+        let mut t = Tables::default();
+        for (k, v) in [("omega", "ω"), ("aleph", "ℵ")] {
+            t.words.insert(k.into(), v.into());
+        }
+        t.ops = vec![("<=".into(), "≤".into()), ("->".into(), "→".into())];
+        t.single = "*+".into();
+        t
+    }
+
+    fn n(s: &str) -> String {
+        let chars: Vec<char> = s.chars().collect();
+        let mut out = String::new();
+        notation_into(&tables(), &chars, &mut out);
+        out
+    }
+
+    #[test]
+    fn notation() {
+        assert_eq!(n("2^{aleph_0} <= omega_1"), "2<sup>ℵ<sub>0</sub></sup> ≤ ω<sub>1</sub>");
+        assert_eq!(n("C_p(X) & `X^*`"), "C<sub>p</sub>(X) &amp; X<sup>*</sup>");
+        assert_eq!(n("see foo_bar and Foo.bar.baz_q"), "see foo_bar and Foo.bar.baz_q");
+        assert_eq!(n("omega_x1 omegas"), "ω<sub>x1</sub> omegas");
+        assert_eq!(n("https://a.b/c_d x"), "https://a.b/c_d x");
+    }
+}

@@ -152,3 +152,67 @@ def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageS
     del data  # parsed: only the native copy is needed while rendering
     written = pages.render(TEMPLATES, out, resources, _Host(site), SiteError)
     return {path: None if scan is None else PageScan.of(native_page(scan)) for path, scan in written}
+
+
+# ----- pages rendered from views (:mod:`.views`)
+
+#: the templates that read only a view: their pages are rendered natively
+VIEW_TEMPLATES = frozenset({"catalogue_problem.html"})
+#: the key of a one-entry object that stands for markup (``tbe_site::pages::HTML_KEY``)
+_HTML_KEY = "\x01h"
+
+
+def _jsonable(x: Any) -> Any:
+    """A view as JSON data: markup marked as such, anything that is not plain data as the text
+    a template would print for it."""
+    if x is None or x is True or x is False:
+        return x
+    if isinstance(x, Markup):
+        return {_HTML_KEY: str(x)}
+    if isinstance(x, (str, int)):
+        return x
+    if isinstance(x, dict):
+        return {k: _jsonable(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_jsonable(v) for v in x]
+    return str(x)
+
+
+def view_renderer(site: Site) -> Any:
+    """The native renderer of this build's view pages (one for each process that renders)."""
+    from .build import _is_url, mathjax_config
+    from .render import _NOTATION_OPS, _NOTATION_SINGLE, _NOTATION_WORDS
+
+    key = "_view_renderer"
+    held = site.__dict__.get(key)
+    if held is not None and held[0] == os.getpid():
+        return held[1]
+    src, integrity = site.config.mathjax
+    vendored = not _is_url(src)
+    head = json.dumps({
+        "site": _jsonable({"config": {"title": site.config.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "notation": {"words": _NOTATION_WORDS, "ops": _NOTATION_OPS, "single": "".join(sorted(_NOTATION_SINGLE))},
+    })
+    renderer = _query.PageRenderer(head, TEMPLATES, _Host(site))
+    site.__dict__[key] = (os.getpid(), renderer)
+    return renderer
+
+
+def render_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], out: Path, resources: bool,
+                      parallel: bool) -> list[tuple[str, PageScan | None]]:
+    """Render, write (below ``out``) and scan ``pages`` (path, template, the template's
+    arguments: views), whose templates read only their arguments; each page's path and its scan
+    (None where the native scanner leaves the page to ``html.parser``: the check reads it back),
+    in order. ``parallel``: in threads (not in a forked process)."""
+    if not pages:
+        return []
+    text = json.dumps([{"path": path, "template": template, "context": _jsonable(context)}
+                       for path, template, context in pages], ensure_ascii=False)
+    # Python's own classification of the characters beyond ASCII
+    chars = {c: c.isalnum() + 2 * c.isalpha() for c in set(text) if c > "\x7f"}
+    batch = '{"chars": ' + json.dumps(chars, ensure_ascii=False) + ', "pages": ' + text + "}"
+    written = view_renderer(site).render(batch, out, resources, parallel, SiteError)
+    return [(path, None if scan is None else PageScan.of(native_page(scan))) for path, scan in written]

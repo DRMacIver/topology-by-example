@@ -134,3 +134,61 @@ impl PyLeanPages {
         }
     }
 }
+
+/// The native renderer of the pages whose templates read only a view (`tbe_site::pages`):
+/// `PageRenderer(head, templates, host)`, with `head` the JSON of what every page shares.
+#[pyclass(name = "PageRenderer")]
+pub struct PyPageRenderer {
+    renderer: tbe_site::pages::Renderer,
+    host: Arc<PyHost>,
+}
+
+#[pymethods]
+impl PyPageRenderer {
+    #[new]
+    fn new(head: &str, templates: PathBuf, host: Py<PyAny>) -> PyResult<Self> {
+        let head: tbe_site::pages::Head = serde_json::from_str(head)
+            .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("page data: {e}")))?;
+        let host = Arc::new(PyHost {
+            obj: host,
+            lock: Mutex::new(()),
+            error: Mutex::new(None),
+        });
+        let h: Arc<dyn Host> = host.clone();
+        Ok(PyPageRenderer {
+            renderer: tbe_site::pages::Renderer::new(head, &templates, h),
+            host,
+        })
+    }
+
+    /// Render, write (below `out`) and scan the pages of `batch` (JSON: the pages and the
+    /// classification of their characters); returns `(path, scan)` for each, in order.
+    /// `site_error` is the build's error class, raised with the native message.
+    fn render(
+        &self,
+        py: Python<'_>,
+        batch: &str,
+        out: PathBuf,
+        resources: bool,
+        parallel: bool,
+        site_error: Bound<'_, PyAny>,
+    ) -> PyResult<Vec<(String, Option<ScanTuple>)>> {
+        let renderer = &self.renderer;
+        let result = py.detach(|| {
+            let batch: tbe_site::pages::Batch = serde_json::from_str(batch)
+                .map_err(|e| RenderError::Site(format!("page data: {e}")))?;
+            renderer.render(batch, &out, resources, parallel)
+        });
+        if let Some(e) = self.host.error.lock().unwrap().take() {
+            return Err(e);
+        }
+        match result {
+            Ok(written) => written
+                .into_iter()
+                .map(|w| Ok((w.path, w.scan.map(|s| scan_to_py(py, s)).transpose()?)))
+                .collect(),
+            Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
+            Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        }
+    }
+}

@@ -308,6 +308,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::index_lean_modules, m)?)?;
     m.add_class::<site::PyLeanPages>()?;
+    m.add_class::<site::PyPageRenderer>()?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     Ok(())
 }

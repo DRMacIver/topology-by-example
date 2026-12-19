@@ -78,7 +78,7 @@ from .check import PageScan, check_output, scan_text
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
-from . import native
+from . import native, views
 from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS
 from .lean_pages import (COMPACT_PREFIX, LIBRARY, ROLES, Decl, Module, compact_module,
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
@@ -94,6 +94,9 @@ NATIVE_HIGHLIGHT = True
 #: Whether the Rust renderer renders the Lean module pages (:mod:`.native`), which
 #: ``tests/test_site_data.py`` compares with the pages Jinja renders. Read when the site is made.
 NATIVE_LEAN_PAGES = True
+#: whether the pages whose templates read only a view (``native.VIEW_TEMPLATES``) are rendered by
+#: the Rust renderer
+NATIVE_VIEW_PAGES = hasattr(_query, "render_pages")
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -789,7 +792,7 @@ class Site:
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
-                  "_native_lean_proofs", "_native_highlighter", "_cleanup"):
+                  "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer"):
             state.pop(k, None)
         return state
 
@@ -5647,7 +5650,7 @@ class Site:
                               functools.partial(dict, domain_slug=dom)))
             for entry in self.catalogue.problems:
                 specs.append((entry.page_path, "catalogue_problem.html",
-                              functools.partial(dict, entry=entry)))
+                              functools.partial(self._catalogue_problem_args, entry)))
         if self.lean_modules:
             specs.append(("lean/index.html", "lean_index.html", dict))
             for path, terms in self.terms.items():
@@ -5656,6 +5659,10 @@ class Site:
                 specs.append((mod.page, "lean_module.html", functools.partial(dict, module=mod)))
         return specs
 
+    def _catalogue_problem_args(self, entry: OpenProblemEntry) -> dict[str, Any]:
+        root = "../" * entry.page_path.count("/")
+        return {"view": views.catalogue_problem_view(self, entry, root)}
+
     def python_page_specs(self) -> list[tuple[str, str, Any]]:
         """The pages Jinja renders here: :meth:`page_specs` but those of :meth:`build_native_pages`."""
         specs = self.page_specs()
@@ -5663,11 +5670,25 @@ class Site:
             specs = [s for s in specs if s[1] != "lean_module.html"]
         return specs
 
+    def is_view_page(self, template: str) -> bool:
+        """Whether pages of ``template`` are rendered natively from their views."""
+        return NATIVE_VIEW_PAGES and template in native.VIEW_TEMPLATES
+
+    def write_view_pages(self, pages: list[tuple[str, str, dict[str, Any]]], parallel: bool) -> list[PageScan]:
+        """Render natively, write and scan ``pages`` (path, template, arguments); their scans."""
+        assert self._staging is not None, "prepare_output() comes before rendering"
+        out = []
+        for path, scan in native.render_view_pages(self, pages, self._staging, self._scan_resources, parallel):
+            if scan is None:
+                scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+            out.append(scan)
+        return out
+
     def build_native_pages(self) -> None:
         """Render, write and scan the pages the Rust renderer renders (:mod:`.native`)."""
+        assert self._staging is not None, "prepare_output() comes before rendering"
         if self.__dict__.get("_native_lean_proofs") is None:
             return
-        assert self._staging is not None, "prepare_output() comes before rendering"
         for path, scan in native.render_lean_pages(self, self._staging, self._scan_resources).items():
             if path in self.scans:
                 raise SiteError(f"two pages at {path}")
@@ -5676,8 +5697,17 @@ class Site:
             self.scans[path] = scan
 
     def build_pages(self) -> None:
+        views: list[tuple[str, str, dict[str, Any]]] = []
         for path, template, args in self.python_page_specs():
-            self.render(path, template, **args())
+            if self.is_view_page(template):
+                if path in self.scans:
+                    raise SiteError(f"two pages at {path}")
+                self.scans[path] = None  # type: ignore[assignment]  # filled below
+                views.append((path, template, args()))
+            else:
+                self.render(path, template, **args())
+        for (path, _, _), scan in zip(views, self.write_view_pages(views, parallel=True)):
+            self.scans[path] = scan
         self.build_native_pages()
 
     def prepare_output(self, scan_resources: bool = False) -> None:
