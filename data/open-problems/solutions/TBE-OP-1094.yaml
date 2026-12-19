@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1094
+resolution: disproved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FrechetGap.op1094
+points: 60
+notes: >-
+  The coherent gap example for TBE-OP-11158 is a normal T₁
+  Fréchet–Urysohn space that cannot embed in a Hausdorff group
+  of countable tightness.
+  Forgetting the vector structure gives a forbidden embedding in the
+  underlying additive group, even without closedness.

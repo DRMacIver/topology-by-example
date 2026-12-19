@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3292
+resolution: disproved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FrechetGap.op3292
+points: 60
+notes: >-
+  The coherent gap example for TBE-OP-11158 is a normal T₁
+  Fréchet–Urysohn space that cannot embed in a Hausdorff group
+  of countable tightness.
+  In particular this space cannot occur as a closed subspace of a
+  sequential group.

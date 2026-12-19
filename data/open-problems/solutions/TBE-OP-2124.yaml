@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2124
+resolution: proved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Watson.successor_width
+points: 60
+notes: >-
+  Take κ = 𝔠. The topologies constructed for TBE-OP-0623 are distinct
+  because a discrete topology on the reals cannot be the cofinite topology.
+  Restrict their range to a subfamily of size κ⁺. See S. Watson, Watson’s
+  Wishes, Open Problems in Topology (1990), Problem 95.

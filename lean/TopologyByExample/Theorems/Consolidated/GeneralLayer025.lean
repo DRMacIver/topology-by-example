@@ -171,7 +171,7 @@ section _Consolidated_004
 # Dow's obstruction for large separable compacta
 
 We follow Juhász, Soukup and Szentmiklóssy, *Combinatorial principles from
-adding Cohen reals*, Lemma 4.9 and Theorem 4.11. The external model supplies
+adding Cohen reals*, Lemma 4.9 and Theorem 4.11. The Cohen extension supplies
 the cardinal arithmetic and a two-column restriction of D(𝔠). We code small
 neighbourhood traces, extract independent closed pairs and embed βℕ.
 
@@ -201,7 +201,7 @@ def Hypothesis : Prop :=
     (∀ E, ∃ i, ∀ j ≥ i, E ∈ C j) ∧
     Nonempty ((Σ i, Set (C i)) ↪ Set ℕ) ∧ TwoColumns I
 
-private theorem similar {I X : Type} (C : I → Set (Set ℕ))
+private theorem similar {I : Type} {X : Type*} (C : I → Set (Set ℕ))
     (e : (Σ i, Set (C i)) ↪ Set ℕ) (L : X → Filter ℕ) (hb : ¬ #X ≤ 𝔠) :
     ∃ x : X, ∀ i, ∃ y : X, x ≠ y ∧ ∀ E ∈ C i, E ∈ L x ↔ E ∈ L y := by
   classical
@@ -219,11 +219,11 @@ private theorem similar {I X : Type} (C : I → Set (Set ℕ))
     have hiff : E ∈ L x ↔ E ∈ L y := he' _ he hE
     exact hd.elim (fun h ↦ h.2 (hiff.mp h.1)) (fun h ↦ h.1 (hiff.mpr h.2))
   apply hb
-  refine (Cardinal.mk_le_of_injective (e.injective.comp hinj)).trans ?_
-  simp only [mk_set, mk_eq_aleph0, two_power_aleph0, Std.le_refl]
+  simpa only [lift_uzero, mk_set_nat, lift_continuum] using
+    lift_mk_le_lift_mk_of_injective (e.injective.comp hinj)
 
 /-- The topological conclusion in the Cohen model. -/
-theorem containsBetaNat (h : Hypothesis) {X : Type} [TopologicalSpace X]
+theorem containsBetaNat (h : Hypothesis) {X : Type*} [TopologicalSpace X]
     [CompactSpace X] [T2Space X] [SeparableSpace X]
     (hb : ¬ CardinalityAtMostContinuum X) : ContainsBetaNat X := by
   classical
