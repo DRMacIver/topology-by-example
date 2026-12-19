@@ -1734,6 +1734,23 @@ cardinality, either σ-compactness or k-Rothberger suffices for Rothberger.
 also upgrades strategic Menger to strategic Rothberger at this cardinality under
 countable paracompactness or in collectionwise Hausdorff D-spaces.
 
+## Homology ranks and Euler characteristic
+
+The [four implications](aspherical-abelian-ranks.txt) remove
+143,373,847,325,358,969 assignments, reducing the full ZFC count from
+3,279,982,300,230,210,760 to 3,136,608,452,904,851,791. This is a gain of
+0.064483 effective bits. All 67,860 maximum cubes of dimension 40 on this
+branch survive.
+
+For aspherical spaces, [odd homology](../../content/theorems/aspherical-odd-homology-detects-torsion.md)
+detects torsion in finitely generated abelian fundamental groups. In the
+path connected case, [binomial ranks](../../content/theorems/aspherical-abelian-binomial-cycles.md)
+also give finite generation of total homology for torsion-free groups and
+vanishing Euler characteristic for infinite groups. Separately, the
+[trace argument for H-spaces](../../content/theorems/path-connected-h-space-fg-homology-euler-zero.md)
+applies with finitely generated total homology and a nonzero positive
+rational homology group.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1799,6 +1816,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choq
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compression.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-homology.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compact-tuples.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-ranks.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

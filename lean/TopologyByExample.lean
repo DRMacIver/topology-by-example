@@ -1094,10 +1094,14 @@ public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.AbelianClopens
 public import TopologyByExample.Theorems.AbelianCoinvariants
 public import TopologyByExample.Theorems.AbelianCoverHomology
+public import TopologyByExample.Theorems.AbelianCoverRanks
 public import TopologyByExample.Theorems.AdaptiveSelections
 public import TopologyByExample.Theorems.AdaptiveTargetCovers
 public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.AlphaNetworkLimits
+public import TopologyByExample.Theorems.AsphericalBettiNumbers
+public import TopologyByExample.Theorems.AsphericalBinomialCycles
+public import TopologyByExample.Theorems.AsphericalOddHomology
 public import TopologyByExample.Theorems.BaireNetwork
 public import TopologyByExample.Theorems.ChoquetCompactRegions
 public import TopologyByExample.Theorems.ChoquetPiRegions
@@ -1139,6 +1143,7 @@ public import TopologyByExample.Theorems.CutPointPaths
 public import TopologyByExample.Theorems.CutPointRegular
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
+public import TopologyByExample.Theorems.CyclicRetractHomology
 public import TopologyByExample.Theorems.DensityBelowMeasurable
 public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.DimensionCardinality
@@ -1151,6 +1156,7 @@ public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.GDeltaRadial
 public import TopologyByExample.Theorems.GenericCovers
+public import TopologyByExample.Theorems.HSpaceEulerCharacteristic
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
