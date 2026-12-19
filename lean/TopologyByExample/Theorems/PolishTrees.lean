@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PolishTreesAvoidance
+public import TopologyByExample.Theorems.PolishTreesAvoidance
 public import TopologyByExample.Theorems.ArcDimension
 public import TopologyByExample.Theorems.ArcDispersion
 import TopologyByExample.Theorems.ArcPathTools

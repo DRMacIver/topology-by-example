@@ -17,11 +17,11 @@ priority claims.
 | 8 | Finite graph recognition | [Marked circles and finite rank over one ring](graph-rank.md) |
 | 9 | Groups with an essential loop | [Sections with first countable fibres](sections.md) |
 | 10 | Cardinalities of arc-connected spaces | [80, closure under arcs](arc-hulls.md), [spectrum and proof audit](80-arc-spectrum.md) |
-| 11 | Polish trees | Investigate the weaker hypotheses, #1204 merged in 844b076b1 |
+| 11 | Polish trees | [81, paths avoiding a prescribed set](81-polish-trees.md), #1204 merged in 844b076b1 |
 | 12 | A coherent gap and group embeddings | [82, paired tests and filters](82-gap.md) |
 | 13 | Functionally countable deleted squares | Extract the common matching lemma and both applications |
 | 14 | Miller's hierarchy | Separate the ordinal sum argument from the finite-height examples |
-| 15 | Complementary topologies | Prove optimality of the family size |
+| 15 | Complementary topologies | [85, traces, trees and countable powers](85-complements.md) |
 | 16 | Scattered quotients | Trace the reflection argument through both collapses |
 | 17 | Paths in perfectly normal continua | Opposite implications for prescribed sphere fibres |
 | 18 | Homogeneous spaces with a cut point | Apply the order representation to point stabilisers |

@@ -2694,6 +2694,12 @@ public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesOperators2
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesSphereRP2
+public import TopologyByExample.Theorems.PolishTrees
+public import TopologyByExample.Theorems.PolishTreesAvoidance
+public import TopologyByExample.Theorems.PolishTreesClosed
+public import TopologyByExample.Theorems.PolishTreesCuts
+public import TopologyByExample.Theorems.PolishTreesNetwork
+public import TopologyByExample.Theorems.PolishTreesPatches
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Theorems.PrefixEscape

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PolishTreesCuts
+public import TopologyByExample.Theorems.PolishTreesCuts
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 import TopologyByExample.Theorems.SparseTwin007
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas

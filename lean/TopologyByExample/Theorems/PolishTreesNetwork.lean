@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PolishTreesClosed
-public import TopologyByExample.Wip.PolishTreesPatches
+public import TopologyByExample.Theorems.PolishTreesClosed
+public import TopologyByExample.Theorems.PolishTreesPatches
 public import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.Baire.CompleteMetrizable
 
