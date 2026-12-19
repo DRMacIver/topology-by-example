@@ -1058,6 +1058,33 @@ impl<'a> ProverState<'a> {
             }
         }
 
+        // No surjection from the empty space reaches a nonempty target.
+        if let Atom::Surjects { source, target, quals } = atom {
+            if !positive && *quals == MapQuals::CONTINUOUS
+                && matches!(source, SpaceExpr::Named { .. })
+                && render_space_lean(source, self.kb) == "Empty"
+            {
+                let nonempty = Formula::Not(Box::new(Formula::Atom(Atom::Prop {
+                    prop: "empty-space-property".to_string(),
+                    space: target.clone(),
+                })));
+                if self.kb.prop_idx.contains_key("empty-space-property") {
+                    if let Some(proof) = self.prove_qf_by_dpll(env, &nonempty) {
+                        let ty = render_space_lean(target, self.kb);
+                        return Some(ProofNode::WithLemmas {
+                            lemmas: vec![LocalLemma { formula: nonempty, is_class: false, proof }],
+                            body: Box::new(ProofNode::DirectAtom {
+                                atom: format!("~({atom})"),
+                                english: "The image of the empty space is empty.".into(),
+                                lean_term: format!("by\nrintro ⟨f, _, hs⟩\nhave : IsEmpty ({ty}) := ⟨fun y ↦ isEmptyElim (hs y).choose⟩\ncontradiction"),
+                                imports: vec![], cited_theorems: vec![], cited_spaces: vec![],
+                            }),
+                        });
+                    }
+                }
+            }
+        }
+
         // 1. Direct witness rules for positive relations & family membership!
         if positive {
             match atom {

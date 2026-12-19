@@ -2002,6 +2002,9 @@ fn cardinal_bridge_lean_lines(
                 out.push(format!(
                     "have _cb{k2} := TopologyByExample.Cardinals.aleph0_le_{func} ({sp_lean})"
                 ));
+                out.push(format!(
+                    "have _countable{k2} := @Cardinal.lt_aleph_one_iff (TopologyByExample.Cardinals.{func} ({sp_lean}))"
+                ));
             }
         }
         _ => {}

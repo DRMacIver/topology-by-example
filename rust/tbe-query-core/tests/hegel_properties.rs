@@ -702,3 +702,17 @@ fn disconnected_witness_with_paths_compiles() {
     };
     verify_lean(&proof.lean, query);
 }
+
+#[test]
+fn strict_weight_bound_and_empty_source_compile() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let universal = "exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) < aleph_1) -> embeds(y, x)))";
+    let result = engine.run(universal, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::Yes { .. }), "{result:?}");
+    verify_result_lean(&result, universal);
+    let surjection = "forall(x, forall(y, (~totally-disconnected(x) | (surjects(y, x) | ~discrete(x)))))";
+    let result = engine.run(surjection, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::No { .. }), "{result:?}");
+    verify_result_lean(&result, surjection);
+}
