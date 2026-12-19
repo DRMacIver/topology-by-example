@@ -50,7 +50,7 @@ structure Row where
   sel : ℕ → Options
 
 /-- The combinatorial data for a fan with countably many limit points. -/
-structure System where
+structure Supports where
   /-- Supports indexed by countable ordinals. -/
   A : I → Set I
   /-- Their colours. -/
@@ -64,6 +64,9 @@ structure System where
   /-- A countable set avoiding the high colours is finitely covered up to finitely many points. -/
   bounded : ∀ B : Set I, B.Countable → ∀ n : ℕ,
     (∀ i, n < t i → (B ∩ A i).Finite) → ∃ F : Finset I, (B \ ⋃ i ∈ F, A i).Finite
+
+/-- Supports equipped with simultaneous finite selections. -/
+structure System extends Supports where
   /-- Finite selections avoiding the supports can be made simultaneously. -/
   choose : ∀ U : ℕ → Set (Set I), (∀ m, ∀ s ∈ U m, s.Countable) →
     (∀ m (F : Finset I), ∃ v : Options, (↑v : Set (Set I)) ⊆ U m ∧

@@ -1649,6 +1649,12 @@ public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup
 public import TopologyByExample.Spaces.SigmaProductCantorCube
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineContinuumNetwork
+public import TopologyByExample.Spaces.SingleChoice
+public import TopologyByExample.Spaces.SingleFan
+public import TopologyByExample.Spaces.SingleFusion
+public import TopologyByExample.Spaces.SingleLadder
+public import TopologyByExample.Spaces.SingleRecursion
+public import TopologyByExample.Spaces.SingleSupports
 public import TopologyByExample.Spaces.SlalomChain
 public import TopologyByExample.Spaces.SlalomCompactum
 public import TopologyByExample.Spaces.SmallDenseCube

@@ -130,8 +130,8 @@ private theorem bounded (o : Oracle) (B : Set I) (hc : B.Countable) (n : ℕ)
 /-- Diamond gives a system of almost disjoint coloured supports with simultaneous choices. -/
 theorem exists_system (h : Diamond) : Nonempty System := by
   obtain ⟨o⟩ := exists_oracle h
-  refine ⟨⟨support o, fun i ↦ (rows o i).t,
-    fun i ↦ (to_countable (Iio i)).mono (valid o i).below, ?_, unbounded o, bounded o, ?_⟩⟩
+  refine ⟨⟨⟨support o, fun i ↦ (rows o i).t,
+    fun i ↦ (to_countable (Iio i)).mono (valid o i).below, ?_, unbounded o, bounded o⟩, ?_⟩⟩
   · intro i j hne
     rcases lt_or_gt_of_ne hne with hlt | hlt
     · rw [inter_comm]
@@ -144,6 +144,6 @@ theorem exists_system (h : Diamond) : Nonempty System := by
   exact ⟨(rows o a).sel, fun m ↦ (hsub m).trans (hv m), persist hgood⟩
 
 /-- A coloured ladder fan chosen under diamond. -/
-abbrev Space (h : Diamond) := Fan (Classical.choice (exists_system h))
+abbrev Space (h : Diamond) := Fan (Classical.choice (exists_system h)).toSupports
 
 end TopologyByExample.Coloured
