@@ -730,6 +730,42 @@ assignments. There are **27,000** remaining maxima of dimension 41.
 | Union of the original maxima | 4,614,444,143,345,664 | 4,446,186,249,388,032 | 3.65% |
 | Full profiles before operator reductions | 10,964,656,747,828,838,647 | 10,864,985,237,907,423,839 | 0.91% |
 
+## Finite dimension and torsion
+
+Suppose a locally path connected, semilocally simply connected
+aspherical space has finite covering dimension. If every singular
+simplex has image with compact closure, the
+[fundamental group is torsion-free](../../content/theorems/aspherical-compact-simplex-closures-torsion.md).
+The [covering argument](../../content/theorems/acyclic-covering-dimension-torsion.md)
+only needs an acyclic total space. A finite cyclic subgroup would
+give chains in all degrees with alternating boundary equations.
+After subdivision a cover of bounded multiplicity forces the images
+of these chains in the periodic resolution to terminate, contradicting
+the augmentation of the initial vertex.
+
+The fifteen specialisations use three direct compactness criteria
+and six sources of closed specialisations paired with two separation
+properties. They affect 19,800 of the 27,000 maximum cubes. In the
+remaining 7,200, local path connectedness is fixed false in 3,240
+and the compactness criteria are unavailable in the other 3,960.
+
+The [saved cube](cube-3c25c8c1e.json) is in this second group. It fixes
+the Baire property and denies density at most the continuum. The
+[density bound](../../content/theorems/baire-countable-dimension-pi-character-density.md)
+therefore rules out the conjunction of countable dimension, countable
+π-character and the countable chain condition. This leaves $7/8$, or
+**1,924,145,348,608** assignments, the strongest cut in this batch.
+
+Together the [sixteen implications](dimension-and-torsion.txt) lower the
+dimension inside 20,760 of the original cubes from 41 to 40. They leave
+**6,240** maximum cubes of dimension 41 intact. No fixed background is
+eliminated and no individual cube loses half its assignments.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 3,064,235,827,396,608 | 2,868,923,489,845,248 | 6.37% |
+| Full profiles before operator reductions | 10,864,985,237,907,423,839 | 10,683,493,849,722,381,817 | 1.67% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -755,6 +791,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fixe
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/spread-and-quotients.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-refinements.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-extent.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-and-torsion.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

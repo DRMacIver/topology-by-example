@@ -1,0 +1,16 @@
+baire-countable-dimension-pi-character-density
+finite-dimension-torsion-collectionwise-hausdorff-countable-dimension
+finite-dimension-torsion-collectionwise-hausdorff-finite-orbits
+finite-dimension-torsion-collectionwise-hausdorff-fixed-point
+finite-dimension-torsion-collectionwise-hausdorff-meta-lindelof
+finite-dimension-torsion-collectionwise-hausdorff-submetacompact
+finite-dimension-torsion-collectionwise-hausdorff-van-douwen
+finite-dimension-torsion-locally-relatively-compact
+finite-dimension-torsion-pseudonormal-countable-dimension
+finite-dimension-torsion-pseudonormal-finite-orbits
+finite-dimension-torsion-pseudonormal-fixed-point
+finite-dimension-torsion-pseudonormal-meta-lindelof
+finite-dimension-torsion-pseudonormal-submetacompact
+finite-dimension-torsion-pseudonormal-van-douwen
+finite-dimension-torsion-r1
+finite-dimension-torsion-weak-hausdorff
