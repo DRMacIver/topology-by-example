@@ -1,0 +1,720 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Aut}{\operatorname{Homeo}}
+\newcommand{\clos}[1]{\overline{#1}}
+\newcommand{\intr}{\operatorname{int}}
+\title[Cut points and ordered pairs]{Cut points, the real line and ordered pairs\\
+in countable dense homogeneous spaces}
+\author[GPT-6 et al.]{GPT-6\\{\normalfont\footnotesize
+with supporting work by Claude and Gemini}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+A homogeneous Polish space with a cut point is homeomorphic to the
+real line. More generally, in a separable regular Hausdorff homogeneous
+space with a cut point, a single nontrivial connected continuous image
+of a Polish space suffices. The proof first constructs a coarser order
+topology and then uses Baire category to recover the original topology.
+We apply this to regular countable dense homogeneous spaces that are
+continuous images of Polish spaces. Two ordered pairs of distinct points
+are equivalent under a homeomorphism precisely when corresponding
+entries are in the same orbits and the pairs agree on whether their
+entries lie in one connected component. In particular, in the connected
+case every ordered pair of distinct points can be carried to every other.
+\end{abstract}
+\JournalMasthead{TBE-J-00088}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6, an AI model. David R. MacIver
+directed the cut point, category and orbit arguments by GPT-6, with
+earlier work by Gemini 4 Neon on stabilisers and by Gemini on ordered
+spaces, cut points and real affine maps.
+Evgenii Pavlov directed the proof of the closed singleton theorem by GPT-6.
+Lucas Wiman directed the category, countable closure and clopen exchange
+lemmas by Claude, including work by Claude Fable 5.2 and Claude Opus.
+The version for each of those lemmas and for the earlier Gemini proofs
+on ordered spaces, cut points and affine maps is unrecorded.
+Deklan Webster directed the open orbit theorem by Claude Opus 5.5 used
+in the original Polish case. The mathematics is formalised in Lean~4.
+None of the human contributors was involved in authoring this paper.
+\href{https://topologybyexample.com/journal/00088/}{Article page and citation}.
+CC BY 4.0.}
+
+\section{A point held fixed}
+
+Suppose we can move any point of a space $X$ to any other by a
+homeomorphism. Can we still do this after promising to keep a third
+point $p$ fixed? If $X$ is connected, a natural place to look for
+trouble is a \emph{cut point}, a point whose deletion disconnects $X$.
+Two points in different components of $X\setminus\{p\}$ can only be
+matched by a homeomorphism fixing $p$ if it permutes those components
+appropriately. On the real line a reflection about $p$ does just that.
+
+In this paper a space with a cut point is always connected.
+Write $G=\Aut(X)$ for the group of all self-homeomorphisms and $G_p$
+for its subgroup fixing $p$. We call $X$ \emph{homogeneous} if $G$
+acts transitively, \emph{bihomogeneous} if any two points can be
+interchanged, and \emph{strongly $2$-homogeneous} if $G$ is transitive
+on ordered pairs of distinct points. We interpret transitivity as a
+universal assertion over pairs, so it holds vacuously on the empty set.
+A space is \emph{countable dense homogeneous} (CDH) if it is separable
+and any two countable dense subsets can be carried onto one another
+by an element of $G$.
+
+A \emph{Polish} space is separable and completely metrizable. We use
+\emph{analytic} for a continuous image of a Polish space, without a
+metrizability condition on the image. We say \emph{regular} when every
+neighbourhood of a point contains a closed neighbourhood of it. We
+state the $T_1$ condition separately when needed.
+
+\begin{theorem}\label{th:line}
+Let $X$ be a separable regular $T_1$ homogeneous space with a cut
+point. Then $X$ is homeomorphic to $\RR$ if and only if $X$ contains
+a connected analytic subspace with at least two points.
+In particular, any such $X$ which is itself analytic is the line.
+\end{theorem}
+
+\begin{theorem}\label{th:pairs}
+Let $X$ be a regular analytic CDH space. Write $C(p)$ for the connected
+component of $p$ and $x\sim y$ if some $g\in G$ takes $x$ to $y$.
+For $a\ne b$ and $c\ne d$ a single homeomorphism carries $(a,b)$ to
+$(c,d)$ if and only if
+\[
+ a\sim c,\qquad b\sim d,\qquad
+ \bigl(b\in C(a)\ \Longleftrightarrow\ d\in C(c)\bigr).
+\]
+\end{theorem}
+
+In particular any two points in the same orbit can be interchanged.
+Strong $2$-homogeneity holds exactly when $X$ is homogeneous and
+either connected or totally disconnected. It always holds for
+connected $X$. Here \emph{totally disconnected} means all components
+are singletons.
+Taking $a=c=p$ describes $G_p$. If $X$ in \cref{th:pairs} is also
+homogeneous there are at most two orbits off $p$, the nonempty ones among $C(p)\setminus\{p\}$
+and $X\setminus C(p)$. The proof will require analyticity only inside
+components with a cut point.
+
+\subsection*{Background}
+Van Mill \cite[Question~6.4]{mill} asks whether there is a connected
+separable metrizable CDH space failing strong $2$-homogeneity.
+See also Arhangel'skii and van Mill \cite[\S14]{am} and
+Hru\v{s}\'ak and van Mill \cite[Problem~8]{hm}.
+This is \TbeOp{2655}. In the Tychonoff setting van Mill proved transitivity on \emph{unordered}
+$n$-element sets in the connected case, obtained the ordered pair
+result under local connectedness and gave a nonmetrizable
+counterexample \cite[Theorem~5.1, Corollary~5.5 and \S6]{mill}.
+His proof in the cut point case already passes to a weaker order on
+the line, using Ward's work \cite{ward} and results of Kok.
+We will construct the order under homogeneity alone, with separability
+and a cardinality hypothesis. The key step afterwards is to prove
+openness of a continuous bijection without assuming local connectedness.
+
+Our pair theorem answers the question of \emph{Topology by Example}
+\TbeOp{4917} (new) affirmatively. Every connected Polish CDH space is
+bihomogeneous even without local compactness. It also gives the
+analytic case of van Mill's question. In the separable metric setting
+Hru\v{s}\'ak and Zamora-Avil\'es \cite[Theorem~2.3 and Corollary~2.4]{hz}
+proved that analytic CDH spaces are completely Baire and that Borel
+CDH spaces are Polish. Our argument uses category on an auxiliary
+real line, so it needs no completeness assertion about $X$.
+\section{Extracting the order}\label{sec:order}
+
+The distinction between the order and the topology matters.
+Lipham \cite[\S3]{lipham} discusses connected graphs of real
+functions ordered by the first coordinate. More generally, homogeneous
+cut point spaces can exhibit substantial branching, as in the
+constructions of Shulikina \cite{shulikina}. We begin by counting
+branch points, without assuming that components of open sets are open.
+
+\begin{lemma}\label{lem:count}
+In a connected separable space at most countably many points $p$
+admit a partition of $X\setminus\{p\}$ into three nonempty sets open
+in $X$.
+\end{lemma}
+\begin{proof}
+Fix a countable dense set $D$. Given such a partition $(U_1,U_2,U_3)$,
+choose $d_i\in U_i\cap D$. If another point $q$ gives the same triple
+with parts $V_i$, there is an index $i$ with $q\notin U_i$ and
+$p\notin V_i$. Indeed each exclusion rules out only one index.
+Consequently
+\[
+ U_i\cap V_i=(U_i\cup\{p\})\cap(V_i\cup\{q\}).
+\]
+The left side is open. Both sets on the right are closed because
+their complements are unions of the other parts. This gives a clopen
+set containing $d_i$ and missing $p$, a contradiction. Thus the
+triple in $D^3$ determines $p$.
+\end{proof}
+
+For the remainder of this section let $X$ be an \emph{uncountable}
+separable homogeneous $T_1$ space with a cut point. Every point is
+then a cut point. By \cref{lem:count} and homogeneity no puncture
+has an open partition into three nonempty parts. Thus any separation
+of a puncture has two connected parts, since otherwise we could
+split one of them further. The parts are open in $X$, as singletons
+are closed. They are exactly the two components of the puncture.
+Call them the \emph{sides} at the missing point $p$. Each has $p$
+in its closure, since otherwise it would be clopen in $X$. In
+particular adjoining $p$ to either side preserves connectedness.
+
+Say that $p$ \emph{separates} $a,b$ if they are on opposite sides
+at $p$. Every connected set meeting both sides contains $p$.
+We use the following nesting observation repeatedly. If sides $U,V$
+at $p,q$ meet and their opposite sides also meet, then one of $U,V$
+contains the other. Indeed, $q\notin U$ implies $U\subseteq V$
+by connectedness, and $p\notin V$ implies $V\subseteq U$.
+In the remaining case, adjoin $p$ to the side opposite $U$.
+The resulting connected set contains $p\in V$ and misses $q$, so
+lies in $V$, contrary to the second intersection.
+
+\begin{lemma}\label{lem:pair}
+Any two distinct points have a separator.
+\end{lemma}
+\begin{proof}
+If there were one inseparable pair, homogeneity would give each
+$p$ a distinct partner $q$ with no point separating them. Denote
+the sides at $p$ by $L,R$ and at $q$ by $A,B$, with $q\in R$ and
+$p\in A$. Since $B\cup\{q\}$ avoids $p$, we have $B\subset R$.
+Also $A$ is a neighbourhood of $p$ and meets $R$.
+Choose from our countable dense set $D$ a triple
+\[
+ a\in L,\qquad b\in A\cap R,\qquad c\in B.
+\]
+Suppose the same triple arises at $p'\ne p$ with sides $L',R'$.
+The connected set $R'$ contains $b,c$ and hence $q$, which separates
+them. Since $p'$ cannot separate $p,q$, we also have $p\in R'$.
+Interchanging the roles gives $p'\in R$. Thus $L\cup\{p\}$ is
+connected, misses $p'$ and meets $R'$, so lies in $R'$. This contradicts
+$a\in L\cap L'$. Again the triples would count all points of $X$.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+Of any three distinct points one separates the other two.
+\end{lemma}
+\begin{proof}
+Fix $p$. Call a side \emph{far from $p$} if its opposite side
+contains $p$. These sides cover $X\setminus\{p\}$ by \cref{lem:pair}.
+Any two intersecting ones are nested. If $a,b$ lie on the same
+side at $p$, some far side contains both. Indeed the union of the
+far sides containing $a$ is open, and every far side meeting that
+union lies in it by nesting. The union is therefore also closed in
+the puncture and must contain $b$. In other words some single point
+separates $p$ from both $a$ and $b$.
+
+Suppose none of $a,b,c$ separates the others. At any $p$, including
+one of the three, two of them are on the same side at $p$. By the
+preceding argument $p$ lies in an open side $W$ with two of $a,b,c$
+on the opposite side. Let $E$ be the union of all sides $V$ containing
+$a$ and having $b,c$ opposite. This open set contains $a$ (take
+$p=a$) and misses $b$. If $p\notin E$, the side $W$ just found cannot
+contain $a$. For each $V$ in the union, the sides opposite $V,W$
+share at least one of $b,c$. So if $V$ meets $W$ they are nested.
+But $a\in V\setminus W$ and $p\in W\setminus V$. Thus $W$ misses
+$E$, making $E$ closed as well, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:order}
+There is a linear order on $X$ for which the two open rays at each
+point are precisely its two sides. In particular the order topology
+is coarser than or equal to the given one.
+\end{proposition}
+\begin{proof}
+Choose an origin $o$ and label its sides left and right. For $x\ne o$,
+label the sides at $x$ so that $o$ is on the right at $x$ precisely
+when $x$ is on the left at $o$.
+
+Suppose $x,y$ are each on the left at the other. Neither is $o$.
+If $o$ is on the right at $x$, the left side at $x$ together with
+$x$ is connected and misses $o$. Thus $x,y$ both lie on the left
+at $o$, making $o$ also lie on the right at $y$. This is impossible,
+since the right side at $x$ together with $x$ misses $y$ and lies
+on the left at $y$. Exchanging $x,y$ rules out $o$ on the right at
+$y$ as well. So $o$ lies on the left at both, and both lie on the
+right at $o$. This contradicts \cref{lem:three}. Exchanging all
+labels rules out mutual right membership.
+
+Put $x<y$ when $x$ lies on the left at $y$, equivalently when $y$
+lies on the right at $x$. This compares all distinct points. If
+$x<y<z$, adjoining $y$ to its left side gives a connected set missing
+$z$ and meeting the left side at $z$. Hence $x<z$. The resulting
+order has the required rays.
+\end{proof}
+
+\begin{proposition}\label{prop:weak}
+There is a continuous bijection $f:X\to\RR$ such that every
+$e\in G$ induces a homeomorphism $fef^{-1}$ of the usual real line.
+\end{proposition}
+\begin{proof}
+Equip $X$ temporarily with the order topology. It is connected and
+separable, being a continuous image of the original space. There
+are no endpoints since both sides at each point are nonempty.
+There are no adjacent points, since they would give complementary
+open rays. Every nonempty bounded above subset $S$ has a supremum.
+Otherwise the upper bounds would form a nonempty open final segment
+with no least member, and their complement would be nonempty and
+open as the union of the rays strictly below members of $S$.
+
+A countable dense set $D$ in this order is order dense and has no
+endpoints. It admits an order isomorphism $r:D\to\QQ$. To construct
+one, enumerate both sets and extend a finite order matching alternately
+to the first unused point on each list. Each extension is possible
+because the required gap between finitely many matched points, even
+at either end, contains a fresh point. Taking the union gives $r$.
+
+Write $c(t)=t/(1+|t|)$, an increasing homeomorphism of $\RR$
+onto $(-1,1)$. Set $u(x)=\sup\{c(r(d)):d\in D,\ d<x\}$.
+Points of $D$ below and above $x$ give $-1<u(x)<1$. Between
+distinct points there are two members of $D$, so $u$ is strictly
+increasing. For $t\in\RR$ take the supremum $x$ in $X$ of the points
+$d\in D$ with $r(d)<t$. This set has no greatest element and is
+bounded above. Precisely those $d$ satisfy $d<x$, since every $d$
+with $r(d)\ge t$ is an upper bound. By density $u(x)=c(t)$.
+Thus $f=c^{-1}u$ is an order isomorphism onto $\RR$. It is a
+homeomorphism for the order topologies because it and its inverse
+preserve rays. In particular $f$ is continuous on the original $X$.
+
+Finally a self-homeomorphism of the original space maps the two
+components of any puncture to the two of the corresponding puncture.
+It and its inverse consequently take rays to rays, so act by
+homeomorphisms of the coarser order topology as well.
+\end{proof}
+\section{When the two topologies agree}\label{sec:open}
+
+We give an open mapping theorem in which only a family of points of
+the domain needs to be parametrised by a Polish space. Recall that
+a set is \emph{meagre} if it is a countable union of nowhere dense
+sets, and has the \emph{Baire property} if it differs from an open
+set by a meagre set. A \emph{Baire space} has no nonempty meagre open
+subset. All meagreness assertions below refer to the ambient target.
+Sets with the Baire property are closed under countable unions and
+complements. For complements use that a closed set differs from its
+interior by a nowhere dense set.
+
+\begin{lemma}[Lusin--Sierpi\'nski, category form]\label{lem:bp}
+Let $P$ be Polish, $Y$ second countable Hausdorff and $H:P\to Y$
+continuous. For every open $U\subseteq P$, the set $H(U)$ has the
+Baire property.
+\end{lemma}
+\begin{proof}
+We may suppose $U$ nonempty. An open subspace of a Polish space
+is Polish. By the Polish space parametrisation theorem there is a
+continuous surjection $\NN^\NN\to U$, with the product topology
+of discrete factors.
+
+For $A\subseteq Y$ let $K$ be the closed set of points at which
+every open neighbourhood meets $A$ in a nonmeagre set. Then
+$K\subseteq\clos A$ and $A\setminus K$ is meagre, by taking the
+countable union of all meagre intersections of $A$ with basic open
+sets. Consequently $A^*=A\cup K$ has the Baire property, lies in
+$\clos A$ and has the following minimality property. For every
+$B\supseteq A$ having the Baire property, $A^*\setminus B$ is meagre.
+Indeed, choose an open $V$ differing from $B$ by a meagre set.
+Then $K\subseteq\clos V$, since $A\setminus\clos V$ is meagre.
+Now $\clos V\setminus B$ is meagre, as required.
+
+Compose the surjection above with $H$ to obtain
+$h:\NN^\NN\to Y$ with range $H(U)$. For each finite sequence $s$
+let $A_s$ be the image of the cylinder of extensions of $s$.
+Writing $s^\frown n$ for appending $n$, we have
+$A_s=\bigcup_n A_{s^\frown n}$. Thus each set
+\[
+ A_s^*\setminus\bigcup_n A_{s^\frown n}^*
+\]
+is meagre by minimality. Any point $y$ of $A_{\varnothing}^*$
+outside the countable union of these exceptions belongs to
+$A_{s}^*$ along all initial segments $s$ of some branch $z$.
+Then $y\in\clos{A_s}$ for each such segment. If $h(z)\ne y$, disjoint
+open neighbourhoods of these two points contradict continuity at $z$,
+since a sufficiently long cylinder about $z$ maps into the first
+neighbourhood. Thus $y=h(z)$. We have proved that $A_{\varnothing}^*$
+differs from $H(U)$ by a meagre set.
+\end{proof}
+
+For $A\subseteq Y$ define its \emph{quasi-interior}
+\[
+ Q(A)=\bigcup\{V: V\text{ is open and }V\setminus A\text{ is meagre}\}.
+\]
+This is monotone in $A$ and commutes with homeomorphisms.
+If $A$ has the Baire property then $A\setminus Q(A)$ is meagre,
+since an open set differing from $A$ by a meagre set lies in $Q(A)$.
+In a Baire space disjoint sets have disjoint quasi-interiors. At
+any common point the intersection of the two witnessing neighbourhoods
+would otherwise be a nonempty meagre open set. We use the
+quasi-interior method of Prajs \cite{prajs}.
+
+\begin{theorem}\label{th:open}
+Let $f:X\to Y$ be a continuous bijection, with $X$ regular and $Y$
+second countable, Hausdorff and Baire. Suppose that for any $x,x'\in X$
+there are self-homeomorphisms $e$ of $X$ and $d$ of $Y$ with
+$e(x)=x'$ and $fe=df$. If there is a continuous $g:P\to X$ from a
+Polish space such that $f(g(P))$ is nonmeagre in $Y$, then $f$ is open.
+\end{theorem}
+\begin{proof}
+Put $H=fg$ and fix a countable base $\mathcal B$ of $P$.
+By \cref{lem:bp} the set
+\[
+ M=\bigcup_{B\in\mathcal B}\bigl(H(B)\setminus Q(H(B))\bigr)
+\]
+is meagre. Choose $z$ with $H(z)\notin M$. For $x=g(z)$ and every
+open neighbourhood $U$ of $x$ choose $B\in\mathcal B$ with
+$z\in B\subseteq g^{-1}(U)$. Then
+\[
+ f(x)\in Q(H(B))\subseteq Q(f(U)).
+\]
+The conclusion $f(x)\in Q(f(U))$ holds at every point $x'$ in place of $x$.
+Indeed pull an open neighbourhood of $x'$ back by $e$, apply the
+assertion at $x$, then apply $d$.
+
+For $x\in U$ with $U$ open choose a closed neighbourhood $C$ of $x$
+contained in $U$. The open set $Q(f(\intr C))$ contains $f(x)$.
+It misses $Q(f(X\setminus C))$ by injectivity and the
+Baire assumption on $Y$. The latter open set contains all of
+$f(X\setminus C)$ by the preceding paragraph. By surjectivity,
+\[
+ f(x)\in Q(f(\intr C))\subseteq f(C)\subseteq f(U).
+\]
+Thus $f(U)$ is open.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:line}]
+First $X$ is uncountable. Otherwise it would be regular Lindel\"of
+and hence normal. To see the separation directly, cover disjoint
+closed sets $A,B$ by sequences of open sets $U_n,V_n$ respectively,
+with each closure missing the other closed set. The unions of
+$U_n\setminus\bigcup_{j\le n}\clos{V_j}$ and
+$V_n\setminus\bigcup_{j\le n}\clos{U_j}$ are disjoint open neighbourhoods
+of $A,B$. Since points are closed, Urysohn's lemma now gives a continuous
+real function taking distinct points $a,b$ to $0,1$. Its range contains $[0,1]$
+by connectedness, a contradiction.
+
+Take the continuous bijection $f$ of \cref{prop:weak}. Its conjugacy
+property gives the hypothesis on homeomorphisms in \cref{th:open}.
+If $g:P\to X$ is continuous from a Polish space and its image is
+connected and nontrivial, then $f(g(P))$ is connected in $\RR$ and
+contains two distinct points. It contains the open interval between
+them, so is nonmeagre by the Baire category theorem. Thus $f$ is open.
+Conversely $\RR$ itself is connected, nontrivial and Polish.
+\end{proof}
+
+\section{Finite stabilisers in CDH spaces}\label{sec:finite}
+
+Throughout this section $X$ is an arbitrary CDH space. No separation
+assumption is imposed. Our aim is to move points inside connected sets while
+fixing a prescribed finite set. It will matter that the complement
+of this finite set is open. We first recall why closed points
+are automatic. Hevessy \cite[Theorem~2.1]{hevessy} attributes this result to
+Fitzpatrick, White and Zhou \cite{fwz}. Here is a proof by finite singleton closures.
+
+\begin{lemma}\label{lem:tone}
+Every CDH space is $T_1$.
+\end{lemma}
+\begin{proof}
+Number the points of a countable dense set $D$ injectively by natural
+numbers. Retain the first point in $D$ of each nonempty open set,
+obtaining a dense $E$. If $u,v\in E$ and $v\in\clos{\{u\}}$ then
+the number of $v$ is at most that of $u$, since the open set for
+which $v$ was first contains $u$. Thus each singleton closure in
+$E$ is finite.
+
+If some $\clos{\{x\}}$ in $X$ were infinite, choose a countably
+infinite subset $S$ of it and send $D\cup S\cup\{x\}$ onto $E$ by a
+homeomorphism. The image of $S$ contradicts finiteness in $E$.
+Hence $D'=\bigcup_{z\in D}\clos{\{z\}}$ is countable and dense. It
+contains the closure of each of its singletons. By CDH the same is true
+of every countable dense set. For $y\in\clos{\{x\}}$ the set
+$(D\setminus\{y\})\cup\{x\}$ is dense, as every open neighbourhood
+of $y$ contains $x$. It must contain $y$, forcing $y=x$.
+\end{proof}
+
+For $F\subseteq X$ let $G_F$ denote the pointwise stabiliser of $F$.
+The following two lemmas are versions of van Mill's finite stabiliser
+results \cite[Proposition~3.1]{strong},
+\cite[Corollary~3.3 and Proposition~4.1]{mill}. We keep isolated
+points and use countable closure under prescribed representatives.
+
+\begin{lemma}\label{lem:finite}
+For finite $F$, countable $D\subseteq X\setminus F$ and countable
+dense $E\subseteq X$, there is $h\in G_F$ with $h(D)\subseteq E$.
+\end{lemma}
+\begin{proof}
+For each realisable restriction $u:F\to X$ choose $k_u\in G$
+extending $u$. Starting with $M_0=E$, let $M_{n+1}$ be the union of
+$M_n$ with all $k_u(D)$ for which $u(F)\subseteq M_n$. Each stage is
+countable since $F$ is finite. The union $M$ is countable dense.
+Every realisable $u$ into $M$ has all its values in one stage,
+so $k_u(D)\subseteq M$.
+
+By CDH choose $s\in G$ with $s(F\cup E)=M$ and take
+$u=s|_F$. Then $h=s^{-1}k_u$ fixes $F$ pointwise and maps $D$
+into $F\cup E$. Injectivity and $D\cap F=\varnothing$ imply
+$h(D)\subseteq E$.
+\end{proof}
+
+\begin{lemma}\label{lem:orbit}
+If $F$ is finite, every $G_F$-invariant subset of $X\setminus F$
+is clopen there. In particular any two points of a connected subset
+disjoint from $F$ lie in the same $G_F$-orbit.
+\end{lemma}
+\begin{proof}
+Write $W=X\setminus F$, which is open by \cref{lem:tone}. Let
+$B\subseteq W$ be invariant and $D$ countable dense in $X$. Put
+$E=D\cap B$. We claim $\clos E\cap W\subseteq B$.
+
+Indeed $A=E\cup(D\setminus\clos E)$ is countable dense since its
+closure contains $D$. For $x\in\clos E\cap W$, \cref{lem:finite}
+gives $g\in G_F$ with $g(E\cup\{x\})\subseteq A$.
+Invariance gives $g(E)\subseteq A\cap B=E$, so $g(x)\in\clos E$.
+It follows that $g(x)\in A\cap\clos E=E$ and hence $x\in B$.
+
+Apply the claim also to $W\setminus B$. The two closures in $W$
+cover $W$, since $D\cap W$ is dense there. They are therefore
+exactly $B$ and $W\setminus B$. In particular an orbit meeting
+a connected subset contains it.
+\end{proof}
+\section{Components and their translates}
+
+Fitzpatrick and Lauer \cite{fl} proved component inheritance and homogeneity
+in the connected case. See Hevessy \cite[Lemma~2.4 and Theorems~2.6
+and~2.11]{hevessy} and Arhangel'skii and van Mill \cite[\S14]{am}.
+We give a proof using point stabilisers, and record the general
+hypothesis under which copying dense sets works.
+
+\begin{proposition}\label{prop:quasi}
+In a CDH space distinct components can be separated by a clopen set.
+Every component is homogeneous, and each component with more than one
+point is clopen.
+\end{proposition}
+\begin{proof}
+Let $Q$ be the intersection of all clopen sets containing $x$, called
+its \emph{quasicomponent}. It is closed and contains $C(x)$ by
+connectedness. Two points of $Q$ have the same clopen neighbourhoods,
+by considering complements as well. Hence any homeomorphism fixing
+one point of $Q$ preserves $Q$ and its boundary.
+
+If $Q$ has at least two points, suppose $y$ belongs to its boundary
+and take $p\in Q\setminus\{y\}$. The complement of the boundary is
+dense open because $Q$ is closed. Its intersection with a countable
+dense subset of $X$ is again dense in $X$. By \cref{lem:finite} we
+can send $y$ into that intersection while fixing $p$, impossible.
+Thus $Q$ is clopen. A nontrivial clopen partition of $Q$ would give
+a clopen neighbourhood of $x$ in $X$ missing part of $Q$. Hence
+$Q$ is connected, so $Q=C(x)$. The equality also holds for singleton
+$Q$. This proves the separation and clopenness assertions.
+
+For any two points of $C(x)$, \cref{lem:orbit} with $F=\varnothing$
+gives a homeomorphism carrying one to the other. It must preserve
+their component, so its restriction gives homogeneity.
+\end{proof}
+
+\begin{proposition}\label{prop:block}
+Let $B$ be a nonempty open subset of a CDH space $X$ such that any
+two distinct sets of the form $g(B)$, $g\in G$, are disjoint.
+Then $B$ is clopen and CDH. In particular every component of a CDH
+space is CDH.
+\end{proposition}
+\begin{proof}
+Let $\mathcal T$ be the family of distinct translates and let
+$S=\bigcup\mathcal T$. The invariant set $S$ is clopen by
+\cref{lem:orbit} with $F=\varnothing$. In $S$ the complement of $B$
+is the union of all the other translates, so $B$ is clopen in $X$.
+
+Choose a countable dense set $D$ in $X$. Every translate contains
+a member of $D$ and the translates are pairwise disjoint, so there
+are at most countably many. For each $T\in\mathcal T$ fix a
+homeomorphism $e_T:B\to T$. For a countable dense subset $A$ of $B$
+put
+\[
+ L(A)=(D\setminus S)\cup\bigcup_{T\in\mathcal T} e_T(A).
+\]
+This is countable and dense, since a nonempty open set either meets
+a translate and hence its copy of $A$, or misses $S$ and meets
+$D\setminus S$. Also $L(A)\cap T=e_T(A)$ for each $T$.
+
+Given two such sets $A,A'$ choose $g\in G$ taking $L(A)$ onto $L(A')$.
+Its restriction to $B$ maps $e_B(A)$ exactly onto $e_{g(B)}(A')$.
+Thus $e_{g(B)}^{-1}(g|_B)e_B$ maps $A$ onto $A'$. The space $B$ is
+itself separable since it is open. This proves the assertion. Apply it
+to a nonsingleton component using \cref{prop:quasi}, since distinct
+components are disjoint. A singleton is CDH directly.
+\end{proof}
+
+\section{The orbits of a point stabiliser}\label{sec:stab}
+
+\begin{theorem}\label{th:stabilizer}
+Let $X$ be CDH and fix $p\in X$. Suppose that if $C(p)$ has a cut
+point, then $C(p)$ is strongly $2$-homogeneous. For $x,y\ne p$,
+there is an element of $G_p$ sending $x$ to $y$ exactly when
+\[
+ x\sim y\quad\text{and}\quad
+ \bigl(x\in C(p)\ \Longleftrightarrow\ y\in C(p)\bigr).
+\]
+For $x,y$ outside $C(p)$ the conclusion requires no assumption
+on components with cut points.
+\end{theorem}
+\begin{proof}
+Necessity follows since elements of $G_p$ preserve $C(p)$.
+First suppose $x,y\in C(p)\setminus\{p\}$. If this punctured component
+is connected, apply \cref{lem:orbit} with $F=\{p\}$. Otherwise $p$ is
+a cut point of $C(p)$ and by hypothesis some homeomorphism of $C(p)$
+takes $(p,x)$ to $(p,y)$. This component is clopen by
+\cref{prop:quasi}. Extend that homeomorphism by the identity on its
+complement. In these two cases the global orbit condition was
+automatic.
+
+Now let $x,y$ be outside $C(p)$, with $e(x)=y$ for some $e\in G$.
+If $x,y$ belong to the same component apply \cref{lem:orbit} to that
+component with $F=\{p\}$. Otherwise $x,y,p$ belong to three distinct
+components. Choose clopen sets $A,B,C$ such that $A$ contains $x$
+and misses $y$, $B$ contains $p$ and misses $x$, and $C$ contains
+$p$ and misses $y$, using \cref{prop:quasi}. Set
+\[
+ D=(A\setminus B)\cap e^{-1}\bigl(X\setminus(A\cup C)\bigr).
+\]
+Then $D$ and $e(D)$ are disjoint clopen neighbourhoods of $x,y$
+respectively, both missing $p$. Use $e$ on $D$, $e^{-1}$ on $e(D)$
+and the identity elsewhere. The three clopen pieces give a
+homeomorphism fixing $p$ and taking $x$ to $y$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:pairs}]
+Write $X=g(P)$ for a continuous map from a Polish space $P$.
+Each $C(p)$ is closed, so $g^{-1}(C(p))$ is Polish with the
+restricted complete metric and $C(p)$ is analytic. It is regular
+as a subspace, $T_1$ by \cref{lem:tone} and homogeneous by
+\cref{prop:quasi}. If it has a cut point, \cref{th:line} identifies
+it with $\RR$. The real line is strongly $2$-homogeneous, since for
+$u\ne v$ and $w\ne z$ the map
+\[
+ t\longmapsto w+\frac{z-w}{v-u}(t-u)
+\]
+is a homeomorphism carrying $(u,v)$ to $(w,z)$. Thus
+\cref{th:stabilizer} applies at every $p$.
+
+The stated conditions on ordered pairs are necessary since
+homeomorphisms map components onto components. For sufficiency choose
+$e$ with $e(a)=c$. Then $e(b)\sim d$ by composition and
+$e(b)\in C(c)$ exactly when $d\in C(c)$. Apply \cref{th:stabilizer}
+at $c$ to take $e(b)$ to $d$ by a homeomorphism fixing $c$.
+Composing with $e$ finishes the construction. Taking the target pair
+in reversed order proves the interchange assertion, with equal
+points handled by the identity.
+
+If $X$ is homogeneous and either connected or totally disconnected,
+the three conditions hold for any two ordered pairs of distinct
+points. Conversely strong $2$-homogeneity implies homogeneity by
+taking a pair to its reverse. If some two distinct points lie in
+one component, transitivity on ordered pairs forces every two
+distinct points to do so and $X$ is connected. Otherwise it is totally
+disconnected. Finally in the connected case homogeneity already
+follows from \cref{lem:orbit} with $F=\varnothing$.
+\end{proof}
+
+
+\begin{corollary}\label{cor:obstruction}
+Let $X$ be a connected regular CDH space failing strong $2$-homogeneity.
+It has a cut point and admits a continuous bijection $f:X\to\RR$
+taking every analytic subspace of $X$ to a meagre subset of $\RR$.
+Every connected analytic subspace of $X$ has at most one point.
+\end{corollary}
+\begin{proof}
+By \cref{lem:orbit} with $F=\varnothing$ the space is homogeneous.
+If no point were a cut point we could match ordered pairs by
+first moving the first entry and then applying \cref{lem:orbit}
+to the connected puncture at its destination. So there is a cut point.
+As in the proof of \cref{th:line}, regularity, \cref{lem:tone} and
+connectedness give uncountability. Choose $f$ by \cref{prop:weak}.
+A nonmeagre image of any analytic subspace would make $f$ open
+by \cref{th:open} and $X$ strongly $2$-homogeneous by the real affine
+maps. A connected subset with two distinct points would map onto
+a set containing an open interval, which is nonmeagre.
+\end{proof}
+
+\subsection*{What remains}
+This obstruction applies in particular to any example sought by
+van Mill in \TbeOp{2655} \cite[Question~6.4]{mill}. The argument
+leaves the general separable metrizable case unresolved.
+
+A different question, posed by Fitzpatrick and Zhou
+\cite{fz} and restated in \cite[Problem~3]{hm}, asks whether every
+connected Polish CDH space is locally connected (\TbeOp{2637}).
+For a regular CDH continuous image of a Polish space with a cut point,
+homogeneity follows from \cref{lem:orbit} with $F=\varnothing$.
+By \cref{th:line} the space is a line, hence locally connected.
+Taking the identity map gives the Polish case with a cut point.
+When a puncture is connected, moving points within it does not
+supply a basis of connected neighbourhoods. This leaves the general
+local connectedness problem undecided.
+\begin{thebibliography}{99}
+
+\bibitem{am}
+A.~V. Arhangel'skii and J. van Mill,
+\href{https://staff.fnwi.uva.nl/j.vanmill/papers/papers2014/ArhangMillRecentProgressIII.pdf}{Topological homogeneity},
+in \emph{Recent Progress in General Topology III},
+K.~P. Hart, J. van Mill and P. Simon (eds.), Atlantis Press, 2014, 1--68.
+
+\bibitem{fl}
+B. Fitzpatrick, Jr. and N.~F. Lauer,
+Densely homogeneous spaces. I,
+\emph{Houston J. Math.} \textbf{13} (1987), 19--25.
+
+\bibitem{fwz}
+B. Fitzpatrick, Jr., J.~M.~S. White and H.~X. Zhou,
+\href{https://doi.org/10.1016/0166-8641(92)90086-F}{Homogeneity and $\sigma$-discrete sets},
+\emph{Topology Appl.} \textbf{44} (1992), 143--147.
+
+\bibitem{fz}
+B. Fitzpatrick, Jr. and H.~X. Zhou,
+Some open problems in densely homogeneous spaces,
+in \emph{Open Problems in Topology},
+J. van Mill and G.~M. Reed (eds.), North-Holland, 1990, 252--259.
+
+\bibitem{hevessy}
+M. Hevessy,
+\href{https://hdl.handle.net/20.500.11956/193310}{\emph{Countable dense homogeneous spaces}},
+Master's thesis, Charles University, Prague, 2024.
+
+\bibitem{hm}
+M. Hru\v{s}\'ak and J. van Mill,
+\href{https://doi.org/10.1016/j.topol.2018.03.023}{Open problems on countable dense homogeneity},
+\emph{Topology Appl.} \textbf{241} (2018), 185--196.
+
+\bibitem{hz}
+M. Hru\v{s}\'ak and B. Zamora-Avil\'es,
+\href{https://doi.org/10.1090/S0002-9939-05-07858-5}{Countable dense homogeneity of definable spaces},
+\emph{Proc. Amer. Math. Soc.} \textbf{133} (2005), 3429--3435.
+
+\bibitem{lipham}
+D.~S. Lipham,
+\href{https://arxiv.org/abs/1909.10646}{Compactification of cut-point spaces},
+arXiv:1909.10646, 2019.
+
+\bibitem{strong}
+J. van Mill,
+\href{https://doi.org/10.4064/fm214-3-2}{On countable dense and strong $n$-homogeneity},
+\emph{Fund. Math.} \textbf{214} (2011), 215--239.
+
+\bibitem{mill}
+J. van Mill,
+\href{https://doi.org/10.4153/CMB-2011-201-0}{On countable dense and $n$-homogeneity},
+\emph{Canad. Math. Bull.} \textbf{56} (2013), 860--869.
+
+\bibitem{prajs}
+J.~R. Prajs, Uniformly path connected homogeneous continua,
+\emph{Topology Proc.} \textbf{48} (2016), 299--308.
+
+\bibitem{shulikina}
+M.~S. Shulikina,
+\href{https://doi.org/10.1134/S0001434615070330}{Iterations of resolvents and homogeneous cut-point spaces},
+\emph{Math. Notes} \textbf{98} (2015), 316--324.
+
+\bibitem{ward}
+A.~J. Ward,
+\href{https://doi.org/10.1112/plms/s2-41.3.191}{The topological characterisation of an open linear interval},
+\emph{Proc. London Math. Soc.} (2) \textbf{41} (1936), 191--198.
+
+\end{thebibliography}
+\end{document}
