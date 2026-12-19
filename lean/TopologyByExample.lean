@@ -925,6 +925,8 @@ public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.AlephOneWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
+public import TopologyByExample.Theorems.CutStabilizers
+public import TopologyByExample.Theorems.DisconnectedStabilizers
 public import TopologyByExample.Theorems.FreeGroupCovering
 public import TopologyByExample.Theorems.FreeLindelof
 public import TopologyByExample.Theorems.FreeLindelofReflection
@@ -2122,6 +2124,7 @@ public import TopologyByExample.Theorems.CompactCircleLocal
 public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
 public import TopologyByExample.Theorems.RationalProducts
+public import TopologyByExample.Theorems.SemiregularStabilizers
 public import TopologyByExample.Theorems.StrongLocalComponents
 public import TopologyByExample.Theorems.StrongLocalCones
 public import TopologyByExample.Theorems.StrongLocalConnected

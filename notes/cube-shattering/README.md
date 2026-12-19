@@ -1906,6 +1906,39 @@ to the other coordinates allowed by the old theory still has at least
 one extension. Exactly 3,352,729,118,831,726 have two. This large change
 measures how much freedom disappears from a newly introduced coordinate.
 
+## Point stabilizers, clopen sets and cut points
+
+At `601316c44`, all 67,140 maxima leave nontrivial point stabilizers
+free. The [twelve implications](point-stabilizers.txt) cut 15,120
+of them in two families.
+
+* In a disconnected space, a clopen set missing a point with trivial
+  stabilizer [meets each orbit at most once](../../content/theorems/trivial-stabilizer-clopen-orbit-intersection.md).
+  If the point’s orbit crosses the partition, the
+  [group has at most two elements](../../content/theorems/trivial-stabilizer-crossing-clopen.md).
+  This rules out a quarter of each of the 10,260 disconnected cubes.
+  In 1,620 of them we can also use finitely many orbits, bringing the
+  loss to three eighths, as in the [saved example](cube-601316c44.json).
+* In the 4,860 connected cubes allowing finitely many orbits, a cut
+  point and [torsion](../../content/theorems/torsion-cut-stabilizers.md)
+  suffice. For a [globally fixed cut point](../../content/theorems/fixed-cut-point-stabilizers.md)
+  we can patch maps across the cut. If it moves, torsion ensures
+  that one side misses its orbit and every homeomorphism moving
+  the cut point takes that side off itself. Further
+  restrictions for abelian groups include a
+  [semiregular case](../../content/theorems/semiregular-abelian-finite-orbits-cut.md)
+  which increases the loss in 2,025 cubes.
+
+No fixed background alone gives a contradiction here. Every affected
+cube retains a 40-dimensional face. The old union falls from
+4,413,285,055,070,208 to 4,065,321,736,470,528 assignments. The
+**52,020** intact maxima, still of dimension **41**, cover
+**3,045,217,712,209,920** distinct assignments. They all require
+connectedness and infinitely many orbits.
+
+The full ZFC count falls from 4,681,717,051,332,456,614 to
+4,136,116,633,152,692,212 (0.178761 effective bits).
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1979,6 +2012,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fini
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-choquet.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/hausdorff-layers-weight.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pointed-contractions.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/point-stabilizers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
