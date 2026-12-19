@@ -1252,8 +1252,14 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     return Markup(rendered.rstrip("\n"))
 
 
+#: an anchor :func:`fragment` leaves as it is (most are)
+_PLAIN_FRAGMENT = re.compile(r"[A-Za-z0-9._\-'~]*").fullmatch
+
+
 def fragment(anchor: str) -> str:
     """An anchor as a URL fragment (percent-encoding non-ASCII characters)."""
+    if _PLAIN_FRAGMENT(anchor):
+        return anchor
     return quote(anchor, safe="._-'~")
 
 

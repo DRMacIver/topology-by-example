@@ -14,6 +14,7 @@ import contextlib
 from concurrent.futures import Future, ThreadPoolExecutor
 import dataclasses
 import functools
+import itertools
 import json
 import math
 import os
@@ -910,6 +911,7 @@ class Site:
         self._resolve_lean_links()
         if not config.full_lean_pages:
             self._compact_lean_modules()
+        self._adopt_conditional_proofs()
         # Only a module's own page shows its proofs: each is read again when that page renders
         # (the native renderer keeps them, for it renders the module pages here).
         if NATIVE_LEAN_PAGES and self.lean_modules:
@@ -943,13 +945,21 @@ class Site:
         self.env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
         self.env.filters["notation_text"] = notation_text
 
+    def _memo_table(self, name: str) -> dict:
+        """The table ``name`` of what this process remembers of the finished model (as
+        :func:`_memo`'s: not pickled)."""
+        try:
+            return self.__dict__["_memos"][name]
+        except KeyError:
+            return self.__dict__.setdefault("_memos", {}).setdefault(name, {})
+
     @property
     def _cell_reasons(self) -> dict:
-        return self.__dict__.setdefault("_memos", {}).setdefault("cell_reason", {})
+        return self._memo_table("cell_reason")
 
     @property
     def _reasons(self) -> dict:
-        return self.__dict__.setdefault("_memos", {}).setdefault("reason", {})
+        return self._memo_table("reason")
 
     def __getstate__(self) -> dict:
         """For a page-rendering worker started without ``fork``: everything but the renderer and the
@@ -958,7 +968,8 @@ class Site:
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_memos",
-                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held"):
+                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held",
+                  "_proofs_aside", "_conditional_proofs"):
             state.pop(k, None)
         return state
 
@@ -1003,7 +1014,8 @@ class Site:
                 report = check_slice(full, s)
             self._results[sid] = report.results
             imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
-            views = [self._row_view(s, r, res, imp) for r, res in report.results.items()]
+            bits = self._impossible_bits(s, imp)
+            views = [self._row_view(s, r, res, imp, bits) for r, res in report.results.items()]
             views.sort(key=lambda v: v.row, reverse=True)
             self.rows[sid] = views
             self.studies[sid] = self._study_view(s, views, imp, sparse_refutations=sparse_refutations)
@@ -1126,6 +1138,7 @@ class Site:
         self.cell.update({(x.space, x.property): x for x in self.fact_cells})
         self.cardinals = cardinals_done()
         self._compute_facts()
+        self._proofs_aside = self._conditional_proofs_aside()
         # --strict checks each published study's coordinates, not unrelated profile gaps.
         required_cells = {(sid, p) for sl in full.slices.values() if sl.sparse is None
                           for sid in self._slice_closure(full, sl) for p in sl.properties}
@@ -1596,7 +1609,9 @@ class Site:
             by_space.setdefault(x.space, []).append(x)
         for sid in self.c.spaces:
             listed = self.listed_facts[sid]
-            rest = [x for x in by_space[sid] if (sid, x.property) in shown and x not in listed]
+            # (a cell by itself: comparing the cells' fields finds the same ones, at length)
+            ids = {id(x) for x in listed}
+            rest = [x for x in by_space[sid] if (sid, x.property) in shown and id(x) not in ids]
             self.shown_facts[sid] = listed + rest
         self._shown_fact_keys = {(sid, x.property) for sid, xs in self.shown_facts.items() for x in xs}
 
@@ -1787,14 +1802,35 @@ class Site:
         missing = [t for t in e.theorems if self.full.theorems[t].status != "lean"]
         return ImpossibleView(e, not missing, [("theorem", t) for t in missing])
 
-    def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None) -> RowView:
+    @staticmethod
+    def _impossible_bits(s, imp: list[ImpossibleView]) -> list[tuple[int, int]] | None:
+        """For each of a study's impossible combinations, the bits of a row it fixes and their
+        values (a row contains it when ``row & mask == want``), as ``violated_by`` keeps them:
+        every row of the study is asked of every combination. None where one keeps none."""
+        bits = []
+        for x in imp:
+            x.entry.violated_by(s, 0)
+            over = x.entry.__dict__.get("_over")
+            if over is None or over[0] is not s.properties:
+                return None
+            bits.append((over[1], over[2]))
+        return bits
+
+    def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None,
+                  bits: list[tuple[int, int]] | None = None) -> RowView:
         n = len(s.properties)
         rs = row_str(r, n)
         values = [ch == "1" for ch in rs]
         cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res)
         entry = None
         if imp is not None:
-            entry = next((i for i, x in enumerate(imp) if x.entry.violated_by(s, r)), None)
+            if bits is not None:
+                for i, (mask, want) in enumerate(bits):
+                    if r & mask == want:
+                        entry = i
+                        break
+            else:
+                entry = next((i for i, x in enumerate(imp) if x.entry.violated_by(s, r)), None)
             if isinstance(res, Refuted):
                 if entry is None:
                     raise SiteError(f"study {s.id}: combination {rs} is impossible but contains none of the "
@@ -2476,7 +2512,7 @@ class Site:
         out = []
         for subjects, items in merged:
             words = [subject_html(s) if subject_html else s for s in subjects]
-            out.append(Markup("{} {}").format(_and_list(words), self.predicates(items, len(subjects) > 1, root)))
+            out.append(Markup(f"{escape(_and_list(words))} {self.predicates(items, len(subjects) > 1, root)}"))
         return _and_list(out)
 
     def literal_html(self, pid: str, value: bool, root: str, initial: bool = False) -> Markup:
@@ -2543,7 +2579,10 @@ class Site:
             return None
         # (a value's reason is asked for wherever the value is a premise: remembered by the cell,
         # which the memo holds so that its identity stays its own)
-        cells = self._cell_reasons
+        try:
+            cells = self.__dict__["_memos"]["cell_reason"]
+        except KeyError:
+            cells = self._cell_reasons
         hit = cells.get(id(cell))
         if hit is not None and hit[0] is cell:
             return hit[1]
@@ -2556,11 +2595,21 @@ class Site:
         # A step all about the space itself, by a theorem whose side conditions are the space's,
         # reads the same for every space ("because it is separable"): by its theorem and premises.
         key = None
-        if all(s == cell.space for s, _, _ in d.premises):
-            t = self.full.theorems[d.theorem]
-            if t.kind != "transfer" and all(role in (None, "result") for role, _ in t.conditions):
-                key = (d.theorem, tuple((q, v) for _, q, v in d.premises))
-                hit = self._reasons.get(key)
+        space, premises = cell.space, d.premises
+        for x in premises:
+            if x[0] != space:
+                break
+        else:
+            own = self._memo_table("own_conditions")  # whether a theorem's side conditions are the space's
+            ok = own.get(d.theorem)
+            if ok is None:
+                t = self.full.theorems[d.theorem]
+                ok = own[d.theorem] = (t.kind != "transfer"
+                                       and all(role in (None, "result") for role, _ in t.conditions))
+            if ok:
+                key = (d.theorem, tuple([(q, v) for _, q, v in premises]))
+                reasons = self._reasons
+                hit = reasons.get(key)
                 if hit is not None:
                     return hit
         out = self._reason(cell)
@@ -2578,8 +2627,8 @@ class Site:
         if all(x[2] == "condition" for _, items in groups for x in items):
             # only side conditions ("the summands are nonempty"): name the theorem, or the reason
             # would read as if being nonempty were the cause
-            return Markup("by the theorem “{}”, since {}").format(self.full_name("theorem", d.theorem), clauses)
-        return Markup("because {}").format(clauses)
+            return Markup(f'by the theorem “{escape(self.full_name("theorem", d.theorem))}”, since {escape(clauses)}')
+        return Markup(f"because {escape(clauses)}")
 
     def how_text(self, cell: Cell, initial: bool = False) -> Markup:
         """How a value is known, for a reader: the reason of a derived value, else "proved
@@ -2954,8 +3003,50 @@ class Site:
                           ).format(value, glyph, word)
         return Markup('<span class="val val-{}"><span aria-hidden="true">{}</span> {}</span>').format(value, glyph, word)
 
+    def _conditional_proofs_aside(self) -> list[Callable[[], tuple[Any] | None]]:
+        """Start making, in other processes, the derivations of the conditional values the pages
+        of the spaces show (:meth:`conditional_proof_html`): each needs the rows of its space and
+        of the spaces it is built from under the axioms of its case, which the processes that
+        found the cases derived and this one has not. (Nothing without :func:`_aside`: a page
+        then makes its own.)"""
+        if not self._aside:
+            return []
+        keys = []
+        for cell in itertools.chain(self.cells, *self.shown_facts.values()):
+            if cell.cases and not (cell.value == "independent" and self.c.spaces[cell.space].values.get(cell.property)):
+                sp = self.c.spaces[cell.space]
+                page = self.page_path("space", cell.space) if sp.family is None else self.page_path("family", sp.family)
+                keys += [(cell.space, cell.property, cs.axioms, "../" * page.count("/")) for cs in cell.cases]
+        # (the proofs of a space together: they share its rows)
+        part = {sid: k % CASE_PROCESSES for k, sid in enumerate(dict.fromkeys(key[0] for key in keys))}
+        parts = [[key for key in keys if part[key[0]] == k] for k in range(CASE_PROCESSES)]
+        return [_aside(lambda todo=todo: {key: str(self._conditional_proof(*key)) for key in todo})
+                for todo in parts if todo]
+
+    def _adopt_conditional_proofs(self) -> None:
+        """Take what :meth:`_conditional_proofs_aside` started (a process that failed leaves its
+        derivations to the pages, which raise what it raised)."""
+        held: dict[tuple, str] = {}
+        for wait in self.__dict__.pop("_proofs_aside", None) or ():
+            try:
+                done = wait()
+            except SiteError:
+                continue
+            if done is not None:
+                held.update(done[0])
+        if held:
+            self._conditional_proofs = held
+
     def conditional_proof_html(self, sid, pid, axioms, root):
         """The complete existing derivation of one conditional value, with proof links."""
+        held = self.__dict__.get("_conditional_proofs")
+        if held is not None:
+            hit = held.get((sid, pid, axioms, root))
+            if hit is not None:
+                return Markup(hit)
+        return self._conditional_proof(sid, pid, axioms, root)
+
+    def _conditional_proof(self, sid, pid, axioms, root) -> Markup:
         from ..content import space_row
 
         def proof(space, prop, seen):
@@ -2963,23 +3054,21 @@ class Site:
             if key in seen:
                 raise SiteError(f"cyclic conditional proof: {space}/{prop}")
             d = space_row(self.c, space, axioms).derivations[prop]
-            assertion = Markup("{} {}").format(self.arg_subject_link(space, root),
-                self.predicate(prop, d.value, subject=""))
+            # (markup throughout: what is not markup already is escaped here)
+            assertion = (f'{escape(self.arg_subject_link(space, root))} '
+                         f'{escape(self.predicate(prop, d.value, subject=""))}')
             if d.asserted:
-                link = Markup('<a href="{}{}">the proof</a>').format(
-                    root, self.href("space", space, "p-" + prop))
-                return Markup("{} ({})").format(assertion, link)
-            steps = [Markup("<li>{}</li>").format(proof(subj, p, seen | {key}))
-                     for subj, p, _ in dict.fromkeys(d.premises)]
+                return (f'{assertion} (<a href="{escape(root)}{escape(self.href("space", space, "p-" + prop))}">'
+                        f'the proof</a>)')
+            steps = [f"<li>{proof(subj, p, seen | {key})}</li>" for subj, p, _ in dict.fromkeys(d.premises)]
             branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
                                d, False, {}, [])
             for subj, cid in self.step_conditions(branch_cell):
-                steps.append(Markup("<li>{}</li>").format(
-                    self.condition_html(subj, cid, self.arg_subject_link(subj, root))))
-            return Markup('{} by “{}”<ul>{}</ul>').format(assertion,
-                self.link("theorem", d.theorem, root), Markup("").join(steps))
+                steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
+            return (f'{assertion} by “{escape(self.link("theorem", d.theorem, root))}”'
+                    f'<ul>{"".join(steps)}</ul>')
 
-        return proof(sid, pid, set())
+        return Markup(proof(sid, pid, set()))
 
     @staticmethod
     def how_word(cell: Cell) -> str:
@@ -3276,7 +3365,7 @@ class Site:
         href = self.lean_href(kind, rid, root)
         if href is None:
             return Markup("")
-        return Markup('<a class="see-lean" href="{}">{}</a>').format(href, text)
+        return Markup(f'<a class="see-lean" href="{escape(href)}">{escape(text)}</a>')
 
     def predicate(self, pid: str, value: bool, subject: Any = None, root: str | None = None,
                   initial: bool = False, form: str = "singular") -> Markup:
@@ -3826,7 +3915,12 @@ class Site:
     # ----- sources
 
     def bib_entry(self, sid: str) -> dict | None:
-        return next((e for e in self.src.bibliography if e.get("id") == sid), None)
+        table = self._memo_table("bib_entry")
+        if not table:
+            for e in self.src.bibliography:
+                table.setdefault(e.get("id"), e)  # (the first of an id, as a search of the list finds)
+            table.setdefault(_NO_ENTRY, None)  # (made, also when the bibliography is empty)
+        return table.get(sid)
 
     def bib_label(self, sid: str) -> str:
         e = self.bib_entry(sid)
@@ -4991,13 +5085,12 @@ class Site:
         cit = self.catalogue.source_citation(entry.source_id)
         base = cit.formatted("")
         if self.bib_entry(entry.source_id) is not None:
-            head = Markup('<a href="{}bibliography.html#bib-{}">{}</a>').format(
-                root, entry.source_id, notation_html(base, entry.id)
-            )
+            head = Markup(f'<a href="{escape(root)}bibliography.html#bib-{escape(entry.source_id)}">'
+                          f'{notation_html(base, entry.id)}</a>')
         else:
             head = notation_html(base, entry.id)
         if entry.locator:
-            return Markup("{}, {}").format(head, notation_html(entry.locator, entry.id))
+            return Markup(f"{head}, {notation_html(entry.locator, entry.id)}")
         return head
 
     def catalogue_consequences(self, pid, root):
@@ -5883,7 +5976,13 @@ class Site:
     # ----- rendering
 
     def body(self, text: str, path: Path, root: str, shift: int = 0) -> Markup:
-        self._current_body = str(path.relative_to(self.full.root)) if path.is_relative_to(self.full.root) else str(path)
+        # (the name of a file is asked for with each of its bodies, at every depth)
+        names = self._memo_table("body_names")
+        name = names.get(path)
+        if name is None:
+            base = self.full.root
+            name = names[path] = str(path.relative_to(base)) if path.is_relative_to(base) else str(path)
+        self._current_body = name
         return self.renderer.body(text, path, root, shift)
 
     def render_html(self, path: str, template: str, **ctx: Any) -> str:
@@ -5983,7 +6082,7 @@ class Site:
             ("index.html", "index.html",
              lambda: {"study_ids": self.front_studies, "featured": self.home_featured()}),
             ("about.html", "about.html", dict),
-            ("bibliography.html", "bibliography.html", dict),
+            ("bibliography.html", "bibliography.html", functools.partial(self._view_args, views.bibliography_view, "")),
             ("grid.html", "grid.html", dict),
             ("implications/index.html", "implications.html", dict),
             ("find.html", "find.html", dict),
@@ -6000,11 +6099,13 @@ class Site:
             ("errata.html", "errata.html", dict),
         ]
         if self.cardinals:
-            specs.append(("cardinals/index.html", "cardinals.html", dict))
+            # (the rows of its table of every function on every space are made as a view's are)
+            specs.append(("cardinals/index.html", "cardinals.html",
+                          lambda: {"rows": views.cardinal_rows(self, "../")}))
             specs.append(("cardinals/classic-six.html", "classic_six.html", dict))
-            for key, function in self.cardinals.functions.items():
+            for key in self.cardinals.functions:
                 specs.append((f"cardinals/{key}.html", "cardinal.html",
-                              functools.partial(dict, key=key, function=function)))
+                              functools.partial(self._view_args, views.cardinal_view, key, "../")))
         for fid in c.families:
             specs.append((self.page_path("family", fid), "family.html",
                           functools.partial(self._record_args, "family", fid)))
@@ -6060,7 +6161,7 @@ class Site:
                 ))
             for dom in self.catalogue.by_domain:
                 specs.append((f"problems/domain/{dom}.html", "problems_domain.html",
-                              functools.partial(dict, domain_slug=dom)))
+                              functools.partial(self._view_args, views.problems_domain_view, dom, "../../")))
             for entry in self.catalogue.problems:
                 specs.append((entry.page_path, "catalogue_problem.html",
                               functools.partial(self._catalogue_problem_args, entry)))
@@ -6071,6 +6172,10 @@ class Site:
             for mod in self.lean_modules:
                 specs.append((mod.page, "lean_module.html", functools.partial(dict, module=mod)))
         return specs
+
+    def _view_args(self, make: Callable[..., dict[str, Any]], *args: Any) -> dict[str, Any]:
+        """The arguments of a page that reads the view ``make`` gives of ``args``."""
+        return {"view": make(self, *args)}
 
     def _theorem_args(self, rid: str) -> dict[str, Any]:
         root = "../" * self.page_path("theorem", rid).count("/")
@@ -6376,6 +6481,10 @@ _STRIP_WS = re.compile(r"(\s*)(.*?)(\s*)", re.S)
 _OP_NOUN = re.compile(r"((?:[Tt]he|[Aa]n?) )?(.+?)( of .*)", re.S)
 _STRIP_ANCHOR_RE = re.compile(r"</?a\b[^>]*>")
 _CAP_HTML_RE = re.compile(r"^((?:<[^>]+>)*)([a-z])")
+
+
+#: a key no bibliography entry has (``Site.bib_entry``)
+_NO_ENTRY = object()
 
 
 def _and_list(items: list[Markup]) -> Markup:

@@ -91,7 +91,8 @@ append, as in the serial build.
 **Native rendering.** Besides the Lean module pages, the Rust extension renders:
 
 - *View pages.* A template listed in `native.VIEW_TEMPLATES` (the open-problem catalogue pages
-  and the pages of the theorems, spaces, families, properties, constructions and axioms) reads
+  and the pages of its domains; the pages of the theorems, spaces, families, properties,
+  constructions, axioms and cardinal functions; the bibliography) reads
   only its `view` (`v` for a space: `_space_body.html` is also a member's section of its
   family's page, which `family.html` includes once for each member's `views.space_view`): plain
   data that `site/views.py` makes from the model (`views.RECORD_VIEWS` for the pages of the
@@ -116,10 +117,26 @@ append, as in the serial build.
   a view records in the exclusions is put back where its page stands among the others. The
   renderer renders the batches in threads of its own (not the pool the Lean module pages are
   rendered in, which would take a batch up only when those pages are done).
-  Not moved, for what they cost is not the template's: the monograph pages (`slice.html`: the
-  study macros of `_macros.html`, which other pages share, and the model's work), and the
-  pages there are one or a few of (the cardinal-function tables, the problem lists, the
-  bibliography).
+  The rows of a long table that no other page shares (a domain's problems) are one string the
+  view's maker writes, as the template's loop did. Strings a long loop asks for again are kept
+  with the table under a cheaper key (`StringTable.held`: an example by its row of its study, a
+  space's cells of the cardinal functions).
+  Not moved, for what they cost is not the template's: the monograph pages (`slice.html`, ten
+  pages, about a second together: the study macros of `_macros.html`, which other pages share,
+  and the model's work, deciding each study), and the pages there are one or a few of (the
+  lists, the problem desk, the journal; each a tenth of a second or less). The table of every
+  cardinal function (`cardinals.html`) is Jinja's, but its rows are made as a view's
+  (`views.cardinal_rows`, of the strings the functions' own pages are made of).
+
+  What making the views costs is mostly the model's last work. The derivations of the
+  conditional values on the pages of the spaces need rows under axioms that only the processes
+  that found the cases derived: with `aside`, `Site._conditional_proofs_aside` makes them in
+  forked processes while the model finishes (`Site.conditional_proof_html` reads them; without
+  them it derives its own, as a build in one process always did). To measure, time
+  `args()` of each page specification, `render_html` of those that are not view pages and
+  `json.dumps(native._jsonable(...))` of those that are, in one thread: a profile of
+  `Site.build_pages` itself counts the waits for the interpreter lock that the native
+  renderer's questions take.
 - *Markdown bodies.* `Renderer.body` converts with `_query.markdown_links` (a port of the subset
   of Python-Markdown the content uses, links included; the Python resolver still decides each
   target), tight bulleted and numbered lists included, and falls back to Python-Markdown for

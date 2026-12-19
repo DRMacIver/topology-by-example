@@ -291,8 +291,8 @@ def test_pieces_join_numbered_and_own_strings():
 @pytest.mark.parametrize("drafts", [False, True])
 def test_view_pages_match_jinja(tmp_path, drafts):
     """Every page the Rust renderer renders from a view (the pages of the spaces, families,
-    properties, constructions and axioms among them) is, byte for byte, the page Jinja renders
-    from the same view."""
+    properties, constructions and axioms among them, and the bibliography) is, byte for byte, the
+    page Jinja renders from the same view."""
     from pathlib import Path
 
     from big_fixture import make_big_content
@@ -320,7 +320,7 @@ def test_view_pages_match_jinja(tmp_path, drafts):
                 kinds.add(template)
                 assert (res.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
         assert kinds and kinds <= native.VIEW_TEMPLATES
-        assert {"property.html", "operator.html"} <= kinds
+        assert {"property.html", "operator.html", "bibliography.html"} <= kinds
         assert "family.html" in kinds or name != "big"
         assert "axiom.html" in kinds or name != "conditional" or not drafts
         assert "space.html" in kinds or not drafts  # (the fixtures' spaces are not formalised)

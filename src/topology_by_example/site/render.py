@@ -394,6 +394,8 @@ class Renderer:
         # where a link's path leads from this directory (the file and, if it is content, its
         # path relative to the content root): the same for every body of the directory
         targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
+        content_root = str(self.content_root)
+        inside = content_root.rstrip("/") + "/"
 
         def resolve(href: str) -> str:
             if _ABSOLUTE_URL.match(href) or href.startswith("//"):
@@ -403,12 +405,17 @@ class Renderer:
             path, _, frag = href.partition("#")
             hit = targets.get(path)
             if hit is None:
-                target = Path(posixpath.normpath(str(base / path)))
-                try:
-                    rel = target.relative_to(self.content_root).as_posix()
-                except ValueError:
-                    rel = None
-                hit = targets[path] = (target, rel)
+                # (the path below the content root, as ``Path.relative_to`` gives it, on text)
+                name = posixpath.normpath(posixpath.join(str(base), path))
+                if name.startswith(inside) and not name.startswith("//"):
+                    hit = targets[path] = (None, name[len(inside):])
+                else:
+                    target = Path(name)
+                    try:
+                        rel = target.relative_to(self.content_root).as_posix()
+                    except ValueError:
+                        rel = None
+                    hit = targets[path] = (target, rel)
             target, rel = hit
             if rel is not None:
                 page = self.content_url(rel)

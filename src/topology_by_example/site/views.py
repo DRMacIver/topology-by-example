@@ -113,6 +113,9 @@ class StringTable:
     def __init__(self) -> None:
         self.strings: list[str] = []
         self.numbers: dict[Any, int] = {}
+        #: what the makers of views keep with the table: numbers of its strings under keys that
+        #: are cheaper to ask for in a long loop (by a cell, by a row of a study)
+        self.held: dict[Any, Any] = {}
 
     def number(self, key: Any, make: Any) -> int:
         """The number of the string known by ``key``, made by ``make()`` when first asked for."""
@@ -229,11 +232,27 @@ def _example_pieces(site: Site, sid: str, root: str, occurring: Any) -> Pieces:
     """The items of a list of the examples of the study ``sid``, each linked to its place on the
     study's page."""
     table = site.view_strings
-    number, expr_text = table.number, site.expr_text
-    base = f"{escape(root + site.href('slice', sid))}#c-{escape(sid)}-"
-    return Pieces(table, [number(("witnessed", sid, base, o.rv.row),
-                                 lambda o=o: f'<li><a href="{base}{o.rv.row}">{expr_text(o.expression)}</a></li>')
-                          for o in occurring])
+    add, expr_text = table.add, site.expr_text
+    # the numbers of the study's items for pages at this depth, by row
+    held = table.held.get(("witnessed", sid, root))
+    if held is None:
+        held = table.held["witnessed", sid, root] = (
+            f"{escape(root + site.href('slice', sid))}#c-{escape(sid)}-", {})
+    base, rows = held
+    try:
+        return Pieces(table, [rows[o.rv.row] for o in occurring])  # (every item made already)
+    except KeyError:
+        pass
+    get = rows.get
+    ids = []
+    for o in occurring:
+        row = o.rv.row
+        n = get(row)
+        if n is None:
+            n = rows[row] = add(("witnessed", sid, root, row),
+                                f'<li><a href="{base}{row}">{expr_text(o.expression)}</a></li>')
+        ids.append(n)
+    return Pieces(table, ids)
 
 
 def _proof_references(site: Site, rec: Any, root: str) -> str:
@@ -920,3 +939,185 @@ def family_view(site: Site, rid: str, root: str) -> dict[str, Any]:
 
 #: the views of the pages of records, by kind (``Site.page_specs``)
 RECORD_VIEWS = {"property": property_view, "operator": operator_view, "axiom": axiom_view, "family": family_view}
+
+
+# ----- the pages of the cardinal functions, the bibliography, a domain of the problem catalogue
+
+def _cardinal_cells(site: Site, root: str) -> dict[str, tuple[int, int, dict[str, int]]]:
+    """For each space, the numbers of the strings its row of a table of cardinal functions is
+    made of (pages at depth ``root``): the cell that names it; the start of a link to a
+    function's value on its page, which the function's key ends; and, for each function, the
+    rest of the link, with the value. The tables of the functions' own pages and the table of
+    them all are made of these."""
+    table = site.view_strings
+    held = table.held.get(("cardinal-cells", root))
+    if held is None:
+        held = table.held["cardinal-cells", root] = {}
+        ct = site.cardinals
+        cf = macros(site, "_cardinal_macros.html", root)
+        get, add = table.numbers.get, table.add
+        witness = ct.witness
+        for sid in site.space_order:
+            name = add(("cardinal-space", sid, root), f'<th scope="row">{cf.space_name(sid)}</th>\n')
+            href = add(("cardinal-href", sid, root),
+                       f'<td><a href="{escape(root + site.href("space", sid, "cardinal-"))}')
+            results = {}
+            for k, value in ct.profiles[sid].values.items():
+                key = ("cardinal-result", value.label(k), (sid, k) in witness)
+                n = get(key)
+                if n is None:
+                    n = add(key, f'">{escape(key[1])}{" <small>(example only)</small>" if key[2] else ""}</a></td>')
+                results[k] = n
+            held[sid] = (name, href, results)
+    return held
+
+
+def _cardinal_key(site: Site, k: str) -> int:
+    return site.view_strings.number(("id", k), lambda: escape(k))
+
+
+def cardinal_rows(site: Site, root: str) -> Pieces:
+    """The rows of the table of every cardinal function on every space (``cardinals.html``): each
+    space with what settles the comparisons of its functions, and each value linked to its
+    justification on the space's page."""
+    table = site.view_strings
+    ct = site.cardinals
+    cells = _cardinal_cells(site, root)
+    keys = {k: _cardinal_key(site, k) for k in ct.functions}
+    end = table.number(("cardinal-end",), lambda: "</tr>\n")
+    ids: list = []
+    for sid in site.space_order:
+        name, href, results = cells[sid]
+        ids.append(f'<tr data-order="{escape(ct.comparisons(sid))}">')
+        ids.append(name)
+        for k, n in results.items():
+            ids += (href, keys.get(k) or _cardinal_key(site, k), n)
+        ids.append(end)
+    return Pieces(table, ids)
+
+
+def cardinal_view(site: Site, key: str, root: str) -> dict[str, Any]:
+    """The view of a cardinal function's page (``cardinal.html``)."""
+    ct = site.cardinals
+    function = ct.functions[key]
+    cf = macros(site, "_cardinal_macros.html", root)
+    link = site.link
+    table = site.view_strings
+
+    def proof(name: str, label: str) -> Markup:
+        return Markup(cf.proof(name, label))
+
+    def short(k: str) -> Markup:
+        return Markup(cf.function_link(k, True))
+
+    view: dict[str, Any] = {
+        "key": key,
+        "name": function.name,
+        "symbol": function.symbol,
+        "domain": link("property", function.domain, root) if function.domain else None,
+        "definition": function.definition,
+        "definition_lean": proof(f"{ct.namespace}{key}", "Definition in Lean") if key != "size" else None,
+        "property": link("property", function.property, root),
+        "orders": [],
+        "conditional": [],
+        "count": ct.counts[key],
+    }
+    if key != "size":
+        view["orders"] = [
+            {"left": short(edge[0]), "right": short(edge[1]),
+             "guard": link("property", edge[2], root) if len(edge) == 3 else None,
+             "proof": proof(f"{ct.namespace}{edge[0]}_le_{edge[1]}", "proof")}
+            for edge in ct.orders if key in edge[:2]]
+        view["conditional"] = [
+            {"left": short(rule.left), "right": short(rule.right),
+             "guards": [link("property", g, root) for g in rule.guards],
+             "proof": proof(f"{ct.namespace}{rule.theorem}", "proof")}
+            for rule in ct.conditional if rule.left == key]
+    cells = _cardinal_cells(site, root)
+    start, end = (table.number(("cardinal-row", x), lambda x=x: x) for x in ("<tr>", "</tr>\n"))
+    k = _cardinal_key(site, key)
+    ids: list = []
+    for sid in site.space_order:
+        name, href, results = cells[sid]
+        ids += (start, name, href, k, results[key], end)
+    view["rows"] = Pieces(table, ids)
+    return view
+
+
+def bibliography_view(site: Site, root: str) -> dict[str, Any]:
+    """The view of the bibliography (``bibliography.html``): each entry with the places that cite
+    or use it, a few on a line and more in groups."""
+    usage = site.bib_usage_counts()
+    entries = []
+    for e in site.bibliography_entries:
+        groups = site.bib_backlinks_grouped(e["id"])
+        places = [{"href": x.href, "label": x.label, "locator": x.locator or None} for _, _, xs in groups for x in xs]
+        few = len(places) <= 5
+        k = 0
+        listed = []
+        for _, label, xs in groups:
+            listed.append({"label": label, "count": len(xs), "list": places[k:k + len(xs)]})
+            k += len(xs)
+        entries.append({
+            "id": e["id"],
+            "filter": site.bib_filter_text(e),
+            "citation": site.bib_citation(e),
+            "used": bool(groups),
+            "few": few,
+            "places": places if few else [],
+            "summary": site.bib_backlink_summary(e["id"]),
+            "groups": [] if few else listed,
+        })
+    return {
+        "total": usage["total"],
+        "links_text": f"{usage['links']:,}",
+        "filter": Markup(macros(site, "_macros.html", root).filter_box("bib-list", "bibliography")) if entries else None,
+        "entries": entries,
+    }
+
+
+def problems_domain_view(site: Site, domain: str, root: str) -> dict[str, Any]:
+    """The view of the page of a domain of the problem catalogue (``problems_domain.html``): its
+    problems, in catalogue order, as the rows of a table."""
+    from .render import notation_html
+
+    cat = site.catalogue
+    assert cat is not None
+    items = cat.by_domain[domain]
+    label = cat.domain_labels[domain]
+    open_n = sum(1 for p in items if not p.is_solved)
+    r = escape(root)
+    rows = []
+    for p in items:
+        pid, tier, href = escape(p.id), escape(p.tier), escape(p.page_path)
+        authors = p.origin_authors
+        merged = ""
+        if p.is_merged:
+            merged = (f' <a href="{r}{escape(cat.by_id[p.survivor].page_path)}">'
+                      f'<code>{escape(p.survivor)}</code></a>')
+        half = f' <span class="muted">(of {escape(p.rating)})</span>' if p.is_half_solved else ""
+        by = (f'<span class="op-authors"> — {escape(", ".join([str(a) for a in authors]))}</span>' if authors
+              else "")
+        rows.append(
+            f'      <tr data-filter="{pid} | {escape(p.title)} | {escape(notation_text(p.title))} | Tier {tier} | '
+            f'{escape(p.difficulty)} | {escape(p.logical_type)} | {escape(p.provenance_label)} | '
+            f'{escape(" ".join([str(a) for a in authors]))} | {escape(p.short_lean_name)}">\n'
+            f'        <td class="op-cell-id"><a href="{r}{href}"><code>{pid}</code></a></td>\n'
+            f'        <td><span class="op-pill op-pill-tier op-tier-{escape(str(p.tier).lower())}">{tier}</span></td>\n'
+            f'        <td>{escape(p.difficulty if p.difficulty != "unknown" else "Unrated")}</td>\n'
+            f'        <td>{"waived" if p.points_waived else escape(p.points)}{half}</td>\n'
+            f'        <td><a href="{r}{href}">{notation_html(p.title)}</a>{by}</td>\n'
+            f'        <td><span class="op-pill op-pill-type">{escape(p.logical_type)}</span></td>\n'
+            f'        <td>{escape(p.provenance_label)}</td>\n'
+            f'        <td><span class="op-pill op-pill-status op-status-{escape(p.status)}">{escape(p.status_label)}</span>'
+            f'{merged}</td>\n'
+            f'      </tr>\n')
+    return {
+        "slug": domain,
+        "title_text": notation_text(label),
+        "label": notation_html(label),
+        "open_text": f"{open_n:,}",
+        "open_one": open_n == 1,
+        "solved": len(items) - open_n,
+        "rows": Markup("".join(rows)),
+    }
