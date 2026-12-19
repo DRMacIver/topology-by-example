@@ -1,0 +1,9 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.UniformSpikes.uncountable
+lean_proof: >-
+  TopologyByExample.UniformSpikes.uncountable (ℕ × Bool) true
+---
+The [orbit of a midpoint](finitely-many-orbits.md) contains a point
+at every interior height. $\blacksquare$

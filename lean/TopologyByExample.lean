@@ -2079,6 +2079,17 @@ public import TopologyByExample.Spaces.CountableActionsSpineGroups
 public import TopologyByExample.Spaces.CountableActionsSpineSquare
 public import TopologyByExample.Theorems.LocalActionsCharts
 public import TopologyByExample.Spaces.SpherePowerProducts
+public import TopologyByExample.Spaces.CofinalRows
+public import TopologyByExample.Spaces.UniformSpikes
+public import TopologyByExample.Spaces.UniformSpikesAction
+public import TopologyByExample.Spaces.UniformSpikesCompression
+public import TopologyByExample.Spaces.UniformSpikesEscape
+public import TopologyByExample.Spaces.UniformSpikesExamples
+public import TopologyByExample.Spaces.UniformSpikesGroup
+public import TopologyByExample.Spaces.UniformSpikesOrbits
+public import TopologyByExample.Spaces.UniformSpikesPoles
+public import TopologyByExample.Spaces.UniformSpikesRigid
+public import TopologyByExample.Spaces.UniformSpikesSquare
 public import TopologyByExample.Spaces.SaturatedRationalGrid
 public import TopologyByExample.Theorems.LocalActionsConnectedFibre
 public import TopologyByExample.Theorems.InseparablePoint

@@ -46,6 +46,10 @@
       "recipe": "product(real-power, rigid-continuum-cube)"
     },
     {
+      "pattern": "00000000000000001101100",
+      "recipe": "countable-metric-suspension-times-rigid-square"
+    },
+    {
       "pattern": "00000000000000100000000",
       "recipe": "sum(right-order-reals, two-copies-of-marked-block-tree)"
     },
@@ -88,6 +92,10 @@
     {
       "pattern": "00000000000000101101000",
       "recipe": "product(long-ray, product(real-power, rigid-continuum-cube))"
+    },
+    {
+      "pattern": "00000000000000101101100",
+      "recipe": "continuum-metric-suspension-times-rigid-square"
     },
     {
       "pattern": "00000000000010000000000",
@@ -180,6 +188,10 @@
     {
       "pattern": "00000000000010101101000",
       "recipe": "product(solution(tbe-op-6372), compact-rigid-square-bouquet-two)"
+    },
+    {
+      "pattern": "00000000000010101101100",
+      "recipe": "continuum-metric-hedgehog-times-rigid-square"
     },
     {
       "pattern": "00000000000100000000000",
@@ -354,6 +366,10 @@
       "recipe": "product(countable-star, real-power)"
     },
     {
+      "pattern": "00000000001000001101100",
+      "recipe": "countable-metric-suspension"
+    },
+    {
       "pattern": "00000000001000100000000",
       "recipe": "sum(alexandroff-duplicate-cantor, right-order-integers)"
     },
@@ -396,6 +412,10 @@
     {
       "pattern": "00000000001000101101000",
       "recipe": "product(real-power, uncountable-star)"
+    },
+    {
+      "pattern": "00000000001000101101100",
+      "recipe": "continuum-metric-suspension"
     },
     {
       "pattern": "00000000001010000000000",
@@ -488,6 +508,10 @@
     {
       "pattern": "00000000001010101101000",
       "recipe": "product(solution(tbe-op-6372), long-circle)"
+    },
+    {
+      "pattern": "00000000001010101101100",
+      "recipe": "continuum-metric-hedgehog"
     },
     {
       "pattern": "00000000001100000000000",
@@ -924,6 +948,10 @@
     {
       "pattern": "00000011101100111100100",
       "recipe": "product(baire-metric-c, erdos-space)"
+    },
+    {
+      "pattern": "00000011101101001001000",
+      "recipe": "cofinal-rows"
     },
     {
       "pattern": "00000011101101001101000",
