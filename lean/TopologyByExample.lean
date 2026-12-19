@@ -818,6 +818,7 @@ public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.ChoquetSplicing
+public import TopologyByExample.Theorems.ClosedPointBumps
 public import TopologyByExample.Theorems.CompactClosuresAndCuts
 public import TopologyByExample.Theorems.CompactClosuresQuotient
 public import TopologyByExample.Theorems.CompactGameBounds
@@ -832,6 +833,7 @@ public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
 public import TopologyByExample.Theorems.CozeroIsolation
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
+public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
@@ -1694,6 +1696,7 @@ public import TopologyByExample.Theorems.CompactCircleDetection
 public import TopologyByExample.Theorems.CompactCircleLocal
 public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
+public import TopologyByExample.Theorems.RadialSplicing
 public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
