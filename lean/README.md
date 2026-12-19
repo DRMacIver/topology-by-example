@@ -2234,6 +2234,22 @@ perfectly normal, Hausdorff, scattered, non-zero-dimensional spaces (both totall
 non-totally-separated) under $\diamondsuit$. `Theorems/Miller*` and `Spaces/MillerBiconnectedSet`
 complete the CH construction of Miller's (1937) planar biconnected set without a dispersion point.
 
+`Theorems/MarkerTree`, `MarkerRigidity`, `MarkerPiece`, `MarkerSpace`, `MarkerDim`,
+`MarkerPieceDim`, `MarkerSpaceDim` and `MarkerSpaceFin` build rigid biconnected Polish spaces with a
+dispersion point: a railway tree in `ℓ¹` of marked pieces (complete Erdős space wedged with a
+bridge whose ends no clopen set splits) over a totally separated Polish base, its point at
+infinity `H Z`, and its double `H₂ Z`, whose homeomorphism group is abelian and uncountable; the
+dimension of the base passes to both. `Theorems/NormInfinityExtension` adds a point at infinity to
+an embedded space and transfers connectedness, a dispersion point, rigidity and commutativity of
+the homeomorphism group; `Theorems/PolishBaseEmbedding` embeds a Polish space in the unit ball of
+`ℓ^∞` with `G_δ` range; `Theorems/ZeroDimensionalUnions` collects transfers of zero-dimensional
+pieces for countable and doubled covers. `Spaces/MarkerRSW`, `MarkerNat`, `MarkerSum` and
+`MarkerCut` instantiate the base as the Rubin–Schori–Walsh–Pol space, `ℕ`, the sum of its
+finite-coordinate sections and its two-coordinate section. All eight spaces have the fixed-point
+property: `Theorems/ErdosInfinityBranches` shows that continuous copies of the complete Erdős
+dispersion space through a dispersion point, with dense union, force every self-map moving that
+point to be constant.
+
 `Theorems/CorkscrewDispersionTreeSeparation` extends `CorkscrewDispersionTree` to preserve `T₂`,
 `Urysohn`, and dispersion-point status over any totally disconnected base, instantiated in
 `Spaces/CorkscrewDispersionTreeTwoLimitRudin`, `Spaces/CorkscrewDispersionTreeNonUrysohn`,

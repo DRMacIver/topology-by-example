@@ -1093,6 +1093,12 @@ theorem rswSpace_not_zeroDimensional : ¬ZeroDimensionalSpace RSWSpace := fun _ 
 theorem rswSpace_not_discrete : ¬DiscreteTopology RSWSpace := fun _ ↦
   rswSpace_not_zeroDimensional inferInstance
 
+/-- `RSWSpace` is infinite: a finite T₁ space is discrete. -/
+theorem rswSpace_infinite : Infinite RSWSpace := by
+  by_contra h
+  rw [not_infinite_iff_finite] at h
+  exact rswSpace_not_discrete inferInstance
+
 /-- `RSWSpace` is not σ-compact. -/
 theorem rswSpace_not_sigmaCompact : ¬SigmaCompactSpace RSWSpace := fun _ ↦ by
   have _ : PunctiformSpace RSWSpace := rswSpace_punctiform
