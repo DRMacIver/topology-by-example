@@ -6,6 +6,7 @@ Authors: Lucas Wiman, Deklan Webster
 module
 
 public import TopologyByExample.Spaces.ErdosNormExtension
+public import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
@@ -112,9 +113,6 @@ theorem nowhereLocallyCompactSpace : NowhereLocallyCompactSpace CompleteErdosSpa
 end CompleteErdosSpace
 
 namespace ErdosNormExtension
-
-theorem isEmbedding_ofErdos : IsEmbedding ofErdos :=
-  isEmbedding_embed.codRestrict carrier fun x ↦ Or.inl ⟨x, rfl⟩
 
 theorem range_ofErdos : range ofErdos = {point}ᶜ := by
   ext z
