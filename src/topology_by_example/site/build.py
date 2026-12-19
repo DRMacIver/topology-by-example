@@ -2104,6 +2104,16 @@ class Site:
         return Markup(f'{self.cell_section_open(sid, cell, root, h)}{body}'
                       + ("</details>" if cell.value != "unknown" else "") + "  </section>\n")
 
+    def theorems_by_operator(self, theorems: Iterable[Theorem]) -> list[tuple[str, list[Theorem]]]:
+        """The theorems about each construction, in the order given, the constructions in the
+        order of their ids (``theorem_groups`` in ``_macros.html``): one pass over the theorems,
+        where the template would make one for every construction."""
+        groups: dict[str, list[Theorem]] = {}
+        for t in theorems:
+            if t.operator is not None:
+                groups.setdefault(t.operator, []).append(t)
+        return [(oid, groups[oid]) for oid in sorted(self.c.operators) if oid in groups]
+
     def derived_uses_html(self, cells: list[Cell], root: str) -> Markup:
         """The items of a theorem page's list of the values it gives (``theorem.html``): the
         space, and what it is shown to be, linked to the proof on the space's page."""

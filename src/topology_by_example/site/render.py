@@ -20,6 +20,7 @@ unterminated math span or a formula that fails the lint.
 
 from __future__ import annotations
 
+import os
 import posixpath
 import re
 from pathlib import Path
@@ -460,6 +461,30 @@ class Renderer:
             return []
         where = str(source_file)
         base = source_file.resolve().parent
+        root = Path(self.content_root)
+
+        def relative(href: str) -> str | None:
+            """The link's target relative to the content root; ``None`` for one outside it."""
+            target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
+            try:
+                return target.relative_to(root).as_posix()
+            except ValueError:
+                return None
+
+        if os.name == "posix" and root.is_absolute():
+            # (the same on plain strings: a body has many links, and the site tens of thousands)
+            base_s, root_s = str(base), posixpath.normpath(str(root))
+            inside = root_s.rstrip("/") + "/"
+
+            def relative(href: str) -> str | None:  # noqa: F811
+                path = href.partition("#")[0]
+                target = posixpath.normpath(path if path.startswith("/") else f"{base_s}/{path}")
+                if target.startswith("//"):
+                    target = "/" + target.lstrip("/")
+                if target == root_s:
+                    return "."
+                return target[len(inside):] if target.startswith(inside) else None
+
         stripped, _ = extract_math(text, where)
         # Fast path when no reference links, backslash-escaped brackets, or indented code blocks
         # are present; matches Python-Markdown's link extraction identically without running the
@@ -471,11 +496,7 @@ class Renderer:
             for m in _INLINE_LINK_RE.finditer(cleaned):
                 href = m.group(1) or m.group(2)
                 if not (_URL_SCHEME_RE.match(href) or href.startswith(("//", "#"))):
-                    target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
-                    try:
-                        rel = target.relative_to(self.content_root).as_posix()
-                    except ValueError:
-                        rel = None
+                    rel = relative(href)
                     if rel is not None and rel not in out:
                         out.append(rel)
             return out
@@ -483,11 +504,7 @@ class Renderer:
 
         def collect(href: str) -> str:
             if not (_URL_SCHEME_RE.match(href) or href.startswith(("//", "#"))):
-                target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
-                try:
-                    rel = target.relative_to(self.content_root).as_posix()
-                except ValueError:
-                    rel = None
+                rel = relative(href)
                 if rel is not None and rel not in out:
                     out.append(rel)
             return href

@@ -321,8 +321,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 {% endif %}
 </section>
 {% endif %}
-{% for oid in site.c.operators|sort %}
-{% set ots = ts|selectattr("operator", "equalto", oid)|list %}
+{% for oid, ots in site.theorems_by_operator(ts) %}
 {% if ots %}
 <section data-filter-group aria-labelledby="tg-op-{{ oid }}-{{ h }}">
 <{{ hx }} id="tg-op-{{ oid }}-{{ h }}">Constructions: {{ site.link("operator", oid, root) }} <span class="group-count">{{ ots|length }}</span></{{ hx }}>
