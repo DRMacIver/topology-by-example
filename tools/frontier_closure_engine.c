@@ -24,7 +24,7 @@
 #define MAX_PROPS N_PROPS
 #define W (2 * N_PROPS)
 /* Number of 64-bit words holding the W literals, and total words in State
-   (reserving bits 60..61 of w[NW - 1] for the 2-bit condition mask). */
+   (reserving bits 60..63 of w[NW - 1] for the 4-bit condition mask). */
 #define NW_LITS ((W + 63) / 64)
 #define NW ((W + 67) / 64)
 #define LIT_LAST_BITS (W - 64 * (NW_LITS - 1))
@@ -39,9 +39,9 @@
 
 typedef struct { uint64_t w[NW]; } State;
 
-static inline uint32_t state_cm(const State *s) { return (uint32_t)((s->w[NW - 1] >> 60) & 3ULL); }
+static inline uint32_t state_cm(const State *s) { return (uint32_t)((s->w[NW - 1] >> 60) & 15ULL); }
 static inline void state_set_cm(State *s, uint32_t cm) {
-    s->w[NW - 1] = (s->w[NW - 1] & LAST_MASK) | ((uint64_t)(cm & 3U) << 60);
+    s->w[NW - 1] = (s->w[NW - 1] & LAST_MASK) | ((uint64_t)(cm & 15U) << 60);
 }
 static inline int state_has_lit(const State *s, uint16_t lit) {
     return (int)((s->w[lit >> 6] >> (lit & 63)) & 1ULL);
@@ -104,9 +104,11 @@ typedef struct {
     uint64_t *bin_closure, *sat_closure, *wake_closure, *long_clauses;
 } Program;
 
-typedef struct { uint32_t arity; uint32_t prog_ids[16]; } Op;
+typedef struct { uint32_t arity; uint32_t prog_ids[16 * 16]; } Op;
 
 static uint32_t n_props, n_conds, n_base, n_ops, n_progs, nw_file;
+/* Archives with zero to two conditions also contain four mask slots. */
+static uint32_t n_masks;
 static State *base_states;
 static Op *ops;
 static Program *progs;
@@ -121,6 +123,8 @@ static void load_data(const char *path) {
         fprintf(stderr, "Mismatch: n_props=%u (expected %d), NW=%u (expected %d)\n", n_props, MAX_PROPS, nw_file, NW);
         exit(1);
     }
+    if (n_conds > 4) { fprintf(stderr, "Too many conditions\n"); exit(1); }
+    n_masks = 1U << (n_conds < 2 ? 2 : n_conds);
     base_states = calloc(n_base, sizeof(State));
     for (uint32_t i = 0; i < n_base; i++) {
         uint64_t w[NW]; uint32_t cm;
@@ -132,7 +136,7 @@ static void load_data(const char *path) {
     ops = calloc(n_ops, sizeof(Op));
     for (uint32_t i = 0; i < n_ops; i++) {
         if (fread(&ops[i].arity, sizeof(uint32_t), 1, f) != 1) exit(1);
-        if (fread(ops[i].prog_ids, sizeof(uint32_t), 16, f) != 16) exit(1);
+        if (fread(ops[i].prog_ids, sizeof(uint32_t), n_masks * n_masks, f) != n_masks * n_masks) exit(1);
     }
     progs = calloc(n_progs, sizeof(Program));
     for (uint32_t i = 0; i < n_progs; i++) {
@@ -258,9 +262,9 @@ static inline int eval_prog(const Program *p, const ArgCache *a0, const ArgCache
     for (int k = 0; k < NW_LITS - 1; k++) out->w[k] = known[k];
     out->w[NW_LITS - 1] = known[NW_LITS - 1] & LIT_LAST_MASK;
     if (NW > NW_LITS) {
-        out->w[NW - 1] = ((uint64_t)(p->res_cm & 3U) << 60);
+        out->w[NW - 1] = ((uint64_t)(p->res_cm & 15U) << 60);
     } else {
-        out->w[NW - 1] |= ((uint64_t)(p->res_cm & 3U) << 60);
+        out->w[NW - 1] |= ((uint64_t)(p->res_cm & 15U) << 60);
     }
     return 1;
 }
@@ -452,7 +456,7 @@ static void run_verify(void) {
             for (uint32_t a_i = 0; a_i < 3; a_i++) {
                 for (uint32_t b_i = 0; b_i < 3; b_i++) {
                     uint32_t cm0 = state_cm(&base_states[a_i]), cm1 = state_cm(&base_states[b_i]);
-                    uint32_t pid = ops[op_i].prog_ids[(cm0 << 2) | cm1];
+                    uint32_t pid = ops[op_i].prog_ids[cm0 * n_masks + cm1];
                     ArgCache a1, a2;
                     build_arg_cache(&progs[pid], 1, &base_states[a_i], &a1);
                     build_arg_cache(&progs[pid], 2, &base_states[b_i], &a2);
@@ -607,7 +611,7 @@ static void *depth1_worker(void *arg) {
             if (ops[op].arity != 2) continue;
             for (uint32_t b = 0; b < n_base; b++) {
                 uint32_t cm1 = state_cm(&base_states[b]);
-                uint32_t pid = ops[op].prog_ids[(cm0 << 2) | cm1];
+                uint32_t pid = ops[op].prog_ids[cm0 * n_masks + cm1];
                 State out;
                 if (eval_prog(&progs[pid], &t->bc1[pid][a], &t->bc2[pid][b], &out)) {
                     if (t->out_len == t->out_cap) {
@@ -932,9 +936,9 @@ static void *sieve_worker(void *arg) {
         uint32_t cm = state_cm(s);
         for (uint32_t op = 0; op < n_ops; op++) {
             if (ops[op].arity != 2) continue;
-            for (uint32_t cm2 = 0; cm2 < 4; cm2++) {
-                uint32_t pid_l = ops[op].prog_ids[(cm << 2) | cm2];
-                const CacheList *cl2 = &t->B_slot2[pid_l * 4 + cm2];
+            for (uint32_t cm2 = 0; cm2 < n_masks; cm2++) {
+                uint32_t pid_l = ops[op].prog_ids[cm * n_masks + cm2];
+                const CacheList *cl2 = &t->B_slot2[pid_l * n_masks + cm2];
                 if (cl2->n) {
                     ArgCache a1;
                     build_arg_cache(&progs[pid_l], 1, s, &a1);
@@ -953,8 +957,8 @@ static void *sieve_worker(void *arg) {
                     }
                 }
                 if (t->both_dirs) {
-                    uint32_t pid_r = ops[op].prog_ids[(cm2 << 2) | cm];
-                    const CacheList *cl1 = &t->B_slot1[pid_r * 4 + cm2];
+                    uint32_t pid_r = ops[op].prog_ids[cm2 * n_masks + cm];
+                    const CacheList *cl1 = &t->B_slot1[pid_r * n_masks + cm2];
                     if (cl1->n) {
                         ArgCache a2;
                         build_arg_cache(&progs[pid_r], 2, s, &a2);
@@ -999,13 +1003,13 @@ static void run_sieve3(const char *a_path, const char *b_path, const char *t_pre
     free(l2); free(l3);
     uint8_t *covered = calloc((size_t)(n2 + n3 ? n2 + n3 : 1), 1);
 
-    CacheList *B1 = calloc((size_t)n_progs * 4, sizeof(CacheList));
-    CacheList *B2 = calloc((size_t)n_progs * 4, sizeof(CacheList));
+    CacheList *B1 = calloc((size_t)n_progs * n_masks, sizeof(CacheList));
+    CacheList *B2 = calloc((size_t)n_progs * n_masks, sizeof(CacheList));
     for (uint32_t pid = 0; pid < n_progs; pid++) {
         if (progs[pid].arity == 2) {
-            for (uint32_t cm2 = 0; cm2 < 4; cm2++) {
-                dedup_cache_list_arr(&progs[pid], 2, B, nB, cm2, &B2[pid * 4 + cm2]);
-                if (both_dirs) dedup_cache_list_arr(&progs[pid], 1, B, nB, cm2, &B1[pid * 4 + cm2]);
+            for (uint32_t cm2 = 0; cm2 < n_masks; cm2++) {
+                dedup_cache_list_arr(&progs[pid], 2, B, nB, cm2, &B2[pid * n_masks + cm2]);
+                if (both_dirs) dedup_cache_list_arr(&progs[pid], 1, B, nB, cm2, &B1[pid * n_masks + cm2]);
             }
         }
     }
@@ -1038,7 +1042,7 @@ static void run_sieve3(const char *a_path, const char *b_path, const char *t_pre
     fprintf(stderr, "Sieve3 A=%zu B=%zu targets=(%u,%u): evals=%zu hits=%zu -> uniq_undom=%zu in %.2fs\n",
             nA, nB, n2, n3, tot_evals, tot_hits, nk, now_sec() - t0);
     free(covered); free(hits); free(A); free(B); free_index(&qi);
-    for (uint32_t i = 0; i < n_progs * 4; i++) { free(B1[i].arr); free(B2[i].arr); }
+    for (uint32_t i = 0; i < n_progs * n_masks; i++) { free(B1[i].arr); free(B2[i].arr); }
     free(B1); free(B2);
 }
 
@@ -1132,9 +1136,9 @@ static void *equiv_worker(void *arg) {
         }
         for (uint32_t op = 0; op < n_ops; op++) {
             if (ops[op].arity != 2) continue;
-            for (uint32_t cm2 = 0; cm2 < 4; cm2++) {
-                uint32_t pid_l = ops[op].prog_ids[(cm << 2) | cm2];
-                const CacheList *cl2 = &t->u2[pid_l * 4 + cm2];
+            for (uint32_t cm2 = 0; cm2 < n_masks; cm2++) {
+                uint32_t pid_l = ops[op].prog_ids[cm * n_masks + cm2];
+                const CacheList *cl2 = &t->u2[pid_l * n_masks + cm2];
                 if (cl2->n || cm2 == cm) {
                     ArgCache a1;
                     build_arg_cache(&progs[pid_l], 1, s, &a1);
@@ -1153,8 +1157,8 @@ static void *equiv_worker(void *arg) {
                         }
                     }
                 }
-                uint32_t pid_r = ops[op].prog_ids[(cm2 << 2) | cm];
-                const CacheList *cl1 = &t->u1[pid_r * 4 + cm2];
+                uint32_t pid_r = ops[op].prog_ids[cm2 * n_masks + cm];
+                const CacheList *cl1 = &t->u1[pid_r * n_masks + cm2];
                 if (cl1->n) {
                     ArgCache a2;
                     build_arg_cache(&progs[pid_r], 2, s, &a2);
@@ -1193,13 +1197,13 @@ static void run_equiv3(const char *q_path, const char *out_path, int n_threads) 
     build_index(&qi, l2, n2, l3, n3, n2);
     free(l2); free(l3);
 
-    CacheList *u1 = calloc((size_t)n_progs * 4, sizeof(CacheList));
-    CacheList *u2 = calloc((size_t)n_progs * 4, sizeof(CacheList));
+    CacheList *u1 = calloc((size_t)n_progs * n_masks, sizeof(CacheList));
+    CacheList *u2 = calloc((size_t)n_progs * n_masks, sizeof(CacheList));
     for (uint32_t pid = 0; pid < n_progs; pid++) {
         if (progs[pid].arity == 2) {
-            for (uint32_t cm2 = 0; cm2 < 4; cm2++) {
-                dedup_cache_list_arr(&progs[pid], 1, base_states, n_base, cm2, &u1[pid * 4 + cm2]);
-                dedup_cache_list_arr(&progs[pid], 2, base_states, n_base, cm2, &u2[pid * 4 + cm2]);
+            for (uint32_t cm2 = 0; cm2 < n_masks; cm2++) {
+                dedup_cache_list_arr(&progs[pid], 1, base_states, n_base, cm2, &u1[pid * n_masks + cm2]);
+                dedup_cache_list_arr(&progs[pid], 2, base_states, n_base, cm2, &u2[pid * n_masks + cm2]);
             }
         }
     }
@@ -1226,7 +1230,7 @@ static void run_equiv3(const char *q_path, const char *out_path, int n_threads) 
     fprintf(stderr, "Equiv3 nq=%u (%u s2, %u s3) -> %llu directed edges in %.2fs\n",
             nq, n2, n3, (unsigned long long)tot_edges, now_sec() - t0);
     free(tasks); free(q_cl); free_index(&qi);
-    for (uint32_t i = 0; i < n_progs * 4; i++) { free(u1[i].arr); free(u2[i].arr); }
+    for (uint32_t i = 0; i < n_progs * n_masks; i++) { free(u1[i].arr); free(u2[i].arr); }
     free(u1); free(u2);
 }
 
