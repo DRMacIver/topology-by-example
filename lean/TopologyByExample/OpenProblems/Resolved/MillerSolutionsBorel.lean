@@ -8,8 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.MillerSolutions
 public import TopologyByExample.Theorems.MillerConsequencesBorel
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
-import TopologyByExample.OpenProblems.Resolved.SelectionAndReals
-import TopologyByExample.Theorems.LeafBundle006
+import TopologyByExample.Theorems.MillerConsequencesGamma
 
 /-!
 # Additivity for Borel ω-covers and open γ-covers
@@ -84,14 +83,15 @@ theorem borel_additive (h : MillerReaping ∧ MillerGrouping ∧ MillerApproxima
 theorem gamma_additive_of_productive (hp : MengerProductive) :
     Opit2Ch01To17.TsabanSfinGammaOmegaConsistentlyAdditive := by
   intro A B ha hb
-  have hw (Y : Set ℝ) (h : SelectionSfin (gammaCovers Y) (omegaCovers Y)) :
-      Wins .omega .fin .sequence Y := by
-    apply hp.omega_iff.mpr
-    apply TbeOp0145.isMengerSpace_iff_wins.mp
-    exact selectionSfin_iff_sFinite.mpr
-      (menger_of_sFinite_gamma_omega (selectionSfin_iff_sFinite.mp h))
-  have h := selectionSfin_omega_iff_wins.mpr (hp.omega_union (hw A ha) (hw B hb))
-  exact fun U hu ↦ h U (fun n ↦ gammaCovers_subset_omegaCovers (hu n))
+  let C (i : Bool) := if i then A else B
+  have he : A ∪ B = ⋃ i, C i := by
+    ext x
+    simp [C, Bool.exists_bool, or_comm]
+  rw [he, selectionSfin_iff_sFinite]
+  apply hp.gammaOmega_iUnion
+  rintro (_ | _)
+  · exact selectionSfin_iff_sFinite.mp hb
+  exact selectionSfin_iff_sFinite.mp ha
 
 /-- TBE-OP-2608, the positive direction for finite selection from open γ-covers
 to ω-covers. -/

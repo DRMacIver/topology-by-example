@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4289
+resolution: consistent
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.not_borel_additive"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH construct two sets of integer sequences with full sumset whose
+  increasing finite tuples eventually avoid each meagre set. Each summand
+  admits single Borel ω-selection, but the union fails even finite selection
+  from open γ-covers to ω-covers. Transfer by a real embedding.

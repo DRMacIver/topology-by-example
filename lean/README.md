@@ -1651,6 +1651,16 @@ Borel ω-selection and transfer across free topological groups.
 `Theorems/CountableCoversSize` gives three selection results below the
 dominating number for countable covers with arbitrary member predicates.
 
+The `Theorems/LuzinPair` modules construct two subsets of the integer
+sequences with full sumset under CH. Each increasing tuple from either
+sequence eventually belongs to any prescribed residual set. The
+`LuzinBorel` modules turn this property into single selection for
+countable Borel ω-covers. `LuzinSumObstruction` transfers the pair to
+the real line and shows that the union fails even finite selection
+from γ-covers to ω-covers. Under Menger productivity,
+`MillerConsequencesGamma` gives countable additivity of this selection
+principle for subspaces of separable metrizable spaces.
+
 ## Proper forcing and the Laver model
 
 `Forcing/Proper/CountableCover` proves countable covering for proper forcing.
