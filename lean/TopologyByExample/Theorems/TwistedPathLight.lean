@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TwistedPathSuslinian
+public import TopologyByExample.Theorems.Crossing.Suslinian
 import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!

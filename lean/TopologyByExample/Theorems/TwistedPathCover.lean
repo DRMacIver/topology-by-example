@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TwistedPathLight
+public import TopologyByExample.Theorems.TwistedPathLight
 import TopologyByExample.Theorems.ForcingBaseTwin092
 import Mathlib.Topology.Baire.Lemmas
 

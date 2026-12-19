@@ -2337,6 +2337,9 @@ public import TopologyByExample.Theorems.Crossing.PathAvoidance
 public import TopologyByExample.Theorems.Crossing.Projection
 public import TopologyByExample.Theorems.Crossing.ResidualHeight
 public import TopologyByExample.Theorems.Crossing.Suslinian
+public import TopologyByExample.Theorems.TwistedPathCover
+public import TopologyByExample.Theorems.TwistedPathLight
+public import TopologyByExample.Theorems.TwistedPathSphere
 public import TopologyByExample.Theorems.Crossing.SuslinianFibres
 public import TopologyByExample.Theorems.CubeAndUpperPlane
 public import TopologyByExample.Theorems.CuratedHundredResolutions

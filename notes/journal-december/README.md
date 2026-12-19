@@ -23,7 +23,7 @@ priority claims.
 | 14 | Miller's hierarchy | [84, ordinal sums and exact tree ranks](84-miller.md) |
 | 15 | Complementary topologies | [85, traces, trees and countable powers](85-complements.md) |
 | 16 | Scattered quotients | [86, simultaneous open traces and prescribed quasicomponents](86-scattered.md) |
-| 17 | Paths in perfectly normal continua | Opposite implications for prescribed sphere fibres |
+| 17 | Paths in perfectly normal continua | [87, sphere fibres and open colouring](87-paths.md) |
 | 18 | Homogeneous spaces with a cut point | Apply the order representation to point stabilisers |
 | 19 | Sequential Boolean function spaces | State the reflection for arbitrary domains |
 | 20 | Joins of Fréchet group topologies | Give the sequence-group reduction from a bad square |

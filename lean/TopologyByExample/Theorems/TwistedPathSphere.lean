@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TwistedPathLight
+public import TopologyByExample.Theorems.TwistedPathLight
 public import TopologyByExample.Spaces.TwistedDisk
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 import Mathlib.Topology.Connected.LocallyPathConnected
