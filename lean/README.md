@@ -1372,6 +1372,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
   simplified Arens square and compact-complement real line.
 - `TopologyByExample/Theorems/SquareConeArcs.lean` and `SineCurveArcs.lean`:
   global arcs in the two squares, extended sine curve and Warsaw circle.
+- `TopologyByExample/Theorems/CwManifold.lean` supplies a fixed-dimensional
+  manifold structure for compact homogeneous CW complexes. The companion
+  modules ending in `Classes` and `Orientation` prove top homology nonvanishing
+  modulo two and, when first integral homology vanishes, over every field.
+  `CwManifoldMonodromy` supplies the section theorem for abelian coverings.
+  `CwManifoldAcyclic` and `CwManifoldRational` give the acyclicity obstructions.
 - `TopologyByExample/Theorems/CountableRemainderMetacompact.lean`,
   `DeletedRadiusMetacompact.lean` and `DeletedDiameterMetacompact.lean`: point-finite
   refinements with countable or closed discrete remainders in modified planes.
@@ -1381,6 +1387,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/UltrafilterCardinalities.lean` and
   `FanCardinality.lean`: exact cardinalities of ultrafilter spaces and the
   punctured Knaster–Kuratowski fan.
+- `TopologyByExample/Theorems/GraphApproxLimit.lean` and
+  `GraphApproxTransfer.lean` give uniform approximation through late
+  stages of inverse sequences and transfer fibre bounds to the limit.
+  The companion modules culminating in `GraphApproxParity.lean` and
+  `GraphApproxCollision.lean` pass from open star covers to marked walks,
+  recover vertex marks and bound the fibres of maps from a four-od into a triod.
 - `TopologyByExample/Theorems/TowerCardinalityCases.lean`: tower-sized spaces
   and conditional comparisons with the continuum.
 - `TopologyByExample/Theorems/MarkovFree.lean` and its companions

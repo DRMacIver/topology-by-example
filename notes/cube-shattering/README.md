@@ -1133,6 +1133,27 @@ The union of the original cubes falls from 2,770,498,719,055,872 to
 **2,739,473,787,912,192** assignments. The full ZFC count falls from
 8,088,562,874,167,297,928 to **8,028,957,634,554,967,864**.
 
+## Compact injections and finite orbits
+
+At `9a77e8b92` the maximum dimension is 40 with **72,500** cubes.
+In 2,160 of them all eight properties in the
+[exclusion](radial-orbits.txt) are free. The [saved cube](cube-9a77e8b92.json)
+is one of these. Each loses exactly $1/256$ of its assignments,
+leaving **1,095,216,660,480** and a 39-dimensional face. None of
+the fixed backgrounds is excluded.
+
+The [underlying theorem](../../content/theorems/compact-injections-finite-commuting-orbits.md)
+applies to a continuous injection into a pseudoradial compactly
+generated coherent well-filtered $T_D$ space whose homeomorphisms
+commute and have finitely many orbits. If the domain is infinite
+compact Hausdorff, it has a nontrivial convergent sequence. This rules
+out a copy of $\beta\mathbb N$.
+
+There are **70,340** intact maximum cubes. The union of the original
+cubes falls from 2,513,058,379,333,632 to **2,512,288,909,099,008**
+assignments. Full ZFC counts fall from 8,028,957,634,554,967,864 to
+**8,028,648,075,616,962,928**.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1168,6 +1189,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/disc
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/based-loops.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-point-bumps.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/radial-orbits.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
