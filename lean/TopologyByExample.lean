@@ -837,6 +837,7 @@ public import TopologyByExample.Theorems.CompactRadialOrbits
 public import TopologyByExample.Theorems.CompactTestConstraints
 public import TopologyByExample.Theorems.CompactTestDispersion
 public import TopologyByExample.Theorems.CompactTestLayers
+public import TopologyByExample.Theorems.CompactTestSpecialisations
 public import TopologyByExample.Theorems.CompactTestTightness
 public import TopologyByExample.Theorems.CompactTraceChoices
 public import TopologyByExample.Theorems.CompactTraceSelection
@@ -1737,9 +1738,11 @@ public import TopologyByExample.Theorems.CompactCircleLocal
 public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
 public import TopologyByExample.Theorems.RadialSplicing
+public import TopologyByExample.Theorems.RadialSpread
 public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.RelativeCompactTraces
 public import TopologyByExample.Theorems.SeparableWeight
+public import TopologyByExample.Theorems.SequentialLayers
 public import TopologyByExample.Theorems.SequentialOrbitCodes
 public import TopologyByExample.Theorems.SingleCompactChoices
 public import TopologyByExample.Theorems.SpreadExteriorDensity
