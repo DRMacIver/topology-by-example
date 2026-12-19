@@ -1,10 +1,10 @@
 \chapter{Unresolved Regions and Research Frontiers}
 \label{chap:frontier}
 
-This chapter analyses the \HomeoUnresCount\ candidate profiles that remain unresolved in
-Version~\MonographVersion\ and situates them against the classical literature on homeomorphism
-groups. Everything reported as a literature result below is explicitly unformalised background
-outside the Lean~4 certificate.
+Each of the \HomeoUnresCount\ profiles below is compatible with the implications
+used in the projection. Some may follow from existing results once the examples
+or implications are worked out in greater detail. The literature and research
+directions in this chapter provide context for the verified tables.
 
 \section{Disjoint Priority Triage of the Unresolved Frontier}
 
@@ -28,18 +28,18 @@ Thornton's theorem \cite{thornton-1972} gives a complementary result about
 the group itself. Every finite group occurs as the homeomorphism group of
 a finite $\Tzero$ space.
 
-\subsection{de Groot's Representation Theorem and Countable/Abelian/Torsion Homeomorphism Groups}
+\subsection{Countably Infinite Homeomorphism Groups}
 
-A celebrated theorem of de Groot \cite{degroot-1959} proves that every group $G$ is isomorphic to
-$\Homeo(X)$ for a connected, locally connected, complete metrizable (indeed one-dimensional
-metric) space $X$---and for every finite or countable group, even a compact metrizable continuum
-built from Cook-type rigid building blocks \cite{cook-1967}. Formalising a countable-group
-construction (such as a compact metrizable space with $\Homeo(X) \cong \Z$, or an infinite torsion
-group $\bigoplus_{\omega} \Z/2\Z$ realised on a connected metrizable space) would test
-the $\mathrm{CntH} \land \neg\mathrm{FinH}$ sector. Its three verified examples all fail
-$\Tone$. In a separable space with countably infinite homeomorphism group, the stabiliser
-obstruction in \Cref{chap:exclusions} rules out $\mathrm{CDH}$, since discreteness
-would force finiteness.
+Group representation theorems such as de Groot's \cite{degroot-1959} suggest a
+construction problem. How much control over the action can we retain while
+prescribing the abstract group? For instance, the witness for
+\href{https://topologybyexample.com/problems/tbe-op-6398.html}{TBE-OP-6398}
+is a countable connected Hausdorff space with infinite dihedral homeomorphism
+group. Its action interchanges any two points but is not strongly
+$2$-homogeneous. The compact-open topology makes this a topological group.
+In any separable space with countably infinite homeomorphism group, the
+stabiliser obstruction in \Cref{chap:exclusions} rules out $\mathrm{CDH}$,
+since discreteness would force finiteness.
 
 \subsection{Uniquely Homogeneous Hausdorff Spaces}
 
@@ -62,33 +62,30 @@ map. In particular, for an abelian group, inversion rules out any element
 of order greater than two or of infinite order. Even when all such automorphisms
 are trivial, one must still account for homeomorphisms that do not preserve
 the group law. The clopen swap argument shows that every disconnected uniquely
-homogeneous space is discrete. The study leaves $115$ unresolved $\mathrm{UHom}$ candidates, including $57$ Hausdorff candidates.
+homogeneous space is discrete. For a Hausdorff example,
+\href{https://topologybyexample.com/problems/tbe-op-6171.html}{TBE-OP-6171}
+gives a uniquely homogeneous space with uncountable nonabelian homeomorphism
+group on which the compact-open topology fails to be a group topology.
 
 \subsection{Homogeneous Non-Bihomogeneous Continua and Higher Homogeneity}
 
 In the non-$\Tone$ regime, $\R_{\mathrm{ro}}$ and $\Z_{\mathrm{ro}}$ already witness
 $\mathrm{Hom} \land \neg\mathrm{BiH}$. In the compact metrizable regime, however, Knaster's
 problem of whether every homogeneous continuum is bihomogeneous stood open for decades until
-Krystyna Kuperberg's landmark counterexample \cite{kuperberg-1990}. Similarly, the exact
-boundaries between $\mathrm{2Hom}$, $\mathrm{SLH}$, $\mathrm{CDH}$, and $\mathrm{BiH}$ on Polish
-and locally compact spaces rely on the Effros open-mapping theorem \cite{effros-1965}, Burgess's
-theorems on $n$-homogeneous continua \cite{burgess-1954}, Ungar's characterisation of
-$2$-homogeneity and strong local homogeneity \cite{ungar-1975}, and Bales's theory of
-representable spaces \cite{bales-1976}. Formalising the Effros theorem and Ungar's results for
-compact metrizable spaces would eliminate a substantial block of unresolved candidates in the
-$\mathrm{2Hom}$ and $\mathrm{Hom}$ sectors.
+Krystyna Kuperberg's landmark counterexample \cite{kuperberg-1990}. The classification here
+also distinguishes transitivity on ordered pairs from the existence of
+homeomorphisms interchanging two points.
 
 \subsection{\texorpdfstring{$\mathrm{SLH}$}{SLH} versus \texorpdfstring{$\mathrm{CDH}$}{CDH}}
 
-For Polish spaces, Bennett \cite{bennett-1972} proved that every locally compact (in fact,
-separable completely metrizable) $\mathrm{SLH}$ space is $\mathrm{CDH}$, whereas without complete
-metrizability $\Q$ is $\mathrm{SLH} \land \neg\mathrm{CDH}$, and van Mill \cite{vanmill-1982}
-constructed a connected metrizable $\mathrm{SLH}$ space that fails $\mathrm{CDH}$. Conversely,
-Fitzpatrick and Zhou \cite{fitzpatrick-zhou-1992} showed that $\mathrm{CDH}$ interacts deeply with
-the Baire property and local connectedness. Formalising Bennett's theorem ($\mathrm{Cmp} \land
-\mathrm{Met} \land \mathrm{SLH} \Rightarrow \mathrm{CDH}$, and more generally Polish $\mathrm{SLH}
-\Rightarrow \mathrm{CDH}$) will directly eliminate all compact metrizable $\mathrm{SLH} \land
-\neg\mathrm{CDH}$ candidates.
+Every completely metrizable $\mathrm{SLH}$ space is $\mathrm{CDH}$. Given two
+countable dense sets, match their points alternately in the two directions.
+Strong local homogeneity allows each correction to fix the earlier matches.
+Choose the supports and their inverse images under the current map to have
+summably small diameters. Completeness gives limits of the maps and their
+inverses, and the two limits are inverse homeomorphisms. In particular, no
+compact metrizable $\mathrm{SLH}$ example can fail $\mathrm{CDH}$. The rationals
+show the importance of the completeness hypothesis.
 
 \subsection{Compact-Open Topologies Beyond Arens's Theorem}
 

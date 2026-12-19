@@ -31,10 +31,10 @@ homeomorphism groups study under the ambient hypothesis $\Tzero$:
     collapse, and subsingleton collapses.
   \item \textbf{Witness library (\HomeoZfcCount\ verified $\ZFC$ profiles):} operator transfer
     calculi for disjoint sums (including invariant-summand product decompositions), products,
-    countable powers, and closed and open extensions---together with thirty-nine base $\Tzero$
+    countable powers, and closed and open extensions---together with named
     spaces spanning finite posets, right-order topologies, cofinite and cocountable spaces,
     Euclidean manifolds, the two-sphere, the dyadic solenoid, Cantor and Baire spaces, the
-    rationals, and rigid dendrite sums---realise \HomeoZfcCount\ distinct verified $\ZFC$ profiles,
+    rationals, and rigid dendrite sums, and existence theorems from the problem catalogue---realise \HomeoZfcCount\ distinct verified $\ZFC$ profiles,
     witnessing every one of the twenty-three properties both positively and negatively.
   \item \textbf{Structured research frontier:} stratum tables across group-size, transitivity, and
     separation axes, together with an exact disjoint triage of all \HomeoUnresCount\ unresolved
@@ -45,7 +45,15 @@ homeomorphism groups study under the ambient hypothesis $\Tzero$:
 \end{itemize}
 \end{summarybox}
 
-Every implication theorem, base-space evaluation, witness construction, and candidate cover bound
-presented as verified in this monograph is machine-checked in Lean~4 against a pinned snapshot of
-Mathlib. External literature results and open problems discussed in \Cref{chap:frontier} are
-marked explicitly as unformalised background rather than Lean-verified claims.
+To count candidates we conjoin the verified implications with $\Tzero$,
+project onto the twenty-three coordinates and enumerate the distinct assignments.
+A second check tests that each assignment extends to a model and that excluding
+the entire list makes the formula unsatisfiable. Satisfying these constraints
+alone gives no existence theorem.
+
+For \HomeoConstructionCount\ profiles we evaluate a space or a construction from
+named spaces. For the other \HomeoSolutionCount\ we start with an existence
+theorem from the problem catalogue. In either case we require all twenty-three
+signs and $\Tzero$ for the same space. Lean checks the original mathematical
+claims. The projection, deductions from those claims and counts are computed
+separately.

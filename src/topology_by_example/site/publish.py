@@ -228,7 +228,8 @@ def _unformalised(full: Content, ref: Refuted) -> list[tuple[str, str]]:
     return [("theorem", t) for t in ref.theorems if full.theorems[t].status != "lean"]
 
 
-def classify_row(full: Content, pub: Content, listed: set[str], props, row: str, res) -> RowClass:
+def classify_row(full: Content, pub: Content, listed: set[str], props, row: str, res, *,
+                 checked_study=None, catalogue=None) -> RowClass:
     if isinstance(res, Refuted):
         missing = _unformalised(full, res)
         if not missing:
@@ -241,8 +242,9 @@ def classify_row(full: Content, pub: Content, listed: set[str], props, row: str,
             witness = study.sparse.witnesses.get(word(row)) if study.sparse else None
             if (witness and not res.requires and tuple(props) == tuple(study.properties)
                     and solution_id(witness["recipe"]) == res.expression.problem_id
-                    and (study.lean or study.sparse.manifest.get("external_sat")) and not proof_problems(full, study)):
-                check_witness(pub, study, witness)
+                    and (study.lean or study.sparse.manifest.get("external_sat"))
+                    and (study is checked_study or not proof_problems(full, study))):
+                check_witness(pub, study, witness, catalogue=catalogue)
                 return RowClass("witness")
             return RowClass("expected", "witness", [("slice", study.id)])
         # a witness's own axioms matter only for a conditional witness (from conditional spaces)
