@@ -1997,6 +1997,7 @@ public import TopologyByExample.Theorems.CountableActionsProduct
 public import TopologyByExample.Theorems.CountableActionsReflection
 public import TopologyByExample.Theorems.CountableActionsSplit
 public import TopologyByExample.Theorems.CountableActionsNoetherian
+public import TopologyByExample.Theorems.CountableActionsLines
 public import TopologyByExample.Theorems.InseparablePoint
 public import TopologyByExample.Theorems.DoubleReflections
 public import TopologyByExample.Theorems.ContinuumPowerCDH
