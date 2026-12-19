@@ -43,3 +43,18 @@ For infinite Tychonoff $X$, finite interpolation also gives a
 [closed Hilbert cube](../theorems/pointwise-function-space-closed-hilbert-cube.md)
 inside $C_p(X)$. No point has a compact neighbourhood by the
 [finite support argument](../theorems/pointwise-function-space-nowhere-locally-compact.md).
+
+For Tychonoff $X$, the choice of range changes the test for σ-compactness.
+[Real-valued functions](../theorems/cp-real-sigma-compact.md) give a
+σ-compact space exactly when $X$ is finite. For
+[interval-valued functions](../theorems/cp-unit-interval-target-sigma-compact.md)
+the condition is discreteness of $X$.
+
+Boolean functions depend only on the [clopen image](../theorems/pointwise-function-space-clopen-image.md)
+of $X$. They form a space with the
+[countable chain condition](../theorems/pointwise-function-space-ccc-totally-separated-target.md).
+It is [compact](../theorems/boolean-pointwise-compact.md) precisely when
+the clopen image is discrete. Examples include the
+[two constants on the interval](../spaces/finite-discrete/results/boolean-pointwise-interval.md),
+[clopen subsets of the Cantor set](../spaces/cp-bool-cantor/index.md) and
+[all subsets of the discrete real line](../spaces/cantor-cube-continuum/results/boolean-pointwise-functions.md).
