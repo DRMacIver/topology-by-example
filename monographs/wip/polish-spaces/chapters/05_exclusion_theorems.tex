@@ -330,6 +330,90 @@ $\mathrm{Homeo}(X)$ \cite{ungar-1975,ungar-1978}, any two points in a connected 
 exchanged by an autohomeomorphism (yielding bihomogeneity), and the connected components of a small
 neighbourhood are open (yielding local connectedness). $\blacksquare$
 
+\section{Countable dispersion and dimension in contractible spaces}
+
+\begin{theorem}\label{thm:polish-arc-dimension}
+For a locally connected contractible Polish space $X$, the following
+conditions are equivalent.
+\begin{enumerate}
+  \item $X$ has a countable dispersion set.
+  \item $\dim X\le 1$.
+  \item $X$ contains no simple closed curve.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $X$ contains a circle. Under (1), the image of a nullhomotopy
+of this circle is compact and inherits a countable dispersion set.
+It therefore has dimension at most one. The circle extension theorem
+extends the inverse parametrisation to this image, giving a contraction
+of the circle in itself. Under (2) the same extension is available on
+all of $X$. Either hypothesis thus gives (3).
+
+Assume (3). By complete metrizability and local connectedness, $X$ is
+locally path connected. Any two distinct points are joined by a unique
+arc. Moreover, every connected set containing its endpoints contains
+the arc. Indeed, if an interior point were missing, the endpoints would
+lie in the same component of its complement. This open component is
+path connected and would supply another arc. Write $[a,b]$ for the
+arc, allowing $[a,a]=\{a\}$.
+
+To prove (1), fix a countable basis. For each pair of basic open sets
+choose, if possible, a point common to all connected sets meeting both.
+If a connected set contains distinct points $x,y$, take disjoint
+connected open neighbourhoods $U,V$ of $x,y$. Some point of $[x,y]$
+lies outside $U\cup V$. It belongs to every connected set meeting
+both $U$ and $V$, since adjoining $U$ and $V$ to that set gives a
+connected set containing $x$ and $y$. Choose basic neighbourhoods of
+$x,y$ inside $U,V$ respectively. The point selected for this pair
+belongs to the original connected set, as required.
+
+To prove (2), choose continuous functions $g_n:X\to[0,1]$ so that for
+every compact $K$ in an open $V$, one of them vanishes on $K$ and
+equals one outside $V$. Indeed, for each such pair choose finite
+unions $A,B$ of basic open sets with
+$K\subseteq A\subseteq\overline A\subseteq B\subseteq V$.
+Urysohn functions for the countably many possible pairs
+$\overline A,X\setminus B$ suffice.
+
+Fix $r\in X$ and define a height by
+\[
+  h(x)=\sum_{n\ge0}2^{-n}\max_{z\in[r,x]}g_n(z).
+\]
+Each maximum varies continuously. When $x,y$ lie in a connected open
+set on which $g_n$ has small oscillation, the arc $[x,y]$ stays there.
+Use $[r,y]\subseteq [r,x]\cup[x,y]$ and the reverse comparison.
+The series converges uniformly, so $h$ is continuous.
+
+For every open $V$ containing $[r,x]$ there exists $\delta>0$ such that
+\[
+  y\notin V,\quad w\in[r,x]\cap[r,y]
+  \quad\Longrightarrow\quad h(y)-h(w)\ge\delta .
+\]
+Indeed, take $\delta=2^{-n}$ for the function separating $[r,x]$ from
+$X\setminus V$. Its maximum increases from zero to one between $w$ and
+$y$, and no other maximum decreases. Applying this to a proper initial
+subarc and the complement of the final point shows that $h$ increases
+strictly on every arc starting at $r$.
+
+Given an open neighbourhood $U$ of $x$, the compact set $[r,x]\setminus U$
+lies below some height $t<h(x)$. Apply the estimate to
+$V=U\cup\{h<t\}$. Choose $\varepsilon>0$ with $2\varepsilon<\delta$
+and $h(x)-\varepsilon>t$. The component of $x$ in the strip
+$\{|h-h(x)|<\varepsilon\}$ lies in $U$. For any $y$ in this component,
+$[x,y]$ lies in the strip and meets $[r,x]\cap[r,y]$, since these
+two closed arcs cover $[x,y]$ and contain its respective endpoints.
+At any such meeting point $w$, we have $h(y)-h(w)<\delta$.
+Thus $y\in V$ and hence $y\in U$.
+
+Finally split $X$ into the points of rational and irrational height.
+In either part, shrink the strip using endpoints of the other kind.
+The strip has clopen trace, as does each component, open by local
+connectedness and closed in the strip. These traces form a clopen basis
+in each part. A separable metric space covered by two zero-dimensional
+subspaces has dimension at most one.
+\end{proof}
+
 \section{Countable dispersion sets and symmetry}
 
 \begin{theorem}

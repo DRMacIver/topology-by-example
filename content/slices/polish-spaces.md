@@ -97,6 +97,11 @@ For example, the wedge of two [pseudo-arcs](../spaces/pseudo-arc/index.md)
 is compact and [has a cut point](../theorems/wedge-has-cut-point.md),
 so it cannot be homogeneous.
 
+In a locally connected contractible Polish space,
+[a countable dispersion set forces dimension at most one](../theorems/polish-locally-connected-contractible-dispersion-dimension.md),
+and [the converse holds](../theorems/polish-locally-connected-contractible-dimension-dispersion.md).
+In either case there is a unique arc between any two distinct points.
+
 Two embeddings constrain locally compact Polish groups. A nontrivial connected
 component gives [an arc through the identity](../theorems/locally-compact-group-arc.md).
 Infinite covering dimension gives [a closed Hilbert cube](../theorems/locally-compact-group-hilbert-cube.md),
