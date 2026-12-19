@@ -1732,6 +1732,7 @@ public import TopologyByExample.Theorems.MonotoneLight
 public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
+public import TopologyByExample.Theorems.PeriodicTranslates
 public import TopologyByExample.Theorems.PiExtent
 public import TopologyByExample.Theorems.PointNetworkCompactness
 public import TopologyByExample.Theorems.PrespectralHomeomorphisms

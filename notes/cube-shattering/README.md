@@ -1607,6 +1607,24 @@ This bounds the cardinality below every measurable cardinal.
 [Countable fibres](../../content/theorems/below-measurable-countable-fibres.md)
 let us lift bounds of this kind from the Kolmogorov quotient.
 
+## Periodic translates
+
+From `e07cc3e9a`, [eight implications](periodic-translates.txt) take the
+full ZFC count from **4,236,404,499,949,294,929** to
+**4,232,154,132,942,873,403**, a gain of **0.1003%** or **0.00145
+effective bits**. All 67,860 maximum cubes survive. Including the
+additional clauses on `0f53b4391`, the count falls from
+**3,723,328,481,394,493,749** to **3,719,387,824,410,739,807** with
+all 67,320 maximum cubes intact.
+
+In a space of countable spread whose homeomorphisms commute and have
+finite order, countably many translates of any open neighbourhood cover
+the [orbit of its point](../../content/theorems/abelian-torsion-spread-orbit-cover.md).
+With countably many orbits, countable π-character then gives
+[separability](../../content/theorems/abelian-torsion-spread-countable-orbits-separable.md).
+[Local covering conditions](../../content/theorems/abelian-torsion-spread-relative-lindelof-neighbourhoods.md)
+give Lindelöfness by the same orbit argument.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1665,6 +1683,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/lind
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cellularity-and-irreducible-sets.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pi-bases-and-extent.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/density-and-measurable-bounds.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/periodic-translates.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
