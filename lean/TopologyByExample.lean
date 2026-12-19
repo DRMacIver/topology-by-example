@@ -849,6 +849,7 @@ public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LineWithDoubledRationals
 public import TopologyByExample.Spaces.LiphamAmalgamWitnesses
+public import TopologyByExample.Spaces.LiphamCategoryModels
 public import TopologyByExample.Spaces.LiphamConeCorkscrew
 public import TopologyByExample.Spaces.LiphamConeDoubleArrow
 public import TopologyByExample.Spaces.LiphamConeFranklin
@@ -860,7 +861,9 @@ public import TopologyByExample.Spaces.LiphamGluedWitnesses
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LiphamMultipliedWitnesses
 public import TopologyByExample.Spaces.LiphamPolWitnesses
+public import TopologyByExample.Spaces.LiphamPolishCone
 public import TopologyByExample.Spaces.LiphamPortWitnesses
+public import TopologyByExample.Spaces.LiphamRationalSheets
 public import TopologyByExample.Spaces.LiphamRefinedWitnesses
 public import TopologyByExample.Spaces.LiphamSeparationWitnesses
 public import TopologyByExample.Spaces.LiphamSharpWitnesses
@@ -2231,6 +2234,8 @@ public import TopologyByExample.Theorems.LinearHomeomorphisms
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkRefinements
 public import TopologyByExample.Theorems.LiphamBouquet
+public import TopologyByExample.Theorems.LiphamCategoryCones
+public import TopologyByExample.Theorems.LiphamCompleteCone
 public import TopologyByExample.Theorems.LiphamCozero
 public import TopologyByExample.Theorems.LiphamGeneral
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions

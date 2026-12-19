@@ -45,6 +45,84 @@ sparse:
   - recipe: metric-port-bouquet-ordinal
     axioms:
     - ch
+  - recipe: polish-lipham-cone
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: rational-sheet-lipham-space
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(double-novak)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(double-novak)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(compact-leaf-limit)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(compact-leaf-limit)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(cofinite-left-ray-omega-one)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(tight-novak)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(tight-novak)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(refined-rigid-tree)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(refined-rigid-tree)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(rational-extension-plane, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(rational-extension-plane, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(strong-parallel-line)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(strong-parallel-line)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(deleted-rational-bernstein-niemytzki-corkscrew, branch-fan))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(deleted-rational-bernstein-niemytzki-corkscrew, branch-fan))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(deleted-rational-bernstein-niemytzki-corkscrew)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(deleted-rational-bernstein-niemytzki-corkscrew)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(naturals-continuum-power)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(naturals-continuum-power)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sorgenfrey-plane)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sorgenfrey-plane)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(franklin-rajagopalan-plus-compactification)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(franklin-rajagopalan-plus-compactification)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(cofinal-flips)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(cofinal-flips)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(franklin-rajagopalan-initial, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sum(franklin-rajagopalan-initial, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(double-arrow-square)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(double-arrow-square)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(scattered-plane-line-quotient)
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: nonbaire-lipham-cone(scattered-plane-line-quotient)
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: baire-lipham-cone(branch-fan)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(branch-fan)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: baire-lipham-cone(sum(todorcevic-strong-s-space, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: nonbaire-lipham-cone(sum(todorcevic-strong-s-space, sorgenfrey-line))
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: baire-lipham-cone(sorgenfrey-line)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: nonbaire-lipham-cone(sorgenfrey-line)
+    axioms: [vidnyanszky-coanalytic-induction]
 ---
 This work-in-progress collection investigates nineteen properties of **Lipham spaces** —
 [nondegenerate](../properties/nondegenerate.md), [T₁](../properties/t1.md),
@@ -74,10 +152,9 @@ the incremental path toward a Polish example:
 Every Lipham space is already connected and totally path disconnected, and none can be path
 connected, injectively path connected, contractible, scattered, discrete, finite, linearly orderable,
 embeddable in the real line, zero-dimensional, totally disconnected, or ultraconnected. Every
-Polish Lipham space would be simultaneously completely metrizable, separable, perfectly normal,
-paracompact, Lindelöf, Baire, non-compact, non-$\sigma$-compact, not locally connected, and would
-have a countable dispersion set; studying these properties over general Lipham spaces maps the
-exact obstructions and constructions along the road toward (or ruling out) a Polish example.
+Polish Lipham space is completely metrizable, separable, perfectly normal, paracompact,
+Lindelöf and Baire. It has a countable dispersion set and is neither $\sigma$-compact
+nor locally connected. This leaves three possibilities for its symmetry properties.
 
 Every [separable](../properties/separable.md) [countable dense homogeneous](../properties/countable-dense-homogeneous.md) space has [open homeomorphism orbits](../theorems/separable-cdh-implies-open-orbits.md), and a [connected space with open orbits is homogeneous](../theorems/open-orbits-connected-implies-homogeneous.md). So a separable countable dense homogeneous Lipham space is homogeneous. In fact, since [a biconnected space cannot be a cut-point space](../theorems/biconnected-implies-not-cut-point-space.md), it is [strongly $2$-homogeneous](../theorems/connected-separable-cdh-not-cut-point-space-implies-strongly-2-homogeneous.md).
 
@@ -195,7 +272,43 @@ Under the [continuum hypothesis](../axioms/ch.md), four further candidate combin
 
 With these, all nineteen properties take both truth values. The [metric port bouquet over $\omega_1$](../spaces/metric-port-bouquet-ordinal/index.md), constructed under the continuum hypothesis, has the same combination as the amalgam port bouquet over $\omega_1$ above.
 
-Under [Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md), which holds in $V = L$, the [Polish biconnected space without a dispersion point](../spaces/polish-biconnected-vl/index.md) is a Polish Lipham space: it is completely metrizable, separable and Baire, with a countable dispersion set. Whether it is homogeneous or countable dense homogeneous is not settled here.
+### Examples from coanalytic induction
+
+[Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md)
+holds in $V=L$. It gives a [Polish Lipham space](../spaces/polish-biconnected-vl/index.md)
+with a countable closed set of marked points. Two modifications of this space
+are separable, metrizable and nonhomogeneous.
+
+- The [Polish Lipham cone](../spaces/polish-lipham-cone/index.md) is completely
+  metrizable. Every neighbourhood of a point in the exceptional fibre contains
+  a copy of the Rubin–Schori–Walsh space, while a nonempty open part of the
+  graph has dimension at most one.
+- The [rational sheets](../spaces/rational-sheet-lipham-space/index.md) share
+  only the marked points. They give a non-Baire example with a nonempty
+  open Baire subspace.
+
+These two modifications do not decide homogeneity of the original space.
+The [Baire](../theorems/baire-lipham-cone-properties.md) and
+[non-Baire](../theorems/nonbaire-lipham-cone-properties.md) cone constructions
+give 37 further combinations under $V=L$. For example, the
+[Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) as fibre gives two
+separable first-countable completely regular nonnormal spaces which differ
+only in the Baire property among the nineteen properties. The examples using
+the [scattered plane with a line collapsed](../spaces/scattered-plane-line-quotient/index.md)
+and [Todorčević's strong S-space](../spaces/todorcevic-strong-s-space/index.md)
+also use the continuum hypothesis.
+
+## Countable dispersion under CH
+
+Under the continuum hypothesis, every
+[second-countable](../theorems/ch-second-countable-biconnected-implies-countable-dispersion-set.md)
+Lipham space has a countable dispersion set. So does every
+[separable homogeneous Lindelöf](../theorems/ch-biconnected-homogeneous-dispersion.md)
+Lipham space. For perfectly normal Lindelöf Lipham spaces it suffices to assume
+either [separability](../theorems/ch-separable-perfectly-normal-lindelof-biconnected-dispersion.md)
+or [first countability](../theorems/ch-first-countable-perfectly-normal-lindelof-biconnected-dispersion.md).
+Together these implications exclude 90 of the 687 combinations left by the ZFC
+obstructions.
 
 ## Status of the classification
 
