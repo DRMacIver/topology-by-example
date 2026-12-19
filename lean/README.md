@@ -2072,6 +2072,14 @@ of the domain. `Theorems/CpOrdinalRestriction.lean` uses the real case to
 distinguish the pointwise function spaces on the open and closed ordinal
 intervals at ω₁, despite the continuous bijection given by restriction.
 
+`Theorems/CpCountability.lean` and `CpSeparable.lean` treat countable
+networks, local bases, separability, and pullback along injections and
+quotient maps. `CpInterpolation.lean` prescribes values on a finite set.
+`CpTransfers.lean` applies this to category and also treats pointwise group
+operations, contractions and full products on discrete domains.
+`CpOrdinalLinear.lean` proves linearity of pullback and shows that extension
+to the terminal ordinal is discontinuous.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
@@ -2543,6 +2551,17 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Theorems/PseudoArcExtensionSwaps.lean` and `Theorems/PseudoArcExtensionPower.lean`: the swap
   and countable-power fixed-point arguments of the pseudo-arc solutions, moved from
   `OpenProblems/Resolved/` into the main library.
+
+## Compact groups
+
+`Theorems/CompactCharacterDuality` realises characters of the discrete dual
+of a compact Hausdorff abelian group by evaluation. The other
+`CompactCharacter` modules construct one-parameter subgroups distinguished
+by finite-dimensional unitary representations. In particular, every closed
+subgroup with a nontrivial identity component contains an arc through the
+identity. The three `CompactCube` modules use nested compact cosets to
+embed the Hilbert cube in every infinite-dimensional first-countable
+compact Hausdorff group.
 
 ## Rays with repeated attachments
 

@@ -1658,6 +1658,16 @@
   year: 2003
   series: Encyclopedia of Mathematics and its Applications, vol. 93
   publisher: Cambridge University Press, Cambridge
+- id: hofmann-morris-2000-dimension
+  kind: reference
+  authors: [Karl H. Hofmann, Sidney A. Morris]
+  title: Transitive Actions of Compact Groups and Topological Dimension
+  year: 2000
+  journal: Journal of Algebra
+  volume: 234
+  pages: 454–479
+  doi: 10.1006/jabr.2000.8543
+  url: https://www.sidneymorris.net/Morris125.pdf
 - id: hart-van-mill-simon-2014-recent-progress-iii
   kind: reference
   authors:
