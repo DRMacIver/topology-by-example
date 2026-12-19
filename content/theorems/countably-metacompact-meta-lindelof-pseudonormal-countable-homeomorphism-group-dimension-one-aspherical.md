@@ -1,0 +1,35 @@
+---
+name: Asphericity in countably metacompact meta-Lindelöf pseudonormal spaces of dimension at most one with a countable homeomorphism group
+kind: implication
+hypotheses: [meta-lindelof, countably-metacompact, pseudonormal, countable-homeomorphism-group, dim-at-most-one]
+conclusion: aspherical
+status: lean
+lean: TopologyByExample.SmallClassRetraction.meta_countable_aspherical
+---
+## Statement
+
+Let $X$ be a [pseudonormal](../properties/pseudonormal.md) space with
+[a countable homeomorphism group](../properties/countable-homeomorphism-group.md).
+Suppose $X$ is [countably metacompact](../properties/countably-metacompact.md) and
+[meta-Lindelöf](../properties/meta-lindelof.md)
+and has [dimension at most one](../properties/dim-at-most-one.md).
+Then $X$ is [aspherical](../properties/aspherical.md).
+
+## Proof
+
+A transposition of two indistinguishable points is a homeomorphism.
+Thus each class of indistinguishable points lies in a single orbit
+and is countable.
+
+Each point has [compact closure](t0-meta-lindelof-countably-metacompact-nonempty-implies-has-closed-point.md).
+Countable metacompactness gives countable compactness of the closure,
+and only countably many sets in a point-countable refinement can meet
+it. This step uses no separation axiom.
+
+The [closed points of the Kolmogorov quotient](pseudonormal-countable-classes-retraction.md)
+form a Hausdorff space $Y$ homotopy equivalent to $X$. A section
+embeds the quotient as a retract of $X$, and $Y$ is a retract of the
+quotient. Thus $Y$ has [dimension at most one](retract-covering-dimension.md).
+
+The [higher homotopy groups](weak-hausdorff-dimension-one-aspherical.md)
+of $Y$ vanish, so the same holds for $X$. $\blacksquare$

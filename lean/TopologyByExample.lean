@@ -817,10 +817,6 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
-public import TopologyByExample.Theorems.ChoquetPartitions
-public import TopologyByExample.Theorems.FinitePathPartitions
-public import TopologyByExample.Theorems.FixedPointCovers
-public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1337,6 +1333,7 @@ public import TopologyByExample.Theorems.ChainProfiles
 public import TopologyByExample.Theorems.ChenDimension
 public import TopologyByExample.Theorems.ChenPaths
 public import TopologyByExample.Theorems.ChoquetPairs
+public import TopologyByExample.Theorems.ChoquetPartitions
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
@@ -1776,12 +1773,14 @@ public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteOrderRefinements
 public import TopologyByExample.Theorems.FinitePathContractions
 public import TopologyByExample.Theorems.FinitePathCriteria
+public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FiniteRemainder
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.FiniteT0Biconnected
 public import TopologyByExample.Theorems.FiniteZeroCover
 public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
 public import TopologyByExample.Theorems.FixedMore
+public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.FixedSpecializations
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.ForcingBaseTwin092
@@ -1893,6 +1892,7 @@ public import TopologyByExample.Theorems.LeafBundle032
 public import TopologyByExample.Theorems.LeafBundle033
 public import TopologyByExample.Theorems.LexFibreProjection
 public import TopologyByExample.Theorems.LindelofCharacterBound
+public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinearHomeomorphisms
 public import TopologyByExample.Theorems.LinesWithOrigins
@@ -2383,6 +2383,7 @@ public import TopologyByExample.Theorems.SizeThreeGapResolutions
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallBridgeCube
+public import TopologyByExample.Theorems.SmallClassRetraction
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallDiagonalReflection
 public import TopologyByExample.Theorems.SmallFanTree
@@ -2468,6 +2469,8 @@ public import TopologyByExample.Theorems.SpecialAronszajnCountablyParacompact
 public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SplitHomeomorphisms
+public import TopologyByExample.Theorems.SpreadDensity
+public import TopologyByExample.Theorems.SpreadDimension
 public import TopologyByExample.Theorems.SquareCompactOpen
 public import TopologyByExample.Theorems.SquareSequence.FanTightness
 public import TopologyByExample.Theorems.StarCountableCovers

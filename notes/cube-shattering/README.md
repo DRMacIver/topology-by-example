@@ -646,6 +646,41 @@ are exactly the remaining maxima. Realisability remains open.
 | Union of the original maxima | 7,890,198,520,135,680 | 6,916,969,668,280,320 | 12.33% |
 | Full profiles before operator reductions | 12,426,981,623,326,740,267 | 11,461,930,201,107,493,465 | 7.77% |
 
+## Countable spread and the Kolmogorov quotient
+
+The [saved cube](cube-539142315.json) fixes connectedness,
+submetacompactness, failure of $T_0$ and failure of finiteness of the
+fundamental groups. Countability, commutativity or torsion of the
+homeomorphism group would each force the classes of indistinguishable
+points to be countable. Together with pseudonormality this gives
+[a Hausdorff retract of the Kolmogorov quotient](../../content/theorems/pseudonormal-countable-classes-retraction.md)
+homotopy equivalent to the space. There is also an
+[injective path criterion](../../content/theorems/pseudonormal-countable-classes-injective-paths.md)
+in the original space.
+
+The probability of pseudonormality and at least one of the three group
+conditions under a uniform assignment is $7/16$. In that case only three
+out of four choices for local and global injective path connectedness
+remain. In dimension at most one we must also have asphericity,
+torsion-free fundamental groups, torsion-free homology and nontrivial
+first homology. The fraction left is therefore
+$9/16+(7/16)(3/4)(1/2+1/32)=1509/2048$, or **1,620,276,412,416**
+assignments.
+
+These restrictions affect all 960 non-$T_0$ maxima. The
+[countable spread bounds](../../content/theorems/countable-dimensional-countable-spread-implies-density-at-most-c.md)
+affect 720 other cubes. A countable-dimensional space of countable
+spread has density at most $\mathfrak c$, and under $T_0$ its cardinality
+is at most $2^{\mathfrak c}$. The [62 implications](spread-and-quotients.txt)
+leave a 40-dimensional face in each of the 1,680 affected cubes. None loses
+half its assignments. All **57,720** surviving 41-dimensional cubes
+fix $T_0$ to true.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 5,921,127,813,611,520 | 5,839,570,159,534,080 | 1.38% |
+| Full profiles before operator reductions | 11,461,930,201,107,493,465 | 10,984,391,959,704,053,879 | 4.17% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -668,6 +703,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/perf
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-paths.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fixed-points-partitions.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/spread-and-quotients.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -733,6 +769,10 @@ and baseline fingerprint
 The fixed points and partitions comparison uses the 20,100-clause theory
 and baseline fingerprint
 `578afbec2a55171cda60add637c5c5c3a7e02a235a856fc1b63cfea04c3ba196`.
+
+The spread and quotient comparison uses the 20,162-clause theory
+and baseline fingerprint
+`553cf315b0e16c13026f36dbf8e34b1e379edbb064368fc3a9a50b674b1ceddb`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
