@@ -561,6 +561,8 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.CosetNoetherian
 public import TopologyByExample.Spaces.CosetTopologyGroup.Space
+public import TopologyByExample.Spaces.CountableActionsCyclic
+public import TopologyByExample.Spaces.CountableActionsPlane
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableClosureRefinement
 public import TopologyByExample.Spaces.CountableComplementExtension
@@ -1340,6 +1342,7 @@ public import TopologyByExample.Spaces.RealWithTwoGenericPoints
 public import TopologyByExample.Spaces.RealcompactBetaBouquet
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
+public import TopologyByExample.Spaces.RefinedTreeApex
 public import TopologyByExample.Spaces.RemovableRefinement
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.ReverseNatExtensionCantor
@@ -1359,6 +1362,7 @@ public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RigidEnvelope
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.RigidRationalSequence
+public import TopologyByExample.Spaces.RigidSquareBouquet
 public import TopologyByExample.Spaces.RigidTreeAttachment
 public import TopologyByExample.Spaces.RigidTreeExamples
 public import TopologyByExample.Spaces.RigidTreeExtensions
@@ -1697,6 +1701,7 @@ public import TopologyByExample.Theorems.ChainProfiles
 public import TopologyByExample.Theorems.ChenDimension
 public import TopologyByExample.Theorems.ChenPaths
 public import TopologyByExample.Theorems.ChoquetPairs
+public import TopologyByExample.Theorems.ClopenCompression
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
@@ -1948,6 +1953,7 @@ public import TopologyByExample.Theorems.CorkscrewDispersionTree
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorsonPerfectlyNormal
+public import TopologyByExample.Theorems.CountableActions
 public import TopologyByExample.Theorems.CountableBaireOrbits
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableClopenSeparation
@@ -2051,6 +2057,8 @@ public import TopologyByExample.Theorems.CurveHomologyTransfer
 public import TopologyByExample.Theorems.FiniteDimensionTorsion
 public import TopologyByExample.Theorems.FiniteHomologyModel
 public import TopologyByExample.Theorems.FiniteHomologySupport
+public import TopologyByExample.Theorems.LocalActions
+public import TopologyByExample.Theorems.LocalActionsSwaps
 public import TopologyByExample.Theorems.LocalCircleHomology
 public import TopologyByExample.Theorems.MonotoneSmallCircles
 public import TopologyByExample.Theorems.LightDimension
@@ -2809,6 +2817,7 @@ public import TopologyByExample.Theorems.RightSequence
 public import TopologyByExample.Theorems.RightSize
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidEnvelopeProperties
+public import TopologyByExample.Theorems.RigidMetricBouquet
 public import TopologyByExample.Theorems.RigidRetraction
 public import TopologyByExample.Theorems.RigidStarTree
 public import TopologyByExample.Theorems.RigidT0
