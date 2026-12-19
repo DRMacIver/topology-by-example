@@ -119,6 +119,9 @@ public import TopologyByExample.CountableSpaces
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
 public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.Bridge.AgreementIn
+public import TopologyByExample.Forcing.Bridge.AgreementInSyntax
+public import TopologyByExample.Forcing.Bridge.AgreementInBridge
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.CohenSymmetry.Batch
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
@@ -2074,6 +2077,11 @@ public import TopologyByExample.Theorems.CpCompactScattered
 public import TopologyByExample.Theorems.CpCountability
 public import TopologyByExample.Theorems.CpGamma
 public import TopologyByExample.Theorems.GerlitsNagyDelta
+public import TopologyByExample.Theorems.BorelSelectionDelta
+public import TopologyByExample.Theorems.BorelSelectionBalls
+public import TopologyByExample.Theorems.BorelSelectionImages
+public import TopologyByExample.Theorems.BorelSelection
+public import TopologyByExample.Theorems.BorelAgreement
 public import TopologyByExample.Theorems.CpInterpolation
 public import TopologyByExample.Theorems.CpLinear
 public import TopologyByExample.Theorems.CpMeasureSupport

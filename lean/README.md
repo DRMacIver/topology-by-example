@@ -2200,6 +2200,14 @@ operations, contractions and full products on discrete domains.
 `CpOrdinalLinear.lean` proves linearity of pullback and shows that extension
 to the terminal ordinal is discontinuous.
 
+`BorelSelectionDelta`, `BorelSelectionBalls`, `BorelSelectionImages` and
+`BorelSelection` give strong measure zero for metrizable images of
+δ-spaces and Rothberger spaces. Under Borel's conjecture the images
+are countable. `BorelAgreement` gives a sufficient condition on families
+in Baire space. `Forcing/Bridge/AgreementIn`, `AgreementInSyntax` and
+`AgreementInBridge` express this condition internally and verify its
+interpretation in the ambient universe.
+
 `Theorems/GammaSelection.lean` gives the indexed selection theorem used by
 `CpGamma.lean` in the Gerlits–Nagy characterisation. `GerlitsNagyDelta.lean`
 proves that the liminf property passes to continuous images and implies
