@@ -1373,6 +1373,34 @@ def _witnesses(content, literals, profiles):
             yield sid, tuple(sorted(needed))
 
 
+def _construction_witnesses(content, assignments, constructions):
+    """Test a family of unconditional recipes against complete signed profiles."""
+    from .construction_queries import parse_recipe
+    from .content import expr_spaces, expr_str
+    from .recipe_validation import validate_unconditional_recipe
+
+    def substitute(expr, sid):
+        if isinstance(expr, str):
+            return sid if expr == "X" else expr
+        op, args = expr
+        return op, tuple(substitute(arg, sid) for arg in args)
+
+    for template in dict.fromkeys(map(parse_recipe, constructions)):
+        if isinstance(template, str) or "X" not in expr_spaces(template):
+            raise ValueError(f"expected a construction with variable X: {expr_str(template)}")
+        for sid in content.spaces:
+            if space_requirements(content, sid):
+                continue
+            expr = substitute(template, sid)
+            validate_unconditional_recipe(content, expr)
+            values = row_values(evaluate(content, expr))
+            if values is None:
+                continue
+            for pid, literals in assignments.items():
+                if all(values.get(p) == want for p, want in literals):
+                    yield pid, expr_str(expr)
+
+
 def _new_side(entry, side):
     return side not in entry.known_sides and entry.model_question in ("", side)
 
@@ -1381,6 +1409,7 @@ def run_frontier_crossjoin(
     catalogue_path: Path = DEFAULT_CATALOGUE_PATH,
     solutions_path: Path = DEFAULT_SOLUTIONS_PATH,
     repo_root: Path = REPO_ROOT,
+    *, constructions: Sequence[str] = (),
 ) -> list[FrontierCrossJoinEntry]:
     """Look for unrecorded implications and witnesses. Hits still require Lean proofs."""
     catalogue = load_open_problems_catalogue(
@@ -1425,10 +1454,15 @@ def run_frontier_crossjoin(
             axioms, czfc, bridged, models, names,
         ))
 
+    constructed = collections.defaultdict(list)
+    candidates = {pid: lits for pid, lits in assignments.items() if pid not in zfc_rules}
+    for pid, recipe in _construction_witnesses(content, candidates, constructions):
+        constructed[pid].append(recipe)
+
     results = []
     for pid, (entry, query) in questions.items():
         positive = "consistent_not" if query.form == "universal" else "consistent"
-        zfc_wits = []
+        zfc_wits = constructed[pid]
         conditional = {}
         status = "open"
         if query.space:
@@ -1583,13 +1617,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         "frontier-crossjoin",
         help="Cross-join unsolved FrontierMined problems against content/ spaces, conditional theorems, and the 15 forcing models.",
     )
+    p_fc.add_argument("--construct", action="append", default=[], metavar="RECIPE",
+                      help="Also test a construction over each unconditional named space X, "
+                           "e.g. 'product(X, X)'. Repeat for multiple recipes.")
     p_fc.add_argument("--leads-only", action="store_true", help="Omit queries with no new leads.")
     p_fc.add_argument("--format", choices=("text", "json"), default="text")
 
     args = parser.parse_args(argv)
 
     if args.cmd == "frontier-crossjoin":
-        rows = run_frontier_crossjoin()
+        try:
+            rows = run_frontier_crossjoin(constructions=args.construct)
+        except ValueError as exc:
+            p_fc.error(str(exc))
         if args.leads_only:
             rows = [r for r in rows if r.status != "open"]
         if args.format == "json":

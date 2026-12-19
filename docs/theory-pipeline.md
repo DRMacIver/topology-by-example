@@ -41,6 +41,24 @@ assumptions of individual implication theorems and suppresses a direction
 already awarded. It does not enumerate all joint axiom choices or all
 possible constructed spaces.
 
+To include unnamed spaces, supply one or more construction expressions.
+For example, to repeat the function space and free group search, run the
+following once the corresponding operators are in the library.
+
+```sh
+uv run tools/forcing_discovery.py frontier-crossjoin --leads-only --format json \
+  --construct 'pointwise-function-space(X, real-line)' \
+  --construct 'pointwise-function-space(X, finite-discrete)' \
+  --construct 'free-topological-group(X)' \
+  --construct 'free-abelian-topological-group(X)'
+```
+
+Each occurrence of `X` in one expression stands for the same unconditional
+named space. For example, `product(X, X)` tests squares. The command validates
+operators, arities and fixed arguments. It uses only unconditional Lean-backed
+properties of each construction. Matching recipes appear in `zfc_witnesses`.
+The named-space and conditional searches still run as usual.
+
 These are leads. Read the original Lean statement and verify the proof and
 any required forcing declaration before recording a result. An unsatisfiable
 core may use several lemmas and side conditions.
