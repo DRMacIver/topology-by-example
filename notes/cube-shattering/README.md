@@ -681,6 +681,26 @@ fix $T_0$ to true.
 | Union of the original maxima | 5,921,127,813,611,520 | 5,839,570,159,534,080 | 1.38% |
 | Full profiles before operator reductions | 11,461,930,201,107,493,465 | 10,984,391,959,704,053,879 | 4.17% |
 
+## Locally countable refinements
+
+The [saved cube](cube-801254e91.json) fixes $T_0$ and
+submetacompactness. Pseudonormality, the para-Lindelöf property and
+subparacompactness are free. The
+[covering theorem](../../content/theorems/pseudonormal-para-lindelof-submetacompact-t0-subparacompact.md)
+forbids exactly one choice of these three bits. The first two cannot
+both hold if the third fails. The same calculation applies to every
+affected cube, leaving $7/8$ or **1,924,145,348,608** assignments.
+
+The [nine implications](closed-refinements.txt) affect 13,440 of the
+57,720 original maxima. Each affected cube retains a 40-dimensional
+face and none loses half its assignments. Exactly **44,280** cubes
+remain of dimension 41. All of them fix the para-Lindelöf property.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 5,628,898,238,791,680 | 5,375,284,714,930,176 | 4.51% |
+| Full profiles before operator reductions | 10,984,391,959,704,053,879 | 10,964,656,747,828,838,647 | 0.18% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -704,6 +724,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fini
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fixed-points-partitions.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/spread-and-quotients.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-refinements.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -773,6 +794,10 @@ and baseline fingerprint
 The spread and quotient comparison uses the 20,162-clause theory
 and baseline fingerprint
 `553cf315b0e16c13026f36dbf8e34b1e379edbb064368fc3a9a50b674b1ceddb`.
+
+The locally countable refinement comparison uses the 20,171-clause
+theory and baseline fingerprint
+`673eef86c98cfdadfb1578ada1a3a089c6db7ebd807bcf2b9c6bbcf0bbd6fac7`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological

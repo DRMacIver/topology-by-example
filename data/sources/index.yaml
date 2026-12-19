@@ -3107,3 +3107,22 @@
   volume: 62
   pages: 305–310
   url: https://people.math.rochester.edu/faculty/doug/otherpapers/eda-kawamura2.pdf
+
+- id: burke-1970-p-spaces
+  kind: reference
+  authors: [Dennis K. Burke]
+  title: On p-spaces and wΔ-spaces
+  year: 1970
+  journal: Pacific Journal of Mathematics
+  volume: 35
+  url: https://msp.org/pjm/1970/35-2/pjm-v35-n2-p04-s.pdf
+
+- id: nyikos-1978-two-problems
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: A survey of two problems
+  year: 1978
+  journal: Topology Proceedings
+  volume: 3
+  pages: 461–471
+  url: https://topology.nipissingu.ca/tp/reprints/v03/tp03210.pdf
