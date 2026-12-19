@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 public import TopologyByExample.Forcing.Laver.FusionMixName
+public import TopologyByExample.Forcing.Iteration.Splice
 
 /-!
 # Definability of the uniform mixing requirement
@@ -86,42 +87,7 @@ theorem mixed_iff (M : CTM.{u}) {A f ξ τ : ZFSet.{u}} (hξ : ξ ∈ aleph2In M
       B, hB, rfl, (pair_mem_wfRecGraph_csIter S).mpr ⟨ZFSet.mem_insert_of_mem _ hξ, rfl, rfl⟩,
       rfl, hτ, fun a ha σ hσ hp => (hEq a ha σ hσ hτ).mpr (hall a ha σ hσ hp)⟩
 
-/-- Restricting to a set containing the whole domain leaves a function unchanged. -/
-theorem restrict_self {p α : ZFSet.{u}} (hp : IsFunction p) (hs : dom p ⊆ α) :
-    restrict p α = p := by
-  ext z
-  rw [mem_restrict]
-  refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
-  obtain ⟨x, y, rfl⟩ := hp.1 z h
-  exact ⟨x, hs (mem_dom.mpr ⟨y, h⟩), y, rfl⟩
-
-variable {M : CTM.{u}} {κ δ β : ZFSet.{u}} (S : CSIterSpec M κ)
-
-include S in
-/-- A stage outside a given initial segment is at least as long as that segment. -/
-theorem ordinal_subset {ξ : ZFSet.{u}} (hδ : δ ∈ insert κ κ) (hξ : ξ ∈ κ)
-    (hne : ξ ∉ δ) : δ ⊆ ξ := by
-  rcases ZFSet.IsOrdinal.mem_trichotomous (csIter_isOrdinal S hδ)
-    (S.κ_ord.mem hξ) with h | h | h
-  · exact (S.κ_ord.mem hξ).isTransitive _ h
-  · exact h ▸ fun _ hx => hx
-  exact (hne h).elim
-
-/-- An antichain in an initial segment stays an antichain at later stages. -/
-theorem antichain_mono (hδ : δ ∈ insert κ κ) (hβ : β ∈ insert κ κ) (hsub : δ ⊆ β)
-    {A : ZFSet.{u}} (ha : (csIterPoset M S hδ).IsAntichain A) :
-    (csIterPoset M S hβ).IsAntichain A := by
-  refine ⟨fun _ h => csIterP_mono S (csIter_mem_M S hδ) (csIter_mem_M S hβ) hsub (ha.1 h),
-    fun a haA b hbA hne hc => ?_⟩
-  obtain ⟨w, _, hwa, hwb⟩ := hc
-  have hres (c) (hc : c ∈ A) : restrict c δ = c := by
-    have hs := (mem_csIterP S hδ).mp (ha.1 hc)
-    exact restrict_self hs.2.1 hs.2.2.1
-  have h₁ := csIter_le_restrict S hδ hβ hwa
-  have h₂ := csIter_le_restrict S hδ hβ hwb
-  rw [hres a haA] at h₁
-  rw [hres b hbA] at h₂
-  exact ha.2 a haA b hbA hne ⟨_, h₁.mem_left, h₁, h₂⟩
+export CSIter (restrict_self ordinal_subset antichain_mono)
 
 /-- There is a mixed name at every coordinate beyond the chosen prefix. -/
 theorem exists_mixed (M : CTM.{u}) {δ β A f ξ : ZFSet.{u}}

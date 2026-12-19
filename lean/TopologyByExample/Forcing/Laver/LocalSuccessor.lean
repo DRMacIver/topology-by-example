@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Laver.LocalFormula
 public import TopologyByExample.Forcing.Laver.LocalNarrow
+public import TopologyByExample.Forcing.Iteration.Splice
 
 /-!
 # Simultaneous narrowing and protection at a successor stage
@@ -24,12 +25,7 @@ namespace TopologyByExample.Forcing.LaverIterLocal
 variable {M : CTM.{u}} {ξ : ZFSet.{u}} {hξ : ξ ∈ aleph2In M.carrier}
   {G : Set ZFSet.{u}} {p q r A C : ZFSet.{u}}
 
-/-- Replacing a prefix preserves the remaining active entries. -/
-theorem concat_apply {δ : ZFSet.{u}} (hp : IsFunction p)
-    (hf : IsFunction (csIterConcat r δ p)) (hd : ξ ∈ dom p) (hx : ξ ∉ δ) :
-    apply (csIterConcat r δ p) ξ = apply p ξ :=
-  apply_eq_of_mem hf (ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr
-    ⟨pair_apply_mem hp hd, ξ, _, rfl, hx⟩)))
+export CSIter (concat_apply)
 
 /-- Shrink the initial segment so that every compatible antichain index is in C,
 while retaining the protected nodes at the last stage. -/
