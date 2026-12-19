@@ -28,7 +28,9 @@ namespace TopologyByExample.RigidPseudoArcTree
 
 /-- A basepoint and a dense sequence of distinct other points in a space without cut points. -/
 structure Marking (P : Type*) [TopologicalSpace P] where
+  /-- Basepoint through which a child is attached. -/
   base : P
+  /-- Dense enumeration of sites for the next generation of copies. -/
   marks : ℕ → P
   injective : Injective marks
   dense : DenseRange marks

@@ -10,28 +10,28 @@ clauses:
   - [~arg1.separable, ~arg1.completely-metrizable, ~result.punctiform, arg1.subsingleton]
   - [~arg1.separable, ~arg1.completely-metrizable, ~result.has-countable-dispersion-set, arg1.subsingleton]
 status: lean
-lean: TopologyByExample.ArclessAttachmentOp.connected_iff
+lean: TopologyByExample.AttachmentModel.connected_iff
 lean_proof: >-
   ⟨fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.connected_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.connected_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.connected_iff hn).mp h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.connected_iff TopologyByExample.pseudoArcModel hn).mp h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.tpd_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.tpd_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.tpd_iff hn).mp h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.tpd_iff TopologyByExample.pseudoArcModel hn).mp h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact Classical.byContradiction (fun hn ↦ TopologyByExample.ArclessAttachmentOp.not_punctiform hn h0),
+    exact Classical.byContradiction (fun hn ↦ TopologyByExample.AttachmentModel.not_punctiform TopologyByExample.pseudoArcModel hn h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc

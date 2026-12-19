@@ -12,40 +12,40 @@ clauses:
   - [~arg1.separable, ~arg1.completely-metrizable, ~arg1.weakly-infinite-dimensional, arg1.subsingleton, result.weakly-infinite-dimensional]
   - [~arg1.separable, ~arg1.completely-metrizable, ~result.weakly-infinite-dimensional, arg1.subsingleton, arg1.weakly-infinite-dimensional]
 status: lean
-lean: TopologyByExample.ArclessAttachmentOp.dimension_iff
+lean: TopologyByExample.AttachmentModel.dimension_iff
 lean_proof: >-
   ⟨fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.dimension_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.dimension_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.dimension_iff hn).mp h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.dimension_iff TopologyByExample.pseudoArcModel hn).mp h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.finite_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.finite_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.finite_iff hn).mp h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.finite_iff TopologyByExample.pseudoArcModel hn).mp h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.countable_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.countable_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.countable_iff hn).mp h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.countable_iff TopologyByExample.pseudoArcModel hn).mp h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.weak_iff hn).mpr h0),
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.weak_iff TopologyByExample.pseudoArcModel hn).mpr h0),
   fun hs hc h0 ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.ArclessAttachmentOp.weak_iff hn).mp h0)⟩
+    exact or_iff_not_imp_left.mpr (fun hn ↦ (TopologyByExample.AttachmentModel.weak_iff TopologyByExample.pseudoArcModel hn).mp h0)⟩
 ---
 ## Statement
 

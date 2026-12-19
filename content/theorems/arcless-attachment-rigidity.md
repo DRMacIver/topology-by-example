@@ -5,12 +5,12 @@ operator: arcless-attachment
 clauses:
   - [~arg1.separable, ~arg1.completely-metrizable, arg1.subsingleton, result.rigid]
 status: lean
-lean: TopologyByExample.ArclessAttachmentOp.rigid_of_polish
+lean: TopologyByExample.AttachmentModel.rigid_of_polish
 lean_proof: >-
   fun hs hc ↦ by
     let := hs
     let := hc
-    exact or_iff_not_imp_left.mpr (fun hn ↦ TopologyByExample.ArclessAttachmentOp.rigid_of_polish hn)
+    exact or_iff_not_imp_left.mpr (fun hn ↦ TopologyByExample.AttachmentModel.rigid_of_polish TopologyByExample.pseudoArcModel hn)
 ---
 ## Statement
 
