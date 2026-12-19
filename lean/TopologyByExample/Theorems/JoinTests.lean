@@ -116,13 +116,13 @@ theorem tested_alpha (h : L →+ G)
   exact Alpha.of_embedding (tested_embedding h)
 
 /-- Finitely many terms and the eventual value can be prescribed independently. -/
-theorem prescribe (e : Egrp L) (F : Finset ℕ) (l : L) :
-    ∃ z : Egrp L, z.val.1 = l ∧ ∀ j ∈ F, terms z j = terms e j := by
-  let s : ℕ → Disc L := fun j ↦ if j ∈ F then terms e j else toDisc l
+theorem prescribe (a : ℕ → Disc L) (F : Finset ℕ) (l : L) :
+    ∃ z : Egrp L, z.val.1 = l ∧ ∀ j ∈ F, terms z j = a j := by
+  let s : ℕ → Disc L := fun j ↦ if j ∈ F then a j else toDisc l
   have hs : (l, s) ∈ Egrp L := by
     refine ⟨F.sup id + 1, fun j hj ↦ ?_⟩
     have hn : j ∉ F := fun h ↦ Nat.not_succ_le_self _ (hj.trans (Finset.le_sup (f := id) h))
-    change ofDisc (if j ∈ F then terms e j else toDisc l) = l
+    change ofDisc (if j ∈ F then a j else toDisc l) = l
     simp only [hn, ↓reduceIte]
     rfl
   exact ⟨⟨_, hs⟩, rfl, fun j hj ↦ by simp [terms, s, hj]⟩

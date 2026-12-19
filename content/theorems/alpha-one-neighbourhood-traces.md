@@ -10,6 +10,8 @@ lean: TopologyByExample.FrechetJoin.alpha_of_traces
 
 Suppose that for every countable $C\subseteq X$ and every $x\in X$
 the traces on $C$ of neighbourhoods of $x$ have a countable base.
+This means some countable collection of traces supplies a subset
+of every trace.
 Then $X$ is an [$\alpha_1$-space](../properties/alpha-1.md).
 
 ## Proof

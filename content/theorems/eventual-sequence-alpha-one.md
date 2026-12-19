@@ -13,7 +13,7 @@ a topology in which the neighbourhoods of each point have countably
 based traces on each countable subset. Give the
 [group of eventually constant sequences](eventual-sequence-coarse.md)
 $E(L)$ the topology induced by $(\ell,s)\mapsto(h(\ell),s)$ into
-$G\times L_d^{\mathbb N}$. Then $E(L)$ is an $\alpha_1$-space.
+$G\times L_d^{\mathbb N}$. Then $E(L)$ is an [$\alpha_1$-space](../properties/alpha-1.md).
 
 ## Proof
 

@@ -10,7 +10,8 @@ lean: TopologyByExample.FrechetJoin.traces_prod
 
 Suppose in each of $X,Y$ that the traces on any countable set of
 the neighbourhoods of any point have a countable base, even if
-the point lies outside the set. The same holds in $X\times Y$.
+the point lies outside the set. Thus we can choose countably many
+traces so that every trace contains one we have chosen. The same holds in $X\times Y$.
 
 ## Proof
 

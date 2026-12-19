@@ -97,7 +97,7 @@ theorem joined_box {S : Set (Set I)} {O : Set (Carrier I G)}
     exact univ_mem
   intro y hy K
   obtain ⟨l, hl⟩ := interpolate (F ∪ K) y
-  obtain ⟨z, hz, hz'⟩ := prescribe e J l
+  obtain ⟨z, hz, hz'⟩ := prescribe (terms e) J l
   have ht (A) (ha : A ∈ F ∪ K) : value (test A) z = y A := by
     change test A z.val.1 = _
     rw [hz, hl A ha]

@@ -51,8 +51,8 @@ ask whether the join must preserve the Fréchet--Urysohn property
 (\TbeOp{1116}), sequentiality (\TbeOp{1912}) or countable tightness
 (\TbeOp{1488}) when both topologies have the indicated property.
 We give a single construction answering all three questions negatively.
-In fact we can put many copies of the same Fréchet--Urysohn group
-topology on $K$ so that each pair already destroys countable tightness.
+We construct groups carrying many copies of a single \FU{} group
+topology whose pairwise joins have uncountable tightness.
 
 Recall that a space is \emph{\FU} if for $x\in\overline D$ some
 sequence in $D$ converges to $x$. It is \emph{sequential} if every
@@ -81,11 +81,8 @@ one first-countable Hausdorff group topology. For any $A,B$ an
 automorphism of $K$ carries $\tau_A$ to $\tau_B$.
 \item $J(\subfam)\subseteq J(\testfam)$ if and only if
 $\subfam\subseteq\testfam$.
-\item For $A\ne B$, every topology $t$ with
-\[
-          \tau_A\vee\tau_B\ \subseteq\ t\ \subseteq\ J(\Pow(I))
-\]
-fails countable $o$-tightness.
+\item If $A\ne B$ and $\tau_A\vee\tau_B\subseteq t\subseteq J(\Pow(I))$,
+the topology $t$ fails countable $o$-tightness.
 \end{enumerate}
 \end{theorem}
 
@@ -164,8 +161,9 @@ $(u_i,v_i)\in D$ as required.
 \end{proof}
 
 Say that a space has \emph{countably based traces} if for every
-countable $C$ and every point $x$, the filter of traces on $C$ of
-neighbourhoods of $x$ has a countable base. This includes $x\notin C$.
+countable $C$ and every point $x$, there are countably many traces on
+$C$ of neighbourhoods of $x$ such that each neighbourhood trace
+contains one of them. This includes $x\notin C$.
 
 \begin{lemma}\label{lem:traces}
 A space with countably based traces is $\alpha_1$. The product of
@@ -291,7 +289,8 @@ This gives reflection.
 \end{proof}
 
 \begin{proposition}\label{prop:interval}
-Fix distinct $A,B$. In every topology $t$ of \cref{thm:main}(iii)
+Fix distinct $A,B$. In every topology $t$ satisfying
+$\tau_A\vee\tau_B\subseteq t\subseteq J(\Pow(I))$
 the map
 \[
            (q_A,q_B):(E(L),t)\longrightarrow G\times G
@@ -365,7 +364,7 @@ and \cref{prop:interval,lem:open} with the square above for (iii).
 \begin{corollary}\label{cor:size}
 On a set of size $\kappa$, a family of topologies whose distinct
 subfamilies have distinct joins has at most $2^\kappa$ members.
-Our family attains this bound. Its $2^{2^\kappa}$ joins are as
+For uncountable $\kappa$ our family attains this bound. Its $2^{2^\kappa}$ joins are as
 numerous as all topologies on the set. If $\kappa^{\aleph_0}=\kappa$,
 the number $2^\kappa$ of individual topologies is maximal even among
 sequential topologies on that set.
@@ -377,7 +376,7 @@ deleting the member would leave the join unchanged. Two members cannot
 give the same open set, since the set chosen for one belongs to the
 join with the other omitted. This gives the first bound.
 
-For our family the counts follow from (ii), applied also to
+For our family the counts follow from \cref{thm:main}(ii), applied also to
 singletons. A topology is a collection of subsets, giving the
 upper bound on the number of joins. A sequential topology is determined by the
 pairs of sequences and their limits, since these determine which sets

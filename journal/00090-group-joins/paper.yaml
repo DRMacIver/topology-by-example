@@ -102,7 +102,7 @@ lean_declarations:
   - TopologyByExample.FrechetJoin.exists_family
   - TopologyByExample.FrechetJoin.upper_bound
 summary: >-
-  A group of any uncountable size $\kappa$ carries $2^\kappa$
+  For each uncountable $\kappa$ there is a group of size $\kappa$ carrying $2^\kappa$
   isomorphic Hausdorff Fréchet–Urysohn group topologies.
   Every join of at least two has uncountable tightness.
 abstract: >-

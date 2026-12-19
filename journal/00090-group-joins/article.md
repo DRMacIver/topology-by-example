@@ -43,14 +43,17 @@ For each rival, choose a point where the two subsets differ and require
 the answer given by the chosen test. A contribution with these
 requirements changes just that one answer on the list.
 
-Now keep two tests. Their answers map the group continuously and openly
-onto $G\times G$. Even if we keep many other tests, any neighbourhood
-condition involves only finitely many of them. We can vary the chosen
-two answers independently inside that condition. Openness survives,
-so the failure of countable tightness in the square is still visible.
+Now keep two distinct tests. The **join** is the topology generated
+by their two topologies. The pair of answers maps the group continuously
+and openly onto $G\times G$. Even if we keep many more tests, each
+neighbourhood contains a basic one restricting only finitely many
+answers and sequence entries. Within this smaller neighbourhood we
+can vary the chosen pair independently over the two allowed open sets.
+So the map stays open, and the failure of countable tightness in
+the square remains visible.
 
-On a group of any uncountable size $\kappa$ this gives $2^\kappa$
-isomorphic topologies. Every subfamily can be recovered from its join.
+For each uncountable $\kappa$ this gives a group of size $\kappa$
+carrying $2^\kappa$ isomorphic topologies. Every subfamily can be recovered from its join.
 To tell whether a test was included, ask whether its answer depends
 continuously on the sequence.
 

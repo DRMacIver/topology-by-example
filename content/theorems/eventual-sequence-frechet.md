@@ -9,7 +9,7 @@ lean: TopologyByExample.FrechetJoin.tested_frechet
 ## Statement
 
 Let $L$ be an abelian group and $h:L\to G$ a homomorphism to a
-Hausdorff Fréchet–Urysohn abelian topological group. On the
+Hausdorff [Fréchet–Urysohn](../properties/frechet-urysohn.md) abelian topological group. On the
 [group of eventually constant sequences](eventual-sequence-coarse.md)
 take the topology induced by
 $$

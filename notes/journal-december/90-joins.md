@@ -34,4 +34,8 @@ Use the namespace TopologyByExample.FrechetJoin unless indicated. The main famil
 
 The scoped target builds cover the nine subject modules and the two downstream adapter edits. A separate audit checks all public declarations and companion pages. No new award or change of solution statements.
 
+## Independent review
+
+The reader checked the 69 declarations against their compiled types, read the constructions and all sixteen theorem pages and inspected the five-page PDF. We clarified the existential group quantifier and basic neighbourhoods, stated the intermediate topology inclusions explicitly and separated the two cardinal hypotheses. The pages on induced topologies use the exact hypotheses on the group with a topology, without assuming continuity of the operations. The finite prescription lemma now takes arbitrary entries of a sequence. The box proof applies it to the given sequence of terms.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

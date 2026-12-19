@@ -8,7 +8,7 @@ lean: TopologyByExample.FrechetJoin.interval_failure
 ---
 ## Statement
 
-Let $G$ be an abelian topological group whose square fails
+Let $G$ be an abelian group equipped with a topology whose square fails
 [countable $o$-tightness](tight-implies-o-tight.md). Take the
 [topologies $\tau_A$ on $E(L)$](independent-group-conjugate.md).
 For distinct $A,B$, every topology between $\tau_A\vee\tau_B$

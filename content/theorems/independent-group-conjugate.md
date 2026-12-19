@@ -9,8 +9,9 @@ lean: TopologyByExample.FrechetJoin.conjugate
 ## Statement
 
 Take the [homomorphisms $h_A$ on $L$](independent-group-tests.md)
-for a topological abelian group $G$. On $E(L)$ give $\tau_A$ by the
-[observation](eventual-sequence-frechet.md) $(\ell,s)\mapsto(h_A(\ell),s)$.
+for an abelian group $G$ equipped with a topology. On
+[$E(L)$](eventual-sequence-coarse.md) take the topology $\tau_A$
+induced by $(\ell,s)\mapsto(h_A(\ell),s)$ into $G\times L_d^{\mathbb N}$.
 For any $A,B$ an automorphism carries $\tau_A$ to $\tau_B$.
 
 ## Proof
