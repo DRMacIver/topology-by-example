@@ -2573,6 +2573,9 @@ public import TopologyByExample.Theorems.CpFanIndexed
 public import TopologyByExample.Theorems.CpFanOperators
 public import TopologyByExample.Theorems.CpFanSelection
 public import TopologyByExample.Theorems.FreeCpSelection
+public import TopologyByExample.Theorems.MengerProduct
+public import TopologyByExample.Theorems.MengerProductReal
+public import TopologyByExample.Theorems.MengerProductSize
 public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OpcSquare
 public import TopologyByExample.Theorems.OpenColouringFibres
