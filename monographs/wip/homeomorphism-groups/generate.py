@@ -191,6 +191,7 @@ def tex_escape(text: str) -> str:
         "\U0001d51f": r"$\mathfrak{b}$",
         "\U0001d531": r"$\mathfrak{t}$",
         "\u25c7": r"$\diamondsuit$",
+        "\u2113": r"$\ell$",
     }
     for i, part in enumerate(parts):
         if i % 2 == 1:
