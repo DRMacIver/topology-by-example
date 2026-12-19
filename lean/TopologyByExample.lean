@@ -1184,6 +1184,8 @@ public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.PointedContractionLaws
 public import TopologyByExample.Theorems.PseudoradialFan
 public import TopologyByExample.Theorems.PytkeevFan
+public import TopologyByExample.Theorems.CompactProbePytkeev
+public import TopologyByExample.Theorems.CompactProbeFan
 public import TopologyByExample.Theorems.ScottCovers
 public import TopologyByExample.Theorems.RelativeGroupable
 public import TopologyByExample.Theorems.ScottMinima

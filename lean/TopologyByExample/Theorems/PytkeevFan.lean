@@ -26,21 +26,27 @@ namespace TopologyByExample.FanTightness
 
 variable {X : Type*} [TopologicalSpace X]
 
-private theorem thin_of_pytkeev [hp : PytkeevSpace X] {x : X} {A B : ℕ → Set X}
+private theorem thin_of_families {x : X} {A B : ℕ → Set X}
+    (hp : (∀ y ∈ ⋃ n, B n, ¬ y ⤳ x) →
+      ∃ C : ℕ → Set X, (∀ n, C n ⊆ (⋃ i, B i) ∧ (C n).Infinite) ∧
+        ∀ U : Set X, IsOpen U → x ∈ U → ∃ n, C n ⊆ U)
     (ha : ∀ n, x ∈ closure (A n)) (hs : ∀ n, B n ⊆ A n)
-    (hf : ∀ n, (B n).Finite) (hx : x ∈ closure (⋃ n, B n)) :
+    (hf : ∀ n, (B n).Finite) :
     ∃ t : ℕ → X, (∀ n, t n ∈ A n) ∧ x ∈ closure (range t) := by
   choose d hd using fun n ↦ mem_closure_iff.mp (ha n) univ isOpen_univ (mem_univ x)
-  by_cases h : x ∈ ⋃ n, B n
-  · obtain ⟨i, hi⟩ := mem_iUnion.mp h
-    refine ⟨fun n ↦ if n = i then x else d n, ?_, subset_closure ⟨i, by simp⟩⟩
-    intro n
-    change (if n = i then x else d n) ∈ A n
-    split
-    · subst n
-      exact hs i hi
-    exact (hd n).2
-  obtain ⟨C, hc, hu⟩ := hp.out _ _ hx h
+  by_cases h : ∃ y ∈ ⋃ n, B n, y ⤳ x
+  · obtain ⟨y, hy, hyx⟩ := h
+    obtain ⟨i, hi⟩ := mem_iUnion.mp hy
+    refine ⟨fun n ↦ if n = i then y else d n, ?_, ?_⟩
+    · intro n
+      change (if n = i then y else d n) ∈ A n
+      split
+      · subst n
+        exact hs i hi
+      exact (hd n).2
+    · refine mem_closure_iff.mpr fun U ho hx ↦ ⟨y, hyx.mem_open ho hx, i, ?_⟩
+      simp
+  obtain ⟨C, hc, hu⟩ := hp fun y hy hyx ↦ h ⟨y, hy, hyx⟩
   have fresh (m k : ℕ) : ∃ i > k, ∃ y ∈ B i, y ∈ C m := by
     obtain ⟨y, hy, hn⟩ :=
       ((hc m).2.sdiff ((finite_Iic k).biUnion fun i _ ↦ hf i)).nonempty
@@ -67,15 +73,25 @@ private theorem thin_of_pytkeev [hp : PytkeevSpace X] {x : X} {A B : ℕ → Set
   rw [hg.injective.extend_apply]
   exact hm (hcy m (b m))
 
-/-- In a Pytkeev space, countable fan tightness implies countable strong fan tightness. -/
-theorem strong_of_pytkeev [PytkeevSpace X] (h : FanTightness .fin X) :
+/-- To thin finite selections, Pytkeev families suffice at closure points
+outside the closures of all singletons of the given set. -/
+theorem strong_of_families
+    (hp : ∀ (S : Set X) (x : X), x ∈ closure S → (∀ y ∈ S, ¬ y ⤳ x) →
+      ∃ C : ℕ → Set X, (∀ n, C n ⊆ S ∧ (C n).Infinite) ∧
+        ∀ U : Set X, IsOpen U → x ∈ U → ∃ n, C n ⊆ U)
+    (h : FanTightness .fin X) :
     FanTightness .one X := by
   constructor
   intro x A ha
   obtain ⟨B, hs, hf, hx⟩ := h.out x A ha
-  obtain ⟨t, ht, hxt⟩ := thin_of_pytkeev ha hs hf hx
+  obtain ⟨t, ht, hxt⟩ := thin_of_families (hp _ x hx) ha hs hf
   refine ⟨fun n ↦ {t n}, fun n ↦ singleton_subset_iff.mpr (ht n),
     fun n ↦ CoverGames.Size.allows_singleton _ _, ?_⟩
   exact closure_mono (range_subset_iff.mpr fun n ↦ mem_iUnion.mpr ⟨n, rfl⟩) hxt
+
+/-- In a Pytkeev space, countable fan tightness implies countable strong fan tightness. -/
+theorem strong_of_pytkeev [hp : PytkeevSpace X] (h : FanTightness .fin X) :
+    FanTightness .one X :=
+  strong_of_families (fun S x hx hn ↦ hp.out S x hx fun h ↦ hn x h (specializes_refl x)) h
 
 end TopologyByExample.FanTightness
