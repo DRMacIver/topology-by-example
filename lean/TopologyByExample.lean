@@ -1058,6 +1058,7 @@ public import TopologyByExample.Theorems.ChoquetCompactRegions
 public import TopologyByExample.Theorems.ChoquetPiRegions
 public import TopologyByExample.Theorems.ChoquetSelectionRegions
 public import TopologyByExample.Theorems.ChoquetSplicing
+public import TopologyByExample.Theorems.ChoquetWinningStrategies
 public import TopologyByExample.Theorems.ClosedPointBumps
 public import TopologyByExample.Theorems.CollectionwiseGameBounds
 public import TopologyByExample.Theorems.CompactClosuresAndCuts

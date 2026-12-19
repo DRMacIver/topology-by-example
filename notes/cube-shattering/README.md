@@ -1664,6 +1664,23 @@ Applications give compact neighbourhoods, isolated points and countable
 π-bases. A separate [second category argument](../../content/theorems/second-category-strategic-rothberger-region.md)
 uses a winning Rothberger strategy.
 
+## Winning strategies from relatively open pieces
+
+The [three implications](choquet-winning-strategies.txt) take the full
+ZFC count on `76277d29f` (#1176) from 4,057,084,826,277,305,016 to
+4,021,227,131,233,396,389. This removes 0.88383% or 0.012808 effective bits.
+All 67,860 maximum cubes of dimension 40 survive. Together with the
+additional clauses of `0f53b4391` the comparison is 3,573,740,426,755,743,818
+to 3,539,188,974,604,004,033 (0.014016 bits), with all 67,320 maximum
+cubes intact.
+
+The [strategy criterion](../../content/theorems/cover-strategies-from-relative-pieces.md)
+uses the previous relative selection argument. Countable metacompactness
+lets us combine strategies over increasing open sets by covering each
+closed subset of their union with countably many closed pieces.
+In particular, a [strongly Choquet paracompact Menger space](../../content/theorems/choquet-paracompact-menger-strategic.md)
+is strategically Menger.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1725,6 +1742,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dens
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/periodic-translates.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-one-fundamental-groups.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-cover-selections.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-winning-strategies.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
