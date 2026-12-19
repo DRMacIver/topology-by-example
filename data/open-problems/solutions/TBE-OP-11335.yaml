@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11335
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.suslinCutFrontier"
+forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+points: 5
+notes: >-
+  The witness described at rank 353 of the ranked triples is the nowhere
+  separable Suslin line obtained from a normal binary Souslin tree. The two
+  rays at each point separate its complement. The line has the countable
+  chain condition and no countable dispersion set.

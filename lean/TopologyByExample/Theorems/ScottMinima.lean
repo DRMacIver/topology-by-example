@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.ScottComponents
 public import TopologyByExample.Theorems.GridProperties
 import all TopologyByExample.Theorems.ScottComponents
-import all TopologyByExample.Theorems.LeafBundle026
+import TopologyByExample.Theorems.RadialSplicing
 
 /-!
 # Least specialisations in a subparacompact space
@@ -28,19 +28,8 @@ namespace TopologyByExample
 
 variable {X : Type*} [TopologicalSpace X] [SubparacompactSpace X]
 
-/-- The closure of each singleton has a least point in the specialisation preorder. -/
-theorem SubparacompactSpace.exists_least (x : X) : ∃ m, x ⤳ m ∧ ∀ y, x ⤳ y → y ⤳ m := by
-  let U := {u : Set X | IsOpen u ∧ ∃ y, x ⤳ y ∧ y ∉ u}
-  have h : ⋃₀ U ≠ univ := by
-    intro hc
-    obtain ⟨u, ⟨_, y, hxy, hy⟩, hu⟩ :=
-      Refinements.closure_in_member (U := U) (fun _ hu ↦ hu.1) hc x
-    exact hy (hu y hxy)
-  obtain ⟨m, hm⟩ := not_forall.mp (mt eq_univ_of_forall h)
-  have hl (y : X) (hy : x ⤳ y) : y ⤳ m := by
-    refine specializes_iff_forall_open.mpr fun u ho hmu ↦ ?_
-    exact by_contra fun hn ↦ hm (mem_sUnion.mpr ⟨u, ⟨ho, y, hy, hn⟩, hmu⟩)
-  exact ⟨m, hl x (specializes_refl _), hl⟩
+private theorem exists_least_specialization (x : X) : ∃ m, x ⤳ m ∧ ∀ y, x ⤳ y → y ⤳ m := by
+  simpa only [specializes_iff_mem_closure] using SubparacompactSpace.exists_least x
 
 private def minimumCone (m : X) : Set X := {x | x ⤳ m}
 
@@ -66,7 +55,7 @@ private theorem ultra_of_minima : UltraparacompactSpace X := by
   · rintro _ ⟨m, hm, rfl⟩
     exact hop (cone_invariant hm)
   · refine eq_univ_of_forall fun x ↦ ?_
-    obtain ⟨m, hxm, hm⟩ := SubparacompactSpace.exists_least x
+    obtain ⟨m, hxm, hm⟩ := exists_least_specialization x
     exact mem_sUnion.mpr ⟨_, ⟨m, fun y h ↦ hm y (hxm.trans h), rfl⟩, hxm⟩
   · rintro _ ⟨m, _, rfl⟩
     obtain ⟨u, hu, hmu⟩ := mem_sUnion.mp (hc.symm ▸ mem_univ m : m ∈ ⋃₀ U)
@@ -78,7 +67,7 @@ private theorem ultra_of_minima : UltraparacompactSpace X := by
 
 private theorem local_of_minima : LocallyRelativelyCompactSpace X := by
   refine locallyRelativelyCompactSpace_iff_closed.mpr fun x ↦ ?_
-  obtain ⟨m, hxm, hm⟩ := SubparacompactSpace.exists_least x
+  obtain ⟨m, hxm, hm⟩ := exists_least_specialization x
   have hc := clopen_of_specializes_iff hop
     (cone_invariant (m := m) fun y h ↦ hm y (hxm.trans h))
   refine ⟨minimumCone m, hc.2.mem_nhds hxm, hc.1, ?_⟩
