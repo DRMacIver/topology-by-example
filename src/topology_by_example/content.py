@@ -3031,9 +3031,13 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     facts: dict[tuple[str, str], Derivation] = {
         (role_of.get(s, s), p): d for (s, p), d in own.items()
     }
-    for a, tag in zip(args, arg_roles):
-        for p, d in a.derivations.items():
-            facts.setdefault((tag, p), d)
+    # the arguments' rows are facts too, where the space's own facts do not say otherwise: the
+    # Rust kernel reads them from the rows (unless an argument is the subject itself)
+    rows_apart = NATIVE_PROPAGATION and "_r" not in arg_roles
+    if not rows_apart:
+        for a, tag in zip(args, arg_roles):
+            for p, d in a.derivations.items():
+                facts.setdefault((tag, p), d)
     if c._char_by_space is None:
         cbs: dict[str, list[str]] = {}
         for t in c.theorems.values():
@@ -3078,7 +3082,11 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                                      induced, _COPY_SUFFIX_RE.sub("", subject))
             entry = (grounding, roles, role_index, prop_index)
         groundings[cache_key] = entry
-        return _combine_native(subject, facts, subj_of, *entry)
+        arg_rows = None
+        if rows_apart and args:
+            role_index = entry[2]
+            arg_rows = list({tag: (role_index[tag], a.derivations) for a, tag in zip(args, arg_roles)}.values())
+        return _combine_native(subject, facts, subj_of, *entry, arg_rows=arg_rows)
     cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
     if entry is None:
@@ -3199,8 +3207,10 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
 
 def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], subj_of: Mapping[str, str],
                     grounding: Any, roles: tuple[str, ...], role_index: Mapping[str, int],
-                    prop_index: Mapping[str, int]) -> Row:
-    """The row :func:`_combine` derives, by the Rust kernel (same values, derivations and order)."""
+                    prop_index: Mapping[str, int], arg_rows: list | None = None) -> Row:
+    """The row :func:`_combine` derives, by the Rust kernel (same values, derivations and order).
+    ``arg_rows`` holds the arguments' rows, as (index of the role, derivations), where ``facts``
+    leaves them out."""
     fact_roles: list[int] = []
     fact_props: list[int] = []
     fact_vals: list[bool] = []
@@ -3219,7 +3229,9 @@ def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], s
         if s == "_r":
             derivations[p] = d
     derived, violations = grounding.row([subj_of[r] for r in roles], fact_roles, fact_props, fact_vals,
-                                        fact_status, Derivation, STATUSES, _DERIVATION_FIELDS)
+                                        fact_status, Derivation, STATUSES, _DERIVATION_FIELDS,
+                                        arg_rows, prop_index if arg_rows else None,
+                                        STATUS_RANK if arg_rows else None)
     derivations.update(derived)
     problems: list[str] = []
     for tid, lits in violations:

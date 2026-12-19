@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use pyo3::exceptions::{PyKeyError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::{PyString, PyTuple};
+use pyo3::types::{PyDict, PyString, PyTuple};
 use rustc_hash::FxHashMap;
 use tbe_kernels::theory::{
     GroundRequest, Grounding, Implication, Theory, Transfer, TransferClause,
@@ -192,7 +192,13 @@ impl PyGrounding {
     /// the values of the others), each derivation is made without calling ``make``: a new
     /// instance with its fields set, which is what its constructor does, several times faster
     /// (a row has hundreds of derivations, and a build derives thousands of rows).
-    #[pyo3(signature = (subjects, fact_roles, fact_props, fact_vals, fact_status, make, statuses, fields=None))]
+    ///
+    /// ``arg_rows`` gives further facts as whole rows: ``(role, derivations)`` with the
+    /// derivations by property id, read with ``prop_index`` (property id to index) and
+    /// ``status_rank`` (status to rank; a status it lacks has rank -1). A fact about a role and
+    /// property that an earlier fact is about is ignored, as ``dict.setdefault`` would.
+    #[pyo3(signature = (subjects, fact_roles, fact_props, fact_vals, fact_status, make, statuses, fields=None,
+                        arg_rows=None, prop_index=None, status_rank=None))]
     #[allow(clippy::too_many_arguments)]
     fn row<'py>(
         &self,
@@ -205,6 +211,9 @@ impl PyGrounding {
         make: Bound<'py, PyAny>,
         statuses: Vec<Bound<'py, PyAny>>,
         fields: Option<(Vec<Bound<'py, PyString>>, Vec<Bound<'py, PyAny>>)>,
+        arg_rows: Option<Vec<(usize, Bound<'py, PyDict>)>>,
+        prop_index: Option<Bound<'py, PyDict>>,
+        status_rank: Option<Bound<'py, PyDict>>,
     ) -> PyResult<(Vec<(Py<PyString>, Bound<'py, PyAny>)>, Vec<Violation>)> {
         let blank = match &fields {
             Some((names, rest)) if names.len() == 4 + rest.len() => {
@@ -230,6 +239,38 @@ impl PyGrounding {
             let k = g.key_of[role * g.n_props + prop];
             if k != u32::MAX {
                 facts.push((k, fact_vals[i], fact_status[i]));
+            }
+        }
+        if let Some(rows) = &arg_rows {
+            let (Some(prop_index), Some(status_rank)) = (&prop_index, &status_rank) else {
+                return Err(PyValueError::new_err("arg_rows needs prop_index and status_rank"));
+            };
+            let mut seen = vec![false; g.keys.len()];
+            for &(k, _, _) in &facts {
+                seen[k as usize] = true;
+            }
+            let (value_name, status_name) = (pyo3::intern!(py, "value"), pyo3::intern!(py, "status"));
+            for (role, derivations) in rows {
+                if *role >= self.n_roles {
+                    return Err(PyValueError::new_err("a row names a role out of range"));
+                }
+                for (p, d) in derivations.iter() {
+                    let Some(prop) = prop_index.get_item(&p)? else { continue };
+                    let prop: usize = prop.extract()?;
+                    if prop >= g.n_props {
+                        return Err(PyValueError::new_err("prop_index names a property out of range"));
+                    }
+                    let k = g.key_of[role * g.n_props + prop];
+                    if k == u32::MAX || seen[k as usize] {
+                        continue;
+                    }
+                    seen[k as usize] = true;
+                    let rank: i8 = match status_rank.get_item(d.getattr(status_name)?)? {
+                        Some(r) => r.extract()?,
+                        None => -1,
+                    };
+                    facts.push((k, d.getattr(value_name)?.is_truthy()?, rank));
+                }
             }
         }
         // the subjects' ranks, as their names sort
