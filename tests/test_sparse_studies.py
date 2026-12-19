@@ -344,6 +344,33 @@ def test_conditional_refutation_counts_are_deduplicated_and_formal(tmp_path, mon
     assert sparse.conditional_refutations(c, s) == {}
 
 
+def test_conditional_refutation_specialises_only_true_ambient_literals(tmp_path, monkeypatch):
+    from topology_by_example.slices import study_clause
+
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
+    s = c.slices['toy']
+    t = c.theorems['delta-implies-not-beta']
+    assert not sparse.conditional_refutations(c, s)
+    s.ambient = ('delta',)
+    # Under delta the theorem forbids beta. The two converse polarities are
+    # vacuous, and a side condition still requires its own evidence.
+    c.theorems['negative'] = replace(t, id='negative', hypotheses=(('delta', False),))
+    c.theorems['automatic'] = replace(t, id='automatic', hypotheses=(('gamma', True),),
+                                     conclusion=('delta', True))
+    c.theorems['guarded'] = replace(t, id='guarded', conditions=((None, 'nonempty'),))
+    clause = study_clause(c, s, t.id)
+    assert clause.literals == {('beta', True)} and clause.order == ('beta',)
+    refutations = sparse.conditional_refutations(c, s)
+    assert set(refutations) == {sparse.word(bits) for bits in ('010', '011', '110', '111')}
+    assert all([r.theorem for r in proofs] == [t.id] for proofs in refutations.values())
+    c.theorems[t.id] = replace(t, lean=None)
+    assert not sparse.conditional_refutations(c, s)
+    # A negated ambient conclusion forbids its hypotheses. With no other
+    # coordinates this rules out the entire ambient class under the axiom.
+    c.theorems['none'] = replace(t, id='none', hypotheses=(), conclusion=('delta', False))
+    assert set(sparse.conditional_refutations(c, s)) == set(s.sparse.candidates)
+
+
 @pytest.mark.parametrize('context', ['uncited', 'contradictory', 'uncited-joint'])
 def test_conditional_refutation_needs_explicit_consistent_context(tmp_path, monkeypatch, context):
     _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True, allow_unresolved=True)
