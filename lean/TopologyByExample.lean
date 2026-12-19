@@ -964,6 +964,7 @@ public import TopologyByExample.Theorems.HomogeneousBaire
 public import TopologyByExample.Theorems.HomogeneousCuts
 public import TopologyByExample.Theorems.HomogeneousLine
 public import TopologyByExample.Theorems.HomogeneousOrder
+public import TopologyByExample.Theorems.CoherentKThree
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.ScottMinima
