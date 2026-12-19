@@ -3617,12 +3617,17 @@ fn collect_matches_for_formula(
     }
 
     let base_env_screen = DpllEnv::new(kb, base_closed.clone());
-    let (screen_pos, screen_neg, _, _, _) = extract_var_hints(&base_env_screen, var, body, kb);
+    let (screen_pos, screen_neg, _, _, card_funcs) = extract_var_hints(&base_env_screen, var, body, kb);
 
     let mut space_order: Vec<usize> = (0..kb.kb.spaces.len()).collect();
     space_order.sort_by_key(|&si| {
         let sp = &kb.kb.spaces[si];
-        (sp.simplicity_rank, sp.id.len(), &sp.id)
+        // Spend the bounded prover checks on spaces with relevant cardinal data first.
+        // Every match still has to pass the same proof checks below.
+        let lacks_card_data = !card_funcs.is_empty() && !sp.cardinals.iter().any(|cf| {
+            card_funcs.iter().any(|f| cf.left == *f || cf.right == *f)
+        });
+        (lacks_card_data, sp.simplicity_rank, sp.id.len(), &sp.id)
     });
 
     // Soft deadline for extra-conjunct prover checks so collection never triggers a timeout error.
