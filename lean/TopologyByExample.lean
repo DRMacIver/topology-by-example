@@ -2900,6 +2900,14 @@ public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UniqueSequentialPaths
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UniversalSpaces
+public import TopologyByExample.Theorems.UnknotApproximation
+public import TopologyByExample.Theorems.UnknotCoincidence
+public import TopologyByExample.Theorems.UnknotControl
+public import TopologyByExample.Theorems.UnknotCoordinates
+public import TopologyByExample.Theorems.UnknotExtension
+public import TopologyByExample.Theorems.UnknotGroup
+public import TopologyByExample.Theorems.UnknotNeighborhood
+public import TopologyByExample.Theorems.UnknotSquare
 public import TopologyByExample.Theorems.UpperProjection
 public import TopologyByExample.Theorems.UpperRayLinearOrder
 public import TopologyByExample.Theorems.WeakBases

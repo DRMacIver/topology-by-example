@@ -2512,6 +2512,14 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   contractible spaces are contractible). `Spaces/RigidCubeQuotient/Nonempty.lean`: the large rigid
   dyadic continuum is nonempty.
 
+## Hilbert cube Z-sets
+
+`Theorems/UnknotExtension.lean` extends homeomorphisms between Z-sets
+of the Hilbert cube. Its controlled version works in any prescribed
+neighbourhood of the identity and its relative version can fix a further
+disjoint Z-set. The proof combines coordinate approximations on faces
+with a complete metric controlling both homeomorphisms and their inverses.
+
 ## Polish spaces: rigid attachments, rigid sums and wedges
 
 - `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
