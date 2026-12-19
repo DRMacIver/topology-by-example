@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PreconnectedCover
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -45,11 +46,13 @@ def dyadic (m : ℕ) : ℝ :=
   let a := m + 1 - 2 ^ r
   ((2 * a + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1)
 
-private theorem dyadic_pos (m : ℕ) : 0 < dyadic m := by
+/-- Every dyadic enumeration value is strictly positive. -/
+theorem dyadic_pos (m : ℕ) : 0 < dyadic m := by
   unfold dyadic
   positivity
 
-private theorem dyadic_lt_one (m : ℕ) : dyadic m < 1 := by
+/-- Every dyadic enumeration value is strictly less than `1`. -/
+theorem dyadic_lt_one (m : ℕ) : dyadic m < 1 := by
   unfold dyadic
   dsimp only
   set r := Nat.log 2 (m + 1)
@@ -62,7 +65,7 @@ private theorem dyadic_lt_one (m : ℕ) : dyadic m < 1 := by
   rw [div_lt_one hpos]
   exact_mod_cast ha
 
-private theorem dyadic_eq_of_parts (r a : ℕ) (ha : a < 2 ^ r) :
+theorem dyadic_eq_of_parts (r a : ℕ) (ha : a < 2 ^ r) :
     dyadic (2 ^ r + a - 1) = ((2 * a + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1) := by
   have hpos : 1 ≤ 2 ^ r := Nat.one_le_pow r 2 (by norm_num)
   have hm : 2 ^ r + a - 1 + 1 = 2 ^ r + a := by omega
@@ -74,7 +77,7 @@ private theorem dyadic_eq_of_parts (r a : ℕ) (ha : a < 2 ^ r) :
     · exact Nat.le_log_of_pow_le (by norm_num) (by omega)
   simp only [dyadic, hm, hlog, Nat.add_sub_cancel_left]
 
-private theorem dyadic_injective : Injective dyadic := by
+theorem dyadic_injective : Injective dyadic := by
   intro m₁ m₂ h
   simp only [dyadic] at h
   set r₁ := Nat.log 2 (m₁ + 1)
@@ -125,7 +128,7 @@ private theorem dyadic_injective : Injective dyadic := by
   have h2eq : 2 ^ r₁ = 2 ^ r₂ := congrArg (2 ^ ·) hr
   omega
 
-private theorem exists_dyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hv : v ≤ 1) :
+theorem exists_dyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hv : v ≤ 1) :
     ∃ m : ℕ, u < dyadic m ∧ dyadic m < v := by
   have hpos : 0 < v - u := by linarith
   obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one hpos (show (1 / 2 : ℝ) < 1 by norm_num)
@@ -226,25 +229,25 @@ private theorem exists_nonDyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (
 /-- Triangular number `k * (k + 1) / 2`. -/
 def tri (k : ℕ) : ℕ := k * (k + 1) / 2
 
-private theorem tri_succ (k : ℕ) : tri (k + 1) = tri k + (k + 1) := by
+theorem tri_succ (k : ℕ) : tri (k + 1) = tri k + (k + 1) := by
   unfold tri
   have h1 : 2 ∣ k * (k + 1) := (Nat.even_mul_succ_self k).two_dvd
   have h2 : 2 ∣ (k + 1) * (k + 1 + 1) := (Nat.even_mul_succ_self (k + 1)).two_dvd
   have hmul : (k + 1) * (k + 1 + 1) = k * (k + 1) + 2 * (k + 1) := by ring
   omega
 
-private theorem le_tri_of_pos {k : ℕ} (hk : 1 ≤ k) : k ≤ tri k := by
+theorem le_tri_of_pos {k : ℕ} (hk : 1 ≤ k) : k ≤ tri k := by
   unfold tri
   have h : 2 * k ≤ k * (k + 1) := by nlinarith
   omega
 
 /-- The `j`-th child edge attached at the `k`-th branch point (`0 ≤ j ≤ k`). -/
-private def childEdge (k : ℕ) (j : Fin (k + 1)) : ℕ := 1 + tri k + j.val
+def childEdge (k : ℕ) (j : Fin (k + 1)) : ℕ := 1 + tri k + j.val
 
-private theorem childEdge_ne_zero (k : ℕ) (j : Fin (k + 1)) : childEdge k j ≠ 0 := by
+theorem childEdge_ne_zero (k : ℕ) (j : Fin (k + 1)) : childEdge k j ≠ 0 := by
   unfold childEdge; omega
 
-private theorem tri_add_inj {k₁ k₂ j₁ j₂ : ℕ} (hj₁ : j₁ < k₁ + 1) (hj₂ : j₂ < k₂ + 1)
+theorem tri_add_inj {k₁ k₂ j₁ j₂ : ℕ} (hj₁ : j₁ < k₁ + 1) (hj₂ : j₂ < k₂ + 1)
     (heq : tri k₁ + j₁ = tri k₂ + j₂) : k₁ = k₂ ∧ j₁ = j₂ := by
   have hmono : Monotone tri := monotone_nat_of_le_succ fun k ↦ by rw [tri_succ]; omega
   have hk : k₁ = k₂ := by
@@ -264,7 +267,7 @@ def decodeTriAux (k n : ℕ) : ℕ × ℕ :=
   if n < k + 1 then (k, n) else decodeTriAux (k + 1) (n - (k + 1))
 termination_by n
 
-private theorem decodeTriAux_spec (k n : ℕ) :
+theorem decodeTriAux_spec (k n : ℕ) :
     (decodeTriAux k n).2 < (decodeTriAux k n).1 + 1 ∧
       tri (decodeTriAux k n).1 + (decodeTriAux k n).2 = tri k + n := by
   induction n using Nat.strong_induction_on generalizing k with
@@ -284,12 +287,12 @@ private theorem decodeTriAux_spec (k n : ℕ) :
 def branchOf (e : ℕ) : ℕ := (decodeTriAux 0 (e - 1)).1
 
 /-- Child slot index `0 ≤ childIdx e ≤ branchOf e` of a nonzero edge `e ≥ 1`. -/
-private def childIdx (e : ℕ) : ℕ := (decodeTriAux 0 (e - 1)).2
+def childIdx (e : ℕ) : ℕ := (decodeTriAux 0 (e - 1)).2
 
-private theorem childIdx_lt (e : ℕ) : childIdx e < branchOf e + 1 :=
+theorem childIdx_lt (e : ℕ) : childIdx e < branchOf e + 1 :=
   (decodeTriAux_spec 0 (e - 1)).1
 
-private theorem childEdge_decode {e : ℕ} (he : e ≠ 0) :
+theorem childEdge_decode {e : ℕ} (he : e ≠ 0) :
     childEdge (branchOf e) ⟨childIdx e, childIdx_lt e⟩ = e := by
   have hspec := (decodeTriAux_spec 0 (e - 1)).2
   have htri0 : tri 0 = 0 := rfl
@@ -297,7 +300,7 @@ private theorem childEdge_decode {e : ℕ} (he : e ≠ 0) :
   change 1 + tri (decodeTriAux 0 (e - 1)).1 + (decodeTriAux 0 (e - 1)).2 = e
   omega
 
-private theorem branchOf_childEdge (k : ℕ) (j : Fin (k + 1)) :
+theorem branchOf_childEdge (k : ℕ) (j : Fin (k + 1)) :
     branchOf (childEdge k j) = k := by
   have hsub : childEdge k j - 1 = tri k + j.val := by unfold childEdge; omega
   have h1 := (decodeTriAux_spec 0 (childEdge k j - 1)).1
@@ -308,7 +311,7 @@ private theorem branchOf_childEdge (k : ℕ) (j : Fin (k + 1)) :
   rw [hsub]
   exact (tri_add_inj (hsub ▸ h1) j.isLt h2).1
 
-private theorem childIdx_childEdge (k : ℕ) (j : Fin (k + 1)) :
+theorem childIdx_childEdge (k : ℕ) (j : Fin (k + 1)) :
     childIdx (childEdge k j) = j.val := by
   have hsub : childEdge k j - 1 = tri k + j.val := by unfold childEdge; omega
   have h1 := (decodeTriAux_spec 0 (childEdge k j - 1)).1
@@ -319,7 +322,7 @@ private theorem childIdx_childEdge (k : ℕ) (j : Fin (k + 1)) :
   rw [hsub]
   exact (tri_add_inj (hsub ▸ h1) j.isLt h2).2
 
-private theorem childEdge_injective (k : ℕ) : Injective (childEdge k) := fun j₁ j₂ h ↦ by
+theorem childEdge_injective (k : ℕ) : Injective (childEdge k) := fun j₁ j₂ h ↦ by
   have := congrArg childIdx h
   rw [childIdx_childEdge, childIdx_childEdge] at this
   exact Fin.ext this
@@ -333,11 +336,11 @@ def branchSlot (k : ℕ) : ℕ := (Nat.unpair k).2
 /-- Parent edge of edge `e` (defined as `0` for `e = 0`). -/
 def parent (e : ℕ) : ℕ := if e = 0 then 0 else branchParent (branchOf e)
 
-private theorem parent_childEdge (k : ℕ) (j : Fin (k + 1)) :
+theorem parent_childEdge (k : ℕ) (j : Fin (k + 1)) :
     parent (childEdge k j) = branchParent k := by
   simp only [parent, childEdge_ne_zero, ↓reduceIte, branchOf_childEdge]
 
-private theorem parent_lt {e : ℕ} (he : e ≠ 0) : parent e < e := by
+theorem parent_lt {e : ℕ} (he : e ≠ 0) : parent e < e := by
   simp only [parent, he, ↓reduceIte, branchParent]
   have h1 : (Nat.unpair (branchOf e)).1 ≤ branchOf e := Nat.unpair_left_le _
   have hdec : 1 + tri (branchOf e) + childIdx e = e := childEdge_decode he
@@ -353,40 +356,40 @@ private theorem parent_lt {e : ℕ} (he : e ≠ 0) : parent e < e := by
 /-- Length `(1 / 2) ^ e` of edge `e`. -/
 def edgeLen (e : ℕ) : ℝ := (1 / 2 : ℝ) ^ e
 
-private theorem edgeLen_zero : edgeLen 0 = 1 := by simp only [edgeLen, one_div, pow_zero]
+theorem edgeLen_zero : edgeLen 0 = 1 := by simp only [edgeLen, one_div, pow_zero]
 
-private theorem edgeLen_pos (e : ℕ) : 0 < edgeLen e := by unfold edgeLen; positivity
+theorem edgeLen_pos (e : ℕ) : 0 < edgeLen e := by unfold edgeLen; positivity
 
-private theorem edgeLen_le_one (e : ℕ) : edgeLen e ≤ 1 := by
+theorem edgeLen_le_one (e : ℕ) : edgeLen e ≤ 1 := by
   unfold edgeLen
   exact pow_le_one₀ (by norm_num) (by norm_num)
 
-private theorem summable_edgeLen : Summable edgeLen :=
+theorem summable_edgeLen : Summable edgeLen :=
   summable_geometric_of_lt_one (by norm_num) (by norm_num)
 
 /-- Attachment coordinate of a branch specification `k` along its parent edge `branchParent k`. -/
 def branchAttach (k : ℕ) : ℝ := dyadic (branchSlot k) * edgeLen (branchParent k)
 
-private theorem branchAttach_pos (k : ℕ) : 0 < branchAttach k :=
+theorem branchAttach_pos (k : ℕ) : 0 < branchAttach k :=
   mul_pos (dyadic_pos _) (edgeLen_pos _)
 
-private theorem branchAttach_lt (k : ℕ) : branchAttach k < edgeLen (branchParent k) :=
+theorem branchAttach_lt (k : ℕ) : branchAttach k < edgeLen (branchParent k) :=
   mul_lt_of_lt_one_left (edgeLen_pos _) (dyadic_lt_one _)
 
 /-- Attachment coordinate of edge `e` along `parent e`. -/
 def attach (e : ℕ) : ℝ := branchAttach (branchOf e)
 
-private theorem attach_childEdge (k : ℕ) (j : Fin (k + 1)) :
+theorem attach_childEdge (k : ℕ) (j : Fin (k + 1)) :
     attach (childEdge k j) = branchAttach k := by
   simp only [attach, branchOf_childEdge]
 
-private theorem attach_pos (e : ℕ) : 0 < attach e := branchAttach_pos _
+theorem attach_pos (e : ℕ) : 0 < attach e := branchAttach_pos _
 
-private theorem attach_lt_parent {e : ℕ} (he : e ≠ 0) : attach e < edgeLen (parent e) := by
+theorem attach_lt_parent {e : ℕ} (he : e ≠ 0) : attach e < edgeLen (parent e) := by
   simp only [attach, parent, he, ↓reduceIte]
   exact branchAttach_lt _
 
-private theorem branchOf_eq_of_parent_attach {e : ℕ} (he : e ≠ 0) {k : ℕ}
+theorem branchOf_eq_of_parent_attach {e : ℕ} (he : e ≠ 0) {k : ℕ}
     (hp : parent e = branchParent k) (ha : attach e = branchAttach k) : branchOf e = k := by
   simp only [parent, he, ↓reduceIte] at hp
   simp only [attach, branchAttach] at ha
@@ -401,21 +404,21 @@ private theorem branchOf_eq_of_parent_attach {e : ℕ} (he : e ≠ 0) {k : ℕ}
 /-! ### Ancestors in the rooted edge tree -/
 
 /-- The finite set of all ancestors of edge `e` (including `e` itself and `0`). -/
-private def ancestors (e : ℕ) : Finset ℕ :=
+def ancestors (e : ℕ) : Finset ℕ :=
   if h : e = 0 then {0} else insert e (ancestors (parent e))
 termination_by e
 decreasing_by exact parent_lt h
 
 /-- Proper ancestors of edge `e`. -/
-private def strictAncestors (e : ℕ) : Finset ℕ := (ancestors e).erase e
+def strictAncestors (e : ℕ) : Finset ℕ := (ancestors e).erase e
 
-private theorem mem_ancestors_self (e : ℕ) : e ∈ ancestors e := by
+theorem mem_ancestors_self (e : ℕ) : e ∈ ancestors e := by
   rw [ancestors]
   by_cases h : e = 0
   · subst h; simp only [↓reduceDIte, Finset.mem_singleton]
   · rw [dite_eq_right h]; exact Finset.mem_insert_self _ _
 
-private theorem le_of_mem_ancestors {a e : ℕ} (h : a ∈ ancestors e) : a ≤ e := by
+theorem le_of_mem_ancestors {a e : ℕ} (h : a ∈ ancestors e) : a ≤ e := by
   induction e using Nat.strong_induction_on with
   | ind e ih =>
     rw [ancestors] at h
@@ -426,18 +429,18 @@ private theorem le_of_mem_ancestors {a e : ℕ} (h : a ∈ ancestors e) : a ≤ 
       · exact le_rfl
       · exact (ih (parent e) (parent_lt h0) h').trans (parent_lt h0).le
 
-private theorem notMem_ancestors_parent {e : ℕ} (he : e ≠ 0) : e ∉ ancestors (parent e) :=
+theorem notMem_ancestors_parent {e : ℕ} (he : e ≠ 0) : e ∉ ancestors (parent e) :=
   fun h ↦ not_lt_of_ge (le_of_mem_ancestors h) (parent_lt he)
 
-private theorem strictAncestors_zero : strictAncestors 0 = ∅ := by
+theorem strictAncestors_zero : strictAncestors 0 = ∅ := by
   simp only [strictAncestors, ancestors, ↓reduceDIte, Finset.erase_singleton]
 
-private theorem strictAncestors_eq_ancestors_parent {e : ℕ} (he : e ≠ 0) :
+theorem strictAncestors_eq_ancestors_parent {e : ℕ} (he : e ≠ 0) :
     strictAncestors e = ancestors (parent e) := by
   unfold strictAncestors
   rw [ancestors, dite_eq_right he, Finset.erase_insert (notMem_ancestors_parent he)]
 
-private theorem zero_mem_ancestors (e : ℕ) : 0 ∈ ancestors e := by
+theorem zero_mem_ancestors (e : ℕ) : 0 ∈ ancestors e := by
   induction e using Nat.strong_induction_on with
   | ind e ih =>
     rw [ancestors]
@@ -446,7 +449,7 @@ private theorem zero_mem_ancestors (e : ℕ) : 0 ∈ ancestors e := by
     · rw [dite_eq_right h0]
       exact Finset.mem_insert_of_mem (ih (parent e) (parent_lt h0))
 
-private theorem ancestors_trans {a b c : ℕ} (hab : a ∈ ancestors b) (hbc : b ∈ ancestors c) :
+theorem ancestors_trans {a b c : ℕ} (hab : a ∈ ancestors b) (hbc : b ∈ ancestors c) :
     a ∈ ancestors c := by
   induction c using Nat.strong_induction_on with
   | ind c ih =>
@@ -464,7 +467,7 @@ private theorem ancestors_trans {a b c : ℕ} (hab : a ∈ ancestors b) (hbc : b
         exact hab
       · exact Finset.mem_insert_of_mem (ih (parent c) (parent_lt h0) hbc')
 
-private theorem exists_child_of_strictAncestors {a e : ℕ} (h : a ∈ strictAncestors e) :
+theorem exists_child_of_strictAncestors {a e : ℕ} (h : a ∈ strictAncestors e) :
     ∃ c ∈ ancestors e, c ≠ 0 ∧ parent c = a := by
   induction e using Nat.strong_induction_on with
   | ind e ih =>
@@ -480,7 +483,7 @@ private theorem exists_child_of_strictAncestors {a e : ℕ} (h : a ∈ strictAnc
           rw [ancestors, dite_eq_right h0]
           exact Finset.mem_insert_of_mem (mem_ancestors_self _)), hc0, hpc⟩
 
-private theorem ancestors_comparable {d₁ d₂ e : ℕ} (h1 : d₁ ∈ ancestors e) (h2 : d₂ ∈ ancestors e) :
+theorem ancestors_comparable {d₁ d₂ e : ℕ} (h1 : d₁ ∈ ancestors e) (h2 : d₂ ∈ ancestors e) :
     d₁ ∈ ancestors d₂ ∨ d₂ ∈ ancestors d₁ := by
   induction e using Nat.strong_induction_on with
   | ind e ih =>
@@ -510,7 +513,7 @@ def IsDendritePoint (x : ℕ → I) : Prop :=
   (∀ e₁ e₂, e₁ ≠ 0 → e₂ ≠ 0 → e₁ ≠ e₂ → parent e₁ = parent e₂ →
     (x e₁ : ℝ) = 0 ∨ (x e₂ : ℝ) = 0)
 
-private theorem isClosed_isDendritePoint : IsClosed {x : ℕ → I | IsDendritePoint x} := by
+theorem isClosed_isDendritePoint : IsClosed {x : ℕ → I | IsDendritePoint x} := by
   have h1 : IsClosed {x : ℕ → I | ∀ e, (x e : ℝ) ≤ edgeLen e} := by
     have heq : {x : ℕ → I | ∀ e, (x e : ℝ) ≤ edgeLen e} =
         ⋂ e : ℕ, {x : ℕ → I | (x e : ℝ) ≤ edgeLen e} := by ext x; simp only [mem_ofPred_eq,
@@ -683,19 +686,19 @@ private theorem support_comparable (x : RigidDendrite) {a b : ℕ}
 /-! ### Explicit points on edges, root, tip, and branch points -/
 
 /-- Real coordinate vector of the point at distance `t` along edge `e`. -/
-private def edgeCoord (e : ℕ) (t : ℝ) : ℕ → ℝ :=
+def edgeCoord (e : ℕ) (t : ℝ) : ℕ → ℝ :=
   if _ : e = 0 then Function.update 0 0 t
   else Function.update (edgeCoord (parent e) (attach e)) e t
 termination_by e
 decreasing_by exact parent_lt ‹_›
 
-private theorem edgeCoord_self (e : ℕ) (t : ℝ) : edgeCoord e t e = t := by
+theorem edgeCoord_self (e : ℕ) (t : ℝ) : edgeCoord e t e = t := by
   rw [edgeCoord]
   by_cases h : e = 0
   · subst h; simp only [↓reduceDIte, update_self]
   · rw [dite_eq_right h]; simp only [update_self]
 
-private theorem edgeCoord_of_notMem (e : ℕ) (t : ℝ) {d : ℕ} (hd : d ∉ ancestors e) :
+theorem edgeCoord_of_notMem (e : ℕ) (t : ℝ) {d : ℕ} (hd : d ∉ ancestors e) :
     edgeCoord e t d = 0 := by
   induction e using Nat.strong_induction_on generalizing t with
   | ind e ih =>
@@ -711,11 +714,11 @@ private theorem edgeCoord_of_notMem (e : ℕ) (t : ℝ) {d : ℕ} (hd : d ∉ an
         rw [ancestors, dite_eq_right h0]; exact Finset.mem_insert_of_mem h)
       exact ih (parent e) (parent_lt h0) (attach e) hd'
 
-private theorem edgeCoord_of_ne {e : ℕ} (he : e ≠ 0) (t : ℝ) {d : ℕ} (hd : d ≠ e) :
+theorem edgeCoord_of_ne {e : ℕ} (he : e ≠ 0) (t : ℝ) {d : ℕ} (hd : d ≠ e) :
     edgeCoord e t d = edgeCoord (parent e) (attach e) d := by
   rw [edgeCoord, dite_eq_right he, Function.update_of_ne hd]
 
-private theorem edgeCoord_mem_unit (e : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ edgeLen e) (d : ℕ) :
+theorem edgeCoord_mem_unit (e : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ edgeLen e) (d : ℕ) :
     0 ≤ edgeCoord e t d ∧ edgeCoord e t d ≤ edgeLen d := by
   induction e using Nat.strong_induction_on generalizing t with
   | ind e ih =>
@@ -730,7 +733,7 @@ private theorem edgeCoord_mem_unit (e : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t 
       · rw [edgeCoord_of_ne h0 t hde]
         exact ih (parent e) (parent_lt h0) (attach_pos e).le (attach_lt_parent h0).le
 
-private theorem edgeCoord_isDendritePoint (e : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ edgeLen e) :
+theorem edgeCoord_isDendritePoint (e : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ edgeLen e) :
     IsDendritePoint (fun d ↦ ⟨edgeCoord e t d, (edgeCoord_mem_unit e ht0 ht1 d).1,
       (edgeCoord_mem_unit e ht0 ht1 d).2.trans (edgeLen_le_one d)⟩) := by
   induction e using Nat.strong_induction_on generalizing t with
@@ -1088,7 +1091,8 @@ private theorem coord_geodesic_zero_convex_eq (x : RigidDendrite) (t : I) :
   have h := coord_geodesic_convex_eq x 0 t
   rwa [hpre0, zero_add] at h
 
-private theorem lt_convex_comb {a b c s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
+/-- A convex combination of two numbers above `c` is above `c`. -/
+theorem lt_convex_comb {a b c s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (ha : c < a) (hb : c < b) : c < (1 - s) * a + s * b := by
   by_cases hs : s = 0
   · subst hs; linarith
@@ -1274,44 +1278,6 @@ private theorem isPreconnected_lower_open (e : ℕ) {c : ℝ} (hc : 0 < c) :
     · exact hγ2 _
 
 /-! ### Component counting and rigidity machinery -/
-
-/-- If a space `Y` is covered by `m` pairwise disjoint nonempty open sets and also covered by `n`
-preconnected sets, then `m ≤ n`. -/
-private theorem card_le_of_open_disjoint_and_preconnected_cover {Y : Type*} [TopologicalSpace Y]
-    {m n : ℕ} (U : Fin m → Set Y) (hUo : ∀ i, IsOpen (U i))
-    (hUne : ∀ i, (U i).Nonempty) (hUdisj : Pairwise (Disjoint on U)) (hUcov : (⋃ i, U i) = univ)
-    (V : Fin n → Set Y) (hVc : ∀ j, IsPreconnected (V j)) (hVcov : (⋃ j, V j) = univ) :
-    m ≤ n := by
-  have hUcl : ∀ i, IsClopen (U i) := fun i ↦ by
-    refine ⟨?_, hUo i⟩
-    have hcomp : (U i)ᶜ = ⋃ (k : Fin m) (_ : k ≠ i), U k := by
-      ext y
-      simp only [mem_compl_iff, mem_iUnion, exists_prop]
-      constructor
-      · intro hy
-        obtain ⟨k, hk⟩ := mem_iUnion.1 (hUcov ▸ mem_univ y)
-        exact ⟨k, fun h ↦ hy (h ▸ hk), hk⟩
-      · rintro ⟨k, hki, hk⟩ hy
-        exact Set.disjoint_left.1 (hUdisj hki) hk hy
-    rw [← isOpen_compl_iff, hcomp]
-    exact isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦ hUo k
-  have hpick : ∀ i : Fin m, ∃ j : Fin n, (U i ∩ V j).Nonempty := fun i ↦ by
-    obtain ⟨y, hy⟩ := hUne i
-    obtain ⟨j, hj⟩ := mem_iUnion.1 (hVcov ▸ mem_univ y)
-    exact ⟨j, y, hy, hj⟩
-  choose f hf using hpick
-  have hfinj : Injective f := fun i₁ i₂ hfeq ↦ by
-    obtain ⟨y₁, hy₁U, hy₁V⟩ := hf i₁
-    obtain ⟨y₂, hy₂U, hy₂V⟩ := hf i₂
-    rw [← hfeq] at hy₂V
-    by_contra hne12
-    have hy₂c : y₂ ∈ (U i₁)ᶜ := fun hy₂U1 ↦ Set.disjoint_left.1 (hUdisj hne12) hy₂U1 hy₂U
-    obtain ⟨z, -, hz1, hz2⟩ := hVc (f i₁) (U i₁) (U i₁)ᶜ
-      (hUcl i₁).isOpen (hUcl i₁).isClosed.isOpen_compl
-      (by rw [union_compl_self]; exact subset_univ _)
-      ⟨y₁, hy₁V, hy₁U⟩ ⟨y₂, hy₂V, hy₂c⟩
-    exact hz2 hz1
-  simpa only [ge_iff_le, Fintype.card_fin] using Fintype.card_le_of_injective f hfinj
 
 /-- Every `RigidDendrite \ {branchPoint k}` splits into `k + 3` pairwise disjoint nonempty open
 preconnected subsets (and the same holds in `OpenRigidDendrite`). -/

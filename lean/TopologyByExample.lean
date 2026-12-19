@@ -234,8 +234,17 @@ public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.PuncturedRigidAttachment
+public import TopologyByExample.Operators.PuncturedRigidAttachmentDense
+public import TopologyByExample.Operators.PuncturedRigidAttachmentDim
+public import TopologyByExample.Operators.PuncturedRigidAttachmentOp
+public import TopologyByExample.Operators.PuncturedRigidAttachmentRigid
 public import TopologyByExample.Operators.QuotientTests
 public import TopologyByExample.Operators.RegularAttachments
+public import TopologyByExample.Operators.RigidAttachmentDimension
+public import TopologyByExample.Operators.RigidAttachmentDispersion
+public import TopologyByExample.Operators.RigidAttachmentGeneral
+public import TopologyByExample.Operators.RigidAttachmentOp
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
@@ -245,6 +254,7 @@ public import TopologyByExample.Operators.StrategicMenger
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.SumExtendedTransfers
 public import TopologyByExample.Operators.SumReflection
+public import TopologyByExample.Operators.SumPreconnected
 public import TopologyByExample.Operators.SumRetractProperties
 public import TopologyByExample.Operators.SumWellBased
 public import TopologyByExample.Operators.TiltedKnasterBouquet
@@ -252,7 +262,9 @@ public import TopologyByExample.Operators.TwoPoleTransfers
 public import TopologyByExample.Operators.UniformAttachment
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
+public import TopologyByExample.Operators.WedgeAtHomeomorph
 public import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Operators.WedgeRigidity
 public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
@@ -516,6 +528,7 @@ public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
 public import TopologyByExample.Spaces.CountableSupports
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 public import TopologyByExample.Spaces.CrossFan
+public import TopologyByExample.Spaces.CubeBouquet
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
@@ -566,6 +579,7 @@ public import TopologyByExample.Spaces.DyadicCover
 public import TopologyByExample.Spaces.DyadicDiagonal
 public import TopologyByExample.Spaces.DyadicDispersion
 public import TopologyByExample.Spaces.DyadicL2Group
+public import TopologyByExample.Spaces.DyadicL2GroupDimension
 public import TopologyByExample.Spaces.DyadicRefinement
 public import TopologyByExample.Spaces.DyadicRegular
 public import TopologyByExample.Spaces.DyadicSequences
@@ -576,6 +590,7 @@ public import TopologyByExample.Spaces.EnatDoubleArrow
 public import TopologyByExample.Spaces.ErdosInfinity
 public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
+public import TopologyByExample.Spaces.ErdosNormExtensionValues
 public import TopologyByExample.Spaces.ErdosNormSplit
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosRim
@@ -933,6 +948,9 @@ public import TopologyByExample.Theorems.CountableToronto
 public import TopologyByExample.Theorems.DispersionMinimal
 public import TopologyByExample.Theorems.DispersionSmallTests
 public import TopologyByExample.Theorems.MinimalCompact
+public import TopologyByExample.Theorems.CoveringDimCountableSum
+public import TopologyByExample.Theorems.DenseInjectiveSequence
+public import TopologyByExample.Theorems.EmbeddingHeredity
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1780,6 +1798,12 @@ public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.PolishBaseEmbedding
 public import TopologyByExample.Theorems.PuncturedPlaneHomeomorphisms
+public import TopologyByExample.Theorems.PolishSpacesPlaneValues
+public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues
+public import TopologyByExample.Theorems.PreconnectedCover
+public import TopologyByExample.Theorems.ProductNonGroup
+public import TopologyByExample.Theorems.PseudoArcExtensionPower
+public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection
@@ -1801,6 +1825,7 @@ public import TopologyByExample.Theorems.TorontoCovers
 public import TopologyByExample.Theorems.TorontoOrder
 public import TopologyByExample.Theorems.TorontoOrderProps
 public import TopologyByExample.Theorems.TorontoTypes
+public import TopologyByExample.Theorems.SumRigidSeparation
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
