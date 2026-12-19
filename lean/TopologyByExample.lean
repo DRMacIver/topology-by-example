@@ -1086,6 +1086,7 @@ public import TopologyByExample.Theorems.CompactTestSpecialisations
 public import TopologyByExample.Theorems.CompactTestTightness
 public import TopologyByExample.Theorems.CompactTraceChoices
 public import TopologyByExample.Theorems.CompactTraceSelection
+public import TopologyByExample.Theorems.CompactTupleSelections
 public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
 public import TopologyByExample.Theorems.CountableWeakBases
@@ -2066,6 +2067,8 @@ public import TopologyByExample.Theorems.SeparableWeight
 public import TopologyByExample.Theorems.SequentialLayers
 public import TopologyByExample.Theorems.SequentialOrbitCodes
 public import TopologyByExample.Theorems.SingleCompactChoices
+public import TopologyByExample.Theorems.SmallCompactSelections
+public import TopologyByExample.Theorems.SmallCoverStrategies
 public import TopologyByExample.Theorems.SpreadExteriorDensity
 public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StickyApplications
