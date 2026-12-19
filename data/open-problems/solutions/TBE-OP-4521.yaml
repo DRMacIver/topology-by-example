@@ -1,12 +1,26 @@
 problem_id: TBE-OP-4521
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_4521"
-forcing_declaration: "TopologyByExample.Forcing.model6MAAndNSVConsistentWithZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under martins-axiom-aleph-one, nsv-tower (witnessed by `nsv-gamma-n-compact`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_4521"
+    forcing_declaration: "TopologyByExample.Forcing.model6MAAndNSVConsistentWithZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under martins-axiom-aleph-one, nsv-tower (witnessed by `nsv-gamma-n-compact`)."
+    points: 10
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4521.not_of_ch"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 10
+    notes: >-
+      Credit for the existing proof under CH. The required compactum would imply
+      that the power set of ℵ₁ has cardinality continuum.

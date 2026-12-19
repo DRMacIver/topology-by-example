@@ -29,17 +29,14 @@ namespace TopologyByExample.SatE
 
 variable {X : Type*} [TopologicalSpace X] [ParacompactSpace X]
 
-/-- The response to a cover witnessing local finiteness meets only finitely many
-refinement members. Its closure therefore still meets only finitely many. -/
-theorem isCompact_kset_of_paracompact
-    {F : (ℕ → Set (Set X)) → ℕ → Set (Set X)}
-    (hw : ∀ U : ℕ → Set (Set X), (∀ n, CoverGames.Legal .point (U n)) →
-      ∀ n, F U n ⊆ U n ∧ (F U n).Finite)
-    {p : ℕ → Set (Set X)} {n : ℕ} (hp : ∀ i < n, CoverGames.Legal .point (p i)) :
-    IsCompact (kset F p n) := by
+/-- A closed set is compact if it lies in the closure of the union of
+finitely many members of each ambient open cover. -/
+theorem isCompact_of_finite_dense_of_paracompact {C : Set X} (hC : IsClosed C)
+    (h : ∀ U : Set (Set X), CoverGames.Legal .point U →
+      ∃ D ⊆ U, D.Finite ∧ C ⊆ closure (⋃₀ D)) : IsCompact C := by
   classical
   refine isCompact_of_finite_subcover fun U ho hc ↦ ?_
-  obtain ⟨V, hv, hcov, hlf, hsub⟩ := precise_refinement_set (isClosed_kset F p n) U ho hc
+  obtain ⟨V, hv, hcov, hlf, hsub⟩ := precise_refinement_set hC U ho hc
   let hits (W : Set X) := {i | (V i ∩ W).Nonempty}
   let 𝒰 := {W : Set X | IsOpen W ∧ (hits W).Finite}
   have hlegal : CoverGames.Legal .point 𝒰 := by
@@ -49,15 +46,25 @@ theorem isCompact_kset_of_paracompact
     refine ⟨interior W, ⟨isOpen_interior, hw.subset ?_⟩,
       singleton_subset_iff.mpr (mem_interior_iff_mem_nhds.mpr hx)⟩
     exact fun _ hi ↦ hi.mono (inter_subset_inter_right _ interior_subset)
-  obtain ⟨hr, hfin⟩ := hw (extend p n 𝒰) (extend_legal hp hlegal) n
-  rw [extend_of_le le_rfl] at hr
+  obtain ⟨D, hr, hfin, hd⟩ := h 𝒰 hlegal
   have hf := hfin.biUnion (t := hits) fun _ hw ↦ (hr hw).2
   refine ⟨hf.toFinset, fun x hx ↦ ?_⟩
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov hx)
-  have hcl : x ∈ closure (resp F p n 𝒰) := mem_iInter.mp hx ⟨𝒰, hlegal⟩
-  obtain ⟨y, hy, W, hw, hyw⟩ := mem_closure_iff.mp hcl _ (hv i) hi
+  obtain ⟨y, hy, W, hw, hyw⟩ := mem_closure_iff.mp (hd hx) _ (hv i) hi
   exact mem_iUnion₂.mpr ⟨i, hf.mem_toFinset.mpr (mem_iUnion₂.mpr ⟨W, hw, y, hy, hyw⟩),
     hsub i hi⟩
+
+/-- At a fixed legal history, the intersection of all response closures is compact. -/
+theorem isCompact_kset_of_paracompact
+    {F : (ℕ → Set (Set X)) → ℕ → Set (Set X)}
+    (hw : ∀ U : ℕ → Set (Set X), (∀ n, CoverGames.Legal .point (U n)) →
+      ∀ n, F U n ⊆ U n ∧ (F U n).Finite)
+    {p : ℕ → Set (Set X)} {n : ℕ} (hp : ∀ i < n, CoverGames.Legal .point (p i)) :
+    IsCompact (kset F p n) := by
+  refine isCompact_of_finite_dense_of_paracompact (isClosed_kset F p n) fun U hu ↦ ?_
+  obtain ⟨hr, hfin⟩ := hw (extend p n U) (extend_legal hp hu) n
+  rw [extend_of_le le_rfl] at hr
+  exact ⟨_, hr, hfin, fun _ hx ↦ mem_iInter.mp hx ⟨U, hu⟩⟩
 
 -- The empty history starts a tree with one successor per chosen cover. A point
 -- omitted by all its compact sets would determine a play missing it forever.

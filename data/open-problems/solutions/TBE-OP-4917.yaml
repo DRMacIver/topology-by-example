@@ -1,15 +1,15 @@
 problem_id: TBE-OP-4917
 resolution: proved
-date: '2026-12-19'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4917.proved"
 points: 60
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4917.proved
 notes: >-
-  In the cut-point case, finite stabilisers give the sides of a linear order.
-  Homogeneity and the Baire property identify the order topology with the
-  original Polish topology, giving the real line. In the remaining case
-  a one-point stabiliser acts transitively on the connected puncture.
-  Both arguments give strong 2-homogeneity.
+  A connected Polish CDH space is strongly 2-homogeneous. With a connected
+  puncture this follows from the point stabiliser theorem. In the cut point
+  case homogeneity gives two connected sides at each point and a coarser
+  order topology homeomorphic to the line. The homogeneous open mapping
+  theorem identifies the topologies.

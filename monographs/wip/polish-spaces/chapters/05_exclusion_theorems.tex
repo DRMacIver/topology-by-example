@@ -542,88 +542,160 @@ the quotient map has totally disconnected fibres, so the light map
 bound applies once more. Thus the original group has finite covering
 dimension. This proves the Hilbert cube assertion by contraposition.
 
-\section{Finite stabilisers and ordered pairs}
-\label{sec:polish-cdh-pairs}
+\section{Finite stabilisers and locally connected CDH spaces}
 
-A connected Polish CDH space is strongly $2$-homogeneous. In other words,
-a homeomorphism can carry any ordered pair of distinct points to any
-other such pair. The locally connected case follows from
-\cite[Corollary~5.5]{van-mill-2013-n-homogeneity}. We give the argument
-without that hypothesis.
+A connected, locally connected Polish CDH space is strongly
+$2$-homogeneous \cite[Corollary~5.5]{van-mill-2013-n-homogeneity}.
+Thus any ordered pair of distinct points can be carried to any other
+by a homeomorphism. This holds vacuously for spaces of size at most one.
+Otherwise the space is homogeneous. If one point cuts the space, every
+point does, and the cut-point characterisation gives the real line.
+An affine map then moves the two points as prescribed.
 
-The assertion is vacuous for spaces of size at most one. Otherwise our
-space $X$ has no isolated points and is homogeneous, since the
-homeomorphism orbits are open. More generally, the pointwise stabiliser
-of a finite set $F$ has open orbits in its complement
-\cite[Corollary~3.3]{van-mill-2013-n-homogeneity}. Thus any two points
-in a connected subset of the complement lie in the same orbit.
-If no point cuts $X$, move the first point to its destination $p$.
-The stabiliser of $p$ acts transitively on the connected puncture,
-so we can now move the second point.
+In the remaining case first move the first point to its destination $p$.
+For a Tychonoff separable CDH space without isolated points, the
+orbits of the pointwise stabiliser of a finite set are open in its
+complement \cite[Corollary~3.3]{van-mill-2013-n-homogeneity}.
+The complement of $\{p\}$ is connected,
+so consists of one orbit. This moves the second point while fixing $p$.
 
-\subsection{The cut-point case}
+Even a disconnected homogeneous locally connected Polish CDH space is
+bihomogeneous. Its components are clopen and inherit the CDH property.
+Within one component extend a swap by the identity. For points in
+different components, restrict a homeomorphism carrying the first point
+to the second to the first component, use its inverse on the second,
+and fix all remaining components.
 
-Suppose one point cuts $X$. By homogeneity every point does. We show
-that $X$ is homeomorphic to $\R$, where affine maps suffice to move
-ordered pairs.
+\section{Open endpoint maps in Polish groups}
 
-If $X\setminus\{p\}$ splits into two open parts, adjoining
-$p$ to either part makes it connected. Indeed, a separation would leave
-a nonempty piece away from $p$ clopen in $X$.
+\begin{theorem}
+A path connected Polish group is locally path connected.
+\end{theorem}
 
-Suppose $X\setminus\{p\}$ splits into three nonempty open sets $A,B,C$.
-Fix one point in each and move $p$ by a homeomorphism $g$ fixing those
-three points, since its orbit is open. Say $g(p)\in A$.
-Then $g^{-1}(B\cup C\cup\{p\})$ is connected and misses $p$, yet meets
-both $B$ and $C$. This contradiction shows that each puncture has exactly
-two open connected sides.
+\begin{proof}
+Let $G$ be such a group. Give the space of continuous paths $[0,1]\to G$
+the compact-open topology and pointwise multiplication. This is a Polish
+group. Indeed, uniform convergence for a compatible complete metric on
+$G$ gives a complete metric on the path space, and the compact-open
+topology is second countable. The paths starting at the identity form
+a closed subgroup $P$.
 
-Given distinct $x,y$, choose $b$ on the side of $y$
-opposite $x$. This side together with $y$ is connected and misses $x$.
-Move $b$ to $y$ while fixing $x$. The image of $y$ separates $x$ from
-$y$, so the set $L$ of all such separators is nonempty. Both $L$ and
-$M=X\setminus(L\cup\{x,y\})$ are open by invariance under the stabiliser
-of $x,y$.
+The endpoint map $e\colon P\to G$ is a continuous homomorphism.
+Path connectedness makes it surjective. Thus $P$ acts transitively
+on $G$ by $\gamma\cdot x=e(\gamma)x$. By the open mapping theorem
+for Polish group actions \cite{effros-1965}, the orbit map at the
+identity is open. This orbit map is $e$.
 
-Among any three distinct points one separates the other two. To see this,
-take $z\in M$ and $p\in L$. Write $A,B$ for the sides of $p$ containing
-$x,y$ respectively, interchanging the names of $x,y$ if needed so that
-$z\in A$. The disjoint open sets $M\cap A$ and $L\cup B$ cover
-$X\setminus\{x\}$ and separate $z$ from $y$. Thus $x$ separates them.
+Given an open neighbourhood $U$ of the identity, the paths in $P$
+with image in $U$ form an open set by compactness of the interval.
+Their endpoints form precisely the path component of the identity
+in $U$, which is therefore open. Translation gives the same conclusion
+at every point, and these open path components give a neighbourhood
+basis.
+\end{proof}
 
-Orient the two sides at a fixed point as left and right. At a point on
-the right, call its side containing the fixed point left, and conversely
-on the other side. This gives a linear order with exactly those sides as
-open rays. Indeed, for two points on the same side of the fixed point,
-one separates the other from the fixed point, and the two alternatives
-are exclusive since either side together with its endpoint is connected.
-Write $x<y$ if $x$ lies in the left side $L_y$ of $y$.
-If $x<y<z$, then $z$ is on the right of $y$. The connected set
-$L_y\cup\{y\}$ misses $z$ and contains $y$, so lies in $L_z$. Hence $x<z$.
+In particular, a path connected Polish space that fails to be locally
+connected cannot support a compatible group operation.
 
-\subsection{Recovering the topology}
+\section{Recognising the line from a cut point}
+\label{sec:polish-homogeneous-cuts}
 
-Write $Y$ for the same set with its order
-topology. The identity $e:X\to Y$ is continuous, so $Y$ is connected.
-A connected linear order has the least upper bound property, hence compact
-closed bounded intervals. Thus $Y$ is locally compact Hausdorff and Baire.
-Each self-homeomorphism of $X$ permutes the sides of punctures, so acts
-by a homeomorphism of $Y$ as well.
+\begin{theorem}
+A connected homogeneous Polish space with a cut point is homeomorphic to $\R$.
+\end{theorem}
 
-Every nonempty open set of $X$ has nonmeagre image in $Y$, since countably
-many translates cover $X$ by homogeneity and the Lindelöf property. For each
-member $U$ of a countable base of $X$, the image $e(\overline U)$ is Borel
-by Lusin--Souslin. It differs from some open $V_U$ by a meagre set. In fact
-$V_U\subseteq e(\overline U)$, since the excess has open preimage in $X$
-and is meagre. Outside the union of the exceptional sets, $e^{-1}$ is
-continuous. Indeed, given a neighbourhood of $e^{-1}(y)$ choose $U$
-containing this point with closure in the neighbourhood. Then $V_U$ is a
-neighbourhood of $y$ mapping back inside it. Such a point of continuity
-exists by the Baire property, and homogeneity transports continuity to
-every point.
+\begin{proof}
+Let $X$ be such a space and fix a countable dense subset $D$.
+There are only countably many points whose removal leaves a partition
+into three nonempty open sets. Choose a point of $D$ in each part.
+The resulting triple determines the deleted point $p$. Each part with
+$p$ adjoined is connected, since a separation would extend to one of
+$X$ by putting the other parts on the side containing $p$. For any
+other proposed cut, the two parts missing that cut, together with $p$,
+would therefore keep two of the marked points together.
 
-Thus $X$ has its order topology. A nontrivial connected separable
-homogeneous linearly ordered space is homeomorphic to $\R$.
+By homogeneity every point is a cut point. As a nontrivial connected
+Polish space, $X$ has no isolated points and is uncountable by the Baire
+category theorem. Thus no puncture admits a three-part partition.
+The two open sets of any separation of a puncture must themselves be
+connected. Call these the sides at the deleted point. Two sides missing
+a common point are nested or disjoint. Indeed, a side together with its
+endpoint is connected and stays on one side of any cut that it misses.
+
+\emph{Separating pairs.}
+Suppose some pair cannot be separated by a third point. By homogeneity
+each $p$ has such a partner $q$. Label the sides at $p$ by $L,R$ and
+those at $q$ by $A,B$, with $q\in R$ and $p\in A$. Choose
+$a,b,c\in D$ in $L,R\cap A,B$ respectively. The middle choice is
+possible since $p$ is in the closure of $R$. Also $L\subseteq A$ and
+$B\subseteq R$. Again the triple determines $p$. For another candidate
+$p'$ the corresponding $R'$ contains $b,c$, so it contains $q$ by
+connectedness. If $p'\in R$, then $L\cup\{p\}$ lies on the side of
+$p'$ containing $a$. This separates $p$ from $q$. Hence $p'\notin R$
+and likewise $p\notin R'$. But then $R'$ is connected, misses $p$
+and contains $c$, so $R'\subseteq R$, and likewise $R\subseteq R'$.
+Their common boundary is both $\{p\}$ and $\{p'\}$. Thus the assignment
+of triples to points is injective, contradicting uncountability.
+
+\emph{Separating triples.}
+Fix $p$. Call a side far from $p$ if the opposite side contains $p$.
+Every point other than $p$ lies in a far side by the preceding argument.
+The union of all far sides containing a fixed $a\ne p$ is clopen in
+$X\setminus\{p\}$ by nesting. It follows that two points on the same side
+at $p$ lie together in some far side.
+
+Suppose no member of a triple of distinct points $a,b,c$ separates the
+other two. At every point $p$ some side contains two of the triple.
+By the preceding paragraph $p$ has an open side neighbourhood with two
+of the triple on the opposite side. The union of all sides containing
+$a$ with $b,c$ on the opposite side is open, contains $a$, and excludes
+$b$. For a point outside this union take the side neighbourhood just
+obtained. It misses $a$ and shares an omitted point with each side in the union.
+Nesting therefore makes it disjoint from the union. This contradicts
+connectedness.
+
+\emph{The order.}
+Choose left and right at a fixed origin. At any other point call the
+side containing the origin the right side if the point lies to the left
+of the origin, and the left side otherwise. Two distinct points on the same
+side of the origin are comparable by which one separates the other
+from the origin. Points on opposite sides are separated by the origin.
+Nesting gives transitivity, so these choices give a linear order with
+the prescribed open rays. The order topology is coarser. It is connected
+and separable, and every homeomorphism of $X$ still acts by homeomorphisms
+since it carries sides to sides. Thus the ordered space is homogeneous
+and hence homeomorphic to $\R$ by the classification of connected
+separable ordered spaces.
+
+\emph{Equality of topologies.}
+Write $f\colon X\to\R$ for the resulting continuous bijection. For a set
+$E\subseteq\R$ write $Q(E)$ for the union of open intervals on which
+$E$ is comeagre. If $E$ has the Baire property then $E\setminus Q(E)$
+is meagre. For each open $U\subseteq X$, the image $f(U)$ is analytic
+and has the Baire property. Taking $U$ in a countable base, choose
+$f(x)$ outside the union of these meagre exceptions. Thus $f(x)$ belongs
+to $Q(f(U))$ for every open neighbourhood $U$ of $x$. Homogeneity and
+preservation of sides transport this assertion to every point.
+
+Take an open neighbourhood $W$ of $x$ whose closure lies in $U$.
+The open neighbourhood $Q(f(W))$ of $f(x)$ misses
+$Q(f(X\setminus\overline W))$, since the two images are disjoint
+and cannot both be comeagre on a nonempty interval. It follows that
+$Q(f(W))\subseteq f(\overline W)\subseteq f(U)$. Hence $f$ is open.
+\end{proof}
+
+\begin{corollary}
+Every connected countable dense homogeneous Polish space is strongly
+$2$-homogeneous and hence bihomogeneous.
+\end{corollary}
+
+\begin{proof}
+The homeomorphism orbits are open, so in the nonempty case the space is
+homogeneous. If it has a cut point, apply the theorem and use affine maps
+on the line. Otherwise, after moving the first point to its target, the
+stabiliser of that target is transitive on the connected puncture and
+can move the second point as prescribed.
+\end{proof}
 
 \subsection{Clopen separators}
 
@@ -651,62 +723,3 @@ by homogeneity. They are clopen and inherit the CDH property. Within
 one component extend a swap by the identity. For points in different
 components, exchange the components using a homeomorphism carrying one
 point to the other and its inverse.
-
-\section{Homogeneous Polish spaces with a cut point}
-\label{sec:polish-homogeneous-cuts}
-
-The real-line conclusion in \Cref{sec:polish-cdh-pairs} needs only
-homogeneity in place of CDH. We give a second proof that replaces
-finite stabilisers by two counting arguments and the Baire theorem.
-
-Let $X$ be a homogeneous Polish space with a cut point and $D$ a countable
-dense subset. Every point cuts $X$. Since $X$ is connected and nontrivial,
-it has no isolated points and is uncountable by the Baire theorem.
-
-\paragraph{Two sides.}
-Suppose a puncture splits into three nonempty open parts. Homogeneity
-gives such a partition at every $p$. A choice of one point of $D$ in
-each part determines $p$, since for any other $q$ two of the parts
-together with $p$ form a connected set missing $q$. This would inject
-$X$ into $D^3$. Thus each puncture has exactly two connected open sides.
-
-\paragraph{Closed connected sets within a side.}
-We claim that any two points $x,y$ on the same side of $p$ lie in a
-closed connected subset of $X$ missing $p$. If this fails anywhere,
-it fails at every $p$. Choose such $x,y$ on the side $A$ of $p$ and
-write $B$ for the other side. Pick $d\in D$ on the side of $x$ away
-from $p$ and $e\in D$ on the side of $y$ away from $p$. The first
-of these sides together with $x$ is closed and connected, misses $p$
-and lies in $A$. The same holds for the second with $y$. Hence any
-closed connected set containing $d,e$ must contain $p$, since otherwise
-adjoining these two closed sides would contradict our choice of $x,y$.
-
-Pick $f\in D\cap B$. Again $d,e,f$ determine $p$. If the same triple
-served for $q\ne p$, then $q\in A$, since $A\cup\{p\}$ is closed and
-connected and contains $d,e$. Likewise $p$ would belong to the side of
-$q$ containing $d,e$. Yet $B\cup\{p\}$ is connected, misses $q$ and
-contains $p,f$, a contradiction. This proves the claim.
-
-\paragraph{Separators.}
-Let $L(x,y)$ be the set of points separating $x$ from $y$. The complement
-of $L(x,y)\cup\{x,y\}$ is open by the claim, since a closed connected
-set containing $x,y$ and missing a nonseparator also misses a whole
-neighbourhood of it.
-
-Every cut separates some pair in $D$. By the Baire theorem, one of
-the countably many sets $\overline{L(a,b)}$ with $a,b\in D$ has interior.
-Removing $a,b$ from that interior leaves a nonempty open subset of
-$L(a,b)$. By homogeneity each $p$ thus lies in the interior of some
-$L(a,b)$ with $a,b$ now in $X$. If $p$ separates
-$x,y$, name $a,b$ so that $a,x$ lie on one side and $b,y$ on the other.
-Choose closed connected sets joining $a$ to $x$ and $b$ to $y$ and
-missing $p$. Every point of $L(a,b)$ outside both sets also separates
-$x,y$. Hence $L(x,y)$ is open.
-
-For $x\ne y$, pick $b$ on the side of $y$ away from $x$. The side
-containing $x$ accumulates at $y$ by connectedness and thus meets the
-open neighbourhood $L(x,b)$ of $y$. Every point in this intersection
-separates $x,y$, since the other side together with $y$ joins $y$ to $b$.
-The separators therefore form a nonempty clopen set in the complement
-of each distinct pair. The betweenness and order topology arguments of
-\Cref{sec:polish-cdh-pairs} now give $X\cong\R$.

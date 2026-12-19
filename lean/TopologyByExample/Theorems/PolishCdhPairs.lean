@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CdhPairs
-import TopologyByExample.Theorems.CdhCutOrder
+import TopologyByExample.Theorems.PolishCutLine
 import TopologyByExample.Theorems.CdhQuasicomponents
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
 import TopologyByExample.Theorems.LeafBundle029
@@ -15,9 +15,8 @@ import TopologyByExample.Theorems.TinyBundle039
 /-!
 # Ordered pairs in Polish countable dense homogeneous spaces
 
-The cut-point case reduces to the real line. The no-cut-point case follows from
-transitivity of the stabiliser on a connected puncture. For homogeneous spaces one can
-also exchange points in different components.
+Homogeneous CDH spaces either have clopen nontrivial components, where we can
+use strong 2-homogeneity, or are totally separated.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -27,15 +26,6 @@ open Set TopologicalSpace
 namespace TopologyByExample.PolishSpaces
 
 variable {X : Type*} [TopologicalSpace X] [IsCompletelyMetrizableSpace X] [SeparableSpace X]
-
-/-- Every connected Polish CDH space is strongly 2-homogeneous. -/
-public theorem connected_polish_cdh_stronglyTwoHomogeneous [PreconnectedSpace X]
-    [CountableDenseHomogeneousSpace X] : StronglyTwoHomogeneousSpace X := by
-  by_cases h : CutPointSpace X
-  · have : HasCutPoint X := CutPointSpace.hasCutPoint
-    obtain ⟨e⟩ := cdh_cutPoint_real (X := X)
-    exact (Homeomorph.stronglyTwoHomogeneousSpace_iff e).mpr HomeoGroups.real_stronglyTwoHomogeneous
-  exact connected_separable_cdh_stronglyTwoHomogeneous h
 
 /-- Every homogeneous Polish CDH space is bihomogeneous. -/
 public theorem homogeneous_polish_cdh_bihomogeneous [HomogeneousSpace X]
