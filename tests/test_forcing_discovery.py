@@ -23,10 +23,20 @@ def test_every_forcing_axiom_is_bridged():
     assert bridges.keys() == {a.id for a in FORCING_AXIOMS}
     for aid, b in bridges.items():
         assert b.bridged, f"Expected {aid} to be bridged"
-        if aid == "pfa":
+        if aid == "cohen-two-columns":
+            assert b.kind == "consistent"
+            assert b.declaration == "TopologyByExample.Forcing.cohenTwoColumnsConsistent"
+        elif aid == "pfa":
             assert b.kind == "relative-supercompact"
         else:
             assert b.kind == "independent"
+
+
+def test_cohen_two_columns_is_certified_only_on_the_known_side():
+    res = query_joint_consistency(["cohen-two-columns", "~ch", "continuum-aleph-two"])
+    assert [m.id for m in res.pure_zfc_models] == ["model2-cohen-aleph2"]
+    assert not query_joint_consistency(["~cohen-two-columns"]).certified_with_lc
+    assert not query_joint_consistency(["cohen-two-columns", "ch"]).certified_with_lc
 
 
 def test_query_joint_consistency_van_douwen_and_oca():

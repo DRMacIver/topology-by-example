@@ -196,6 +196,12 @@
     (back-historical-notes.txt) credit it with the consistency of the
     (generalized) continuum hypothesis with the axioms of set theory.
 
+- id: juhasz-soukup-szentmiklossy-1996-cohen
+  kind: reference
+  authors: [István Juhász, Lajos Soukup, Zoltán Szentmiklóssy]
+  title: Combinatorial principles from adding Cohen reals
+  year: 1996
+  url: https://arxiv.org/abs/math/9605211
 - id: cohen-1963
   kind: reference
   authors:

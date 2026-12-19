@@ -1020,11 +1020,10 @@ set-theoretic assumptions:
 
 ## Status of the classification
 
-This classification is partial where genuine open problems of set-theoretic topology remain: 179 of
-the 598 candidate combinations are realised in ZFC, 259 are realised conditionally under explicit
-additional set-theoretic assumptions (131 of which are also refuted under opposing consistent
-axioms, establishing strict independence from ZFC), and 160 candidate combinations remain
-unresolved. Of those 160 unresolved combinations, 154 are refuted under consistent extensions of
-ZFC—139 under axioms consistent with ZFC alone and 15 under the Proper Forcing Axiom—so none of
-them can exist in ZFC; the remaining 6 are non-ccc completely normal Efimov combinations of
-uncountable tightness.
+A conditional example can have an obstruction under different set-theoretic
+assumptions. For instance, under the
+[two-column principle with coded initial families](../axioms/cohen-two-columns.md)
+a separable compact Hausdorff space of cardinality greater than the continuum
+[must contain a copy of $\beta\mathbb N$](../theorems/cohen-large-separable-compactum-contains-beta-nat.md).
+Thus in this model a large separable compactum cannot be an Efimov space.
+The classification remains partial.
