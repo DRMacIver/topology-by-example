@@ -26,6 +26,7 @@ namespace TopologyByExample.Coloured
 
 open OrdinalCombinatorics
 
+/-- The least countable ordinal supplies the initial stage. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 private theorem bound_codes (o : Oracle) (v : ℕ → Finset I → Options) (b : I) :

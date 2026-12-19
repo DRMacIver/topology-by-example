@@ -49,6 +49,7 @@ structure Oracle where
       (∀ b < a, f b < a) ∧ g a = Guess.covers V ∧ (∀ m, V m ⊆ U m) ∧
       ∀ m, ∀ s ∈ U m, code m s < a → s ∈ V m
 
+/-- The least countable ordinal supplies the initial stage. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 private theorem closure_guess (d : DiamondSequence) (A : Set I) (f : I → I) :

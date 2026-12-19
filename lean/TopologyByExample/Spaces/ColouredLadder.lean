@@ -29,6 +29,7 @@ namespace TopologyByExample.Coloured
 
 open OrdinalCombinatorics
 
+/-- The least countable ordinal supplies the initial stage. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 private def support (o : Oracle) (i : I) : Set I := (rows o i).a
