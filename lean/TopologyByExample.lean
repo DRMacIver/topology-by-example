@@ -1116,6 +1116,10 @@ public import TopologyByExample.Theorems.CpBoolSeparable
 public import TopologyByExample.Theorems.CpBoolSeparableDiagonal
 public import TopologyByExample.Theorems.CpBoolSequential
 public import TopologyByExample.Theorems.CpBoolTree
+public import TopologyByExample.Theorems.CpDevelopable
+public import TopologyByExample.Theorems.CpClopenTargets
+public import TopologyByExample.Theorems.CpTargetProducts
+public import TopologyByExample.Theorems.CpSequentialPowers
 public import TopologyByExample.Theorems.FrechetGroupProduct
 public import TopologyByExample.Theorems.FrechetJoin
 public import TopologyByExample.Theorems.HomogeneousBaire

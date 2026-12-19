@@ -11,9 +11,9 @@ public import TopologyByExample.Theorems.TinyBundle007
 /-!
 # The Gerlits–Nagy property and indexed selections
 
-A single-cover criterion implies an indexed diagonal selection theorem on T₁ spaces.
-Deleting one marked point at each level forces the levels in a γ-subcover to be
-unbounded. The indexed version allows repetitions in each row of the input.
+A single-cover criterion implies an indexed diagonal selection theorem on all spaces.
+A row of proper sets supplies the open sets that force the levels in a γ-subcover
+to be unbounded. The indexed version allows repetitions in each row of the input.
 
 Extracted from the proof of Jordan's theorem in the open-problem library. The original
 proof was written by Claude (Anthropic's AI model) working under the direction of
@@ -88,32 +88,29 @@ theorem IsGammaCover.exists_injective_seq {𝒰 : Set (Set Z)} (h𝒰 : IsGammaC
 
 /-! ### `Ω_Γ` gives the indexed form of `S₁(Γ, Γ)` -/
 
-/-- In a `T₁` space with `Ω_Γ`, the whole space has the indexed form of `S₁(Γ, Γ)`. -/
-theorem isEventualSelectionSet_univ_of_omegaGamma [T1Space Z] (hZ : OmegaGamma Z) :
+/-- In a space with `Ω_Γ`, the whole space has the indexed form of `S₁(Γ, Γ)`. -/
+theorem isEventualSelectionSet_univ_of_omegaGamma (hZ : OmegaGamma Z) :
     IsEventualSelectionSet (univ : Set Z) := by
   classical
   intro G hG hev
   have hev' : ∀ a n, ∀ᶠ m in atTop, a ∈ G n m := fun a n => hev a (mem_univ a) n
-  rcases finite_or_infinite Z with hfin | hinf
-  · have : Fintype Z := Fintype.ofFinite Z
-    choose t ht using fun a n => eventually_atTop.1 (hev' a n)
-    exact ⟨fun n => Finset.univ.sup fun a => t a n, fun a _ => Eventually.of_forall fun n =>
-      ht a n _ (Finset.le_sup (f := fun a => t a n) (Finset.mem_univ a))⟩
-  · let x : ℕ → Z := fun k => Infinite.natEmbedding Z k
-    have hx : Injective x := (Infinite.natEmbedding Z).injective
-    let W : ℕ → Set Z := fun j => (⋂ n ∈ Iic j.unpair.1, G n j.unpair.2) \ {x j.unpair.1}
-    have hWopen : ∀ j, IsOpen (W j) := fun j =>
-      ((finite_Iic _).isOpen_biInter fun n _ => hG _ _).sdiff isClosed_singleton
-    have hxW : ∀ j, x j.unpair.1 ∉ W j := fun j h => h.2 rfl
+  by_cases h : ∀ n, ∃ m, G n m = univ
+  · choose g hg using h
+    exact ⟨g, fun a _ ↦ Eventually.of_forall fun n ↦ (hg n).symm ▸ mem_univ a⟩
+  · push Not at h
+    obtain ⟨r, hr⟩ := h
+    choose x hx using fun k ↦ Set.nonempty_compl.mpr (hr k)
+    let W : ℕ → Set Z := fun j ↦ (⋂ n ∈ Iic j.unpair.1, G n j.unpair.2) ∩ G r j.unpair.1
+    have hWopen : ∀ j, IsOpen (W j) := fun j ↦
+      ((finite_Iic _).isOpen_biInter fun n _ ↦ hG _ _).inter (hG _ _)
+    have hxW : ∀ j, x j.unpair.1 ∉ W j := fun j h ↦ hx _ h.2
     have hω : range W ∈ omegaCovers Z := by
       refine mem_omegaCovers_of_forall_finset_subset ?_ ?_ fun F => ?_
       · rintro _ ⟨j, rfl⟩
         exact hWopen j
       · rintro ⟨j, hj⟩
         exact hxW j (hj ▸ mem_univ _)
-      · obtain ⟨k, hk⟩ : ∃ k, x k ∉ (F : Set Z) := by
-          by_contra! h
-          exact infinite_range_of_injective hx (F.finite_toSet.subset (range_subset_iff.2 h))
+      · obtain ⟨k, hk⟩ := (F.eventually_all.mpr fun a _ ↦ hev' a r).exists
         have hall : ∀ᶠ h in atTop, ∀ n ∈ Iic k, ∀ a ∈ F, a ∈ G n h :=
           (eventually_all_finite (finite_Iic k)).2 fun n _ =>
             F.eventually_all.2 fun a _ => hev' a n
@@ -121,9 +118,7 @@ theorem isEventualSelectionSet_univ_of_omegaGamma [T1Space Z] (hZ : OmegaGamma Z
         refine ⟨W (Nat.pair k h), mem_range_self _, fun a ha => ⟨?_, ?_⟩⟩
         · simp only [Nat.unpair_pair]
           exact mem_iInter₂.2 fun n hn => hh n hn a ha
-        · simp only [Nat.unpair_pair, mem_singleton_iff]
-          rintro rfl
-          exact hk ha
+        · simpa only [Nat.unpair_pair] using hk a ha
     obtain ⟨𝒱, h𝒱sub, h𝒱⟩ := hZ _ hω
     choose j hj using fun V : 𝒱 => h𝒱sub V.property
     have hbig : ∀ i, ∃ V : 𝒱, i ≤ (j V).unpair.1 := by
@@ -159,13 +154,13 @@ theorem IsEventualSelectionSet.of_subtype {A : Set Z}
     (fun n m => (hG n m).preimage continuous_subtypeVal) (fun a _ n => hev a a.property n)
   exact ⟨g, fun a ha => hg ⟨a, ha⟩ (mem_univ _)⟩
 
-/-- A subset of a `T₁` space that is `Ω_Γ` as a subspace has the indexed `S₁(Γ, Γ)`. -/
-theorem isEventualSelectionSet_of_omegaGamma [T1Space Z] {A : Set Z} (hA : OmegaGamma A) :
+/-- A subset of a space that is `Ω_Γ` as a subspace has the indexed `S₁(Γ, Γ)`. -/
+theorem isEventualSelectionSet_of_omegaGamma {A : Set Z} (hA : OmegaGamma A) :
     IsEventualSelectionSet A :=
   (isEventualSelectionSet_univ_of_omegaGamma hA).of_subtype
 
-/-- In a `T₁` space, `Ω_Γ` implies the Gerlits–Nagy property `S₁(Ω, Γ)`. -/
-theorem selectionS1_of_omegaGamma [T1Space Z] (hZ : OmegaGamma Z) :
+/-- In any space, `Ω_Γ` implies the Gerlits–Nagy property `S₁(Ω, Γ)`. -/
+theorem selectionS1_of_omegaGamma (hZ : OmegaGamma Z) :
     GerlitsNagy Z := by
   intro 𝒰 h𝒰
   choose 𝒱 h𝒱sub h𝒱 using fun n => hZ _ (h𝒰 n)
@@ -184,8 +179,8 @@ theorem omegaGamma_of_selectionS1 (hZ : GerlitsNagy Z) :
   obtain ⟨U, hU, hγ⟩ := hZ (fun _ => 𝒰) fun _ => h𝒰
   exact ⟨range U, range_subset_iff.2 hU, hγ⟩
 
-/-- In a `T₁` space, `Ω_Γ` is equivalent to the Gerlits–Nagy property `S₁(Ω, Γ)`. -/
-theorem omegaGamma_iff_selectionS1 [T1Space Z] :
+/-- In any space, `Ω_Γ` is equivalent to the Gerlits–Nagy property `S₁(Ω, Γ)`. -/
+theorem omegaGamma_iff_selectionS1 :
     OmegaGamma Z ↔ GerlitsNagy Z :=
   ⟨selectionS1_of_omegaGamma, omegaGamma_of_selectionS1⟩
 end TopologyByExample.SelectionPrinciples

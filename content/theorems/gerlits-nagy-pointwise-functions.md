@@ -1,7 +1,7 @@
 ---
 name: The Gerlits–Nagy theorem on pointwise convergence
 kind: general
-concerns: {properties: [tychonoff-space, frechet-urysohn, omega-lindelof]}
+concerns: {properties: [completely-regular, frechet-urysohn, omega-lindelof]}
 status: lean
 lean: TopologyByExample.PointwiseFunctionSpace.frechet_iff_gerlitsNagy
 references:
@@ -9,7 +9,7 @@ references:
 ---
 ## Statement
 
-Let $X$ be [Tychonoff](../properties/tychonoff-space.md).
+Let $X$ be [completely regular](../properties/completely-regular.md).
 The [space of continuous real functions with pointwise convergence](../operators/pointwise-function-space.md)
 $C_p(X)$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md) if and only if
 $X$ has the [selection property](gamma-cover-diagonal-selection.md)
