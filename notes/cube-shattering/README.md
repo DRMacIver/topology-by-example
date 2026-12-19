@@ -1795,6 +1795,29 @@ set that has an ambient convergent subsequence also has
 This excludes such a copy under either pseudoradiality or sequential
 compactness.
 
+## Refining covers on compact sets in dimension one
+
+The [nine implications](order-two-refinements.txt) remove
+90,241,663,915,172,702 assignments. The full ZFC count falls from
+3,054,346,193,626,743,286 to 2,964,104,529,711,570,584
+(0.043267 effective bits). All 67,860 maximum cubes of dimension 40
+on this branch survive. Including the additional clauses from
+`f41c45cf7`, the count falls from 2,729,831,102,461,274,958 to
+2,648,982,417,874,295,624 (0.043373 bits). All 67,320 maximum cubes
+there also survive.
+
+The [compact support criterion](../../content/theorems/order-two-compact-support-torsion.md)
+gives torsion-free fundamental groups under three local conditions on
+paths and three covering hypotheses. In the meta-Lindelöf case it
+suffices to assume countable metacompactness. In the submetacompact
+and D-space cases the dimension bound and the local condition suffice.
+
+The key step is to [shrink twice](../../content/theorems/dimension-one-two-shrinkings.md)
+on a compact set whose closure need not be compact. The
+[decreasing family argument](../../content/theorems/dimension-one-bounded-core.md)
+works with finite subsets of an arbitrary cover as indices. This
+removes the need for a countable subcover on the closure.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1863,6 +1886,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/roth
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aspherical-abelian-ranks.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-path-component-homology.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-curve-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/order-two-refinements.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

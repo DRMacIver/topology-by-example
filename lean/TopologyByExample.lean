@@ -1153,11 +1153,13 @@ public import TopologyByExample.Theorems.DensityBelowMeasurable
 public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.DimensionCardinality
 public import TopologyByExample.Theorems.DispersionCardinality
+public import TopologyByExample.Theorems.DimensionOneCompactSupports
 public import TopologyByExample.Theorems.DimensionOneTorsion
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
 public import TopologyByExample.Theorems.ExtremalCellularity
 public import TopologyByExample.Theorems.FanCompactCovers
+public import TopologyByExample.Theorems.FiniteClosedSpecialisations
 public import TopologyByExample.Theorems.FiniteComponentHomology
 public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.GDeltaRadial
@@ -1173,11 +1175,13 @@ public import TopologyByExample.Theorems.MeasurablePoints
 public import TopologyByExample.Theorems.MinimalCoverRefinements
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.NormalDisjointExtent
+public import TopologyByExample.Theorems.OpenExpansions
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.OpenOrbitCompactGames
 public import TopologyByExample.Theorems.OpenOrbitStrategies
 public import TopologyByExample.Theorems.OrbitMinima
 public import TopologyByExample.Theorems.OrbitTranslates
+public import TopologyByExample.Theorems.OrderTwoTorsion
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
 public import TopologyByExample.Theorems.PathComponentTorsion
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
@@ -2133,6 +2137,7 @@ public import TopologyByExample.Theorems.StrategicCompactBounds
 public import TopologyByExample.Theorems.StrategicCompactRegions
 public import TopologyByExample.Theorems.StrategicHemicompact
 public import TopologyByExample.Theorems.SubparacompactPaths
+public import TopologyByExample.Theorems.TwoShrinkings
 public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered
