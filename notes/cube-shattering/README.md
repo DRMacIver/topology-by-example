@@ -1154,6 +1154,34 @@ cubes falls from 2,513,058,379,333,632 to **2,512,288,909,099,008**
 assignments. Full ZFC counts fall from 8,028,957,634,554,967,864 to
 **8,028,648,075,616,962,928**.
 
+## Cut points, compact tests and sequences at cardinality $\aleph_1$
+
+Starting at `a3ea2d512`, the [fourteen implications](aleph-one-and-compact-tests.txt)
+reduce the full ZFC count from 8,028,648,075,616,962,928 to
+**7,678,593,155,418,047,243**. This is **0.06432 effective bits**,
+the base-two logarithm of the ratio. We used sampled global reach to
+prioritise candidates, then counted exactly with all clauses together.
+
+* An [isolated point in a cut-point space](../../content/theorems/isolated-cut-two-closed-specialisations.md)
+  has two distinct closed specialisations. This forces $T_1$ under
+  several different separation or covering hypotheses.
+* Compact tests give sequentiality from a $\sigma$-locally finite
+  $k$-network. A [countable dispersion set](../../content/theorems/compact-tests-countable-dispersion.md)
+  also gives a criterion for sequentiality and countable tightness.
+* At cardinality $\aleph_1$, thinning through the countable ordinals
+  gives a [strong Choquet strategy](../../content/theorems/aleph-one-coherent-core-compact-choquet.md)
+  in semiregular coherent core-compact $d$-spaces, and gives compact
+  bounds under two $k$-cover hypotheses.
+
+Only the strong Choquet implication cuts any of the 70,340 maximum
+cubes. In the [saved cube](cube-a3ea2d512.json) strong Choquet is
+fixed false and the five hypotheses are free. This excludes $1/32$
+of its assignments, leaving **1,065,151,889,408**. In total 1,120
+cubes lose $1/32$ and 560 lose $1/64$. All retain a 39-dimensional
+face. No fixed background is excluded. **68,660** cubes of dimension
+40 remain intact. The union of the original cubes falls from
+2,488,435,331,825,664 to **2,483,977,961,078,784** assignments.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1190,6 +1218,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choq
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/based-loops.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-point-bumps.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/radial-orbits.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-one-and-compact-tests.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
