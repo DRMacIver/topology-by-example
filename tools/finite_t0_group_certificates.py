@@ -206,6 +206,9 @@ class KnuthBendix:
         self.rules: dict[Word, tuple[Word, list[Factor]]] = {}
         self.max_rules = max_rules
         self.lengths: set[int] = set()
+        #: the left-hand sides read backwards, as a trie: letter -> node, and at the node of a
+        #: whole left-hand side, -1 -> that left-hand side (kept by add_rule and remove_rule)
+        self.suffixes: dict = {}
 
     # rewriting ---------------------------------------------------------------
     def rule_factor(self, lhs: Word, conj: Word) -> list[Factor]:
@@ -213,22 +216,27 @@ class KnuthBendix:
         return [(conj + c, s, neg) for (c, s, neg) in proof] if proof else []
 
     def reduce(self, w) -> tuple[Word, list[Factor]]:
-        """Return (nf, factors) with w = prod(factors) * nf freely."""
+        """Return (nf, factors) with w = prod(factors) * nf freely. Each letter is appended in
+        turn, and the shortest left-hand side the word then ends with is rewritten."""
         out: list[int] = []
         todo = list(reversed(w))
         factors: list[Factor] = []
-        lengths = sorted(self.lengths)
+        suffixes, rules = self.suffixes, self.rules
         while todo:
             out.append(todo.pop())
-            for L in lengths:
-                if L > len(out):
+            node, i = suffixes, len(out)
+            while i:
+                i -= 1
+                node = node.get(out[i])
+                if node is None:
                     break
-                key = tuple(out[-L:])
-                if key in self.rules:
-                    rhs, _ = self.rules[key]
-                    prefix = tuple(out[:-L])
-                    factors.extend(self.rule_factor(key, prefix))
-                    del out[-L:]
+                key = node.get(-1)
+                if key is not None:
+                    rhs, proof = rules[key]
+                    if proof:
+                        prefix = tuple(out[:i])
+                        factors.extend([(prefix + c, s, neg) for (c, s, neg) in proof])
+                    del out[i:]
                     todo.extend(reversed(rhs))
                     break
         return tuple(out), factors
@@ -243,18 +251,19 @@ class KnuthBendix:
         ``normal_form(w, after)`` with ``after`` that of wⁿ⁻¹, without rewriting it again."""
         out: list[int] = list(after)
         todo = list(reversed(w))
-        lengths = sorted(self.lengths)
-        rules = self.rules
+        suffixes, rules = self.suffixes, self.rules
         while todo:
             out.append(todo.pop())
-            n = len(out)
-            for L in lengths:
-                if L > n:
+            node, i = suffixes, len(out)
+            while i:
+                i -= 1
+                node = node.get(out[i])
+                if node is None:
                     break
-                hit = rules.get(tuple(out[-L:]))
-                if hit is not None:
-                    del out[-L:]
-                    todo.extend(reversed(hit[0]))
+                key = node.get(-1)
+                if key is not None:
+                    del out[i:]
+                    todo.extend(reversed(rules[key][0]))
                     break
         return tuple(out)
 
@@ -272,10 +281,18 @@ class KnuthBendix:
     def add_rule(self, lhs: Word, rhs: Word, proof: list[Factor]) -> None:
         self.rules[lhs] = (rhs, proof)
         self.lengths.add(len(lhs))
+        node = self.suffixes
+        for letter in reversed(lhs):
+            node = node.setdefault(letter, {})
+        node[-1] = lhs
 
     def remove_rule(self, lhs: Word) -> None:
         del self.rules[lhs]
         self.lengths = {len(k) for k in self.rules}
+        node = self.suffixes
+        for letter in reversed(lhs):
+            node = node[letter]
+        del node[-1]
 
     def complete(self, *, until: tuple[Word, ...] = ()) -> None:
         """Optionally stop once the requested words have proofs, even for infinite groups."""
