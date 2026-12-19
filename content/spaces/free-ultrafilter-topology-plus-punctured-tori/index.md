@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the free ultrafilter topology and the sum of finitely punctured tori'
+name: 'Free ultrafilter topology on $\mathbb{N}$ $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

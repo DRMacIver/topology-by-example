@@ -1,5 +1,5 @@
 ---
-name: 'Countably many copies of the sparse diagonal grid'
+name: '$\mathbb{N}$-indexed disjoint copies of the sparse diagonal grid'
 aliases: []
 construction:
   operator: product

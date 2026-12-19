@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube and the sum of the compactified sum with one slot of each type and the large rigid dyadic continuum'
+name: 'Cofinite-point extension of (Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube) $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

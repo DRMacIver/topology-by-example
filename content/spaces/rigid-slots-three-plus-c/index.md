@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with three slots of one type and the four-point crown'
+name: 'Three copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown'
 aliases: []
 construction:
   operator: sum

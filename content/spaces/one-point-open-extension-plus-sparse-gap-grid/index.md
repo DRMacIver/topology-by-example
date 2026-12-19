@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the open extension of the one-point space and the sparse diagonal grid'
+name: 'Open extension of the one-point space $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the Boolean incidence sum and the gap grid'
+name: 'Boolean incidence sum $\sqcup$ gap grid'
 aliases: []
 construction:
   operator: sum

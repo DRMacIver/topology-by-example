@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the Hausdorff cyclic-torsion non-compact-open space and two copies of the rigid continuum cube'
+name: 'Two copies of the Hausdorff cyclic-torsion non-compact-open space $\sqcup$ two copies of the rigid continuum cube'
 aliases: []
 construction:
   operator: sum

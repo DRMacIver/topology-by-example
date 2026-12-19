@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of van Mill’s Boolean group and sum of a point and the Sierpiński space'
+name: 'Cofinite-point extension of van Mill’s Boolean group $\sqcup$ sum of a point and the Sierpiński space'
 aliases: []
 construction:
   operator: sum

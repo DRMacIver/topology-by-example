@@ -1,5 +1,5 @@
 ---
-name: 'Countably many copies of the real projective plane'
+name: '$\mathbb{N}$-indexed disjoint copies of the real projective plane'
 aliases: []
 construction:
   operator: product

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the dyadic solenoid and two copies of the open long ray'
+name: 'Two copies of the dyadic solenoid $\sqcup$ two copies of the open long ray'
 aliases: []
 construction:
   operator: sum

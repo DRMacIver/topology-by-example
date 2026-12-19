@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cocountable topology on an uncountable set and the dyadic solenoid'
+name: 'Cocountable topology on $\mathbb{R}$ $\sqcup$ dyadic solenoid'
 aliases: []
 construction:
   operator: sum

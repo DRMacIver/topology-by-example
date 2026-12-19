@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the compactified sum with $n+2$ slots of the $n$-th type and two copies of the rigid continuum cube'
+name: 'One-point compactification of a rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ two copies of the rigid continuum cube'
 aliases: []
 construction:
   operator: sum

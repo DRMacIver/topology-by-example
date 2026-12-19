@@ -1,5 +1,5 @@
 ---
-name: 'Two copies of the free ultrafilter topology'
+name: 'Two copies of the free ultrafilter topology on $\mathbb{N}$'
 aliases: []
 construction:
   operator: product

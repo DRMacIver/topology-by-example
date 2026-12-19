@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the four-point crown and the gap grid'
+name: 'Four-point crown $\sqcup$ gap grid'
 aliases: []
 construction:
   operator: sum

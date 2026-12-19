@@ -1,5 +1,5 @@
 ---
-name: 'Countably many copies of the marked power-set block tree'
+name: '$\mathbb{N}$-indexed disjoint copies of the marked power-set block tree'
 aliases: []
 construction:
   operator: product

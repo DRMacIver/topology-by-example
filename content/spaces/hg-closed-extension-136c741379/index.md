@@ -1,5 +1,5 @@
 ---
-name: 'Closed extension of the sum of an incidence space of an abelian group with an element of infinite order and van Mill’s Boolean group'
+name: 'Closed extension of (incidence space of $\mathbb{Z}$ $\sqcup$ van Mill’s Boolean group)'
 aliases: []
 construction:
   operator: closed-extension

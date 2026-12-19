@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of a non-Boolean abelian torsion group and the sum of the doubled Hausdorff torsion non-compact-open space and two copies of the large rigid dyadic continuum'
+name: 'Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ doubled Hausdorff torsion non-compact-open space $\sqcup$ two copies of the large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

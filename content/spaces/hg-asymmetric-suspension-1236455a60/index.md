@@ -1,5 +1,5 @@
 ---
-name: 'Asymmetric suspension of the sum of the Hausdorff torsion non-compact-open space and the large rigid dyadic continuum'
+name: 'Asymmetric suspension of (Hausdorff torsion non-compact-open space $\sqcup$ large rigid dyadic continuum)'
 aliases: []
 construction:
   operator: asymmetric-suspension

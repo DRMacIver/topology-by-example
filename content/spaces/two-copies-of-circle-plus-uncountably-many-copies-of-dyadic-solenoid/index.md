@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the circle and uncountably many copies of the dyadic solenoid'
+name: 'Two circles $\sqcup$ $\mathbb{R}$-indexed disjoint copies of the dyadic solenoid'
 aliases: []
 construction:
   operator: sum

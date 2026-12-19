@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the Sierpiński cube and the sparse diagonal grid'
+name: 'Sierpiński cube $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid and the sum with two slots of each type'
+name: 'Gap grid $\sqcup$ rigid dendrite sum with two copies of each type'
 aliases: []
 construction:
   operator: sum

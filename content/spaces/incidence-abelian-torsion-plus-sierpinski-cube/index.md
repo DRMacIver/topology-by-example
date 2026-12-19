@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of a non-Boolean abelian torsion group and the Sierpiński cube'
+name: 'Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ Sierpiński cube'
 aliases: []
 construction:
   operator: sum

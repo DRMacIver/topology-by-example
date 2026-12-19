@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the open long ray and the right order topology on a set of reals with no least and no greatest element'
+name: 'Open long ray $\sqcup$ right order topology on $\mathbb{R}$'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cone-dihedral space and the homogeneous compactum of cellularity $\aleph_1$'
+name: 'Cone-dihedral space $\sqcup$ homogeneous compactum of cellularity $\aleph_1$'
 aliases: []
 construction:
   operator: sum

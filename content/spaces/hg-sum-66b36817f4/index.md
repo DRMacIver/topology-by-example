@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum of the sum with three slots of each type and the Sierpiński space and two copies of the large rigid dyadic continuum'
+name: 'Rigid dendrite sum with three copies of each type $\sqcup$ Sierpiński space $\sqcup$ two copies of the large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

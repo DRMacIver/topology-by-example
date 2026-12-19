@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the finite discrete space with at least two points and van Mill’s Boolean group'
+name: 'Two-point discrete space $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

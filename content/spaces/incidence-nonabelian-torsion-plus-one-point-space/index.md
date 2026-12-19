@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of a nonabelian torsion group and the one-point space'
+name: 'Incidence space of $S_3 \times \bigoplus_{n\in\mathbb{N}} C_2$ $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

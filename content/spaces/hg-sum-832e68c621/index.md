@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the four-point crown and the cofinite-point extension of the Hausdorff torsion non-compact-open space'
+name: 'Two copies of the four-point crown $\sqcup$ cofinite-point extension of the Hausdorff torsion non-compact-open space'
 aliases: []
 construction:
   operator: sum

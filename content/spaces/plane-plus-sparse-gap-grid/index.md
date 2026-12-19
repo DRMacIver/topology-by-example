@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the Euclidean plane and the sparse diagonal grid'
+name: 'Euclidean plane $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

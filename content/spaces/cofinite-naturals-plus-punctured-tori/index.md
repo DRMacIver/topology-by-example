@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite topology on a countably infinite set and the sum of finitely punctured tori'
+name: 'Cofinite topology on $\mathbb{N}$ $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

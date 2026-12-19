@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the finite discrete space with at least two points and an incidence space of an abelian group with an element of infinite order'
+name: 'Two-point discrete space $\sqcup$ incidence space of $\mathbb{Z}$'
 aliases: []
 construction:
   operator: sum

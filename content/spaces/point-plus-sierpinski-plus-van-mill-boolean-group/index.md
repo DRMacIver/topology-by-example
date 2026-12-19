@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum of a point and the Sierpiński space and van Mill’s Boolean group'
+name: 'Sum of a point and the Sierpiński space $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

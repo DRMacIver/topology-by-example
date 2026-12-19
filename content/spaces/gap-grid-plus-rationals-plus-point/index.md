@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid and the sum of the rational numbers and a point'
+name: 'Gap grid $\sqcup$ sum of the rational numbers and a point'
 aliases: []
 construction:
   operator: sum

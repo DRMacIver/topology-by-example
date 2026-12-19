@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the compactified sum with three slots of each type and the Sierpiński space'
+name: 'One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ Sierpiński space'
 aliases: []
 construction:
   operator: sum

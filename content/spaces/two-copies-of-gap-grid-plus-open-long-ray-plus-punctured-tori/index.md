@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the gap grid and the sum of the open long ray and the sum of finitely punctured tori'
+name: 'Two copies of the gap grid $\sqcup$ open long ray $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: Products with an infinite discrete factor have large homeomorphism groups
+name: An infinite discrete space times a nonempty space has an uncountable homeomorphism group with an element of infinite order
 kind: transfer
 operator: product
 conditions:

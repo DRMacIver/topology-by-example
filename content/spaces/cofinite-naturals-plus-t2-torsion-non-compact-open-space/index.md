@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite topology on a countably infinite set and the Hausdorff torsion non-compact-open space'
+name: 'Cofinite topology on $\mathbb{N}$ $\sqcup$ Hausdorff torsion non-compact-open space'
 aliases: []
 construction:
   operator: sum

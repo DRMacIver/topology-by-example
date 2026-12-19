@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the countable power of an uncountable discrete space and the gap grid'
+name: 'Countable power of the discrete real line $\sqcup$ gap grid'
 aliases: []
 construction:
   operator: sum

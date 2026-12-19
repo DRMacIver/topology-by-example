@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cone-dihedral space and the gap grid'
+name: 'Cone-dihedral space $\sqcup$ gap grid'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the doubled Hausdorff torsion non-compact-open space and the rigid continuum cube'
+name: 'Doubled Hausdorff torsion non-compact-open space $\sqcup$ rigid continuum cube'
 aliases: []
 construction:
   operator: sum

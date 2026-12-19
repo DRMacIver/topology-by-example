@@ -1,5 +1,5 @@
 ---
-name: 'Three rigid dendrite slots of one type'
+name: 'Rigid dendrite sum with finite nonempty support, each occupied type repeated and some occurring at least three times'
 aliases: []
 family: rigid-slot-sums
 hypothesis: [ev-rigid, moving, three, bounded, no-fixed, occupied, finitely-many, two-slots]

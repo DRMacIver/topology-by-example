@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid and the open long ray'
+name: 'Gap grid $\sqcup$ open long ray'
 aliases: []
 construction:
   operator: sum

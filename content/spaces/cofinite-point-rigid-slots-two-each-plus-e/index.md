@@ -1,5 +1,5 @@
 ---
-name: 'Cofinite-point extension of the sum of the sum with two slots of each type and the large rigid dyadic continuum'
+name: 'Cofinite-point extension of (rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum)'
 aliases: []
 construction:
   operator: cofinite-point

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the finite discrete space with at least two points and an incidence space of a nonabelian group with an element of infinite order'
+name: 'Two-point discrete space $\sqcup$ incidence space of $S_3 \times \mathbb{Z}$'
 aliases: []
 construction:
   operator: sum

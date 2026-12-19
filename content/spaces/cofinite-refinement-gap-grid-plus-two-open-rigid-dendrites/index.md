@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid with finite deletions and the sum of two open rigid dendrites'
+name: 'Gap grid with finite deletions $\sqcup$ sum of two open rigid dendrites'
 aliases: []
 construction:
   operator: sum

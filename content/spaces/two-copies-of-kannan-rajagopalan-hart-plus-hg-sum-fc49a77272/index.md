@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the Kannan–Rajagopalan–Hart space and the sum of the sum with two slots of one type and two copies of the cofinite-point extension of the Kannan–Rajagopalan–Hart space'
+name: 'Two copies of the Kannan–Rajagopalan–Hart space $\sqcup$ two copies of the rigid dendrite of type $0$ $\sqcup$ two copies of the cofinite-point extension of the Kannan–Rajagopalan–Hart space'
 aliases: []
 construction:
   operator: sum

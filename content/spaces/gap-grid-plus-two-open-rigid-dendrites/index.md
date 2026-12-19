@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid and the sum of two open rigid dendrites'
+name: 'Gap grid $\sqcup$ sum of two open rigid dendrites'
 aliases: []
 construction:
   operator: sum

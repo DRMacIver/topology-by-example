@@ -1,5 +1,5 @@
 ---
-name: 'Asymmetric suspension of the sum of the gap grid with finite deletions and the sum with two slots of each type'
+name: 'Asymmetric suspension of (gap grid with finite deletions $\sqcup$ rigid dendrite sum with two copies of each type)'
 aliases: []
 construction:
   operator: asymmetric-suspension

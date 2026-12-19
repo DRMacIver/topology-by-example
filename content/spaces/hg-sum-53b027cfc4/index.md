@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the asymmetric suspension of the Boolean incidence sum and the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube'
+name: 'Asymmetric suspension of the Boolean incidence sum $\sqcup$ Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube'
 aliases: []
 construction:
   operator: sum

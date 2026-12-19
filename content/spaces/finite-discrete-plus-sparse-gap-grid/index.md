@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the finite discrete space with at least two points and the sparse diagonal grid'
+name: 'Two-point discrete space $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

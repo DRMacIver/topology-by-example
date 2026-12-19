@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid with finite deletions and the cone-dihedral space'
+name: 'Gap grid with finite deletions $\sqcup$ cone-dihedral space'
 aliases: []
 construction:
   operator: sum

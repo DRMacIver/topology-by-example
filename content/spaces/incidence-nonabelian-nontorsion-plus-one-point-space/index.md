@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of a nonabelian group with an element of infinite order and the one-point space'
+name: 'Incidence space of $S_3 \times \mathbb{Z}$ $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

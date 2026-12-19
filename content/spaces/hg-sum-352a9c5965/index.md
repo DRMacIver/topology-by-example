@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the open extension of the one-point space and the sum of an incidence space of an abelian group with an element of infinite order and van Mill’s Boolean group'
+name: 'Two copies of the open extension of the one-point space $\sqcup$ incidence space of $\mathbb{Z}$ $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

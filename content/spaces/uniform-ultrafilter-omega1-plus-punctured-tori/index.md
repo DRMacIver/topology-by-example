@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$ and the sum of finitely punctured tori'
+name: 'Countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$ $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

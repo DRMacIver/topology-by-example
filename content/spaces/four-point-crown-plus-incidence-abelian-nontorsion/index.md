@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the four-point crown and an incidence space of an abelian group with an element of infinite order'
+name: 'Four-point crown $\sqcup$ incidence space of $\mathbb{Z}$'
 aliases: []
 construction:
   operator: sum

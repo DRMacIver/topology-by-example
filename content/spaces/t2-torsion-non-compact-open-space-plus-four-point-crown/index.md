@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the Hausdorff torsion non-compact-open space and the four-point crown'
+name: 'Hausdorff torsion non-compact-open space $\sqcup$ four-point crown'
 aliases: []
 construction:
   operator: sum

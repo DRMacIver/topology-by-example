@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the one-point space and the sum of finitely punctured tori'
+name: 'One-point space $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

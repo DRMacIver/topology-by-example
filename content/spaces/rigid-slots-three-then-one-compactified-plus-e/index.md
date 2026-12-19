@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the compactified sum with three slots of the first type and one of each other type and the large rigid dyadic continuum'
+name: 'One-point compactification of a rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

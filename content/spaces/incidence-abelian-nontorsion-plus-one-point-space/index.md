@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of an abelian group with an element of infinite order and the one-point space'
+name: 'Incidence space of $\mathbb{Z}$ $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

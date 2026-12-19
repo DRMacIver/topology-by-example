@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite topology on a set of at least continuum size and the sum of finitely punctured tori'
+name: 'Cofinite topology on $\mathbb{R}$ $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: '$S_3$-decorated suspension of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube'
+name: '$S_3$-decorated suspension of (Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube)'
 aliases: []
 construction:
   operator: s3-decorated-suspension

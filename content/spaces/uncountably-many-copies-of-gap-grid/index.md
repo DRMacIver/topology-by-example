@@ -1,5 +1,5 @@
 ---
-name: 'Uncountably many copies of the gap grid'
+name: '$\mathbb{R}$-indexed disjoint copies of the gap grid'
 aliases: []
 construction:
   operator: product

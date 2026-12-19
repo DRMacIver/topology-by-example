@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite topology on a countably infinite set and the real line with an isolated point'
+name: 'Cofinite topology on $\mathbb{N}$ $\sqcup$ real line with an isolated point'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Three copies of an incidence space of a non-Boolean abelian torsion group'
+name: 'Three copies of the incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$'
 aliases: []
 construction:
   operator: product

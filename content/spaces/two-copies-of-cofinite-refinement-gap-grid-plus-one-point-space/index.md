@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the gap grid with finite deletions and the one-point space'
+name: 'Two copies of the gap grid with finite deletions $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

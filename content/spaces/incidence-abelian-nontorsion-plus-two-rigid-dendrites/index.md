@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of an abelian group with an element of infinite order and the sum of two rigid compact dendrites'
+name: 'Incidence space of $\mathbb{Z}$ $\sqcup$ sum of two rigid compact dendrites'
 aliases: []
 construction:
   operator: sum

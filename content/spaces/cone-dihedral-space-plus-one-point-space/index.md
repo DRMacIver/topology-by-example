@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cone-dihedral space and the one-point space'
+name: 'Cone-dihedral space $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

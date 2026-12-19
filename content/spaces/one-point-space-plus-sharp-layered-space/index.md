@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the one-point space and the sharp layered space'
+name: 'One-point space $\sqcup$ sharp layered space'
 aliases: []
 construction:
   operator: sum

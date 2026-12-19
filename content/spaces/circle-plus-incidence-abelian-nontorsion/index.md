@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the circle and an incidence space of an abelian group with an element of infinite order'
+name: 'Circle $\sqcup$ incidence space of $\mathbb{Z}$'
 aliases: []
 construction:
   operator: sum

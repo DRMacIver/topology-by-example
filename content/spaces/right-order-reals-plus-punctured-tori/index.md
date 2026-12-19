@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the right order topology on a set of reals with no least and no greatest element and the sum of finitely punctured tori'
+name: 'Right order topology on $\mathbb{R}$ $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

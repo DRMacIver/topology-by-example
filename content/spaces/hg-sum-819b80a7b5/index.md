@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of an abelian group with an element of infinite order and the sum of the compactified sum with two slots of each type and the large rigid dyadic continuum'
+name: 'Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

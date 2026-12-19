@@ -1,5 +1,5 @@
 ---
-name: 'Countably many copies of the dyadic solenoid'
+name: '$\mathbb{N}$-indexed disjoint copies of the dyadic solenoid'
 aliases: []
 construction:
   operator: product

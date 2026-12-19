@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with two slots of each type and two copies of the rigid continuum cube'
+name: 'Rigid dendrite sum with two copies of each type $\sqcup$ two copies of the rigid continuum cube'
 aliases: []
 construction:
   operator: sum

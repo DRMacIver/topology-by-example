@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with one slot of each type plus the four-point crown and the large rigid dyadic continuum'
+name: 'Rigid dendrite sum with one copy of each type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

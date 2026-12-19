@@ -1,5 +1,5 @@
 ---
-name: 'Two copies of an incidence space of a Boolean group'
+name: 'Two copies of the incidence space of $\bigoplus_{n\in\mathbb{N}} C_2$'
 aliases: []
 construction:
   operator: product

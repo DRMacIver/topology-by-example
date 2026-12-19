@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with three slots of each type and the nonseparable rigid CW-complex component'
+name: 'Rigid dendrite sum with three copies of each type $\sqcup$ root component of the nonseparable rigid CW complex'
 aliases: []
 construction:
   operator: sum

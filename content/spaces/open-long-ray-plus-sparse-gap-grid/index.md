@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the open long ray and the sparse diagonal grid'
+name: 'Open long ray $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

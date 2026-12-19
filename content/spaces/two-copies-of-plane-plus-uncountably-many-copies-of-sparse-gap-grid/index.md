@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the Euclidean plane and uncountably many copies of the sparse diagonal grid'
+name: 'Two Euclidean planes $\sqcup$ $\mathbb{R}$-indexed disjoint copies of the sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

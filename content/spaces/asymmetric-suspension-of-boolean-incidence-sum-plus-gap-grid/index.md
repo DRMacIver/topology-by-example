@@ -1,5 +1,5 @@
 ---
-name: 'Asymmetric suspension of the sum of the Boolean incidence sum and the gap grid'
+name: 'Asymmetric suspension of (Boolean incidence sum $\sqcup$ gap grid)'
 aliases: []
 construction:
   operator: asymmetric-suspension

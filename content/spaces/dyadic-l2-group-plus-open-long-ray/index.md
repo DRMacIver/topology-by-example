@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the dyadic ℓ²-group and the open long ray'
+name: 'Dyadic $\ell^2$-group $\sqcup$ open long ray'
 aliases: []
 construction:
   operator: sum

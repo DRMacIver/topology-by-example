@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the compactified sum with three slots of each type plus the Sierpiński space and the large rigid dyadic continuum'
+name: 'One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ Sierpiński space $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

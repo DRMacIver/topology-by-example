@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the finite discrete space with at least two points and an incidence space of a non-Boolean abelian torsion group'
+name: 'Two-point discrete space $\sqcup$ incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the cofinite-point extension of van Mill’s Boolean group and van Mill’s Boolean group'
+name: 'Two copies of the cofinite-point extension of van Mill’s Boolean group $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

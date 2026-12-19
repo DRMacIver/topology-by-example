@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the three-point discrete space and van Mill’s Boolean group'
+name: 'Three-point discrete space $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

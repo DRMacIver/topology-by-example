@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of a non-Boolean abelian torsion group and an incidence space of a Boolean group'
+name: 'Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ incidence space of $\bigoplus_{n\in\mathbb{N}} C_2$'
 aliases: []
 construction:
   operator: sum

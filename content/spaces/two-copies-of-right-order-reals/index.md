@@ -1,5 +1,5 @@
 ---
-name: 'Two copies of the right order topology on a set of reals with no least and no greatest element'
+name: 'Two copies of the right order topology on $\mathbb{R}$'
 aliases: []
 construction:
   operator: product

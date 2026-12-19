@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of van Mill’s Boolean group and the sum of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube and the large rigid dyadic continuum'
+name: 'Cofinite-point extension of van Mill’s Boolean group $\sqcup$ Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

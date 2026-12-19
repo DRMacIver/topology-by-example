@@ -1,5 +1,5 @@
 ---
-name: 'Two copies of an incidence space of an abelian group with an element of infinite order'
+name: 'Two copies of the incidence space of $\mathbb{Z}$'
 aliases: []
 construction:
   operator: product

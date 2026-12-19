@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the compactified sum with three slots of each type and the four-point crown'
+name: 'One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ four-point crown'
 aliases: []
 construction:
   operator: sum

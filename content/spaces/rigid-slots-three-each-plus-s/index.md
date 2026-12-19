@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with three slots of each type and the Sierpiński space'
+name: 'Rigid dendrite sum with three copies of each type $\sqcup$ Sierpiński space'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the real projective plane and the sparse diagonal grid'
+name: 'Real projective plane $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

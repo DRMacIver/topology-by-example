@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid with finite deletions and the Euclidean plane'
+name: 'Gap grid with finite deletions $\sqcup$ Euclidean plane'
 aliases: []
 construction:
   operator: sum

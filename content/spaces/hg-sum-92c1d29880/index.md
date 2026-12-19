@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the gap grid with finite deletions and the sum of the one-point space and the sum of finitely punctured tori'
+name: 'Two copies of the gap grid with finite deletions $\sqcup$ one-point space $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

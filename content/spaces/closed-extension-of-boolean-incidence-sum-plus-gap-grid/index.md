@@ -1,5 +1,5 @@
 ---
-name: 'Closed extension of the sum of the Boolean incidence sum and the gap grid'
+name: 'Closed extension of (Boolean incidence sum $\sqcup$ gap grid)'
 aliases: []
 construction:
   operator: closed-extension

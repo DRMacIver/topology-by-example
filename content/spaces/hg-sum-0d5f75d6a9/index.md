@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the asymmetric suspension of the Hausdorff torsion non-compact-open space and the sum of the compactified sum with one slot of each type and the large rigid dyadic continuum'
+name: 'Asymmetric suspension of the Hausdorff torsion non-compact-open space $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

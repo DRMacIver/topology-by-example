@@ -1,5 +1,5 @@
 ---
-name: 'Countably many copies of the right order topology on a set of reals with no least and no greatest element'
+name: '$\mathbb{N}$-indexed disjoint copies of the right order topology on $\mathbb{R}$'
 aliases: []
 construction:
   operator: product

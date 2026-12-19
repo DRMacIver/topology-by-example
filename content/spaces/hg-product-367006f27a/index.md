@@ -1,5 +1,5 @@
 ---
-name: 'Uncountably many copies of the cofinite-point extension of the Hausdorff torsion non-compact-open space'
+name: '$\mathbb{R}$-indexed disjoint copies of the cofinite-point extension of the Hausdorff torsion non-compact-open space'
 aliases: []
 construction:
   operator: product

@@ -1,5 +1,5 @@
 ---
-name: 'Cofinite-point extension of the sum with two slots of each type'
+name: 'Cofinite-point extension of the rigid dendrite sum with two copies of each type'
 aliases: []
 construction:
   operator: cofinite-point

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the cofinite topology on a countably infinite set and the sum of the open long ray and the sum of finitely punctured tori'
+name: 'Two copies of the cofinite topology on $\mathbb{N}$ $\sqcup$ open long ray $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

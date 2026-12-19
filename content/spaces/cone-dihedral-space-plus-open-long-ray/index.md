@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cone-dihedral space and the open long ray'
+name: 'Cone-dihedral space $\sqcup$ open long ray'
 aliases: []
 construction:
   operator: sum

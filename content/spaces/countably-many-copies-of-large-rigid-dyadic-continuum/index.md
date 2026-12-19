@@ -1,5 +1,5 @@
 ---
-name: 'Countably many copies of the large rigid dyadic continuum'
+name: '$\mathbb{N}$-indexed disjoint copies of the large rigid dyadic continuum'
 aliases: []
 construction:
   operator: product

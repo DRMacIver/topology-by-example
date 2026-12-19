@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum of two copies of the Hausdorff cyclic-torsion non-compact-open space and the cofinite-point extension of the Kannan–Rajagopalan–Hart space and the large rigid dyadic continuum'
+name: 'Two copies of the Hausdorff cyclic-torsion non-compact-open space $\sqcup$ cofinite-point extension of the Kannan–Rajagopalan–Hart space $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

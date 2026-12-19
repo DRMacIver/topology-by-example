@@ -1,5 +1,5 @@
 ---
-name: 'Sum of discrete $\aleph_\omega$ and the doubled Hausdorff torsion non-compact-open space'
+name: 'Discrete $\aleph_\omega$ $\sqcup$ doubled Hausdorff torsion non-compact-open space'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the compactified sum with $n+2$ slots of the $n$-th type plus the four-point crown and the large rigid dyadic continuum'
+name: 'One-point compactification of a rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

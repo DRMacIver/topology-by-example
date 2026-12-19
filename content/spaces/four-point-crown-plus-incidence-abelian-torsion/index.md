@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the four-point crown and an incidence space of a non-Boolean abelian torsion group'
+name: 'Four-point crown $\sqcup$ incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$'
 aliases: []
 construction:
   operator: sum

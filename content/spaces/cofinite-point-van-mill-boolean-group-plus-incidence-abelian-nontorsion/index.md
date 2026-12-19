@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of van Mill’s Boolean group and an incidence space of an abelian group with an element of infinite order'
+name: 'Cofinite-point extension of van Mill’s Boolean group $\sqcup$ incidence space of $\mathbb{Z}$'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Countably many copies of the cofinite topology on a set of at least continuum size'
+name: '$\mathbb{N}$-indexed disjoint copies of the cofinite topology on $\mathbb{R}$'
 aliases: []
 construction:
   operator: product

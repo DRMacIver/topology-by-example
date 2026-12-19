@@ -1,5 +1,5 @@
 ---
-name: "Disconnected homogeneous non-Hausdorff strongly locally homogeneous spaces lack the homeomorphism fixed-point property"
+name: "Disconnected homogeneous non-Hausdorff strongly locally homogeneous $T_1$ spaces lack the homeomorphism fixed-point property"
 kind: implication
 hypotheses: [homogeneous, t1, strongly-locally-homogeneous, ~t2, ~connected]
 conclusion: ~homeomorphism-fixed-point-property

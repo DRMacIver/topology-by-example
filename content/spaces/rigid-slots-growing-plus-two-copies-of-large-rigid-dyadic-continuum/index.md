@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with $n+2$ slots of the $n$-th type and two copies of the large rigid dyadic continuum'
+name: 'Rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ two copies of the large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

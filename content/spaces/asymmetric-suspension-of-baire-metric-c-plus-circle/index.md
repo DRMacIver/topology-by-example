@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the asymmetric suspension of the countable power of an uncountable discrete space and the circle'
+name: 'Asymmetric suspension of the countable power of the discrete real line $\sqcup$ circle'
 aliases: []
 construction:
   operator: sum

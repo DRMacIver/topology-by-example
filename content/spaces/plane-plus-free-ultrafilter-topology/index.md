@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the Euclidean plane and the free ultrafilter topology'
+name: 'Euclidean plane $\sqcup$ free ultrafilter topology on $\mathbb{N}$'
 aliases: []
 construction:
   operator: sum

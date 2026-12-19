@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the four-point crown and the sparse diagonal grid'
+name: 'Four-point crown $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

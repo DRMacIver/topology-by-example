@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid and the real layered space'
+name: 'Gap grid $\sqcup$ real layered space'
 aliases: []
 construction:
   operator: sum

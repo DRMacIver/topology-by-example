@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum of the Hausdorff torsion non-compact-open space and the four-point crown and two copies of the large rigid dyadic continuum'
+name: 'Hausdorff torsion non-compact-open space $\sqcup$ four-point crown $\sqcup$ two copies of the large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

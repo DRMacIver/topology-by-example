@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of van Mill’s Boolean group and finite discrete space with at least two points'
+name: 'Cofinite-point extension of van Mill’s Boolean group $\sqcup$ two-point discrete space'
 aliases: []
 construction:
   operator: sum

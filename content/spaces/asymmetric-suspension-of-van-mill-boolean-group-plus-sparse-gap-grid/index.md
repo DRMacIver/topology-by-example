@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the asymmetric suspension of van Mill’s Boolean group and the sparse diagonal grid'
+name: 'Asymmetric suspension of van Mill’s Boolean group $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

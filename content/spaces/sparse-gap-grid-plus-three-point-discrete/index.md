@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sparse diagonal grid and the three-point discrete space'
+name: 'Sparse diagonal grid $\sqcup$ three-point discrete space'
 aliases: []
 construction:
   operator: sum

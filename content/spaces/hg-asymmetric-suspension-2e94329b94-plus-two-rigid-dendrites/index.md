@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the asymmetric suspension of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube and the sum of two rigid compact dendrites'
+name: 'Asymmetric suspension of (Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube) $\sqcup$ sum of two rigid compact dendrites'
 aliases: []
 construction:
   operator: sum

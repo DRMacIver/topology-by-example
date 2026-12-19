@@ -1,5 +1,5 @@
 ---
-name: 'Two rigid dendrite slots of one type'
+name: 'Rigid dendrite sum with finite nonempty support and two copies of each occupied type'
 aliases: []
 family: rigid-slot-sums
 hypothesis: [ev-rigid, moving, le-two, bounded, no-fixed, occupied, finitely-many, two-slots]

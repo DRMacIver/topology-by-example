@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid and the sum of the sum with two slots of each type and the rigid continuum cube'
+name: 'Gap grid $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ rigid continuum cube'
 aliases: []
 construction:
   operator: sum

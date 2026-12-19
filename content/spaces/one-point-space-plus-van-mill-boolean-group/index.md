@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the one-point space and van Mill’s Boolean group'
+name: 'One-point space $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

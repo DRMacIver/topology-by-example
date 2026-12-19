@@ -1,5 +1,5 @@
 ---
-name: 'One-point compactification of the sum with three slots of each type'
+name: 'One-point compactification of a rigid dendrite sum with positive bounded multiplicities, infinitely many at least two and some at least three'
 aliases: []
 family: rigid-slot-compactifications
 hypothesis: [inf-moving, moving, three, bounded, occupied, everywhere]

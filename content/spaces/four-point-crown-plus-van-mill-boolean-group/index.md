@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the four-point crown and van Mill’s Boolean group'
+name: 'Four-point crown $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

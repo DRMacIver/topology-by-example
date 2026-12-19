@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite topology on a countably infinite set and the open long ray'
+name: 'Cofinite topology on $\mathbb{N}$ $\sqcup$ open long ray'
 aliases: []
 construction:
   operator: sum

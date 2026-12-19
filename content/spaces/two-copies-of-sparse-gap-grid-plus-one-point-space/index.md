@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the sparse diagonal grid and the one-point space'
+name: 'Two copies of the sparse diagonal grid $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

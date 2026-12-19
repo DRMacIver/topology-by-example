@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the dyadic solenoid and the homogeneous compactum of cellularity $\aleph_1$'
+name: 'Dyadic solenoid $\sqcup$ homogeneous compactum of cellularity $\aleph_1$'
 aliases: []
 construction:
   operator: sum

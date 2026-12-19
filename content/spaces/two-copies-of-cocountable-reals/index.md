@@ -1,5 +1,5 @@
 ---
-name: 'Two copies of the cocountable topology on an uncountable set'
+name: 'Two copies of the cocountable topology on $\mathbb{R}$'
 aliases: []
 construction:
   operator: product

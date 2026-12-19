@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cone-dihedral space and the finite discrete space with at least two points'
+name: 'Cone-dihedral space $\sqcup$ two-point discrete space'
 aliases: []
 construction:
   operator: sum

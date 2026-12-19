@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the open long ray and the Euclidean plane'
+name: 'Open long ray $\sqcup$ Euclidean plane'
 aliases: []
 construction:
   operator: sum

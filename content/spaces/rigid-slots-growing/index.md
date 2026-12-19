@@ -1,5 +1,5 @@
 ---
-name: 'Rigid dendrite slots, $n+2$ of the $n$-th type'
+name: 'Rigid dendrite sum with unbounded multiplicities all at least two'
 aliases: []
 family: rigid-slot-sums
 hypothesis: [inf-moving, moving, three, unbounded, no-fixed, occupied, everywhere, two-slots]

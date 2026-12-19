@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with one slot of the first type and $n+2$ of the $n$-th type for $n \ge 1$ plus the rigid continuum cube and the large rigid dyadic continuum'
+name: 'Rigid dendrite sum with one copy of type $0$ and $n+2$ copies of type $n$ for $n \ge 1$ $\sqcup$ rigid continuum cube $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Two copies of the cofinite topology on a set of at least continuum size'
+name: 'Two copies of the cofinite topology on $\mathbb{R}$'
 aliases: []
 construction:
   operator: product

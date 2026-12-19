@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the four-point crown and the cofinite-point extension of van Mill’s Boolean group'
+name: 'Two copies of the four-point crown $\sqcup$ cofinite-point extension of van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

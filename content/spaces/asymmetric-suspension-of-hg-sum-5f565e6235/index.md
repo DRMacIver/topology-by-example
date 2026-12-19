@@ -1,5 +1,5 @@
 ---
-name: 'Asymmetric suspension of the sum of the asymmetric suspension of the periodic incidence sum and the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube'
+name: 'Asymmetric suspension of (asymmetric suspension of the periodic incidence sum $\sqcup$ Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube)'
 aliases: []
 construction:
   operator: asymmetric-suspension

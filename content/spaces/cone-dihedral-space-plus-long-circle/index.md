@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cone-dihedral space and the long circle'
+name: 'Cone-dihedral space $\sqcup$ long circle'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: "The two-pole extension of a separable space is not countable dense homogeneous"
+name: "The two-pole extension of a nonempty separable space is not countable dense homogeneous"
 kind: transfer
 operator: two-pole-extension
 conditions:

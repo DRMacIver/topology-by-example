@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cone-dihedral space and the real projective plane'
+name: 'Cone-dihedral space $\sqcup$ real projective plane'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the cofinite-point extension of the Cantor set and the cone-dihedral space'
+name: 'Two copies of the cofinite-point extension of the Cantor set $\sqcup$ cone-dihedral space'
 aliases: []
 construction:
   operator: sum

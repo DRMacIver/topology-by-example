@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum of two copies of the Hausdorff cyclic-torsion non-compact-open space and the four-point crown and two copies of the large rigid dyadic continuum'
+name: 'Two copies of the Hausdorff cyclic-torsion non-compact-open space $\sqcup$ four-point crown $\sqcup$ two copies of the large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

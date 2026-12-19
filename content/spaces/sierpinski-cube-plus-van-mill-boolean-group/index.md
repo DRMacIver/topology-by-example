@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the Sierpiński cube and van Mill’s Boolean group'
+name: 'Sierpiński cube $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

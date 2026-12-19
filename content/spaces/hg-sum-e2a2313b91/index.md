@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of an abelian group with an element of infinite order and the compactified sum with three slots of the first type and one of each other type'
+name: 'Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with three copies of type $0$ and one of each other type'
 aliases: []
 construction:
   operator: sum

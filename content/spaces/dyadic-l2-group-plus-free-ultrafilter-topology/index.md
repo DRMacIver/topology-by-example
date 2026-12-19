@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the dyadic ℓ²-group and the free ultrafilter topology'
+name: 'Dyadic $\ell^2$-group $\sqcup$ free ultrafilter topology on $\mathbb{N}$'
 aliases: []
 construction:
   operator: sum

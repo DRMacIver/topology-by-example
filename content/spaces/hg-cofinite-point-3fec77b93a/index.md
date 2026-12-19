@@ -1,5 +1,5 @@
 ---
-name: 'Cofinite-point extension of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube'
+name: 'Cofinite-point extension of (Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube)'
 aliases: []
 construction:
   operator: cofinite-point

@@ -1,5 +1,5 @@
 ---
-name: Copies of a connected space are not strongly 2-homogeneous
+name: A disjoint sum of at least two copies of a connected space with at least two points is not strongly 2-homogeneous
 kind: transfer
 operator: product
 clauses:

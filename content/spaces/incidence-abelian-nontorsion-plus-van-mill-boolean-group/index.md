@@ -1,5 +1,5 @@
 ---
-name: 'Sum of an incidence space of an abelian group with an element of infinite order and van Mill’s Boolean group'
+name: 'Incidence space of $\mathbb{Z}$ $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

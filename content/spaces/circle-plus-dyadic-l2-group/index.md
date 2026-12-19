@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the circle and the dyadic ℓ²-group'
+name: 'Circle $\sqcup$ dyadic $\ell^2$-group'
 aliases: []
 construction:
   operator: sum

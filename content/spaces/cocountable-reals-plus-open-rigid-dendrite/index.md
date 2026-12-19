@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cocountable topology on an uncountable set and the open rigid dendrite'
+name: 'Cocountable topology on $\mathbb{R}$ $\sqcup$ open rigid dendrite'
 aliases: []
 construction:
   operator: sum

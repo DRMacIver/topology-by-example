@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the closed unit square and the cone-dihedral space'
+name: 'Closed unit square $\sqcup$ cone-dihedral space'
 aliases: []
 construction:
   operator: sum

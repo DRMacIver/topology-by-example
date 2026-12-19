@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of the Hausdorff torsion non-compact-open space and the sum of three rigid compact dendrites'
+name: 'Cofinite-point extension of the Hausdorff torsion non-compact-open space $\sqcup$ sum of three rigid compact dendrites'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the compactified sum with $n+2$ slots of the $n$-th type plus the cofinite-point extension of the Kannan–Rajagopalan–Hart space and the nonseparable rigid CW-complex component'
+name: 'One-point compactification of a rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ cofinite-point extension of the Kannan–Rajagopalan–Hart space $\sqcup$ root component of the nonseparable rigid CW complex'
 aliases: []
 construction:
   operator: sum

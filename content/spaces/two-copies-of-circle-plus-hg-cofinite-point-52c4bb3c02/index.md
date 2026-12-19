@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the circle and the cofinite-point extension of the sum of the Hausdorff torsion non-compact-open space and the large rigid dyadic continuum'
+name: 'Two circles $\sqcup$ cofinite-point extension of (Hausdorff torsion non-compact-open space $\sqcup$ large rigid dyadic continuum)'
 aliases: []
 construction:
   operator: sum

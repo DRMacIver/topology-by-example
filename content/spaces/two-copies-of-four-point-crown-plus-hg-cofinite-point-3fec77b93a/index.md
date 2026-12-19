@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the four-point crown and the cofinite-point extension of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube'
+name: 'Two copies of the four-point crown $\sqcup$ cofinite-point extension of (Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube)'
 aliases: []
 construction:
   operator: sum

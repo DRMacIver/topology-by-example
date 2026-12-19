@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the doubled Hausdorff torsion non-compact-open space and two copies of the large rigid dyadic continuum'
+name: 'Doubled Hausdorff torsion non-compact-open space $\sqcup$ two copies of the large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cone-dihedral space and the sum of the compactified sum with one slot of each type and the large rigid dyadic continuum'
+name: 'Cone-dihedral space $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

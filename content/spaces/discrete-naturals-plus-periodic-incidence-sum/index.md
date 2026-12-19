@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the countably infinite discrete space and the periodic incidence sum'
+name: 'Countably infinite discrete space $\sqcup$ periodic incidence sum'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Rigid dendrite slots, one of the first type and three of each other type'
+name: 'Rigid dendrite sum with positive bounded multiplicities including one, infinitely many at least two and some at least three'
 aliases: []
 family: rigid-slot-sums
 hypothesis: [inf-moving, moving, three, bounded, fixed, occupied, everywhere, two-slots]

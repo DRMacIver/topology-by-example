@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with two slots of each type plus the Sierpiński space and the nonseparable rigid CW-complex component'
+name: 'Rigid dendrite sum with two copies of each type $\sqcup$ Sierpiński space $\sqcup$ root component of the nonseparable rigid CW complex'
 aliases: []
 construction:
   operator: sum

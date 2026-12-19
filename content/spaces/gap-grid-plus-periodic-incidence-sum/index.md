@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid and the periodic incidence sum'
+name: 'Gap grid $\sqcup$ periodic incidence sum'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the Boolean incidence sum and discrete $\aleph_\omega$'
+name: 'Boolean incidence sum $\sqcup$ discrete $\aleph_\omega$'
 aliases: []
 construction:
   operator: sum

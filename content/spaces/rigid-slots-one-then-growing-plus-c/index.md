@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with one slot of the first type and $n+2$ of the $n$-th type for $n \ge 1$ and the four-point crown'
+name: 'Rigid dendrite sum with one copy of type $0$ and $n+2$ copies of type $n$ for $n \ge 1$ $\sqcup$ four-point crown'
 aliases: []
 construction:
   operator: sum

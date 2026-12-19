@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of van Mill’s Boolean group and gap grid with finite deletions'
+name: 'Cofinite-point extension of van Mill’s Boolean group $\sqcup$ gap grid with finite deletions'
 aliases: []
 construction:
   operator: sum

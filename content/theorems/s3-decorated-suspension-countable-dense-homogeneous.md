@@ -1,5 +1,5 @@
 ---
-name: "The $S_3$-decorated suspension of a separable space is not countable dense homogeneous"
+name: "The $S_3$-decorated suspension of a nonempty separable space is not countable dense homogeneous"
 kind: transfer
 operator: s3-decorated-suspension
 conditions:

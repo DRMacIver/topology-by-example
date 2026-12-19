@@ -1,5 +1,5 @@
 ---
-name: 'Sum of uncountably many copies of the gap grid with finite deletions and the sum of finitely punctured tori'
+name: '$\mathbb{R}$-indexed disjoint copies of the gap grid with finite deletions $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

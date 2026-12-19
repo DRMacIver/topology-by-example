@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sparse diagonal grid and van Mill’s Boolean group'
+name: 'Sparse diagonal grid $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

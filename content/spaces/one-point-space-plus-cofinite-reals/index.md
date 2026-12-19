@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the one-point space and the cofinite topology on a set of at least continuum size'
+name: 'One-point space $\sqcup$ cofinite topology on $\mathbb{R}$'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum of the sum with two slots of one type and two copies of the rigid continuum cube and the component of the nonseparable rigid CW complex'
+name: 'Two copies of the rigid dendrite of type $0$ $\sqcup$ two copies of the rigid continuum cube $\sqcup$ root component of the nonseparable rigid CW complex'
 aliases: []
 construction:
   operator: sum

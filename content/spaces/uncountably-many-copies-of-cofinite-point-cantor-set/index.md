@@ -1,5 +1,5 @@
 ---
-name: 'Uncountably many copies of the cofinite-point extension of the Cantor set'
+name: '$\mathbb{R}$-indexed disjoint copies of the cofinite-point extension of the Cantor set'
 aliases: []
 construction:
   operator: product

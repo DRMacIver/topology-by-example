@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the homogeneous compactum of cellularity $\aleph_1$ and the one-point space'
+name: 'Homogeneous compactum of cellularity $\aleph_1$ $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

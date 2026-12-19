@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid and the sum of finitely punctured tori'
+name: 'Gap grid $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

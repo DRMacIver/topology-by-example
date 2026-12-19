@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the homogeneous compactum of cellularity $\aleph_1$ and an incidence space of an abelian group with an element of infinite order'
+name: 'Homogeneous compactum of cellularity $\aleph_1$ $\sqcup$ incidence space of $\mathbb{Z}$'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the dyadic ℓ²-group and the one-point space'
+name: 'Dyadic $\ell^2$-group $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

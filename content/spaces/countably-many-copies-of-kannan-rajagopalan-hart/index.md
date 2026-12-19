@@ -1,5 +1,5 @@
 ---
-name: 'Countably many copies of the Kannan–Rajagopalan–Hart space'
+name: '$\mathbb{N}$-indexed disjoint copies of the Kannan–Rajagopalan–Hart space'
 aliases: []
 construction:
   operator: product

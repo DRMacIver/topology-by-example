@@ -1,5 +1,5 @@
 ---
-name: 'Asymmetric suspension of the countable power of an uncountable discrete space'
+name: 'Asymmetric suspension of the countable power of the discrete real line'
 aliases: []
 construction:
   operator: asymmetric-suspension

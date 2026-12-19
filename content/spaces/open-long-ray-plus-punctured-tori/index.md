@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the open long ray and the sum of finitely punctured tori'
+name: 'Open long ray $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

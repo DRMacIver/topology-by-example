@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum of the doubled Hausdorff torsion non-compact-open space and the Sierpiński space and the component of the nonseparable rigid CW complex'
+name: 'Doubled Hausdorff torsion non-compact-open space $\sqcup$ Sierpiński space $\sqcup$ root component of the nonseparable rigid CW complex'
 aliases: []
 construction:
   operator: sum

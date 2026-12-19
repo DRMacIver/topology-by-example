@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the Boolean incidence sum and the right order topology on a set of reals with no least and no greatest element'
+name: 'Boolean incidence sum $\sqcup$ right order topology on $\mathbb{R}$'
 aliases: []
 construction:
   operator: sum

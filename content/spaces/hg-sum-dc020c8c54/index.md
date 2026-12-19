@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of the Cantor set and the asymmetric suspension of the Hausdorff torsion non-compact-open space'
+name: 'Cofinite-point extension of the Cantor set $\sqcup$ asymmetric suspension of the Hausdorff torsion non-compact-open space'
 aliases: []
 construction:
   operator: sum

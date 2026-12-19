@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the gap grid with finite deletions and the sum of the sum with two slots of each type and two copies of the large rigid dyadic continuum'
+name: 'Gap grid with finite deletions $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ two copies of the large rigid dyadic continuum'
 aliases: []
 construction:
   operator: sum

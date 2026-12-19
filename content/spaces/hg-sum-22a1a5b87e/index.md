@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the Hausdorff cyclic-torsion non-compact-open space and the Sierpiński space'
+name: 'Two copies of the Hausdorff cyclic-torsion non-compact-open space $\sqcup$ Sierpiński space'
 aliases: []
 construction:
   operator: sum

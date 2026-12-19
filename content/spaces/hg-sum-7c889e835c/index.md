@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the right order topology on a set of reals with no least and no greatest element and the sum of the cocountable topology on an uncountable set and the sum of finitely punctured tori'
+name: 'Two copies of the right order topology on $\mathbb{R}$ $\sqcup$ cocountable topology on $\mathbb{R}$ $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum

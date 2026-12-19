@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the dyadic solenoid and the sum of the homogeneous compactum of cellularity $\aleph_1$ and the one-point space'
+name: 'Two copies of the dyadic solenoid $\sqcup$ homogeneous compactum of cellularity $\aleph_1$ $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

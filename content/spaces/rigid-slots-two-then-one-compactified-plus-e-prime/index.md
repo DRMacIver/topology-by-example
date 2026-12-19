@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the compactified sum with two slots of the first type and one of each other type and the nonseparable rigid CW-complex component'
+name: 'One-point compactification of a rigid dendrite sum with two copies of type $0$ and one of each other type $\sqcup$ root component of the nonseparable rigid CW complex'
 aliases: []
 construction:
   operator: sum

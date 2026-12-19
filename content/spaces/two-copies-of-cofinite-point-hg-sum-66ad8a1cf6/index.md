@@ -1,5 +1,5 @@
 ---
-name: 'Two copies of the cofinite-point extension of the sum of the sum of the Hausdorff cyclic-torsion non-compact-open space and the rigid continuum cube and the large rigid dyadic continuum'
+name: 'Two copies of (cofinite-point extension of (Hausdorff cyclic-torsion non-compact-open space $\sqcup$ rigid continuum cube $\sqcup$ large rigid dyadic continuum))'
 aliases: []
 construction:
   operator: product

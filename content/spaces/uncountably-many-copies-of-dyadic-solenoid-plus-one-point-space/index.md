@@ -1,5 +1,5 @@
 ---
-name: 'Sum of uncountably many copies of the dyadic solenoid and the one-point space'
+name: '$\mathbb{R}$-indexed disjoint copies of the dyadic solenoid $\sqcup$ one-point space'
 aliases: []
 construction:
   operator: sum

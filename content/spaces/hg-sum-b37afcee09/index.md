@@ -1,5 +1,5 @@
 ---
-name: 'Sum of two copies of the Hausdorff cyclic-torsion non-compact-open space and the cofinite-point extension of the Kannan–Rajagopalan–Hart space'
+name: 'Two copies of the Hausdorff cyclic-torsion non-compact-open space $\sqcup$ cofinite-point extension of the Kannan–Rajagopalan–Hart space'
 aliases: []
 construction:
   operator: sum

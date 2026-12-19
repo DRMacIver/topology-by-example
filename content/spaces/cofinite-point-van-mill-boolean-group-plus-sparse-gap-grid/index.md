@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cofinite-point extension of van Mill’s Boolean group and the sparse diagonal grid'
+name: 'Cofinite-point extension of van Mill’s Boolean group $\sqcup$ sparse diagonal grid'
 aliases: []
 construction:
   operator: sum

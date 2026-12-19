@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum of an incidence space of a non-Boolean abelian torsion group and an incidence space of a Boolean group and the sum of the one-point space and van Mill’s Boolean group'
+name: 'Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ incidence space of $\bigoplus_{n\in\mathbb{N}} C_2$ $\sqcup$ one-point space $\sqcup$ van Mill’s Boolean group'
 aliases: []
 construction:
   operator: sum

@@ -1,5 +1,5 @@
 ---
-name: "Connected homogeneous non-Hausdorff strongly locally homogeneous spaces are strongly 2-homogeneous"
+name: "Connected homogeneous non-Hausdorff strongly locally homogeneous $T_1$ spaces are strongly 2-homogeneous"
 kind: implication
 hypotheses: [homogeneous, t1, strongly-locally-homogeneous, ~t2, connected]
 conclusion: strongly-2-homogeneous

@@ -1,5 +1,5 @@
 ---
-name: 'Two copies of the cofinite topology on a countably infinite set'
+name: 'Two copies of the cofinite topology on $\mathbb{N}$'
 aliases: []
 construction:
   operator: product

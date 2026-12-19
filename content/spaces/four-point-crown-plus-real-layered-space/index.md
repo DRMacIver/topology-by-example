@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the four-point crown and the real layered space'
+name: 'Four-point crown $\sqcup$ real layered space'
 aliases: []
 construction:
   operator: sum

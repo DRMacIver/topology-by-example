@@ -1,5 +1,5 @@
 ---
-name: 'Uncountably many copies of the rational affine plane co-line space'
+name: '$\mathbb{R}$-indexed disjoint copies of the rational affine plane co-line space'
 aliases: []
 construction:
   operator: product

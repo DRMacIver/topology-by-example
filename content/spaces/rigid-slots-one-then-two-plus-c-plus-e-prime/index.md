@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the sum with one slot of the first type and two of each other type plus the four-point crown and the nonseparable rigid CW-complex component'
+name: 'Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ four-point crown $\sqcup$ root component of the nonseparable rigid CW complex'
 aliases: []
 construction:
   operator: sum

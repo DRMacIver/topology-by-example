@@ -1,5 +1,5 @@
 ---
-name: 'Sum of the cocountable topology on an uncountable set and the sum of finitely punctured tori'
+name: 'Cocountable topology on $\mathbb{R}$ $\sqcup$ sum of finitely punctured tori'
 aliases: []
 construction:
   operator: sum
