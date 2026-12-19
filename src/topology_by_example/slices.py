@@ -496,6 +496,11 @@ def _rows_over(c: Content, s: Slice, spaces: Iterable[str], axioms: Iterable[str
     out = {}
     for b in spaces:
         r = space_row(c, b, axioms)
+        # Ambient properties are outside the bit string. A matching string
+        # alone cannot witness a question about spaces in the ambient class.
+        if any(r.get(p) is not True for p in s.ambient):
+            out[b] = None
+            continue
         vals = [r.get(p) for p in s.properties]
         out[b] = None if any(v is None for v in vals) else sum(1 << i for i, v in enumerate(vals) if v)
     return out

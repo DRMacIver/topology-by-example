@@ -457,6 +457,24 @@ def test_open_label_cannot_hide_existing_unlisted_canonical_witness(tmp_path, mo
         build_site(tmp_path / 'stale-open', root, SiteConfig(strict=True), with_sources=False)
 
 
+@pytest.mark.parametrize("ambient", [True, False, None])
+def test_open_question_requires_evidence_for_the_ambient_class(tmp_path, monkeypatch, ambient):
+    from study_fixtures import problem, secondary, write
+
+    root, _, _, _ = fixture(tmp_path, monkeypatch)
+    secondary(root)
+    problem(root, '[[~alpha, beta, gamma]]')
+    study = root / "slices/toy.md"
+    study.write_text(study.read_text().replace("sparse:", "ambient: [delta]\nsparse:"))
+    for name, value in [("s110", True), ("s011", ambient)]:
+        if value is not None:
+            write(root / "spaces" / name / "delta.md",
+                  f"---\nvalue: {str(value).lower()}\nstatus: lean\nlean: Toy.decl\n---\nA proof.\n")
+    c = load_content(root)
+    report = check_slice(c, c.slices["toy"])
+    assert any("open, but the space s011 has it" in p for p in report.problems) == (ambient is True)
+
+
 def test_sparse_source_projection_respects_signed_coordinates_and_cap(tmp_path, monkeypatch):
     _, c, _, _ = fixture(tmp_path, monkeypatch)
     from topology_by_example.content import References
