@@ -839,7 +839,9 @@ public import TopologyByExample.Theorems.CompactTestTightness
 public import TopologyByExample.Theorems.CompactTraceSelection
 public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
+public import TopologyByExample.Theorems.CountableWeakBases
 public import TopologyByExample.Theorems.CozeroIsolation
+public import TopologyByExample.Theorems.CozeroLimits
 public import TopologyByExample.Theorems.CutPointNetwork
 public import TopologyByExample.Theorems.CutPointPathCover
 public import TopologyByExample.Theorems.CutPointPaths
@@ -856,6 +858,7 @@ public import TopologyByExample.Theorems.LocalInjectiveDispersion
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.NetworkSequences
 public import TopologyByExample.Theorems.OpenOrbitCellularity
+public import TopologyByExample.Theorems.OpenOrbitCompactGames
 public import TopologyByExample.Theorems.OpenOrbitStrategies
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
@@ -1711,6 +1714,7 @@ public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.PrespectralHomeomorphisms
 public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.PseudocompactSubmetacompact
+public import TopologyByExample.Theorems.PseudonormalLimitPoints
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection
