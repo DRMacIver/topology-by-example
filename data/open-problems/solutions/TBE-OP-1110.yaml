@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1110
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.TkachukCpOpenProblems.not_zeroDimCpBoolKSpaceImpliesFrechet"
+points: 60
+notes: >-
+  Formalisation of the counterexample recorded in the audit on issue 46
+  (https://github.com/DRMacIver/topology-by-example/issues/46#issuecomment-7571673269).
+  On an uncountable discrete domain the Boolean function space is the full
+  compact cube, hence a k-space, but it lacks countable tightness. This
+  refutes the catalogue statement. The original book wording is unverified.

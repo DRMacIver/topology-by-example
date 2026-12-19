@@ -1,0 +1,17 @@
+id: 2026-12-19-drmaciver-cover-games-and-cardinal-bounds
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+scope: all
+base_snapshot: 2026-12-19-1001-5fac2c6ac
+head_snapshot: 2026-12-19-1352-9a0fbb632
+delta_bits_mature: 1.121490
+delta_bits_cooldown: 0.0
+points: 3364
+commit: 9a0fbb632
+notes: >-
+  The content changes from #1086 through #1151 include compact tests,
+  orbit and network bounds, cover games, Rothberger compact subsets,
+  compact coherence and local π-character. All changes to the spaces
+  and implications used for this interval were directed by David R. MacIver.

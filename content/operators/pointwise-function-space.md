@@ -32,3 +32,14 @@ metrizable meagre function space. The [unit interval](../spaces/cp-unit-interval
 gives countable tightness without sequentiality, and the
 [Sorgenfrey line](../spaces/cp-sorgenfrey-line/index.md) gives separability
 without countable tightness.
+
+For a completely regular domain the
+[zero function is a $G_\delta$ point](../theorems/cp-separable-domain.md)
+of $C_p(X)$ exactly when $X$ is separable. For the discrete real line,
+the [first iterate](../spaces/reals-continuum-power/results/pointwise-functions.md)
+is separable and the [second](../spaces/cp-reals-continuum-power/index.md) is nonseparable.
+
+For infinite Tychonoff $X$, finite interpolation also gives a
+[closed Hilbert cube](../theorems/pointwise-function-space-closed-hilbert-cube.md)
+inside $C_p(X)$. No point has a compact neighbourhood by the
+[finite support argument](../theorems/pointwise-function-space-nowhere-locally-compact.md).
