@@ -1,0 +1,6 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.SuspensionSpheres.PK2Stick.orbits
+---
+Write the attaching point as $(p, b_1, s_1)$. Homeomorphisms of the projective plane fixing $p$ act with finitely many orbits, since it is a homogeneous compact manifold. Every point of $K$ is carried to one of finitely many points (the barycentres of its simplices) by the end of an isotopy that starts at the identity; the homeomorphisms of the sphere fixing $s_1$ act with finitely many orbits, and the sphere carries a motion $g_s$ as for the paired construction. To reach $(b, s)$ with $s \neq s_1$, run the isotopy of $K$ along a Urysohn function of the sphere coordinate that vanishes at $s_1$, after a homeomorphism of the sphere fixing $s_1$; to reach $(b, s_1)$ with $b \neq b_1$, first reach $(b, g_1^{-1}(s_1))$, a point other than $s_1$ because $g_1$ moves $s_1$, then run the motion along a Urysohn function of the $K$ coordinate that vanishes at $b_1$ (this fixes $(b_1, s_1)$ because $g_0$ fixes $s_1$). So the stabilizer of $(b_1, s_1)$ in $K \times S^2$ has finitely many orbits, and products with homeomorphisms of the projective plane fixing $p$ give finitely many orbits on $Y$. Together with the attaching point, the free end and the open arc this gives finitely many orbits. $\blacksquare$

@@ -848,7 +848,8 @@ def congrHomeomorph {X' Y' : Type u} [TopologicalSpace X'] [TopologicalSpace Y']
     · simp only [paste_inl, comp_apply, Homeomorph.apply_symm_apply]
     · simp only [paste_inr _ _ h', comp_apply, paste_inr _ _ h, Homeomorph.apply_symm_apply]
 
-private def liftCWMap {A B C : Type*} (e : PartialEquiv A B) (i : B → C) (r : C → B)
+/-- A partial equivalence followed by an injection with a left inverse. -/
+def liftCWMap {A B C : Type*} (e : PartialEquiv A B) (i : B → C) (r : C → B)
     (hr : LeftInverse r i) : PartialEquiv A C where
   toFun := i ∘ e
   invFun := e.symm ∘ r
@@ -871,17 +872,23 @@ private def liftCWMap {A B C : Type*} (e : PartialEquiv A B) (i : B → C) (r : 
 variable (cx : CWComplex (univ : Set X)) (cy : CWComplex (univ : Set Y))
 variable (ix : cx.cell 0) (iy : cy.cell 0)
 
-private abbrev CWWedge := WedgeAt X Y (cx.map 0 ix 0) (cy.map 0 iy 0)
+/-- The wedge of two CW complexes at chosen zero-cells. -/
+abbrev CWWedge := WedgeAt X Y (cx.map 0 ix 0) (cy.map 0 iy 0)
 
-private abbrev wedgeCell (n : ℕ) :=
+/-- The `n`-cells of the wedge: those of the left summand and those of the right summand other
+than the chosen zero-cell. -/
+abbrev wedgeCell (n : ℕ) :=
   cx.cell n ⊕ {j : cy.cell n // (⟨n, j⟩ : Σ m, cy.cell m) ≠ ⟨0, iy⟩}
 
-private def wedgeMap (n : ℕ) : wedgeCell cx cy iy n → PartialEquiv (Fin n → ℝ)
+/-- The characteristic maps of the wedge, pushed forward from the summands. -/
+def wedgeMap (n : ℕ) : wedgeCell cx cy iy n → PartialEquiv (Fin n → ℝ)
     (CWWedge cx cy ix iy)
   | .inl i => liftCWMap (cx.map n i) inl retractLeft retractLeft_inl
   | .inr j => liftCWMap (cy.map n j.val) inr retractRight retractRight_inr
 
-private def rightWedgeIndex (n : ℕ) (j : cy.cell n) : wedgeCell cx cy iy n := by
+/-- The wedge cell corresponding to a cell of the right summand; its chosen zero-cell becomes that
+of the left summand. -/
+def rightWedgeIndex (n : ℕ) (j : cy.cell n) : wedgeCell cx cy iy n := by
   classical
   by_cases h : (⟨n, j⟩ : Σ m, cy.cell m) = ⟨0, iy⟩
   · have hn : n = 0 := congrArg Sigma.fst h
@@ -889,11 +896,11 @@ private def rightWedgeIndex (n : ℕ) (j : cy.cell n) : wedgeCell cx cy iy n := 
     exact .inl ix
   · exact .inr ⟨j, h⟩
 
-private theorem wedgeMap_left (n : ℕ) (i : cx.cell n) (w : Fin n → ℝ) :
+theorem wedgeMap_left (n : ℕ) (i : cx.cell n) (w : Fin n → ℝ) :
     wedgeMap cx cy ix iy n (.inl i) w = inl (cx.map n i w) :=
   rfl
 
-private theorem wedgeMap_right (n : ℕ) (j : cy.cell n) (w : Fin n → ℝ) :
+theorem wedgeMap_right (n : ℕ) (j : cy.cell n) (w : Fin n → ℝ) :
     wedgeMap cx cy ix iy n (rightWedgeIndex cx cy ix iy n j) w = inr (cy.map n j w) := by
   classical
   unfold rightWedgeIndex
@@ -905,7 +912,7 @@ private theorem wedgeMap_right (n : ℕ) (j : cy.cell n) (w : Fin n → ℝ) :
     exact inl_base.trans inr_base.symm
   · rfl
 
-private theorem cwWedgeDisjoint :
+theorem cwWedgeDisjoint :
     (univ : Set (Σ n, wedgeCell cx cy iy n)).PairwiseDisjoint
       (fun ni ↦ wedgeMap cx cy ix iy ni.1 ni.2 '' ball 0 1) := by
   have rightBaseNotMem : ∀ n (j : {j : cy.cell n // (⟨n, j⟩ : Σ m, cy.cell m) ≠ ⟨0, iy⟩}),
@@ -945,7 +952,7 @@ private theorem cwWedgeDisjoint :
     rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, h⟩
     exact Set.disjoint_left.mp hd ⟨a, ha, rfl⟩ ⟨b, hb, inr_injective h⟩
 
-private theorem liftCWMapsTo {X' Z : Type*} [TopologicalSpace X']
+theorem liftCWMapsTo {X' Z : Type*} [TopologicalSpace X']
     (c : CWComplex (univ : Set X')) (D : ℕ → Type*) (f : ∀ n, D n → (Fin n → ℝ) → Z)
     (k : ∀ n, c.cell n → D n) (g : X' → Z)
     (heq : ∀ n i w, f n (k n i) w = g (c.map n i w)) (n : ℕ) (i : c.cell n) :
@@ -963,7 +970,7 @@ private theorem liftCWMapsTo {X' Z : Type*} [TopologicalSpace X']
       ⟨m, hmn, k m j, Finset.mem_image_of_mem _ hj, v, hv,
         (heq _ _ _).trans (congrArg g h)⟩)
 
-private theorem isClosed_inter_cell_of_isClosed_lift {X' Z : Type*}
+theorem isClosed_inter_cell_of_isClosed_lift {X' Z : Type*}
     [TopologicalSpace X'] [TopologicalSpace Z] (g : X' → Z) (hg : Continuous g)
     (hi : Injective g) (A : Set Z) (B : Set X') (hc : IsClosed (A ∩ g '' B)) :
     IsClosed ((g ⁻¹' A) ∩ B) := by
@@ -1715,10 +1722,12 @@ namespace WedgeAt
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 variable {x : X} {y : Y}
 
-private abbrev wedgeRegion (x : X) (y : Y) (A : Set X) (B : Set Y) : Set (WedgeAt X Y x y) :=
+/-- The part of the wedge lying over `A` in the left summand and over `B` in the right one. -/
+abbrev wedgeRegion (x : X) (y : Y) (A : Set X) (B : Set Y) : Set (WedgeAt X Y x y) :=
   (retractLeft ⁻¹' A) ∩ (retractRight ⁻¹' B)
 
-private def regionInl {A : Set X} {B : Set Y} (hy : y ∈ B) :
+/-- The left summand part of a region, included in the region. -/
+def regionInl {A : Set X} {B : Set Y} (hy : y ∈ B) :
     C(A, wedgeRegion x y A B) := by
   refine ⟨fun (a : A) ↦ ⟨inl (x₀ := x) (y₀ := y) a.val, ?_⟩, ?_⟩
   · change retractLeft (inl (x₀ := x) (y₀ := y) a.val) ∈ A ∧
@@ -1727,7 +1736,8 @@ private def regionInl {A : Set X} {B : Set Y} (hy : y ∈ B) :
     exact ⟨a.property, hy⟩
   · exact (continuous_inl.comp continuous_subtypeVal).subtype_mk _
 
-private def regionInr {A : Set X} {B : Set Y} (hx : x ∈ A) :
+/-- The right summand part of a region, included in the region. -/
+def regionInr {A : Set X} {B : Set Y} (hx : x ∈ A) :
     C(B, wedgeRegion x y A B) := by
   refine ⟨fun (b : B) ↦ ⟨inr (x₀ := x) (y₀ := y) b.val, ?_⟩, ?_⟩
   · change retractLeft (inr (x₀ := x) (y₀ := y) b.val) ∈ A ∧
@@ -1736,15 +1746,17 @@ private def regionInr {A : Set X} {B : Set Y} (hx : x ∈ A) :
     exact ⟨hx, b.property⟩
   · exact (continuous_inr.comp continuous_subtypeVal).subtype_mk _
 
-private def regionLeft {A : Set X} {B : Set Y} : C(wedgeRegion x y A B, A) :=
+/-- The retraction of a region onto its left part. -/
+def regionLeft {A : Set X} {B : Set Y} : C(wedgeRegion x y A B, A) :=
   ⟨fun z ↦ ⟨retractLeft z.val, z.property.1⟩,
    continuous_retractLeft.comp continuous_subtypeVal |>.subtype_mk _⟩
 
-private def regionRight {A : Set X} {B : Set Y} : C(wedgeRegion x y A B, B) :=
+/-- The retraction of a region onto its right part. -/
+def regionRight {A : Set X} {B : Set Y} : C(wedgeRegion x y A B, B) :=
   ⟨fun z ↦ ⟨retractRight z.val, z.property.2⟩,
    continuous_retractRight.comp continuous_subtypeVal |>.subtype_mk _⟩
 
-private theorem regionInl_or_inr {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y ∈ B)
+theorem regionInl_or_inr {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y ∈ B)
     (z : wedgeRegion x y A B) :
     (∃ a : A, regionInl hy a = z) ∨ (∃ b : B, regionInr hx b = z) := by
   have hz : z.val ∈ range (inl (x₀ := x) (y₀ := y)) ∪ range inr := by
@@ -1757,14 +1769,16 @@ private theorem regionInl_or_inr {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y 
     rw [mem_preimage, ← hb, retractRight_inr] at hbB
     exact Or.inr ⟨⟨b, hbB⟩, Subtype.ext hb⟩
 
-private def regionGlue {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y ∈ B) :
+/-- The wedge point, as a point of a region. -/
+def regionGlue {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y ∈ B) :
     wedgeRegion x y A B := regionInl hy ⟨x, hx⟩
 
-private theorem regionInr_base {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y ∈ B) :
+theorem regionInr_base {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y ∈ B) :
     regionInr hx ⟨y, hy⟩ = regionGlue hx hy :=
   Subtype.ext (inr_base.trans inl_base.symm)
 
-private def regionPaste [T1Space X] [T1Space Y]
+/-- Paste homotopies of the two parts of a region that agree at the wedge point. -/
+def regionPaste [T1Space X] [T1Space Y]
     {A : Set X} {B : Set Y} {Z : Type*} [TopologicalSpace Z]
     (hx : x ∈ A) (hy : y ∈ B) (F : C(I × A, Z)) (G : C(I × B, Z))
     (H : ∀ t : I, F (t, ⟨x, hx⟩) = G (t, ⟨y, hy⟩)) :
@@ -1808,7 +1822,7 @@ private def regionPaste [T1Space X] [T1Space Y]
     · exact (piecewise_eq_of_mem L f g h').trans (hfg q ⟨h', h⟩)
     · exact piecewise_eq_of_notMem L f g h'
 
-private theorem regionPaste_inl [T1Space X] [T1Space Y]
+theorem regionPaste_inl [T1Space X] [T1Space Y]
     {A : Set X} {B : Set Y} {Z : Type*} [TopologicalSpace Z]
     (hx : x ∈ A) (hy : y ∈ B) (F : C(I × A, Z)) (G : C(I × B, Z))
     (H : ∀ t : I, F (t, ⟨x, hx⟩) = G (t, ⟨y, hy⟩)) (t : I) (a : A) :
@@ -1825,7 +1839,7 @@ private theorem regionPaste_inl [T1Space X] [T1Space Y]
   · rename_i h
     exact (h (mem_range_self a.val)).elim
 
-private theorem regionPaste_inr [T1Space X] [T1Space Y]
+theorem regionPaste_inr [T1Space X] [T1Space Y]
     {A : Set X} {B : Set Y} {Z : Type*} [TopologicalSpace Z]
     (hx : x ∈ A) (hy : y ∈ B) (F : C(I × A, Z)) (G : C(I × B, Z))
     (H : ∀ t : I, F (t, ⟨x, hx⟩) = G (t, ⟨y, hy⟩)) (t : I) (b : B) :
@@ -1848,13 +1862,19 @@ private theorem regionPaste_inr [T1Space X] [T1Space Y]
       change G (t, regionRight (regionInr hx b)) = G (t, b)
       rw [hb]
 
-private structure PointedContraction {T : Type*} [TopologicalSpace T] (p : T) where
+/-- A contraction of a space onto a point that keeps the point fixed. -/
+structure PointedContraction {T : Type*} [TopologicalSpace T] (p : T) where
+  /-- The contraction. -/
   map : C(I × T, T)
+  /-- At time zero everything is at the point. -/
   start : ∀ z, map (0, z) = p
+  /-- At time one the map is the identity. -/
   finish : ∀ z, map (1, z) = z
+  /-- The point stays fixed. -/
   fixed : ∀ t, map (t, p) = p
 
-private def chartContraction {T E : Type*} [TopologicalSpace T] [NormedAddCommGroup E]
+/-- The straight-line contraction of a space homeomorphic to a normed space. -/
+def chartContraction {T E : Type*} [TopologicalSpace T] [NormedAddCommGroup E]
     [NormedSpace ℝ E] (p : T) (e : T ≃ₜ E) : PointedContraction p where
   map := ⟨fun z ↦ e.symm ((z.1 : ℝ) • e z.2 + (1 - (z.1 : ℝ)) • e p),
     e.symm.continuous.comp
@@ -1869,7 +1889,9 @@ private def chartContraction {T E : Type*} [TopologicalSpace T] [NormedAddCommGr
     change e.symm ((t : ℝ) • e p + (1 - (t : ℝ)) • e p) = p
     rw [← add_smul, add_sub_cancel, one_smul, e.symm_apply_apply]
 
-private def regionHomotopyEquivLeft [T1Space X] [T1Space Y]
+/-- A region over the whole left summand and a contractible neighbourhood on the right is
+homotopy equivalent to the left summand. -/
+def regionHomotopyEquivLeft [T1Space X] [T1Space Y]
     {B : Set Y} (hy : y ∈ B) (H : PointedContraction (⟨y, hy⟩ : B)) :
     ContinuousMap.HomotopyEquiv (wedgeRegion x y univ B : Set (WedgeAt X Y x y)) X := by
   let S : Set (WedgeAt X Y x y) := wedgeRegion x y univ B
@@ -1907,13 +1929,14 @@ private def regionHomotopyEquivLeft [T1Space X] [T1Space Y]
   · have hr : r.comp i = ContinuousMap.id X := ContinuousMap.ext retractLeft_inl
     rw [hr]
 
-private def regionSwap {A : Set X} {B : Set Y} :
+/-- Exchanging the two summands of a region. -/
+def regionSwap {A : Set X} {B : Set Y} :
     (wedgeRegion x y A B : Set (WedgeAt X Y x y)) ≃ₜ
       (wedgeRegion y x B A : Set (WedgeAt Y X y x)) :=
   swapHomeomorph.subtype fun z ↦ by
     cases z <;> exact and_comm
 
-private theorem regionContractible [T1Space X] [T1Space Y]
+theorem regionContractible [T1Space X] [T1Space Y]
     {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y ∈ B)
     (HA : PointedContraction (⟨x, hx⟩ : A)) (HB : PointedContraction (⟨y, hy⟩ : B)) :
     ContractibleSpace (wedgeRegion x y A B : Set (WedgeAt X Y x y)) := by
@@ -1943,7 +1966,7 @@ private theorem regionContractible [T1Space X] [T1Space Y]
     · rw [regionPaste_inr]
       exact congrArg (regionInr hx) (HB.finish b)
 
-private theorem rationallyAcyclicSpace_of_open_cover {T : Type u} [TopologicalSpace T]
+theorem rationallyAcyclicSpace_of_open_cover {T : Type u} [TopologicalSpace T]
     [PathConnectedSpace T] {U V : Set T} (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) [ContractibleSpace (U ∩ V : Set T)]
     (hUA : RationallyAcyclicSpace U) (hVA : RationallyAcyclicSpace V) :

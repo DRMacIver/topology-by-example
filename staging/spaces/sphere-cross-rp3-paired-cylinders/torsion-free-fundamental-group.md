@@ -1,0 +1,6 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.CWGadgetVariants.SphereP3Paired.torsion
+---
+The [deformation retraction](index.md) identifies the fundamental group with that of real projective three-space, cyclic of order two. $\blacksquare$

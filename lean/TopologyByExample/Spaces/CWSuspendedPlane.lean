@@ -101,10 +101,11 @@ namespace CWSuspension
 
 variable {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
 
-private def move (e : X ≃ₜ X) (f : I ≃ₜ I) (z : CWSuspension X) :=
+/-- Apply a homeomorphism of the base and one of the interval. -/
+def move (e : X ≃ₜ X) (f : I ≃ₜ I) (z : CWSuspension X) :=
   q (e (base z), f (ht z))
 
-private theorem move_q (e : X ≃ₜ X) (f : I ≃ₜ I) (x : X) (t : I) :
+theorem move_q (e : X ≃ₜ X) (f : I ≃ₜ I) (x : X) (t : I) :
     move e f (q (x,t)) = q (e x, f t) := by
   apply (eq_iff _ _ _ _).mpr
   refine ⟨rfl, ?_⟩
@@ -119,13 +120,13 @@ private theorem move_q (e : X ≃ₜ X) (f : I ≃ₜ I) (x : X) (t : I) :
     exact h.imp_right Or.inl
   exact Or.inr (Or.inr (congrArg e (base_q h0 h1)))
 
-private theorem move_cont (e : X ≃ₜ X) (f : I ≃ₜ I) : Continuous (move e f) := by
+theorem move_cont (e : X ≃ₜ X) (f : I ≃ₜ I) : Continuous (move e f) := by
   apply quotient.continuous_iff.mpr
   rw [show move e f ∘ q = fun p ↦ q (e p.1, f p.2) from funext fun p ↦ move_q e f p.1 p.2]
   fun_prop
 
 /-- The action on the suspension of homeomorphisms of the base and the interval. -/
-private def action (e : X ≃ₜ X) (f : I ≃ₜ I) : CWSuspension X ≃ₜ CWSuspension X where
+def action (e : X ≃ₜ X) (f : I ≃ₜ I) : CWSuspension X ≃ₜ CWSuspension X where
   toFun := move e f
   invFun := move e.symm f.symm
   left_inv z := by obtain ⟨⟨x,t⟩,rfl⟩ := onto z; simp [move_q]
