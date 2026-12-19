@@ -1048,6 +1048,7 @@ public import TopologyByExample.Theorems.CutPointSeparation
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.DimensionCardinality
+public import TopologyByExample.Theorems.DispersionCardinality
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
 public import TopologyByExample.Theorems.FanCompactCovers
@@ -1058,6 +1059,7 @@ public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
 public import TopologyByExample.Theorems.LocalPiBases
+public import TopologyByExample.Theorems.MeasurablePoints
 public import TopologyByExample.Theorems.MinimalCoverRefinements
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.OpenOrbitCellularity

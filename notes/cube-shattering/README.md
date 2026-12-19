@@ -1522,6 +1522,26 @@ effective bits**. All 67,860 maximum cubes remain intact.
   set is closed. This yields two sequentiality criteria and a
   countable tightness criterion.
 
+## Lindelöf cardinal constraints
+
+From `74ec23044`, [three implications](lindelof-cardinal-constraints.txt)
+reduce the full ZFC count from **4,410,498,373,959,213,680** to
+**4,349,888,928,502,387,354**, a reduction of **1.374%** or **0.01996
+effective bits**. All 67,860 maximum cubes on that branch survive.
+
+For comparison, the same batch applied to `0f53b4391` reduces
+**3,870,642,493,574,945,299** to **3,821,586,164,479,303,396**.
+All 67,320 maximum cubes there survive. The difference of 540 cubes
+comes from the implication from pseudoradiality and σ-compactness to
+compact coherence in `75da15626`.
+
+A [countably complete ultrafilter](../../content/theorems/lindelof-gdelta-points-below-measurable.md)
+on a Lindelöf space converges, so it is principal if every point is
+a $G_\delta$. In a hereditarily Lindelöf space the least closed
+$G_\delta$ containing a point is connected. Applying this in the
+complement of a [countable dispersion set](../../content/theorems/hereditarily-lindelof-countable-dispersion-continuum.md)
+bounds the cardinality of the whole space by the continuum.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1576,6 +1596,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/mini
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/local-bases-and-sequential-orbits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/covering-and-character-bounds.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/sequential-and-radial-layers.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/lindelof-cardinal-constraints.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
