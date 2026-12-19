@@ -577,6 +577,7 @@ public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
 public import TopologyByExample.Spaces.CountableSupports
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 public import TopologyByExample.Spaces.CpDiscreteReals
+public import TopologyByExample.Spaces.CoveredLadder
 public import TopologyByExample.Spaces.CpBoolExamples
 public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CubeBouquet
@@ -1637,6 +1638,7 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.AttachedLineArcs
 public import TopologyByExample.Theorems.AttachedLineInjective
 public import TopologyByExample.Theorems.AttachedLineLocal
+public import TopologyByExample.Theorems.AttachedLineTests
 public import TopologyByExample.Theorems.AveragedCones
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
