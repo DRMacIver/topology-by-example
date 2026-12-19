@@ -562,6 +562,7 @@ public import TopologyByExample.Spaces.CountableSpectrum
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
 public import TopologyByExample.Spaces.CountableSupports
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
+public import TopologyByExample.Spaces.CpDiscreteReals
 public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CubeBouquet
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
@@ -905,6 +906,14 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.CpExtraCompression
+public import TopologyByExample.Theorems.CpExtraCube
+public import TopologyByExample.Theorems.CpExtraDensity
+public import TopologyByExample.Theorems.CpExtraDimension
+public import TopologyByExample.Theorems.CpExtraEuclidean
+public import TopologyByExample.Theorems.CpExtraLocalCompact
+public import TopologyByExample.Theorems.CpExtraVector
+public import TopologyByExample.Theorems.CpHomeomorph
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
