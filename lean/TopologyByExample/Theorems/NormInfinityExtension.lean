@@ -9,7 +9,6 @@ public import TopologyByExample.Theorems.SparseTwin004
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Wip.Conj5CounterexampleObstruction
 public import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
@@ -24,8 +23,9 @@ a point of `Y` is near infinity when its image has large norm.
 * `punctured`: removing infinity gives back `Y`.
 * `preconnectedSpace`: `Ext j` is connected when every nonempty clopen set of `Y` is unbounded
   under `j`; `hasDispersionPoint`: if moreover `Y` is totally disconnected, infinity is a
-  dispersion point. Then every homeomorphism fixes infinity (`map_point`), restricts to a
-  homeomorphism of `Y` (`lift`), and `Ext j` is not homogeneous and not countable dense homogeneous.
+  dispersion point. A homeomorphism fixing infinity restricts to a homeomorphism of `Y` (`lift`);
+  if every homeomorphism fixes infinity (as `fixes_dispersion_point` gives for a dispersion
+  point), `Ext j` is not homogeneous and not countable dense homogeneous.
 * `rigidSpace`, `abelianHomeomorphismGroup`: rigidity and commutativity pass from `Y` to `Ext j`.
 * `exists_extend`: a homeomorphism of `Y` moving norms by a bounded amount extends to `Ext j`.
 * `isClosedEmbedding_incl_comp`: a closed set of `Y` on which `j` is bounded stays closed.
@@ -38,7 +38,7 @@ Deklan Webster.
 
 open Set Filter Topology TopologicalSpace Metric Function
 
-namespace TopologyByExample.MarkerExtension
+namespace TopologyByExample.NormInfinityExtension
 
 open NormInfinity
 
@@ -217,18 +217,6 @@ omit [TopologicalSpace Y] in
 theorem nontrivial [Nonempty Y] : Nontrivial (Ext j) :=
   ⟨⟨point j, incl j (Classical.arbitrary Y), (incl_ne_point _).symm⟩⟩
 
-omit [TopologicalSpace Y] in
-/-- Every homeomorphism fixes the dispersion point. -/
-theorem map_point [PreconnectedSpace (Ext j)] [Nontrivial (Ext j)]
-    (hd : IsTotallyDisconnected ({point j}ᶜ : Set (Ext j))) (h : Ext j ≃ₜ Ext j) :
-    h (point j) = point j := by
-  have hd' : IsTotallyDisconnected ({h (point j)}ᶜ : Set (Ext j)) := by
-    have himg : h.symm '' {h (point j)}ᶜ = {point j}ᶜ := by
-      rw [image_compl_eq h.symm.bijective, image_singleton, Homeomorph.symm_apply_apply]
-    exact isTotallyDisconnected_of_image h.symm.continuous.continuousOn h.symm.injective
-      (himg ▸ hd)
-  exact dispersion_point_unique_of_t1_nontrivial_preconnected hd' hd
-
 /-! ### Homeomorphisms -/
 
 /-- The homeomorphism of `Y` induced by a homeomorphism fixing infinity. -/
@@ -400,4 +388,4 @@ theorem isClosedEmbedding_incl_comp (hj : IsEmbedding j) {Z : Type*} [Topologica
     obtain ⟨w, rfl⟩ := h1
     exact ⟨w, rfl⟩
 
-end TopologyByExample.MarkerExtension
+end TopologyByExample.NormInfinityExtension

@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.MarkerPiece
-public import TopologyByExample.Wip.MarkerDim
+public import TopologyByExample.Theorems.MarkerPiece
+public import TopologyByExample.Theorems.MarkerDim
+public import TopologyByExample.Theorems.ZeroDimensionalUnions
 
 /-!
 # The weight of a marker piece
@@ -34,6 +35,8 @@ open Set Filter Topology TopologicalSpace Metric
 open scoped lp
 
 namespace TopologyByExample.MarkerPiece
+
+open PolishSpaces (zeroDimensionalSpace_preimage)
 
 /-! ### Norm control in `ℓ²` -/
 
@@ -288,15 +291,6 @@ theorem zeroDimensionalSpace_of_subsingleton {X : Type*} [PseudoMetricSpace X] {
     (hS : S.Subsingleton) : ZeroDimensionalSpace S :=
   MarkerTree.zeroDimensionalSpace_of_forall fun z hz ε hε ↦ ⟨univ, univ, isOpen_univ,
     isClosed_univ, rfl, trivial, fun y hy ↦ by rw [hS hy.2 hz]; exact mem_ball_self hε⟩
-
-/-- The trace of a set on a subspace is zero-dimensional if it lies in a zero-dimensional set. -/
-theorem zeroDimensionalSpace_preimage {Y : Type*} [TopologicalSpace Y] {X S C : Set Y}
-    (hS : ZeroDimensionalSpace S) (h : X ∩ C ⊆ S) :
-    ZeroDimensionalSpace ((Subtype.val : X → Y) ⁻¹' C) := by
-  let f : ((Subtype.val : X → Y) ⁻¹' C) → S := fun y ↦ ⟨y.val.val, h ⟨y.val.property, y.property⟩⟩
-  have h2 : IsInducing ((Subtype.val : S → Y) ∘ f) :=
-    (IsInducing.subtypeVal (t := X)).comp IsInducing.subtypeVal
-  exact (IsInducing.subtypeVal.of_comp_iff.1 h2).hasSmallInductiveDimensionLT hS
 
 theorem exists_floor (hm : 2 ≤ m) {n : ℕ} {p : VP} (hp : p ∈ piece m)
     (hz : p.2.2.2 = scale m * ((n : ℝ) + 1)⁻¹) : ∃ x ∈ Ec, p = bpart (floorPt m n x) :=

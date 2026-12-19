@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.MarkerSpaceFin
+public import TopologyByExample.Theorems.MarkerSpaceFin
 public import TopologyByExample.Spaces.FiniteRSWSum
 
 /-!
@@ -38,26 +38,6 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample.MarkerCut
 
 open FiniteRSW
-
-/-- The two-coordinate section is totally separated: it injects continuously into
-`RSWSpace`. -/
-theorem cut_two_totallySeparated : TotallySeparatedSpace (Cut 2) := by
-  have := rswSpace_totallySeparated
-  let f : Cut 2 → RSWSpace := fun x ↦ ⟨x.val, x.property.1⟩
-  have hc : Continuous f := continuous_subtypeVal.subtype_mk _
-  have hi : Function.Injective f := fun x y h ↦
-    Subtype.ext (congrArg (fun t : RSWSpace ↦ t.val) h)
-  refine totallySeparatedSpace_iff_exists_isClopen.2 fun x y hxy ↦ ?_
-  obtain ⟨U, hU, hx, hy⟩ := exists_isClopen_of_totally_separated (hi.ne hxy)
-  exact ⟨f ⁻¹' U, hU.preimage hc, hx, hy⟩
-
-/-- The two-coordinate section is infinite: a finite T₁ space is discrete, so it would have
-covering dimension `0`. -/
-theorem cut_two_infinite : Infinite (Cut 2) := by
-  by_contra h
-  rw [not_infinite_iff_finite] at h
-  exact not_coveringDimLe 1
-    (PolishSpaces.zeroDimensional_lindelof_coveringDimLe_zero.mono (Nat.zero_le 1))
 
 attribute [local instance] cut_two_totallySeparated cut_two_infinite
 

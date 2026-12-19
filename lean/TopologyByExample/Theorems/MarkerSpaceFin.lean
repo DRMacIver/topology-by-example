@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.MarkerSpaceDim
+public import TopologyByExample.Theorems.MarkerSpaceDim
 public import TopologyByExample.Theorems.FiniteZeroCover
 
 /-!
@@ -27,34 +27,20 @@ open Set Topology TopologicalSpace Function
 namespace TopologyByExample.MarkerSpace
 
 open MarkerTree MarkerPiece
-
-/-- A space is a finite union of zero-dimensional subspaces. -/
-def HasFiniteZeroCover (X : Type*) [TopologicalSpace X] : Prop :=
-  ∃ (ι : Type) (_ : Finite ι) (U : ι → Set X), (⋃ i, U i) = univ ∧ ∀ i, ZeroDimensionalSpace (U i)
-
-theorem hasFiniteZeroCover_of_union {X : Type*} [TopologicalSpace X] {ι : Type} [Finite ι]
-    (S : Set X) (U : ι → Set X) (hcov : S ∪ ⋃ i, U i = univ) (hS : ZeroDimensionalSpace S)
-    (hU : ∀ i, ZeroDimensionalSpace (U i)) : HasFiniteZeroCover X := by
-  refine ⟨Option ι, inferInstance, fun o ↦ o.elim S U, eq_univ_of_forall fun x ↦ ?_, ?_⟩
-  · have hx : x ∈ S ∪ ⋃ i, U i := by rw [hcov]; trivial
-    rcases hx with h | h
-    · exact mem_iUnion.2 ⟨none, h⟩
-    · obtain ⟨i, hi⟩ := mem_iUnion.1 h
-      exact mem_iUnion.2 ⟨some i, hi⟩
-  · rintro (_ | i)
-    exacts [hS, hU i]
+open PolishSpaces (HasFiniteZeroCover hasFiniteZeroCover_of_union zeroDimensionalSpace_image
+  zeroDimensionalSpace_preimage zeroDimensionalSpace_fst_preimage)
 
 /-- Adding a point at infinity keeps a finite cover by zero-dimensional sets. -/
 theorem hasFiniteZeroCover_ext {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Y : Type*}
     [TopologicalSpace Y] {j : Y → E} (hj : IsEmbedding j) (h : HasFiniteZeroCover Y) :
-    HasFiniteZeroCover (MarkerExtension.Ext j) := by
+    HasFiniteZeroCover (NormInfinityExtension.Ext j) := by
   obtain ⟨ι, _, U, hU, hz⟩ := h
-  refine hasFiniteZeroCover_of_union {MarkerExtension.point j}
-    (fun i ↦ MarkerExtension.incl j '' U i) ?_
+  refine hasFiniteZeroCover_of_union {NormInfinityExtension.point j}
+    (fun i ↦ NormInfinityExtension.incl j '' U i) ?_
     (zeroDimensionalSpace_of_subsingleton subsingleton_singleton)
     fun i ↦ zeroDimensionalSpace_image (isInducing_incl hj) (hz i)
   refine eq_univ_of_forall fun z ↦ ?_
-  obtain rfl | ⟨y, rfl⟩ := MarkerExtension.eq_point_or_incl z
+  obtain rfl | ⟨y, rfl⟩ := NormInfinityExtension.eq_point_or_incl z
   · exact Or.inl rfl
   · have hy : y ∈ ⋃ i, U i := by rw [hU]; trivial
     obtain ⟨i, hi⟩ := mem_iUnion.1 hy

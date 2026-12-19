@@ -5,11 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.MarkerRigidity
-public import TopologyByExample.Wip.MarkerPiece
-public import TopologyByExample.Wip.MarkerBase
-public import TopologyByExample.Wip.MarkerExtension
+public import TopologyByExample.Theorems.MarkerRigidity
+public import TopologyByExample.Theorems.MarkerPiece
+public import TopologyByExample.Theorems.PolishBaseEmbedding
+public import TopologyByExample.Theorems.NormInfinityExtension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 
 /-!
 # The marked railway tree over a Polish base
@@ -66,8 +67,8 @@ theorem perfect_piece {m : ℕ} (hm : 2 ≤ m) {p : VP} (hp : p ∈ piece m) :
 theorem exists_attPiece (m : ℕ) : ∃ a : ℕ → VP, 2 ≤ m → Injective a ∧
     (∀ n, a n ∈ piece m ∧ a n ∉ R m) ∧ ∀ p ∈ piece m, ∀ n, p ∈ closure (a '' Ici n) := by
   by_cases hm : 2 ≤ m
-  · obtain ⟨a, ha⟩ := MarkerBase.exists_seq_dense_tail ⟨0, zero_mem_piece⟩ isSeparable_piece
-      (fun _ hp ↦ perfect_piece hm hp) (finite_R m)
+  · obtain ⟨a, ha⟩ := PolishBaseEmbedding.exists_seq_dense_tail ⟨0, zero_mem_piece⟩
+      isSeparable_piece (fun _ hp ↦ perfect_piece hm hp) (finite_R m)
     exact ⟨a, fun _ ↦ ha⟩
   · exact ⟨0, fun h ↦ (hm h).elim⟩
 
@@ -117,23 +118,24 @@ theorem insep_cons {m : ℕ} (hm : 2 ≤ m) (p q : (({0} : Set VZ) ×ˢ piece m 
 /-! ### The tree over the base -/
 
 variable (Z : Type*) [TopologicalSpace Z] [IsCompletelyMetrizableSpace Z] [SeparableSpace Z]
-  [Infinite Z]
 
 /-- A bounded embedding of the base with `G_δ` range. -/
-def emb : Z → VZ := Classical.choose (MarkerBase.exists_isGδ_embedding Z)
+def emb : Z → VZ := Classical.choose (PolishBaseEmbedding.exists_isGδ_embedding Z)
 
 theorem isEmbedding_emb : IsEmbedding (emb Z) :=
-  (Classical.choose_spec (MarkerBase.exists_isGδ_embedding Z)).1
+  (Classical.choose_spec (PolishBaseEmbedding.exists_isGδ_embedding Z)).1
 
 theorem isGδ_range_emb : IsGδ (range (emb Z)) :=
-  (Classical.choose_spec (MarkerBase.exists_isGδ_embedding Z)).2.1
+  (Classical.choose_spec (PolishBaseEmbedding.exists_isGδ_embedding Z)).2.1
 
 theorem norm_emb_lt (z : Z) : ‖emb Z z‖ < 1 :=
-  (Classical.choose_spec (MarkerBase.exists_isGδ_embedding Z)).2.2 z
+  (Classical.choose_spec (PolishBaseEmbedding.exists_isGδ_embedding Z)).2.2 z
+
+variable [Infinite Z]
 
 theorem exists_attRoot : ∃ a : ℕ → VZ, Injective a ∧ (∀ n, a n ∈ range (emb Z)) ∧
     range (emb Z) ⊆ closure (range a) :=
-  MarkerBase.exists_seq_dense (infinite_range_of_injective (isEmbedding_emb Z).injective)
+  PolishBaseEmbedding.exists_seq_dense (infinite_range_of_injective (isEmbedding_emb Z).injective)
     (isSeparable_range (isEmbedding_emb Z).continuous)
 
 /-- The attachment points of the children of the root. -/
@@ -514,27 +516,27 @@ end Marked
 /-! ### The space `H`: the tree with a point at infinity -/
 
 /-- The tree with a point at infinity. -/
-abbrev H : Type _ := MarkerExtension.Ext (Subtype.val : W Z → ℓ¹(List ℕ, V))
+abbrev H : Type _ := NormInfinityExtension.Ext (Subtype.val : W Z → ℓ¹(List ℕ, V))
 
 theorem isEmbedding_val : IsEmbedding (Subtype.val : W Z → ℓ¹(List ℕ, V)) :=
   IsEmbedding.subtypeVal
 
 instance : IsCompletelyMetrizableSpace (H Z) :=
-  (MarkerExtension.isGδ_extension
+  (NormInfinityExtension.isGδ_extension
     (by rw [Subtype.range_coe]; exact isGδ_W Z)).isCompletelyMetrizableSpace
 
 instance : SeparableSpace (H Z) :=
-  (MarkerExtension.isSeparable_extension
+  (NormInfinityExtension.isSeparable_extension
     (by rw [Subtype.range_coe]; exact isSeparable_W Z)).separableSpace
 
-instance : Nontrivial (H Z) := MarkerExtension.nontrivial
+instance : Nontrivial (H Z) := NormInfinityExtension.nontrivial
 
 /-- The base as a closed subspace of `H`. -/
-def baseH (z : Z) : H Z := MarkerExtension.incl _ (rootEmb Z z)
+def baseH (z : Z) : H Z := NormInfinityExtension.incl _ (rootEmb Z z)
 
 theorem isClosedEmbedding_baseH : IsClosedEmbedding (baseH Z) :=
-  MarkerExtension.isClosedEmbedding_incl_comp (isEmbedding_val Z) (isClosedEmbedding_rootEmb Z)
-    (C := 1) fun z ↦ (norm_rootEmb Z z).le
+  NormInfinityExtension.isClosedEmbedding_incl_comp (isEmbedding_val Z)
+    (isClosedEmbedding_rootEmb Z) (C := 1) fun z ↦ (norm_rootEmb Z z).le
 
 theorem dimAtMostOneSpace_of_H (h : DimAtMostOneSpace (H Z)) : DimAtMostOneSpace Z :=
   PolishSpaces.dimAtMostOneSpace_of_isClosedEmbedding (isClosedEmbedding_baseH Z)
@@ -556,14 +558,16 @@ section MarkedH
 variable [TotallySeparatedSpace Z]
 
 instance : HasDispersionPoint (H Z) :=
-  MarkerExtension.hasDispersionPoint (isEmbedding_val Z) fun _ hU hne R ↦ exists_norm_gt Z hU hne R
+  NormInfinityExtension.hasDispersionPoint (isEmbedding_val Z) fun _ hU hne R ↦
+    exists_norm_gt Z hU hne R
 
-theorem map_point_H (h : H Z ≃ₜ H Z) : h (MarkerExtension.point _) = MarkerExtension.point _ :=
-  MarkerExtension.map_point (MarkerExtension.isTotallyDisconnected_compl_point (isEmbedding_val Z))
-    h
+theorem map_point_H (h : H Z ≃ₜ H Z) :
+    h (NormInfinityExtension.point _) = NormInfinityExtension.point _ :=
+  fixes_dispersion_point
+    (NormInfinityExtension.isTotallyDisconnected_compl_point (isEmbedding_val Z)) h
 
 theorem rigidSpace_H : RigidSpace (H Z) :=
-  MarkerExtension.rigidSpace (isEmbedding_val Z) (map_point_H Z) (rigidSpace_W Z)
+  NormInfinityExtension.rigidSpace (isEmbedding_val Z) (map_point_H Z) (rigidSpace_W Z)
 
 instance : Subsingleton (H Z ≃ₜ H Z) :=
   ⟨fun a b ↦ ((rigidSpace_H Z).out a).trans ((rigidSpace_H Z).out b).symm⟩
@@ -577,13 +581,13 @@ theorem abelianHomeomorphismGroup_H : AbelianHomeomorphismGroup (H Z) :=
   ⟨fun _ _ ↦ Subsingleton.elim _ _⟩
 
 theorem homeomorphismFixedPointProperty_H : HomeomorphismFixedPointProperty (H Z) :=
-  MarkerExtension.homeomorphismFixedPointProperty (map_point_H Z)
+  NormInfinityExtension.homeomorphismFixedPointProperty (map_point_H Z)
 
 theorem not_homogeneousSpace_H : ¬HomogeneousSpace (H Z) :=
-  MarkerExtension.not_homogeneousSpace (map_point_H Z)
+  NormInfinityExtension.not_homogeneousSpace (map_point_H Z)
 
 theorem not_countableDenseHomogeneousSpace_H : ¬CountableDenseHomogeneousSpace (H Z) :=
-  MarkerExtension.not_countableDenseHomogeneousSpace (map_point_H Z)
+  NormInfinityExtension.not_countableDenseHomogeneousSpace (map_point_H Z)
 
 end MarkedH
 
@@ -605,21 +609,21 @@ theorem norm_bv_le (b : Bool) : ‖bv b‖ ≤ 1 := by
 def j2 : W Z × Bool → ℓ¹(List ℕ, V) × ℝ := Prod.map Subtype.val bv
 
 /-- Two copies of the tree with a common point at infinity. -/
-abbrev H2 : Type _ := MarkerExtension.Ext (j2 Z)
+abbrev H2 : Type _ := NormInfinityExtension.Ext (j2 Z)
 
 theorem isEmbedding_j2 : IsEmbedding (j2 Z) := (isEmbedding_val Z).prodMap isEmbedding_bv
 
 instance : IsCompletelyMetrizableSpace (H2 Z) := by
-  refine (MarkerExtension.isGδ_extension ?_).isCompletelyMetrizableSpace
+  refine (NormInfinityExtension.isGδ_extension ?_).isCompletelyMetrizableSpace
   rw [j2, range_prodMap, Subtype.range_coe, Set.prod_eq]
   exact ((isGδ_W Z).preimage continuous_fst).inter
     ((finite_range bv).isClosed.isGδ.preimage continuous_snd)
 
 instance : SeparableSpace (H2 Z) :=
-  (MarkerExtension.isSeparable_extension
+  (NormInfinityExtension.isSeparable_extension
     (isSeparable_range (isEmbedding_j2 Z).continuous)).separableSpace
 
-instance : Nontrivial (H2 Z) := MarkerExtension.nontrivial
+instance : Nontrivial (H2 Z) := NormInfinityExtension.nontrivial
 
 theorem norm_j2_le (x : W Z) (b c : Bool) : ‖j2 Z (x, b)‖ ≤ ‖j2 Z (x, c)‖ + 1 := by
   change ‖(x.val, bv b)‖ ≤ ‖(x.val, bv c)‖ + 1
@@ -629,7 +633,7 @@ theorem norm_j2_le (x : W Z) (b c : Bool) : ‖j2 Z (x, b)‖ ≤ ‖j2 Z (x, c)
   · linarith [le_max_right ‖x.val‖ ‖bv c‖, norm_nonneg (bv c), norm_bv_le b]
 
 /-- The base as a closed subspace of `H₂`. -/
-def baseH2 (z : Z) : H2 Z := MarkerExtension.incl _ (rootEmb Z z, false)
+def baseH2 (z : Z) : H2 Z := NormInfinityExtension.incl _ (rootEmb Z z, false)
 
 theorem isClosedEmbedding_baseH2 : IsClosedEmbedding (baseH2 Z) := by
   have hl : IsClosedEmbedding fun w : W Z ↦ (w, false) := by
@@ -643,7 +647,7 @@ theorem isClosedEmbedding_baseH2 : IsClosedEmbedding (baseH2 Z) := by
         exact ⟨w, Prod.ext rfl hb.symm⟩
     rw [this]
     exact isClosed_eq continuous_snd continuous_const
-  refine MarkerExtension.isClosedEmbedding_incl_comp (isEmbedding_j2 Z)
+  refine NormInfinityExtension.isClosedEmbedding_incl_comp (isEmbedding_j2 Z)
     (hl.comp (isClosedEmbedding_rootEmb Z)) (C := 1) fun z ↦ ?_
   change ‖((rootEmb Z z).val, bv false)‖ ≤ 1
   rw [Prod.norm_def]
@@ -692,19 +696,20 @@ def swap (A : Set ℕ) : W Z × Bool ≃ₜ W Z × Bool where
 
 /-- The homeomorphism of `H₂` swapping the sheets over `C A`. -/
 def swapH2 (A : Set ℕ) : H2 Z ≃ₜ H2 Z :=
-  MarkerExtension.extend (isEmbedding_j2 Z) (swap Z A) (fun y ↦ norm_j2_le Z y.1 y.2 _)
+  NormInfinityExtension.extend (isEmbedding_j2 Z) (swap Z A) (fun y ↦ norm_j2_le Z y.1 y.2 _)
     (fun y ↦ norm_j2_le Z y.1 y.2 _)
 
 theorem swapH2_injective : Injective (swapH2 Z) := by
   intro A B h
   ext k
-  have hA := MarkerExtension.extend_incl (isEmbedding_j2 Z) (swap Z A)
+  have hA := NormInfinityExtension.extend_incl (isEmbedding_j2 Z) (swap Z A)
     (fun y ↦ norm_j2_le Z y.1 y.2 _) (fun y ↦ norm_j2_le Z y.1 y.2 _) (sk Z k, false)
-  have hB := MarkerExtension.extend_incl (isEmbedding_j2 Z) (swap Z B)
+  have hB := NormInfinityExtension.extend_incl (isEmbedding_j2 Z) (swap Z B)
     (fun y ↦ norm_j2_le Z y.1 y.2 _) (fun y ↦ norm_j2_le Z y.1 y.2 _) (sk Z k, false)
   have h1 := hA.symm.trans ((congrArg
-    (fun G : H2 Z ≃ₜ H2 Z ↦ G (MarkerExtension.incl (j2 Z) (sk Z k, false))) h).trans hB)
-  have h2 := congrArg Prod.snd (MarkerExtension.incl_injective (isEmbedding_j2 Z).injective h1)
+    (fun G : H2 Z ≃ₜ H2 Z ↦ G (NormInfinityExtension.incl (j2 Z) (sk Z k, false))) h).trans hB)
+  have h2 := congrArg Prod.snd
+    (NormInfinityExtension.incl_injective (isEmbedding_j2 Z).injective h1)
   change xor false ((C Z A).boolIndicator (sk Z k)) =
     xor false ((C Z B).boolIndicator (sk Z k)) at h2
   rw [Bool.false_xor, Bool.false_xor] at h2
@@ -734,24 +739,26 @@ theorem exists_norm_gt2 {U : Set (W Z × Bool)} (hU : IsClopen U) (hne : U.Nonem
   exact ⟨(w, b), hw, hR.trans_le (norm_fst_le (j2 Z (w, b)))⟩
 
 instance : HasDispersionPoint (H2 Z) :=
-  MarkerExtension.hasDispersionPoint (isEmbedding_j2 Z) fun _ hU hne R ↦ exists_norm_gt2 Z hU hne R
+  NormInfinityExtension.hasDispersionPoint (isEmbedding_j2 Z) fun _ hU hne R ↦
+    exists_norm_gt2 Z hU hne R
 
-theorem map_point_H2 (h : H2 Z ≃ₜ H2 Z) : h (MarkerExtension.point _) = MarkerExtension.point _ :=
-  MarkerExtension.map_point (MarkerExtension.isTotallyDisconnected_compl_point (isEmbedding_j2 Z))
-    h
+theorem map_point_H2 (h : H2 Z ≃ₜ H2 Z) :
+    h (NormInfinityExtension.point _) = NormInfinityExtension.point _ :=
+  fixes_dispersion_point
+    (NormInfinityExtension.isTotallyDisconnected_compl_point (isEmbedding_j2 Z)) h
 
 theorem abelianHomeomorphismGroup_H2 : AbelianHomeomorphismGroup (H2 Z) :=
-  MarkerExtension.abelianHomeomorphismGroup (isEmbedding_j2 Z) (map_point_H2 Z)
+  NormInfinityExtension.abelianHomeomorphismGroup (isEmbedding_j2 Z) (map_point_H2 Z)
     (abelianHomeomorphismGroup_W2 Z)
 
 theorem homeomorphismFixedPointProperty_H2 : HomeomorphismFixedPointProperty (H2 Z) :=
-  MarkerExtension.homeomorphismFixedPointProperty (map_point_H2 Z)
+  NormInfinityExtension.homeomorphismFixedPointProperty (map_point_H2 Z)
 
 theorem not_homogeneousSpace_H2 : ¬HomogeneousSpace (H2 Z) :=
-  MarkerExtension.not_homogeneousSpace (map_point_H2 Z)
+  NormInfinityExtension.not_homogeneousSpace (map_point_H2 Z)
 
 theorem not_countableDenseHomogeneousSpace_H2 : ¬CountableDenseHomogeneousSpace (H2 Z) :=
-  MarkerExtension.not_countableDenseHomogeneousSpace (map_point_H2 Z)
+  NormInfinityExtension.not_countableDenseHomogeneousSpace (map_point_H2 Z)
 
 end MarkedH2
 

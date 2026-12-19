@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.MarkerSpace
+public import TopologyByExample.Theorems.MarkerSpace
 public import TopologyByExample.Spaces.RSWPol
 
 /-!
@@ -34,12 +34,6 @@ Deklan Webster.
 open Set Topology TopologicalSpace
 
 namespace TopologyByExample.MarkerRSW
-
-/-- The Rubin–Schori–Walsh–Pol space is infinite. -/
-theorem rswSpace_infinite : Infinite RSWSpace := by
-  by_contra h
-  rw [not_infinite_iff_finite] at h
-  exact rswSpace_not_discrete inferInstance
 
 attribute [local instance] rswSpace_completelyMetrizable rswSpace_totallySeparated
   rswSpace_infinite

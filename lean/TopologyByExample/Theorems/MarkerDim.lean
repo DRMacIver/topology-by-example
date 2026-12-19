@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.MarkerTree
+public import TopologyByExample.Theorems.MarkerTree
 public import Mathlib.Topology.InductiveDimension.Functions
 public import Mathlib.NumberTheory.Real.Irrational
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase

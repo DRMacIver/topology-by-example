@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.MarkerTree
+public import TopologyByExample.Theorems.MarkerTree
 
 /-!
 # Markers make a railway tree rigid

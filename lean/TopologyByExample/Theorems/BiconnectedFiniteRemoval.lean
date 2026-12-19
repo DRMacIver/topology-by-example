@@ -335,6 +335,23 @@ theorem infinite_of_t1_nontrivial_preconnected [T1Space X] [Nontrivial X]
   have hyx : y ∈ ({x} : Set X) := hall ▸ mem_univ y
   exact hxy hyx.symm
 
+/-- Every homeomorphism fixes the dispersion point of a T₁ space. -/
+theorem fixes_dispersion_point [T1Space X] [PreconnectedSpace X]
+    {p : X} (hp : IsTotallyDisconnected ({p}ᶜ : Set X)) (e : X ≃ₜ X) : e p = p := by
+  by_contra h
+  have hn : Nontrivial X := ⟨e p, p, h⟩
+  have hi : Infinite X := infinite_of_t1_nontrivial_preconnected
+  have hs := hp _ (connectedComponentIn_subset ({p}ᶜ : Set X) (e p))
+    isPreconnected_connectedComponentIn
+  have hc := isPreconnected_compl_connectedComponentIn_compl isPreconnected_singleton
+    (show e p ∉ ({p} : Set X) from h)
+  rw [hs.eq_singleton_of_mem (mem_connectedComponentIn h)] at hc
+  have he : e '' ({p}ᶜ : Set X) = {e p}ᶜ := by
+    rw [Set.image_compl_eq e.bijective, image_singleton]
+  have ht := e.isEmbedding.isTotallyDisconnected_image.mpr hp
+  rw [he] at ht
+  exact (finite_singleton (e p)).infinite_compl.not_finite (ht _ subset_rfl hc).finite
+
 /-- In a nontrivial T₁ biconnected space without a dispersion point, the complement of
 every finite set is connected. -/
 theorem isPreconnected_compl_finite_of_t1_nontrivial_biconnected_not_dispersion

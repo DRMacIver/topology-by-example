@@ -807,7 +807,11 @@ public import TopologyByExample.Spaces.MarkedExamples
 public import TopologyByExample.Spaces.MarkedFanWedge
 public import TopologyByExample.Spaces.MarkedRationalFan
 public import TopologyByExample.Spaces.MarkedWordSpace
+public import TopologyByExample.Spaces.MarkerCut
+public import TopologyByExample.Spaces.MarkerNat
+public import TopologyByExample.Spaces.MarkerRSW
 public import TopologyByExample.Spaces.MarkerSeparation
+public import TopologyByExample.Spaces.MarkerSum
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
 public import TopologyByExample.Spaces.MengerRecognition
 public import TopologyByExample.Spaces.MengerRecognitionDimension
@@ -817,6 +821,15 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.MarkerDim
+public import TopologyByExample.Theorems.MarkerPiece
+public import TopologyByExample.Theorems.MarkerPieceDim
+public import TopologyByExample.Theorems.MarkerRigidity
+public import TopologyByExample.Theorems.MarkerSpace
+public import TopologyByExample.Theorems.MarkerSpaceDim
+public import TopologyByExample.Theorems.MarkerSpaceFin
+public import TopologyByExample.Theorems.MarkerTree
+public import TopologyByExample.Theorems.NormInfinityExtension
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1658,6 +1671,7 @@ public import TopologyByExample.Theorems.MonotoneLight
 public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
+public import TopologyByExample.Theorems.PolishBaseEmbedding
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
 public import TopologyByExample.Theorems.CompactCircleDetection
@@ -2602,5 +2616,6 @@ public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellOrderLowerSet
 public import TopologyByExample.Theorems.WellOrderUpperSets
 public import TopologyByExample.Theorems.ZeroDimAndScatteredChar
+public import TopologyByExample.Theorems.ZeroDimensionalUnions
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Vendor.TallIdealPart01

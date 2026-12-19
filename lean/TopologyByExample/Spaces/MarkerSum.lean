@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.MarkerSpaceDim
+public import TopologyByExample.Theorems.MarkerSpaceDim
 public import TopologyByExample.Spaces.FiniteRSWSum
 
 /-!
@@ -38,24 +38,7 @@ namespace TopologyByExample.MarkerSum
 
 open FiniteRSW
 
-/-- The sum of the finite-coordinate sections is totally separated: it injects continuously into
-`ℕ × RSWSpace`. -/
-theorem sumSpace_totallySeparated : TotallySeparatedSpace SumSpace := by
-  have := rswSpace_totallySeparated
-  let f : SumSpace → ℕ × RSWSpace := fun x ↦ (x.1, ⟨x.2.val, x.2.property.1⟩)
-  have hc : Continuous f := continuous_sigma_iff.2 fun n ↦
-    continuous_const.prodMk (continuous_subtypeVal.subtype_mk _)
-  have hi : Function.Injective f := by
-    rintro ⟨m, x⟩ ⟨n, y⟩ h
-    have he : m = n := congrArg Prod.fst h
-    subst he
-    have : x = y := Subtype.ext (congrArg (fun t : ℕ × RSWSpace ↦ t.2.val) h)
-    rw [this]
-  refine totallySeparatedSpace_iff_exists_isClopen.2 fun x y hxy ↦ ?_
-  obtain ⟨U, hU, hx, hy⟩ := exists_isClopen_of_totally_separated (hi.ne hxy)
-  exact ⟨f ⁻¹' U, hU.preimage hc, hx, hy⟩
-
-attribute [local instance] sumSpace_totallySeparated
+attribute [local instance] sum_totallySeparated
 
 /-- The marked railway tree over the sum of the finite-coordinate sections, with a point at
 infinity. -/

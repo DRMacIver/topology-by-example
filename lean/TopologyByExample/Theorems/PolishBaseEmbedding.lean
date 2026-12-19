@@ -20,8 +20,8 @@ public import Mathlib.Topology.Metrizable.CompletelyMetrizable
   set without isolated points, and injective sequences with dense range in an infinite separable
   set.
 * `isGδ_inter_preimage`: the preimage of a `G_δ` set under a map continuous on an open set.
-* `exists_isGδ_embedding`: every nonempty completely metrizable separable space embeds in the open
-  unit ball of `ℓ^∞` with `G_δ` range.
+* `exists_isGδ_embedding`: every completely metrizable separable space embeds in the open unit
+  ball of `ℓ^∞` with `G_δ` range.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -32,7 +32,7 @@ Deklan Webster.
 open Set Filter Topology TopologicalSpace Metric
 open scoped lp ENNReal
 
-namespace TopologyByExample.MarkerBase
+namespace TopologyByExample.PolishBaseEmbedding
 
 section Dense
 
@@ -130,10 +130,10 @@ theorem isGδ_inter_preimage {X Y : Type*} [TopologicalSpace X] [TopologicalSpac
   rw [preimage_iInter, inter_iInter]
   exact IsGδ.iInter_of_isOpen fun n ↦ hg.isOpen_inter_preimage hO (hU n)
 
-/-- Every nonempty completely metrizable separable space embeds in the open unit ball of `ℓ^∞`
-with `G_δ` range. -/
+/-- Every completely metrizable separable space embeds in the open unit ball of `ℓ^∞` with `G_δ`
+range. -/
 theorem exists_isGδ_embedding (X : Type*) [TopologicalSpace X] [IsCompletelyMetrizableSpace X]
-    [SeparableSpace X] [Nonempty X] :
+    [SeparableSpace X] :
     ∃ f : X → ℓ^∞(ℕ, ℝ), Topology.IsEmbedding f ∧ IsGδ (range f) ∧ ∀ x, ‖f x‖ < 1 := by
   let := completelyMetrizableMetric X
   have := complete_completelyMetrizableMetric X
@@ -160,4 +160,4 @@ theorem exists_isGδ_embedding (X : Type*) [TopologicalSpace X] [IsCompletelyMet
       OpenPartialHomeomorph.univUnitBall.continuousOn_symm hk.isClosed_range.isGδ
   · exact mem_ball_zero_iff.mp (u _).property
 
-end TopologyByExample.MarkerBase
+end TopologyByExample.PolishBaseEmbedding
