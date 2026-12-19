@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1409
+resolution: equivalent
+equivalent_to: TBE-OP-1408
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op1409_iff_op1408"
+points: 60
+notes: >-
+  The liminf property passes to continuous images and gives countable
+  omega-subcovers. A countable cozero refinement lets a separable
+  metrizable image detect the gamma property for each open omega-cover.
