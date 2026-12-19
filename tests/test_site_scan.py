@@ -202,3 +202,29 @@ def test_native_link_check_random(seed, tmp_path, monkeypatch):
     monkeypatch.setattr(check, "NATIVE_CHECK", True)
     assert check._check_site(out, pages) == expected
     assert expected
+
+
+@pytest.mark.skipif(not hasattr(check._query, "PageSink"), reason="no native page sink")
+@pytest.mark.parametrize("resources", [False, True])
+def test_page_sink_writes_and_scans_as_the_build_does(resources, tmp_path):
+    """The sink writes each page as given and returns the scan ``scan_text`` makes of it, or
+    leaves the scan to Python (a carriage return, a reference it does not decode)."""
+    import pickle
+
+    pages = ['<!doctype html><html><body><main id="main"><a href="x.html#a">x &amp; y</a></main></body></html>',
+             '<p id="a">é <a href="b.html?q=1&amp;r=2">b</a> <img src="i.png" alt=""></p>',
+             "<p>line\r\nend</p>", "<p>&notit; &ampx</p>", "<p>{{ left }}</p>", ""]
+    sink = check._query.PageSink(resources)
+    for i, html in enumerate(pages):
+        sink.submit(str(tmp_path / f"{i}.html"), html)
+    scans = sink.finish()
+    assert len(scans) == len(pages) and scans[0] is not None and scans[2] is None
+    for i, (html, scan) in enumerate(zip(pages, scans)):
+        assert (tmp_path / f"{i}.html").read_bytes() == html.encode("utf-8")
+        if scan is not None:
+            ours = check.PageScan.of(check.native_page(scan))
+            assert pickle.dumps(ours) == pickle.dumps(check.scan_text(html, resources))
+    with pytest.raises(OSError):
+        bad = check._query.PageSink(False)
+        bad.submit(str(tmp_path / "no-such-directory" / "p.html"), "<p></p>")
+        bad.finish()

@@ -76,7 +76,8 @@ from ..open_problems import (
     SIDE_LABELS,
 )
 from ..problem_links import consequences, link_proofs, negate, read_links
-from .check import PageScan, check_output, scan_text
+from . import check as _check
+from .check import PageScan, check_output, native_page, scan_text
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
@@ -100,6 +101,10 @@ NATIVE_LEAN_PAGES = True
 #: whether the pages whose templates read only a view (``native.VIEW_TEMPLATES``) are rendered by
 #: the Rust renderer
 NATIVE_VIEW_PAGES = hasattr(_query, "PageRenderer")
+
+#: whether a build in one process hands each page it renders to a thread of the extension that
+#: writes and scans it (``_query.PageSink``) while the next is rendered
+PAGE_SINK = hasattr(_query, "PageSink")
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -5900,15 +5905,19 @@ class Site:
     def write_page(self, path: str, html: str) -> PageScan:
         """Write a rendered page into the output being built and return its scan for the site check."""
         assert self._staging is not None, "prepare_output() comes before rendering"
+        with open(self._page_file(path), "w", encoding="utf-8") as f:
+            f.write(html)
+        return scan_text(html, self._scan_resources)
+
+    def _page_file(self, path: str) -> str:
+        """The file of a page in the output being built, its directory made."""
         directory, _, name = path.rpartition("/")
         made = self.__dict__.setdefault("_made_dirs", {})
         base = made.get((self._staging, directory))
         if base is None:
             (self._staging / directory).mkdir(parents=True, exist_ok=True)
             base = made[self._staging, directory] = os.path.join(self._staging, directory)
-        with open(os.path.join(base, name), "w", encoding="utf-8") as f:
-            f.write(html)
-        return scan_text(html, self._scan_resources)
+        return os.path.join(base, name)
 
     def render(self, path: str, template: str, **ctx: Any) -> None:
         if path in self.scans:
@@ -6110,6 +6119,9 @@ class Site:
         # the native renderer's threads render the Lean library's pages while this one renders
         # the rest (each page under the lock the native renderer's questions wait for)
         finish_native = self.start_native_pages()
+        # a thread of the extension writes and scans each page while the next is rendered
+        sink = _query.PageSink(self._scan_resources) if PAGE_SINK and _check.NATIVE_SCAN else None
+        sunk: list[str] = []
         try:
             views: list[tuple[str, str, dict[str, Any]]] = []
             for path, template, args in self.python_page_specs():
@@ -6119,17 +6131,33 @@ class Site:
                     self.scans[path] = None  # type: ignore[assignment]  # filled below
                     with native.HOST_LOCK:
                         views.append((path, template, args()))
-                else:
+                elif sink is None:
                     with native.HOST_LOCK:
                         self.render(path, template, **args())
+                else:
+                    with native.HOST_LOCK:
+                        if path in self.scans:
+                            raise SiteError(f"two pages at {path}")
+                        self.scans[path] = None  # type: ignore[assignment]  # filled below
+                        html = self.render_html(path, template, **args())
+                    sink.submit(self._page_file(path), html)
+                    sunk.append(path)
             for (path, _, _), scan in zip(views, self.write_view_pages(views, parallel=True)):
                 self.scans[path] = scan
         except BaseException:
-            try:
-                finish_native()  # (not left writing into a directory that is being removed)
-            except BaseException:
-                pass
+            for finish in (finish_native, *([sink.finish] if sink is not None else [])):
+                try:
+                    finish()  # (not left writing into a directory that is being removed)
+                except BaseException:
+                    pass
             raise
+        if sink is not None:
+            for path, scan in zip(sunk, sink.finish(), strict=True):
+                if scan is None:  # one the native scanner leaves to Python
+                    self.scans[path] = scan_text((self._staging / path).read_text(encoding="utf-8"),
+                                                 self._scan_resources)
+                else:
+                    self.scans[path] = PageScan.of(native_page(scan))
         finish_native()
 
     def prepare_output(self, scan_resources: bool = False) -> None:

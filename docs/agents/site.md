@@ -129,7 +129,9 @@ the process renders its other pages: the native renderer holds no interpreter lo
 calls back to Python (`native._Host`), and those and each Python page take `native.HOST_LOCK`,
 since the Markdown converter and the memos are not made for two threads. A serial build
 (`jobs=1`) freezes the model for the collector while it renders (`gc.freeze`), as the forked
-workers of a parallel build do.
+workers of a parallel build do, and hands each page it renders to `_query.PageSink`, a thread of
+the extension that writes and scans it without the interpreter lock while the next is rendered
+(flag `build.PAGE_SINK`; a page the scanner leaves to Python is scanned at the end).
 
 Pure `Site` helpers that the pages call hundreds of thousands of times (`name`, `plain`,
 plain `link`s, `value_html`, fixed-subject `predicate`s, `filter_text`, the `reason` of a step

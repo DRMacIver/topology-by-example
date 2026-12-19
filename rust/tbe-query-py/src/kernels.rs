@@ -706,3 +706,84 @@ impl PyNotation {
         Ok(self.inner.html(&s, &c))
     }
 }
+
+/// What became of a page given to a [`PySink`].
+enum Sunk {
+    /// Written and scanned.
+    Scan(Box<tbe_kernels::htmlscan::Scan>),
+    /// Written; the scan is left to Python (a carriage return, a character reference the
+    /// scanner does not decode itself, or a page it leaves to `html.parser`).
+    Python,
+    /// Not written.
+    Failed(String),
+}
+
+/// Writes and scans rendered pages on a thread of its own, without the interpreter lock, while
+/// Python renders the next ones (`Site.build_pages` of a build in one process).
+#[pyclass(name = "PageSink", module = "topology_by_example._query")]
+pub struct PySink {
+    tx: Option<std::sync::mpsc::SyncSender<(String, String)>>,
+    worker: Option<std::thread::JoinHandle<Vec<Sunk>>>,
+}
+
+#[pymethods]
+impl PySink {
+    /// A sink whose scans include what the pages load if `resources`.
+    #[new]
+    fn new(resources: bool) -> Self {
+        // (a short queue: the pages waiting are held in memory twice)
+        let (tx, rx) = std::sync::mpsc::sync_channel::<(String, String)>(32);
+        let worker = std::thread::Builder::new()
+            .name("page-sink".into())
+            .spawn(move || {
+                let mut out = Vec::new();
+                for (file, html) in rx {
+                    if let Err(e) = std::fs::write(&file, html.as_bytes()) {
+                        out.push(Sunk::Failed(format!("{file}: {e}")));
+                        continue;
+                    }
+                    if html.contains('\r') {
+                        out.push(Sunk::Python);
+                        continue;
+                    }
+                    let asked = std::cell::Cell::new(false);
+                    let ask = |_: &str| {
+                        asked.set(true);
+                        String::new()
+                    };
+                    let scan = tbe_kernels::htmlscan::scan(&html, resources, ask, ask);
+                    out.push(match scan {
+                        Some(sc) if !asked.get() => Sunk::Scan(Box::new(sc)),
+                        _ => Sunk::Python,
+                    });
+                }
+                out
+            })
+            .expect("a thread for the page sink");
+        PySink { tx: Some(tx), worker: Some(worker) }
+    }
+
+    /// Give a page (the file to write and its HTML) to the sink.
+    fn submit(&mut self, py: Python<'_>, file: String, html: String) -> PyResult<()> {
+        let tx = self.tx.as_ref().ok_or_else(|| pyo3::exceptions::PyRuntimeError::new_err("the sink is finished"))?;
+        py.detach(|| tx.send((file, html)))
+            .map_err(|_| pyo3::exceptions::PyRuntimeError::new_err("the page sink has stopped"))
+    }
+
+    /// Wait for the pages to be written: for each, in the order given, its scan as
+    /// `scan_html` returns it, or `None` where the scan is left to Python.
+    fn finish(&mut self, py: Python<'_>) -> PyResult<Vec<Option<ScanTuple>>> {
+        self.tx = None;
+        let Some(worker) = self.worker.take() else { return Ok(Vec::new()) };
+        let sunk = py
+            .detach(|| worker.join())
+            .map_err(|_| pyo3::exceptions::PyRuntimeError::new_err("the page sink failed"))?;
+        sunk.into_iter()
+            .map(|s| match s {
+                Sunk::Scan(sc) => scan_to_py(py, *sc).map(Some),
+                Sunk::Python => Ok(None),
+                Sunk::Failed(e) => Err(pyo3::exceptions::PyOSError::new_err(e)),
+            })
+            .collect()
+    }
+}
