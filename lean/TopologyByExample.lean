@@ -1038,6 +1038,8 @@ public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.AbelianClopens
+public import TopologyByExample.Theorems.AdaptiveSelections
+public import TopologyByExample.Theorems.AdaptiveTargetCovers
 public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.AlphaNetworkLimits
 public import TopologyByExample.Theorems.BaireNetwork
@@ -1076,6 +1078,7 @@ public import TopologyByExample.Theorems.CutPointRegular
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
 public import TopologyByExample.Theorems.DiagonalFiniteStars
+public import TopologyByExample.Theorems.DispersionCardinality
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteDenseCovers
@@ -2015,6 +2018,7 @@ public import TopologyByExample.Theorems.SumRigidSeparation
 public import TopologyByExample.Theorems.RadialSplicing
 public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.RelativeCompactTraces
+public import TopologyByExample.Theorems.RothbergerCompression
 public import TopologyByExample.Theorems.SequentialOrbitCodes
 public import TopologyByExample.Theorems.SingleCompactChoices
 public import TopologyByExample.Theorems.SpreadExteriorDensity
