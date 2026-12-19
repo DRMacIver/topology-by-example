@@ -830,7 +830,6 @@ public import TopologyByExample.Spaces.RigidSlots
 public import TopologyByExample.Spaces.RigidSlots.Compact
 public import TopologyByExample.Spaces.RigidSlots.Family
 public import TopologyByExample.Theorems.CofiniteTopologyHomeomorphisms
-public import TopologyByExample.Theorems.HomeomorphismGroupCutPoint
 public import TopologyByExample.Theorems.HomeomorphismGroupNonHausdorff
 public import TopologyByExample.Theorems.HomeomorphismGroupSums
 public import TopologyByExample.Theorems.HomeomorphismGroupSums.Records

@@ -2353,9 +2353,7 @@ remaining separable question.
   separable spaces are not countable dense homogeneous; their unconditional `Nonempty` instances.
 - `Theorems/HomeomorphismGroupNonHausdorff.lean`: a homogeneous, strongly locally homogeneous
   non-Hausdorff space is bihomogeneous, strongly 2-homogeneous when connected, and lacks the fixed
-  point property when disconnected. `Theorems/HomeomorphismGroupCutPoint.lean`: a connected `T₁`
-  strongly locally homogeneous space with torsion homeomorphism group is not a cut-point space and is
-  strongly 2-homogeneous.
+  point property when disconnected.
 - `Theorems/InfinitePermutation.lean`: a permutation of infinite order on an infinite type.
 - `Cardinals/FiniteProfileCopies.lean`: the finite cardinal profiles of two copies of the four-point
   crown and of the open extension of a point.
