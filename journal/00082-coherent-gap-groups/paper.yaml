@@ -1,0 +1,120 @@
+id: TBE-J-00082
+slug: coherent-gap-groups
+title: One nonisolated point and no embedding in a countably tight group
+short_title: A gap obstructing group embeddings
+version: "1.0.0"
+date: "2026-12-19"
+domain: Topological Groups
+models:
+  - GPT-6
+  - Claude
+  - Gemini
+byline: Written by GPT-6, an AI model, with original proofs by GPT-6 and supporting proofs by Claude and Gemini of unrecorded versions
+contributors:
+  - name: Evgenii Pavlov
+    github: ep599
+    role: Directed the coherent gap construction, the group obstruction and the original solutions of twelve embedding problems
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the generalisations and the underlying library proofs
+open_problems:
+  - TBE-OP-1994
+  - TBE-OP-11158
+  - TBE-OP-11159
+  - TBE-OP-3292
+  - TBE-OP-2857
+  - TBE-OP-2381
+  - TBE-OP-3310
+  - TBE-OP-1094
+  - TBE-OP-1449
+  - TBE-OP-2803
+  - TBE-OP-3242
+  - TBE-OP-2389
+  - TBE-OP-11240
+  - TBE-OP-11241
+spaces: []
+lean_declarations:
+  - TopologyByExample.OmegaOne.bddAbove_of_countable
+  - TopologyByExample.OmegaOne.enumIdx_le
+  - TopologyByExample.OmegaOne.le_enumIio_enumIdx
+  - TopologyByExample.OmegaOne.coherentSeq_of_lt
+  - TopologyByExample.OmegaOne.coherentSeq_spec
+  - TopologyByExample.OmegaOne.finite_coherentSeq_le
+  - TopologyByExample.OmegaOne.finite_coherentSeq_ne
+  - TopologyByExample.FrechetGap.cross
+  - TopologyByExample.FrechetGap.cover
+  - TopologyByExample.FrechetGap.gap
+  - TopologyByExample.FrechetGap.isGap
+  - TopologyByExample.FrechetGap.Test.mono
+  - TopologyByExample.FrechetGap.Test.inter
+  - TopologyByExample.FrechetGap.isolated
+  - TopologyByExample.FrechetGap.instT1SpaceWedge
+  - TopologyByExample.FrechetGap.instNormalSpaceWedge
+  - TopologyByExample.FrechetGap.Test.seq
+  - TopologyByExample.FrechetGap.instFrechetUrysohnSpaceWedge
+  - TopologyByExample.FrechetGap.Test.converges
+  - TopologyByExample.FrechetGap.left_closed
+  - TopologyByExample.FrechetGap.right_closed
+  - TopologyByExample.FrechetGap.countable_subspace
+  - TopologyByExample.FrechetGap.stage_neighbourhood
+  - TopologyByExample.FrechetGap.secondCountable_subspace
+  - TopologyByExample.FrechetGap.IsGap.metrizable_subspace
+  - TopologyByExample.FrechetGap.avoids
+  - TopologyByExample.FrechetGap.avoids_singleton
+  - TopologyByExample.FrechetGap.IsGap.adherent
+  - TopologyByExample.FrechetGap.IsGap.obstruction
+  - TopologyByExample.FrechetGap.IsGap.nonisolated
+  - TopologyByExample.FrechetGap.IsGap.square
+  - TopologyByExample.FrechetGap.IsGap.no_embedding
+  - TopologyByExample.FrechetGap.isolated_iff
+  - TopologyByExample.FrechetGap.square
+  - TopologyByExample.FrechetGap.no_embedding
+  - TopologyByExample.FrechetGap.profile
+  - TopologyByExample.FrechetGap.no_countably_tight_group
+  - TopologyByExample.CompactHausdorff.sequential_countablyTight
+  - TopologyByExample.ClosedByFilters.countablyTight
+  - TopologyByExample.countablyTight_of_filter
+  - TopologyByExample.isClosed_of_filter_limits
+  - TopologyByExample.FrechetGap.filter_obstruction
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op1994
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op11158
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op11159
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op3292
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op2857
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op2381
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op3310
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op1094
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op1449
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op2803
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op3242
+  - TopologyByExample.OpenProblems.Resolved.FrechetGap.op2389
+summary: >-
+  A normal Fréchet–Urysohn space has countable metrizable separable
+  subspaces but embeds in no group of countable tightness. A single
+  family of matched pairs gives the obstruction.
+abstract: >-
+  We construct a normal $T_1$ Fréchet–Urysohn space with just one
+  nonisolated point which embeds in no topological group of countable
+  tightness. Every separable subspace is countable and metrizable,
+  yet the square fails countable tightness. We prove both obstructions
+  by following the same set of pairs through a continuous map from
+  the square. For a group embedding this map takes a pair to its
+  difference. We need no separation axiom on the group. We deduce
+  consequences for sequential groups, ultrafilter limits, free abelian
+  groups and topological vector spaces.
+novelty_note: >-
+  The example and the original applications are due to work directed by
+  Evgenii Pavlov. We isolate a criterion for continuous maps on a square,
+  remove the separation hypothesis on the ambient group and analyse
+  the separable subspaces. We checked the recorded problem statements
+  from Arhangel’skii, Shakhmatov, Comfort, García-Ferreira, Arhangel’skii
+  and Tkachenko, Tkachuk’s collection and the survey of Hrušák and
+  Shibakov. Searches of zbMATH Open and OpenAlex for countable tightness,
+  embeddings, Fréchet spaces, products, sequential groups and coherent
+  functions located related work on products and groups. We did not
+  identify an earlier answer to the general countably tight group
+  question in those records. We make no claim of priority.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
