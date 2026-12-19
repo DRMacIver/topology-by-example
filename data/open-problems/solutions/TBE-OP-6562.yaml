@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6562
+resolution: proved
+date: "2026-12-18"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.MarkerTreeProfiles.op6562"
+notes: >-
+  The rigid marked railway tree over the discrete space of natural numbers is Polish, has a dispersion point, is rigid and has dimension at most one. Every continuous self-map moving the dispersion point is constant on each copy of the complete Erdős dispersion space through that point (the argument of Abry, Dijkstra and van Mill for that space, already in the library), and these copies are dense in the tree, so every self-map has a fixed point. The remaining clauses follow from the dispersion point and from every homeomorphism fixing it.
+points: 60

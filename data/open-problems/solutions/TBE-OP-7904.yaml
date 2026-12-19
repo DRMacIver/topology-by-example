@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7904
+resolution: proved
+date: "2026-12-18"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.MarkerTreeProfiles.op7904"
+notes: >-
+  The rigid marked railway tree over the natural numbers has a dispersion point and is rigid. It contains a closed copy of the natural numbers, so it is not compact, and a pseudocompact paracompact Hausdorff space is compact.
+points: 10
