@@ -50,5 +50,19 @@ contributes to these reductions.
 
 This removes 1.6878% of the ZFC bound, leaving 5,551,710,160,124,108,197.
 
+## Rank 73
+
+Every [σ-compact pseudoradial space is compactly coherent](../../content/theorems/pseudoradial-sigma-compact-implies-k1-space.md).
+A transfinite sequence witnessing failure of compact coherence would
+eventually avoid every compact set. A countable compact exhaustion
+would give it a cofinal subsequence indexed by the natural numbers,
+whose range with its limit is itself compact.
+
+Using the same counting procedure after rank 21 gives 154,549,703,820,688,684
+further ZFC rows removed (2.7838% of the remainder), leaving
+5,397,160,456,303,419,513. With the conditional clauses the further reduction
+is 59,698,738,007,554,348 rows. The counts for rank 73 alone on `ecad5720a`
+are identical, so the two checkpoints have disjoint effects.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

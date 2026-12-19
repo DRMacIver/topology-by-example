@@ -2580,6 +2580,7 @@ public import TopologyByExample.Theorems.PseudocompactMeta
 public import TopologyByExample.Theorems.PseudonormalCurves
 public import TopologyByExample.Theorems.PseudonormalPaths
 public import TopologyByExample.Theorems.PseudonormalR0
+public import TopologyByExample.Theorems.PseudoradialCompact
 public import TopologyByExample.Theorems.PseudoradialSequences
 public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedLoops
