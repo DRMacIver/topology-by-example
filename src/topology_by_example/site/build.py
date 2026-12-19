@@ -957,7 +957,7 @@ class Site:
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_memos",
-                  "_view_strings", "_view_strings_sent"):
+                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends"):
             state.pop(k, None)
         return state
 
@@ -2043,81 +2043,6 @@ class Site:
             return Markup("")
         return Markup(' <span class="witness-only">(shown for this example only)</span>')
 
-    def row_table_rows(self, sid: str) -> Markup:
-        """The rows of the table of a space's properties (``_space_body.html``): each property
-        (linked to its proof on the page), its value, and how it is known, as the ``how`` macro
-        puts it. Made here, not in the template, for a page has a row for every property."""
-        prefix = f"m-{sid}-p-" if self.is_member(sid) else "p-"
-        cells, name, value_html, how_text = self.cell, self.name, self.value_html, self.how_text
-        out = []
-        for p in self.property_order:
-            cell = cells[(sid, p)]
-            at = escape(prefix + p)
-            how = how_text(cell, True)
-            if cell.derivation is None and cell.value != "independent" and not cell.explained:
-                known = how
-            else:
-                known = f'<a href="#{at}">{how}</a>'
-                if not cell.explained:
-                    known += str(self.draft_html(cell.status))
-            out.append(f'      <tr><th scope="row"><a href="#{at}">{name("property", p)}</a></th>\n'
-                       f'      <td>{value_html(cell.value)}</td>\n'
-                       f'      <td>{known}\n{self.witness_only_html(cell)}</td></tr>\n')
-        return Markup("".join(out))
-
-    def cell_section_open(self, sid: str, cell: Cell, root: str, h: str) -> Markup:
-        """The start of a value's section among a space's proofs (``_space_body.html``): its
-        heading (element ``h``), inside the summary of a disclosure for a known value."""
-        at = escape(self.anchor(sid, "p-" + cell.property))
-        known = cell.value != "unknown"
-        return Markup(
-            f'  <section class="cell-detail" id="{at}" aria-labelledby="{at}-h">\n'
-            + ('<details class="derivation"><summary>' if known else "")
-            + f'    <{h} id="{at}-h">{self.link("property", cell.property, root)}: {self.value_html(cell.value)} '
-              f'{self.draft_html(cell.status)}{self.witness_only_html(cell)}</{h}>\n'
-            + ("</summary>" if known else ""))
-
-    def derived_step_html(self, sid: str, cell: Cell, root: str) -> Markup:
-        """The last step of a derived value on its space's page: the theorem, the side conditions
-        it needs and its premises, each with how it is known."""
-        d = cell.derivation
-        t = self.c.theorems[d.theorem]
-        out = [f'      <p class="how">Follows from the theorem “{self.link("theorem", t.id, root)}”'
-               f'{self.draft_html(t.status)}, applied to:</p>\n      <ul class="premises">\n']
-        for subj, cid in self.step_conditions(cell):
-            who = "this space" if subj == sid else self.arg_subject_link(subj, root)
-            how = ("proved directly" if self.condition_recorded(subj, cid)
-                   else "proved for the family" if self.condition_from_family(subj, cid) else "by its construction")
-            out.append(f'        <li>{self.condition_html(subj, cid, who)} '
-                       f'{self.draft_html(self.condition_status(subj, cid))} <span class="muted">({how})</span></li>\n')
-        for subj, q, val in dict.fromkeys(d.premises):
-            pc = self.cell[(subj, q)]
-            if subj == sid:
-                literal = (f'<a href="#{escape(self.anchor(sid, "p-" + q))}">'
-                           f'{self.predicate(q, val, subject="this space")}</a>')
-            else:
-                literal = (f'{self.arg_subject_link(subj, root)} '
-                           f'<a href="{escape(root + self.href("space", subj, "p-" + q))}">'
-                           f'{self.predicate(q, val, subject="")}</a>')
-            out.append(f'        <li>{literal} {self.draft_html(pc.status)} '
-                       f'<span class="muted">({self.how_text(pc)})</span></li>\n')
-        out.append("      </ul>\n")
-        return Markup("".join(out))
-
-    def cell_plain_html(self, sid: str, cell: Cell, root: str, h: str) -> Markup:
-        """The whole section of a value among a space's proofs (``_space_body.html``) where the
-        value has no recorded proof and no case: unknown, or the last step of its derivation.
-        Made here, not in the template, for most of the sections of most pages are these."""
-        d = cell.derivation
-        if d is not None:
-            body = self.derived_step_html(sid, cell, root)
-        elif cell.explained:
-            body = f'      <p class="how">An open question, asked in “{self.link("problem", cell.problem, root)}”.</p>\n'
-        else:
-            body = '      <p class="how">Currently unknown here. No verified value is recorded.</p>\n'
-        return Markup(f'{self.cell_section_open(sid, cell, root, h)}{body}'
-                      + ("</details>" if cell.value != "unknown" else "") + "  </section>\n")
-
     def theorems_by_operator(self, theorems: Iterable[Theorem]) -> list[tuple[str, list[Theorem]]]:
         """The theorems about each construction, in the order given, the constructions in the
         order of their ids (``theorem_groups`` in ``_macros.html``): one pass over the theorems,
@@ -2127,21 +2052,6 @@ class Site:
             if t.operator is not None:
                 groups.setdefault(t.operator, []).append(t)
         return [(oid, groups[oid]) for oid in sorted(self.c.operators) if oid in groups]
-
-    def facts_list_html(self, sid: str, cells: list[Cell], root: str) -> Markup:
-        """The items of the list of a space's facts (``_space_body.html``): what the space is,
-        linked to the property, and how that is known, linked to the proof on the page."""
-        predicate, how_text, draft, witness, anchor = (
-            self.predicate, self.how_text, self.draft_html, self.witness_only_html, self.anchor)
-        out = []
-        for cell in cells:
-            p, value = cell.property, cell.value
-            what = (f'Whether {predicate(p, True, subject="it", root=root)}' if value == "unknown"
-                    else str(predicate(p, value != "false", root=root, initial=True)))
-            out.append(f'    <li>{what}{" (independent of ZFC)" if value == "independent" else ""} — '
-                       f'<a href="#{escape(anchor(sid, "p-" + p))}">{escape(how_text(cell))}</a>'
-                       f'{draft(cell.status)}{witness(cell)}</li>\n')
-        return Markup("".join(out))
 
     def derived_uses_html(self, cells: list[Cell], root: str) -> Markup:
         """The items of a theorem page's list of the values it gives (``theorem.html``): the
@@ -4405,11 +4315,24 @@ class Site:
                 by_space.setdefault(sid, []).append((x, used))
         return by_space
 
+    @functools.cached_property
+    def _space_uses_index(self) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+        """For each space, the studies it is a basic example of and the listed spaces built from
+        it, each in the order the site lists them."""
+        slices: dict[str, list[str]] = {}
+        for x in sorted(self.c.slices):
+            for sid in dict.fromkeys(self.c.slices[x].base_spaces):
+                slices.setdefault(sid, []).append(x)
+        built: dict[str, list[str]] = {}
+        for s in self.space_order:
+            for sid in dict.fromkeys(self.c.spaces[s].args):
+                built.setdefault(sid, []).append(s)
+        return slices, built
+
     def space_uses(self, sid: str) -> dict:
-        slices = [x for x in sorted(self.c.slices) if sid in self.c.slices[x].base_spaces]
-        built = [s for s in self.space_order if sid in self.c.spaces[s].args]
+        slices, built = self._space_uses_index
         examples = self._space_examples_index.get(sid, [])
-        return {"slices": slices, "built": built, "examples": examples}
+        return {"slices": list(slices.get(sid, ())), "built": list(built.get(sid, ())), "examples": examples}
 
     # ----- navigation, the front page, and leading on from a page
 
@@ -4571,6 +4494,11 @@ class Site:
         near = _query.near_rows(rows, SIMILAR_MAX_DIFF)
         return {s: [(j, order[j]) for j, _ in near[i]] for i, s in enumerate(order) if rows[i] is not None}
 
+    @_memo
+    def _main_values(self, sid: str) -> tuple[str, ...]:
+        """A space's values of the main properties, in their order."""
+        return tuple([self.cell[(sid, p)].value for p in self.property_order])
+
     def similar_spaces(self, sid: str) -> list[tuple[str, list[tuple[str, str]]]]:
         """The spaces most like ``sid``: those whose values of the main properties differ from its
         values in at most ``SIMILAR_MAX_DIFF`` properties, fewest differences first (then in the
@@ -4578,7 +4506,8 @@ class Site:
         with the differences, as (property,
         the other space's value)."""
         props = self.property_order
-        mine = [self.cell[(sid, p)].value for p in props]
+        row = self._main_values
+        mine = row(sid)
         if "unknown" in mine:
             return []
         out = []
@@ -4589,9 +4518,10 @@ class Site:
         for i, o in near:
             if o == sid or o in siblings:
                 continue
-            if any(self.cell[(o, p)].value == "unknown" for p in props):
+            theirs = row(o)
+            if "unknown" in theirs:
                 continue
-            diff = [(p, self.cell[(o, p)].value) for p, m in zip(props, mine) if self.cell[(o, p)].value != m]
+            diff = [(p, v) for p, v, m in zip(props, theirs, mine) if v != m]
             if len(diff) <= SIMILAR_MAX_DIFF:
                 out.append((len(diff), i, o, diff))
         out.sort(key=lambda x: (x[0], x[1]))
@@ -6047,6 +5977,9 @@ class Site:
                 if kind == "theorem":
                     specs.append((self.page_path(kind, rid), tmpl, functools.partial(self._theorem_args, rid)))
                     continue
+                if kind == "space":
+                    specs.append((self.page_path(kind, rid), tmpl, functools.partial(self._space_args, rid)))
+                    continue
                 specs.append((self.page_path(kind, rid), tmpl, functools.partial(dict, rid=rid, rec=table[rid])))
         if self.journal_papers:
             specs.append(("journal/index.html", "list_journal.html", dict))
@@ -6097,6 +6030,15 @@ class Site:
     def _theorem_args(self, rid: str) -> dict[str, Any]:
         root = "../" * self.page_path("theorem", rid).count("/")
         return {"view": views.theorem_view(self, rid, root)}
+
+    def _space_args(self, rid: str) -> dict[str, Any]:
+        root = "../" * self.page_path("space", rid).count("/")
+        return {"v": views.space_view(self, rid, root)}
+
+    def space_view(self, sid: str, root: str) -> dict[str, Any]:
+        """The view of a space's page, or of a member's section of its family's page
+        (``_space_body.html``)."""
+        return views.space_view(self, sid, root)
 
     @property
     def view_strings(self) -> views.StringTable:

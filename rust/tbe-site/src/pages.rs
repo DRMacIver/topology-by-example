@@ -23,7 +23,8 @@ use crate::{Host, RenderError};
 /// The key of a one-entry object that stands for markup (a `Markup` of the builder).
 pub const HTML_KEY: &str = "\u{1}h";
 /// The key of a one-entry object that stands for markup made of the view strings with the
-/// given numbers (`Renderer::add_strings`), joined: the long lists of a page.
+/// given numbers (`Renderer::add_strings`) and of the strings given as themselves, joined: the
+/// long lists of a page.
 pub const PIECES_KEY: &str = "\u{1}c";
 
 #[derive(Deserialize)]
@@ -77,9 +78,15 @@ pub fn value(v: &serde_json::Value, strings: &[String]) -> Value {
                     return Value::from_safe_string(h.clone());
                 }
                 if let Some(J::Array(ids)) = m.get(PIECES_KEY) {
-                    // (a number that is not a string's gives nothing: the builder made them)
-                    let pieces = || ids.iter().filter_map(|i| strings.get(i.as_u64()? as usize));
-                    let mut html = String::with_capacity(pieces().map(|s| s.len()).sum());
+                    // a number is a view string's (one that is not gives nothing: the builder
+                    // made them); a string is the page's own
+                    let pieces = || {
+                        ids.iter().filter_map(|i| match i {
+                            J::String(s) => Some(s.as_str()),
+                            _ => strings.get(i.as_u64()? as usize).map(String::as_str),
+                        })
+                    };
+                    let mut html = String::with_capacity(pieces().map(str::len).sum());
                     pieces().for_each(|s| html.push_str(s));
                     return Value::from_safe_string(html);
                 }

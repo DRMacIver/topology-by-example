@@ -86,19 +86,20 @@ def catalogue_problem_view(site: Site, p: OpenProblemEntry, root: str) -> dict[s
 
 
 class Pieces:
-    """Markup that is a run of strings of a view's string table (:class:`StringTable`), as their
-    numbers: the long lists of a page, whose items are few strings in many arrangements. Jinja
-    prints it joined; the native renderer is given the numbers and joins them itself."""
+    """Markup that is a run of strings: those of a view's string table (:class:`StringTable`), as
+    their numbers, and strings of its own, as themselves. The long lists of a page are few strings
+    in many arrangements. Jinja prints it joined; the native renderer is given the numbers (and
+    the page's own strings) and joins them itself."""
 
     __slots__ = ("table", "ids")
 
-    def __init__(self, table: StringTable, ids: list[int]) -> None:
+    def __init__(self, table: StringTable, ids: list[int | str]) -> None:
         self.table = table
         self.ids = ids
 
     def __html__(self) -> str:
         strings = self.table.strings
-        return "".join([strings[i] for i in self.ids])
+        return "".join([x if type(x) is str else strings[x] for x in self.ids])
 
     def __bool__(self) -> bool:
         return bool(self.ids)
@@ -119,6 +120,14 @@ class StringTable:
         if n is None:
             n = self.numbers[key] = len(self.strings)
             self.strings.append(str(make()))
+        return n
+
+    def add(self, key: Any, string: Any) -> int:
+        """The number of a new string, known by ``key`` from now on (for a caller that has looked
+        ``key`` up in :attr:`numbers` itself: the long loops, which make no function for each
+        string they ask for)."""
+        n = self.numbers[key] = len(self.strings)
+        self.strings.append(str(string))
         return n
 
 
@@ -164,14 +173,8 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
                                   f"{study.total} combinations of its properties."))
         impossible.append({"slice": link("slice", sid, root), "entries": entries})
 
-    witnessed = []
-    for sid, occurring in uses["witnessed"]:
-        base = f"{escape(root + href('slice', sid))}#c-{escape(sid)}-"
-        expr_text = site.expr_text
-        ids = [number(("witnessed", sid, base, o.rv.row),
-                      lambda o=o: f'<li><a href="{base}{o.rv.row}">{expr_text(o.expression)}</a></li>')
-               for o in occurring]
-        witnessed.append({"slice": link("slice", sid, root), "count": len(occurring), "examples": Pieces(table, ids)})
+    witnessed = [{"slice": link("slice", sid, root), "count": len(occurring),
+                  "examples": _example_pieces(site, sid, root, occurring)} for sid, occurring in uses["witnessed"]]
 
     derived = None
     if uses["derived"]:
@@ -208,3 +211,355 @@ def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
         "cited": cited,
         "references": [site.reference_html(r, root) for r in site.references(t)],
     }
+
+
+# ----- the page of a space (``space.html``), and a member's section of its family's page
+
+def macros(site: Site, template: str, root: str) -> Any:
+    """The macros of ``template`` for a page at depth ``root``, to call from here: a fragment a
+    view holds as markup is made by the macro that would have made it in the page."""
+    held = site.__dict__.setdefault("_view_macros", {})
+    module = held.get((template, root))
+    if module is None:
+        module = held[template, root] = site.env.get_template(template).make_module({"site": site, "root": root})
+    return module
+
+
+def _example_pieces(site: Site, sid: str, root: str, occurring: Any) -> Pieces:
+    """The items of a list of the examples of the study ``sid``, each linked to its place on the
+    study's page."""
+    table = site.view_strings
+    number, expr_text = table.number, site.expr_text
+    base = f"{escape(root + site.href('slice', sid))}#c-{escape(sid)}-"
+    return Pieces(table, [number(("witnessed", sid, base, o.rv.row),
+                                 lambda o=o: f'<li><a href="{base}{o.rv.row}">{expr_text(o.expression)}</a></li>')
+                          for o in occurring])
+
+
+def _proof_references(site: Site, rec: Any, root: str) -> str:
+    """A proof's own references, shown with the proof."""
+    refs = site.references(rec)
+    if not refs:
+        return ""
+    items = "".join(f"<li>{site.reference_html(r, root)}</li>" for r in refs)
+    return f'<div class="proof-refs"><p class="refs-label">References</p>\n<ul class="refs">{items}</ul></div>\n'
+
+
+class _SpaceCells:
+    """The parts of a space's page that have an item for every property: the rows of the table of
+    its properties, its facts and the sections of its proofs, as the numbers of strings of the
+    view strings. A string is known by everything it is made from, so that the pages of the
+    spaces share them (a row "compact: true, because it is finite" is one string, whichever the
+    space)."""
+
+    def __init__(self, site: Site, sid: str, root: str) -> None:
+        self.site, self.sid, self.root = site, sid, root
+        sp = site.c.spaces[sid]
+        self.sp = sp
+        self.member = sp.family is not None
+        #: what the ids of the sections of the page start with (``Site.anchor``)
+        self.a = f"m-{sid}-" if self.member else ""
+        self.h = "h4" if self.member else "h3"
+        self.table = site.view_strings
+        self.drafts = bool(site.drafts)
+
+    def rows(self) -> Pieces:
+        """The rows of the table of the space's properties: each property (linked to its proof on
+        the page), its value, and how it is known."""
+        site, sid, a, drafts = self.site, self.sid, self.a, self.drafts
+        cells, reason, how_word = site.cell, site.reason, site.how_word
+        numbers, add = self.table.numbers, self.table.add
+        get = numbers.get
+        ids = []
+        for p in site.property_order:
+            cell = cells[(sid, p)]
+            how = reason(cell)
+            if how is None:
+                how = how_word(cell)
+            key = ("row", a, p, cell.value, how, cell.derivation is None, cell.problem is not None and cell.explained,
+                   drafts and cell.status != "lean", cell.witness_only)
+            n = get(key)
+            if n is None:
+                n = add(key, self._row(cell))
+            ids.append(n)
+        return Pieces(self.table, ids)
+
+    def _row(self, cell: Any) -> str:
+        site = self.site
+        at = escape(f"{self.a}p-{cell.property}")
+        how = site.how_text(cell, True)
+        if cell.derivation is None and cell.value != "independent" and not cell.explained:
+            known = how
+        else:
+            known = f'<a href="#{at}">{how}</a>'
+            if not cell.explained:
+                known += str(site.draft_html(cell.status))
+        return (f'      <tr><th scope="row"><a href="#{at}">{site.name("property", cell.property)}</a></th>\n'
+                f'      <td>{site.value_html(cell.value)}</td>\n'
+                f'      <td>{known}\n{site.witness_only_html(cell)}</td></tr>\n')
+
+    def facts(self, cells: list) -> Pieces:
+        """The items of the list of the space's facts: what the space is, linked to the property,
+        and how that is known, linked to the proof on the page."""
+        site, a, root, drafts = self.site, self.a, self.root, self.drafts
+        reason, how_word = site.reason, site.how_word
+        get, add = self.table.numbers.get, self.table.add
+        ids = []
+        for cell in cells:
+            how = reason(cell)
+            if how is None:
+                how = how_word(cell)
+            key = ("fact", a, root, cell.property, cell.value, how, drafts and cell.status != "lean", cell.witness_only)
+            n = get(key)
+            if n is None:
+                n = add(key, self._fact(cell))
+            ids.append(n)
+        return Pieces(self.table, ids)
+
+    def _fact(self, cell: Any) -> str:
+        site, root = self.site, self.root
+        p, value = cell.property, cell.value
+        what = (f'Whether {site.predicate(p, True, subject="it", root=root)}' if value == "unknown"
+                else str(site.predicate(p, value != "false", root=root, initial=True)))
+        return (f'    <li>{what}{" (independent of ZFC)" if value == "independent" else ""} — '
+                f'<a href="#{escape(f"{self.a}p-{p}")}">{escape(site.how_text(cell))}</a>'
+                f'{site.draft_html(cell.status)}{site.witness_only_html(cell)}</li>\n')
+
+    def _open(self, cell: Any) -> int:
+        """The start of a value's section among the proofs: its heading, inside the summary of a
+        disclosure for a known value."""
+        key = ("open", self.a, self.root, cell.property, cell.value, self.drafts and cell.status != "lean",
+               cell.witness_only)
+        n = self.table.numbers.get(key)
+        if n is None:
+            site, h = self.site, self.h
+            at = escape(f"{self.a}p-{cell.property}")
+            known = cell.value != "unknown"
+            n = self.table.add(key, (
+                f'  <section class="cell-detail" id="{at}" aria-labelledby="{at}-h">\n'
+                + ('<details class="derivation"><summary>' if known else "")
+                + f'    <{h} id="{at}-h">{site.link("property", cell.property, self.root)}: '
+                  f'{site.value_html(cell.value)} {site.draft_html(cell.status)}{site.witness_only_html(cell)}</{h}>\n'
+                + ("</summary>" if known else "")))
+        return n
+
+    def _step(self, cell: Any, ids: list) -> None:
+        """The last step of a derived value: the theorem, the side conditions it needs and its
+        premises, each with how it is known."""
+        site, sid, a, root, drafts = self.site, self.sid, self.a, self.root, self.drafts
+        get, add = self.table.numbers.get, self.table.add
+        reason, how_word, cells = site.reason, site.how_word, site.cell
+        d = cell.derivation
+        key = ("step", d.theorem, root)
+        n = get(key)
+        if n is None:
+            t = site.c.theorems[d.theorem]
+            n = add(key, f'      <p class="how">Follows from the theorem “{site.link("theorem", t.id, root)}”'
+                         f'{site.draft_html(t.status)}, applied to:</p>\n      <ul class="premises">\n')
+        ids.append(n)
+        for subj, cid in site.step_conditions(cell):
+            how = ("proved directly" if site.condition_recorded(subj, cid)
+                   else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
+            status = site.condition_status(subj, cid) if drafts else "lean"
+            key = ("condition", None if subj == sid else subj, cid, root, how, status != "lean")
+            n = get(key)
+            if n is None:
+                who = "this space" if subj == sid else site.arg_subject_link(subj, root)
+                n = add(key, f'        <li>{site.condition_html(subj, cid, who)} '
+                             f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
+            ids.append(n)
+        for subj, q, val in dict.fromkeys(d.premises):
+            pc = cells[(subj, q)]
+            how = reason(pc)
+            if how is None:
+                how = how_word(pc)
+            key = ("premise", a if subj == sid else None, None if subj == sid else subj, q, val, root,
+                   drafts and pc.status != "lean", how)
+            n = get(key)
+            if n is None:
+                if subj == sid:
+                    literal = (f'<a href="#{escape(f"{a}p-{q}")}">'
+                               f'{site.predicate(q, val, subject="this space")}</a>')
+                else:
+                    literal = (f'{site.arg_subject_link(subj, root)} '
+                               f'<a href="{escape(root + site.href("space", subj, "p-" + q))}">'
+                               f'{site.predicate(q, val, subject="")}</a>')
+                n = add(key, f'        <li>{literal} {site.draft_html(pc.status)} '
+                             f'<span class="muted">({site.how_text(pc)})</span></li>\n')
+            ids.append(n)
+
+    def _cases(self, cell: Any, v: Any) -> str:
+        """The cases of a value that is independent of ZFC: recorded (``v``), or derived."""
+        site, sid, root, p = self.site, self.sid, self.root, cell.property
+        axiom, draft = site.axiom_literal_html, site.draft_html
+        out = ['      <p class="how">Independent of ZFC. Its value in each case:</p>\n      <ul class="cases">']
+
+        def case(cs: Any, kind: str, case_id: str) -> str:
+            lean = f" {site.see_lean(kind, case_id, root)}" if site.lean_href(kind, case_id, root) else ""
+            return (f'<li>{site.value_html("true" if cs.value else "false")} assuming '
+                    f'{" and ".join([str(axiom(x, root)) for x in cs.axioms])}{draft(cs.status)}{lean}')
+
+        if cell.value == "independent" and v:
+            for k, cs in enumerate(v.cases, start=1):
+                out.append(f'{case(cs, "case", f"{sid}/{p}/{k}")}</li>')
+        else:
+            for cs in cell.cases:
+                out.append(f'        {case(cs, "derived-case", f"{sid}/{p}/{cs.axioms[0]}")}'
+                           f'          <div class="conditional-proof">'
+                           f'{site.conditional_proof_html(sid, p, cs.axioms, root)}</div>\n        </li>')
+        out.append("</ul>\n")
+        return "".join(out)
+
+    def proofs(self) -> Pieces:
+        """The sections of the space's proofs: one for each property of the table, then one for
+        each fact shown."""
+        site, sid, root, sp = self.site, self.sid, self.root, self.sp
+        values = sp.values
+        shift = 3 if self.member else 2
+        get, add = self.table.numbers.get, self.table.add
+        closed, known, unknown = (
+            self.table.number(("end", x), lambda x=x: x)
+            for x in ("      </ul>\n</details>  </section>\n", "</details>  </section>\n", "  </section>\n"))
+        ids: list = []
+        for cell in site.cells_for_space(sid) + site.shown_facts[sid]:
+            p = cell.property
+            v = values.get(p)
+            d = cell.derivation
+            ids.append(self._open(cell))
+            if not v and not cell.cases and d is not None and not d.asserted and cell.value != "unknown":
+                # most sections of most pages: the last step of a derivation, with no recorded proof
+                self._step(cell, ids)
+                ids.append(closed)
+                continue
+            if (cell.value == "independent" and v) or cell.cases:
+                ids.append(self._cases(cell, v))
+            elif d is None:
+                key = ("unknown", cell.problem if cell.explained else None, root)
+                n = get(key)
+                if n is None:
+                    n = add(key, '      <p class="how">' + (
+                        f'An open question, asked in “{site.link("problem", cell.problem, root)}”.' if cell.explained
+                        else "Currently unknown here. No verified value is recorded.") + "</p>\n")
+                ids.append(n)
+            elif d.asserted:
+                lean = (f' {site.see_lean("value", f"{sid}/{p}", root)}' if site.lean_href("value", f"{sid}/{p}", root)
+                        else "")
+                if d.family:
+                    fv = site.family_of_value(d.family)
+                    when = f" when {site.when_html(fv.family, fv.when)}" if fv.when else ""
+                    target = site.href("family", fv.family, site.family_value_anchor(fv.id))
+                    ids.append(f'      <p class="how">Proved for every space of the family{when}: '
+                               f'<a href="{escape(root)}{escape(target)}">the proof</a>.{lean}</p>\n')
+                else:
+                    ids.append(f'      <p class="how">{escape(site.how_word(cell))} for this space.{lean}</p>\n')
+            else:
+                self._step(cell, ids)
+                ids.append("      </ul>\n")
+            if v:
+                ids.append(f'      <div class="prose">{site.body(v.body, v.path, root, shift=shift)}</div>\n'
+                           f'      {_proof_references(site, v, root)}\n')
+            ids.append(known if cell.value != "unknown" else unknown)
+        return Pieces(self.table, ids)
+
+
+def _cardinals_view(site: Site, sid: str, root: str, member: bool, a: str) -> dict[str, Any]:
+    """A space's cardinal functions (``_cardinal_values.html``)."""
+    ct = site.cardinals
+    table = site.view_strings
+    get, add = table.numbers.get, table.add
+    raw = ct.unfloored.get(sid)
+    t1 = (sid, "t1") in ct.used
+    module = None
+    ids = []
+    for k, value in ct.profiles[sid].values.items():
+        key = ("cardinal", a, root, k, value, raw is not None, raw.values[k] if raw else None, (sid, k) in ct.ch,
+               (sid, k) in ct.witness, bool(value.domain) and t1)
+        n = get(key)
+        if n is None:
+            module = module or macros(site, "_cardinal_macros.html", root)
+            n = add(key, module.value_row(sid, a, k, value, raw))
+        ids.append(n)
+    module = module or macros(site, "_cardinal_macros.html", root)
+    return {"raw": bool(raw), "rows": Pieces(table, ids), "tail": Markup(module.values_tail(sid, member, a, raw))}
+
+
+def space_view(site: Site, sid: str, root: str) -> dict[str, Any]:
+    """The view of a space's page (``space.html``) and, for a member of a family, of its section
+    of the family's page (``_space_body.html``, which both include). What rendering the page
+    records (the links of its prose that lead nowhere) is recorded here, in the page's order."""
+    sp = site.c.spaces[sid]
+    cells = _SpaceCells(site, sid, root)
+    member, a = cells.member, cells.a
+    link, inline, axiom, draft = site.link, site.renderer.inline, site.axiom_literal_html, site.draft_html
+    general = macros(site, "_macros.html", root)
+
+    def see_lean(kind: str, rid: str) -> Markup | None:
+        return site.see_lean(kind, rid, root) if site.lean_href(kind, rid, root) else None
+
+    view: dict[str, Any] = {
+        "title_text": site.plain("space", sid),
+        "name": site.name("space", sid),
+        "member": member,
+        "a": a,
+        "aliases": [inline(x, sid) for x in site.shown_aliases(sp.name, sp.aliases)],
+    }
+    requirements = site.space_requirements(sid)
+    view["facts_dl"] = bool(sp.operator or requirements or member)
+    view["hypothesis"] = site.hypothesis_html(sid, root) if member else None
+    view["witness_only"] = bool(member and site.witness_only_count(sid))
+    view["example"] = inline(sp.example, sid) if member and sp.example else None
+    view["construction"] = (site.construction_html(sp.operator, sp.args, root, initial=True) if sp.operator
+                            else None)
+    view["requirements"] = [axiom(x, root) for x in requirements]
+    view["see_lean"] = see_lean("space", sid)
+    view["contrast"] = ([[site.space_subject_link(o, root), pred] for o, pred in site.member_contrast(sid, root)]
+                        if member else [])
+    view["legend"] = _legend(site, general, member, len(site.members(sp.family)) if member else 2, root)
+    view["rows"] = cells.rows()
+    view["body"] = site.body(sp.body, sp.path, root, shift=(1 if member else 0))
+    view["cardinals"] = _cardinals_view(site, sid, root, member, a) if site.cardinals else None
+    facts = site.listed_facts[sid]
+    view["facts"] = cells.facts(facts) if facts else None
+    view["chars"] = [
+        Markup(f'{sentence} ({link("theorem", tid, root, text="theorem")}'
+               + (f'; {site.see_lean("theorem", tid, root)}' if site.lean_href("theorem", tid, root) else "") + ")")
+        for tid, sentence in site.characterisations_of(sid, root)]
+    results = []
+    for r in sp.results.values():
+        results.append({
+            "a": a + site.result_anchor(r.id),
+            "name": site.result_name(r),
+            "status": draft(r.status),
+            "axioms": [axiom(x, root) for x in r.axioms],
+            "see_lean": see_lean("result", r.key),
+            "body": site.body(r.body, r.path, root, shift=3 if member else 2),
+            "used_in": Markup(general.used_in(site.citations("result", r.key), sid)),
+            "references": Markup(_proof_references(site, r, root)),
+        })
+    view["results"] = results
+    view["proofs"] = cells.proofs()
+    uses = site.space_uses(sid)
+    view["uses"] = None
+    if uses["slices"] or uses["built"] or uses["examples"]:
+        view["uses"] = {
+            "slices": [link("slice", s, root) for s in uses["slices"]],
+            "built": [link("space", b, root) for b in uses["built"]],
+            "examples": [{"part": site.combine_words(x)["part"], "count": len(os), "slice": link("slice", x, root),
+                          "examples": _example_pieces(site, x, root, os)} for x, os in uses["examples"]],
+        }
+    view["similar"] = [Markup(f'{link("space", o, root)}: {site.difference_html(diff, root)}')
+                       for o, diff in site.similar_spaces(sid)]
+    view["siblings"] = bool(member and site.siblings(sid))
+    view["references"] = [site.reference_html(r, root) for r in site.references(sp)]
+    return view
+
+
+def _legend(site: Site, general: Any, family: bool, members: int, root: str) -> Markup:
+    """The legend of a table of values (the macro ``legend``), which is the same on every page of
+    a kind."""
+    held = site.__dict__.setdefault("_view_legends", {})
+    key = (family, members == 1, root)
+    out = held.get(key)
+    if out is None:
+        out = held[key] = Markup(general.legend(family=family, members=members))
+    return out

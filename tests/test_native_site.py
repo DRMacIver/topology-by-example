@@ -272,3 +272,43 @@ def test_extract_math_random(seed):
         want = run(lambda t: render._extract_math(t, "here"), text)
         got = run(lambda t: render._NATIVE_EXTRACT(t, "here", render.SiteError), text)
         assert got == want, text
+
+
+# ----- pages rendered from views
+
+def test_pieces_join_numbered_and_own_strings():
+    from topology_by_example.site.views import Pieces, StringTable
+
+    table = StringTable()
+    a = table.number("a", lambda: "<li>one</li>")
+    assert table.number("a", lambda: "never made") == a
+    b = table.add("b", "<li>two</li>")
+    pieces = Pieces(table, [a, "<li>its own</li>", b, a])
+    assert pieces.__html__() == "<li>one</li><li>its own</li><li>two</li><li>one</li>"
+    assert pieces and not Pieces(table, [])
+
+
+@pytest.mark.parametrize("drafts", [False, True])
+def test_view_pages_match_jinja(tmp_path, drafts):
+    """Every page the Rust renderer renders from a view (the space pages among them) is, byte for
+    byte, the page Jinja renders from the same view."""
+    from pathlib import Path
+
+    from big_fixture import make_big_content
+
+    from topology_by_example.site import SiteConfig, build_site, native
+
+    if not hasattr(_query, "PageRenderer"):
+        pytest.skip("the extension has no view renderer")
+    big = tmp_path / "content"
+    make_big_content(big, spaces=24, properties=10, theorems=40)
+    for name, content in (("fixture", Path(__file__).parent / "fixtures" / "content"), ("big", big)):
+        res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
+        site = res.site
+        kinds = set()
+        for path, template, args in site.page_specs():
+            if site.is_view_page(template):
+                kinds.add(template)
+                assert (res.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+        assert kinds and kinds <= native.VIEW_TEMPLATES
+        assert "space.html" in kinds or not drafts  # (the fixtures' spaces are not formalised)

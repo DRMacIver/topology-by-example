@@ -92,7 +92,7 @@
 {% for sid in ms %}
 <section class="member" id="{{ site.anchor(sid) }}" aria-labelledby="{{ site.anchor(sid) }}-h">
   <h2 id="{{ site.anchor(sid) }}-h">{{ site.name("space", sid) }}</h2>
-  {% with rid=sid, sp=site.c.spaces[sid] %}{% include "_space_body.html" %}{% endwith %}
+  {% with v=site.space_view(sid, root) %}{% include "_space_body.html" %}{% endwith %}
 </section>
 {% endfor %}
 {{ m.references(f) }}

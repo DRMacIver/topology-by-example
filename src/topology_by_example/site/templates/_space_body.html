@@ -1,139 +1,102 @@
 {#- The body of a space's page, after its title: also a member's section of its family's page,
-    where every id is prefixed by the member's anchor (site.anchor) and the headings are one level
-    lower. Needs rid, sp and m (the macros). -#}
-{% set member = sp.family is not none %}
-{% set h2 = "h3" if member else "h2" %}
-{% set h3 = "h4" if member else "h3" %}
-{% set shift = 3 if member else 2 %}
-{% macro A(x) %}{{ site.anchor(rid, x) }}{% endmacro %}
-{% macro row_table() %}
-<section aria-labelledby="{{ A('row-h') }}">
-  <{{ h2 }} id="{{ A('row-h') }}">Properties</{{ h2 }}>
-  {{ m.legend(family=member, members=(site.members(sp.family)|length if member else 2)) }}
-  <div class="table-scroll" role="region" aria-labelledby="{{ A('row-cap') }}" tabindex="0">
+    where every id is prefixed by the member's anchor (v.a) and the headings are one level
+    lower. Rendered from a view (views.space_view, as v): it calls nothing of the builder. -#}
+{% set h2 = "h3" if v.member else "h2" %}
+{% set h3 = "h4" if v.member else "h3" %}
+{% set row_table %}
+<section aria-labelledby="{{ v.a }}row-h">
+  <{{ h2 }} id="{{ v.a }}row-h">Properties</{{ h2 }}>
+  {{ v.legend }}
+  <div class="table-scroll" role="region" aria-labelledby="{{ v.a }}row-cap" tabindex="0">
   <table class="detail">
-    <caption id="{{ A('row-cap') }}" class="sr-only">{{ site.name("space", rid) }}: every property, its value, and how it is known: proved directly{% if member %} or for the family{% endif %}, or the reason it follows from other values</caption>
+    <caption id="{{ v.a }}row-cap" class="sr-only">{{ v.name }}: every property, its value, and how it is known: proved directly{% if v.member %} or for the family{% endif %}, or the reason it follows from other values</caption>
     <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
     <tbody>
-{{ site.row_table_rows(rid) }}    </tbody>
+{{ v.rows }}    </tbody>
   </table>
   </div>
 </section>
-{% endmacro %}
-{% set shown = site.shown_aliases(sp.name, sp.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
-{% set requirements = site.space_requirements(rid) %}
-{% if sp.operator or requirements or member %}
+{% endset %}
+{% if v.aliases %}<p class="aliases">Also: {% for x in v.aliases %}{{ x }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+{% if v.facts_dl %}
 <dl class="facts">
-  {% if member %}<div><dt>Stands for every space of the family such that</dt><dd>{{ site.hypothesis_html(rid, root) }}{% if site.witness_only_count(rid) %} (except where a value is marked as shown for this example only){% endif %}</dd></div>
-  {% if sp.example %}<div><dt>Example</dt><dd>{{ site.renderer.inline(sp.example, rid) }}</dd></div>{% endif %}{% endif %}
-  {% if sp.operator %}<div><dt>Construction</dt><dd>{{ site.construction_html(sp.operator, sp.args, root, initial=true) }}</dd></div>{% endif %}
-  {% if requirements %}<div><dt>Assumes</dt><dd>{% for a in requirements %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if v.member %}<div><dt>Stands for every space of the family such that</dt><dd>{{ v.hypothesis }}{% if v.witness_only %} (except where a value is marked as shown for this example only){% endif %}</dd></div>
+  {% if v.example is not none %}<div><dt>Example</dt><dd>{{ v.example }}</dd></div>{% endif %}{% endif %}
+  {% if v.construction is not none %}<div><dt>Construction</dt><dd>{{ v.construction }}</dd></div>{% endif %}
+  {% if v.requirements %}<div><dt>Assumes</dt><dd>{% for x in v.requirements %}{{ x }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
 </dl>
 {% endif %}
-{% if site.lean_href("space", rid, root) %}<p class="see-lean-line">{{ site.see_lean("space", rid, root) }}</p>{% endif %}
-{% if member %}
-{% set contrast = site.member_contrast(rid, root) %}
-{% if contrast %}<p class="member-contrast">{% for o, pred in contrast %}Unlike {{ site.space_subject_link(o, root) }}, it {{ pred }}.{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
-{{ row_table() }}
+{% if v.see_lean is not none %}<p class="see-lean-line">{{ v.see_lean }}</p>{% endif %}
+{% if v.member %}
+{% if v.contrast %}<p class="member-contrast">{% for x in v.contrast %}Unlike {{ x[0] }}, it {{ x[1] }}.{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
+{{ row_table }}
 {% endif %}
 
 <div class="prose">
-{{ site.body(sp.body, sp.path, root, shift=(1 if member else 0)) }}
+{{ v.body }}
 </div>
 
-{% if site.cardinals %}{% include "_cardinal_values.html" %}{% endif %}
-{% set facts = site.listed_facts[rid] %}
-{% if facts %}
-<section aria-labelledby="{{ A('facts-h') }}">
-  <{{ h2 }} id="{{ A('facts-h') }}">Facts</{{ h2 }}>
+{% if v.cardinals is not none %}{% include "_cardinal_values.html" %}{% endif %}
+{% if v.facts is not none %}
+<section aria-labelledby="{{ v.a }}facts-h">
+  <{{ h2 }} id="{{ v.a }}facts-h">Facts</{{ h2 }}>
   <ul class="facts-list">
-{{ site.facts_list_html(rid, facts, root) }}  </ul>
+{{ v.facts }}  </ul>
 </section>
 {% endif %}
 
-{% set chars = site.characterisations_of(rid, root) %}
-{% if chars %}
-<section aria-labelledby="{{ A('characterisations-h') }}">
-  <{{ h2 }} id="{{ A('characterisations-h') }}">Characterisations</{{ h2 }}>
-  <ul>{% for tid, sentence in chars %}<li>{{ sentence }} ({{ site.link("theorem", tid, root, text="theorem") }}{% if site.lean_href("theorem", tid, root) %}; {{ site.see_lean("theorem", tid, root) }}{% endif %})</li>{% endfor %}</ul>
+{% if v.chars %}
+<section aria-labelledby="{{ v.a }}characterisations-h">
+  <{{ h2 }} id="{{ v.a }}characterisations-h">Characterisations</{{ h2 }}>
+  <ul>{% for x in v.chars %}<li>{{ x }}</li>{% endfor %}</ul>
 </section>
 {% endif %}
 
-{% if sp.results %}
-<section aria-labelledby="{{ A('results-h') }}">
-  <{{ h2 }} id="{{ A('results-h') }}">Results</{{ h2 }}>
-  {% for r in sp.results.values() %}{% set a = A(site.result_anchor(r.id)) %}
-  <section class="result-detail" id="{{ a }}" aria-labelledby="{{ a }}-h">
-    <{{ h3 }} id="{{ a }}-h">{{ site.result_name(r) }} {{ site.draft_html(r.status) }}</{{ h3 }}>
-    {% if r.axioms %}<p class="how">Assumes {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %} and {% endif %}{% endfor %}.</p>{% endif %}
-    {% if site.lean_href("result", r.key, root) %}<p class="how">{{ site.see_lean("result", r.key, root) }}</p>{% endif %}
-    <div class="prose">{{ site.body(r.body, r.path, root, shift=shift) }}</div>
-    {{ m.used_in(site.citations("result", r.key), rid) }}
-    {{ m.proof_references(r) }}
+{% if v.results %}
+<section aria-labelledby="{{ v.a }}results-h">
+  <{{ h2 }} id="{{ v.a }}results-h">Results</{{ h2 }}>
+  {% for r in v.results %}
+  <section class="result-detail" id="{{ r.a }}" aria-labelledby="{{ r.a }}-h">
+    <{{ h3 }} id="{{ r.a }}-h">{{ r.name }} {{ r.status }}</{{ h3 }}>
+    {% if r.axioms %}<p class="how">Assumes {% for x in r.axioms %}{{ x }}{% if not loop.last %} and {% endif %}{% endfor %}.</p>{% endif %}
+    {% if r.see_lean is not none %}<p class="how">{{ r.see_lean }}</p>{% endif %}
+    <div class="prose">{{ r.body }}</div>
+    {{ r.used_in }}
+    {{ r.references }}
   </section>
   {% endfor %}
 </section>
 {% endif %}
 
-{% if not member %}{{ row_table() }}{% endif %}
+{% if not v.member %}{{ row_table }}{% endif %}
 
-<section aria-labelledby="{{ A('details-h') }}">
-  <{{ h2 }} id="{{ A('details-h') }}">Proofs</{{ h2 }}>
-  {% for cell in site.cells_for_space(rid) + site.shown_facts[rid] %}{% set p = cell.property %}{% set v = sp.values.get(p) %}{% set d = cell.derivation %}
-{% if not v and not cell.cases and (d is none or not d.asserted) %}{{ site.cell_plain_html(rid, cell, root, h3) }}{% else %}
-{{ site.cell_section_open(rid, cell, root, h3) }}{% if cell.value == "independent" and v %}
-      <p class="how">Independent of ZFC. Its value in each case:</p>
-      <ul class="cases">{% for cs in v.cases %}{% set case_id = rid ~ "/" ~ p ~ "/" ~ loop.index %}<li>{{ site.value_html("true" if cs.value else "false") }} assuming {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{{ site.draft_html(cs.status) }}{% if site.lean_href("case", case_id, root) %} {{ site.see_lean("case", case_id, root) }}{% endif %}</li>{% endfor %}</ul>
-    {% elif cell.cases %}
-      <p class="how">Independent of ZFC. Its value in each case:</p>
-      <ul class="cases">{% for cs in cell.cases %}{% set case_id = rid ~ "/" ~ p ~ "/" ~ cs.axioms[0] %}
-        <li>{{ site.value_html("true" if cs.value else "false") }} assuming {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{{ site.draft_html(cs.status) }}{% if site.lean_href("derived-case", case_id, root) %} {{ site.see_lean("derived-case", case_id, root) }}{% endif %}
-          <div class="conditional-proof">{{ site.conditional_proof_html(rid, p, cs.axioms, root) }}</div>
-        </li>{% endfor %}</ul>
-    {% elif d is none %}
-      <p class="how">{% if cell.explained %}An open question, asked in “{{ site.link("problem", cell.problem, root) }}”.{% else %}Currently unknown here. No verified value is recorded.{% endif %}</p>
-    {% elif d.asserted and d.family %}{% set fv = site.family_of_value(d.family) %}
-      <p class="how">Proved for every space of the family{% if fv.when %} when {{ site.when_html(fv.family, fv.when) }}{% endif %}: <a href="{{ root }}{{ site.href('family', fv.family, site.family_value_anchor(fv.id)) }}">the proof</a>.{% if site.lean_href("value", rid ~ "/" ~ p, root) %} {{ site.see_lean("value", rid ~ "/" ~ p, root) }}{% endif %}</p>
-    {% elif d.asserted %}
-      <p class="how">{{ site.how_word(cell) }} for this space.{% if site.lean_href("value", rid ~ "/" ~ p, root) %} {{ site.see_lean("value", rid ~ "/" ~ p, root) }}{% endif %}</p>
-    {% else %}
-{{ site.derived_step_html(rid, cell, root) }}{% endif %}
-    {% if v %}
-      <div class="prose">{{ site.body(v.body, v.path, root, shift=shift) }}</div>
-      {{ m.proof_references(v) }}
-    {% endif %}
-    {% if cell.value != "unknown" %}</details>{% endif %}
-  </section>
-{% endif %}
-  {% endfor %}
-</section>
+<section aria-labelledby="{{ v.a }}details-h">
+  <{{ h2 }} id="{{ v.a }}details-h">Proofs</{{ h2 }}>
+{{ v.proofs }}</section>
 
-{% set uses = site.space_uses(rid) %}
-{% if uses.slices or uses.built or uses.examples %}
-<section aria-labelledby="{{ A('uses-h') }}">
-  <{{ h2 }} id="{{ A('uses-h') }}">Where it is used</{{ h2 }}>
-  {% if uses.slices %}<p>One of the basic examples in {% for s in uses.slices %}{% if not loop.first %}{{ ", and " if loop.last else ", " }}{% endif %}{{ site.link("slice", s, root) }}{% endfor %}, from which the examples for the other combinations are built.</p>{% endif %}
-  {% if uses.built %}<p>Spaces built from it: {% for b in uses.built %}{{ site.link("space", b, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
-  {% for sid, os in uses.examples %}
-  <p>A {{ site.combine_words(sid).part }} of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>
-  <details class="uses-list"><summary>The {{ os|length }} example{{ "s" if os|length != 1 }}</summary>
-  <ul>{% for o in os %}<li><a href="{{ root }}{{ site.href('slice', sid, 'c-' ~ sid ~ '-' ~ o.rv.row) }}">{{ site.expr_text(o.expression) }}</a></li>{% endfor %}</ul>
+{% if v.uses is not none %}
+<section aria-labelledby="{{ v.a }}uses-h">
+  <{{ h2 }} id="{{ v.a }}uses-h">Where it is used</{{ h2 }}>
+  {% if v.uses.slices %}<p>One of the basic examples in {% for x in v.uses.slices %}{% if not loop.first %}{{ ", and " if loop.last else ", " }}{% endif %}{{ x }}{% endfor %}, from which the examples for the other combinations are built.</p>{% endif %}
+  {% if v.uses.built %}<p>Spaces built from it: {% for x in v.uses.built %}{{ x }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+  {% for u in v.uses.examples %}
+  <p>A {{ u.part }} of the example for {{ u.count }} of the combinations that occur in {{ u.slice }}:</p>
+  <details class="uses-list"><summary>The {{ u.count }} example{% if u.count != 1 %}s{% endif %}</summary>
+  <ul>{{ u.examples }}</ul>
   </details>
   {% endfor %}
 </section>
 {% endif %}
-{% set sim = site.similar_spaces(rid) %}
-{% if sim %}
-<section aria-labelledby="{{ A('similar-h') }}">
-  <{{ h2 }} id="{{ A('similar-h') }}">Spaces most like this one</{{ h2 }}>
-  <p>The spaces whose values in the table above differ from this space’s in the fewest properties{% if member and site.siblings(rid) %} (the other spaces of its family are compared above){% endif %}.</p>
-  <ul class="similar">{% for o, diff in sim %}<li>{{ site.link("space", o, root) }}: {{ site.difference_html(diff, root) }}.</li>{% endfor %}</ul>
+{% if v.similar %}
+<section aria-labelledby="{{ v.a }}similar-h">
+  <{{ h2 }} id="{{ v.a }}similar-h">Spaces most like this one</{{ h2 }}>
+  <p>The spaces whose values in the table above differ from this space’s in the fewest properties{% if v.siblings %} (the other spaces of its family are compared above){% endif %}.</p>
+  <ul class="similar">{% for x in v.similar %}<li>{{ x }}.</li>{% endfor %}</ul>
 </section>
 {% endif %}
-{% set refs = site.references(sp) %}
-{% if refs %}
-<section class="references" aria-labelledby="{{ A('refs-h') }}">
-  <{{ h2 }} id="{{ A('refs-h') }}">References</{{ h2 }}>
-  <ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r, root) }}</li>{% endfor %}</ul>
+{% if v.references %}
+<section class="references" aria-labelledby="{{ v.a }}refs-h">
+  <{{ h2 }} id="{{ v.a }}refs-h">References</{{ h2 }}>
+  <ul class="refs">{% for x in v.references %}<li>{{ x }}</li>{% endfor %}</ul>
 </section>
 {% endif %}

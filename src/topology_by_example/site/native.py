@@ -193,11 +193,12 @@ def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageS
 # ----- pages rendered from views (:mod:`.views`)
 
 #: the templates that read only a view: their pages are rendered natively
-VIEW_TEMPLATES = frozenset({"catalogue_problem.html", "theorem.html"})
+VIEW_TEMPLATES = frozenset({"catalogue_problem.html", "space.html", "theorem.html"})
 #: the key of a one-entry object that stands for markup (``tbe_site::pages::HTML_KEY``)
 _HTML_KEY = "\x01h"
 #: the key of a one-entry object that stands for the strings of the view strings with the given
-#: numbers, joined, as markup (``tbe_site::pages::PIECES_KEY``; ``views.Pieces``)
+#: numbers (and the strings given as themselves), joined, as markup
+#: (``tbe_site::pages::PIECES_KEY``; ``views.Pieces``)
 _PIECES_KEY = "\x01c"
 
 
