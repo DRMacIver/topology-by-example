@@ -828,6 +828,7 @@ public import TopologyByExample.Theorems.CompactIdealLayers
 public import TopologyByExample.Theorems.CompactLayerCharts
 public import TopologyByExample.Theorems.CompactOpenTraces
 public import TopologyByExample.Theorems.CompactRadialOrbits
+public import TopologyByExample.Theorems.CompactTestConstraints
 public import TopologyByExample.Theorems.CompactTestDispersion
 public import TopologyByExample.Theorems.CompactTestLayers
 public import TopologyByExample.Theorems.CompactTestTightness
@@ -839,6 +840,7 @@ public import TopologyByExample.Theorems.CutPointPaths
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
+public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.NetworkSequences

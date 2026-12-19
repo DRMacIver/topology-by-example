@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import TopologyByExample.Theorems.LindelofCoherentCore
+public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.CompactTestTightness
 import Mathlib.Tactic.TypeStar
@@ -14,8 +15,9 @@ import Mathlib.Tactic.TypeStar
 /-!
 # Sequentiality and tightness from compact Hausdorff tests
 
-A sequentially closed set in a hereditarily Lindelöf space intersects
-every compact set in a compact set. The same holds for ω-closed sets
+A sequentially closed set intersects every compact set in a compact
+set if all compact subspaces are hereditarily Lindelöf. This includes
+spaces with a σ-locally finite network. The same holds for ω-closed sets
 in spaces of countable spread. On a compact Hausdorff test domain,
 a failure of closedness therefore persists on a minimal closed part
 of the target. Countably many open constraints meeting that minimal
@@ -51,6 +53,43 @@ theorem compact_inter [HereditarilyLindelofSpace X] (ha : IsSeqClosed A) {C : Se
 
 /-- The compact intersection and subsequence hypotheses used in the
 compact Hausdorff test for closedness. -/
+structure StableOnCompact (A : Set X) : Prop where
+  /-- Sequences in the set have all their limits in the set. -/
+  seq : IsSeqClosed A
+  /-- The intersection with each compact set is compact. -/
+  compact : ∀ {C : Set X}, IsCompact C → IsCompact (A ∩ C)
+  /-- Sequences in the trace on a compact subspace have a subsequence
+  with all its cluster points in that trace. -/
+  clusters : ∀ {C : Set X}, IsCompact C → ∀ u : ℕ → C, (∀ n, (u n).val ∈ A) →
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ x : C, MapClusterPt x atTop (u ∘ φ) → x.val ∈ A
+
+/-- It is enough to have hereditary Lindelöfness on compact subspaces. -/
+theorem stable_of_compact (h : ∀ C : Set X, IsCompact C → HereditarilyLindelofSpace C)
+    (ha : IsSeqClosed A) : StableOnCompact A := by
+  refine ⟨ha, ?_, ?_⟩
+  · intro C hc
+    have := h C hc
+    have hc' := isCompact_iff_isCompact_univ.mp hc
+    have hs : IsSeqClosed ((↑) ⁻¹' A : Set C) := ha.preimage continuous_subtypeVal.seqContinuous
+    simpa only [inter_univ, image_preimage_eq_inter_range, Subtype.range_coe] using
+      Subtype.isCompact_iff.mp (compact_inter hs hc')
+  · intro C hc u hu
+    have := h C hc
+    obtain ⟨φ, hφ, hlim⟩ := SequenceLimits.converges_at_clusters u
+    exact ⟨φ, hφ, fun x hx ↦ ha (fun i ↦ hu (φ i))
+      (continuous_subtypeVal.continuousAt.tendsto.comp (hlim x hx))⟩
+
+/-- On a compact subspace a σ-locally finite network restricts to a countable network. -/
+theorem stable_network [SigmaLocallyFiniteNetwork X] (ha : IsSeqClosed A) : StableOnCompact A := by
+  refine stable_of_compact (fun C hc ↦ ?_) ha
+  have : CompactSpace C := isCompact_iff_compactSpace.mp hc
+  have : SigmaLocallyFiniteNetwork C := SigmaLocallyFiniteNetwork.of_isInducing
+    (f := ((↑) : C → X)) IsInducing.subtypeVal
+  have : CountableNetwork C := SigmaLocallyFiniteNetwork.countable_of_lindelof
+  exact CountableNetwork.hereditarilyLindelof
+
+/-- The compact intersection and subsequence hypotheses used in the
+compact Hausdorff test for closedness. -/
 structure Stable (A : Set X) : Prop where
   /-- Sequences in the set have all their limits in the set. -/
   seq : IsSeqClosed A
@@ -73,6 +112,12 @@ theorem stable_omega [CountableSpread X] (ha : OmegaClosed A) : Stable A := by
   exact isClosed_closure.mem_of_mapClusterPt hx (Eventually.of_forall fun n ↦
     subset_closure (mem_range_self n))
 
+/-- A global cluster condition restricts to every compact subspace. -/
+theorem Stable.onCompact (h : Stable A) : StableOnCompact A := by
+  refine ⟨h.seq, fun hc ↦ h.compact hc, fun _ u hu ↦ ?_⟩
+  obtain ⟨φ, hφ, hlim⟩ := h.clusters (Subtype.val ∘ u) hu
+  exact ⟨φ, hφ, fun x hx ↦ hlim x.val (hx.continuousAt_comp continuous_subtypeVal.continuousAt)⟩
+
 section CompactTraces
 
 variable [CompactSpace K]
@@ -80,7 +125,7 @@ variable [CompactSpace K]
 private def Meets (f : K → X) (t : K) (A D : Set X) : Prop :=
   ∀ N ∈ 𝓝 t, IsClosed N → (A ∩ f '' N ∩ D).Nonempty
 
-private theorem minimal_closed (hf : Continuous f) (ha : Stable A)
+private theorem minimal_closed (hf : Continuous f) (ha : StableOnCompact A)
     (ht : t ∈ closure (f ⁻¹' A)) :
     ∃ D : Set X, IsClosed D ∧ Meets f t A D ∧
       ∀ U : Set X, IsOpen U → (D ∩ U).Nonempty →
@@ -128,7 +173,7 @@ private theorem minimal_closed (hf : Continuous f) (ha : Stable A)
   obtain ⟨x, hx, hxu⟩ := hdu
   exact (hd.2 hsub inter_subset_left hx).2 hxu
 
-private theorem countable_constraints (hf : Continuous f) (ha : Stable A)
+private theorem countable_constraints (hf : Continuous f) (ha : StableOnCompact A)
     {D : Set X} (hd : IsClosed D) (hm : Meets f t A D)
     (N : ℕ → Set K) (hn : ∀ n, N n ∈ 𝓝 t) (hc : ∀ n, IsClosed (N n)) :
     ∃ x ∈ A ∩ D, ∀ n, x ∈ f '' N n := by
@@ -138,11 +183,14 @@ private theorem countable_constraints (hf : Continuous f) (ha : Stable A)
     exact ⟨y, ⟨ha', hxd⟩, fun i hi ↦ mem_iInter₂.mp hy i
       (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))⟩
   choose y hy hle using step
-  obtain ⟨φ, hφ, hlim⟩ := ha.clusters (f ∘ y) fun n ↦ (hy n).1
+  obtain ⟨φ, hφ, hlim⟩ := ha.clusters (isCompact_range hf) (rangeFactorization f ∘ y)
+    fun n ↦ (hy n).1
   obtain ⟨z, hz⟩ := exists_clusterPt_of_compactSpace (map (y ∘ φ) atTop)
   have hz' : MapClusterPt z atTop (y ∘ φ) := hz
   have htz : MapClusterPt (f z) atTop ((f ∘ y) ∘ φ) := hz'.continuousAt_comp hf.continuousAt
-  refine ⟨f z, ⟨hlim _ htz, hd.mem_of_mapClusterPt htz (Eventually.of_forall fun n ↦
+  have htz' := hz'.continuousAt_comp hf.rangeFactorization.continuousAt
+  have haz := hlim (rangeFactorization f z) htz'
+  refine ⟨f z, ⟨haz, hd.mem_of_mapClusterPt htz (Eventually.of_forall fun n ↦
     (hy (φ n)).2)⟩, fun n ↦ mem_image_of_mem f ?_⟩
   exact (hc n).mem_of_mapClusterPt hz'
     ((hφ.tendsto_atTop.eventually (eventually_ge_atTop n)).mono fun k hk ↦ hle (φ k) n hk)
@@ -199,8 +247,8 @@ private theorem avoid_layer (ha : IsSeqClosed A) (ht : f t ∉ A) {D : Set X} (h
   exact ⟨univ, univ_mem, isClosed_univ, fun y hy hyl ↦ he ⟨y, ⟨hy.2, hy.1.1⟩, hyl⟩⟩
 
 /-- Countably many zero-dimensional layers suffice to test closedness. -/
-theorem closed_of_countableDimensional [CompactlyGeneratedSpace X]
-    [CountableDimensionalSpace X] (ha : Stable A) : IsClosed A := by
+theorem StableOnCompact.closed_of_countableDimensional [CompactlyGeneratedSpace X]
+    [CountableDimensionalSpace X] (ha : StableOnCompact A) : IsClosed A := by
   refine CompactlyGeneratedSpace.isClosed' fun K _ _ _ f hf ↦
     isClosed_of_closure_subset fun t ht ↦ ?_
   by_contra hn
@@ -213,8 +261,8 @@ theorem closed_of_countableDimensional [CompactlyGeneratedSpace X]
   exact havoid n x ⟨⟨hxa, hx n⟩, hxd⟩ hxl
 
 /-- A locally closed generic point in the minimal closed set detects closedness. -/
-theorem closed_of_wellFiltered_td [CompactlyGeneratedSpace X]
-    [WellFilteredSpace X] [TDSpace X] (ha : Stable A) : IsClosed A := by
+theorem StableOnCompact.closed_of_wellFiltered_td [CompactlyGeneratedSpace X]
+    [WellFilteredSpace X] [TDSpace X] (ha : StableOnCompact A) : IsClosed A := by
   refine CompactlyGeneratedSpace.isClosed' fun K _ _ _ f hf ↦
     isClosed_of_closure_subset fun t ht ↦ ?_
   by_contra hn
@@ -253,6 +301,16 @@ theorem closed_of_wellFiltered_td [CompactlyGeneratedSpace X]
   obtain ⟨V, hv, htv, hzv⟩ := open_omitting ha.seq hn (hxz ▸ hx.1.1 : z ∈ A)
   exact hzv (hzU V hv ⟨_, mem_of_meets hf hd hm, htv⟩)
 
+/-- Countably many zero-dimensional layers suffice to test closedness. -/
+theorem closed_of_countableDimensional [CompactlyGeneratedSpace X]
+    [CountableDimensionalSpace X] (ha : Stable A) : IsClosed A :=
+  StableOnCompact.closed_of_countableDimensional ha.onCompact
+
+/-- A locally closed generic point in the minimal closed set detects closedness. -/
+theorem closed_of_wellFiltered_td [CompactlyGeneratedSpace X]
+    [WellFilteredSpace X] [TDSpace X] (ha : Stable A) : IsClosed A :=
+  StableOnCompact.closed_of_wellFiltered_td ha.onCompact
+
 variable [CompactlyGeneratedSpace X]
 
 /-- A hereditarily Lindelöf compactly generated space of countable dimension
@@ -266,6 +324,18 @@ in a hereditarily Lindelöf compactly generated space. -/
 theorem sequential_of_wellFiltered_td [HereditarilyLindelofSpace X]
     [WellFilteredSpace X] [TDSpace X] : SequentialSpace X :=
   ⟨fun _ ha ↦ closed_of_wellFiltered_td (stable_seq ha)⟩
+
+/-- Countable dimension and a σ-locally finite network suffice for
+sequentiality in a compactly generated space. -/
+theorem sequential_network_of_countableDimensional [SigmaLocallyFiniteNetwork X]
+    [CountableDimensionalSpace X] : SequentialSpace X :=
+  ⟨fun _ ha ↦ StableOnCompact.closed_of_countableDimensional (stable_network ha)⟩
+
+/-- A well-filtered compactly generated space with locally closed singletons
+and a σ-locally finite network is sequential. -/
+theorem sequential_network_of_wellFiltered_td [SigmaLocallyFiniteNetwork X]
+    [WellFilteredSpace X] [TDSpace X] : SequentialSpace X :=
+  ⟨fun _ ha ↦ StableOnCompact.closed_of_wellFiltered_td (stable_network ha)⟩
 
 /-- Countable spread implies countable tightness in compactly generated
 spaces of countable dimension. -/

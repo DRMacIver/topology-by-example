@@ -1201,6 +1201,24 @@ exclusions outside the maximum cubes.
 * In a $W$-space the $k$-Menger selection property alone gives compact
   neighbourhoods.
 
+## Compact subspace tests and the $k$-Menger game
+
+Starting from `2a0e6a391`, the
+[eleven implications](network-and-fan-tests.txt) leave all 68,660
+dimension-40 cubes intact. The full ZFC count goes from
+**7,033,220,728,931,399,271** to **6,880,484,819,782,652,472**,
+a drop of **2.172%** or **0.03168 effective bits**.
+
+* The [compact subspace criterion](../../content/theorems/compact-subspaces-hereditarily-lindelof-tests.md)
+  only needs hereditary Lindelöfness on compact subspaces. This gives
+  sequentiality tests using local countability, $G_\delta$ closed
+  sets or a $\sigma$-locally finite network. Applying these eight
+  implications first removes 43,734,557,306,647,696 assignments.
+* In a Fréchet–Urysohn space with $\alpha_4$, a winning strategy in
+  the $k$-Menger game gives [relatively compact neighbourhoods](../../content/theorems/relative-k-game-frechet-alpha-four.md).
+  The three consequences for covering and local compactness remove
+  another 109,001,351,842,099,103 assignments.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1239,6 +1257,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/clos
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/radial-orbits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-one-and-compact-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cut-points-and-games.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/network-and-fan-tests.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
