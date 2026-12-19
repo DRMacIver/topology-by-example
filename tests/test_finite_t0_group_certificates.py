@@ -132,3 +132,27 @@ def test_enumeration_proves_upper_and_lower_bounds(p, order):
 def test_enumeration_stops_at_temporary_row_limit():
     assert gc.enumerate_cosets_with_proofs(pres(1, [], "a"), 8) is None
     assert gc.enumerate_cosets_with_proofs(S3, 2) is None
+
+
+def test_normal_form_is_reduce_without_the_proof_and_continues():
+    """``normal_form`` is the word ``reduce`` gives, and ``normal_form(w, after)`` that of
+    ``after + w`` for a normal form ``after``: so the normal form of each power of a word follows
+    from the one before. On random presentations, completed or cut off (not confluent)."""
+    import random
+
+    rng = random.Random(1)
+    for _ in range(60):
+        gens = rng.randint(1, 3)
+        rels = [tuple(rng.randrange(2 * gens) for _ in range(rng.randint(1, 6))) for _ in range(rng.randint(1, 3))]
+        kb = gc.KnuthBendix(gc.Pres(gens, rels), max_rules=60)
+        try:
+            kb.complete()
+        except RuntimeError:
+            pass
+        for _ in range(20):
+            w = tuple(rng.randrange(2 * gens) for _ in range(rng.randint(0, 7)))
+            power = kb.normal_form(w)
+            assert power == kb.reduce(w)[0]
+            for k in range(2, 8):
+                power = kb.normal_form(w, power)
+                assert power == kb.reduce(w * k)[0], (rels, w, k)

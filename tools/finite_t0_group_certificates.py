@@ -233,6 +233,31 @@ class KnuthBendix:
                     break
         return tuple(out), factors
 
+    def normal_form(self, w, after: Word = ()) -> Word:
+        """The normal form :meth:`reduce` gives, without the factors: the same rewriting, and none
+        of the bookkeeping of the proof (which copies the word so far at every step).
+
+        With ``after``, a normal form of this system, the normal form of ``after + w``: what the
+        rewriting has once it has read a word with normal form ``after`` is ``after`` itself (the
+        word it keeps has no left-hand side in it), so the normal form of a power wⁿ is
+        ``normal_form(w, after)`` with ``after`` that of wⁿ⁻¹, without rewriting it again."""
+        out: list[int] = list(after)
+        todo = list(reversed(w))
+        lengths = sorted(self.lengths)
+        rules = self.rules
+        while todo:
+            out.append(todo.pop())
+            n = len(out)
+            for L in lengths:
+                if L > n:
+                    break
+                hit = rules.get(tuple(out[-L:]))
+                if hit is not None:
+                    del out[-L:]
+                    todo.extend(reversed(hit[0]))
+                    break
+        return tuple(out)
+
     # completion ---------------------------------------------------------------
     def materialize(self, lhs: Word, rhs: Word, proof: list[Factor]) -> list[Factor]:
         target = lhs + inv_word(rhs)
@@ -332,7 +357,7 @@ class KnuthBendix:
             i += 1
             for l in range(2 * self.pres.gens):
                 x = w + (l,)
-                nf, _ = self.reduce(x)
+                nf = self.normal_form(x)
                 if nf == x and x not in seen:
                     seen.add(x)
                     nfs.append(x)

@@ -6365,7 +6365,7 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
 
 
 def _prose(c: Content) -> Iterator[str]:
-    """The bodies of the content's records and of their results."""
+    """The bodies of the content's records, of their results and of their values."""
     for records in (c.spaces, c.theorems, c.properties, c.families, c.operators, c.axioms, c.slices):
         for r in records.values():
             if getattr(r, "body", None):
@@ -6373,6 +6373,10 @@ def _prose(c: Content) -> Iterator[str]:
             for res in getattr(r, "results", {}).values():
                 if getattr(res, "body", None):
                     yield res.body
+            values = getattr(r, "values", None)  # (a space's values, a family's)
+            for v in (values.values() if isinstance(values, dict) else values or ()):
+                if getattr(v, "body", None):
+                    yield v.body
 
 
 def _laps() -> Callable[[str], None]:

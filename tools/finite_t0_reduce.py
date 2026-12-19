@@ -1196,23 +1196,30 @@ def knuth_bendix_facts(gens: int, rels: list[Word], facts: GroupFacts, max_rules
         confluent = False
     settled = False
     comms = [gc.comm_word(a, b) for a in range(gens) for b in range(a + 1, gens)]
-    if all(kb.reduce(c)[0] == () for c in comms):
+    if all(kb.normal_form(c) == () for c in comms):
         settled |= facts.set("abelian", True, "knuth-bendix")
     if not confluent:
-        if all(kb.reduce((2 * g,))[0] == () for g in range(gens)):
+        if all(kb.normal_form((2 * g,)) == () for g in range(gens)):
             settled |= facts.set("trivial", True, "knuth-bendix")
         return settled
-    settled |= facts.set("trivial", all(kb.reduce((2 * g,))[0] == () for g in range(gens)),
+    settled |= facts.set("trivial", all(kb.normal_form((2 * g,)) == () for g in range(gens)),
                          "knuth-bendix (confluent)")
-    settled |= facts.set("abelian", all(kb.reduce(c)[0] == () for c in comms),
+    settled |= facts.set("abelian", all(kb.normal_form(c) == () for c in comms),
                          "knuth-bendix (confluent)")
     if facts.torsion_free is None:
         words = [(x,) for x in range(2 * gens)] + [(x, y) for x in range(2 * gens)
                                                      for y in range(2 * gens) if y != x ^ 1]
         for w in words:
-            if kb.reduce(w)[0] == ():
+            power = kb.normal_form(w)
+            if power == ():
                 continue
-            if any(kb.reduce(w * k)[0] == () for k in range(2, 13)):
+            trivial_power = False
+            for _ in range(2, 13):  # (the normal form of each power, from that of the one before)
+                power = kb.normal_form(w, power)
+                if power == ():
+                    trivial_power = True
+                    break
+            if trivial_power:
                 settled |= facts.set("torsion_free", False, "knuth-bendix (confluent)")
                 break
     if facts.finite is None:

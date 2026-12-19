@@ -420,12 +420,13 @@ def rule_torsion_witness(gens: int, rels: Sequence[Word], f: Facts, label: str, 
     for w in short_words(gens, max_len):
         if len(w) > 1 and w[0] == w[-1] ^ 1:
             continue    # a conjugate of a shorter word has the same order
-        nf, _ = kb.reduce(w)
-        if nf == ():
+        power = kb.normal_form(w)
+        if power == ():
             continue
         for n in range(2, max_power + 1):
-            nf_n, proof = kb.reduce(w * n)
-            if nf_n == ():
+            power = kb.normal_form(w, power)  # (the normal form of wⁿ, from that of wⁿ⁻¹)
+            if power == ():
+                _, proof = kb.reduce(w * n)  # (the derivation, wanted only for a power that is trivial)
                 import finite_t0_group_certificates as gc
                 if not gc.proves(kb.deriv, w * n, proof):
                     break    # the derivation must check (`finite_t0_group_certificates.proves`)
@@ -448,7 +449,7 @@ def rule_kb_abelian(gens: int, rels: Sequence[Word], f: Facts, label: str, kb=No
     if kb is None:
         kb, _ = kb_system(gens, rels)
     import finite_t0_group_certificates as gc
-    if all(kb.reduce(gc.comm_word(a, b))[0] == () for a in range(gens) for b in range(a + 1, gens)):
+    if all(kb.normal_form(gc.comm_word(a, b)) == () for a in range(gens) for b in range(a + 1, gens)):
         rank, tors = abelianisation(gens, rels)
         why = f"{label}: commutators derived by Knuth–Bendix, so π₁ ≅ ℤ^{rank} ⊕ {tors}"
         f.set(AB, True, why)
