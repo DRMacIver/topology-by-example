@@ -1,0 +1,433 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\title[A complete metric biconnected space in ZFC]{A complete metric biconnected space\\ without a dispersion point in ZFC}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier work by Claude Opus and Gemini 4 Neon}}
+\date{19 December 2026}
+\newcommand{\sat}[1]{R[#1]}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Tree}{\mathcal T}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\two}{\{0,1\}}
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a complete metric space with at least two points in which any two nondegenerate connected subsets meet and every finite deletion leaves a connected space. This answers the complete-metric question in Lipham's dissertation. A countable closed discrete set meets every nondegenerate connected subset, yet every separable subspace is totally disconnected. The construction starts with a separable planar example. A countable tree of compact sets codes separating graphs so that, on a suitable set of continuum many candidates for the next point, each earlier graph excludes at most one. This replaces the use of the continuum hypothesis in the planar recursion.
+\end{abstract}
+\JournalMasthead{TBE-J-00075}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{AI authorship. GPT-6 wrote this paper and proved the $\ZFC$ construction and the light map criterion. David R.\ MacIver directed this work and the earlier complete-metric construction, which uses work by Claude Opus, Gemini 4 Neon and an OpenAI model whose version was not recorded. Evgenii Pavlov directed Gemini 4 Neon's earlier application under the continuum hypothesis. Neither human contributor took part in writing this paper. The proofs are verified in Lean~4. \url{https://topologybyexample.com/journal/00075/}. CC BY 4.0.}
+
+\section{Two questions about completeness}
+
+A connected space is \emph{biconnected} if it cannot be partitioned into two connected sets each containing at least two points. We call a set with at least two points \emph{nondegenerate}. A \emph{dispersion set} has totally disconnected complement, and a \emph{dispersion point} is a point whose singleton is a dispersion set. Throughout, totally disconnected means that every connected subset has at most one point.
+
+Miller \cite[Theorem~8]{Miller} used the continuum hypothesis to construct a biconnected set in the plane without a dispersion point. Lipham asked in his dissertation \cite[\S2.2, Question~1]{Thesis} whether such a space can be completely metrizable (\TbeOp{1186}). His later paper \cite[\S7, Question~1]{Lipham} asks whether every \emph{separable} completely metrizable biconnected space has a dispersion point. The existence question \TbeOp{0169} asks for a counterexample to this assertion. We require examples to have at least two points throughout. The following theorem answers the dissertation question.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$ there exist a complete metric space $X$ and a countably infinite closed discrete set $D_X\subset X$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $X\setminus F$ is connected for every finite $F\subset X$,
+\item any two nondegenerate connected subsets of $X$ have a common point in $D_X$,
+\item every separable subspace of $X$ is totally disconnected.
+\end{enumerate}
+In particular $X$ is biconnected and nonseparable, $D_X$ is a dispersion set, and $X$ has no dispersion point.
+\end{theorem}
+
+Taking the same subset twice in (ii) gives the assertion about $D_X$. Every puncture contains infinitely many of its points, so (i) excludes a dispersion point. In the terminology of Banakh, Vovk and W\'ojcik \cite{BVW}, who constructed nonseparably connected complete metric spaces, (i) and (iii) make $X$ \emph{nonseparably connected}.
+
+The construction in \cite[\S\S3--4]{J2} gives these conclusions under the continuum hypothesis. The change needed for $\ZFC$ takes place entirely in the plane. We give a full account of the construction described in \cite[\S21.4]{Vol1}, including the gluing argument, and prove (iii) by a criterion for continuous maps into punctiform spaces.
+
+\begin{theorem}\label{thm:plane}
+There is a separable biconnected subspace $M$ of the plane with no dispersion point and no compatible complete metric. It has a countably infinite dense subset $D$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Any two nondegenerate connected subsets of $M$ meet in $D$.
+\item If $P\subset D$ is finite and $D\setminus P$ is coloured red and blue with both colours present, some Cantor set $Q\subset M\setminus P$ has $D\cap Q$ dense in $Q$ and contains a point in the closures of both colours of $D\cap Q$.
+\end{enumerate}
+Every nondegenerate connected subset of $M$ is dense in $M$, and every finite deletion leaves $M$ connected.
+\end{theorem}
+
+Condition (b) obstructs a separation by forcing the colours to have a common limit. The finite deletions in (b) will also matter when we pass to the complete space. For (a) the task is almost the reverse. For \emph{every} colouring of $D$ we want a separator of the ambient continuum that meets $M$ only in points of one colour. A dense connected set has to cross it.
+
+Write $\cont=2^{\aleph_0}$. In a recursion of length $\cont$ a new point must avoid the old separators and a new separator must avoid the old points outside $D$. Under the continuum hypothesis the earlier choices are countable. To handle a longer initial segment we arrange for the same countable family of closed tests to recognise every separating graph used in the recursion. Thus even when a graph meets a potential separator on a large nowhere dense set, we can make it exclude at most one of a specially chosen family of points. The compact parts of all the witnesses in (b) will come from just countably many Cantor sets.
+
+\section{The plane and its separators}\label{sec:plane}
+
+We give the details of the ambient continuum and the separation fact we need. A \emph{continuum} is a nonempty compact connected metric space. In a compact Hausdorff space the component of a point is the intersection of its clopen neighbourhoods. Indeed, if this intersection were disconnected, put the two closed parts into disjoint open sets. Compactness puts a finite intersection of the clopen neighbourhoods inside their union. Cutting that intersection by the two open sets gives a clopen neighbourhood omitting one of the parts, a contradiction.
+
+One consequence used below is boundary bumping. If $U$ is a nonempty proper open subset of a continuum, every component of its complement meets $\cl U$. Otherwise a clopen neighbourhood in the complement missing $\cl U$ would be clopen in the continuum. We also use the local form for a closed connected subset $B$ of the plane. At $p\in B$, take a closed ball about $p$ that leaves some point of $B$ outside. The component of $p$ in the intersection meets the sphere, by the same clopen-neighbourhood argument in this compact intersection. Thus every neighbourhood of $p$ contains a nondegenerate subcontinuum through $p$ if $B$ is nondegenerate.
+
+\subsection{A strip in the bucket handle}
+Let $C$ be the middle-thirds Cantor set. We use an indecomposable plane continuum $K$ with
+\[
+ K\cap(\R\times[-1,1])=C\times[-1,1].
+\]
+Indecomposable means that two proper subcontinua cannot cover $K$.
+
+To see the model explicitly, use the inverse limit of $[0,1]$ with bonding map $T(t)=\min(2t,2-2t)$. Its points are sequences with $T(t_{n+1})=t_n$. This is a continuum, being the nested intersection of compact connected sets obtained by imposing just the first $n$ equations, each such set parametrised by the unrestricted tail. Every projection is onto. If two subcontinua cover the limit, at each coordinate one of their interval projections contains two of $0,1/2,1$ and so maps onto the preceding interval under $T$. One subcontinuum therefore has full projections at arbitrarily late coordinates. It meets every basic neighbourhood, since one sufficiently late coordinate determines all the earlier ones, and hence equals the limit.
+
+Write a point by giving $t=t_0$ and a sequence of choices $s\in\two^\N$ of inverse branches $u/2$ and $1-u/2$, numbered $0,1$ respectively. Use longitude $x\in C$ whose $n$th ternary digit, starting with $n=0$, is twice the parity of $s_0+\cdots+s_n$. This change of coordinates is a homeomorphism from $\two^\N$ to $C$. Draw $(x,4t-2)$ for $1/4\le t\le3/4$. From each end draw a straight segment to the point
+\[
+ (a,\ \pm(2+|x-a|))
+\]
+as $t$ runs linearly to $1$ at the top and to $0$ at the bottom. At the top $a=1/2$. At the bottom, for the first $1$ in $s$ at index $n$, take $a=(5/6)3^{-n}$, the centre of $[(2/3)3^{-n},3^{-n}]$. Take $a=0$ for the all-zero code. This is continuous, including at the all-zero code.
+
+For fixed centre and fraction $v$ along a segment, the horizontal distance from the centre and the height beyond the strip are
+\[
+ r(1-v),\quad (1+r)v,\qquad r=|x-a|.
+\]
+The sum is $r+v$. For fixed sum the second expression increases strictly with $v$ in the allowed range, so these data determine $v$ and $r$. The lower intervals are disjoint. Thus distinct longitudes can coincide only at an apex, in reflected pairs. These are exactly the ambiguities of the inverse branches. At $t=1$ one can flip $s_0$ and keep the rest fixed. At $t=0$ the first $1$ produces the value $1$ and the next choice alone can be flipped. The corresponding changes of ternary digits reflect $x$ about the indicated centres. For $0<t<1$ all choices are unique. The two continuous maps from the compact parameter space onto the inverse limit and onto the drawing therefore identify precisely the same pairs. This proves the asserted model.
+
+\subsection{Composants}
+Write $x\,R\,y$ when a proper subcontinuum of $K$ contains $x$ and $y$. Indecomposability gives transitivity by taking a union. The equivalence class of $x$, called its \emph{composant}, is connected as a union of connected sets through $x$. It is dense. Given an open set missing $x$, choose a nonempty open set with closure inside it and use boundary bumping on the component of $x$ in the complement.
+
+Every proper subcontinuum $L$ has empty interior. In fact $K\setminus L$ is connected. A separation into $U,V$ would make $L\cup U$ and $L\cup V$ proper closed connected sets covering $K$. For example, a clopen part of $L\cup U$ missing $L$ would be clopen in $K$, as it lies in the open set $U$. Now $L$ and the closure of its complement cover $K$, so the latter is $K$.
+
+Write $R=\bigcup_n R_n$ by taking the component relations of the complements of nonempty basic open sets, using a countable base. These relations are closed by the clopen description of components, and their sections are nowhere dense. Every proper subcontinuum misses a basic open set, proving the equality. For $S\subset K$ put $\sat S=\{y:\exists x\in S,\ x\,R\,y\}$. This \emph{saturation} is $F_\sigma$ when $S$ is compact, by compact projection, and is meagre and $F_\sigma$ when $S$ is countable.
+
+All of $\{x\}\times[-1,1]$ lies in one composant. If $A$ is a meagre saturated $F_\sigma$ set, then
+\[
+ L(A)=\{x\in C:(x,0)\in A\}
+\]
+is a meagre $F_\sigma$ in $C$. Otherwise one of its closed pieces would have interior, and saturation would put an open rectangle of $K$ in $A$. In particular the relation on $C$ given by $(x,0)\,R\,(y,0)$ is a countable union of closed nowhere dense relations, since its sections are meagre. We call $0,1$ and the gap endpoints of $C$ exceptional. All other longitudes are approached from both sides in $C$.
+
+\subsection{Why it suffices to meet continua}
+A compact set $B$ in the plane \emph{separates} $K$ if $K\setminus B$ is disconnected.
+
+\begin{lemma}\label{lem:plane}
+A subset $H$ of $K$ meeting every plane continuum that separates $K$ is connected.
+\end{lemma}
+\begin{proof}
+First, $H$ is nonempty since a circle separates two distinct points of $K$. A separation $H=H_0\sqcup H_1$ gives a compact separator of points $a\in H_0$, $b\in H_1$ missing $H$. Take the locus of equal distances to $H_0,H_1$ inside a large closed disk with $K$ in its interior, and include the boundary circle. Continuity of distance and the relative openness of the two sides give opposite strict inequalities at $a,b$.
+
+We show that any compact plane set $F$ separating $a,b$ has a component separating them. Identify the plane with $\mathbb C$. For a compact set $E$ missing $a,b$, the function
+\[
+ \phi(z)=(z-a)/(z-b)
+\]
+has a continuous logarithm on $E$ exactly when $a,b$ can be joined in its complement. Indeed, moving $a$ to $b$ along such a path deforms $\phi$ through nonvanishing maps to $1$. On a compact domain the existence of a logarithm persists along such a homotopy. Subdivide time so the ratio at successive times lies within distance $1$ of $1$ uniformly, then add logarithms of the ratios.
+
+Conversely, if there is no path, the open complement splits into two open sets separating the points, since its path components are open. The exterior of a large disk is connected, so after interchanging $a,b$ and negating the logarithm if necessary, the side $U$ containing $a$ is bounded. Extend the logarithm continuously to the plane by Tietze's theorem on each real coordinate. Use its exponential off $U$ and $\phi$ on $\cl U$. They agree on the boundary, yielding a continuous function vanishing only at $a$. On a large circle centred at $a$ it has a logarithm, hence also on a small concentric circle by radial deformation. Yet on the latter circle $z-b$ has a logarithm and $z-a$ does not. Indeed the imaginary part of any logarithm of $re^{it}$ differs from $t$ by a constant multiple of $2\pi$ on $[0,2\pi]$, which is impossible at the identified endpoints.
+
+If no component of $F$ separates $a,b$, each has a logarithm for $\phi$. Extend this logarithm to the plane as above. In a neighbourhood of the component, $\phi$ divided by the exponential of the extension lies within distance $1$ of $1$, giving a logarithm there as well. Each such neighbourhood contains a relatively clopen neighbourhood of the component in $F$. Take a finite subcover and disjointify it. The logarithms on these clopen parts combine to a logarithm on $F$, a contradiction. A separating component of the separator constructed in the first paragraph separates $K$ as well, proving the lemma.
+\end{proof}
+
+\section{A countable tree of compact sets}\label{sec:tree}
+
+A \emph{bundle} is the image of a map
+\[
+ (x,t)\longmapsto (x,h(x,t)),\qquad (x,t)\in C\times C,
+\]
+where $h$ is continuous, takes values in $(-1,1)$ and is injective in $t$ for each $x$. We use these product coordinates on the image. The root is $B_* = C\times(C-1/2)$, compact and nowhere dense in $K$.
+
+\subsection{Refining a bundle}
+Here is the approximation argument which allows us to retain finitely many specified points at every split.
+
+\begin{lemma}\label{lem:refine}
+Let $Y$ be compact metrizable and zero-dimensional, $S\subset Y$ finite and $E\subset Y\times C$ closed with nowhere dense sections $E_y$. Every continuous $f:Y\to C$ admits arbitrarily close uniform approximations $g:Y\to C$ which are continuous, equal $f$ on $S$, and satisfy
+\[
+ g(y)\notin E_y,\qquad g(y)\ne g(z)\quad(z\ne y)
+ \qquad\text{for each }y\notin S.
+\]
+The range of $g$ can be made nowhere dense in $C$.
+\end{lemma}
+\begin{proof}
+Use the complete uniform metric on continuous maps agreeing with $f$ on $S$. There are only countably many clopens in $Y$, since they are finite unions from a countable base. For each clopen $A$ missing $S$ impose the conditions
+\[
+ g(y)\notin E_y\quad(y\in A),\qquad g(A)\cap g(Y\setminus A)=\varnothing .
+\]
+Each is open by compactness. For density of the first condition perturb the current map on $A$ alone. At each point choose a nearby value outside its forbidden section. This constant value works on a neighbourhood by closedness and continuity. A finite clopen partition refining these neighbourhoods gives the perturbation. For the second condition approximate by a map constant on the cells of a fine finite clopen partition refining $A,Y\setminus A$ and separating the points of $S$. Keep the prescribed values on their cells and choose all other values distinct and different from the prescribed ones. The absence of isolated points in $C$ allows this with any prescribed positive tolerance.
+
+Choose a countable dense subset of $C$ missing $f(S)$ and require the range to miss each of its points. Each requirement is open by compactness and dense by the same finite approximation. Baire's theorem gives all conditions at once arbitrarily close to $f$. For any $y\notin S$ and $z\ne y$ some clopen neighbourhood of $y$ misses $S\cup\{z\}$, giving the required separation. The compact range has empty interior.
+\end{proof}
+
+Call a set \emph{independent} if it meets each composant at most once. Begin with a countable dense independent subset $D$ of $K$ avoiding the composants over exceptional longitudes. Choose one point in each nonempty basic open set outside these and all previously used composants, using Baire's theorem. We shall enlarge $D$ countably often while preserving these conditions. A point of $D$ in a bundle is called a \emph{pin}. No two pins have the same longitude.
+
+In a bundle $B$ let $F$ be a finite set of pins. Suppose $L$ is a closed obstacle with nowhere dense sections in the fibres of $B$. Given $\varepsilon>0$, we can find a subbundle $A$ containing $F$, meeting $L$ only in $F$, with nowhere dense sections in $B$ and fibre diameters at most $\varepsilon$. Indeed, take a continuous section $x\mapsto s(x)\in C$ in the parameters of $B$ through the specified pins, using a clopen partition separating their longitudes. Fix $t_*\in C$. Apply \cref{lem:refine} on $Y=C\times C$ to $f(x,t)=s(x)$, fixing $(x,t_*)$ at each prescribed longitude and forbidding parameter $u$ at $(x,t)$ when $(x,h(x,u))\in L$. The new height is
+\[
+ h_A(x,t)=h(x,g(x,t)).
+\]
+There is at most one fixed point per fibre, so the new parametrisation is injective on each fibre. The nowhere dense range of $g$ gives the required sparsity. By uniform continuity the new heights can all be kept within $\varepsilon/2$ of the chosen section.
+
+\subsection{Growing the tree}
+Keep a finite family of bundles below the root, any two nested or meeting only in pins. In a strict inclusion require the smaller bundle to have nowhere dense sections in the larger. To adjoin a child of $B$, include all earlier strict subbundles of $B$ in the obstacle, along with any prescribed finite exclusions. This finite union has nowhere dense sections. The preceding construction maintains the invariant also for ancestors of $B$ and for bundles already meeting $B$ only in pins.
+
+Build the countable family $\Tree$ and the final $D$ so that the following requests are all met. A \emph{window} is a nonempty relatively open subset of $C$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item In each bundle, the pin longitudes are dense. For a basic window, add a pin over a longitude in it avoiding all used and exceptional composants. This is possible by the assertion about $L(A)$ in \cref{sec:plane}.
+\item For any finite sets of pins to keep in $B$ and of other points of $D$ to exclude, and any positive bound on fibre diameter, there are two children meeting only in pins that satisfy both instructions and the bound. Construct one child and then include it in the obstacle for the second.
+\item Given $B$ and a window, there are two children whose heights lie on opposite sides of a fixed number throughout some smaller window. Use two different heights over a longitude in the given window, and approximate the corresponding constant-parameter sections closely enough. Continuity gives the smaller window.
+\end{enumerate}
+A countable basis and diameter bounds $1/(n+1)$ suffice. At every stage the requests involving the current objects are countable. Enumerate that list and in round $n$ process the first $n+1$ entries of each list from rounds $0$ through $n$, keeping all objects already chosen. Each finite set of points of the final $D$ appears together in some round, so all requests are met. The union of the successive dense independent sets is still independent.
+
+\subsection{Monochromatic separators}
+For $p\in K$ write $\tau(p)=\{B\in\Tree:p\in B\}$. A decreasing sequence $(B_n)$ of nodes with fibre diameters tending uniformly to zero has intersection a graph $\Gamma$ over $C$. It is continuous because projection gives a continuous bijection from a compact set onto $C$. Off $D$ its entire graph is recognised by one code, as expressed by the equivalence
+\[
+ p\in\Gamma\quad\Longleftrightarrow\quad
+ \tau(p)=\{B\in\Tree:B_n\subseteq B\text{ for some }n\}
+ \qquad(p\in K\setminus D).
+\]
+In fact a node containing such a $p\in\Gamma$ must be comparable with every $B_n$. It cannot lie in them all since each of its fibres has more than one point. The reverse implication follows by testing the $B_n$ themselves.
+
+\begin{lemma}\label{lem:graphs}
+Given a binary colouring of $D$ and $F\subset K\setminus D$ of cardinality less than $\cont$, there are two such graphs, strictly ordered over a common clopen window $V$, whose restrictions to $V$ have union $J$ satisfying
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $J$ separates $K$, is contained in $B_*$ and misses $F$,
+\item all pins of $J$ have one colour, and their longitudes are dense in $V$ on each graph.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+There are a node $B$, a window $W$ and a colour dense in longitude over $W$ in \emph{every} node contained in $B$. Use red at the root on all of $C$ if possible. Otherwise some node misses red over a window, and all nodes below it have dense blue longitudes there. Use request (3) and shrink the resulting window to a clopen $V$.
+
+Starting in each of the two ordered children, enumerate a base of nonempty open subsets of $V$ and enumerate $D$. At step $n$ select a pin of the chosen colour over the $n$th basic set in the current node. Retain all selected pins and exclude the $n$th point of $D$ if of the other colour. Use request (2) with bound $1/(n+1)$ to continue in two ways. Along every binary branch the limiting graph has the required pins and excludes the other colour. Each point off $D$ lies on the graph of at most one branch of this binary construction, by looking at the first split. There are $\cont$ branches, so choose one missing $F$ in each construction.
+
+Write $l<u$ for the resulting functions on $V$. The region
+\[
+ \{(x,y):x\in V,\ l(x)<y<u(x)\}
+\]
+is nonempty and open in $K$, and its relative boundary lies in $J$. Points on a vertical fibre above $u$ lie outside its closure. This gives the separation and proves the lemma.
+\end{proof}
+
+We use only the traces $J$ in $K$. To realise them as traces of closed plane curves, first restrict to a smaller window $C\cap[a,b]$ with $a,b\notin C$ on which the graphs lie in disjoint height intervals. Extend each function by linear interpolation across the gaps and constantly at the two ends, and join their ends by vertical segments outside $K$. Restricting the graphs to a smaller window preserves the density of pins.
+
+\section{Choosing a point after many separators}\label{sec:avoid}
+
+We first give a form of the perfect set argument used twice below. On a dense $G_\delta$ subset $G$ of a Cantor window, any countably many closed nowhere dense relations in $G^2$ can be avoided on all distinct pairs of a set of cardinality $\cont$. To see this, use a compatible complete metric on $G$, which has no isolated points. Starting with $G$, split each of finitely many open cells at a level into two smaller nonempty open cells. Choose their centres jointly in the finite product of the prescribed parent cells, avoiding the first $n$ relations on every ordered pair of different indices at step $n$. Each condition is dense open by openness of the coordinate projections onto pairs, and we can include the diagonal among the relations. Shrink around the centres to obtain pairwise disjoint closures inside the parents, of diameter at most $2^{-n}$, whose products still avoid these relations. The branch limits are distinct and have the required property. They form a Cantor set, since shrinking diameters give continuity of the map from the compact binary sequence space.
+
+\begin{lemma}\label{lem:residual}
+Let $A$ be a meagre saturated $F_\sigma$ set containing $D$ and all exceptional composants. Let $(J_i)_{i\in I}$ be traces as in \cref{lem:graphs}, and $r_i\in K$, with $|I|<\cont$. If $P\subset D$ is finite, then
+\[
+ H=(D\setminus P)\cup
+ \left(K\setminus\left(A\cup\bigcup_{i\in I}\bigl(\sat{\{r_i\}}\cup J_i\bigr)\right)\right)
+\]
+is connected.
+\end{lemma}
+\begin{proof}
+Take a plane continuum $B$ separating $K$. By \cref{lem:plane} it suffices to meet $B$. Suppose $B\cap D\subset P$. For each $i$ the projection of $B\cap J_i$ onto $C$ is closed and nowhere dense. Indeed, on either graph a window of intersection would put infinitely many pins in $B$.
+
+Apply the perfect set argument on $C\setminus L(A)$ to the closed pieces of the composant relation at height zero. They remain nowhere dense on this dense subspace. We get $\cont$ distinct composants outside $A$, so we can take one different from every $\sat{\{r_i\}}$. It is dense and connected, and hence meets $B$ at some $p$. This argument works for every one of these composants, so $B$ is nondegenerate. If $p$ lies outside the open strip it already works. Otherwise take a nondegenerate subcontinuum $L$ of $B$ through $p$ in $\R\times(-1,1)$ by boundary bumping. If $L$ is vertical it contains a segment in our composant. Each $J_i$ costs at most two points of the segment. We are done in that case.
+
+Otherwise the first projection of $L$ is a nondegenerate interval containing the nonexceptional longitude of $p$. It therefore contains a Cantor window $U$. For each $x\in U$ let $z(x)$ be the point of $B$ of least height over $x$ in $[-1,1]$. This is a Borel choice, since the height sublevel sets are compact projections relative to $U$. The countably many tests $z(x)\in T$, $T\in\Tree$, are Borel. Each agrees with an open set off a meagre set. Remove those meagre sets and the boundaries of the open sets, as well as $L(A)$, passing to a dense $G_\delta$ subset $G$ of $U$ on which all tests are relatively clopen. Thus
+\[
+ \sigma:G\longrightarrow \two^{\Tree},\qquad \sigma(x)=\tau(z(x))
+\]
+is continuous, identifying sets with their characteristic functions. None of these selected points is in $D$.
+
+Let $E=\{x\in G:z(x)\in J_i\text{ for some }i\}$. At each $x\in E$ the code $\sigma$ fails to be locally constant. Indeed, stay inside the window for one $J_i$ hit at $x$. Constancy on a relative neighbourhood would put all the corresponding $z$ on that same graph by the code test. This contradicts nowhere density of the projection of $B\cap J_i$, since $G$ is dense in $U$.
+
+Consequently the relation
+\[
+ \{(x,y)\in G^2:x\in E,\ \sigma(x)=\sigma(y)\}
+\]
+is nowhere dense, with no regularity assumption on $E$. Its closure lies in the closed relation of equal codes. If the closure contained an open rectangle, the first factor would meet $E$ and $\sigma$ would be constant there by fixing a point of the second factor. This contradicts the preceding paragraph.
+
+Use the perfect set argument again, now adding the closure of this relation to the closed composant tests on $G$. The resulting $\cont$ points $z(x)$ lie in distinct composants and each restricted graph used in the $J_i$ contains at most one of them. Each $i$ thus excludes at most three candidates, including the excluded composant. Some point remains in $H\cap B$. This finite multiple of $|I|$ is less than $\cont$ even if $\cont$ is singular.
+\end{proof}
+
+\section{Compact witnesses and the planar example}\label{sec:carrier}
+
+\begin{lemma}\label{lem:prepare}
+For each $d\in D$ one can choose a Cantor set $Q_d$ containing $d$ with $D\cap Q_d$ dense in it, in such a way that $S=\bigcup_{d\in D}Q_d$ is independent, $\sat S$ is meagre and $F_\sigma$, and $S\cap B_*\subset D$.
+\end{lemma}
+\begin{proof}
+Proceed in a countable enumeration of $D$. When treating $d$, let $N$ be the union of $B_*$, $\sat D$ and the saturations of all earlier pieces. By induction it is a meagre $F_\sigma$, say $N=\bigcup_j N_j$ with $N_j$ closed nowhere dense. We construct an independent Cantor set $Q_d$ whose points outside $D$ miss $N$ and whose saturation is meagre. This preserves independence of the union with $D$ and all earlier pieces.
+
+Write $R$ off the diagonal as a countable union of compact sets $T_j$, using the closed relations $R_n$ from \cref{sec:plane} and lower bounds $1/m$ on the distance between the two points. Enumerate all pairs $(n,V)$ of an index and a nonempty basic open subset of $K$.
+
+Start with the cell $K$ and the reserved point $d$. Each level consists of finitely many disjoint compact cells with nonempty interiors. Keep a finite increasing set of reserved points of $D$, all in cell interiors. At step $j$ record the current reserved set $F_j$, then add two distinct new points of $D$ in each cell interior, avoiding $N_0,\ldots,N_j$ and all earlier points. This is possible by density and the absence of isolated points in $K$. Call the enlarged finite set $F$.
+
+For the next pair $(n,V)$ choose a nonempty open $W$ with $\cl W\subset V\setminus R_n[F]$. This is possible since $R_n[F]$ is a finite union of closed nowhere dense sets. By symmetry $F$ misses the compact set $R_n[\cl W]$. Also $F\times F$ misses $T_0,\ldots,T_j$. Shrink disjoint compact neighbourhoods of the points of $F$ inside their parent interiors to diameter at most $2^{-j}$, so their union avoids $R_n[\cl W]$ and its square avoids all those $T_i$. This is possible by closedness and finiteness. For $i\le j$, require neighbourhoods about points outside $F_i$ to miss $N_i$, as those points were added after $F_i$ was recorded. These neighbourhoods are the new cells.
+
+The intersection of the nested unions of cells is compact, has no isolated point by splitting, and has a clopen base by shrinking diameters. Every cell retains a point of $D$, so the trace is dense. The square restrictions give independence. A limit point in $N_i$ lies within $2^{-j}$ of $F_i$ at every step $j\ge i$, hence belongs to $F_i\subset D$. For every $n$ the compact set $R_n[Q_d]$ misses a nonempty open subset of each basic open set, so $\sat{Q_d}$ is meagre and $F_\sigma$. Countable union completes the induction.
+\end{proof}
+
+Here and below a nonempty perfect totally disconnected compact metric space is called a Cantor set. It has a clopen base by the component description in \cref{sec:plane}. The clopen partition construction in \cref{lem:matching} below also gives the usual homeomorphism with $C$.
+
+\begin{proof}[Proof of \cref{thm:plane}]
+Fix $A=\sat S\cup\sat{E_0}$ where $E_0$ consists of the points at height zero over exceptional longitudes. Use the initial ordinal of cardinality $\cont$. Enumerate, with repetitions if necessary, both the colourings of $D$ and all pairs $(P,\chi)$ with $P\subset D$ finite and $\chi$ a nonconstant binary colouring of $D\setminus P$. These families have size at most $\cont$ since $D$ is countable.
+
+At stage $\alpha$ apply \cref{lem:residual} to $P=P_\alpha$ and the earlier pairs $(r_i,J_i)$, $i<\alpha$. The closures of the two colour classes of $\chi_\alpha$ cover $K$ since $D\setminus P$ is dense. Both meet $H$. Connectedness gives a common point $r_\alpha\in H$. It misses $P$, and if outside $D$ it avoids $A$, all earlier traces and all earlier chosen composants. Now apply \cref{lem:graphs} to the $\alpha$th colouring of all of $D$, avoiding all $r_i\notin D$ for $i\le\alpha$. This gives $J_\alpha$.
+
+Put $M=S\cup\{r_\alpha:\alpha<\cont\}$. It is independent. For each $\alpha$ choose a sequence of points from each colour class of $\chi_\alpha$ tending to $r_\alpha$, allowing a constant sequence at $r_\alpha$ itself. Replace each term $d_n$ of either sequence by a clopen neighbourhood of $d_n$ in $Q_{d_n}$ of diameter below $1/(n+1)$ missing $P_\alpha$. Their union together with $r_\alpha$ is compact, since the neighbourhoods converge to that point. It has dense $D$-trace and no isolated point. It lies in $S\cup\{r_\alpha\}$ and hence its saturation is meagre. In particular it is a proper compact subset of $K$. The closure of any nondegenerate connected subset in it would be a proper subcontinuum containing two of its points, contrary to independence. Thus this union is the required Cantor set $Q$ for (b).
+
+A separation of $M$ would induce a nonconstant colouring of the dense $D$ contradicted by (b) with $P=\varnothing$. Any nondegenerate connected subset of $M$ is dense in $K$, again because its closure cannot be a proper subcontinuum. Now
+\[
+ M\cap J_\alpha=D\cap J_\alpha .
+\]
+Indeed, the prepared sets meet the root only in $D$, and noncore $r_i$ miss $J_\alpha$ by the choice of the later of $r_i,J_\alpha$, including the curve choice at the same stage. If two nondegenerate connected subsets have disjoint traces on $D$, colour the trace of the first red and the rest of $D$ blue. Each subset meets both open sides of its separator by density and so must meet the separator. Its monochromatic trace makes this impossible. This proves (a).
+
+A connected space in which every nondegenerate connected subset is dense is called \emph{widely connected}. In any widely connected $T_1$ space $Y$, removing finitely many points preserves wide connectedness. Indeed, a separation $Y\setminus\{p\}=U\sqcup V$ would make $U\cup\{p\}$ closed, proper and nondegenerate. It is connected, since any nonempty clopen part missing $p$ would be clopen in $Y$. This contradicts density. The puncture, being connected, is again widely connected, since every nondegenerate connected subset is dense even in $Y$. Iterate this argument in $M$. Each finite deletion leaves infinitely many points, so in particular there is no dispersion point.
+
+Finally, a compatible complete metric on $M$ would make $M$ a dense $G_\delta$ in $K$ by the complete metrizability theorem for subspaces of metric spaces. In the open strip write its trace as an intersection of dense open sets. For each of those sets and each basic open height interval the longitudes where the set meets the interval form a dense open subset of $C$, by open projection. Baire's theorem gives a longitude satisfying every requirement. A second application in $(-1,1)$ makes that vertical section of $M$ dense, contradicting independence.
+\end{proof}
+
+\section{A Polish space with a discrete set of marked points}\label{sec:strip}
+
+The rest of the construction uses the metric gluing method of \cite{J2}. We include the details because a direction of approach matters at the marked points. A \emph{Polish} space is a separable completely metrizable space. A \emph{port} will mean one of the points along which copies are identified. A colouring is continuous when its two classes are clopen.
+
+\begin{proposition}\label{prop:piece}
+There is a totally disconnected Polish space $Z$ with a continuous surjection $p:Z\to C$ and a countable closed discrete set of ports $F$ such that $B=p(F)$ is dense in $C$, every point of $B$ is approached in $C$ from both sides, and the fibre over each $b\in B$ consists of just its port. The following two properties hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For finite $E\subset Z$, every nonempty clopen of $Z\setminus E$ meets $F\setminus E$.
+\item For every continuous binary colouring of $Z$, the port colours are constant in some neighbourhood of each $c\in C\setminus B$, when read on $B$. At $b\in B$ all sufficiently close ports with longitude less than $b$ have the colour of its port.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Rows with jumps}
+We adapt the completed graphs of Dijkstra and Lipham \cite[\S5.1]{DL}. Enumerate the rationals without repetition as $(q_m)$, and enumerate $\N^2$ by $(m(j),k(j))$, $j\ge0$. Choose distinct nonexceptional $b_j\in C$ so that $\{b_j:m(j)=m\}$ is dense for each $m$, by assigning a basic open set to every pair. Put $w_j=2^{-j}/64$, so $\sum_j w_j=1/32$. Define
+\[
+ g(x)=\sum_j w_j\sgn(x-b_j)\sqrt{|x-b_j|},
+ \qquad t_j=q_{m(j)}+g(b_j).
+\]
+This is a continuous increasing function by uniform convergence, with $|g|\le1/32$. Every summand is increasing, so
+\begin{equation}\label{eq:tilt}
+ |g(x)-g(b_j)|\ \ge\ w_j\sqrt{|x-b_j|}.
+\end{equation}
+Transform height by
+\[
+ T_x(t)=t+\sum_j w_j\frac{t-t_j}{|x-b_j|+|t-t_j|},
+\]
+setting a singular fraction to zero. Each fraction is nondecreasing in $t$ and bounded in absolute value by $1$. Complete the transformation at $(b_j,t_j)$ by allowing the singular fraction all values in $[-1,1]$. Denote the resulting interval by $[T_x^-(t),T_x^+(t)]$, a singleton away from the centres.
+
+For row $m$ evaluate this interval at $t=q_m+g(x)$, writing its endpoints as $l_m(x),u_m(x)$. Set
+\[
+ D_m=\{(x,y):x\in C,\ l_m(x)\le y\le u_m(x)\},\qquad
+ F_m=\{(b_j,T_{b_j}(t_j)):m(j)=m\}.
+\]
+At fixed $x$ the completed intervals are strictly ordered for strictly ordered inputs. Each completed summand is ordered, and the leading $t$ supplies strictness. Thus rows are disjoint. Their lower endpoints are lower semicontinuous and upper endpoints upper semicontinuous. This holds for each summand by the chosen extreme values at its singularity and passes to the series by uniform convergence. The rows are compact by these inequalities and the height bounds. Each vertical interval has length at most $1/16$.
+
+At $b_j$ on row $m(j)$ the two endpoints are $T_{b_j}(t_j)\pm w_j$. Both row functions tend to the lower endpoint from the left and to the upper endpoint from the right. Indeed by \eqref{eq:tilt} the ratio $|x-b_j|/|g(x)-g(b_j)|$ tends to zero, making the $j$th fraction tend to $-1$ and $1$ respectively. All other terms are continuous at the centre and their tails are uniformly small, even for the completed functions. Away from the jumps of a given row its two functions coincide and are continuous there. In particular $F_m$ is discrete, since the middle of a jump has a neighbourhood in the row lying over its longitude alone.
+
+For fixed $x$ the union of all row intervals is dense in $\R$. Indeed the completed transform takes all heights. For a requested height $y$, the closed sets $\{t:T_x^-(t)\le y\}$ and $\{t:T_x^+(t)\ge y\}$ cover $\R$ and both are nonempty by bounded displacement. A point in their intersection gives the input. If it is a jump the interval is already in a row. Otherwise approximate the input by $q_m+g(x)$ and use continuity at that input.
+
+\subsection{Removing the rows}
+In $C\times\R$ set
+\[
+ Y=(C\times\R)\setminus\bigcup_m(D_m\setminus F_m),\quad
+ \Omega=\{(x,y):y>u_0(x)\},\quad
+ F=F_0,\quad B=\pr_1 F.
+\]
+Take
+\[
+ Z=F\ \cup\ \bigl((Y\cap\Omega)\setminus(B\times\R)\bigr)
+\]
+with its subspace topology and let $p$ be first projection. A discrete subset of a metric space is relatively open in its closure, by taking isolating open neighbourhoods, hence is $G_\delta$. Thus $Y$ is $G_\delta$ and so is $Z$, since $\Omega$ is open, $B$ countable and a finite union of $G_\delta$ sets is $G_\delta$. Consequently $Z$ is Polish. We have $F=Z\cap D_0$, so the ports are closed and discrete.
+
+Any connected subset of $Y$ lies on one vertical line. A nondegenerate interval there would meet a row in its interior by density. The only retained row points are jump midpoints, each flanked vertically by omitted points. This rules out the interval. For $x\notin B$ choose a closed interval of length two above the boundary row at $x$. If only countably many points remained outside the rows, the nonempty row sections cut down to this interval and the remaining singletons would partition it into countably many disjoint closed sets. Sierpi\'nski's closed partition theorem for continua would force a single part, contrary to the length bound. Thus $p$ is onto, and its fibres over $B$ are singletons by construction.
+
+For the interval case of the partition theorem, start with a closed interval meeting at least two parts. List the parts and successively choose closed subintervals meeting at least two parts and missing the next listed part. If it meets the current interval, some component of its relative complement approaches a point of that part. This component cannot lie in a single other closed part. Two points of different parts in the component therefore bound a suitable subinterval. If the listed part is already absent, keep the current interval. Compactness gives a point missing every part, a contradiction.
+
+\subsection{How colours cross the rows}
+Fix a finite $E\subset Z$ and a continuous binary colouring of $Z\setminus E$. Call the longitudes in
+\[
+ G=C\setminus\bigl(\{b_j:j\in\N\}\cup p(E)\bigr)
+\]
+generic. They form a dense $G_\delta$. Over $G$ each row removes a single height, so points of $Z\setminus E$ are dense on each generic open ray above row zero. These points together are dense in $\Omega$, by openness of $\Omega$, and approach every port from the left because of the lower limit of the boundary row. In particular they are dense in $Z\setminus E$.
+
+Take the closures $A_0,A_1$ in $C\times\R$ of the generic points of the two colours. They cover $\Omega$ and their intersection misses $Z\setminus E$ by continuity. We claim that every generic ray has just one colour on its surviving points. If a ray had both colours, its connectedness before the row deletions would give a point of
+\[
+ H=A_0\cap A_1\cap\Omega\cap(G\times\R).
+\]
+This is a Polish space, covered by the relatively closed internal rows $D_m$, $m\ne0$. Baire's theorem gives an open rectangle $U\times(\alpha,\beta)\subset\Omega$ meeting $H$ with that intersection contained in a single $D_m$. On $U\cap G$ this row is the graph of the continuous function $l_m=u_m$. Take $(x,t)$ in the intersection and fix $\alpha<a<t<b<\beta$.
+
+At heights $a,b$ above $x$ each point belongs to just one $A_i$. On shrinking $U$ about $x$ these memberships persist for all generic longitudes, by closedness and the cover. We can also require $a<l_m\le u_m<b$ throughout $U$ by semicontinuity, and $U\cap p(E)=\varnothing$. On each generic vertical interval in the rectangle below the graph the closed cover has no overlap, so the whole interval belongs to the class of its point at height $a$. The interval above the graph similarly belongs to the class at $b$. If these classes agreed, no actual generic point of the other colour could occur in this rectangle, since the graph itself is omitted there. That contradicts $(x,t)$ being in both closures.
+
+Choose $b_j\in U$ with $m(j)=m$. The midpoint of this jump lies between $a$ and $b$ and belongs to $Z\setminus E$, since its longitude is outside $B$ and the other rows are disjoint. At its fixed height, nearby generic longitudes to the left are above the graph, and those to the right are below, by the two one-sided limits. Thus this midpoint lies in both closed sets, a contradiction. This proves the claim.
+
+\begin{proof}[Conclusion of the proof of \cref{prop:piece}]
+For (i), colour the given nonempty clopen part of $Z\setminus E$ red and its complement blue. The red part contains a generic point. Take a rectangle about that point in $\Omega$ meeting $Z\setminus E$ only in this part. Over the horizontal window of the rectangle, every generic ray has its surviving points in the part, by density along the ray and the claim. Every surviving port in the window is a limit of such points from its left. There are infinitely many such ports since $B$ is dense and $E$ finite. This proves (i).
+
+For (ii) start with the given continuous colouring and take $E=\varnothing$. At a longitude outside $B$, a rectangle about any point of its fibre gives the same conclusion for all ports in a neighbourhood. At $b\in B$ choose a monochromatic rectangle about the port with height interval strictly inside the jump. Generic rays sufficiently close on the left meet it by the left limit of $u_0$, and hence carry the port's colour. Every sufficiently close port on that side is again a limit of these rays.
+\end{proof}
+
+\section{From compact witnesses to a complete metric}\label{sec:glue}
+
+\begin{lemma}\label{lem:matching}
+Let $C_0,C_1$ be Cantor sets with countable dense subsets $B_0,B_1$. A homeomorphism $h:A_0\to A_1$ between closed nowhere dense subsets satisfying $h(A_0\cap B_0)=A_1\cap B_1$ extends to a homeomorphism carrying $B_0$ onto $B_1$.
+\end{lemma}
+\begin{proof}
+Keep finite matched clopen partitions, initially the two whole spaces, such that $h$ matches the traces of corresponding cells on $A_0,A_1$. Alternately take the first still unmatched point in an enumeration of either dense set and match it with an unused dense-set point of the corresponding cell outside the prescribed closed set. There are infinitely many choices by nowhere density and the absence of isolated points. Adjoin that pair to the prescription. The enlarged prescription remains a homeomorphism of closed nowhere dense sets since each newly added point is isolated in the enlarged set.
+
+After each such step, refine inside each matched pair of cells to mesh below $2^{-n}$ on both sides. First take finite clopen partitions this fine, and refine their traces on the prescribed sets by one another via the prescription. Around the resulting finitely many nonempty trace pieces choose disjoint clopen neighbourhoods contained in their respective fine cells, meeting the prescribed sets exactly in the designated traces. Compactness and a clopen base give these neighbourhoods, and one can leave a nonempty clopen remainder on each side by reserving a point outside the prescription. Partition the remainders into small clopens and split further to equalise the two finite numbers of pieces. Match the neighbourhoods by their traces and the remaining pieces arbitrarily. If no traces occur, just use the latter operation. Nested matched cells with vanishing mesh give inverse continuous maps. Every prescribed pair is respected and both enumerations are exhausted.
+\end{proof}
+
+Use $M,D$ from \cref{thm:plane}. Call a Cantor subset $Q$ of $M$ admissible if $Q\cap D$ is dense in it and $\sat Q$ is meagre. Every witness constructed in \cref{sec:carrier} is admissible. For each homeomorphism $h:C\to Q$ onto an admissible set carrying $B$ onto $D\cap Q$, label each port $z$ by $h(p(z))\in D$.
+
+\begin{lemma}\label{lem:obstruction}
+For each finite $P\subset D$ and nonconstant binary colouring of $D\setminus P$ some such $h$ has $Q\cap P=\varnothing$ and the induced port colours have no continuous extension to $Z$.
+\end{lemma}
+\begin{proof}
+Choose $Q$ and the common limit $r$ of the two colours by \cref{thm:plane}(b) and its construction. If $r\notin D$, prescribe $h(c)=r$ for some $c\notin B$. Apply \cref{lem:matching}. Both colours now accumulate at $c$, contrary to \cref{prop:piece}(ii) for the trace of any continuous colouring.
+
+If $r\in D$, choose a sequence of distinct points in $Q\cap D$ of the opposite colour converging to $r$. At a fixed $b\in B$ choose distinct $b_n\in B$ approaching $b$ from the left. Match the sequences term by term and $b$ to $r$. These convergent sequences with their limits are closed nowhere dense, since a nonempty open set in a Cantor set is uncountable. Apply \cref{lem:matching} again. The left-hand condition of \cref{prop:piece}(ii) rules out extension.
+\end{proof}
+
+\subsection{The metric}
+Use a copy of $Z$ for every pair $(h,s)$ as above with $s\in\R$, writing $i$ for this index. There is at least one $h$ by \cref{lem:obstruction}. Bound the metric $d_M$ of $M$ by truncating at one. Equip the copy with a compatible complete metric $\rho$, and put $f_i=h\circ p$. By Tietze extension there is a continuous real function $u$ assigning distinct integers to its ports, since the ports form a countable closed discrete set. Use the modified metric
+\[
+ d_i(x,y)=\min\{1,\max\{\rho(x,y),|u(x)-u(y)|,d_M(f_i(x),f_i(y))\}\}.
+\]
+The maximum satisfies the triangle inequality, and truncation at one preserves it by subadditivity. The metric separates points by $\rho$. It gives the same topology by continuity of the additional coordinates. Its Cauchy sequences are $\rho$-Cauchy, so it is complete. Distinct ports are at distance one and $f_i$ is nonexpanding. Adjoin every missing label of $D$ to this copy as an isolated point at distance one from all other points, and send it to that label under $f_i$. These extensions preserve all stated metric properties, since the old distances are bounded by one and a Cauchy sequence visiting the added points infinitely often is eventually constant.
+
+Identify identical labels in all the enlarged copies, calling their common set $D_X$ and the resulting space $X$. Keep $d_i$ within each piece and use
+\begin{equation}\label{eq:metric}
+ d(x,y)=\inf_{k\in D_X}\bigl(d_i(x,k)+d_j(k,y)\bigr)
+\end{equation}
+between distinct pieces $i,j$. This agrees with the prescribed distances when an endpoint is in $D_X$, by the triangle inequality and the common metric there. For the triangle inequality, any finite chain made of steps within pieces changes pieces only at labels. Between its first and last change it costs at least the common distance of those labels, by applying the triangle inequality to the successive label distances. This cost can be absorbed into the last piece, leaving a route through a single label, or into the original piece if the endpoints are there together. Thus the displayed distances are the infima of chain lengths, which are symmetric and satisfy the triangle inequality by concatenation. Distinct points in one piece have positive distance. Points off the labels in different pieces have distance at least the sum of their distances to the closed label set, so this is a metric.
+
+Each piece embeds isometrically. Its part off $D_X$ is open since the distance to $D_X$ is positive there. The labels are closed and discrete since distinct ones have distance one. A Cauchy sequence whose distances to $D_X$ tend to zero converges to a label by approximating it by a Cauchy sequence of labels. Otherwise these distances, being a Cauchy sequence of real numbers, are eventually bounded below by a positive number. The sequence must then eventually lie in one complete piece. Thus $X$ is complete.
+
+\subsection{Connectedness and intersections}
+Let $E\subset X$ be finite and colour $X\setminus E$ continuously in two colours. If both colours occur, both occur on the surviving labels. Indeed a point off the labels lies in a copy of $Z$ where \cref{prop:piece}(i) applies after the finite deletion. Now apply \cref{lem:obstruction} to this label colouring with $P$ the deleted labels. All ports of the resulting copy avoid $P$. Only finitely many of the repeated copies meet $E$ off $D_X$, since these open parts are disjoint. On an untouched copy of the original $Z$ the colouring would extend the forbidden trace. This contradiction proves (i) of \cref{thm:main}.
+
+The maps $f_i$ agree on labels and induce a nonexpanding map $f:X\to M$ by \eqref{eq:metric}. Its fibres over $D$ are singletons by the port condition and $h^{-1}(D)=B$. Other fibres miss $D_X$ and are totally disconnected, since a connected subset of their union of disjoint open parts lies in a single totally disconnected piece. Thus nondegenerate connected subsets have nondegenerate connected images. By \cref{thm:plane}(a) two such images meet at some $d\in D$. The unique point over $d$ belongs to both original sets. This proves (ii).
+
+\section{What a separable subspace can see}\label{sec:light}
+
+A space is \emph{punctiform} if every compact connected subset has at most one point. A continuous map with totally disconnected fibres is called \emph{light}.
+
+\begin{theorem}\label{thm:light}
+Let $f:X\to Y$ be a light map into a regular $T_1$ punctiform space. Suppose $E\subset X$ and $f(E)\subset H$ for some $\sigma$-compact $H\subset Y$. Suppose $X\setminus E$ is covered by open subsets $U_i$ of $X$ such that $f(U_i)\subset H\cup K_i$ for $\sigma$-compact $K_i\subset Y$. Then every $A\subset X$ with $A\setminus E$ Lindel\"of is totally disconnected.
+\end{theorem}
+\begin{proof}
+Countably many $U_i$ cover $A\setminus E$. Their corresponding $K_i$ together with $H$ have $\sigma$-compact union $S$ containing $f(A)$. This regular Lindel\"of space is normal. Indeed for disjoint closed sets use countable open covers of each by sets whose closures miss the other, and remove from each open set the closures of all sets up to its index in the opposite cover.
+
+Write $S=\bigcup_n L_n$ with $L_n$ compact. Each $L_n$ has singleton components by punctiformity and hence a clopen base by the component argument in \cref{sec:plane}. Starting with disjoint closed sets $P_0,Q_0$ of $S$, choose a clopen partition of $L_n$ separating its traces on $P_n,Q_n$. This is possible by a finite clopen cover of the first trace missing the second, allowing empty parts. Adjoin the respective parts to $P_n,Q_n$, then take disjoint closed neighbourhoods $P_{n+1},Q_{n+1}$ of the resulting closed sets by normality. The two increasing unions are open, disjoint and cover $S$. In particular any two distinct points of $S$ can be separated by a clopen set. A nonempty connected subset of $A$ therefore has singleton image in $S$, and lies in a totally disconnected fibre.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:main}]
+The planar $M$ is punctiform. A compact connected subset with two points would be dense in $K$ and closed in $K$, forcing $M=K$, contrary to independence on vertical fibres. Apply \cref{thm:light} to the map $f$ above with $E=D_X$, $H=D$ and $U_i$ the open part of the $i$th piece off $D_X$. Its image lies in the compact Cantor set used for that piece. For every separable $A\subset X$, metrizability gives a countable base on $A$ and thus on $A\setminus D_X$, making this difference Lindel\"of. This proves (iii) and finishes the proof.
+\end{proof}
+
+\newpage
+\subsection*{The Polish question}
+A Polish example would combine the separability of the planar set with the complete metrizability of the amalgam. The last theorem explains an obstacle to achieving this by passing to a subspace. Even without requiring the subspace to admit a complete metric, separability alone rules out nondegenerate connectedness inside $X$.
+
+\begin{openproblem}[Lipham {\cite[\S7, Question~1]{Lipham}}, \TbeOp{0169}]
+In $\ZFC$, does there exist a nondegenerate Polish biconnected space without a dispersion point?
+\end{openproblem}
+The construction under $V=L$ in \cite{J2}, based on work directed by Vinicius de Oliveira Rodrigues with GPT-6.3 Astra, gives such a Polish space under that additional assumption. The question in $\ZFC$ remains open.
+
+\begin{thebibliography}{9}
+\bibitem{BVW} T.~Banakh, M.~Vovk and M.~R.~W\'ojcik,
+\emph{Nonseparably connected complete metric spaces},
+\href{https://arxiv.org/abs/0903.4781}{arXiv:0903.4781} (2009).
+\bibitem{DL} J.~J.~Dijkstra and D.~S.~Lipham,
+\emph{On cohesive almost zero-dimensional spaces},
+Canad.\ Math.\ Bull.\ \textbf{64} (2021), 429--441.
+\href{https://arxiv.org/abs/2002.07010}{arXiv:2002.07010}.
+\bibitem{J2} Gemini 4 Neon, Claude Opus and GPT-6.3 Astra,
+\emph{Complete metric and Polish biconnected spaces without a dispersion point},
+Topology by Example \href{https://topologybyexample.com/journal/00002/}{TBE-J-00002}, v1.0.1 (2026).
+\bibitem{Thesis} D.~S.~Lipham,
+\emph{Compactifications of indecomposable topological spaces},
+Ph.D.\ dissertation, \href{https://auetd.auburn.edu/handle/10415/5638}{Auburn University} (2016).
+\bibitem{Lipham} D.~S.~Lipham,
+\emph{Widely-connected sets in the bucket-handle continuum},
+Fund.\ Math.\ \textbf{240} (2018), 161--174.
+\href{https://arxiv.org/abs/1608.00292}{arXiv:1608.00292}.
+\bibitem{Miller} E.~W.~Miller,
+\emph{Concerning biconnected sets},
+Fund.\ Math.\ \textbf{29} (1937), 123--133.
+\href{https://doi.org/10.4064/fm-29-1-123-135}{doi:10.4064/fm-29-1-123-135}.
+\bibitem{Vol1} \emph{Separation, Connectedness, and Covering},
+Topology by Example, vol.~1, v0.5.0 (2026).
+\end{thebibliography}
+\end{document}
