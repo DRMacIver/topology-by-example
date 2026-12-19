@@ -1423,6 +1423,7 @@ public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
 public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup
 public import TopologyByExample.Spaces.SigmaProductCantorCube
 public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.SimpleTails
 public import TopologyByExample.Spaces.SineContinuumNetwork
 public import TopologyByExample.Spaces.SlalomChain
 public import TopologyByExample.Spaces.SlalomCompactum
