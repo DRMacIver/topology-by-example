@@ -1385,6 +1385,45 @@ effective bits**. The 68,660 dimension-40 cubes survive intact.
   a point closure let us [extract a sequence](../../content/theorems/gdelta-space-pseudoradial-sequential.md)
   witnessing failure of closedness.
 
+## Compact trace selectors
+
+From `ac778ae5b`, the [nineteen implications](compact-trace-selectors.txt)
+reduce the full ZFC count from **5,265,315,119,086,357,808** to
+**4,964,003,133,882,067,694**. This removes **301,311,985,204,290,114**
+assignments, or **5.723%** and **0.08502 effective bits**. The countable
+tightness corollary follows jointly from the other rules and the earlier
+theory.
+
+For a sequence, call an index set positive when its image has no compact
+bound. The key step is that the [$k$-Menger property alone](../../content/theorems/compact-traces-select-k-menger.md)
+lets us choose one index from each of a sequence of positive sets with
+the chosen indices still positive. This replaces a $k$-Rothberger
+hypothesis in the argument [bounding sequences](../../content/theorems/compact-bounds-strategic-sequences.md)
+from a winning strategy. In particular a strategically $k$-Menger
+$k_1$-space is $\sigma$-compact. A Markov strategy gives hemicompactness
+in a $k_1$-space or a pseudoradial space.
+
+Of the 68,660 maximum cubes, **680** are cut and **67,980** remain
+of dimension 40. The table counts cubes separately, including overlaps.
+
+| Fraction left | Cubes | Largest surviving dimension |
+|---:|---:|---:|
+| 3/32 | 140 | 36 |
+| 27/128 | 120 | 37 |
+| 41/128 | 80 | 38 |
+| 19/32 | 140 | 39 |
+| 83/128 | 120 | 39 |
+| 89/128 | 80 | 39 |
+
+In the [saved cube](cube-ac778ae5b.json), strategically $k$-Menger
+and $k_1$ hold, while hemicompactness and weak local compactness fail.
+This forces $\sigma$-compactness and rules out both Markov $k$-Menger
+and core compactness. Countable $\pi$-character and nowhere local
+compactness cannot both hold. Exactly **103,079,215,104** assignments
+survive. Counting the entire old union without multiplicity, the number
+of assignments falls from **2,374,790,497,173,504** to
+**2,320,776,585,805,824**.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1433,6 +1472,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-coherence-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-f-space-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbit-minima-and-w-spaces.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-selectors.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
