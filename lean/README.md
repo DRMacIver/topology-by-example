@@ -2154,6 +2154,16 @@ it is a Dowker space. The separate alpha-one compactification refinement is
 not asserted by these modules.
 
 
+### Countability and bounded sets in free topological groups
+
+`Theorems/FreeCountability.lean` uses word maps and real characters to
+transfer countability, separability and countable networks. The modules
+`FreeBounded`, `FreeBoundedCategory` and `FreeBoundedCriteria` treat words
+as functionals on bounded continuous real functions. They give compact
+bounds and criteria for first countability, local compactness and Baire
+category. `FreeBoundedLength` identifies the norm with reduced length in
+the abelian case. On the free group this controls length after abelianisation.
+
 ### Cover selections and cardinal characteristics
 
 `Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
