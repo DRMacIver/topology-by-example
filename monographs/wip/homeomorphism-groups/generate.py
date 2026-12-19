@@ -299,7 +299,7 @@ def generate_summary_tables(c, m) -> str:
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
-        f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
+        f"Realised in $\\ZFC$ (verified by replay) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.2f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
@@ -583,7 +583,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified $T_0$ homeomorphism-group profiles currently certified in {lean_code_tex('TopologyByExample.Slices.HomeomorphismGroups.AllWitnessRows')}. Each 23-bit string records truth values in the canonical property order of Table~\\ref{{tab:homeo-property-coverage}}, grouped into the four thematic blocks ($6 + 7 + 3 + 7$).",
+        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified $T_0$ homeomorphism-group profiles obtained by replaying constructions with the verified library. Each 23-bit string records truth values in the canonical property order of Table~\\ref{{tab:homeo-property-coverage}}, grouped into the four thematic blocks ($6 + 7 + 3 + 7$).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -614,16 +614,16 @@ def generate_spaces_appendix(c, m, space_names) -> str:
     all_spaces = sorted(zfc_spaces, key=lambda sid: (space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists the {len(all_spaces)} base $T_0$ spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their canonical Lean~4 carrier types.",
+        f"This appendix lists the {len(all_spaces)} catalogue spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their Lean carrier types or catalogue identifiers.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -673,7 +673,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient $T_0$ hypothesis, the canonical Lean~4 implication library restricts all $T_0$ spaces to {len(m['candidate_patterns']):,} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.HomeomorphismGroups.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary properties such as subsingleton, path connectedness, total disconnectedness, separability, and local compactness).",
+        f"Under the ambient $T_0$ hypothesis, the verified implications and further exclusions restrict all $T_0$ spaces to {len(m['candidate_patterns']):,} candidate combinations after SAT projection. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary properties such as subsingleton, path connectedness, total disconnectedness, separability, and local compactness).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",

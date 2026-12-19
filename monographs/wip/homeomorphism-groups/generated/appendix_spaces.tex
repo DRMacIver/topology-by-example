@@ -1,14 +1,14 @@
 % Auto-generated base-space inventory
-This appendix lists the 346 base $T_0$ spaces appearing in the 466 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
+This appendix lists the 351 catalogue spaces appearing in the 479 verified $\ZFC$ witnesses, together with their Lean carrier types or catalogue identifiers.
 
 \begingroup\scriptsize
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}
 \toprule
-\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\
+\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\
+\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\
 \midrule
 \endhead
 \bottomrule
@@ -74,290 +74,295 @@ This appendix lists the 346 base $T_0$ spaces appearing in the 466 verified $\ZF
 59 & Cofinite topology on $\mathbb{N}$ $\sqcup$ open long ray & $\ZFC$ & \texttt{cofinite-naturals-plus-open-long-ray} \\
 60 & Cofinite topology on $\mathbb{N}$ $\sqcup$ real line with an isolated point & $\ZFC$ & \texttt{cofinite-naturals-plus-real-line-plus-point} \\
 61 & Cofinite topology on a countably infinite set & $\ZFC$ & \texttt{Cofinite\allowbreak{}Topology $\mathbb{N}$} \\
-62 & Cofinite-point extension of (rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-growing-plus-e} \\
-63 & Cofinite-point extension of (rigid dendrite sum with three copies of each type $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-three-each-plus-e} \\
-64 & Cofinite-point extension of (rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-two-each-plus-e} \\
-65 & Cofinite-point extension of (three copies of the rigid dendrite of type $0$ $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-three-plus-e} \\
-66 & Cofinite-point extension of (two copies of the rigid dendrite of type $0$ $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-two-plus-e} \\
-67 & Cofinite-point extension of the Cantor set & $\ZFC$ & \texttt{cofinite-point-cantor-set} \\
-68 & Cofinite-point extension of the homogeneous compactum of cellularity $\aleph_1$ & $\ZFC$ & \texttt{cofinite-point-homogeneous-cellularity-aleph-one} \\
-69 & Cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{cofinite-point-kannan-rajagopalan-hart} \\
-70 & Cofinite-point extension of the large rigid dyadic continuum & $\ZFC$ & \texttt{cofinite-point-large-rigid-dyadic-continuum} \\
-71 & Cofinite-point extension of the rigid dendrite sum with $n+2$ copies of each type $n$ & $\ZFC$ & \texttt{cofinite-point-rigid-slots-growing} \\
-72 & Cofinite-point extension of the rigid dendrite sum with three copies of each type & $\ZFC$ & \texttt{cofinite-point-rigid-slots-three-each} \\
-73 & Cofinite-point extension of the rigid dendrite sum with two copies of each type & $\ZFC$ & \texttt{cofinite-point-rigid-slots-two-each} \\
-74 & Cofinite-point extension of three copies of the rigid dendrite of type $0$ & $\ZFC$ & \texttt{cofinite-point-rigid-slots-three} \\
-75 & Cofinite-point extension of two copies of the rigid dendrite of type $0$ & $\ZFC$ & \texttt{cofinite-point-rigid-slots-two} \\
-76 & Cofinite-point extension of two copies of van Mill's Boolean group & $\ZFC$ & \texttt{cofinite-point-two-copies-of-van-mill-boolean-group} \\
-77 & Cofinite-point extension of van Mill's Boolean group & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group} \\
-78 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ gap grid with finite deletions & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-cofinite-refinement-gap-grid} \\
-79 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-sparse-gap-grid} \\
-80 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-point-plus-sierpinski} \\
-81 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ three-point discrete space & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-three-point-discrete} \\
-82 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ two-point discrete space & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-finite-discrete} \\
-83 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-van-mill-boolean-group} \\
-84 & Component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Nonseparable\allowbreak{}Rigid\allowbreak{}CW.\allowbreak{}Root\allowbreak{}Component} \\
-85 & Cone-dihedral space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cone\allowbreak{}Dihedral.\allowbreak{}Pt} \\
-86 & Cone-dihedral space $\sqcup$ gap grid & $\ZFC$ & \texttt{cone-dihedral-space-plus-gap-grid} \\
-87 & Cone-dihedral space $\sqcup$ homogeneous compactum of cellularity $\aleph_1$ & $\ZFC$ & \texttt{cone-dihedral-space-plus-homogeneous-cellularity-aleph-one} \\
-88 & Cone-dihedral space $\sqcup$ long circle & $\ZFC$ & \texttt{cone-dihedral-space-plus-long-circle} \\
-89 & Cone-dihedral space $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type & $\ZFC$ & \texttt{cone-dihedral-space-plus-rigid-slots-one-each-compactified} \\
-90 & Cone-dihedral space $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{cone-dihedral-space-plus-rigid-slots-one-each-compactified-plus-e} \\
-91 & Cone-dihedral space $\sqcup$ one-point space & $\ZFC$ & \texttt{cone-dihedral-space-plus-one-point-space} \\
-92 & Cone-dihedral space $\sqcup$ open long ray & $\ZFC$ & \texttt{cone-dihedral-space-plus-open-long-ray} \\
-93 & Cone-dihedral space $\sqcup$ real projective plane & $\ZFC$ & \texttt{cone-dihedral-space-plus-real-projective-plane} \\
-94 & Cone-dihedral space $\sqcup$ sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{cone-dihedral-space-plus-point-plus-sierpinski} \\
-95 & Cone-dihedral space $\sqcup$ two-point discrete space & $\ZFC$ & \texttt{cone-dihedral-space-plus-finite-discrete} \\
-96 & Countable direct sum of real lines & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Direct\allowbreak{}Sum} \\
-97 & Countable power of an uncountable discrete space & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
-98 & Countable power of the discrete real line $\sqcup$ gap grid & $\ZFC$ & \texttt{baire-metric-c-plus-gap-grid} \\
-99 & Countable power of the pseudo-arc & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Pseudo\allowbreak{}Arc\allowbreak{}Construction.\allowbreak{}Space} \\
-100 & Countable power of the real line & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ $\mathbb{R}$} \\
-101 & Countable power of the Sorgenfrey line & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sorgenfrey\allowbreak{}Line} \\
-102 & Countable-cofinality ordinals up to $\omega_1 \cdot \omega$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Problem\allowbreak{}Frontier\allowbreak{}Spaces.\allowbreak{}Countable\allowbreak{}Cofinality\allowbreak{}Ordinals\allowbreak{}Space} \\
-103 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
-104 & Countably infinite discrete space $\sqcup$ periodic incidence sum & $\ZFC$ & \texttt{discrete-naturals-plus-periodic-incidence-sum} \\
-105 & Dense-point extension of the rigid cardinal-labelled tree & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Rigid\allowbreak{}Tree.\allowbreak{}Dense\allowbreak{}Extension} \\
-106 & Disjoint sum of one-point compactification of naturals and discrete naturals & $\ZFC$ & \texttt{One\allowbreak{}Point $\mathbb{N}$ $\oplus$ $\mathbb{N}$} \\
-107 & Disjoint union of two copies of $[0, \omega^\omega]$ & $\ZFC$ & \texttt{Set.\allowbreak{}Iio Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Small\allowbreak{}Property\allowbreak{}Set\allowbreak{}Witnesses.\allowbreak{}omega\allowbreak{}To\allowbreak{}Omega\allowbreak{}Successor $\oplus$ Set.\allowbreak{}Iio Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Small\allowbreak{}Property\allowbreak{}Set\allowbreak{}Witnesses.\allowbreak{}omega\allowbreak{}To\allowbreak{}Omega\allowbreak{}Successor} \\
-108 & Dyadic $\ell^2$-group $\sqcup$ free ultrafilter topology on $\mathbb{N}$ & $\ZFC$ & \texttt{dyadic-l2-group-plus-free-ultrafilter-topology} \\
-109 & Dyadic $\ell^2$-group $\sqcup$ one-point space & $\ZFC$ & \texttt{dyadic-l2-group-plus-one-point-space} \\
-110 & Dyadic $\ell^2$-group $\sqcup$ open long ray & $\ZFC$ & \texttt{dyadic-l2-group-plus-open-long-ray} \\
-111 & Dyadic solenoid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Dyadic\allowbreak{}Solenoid.\allowbreak{}Space} \\
-112 & Dyadic solenoid $\sqcup$ homogeneous compactum of cellularity $\aleph_1$ & $\ZFC$ & \texttt{dyadic-solenoid-plus-homogeneous-cellularity-aleph-one} \\
-113 & Dyadic solenoid $\sqcup$ open long ray & $\ZFC$ & \texttt{dyadic-solenoid-plus-open-long-ray} \\
-114 & Empty space & $\ZFC$ & \texttt{Empty} \\
-115 & Erd\H{o}s space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Erdos\allowbreak{}Space} \\
-116 & Euclidean plane $\sqcup$ free ultrafilter topology on $\mathbb{N}$ & $\ZFC$ & \texttt{plane-plus-free-ultrafilter-topology} \\
-117 & Euclidean plane $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{plane-plus-sparse-gap-grid} \\
-118 & Excluded point topology on an uncountable set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension (With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$)} \\
-119 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
-120 & Fort space of cardinality $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fort\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
-121 & Fortissimo space of cardinality $\aleph_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fortissimo Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fortissimo\allowbreak{}Cardinalities.\allowbreak{}Aleph\allowbreak{}One} \\
-122 & Four-point crown & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Four\allowbreak{}Point\allowbreak{}Crown} \\
-123 & Four-point crown $\sqcup$ gap grid & $\ZFC$ & \texttt{four-point-crown-plus-gap-grid} \\
-124 & Four-point crown $\sqcup$ incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ & $\ZFC$ & \texttt{four-point-crown-plus-incidence-abelian-torsion} \\
-125 & Four-point crown $\sqcup$ incidence space of $\mathbb{Z}$ & $\ZFC$ & \texttt{four-point-crown-plus-incidence-abelian-nontorsion} \\
-126 & Four-point crown $\sqcup$ real layered space & $\ZFC$ & \texttt{four-point-crown-plus-real-layered-space} \\
-127 & Four-point crown $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{four-point-crown-plus-sparse-gap-grid} \\
-128 & Four-point crown $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{four-point-crown-plus-van-mill-boolean-group} \\
-129 & Free ultrafilter topology & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Ultrafilter\allowbreak{}Topology (Filter.\allowbreak{}hyperfilter $\mathbb{N}$)} \\
-130 & Free ultrafilter topology on $\mathbb{N}$ $\sqcup$ sum of finitely punctured tori & $\ZFC$ & \texttt{free-ultrafilter-topology-plus-punctured-tori} \\
-131 & Gap grid $\sqcup$ open long ray & $\ZFC$ & \texttt{gap-grid-plus-open-long-ray} \\
-132 & Gap grid $\sqcup$ periodic incidence sum & $\ZFC$ & \texttt{gap-grid-plus-periodic-incidence-sum} \\
-133 & Gap grid $\sqcup$ rigid dendrite sum with two copies of each type & $\ZFC$ & \texttt{gap-grid-plus-rigid-slots-two-each} \\
-134 & Gap grid $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{gap-grid-plus-rigid-slots-two-each-plus-e} \\
-135 & Gap grid $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{gap-grid-plus-rigid-slots-two-each-plus-k} \\
-136 & Gap grid $\sqcup$ sum of the rational numbers and a point & $\ZFC$ & \texttt{gap-grid-plus-rationals-plus-point} \\
-137 & Gap grid $\sqcup$ sum of two open rigid dendrites & $\ZFC$ & \texttt{gap-grid-plus-two-open-rigid-dendrites} \\
-138 & Gap grid with finite deletions & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cofinite\allowbreak{}Refinement Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Gap\allowbreak{}Grid.\allowbreak{}X} \\
-139 & Gap grid with finite deletions $\sqcup$ cone-dihedral space & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-cone-dihedral-space} \\
-140 & Gap grid with finite deletions $\sqcup$ Euclidean plane & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-plane} \\
-141 & Gap grid with finite deletions $\sqcup$ rigid dendrite sum with two copies of each type & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-rigid-slots-two-each} \\
-142 & Gap grid with finite deletions $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-rigid-slots-two-each-plus-e} \\
-143 & Gap grid with finite deletions $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-rigid-slots-two-each-plus-k} \\
-144 & Gap grid with finite deletions $\sqcup$ sum of two open rigid dendrites & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-two-open-rigid-dendrites} \\
-145 & Hjalmar Ekdal topology & $\ZFC$ & \texttt{$\mathbb{N}$ $\times$ Prop} \\
-146 & Homogeneous compactum of cellularity $\aleph_1$ $\sqcup$ incidence space of $\mathbb{Z}$ & $\ZFC$ & \texttt{homogeneous-cellularity-aleph-one-plus-incidence-abelian-nontorsion} \\
-147 & Homogeneous compactum of cellularity $\aleph$$_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Homogeneous\allowbreak{}Cellularity.\allowbreak{}Homogeneous\allowbreak{}Cellularity\allowbreak{}Aleph\allowbreak{}One} \\
-148 & Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ one-point space & $\ZFC$ & \texttt{incidence-abelian-torsion-plus-one-point-space} \\
-149 & Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ Sierpi\'nski cube & $\ZFC$ & \texttt{incidence-abelian-torsion-plus-sierpinski-cube} \\
-150 & Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{incidence-abelian-torsion-plus-van-mill-boolean-group} \\
-151 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-rigid-slots-one-each-compactified} \\
-152 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{hg-sum-3737d0c5be} \\
-153 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with three copies of type $0$ and one of each other type & $\ZFC$ & \texttt{hg-sum-e2a2313b91} \\
-154 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{hg-sum-d16f71b80f} \\
-155 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with two copies of each type & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-rigid-slots-two-each-compactified} \\
-156 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{hg-sum-819b80a7b5} \\
-157 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point space & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-one-point-space} \\
-158 & Incidence space of $\mathbb{Z}$ $\sqcup$ sum of two rigid compact dendrites & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-two-rigid-dendrites} \\
-159 & Incidence space of $\mathbb{Z}$ $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-van-mill-boolean-group} \\
-160 & Incidence space of $S_3 \times \bigoplus_{n\in\mathbb{N}} C_2$ $\sqcup$ one-point space & $\ZFC$ & \texttt{incidence-nonabelian-torsion-plus-one-point-space} \\
-161 & Incidence space of $S_3 \times \bigoplus_{n\in\mathbb{N}} C_2$ $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{incidence-nonabelian-torsion-plus-van-mill-boolean-group} \\
-162 & Incidence space of $S_3 \times \mathbb{Z}$ $\sqcup$ one-point space & $\ZFC$ & \texttt{incidence-nonabelian-nontorsion-plus-one-point-space} \\
-163 & Incidence space of a Boolean group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}boolean} \\
-164 & Incidence space of a non-Boolean abelian torsion group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}ternary} \\
-165 & Incidence space of a nonabelian group with an element of infinite order & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}mixed} \\
-166 & Incidence space of a nonabelian torsion group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}periodic} \\
-167 & Incidence space of an abelian group with an element of infinite order & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}cyclic} \\
-168 & Integer-punctured plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Integer\allowbreak{}Punctured\allowbreak{}Plane.\allowbreak{}Space} \\
-169 & Interval $[0, 1)$ & $\ZFC$ & \texttt{Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
-170 & Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Kannan.\allowbreak{}Space} \\
-171 & Large rigid dyadic continuum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Cube\allowbreak{}Quotient.\allowbreak{}Continuum} \\
-172 & Lexicographically ordered integer power over the countable ordinals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Integer\allowbreak{}Omega\allowbreak{}One} \\
-173 & Long line & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Long\allowbreak{}Line} \\
-174 & Long ray & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Long\allowbreak{}Ray} \\
-175 & Marked power-set block tree & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Point\allowbreak{}Wedge (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Large\allowbreak{}Block\allowbreak{}Trees.\allowbreak{}Tree Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Large\allowbreak{}Block\allowbreak{}Trees.\allowbreak{}Power) Prop} \\
-176 & Metric fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Metric\allowbreak{}Fan} \\
-177 & One-point compactification of a rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-growing-compactified-plus-n} \\
-178 & One-point compactification of a rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-growing-compactified-plus-n-plus-e-prime} \\
-179 & One-point compactification of a rigid dendrite sum with multiplicities one or two and infinitely many doubled types & $\ZFC$ & \texttt{One\allowbreak{}Point (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}two\allowbreak{}Each)} \\
-180 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-n} \\
-181 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-n-plus-e} \\
-182 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-n-plus-e-prime} \\
-183 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-c-plus-e} \\
-184 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ four-point crown $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-c-plus-e-prime} \\
-185 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-e} \\
-186 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-k} \\
-187 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ Sierpi\'nski space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-s-plus-e} \\
-188 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ Sierpi\'nski space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-s-plus-e-prime} \\
-189 & One-point compactification of a rigid dendrite sum with positive bounded multiplicities, infinitely many at least two and some at least three & $\ZFC$ & \texttt{One\allowbreak{}Point (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}three\allowbreak{}Each)} \\
-190 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-n} \\
-191 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-n-plus-e} \\
-192 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-c} \\
-193 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-c-plus-e} \\
-194 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-e} \\
-195 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-k} \\
-196 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-n} \\
-197 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-n-plus-e} \\
-198 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-c} \\
-199 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-c-plus-e} \\
-200 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-e} \\
-201 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-k} \\
-202 & One-point compactification of the discrete natural numbers & $\ZFC$ & \texttt{One\allowbreak{}Point $\mathbb{N}$} \\
-203 & One-point compactification of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Franklin\allowbreak{}Rajagopalan} \\
-204 & One-point space & $\ZFC$ & \texttt{Unit} \\
-205 & One-point space $\sqcup$ cofinite topology on $\mathbb{R}$ & $\ZFC$ & \texttt{one-point-space-plus-cofinite-reals} \\
-206 & One-point space $\sqcup$ sharp layered space & $\ZFC$ & \texttt{one-point-space-plus-sharp-layered-space} \\
-207 & One-point space $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{one-point-space-plus-sparse-gap-grid} \\
-208 & One-point space $\sqcup$ sum of finitely punctured tori & $\ZFC$ & \texttt{one-point-space-plus-punctured-tori} \\
-209 & One-point space $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{one-point-space-plus-van-mill-boolean-group} \\
-210 & Open extension of the one-point space $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{one-point-open-extension-plus-sparse-gap-grid} \\
-211 & Open long ray & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Long\allowbreak{}Ray} \\
-212 & Open long ray $\sqcup$ Euclidean plane & $\ZFC$ & \texttt{open-long-ray-plus-plane} \\
-213 & Open long ray $\sqcup$ right order topology on $\mathbb{R}$ & $\ZFC$ & \texttt{open-long-ray-plus-right-order-reals} \\
-214 & Open long ray $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{open-long-ray-plus-sparse-gap-grid} \\
-215 & Open long ray $\sqcup$ sum of finitely punctured tori & $\ZFC$ & \texttt{open-long-ray-plus-punctured-tori} \\
-216 & Open rigid dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-217 & Periodic incidence sum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Periodic.\allowbreak{}Y} \\
-218 & Post office metric & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Post\allowbreak{}Office\allowbreak{}Metric} \\
-219 & Product of $2^{\mathfrak c}$ discrete copies of the naturals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Naturals\allowbreak{}Supercontinuum\allowbreak{}Power} \\
-220 & Product of discrete naturals and their one-point compactification & $\ZFC$ & \texttt{$\mathbb{N}$ $\times$ One\allowbreak{}Point $\mathbb{N}$} \\
-221 & Pseudo-arc & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Pseudo\allowbreak{}Arc\allowbreak{}Construction.\allowbreak{}Space} \\
-222 & Punctured open interval & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ $\mathbb{R}$} \\
-223 & Rational numbers & $\ZFC$ & \texttt{$\mathbb{Q}$} \\
-224 & Rationals with a focal point & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension $\mathbb{Q}$} \\
-225 & Real layered space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Real\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
-226 & Real layers with finite deletions & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cofinite\allowbreak{}Refinement Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Real\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
-227 & Real line & $\ZFC$ & \texttt{$\mathbb{R}$} \\
-228 & Real line with an isolated point & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ Unit} \\
-229 & Real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
-230 & Real projective plane $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{real-projective-plane-plus-sparse-gap-grid} \\
-231 & Reciprocal sequence with a closed interval & $\ZFC$ & \texttt{$\mathbb{N}$ $\oplus$ unit\allowbreak{}Interval} \\
-232 & Right order topology on a countable conversely well-ordered set with no least element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$$^o$$^d$} \\
-233 & Right order topology on a countable set with a least element and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$} \\
-234 & Right order topology on a set of reals with no least and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{R}$} \\
-235 & Right order topology on the integers & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Right\allowbreak{}Order\allowbreak{}Integers} \\
-236 & Rigid compact dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-237 & Rigid continuum cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Rigid\allowbreak{}Continuum\allowbreak{}Cube.\allowbreak{}Space} \\
-238 & Rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-growing-plus-n} \\
-239 & Rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-growing-plus-c} \\
-240 & Rigid dendrite sum with bounded multiplicities all at least two and some at least three & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}three\allowbreak{}Each} \\
-241 & Rigid dendrite sum with multiplicities one or two, with at least one single type and infinitely many doubled types & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}one\allowbreak{}Then\allowbreak{}Two} \\
-242 & Rigid dendrite sum with one copy of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-one-each-plus-n} \\
-243 & Rigid dendrite sum with one copy of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-one-each-plus-c} \\
-244 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-n} \\
-245 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-n-plus-e} \\
-246 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-c} \\
-247 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-c-plus-e} \\
-248 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-e} \\
-249 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-k} \\
-250 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-n} \\
-251 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-n-plus-e} \\
-252 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-c} \\
-253 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-c-plus-e} \\
-254 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-e} \\
-255 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-k} \\
-256 & Rigid dendrite sum with positive bounded multiplicities including one, infinitely many at least two and some at least three & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}one\allowbreak{}Then\allowbreak{}Three} \\
-257 & Rigid dendrite sum with three copies of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-three-each-plus-c} \\
-258 & Rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-three-then-one-plus-n} \\
-259 & Rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-three-then-one-plus-c} \\
-260 & Rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-three-then-one-plus-k} \\
-261 & Rigid dendrite sum with two copies of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-two-each-plus-c} \\
-262 & Rigid dendrite sum with two copies of type $0$ and one of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-two-then-one-plus-n} \\
-263 & Rigid dendrite sum with two copies of type $0$ and one of each other type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-two-then-one-plus-k} \\
-264 & Rigid nowhere locally compact Polish space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Rigid\allowbreak{}Nowhere\allowbreak{}Locally\allowbreak{}Compact\allowbreak{}Polish.\allowbreak{}Space} \\
-265 & Rigid tree layer with a closed first level & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Tree\allowbreak{}Refinement.\allowbreak{}X} \\
-266 & Rigid ultrafilter tree of cardinality 2\textasciicircum{}(2\textasciicircum{}$\mathfrak{c}$) & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Large\allowbreak{}Rigid\allowbreak{}Tree.\allowbreak{}Space ($\mathbb{R}$ $\times$ Set (Set $\mathbb{R}$))} \\
-267 & Sequential fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sequential\allowbreak{}Fan} \\
-268 & Sharp layered space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Sharp\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
-269 & Sierpi\'nski cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sierpinski\allowbreak{}Cube} \\
-270 & Sierpi\'nski cube $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{sierpinski-cube-plus-sparse-gap-grid} \\
-271 & Sierpi\'nski cube $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{sierpinski-cube-plus-van-mill-boolean-group} \\
-272 & Sierpi\'nski space & $\ZFC$ & \texttt{Prop} \\
-273 & Sparse diagonal grid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Sparse\allowbreak{}Gap\allowbreak{}Grid.\allowbreak{}X} \\
-274 & Sparse diagonal grid $\sqcup$ three-point discrete space & $\ZFC$ & \texttt{sparse-gap-grid-plus-three-point-discrete} \\
-275 & Sphere & $\ZFC$ & \texttt{Metric.\allowbreak{}sphere (0 : Euclidean\allowbreak{}Space $\mathbb{R}$ (Fin 3)) 1} \\
-276 & Square of the Sierpi\'nski space & $\ZFC$ & \texttt{Prop $\times$ Prop} \\
-277 & Successors of countable limit ordinals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Discrete\allowbreak{}Source\allowbreak{}Cardinalities.\allowbreak{}Ordinal\allowbreak{}Space} \\
-278 & Sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{Unit $\oplus$ Prop} \\
-279 & Sum of a point and the Sierpi\'nski space $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{point-plus-sierpinski-plus-van-mill-boolean-group} \\
-280 & Sum of punctured rigid squares & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Punctured\allowbreak{}Rigid\allowbreak{}Square\allowbreak{}Sum.\allowbreak{}Space} \\
-281 & Sum of three open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
-282 & Sum of three rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
-283 & Sum of two open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-284 & Sum of two rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-285 & Three copies of the closed extension of the rigid tree layer & $\ZFC$ & \texttt{three-copies-of-closed-extension-rigid-tree-layer} \\
-286 & Three copies of the incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ & $\ZFC$ & \texttt{three-copies-of-incidence-abelian-torsion} \\
-287 & Three copies of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{three-copies-of-kannan-rajagopalan-hart} \\
-288 & Three copies of the large rigid dyadic continuum & $\ZFC$ & \texttt{three-copies-of-large-rigid-dyadic-continuum} \\
-289 & Three copies of the marked power-set block tree & $\ZFC$ & \texttt{three-copies-of-marked-block-tree} \\
-290 & Three copies of the rigid continuum cube & $\ZFC$ & \texttt{three-copies-of-rigid-continuum-cube} \\
-291 & Three copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-three-plus-n} \\
-292 & Three copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-plus-n-plus-e} \\
-293 & Three copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-three-plus-n-plus-e-prime} \\
-294 & Three copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-three-plus-c} \\
-295 & Three copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-plus-c-plus-e} \\
-296 & Three copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-three-plus-c-plus-e-prime} \\
-297 & Three copies of the rigid dendrite of type $0$ $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-plus-e} \\
-298 & Three copies of the rigid dendrite of type $0$ $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-three-plus-k} \\
-299 & Three copies of the rigid dendrite of type $0$ $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-three-plus-e-prime} \\
-300 & Three-point discrete space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Point\allowbreak{}Discrete} \\
-301 & Three-point discrete space $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{three-point-discrete-plus-van-mill-boolean-group} \\
-302 & Two copies of the $S_3$-decorated suspension of van Mill's Boolean group & $\ZFC$ & \texttt{two-copies-of-s3-decorated-suspension-of-van-mill-boolean-group} \\
-303 & Two copies of the closed extension of the rigid tree layer & $\ZFC$ & \texttt{two-copies-of-closed-extension-rigid-tree-layer} \\
-304 & Two copies of the closed extension of two copies of the sparse diagonal grid & $\ZFC$ & \texttt{two-copies-of-closed-extension-of-two-copies-of-sparse-gap-grid} \\
-305 & Two copies of the closed extension of van Mill's Boolean group & $\ZFC$ & \texttt{two-copies-of-closed-extension-of-van-mill-boolean-group} \\
-306 & Two copies of the cofinite topology on $\mathbb{N}$ & $\ZFC$ & \texttt{two-copies-of-cofinite-naturals} \\
-307 & Two copies of the cofinite topology on $\mathbb{R}$ & $\ZFC$ & \texttt{two-copies-of-cofinite-reals} \\
-308 & Two copies of the cofinite-point extension of the Cantor set & $\ZFC$ & \texttt{two-copies-of-cofinite-point-cantor-set} \\
-309 & Two copies of the cofinite-point extension of the Cantor set $\sqcup$ cone-dihedral space & $\ZFC$ & \texttt{two-copies-of-cofinite-point-cantor-set-plus-cone-dihedral-space} \\
-310 & Two copies of the cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{two-copies-of-cofinite-point-kannan-rajagopalan-hart} \\
-311 & Two copies of the cofinite-point extension of van Mill's Boolean group & $\ZFC$ & \texttt{two-copies-of-cofinite-point-van-mill-boolean-group} \\
-312 & Two copies of the cofinite-point extension of van Mill's Boolean group $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{hg-sum-8c6948ef01} \\
-313 & Two copies of the countable power of the real line & $\ZFC$ & \texttt{two-copies-of-real-power} \\
-314 & Two copies of the four-point crown $\sqcup$ cofinite-point extension of van Mill's Boolean group & $\ZFC$ & \texttt{hg-sum-f6e7f96d0c} \\
-315 & Two copies of the incidence space of $\bigoplus_{n\in\mathbb{N}} C_2$ & $\ZFC$ & \texttt{two-copies-of-incidence-boolean} \\
-316 & Two copies of the incidence space of $\mathbb{Z}$ & $\ZFC$ & \texttt{two-copies-of-incidence-abelian-nontorsion} \\
-317 & Two copies of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{two-copies-of-kannan-rajagopalan-hart} \\
-318 & Two copies of the large rigid dyadic continuum & $\ZFC$ & \texttt{two-copies-of-large-rigid-dyadic-continuum} \\
-319 & Two copies of the long line & $\ZFC$ & \texttt{two-copies-of-long-line} \\
-320 & Two copies of the marked power-set block tree & $\ZFC$ & \texttt{two-copies-of-marked-block-tree} \\
-321 & Two copies of the open long ray & $\ZFC$ & \texttt{two-copies-of-open-long-ray} \\
-322 & Two copies of the real projective plane & $\ZFC$ & \texttt{two-copies-of-real-projective-plane} \\
-323 & Two copies of the rigid continuum cube & $\ZFC$ & \texttt{two-copies-of-rigid-continuum-cube} \\
-324 & Two copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-two-plus-n} \\
-325 & Two copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-plus-n-plus-e} \\
-326 & Two copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-two-plus-n-plus-e-prime} \\
-327 & Two copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-two-plus-c} \\
-328 & Two copies of the rigid dendrite of type $0$ $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-plus-e} \\
-329 & Two copies of the rigid dendrite of type $0$ $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-two-plus-k} \\
-330 & Two copies of the rigid dendrite of type $0$ $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-two-plus-e-prime} \\
-331 & Two copies of the sparse diagonal grid & $\ZFC$ & \texttt{two-copies-of-sparse-gap-grid} \\
-332 & Two copies of the sparse diagonal grid $\sqcup$ one-point space & $\ZFC$ & \texttt{two-copies-of-sparse-gap-grid-plus-one-point-space} \\
-333 & Two copies of van Mill's Boolean group & $\ZFC$ & \texttt{two-copies-of-van-mill-boolean-group} \\
-334 & Two copies of van Mill's Boolean group $\sqcup$ cofinite-point extension of van Mill's Boolean group & $\ZFC$ & \texttt{hg-sum-84acc75699} \\
-335 & Two copies of van Mill's Boolean group $\sqcup$ one-point space & $\ZFC$ & \texttt{two-copies-of-van-mill-boolean-group-plus-one-point-space} \\
-336 & Two rigid dendrite slots of each type & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}two\allowbreak{}Each} \\
-337 & Two-point discrete space $\sqcup$ incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ & $\ZFC$ & \texttt{finite-discrete-plus-incidence-abelian-torsion} \\
-338 & Two-point discrete space $\sqcup$ incidence space of $\mathbb{Z}$ & $\ZFC$ & \texttt{finite-discrete-plus-incidence-abelian-nontorsion} \\
-339 & Two-point discrete space $\sqcup$ incidence space of $S_3 \times \bigoplus_{n\in\mathbb{N}} C_2$ & $\ZFC$ & \texttt{finite-discrete-plus-incidence-nonabelian-torsion} \\
-340 & Two-point discrete space $\sqcup$ incidence space of $S_3 \times \mathbb{Z}$ & $\ZFC$ & \texttt{finite-discrete-plus-incidence-nonabelian-nontorsion} \\
-341 & Two-point discrete space $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{finite-discrete-plus-sparse-gap-grid} \\
-342 & Two-point discrete space $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{finite-discrete-plus-van-mill-boolean-group} \\
-343 & Ultrafilter bridge tree over Balogh's Dowker space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Bridge\allowbreak{}Profiles.\allowbreak{}Balogh\allowbreak{}Only} \\
-344 & Uncountable discrete space & $\ZFC$ & \texttt{With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
-345 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
-346 & van Mill's Boolean group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Van\allowbreak{}Mill.\allowbreak{}Carrier} \\
+62 & Cofinite topology on a set of at least continuum size & $\ZFC$ & \texttt{Cofinite\allowbreak{}Topology $\mathbb{R}$} \\
+63 & Cofinite-point extension of (rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-growing-plus-e} \\
+64 & Cofinite-point extension of (rigid dendrite sum with three copies of each type $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-three-each-plus-e} \\
+65 & Cofinite-point extension of (rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-two-each-plus-e} \\
+66 & Cofinite-point extension of (three copies of the rigid dendrite of type $0$ $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-three-plus-e} \\
+67 & Cofinite-point extension of (two copies of the rigid dendrite of type $0$ $\sqcup$ large rigid dyadic continuum) & $\ZFC$ & \texttt{cofinite-point-rigid-slots-two-plus-e} \\
+68 & Cofinite-point extension of the Cantor set & $\ZFC$ & \texttt{cofinite-point-cantor-set} \\
+69 & Cofinite-point extension of the homogeneous compactum of cellularity $\aleph_1$ & $\ZFC$ & \texttt{cofinite-point-homogeneous-cellularity-aleph-one} \\
+70 & Cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{cofinite-point-kannan-rajagopalan-hart} \\
+71 & Cofinite-point extension of the large rigid dyadic continuum & $\ZFC$ & \texttt{cofinite-point-large-rigid-dyadic-continuum} \\
+72 & Cofinite-point extension of the rigid dendrite sum with $n+2$ copies of each type $n$ & $\ZFC$ & \texttt{cofinite-point-rigid-slots-growing} \\
+73 & Cofinite-point extension of the rigid dendrite sum with three copies of each type & $\ZFC$ & \texttt{cofinite-point-rigid-slots-three-each} \\
+74 & Cofinite-point extension of the rigid dendrite sum with two copies of each type & $\ZFC$ & \texttt{cofinite-point-rigid-slots-two-each} \\
+75 & Cofinite-point extension of three copies of the rigid dendrite of type $0$ & $\ZFC$ & \texttt{cofinite-point-rigid-slots-three} \\
+76 & Cofinite-point extension of two copies of the rigid dendrite of type $0$ & $\ZFC$ & \texttt{cofinite-point-rigid-slots-two} \\
+77 & Cofinite-point extension of two copies of van Mill's Boolean group & $\ZFC$ & \texttt{cofinite-point-two-copies-of-van-mill-boolean-group} \\
+78 & Cofinite-point extension of van Mill's Boolean group & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group} \\
+79 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ gap grid with finite deletions & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-cofinite-refinement-gap-grid} \\
+80 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-sparse-gap-grid} \\
+81 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-point-plus-sierpinski} \\
+82 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ three-point discrete space & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-three-point-discrete} \\
+83 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ two-point discrete space & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-finite-discrete} \\
+84 & Cofinite-point extension of van Mill's Boolean group $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{cofinite-point-van-mill-boolean-group-plus-van-mill-boolean-group} \\
+85 & Component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Nonseparable\allowbreak{}Rigid\allowbreak{}CW.\allowbreak{}Root\allowbreak{}Component} \\
+86 & Cone-dihedral space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cone\allowbreak{}Dihedral.\allowbreak{}Pt} \\
+87 & Cone-dihedral space $\sqcup$ gap grid & $\ZFC$ & \texttt{cone-dihedral-space-plus-gap-grid} \\
+88 & Cone-dihedral space $\sqcup$ homogeneous compactum of cellularity $\aleph_1$ & $\ZFC$ & \texttt{cone-dihedral-space-plus-homogeneous-cellularity-aleph-one} \\
+89 & Cone-dihedral space $\sqcup$ long circle & $\ZFC$ & \texttt{cone-dihedral-space-plus-long-circle} \\
+90 & Cone-dihedral space $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type & $\ZFC$ & \texttt{cone-dihedral-space-plus-rigid-slots-one-each-compactified} \\
+91 & Cone-dihedral space $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{cone-dihedral-space-plus-rigid-slots-one-each-compactified-plus-e} \\
+92 & Cone-dihedral space $\sqcup$ one-point space & $\ZFC$ & \texttt{cone-dihedral-space-plus-one-point-space} \\
+93 & Cone-dihedral space $\sqcup$ open long ray & $\ZFC$ & \texttt{cone-dihedral-space-plus-open-long-ray} \\
+94 & Cone-dihedral space $\sqcup$ real projective plane & $\ZFC$ & \texttt{cone-dihedral-space-plus-real-projective-plane} \\
+95 & Cone-dihedral space $\sqcup$ sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{cone-dihedral-space-plus-point-plus-sierpinski} \\
+96 & Cone-dihedral space $\sqcup$ two-point discrete space & $\ZFC$ & \texttt{cone-dihedral-space-plus-finite-discrete} \\
+97 & Countable direct sum of real lines & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Direct\allowbreak{}Sum} \\
+98 & Countable power of an uncountable discrete space & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
+99 & Countable power of the discrete real line $\sqcup$ gap grid & $\ZFC$ & \texttt{baire-metric-c-plus-gap-grid} \\
+100 & Countable power of the pseudo-arc & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Pseudo\allowbreak{}Arc\allowbreak{}Construction.\allowbreak{}Space} \\
+101 & Countable power of the real line & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ $\mathbb{R}$} \\
+102 & Countable power of the Sorgenfrey line & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sorgenfrey\allowbreak{}Line} \\
+103 & Countable-cofinality ordinals up to $\omega_1 \cdot \omega$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Problem\allowbreak{}Frontier\allowbreak{}Spaces.\allowbreak{}Countable\allowbreak{}Cofinality\allowbreak{}Ordinals\allowbreak{}Space} \\
+104 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
+105 & Countably infinite discrete space $\sqcup$ periodic incidence sum & $\ZFC$ & \texttt{discrete-naturals-plus-periodic-incidence-sum} \\
+106 & Dense-point extension of the rigid cardinal-labelled tree & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Rigid\allowbreak{}Tree.\allowbreak{}Dense\allowbreak{}Extension} \\
+107 & Disjoint sum of one-point compactification of naturals and discrete naturals & $\ZFC$ & \texttt{One\allowbreak{}Point $\mathbb{N}$ $\oplus$ $\mathbb{N}$} \\
+108 & Disjoint union of two copies of $[0, \omega^\omega]$ & $\ZFC$ & \texttt{Set.\allowbreak{}Iio Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Small\allowbreak{}Property\allowbreak{}Set\allowbreak{}Witnesses.\allowbreak{}omega\allowbreak{}To\allowbreak{}Omega\allowbreak{}Successor $\oplus$ Set.\allowbreak{}Iio Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Small\allowbreak{}Property\allowbreak{}Set\allowbreak{}Witnesses.\allowbreak{}omega\allowbreak{}To\allowbreak{}Omega\allowbreak{}Successor} \\
+109 & Dyadic $\ell^2$-group $\sqcup$ free ultrafilter topology on $\mathbb{N}$ & $\ZFC$ & \texttt{dyadic-l2-group-plus-free-ultrafilter-topology} \\
+110 & Dyadic $\ell^2$-group $\sqcup$ one-point space & $\ZFC$ & \texttt{dyadic-l2-group-plus-one-point-space} \\
+111 & Dyadic $\ell^2$-group $\sqcup$ open long ray & $\ZFC$ & \texttt{dyadic-l2-group-plus-open-long-ray} \\
+112 & Dyadic solenoid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Dyadic\allowbreak{}Solenoid.\allowbreak{}Space} \\
+113 & Dyadic solenoid $\sqcup$ homogeneous compactum of cellularity $\aleph_1$ & $\ZFC$ & \texttt{dyadic-solenoid-plus-homogeneous-cellularity-aleph-one} \\
+114 & Dyadic solenoid $\sqcup$ open long ray & $\ZFC$ & \texttt{dyadic-solenoid-plus-open-long-ray} \\
+115 & Empty space & $\ZFC$ & \texttt{Empty} \\
+116 & Erd\H{o}s space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Erdos\allowbreak{}Space} \\
+117 & Euclidean plane $\sqcup$ free ultrafilter topology on $\mathbb{N}$ & $\ZFC$ & \texttt{plane-plus-free-ultrafilter-topology} \\
+118 & Euclidean plane $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{plane-plus-sparse-gap-grid} \\
+119 & Excluded point topology on an uncountable set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension (With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$)} \\
+120 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
+121 & Fort space of cardinality $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fort\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
+122 & Fortissimo space of cardinality $\aleph_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fortissimo Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fortissimo\allowbreak{}Cardinalities.\allowbreak{}Aleph\allowbreak{}One} \\
+123 & Four-point crown & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Four\allowbreak{}Point\allowbreak{}Crown} \\
+124 & Four-point crown $\sqcup$ gap grid & $\ZFC$ & \texttt{four-point-crown-plus-gap-grid} \\
+125 & Four-point crown $\sqcup$ incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ & $\ZFC$ & \texttt{four-point-crown-plus-incidence-abelian-torsion} \\
+126 & Four-point crown $\sqcup$ incidence space of $\mathbb{Z}$ & $\ZFC$ & \texttt{four-point-crown-plus-incidence-abelian-nontorsion} \\
+127 & Four-point crown $\sqcup$ real layered space & $\ZFC$ & \texttt{four-point-crown-plus-real-layered-space} \\
+128 & Four-point crown $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{four-point-crown-plus-sparse-gap-grid} \\
+129 & Four-point crown $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{four-point-crown-plus-van-mill-boolean-group} \\
+130 & Free ultrafilter topology & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Ultrafilter\allowbreak{}Topology (Filter.\allowbreak{}hyperfilter $\mathbb{N}$)} \\
+131 & Free ultrafilter topology on $\mathbb{N}$ $\sqcup$ sum of finitely punctured tori & $\ZFC$ & \texttt{free-ultrafilter-topology-plus-punctured-tori} \\
+132 & Gap grid $\sqcup$ open long ray & $\ZFC$ & \texttt{gap-grid-plus-open-long-ray} \\
+133 & Gap grid $\sqcup$ periodic incidence sum & $\ZFC$ & \texttt{gap-grid-plus-periodic-incidence-sum} \\
+134 & Gap grid $\sqcup$ rigid dendrite sum with two copies of each type & $\ZFC$ & \texttt{gap-grid-plus-rigid-slots-two-each} \\
+135 & Gap grid $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{gap-grid-plus-rigid-slots-two-each-plus-e} \\
+136 & Gap grid $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{gap-grid-plus-rigid-slots-two-each-plus-k} \\
+137 & Gap grid $\sqcup$ sum of the rational numbers and a point & $\ZFC$ & \texttt{gap-grid-plus-rationals-plus-point} \\
+138 & Gap grid $\sqcup$ sum of two open rigid dendrites & $\ZFC$ & \texttt{gap-grid-plus-two-open-rigid-dendrites} \\
+139 & Gap grid with finite deletions & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cofinite\allowbreak{}Refinement Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Gap\allowbreak{}Grid.\allowbreak{}X} \\
+140 & Gap grid with finite deletions $\sqcup$ cone-dihedral space & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-cone-dihedral-space} \\
+141 & Gap grid with finite deletions $\sqcup$ Euclidean plane & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-plane} \\
+142 & Gap grid with finite deletions $\sqcup$ rigid dendrite sum with two copies of each type & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-rigid-slots-two-each} \\
+143 & Gap grid with finite deletions $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-rigid-slots-two-each-plus-e} \\
+144 & Gap grid with finite deletions $\sqcup$ rigid dendrite sum with two copies of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-rigid-slots-two-each-plus-k} \\
+145 & Gap grid with finite deletions $\sqcup$ sum of two open rigid dendrites & $\ZFC$ & \texttt{cofinite-refinement-gap-grid-plus-two-open-rigid-dendrites} \\
+146 & Hjalmar Ekdal topology & $\ZFC$ & \texttt{$\mathbb{N}$ $\times$ Prop} \\
+147 & Homogeneous compactum of cellularity $\aleph_1$ $\sqcup$ incidence space of $\mathbb{Z}$ & $\ZFC$ & \texttt{homogeneous-cellularity-aleph-one-plus-incidence-abelian-nontorsion} \\
+148 & Homogeneous compactum of cellularity $\aleph$$_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Homogeneous\allowbreak{}Cellularity.\allowbreak{}Homogeneous\allowbreak{}Cellularity\allowbreak{}Aleph\allowbreak{}One} \\
+149 & Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ one-point space & $\ZFC$ & \texttt{incidence-abelian-torsion-plus-one-point-space} \\
+150 & Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ Sierpi\'nski cube & $\ZFC$ & \texttt{incidence-abelian-torsion-plus-sierpinski-cube} \\
+151 & Incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{incidence-abelian-torsion-plus-van-mill-boolean-group} \\
+152 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-rigid-slots-one-each-compactified} \\
+153 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{hg-sum-3737d0c5be} \\
+154 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with three copies of type $0$ and one of each other type & $\ZFC$ & \texttt{hg-sum-e2a2313b91} \\
+155 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{hg-sum-d16f71b80f} \\
+156 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with two copies of each type & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-rigid-slots-two-each-compactified} \\
+157 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{hg-sum-819b80a7b5} \\
+158 & Incidence space of $\mathbb{Z}$ $\sqcup$ one-point space & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-one-point-space} \\
+159 & Incidence space of $\mathbb{Z}$ $\sqcup$ sum of two rigid compact dendrites & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-two-rigid-dendrites} \\
+160 & Incidence space of $\mathbb{Z}$ $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{incidence-abelian-nontorsion-plus-van-mill-boolean-group} \\
+161 & Incidence space of $S_3 \times \bigoplus_{n\in\mathbb{N}} C_2$ $\sqcup$ one-point space & $\ZFC$ & \texttt{incidence-nonabelian-torsion-plus-one-point-space} \\
+162 & Incidence space of $S_3 \times \bigoplus_{n\in\mathbb{N}} C_2$ $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{incidence-nonabelian-torsion-plus-van-mill-boolean-group} \\
+163 & Incidence space of $S_3 \times \mathbb{Z}$ $\sqcup$ one-point space & $\ZFC$ & \texttt{incidence-nonabelian-nontorsion-plus-one-point-space} \\
+164 & Incidence space of a Boolean group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}boolean} \\
+165 & Incidence space of a non-Boolean abelian torsion group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}ternary} \\
+166 & Incidence space of a nonabelian group with an element of infinite order & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}mixed} \\
+167 & Incidence space of a nonabelian torsion group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}periodic} \\
+168 & Incidence space of an abelian group with an element of infinite order & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}cyclic} \\
+169 & Integer-punctured plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Integer\allowbreak{}Punctured\allowbreak{}Plane.\allowbreak{}Space} \\
+170 & Interval $[0, 1)$ & $\ZFC$ & \texttt{Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
+171 & Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Kannan.\allowbreak{}Space} \\
+172 & Large rigid dyadic continuum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Cube\allowbreak{}Quotient.\allowbreak{}Continuum} \\
+173 & Left ray topology on $\omega_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Left\allowbreak{}Ray} \\
+174 & Lexicographically ordered integer power over the countable ordinals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Integer\allowbreak{}Omega\allowbreak{}One} \\
+175 & Long line & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Long\allowbreak{}Line} \\
+176 & Long ray & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Long\allowbreak{}Ray} \\
+177 & Marked power-set block tree & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Point\allowbreak{}Wedge (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Large\allowbreak{}Block\allowbreak{}Trees.\allowbreak{}Tree Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Large\allowbreak{}Block\allowbreak{}Trees.\allowbreak{}Power) Prop} \\
+178 & Metric fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Metric\allowbreak{}Fan} \\
+179 & One-point compactification of a rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-growing-compactified-plus-n} \\
+180 & One-point compactification of a rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-growing-compactified-plus-n-plus-e-prime} \\
+181 & One-point compactification of a rigid dendrite sum with multiplicities one or two and infinitely many doubled types & $\ZFC$ & \texttt{One\allowbreak{}Point (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}two\allowbreak{}Each)} \\
+182 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-n} \\
+183 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-n-plus-e} \\
+184 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-n-plus-e-prime} \\
+185 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-c-plus-e} \\
+186 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ four-point crown $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-c-plus-e-prime} \\
+187 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-e} \\
+188 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-k} \\
+189 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ Sierpi\'nski space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-s-plus-e} \\
+190 & One-point compactification of a rigid dendrite sum with one copy of each type $\sqcup$ Sierpi\'nski space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-one-each-compactified-plus-s-plus-e-prime} \\
+191 & One-point compactification of a rigid dendrite sum with positive bounded multiplicities, infinitely many at least two and some at least three & $\ZFC$ & \texttt{One\allowbreak{}Point (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}three\allowbreak{}Each)} \\
+192 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-n} \\
+193 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-n-plus-e} \\
+194 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-c} \\
+195 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-c-plus-e} \\
+196 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-e} \\
+197 & One-point compactification of a rigid dendrite sum with three copies of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-three-each-compactified-plus-k} \\
+198 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-n} \\
+199 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-n-plus-e} \\
+200 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-c} \\
+201 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-c-plus-e} \\
+202 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-e} \\
+203 & One-point compactification of a rigid dendrite sum with two copies of each type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-two-each-compactified-plus-k} \\
+204 & One-point compactification of the discrete natural numbers & $\ZFC$ & \texttt{One\allowbreak{}Point $\mathbb{N}$} \\
+205 & One-point compactification of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Franklin\allowbreak{}Rajagopalan} \\
+206 & One-point space & $\ZFC$ & \texttt{Unit} \\
+207 & One-point space $\sqcup$ cofinite topology on $\mathbb{R}$ & $\ZFC$ & \texttt{one-point-space-plus-cofinite-reals} \\
+208 & One-point space $\sqcup$ sharp layered space & $\ZFC$ & \texttt{one-point-space-plus-sharp-layered-space} \\
+209 & One-point space $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{one-point-space-plus-sparse-gap-grid} \\
+210 & One-point space $\sqcup$ sum of finitely punctured tori & $\ZFC$ & \texttt{one-point-space-plus-punctured-tori} \\
+211 & One-point space $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{one-point-space-plus-van-mill-boolean-group} \\
+212 & Open extension of the one-point space $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{one-point-open-extension-plus-sparse-gap-grid} \\
+213 & Open long ray & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Long\allowbreak{}Ray} \\
+214 & Open long ray $\sqcup$ Euclidean plane & $\ZFC$ & \texttt{open-long-ray-plus-plane} \\
+215 & Open long ray $\sqcup$ right order topology on $\mathbb{R}$ & $\ZFC$ & \texttt{open-long-ray-plus-right-order-reals} \\
+216 & Open long ray $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{open-long-ray-plus-sparse-gap-grid} \\
+217 & Open long ray $\sqcup$ sum of finitely punctured tori & $\ZFC$ & \texttt{open-long-ray-plus-punctured-tori} \\
+218 & Open rigid dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+219 & Periodic incidence sum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Periodic.\allowbreak{}Y} \\
+220 & Post office metric & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Post\allowbreak{}Office\allowbreak{}Metric} \\
+221 & Product of $2^{\mathfrak c}$ discrete copies of the naturals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Naturals\allowbreak{}Supercontinuum\allowbreak{}Power} \\
+222 & Product of discrete naturals and their one-point compactification & $\ZFC$ & \texttt{$\mathbb{N}$ $\times$ One\allowbreak{}Point $\mathbb{N}$} \\
+223 & Product of the circle and the real projective plane & $\ZFC$ & \texttt{Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+224 & Pseudo-arc & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Pseudo\allowbreak{}Arc\allowbreak{}Construction.\allowbreak{}Space} \\
+225 & Punctured open interval & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ $\mathbb{R}$} \\
+226 & Rational numbers & $\ZFC$ & \texttt{$\mathbb{Q}$} \\
+227 & Rationals with a focal point & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension $\mathbb{Q}$} \\
+228 & Real layered space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Real\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
+229 & Real layers with finite deletions & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cofinite\allowbreak{}Refinement Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Real\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
+230 & Real line & $\ZFC$ & \texttt{$\mathbb{R}$} \\
+231 & Real line with an isolated point & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ Unit} \\
+232 & Real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+233 & Real projective plane $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{real-projective-plane-plus-sparse-gap-grid} \\
+234 & Reciprocal sequence with a closed interval & $\ZFC$ & \texttt{$\mathbb{N}$ $\oplus$ unit\allowbreak{}Interval} \\
+235 & Right order reals times the discrete reals & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{R}$ $\times$ With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
+236 & Right order topology on a countable conversely well-ordered set with no least element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$$^o$$^d$} \\
+237 & Right order topology on a countable set with a least element and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$} \\
+238 & Right order topology on a set of reals with no least and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{R}$} \\
+239 & Right order topology on the integers & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Right\allowbreak{}Order\allowbreak{}Integers} \\
+240 & Rigid compact dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+241 & Rigid continuum cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Rigid\allowbreak{}Continuum\allowbreak{}Cube.\allowbreak{}Space} \\
+242 & Rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-growing-plus-n} \\
+243 & Rigid dendrite sum with $n+2$ copies of each type $n$ $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-growing-plus-c} \\
+244 & Rigid dendrite sum with bounded multiplicities all at least two and some at least three & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}three\allowbreak{}Each} \\
+245 & Rigid dendrite sum with multiplicities one or two, with at least one single type and infinitely many doubled types & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}one\allowbreak{}Then\allowbreak{}Two} \\
+246 & Rigid dendrite sum with one copy of each type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-one-each-plus-n} \\
+247 & Rigid dendrite sum with one copy of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-one-each-plus-c} \\
+248 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-n} \\
+249 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-n-plus-e} \\
+250 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-c} \\
+251 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-c-plus-e} \\
+252 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-e} \\
+253 & Rigid dendrite sum with one copy of type $0$ and three of each other type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-one-then-three-plus-k} \\
+254 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-n} \\
+255 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-n-plus-e} \\
+256 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-c} \\
+257 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-c-plus-e} \\
+258 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-e} \\
+259 & Rigid dendrite sum with one copy of type $0$ and two of each other type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-one-then-two-plus-k} \\
+260 & Rigid dendrite sum with positive bounded multiplicities including one, infinitely many at least two and some at least three & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}one\allowbreak{}Then\allowbreak{}Three} \\
+261 & Rigid dendrite sum with three copies of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-three-each-plus-c} \\
+262 & Rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-three-then-one-plus-n} \\
+263 & Rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-three-then-one-plus-c} \\
+264 & Rigid dendrite sum with three copies of type $0$ and one of each other type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-three-then-one-plus-k} \\
+265 & Rigid dendrite sum with two copies of each type $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-two-each-plus-c} \\
+266 & Rigid dendrite sum with two copies of type $0$ and one of each other type $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-two-then-one-plus-n} \\
+267 & Rigid dendrite sum with two copies of type $0$ and one of each other type $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-two-then-one-plus-k} \\
+268 & Rigid nowhere locally compact Polish space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Rigid\allowbreak{}Nowhere\allowbreak{}Locally\allowbreak{}Compact\allowbreak{}Polish.\allowbreak{}Space} \\
+269 & Rigid tree layer with a closed first level & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Tree\allowbreak{}Refinement.\allowbreak{}X} \\
+270 & Rigid ultrafilter tree of cardinality 2\textasciicircum{}(2\textasciicircum{}$\mathfrak{c}$) & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Large\allowbreak{}Rigid\allowbreak{}Tree.\allowbreak{}Space ($\mathbb{R}$ $\times$ Set (Set $\mathbb{R}$))} \\
+271 & Sequential fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sequential\allowbreak{}Fan} \\
+272 & Sharp layered space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Sharp\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
+273 & Sierpi\'nski cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sierpinski\allowbreak{}Cube} \\
+274 & Sierpi\'nski cube $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{sierpinski-cube-plus-sparse-gap-grid} \\
+275 & Sierpi\'nski cube $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{sierpinski-cube-plus-van-mill-boolean-group} \\
+276 & Sierpi\'nski space & $\ZFC$ & \texttt{Prop} \\
+277 & Sparse diagonal grid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Sparse\allowbreak{}Gap\allowbreak{}Grid.\allowbreak{}X} \\
+278 & Sparse diagonal grid $\sqcup$ three-point discrete space & $\ZFC$ & \texttt{sparse-gap-grid-plus-three-point-discrete} \\
+279 & Sphere & $\ZFC$ & \texttt{Metric.\allowbreak{}sphere (0 : Euclidean\allowbreak{}Space $\mathbb{R}$ (Fin 3)) 1} \\
+280 & Square of the Sierpi\'nski space & $\ZFC$ & \texttt{Prop $\times$ Prop} \\
+281 & Stone--\v{C}ech compactification of the natural numbers & $\ZFC$ & \texttt{Ultrafilter $\mathbb{N}$} \\
+282 & Successors of countable limit ordinals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Discrete\allowbreak{}Source\allowbreak{}Cardinalities.\allowbreak{}Ordinal\allowbreak{}Space} \\
+283 & Sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{Unit $\oplus$ Prop} \\
+284 & Sum of a point and the Sierpi\'nski space $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{point-plus-sierpinski-plus-van-mill-boolean-group} \\
+285 & Sum of punctured rigid squares & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Punctured\allowbreak{}Rigid\allowbreak{}Square\allowbreak{}Sum.\allowbreak{}Space} \\
+286 & Sum of three open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
+287 & Sum of three rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
+288 & Sum of two open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+289 & Sum of two rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+290 & Three copies of the closed extension of the rigid tree layer & $\ZFC$ & \texttt{three-copies-of-closed-extension-rigid-tree-layer} \\
+291 & Three copies of the incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ & $\ZFC$ & \texttt{three-copies-of-incidence-abelian-torsion} \\
+292 & Three copies of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{three-copies-of-kannan-rajagopalan-hart} \\
+293 & Three copies of the large rigid dyadic continuum & $\ZFC$ & \texttt{three-copies-of-large-rigid-dyadic-continuum} \\
+294 & Three copies of the marked power-set block tree & $\ZFC$ & \texttt{three-copies-of-marked-block-tree} \\
+295 & Three copies of the rigid continuum cube & $\ZFC$ & \texttt{three-copies-of-rigid-continuum-cube} \\
+296 & Three copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-three-plus-n} \\
+297 & Three copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-plus-n-plus-e} \\
+298 & Three copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-three-plus-n-plus-e-prime} \\
+299 & Three copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-three-plus-c} \\
+300 & Three copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-plus-c-plus-e} \\
+301 & Three copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-three-plus-c-plus-e-prime} \\
+302 & Three copies of the rigid dendrite of type $0$ $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-three-plus-e} \\
+303 & Three copies of the rigid dendrite of type $0$ $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-three-plus-k} \\
+304 & Three copies of the rigid dendrite of type $0$ $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-three-plus-e-prime} \\
+305 & Three-point discrete space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Point\allowbreak{}Discrete} \\
+306 & Three-point discrete space $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{three-point-discrete-plus-van-mill-boolean-group} \\
+307 & Two copies of the $S_3$-decorated suspension of van Mill's Boolean group & $\ZFC$ & \texttt{two-copies-of-s3-decorated-suspension-of-van-mill-boolean-group} \\
+308 & Two copies of the closed extension of the rigid tree layer & $\ZFC$ & \texttt{two-copies-of-closed-extension-rigid-tree-layer} \\
+309 & Two copies of the closed extension of two copies of the sparse diagonal grid & $\ZFC$ & \texttt{two-copies-of-closed-extension-of-two-copies-of-sparse-gap-grid} \\
+310 & Two copies of the closed extension of van Mill's Boolean group & $\ZFC$ & \texttt{two-copies-of-closed-extension-of-van-mill-boolean-group} \\
+311 & Two copies of the cofinite topology on $\mathbb{N}$ & $\ZFC$ & \texttt{two-copies-of-cofinite-naturals} \\
+312 & Two copies of the cofinite topology on $\mathbb{R}$ & $\ZFC$ & \texttt{two-copies-of-cofinite-reals} \\
+313 & Two copies of the cofinite-point extension of the Cantor set & $\ZFC$ & \texttt{two-copies-of-cofinite-point-cantor-set} \\
+314 & Two copies of the cofinite-point extension of the Cantor set $\sqcup$ cone-dihedral space & $\ZFC$ & \texttt{two-copies-of-cofinite-point-cantor-set-plus-cone-dihedral-space} \\
+315 & Two copies of the cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{two-copies-of-cofinite-point-kannan-rajagopalan-hart} \\
+316 & Two copies of the cofinite-point extension of van Mill's Boolean group & $\ZFC$ & \texttt{two-copies-of-cofinite-point-van-mill-boolean-group} \\
+317 & Two copies of the cofinite-point extension of van Mill's Boolean group $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{hg-sum-8c6948ef01} \\
+318 & Two copies of the countable power of the real line & $\ZFC$ & \texttt{two-copies-of-real-power} \\
+319 & Two copies of the four-point crown $\sqcup$ cofinite-point extension of van Mill's Boolean group & $\ZFC$ & \texttt{hg-sum-f6e7f96d0c} \\
+320 & Two copies of the incidence space of $\bigoplus_{n\in\mathbb{N}} C_2$ & $\ZFC$ & \texttt{two-copies-of-incidence-boolean} \\
+321 & Two copies of the incidence space of $\mathbb{Z}$ & $\ZFC$ & \texttt{two-copies-of-incidence-abelian-nontorsion} \\
+322 & Two copies of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{two-copies-of-kannan-rajagopalan-hart} \\
+323 & Two copies of the large rigid dyadic continuum & $\ZFC$ & \texttt{two-copies-of-large-rigid-dyadic-continuum} \\
+324 & Two copies of the long line & $\ZFC$ & \texttt{two-copies-of-long-line} \\
+325 & Two copies of the marked power-set block tree & $\ZFC$ & \texttt{two-copies-of-marked-block-tree} \\
+326 & Two copies of the open long ray & $\ZFC$ & \texttt{two-copies-of-open-long-ray} \\
+327 & Two copies of the real projective plane & $\ZFC$ & \texttt{two-copies-of-real-projective-plane} \\
+328 & Two copies of the rigid continuum cube & $\ZFC$ & \texttt{two-copies-of-rigid-continuum-cube} \\
+329 & Two copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space & $\ZFC$ & \texttt{rigid-slots-two-plus-n} \\
+330 & Two copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-plus-n-plus-e} \\
+331 & Two copies of the rigid dendrite of type $0$ $\sqcup$ cofinite-point extension of the Kannan--Rajagopalan--Hart space $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-two-plus-n-plus-e-prime} \\
+332 & Two copies of the rigid dendrite of type $0$ $\sqcup$ four-point crown & $\ZFC$ & \texttt{rigid-slots-two-plus-c} \\
+333 & Two copies of the rigid dendrite of type $0$ $\sqcup$ large rigid dyadic continuum & $\ZFC$ & \texttt{rigid-slots-two-plus-e} \\
+334 & Two copies of the rigid dendrite of type $0$ $\sqcup$ rigid continuum cube & $\ZFC$ & \texttt{rigid-slots-two-plus-k} \\
+335 & Two copies of the rigid dendrite of type $0$ $\sqcup$ root component of the nonseparable rigid CW complex & $\ZFC$ & \texttt{rigid-slots-two-plus-e-prime} \\
+336 & Two copies of the sparse diagonal grid & $\ZFC$ & \texttt{two-copies-of-sparse-gap-grid} \\
+337 & Two copies of the sparse diagonal grid $\sqcup$ one-point space & $\ZFC$ & \texttt{two-copies-of-sparse-gap-grid-plus-one-point-space} \\
+338 & Two copies of van Mill's Boolean group & $\ZFC$ & \texttt{two-copies-of-van-mill-boolean-group} \\
+339 & Two copies of van Mill's Boolean group $\sqcup$ cofinite-point extension of van Mill's Boolean group & $\ZFC$ & \texttt{hg-sum-84acc75699} \\
+340 & Two copies of van Mill's Boolean group $\sqcup$ one-point space & $\ZFC$ & \texttt{two-copies-of-van-mill-boolean-group-plus-one-point-space} \\
+341 & Two rigid dendrite slots of each type & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}Space Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Slots.\allowbreak{}two\allowbreak{}Each} \\
+342 & Two-point discrete space $\sqcup$ incidence space of $\bigoplus_{n\in\mathbb{N}} C_3$ & $\ZFC$ & \texttt{finite-discrete-plus-incidence-abelian-torsion} \\
+343 & Two-point discrete space $\sqcup$ incidence space of $\mathbb{Z}$ & $\ZFC$ & \texttt{finite-discrete-plus-incidence-abelian-nontorsion} \\
+344 & Two-point discrete space $\sqcup$ incidence space of $S_3 \times \bigoplus_{n\in\mathbb{N}} C_2$ & $\ZFC$ & \texttt{finite-discrete-plus-incidence-nonabelian-torsion} \\
+345 & Two-point discrete space $\sqcup$ incidence space of $S_3 \times \mathbb{Z}$ & $\ZFC$ & \texttt{finite-discrete-plus-incidence-nonabelian-nontorsion} \\
+346 & Two-point discrete space $\sqcup$ sparse diagonal grid & $\ZFC$ & \texttt{finite-discrete-plus-sparse-gap-grid} \\
+347 & Two-point discrete space $\sqcup$ van Mill's Boolean group & $\ZFC$ & \texttt{finite-discrete-plus-van-mill-boolean-group} \\
+348 & Ultrafilter bridge tree over Balogh's Dowker space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Bridge\allowbreak{}Profiles.\allowbreak{}Balogh\allowbreak{}Only} \\
+349 & Uncountable discrete space & $\ZFC$ & \texttt{With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
+350 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
+351 & van Mill's Boolean group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Van\allowbreak{}Mill.\allowbreak{}Carrier} \\
 \end{longtable}
 \endgroup
