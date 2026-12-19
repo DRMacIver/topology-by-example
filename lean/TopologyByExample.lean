@@ -2975,6 +2975,16 @@ public import TopologyByExample.Theorems.MillerProduct
 public import TopologyByExample.Theorems.MillerProductBound
 public import TopologyByExample.Theorems.MillerProductHeight
 public import TopologyByExample.Theorems.MillerProductPrinciples
+public import TopologyByExample.Theorems.LuzinBorelChoice
+public import TopologyByExample.Theorems.LuzinBorelOmega
+public import TopologyByExample.Theorems.LuzinBorelTuples
+public import TopologyByExample.Theorems.LuzinPairBasic
+public import TopologyByExample.Theorems.LuzinPairRecursion
+public import TopologyByExample.Theorems.LuzinPairSections
+public import TopologyByExample.Theorems.LuzinPairSelection
+public import TopologyByExample.Theorems.LuzinPairTail
+public import TopologyByExample.Theorems.LuzinSumObstruction
+public import TopologyByExample.Theorems.MillerConsequencesGamma
 public import TopologyByExample.Theorems.MengerTree
 public import TopologyByExample.Theorems.MetaLindelofPoints
 public import TopologyByExample.Theorems.Metacompactness
