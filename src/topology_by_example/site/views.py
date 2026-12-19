@@ -563,3 +563,360 @@ def _legend(site: Site, general: Any, family: bool, members: int, root: str) -> 
     if out is None:
         out = held[key] = Markup(general.legend(family=family, members=members))
     return out
+
+
+# ----- the pages of the other records: a property, a construction, an axiom, a family
+
+def _held(site: Site, key: Any, make: Any) -> Markup:
+    """A fragment that is the same on every page that shows it (a filter box), made once."""
+    held = site.__dict__.setdefault("_view_held", {})
+    out = held.get(key)
+    if out is None:
+        out = held[key] = Markup(make())
+    return out
+
+
+def _references(general: Any, rec: Any) -> Markup:
+    """The References section at the bottom of a page (the macro ``references``)."""
+    return Markup(general.references(rec))
+
+
+def _see_lean(site: Site, kind: str, rid: str, root: str, text: str = "See it in Lean") -> Markup | None:
+    return site.see_lean(kind, rid, root, text) if site.lean_href(kind, rid, root) else None
+
+
+def _theorem_items(site: Site, ts: Any, root: str) -> list[int]:
+    """The items of a list of theorems (the macro ``theorem_item``): each theorem linked, with
+    the axioms it assumes. One string for a theorem, on whichever page lists it."""
+    get, add = site.view_strings.numbers.get, site.view_strings.add
+    ids = []
+    for t in ts:
+        key = ("theorem-item", t.id, root)
+        n = get(key)
+        if n is None:
+            axioms = ""
+            if t.axioms:
+                literals = ", ".join([str(site.axiom_literal_html(a, root)) for a in t.axioms])
+                axioms = f' <span class="req">(assumes {literals})</span>'
+            n = add(key, f'<li data-filter="{escape(site.filter_text("theorem", t.id))}">'
+                         f'{site.link("theorem", t.id, root)} {site.draft_html(t.status)}{axioms}</li>\n')
+        ids.append(n)
+    return ids
+
+
+def _theorem_groups(site: Site, ts: list, root: str, h: int) -> Pieces:
+    """Theorems in groups (the macro ``theorem_groups``, without its introductions):
+    implications, then those about each construction, then characterisations and general
+    results, under headings of level ``h``; a long group in sections by property."""
+    from .build import LIST_SECTIONS_MIN
+
+    hx, hy = f"h{h}", f"h{h + 1}"
+    ids: list = []
+
+    def items(xs: list) -> None:
+        ids.append('<ul class="theorems">')
+        ids.extend(_theorem_items(site, xs, root))
+        ids.append("</ul>\n")
+
+    def section(at: str, level: str, heading: Any, count: int) -> None:
+        ids.append(f'<section data-filter-group aria-labelledby="{at}">\n'
+                   f'<{level} id="{at}">{heading} <span class="group-count">{count}</span></{level}>\n')
+
+    def by_property(xs: list, prefix: str) -> None:
+        if len(xs) > LIST_SECTIONS_MIN:
+            for key, label, group in site.theorems_by_property_group(xs, root):
+                section(f"{escape(prefix)}-{escape(key)}-{h}", hy, escape(label), len(group))
+                items(group)
+                ids.append("</section>\n")
+        else:
+            items(xs)
+        ids.append("\n")
+
+    imps = [t for t in ts if t.kind == "implication"]
+    if imps:
+        section(f"tg-imp-{h}", hx, "Implications", len(imps))
+        if len(imps) > LIST_SECTIONS_MIN:
+            for p, group in site.implications_by_conclusion(imps):
+                section(f"tg-imp-{escape(p or 'none')}-{h}", hy,
+                        site.link("property", p, root) if p else "Combinations that never occur", len(group))
+                items(group)
+                ids.append("</section>\n")
+        else:
+            items(imps)
+        ids.append("</section>\n")
+    for oid, ots in site.theorems_by_operator(ts):
+        if ots:
+            section(f"tg-op-{escape(oid)}-{h}", hx, f'Constructions: {site.link("operator", oid, root)}', len(ots))
+            by_property(ots, f"tg-op-{oid}")
+            ids.append("</section>\n")
+    cts = [t for t in ts if t.kind == "characterisation"]
+    if cts:
+        section(f"tg-char-{h}", hx, "Characterisations", len(cts))
+        items(cts)
+        ids.append("</section>\n")
+    gts = [t for t in ts if t.kind == "general"]
+    if gts:
+        section(f"tg-gen-{h}", hx, "General results", len(gts))
+        by_property(gts, "tg-gen")
+        ids.append("</section>\n")
+    return Pieces(site.view_strings, ids)
+
+
+def _column_rows(site: Site, pid: str, root: str) -> Pieces:
+    """The rows of the table of a property's value on every space: each space (linked to the
+    proof on its page), the value, and how it is known. What a row says of its space is the same
+    in every property's table, and how a value is known is the same for many spaces."""
+    table = site.view_strings
+    get, add = table.numbers.get, table.add
+    cells, reason, how_word = site.cell, site.reason, site.how_word
+    drafts = bool(site.drafts)
+    prop = table.number(("id", pid), lambda: escape(pid))
+    ids: list = []
+    for sid in site.space_order:
+        cell = cells[(sid, pid)]
+        key: tuple = ("column-space", sid, root)
+        a = get(key)
+        if a is None:
+            # the start of the row; where the space's proofs are; its name, and the cell begun
+            a = add(key, f'      <tr data-filter="{escape(site.filter_text("space", sid))}"><th scope="row"><a href="')
+            add((key, 1), escape(root + site.href("space", sid, "p-")))
+            add((key, 2), f'">{site.name("space", sid)}</a></th>\n      <td>')
+        how = reason(cell)
+        if how is None:
+            how = how_word(cell)
+        if cell.derivation is None and cell.value != "independent" and not cell.explained:
+            key = ("column-known", cell.value, how)
+            b = get(key)
+            if b is None:
+                b = add(key, f'{site.value_html(cell.value)}</td>\n      <td>{site.how_text(cell, True)}\n</td>\n'
+                             f'      </tr>\n')
+            ids += (a, a + 1, prop, a + 2, b)
+        else:
+            key = ("column-linked", cell.value, how, drafts and cell.status != "lean" and not cell.explained)
+            b = get(key)
+            if b is None:
+                b = add(key, f'{site.value_html(cell.value)}</td>\n      <td><a href="')
+                add((key, 1), f'">{site.how_text(cell, True)}</a>'
+                              f'{"" if cell.explained else site.draft_html(cell.status)}\n</td>\n      </tr>\n')
+            ids += (a, a + 1, prop, a + 2, b, a + 1, prop, b + 1)
+    return Pieces(table, ids)
+
+
+def _fact_spaces(site: Site, pid: str, root: str, value: bool) -> Pieces | None:
+    """The items of the list of the spaces whose facts give a secondary property the value: each
+    linked to the proof on its page, with how a true value is known."""
+    cells = site.spaces_with_fact(pid, value)
+    if not cells:
+        return None
+    table = site.view_strings
+    get, add = table.numbers.get, table.add
+    reason, how_word = site.reason, site.how_word
+    drafts = bool(site.drafts)
+    prop = table.number(("id", pid), lambda: escape(pid))
+    ids: list = []
+    for cell in cells:
+        sid = cell.space
+        key: tuple = ("fact-space", sid, root)
+        a = get(key)
+        if a is None:
+            a = add(key, f'<li><a href="{escape(root + site.href("space", sid, "p-"))}')
+            add((key, 1), f'">{site.name("space", sid)}</a>')
+        if value:
+            how = reason(cell)
+            if how is None:
+                how = how_word(cell)
+            key = ("fact-how", how, drafts and cell.status != "lean")
+            b = get(key)
+            if b is None:
+                b = add(key, f' <span class="muted">({escape(site.how_text(cell))})</span>'
+                             f'{site.draft_html(cell.status)}</li>')
+        else:
+            key = ("fact-end", drafts and cell.status != "lean")
+            b = get(key)
+            if b is None:
+                b = add(key, f"{site.draft_html(cell.status)}</li>")
+        ids += (a, prop, a + 1, b)
+    return Pieces(table, ids)
+
+
+def property_view(site: Site, rid: str, root: str) -> dict[str, Any]:
+    """The view of a property's page (``property.html``)."""
+    p = site.c.properties[rid]
+    general = macros(site, "_macros.html", root)
+    link, inline = site.link, site.renderer.inline
+    view: dict[str, Any] = {
+        "title_text": site.plain("property", rid),
+        "name": site.name("property", rid),
+        "diagrams": [{"key": d.key, "node": d.representative[rid], "label": d.label}
+                     for d in site.implications.diagrams if rid in d.properties],
+        "aliases": [inline(a, rid) for a in site.shown_aliases(p.name, p.aliases)],
+        "see_lean": _see_lean(site, "property", rid, root),
+        "body": site.body(p.body, p.path, root),
+        "main": bool(p.main),
+    }
+    if p.main:
+        examples = []
+        for value in (True, False):
+            xs, total = site.property_examples(rid, value)
+            examples.append({"predicate": site.predicate(rid, value, form="plural"), "total": total,
+                             "spaces": [link("space", x.space, root) for x in xs], "more": total - len(xs)})
+        view["examples"] = examples
+    ts = site.theorems_for_property(rid)
+    view["theorems"] = None
+    if ts:
+        view["theorems"] = {
+            "count": len(ts),
+            "filter": (_held(site, ("filter", "prop-theorems", root),
+                             lambda: general.filter_box("prop-theorems", "theorems")) if len(ts) > 8 else None),
+            "groups": _theorem_groups(site, ts, root, 3),
+        }
+    if p.main:
+        view["filter"] = _held(site, ("filter", "col-table", root), lambda: general.filter_box("col-table", "spaces"))
+        view["rows"] = _column_rows(site, rid, root)
+        view["slices"] = [link("slice", s.id, root) for s in site.slices_with_property(rid)]
+    else:
+        has, lacks = _fact_spaces(site, rid, root, True), _fact_spaces(site, rid, root, False)
+        view["has"], view["lacks"] = has, lacks
+        view["has_predicate"] = site.predicate(rid, True, form="plural") if has is not None else None
+        view["lacks_predicate"] = site.predicate(rid, False, form="plural") if lacks is not None else None
+    view["references"] = _references(general, p)
+    return view
+
+
+def operator_view(site: Site, rid: str, root: str) -> dict[str, Any]:
+    """The view of a construction's page (``operator.html``)."""
+    o = site.c.operators[rid]
+    general = macros(site, "_macros.html", root)
+    table = site.view_strings
+    view: dict[str, Any] = {
+        "title_text": site.plain("operator", rid),
+        "name": site.name("operator", rid),
+        "formula": site.operator_formula(rid, ["X", "Y", "Z", "W"][:o.arity] if o.arity <= 4 else []),
+        "see_lean": _see_lean(site, "operator", rid, root),
+        "body": site.body(o.body, o.path, root),
+    }
+    ts = site.theorems_of_operator(rid)
+    view["sections"] = [{"key": key, "label": label, "count": len(group),
+                         "theorems": Pieces(table, _theorem_items(site, group, root))}
+                        for key, label, group in (site.theorems_by_property_group(ts, root) if ts else ())]
+    built = []
+    for b in site.spaces_built_with(rid):
+        item = str(site.link("space", b, root))
+        if not site.construction_restates_name(b):
+            item += f": {site.construction_html(rid, site.c.spaces[b].args, root)}"
+        built.append(Markup(item))
+    view["built"] = built
+    cited = site.citations("operator", rid)
+    view["cited"] = Markup(general.citations(cited)) if cited else None
+    view["references"] = _references(general, o)
+    return view
+
+
+def axiom_view(site: Site, rid: str, root: str) -> dict[str, Any]:
+    """The view of an axiom's page (``axiom.html``)."""
+    a = site.c.axioms[rid]
+    general = macros(site, "_macros.html", root)
+    link, name, inline, axiom = site.link, site.name, site.renderer.inline, site.axiom_literal_html
+    where = f"axiom {rid}"
+    view: dict[str, Any] = {
+        "title_text": site.plain("axiom", rid),
+        "name": name("axiom", rid),
+        "abbreviation": inline(a.abbreviation, where) if a.abbreviation else None,
+        "see_lean": _see_lean(site, "axiom", rid, root, "See its statement in Lean"),
+        "negation": inline(a.negation, where) if a.negation else None,
+        "consistency": inline(a.consistency, where),
+        "body": site.body(a.body, a.path, root),
+    }
+    uses = site.axiom_uses(rid)
+    items = [link("slice", x, root, fragment=f"conditional-{x}",
+                  text=name("slice", x) + Markup(": which combinations occur assuming it")) for x in uses["slices"]]
+    items += [Markup(f'Problem {link("problem", x, root)}') for x in uses["problems"]]
+    items += [Markup(f'Theorem {link("theorem", x, root)}') for x in uses["theorems"]]
+    items += [Markup(f'Space {link("space", x, root)}') for x in uses["spaces"]]
+    items += [link("space", s, root, fragment=f"p-{p}", text=name("space", s) + Markup(": ") + name("property", p))
+              for s, p in uses["values"]]
+    items += [link("space", r.space, root, fragment=site.result_anchor(r.id),
+                   text=name("space", r.space) + Markup(": ") + site.result_name(r)) for r in uses["results"]]
+    view["uses"] = items
+    view["cited"] = Markup(general.citations(uses["cited"]))
+    view["show_uses"] = bool(items or uses["cited"])
+    relations = [link("theorem", t, root) for t in uses["relations"]]
+    for r in uses["consistency"]:
+        note = f' ({inline(r.note, "consistency note")})' if r.note else ""
+        relations.append(Markup(f'Jointly consistent with ZFC: {", ".join([str(axiom(x, root)) for x in r.axioms])}'
+                                f'{note}'))
+    view["relations"] = relations
+    view["references"] = _references(general, a)
+    view["consistency_references"] = ([site.reference_html(ref, root) for r in uses["consistency"]
+                                       for ref in site.references(r)] if uses["consistency"] else None)
+    return view
+
+
+def family_view(site: Site, rid: str, root: str) -> dict[str, Any]:
+    """The view of a family's page (``family.html``): the family, then a section for each of its
+    members (``_space_body.html``, from :func:`space_view`)."""
+    f = site.c.families[rid]
+    general = macros(site, "_macros.html", root)
+    link, name, inline, draft, axiom = site.link, site.name, site.renderer.inline, site.draft_html, site.axiom_literal_html
+    ms = site.members(rid)
+    view: dict[str, Any] = {
+        "title_text": site.plain("family", rid),
+        "name": name("family", rid),
+        "one": len(ms) == 1,
+        "aliases": [inline(a, rid) for a in site.shown_aliases(f.name, f.aliases)],
+        "parameters": inline(f.parameters, f"family {rid}"),
+        "see_lean": _see_lean(site, "family", rid, root),
+        "body": site.body(f.body, f.path, root),
+        "result_count": len(f.results),
+        "value_count": len(site.family_values(rid)) if f.values else None,
+    }
+    results = []
+    for r in f.results.values():
+        results.append({
+            "a": site.result_anchor(r.id),
+            "name": site.result_name(r),
+            "status": draft(r.status),
+            "when": site.when_html(rid, r.when) if r.when else None,
+            "axioms": [axiom(x, root) for x in r.axioms],
+            "see_lean": _see_lean(site, "result", r.key, root),
+            "body": site.body(r.body, r.path, root, shift=2),
+            "used_in": Markup(general.used_in(site.family_page_citations("result", r.key, rid), rid)),
+            "references": Markup(_proof_references(site, r, root)),
+        })
+    view["results"] = results
+    view["witness_only"] = bool(site.family_witness_only(rid))
+    view["legend"] = _legend(site, general, True, len(ms), root)
+    view["columns"] = [{"title": site.member_title(sid), "anchor": site.anchor(sid), "label": site.member_label(sid)}
+                       for sid in ms]
+    rows = []
+    for p, cells, differs in site.family_members_table(rid):
+        css, mark = (' class="differs"', ' <span class="differs-mark">(differs)</span>') if differs else ("", "")
+        rows.append(f'      <tr{css}><th scope="row">{link("property", p, root)}{mark}</th>\n')
+        rows += [f'<td><a href="#{escape(site.anchor(cell.space, "p-" + p))}">{site.value_html(cell.value)}</a>'
+                 f'{site.witness_only_html(cell)}</td>' for cell in cells]
+        rows.append("</tr>\n")
+    view["rows"] = Markup("".join(rows))
+    groups = []
+    if f.values:
+        for heading, vs in site.family_values_grouped(rid):
+            values = []
+            for v in vs:
+                values.append({
+                    "a": site.family_value_anchor(v.id),
+                    "heading": site.family_value_heading(v, root),
+                    "status": draft(v.status),
+                    "restated": site.restated_html(v) if site.restated_condition(v) else None,
+                    "see_lean": _see_lean(site, "family-value", v.key, root),
+                    "body": site.body(v.body, v.path, root, shift=3),
+                    "references": Markup(_proof_references(site, v, root)),
+                })
+            groups.append({"heading": heading, "list": values})
+    view["value_groups"] = groups
+    view["members"] = [{"anchor": site.anchor(sid), "name": name("space", sid), "v": space_view(site, sid, root)}
+                       for sid in ms]
+    view["references"] = _references(general, f)
+    return view
+
+
+#: the views of the pages of records, by kind (``Site.page_specs``)
+RECORD_VIEWS = {"property": property_view, "operator": operator_view, "axiom": axiom_view, "family": family_view}

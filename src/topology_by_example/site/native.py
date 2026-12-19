@@ -193,7 +193,8 @@ def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageS
 # ----- pages rendered from views (:mod:`.views`)
 
 #: the templates that read only a view: their pages are rendered natively
-VIEW_TEMPLATES = frozenset({"catalogue_problem.html", "space.html", "theorem.html"})
+VIEW_TEMPLATES = frozenset({"axiom.html", "catalogue_problem.html", "family.html", "operator.html", "property.html",
+                            "space.html", "theorem.html"})
 #: the key of a one-entry object that stands for markup (``tbe_site::pages::HTML_KEY``)
 _HTML_KEY = "\x01h"
 #: the key of a one-entry object that stands for the strings of the view strings with the given
@@ -202,11 +203,24 @@ _HTML_KEY = "\x01h"
 _PIECES_KEY = "\x01c"
 
 
+_ASCII = bytes(range(128))
+
+
 def _jsonable(x: Any) -> Any:
     """A view as JSON data: markup marked as such, anything that is not plain data as the text
     a template would print for it."""
-    if x is None or x is True or x is False:
+    t = type(x)
+    if t is str or t is int or x is None or t is bool:
         return x
+    if t is Markup:
+        return {_HTML_KEY: x}
+    if t is dict:
+        return {k: _jsonable(v) for k, v in x.items()}
+    if t is list or t is tuple:
+        return [_jsonable(v) for v in x]
+    if t is Pieces:
+        return {_PIECES_KEY: x.ids}
+    # (subclasses of these)
     if isinstance(x, Markup):
         return {_HTML_KEY: str(x)}
     if isinstance(x, Pieces):
@@ -257,7 +271,9 @@ def start_view_pages(site: Site, pages: list[tuple[str, str, dict[str, Any]]], o
     text = json.dumps([{"path": path, "template": template, "context": _jsonable(context)}
                        for path, template, context in pages], ensure_ascii=False)
     # Python's own classification of the characters beyond ASCII
-    chars = {c: c.isalnum() + 2 * c.isalpha() for c in set(text) if c > "\x7f"}
+    # (the characters beyond ASCII alone: the bytes of the others are dropped before the text
+    # is looked through)
+    chars = {c: c.isalnum() + 2 * c.isalpha() for c in set(text.encode().translate(None, _ASCII).decode())}
     batch = '{"chars": ' + json.dumps(chars, ensure_ascii=False) + ', "pages": ' + text + "}"
     renderer = view_renderer(site)
     strings = site.view_strings.strings

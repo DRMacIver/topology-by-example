@@ -957,7 +957,7 @@ class Site:
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_memos",
-                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends"):
+                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held"):
             state.pop(k, None)
         return state
 
@@ -2001,8 +2001,18 @@ class Site:
         return f"m-{sid}" + (f"-{fragment}" if fragment else "")
 
     def members(self, fid: str) -> list[str]:
-        """The listed members of a family, in the order of the spaces list."""
-        return [s for s in self.space_order if self.c.spaces[s].family == fid]
+        """The listed members of a family, in the order of the spaces list (one list, shared: not
+        to be changed)."""
+        return self._members.get(fid) or []
+
+    @functools.cached_property
+    def _members(self) -> dict[str, list[str]]:
+        out: dict[str, list[str]] = {}
+        for s in self.space_order:
+            fam = self.c.spaces[s].family
+            if fam is not None:
+                out.setdefault(fam, []).append(s)
+        return out
 
     def grouped_rows(self, spaces: Iterable[str]) -> list[tuple[str, str]]:
         """Rows of a table of spaces, with a heading row (``("family", id)``) before the first
@@ -2062,28 +2072,6 @@ class Site:
             f'<a href="{escape(root)}{escape(href("space", cell.space, "p-" + cell.property))}">'
             f'{escape(predicate(cell.property, cell.value == "true", subject="it"))}</a> {draft(cell.status)}</li>\n'
             for cell in cells))
-
-    def property_column_rows(self, pid: str, root: str) -> Markup:
-        """The rows of the table of a property's value on every space (``property.html``): each
-        space (linked to the proof on its page), the value, and how it is known, as the ``how``
-        macro puts it. Made here, not in the template, for the table has a row for every space."""
-        cells, name, value_html, how_text = self.cell, self.name, self.value_html, self.how_text
-        out = []
-        for sid in self.space_order:
-            cell = cells[(sid, pid)]
-            target = escape(root + self.href("space", sid, "p-" + pid))
-            how = how_text(cell, True)
-            if cell.derivation is None and cell.value != "independent" and not cell.explained:
-                known = how
-            else:
-                known = f'<a href="{target}">{how}</a>'
-                if not cell.explained:
-                    known += str(self.draft_html(cell.status))
-            out.append(f'      <tr data-filter="{escape(self.filter_text("space", sid))}"><th scope="row">'
-                       f'<a href="{target}">{name("space", sid)}</a></th>\n'
-                       f'      <td>{value_html(cell.value)}</td>\n'
-                       f'      <td>{known}\n</td>\n      </tr>\n')
-        return Markup("".join(out))
 
     def witness_only_count(self, sid: str) -> int:
         return sum(1 for p in self.property_order if self.cell[(sid, p)].witness_only)
@@ -4298,7 +4286,29 @@ class Site:
         return [self.cell[(sid, p)] for p in self.property_order]
 
     def spaces_built_with(self, oid: str) -> list[str]:
-        return [s for s in self.space_order if self.c.spaces[s].operator == oid]
+        """The listed spaces built with a construction, in the order of the spaces list."""
+        return self._spaces_by_operator.get(oid, [])
+
+    @functools.cached_property
+    def _spaces_by_operator(self) -> dict[str, list[str]]:
+        out: dict[str, list[str]] = {}
+        for s in self.space_order:
+            op = self.c.spaces[s].operator
+            if op is not None:
+                out.setdefault(op, []).append(s)
+        return out
+
+    def theorems_of_operator(self, oid: str) -> list[Theorem]:
+        """The theorems about a construction, in the order of :meth:`sorted_theorems`."""
+        return self._theorems_of_operator.get(oid, [])
+
+    @functools.cached_property
+    def _theorems_of_operator(self) -> dict[str, list[Theorem]]:
+        out: dict[str, list[Theorem]] = {}
+        for t in self.sorted_theorems():
+            if t.operator is not None:
+                out.setdefault(t.operator, []).append(t)
+        return out
 
     @functools.cached_property
     def _space_examples_index(self) -> dict[str, list[tuple[str, list[OccurringView]]]]:
@@ -4552,9 +4562,18 @@ class Site:
         """A few listed spaces with this value of a main property, those whose page proves it
         directly first (at most ``EXAMPLES_MAX``), and how many there are in all."""
         want = "true" if value else "false"
-        cells = [self.cell[(s, pid)] for s in self.space_order if self.cell[(s, pid)].value == want]
-        direct = [x for x in cells if x.derivation is not None and x.derivation.asserted]
-        return (direct + [x for x in cells if x not in direct])[:EXAMPLES_MAX], len(cells)
+        cell = self.cell
+        cells = [x for x in [cell[(s, pid)] for s in self.space_order] if x.value == want]
+        # (the first few only: the rest are counted, not compared)
+        direct = [x for x in cells if x.derivation is not None and x.derivation.asserted][:EXAMPLES_MAX]
+        rest: list[Cell] = []
+        if len(direct) < EXAMPLES_MAX:
+            for x in cells:
+                if not (x.derivation is not None and x.derivation.asserted):
+                    rest.append(x)
+                    if len(direct) + len(rest) == EXAMPLES_MAX:
+                        break
+        return direct + rest, len(cells)
 
     def study_neighbours(self, sid: str) -> tuple[str | None, str | None]:
         """The studies before and after ``sid`` in :meth:`study_order`."""
@@ -4623,8 +4642,13 @@ class Site:
     def _axiom_derived_values(self) -> dict[str, list[tuple[str, str]]]:
         from ..content import derived_cases
         by_axiom: dict[str, list[tuple[str, str]]] = {}
+        from ..content import space_row
         for sid in self.space_order:
+            # (as ``derived_cases`` begins: nothing for a value that is derived or recorded)
+            known = space_row(self.c, sid).derivations.keys() | self.c.spaces[sid].values.keys()
             for pid in self.c.properties:
+                if pid in known:
+                    continue
                 cases = derived_cases(self.c, sid, pid)
                 if not cases:
                     continue
@@ -4632,13 +4656,23 @@ class Site:
                     by_axiom.setdefault(aid, []).append((sid, pid))
         return by_axiom
 
+    @functools.cached_property
+    def _spaces_requiring(self) -> dict[str, list[str]]:
+        """For each axiom, the listed spaces whose construction assumes it or its negation, in the
+        order of the spaces list."""
+        out: dict[str, list[str]] = {}
+        for s in self.space_order:
+            for aid in dict.fromkeys(a.lstrip("~") for a in space_requirements(self.c, s)):
+                out.setdefault(aid, []).append(s)
+        return out
+
     def axiom_uses(self, aid: str) -> dict:
         def mentions(lits) -> bool:
             return any(a.lstrip("~") == aid for a in lits)
 
         out = {
             "theorems": sorted(t.id for t in self.c.theorems.values() if mentions(t.axioms)),
-            "spaces": [s for s in self.space_order if mentions(space_requirements(self.c, s))],
+            "spaces": self._spaces_requiring.get(aid, []),
             "values": [(s, p) for s in self.space_order for p, v in self.c.spaces[s].values.items()
                        if any(mentions(cs.axioms) for cs in v.cases)],
             "results": [self.c.spaces[s].results[r] for s in self.space_order for r, x in self.c.spaces[s].results.items()
@@ -5563,18 +5597,24 @@ class Site:
 
     def values_html(self, sid: str, values: list[bool]) -> Markup:
         """A full combination as two short lists: the properties it has and those it lacks."""
-        props = self.c.slices[sid].properties
-        def names(want: bool) -> list[Markup]:
-            return [self.renderer.inline(self.prop_phrase(p), f"property {p}") for p, v in zip(props, values) if v == want]
+        phrases = self._value_phrases(sid)
+
+        def names(want: bool) -> list[str]:
+            return [x for x, v in zip(phrases, values) if v == want]
         has, lacks = names(True), names(False)
         parts = []
         if has:
-            parts.append(Markup('<span class="has"><span class="sign" aria-hidden="true">✓</span>'
-                                '<span class="sr-only">Has: </span>{}</span>').format(Markup(", ").join(has)))
+            parts.append('<span class="has"><span class="sign" aria-hidden="true">✓</span>'
+                         f'<span class="sr-only">Has: </span>{", ".join(has)}</span>')
         if lacks:
-            parts.append(Markup('<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
-                                '<span class="sr-only">Lacks: </span>{}</span>').format(Markup(", ").join(lacks)))
-        return Markup(" ").join(parts)
+            parts.append('<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
+                         f'<span class="sr-only">Lacks: </span>{", ".join(lacks)}</span>')
+        return Markup(" ".join(parts))
+
+    @_memo
+    def _value_phrases(self, sid: str) -> list[str]:
+        """Each property of a study as :meth:`values_html` names it (markup), in the study's order."""
+        return [str(self.renderer.inline(self.prop_phrase(p), f"property {p}")) for p in self.c.slices[sid].properties]
 
     def conditional_html(self, cd: Conditional, root: str) -> Markup:
         """What is known about an open combination under extra axioms."""
@@ -5964,8 +6004,9 @@ class Site:
             for key, function in self.cardinals.functions.items():
                 specs.append((f"cardinals/{key}.html", "cardinal.html",
                               functools.partial(dict, key=key, function=function)))
-        for fid, f in c.families.items():
-            specs.append((self.page_path("family", fid), "family.html", functools.partial(dict, rid=fid, rec=f)))
+        for fid in c.families:
+            specs.append((self.page_path("family", fid), "family.html",
+                          functools.partial(self._record_args, "family", fid)))
         for kind, table, tmpl in (("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
                                   ("theorem", c.theorems, "theorem.html"), ("operator", c.operators, "operator.html"),
                                   ("axiom", c.axioms, "axiom.html"), ("slice", c.slices, "slice.html"),
@@ -5979,6 +6020,9 @@ class Site:
                     continue
                 if kind == "space":
                     specs.append((self.page_path(kind, rid), tmpl, functools.partial(self._space_args, rid)))
+                    continue
+                if kind in views.RECORD_VIEWS:
+                    specs.append((self.page_path(kind, rid), tmpl, functools.partial(self._record_args, kind, rid)))
                     continue
                 specs.append((self.page_path(kind, rid), tmpl, functools.partial(dict, rid=rid, rec=table[rid])))
         if self.journal_papers:
@@ -6035,10 +6079,10 @@ class Site:
         root = "../" * self.page_path("space", rid).count("/")
         return {"v": views.space_view(self, rid, root)}
 
-    def space_view(self, sid: str, root: str) -> dict[str, Any]:
-        """The view of a space's page, or of a member's section of its family's page
-        (``_space_body.html``)."""
-        return views.space_view(self, sid, root)
+    def _record_args(self, kind: str, rid: str) -> dict[str, Any]:
+        """The view of the page of a record of ``kind`` (``views.RECORD_VIEWS``)."""
+        root = "../" * self.page_path(kind, rid).count("/")
+        return {"view": views.RECORD_VIEWS[kind](self, rid, root)}
 
     @property
     def view_strings(self) -> views.StringTable:

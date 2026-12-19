@@ -692,8 +692,17 @@ def notation_html(text: str, where: str = "text") -> Markup:
 def notation_text(text: str, where: str = "text") -> str:
     """The same as plain text (Unicode sub/superscripts where they exist), for ``<title>``, the
     search index and other places that cannot hold markup."""
+    hit = _NOTATION_TEXTS.get(text)
+    if hit is not None:
+        return hit
     stripped, spans = extract_math(text, where) if "$" in text else (text, [])
     out = _notation(stripped, html=False)
     if spans:
         out = _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), out)
-    return re.sub(r"[ \t]+", " ", out).strip()
+    out = _NOTATION_TEXTS[text] = re.sub(r"[ \t]+", " ", out).strip()
+    return out
+
+
+#: :func:`notation_text` of each string asked for (``where`` only names the string in an error,
+#: which the first rendering raises): a problem's title is asked for on several pages
+_NOTATION_TEXTS: dict[str, str] = {}

@@ -90,17 +90,20 @@ append, as in the serial build.
 
 **Native rendering.** Besides the Lean module pages, the Rust extension renders:
 
-- *View pages.* A template listed in `native.VIEW_TEMPLATES` (the open-problem catalogue pages,
-  the theorem pages and the space pages) reads only its `view` (`v` for a space: `_space_body.html`
-  is also a member's section of its family's page, which Jinja renders, from the same
-  `views.space_view`): plain data that `site/views.py` makes from the model, markup marked as
-  such. `tbe_site::pages` renders it with MiniJinja; Jinja renders the same template from the
+- *View pages.* A template listed in `native.VIEW_TEMPLATES` (the open-problem catalogue pages
+  and the pages of the theorems, spaces, families, properties, constructions and axioms) reads
+  only its `view` (`v` for a space: `_space_body.html` is also a member's section of its
+  family's page, which `family.html` includes once for each member's `views.space_view`): plain
+  data that `site/views.py` makes from the model (`views.RECORD_VIEWS` for the pages of the
+  other records), markup marked as such. `tbe_site::pages` renders it with MiniJinja; Jinja renders the same template from the
   same view where the extension is absent, so the template must stay within what both accept
   (no `site.` method calls: only `view`, `root`, `page_path`, `site.config.title`, `site.drafts`,
-  `site.nav_groups` and the `notation` filter). To move a page across, write its view, rewrite
+  `site.nav_groups` and the `notation` filter; and no key of a view named as a method of a
+  dictionary, `items` or `values`, which Jinja would read as the method). To move a page across, write its view, rewrite
   the template against it, and add it to `VIEW_TEMPLATES`. A long list of a view, whose items
   are few strings in many arrangements (the examples and values on a theorem's page; the
-  table rows, facts and proof sections of a space's page), is a
+  table rows, facts and proof sections of a space's page; a property's value on every space;
+  the items of a list of theorems), is a
   `views.Pieces`: numbers of strings of the build's `StringTable` (`site.view_strings`), which
   the renderer holds a copy of and joins itself, so the list crosses to Rust as numbers (a
   string among the numbers is the page's own: a recorded proof among the shared sections). A
@@ -110,7 +113,13 @@ append, as in the serial build.
   for each key. A
   build in one process makes the views first and hands them over in batches (`VIEW_BATCH`),
   so that the native renderer works on them while Python renders the other pages; what making
-  a view records in the exclusions is put back where its page stands among the others.
+  a view records in the exclusions is put back where its page stands among the others. The
+  renderer renders the batches in threads of its own (not the pool the Lean module pages are
+  rendered in, which would take a batch up only when those pages are done).
+  Not moved, for what they cost is not the template's: the monograph pages (`slice.html`: the
+  study macros of `_macros.html`, which other pages share, and the model's work), and the
+  pages there are one or a few of (the cardinal-function tables, the problem lists, the
+  bibliography).
 - *Markdown bodies.* `Renderer.body` converts with `_query.markdown_links` (a port of the subset
   of Python-Markdown the content uses, links included; the Python resolver still decides each
   target), tight bulleted and numbered lists included, and falls back to Python-Markdown for
@@ -183,10 +192,10 @@ collector's first threshold at `RENDER_GC_THRESHOLD`, and writes the data files 
 links without it.
 
 **Hot loops outside the templates.** The loops that make most of a large page are `Site` methods
-returning the finished HTML, not template loops: `property_column_rows` (a property's column),
-and in `site/views.py` the `Pieces` of a view (`_SpaceCells`: a space's table, facts and proof
-sections, where the section of a value with no recorded proof and no case, which most are, is a
-few shared strings; the values a theorem gives). Likewise what every page of
+returning the finished HTML, not template loops, and in `site/views.py` the `Pieces` of a view
+(`_SpaceCells`: a space's table, facts and proof sections, where the section of a value with no
+recorded proof and no case, which most are, is a few shared strings; the values a theorem gives;
+`_column_rows`: a property's column; `_theorem_groups`: the theorems of a property's page). Likewise what every page of
 a kind would compute again is computed once (`catalogue_boards`, `theorems_by_operator`). Their markup is part of the page: change it there, and keep the output of a cold build
 the same unless the change is meant.
 

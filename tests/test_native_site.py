@@ -290,8 +290,9 @@ def test_pieces_join_numbered_and_own_strings():
 
 @pytest.mark.parametrize("drafts", [False, True])
 def test_view_pages_match_jinja(tmp_path, drafts):
-    """Every page the Rust renderer renders from a view (the space pages among them) is, byte for
-    byte, the page Jinja renders from the same view."""
+    """Every page the Rust renderer renders from a view (the pages of the spaces, families,
+    properties, constructions and axioms among them) is, byte for byte, the page Jinja renders
+    from the same view."""
     from pathlib import Path
 
     from big_fixture import make_big_content
@@ -302,7 +303,15 @@ def test_view_pages_match_jinja(tmp_path, drafts):
         pytest.skip("the extension has no view renderer")
     big = tmp_path / "content"
     make_big_content(big, spaces=24, properties=10, theorems=40)
-    for name, content in (("fixture", Path(__file__).parent / "fixtures" / "content"), ("big", big)):
+    import shutil
+
+    import study_fixtures
+
+    fixture = Path(__file__).parent / "fixtures" / "content"
+    conditional = tmp_path / "conditional-content"  # (with an axiom, a secondary property and an open problem)
+    shutil.copytree(fixture, conditional)
+    study_fixtures.conditional_study(conditional)
+    for name, content in (("fixture", fixture), ("big", big), ("conditional", conditional)):
         res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
         site = res.site
         kinds = set()
@@ -311,4 +320,7 @@ def test_view_pages_match_jinja(tmp_path, drafts):
                 kinds.add(template)
                 assert (res.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
         assert kinds and kinds <= native.VIEW_TEMPLATES
+        assert {"property.html", "operator.html"} <= kinds
+        assert "family.html" in kinds or name != "big"
+        assert "axiom.html" in kinds or name != "conditional" or not drafts
         assert "space.html" in kinds or not drafts  # (the fixtures' spaces are not formalised)
