@@ -395,6 +395,43 @@ is rigid. The dimension class is unchanged. One can also take two trees
 of different dimension classes. A homeomorphism must permute the two
 connected components, and their dimensions prevent an interchange.
 
+\subsection{Before adjoining the dispersion point}
+
+Write $\mathcal W(Z)$ for the \href{https://github.com/DRMacIver/topology-by-example/blob/main/content/spaces/marker-tree-nat-rigid/index.md}{marked railway tree} with root $Z$,
+before adjoining the point at infinity. Here $Z$ is an infinite
+totally separated Polish space. Each nonroot piece carries a finite
+marker of size at least two, and these sizes are all distinct.
+The nonsingleton quasi-components of the tree are precisely these
+markers. Thus every connected subset is a singleton or empty, but
+no clopen set separates two points on the same marker.
+
+A homeomorphism preserves each marker setwise. The sites on a nonroot
+piece where children are attached are dense even after discarding
+any finite number. Each such site belongs to the corresponding
+child's marker. Since the marker diameters tend to zero, continuity
+forces every point of the piece to be fixed. The nonroot pieces have
+dense union. Hence $\mathcal W(Z)$ itself is rigid.
+
+Every nonempty clopen subset of the tree is unbounded in the ambient
+$\ell^1$ norm. Indeed, it meets some nonroot piece, hence contains
+the point at which a further child is attached. Its trace on the
+complete Erd\H{o}s space through the origin of that child is nonempty
+and clopen there, hence unbounded. On the other hand a compact
+neighbourhood, being totally disconnected, would contain a nonempty
+compact open subset of the tree. Thus the tree is nowhere locally
+compact.
+
+The root is closed. Off the root, the root coordinate belongs to
+the countable set of attachment sites. As in the \href{https://github.com/DRMacIver/topology-by-example/blob/main/content/spaces/marker-tree-nat-rigid/dim-at-most-one.md}{two-piece decomposition}
+for the marked tree over $\mathbb N$, the part with root coordinate
+in that countable set is a union of two zero-dimensional subspaces.
+The complement of the root is a countable union of closed subsets
+of the tree, each of dimension at most one. Consequently the tree
+and the root satisfy the same positive integer upper bounds on
+covering dimension. The same decomposition preserves countable
+dimension and weak infinite dimension, and both pass back to the
+closed root.
+
 \subsection{Doubling away from a dispersion point}
 
 The choice of gluing points matters. Take two copies of a nondegenerate

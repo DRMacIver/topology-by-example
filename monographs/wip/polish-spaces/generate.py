@@ -102,6 +102,7 @@ OP_DISPLAY = {
     "pruned-frame-attachment": r"\mathcal{F}_{*}",
     "frame-attachment": r"\mathcal{F}",
     "arcless-attachment": r"\mathcal{A}",
+    "marked-railway": r"\mathcal{W}",
     "dispersion-cycle": r"\Gamma",
     "dispersion-double": r"\Delta",
     "rigid-attachment": r"\mathcal{R}",
