@@ -680,7 +680,8 @@ theorem sum_clopenHereditary_homeomorphism_fixed_point_property {X : Type u} {Y 
 
 /-- Catalogue form of the transfer `sum-clopen-hereditary-countable-dense-homogeneous`: one clause
 for each certificate of invariant summands (a preconnected summand lacking a property inherited by
-clopen subspaces, beside a summand having it). -/
+clopen subspaces, beside a summand having it). Separability is not used as the certificate here:
+with both summands separable those clauses would be tautologies. -/
 theorem sum_clopenHereditary_countable_dense_homogeneous {X : Type u} {Y : Type v}
     [TopologicalSpace X] [TopologicalSpace Y] :
     (PreconnectedSpace Y → T1Space X → SeparableSpace X → SeparableSpace Y →
@@ -730,19 +731,7 @@ theorem sum_clopenHereditary_countable_dense_homogeneous {X : Type u} {Y : Type 
     (PreconnectedSpace X → Finite Y → SeparableSpace X → SeparableSpace Y →
       CountableDenseHomogeneousSpace (X ⊕ Y) → (Finite X ∨ CountableDenseHomogeneousSpace X)) ∧
     (PreconnectedSpace X → Finite Y → SeparableSpace X → SeparableSpace Y →
-      CountableDenseHomogeneousSpace (X ⊕ Y) → (Finite X ∨ CountableDenseHomogeneousSpace Y)) ∧
-    (PreconnectedSpace Y → SeparableSpace X → SeparableSpace X → SeparableSpace Y →
-      CountableDenseHomogeneousSpace (X ⊕ Y) →
-      (SeparableSpace Y ∨ CountableDenseHomogeneousSpace X)) ∧
-    (PreconnectedSpace Y → SeparableSpace X → SeparableSpace X → SeparableSpace Y →
-      CountableDenseHomogeneousSpace (X ⊕ Y) →
-      (SeparableSpace Y ∨ CountableDenseHomogeneousSpace Y)) ∧
-    (PreconnectedSpace X → SeparableSpace Y → SeparableSpace X → SeparableSpace Y →
-      CountableDenseHomogeneousSpace (X ⊕ Y) →
-      (SeparableSpace X ∨ CountableDenseHomogeneousSpace X)) ∧
-    (PreconnectedSpace X → SeparableSpace Y → SeparableSpace X → SeparableSpace Y →
-      CountableDenseHomogeneousSpace (X ⊕ Y) →
-      (SeparableSpace X ∨ CountableDenseHomogeneousSpace Y)) := ⟨
+      CountableDenseHomogeneousSpace (X ⊕ Y) → (Finite X ∨ CountableDenseHomogeneousSpace Y)) := ⟨
   fun _ _ _ _ h ↦ (em _).imp_right fun hP ↦
     ((sum_cdh_iff_of_inv
       (sum_preserves_inl_of_t1_right (X := X) (Y := Y) hP)).1 h).1,
@@ -802,19 +791,7 @@ theorem sum_clopenHereditary_countable_dense_homogeneous {X : Type u} {Y : Type 
       (sum_preserves_inl_of_finite_left (X := X) (Y := Y) hP)).1 h).1,
   fun _ _ _ _ h ↦ (em _).imp_right fun hP ↦
     ((sum_cdh_iff_of_inv
-      (sum_preserves_inl_of_finite_left (X := X) (Y := Y) hP)).1 h).2,
-  fun _ _ _ _ h ↦ (em _).imp_right fun hP ↦
-    ((sum_cdh_iff_of_inv
-      (sum_preserves_inl_of_separable_right (X := X) (Y := Y) hP)).1 h).1,
-  fun _ _ _ _ h ↦ (em _).imp_right fun hP ↦
-    ((sum_cdh_iff_of_inv
-      (sum_preserves_inl_of_separable_right (X := X) (Y := Y) hP)).1 h).2,
-  fun _ _ _ _ h ↦ (em _).imp_right fun hP ↦
-    ((sum_cdh_iff_of_inv
-      (sum_preserves_inl_of_separable_left (X := X) (Y := Y) hP)).1 h).1,
-  fun _ _ _ _ h ↦ (em _).imp_right fun hP ↦
-    ((sum_cdh_iff_of_inv
-      (sum_preserves_inl_of_separable_left (X := X) (Y := Y) hP)).1 h).2⟩
+      (sum_preserves_inl_of_finite_left (X := X) (Y := Y) hP)).1 h).2⟩
 
 /-- Catalogue form of the transfer `sum-clopen-hereditary-not-homogeneous`: one clause for each
 certificate of invariant summands (a preconnected summand lacking a property inherited by clopen
