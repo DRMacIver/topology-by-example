@@ -149,33 +149,45 @@ def write_witnesses_config(path: Path, config: dict) -> None:
     path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 
 
-def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000) -> list[str]:
-    """Enumerate canonical SAT-projected candidate patterns for a sparse study."""
-    from pysat.solvers import Solver
+def candidate_theory(content) -> tuple[dict[str, int], list[list[int]]]:
+    """The variables and clauses every study's candidates are enumerated from: the Lean-verified
+    implications of ZFC, with their side conditions. The same for every study of a content, so
+    :func:`ensure_sparse_manifests` makes them once."""
     from .content import induced_implications
-    from .frontier import Theory
 
-    theory = Theory(content)
-    try:
-        clauses = []
-        for th in list(content.theorems.values()) + induced_implications(content, ()):
-            if th.kind != "implication" or th.status != "lean" or th.axioms:
-                continue
-            clauses.append(
-                [theory._lit(p, v) for p, v in th.implication_clause()]
-                + [-theory._v("?" + cid) for _, cid in th.conditions]
-            )
-        for cond in content.conditions.values():
-            for p, v in cond.implied_by:
-                if p in content.properties:
-                    clauses.append([-theory._lit(p, v), theory._v("?" + cond.id)])
-        for p in properties:
-            theory._v(p)
-        for p in ambient:
-            clauses.append([theory._lit(p, True)])
-        coords = [theory.var[p] for p in properties]
-    finally:
-        theory.close()
+    var: dict[str, int] = {}
+
+    def v(name: str) -> int:
+        if name not in var:
+            var[name] = len(var) + 1
+        return var[name]
+
+    for p in content.properties:
+        v(p)
+    clauses = []
+    for th in list(content.theorems.values()) + induced_implications(content, ()):
+        if th.kind != "implication" or th.status != "lean" or th.axioms:
+            continue
+        clauses.append([v(p) if val else -v(p) for p, val in th.implication_clause()]
+                       + [-v("?" + cid) for _, cid in th.conditions])
+    for cond in content.conditions.values():
+        for p, val in cond.implied_by:
+            if p in content.properties:
+                clauses.append([-v(p) if val else v(p), v("?" + cond.id)])
+    return var, clauses
+
+
+def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000, theory=None) -> list[str]:
+    """Enumerate canonical SAT-projected candidate patterns for a sparse study (``theory``:
+    :func:`candidate_theory` of the content, if the caller has it)."""
+    from pysat.solvers import Solver
+
+    var, clauses = theory if theory is not None else candidate_theory(content)
+    var, clauses = dict(var), list(clauses)
+    for p in (*properties, *ambient):
+        var.setdefault(p, len(var) + 1)
+    clauses += [[var[p]] for p in ambient]
+    coords = [var[p] for p in properties]
 
     patterns = []
     with Solver(bootstrap_with=clauses) as solver:
@@ -192,11 +204,11 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
 
 
 def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: Path | None = None,
-                   digest: str | None = None) -> dict:
+                   digest: str | None = None, theory=None) -> dict:
     """Build a complete sparse study manifest on demand from witnesses.json and current content."""
     properties_list = list(properties)
     ambient_list = list(ambient)
-    patterns = enumerate_candidates(content, properties_list, ambient=ambient_list)
+    patterns = enumerate_candidates(content, properties_list, ambient=ambient_list, theory=theory)
     candidate_set = set(patterns)
     ordered_witnesses = sorted(config["witnesses"], key=lambda w: word(w["pattern"]))
     if any(w["pattern"] not in candidate_set for w in ordered_witnesses):
@@ -217,10 +229,11 @@ def ensure_sparse_manifests(content, *, lean_dir=None, force=False):
     if not studies:
         return []
     digest = input_digest(content)
+    theory = candidate_theory(content)
     for study in studies:
         config = load_witnesses_config(study.sparse.path, study.properties)
         study.sparse.manifest = build_manifest(content, study.properties, config,
-                                               ambient=study.ambient, digest=digest)
+                                               ambient=study.ambient, digest=digest, theory=theory)
     return [study.id for study in studies]
 
 

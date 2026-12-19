@@ -512,12 +512,19 @@ class OperatorEngine:
         self.theory = theory
         self.operators: dict[str, CompiledOperator] = {}
         self._solvers: dict[str, Solver] = {}
+        #: the solvers of :func:`verify_symbolic_reduction`, by its operators, ambient and properties
+        self._reduction_solvers: dict[tuple, dict[str, Any]] = {}
         self._compile_all()
 
     def close(self) -> None:
         for s in self._solvers.values():
             s.delete()
         self._solvers.clear()
+        for held in self._reduction_solvers.values():
+            for name, s in held.items():
+                if name != "clauses":
+                    s.delete()
+        self._reduction_solvers.clear()
 
     def __enter__(self) -> OperatorEngine:
         return self
@@ -1091,78 +1098,84 @@ def verify_symbolic_reduction(
         return False, ["<missing_operator>"], False
     n = th.nvars
     amb_units = th.ambient_units(ambient)
-    guard_units = [(th.lit(p, v),) for p, v in guard]
     canon_l = th.lit(canonical_lit[0], canonical_lit[1])
+    # The guard is assumed in every call instead of being added as unit clauses, so the solvers
+    # (which hold several copies of the whole theory) serve every guard tried for these operators.
+    guard_3 = [th.lit(p, v) for p, v in guard]
+    guard_6 = guard_3 + [l + 3 * n if l > 0 else l - 3 * n for l in guard_3]
+    key = (canonical_op, inverse_op, tuple(ambient), tuple(target_props))
+    solvers = engine._reduction_solvers.setdefault(key, {})
 
-    # 3-copy CNF: copy 0 = X (0), copy 1 = Q = F(X) (n), copy 2 = Y = G(Q) (2n)
-    base_3: list[Clause] = []
-    base_3.extend(th.zfc_clauses)
-    base_3.extend(amb_units)
-    base_3.extend(guard_units)
-    base_3.extend(_unary_transfer_clauses(engine, canonical_op, 0, n))
-    base_3.extend(_unary_transfer_clauses(engine, inverse_op, n, 2 * n))
+    def base_3() -> list[Clause]:
+        # 3-copy CNF: copy 0 = X (0), copy 1 = Q = F(X) (n), copy 2 = Y = G(Q) (2n)
+        base = solvers.get("clauses")
+        if base is None:
+            base = solvers["clauses"] = [
+                *th.zfc_clauses, *amb_units,
+                *_unary_transfer_clauses(engine, canonical_op, 0, n),
+                *_unary_transfer_clauses(engine, inverse_op, n, 2 * n),
+            ]
+        return base
 
-    with Solver(name="g4", bootstrap_with=[list(cl) for cl in base_3]) as s3:
-        # Must be non-vacuously satisfiable (otherwise guard is empty, still trivially sound but useless)
-        # Check 1a: guard(X) implies ¬canonical_lit(X)
-        if s3.solve(assumptions=[canon_l]):
-            return False, ["<guard_overlaps_canonical>"], False
-        # Check 1b: guard(X) implies canonical_lit(Q)
-        q_canon_l = (abs(canon_l) + n) * (1 if canon_l > 0 else -1)
-        if s3.solve(assumptions=[-q_canon_l]):
-            return False, ["<canonical_op_misses_canonical_lit>"], False
-        # Check 1c: ambient(Y) must also hold on Y = G(Q)
-        for (al,) in amb_units:
-            y_al = (abs(al) + 2 * n) * (1 if al > 0 else -1)
-            if s3.solve(assumptions=[-y_al]):
-                return False, ["<ambient_not_preserved>"], False
+    def solver(name: str, tied: int | None) -> Solver:
+        """The solver ``name``: one copy of the base, or two with the target properties of the
+        copies at offset ``tied`` (and ``tied + 3n``) forced to agree."""
+        s = solvers.get(name)
+        if s is None:
+            clauses: list[Clause] = list(base_3())
+            if tied is not None:
+                clauses.extend(_shift_clauses(base_3(), 3 * n))
+                for p in target_props:
+                    a, b = th.var[p] + tied, th.var[p] + tied + 3 * n
+                    clauses.append((-a, b))
+                    clauses.append((-b, a))
+            s = solvers[name] = Solver(name="g4", bootstrap_with=[list(cl) for cl in clauses])
+        return s
 
-        # Check 2: exact round-trip identity on ALL target_props
-        mismatches: list[str] = []
-        for p in target_props:
-            vx = th.var[p]
-            vy = vx + 2 * n
-            if s3.solve(assumptions=[vx, -vy]) or s3.solve(assumptions=[-vx, vy]):
-                mismatches.append(p)
-        if mismatches:
-            return False, mismatches, False
+    s3 = solver("s3", None)
+    # Must be non-vacuously satisfiable (otherwise guard is empty, still trivially sound but useless)
+    # Check 1a: guard(X) implies ¬canonical_lit(X)
+    if s3.solve(assumptions=[*guard_3, canon_l]):
+        return False, ["<guard_overlaps_canonical>"], False
+    # Check 1b: guard(X) implies canonical_lit(Q)
+    q_canon_l = (abs(canon_l) + n) * (1 if canon_l > 0 else -1)
+    if s3.solve(assumptions=[*guard_3, -q_canon_l]):
+        return False, ["<canonical_op_misses_canonical_lit>"], False
+    # Check 1c: ambient(Y) must also hold on Y = G(Q)
+    for (al,) in amb_units:
+        y_al = (abs(al) + 2 * n) * (1 if al > 0 else -1)
+        if s3.solve(assumptions=[*guard_3, -y_al]):
+            return False, ["<ambient_not_preserved>"], False
+
+    # Check 2: exact round-trip identity on ALL target_props
+    mismatches: list[str] = []
+    for p in target_props:
+        vx = th.var[p]
+        vy = vx + 2 * n
+        if s3.solve(assumptions=[*guard_3, vx, -vy]) or s3.solve(assumptions=[*guard_3, -vx, vy]):
+            mismatches.append(p)
+    if mismatches:
+        return False, mismatches, False
 
     # Check 3: inverse-determinism on target_props over Q = F(X)
     # Two copies (X1, Q1, Y1) at offsets (0, n, 2n) and (X2, Q2, Y2) at offsets (3n, 4n, 5n)
     # constrained so Q1 and Q2 agree on all target_props -> Y1 and Y2 must agree on all target_props!
-    base_6: list[Clause] = list(base_3)
-    base_6.extend(_shift_clauses(base_3, 3 * n))
-    # Force Q1[p] <-> Q2[p] for every p in target_props
+    s6 = solver("s6", n)
+    for p in target_props:
+        y1 = th.var[p] + 2 * n
+        y2 = th.var[p] + 5 * n
+        if s6.solve(assumptions=[*guard_6, y1, -y2]) or s6.solve(assumptions=[*guard_6, -y1, y2]):
+            return False, [f"<inv_nondet:{p}>"], False
+
+    # Optional bonus check: is forward map F also deterministic on target_props (literal 1-to-1 SCC)?
+    det_fwd = True
+    sf = solver("sf", 0)
     for p in target_props:
         q1 = th.var[p] + n
         q2 = th.var[p] + 4 * n
-        base_6.append((-q1, q2))
-        base_6.append((-q2, q1))
-
-    with Solver(name="g4", bootstrap_with=[list(cl) for cl in base_6]) as s6:
-        for p in target_props:
-            y1 = th.var[p] + 2 * n
-            y2 = th.var[p] + 5 * n
-            if s6.solve(assumptions=[y1, -y2]) or s6.solve(assumptions=[-y1, y2]):
-                return False, [f"<inv_nondet:{p}>"], False
-
-    # Optional bonus check: is forward map F also deterministic on target_props (literal 1-to-1 SCC)?
-    base_fwd: list[Clause] = list(base_3)
-    base_fwd.extend(_shift_clauses(base_3, 3 * n))
-    for p in target_props:
-        x1 = th.var[p]
-        x2 = th.var[p] + 3 * n
-        base_fwd.append((-x1, x2))
-        base_fwd.append((-x2, x1))
-
-    det_fwd = True
-    with Solver(name="g4", bootstrap_with=[list(cl) for cl in base_fwd]) as sf:
-        for p in target_props:
-            q1 = th.var[p] + n
-            q2 = th.var[p] + 4 * n
-            if sf.solve(assumptions=[q1, -q2]) or sf.solve(assumptions=[-q1, q2]):
-                det_fwd = False
-                break
+        if sf.solve(assumptions=[*guard_6, q1, -q2]) or sf.solve(assumptions=[*guard_6, -q1, q2]):
+            det_fwd = False
+            break
 
     return True, [], det_fwd
 

@@ -200,10 +200,16 @@ def test_count_study_distinct_profiles_includes_incompatible_partials():
     assert lct >= 3
 
 
-@pytest.mark.integration
-def test_profile_dag_on_real_weak_separation_slice():
+@pytest.fixture(scope="module")
+def real():
+    """The real content and its theory, loaded once for the tests below."""
     c = load_content()
-    theory = extract_theory_cnf(c)
+    return c, extract_theory_cnf(c)
+
+
+@pytest.mark.integration
+def test_profile_dag_on_real_weak_separation_slice(real):
+    c, theory = real
     s = c.slices["weak-separation"]
     with OperatorEngine(c, theory) as engine:
         rep = build_profile_dag(
@@ -227,9 +233,8 @@ def test_profile_dag_on_real_weak_separation_slice():
 
 
 @pytest.mark.integration
-def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68():
-    c = load_content()
-    theory = extract_theory_cnf(c)
+def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68(real):
+    c, theory = real
     main_props = tuple(sorted(pid for pid, p in c.properties.items() if p.main))
     with OperatorEngine(c, theory) as engine:
         compiled = compile_bitwise_sum(engine, main_props)
