@@ -392,6 +392,260 @@ argument.
 | Union of the original maxima | 29,951,096,172,576,768 | 16,020,549,666,865,152 | 46.51% |
 | Full profiles before operator reductions | 26,357,376,833,463,445,696 | 19,556,704,724,427,527,952 | 25.80% |
 
+## Retractions onto the closed points and countable dispersion sets
+
+At `a258a6c85` the maximum dimension is 41. The [19 implications](closed-points.txt)
+shatter **10,752** of the 378,972 maxima and remove some assignments from
+another 73,104. All fixed backgrounds survive. Exactly **295,116** cubes
+remain intact, so this is the full list of maxima after adding the
+implications. Each implication still excludes a profile if the other
+18 are assumed.
+
+The [saved cube](cube-a258a6c85.json) is one of 1,560 that retain just
+**25/64** of their assignments. Its fixed properties include connectedness,
+pseudonormality, $T_0$, local relative compactness and the meta-Lindelöf
+property. The space fails to be Lindelöf, compact or countably compact.
+Every point specialises to a closed point. Pseudonormality lets us
+shrink neighbourhoods of closed points, so choosing such a specialisation
+defines a continuous retraction onto a locally compact Hausdorff space.
+
+* If the space is pseudocompact it can be neither
+  [metacompact](../../content/theorems/t0-pseudonormal-locally-relatively-compact-pseudocompact-metacompact-implies-compact.md)
+  nor [countably paracompact](../../content/theorems/t0-pseudonormal-locally-relatively-compact-pseudocompact-countably-paracompact-implies-countably-compact.md).
+  The first would give compactness and the second countable compactness,
+  by testing covers on the closed points. Thus five of eight triples
+  remain.
+* If the space is locally connected, the retraction gives
+  [σ-connectedness](../../content/theorems/t0-pseudonormal-locally-relatively-compact-connected-locally-connected-implies-sigma-connected.md).
+  Moreover a countable dispersion set would
+  [give Lindelöfness](../../content/theorems/locally-connected-has-countable-dispersion-set-connected-meta-lindelof-implies-lindelof.md).
+  Again five of eight triples remain.
+
+These restrictions exhaust the additional clauses on this cube and
+involve disjoint triples. They leave **858,993,459,200** assignments.
+Fixing pseudocompactness and local connectedness false leaves a
+39-dimensional subcube, the largest possible here.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 25,721,691,552,350,208 | 23,795,917,136,068,608 | 7.49% |
+| Full profiles before operator reductions | 19,556,704,724,427,527,952 | 18,173,060,635,509,546,824 | 7.08% |
+
+## Path components and countable dispersion sets
+
+At `c0d24a887` the theory also incorporates 60 intervening ZFC clauses
+from main. These cut 14,816 of the preceding 295,116 maxima. The
+remaining **280,300** are the starting point for this comparison.
+
+In the [saved cube](cube-c0d24a887.json) the space is path-connected
+and meta-Lindelöf but fails to be Lindelöf. A countable dispersion set
+[would force Lindelöfness](../../content/theorems/path-connected-has-countable-dispersion-set-meta-lindelof-implies-lindelof.md).
+Indeed, add a representative of each path component to the dispersion
+set. Every point outside the closure of the enlarged set specialises
+to one of its members. Otherwise the point would be closed and every
+path starting there would be constant. Taking the stars of the enlarged
+set in a point-countable open refinement now yields a countable cover.
+
+The same proof works for countably many path components. Either finite
+generation of integral homology or vanishing Euler characteristic as
+defined here gives finitely many, by looking at degree zero. The
+[twelve implications](path-dispersion.txt) also bound the extent in
+collectionwise Hausdorff spaces, give separability under $R_0$, and
+give weak Lindelöfness without extra hypotheses.
+
+On the saved cube the only change is to force the absence of a
+countable dispersion set. Exactly **1,099,511,627,776** assignments
+remain. In all, **9,840** maxima lose half their assignments and
+59,040 more lose a smaller fraction. None loses its entire background.
+Each affected cube retains a 40-dimensional face. The **211,420**
+untouched cubes are exactly the new maxima.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 20,455,635,371,950,080 | 18,132,945,680,203,776 | 11.35% |
+| Full profiles before operator reductions | 15,610,909,048,862,943,232 | 15,176,397,443,344,811,418 | 2.78% |
+
+## Quasi-sobriety and dimension one
+
+At `db944c480`, the [saved maximum cube](cube-db944c480.json) fixes
+finite covering dimension and failure of quasi-sobriety. The $R_0$
+coordinate appears free. But if it held, the Kolmogorov quotient would
+be a finite-dimensional $T_1$ space, hence sober. Generic points lift
+back to the original space, giving
+[quasi-sobriety](../../content/theorems/r0-finite-dimensional-implies-quasi-sober.md).
+This forces $R_0$ false and halves the cube.
+
+Two different homotopy equivalences give further restrictions in
+[the same batch](quotient-curves.txt).
+
+* For an $R_0$ space of dimension at most one that is coherent and
+  compactly generated, the [Kolmogorov quotient](../../content/theorems/r0-coherent-k2-dimension-one-aspherical.md)
+  is weak Hausdorff. Sobriety supplies well-filteredness, so coherence
+  and compact generation force compact sets to be closed.
+* In a pseudonormal space where every point specialises to a closed point,
+  the [closed-point retraction](../../content/theorems/t0-submetacompact-pseudonormal-dimension-one-aspherical.md)
+  is a homotopy equivalence. Keep each point fixed until the last instant,
+  then move it to its closed specialisation. The closed points are Hausdorff
+  and inherit the dimension bound.
+
+In both cases the dimension-one theorems force asphericity and
+torsion-free homology and fundamental groups. They also give tests for
+finiteness of fundamental groups and semilocal simple connectivity.
+
+Of the **211,420** maxima, **780** lose half their assignments, leaving
+1,099,511,627,776 each, and **90,100** lose a smaller fraction. Every
+affected cube retains a 40-dimensional face. No background is ruled out.
+The maximum dimension stays at 41 with **120,540** cubes. Each of the
+30 new clauses excludes some profiles even in the presence of the other 29.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 16,938,704,622,845,952 | 15,020,454,001,508,352 | 11.32% |
+| Full profiles before operator reductions | 15,176,397,443,344,811,418 | 14,315,074,325,471,658,682 | 5.68% |
+
+## The Menger game, local Hausdorffness and open refinements
+
+The [saved cube](cube-7f05ba90d.json) at `7f05ba90d` fixes paracompactness,
+second category and a winning Menger strategy. After each finite history
+the intersection of all possible next response closures is compact.
+If all these sets had empty interior, one could build successive dense
+unions of disjoint open sets, each missed by a response extending the
+previous history. A point in all levels would trace a losing play. Thus
+[some compact set has interior](../../content/theorems/paracompact-strategically-menger-second-category-implies-not-nowhere-locally-compact.md).
+
+This halves the cube. It also satisfies the countable chain condition
+and fails compactness. In the locally Hausdorff half, continuous bump
+functions force [cozero complementation](../../content/theorems/paracompact-locally-hausdorff-ccc-implies-cozero-complemented.md)
+and [rule out pseudocompactness](../../content/theorems/paracompact-locally-hausdorff-pseudocompact-implies-compact.md).
+Hence the surviving fraction is $(1/2)(1/2+1/8)=5/16$, or
+**687,194,767,360** assignments. The largest remaining face has dimension 39.
+
+The [six implications](perfect-covers.txt) also include two consequences
+of a $G_\delta$ diagonal for networks and tightness and a refinement
+argument giving subparacompactness. Each clause excludes profiles allowed
+by the other five. Of **120,540** maximum cubes, **1,890** lose at least
+half their assignments and **5,050** lose a smaller fraction. No fixed
+background is excluded. The largest surviving faces have dimension 39
+in 540 cubes and 40 in 6,400. The other **113,600** remain 41-dimensional.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 12,464,635,043,119,104 | 12,063,708,435,972,096 | 3.22% |
+| Full profiles before operator reductions | 14,315,074,325,471,658,682 | 13,387,211,057,995,159,917 | 6.48% |
+
+## Finite path images and closed specialisations
+
+In the [saved cube](cube-2e4a95a57.json) at `2e4a95a57` the existence of
+an injective convergent sequence is free. In its absence every path
+has finite image. Countable metacompactness makes point closures
+countably compact, so a strictly descending sequence of specialisations
+would converge to a common specialisation. Thus each point has
+[a closed specialisation](../../content/theorems/t0-countably-metacompact-no-converging-injection-closed-point.md).
+
+Either pseudonormality or collectionwise Hausdorffness makes that
+specialisation unique. It is constant on every finite path image and
+hence on every path component. Jumping to it at the final instant
+[contracts each path component](../../content/theorems/t0-countably-metacompact-pseudonormal-no-converging-injection-finite-pi.md).
+This contradicts the prescribed failure of finiteness of fundamental
+groups. Independently, [pseudoradiality](../../content/theorems/pseudoradial-no-converging-injection-implies-p-space.md)
+would make the space a P-space, also forbidden.
+
+Thus the half with an injective convergent sequence survives intact,
+while the other half requires all three properties to be false. The
+surviving fraction is $1/2+1/16=9/16$, or **1,236,950,581,248** assignments.
+This falls short of a shattering. The [19 implications](finite-paths.txt)
+also cover D-spaces, a countable-dimensional criterion for closed
+specialisations, and a common fixed point for homeomorphisms.
+
+Of **113,600** maxima, **2,080** retain $9/16$, **160** retain $39/64$
+and **4,640** retain $29/32$. Every fixed background survives. In 160
+cubes the largest remaining face has dimension 39 and in 6,720 it has
+dimension 40. The remaining **106,720** cubes still have dimension 41.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 11,178,824,913,911,808 | 10,914,571,682,316,288 | 2.36% |
+| Full profiles before operator reductions | 13,387,211,057,995,159,917 | 13,099,481,522,187,679,036 | 2.15% |
+
+## Compact closures and collectionwise Hausdorffness
+
+The [saved cube](cube-efd557876.json) at `efd557876` fixes $T_0$,
+submetacompactness and compact coherence. Suppose it also satisfies
+collectionwise Hausdorffness. Given a closed discrete set $D$, add
+a closed specialisation of $x$ to $D$ and expand the resulting set
+by disjoint open neighbourhoods. The neighbourhood at the added point
+contains $x$ and its closure meets $D$ at most once. Thus every
+relatively compact set has [compact closure](../../content/theorems/t0-submetacompact-cwh-weak-implies-locally-relatively-compact.md).
+
+This rules out weak local compactness and core-compactness in that
+half of the cube. The [retraction onto the closed points](../../content/theorems/t0-submetacompact-cwh-k1-dimension-one-aspherical.md)
+is continuous by testing on compact sets, so the dimension-one
+restrictions on homotopy and homology apply. In particular, when
+the dimension is at most one, the space is aspherical with torsion-free
+fundamental groups and homology. Its first homology must be nontrivial
+since finiteness of fundamental groups is fixed false. In this case
+either finite generation of homology or vanishing Euler characteristic
+forces semilocal simple connectivity.
+
+Consequently the surviving fraction is
+$1/2+(1/2)(1/4)(1/2+(1/2)(1/16)(5/8))=1157/2048$, or
+**1,242,319,290,368** assignments. The [30 implications](compact-closures.txt)
+include an [orbit bound](../../content/theorems/semiregular-abelian-finite-orbits-countable-pi-character-density-bound.md)
+and a [pseudocompactness test](../../content/theorems/connected-limit-point-compact-countable-dispersion-implies-pseudocompact.md)
+using a countable dispersion set.
+
+Of **106,720** maxima, **26,240** lose some assignments and retain
+a 40-dimensional face. None loses half or has an impossible background.
+The other **80,480** are the full list of remaining 41-dimensional cubes.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 10,325,908,833,435,648 | 9,952,376,408,506,368 | 3.62% |
+| Full profiles before operator reductions | 13,099,481,522,187,679,036 | 12,426,981,623,326,740,267 | 5.13% |
+
+## Fixed points and closed partitions
+
+In the [saved cube](cube-0ff82a1dc.json) the space is Menger and fails
+to be a D-space in the sense of van Douwen. The fixed-point property
+would give [a closed specialisation of each point](../../content/theorems/fixed-point-property-closed-specialization.md).
+An open family covering the closed points then covers the whole space.
+The [Menger theorem on closed points](../../content/theorems/fixed-point-property-menger-implies-van-douwen-d-space.md)
+would make this a D-space, ruling out **half** the assignments.
+
+The cube also excludes weak local compactness. In the surviving half
+we cannot have hereditary Lindelöfness, coherence, core-compactness and
+the $d$-space property together, since
+[they imply local compactness](../../content/theorems/hereditarily-lindelof-coherent-core-compact-d-space-implies-locally-compact.md).
+These four free bits leave **15/32** of the original cube, or
+**1,030,792,151,040** assignments. Its largest surviving face has
+dimension 39.
+
+The [13 implications](fixed-points-partitions.txt) also constrain
+countable closed partitions in connected spaces. Finite generation of
+homology and vanishing Euler characteristic each give finitely many
+path components, so such a partition is finite and therefore trivial.
+[Local connectedness and the strong Choquet game](../../content/theorems/connected-locally-connected-strongly-choquet-implies-sigma-connected.md)
+give a separate proof of σ-connectedness without a bound on the number
+of path components.
+
+| Surviving fraction | Original 41-dimensional cubes | Largest surviving dimension |
+| ---: | ---: | ---: |
+| 15/32 | 1,800 | 39 |
+| 1/2 | 4,680 | 40 |
+| 19/32 | 5,120 | 40 |
+| 5/8 | 7,680 | 40 |
+| 15/16 | 1,800 | 40 |
+| 1 | 59,400 | 41 |
+
+Of 80,480 maximum cubes, **6,480** lose at least half their assignments.
+None loses its entire fixed background. The **59,400** unchanged cubes
+are exactly the remaining maxima. Realisability remains open.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 7,890,198,520,135,680 | 6,916,969,668,280,320 | 12.33% |
+| Full profiles before operator reductions | 12,426,981,623,326,740,267 | 11,461,930,201,107,493,465 | 7.77% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -407,6 +661,13 @@ uv run python notes/cube-shattering/search.py --shatter-44 --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/scott-and-orbits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/coherence-and-cuts.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/relative-compactness.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-points.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/path-dispersion.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/quotient-curves.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/perfect-covers.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-paths.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fixed-points-partitions.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -444,6 +705,34 @@ and baseline fingerprint
 The relative compactness comparison uses the 19,911-clause theory
 and baseline fingerprint
 `863dd415ad2cd8f6b9ac39f377cc200b76ffa94b9c8315a619ed8d92366ebe3e`.
+
+The closed points comparison uses the 19,930-clause theory and baseline
+fingerprint
+`4ca157e7c282bb47d967742c0a30569af761a7ba2a4699334e346fc364e4dc83`.
+
+The path components comparison uses the 20,002-clause theory and
+baseline fingerprint
+`5f03f9681b5d9c0ecf6b828c0f60c6c0b43d192e678e497e49118409af68e92d`.
+
+The quasi-sobriety and dimension one comparison uses the 20,032-clause
+theory and baseline fingerprint
+`b105eb73786fd6d00d6450e7ad23d2120e12d062b81b53029083d456de16c020`.
+
+The Menger game and refinements comparison uses the 20,038-clause theory
+and baseline fingerprint
+`42756bf21429cdba466ec30f58965b6a5464294094589cf56276d454bdb8c917`.
+
+The finite path images comparison uses the 20,057-clause theory
+and baseline fingerprint
+`e39746cee34d9f89e7aab5f8e3dadd2b0c060484834dc3b91f63f3e5e184175b`.
+
+The compact closures comparison uses the 20,087-clause theory
+and baseline fingerprint
+`aff2f39851ebef01f59445ec16fe8d3b2c90f577d242c77beae233e59b94e495`.
+
+The fixed points and partitions comparison uses the 20,100-clause theory
+and baseline fingerprint
+`578afbec2a55171cda60add637c5c5c3a7e02a235a856fc1b63cfea04c3ba196`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
