@@ -28,8 +28,7 @@ namespace TopologyByExample.CWProducts
 
 open CWComplexes CWManifolds Wild GraphStick CWGadgetVariants SphereGadgets
 
-/-- Parameters for the homotopy invariants of the products considered here.
-The finite groups have torsion and the infinite groups are torsion-free. -/
+/-- Parameters for the homotopy invariants of the products considered here. -/
 structure Invariants where
   /-- Finiteness of the fundamental group. -/
   finite : Bool
@@ -41,13 +40,22 @@ structure Invariants where
   zero : Bool
   /-- Acyclicity over the rationals. -/
   rational : Bool
+  /-- Commutativity of the fundamental group. -/
+  abelian : Bool
+  /-- Torsion-freeness of the fundamental group. -/
+  groupFree : Bool
+
+/-- In the Higman and binary icosahedral examples, the fundamental group is
+nonabelian and contains torsion exactly when it is finite. -/
+def acyclicFactors (finite first free zero rational : Bool) : Invariants :=
+  ⟨finite, first, free, zero, rational, false, !finite⟩
 
 /-- Homotopy invariants shared by the product and all its modifications. -/
 structure Algebra (i : Invariants) (X : Type) [TopologicalSpace X] : Prop where
-  nonabelian : ¬AbelianFundamentalGroupSpace X
+  abelian : AbelianFundamentalGroupSpace X ↔ i.abelian
   asph : ¬AsphericalSpace X
   finite : FiniteFundamentalGroupSpace X ↔ i.finite
-  torsionFree : TorsionFreeFundamentalGroupSpace X ↔ ¬i.finite
+  torsionFree : TorsionFreeFundamentalGroupSpace X ↔ i.groupFree
   first : TrivialFirstHomologySpace X ↔ i.first
   homology : TorsionFreeHomologySpace X ↔ i.free
   euler : EulerCharacteristicZeroSpace X ↔ i.zero
@@ -74,7 +82,7 @@ variable {i : Invariants} {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 /-- Transfer all the homotopy invariants at once. -/
 theorem Algebra.transfer (h : Algebra i X) (e : ContinuousMap.HomotopyEquiv Y X) :
     Algebra i Y where
-  nonabelian a := h.nonabelian ((abelianFundamentalGroupSpace_iff_of_homotopyEquiv e).mp a)
+  abelian := (abelianFundamentalGroupSpace_iff_of_homotopyEquiv e).trans h.abelian
   asph a := h.asph ((asphericalSpace_iff_of_homotopyEquiv e).mp a)
   finite := (FiniteT0.finiteFundamentalGroupSpace_iff_of_homotopyEquiv e).trans h.finite
   torsionFree := (torsionFreeFundamentalGroupSpace_iff_of_homotopyEquiv e).trans h.torsionFree
@@ -188,9 +196,9 @@ def marked (h : Algebra i X) (hc : ∀ x : X, IsPreconnected ({x}ᶜ : Set X))
 
 /-- The rationally acyclic case needs no stabilizer calculation, since its prism
 also has the fixed-point property. -/
-def acyclicProduct {b c : Bool} (h : Algebra ⟨b, c, false, false, true⟩ X)
+def acyclicProduct {b c : Bool} (h : Algebra (acyclicFactors b c false false true) X)
     (hc : ∀ x : X, IsPreconnected ({x}ᶜ : Set X)) (ho : FinitelyManyOrbitsSpace X)
-    (o : Bool) : Example ⟨b, c, false, false, true⟩ o true true := by
+    (o : Bool) : Example (acyclicFactors b c false false true) o true true := by
   have : RationallyAcyclicSpace X := h.rational.mpr rfl
   cases o
   · exact single h hc (yes cw_compact_rationallyAcyclic_fixedPointProperty)

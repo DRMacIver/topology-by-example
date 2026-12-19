@@ -194,3 +194,52 @@ in degree two. The fixed-point property separates the products with $P$
 from those with a sphere. Within each line, finiteness of the fundamental
 group, vanishing of the Euler characteristic, the two tests for integral
 homology and the two decisions about homeomorphisms separate the choices.
+
+\section{Torsion in the group and in homology}
+
+Let $L=S^1\vee S^2$. With $K$ and $T$ as in \Cref{sec:acyclic-products},
+consider the four bases below. The group $G$ is binary icosahedral.
+\begin{center}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+$B$ & $\pi_1(B)$ & $H_1(B;\Z)$ & Torsion in $H_*(B;\Z)$ \\
+\midrule
+$L$ & $\Z$ & $\Z$ & No \\
+$L\times T$ & $\Z$ & $\Z$ & Yes \\
+$M$ & $\Z\times\Z/2$ & $\Z\times\Z/2$ & Yes \\
+$L\vee K$ & $\Z*G$ & $\Z$ & No \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $M$ is the order complex of a poset on $0,\ldots,27$. In order from
+$5$ to $27$, the sets of immediate predecessors are as follows. We write
+$01$ for $\{0,1\}$ and use commas inside braces for larger labels.
+\[
+\begin{array}{l}
+01,\ 03,\ 03,\ 12,\ 23,\ 23,\ 24,\ 24,\ 14,\ 14,\ 34,\ 34,\ 012,\\
+\{8,12,13\},\ \{9,11,15\},\ \{10,11,16\},\ \{12,14,17\},\\
+\{5,6,13,15\},\ \{5,7,14,15\},\ \{8,9,14,16\},\\
+\{6,13,16,17\},\ \{7,14,16,17\},\ \{10,13,15,17\}.
+\end{array}
+\]
+Take the breadth-first tree of the comparability graph from $0$, visiting
+neighbours in increasing order. Set its edge labels equal to the identity
+and write $a=g_{2,8}$ and $b=g_{3,7}$. Repeatedly solve the triangle
+equations $g_{ij}g_{jk}=g_{ik}$ whenever two labels are known, scanning
+in lexicographic order. This labels all 103 edges. The only nontrivial
+relators after cyclic reduction come from $(4,11,19)$ and $(4,16,26)$
+and are $b^{-1}a^{-1}b^{-3}a^{-1}$ and $ab^{-1}a^{-1}b$. Thus $b$ and
+$ab^2$ commute and the latter has order two, with no further relations.
+
+The other three lines follow by van Kampen, abelianisation and the homology
+of a wedge or product. In particular $T$ contributes torsion in degree two
+while $G$ contributes none to the abelianisation. Each base has Euler
+characteristic one, by the wedge and product formulae and the count
+$28-103+76=1$ for $M$.
+
+Now take $B\times S^2$ and make each of the four modifications of
+\Cref{sec:acyclic-products}. The sphere is a retract, so the fixed-point
+property fails. The Euler characteristic is two, and the tests in the
+table are unchanged. The four choices of the pair
+$(\mathrm{FinO},\mathrm{HFPP})$ therefore give sixteen distinct profiles.
