@@ -1349,6 +1349,22 @@ compact bound lemma at singletons to obtain σ-compactness.
 Separately, pseudocompactness and closed cozero sets give open
 components, covering P-spaces and pseudoradial F-spaces.
 
+## Compact tests for cozero sets in F-spaces
+
+From `09f0167c5`, the [eleven implications](compact-f-space-tests.txt)
+reduce the full ZFC count from **5,366,756,019,914,359,915** to
+**5,335,416,822,472,420,186**, a drop of **0.584%** or **0.00845
+effective bits**. The 68,660 dimension-40 cubes remain intact.
+
+A nonclosed cozero set detected by a compact test yields a
+[compact subspace mapping onto $\beta\mathbb N$](../../content/theorems/f-space-cozero-compact-surjection.md).
+For a compact Hausdorff test the map has a continuous section. This
+gives basic disconnectedness and open components under several
+hypotheses ruling out the surjection or the embedding. The countable
+spread implication for basic disconnectedness is also a consequence
+of the other implications together with the earlier theory. The
+count measures their joint effect.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1395,6 +1411,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/stra
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/alpha-network-limits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-orbit-bounds.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-coherence-games.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-f-space-tests.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

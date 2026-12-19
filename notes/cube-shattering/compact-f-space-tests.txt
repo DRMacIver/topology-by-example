@@ -1,0 +1,11 @@
+f-space-k2-without-beta-nat-open-components
+f-space-k2-without-beta-nat-basically-disconnected
+f-space-k1-cardinality-less-than-2-to-c-open-components
+f-space-k1-cardinality-less-than-2-to-c-basically-disconnected
+f-space-k1-countable-tightness-open-components
+f-space-k1-countable-tightness-basically-disconnected
+f-space-k1-countable-spread-open-components
+f-space-k1-countable-spread-basically-disconnected
+f-space-k1-completely-normal-open-components
+f-space-k1-completely-normal-basically-disconnected
+f-space-k1-pseudoradial-open-components
