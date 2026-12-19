@@ -896,6 +896,60 @@ The union of the old maxima falls from 5,106,615,183,212,544 to
 5,024,572,986,359,808 assignments. The full ZFC count falls from
 9,253,318,243,978,400,121 to **8,707,657,430,125,556,783**.
 
+## Frequent itemsets and compact neighbourhoods
+
+Treat each maximum cube as a transaction listing its free coordinates.
+The **support** of a set of coordinates is the family of cubes in
+which they are all free. Two sets with identical support retain
+identical support when extended by the same coordinate. This lets
+[the search](itemsets.py) keep only one shortest representative for
+each support. It reports the full intersection of the free sets
+in that family, together with all shared positive and negative literals.
+The intersection is a closed frequent itemset, even when the size
+limit on the generating set is small.
+
+On the **109,920** maximum cubes at `d59f08f0c`, 14 properties are
+always free. The 20 most frequently free properties are jointly free
+in 79,200 cubes. Starting with up to three properties and requiring
+support of at least 30,000 gives 1,854 distinct families including
+the whole census.
+
+At lower support one useful pair is core-compactness and nowhere
+local compactness. Both are free in 17,080 cubes. Among these, 4,160
+already require both submetacompactness and second category.
+In fact [every nonmeagre open set has a nonempty open subset with compact closure](../../content/theorems/submetacompact-core-compact-nonmeagre-open.md)
+in a core-compact submetacompact space. In the [saved cube](cube-d59f08f0c.json)
+this leaves three choices for the two free coordinates, hence
+**824,633,720,832** assignments.
+
+Score a proposed implication by summing $2^{-k}$ over all cubes
+admitting a violation, where $k$ counts distinct free properties
+in the implication on that cube. An impossible fixed background
+therefore contributes one. The compact neighbourhood implication
+scores $4160/4+4800/8+1360/16=1725$. The other
+[implication](compact-regions.txt), about splicing injective paths,
+scores zero on the maxima but excludes further profiles globally.
+These scores count overlapping cubes separately and measure no
+joint effect of distinct implications.
+
+Counting the union exactly, the two proofs reduce it from
+4,812,800,765,460,480 to **4,717,402,159,841,280**. No cube loses half.
+The largest remaining subcube has dimension 39 in 10,320 cases
+and 40 in **99,600**. The full ZFC count falls from
+8,707,657,430,125,556,783 to **8,630,806,282,177,740,635**.
+
+Run the following with a census and property list from the same
+revision. The default search uses the support and size limits above.
+Use `--min-support` and `--max-seed` to change them. Repeat `--score`
+to rank several proposals. A tilde negates a property.
+
+```sh
+uv run python notes/cube-shattering/itemsets.py work/maxima.jsonl > work/families.jsonl
+uv run python notes/cube-shattering/itemsets.py work/maxima.jsonl --family core-compact nowhere-locally-compact
+uv run python notes/cube-shattering/itemsets.py work/maxima.jsonl \
+  --score 'core-compact second-category submetacompact => ~nowhere-locally-compact'
+```
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -926,6 +980,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/refined-paths.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures-40.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-regions.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -1007,6 +1062,10 @@ baseline fingerprint
 The compact tests comparison uses the 20,269-clause theory and baseline
 fingerprint
 `31dfa8cfe4e56c6cf695b05cb73c1e76562bdfdc3e2df4ea6a69605cf6301b9e`.
+
+The compact regions comparison uses the 20,278-clause theory and baseline
+fingerprint
+`4a7bf59827dcbff0fd21bf432d2da13662a4f58ab4ac46106c9e103c3fbe55d7`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
