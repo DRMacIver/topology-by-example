@@ -29,6 +29,7 @@ open OrdinalCombinatorics
 /-- The countable ordinals. -/
 abbrev I := OmegaOne
 
+/-- The least countable ordinal provides the starting point of the ladder construction. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 /-- Blocks separated from one another and escaping every earlier ordinal. -/
