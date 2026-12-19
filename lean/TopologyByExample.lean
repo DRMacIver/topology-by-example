@@ -817,6 +817,10 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.ChoquetPartitions
+public import TopologyByExample.Theorems.FinitePathPartitions
+public import TopologyByExample.Theorems.FixedPointCovers
+public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals

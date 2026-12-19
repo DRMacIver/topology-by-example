@@ -603,6 +603,49 @@ The other **80,480** are the full list of remaining 41-dimensional cubes.
 | Union of the original maxima | 10,325,908,833,435,648 | 9,952,376,408,506,368 | 3.62% |
 | Full profiles before operator reductions | 13,099,481,522,187,679,036 | 12,426,981,623,326,740,267 | 5.13% |
 
+## Fixed points and closed partitions
+
+In the [saved cube](cube-0ff82a1dc.json) the space is Menger and fails
+to be a D-space in the sense of van Douwen. The fixed-point property
+would give [a closed specialisation of each point](../../content/theorems/fixed-point-property-closed-specialization.md).
+An open family covering the closed points then covers the whole space.
+The [Menger theorem on closed points](../../content/theorems/fixed-point-property-menger-implies-van-douwen-d-space.md)
+would make this a D-space, ruling out **half** the assignments.
+
+The cube also excludes weak local compactness. In the surviving half
+we cannot have hereditary Lindelöfness, coherence, core-compactness and
+the $d$-space property together, since
+[they imply local compactness](../../content/theorems/hereditarily-lindelof-coherent-core-compact-d-space-implies-locally-compact.md).
+These four free bits leave **15/32** of the original cube, or
+**1,030,792,151,040** assignments. Its largest surviving face has
+dimension 39.
+
+The [13 implications](fixed-points-partitions.txt) also constrain
+countable closed partitions in connected spaces. Finite generation of
+homology and vanishing Euler characteristic each give finitely many
+path components, so such a partition is finite and therefore trivial.
+[Local connectedness and the strong Choquet game](../../content/theorems/connected-locally-connected-strongly-choquet-implies-sigma-connected.md)
+give a separate proof of σ-connectedness without a bound on the number
+of path components.
+
+| Surviving fraction | Original 41-dimensional cubes | Largest surviving dimension |
+| ---: | ---: | ---: |
+| 15/32 | 1,800 | 39 |
+| 1/2 | 4,680 | 40 |
+| 19/32 | 5,120 | 40 |
+| 5/8 | 7,680 | 40 |
+| 15/16 | 1,800 | 40 |
+| 1 | 59,400 | 41 |
+
+Of 80,480 maximum cubes, **6,480** lose at least half their assignments.
+None loses its entire fixed background. The **59,400** unchanged cubes
+are exactly the remaining maxima. Realisability remains open.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 7,890,198,520,135,680 | 6,916,969,668,280,320 | 12.33% |
+| Full profiles before operator reductions | 12,426,981,623,326,740,267 | 11,461,930,201,107,493,465 | 7.77% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -624,6 +667,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/quot
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/perfect-covers.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-paths.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fixed-points-partitions.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -685,6 +729,10 @@ and baseline fingerprint
 The compact closures comparison uses the 20,087-clause theory
 and baseline fingerprint
 `aff2f39851ebef01f59445ec16fe8d3b2c90f577d242c77beae233e59b94e495`.
+
+The fixed points and partitions comparison uses the 20,100-clause theory
+and baseline fingerprint
+`578afbec2a55171cda60add637c5c5c3a7e02a235a856fc1b63cfea04c3ba196`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
