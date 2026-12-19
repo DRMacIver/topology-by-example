@@ -1,9 +1,8 @@
 # Journal research programme, December 2026
 
 Eligibility starts with the merged results at 2e9dfbe77 on 19 December.
-The numbers in the first column are proposal numbers. Journal numbers
-are assigned in dependency order. Recheck pending subjects before each
-batch. The entries below record research directions, not publication or
+The numbers in the first column are proposal numbers. All 24 subjects were eligible by the integration of ca814bf77.
+The journal numbers run from 71 to 94 in the order below. The entries below record research directions, not publication or
 priority claims.
 
 | Proposal | Subject | Work to do |
@@ -12,12 +11,12 @@ priority claims.
 | 2 | Replacing finite responses by single choices | [72, arbitrary targets](cover-games/72-targets.md) |
 | 3 | Choquet spaces and covering strategies | [73, structural equivalences](cover-games/73-regions.md) |
 | 4 | Compact-cover games | [74, filters and compact sets](cover-games/74-compact.md), #1190 merged in 844b076b1 |
-| 5 | Complete metric biconnected space | Compare the ZFC Cantor tree with Journal 2, track separable subspaces |
-| 6 | One-dimensional compact tests | Joint treatment of homotopy and homology with both tests |
-| 7 | Countable-complement coarsening | Characterise the sequential maps and prove the two applications |
+| 5 | Complete metric biconnected space | [75, the ZFC Cantor tree](75-cantor-tree.md) |
+| 6 | One-dimensional compact tests | [76, homotopy and homology](76-compact-tests.md) |
+| 7 | Countable-complement coarsening | [77, two coarsenings](77-coarsening.md) and [cones](cone-coincidences.md) |
 | 8 | Finite graph recognition | [Marked circles and finite rank over one ring](graph-rank.md) |
 | 9 | Groups with an essential loop | [Sections with first countable fibres](sections.md) |
-| 10 | Cardinalities of arc-connected spaces | Fill the interval by closing under arcs |
+| 10 | Cardinalities of arc-connected spaces | [80, closure under arcs](arc-hulls.md), spectrum under review |
 | 11 | Polish trees | Investigate the weaker hypotheses, #1204 merged in 844b076b1 |
 | 12 | A coherent gap and group embeddings | Extract the construction and the obstruction to tightness |
 | 13 | Functionally countable deleted squares | Extract the common matching lemma and both applications |
