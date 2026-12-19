@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9628
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.DispersionFrontierBounds.op9628"
+points: 10
+notes: >-
+  The space already has a countable dispersion set by hypothesis.
+  The continuum bound for hereditarily Lindelöf spaces with a countable
+  dispersion set contradicts the proposed cardinality.
