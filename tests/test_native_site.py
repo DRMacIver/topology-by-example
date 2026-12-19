@@ -77,14 +77,26 @@ def test_snippets(native, code, opens):
 
 
 def test_fallback_is_where_python_falls_back(native):
-    for code in ["@[simp] theorem t := rfl", "/- block -/ x", '"s"', "a#b", "?x:.y", "a.?x:", "fun' x"]:
+    for code in ["a#b", "?x:.y", "a.?x:", "fun' x", "/- never closed", '"never closed', '"a \\q b"',
+                 "@[local instance] x", "@[a @[b]]", '\n"s"']:
         assert native.highlight(code, "", "", [], None) is None
+
+
+@pytest.mark.parametrize("code", [
+    "@[simp] theorem t := rfl", "/- block -/ x", '"s"', "/-- A doc /- not nested -/ theorem x := 1",
+    "/- a /- nested -/ still - / -/ def y := 2\n", '"a \\"q\\" \\\\ \\n <b> & c" ++ "" x',
+    "@[simp, to_additive (attr := simp) \"doc\"] lemma Foo.bar : x = y := by\n  simp -- c\n",
+    "@[x] ]! @ [y] @[z]' -/ /--/ /---/", "/-\n-/\n\n", "a /- b -/\n",
+])
+def test_comments_strings_and_attributes_are_native(native, code):
+    assert check(native, code, namespace="Top.X", opens=("Foo",))
+    assert check(native, code, root="", self_href="lean/Foo.html#Foo.bar")
 
 
 _PIECES = ["Foo", "Foo.bar", "bar", "baz'", "Top", "X", "y", "z", "α₁", "x₀", "_x", "theorem", "fun", "by",
            "sorry", "admit", "Type", "if", ".", "..", "...", ":", ":=", "->", "→", "-", "--", "/", "\\", "<",
            ">", "&", "'", "]", "[", "]'", "(", ")", "⁻", "⁻¹", "1", "2.", "3.5", "4e5", "1.5e+3", "e", "`", "``",
-           "?", "?x", ":", "!", "#", "@", "\"", "/-", "-/", "$", "%", "^", " ", " ", "  ", "\n", "\t", "\r",
+           "?", "?x", ":", "!", "#", "@", "\"", "/-", "-/", "/--", "@[", "\\\"", "\\n", "\\\\", "simp", "$", "%", "^", " ", " ", "  ", "\n", "\t", "\r",
            "\x0b", "\u00a0", "\u3000", "٣", "²", "Ⅻ", "é", "ﬁ", "𝔽", "λ", "Π", "Σ", "ω", "ℕ"]
 
 

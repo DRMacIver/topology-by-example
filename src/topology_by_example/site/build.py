@@ -22,7 +22,7 @@ import threading
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable, Iterable, Iterator
 from urllib.parse import urlsplit
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
@@ -84,7 +84,8 @@ from .lean_pages import (COMPACT_PREFIX, LIBRARY, ROLES, Decl, Module, compact_m
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
-from .render import EXCLUDED, Renderer, SiteError, math_html, notation_html, notation_text, plain_text
+from .render import (EXCLUDED, Renderer, SiteError, accept_formulas, math_html, notation_html, notation_text,
+                     plain_text, valid_formulas)
 from ..yaml_load import safe_load_yaml
 
 #: Highlight Lean code with the Rust port of :func:`.lean_pages.highlight`'s fast path (the Python
@@ -6265,6 +6266,17 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
     return finish
 
 
+def _prose(c: Content) -> Iterator[str]:
+    """The bodies of the content's records and of their results."""
+    for records in (c.spaces, c.theorems, c.properties, c.families, c.operators, c.axioms, c.slices):
+        for r in records.values():
+            if getattr(r, "body", None):
+                yield r.body
+            for res in getattr(r, "results", {}).values():
+                if getattr(res, "body", None):
+                    yield res.body
+
+
 def _laps() -> Callable[[str], None]:
     """With ``TBX_SITE_TIMING`` set, a function that prints the time since its last call (or since
     this one) under a name, to stderr: where a build's time goes."""
@@ -6338,6 +6350,8 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         # a large content is validated by another process while this one computes the model
         wait = _aside(lambda: validate_content(c, sources.refs))
         validated = lambda: validate_content(c, sources.refs) if (done := wait()) is None else done[0]  # noqa: E731
+        # ... and another parses every formula of the prose once, for all the rendering processes
+        formulas = _aside(lambda: valid_formulas(_prose(c)))
     else:
         problems = validate_content(c, sources.refs)
         if problems:
@@ -6355,6 +6369,9 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         problems = validated()
         if problems:
             raise invalid(problems)
+        linted = formulas()
+        if linted is not None:
+            accept_formulas(linted[0])
     if config.strict and site.exclusions.unverified:
         raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
                         + "\n  ".join(site.exclusions.lines()))

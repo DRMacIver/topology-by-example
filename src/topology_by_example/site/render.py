@@ -23,7 +23,7 @@ from __future__ import annotations
 import posixpath
 import re
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterable
 from xml.etree import ElementTree as ET
 
 import markdown
@@ -152,6 +152,31 @@ def lint_tex(latex: str, where: str) -> None:
     if "<merror" in ml:
         raise SiteError(f"{where}: math {latex!r} does not parse")
     _VALID_TEX.add(latex)
+
+
+def valid_formulas(texts: Iterable[str]) -> set[str]:
+    """The formulas of ``texts`` that :func:`lint_tex` accepts. :func:`accept_formulas` of them
+    spares the processes that render the pages from each parsing the same formulas; a formula
+    that is not accepted is linted where it is rendered, and fails there."""
+    out: set[str] = set()
+    for text in texts:
+        try:
+            spans = extract_math(text, "")[1]
+        except SiteError:
+            continue
+        for latex, _ in spans:
+            if latex not in out:
+                try:
+                    lint_tex(latex, "")
+                except SiteError:
+                    continue
+                out.add(latex)
+    return out
+
+
+def accept_formulas(formulas: Iterable[str]) -> None:
+    """Record formulas :func:`lint_tex` has accepted (in another process)."""
+    _VALID_TEX.update(formulas)
 
 
 def math_html(latex: str, display: bool, where: str) -> str:

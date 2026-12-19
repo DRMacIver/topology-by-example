@@ -1,9 +1,11 @@
 //! The site's fast Lean highlighter: a port of `lean_pages.highlight`'s regex fast path.
 //!
 //! Python's fast path tokenises a code block with one alternation (`_FAST_TOKEN_RE`) and falls
-//! back to Pygments for anything it cannot handle exactly (attributes, block comments, strings,
-//! keyword-prefixed identifiers). This module reproduces the fast path byte for byte and returns
-//! `None` wherever Python would fall back, so the caller runs the Python fallback.
+//! back to Pygments for anything it cannot handle exactly. This module reproduces the fast path
+//! byte for byte, and for the commonest reasons Python falls back (block comments, docstrings,
+//! strings and attributes) follows Pygments' Lean 4 lexer itself. It returns `None` wherever it
+//! does neither (keyword-prefixed identifiers, constructs never closed, keywords that Pygments
+//! would not read as keywords), so the caller runs the Python highlighter.
 //!
 //! Character classes that depend on Unicode (`\w`, `\d`, `\s`, `str.isidentifier`) follow
 //! Python's definitions: ASCII is decided here, other characters by the caller's [`CharInfo`]
@@ -270,9 +272,6 @@ impl Highlighter {
     /// Python's `_FAST_FALLBACK_RE.search(code)`:
     /// `@\[|/-|"|\w#|\?[a-z][\w']*:\.|\.\?[a-z][\w']*:`.
     fn needs_fallback(&self, code: &str, info: &impl CharInfo) -> bool {
-        if code.contains("@[") || code.contains("/-") || code.contains('"') {
-            return true;
-        }
         let cs: Vec<char> = code.chars().collect();
         let word = |c: char| info.flags(c) & WORD != 0;
         for (i, &c) in cs.iter().enumerate() {
@@ -352,6 +351,15 @@ impl Highlighter {
         if self.needs_fallback(code, info) {
             return None;
         }
+        // Block comments, strings and attributes send Python to Pygments, whose lexer this
+        // follows for them (below); it also strips a block's leading newlines and a byte order
+        // mark, which the fast path does not.
+        let pygments = code.contains("@[") || code.contains("/-") || code.contains('"');
+        if pygments && code.starts_with(['\n', '\r', '\u{feff}']) {
+            return None;
+        }
+        // inside `@[ ... ]`, where Pygments reads the declaration keywords as names
+        let mut attribute = false;
         let normalised;
         let code = if code.contains('\r') {
             normalised = code.replace("\r\n", "\n").replace('\r', "\n");
@@ -373,6 +381,104 @@ impl Highlighter {
         let mut i = 0;
         while i < n {
             let c = cs[i].1;
+            if pygments {
+                let rest = &code[byte(i)..];
+                if rest.starts_with("/-") {
+                    // a docstring (`/--`, which does not nest) or a block comment
+                    let doc = rest.starts_with("/--");
+                    let open = if doc { 3 } else { 2 };
+                    let piece = |out: &mut String, text: &str| {
+                        out.push_str("<span class=\"lc\">");
+                        escape_into(out, text);
+                        out.push_str("</span>");
+                    };
+                    piece(&mut out, &rest[..open]);
+                    let b = rest.as_bytes();
+                    let mut k = open;
+                    let mut depth = 1;
+                    while depth > 0 {
+                        if k >= b.len() {
+                            return None; // never closed: Pygments' added newline is inside it
+                        }
+                        if b[k] != b'/' && b[k] != b'-' {
+                            let end = b[k..]
+                                .iter()
+                                .position(|&x| x == b'/' || x == b'-')
+                                .map_or(b.len(), |e| k + e);
+                            piece(&mut out, &rest[k..end]);
+                            k = end;
+                        } else if !doc && b[k..].starts_with(b"/-") {
+                            piece(&mut out, "/-");
+                            depth += 1;
+                            k += 2;
+                        } else if b[k..].starts_with(b"-/") {
+                            piece(&mut out, "-/");
+                            depth -= 1;
+                            k += 2;
+                        } else {
+                            piece(&mut out, &rest[k..k + 1]);
+                            k += 1;
+                        }
+                    }
+                    i += rest[..k].chars().count();
+                    continue;
+                }
+                if c == '"' {
+                    let piece = |out: &mut String, text: &str| {
+                        out.push_str("<span class=\"ls\">");
+                        escape_into(out, text);
+                        out.push_str("</span>");
+                    };
+                    piece(&mut out, "\"");
+                    let b = rest.as_bytes();
+                    let mut k = 1;
+                    loop {
+                        if k >= b.len() {
+                            return None; // never closed
+                        }
+                        match b[k] {
+                            b'"' => {
+                                piece(&mut out, "\"");
+                                k += 1;
+                                break;
+                            }
+                            b'\\' => {
+                                if k + 1 < b.len() && matches!(b[k + 1], b'n' | b'"' | b'\\' | b'\n') {
+                                    piece(&mut out, &rest[k..k + 2]);
+                                    k += 2;
+                                } else {
+                                    return None; // an escape Pygments marks as an error
+                                }
+                            }
+                            _ => {
+                                let end = b[k..]
+                                    .iter()
+                                    .position(|&x| x == b'"' || x == b'\\')
+                                    .map_or(b.len(), |e| k + e);
+                                piece(&mut out, &rest[k..end]);
+                                k = end;
+                            }
+                        }
+                    }
+                    i += rest[..k].chars().count();
+                    continue;
+                }
+                if rest.starts_with("@[") {
+                    if attribute {
+                        return None;
+                    }
+                    attribute = true;
+                    out.push_str("<span class=\"lk\">@[</span>");
+                    i += 2;
+                    continue;
+                }
+                if attribute && c == ']' {
+                    attribute = false;
+                    out.push_str("<span class=\"lk\">]</span>");
+                    i += 1;
+                    continue;
+                }
+            }
             // 1: a dotted name
             if name_first_no_us(c) {
                 let mut j = i + 1;
@@ -387,8 +493,17 @@ impl Highlighter {
                     }
                 }
                 let v = &code[byte(i)..byte(j)];
+                let start = i;
                 i = j;
                 if !v.contains('.') {
+                    if pygments && self.is_kw(v) {
+                        // Pygments wants a word boundary on both sides of a keyword, and reads
+                        // the declaration keywords as names inside an attribute
+                        let word = |k: usize| info.flags(cs[k].1) & WORD != 0;
+                        if attribute || (start > 0 && word(start - 1)) || (j < n && word(j)) {
+                            return None;
+                        }
+                    }
                     if self.word_kws.contains(v) {
                         out.push_str("<span class=\"lk\">");
                         out.push_str(v);
@@ -494,8 +609,12 @@ impl Highlighter {
                         }
                     }
                 }
+                let number = &code[byte(i)..byte(j)];
+                if pygments && !number.is_ascii() && number.contains(['e', 'E']) {
+                    return None; // Pygments takes only ASCII digits in an exponent
+                }
                 out.push_str("<span class=\"ln\">");
-                out.push_str(&code[byte(i)..byte(j)]);
+                out.push_str(number);
                 out.push_str("</span>");
                 i = j;
                 continue;
