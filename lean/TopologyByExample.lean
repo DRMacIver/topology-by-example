@@ -878,6 +878,7 @@ public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.OpenOrbitCompactGames
 public import TopologyByExample.Theorems.OpenOrbitStrategies
 public import TopologyByExample.Theorems.OrbitMinima
+public import TopologyByExample.Theorems.OrbitTranslates
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
@@ -1729,6 +1730,7 @@ public import TopologyByExample.Theorems.MonotoneLight
 public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
+public import TopologyByExample.Theorems.PiExtent
 public import TopologyByExample.Theorems.PointNetworkCompactness
 public import TopologyByExample.Theorems.PrespectralHomeomorphisms
 public import TopologyByExample.Theorems.PseudoRelative

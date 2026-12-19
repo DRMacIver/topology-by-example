@@ -1564,6 +1564,27 @@ suffice to cover the space even if one first intersects each closure
 with an assigned neighbourhood of its point. This bounds density by
 the continuum and gives the same bound on cardinality for $T_D$ spaces.
 
+## π-bases and extent
+
+From `9642a4abe`, [four implications](pi-bases-and-extent.txt) reduce
+the full ZFC count from **4,283,621,575,826,674,813** to
+**4,260,462,550,219,529,337**. This removes **0.541%** of assignments
+or **0.00782 effective bits** while preserving all 67,860 maximum cubes.
+Including the additional clauses on `0f53b4391`, the same batch takes
+**3,763,491,459,287,994,577** to **3,743,139,776,015,456,485**,
+again preserving all 67,320 maximum cubes on that theory.
+
+In a space of countable π-character satisfying the countable chain
+condition, normality or [countable paracompactness](../../content/theorems/ccc-pi-character-countably-paracompact-extent.md)
+rules out a closed discrete subset of size continuum. Countably many
+members of local π-bases suffice to encode the relevant traces of open
+sets on such a subset.
+
+For an abelian homeomorphism group, [commuting translates](../../content/theorems/abelian-countable-orbits-invariant-opens-separable.md)
+of countably many local π-bases give separability when the orbits
+are open and the space is Lindelöf, or when there are finitely many
+orbits and the space is hereditarily Lindelöf.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1620,6 +1641,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cove
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/sequential-and-radial-layers.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/lindelof-cardinal-constraints.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cellularity-and-irreducible-sets.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pi-bases-and-extent.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
