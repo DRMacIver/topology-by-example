@@ -1055,6 +1055,8 @@ public import TopologyByExample.Theorems.FinitePathPartitions
 public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.AbelianClopens
+public import TopologyByExample.Theorems.AbelianCoinvariants
+public import TopologyByExample.Theorems.AbelianCoverHomology
 public import TopologyByExample.Theorems.AdaptiveSelections
 public import TopologyByExample.Theorems.AdaptiveTargetCovers
 public import TopologyByExample.Theorems.AlephOneSequences
@@ -1116,6 +1118,7 @@ public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
 public import TopologyByExample.Theorems.LocalPiBases
+public import TopologyByExample.Theorems.MarkedSingularChains
 public import TopologyByExample.Theorems.MeasurablePoints
 public import TopologyByExample.Theorems.MinimalCoverRefinements
 public import TopologyByExample.Theorems.NetworkHemicompact
@@ -1126,6 +1129,7 @@ public import TopologyByExample.Theorems.OpenOrbitStrategies
 public import TopologyByExample.Theorems.OrbitMinima
 public import TopologyByExample.Theorems.OrbitTranslates
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
+public import TopologyByExample.Theorems.PathComponentTorsion
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
