@@ -1681,6 +1681,27 @@ closed subset of their union with countably many closed pieces.
 In particular, a [strongly Choquet paracompact Menger space](../../content/theorems/choquet-paracompact-menger-strategic.md)
 is strategically Menger.
 
+## Compressing finite responses into single choices
+
+The [two implications](rothberger-compression.txt) reduce the full ZFC
+count on `c846dcd80` (#1179) from 4,021,227,131,233,396,389 to
+3,454,367,334,150,343,210, a reduction of **14.09669%** or **0.219214 bits**.
+The ordinary open cover result alone leaves 3,514,085,546,681,618,781
+assignments. All 67,860 maximum cubes of dimension 40 survive both results.
+
+In [each of three games](../../content/theorems/strategic-single-targets.md),
+a winning strategy for finite selections and the single-selection principle
+together give a winning strategy for single selections. At any history,
+the player can [collect a whole finite response](../../content/theorems/adaptive-compression.md)
+in a finite block of turns. Otherwise the opponent could keep this from
+happening forever, contrary to adaptive selection. For finite or compact
+targets, [adaptive selection](../../content/theorems/adaptive-target-cover-selection.md)
+follows by playing on the space of targets with its upper Vietoris topology.
+
+Adding the extra clauses of `0f53b4391` on both sides gives a reduction
+from 3,539,188,974,604,004,033 to 3,071,548,305,916,740,802 (0.204453 bits).
+All 67,320 maximum cubes in that comparison survive.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1743,6 +1764,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/peri
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-one-fundamental-groups.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-cover-selections.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/choquet-winning-strategies.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/rothberger-compression.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
