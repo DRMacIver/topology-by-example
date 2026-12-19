@@ -7,8 +7,10 @@ from pathlib import Path
 
 import pytest
 
+from topology_by_example import scoring
 from topology_by_example.content import load_content
 from topology_by_example.open_problems import load_open_problems_catalogue
+from topology_by_example.profile_dag import extract_theory_cnf
 from topology_by_example.scoring import (
     DEFAULT_BOUNTIES_REL,
     DEFAULT_CATALOGUE_BOUNTIES_REL,
@@ -389,6 +391,26 @@ def test_repository_scoring_data_integrity():
             assert ra.base_snapshot in snap_ids
         if ra.head_snapshot:
             assert ra.head_snapshot in snap_ids
+
+
+@pytest.mark.integration
+def test_study_row_cap_exceeds_every_study_upper_bound():
+    """A bounds snapshot enumerates each study's candidate rows up to ``STUDY_ROW_CAP``.
+
+    If a study's U exceeded the cap, the enumeration would be truncated and the snapshot would
+    undercount L: no witnessed complete rows to seed the partial-profile count and no meta-DAG
+    reduction. Before the constant existed both call sites used the literal 2500, which is
+    what this test measures against on such code (it then fails on the studies above 2500).
+    """
+    cap = getattr(scoring, "STUDY_ROW_CAP", 2500)
+    c = load_content()
+    th = extract_theory_cnf(c)
+    over = {}
+    for sid, s in sorted(c.slices.items()):
+        u, _backend = th.count_zfc(s.properties, ambient=s.ambient)
+        if u > cap:
+            over[sid] = u
+    assert over == {}, f"studies with U above the snapshot row cap {cap}: {over}"
 
 
 def _hist_snap(sid: str, u: int, n_props: int = 3) -> BoundsSnapshot:
