@@ -10,12 +10,12 @@ public import TopologyByExample.Operators.ArclessAttachmentRigid
 public import TopologyByExample.Operators.ArclessAttachmentTopology
 
 /-!
-# Repeated dense attachments of a rigid continuum
+# Repeated dense attachments of a rigid space
 
 Use a distinct noncut root in each copy of a rigid, totally path disconnected
-continuum. Repetition identifies the core and the root labels distinguish
-the leaves. The two choices of continuum below the dimension bound have
-different dispersion and fixed-point behaviour.
+Polish space. Repetition identifies the core and the root labels distinguish
+the leaves. The leaves need not be compact
+for the rigidity and dimension arguments.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -27,13 +27,12 @@ open Set Topology TopologicalSpace Function
 
 namespace TopologyByExample
 
-/-- A rigid continuum with distinct noncut points serving as roots. -/
+/-- A rigid connected Polish space with distinct noncut points serving as roots. -/
 structure AttachmentModel where
-  /-- The continuum used for each leaf. -/
+  /-- The space used for each leaf. -/
   carrier : Type
   [topology : TopologicalSpace carrier]
   polish : PolishSpace carrier
-  compact : CompactSpace carrier
   nontrivial : Nontrivial carrier
   connected : ConnectedSpace carrier
   tpd : TotallyPathDisconnectedSpace carrier
@@ -53,7 +52,7 @@ namespace AttachmentModel
 
 open ArclessAttachment
 
-attribute [local instance] polish compact nontrivial connected tpd rigid dimension
+attribute [local instance] polish nontrivial connected tpd rigid dimension
 
 /-- Repeat a dense sequence along the fibres of the first coordinate. -/
 def repeatSeq {X : Type u} (d : ℕ → X) (n : ℕ) : X := d (Nat.unpair n).1
@@ -67,7 +66,7 @@ def bundle (X : Type u) [TopologicalSpace X] : Σ Y : Type u, TopologicalSpace Y
     ⟨Space (repeatSeq h.choose) M.roots, inferInstance⟩
   else ⟨X, inferInstance⟩
 
-/-- Attach a copy of the continuum at each term of a repeated dense sequence. -/
+/-- Attach a copy of the model at each term of a repeated dense sequence. -/
 def attach (X : Type u) [TopologicalSpace X] : Type u := (M.bundle X).1
 
 instance (X : Type u) [TopologicalSpace X] : TopologicalSpace (M.attach X) :=
@@ -102,7 +101,8 @@ theorem rigid_of_polish (hn : ¬Subsingleton X) : RigidSpace (M.attach X) := by
     simpa using congrArg (fun k ↦ (Nat.unpair k).2) h
 
 /-- Any leaf is a nondegenerate continuum. -/
-theorem not_punctiform (hn : ¬Subsingleton X) : ¬PunctiformSpace (M.attach X) := by
+theorem not_punctiform [CompactSpace M.carrier] (hn : ¬Subsingleton X) :
+    ¬PunctiformSpace (M.attach X) := by
   refine M.transfer (fun Y ↦ ¬PunctiformSpace Y) hn fun d _ h ↦ ?_
   let f := leaf (repeatSeq d) M.roots 0
   have hf : Continuous f := continuous_leaf _ _ _
@@ -112,7 +112,7 @@ theorem not_punctiform (hn : ¬Subsingleton X) : ¬PunctiformSpace (M.attach X) 
     (hs (mem_range_self a) (mem_range_self b)))
 
 /-- A point in an open punctured leaf has a compact neighbourhood. -/
-theorem not_nowhere (hn : ¬Subsingleton X) :
+theorem not_nowhere [CompactSpace M.carrier] (hn : ¬Subsingleton X) :
     ¬NowhereLocallyCompactSpace (M.attach X) :=
   M.transfer (fun Y ↦ ¬NowhereLocallyCompactSpace Y) hn fun _ _ ↦
     not_nowhereLocallyCompactSpace _ _
@@ -130,18 +130,18 @@ theorem tpd_iff (hn : ¬Subsingleton X) :
     fun _ _ ↦ ArclessAttachment.totallyPathDisconnectedSpace_iff _ _
 
 /-- Compactness transfers in both directions. -/
-theorem compact_iff (hn : ¬Subsingleton X) :
+theorem compact_iff [CompactSpace M.carrier] (hn : ¬Subsingleton X) :
     CompactSpace (M.attach X) ↔ CompactSpace X :=
   M.transfer (fun Y ↦ CompactSpace Y ↔ CompactSpace X) hn fun _ _ ↦ compactSpace_iff _ _
 
 /-- Local compactness transfers in both directions. -/
-theorem locallyCompact_iff (hn : ¬Subsingleton X) :
+theorem locallyCompact_iff [CompactSpace M.carrier] (hn : ¬Subsingleton X) :
     LocallyCompactSpace (M.attach X) ↔ LocallyCompactSpace X :=
   M.transfer (fun Y ↦ LocallyCompactSpace Y ↔ LocallyCompactSpace X) hn fun _ _ ↦
     locallyCompactSpace_iff _ _
 
 /-- σ-compactness transfers in both directions. -/
-theorem sigmaCompact_iff (hn : ¬Subsingleton X) :
+theorem sigmaCompact_iff [CompactSpace M.carrier] (hn : ¬Subsingleton X) :
     SigmaCompactSpace (M.attach X) ↔ SigmaCompactSpace X :=
   M.transfer (fun Y ↦ SigmaCompactSpace Y ↔ SigmaCompactSpace X) hn fun _ _ ↦
     sigmaCompactSpace_iff _ _
