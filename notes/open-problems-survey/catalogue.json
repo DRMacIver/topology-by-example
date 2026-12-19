@@ -3,29 +3,29 @@
   "generated": "2026-12-19",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11450,
-  "total_modules": 65,
+  "total_problems": 11517,
+  "total_modules": 66,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 941,
       "B": 5487,
-      "C": 4926
+      "C": 4993
     },
     "by_logical_type": {
       "Type C (Consistency)": 880,
-      "Type A (ZFC)": 10457,
+      "Type A (ZFC)": 10524,
       "Type B (Conditional)": 113
     },
     "by_provenance": {
       "literature": 4835,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 245
+      "classification": 312
     },
     "by_wave": {
-      "Core": 7250,
+      "Core": 7317,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -50,7 +50,7 @@
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 1598
+        "count": 1665
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
@@ -398,6 +398,11 @@
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.RankedTriples03",
         "count": 77
+      },
+      "HomeomorphismObstructions": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+        "count": 67
       }
     }
   },
@@ -327684,6 +327689,1949 @@
       "id": "TBE-OP-11500",
       "bounty": 10,
       "literature_search": "We checked the project’s catalogue, its library of spaces and implications, and the local π-Base snapshot for a resolution. The search did not include a systematic review of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11501",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 29,
+      "wave": "Core",
+      "title": "Countably infinitely many homeomorphisms and strong local homogeneity",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has countably infinitely many homeomorphisms, and is strongly locally homogeneous?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?01??????????1?????????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Open orbits reduce the problem to a countable hyperconnected $T_1$ orbit. A countable $\\pi$-base allows a diagonal construction of a homeomorphism outside any proposed enumeration. A countable ground set need not supply that base.",
+      "rank": 11454,
+      "id": "TBE-OP-11501",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11502",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 37,
+      "wave": "Core",
+      "title": "Periodic transitive actions with a nontrivial stabiliser",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, has only homeomorphisms of finite order, is not uniquely homogeneous, has all homeomorphism orbits open, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??0?1????0?1???????1???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Connectedness and openness of the orbits force transitivity. Boolean translations alone act sharply transitively. One approach is to preserve a group of shears as well, choosing the underlying subgroup so that no further homeomorphisms survive. Controlling arbitrary homeomorphisms is the essential step. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11455,
+      "id": "TBE-OP-11502",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11503",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 48,
+      "wave": "Core",
+      "title": "A compact connected space with a periodic transitive action and a nontrivial stabiliser",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, is not uniquely homogeneous, has all homeomorphism orbits open, is compact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????1????0?1??????11???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Consider the projective plane over an algebraic closure of a finite field. Each projective matrix is defined over a finite field. A topology specifying lines as closed sets would still allow field automorphisms of infinite order. One could try to distinguish suitably chosen cubic curves as well to exclude them. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11456,
+      "id": "TBE-OP-11503",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11504",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 58,
+      "wave": "Core",
+      "title": "Abelian symmetries and a discontinuous group operation in a metric space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism group that fails to be topological in the compact-open topology, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???1?0??????????????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A possible construction uses triples of rigid components indexed by the integers. A shift of the index would have infinite order. Instead one can try to couple rotations of order three so that a sequence converges to the identity in only one direction. The main issue is controlling all the permutations of the components. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11457,
+      "id": "TBE-OP-11504",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11505",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 66,
+      "wave": "Core",
+      "title": "Uncountably many periodic symmetries with fixed points and finitely many orbits",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, has only homeomorphisms of finite order, has finitely many homeomorphism orbits, has the homeomorphism fixed-point property, is $T_1$, is noncompact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??0?1?????1?1???1?01???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A linear transformation over a finite field moving only a finite block of coordinates fixes every line in a complementary block. The group of such transformations is periodic. The problem with prescribing its action on projective points is to exclude maps acting on infinitely many blocks, while keeping the space connected and noncompact. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11458,
+      "id": "TBE-OP-11505",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11506",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 78,
+      "wave": "Core",
+      "title": "Compact Hausdorff spaces with periodic actions and finitely many orbits",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has finitely many homeomorphism orbits, is not strongly locally homogeneous, is Hausdorff, and is compact?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????1?????1??0???11????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A periodic action on the repeated bouquet preserves the height of each arm. Compactness thus comes at the cost of infinitely many orbits. In a finite space the Hausdorff condition would give discreteness and strong local homogeneity.",
+      "rank": 11459,
+      "id": "TBE-OP-11506",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11507",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 88,
+      "wave": "Core",
+      "title": "Periodic homogeneous metric spaces without a compatible group law",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, has only homeomorphisms of finite order, is homogeneous, admits no compatible topological group structure, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??0?1?1????????0????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Boolean translation examples admit a group law. One possible modification is a simply transitive action with noncommuting elements of order four. One must rule out additional homeomorphisms and retain metrizability. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11460,
+      "id": "TBE-OP-11507",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11508",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 99,
+      "wave": "Core",
+      "title": "Uncountably many maps and double transitivity without either local motions or dense set matching",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, is strongly $2$-homogeneous, is not strongly locally homogeneous, and is not countable dense homogeneous?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??0?????1????00????????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The real affine plane with lines declared closed suggests a doubly transitive group. If the topology determines those lines, a homeomorphism fixing a frame must be trivial. Failure of dense set matching would require countable dense sets whose incidence patterns cannot be matched. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11461,
+      "id": "TBE-OP-11508",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11509",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 108,
+      "wave": "Core",
+      "title": "Transitivity and fixed points without strong local homogeneity",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is not strongly locally homogeneous, is countable dense homogeneous, is $T_1$, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??????1?????101?1??1???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The long line has the required fixed points but also has local motions. A different approach is to make lines in a projective plane closed, allowing countable exceptional sets in the description of closed sets. One must recover the projective lines from the topology and rule out additional homeomorphisms. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11462,
+      "id": "TBE-OP-11509",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11510",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 119,
+      "wave": "Core",
+      "title": "Periodic metric actions with open orbits and dense set matching",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, has only homeomorphisms of finite order, has all homeomorphism orbits open, is countable dense homogeneous, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??0?1??????1??1?????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "An orbit may be studied on its own since open orbits are clopen. In a separable metric candidate, periodicity and countable dense homogeneity force discreteness. The challenge is a nonseparable periodic action with open orbits, where dense set matching holds vacuously. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11463,
+      "id": "TBE-OP-11510",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11511",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 130,
+      "wave": "Core",
+      "title": "Failure of dense set matching in a nonmetrizable homogeneous Hausdorff space with fixed points",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is not countable dense homogeneous, is Hausdorff, and is nonmetrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??????1?????1?0??1??0??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The pseudo-arc has the desired failure of dense set matching but is metrizable. The long line has no countable dense subset at all. A change of weight must retain separability and control the fixed points of every homeomorphism.",
+      "rank": 11464,
+      "id": "TBE-OP-11511",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11512",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 140,
+      "wave": "Core",
+      "title": "Periodic open orbits and the compact-open topology",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has a homeomorphism group that fails to be topological in the compact-open topology, has all homeomorphism orbits open, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????10?????1????????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "An abelian group of exponent two would have continuous inversion, but continuity of composition would still require proof. One route is to prescribe discontinuous dependence on the parameter of a family of shears while keeping each shear continuous. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11465,
+      "id": "TBE-OP-11512",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11513",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 149,
+      "wave": "Core",
+      "title": "Discontinuous group operations on a connected metric space with periodic symmetries",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has a homeomorphism group that fails to be topological in the compact-open topology, is connected, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????10?????????????11??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "In the example built from a sequence of compact pieces, the pieces are clopen. Joining them at a common point can make previously escaping sets compact. A different approach is to prescribe a group of periodic shears on a connected metric space and check continuity of composition against compact subsets. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11466,
+      "id": "TBE-OP-11513",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11514",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 158,
+      "wave": "Core",
+      "title": "Periodic doubly transitive Hausdorff spaces without local motions",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, is strongly $2$-homogeneous, is not strongly locally homogeneous, and is Hausdorff?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????1???1????0???1?????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A sharply transitive Boolean action cannot move a second point after fixing the first. Enlarging it by all linear automorphisms introduces elements of infinite order. One needs periodic point stabilisers that are still transitive on the complement.",
+      "rank": 11467,
+      "id": "TBE-OP-11514",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11515",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 167,
+      "wave": "Core",
+      "title": "A connected Hausdorff space with several orbits and uncountably many commuting maps",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, has an abelian homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, is Hausdorff, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??01??0???1??????1?1???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Each stabiliser in an abelian action fixes its whole orbit and, by continuity, the closure of that orbit. In particular a dense orbit would have trivial stabilisers. A disjoint union supplies several orbits but connecting the pieces by rigid arcs usually introduces infinitely many more.",
+      "rank": 11468,
+      "id": "TBE-OP-11515",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11516",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 178,
+      "wave": "Core",
+      "title": "Several orbits of an uncountable periodic group on a connected Hausdorff space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, has only homeomorphisms of finite order, is not homogeneous, has finitely many homeomorphism orbits, is Hausdorff, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??0?1?0???1??????1?1???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A product of groups of order two acts on a bouquet by independently exchanging paired arms. The vertex and every level in the arms remain invariant. To obtain just finitely many orbits one needs many more motions along the arms, without permitting a map of infinite order.",
+      "rank": 11469,
+      "id": "TBE-OP-11516",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11517",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 189,
+      "wave": "Core",
+      "title": "A periodic action with fixed points and finitely many orbits outside compact spaces",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has finitely many homeomorphism orbits, has the homeomorphism fixed-point property, is countable dense homogeneous, is noncompact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????1?????1?1?1???01???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "When the space is separable and $T_1$, periodicity and countable dense homogeneity force discreteness. In the nonseparable case a bouquet has the desired fixed point, but its punctured arms carry infinitely many invariant labels.",
+      "rank": 11470,
+      "id": "TBE-OP-11517",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11518",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 201,
+      "wave": "Core",
+      "title": "Periodic actions with finitely many orbits and discontinuous group operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has a homeomorphism group that fails to be topological in the compact-open topology, is not uniquely homogeneous, has finitely many homeomorphism orbits, is $T_1$, is compact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????10???01?????1?11???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "In the Hausdorff case compactness would ensure continuity of the group operations. A coarser topology specified by lines in a projective plane might keep the group periodic after extra curves are marked. Compact tests on whole lines, however, can force continuity again.",
+      "rank": 11471,
+      "id": "TBE-OP-11518",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11519",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 213,
+      "wave": "Core",
+      "title": "A periodic metric action with finitely many orbits that are not all open",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has finitely many homeomorphism orbits, has a homeomorphism orbit that is not open, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????1?????10????????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "In a finite metric space the action is transitive. A nonisolated exceptional orbit in an infinite space could obstruct openness. Giving all other points identical isolated neighbourhoods would allow an infinite cycle.",
+      "rank": 11472,
+      "id": "TBE-OP-11519",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11520",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 222,
+      "wave": "Core",
+      "title": "Commuting metric symmetries of infinite order with finitely many orbits",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism of infinite order, has finitely many homeomorphism orbits, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???10?????1?????????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The integers can act by shifts on a network of rigid pieces. Points with different positions inside a rigid piece are then in different orbits. A homogeneous model instead needs a regular abelian action containing a translation of infinite order.",
+      "rank": 11473,
+      "id": "TBE-OP-11520",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11521",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 231,
+      "wave": "Core",
+      "title": "Disconnected homogeneous spaces with fixed points and different countable dense sets",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is not countable dense homogeneous, and is disconnected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??????1?????1?0????0???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Failure of dense set matching requires separability. If the components were open, homogeneity would identify them and a fixed-point-free permutation of the components would lift to the space. With nonopen components such a permutation need not lift continuously.",
+      "rank": 11474,
+      "id": "TBE-OP-11521",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11522",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 240,
+      "wave": "Core",
+      "title": "Noncommuting periodic maps with finitely many orbits on a connected noncompact space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a nonabelian homeomorphism group, has only homeomorphisms of finite order, has a homeomorphism group that is topological in the compact-open topology, is not uniquely homogeneous, has finitely many homeomorphism orbits, is countable dense homogeneous, is $T_1$, is noncompact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???011???01???1?1?01???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Adding a finite group to a Boolean translation action is one possible source of stabilisers. Taking an ordinary product with a finite discrete space would disconnect the example. The extra group needs to act within the connected space and the compact-open operations must remain continuous.",
+      "rank": 11475,
+      "id": "TBE-OP-11522",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11523",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 255,
+      "wave": "Core",
+      "title": "A homeomorphism of infinite order on a nonmetrizable compact homogeneous space with fixed points",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism of infinite order, is homogeneous, has the homeomorphism fixed-point property, is compact, and is nonmetrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????0?1?????1?????1?0??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Consider the real projective plane with the points and lines as a closed subbase. A real linear map in dimension three has a real eigenvector, and diagonal maps can have infinite projective order. It remains to verify compactness and that every homeomorphism comes from projective geometry. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11476,
+      "id": "TBE-OP-11523",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11524",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 265,
+      "wave": "Core",
+      "title": "Countably many metric symmetries with discontinuous group operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has at most countably many homeomorphisms, has a homeomorphism group that fails to be topological in the compact-open topology, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??1??0??????????????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Consider a family of directed triangles made from rigid pieces, accumulating asymmetrically at a single point. The proposed mechanism is that only finitely supported rotations are continuous and that rotations far out approach the identity while their inverses do not. Both support and convergence require estimates at the extra point. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11477,
+      "id": "TBE-OP-11524",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11525",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 273,
+      "wave": "Core",
+      "title": "Disconnected homogeneous spaces with periodic maps and fixed points",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, is homogeneous, has the homeomorphism fixed-point property, and is disconnected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????1?1?????1??????0???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "If the components are open, one may permute the mutually homeomorphic components without a fixed point. When they are not open, infinitely many disjoint clopen exchanges are tempting, but their union need not be continuous at accumulation points.",
+      "rank": 11478,
+      "id": "TBE-OP-11525",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11526",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 283,
+      "wave": "Core",
+      "title": "A compact Hausdorff space with finitely many orbits and uncountably many commuting maps",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, has an abelian homeomorphism group, has finitely many homeomorphism orbits, is Hausdorff, and is compact?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??01??????1??????11????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "An abelian transitive action would be sharply transitive. In a compact topological group inversion is then forced to be trivial. Infinite products of two-element groups have further symmetries, including coordinate permutations. A construction outside topological groups must still rule out such extra maps.",
+      "rank": 11479,
+      "id": "TBE-OP-11526",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11527",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 293,
+      "wave": "Core",
+      "title": "Supported local motions on compact spaces with discontinuous group operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that fails to be topological in the compact-open topology, is strongly locally homogeneous, and is compact?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????0???????1????1????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A promising topology on the Cantor set takes the ordinary closed nowhere dense sets and the entire space as closed sets. It retains ordinary supported motions. The delicate issue is to control the new compact sets in compact-open tests and to establish local homogeneity for the coarser neighbourhoods. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11480,
+      "id": "TBE-OP-11527",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11528",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 301,
+      "wave": "Core",
+      "title": "Disconnected homogeneous spaces with fixed points and continuous group operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that is topological in the compact-open topology, is homogeneous, has the homeomorphism fixed-point property, and is disconnected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????11?????1??????0???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A decomposition into two homeomorphic clopen pieces gives a fixed-point-free interchange. Even a single pair of disjoint homeomorphic clopen sets gives a homeomorphism supported on their union. Can one combine these local interchanges to remove every fixed point?",
+      "rank": 11481,
+      "id": "TBE-OP-11528",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11529",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 311,
+      "wave": "Core",
+      "title": "Connected double transitivity with a derangement and dense set matching but no local motions",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is strongly $2$-homogeneous, has a fixed-point-free homeomorphism, is not strongly locally homogeneous, is countable dense homogeneous, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????????1???001????1???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Allowing countable exceptional sets as well as finitely many lines in the proper closed sets of an affine plane may rule out countable dense sets. One must verify that the lines are still intrinsically recognisable. This would obstruct supported motions while leaving translations available.",
+      "rank": 11482,
+      "id": "TBE-OP-11529",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11530",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 321,
+      "wave": "Core",
+      "title": "Nontrivial periodic maps without dense set matching on a nonmetric continuum",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a nonidentity homeomorphism, has only homeomorphisms of finite order, is not countable dense homogeneous, is Hausdorff, is compact, is connected, and is nonmetrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, 0???1?????????0??1110??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The uncountably many disjoint open punctured arms of the bouquet preclude separability. Replacing the discrete family of labels by a compact separable parameter space could avoid that defect. Its own homeomorphisms must then be controlled.",
+      "rank": 11483,
+      "id": "TBE-OP-11530",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11531",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 334,
+      "wave": "Core",
+      "title": "Periodic maps with fixed points and discontinuous operations on a compact connected space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has a homeomorphism group that fails to be topological in the compact-open topology, has the homeomorphism fixed-point property, is $T_1$, is compact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????10??????1???1?11???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Compact Hausdorff spaces have continuous group operations. Adding a distinguished point to a noncompact periodic action suggests a fixed point in a compact non-Hausdorff space. The topology at that point must preserve connectedness and must leave sufficiently few compact tests for discontinuity.",
+      "rank": 11484,
+      "id": "TBE-OP-11531",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11532",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 345,
+      "wave": "Core",
+      "title": "Fixed points for an uncountable commuting group with finitely many orbits",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has uncountably many homeomorphisms, has an abelian homeomorphism group, has finitely many homeomorphism orbits, has the homeomorphism fixed-point property, is $T_1$, is noncompact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??01??????1?1???1?01???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Every map fixing one point fixes that entire orbit. Thus finitely many point stabilisers must cover the group. A vector space of dimension at least two over the field of two elements is covered by the inverse images of the three lines of a two-dimensional quotient. Realising a faithful action of this kind with the required topology is the difficulty.",
+      "rank": 11485,
+      "id": "TBE-OP-11532",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11533",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 357,
+      "wave": "Core",
+      "title": "Fixed points without interchanges or dense set matching",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that fails to be topological in the compact-open topology, is homogeneous, is not bihomogeneous, has the homeomorphism fixed-point property, and is not countable dense homogeneous?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????010????1?0????????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A right order on the rationals obstructs interchanges and permits distinct kinds of countable dense sets, but translations have no fixed points. Passing to long orders to enforce fixed points can destroy separability, making dense set matching automatic.",
+      "rank": 11486,
+      "id": "TBE-OP-11533",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11534",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 367,
+      "wave": "Core",
+      "title": "Global homogeneity without interchanges in a metric space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that fails to be topological in the compact-open topology, is homogeneous, is not bihomogeneous, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????010????????????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "An ordinary topological group has interchanges by inversion and translation. A nonabelian simply transitive action would evade that argument if the topology supported only one side of the translations. The compact-open operations must fail as well.",
+      "rank": 11487,
+      "id": "TBE-OP-11534",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11535",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 376,
+      "wave": "Core",
+      "title": "An infinite order map among commuting metric symmetries with open orbits",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism of infinite order, has all homeomorphism orbits open, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???10??????1????????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The orbit of a moved point is clopen. Some orbit must support a nontrivial abelian transitive action. If an element has finite order on each orbit these orders could still be unbounded. Distinct clopen orbits cannot be homeomorphic, since an exchange would join them.",
+      "rank": 11488,
+      "id": "TBE-OP-11535",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11536",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 385,
+      "wave": "Core",
+      "title": "A homogeneous compact Hausdorff space without all interchanges",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is homogeneous, is not bihomogeneous, is Hausdorff, and is compact?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??????10?????????11????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Kuperberg’s homogeneous continuum supplies a mathematical answer. The task is to verify the construction, in particular the obstruction to interchanging a specified pair. Merely showing that the stabiliser of one point has several orbits would not suffice.",
+      "rank": 11489,
+      "id": "TBE-OP-11536",
+      "bounty": 10,
+      "literature_search": "The monograph identifies Kuperberg’s example. We have not surveyed other solutions."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11537",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 394,
+      "wave": "Core",
+      "title": "Interchanges without double transitivity on a connected noncompact Hausdorff space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is bihomogeneous, is not strongly $2$-homogeneous, has the homeomorphism fixed-point property, is Hausdorff, is noncompact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???????10???1????101???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Products of fixed point continua suggest a way to distinguish ordered pairs by their coordinate coincidences if homeomorphisms preserve the factors. Deleting a point to obtain noncompactness generally destroys homogeneity, and the compact fixed point argument no longer applies.",
+      "rank": 11490,
+      "id": "TBE-OP-11537",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11538",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 405,
+      "wave": "Core",
+      "title": "Disconnected homogeneous metric spaces with fixed points",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is disconnected, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??????1?????1??????01??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Permuting open components rules out locally connected models. The long rational ray offers a fixed-point argument by bounded initial segments. Its uncountable cofinality is helpful there, but it does not give a metrizable example.",
+      "rank": 11491,
+      "id": "TBE-OP-11538",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11539",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 415,
+      "wave": "Core",
+      "title": "Transitivity with stabilisers but without double transitivity in a noncompact metric space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that is topological in the compact-open topology, is not strongly $2$-homogeneous, is not uniquely homogeneous, has all homeomorphism orbits open, is noncompact, is connected, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????1??00?1??????011??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "An incidence structure preserved by every homeomorphism could distinguish pairs. Taking lines as closed sets in an affine plane usually gives a non-Hausdorff topology. Supported motions would give double transitivity if every puncture were connected.",
+      "rank": 11492,
+      "id": "TBE-OP-11539",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11540",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 427,
+      "wave": "Core",
+      "title": "A group topology on the space but discontinuity on its homeomorphisms",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has a homeomorphism group that fails to be topological in the compact-open topology, and admits a compatible topological group structure?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????10?????????1???????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "In a Boolean group whose only homeomorphisms are translations, evaluation at zero recovers the translation parameter and the compact-open group operations are continuous. A candidate needs further periodic motions, such as a family of shears with poorly controlled composition. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11493,
+      "id": "TBE-OP-11540",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11541",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 435,
+      "wave": "Core",
+      "title": "A nonmetrizable periodic group example with dense set matching",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, is countable dense homogeneous, admits a compatible topological group structure, and is nonmetrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????1?????????11????0??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Any compatible group structure gives left and right translations, so the underlying group must itself be periodic. Taking a large product of finite groups introduces infinite-order coordinate permutations. It is necessary to constrain the full homeomorphism group, even when the space is nonseparable.",
+      "rank": 11494,
+      "id": "TBE-OP-11541",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11542",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 444,
+      "wave": "Core",
+      "title": "Double transitivity without dense set matching or a group law in a disconnected space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is strongly $2$-homogeneous, is not countable dense homogeneous, admits no compatible topological group structure, and is disconnected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????????1?????00???0???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The rationals admit a group law. The long rational ray avoids a compatible group law but lacks a countable dense subset. One must distinguish two countable dense sets while retaining enough symmetry to carry any ordered pair of distinct points to any other.",
+      "rank": 11495,
+      "id": "TBE-OP-11542",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11543",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 453,
+      "wave": "Core",
+      "title": "Abelian actions with nonopen orbits and discontinuous group operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism group that fails to be topological in the compact-open topology, has finitely many homeomorphism orbits, has a homeomorphism orbit that is not open, is not countable dense homogeneous, is $T_1$, and is compact?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???1?0????10??0?1?1????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "In an abelian action with finitely many orbits, a homeomorphism is determined by its values on a finite transversal. One must still control compact-open neighbourhoods away from those representatives. Compact Hausdorff models are excluded.",
+      "rank": 11496,
+      "id": "TBE-OP-11543",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11544",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 466,
+      "wave": "Core",
+      "title": "Finitely many orbits and continuous operations on a connected metric space without interchanges",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that is topological in the compact-open topology, is not bihomogeneous, has finitely many homeomorphism orbits, is countable dense homogeneous, is connected, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????1?0??1???1????11??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A metric hedgehog with uncountably many arms is nonseparable and has only finitely many orbits. Changing height on a sequence of distinct arms witnesses discontinuity of inversion. Replacing the arms by rigid pieces restricts these changes but tends to introduce infinitely many orbits.",
+      "rank": 11497,
+      "id": "TBE-OP-11544",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11545",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 477,
+      "wave": "Core",
+      "title": "Infinitely many open orbits in a periodic metric action",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has only homeomorphisms of finite order, has infinitely many homeomorphism orbits, has all homeomorphism orbits open, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????1?????01????????1??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Even two distinct clopen orbits cannot be homeomorphic, since exchanging them would put them in the same orbit. There must be infinitely many topological types of homogeneous pieces. In a sum construction the periods across pieces also need control to prevent a single map having infinite order.",
+      "rank": 11498,
+      "id": "TBE-OP-11545",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11546",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 487,
+      "wave": "Core",
+      "title": "A nonmetric compactum with infinitely many commuting maps, a derangement and different countable dense sets",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has infinitely many homeomorphisms, has an abelian homeomorphism group, has a fixed-point-free homeomorphism, is not countable dense homogeneous, is Hausdorff, is compact, and is nonmetrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?0?1????????0?0??11?0??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Attaching a copy of the large rigid continuum at every source of the compact network preserves the group but loses separability. A separable replacement would need both rigidity and an intrinsic distinction between the attached pieces and the original network.",
+      "rank": 11499,
+      "id": "TBE-OP-11546",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11547",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 500,
+      "wave": "Core",
+      "title": "Commuting maps with fixed points and discontinuous operations on a compact connected space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism group that fails to be topological in the compact-open topology, has the homeomorphism fixed-point property, is $T_1$, is compact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???1?0??????1???1?11???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "One could compactify a space with a discontinuous operation by a single distinguished point. The point supplies a common fixed point but the compactification must preserve the failure of continuity. In particular a Hausdorff compactification cannot work.",
+      "rank": 11500,
+      "id": "TBE-OP-11547",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11548",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 511,
+      "wave": "Core",
+      "title": "A countable transitive action with fixed points and discontinuous operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has at most countably many homeomorphisms, has a homeomorphism group that fails to be topological in the compact-open topology, is homogeneous, is not strongly $2$-homogeneous, and has the homeomorphism fixed-point property?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??1??01?0???1??????????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The space would be countable by transitivity. A transitive action on a nontrivial finite set has a derangement, by averaging the number of fixed points. A countable projective plane suggests a way of forcing fixed points, but the topology must leave more than one orbit of ordered distinct pairs.",
+      "rank": 11501,
+      "id": "TBE-OP-11548",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11549",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 522,
+      "wave": "Core",
+      "title": "A nonmetric continuum with a nontrivial countable group and different countable dense sets",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a nonidentity homeomorphism, has at most countably many homeomorphisms, is not countable dense homogeneous, is Hausdorff, is compact, is connected, and is nonmetrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, 0?1???????????0??1110??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A pair of interchangeable rigid pieces offers a group of order two. An attachment projecting onto a nonseparable piece would make dense set matching vacuous. A separable nonmetric attachment needs a way of marking the gluing point while retaining control of all homeomorphisms.",
+      "rank": 11502,
+      "id": "TBE-OP-11549",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11550",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 535,
+      "wave": "Core",
+      "title": "Infinite order and a topological homeomorphism group in a noncompact doubly transitive space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism of infinite order, has a homeomorphism group that is topological in the compact-open topology, is strongly $2$-homogeneous, is not Hausdorff, and is noncompact?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????01??1????????00????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Below Hausdorff separation, double transitivity forces hyperconnectedness. A projective incidence topology may give compact tests distinguishing the images of lines. Making the space noncompact by allowing arbitrary countable exceptional sets can destroy those tests.",
+      "rank": 11503,
+      "id": "TBE-OP-11550",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11551",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 546,
+      "wave": "Core",
+      "title": "Finitely many orbits of commuting maps with discontinuous operations on a connected compact space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism group that fails to be topological in the compact-open topology, is not homogeneous, has finitely many homeomorphism orbits, is $T_1$, is compact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???1?00???1?????1?11???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A finite partition into several closed orbits would disconnect the space. Thus some orbit must accumulate on another. Each stabiliser in an abelian action fixes its orbit pointwise. Without Hausdorff separation there is no immediate extension to its closure.",
+      "rank": 11504,
+      "id": "TBE-OP-11551",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11552",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 558,
+      "wave": "Core",
+      "title": "Countable double transitivity on a noncompact space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has at most countably many homeomorphisms, has a homeomorphism of infinite order, is strongly $2$-homogeneous, and is noncompact?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??1?0???1?????????0????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The countable affine examples recover their maps from a small system of lines. Closed sets generated by finite unions of lines can force compactness. Introducing infinite exceptional sets risks losing the intrinsic description of a line.",
+      "rank": 11505,
+      "id": "TBE-OP-11552",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11553",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 567,
+      "wave": "Core",
+      "title": "Disconnected metric double transitivity without a group law",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is strongly $2$-homogeneous, admits no compatible topological group structure, is disconnected, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????????1??????0???01??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Clopen exchanges offer ordered-pair transitivity in homogeneous zero-dimensional spaces. Standard examples such as the Cantor set and the rationals admit compatible group laws. An obstruction to every such law must survive those local exchanges.",
+      "rank": 11506,
+      "id": "TBE-OP-11553",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11554",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 577,
+      "wave": "Core",
+      "title": "A nonmetric continuum with infinitely many maps and orbits, fixed points and different countable dense sets",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has infinitely many homeomorphisms, has infinitely many homeomorphism orbits, has the homeomorphism fixed-point property, is not countable dense homogeneous, is Hausdorff, is compact, is connected, and is nonmetrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?0????????0?1?0??1110??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A rigid attachment at a fixed end gives control over fixed points and produces infinitely many orbits. The large dyadic attachment is nonseparable. A separable alternative must still prevent homeomorphisms which carry part of the attachment into the network.",
+      "rank": 11507,
+      "id": "TBE-OP-11554",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11555",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 590,
+      "wave": "Core",
+      "title": "An abelian action of infinite order on infinitely many open orbits",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism of infinite order, has infinitely many homeomorphism orbits, has all homeomorphism orbits open, is not countable dense homogeneous, and is Hausdorff?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???10?????01??0??1?????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A separable model can have only countably many disjoint open orbits. Distinct clopen orbits cannot be homeomorphic, as exchanging them would put them in the same orbit. One needs distinct homogeneous pieces and commuting motions within each.",
+      "rank": 11508,
+      "id": "TBE-OP-11555",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11556",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 601,
+      "wave": "Core",
+      "title": "Commuting maps with fixed points and dense set matching on a connected space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism group that is topological in the compact-open topology, has finitely many homeomorphism orbits, has the homeomorphism fixed-point property, is countable dense homogeneous, is noncompact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???1?1????1?1?1???01???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "If there is just one orbit, commutativity and fixed points force the action to be trivial. A noncompact candidate therefore needs several intertwined orbits. A finite transversal makes the action faithful on the images of just a few points but does not make those orbits open.",
+      "rank": 11509,
+      "id": "TBE-OP-11556",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11557",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 614,
+      "wave": "Core",
+      "title": "Countable transitive actions with stabilisers and missing interchanges on compact connected spaces",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has at most countably many homeomorphisms, is not bihomogeneous, is not uniquely homogeneous, has all homeomorphism orbits open, is compact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??1????0?0?1??????11???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Connectedness and open orbits force homogeneity. A countably infinite compact Hausdorff space would have an isolated point by the Baire theorem and homogeneity would force discreteness. Coarser incidence topologies can constrain permutations but may allow every interchange.",
+      "rank": 11510,
+      "id": "TBE-OP-11557",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11558",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 625,
+      "wave": "Core",
+      "title": "Countable symmetries with interchanges and discontinuous group operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has at most countably many homeomorphisms, has a homeomorphism of infinite order, has a homeomorphism group that fails to be topological in the compact-open topology, is bihomogeneous, and is compact?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??1?00?1??????????1????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Interchanges imply homogeneity. Countability then forces the compact space itself to be countable. A compact Hausdorff example would have continuous group operations. In a cofinite model arbitrary permutations would make the group too large.",
+      "rank": 11511,
+      "id": "TBE-OP-11558",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11559",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 635,
+      "wave": "Core",
+      "title": "Local motions and fixed points with discontinuous compact-open group operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that fails to be topological in the compact-open topology, has the homeomorphism fixed-point property, is strongly locally homogeneous, is countable dense homogeneous, is $T_1$, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????0??????111?1??1???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The long line has local motions, fixed points and no countable dense subset. Local compactness and local connectedness give continuity of the group operations. A modification which loses local compactness must still allow motions in arbitrarily small neighbourhoods.",
+      "rank": 11512,
+      "id": "TBE-OP-11559",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11560",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 647,
+      "wave": "Core",
+      "title": "Local motions on a nonseparated space with continuous group operations but no dense set matching",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that is topological in the compact-open topology, is strongly locally homogeneous, is not countable dense homogeneous, and fails $T_1$?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????1???????10?0??????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The branching rational ray with real choices has continuous operations because tests on two branches can force a point to stay fixed. The real choices prevent a countable dense subset. Restricting the choices and the histories to a countable family suggests a way to retain branching while making dense set matching fail. This is a verification problem. The proposed route may already give an example.",
+      "rank": 11513,
+      "id": "TBE-OP-11560",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11561",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 656,
+      "wave": "Core",
+      "title": "Double transitivity with fixed points but without supported local motions",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is strongly $2$-homogeneous, has the homeomorphism fixed-point property, is not strongly locally homogeneous, and is disconnected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????????1???10?????0???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Pairwise clopen separation follows from disconnectedness. A clopen base would permit supported exchanges. The long rational ray has the fixed-point behaviour, but its clopen base makes it too locally homogeneous.",
+      "rank": 11514,
+      "id": "TBE-OP-11561",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11562",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 666,
+      "wave": "Core",
+      "title": "A homogeneous space failing the first separation axiom with fixed points and continuous operations but no local motions",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism group that is topological in the compact-open topology, is homogeneous, has the homeomorphism fixed-point property, is not strongly locally homogeneous, and fails $T_1$?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ?????11?????10??0??????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "On a branching reverse long ray, order forces fixed points and branching controls the compact-open topology. The same branches also support local motions. Restricting the permissible symmetries would need to keep transitivity while eliminating some of these local motions.",
+      "rank": 11515,
+      "id": "TBE-OP-11562",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11563",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 677,
+      "wave": "Core",
+      "title": "A connected noncompact group without double transitivity and with continuous compact-open operations",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a homeomorphism of infinite order, has a homeomorphism group that is topological in the compact-open topology, is not strongly $2$-homogeneous, admits a compatible topological group structure, is noncompact, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????01??0??????1??01???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A product of a line with a compact connected group whose path components are proper could distinguish ordered pairs. The issue is controlling inversion in the absence of local connectedness. Local compactness alone gives continuity of composition.",
+      "rank": 11516,
+      "id": "TBE-OP-11563",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11564",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 688,
+      "wave": "Core",
+      "title": "Supported motions and fixed points in connected noncompact metric spaces",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has the homeomorphism fixed-point property, is strongly locally homogeneous, is noncompact, is connected, and is metrizable?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????????????11????011??",
+      "axioms_or_forcing_note": "",
+      "status_notes": "The projective plane illustrates the compact case. Removing a point destroys the usual compact fixed-point argument. Large linear spaces supply local motions but admit fixed-point-free translations. One needs a global obstruction that survives loss of compactness.",
+      "rank": 11517,
+      "id": "TBE-OP-11564",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11565",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 698,
+      "wave": "Core",
+      "title": "Double transitivity without dense set matching on a disconnected compact space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is strongly $2$-homogeneous, is not countable dense homogeneous, is compact, and is disconnected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????????1?????0???10???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Double transitivity separates pairs by clopen sets. A compact Hausdorff model then has a clopen base, so the metrizable case has supported motions and matches countable dense sets. A larger example must still be separable to fail dense set matching.",
+      "rank": 11518,
+      "id": "TBE-OP-11565",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11566",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 707,
+      "wave": "Core",
+      "title": "Sharply transitive nonabelian periodic actions with dense set matching",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that has a nonabelian homeomorphism group, has only homeomorphisms of finite order, has a homeomorphism group that is topological in the compact-open topology, is uniquely homogeneous, is countable dense homogeneous, and is Hausdorff?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ???011???1????1??1?????",
+      "axioms_or_forcing_note": "",
+      "status_notes": "A compatible topological group structure would supply translations on both sides. Sharp transitivity would make them agree, forcing commutativity. An alternative is a nonseparable space carrying only the left action, with continuity of the compact-open operations proved separately.",
+      "rank": 11519,
+      "id": "TBE-OP-11566",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructionRowMUA11567",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/HomeomorphismObstructions.lean",
+      "lean_line": 718,
+      "wave": "Core",
+      "title": "Local motions and a derangement without double transitivity on a connected space",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 40,
+      "tier": "C",
+      "statement_prose": "Is there a $T_0$ space that is not strongly $2$-homogeneous, has a fixed-point-free homeomorphism, is strongly locally homogeneous, is $T_1$, and is connected?",
+      "standing_assumptions": [
+        "$T_0$ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ????????0???01??1??1???",
+      "axioms_or_forcing_note": "",
+      "status_notes": "If the complement of each point is connected, motions supported away from that point give open stabiliser orbits there, hence transitivity on its complement. The remaining possibility is that every point is a cut point. A line has this feature but allows order reversal and every ordered pair can still be moved to every other.",
+      "rank": 11520,
+      "id": "TBE-OP-11567",
+      "bounty": 10,
+      "literature_search": "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
     }
   ],
   "legacy_points": {
