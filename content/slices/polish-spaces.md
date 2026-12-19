@@ -87,10 +87,10 @@ space is [strongly $2$-homogeneous](../theorems/connected-locally-connected-poli
 Even without connectedness, homogeneity together with the other hypotheses
 [allows any two points to be swapped](../theorems/homogeneous-locally-connected-polish-cdh-implies-bihomogeneous.md).
 
-Two embeddings constrain compact Polish groups. A nontrivial connected
-component gives [an arc through the identity](../theorems/compact-group-arc.md).
-Infinite covering dimension gives [a closed Hilbert cube](../theorems/compact-group-hilbert-cube.md),
-so [weak infinite dimensionality forces finite dimension](../theorems/compact-group-weakly-infinite-dimensional-implies-finite-dimensional.md).
+Two embeddings constrain locally compact Polish groups. A nontrivial connected
+component gives [an arc through the identity](../theorems/locally-compact-group-arc.md).
+Infinite covering dimension gives [a closed Hilbert cube](../theorems/locally-compact-group-hilbert-cube.md),
+so [weak infinite dimensionality forces finite dimension](../theorems/locally-compact-group-weakly-infinite-dimensional-implies-finite-dimensional.md).
 
 ## Examples in ZFC
 
