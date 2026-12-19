@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CubeBouquet
-  module: TopologyByExample.Wip.CubeBouquet
+  module: TopologyByExample.Spaces.CubeBouquet
 forms:
   subject: the convergent bouquet of cubes
 ---
