@@ -1,0 +1,6 @@
+gdelta-submetacompact-implies-subparacompact
+k1-gdelta-space-gdelta-diagonal-implies-countable-tightness
+paracompact-locally-hausdorff-ccc-implies-cozero-complemented
+paracompact-locally-hausdorff-pseudocompact-implies-compact
+paracompact-strategically-menger-second-category-implies-not-nowhere-locally-compact
+sigma-compact-gdelta-space-gdelta-diagonal-implies-countable-network
