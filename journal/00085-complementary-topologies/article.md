@@ -5,16 +5,17 @@ common that every nonempty one has finite complement. Could they still
 have enough open sets between them to isolate each point?
 
 For two $T_1$ topologies, these conditions say that the topologies are
-*complementary*. At a point $x$, a neighbourhood in the first topology
-and a neighbourhood in the second must meet in $\{x\}$. The same
+*complementary*. At each $x$ we can choose
+neighbourhoods $U,V$ of $x$, one in each topology, with $U\cap V=\{x\}$. The same
 topology can behave very differently when paired with itself. In the
 family constructed here on the reals, any two nonempty open sets from
 the same topology meet.
 
 Watson’s Problem 1 in *Basic problems in general topology* asks for
-more such topologies than there are real numbers (TBE-OP-0623).
-Problem 95 in *Watson’s Wishes* asks whether some infinite cardinal
-supports a family of the next larger size (TBE-OP-2124). The construction
+more than $\mathfrak c$ such topologies on a set of size
+$\mathfrak c$ (TBE-OP-0623). Problem 95 in *Watson’s Wishes*
+asks about $2^\kappa$ or $\kappa^+$ on a set of some infinite size
+$\kappa$, especially $\kappa=\mathfrak c$ (TBE-OP-2124). The construction
 directed by Evgenii Pavlov gives $2^{\mathfrak c}$ on the reals,
 where $\mathfrak c$ is the cardinality of the continuum. Even on the
 power set of the reals the maximum is exactly the same.
@@ -54,6 +55,7 @@ on one side and whose complement belongs to every one on the other.
 The paper explains how to finish the two neighbourhoods outside this
 countable set and why they meet only at the chosen point.
 
-Steprāns and Watson’s question about an infinite family of Hausdorff
-topologies (TBE-OP-1048) asks for a different kind of separation.
+Steprāns and Watson’s question about an infinite family of pairwise
+$T_1$-complementary Hausdorff topologies, Problem 1(2) in *Basic problems
+in general topology* (TBE-OP-1048), asks for a different kind of separation.
 Each topology would have to separate its own pairs of points as well.

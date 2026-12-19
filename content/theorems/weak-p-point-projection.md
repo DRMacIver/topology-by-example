@@ -12,8 +12,10 @@ lean: TopologyByExample.Watson.weak_projection
 Every ultrafilter $v$ on $\mathbb N$ is $g_*p$ for some weak $P$-point
 $p$ of the [remainder](../spaces/stone-cech-remainder/index.md)
 and some $g:\mathbb N\to\mathbb N$. Here $A\in g_*p$ means
-$g^{-1}(A)\in p$. A weak $P$-point is a free ultrafilter with a
-member avoiding any given countable family of other free ultrafilters.
+$g^{-1}(A)\in p$. On any discrete set $X$ a weak $P$-point of the remainder is
+a free ultrafilter $p$ such that for each countable family of
+other free ultrafilters some member of $p$ belongs to none of
+them. A free ultrafilter contains every cofinite set.
 
 ## Proof
 
@@ -42,19 +44,24 @@ a filter member and a pattern, adjoin that pattern and discard its
 columns. The enlarged filter then contains the complement of $U_n$.
 Otherwise adjoin all $U_n$ and discard one column $b$. For each $a$
 adjoin the union over $m\ge1$ of $U_m$ intersected with its set in
-column $b$ at degree $m$. For $s$ distinct indices the intersection
+column $b$ at degree $m$. For $s\ge1$ distinct indices the intersection
 contains the corresponding pattern at degree $s$ intersected with $U_s$.
 Outside $U_s$ it is finite by the excess bound at degree $s-1$.
 Patterns on remaining columns can still be imposed in both cases.
 Take unions of filters at limits. Finitely many columns are lost
 per step, so a column remains available at every step.
 
-Extend the resulting proper filter to an ultrafilter. For a list
-$q_0,q_1,\ldots$ of other free ultrafilters choose members $D_n$
+Extend the resulting proper filter to an ultrafilter. The initial filter
+contains every cofinite set and the inverse image of each member of $v$
+under the row projection. Thus the extension is free and projects to $v$.
+The whole set avoids the empty family. List a nonempty countable family
+of other free ultrafilters as $q_0,q_1,\ldots$, allowing repetitions.
+Choose members $D_n$
 of the extension outside $q_n$. Apply the construction to
 $U_m=\bigcap_{n<m}D_n$. The exclusion case is impossible.
 If each of the adjoined sets belonged to a listed ultrafilter,
-some $q_n$ would contain sets from $n+1$ distinct indices. Their
+uncountability of the binary sequences would give a $q_n$ receiving
+infinitely many indices. Take sets from $n+1$ of those indices. Their
 intersection is contained in $D_n$ modulo a finite set, a contradiction.
 Thus the extension is a weak $P$-point. Identify the ground set with
 $\mathbb N$ and project to the row index. $\blacksquare$

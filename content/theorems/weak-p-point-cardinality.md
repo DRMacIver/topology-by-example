@@ -9,13 +9,13 @@ lean: TopologyByExample.Watson.many
 ---
 ## Statement
 
-There are at least $2^{\mathfrak c}$ weak $P$-points in the
+There are at least $2^{\mathfrak c}$ [weak $P$-points](weak-p-point-projection.md) in the
 [remainder of the naturals](../spaces/stone-cech-remainder/index.md).
 
 ## Proof
 
 Every ultrafilter on the naturals is a
 [pushforward of such a point](weak-p-point-projection.md).
-There are $2^{\mathfrak c}$ ultrafilters and only $\mathfrak c$
+There are [$2^{\mathfrak c}$ ultrafilters](../spaces/stone-cech-naturals/results/cardinality.md) and only $\mathfrak c$
 maps from the naturals to themselves. The product of two infinite
 cardinals equals their maximum, so fewer points would not suffice. $\blacksquare$

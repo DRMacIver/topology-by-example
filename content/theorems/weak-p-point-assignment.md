@@ -10,8 +10,8 @@ lean: TopologyByExample.Watson.choose_weak
 ## Statement
 
 Let $(D_i)_{i\in I}$ be any indexed family of infinite subsets
-of $X$, with $|I|\le 2^{\mathfrak c}$. There are distinct weak
-$P$-points $p_i$ in the remainder of the discrete set $X$ with
+of $X$, with $|I|\le 2^{\mathfrak c}$. There are distinct
+[weak $P$-points](weak-p-point-projection.md) $p_i$ in the remainder of the discrete set $X$ with
 $D_i\in p_i$ for every $i$. The sets $D_i$ may repeat.
 
 ## Proof

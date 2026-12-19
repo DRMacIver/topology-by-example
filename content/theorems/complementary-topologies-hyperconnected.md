@@ -30,7 +30,8 @@ for the union of the finite tests apart from countably many points,
 so are nonempty and pass both tests. Freeness gives all cofinite opens.
 
 For $i\ne j$, a nonempty common open set cannot miss an infinite
-label $d$. Its cell $C(j,F)$ contains uncountably many points of
+subset, since such a subset contains a countably infinite label $d$.
+Indeed, the cell $C(j,F)$ witnessing openness in topology $j$ contains uncountably many points of
 label $d$ in $S_i$, by adding $i$ to $F$. At one such point in
 the open set the ultrafilter would contain two disjoint sets.
 

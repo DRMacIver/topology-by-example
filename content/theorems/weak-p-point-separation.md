@@ -9,7 +9,7 @@ lean: TopologyByExample.Watson.exists_split
 ---
 ## Statement
 
-For disjoint countable sets $A,B$ of weak $P$-points in the
+For disjoint countable sets $A,B$ of [weak $P$-points](weak-p-point-projection.md) in the
 remainder of a discrete set $X$, there is $D\subseteq X$ such
 that $D\in p$ for all $p\in A$ and $X\setminus D\in q$ for
 all $q\in B$.

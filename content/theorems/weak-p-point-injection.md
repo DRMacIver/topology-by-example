@@ -9,12 +9,13 @@ lean: TopologyByExample.Watson.push_weak
 ---
 ## Statement
 
-If $f:\mathbb N\to X$ is injective and $p$ is a weak $P$-point
+If $f:\mathbb N\to X$ is injective and $p$ is a [weak $P$-point](weak-p-point-projection.md)
 of the [remainder of the naturals](../spaces/stone-cech-remainder/index.md),
 then $f_*p$ is a weak $P$-point of the remainder of the discrete set $X$.
 
 ## Proof
 
+Here $A\in f_*p$ means $f^{-1}(A)\in p$.
 The inverse image of a finite set is finite, so $f_*p$ is free.
 Take a countable family of other free ultrafilters on $X$ and
 a left inverse $g$ of $f$. For each member $q$ containing the range,

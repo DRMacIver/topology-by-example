@@ -67,7 +67,7 @@ there is a family of size $2^\cont$ all of whose members are
 \end{theorem}
 
 \begin{corollary}\label{answer}
-If $\kappa^{\aleph_0}=\kappa$ or $\kappa\ge 2^\cont$, the possible
+Let $|X|=\kappa$ be infinite. If $\kappa^{\aleph_0}=\kappa$ or $\kappa\ge 2^\cont$, the possible
 sizes are exactly the cardinals at most $\max\{\kappa,2^\cont\}$.
 In particular the maximum on $\R$, and on $\Pow(Y)$ whenever
 $\aleph_0\le |Y|\le\cont$, is $2^\cont$.
@@ -92,9 +92,9 @@ B{\l}aszczyk and Tkachenko~\cite{BT}.
 
 \section{Recording neighbourhoods on one countable set}
 
-In a discrete joint topology each $x$ is the intersection of a neighbourhood
-in each of the two topologies, in the sense that their intersection is
-$\{x\}$. Indeed, a basic open set containing $x$ and contained in $\{x\}$
+If two topologies generate the discrete topology, then for each $x$ we
+can choose neighbourhoods of $x$, one in each topology, intersecting
+in $\{x\}$. Indeed, a basic open set containing $x$ and contained in $\{x\}$
 is a finite intersection. Group the factors by topology.
 
 For the first bound in \cref{width}(i), choose a nonempty open set with
@@ -251,8 +251,8 @@ Let $q_0,q_1,\ldots$ list a nonempty countable family of free
 ultrafilters different from $u$, allowing repetitions. Choose
 $D_j\in u\setminus q_j$ and take $U_n=\bigcap_{j<n}D_j$.
 If each $V_a$ belonged to some $q_j$, one $q_j$ would contain
-infinitely many of them, since $B$ is uncountable. The intersection
-of $j+1$ of those sets is contained modulo a finite set in
+$V_a$ for infinitely many distinct indices $a$, since $B$ is uncountable.
+The intersection for $j+1$ of those indices is contained modulo a finite set in
 $U_{j+1}\subseteq D_j$, impossible by freeness. Thus some $V_a$
 avoids the entire family. For an empty family take $G$.
 Transport along a bijection $G\to\N$, using the first coordinate
@@ -413,7 +413,8 @@ before choosing the two neighbourhoods.
 \subsection*{The separation question}
 Stepr\=ans and Watson also ask whether an infinite set carries an
 infinite family of pairwise $T_1$-complementary Hausdorff topologies
-\cite[Problem 1(2), p.~97]{Pearl} (\TbeOp{1048}). Our large family
+\cite[Problem 1(2), p.~97]{Pearl} (\TbeOp{1048}). They also mention the stronger
+requirement of complete regularity. Our large family
 does not address this question. Two disjoint neighbourhoods of distinct
 points in any single member are ruled out by hyperconnectedness.
 

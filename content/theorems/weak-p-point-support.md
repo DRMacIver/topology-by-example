@@ -10,7 +10,7 @@ lean: TopologyByExample.Watson.enough
 ## Statement
 
 For every infinite subset $D$ of a discrete set $X$, there are at
-least $2^{\mathfrak c}$ weak $P$-points of the remainder of $X$
+least $2^{\mathfrak c}$ [weak $P$-points](weak-p-point-projection.md) of the remainder of $X$
 whose ultrafilters contain $D$.
 
 ## Proof
