@@ -26,7 +26,7 @@ priority claims.
 | 17 | Paths in perfectly normal continua | [87, sphere fibres and open colouring](87-paths.md) |
 | 18 | Homogeneous spaces with a cut point | [88, ordered pairs and analytic tests for the line](88-cut-point.md) |
 | 19 | Sequential Boolean function spaces | [89, clopen diagonals, developable targets and the sharp exponent](89-boolean.md) |
-| 20 | Joins of Fréchet group topologies | Give the sequence-group reduction from a bad square |
+| 20 | Joins of Fréchet group topologies | [90, isomorphic Fréchet topologies, maximal families of joins and square quotients](90-joins.md) |
 | 21 | Katowice | [91, Katowice and the images of local homeomorphisms](91-katowice.md) |
 | 22 | Glasner | Trace the imported argument, its attribution and the link to Journal 66 |
 | 23 | Toronto spaces | Separate the countable classification and the non-T₁ theorem |

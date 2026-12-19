@@ -102,6 +102,43 @@ theorem exists_family (I : Type) [Uncountable I] :
     exact ⟨(tested_continuous f).2.2, hg, ht, hf, tested_alpha f (countable_neighborhoods d hc)⟩
   exact fun _ _ hab _ ht ha hb ↦ interval_failure hn hab ht ha hb
 
+/-- If all subfamily joins are distinct, each constituent has a private open
+set, absent even from the join of all the others. -/
+theorem distinguishing_opens {J : Type} (τ : J → TopologicalSpace X)
+    (h : Injective (fun S : Set J ↦ ⨅ i ∈ S, τ i)) :
+    ∃ U : J → Set X, ∀ i, IsOpen[τ i] (U i) ∧
+      ¬IsOpen[⨅ j ∈ ({i}ᶜ : Set J), τ j] (U i) := by
+  classical
+  apply Classical.axiomOfChoice (r := fun (i : J) (U : Set X) ↦ IsOpen[τ i] U ∧
+    ¬IsOpen[⨅ j ∈ ({i}ᶜ : Set J), τ j] U)
+  intro i
+  by_contra! hn
+  have he : (⨅ j ∈ ({i}ᶜ : Set J), τ j) ≤ τ i := hn
+  have heq : (⨅ j ∈ ({i}ᶜ : Set J), τ j) = ⨅ j ∈ (univ : Set J), τ j := by
+    apply le_antisymm
+    · refine le_iInf₂ fun j _ ↦ ?_
+      rcases eq_or_ne j i with rfl | hj
+      · exact he
+      exact iInf₂_le j (show j ∈ ({i}ᶜ : Set J) from hj)
+    exact le_iInf₂ fun j _ ↦ iInf₂_le j (mem_univ j)
+  have hsets : ({i}ᶜ : Set J) = Set.univ := h heq
+  exact (show i ∈ ({i}ᶜ : Set J) by rw [hsets]; exact mem_univ i) rfl
+
+/-- Sharp upper bound without cardinal arithmetic or sequentiality assumptions. -/
+theorem independent_bound {J : Type} (τ : J → TopologicalSpace X)
+    (h : Injective (fun S : Set J ↦ ⨅ i ∈ S, τ i)) :
+    #J ≤ 2 ^ #X := by
+  obtain ⟨U, hu⟩ := distinguishing_opens τ h
+  rw [← mk_set]
+  apply mk_le_of_injective (f := U)
+  intro i j he
+  by_contra hij
+  have ht : (⨅ k ∈ ({i}ᶜ : Set J), τ k) ≤ τ j :=
+    iInf₂_le j (show j ∈ ({i}ᶜ : Set J) from Ne.symm hij)
+  apply (hu i).2
+  rw [he]
+  exact ht _ (hu j).1
+
 /-- When κ^ℵ₀ = κ, no injective family of sequential topologies can be larger. -/
 theorem upper_bound [Infinite X] (hx : #X ^ ℵ₀ = #X) {J : Type}
     {τ : J → TopologicalSpace X} (hi : Injective τ) (hs : ∀ j, @SequentialSpace X (τ j)) :
