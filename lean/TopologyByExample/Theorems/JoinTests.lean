@@ -90,6 +90,20 @@ theorem tested_frechet [IsTopologicalAddGroup G] [T2Space G] [FrechetUrysohnSpac
   exact ⟨isTopologicalAddGroup_induced ((value h).prod terms), he.t2Space,
     he.isInducing.frechetUrysohnSpace⟩
 
+/-- A countable base on the trace of the neighbourhood filter at every
+point on every countable set suffices for the α₁ property. -/
+theorem alpha_of_traces {X : Type*} [TopologicalSpace X]
+    (h : ∀ x : X, ∀ s : Set X, s.Countable → (𝓝[s] x).IsCountablyGenerated) :
+    Alpha.Space .one X :=
+  Alpha.of_countably_generated h
+
+/-- Countably based traces of neighbourhoods are preserved by binary products. -/
+theorem traces_prod {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (hx : ∀ x : X, ∀ s : Set X, s.Countable → (𝓝[s] x).IsCountablyGenerated)
+    (hy : ∀ y : Y, ∀ s : Set Y, s.Countable → (𝓝[s] y).IsCountablyGenerated) :
+    ∀ z : X × Y, ∀ s : Set (X × Y), s.Countable → (𝓝[s] z).IsCountablyGenerated :=
+  Alpha.small_prod hx hy
+
 /-- Countable traces of the neighbourhood filters in the target suffice
 for the α₁ property of the tested topology. -/
 theorem tested_alpha (h : L →+ G)
@@ -98,7 +112,7 @@ theorem tested_alpha (h : L →+ G)
     Alpha.Space .one (Egrp L) := by
   let := tested h
   have : Alpha.Space .one (G × (ℕ → Disc L)) :=
-    Alpha.of_countably_generated (Alpha.small_prod hc (fun _ _ _ ↦ inferInstance))
+    alpha_of_traces (traces_prod hc (fun _ _ _ ↦ inferInstance))
   exact Alpha.of_embedding (tested_embedding h)
 
 /-- Finitely many terms and the eventual value can be prescribed independently. -/
