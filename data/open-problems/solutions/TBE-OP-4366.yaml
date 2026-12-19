@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4366
+resolution: equivalent
+equivalent_to: TBE-OP-1773
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op4366_iff_op1773"
+points: 60
+notes: >-
+  Removing shrinkability from Theorem 4.46 in Sakai and Scheepers is the
+  forward implication in TBE-OP-1773. Discarding finitely many empty blocks
+  gives a groupable subcover. The reverse implication follows by grouping
+  labelled pointwise approximations. The unrestricted forward implication
+  remains open.
