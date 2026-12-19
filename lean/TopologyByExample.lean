@@ -1335,9 +1335,12 @@ public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
+public import TopologyByExample.Theorems.ClosedCompactSaturations
 public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedPointActions
 public import TopologyByExample.Theorems.ClosedPointCovering
+public import TopologyByExample.Theorems.ClosedPointShrinking
+public import TopologyByExample.Theorems.ClosedPointSobriety
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosureSequences
@@ -1348,10 +1351,12 @@ public import TopologyByExample.Theorems.CofiniteRow
 public import TopologyByExample.Theorems.CofiniteTip
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
+public import TopologyByExample.Theorems.CoherentPaths
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CollectionwisePairs
+public import TopologyByExample.Theorems.CollectionwisePaths
 public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
 public import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionCompact
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
@@ -1587,6 +1592,7 @@ public import TopologyByExample.Theorems.CountableTargets
 public import TopologyByExample.Theorems.CountableTorus
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.CountablyParacompactCwh
+public import TopologyByExample.Theorems.CountablyParacompactRelative
 public import TopologyByExample.Theorems.CountablyParacompactSubmetrizable
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CoverMorePara
@@ -1793,6 +1799,7 @@ public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.InseparableActions
 public import TopologyByExample.Theorems.IrregularLatticeLayers
 public import TopologyByExample.Theorems.IsolatedComponent
+public import TopologyByExample.Theorems.IsolatedHSpace
 public import TopologyByExample.Theorems.IsolatedInjectivePaths
 public import TopologyByExample.Theorems.K2Patch
 public import TopologyByExample.Theorems.K2Products
@@ -2008,7 +2015,9 @@ public import TopologyByExample.Theorems.PairLoops
 public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.ParacompactRealcompactness
+public import TopologyByExample.Theorems.ParacompactRelative
 public import TopologyByExample.Theorems.ParacompactScattered
+public import TopologyByExample.Theorems.ParacompactStrategy
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PathToArc
@@ -2077,6 +2086,7 @@ public import TopologyByExample.Theorems.PseudoExtremal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactBaire
 public import TopologyByExample.Theorems.PseudonormalPaths
+public import TopologyByExample.Theorems.PseudonormalR0
 public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Theorems.PuncturedPlane

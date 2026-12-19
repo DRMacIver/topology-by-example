@@ -358,10 +358,9 @@ section CollapseTheorems
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- Every locally compact well-filtered $T_0$ space is sober. -/
-theorem soberSpace_of_wellFiltered_of_locallyCompact [T0Space X] [WellFilteredSpace X]
-    [LocallyCompactSpace X] : SoberSpace X where
-  toT0Space := inferInstance
+/-- Local compactness and well-filteredness supply a generic point. -/
+theorem quasiSober_of_wellFiltered_of_locallyCompact [WellFilteredSpace X]
+    [LocallyCompactSpace X] : QuasiSober X where
   sober {F} hFirr hFcl := by
     let 𝒦 : Set (Set X) :=
       {K : Set X | IsCompact K ∧ IsSaturated K ∧ (interior K ∩ F).Nonempty}
@@ -410,6 +409,12 @@ theorem soberSpace_of_wellFiltered_of_locallyCompact [T0Space X] [WellFilteredSp
       ⟨IsCompact.saturation hCcomp, isSaturated_saturation C, y,
         interior_mono (subset_saturation C) (mem_interior_iff_mem_nhds.2 hCnhds), hyF⟩
     exact ⟨x, hsat_sub (hxInter _ hKmem), rfl⟩
+
+/-- Every locally compact well-filtered $T_0$ space is sober. -/
+theorem soberSpace_of_wellFiltered_of_locallyCompact [T0Space X] [WellFilteredSpace X]
+    [LocallyCompactSpace X] : SoberSpace X where
+  toT0Space := inferInstance
+  toQuasiSober := quasiSober_of_wellFiltered_of_locallyCompact
 
 /-- Way-below open relation is transitive / monotone in both arguments. -/
 theorem WayBelowOpen.mono {V' V U U' : Set X} (hV : V' ⊆ V) (h : WayBelowOpen V U) (hU : U ⊆ U') :
