@@ -262,6 +262,12 @@ The [ranked triples](../notes/triple-priorities/investigation.md) also use
 `Theorems/CofiniteContractible.lean`, `Operators/SumCompactCovers.lean` and
 the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgehog`,
 `OddSupportBingH`, `RealUpperFaces` and `SierpinskiPowerGeneric`.
+`Operators/ClosedExtensionK.lean` transfers the k-Lindelöf property across a closed
+extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
+relative compactness and para-Lindelöfness.
+`Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
+compact Hausdorff subsets. `Spaces/CornerCube.lean` modifies the cube topology
+at one corner to separate local arc connectedness from arc connectedness.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).

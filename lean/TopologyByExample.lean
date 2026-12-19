@@ -212,6 +212,7 @@ public import TopologyByExample.Forcing.Layer039
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Proper.Laver
 public import TopologyByExample.Forcing.Soundness
+public import TopologyByExample.Operators.ClosedExtensionK
 public import TopologyByExample.Operators.AlphaTransfers
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
@@ -340,6 +341,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.CornerCube
 public import TopologyByExample.Spaces.SierpinskiPowerGeneric
 public import TopologyByExample.Spaces.RealUpperFaces
 public import TopologyByExample.Spaces.OddSupportBingH
@@ -899,6 +901,9 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.KThreeTight
+public import TopologyByExample.Theorems.KThreeSequential
+public import TopologyByExample.Theorems.LocalCompactStars
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
