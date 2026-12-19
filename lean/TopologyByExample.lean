@@ -1472,6 +1472,9 @@ public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CdhPairs
+public import TopologyByExample.Theorems.CdhPairsComponents
+public import TopologyByExample.Theorems.CdhPairsStabilizers
 public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ChainProfiles

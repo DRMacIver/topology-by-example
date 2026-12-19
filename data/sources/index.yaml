@@ -3126,3 +3126,15 @@
   volume: 3
   pages: 461–471
   url: https://topology.nipissingu.ca/tp/reprints/v03/tp03210.pdf
+
+- id: van-mill-2013-n-homogeneity
+  kind: reference
+  authors: [Jan van Mill]
+  title: On Countable Dense and n-homogeneity
+  year: 2013
+  journal: Canadian Mathematical Bulletin
+  volume: 56
+  number: 4
+  pages: 860–869
+  doi: 10.4153/CMB-2011-201-0
+  url: https://doi.org/10.4153/CMB-2011-201-0
