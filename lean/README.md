@@ -2287,6 +2287,10 @@ the Pytkeev property for pointwise convergence on a δ-space, the clopen
 criterion on zero-dimensional spaces, and the transfers for the Pytkeev
 property. `Spaces/DeltaSet.lean` supplies a named example and its real
 function space, which is Pytkeev and fails to be Fréchet–Urysohn.
+In the opposite direction, `PytkeevTests` and `PytkeevBorel` give strong
+measure zero for every real image of a domain with Pytkeev real function
+space. For Tychonoff domains, Borel’s conjecture then gives the
+Fréchet–Urysohn property of the function space.
 
 `Reznichenko`, `ReznichenkoBasic` and `ReznichenkoMaps` treat disjoint
 finite selections at closure points. `OmegaGroupable`, `GroupableSubcovers`,

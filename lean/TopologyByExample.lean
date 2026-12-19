@@ -1125,6 +1125,8 @@ public import TopologyByExample.Theorems.DeltaPytkeevCover
 public import TopologyByExample.Theorems.DeltaPytkeev
 public import TopologyByExample.Theorems.DeltaPytkeevProperty
 public import TopologyByExample.Theorems.DeltaPytkeevClopen
+public import TopologyByExample.Theorems.PytkeevTests
+public import TopologyByExample.Theorems.PytkeevBorel
 public import TopologyByExample.Theorems.CpBoolCompact
 public import TopologyByExample.Theorems.CpBoolCover
 public import TopologyByExample.Theorems.CpBoolCriterion
