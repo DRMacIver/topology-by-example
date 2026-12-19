@@ -2107,6 +2107,7 @@ public import TopologyByExample.Theorems.PuncturedPlaneHomeomorphisms
 public import TopologyByExample.Theorems.PolishSpacesPlaneValues
 public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues
 public import TopologyByExample.Theorems.PreconnectedCover
+public import TopologyByExample.Theorems.PrivateRay
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
 public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
