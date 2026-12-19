@@ -1,0 +1,12 @@
+based-loops-pseudonormal-submetacompact-torsion
+based-loops-collectionwise-hausdorff-submetacompact-torsion
+based-loops-pseudonormal-meta-lindelof-torsion
+based-loops-collectionwise-hausdorff-meta-lindelof-torsion
+based-loops-pseudonormal-van-douwen-torsion
+based-loops-collectionwise-hausdorff-van-douwen-torsion
+based-loops-pseudonormal-fixed-point-torsion
+based-loops-collectionwise-hausdorff-fixed-point-torsion
+based-loops-pseudonormal-finite-orbits-torsion
+based-loops-collectionwise-hausdorff-finite-orbits-torsion
+based-loops-pseudonormal-countable-dimension-torsion
+based-loops-collectionwise-hausdorff-countable-dimension-torsion

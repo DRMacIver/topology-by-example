@@ -9,6 +9,7 @@ from fractions import Fraction
 from functools import cache
 from itertools import product
 from pathlib import Path
+from random import SystemRandom
 
 from pysat.examples.rc2 import RC2
 from pysat.formula import WCNF
@@ -94,6 +95,16 @@ SAVED = {
     "888f107825f28d330f499af9945f3b9c53f981bba36e682ccf9d05f53d4a8ecf": "cube-8e14a5a37.json",
     "1abe36dbd4304a4979f2a36a8adf5b7bd36cf080312e4b1c4e46907a2cde8693": "cube-3c25c8c1e.json",
     "146411c6398f40c5cd1ad1c231e6024b32a8aabb855fb0d358b16cbca5e3abcf": "cube-01f4fac51.json",
+    "8950d612c0b8ef18dc53f8d4d64b4a663039fe441dd684335b51b1dc3bb41020": "cube-e0ab73627.json",
+    "75748f054b49267d293a2ae1c6636bc7b2488ee10f3cc73a0a1ada4a1cad45a9": "cube-b643b7654.json",
+    "31dfa8cfe4e56c6cf695b05cb73c1e76562bdfdc3e2df4ea6a69605cf6301b9e": "cube-5d75a8a24.json",
+    "4a7bf59827dcbff0fd21bf432d2da13662a4f58ab4ac46106c9e103c3fbe55d7": "cube-d59f08f0c.json",
+    "f9fd3c133a929f193c499282a6f9eba54a1dacbe12138ffa5047c2dfc8918892": "cube-9899fa165.json",
+    "a2e0b96dedbe109909cd9007bdb8fded7614890fcaf300d85463d02a8a1e7ccf": "cube-d74915338.json",
+    "025b89cd9f76536be363b518794b967d5d168d12193c8cb42766196ea374cc48": "cube-f2d3c5232.json",
+    "9ce39257cdf2943fc0e6becf3132687908ea76f6fb514f99c0950fb349175c32": "cube-bd1b86ca5.json",
+    "42a2265a03501e36aea23e93455ec95adf85a1d2aade32072b645b2d204a4e28": "cube-9a77e8b92.json",
+    "ed2466988874ff752e61bb6966391509628978a9038c3f033fb562f723c2fa5c": "cube-a3ea2d512.json",
 }
 
 
@@ -112,8 +123,8 @@ def check(n, cnf, fixed):
         raise ValueError("Some clause can be falsified by a completion")
 
 
-def maxima(n, cnf, project=None):
-    """All optima, optionally one per distinct restriction to project."""
+def maxima(n, cnf, project=None, *, retired=()):
+    """Largest unretired cubes, optionally one per distinct restriction to project."""
     def selector(x):
         return x if x > 0 else n - x
 
@@ -129,6 +140,14 @@ def maxima(n, cnf, project=None):
         w.append([-i, -(n + i)])
         w.append([-i], weight=1)
         w.append([-(n + i)], weight=1)
+
+    # A cube is contained in R iff it fixes every literal fixed by R.
+    # Block that conjunction of selectors. Negating R in the profile
+    # theory instead would destroy other cubes that merely intersect R.
+    for background in retired:
+        if not background:
+            return
+        w.append([-selector(x) for x in background])
 
     optimum = None
     with RC2(w, solver="g4", adapt=True) as solver:
@@ -156,6 +175,67 @@ def maxima(n, cnf, project=None):
 def describe(names, fixed):
     return {"true": [p for i, p in enumerate(names, 1) if i in fixed],
             "free": [p for i, p in enumerate(names, 1) if i not in fixed and -i not in fixed]}
+
+
+def sample_record(names, fixed):
+    """Draw five distinct completions in advance, or all if there are fewer."""
+    cube = describe(names, fixed)
+    cube["false"] = [p for i, p in enumerate(names, 1) if -i in fixed]
+    free = cube["free"]
+    draws = {}
+    rng = SystemRandom()
+    while len(draws) < min(5, 1 << len(free)):
+        bits = rng.getrandbits(len(free))
+        draws[bits] = {
+            "true": [p for j, p in enumerate(free) if bits & (1 << j)],
+            "outcome": "untried", "evidence": "",
+        }
+    return {**cube, "status": "pending", "samples": list(draws.values())}
+
+
+def retirement(record, names, cnf):
+    """Validate the search record. Evidence itself needs mathematical review."""
+    status = record.get("status")
+    if status == "pending":
+        return None
+    if status not in ("provisional", "certified"):
+        raise ValueError("Expected pending, provisional or certified status")
+    true, false, free = (record[key] for key in ("true", "false", "free"))
+    if not all(isinstance(xs, list) for xs in (true, false, free)):
+        raise ValueError("Expected lists for true, false and free properties")
+    if sorted(true + false + free) != sorted(names):
+        raise ValueError("Record must partition the current property list")
+    if status == "certified":
+        if not record.get("evidence", "").strip():
+            raise ValueError("Missing general construction reference")
+    else:
+        seen = set()
+        for sample in record["samples"]:
+            if sample.get("outcome") != "realised" or not sample.get("evidence", "").strip():
+                raise ValueError("Every provisional sample needs a realised witness")
+            if not isinstance(sample["true"], list):
+                raise ValueError("Expected a list of true free properties")
+            row = frozenset(sample["true"])
+            if not row.issubset(free) or len(row) != len(sample["true"]) or row in seen:
+                raise ValueError("Expected distinct completions on free coordinates")
+            seen.add(row)
+        if len(seen) < min(5, 1 << len(free)):
+            raise ValueError("Too few distinct completions for provisional retirement")
+    index = {p: i for i, p in enumerate(names, 1)}
+    fixed = {index[p] for p in true} | {-index[p] for p in false}
+    check(len(names), cnf, fixed)
+    return fixed
+
+
+def read_retirements(path, names, cnf):
+    with path.open(encoding="utf-8") as rows:
+        for line, row in enumerate(rows, 1):
+            try:
+                fixed = retirement(json.loads(row), names, cnf)
+            except (KeyError, TypeError, ValueError, AttributeError) as exc:
+                raise ValueError(f"{path}:{line}: {exc}") from exc
+            if fixed is not None:
+                yield fixed
 
 
 def survivors(n, fixed, extra):
@@ -375,6 +455,10 @@ def main():
     mode.add_argument("--batch", type=Path, help="replay a file of theorem IDs, one per line")
     parser.add_argument("--save-maxima", type=Path, metavar="FILE",
                         help="save all current maxima as JSON lines for the next search")
+    parser.add_argument("--retirements", type=Path, metavar="FILE",
+                        help="omit retired cubes and their subcubes from the current search")
+    parser.add_argument("--draw", type=Path, metavar="FILE",
+                        help="write a fresh pending sample record for the first optimum")
     parser.add_argument("--census", action="store_true", help="replay and count all maxima before and after")
     parser.add_argument("--patterns", action="store_true", help="show individual patterns during a census")
     parser.add_argument("--global-count", action="store_true",
@@ -397,22 +481,39 @@ def main():
     theory = extract_theory_cnf(content)
     after = clauses(theory, args.all_contexts)
     intact = []
-    if args.rules or args.census or args.global_count:
+    if args.rules or args.global_count or (args.census and not args.retirements):
         intact = replay(content, theory, after, args)
-    current = map(unpack, intact) if intact else maxima(theory.nvars, after)
+    retired = []
+    if args.retirements:
+        try:
+            retired = list(read_retirements(args.retirements, theory.all_props, after))
+        except ValueError as exc:
+            parser.error(str(exc))
+        print("Active retirements:", len(retired))
+    if intact and not retired:
+        current = map(unpack, intact)
+    else:
+        current = maxima(theory.nvars, after, retired=retired)
     fixed = next(current, None)
     if fixed is None:
+        if retired:
+            print("No unretired strong cubes remain.")
+            return
         parser.error("The theory is inconsistent")
-    print("Current:", len(after), "clauses, maximum dimension", theory.nvars - len(fixed))
+    label = "Unretired" if retired else "Current"
+    print(f"{label}:", len(after), "clauses, maximum dimension", theory.nvars - len(fixed))
+    if args.draw:
+        with args.draw.open("x", encoding="utf-8") as out:
+            print(json.dumps(sample_record(theory.all_props, fixed)), file=out)
     if args.save_maxima:
         with args.save_maxima.open("x", encoding="utf-8") as out:
             print(json.dumps(describe(theory.all_props, fixed)), file=out)
             total = 1
             for total, cube in enumerate(current, 2):
                 print(json.dumps(describe(theory.all_props, cube)), file=out)
-        print("Current maximum cubes:", total)
+        print(f"{label} maximum cubes:", total)
     elif args.census:
-        print("Current maximum cubes:", len(intact) or 1 + sum(1 for _ in current))
+        print(f"{label} maximum cubes:", 1 + sum(1 for _ in current))
     print(json.dumps(describe(theory.all_props, fixed), indent=2))
 
 

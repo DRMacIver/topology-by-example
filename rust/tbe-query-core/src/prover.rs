@@ -920,7 +920,7 @@ impl<'a> ProverState<'a> {
                 // 2) `ℕ` (`countable-power(member)`, e.g. `ℝ^ℕ` refutes locally-compact)
                 // 3) `aleph_1` (`member^aleph_1`, e.g. `I^aleph_1` refutes metrizable / first-countable)
                 // 4) `c` (`member^c`)
-                let index_variants: [Option<CardExpr>; 4] = [
+                let mut index_variants: [Option<CardExpr>; 4] = [
                     Some(CardExpr::Nat { value: 2 }),
                     None,
                     Some(CardExpr::Const {
@@ -930,6 +930,27 @@ impl<'a> ProverState<'a> {
                         id: "c".to_string(),
                     }),
                 ];
+                // Finite products preserve local compactness and metrizability,
+                // and countable products still preserve metrizability and first
+                // countability. Try the first plausible counterexample size first.
+                let mut parts = Vec::new();
+                flatten_and_conjuncts(body, &mut parts);
+                for part in parts {
+                    let Formula::Not(inner) = part else { continue };
+                    if let Formula::Atom(Atom::Prop {
+                        prop,
+                        space: SpaceExpr::IndexedProd { family },
+                    }) = inner.as_ref() {
+                        if family == var {
+                            match prop.as_str() {
+                                "locally-compact" => index_variants[..2].rotate_right(1),
+                                "metrizable" | "first-countable" => index_variants[..3].rotate_right(1),
+                                _ => continue,
+                            }
+                            break;
+                        }
+                    }
+                }
                 let family_members: Vec<SpaceExpr> = cands.into_iter().take(5).collect();
                 for idx_exp in index_variants {
                     for member in &family_members {

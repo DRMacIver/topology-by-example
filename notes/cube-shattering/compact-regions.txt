@@ -1,0 +1,2 @@
+submetacompact-core-compact-second-category-not-nowhere-locally-compact
+subparacompact-coherent-well-filtered-k2-injective-paths

@@ -14,6 +14,10 @@
   name: Euclidean spaces and manifolds
   spaces: [real-line, unit-interval, half-open-interval, plane, integer-punctured-plane, closed-half-plane, circle, sphere, torus, punctured-tori,
            real-projective-plane]
+- id: attached-rays-and-products
+  name: Rays of complexes and their products
+  spaces: [attached-rays, icosahedral-ray-cross-three-sphere, icosahedral-ray-cross-circle,
+           moore-ray-cross-three-sphere, mixed-complex-ray-cross-three-sphere]
 - id: metric
   name: Other metrizable spaces
   spaces: [rationals, cantor-set, real-power, punctured-real-power, antipodal-sequences, hilbert-cube, rationals-power, baire-space,
@@ -40,7 +44,10 @@
            right-order-topologies, right-order-integers, closed-ray-topologies, right-order-reals-times-discrete-reals,
            upper-set-supercontinuum-ordinal, lower-set-supercontinuum-ordinal,
            nested-interval, nested-interval-continuum, poset-two-zeros, suslin-line,
-           countable-subsets-omega-one-times-omega-one, countable-subsets-omega-one, cp-omega-one-plus-one, lex-finitely-supported-integer-functions]
+           countable-subsets-omega-one-times-omega-one, countable-subsets-omega-one, lex-finitely-supported-integer-functions]
+- id: pointwise-function-spaces
+  name: Pointwise function spaces
+  spaces: [cp-rationals, cp-unit-interval, cp-sorgenfrey-line, cp-omega-one, cp-omega-one-plus-one, cp-cp-omega-one-plus-one]
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, deleted-ordinal-square, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,

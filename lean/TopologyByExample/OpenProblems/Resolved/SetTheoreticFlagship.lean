@@ -7,7 +7,7 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Regular
 public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.OpenProblems.SetTheoreticFlagship
+public import TopologyByExample.OpenProblems.Resolved.Katowice
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompactSuslinInterval
@@ -34,9 +34,8 @@ section _Consolidated_001
 /-!
 # Flagship Set-Theoretic Topology Consistency Resolutions under CH (Batch 2)
 
-This module proves two classical Continuum Hypothesis results resolving two S-tier open problems
-from `SetTheoreticFlagship` as consistent half-awards (paired with
-`TopologyByExample.Forcing.chIndependentOfZFC`):
+The first result uses CH. The second retains the original CH specialisation for
+compatibility with the recorded award.
 
 1. `TBE-OP-0041` (`HusekSmallDiagonalMetrizable`, `consistent` under CH; I. Juhász and
    Z. Szentmiklóssy, *Convergent free sequences in compact spaces*, Proc. AMS 116 (1992),
@@ -45,9 +44,7 @@ from `SetTheoreticFlagship` as consistent half-awards (paired with
    the complements of closures of subsets of `S` form a family of at most `2^{ℵ₀} = ℵ₁` open
    subsets of `K` separating ordered pairs, so `SmallDiagonalReflection.metrizable_of_fibres`
    implies `MetrizableSpace K`.
-2. `TBE-OP-0068` (`SzymanskiOmegaStarHomeomorphicOmega1Star`, `consistent_not` under CH):
-   under CH, `#BetaNatRemainder ≤ 2 ^ 𝔠 = 2 ^ ℵ₁ < 2 ^ 2 ^ ℵ₁ = #(Ultrafilter OmegaOne)`,
-   so `ω*` and `ω₁*` have different cardinalities and cannot be homeomorphic.
+2. `TBE-OP-0068` now follows immediately from the Katowice theorem.
 
 This file was written by Antigravity (Google's Gemini 4 Neon) working under the direction of
 Evgenii Pavlov.
@@ -126,69 +123,11 @@ theorem husekSmallDiagonalMetrizable_of_ch (hCH : Cardinal.continuum.{0} = ℵ�
   change MetrizableSpace ({y} : Set K)
   infer_instance
 
-/-! ### 2. Szymański's problem refuted under CH (TBE-OP-0068) -/
-
-/-- Under CH (`𝔠 = ℵ₁`), `ω*` and `ω₁*` have different cardinalities and cannot be homeomorphic. -/
+/-- The original CH specialisation of TBE-OP-0068 follows from the ZFC refutation. -/
 theorem not_szymanskiOmegaStarHomeomorphicOmega1Star_of_ch
-    (hCH : Cardinal.continuum.{0} = ℵ₁) :
-    ¬ SzymanskiOmegaStarHomeomorphicOmega1Star := by
-  rintro ⟨e⟩
-  have hcard_omegaOne : #TopologyByExample.OmegaOne = ℵ₁ :=
-    TopologyByExample.OrdinalCardinalities.omegaOne
-  have : Infinite TopologyByExample.OmegaOne := by
-    rw [← Cardinal.aleph0_le_mk_iff, hcard_omegaOne]
-    exact Cardinal.aleph0_le_aleph 1
-  have hle_nat : #BetaNatRemainder ≤ (2 : Cardinal.{0}) ^ ℵ₁ := by
-    calc #BetaNatRemainder ≤ #(Ultrafilter ℕ) := Cardinal.mk_subtype_le _
-      _ = (2 : Cardinal.{0}) ^ (2 : Cardinal.{0}) ^ #ℕ := Cardinal.mk_ultrafilter_of_infinite
-      _ = (2 : Cardinal.{0}) ^ (2 : Cardinal.{0}) ^ ℵ₀ := by rw [Cardinal.mk_nat]
-      _ = (2 : Cardinal.{0}) ^ Cardinal.continuum.{0} := by rw [Cardinal.two_power_aleph0]
-      _ = (2 : Cardinal.{0}) ^ ℵ₁ := by rw [hCH]
-  have hrem_eq : #(BetaDiscreteRemainder TopologyByExample.OmegaOne) = #BetaNatRemainder :=
-    (Cardinal.mk_congr e.toEquiv).symm
-  have hsum : #(Ultrafilter TopologyByExample.OmegaOne) ≤
-      #(BetaDiscreteRemainder TopologyByExample.OmegaOne) + #TopologyByExample.OmegaOne := by
-    classical
-    let f : Ultrafilter TopologyByExample.OmegaOne →
-        BetaDiscreteRemainder TopologyByExample.OmegaOne ⊕ TopologyByExample.OmegaOne :=
-      fun U =>
-        if h : ∃ x : TopologyByExample.OmegaOne, U = pure x then
-          Sum.inr h.choose
-        else
-          Sum.inl ⟨U, fun x hx => h ⟨x, hx⟩⟩
-    have hfinj : Function.Injective f := by
-      intro U V hUV
-      dsimp only [f] at hUV
-      by_cases hU : ∃ x : TopologyByExample.OmegaOne, U = pure x
-      · by_cases hV : ∃ x : TopologyByExample.OmegaOne, V = pure x
-        · simp only [dite_eq_left hU, dite_eq_left hV] at hUV
-          have hch : hU.choose = hV.choose := Sum.inr.inj hUV
-          rw [hU.choose_spec, hV.choose_spec, hch]
-        · simp only [dite_eq_left hU, dite_eq_right hV] at hUV
-          exact (Sum.inr_ne_inl hUV).elim
-      · by_cases hV : ∃ x : TopologyByExample.OmegaOne, V = pure x
-        · simp only [dite_eq_right hU, dite_eq_left hV] at hUV
-          exact (Sum.inl_ne_inr hUV).elim
-        · simp only [dite_eq_right hU, dite_eq_right hV] at hUV
-          exact congrArg Subtype.val (Sum.inl.inj hUV)
-    have hle := Cardinal.mk_le_of_injective hfinj
-    simpa only [Cardinal.add_mk_eq_max', le_max_iff, Cardinal.mk_sum, Cardinal.lift_eq_id,
-        id_eq] using hle
-  have hlt : (2 : Cardinal.{0}) ^ ℵ₁ < (2 : Cardinal.{0}) ^ (2 : Cardinal.{0}) ^ ℵ₁ :=
-    Cardinal.cantor ((2 : Cardinal.{0}) ^ ℵ₁)
-  have hge : (2 : Cardinal.{0}) ^ (2 : Cardinal.{0}) ^ ℵ₁ ≤ (2 : Cardinal.{0}) ^ ℵ₁ := by
-    calc (2 : Cardinal.{0}) ^ (2 : Cardinal.{0}) ^ ℵ₁
-        = (2 : Cardinal.{0}) ^ (2 : Cardinal.{0}) ^ #TopologyByExample.OmegaOne := by
-          rw [hcard_omegaOne]
-      _ = #(Ultrafilter TopologyByExample.OmegaOne) := Cardinal.mk_ultrafilter_of_infinite.symm
-      _ ≤ #(BetaDiscreteRemainder TopologyByExample.OmegaOne) + #TopologyByExample.OmegaOne := hsum
-      _ = #BetaNatRemainder + ℵ₁ := by rw [hrem_eq, hcard_omegaOne]
-      _ ≤ (2 : Cardinal.{0}) ^ ℵ₁ + (2 : Cardinal.{0}) ^ ℵ₁ :=
-          add_le_add hle_nat (Cardinal.cantor ℵ₁).le
-      _ = (2 : Cardinal.{0}) ^ ℵ₁ := by
-          rw [Cardinal.add_eq_self]
-          exact (Cardinal.aleph0_le_aleph 1).trans (Cardinal.cantor ℵ₁).le
-  exact hlt.not_ge hge
+    (_hCH : Cardinal.continuum.{0} = ℵ₁) :
+    ¬ SzymanskiOmegaStarHomeomorphicOmega1Star :=
+  Katowice.op0068
 
 end TopologyByExample.OpenProblems.Solutions.AgySetTheoryFlagship2
 

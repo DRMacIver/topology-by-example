@@ -1,0 +1,225 @@
+combination,previous_status,witness,other_named_witnesses
+~abelian-homeomorphism-group ~coherent ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~abelian-homeomorphism-group ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~abelian-homeomorphism-group ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~abelian-homeomorphism-group ~torsion-free-homology trivial-first-homology,missing,mixed-complex-ray,moore-ray moore-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+closed-discrete-continuum ~coherent ~torsion-free-homology,missing,"sum(moore-ray, everywhere-doubled-line)",
+closed-discrete-continuum ~compact-open-homeo-group ~finitely-generated-fundamental-group,conditional witness,"sum(mixed-complex-ray, michael-line)",
+closed-discrete-continuum compact-open-homeo-group ~torsion-free-homology,missing,"sum(moore-ray, everywhere-doubled-line)",
+closed-discrete-continuum ~countable-pi-character euler-characteristic-zero,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+closed-discrete-continuum ~countable-pi-character ~finitely-generated-fundamental-group,conditional witness,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+closed-discrete-continuum ~cozero-complemented ~finitely-generated-fundamental-group,missing,"sum(mixed-complex-ray, michael-line)",
+closed-discrete-continuum ~cozero-complemented ~torsion-free-homology,missing,"sum(mixed-complex-ray, michael-line)",
+closed-discrete-continuum ~cozero-complemented ~trivial-first-homology,missing,"sum(icosahedral-ray-cross-circle, michael-line)",
+closed-discrete-continuum euler-characteristic-zero ~finitely-generated-fundamental-group,missing,"product(icosahedral-ray-cross-three-sphere, l1-supercontinuum)",
+~closed-discrete-continuum euler-characteristic-zero ~finitely-generated-fundamental-group,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+closed-discrete-continuum euler-characteristic-zero ~finitely-generated-homology,missing,"product(moore-ray-cross-three-sphere, radial-metric)",
+~closed-discrete-continuum euler-characteristic-zero ~finitely-generated-homology,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+closed-discrete-continuum euler-characteristic-zero ~pseudoradial,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+closed-discrete-continuum euler-characteristic-zero trivial-first-homology,missing,"product(moore-ray-cross-three-sphere, radial-metric)",
+closed-discrete-continuum ~finitely-generated-fundamental-group finitely-generated-homology,missing,"product(icosahedral-ray-cross-three-sphere, l1-supercontinuum)",
+~closed-discrete-continuum ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+closed-discrete-continuum ~finitely-generated-fundamental-group ~pseudoradial,conditional witness,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+closed-discrete-continuum ~finitely-generated-fundamental-group ~torsion-free-homology,missing,"sum(mixed-complex-ray, michael-line)",
+closed-discrete-continuum ~finitely-generated-fundamental-group trivial-first-homology,missing,"sum(mixed-complex-ray, michael-line)",
+~closed-discrete-continuum ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+closed-discrete-continuum ~pseudoradial ~torsion-free-homology,missing,"product(moore-ray, countable-box-product-reals)",
+closed-discrete-continuum ~torsion-free-homology trivial-first-homology,missing,"sum(mixed-complex-ray, michael-line)",
+~coherent ~compact-open-homeo-group ~finitely-generated-fundamental-group,missing,"sum(icosahedral-ray, real-layered-space)",
+~coherent compact-open-homeo-group ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~coherent ~compact-open-homeo-group ~torsion-free-homology,missing,"sum(moore-ray-cross-three-sphere, real-layered-space)",
+~coherent ~countable-dimensional ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+~coherent countable-pi-character ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~coherent ~countable-pi-character ~torsion-free-homology,missing,"product(moore-ray, sparse-gap-grid)",
+~coherent cozero-complemented ~torsion-free-homology,missing,"sum(mixed-complex-ray, sparse-gap-grid)",
+~coherent ~cozero-complemented ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+coherent euler-characteristic-zero ~finitely-generated-fundamental-group,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+~coherent euler-characteristic-zero ~finitely-generated-fundamental-group,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+coherent euler-characteristic-zero ~finitely-generated-homology,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+~coherent euler-characteristic-zero ~finitely-generated-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+~coherent euler-characteristic-zero ~pseudocompact,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+~coherent euler-characteristic-zero ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+~coherent ~euler-characteristic-zero ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~coherent euler-characteristic-zero trivial-first-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+~coherent euler-characteristic-zero ~van-douwen-d-space,missing,"product(icosahedral-ray-cross-circle, open-nat-hewitt-star)",
+coherent ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~coherent ~finitely-generated-fundamental-group finitely-generated-homology,missing,"product(icosahedral-ray, cofinite-reals)",
+~coherent ~finitely-generated-fundamental-group ~pseudoradial,missing,"product(mixed-complex-ray, noetherian-mad)",
+~coherent finitely-generated-fundamental-group ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~coherent ~finitely-generated-fundamental-group ~torsion-free-homology,missing,"sum(mixed-complex-ray, sparse-gap-grid)",
+coherent ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~coherent ~finitely-generated-fundamental-group trivial-first-homology,missing,"sum(mixed-complex-ray, sparse-gap-grid)",
+~coherent ~finitely-generated-homology ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~coherent nowhere-locally-compact ~torsion-free-homology,missing,"product(moore-ray, sparse-gap-grid)",
+~coherent ~pseudocompact ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~coherent ~pseudoradial ~torsion-free-homology,missing,"product(mixed-complex-ray, noetherian-mad)",
+~coherent t-d ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~coherent ~torsion-free-homology trivial-first-homology,missing,"sum(moore-ray, modified-fort)",
+~coherent ~torsion-free-homology van-douwen-d-space,missing,"sum(moore-ray, modified-fort)",
+~coherent ~torsion-free-homology ~van-douwen-d-space,missing,"sum(moore-ray-cross-three-sphere, real-layered-space)",
+~coherent ~torsion-free-homology ~weakly-lindelof,missing,"sum(moore-ray, doubled-cantor-tree-metric-amalgam)",
+~compact-open-homeo-group ~countable-pi-character ~finitely-generated-fundamental-group,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+~compact-open-homeo-group ~cozero-complemented ~finitely-generated-fundamental-group,missing,"sum(mixed-complex-ray, michael-line)",
+~compact-open-homeo-group ~cozero-complemented ~torsion-free-homology,missing,"sum(mixed-complex-ray, michael-line)",
+~compact-open-homeo-group ~cozero-complemented ~trivial-first-homology,missing,"sum(icosahedral-ray-cross-circle, michael-line)",
+compact-open-homeo-group euler-characteristic-zero ~finitely-generated-fundamental-group,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+~compact-open-homeo-group euler-characteristic-zero ~finitely-generated-fundamental-group,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+compact-open-homeo-group euler-characteristic-zero ~finitely-generated-homology,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+~compact-open-homeo-group euler-characteristic-zero ~finitely-generated-homology,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+~compact-open-homeo-group euler-characteristic-zero ~pseudoradial,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+~compact-open-homeo-group euler-characteristic-zero ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+~compact-open-homeo-group euler-characteristic-zero trivial-first-homology,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+compact-open-homeo-group ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~compact-open-homeo-group ~finitely-generated-fundamental-group finitely-generated-homology,missing,"sum(icosahedral-ray, real-layered-space)",
+~compact-open-homeo-group ~finitely-generated-fundamental-group ~pseudoradial,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+~compact-open-homeo-group ~finitely-generated-fundamental-group ~t-d,missing,"sum(icosahedral-ray-cross-circle, right-order-reals)",
+compact-open-homeo-group ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~compact-open-homeo-group ~finitely-generated-fundamental-group trivial-first-homology,missing,"sum(mixed-complex-ray, michael-line)",
+~compact-open-homeo-group ~pseudoradial ~torsion-free-homology,missing,"product(moore-ray, countable-box-product-reals)",
+compact-open-homeo-group ~t-d ~torsion-free-homology,missing,"sum(moore-ray, branch-tip)",
+~compact-open-homeo-group ~t-d ~torsion-free-homology,missing,"sum(moore-ray, right-order-reals-times-discrete-reals)",
+~compact-open-homeo-group ~t-d ~trivial-first-homology,missing,"sum(icosahedral-ray-cross-circle, right-order-reals)",
+~compact-open-homeo-group ~torsion-free-homology trivial-first-homology,missing,"sum(mixed-complex-ray, michael-line)",
+~compact-open-homeo-group ~torsion-free-homology ~van-douwen-d-space,missing,"sum(moore-ray-cross-three-sphere, real-layered-space)",
+countable-dimensional ~countable-pi-character ~finitely-generated-fundamental-group,missing,"sum(icosahedral-ray, fort-rows)",
+~countable-dimensional ~countable-pi-character ~torsion-free-homology,missing,"sum(moore-ray, long-ray-times-continuum-cube)",
+countable-dimensional euler-characteristic-zero ~finitely-generated-fundamental-group,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+~countable-dimensional euler-characteristic-zero ~finitely-generated-fundamental-group,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+countable-dimensional euler-characteristic-zero ~finitely-generated-homology,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+~countable-dimensional euler-characteristic-zero ~finitely-generated-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+countable-dimensional euler-characteristic-zero ~pseudoradial,missing,"product(icosahedral-ray-cross-circle, closed-extension-rigid-tree-layer)",
+~countable-dimensional euler-characteristic-zero ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+~countable-dimensional euler-characteristic-zero trivial-first-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+countable-dimensional ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~countable-dimensional ~finitely-generated-fundamental-group finitely-generated-homology,missing,"product(icosahedral-ray, cofinite-reals)",
+~countable-dimensional ~finitely-generated-fundamental-group ~t-d,missing,"sum(icosahedral-ray-cross-circle, right-order-reals)",
+countable-dimensional ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~countable-dimensional ~finitely-generated-fundamental-group trivial-first-homology,missing,"product(icosahedral-ray, cofinite-reals)",
+~countable-dimensional ~pseudoradial ~torsion-free-homology,missing,"sum(moore-ray, long-ray-times-continuum-cube)",
+~countable-dimensional ~t-d ~torsion-free-homology,missing,"sum(moore-ray, right-order-reals-times-discrete-reals)",
+~countable-dimensional ~torsion-free-homology trivial-first-homology,missing,"sum(moore-ray, long-ray-times-continuum-cube)",
+~countable-dimensional ~torsion-free-homology ~van-douwen-d-space,missing,"sum(moore-ray, long-ray-times-continuum-cube)",
+~countable-dimensional ~torsion-free-homology ~weakly-lindelof,missing,"sum(moore-ray, long-ray-times-continuum-cube)",
+~countable-homeomorphism-group ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~countable-homeomorphism-group ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~countable-pi-character ~cozero-complemented ~finitely-generated-fundamental-group,missing,"sum(icosahedral-ray, fort-rows)",
+countable-pi-character euler-characteristic-zero ~finitely-generated-fundamental-group,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+~countable-pi-character euler-characteristic-zero ~finitely-generated-fundamental-group,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+countable-pi-character euler-characteristic-zero ~finitely-generated-homology,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+~countable-pi-character euler-characteristic-zero ~finitely-generated-homology,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+countable-pi-character euler-characteristic-zero ~pseudoradial,missing,"product(icosahedral-ray-cross-circle, closed-extension-rigid-tree-layer)",
+~countable-pi-character euler-characteristic-zero ~t-d,missing,"product(mixed-complex-ray-cross-three-sphere, open-nat-indiscrete-loop-cube)",
+~countable-pi-character euler-characteristic-zero ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+~countable-pi-character euler-characteristic-zero trivial-first-homology,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+countable-pi-character ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~countable-pi-character ~finitely-generated-fundamental-group finitely-generated-homology,missing,"product(icosahedral-ray, cofinite-reals)",
+~countable-pi-character ~finitely-generated-fundamental-group pseudoradial,missing,"sum(mixed-complex-ray, sparse-gap-grid)",
+~countable-pi-character ~finitely-generated-fundamental-group ~t-d,missing,"product(mixed-complex-ray-cross-three-sphere, open-nat-indiscrete-loop-cube)",
+~countable-pi-character ~finitely-generated-fundamental-group ~torsion-free-homology,missing,"sum(mixed-complex-ray, sparse-gap-grid)",
+countable-pi-character ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~countable-pi-character ~finitely-generated-fundamental-group trivial-first-homology,missing,"sum(icosahedral-ray, fort-rows)",
+~countable-pi-character ~t-d ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, open-nat-indiscrete-loop-cube)",
+~countable-pi-character ~torsion-free-homology trivial-first-homology,missing,"product(moore-ray, sparse-gap-grid)",
+~countable-pi-character ~torsion-free-homology ~van-douwen-d-space,missing,"sum(moore-ray, long-ray-times-continuum-cube)",
+cozero-complemented euler-characteristic-zero ~finitely-generated-fundamental-group,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+~cozero-complemented euler-characteristic-zero ~finitely-generated-fundamental-group,missing,"product(mixed-complex-ray-cross-three-sphere, real-line-sierpinski-wedge)",
+~cozero-complemented ~euler-characteristic-zero ~finitely-generated-fundamental-group,missing,"sum(icosahedral-ray, fort-rows)",
+cozero-complemented euler-characteristic-zero ~finitely-generated-homology,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+~cozero-complemented euler-characteristic-zero ~finitely-generated-homology,missing,"product(mixed-complex-ray-cross-three-sphere, real-line-sierpinski-wedge)",
+~cozero-complemented euler-characteristic-zero ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, real-line-sierpinski-wedge)",
+~cozero-complemented euler-characteristic-zero trivial-first-homology,missing,"product(mixed-complex-ray-cross-three-sphere, real-line-sierpinski-wedge)",
+cozero-complemented ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~cozero-complemented ~finitely-generated-fundamental-group finitely-generated-homology,missing,"sum(icosahedral-ray, long-circle)",
+~cozero-complemented ~finitely-generated-fundamental-group ~pseudoradial,missing,"sum(icosahedral-ray, fort-rows)",
+~cozero-complemented ~finitely-generated-fundamental-group torsion-free-homology,missing,"sum(icosahedral-ray, fort-rows)",
+~cozero-complemented ~finitely-generated-fundamental-group ~torsion-free-homology,missing,"sum(mixed-complex-ray, michael-line)",
+cozero-complemented ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~cozero-complemented ~finitely-generated-fundamental-group trivial-first-homology,missing,"sum(icosahedral-ray, fort-rows)",
+~cozero-complemented ~finitely-generated-fundamental-group ~weakly-lindelof,missing,"sum(mixed-complex-ray, michael-line)",
+~cozero-complemented nowhere-locally-compact ~torsion-free-homology,missing,"product(moore-ray, countable-box-product-reals)",
+~cozero-complemented pseudoradial ~torsion-free-homology,missing,"sum(moore-ray, modified-fort)",
+~cozero-complemented ~torsion-free-homology trivial-first-homology,missing,"sum(moore-ray, modified-fort)",
+~cozero-complemented ~torsion-free-homology ~weakly-lindelof,missing,"sum(mixed-complex-ray, michael-line)",
+~cozero-complemented ~trivial-first-homology ~weakly-lindelof,missing,"sum(icosahedral-ray-cross-circle, michael-line)",
+euler-characteristic-zero finitely-generated-fundamental-group ~finitely-generated-homology,missing,moore-ray-cross-three-sphere,
+euler-characteristic-zero ~finitely-generated-fundamental-group finitely-generated-homology,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-fundamental-group nowhere-locally-compact,missing,"product(icosahedral-ray-cross-three-sphere, l1-supercontinuum)",
+euler-characteristic-zero ~finitely-generated-fundamental-group ~pseudocompact,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-fundamental-group pseudoradial,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-fundamental-group ~pseudoradial,missing,"product(icosahedral-ray-cross-circle, finite-support-scott)",
+euler-characteristic-zero ~finitely-generated-fundamental-group t-d,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-fundamental-group ~t-d,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+euler-characteristic-zero ~finitely-generated-fundamental-group torsion-free-homology,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-fundamental-group trivial-first-homology,missing,icosahedral-ray-cross-three-sphere,mixed-complex-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-fundamental-group van-douwen-d-space,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-fundamental-group ~van-douwen-d-space,missing,"product(icosahedral-ray-cross-circle, open-nat-hewitt-star)",
+euler-characteristic-zero ~finitely-generated-fundamental-group weakly-lindelof,missing,icosahedral-ray-cross-circle,icosahedral-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-fundamental-group ~weakly-lindelof,missing,"product(icosahedral-ray-cross-three-sphere, l1-supercontinuum)",
+euler-characteristic-zero ~finitely-generated-homology nowhere-locally-compact,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+euler-characteristic-zero ~finitely-generated-homology ~pseudocompact,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-homology pseudoradial,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-homology ~pseudoradial,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+euler-characteristic-zero ~finitely-generated-homology t-d,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-homology ~t-d,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+euler-characteristic-zero ~finitely-generated-homology trivial-first-homology,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-homology van-douwen-d-space,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-homology ~van-douwen-d-space,missing,"product(mixed-complex-ray-cross-three-sphere, open-nat-indiscrete-loop-cube)",
+euler-characteristic-zero ~finitely-generated-homology weakly-lindelof,missing,mixed-complex-ray-cross-three-sphere,moore-ray-cross-three-sphere
+euler-characteristic-zero ~finitely-generated-homology ~weakly-lindelof,missing,"product(moore-ray-cross-three-sphere, radial-metric)",
+euler-characteristic-zero ~pseudocompact ~t-d,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+euler-characteristic-zero ~pseudocompact trivial-first-homology,missing,icosahedral-ray-cross-three-sphere,moore-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+euler-characteristic-zero ~pseudocompact ~van-douwen-d-space,missing,"product(icosahedral-ray-cross-circle, open-nat-hewitt-star)",
+euler-characteristic-zero ~pseudoradial ~t-d,missing,"product(icosahedral-ray-cross-circle, finite-support-scott)",
+euler-characteristic-zero ~pseudoradial ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+euler-characteristic-zero ~pseudoradial trivial-first-homology,missing,"product(mixed-complex-ray-cross-three-sphere, reals-continuum-power)",
+euler-characteristic-zero ~t-d ~torsion-free-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+euler-characteristic-zero ~t-d trivial-first-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+euler-characteristic-zero ~torsion-free-homology ~van-douwen-d-space,missing,"product(mixed-complex-ray-cross-three-sphere, open-nat-indiscrete-loop-cube)",
+~euler-characteristic-zero ~torsion-free-homology ~van-douwen-d-space,missing,"sum(moore-ray-cross-three-sphere, real-layered-space)",
+euler-characteristic-zero trivial-first-homology ~van-douwen-d-space,missing,"product(mixed-complex-ray-cross-three-sphere, open-nat-indiscrete-loop-cube)",
+euler-characteristic-zero trivial-first-homology ~weakly-lindelof,missing,"product(moore-ray-cross-three-sphere, radial-metric)",
+~finitely-generated-fundamental-group finitely-generated-homology nowhere-locally-compact,missing,"product(icosahedral-ray-cross-three-sphere, l1-supercontinuum)",
+~finitely-generated-fundamental-group finitely-generated-homology ~nowhere-locally-compact,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~finitely-generated-fundamental-group finitely-generated-homology ~pseudocompact,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~finitely-generated-fundamental-group finitely-generated-homology pseudoradial,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~finitely-generated-fundamental-group finitely-generated-homology ~pseudoradial,missing,"product(icosahedral-ray-cross-circle, finite-support-scott)",
+~finitely-generated-fundamental-group finitely-generated-homology t-d,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~finitely-generated-fundamental-group finitely-generated-homology ~t-d,missing,"sum(icosahedral-ray-cross-circle, right-order-reals)",
+~finitely-generated-fundamental-group finitely-generated-homology ~torsion-free-homology,missing,"sum(icosahedral-ray, rp3-stick)",
+~finitely-generated-fundamental-group finitely-generated-homology ~torsion-homeomorphism-group,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~finitely-generated-fundamental-group finitely-generated-homology ~trivial-first-homology,missing,icosahedral-ray-cross-circle,
+~finitely-generated-fundamental-group ~finitely-generated-homology trivial-first-homology,missing,mixed-complex-ray,mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group finitely-generated-homology van-douwen-d-space,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~finitely-generated-fundamental-group finitely-generated-homology ~van-douwen-d-space,missing,"sum(icosahedral-ray, real-layered-space)",
+~finitely-generated-fundamental-group finitely-generated-homology weakly-lindelof,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere icosahedral-ray-cross-circle
+~finitely-generated-fundamental-group finitely-generated-homology ~weakly-lindelof,missing,"product(icosahedral-ray-cross-three-sphere, l1-supercontinuum)",
+~finitely-generated-fundamental-group nowhere-locally-compact trivial-first-homology,missing,"product(icosahedral-ray-cross-three-sphere, l1-supercontinuum)",
+~finitely-generated-fundamental-group ~nowhere-locally-compact trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group ~pseudocompact trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group ~pseudoradial ~t-d,missing,"product(icosahedral-ray-cross-circle, finite-support-scott)",
+~finitely-generated-fundamental-group ~pseudoradial ~torsion-free-homology,missing,"product(mixed-complex-ray, noetherian-mad)",
+~finitely-generated-fundamental-group pseudoradial trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group ~pseudoradial trivial-first-homology,missing,"sum(icosahedral-ray, fort-rows)",
+~finitely-generated-fundamental-group t-d trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group ~t-d trivial-first-homology,missing,"product(mixed-complex-ray-cross-three-sphere, chen-dcpo)",
+~finitely-generated-fundamental-group ~torsion-free-homology trivial-first-homology,missing,mixed-complex-ray,mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group ~torsion-free-homology ~van-douwen-d-space,missing,"product(mixed-complex-ray-cross-three-sphere, open-nat-indiscrete-loop-cube)",
+~finitely-generated-fundamental-group ~torsion-free-homology ~weakly-lindelof,missing,"sum(mixed-complex-ray, michael-line)",
+~finitely-generated-fundamental-group ~torsion-homeomorphism-group trivial-first-homology,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group trivial-first-homology van-douwen-d-space,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group trivial-first-homology ~van-douwen-d-space,missing,"sum(icosahedral-ray, real-layered-space)",
+~finitely-generated-fundamental-group trivial-first-homology weakly-lindelof,missing,icosahedral-ray,icosahedral-ray-cross-three-sphere mixed-complex-ray mixed-complex-ray-cross-three-sphere
+~finitely-generated-fundamental-group trivial-first-homology ~weakly-lindelof,missing,"sum(mixed-complex-ray, michael-line)",
+nowhere-locally-compact ~pseudoradial ~torsion-free-homology,missing,"product(moore-ray, countable-box-product-reals)",
+nowhere-locally-compact ~torsion-free-homology trivial-first-homology,missing,"product(moore-ray, sparse-gap-grid)",
+nowhere-locally-compact ~torsion-free-homology ~van-douwen-d-space,missing,"product(moore-ray, gap-grid-times-l1)",
+~pseudocompact ~torsion-free-homology trivial-first-homology,missing,mixed-complex-ray,moore-ray moore-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+~pseudoradial ~t-d ~torsion-free-homology,missing,"sum(moore-ray, finite-support-scott)",
+~pseudoradial ~t-d ~trivial-first-homology,missing,"product(icosahedral-ray-cross-circle, finite-support-scott)",
+~pseudoradial ~torsion-free-homology trivial-first-homology,missing,"sum(moore-ray, finite-support-scott)",
+~pseudoradial ~torsion-free-homology ~weakly-lindelof,missing,"sum(moore-ray, long-ray-times-continuum-cube)",
+~t-d ~torsion-free-homology trivial-first-homology,missing,"sum(moore-ray, branch-tip)",
+~t-d ~torsion-free-homology ~weakly-lindelof,missing,"sum(moore-ray, right-order-reals-times-discrete-reals)",
+~torsion-free-homology ~torsion-homeomorphism-group trivial-first-homology,missing,mixed-complex-ray,moore-ray moore-ray-cross-three-sphere mixed-complex-ray-cross-three-sphere
+~torsion-free-homology trivial-first-homology ~van-douwen-d-space,missing,"product(moore-ray, gap-grid-times-l1)",
+~torsion-free-homology trivial-first-homology ~weakly-lindelof,missing,"sum(mixed-complex-ray, michael-line)",

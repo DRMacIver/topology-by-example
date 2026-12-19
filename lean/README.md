@@ -1372,6 +1372,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
   simplified Arens square and compact-complement real line.
 - `TopologyByExample/Theorems/SquareConeArcs.lean` and `SineCurveArcs.lean`:
   global arcs in the two squares, extended sine curve and Warsaw circle.
+- `TopologyByExample/Theorems/CwManifold.lean` supplies a fixed-dimensional
+  manifold structure for compact homogeneous CW complexes. The companion
+  modules ending in `Classes` and `Orientation` prove top homology nonvanishing
+  modulo two and, when first integral homology vanishes, over every field.
+  `CwManifoldMonodromy` supplies the section theorem for abelian coverings.
+  `CwManifoldAcyclic` and `CwManifoldRational` give the acyclicity obstructions.
 - `TopologyByExample/Theorems/CountableRemainderMetacompact.lean`,
   `DeletedRadiusMetacompact.lean` and `DeletedDiameterMetacompact.lean`: point-finite
   refinements with countable or closed discrete remainders in modified planes.
@@ -1381,8 +1387,18 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/UltrafilterCardinalities.lean` and
   `FanCardinality.lean`: exact cardinalities of ultrafilter spaces and the
   punctured Knaster–Kuratowski fan.
+- `TopologyByExample/Theorems/GraphApproxLimit.lean` and
+  `GraphApproxTransfer.lean` give uniform approximation through late
+  stages of inverse sequences and transfer fibre bounds to the limit.
+  The companion modules culminating in `GraphApproxParity.lean` and
+  `GraphApproxCollision.lean` pass from open star covers to marked walks,
+  recover vertex marks and bound the fibres of maps from a four-od into a triod.
 - `TopologyByExample/Theorems/TowerCardinalityCases.lean`: tower-sized spaces
   and conditional comparisons with the continuum.
+- `TopologyByExample/Theorems/MarkovFree.lean` and its companions
+  `MarkovFreeSeparation.lean` and `MarkovFreeGenerators.lean` prove the Markov
+  universal properties on Tychonoff spaces, with closed generator embeddings
+  and compact word stages for compact spaces.
 - `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
   a power set of real numbers indexing its origins.
 
@@ -2047,6 +2063,23 @@ not asserted by these modules.
 
 ### Cover selections and cardinal characteristics
 
+`Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
+when every finite power is Lindelöf. `Theorems/CpTightness.lean` applies this
+criterion to countable tightness of spaces of continuous functions with
+pointwise convergence. The forward transfer allows any metrizable target.
+The converse uses a nonconstant path in a T₁ target and complete regularity
+of the domain. `Theorems/CpOrdinalRestriction.lean` uses the real case to
+distinguish the pointwise function spaces on the open and closed ordinal
+intervals at ω₁, despite the continuous bijection given by restriction.
+
+`Theorems/CpCountability.lean` and `CpSeparable.lean` treat countable
+networks, local bases, separability, and pullback along injections and
+quotient maps. `CpInterpolation.lean` prescribes values on a finite set.
+`CpTransfers.lean` applies this to category and also treats pointwise group
+operations, contractions and full products on discrete domains.
+`CpOrdinalLinear.lean` proves linearity of pullback and shows that extension
+to the terminal ordinal is discontinuous.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
@@ -2405,6 +2438,12 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   bouquets and product-collar bouquets are Hausdorff, regular or completely regular when the base
   and the fibre are; over an infinite fibre the shared ports of a port bouquet are not first
   countable.
+- `Theorems/CdhPairsStabilizers.lean` shows that each connected subset of the complement
+  of a finite set lies in a single orbit of its pointwise stabiliser in a separable
+  perfect T₁ countable dense homogeneous space. `Theorems/CdhPairs.lean` deduces
+  transitivity on ordered pairs of distinct points in the compact connected separable
+  and the connected locally connected Polish cases. `Theorems/CdhPairsComponents.lean`
+  extends swaps across open components and is also used in `LeafBundle029.lean`.
 - `TopologyByExample/Theorems/SeparableCdhOrbits.lean`: every homeomorphism orbit of a separable
   countable dense homogeneous space is open, so a preconnected one is homogeneous. The
   countable-tightness version in `TightCdhOrbits.lean` is now its corollary.
@@ -2512,3 +2551,27 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Theorems/PseudoArcExtensionSwaps.lean` and `Theorems/PseudoArcExtensionPower.lean`: the swap
   and countable-power fixed-point arguments of the pseudo-arc solutions, moved from
   `OpenProblems/Resolved/` into the main library.
+
+## Compact groups
+
+`Theorems/CompactCharacterDuality` realises characters of the discrete dual
+of a compact Hausdorff abelian group by evaluation. The other
+`CompactCharacter` modules construct one-parameter subgroups distinguished
+by finite-dimensional unitary representations. In particular, every closed
+subgroup with a nontrivial identity component contains an arc through the
+identity. The three `CompactCube` modules use nested compact cosets to
+embed the Hilbert cube in every infinite-dimensional first-countable
+compact Hausdorff group.
+
+## Rays with repeated attachments
+
+`Spaces/AttachedRays` specialises the construction in `Spaces/AttachedRay/` to
+the acyclic binary icosahedral complex, the suspended real projective plane,
+and a wedge of both kinds of complex. The basepoint is a zero-cell. The
+construction includes the ray itself as well as the attached copies. The
+modules give a CW structure, dimension bounds, homeomorphisms supported on
+an edge, compact-stage induction and obstructions to finite generation.
+`Theorems/CompactVanishing` tests vanishing of singular homology and simple
+connectivity on subspaces containing arbitrary compact sets.
+`Theorems/SphereProductHomology` uses the sphere splitting to transfer finite
+generation and compute Euler characteristics without a compactness assumption.

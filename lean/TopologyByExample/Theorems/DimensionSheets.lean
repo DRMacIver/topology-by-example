@@ -58,20 +58,36 @@ private theorem coefficient (H : Subgroup Γ) :
 variable {X E : Type*} [TopologicalSpace X] [TopologicalSpace E] [MulAction Γ E]
   {p : E → X}
 
-/-- The inverse image of a compact closed subset of a space of dimension at most `n`
-has a finite cover of order at most `n+1` by invariant open sets. Each has equivariant
-subgroup labels constant on its preconnected subsets. -/
-theorem sheets {n : ℕ} (hd : CoveringDimLe X n) (hp : IsQuotientCoveringMap p Γ)
-    (H : Subgroup Γ) {K : Set X} (hk : IsCompact K) (hc : IsClosed K) :
-    ∃ (m : ℕ) (U : Fin m → Set E) (a : Fin m → E → H),
-      (∀ i, IsOpen (U i)) ∧ (∀ x, p x ∈ K → ∃ i, x ∈ U i) ∧
-      (∀ x, {i | x ∈ U i}.ncard ≤ n + 1) ∧
-      (∀ i (h : H) x, h • x ∈ U i ↔ x ∈ U i) ∧
-      (∀ i (h : H) x, x ∈ U i → a i (h • x) = h * a i x) ∧
-      (∀ i (S : Set E), IsPreconnected S → S ⊆ U i → ∀ x ∈ S, ∀ y ∈ S, a i x = a i y) := by
+/-- A continuous invariant map with locally constant equivariant labels over
+neighbourhoods of all points in the target. The map need not be open or
+surjective, as when projecting a cover of a path component to the whole space. -/
+structure LocalLabels (p : E → X) (Γ : Type*) [Group Γ] [MulAction Γ E] : Prop where
+  /-- Projection to the target is continuous. -/
+  continuous : Continuous p
+  /-- Translates have the same projection. -/
+  map_smul : ∀ (g : Γ) (e : E), p (g • e) = p e
+  /-- A local label distinguishes the translates of each point. -/
+  coords : ∀ x : X, ∃ (V : Set X) (c : E → Γ), IsOpen V ∧ x ∈ V ∧
+    (∀ e, p e ∈ V → ∀ᶠ d in 𝓝 e, c d = c e) ∧
+    ∀ e, p e ∈ V → ∀ g : Γ, c (g • e) = g * c e
+
+/-- A quotient covering has local labels from the sheets of the covering. -/
+theorem LocalLabels.of_cover (hp : IsQuotientCoveringMap p Γ) : LocalLabels p Γ :=
+  ⟨hp.continuous, fun g _ ↦ hp.map_smul g, CWComplexes.CoverComparison.coords hp⟩
+
+/-- Each open neighbourhood assignment admits a finite open refinement
+covering `K`, of order at most `n+1` throughout the ambient space. -/
+def BoundedRefinements (K : Set X) (n : ℕ) : Prop :=
+  ∀ W : X → Set X, (∀ x, IsOpen (W x)) → (∀ x, x ∈ W x) →
+    ∃ (m : ℕ) (T : Fin m → Set X) (r : Fin m → X),
+      (∀ i, IsOpen (T i)) ∧ (∀ i, T i ⊆ W (r i)) ∧
+      (∀ x ∈ K, ∃ i, x ∈ T i) ∧ ∀ x, {i | x ∈ T i}.ncard ≤ n + 1
+
+/-- Add the complement of the compact closed set before shrinking the cover. -/
+theorem boundedRefinements_of_closed {n : ℕ} (hd : CoveringDimLe X n)
+    {K : Set X} (hk : IsCompact K) (hc : IsClosed K) : BoundedRefinements K n := by
   classical
-  obtain ⟨q, hq⟩ := coefficient H
-  choose W c ho hw hl he using CWComplexes.CoverComparison.coords hp
+  intro W ho hw
   obtain ⟨s, hs⟩ := hk.elim_finite_subcover W ho fun x _ ↦ mem_iUnion.mpr ⟨x, hw x⟩
   let m := Fintype.card s
   let e : Fin m ≃ s := (Fintype.equivFin _).symm
@@ -85,18 +101,34 @@ theorem sheets {n : ℕ} (hd : CoveringDimLe X n) (hp : IsQuotientCoveringMap p 
       exact mem_iUnion.mpr ⟨i.succ, show x ∈ W (e i) by rw [hi]; exact hxy⟩
     exact mem_iUnion.mpr ⟨0, hx⟩
   obtain ⟨T, ht, hsub, hfull, hord⟩ := hd _ V hV hcov
-  let U (i : Fin m) := p ⁻¹' T i.succ
-  have hw' (i : Fin m) {x : E} (hx : x ∈ U i) : p x ∈ W (e i) := hsub i.succ hx
-  refine ⟨m, U, fun i ↦ q ∘ c (e i), fun i ↦ (ht i.succ).preimage hp.continuous,
-    ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨m, fun i ↦ T i.succ, fun i ↦ e i, fun i ↦ ht i.succ, fun i ↦ hsub i.succ, ?_, ?_⟩
   · intro x hx
-    obtain ⟨j, hj⟩ := iUnion_eq_univ_iff.mp hfull (p x)
+    obtain ⟨j, hj⟩ := iUnion_eq_univ_iff.mp hfull x
     exact Fin.cases (fun h ↦ (hsub 0 h hx).elim) (fun i hi ↦ ⟨i, hi⟩) j hj
   · intro x
-    refine le_trans ?_ (hord (p x))
+    refine le_trans ?_ (hord x)
     exact ncard_le_ncard_of_injOn Fin.succ (fun _ hi ↦ hi) (Fin.succ_injective m).injOn
+
+/-- Lift a bounded refinement to invariant opens with locally constant
+equivariant subgroup labels. -/
+theorem sheets_of_refinements {n : ℕ} (hp : LocalLabels p Γ)
+    (H : Subgroup Γ) {K : Set X} (href : BoundedRefinements K n) :
+    ∃ (m : ℕ) (U : Fin m → Set E) (a : Fin m → E → H),
+      (∀ i, IsOpen (U i)) ∧ (∀ x, p x ∈ K → ∃ i, x ∈ U i) ∧
+      (∀ x, {i | x ∈ U i}.ncard ≤ n + 1) ∧
+      (∀ i (h : H) x, h • x ∈ U i ↔ x ∈ U i) ∧
+      (∀ i (h : H) x, x ∈ U i → a i (h • x) = h * a i x) ∧
+      (∀ i (S : Set E), IsPreconnected S → S ⊆ U i → ∀ x ∈ S, ∀ y ∈ S, a i x = a i y) := by
+  classical
+  obtain ⟨q, hq⟩ := coefficient H
+  choose W c ho hw hl he using hp.coords
+  obtain ⟨m, T, e, ht, hsub, hfull, hord⟩ := href W ho hw
+  let U (i : Fin m) := p ⁻¹' T i
+  have hw' (i : Fin m) {x : E} (hx : x ∈ U i) : p x ∈ W (e i) := hsub i hx
+  refine ⟨m, U, fun i ↦ q ∘ c (e i), fun i ↦ (ht i).preimage hp.continuous,
+    fun x hx ↦ hfull (p x) hx, fun x ↦ hord (p x), ?_, ?_, ?_⟩
   · intro i h x
-    change p (h.val • x) ∈ T i.succ ↔ p x ∈ T i.succ
+    change p (h.val • x) ∈ T i ↔ p x ∈ T i
     rw [hp.map_smul]
   · intro i h x hx
     change q (c (e i) (h.val • x)) = h * q (c (e i) x)
@@ -108,6 +140,19 @@ theorem sheets {n : ℕ} (hd : CoveringDimLe X n) (hp : IsQuotientCoveringMap p 
       exact fun z ↦ continuous_subtypeVal.continuousAt.eventually
         (hl _ _ (hw' i (hSU z.property)))
     exact congrArg q (hconst.apply_eq_of_preconnectedSpace ⟨x, hx⟩ ⟨y, hy⟩)
+
+/-- The inverse image of a compact closed subset of a space of dimension at most `n`
+has a finite cover of order at most `n+1` by invariant open sets. Each has equivariant
+subgroup labels constant on its preconnected subsets. -/
+theorem sheets {n : ℕ} (hd : CoveringDimLe X n) (hp : LocalLabels p Γ)
+    (H : Subgroup Γ) {K : Set X} (hk : IsCompact K) (hc : IsClosed K) :
+    ∃ (m : ℕ) (U : Fin m → Set E) (a : Fin m → E → H),
+      (∀ i, IsOpen (U i)) ∧ (∀ x, p x ∈ K → ∃ i, x ∈ U i) ∧
+      (∀ x, {i | x ∈ U i}.ncard ≤ n + 1) ∧
+      (∀ i (h : H) x, h • x ∈ U i ↔ x ∈ U i) ∧
+      (∀ i (h : H) x, x ∈ U i → a i (h • x) = h * a i x) ∧
+      (∀ i (S : Set E), IsPreconnected S → S ⊆ U i → ∀ x ∈ S, ∀ y ∈ S, a i x = a i y) :=
+  sheets_of_refinements hp H (boundedRefinements_of_closed hd hk hc)
 
 end TopologyByExample.CoverSheetColour
 
@@ -228,7 +273,7 @@ theorem compact_simplex_closure (hs : OrbitIntervals.SeparatesClosedPoints X)
 
 /-- A single finite invariant family covers all support simplices through degree
 `n+1` and has order at most `n+1` everywhere in the covering space. -/
-theorem support_cover (hd : CoveringDimLe X n) (hp : IsQuotientCoveringMap p Γ)
+theorem support_cover (hd : CoveringDimLe X n) (hp : CoverSheetColour.LocalLabels p Γ)
     (H : Subgroup Γ)
     (hc : ∀ j : ℕ, ∀ s : SheetCover.Simplex X j, IsCompact (closure (range s)))
     (z : ∀ j, ConcreteChain ℤ E j) :
