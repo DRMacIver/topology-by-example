@@ -1549,6 +1549,16 @@ arc connectedness of indiscrete locally arc-connected spaces.
   - `TopologyByExample/Spaces/AbelianOrderBases.lean` and `TorsionOrderBases.lean` give
     four complexes of Euler characteristic one with infinite fundamental groups.
     `InfiniteSphereProducts.lean` modifies their products with the two-sphere.
+  - `TopologyByExample/Spaces/OrderOctahedron.lean`, `HigmanCocycle.lean` and
+    `HigmanObstruction.lean` detect a lifted sphere in the universal cover of the
+    84-vertex complex. `HigmanCylinder.lean` adds a prism and an oscillating cylinder.
+  - The four-block construction in `TopologyByExample/Spaces/HigmanAspherical.lean`
+    gives the aspherical 161-point model. `HigmanDismantling.lean` reduces the
+    homology calculation to a 97-point core. `HigmanAsphericalRealization.lean` and
+    `HigmanAsphericalCylinder.lean` realise the last two acyclic CW profiles.
+  - `TopologyByExample/Spaces/KleinOrder.lean` and `KleinCircleOrder.lean` construct
+    an aspherical complex with torsion in homology and Euler characteristic −1.
+    `ThetaTwins.lean` and `KleinTheta.lean` use a theta graph symmetry on its product.
   - `TopologyByExample/Spaces/HSpaceTransferGadgets.lean`: `ΣℝP² × S³` and `S¹ × ΣℝP² × S²`.
   - `TopologyByExample/Spaces/SuspendedWedgeGadgets.lean`: `(K ∨ K) ∨ ΣℝP²`, alone and times
     `ℂP²`, `S²` and `S³`.
@@ -2166,6 +2176,13 @@ of the domain. `Theorems/CpOrdinalRestriction.lean` uses the real case to
 distinguish the pointwise function spaces on the open and closed ordinal
 intervals at ω₁, despite the continuous bijection given by restriction.
 
+The clopen image in `Theorems/CpClopen.lean` identifies points on which
+every clopen indicator agrees. `CpClopenDensity`, `CpClopenCountability`,
+`CpClopenSeparable` and `CpClopenConnected` give interpolation, countability
+and compactness tests, including the two constant Boolean functions on the
+interval. `CpSigmaCompact` uses Baire category in the uniform norm to test
+σ-compactness of real and interval-valued pointwise function spaces.
+
 `Theorems/CpCountability.lean` and `CpSeparable.lean` treat countable
 networks, local bases, separability, and pullback along injections and
 quotient maps. `CpInterpolation.lean` prescribes values on a finite set.
@@ -2175,7 +2192,10 @@ operations, contractions and full products on discrete domains.
 to the terminal ordinal is discontinuous.
 
 `Theorems/GammaSelection.lean` gives the indexed selection theorem used by
-`CpGamma.lean` in the Gerlits–Nagy characterisation. For compact Hausdorff
+`CpGamma.lean` in the Gerlits–Nagy characterisation. `GerlitsNagyDelta.lean`
+proves that the liminf property passes to continuous images and implies
+ω-Lindelöfness. It reduces the γ question to separable metrizable images
+using a countable family of continuous functions. For compact Hausdorff
 domains, `CpCompact.lean` characterises both sequentiality and the
 Fréchet–Urysohn property by scatteredness. The proof uses scattered images
 and countable joint evaluations in one direction, a dyadic system and the

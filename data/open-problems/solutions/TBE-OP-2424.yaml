@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2424
+resolution: equivalent
+equivalent_to: TBE-OP-1524
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op2424_iff_op1524"
+points: 60
+notes: >-
+  Perfect maps are surjective in both formulations. The paracompact p-space
+  hypothesis gives the separation assumption of the Markov universal property.
