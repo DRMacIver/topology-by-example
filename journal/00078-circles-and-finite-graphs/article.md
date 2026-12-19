@@ -1,6 +1,6 @@
-Mark a point on a circle drawn in a space. The next circle may
+Draw a circle in a space by a continuous injection and mark one point of its image. The next circle may
 cross the first, or share much of it. All we ask is that it miss the
-mark. Mark the second circle too, and keep going. When does each new
+mark. Mark the second circle too, and insist that each further circle miss all earlier marks. When does each new
 circle contribute a genuinely independent homology class?
 
 There is a reason to be careful about this question. A relation among
@@ -24,7 +24,7 @@ coefficient, wind once near its mark, and keep the later circles still.
 The resulting map to the circle extends over the compact space. It
 detects the chosen coefficient, contradicting the relation.
 
-The order can be arbitrary, since we need it only on a finite list
+Any linear order satisfying the mark condition works, since we need it only on a finite list
 at a time. In particular we can run it backwards on the natural numbers.
 Now each circle needs a point missed by its **predecessors**. This is
 just what one gets by building a graph.
@@ -35,7 +35,7 @@ Assume in addition that the space is connected and locally path connected,
 has at least two points and has no cut point. Begin with an injective
 path. As long as the part already drawn misses a point, we can attach a
 further simple path between two distinct points of the drawing, with
-its interior outside. The new path completes a circle with the required
+its interior outside. The new path completes an injective circle map with the required
 mark. The construction makes no reference to coefficients.
 
 Finite rank of first homology over a single nonzero commutative ring

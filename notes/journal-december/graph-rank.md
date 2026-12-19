@@ -13,7 +13,7 @@ marks are missed by all earlier images.
 
 Suppose the space is connected, locally path connected, nondegenerate
 and has no cut point. If it is not a finite graph, no finite union of
-simple paths can exhaust the space, by the separation and realisation
+simple paths meeting only at common endpoints can exhaust the space, by the separation and realisation
 lemmas. Take a simple path joining distinct points. Whenever a
 nondegenerate path connected finite union has been constructed, the
 ear lemma extends it to another such union and supplies an injective
@@ -59,7 +59,9 @@ numbers, graph-like continua and first homology. Also searched for
 cut points and finite graphs while drafting. Reviewed the record and
 Žiga Virk's review of Eda (Zbl 1335.55005, DOI 10.4064/fm232-2-1)
 for the comparison of the two integral homology possibilities.
-No priority assertion. The two compact tests are in 76. The paper
+The reviewer also verified Sørensen and Thiel, arXiv:1101.1856v2,
+Theorem 4.12 on the core of a one-dimensional Peano continuum, and
+Lemma 4.14 on attachments. No priority assertion. The two compact tests are in 76. The paper
 proves the facts it needs about them.
 
 The graph work in 2a25f08e9 and the curve and separation modules
@@ -88,8 +90,8 @@ arguments, the essay and summaries use 3.1, 4.3 and the proof of 1.1.
   and PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
   in PolishSpacesCompactDim specialised to compact Hausdorff K.
 * Lemma 2.2 uses PolishSpaces.circle_extension in PeanoRecognition
-  and pinch in PeanoRecognitionPinch, followed by the closed-union
-  extension in CurveRankAbelian's equal_of_commute.
+  and pinch in PeanoRecognitionPinch. See supported_degree in
+  PeanoRecognitionFundamental for the extension over a closed union.
 * Theorem 3.1 is CurveRank.independent_circles via restriction to
   finite subsets, independent in CurveRankEuler, CompactCircleLocal's
   compact_relation and independent_marked and the corresponding
@@ -113,7 +115,11 @@ arguments, the essay and summaries use 3.1, 4.3 and the proof of 1.1.
 All 34 manifest names occur in the export of the compiled modules.
 GraphHomology passed its targeted build and lint. The first
 typesetting pass produced five pages without box warnings or
-unresolved references. Independent review and integration checks
-are recorded separately.
+unresolved references. The independent review checked all 34 types,
+the four pages, sources and all five PDF pages. We qualified the
+index summary and the marking rule, described subdivision on the
+sequence page and followed the precise two retractions used in
+CurveRankAbelian.obstruction. The literature comparison now also
+covers the core criterion cited above.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

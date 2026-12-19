@@ -23,9 +23,10 @@ independent in $H_1(X;R)$.
 
 ## Proof
 
-Start with a simple path between two different points. Maintain a
-path connected finite union $P_n$ of simple paths meeting only at
-common endpoints. If it fills $X$, the
+Start with an injective path between two different points. Maintain a
+path connected finite union $P_n$ of injective paths meeting only at
+common endpoints. Subdivision makes any prescribed finite set in
+$P_n$ into endpoints. If it fills $X$, the
 [separation and gluing argument](finite-graph-recognition.md) makes
 $X$ a finite graph. Otherwise the [arc extension](finite-graph-arc-extension.md)
 gives a larger such union $P_{n+1}$ containing the image of an injective
