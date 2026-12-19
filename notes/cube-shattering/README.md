@@ -344,6 +344,54 @@ by the original theory.
 | Union of the original maxima | 66,801,245,557,358,592 | 50,734,359,166,058,496 | 24.05% |
 | Full profiles before operator reductions | 31,932,806,390,334,081,940 | 26,357,376,833,463,445,696 | 17.46% |
 
+## Relative compactness, strategies and paths
+
+At `0bd37990c`, [the saved cube](cube-0bd37990c.json) has **no realisable
+completion**. Its fixed properties include paracompactness, hereditary
+Lindelöfness and a winning strategy for the second player in the Menger
+game. Together these [imply σ-compactness](../../content/theorems/strategically-menger-paracompact-hereditarily-lindelof-implies-sigma-compact.md),
+which the cube fixes false. This happens on 540 of the 153,680 maxima.
+
+After a finite history, intersect the closures of the unions of the
+strategy's possible next responses. This intersection is compact.
+Given an open cover of it, add its complement and take a locally finite
+open refinement. Present the strategy with all open sets meeting only
+finitely many members of the refinement. Every refinement member
+meeting the intersection meets the response, so only finitely many
+do. Hereditary Lindelöfness lets us keep countably many moves at
+each history without changing the intersection. The resulting countable
+tree gives a compact cover, since a point missed by all these compact
+sets could be avoided throughout a play.
+
+The [30 implications](relative-compactness.txt) also use locally finite
+refinements to obtain compact closures, distinguish closed points
+using collectionwise Hausdorffness, and give sufficient conditions for
+regularity, quasi-sobriety and H-space structures. For injective paths
+it suffices to have a symmetric relation with closed sections that is
+closed along pairs of paths, relates comparable points and supplies a
+common specialisation. The two applications use the
+[closure of the diagonal](../../content/theorems/t0-submetacompact-collectionwise-hausdorff-connected-locally-injectively-path-connected-implies-injectively-path-connected.md)
+and [topological indistinguishability](../../content/theorems/r0-coherent-well-filtered-connected-locally-injectively-path-connected-implies-injectively-path-connected.md).
+
+Every old maximum loses assignments, and **64,520** lose at least half.
+The new maximum dimension is **41**, with **378,972** distinct cubes.
+The table below groups the old cubes by the largest subcube they retain.
+
+| Largest surviving dimension | None | 38 | 39 | 40 | 41 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Old cubes | 540 | 640 | 44,240 | 70,880 | 37,380 |
+
+Each implication excludes a profile of the old theory. Of the 30,
+28 are still needed in the presence of all the others. The two
+overlaps are the paracompact weakly locally compact case of the
+compact closure argument and the $G_\delta$ variant of the strategy
+argument.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 29,951,096,172,576,768 | 16,020,549,666,865,152 | 46.51% |
+| Full profiles before operator reductions | 26,357,376,833,463,445,696 | 19,556,704,724,427,527,952 | 25.80% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -358,6 +406,7 @@ uv run python notes/cube-shattering/search.py --elementary --census
 uv run python notes/cube-shattering/search.py --shatter-44 --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/scott-and-orbits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/coherence-and-cuts.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/relative-compactness.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -391,6 +440,10 @@ fingerprint is
 The coherence and cut points comparison uses the 19,881-clause theory
 and baseline fingerprint
 `82b86b2c9d703489fe6d30b67a7b33c9d7751983c5cc05a1d95b6886ba5b631a`.
+
+The relative compactness comparison uses the 19,911-clause theory
+and baseline fingerprint
+`863dd415ad2cd8f6b9ac39f377cc200b76ffa94b9c8315a619ed8d92366ebe3e`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological

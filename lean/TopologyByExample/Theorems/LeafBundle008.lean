@@ -1832,8 +1832,8 @@ without assuming any lower separation axiom (`T₀`, `T₁`, `T₂`, or regulari
 * `TopologyByExample.injectivelyPathConnectedSpace_of_normal_preconnected_locally`:
   every normal, connected, locally arc-connected space is arc connected.
 
-Codex (OpenAI's AI model) generalised the splicing proof to a closed relation
-of intersecting point closures under the direction of David R. MacIver.
+Codex (OpenAI's AI model) generalised the splicing proof to relations closed
+along paths under the direction of David R. MacIver.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -1902,23 +1902,43 @@ private theorem isClosed_closureInter_of_normal [NormalSpace X] :
     rw [hf1 (subset_closure rfl)]
     norm_num
 
-variable (hR : IsClosed {q : X × X | (closure {q.1} ∩ closure {q.2}).Nonempty})
+/-- Conditions on a relation under which injective paths can be spliced.
+Closed sections allow rerouting at the endpoints. Closedness along pairs of
+paths gives extremal contact times. -/
+structure IsSplicingRelation (R : X → X → Prop) : Prop where
+  /-- A repeated pivot on the first path would give an earlier contact. -/
+  of_left : ∀ {x y}, x ∈ closure ({y} : Set X) → R x y
+  /-- A repeated pivot on the second path would give a later contact. -/
+  of_right : ∀ {x y}, y ∈ closure ({x} : Set X) → R x y
+  /-- A common specialisation can serve as the value of the joined path. -/
+  inter : ∀ {x y}, R x y → (closure {x} ∩ closure {y}).Nonempty
+  /-- Sections with the first argument fixed are closed. -/
+  closed_left : ∀ x, IsClosed {y | R x y}
+  /-- Sections with the second argument fixed are closed. -/
+  closed_right : ∀ y, IsClosed {x | R x y}
+  /-- The set of related parameter pairs is closed. -/
+  closed_paths : ∀ {f g : I → X}, Continuous f → Continuous g →
+    IsClosed {p : I × I | R (f p.1) (g p.2)}
+
+variable {Contact : X → X → Prop} (hR : IsSplicingRelation Contact)
 
 include hR in
-/-- Splicing two injective paths when the start point of the first avoids the
-closures along the second and the end point of the second avoids the closures along the first. -/
+private theorem IsSplicingRelation.of_eq {x y : X} (h : x = y) : Contact x y :=
+  hR.of_left (subset_closure h)
+
+include hR in
+/-- Splice when neither outer endpoint has contact with the opposite path. -/
 private theorem exists_injective_path_splice
     {x w w' : X} (α : Path x w) (hα : Function.Injective α)
     (β : Path w w') (hβ : Function.Injective β)
-    (hstart : ∀ s : I, ¬(closure ({x} : Set X) ∩ closure ({β s} : Set X)).Nonempty)
-    (hend : ∀ t : I, ¬(closure ({α t} : Set X) ∩ closure ({w'} : Set X)).Nonempty) :
+    (hstart : ∀ s : I, ¬Contact x (β s))
+    (hend : ∀ t : I, ¬Contact (α t) w') :
     ∃ γ : Path x w', Function.Injective γ := by
   classical
-  let F : Set (I × I) := {q | (closure ({α q.1} : Set X) ∩ closure ({β q.2} : Set X)).Nonempty}
-  have hF_closed : IsClosed F :=
-    hR.preimage ((α.continuous.comp continuous_fst).prodMk (β.continuous.comp continuous_snd))
+  let F : Set (I × I) := {q | Contact (α q.1) (β q.2)}
+  have hF_closed : IsClosed F := hR.closed_paths α.continuous β.continuous
   have hF_compact : IsCompact F := hF_closed.isCompact
-  have h10 : ((1 : I), (0 : I)) ∈ F := ⟨w, subset_closure (by simp), subset_closure (by simp)⟩
+  have h10 : ((1 : I), (0 : I)) ∈ F := hR.of_eq (by simp)
   let S₁ : Set I := Prod.fst '' F
   have hS₁_ne : S₁.Nonempty := ⟨1, ((1 : I), (0 : I)), h10, rfl⟩
   have hS₁_compact : IsCompact S₁ := hF_compact.image continuous_fst
@@ -1943,7 +1963,7 @@ private theorem exists_injective_path_splice
     by_contra hge
     have hs₀_one : s₀ = 1 := Subtype.ext (le_antisymm s₀.property.2 (not_lt.mp hge))
     exact hend t₀ (by simpa only [mem_ofPred_eq, hs₀_one, Path.target, S₂, F] using hs₀_mem)
-  obtain ⟨z, hzα, hzβ⟩ := hs₀_mem
+  obtain ⟨z, hzα, hzβ⟩ := hR.inter (x := α t₀) (y := β s₀) hs₀_mem
   have h_left_mem : ∀ u : I, u.val < 1 / 2 → 2 * u.val * t₀.val ∈ Icc (0 : ℝ) 1 := by
     intro u hu
     constructor
@@ -2043,14 +2063,14 @@ private theorem exists_injective_path_splice
         let t₁ : I := ⟨2 * u₁.val * t₀.val, h_left_mem u₁ h1⟩
         let s₂ : I := ⟨s₀.val + (2 * u₂.val - 1) * (1 - s₀.val), h_right_mem u₂ h2'⟩
         have hmem : (t₁, s₂) ∈ F :=
-          ⟨α t₁, subset_closure rfl, subset_closure (mem_singleton_iff.mpr heq)⟩
+          hR.of_eq heq
         have hmin := ht₀_min ⟨(t₁, s₂), hmem, rfl⟩
         have hlt : t₁.val < t₀.val := by nlinarith [ht₀_pos]
         exact absurd (lt_of_lt_of_le hlt hmin) (lt_irrefl _)
       · simp only [g, dite_eq_left h1, dite_eq_right h2, dite_eq_right h2'] at heq
         let t₁ : I := ⟨2 * u₁.val * t₀.val, h_left_mem u₁ h1⟩
         have hmem : (t₁, s₀) ∈ F :=
-          ⟨z, subset_closure (mem_singleton_iff.mpr heq.symm), hzβ⟩
+          hR.of_left (show α t₁ ∈ closure {β s₀} from heq.symm ▸ hzβ)
         have hmin := ht₀_min ⟨(t₁, s₀), hmem, rfl⟩
         have hlt : t₁.val < t₀.val := by nlinarith [ht₀_pos]
         exact absurd (lt_of_lt_of_le hlt hmin) (lt_irrefl _)
@@ -2059,14 +2079,14 @@ private theorem exists_injective_path_splice
         let t₂ : I := ⟨2 * u₂.val * t₀.val, h_left_mem u₂ h2⟩
         let s₁ : I := ⟨s₀.val + (2 * u₁.val - 1) * (1 - s₀.val), h_right_mem u₁ h1'⟩
         have hmem : (t₂, s₁) ∈ F :=
-          ⟨α t₂, subset_closure rfl, subset_closure (mem_singleton_iff.mpr heq.symm)⟩
+          hR.of_eq heq.symm
         have hmin := ht₀_min ⟨(t₂, s₁), hmem, rfl⟩
         have hlt : t₂.val < t₀.val := by nlinarith [ht₀_pos]
         exact absurd (lt_of_lt_of_le hlt hmin) (lt_irrefl _)
       · simp only [g, dite_eq_right h1, dite_eq_right h1', dite_eq_left h2] at heq
         let t₂ : I := ⟨2 * u₂.val * t₀.val, h_left_mem u₂ h2⟩
         have hmem : (t₂, s₀) ∈ F :=
-          ⟨z, subset_closure (mem_singleton_iff.mpr heq), hzβ⟩
+          hR.of_left (show α t₂ ∈ closure {β s₀} from heq ▸ hzβ)
         have hmin := ht₀_min ⟨(t₂, s₀), hmem, rfl⟩
         have hlt : t₂.val < t₀.val := by nlinarith [ht₀_pos]
         exact absurd (lt_of_lt_of_le hlt hmin) (lt_irrefl _)
@@ -2077,14 +2097,16 @@ private theorem exists_injective_path_splice
       · simp only [g, dite_eq_right h1, dite_eq_left h1', dite_eq_right h2,
           dite_eq_right h2'] at heq
         let s₁ : I := ⟨s₀.val + (2 * u₁.val - 1) * (1 - s₀.val), h_right_mem u₁ h1'⟩
-        have hmem : s₁ ∈ S₂ := ⟨z, hzα, subset_closure (mem_singleton_iff.mpr heq.symm)⟩
+        have hmem : s₁ ∈ S₂ :=
+          hR.of_right (show β s₁ ∈ closure {α t₀} from heq.symm ▸ hzα)
         have hmax := hs₀_max hmem
         have hgt : s₀.val < s₁.val := by nlinarith [hs₀_lt]
         exact absurd (lt_of_lt_of_le hgt hmax) (lt_irrefl _)
       · simp only [g, dite_eq_right h1, dite_eq_right h1', dite_eq_right h2,
           dite_eq_left h2'] at heq
         let s₂ : I := ⟨s₀.val + (2 * u₂.val - 1) * (1 - s₀.val), h_right_mem u₂ h2'⟩
-        have hmem : s₂ ∈ S₂ := ⟨z, hzα, subset_closure (mem_singleton_iff.mpr heq)⟩
+        have hmem : s₂ ∈ S₂ :=
+          hR.of_right (show β s₂ ∈ closure {α t₀} from heq ▸ hzα)
         have hmax := hs₀_max hmem
         have hgt : s₀.val < s₂.val := by nlinarith [hs₀_lt]
         exact absurd (lt_of_lt_of_le hgt hmax) (lt_irrefl _)
@@ -2103,7 +2125,7 @@ private theorem exists_injective_path_splice
     exact Subtype.ext (by simp only [Icc.coe_one, mul_one]; ring)
 
 include hR in
-/-- Closedness of the point-closure relation gives transitivity in a locally arc-connected space. -/
+/-- A contact admits a common specialisation, around which we can reroute a path. -/
 private theorem arcRel_trans [LocallyInjectivelyPathConnectedSpace X] {x w w' : X}
     (hxw : ArcRel x w) (hww' : ArcRel w w') : ArcRel x w' := by
   by_cases hxw' : x = w'
@@ -2114,23 +2136,23 @@ private theorem arcRel_trans [LocallyInjectivelyPathConnectedSpace X] {x w w' : 
   · exact Or.inr ⟨α, hα⟩
   by_cases hcl : (closure ({x} : Set X) ∩ closure ({w'} : Set X)).Nonempty
   · exact arcRel_of_closure_inter_nonempty hcl
-  let U := {z : X | (closure {z} ∩ closure {w'}).Nonempty}ᶜ
-  let V := {z : X | (closure {x} ∩ closure {z}).Nonempty}ᶜ
-  have hU : IsOpen U :=
-    (hR.preimage (continuous_id.prodMk (continuous_const (y := w')))).isOpen_compl
-  have hV : IsOpen V :=
-    (hR.preimage ((continuous_const (y := x)).prodMk continuous_id)).isOpen_compl
-  let S₀ : Set I := {s : I | (closure ({x} : Set X) ∩ closure ({β s} : Set X)).Nonempty}
-  have hS₀_closed : IsClosed S₀ := hR.preimage ((continuous_const (y := x)).prodMk β.continuous)
+  let U := {z : X | Contact z w'}ᶜ
+  let V := {z : X | Contact x z}ᶜ
+  have hU : IsOpen U := (hR.closed_right w').isOpen_compl
+  have hV : IsOpen V := (hR.closed_left x).isOpen_compl
+  let S₀ : Set I := {s : I | Contact x (β s)}
+  have hS₀_closed : IsClosed S₀ := (hR.closed_left x).preimage β.continuous
   by_cases hS₀_ne : S₀.Nonempty
   · obtain ⟨s₀, hs₀_mem, hs₀_max⟩ := hS₀_closed.isCompact.exists_isMaxOn hS₀_ne continuousOn_id
     have hs₀_lt : s₀.val < 1 := by
       by_contra hge
       have hs₀_one : s₀ = 1 := Subtype.ext (le_antisymm s₀.property.2 (not_lt.mp hge))
-      exact hcl (by simpa only [hs₀_one, mem_ofPred_eq, Path.target, S₀] using hs₀_mem)
-    obtain ⟨z₀, hz₀x, hz₀β⟩ := hs₀_mem
+      apply hcl ∘ hR.inter
+      simpa only [hs₀_one, mem_ofPred_eq, Path.target, S₀] using hs₀_mem
+    obtain ⟨z₀, hz₀x, hz₀β⟩ := hR.inter (x := x) (y := β s₀) hs₀_mem
     have hz₀_in : z₀ ∈ U := by
-      rintro ⟨z, hz, hz'⟩
+      intro hz₀
+      obtain ⟨z, hz, hz'⟩ := hR.inter (x := z₀) (y := w') hz₀
       exact hcl ⟨z, closure_minimal (singleton_subset_iff.mpr hz₀x) isClosed_closure hz, hz'⟩
     obtain ⟨V₀, hV₀o, hz₀V₀, hV₀sub, hV₀arc⟩ :=
       LocallyInjectivelyPathConnectedSpace.exists_open z₀ U hU hz₀_in
@@ -2155,8 +2177,7 @@ private theorem arcRel_trans [LocallyInjectivelyPathConnectedSpace X] {x w w' : 
       linarith
     have hx_ne_βs₂ : x ≠ β s₂ := by
       intro heq
-      have hmem : s₂ ∈ S₀ :=
-        ⟨x, subset_closure rfl, subset_closure (mem_singleton_iff.mpr heq)⟩
+      have hmem : s₂ ∈ S₀ := hR.of_eq heq
       exact absurd (lt_of_lt_of_le hs₂_gt (hs₀_max hmem)) (lt_irrefl _)
     obtain ⟨η_sub, hη_inj⟩ := hV₀arc.exists_injective_path ⟨x, hxV₀⟩ ⟨β s₂, hβs₂V₀⟩
       (fun h ↦ hx_ne_βs₂ (congrArg Subtype.val h))
@@ -2174,28 +2195,30 @@ private theorem arcRel_trans [LocallyInjectivelyPathConnectedSpace X] {x w w' : 
     have hβ_tail : Function.Injective β_tail := fun u₁ u₂ heq ↦ by
       have harg := congrArg Subtype.val (hβ heq)
       exact Subtype.ext (by nlinarith [hs₂_lt])
-    have hstart : ∀ u : I, ¬(closure ({x} : Set X) ∩ closure ({β_tail u} : Set X)).Nonempty := by
+    have hstart : ∀ u : I, ¬Contact x (β_tail u) := by
       intro u hne
       let s' : I := ⟨s₂.val + u.val * (1 - s₂.val), hβ_tail_mem u⟩
       have hmem : s' ∈ S₀ := hne
       have hgt : s₀.val < s'.val := by nlinarith [hs₂_gt, u.property.1, hs₂_lt]
       exact absurd (lt_of_lt_of_le hgt (hs₀_max hmem)) (lt_irrefl _)
-    have hend : ∀ t : I, ¬(closure ({η t} : Set X) ∩ closure ({w'} : Set X)).Nonempty :=
+    have hend : ∀ t : I, ¬Contact (η t) w' :=
       fun t ↦ hV₀sub (η_sub t).property
     exact Or.inr (exists_injective_path_splice hR η hη β_tail hβ_tail hstart hend)
-  · have hstart₀ : ∀ s : I, ¬(closure ({x} : Set X) ∩ closure ({β s} : Set X)).Nonempty :=
+  · have hstart₀ : ∀ s : I, ¬Contact x (β s) :=
       fun s hs ↦ hS₀_ne ⟨s, hs⟩
-    let T₁ : Set I := {t : I | (closure ({α t} : Set X) ∩ closure ({w'} : Set X)).Nonempty}
-    have hT₁_closed : IsClosed T₁ := hR.preimage (α.continuous.prodMk (continuous_const (y := w')))
+    let T₁ : Set I := {t : I | Contact (α t) w'}
+    have hT₁_closed : IsClosed T₁ := (hR.closed_right w').preimage α.continuous
     by_cases hT₁_ne : T₁.Nonempty
     · obtain ⟨t₁, ht₁_mem, ht₁_min⟩ := hT₁_closed.isCompact.exists_isMinOn hT₁_ne continuousOn_id
       have ht₁_pos : (0 : ℝ) < t₁.val := by
         by_contra hle
         have ht₁_zero : t₁ = 0 := Subtype.ext (le_antisymm (not_lt.mp hle) t₁.property.1)
-        exact hcl (by simpa only [ht₁_zero, mem_ofPred_eq, Path.source, T₁] using ht₁_mem)
-      obtain ⟨z₁, hz₁α, hz₁w'⟩ := ht₁_mem
+        apply hcl ∘ hR.inter
+        simpa only [ht₁_zero, mem_ofPred_eq, Path.source, T₁] using ht₁_mem
+      obtain ⟨z₁, hz₁α, hz₁w'⟩ := hR.inter (x := α t₁) (y := w') ht₁_mem
       have hz₁_in : z₁ ∈ V := by
-        rintro ⟨z, hz, hz'⟩
+        intro hz₁
+        obtain ⟨z, hz, hz'⟩ := hR.inter (x := x) (y := z₁) hz₁
         exact hcl ⟨z, hz, closure_minimal (singleton_subset_iff.mpr hz₁w') isClosed_closure hz'⟩
       obtain ⟨V₁, hV₁o, hz₁V₁, hV₁sub, hV₁arc⟩ :=
         LocallyInjectivelyPathConnectedSpace.exists_open z₁ V hV hz₁_in
@@ -2220,8 +2243,7 @@ private theorem arcRel_trans [LocallyInjectivelyPathConnectedSpace X] {x w w' : 
         linarith
       have hαt₂_ne_w' : α t₂ ≠ w' := by
         intro heq
-        have hmem : t₂ ∈ T₁ :=
-          ⟨w', subset_closure (mem_singleton_iff.mpr heq.symm), subset_closure rfl⟩
+        have hmem : t₂ ∈ T₁ := hR.of_eq heq
         exact absurd (lt_of_lt_of_le ht₂_lt (ht₁_min hmem)) (lt_irrefl _)
       obtain ⟨β₁_sub, hβ₁_inj⟩ := hV₁arc.exists_injective_path ⟨α t₂, hαt₂V₁⟩ ⟨w', hw'V₁⟩
         (fun h ↦ hαt₂_ne_w' (congrArg Subtype.val h))
@@ -2239,23 +2261,23 @@ private theorem arcRel_trans [LocallyInjectivelyPathConnectedSpace X] {x w w' : 
       have hα_init : Function.Injective α_init := fun u₁ u₂ heq ↦ by
         have harg := congrArg Subtype.val (hα heq)
         exact Subtype.ext (by nlinarith [ht₂_pos])
-      have hstart : ∀ s : I, ¬(closure ({x} : Set X) ∩ closure ({β₁ s} : Set X)).Nonempty :=
+      have hstart : ∀ s : I, ¬Contact x (β₁ s) :=
         fun s ↦ hV₁sub (β₁_sub s).property
-      have hend : ∀ u : I, ¬(closure ({α_init u} : Set X) ∩ closure ({w'} : Set X)).Nonempty := by
+      have hend : ∀ u : I, ¬Contact (α_init u) w' := by
         intro u hne
         let t' : I := ⟨u.val * t₂.val, hα_init_mem u⟩
         have hmem : t' ∈ T₁ := hne
         have hlt : t'.val < t₁.val := by nlinarith [u.property.2, ht₂_lt, ht₂_pos]
         exact absurd (lt_of_lt_of_le hlt (ht₁_min hmem)) (lt_irrefl _)
       exact Or.inr (exists_injective_path_splice hR α_init hα_init β₁ hβ₁ hstart hend)
-    · have hend₀ : ∀ t : I, ¬(closure ({α t} : Set X) ∩ closure ({w'} : Set X)).Nonempty :=
+    · have hend₀ : ∀ t : I, ¬Contact (α t) w' :=
         fun t ht ↦ hT₁_ne ⟨t, ht⟩
       exact Or.inr (exists_injective_path_splice hR α hα β hβ hstart₀ hend₀)
 
 include hR in
-/-- A connected locally arc-connected space is arc connected if the relation of intersecting
-point closures is closed in the square. -/
-theorem injectivelyPathConnectedSpace_of_isClosed_closureInter
+/-- A relation allowing splicing gives transitivity, and connectedness then
+gives a single class of points joined by injective paths. -/
+theorem IsSplicingRelation.injectivelyPathConnected
     [PreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
     InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
@@ -2288,6 +2310,39 @@ theorem injectivelyPathConnectedSpace_of_isClosed_closureInter
   have hC_univ : C = univ := hC_clopen.eq_univ ⟨x, arcRel_refl x⟩
   have hyC : y ∈ C := hC_univ.symm ▸ mem_univ y
   exact hyC.resolve_left hxy
+
+/-- Local injective path connectedness globalises if every pair in the closure
+of the diagonal has a common specialisation. -/
+theorem injectivelyPathConnectedSpace_of_closure_diagonal
+    (h : ∀ {x y : X}, (x, y) ∈ closure (diagonal X) → (closure {x} ∩ closure {y}).Nonempty)
+    [PreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
+    InjectivelyPathConnectedSpace X := by
+  have hc := isClosed_closure (s := diagonal X)
+  refine IsSplicingRelation.injectivelyPathConnected
+    (Contact := fun x y ↦ (x, y) ∈ closure (diagonal X)) ⟨?_, ?_, h, ?_, ?_, ?_⟩
+  · intro x y hy
+    exact closure_mono (singleton_subset_iff.mpr (show (y, y) ∈ diagonal X from rfl))
+      (specializes_iff_mem_closure.mp ((specializes_iff_mem_closure.mpr hy).prod
+        (specializes_refl y)))
+  · intro x y hx
+    exact closure_mono (singleton_subset_iff.mpr (show (x, x) ∈ diagonal X from rfl))
+      (specializes_iff_mem_closure.mp ((specializes_refl x).prod
+        (specializes_iff_mem_closure.mpr hx)))
+  · exact fun x ↦ hc.preimage ((continuous_const (y := x)).prodMk continuous_id)
+  · exact fun y ↦ hc.preimage (continuous_id.prodMk (continuous_const (y := y)))
+  · exact fun hf hg ↦ hc.preimage ((hf.comp continuous_fst).prodMk (hg.comp continuous_snd))
+
+/-- A closed relation of intersecting point closures contains the closure of the diagonal. -/
+theorem injectivelyPathConnectedSpace_of_isClosed_closureInter
+    (hc : IsClosed {q : X × X | (closure {q.1} ∩ closure {q.2}).Nonempty})
+    [PreconnectedSpace X] [LocallyInjectivelyPathConnectedSpace X] :
+    InjectivelyPathConnectedSpace X := by
+  apply injectivelyPathConnectedSpace_of_closure_diagonal
+  intro x y h
+  refine closure_minimal ?_ hc h
+  rintro ⟨a, b⟩ (he : a = b)
+  subst b
+  exact ⟨a, subset_closure rfl, subset_closure rfl⟩
 
 /-- Every normal, connected, locally arc-connected space is arc connected. -/
 theorem injectivelyPathConnectedSpace_of_normal_preconnected_locally
