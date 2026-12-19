@@ -187,6 +187,12 @@ impl PyGrounding {
     /// the result's derived values as ``(property, derivation)`` in the order unit propagation
     /// assigns them, each derivation ``make(value, statuses[rank], theorem, premises)``, and the
     /// violated clauses as ``(theorem, literals)`` in the order found.
+    ///
+    /// With ``fields`` (the names of all the fields of the class ``make``, those four first, and
+    /// the values of the others), each derivation is made without calling ``make``: a new
+    /// instance with its fields set, which is what its constructor does, several times faster
+    /// (a row has hundreds of derivations, and a build derives thousands of rows).
+    #[pyo3(signature = (subjects, fact_roles, fact_props, fact_vals, fact_status, make, statuses, fields=None))]
     #[allow(clippy::too_many_arguments)]
     fn row<'py>(
         &self,
@@ -198,7 +204,15 @@ impl PyGrounding {
         fact_status: Vec<i8>,
         make: Bound<'py, PyAny>,
         statuses: Vec<Bound<'py, PyAny>>,
+        fields: Option<(Vec<Bound<'py, PyString>>, Vec<Bound<'py, PyAny>>)>,
     ) -> PyResult<(Vec<(Py<PyString>, Bound<'py, PyAny>)>, Vec<Violation>)> {
+        let blank = match &fields {
+            Some((names, rest)) if names.len() == 4 + rest.len() => {
+                Some(make.getattr(pyo3::intern!(py, "__new__"))?)
+            }
+            Some(_) => return Err(PyValueError::new_err("fields: four names and one for each other value")),
+            None => None,
+        };
         let g = &self.inner;
         if subjects.len() != self.n_roles {
             return Err(PyValueError::new_err("one subject is needed per role"));
@@ -243,7 +257,25 @@ impl PyGrounding {
             let status = statuses
                 .get(status as usize)
                 .ok_or_else(|| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
-            let d = make.call1((value, status, self.names.tids[clause.tid as usize].bind(py), premises))?;
+            let tid = self.names.tids[clause.tid as usize].bind(py);
+            let d = match (&blank, &fields) {
+                (Some(new), Some((names, rest))) => {
+                    let d = new.call1((&make,))?;
+                    let value = pyo3::types::PyBool::new(py, value);
+                    let first: [&Bound<'py, PyAny>; 4] = [value.as_any(), status, tid.as_any(), premises.as_any()];
+                    for (name, x) in names.iter().zip(first.into_iter().chain(rest.iter())) {
+                        // object.__setattr__: the class may refuse assignment (a frozen dataclass)
+                        let ok = unsafe {
+                            pyo3::ffi::PyObject_GenericSetAttr(d.as_ptr(), name.as_ptr(), x.as_ptr())
+                        };
+                        if ok != 0 {
+                            return Err(PyErr::fetch(py));
+                        }
+                    }
+                    d
+                }
+                _ => make.call1((value, status, tid, premises))?,
+            };
             derived.push((self.names.props[prop as usize].clone_ref(py), d));
         }
         let violations = res

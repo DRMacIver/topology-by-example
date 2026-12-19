@@ -597,6 +597,11 @@ class Trail:
     axioms: tuple[str, ...] = ()
 
     def __add__(self, other: Trail) -> Trail:
+        # most sums have an empty side (the path from a symbol to itself)
+        if not (other.facts or other.results or other.axioms):
+            return self
+        if not (self.facts or self.results or self.axioms):
+            return other
         return Trail(tuple(dict.fromkeys(self.facts + other.facts)),
                      tuple(dict.fromkeys(self.results + other.results)),
                      tuple(dict.fromkeys(self.axioms + other.axioms)))

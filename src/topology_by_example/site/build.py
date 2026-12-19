@@ -6043,6 +6043,41 @@ class BuildResult:
         return self.site.exclusions
 
 
+#: a content of at least this many spaces is validated in a process of its own (:func:`build_site`)
+VALIDATE_ASIDE_MIN_SPACES = 200
+
+
+def _validate_aside(c: Content, refs) -> Callable[[], list[str]]:
+    """Start ``validate_content(c, refs)`` in a forked process; the function returned waits for it
+    and gives its problems. Should that process fail, the content is validated here instead (which
+    raises what it raised)."""
+    import pickle
+
+    r, w = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        code = 1
+        try:
+            os.close(r)
+            with os.fdopen(w, "wb") as f:
+                pickle.dump(validate_content(c, refs), f)
+            code = 0
+        finally:
+            os._exit(code)
+    os.close(w)
+    done: list[list[str]] = []
+
+    def finish() -> list[str]:
+        if not done:
+            with os.fdopen(r, "rb") as f:
+                data = f.read()
+            _, status = os.waitpid(pid, 0)
+            done.append(pickle.loads(data) if status == 0 and data else validate_content(c, refs))
+        return done[0]
+
+    return finish
+
+
 def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, config: SiteConfig | None = None,
                sources: Sources | None = None, with_sources: bool = True, jobs: int | None = None,
                scan_resources: bool = False, *, incremental: bool = False,
@@ -6088,11 +6123,29 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     c = load_content(content_path)
     if sources is None:
         sources = load_sources() if with_sources else Sources()
-    problems = validate_content(c, sources.refs)
-    if problems:
-        raise SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
-                        + "\n  ".join(problems))
-    site = Site(c, out_path, config, sources)
+    def invalid(problems: list[str]) -> SiteError:
+        return SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
+                         + "\n  ".join(problems))
+
+    if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
+        # a large content is validated by another process while this one computes the model
+        validated = _validate_aside(c, sources.refs)
+    else:
+        problems = validate_content(c, sources.refs)
+        if problems:
+            raise invalid(problems)
+        validated = None
+    try:
+        site = Site(c, out_path, config, sources)
+    except BaseException:
+        problems = validated() if validated is not None else []
+        if problems:  # the model of an invalid content may well fail: say what is invalid
+            raise invalid(problems) from None
+        raise
+    if validated is not None:
+        problems = validated()
+        if problems:
+            raise invalid(problems)
     if config.strict and site.exclusions.unverified:
         raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
                         + "\n  ".join(site.exclusions.lines()))

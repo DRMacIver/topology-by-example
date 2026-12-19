@@ -2335,6 +2335,13 @@ class Derivation:
         return self.theorem is None
 
 
+#: for the Rust kernel, which makes derivations without calling the constructor: the names of
+#: the fields (value, status, theorem and premises first) and the values of the others
+_DERIVATION_FIELDS = ([f.name for f in fields(Derivation)],
+                      [f.default for f in fields(Derivation)[4:]])
+assert _DERIVATION_FIELDS[0][:4] == ["value", "status", "theorem", "premises"]
+
+
 class RowCache(dict):
     """The derived rows of a content: of its spaces, keyed ``(space, axioms, induced)``, and of
     expressions, keyed ``(expression, axioms, "expression")``.
@@ -3212,7 +3219,7 @@ def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], s
         if s == "_r":
             derivations[p] = d
     derived, violations = grounding.row([subj_of[r] for r in roles], fact_roles, fact_props, fact_vals,
-                                        fact_status, Derivation, STATUSES)
+                                        fact_status, Derivation, STATUSES, _DERIVATION_FIELDS)
     derivations.update(derived)
     problems: list[str] = []
     for tid, lits in violations:
