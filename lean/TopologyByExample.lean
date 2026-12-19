@@ -997,12 +997,14 @@ public import TopologyByExample.Theorems.CutPointNetwork
 public import TopologyByExample.Theorems.CutPointPaths
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
+public import TopologyByExample.Theorems.DiagonalFiniteStars
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
+public import TopologyByExample.Theorems.LocalInjectiveDispersion
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
@@ -1920,6 +1922,7 @@ public import TopologyByExample.Theorems.TorontoTypes
 public import TopologyByExample.Theorems.SumRigidSeparation
 public import TopologyByExample.Theorems.RadialSplicing
 public import TopologyByExample.Theorems.RefinementKernels
+public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StickyApplications
 public import TopologyByExample.Theorems.StickyKernels
 public import TopologyByExample.Theorems.StrategicHemicompact
