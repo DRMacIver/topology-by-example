@@ -350,6 +350,17 @@ a module flag, and is what the tests compare the kernel with:
   functions. `tests/test_site_scan.py` compares the two on snippets and random markup, and
   `tests/test_site_data.py` on a sample of the real site's pages (none may be handed back).
 
+- **Front matter and other plain YAML** (`yaml_load.safe_load_yaml`, which every loader of
+  `content/` uses; reference `yaml.safe_load`). `_query.yaml_subset` (`tbe_kernels::yamlsubset`)
+  reads only documents written entirely in a short list of constructs (block mappings with plain
+  keys, block sequences, one-line plain and quoted scalars, one-line flow collections, evenly
+  indented `|`/`>` scalars; booleans, null and decimal integers resolved as PyYAML does) and
+  returns `NotImplemented` for anything else (comments, multi-line scalars, tags, anchors, tabs,
+  floats, dates, ...), which libyaml or PyYAML then parses as before. It reads about 95% of the
+  content's files, eight times faster than libyaml with PyYAML's constructor.
+  `tests/test_yaml_load.py` compares it with `yaml.safe_load` on real front matter and on random
+  edits of it; widen the subset only with the same comparison run at length.
+
 The site's other native parts (Markdown, Lean highlighting, the catalogue's notation, the TeX
 lint's acceptor, the page renderers) are described under "Native rendering" in
 `docs/agents/site.md`; each has a Python reference or parser that a test compares it with.

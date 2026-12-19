@@ -36,6 +36,11 @@ import yaml
 
 _FAST_LOADER = getattr(yaml, "CSafeLoader", None)
 
+try:
+    from ._query import yaml_subset as _NATIVE_SUBSET
+except ImportError:  # the extension is not built: PyYAML parses everything
+    _NATIVE_SUBSET = None
+
 #: texts on which the C and pure-Python parsers are known to differ, whatever their structure
 _DIVERGENT = re.compile(r"[\t\ufeff]|[|>][-+0-9]*#")
 
@@ -100,11 +105,14 @@ def _fast_load(stream: str | bytes, text: str) -> Any:
 def safe_load_yaml(stream: Any) -> Any:
     """Load one YAML document; the value, or the error raised, is exactly that of ``yaml.safe_load``.
 
-    libyaml is used, when PyYAML has it, for a ``str`` or UTF-8 ``bytes`` input free of the
-    constructs on which it is known to differ (listed in the module docstring); everything else
-    goes to ``yaml.safe_load``.
+    A ``str`` or UTF-8 ``bytes`` input written in the plain subset of YAML that the Rust parser
+    reads (``_query.yaml_subset``: block mappings and sequences of one-line scalars, one-line flow
+    collections and evenly indented block scalars, which is nearly all front matter) is parsed by
+    it; it declines any text with anything else in it. libyaml is used, when PyYAML has it, for
+    the rest of the inputs free of the constructs on which it is known to differ (listed in the
+    module docstring); everything else goes to ``yaml.safe_load``.
     """
-    if _FAST_LOADER is not None and isinstance(stream, (str, bytes)):
+    if (_FAST_LOADER is not None or _NATIVE_SUBSET is not None) and isinstance(stream, (str, bytes)):
         text = stream
         if isinstance(stream, bytes):
             try:
@@ -112,7 +120,11 @@ def safe_load_yaml(stream: Any) -> Any:
             except UnicodeDecodeError:
                 text = None
         if text is not None:
-            result = _fast_load(stream, text)
+            if _NATIVE_SUBSET is not None:
+                result = _NATIVE_SUBSET(text)
+                if result is not NotImplemented:
+                    return result
+            result = _fast_load(stream, text) if _FAST_LOADER is not None else _UNSURE
             if result is not _UNSURE:
                 return result
     return yaml.safe_load(stream)

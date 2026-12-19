@@ -787,3 +787,37 @@ impl PySink {
             .collect()
     }
 }
+
+fn yaml_node<'py>(py: Python<'py>, node: &tbe_kernels::yamlsubset::Node) -> PyResult<Bound<'py, PyAny>> {
+    use tbe_kernels::yamlsubset::Node;
+    Ok(match node {
+        Node::Null => py.None().into_bound(py),
+        Node::Bool(b) => pyo3::types::PyBool::new(py, *b).to_owned().into_any(),
+        Node::Int(n) => n.into_pyobject(py)?.into_any(),
+        Node::Str(s) => pyo3::types::PyString::new(py, s).into_any(),
+        Node::Seq(items) => {
+            let list = pyo3::types::PyList::empty(py);
+            for item in items {
+                list.append(yaml_node(py, item)?)?;
+            }
+            list.into_any()
+        }
+        Node::Map(entries) => {
+            let dict = pyo3::types::PyDict::new(py);
+            for (k, v) in entries {
+                dict.set_item(yaml_node(py, k)?, yaml_node(py, v)?)?;
+            }
+            dict.into_any()
+        }
+    })
+}
+
+/// The value of a YAML document written in the plain subset `tbe_kernels::yamlsubset` reads
+/// (exactly what ``yaml.safe_load`` gives), or ``NotImplemented`` for any other text.
+#[pyfunction]
+pub fn yaml_subset<'py>(py: Python<'py>, text: &str) -> PyResult<Bound<'py, PyAny>> {
+    match tbe_kernels::yamlsubset::parse(text) {
+        Ok(node) => yaml_node(py, &node),
+        Err(_) => Ok(py.NotImplemented().into_bound(py)),
+    }
+}

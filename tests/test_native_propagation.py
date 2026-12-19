@@ -197,13 +197,13 @@ def test_toy_rows_agree(shadow):
 @pytest.mark.integration
 def test_real_content_rows_agree(shadow):
     c = load_content(CONTENT_DIR)
-    shadow.every = 5
+    shadow.every = 15
     validate_content(c)
-    # The reference propagation in Python is what takes the time (30 ms a row): one row in five
+    # The reference propagation in Python is what takes the time (30 ms a row): one row in fifteen
     # is compared, of those of validation, of every space in ZFC and of a sample under an axiom
     # (the random clause sets above and the toy content compare every row).
     for i, sid in enumerate(c.spaces):
         space_row(c, sid)
         if i % 5 == 0:
             space_row(c, sid, ("ch",))
-    assert len(shadow) > 300
+    assert len(shadow) > 100

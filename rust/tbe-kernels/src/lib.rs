@@ -13,3 +13,4 @@ pub mod readertext;
 pub mod notation;
 pub mod texlint;
 pub mod theory;
+pub mod yamlsubset;
