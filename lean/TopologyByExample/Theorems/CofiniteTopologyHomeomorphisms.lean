@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.InfinitePermutation
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
@@ -35,10 +36,9 @@ variable {X : Type*}
 
 /-- Every permutation of a set is a homeomorphism of its cofinite topology. -/
 def homeomorphOfPerm (σ : Equiv.Perm (_root_.CofiniteTopology X)) :
-    _root_.CofiniteTopology X ≃ₜ _root_.CofiniteTopology X where
-  toEquiv := σ
-  continuous_toFun := continuous_of_injective (X := X) σ.injective
-  continuous_invFun := continuous_of_injective (X := X) σ.symm.injective
+    _root_.CofiniteTopology X ≃ₜ _root_.CofiniteTopology X :=
+  have := HasCofiniteTopology.canonical (A := X)
+  HasCofiniteTopology.homeomorph σ
 
 /-- The cofinite topology on an infinite set does not have a torsion homeomorphism group. -/
 theorem not_torsionHomeomorphismGroup [Infinite X] :

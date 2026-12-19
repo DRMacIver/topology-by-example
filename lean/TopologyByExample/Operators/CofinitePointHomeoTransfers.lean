@@ -49,9 +49,6 @@ theorem range_base : range (base : X → CofinitePoint X) = {point}ᶜ := by
   ext z
   cases z <;> simp
 
-omit [TopologicalSpace X] in
-theorem base_injective' : Injective (base : X → CofinitePoint X) := fun _ _ ↦ base.inj
-
 /-- In a `T₁` space without isolated points, every nonempty open set is infinite. -/
 theorem infinite_of_isOpen [T1Space X] (hX : ¬HasIsolatedPoint X) {U : Set X}
     (hU : IsOpen U) (hne : U.Nonempty) : U.Infinite := by
@@ -83,7 +80,7 @@ theorem unseparated_point [T1Space X] (hX : ¬HasIsolatedPoint X) :
     have hinf : (base ⁻¹' V).Infinite :=
       infinite_of_isOpen hX (isOpen_iff'.1 hV).1 ⟨x, hwV⟩
     have hfin : (base ⁻¹' Uᶜ : Set X).Finite :=
-      ((isOpen_iff'.1 hU).2 hpU).preimage base_injective'.injOn
+      ((isOpen_iff'.1 hU).2 hpU).preimage base_injective.injOn
     obtain ⟨y, hyV, hyU⟩ := (hinf.sdiff hfin).nonempty
     exact ⟨base y, by simpa using hyU, hyV⟩
 
@@ -97,7 +94,7 @@ theorem not_unseparated_base [T2Space X] [Nontrivial X] (x : X) :
     (openEmbedding.isOpenMap _ hV) ⟨x, hxU, rfl⟩ ⟨y, hyV, rfl⟩
   obtain ⟨a, ha, rfl⟩ := hzU
   obtain ⟨b, hb, hab⟩ := hzV
-  obtain rfl := base_injective' hab
+  obtain rfl := base_injective hab
   exact Set.disjoint_left.1 hUV ha hb
 
 /-! ### Extending maps -/
@@ -195,7 +192,7 @@ theorem torsionHomeomorphismGroup_of_extension
     [hE : TorsionHomeomorphismGroup (CofinitePoint X)] : TorsionHomeomorphismGroup X := by
   refine ⟨fun f ↦ ?_⟩
   obtain ⟨n, hn, hf⟩ := hE.out (extendHomeo f)
-  refine ⟨n, hn, funext fun x ↦ base_injective' ?_⟩
+  refine ⟨n, hn, funext fun x ↦ base_injective ?_⟩
   rw [← iterate_extendHomeo, hf]
   rfl
 
@@ -276,7 +273,7 @@ theorem exists_base_mem {W : Set (CofinitePoint X)} (hW : IsOpen W) (hp : point 
     ∃ x, base x ∈ W := by
   have := infinite_of_not_hasIsolatedPoint hX
   by_contra! hall
-  exact infinite_univ ((((isOpen_iff'.1 hW).2 hp).preimage base_injective'.injOn).subset
+  exact infinite_univ ((((isOpen_iff'.1 hW).2 hp).preimage base_injective.injOn).subset
     fun x _ ↦ hall x)
 
 theorem not_openOrbitsSpace : ¬OpenOrbitsSpace (CofinitePoint X) := by
@@ -318,7 +315,7 @@ theorem finitelyManyOrbitsSpace_iff :
   simp only [finitelyManyOrbitsSpace_iff_exists_finite_set]
   constructor
   · rintro ⟨S, hS, hcov⟩
-    refine ⟨base ⁻¹' S, hS.preimage base_injective'.injOn, fun x ↦ ?_⟩
+    refine ⟨base ⁻¹' S, hS.preimage base_injective.injOn, fun x ↦ ?_⟩
     obtain ⟨s, hs, h, hh⟩ := hcov (base x)
     obtain ⟨f, rfl⟩ := extendHomeo_surjective hX h
     cases s with
@@ -402,7 +399,7 @@ theorem mapsTo_extendHomeo_image_iff (f : X ≃ₜ X) (K U : Set X) :
   constructor
   · intro h x hx
     obtain ⟨y, hy, hxy⟩ := h ⟨x, hx, rfl⟩
-    exact base_injective' (hxy.trans (extendHomeo_base f x)) ▸ hy
+    exact base_injective (hxy.trans (extendHomeo_base f x)) ▸ hy
   · rintro h _ ⟨x, hx, rfl⟩
     exact ⟨f x, h hx, rfl⟩
 
@@ -514,7 +511,7 @@ theorem compactOpenHomeoGroup [hC : CompactOpenHomeoGroup X] :
           exact hb
         rw [heq]
         refine Set.Finite.isOpen_biInter
-          (((isOpen_iff'.1 hU).2 hUp).preimage base_injective'.injOn) fun f _ ↦
+          (((isOpen_iff'.1 hU).2 hUp).preimage base_injective.injOn) fun f _ ↦
           isOpen_biUnion fun b _ ↦ isOpen_iUnion fun a ↦ ?_
         exact ((isOpen_setOf_apply_base b a).preimage continuous_fst).inter
           ((isOpen_setOf_apply_base a f).preimage continuous_snd)
@@ -550,7 +547,7 @@ theorem compactOpenHomeoGroup [hC : CompactOpenHomeoGroup X] :
             and_congr_right fun _ ↦ eq_comm
         rw [heq]
         exact Set.Finite.isOpen_biInter
-          (((isOpen_iff'.1 hU).2 hUp).preimage base_injective'.injOn) fun f _ ↦
+          (((isOpen_iff'.1 hU).2 hUp).preimage base_injective.injOn) fun f _ ↦
           isOpen_biUnion fun b _ ↦ isOpen_setOf_apply_base f b
       · convert isOpen_empty using 1
         refine eq_empty_of_forall_notMem fun h hh ↦ hUp ?_
