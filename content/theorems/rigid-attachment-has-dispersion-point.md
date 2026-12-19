@@ -19,7 +19,9 @@ Let $K$ be a [connected](../properties/connected.md) [separable](../properties/s
 ## Proof
 
 For each $n$ let $P_n = \{d_n\} \times (T_n \setminus \{0\})$. It is connected,
-since $0$ is an endpoint of $T_n$, and it has more than one point; moreover
+since the arc from any of its points towards $(d_n, 0)$ stays in $P_n$ until it
+reaches the edge $s_n$, and the points of that edge other than $(d_n, 0)$ form a
+connected subset of $P_n$. It has more than one point; moreover
 $P_0$ and $P_1$ are disjoint. A point $p$ lies in at most one of them, so
 $\mathcal R(K) \setminus \{p\}$ contains $P_0$ or $P_1$ and is therefore not
 totally disconnected. $\blacksquare$

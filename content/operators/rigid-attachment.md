@@ -37,8 +37,10 @@ repetition. For such $K$ the attachment points are therefore defined and dense.
 
 **The branches.** Every point of $T_n$ other than the origin has positive
 $s_n$-th coordinate, and its non-zero coordinates belong to $s_n$ and to edges
-growing out of it. The origin is an endpoint of $T_n$. Removing a point of $T_n$
-at which $k + 1$ further edges start leaves exactly $k + 3$ components, and
+growing out of it. Removing the origin leaves $T_n$ connected, since the arc
+from any other point towards the origin reaches the edge $s_n$ before it ends.
+Removing a point of $T_n$ other than the origin at which $k + 1$ further edges
+start leaves exactly $k + 3$ components, and
 removing any other point leaves at most two. Here the number $k$ determines the
 point, and with it the branch, as in the rigid dendrite, and such points are
 dense in $T_n$. Hence every $T_n$ is [rigid](../properties/rigid.md), and no two
@@ -48,8 +50,10 @@ of the $T_n$ are homeomorphic.
 onto $K \times \{0\}$. For a point $z$ of a branch write $|z| = \sum_e z_e$, the
 length of the arc from $0$ to $z$; the sum converges uniformly, so $|z|$ is
 continuous in $z$. For $s \ge 0$ let $g_s(z)$ be the point of that arc at
-distance $\min(s, |z|)$ from $0$. No coordinate of $g_s(z)$ exceeds that of $z$,
-and $H((k, z), t) = (k, g_{t|z|}(z))$, $0 \le t \le 1$, is a deformation
+distance $\min(s, |z|)$ from $0$. Its $e$-th coordinate is
+$\max(0, \min(z_e, s - \sum_a z_a))$, the sum running over the edges $a$ that
+precede $e$ on the way from the root, so $g_s(z)$ is continuous in $(s, z)$. No
+coordinate of $g_s(z)$ exceeds that of $z$, and $H((k, z), t) = (k, g_{t|z|}(z))$, $0 \le t \le 1$, is a deformation
 retraction of $\mathcal R(K)$ onto $K \times \{0\}$.
 
 **Closedness.** If $K$ is [Hausdorff](../properties/t2.md), then $\mathcal R(K)$

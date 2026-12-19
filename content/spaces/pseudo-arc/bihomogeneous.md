@@ -20,7 +20,7 @@ is proper. No proper subcontinuum of $K$ contains both points, so inside $K$ the
 point $y$ is not in the composant of $x$.
 
 The pseudo-arc has the following extension property: a homeomorphism between
-proper subcontinua extends to a self-homeomorphism of the whole space which, in
+proper subcontinua (single points included) extends to a self-homeomorphism of the whole space which, in
 addition, takes one further point to a prescribed point, both of these lying
 outside the composants of the respective subcontinua. The space $K$ is itself a
 pseudo-arc. Applied in $K$ to the map $\{x\} \to \{y\}$, with $y$ sent to $x$,

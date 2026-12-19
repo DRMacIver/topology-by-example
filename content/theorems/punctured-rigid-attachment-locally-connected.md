@@ -50,4 +50,10 @@ union of two disjoint non-empty relatively open sets $A$ and $B$. Every tip
 $t \in U$ has a neighbourhood $W \subseteq U$ as above. The connected set
 $W \cap \mathcal N(K)$, which is non-empty, lies in $A$ or in $B$. Adding to $A$
 the tips for which it lies in $A$, and to $B$ the others, gives two disjoint
-non-empty open sets covering $U$, a contradiction. $\blacksquare$
+non-empty sets $A'$ and $B'$ covering $U$. They are open. Let $O \subseteq U$ be
+open with $O \cap \mathcal N(K) \subseteq A$. For a tip $t \in O$ with its set
+$W$, the set $W \cap O$ is a neighbourhood of $t$, so it meets the dense set
+$\mathcal N(K)$ in a point of $A$; hence $t \in A'$, and $O \subseteq A'$. For a
+tip $t \in A'$ with its set $W$, the same argument with $W$ in place of $O$ gives
+$W \subseteq A'$. The same holds for $B'$, and this contradicts the
+connectedness of $U$. $\blacksquare$

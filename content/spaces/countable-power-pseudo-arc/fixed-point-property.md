@@ -24,6 +24,10 @@ $\gamma$ in $V$ from a point of $\varphi^{-1}(0)$ to a point of
 $\varphi^{-1}(1)$. Compare the two maps of $[0, 1]^{\mathbb N}$ into itself
 given by $t \mapsto (G(\gamma(t_i)))_i$ and
 $t \mapsto H((\gamma(t_i))_i)$. The $i$-th coordinate of the first is $0$ on the
-face $t_i = 0$ and $1$ on the face $t_i = 1$. So by the Poincaré–Miranda theorem
-on finite-dimensional cubes, together with compactness, the two maps agree at
-some $t$. The point $y = (\gamma(t_i))_i$ is as required. $\blacksquare$
+face $t_i = 0$ and $1$ on the face $t_i = 1$, while every coordinate of the
+second lies in $[0, 1]$. So the $i$-th coordinate of their difference is at most
+$0$ on the face $t_i = 0$ and at least $0$ on the face $t_i = 1$. For each $n$,
+the Poincaré–Miranda theorem, applied to the first $n$ coordinates on the copy
+of $[0, 1]^n$ consisting of the $t$ with $t_i = 0$ for all $i \ge n$, gives a point at which
+the first $n$ coordinates of the two maps agree; a limit point of these points,
+which exists by compactness, is a $t$ at which the two maps agree. The point $y = (\gamma(t_i))_i$ is as required. $\blacksquare$

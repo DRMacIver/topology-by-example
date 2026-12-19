@@ -26,7 +26,7 @@ a dispersion point by hypothesis; so $x_0$ is a dispersion point of $X$.
 It is the only one, because a connected $T_1$ space has at most one dispersion
 point. To see this, suppose that $p \ne q$ are dispersion points of $X$. The set
 $X \setminus \{q\}$ is open. It contains $p$, and it is not just $\{p\}$, since
-$X \ne \{p, q\}$. Being totally disconnected, it is therefore the union of two
+$X \ne \{p, q\}$ (a two-point $T_1$ space is not connected). Being totally disconnected, it is therefore the union of two
 disjoint non-empty relatively open sets $A \ni p$ and $B$, and these are open in
 $X$. The closed set $X \setminus A = B \cup \{q\}$ is connected: of two disjoint
 non-empty relatively clopen sets covering it, one misses $q$; that one is a

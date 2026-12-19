@@ -33,17 +33,23 @@ $(k, z)$. Then $z = 0$ and $f(k) = k$.
 *From $K$ to $\mathcal R(K)$, for compact $K$.* First, if a space
 $Y$ is the union of two closed subspaces $A$ and $B$ with exactly one common
 point $q$, and both $A$ and $B$ have the fixed-point property, then so does $Y$.
-Let $g : Y \to Y$ be continuous; by symmetry suppose $g(q) \in A$. Let
+Let $g : Y \to Y$ be continuous; exchanging the roles of $A$ and $B$ if necessary, suppose $g(q) \in A$. Let
 $\rho : Y \to A$ be the retraction sending all of $B$ to $q$. The map
 $\rho \circ g$ has a fixed point $a \in A$. If $g(a) \in A$, then
 $g(a) = \rho(g(a)) = a$. The other case, $g(a) \in B \setminus A$, is impossible:
 it gives $a = \rho(g(a)) = q$, and then $g(q) \in B \setminus A$.
 
 Now put $R_N = (K \times \{0\}) \cup \bigcup_{n < N} \{d_n\} \times T_n$. Each
-$T_n$ is homeomorphic to a subcontinuum, hence a retract, of the rigid dendrite,
-which
-[has the fixed-point property](../spaces/rigid-dendrite/fixed-point-property.md);
-so $T_n$ has it too. Since $R_{N+1}$ is the union of the closed sets $R_N$ and
+$T_n$ is homeomorphic to the subset $A_n$ of the rigid dendrite $D$ used in the
+[definition](../operators/rigid-attachment.md), and $A_n$ is a retract of $D$:
+send every point outside $A_n$ to $p_n$. This map is the identity on the open set
+$A_n \setminus \{p_n\} = \{x \in D : x_{s_n} > 0\}$, and it is continuous because
+$A_n$ is closed: a limit of points of $A_n \setminus \{p_n\}$ has the spine
+coordinate of $p_n$ and is zero on every edge other than the spine, $s_n$ and the
+edges growing out of $s_n$; if its $s_n$-th coordinate is zero, so are those of
+the edges growing out of $s_n$, and it is $p_n$. As $D$
+[has the fixed-point property](../spaces/rigid-dendrite/fixed-point-property.md),
+so has its retract $A_n$, and hence $T_n$. Since $R_{N+1}$ is the union of the closed sets $R_N$ and
 $\{d_N\} \times T_N$, which meet in the single point $(d_N, 0)$, induction from
 $R_0 = K \times \{0\}$ shows that every $R_N$ has the fixed-point property.
 

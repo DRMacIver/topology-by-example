@@ -32,7 +32,11 @@ spaces.
 *If.* Consider first a point $(d_n, z)$ with $z \ne 0$. The set
 $\{d_n\} \times (T_n \setminus \{0\})$ consists of the points of $\mathcal R(K)$
 with positive $s_n$-th coordinate, so it is open in $\mathcal R(K)$. It is
-homeomorphic to an open subset of the dendrite $T_n$, hence locally connected.
+homeomorphic, by restoring the spine coordinate of $p_n$, to the open subset
+$\{x \in D : x_{s_n} > 0\}$ of the
+[rigid compact dendrite](../spaces/rigid-dendrite/index.md) $D$, which is
+[locally connected](../spaces/rigid-dendrite/locally-connected.md). Hence it is
+locally connected.
 
 Now consider a point $(k, 0)$. Take a connected open neighbourhood $V$ of $k$ in
 $K$ and $\varepsilon > 0$, and let $W$ be the set of points $(k', z)$ of

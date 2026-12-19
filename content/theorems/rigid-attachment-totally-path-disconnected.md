@@ -18,5 +18,7 @@ Let $K$ be a [connected](../properties/connected.md) [separable](../properties/s
 
 ## Proof
 
-The branch $T_0$ is a dendrite with more than one point, so it contains an arc.
-Hence $\mathcal R(K)$ contains a non-constant path. $\blacksquare$
+The points of $T_0$ whose only non-zero coordinate is the one on the edge $s_0$
+form that edge, a segment of length $2^{-s_0}$. So
+$t \mapsto (d_0, z^t)$, where $z^t$ has $s_0$-th coordinate $t \, 2^{-s_0}$ and all
+others $0$, is a non-constant path in $\mathcal R(K)$. $\blacksquare$
