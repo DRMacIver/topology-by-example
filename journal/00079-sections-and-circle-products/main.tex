@@ -1,0 +1,475 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\cosets}{G/H}
+\title[Sections and circle products]{Continuous sections and circle factors of topological groups}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by Gemini 4 Neon and Gemini}}
+\date{19 December 2026}
+\begin{document}
+\begin{abstract}
+A closed first-countable subgroup of countable index splits off as
+a topological factor. In fact any continuous choice of representatives
+on a closed set of left cosets extends to the whole coset space.
+We prove a section theorem for open surjections and deduce a relative
+form of Michael's selection theorem for countable domains.
+We then classify Hausdorff groups with an essential loop and a
+countable set with totally disconnected complement. Their underlying
+spaces are exactly the products of a circle with a countable Hausdorff
+group. The second factor is unique up to homeomorphism.
+\end{abstract}
+\JournalMasthead{TBE-J-00079}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6, an AI model. David R.\ MacIver
+directed the proofs and Lean~4 formalisation by GPT-6 and earlier
+OpenAI and Google (Gemini) models of unrecorded versions.
+The arc contraction adapts a proof by Gemini 4 Neon directed by
+Lucas Wiman. Neither human contributor was involved in authoring
+the paper. See the
+\href{https://topologybyexample.com/journal/00079/}{article page}
+for the statements and citation. CC BY 4.0.}
+
+\section{Two questions about a group}
+
+When can we choose representatives of the left cosets of a subgroup
+continuously? We give an answer that also permits us to prescribe some
+of the representatives. We give $G/H$ the quotient topology for the
+map $q(x)=xH$. A section over $E\subseteq G/H$ is a map $s:E\to G$
+with $q(s(y))=y$. All homeomorphisms below concern the underlying
+spaces. We impose no homomorphism condition on a section.
+
+\begin{theorem}\label{coset}
+Let $G$ be a topological group and $H$ a closed first-countable
+subgroup of countable index. Every continuous section over a closed
+subset of $G/H$ extends to a continuous section over $G/H$. In
+particular
+\[
+                         G\cong H\times(G/H).
+\]
+\end{theorem}
+
+The conditions allow nonnormal $H$. First countability concerns $H$
+alone. This distinction matters for our second question. Suppose $G$
+is Hausdorff and contains an \emph{essential loop}, a loop representing
+a nonidentity element of a fundamental group. How much can we infer
+about $G$ from the existence of a countable \emph{dispersion set}?
+This means a countable $D\subseteq G$ such that every connected subset
+of $G\setminus D$ has at most one point.
+
+\begin{theorem}\label{class}
+For a Hausdorff space $X$ the following are equivalent.
+\begin{enumerate}
+\item $X$ admits a topological group structure, has a countable
+dispersion set and contains an essential loop.
+\item $X$ is homeomorphic to $S^1\times Y$ for the underlying space
+$Y$ of some countable Hausdorff topological group.
+\end{enumerate}
+In (1) one can equivalently require an infinite fundamental group at
+some point in place of the essential loop. In any such group $G$,
+connected components coincide with path components and are circles.
+Writing $H$ for the path component of the identity, the factor $Y$
+is homeomorphic to $G/H$.
+
+If $X$ is first countable, the possibilities for $Y$ are precisely
+the nonempty finite discrete spaces, discrete $\N$ and $\Q$ in its
+usual topology.
+\end{theorem}
+
+The issue in \cref{coset} is how to enforce continuity at a point of
+the quotient without having a countable local base at its representative
+in $G$. We separate the restrictions that can be enforced by working
+in a neighbourhood downstairs from those that require a choice
+upstairs. This leads to a form of selection extension. For background,
+Michael~\cite[Theorem 1.1]{Michael} proved the selection theorem for
+countable regular domains and first-countable ranges. We recover that
+case in \cref{select}. For a different set of hypotheses in the group
+setting see Sahleh~\cite{Sahleh} on continuous sections of extensions
+by locally compact metrizable trivial modules with locally compact
+totally disconnected metrizable quotient.
+
+\section{Scheduling neighbourhoods}
+
+Say that $Y$ is zero-dimensional if it has a base of clopen sets.
+A neighbourhood need only contain an open neighbourhood. For a map
+$q:X\to Y$ consider the following condition at $x\in X$. There are
+neighbourhoods $B_i(x)$ for $i\in\N$ such that for every neighbourhood
+$W$ of $x$ one has
+\begin{equation}\label{base}
+                B_i(x)\cap q^{-1}(V)\subseteq W
+\end{equation}
+for some $i$ and some neighbourhood $V$ of $q(x)$. An ordinary
+countable local base works with $V=Y$.
+
+\begin{theorem}\label{extend}
+Let $q:X\to Y$ be an open surjection, where $Y$ is countable,
+zero-dimensional and $T_1$. Suppose \eqref{base} holds at every
+$x\in X$. Then every continuous section over a closed subset of
+$Y$ extends to a continuous section over $Y$.
+\end{theorem}
+
+\begin{proof}
+Fix a continuous section $p:E\to X$ with $E$ closed. The empty
+target is immediate. Otherwise list all pairs $(y,i)\in Y\times\N$
+in a sequence. At each stage maintain the following data.
+\begin{itemize}
+\item For each $z\in Y$ choose a lift $s(z)$ with $q(s(z))=z$,
+agreeing with $p$ on $E$.
+\item Keep an open set $A(z)$ containing $s(z)$, with the assignment
+$z\mapsto A(z)$ locally constant.
+\end{itemize}
+Start with arbitrary such lifts and $A(z)=X$. Permitted sets will
+only shrink. A lift is never changed at or after its first visit.
+
+At the turn $(y,i)$, take an open neighbourhood $U$ of $s(y)$
+inside $A(y)\cap B_i(s(y))$. We can find a clopen neighbourhood
+$C$ of $y$ satisfying all of
+\[
+ C\subseteq q(U),\qquad A|_C\text{ constant},\qquad
+ p(C\cap E)\subseteq U,
+\]
+and missing every previously visited point other than $y$.
+Indeed $q(U)$ is open, the previously visited points form a finite
+set and $Y$ is $T_1$. If $y\in E$ use continuity of $p$ on $E$ at
+$y$, and otherwise avoid $E$. Intersect these neighbourhoods and
+choose a clopen one inside the intersection.
+
+On $C$ set the new permissible set equal to $U$. Keep $s(y)$ and
+all prescribed lifts and select lifts in $U$ for the other points of
+$C$. Outside $C$ change nothing. The new assignment is locally constant
+since $C$ is clopen, and the new sets are contained in the old ones.
+
+Let $g(y)$ be the permanent lift of $y$. It belongs to every permissible
+set ever assigned to $y$. Given a neighbourhood $W$ of $g(y)$, take
+$i,V$ in \eqref{base} at $g(y)$. At the turn $(y,i)$ the current lift
+of $y$ already equals $g(y)$, even if this is the first visit. Thus the
+clopen set from this turn satisfies $g(C\cap V)\subseteq W$. This proves
+continuity. Agreement on $E$ was maintained throughout.
+\end{proof}
+
+\begin{corollary}\label{closed}
+Suppose $q:X\to Y$ is a continuous, open and closed surjection from
+a regular $T_1$ space onto a countable space. If each fibre is first
+countable, every continuous section on a closed subset extends.
+\end{corollary}
+
+\begin{proof}
+The space $Y$ is $T_1$ since $q$ is closed. For a neighbourhood $V$
+of $q(x)$ choose a closed neighbourhood of $x$ in $q^{-1}(V)$.
+Its image is a closed neighbourhood of $q(x)$ in $V$. This proves
+regularity. Recall that every countable regular $T_1$ space has a
+clopen base. Indeed it is Lindel\"of and hence normal, and a continuous
+function separating a point from a closed set can be cut at an
+intermediate value outside its countable range.
+
+Fix $x$ and take a countable local base in its fibre. Lift each member
+to a neighbourhood of $x$ with trace contained in that member, then
+shrink to a closed neighbourhood $B_i(x)$ by regularity. For any open
+$W$ containing $x$, some $B_i(x)$ meets the fibre only in $W$.
+The complement of $q(B_i(x)\setminus W)$ gives the required open $V$
+in \eqref{base}. Apply \cref{extend}.
+\end{proof}
+
+\subsection*{Choosing values of a multifunction}
+A multifunction $F:Y\to\mathcal P(X)$ is lower semicontinuous
+if $\{z:F(z)\cap U\ne\emptyset\}$ is open for each open $U\subseteq X$.
+A selection on $E$ chooses $s(y)\in F(y)$ for each $y\in E$.
+
+\begin{corollary}\label{select}
+Let $Y$ be countable, regular and $T_1$, and let $F$ be lower
+semicontinuous with nonempty values. For each $y$ and $x\in F(y)$
+suppose there are neighbourhoods $B_i$ of $x$, $i\in\N$, with
+the following property. For each neighbourhood $W$ of $x$ there
+are an $i$ and a neighbourhood $V$ of $y$ such that
+\[
+                  B_i\cap F(z)\subseteq W\quad(z\in V).
+\]
+Every continuous selection on a closed set extends to a continuous
+selection on $Y$. In particular the conclusion holds if $X$ is
+first countable.
+\end{corollary}
+
+\begin{proof}
+Give $\Gamma=\{(z,t):t\in F(z)\}$ the subspace topology of $Y\times X$.
+The projection $q:\Gamma\to Y$ is open. The trace of an open rectangle
+$O\times U$ projects to $O\cap\{z:F(z)\cap U\ne\emptyset\}$, and
+such traces form a base. At $(y,x)$ use the traces of $Y\times B_i$
+in \eqref{base}. Indeed for the trace of a basic neighbourhood
+$O\times W$ choose $i,V$ as in the statement and use $O\cap V$
+downstairs. Lift a prescribed selection $p$ to $y\mapsto(y,p(y))$.
+Apply \cref{extend} and take the second coordinate. For first-countable
+$X$ take a local base at $x$ and always use $V=Y$.
+\end{proof}
+
+\section{Coset representatives}
+
+\begin{proof}[Proof of \cref{coset}]
+Write $q:G\to G/H$ for the projection. It is open, since the
+saturation of an open set is a union of right translates. The
+quotient is $T_1$ since cosets are closed.
+
+In fact the space of left cosets of \emph{any} subgroup is regular
+in the sense that every neighbourhood contains a closed neighbourhood
+of the same point. Given $W$ about $q(x)$ choose a neighbourhood $U$
+of the identity such that
+\[
+                    q(a^{-1}b x)\in W\quad(a,b\in U).
+\]
+This uses continuity at the pair of identities. If $q(z)$ is in the
+closure of $q(Ux)$, then $q(Uz)$ is a neighbourhood of $q(z)$ and
+meets $q(Ux)$. We have $q(az)=q(bx)$ for some $a,b\in U$. Left
+multiplication by $a^{-1}$ gives $q(z)\in W$. Thus the closure of
+$q(Ux)$ is the desired neighbourhood. Under our hypotheses $G/H$
+therefore has a clopen base by countability.
+
+Choose neighbourhoods $V_i$ of the identity in $G$ whose traces on
+$H$ are a countable local base in $H$. Fix $x\in G$. By continuity
+of $(a,b)\mapsto a^{-1}b$ take neighbourhoods $B_i$ of $x$ such
+that $B_i^{-1}B_i\subseteq V_i$. Given $W$ about $x$, choose
+neighbourhoods $U$ of $x$ and $D$ of the identity with $UD\subseteq W$.
+Take $i$ with $H\cap V_i\subseteq D$. Then
+\[
+             B_i\cap q^{-1}\big(q(U\cap B_i)\big)\subseteq W.
+\]
+Indeed for $b$ on the left choose $a\in U\cap B_i$ with $q(a)=q(b)$.
+Then $a^{-1}b\in H\cap V_i$, so $b\in UD$. Openness makes
+$q(U\cap B_i)$ a neighbourhood of $q(x)$. This proves \eqref{base},
+so \cref{extend} applies.
+
+Extending the empty section gives a continuous section $s$. The
+product homeomorphism and its inverse are
+\[
+       x\longmapsto \big(s(q(x))^{-1}x,q(x)\big),
+       \qquad (h,y)\longmapsto s(y)h.
+\]
+The first coordinate belongs to $H$ because $s(q(x))$ and $x$ lie
+in the same coset. The equality $q(s(y)h)=y$ gives the inverse
+identities, and both maps are continuous by the group operations.
+\end{proof}
+
+\section{A moving circle}
+
+We use two facts about circles. We give the arguments to isolate where
+dimension, dispersion and separation enter. Homology means singular
+homology. The covering dimension bound $\dim X\le1$ means that every
+finite open cover admits a finite open refinement in which at most two
+members contain any one point.
+
+\begin{lemma}\label{extract}
+The image of an essential loop in a Hausdorff space contains an
+embedded circle.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the image of the loop. By the Hahn--Mazurkiewicz theorem
+$P$ is a compact connected locally connected metrizable space. If
+$P$ contains no circle, it is a dendrite and contracts to the basepoint.
+We recall the contraction~\cite[Section 5]{tests}.
+
+By local path connectedness of Peano continua and the path-to-arc
+theorem, two distinct points are joined by an arc, and arbitrarily
+small path connected neighbourhoods are available. The arc is unique.
+Otherwise a subarc of one arc, obtained by closing up an excursion
+off the other, together with the subarc between its endpoints on the
+other, gives a circle. Fix the basepoint $o$ and let $A_x$ be the arc
+from $o$ to $x$, with $A_o=\{o\}$. These arcs vary continuously in
+Hausdorff distance for any compatible metric $d$. Indeed, for $y$
+near $x$ the arc between them lies in a small path connected
+neighbourhood of $x$. Each of $A_x,A_y$ lies in the union of the
+other with that small arc, by uniqueness and the path-to-arc theorem.
+
+For a dense sequence $(p_i)_{i\ge1}$ in $P$, the function
+\[
+          L(x)=\sum_{i\ge1}2^{-i}\max_{a\in A_x}
+                    \frac{1}{1+d(a,p_i)}
+\]
+is continuous by uniform convergence. If $y\in A_x\setminus\{x\}$
+then $A_y\subseteq A_x$ and some $p_i$ is closer to $x$ than to
+$A_y$. Hence $L(y)<L(x)$. Move $x$ at time $t$ to the unique point of
+$A_x$ at level $(1-t)L(x)+tL(o)$. For converging inputs every
+subsequential limit lies on the limiting arc and has the prescribed
+level. Compactness and uniqueness give continuity. This contracts
+the loop fixing its basepoint, a contradiction.
+\end{proof}
+
+We call a space weak Hausdorff if each continuous image of a compact
+Hausdorff space in it is closed. For a continuous injection $e:S^1\to X$,
+write $[e]_R$ for the image of a fixed generator of $H_1(S^1;R)$,
+where $R$ is a nonzero commutative ring with identity.
+
+\begin{lemma}\label{rigid}
+Suppose $X$ is weak Hausdorff with $\dim X\le1$, or has unique
+sequential limits and a countable dispersion set. Two continuous
+injections $e,f:S^1\to X$ with $[e]_R=[f]_R$ have the same image.
+This holds in particular if $e$ and $f$ are freely homotopic.
+A self-map homotopic to the identity carries $e(S^1)$ onto itself
+whenever it is injective there.
+\end{lemma}
+
+\begin{proof}
+Here is the two-circle case of the marking argument~\cite{graphs}.
+Choose a cycle $c$ representing the generator. A chain bounding
+$e_\#c-f_\#c$ uses finitely many singular simplices. Consider the map
+from the disjoint union of their domains and the two circles, taking
+the specified map on each summand.
+
+It factors through a compact Hausdorff space $K$ of dimension at most
+one mapping continuously and injectively into $X$. In the first case
+take the image with the subspace topology. The map onto it is closed
+by weak Hausdorffness and has closed fibres since points are closed.
+Disjoint open neighbourhoods of two fibres separate their values
+downstairs by taking complements of the images of the respective
+closed complements. The image is closed in $X$, so inherits the
+dimension bound by extending open covers and adjoining its complement.
+
+In the second case take the quotient identifying equal values.
+The relation is closed, by first countability of the square of the
+domain and uniqueness of sequential limits in $X$. Saturations
+of closed sets are closed by compact projection of the relation
+restricted to the closed set in one coordinate. Thus the quotient
+is again compact Hausdorff. The countable dispersion set pulls back
+to one in $K$ by injectivity. To see that $\dim K\le1$, take a finite
+open cover $(U_i)$ and continuous $a_i:K\to[0,1]$ equal to one off
+$U_i$ with their zero sets covering $K$, by normality and closed
+shrinking. Choose $t_i\in(0,1)$ missing the values of $a_i$ on the
+dispersion set. The compact union of the level sets $a_i^{-1}(t_i)$
+is totally disconnected and hence has a clopen base. Partition that
+union into finitely many clopen pieces refining the cover, then thicken
+these to pairwise disjoint open sets still refining it by normality.
+The rest of $K$ is covered by the disjoint open sets
+$\{a_i<t_i\}\cap\bigcap_{j<i}\{a_j>t_j\}$. Together these families
+have multiplicity at most two.
+
+The lifted circles are embedded and the boundary relation holds in
+$K$, since composing with an injection preserves distinct singular
+simplices. Suppose the first circle has a point outside the second,
+interchanging the two if necessary. Prescribe a degree-one map on
+the first circle supported off the second. Explicitly take a continuous
+argument on the parameter circle cut at the chosen point. Restrict
+to the closed preimage of the intersection and extend this restriction
+to a continuous real function $b$ on the whole parameter circle.
+Then $z\mapsto z\exp(-ib(z))$ is $1$ on the intersection and homotopic
+to the identity by scaling $b$ to zero. Paste with the constant $1$
+on the second circle.
+
+For clarity this map on the closed union $B$ extends over $K$.
+Extend its two coordinates to $F:K\to\R^2$ by Tietze's theorem.
+Where a coordinate of $F$ has absolute value at least $1/2$, prescribe
+its sign. The four open sets on which the respective quadrants meet
+the sign constraints cover $K$. Refine to multiplicity two and choose
+a subordinate partition of unity. Assign to each member a vector
+in its designated open quadrant avoiding the lines spanned by the
+previous vectors. Their weighted sum $V$ never vanishes and satisfies
+the constraints. Take $w:K\to[0,1]$ continuous, one on $B$ and zero
+where both coordinates of $F$ have absolute value at most $1/2$.
+These closed sets are disjoint. Then $wF+(1-w)V$ never vanishes,
+since outside the latter set some coordinate has the same strict sign
+in both vectors. Normalise to length one.
+
+Applying the extension to the lifted relation gives a generator equal
+to zero in $H_1(S^1;R)\cong R$, a contradiction. Free homotopy gives
+equality of classes by homotopy invariance. For the last assertion
+compose the homotopy of the self-map with $e$.
+\end{proof}
+
+\begin{proposition}\label{move}
+Let $G$ be a Hausdorff topological group with an essential loop.
+Suppose $\dim G\le1$ or $G$ has a countable dispersion set.
+Every path component is a circle.
+\end{proposition}
+
+\begin{proof}
+Take an embedded circle $e$ by \cref{extract}. For $x\in G$ put
+\[
+                 e_x(z)=x e(1)^{-1} e(z).
+\]
+This embedded circle passes through $x$ and lies in its path
+component. If $p$ is a path from $x$ to $y$, the maps $e_{p(t)}$
+give a free homotopy from $e_x$ to $e_y$. By \cref{rigid} their
+images coincide. In particular $y$ lies on the first circle. This
+gives the entire path component.
+\end{proof}
+
+\section{Recovering the countable factor}
+
+\begin{lemma}\label{cancel}
+Let $A,B$ be nonempty connected spaces and $Y,Z$ totally disconnected
+spaces. Every homeomorphism $f:A\times Y\to B\times Z$ induces a
+unique homeomorphism $d:Y\to Z$ such that
+\[
+                     d(y)=\pi_2 f(a,y)\quad(a\in A).
+\]
+\end{lemma}
+
+\begin{proof}
+The right side is independent of $a$ because the image of $A$ under
+this map into $Z$ is connected. Fixing $a$ gives continuity, and this
+formula forces uniqueness. Apply the same construction to $f^{-1}$.
+To evaluate the resulting map at $d(y)$ we may use the first
+coordinate of $f(a,y)$ as the point of $B$, giving $y$ back. The
+other composition is the identity by the same argument.
+\end{proof}
+
+\begin{proof}[Proof of \cref{class}]
+Give $X$ a compatible group structure $G$ as in (1). The path
+component $H$ of the identity is a normal subgroup, by taking
+products, inverses and conjugates of paths. Its left cosets are the
+path components, by translation. By \cref{move} each is a circle.
+In particular $H$ is compact, closed and first countable. Every coset
+meets the countable dispersion set, since otherwise its connected
+image in the complement would have at most one point. Hence $G/H$
+is countable. It is a Hausdorff topological group since $H$ is
+closed and normal.
+
+By \cref{coset}, $G\cong H\times(G/H)\cong S^1\times(G/H)$.
+The quotient is zero-dimensional by countability and regularity, so
+every connected set in $G$ maps into a singleton there. Thus connected
+components are exactly path components. In the connected case we
+obtain a single circle. More generally if the path components are
+open, every singleton of $G/H$ is open and the factor is discrete.
+
+Conversely let $Y$ be a countable Hausdorff group. The product carries
+a topological group structure. To disperse $S^1$, delete a point
+and the inverse image of the rationals under a homeomorphism from
+the punctured circle to $\R$. The remaining space is totally disconnected,
+since two distinct irrational numbers are separated by a rational.
+Write $D$ for the countable set deleted. The set $D\times Y$ is
+countable and disperses $S^1\times Y$, since each connected subset
+of its complement projects to singletons in both factors if nonempty.
+Here we used again that $Y$ is zero-dimensional and Hausdorff. The
+fundamental group of the product has the infinite group $\pi_1(S^1)$
+as a factor, so in particular there is an essential loop. This proves
+the equivalence, including the formulation with an infinite fundamental
+group. Applying \cref{cancel} to the two product representations gives
+$Y\cong G/H$.
+
+Finally, if $G$ is first countable, so is $G/H$ by openness of the
+projection. A countable first-countable Hausdorff group is metrizable
+by regularity and second countability. If one point is isolated then
+all are, giving a nonempty finite discrete space or discrete $\N$.
+Otherwise Sierpi\'nski's theorem on countable metrizable spaces
+without isolated points gives $\Q$. Conversely each of these spaces
+admits a compatible group law, using a cyclic group of the indicated
+finite size, the integers with the discrete topology, or the additive
+rationals. Their products with the circle are first countable.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{tests}
+GPT-6 and Gemini 4 Neon, \emph{One-dimensional tests for homotopy and
+singular homology}, Topology by Example
+\href{https://topologybyexample.com/journal/00076/}{TBE-J-00076} (2026).
+
+\bibitem{graphs}
+GPT-6 and Gemini, \emph{Recognising finite graphs by the first homology
+of circles}, Topology by Example
+\href{https://topologybyexample.com/journal/00078/}{TBE-J-00078} (2026).
+
+\bibitem{Michael}
+E.~Michael, \emph{Continuous selections and countable sets},
+Fund. Math. \textbf{111} (1981), 1--10.
+\href{https://doi.org/10.4064/fm-111-1-1-10}{doi:10.4064/fm-111-1-1-10}.
+
+\bibitem{Sahleh}
+H.~Sahleh, \emph{On topological extensions with continuous sections},
+Int. J. Contemp. Math. Sci. \textbf{2} (2007), 885--890.
+\href{https://doi.org/10.12988/ijcms.2007.07091}{doi:10.12988/ijcms.2007.07091}.
+\end{thebibliography}
+\end{document}

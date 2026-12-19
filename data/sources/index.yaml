@@ -23,6 +23,23 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: michael-1981-selections
+  kind: reference
+  authors: [Ernest Michael]
+  title: Continuous selections and countable sets
+  year: 1981
+  journal: Fundamenta Mathematicae
+  volume: 111
+  pages: 1–10
+  doi: 10.4064/fm-111-1-1-10
+
+- id: lattenero-reentry
+  kind: reference
+  authors: [Damián Rafael Lattenero]
+  title: "The Extended Real Line with Reentry: A Compact Path-Connected US-not-KC Space"
+  year: 2026
+  url: https://arxiv.org/abs/2603.03228v6
+
 - id: miller-1937-biconnected
   kind: reference
   authors: [Edwin W. Miller]

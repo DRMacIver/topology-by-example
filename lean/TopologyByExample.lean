@@ -1044,6 +1044,8 @@ public import TopologyByExample.Theorems.CurveTestsModels
 public import TopologyByExample.Theorems.CurveTestsPoints
 public import TopologyByExample.Theorems.CurveTestsPower
 public import TopologyByExample.Theorems.CountableCosetSection
+public import TopologyByExample.Theorems.CountableSelectionExtension
+public import TopologyByExample.Theorems.ConnectedProductCancellation
 public import TopologyByExample.Theorems.DispersionCosets
 public import TopologyByExample.Theorems.DispersionCosetsIff
 public import TopologyByExample.Theorems.DispersionCosetsProduct

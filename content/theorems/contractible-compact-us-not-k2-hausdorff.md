@@ -6,6 +6,8 @@ concerns:
   spaces: [omega-one-plus-one-doubled-endpoint]
 status: lean
 lean: TopologyByExample.UniformCone.doubledEndpoint
+references:
+  - {source: lattenero-reentry, locator: "Open Problem 7.1(2)", note: Question}
 ---
 ## Statement
 
