@@ -135,6 +135,16 @@ Its [nontrivial point stabilizers](../spaces/arcless-frame/nontrivial-point-stab
 also [rule out rigidity](../theorems/wedge-nontrivial-point-stabilizers.md)
 when the frame is wedged with any nonempty Polish space.
 
+The [double away from a dispersion point](../operators/dispersion-double.md)
+shows how the choice of gluing points affects connectedness.
+Two copies of the [complete Erdős dispersion space](../spaces/complete-erdos-dispersion-space/index.md)
+joined away from their dispersion points still have the
+[fixed-point property](../theorems/dispersion-double-fixed-point-property.md),
+but [fail to be biconnected](../theorems/dispersion-double-connectedness.md).
+Starting with the [rigid marked tree over the natural numbers](../spaces/marker-tree-nat-rigid/index.md)
+and choosing different gluing points gives a
+[rigid example](../theorems/dispersion-double-rigidity.md).
+
 The [cone](../operators/uniform-cone.md) gives two contrasting
 infinite-dimensional examples. Over the
 [Rubin–Schori–Walsh space](../spaces/rsw-space/index.md) it has the
