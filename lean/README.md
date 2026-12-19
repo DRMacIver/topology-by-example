@@ -94,6 +94,7 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Spaces/CantorFan*` (cones and suspensions on large Cantor cubes),
   `Spaces/CirclePowerCylinder` (noncompact group examples),
   `Spaces/UpperRationalRay` (supported order automorphisms),
+  `Spaces/CountableActionsTree*` (local actions and fixed points on branching rays),
   `Spaces/CofinalRows` (cofinal tails of discrete rows),
   `Spaces/UniformSpikes*` (metric hedgehogs, suspensions and their products),
   `Spaces/CountableActionsSpi*` (compact tests on a hedgehog),

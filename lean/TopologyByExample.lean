@@ -2079,6 +2079,11 @@ public import TopologyByExample.Spaces.CountableActionsSpineGroups
 public import TopologyByExample.Spaces.CountableActionsSpineSquare
 public import TopologyByExample.Theorems.LocalActionsCharts
 public import TopologyByExample.Spaces.SpherePowerProducts
+public import TopologyByExample.Spaces.CountableActionsTree
+public import TopologyByExample.Spaces.CountableActionsTreeExamples
+public import TopologyByExample.Spaces.CountableActionsTreeGroup
+public import TopologyByExample.Spaces.CountableActionsTreeLong
+public import TopologyByExample.Spaces.CountableActionsTreeMotions
 public import TopologyByExample.Spaces.CofinalRows
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction

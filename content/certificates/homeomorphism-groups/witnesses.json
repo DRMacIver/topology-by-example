@@ -1862,12 +1862,20 @@
       "recipe": "product(solution(tbe-op-6248), large-circle-power)"
     },
     {
+      "pattern": "00000110001101100001000",
+      "recipe": "branching-rational-ray"
+    },
+    {
       "pattern": "00000110001101101100000",
       "recipe": "two-copies-of-open-long-ray"
     },
     {
       "pattern": "00000110001110001001000",
       "recipe": "product(solution(tbe-op-6395), pseudo-arc)"
+    },
+    {
+      "pattern": "00000110001111100001000",
+      "recipe": "branching-reverse-long-rational-ray"
     },
     {
       "pattern": "00000110001111101101000",
