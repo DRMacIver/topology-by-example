@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0073
+resolution: literature_resolution
+side: consistent
+date: '2026-12-19'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HusekSequences.husek
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  The CH case of Hušek's problem. See I. Juhász, Convergence and character
+  spectra of compact spaces (Hejnice, 2010), slide 5, on the bound by the
+  continuum. Take the closure of a countably infinite subset. If every
+  point there is Gδ, use first countability and compactness. Otherwise
+  the traces on a countable dense set give an ω₁-indexed neighbourhood
+  base under CH. At each countable ordinal, meet all earlier requirements
+  while avoiding the previously chosen points. This proves only the
+  positive consistency direction.
