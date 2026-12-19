@@ -1,6 +1,8 @@
 ---
 name: Real layered space
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨0, 0⟩⟩"}
 lean:
   type: TopologyByExample.Spaces.RealLayeredSpace.X
   module: TopologyByExample.Spaces.SparseTwin055
