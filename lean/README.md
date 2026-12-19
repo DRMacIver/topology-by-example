@@ -2361,8 +2361,9 @@ remaining separable question.
   dispersion point, is homogeneous, or is strongly locally homogeneous are not rigid.
 - `Theorems/ProductNonGroup.lean`: if the product of a preconnected space and a totally
   disconnected space admits a topological group structure, so does the preconnected factor.
-- `Spaces/CubeBouquet.lean`: the convergent bouquet of cubes `[0, 1]^m`, which meet only at the
-  origin and converge to it.
+- `Spaces/CubeBouquet.lean`: the convergent bouquet of cubes, main's shrinking bouquet
+  `Sweep30F2Witnesses.BouquetOfCubes` (`Theorems/Consolidated/Sweep30Part05.lean`): it is metrizable,
+  has the fixed-point property, has the origin as a cut point and is not rigid.
 - `Spaces/DyadicL2GroupDimension.lean`, `Theorems/PolishSpacesPlaneValues.lean`,
   `Spaces/ErdosNormExtensionValues.lean` and `Theorems/PolishSpacesPseudoArcValues.lean`: values of
   the dyadic `ℓ²` group, the integer-punctured and irrational-coordinate planes, the Erdős

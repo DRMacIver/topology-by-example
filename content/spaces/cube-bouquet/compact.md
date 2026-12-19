@@ -1,9 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CubeBouquet.compactSpace
+lean: TopologyByExample.OpenProblems.Solutions.Sweep30F2Witnesses.BouquetOfCubes.compactSpace
 ---
-The conditions defining $X$ are closed conditions on the coordinates: each coordinate lies in $[0,1]$, the
-coordinates $(m, j)$ with $j \ge m$ vanish, and for $m \ne m'$ one of any two coordinates $(m, j)$, $(m', j')$
-vanishes. So $X$ is a closed subset of the compact product $[0,1]^{\mathbb{N} \times \mathbb{N}}$.
-$\blacksquare$
+We show that $X$ is closed in the compact space $[0,1]^{\mathbb{N}}$. Let $x \notin X$. The coordinates
+of $x$ do not all vanish outside a single block, so there are coordinates $i$ and $j$ in two different
+blocks with $x_i \ne 0$ and $x_j \ne 0$. The set of points $y$ with $y_i \ne 0$ and $y_j \ne 0$ is open,
+contains $x$, and misses $X$, since a point of $X$ vanishes outside one block. $\blacksquare$
