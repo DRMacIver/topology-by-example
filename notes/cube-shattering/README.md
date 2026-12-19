@@ -1182,6 +1182,25 @@ face. No fixed background is excluded. **68,660** cubes of dimension
 40 remain intact. The union of the original cubes falls from
 2,488,435,331,825,664 to **2,483,977,961,078,784** assignments.
 
+## Cut-point spaces and compact exhaustions
+
+The [five implications](cut-points-and-games.txt) leave all **68,660**
+maximum cubes at `175eed5e4` intact. Their dimension stays 40.
+Nevertheless the full ZFC count falls from 7,678,593,155,418,047,243
+to **7,033,220,728,931,399,271**, a reduction of **8.405%** or
+**0.12666 effective bits**. This illustrates why we also look for
+exclusions outside the maximum cubes.
+
+* Every $T_1$ cut-point space is semi-Hausdorff. Under the countable
+  chain condition, the [endpoints of an injective path](../../content/theorems/cut-point-space-ccc-path-endpoints.md)
+  have disjoint open neighbourhoods. This gives Hausdorff and locally
+  Hausdorff criteria.
+* In a hereditarily Lindelöf countably paracompact space, a winning
+  $k$-Menger strategy gives a countable family cofinal in the compact
+  subsets.
+* In a $W$-space the $k$-Menger selection property alone gives compact
+  neighbourhoods.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1219,6 +1238,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/base
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-point-bumps.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/radial-orbits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-one-and-compact-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cut-points-and-games.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
