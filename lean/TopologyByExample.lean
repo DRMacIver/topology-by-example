@@ -817,6 +817,8 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.CofiniteSymmetry
+public import TopologyByExample.Theorems.CountableToronto
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1664,6 +1666,11 @@ public import TopologyByExample.Theorems.CompactCircleDetection
 public import TopologyByExample.Theorems.CompactCircleLocal
 public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
+public import TopologyByExample.Theorems.TorontoCategory
+public import TopologyByExample.Theorems.TorontoCovers
+public import TopologyByExample.Theorems.TorontoOrder
+public import TopologyByExample.Theorems.TorontoOrderProps
+public import TopologyByExample.Theorems.TorontoTypes
 public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
