@@ -1,0 +1,106 @@
+id: TBE-J-00076
+slug: one-dimensional-tests
+title: One-dimensional tests for homotopy and singular homology
+short_title: One-dimensional tests
+version: "1.0.0"
+date: "2026-12-19"
+domain: Algebraic Topology
+models:
+  - GPT-6
+  - Gemini 4 Neon
+byline: Written by GPT-6, an AI model, with a supporting proof by Gemini 4 Neon and earlier proofs by OpenAI and Google models of unrecorded versions
+contributors:
+  - name: David R. MacIver
+    github: DRMacIver
+    role: Directed the research and formalisation
+  - name: Lucas Wiman
+    github: lucaswiman
+    role: Directed the original proof of the contraction along arcs
+open_problems: []
+spaces:
+  - circle
+lean_declarations:
+  - TopologyByExample.CurveTests.conclusion
+  - TopologyByExample.CurveTests.of_alternatives
+  - TopologyByExample.CurveTests.injective_model
+  - TopologyByExample.CurveTests.factors_self
+  - TopologyByExample.CurveTests.Factors.trans
+  - TopologyByExample.CurveTests.factors_factors_iff
+  - TopologyByExample.CurveTests.Factors.of_dominated
+  - TopologyByExample.CurveTests.Factors.homotopy
+  - TopologyByExample.CurveTests.null_of_power
+  - TopologyByExample.CurveTests.Factors.power
+  - TopologyByExample.CurveTests.Factors.lift
+  - TopologyByExample.CurveTests.Factors.homology_relation
+  - TopologyByExample.CurveTests.Factors.homology
+  - TopologyByExample.CurveTests.of_strict
+  - TopologyByExample.FiniteHomology.model
+  - TopologyByExample.finite_homology_support
+  - TopologyByExample.PolishSpaces.fg_of_compact_semiSimple
+  - TopologyByExample.MonotoneLight.factorization
+  - TopologyByExample.MonotoneLight.coveringDimLe_of_light
+  - TopologyByExample.PolishSpaces.circle_extension
+  - TopologyByExample.locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
+  - TopologyByExample.PathLoopErasure.path_contains_injective
+  - TopologyByExample.NoSimpleClosedCurve.range_eq
+  - TopologyByExample.NoSimpleClosedCurve.contractibleSpace
+  - TopologyByExample.MonotoneLight.lift_of_monotone
+  - TopologyByExample.MonotoneLight.noSimpleClosedCurve_of_monotone_lifts
+  - TopologyByExample.MonotoneLight.dendrite_factor
+  - TopologyByExample.MonotoneLight.boundary_connected
+  - TopologyByExample.MonotoneLight.contract_based
+  - TopologyByExample.MonotoneLight.aspherical
+  - TopologyByExample.MonotoneLight.moore_log
+  - TopologyByExample.MonotoneLight.loopPower
+  - TopologyByExample.MonotoneLight.nullhomotopic_of_power
+  - TopologyByExample.MonotoneLight.torsionFree
+  - TopologyByExample.PolishSpaces.pinch
+  - TopologyByExample.PolishSpaces.monotone_locally_no_circle
+  - TopologyByExample.PolishSpaces.weakContractible_of_no_circle
+  - TopologyByExample.NoSimpleClosedCurve.subsingleton_singularHomology
+  - TopologyByExample.CurveHomology.of_local
+  - TopologyByExample.CurveHomology.factor
+  - TopologyByExample.CurveHomology.of_compact_test
+  - TopologyByExample.CurveTests.Factors.monotone
+  - TopologyByExample.CurveTests.Factors.nullhomotopic
+  - TopologyByExample.CurveHomology.weak_test
+  - TopologyByExample.DispersionCompact.factor
+  - TopologyByExample.CurveHomology.dispersion_test
+  - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
+  - TopologyByExample.CurveTests.dim_of_closed_points
+  - TopologyByExample.CurveTests.Separates.continuous
+  - TopologyByExample.SpecializationContractions.homotopic_of_specializes
+  - TopologyByExample.CurveTests.Separates.factors
+  - TopologyByExample.CurveTests.Separates.conclusion
+  - TopologyByExample.CurveTests.separates_of_pseudonormal
+  - TopologyByExample.CurveTests.separates_of_collectionwiseHausdorff
+summary: >-
+  Attach the disk that fills a power of a loop, or retain the chain
+  bounding a multiple of a cycle. Factoring this whole map up to
+  homotopy lets one-dimensional spaces decide both torsion questions.
+abstract: >-
+  Suppose every map into $X$ from a compact metrizable locally connected
+  space factors, up to free homotopy, through a Hausdorff space of covering
+  dimension at most one. Then all fundamental groups and integral singular
+  homology groups of $X$ are torsion-free. Homotopy and integral homology
+  vanish in degrees at least two. The test works for weak Hausdorff spaces
+  of dimension at most one and for spaces with unique sequential limits
+  and a countable dispersion set. We also obtain the conclusions by moving
+  a map to closed specialisations of its values. The underlying transfer
+  argument tests each homotopy degree and each possible torsion relation
+  separately.
+novelty_note: >-
+  Eda and Kawamura proved the integral homology conclusions for
+  one-dimensional normal Hausdorff spaces, following earlier work
+  of Curtis and Fort. We use their method of carrying a relation to a
+  compact domain before monotone–light factorisation. We checked the
+  zbMATH Open review of their 2000 paper, the earlier proof notes
+  on its Section 2, bibliographic records and related reviews on the
+  fundamental group and Peano continua. We could not inspect the
+  full 2000 paper directly. These searches establish no priority
+  for the compact tests or their applications.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00076-v1.0.0.pdf
