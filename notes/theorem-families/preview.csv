@@ -1,0 +1,70 @@
+pr,hypotheses,conclusion
+1160,countable-dimensional countable-spread frechet-urysohn abelian-homeomorphism-group,cardinality-at-most-c
+1160,countable-dimensional countable-spread frechet-urysohn countable-homeomorphism-group,cardinality-at-most-c
+1160,countable-dimensional countable-spread frechet-urysohn has-countable-dispersion-set,cardinality-at-most-c
+1160,countable-dimensional countable-spread frechet-urysohn t0,cardinality-at-most-c
+1160,countable-dimensional countable-spread frechet-urysohn torsion-homeomorphism-group,cardinality-at-most-c
+1160,countable-dimensional hereditarily-lindelof abelian-homeomorphism-group,cardinality-at-most-c
+1160,countable-dimensional hereditarily-lindelof countable-homeomorphism-group,cardinality-at-most-c
+1160,countable-dimensional hereditarily-lindelof has-countable-dispersion-set,cardinality-at-most-c
+1160,countable-dimensional hereditarily-lindelof ~has-nontrivial-convergent-sequence,cardinality-at-most-c
+1160,countable-dimensional hereditarily-lindelof t0,cardinality-at-most-c
+1160,countable-dimensional hereditarily-lindelof torsion-homeomorphism-group,cardinality-at-most-c
+1160,countable-spread radial countable-dimensional abelian-homeomorphism-group,cardinality-at-most-c
+1160,countable-spread radial countable-dimensional countable-homeomorphism-group,cardinality-at-most-c
+1160,countable-spread radial countable-dimensional has-countable-dispersion-set,cardinality-at-most-c
+1160,countable-spread radial countable-dimensional t0,cardinality-at-most-c
+1160,countable-spread radial countable-dimensional torsion-homeomorphism-group,cardinality-at-most-c
+1160,sequential countable-dimensional hereditarily-separable,weight-at-most-c
+1160,sequential countable-dimensional countable-spread abelian-homeomorphism-group,cardinality-at-most-c
+1160,sequential countable-dimensional countable-spread countable-homeomorphism-group,cardinality-at-most-c
+1160,sequential countable-dimensional countable-spread has-countable-dispersion-set,cardinality-at-most-c
+1160,sequential countable-dimensional countable-spread t0,cardinality-at-most-c
+1160,sequential countable-dimensional countable-spread torsion-homeomorphism-group,cardinality-at-most-c
+1160,gdelta-diagonal countable-extent,cardinality-at-most-c
+1160,lindelof countable-tightness t2 gdelta-points,cardinality-at-most-c
+1160,hereditarily-separable cardinality-at-most-c,weight-at-most-c
+1160,k2-space well-filtered r0 hereditarily-lindelof,sequential
+1160,countable-spread pseudoradial locally-hausdorff,countable-tightness
+1160,countable-spread pseudoradial r1,countable-tightness
+1160,lindelof countable-tightness semi-hausdorff density-at-most-c gdelta-points,cardinality-at-most-c
+1160,k2-space well-filtered r0 sigma-locally-finite-network,sequential
+1160,k2-space well-filtered r0 countable-spread,countable-tightness
+1161,hereditarily-lindelof has-countable-dispersion-set,cardinality-at-most-c
+1161,hereditarily-lindelof totally-disconnected,gdelta-points
+1161,lindelof gdelta-points,below-measurable
+1162,quasi-sober hereditarily-lindelof,density-at-most-c
+1162,quasi-sober hereditarily-lindelof r0 abelian-homeomorphism-group,cardinality-at-most-c
+1162,quasi-sober hereditarily-lindelof r0 countable-homeomorphism-group,cardinality-at-most-c
+1162,quasi-sober hereditarily-lindelof r0 torsion-homeomorphism-group,cardinality-at-most-c
+1162,quasi-sober hereditarily-lindelof t-d,cardinality-at-most-c
+1162,weakly-lindelof extremally-disconnected open-components,countable-chain-condition
+1162,weakly-lindelof extremally-disconnected countable-pi-character,countable-chain-condition
+1162,weakly-lindelof extremally-disconnected countable-tightness,countable-chain-condition
+1165,completely-metrizable separable path-connected admits-topological-group-structure,locally-path-connected
+1166,abelian-homeomorphism-group countable-pi-character finitely-many-orbits hereditarily-lindelof,separable
+1166,abelian-homeomorphism-group countable-pi-character open-orbits lindelof,separable
+1166,countable-pi-character countably-paracompact countable-chain-condition,~closed-discrete-continuum
+1166,countable-pi-character normal countable-chain-condition,~closed-discrete-continuum
+1169,normal weakly-lindelof collectionwise-hausdorff,countable-extent
+1169,r0 finite-dimensional abelian-homeomorphism-group density-at-most-c,below-measurable
+1169,r0 finite-dimensional countable-homeomorphism-group density-at-most-c,below-measurable
+1169,r0 finite-dimensional has-countable-dispersion-set density-at-most-c,below-measurable
+1169,r0 finite-dimensional locally-countable density-at-most-c,below-measurable
+1169,r0 finite-dimensional density-at-most-c ~has-nontrivial-convergent-sequence,below-measurable
+1169,r0 finite-dimensional torsion-homeomorphism-group density-at-most-c,below-measurable
+1169,semiregular abelian-homeomorphism-group density-at-most-c,below-measurable
+1169,semiregular countable-homeomorphism-group density-at-most-c,below-measurable
+1169,semiregular has-countable-dispersion-set density-at-most-c,below-measurable
+1169,semiregular locally-countable density-at-most-c,below-measurable
+1169,semiregular density-at-most-c ~has-nontrivial-convergent-sequence,below-measurable
+1169,semiregular torsion-homeomorphism-group density-at-most-c,below-measurable
+1169,t1 finite-dimensional density-at-most-c,below-measurable
+1171,abelian-homeomorphism-group torsion-homeomorphism-group countable-spread finitely-many-orbits weakly-locally-compact,lindelof
+1171,abelian-homeomorphism-group torsion-homeomorphism-group countable-spread finitely-many-orbits core-compact,lindelof
+1171,abelian-homeomorphism-group torsion-homeomorphism-group countable-spread finitely-many-orbits locally-countable,lindelof
+1171,abelian-homeomorphism-group torsion-homeomorphism-group countable-spread countable-pi-character finitely-many-orbits,separable
+1171,abelian-homeomorphism-group torsion-homeomorphism-group countable-spread open-orbits weakly-locally-compact,lindelof
+1171,abelian-homeomorphism-group torsion-homeomorphism-group countable-spread open-orbits core-compact,lindelof
+1171,abelian-homeomorphism-group torsion-homeomorphism-group countable-spread open-orbits locally-countable,lindelof
+1171,abelian-homeomorphism-group torsion-homeomorphism-group countable-spread countable-pi-character open-orbits,separable

@@ -45,6 +45,18 @@ def test_row_recognition_keeps_ambient_and_rejects_unknown_tail(toy):
     assert targets(toy, items, body + ' ∧ Hidden X')[2] == ['q']
 
 
+def test_ranked_triple_recognition_preserves_all_signs(toy):
+    items = [{'lean_name': 'FrontierMined.RankedTriple009', 'id': 'q', 'locator': ''}]
+    body = """def RankedTriple009 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    ¬(ToyAlpha X) ∧
+    ToyBeta X ∧
+    ToyGamma X"""
+    assert targets(toy, items, body) == (
+        {'q': [('alpha', False), ('beta', True), ('gamma', True)]}, {}, [])
+    assert targets(toy, items, body + ' ∧ Hidden X')[2] == ['q']
+
+
 def test_partial_profile_tracks_which_inputs_were_used(toy):
     trace = reconstruct(toy, [('gamma', False), ('alpha', True)], [('beta', True)])
     assert trace.inputs == (('alpha', True),)

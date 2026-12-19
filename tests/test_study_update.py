@@ -225,3 +225,37 @@ def test_verification_replays_every_row_without_source(study, tmp_path, toy):
     forged["rows"][0]["verified_witnesses"] = ["s001"]
     with pytest.raises(ValueError, match="wrong pattern"):
         module.verify_inventory(toy, forged)
+
+
+def test_ambient_requires_positive_evidence_even_outside_projected_bits(study, toy, tmp_path):
+    out = tmp_path / 'run'
+    study.write_text(yaml.safe_dump({'id': 'toy-study', 'properties': PROPS[:2], 'ambient': ['gamma']}))
+    run(study, out, toy, verify=True)
+    assert witnessed(out) == {'10', '01'}
+    forged = inventory(out)
+    next(r for r in forged['rows'] if r['pattern'] == '11')['verified_witnesses'] = ['s110']
+    with pytest.raises(ValueError, match='ambient'):
+        module.verify_inventory(toy, forged)
+    del toy.spaces['s001'].values['gamma']
+    run(study, out, toy, verify=True)
+    assert witnessed(out) == {'01'}
+    assert inventory(out)['incomplete_witnesses']['s001'] == ['gamma']
+
+
+def test_ambient_restricts_projection_and_cache_context(study, toy, tmp_path):
+    out = tmp_path / 'run'
+    spec = {'id': 'toy-study', 'properties': PROPS, 'ambient': ['alpha']}
+    study.write_text(yaml.safe_dump(spec))
+    run(study, out, toy, verify=True, limit=4, search_steps=1, max_evaluations=100)
+    assert {r['pattern'] for r in inventory(out)['rows']} == {'100', '101', '110', '111'}
+    assert witnessed(out) == {'100', '101', '110'}
+    study.write_text(yaml.safe_dump({**spec, 'ambient': ['beta']}))
+    with pytest.raises(ValueError, match='context'):
+        run(study, out, toy)
+
+
+@pytest.mark.parametrize('ambient', ['alpha', ['missing'], ['alpha', 'alpha'], [1]])
+def test_invalid_ambient_is_rejected(study, toy, tmp_path, ambient):
+    study.write_text(yaml.safe_dump({'id': 'toy-study', 'properties': PROPS, 'ambient': ambient}))
+    with pytest.raises(ValueError, match='ambient'):
+        run(study, tmp_path / 'run', toy)

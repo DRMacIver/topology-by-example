@@ -1,0 +1,36 @@
+pr,hypotheses,conclusion
+1175,semilocally-simply-connected dim-at-most-one collectionwise-hausdorff t0 countably-metacompact countable-dimensional,torsion-free-fundamental-group
+1175,semilocally-simply-connected dim-at-most-one collectionwise-hausdorff t0 torsion-homeomorphism-group finitely-many-orbits,torsion-free-fundamental-group
+1175,semilocally-simply-connected dim-at-most-one collectionwise-hausdorff fixed-point-property,torsion-free-fundamental-group
+1175,semilocally-simply-connected dim-at-most-one collectionwise-hausdorff t0 countably-metacompact meta-lindelof,torsion-free-fundamental-group
+1175,semilocally-simply-connected dim-at-most-one collectionwise-hausdorff t0 submetacompact,torsion-free-fundamental-group
+1175,semilocally-simply-connected dim-at-most-one collectionwise-hausdorff van-douwen-d-space,torsion-free-fundamental-group
+1175,semilocally-simply-connected dim-at-most-one pseudonormal fixed-point-property,torsion-free-fundamental-group
+1175,semilocally-contractible dim-at-most-one countably-paracompact van-douwen-d-space,torsion-free-fundamental-group
+1175,semilocally-contractible dim-at-most-one locally-relatively-compact,torsion-free-fundamental-group
+1175,semilocally-contractible dim-at-most-one countably-paracompact meta-lindelof,torsion-free-fundamental-group
+1175,semilocally-contractible dim-at-most-one countably-paracompact submetacompact,torsion-free-fundamental-group
+1175,locally-path-connected semilocally-simply-connected dim-at-most-one countably-paracompact van-douwen-d-space,torsion-free-fundamental-group
+1175,locally-path-connected semilocally-simply-connected dim-at-most-one locally-relatively-compact,torsion-free-fundamental-group
+1175,locally-path-connected semilocally-simply-connected dim-at-most-one countably-paracompact meta-lindelof,torsion-free-fundamental-group
+1175,locally-path-connected semilocally-simply-connected dim-at-most-one countably-paracompact submetacompact,torsion-free-fundamental-group
+1175,weakly-locally-simply-connected dim-at-most-one countably-paracompact van-douwen-d-space,torsion-free-fundamental-group
+1175,weakly-locally-simply-connected dim-at-most-one locally-relatively-compact,torsion-free-fundamental-group
+1175,weakly-locally-simply-connected dim-at-most-one countably-paracompact meta-lindelof,torsion-free-fundamental-group
+1175,weakly-locally-simply-connected dim-at-most-one countably-paracompact submetacompact,torsion-free-fundamental-group
+1176,strongly-choquet collectionwise-hausdorff van-douwen-d-space menger ~empty-space-property,~nowhere-locally-compact
+1176,strongly-choquet collectionwise-hausdorff open-orbits van-douwen-d-space menger,locally-relatively-compact
+1176,strongly-choquet paracompact menger ~empty-space-property,~nowhere-locally-compact
+1176,strongly-choquet paracompact open-orbits menger,locally-relatively-compact
+1176,strongly-choquet semi-hausdorff rothberger countable-chain-condition,countable-pi-weight
+1176,strongly-choquet semi-hausdorff rothberger ~empty-space-property,has-isolated-point
+1176,strongly-choquet semiregular rothberger ~empty-space-property,~nowhere-locally-compact
+1176,strongly-choquet semiregular r0 rothberger countable-chain-condition,countable-pi-weight
+1176,semi-hausdorff strategically-rothberger second-category,has-isolated-point
+1176,semiregular strategically-rothberger second-category,~nowhere-locally-compact
+1179,strongly-choquet countably-metacompact collectionwise-hausdorff van-douwen-d-space menger,strategically-menger
+1179,strongly-choquet countably-metacompact collectionwise-hausdorff van-douwen-d-space rothberger,strategically-rothberger
+1179,strongly-choquet paracompact menger,strategically-menger
+1181,k-rothberger strategically-k-menger,strategically-k-rothberger
+1181,strategically-menger rothberger,strategically-rothberger
+1183,completely-metrizable separable connected countable-dense-homogeneous,strongly-2-homogeneous
