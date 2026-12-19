@@ -29,6 +29,6 @@ finitely many coordinates.
 This space is [compact](compact.md) and [metrizable](metrizable.md). It is
 [contractible](contractible.md) and [locally connected](locally-connected.md), has the
 [fixed-point property](fixed-point-property.md), and the origin is a [cut point](has-cut-point.md).
-It contains a cube of every dimension, so it is [not finite-dimensional](finite-dimensional.md), but
+It contains a cube of every finite dimension, so it is [not finite-dimensional](finite-dimensional.md), but
 it is a countable union of cubes and therefore [countable-dimensional](countable-dimensional.md).
 It is [not rigid](rigid.md).
