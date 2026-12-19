@@ -438,6 +438,185 @@ cover, so the dimension bounds are unchanged. This gives both a rigid
 and a nonrigid punctiform example in each of the four dimension
 classes, all with the fixed-point property and none biconnected.
 
+\subsection{Rigid attachments without new paths}
+
+To make a space rigid while preserving total path disconnectedness,
+replace the dendrites by a tree $T$ of pseudo-arcs. In a pseudo-arc
+$P$ choose a basepoint $o$ and a dense sequence of distinct marks
+$m_k$ avoiding $o$. Enumerate pairs $(i,k)$ by
+\[
+  c(i,k)=
+    \begin{cases}
+       k^2+i & i<k,\\
+       i^2+i+k & i\ge k .
+    \end{cases}
+\]
+Start with copy $0$ of $P$. At step $b=c(i,k)$ add $b+1$ copies of
+$P$, each with $o$ identified with mark $m_k$ in copy $i$. Number
+the new copies consecutively. Since $i\le b$, the parent already
+exists. Take the inverse limit of the finite stages, collapsing
+each added copy to its attachment point. Equivalently, in $P^{\N}$
+a noninitial coordinate different from $o$ forces the parent
+coordinate to be the corresponding mark, and at most one child
+of each parent may differ from $o$.
+
+The tree is compact, connected and totally path disconnected. Its
+finite stages have dimension at most one by the closed sum theorem,
+and any finite open cover of the limit can be refined by cylinders
+from a common finite stage. It also has the fixed-point property.
+For a single attachment, project a self-map restricted to the old
+space back onto that space. If a fixed point of this projection is
+moved by the original map, it must be the attachment point and its
+image lies in the new copy. Project onto the new copy instead.
+Its projected self-map moves the root, so a fixed point there has
+a singleton fibre and is fixed by the original map. This proves
+the finite-stage assertion by induction. For a self-map $f$ of the
+limit and the stage projections $p_n$, the closed sets
+$\{t:p_n f(t)=p_n(t)\}$ are therefore nonempty. They decrease, so
+compactness gives a common point, fixed by $f$.
+
+Deleting the mark indexed by $b$ leaves $b+2$ components, one on
+the original side and one for each added copy. Indeed a punctured
+pseudo-arc is connected. The partition at the end of step $b$ pulls
+back to a relatively clopen partition of the punctured limit, since
+no later copy attaches at the deleted point. Each part stays connected
+by density of its increasing finite stages. The same argument gives
+connected complement for an unmarked point of a finite stage. For a
+point on an infinite branch the dense connected union of all finite
+stages already misses it. The marks thus have distinct puncture counts
+and form a dense set, proving rigidity.
+
+Now let $X$ be a nondegenerate Polish space. Repeat every term of a
+dense sequence infinitely often to obtain $(d_n)$. Choose distinct
+unmarked roots $r_n$ of $T$. Put
+\[
+  \mathcal A(X)=(X\times\{r\})\cup\bigcup_n L_n
+  \ \subseteq X\times T^{\N},\qquad
+  L_n=\{(d_n,t):t_j=r_j\text{ for }j\ne n\}.
+\]
+Each punctured leaf is open. A homeomorphism cannot take a point
+of attachment into a punctured leaf. Otherwise infinitely many
+punctured leaves accumulating at that point would map to sets
+meeting the target leaf, clopen after removal of the image point.
+Their traces contradict the finiteness of the puncture count there.
+By density and the inverse homeomorphism the core is invariant.
+The components off it are the punctured leaves. A homeomorphism
+must carry their closures to one another by the identity in $T$
+coordinates. The distinct roots rule out all permutations except
+the identity. This fixes every leaf pointwise and hence the core.
+
+The attachment is closed in the product and is Polish. It preserves
+and reflects compactness and local compactness by the closed core
+and compactness of $T$. The countable closed cover by the core
+and leaves gives the same equivalence for $\sigma$-compactness
+and for each of our four dimension bounds. Paths can vary only
+in the core coordinate. The fixed-point argument for a single
+attachment still works, since an image outside the core lies in
+just one leaf. For instance, applying $\mathcal A$ to the pseudo-arc
+and to the arcless frame gives two rigid arcless continua separated
+by the fixed-point property.
+
+\subsection{Preserving a countable dispersion set}
+
+Every leaf of $\mathcal A(X)$ contains a pseudo-arc, so a countable
+dispersion set is impossible. Replace the pseudo-arc in the triangular
+schedule by a frame $B$ as follows. Choose a minimal subcontinuum $K$
+joining the two points $p,q$ used in the arcless frame and take
+the same twelve edges with $K$ as the model edge.
+
+The choice of $K$ is possible.
+Every nonempty chain of subcontinua containing $p,q$ has compact
+intersection containing both. If the intersection were disconnected,
+separate its two closed parts by disjoint open sets. By compactness
+some member of the chain would lie in their union, meeting both.
+This contradicts connectedness, so Zorn's lemma applies.
+
+For $x\in K$ every nonempty clopen part of $K\setminus\{x\}$
+contains a surviving endpoint. Otherwise its complement together
+with $x$ is a proper closed subset containing $p,q$. It is connected,
+since in a separation the part missing $x$ would be clopen in $K$.
+This contradicts minimality.
+
+Now delete a tuple $z$ from the frame $B$. The four vertices with a
+single $q$ and the other coordinates $p$ are joined in pairs by two
+edges meeting at a vertex with two entries $q$. Choose $k$ with
+$z_k=p$. The three edges with the $k$th coordinate fixed at $q$
+survive intact and meet at a single vertex. Each other surviving
+single-$q$ vertex joins this union by varying the $k$th coordinate,
+since only that vertex itself has $k$th coordinate $p$ on this edge.
+At each surviving double-$q$ vertex at least one incident edge is
+intact. Thus all surviving vertices lie in the same connected
+component. Any nonempty clopen part of the punctured frame must meet
+a surviving vertex by the endpoint property on a punctured edge
+and connectedness on an intact edge. This proves connectedness of
+the punctured frame.
+
+The proof by puncture counts gives a rigid tree $T$ of copies of $B$.
+Attaching copies of $T$ to a nondegenerate Polish space $X$ along a
+repeated dense sequence with distinct noncut roots gives the rigid
+frame attachment $\mathcal F(X)$. Projection onto the first leaf
+followed by projection onto its initial frame gives a retraction
+onto $B$. Composing with the rotation of $B$ and inclusion gives a
+fixed-point-free self-map of $\mathcal F(X)$.
+
+The frame $B$ inherits a countable dispersion set from the original
+arcless frame by restriction.
+
+Choose a countable dispersion set $D$ in $B$. Remove its copy from
+every piece of the marked tree. Let $S$ be a connected subset of
+the remainder. If its $n$th projection misses $D$, that projection
+is constant. Otherwise take a value $v\in D$ of this projection.
+Its fibre in $S$ is closed and also open. Indeed, no point of this
+fibre lies in the $n$th piece. If a later coordinate differs from
+the basepoint, this open condition determines all earlier coordinates
+by the attachment rules. If no later coordinate differs, the $n$th
+coordinate must be the basepoint and the earlier coordinates differ
+from the tuple at which piece $n$ attaches. This inequality persists
+on a neighbourhood and forces coordinate $n$ to remain at the
+basepoint. Thus the fibre is open, as asserted. By connectedness
+the projection is constant in either case. This works for every $n$,
+so $S$ has at most one point.
+
+If $X$ has a countable dispersion set, remove it from the core along with all the
+points of attachment and a countable dispersion set from each leaf.
+Each leaf meets the remainder in a clopen set. Thus a connected
+subset lies in one such set or in the remaining core. In either
+case it has at most one point.
+
+Consequently $T$ also has dimension at most one by compactness.
+The same dimension and compactness arguments as for $\mathcal A$
+apply. For a disconnected rigid example take $T\sqcup\mathcal F(T)$.
+Every puncture of $T$ has finitely many components, while deleting
+a point of attachment from $\mathcal F(T)$ gives infinitely many
+disjoint nonempty clopen sets. Thus the two components cannot be
+exchanged, and each is rigid.
+
+\subsection{A product obstruction from one compact factor}
+
+Suppose a metrizable space contains a nondegenerate connected set
+and a second metrizable space contains a nondegenerate continuum.
+Their product has dimension greater than one. To see why compactness
+on just one side suffices, pass to the closed product $C\times K$
+of the closure of the first set and the continuum. Choose distinct
+$p,q\in C$ and distinct $a,b\in K$. Take a continuous
+$g:K\to[0,2\pi]$ with $g(a)=0$ and $g(b)=2\pi$.
+
+In dimension at most one, the circle extension theorem would give
+$F:C\times K\to S^1$ equal to $1$ on $C\times\{a,b\}$ and
+$\{p\}\times K$, with $F(q,y)=e^{ig(y)}$. Having a continuous
+argument vanishing at $a,b$ is a locally constant condition on the
+sections $F(x,\cdot)$. Indeed, for $z$ near $x$ the quotient
+$F(z,y)/F(x,y)$ lies in the open right half-plane for every $y$
+by compactness of $K$. Its principal argument vanishes at both
+points, so one can pass between arguments by addition or subtraction.
+Connectedness of $C$ carries the condition from $p$ to $q$. This
+is impossible since every argument at $q$ differs from $g$ by a
+constant multiple of $2\pi$ by connectedness of $K$.
+
+In particular the first connected set may be punctiform. Taking a
+product of an Erd\H{o}s star with the arcless frame thus forces
+dimension above one without introducing a nonconstant path.
+
 \subsection{Classic Continua, Solenoids, and Erd\H{o}s Spaces Completed}
 
 The module \texttt{PolishSpacesAtlasV3} (together with \texttt{RigidAttachments} and

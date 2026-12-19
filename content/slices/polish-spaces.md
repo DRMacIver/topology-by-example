@@ -157,6 +157,29 @@ The latter construction uses the
 [product theorem](../theorems/product-weakly-infinite-dimensional-countable-dimensional.md)
 on the part of positive height.
 
+The [arcless attachment](../operators/arcless-attachment.md) uses
+a tree of pseudo-arcs to [force rigidity](../theorems/arcless-attachment-rigidity.md)
+while preserving [total path disconnectedness](../theorems/arcless-attachment-connectedness.md),
+[dimension bounds of at least one](../theorems/arcless-attachment-dimension.md)
+and the [fixed-point property](../theorems/arcless-attachment-fixed-points.md).
+To force dimension greater than one, one can take a
+[product with a nondegenerate continuum](../theorems/product-connected-continuum-dimension.md).
+A nondegenerate connected subset in the other factor suffices, even
+if it contains no nondegenerate compact connected subset.
+
+In the [frame attachment](../operators/frame-attachment.md), the
+building blocks are frames whose edges are minimal continua joining
+their endpoints. The [rigidity argument](../theorems/frame-attachment-rigidity.md)
+still works. This construction preserves
+[countable dispersion](../theorems/frame-attachment-dispersion.md)
+and always admits a [fixed-point-free self-map](../theorems/frame-attachment-fixed-points.md).
+
+A nonempty homogeneous locally connected Polish space with countable
+dispersion [admits a compatible group structure](../theorems/homogeneous-polish-dispersion-admits-group.md).
+If it has no isolated points, it has [local real coordinates](../theorems/homogeneous-dispersion-one-manifold.md).
+Its components are then open copies of the same line or circle, and
+the discrete component index can be made into a cyclic group.
+
 ## Status of the classification
 
 The classification is partial. A combination left unresolved may still
