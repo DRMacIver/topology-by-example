@@ -871,6 +871,7 @@ public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OmegaOneRemainder
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.OmegaOneTopNoetherian
 public import TopologyByExample.Spaces.OmegaOneUpperPlusPoint

@@ -3107,3 +3107,10 @@
   volume: 62
   pages: 305–310
   url: https://people.math.rochester.edu/faculty/doug/otherpapers/eda-kawamura2.pdf
+
+- id: rodrigues-katowice
+  kind: reference
+  authors: [Vinicius de Oliveira Rodrigues]
+  title: The Katowice problem for discrete spaces
+  year: 2026
+  notes: Manuscript communicated privately. Vinicius de Oliveira Rodrigues obtained the original proof by prompting Astra 6.3.
