@@ -3680,12 +3680,15 @@ fn collect_matches_for_formula(
     let mut space_order: Vec<usize> = (0..kb.kb.spaces.len()).collect();
     space_order.sort_by_key(|&si| {
         let sp = &kb.kb.spaces[si];
-        // Spend the bounded prover checks on spaces with relevant cardinal data first.
-        // Every match still has to pass the same proof checks below.
-        let lacks_card_data = !card_funcs.is_empty() && !sp.cardinals.iter().any(|cf| {
-            card_funcs.iter().any(|f| cf.left == *f || cf.right == *f)
-        });
-        (lacks_card_data, sp.simplicity_rank, sp.id.len(), &sp.id)
+        // Preserve the canonical spaces (ranks below the elementary families in
+        // query_kb.py). Their bounds can follow indirectly from other invariants.
+        // Then try spaces with relevant cardinal data before the remaining tail.
+        let defer = sp.simplicity_rank >= 100
+            && !card_funcs.is_empty()
+            && !sp.cardinals.iter().any(|cf| {
+                card_funcs.iter().any(|f| cf.left == *f || cf.right == *f)
+            });
+        (defer, sp.simplicity_rank, sp.id.len(), &sp.id)
     });
 
     // Soft deadline for extra-conjunct prover checks so collection never triggers a timeout error.
