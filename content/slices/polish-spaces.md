@@ -135,6 +135,16 @@ Its [nontrivial point stabilizers](../spaces/arcless-frame/nontrivial-point-stab
 also [rule out rigidity](../theorems/wedge-nontrivial-point-stabilizers.md)
 when the frame is wedged with any nonempty Polish space.
 
+The [double away from a dispersion point](../operators/dispersion-double.md)
+shows how the choice of gluing points affects connectedness.
+Two copies of the [complete Erdős dispersion space](../spaces/complete-erdos-dispersion-space/index.md)
+joined away from their dispersion points still have the
+[fixed-point property](../theorems/dispersion-double-fixed-point-property.md),
+but [fail to be biconnected](../theorems/dispersion-double-connectedness.md).
+Starting with the [rigid marked tree over the natural numbers](../spaces/marker-tree-nat-rigid/index.md)
+and choosing different gluing points gives a
+[rigid example](../theorems/dispersion-double-rigidity.md).
+
 The [cone](../operators/uniform-cone.md) gives two contrasting
 infinite-dimensional examples. Over the
 [Rubin–Schori–Walsh space](../spaces/rsw-space/index.md) it has the
@@ -151,3 +161,12 @@ on the part of positive height.
 
 The classification is partial. A combination left unresolved may still
 have a known example or obstruction in the literature.
+
+Two questions concern the dimension bound for Polish spaces with
+countable dispersion. Does it hold for
+[contractible spaces without assuming local connectedness](../problems/polish-contractible-countable-dispersion-dimension.md)?
+Does it hold for [locally connected spaces with the fixed-point property](../problems/polish-fixed-point-countable-dispersion-dimension.md)?
+
+Other questions concern [local connectedness in connected CDH spaces](../problems/polish-connected-cdh-local-connectedness.md),
+[biconnected spaces without a dispersion point](../problems/polish-biconnected-no-dispersion-point.md)
+and [fixed points of maps on spaces with a dispersion point](../problems/polish-dispersion-point-fixed-points.md).

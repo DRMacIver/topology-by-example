@@ -955,6 +955,12 @@ public import TopologyByExample.Theorems.CpBoolLocalDiagonal
 public import TopologyByExample.Theorems.CpBoolMetrizable
 public import TopologyByExample.Theorems.CpBoolPSpace
 public import TopologyByExample.Theorems.CpBoolReflection
+public import TopologyByExample.Theorems.CpClopen
+public import TopologyByExample.Theorems.CpClopenConnected
+public import TopologyByExample.Theorems.CpClopenDensity
+public import TopologyByExample.Theorems.CpClopenCountability
+public import TopologyByExample.Theorems.CpClopenSeparable
+public import TopologyByExample.Theorems.CpSigmaCompact
 public import TopologyByExample.Theorems.CpBoolRestriction
 public import TopologyByExample.Theorems.CpBoolRows
 public import TopologyByExample.Theorems.CpBoolScattered
@@ -1104,8 +1110,10 @@ public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.AlphaNetworkLimits
 public import TopologyByExample.Theorems.AsphericalBettiNumbers
 public import TopologyByExample.Theorems.AsphericalBinomialCycles
+public import TopologyByExample.Theorems.AsphericalFiniteGroupHomology
 public import TopologyByExample.Theorems.AsphericalOddHomology
 public import TopologyByExample.Theorems.BaireNetwork
+public import TopologyByExample.Theorems.ChoquetBlocks
 public import TopologyByExample.Theorems.ChoquetCompactRegions
 public import TopologyByExample.Theorems.ChoquetPiRegions
 public import TopologyByExample.Theorems.ChoquetSelectionRegions
@@ -1149,6 +1157,13 @@ public import TopologyByExample.Theorems.CutPointPaths
 public import TopologyByExample.Theorems.CutPointRegular
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
+public import TopologyByExample.Theorems.CyclicDisk
+public import TopologyByExample.Theorems.CyclicDiskBounds
+public import TopologyByExample.Theorems.CyclicDiskComparison
+public import TopologyByExample.Theorems.CyclicDiskCosets
+public import TopologyByExample.Theorems.CyclicDiskPeriodic
+public import TopologyByExample.Theorems.CyclicDiskSigns
+public import TopologyByExample.Theorems.CyclicDiskTensor
 public import TopologyByExample.Theorems.CyclicRetractHomology
 public import TopologyByExample.Theorems.DensityBelowMeasurable
 public import TopologyByExample.Theorems.DiagonalFiniteStars
@@ -1997,6 +2012,7 @@ public import TopologyByExample.Theorems.CpCompact
 public import TopologyByExample.Theorems.CpCompactScattered
 public import TopologyByExample.Theorems.CpCountability
 public import TopologyByExample.Theorems.CpGamma
+public import TopologyByExample.Theorems.GerlitsNagyDelta
 public import TopologyByExample.Theorems.CpInterpolation
 public import TopologyByExample.Theorems.CpLinear
 public import TopologyByExample.Theorems.CpMeasureSupport

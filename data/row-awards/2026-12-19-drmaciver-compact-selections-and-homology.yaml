@@ -1,0 +1,16 @@
+id: 2026-12-19-drmaciver-compact-selections-and-homology
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+scope: all
+base_snapshot: 2026-12-19-1526-f41c45cf7
+head_snapshot: 2026-12-19-1613-2e9dfbe77
+delta_bits_mature: 0.068545
+delta_bits_cooldown: 0.0
+points: 205
+commit: 2e9dfbe77
+notes: >-
+  All four content commits in #1195 were directed by David R. MacIver.
+  They cover compact selections, point swaps in Polish spaces, homology
+  of aspherical spaces and the Fortissimo square.

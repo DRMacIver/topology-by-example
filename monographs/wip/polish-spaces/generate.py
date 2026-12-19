@@ -99,6 +99,7 @@ OP_DISPLAY = {
     "sum": r"\oplus",
     "product": r"\times",
     "wedge": r"\vee",
+    "dispersion-double": r"\Delta",
     "rigid-attachment": r"\mathcal{R}",
     "punctured-rigid-attachment": r"\mathcal{N}",
     "uniform-cone": r"\mathrm{Cone}",
