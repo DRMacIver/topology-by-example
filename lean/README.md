@@ -93,6 +93,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Spaces/Layered*` (independent shifts and compact-open operations),
   `Spaces/CantorFan*` (cones and suspensions on large Cantor cubes),
   `Spaces/CirclePowerCylinder` (noncompact group examples),
+  `Spaces/UpperRationalRay` (supported order automorphisms),
+  `Spaces/CountableActionsSpi*` (compact tests on a hedgehog),
+  `Theorems/LocalActionsCharts` and `Spaces/SpherePowerProducts` (local motions on products),
   `Theorems/CountableActionsThick` and `Spaces/CayleyThickExamples`
   (large rigid attachments preserving the full action),
   `Theorems/LocalActionsGroup*` (compact separators and complete metrizability),

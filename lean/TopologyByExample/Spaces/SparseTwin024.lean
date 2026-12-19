@@ -1274,10 +1274,12 @@ public theorem closed_carrier : IsClosed carrier := by
       (isClosed_eq (coordinate_continuous i) continuous_const).union
         (isClosed_eq (coordinate_continuous j) continuous_const)
 
-private noncomputable def zero : Hedgehog :=
+/-- The common endpoint of the spines. -/
+@[expose] noncomputable def zero : Hedgehog :=
   ⟨0, fun _ ↦ ⟨le_rfl, zero_le_one⟩, fun _ _ _ ↦ Or.inl rfl⟩
 
-private noncomputable def spine (i : ℕ) (t : unitInterval) : Hedgehog :=
+/-- The point at height t along the i-th spine. -/
+@[expose] noncomputable def spine (i : ℕ) (t : unitInterval) : Hedgehog :=
   ⟨lp.single 1 i (t : ℝ), fun j ↦ by
     by_cases h : j = i
     · subst j; simp only [lp.single_apply, Pi.single_eq_same, Subtype.coe_prop]
@@ -1286,21 +1288,22 @@ private noncomputable def spine (i : ℕ) (t : unitInterval) : Hedgehog :=
     · exact Or.inr (lp.single_apply_ne _ _ _ (hjk.symm.trans_eq hj))
     · exact Or.inl (lp.single_apply_ne _ _ _ hj)⟩
 
-private def proj (i : ℕ) (x : Hedgehog) : unitInterval := ⟨x.val i, x.property.1 i⟩
+/-- Projection onto one spine, taking all other spines to zero. -/
+@[expose] def proj (i : ℕ) (x : Hedgehog) : unitInterval := ⟨x.val i, x.property.1 i⟩
 
-private theorem continuous_proj (i : ℕ) : Continuous (proj i) :=
+theorem continuous_proj (i : ℕ) : Continuous (proj i) :=
   ((coordinate_continuous i).comp continuous_subtypeVal).subtype_mk _
 
-private theorem continuous_spine (i : ℕ) : Continuous (spine i) :=
+theorem continuous_spine (i : ℕ) : Continuous (spine i) :=
   ((lp.isometry_single (E := fun _ : ℕ ↦ ℝ) (p := 1) i).continuous.comp
     continuous_subtypeVal).subtype_mk _
 
-@[simp] private theorem proj_spine (i : ℕ) (t : unitInterval) : proj i (spine i t) = t :=
+@[simp] theorem proj_spine (i : ℕ) (t : unitInterval) : proj i (spine i t) = t :=
   Subtype.ext (lp.single_apply_self (E := fun _ : ℕ ↦ ℝ) 1 i _)
 
-@[simp] private theorem spine_zero (i : ℕ) : spine i 0 = zero := Subtype.ext (lp.single_zero ..)
+@[simp] theorem spine_zero (i : ℕ) : spine i 0 = zero := Subtype.ext (lp.single_zero ..)
 
-private theorem eq_spine {x : Hedgehog} {i : ℕ} (hi : proj i x ≠ 0) : x = spine i (proj i x) := by
+theorem eq_spine {x : Hedgehog} {i : ℕ} (hi : proj i x ≠ 0) : x = spine i (proj i x) := by
   apply Subtype.ext
   ext j
   by_cases h : j = i
@@ -1309,14 +1312,14 @@ private theorem eq_spine {x : Hedgehog} {i : ℕ} (hi : proj i x ≠ 0) : x = sp
     exact ((x.property.2 j i h).resolve_right hne).trans
       (lp.single_apply_ne (E := fun _ : ℕ ↦ ℝ) 1 i (x.val i) h).symm
 
-private theorem exists_spine (x : Hedgehog) : ∃ i t, x = spine i t := by
+theorem exists_spine (x : Hedgehog) : ∃ i t, x = spine i t := by
   by_cases h : ∃ i, proj i x ≠ 0
   · obtain ⟨i, hi⟩ := h; exact ⟨i, _, eq_spine hi⟩
   · push Not at h
     refine ⟨0, 0, ?_⟩
     rw [spine_zero]; apply Subtype.ext; ext i; exact congrArg Subtype.val (h i)
 
-private theorem radius (i : ℕ) (t : unitInterval) : dist (spine i t) zero = t := by
+theorem radius (i : ℕ) (t : unitInterval) : dist (spine i t) zero = t := by
   change dist (lp.single (E := fun _ : ℕ ↦ ℝ) 1 i (t : ℝ)) 0 = _
   rw [dist_zero_right, lp.norm_single (by norm_num : (0 : ENNReal) < 1),
     Real.norm_eq_abs, abs_of_nonneg t.property.1]

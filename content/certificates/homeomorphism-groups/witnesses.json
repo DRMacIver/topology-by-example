@@ -134,6 +134,10 @@
       "recipe": "product(solution(tbe-op-6372), compact-sequence-bouquet-two)"
     },
     {
+      "pattern": "00000000000010001101100",
+      "recipe": "countable-metric-hedgehog-with-rigid-square"
+    },
+    {
       "pattern": "00000000000010100000000",
       "recipe": "sum(excluded-point-uncountable, countable-cofinality-ordinals-omega1-omega)"
     },
@@ -438,6 +442,10 @@
       "recipe": "product(solution(tbe-op-6372), tadpole)"
     },
     {
+      "pattern": "00000000001010001101100",
+      "recipe": "countable-metric-hedgehog"
+    },
+    {
       "pattern": "00000000001010100000000",
       "recipe": "sum(discrete-ordinal-limit-successors, rationals-open-extension)"
     },
@@ -702,6 +710,10 @@
       "recipe": "right-order-reals-times-discrete-reals"
     },
     {
+      "pattern": "00000010001101100001000",
+      "recipe": "upper-rational-ray"
+    },
+    {
       "pattern": "00000010001110100000000",
       "recipe": "product(long-rational-ray, open-long-ray-upper)"
     },
@@ -716,6 +728,10 @@
     {
       "pattern": "00000010001110101100000",
       "recipe": "product(long-rational-ray, open-long-ray)"
+    },
+    {
+      "pattern": "00000010001111100001000",
+      "recipe": "upper-rational-ray-with-limits"
     },
     {
       "pattern": "00000010011100000001000",
@@ -850,6 +866,14 @@
       "recipe": "two-copies-of-free-ultrafilter-topology"
     },
     {
+      "pattern": "00000011001101001100000",
+      "recipe": "product(discrete-three,reals-continuum-power-times-sphere)"
+    },
+    {
+      "pattern": "00000011001101001100100",
+      "recipe": "product(discrete-three,product(finite-support-sequences,sphere))"
+    },
+    {
       "pattern": "00000011001101011100000",
       "recipe": "product(discrete-three, reals-continuum-power)"
     },
@@ -860,6 +884,14 @@
     {
       "pattern": "00000011001101101000000",
       "recipe": "two-copies-of-cocountable-reals"
+    },
+    {
+      "pattern": "00000011001101101100000",
+      "recipe": "product(discrete-three,product(product(l1-supercontinuum,reals-continuum-power),sphere))"
+    },
+    {
+      "pattern": "00000011001101101100100",
+      "recipe": "product(discrete-three,product(real-power,sphere))"
     },
     {
       "pattern": "00000011001101111100000",
@@ -894,6 +926,14 @@
       "recipe": "product(baire-metric-c, erdos-space)"
     },
     {
+      "pattern": "00000011101101001101000",
+      "recipe": "reals-continuum-power-times-sphere"
+    },
+    {
+      "pattern": "00000011101101001101100",
+      "recipe": "product(finite-support-sequences,sphere)"
+    },
+    {
       "pattern": "00000011101101011100000",
       "recipe": "cp-bool-cantor"
     },
@@ -916,6 +956,14 @@
     {
       "pattern": "00000011101101101100000",
       "recipe": "product(baire-metric-c, countable-power-sorgenfrey-line)"
+    },
+    {
+      "pattern": "00000011101101101101000",
+      "recipe": "product(product(l1-supercontinuum,reals-continuum-power),sphere)"
+    },
+    {
+      "pattern": "00000011101101101101100",
+      "recipe": "product(real-power,sphere)"
     },
     {
       "pattern": "00000011101101111100000",
@@ -1962,8 +2010,16 @@
       "recipe": "two-copies-of-cofinite-naturals"
     },
     {
+      "pattern": "00000111001101001100000",
+      "recipe": "product(discrete-three,continuum-circle-cylinder-times-sphere)"
+    },
+    {
       "pattern": "00000111001101001100100",
       "recipe": "product(discrete-three, saturated-rational-grid)"
+    },
+    {
+      "pattern": "00000111001101001110000",
+      "recipe": "product(discrete-three,continuum-circle-power-times-sphere)"
     },
     {
       "pattern": "00000111001101011100000",
@@ -1988,6 +2044,10 @@
     {
       "pattern": "00000111001101101100100",
       "recipe": "countably-many-copies-of-real-projective-plane"
+    },
+    {
+      "pattern": "00000111001101101110000",
+      "recipe": "product(discrete-three,large-circle-power-times-sphere)"
     },
     {
       "pattern": "00000111001101101110100",
@@ -2022,8 +2082,16 @@
       "recipe": "cofinite-naturals"
     },
     {
+      "pattern": "00000111101101001101000",
+      "recipe": "continuum-circle-cylinder-times-sphere"
+    },
+    {
       "pattern": "00000111101101001101100",
       "recipe": "saturated-rational-grid"
+    },
+    {
+      "pattern": "00000111101101001111000",
+      "recipe": "continuum-circle-power-times-sphere"
     },
     {
       "pattern": "00000111101101011101000",
@@ -2048,6 +2116,10 @@
     {
       "pattern": "00000111101101101110000",
       "recipe": "homogeneous-cellularity-aleph-one"
+    },
+    {
+      "pattern": "00000111101101101111000",
+      "recipe": "large-circle-power-times-sphere"
     },
     {
       "pattern": "00000111101101101111100",
