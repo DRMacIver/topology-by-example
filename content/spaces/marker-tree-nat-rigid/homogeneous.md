@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.MarkerNat.MarkerRigidNat.not_homogeneousSpace
 ---
-Every homeomorphism fixes the dispersion point, which therefore cannot be moved to any other point. $\blacksquare$
+The space is metrizable, hence T₁, has a [dispersion point](has-dispersion-point.md) and has more than one point. But [a homogeneous T₁ space with a dispersion point has at most one point](../../theorems/homogeneous-has-dispersion-point-t1-implies-subsingleton.md). $\blacksquare$

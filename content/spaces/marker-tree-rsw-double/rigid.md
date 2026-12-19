@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.MarkerRSW.MarkerDoubleRSW.not_rigidSpace
 ---
-See the uncountable family of homeomorphisms in the proof that the homeomorphism group is not countable. $\blacksquare$
+Exchange the two sheets: send $F(x, i)$ to $F(x, 1 - i)$ and fix $p$. This changes $\lVert (x, i) \rVert$ by at most $1$, so it is continuous at $p$. It is its own inverse, hence a homeomorphism of $X$, and it is not the identity. $\blacksquare$

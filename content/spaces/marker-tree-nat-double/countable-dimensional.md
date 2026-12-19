@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.MarkerNat.MarkerDoubleNat.countableDimensionalSpace
 ---
-A separable metrizable space of dimension at most one is countable-dimensional. $\blacksquare$
+The space $X$ is the union of two zero-dimensional subspaces, as shown in the [proof that $\dim X \le 1$](dim-at-most-one.md). $\blacksquare$

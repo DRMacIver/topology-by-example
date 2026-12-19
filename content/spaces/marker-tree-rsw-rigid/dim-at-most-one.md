@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.MarkerRSW.MarkerRigidRSW.not_dimAtMostOneSpace
 ---
-The base space embeds as a bounded closed subspace, and the Rubin–Schori–Walsh–Pol space fails this property, which passes to closed subspaces. $\blacksquare$
+The space is [not finite-dimensional](finite-dimensional.md), whereas [spaces of dimension at most one are finite-dimensional](../../theorems/dim-at-most-one-implies-finite-dimensional.md). $\blacksquare$

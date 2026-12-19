@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.MarkerSum.MarkerDoubleSum.biconnectedSpace
 ---
-A space with a dispersion point is biconnected. $\blacksquare$
+The space has a [dispersion point](has-dispersion-point.md), and [every space with a dispersion point is biconnected](../../theorems/dispersion-point-implies-biconnected.md). $\blacksquare$

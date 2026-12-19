@@ -3,4 +3,4 @@ value: false
 status: lean
 lean: TopologyByExample.MarkerSum.MarkerRigidSum.not_countableDenseHomogeneousSpace
 ---
-Take a countable dense set $D$ omitting $p$; then $D$ and $D \cup \{p\}$ are countable dense sets, and no homeomorphism maps one onto the other since every homeomorphism fixes $p$. $\blacksquare$
+The space is [separable](separable.md), [rigid](rigid.md) and has more than one point, and [a separable rigid countable dense homogeneous space has at most one point](../../theorems/cdh-rigid-separable-implies-subsingleton.md). $\blacksquare$

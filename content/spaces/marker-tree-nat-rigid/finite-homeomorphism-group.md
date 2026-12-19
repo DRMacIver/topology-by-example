@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.MarkerNat.MarkerRigidNat.finiteHomeomorphismGroup
 ---
-The space is rigid, so its homeomorphism group is trivial. $\blacksquare$
+The space is [rigid](rigid.md), and [rigid spaces have a finite homeomorphism group](../../theorems/rigid-implies-finite-homeomorphism-group.md). $\blacksquare$

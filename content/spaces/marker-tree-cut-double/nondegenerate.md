@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.MarkerCut.MarkerDoubleCut.nontrivial
 ---
-The point at infinity differs from every point of the tree, which is nonempty. $\blacksquare$
+The set $W \times \{0, 1\}$ is nonempty, and every point $F(y)$ differs from the point at infinity $p$, since its second coordinate $h(y)$ is positive. $\blacksquare$

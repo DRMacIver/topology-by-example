@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.MarkerSum.MarkerRigidSum.abelianHomeomorphismGroup
 ---
-The space is rigid, so its homeomorphism group is trivial. $\blacksquare$
+The space is [rigid](rigid.md), and [rigid spaces have an abelian homeomorphism group](../../theorems/rigid-implies-abelian-homeomorphism-group.md). $\blacksquare$

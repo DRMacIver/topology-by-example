@@ -3,4 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.MarkerCut.MarkerRigidCut.countableDimensionalSpace
 ---
-For a point $x$ of the tree and a node $\kappa$ that $x$ passes, let $\rho_\kappa(x)$ be the sum, over the nodes $\mu$ below $\kappa$, of the norm of the base coordinate of $x_\mu$ plus the weight of its marker coordinate (the norm of its Erdős part plus the absolute values of its two height coordinates). Restrict the root piece to its attachment points. On the resulting tree the points for which some passed node has rational $\rho_\kappa$ form a countable union of closed zero-dimensional sets, and the remaining points form a zero-dimensional set, by a Kadec-type estimate on the pieces. The other points of the tree form a closed copy of the base, which is countable-dimensional, so the tree and the space are countable unions of zero-dimensional sets. $\blacksquare$
+## Proof
+
+Let $W'$ be the set of $x \in W$ whose root coordinate is an attachment point. For every base, [$W'$ is the union of two zero-dimensional sets](../marker-tree-nat-rigid/dim-at-most-one.md). A point $x \in W \setminus W'$ equals $v_\varnothing(x_\varnothing)$, so it lies in the copy $v_\varnothing(Q_\varnothing)$ of $Z$, and $Z$ is [a finite union of zero-dimensional subspaces](../rsw-two-coordinate-section/finite-dimensional.md). Hence $W$ is a countable union of zero-dimensional subspaces, and so is $X = F(W) \cup \{p\}$. $\blacksquare$

@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.MarkerNat.MarkerDoubleNat.separableSpace
 ---
-Each piece is separable, hence so is the tree and its extension by one point. $\blacksquare$
+The tree $W$ is [separable](../marker-tree-nat-rigid/separable.md). Hence so are $W \times \{0, 1\}$ and $X = F(W \times \{0, 1\}) \cup \{p\}$. $\blacksquare$
