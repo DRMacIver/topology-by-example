@@ -1383,6 +1383,10 @@ arc connectedness of indiscrete locally arc-connected spaces.
   punctured Knaster–Kuratowski fan.
 - `TopologyByExample/Theorems/TowerCardinalityCases.lean`: tower-sized spaces
   and conditional comparisons with the continuum.
+- `TopologyByExample/Theorems/MarkovFree.lean` and its companions
+  `MarkovFreeSeparation.lean` and `MarkovFreeGenerators.lean` prove the Markov
+  universal properties on Tychonoff spaces, with closed generator embeddings
+  and compact word stages for compact spaces.
 - `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
   a power set of real numbers indexing its origins.
 
