@@ -103,6 +103,24 @@ class Census:
         counts = {k: bits.bit_count() for k, bits in enumerate(groups) if bits}
         return sum((Fraction(n, 2**k) for k, n in counts.items()), Fraction()), counts
 
+    def rank(self, rules):
+        """Compare reach first, then mean loss on affected cubes. Keep zeroes visible."""
+        ranked = []
+        for rule in rules:
+            score, counts = self.score(rule)
+            hits = sum(counts.values())
+            ranked.append((hits, score, {
+                "rule": rule,
+                "cubes_cut": hits,
+                "fixed_contradictions": counts.get(0, 0),
+                "mean_loss": str(score / hits) if hits else None,
+                "score": str(score),
+                "by_free_count": counts,
+            }))
+        # For equal reach the total and mean losses give the same ordering.
+        ranked.sort(key=lambda item: item[:2], reverse=True)
+        return [row for _, _, row in ranked]
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -118,9 +136,8 @@ def main():
     properties = sorted(load_content(study_manifests=False).properties)
     census = Census.read(args.census, properties)
     if args.score:
-        ranked = [(census.score(rule), rule) for rule in args.score]
-        for (score, counts), rule in sorted(ranked, key=lambda pair: -pair[0][0]):
-            print(json.dumps({"rule": rule, "score": str(score), "by_free_count": counts}))
+        for row in census.rank(args.score):
+            print(json.dumps(row))
     elif args.family:
         support = census.all_rows
         for p in args.family:

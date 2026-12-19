@@ -1,5 +1,6 @@
 # Space, weight, density, Lindelöf degree, spread, extent, Lean profile.
 - [antipodal-sign-triples, 13, 4, 3, 6, 3, TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal]
+- [disc-face-space, 84, 27, 15, 42, 15, TopologyByExample.FaceDisc.finiteProfile]
 - [discrete-three, 3, 3, 3, 3, 3, TopologyByExample.Cardinals.Unfloored.Examples.discreteThree]
 - [empty-space, 0, 0, 0, 0, 0, TopologyByExample.Cardinals.Unfloored.Examples.emptySpace]
 - [excluded-point-countable, 3, 2, 1, 2, 1, TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable]
