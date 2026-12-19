@@ -475,6 +475,7 @@ def test_sparse_source_projection_respects_signed_coordinates_and_cap(tmp_path, 
 
 def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
     from topology_by_example import reconstruction
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools"))
     from select_study_witnesses import add_solution
 
     root, c, _, old = fixture(tmp_path, monkeypatch, allow_unresolved=True)
@@ -512,3 +513,15 @@ def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
 def test_malformed_solution_recipe(recipe):
     with pytest.raises(ValueError, match='invalid solution recipe'):
         sparse.solution_id(recipe)
+
+
+def test_profile_dag_keeps_conditional_examples_out_of_zfc_seeds(tmp_path, monkeypatch):
+    from topology_by_example.profile_dag import _collect_study_witness_bits
+
+    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True)
+    s = c.slices["toy"]
+    guarded = s.sparse.conditional_recipes[0]
+    s.sparse.conditional_recipes = (guarded, guarded,
+                                    sparse.ConditionalRecipe("s110", ("toy-axiom",)))
+    assert _collect_study_witness_bits(c, s.properties, ()) == ({3}, {4})
+    assert _collect_study_witness_bits(c, s.properties, ("extra",)) == (set(), set())

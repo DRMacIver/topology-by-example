@@ -71,8 +71,12 @@ def main():
         "--add-solution", action="append", default=[], metavar="STUDY:TBE-OP-NNNN:BITS"
     )
     parser.add_argument("--reselect-witnesses", nargs="+", default=[], metavar="STUDY")
+    parser.add_argument(
+        "--share", nargs="+", default=[], metavar="STUDY",
+        help="Fill missing patterns from unconditional names and other studies' recipes.",
+    )
     args = parser.parse_args()
-    if not args.add_solution and not args.reselect_witnesses:
+    if not (args.add_solution or args.reselect_witnesses or args.share):
         parser.error("specify at least one study or solution")
     content = load_content()
     inventories = {}
@@ -81,6 +85,17 @@ def main():
         if sid not in inventories:
             inventories[sid] = selected_inventory(content.slices[sid].sparse.manifest)
         return inventories[sid]
+
+    if args.share:
+        from topology_by_example.profile_seeds import additional_witnesses
+        studies = [content.slices[sid] for sid in args.share]
+        for sid, additions in additional_witnesses(content, studies).items():
+            print(f"{sid} +{len(additions)}")
+            if additions:
+                selected(sid)["rows"].extend(
+                    {"pattern": pattern, "verified_witnesses": [recipe]}
+                    for pattern, recipe in additions.items()
+                )
 
     for raw in args.add_solution:
         sid, problem, pattern = raw.split(":")
@@ -106,6 +121,13 @@ def main():
             if row["pattern"] not in study.sparse.manifest["candidate_patterns"]:
                 parser.error(f"{row['pattern']} is outside the SAT projection")
             check_witness(content, study, row)
+        if sid in args.share and sid not in args.reselect_witnesses:
+            # Keep every previously selected witness and its original ordering.
+            from topology_by_example.sparse_studies import load_witnesses_config
+
+            originals = load_witnesses_config(study.sparse.path, study.properties)["witnesses"]
+            patterns = {w["pattern"] for w in originals}
+            rows = originals + [w for w in rows if w["pattern"] not in patterns]
         write_witnesses_config(
             study.sparse.path, {"format": WITNESSES_FORMAT, "witnesses": rows}
         )

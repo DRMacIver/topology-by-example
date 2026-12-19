@@ -68,6 +68,12 @@ def input_digest(content) -> str:
     payload = {k: _mathematical(getattr(content, k)) for k in
                ("properties", "operators", "axioms", "spaces", "theorems", "conditions",
                 "families", "property_order", "consistency")}
+    from .profile_clauses import checked_clauses
+    from .reuse_evidence import named_facts
+
+    numbers = {p: i for i, p in enumerate(sorted(content.properties), 1)}
+    payload["profile_clauses"] = list(checked_clauses(content, numbers))
+    payload["named_evidence"] = list(named_facts(content))
     return json_digest(payload)
 
 
@@ -173,6 +179,8 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
             theory._v(p)
         for p in ambient:
             clauses.append([theory._lit(p, True)])
+        from .profile_clauses import checked_clauses
+        clauses.extend(checked_clauses(content, theory.var))
         coords = [theory.var[p] for p in properties]
     finally:
         theory.close()
@@ -354,6 +362,9 @@ def projection_laws(c):
         for _, cid in t.conditions:
             premises.append(numbers.setdefault("?" + cid, len(numbers) + 1))
         yield t.id, (premises, literal(*t.conclusion) if t.conclusion else 0)
+    from .profile_clauses import checked_clauses
+    for index, clause in enumerate(checked_clauses(c, numbers)):
+        yield f"profile-clause-{index}", ([-lit for lit in clause], 0)
     for cond in c.conditions.values():
         v = numbers.setdefault("?" + cond.id, len(numbers) + 1)
         for p, sign in cond.implied_by:
@@ -392,16 +403,14 @@ def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=()) -> tuple[i
     if not consistency_covered(c, axioms):
         raise ValueError("recipe axioms have no recorded joint consistency")
     row = evaluate(c, expression, tuple(axioms))
-    if row.contradictions:
-        raise ValueError("contradictory sparse witness recipe")
+    from .profile_seeds import witness_values
+    values = witness_values(c, expression, row, (*properties, *ambient))
     for ap in ambient:
-        ad = row.derivations.get(ap)
-        if ad is None or ad.status != "lean" or not ad.value:
+        if not values.get(ap):
             raise ValueError(f"sparse witness recipe does not satisfy ambient hypothesis {ap!r}")
-    values = [row.derivations.get(p) for p in properties]
-    if any(d is None or d.status != "lean" for d in values):
+    if not values.keys() >= set(properties):
         raise ValueError("sparse witness recipe has an unverified or unknown property")
-    return sum(bool(d.value) << i for i, d in enumerate(values)), expression
+    return sum(values[p] << i for i, p in enumerate(properties)), expression
 
 
 def conditional_witnesses(c, s) -> dict[int, list]:

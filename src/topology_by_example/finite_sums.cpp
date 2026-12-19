@@ -1,4 +1,4 @@
-// Exact counter for the finite-sum experiment in README.md. C++20.
+// Exact partial finite-sum counter. See finite_sums.py for the input and proof.
 // A term (requires, supplies) means a seed can be used when all its
 // requirements are selected. It then supplies the indicated coordinates.
 #include <algorithm>
@@ -246,7 +246,12 @@ int main() {
             if (t.requires_bits.empty()) omit_empty = false;
             terms.push_back(t);
         }
-        Count result = Counter{}.count(std::move(terms), all, free);
-        std::cout << result - omit_empty << std::endl;
+        try {
+            Count result = Counter{}.count(std::move(terms), all, free);
+            std::cout << result - omit_empty << std::endl;
+        } catch (const std::overflow_error&) {
+            // Request an arbitrary-precision recount of just this matrix.
+            std::cout << "overflow" << std::endl;
+        }
     }
 }
