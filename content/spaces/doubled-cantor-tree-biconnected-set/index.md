@@ -1,5 +1,5 @@
 ---
-name: "Doubled cantor tree biconnected set"
+name: "Doubled Cantor tree biconnected set"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamDoubled.DoubledPlanar
   module: TopologyByExample.Spaces.LiphamDoubledWitnesses
 forms:
-  subject: "the doubled cantor tree biconnected set"
+  subject: "the doubled Cantor tree biconnected set"
 ---
 ## Definition
 

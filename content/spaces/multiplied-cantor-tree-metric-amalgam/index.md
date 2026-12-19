@@ -1,5 +1,5 @@
 ---
-name: "Multiplied cantor tree metric amalgam"
+name: "Multiplied Cantor tree metric amalgam"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamMultiplied.MultipliedAmalgam
   module: TopologyByExample.Spaces.LiphamMultipliedWitnesses
 forms:
-  subject: "the multiplied cantor tree metric amalgam"
+  subject: "the multiplied Cantor tree metric amalgam"
 ---
 ## Definition
 

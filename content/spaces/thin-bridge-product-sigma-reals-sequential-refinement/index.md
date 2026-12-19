@@ -1,5 +1,5 @@
 ---
-name: "Thin bridge product sigma reals sequential refinement"
+name: 'Sequential refinement of the thin bridge product over $\sigma(2^{\mathbb{R}})$'
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamThin.ThinRefinement
   module: TopologyByExample.Spaces.LiphamThinProductWitnesses
 forms:
-  subject: "the thin bridge product sigma reals sequential refinement"
+  subject: 'the sequential refinement of the thin bridge product over $\sigma(2^{\mathbb{R}})$'
 ---
 ## Definition
 

@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set franklin rajagopalan plus compactification cone blowup"
+name: "Cone blow-up of the Cantor tree biconnected set over the Franklin–Rajagopalan space and the one-point compactification of the rational sequence topology"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamConeFranklin.FranklinPlusCone
   module: TopologyByExample.Spaces.LiphamConeFranklin
 forms:
-  subject: "the cantor tree biconnected set franklin rajagopalan plus compactification cone blowup"
+  subject: "the cone blow-up of the Cantor tree biconnected set over the Franklin–Rajagopalan space and the one-point compactification of the rational sequence topology"
 ---
 ## Definition
 

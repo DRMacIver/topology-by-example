@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree metric amalgam rationals cone blowup"
+name: "Cone blow-up of the Cantor tree metric amalgam over the rationals"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamCone.AmalgamRatCone
   module: TopologyByExample.Spaces.LiphamConeWitnesses
 forms:
-  subject: "the cantor tree metric amalgam rationals cone blowup"
+  subject: "the cone blow-up of the Cantor tree metric amalgam over the rationals"
 ---
 ## Definition
 

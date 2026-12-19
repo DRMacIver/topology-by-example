@@ -1,5 +1,5 @@
 ---
-name: "Sharp countable metric bridge bouquet pol space"
+name: "Sharp countable metric bridge bouquet over Pol's space"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamPol.CountablePol
   module: TopologyByExample.Spaces.LiphamPolWitnesses
 forms:
-  subject: "the sharp countable metric bridge bouquet pol space"
+  subject: "the sharp countable metric bridge bouquet over Pol's space"
 ---
 ## Definition
 

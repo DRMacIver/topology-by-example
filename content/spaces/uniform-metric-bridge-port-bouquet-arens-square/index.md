@@ -1,5 +1,5 @@
 ---
-name: "Uniform metric bridge port bouquet arens square"
+name: "Uniform metric bridge bouquet over the Arens square"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamUniformPort.UniformPortArens
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the uniform metric bridge port bouquet arens square"
+  subject: "the uniform metric bridge bouquet over the Arens square"
 ---
 ## Definition
 

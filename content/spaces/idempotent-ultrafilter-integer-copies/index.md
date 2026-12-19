@@ -1,5 +1,5 @@
 ---
-name: "Idempotent ultrafilter integer copies"
+name: "Idempotent ultrafilter topology on copies of the integers"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamUltrafilter.UltrafilterCopies
   module: TopologyByExample.Spaces.LiphamUltrafilter
 forms:
-  subject: "the idempotent ultrafilter integer copies"
+  subject: "the idempotent ultrafilter topology on copies of the integers"
 ---
 ## Definition
 

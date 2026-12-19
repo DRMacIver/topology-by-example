@@ -1,5 +1,5 @@
 ---
-name: "Uniform metric bridge port bouquet tychonoff corkscrew"
+name: "Uniform metric bridge bouquet over the Tychonoff corkscrew"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamUniformPort.UniformPortCorkscrew
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the uniform metric bridge port bouquet tychonoff corkscrew"
+  subject: "the uniform metric bridge bouquet over the Tychonoff corkscrew"
 ---
 ## Definition
 

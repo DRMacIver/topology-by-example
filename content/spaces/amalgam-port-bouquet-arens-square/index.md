@@ -1,5 +1,5 @@
 ---
-name: "Amalgam port bouquet arens square"
+name: "Amalgam port bouquet over the Arens square"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamPort.PortArens
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the amalgam port bouquet arens square"
+  subject: "the amalgam port bouquet over the Arens square"
 ---
 ## Definition
 

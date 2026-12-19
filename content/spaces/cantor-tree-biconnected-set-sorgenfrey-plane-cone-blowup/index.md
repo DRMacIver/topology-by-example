@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set sorgenfrey plane cone blowup"
+name: "Cone blow-up of the Cantor tree biconnected set over the Sorgenfrey plane"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamCone.SorgenfreyPlaneCone
   module: TopologyByExample.Spaces.LiphamConeWitnesses
 forms:
-  subject: "the cantor tree biconnected set sorgenfrey plane cone blowup"
+  subject: "the cone blow-up of the Cantor tree biconnected set over the Sorgenfrey plane"
 ---
 ## Definition
 

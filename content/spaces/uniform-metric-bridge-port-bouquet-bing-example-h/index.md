@@ -1,5 +1,5 @@
 ---
-name: "Uniform metric bridge port bouquet bing example h"
+name: "Uniform metric bridge bouquet over Bing's Example H"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamUniformPort.UniformPortBing
   module: TopologyByExample.Spaces.LiphamUniformPortWitnesses
 forms:
-  subject: "the uniform metric bridge port bouquet bing example h"
+  subject: "the uniform metric bridge bouquet over Bing's Example H"
 ---
 ## Definition
 

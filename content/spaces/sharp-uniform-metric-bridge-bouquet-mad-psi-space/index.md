@@ -1,5 +1,5 @@
 ---
-name: "Sharp uniform metric bridge bouquet mad psi space"
+name: "Sharp uniform metric bridge bouquet over the MAD Ψ-space"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamSharp.UniformPsi
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the sharp uniform metric bridge bouquet mad psi space"
+  subject: "the sharp uniform metric bridge bouquet over the MAD Ψ-space"
 ---
 ## Definition
 

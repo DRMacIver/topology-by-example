@@ -1,5 +1,5 @@
 ---
-name: "Amalgam port bouquet omega one"
+name: "Amalgam port bouquet over the countable ordinals"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamPort.PortOmegaOne
   module: TopologyByExample.Spaces.LiphamPortWitnesses
 forms:
-  subject: "the amalgam port bouquet omega one"
+  subject: "the amalgam port bouquet over the countable ordinals"
 ---
 ## Definition
 

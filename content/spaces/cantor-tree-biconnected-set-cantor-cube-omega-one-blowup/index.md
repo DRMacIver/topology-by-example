@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set cantor cube omega one blowup"
+name: 'Glued blow-up of the Cantor tree biconnected set over the Cantor cube of weight $\aleph_1$'
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamGlued.CantorCubePlanar
   module: TopologyByExample.Spaces.LiphamGluedWitnesses
 forms:
-  subject: "the cantor tree biconnected set cantor cube omega one blowup"
+  subject: 'the glued blow-up of the Cantor tree biconnected set over the Cantor cube of weight $\aleph_1$'
 ---
 ## Definition
 

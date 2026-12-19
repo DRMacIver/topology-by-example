@@ -1,5 +1,5 @@
 ---
-name: "Amalgam port bouquet tychonoff corkscrew"
+name: "Amalgam port bouquet over the Tychonoff corkscrew"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamPort.PortCorkscrew
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the amalgam port bouquet tychonoff corkscrew"
+  subject: "the amalgam port bouquet over the Tychonoff corkscrew"
 ---
 ## Definition
 

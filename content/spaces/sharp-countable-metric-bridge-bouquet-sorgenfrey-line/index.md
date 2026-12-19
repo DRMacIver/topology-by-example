@@ -1,5 +1,5 @@
 ---
-name: "Sharp countable metric bridge bouquet sorgenfrey line"
+name: "Sharp countable metric bridge bouquet over the Sorgenfrey line"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamSharp.CountableSorgenfrey
   module: TopologyByExample.Spaces.LiphamSharpWitnesses
 forms:
-  subject: "the sharp countable metric bridge bouquet sorgenfrey line"
+  subject: "the sharp countable metric bridge bouquet over the Sorgenfrey line"
 ---
 ## Definition
 

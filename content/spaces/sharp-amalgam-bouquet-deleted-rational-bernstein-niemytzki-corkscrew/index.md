@@ -1,5 +1,5 @@
 ---
-name: "Sharp amalgam bouquet deleted rational bernstein niemytzki corkscrew"
+name: "Sharp amalgam bouquet over the deleted rational Bernstein–Niemytzki corkscrew"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamAmalgam.AmalgamRatCorkscrew
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the sharp amalgam bouquet deleted rational bernstein niemytzki corkscrew"
+  subject: "the sharp amalgam bouquet over the deleted rational Bernstein–Niemytzki corkscrew"
 ---
 ## Definition
 

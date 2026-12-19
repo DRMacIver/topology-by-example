@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set arens square plus naturals continuum power cone blowup"
+name: "Cone blow-up of the Cantor tree biconnected set over the Arens square and the continuum power of the naturals"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamConeSums.ArensNatPowerCone
   module: TopologyByExample.Spaces.LiphamConeSums
 forms:
-  subject: "the cantor tree biconnected set arens square plus naturals continuum power cone blowup"
+  subject: "the cone blow-up of the Cantor tree biconnected set over the Arens square and the continuum power of the naturals"
 ---
 ## Definition
 

@@ -1,5 +1,5 @@
 ---
-name: "Sharp uniform metric bridge bouquet omega one"
+name: "Sharp uniform metric bridge bouquet over the countable ordinals"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamSharp.UniformOmegaOne
   module: TopologyByExample.Spaces.LiphamSharpWitnesses
 forms:
-  subject: "the sharp uniform metric bridge bouquet omega one"
+  subject: "the sharp uniform metric bridge bouquet over the countable ordinals"
 ---
 ## Definition
 

@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set arens square plus sorgenfrey line cone blowup"
+name: "Cone blow-up of the Cantor tree biconnected set over the Arens square and the Sorgenfrey line"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamConeSums.ArensSorgenfreyCone
   module: TopologyByExample.Spaces.LiphamConeSums
 forms:
-  subject: "the cantor tree biconnected set arens square plus sorgenfrey line cone blowup"
+  subject: "the cone blow-up of the Cantor tree biconnected set over the Arens square and the Sorgenfrey line"
 ---
 ## Definition
 

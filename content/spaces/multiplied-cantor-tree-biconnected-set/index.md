@@ -1,5 +1,5 @@
 ---
-name: "Multiplied cantor tree biconnected set"
+name: "Multiplied Cantor tree biconnected set"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamMultiplied.MultipliedPlanar
   module: TopologyByExample.Spaces.LiphamMultipliedWitnesses
 forms:
-  subject: "the multiplied cantor tree biconnected set"
+  subject: "the multiplied Cantor tree biconnected set"
 ---
 ## Definition
 

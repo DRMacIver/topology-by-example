@@ -1,5 +1,5 @@
 ---
-name: "Uniform metric bridge port bouquet deleted tychonoff plank"
+name: "Uniform metric bridge bouquet over the deleted Tychonoff plank"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamUniformPort.UniformPortPlank
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the uniform metric bridge port bouquet deleted tychonoff plank"
+  subject: "the uniform metric bridge bouquet over the deleted Tychonoff plank"
 ---
 ## Definition
 

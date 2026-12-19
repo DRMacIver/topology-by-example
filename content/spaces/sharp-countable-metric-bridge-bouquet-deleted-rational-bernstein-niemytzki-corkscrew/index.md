@@ -1,5 +1,5 @@
 ---
-name: "Sharp countable metric bridge bouquet deleted rational bernstein niemytzki corkscrew"
+name: "Sharp countable metric bridge bouquet over the deleted rational Bernstein–Niemytzki corkscrew"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamSharp.CountableRatCorkscrew
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the sharp countable metric bridge bouquet deleted rational bernstein niemytzki corkscrew"
+  subject: "the sharp countable metric bridge bouquet over the deleted rational Bernstein–Niemytzki corkscrew"
 ---
 ## Definition
 

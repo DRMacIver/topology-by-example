@@ -1,5 +1,5 @@
 ---
-name: "Amalgam port bouquet deleted tychonoff plank"
+name: "Amalgam port bouquet over the deleted Tychonoff plank"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamPort.PortPlank
   module: TopologyByExample.Spaces.LiphamSeparationWitnesses
 forms:
-  subject: "the amalgam port bouquet deleted tychonoff plank"
+  subject: "the amalgam port bouquet over the deleted Tychonoff plank"
 ---
 ## Definition
 

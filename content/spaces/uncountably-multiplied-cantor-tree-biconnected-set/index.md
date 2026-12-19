@@ -1,5 +1,5 @@
 ---
-name: "Uncountably multiplied cantor tree biconnected set"
+name: "Uncountably multiplied Cantor tree biconnected set"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamMultiplied.UncountablyMultipliedPlanar
   module: TopologyByExample.Spaces.LiphamMultipliedWitnesses
 forms:
-  subject: "the uncountably multiplied cantor tree biconnected set"
+  subject: "the uncountably multiplied Cantor tree biconnected set"
 ---
 ## Definition
 

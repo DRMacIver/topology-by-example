@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set sorgenfrey line blowup"
+name: "Glued blow-up of the Cantor tree biconnected set over the Sorgenfrey line"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamGlued.SorgenfreyPlanar
   module: TopologyByExample.Spaces.LiphamGluedWitnesses
 forms:
-  subject: "the cantor tree biconnected set sorgenfrey line blowup"
+  subject: "the glued blow-up of the Cantor tree biconnected set over the Sorgenfrey line"
 ---
 ## Definition
 

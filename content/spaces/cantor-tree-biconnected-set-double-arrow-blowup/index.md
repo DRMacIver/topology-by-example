@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set double arrow blowup"
+name: "Glued blow-up of the Cantor tree biconnected set over the double arrow space"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamGlued.DoubleArrowPlanar
   module: TopologyByExample.Spaces.LiphamGluedWitnesses
 forms:
-  subject: "the cantor tree biconnected set double arrow blowup"
+  subject: "the glued blow-up of the Cantor tree biconnected set over the double arrow space"
 ---
 ## Definition
 

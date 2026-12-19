@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set ultrafilter refinement"
+name: "Ultrafilter refinement of the Cantor tree biconnected set"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamRefined.UltrafilterRefinement
   module: TopologyByExample.Spaces.LiphamRefinedWitnesses
 forms:
-  subject: "the cantor tree biconnected set ultrafilter refinement"
+  subject: "the ultrafilter refinement of the Cantor tree biconnected set"
 ---
 ## Definition
 

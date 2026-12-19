@@ -1,5 +1,5 @@
 ---
-name: "Multiplied thin bridge product sigma reals"
+name: 'Multiplied thin bridge product over $\sigma(2^{\mathbb{R}})$'
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamThin.MultipliedThin
   module: TopologyByExample.Spaces.LiphamThinProductWitnesses
 forms:
-  subject: "the multiplied thin bridge product sigma reals"
+  subject: 'the multiplied thin bridge product over $\sigma(2^{\mathbb{R}})$'
 ---
 ## Definition
 

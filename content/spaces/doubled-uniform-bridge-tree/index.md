@@ -1,5 +1,5 @@
 ---
-name: "Doubled uniform bridge tree"
+name: "Doubled uniform ultrafilter bridge tree"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamDoubled.DoubledUniformBridge
   module: TopologyByExample.Spaces.LiphamDoubledWitnesses
 forms:
-  subject: "the doubled uniform bridge tree"
+  subject: "the doubled uniform ultrafilter bridge tree"
 ---
 ## Definition
 

@@ -1,5 +1,5 @@
 ---
-name: "Amalgam port bouquet discrete naturals"
+name: "Amalgam port bouquet over the discrete natural numbers"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamPort.PortNaturals
   module: TopologyByExample.Spaces.LiphamPortWitnesses
 forms:
-  subject: "the amalgam port bouquet discrete naturals"
+  subject: "the amalgam port bouquet over the discrete natural numbers"
 ---
 ## Definition
 

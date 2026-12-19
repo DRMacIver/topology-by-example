@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set franklin rajagopalan initial plus sorgenfrey line cone blowup"
+name: "Cone blow-up of the Cantor tree biconnected set over the initial part of the Franklin–Rajagopalan space and the Sorgenfrey line"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamConeSums.FranklinSorgenfreyCone
   module: TopologyByExample.Spaces.LiphamConeSums
 forms:
-  subject: "the cantor tree biconnected set franklin rajagopalan initial plus sorgenfrey line cone blowup"
+  subject: "the cone blow-up of the Cantor tree biconnected set over the initial part of the Franklin–Rajagopalan space and the Sorgenfrey line"
 ---
 ## Definition
 

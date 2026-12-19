@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set double arrow square cone blowup"
+name: "Cone blow-up of the Cantor tree biconnected set over the double arrow square"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamConeDoubleArrow.DoubleArrowSquareCone
   module: TopologyByExample.Spaces.LiphamConeDoubleArrow
 forms:
-  subject: "the cantor tree biconnected set double arrow square cone blowup"
+  subject: "the cone blow-up of the Cantor tree biconnected set over the double arrow square"
 ---
 ## Definition
 

@@ -1,5 +1,5 @@
 ---
-name: "Amalgam port bouquet omega one plus one"
+name: 'Amalgam port bouquet over $[0, \omega_1]$'
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamPort.PortOmegaOnePlusOne
   module: TopologyByExample.Spaces.LiphamPortWitnesses
 forms:
-  subject: "the amalgam port bouquet omega one plus one"
+  subject: 'the amalgam port bouquet over $[0, \omega_1]$'
 ---
 ## Definition
 

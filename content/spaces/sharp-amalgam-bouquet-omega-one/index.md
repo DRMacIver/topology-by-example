@@ -1,5 +1,5 @@
 ---
-name: "Sharp amalgam bouquet omega one"
+name: "Sharp amalgam bouquet over the countable ordinals"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamAmalgam.AmalgamOmegaOne
   module: TopologyByExample.Spaces.LiphamAmalgamWitnesses
 forms:
-  subject: "the sharp amalgam bouquet omega one"
+  subject: "the sharp amalgam bouquet over the countable ordinals"
 ---
 ## Definition
 

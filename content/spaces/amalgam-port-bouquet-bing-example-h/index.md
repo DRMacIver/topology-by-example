@@ -1,5 +1,5 @@
 ---
-name: "Amalgam port bouquet bing example h"
+name: "Amalgam port bouquet over Bing's Example H"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamPort.PortBing
   module: TopologyByExample.Spaces.LiphamPortWitnesses
 forms:
-  subject: "the amalgam port bouquet bing example h"
+  subject: "the amalgam port bouquet over Bing's Example H"
 ---
 ## Definition
 

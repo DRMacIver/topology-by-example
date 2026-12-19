@@ -1,5 +1,5 @@
 ---
-name: "Cantor tree biconnected set sequential refinement"
+name: "Sequential refinement of the Cantor tree biconnected set"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamRefined.SequentialRefinement
   module: TopologyByExample.Spaces.LiphamRefinedWitnesses
 forms:
-  subject: "the cantor tree biconnected set sequential refinement"
+  subject: "the sequential refinement of the Cantor tree biconnected set"
 ---
 ## Definition
 

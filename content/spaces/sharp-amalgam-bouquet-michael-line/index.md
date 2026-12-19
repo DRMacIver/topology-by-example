@@ -1,5 +1,5 @@
 ---
-name: "Sharp amalgam bouquet michael line"
+name: "Sharp amalgam bouquet over the Michael line"
 construction: base
 conditions:
   - condition: nonempty
@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.LiphamAmalgam.AmalgamMichael
   module: TopologyByExample.Spaces.LiphamAmalgamWitnesses
 forms:
-  subject: "the sharp amalgam bouquet michael line"
+  subject: "the sharp amalgam bouquet over the Michael line"
 ---
 ## Definition
 
