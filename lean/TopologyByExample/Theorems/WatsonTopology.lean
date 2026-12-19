@@ -5,6 +5,7 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Irreducible
 public import TopologyByExample.Theorems.WatsonBlocks
 public import TopologyByExample.Theorems.WatsonSplit
 
@@ -148,11 +149,12 @@ private theorem common_open (label : X → Block X)
     · exact ⟨@isOpen_empty _ (space S p i), @isOpen_empty _ (space S p j)⟩
     exact ⟨open_cofinite S p (free i) hfin, open_cofinite S p (free j) hfin⟩
 
-/-- There are 2^𝔠 pairwise T₁-complementary topologies on any set of size at most 2^𝔠
-that absorbs its countable power and has size at least 𝔠. -/
-public theorem large_family [Uncountable X] (hc : 𝔠 ≤ #X) (hpow : #X ^ ℵ₀ = #X)
+/-- There are 2^𝔠 hyperconnected, pairwise T₁-complementary topologies on any set
+of size at most 2^𝔠 that absorbs its countable power and has size at least 𝔠. -/
+public theorem hyperconnected_family [Uncountable X] (hc : 𝔠 ≤ #X) (hpow : #X ^ ℵ₀ = #X)
     (hmax : #X ≤ 2 ^ 𝔠) :
-    ∃ t : Set ℝ → TopologicalSpace X, (∀ i, @T1Space X (t i)) ∧
+    ∃ t : Set ℝ → TopologicalSpace X, (∀ i, @PreirreducibleSpace X (t i)) ∧
+      (∀ i, @T1Space X (t i)) ∧
       ∀ i j : Set ℝ, i ≠ j → t i ⊓ t j = ⊥ ∧
         ∀ U : Set X, (@IsOpen X (t i ⊔ t j) U ↔ U = ∅ ∨ Uᶜ.Finite) := by
   obtain ⟨label, S, hS⟩ := exists_blocks hc hpow
@@ -171,11 +173,35 @@ public theorem large_family [Uncountable X] (hc : 𝔠 ≤ #X) (hpow : #X ^ ℵ�
   have weak (i : Set ℝ) (x : X) : Weak (p i x) := hw _
   have free (i : Set ℝ) (x : X) : (p i x : Filter X) ≤ cofinite := (weak i x).1
   have support (i : Set ℝ) (x : X) : (label x).val ∈ p i x := hmem (i, label x)
-  refine ⟨space S p, fun i ↦ t_one S p (free i), fun i j hij ↦ ⟨?_, ?_⟩⟩
+  refine ⟨space S p, ?_, fun i ↦ t_one S p (free i), fun i j hij ↦ ⟨?_, ?_⟩⟩
+  · intro i
+    refine @PreirreducibleSpace.mk X (space S p i) (fun U V hU hV hu hv ↦ ?_)
+    rw [univ_inter] at hu hv ⊢
+    obtain ⟨s, hs, hu'⟩ := (hU.resolve_left hu.ne_empty).1
+    obtain ⟨t, ht, hv'⟩ := (hV.resolve_left hv.ne_empty).1
+    by_contra hn
+    obtain ⟨x⟩ := (inferInstance : Nonempty X)
+    apply hS (label x) i (s ∪ t) (by simp [hs, ht])
+    apply (hu'.union hv').mono
+    rintro y ⟨_, hy, he⟩
+    by_cases h : y ∈ U
+    · exact Or.inr ⟨⟨hy, fun j hj ↦ he j (Finset.mem_union_right _ hj)⟩,
+        fun hyv ↦ hn ⟨y, h, hyv⟩⟩
+    · exact Or.inl ⟨⟨hy, fun j hj ↦ he j (Finset.mem_union_left _ hj)⟩, h⟩
   · exact joint_discrete S p hij (split_at (p i) (p j) (weak i) (weak j)
       (fun _ _ h ↦ hij (congrArg Prod.fst (hu h)))
       (fun x ↦ ⟨_, (label x).property.1, support i x, support j x⟩))
   · exact common_open S p label hS (fun _ h ↦ infinite_contains h) support free hij
+
+/-- There are 2^𝔠 pairwise T₁-complementary topologies on any set of size at most 2^𝔠
+that absorbs its countable power and has size at least 𝔠. -/
+public theorem large_family [Uncountable X] (hc : 𝔠 ≤ #X) (hpow : #X ^ ℵ₀ = #X)
+    (hmax : #X ≤ 2 ^ 𝔠) :
+    ∃ t : Set ℝ → TopologicalSpace X, (∀ i, @T1Space X (t i)) ∧
+      ∀ i j : Set ℝ, i ≠ j → t i ⊓ t j = ⊥ ∧
+        ∀ U : Set X, (@IsOpen X (t i ⊔ t j) U ↔ U = ∅ ∨ Uᶜ.Finite) := by
+  obtain ⟨t, _, ht⟩ := hyperconnected_family hc hpow hmax
+  exact ⟨t, ht⟩
 
 /-- The full power-set-sized family on the reals. -/
 public theorem complementary_family :

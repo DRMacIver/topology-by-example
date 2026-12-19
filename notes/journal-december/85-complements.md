@@ -24,4 +24,40 @@ At x take x itself and all points of colour different from i in subtrees through
 
 If U is nonempty and common, let x lie in it. There are two distinct children of x of direction j and colour i in U, since only a finite error is allowed on the infinitely many possible last coordinates. Outside each of the two disjoint subtrees all but finitely many points of colour different from i are in U. Thus U misses only finitely many points of colour different from i. Interchange i and j to conclude. Restriction and transport along bijections prove the lower bound on every infinite X, so we get an exact spectrum also for κ ≥ 2^𝔠 with no exponent assumption.
 
+## Original problem statements and stronger construction
+
+Verified the actual texts. The public copy of Watson's Wishes places Chapter 4 Problems 95 and 96 (global 163 and 164) on the printed p. 66. Problem 95 explicitly includes 2^κ and the case κ = 𝔠. In Pearl's arXiv edition math/0312456 the corresponding Problem 1 is on printed pp. 96–97. On p. 97 Watson reports the existing upper bound κ for κ ≥ 2^𝔠, the countable case and the two results about ω₁, crediting Steprāns and Watson [68]. He credits Anderson for the related construction in the full lattice, and records the T₁ lower bound from Steprāns and Watson. The 1990 text credits Anderson also in the T₁ case. The paper cites both. The two catalogue locators use different pagination. Neither award changes.
+
+The family of size 2^𝔠 built from blocks is hyperconnected in every coordinate. Indeed, the cells for two nonempty opens of the same topology contain the cell for the union of their finite test sets, except for countable errors. This leaves a point of any one prescribed label in the intersection. Thus the Hausdorff variant (Watson 1(2)) needs a different construction.
+
+## Claim map
+
+- Theorem 1.1(i) and §2, including both codes and their exceptional cases, are pair_nhds, Complementary.power_bound, trace_ne and Complementary.trace_bound in WatsonBounds. The order in Lean is reversed from inclusion of opens. In the infinite case the two equations imply injectivity, exactly as in successor_of_continuum in the solution adapter.
+- Theorem 1.1(ii) and §3 use WatsonTree. The colour predicate is marked, the local condition is demand, the cone neighbourhoods are region and open_region. Sibling subtrees and the joint topology are siblings and apart. The two cofinite calculations are few and common. The construction on arbitrary infinite sets uses transfer via a bijection and anderson. The count of words is Cardinal.mk_list_eq_mk.
+- Lemma 4.1 uses WatsonWeak.weak_projection (namespace Watson), wrapping ZeroSetFSpace.project in LeafBundle022. Its row filter is the sum of cofinite row filters over v. Columns and finite prefixes are the LinkedMatrix results of SparseTwin008, lifted to rowEntry in TinyBundle006. Independence under extensions, limits and one decreasing sequence is proved in SparseTwin023 (Independent.reject, iInf, adjoin_okaySets, handleSequence, okaySets_finite_error). Programme.result_handles and available_nonempty supply the stage and cardinal estimates. TinyBundle006 schedules sequences, replaces each with initial intersections and obtains the OK property, invariant under bijection. Its use on the complement of each finite initial segment of the excluded family is IsOKPoint.isWeakPPoint in TinyBundle023. The printed filter version takes basic neighbourhoods of the weak point in those complements, as in IsOKUltrafilter.isOKPoint.
+- Lemma 4.2 uses TinyBundle031 UltrafilterCardinalities.stoneCech, Mathlib Order/Filter/Ultrafilter/Cardinality interPair and mk_ultrafilter_of_infinite, Watson.many and push_weak, enough, choose_weak, plus SparseTwin023 NovakRecursion.points_spec and points_injective. Lemma 4.3 uses Watson.exists_split. The iteration in Proposition 5.3 uses Watson.split_at. The single-point deletion is legitimate because Weak implies Free.
+- Lemma 5.1 uses WatsonBlocks.exists_blocks, including the spare parameter and the coding of countable sets. Theorem 1.1(iii), both propositions of §5 and the two tests for a topology are in WatsonTopology. Its space, t_one, open_side, common_open, joint_discrete and hyperconnected_family give the proofs and the stated hyperconnectedness. The closing question is Steprāns and Watson's recorded 1048, with no solution asserted. No topology on an infinite set can be both Hausdorff and hyperconnected, directly by the definitions.
+- Corollary 1.2, the abstract and essay use Watson.large_spectrum, spectrum, countable_power_spectrum, real_spectrum and powerset_spectrum. The application to the reals has the stated index set in complementary_family. Both problem statements are proved in OpenProblems.Resolved.WatsonTopology at more_than_continuum and successor_width. The annotations credit the human directors for their respective proofs. The linked filters, countable matrix, point implication, cardinality and recursion headers record an OpenAI model directed by MacIver, without a verified version.
+
+### Public theorem pages
+
+- weak-p-point-projection
+- weak-p-point-cardinality
+- weak-p-point-injection
+- weak-p-point-support
+- weak-p-point-assignment
+- weak-p-point-separation
+- weak-p-point-carrier
+- discrete-join-neighbourhoods
+- discrete-join-traces
+- complementary-topologies-power
+- complementary-topologies-traces
+- complementary-topologies-tree
+- complementary-topologies-large-sets
+- complementary-topologies-blocks
+- complementary-topologies-hyperconnected
+- complementary-topologies-spectrum
+- complementary-topologies-reals
+- complementary-topologies-power-sets
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
