@@ -1746,6 +1746,7 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ErdosFamily
 public import TopologyByExample.Theorems.ErdosFamilyCompleteness
 public import TopologyByExample.Theorems.ErdosFamilyDimension
+public import TopologyByExample.Theorems.ErdosInfinityBranches
 public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanRecognition

@@ -2245,7 +2245,10 @@ the homeomorphism group; `Theorems/PolishBaseEmbedding` embeds a Polish space in
 `ℓ^∞` with `G_δ` range; `Theorems/ZeroDimensionalUnions` collects transfers of zero-dimensional
 pieces for countable and doubled covers. `Spaces/MarkerRSW`, `MarkerNat`, `MarkerSum` and
 `MarkerCut` instantiate the base as the Rubin–Schori–Walsh–Pol space, `ℕ`, the sum of its
-finite-coordinate sections and its two-coordinate section.
+finite-coordinate sections and its two-coordinate section. All eight spaces have the fixed-point
+property: `Theorems/ErdosInfinityBranches` shows that continuous copies of the complete Erdős
+dispersion space through a dispersion point, with dense union, force every self-map moving that
+point to be constant.
 
 `Theorems/CorkscrewDispersionTreeSeparation` extends `CorkscrewDispersionTree` to preserve `T₂`,
 `Urysohn`, and dispersion-point status over any totally disconnected base, instantiated in

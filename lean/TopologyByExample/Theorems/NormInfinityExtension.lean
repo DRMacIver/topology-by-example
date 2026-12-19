@@ -20,7 +20,8 @@ a point of `Y` is near infinity when its image has large norm.
 
 * `isGδ_extension`: adjoining infinity to a `G_δ` set gives a `G_δ` set, so `Ext j` is completely
   metrizable when `E` is complete and `range j` is `G_δ`.
-* `punctured`: removing infinity gives back `Y`.
+* `punctured`: removing infinity gives back `Y`; `dense_insert_point_image`: a dense set of `Y`
+  together with infinity is dense.
 * `preconnectedSpace`: `Ext j` is connected when every nonempty clopen set of `Y` is unbounded
   under `j`; `hasDispersionPoint`: if moreover `Y` is totally disconnected, infinity is a
   dispersion point. A homeomorphism fixing infinity restricts to a homeomorphism of `Y` (`lift`);
@@ -116,6 +117,12 @@ theorem dist_incl_point (y : Y) : dist (incl j y) (point j) = height (j y) := by
   change dist (embed (j y)) 0 = _
   rw [dist_zero_right, norm_embed]
 
+/-- A point of `Y` whose image has norm at least `r ≥ 0` is within `(1 + r)⁻¹` of infinity. -/
+theorem dist_incl_point_le (y : Y) {r : ℝ} (hr : 0 ≤ r) (hry : r ≤ ‖j y‖) :
+    dist (incl j y) (point j) ≤ (1 + r)⁻¹ := by
+  rw [dist_incl_point, height]
+  exact inv_anti₀ (by positivity) (by linarith)
+
 theorem snd_ne_zero {z : Ext j} (hz : z ≠ point j) : z.val.2 ≠ 0 := by
   obtain h | ⟨y, rfl⟩ := eq_point_or_incl z
   · exact (hz h).elim
@@ -170,6 +177,15 @@ theorem punctured_symm_apply (hj : IsEmbedding j) (y : Y) :
 theorem incl_punctured (hj : IsEmbedding j) (w : {z : Ext j // z ≠ point j}) :
     incl j (punctured hj w) = w.val := by
   rw [← punctured_symm_apply hj, Homeomorph.symm_apply_apply]
+
+/-- The image of a dense set of `Y`, together with infinity, is dense. -/
+theorem dense_insert_point_image (hj : Continuous j) {D : Set Y} (hD : Dense D) :
+    Dense (insert (point j) (incl j '' D)) := by
+  intro z
+  obtain rfl | ⟨y, rfl⟩ := eq_point_or_incl z
+  · exact subset_closure (mem_insert _ _)
+  · exact closure_mono (subset_insert _ _)
+      (image_closure_subset_closure_image (continuous_incl hj) ⟨y, hD y, rfl⟩)
 
 /-! ### Connectedness and the dispersion point -/
 

@@ -23,7 +23,8 @@ most one.
   group is abelian but uncountable.
 
 Both spaces have the homeomorphism fixed point property and are neither homogeneous nor countable
-dense homogeneous, since every homeomorphism fixes the dispersion point.
+dense homogeneous, since every homeomorphism fixes the dispersion point. Both have the fixed-point
+property (`MarkerSpace.fixedPointProperty_H`, `MarkerSpace.fixedPointProperty_H2`).
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -92,6 +93,9 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup MarkerRigidRSW :=
 theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty MarkerRigidRSW :=
   MarkerSpace.homeomorphismFixedPointProperty_H RSWSpace
 
+theorem fixedPointProperty : FixedPointProperty MarkerRigidRSW :=
+  MarkerSpace.fixedPointProperty_H RSWSpace
+
 theorem not_homogeneousSpace : ¬HomogeneousSpace MarkerRigidRSW :=
   MarkerSpace.not_homogeneousSpace_H RSWSpace
 
@@ -146,6 +150,9 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup MarkerDoubleRSW :=
 
 theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty MarkerDoubleRSW :=
   MarkerSpace.homeomorphismFixedPointProperty_H2 RSWSpace
+
+theorem fixedPointProperty : FixedPointProperty MarkerDoubleRSW :=
+  MarkerSpace.fixedPointProperty_H2 RSWSpace
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace MarkerDoubleRSW :=
   MarkerSpace.not_homogeneousSpace_H2 RSWSpace

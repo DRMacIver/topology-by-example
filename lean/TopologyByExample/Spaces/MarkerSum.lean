@@ -24,7 +24,8 @@ separable, totally separated, infinite and countable-dimensional, but not finite
 Both spaces are countable-dimensional (`MarkerSpace.countableDimensionalSpace_H`), hence weakly
 infinite-dimensional, and contain a closed copy of `SumSpace`, so they are not finite-dimensional.
 Both have the homeomorphism fixed point property and are neither homogeneous nor countable dense
-homogeneous, since every homeomorphism fixes the dispersion point.
+homogeneous, since every homeomorphism fixes the dispersion point. Both have the fixed-point
+property (`MarkerSpace.fixedPointProperty_H`, `MarkerSpace.fixedPointProperty_H2`).
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -101,6 +102,9 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup MarkerRigidSum :=
 theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty MarkerRigidSum :=
   MarkerSpace.homeomorphismFixedPointProperty_H SumSpace
 
+theorem fixedPointProperty : FixedPointProperty MarkerRigidSum :=
+  MarkerSpace.fixedPointProperty_H SumSpace
+
 theorem not_homogeneousSpace : ¬HomogeneousSpace MarkerRigidSum :=
   MarkerSpace.not_homogeneousSpace_H SumSpace
 
@@ -161,6 +165,9 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup MarkerDoubleSum :=
 
 theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty MarkerDoubleSum :=
   MarkerSpace.homeomorphismFixedPointProperty_H2 SumSpace
+
+theorem fixedPointProperty : FixedPointProperty MarkerDoubleSum :=
+  MarkerSpace.fixedPointProperty_H2 SumSpace
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace MarkerDoubleSum :=
   MarkerSpace.not_homogeneousSpace_H2 SumSpace

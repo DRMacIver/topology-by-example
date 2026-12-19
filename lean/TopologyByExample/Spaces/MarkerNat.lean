@@ -21,7 +21,8 @@ infinite-dimensional.
   group is abelian but uncountable.
 
 Both spaces have the homeomorphism fixed point property and are neither homogeneous nor countable
-dense homogeneous, since every homeomorphism fixes the dispersion point.
+dense homogeneous, since every homeomorphism fixes the dispersion point. Both have the fixed-point
+property (`MarkerSpace.fixedPointProperty_H`, `MarkerSpace.fixedPointProperty_H2`).
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -93,6 +94,9 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup MarkerRigidNat :=
 theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty MarkerRigidNat :=
   MarkerSpace.homeomorphismFixedPointProperty_H ℕ
 
+theorem fixedPointProperty : FixedPointProperty MarkerRigidNat :=
+  MarkerSpace.fixedPointProperty_H ℕ
+
 theorem not_homogeneousSpace : ¬HomogeneousSpace MarkerRigidNat :=
   MarkerSpace.not_homogeneousSpace_H ℕ
 
@@ -155,6 +159,9 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup MarkerDoubleNat :=
 
 theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty MarkerDoubleNat :=
   MarkerSpace.homeomorphismFixedPointProperty_H2 ℕ
+
+theorem fixedPointProperty : FixedPointProperty MarkerDoubleNat :=
+  MarkerSpace.fixedPointProperty_H2 ℕ
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace MarkerDoubleNat :=
   MarkerSpace.not_homogeneousSpace_H2 ℕ

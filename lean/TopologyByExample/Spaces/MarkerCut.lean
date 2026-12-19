@@ -25,7 +25,8 @@ Both spaces are finite unions of zero-dimensional sets (`MarkerSpace.finiteDimen
 hence finite-dimensional, countable-dimensional and weakly infinite-dimensional, and contain a
 closed copy of `Cut 2`, so they do not have dimension at most one. Both have the homeomorphism fixed
 point property and are neither homogeneous nor countable dense homogeneous, since every
-homeomorphism fixes the dispersion point.
+homeomorphism fixes the dispersion point. Both have the fixed-point property
+(`MarkerSpace.fixedPointProperty_H`, `MarkerSpace.fixedPointProperty_H2`).
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -100,6 +101,9 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup MarkerRigidCut :=
 theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty MarkerRigidCut :=
   MarkerSpace.homeomorphismFixedPointProperty_H (Cut 2)
 
+theorem fixedPointProperty : FixedPointProperty MarkerRigidCut :=
+  MarkerSpace.fixedPointProperty_H (Cut 2)
+
 theorem not_homogeneousSpace : ¬HomogeneousSpace MarkerRigidCut :=
   MarkerSpace.not_homogeneousSpace_H (Cut 2)
 
@@ -159,6 +163,9 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup MarkerDoubleCut :=
 
 theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty MarkerDoubleCut :=
   MarkerSpace.homeomorphismFixedPointProperty_H2 (Cut 2)
+
+theorem fixedPointProperty : FixedPointProperty MarkerDoubleCut :=
+  MarkerSpace.fixedPointProperty_H2 (Cut 2)
 
 theorem not_homogeneousSpace : ¬HomogeneousSpace MarkerDoubleCut :=
   MarkerSpace.not_homogeneousSpace_H2 (Cut 2)

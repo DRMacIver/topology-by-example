@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.PolishBaseEmbedding
 public import TopologyByExample.Theorems.NormInfinityExtension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
+public import TopologyByExample.Theorems.ErdosInfinityBranches
 
 /-!
 # The marked railway tree over a Polish base
@@ -761,5 +762,101 @@ theorem not_countableDenseHomogeneousSpace_H2 : ¬CountableDenseHomogeneousSpace
   NormInfinityExtension.not_countableDenseHomogeneousSpace (map_point_H2 Z)
 
 end MarkedH2
+
+/-! ### The fixed-point property -/
+
+/-- The copy of complete Erdős space through the root of the piece of the node `k :: j :: μ`,
+for `ν = (k, j, μ)`. -/
+def erdosBranch (ν : ℕ × ℕ × List ℕ) (w : CompleteErdosSpace) : W Z :=
+  ⟨(data Z).vec (ν.1 :: ν.2.1 :: ν.2.2) ((0 : VZ), epart w.val),
+    Data.vec_mem ⟨rfl, epart_mem w.property⟩⟩
+
+theorem continuous_erdosBranch (ν : ℕ × ℕ × List ℕ) : Continuous (erdosBranch Z ν) :=
+  (((data Z).continuous_vec _).comp
+    ((continuous_const.prodMk (continuous_id.prodMk continuous_const)).comp
+      continuous_subtypeVal)).subtype_mk _
+
+theorem norm_le_norm_erdosBranch (ν : ℕ × ℕ × List ℕ) (w : CompleteErdosSpace) :
+    ‖w.val‖ ≤ ‖(erdosBranch Z ν w).val‖ :=
+  calc ‖w.val‖ = ‖((0 : VZ), epart w.val)‖ := by
+        rw [Prod.norm_def, norm_zero, norm_epart, max_eq_right (norm_nonneg _)]
+    _ = ‖(erdosBranch Z ν w).val (ν.1 :: ν.2.1 :: ν.2.2)‖ := by
+        change _ = ‖(data Z).vec _ _ _‖
+        rw [Data.vec_apply_self]
+    _ ≤ ‖(erdosBranch Z ν w).val‖ := lp.norm_apply_le_norm one_ne_zero _ _
+
+section MarkedFixedPoint
+
+variable [TotallySeparatedSpace Z]
+
+/-- The copies of complete Erdős space through the roots of the pieces of depth at least two
+are together dense in the tree. -/
+theorem dense_erdosBranch : Dense (⋃ ν, range (erdosBranch Z ν)) := by
+  refine dense_iff_inter_open.mpr fun U hU hne ↦ ?_
+  obtain ⟨O, hO, hOU⟩ := isOpen_induced_iff.mp hU
+  obtain ⟨y, hyU, j, μ, p, hp, hy⟩ :=
+    ((marking Z).dense_nonroot).inter_open_nonempty U hU hne
+  have hpO : (data Z).vec (j :: μ) p ∈ O := by
+    rw [← hOU] at hyU
+    rw [← hy]
+    exact hyU
+  obtain ⟨_, hO', ⟨k, -, rfl⟩⟩ := _root_.mem_closure_iff.mp
+    ((marking Z).dense_cons j μ p hp 0) _ (hO.preimage ((data Z).continuous_vec _)) hpO
+  refine ⟨erdosBranch Z (k, j, μ) 0, ?_, mem_iUnion.mpr ⟨(k, j, μ), 0, rfl⟩⟩
+  rw [← hOU, mem_preimage]
+  change (data Z).vec (k :: j :: μ) ((0 : VZ), epart 0) ∈ O
+  rw [epart_zero, Prod.mk_zero_zero, Data.vec_cons_zero]
+  exact hO'
+
+/-- The marked railway tree with a point at infinity has the fixed-point property: a continuous
+self-map moving infinity is constant on each copy of the complete Erdős dispersion space through
+infinity, and these copies are dense. -/
+theorem fixedPointProperty_H : FixedPointProperty (H Z) := by
+  refine CompleteErdosInfinity.fixedPointProperty_of_dense_maps
+    (NormInfinityExtension.isTotallyDisconnected_compl_point (isEmbedding_val Z))
+    (fun ν ↦ NormInfinityExtension.incl _ ∘ erdosBranch Z ν)
+    (fun ν ↦ (NormInfinityExtension.continuous_incl continuous_subtypeVal).comp
+      (continuous_erdosBranch Z ν))
+    (fun ν w ↦ NormInfinityExtension.dist_incl_point_le _ (norm_nonneg _)
+      (norm_le_norm_erdosBranch Z ν w)) ?_
+  have h := NormInfinityExtension.dense_insert_point_image continuous_subtypeVal
+    (dense_erdosBranch Z)
+  rwa [image_iUnion, ← iUnion_congr fun ν ↦ range_comp _ _] at h
+
+/-- The copies of complete Erdős space through the roots of the pieces of depth at least two, on
+both sheets, are together dense in the doubled tree. -/
+theorem dense_erdosBranch2 :
+    Dense (⋃ ν : (ℕ × ℕ × List ℕ) × Bool, range fun w ↦ (erdosBranch Z ν.1 w, ν.2)) := by
+  refine ((dense_erdosBranch Z).prod dense_univ).mono ?_
+  rintro ⟨x, b⟩ ⟨hx, -⟩
+  obtain ⟨ν, w, rfl⟩ := mem_iUnion.mp hx
+  exact mem_iUnion.mpr ⟨(ν, b), w, rfl⟩
+
+omit [TotallySeparatedSpace Z] in
+theorem continuous_incl_erdosBranch2 (ν : (ℕ × ℕ × List ℕ) × Bool) :
+    Continuous fun w ↦ NormInfinityExtension.incl (j2 Z) (erdosBranch Z ν.1 w, ν.2) :=
+  (NormInfinityExtension.continuous_incl (isEmbedding_j2 Z).continuous).comp
+    ((continuous_erdosBranch Z ν.1).prodMk continuous_const)
+
+omit [TotallySeparatedSpace Z] in
+theorem dist_incl_erdosBranch2_le (ν : (ℕ × ℕ × List ℕ) × Bool) (w : CompleteErdosSpace) :
+    dist (NormInfinityExtension.incl (j2 Z) (erdosBranch Z ν.1 w, ν.2))
+      (NormInfinityExtension.point (j2 Z)) ≤ (1 + ‖w.val‖)⁻¹ :=
+  NormInfinityExtension.dist_incl_point_le _ (norm_nonneg _)
+    ((norm_le_norm_erdosBranch Z ν.1 w).trans (norm_fst_le (j2 Z (erdosBranch Z ν.1 w, ν.2))))
+
+/-- Two copies of the marked railway tree with a common point at infinity have the fixed-point
+property. -/
+theorem fixedPointProperty_H2 : FixedPointProperty (H2 Z) := by
+  have h := NormInfinityExtension.dense_insert_point_image (isEmbedding_j2 Z).continuous
+    (dense_erdosBranch2 Z)
+  rw [image_iUnion, ← iUnion_congr fun ν ↦ range_comp _ _] at h
+  exact CompleteErdosInfinity.fixedPointProperty_of_dense_maps (X := H2 Z)
+    (NormInfinityExtension.isTotallyDisconnected_compl_point (isEmbedding_j2 Z))
+    (fun (ν : (ℕ × ℕ × List ℕ) × Bool) w ↦
+      NormInfinityExtension.incl (j2 Z) (erdosBranch Z ν.1 w, ν.2))
+    (continuous_incl_erdosBranch2 Z) (dist_incl_erdosBranch2_le Z) h
+
+end MarkedFixedPoint
 
 end TopologyByExample.MarkerSpace
