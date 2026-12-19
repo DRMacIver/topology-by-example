@@ -703,6 +703,7 @@ public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FiniteBernsteinPower
 public import TopologyByExample.Spaces.FiniteBooleanPower
+public import TopologyByExample.Spaces.FiniteColour
 public import TopologyByExample.Spaces.FiniteGraphProfileExamples
 public import TopologyByExample.Spaces.FiniteModificationPower
 public import TopologyByExample.Spaces.FiniteNetworkPower
