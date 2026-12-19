@@ -1330,6 +1330,25 @@ effective bits**. All 68,660 dimension-40 cubes survive intact.
   subcover bounds](../../content/theorems/open-relative-region-pi-character.md).
   Open orbits make these available at every point.
 
+## Strategic covers and compact coherence
+
+From `34e201b91`, the [five implications](compact-coherence-games.txt)
+reduce the full ZFC count from **5,709,363,486,980,589,307** to
+**5,366,756,019,914,359,915**, a drop of **6.001%** or **0.08928
+effective bits**. All 68,660 dimension-40 cubes survive intact.
+
+The [strategic $k$-Menger bound for $k_1$-spaces](../../content/theorems/k1-strategic-k-menger-sigma-relative.md)
+alone removes 286,681,268,440,615,296 assignments. Failure of σ-relative
+compactness would let the first player force the strategy to miss
+successive points of an uncountable family. Some compact set contains
+infinitely many of these points, giving a losing play. The same argument
+works for [countably tight pseudoradial spaces](../../content/theorems/tight-pseudoradial-strategic-k-menger-sigma-relative.md).
+
+For $k$-Menger spaces with a σ-locally finite network, apply the
+compact bound lemma at singletons to obtain σ-compactness.
+Separately, pseudocompactness and closed cozero sets give open
+components, covering P-spaces and pseudoradial F-spaces.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1375,6 +1394,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbi
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/strategy-closures-and-h-spaces.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/alpha-network-limits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-orbit-bounds.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-coherence-games.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add

@@ -826,6 +826,7 @@ public import TopologyByExample.Theorems.ClosedPointBumps
 public import TopologyByExample.Theorems.CollectionwiseGameBounds
 public import TopologyByExample.Theorems.CompactClosuresAndCuts
 public import TopologyByExample.Theorems.CompactClosuresQuotient
+public import TopologyByExample.Theorems.CompactCoherenceStrategies
 public import TopologyByExample.Theorems.CompactGameBounds
 public import TopologyByExample.Theorems.CompactGameSelections
 public import TopologyByExample.Theorems.CompactIdealLayers
@@ -1711,8 +1712,10 @@ public import TopologyByExample.Theorems.MonotoneLight
 public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
+public import TopologyByExample.Theorems.PointNetworkCompactness
 public import TopologyByExample.Theorems.PrespectralHomeomorphisms
 public import TopologyByExample.Theorems.PseudoRelative
+public import TopologyByExample.Theorems.PseudocompactCozeroComponents
 public import TopologyByExample.Theorems.PseudocompactSubmetacompact
 public import TopologyByExample.Theorems.PseudonormalLimitPoints
 public import TopologyByExample.Theorems.QuotientDimensionOne
