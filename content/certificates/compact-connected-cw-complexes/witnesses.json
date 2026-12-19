@@ -940,6 +940,30 @@
     {
       "pattern": "0010100000100000011",
       "recipe": "circle-wedge-sphere-cross-sphere-stick"
+    },
+    {
+      "pattern": "0000110000000000000",
+      "recipe": "klein-circle-wedge-cross-theta-paired-cylinders"
+    },
+    {
+      "pattern": "0000110000000000010",
+      "recipe": "klein-circle-wedge-cross-theta-prism"
+    },
+    {
+      "pattern": "0000110000000000001",
+      "recipe": "klein-circle-wedge-cross-theta-oscillating-wedge"
+    },
+    {
+      "pattern": "0000100111101000001",
+      "recipe": "higman-order-complex-prism-oscillating-wedge"
+    },
+    {
+      "pattern": "0000110000000000011",
+      "recipe": "klein-circle-wedge-cross-theta-stick"
+    },
+    {
+      "pattern": "0000100111101000011",
+      "recipe": "higman-order-complex"
     }
   ]
 }

@@ -1497,6 +1497,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
   - `TopologyByExample/Spaces/AbelianOrderBases.lean` and `TorsionOrderBases.lean` give
     four complexes of Euler characteristic one with infinite fundamental groups.
     `InfiniteSphereProducts.lean` modifies their products with the two-sphere.
+  - `TopologyByExample/Spaces/OrderOctahedron.lean`, `HigmanCocycle.lean` and
+    `HigmanObstruction.lean` detect a lifted sphere in the universal cover of the
+    84-vertex complex. `HigmanCylinder.lean` adds a prism and an oscillating cylinder.
+  - `TopologyByExample/Spaces/KleinOrder.lean` and `KleinCircleOrder.lean` construct
+    an aspherical complex with torsion in homology and Euler characteristic −1.
+    `ThetaTwins.lean` and `KleinTheta.lean` use a theta graph symmetry on its product.
   - `TopologyByExample/Spaces/HSpaceTransferGadgets.lean`: `ΣℝP² × S³` and `S¹ × ΣℝP² × S²`.
   - `TopologyByExample/Spaces/SuspendedWedgeGadgets.lean`: `(K ∨ K) ∨ ΣℝP²`, alone and times
     `ℂP²`, `S²` and `S³`.
