@@ -1051,6 +1051,7 @@ public import TopologyByExample.Theorems.FixedPointCovers
 public import TopologyByExample.Theorems.LindelofCoherentCore
 public import TopologyByExample.Theorems.AbelianClopens
 public import TopologyByExample.Theorems.AdaptiveSelections
+public import TopologyByExample.Theorems.AdaptiveTargetCovers
 public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.AlphaNetworkLimits
 public import TopologyByExample.Theorems.BaireNetwork
@@ -2049,6 +2050,7 @@ public import TopologyByExample.Theorems.RadialSplicing
 public import TopologyByExample.Theorems.RadialSpread
 public import TopologyByExample.Theorems.RefinementKernels
 public import TopologyByExample.Theorems.RelativeCompactTraces
+public import TopologyByExample.Theorems.RothbergerCompression
 public import TopologyByExample.Theorems.SeparableWeight
 public import TopologyByExample.Theorems.SequentialLayers
 public import TopologyByExample.Theorems.SequentialOrbitCodes
