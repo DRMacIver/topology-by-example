@@ -90,6 +90,9 @@ def check(content, ranked):
     # Preserve the historical ledger. Check the later resolutions separately
     # against both the catalogue and the now available space facts.
     later = {
+        "96": "bounded-prefixes",
+        "138": "two-ended-spines",
+        "168": "bounded-prefixes",
         "329": "iterated-bing",
         "376": "cofinite-descending-circles",
         "401": "cofinite-descending-circles",

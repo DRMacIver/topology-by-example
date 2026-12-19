@@ -55,3 +55,11 @@
                ~alexandrov, ~hereditarily-connected, ~anticompact, almost-discrete]
   # an almost discrete space has an isolated point besides its non-isolated one
   implied_by_proof: "fun h ↦ by nontrivial_of_literal h"
+- id: inseparable-point
+  forms:
+    adjective: with a point whose open neighbourhoods are dense
+    predicate: has a point whose open neighbourhoods are dense
+    negation: has no point whose open neighbourhoods are dense
+    plural: have a point whose open neighbourhoods are dense
+    plural_negation: have no point whose open neighbourhoods are dense
+  lean: TopologyByExample.HasInseparablePoint X

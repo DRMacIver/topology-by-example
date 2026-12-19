@@ -4240,6 +4240,254 @@
     {
       "pattern": "1100000000000010000000001000001",
       "recipe": "rigid-attachment(wedge(wedge(uniform-cone(arcless-pol-compactum), real-projective-plane), uniform-cone(baire-space)))"
+    },
+    {
+      "pattern": "1110000000001110001000000001111",
+      "recipe": "complete-q-branching-tree"
+    },
+    {
+      "pattern": "1110000000001110000000001001111",
+      "recipe": "rigid-attachment(complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000001110000000000001111",
+      "recipe": "wedge(comb-space, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000110000000000000011",
+      "recipe": "wedge(complete-q-branching-tree, cube-bouquet)"
+    },
+    {
+      "pattern": "1110000000000110000000000000000",
+      "recipe": "wedge(hilbert-cube, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000110000000000000111",
+      "recipe": "wedge(rigid-square, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000010000000000000111",
+      "recipe": "wedge(rp2-cylinder, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000001110000000000001111",
+      "recipe": "wedge(complete-q-branching-tree, unit-interval)"
+    },
+    {
+      "pattern": "1100000000001010000000000001111",
+      "recipe": "wedge(warsaw-circle, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1000000000001010001000000000111",
+      "recipe": "wedge(finite-erdos-star, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1000000000001010001000000001111",
+      "recipe": "wedge(marker-tree-nat-rigid, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1000000000001010001000000000011",
+      "recipe": "wedge(marker-tree-sum-rigid, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000001110000000001001111",
+      "recipe": "rigid-attachment(wedge(comb-space, complete-q-branching-tree))"
+    },
+    {
+      "pattern": "1110000000000110000000001000011",
+      "recipe": "rigid-attachment(wedge(complete-q-branching-tree, cube-bouquet))"
+    },
+    {
+      "pattern": "1110000000000110000000001000000",
+      "recipe": "rigid-attachment(wedge(complete-q-branching-tree, hilbert-cube))"
+    },
+    {
+      "pattern": "1110000000000010000000001000111",
+      "recipe": "rigid-attachment(wedge(complete-q-branching-tree, rp2-cylinder))"
+    },
+    {
+      "pattern": "1110000000000110000000001000111",
+      "recipe": "rigid-attachment(wedge(rigid-square, complete-q-branching-tree))"
+    },
+    {
+      "pattern": "1100000000001010000000001001111",
+      "recipe": "rigid-attachment(wedge(complete-q-branching-tree, warsaw-circle))"
+    },
+    {
+      "pattern": "1110000000000000001000000000111",
+      "recipe": "wedge(complete-q-branching-tree, punctured-rigid-attachment(torus))"
+    },
+    {
+      "pattern": "1110000000000100001000000000111",
+      "recipe": "wedge(complete-q-branching-tree, punctured-rigid-attachment(plane))"
+    },
+    {
+      "pattern": "1110000000001000001000000001111",
+      "recipe": "wedge(complete-q-branching-tree, punctured-rigid-attachment(circle))"
+    },
+    {
+      "pattern": "1110000000001100001000000001111",
+      "recipe": "wedge(punctured-rigid-attachment(real-line), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000001100001000000001111",
+      "recipe": "wedge(punctured-rigid-attachment(comb-space), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000100001000000000011",
+      "recipe": "wedge(complete-q-branching-tree, punctured-rigid-attachment(cube-bouquet))"
+    },
+    {
+      "pattern": "1100000000001000001000000001111",
+      "recipe": "wedge(punctured-rigid-attachment(warsaw-circle), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000010000000000000011",
+      "recipe": "wedge(real-projective-plane, wedge(cube-bouquet, complete-q-branching-tree))"
+    },
+    {
+      "pattern": "1110000000000000001000000001111",
+      "recipe": "wedge(punctured-rigid-attachment(irrational-coordinate-plane), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000010000000001000011",
+      "recipe": "rigid-attachment(wedge(wedge(complete-q-branching-tree, cube-bouquet), rp2-cylinder))"
+    },
+    {
+      "pattern": "1100000000000100001000000001111",
+      "recipe": "wedge(punctured-rigid-attachment(uniform-cone(cantor-set)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000110000000000000001",
+      "recipe": "wedge(uniform-cone(sum(arcless-pol-compactum, cantor-set)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000110000000001000001",
+      "recipe": "rigid-attachment(wedge(complete-q-branching-tree, uniform-cone(arcless-pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000100001000000000111",
+      "recipe": "wedge(punctured-rigid-attachment(product(comb-space, plane)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000000001000000000111",
+      "recipe": "wedge(punctured-rigid-attachment(product(comb-space, torus)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000000001000000000011",
+      "recipe": "wedge(punctured-rigid-attachment(wedge(cube-bouquet, torus)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000000001000000001111",
+      "recipe": "wedge(punctured-rigid-attachment(wedge(menger-curve, comb-space)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000100001000000000011",
+      "recipe": "wedge(punctured-rigid-attachment(product(comb-space, cube-bouquet)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000000001000000000001",
+      "recipe": "wedge(punctured-rigid-attachment(wedge(peano-pol-compactum, torus)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000000001000000000011",
+      "recipe": "wedge(punctured-rigid-attachment(product(cube-bouquet, warsaw-circle)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000100001000000000001",
+      "recipe": "wedge(punctured-rigid-attachment(product(plane, uniform-cone(pol-compactum))), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000000001000000000001",
+      "recipe": "wedge(punctured-rigid-attachment(product(torus, uniform-cone(pol-compactum))), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000100001000000000001",
+      "recipe": "wedge(punctured-rigid-attachment(wedge(uniform-cone(peano-pol-compactum), plane)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1000010000000010001000000001111",
+      "recipe": "dense-attachment(pseudo-arc, marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "1100000000001110001000000001111",
+      "recipe": "dense-attachment(comb-space, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000110001000000000011",
+      "recipe": "dense-attachment(cube-bouquet, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000110001000000000000",
+      "recipe": "dense-attachment(hilbert-cube, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000110001000000000111",
+      "recipe": "dense-attachment(rigid-square, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000010001000000000111",
+      "recipe": "dense-attachment(rp2-cylinder, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000001010001000000001111",
+      "recipe": "dense-attachment(warsaw-circle, complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1000010000000010001000000000000",
+      "recipe": "dense-attachment(countable-power-pseudo-arc, marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "1000010000000010001000000000111",
+      "recipe": "dense-attachment(wedge(finite-erdos-star, pseudo-arc), marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "1110000000000010001000000000000",
+      "recipe": "dense-attachment(wedge(rp2-cylinder, hilbert-cube), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000010001000000000000",
+      "recipe": "dense-attachment(wedge(warsaw-circle, hilbert-cube), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000010001000000000111",
+      "recipe": "dense-attachment(wedge(real-projective-plane, comb-space), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1110000000000010001000000000011",
+      "recipe": "dense-attachment(wedge(real-projective-plane, cube-bouquet), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1000010000000010001000000000011",
+      "recipe": "dense-attachment(wedge(countable-dimensional-erdos-star, pseudo-arc), marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "1100000000000110001000000000111",
+      "recipe": "dense-attachment(rigid-attachment(wedge(comb-space, closed-square)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000010001000000000011",
+      "recipe": "dense-attachment(rigid-attachment(wedge(warsaw-circle, cube-bouquet)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000110001000000000001",
+      "recipe": "dense-attachment(uniform-cone(sum(arcless-pol-compactum, cantor-set)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000010001000000000001",
+      "recipe": "dense-attachment(wedge(uniform-cone(arcless-pol-compactum), real-projective-plane), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1100000000000010001000000001111",
+      "recipe": "dense-attachment(rigid-attachment(wedge(uniform-cone(cantor-set), warsaw-circle)), complete-q-branching-tree)"
+    },
+    {
+      "pattern": "1000000000000010000000000000001",
+      "recipe": "wedge(dense-attachment(uniform-cone(sum(arcless-pol-compactum, cantor-set)), complete-q-branching-tree), pseudo-arc)"
+    },
+    {
+      "pattern": "1000000000000010001000000000001",
+      "recipe": "wedge(dense-attachment(uniform-cone(sum(arcless-pol-compactum, cantor-set)), complete-q-branching-tree), dispersion-point-double)"
     }
   ]
 }

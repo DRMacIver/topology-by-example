@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1317
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op1317_of_borelConjecture"
+forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+points: 30
+notes: >-
+  In the Laver model every Rothberger subspace of the real line is countable,
+  so TWO can win in at most ω innings by covering one point per inning.

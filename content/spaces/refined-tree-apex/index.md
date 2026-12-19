@@ -2,6 +2,7 @@
 name: Refined rigid tree with an apex
 construction: base
 conditions:
+  - {condition: inseparable-point, status: lean, lean: TopologyByExample.densePoint_inseparable}
   - {condition: nonempty, status: lean, lean: instance}
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
