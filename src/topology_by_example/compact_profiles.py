@@ -31,7 +31,7 @@ def claims(c):
         yield claim(f"compact-inputs/{p}", spaces(level="Type"),
                     ["iff", flag, c.properties[p].lean], "Iff.rfl")
     for theorem, words in RESULTS.items():
-        rows = [["apply", ws + "realisedRows", ["apply", extra + "bits", str(w)]] for w in words]
+        rows = [["mem", ["apply", extra + "bits", str(w)], ws + "realisedRows"] for w in words]
         yield claim("compact-inputs/" + theorem, [["inst", "h", ns + "StudyInputs"]],
                     chain("and", rows), extra + theorem)
 
