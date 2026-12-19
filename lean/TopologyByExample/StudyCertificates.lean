@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.StudyCertificates.CompactExtraProfiles
 
 /-!
 # Compact Hausdorff construction lemmas
