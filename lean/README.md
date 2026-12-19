@@ -2190,6 +2190,13 @@ Fréchet–Urysohn property by scatteredness. The proof uses scattered images
 and countable joint evaluations in one direction, a dyadic system and the
 outer measure of the image of a cozero set in the other.
 
+`DeltaBlocks`, `DeltaTall`, `DeltaMatrix` and `DeltaReal` construct a δ-set
+of reals without the γ property under CH. The `DeltaPytkeev` modules give
+the Pytkeev property for pointwise convergence on a δ-space, the clopen
+criterion on zero-dimensional spaces, and the transfers for the Pytkeev
+property. `Spaces/DeltaSet.lean` supplies a named example and its real
+function space, which is Pytkeev and fails to be Fréchet–Urysohn.
+
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
 finite-union selections. The continuous-image modules prove the Hurewicz and
