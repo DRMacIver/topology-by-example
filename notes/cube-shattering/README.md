@@ -7,9 +7,41 @@ cube. We favour theorems that affect many cubes or exclude a large fraction
 of their assignments. The early experiments also tracked how often at least
 half of a cube was excluded.
 
-All experiments use all 305 properties. Every count is an external
+Each experiment uses the full property list at its stated revision.
+The initial list had 305 properties. Every count is an external
 computation on the Lean-verified implications and clauses induced by
 characterisations. A surviving assignment still needs a topological witness.
+
+## Fan tightness and networks on 309 properties
+
+The [six implications](fan-tightness.txt) cut **81,720** of the
+148,800 dimension-42 maxima at `5bd6f4c55`. This revision includes
+the two fan-tightness properties. It predates the implications about
+pointed contractions and point stabilizers.
+
+The largest cut comes from [thinning finite choices to singletons in a
+pseudoradial space](../../content/theorems/pseudoradial-countable-fan-tightness-implies-countable-strong-fan-tightness.md).
+This removes a quarter of each of 81,640 cubes. In another direction,
+[core compactness](../../content/theorems/core-compact-countable-tightness-fan.md)
+upgrades countable tightness to countable fan tightness. The remaining
+implications concern a σ-locally finite network. They give a
+[compact test for a limit](../../content/theorems/network-fan-compact-trace.md),
+[cardinality bounds](../../content/theorems/network-cardinality-closed-points.md)
+and [subparacompactness](../../content/theorems/pseudonormal-network-d-space-subparacompact.md).
+
+No fixed background alone is excluded. The [saved cube](cube-5bd6f4c55.json)
+retains 111/256 of its assignments, with largest intact face of dimension
+40. Across all original maxima the number of distinct assignments still
+allowed falls from 17,271,656,930,082,816 to 14,330,653,361,307,648.
+The **67,080** intact maxima still have dimension **42** and cover
+**8,789,461,592,702,976** assignments. The full ZFC count falls from
+17,109,689,091,822,377,180 to 14,239,164,806,369,638,236 (0.264949 bits).
+
+To replay at the revision adding this batch, run
+
+```sh
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fan-tightness.txt --census
+```
 
 ## Retiring a cube from the search
 

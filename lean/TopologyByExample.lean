@@ -944,6 +944,8 @@ public import TopologyByExample.Theorems.AlephOneWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
 public import TopologyByExample.Theorems.CutStabilizers
 public import TopologyByExample.Theorems.DisconnectedStabilizers
+public import TopologyByExample.Theorems.ClosedPointNetwork
+public import TopologyByExample.Theorems.CoreCompactFan
 public import TopologyByExample.Theorems.FreeGroupCovering
 public import TopologyByExample.Theorems.FreeLindelof
 public import TopologyByExample.Theorems.FreeLindelofReflection
@@ -1012,11 +1014,14 @@ public import TopologyByExample.Theorems.CrossFanStars
 public import TopologyByExample.Theorems.DiscreteCompactTest
 public import TopologyByExample.Theorems.CechCompleteSelection
 public import TopologyByExample.Theorems.CompactPieceSelection
+public import TopologyByExample.Theorems.NetworkCardinality
+public import TopologyByExample.Theorems.NetworkFanTests
 public import TopologyByExample.Theorems.NetworkGDelta
 public import TopologyByExample.Theorems.CountableCozero
 public import TopologyByExample.Theorems.LocalWeight
 public import TopologyByExample.Theorems.FilteredOrbits
 public import TopologyByExample.Theorems.NetworkCoherence
+public import TopologyByExample.Theorems.NetworkIntersections
 public import TopologyByExample.Theorems.PPointStars
 public import TopologyByExample.Theorems.NormalCovers
 public import TopologyByExample.Theorems.LocalGDelta
@@ -1025,6 +1030,7 @@ public import TopologyByExample.Theorems.CoherentKThree
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
 public import TopologyByExample.Theorems.PointedContractionLaws
+public import TopologyByExample.Theorems.PseudoradialFan
 public import TopologyByExample.Theorems.ScottMinima
 public import TopologyByExample.Theorems.PSpaceCovers
 public import TopologyByExample.Theorems.PCompactTests
