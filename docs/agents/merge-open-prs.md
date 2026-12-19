@@ -47,6 +47,10 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
   - Valid schema, pinned `points`, `forcing_declaration` present for non-ZFC consistency/independence claims.
   - `model` lists only AI model names (alphabetical, separated by ` / `), with no harness name, effort setting,
     or role parentheticals.
+  - Check that each new award's problem already exists in the catalogue on `origin/main`. A stacked
+    PR may pass against its own base yet fail when combined with the PR that introduces the bounty.
+    In that case, integrate and verify the catalogue stack first. After its green merge, fetch the new
+    `main` and check the solution stack against it. Keep the original opening order for award priority.
 - **Content, monographs, and journal**:
   - No hand-edited generated files, no files under `work/` or `references/`.
   - No modified or deleted existing journal release PDFs (`journal/build.py --check-releases`).
@@ -109,8 +113,10 @@ for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` 
 Open the unified PR **before** waiting on the full local Lean build and pytest suite so CI and local
 verification run in parallel:
 
-1. Commit all conflict resolutions and mechanical fixes, push the integration branch, and open a pull request
-   against `main` with `gh pr create`.
+1. Commit all conflict resolutions and mechanical fixes. When the batch adds awards, run
+   `uv run tools/check_solution_points.py --base origin/main` before pushing to catch catalogue dependencies
+   early. Reuse that result in Section 6 if the base and award inputs are unchanged. Push the integration
+   branch and open a pull request against `main` with `gh pr create`.
 2. Structure the PR description with:
    - A table of all included PRs (`#N`, content summary, conflicts/fixes applied, and any priority
      adjudications).
