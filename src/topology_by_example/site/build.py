@@ -6050,31 +6050,54 @@ class Site:
             out.append(scan)
         return out
 
-    def build_native_pages(self) -> None:
-        """Render, write and scan the pages the Rust renderer renders (:mod:`.native`)."""
+    def start_native_pages(self) -> Callable[[], None]:
+        """Start rendering, writing and scanning the pages the Rust renderer renders
+        (:mod:`.native`), in another thread; what is returned waits for them and records their
+        scans."""
         assert self._staging is not None, "prepare_output() comes before rendering"
         if self.__dict__.get("_native_lean_proofs") is None:
-            return
-        for path, scan in native.render_lean_pages(self, self._staging, self._scan_resources).items():
-            if path in self.scans:
-                raise SiteError(f"two pages at {path}")
-            if scan is None:
-                scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
-            self.scans[path] = scan
+            return lambda: None
+        rendered = native.start_lean_pages(self, self._staging, self._scan_resources)
 
-    def build_pages(self) -> None:
-        views: list[tuple[str, str, dict[str, Any]]] = []
-        for path, template, args in self.python_page_specs():
-            if self.is_view_page(template):
+        def finish() -> None:
+            for path, scan in rendered().items():
                 if path in self.scans:
                     raise SiteError(f"two pages at {path}")
-                self.scans[path] = None  # type: ignore[assignment]  # filled below
-                views.append((path, template, args()))
-            else:
-                self.render(path, template, **args())
-        for (path, _, _), scan in zip(views, self.write_view_pages(views, parallel=True)):
-            self.scans[path] = scan
-        self.build_native_pages()
+                if scan is None:
+                    scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+                self.scans[path] = scan
+
+        return finish
+
+    def build_native_pages(self) -> None:
+        """Render, write and scan the pages the Rust renderer renders (:mod:`.native`)."""
+        self.start_native_pages()()
+
+    def build_pages(self) -> None:
+        # the native renderer's threads render the Lean library's pages while this one renders
+        # the rest (each page under the lock the native renderer's questions wait for)
+        finish_native = self.start_native_pages()
+        try:
+            views: list[tuple[str, str, dict[str, Any]]] = []
+            for path, template, args in self.python_page_specs():
+                if self.is_view_page(template):
+                    if path in self.scans:
+                        raise SiteError(f"two pages at {path}")
+                    self.scans[path] = None  # type: ignore[assignment]  # filled below
+                    with native.HOST_LOCK:
+                        views.append((path, template, args()))
+                else:
+                    with native.HOST_LOCK:
+                        self.render(path, template, **args())
+            for (path, _, _), scan in zip(views, self.write_view_pages(views, parallel=True)):
+                self.scans[path] = scan
+        except BaseException:
+            try:
+                finish_native()  # (not left writing into a directory that is being removed)
+            except BaseException:
+                pass
+            raise
+        finish_native()
 
     def prepare_output(self, scan_resources: bool = False) -> None:
         """Check that the output directory may be replaced, and start a fresh staging directory
@@ -6505,37 +6528,39 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                         + "\n  ".join(site.exclusions.lines()))
     if jobs is None:
         jobs = parallel.default_jobs() if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES else 1
-    site.prepare_output(scan_resources)
-    try:
-        if jobs == 1:
-            import gc
+    import contextlib
+    import gc
 
-            gc.freeze()  # the model is read, never freed: the collector need not walk it per page
-            try:
+    with contextlib.ExitStack() as frozen:
+        site.prepare_output(scan_resources)
+        try:
+            if jobs == 1:
+                # the model is read, never freed: the collector need not walk it for every page, nor
+                # (all of it, at once) before the build is over
+                gc.freeze()
+                frozen.callback(gc.unfreeze)
                 site.build_pages()
-            finally:
-                gc.unfreeze()
-        else:
-            # the workers render while this process renders the native pages and writes the data
-            parallel.render_pages(site, jobs, meanwhile=lambda: (site.build_native_pages(), site.write_data()))
-        lap("render")
-        pages = site.write()
-    except BaseException:
-        site.discard_output()
-        raise
-    lap("write")
-    # every page was scanned as it was rendered: the check only resolves the links
-    try:
-        check = check_output(site.out, site.scans, scan_resources)
-    finally:
-        site.finish_cleanup()
-    lap("check")
-    if check.problems:
-        raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
-    resources = None if check.resources is None else tuple(check.resources)
-    if use_cache and resolved_cache is not None and fingerprints is not None:
-        inc_mod.save_cache(resolved_cache, site, fingerprints, checked_pages=check.pages, resources=resources)
-    return BuildResult(site.out, pages, site, check.pages, resources)
+            else:
+                # the workers render while this process renders the native pages and writes the data
+                parallel.render_pages(site, jobs, meanwhile=lambda: (site.build_native_pages(), site.write_data()))
+            lap("render")
+            pages = site.write()
+        except BaseException:
+            site.discard_output()
+            raise
+        lap("write")
+        # every page was scanned as it was rendered: the check only resolves the links
+        try:
+            check = check_output(site.out, site.scans, scan_resources)
+        finally:
+            site.finish_cleanup()
+        lap("check")
+        if check.problems:
+            raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
+        resources = None if check.resources is None else tuple(check.resources)
+        if use_cache and resolved_cache is not None and fingerprints is not None:
+            inc_mod.save_cache(resolved_cache, site, fingerprints, checked_pages=check.pages, resources=resources)
+        return BuildResult(site.out, pages, site, check.pages, resources)
 
 
 __all__ = ["BuildResult", "SiteConfig", "SiteError", "Sources", "build_site", "load_sources", "grid_totals"]

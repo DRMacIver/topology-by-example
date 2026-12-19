@@ -122,7 +122,7 @@ pub struct TexLint(std::sync::RwLock<rustc_hash::FxHashSet<String>>);
 
 impl TexLint {
     pub fn check(&self, latex: &str, place: &str, host: &dyn Host) -> Result<(), RenderError> {
-        if self.0.read().unwrap().contains(latex) {
+        if tbe_kernels::texlint::plain_tex(latex) || self.0.read().unwrap().contains(latex) {
             return Ok(());
         }
         host.lint_tex(latex, place).map_err(RenderError::Host)?;

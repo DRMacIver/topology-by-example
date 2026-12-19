@@ -660,3 +660,24 @@ pub fn escape_out<'py>(py: Python<'py>, value: Bound<'py, PyAny>) -> PyResult<Bo
     })?;
     escape.bind(py).call1((value,))
 }
+
+/// `tbe_kernels::texlint::plain_tex`: is the formula in the small grammar the TeX lint accepts
+/// without asking its reference parser?
+#[pyfunction]
+pub fn plain_tex(latex: &str) -> bool {
+    tbe_kernels::texlint::plain_tex(latex)
+}
+
+/// The tables of `tbe_kernels::texlint`: the symbol commands, the commands with one and with two
+/// arguments, the punctuation that is an atom and the punctuation that may be a bare script.
+#[pyfunction]
+pub fn plain_tex_tables() -> (Vec<&'static str>, Vec<&'static str>, Vec<&'static str>, String, String) {
+    use tbe_kernels::texlint::{MARKS, ONE, SCRIPT_MARKS, SYMBOLS, TWO};
+    (
+        SYMBOLS.to_vec(),
+        ONE.to_vec(),
+        TWO.to_vec(),
+        String::from_utf8_lossy(MARKS).into_owned(),
+        String::from_utf8_lossy(SCRIPT_MARKS).into_owned(),
+    )
+}

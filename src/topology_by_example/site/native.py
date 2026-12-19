@@ -14,9 +14,10 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from html import unescape
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Callable
 
 from markupsafe import Markup
 
@@ -38,6 +39,12 @@ def _text(x: Any) -> dict[str, str]:
     return {"h": str(x)} if isinstance(x, Markup) else {"s": x}
 
 
+#: Held by whatever uses the builder's state: the native renderer's threads call the host below
+#: while this process may be rendering a page of its own (:meth:`.Site.build_pages`), and the
+#: builder (its Markdown converter, its memos) serves one caller at a time.
+HOST_LOCK = threading.RLock()
+
+
 class _Host:
     """What the native renderer asks of Python (see the ``Host`` trait of ``tbe-site``)."""
 
@@ -45,21 +52,25 @@ class _Host:
         self.site = site
 
     def markdown(self, text: str) -> str:
-        md = self.site.renderer._md_plain
-        md.reset()
-        return md.convert(text)
+        with HOST_LOCK:
+            md = self.site.renderer._md_plain
+            md.reset()
+            return md.convert(text)
 
     def highlight(self, code: str, root: str, namespace: str, opens: list[str], self_href: str | None) -> str:
         from .lean_pages import highlight
 
-        return str(highlight(code, self.site.lean_resolver(root), namespace, tuple(opens), self_href))
+        with HOST_LOCK:
+            return str(highlight(code, self.site.lean_resolver(root), namespace, tuple(opens), self_href))
 
     def lean_doc(self, text: str, root: str, namespace: str, opens: list[str], top: bool) -> str:
-        return str(self.site.lean_doc(text, root, namespace, tuple(opens), top=top))
+        with HOST_LOCK:
+            return str(self.site.lean_doc(text, root, namespace, tuple(opens), top=top))
 
     @staticmethod
     def lint_tex(latex: str, where: str) -> None:
-        lint_tex(latex, where)
+        with HOST_LOCK:
+            lint_tex(latex, where)
 
     @staticmethod
     def unescape(s: str) -> str:
@@ -141,8 +152,10 @@ def lean_data(site: Site, proofs: list[list[str | None]]) -> str:
     return json.dumps(data)
 
 
-def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageScan | None]:
-    """Render, write (below ``out``) and scan every Lean module page; the scan of each page, or
+def start_lean_pages(site: Site, out: Path, resources: bool) -> Callable[[], dict[str, PageScan | None]]:
+    """Start rendering, writing (below ``out``) and scanning every Lean module page in another
+    thread (the pages are rendered by native code, which asks this process only for what
+    :class:`_Host` answers); what is returned waits for it and gives the scan of each page, or
     None where the native scanner leaves it to ``html.parser`` (the check reads it back)."""
     proofs = site.__dict__.get("_native_lean_proofs")
     if proofs is None:
@@ -150,8 +163,30 @@ def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageS
     data = lean_data(site, proofs)
     pages = _query.LeanPages(data)
     del data  # parsed: only the native copy is needed while rendering
-    written = pages.render(TEMPLATES, out, resources, _Host(site), SiteError)
-    return {path: None if scan is None else PageScan.of(native_page(scan)) for path, scan in written}
+    host = _Host(site)
+    result: dict[str, Any] = {}
+
+    def run() -> None:
+        try:
+            result["written"] = pages.render(TEMPLATES, out, resources, host, SiteError)
+        except BaseException as e:  # raised again by ``finish``, in the thread that waits
+            result["error"] = e
+
+    thread = threading.Thread(target=run, name="lean-pages")
+    thread.start()
+
+    def finish() -> dict[str, PageScan | None]:
+        thread.join()
+        if "error" in result:
+            raise result["error"]
+        return {path: None if scan is None else PageScan.of(native_page(scan)) for path, scan in result["written"]}
+
+    return finish
+
+
+def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageScan | None]:
+    """Render, write (below ``out``) and scan every Lean module page (:func:`start_lean_pages`)."""
+    return start_lean_pages(site, out, resources)()
 
 
 # ----- pages rendered from views (:mod:`.views`)

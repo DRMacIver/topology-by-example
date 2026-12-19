@@ -118,12 +118,18 @@ def _extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
 
 
 _VALID_TEX: set[str] = set()
+#: the native acceptor of plain formulas (None: every formula goes to the parser)
+_PLAIN_TEX = getattr(_query, "plain_tex", None)
 
 
 def lint_tex(latex: str, where: str) -> None:
     """Fail on obviously broken TeX: unbalanced braces or environments, or anything
     ``latex2mathml`` cannot parse."""
     if latex in _VALID_TEX:
+        return
+    if _PLAIN_TEX is not None and _PLAIN_TEX(latex):
+        # of the small grammar the parser is known to take (``tbe_kernels::texlint``)
+        _VALID_TEX.add(latex)
         return
     depth = 0
     i = 0
