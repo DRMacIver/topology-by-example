@@ -90,6 +90,7 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Spaces/CayleyCompact*` (compact networks with prescribed countable action),
   `Spaces/CayleyProfinite*` (profinite actions on compact networks),
   `Spaces/ParallelSquares*` (independent finite permutations on metric networks),
+  `Spaces/Layered*` (independent shifts and compact-open operations),
   `Spaces/CountableActionsConeTips` (fixed and interchangeable cone points),
   `Spaces/RisingTori`, `Theorems/LocalActions{Compact,Motion}Sums` (clopen orbit sums),
   `Theorems/CountableActions{Cofinite,Escape}` (iterated cofinite extensions),
@@ -108,6 +109,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/LocalActionsLongRay` and `Theorems/LocalActionsConnectedFibre`
   (long rational rays and the component action),
   `Theorems/LocalActionsPiWeight` (local motions in hyperconnected spaces),
+  `Theorems/LocalActions{Dense,Frontier}` and `Spaces/SaturatedRationalGrid`
+  (compact-open control via connected sets),
   `Theorems/LocalActionsOrder` and `Theorems/LocalActionsMetric` (point swaps and cut points),
   `Theorems/InseparablePoint` and `Spaces/InseparablePointExamples` (constant Hausdorff images),
   `Theorems/ContinuumPowerCDH`, `Theorems/ProductOpenComponents`,

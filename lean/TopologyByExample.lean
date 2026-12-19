@@ -1430,6 +1430,12 @@ public import TopologyByExample.Spaces.CayleyProfiniteTranslation
 public import TopologyByExample.Spaces.ParallelSquares
 public import TopologyByExample.Spaces.ParallelSquaresAction
 public import TopologyByExample.Spaces.ParallelSquaresExamples
+public import TopologyByExample.Spaces.LayeredSquares
+public import TopologyByExample.Spaces.LayeredTranslations
+public import TopologyByExample.Spaces.LayeredClassification
+public import TopologyByExample.Spaces.LayeredCompactOpen
+public import TopologyByExample.Spaces.LayeredExamples
+public import TopologyByExample.Spaces.CayleyCompactSites
 public import TopologyByExample.Spaces.CountableActionsConeTips
 public import TopologyByExample.Spaces.RisingTori
 public import TopologyByExample.Theorems.LocalActionsCompactSums
@@ -2038,6 +2044,9 @@ public import TopologyByExample.Theorems.CountableActionsLines
 public import TopologyByExample.Theorems.CountableActionsPoint
 public import TopologyByExample.Theorems.LocalActionsLongRay
 public import TopologyByExample.Theorems.LocalActionsPiWeight
+public import TopologyByExample.Theorems.LocalActionsDense
+public import TopologyByExample.Theorems.LocalActionsFrontier
+public import TopologyByExample.Spaces.SaturatedRationalGrid
 public import TopologyByExample.Theorems.LocalActionsConnectedFibre
 public import TopologyByExample.Theorems.InseparablePoint
 public import TopologyByExample.Theorems.DoubleReflections

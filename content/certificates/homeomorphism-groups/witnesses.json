@@ -978,6 +978,10 @@
       "recipe": "product(solution(tbe-op-6248), compact-sequence-bouquet-two)"
     },
     {
+      "pattern": "00000100000000001101100",
+      "recipe": "layered-squares-integers-s3"
+    },
+    {
       "pattern": "00000100000000001110000",
       "recipe": "sum(cantor-set, stone-cech-naturals)"
     },
@@ -1094,6 +1098,10 @@
       "recipe": "product(solution(tbe-op-6390), compact-sequence-bouquet-two)"
     },
     {
+      "pattern": "00000100000010001101100",
+      "recipe": "layered-squares-integers-s3-fixed"
+    },
+    {
       "pattern": "00000100000010001110000",
       "recipe": "sum(bucket-handle, compact-franklin-rajagopalan)"
     },
@@ -1198,6 +1206,10 @@
       "recipe": "sum(rising-tori, continuum-circle-power)"
     },
     {
+      "pattern": "00000100000101001100100",
+      "recipe": "sum(rising-tori,saturated-rational-grid)"
+    },
+    {
       "pattern": "00000100000101101000000",
       "recipe": "sum(rising-tori, cofinite-reals)"
     },
@@ -1248,6 +1260,10 @@
     {
       "pattern": "00000100000111001100000",
       "recipe": "sum(continuum-circle-power, one-point-space-plus-punctured-tori)"
+    },
+    {
+      "pattern": "00000100000111001100100",
+      "recipe": "sum(one-point-space,sum(rising-tori,saturated-rational-grid))"
     },
     {
       "pattern": "00000100000111101000000",
@@ -1968,6 +1984,10 @@
     {
       "pattern": "00000111101101001011000",
       "recipe": "cofinite-naturals"
+    },
+    {
+      "pattern": "00000111101101001101100",
+      "recipe": "saturated-rational-grid"
     },
     {
       "pattern": "00000111101101011111000",
@@ -3426,6 +3446,10 @@
       "recipe": "product(solution(tbe-op-6256), compact-sequence-bouquet-two)"
     },
     {
+      "pattern": "00010100000000001101100",
+      "recipe": "layered-squares-integers"
+    },
+    {
       "pattern": "00010100000000001110100",
       "recipe": "sum(profinite-cayley-cyclic-product, finite-discrete)"
     },
@@ -3524,6 +3548,10 @@
     {
       "pattern": "00010100000010001101000",
       "recipe": "product(solution(tbe-op-6448), compact-sequence-bouquet-two)"
+    },
+    {
+      "pattern": "00010100000010001101100",
+      "recipe": "layered-squares-integers-fixed"
     },
     {
       "pattern": "00010100000010001110000",
@@ -4248,6 +4276,10 @@
     {
       "pattern": "00011100000000001101000",
       "recipe": "product(solution(tbe-op-6264), compact-sequence-bouquet-two)"
+    },
+    {
+      "pattern": "00011100000000001101100",
+      "recipe": "layered-squares-pairs"
     },
     {
       "pattern": "00011100000000001110100",
