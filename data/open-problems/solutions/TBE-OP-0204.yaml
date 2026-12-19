@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0204
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op0204_of_borelConjecture"
+forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+points: 90
+notes: >-
+  In the Laver model the conclusion itself follows from Borel’s conjecture.
+  This does not decide the implication in ZFC.

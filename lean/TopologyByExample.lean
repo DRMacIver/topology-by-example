@@ -2258,6 +2258,7 @@ public import TopologyByExample.Theorems.BorelSequences
 public import TopologyByExample.Theorems.BorelSequencesCantor
 public import TopologyByExample.Theorems.BorelSequencesDyadic
 public import TopologyByExample.Theorems.BorelSequencesEquiv
+public import TopologyByExample.Theorems.BorelWords
 public import TopologyByExample.Theorems.CpInterpolation
 public import TopologyByExample.Theorems.CpLinear
 public import TopologyByExample.Theorems.CpMeasureSupport

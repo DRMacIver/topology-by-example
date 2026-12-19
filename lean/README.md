@@ -1685,6 +1685,11 @@ with Borel’s conjecture for sets of reals. The `BorelIn` modules in
 certificates in `Axioms/Independence` are `sparseAgreementConsistent` and
 `borelConjectureConsistent`.
 
+`Theorems/BorelWords` transfers the countability conclusion to the
+prefix metric on sequences over any countable alphabet. The applications
+to integer sequences and to ordinal-length Rothberger games are in
+`OpenProblems/Resolved/BorelFurther` and `BorelSpectrum`.
+
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
 ground sets. `Forces.lean` transports forced membership by partial
 renamings. `Delta.lean` proves the countable Δ-system theorem inside
