@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import math
 from pathlib import Path
 
@@ -411,6 +412,9 @@ def test_study_row_cap_exceeds_every_study_upper_bound():
         if u > cap:
             over[sid] = u
     assert over == {}, f"studies with U above the snapshot row cap {cap}: {over}"
+    # Both enumerations in the snapshot must use the cap, not a literal.
+    src = inspect.getsource(scoring.capture_bounds_snapshot)
+    assert "max_rows=STUDY_ROW_CAP" in src and "limit=STUDY_ROW_CAP" in src
 
 
 def _hist_snap(sid: str, u: int, n_props: int = 3) -> BoundsSnapshot:
