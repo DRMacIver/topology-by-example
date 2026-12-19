@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5794
+resolution: equivalent
+equivalent_to: TBE-OP-2655
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CdhProblemEquivalences.op5794_iff_op2655"
+points: 60
+notes: >-
+  Both questions ask for a connected separable metrizable CDH space that fails
+  strong 2-homogeneity. The hypotheses agree after unpacking the two definitions
+  of CDH.

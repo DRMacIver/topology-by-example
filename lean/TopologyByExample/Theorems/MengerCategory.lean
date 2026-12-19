@@ -11,11 +11,13 @@ import all TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.TelgarskyMenger
 
 /-!
-# A compact neighbourhood from a Menger strategy
+# Open regions from Menger and Rothberger strategies
 
 If no open region has a finite dense subfamily from each cover, construct successive
 dense open unions of disjoint patches labelled by histories of the game. A point in all
 these unions determines a play in which every response misses that point.
+For a Rothberger strategy, each response is a singleton. Its member has
+closure containing the entire region.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -83,11 +85,11 @@ private theorem nextLevel {F : (ℕ → Set (Set X)) → ℕ → Set (Set X)}
     ⟨insert_subset hv hD.prop.1, hD.prop.2.insert fun T h _ ↦ hdis T h⟩
   exact hv.2.1.ne_empty (disjoint_self.mp (hdis V (hD.2 hi (subset_insert _ _) (mem_insert V D))))
 
-private theorem exists_interior_kset
-    (hw : CoverGames.Wins .point .fin .history X) (hm : ¬ IsMeagre (univ : Set X)) :
+private theorem exists_interior_kset {r : CoverGames.Size}
+    (hw : CoverGames.Wins .point r .history X) (hm : ¬ IsMeagre (univ : Set X)) :
     ∃ F : (ℕ → Set (Set X)) → ℕ → Set (Set X),
       (∀ U : ℕ → Set (Set X), (∀ n, CoverGames.Legal .point (U n)) →
-        ∀ n, F U n ⊆ U n ∧ (F U n).Finite) ∧
+        ∀ n, F U n ⊆ U n ∧ r.allows (F U n)) ∧
       ∃ p n, (∀ i < n, CoverGames.Legal .point (p i)) ∧ (interior (kset F p n)).Nonempty := by
   obtain ⟨F, hF, hwin⟩ := hw.out
   refine ⟨F, fun U hl ↦ (hwin U hl).1, ?_⟩
@@ -144,5 +146,79 @@ theorem not_nowhereLocallyCompact_of_paracompact_strategicallyMenger [Paracompac
   intro h
   obtain ⟨F, hf, p, n, hp, hn⟩ := exists_interior_kset hw hm
   exact hn.ne_empty (h.out _ (isCompact_kset_of_paracompact hf hp))
+
+/-- If each open cover admits a member dense on a nonempty open region, the region
+lies in every regular open neighbourhood of a single point. -/
+theorem exists_point_of_dense_member {W : Set X} (ho : IsOpen W) (hn : W.Nonempty)
+    (hd : ∀ U : Set (Set X), CoverGames.Legal .point U → ∃ u ∈ U, W ⊆ closure u) :
+    ∃ x : X, ∀ U : Set X, IsRegularOpen U → x ∈ U → W ⊆ U := by
+  by_contra! h
+  choose U hu hx hbad using h
+  have hl := legal_range ⟨hn.choose⟩ (fun x ↦ (hu x).isOpen) hx
+  obtain ⟨_, ⟨x, rfl⟩, hinc⟩ := hd _ hl
+  exact hbad x ((interior_maximal hinc ho).trans
+    (show interior (closure (U x)) = U x from hu x).subset)
+
+/-- In a semi-Hausdorff space only the point itself belongs to every regular open
+neighbourhood of that point. -/
+theorem singleton_of_region [SemiHausdorffSpace X] {W : Set X} {x : X} (hn : W.Nonempty)
+    (h : ∀ U : Set X, IsRegularOpen U → x ∈ U → W ⊆ U) : W = {x} := by
+  have he (y : X) (hy : y ∈ W) : x = y := by
+    by_contra hne
+    obtain ⟨V, hv, hx, hny⟩ := SemiHausdorffSpace.out hne
+    exact hny (h V hv hx hy)
+  obtain ⟨z, hz⟩ := hn
+  exact Subset.antisymm (fun y hy ↦ (he y hy).symm)
+    (singleton_subset_iff.mpr ((he z hz).symm ▸ hz))
+
+/-- In a semiregular space a common nonempty open region in all regular open
+neighbourhoods of a point lies in a compact set. -/
+theorem not_nowhere_of_region [SemiregularSpace X] {W : Set X} {x : X}
+    (ho : IsOpen W) (hn : W.Nonempty) (h : ∀ U : Set X, IsRegularOpen U → x ∈ U → W ⊆ U) :
+    ¬ NowhereLocallyCompactSpace X := by
+  let K := {y : X | ∀ U : Set X, IsOpen U → x ∈ U → y ∈ U}
+  have hs : W ⊆ K := by
+    intro y hy U hu hx
+    obtain ⟨V, hv, hxv, hs⟩ := SemiregularSpace.isTopologicalBasis.exists_subset_of_mem_open hx hu
+    exact hs (h V hv hxv hy)
+  have hk : IsCompact K := by
+    refine isCompact_of_finite_subcover fun U hu hc ↦ ?_
+    obtain ⟨i, hi⟩ := mem_iUnion.mp (hc (show x ∈ K from fun _ _ hx ↦ hx))
+    exact ⟨{i}, fun y hy ↦ mem_iUnion₂.mpr ⟨i, by simp, hy _ (hu i) hi⟩⟩
+  intro hno
+  exact (hn.mono (interior_maximal hs ho)).ne_empty (hno.out K hk)
+
+/-- In a strategically Rothberger space of second category there is a nonempty
+open region contained in every regular open neighbourhood of some point. -/
+theorem exists_region_of_strategicallyRothberger
+    (hw : CoverGames.Wins .point .one .history X) (hm : ¬ IsMeagre (univ : Set X)) :
+    ∃ (W : Set X) (x : X), IsOpen W ∧ W.Nonempty ∧
+      ∀ U : Set X, IsRegularOpen U → x ∈ U → W ⊆ U := by
+  obtain ⟨F, hf, p, n, hp, hn⟩ := exists_interior_kset hw hm
+  have hd (U : Set (Set X)) (hl : CoverGames.Legal .point U) :
+      ∃ u ∈ U, interior (kset F p n) ⊆ closure u := by
+    obtain ⟨hsub, u, he⟩ := hf (extend p n U) (extend_legal hp hl) n
+    rw [extend_of_le le_rfl, he, singleton_subset_iff] at hsub
+    refine ⟨u, hsub, fun y hy ↦ ?_⟩
+    have : y ∈ closure (resp F p n U) := mem_iInter.mp (interior_subset hy) ⟨_, hl⟩
+    rwa [resp, he, sUnion_singleton] at this
+  obtain ⟨x, hx⟩ := exists_point_of_dense_member isOpen_interior hn hd
+  exact ⟨_, x, isOpen_interior, hn, hx⟩
+
+/-- A semi-Hausdorff strategically Rothberger space of second category
+has an isolated point. -/
+theorem isolated_of_strategicallyRothberger [SemiHausdorffSpace X]
+    (hw : CoverGames.Wins .point .one .history X) (hm : ¬ IsMeagre (univ : Set X)) :
+    HasIsolatedPoint X := by
+  obtain ⟨W, x, ho, hn, h⟩ := exists_region_of_strategicallyRothberger hw hm
+  exact ⟨x, singleton_of_region hn h ▸ ho⟩
+
+/-- In a semiregular strategically Rothberger space of second category
+some compact set has nonempty interior. -/
+theorem not_nowhere_of_strategicallyRothberger [SemiregularSpace X]
+    (hw : CoverGames.Wins .point .one .history X) (hm : ¬ IsMeagre (univ : Set X)) :
+    ¬ NowhereLocallyCompactSpace X := by
+  obtain ⟨W, x, ho, hn, h⟩ := exists_region_of_strategicallyRothberger hw hm
+  exact not_nowhere_of_region ho hn h
 
 end TopologyByExample.SatE

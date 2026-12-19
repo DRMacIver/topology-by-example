@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2177
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.GammaPair.not_additive_of_ch"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH use the pair adapted from Miller, Tsaban and Zdomskyy, Theorems 3.2
+  and 4.2. The two γ-sets satisfy the finite selection principle for ω-covers.
+  Their union fails it because the square of the union contains their non-Menger
+  product as a closed subspace.

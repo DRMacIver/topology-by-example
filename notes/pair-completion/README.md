@@ -66,6 +66,14 @@ answers questions about selection principles and
 [relative hemicompactness](../../content/problems/relatively-hemicompact-not-hemicompact.md)
 outside the numbered catalogue.
 
+## Fortissimo square, 19 December 2026
+
+The [square of the fortissimo space on the countable ordinals](../../content/spaces/fortissimo-square/results/separation.md)
+settles all four memory questions from the December 15 checkpoint in ZFC.
+It is strategically Rothberger and strategically $k$-Rothberger, hence
+strategically Menger and strategically $k$-Menger, but fails to be
+2-Markov Menger. The table above records the original audit.
+
 ## How to read an answer
 
 Each evidence column is a JSON object keyed by hypotheses. The empty string

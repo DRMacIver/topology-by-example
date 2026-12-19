@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0228
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.TkachukCpOpenProblems.not_frechetCpProductFrechet_of_ch"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 90
+notes: >-
+  Adapt the construction of Miller, Tsaban and Zdomskyy (Selective covering
+  properties of product spaces, II, Theorems 3.2 and 4.2) to open covers.
+  Under CH two γ-subspaces of Cantor space have a sum without the γ-property.
+  Gerlits–Nagy and restriction to the two summands give two Fréchet–Urysohn
+  real function spaces whose product fails to be Fréchet–Urysohn.
