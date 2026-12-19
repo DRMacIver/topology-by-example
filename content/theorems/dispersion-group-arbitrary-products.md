@@ -18,13 +18,6 @@ Hausdorff topological group $Y$.
 
 ## Proof
 
-*From the group to the product.* In the given group $G$ the path
-component $H$ of the identity is a [circle](curve-group-circle-components.md).
-It is therefore compact, closed and first countable. Since $G/H$ is a
-[countable Hausdorff group](dispersion-group-countable-quotient.md),
-the [product theorem](countable-index-closed-subgroup-product.md) gives
-$G\cong H\times G/H$.
-
 *From the product to the group.* The product carries the product group
 structure. The countable Hausdorff group $Y$ is
 [completely regular](admits-group-implies-completely-regular.md) and
@@ -33,4 +26,11 @@ If $D$ is a [countable dispersion set of the circle](../spaces/circle/has-counta
 then $D\times Y$ is countable and its complement is totally disconnected
 since both factors of that complement are. The
 [fundamental group of the circle](../spaces/circle/finite-fundamental-group.md)
-is infinite and is a [factor of the fundamental group of the product](product-finite-fundamental-group.md). $\blacksquare$
+is infinite and is a [factor of the fundamental group of the product](product-finite-fundamental-group.md).
+
+*From the group to the product.* In the given group $G$ the path
+component $H$ of the identity is a [circle](curve-group-circle-components.md).
+It is therefore compact, closed and first countable. Since $G/H$ is a
+[countable Hausdorff group](dispersion-group-countable-quotient.md),
+the [product theorem](countable-index-closed-subgroup-product.md) gives
+$G\cong H\times G/H$. $\blacksquare$

@@ -19,7 +19,8 @@ B_i(x)\cap f^{-1}(V)
 $$
 for some $i$ and some neighbourhood $V$ of $f(x)$. Any continuous
 section over a closed subset of $Y$ extends to a continuous section
-over $Y$.
+over $Y$. A section on $E$ is a map $p:E\to X$ with $f(p(y))=y$
+for all $y\in E$.
 
 ## Proof
 

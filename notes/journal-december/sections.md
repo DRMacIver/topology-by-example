@@ -147,8 +147,19 @@ use a relative condition. We make no priority claim.
   products and products_iff. The cancellation and essential loop
   equivalences are in ConnectedProductCancellation.
 
-The first 48 declarations resolve in the two compiled exports.
-The dedicated Hausdorff loop lemma is checked separately. New modules
+The product assertion uses CWComplexes.prodFundamentalGroupMulEquiv
+and prod_finiteFundamentalGroup_iff in SparseTwin031. For discrete
+group laws use PolishSpaces.discrete_countable_nonempty_admitsTopologicalGroupStructure.
+
+The first two exports include 48 declarations. A third includes
+LocalHomotopy.loop_contracts_of_no_circle. The integrated catalogue
+check passed for all 49 declarations. An independent reader reviewed
+the proofs, compiled statements, essay, PDF and all fourteen pages.
+The revised account specifies the T₁ hypothesis in Michael's theorem,
+states the needed equality on the intersection of the two circles,
+and uses the subgroup product theorem directly in the factor
+uniqueness proof. The review also prompted clarifications about the
+second factor, the finite avoidance step and the clopen bases. New modules
 passed their targeted builds and lints. The six-page draft had no
 bad boxes or unresolved references. The associated pages are
 

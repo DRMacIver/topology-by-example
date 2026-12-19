@@ -1,5 +1,5 @@
 ---
-name: An essential loop forces an infinite fundamental group under countable dispersion
+name: *From nontriviality to infinitude.* An essential loop forces an infinite fundamental group under countable dispersion
 kind: general
 concerns:
   properties: [admits-topological-group-structure, has-countable-dispersion-set, t2, finite-fundamental-group]
@@ -21,6 +21,7 @@ An essential loop forces the identity path component to be a
 [circle](curve-group-circle-components.md). It is a closed first-countable
 subgroup of [countable index](dispersion-group-countable-quotient.md),
 so [splits off as a topological factor](countable-index-closed-subgroup-product.md).
-The fundamental group of the circle is infinite and is a
+The [fundamental group of the circle](../spaces/circle/finite-fundamental-group.md) is infinite and is a
 [factor of the fundamental group of the product](product-finite-fundamental-group.md).
-The converse follows since an infinite group is nontrivial. $\blacksquare$
+
+*From infinitude to nontriviality.* An infinite group is nontrivial. $\blacksquare$

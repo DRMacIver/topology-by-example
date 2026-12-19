@@ -20,7 +20,10 @@ all of $Y$.
 Singletons in $Y$ are closed as images of singletons. For $y=f(x)$
 and a neighbourhood $V$ of $y$, take a closed neighbourhood of $x$
 in $f^{-1}(V)$. Its image is a closed neighbourhood of $y$ in $V$.
-Hence $Y$ is regular, so countability gives a clopen base.
+Hence $Y$ is regular. As a countable regular $T_1$ space it is
+[normal](regular-lindelof-implies-normal.md), hence
+[completely regular](normal-r0-implies-completely-regular.md) and
+[zero-dimensional](countable-completely-regular-implies-zero-dimensional.md).
 
 Fix $x$ and choose a countable neighbourhood base at $x$ in the
 fibre over $f(x)$. For each member choose a closed neighbourhood

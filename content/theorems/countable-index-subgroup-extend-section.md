@@ -18,7 +18,10 @@ left cosets extends to a continuous section over $G/H$.
 ## Proof
 
 The quotient is [regular](regular-coset-space.md) with closed points
-because cosets are closed, and hence zero-dimensional by countability.
+because cosets are closed. As a countable regular $T_1$ space it is
+[normal](regular-lindelof-implies-normal.md), hence
+[completely regular](normal-r0-implies-completely-regular.md) and
+[zero-dimensional](countable-completely-regular-implies-zero-dimensional.md).
 The projection is open, since $q^{-1}(q(U))$ is the union of $Uh$
 over $h\in H$.
 

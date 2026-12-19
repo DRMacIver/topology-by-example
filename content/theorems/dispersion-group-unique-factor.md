@@ -19,7 +19,8 @@ then $Y$ is homeomorphic to $G/H$.
 ## Proof
 
 The quotient $G/H$ is a [countable zero-dimensional Hausdorff group](dispersion-group-countable-quotient.md).
-The [circle product decomposition](dispersion-group-arbitrary-products.md)
+The subgroup $H$ is a [circle](curve-group-circle-components.md), so it is compact,
+closed and first countable. The [subgroup product theorem](countable-index-closed-subgroup-product.md)
 gives $G\cong S^1\times G/H$. The resulting homeomorphism
 $S^1\times G/H\to S^1\times Y$ [descends](totally-disconnected-factor.md)
 to a homeomorphism $G/H\to Y$. $\blacksquare$

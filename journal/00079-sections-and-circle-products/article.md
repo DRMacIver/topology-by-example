@@ -8,8 +8,8 @@ the identity. The quotient $G/H$ is a countable Hausdorff group, and
 $$
                  G\cong S^1\times G/H
 $$
-by a homeomorphism. Every countable Hausdorff group occurs in this
-description. The topology determines the second factor up to homeomorphism.
+by a homeomorphism. The underlying space of every countable Hausdorff
+group occurs as the second factor. The topology determines the second factor up to homeomorphism.
 
 ## How to move a circle
 
@@ -39,8 +39,8 @@ Nearby cosets have the same entry. At each step we tighten the
 requirement on a clopen neighbourhood of one coset and keep its
 representative fixed from then on. The quotient map is open, so
 neighbouring cosets still have representatives meeting the tighter
-condition. Finitely many previously visited cosets can be kept out of
-the neighbourhood.
+condition. We can exclude all previously visited cosets other than
+the one under consideration.
 
 How can we schedule all the continuity requirements if $G$ has no
 countable local base? Only the directions along the subgroup require
