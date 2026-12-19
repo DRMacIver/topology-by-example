@@ -1659,6 +1659,7 @@ public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedPCoherent
 public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.BinaryHomology
+public import TopologyByExample.Theorems.BingRefinements
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BlockChain
 public import TopologyByExample.Theorems.BlockData
