@@ -1239,6 +1239,23 @@ dimension-40 cubes survive.
 * In a nondegenerate injectively path connected space every
   dispersion set is dense.
 
+## Star-finite refinements and closed networks
+
+From `a5fc2d464`, the [six implications](star-finite-covers.txt)
+reduce the ZFC count from **6,587,208,967,611,407,204** to
+**6,449,682,729,743,765,196**, a drop of **2.088%** or **0.03044
+effective bits**. The 68,660 dimension-40 cubes remain intact.
+
+* A winning $k$-Menger strategy gives [eventual coverage](../../content/theorems/eventual-compact-selections.md)
+  of each compact set. With countable paracompactness this yields
+  star-finite open refinements under compact coherence or pseudoradiality.
+* Submetacompactness, compact neighbourhoods and a $G_\delta$ diagonal
+  give a [closed network in locally finite layers](../../content/theorems/submetacompact-diagonal-closed-network.md).
+  In particular every closed set is $G_\delta$.
+* With local injective path connectedness, a countable dispersion
+  set together with the isolated points is dense. Either countable
+  extent or weak Lindelöfness makes this a countable dense set.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1279,6 +1296,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/alep
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/cut-points-and-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/network-and-fan-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/diagonal-and-dense-sets.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/star-finite-covers.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
