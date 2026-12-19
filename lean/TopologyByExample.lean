@@ -936,6 +936,8 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.AlephOneWeight
+public import TopologyByExample.Theorems.CoreCompactWeight
 public import TopologyByExample.Theorems.FreeGroupCovering
 public import TopologyByExample.Theorems.FreeLindelof
 public import TopologyByExample.Theorems.FreeLindelofReflection

@@ -1863,6 +1863,30 @@ replies compact. In a [$k$-Menger space](../../content/theorems/aleph-one-k-meng
 some reply would then lie in a compact set, ruling out nowhere local
 compactness.
 
+## Controlling weight with Hausdorff subspaces
+
+At `31063a49e` the theory has 307 properties. The two new coordinates,
+pointed contractions and nontrivial point stabilizers, are free in every
+maximum cube. There are 67,160 maxima of dimension 42, with a union of
+8,863,678,627,577,856 assignments.
+
+The [weight bound](hausdorff-layers-weight.txt) cuts 20 cubes, each by
+$1/64$. In the [saved example](cube-31063a49e.json) and the other
+19 affected cubes all six coordinates of the clause are free. Each
+contains a surviving 41-dimensional face. There are **67,140** intact
+maxima of dimension 42, covering **8,826,570,110,140,416** assignments.
+The old union retains 8,863,098,806,992,896 consistent assignments.
+The full ZFC count decreases by 3,834,944,374,455,868, from
+9,360,563,588,801,705,644 to 9,356,728,644,427,249,776.
+
+For a coherent core-compact $d$-space of size $\aleph_1$, countable
+dimension provides a cover by [countably many Hausdorff subspaces](../../content/theorems/aleph-one-hausdorff-layers-weight.md).
+If a suitable family of at most continuum many open sets fails to be
+a basis, eliminate these subspaces in turn by shrinking open and closed
+sets. The [sequence argument](../../content/theorems/aleph-one-way-below-stability.md)
+forces the closed sets to stabilise in the shrinking neighbourhoods.
+This contradicts the failure of the basis condition.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1934,6 +1958,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/order-two-refinements.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-fundamental-homology.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/aleph-choquet.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/hausdorff-layers-weight.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
