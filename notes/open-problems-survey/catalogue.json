@@ -52738,7 +52738,7 @@
       "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.TsabanSakaiReznichenkoCpEquivOmegaChooseOmegaGroupable",
       "lean_module": "TopologyByExample.OpenProblems.SpmAndArxivSurveys",
       "lean_file": "lean/TopologyByExample/OpenProblems/SpmAndArxivSurveys.lean",
-      "lean_line": 2262,
+      "lean_line": 2261,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "title": "Sakai's characterization of the Reznichenko property in C_p(X)",
       "domain": "selection-principles-reals",

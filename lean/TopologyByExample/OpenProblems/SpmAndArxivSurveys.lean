@@ -118,8 +118,7 @@ belonging to `ℬ`. -/
 abbrev ChooseCovers {X : Type u} (𝒜 ℬ : Set (Set (Set X))) : Prop :=
   ∀ 𝒰 ∈ 𝒜, ∃ 𝒱 ⊆ 𝒰, 𝒱 ∈ ℬ
 
-/-- Open `Ωᵍᵖ` covers. Each finite set lies in one member of each sufficiently late
-block. See Simon--Tsaban, before Theorem 19, for this form of groupability. -/
+/-- Open `Ωᵍᵖ` covers in the single-member sense of Simon--Tsaban, before Theorem 19. -/
 abbrev openOmegaGroupableCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
   {𝒰 | 𝒰 ∈ omegaCovers X ∧ ∃ P : ℕ → Set (Set X),
     (∀ n, (P n).Finite ∧ (P n).Nonempty) ∧ Pairwise (fun i j => Disjoint (P i) (P j)) ∧
