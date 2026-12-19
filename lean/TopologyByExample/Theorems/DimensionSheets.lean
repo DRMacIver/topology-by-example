@@ -58,10 +58,27 @@ private theorem coefficient (H : Subgroup Γ) :
 variable {X E : Type*} [TopologicalSpace X] [TopologicalSpace E] [MulAction Γ E]
   {p : E → X}
 
+/-- A continuous invariant map with locally constant equivariant labels over
+neighbourhoods of all points in the target. The map need not be open or
+surjective, as when projecting a cover of a path component to the whole space. -/
+structure LocalLabels (p : E → X) (Γ : Type*) [Group Γ] [MulAction Γ E] : Prop where
+  /-- Projection to the target is continuous. -/
+  continuous : Continuous p
+  /-- Translates have the same projection. -/
+  map_smul : ∀ (g : Γ) (e : E), p (g • e) = p e
+  /-- A local label distinguishes the translates of each point. -/
+  coords : ∀ x : X, ∃ (V : Set X) (c : E → Γ), IsOpen V ∧ x ∈ V ∧
+    (∀ e, p e ∈ V → ∀ᶠ d in 𝓝 e, c d = c e) ∧
+    ∀ e, p e ∈ V → ∀ g : Γ, c (g • e) = g * c e
+
+/-- A quotient covering has local labels from the sheets of the covering. -/
+theorem LocalLabels.of_cover (hp : IsQuotientCoveringMap p Γ) : LocalLabels p Γ :=
+  ⟨hp.continuous, fun g _ ↦ hp.map_smul g, CWComplexes.CoverComparison.coords hp⟩
+
 /-- The inverse image of a compact closed subset of a space of dimension at most `n`
 has a finite cover of order at most `n+1` by invariant open sets. Each has equivariant
 subgroup labels constant on its preconnected subsets. -/
-theorem sheets {n : ℕ} (hd : CoveringDimLe X n) (hp : IsQuotientCoveringMap p Γ)
+theorem sheets {n : ℕ} (hd : CoveringDimLe X n) (hp : LocalLabels p Γ)
     (H : Subgroup Γ) {K : Set X} (hk : IsCompact K) (hc : IsClosed K) :
     ∃ (m : ℕ) (U : Fin m → Set E) (a : Fin m → E → H),
       (∀ i, IsOpen (U i)) ∧ (∀ x, p x ∈ K → ∃ i, x ∈ U i) ∧
@@ -71,7 +88,7 @@ theorem sheets {n : ℕ} (hd : CoveringDimLe X n) (hp : IsQuotientCoveringMap p 
       (∀ i (S : Set E), IsPreconnected S → S ⊆ U i → ∀ x ∈ S, ∀ y ∈ S, a i x = a i y) := by
   classical
   obtain ⟨q, hq⟩ := coefficient H
-  choose W c ho hw hl he using CWComplexes.CoverComparison.coords hp
+  choose W c ho hw hl he using hp.coords
   obtain ⟨s, hs⟩ := hk.elim_finite_subcover W ho fun x _ ↦ mem_iUnion.mpr ⟨x, hw x⟩
   let m := Fintype.card s
   let e : Fin m ≃ s := (Fintype.equivFin _).symm
@@ -228,7 +245,7 @@ theorem compact_simplex_closure (hs : OrbitIntervals.SeparatesClosedPoints X)
 
 /-- A single finite invariant family covers all support simplices through degree
 `n+1` and has order at most `n+1` everywhere in the covering space. -/
-theorem support_cover (hd : CoveringDimLe X n) (hp : IsQuotientCoveringMap p Γ)
+theorem support_cover (hd : CoveringDimLe X n) (hp : CoverSheetColour.LocalLabels p Γ)
     (H : Subgroup Γ)
     (hc : ∀ j : ℕ, ∀ s : SheetCover.Simplex X j, IsCompact (closure (range s)))
     (z : ∀ j, ConcreteChain ℤ E j) :

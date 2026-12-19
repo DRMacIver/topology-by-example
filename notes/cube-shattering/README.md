@@ -784,7 +784,7 @@ this puts each relatively compact set inside a compact set. The
 compact coherence and σ-relative compactness. It denies weak local
 compactness and hemicompactness. This forces three choices.
 
-* A relatively compact cover gives a **σ-compact** space.
+* A countable relatively compact cover gives a **σ-compact** space.
 * Core compactness would give compact neighbourhoods, so it fails.
 * A Markov strategy would give a countable family of relatively compact
   sets cofinal among compact sets, so no such strategy exists.
@@ -804,6 +804,36 @@ maximum cubes of dimension 41.
 | --- | ---: | ---: | ---: |
 | Union of the original maxima | 921,218,945,384,448 | 755,825,123,524,608 | 17.95% |
 | Full profiles before operator reductions | 10,683,493,849,722,381,817 | 9,679,277,954,984,467,629 | 9.40% |
+
+## Refined path components
+
+All 3,240 surviving 41-dimensional cubes deny local path connectedness.
+The [refined path argument](../../content/theorems/aspherical-refined-path-torsion.md)
+extends the finite-dimensional torsion obstruction to this case. The
+universal path cover is taken over a finer topology on a path component.
+By choosing a return path for each local path component, we obtain labels
+over opens of the original space. This lets us use the original covering
+dimension and compactness hypotheses.
+
+The [thirty implications](refined-paths.txt) pair the fifteen compactness
+criteria with either semilocal contractibility or weak local simple
+connectivity. They cut **every** maximum cube. Each now contains a
+40-dimensional cube and no larger one. The new maximum dimension is
+therefore **40**, with **148,810** maximum cubes.
+
+In the [saved cube](cube-e0ab73627.json), $T_0$ and submetacompactness
+are fixed. A forbidden assignment has finite dimension, asphericity and
+torsion in the fundamental group, together with at least one of the
+two neighbourhood hypotheses and at least one of pseudonormality and
+collectionwise Hausdorffness. This removes
+$(1/8)(3/4)(3/4)=9/128$ and leaves **2,044,404,432,896** assignments.
+This is the strongest cut, attained in 2,160 cubes. No cube loses
+half its assignments or has an impossible background from these rules.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 489,832,430,174,208 | 456,067,846,766,592 | 6.89% |
+| Full profiles before operator reductions | 9,679,277,954,984,467,629 | 9,649,821,010,678,109,725 | 0.30% |
 
 ## How to repeat the experiment
 
@@ -832,6 +862,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/clos
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-extent.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/dimension-and-torsion.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-games.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/refined-paths.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
