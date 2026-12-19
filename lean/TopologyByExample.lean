@@ -604,6 +604,14 @@ public import TopologyByExample.Spaces.CollapsedBernsteinProducts
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CollapsedErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.CollapsedSpine
+public import TopologyByExample.Spaces.ColouredChoice
+public import TopologyByExample.Spaces.ColouredFan
+public import TopologyByExample.Spaces.ColouredFusion
+public import TopologyByExample.Spaces.ColouredGuess
+public import TopologyByExample.Spaces.ColouredLadder
+public import TopologyByExample.Spaces.ColouredRecursion
+public import TopologyByExample.Spaces.ColouredStage
+public import TopologyByExample.Spaces.ColouredSupports
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.ColumnRefinement
 public import TopologyByExample.Spaces.CombCylinderFixedPoint
