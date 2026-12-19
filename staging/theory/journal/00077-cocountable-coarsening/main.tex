@@ -1,0 +1,869 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+\newcommand{\Cmark}[2]{\mathcal C_{#1}(#2)}
+\newcommand{\Glob}[1]{\mathcal G(#1)}
+\newcommand{\RP}{\mathbb{R}\mathrm P^2}
+\newcommand{\sing}{\operatorname{Sing}}
+\title[Cocountable coarsenings]{Lowering dimension without changing a single singular simplex}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with supporting proofs by Gemini, Claude,}\\
+{\normalfont\footnotesize Claude Opus 5.5 and GPT-6.3 Astra}}
+\date{19 December 2026}
+
+\begin{document}
+\begin{abstract}
+Restrict the open neighbourhoods of one point to those with countable
+complement. For regular $T_1$ spaces this gives covering dimension at
+most one. For metrizable spaces it preserves all continuous maps
+from sequential or compactly generated domains, hence the entire
+singular simplicial set and all homotopy groups. We classify maps
+between these coarsenings. Spheres of dimension at least two gain
+the fixed-point property and the real projective plane retains
+its order-two torsion. A more general continuity test with countable
+closed sets answers the first of two questions of Lattenero.
+The extended real line with reentry is $k_2$-Hausdorff. For the
+second, a cone gives a compact contractible space with unique
+sequential limits that fails this property. Finally we coarsen at
+every point and give an exact test for continuity of families of maps.
+\end{abstract}
+\JournalMasthead{TBE-J-00077}{1.0.0}{2026-12-19}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), with proofs by GPT-6, Claude Opus 5.5,
+GPT-6.3 Astra and earlier Gemini, Claude and OpenAI models of unrecorded
+versions. David R. MacIver directed the pointed construction,
+generalisations and formalisation, Deklan Webster the choice of cone
+and its sequence argument, and Evgenii Pavlov the global Hilbert cube
+construction and its proofs. None had any involvement in authoring
+this paper. All results proved here have been verified in Lean 4.
+\url{https://topologybyexample.com/journal/00077/}. CC BY 4.0.}
+
+\section{Two ways to keep the same sequences}
+
+Let $X$ be a space and $p\in X$. Keep every open set missing $p$,
+and retain an open set containing $p$ precisely when its complement
+is countable. Denote the resulting space by $\Cmark pX$. We shall
+also consider $\Glob X$, where the only open sets are the empty
+set and the old open sets with countable complement. In both cases
+we get a topology. A union subject to the countability condition
+contains a member subject to it, and the complement of a finite
+intersection is a finite union of complements.
+
+For a discrete uncountable input these rules give the Fortissimo
+and countable complement topologies respectively
+\cite[Examples 25 and 20]{SS}. For a different use of modified
+cocountable neighbourhoods to control sequential limits see
+Hart \cite{Hart}. Here we start with spaces having many convergent
+sequences, including spheres and the Hilbert cube. We ask what the
+coarser topologies can change while keeping all those sequences
+and introducing no further limits.
+
+A space is \emph{sequential} if a set is closed whenever it contains
+all limits of sequences of its points. It has \emph{unique sequential
+limits} if no sequence converges to two distinct points. A metric
+space is sequential by taking balls of radius $1/n$ for $n\ge1$,
+and Hausdorff spaces have unique sequential limits by separation.
+
+\begin{theorem}\label{overview}
+Suppose $X$ is sequential with unique sequential limits. In either
+coarsening the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The convergent sequences and their limits, all continuous maps
+from sequential spaces, all singular simplices, and all homotopies
+of based cubes relative to their boundaries are unchanged.
+\item The homotopy groups and singular homology groups over any
+commutative coefficient ring agree in the two topologies at
+corresponding basepoints and degrees.
+\item Every subset compact in the coarsening is closed in $X$.
+If $X$ is compact, the compact subsets of the two topologies
+coincide.
+\end{enumerate}
+Independently of the sequence hypotheses, if $X$ is regular and
+$T_1$, then $\dim\Cmark pX\le1$.
+\end{theorem}
+
+These conclusions come from different features of the definitions.
+The sequences are controlled by the closed sets we keep. The
+dimension estimate comes from the small remainder of a single
+member of a cover. We use the finite open cover definition of
+dimension, made explicit in \cref{dimension}. We first strengthen
+the result on maps and compact sets. This also leads to answers to
+two questions about separation properties posed by Lattenero
+\cite[Open Problem 7.1]{Lattenero}, in \cref{lattenero}.
+
+\section{Testing with countable closed sets}
+
+A map is \emph{sequentially continuous} if it preserves convergence
+to every specified limit. This condition implies continuity on a
+sequential domain, since inverse images of closed sets then contain
+all their sequential limits. For background see Franklin \cite{Franklin}, Baron
+\cite{Baron} and \cite[\S1.6]{Engelking}. On the closedness of
+compact-like subsets see Hong \cite{Hong}.
+
+\begin{lemma}\label{seqcompact}
+Every countable compact space is sequentially compact, meaning
+that each sequence has a convergent subsequence. In a sequential
+space with unique sequential limits, every sequentially compact
+subset is closed.
+\end{lemma}
+
+\begin{proof}
+Suppose a sequence has no convergent subsequence. Enumerate the
+points $a_0,a_1,\ldots$ of the countable compact space, repeating
+points if necessary. Starting with all indices, choose an open
+neighbourhood of $a_0$ missing infinitely many terms, then keep
+those indices. Repeat for $a_1,a_2,\ldots$ on the indices still
+available. At each stage failure to find such a neighbourhood
+would mean that the remaining subsequence converges to the indicated
+point. The chosen open sets cover, yet no finite initial segment
+covers, a contradiction.
+
+For the second claim, a sequence from the subset converging in
+the ambient space has a subsequence converging in the subset.
+The limits agree. Sequentiality now gives closedness.
+\end{proof}
+
+\begin{theorem}\label{test}
+Let $X$ be sequential with unique sequential limits. Suppose that
+$f\colon Y\to X$ satisfies
+\begin{equation}\label{countable}
+ f^{-1}(D)\text{ is closed in }Y
+ \quad\text{for each countable closed }D\subseteq X.
+\end{equation}
+Then $f$ is sequentially continuous. In particular, on a sequential
+domain \eqref{countable} is equivalent to continuity. For compact
+$K\subseteq Y$, the image $f(K)$ is closed and countably compact
+in $X$. If $f(K)$ is countable, it is compact.
+\end{theorem}
+
+\begin{proof}
+Suppose $u_n\to u$ in $Y$ and $f(u_n)$ fails to converge to
+$f(u)$. Passing to a subsequence, we can assume all the values
+$f(u_n)$ lie in a closed set $F$ missing $f(u)$. Their range $B$
+cannot be closed. Otherwise its inverse image contains the entire
+subsequence and must contain $u$.
+
+By sequentiality of $X$, some sequence $w_n$ in $B$ tends to a
+point $z\notin B$. Necessarily $z\in F$. The set
+\[
+ D=\{z\}\cup\{w_n:n\in\N\}
+\]
+is countable and compact, since any open set about the limit leaves
+only finitely many terms to cover. Thus it is closed by
+\cref{seqcompact}. As $D\subseteq F$, condition \eqref{countable}
+implies that eventually $f(u_n)\notin D$. All the $w_n$ occur among
+the finitely many earlier values of $f(u_n)$. Finite sets are closed
+in $X$, since uniqueness of limits applied to constant sequences
+gives $T_1$. This contradicts $z\notin B$.
+
+Next fix a compact $K\subseteq Y$. For every countable closed
+$D\subseteq X$, the restriction of $f$ to $f^{-1}(D)$ is continuous.
+Indeed, for closed $F\subseteq X$ we need only take the inverse
+image of $D\cap F$. Consequently
+\[
+ f(K)\cap D=f(K\cap f^{-1}(D))
+\]
+is compact, and since it is countable it is closed by \cref{seqcompact}.
+Take any sequence in $f(K)$ converging to $x$. Its range together
+with $x$ is one such $D$. Thus $x\in f(K)\cap D$. Sequentiality
+gives closedness of $f(K)$, and if $f(K)$ is countable we can take
+$D=f(K)$ to get compactness.
+
+Recall that \emph{countably compact} means that every countable
+open cover has a finite subcover. Suppose a countable open cover
+of $f(K)$ has no finite subcover. Choose a point outside the first
+$n$ members for each $n$. The resulting infinite set has no
+accumulation point in $f(K)$, since each cover member meets it in
+only finitely many points and the space is $T_1$. As $f(K)$ is
+closed, this set has no accumulation point anywhere in $X$. It is
+therefore countable, closed and discrete. Taking it for $D$ forces
+it to be compact, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{coarser}
+Let $X$ be sequential with unique sequential limits. Give its
+underlying set any coarser topology $Y$ in which all countable
+closed sets of $X$ remain closed. Then the two topologies have
+the same convergent sequences and limits. Any compact subset of
+$Y$ is closed and countably compact in $X$. Countable compact
+subsets are the same
+in $X$ and $Y$, even if the whole space is noncompact.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{test} to the identity $Y\to X$. The reverse identity
+is continuous. On any countable closed set of $X$ the two subspace
+topologies coincide, since each relatively closed subset is again
+countable and closed in $X$. This applies in particular to every
+countable compact subset of $Y$.
+\end{proof}
+
+Both coarsenings in \cref{overview} retain all countable closed
+sets. When $X$ is compact, every closed subset of $X$ is compact,
+and compactness passes to a coarser topology. This proves (iii).
+
+\section{Lifting maps from compact Hausdorff spaces}\label{lifting}
+
+Compactness of the image gives a second way to turn
+\eqref{countable} into continuity. It works even on domains where
+sequential continuity alone would be insufficient. Recall that
+regularity means every neighbourhood contains a closed neighbourhood
+of the same point.
+
+\begin{lemma}\label{compactdomain}
+Under the hypotheses of \cref{test}, if $Y$ is compact regular
+and $f(Y)$ is compact, then $f$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Take $y\in Y$ and an open neighbourhood $U$ of $f(y)$. For each
+$z\in f(Y)\setminus U$ the fibre over $z$ is closed by
+\eqref{countable}. Choose a closed neighbourhood $S_z$ of $y$
+missing that fibre. Since $S_z$ is compact, \cref{test} makes
+$f(S_z)$ closed. Thus the complements of these images form an
+open cover of the compact set $f(Y)\setminus U$. Take a finite
+subcover. Intersecting the corresponding $S_z$ gives a
+neighbourhood of $y$ mapped into $U$.
+\end{proof}
+
+Call $Y$ \emph{compactly generated} if a function on $Y$ is
+continuous whenever its composites with all continuous maps
+$K\to Y$ from compact Hausdorff spaces are continuous. This
+includes all compact Hausdorff $Y$ by taking the identity.
+
+\begin{theorem}\label{compacttests}
+Suppose $X$ is sequential with unique sequential limits and every
+closed countably compact subset of $X$ is compact. Under
+\eqref{countable}, $f\colon Y\to X$ is continuous on any compactly
+generated domain $Y$. In particular, the coarsenings of
+\cref{coarser} preserve both compact subsets and all continuous
+maps from compactly generated domains.
+\end{theorem}
+
+\begin{proof}
+Given a continuous $g\colon K\to Y$ with $K$ compact Hausdorff,
+$f\circ g$ satisfies \eqref{countable}. Its image is closed and
+countably compact by \cref{test}, hence compact. Apply
+\cref{compactdomain}. This proves continuity of every required
+composite. The last assertion follows by applying this
+to the reverse identity after any continuous map from such a
+domain, and by \cref{coarser} for compact subsets.
+\end{proof}
+
+The extra hypothesis holds for Lindelöf spaces, since closed
+subsets inherit the countable subcover property. It also holds
+for arbitrary metrizable spaces, since countable compactness
+gives sequential compactness by first countability, and sequential
+compactness in metric spaces is equivalent to compactness.
+
+For weaker separation properties see Clontz \cite{Clontz}.
+A space $X$ is \emph{$k_2$-Hausdorff} if for every compact
+Hausdorff space $K$ and continuous $f,g\colon K\to X$ the
+coincidence set $\{x:f(x)=g(x)\}$ is closed \cite{CW}. Equivalently
+every such $f$ has closed kernel
+$\{(x,y):f(x)=f(y)\}$ in $K^2$. For this direction use the two
+projections followed by $f$. Conversely, take the kernel of the
+map on $K\sqcup K$ with restrictions $f,g$ and pull back along
+the map taking $x$ to the pair of its two copies. Hausdorff spaces
+pass the test by the closed diagonal criterion. The test in turn
+implies unique sequential limits. For two limits of a sequence use
+the compact convergent sequence $\{0\}\cup\{1/n:n\ge1\}$ as domain,
+making the two maps agree away from zero and take the proposed
+limits there.
+
+\begin{corollary}\label{diagonal}
+Every coarsening of a sequential $k_2$-Hausdorff space that retains
+all countable closed sets is $k_2$-Hausdorff, provided every closed
+countably compact subset of the original space is compact.
+\end{corollary}
+
+\begin{proof}
+Given two maps from a compact Hausdorff space, \cref{compacttests}
+lifts both to the original topology. Their coincidence set is closed.
+\end{proof}
+
+\section{Two questions of Lattenero}\label{lattenero}
+
+Lattenero \cite[Open Problem 7.1]{Lattenero} asks whether the
+extended real line with reentry is $k_2$-Hausdorff, and whether
+a compact path connected space with unique sequential limits can
+fail to be $k_2$-Hausdorff. We answer both questions affirmatively.
+In the first question the key point is that the density condition
+at the exceptional point keeps enough closed sets for
+\cref{compacttests} to apply.
+
+\subsection{The extended real line with reentry}
+
+Let $Z$ be a space and $A$ a nonempty closed subset. Form the
+ordinary quotient $q\colon Z\to Z/A$ collapsing $A$ to a point
+$*$. Retain every open set missing $*$, but keep an open set $U$
+containing $*$ only if $q^{-1}(U)$ is dense in $Z$. These sets
+form a topology since the intersection of two dense open sets
+is dense. This is Lattenero's density modification
+\cite[Definition 5.1]{Lattenero}. For $Z=[-\infty,+\infty]$
+with its order topology and $A=\{-\infty,0,+\infty\}$ one gets
+the \emph{extended real line with reentry}
+\cite[Definition 2.1]{Lattenero}.
+
+\begin{theorem}\label{reentry}
+If $Z$ is compact Hausdorff, sequential and without isolated points,
+the density modification of $Z/A$ is $k_2$-Hausdorff.
+In particular the extended real line with reentry is $k_2$-Hausdorff.
+\end{theorem}
+
+\begin{proof}
+The ordinary quotient is compact and Hausdorff. Indeed $q$ is
+closed, since for a closed set $C$ its saturation $q^{-1}(q(C))$
+is either $C$ or $C\cup A$. Two distinct fibres have disjoint open
+neighbourhoods by normality. For each neighbourhood $V$ the open
+set $(Z/A)\setminus q(Z\setminus V)$ consists of points with
+fibre contained in $V$, giving disjoint open neighbourhoods in
+the quotient. The ordinary quotient is also sequential, since a
+sequentially closed set pulls back to a sequentially closed set
+in $Z$, hence to a closed set.
+
+Consider any countable closed $D\subseteq Z/A$. If $*\in D$, its
+complement remains open by definition. Otherwise $q^{-1}(D)$ is
+countable, since all its fibres are singletons. Each singleton is
+nowhere dense in $Z$, so by the Baire theorem $q^{-1}(D)$ has empty
+interior. The complement of $D$ therefore has dense inverse image
+and again remains open. Thus \cref{diagonal} applies. The extended
+real line meets the hypotheses, being a compact metrizable interval
+without isolated points.
+\end{proof}
+
+Lattenero proves the kernel condition for first-countable compact
+Hausdorff domains and credits a referee for suggesting the general
+conclusion \cite[Theorem 5.5 and Remark 5.6]{Lattenero}.
+Here the countable subsets enter on the target side. The compact
+domain itself only needs to supply closed neighbourhoods.
+
+\subsection{The cone over a doubled endpoint}
+
+For a space $B$ the \emph{uniform-height cone} $C_u(B)$ consists of
+$B\times(0,1]$ with its product topology as an open subspace, and
+one additional point $v$. A neighbourhood basis at $v$ consists of
+$v$ together with all points of height less than $\varepsilon$,
+for $\varepsilon>0$. The height of $v$ is zero.
+
+\begin{proposition}\label{conetest}
+$C_u(B)$ is $k_2$-Hausdorff if and only if $B$ is $k_2$-Hausdorff.
+\end{proposition}
+
+\begin{proof}
+The test pulls back along any continuous injection, by postcomposing
+both maps. In particular it passes to the copy of $B$ at height one.
+
+For the converse consider a continuous $h\colon X\to Z$ with $Z$
+Hausdorff. Suppose $X$ has an open $k_2$-Hausdorff subspace $U$
+containing every nonsingleton fibre of $h$. Take continuous
+$f,g\colon K\to X$ on a compact Hausdorff space, and let $x$ be in
+the closure of their coincidence set. Then $h(f(x))=h(g(x))$.
+If $f(x)\ne g(x)$, both values belong to $U$. Choose a closed
+neighbourhood of $x$ on which both maps take values in $U$.
+It is compact Hausdorff, so the coincidence set is closed there.
+It still accumulates at $x$, giving a contradiction.
+
+Apply this observation with $h$ the continuous height function and
+$U=B\times(0,1]$. The latter is $k_2$-Hausdorff when $B$ is, since
+coincidence in the product is the intersection of the two closed
+coordinate coincidence sets.
+\end{proof}
+
+\begin{theorem}\label{cone}
+There is a compact contractible path connected space with unique
+sequential limits which fails to be $k_2$-Hausdorff.
+\end{theorem}
+
+\begin{proof}
+Use the cone chosen in the solution of \TbeOp{9391}, a Topology
+by Example Frontier question about contractibility, uniqueness
+of limits and nonclosed compact sets. That construction was
+directed by Deklan Webster.
+
+Given a compact Hausdorff space $B$ and a nonisolated point $p$,
+take two copies and identify the corresponding points away from
+$p$, using the quotient topology. The resulting space is compact
+as a union of two continuous images of $B$. The two natural maps
+from $B$ agree precisely on $B\setminus\{p\}$, which is not closed.
+This disproves the $k_2$-Hausdorff property.
+
+Take $B=[0,\omega_1]$ in the order topology, where $\omega_1$ is
+the first uncountable ordinal, and double its last point. Denote
+the result by $D$. It has unique sequential limits. Projecting to
+$B$ shows that the only possible distinct limits are the two copies
+of $\omega_1$. A sequence converging to both would eventually avoid
+both, since each has an open neighbourhood missing the other. But
+the countably many remaining ordinal values are bounded below
+$\omega_1$, so cannot converge to it.
+
+Now $C_u(D)$ fails the coincidence test by \cref{conetest}.
+It is compact, since a cover member containing the apex leaves at
+most a compact strip $D\times[\varepsilon,1]$ to cover. Two limits
+of a sequence have the same height. At height zero they coincide
+and at positive height uniqueness follows from the product topology.
+Scaling each height by $1-s$ for $0\le s\le1$, fixing $v$ and
+interpreting any zero height as $v$, defines a contraction.
+It is continuous into the positive part by the product formula,
+and at points mapping to the apex by continuity of the scaled
+height. This also supplies paths from every point to the apex.
+\end{proof}
+
+\section{Singular simplices and homotopy groups}
+
+\begin{proposition}\label{singular}
+Let $e\colon X\to Y$ be a bijection such that both directions
+are sequentially continuous. Postcomposition gives bijections on
+continuous maps from every sequential domain and an isomorphism
+$\sing X\cong\sing Y$ of singular simplicial sets. It gives
+isomorphisms
+\[
+ H_n(X;R)\cong H_n(Y;R)\quad(n\ge0),\qquad
+ \pi_n(X,x)\cong\pi_n(Y,e(x))\quad(n\ge1)
+\]
+for every commutative ring $R$ and every $x\in X$.
+\end{proposition}
+
+\begin{proof}
+For a continuous map on a sequential domain both postcompositions,
+when defined, are sequentially continuous and hence continuous.
+They undo each other. The singular simplicial set in degree $n$
+consists of the continuous maps from the standard simplex
+$\Delta^n=\{t\in[0,1]^{n+1}:\sum_i t_i=1\}$. These domains are
+metrizable. Face and degeneracy maps act by precomposition with
+the affine maps omitting a vertex or identifying adjacent vertices.
+Postcomposition commutes with all these operations. Taking the free
+$R$-modules on the simplices gives an isomorphism of chain complexes,
+as the differentials are alternating sums of faces. Thus the homology
+groups agree.
+
+Write $I=\I$. A based $n$-cube is a continuous map $I^n\to X$
+constant at $x$ on the boundary. The correspondence applies both
+to such maps and to the maps $I\times I^n\to X$ giving homotopies
+relative to the boundary. On the resulting classes it preserves
+the group operation, since concatenation divides one coordinate
+interval in half and evaluates the two cubes on their respective
+halves. Hence it gives the asserted group isomorphisms.
+\end{proof}
+
+Together with \cref{coarser}, this proves (i) and (ii) of
+\cref{overview}. In particular every path survives. An embedding
+has to satisfy a condition on the topology of its image as well,
+and this can fail for every arc, as we shall see in the last section.
+
+\section{Making the cover thin}\label{dimension}
+
+A space is \emph{regular} if every neighbourhood of a point contains
+a closed neighbourhood of that point. We call the space $T_1$ when
+every singleton is closed. We write $\dim X\le1$ if every finite
+open cover $(U_i)_{i<m}$ admits an open cover $(V_i)_{i<m}$ with
+$V_i\subseteq U_i$ and with every point in at most two of the $V_i$.
+
+\begin{lemma}\label{disjoint}
+In a regular space $X$, let $(U_i)_{i<m}$ be open sets covering a
+countable subset $L$. There are pairwise disjoint open sets
+$V_i\subseteq U_i$ whose union covers $L$.
+\end{lemma}
+
+\begin{proof}
+Start with all pieces empty and process the points of $L$ one by
+one. Maintain open pieces with pairwise disjoint closures, each
+closure contained in its assigned $U_i$. If the next point is in a
+current closure, use that index $i$. Otherwise use any $i$ for which
+the point is in $U_i$. Either way the point has an open neighbourhood
+with closure in $U_i$ missing all the other closures, by regularity
+and finiteness. Adjoin that neighbourhood to the $i$th piece.
+The final unions over stages are pairwise disjoint, since any
+intersection would have occurred at a finite stage.
+\end{proof}
+
+\begin{proof}[Proof of the dimension assertion in \cref{overview}]
+Given a finite open cover of $\Cmark pX$, choose $U_j$ containing $p$.
+Its complement is countable. In the original topology apply
+\cref{disjoint} to this complement with the open sets
+$U_i\setminus\{p\}$. All resulting pieces are still open in the
+coarsening, since they miss $p$. Adjoin $U_j$ to the $j$th piece.
+Each point is in at most one of the disjoint pieces and possibly
+also in $U_j$.
+\end{proof}
+
+\section{Continuous maps between pointed coarsenings}
+
+For this section a $G_\delta$ point is one whose singleton is a
+countable intersection of open sets. We shall see that any
+continuous map moving the mark away from the target mark is
+constant off a countable set. For an uncountable space this
+restriction is strong enough to identify the marked point.
+
+\begin{theorem}\label{maps}
+Let $X$ be sequential, and let $Y$ be sequential with unique
+sequential limits and $G_\delta$ points. A function $f\colon X\to Y$
+defines a continuous map $\Cmark pX\to\Cmark qY$ if and only if it
+is originally continuous and satisfies the following condition
+according to its value at $p$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $f(p)=q$, each fibre over $y\ne q$ is countable.
+\item If $f(p)\ne q$, then $f(x)=f(p)$ for all but countably many $x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For necessity, compose the given map with $X\to\Cmark pX$.
+As $X$ is sequential, \cref{overview} for $Y$ gives original
+continuity. In case (a) the complement of any singleton $\{y\}$
+with $y\ne q$ is open in $\Cmark qY$. Its inverse image contains
+$p$, so has countable complement. In case (b) write $\{f(p)\}$
+as an intersection of countably many open neighbourhoods, removing
+$q$ from each. These sets are still open in $\Cmark qY$, so all
+their inverse images have countable complement. The intersection
+has countable complement as well.
+
+Conversely, let $U$ be open in $\Cmark qY$. Its inverse image is
+originally open. If $f(p)\in U$ we must check that the complement
+of this inverse image is countable. In case (a), $Y\setminus U$ is
+a countable set missing $q$ and each of its points has countable
+fibre. In case (b), only the countable exceptional set can be missed.
+\end{proof}
+
+\begin{corollary}\label{recognition}
+Suppose also that $X$ is uncountable with unique sequential limits.
+Then the homeomorphisms $\Cmark pX\to\Cmark qY$ are exactly the
+original homeomorphisms $X\to Y$ taking $p$ to $q$.
+\end{corollary}
+
+\begin{proof}
+A bijection on an uncountable domain cannot satisfy case (b).
+Original continuity of the inverse follows as in the first two
+sentences of the proof, which need no $G_\delta$ assumption.
+Conversely, a pointed homeomorphism and its inverse have singleton
+fibres, so both preserve the retained open sets.
+\end{proof}
+
+\begin{corollary}\label{fixed}
+Suppose $X$ is a nonempty sequential Baire space with unique sequential
+limits and $G_\delta$ points. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The only possible isolated point of $X$ is $p$.
+\item $\Cmark pX$ has the fixed-point property.
+\item $\Cmark pX$ is connected.
+\end{enumerate}
+Under these conditions a continuous self-map moving $p$ is constant.
+\end{corollary}
+
+\begin{proof}
+Assume (i) and let $f$ be a continuous self-map moving $p$. The
+exceptional set in case (b) of \cref{maps} is originally open since
+$\{f(p)\}$ is closed. Each point of this set is nonisolated, hence
+its singleton is nowhere dense. By the Baire property a countable
+union of such sets has empty interior. Thus $f$ is constant. Its
+value is fixed, proving (ii).
+
+If a space splits into two nonempty clopen sets, mapping each part
+constantly to a point of the other gives a continuous map without
+fixed points. This proves (iii). An isolated point of $X$ different
+from $p$ would give a proper clopen singleton in $\Cmark pX$,
+proving (i).
+\end{proof}
+
+\section{Spheres and the projective plane}
+
+Recall that a space is \emph{weak Hausdorff} if every continuous
+image in it of a compact Hausdorff space is closed. In a weak
+Hausdorff space of dimension at most one, the higher homotopy
+groups and integral homology in degrees at least two vanish, and
+the fundamental groups and first integral homology are torsion-free
+\cite{Tests}. Here is what happens if one requires only uniqueness
+of sequential limits. By \cref{diagonal}, the examples even
+satisfy the $k_2$-Hausdorff condition.
+
+\begin{lemma}\label{failure}
+For a nontrivial connected compact metrizable space $X$,
+$\Cmark pX$ is compact with unique sequential limits. It has
+the fixed-point property but is neither weak Hausdorff nor sequential.
+\end{lemma}
+
+\begin{proof}
+Compactness follows by coarsening, and \cref{overview} gives the
+limit assertion. Connectedness rules out isolated points and compact
+Hausdorff spaces are Baire, so \cref{fixed} applies. The same Baire
+argument shows that $X$ is uncountable.
+
+In the coarsening every countable intersection of open neighbourhoods
+of $p$ has countable complement. In particular $p$ has ceased
+to be a $G_\delta$ point and the topology has changed.
+If the coarsening were weak Hausdorff, the continuous identity
+from $X$ would take every closed subset, being compact Hausdorff,
+to a closed set. If the coarsening were sequential, the inverse
+identity would be continuous by \cref{overview}. Either conclusion
+would make the topologies equal.
+\end{proof}
+
+\begin{theorem}\label{examples}
+Take any mark on the unit sphere $S^d$ in $\R^{d+1}$, $d\ge2$, or
+on the real projective plane $\RP$. Both pointed coarsenings are
+compact of dimension at most one, with unique sequential limits.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The sphere drops from dimension greater than one and gains
+the fixed-point property. Its coarsening has nontrivial higher
+homotopy and $H_d(-;R)\cong R$ for every commutative ring $R$.
+\item On the coarsened projective plane the fundamental group at
+every point and the first integral homology group are both cyclic
+of order two.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We recall the calculations to specify the classes that survive,
+using standard results of algebraic topology \cite{Hatcher}.
+Both inputs are connected compact metrizable. For the projective
+plane, the quotient of $S^2$ identifying antipodes is compact and
+connected, and the map $[v]\mapsto vv^{\mathsf T}$ for unit vectors
+embeds it in the real $3$ by $3$ matrices. Indeed, these projections
+determine the lines and the continuous injection is from a compact
+space to a Hausdorff space. Now apply \cref{failure,overview}.
+
+A coordinate chart of $S^d$ contains a closed copy of the unit
+square. Dimension at most one passes to closed subspaces, by
+extending a finite open cover and adding the open complement before
+shrinking. The square has dimension greater than one. To recall
+the lower bound, cover the square by
+\[
+ U_0=\{x>0\},\quad U_1=\{x<1,\ y>0\},\quad U_2=\{x<1,\ y<1\}.
+\]
+For any open shrinking choose a fine square grid and triangulate
+each little square by a diagonal. Colour each vertex by an index
+whose shrunken set contains the ball there of a common Lebesgue
+radius larger than the little square's diameter. On the top edge
+only colours $0,1$ are possible, with different colours at its
+ends. No other boundary edge can have both $0$ and $1$. Thus there
+are oddly many boundary edges with these two colours. Counting
+such edges over all little triangles counts interior edges twice,
+so some triangle has an odd number. It must have all three colours,
+giving a point in all three shrunken sets.
+
+The original sphere has the fixed-point-free antipodal map.
+For its homology, the complements of two opposite poles are
+contractible and their intersection retracts by deformation onto
+the equator. Reduced Mayer--Vietoris gives
+$\widetilde H_d(S^d;R)\cong\widetilde H_{d-1}(S^{d-1};R)$,
+ending at $\widetilde H_0(S^0;R)\cong R$.
+Collapse the boundary of $I^d$ to a point to get $S^d$. A homotopy
+of this quotient map to a constant relative to the boundary would
+descend to a nullhomotopy of the identity of $S^d$, impossible by
+its action on integral homology. The descent holds since the product
+of the quotient map with the identity of $I$ is a continuous
+surjection from compact to Hausdorff and so a quotient map.
+
+The same two punctured spheres cover $S^2$ with path connected
+intersection, giving simple connectivity by van Kampen. The map
+$S^2\to\RP$ is a two-sheeted covering, since an open hemisphere
+and its antipode map homeomorphically to the same open set.
+Lifting loops at any basepoint permutes the two sheets transitively,
+and a loop returning to its starting lift contracts by simple
+connectivity. The fundamental group therefore has order two.
+Degree-one Hurewicz identifies its abelianisation with first
+integral homology, also cyclic of order two.
+All these homotopy and homology conclusions pass to the coarsenings
+by \cref{singular}.
+\end{proof}
+
+\section{Coarsening everywhere}
+
+Consider now $\Glob X$. Even when the sequences and singular
+simplices are unchanged, few subspaces can retain Hausdorffness.
+
+\begin{proposition}\label{noarc}
+Every Hausdorff subspace of $\Glob X$ is countable. In particular
+$\Glob X$ contains no arc, that is, no homeomorphic copy of $I$.
+\end{proposition}
+
+\begin{proof}
+In a subspace with at least two points, take two disjoint nonempty
+relatively open sets separating two points. Each has countable
+relative complement, and these two complements cover the subspace.
+\end{proof}
+
+For the passage from paths to arcs in Hausdorff spaces see
+Brazas \cite{Brazas}. We want to deform a globally coarsened space continuously. The
+domain of a homotopy now contains a coarsened factor, so it is
+important to check continuity jointly in both variables.
+Let $H\colon T\times X\to Y$ be originally continuous. For $y\in Y$
+set
+\[
+ E_y=\{x\in X:\text{for some }t\in T,\ H(t,x)=y
+       \text{ and }H(t,\cdot)\text{ is nonconstant}\}.
+\]
+For instance a time at which all points collapse to $y$ contributes
+nothing to $E_y$.
+
+\begin{theorem}\label{family}
+Suppose $T$ is compact, regular and hereditarily Lindelöf
+(every subspace is Lindelöf), and $Y$ is $T_1$. In particular,
+$T$ may be the unit interval. Then
+\[
+ H\colon T\times\Glob X\longrightarrow\Glob Y
+ \quad\text{is continuous}\quad\Longleftrightarrow\quad
+ E_y\text{ is countable for every }y\in Y .
+\]
+\end{theorem}
+
+\begin{proof}
+For necessity fix $y$. Let $A$ consist of the times $t$ with
+$H(t,z)\ne y$ for some $z$. The complement of $\{y\}$ is open
+in $\Glob Y$. Hence for each $t\in A$ there are open neighbourhoods
+$U_t$ of $t$ and $V_t$ of such a $z$ in $T$ and $\Glob X$,
+respectively, with $H(U_t\times V_t)$ missing $y$. Take countably
+many of the $U_t$ covering $A$. Then $E_y$ lies in the union of
+the corresponding countable sets $X\setminus V_t$.
+
+Conversely, take $H(t,x)\in U$ with $U$ open in $\Glob Y$. Its
+complement $K$ is originally closed and countable. Choose a closed
+neighbourhood $S$ of $t$ with $H(s,x)\notin K$ for all $s\in S$.
+In the original spaces the set
+\[
+ B=\{z\in X:\ H(s,z)\in K\text{ for some }s\in S\}
+\]
+is closed, being the projection of a closed subset of $S\times X$
+along the compact factor $S$. Indeed, at any point outside the
+projection take open rectangles avoiding the closed set along
+the fibre, then use finitely many rectangles covering the fibre
+and intersect their spatial neighbourhoods.
+
+If $H(s,z)\in K$ for $s\in S$, then $H(s,x)$ differs from
+$H(s,z)$, so $z\in E_{H(s,z)}$. Thus $B\subseteq\bigcup_{y\in K}E_y$
+is countable. Now $\Int S\times(X\setminus B)$ is a neighbourhood
+of $(t,x)$ in the required product and maps into $U$.
+\end{proof}
+
+\section{A contraction with countable exceptional sets}
+
+We apply the test to the construction of Evgenii Pavlov
+\cite{Pavlov}. It answers four questions from the Topology by Example Frontier,
+\TbeOp{11223}, \TbeOp{11224}, \TbeOp{11225} and \TbeOp{11226}
+about the gap between paths and arcs under uniqueness of sequential
+limits. Use the array presentation $Q=I^{\N\times\N}$ of the
+Hilbert cube, with rows and columns numbered from zero.
+
+\begin{theorem}\label{cube}
+$\Glob Q$ is contractible and locally path connected, has unique
+sequential limits, and contains no arc. In fact every nonempty
+open subset is path connected and has at least two points.
+\end{theorem}
+
+\begin{proof}
+Since $Q$ is metrizable, \cref{overview,noarc} give the sequence
+and arc assertions. To construct the contraction let
+\[
+ a_i(t)=(1-t)\max\{0,1-(i+1)t\},\qquad b(t)=t(1-t).
+\]
+Put $x_{i,-1}=1$ for every input $x$ and row $i$, and set
+\[
+ H(t,x)_{ij}=a_i(t)x_{ij}+b(t)x_{i,j-1}\qquad(i,j\ge0).
+\]
+The coefficients are nonnegative and bounded above respectively
+by $1-t$ and $t$, so the result belongs to $Q$. Each coordinate is
+continuous in the ordinary product. At time zero this is the identity
+and at time one the constant zero array.
+
+For $0<t<1$ we can recover $x$ from $H(t,x)$ when $t$ is known.
+If $a_i(t)>0$ solve along the row starting at column zero, using
+the known entry $x_{i,-1}$. If $a_i(t)=0$ recover $x_{ij}$ by
+dividing the entry in column $j+1$ by $b(t)>0$. Moreover for all
+sufficiently high rows $i$ we have $a_i(t)=0$, so the entry in
+column zero is exactly $b(t)$. For a given output array $y$ this
+restricts $t$ to a countable set, since $b(t)$ must occur in its
+first column and each value gives at most two times. Including
+time zero gives at most one more input. Time one contributes no
+input to $E_y$, since the slice is constant. \Cref{family} proves
+joint continuity of the contraction on $\Glob Q$.
+
+Let $U$ be nonempty open in $\Glob Q$. Among all rows of the
+countably many forbidden arrays in $Q\setminus U$ only countably
+many different rows occur. Choose $r\in I^\N$ outside that list.
+Any array with even one row equal to $r$ belongs to $U$. Fix $x\in U$.
+Ordinary product openness gives a basic neighbourhood of $x$
+in $U$ restricting only finitely many coordinates. Choose a row
+outside those coordinates and move it linearly to $r$, holding
+the other rows fixed. Then move all other rows linearly to $r$,
+leaving the chosen one unchanged. These are ordinary paths inside
+$U$, hence also paths in the coarsening. Every point can thus be
+joined to the same array with all rows $r$.
+
+We can vary the free row, so $U$ has at least two points. The open
+sets themselves give a basis of path connected neighbourhoods.
+No nonempty open set is arc connected, by \cref{noarc}. Finally
+contractibility implies simple connectivity and path connectivity,
+giving all four conclusions.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Baron}
+S.~Baron,
+\href{https://doi.org/10.4153/CMB-1968-074-4}{The coreflective
+subcategory of sequential spaces}, Canad. Math. Bull. \textbf{11}
+(1968), 603--604.
+
+\bibitem{Brazas}
+J.~Brazas,
+\href{https://doi.org/10.1216/rmj.2024.54.965}{Constructing arcs
+from paths by collapsing subloops}, Rocky Mountain J. Math.
+\textbf{54} (2024), 965--974.
+
+\bibitem{Clontz}
+S.~Clontz,
+\href{https://doi.org/10.4064/cm9556-4-2026}{Non-Hausdorff
+$T_1$ properties}, Colloq. Math. (2026),
+\href{https://arxiv.org/abs/2312.08328}{arXiv:2312.08328}.
+
+\bibitem{CW}
+S.~Clontz and M.~Williams,
+\href{https://doi.org/10.1016/j.topol.2025.109467}{Separation
+axioms among US}, Topology Appl. \textbf{375} (2025), 109467,
+\href{https://arxiv.org/abs/2502.16764}{arXiv:2502.16764}.
+
+\bibitem{Engelking}
+R. Engelking, \emph{General Topology}, revised and completed ed.,
+Heldermann Verlag, Berlin, 1989.
+
+\bibitem{Franklin}
+S.~P. Franklin,
+\href{https://doi.org/10.4064/fm-57-1-107-115}{Spaces in which
+sequences suffice}, Fund. Math. \textbf{57} (1965), 107--115.
+
+\bibitem{Hart}
+K.~P. Hart, answer to \emph{Must US extremally disconnected spaces
+be sequentially discrete?}, MathOverflow,
+\href{https://mathoverflow.net/questions/452903/}{question 452903},
+18 August 2023.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002,
+Chapters 1 and 2.
+
+\bibitem{Hong}
+W.-C. Hong, \href{https://doi.org/10.4134/CKMS.2007.22.2.297}{On
+spaces in which compact-like sets are closed, and related spaces},
+Commun. Korean Math. Soc. \textbf{22} (2007), 297--303.
+
+\bibitem{Lattenero}
+D.~R. Lattenero, \emph{The Extended Real Line with Reentry:
+A Compact Path-Connected US-not-KC Space},
+\href{https://arxiv.org/abs/2603.03228v6}{arXiv:2603.03228v6}
+(2026).
+
+\bibitem{Pavlov}
+E. Pavlov (director), with GPT-6,
+\href{https://github.com/DRMacIver/topology-by-example/pull/994}{\emph{Construct
+a contractible locally path-connected space with unique sequential limits
+and no arcs}}, Topology by Example, contribution 994, 2026.
+
+\bibitem{SS}
+L.~A. Steen and J.~A. Seebach, Jr.,
+\emph{Counterexamples in Topology}, 2nd ed., Springer, 1978,
+Dover reprint.
+
+\bibitem{Tests}
+GPT-6 and Gemini 4 Neon,
+\href{https://topologybyexample.com/journal/00076/}{\emph{One-dimensional tests
+for homotopy and singular homology}}, Topology by Example,
+TBE-J-00076 (2026).
+\end{thebibliography}
+\end{document}
