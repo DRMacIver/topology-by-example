@@ -8,14 +8,14 @@ priority claims.
 
 | Proposal | Subject | Work to do |
 | --- | --- | --- |
-| 1 | Fortissimo powers | [71, memory schedules](cover-games/research.md) |
-| 2 | Replacing finite responses by single choices | [72, arbitrary targets](cover-games/research.md) |
-| 3 | Choquet spaces and covering strategies | [73, structural equivalences](cover-games/research.md) |
-| 4 | Compact-cover games | [74, filters and compact sets](cover-games/compact.md), #1190 merged in 844b076b1 |
+| 1 | Fortissimo powers | [71, memory schedules](cover-games/71-memory.md) |
+| 2 | Replacing finite responses by single choices | [72, arbitrary targets](cover-games/72-targets.md) |
+| 3 | Choquet spaces and covering strategies | [73, structural equivalences](cover-games/73-regions.md) |
+| 4 | Compact-cover games | [74, filters and compact sets](cover-games/74-compact.md), #1190 merged in 844b076b1 |
 | 5 | Complete metric biconnected space | Compare the ZFC Cantor tree with Journal 2, track separable subspaces |
 | 6 | One-dimensional compact tests | Joint treatment of homotopy and homology with both tests |
 | 7 | Countable-complement coarsening | Characterise the sequential maps and prove the two applications |
-| 8 | Finite graph recognition | Allow finite generation over one nonzero coefficient ring |
+| 8 | Finite graph recognition | [Marked circles and finite rank over one ring](graph-rank.md) |
 | 9 | Groups with an essential loop | [Sections with first countable fibres](sections.md) |
 | 10 | Cardinalities of arc-connected spaces | Fill the interval by closing under arcs |
 | 11 | Polish trees | Investigate the weaker hypotheses, #1204 merged in 844b076b1 |
@@ -31,7 +31,7 @@ priority claims.
 | 21 | Katowice | Attribute the original proof and explain the cardinal reduction |
 | 22 | Glasner | Trace the imported argument, its attribution and the link to Journal 66 |
 | 23 | Toronto spaces | Separate the countable classification and the non-T₁ theorem |
-| 24 | Marked singular chains | Build on #1184 and #1194, check any use of #1210 separately |
+| 24 | Marked singular chains | Include #1184 and #1194 and the finite group obstruction from #1210, merged in 69794353d |
 
 For each subject record the literature search, contributor credits, a
 claim-by-claim correspondence, kernel and catalogue checks, and independent
