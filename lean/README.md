@@ -2563,6 +2563,13 @@ identity. The three `CompactCube` modules use nested compact cosets to
 embed the Hilbert cube in every infinite-dimensional first-countable
 compact Hausdorff group.
 
+The `LocalGroup` modules extend the two embeddings to locally compact
+Hausdorff groups. `LocalGroupArc.lean` uses rescaled powers when all compact
+subgroups are totally disconnected. `LocalGroupCube.lean` combines an
+open normaliser construction, finite-dimensionality of groups without
+small subgroups and the dimension bound for light maps. The cube theorem
+needs first countability and the arc theorem does not.
+
 ## Rays with repeated attachments
 
 `Spaces/AttachedRays` specialises the construction in `Spaces/AttachedRay/` to
