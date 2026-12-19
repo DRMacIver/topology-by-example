@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Laver.FusionMix
 public import TopologyByExample.Forcing.Laver.LocalSuccessor
+public import TopologyByExample.Forcing.Iteration.Splice
 
 /-!
 # Splicing and density along an initial segment
@@ -23,42 +24,7 @@ namespace TopologyByExample.Forcing.LaverIterPrefix
 
 open LaverIterLocal
 
-/-- A condition extends a splice as soon as it extends the original condition
-and its prefix extends the replacement prefix. -/
-theorem le_concat {M : CTM.{u}} {κ δ β p r v : ZFSet.{u}} (S : CSIterSpec M κ)
-    (hδ : δ ∈ insert κ κ) (hβ : β ∈ insert κ κ) (hsub : δ ⊆ β)
-    (hr : (csIterPoset M S hδ).Le r (restrict p δ))
-    (hv : (csIterPoset M S hβ).Le v p) (hvr : (csIterPoset M S hδ).Le (restrict v δ) r) :
-    (csIterPoset M S hβ).Le v (csIterConcat r δ p) := by
-  obtain ⟨hu, hres, _, _⟩ := csIterConcat_props S hδ hβ hsub hr.mem_left hv.mem_right hr
-  have hvS := (mem_csIterP S hβ).mp hv.mem_left
-  have hpS := (mem_csIterP S hβ).mp hv.mem_right
-  have huS := (mem_csIterP S hβ).mp hu
-  have hinit := (csIterPoset_le_iff S hδ).mp hvr
-  have htail := (csIterPoset_le_iff S hβ).mp hv
-  have hdr (ξ) (hx : ξ ∈ dom (csIterConcat r δ p)) (hd : ξ ∈ δ) : ξ ∈ dom r := by
-    rw [← hres, dom_restrict]
-    exact ZFSet.mem_inter.mpr ⟨hx, hd⟩
-  have hdp (ξ) (hx : ξ ∈ dom (csIterConcat r δ p)) (hd : ξ ∉ δ) : ξ ∈ dom p := by
-    obtain ⟨σ, hσ⟩ := mem_dom.mp hx
-    rcases ZFSet.mem_union.mp hσ with h | h
-    · exact (hd (((mem_csIterP S hδ).mp hr.mem_left).2.2.1 (mem_dom.mpr ⟨_, h⟩))).elim
-    exact mem_dom.mpr ⟨_, (ZFSet.mem_sep.mp h).1⟩
-  have hdom : dom (csIterConcat r δ p) ⊆ dom v := by
-    intro ξ hx
-    by_cases hd : ξ ∈ δ
-    · have hvd := hinit.2.2.1 (hdr ξ hx hd)
-      rw [dom_restrict] at hvd
-      exact (ZFSet.mem_inter.mp hvd).1
-    exact htail.2.2.1 (hdp ξ hx hd)
-  refine (csIterPoset_le_iff S hβ).mpr ⟨hv.mem_left, hu, hdom, fun ξ hξβ hx => ?_⟩
-  by_cases hd : ξ ∈ δ
-  · have h := hinit.2.2.2 ξ hd (hdr ξ hx hd)
-    rw [← hres, apply_restrict hvS.2.1 (hdom hx) hd, apply_restrict huS.2.1 hx hd,
-      restrict_restrict_of_subset ((csIter_isOrdinal S hδ).isTransitive _ hd)] at h
-    exact h
-  · rw [concat_apply hpS.2.1 huS.2.1 (hdp ξ hx hd) hd]
-    exact htail.2.2.2 ξ hξβ (hdp ξ hx hd)
+export CSIter (le_concat)
 
 /-- Every extension of the prefix can be strengthened to put the splice into `D`. -/
 def Success {M : CTM.{u}} {δ : ZFSet.{u}}
