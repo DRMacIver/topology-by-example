@@ -21,7 +21,7 @@ checkpoint,theorem,excluded_conjunction,zfc_removed,with_conditional_clauses_rem
 4,scott-subparacompact-implies-locally-relatively-compact,scott subparacompact ~locally-relatively-compact,4950079531040,1825726287952
 4,c-space-subparacompact-implies-ultraparacompact,c-space subparacompact ~ultraparacompact,12828213532216,5649439056289
 4,c-space-subparacompact-implies-locally-relatively-compact,c-space subparacompact ~locally-relatively-compact,0,0
-5,countable-extent-gdelta-diagonal-implies-cardinality-at-most-c,countable-extent gdelta-diagonal ~cardinality-at-most-c,23934312800398838,16746694567033384
+5,gdelta-diagonal-countable-extent-cardinality,countable-extent gdelta-diagonal ~cardinality-at-most-c,23934312800398838,16746694567033384
 5,gdelta-points-strongly-choquet-implies-sober,gdelta-points strongly-choquet ~sober,32808469907972372,6013029159143231
 5,gdelta-space-strongly-choquet-implies-quasi-sober,gdelta-space strongly-choquet ~quasi-sober,611756100735112,227954712779430
 6,coherent-k3-space-implies-kc-space,coherent k3-space ~kc-space,59725926887331122,16664135103248566
