@@ -1494,6 +1494,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SpikeSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitIter
+public import TopologyByExample.Spaces.SplitLineFan
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.StarPiBase
 public import TopologyByExample.Spaces.StationaryGraphQuotients
@@ -1637,6 +1638,7 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.AttachedLineArcs
 public import TopologyByExample.Theorems.AttachedLineInjective
 public import TopologyByExample.Theorems.AttachedLineLocal
+public import TopologyByExample.Theorems.AttachedLineWeak
 public import TopologyByExample.Theorems.AveragedCones
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
