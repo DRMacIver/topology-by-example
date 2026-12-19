@@ -1,11 +1,10 @@
 ---
 name: "Local connectedness, dispersion, and complete normality questions on Efimov, Fedorchuk, and Suslin compacta"
 origin: here
-literature_search: "We have not found published answers for all of these local connectedness, countable dispersion set, sequential compactness, and complete normality questions on these specific compact Hausdorff constructions, and we have not searched exhaustively."
+literature_search: "We have not found published answers for all of these questions about specific compact Hausdorff constructions, and we have not searched exhaustively."
 status: open
 properties: [cardinality-at-most-2-to-c, completely-normal, has-countable-dispersion-set, locally-injectively-path-connected, locally-connected, locally-path-connected, totally-path-disconnected]
 cells:
-  - {space: beta-half-line-remainder, property: locally-connected}
   - {space: connected-fedorchuk-compactum, property: locally-connected}
   - {space: connected-fedorchuk-duplicate, property: cardinality-at-most-2-to-c}
   - {space: connected-fedorchuk-duplicate, property: locally-connected}
@@ -47,4 +46,6 @@ cells:
 ---
 ## Statement
 
-Which of local connectedness, having a countable dispersion set, complete normality, sequential compactness, and cardinality at most $2^{\mathfrak{c}}$ hold for these Efimov, Fedorchuk, Suslin, Gruenhage–Nyikos, and Stone–Čech remainder compacta?
+Which of these Efimov, Fedorchuk, Suslin, and Gruenhage–Nyikos compacta are locally connected or completely normal? Which have a countable dispersion set or cardinality at most $2^{\mathfrak{c}}$?
+
+For the [Gruenhage–Nyikos square](../spaces/gruenhage-nyikos-non-zd/index.md) and the [Parovičenko compactification with Suslin interval remainder](../spaces/suslin-parovicenko-interval/index.md), also ask whether each is locally path connected, locally injectively path connected, or totally path disconnected.
