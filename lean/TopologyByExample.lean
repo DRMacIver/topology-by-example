@@ -37,6 +37,7 @@ public import TopologyByExample.Cardinals.ClassicSixWitnesses
 public import TopologyByExample.Cardinals.ConsolidatedPart13
 public import TopologyByExample.Cardinals.CoreCoverage
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.FiniteProfileBounds

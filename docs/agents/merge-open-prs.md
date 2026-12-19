@@ -56,6 +56,11 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
     newly listed problem, land the checked catalogue first and recheck the solution against the
     updated base. Keep the original opening order for award priority.
 - **Content, monographs, and journal**:
+  - Every finite space needs an exact size and a Lean-verified finite cardinal profile. Check
+    `content/cardinals.yaml` and `content/finite-cardinals.yaml` when a PR adds a finite space or
+    establishes finiteness for an existing one. Include any new exact size in the ordered
+    `SMALL` constants in `src/topology_by_example/cardinals.py`. After building, run
+    `uv run python -m topology_by_example.catalogue cardinals --only <space-id>` for the new claims.
   - No hand-edited generated files, no files under `work/` or `references/`.
   - No modified or deleted existing journal release PDFs (`journal/build.py --check-releases`).
 - **Scope of fixes**:
