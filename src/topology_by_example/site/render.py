@@ -36,6 +36,8 @@ from .. import _query
 #: Convert Markdown with the Rust port of a subset of Python-Markdown where it applies (it hands
 #: anything else back); ``tests/test_native_site.py`` compares the two.
 NATIVE_MARKDOWN = True
+#: the Rust port of :func:`extract_math`, when the extension has it
+_NATIVE_EXTRACT = getattr(_query, "extract_math", None)
 
 #: Returned by a link resolver for a target this build does not list: the link becomes plain text.
 EXCLUDED = object()
@@ -51,6 +53,15 @@ _TOKEN_RE = re.compile(r"@@TBXMATH(\d+)@@")
 
 def extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
     """Replace math spans by placeholder tokens. Returns (text, [(latex, display), ...])."""
+    if "$" not in text:
+        return text, []  # nothing else is changed
+    if NATIVE_MARKDOWN and _NATIVE_EXTRACT is not None:
+        return _NATIVE_EXTRACT(text, where, SiteError)
+    return _extract_math(text, where)
+
+
+def _extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
+    """:func:`extract_math` in Python (the reference for the native port)."""
     out: list[str] = []
     spans: list[tuple[str, bool]] = []
     i, n = 0, len(text)
@@ -275,6 +286,16 @@ def plain_text(text: str, where: str = "text") -> str:
     return re.sub(r"[ \t]+", " ", out).strip()
 
 
+_ABSOLUTE_URL = re.compile(r"^[a-z][a-z0-9+.-]*:")
+#: a link as the native Markdown conversion writes it (``tbe_kernels::md::LINK_OPEN``)
+_NATIVE_LINK = re.compile("\x02([^\x03]+)\x03(.*?)\x02\x03", re.S)
+
+
+def _escape_attr(value: str) -> str:
+    """An attribute value as Python-Markdown's serializer writes it."""
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
 class _LinkAndHeading(markdown.treeprocessors.Treeprocessor):
     def __init__(self, md, resolve: Callable[[str], str], shift: int):
         super().__init__(md)
@@ -334,19 +355,29 @@ class Renderer:
         self._md_inline = markdown.Markdown()
 
     def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
-        base = source_file.resolve().parent
+        bases = self.__dict__.setdefault("_bases", {})
+        base = bases.get(source_file)
+        if base is None:
+            base = bases[source_file] = source_file.resolve().parent
+        # where a link's path leads from this directory (the file and, if it is content, its
+        # path relative to the content root): the same for every body of the directory
+        targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
 
         def resolve(href: str) -> str:
-            if re.match(r"^[a-z][a-z0-9+.-]*:", href) or href.startswith("//"):
+            if _ABSOLUTE_URL.match(href) or href.startswith("//"):
                 return href  # absolute URL
             if href.startswith("#"):
                 raise SiteError(f"{where}: in-page link {href!r} has no target in the generated page")
             path, _, frag = href.partition("#")
-            target = Path(posixpath.normpath(str(base / path)))
-            try:
-                rel = target.relative_to(self.content_root).as_posix()
-            except ValueError:
-                rel = None
+            hit = targets.get(path)
+            if hit is None:
+                target = Path(posixpath.normpath(str(base / path)))
+                try:
+                    rel = target.relative_to(self.content_root).as_posix()
+                except ValueError:
+                    rel = None
+                hit = targets[path] = (target, rel)
+            target, rel = hit
             if rel is not None:
                 page = self.content_url(rel)
                 if page is EXCLUDED:
@@ -370,12 +401,24 @@ class Renderer:
         """Render a Markdown body from ``source_file`` for a page at depth ``root`` ("" or "../")."""
         where = str(source_file)
         stripped, spans = extract_math(text, where)
-        html = _query.markdown(stripped, shift) if NATIVE_MARKDOWN else None
+        html = _query.markdown_links(stripped, shift) if NATIVE_MARKDOWN else None
         if html is None:
             self._link_proc.resolve = self._resolver(source_file, root, where)
             self._link_proc.shift = shift
             self._md_body.reset()
             html = self._md_body.convert(stripped)
+        elif "\x02" in html:
+            # the native conversion leaves each link's target to be resolved, as the tree
+            # processor does for Python-Markdown, in the order of the text
+            resolve = self._resolver(source_file, root, where)
+
+            def link(m: re.Match) -> str:
+                target = resolve(m.group(1))
+                if target is EXCLUDED:
+                    return f'<span class="excluded-ref">{m.group(2)}</span>'
+                return f'<a href="{_escape_attr(target)}">{m.group(2)}</a>'
+
+            html = _NATIVE_LINK.sub(link, html)
         return Markup(restore_math(html, spans, where))
 
     def content_links(self, text: str, source_file: Path) -> list[str]:

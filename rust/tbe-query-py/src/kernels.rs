@@ -323,6 +323,15 @@ pub fn near_rows(py: Python<'_>, rows: Vec<Option<Vec<u8>>>, max_diff: usize) ->
 }
 
 /// Python-Markdown's ``convert`` for the subset of `tbe_kernels::md`, with headings moved down
+/// ``shift`` levels and inline links written for the caller to resolve
+/// (`tbe_kernels::md::LINK_OPEN`); None for a document outside the subset.
+#[pyfunction]
+#[pyo3(signature = (text, shift=0))]
+pub fn markdown_links(text: &str, shift: usize) -> Option<String> {
+    tbe_kernels::md::convert_links(text, shift)
+}
+
+/// Python-Markdown's ``convert`` for the subset of `tbe_kernels::md`, with headings moved down
 /// ``shift`` levels; None for a document outside the subset.
 #[pyfunction]
 #[pyo3(signature = (text, shift=0))]

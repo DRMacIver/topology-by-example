@@ -185,3 +185,63 @@ def test_markdown_random_emphasis(seed):
         text = "".join(rnd.choice(_MD_EMPHASIS) for _ in range(rnd.randint(0, 16)))
         handled += check_markdown(text, 0)
     assert handled > 100
+
+
+_MD_LINKS = ["a", "b c", " ", "[", "]", "(", ")", "[x](y.md)", "[x](y.md#f)", "[`c`](https://e.org/a_b)",
+             "[a *b*](../z.md)", "[x](<y z>)", '[x](y "t")', "[x][y]", "![i](p.png)", "[x]( y.md )", "[a](b(c)d)",
+             "*", "_", "`", "\n", "\n\n", "$x_1$", "<", "&", "é", "[x](#frag)", "[x]()", "[[x](y)](z)"]
+
+
+def _linked(text: str, native: bool, shift: int):
+    """The body renderer's HTML for ``text`` and the links it resolved, in order."""
+    from pathlib import Path
+    from topology_by_example.site import render
+
+    seen: list[str] = []
+
+    def content_url(rel: str):
+        seen.append(rel)
+        return render.EXCLUDED if "z" in rel else "p/" + rel
+
+    renderer = render.Renderer(Path("/c"), Path("/"), content_url, lambda rel, root: root + "src/" + rel)
+    old = render.NATIVE_MARKDOWN
+    render.NATIVE_MARKDOWN = native
+    try:
+        return str(renderer.body(text, Path("/c/spaces/s.md"), "../", shift)), seen
+    except render.SiteError as e:
+        return f"error: {e}", seen
+    finally:
+        render.NATIVE_MARKDOWN = old
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_markdown_links_random(seed):
+    """Bodies with links: the native conversion with the Python resolver gives Python-Markdown's
+    page, resolving the same links in the same order."""
+    rnd = random.Random(seed)
+    for _ in range(300):
+        text = "".join(rnd.choice(_MD_LINKS) for _ in range(rnd.randint(0, 12)))
+        shift = rnd.choice([0, 1])
+        assert _linked(text, True, shift) == _linked(text, False, shift), text
+
+
+_MATH = ["a", " ", "$", "$", "$$", "\\$", "\\(", "\\)", "\\[", "\\]", "x^2", "`", "``", "```", "\n", "\n\n",
+         "\\", "é", "{", "}", "<", "$ ", " $", "1"]
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_extract_math_random(seed):
+    from topology_by_example.site import render
+
+    def run(f, text):
+        try:
+            return f(text)
+        except render.SiteError as e:
+            return str(e)
+
+    rnd = random.Random(seed)
+    for _ in range(500):
+        text = "".join(rnd.choice(_MATH) for _ in range(rnd.randint(0, 14)))
+        want = run(lambda t: render._extract_math(t, "here"), text)
+        got = run(lambda t: render._NATIVE_EXTRACT(t, "here", render.SiteError), text)
+        assert got == want, text

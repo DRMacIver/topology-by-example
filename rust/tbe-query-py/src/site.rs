@@ -192,3 +192,18 @@ impl PyPageRenderer {
         }
     }
 }
+
+/// `render.extract_math(text, where)`: the text with each formula replaced by a token, and the
+/// formulas `(TeX, display)`; `site_error` (the build's error class) for an unterminated or
+/// empty formula.
+#[pyfunction]
+pub fn extract_math(
+    text: &str,
+    place: &str,
+    site_error: Bound<'_, PyAny>,
+) -> PyResult<(String, Vec<(String, bool)>)> {
+    match tbe_site::mathtext::extract_math(text, place) {
+        Ok(r) => Ok(r),
+        Err(e) => Err(PyErr::from_value(site_error.call1((e.to_string(),))?)),
+    }
+}

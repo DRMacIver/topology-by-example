@@ -51,6 +51,8 @@ enum Inline<'a> {
     Code(&'a str),
     /// an emphasis tag
     Tag(&'static str),
+    /// an inline link `[text](href)`: its text (text and code spans) and its target as written
+    Link(Vec<Inline<'a>>, &'a str),
 }
 
 /// `BacktickInlineProcessor.find_code_spans`, on bytes (backticks are ASCII).
@@ -101,9 +103,9 @@ fn find_code_span(t: &[u8], begin: usize) -> (usize, Option<usize>) {
     (resume, None)
 }
 
-/// Splits inline text into text and code spans, or `None` if the text outside code spans holds
-/// anything but plain text.
-fn inlines(text: &str) -> Option<Vec<Inline<'_>>> {
+/// Text and code spans of `text` (`BacktickInlineProcessor`, which runs before every other
+/// inline pattern).
+fn split_code(text: &str) -> Vec<Inline<'_>> {
     let t = text.as_bytes();
     let mut out = Vec::new();
     let mut plain_from = 0;
@@ -125,6 +127,109 @@ fn inlines(text: &str) -> Option<Vec<Inline<'_>>> {
         i += 1;
     }
     out.push(Inline::Text(&text[plain_from..]));
+    out
+}
+
+/// The characters of a link target this port models (no white space, brackets, quotes, angle
+/// brackets, backslashes or `&`: Python-Markdown copies such a target as written).
+fn href_byte(c: u8) -> bool {
+    c.is_ascii_alphanumeric() || matches!(c, b'_' | b'.' | b'/' | b'#' | b':' | b'~' | b'%' | b'+' | b'=' | b',' | b'@' | b'-')
+}
+
+/// The inline links of `text`: (start of `[`, end of the text, end of the link), for a text whose
+/// brackets outside code spans are all of pairs without nesting, each either `[text](target)`
+/// with a plain target or not followed by `(` or `[` (literal: no reference is defined); `None`
+/// for any other use of brackets.
+fn find_links(text: &str) -> Option<Vec<(usize, usize, usize)>> {
+    let t = text.as_bytes();
+    // the bytes of code spans, delimiters included
+    let mut code = vec![false; t.len()];
+    let mut i = 0;
+    while i < t.len() {
+        if t[i] == b'`' {
+            let (start, end) = find_code_span(t, i);
+            if let Some(end) = end {
+                let stop = end + (start - i);
+                code[i..stop].fill(true);
+                i = stop;
+            } else {
+                i = start;
+            }
+            continue;
+        }
+        i += 1;
+    }
+    let mut links = Vec::new();
+    let mut i = 0;
+    while i < t.len() {
+        if code[i] {
+            i += 1;
+            continue;
+        }
+        match t[i] {
+            b']' => return None,
+            b'[' => {
+                let mut j = i + 1;
+                loop {
+                    match t.get(j) {
+                        None => return None,
+                        Some(b'[') if !code[j] => return None,
+                        Some(b']') if !code[j] => break,
+                        _ => j += 1,
+                    }
+                }
+                match t.get(j + 1) {
+                    Some(b'[') => return None,
+                    Some(b'(') => {
+                        if j == i + 1 || (i > 0 && t[i - 1] == b'!') {
+                            return None;
+                        }
+                        let mut k = j + 2;
+                        while k < t.len() && href_byte(t[k]) {
+                            k += 1;
+                        }
+                        if k == j + 2 || t.get(k) != Some(&b')') {
+                            return None;
+                        }
+                        links.push((i, j, k + 1));
+                        i = k + 1;
+                    }
+                    _ => i = j + 1,
+                }
+            }
+            _ => i += 1,
+        }
+    }
+    Some(links)
+}
+
+/// Splits inline text into text and code spans (and links, with `links`), or `None` if the text
+/// outside code spans holds anything but plain text.
+fn inlines(text: &str, links: bool) -> Option<Vec<Inline<'_>>> {
+    let out = if links && text.contains("](") {
+        // Code spans are found first, in the whole text; a link's brackets lie outside them, so
+        // the pieces between and inside the links split into the same spans on their own.
+        let mut out = Vec::new();
+        let mut from = 0;
+        for (open, close, end) in find_links(text)? {
+            out.extend(split_code(&text[from..open]));
+            let inner = split_code(&text[open + 1..close]);
+            // the link's text is left to the later patterns: only plain text is modelled
+            for x in &inner {
+                if let Inline::Text(s) = x {
+                    if !plain(s, false) || s.contains(['*', '_']) {
+                        return None;
+                    }
+                }
+            }
+            out.push(Inline::Link(inner, &text[close + 2..end - 1]));
+            from = end;
+        }
+        out.extend(split_code(&text[from..]));
+        out
+    } else {
+        split_code(text)
+    };
     let n = out.len();
     for (k, x) in out.iter().enumerate() {
         if let Inline::Text(s) = x {
@@ -349,6 +454,14 @@ fn render_inlines(out: &mut String, xs: &[Inline<'_>]) {
                 escape_text(out, py_strip(s));
                 out.push_str("</code>");
             }
+            Inline::Link(inner, href) => {
+                out.push(LINK_OPEN);
+                out.push_str(href);
+                out.push(LINK_SEP);
+                render_inlines(out, inner);
+                out.push(LINK_OPEN);
+                out.push(LINK_SEP);
+            }
         }
     }
 }
@@ -477,10 +590,26 @@ fn has_reference_colon(b: &[u8]) -> bool {
     })
 }
 
+/// How [`convert_links`] writes a link: `LINK_OPEN target LINK_SEP text LINK_OPEN LINK_SEP` (a
+/// document with either character is outside the subset), for the caller to resolve the target.
+pub const LINK_OPEN: char = '\u{2}';
+pub const LINK_SEP: char = '\u{3}';
+
+/// [`convert`] for the subset with inline links `[text](target)` as well (plain text and code
+/// spans as the text, a target without white space or punctuation that needs escaping), each
+/// written as described at [`LINK_OPEN`].
+pub fn convert_links(src: &str, shift: usize) -> Option<String> {
+    convert_with(src, shift, true)
+}
+
 /// `markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"]).convert(text)` (also
 /// the plain `markdown.Markdown()`, which agrees with it on the subset), with headings moved down
 /// `shift` levels (at most to h6) as the site's body renderer does; `None` outside the subset.
 pub fn convert(src: &str, shift: usize) -> Option<String> {
+    convert_with(src, shift, false)
+}
+
+fn convert_with(src: &str, shift: usize, links: bool) -> Option<String> {
     if py_strip(src).is_empty() && src.chars().all(|c| c.is_ascii_whitespace()) {
         return Some(String::new());
     }
@@ -493,7 +622,7 @@ pub fn convert(src: &str, shift: usize) -> Option<String> {
         return None;
     }
     // links and reference definitions; with neither, brackets are literal text
-    if raw.windows(2).any(|w| w == b"](") || has_reference_colon(raw) {
+    if (!links && raw.windows(2).any(|w| w == b"](")) || has_reference_colon(raw) {
         return None;
     }
     let doc = normalise(src)?;
@@ -508,13 +637,13 @@ pub fn convert(src: &str, shift: usize) -> Option<String> {
         }
         match b {
             Block::Para(text) => {
-                let xs = inlines(text)?;
+                let xs = inlines(text, links)?;
                 out.push_str("<p>");
                 render_inlines(&mut out, &xs);
                 out.push_str("</p>");
             }
             Block::Heading(level, text) => {
-                let xs = inlines(text)?;
+                let xs = inlines(text, links)?;
                 let n = (level + shift).min(6);
                 out.push_str(&format!("<h{n}>"));
                 render_inlines(&mut out, &xs);
@@ -551,5 +680,12 @@ mod tests {
         assert!(convert("*a **b** c*", 0).is_none());
         assert!(convert("[a](b)", 0).is_none());
         assert!(convert("- a\n- b", 0).is_none());
+        assert_eq!(
+            super::convert_links("see [the `x` line](../a/b.md), *ok* [0,1]", 0).unwrap(),
+            "<p>see \u{2}../a/b.md\u{3}the <code>x</code> line\u{2}\u{3}, <em>ok</em> [0,1]</p>"
+        );
+        assert!(super::convert_links("[a](b \"t\")", 0).is_none());
+        assert!(super::convert_links("![a](b) [c](d)", 0).is_none());
+        assert!(super::convert_links("[a [b](c)](d)", 0).is_none());
     }
 }

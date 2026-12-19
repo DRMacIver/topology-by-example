@@ -96,7 +96,7 @@ NATIVE_HIGHLIGHT = True
 NATIVE_LEAN_PAGES = True
 #: whether the pages whose templates read only a view (``native.VIEW_TEMPLATES``) are rendered by
 #: the Rust renderer
-NATIVE_VIEW_PAGES = hasattr(_query, "render_pages")
+NATIVE_VIEW_PAGES = hasattr(_query, "PageRenderer")
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
