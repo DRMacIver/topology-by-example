@@ -1408,6 +1408,7 @@ public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.CompactSequenceClosure
 public import TopologyByExample.Theorems.CompactSequentiality
 public import TopologyByExample.Theorems.CompactSplitting
+public import TopologyByExample.Theorems.CompactTestRetraction
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactUltrafilterNotSober
 public import TopologyByExample.Theorems.Compactness
@@ -2016,6 +2017,7 @@ public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenTraces
 public import TopologyByExample.Theorems.OrbitCoverBounds
 public import TopologyByExample.Theorems.OrbitHeight
+public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderCovers
 public import TopologyByExample.Theorems.OrderExtra
@@ -2287,6 +2289,7 @@ public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularKernelConnected
 public import TopologyByExample.Theorems.RegularKernels
+public import TopologyByExample.Theorems.RelativeClosedPoints
 public import TopologyByExample.Theorems.RightAttachment
 public import TopologyByExample.Theorems.RightCompact
 public import TopologyByExample.Theorems.RightDispersion
@@ -2328,6 +2331,7 @@ public import TopologyByExample.Theorems.ScottTightness
 public import TopologyByExample.Theorems.SecondCountableDispersion
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
+public import TopologyByExample.Theorems.SelectionCompactExclusions
 public import TopologyByExample.Theorems.SemilatticeSeedCompletions
 public import TopologyByExample.Theorems.SemimetrizableProperties
 public import TopologyByExample.Theorems.SemiregularBelowMeasurable
