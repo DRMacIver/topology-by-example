@@ -121,5 +121,22 @@ checked by SAT entailment of every earlier clause. Hence this is at
 least 1.0423% of the remaining rows. Rank 149 has a witness in the
 [countable ordinals with the cocompact topology](../../content/spaces/cocompact-countable-ordinals/index.md).
 
+## Fifth checkpoint
+
+Continuing the counts at `75da15626` after the fourth checkpoint gives
+the following marginal exclusions.
+
+| Ranks | Argument | Further ZFC rows removed |
+| --- | --- | ---: |
+| 38, 183, 381 | [Countable extent and a Gδ diagonal](../../content/theorems/countable-extent-gdelta-diagonal-implies-cardinality-at-most-c.md) | 23,934,312,800,398,838 |
+| 74, 703 | [Strongly Choquet with Gδ points](../../content/theorems/gdelta-points-strongly-choquet-implies-sober.md) | 32,808,469,907,972,372 |
+| 363 | [Strongly Choquet with Gδ closed sets](../../content/theorems/gdelta-space-strongly-choquet-implies-quasi-sober.md) | 611,756,100,735,112 |
+| | **Total** | **57,354,538,809,106,322** |
+
+This removes at least 1.1727% of the remaining ZFC rows.
+The diagonal argument closes a small set of centres under countable
+families of diagonal sections. The Choquet argument forces each
+nonempty irreducible closed set to be a point closure.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
