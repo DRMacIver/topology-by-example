@@ -4638,6 +4638,36 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     return answer
 
 
+def _undetermined(c: Content, sid: str) -> tuple[Row, list[str]]:
+    """The space's row in ZFC and the properties it gives no value, the space recording none."""
+    row = space_row(c, sid)
+    values = c.spaces[sid].values
+    return row, [pid for pid in c.properties if pid not in row.derivations and pid not in values]
+
+
+def derived_case_table(c: Content, sids: Iterable[str]) -> dict[tuple[str, str], tuple[DerivedCase, ...]]:
+    """:func:`derived_cases` of every property of these spaces without a value, where there are
+    any: what :func:`adopt_derived_cases` takes, so that the rows under each axiom (most of the
+    work of :func:`grid` and :func:`all_facts`) can be derived in other processes."""
+    out = {}
+    for sid in sids:
+        for pid in _undetermined(c, sid)[1]:
+            cases = derived_cases(c, sid, pid)
+            if cases:
+                out[sid, pid] = cases
+    return out
+
+
+def adopt_derived_cases(c: Content, sids: Iterable[str],
+                        table: Mapping[tuple[str, str], tuple[DerivedCase, ...]]) -> None:
+    """Remember :func:`derived_case_table` of these spaces, computed for an equal content."""
+    cache = c.__dict__.setdefault('_derived_case_cache', {})
+    for sid in sids:
+        row, pids = _undetermined(c, sid)
+        for pid in pids:
+            cache[sid, pid] = (row, table.get((sid, pid), ()))
+
+
 @dataclass(slots=True)
 class Cell:
     space: str

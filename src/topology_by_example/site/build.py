@@ -608,7 +608,9 @@ class Site:
     spaces); with ``drafts``, everything."""
 
     def __init__(self, c: Content, out_dir: Path, config: SiteConfig, sources: Sources,
-                 repo_root: Path = REPO_ROOT):
+                 repo_root: Path = REPO_ROOT, *, aside: bool = False):
+        #: compute independent parts of the model in forked processes (:func:`_aside`)
+        self._aside = aside
         #: everything in content/ (for resolving links to items a build leaves out)
         self.all = c
         self.drafts = config.drafts
@@ -836,71 +838,14 @@ class Site:
 
     # ----- computed views
 
-    def _compute(self) -> None:
-        full = self.full
-        ex = self.exclusions
-        order = self._space_order(full)
-        # Verified values and formal carriers, including partial space profiles.
-        pub = lean_only(full)
-        listed, excluded = listed_spaces(pub, order)
-        self.lean_listed = set(listed)
-        self.pub = pub
-        ex.theorems = [(t.id, f"status {t.status}") for t in full.theorems.values() if t.status != "lean"]
-        ex.values = [(f"{v.space}/{v.property}", f"status {v.status or v.value}")
-                     for sp in full.spaces.values() for v in sp.values.values()
-                     if v.status != "lean" and v.value != "unknown"]
-        ex.values += [(v.key, f"status {v.status}") for f in full.families.values() for v in f.values.values()
-                      if v.status != "lean"]
-        ex.results = [(r.key, f"status {r.status}") for sp in full.spaces.values() for r in sp.results.values()
-                      if r.status != "lean"]
-        ex.results += [(r.key, f"status {r.status}") for f in full.families.values() for r in f.results.values()
-                       if r.status != "lean"]
-        ex.spaces = excluded
-        ex.in_progress = sorted(sid for sid, sl in self.all.slices.items() if sl.in_progress and not self.drafts)
-        pub_matches_full = (
-            not ex.theorems and not ex.values and not ex.results
-            and not any(sc.status != "lean" for sp in full.spaces.values() for sc in sp.conditions.values())
-        )
-        if pub_matches_full:
-            pub.share_derived_caches(full)
-        if self.drafts:
-            self.c = full
-        else:
-            # a family is listed when one of its members is
-            self.c = dataclasses.replace(pub, spaces={sid: pub.spaces[sid] for sid in listed},
-                                         families={fid: f for fid, f in pub.families.items()
-                                                   if any(pub.spaces[s].family == fid for s in listed)})
-            if not ex.spaces:
-                self.c.share_derived_caches(pub)
-            else:
-                self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
-        c = self.c
-        self.cells: list[Cell] = grid(c, self.src.refs, self.src.books)
-        self.cell = {(x.space, x.property): x for x in self.cells}
-        # facts (values of secondary properties): all of them can be premises of a derivation
-        self.fact_cells = all_facts(c)
-        self.cell.update({(x.space, x.property): x for x in self.fact_cells})
-        from .cardinals import CardinalTables
-        self.cardinals = CardinalTables(self.all, c) if (c.root / "cardinals.yaml").exists() else None
-        self._compute_facts()
-        # --strict checks each published study's coordinates, not unrelated profile gaps.
-        required_cells = {(sid, p) for sl in full.slices.values() if sl.sparse is None
-                          for sid in self._slice_closure(full, sl) for p in sl.properties}
-        ex.cells_unknown = [(x.space, x.property) for x in self.cells
-                            if x.value == "unknown" and not x.explained]
-        full_cells = self.cells if (self.drafts or (pub_matches_full and not ex.spaces)) else grid(full)
-        for x in full_cells:
-            if x.explained:
-                ex.cells_explained.append((x.space, x.property, x.problem))
-            elif (x.space, x.property) in required_cells and x.status != "lean":
-                state = ("currently unknown" if x.value == "unknown" else
-                         f"expected {x.value}, not yet formalised (status {x.status})")
-                ex.unverified_cells.append((x.space, x.property, state))
-        self.property_groups = self._property_groups()
-        self.property_order = self._property_order()
-        self.space_order = [s for s in self._display_order(c, order) if s in c.spaces]
-        self.space_groups = self._space_groups()
-        self.family_order = list(dict.fromkeys(c.spaces[s].family for s in self.space_order if c.spaces[s].family))
+    #: what :meth:`_compute_studies` sets
+    _STUDY_STATE = ("rows", "studies", "_theorem_sets", "_results", "_sparse_status")
+
+    def _compute_studies(self) -> None:
+        """Decide every study's combinations and make their views. Needs the listed content
+        (``self.c``) but not the grid, and nothing else needs the rows it derives (those of every
+        example), so :meth:`_compute` may run it in another process."""
+        full, c, ex = self.full, self.c, self.exclusions
         self.rows: dict[str, list[RowView]] = {}
         self.studies: dict[str, StudyView] = {}
         self._theorem_sets: dict[tuple[str, ...], tuple[str, ...]] = {}
@@ -947,6 +892,124 @@ class Site:
             # which derives the few it shows.
             for content in (full, self.pub, c):
                 content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
+
+    def _studies_aside(self) -> Callable[[], None]:
+        """Start :meth:`_compute_studies` (in a forked process, if the build allows); the function
+        returned finishes it: this model then holds what it sets."""
+        if not self._aside:
+            return self._compute_studies
+        ex = self.exclusions
+        names = [f.name for f in dataclasses.fields(ex) if isinstance(getattr(ex, f.name), list)]
+
+        def task():
+            before = {n: len(getattr(ex, n)) for n in names}
+            self._compute_studies()
+            return ({k: getattr(self, k) for k in self._STUDY_STATE},
+                    {n: getattr(ex, n)[k:] for n, k in before.items() if len(getattr(ex, n)) > k})
+
+        wait = _aside(task)
+
+        def finish() -> None:
+            done = wait()
+            if done is None:  # the process failed: here it fails with its error
+                self._compute_studies()
+                return
+            state, excluded = done[0]
+            self.__dict__.update(state)
+            for n, items in excluded.items():
+                getattr(ex, n).extend(items)
+
+        return finish
+
+    def _compute(self) -> None:
+        full = self.full
+        ex = self.exclusions
+        order = self._space_order(full)
+        # Verified values and formal carriers, including partial space profiles.
+        pub = lean_only(full)
+        listed, excluded = listed_spaces(pub, order)
+        self.lean_listed = set(listed)
+        self.pub = pub
+        ex.theorems = [(t.id, f"status {t.status}") for t in full.theorems.values() if t.status != "lean"]
+        ex.values = [(f"{v.space}/{v.property}", f"status {v.status or v.value}")
+                     for sp in full.spaces.values() for v in sp.values.values()
+                     if v.status != "lean" and v.value != "unknown"]
+        ex.values += [(v.key, f"status {v.status}") for f in full.families.values() for v in f.values.values()
+                      if v.status != "lean"]
+        ex.results = [(r.key, f"status {r.status}") for sp in full.spaces.values() for r in sp.results.values()
+                      if r.status != "lean"]
+        ex.results += [(r.key, f"status {r.status}") for f in full.families.values() for r in f.results.values()
+                       if r.status != "lean"]
+        ex.spaces = excluded
+        ex.in_progress = sorted(sid for sid, sl in self.all.slices.items() if sl.in_progress and not self.drafts)
+        pub_matches_full = (
+            not ex.theorems and not ex.values and not ex.results
+            and not any(sc.status != "lean" for sp in full.spaces.values() for sc in sp.conditions.values())
+        )
+        if pub_matches_full:
+            pub.share_derived_caches(full)
+        if self.drafts:
+            self.c = full
+        else:
+            # a family is listed when one of its members is
+            self.c = dataclasses.replace(pub, spaces={sid: pub.spaces[sid] for sid in listed},
+                                         families={fid: f for fid, f in pub.families.items()
+                                                   if any(pub.spaces[s].family == fid for s in listed)})
+            if not ex.spaces:
+                self.c.share_derived_caches(pub)
+            else:
+                self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
+        c = self.c
+        studies_done = self._studies_aside()
+
+        def cardinal_tables():
+            from .cardinals import CardinalTables
+            return CardinalTables(self.all, c) if (c.root / "cardinals.yaml").exists() else None
+
+        if self._aside:
+            wait = _aside(cardinal_tables)
+            cardinals_done = lambda: cardinal_tables() if (done := wait()) is None else done[0]  # noqa: E731
+        else:
+            cardinals_done = cardinal_tables
+        if self._aside:
+            # the rows under each axiom, which decide the values that are independent, are most
+            # of the work of the grid and the facts: other processes derive them, this one the
+            # rows in ZFC meanwhile
+            from ..content import adopt_derived_cases, derived_case_table
+
+            parts = [list(c.spaces)[k::CASE_PROCESSES] for k in range(CASE_PROCESSES)]
+            waits = [_aside(lambda part=part: derived_case_table(c, part)) for part in parts]
+            for sid in c.spaces:
+                space_row(c, sid)
+            for part, cases_done in zip(parts, waits):
+                done = cases_done()
+                adopt_derived_cases(c, part, derived_case_table(c, part) if done is None else done[0])
+        self.cells: list[Cell] = grid(c, self.src.refs, self.src.books)
+        self.cell = {(x.space, x.property): x for x in self.cells}
+        # facts (values of secondary properties): all of them can be premises of a derivation
+        self.fact_cells = all_facts(c)
+        self.cell.update({(x.space, x.property): x for x in self.fact_cells})
+        self.cardinals = cardinals_done()
+        self._compute_facts()
+        # --strict checks each published study's coordinates, not unrelated profile gaps.
+        required_cells = {(sid, p) for sl in full.slices.values() if sl.sparse is None
+                          for sid in self._slice_closure(full, sl) for p in sl.properties}
+        ex.cells_unknown = [(x.space, x.property) for x in self.cells
+                            if x.value == "unknown" and not x.explained]
+        full_cells = self.cells if (self.drafts or (pub_matches_full and not ex.spaces)) else grid(full)
+        for x in full_cells:
+            if x.explained:
+                ex.cells_explained.append((x.space, x.property, x.problem))
+            elif (x.space, x.property) in required_cells and x.status != "lean":
+                state = ("currently unknown" if x.value == "unknown" else
+                         f"expected {x.value}, not yet formalised (status {x.status})")
+                ex.unverified_cells.append((x.space, x.property, state))
+        self.property_groups = self._property_groups()
+        self.property_order = self._property_order()
+        self.space_order = [s for s in self._display_order(c, order) if s in c.spaces]
+        self.space_groups = self._space_groups()
+        self.family_order = list(dict.fromkeys(c.spaces[s].family for s in self.space_order if c.spaces[s].family))
+        studies_done()
         for content in (full, self.pub, c):
             content._rows.max_expressions = EXPRESSION_ROWS_KEPT
         published = [x for x in c.slices if not c.slices[x].in_progress]
@@ -6043,14 +6106,19 @@ class BuildResult:
         return self.site.exclusions
 
 
+#: the processes that derive the rows under each axiom for a model computed with ``aside``
+CASE_PROCESSES = 2
+
 #: a content of at least this many spaces is validated in a process of its own (:func:`build_site`)
 VALIDATE_ASIDE_MIN_SPACES = 200
 
 
-def _validate_aside(c: Content, refs) -> Callable[[], list[str]]:
-    """Start ``validate_content(c, refs)`` in a forked process; the function returned waits for it
-    and gives its problems. Should that process fail, the content is validated here instead (which
-    raises what it raised)."""
+def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
+    """Start ``task()`` in a forked process, which shares this one's memory as it is now. The
+    function returned waits for it and gives ``(its result,)``; it raises the :class:`SiteError`
+    the task raised, and gives None if the process failed in any other way (the caller then runs
+    the task itself, which raises what it raised). Whatever the task changes is lost with its
+    process: only the result comes back."""
     import pickle
 
     r, w = os.pipe()
@@ -6059,21 +6127,30 @@ def _validate_aside(c: Content, refs) -> Callable[[], list[str]]:
         code = 1
         try:
             os.close(r)
+            try:
+                out: tuple = (True, task())
+            except SiteError as exc:
+                out = (False, str(exc))
             with os.fdopen(w, "wb") as f:
-                pickle.dump(validate_content(c, refs), f)
+                pickle.dump(out, f, protocol=pickle.HIGHEST_PROTOCOL)
             code = 0
         finally:
             os._exit(code)
     os.close(w)
-    done: list[list[str]] = []
+    done: list = []
 
-    def finish() -> list[str]:
+    def finish():
         if not done:
             with os.fdopen(r, "rb") as f:
                 data = f.read()
             _, status = os.waitpid(pid, 0)
-            done.append(pickle.loads(data) if status == 0 and data else validate_content(c, refs))
-        return done[0]
+            done.append(pickle.loads(data) if status == 0 and data else None)
+        if done[0] is None:
+            return None
+        ok, value = done[0]
+        if not ok:
+            raise SiteError(value)
+        return (value,)
 
     return finish
 
@@ -6129,14 +6206,15 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
 
     if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
         # a large content is validated by another process while this one computes the model
-        validated = _validate_aside(c, sources.refs)
+        wait = _aside(lambda: validate_content(c, sources.refs))
+        validated = lambda: validate_content(c, sources.refs) if (done := wait()) is None else done[0]  # noqa: E731
     else:
         problems = validate_content(c, sources.refs)
         if problems:
             raise invalid(problems)
         validated = None
     try:
-        site = Site(c, out_path, config, sources)
+        site = Site(c, out_path, config, sources, aside=validated is not None)
     except BaseException:
         problems = validated() if validated is not None else []
         if problems:  # the model of an invalid content may well fail: say what is invalid
