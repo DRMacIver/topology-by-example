@@ -1,16 +1,30 @@
 problem_id: TBE-OP-1408
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op1408_of_ch"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 30
-notes: >-
-  Under CH adapt Theorem 3.1 of Bardyla, Šupina and Zdomskyy. A family
-  of supports and all finite sets gives a separable metrizable δ-space.
-  Three lower limits suffice, but the clopen coordinate cover has no
-  γ-subcover. This is the negative consistency direction.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op1408_of_ch"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH adapt Theorem 3.1 of Bardyla, Šupina and Zdomskyy. A family
+      of supports and all finite sets gives a separable metrizable δ-space.
+      Three lower limits suffice, but the clopen coordinate cover has no
+      γ-subcover. This is the negative consistency direction.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.op1408_of_borelConjecture"
+    forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+    points: 30
+    notes: >-
+      In the Laver model every separable metrizable space with the liminf property
+      is countable, hence a γ-space.
