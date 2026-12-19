@@ -781,6 +781,7 @@ public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.DoubledBetaNat
+public import TopologyByExample.Spaces.DoubledBoundary
 public import TopologyByExample.Spaces.DoubledBridgePoint
 public import TopologyByExample.Spaces.DoubledZeroLine
 public import TopologyByExample.Spaces.DowVanMillEDDowker
@@ -838,6 +839,7 @@ public import TopologyByExample.Spaces.FenceFanProperties
 public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FilteredTranslates
+public import TopologyByExample.Spaces.FilterBoundary
 public import TopologyByExample.Spaces.FiniteBernsteinPower
 public import TopologyByExample.Spaces.FiniteBooleanPower
 public import TopologyByExample.Spaces.FiniteColour
