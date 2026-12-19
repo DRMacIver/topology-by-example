@@ -567,6 +567,42 @@ dimension 40. The remaining **106,720** cubes still have dimension 41.
 | Union of the original maxima | 11,178,824,913,911,808 | 10,914,571,682,316,288 | 2.36% |
 | Full profiles before operator reductions | 13,387,211,057,995,159,917 | 13,099,481,522,187,679,036 | 2.15% |
 
+## Compact closures and collectionwise Hausdorffness
+
+The [saved cube](cube-efd557876.json) at `efd557876` fixes $T_0$,
+submetacompactness and compact coherence. Suppose it also satisfies
+collectionwise Hausdorffness. Given a closed discrete set $D$, add
+a closed specialisation of $x$ to $D$ and expand the resulting set
+by disjoint open neighbourhoods. The neighbourhood at the added point
+contains $x$ and its closure meets $D$ at most once. Thus every
+relatively compact set has [compact closure](../../content/theorems/t0-submetacompact-cwh-weak-implies-locally-relatively-compact.md).
+
+This rules out weak local compactness and core-compactness in that
+half of the cube. The [retraction onto the closed points](../../content/theorems/t0-submetacompact-cwh-k1-dimension-one-aspherical.md)
+is continuous by testing on compact sets, so the dimension-one
+restrictions on homotopy and homology apply. In particular, when
+the dimension is at most one, the space is aspherical with torsion-free
+fundamental groups and homology. Its first homology must be nontrivial
+since finiteness of fundamental groups is fixed false. In this case
+either finite generation of homology or vanishing Euler characteristic
+forces semilocal simple connectivity.
+
+Consequently the surviving fraction is
+$1/2+(1/2)(1/4)(1/2+(1/2)(1/16)(5/8))=1157/2048$, or
+**1,242,319,290,368** assignments. The [30 implications](compact-closures.txt)
+include an [orbit bound](../../content/theorems/semiregular-abelian-finite-orbits-countable-pi-character-density-bound.md)
+and a [pseudocompactness test](../../content/theorems/connected-limit-point-compact-countable-dispersion-implies-pseudocompact.md)
+using a countable dispersion set.
+
+Of **106,720** maxima, **26,240** lose some assignments and retain
+a 40-dimensional face. None loses half or has an impossible background.
+The other **80,480** are the full list of remaining 41-dimensional cubes.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 10,325,908,833,435,648 | 9,952,376,408,506,368 | 3.62% |
+| Full profiles before operator reductions | 13,099,481,522,187,679,036 | 12,426,981,623,326,740,267 | 5.13% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -587,6 +623,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/path
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/quotient-curves.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/perfect-covers.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-paths.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-closures.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -644,6 +681,10 @@ and baseline fingerprint
 The finite path images comparison uses the 20,057-clause theory
 and baseline fingerprint
 `e39746cee34d9f89e7aab5f8e3dadd2b0c060484834dc3b91f63f3e5e184175b`.
+
+The compact closures comparison uses the 20,087-clause theory
+and baseline fingerprint
+`aff2f39851ebef01f59445ec16fe8d3b2c90f577d242c77beae233e59b94e495`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
