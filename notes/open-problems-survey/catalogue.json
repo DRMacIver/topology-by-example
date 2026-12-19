@@ -52762,7 +52762,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 83,
       "tier": "B",
-      "statement_prose": "For a Tychonoff space X, does C_p(X) have the Reznichenko (weakly Fréchet–Urysohn) property if and only if every open omega-cover of X contains an omega-groupable subcover?",
+      "statement_prose": "For a Tychonoff space X, does C_p(X) have the Reznichenko (weakly Fréchet–Urysohn) property if and only if every open omega-cover admits a subcover partitioned into finite blocks such that each finite subset of X lies in a single member of each sufficiently late block?",
       "standing_assumptions": [
         "Tychonoff spaces"
       ],
@@ -52772,7 +52772,7 @@
       "source_id": "tsaban-2003-selection-milestone",
       "locator": "Problem 16.1",
       "axioms_or_forcing_note": "ZFC C_p-duality question.",
-      "status_notes": "Open in Tsaban (2003). Formalization corrected on 2026-12-11 (issue #46). The Reznichenko condition applies to points outside the set.",
+      "status_notes": "Open in Tsaban (2003). The Reznichenko condition applies to points outside the set (issue #46, 2026-12-11). Corrected groupability on 2026-12-19. Problem 16.1 uses Ωᵍᵖ. The general display in section 10 uses block unions. For Sakai's question we follow the explicit single-member definition of omega-groupability in Simon and Tsaban (arXiv:math/0606270, before Theorem 19). The earlier formulation only required coverage by the union of one block.",
       "rank": 1773,
       "id": "TBE-OP-1773"
     },

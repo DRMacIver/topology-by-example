@@ -3420,6 +3420,38 @@
     {
       "pattern": "1000010000001001110000000001111",
       "recipe": "arcless-frame"
+    },
+    {
+      "pattern": "1000010000011010001000000000000",
+      "recipe": "dispersion-double(erdos-star)"
+    },
+    {
+      "pattern": "1000010000011010001000000000011",
+      "recipe": "dispersion-double(countable-dimensional-erdos-star)"
+    },
+    {
+      "pattern": "1000010000011010001000000000111",
+      "recipe": "dispersion-double(finite-erdos-star)"
+    },
+    {
+      "pattern": "1000010000011010001000000001111",
+      "recipe": "dispersion-double(complete-erdos-dispersion-space)"
+    },
+    {
+      "pattern": "1000010000011010001000001000000",
+      "recipe": "dispersion-double(marker-tree-rsw-rigid)"
+    },
+    {
+      "pattern": "1000010000011010001000001000011",
+      "recipe": "dispersion-double(marker-tree-sum-rigid)"
+    },
+    {
+      "pattern": "1000010000011010001000001000111",
+      "recipe": "dispersion-double(marker-tree-cut-rigid)"
+    },
+    {
+      "pattern": "1000010000011010001000001001111",
+      "recipe": "dispersion-double(marker-tree-nat-rigid)"
     }
   ]
 }
