@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1473
+resolution: proved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.TkachukCpOpenProblems.zeroDimCpBoolSequentialImpliesFrechet"
+points: 60
+notes: >-
+  If every decreasing sequence of clopens has open intersection, use a countable
+  discrete quotient. Otherwise sequentiality yields clopen selections for each
+  finite part of a countable tree of subsequences. A branch covering the domain
+  gives a convergent diagonal, so the sequential closure of every set is closed.
