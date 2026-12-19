@@ -715,6 +715,7 @@ public import TopologyByExample.Spaces.FuzzySlalom
 public import TopologyByExample.Spaces.FuzzyTower
 public import TopologyByExample.Spaces.Gao
 public import TopologyByExample.Spaces.GapGrid
+public import TopologyByExample.Spaces.GapWedge
 public import TopologyByExample.Spaces.GatedAmbient
 public import TopologyByExample.Spaces.GatedBeta
 public import TopologyByExample.Spaces.GatedBetaFan
@@ -982,11 +983,14 @@ public import TopologyByExample.Theorems.CompactPieceSelection
 public import TopologyByExample.Theorems.NetworkGDelta
 public import TopologyByExample.Theorems.CountableCozero
 public import TopologyByExample.Theorems.LocalWeight
+public import TopologyByExample.Theorems.FilterTightness
 public import TopologyByExample.Theorems.FilteredOrbits
 public import TopologyByExample.Theorems.NetworkCoherence
 public import TopologyByExample.Theorems.PPointStars
 public import TopologyByExample.Theorems.NormalCovers
 public import TopologyByExample.Theorems.LocalGDelta
+public import TopologyByExample.Theorems.CoherentGap
+public import TopologyByExample.Theorems.CoherentGapWedge
 public import TopologyByExample.Theorems.CoherentKThree
 public import TopologyByExample.Theorems.DiagonalExtent
 public import TopologyByExample.Theorems.ChoquetSobriety
@@ -1061,6 +1065,10 @@ public import TopologyByExample.Theorems.DispersionCosetsIff
 public import TopologyByExample.Theorems.DispersionCosetsProduct
 public import TopologyByExample.Theorems.DispersionCosetsSection
 public import TopologyByExample.Theorems.FiniteGraphProfile
+public import TopologyByExample.Theorems.GapObstruction
+public import TopologyByExample.Theorems.GapProfiles
+public import TopologyByExample.Theorems.GapRecovery
+public import TopologyByExample.Theorems.GapSeparable
 public import TopologyByExample.Theorems.GraphApproxCollision
 public import TopologyByExample.Theorems.GraphApproxCompact
 public import TopologyByExample.Theorems.GraphApproxCompression

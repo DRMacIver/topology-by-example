@@ -23,7 +23,7 @@ Written by OpenAI Codex (GPT-6) under the direction of Evgenii Pavlov.
 
 open Set
 
-namespace TopologyByExample.OpenProblems.Resolved.FrechetGap
+namespace TopologyByExample.FrechetGap
 
 open OmegaOne
 
@@ -93,4 +93,4 @@ theorem gap (S T : Set D) (hs : ∀ a, (B a ∩ S).Finite) (ht : ∀ a, (A a ∩
     exact fun he ↦ hi (mem_iUnion.mpr ⟨coherentSeq a i, he⟩)
   exact not_countable_univ (α := OmegaOne) (by simpa using hp.union hf.countable)
 
-end TopologyByExample.OpenProblems.Resolved.FrechetGap
+end TopologyByExample.FrechetGap
