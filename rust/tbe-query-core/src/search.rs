@@ -105,6 +105,8 @@ impl Deadline {
     }
 }
 
+type VarHints = (Vec<u64>, Vec<u64>, Vec<RelHint>, Option<String>, Vec<String>);
+
 /// Extract required positive/negative property bitmasks, relational hints, family hint,
 /// and referenced cardinal functions for variable `var` from the quantifier-free core of `body`.
 /// Uses fast bitset fixed-point propagation over `kb.compiled_implications` (~15µs, zero SAT allocation!).
@@ -113,7 +115,16 @@ pub fn extract_var_hints(
     var: &str,
     body: &Formula,
     kb: &KbIndex,
-) -> (Vec<u64>, Vec<u64>, Vec<RelHint>, Option<String>, Vec<String>) {
+) -> VarHints {
+    var_hints_with_consistency(env, var, body, kb).0
+}
+
+fn var_hints_with_consistency(
+    env: &DpllEnv,
+    var: &str,
+    body: &Formula,
+    kb: &KbIndex,
+) -> (VarHints, bool) {
     let mut rel_hints = Vec::new();
     let mut family_hint = None;
     let mut card_funcs = Vec::new();
@@ -126,7 +137,7 @@ pub fn extract_var_hints(
 
     // Fast bitset fixed-point propagation via trigger index `kb.imp_by_falsified_lit` (~2µs).
     let mut dummy_conds = 0u64;
-    let _ = crate::research::propagate_single_space_bits(
+    let consistent = crate::research::propagate_single_space_bits(
         kb,
         &mut pos,
         &mut neg,
@@ -134,7 +145,7 @@ pub fn extract_var_hints(
         &env.axioms,
     );
 
-    (pos, neg, rel_hints, family_hint, card_funcs)
+    ((pos, neg, rel_hints, family_hint, card_funcs), consistent)
 }
 
 #[derive(Debug, Clone)]
@@ -636,11 +647,12 @@ pub fn generate_space_candidates(
     allowed_named_spaces: Option<&HashSet<String>>,
 ) -> Result<Vec<SpaceExpr>, String> {
     deadline.check()?;
-    let (req_pos, req_neg, rel_hints, family_hint, card_funcs) =
-        extract_var_hints(env, var, body, kb);
-    // If bitset propagation already found `P(var) ∧ ¬P(var)` in the active axiom theory,
-    // no space can satisfy `body`; return immediately before scanning spaces or constructions.
-    if (0..kb.prop_words).any(|w| (req_pos[w] & req_neg[w]) != 0) {
+    let ((req_pos, req_neg, rel_hints, family_hint, card_funcs), consistent) =
+        var_hints_with_consistency(env, var, body, kb);
+    // A falsified clause stops propagation before the two masks overlap. This
+    // often rules out x = y in a two-space search, even when x and y separately
+    // have witnesses. Skip construction search only for this set of requirements.
+    if !consistent {
         return Ok(Vec::new());
     }
     let mut card_sep_pairs = Vec::new();
