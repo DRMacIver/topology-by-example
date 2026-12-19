@@ -662,3 +662,14 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
         }
     }
 }
+
+#[test]
+fn compactness_refutation_imports_the_instance_module() {
+    let query = "exists(x, compact(x) & ~locally-relatively-compact(x))";
+    let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    let QueryResult::No { proof, .. } = result else {
+        panic!("Expected a refutation of {query}");
+    };
+    assert!(proof.lean.contains("import TopologyByExample.Theorems.CompactnessVariants"));
+    verify_lean(&proof.lean, query);
+}

@@ -147,6 +147,8 @@ uv run tools/check_solution_points.py --base origin/main
 uv run tools/check_no_wip_imports.py
 
 # 3. Rust query-engine tests (when rust/ or query engine files changed)
+# Refresh the catalogue used by the Rust integration tests after merging content.
+uv run python -m topology_by_example.query --compile-kb work/query_kb.json
 cargo test --manifest-path rust/Cargo.toml -p tbe-query-core
 
 # 4. Journal and monograph validation (when journal/ or monographs/ files changed)
