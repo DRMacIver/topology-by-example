@@ -479,6 +479,7 @@ public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.CofiniteOrigins
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CofiniteSuspension
@@ -1637,6 +1638,7 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.AttachedLineArcs
 public import TopologyByExample.Theorems.AttachedLineInjective
 public import TopologyByExample.Theorems.AttachedLineLocal
+public import TopologyByExample.Theorems.AttachedLinePaths
 public import TopologyByExample.Theorems.AveragedCones
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
