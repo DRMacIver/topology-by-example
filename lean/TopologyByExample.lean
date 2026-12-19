@@ -2914,6 +2914,7 @@ public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SmallPBases
 public import TopologyByExample.Theorems.SmallPropertySets
 public import TopologyByExample.Theorems.SmallSetTopology
+public import TopologyByExample.Theorems.SmallWeightPseudo
 public import TopologyByExample.Theorems.SolenoidProducts
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
 public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
