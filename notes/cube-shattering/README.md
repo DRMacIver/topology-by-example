@@ -1604,6 +1604,33 @@ $G_\delta$ containing a point is connected. Applying this in the
 complement of a [countable dispersion set](../../content/theorems/hereditarily-lindelof-countable-dispersion-continuum.md)
 bounds the cardinality of the whole space by the continuum.
 
+## Pytkeev selections, point-countable covers and small bases
+
+At `d0ae0289b` the [eight implications](pytkeev-and-covers.txt) cut
+5,760 of the 11,520 maximum cubes. All these cuts come from
+[thinning finite selections in a Pytkeev space](../../content/theorems/pytkeev-countable-fan-tightness-strong.md).
+Each affected cube, including the [saved cube](cube-d0ae0289b.json),
+loses one quarter of its assignments and has largest surviving faces
+of dimension 41. The other 5,760 cubes keep the maximum dimension at 42.
+Counting overlaps once, 1,502,894,956,216,320 of the original
+1,690,756,825,743,360 assignments in maximum cubes survive. The union
+of the intact maxima has size 1,127,171,217,162,240.
+
+The other seven implications came from the next dimension. To measure
+them, add the compact sequence tests at `5e01a9f93`, the groupable
+cover and arc results at `73b8e9be9` and the light factorisation results
+at `59a4cd9e5` to the same starting theory. On this combined theory
+the eight implications cut 52,280 of 153,880 dimension-41 cubes.
+The Pytkeev implication reaches 46,440. The remaining implications
+use [networks from exterior samples](../../content/theorems/meta-lindelof-exterior-network.md),
+[bounds on point-countable stars](../../content/theorems/gdelta-countable-order-below-measurable.md)
+and [shrinking neighbourhoods modulo Noetherian subspaces](../../content/theorems/hereditarily-paracompact-shrinking.md).
+No fixed background alone is excluded.
+
+Of the 10,634,025,492,283,392 assignments in this second union,
+9,712,439,327,195,136 survive. The 101,600 intact maximum cubes
+cover 7,371,143,132,479,488 assignments.
+
 ## Cellularity and irreducible sets
 
 From `937f09073`, [eight implications](cellularity-and-irreducible-sets.txt)
@@ -2096,6 +2123,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/alph
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-orbit-bounds.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-coherence-games.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-f-space-tests.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/pytkeev-and-covers.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbit-minima-and-w-spaces.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-selectors.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-trace-extensions.txt --census
