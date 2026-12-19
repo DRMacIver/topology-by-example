@@ -2,6 +2,7 @@
 
 mod kernels;
 mod site;
+mod theory;
 
 use pyo3::exceptions::{PyTimeoutError, PyValueError};
 use pyo3::prelude::*;
@@ -297,6 +298,8 @@ impl PyEngine {
 fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyEngine>()?;
     m.add_class::<kernels::PyClauseSet>()?;
+    m.add_class::<theory::PyTheoryTable>()?;
+    m.add_class::<theory::PyGrounding>()?;
     m.add_function(wrap_pyfunction!(kernels::scan_html, m)?)?;
     m.add_class::<kernels::PyLeanHighlighter>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;

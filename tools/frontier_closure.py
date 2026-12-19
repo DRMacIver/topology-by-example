@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Collection
 from datetime import date
 import hashlib
 import json
@@ -163,8 +164,11 @@ def compile_engine(
     return bin_path
 
 
-def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
-    """Export compiled base spaces and operator programs to ``closure_data.bin`` and ``meta.json``."""
+def export_closure_data(content: Content, out_dir: Path, *,
+                        operators: Collection[str] | None = None) -> tuple[Path, Path]:
+    """Export compiled base spaces and operator programs to ``closure_data.bin`` and ``meta.json``.
+
+    ``operators`` restricts the export to those operator ids (a test checks the engine on a few)."""
     t0 = time.perf_counter()
     out_dir.mkdir(parents=True, exist_ok=True)
     cl0 = closure(content, max_depth=0)
@@ -180,7 +184,8 @@ def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
     cond_idx = {cid: i for i, cid in enumerate(conds)}
 
     ops = sorted(
-        (o for o in content.operators.values() if not o.stub and o.arity in (1, 2)),
+        (o for o in content.operators.values() if not o.stub and o.arity in (1, 2)
+         and (operators is None or o.id in operators)),
         key=lambda o: o.id,
     )
 

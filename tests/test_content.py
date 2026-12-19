@@ -1464,5 +1464,3 @@ def test_views_that_share_derived_caches_share_grounded_clauses(toy):
     row = space_row(toy, "s011")
     assert space_row(view, "s011") is row
     assert view._combine_cache is toy._combine_cache and toy._combine_cache
-    entries = list(toy._combine_cache.values())
-    assert all(cl in toy._combine_pool for entry in entries for cl in entry[0])

@@ -961,6 +961,13 @@ class Content:
     #: cache of characterisation theorem ids grouped by space id
     _char_by_space: dict | None = field(default=None, init=False, repr=False, compare=False)
 
+    def __getstate__(self) -> dict:
+        """Pickled without the grounded clauses (Rust objects, rebuilt on demand)."""
+        state = dict(self.__dict__)
+        state["_combine_cache"] = {}
+        state["_combine_pool"] = {}
+        return state
+
     @property
     def main_properties(self) -> dict[str, Property]:
         """The main properties (the grid's columns), in content order."""
@@ -3045,9 +3052,21 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         len(c.theorems), len(c.properties), axioms, operator, tuple(arg_roles),
         est_r_key, est_args_key, induced, excluded,
     )
-    native = NATIVE_PROPAGATION
-    if not native:
-        cache_key += ("python",)
+    if NATIVE_PROPAGATION:
+        entry = c._combine_cache.get(cache_key)
+        if entry is None:
+            table, prop_index = _theory_table(c, induced)
+            roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
+            role_index = {r: i for i, r in enumerate(roles)}
+            established = [
+                None if (est := est_by_role.get(r)) is None else {cid: STATUS_RANK[st] for cid, st in est.items()}
+                for r in roles
+            ]
+            grounding = table.ground(list(axioms), operator, [role_index[r] for r in arg_roles], established,
+                                     induced, _COPY_SUFFIX_RE.sub("", subject))
+            entry = c._combine_cache[cache_key] = (grounding, roles, role_index, prop_index)
+        return _combine_native(subject, facts, subj_of, *entry)
+    cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
     if entry is None:
         theorems = c.implications(axioms)
@@ -3061,16 +3080,8 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         intern = c._combine_pool.setdefault
         clauses = [intern(cl, cl) for cl in clauses]
         deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
-        if native:
-            roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
-            entry = (clauses, roles, *_native_clause_set(clauses, roles, frozenset(c.secondary_properties),
-                                                         c.property_order, deferred))
-        else:
-            entry = (clauses, *_python_clause_set(c, clauses, deferred))
+        entry = (clauses, *_python_clause_set(c, clauses, deferred))
         c._combine_cache[cache_key] = entry
-    if native:
-        clauses, roles, cs, keys, key_index = entry
-        return _combine_native(subject, facts, subj_of, clauses, roles, cs, keys, key_index)
     clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
     known, problems = _unit_propagate(
         facts, clauses, occurs, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
@@ -3087,10 +3098,11 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     return row
 
 
-#: Whether :func:`_combine` propagates with the Rust kernel (``_query.ClauseSet``) rather than
-#: :func:`_unit_propagate` and :func:`_preferred_derivations`, its reference implementation. The
-#: two give the same rows (``tests/test_native_propagation.py`` compares them on the real content).
-NATIVE_PROPAGATION = hasattr(_query, "ClauseSet")
+#: Whether :func:`_combine` grounds the theorems and propagates with the Rust kernel
+#: (``_query.TheoryTable``) rather than :func:`_implication_ground_with_est`,
+#: :func:`_transfer_ground_with_est`, :func:`_unit_propagate` and :func:`_preferred_derivations`,
+#: its reference implementation. The two give the same rows (``tests/test_native_propagation.py``).
+NATIVE_PROPAGATION = hasattr(_query, "TheoryTable")
 
 
 def _python_clause_set(c: Content, clauses: list[GroundClause], deferred: frozenset[str]) -> tuple:
@@ -3116,81 +3128,84 @@ def _python_clause_set(c: Content, clauses: list[GroundClause], deferred: frozen
     return occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
 
 
-def _native_clause_set(clauses: Sequence[GroundClause], roles: Sequence[str], secondary: frozenset[str],
-                       property_order: Sequence[str], deferred: frozenset[str]) -> tuple:
-    """``(clause set, keys, key index)``: the clauses numbered for the Rust kernel, whose keys are
-    the (role, property) pairs they mention, in order of first mention."""
+def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
+    """``(table, property index)``: the theorems of the content numbered for the Rust kernel
+    (``_query.TheoryTable``), kept in ``c._combine_cache``; with ``induced``, the table also has
+    the implications the characterisations induce (:func:`induced_clauses`)."""
     if len(STATUSES) != 3:
         raise AssertionError("the propagation kernel assumes three statuses")
-    key_index: dict[tuple[str, str], int] = {}
-    lit_key: list[int] = []
-    lit_val: list[bool] = []
-    clause_start = [0]
-    for _, _, lits in clauses:
-        for s, p, v in lits:
-            k = (s, p)
-            i = key_index.get(k)
-            if i is None:
-                i = key_index[k] = len(key_index)
-            lit_key.append(i)
-            lit_val.append(v)
-        clause_start.append(len(lit_key))
-    keys = list(key_index)
-    position = {p: i for i, p in enumerate(property_order)}
-    n_pos = len(position)
-    prop_rank = {p: i for i, p in enumerate(sorted({p for _, p in keys}))}
-    tid_rank = {t: i for i, t in enumerate(sorted({cl[0] for cl in clauses}))}
-    role_index = {r: i for i, r in enumerate(roles)}
-    cs = _query.ClauseSet(
-        len(keys),
-        [p in secondary for _, p in keys],
-        [position.get(p, n_pos) for _, p in keys],
-        [prop_rank[p] for _, p in keys],
-        [role_index[s] for s, _ in keys],
-        clause_start,
-        lit_key,
-        lit_val,
-        [STATUS_RANK.get(cl[1], -1) for cl in clauses],
-        [tid_rank[cl[0]] for cl in clauses],
-        [cl[0] in deferred for cl in clauses],
-        bool(deferred),
-    )
-    return cs, keys, key_index
+    key = ("table", len(c.theorems), len(c.properties))
+    entry = c._combine_cache.get(key)
+    if entry is None:
+        prop_index = {p: i for i, p in enumerate(c.properties)}
+        index = prop_index.setdefault  # a theorem of an invalid content may name an unknown property
+
+        def lits(clause: Iterable[Literal]) -> list[tuple[int, bool]]:
+            return [(index(p, len(prop_index)), v) for p, v in clause]
+
+        implications, transfers = [], []
+        for t in c.theorems.values():
+            if t.kind == "implication":
+                implications.append((t.id, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
+                                     lits(t.implication_clause())))
+            elif t.kind == "transfer":
+                transfers.append((
+                    t.id, t.operator, list(t.axioms), STATUS_RANK.get(t.status, -1), list(t.conditions),
+                    [(bool(t.clause_conditions(cl)),
+                      [(0 if role == "result" else int(role[3:]), index(p, len(prop_index)), v)
+                       for role, p, v in cl])
+                     for cl in t.clauses],
+                ))
+        secondary = c.secondary_properties
+        position = {p: i for i, p in enumerate(c.property_order)}
+        table = _query.TheoryTable(
+            list(prop_index), [p in secondary for p in prop_index],
+            [position.get(p, len(position)) for p in prop_index], implications, transfers,
+            [t.id for t in c.theorems.values() if t.kind == "characterisation"],
+        )
+        entry = c._combine_cache[key] = [table, prop_index, None]
+    table, prop_index, has_induced = entry
+    if induced:
+        clauses = induced_clauses(c)  # (derives rows without the induced implications)
+        if has_induced is not clauses:
+            index = prop_index.get
+            table.set_induced([
+                (x.theorem.id, list(x.theorem.axioms), STATUS_RANK.get(x.theorem.status, -1),
+                 list(x.theorem.conditions), [(index(p), v) for p, v in x.theorem.implication_clause()],
+                 list(x.spaces))
+                for x in clauses
+            ])
+            entry[2] = clauses
+    return table, prop_index
 
 
 def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], subj_of: Mapping[str, str],
-                    clauses: list[GroundClause], roles: tuple[str, ...], cs: Any,
-                    keys: list[tuple[str, str]], key_index: Mapping[tuple[str, str], int]) -> Row:
+                    grounding: Any, roles: tuple[str, ...], role_index: Mapping[str, int],
+                    prop_index: Mapping[str, int]) -> Row:
     """The row :func:`_combine` derives, by the Rust kernel (same values, derivations and order)."""
-    fact_keys: list[int] = []
+    fact_roles: list[int] = []
+    fact_props: list[int] = []
     fact_vals: list[bool] = []
     fact_status: list[int] = []
     row = Row(subject)
     derivations = row.derivations
-    for k, d in facts.items():
-        i = key_index.get(k)
-        if i is not None:
-            fact_keys.append(i)
+    rank = STATUS_RANK.get
+    for (s, p), d in facts.items():
+        ri = role_index.get(s)
+        pi = prop_index.get(p)
+        if ri is not None and pi is not None:
+            fact_roles.append(ri)
+            fact_props.append(pi)
             fact_vals.append(d.value)
-            fact_status.append(STATUS_RANK.get(d.status, -1))
-        if k[0] == "_r":
-            derivations[k[1]] = d
-    names = [subj_of[r] for r in roles]
-    rank = {n: i for i, n in enumerate(sorted(names))}
-    derived, violations = cs.propagate(fact_keys, fact_vals, fact_status, [rank[n] for n in names])
-    for ki, v, st, j in derived:
-        s, p = keys[ki]
-        if s != "_r":
-            continue
-        tid, _, lits = clauses[j]
-        derivations[p] = Derivation(
-            v, STATUSES[st], tid,
-            tuple((subj_of[a], b, not w) for a, b, w in lits if a != s or b != p or w != v),
-        )
+            fact_status.append(rank(d.status, -1))
+        if s == "_r":
+            derivations[p] = d
+    derived, violations = grounding.row([subj_of[r] for r in roles], fact_roles, fact_props, fact_vals,
+                                        fact_status, Derivation, STATUSES)
+    derivations.update(derived)
     problems: list[str] = []
-    for j in violations:
-        tid, _, lits = clauses[j]
-        msg = f"{tid} is violated by " + ", ".join(f"{subj_of[a]}:{literal_str((b, not w))}" for a, b, w in lits)
+    for tid, lits in violations:
+        msg = f"{tid} is violated by " + ", ".join(f"{a}:{literal_str((b, not w))}" for a, b, w in lits)
         if msg not in problems:
             problems.append(msg)
     row.contradictions = problems

@@ -8,3 +8,4 @@ pub mod leanhl;
 pub mod leanscan;
 pub mod md;
 pub mod propagate;
+pub mod theory;

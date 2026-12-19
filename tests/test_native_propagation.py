@@ -1,6 +1,8 @@
-"""The Rust propagation kernel (``_query.ClauseSet``) against its Python reference implementation
-(``content._unit_propagate`` and ``content._preferred_derivations``): the same derived values, in
-the same order, with the same derivations, and the same violations."""
+"""The Rust propagation kernel (``_query.ClauseSet``, and ``_query.TheoryTable`` that grounds the
+theorems for it) against its Python reference implementation (``content._unit_propagate`` and
+``content._preferred_derivations``, on the clauses of ``content._implication_ground_with_est`` and
+``content._transfer_ground_with_est``): the same derived values, in the same order, with the same
+derivations, and the same violations."""
 
 from __future__ import annotations
 
@@ -9,12 +11,12 @@ from pathlib import Path
 
 import pytest
 
+from topology_by_example import _query
 from topology_by_example import content as content_mod
 from topology_by_example.content import (
     CONTENT_DIR,
     STATUSES,
     Derivation,
-    _native_clause_set,
     _occurrences,
     _preferred_derivations,
     _unit_propagate,
@@ -25,6 +27,46 @@ from topology_by_example.content import (
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "content"
+
+
+def _native_clause_set(clauses: Sequence[GroundClause], roles: Sequence[str], secondary: frozenset[str],
+                       property_order: Sequence[str], deferred: frozenset[str]) -> tuple:
+    """``(clause set, keys, key index)``: the clauses numbered for the Rust kernel, whose keys are
+    the (role, property) pairs they mention, in order of first mention."""
+    key_index: dict[tuple[str, str], int] = {}
+    lit_key: list[int] = []
+    lit_val: list[bool] = []
+    clause_start = [0]
+    for _, _, lits in clauses:
+        for s, p, v in lits:
+            k = (s, p)
+            i = key_index.get(k)
+            if i is None:
+                i = key_index[k] = len(key_index)
+            lit_key.append(i)
+            lit_val.append(v)
+        clause_start.append(len(lit_key))
+    keys = list(key_index)
+    position = {p: i for i, p in enumerate(property_order)}
+    n_pos = len(position)
+    prop_rank = {p: i for i, p in enumerate(sorted({p for _, p in keys}))}
+    tid_rank = {t: i for i, t in enumerate(sorted({cl[0] for cl in clauses}))}
+    role_index = {r: i for i, r in enumerate(roles)}
+    cs = _query.ClauseSet(
+        len(keys),
+        [p in secondary for _, p in keys],
+        [position.get(p, n_pos) for _, p in keys],
+        [prop_rank[p] for _, p in keys],
+        [role_index[s] for s, _ in keys],
+        clause_start,
+        lit_key,
+        lit_val,
+        [content_mod.STATUS_RANK.get(cl[1], -1) for cl in clauses],
+        [tid_rank[cl[0]] for cl in clauses],
+        [cl[0] in deferred for cl in clauses],
+        bool(deferred),
+    )
+    return cs, keys, key_index
 
 
 def _reference(facts, clauses, secondary, order, deferred, subj_of):
