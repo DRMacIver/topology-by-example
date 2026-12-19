@@ -7,7 +7,6 @@ properties: [injectively-path-connected, connected, countable-chain-condition, c
 cells:
   - {space: countable-branch-space, property: frechet-urysohn}
   - {space: countable-branch-space, property: sequential}
-  - {space: countable-scott-lattice, property: frechet-urysohn}
   - {space: he-dcpo, property: injectively-path-connected}
   - {space: he-dcpo, property: countable-tightness}
   - {space: he-dcpo, property: frechet-urysohn}
@@ -65,4 +64,4 @@ cells:
 ---
 ## Statement
 
-Which covering, connectedness, injective path connectedness, and convergence properties hold for the $T_1$ core-compact non-locally-compact space, the scale dcpo, He's dcpo, the Hofmann–Lawson space, Chen's dcpo, the countable Scott lattice, and the countable branch space?
+Which covering, connectedness, injective path connectedness, and convergence properties hold for the $T_1$ core-compact non-locally-compact space, the scale dcpo, He's dcpo, the Hofmann–Lawson space, Chen's dcpo and the countable branch space?

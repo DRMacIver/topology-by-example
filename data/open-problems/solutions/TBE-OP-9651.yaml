@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9651
+resolution: proved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactComplementOrdinals.op9651
+points: 10
+notes: >-
+  Give the countable ordinals the compact-complement topology of their
+  order topology. Every nonempty open set misses only countably many
+  points, so every subspace is Lindelöf. Any sequence and its two
+  proposed limits lie in a compact initial segment where the original
+  Hausdorff topology is unchanged. The closed tails of the original
+  order are compact and saturated in the new topology. They form a
+  filtered family of nonempty sets with empty intersection.

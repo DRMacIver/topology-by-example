@@ -34,10 +34,11 @@ namespace TopologyByExample.Alpha
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem amalgamate {f : X → Y} (hf : IsOpenEmbedding f) (h : Space .one X)
+private theorem amalgamate {f : X → Y} (hf : IsOpenEmbedding f) {k : Kind} (h : Space k X)
     (x : X) (s : ℕ → Set Y)
-    (hs : ∀ n, (s n).Countable ∧ (s n).Infinite ∧ Converges (f x) (s n)) :
-    ∃ A ⊆ ⋃ n, s n, A.Countable ∧ A.Infinite ∧ Converges (f x) A ∧ Captures s A .one := by
+    (hs : ∀ n, (s n).Countable ∧ (s n).Infinite ∧ Converges (f x) (s n))
+    (hp : k = .half → Pairwise fun i j ↦ Disjoint (s i) (s j)) :
+    ∃ A ⊆ ⋃ n, s n, A.Countable ∧ A.Infinite ∧ Converges (f x) A ∧ Captures s A k := by
   let t (n : ℕ) := f ⁻¹' s n
   have hd (n) := (hs n).2.2 _ (hf.isOpen_range.mem_nhds (mem_range_self x))
   have ht (n) : (t n).Countable ∧ (t n).Infinite ∧ Converges x (t n) := by
@@ -53,7 +54,7 @@ private theorem amalgamate {f : X → Y} (hf : IsOpenEmbedding f) (h : Space .on
     have he := (hs n).2.2 _ (hf.image_mem_nhds.mpr hU)
     exact (he.preimage hf.injective.injOn).subset fun z hz ↦
       ⟨hz.1, fun he ↦ hz.2 (hf.injective.mem_set_image.mp he)⟩
-  obtain ⟨A, ha, hc, hi, hu, hk⟩ := h.out x t ht (by simp)
+  obtain ⟨A, ha, hc, hi, hu, hk⟩ := h.out x t ht fun he _ _ hij ↦ (hp he hij).preimage f
   refine ⟨f '' A, ?_, hc.image _, hi.image hf.injective.injOn, ?_, ?_⟩
   · rintro _ ⟨z, hz, rfl⟩
     obtain ⟨n, hn⟩ := mem_iUnion.mp (ha hz)
@@ -62,23 +63,35 @@ private theorem amalgamate {f : X → Y} (hf : IsOpenEmbedding f) (h : Space .on
     refine ((hu _ (hf.continuous.continuousAt.preimage_mem_nhds hU)).image f).subset ?_
     rintro _ ⟨⟨z, hz, rfl⟩, hh⟩
     exact ⟨z, ⟨hz, hh⟩, rfl⟩
-  intro n
-  refine (((hk n).image f).union (hd n)).subset fun y hy ↦ ?_
-  by_cases hm : y ∈ range f
-  · obtain ⟨z, rfl⟩ := hm
-    exact Or.inl ⟨z, ⟨hy.1, fun hz ↦ hy.2 (mem_image_of_mem _ hz)⟩, rfl⟩
-  exact Or.inr ⟨hy.1, hm⟩
+  have almost (n) (hn : (t n \ A).Finite) : (s n \ f '' A).Finite := by
+    refine ((hn.image f).union (hd n)).subset fun y hy ↦ ?_
+    by_cases hm : y ∈ range f
+    · obtain ⟨z, rfl⟩ := hm
+      exact Or.inl ⟨z, ⟨hy.1, fun hz ↦ hy.2 (mem_image_of_mem _ hz)⟩, rfl⟩
+    exact Or.inr ⟨hy.1, hm⟩
+  have he (n) : f '' (t n ∩ A) = s n ∩ f '' A := image_preimage_inter f A (s n)
+  cases k <;> simp only [Captures] at hk ⊢
+  · exact fun n ↦ almost n (hk n)
+  · exact hk.mono fun n hn ↦ almost n hn
+  · exact fun n ↦ he n ▸ (hk n).image hf.injective.injOn
+  · simp only [← he]
+    exact hk.mono fun n hn ↦ Set.Infinite.image hf.injective.injOn hn
+  · simp only [← he]
+    exact hk.mono fun n hn ↦ Set.Nonempty.image f hn
 
 /-- The open summand at the limit point suffices for amalgamation. -/
-theorem one_sum_iff : Space .one (X ⊕ Y) ↔ Space .one X ∧ Space .one Y := by
+theorem sum_iff {k : Kind} : Space k (X ⊕ Y) ↔ Space k X ∧ Space k Y := by
   constructor
   · intro h
     exact ⟨of_embedding (IsEmbedding.inl (Y := Y)), of_embedding (IsEmbedding.inr (X := X))⟩
   rintro ⟨hx, hy⟩
   constructor
-  rintro (x | y) s hs _
-  · exact amalgamate .inl hx x s hs
-  exact amalgamate .inr hy y s hs
+  rintro (x | y) s hs hp
+  · exact amalgamate .inl hx x s hs hp
+  exact amalgamate .inr hy y s hs hp
+
+/-- The first selection property on a sum. -/
+theorem one_sum_iff : Space .one (X ⊕ Y) ↔ Space .one X ∧ Space .one Y := sum_iff
 
 /-- At the new point every set converges, so the entire union works. -/
 theorem one_openExtension_iff : Space .one (OpenExtension X) ↔ Space .one X := by
@@ -89,7 +102,7 @@ theorem one_openExtension_iff : Space .one (OpenExtension X) ↔ Space .one X :=
   constructor
   intro x s hs _
   cases x with
-  | coe x => exact amalgamate OpenExtension.isOpenEmbedding_some h x s hs
+  | coe x => exact amalgamate OpenExtension.isOpenEmbedding_some h x s hs (by simp)
   | point =>
     refine ⟨_, Subset.rfl, countable_iUnion (fun n ↦ (hs n).1),
       (hs 0).2.1.mono (subset_iUnion s 0), ?_, fun n ↦ ?_⟩

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11221
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.BranchedLine.op11221"
+points: 10
+notes: >-
+  Glue two real lines along the common positive open ray. Each chart
+  is open and the overlap is regular open in both, so bounded open
+  intervals in either chart give a basis of regular open arc-connected
+  sets. The two compact saturated unit intervals meet in a half-open
+  interval, which is not compact.

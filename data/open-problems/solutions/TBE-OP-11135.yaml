@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11135
+resolution: disproved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactClopenClasses.op11135
+points: 10
+notes: >-
+  Group points by membership in clopen sets. Every subset of one class is
+  compact by a locally finite refinement on an open subspace. On a compact
+  set each class is relatively open, since otherwise a locally finite
+  refinement off that class produces a sequence eventually in every
+  clopen neighbourhood of the class, while extremal disconnectedness
+  separates its even and odd terms by a clopen. Thus a compact set meets
+  only finitely many classes and every subset of it is compact.

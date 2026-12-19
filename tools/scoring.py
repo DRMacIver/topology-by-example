@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -43,6 +44,7 @@ from topology_by_example.scoring import (
     save_bounds_history,
     save_catalogue_bounties,
     score_award_interval,
+    unclaimed_bounds_steps,
     validate_bounties,
 )
 
@@ -101,6 +103,12 @@ def cmd_check(args: argparse.Namespace) -> int:
         f"{sum(b.remaining_points for b in open_b):,} pts pool), "
         f"{len(row_awards)} row award(s)."
     )
+    missing = unclaimed_bounds_steps(snaps, row_awards)
+    if missing:
+        prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "Warning: "
+        print(f"{prefix}Unclaimed bounds gains. Check who contributed before recording credit in data/row-awards/.")
+        for base, head, report in missing:
+            print(f"  {base} -> {head}: {report.effective_delta_bits:.6f} bits ({report.points:,} points)")
     return 0
 
 

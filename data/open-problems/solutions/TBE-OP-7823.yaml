@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7823
+resolution: proved
+date: "2026-12-18"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.projectionHedgehog
+notes: >-
+  Use the locally arc connected hedgehog with countably many exceptional arms.
+  A set accumulating at the hub either approaches along one arm or meets
+  uncountably many arms. In the second case, points on distinct arms indexed
+  by the countable ordinals converge to the hub. Uncountable tightness
+  rules out sequentiality.
+points: 10

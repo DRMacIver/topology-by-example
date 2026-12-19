@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11214
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.HighArcs.op11214"
+points: 10
+notes: >-
+  Append a countable finite-support tail to a product of real lines. A nonempty
+  open set is product-open in the subspace and contains all points with a
+  nonzero tail coordinate sufficiently far out. Any two such sets meet, and
+  interpolation with a bump in a fresh coordinate joins any two of their points
+  by an embedded arc. The product has more than 2^c points, so this T1 space has
+  weight greater than c. Hyperconnectedness implies extremal disconnectedness.

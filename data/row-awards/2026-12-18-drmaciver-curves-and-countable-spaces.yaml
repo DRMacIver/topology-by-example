@@ -1,0 +1,18 @@
+id: 2026-12-18-drmaciver-curves-and-countable-spaces
+date: "2026-12-18"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-2113-c10162590
+head_snapshot: 2026-12-18-2239-ff7ade376
+delta_bits_mature: 0.124588
+delta_bits_cooldown: 0.0
+points: 373
+pr: 1031
+commit: ff7ade376
+notes: >-
+  Countable examples, covering and separation results, recognition of
+  curves, and homotopy and cardinality bounds via the Kolmogorov quotient,
+  through the integration in #1031.

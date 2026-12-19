@@ -216,6 +216,37 @@ theorem isGδ_trivial_fibres [T3Space X] (oca : SetTheory.OCA) {f : X → Y}
   exact IsGδ.biInter hs fun i _ ↦
     (overlaps_closed hf (ha i) (hb i) (hc i)).isOpen_compl.isGδ
 
+/-- To meet every nontrivial fibre by countably many sets satisfying a property,
+it suffices to meet the fibres over each closed patch overlap by one such set. -/
+theorem countable_family_meeting_fibres [T3Space X] (oca : SetTheory.OCA) {f : X → Y}
+    (hf : IsClosedMap f) (hp : ∀ y, IsPreconnected (f ⁻¹' {y})) {P : Set X → Prop}
+    (patch : ∀ A B : Set X, IsClosed A → IsClosed B → Disjoint A B →
+      ∃ K : Set X, P K ∧ f '' A ∩ f '' B ⊆ f '' K) :
+    ∃ 𝒦 : Set (Set X), 𝒦.Countable ∧ (∀ K ∈ 𝒦, P K) ∧
+      ∀ y, (f ⁻¹' {y}).Nontrivial → ∃ K ∈ 𝒦, (K ∩ f ⁻¹' {y}).Nonempty := by
+  let E := {y | (f ⁻¹' {y}).Nontrivial}
+  choose A B C ha hb hc a b c ab ac bc using
+    fun i : E ↦ three_patches (hp i.val) i.property
+  obtain ⟨S, hs, he⟩ := countable_overlap_cover oca hf A B C ha hb hc a b c
+  choose L pl hl using fun i ↦ patch _ _ (ha i) (hb i) (ab i)
+  choose M pm hm using fun i ↦ patch _ _ (ha i) (hc i) (ac i)
+  choose N pn hn using fun i ↦ patch _ _ (hb i) (hc i) (bc i)
+  refine ⟨L '' S ∪ M '' S ∪ N '' S,
+    ((hs.image L).union (hs.image M)).union (hs.image N), ?_, ?_⟩
+  · rintro _ ((⟨i, -, rfl⟩ | ⟨i, -, rfl⟩) | ⟨i, -, rfl⟩)
+    · exact pl i
+    · exact pm i
+    · exact pn i
+  intro y hy
+  obtain ⟨i, hi, h⟩ := mem_iUnion₂.mp (he hy)
+  rcases h with (h | h) | h
+  · obtain ⟨x, hx, e⟩ := hl i h
+    exact ⟨L i, Or.inl (Or.inl (mem_image_of_mem _ hi)), x, hx, e⟩
+  · obtain ⟨x, hx, e⟩ := hm i h
+    exact ⟨M i, Or.inl (Or.inr (mem_image_of_mem _ hi)), x, hx, e⟩
+  · obtain ⟨x, hx, e⟩ := hn i h
+    exact ⟨N i, Or.inr (mem_image_of_mem _ hi), x, hx, e⟩
+
 /-- If over each point of a set one can find three patches as above, but each triple's
 overlap meets the set in only countably many points, the set itself is countable. -/
 theorem countable_of_countable_overlaps (oca : SetTheory.OCA) {f : X → Y}
