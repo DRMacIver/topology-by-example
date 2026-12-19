@@ -145,6 +145,40 @@ sparse:
     axioms: [vidnyanszky-coanalytic-induction]
   - recipe: nonbaire-lipham-cone(sum(two-limit-sequence, cantor-cube-omega-one))
     axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-arens-port-product(alexandroff-duplicate-cantor)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-arens-port-product(sum(alexandroff-duplicate-cantor, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-arens-port-product(sum(alexandroff-duplicate-cantor, two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-arens-port-product(sum(alexandroff-duplicate-cantor, sum(cantor-cube-omega-one, two-limit-sequence)))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(suslin-double-arrow, one-point-space))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(alexandroff-duplicate-cantor)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(alexandroff-duplicate-cantor, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(alexandroff-duplicate-cantor, two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(alexandroff-duplicate-cantor, sum(cantor-cube-omega-one, two-limit-sequence)))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-arens-port-product(alexandroff-duplicate-cantor)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-arens-port-product(sum(alexandroff-duplicate-cantor, two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(sum(suslin-double-arrow, one-point-space))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(alexandroff-duplicate-cantor)
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(sum(alexandroff-duplicate-cantor, cantor-cube-omega-one))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(sum(alexandroff-duplicate-cantor, two-limit-sequence))
+    axioms: [vidnyanszky-coanalytic-induction]
+  - recipe: polish-lipham-port-product(sum(suslin-double-arrow, discrete-naturals))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
+  - recipe: sheet-lipham-port-product(sum(suslin-double-arrow, discrete-naturals))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
 ---
 This work-in-progress collection investigates nineteen properties of **Lipham spaces** —
 [nondegenerate](../properties/nondegenerate.md), [T₁](../properties/t1.md),
@@ -179,6 +213,8 @@ Lindelöf and Baire. It has a countable dispersion set and is neither $\sigma$-c
 nor locally connected. This leaves three possibilities for its symmetry properties.
 
 Every [separable](../properties/separable.md) [countable dense homogeneous](../properties/countable-dense-homogeneous.md) space has [open homeomorphism orbits](../theorems/separable-cdh-implies-open-orbits.md), and a [connected space with open orbits is homogeneous](../theorems/open-orbits-connected-implies-homogeneous.md). So a separable countable dense homogeneous Lipham space is homogeneous. In fact, since [a biconnected space cannot be a cut-point space](../theorems/biconnected-implies-not-cut-point-space.md), it is [strongly $2$-homogeneous](../theorems/connected-separable-cdh-not-cut-point-space-implies-strongly-2-homogeneous.md).
+If it is also first countable and Hausdorff, it is
+[regular](../theorems/first-countable-separable-t2-cdh-implies-regular.md).
 
 ## Examples in ZFC
 
@@ -343,19 +379,65 @@ the [scattered plane with a line collapsed](../spaces/scattered-plane-line-quoti
 and [Todorčević's strong S-space](../spaces/todorcevic-strong-s-space/index.md)
 also use the continuum hypothesis.
 
+### Nonseparable Lindelöf examples
+
+Take the product of a marked space with a nonempty totally disconnected
+space $X$ of labels. Over each
+mark identify the whole fibre to one point. In the port products of the
+[Polish space](../operators/polish-lipham-port-product.md) and of the
+[rational sheets](../operators/sheet-lipham-port-product.md), the marks
+still meet the intersection of any two nondegenerate connected sets.
+Off the marks, the product retains a copy of $X$ over each point.
+
+For example, the [Alexandroff duplicate of the Cantor set](../spaces/alexandroff-duplicate-cantor/index.md)
+gives nonseparable first-countable Lindelöf spaces, one Baire and one
+non-Baire. First replacing an unmarked point by the Arens square gives
+[Baire](../operators/polish-arens-port-product.md) and
+[non-Baire](../operators/sheet-arens-port-product.md) Hausdorff examples
+which fail regularity.
+
+Under $V=L$ there is also a [normal binary Souslin tree](../axioms/binary-souslin-tree.md).
+Take the sum of the [Suslin double arrow](../spaces/suslin-double-arrow/index.md)
+with a single point or with a countably infinite discrete space as label
+space. All four resulting port products are perfectly normal. The first pair
+is first countable. The second pair fails first countability because a
+countable neighbourhood base at a mark would force the label space to be
+countably compact, both for the [Polish space](../theorems/polish-lipham-port-product-hereditarily-lindelof.md)
+and for the [rational sheets](../theorems/sheet-lipham-port-product-hereditarily-lindelof.md).
+
 ## Countable dispersion under CH
 
 Under the continuum hypothesis, every
 [second-countable](../theorems/ch-second-countable-biconnected-implies-countable-dispersion-set.md)
 Lipham space has a countable dispersion set. So does every
 [separable homogeneous Lindelöf](../theorems/ch-biconnected-homogeneous-dispersion.md)
-Lipham space. For perfectly normal Lindelöf Lipham spaces it suffices to assume
+Lipham space. In the separable case,
+[countable dense homogeneity](../theorems/ch-separable-cdh-biconnected-dispersion.md)
+alone suffices, since homeomorphisms fixing a point can move a countable set
+missing it into a given countable dense set. For perfectly normal Lindelöf Lipham spaces it suffices to assume
 either [separability](../theorems/ch-separable-perfectly-normal-lindelof-biconnected-dispersion.md)
 or [first countability](../theorems/ch-first-countable-perfectly-normal-lindelof-biconnected-dispersion.md).
-Together these implications exclude 90 of the 687 combinations left by the ZFC
-obstructions.
+
+## Locally connected spaces
+
+Every locally connected Lipham space is
+[hyperconnected](../theorems/t1-locally-connected-biconnected-implies-hyperconnected.md).
+Its dense subsets are connected and no two are disjoint. Under $V=L$ there
+are [no measurable cardinals](../axioms/no-measurable-cardinals.md), so
+[none of these spaces is Baire](../theorems/no-measurable-cardinals-locally-connected-biconnected-not-baire.md).
+
+In ZFC, such a space cannot be
+[both compact and homogeneous](../theorems/compact-locally-connected-t1-nondegenerate-biconnected-implies-not-homogeneous.md).
+If it is [homogeneous and $\sigma$-compact](../theorems/sigma-compact-homogeneous-locally-connected-t1-nondegenerate-biconnected-implies-countable.md),
+it is countable. Under the generalized continuum hypothesis the same is true
+if it is [homogeneous and Lindelöf](../theorems/gch-lindelof-homogeneous-locally-connected-biconnected-implies-countable.md).
 
 ## Status of the classification
 
-The classification is partial. A combination left unresolved may still
+Of the 668 combinations left by the ZFC obstructions, 75 are realised in
+ZFC. Under $V=L$, 71 further combinations are realised and 110 are
+excluded. This settles the locally connected case, with twelve distinct
+combinations, all realised in ZFC.
+
+The other 412 combinations remain unresolved here. A combination left unresolved may still
 have a known example or obstruction in the literature.

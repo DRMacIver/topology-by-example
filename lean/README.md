@@ -2558,6 +2558,11 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Theorems/LiphamCompactSymmetry.lean` constructs disjoint dense sets in
   infinite compact and uncountable σ-compact homogeneous spaces, then applies
   these results to locally connected biconnected spaces.
+  `Theorems/LiphamLindelofSymmetry.lean` extends the uncountable case to
+  homogeneous Lindelöf spaces under GCH.
+- `Theorems/LiphamPortProducts.lean` treats products of marked spaces with
+  totally disconnected labels, with each marked fibre collapsed separately.
+  A countable base at a mark forces countable compactness of the labels.
 - `Theorems/LiphamCategoryCones.lean`, `Theorems/LiphamCompactCone.lean` and
   `Theorems/LiphamCompleteCone.lean` transfer Baire category, paracompactness
   for compact fibres and complete metrizability through cone blow-ups.

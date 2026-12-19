@@ -6,11 +6,12 @@
 # several axiom literals together. A single literal needs no entry (its axiom record cites its
 # consistency), and a set implied by one literal through Lean-verified axiom implications (general
 # theorems with `axiom_implication`) is covered by that literal's consistency.
-- axioms: [ch, vidnyanszky-coanalytic-induction]
+- axioms: [ch, diamond, vidnyanszky-coanalytic-induction]
   references:
   - {source: godel-1940, locator: 'consistency of CH in the constructible universe'}
+  - {source: jensen-1972-fine-structure, locator: 'Lemma 6.5, pp. 293–294'}
   - {source: vidnyanszky-2014, locator: 'Theorem 1.3'}
-  note: 'Both principles hold in the constructible universe.'
+  note: 'All three principles hold in the constructible universe.'
 - axioms: [continuum-at-least-aleph-omega, power-continuum-at-least-aleph-omega]
   references:
   - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}

@@ -2408,9 +2408,11 @@ public import TopologyByExample.Theorems.LiphamCompactSymmetry
 public import TopologyByExample.Theorems.LiphamCompleteCone
 public import TopologyByExample.Theorems.LiphamCozero
 public import TopologyByExample.Theorems.LiphamGeneral
+public import TopologyByExample.Theorems.LiphamLindelofSymmetry
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LiphamMillerDim
 public import TopologyByExample.Theorems.LiphamPerfectDispersion
+public import TopologyByExample.Theorems.LiphamPortProducts
 public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LiphamSigmaCompact
 public import TopologyByExample.Theorems.LiphamUnits
