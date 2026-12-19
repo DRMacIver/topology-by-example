@@ -17,8 +17,9 @@ if the [clopen topology $X_c$](pointwise-clopen-domain.md) satisfies
 
 ## Proof
 
-Necessity is the [closed pair test](pointwise-clopen-gamma.md).
-Conversely the covering property makes $C_p(X_c,Y)$
+*The covering property.* Apply the [closed pair test](pointwise-clopen-gamma.md).
+
+*Sequentiality.* The covering property makes $C_p(X_c,Y)$
 [strictly Fréchet–Urysohn](pointwise-developable-selection.md), hence
 Fréchet–Urysohn and sequential. This is the same pointwise space as
 $C_p(X,Y)$. $\blacksquare$

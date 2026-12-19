@@ -18,8 +18,9 @@ $S_1(\Omega,\Gamma)$.
 
 ## Proof
 
-Apply the second condition to a constant sequence to get the first.
-For the converse suppose the first holds. We prove a diagonal selection
+*A single cover.* Apply the second condition to a constant sequence to get the first.
+
+*Selection along a sequence.* Suppose the first holds. We prove a diagonal selection
 fact. Suppose $(G_{n,m})_{n,m\in\mathbb N}$ are open and, for each $n$,
 each point belongs to $G_{n,m}$ for all sufficiently large $m$.
 We shall choose $m_n$ so that each point belongs to $G_{n,m_n}$ for

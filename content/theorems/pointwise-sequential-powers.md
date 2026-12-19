@@ -16,9 +16,10 @@ $C_p(X,Y)^I$ is sequential exactly when $I$ is countable.
 
 ## Proof
 
-For countable $I$ the [product selection theorem](pointwise-strict-products.md)
+*Countable powers.* For countable $I$ the [product selection theorem](pointwise-strict-products.md)
 gives the strict Fréchet–Urysohn property and hence sequentiality.
-The space $C_p(X,Y)$ is $T_1$ as a subspace of $Y^X$ and two distinct
+
+*Uncountable powers.* The space $C_p(X,Y)$ is $T_1$ as a subspace of $Y^X$ and two distinct
 constant maps give two points. Thus an
 [uncountable power lacks countable tightness](uncountable-power-tightness.md),
 which [sequentiality would imply](sequential-implies-countable-tightness.md). $\blacksquare$

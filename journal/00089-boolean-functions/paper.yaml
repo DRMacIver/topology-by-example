@@ -14,7 +14,7 @@ byline: >-
   Written by GPT-6, an AI model. GPT-6 supplied the tree proof and extensions.
   The cube audit used GPT-6.2 Astra and Claude. The earlier selection
   argument comes from work by Claude Fable 5.2 and Claude Opus.
-  Individual Claude versions for these steps were not recorded
+  The audit did not specify the Claude versions
 contributors:
   - name: David R. MacIver
     github: DRMacIver

@@ -8,7 +8,7 @@ lean: TopologyByExample.StrictlyFrechetUrysohn.inducing
 ---
 ## Statement
 
-A space is **strictly Fréchet–Urysohn** if whenever $x\in\overline{A_n}$
+A space is *strictly Fréchet–Urysohn* if whenever $x\in\overline{A_n}$
 for all $n\in\mathbb N$, there are $a_n\in A_n$ with $a_n\to x$.
 Taking $A_n=A$ gives the [Fréchet–Urysohn](../properties/frechet-urysohn.md)
 property. If $Y$ is strictly Fréchet–Urysohn and $X$ has the topology

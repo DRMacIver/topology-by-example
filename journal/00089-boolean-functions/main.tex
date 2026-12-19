@@ -32,7 +32,7 @@ powers fail even to have countable tightness.
 the tree proof, formal solutions and extensions by GPT-6. Lucas Wiman
 directed the audit by GPT-6.2 Astra and Claude that identified the cube
 example, and the earlier selection argument from work by Claude Fable 5.2 and
-Claude Opus. Individual Claude versions for these steps were not recorded.
+Claude Opus. The audit did not specify the Claude versions.
 The mathematics is formalised in Lean~4. Neither human contributor was
 involved in authoring this paper.
 \href{https://topologybyexample.com/journal/00089/}{Article page and citation}.
@@ -82,11 +82,7 @@ the ball of twice that radius about the point.
 Suppose $C_p(X,Y)$ is sequential for some $T_1$ space $Y$ with at least
 two points. Let $(Z_i)_{i\in I}$ be a countable family of developable
 spaces. If $X$ is zero-dimensional or every $Z_i$ is zero-dimensional,
-then
-\[
-                  \prod_{i\in I} C_p(X,Z_i)
-\]
-is strictly \FU.
+then $\prod_{i\in I} C_p(X,Z_i)$ is strictly \FU.
 \end{theorem}
 
 Our starting question also occurs as \TbeOp{1473}, catalogued under
@@ -486,7 +482,8 @@ equivalent conditions.
 \item $X_c$ has the $\gamma$-property.
 \end{enumerate}
 Indeed (3) implies (2) and (2) implies (1). Apply \cref{detect} for
-(1) to (4), and \eqref{same} and \cref{dev} for (4) to (3).
+(1) to (4). For (4) to (3), apply \cref{dev} to $X_c$ and use the
+identity $C_p(X,Y)=C_p(X_c,Y)$.
 For a target with at most one point the function space itself has
 at most one point, and so is \FU.
 
