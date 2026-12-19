@@ -1986,6 +1986,10 @@ public import TopologyByExample.Theorems.NetworkMultiplicity
 public import TopologyByExample.Theorems.FibreRecognition
 public import TopologyByExample.Theorems.QuotientLifts
 public import TopologyByExample.Theorems.QuotientCardinality
+public import TopologyByExample.Theorems.QuotientCoherence
+public import TopologyByExample.Theorems.QuotientCoverTests
+public import TopologyByExample.Theorems.QuotientFiniteDimension
+public import TopologyByExample.Theorems.QuotientPseudoNormal
 public import TopologyByExample.Theorems.QuotientRadial
 public import TopologyByExample.Theorems.QuotientSobriety
 public import TopologyByExample.Theorems.QuotientWeight
