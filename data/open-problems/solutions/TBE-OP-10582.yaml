@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10582
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CccHp.op10582"
+points: 10
+notes: >-
+  Every open subspace inherits the countable chain condition and is
+  paracompact, hence Lindelöf. This isolates the hereditary Lindelöf
+  argument already used in the project's proof of perfect normality
+  with additional separation assumptions.

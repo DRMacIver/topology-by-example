@@ -2,8 +2,10 @@
 
 **Research note, 18 December 2026.** This continues
 [the second-countable crossing argument](second-countable-crossings.md).
-These proofs are informal. No general exclusion or change to the
-Volume 1 table is claimed.
+The [Lean proofs](volume-one/crossings/research.md) cover the compact
+lift lemma in §1 and the Suslinian-fibre theorem in §4, with some
+changes to the arguments. The other deductions here are informal.
+No general exclusion or change to the Volume 1 table is claimed.
 
 Assume OCA and $\mathsf{MA}_{\aleph_1}$. Let $X$ be a locally connected
 perfectly normal compact Hausdorff space. Call it *rim-metrizable* if

@@ -37,6 +37,7 @@ from topology_by_example.scoring import (
     save_catalogue_bounties,
     score_award_interval,
     score_bounds_delta,
+    unclaimed_bounds_steps,
     validate_bounties,
 )
 
@@ -411,3 +412,19 @@ def test_award_interval_refuses_a_change_of_property_set():
         score_award_interval(hist, "a", "c")
     # The record low is taken only within the run that tracks the same property count.
     assert score_award_interval(hist, "b", "c").effective_delta_bits == pytest.approx(1.0)
+
+
+def test_unclaimed_bounds_steps():
+    # A merged award spans two steps. A later award must not hide an earlier omission.
+    history = [_hist_snap(sid, u) for sid, u in zip("abcdefghi", [128, 64, 32, 16, 8, 4, 8, 4, 2])]
+    history.append(_hist_snap("j", 1, n_props=4))
+
+    def award(base, head, waived=False, scope="all"):
+        return RowAward(id=head, date="2026-12-18", contributor="Ada", scope=scope,
+                        base_snapshot=base, head_snapshot=head, delta_bits_mature=1,
+                        delta_bits_cooldown=0, points=0 if waived else 3000, waived=waived)
+
+    awards = [award("b", "d"), award("d", "e", scope="main"), award("e", "f", waived=True)]
+    missing = unclaimed_bounds_steps(history, awards)
+    assert [(a, b, r.points) for a, b, r in missing] == [("d", "e", 3000), ("h", "i", 3000)]
+    assert not unclaimed_bounds_steps(history, awards + [award("d", "e"), award("h", "i")])

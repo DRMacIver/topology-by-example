@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10048
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactSequenceIntersections.op10048"
+points: 10
+notes: >-
+  Every compact subspace is sequentially compact, by passing to the separable
+  closure of each sequence. Since there is no injective convergent sequence,
+  every compact subspace is finite. Anticompactness implies well-filteredness.

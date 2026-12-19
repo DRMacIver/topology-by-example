@@ -490,6 +490,7 @@ def capture_bounds_snapshot(
             space_rows=rows_cache,
             run_symbolic_reductions=True,
             run_unary_and_sum_closure=include_closure,
+            run_profile_families=include_closure,
             closure_cap=closure_cap,
         )
         main_collapsed = (
@@ -513,6 +514,7 @@ def capture_bounds_snapshot(
             l_zfc_named=max(main_rep.l_named_complete_zfc, main_rep.l_named_distinct_zfc),
             l_zfc_closure=main_rep.l_closure_zfc,
             l_cons_named=max(main_rep.l_named_complete_cons, main_rep.l_named_distinct_cons),
+            l_cons_closure=main_rep.closure_lower_cons(),
             collapsed_rows=main_collapsed,
             backend=main_rep.backend,
         )
@@ -529,6 +531,7 @@ def capture_bounds_snapshot(
                 space_rows=rows_cache,
                 run_symbolic_reductions=True,
                 run_unary_and_sum_closure=False,
+                run_profile_families=include_closure,
             )
             all_collapsed = (
                 all_rep.u_zfc - all_rep.u_zfc_reduced
@@ -544,7 +547,7 @@ def capture_bounds_snapshot(
                 all_u_cons_red = all_rep.u_cons
             all_l_named = max(all_rep.l_named_complete_zfc, all_rep.l_named_distinct_zfc)
             all_l_cons_named = max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons)
-            all_l_closure = max(all_l_named, main_bounds.l_zfc_eff)
+            all_l_closure = max(all_l_named, main_bounds.l_zfc_eff, all_rep.l_closure_zfc or 0)
             semi_keep: tuple[str, ...] | None = None
             if include_closure and has_pyganak():
                 prev_keep = (
@@ -570,6 +573,7 @@ def capture_bounds_snapshot(
                 l_zfc_named=all_l_named,
                 l_zfc_closure=all_l_closure,
                 l_cons_named=all_l_cons_named,
+                l_cons_closure=all_rep.closure_lower_cons(all_l_closure),
                 collapsed_rows=all_collapsed,
                 backend=all_rep.backend,
                 semilattice_keep=semi_keep,
@@ -1430,6 +1434,10 @@ class RowAward:
     commit: str | None = None
     notes: str = ""
 
+    @property
+    def model_label(self) -> str:
+        return (self.model or self.agent or "Unspecified").strip() or "Unspecified"
+
 
 def parse_row_award(raw: Any, *, source: str, expected_id: str) -> RowAward:
     if not isinstance(raw, dict):
@@ -1483,6 +1491,42 @@ def load_row_awards(path: Path | str | None) -> list[RowAward]:
         raw = yaml.safe_load(f.read_text(encoding="utf-8"))
         out.append(parse_row_award(raw, source=str(f), expected_id=f.stem))
     return out
+
+
+def unclaimed_bounds_steps(
+    history: Sequence[BoundsSnapshot], awards: Sequence[RowAward]
+) -> list[tuple[str, str, ScoreDeltaReport]]:
+    """Find payable steps since global scoring began, in integration order.
+
+    Skip the historical reconstruction before the first paying global award.
+    A branch award can span several snapshots. Neither its intermediate steps
+    nor an explicitly waived interval need a second attribution.
+    """
+    order = {s.id: i for i, s in enumerate(history)}
+    start = len(history)
+    covered: set[int] = set()
+    for award in awards:
+        if award.scope != "all":
+            continue
+        base, head = order.get(award.base_snapshot), order.get(award.head_snapshot)
+        if base is None or head is None or head <= base:
+            continue
+        if award.points:
+            start = min(start, base)
+        if award.points or award.waived:
+            covered.update(range(base, head))
+
+    missing = []
+    for i in range(start, len(history) - 1):
+        if i in covered:
+            continue
+        a, b = history[i], history[i + 1]
+        if _scope_of(a, "all").n_props != _scope_of(b, "all").n_props:
+            continue
+        report = score_award_interval(history, a.id, b.id)
+        if report.points:
+            missing.append((a.id, b.id, report))
+    return missing
 
 
 # ---------------------------------------------------------------------------
@@ -1560,7 +1604,7 @@ def compute_unified_leaderboard(
         acc["row_bits"] += ra.delta_bits_mature + ra.delta_bits_cooldown
         _bump_date(acc, ra.date)
         if ra.model:
-            acc["models"].add(ra.model)
+            acc["models"].update(part.strip() for part in ra.model.split("/") if part.strip())
 
     for b in bounties:
         for cl in b.claims:
@@ -1688,8 +1732,7 @@ def compute_unified_model_leaderboard(
     for ra in row_awards:
         if ra.waived and ra.points == 0:
             continue
-        label = (ra.model or ra.agent or "Unspecified").strip() or "Unspecified"
-        acc = by_model[label]
+        acc = by_model[ra.model_label]
         acc["row_points"] += ra.points
         acc["row_bits"] += ra.delta_bits_mature + ra.delta_bits_cooldown
         if ra.contributor:

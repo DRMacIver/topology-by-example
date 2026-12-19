@@ -30,6 +30,7 @@ from topology_by_example.profile_dag import (
     extract_theory_cnf,
     has_pyganak,
     precompute_space_rows,
+    profile_family_counts,
 )
 
 
@@ -152,6 +153,9 @@ def main(argv: list[str] | None = None) -> int:
     p_glob.add_argument("--closure", action="store_true", help="Run fast multi-operator closure on main-68.")
     p_glob.add_argument("--closure-cap", type=int, default=500_000)
 
+    p_families = sub.add_parser("families", help="Count distinct profiles from certified union families.")
+    p_families.add_argument("--verbose", action="store_true", help="List every input and its proof.")
+
     p_obs = sub.add_parser("obstructions", help="Inspect top obstruction sinks and generator sources.")
     p_obs.add_argument("--slice", dest="slice_id", default="", help="Named slice ID from content/slices/.")
     p_obs.add_argument("--props", default="main", help="'main', 'all', or comma-separated props (if no --slice).")
@@ -165,7 +169,33 @@ def main(argv: list[str] | None = None) -> int:
     p_red.add_argument("--assume", default="", help="Comma-separated ambient literals (if no --slice).")
 
     args = parser.parse_args(argv)
-    c = load_content()
+    c = load_content(study_manifests=args.cmd != "families")
+    if c.problems:
+        parser.error("\n".join(c.problems))
+    if args.cmd == "families":
+        counts = profile_family_counts(c, tuple(c.properties))
+        report = {}
+        for fid, family in c.profile_families.items():
+            profiles = [
+                {"lean": g.lean, "axiom": g.axiom,
+                 "changes": [family.initial[i - 1][0] for i in g.changes]}
+                for g in family.generators
+            ]
+            report[fid] = {"counts": counts[fid], "generators": len(profiles)}
+            if args.verbose:
+                report[fid]["initial"] = dict(family.initial)
+                report[fid]["inputs"] = profiles
+            if not args.json:
+                print(f"{fid} ({len(profiles)} generators)")
+                for assumption, n in counts[fid].items():
+                    print(f"  {assumption}  {n:,}")
+                if args.verbose:
+                    print("  Initial signs  " + ", ".join(("" if v else "~") + k for k, v in family.initial))
+                    for p in profiles:
+                        print(f"  {p['axiom'] or 'zfc'}  {p['lean']}  {', '.join(p['changes'])}")
+        if args.json:
+            print(json.dumps(report, indent=2))
+        return 0
     theory = extract_theory_cnf(c)
 
     if not args.json:
@@ -238,12 +268,14 @@ def main(argv: list[str] | None = None) -> int:
                 c, main_props, scope="main-68", theory=theory, engine=engine, space_rows=srows,
                 run_symbolic_reductions=True,
                 run_unary_and_sum_closure=args.closure,
+                run_profile_families=args.closure,
                 closure_cap=args.closure_cap,
             )
             g305 = assess_global_bounds(
                 c, all_props, scope="all-305", theory=theory, engine=engine, space_rows=srows,
                 run_symbolic_reductions=True,
                 run_unary_and_sum_closure=False,
+                run_profile_families=args.closure,
             )
             out = {"main_68": g68.to_summary_dict(), "all_305": g305.to_summary_dict()}
             if args.json:
@@ -271,6 +303,8 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"  Named L (complete ZFC / distinct partial ZFC): {g.l_named_complete_zfc:,} / {g.l_named_distinct_zfc:,}")
                     if g.l_closure_zfc is not None:
                         print(f"  Closure L (ZFC): {g.l_closure_zfc:,} ({d['log2_best_l_zfc']} bits) {d['l_closure_details']}")
+                    for fid, counts in g.family_counts.items():
+                        print(f"  {fid}  {counts}")
                     print(
                         f"  Remaining gap (ZFC, vs best L): {d['remaining_bits_zfc']} bits raw | "
                         f"{d['remaining_bits_zfc_reduced']} bits reduced"

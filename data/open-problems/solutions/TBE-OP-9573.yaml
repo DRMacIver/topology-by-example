@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9573
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactSequenceIntersections.op9573"
+points: 10
+notes: >-
+  In a hereditarily paracompact space every compact subspace is sequentially
+  compact, by passing to the separable closure of each sequence. An infinite
+  compact subspace would therefore supply an injective convergent sequence.
