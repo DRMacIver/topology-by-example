@@ -84,8 +84,10 @@ private theorem inverse (π : I → Perm (Fin n)) :
   rw [Equiv.symm_apply_apply]
 
 /-- Permutations of duplicate labels extend by reindexing coordinates. -/
-theorem extends_relabel (π : I → Perm (Fin n)) : ∃ h : Space n ≃ₜ Space n, ∀ x : Arms n,
-    h (MetricBouquet.incl (mark n) x) = MetricBouquet.incl (mark n) (permute π x) := by
+theorem extends_relabel (π : I → Perm (Fin n)) :
+    ∃ h : Space n ≃ₜ Space n, ∀ x : Arms (Embedding.refl I) n,
+    h (MetricBouquet.incl (mark n) x) =
+      MetricBouquet.incl (mark n) (permute (Embedding.refl I) π x) := by
   classical
   let : DecidableEq (I × Fin n) := Classical.typeDecidableEq _
   refine ⟨⟨⟨reindex π, reindex fun i ↦ (π i).symm, inverse π,
@@ -112,7 +114,7 @@ theorem fixes (n : ℕ) [NeZero n] (h : Space n ≃ₜ Space n) :
     (fun i ho ↦ RigidSquare.not_hasIsolatedPoint ⟨mark n i, ho⟩) h
 
 /-- Independent permutations of the copies extend to the bouquet. -/
-def chart (n : ℕ) [NeZero n] : Chart n (Space n) where
+def chart (n : ℕ) [NeZero n] : Chart (Embedding.refl I) n (Space n) where
   centre := MetricBouquet.centre (mark n)
   incl := MetricBouquet.incl (mark n)
   emb := MetricBouquet.embedding (mark n)

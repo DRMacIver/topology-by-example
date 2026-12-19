@@ -269,13 +269,16 @@ def _check_browser_decisions(site):
             assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
             assert len(lookup['answers']) == len(candidates) and lookup['mode'] == 'sparse'
             for r, outcome in site._results[sid].items():
-                actual = got[candidates[r]]['kind']
-                if outcome.kind in ('unresolved', 'open'):
-                    conditional = any(cd.witness_kind == 'witness' for cd in
-                                      site.studies[sid].sparse_conditionals.get(candidates[r], []))
-                    assert actual == ('conditional' if conditional else outcome.kind)
-                else:
-                    assert actual == outcome.kind
+                code = candidates[r]
+                expected = outcome.kind
+                if expected in ('unresolved', 'open'):
+                    # The browser also reports verified one-sided results under extra axioms.
+                    results = site.studies[sid].sparse_conditionals.get(code, [])
+                    if any(cd.witness_kind == 'witness' for cd in results):
+                        expected = 'conditional'
+                    elif any(cd.refutation_kind == 'refuted' for cd in results):
+                        expected = 'conditional-refuted'
+                assert got[code]['kind'] == expected, (sid, code)
             assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)
             continue
         got = decide_in_node({sid: site.decide_model(sid, "", "computed")})[sid]

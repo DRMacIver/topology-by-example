@@ -4,26 +4,19 @@
 \section{Verified ZFC and conditional witnesses}
 
 The atlas contains \LipZfcCount\ profiles realised in $\ZFC$. Four more
-are realised under $\mathsf{CH}$. We describe some of the constructions.
+are realised under $\mathsf{CH}$. Coanalytic induction supplies further
+examples, in some cases together with $\mathsf{CH}$.
 \begin{itemize}
-  \item \textbf{Seventeen non-Hausdorff ultrafilter and doubled constructions (ZFC):} eleven
-    locally-connected ultrafilter spaces realising $11$ of the $24$ locally-connected candidates
-    (every non-Baire, non-homogeneous locally-connected combination, plus three homogeneous ones):
-    the free ultrafilter topology on $\mathbb{N}$, the compactified free ultrafilter topology on
-    $\mathbb{N}$, the ultrafilter closed extension of Rudin's Dowker space, the ultrafilter
-    discrete extension by $\omega_1$ ($\mathrm{Sep} \land \mathrm{Hom} \land \mathrm{CDH}$), the
-    ultrafilter Baire extension ($\mathrm{Sep} \land \mathrm{Lind} \land \neg\sigma\mathrm{C}$),
-    the ultrafilter half-compact extension ($\mathrm{Sep} \land \sigma\mathrm{C} \land \neg\mathrm{Cmp}$),
-    the countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$
-    ($\neg\mathrm{Sep} \land \neg\mathrm{CDS} \land \mathrm{Hom}$), and four asymmetric
-    $\omega_1$-uniform-ultrafilter variants realising all four covering strata ($\mathrm{Cmp}$,
-    $\sigma\mathrm{C} \land \neg\mathrm{Cmp}$, $\mathrm{Lind} \land \neg\sigma\mathrm{C}$, and
-    $\neg\mathrm{Lind}$) among non-separable, non-Baire, non-homogeneous locally-connected
-    Lipham spaces; together with six non-locally-connected ultrafilter and doubled constructions
-    (the compact ultrafilter doubled Cantor space, the ultrafilter Cantor chain, the doubled-point
-    ultrafilter bridge tree, the ultrafilter-attached doubled rationals, the ultrafilter-attached
-    doubled product of Rudin's Dowker space and $\mathbb{Q}$, and the uniform ultrafilter doubled
-    Cantor space).
+  \item \textbf{Locally connected ultrafilter spaces.}
+    Seven separable examples come from the free ultrafilter topology on
+    $\mathbb N$, its compact and half-compact extensions, extensions by
+    Baire space, by discrete $\omega_1$ and by Rudin's Dowker space,
+    and the construction using copies of the integers with an idempotent
+    ultrafilter. Five nonseparable examples come from a uniform ultrafilter
+    on $\omega_1\times\mathbb N$. One is homogeneous. The four nonhomogeneous
+    examples distinguish compactness, $\sigma$-compactness without
+    compactness, Lindel\"ofness without $\sigma$-compactness and failure
+    of Lindel\"ofness.
   \item \textbf{One Hausdorff, non-regular construction (ZFC):} the ultrafilter corkscrew tree
     over the non-Urysohn space (Hausdorff, non-regular, non-first-countable, non-separable,
     non-Lindel\"of, non-Baire, non-homogeneous, with a countable dispersion set).
@@ -54,7 +47,7 @@ are realised under $\mathsf{CH}$. We describe some of the constructions.
     differing only on complete metrizability.
   \item \textbf{$\omega_1$-multiplied-point Baire Miller biconnected set ($\mathsf{CH}$):}
     obtained by replacing a single non-seed point of the Baire Miller set with $\omega_1$
-    indistinguishable twins. This yields a non-Hausdorff, \emph{first countable}, separable,
+    copies with mutually intersecting neighbourhoods. This yields a non-Hausdorff, \emph{first countable}, separable,
     non-Lindel\"of, \emph{non-paracompact, Baire}, non-homogeneous, non-CDH Lipham space with a
     countable dispersion set, closing both $1\mathrm{C} \land \neg\mathrm{Para}$ and
     $\neg\mathrm{Para} \land \mathrm{Baire}$ under $\mathsf{CH}$.
@@ -65,3 +58,62 @@ are realised under $\mathsf{CH}$. We describe some of the constructions.
     dispersion set. Its profile also occurs in $\ZFC$, realised by the
     amalgam port bouquet over $\omega_1$.
 \end{itemize}
+
+\section{Sharp bouquets}
+
+Write $A^\sharp$, $M_c^\sharp$ and $M_u^\sharp$ for the sharp bouquets
+of the complete metric amalgam and the countable and uniform metric
+bridge trees, respectively. The Sorgenfrey plane gives three completely
+regular nonnormal examples. The sum of the Sorgenfrey line with $\omega_1$
+gives three normal examples which fail perfect normality. Replacing
+$\omega_1$ by Pol's space gives three perfectly normal examples.
+All nine are first countable, nonseparable and nonmetrizable.
+Only $A^\sharp$ is Baire and only $M_u^\sharp$ lacks a countable
+dispersion set. With a discrete index space of size $2^{2^{\mathfrak c}}$,
+both bridge bouquets are metrizable and nonhomogeneous.
+
+\section{Polish cones and rational sheets}
+
+In Rodrigues's construction, a countable closed set of marked points
+meets the intersection of any two nondegenerate connected sets.
+One can replace a point outside that set by a nonempty separable totally disconnected
+fibre using a cone. The projection takes any nondegenerate connected
+subset to a nondegenerate connected set, and its fibres over the marked
+points are singletons. Thus the intersection property persists.
+
+For the countable power of the Rubin--Schori--Walsh space as fibre,
+the cone is completely metrizable. Every
+neighbourhood at a point of the fibre contains a copy of the
+Rubin--Schori--Walsh space, whereas a nonempty open part off the fibre
+has dimension at most one. This rules out homogeneity.
+
+Alternatively, take copies of the original space at heights given by
+the distance from the marked set times a multiplier in
+$\{-1\}\cup\{\exp(q):q\in\mathbb Q\}$. They agree on the marked set.
+The positive part is open and meagre, and the negative part is open
+and Baire. This gives a nonhomogeneous separable metrizable example
+which fails the Baire property. Using these two models for further
+cone constructions allows the Baire property to vary while the fibre
+controls separation and countability.
+
+\section{Nonseparable Lindel\"of spaces}
+
+Assume Vidny\'anszky's coanalytic induction principle.
+To keep Lindel\"ofness while losing separability, take a product of the
+Polish space or the rational sheets with the Alexandroff duplicate of the
+Cantor set. Collapse each fibre over a mark to a single point. The
+intersection argument for cones still applies, and away from the marks
+there is a nonseparable open product. Compactness of the label space
+ensures that the projection is closed, with compact fibres. The quotient
+is Lindel\"of and first countable.
+
+Under $V=L$ a normal binary Souslin tree is available. Using the sum of
+the Suslin double arrow with one isolated point as label space gives
+perfectly normal first-countable examples. Using a countably infinite
+discrete summand instead preserves perfect normality but destroys first
+countability. Indeed, if $(U_n)$ were a neighbourhood base at the image
+of a marked fibre, choose in each $U_n$ an unmarked point with the $n$th
+discrete label. The chosen points form a closed set in the quotient.
+Their preimages form a locally finite family of closed singletons in the
+product, and the quotient map is closed since every subset of the marks
+is closed. This closed set misses the marked point yet meets every $U_n$.

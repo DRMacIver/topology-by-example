@@ -29,6 +29,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
+public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
 public import TopologyByExample.OpenProblems.FrontierMined.Implications
 public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF

@@ -56,12 +56,14 @@ def named_rows(c: Content):
 def compound_rows(c: Content):
     """Replay each distinct unconditional compound recipe on the whole alphabet.
 
-    An existential solution supplies a profile but no named carrier to compose.
+    Standalone solutions are not compounds. For nested solutions, use only
+    the proved facts about their carriers, just as in sparse study replay.
     The evaluator assumes the requirements of its leaves, so validate first.
     """
+    from .catalogue_recipes import solution_ids, substitute, with_carriers
     from .sparse_studies import load_witnesses_config, solution_id
 
-    seen = set()
+    recipes = {}
     for study in c.slices.values():
         sparse = study.sparse
         if not sparse or not sparse.witnesses_path:
@@ -69,12 +71,20 @@ def compound_rows(c: Content):
         config = sparse.manifest or load_witnesses_config(sparse.witnesses_path, study.properties)
         for witness in config["witnesses"]:
             recipe = witness["recipe"]
-            if recipe in seen or solution_id(recipe) or recipe in c.spaces:
+            if recipe in recipes or solution_id(recipe) or recipe in c.spaces:
                 continue
-            seen.add(recipe)
-            expr = parse_expr(recipe)
-            validate_unconditional_recipe(c, expr)
-            yield recipe, verified_values(evaluate(c, expr))
+            recipes[recipe] = solution_ids(recipe)
+
+    ids = {pid for leaves in recipes.values() for pid in leaves}
+    carriers = c
+    if ids:
+        from .reconstruction import catalogue_rows
+        carriers = with_carriers(c, catalogue_rows(c), sorted(ids))
+    for recipe, leaves in recipes.items():
+        content = carriers if leaves else c
+        expr = parse_expr(substitute(c, recipe) if leaves else recipe)
+        validate_unconditional_recipe(content, expr)
+        yield recipe, verified_values(evaluate(content, expr))
 
 
 def additional_witnesses(c: Content, studies):

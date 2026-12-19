@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Laver.TailValues
-public import TopologyByExample.Forcing.Laver.Extract
+public import TopologyByExample.Forcing.TreeIteration.Laver
+public import TopologyByExample.Forcing.TreeIteration.Extract
 
 /-!
 # Localizing a name relative to an earlier stage of the iteration

@@ -16,4 +16,4 @@ The disjoint union of two copies of the [Hausdorff torsion non-compact-open spac
 
 ## Description
 
-Swapping the two clopen copies produces a fixed-point-free involution, so the space fails the [homeomorphism fixed-point property](homeomorphism-fixed-point-property.md). It remains [Hausdorff](t2.md), its homeomorphism group is still [torsion](torsion-homeomorphism-group.md) (of exponent $720$), and composition still fails to be continuous in the [compact-open topology](compact-open-homeo-group.md).
+Swapping the two clopen copies produces a fixed-point-free involution, so the space fails the [homeomorphism fixed-point property](homeomorphism-fixed-point-property.md). It remains [Hausdorff](t2.md), its homeomorphism group is still [torsion](torsion-homeomorphism-group.md) (of exponent dividing $720$), and composition still fails to be continuous in the [compact-open topology](compact-open-homeo-group.md).

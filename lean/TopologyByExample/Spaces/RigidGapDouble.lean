@@ -104,7 +104,8 @@ end TopologyByExample.HomeoGroups
 
 namespace TopologyByExample.RepeatedBouquet.Chart
 
-variable {X : Type} [TopologicalSpace X] [PreconnectedSpace X] {n : ℕ} (b : Chart n X)
+variable {X : Type} [TopologicalSpace X] [PreconnectedSpace X] {n : ℕ}
+    (b : Chart (Embedding.refl unitInterval) n X)
 
 include b
 

@@ -11,7 +11,7 @@ import Mathlib.Tactic.TypeStar
 /-!
 # Compact invariant supersets of compact sets
 
-Suppose every compact subset of a regular Hausdorff space lies inside a
+Suppose every compact subset of a Hausdorff space lies inside a
 compact set preserved by all homeomorphisms. Then the compact-open topology
 on homeomorphisms is a group topology. The hypothesis holds in particular
 if finitely many homeomorphisms suffice to enumerate every point orbit.
@@ -28,7 +28,7 @@ namespace TopologyByExample.HomeoGroups
 variable {X : Type*} [TopologicalSpace X]
 
 /-- Compact invariant supersets suffice for continuity of composition and inversion. -/
-theorem compactOpenHomeoGroup_of_compact_invariant [T3Space X]
+theorem compactOpenHomeoGroup_of_compact_invariant [T2Space X]
     (H : ∀ K : Set X, IsCompact K → ∃ L : Set X, IsCompact L ∧
       ∀ h : X ≃ₜ X, MapsTo h K L) : CompactOpenHomeoGroup X := by
   let : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
@@ -44,14 +44,21 @@ theorem compactOpenHomeoGroup_of_compact_invariant [T3Space X]
     intro K hk U hu hcomp
     obtain ⟨L, hl, hm⟩ := H K hk
     have hsub : g '' K ⊆ h ⁻¹' U := image_subset_iff.mpr hcomp
-    obtain ⟨V, hv, hg, hh⟩ := (hk.image g.continuous).exists_isOpen_closure_subset
-      ((hu.preimage h.continuous).mem_nhdsSet.mpr hsub)
-    have ha : MapsTo h (L ∩ closure V) U := fun x hx ↦ hh (a := x) hx.2
+    -- Only the part of the complement inside L matters, and this part is compact.
+    have hd : Disjoint (g '' K) (L ∩ (h ⁻¹' U)ᶜ) :=
+      disjoint_left.mpr fun _ ha hb ↦ hb.2 (hsub ha)
+    obtain ⟨V, W, hv, hw, hg, hh, sep⟩ :=
+      SeparatedNhds.of_isCompact_isCompact (hk.image g.continuous)
+        (hl.inter_right (hu.preimage h.continuous).isClosed_compl) hd
+    have ha : MapsTo h (L ∩ Wᶜ) U := by
+      intro x hx
+      by_contra hn
+      exact hx.2 (hh ⟨hx.1, hn⟩)
     have hb : MapsTo g K V := image_subset_iff.mp hg
     filter_upwards [(continuous_fst.continuousAt (x := (g, h))).tendsto (test hk hv hb),
       (continuous_snd.continuousAt (x := (g, h))).tendsto
-        (test (hl.inter_right isClosed_closure) hu ha)] with p hp hq
-    exact fun _ hx ↦ hq ⟨hm p.1 hx, subset_closure (hp hx)⟩
+        (test (hl.inter_right hw.isClosed_compl) hu ha)] with p hp hq
+    exact fun _ hx ↦ hq ⟨hm p.1 hx, disjoint_left.mp sep (hp hx)⟩
   · rw [continuous_induced_rng, continuous_iff_continuousAt]
     intro g
     apply ContinuousMap.tendsto_nhds_compactOpen.mpr
@@ -67,7 +74,7 @@ theorem compactOpenHomeoGroup_of_compact_invariant [T3Space X]
     exact hf ⟨hm f.symm hx, hn⟩ (by simpa using hx)
 
 /-- A common finite family of homeomorphisms enumerating every orbit gives a group topology. -/
-theorem compactOpenHomeoGroup_of_finite_orbit_cover [T3Space X] {ι : Type*} [Finite ι]
+theorem compactOpenHomeoGroup_of_finite_orbit_cover [T2Space X] {ι : Type*} [Finite ι]
     (p : ι → X ≃ₜ X) (h : ∀ (g : X ≃ₜ X) x, ∃ i, g x = p i x) :
     CompactOpenHomeoGroup X := by
   apply compactOpenHomeoGroup_of_compact_invariant

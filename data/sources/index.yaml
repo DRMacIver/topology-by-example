@@ -178,6 +178,15 @@
     "S.W." (April 1970). The EPUB has no printed page numbers: cite by section
     number, item number and exercise label.
 
+- id: shulman-2008-set-theory
+  kind: reference
+  authors: [Michael A. Shulman]
+  title: Set theory for category theory
+  year: 2008
+  url: https://arxiv.org/abs/0810.1279
+  notes: >-
+    Section 9 states that the existence of a measurable cardinal implies
+    the failure of the axiom of constructibility.
 - id: godel-1940
   kind: reference
   authors:
@@ -1718,6 +1727,15 @@
   publisher: Atlantis Press / Springer
   isbn: 978-94-6239-023-2
   notes: Third survey volume covering post-OPIT-II progress and updated open problem lists (2002-2013)
+- id: kuperberg-1990-knaster
+  kind: reference
+  authors: [Krystyna Kuperberg]
+  title: On the bihomogeneity problem of Knaster
+  year: 1990
+  journal: Transactions of the American Mathematical Society
+  volume: 321
+  pages: 129–143
+
 - id: hrusak-van-mill-2018-cdh-open-problems
   kind: reference
   authors:
