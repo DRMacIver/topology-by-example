@@ -9,7 +9,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionTorus
+public import TopologyByExample.Slices.FiniteT0.FiniteT0FullAsphericalTorsionTorus
 
 /-!
 # Exclusion rules for aspherical finite spaces
@@ -225,7 +225,8 @@ def asphericalTorsionRules : List (ExclusionRule.{u} True) :=
         let := pathConnectedSpace_of_finite (h (.connected, true) (by simp))
           (not_isEmpty_iff.mp hne)
         let := simplyConnectedSpace_of_aspherical_of_finiteFundamentalGroup (X := X)
-        exact acyclic_of_simplyConnected_aspherical (h (.aspherical, true) (by simp))⟩]
+        exact TopologyByExample.acyclic_of_simplyConnected_aspherical
+          (h (.aspherical, true) (by simp))⟩]
 
 assert_standard_axioms asphericalTorsionRules
 

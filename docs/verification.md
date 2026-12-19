@@ -64,6 +64,36 @@ The bounds snapshot projects onto the requested properties and takes the
 maximum with other lower bounds, since different sources may overlap.
 Distinct partial profiles guarantee distinct completions on a larger list.
 
+The sections `profile-evidence`, `finite-t0`, `finite-sum` and `compact-inputs`
+check the inputs to the [profile bounds](../notes/scoring/reuse/implementation.md).
+For each signed solution the checker asks for the corresponding proposition on
+the exact carrier or the negation of the specified existential in `Type`.
+Only the checker imports solution modules. In the finite T₀ case it checks the
+32 predicate meanings and every clause against the finite-space rules.
+Each resulting clause retains both ambient hypotheses. The profile solver also
+combines clauses by cases on CH and tests whether proposed inputs to total
+operators admit any image. These are external deductions. The candidate inputs
+themselves carry no proof status.
+
+For disjoint sums the checker verifies the selection declarations, predicate
+bindings and the individual invariance and transfer proofs. SAT checks each
+sum law on nonempty inputs and fills a missing input bit only if the opposite
+sign is impossible. To count a projected output, require a nonempty choice
+of summands certified neutral outside its changed coordinates and a supplier
+for every change. The two fixed-point classes are disjoint. Refining a
+restricted class by two further coordinates contributes only the difference
+between its refined and ordinary counts. The larger counts use a C++20
+accelerator when `g++` is available. Small cases and the portable fallback
+use a CNF with uniquely determined auxiliary variables. Tests compare both
+against exhaustive selection of summands.
+
+For Compact Hausdorff spaces the catalogue checks the order of all 28 predicates
+and four construction theorems under `StudyInputs`. The study counter verifies
+that every candidate extends to the auxiliary flags in `Compatible` and that
+all twelve required starting words have unconditional recipes. It takes the
+union of the resulting ten words with the recipe set. A proof of existence
+supplies a study word without supplying a named summand for global counting.
+
 For the six handwritten decision procedures, [the exporter](../tools/study_inputs.lean)
 reads the clauses, base rows, top space, open rows and decisions from Lean.
 The catalogue test compares them to the Python algorithm, including the first
@@ -83,7 +113,7 @@ negative bits. Assumptions are local to their recipes. Missing witnesses remain
 visible, and a conditional witness never counts as an unconditional example.
 
 Lean has no theorem asserting that these external computations are correct.
-They rely on the record interpretation, the Python rules and the solver. The
+They rely on the record interpretation, the Python rules and the counters. The
 study construction lemmas under `StudyCertificates/` take explicit mathematical
 premises. Tests check the relevant profiles and clauses against the catalogue
 and calculate the numerical bound.
