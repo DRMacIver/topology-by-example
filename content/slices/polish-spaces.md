@@ -123,6 +123,18 @@ rigid dendrites ([rigid compact dendrite](../spaces/rigid-dendrite/index.md),
 [Hilbert cube with an attached interval](../spaces/hilbert-cube-with-tail/index.md),
 [countable power of the real line](../spaces/real-power/index.md)).
 
+The [cone](../operators/uniform-cone.md) gives two contrasting
+infinite-dimensional examples. Over the
+[Rubin–Schori–Walsh space](../spaces/rsw-space/index.md) it has the
+[fixed-point property](../theorems/uniform-cone-fixed-point-property.md)
+and is strongly infinite-dimensional. Over
+[Pol's compactum](../spaces/pol-compactum/index.md) it is
+[weakly infinite-dimensional](../theorems/uniform-cone-weakly-infinite-dimensional.md)
+but fails to be [countable-dimensional](../theorems/uniform-cone-countable-dimensional.md).
+The latter construction uses the
+[product theorem](../theorems/product-weakly-infinite-dimensional-countable-dimensional.md)
+on the part of positive height.
+
 ## Status of the classification
 
 The classification is partial. A combination left unresolved may still
