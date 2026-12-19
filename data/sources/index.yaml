@@ -3235,3 +3235,14 @@
   isbn: null
   url: https://arxiv.org/abs/1310.8622v4
   notes: Theorem 3.2 and the proof of Theorem 4.2 give stronger results for countable Borel ω-covers. The free coordinates in Definition 3.3 are used here for open covers.
+
+- id: arhangelskii-bella-fan-tightness
+  kind: reference
+  authors: ["A. V. Arhangel'skii", Angelo Bella]
+  title: Countable fan-tightness versus countable tightness
+  year: 1996
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 37
+  issue: 3
+  pages: 565–576
+  url: https://dml.cz/handle/10338.dmlcz/118863

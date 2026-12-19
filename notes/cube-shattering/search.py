@@ -77,6 +77,7 @@ COMBINED = RULES | ELEMENTARY_RULES | FOLLOW_UP | SHATTER_44
 
 # SHA-256 of sorted property names and sorted clauses before the relevant additions.
 SAVED = {
+    "37e230361d8b814f67e2c94e09e553639e8fa3b7332d5a2a456f8fcce4ee4774": "cube-5bd6f4c55.json",
     "a4d86878cc455541850ca567dbc30ab88637930e0521352e4190d8f5021c0897": "cube.json",
     "dac49160380e48c9c83ecd195662c0ae9e1f2d3a70029e95f717fbeca5e3158a": "cube-c10162590.json",
     "c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0": "cube-26f2d88f3.json",
