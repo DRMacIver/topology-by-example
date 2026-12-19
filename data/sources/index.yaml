@@ -178,6 +178,15 @@
     "S.W." (April 1970). The EPUB has no printed page numbers: cite by section
     number, item number and exercise label.
 
+- id: shulman-2008-set-theory
+  kind: reference
+  authors: [Michael A. Shulman]
+  title: Set theory for category theory
+  year: 2008
+  url: https://arxiv.org/abs/0810.1279
+  notes: >-
+    Section 9 states that the existence of a measurable cardinal implies
+    the failure of the axiom of constructibility.
 - id: godel-1940
   kind: reference
   authors:

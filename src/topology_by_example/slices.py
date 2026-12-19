@@ -126,13 +126,16 @@ def parse_row(s: Slice, text: str) -> int:
     return sum(1 << i for i, p in enumerate(s.properties) if seen[p])
 
 
+def _implications_on(c: Content, props: set[str], zfc: bool) -> list[Theorem]:
+    return [t for t in c.theorems.values()
+            if t.kind == "implication" and t.unconditional and t.zfc == zfc and t.properties() <= props]
+
+
 def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
     """Unconditional implications all of whose properties are in the slice (ZFC ones, or the
     others). Theorems with side conditions are not clauses about every space, so they are never
     part of a slice's basis."""
-    props = set(s.properties)
-    return [t for t in c.theorems.values()
-            if t.kind == "implication" and t.unconditional and t.properties() <= props and t.zfc == zfc]
+    return _implications_on(c, set(s.properties), zfc)
 
 
 def violates(t: Theorem | StudyClause, s: Slice, row: int) -> bool:
@@ -210,8 +213,19 @@ def slice_chains(c: Content, s: Slice) -> list[StudyClause]:
 def study_clauses(c: Content, s: Slice, zfc: bool = True) -> list[StudyClause]:
     """The slice's basis, in :func:`decide`'s priority order (fewest literals, then key): its
     single implications (:func:`slice_theorems`) and its chains, ZFC ones or (``zfc=False``) those
-    needing axioms. For a slice without chains these are exactly its implications."""
-    out = [_clause_of(c, (t.id,), t.forbidden()) for t in slice_theorems(c, s, zfc)]
+    needing axioms. Sparse studies also specialise conditional implications to
+    their ambient hypotheses. The ZFC projection already includes those hypotheses."""
+    ambient = set(s.ambient) if s.sparse is not None and not zfc else set()
+    out = []
+    for t in _implications_on(c, set(s.properties) | ambient, zfc):
+        literals = t.forbidden()
+        if ambient:
+            # All ambient properties hold. A forbidden assignment requiring
+            # one of them to fail can never occur in this study.
+            if any(p in ambient and not v for p, v in literals):
+                continue
+            literals = frozenset((p, v) for p, v in literals if p not in ambient)
+        out.append(_clause_of(c, (t.id,), literals))
     out += [x for x in slice_chains(c, s) if x.zfc == zfc]
     return sorted(out, key=lambda x: (len(x.literals), x.id))
 

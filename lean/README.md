@@ -2660,6 +2660,34 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   a `T₁` space, homogeneity criteria from points not separated by disjoint neighbourhoods, a Baire
   criterion for spaces covered by open images of Baire spaces, and the failure of first
   countability at every point of an uncountable power of `ℕ`.
+- `Theorems/HomogeneousDispersion.lean` and `Theorems/LiphamPerfectDispersion.lean`
+  prove countable dispersion under CH for separable homogeneous Lindelöf biconnected
+  T₁ spaces and for perfectly normal Lindelöf biconnected spaces that are separable
+  or first countable and T₁.
+- `Theorems/LiphamCdhDispersion.lean` uses point stabilisers to extend countable
+  dispersion under CH to separable CDH biconnected T₁ spaces.
+  `Theorems/LiphamCdhRegular.lean` proves regularity for first-countable
+  separable Hausdorff CDH spaces. `Theorems/LiphamSigmaCompact.lean` gives a
+  countability criterion for such spaces via compact covers.
+- `Theorems/LiphamBaire.lean` rules out the locally connected Baire case
+  below the first measurable cardinal.
+- `Theorems/LiphamCompactSymmetry.lean` constructs disjoint dense sets in
+  infinite compact and uncountable σ-compact homogeneous spaces, then applies
+  these results to locally connected biconnected spaces.
+  `Theorems/LiphamLindelofSymmetry.lean` extends the uncountable case to
+  homogeneous Lindelöf spaces under GCH.
+- `Theorems/LiphamPortProducts.lean` treats products of marked spaces with
+  totally disconnected labels, with each marked fibre collapsed separately.
+  A countable base at a mark forces countable compactness of the labels.
+- `Theorems/LiphamCategoryCones.lean`, `Theorems/LiphamCompactCone.lean` and
+  `Theorems/LiphamCompleteCone.lean` transfer Baire category, paracompactness
+  for compact fibres and complete metrizability through cone blow-ups.
+  `Spaces/LiphamRationalFibre.lean` supplies a second-countable nonregular fibre
+  and `Theorems/CountablePowerLocalMetrizable.lean` detects nonmetrizability
+  in every nonempty open set of a countable power.
+  `Spaces/LiphamRationalSheets.lean`, `Spaces/LiphamPolishCone.lean` and
+  `Spaces/LiphamCategoryModels.lean` give nonhomogeneous non-Baire and Polish
+  examples under coanalytic induction and supply the two models for these cones.
 - `TopologyByExample/Theorems/PortBouquetSeparation.lean` and `SharpBouquetSeparation.lean`: port
   bouquets and product-collar bouquets are Hausdorff, regular or completely regular when the base
   and the fibre are; over an infinite fibre the shared ports of a port bouquet are not first
@@ -2687,6 +2715,8 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   Arens square, the deleted rational Bernstein–Niemytzki corkscrew, the Tychonoff corkscrew and
   plank, the Sorgenfrey line, `ℕ ^ 𝔠`, the double arrow square, the rational sequence topology and
   Pol's space, which is totally disconnected).
+- `TopologyByExample/Spaces/LiphamSharpSymmetry.lean` proves nonhomogeneity of sharp
+  bouquets and metrizability of sharp bridge bouquets over discrete spaces.
 - `TopologyByExample/Spaces/LiphamSharpWitnesses.lean`, `LiphamAmalgamWitnesses.lean`,
   `LiphamPortWitnesses.lean`, `LiphamSeparationWitnesses.lean`,
   `LiphamUniformPortWitnesses.lean` and `LiphamPolWitnesses.lean`: product-collar and port bouquets

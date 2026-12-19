@@ -1,50 +1,53 @@
-\chapter{Research Frontiers and the Road to Polish Lipham Spaces}
+\chapter{Questions about symmetry and dispersion}
 \label{chap:frontier}
 
-\section{Priority triage of the unresolved frontier}
+\section{Profiles without a construction in ZFC}
 
-Table~\ref{tab:lip-frontier-triage} partitions all \LipUnresCount\ unresolved candidates into six
-disjoint sectors ordered from the Polish Lipham summit down to the non-Hausdorff $T_1$ base.
+Table~\ref{tab:lip-frontier-triage} partitions the \LipUnresCount\
+profiles without a $\ZFC$ example into six classes. These include
+profiles realised or excluded under additional hypotheses, counted
+separately in Table~\ref{tab:lip-status}.
 
 \input{generated/frontier_triage}
 
-\section{Hard open problems and remaining tractable targets}
+\section{Polish and metrizable spaces}
 
-There are \LipUnresCount\ candidates without a $\ZFC$ witness in the
-atlas. We group the outstanding questions by the properties of the
-spaces sought.
-\begin{enumerate}
-  \item \emph{Polish Lipham summit ($\mathrm{CM} \land \mathrm{Sep}$):} All \LipPolishCandCount\
-    candidates with $\mathrm{CM} \land \mathrm{Sep}$ represent Lipham's open
-    question~\cite{lipham-2018-fm} (catalogued as \texttt{TBE-OP-0169}), distinguished by
-    $\neg\mathrm{Hom}$, $\mathrm{Hom} \land \neg\mathrm{CDH}$, and $\mathrm{CDH}$. Under
-    Vidny\'anszky's coanalytic induction principle~\cite{vidnyanszky-2014} (hence under $V = L$),
-    Rodrigues's construction~\cite{rodrigues-2026-polish-biconnected-vl} (formalised in Lean as
-    \texttt{polish-biconnected-vl}) yields a Polish Lipham space with a countable dispersion set,
-    establishing relative consistency with $\mathrm{ZFC}$; existence in $\mathrm{ZFC}$ alone, as
-    well as the homogeneity and $\mathrm{CDH}$ coordinates of the construction, remain open.
-  \item \emph{Hard open metrizable and dispersion-set pairs:}
-    Several other size-two and size-three combinations in the metrizable sector are open in ZFC
-    (or open outright):
-    \begin{itemize}
-      \item ZFC existence of a metrizable (\texttt{TBE-OP-0700}) or completely metrizable
-        (\texttt{TBE-OP-1186}) Lipham space;
-      \item completely metrizable without a countable dispersion set
-        ($\mathrm{CM} \land \neg\mathrm{CDS}$, \texttt{TBE-OP-4853});
-      \item separable metrizable without a countable dispersion set
-        ($\mathrm{Met} \land \mathrm{Sep} \land \neg\mathrm{CDS}$, \texttt{TBE-OP-4858});
-      \item homogeneous metrizable Lipham spaces ($\mathrm{Met} \land \mathrm{Hom}$) and
-        separable Hausdorff $\mathrm{CDH}$ Lipham spaces ($T_2 \land \mathrm{Sep} \land \mathrm{CDH}$).
-    \end{itemize}
-  \item \emph{Locally connected spaces.} The atlas realises twelve
-    of the twenty-four locally connected candidates in $\ZFC$.
-    The covering properties and the interaction of homogeneity with
-    the Baire property distinguish the remaining possibilities.
-  \item \emph{Next tractable targets:}
-    Outside those hard metrizable and large-cardinal questions, the clearest tractable frontiers
-    are: (a)~non-Baire separable metrizable ($\mathrm{Met} \land \mathrm{Sep} \land \neg\mathrm{Baire}$)
-    and first-countable non-Baire witnesses;
-    (b)~separable Hausdorff non-metrizable witnesses ($T_2 \land \mathrm{Sep} \land \neg\mathrm{Met}$);
-    and (c)~dropping $\mathsf{CH}$ on non-metrizable Baire or first-countable witnesses where
-    possible.
-\end{enumerate}
+The \LipPolishCandCount\ Polish profiles in Lipham's
+question~\cite{lipham-2018-fm} correspond to nonhomogeneity, homogeneity
+without countable dense homogeneity, and countable dense homogeneity.
+The cone in Chapter~\ref{chap:atlas} realises the first under $V=L$.
+This leaves the symmetry of Rodrigues's original space undecided here.
+Can a Polish Lipham space be homogeneous? Can one be countable dense
+homogeneous?
+
+Metrizability and even complete metrizability are possible in $\ZFC$
+if separability is dropped. The complete metric amalgam has a countable
+dispersion set. Can a completely metrizable Lipham space lack one?
+A separable example would be Polish and hence impossible.
+
+\section{Locally connected spaces}
+
+For locally connected Lipham spaces, separability is equivalent to
+having a countable dispersion set. On the separable side the Baire
+property is impossible. The covering properties and symmetry further
+distinguish these spaces.
+
+Under $V=L$ the locally connected case is settled. Every dense subset
+of a hyperconnected space is connected, so two disjoint dense sets
+are impossible here. In fact the dense sets form an ultrafilter.
+If a set is not dense, its complement contains a nonempty open set,
+which is dense. Consequently every dense set contains a dense open set.
+The Baire property would make this ultrafilter countably complete.
+It is free since the space is nondegenerate and $T_1$. This is
+impossible in $L$, where there are no measurable
+cardinals~\cite{shulman-2008-set-theory}.
+
+The other obstruction is symmetry. Every infinite compact homogeneous
+space has two disjoint dense subsets, as does every uncountable
+$\sigma$-compact homogeneous space. Under the generalised continuum
+hypothesis this last result extends to uncountable Lindel\"of
+homogeneous spaces. Hence a locally connected homogeneous Lipham
+space in $L$ cannot be compact and must be countable if it is
+Lindel\"of. Together with the exclusions in Chapter~\ref{chap:exclusions}
+these restrictions leave precisely the twelve profiles realised in
+$\ZFC$.
