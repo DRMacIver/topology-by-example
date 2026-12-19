@@ -294,21 +294,30 @@ impl ClauseSet {
         }
         let mut order = Vec::new();
         let mut violations = Vec::new();
-        // this sweep's clauses still to visit (a min-heap) and those of the next sweep
-        let mut pending: std::collections::BinaryHeap<std::cmp::Reverse<u32>> = (0..n)
-            .filter(|&j| unknown[j] <= 1 && !satisfied[j])
-            .map(|j| std::cmp::Reverse(j as u32))
-            .collect();
-        let mut queued = vec![false; n];
-        for std::cmp::Reverse(j) in pending.iter() {
-            queued[*j as usize] = true;
+        // This sweep's clauses still to visit and those of the next sweep, as bit sets: a sweep
+        // visits its clauses in increasing order, and only clauses after the one being visited
+        // join it, so the next to visit is the next bit set.
+        let words = n.div_ceil(64);
+        let mut pending = vec![0u64; words];
+        let mut later = vec![0u64; words];
+        let mut any = false;
+        for j in 0..n {
+            if unknown[j] <= 1 && !satisfied[j] {
+                pending[j / 64] |= 1 << (j % 64);
+                any = true;
+            }
         }
-        let mut queued_list: Vec<u32> = pending.iter().map(|r| r.0).collect();
-        let mut later = vec![false; n];
-        let mut later_list: Vec<u32> = Vec::new();
-        while !pending.is_empty() {
-            while let Some(std::cmp::Reverse(j)) = pending.pop() {
-                let j = j as usize;
+        let mut any_later = false;
+        while any {
+            let mut word = 0;
+            while word < words {
+                if pending[word] == 0 {
+                    word += 1;
+                    continue;
+                }
+                let bit = pending[word].trailing_zeros() as usize;
+                pending[word] &= pending[word] - 1;
+                let j = word * 64 + bit;
                 if satisfied[j] {
                     continue;
                 }
@@ -364,30 +373,19 @@ impl ClauseSet {
                         unknown[q] -= 1;
                         if unknown[q] <= 1 {
                             if q <= j {
-                                if !later[q] {
-                                    later[q] = true;
-                                    later_list.push(q as u32);
-                                }
-                            } else if !queued[q] {
-                                queued[q] = true;
-                                queued_list.push(q as u32);
-                                pending.push(std::cmp::Reverse(q as u32));
+                                later[q / 64] |= 1 << (q % 64);
+                                any_later = true;
+                            } else {
+                                pending[q / 64] |= 1 << (q % 64);
                             }
                         }
                     }
                 }
             }
-            for &q in &queued_list {
-                queued[q as usize] = false;
-            }
-            queued_list.clear();
-            for &q in &later_list {
-                later[q as usize] = false;
-                queued[q as usize] = true;
-                queued_list.push(q);
-                pending.push(std::cmp::Reverse(q));
-            }
-            later_list.clear();
+            // (every bit of this sweep is cleared: each clause was visited)
+            std::mem::swap(&mut pending, &mut later);
+            any = any_later;
+            any_later = false;
         }
         Ok((order, violations))
     }
