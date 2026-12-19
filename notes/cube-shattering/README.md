@@ -701,6 +701,35 @@ remain of dimension 41. All of them fix the para-Lindelöf property.
 | Union of the original maxima | 5,628,898,238,791,680 | 5,375,284,714,930,176 | 4.51% |
 | Full profiles before operator reductions | 10,984,391,959,704,053,879 | 10,964,656,747,828,838,647 | 0.18% |
 
+## Cut points and the size of closed discrete sets
+
+The [saved cube](cube-8e14a5a37.json) fixes a closed discrete set
+of size continuum. The
+[countably paracompact version of the counting argument](../../content/theorems/weakly-lindelof-small-weight-countably-paracompact-extent.md)
+rules out the conjunction of weak Lindelöfness, countable paracompactness
+and weight at most $\mathfrak c$. This leaves $7/8$ of the assignments.
+
+Independently, consider having a cut point, having finitely many
+orbits, commutativity of the homeomorphism group and failure of the
+homeomorphism fixed-point property. This event has probability $1/16$.
+It excludes [torsion](../../content/theorems/abelian-torsion-finite-orbits-cut-point-fixed.md).
+It also excludes nowhere local compactness in the presence of either
+[pseudonormality](../../content/theorems/pseudonormal-finite-orbits-abelian-moving-cut.md)
+or [collectionwise Hausdorffness](../../content/theorems/collectionwise-hausdorff-finite-orbits-abelian-moving-cut.md).
+The fraction left by these three implications is therefore
+$1-(1/16)(1/2+(1/2)(1/2)(3/4))=245/256$.
+
+Together the [four implications](orbits-and-extent.txt) leave
+$1715/2048$, or **1,841,467,228,160** assignments, in this cube.
+Of the original 44,280 maxima, 1,080 drop to dimension 39 inside
+the original cube and 16,200 to dimension 40. None loses half its
+assignments. There are **27,000** remaining maxima of dimension 41.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 4,614,444,143,345,664 | 4,446,186,249,388,032 | 3.65% |
+| Full profiles before operator reductions | 10,964,656,747,828,838,647 | 10,864,985,237,907,423,839 | 0.91% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -725,6 +754,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/comp
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/fixed-points-partitions.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/spread-and-quotients.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-refinements.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/orbits-and-extent.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -798,6 +828,10 @@ and baseline fingerprint
 The locally countable refinement comparison uses the 20,171-clause
 theory and baseline fingerprint
 `673eef86c98cfdadfb1578ada1a3a089c6db7ebd807bcf2b9c6bbcf0bbd6fac7`.
+
+The orbits and extent comparison uses the 20,175-clause theory and
+baseline fingerprint
+`888f107825f28d330f499af9945f3b9c53f981bba36e682ccf9d05f53d4a8ecf`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
