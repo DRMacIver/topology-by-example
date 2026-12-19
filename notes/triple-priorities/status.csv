@@ -36,7 +36,7 @@ rank,a,b,c,outcome,evidence,assumption,problem,bounty
 35,~countable-dimensional,rothberger,semi-hausdorff,informal witness,triple-covers.md,,,
 36,countable-homeomorphism-group,locally-injectively-path-connected,~torsion-homeomorphism-group,informal witness,triple-paths.md,,,
 37,countably-paracompact,~para-lindelof,submetacompact,informal witness,triple-covers.md,,,
-38,~cardinality-less-than-2-to-c,countable-extent,gdelta-diagonal,impossible,countable-extent-gdelta-diagonal-implies-cardinality-at-most-c at-most-c-implies-less-than-2-to-c,,,
+38,~cardinality-less-than-2-to-c,countable-extent,gdelta-diagonal,impossible,gdelta-diagonal-countable-extent-cardinality at-most-c-implies-less-than-2-to-c,,,
 39,~finite-fundamental-group,r0,rothberger,informal witness,triple-paths.md,,,
 40,locally-injectively-path-connected,~t0,torsion-homeomorphism-group,informal witness,triple-paths.md,,,
 41,~k3-space,semi-hausdorff,weakly-first-countable,informal witness,triple-compact.md,,,
@@ -181,7 +181,7 @@ rank,a,b,c,outcome,evidence,assumption,problem,bounty
 180,~abelian-fundamental-group,subparacompact,zero-set-f-space,informal witness,triple-compact.md,,,
 181,~alpha-1-5,locally-injectively-path-connected,weakly-first-countable,open,,,TBE-OP-11299,10
 182,~finite-fundamental-group,fixed-point-property,h-space,open,,,TBE-OP-11300,10
-183,~cardinality-at-most-c,gdelta-diagonal,lindelof,impossible,lindelof-implies-countable-extent countable-extent-gdelta-diagonal-implies-cardinality-at-most-c,,,
+183,~cardinality-at-most-c,gdelta-diagonal,lindelof,impossible,lindelof-implies-countable-extent gdelta-diagonal-countable-extent-cardinality,,,
 184,closed-retracts,~gdelta-points,weakly-first-countable,open,,,TBE-OP-11301,10
 185,~finite-fundamental-group,gdelta-points,strongly-connected,informal witness,triple-compact.md,,,
 186,abelian-fundamental-group,~finitely-generated-fundamental-group,semilocally-simply-connected,informal witness,triple-homotopy.md,,,
@@ -379,7 +379,7 @@ rank,a,b,c,outcome,evidence,assumption,problem,bounty
 378,~countably-metacompact,semi-hausdorff,strategically-k-menger,informal witness,triple-covers.md,,,
 379,has-cut-point,has-isolated-point,~trivial-first-homology,informal witness,triple-paths.md,,,
 380,extremally-disconnected,markov-menger,~strategically-k-menger,witness,closed-extension(branch-fan),,,
-381,countable-extent,~density-at-most-c,gdelta-diagonal,impossible,countable-extent-gdelta-diagonal-implies-cardinality-at-most-c cardinality-at-most-c-implies-density-at-most-c,,,
+381,countable-extent,~density-at-most-c,gdelta-diagonal,impossible,gdelta-diagonal-countable-extent-cardinality cardinality-at-most-c-implies-density-at-most-c,,,
 382,cardinality-2-to-c,hereditarily-lindelof,~k-lindelof,informal witness,triple-compact.md,,,
 383,~aspherical,dim-at-most-one,gdelta-points,open,,,TBE-OP-11339,10
 384,k-rothberger,scott,~strategically-rothberger,informal witness,other-witnesses.md,,,

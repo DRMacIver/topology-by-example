@@ -235,7 +235,7 @@ the following marginal exclusions.
 
 | Ranks | Argument | Further ZFC rows removed |
 | --- | --- | ---: |
-| 38, 183, 381 | [Countable extent and a Gδ diagonal](../../content/theorems/countable-extent-gdelta-diagonal-implies-cardinality-at-most-c.md) | 23,934,312,800,398,838 |
+| 38, 183, 381 | [Countable extent and a Gδ diagonal](../../content/theorems/gdelta-diagonal-countable-extent-cardinality.md) | 23,934,312,800,398,838 |
 | 74, 703 | [Strongly Choquet with Gδ points](../../content/theorems/gdelta-points-strongly-choquet-implies-sober.md) | 32,808,469,907,972,372 |
 | 363 | [Strongly Choquet with Gδ closed sets](../../content/theorems/gdelta-space-strongly-choquet-implies-quasi-sober.md) | 611,756,100,735,112 |
 | | **Total** | **57,354,538,809,106,322** |
