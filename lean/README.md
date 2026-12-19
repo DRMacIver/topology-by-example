@@ -2532,6 +2532,17 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
   and countable-power fixed-point arguments of the pseudo-arc solutions, moved from
   `OpenProblems/Resolved/` into the main library.
 
+## Compact groups
+
+`Theorems/CompactCharacterDuality` realises characters of the discrete dual
+of a compact Hausdorff abelian group by evaluation. The other
+`CompactCharacter` modules construct one-parameter subgroups distinguished
+by finite-dimensional unitary representations. In particular, every closed
+subgroup with a nontrivial identity component contains an arc through the
+identity. The three `CompactCube` modules use nested compact cosets to
+embed the Hilbert cube in every infinite-dimensional first-countable
+compact Hausdorff group.
+
 ## Rays with repeated attachments
 
 `Spaces/AttachedRays` specialises the construction in `Spaces/AttachedRay/` to
