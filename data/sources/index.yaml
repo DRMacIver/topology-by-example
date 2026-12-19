@@ -2609,6 +2609,15 @@
   publisher: Birkhäuser
   isbn: 978-3-7643-8528-6
   notes: Definitive monograph on minimal walks, rho-functions, S/L spaces, and Aronszajn trees
+- id: sakai-2003-function-spaces
+  kind: reference
+  authors: [Masami Sakai]
+  title: The Pytkeev property and the Reznichenko property in function spaces
+  edition: null
+  year: 2003
+  publisher: Note di Matematica 22 (2), 43–52
+  isbn: null
+  url: https://ese-journals.unisalento.it/index.php/notemat/article/download/i15900932v22n2p43/985
 - id: tsaban-2003-selection-milestone
   kind: reference
   authors:
@@ -3144,13 +3153,3 @@
   title: The Katowice problem for discrete spaces
   year: 2026
   notes: Manuscript communicated privately. Vinicius de Oliveira Rodrigues obtained the original proof by prompting Astra 6.3.
-
-- id: sakai-2003-function-spaces
-  kind: reference
-  authors: [Masami Sakai]
-  title: The Pytkeev property and the Reznichenko property in function spaces
-  edition: null
-  year: 2003
-  publisher: Note di Matematica 22 (2), 43–52
-  isbn: null
-  url: https://ese-journals.unisalento.it/index.php/notemat/article/download/i15900932v22n2p43/985
