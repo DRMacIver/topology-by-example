@@ -475,6 +475,7 @@ public import TopologyByExample.Spaces.CocountableRealCone
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CodedOmegaOneDeleted
 public import TopologyByExample.Spaces.CofinalFlips
+public import TopologyByExample.Spaces.CofiniteBaire
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
