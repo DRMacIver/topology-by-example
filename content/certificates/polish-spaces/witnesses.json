@@ -2066,36 +2066,1360 @@
       "recipe": "pseudo-arc"
     },
     {
-      "recipe": "marker-tree-rsw-rigid",
-      "pattern": "1001110000011010001000001000000"
+      "pattern": "0010000000000000110000100000000",
+      "recipe": "sum(hilbert-cube, plane)"
     },
     {
-      "recipe": "marker-tree-sum-rigid",
-      "pattern": "1001110000011010001000001000011"
+      "pattern": "0000000000000001110011010000000",
+      "recipe": "countable-power(two-circles)"
     },
     {
-      "recipe": "marker-tree-cut-rigid",
-      "pattern": "1001110000011010001000001000111"
+      "pattern": "1110000000000001110011110000000",
+      "recipe": "countable-power-circle"
     },
     {
-      "recipe": "marker-tree-nat-rigid",
-      "pattern": "1001110000011010001000001001111"
+      "pattern": "0000000000001000000000001000000",
+      "recipe": "sum(marker-tree-rsw-rigid, rigid-dendrite)"
     },
     {
-      "recipe": "moore-ray",
-      "pattern": "1110000000000000110000000000111"
+      "pattern": "0000000000001000001000001000000",
+      "recipe": "sum(punctured-rigid-attachment(circle), marker-tree-rsw-rigid)"
     },
     {
-      "recipe": "countable-power-circle",
-      "pattern": "1110000000000001110011110000000"
+      "pattern": "0000010000011000001000001000000",
+      "recipe": "sum(marker-tree-rsw-rigid, marker-tree-cut-rigid)"
     },
     {
-      "recipe": "rp2-cylinder",
-      "pattern": "1110000000000011110000000000111"
+      "pattern": "1001110000011010001000001000000",
+      "recipe": "marker-tree-rsw-rigid"
     },
     {
-      "recipe": "wazewski-universal-dendrite",
-      "pattern": "1110000000001111110000000001111"
+      "pattern": "0000000000001000000100001000000",
+      "recipe": "sum(sum(marker-tree-rsw-rigid, one-point-space), rigid-dendrite)"
+    },
+    {
+      "pattern": "0000010000011000000100001000000",
+      "recipe": "sum(marker-tree-rsw-rigid, one-point-space)"
+    },
+    {
+      "pattern": "0010000000000000001000000000011",
+      "recipe": "sum(punctured-rigid-attachment(product(cube-bouquet, plane)), irrational-coordinate-plane)"
+    },
+    {
+      "pattern": "0000010000001000000100000000011",
+      "recipe": "sum(sum(arcless-hereditarily-decomposable-continuum, countable-dimensional-erdos-star), metric-fan)"
+    },
+    {
+      "pattern": "0000000000001000000000001000011",
+      "recipe": "sum(marker-tree-sum-rigid, rigid-dendrite)"
+    },
+    {
+      "pattern": "0010000000000001110000001000011",
+      "recipe": "sum(rigid-attachment(product(circle, cube-bouquet)), rigid-square)"
+    },
+    {
+      "pattern": "0000000000001000001000001000011",
+      "recipe": "sum(punctured-rigid-attachment(circle), marker-tree-sum-rigid)"
+    },
+    {
+      "pattern": "0000010000011000001000001000011",
+      "recipe": "sum(marker-tree-sum-rigid, marker-tree-cut-rigid)"
+    },
+    {
+      "pattern": "1001110000011010001000001000011",
+      "recipe": "marker-tree-sum-rigid"
+    },
+    {
+      "pattern": "0000000000001000000100001000011",
+      "recipe": "sum(sum(marker-tree-sum-rigid, one-point-space), rigid-dendrite)"
+    },
+    {
+      "pattern": "0000010000011000000100001000011",
+      "recipe": "sum(marker-tree-sum-rigid, one-point-space)"
+    },
+    {
+      "pattern": "0000000000000000110100001000011",
+      "recipe": "sum(sum(one-point-space, rigid-attachment(pseudo-arc)), rigid-attachment(product(cube-bouquet, plane)))"
+    },
+    {
+      "pattern": "0010000000000001110100001000011",
+      "recipe": "sum(rigid-attachment(product(circle, cube-bouquet)), one-point-space)"
+    },
+    {
+      "pattern": "1110000000000000110000000000111",
+      "recipe": "moore-ray"
+    },
+    {
+      "pattern": "1110000000000011110000000000111",
+      "recipe": "rp2-cylinder"
+    },
+    {
+      "pattern": "0010000000000000001000000000111",
+      "recipe": "sum(punctured-rigid-attachment(plane), irrational-coordinate-plane)"
+    },
+    {
+      "pattern": "0010000000000000110000100000111",
+      "recipe": "sum(torus, plane)"
+    },
+    {
+      "pattern": "0000000000001000000000001000111",
+      "recipe": "sum(marker-tree-cut-rigid, rigid-dendrite)"
+    },
+    {
+      "pattern": "0010000000000000001000001000111",
+      "recipe": "sum(punctured-rigid-attachment(circle), punctured-rigid-attachment(plane))"
+    },
+    {
+      "pattern": "0000000000001000001000001000111",
+      "recipe": "sum(punctured-rigid-attachment(circle), marker-tree-cut-rigid)"
+    },
+    {
+      "pattern": "0000010000011000001000001000111",
+      "recipe": "sum(marker-tree-nat-rigid, marker-tree-cut-rigid)"
+    },
+    {
+      "pattern": "1001110000011010001000001000111",
+      "recipe": "marker-tree-cut-rigid"
+    },
+    {
+      "pattern": "0000000000001000000100001000111",
+      "recipe": "sum(sum(marker-tree-cut-rigid, one-point-space), rigid-dendrite)"
+    },
+    {
+      "pattern": "0000010000011000000100001000111",
+      "recipe": "sum(marker-tree-cut-rigid, one-point-space)"
+    },
+    {
+      "pattern": "0010000000000000010000000001111",
+      "recipe": "sum(countable-metric-hedgehog, menger-curve)"
+    },
+    {
+      "pattern": "0010000000000000110000000001111",
+      "recipe": "sum(half-open-interval, menger-curve)"
+    },
+    {
+      "pattern": "0010000000000001110000000001111",
+      "recipe": "sum(menger-curve, tadpole)"
+    },
+    {
+      "pattern": "1110000000001111110000000001111",
+      "recipe": "wazewski-universal-dendrite"
+    },
+    {
+      "pattern": "0010000000000000010100000001111",
+      "recipe": "sum(sum(closed-interval-two-points, countable-metric-hedgehog), menger-curve)"
+    },
+    {
+      "pattern": "0010000000000000110100000001111",
+      "recipe": "sum(reciprocal-sequence-and-interval, menger-curve)"
+    },
+    {
+      "pattern": "0010000000000001110100000001111",
+      "recipe": "sum(closed-interval-two-points, menger-curve)"
+    },
+    {
+      "pattern": "0010000000001000110000100001111",
+      "recipe": "sum(real-line, circle)"
+    },
+    {
+      "pattern": "1001110000011010001000001001111",
+      "recipe": "marker-tree-nat-rigid"
+    },
+    {
+      "pattern": "0000010000011000000100001001111",
+      "recipe": "sum(marker-tree-nat-rigid, one-point-space)"
+    },
+    {
+      "pattern": "0000000000000000110100001001111",
+      "recipe": "sum(sum(rigid-attachment(dyadic-solenoid), open-rigid-dendrite), one-point-space)"
+    },
+    {
+      "pattern": "0000000000001000110100001001111",
+      "recipe": "sum(sum(rigid-attachment(warsaw-circle), open-rigid-dendrite), one-point-space)"
+    },
+    {
+      "pattern": "0000010000000001110011000000000",
+      "recipe": "product(countable-power-pseudo-arc, cantor-set)"
+    },
+    {
+      "pattern": "1100000000000000010000001000000",
+      "recipe": "rigid-attachment(product(countable-power-figure-eight, uniform-cone(infinite-cage)))"
+    },
+    {
+      "pattern": "1100000000000100010000001000000",
+      "recipe": "rigid-attachment(product(product(hilbert-cube, rational-tangent-disc), comb-space))"
+    },
+    {
+      "pattern": "1000000000000011110000001000000",
+      "recipe": "rigid-attachment(countable-power-pseudo-arc)"
+    },
+    {
+      "pattern": "1100000000000000001000001000000",
+      "recipe": "punctured-rigid-attachment(product(warsaw-circle, real-power))"
+    },
+    {
+      "pattern": "1100000000000100001000001000000",
+      "recipe": "punctured-rigid-attachment(product(real-power, comb-space))"
+    },
+    {
+      "pattern": "1100000000000000000000001000011",
+      "recipe": "rigid-attachment(product(wedge(closed-infinite-broom, irrational-coordinate-plane), cube-bouquet))"
+    },
+    {
+      "pattern": "1100000000000000010000001000011",
+      "recipe": "rigid-attachment(product(product(countable-metric-hedgehog, cube-bouquet), extended-topologists-sine-curve))"
+    },
+    {
+      "pattern": "1110000000000000010000001000011",
+      "recipe": "rigid-attachment(product(product(circle, countable-metric-hedgehog), cube-bouquet))"
+    },
+    {
+      "pattern": "1100000000000100010000001000011",
+      "recipe": "rigid-attachment(product(product(closed-infinite-broom, cube-bouquet), rational-tangent-disc))"
+    },
+    {
+      "pattern": "1000000000000010000000000001111",
+      "recipe": "wedge(wedge(marker-tree-nat-double, comb-space), pseudo-arc)"
+    },
+    {
+      "pattern": "1110000000001000110000000001111",
+      "recipe": "wedge(real-line, circle)"
+    },
+    {
+      "pattern": "0000010000000000110011000001111",
+      "recipe": "product(discrete-naturals, pseudo-arc)"
+    },
+    {
+      "pattern": "0000010000000001110011000001111",
+      "recipe": "product(cantor-set, pseudo-arc)"
+    },
+    {
+      "pattern": "0000000000000000001011010001111",
+      "recipe": "product(baire-space, real-line)"
+    },
+    {
+      "pattern": "0010000000000000110000001001111",
+      "recipe": "sum(rigid-attachment(menger-curve), open-rigid-dendrite)"
+    },
+    {
+      "pattern": "0010000000000001110000001001111",
+      "recipe": "sum(rigid-attachment(menger-curve), rigid-dendrite)"
+    },
+    {
+      "pattern": "1110000000000001110000001001111",
+      "recipe": "rigid-attachment(menger-curve)"
+    },
+    {
+      "pattern": "0010000000000000110100001001111",
+      "recipe": "sum(sum(one-point-space, open-rigid-dendrite), rigid-attachment(menger-curve))"
+    },
+    {
+      "pattern": "0010000000000001110100001001111",
+      "recipe": "sum(one-point-space, rigid-attachment(menger-curve))"
+    },
+    {
+      "pattern": "1100000000000010000000000000000",
+      "recipe": "wedge(wedge(comb-space, wedge(wedge(complete-q-branching-tree, hilbert-cube), real-projective-plane)), real-projective-plane)"
+    },
+    {
+      "pattern": "0010000000000001110000100000000",
+      "recipe": "sum(klein-bottle, hilbert-cube)"
+    },
+    {
+      "pattern": "1100000000000000110000001000000",
+      "recipe": "rigid-attachment(product(warsaw-circle-times-real-line, hilbert-cube))"
+    },
+    {
+      "pattern": "1100000000000010010000000000011",
+      "recipe": "wedge(wedge(wedge(wedge(countable-metric-hedgehog, cube-bouquet), real-projective-plane), comb-space), real-projective-plane)"
+    },
+    {
+      "pattern": "1000000000000000110000001000011",
+      "recipe": "rigid-attachment(product(product(dyadic-solenoid, plane), cube-bouquet))"
+    },
+    {
+      "pattern": "1100000000000000110000001000011",
+      "recipe": "rigid-attachment(product(warsaw-circle-times-real-line, cube-bouquet))"
+    },
+    {
+      "pattern": "0010000000000001110000100000111",
+      "recipe": "sum(klein-bottle, torus)"
+    },
+    {
+      "pattern": "1000000000000000000000001000111",
+      "recipe": "rigid-attachment(product(finite-erdos-star, plane))"
+    },
+    {
+      "pattern": "1100000000000000000000001000111",
+      "recipe": "rigid-attachment(product(wedge(plane, punctured-rigid-attachment(warsaw-circle)), plane))"
+    },
+    {
+      "pattern": "1110000000000000000000001000111",
+      "recipe": "rigid-attachment(product(irrational-coordinate-plane, plane))"
+    },
+    {
+      "pattern": "1110000000000100000000001000111",
+      "recipe": "rigid-attachment(product(punctured-rigid-attachment(plane), plane))"
+    },
+    {
+      "pattern": "1100000000000000000000000001111",
+      "recipe": "wedge(wedge(punctured-rigid-attachment(comb-space), menger-curve), circle)"
+    },
+    {
+      "pattern": "1100000000000000010000000001111",
+      "recipe": "wedge(wedge(uniform-cone(metric-fan), menger-curve), circle)"
+    },
+    {
+      "pattern": "1110000000000000010000000001111",
+      "recipe": "wedge(wedge(countable-metric-hedgehog, menger-curve), circle)"
+    },
+    {
+      "pattern": "0010000000001000001000000001111",
+      "recipe": "product(finite-discrete, wedge(punctured-rigid-attachment(circle), punctured-rigid-attachment(circle)))"
+    },
+    {
+      "pattern": "1100000000000100110000001000011",
+      "recipe": "rigid-attachment(product(product(cube-bouquet, comb-space), plane))"
+    },
+    {
+      "pattern": "1100000000000100110000001000000",
+      "recipe": "rigid-attachment(product(product(hilbert-cube, comb-space), plane))"
+    },
+    {
+      "pattern": "1100000000000100000000001000111",
+      "recipe": "rigid-attachment(product(plane, wedge(punctured-rigid-attachment(comb-space), one-point-space)))"
+    },
+    {
+      "pattern": "1110000000000100000000001000011",
+      "recipe": "rigid-attachment(product(cube-bouquet, wedge(punctured-rigid-attachment(plane), one-point-space)))"
+    },
+    {
+      "pattern": "1100000000000100000000001000011",
+      "recipe": "rigid-attachment(product(cube-bouquet, wedge(punctured-rigid-attachment(comb-space), one-point-space)))"
+    },
+    {
+      "pattern": "1000000000001000000000001000000",
+      "recipe": "rigid-attachment(wedge(circle, erdos-star))"
+    },
+    {
+      "pattern": "1000000000000010000000001000000",
+      "recipe": "rigid-attachment(wedge(erdos-star, pseudo-arc))"
+    },
+    {
+      "pattern": "1100000000000010000000001000000",
+      "recipe": "rigid-attachment(wedge(complete-q-branching-tree, wedge(warsaw-circle, hilbert-cube)))"
+    },
+    {
+      "pattern": "1110000000000010000000001000000",
+      "recipe": "rigid-attachment(wedge(complete-q-branching-tree, wedge(rp2-cylinder, hilbert-cube)))"
+    },
+    {
+      "pattern": "1000000000001010000000001000000",
+      "recipe": "rigid-attachment(erdos-star)"
+    },
+    {
+      "pattern": "1000000000000010010000001000000",
+      "recipe": "rigid-attachment(wedge(hilbert-cube, topologists-sine-curve))"
+    },
+    {
+      "pattern": "1100000000000010010000001000000",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, wedge(warsaw-circle, hilbert-cube)))"
+    },
+    {
+      "pattern": "1110000000000010010000001000000",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, wedge(rp2-cylinder, hilbert-cube)))"
+    },
+    {
+      "pattern": "1000000000000010110000001000000",
+      "recipe": "rigid-attachment(wedge(topologists-sine-curve-chain, hilbert-cube))"
+    },
+    {
+      "pattern": "1100000000000011110000001000000",
+      "recipe": "rigid-attachment(wedge(warsaw-circle, hilbert-cube))"
+    },
+    {
+      "pattern": "1110000000000011110000001000000",
+      "recipe": "rigid-attachment(wedge(rp2-cylinder, hilbert-cube))"
+    },
+    {
+      "pattern": "1000000000001000001000001000000",
+      "recipe": "punctured-rigid-attachment(erdos-star)"
+    },
+    {
+      "pattern": "1000000000001000000000001000011",
+      "recipe": "rigid-attachment(wedge(marker-tree-sum-rigid, circle))"
+    },
+    {
+      "pattern": "1000000000000010000000001000011",
+      "recipe": "rigid-attachment(wedge(cube-bouquet, finite-erdos-star))"
+    },
+    {
+      "pattern": "1000000000001010000000001000011",
+      "recipe": "rigid-attachment(marker-tree-sum-rigid)"
+    },
+    {
+      "pattern": "1000000000000010010000001000011",
+      "recipe": "rigid-attachment(wedge(topologists-sine-curve, cube-bouquet))"
+    },
+    {
+      "pattern": "1100000000000010010000001000011",
+      "recipe": "rigid-attachment(wedge(wedge(countable-metric-hedgehog, warsaw-circle), cube-bouquet))"
+    },
+    {
+      "pattern": "1110000000000010010000001000011",
+      "recipe": "rigid-attachment(wedge(wedge(countable-metric-hedgehog, cube-bouquet), rp2-cylinder))"
+    },
+    {
+      "pattern": "1000000000000010110000001000011",
+      "recipe": "rigid-attachment(wedge(topologists-sine-curve-chain, cube-bouquet))"
+    },
+    {
+      "pattern": "1000000000000011110000001000011",
+      "recipe": "rigid-attachment(wedge(cube-bouquet, pseudo-arc))"
+    },
+    {
+      "pattern": "1100000000000011110000001000011",
+      "recipe": "rigid-attachment(wedge(warsaw-circle, cube-bouquet))"
+    },
+    {
+      "pattern": "1110000000000011110000001000011",
+      "recipe": "rigid-attachment(wedge(rp2-cylinder, cube-bouquet))"
+    },
+    {
+      "pattern": "1110000000000111110000001000011",
+      "recipe": "rigid-attachment(cube-bouquet)"
+    },
+    {
+      "pattern": "1000000000001000001000001000011",
+      "recipe": "punctured-rigid-attachment(marker-tree-sum-rigid)"
+    },
+    {
+      "pattern": "1000000000001000000000001000111",
+      "recipe": "rigid-attachment(wedge(circle, finite-erdos-star))"
+    },
+    {
+      "pattern": "1000000000000010000000001000111",
+      "recipe": "rigid-attachment(wedge(finite-erdos-star, pseudo-arc))"
+    },
+    {
+      "pattern": "1000000000001010000000001000111",
+      "recipe": "rigid-attachment(finite-erdos-star)"
+    },
+    {
+      "pattern": "1000000000000010010000001000111",
+      "recipe": "rigid-attachment(wedge(topologists-sine-curve, rigid-square))"
+    },
+    {
+      "pattern": "1100000000000010010000001000111",
+      "recipe": "rigid-attachment(wedge(wedge(comb-space, countable-metric-hedgehog), rp2-cylinder))"
+    },
+    {
+      "pattern": "1110000000000010010000001000111",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, rp2-cylinder))"
+    },
+    {
+      "pattern": "1000000000000010110000001000111",
+      "recipe": "rigid-attachment(wedge(topologists-sine-curve-chain, rigid-square))"
+    },
+    {
+      "pattern": "1000000000000011110000001000111",
+      "recipe": "rigid-attachment(wedge(rigid-square, pseudo-arc))"
+    },
+    {
+      "pattern": "1100000000000011110000001000111",
+      "recipe": "rigid-attachment(wedge(rp2-cylinder, comb-space))"
+    },
+    {
+      "pattern": "1000000000001000001000001000111",
+      "recipe": "punctured-rigid-attachment(finite-erdos-star)"
+    },
+    {
+      "pattern": "1110000000001110010000000001111",
+      "recipe": "countable-metric-hedgehog"
+    },
+    {
+      "pattern": "1000000000000000000000001001111",
+      "recipe": "rigid-attachment(punctured-rigid-attachment(pseudo-arc))"
+    },
+    {
+      "pattern": "1100000000000000000000001001111",
+      "recipe": "rigid-attachment(wedge(comb-space, irrational-coordinate-plane))"
+    },
+    {
+      "pattern": "1000000000001000000000001001111",
+      "recipe": "rigid-attachment(wedge(marker-tree-nat-rigid, circle))"
+    },
+    {
+      "pattern": "1100000000001000000000001001111",
+      "recipe": "rigid-attachment(punctured-rigid-attachment(warsaw-circle))"
+    },
+    {
+      "pattern": "1110000000001000000000001001111",
+      "recipe": "rigid-attachment(punctured-rigid-attachment(circle))"
+    },
+    {
+      "pattern": "1100000000001100000000001001111",
+      "recipe": "rigid-attachment(punctured-rigid-attachment(comb-space))"
+    },
+    {
+      "pattern": "1110000000001100000000001001111",
+      "recipe": "rigid-attachment(punctured-rigid-attachment(real-line))"
+    },
+    {
+      "pattern": "1000000000000010000000001001111",
+      "recipe": "rigid-attachment(wedge(marker-tree-nat-rigid, pseudo-arc))"
+    },
+    {
+      "pattern": "1000000000001010000000001001111",
+      "recipe": "rigid-attachment(marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "0000000000000000010000001001111",
+      "recipe": "sum(rigid-attachment(infinite-cage), rigid-attachment(pseudo-arc))"
+    },
+    {
+      "pattern": "1000000000000000010000001001111",
+      "recipe": "rigid-attachment(wedge(infinite-cage, pseudo-arc))"
+    },
+    {
+      "pattern": "1100000000000000010000001001111",
+      "recipe": "rigid-attachment(wedge(uniform-cone(metric-fan), menger-curve))"
+    },
+    {
+      "pattern": "0010000000000000010000001001111",
+      "recipe": "sum(rigid-attachment(countable-metric-hedgehog), rigid-attachment(menger-curve))"
+    },
+    {
+      "pattern": "1110000000000000010000001001111",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, menger-curve))"
+    },
+    {
+      "pattern": "0000000000001000010000001001111",
+      "recipe": "sum(rigid-attachment(infinite-cage), rigid-dendrite)"
+    },
+    {
+      "pattern": "1000000000001000010000001001111",
+      "recipe": "rigid-attachment(infinite-cage)"
+    },
+    {
+      "pattern": "1100000000001000010000001001111",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, extended-topologists-sine-curve))"
+    },
+    {
+      "pattern": "0010000000001000010000001001111",
+      "recipe": "sum(rigid-attachment(countable-metric-hedgehog), rigid-dendrite)"
+    },
+    {
+      "pattern": "1110000000001000010000001001111",
+      "recipe": "rigid-attachment(wedge(circle, countable-metric-hedgehog))"
+    },
+    {
+      "pattern": "1000000000000010010000001001111",
+      "recipe": "rigid-attachment(wedge(pseudo-arc, topologists-sine-curve))"
+    },
+    {
+      "pattern": "1000000000001010010000001001111",
+      "recipe": "rigid-attachment(topologists-sine-curve)"
+    },
+    {
+      "pattern": "1100000000001010010000001001111",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, warsaw-circle))"
+    },
+    {
+      "pattern": "1110000000001110010000001001111",
+      "recipe": "rigid-attachment(countable-metric-hedgehog)"
+    },
+    {
+      "pattern": "1000000000000000110000001001111",
+      "recipe": "rigid-attachment(wedge(pseudo-arc, real-line))"
+    },
+    {
+      "pattern": "1100000000000000110000001001111",
+      "recipe": "rigid-attachment(wedge(punctured-extended-topologists-sine-curve, menger-curve))"
+    },
+    {
+      "pattern": "1110000000000000110000001001111",
+      "recipe": "rigid-attachment(wedge(menger-curve, real-line))"
+    },
+    {
+      "pattern": "1000000000001000110000001001111",
+      "recipe": "rigid-attachment(wedge(circle, punctured-arcless-comb))"
+    },
+    {
+      "pattern": "1100000000001000110000001001111",
+      "recipe": "rigid-attachment(wedge(real-line, warsaw-circle))"
+    },
+    {
+      "pattern": "1110000000001000110000001001111",
+      "recipe": "rigid-attachment(wedge(real-line, circle))"
+    },
+    {
+      "pattern": "1000000000000010110000001001111",
+      "recipe": "rigid-attachment(wedge(topologists-sine-curve-chain, pseudo-arc))"
+    },
+    {
+      "pattern": "1000000000001010110000001001111",
+      "recipe": "rigid-attachment(topologists-sine-curve-chain)"
+    },
+    {
+      "pattern": "1100000000000001110000001001111",
+      "recipe": "rigid-attachment(wedge(menger-curve, comb-space))"
+    },
+    {
+      "pattern": "1000000000001001110000001001111",
+      "recipe": "rigid-attachment(wedge(circle, closed-topologists-sine-curve))"
+    },
+    {
+      "pattern": "1100000000001001110000001001111",
+      "recipe": "rigid-attachment(extended-topologists-sine-curve)"
+    },
+    {
+      "pattern": "1000000000001011110000001001111",
+      "recipe": "rigid-attachment(closed-topologists-sine-curve)"
+    },
+    {
+      "pattern": "1100000000001111110000001001111",
+      "recipe": "rigid-attachment(comb-space)"
+    },
+    {
+      "pattern": "1100000000000000001000001001111",
+      "recipe": "punctured-rigid-attachment(wedge(menger-curve, comb-space))"
+    },
+    {
+      "pattern": "1000000000001000001000001001111",
+      "recipe": "punctured-rigid-attachment(infinite-cage)"
+    },
+    {
+      "pattern": "1100000000001100001000001001111",
+      "recipe": "punctured-rigid-attachment(comb-space)"
+    },
+    {
+      "pattern": "1110000000001100001000001001111",
+      "recipe": "punctured-rigid-attachment(real-line)"
+    },
+    {
+      "pattern": "0000000000000000010100001001111",
+      "recipe": "sum(rigid-attachment(wedge(infinite-cage, pseudo-arc)), one-point-space)"
+    },
+    {
+      "pattern": "0010000000000000010100001001111",
+      "recipe": "sum(rigid-attachment(wedge(countable-metric-hedgehog, menger-curve)), one-point-space)"
+    },
+    {
+      "pattern": "0000000000001000010100001001111",
+      "recipe": "sum(rigid-attachment(infinite-cage), one-point-space)"
+    },
+    {
+      "pattern": "0010000000001000010100001001111",
+      "recipe": "sum(rigid-attachment(countable-metric-hedgehog), one-point-space)"
+    },
+    {
+      "pattern": "1000000000000000110000000000000",
+      "recipe": "wedge(countable-power-pseudo-arc, plane)"
+    },
+    {
+      "pattern": "1100000000000000110000000000000",
+      "recipe": "wedge(warsaw-circle-times-real-line, hilbert-cube)"
+    },
+    {
+      "pattern": "1110000000000000110000000000000",
+      "recipe": "wedge(hilbert-cube, moore-ray)"
+    },
+    {
+      "pattern": "1100000000000100110000000000000",
+      "recipe": "wedge(product(hilbert-cube, comb-space), plane)"
+    },
+    {
+      "pattern": "1110000000000100110000000000000",
+      "recipe": "wedge(hilbert-cube, plane)"
+    },
+    {
+      "pattern": "1000000000000010110000000000000",
+      "recipe": "wedge(topologists-sine-curve-chain, hilbert-cube)"
+    },
+    {
+      "pattern": "1000000000000001110000000000000",
+      "recipe": "wedge(dyadic-solenoid, hilbert-cube)"
+    },
+    {
+      "pattern": "1100000000000001110000000000000",
+      "recipe": "wedge(countable-power-circle, comb-space)"
+    },
+    {
+      "pattern": "1110000000000001110000000000000",
+      "recipe": "wedge(hilbert-cube, torus)"
+    },
+    {
+      "pattern": "1000000000000011110000000000000",
+      "recipe": "wedge(hilbert-cube, pseudo-arc)"
+    },
+    {
+      "pattern": "1100000000000011110000000000000",
+      "recipe": "wedge(warsaw-circle, hilbert-cube)"
+    },
+    {
+      "pattern": "1110000000000011110000000000000",
+      "recipe": "wedge(rp2-cylinder, hilbert-cube)"
+    },
+    {
+      "pattern": "1000010000000011110000000000000",
+      "recipe": "wedge(countable-power-pseudo-arc, pseudo-arc)"
+    },
+    {
+      "pattern": "1000000000000000001000000000000",
+      "recipe": "wedge(erdos-star, real-power)"
+    },
+    {
+      "pattern": "1100000000000000001000000000000",
+      "recipe": "wedge(product(warsaw-circle, real-power), real-power)"
+    },
+    {
+      "pattern": "1110000000000000001000000000000",
+      "recipe": "wedge(irrational-coordinate-plane, real-power)"
+    },
+    {
+      "pattern": "1000010000000000001000000000000",
+      "recipe": "wedge(erdos-star, product(product(oscillatory-punctiform-graph, erdos-star), pseudo-arc))"
+    },
+    {
+      "pattern": "1100000000000100001000000000000",
+      "recipe": "wedge(product(real-power, comb-space), real-power)"
+    },
+    {
+      "pattern": "1110000000000100001000000000000",
+      "recipe": "wedge(real-power, real-power)"
+    },
+    {
+      "pattern": "1100000000000100000000000000011",
+      "recipe": "wedge(plane, punctured-rigid-attachment(product(comb-space, cube-bouquet)))"
+    },
+    {
+      "pattern": "1110000000000100000000000000011",
+      "recipe": "wedge(plane, punctured-rigid-attachment(cube-bouquet))"
+    },
+    {
+      "pattern": "1000000000000000110000000000011",
+      "recipe": "wedge(plane, wedge(cube-bouquet, pseudo-arc))"
+    },
+    {
+      "pattern": "1100000000000000110000000000011",
+      "recipe": "wedge(plane, wedge(warsaw-circle, cube-bouquet))"
+    },
+    {
+      "pattern": "1110000000000000110000000000011",
+      "recipe": "wedge(integer-punctured-plane, cube-bouquet)"
+    },
+    {
+      "pattern": "1100000000000100110000000000011",
+      "recipe": "wedge(product(cube-bouquet, comb-space), plane)"
+    },
+    {
+      "pattern": "1110000000000100110000000000011",
+      "recipe": "wedge(cube-bouquet, plane)"
+    },
+    {
+      "pattern": "1000000000000010110000000000011",
+      "recipe": "wedge(pseudo-arc, wedge(topologists-sine-curve-chain, cube-bouquet))"
+    },
+    {
+      "pattern": "1000000000000001110000000000011",
+      "recipe": "wedge(dyadic-solenoid, cube-bouquet)"
+    },
+    {
+      "pattern": "1100000000000001110000000000011",
+      "recipe": "wedge(torus, wedge(cube-bouquet, comb-space))"
+    },
+    {
+      "pattern": "1110000000000001110000000000011",
+      "recipe": "wedge(cube-bouquet, torus)"
+    },
+    {
+      "pattern": "1000000000000011110000000000011",
+      "recipe": "wedge(cube-bouquet, pseudo-arc)"
+    },
+    {
+      "pattern": "1100000000000011110000000000011",
+      "recipe": "wedge(real-projective-plane, wedge(cube-bouquet, comb-space))"
+    },
+    {
+      "pattern": "1110000000000011110000000000011",
+      "recipe": "wedge(real-projective-plane, cube-bouquet)"
+    },
+    {
+      "pattern": "1000000000000000001000000000011",
+      "recipe": "wedge(irrational-coordinate-plane, marker-tree-sum-double)"
+    },
+    {
+      "pattern": "1100000000000100000000000000111",
+      "recipe": "wedge(plane, punctured-rigid-attachment(comb-space))"
+    },
+    {
+      "pattern": "1110000000000100000000000000111",
+      "recipe": "wedge(plane, punctured-rigid-attachment(plane))"
+    },
+    {
+      "pattern": "1000000000000000110000000000111",
+      "recipe": "wedge(pseudo-arc, plane)"
+    },
+    {
+      "pattern": "1100000000000000110000000000111",
+      "recipe": "wedge(warsaw-circle, plane)"
+    },
+    {
+      "pattern": "1100000000000100110000000000111",
+      "recipe": "wedge(comb-space, plane)"
+    },
+    {
+      "pattern": "1000000000000010110000000000111",
+      "recipe": "wedge(topologists-sine-curve-chain, real-projective-plane)"
+    },
+    {
+      "pattern": "1000000000000001110000000000111",
+      "recipe": "wedge(pseudo-arc, torus)"
+    },
+    {
+      "pattern": "1100000000000001110000000000111",
+      "recipe": "wedge(comb-space, torus)"
+    },
+    {
+      "pattern": "1000000000000011110000000000111",
+      "recipe": "wedge(rigid-square, pseudo-arc)"
+    },
+    {
+      "pattern": "1100000000000011110000000000111",
+      "recipe": "wedge(real-projective-plane, comb-space)"
+    },
+    {
+      "pattern": "1000000000000000001000000000111",
+      "recipe": "wedge(irrational-coordinate-plane, finite-erdos-star)"
+    },
+    {
+      "pattern": "1100000000001100000000000001111",
+      "recipe": "wedge(real-line, punctured-rigid-attachment(comb-space))"
+    },
+    {
+      "pattern": "1110000000001100000000000001111",
+      "recipe": "wedge(real-line, punctured-rigid-attachment(real-line))"
+    },
+    {
+      "pattern": "1100000000001100010000000001111",
+      "recipe": "wedge(uniform-cone(metric-fan), real-line)"
+    },
+    {
+      "pattern": "1110000000001100010000000001111",
+      "recipe": "wedge(countable-metric-hedgehog, real-line)"
+    },
+    {
+      "pattern": "1000000000000000110000000001111",
+      "recipe": "wedge(pseudo-arc, real-line)"
+    },
+    {
+      "pattern": "1100000000000000110000000001111",
+      "recipe": "wedge(real-line, wedge(menger-curve, comb-space))"
+    },
+    {
+      "pattern": "1110000000000000110000000001111",
+      "recipe": "wedge(menger-curve, real-line)"
+    },
+    {
+      "pattern": "1100000000001100110000000001111",
+      "recipe": "wedge(comb-space, real-line)"
+    },
+    {
+      "pattern": "1110000000001100110000000001111",
+      "recipe": "wedge(rigid-dendrite, real-line)"
+    },
+    {
+      "pattern": "1000000000000010110000000001111",
+      "recipe": "wedge(pseudo-arc, rigid-attachment(topologists-sine-curve-chain))"
+    },
+    {
+      "pattern": "1000000000000001110000000001111",
+      "recipe": "wedge(pseudo-arc, circle)"
+    },
+    {
+      "pattern": "1100000000000001110000000001111",
+      "recipe": "wedge(circle, wedge(menger-curve, comb-space))"
+    },
+    {
+      "pattern": "1110000000000001110000000001111",
+      "recipe": "wedge(menger-curve, circle)"
+    },
+    {
+      "pattern": "1000010000000011110000000001111",
+      "recipe": "wedge(pseudo-arc, pseudo-arc)"
+    },
+    {
+      "pattern": "1000000000000000001000000001111",
+      "recipe": "wedge(irrational-coordinate-plane, marker-tree-nat-double)"
+    },
+    {
+      "pattern": "1100000000001100010000001001111",
+      "recipe": "rigid-attachment(wedge(uniform-cone(metric-fan), real-line))"
+    },
+    {
+      "pattern": "1110000000001100010000001001111",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, real-line))"
+    },
+    {
+      "pattern": "1100000000001100110000001001111",
+      "recipe": "rigid-attachment(wedge(comb-space, real-line))"
+    },
+    {
+      "pattern": "1100000000000110000000000000000",
+      "recipe": "uniform-cone(rsw-space)"
+    },
+    {
+      "pattern": "1100000000000110010000000000000",
+      "recipe": "uniform-cone(sum(countable-power-pseudo-arc, metric-fan))"
+    },
+    {
+      "pattern": "1100000000000111110000000000000",
+      "recipe": "uniform-cone(countable-power-pseudo-arc)"
+    },
+    {
+      "pattern": "1000000000000010001000000000000",
+      "recipe": "wedge(erdos-star, uniform-cone(erdos-star))"
+    },
+    {
+      "pattern": "1100000000000110001000000000000",
+      "recipe": "uniform-cone(erdos-star)"
+    },
+    {
+      "pattern": "1100000000000110000000001000000",
+      "recipe": "rigid-attachment(uniform-cone(rsw-space))"
+    },
+    {
+      "pattern": "1100000000000110010000001000000",
+      "recipe": "rigid-attachment(uniform-cone(sum(countable-power-pseudo-arc, metric-fan)))"
+    },
+    {
+      "pattern": "1100000000000111110000001000000",
+      "recipe": "rigid-attachment(uniform-cone(countable-power-pseudo-arc))"
+    },
+    {
+      "pattern": "0000000000000000000000000000001",
+      "recipe": "sum(baire-space, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "1000000000000000000000000000001",
+      "recipe": "wedge(plane, wedge(finite-erdos-star, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000000000000000000001",
+      "recipe": "wedge(plane, wedge(irrational-coordinate-plane, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000100000000000000001",
+      "recipe": "wedge(plane, punctured-rigid-attachment(product(plane, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "0000000000000000010000000000001",
+      "recipe": "product(infinite-cage, pol-compactum)"
+    },
+    {
+      "pattern": "1000000000000000010000000000001",
+      "recipe": "product(infinite-cage, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "1100000000000000010000000000001",
+      "recipe": "wedge(torus, wedge(rational-tangent-disc, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000100010000000000001",
+      "recipe": "product(rational-tangent-disc, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "0000000000000000110000000000001",
+      "recipe": "sum(plane, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "1000000000000000110000000000001",
+      "recipe": "wedge(pseudo-arc, wedge(plane, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000000110000000000001",
+      "recipe": "wedge(integer-punctured-plane, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "1100000000000100110000000000001",
+      "recipe": "wedge(plane, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "0000000000000001110000000000001",
+      "recipe": "sum(tadpole, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "1000000000000001110000000000001",
+      "recipe": "wedge(dyadic-solenoid, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "1100000000000001110000000000001",
+      "recipe": "wedge(torus, uniform-cone(pol-compactum))"
+    },
+    {
+      "pattern": "0000000000000000001000000000001",
+      "recipe": "sum(finite-erdos-star, product(baire-space, pol-compactum))"
+    },
+    {
+      "pattern": "1000000000000000001000000000001",
+      "recipe": "wedge(finite-erdos-star, product(irrational-coordinate-plane, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "0000000000000000000000001000001",
+      "recipe": "sum(marker-tree-cut-rigid, rigid-attachment(product(plane, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "1000000000000000000000001000001",
+      "recipe": "rigid-attachment(product(finite-erdos-star, wedge(torus, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "1100000000000000000000001000001",
+      "recipe": "rigid-attachment(product(irrational-coordinate-plane, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000100000000001000001",
+      "recipe": "rigid-attachment(wedge(plane, punctured-rigid-attachment(product(plane, uniform-cone(pol-compactum)))))"
+    },
+    {
+      "pattern": "0000000000000000010000001000001",
+      "recipe": "sum(rigid-attachment(product(infinite-cage, uniform-cone(pol-compactum))), rigid-square)"
+    },
+    {
+      "pattern": "1000000000000000010000001000001",
+      "recipe": "rigid-attachment(product(infinite-cage, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000000010000001000001",
+      "recipe": "rigid-attachment(product(rational-tangent-disc, wedge(torus, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "1100000000000100010000001000001",
+      "recipe": "rigid-attachment(product(rational-tangent-disc, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "0000000000000000110000001000001",
+      "recipe": "sum(rigid-attachment(product(plane, uniform-cone(pol-compactum))), rigid-square)"
+    },
+    {
+      "pattern": "1000000000000000110000001000001",
+      "recipe": "rigid-attachment(product(closed-topologists-sine-curve-times-real-line, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000000110000001000001",
+      "recipe": "rigid-attachment(product(moore-ray, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000100110000001000001",
+      "recipe": "rigid-attachment(product(plane, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "0000000000000001110000001000001",
+      "recipe": "sum(rigid-attachment(product(torus, uniform-cone(pol-compactum))), rigid-square)"
+    },
+    {
+      "pattern": "1000000000000001110000001000001",
+      "recipe": "rigid-attachment(product(dyadic-solenoid, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000001110000001000001",
+      "recipe": "rigid-attachment(product(torus, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "0000000000000000001000001000001",
+      "recipe": "sum(marker-tree-cut-rigid, punctured-rigid-attachment(product(plane, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "1000000000000000001000001000001",
+      "recipe": "punctured-rigid-attachment(product(pseudo-arc, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000000001000001000001",
+      "recipe": "punctured-rigid-attachment(product(torus, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "1100000000000100001000001000001",
+      "recipe": "punctured-rigid-attachment(product(plane, uniform-cone(pol-compactum)))"
+    },
+    {
+      "pattern": "0000000000000000000100001000001",
+      "recipe": "sum(one-point-space, punctured-rigid-attachment(product(plane, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "0000000000000000010100001000001",
+      "recipe": "sum(one-point-space, rigid-attachment(product(infinite-cage, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "0000000000000000110100001000001",
+      "recipe": "sum(one-point-space, rigid-attachment(product(plane, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "0000000000000001110100001000001",
+      "recipe": "sum(one-point-space, rigid-attachment(product(torus, uniform-cone(pol-compactum))))"
+    },
+    {
+      "pattern": "1100000000000010000000000000011",
+      "recipe": "wedge(real-projective-plane, uniform-cone(rsw-section-sum))"
+    },
+    {
+      "pattern": "1100000000000110000000000000011",
+      "recipe": "uniform-cone(sum(rsw-section-sum, cantor-set))"
+    },
+    {
+      "pattern": "1000000000000010001000000000011",
+      "recipe": "wedge(marker-tree-sum-double, uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "1100000000000110001000000000011",
+      "recipe": "uniform-cone(marker-tree-sum-double)"
+    },
+    {
+      "pattern": "1100000000000010000000001000011",
+      "recipe": "rigid-attachment(wedge(rp2-cylinder, uniform-cone(rsw-section-sum)))"
+    },
+    {
+      "pattern": "1100000000000110000000001000011",
+      "recipe": "rigid-attachment(uniform-cone(rsw-section-sum))"
+    },
+    {
+      "pattern": "1100000000000010000000000000111",
+      "recipe": "wedge(real-projective-plane, uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "1000000000000010001000000000111",
+      "recipe": "wedge(finite-erdos-star, uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "1100000000000010000000001000111",
+      "recipe": "rigid-attachment(wedge(rp2-cylinder, uniform-cone(baire-space)))"
+    },
+    {
+      "pattern": "1100000000000100000000000001111",
+      "recipe": "wedge(real-line, uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "1100000000000110000000000001111",
+      "recipe": "uniform-cone(discrete-rational-extension)"
+    },
+    {
+      "pattern": "1100000000000100010000000001111",
+      "recipe": "wedge(real-line, uniform-cone(cantor-set-times-naturals))"
+    },
+    {
+      "pattern": "1100000000000110010000000001111",
+      "recipe": "uniform-cone(cantor-set-times-naturals)"
+    },
+    {
+      "pattern": "1100000000001110010000000001111",
+      "recipe": "uniform-cone(metric-fan)"
+    },
+    {
+      "pattern": "1100000000000100110000000001111",
+      "recipe": "wedge(real-line, uniform-cone(cantor-set))"
+    },
+    {
+      "pattern": "1100000000000111110000000001111",
+      "recipe": "uniform-cone(cantor-set)"
+    },
+    {
+      "pattern": "1000000000000010001000000001111",
+      "recipe": "wedge(marker-tree-nat-double, uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "1100000000000110001000000001111",
+      "recipe": "uniform-cone(baire-space)"
+    },
+    {
+      "pattern": "1100000000000100000000001001111",
+      "recipe": "rigid-attachment(wedge(real-line, uniform-cone(baire-space)))"
+    },
+    {
+      "pattern": "1100000000000010000000001001111",
+      "recipe": "rigid-attachment(wedge(uniform-cone(baire-space), warsaw-circle))"
+    },
+    {
+      "pattern": "1100000000000110000000001001111",
+      "recipe": "rigid-attachment(uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "1100000000000100010000001001111",
+      "recipe": "rigid-attachment(wedge(real-line, uniform-cone(cantor-set-times-naturals)))"
+    },
+    {
+      "pattern": "1100000000000010010000001001111",
+      "recipe": "rigid-attachment(wedge(uniform-cone(cantor-set-times-naturals), warsaw-circle))"
+    },
+    {
+      "pattern": "1100000000000110010000001001111",
+      "recipe": "rigid-attachment(uniform-cone(cantor-set-times-naturals))"
+    },
+    {
+      "pattern": "1100000000001110010000001001111",
+      "recipe": "rigid-attachment(uniform-cone(metric-fan))"
+    },
+    {
+      "pattern": "1100000000000100110000001001111",
+      "recipe": "rigid-attachment(wedge(real-line, uniform-cone(cantor-set)))"
+    },
+    {
+      "pattern": "1100000000000011110000001001111",
+      "recipe": "rigid-attachment(wedge(uniform-cone(cantor-set), warsaw-circle))"
+    },
+    {
+      "pattern": "1100000000000111110000001001111",
+      "recipe": "rigid-attachment(uniform-cone(cantor-set))"
+    },
+    {
+      "pattern": "1100000000000100001000001001111",
+      "recipe": "punctured-rigid-attachment(uniform-cone(cantor-set))"
+    },
+    {
+      "pattern": "1110000000000110010000000000000",
+      "recipe": "wedge(countable-metric-hedgehog, hilbert-cube)"
+    },
+    {
+      "pattern": "1110000000000110010000001000000",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, hilbert-cube))"
+    },
+    {
+      "pattern": "1100000000000110010000000000011",
+      "recipe": "wedge(wedge(uniform-cone(metric-fan), cube-bouquet), unit-interval)"
+    },
+    {
+      "pattern": "1110000000000110010000000000011",
+      "recipe": "wedge(wedge(countable-metric-hedgehog, cube-bouquet), unit-interval)"
+    },
+    {
+      "pattern": "1100000000000111110000000000011",
+      "recipe": "wedge(wedge(comb-space, cube-bouquet), unit-interval)"
+    },
+    {
+      "pattern": "1100000000000110010000001000011",
+      "recipe": "rigid-attachment(wedge(uniform-cone(metric-fan), cube-bouquet))"
+    },
+    {
+      "pattern": "1110000000000110010000001000011",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, cube-bouquet))"
+    },
+    {
+      "pattern": "1100000000000111110000001000011",
+      "recipe": "rigid-attachment(wedge(comb-space, cube-bouquet))"
+    },
+    {
+      "pattern": "1100000000000110010000000000111",
+      "recipe": "wedge(wedge(uniform-cone(metric-fan), closed-square), unit-interval)"
+    },
+    {
+      "pattern": "1110000000000110010000000000111",
+      "recipe": "wedge(wedge(countable-metric-hedgehog, closed-square), unit-interval)"
+    },
+    {
+      "pattern": "1100000000000111110000000000111",
+      "recipe": "wedge(wedge(comb-space, closed-square), unit-interval)"
+    },
+    {
+      "pattern": "1100000000000110000000001000111",
+      "recipe": "rigid-attachment(wedge(uniform-cone(baire-space), closed-square))"
+    },
+    {
+      "pattern": "1100000000000110010000001000111",
+      "recipe": "rigid-attachment(wedge(uniform-cone(metric-fan), closed-square))"
+    },
+    {
+      "pattern": "1110000000000110010000001000111",
+      "recipe": "rigid-attachment(wedge(countable-metric-hedgehog, closed-square))"
+    },
+    {
+      "pattern": "1100000000000111110000001000111",
+      "recipe": "rigid-attachment(wedge(comb-space, closed-square))"
+    },
+    {
+      "pattern": "1100000000000010010000000001111",
+      "recipe": "wedge(wedge(uniform-cone(cantor-set-times-naturals), warsaw-circle), unit-interval)"
+    },
+    {
+      "pattern": "1100000000001010010000000001111",
+      "recipe": "wedge(wedge(countable-metric-hedgehog, warsaw-circle), unit-interval)"
+    },
+    {
+      "pattern": "1000000000001010110000000001111",
+      "recipe": "wedge(topologists-sine-curve-chain, unit-interval)"
+    },
+    {
+      "pattern": "1100000000000011110000000001111",
+      "recipe": "wedge(wedge(uniform-cone(cantor-set), warsaw-circle), unit-interval)"
+    },
+    {
+      "pattern": "1100000000000110000000000000111",
+      "recipe": "wedge(wedge(uniform-cone(baire-space), closed-square), unit-interval)"
+    },
+    {
+      "pattern": "1100000000000010000000000001111",
+      "recipe": "wedge(wedge(uniform-cone(baire-space), warsaw-circle), unit-interval)"
+    },
+    {
+      "pattern": "1000010000001000000000000000000",
+      "recipe": "wedge(erdos-star, arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000000010000000000000",
+      "recipe": "wedge(wedge(countable-power-pseudo-arc, deleted-arcless-comb), arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000000110000000000000",
+      "recipe": "wedge(wedge(countable-power-pseudo-arc, punctured-pseudo-arc), arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000001110000000000000",
+      "recipe": "wedge(countable-power-pseudo-arc, arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000000000000000000011",
+      "recipe": "wedge(wedge(marker-tree-sum-rigid, pseudo-arc), arcless-frame)"
+    },
+    {
+      "pattern": "1000010000001000000000000000011",
+      "recipe": "wedge(marker-tree-sum-rigid, arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000000000000000000111",
+      "recipe": "wedge(wedge(finite-erdos-star, pseudo-arc), arcless-frame)"
+    },
+    {
+      "pattern": "1000010000001000000000000000111",
+      "recipe": "wedge(finite-erdos-star, arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000000000000000001111",
+      "recipe": "wedge(wedge(marker-tree-nat-rigid, pseudo-arc), arcless-frame)"
+    },
+    {
+      "pattern": "1000010000001000000000000001111",
+      "recipe": "wedge(marker-tree-nat-rigid, arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000000010000000001111",
+      "recipe": "wedge(wedge(deleted-arcless-comb, pseudo-arc), arcless-frame)"
+    },
+    {
+      "pattern": "1000010000001000010000000001111",
+      "recipe": "wedge(deleted-arcless-comb, arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000000110000000001111",
+      "recipe": "wedge(wedge(punctured-arcless-comb, pseudo-arc), arcless-frame)"
+    },
+    {
+      "pattern": "1000010000001000110000000001111",
+      "recipe": "wedge(punctured-arcless-comb, arcless-frame)"
+    },
+    {
+      "pattern": "1000010000000001110000000001111",
+      "recipe": "wedge(pseudo-arc, arcless-frame)"
+    },
+    {
+      "pattern": "1000010000001001110000000001111",
+      "recipe": "arcless-frame"
     }
   ]
 }

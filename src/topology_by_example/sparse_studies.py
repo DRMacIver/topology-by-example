@@ -32,9 +32,17 @@ def solution_literals(properties, pattern, ambient=()):
     return [(p, True) for p in ambient] + [(p, b == "1") for p, b in zip(properties, pattern)]
 
 
-def check_solution(content, problem_id, properties, pattern, ambient=()):
+def solution_catalogue(content, witnesses):
+    """Read the statement and award files once per batch, never across checks."""
+    if any(solution_id(w["recipe"]) for w in witnesses):
+        from .reconstruction import catalogue_rows
+        return catalogue_rows(content)
+
+
+def check_solution(content, problem_id, properties, pattern, ambient=(), *, catalogue=None):
     from .reconstruction import can_reconstruct
-    if not can_reconstruct(content, problem_id, solution_literals(properties, pattern, ambient)):
+    wanted = solution_literals(properties, pattern, ambient)
+    if not can_reconstruct(content, problem_id, wanted, catalogue=catalogue):
         raise ValueError(f"{problem_id} does not establish the full study pattern and ambient hypotheses")
 
 
@@ -422,11 +430,11 @@ def conditional_witnesses(c, s) -> dict[int, list]:
     return out
 
 
-def check_witness(c, s, witness):
+def check_witness(c, s, witness, *, catalogue=None):
     """Revalidate an unconditional manifest witness against its exact signed row."""
     recipe, pattern = witness["recipe"], witness["pattern"]
     if problem_id := solution_id(recipe):
-        check_solution(c, problem_id, s.properties, pattern, s.ambient)
+        check_solution(c, problem_id, s.properties, pattern, s.ambient, catalogue=catalogue)
     elif recipe_pattern(c, s.properties, recipe, ambient=s.ambient)[0] != word(pattern):
         raise ValueError("sparse witness pattern does not match its recipe")
 
@@ -470,9 +478,10 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
     problems = list(prechecked_problems) if prechecked_problems is not None else proof_problems(c, s, lean_dir)
     rep = SliceReport(s.id, {}, problems)
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
+    catalogue = solution_catalogue(c, witnesses.values())
     for row, witness in witnesses.items():
         try:
-            check_witness(c, s, witness)
+            check_witness(c, s, witness, catalogue=catalogue)
         except (ValueError, KeyError) as exc:
             problems.append(f"{witness['pattern']}: {exc}")
     try:

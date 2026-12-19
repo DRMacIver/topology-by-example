@@ -525,3 +525,41 @@ def test_profile_dag_keeps_conditional_examples_out_of_zfc_seeds(tmp_path, monke
                                     sparse.ConditionalRecipe("s110", ("toy-axiom",)))
     assert _collect_study_witness_bits(c, s.properties, ()) == ({3}, {4})
     assert _collect_study_witness_bits(c, s.properties, ("extra",)) == (set(), set())
+
+
+def test_solution_replay_reads_catalogue_once_per_batch(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from topology_by_example import reconstruction
+    from topology_by_example.profile_dag import _collect_study_witness_bits
+    from topology_by_example.study_replay import replay
+
+    root, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    s = c.slices["toy"]
+    patterns = {"TBE-OP-0001": "001", "TBE-OP-0002": "110"}
+    select(root / "certificates/toy.json", [
+        {"pattern": pattern, "verified_witnesses": [f"solution({key.lower()})"]}
+        for key, pattern in patterns.items()
+    ])
+    reads = []
+
+    def read_catalogue(content):
+        reads.append(content)
+        rows = {key: sparse.solution_literals(s.properties, pattern) for key, pattern in patterns.items()}
+        return rows, {key: SimpleNamespace(resolution="proved", lean_declaration="Example.result")
+                      for key in patterns}
+
+    monkeypatch.setattr(reconstruction, "catalogue_rows", read_catalogue)
+    assert replay(c, s).unconditional == {3, 4}
+    assert len(reads) == 1
+    c = load_content(root)
+    s = c.slices["toy"]
+    reads.clear()
+    assert _collect_study_witness_bits(c, s.properties, ()) == ({3, 4}, set())
+    assert len(reads) == 1
+    del patterns["TBE-OP-0002"]
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        replay(c, s)
+    assert len(reads) == 2
+    with pytest.raises(ValueError, match="not a proved single-carrier"):
+        _collect_study_witness_bits(c, s.properties, ())
+    assert len(reads) == 3

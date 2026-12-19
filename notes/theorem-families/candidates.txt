@@ -1,0 +1,18 @@
+# additional provisional counterexamples used for a second pass
+cross-fan strategically-k-rothberger ~hemicompact
+branch-pair ~k-lindelof
+golomb-fan ~k-menger
+thick-sequential-fan ~k-menger
+thick-ultrafilter-fan ~k-menger
+block-fan symmetrizable t1 strategically-k-menger ~k-rothberger ~countably-paracompact metacompact hereditarily-lindelof strategically-rothberger cardinality-c
+pinched-discs compact metrizable lc ~weakly-locally-simply-connected
+one-row symmetrizable t1 strategically-k-rothberger ~hemicompact ~countably-paracompact metacompact hereditarily-lindelof strategically-rothberger cardinality-c
+baire-ideal frechet-urysohn t1 ultraparacompact strategically-rothberger ~sigma-relatively-compact
+cofinite-descending-circles t1 lc ~locally-simply-connected ~locally-contractible
+telescope h-space trivial-first-homology torsion-free-fundamental-group ~abelian-fundamental-group locally-path-connected
+large-cube homogeneous countable-chain-condition compact t2 ~density-at-most-c
+large-character countable-pi-weight compact countable-chain-condition cardinality-c ~weight-at-most-c has-generic-point
+pinched-balls compact metrizable lc locally-simply-connected ~weakly-locally-contractible
+filled-discs compact metrizable lc contractible ~locally-simply-connected
+filled-balls compact metrizable lc locally-simply-connected contractible ~locally-contractible
+finite-group h-space trivial-first-homology finite-fundamental-group ~torsion-free-fundamental-group ~abelian-fundamental-group locally-path-connected

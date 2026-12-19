@@ -2356,7 +2356,9 @@ def _collect_study_witness_bits(
     """Return independently replayed unconditional and guarded witness sets."""
     from . import compact_profiles
     from .content import CONTENT_DIR
-    from .sparse_studies import check_witness, conditional_witnesses, load_witnesses_config, word
+    from .sparse_studies import (
+        check_witness, conditional_witnesses, load_witnesses_config, solution_catalogue, word,
+    )
 
     unconditional, conditional = set(), set()
     for sl in c.slices.values():
@@ -2365,8 +2367,9 @@ def _collect_study_witness_bits(
         if not sl.sparse:
             continue
         config = sl.sparse.manifest or load_witnesses_config(sl.sparse.path, sl.properties)
+        catalogue = solution_catalogue(c, config["witnesses"])
         for witness in config["witnesses"]:
-            check_witness(c, sl, witness)
+            check_witness(c, sl, witness, catalogue=catalogue)
             unconditional.add(word(witness["pattern"]))
         if (sl.id == compact_profiles.STUDY and sl.sparse.manifest
                 and c.root.resolve() == CONTENT_DIR.resolve()):

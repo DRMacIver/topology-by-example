@@ -64,6 +64,7 @@ def main():
         WITNESSES_FORMAT,
         write_witnesses_config,
         check_witness,
+        solution_catalogue,
     )
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -117,10 +118,11 @@ def main():
             }
             for row in inv["rows"]
         ]
+        catalogue = solution_catalogue(content, rows)
         for row in rows:
             if row["pattern"] not in study.sparse.manifest["candidate_patterns"]:
                 parser.error(f"{row['pattern']} is outside the SAT projection")
-            check_witness(content, study, row)
+            check_witness(content, study, row, catalogue=catalogue)
         if sid in args.share and sid not in args.reselect_witnesses:
             # Keep every previously selected witness and its original ordering.
             from topology_by_example.sparse_studies import load_witnesses_config

@@ -1,0 +1,31 @@
+---
+name: Arc attached to the product of the Higman order complex and the two-sphere
+family: marked-cw-products
+hypothesis: [higman, no-plane, no-torsion-factor, no-odd-sphere, extended, plain, marked, sphere]
+order: 4
+witness: {m: TopologyByExample.CWProducts.Model.sphere false false true true}
+witness_proofs:
+  higman: by decide
+  no-plane: by decide
+  no-torsion-factor: by decide
+  no-odd-sphere: by decide
+  extended: by decide
+  plain: by decide
+  marked: by decide
+  sphere: by decide
+example: an arc attached to the product of the Higman order complex and the two-sphere
+example_name: an arc attached to the product of the Higman order complex and the two-sphere
+construction: base
+forms:
+  subject: an arc attached to the product of the Higman order complex and the two-sphere
+---
+## Definition
+
+In the [family of prisms and attachments](../../families/marked-cw-products/index.md), let $Y=A\times S^2$
+be the product of the Higman order complex and the two-sphere. Attach the initial endpoint of a closed interval to a vertex of $Y$.
+
+## Description
+
+The sphere is a retract, so the antipodal map gives a [fixed-point-free self-map](../../families/marked-cw-products/values/not-fpp.md).
+Every homeomorphism [has a fixed point](../../families/marked-cw-products/values/hfpp.md).
+There are [finitely many homeomorphism orbits](../../families/marked-cw-products/values/orbits.md).

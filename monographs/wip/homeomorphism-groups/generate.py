@@ -1,8 +1,8 @@
 """Deterministic generator for data-backed LaTeX tables, diagrams, and appendices
 of Topology by Example WIP: Homeomorphism Groups.
 
-Reads canonical data from content/, data/sources/index.yaml, and
-content/certificates/homeomorphism-groups/manifest.json.
+Reads data/sources/index.yaml and
+the study projection and selected witnesses in content/.
 """
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from topology_by_example.content import load_content, parse_expr, space_requirements
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
+from topology_by_example.slices import slice_problems
+from topology_by_example.sparse_studies import solution_id
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "homeomorphism-groups"
@@ -215,7 +217,7 @@ def tex_escape(text: str) -> str:
 
 def lean_code_tex(text: str) -> str:
     s = tex_escape(text)
-    s = s.replace(".", r".\allowbreak{}")
+    s = s.replace("-", r"-\allowbreak{}").replace(".", r".\allowbreak{}")
     s = s.replace(r"\_", r"\_\allowbreak{}")
     s = re.sub(r"([a-z])([A-Z])", r"\1\\allowbreak{}\2", s)
     return r"\texttt{" + s + "}"
@@ -238,7 +240,7 @@ def format_expr_tex(expr, space_names: dict[str, str], top: bool = True) -> str:
         return tex_escape(space_names.get(expr, expr))
     op, args = expr
     if op == "solution":
-        return f"Witness for {tex_escape(args[0].upper())}"
+        return rf"\href{{https://topologybyexample.com/problems/{args[0]}.html}}{{{args[0].upper()}}}"
     if op == "sum":
         inner = format_expr_tex(args[0], space_names, False) + r" $\oplus$ " + format_expr_tex(args[1], space_names, False)
         return inner if top else "(" + inner + ")"
@@ -248,12 +250,12 @@ def format_expr_tex(expr, space_names: dict[str, str], top: bool = True) -> str:
     if op == "wedge":
         inner = format_expr_tex(args[0], space_names, False) + r" $\vee$ " + format_expr_tex(args[1], space_names, False)
         return inner if top else "(" + inner + ")"
-    sym = OP_DISPLAY.get(op, tex_escape(op))
+    sym = OP_DISPLAY.get(op, rf"\text{{{tex_escape(op)}}}")
     inner = ", ".join(format_expr_tex(a, space_names, True) for a in args)
     return f"${sym}$({inner})"
 
 
-def generate_meta(m: dict) -> str:
+def generate_meta(m: dict, n_open: int) -> str:
     meta = safe_load_yaml((MONOGRAPH_DIR / "monograph.yaml").read_text(encoding="utf-8"))
     date_obj = dt.date.fromisoformat(str(meta["date"]))
     date_fmt = date_obj.strftime("%d %B %Y").lstrip("0")
@@ -264,8 +266,9 @@ def generate_meta(m: dict) -> str:
     n_cands = len(m["candidate_patterns"])
     n_zfc = len(m["witnesses"])
     n_unres = n_cands - n_zfc
+    n_solutions = sum(solution_id(w["recipe"]) is not None for w in m["witnesses"])
     return "\n".join([
-        "% Auto-generated from monograph.yaml and manifest.json",
+        "% Auto-generated from monograph.yaml and the projected study",
         f"\\newcommand{{\\MonographSeriesHeader}}{{{series} --- Work in Progress}}",
         f"\\newcommand{{\\MonographFullTitle}}{{{series} (WIP): {title}}}",
         f"\\newcommand{{\\MonographTitle}}{{{title}}}",
@@ -275,6 +278,10 @@ def generate_meta(m: dict) -> str:
         f"\\newcommand{{\\MonographYear}}{{{date_obj.year}}}",
         f"\\newcommand{{\\HomeoCandCount}}{{{n_cands:,}}}",
         f"\\newcommand{{\\HomeoZfcCount}}{{{n_zfc:,}}}",
+        f"\\newcommand{{\\HomeoConstructionCount}}{{{n_zfc - n_solutions:,}}}",
+        f"\\newcommand{{\\HomeoSolutionCount}}{{{n_solutions:,}}}",
+        f"\\newcommand{{\\HomeoOpenCount}}{{{n_open:,}}}",
+        f"\\newcommand{{\\HomeoUnassignedCount}}{{{n_unres - n_open:,}}}",
         f"\\newcommand{{\\HomeoUnresCount}}{{{n_unres:,}}}",
         "",
     ])
@@ -403,12 +410,15 @@ def generate_bucket_tables(c, m) -> str:
     wits = [w["pattern"] for w in m["witnesses"]]
 
     def render_table(caption: str, label: str, rows: list[tuple[str, object]]) -> list[str]:
+        if any(sum(test(p) for _, test in rows) != 1 for p in cands):
+            raise ValueError(f"{label} does not partition the candidates")
         out = [
             r"\begin{table}[htbp]",
             r"\centering",
             f"\\caption{{{caption}}}",
             f"\\label{{{label}}}",
             r"\footnotesize",
+            r"\setlength{\tabcolsep}{4pt}",
             r"\begin{tabular}{@{}l r r r r@{}}",
             r"\toprule",
             r"Stratum & Candidates & $\ZFC$ witnesses & Unresolved & Share realised \\",
@@ -583,7 +593,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified $T_0$ homeomorphism-group profiles obtained by replaying constructions with the verified library. Each 23-bit string records truth values in the canonical property order of Table~\\ref{{tab:homeo-property-coverage}}, grouped into the four thematic blocks ($6 + 7 + 3 + 7$).",
+        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified $T_0$ homeomorphism-group profiles in this study. A linked problem number identifies a proved existence statement supplying all the indicated signs. Each 23-bit string records truth values in the canonical property order of Table~\\ref{{tab:homeo-property-coverage}}, grouped into the four thematic blocks ($6 + 7 + 3 + 7$).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -614,16 +624,16 @@ def generate_spaces_appendix(c, m, space_names) -> str:
     all_spaces = sorted(zfc_spaces, key=lambda sid: (space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists the {len(all_spaces)} catalogue spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their Lean carrier types or catalogue identifiers.",
+        f"This appendix lists the {len(all_spaces)} named spaces used in the explicit $\\ZFC$ constructions, with Lean~4 carrier types where available and otherwise the identifiers of the constructions. Ingredients need not themselves satisfy $T_0$.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Carrier or construction ID} \\",
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Carrier or construction ID} \\",
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -649,7 +659,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     direct = []
     for tid, t in sorted(c.theorems.items()):
-        if not t.zfc or t.status != "lean" or t.kind != "implication":
+        if not t.zfc or not t.unconditional or t.status != "lean" or t.kind != "implication":
             continue
         lits = list(t.hypotheses) + ([t.conclusion] if t.conclusion is not None else [])
         if all(p in allowed for p, _ in lits) and any(p in props for p, _ in lits):
@@ -764,10 +774,27 @@ def generate_bib(bib_entries: list[dict]) -> str:
 def build_all() -> dict[str, str]:
     c = load_content()
     m = c.slices[STUDY_ID].sparse.manifest
+    if list(m["properties"]) != [p for _, group in PROP_GROUPS for p in group]:
+        raise ValueError("profile order differs from the printed property order")
+    candidates = set(m["candidate_patterns"])
+    witnesses = {w["pattern"] for w in m["witnesses"]}
+    if len(candidates) != len(m["candidate_patterns"]) or len(witnesses) != len(m["witnesses"]):
+        raise ValueError("duplicate study profile")
+    if not witnesses <= candidates:
+        raise ValueError("witness outside the projected study")
+    study = c.slices[STUDY_ID]
+    idx = {p: i for i, p in enumerate(study.properties)}
+    # A single profile can bear on more than one question.
+    opened = set()
+    for pid, literals in slice_problems(c, study):
+        words = {w for w in candidates if all((w[idx[p]] == "1") == v for p, v in literals)}
+        if not words or words & witnesses:
+            raise ValueError(f"question {pid} is excluded or already witnessed")
+        opened.update(words)
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {
-        "meta.tex": generate_meta(m),
+        "meta.tex": generate_meta(m, len(opened)),
         "summary_tables.tex": generate_summary_tables(c, m),
         "bucket_tables.tex": generate_bucket_tables(c, m),
         "frontier_triage.tex": generate_frontier_triage(m),

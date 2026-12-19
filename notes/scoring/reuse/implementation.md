@@ -4,7 +4,24 @@ The [review](README.md) used an earlier revision. Two comparisons below
 hold the 305 properties and the underlying mathematical records fixed
 within each comparison. No award or historical snapshot was edited.
 
-## Integration against main
+## Reconciliation with the larger study inventories
+
+At `844b076b1` the inventories already contain 16 of the 71 patterns
+shared in the experiment below. These comprise all eight Polish patterns
+and eight of the thirteen homeomorphism-group patterns. Keep the existing
+choice of witness on every overlap. Replaying the enlarged pool across all
+ten sparse studies finds one further example, the Boolean-valued continuous
+functions on Cantor space with the pointwise topology. This gives the
+homeomorphism-group pattern `00000011101101011100000`.
+
+The resulting difference from that revision is 39 names and 17 compound
+recipes. Compact Hausdorff gains three selections, Homeomorphism groups six
+and Other properties 47. The homeomorphism-group study now has 1,025
+unconditional examples among 2,999 candidates. Its 812 explicit examples
+and 213 existence results are checked separately. Polish stays at 855
+among 2,351. The global comparisons below keep their original inputs.
+
+## Integration against the snapshot at cf7053e46
 
 The snapshot in `cf7053e46` measured the content at `9a0fbb632`. The
 integration uses that same content plus the 71 shared recipes, with no

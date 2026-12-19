@@ -75,6 +75,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   11 topological constructions, and 2,005 canonical theorems spanning separation, covering,
   compactness, connectedness, compact Hausdorff / Banach-space compacta, Polish spaces,
   non-Hausdorff / domain theory, and homeomorphism groups.
+  For the homeomorphism group study, see the independent modules
+  `Theorems/ClopenCompression` (compact-open inversion),
+  `Theorems/CountableActions`, `Theorems/LocalActions` and `Theorems/LocalActionsSwaps`
+  (strong local homogeneity), `Theorems/RigidMetricBouquet` and `Spaces/RigidSquareBouquet`
+  (a nonseparable rigid metric space), `Spaces/RefinedTreeApex` (a countable rigid
+  non-Hausdorff space), and `Spaces/CountableActionsPlane` and
+  `Spaces/CountableActionsCyclic` (two countably infinite group examples).
+  Study coverage is computed externally from these and other checked claims.
 - **`Slices/` (164 files, ~762k lines):** Machine-checked sparse classification certificates and
   complete decision procedures backing the *Topology by Example* monographs — Volume 1
   (*Separation, Connectedness, and Covering*: 30 properties, complete at 1,448 ZFC + 19
@@ -256,6 +264,50 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 countable pseudocharacter are countable. It follows that every path in the space is constant.
 `Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
 compactly coherent.
+
+The [ranked triples](../notes/triple-priorities/investigation.md) also use
+`Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
+`Theorems/WellBasedPaths.lean` for exclusions. Witnesses use
+`Theorems/CofiniteContractible.lean`, `Operators/SumCompactCovers.lean` and
+the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgehog`,
+`OddSupportBingH`, `RealUpperFaces` and `SierpinskiPowerGeneric`.
+`Operators/ClosedExtensionK.lean` transfers the k-Lindelöf property across a closed
+extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
+relative compactness and para-Lindelöfness.
+`Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
+compact Hausdorff subsets. `Spaces/CornerCube.lean` modifies the cube topology
+at one corner to separate local arc connectedness from arc connectedness.
+`Spaces/CocompactOrdinal.lean` separates the compact map and compact subspace
+tests in a space with unique sequential limits.
+`Theorems/CutPointDensity.lean` bounds the size of a cut-point space using a dense set.
+`Theorems/PCompactTests.lean` and `Theorems/PSpaceCovers.lean` analyse compact maps,
+cover selection and Markov strategies for P-spaces.
+`Theorems/ScottMinima.lean` partitions subparacompact Scott spaces and C-spaces into
+compact clopen sets.
+`Theorems/DiagonalExtent.lean` and `Theorems/ChoquetSobriety.lean` apply Gδ
+hypotheses to cardinal bounds and generic points.
+`Theorems/CoherentKThree.lean` proves closedness of compact sets by testing
+on compact Hausdorff subspaces.
+`Theorems/LocalGDelta.lean` obtains countable pseudocharacter from Hausdorff charts.
+`Theorems/NormalCovers.lean` treats collectionwise separation.
+`Theorems/PPointStars.lean` and `Theorems/NetworkCoherence.lean` give criteria
+for ultraparacompactness and coherence. `Theorems/FilteredOrbits.lean` uses
+maximal points of the specialisation preorder in well-filtered spaces.
+`Spaces/ParticularFour.lean` gives the four-point witness at rank 57.
+`Theorems/LocalWeight.lean` bounds the size of a locally countable space from a basis.
+`Theorems/CountableCozero.lean` proves basic disconnectedness for two classes of
+locally countable spaces.
+`Theorems/NetworkGDelta.lean` gives subparacompactness by intersecting network
+closures with closed pieces of open sets.
+`Theorems/CompactPieceSelection.lean` gives a strategy for the cross fan using
+compact pieces with countably many exceptions. The homotopy lifts in
+`Spaces/CofiniteDescendingCircles.lean` give a T₁ example separating the local
+contraction properties. `Theorems/CrossFanStars.lean` gives a star-finite
+refinement when the nonisolated points lie in a compact set.
+`Theorems/DiscreteCompactTest.lean` extracts a compact Hausdorff test from
+a convergent sequence in a well-filtered T₁ space.
+`Theorems/CechCompleteSelection.lean` obtains compact neighbourhoods from
+Čech completeness and k-Menger selections.
 
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
@@ -1488,6 +1540,15 @@ arc connectedness of indiscrete locally arc-connected spaces.
     `ℝP² ∨ ℝP²`.
   - `TopologyByExample/Spaces/RationalProductGadgets.lean`: `K × ℝP² × ℂP²` and
     `K × ΣℝP² × ℂP²`.
+  - `TopologyByExample/Spaces/HigmanRealization.lean` transfers the homology and fundamental
+    group of the 84-point acyclic order to its realisation. `CWProductAttachments.lean`
+    treats arcs, prisms and single or paired oscillating cylinders. `HigmanProducts.lean`
+    applies these constructions to nine products with the Higman and icosahedral complexes.
+  - `TopologyByExample/Spaces/MoreCWSticks.lean` attaches arcs to `K × S¹` and products of
+    `K ∨ K` with projective planes, suspensions and spheres.
+  - `TopologyByExample/Spaces/AbelianOrderBases.lean` and `TorsionOrderBases.lean` give
+    four complexes of Euler characteristic one with infinite fundamental groups.
+    `InfiniteSphereProducts.lean` modifies their products with the two-sphere.
   - `TopologyByExample/Spaces/HSpaceTransferGadgets.lean`: `ΣℝP² × S³` and `S¹ × ΣℝP² × S²`.
   - `TopologyByExample/Spaces/SuspendedWedgeGadgets.lean`: `(K ∨ K) ∨ ΣℝP²`, alone and times
     `ℂP²`, `S²` and `S³`.
