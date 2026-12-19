@@ -945,6 +945,8 @@ public import TopologyByExample.Theorems.CpBoolSeparable
 public import TopologyByExample.Theorems.CpBoolSeparableDiagonal
 public import TopologyByExample.Theorems.CpBoolSequential
 public import TopologyByExample.Theorems.CpBoolTree
+public import TopologyByExample.Theorems.FrechetGroupProduct
+public import TopologyByExample.Theorems.FrechetJoin
 public import TopologyByExample.Theorems.MarkerDim
 public import TopologyByExample.Theorems.MarkerPiece
 public import TopologyByExample.Theorems.MarkerPieceDim
