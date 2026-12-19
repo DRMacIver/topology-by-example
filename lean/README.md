@@ -81,7 +81,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   (strong local homogeneity), `Theorems/RigidMetricBouquet` and `Spaces/RigidSquareBouquet`
   (a nonseparable rigid metric space), `Spaces/RefinedTreeApex` (a countable rigid
   non-Hausdorff space), and `Spaces/CountableActionsPlane` and
-  `Spaces/CountableActionsCyclic` (two countably infinite group examples).
+  `Spaces/CountableActionsCyclic` (two countably infinite group examples),
+  `Spaces/CountableActionsShift` (the integer action on a chain of rigid squares),
+  `Spaces/CountableActionsIntervals` (the induced rational order action),
+  and `Theorems/DoubleReflections` (properties of a component of a product).
   Study coverage is computed externally from these and other checked claims.
 - **`Slices/` (164 files, ~762k lines):** Machine-checked sparse classification certificates and
   complete decision procedures backing the *Topology by Example* monographs — Volume 1
