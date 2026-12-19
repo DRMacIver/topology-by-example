@@ -26,6 +26,8 @@ from typing import Any, Callable, Iterable, Iterator
 from urllib.parse import urlsplit
 
 from jinja2 import BytecodeCache, Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
+from jinja2.compiler import CodeGenerator
+from jinja2.runtime import Context
 from markupsafe import Markup, escape
 
 from .. import REPO_ROOT, SOURCES_DIR, _query
@@ -654,6 +656,52 @@ class _CompiledTemplates(BytecodeCache):
 _COMPILED = _CompiledTemplates()
 
 
+class _Templates(CodeGenerator):
+    """Jinja's code generator, writing a value under autoescaping through the environment's
+    ``escape_out`` (:func:`_query.escape_out`: the same text as ``markupsafe.escape`` gives, not
+    wrapped in a new ``Markup``) where it has one. A page writes a few thousand values."""
+
+    def _output_child_pre(self, node, frame, finalize) -> None:
+        if frame.eval_ctx.autoescape and not frame.eval_ctx.volatile and _ESCAPE_OUT is not None:
+            self.write("environment.escape_out(")
+            if finalize.src is not None:
+                self.write(finalize.src)
+        else:
+            super()._output_child_pre(node, frame, finalize)
+
+
+_ESCAPE_OUT = getattr(_query, "escape_out", None)
+
+#: the functions of the bound methods a template has called that take no context, evaluation
+#: context or environment from Jinja (:class:`_Calls`)
+_PLAIN_METHODS: set = set()
+
+
+class _Calls(Context):
+    """Jinja's template context, calling a plain bound method (every ``site.…(…)`` of a template)
+    directly: ``Context.call`` asks of each call anew whether the callable wants the context,
+    which is a good part of a page with thousands of calls."""
+
+    def call(__self, __obj, *args, **kwargs):  # noqa: N805 (Jinja's signature)
+        if type(__obj) is _MethodType:
+            function = __obj.__func__
+            if function in _PLAIN_METHODS:
+                if kwargs:
+                    kwargs.pop("_block_vars", None)
+                    kwargs.pop("_loop_vars", None)
+                try:
+                    return __obj(*args, **kwargs)
+                except StopIteration:
+                    return __self.environment.undefined(
+                        "value was undefined because a callable raised a StopIteration exception")
+            if not hasattr(function, "jinja_pass_arg"):
+                _PLAIN_METHODS.add(function)
+        return Context.call(__self, __obj, *args, **kwargs)
+
+
+_MethodType = type(_COMPILED.load_bytecode)
+
+
 class Site:
     """The site model. ``full`` is the whole content; ``c`` is what the site lists: in a
     publishing build, the Lean-verified part (:func:`.publish.lean_only`, restricted to listed
@@ -867,6 +915,10 @@ class Site:
             auto_reload=False,  # (a build reads each template once: no check of its file per page)
             bytecode_cache=_COMPILED,
         )
+        self.env.context_class = _Calls
+        if _ESCAPE_OUT is not None:
+            self.env.code_generator_class = _Templates
+            self.env.escape_out = _ESCAPE_OUT
         self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK,
                                 LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
         self.env.filters["json_script"] = json_script

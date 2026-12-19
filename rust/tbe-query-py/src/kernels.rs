@@ -98,13 +98,13 @@ pub type ScanTuple = (
     Py<PyAny>,
     Vec<Py<PyAny>>,
     Vec<(String, Option<String>, Option<String>, Option<String>)>,
-    String,
+    bool,
     Vec<Py<PyAny>>,
 );
 
 /// Scan a built page for the site check (see `tbe_kernels::htmlscan`). Returns ``None`` when the
 /// page should be parsed by ``html.parser`` instead, otherwise ``(ids, links, problems,
-/// landmarks, text, resources)`` with problems and resources as tagged tuples.
+/// landmarks, unrendered, resources)`` with problems and resources as tagged tuples.
 #[pyfunction]
 pub fn scan_html(
     py: Python<'_>,
@@ -210,7 +210,7 @@ pub fn scan_to_py(py: Python<'_>, sc: tbe_kernels::htmlscan::Scan) -> PyResult<S
         }
         packed.into_pyobject(py)?.into_any().unbind()
     };
-    Ok((sc.ids, links, problems, sc.landmarks, sc.text, res))
+    Ok((sc.ids, links, problems, sc.landmarks, sc.unrendered, res))
 }
 
 /// Fills a character table with Python's own answers for the non-ASCII characters of `texts`
@@ -611,4 +611,52 @@ pub fn check_links(
         }
     }
     Ok(bad)
+}
+
+/// What a template writes for a value under autoescaping, for the site's templates
+/// (``site/build.py``): the text with ``& < > ' "`` replaced as ``markupsafe.escape`` replaces
+/// them for a plain ``str``, and a ``markupsafe.Markup`` as it is. Anything else (a number, an
+/// undefined value, an object with ``__html__``) goes to ``markupsafe.escape`` itself. Unlike
+/// ``markupsafe.escape`` the answer is not wrapped in a new ``Markup``: a template only joins
+/// what it writes.
+#[pyfunction]
+pub fn escape_out<'py>(py: Python<'py>, value: Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
+    use pyo3::sync::PyOnceLock;
+    use pyo3::types::{PyString, PyType};
+    static MARKUP: PyOnceLock<Py<PyType>> = PyOnceLock::new();
+    static ESCAPE: PyOnceLock<Py<PyAny>> = PyOnceLock::new();
+    if value.is_exact_instance_of::<PyString>() {
+        let text = value.cast::<PyString>()?.to_str()?;
+        let Some(first) = text.bytes().position(|b| matches!(b, b'&' | b'<' | b'>' | b'\'' | b'"')) else {
+            return Ok(value);
+        };
+        let mut out = String::with_capacity(text.len() + 16);
+        out.push_str(&text[..first]);
+        let mut from = first;
+        for (i, b) in text.bytes().enumerate().skip(first) {
+            let to = match b {
+                b'&' => "&amp;",
+                b'<' => "&lt;",
+                b'>' => "&gt;",
+                b'\'' => "&#39;",
+                b'"' => "&#34;",
+                _ => continue,
+            };
+            out.push_str(&text[from..i]);
+            out.push_str(to);
+            from = i + 1;
+        }
+        out.push_str(&text[from..]);
+        return Ok(PyString::new(py, &out).into_any());
+    }
+    let markup = MARKUP.get_or_try_init(py, || -> PyResult<_> {
+        Ok(py.import("markupsafe")?.getattr("Markup")?.cast_into::<PyType>()?.unbind())
+    })?;
+    if value.get_type().is(markup.bind(py)) {
+        return Ok(value);
+    }
+    let escape = ESCAPE.get_or_try_init(py, || -> PyResult<_> {
+        Ok(py.import("markupsafe")?.getattr("escape")?.unbind())
+    })?;
+    escape.bind(py).call1((value,))
 }

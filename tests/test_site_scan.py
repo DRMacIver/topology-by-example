@@ -62,7 +62,7 @@ _TOKENS = ["<a", "<p", "<div", "<span", "<script", "<style", "<title", "<pre", "
            "</code>", "</nav>", "</main>", "</A>", ">", "/>", " ", "\n", "\t", " id=", " href=", " src=",
            " class=", " aria-label=", " rel=", " style=", " type=", " srcset=", "=", '"', "'", "x", "#main",
            "Site", "site-nav", "main", "https://e.com/a", "url(x.png)", "stylesheet", "canonical", "{{", "{%",
-           "%}", " r", "&amp;", "&lt;", "&#123;", "&notit;", "&", "<!--", "-->", "--!>", "<!DOCTYPE html>",
+           "%}", " r", "{", "%", "}", "&amp;", "&lt;", "&#123;", "&notit;", "&", "<!--", "-->", "--!>", "<!DOCTYPE html>",
            "<!", "<?", "<", "/", "\x0b", "\xa0", "é", "</ p>"]
 
 
@@ -88,7 +88,9 @@ _ATTRS = ["id", "href", "src", "class", "aria-label", "rel", "style", "type", "s
 _TEXT = ["x", " ", "\n", "&amp;", "&lt;b&gt;", "&#123;", "&#x7b;", "&notit;", "&amp", "{{ y }}", "{%", "%}", "é",
          "https://e.com/p", "url(https://e.com/i.png)", "@import 'https://e.com/c.css'", "#main", "main",
          "site-nav", "Site", "stylesheet", "canonical next", "module", "text/javascript", "a.png 1x, b.png 2x",
-         "'", '"', ">", "=", "/"]
+         "'", '"', ">", "=", "/",
+         # (template syntax left in the text may be split between pieces of text)
+         "{", "{{", "%", "}", "_", "1"]
 
 
 def _value(rng: random.Random) -> str:
@@ -129,6 +131,25 @@ def test_random_pages(seed):
                 assert got == reference(text, resources), text
     # (an unclosed title, style or script swallows the rest of the page: those go to html.parser)
     assert handled > 0.8 * total
+
+
+def test_leftover_template_syntax_random():
+    """The Rust scanner looks for template syntax left in a page's text as it reads the text,
+    piece by piece; ``html.parser``'s scan searches the joined text with a regular expression.
+    They agree where the syntax is split between elements, entities and white space."""
+    rng = random.Random(7)
+    pieces = ["{", "{{", "%", "}", "_", " ", "\n", "\x1c", "\u2003", "a", "1", "<b>", "</b>", "<code>", "</code>",
+              "&#123;", "&amp;", "<i>x</i>"]
+    compared = left = 0
+    for _ in range(8000):
+        text = "".join(rng.choice(pieces) for _ in range(rng.randint(1, 9)))
+        got = native(text, False)
+        if got is not None:
+            want = reference(text, False)
+            assert got == want, repr(text)
+            compared += 1
+            left += "unrendered template syntax in the text" in want.problems
+    assert compared > 6000 and 200 < left < compared - 200
 
 
 _HREFS = ["a.html", "a.html#x", "a.html#nope", "sub/b.html", "sub/b.html#y", "../a.html", "../a.html#x",

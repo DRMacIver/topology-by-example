@@ -198,7 +198,10 @@ class PageScan:
     @classmethod
     def of(cls, page: _Page) -> PageScan:
         problems = page.problems + landmark_problems(page)
-        if _UNRENDERED.search("".join(page.text)):
+        unrendered = getattr(page, "unrendered", None)  # (the Rust scanner looks for it itself)
+        if unrendered is None:
+            unrendered = _UNRENDERED.search("".join(page.text)) is not None
+        if unrendered:
             problems.append("unrendered template syntax in the text")
         links = page.links if isinstance(page.links, Links) else Links.of(page.links)
         return cls(page.ids, links, problems, getattr(page, "found", []), getattr(page, "local", []))
@@ -240,7 +243,7 @@ class _NativePage:
     """A page as :func:`_native_parse` scanned it: what :class:`PageScan` reads of a
     :class:`_PageAndResources`."""
 
-    __slots__ = ("ids", "links", "problems", "landmarks", "text", "found", "local", "_line")
+    __slots__ = ("ids", "links", "problems", "landmarks", "unrendered", "found", "local", "_line")
 
     def getpos(self) -> tuple[int, int]:
         return self._line, 0
@@ -254,12 +257,12 @@ def _native_parse(text: str, resources: bool) -> _NativePage | None:
 
 def native_page(r: tuple) -> _NativePage:
     """A page from the tuple of the Rust scanner (``_query.scan_html``, or the native renderer)."""
-    ids, links, problems, landmarks, joined, res = r
+    ids, links, problems, landmarks, unrendered, res = r
     p = _NativePage()
     p.ids = set(ids)
     p.links = Links(links) if isinstance(links, str) else links
     p.landmarks = landmarks
-    p.text = [joined]
+    p.unrendered = unrendered
     p.found = []
     p.local = []
     out = []

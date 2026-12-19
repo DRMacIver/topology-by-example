@@ -58,8 +58,10 @@ pub struct Scan {
     pub problems: Vec<Problem>,
     /// (tag, id, aria-label, class) of each `<nav>`, `<main>` and `<a href="#main">`.
     pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
-    /// The text outside scripts and code, joined.
-    pub text: String,
+    /// Whether the text outside scripts and code, joined, has template syntax left in it:
+    /// `{{` (and any white space) before a letter or `_`, `{%`, or `%}`
+    /// (`check._UNRENDERED`).
+    pub unrendered: bool,
     /// Only when resources were asked for.
     pub resources: Vec<Resource>,
 }
@@ -225,6 +227,10 @@ struct Scanner<'s, U, A> {
     unescape_attr: A,
     resources: bool,
     scan: Scan,
+    /// the last character of the text so far, for [`Scan::unrendered`]
+    text_last: char,
+    /// whether the text so far ends with `{{` and any white space
+    text_open: bool,
     // _Page state
     stack: Vec<(Cow<'s, str>, u32)>,
     seen_ids: std::collections::HashSet<String>,
@@ -247,6 +253,34 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         self.line
     }
 
+    /// Carry the search for template syntax ([`Scan::unrendered`]) over the next piece of text.
+    fn unrendered(&mut self, text: &str) {
+        let Some(last) = text.chars().next_back() else {
+            return;
+        };
+        let quiet = !self.text_open && self.text_last != '{' && self.text_last != '%';
+        if quiet && !text.bytes().any(|b| b == b'{' || b == b'%') {
+            self.text_last = last;
+            return;
+        }
+        let (mut prev, mut open) = (self.text_last, self.text_open);
+        for c in text.chars() {
+            if (prev == '{' && c == '%')
+                || (prev == '%' && c == '}')
+                || (open && (c.is_ascii_alphabetic() || c == '_'))
+            {
+                self.scan.unrendered = true;
+                return;
+            }
+            // (Python's `\s`: Unicode white space and the separators U+001C to U+001F)
+            open = (prev == '{' && c == '{')
+                || (open && (c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)));
+            prev = c;
+        }
+        self.text_last = prev;
+        self.text_open = open;
+    }
+
     fn data(&mut self, raw: &str, line: u32, escapable: bool) {
         if raw.is_empty() {
             return;
@@ -261,8 +295,8 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, U, A> {
         } else {
             raw
         };
-        if !self.in_script && self.in_code == 0 {
-            self.scan.text.push_str(text);
+        if !self.in_script && self.in_code == 0 && !self.scan.unrendered {
+            self.unrendered(text);
         }
         if self.resources {
             if self.res_style {
@@ -694,6 +728,8 @@ pub fn scan<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
         unescape_attr,
         resources,
         scan: Scan::default(),
+        text_last: '\0',
+        text_open: false,
         stack: Vec::new(),
         seen_ids: Default::default(),
         in_script: false,
@@ -745,7 +781,7 @@ mod tests {
                 id: "a".into()
             }]
         );
-        assert_eq!(sc.text, "\nx\ny\n");
+        assert!(!sc.unrendered);
     }
 
     #[test]
@@ -775,7 +811,19 @@ mod tests {
     #[test]
     fn script_text_is_raw_and_not_text() {
         let sc = s("<script>if (a<b) x = '<p>';</script><code>{{c}}</code>{%").unwrap();
-        assert_eq!(sc.text, "{%");
+        assert!(sc.unrendered);
+        for (page, left) in [
+            ("{<b></b>%", true),
+            ("%<i>}</i>", true),
+            ("{{ <b>\n</b>\u{a0}x", true),
+            ("{{ <b>1</b>x", false),
+            ("{ {x} % }", false),
+            ("<code>{%</code><script>{{a}}</script>", false),
+            ("{{{_", true),
+            ("{{}}", false),
+        ] {
+            assert_eq!(s(page).unwrap().unrendered, left, "{page}");
+        }
         assert_eq!(
             sc.resources,
             vec![Resource::Script {
