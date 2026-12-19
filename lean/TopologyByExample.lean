@@ -2124,6 +2124,9 @@ public import TopologyByExample.Theorems.MADDiagonal
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MapConsequences
+public import TopologyByExample.Theorems.MarkovFree
+public import TopologyByExample.Theorems.MarkovFreeGenerators
+public import TopologyByExample.Theorems.MarkovFreeSeparation
 public import TopologyByExample.Theorems.MatrixGroup
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.MeasurePiCharacter

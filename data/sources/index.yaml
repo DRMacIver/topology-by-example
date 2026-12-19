@@ -1727,6 +1727,18 @@
   year: 2021
   url: https://arxiv.org/abs/2103.03153
   notes: Two problems concerning Eberlein compacta
+- id: markov-1945-free-topological-groups
+  kind: reference
+  authors:
+  - A. A. Markov
+  title: On free topological groups
+  year: 1945
+  journal: Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya
+  volume: 9
+  number: 1
+  pages: 3–64
+  url: https://www.mathnet.ru/eng/im3627
+  notes: In Russian, with an English summary.
 - id: mauldin-schlee-1989-borel-selections
   kind: reference
   authors:
