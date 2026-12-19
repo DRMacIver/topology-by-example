@@ -817,6 +817,7 @@ public import TopologyByExample.Spaces.PeanoRecognitionMenger
 public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
+public import TopologyByExample.Theorems.AbelianClopens
 public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.BaireNetwork
 public import TopologyByExample.Theorems.ChoquetSplicing
@@ -838,7 +839,9 @@ public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
 public import TopologyByExample.Theorems.CozeroIsolation
 public import TopologyByExample.Theorems.CutPointNetwork
+public import TopologyByExample.Theorems.CutPointPathCover
 public import TopologyByExample.Theorems.CutPointPaths
+public import TopologyByExample.Theorems.CutPointRegular
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
 public import TopologyByExample.Theorems.DiagonalFiniteStars
@@ -848,6 +851,7 @@ public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
+public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.NetworkSequences
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.ParacompactFiniteExceptions
