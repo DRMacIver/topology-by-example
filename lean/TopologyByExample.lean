@@ -1164,6 +1164,13 @@ public import TopologyByExample.Theorems.CpSequentialPowers
 public import TopologyByExample.Theorems.FrechetGroupProduct
 public import TopologyByExample.Theorems.FrechetJoin
 public import TopologyByExample.Theorems.FrechetJoinRows
+public import TopologyByExample.Theorems.JoinInterpolation
+public import TopologyByExample.Theorems.JoinTests
+public import TopologyByExample.Theorems.JoinConjugacy
+public import TopologyByExample.Theorems.JoinOpen
+public import TopologyByExample.Theorems.JoinSquare
+public import TopologyByExample.Theorems.JoinSize
+public import TopologyByExample.Theorems.JoinFamilies
 public import TopologyByExample.Theorems.JoinTightness
 public import TopologyByExample.Theorems.HomogeneousBaire
 public import TopologyByExample.Theorems.HomogeneousCuts
