@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10585
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.FrontierConsequences.not_op10585"
+points: 10
+notes: >-
+  With the fixed-point property, limit point compactness implies countable
+  compactness and hence pseudocompactness.
