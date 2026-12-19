@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.WatsonBounds
 public import TopologyByExample.Theorems.WatsonTopology
+public import TopologyByExample.Theorems.WatsonTree
 
 /-!
 # Exact sizes of families of complementary T₁ topologies
@@ -37,6 +38,20 @@ theorem spectrum (hc : 𝔠 ≤ #X) (hpow : #X ^ ℵ₀ = #X) (hmax : #X ≤ 2 ^
     obtain ⟨e⟩ : Nonempty (I ↪ Set ℝ) := by rwa [← Cardinal.le_def, mk_set, mk_real]
     obtain ⟨s, ha, hb⟩ := large_family hc hpow hmax
     exact ⟨s ∘ e, fun i ↦ ha _, fun i j hij ↦ hb _ _ (e.injective.ne hij)⟩
+
+/-- The complete spectrum for any infinite cardinal that absorbs countable powers. -/
+theorem countable_power_spectrum [Infinite X] (hpow : #X ^ ℵ₀ = #X) :
+    (∃ t : I → TopologicalSpace X, Complementary t) ↔ #I ≤ max #X (2 ^ 𝔠) := by
+  rcases le_total #X (2 ^ 𝔠) with h | h
+  · have hc : 𝔠 ≤ #X := by
+      calc
+        𝔠 = ℵ₀ ^ ℵ₀ := aleph0_power_aleph0.symm
+        _ ≤ #X ^ ℵ₀ := power_le_power_right (aleph0_le_mk X)
+        _ = #X := hpow
+    rw [max_eq_right h]
+    exact spectrum hc hpow h
+  · rw [max_eq_left h]
+    exact large_spectrum h
 
 /-- On the reals the largest family has size two to the continuum. -/
 theorem real_spectrum :

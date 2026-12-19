@@ -2200,6 +2200,7 @@ public import TopologyByExample.Theorems.WatsonBounds
 public import TopologyByExample.Theorems.WatsonSpectrum
 public import TopologyByExample.Theorems.WatsonSplit
 public import TopologyByExample.Theorems.WatsonTopology
+public import TopologyByExample.Theorems.WatsonTree
 public import TopologyByExample.Theorems.WatsonWeak
 public import TopologyByExample.Theorems.WeakBaseLimits
 public import TopologyByExample.Theorems.WeakNoCircle
