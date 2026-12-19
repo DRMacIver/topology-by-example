@@ -1051,9 +1051,11 @@ public import TopologyByExample.Theorems.DimensionCardinality
 public import TopologyByExample.Theorems.DispersionCardinality
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
+public import TopologyByExample.Theorems.ExtremalCellularity
 public import TopologyByExample.Theorems.FanCompactCovers
 public import TopologyByExample.Theorems.FiniteDenseCovers
 public import TopologyByExample.Theorems.GDeltaRadial
+public import TopologyByExample.Theorems.GenericCovers
 public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
