@@ -829,6 +829,7 @@ public import TopologyByExample.Theorems.AlephOneSequences
 public import TopologyByExample.Theorems.AlphaNetworkLimits
 public import TopologyByExample.Theorems.AsphericalBettiNumbers
 public import TopologyByExample.Theorems.AsphericalBinomialCycles
+public import TopologyByExample.Theorems.AsphericalFiniteGroupHomology
 public import TopologyByExample.Theorems.AsphericalOddHomology
 public import TopologyByExample.Theorems.BaireNetwork
 public import TopologyByExample.Theorems.ChoquetCompactRegions
@@ -873,6 +874,13 @@ public import TopologyByExample.Theorems.CutPointPaths
 public import TopologyByExample.Theorems.CutPointRegular
 public import TopologyByExample.Theorems.CutPointRegularOpens
 public import TopologyByExample.Theorems.CutPointSeparation
+public import TopologyByExample.Theorems.CyclicDisk
+public import TopologyByExample.Theorems.CyclicDiskBounds
+public import TopologyByExample.Theorems.CyclicDiskComparison
+public import TopologyByExample.Theorems.CyclicDiskCosets
+public import TopologyByExample.Theorems.CyclicDiskPeriodic
+public import TopologyByExample.Theorems.CyclicDiskSigns
+public import TopologyByExample.Theorems.CyclicDiskTensor
 public import TopologyByExample.Theorems.CyclicRetractHomology
 public import TopologyByExample.Theorems.DensityBelowMeasurable
 public import TopologyByExample.Theorems.DiagonalExtent
