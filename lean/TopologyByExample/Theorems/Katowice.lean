@@ -1383,18 +1383,22 @@ theorem katowice_general {X : Type u} {Y : Type v} [Infinite X] [Infinite Y]
     obtain ⟨e⟩ := Cardinal.lift_mk_eq'.mp h
     exact ⟨remainderEquiv e⟩
 
-/-- info: 'PaperOmegaStar.katowice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
+/-- info: 'PaperOmegaStar.katowice' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
 #print axioms katowice
 
-/-- info: 'PaperOmegaStar.katowice_cardinal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
+/-- info: 'PaperOmegaStar.katowice_cardinal' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
 #print axioms katowice_cardinal
-/-- info: 'PaperOmegaStar.katowice_remainders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
+/-- info: 'PaperOmegaStar.katowice_remainders' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
 #print axioms katowice_remainders
-/-- info: 'PaperOmegaStar.katowice_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
+/-- info: 'PaperOmegaStar.katowice_general' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
 #print axioms katowice_general
 
 end PaperOmegaStar
