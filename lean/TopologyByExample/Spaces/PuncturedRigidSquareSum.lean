@@ -91,10 +91,12 @@ abbrev Fiber (t : I) := ↥({puncture t}ᶜ : Set RigidSquare)
 /-- The disjoint sum of all punctures along the left edge. -/
 abbrev Space := Σ t, Fiber t
 
-private theorem puncture_injective : Injective puncture :=
+/-- The height of the missing point determines the puncture parameter. -/
+theorem puncture_injective : Injective puncture :=
   fun _ _ he ↦ congrArg (fun x : RigidSquare ↦ x.val.1.2) he
 
-private theorem connected_fiber (t : I) : ConnectedSpace (Fiber t) := by
+/-- The rigid square remains connected after deleting the marked point on its left edge. -/
+theorem connected_fiber (t : I) : ConnectedSpace (Fiber t) := by
   let b : I × I → RigidSquare := RigidAttachment.baseIncl
   let B := b '' ({((0 : I), t)}ᶜ : Set (I × I))
   have hB : IsPreconnected B :=

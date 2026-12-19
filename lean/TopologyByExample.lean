@@ -1322,6 +1322,10 @@ public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RigidEnvelope
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.RigidRationalSequence
+public import TopologyByExample.Spaces.RigidGapArms
+public import TopologyByExample.Spaces.RigidGapCompact
+public import TopologyByExample.Spaces.RigidGapUniform
+public import TopologyByExample.Spaces.RigidGapDouble
 public import TopologyByExample.Spaces.RigidSquareBouquet
 public import TopologyByExample.Spaces.RigidTreeAttachment
 public import TopologyByExample.Spaces.RigidTreeExamples
@@ -2776,6 +2780,7 @@ public import TopologyByExample.Theorems.RightSequence
 public import TopologyByExample.Theorems.RightSize
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidEnvelopeProperties
+public import TopologyByExample.Theorems.RigidGapOrbit
 public import TopologyByExample.Theorems.RigidMetricBouquet
 public import TopologyByExample.Theorems.RigidRetraction
 public import TopologyByExample.Theorems.RigidStarTree
