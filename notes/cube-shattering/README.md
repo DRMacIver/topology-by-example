@@ -392,6 +392,45 @@ argument.
 | Union of the original maxima | 29,951,096,172,576,768 | 16,020,549,666,865,152 | 46.51% |
 | Full profiles before operator reductions | 26,357,376,833,463,445,696 | 19,556,704,724,427,527,952 | 25.80% |
 
+## Retractions onto the closed points and countable dispersion sets
+
+At `a258a6c85` the maximum dimension is 41. The [19 implications](closed-points.txt)
+shatter **10,752** of the 378,972 maxima and remove some assignments from
+another 73,104. All fixed backgrounds survive. Exactly **295,116** cubes
+remain intact, so this is the full list of maxima after adding the
+implications. Each implication still excludes a profile if the other
+18 are assumed.
+
+The [saved cube](cube-a258a6c85.json) is one of 1,560 that retain just
+**25/64** of their assignments. Its fixed properties include connectedness,
+pseudonormality, $T_0$, local relative compactness and the meta-Lindelöf
+property. The space fails to be Lindelöf, compact or countably compact.
+Every point specialises to a closed point. Pseudonormality lets us
+shrink neighbourhoods of closed points, so choosing such a specialisation
+defines a continuous retraction onto a locally compact Hausdorff space.
+
+* If the space is pseudocompact it can be neither
+  [metacompact](../../content/theorems/t0-pseudonormal-locally-relatively-compact-pseudocompact-metacompact-implies-compact.md)
+  nor [countably paracompact](../../content/theorems/t0-pseudonormal-locally-relatively-compact-pseudocompact-countably-paracompact-implies-countably-compact.md).
+  The first would give compactness and the second countable compactness,
+  by testing covers on the closed points. Thus five of eight triples
+  remain.
+* If the space is locally connected, the retraction gives
+  [σ-connectedness](../../content/theorems/t0-pseudonormal-locally-relatively-compact-connected-locally-connected-implies-sigma-connected.md).
+  Moreover a countable dispersion set would
+  [give Lindelöfness](../../content/theorems/locally-connected-has-countable-dispersion-set-connected-meta-lindelof-implies-lindelof.md).
+  Again five of eight triples remain.
+
+These restrictions exhaust the additional clauses on this cube and
+involve disjoint triples. They leave **858,993,459,200** assignments.
+Fixing pseudocompactness and local connectedness false leaves a
+39-dimensional subcube, the largest possible here.
+
+| ZFC count over all 305 properties | Before | After | Removed |
+| --- | ---: | ---: | ---: |
+| Union of the original maxima | 25,721,691,552,350,208 | 23,795,917,136,068,608 | 7.49% |
+| Full profiles before operator reductions | 19,556,704,724,427,527,952 | 18,173,060,635,509,546,824 | 7.08% |
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -407,6 +446,7 @@ uv run python notes/cube-shattering/search.py --shatter-44 --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/scott-and-orbits.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/coherence-and-cuts.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/relative-compactness.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/closed-points.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
@@ -444,6 +484,10 @@ and baseline fingerprint
 The relative compactness comparison uses the 19,911-clause theory
 and baseline fingerprint
 `863dd415ad2cd8f6b9ac39f377cc200b76ffa94b9c8315a619ed8d92366ebe3e`.
+
+The closed points comparison uses the 19,930-clause theory and baseline
+fingerprint
+`4ca157e7c282bb47d967742c0a30569af761a7ba2a4699334e346fc364e4dc83`.
 
 The solver introduces two selectors per property, fixing it true or
 fixing it false. At most one may be selected. Each non-tautological
