@@ -1052,6 +1052,7 @@ public import TopologyByExample.Theorems.IdealSelections
 public import TopologyByExample.Theorems.InjectivePathDispersion
 public import TopologyByExample.Theorems.KNetworkSequential
 public import TopologyByExample.Theorems.LocalInjectiveDispersion
+public import TopologyByExample.Theorems.MinimalCoverRefinements
 public import TopologyByExample.Theorems.NetworkHemicompact
 public import TopologyByExample.Theorems.OpenOrbitCellularity
 public import TopologyByExample.Theorems.OpenOrbitCompactGames
