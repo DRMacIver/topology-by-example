@@ -1,0 +1,16 @@
+countable-dimensional-sequential-hereditarily-separable-weight
+countable-dimensional-sequential-spread-abelian-continuum
+countable-dimensional-sequential-spread-countable-continuum
+countable-dimensional-sequential-spread-dispersion-continuum
+countable-dimensional-sequential-spread-t0-continuum
+countable-dimensional-sequential-spread-torsion-continuum
+countable-dimensional-radial-spread-abelian-continuum
+countable-dimensional-radial-spread-countable-continuum
+countable-dimensional-radial-spread-dispersion-continuum
+countable-dimensional-radial-spread-t0-continuum
+countable-dimensional-radial-spread-torsion-continuum
+pseudoradial-spread-locally-hausdorff-tightness
+pseudoradial-spread-r1-tightness
+lindelof-k2-well-filtered-r0-sequential
+sigma-network-k2-well-filtered-r0-sequential
+spread-k2-well-filtered-r0-tight
