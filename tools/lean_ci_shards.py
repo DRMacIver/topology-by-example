@@ -303,12 +303,14 @@ def _closure(
 
 
 def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
-    indeg = {u: sum(1 for v in deps[u] if v in nodes) for u in nodes}
+    # (the order of a node's dependants does not matter: the heap orders the free nodes by name)
+    indeg: dict[str, int] = {}
     rev: dict[str, list[str]] = defaultdict(list)
     for u in nodes:
-        for v in deps[u]:
-            if v in nodes:
-                rev[v].append(u)
+        inside = deps[u] & nodes
+        indeg[u] = len(inside)
+        for v in inside:
+            rev[v].append(u)
     q = sorted(u for u, d in indeg.items() if d == 0)
     heapq.heapify(q)
     order: list[str] = []
@@ -356,7 +358,17 @@ def _sim_4cpu(
     if topo_rank is not None:
         order = sorted(nodes, key=topo_rank.__getitem__)
     else:
-        order = _topo_order(nodes, deps)
+        # Any topological order gives the same remaining critical paths, so the nodes are taken
+        # as they become free, with the edges collected above (not sorted as by `_topo_order`).
+        left = dict(indeg)
+        order = [u for u in nodes if not indeg[u]]
+        for u in order:  # (grows as it is read)
+            for w in children.get(u, ()):
+                left[w] -= 1
+                if not left[w]:
+                    order.append(w)
+        if len(order) != len(nodes):
+            raise ValueError("Cycle detected in Lean module import graph")
     rcp: dict[str, float] = {}
     mcp = 0.0
     for u in reversed(order):

@@ -666,15 +666,16 @@ def lp_feasible(A_le: list[list[Fraction]], b_le: list[Fraction], A_ge: list[lis
     art = set(range(m + nle + nge, ncol))
     # Phase 1: minimise the sum of artificials, i.e. maximise −Σ art.
     cost = [Fraction(-1) if j in art else Fraction(0) for j in range(ncol)]
+    # reduced costs: c_j − c_B B⁻¹ A_j (tableau form: rows already B⁻¹A), kept through the pivots
+    # as one more row of the tableau (the same numbers as computing them afresh for each basis)
+    red_cost = list(cost)
+    for (r, _), bj in zip(rows, basis):
+        cb = cost[bj]
+        if cb:
+            for j in range(ncol):
+                if r[j]:
+                    red_cost[j] -= cb * r[j]
     for _ in range(10000):
-        # reduced costs: c_j − c_B B⁻¹ A_j (tableau form: rows already B⁻¹A)
-        red_cost = list(cost)
-        for (r, _), bj in zip(rows, basis):
-            cb = cost[bj]
-            if cb:
-                for j in range(ncol):
-                    if r[j]:
-                        red_cost[j] -= cb * r[j]
         enter = next((j for j in range(ncol) if red_cost[j] > 0 and j not in basis), None)
         if enter is None:
             break
@@ -686,13 +687,23 @@ def lp_feasible(A_le: list[list[Fraction]], b_le: list[Fraction], A_ge: list[lis
         i = min((bj, i) for q, bj, i in ratios if q == best)[1]
         r, rhs = rows[i]
         piv = r[enter]
-        r = [v / piv for v in r]
-        rhs = rhs / piv
-        rows[i] = [r, rhs]
+        # (the tableau is mostly zeros, and exact arithmetic on them is the cost: only the
+        # columns where the pivot row is not zero change)
+        if piv != 1:
+            r = [v / piv if v else v for v in r]
+            rhs = rhs / piv
+            rows[i] = [r, rhs]
+        support = [(j, c) for j, c in enumerate(r) if c]
         for k in range(len(rows)):
             if k != i and rows[k][0][enter]:
                 f = rows[k][0][enter]
-                rows[k] = [[a - f * c for a, c in zip(rows[k][0], r)], rows[k][1] - f * rhs]
+                new = list(rows[k][0])
+                for j, c in support:
+                    new[j] -= f * c
+                rows[k] = [new, rows[k][1] - f * rhs if rhs else rows[k][1]]
+        f = red_cost[enter]
+        for j, c in support:
+            red_cost[j] -= f * c
         basis[i] = enter
     if any(bj in art and rhs != 0 for (_, rhs), bj in zip(rows, basis)):
         return None

@@ -590,13 +590,22 @@ def lp_feasible(rows: list[list[Fraction]], rhs: list[Fraction], nvars: int) -> 
             return None   # unbounded phase one cannot happen; be safe
         _, _, r = min(ratios)
         piv = T[r][col]
-        T[r] = [x / piv for x in T[r]]
+        if piv != 1:
+            T[r] = [x / piv if x else x for x in T[r]]
+        # (the tableau is mostly zeros, and exact arithmetic on them is the cost: only the columns
+        # where the pivot row is not zero change)
+        support = [(j, y) for j, y in enumerate(T[r]) if y]
         for i in range(m):
             if i != r and T[i][col]:
                 f = T[i][col]
-                T[i] = [x - f * y for x, y in zip(T[i], T[r])]
+                row = list(T[i])
+                for j, y in support:
+                    row[j] -= f * y
+                T[i] = row
         f = obj[col]
-        obj = [x - f * y for x, y in zip(obj, T[r])]
+        obj = list(obj)
+        for j, y in support:
+            obj[j] -= f * y
         basis[r] = col
     if obj[-1] != 0:
         return None

@@ -955,40 +955,55 @@ def todd_coxeter(gens: int, rels: Sequence[Word], limit: int = 3000) -> list[lis
                     table[f1][x ^ 1] = e1
 
     def scan_and_fill(c: int, w: Word) -> None:
+        # (the inner loop of the enumeration: each entry is read once, and a new coset is made
+        # here as `define` makes it)
         f, b = c, c
         i, j = 0, len(w) - 1
         while True:
-            while i <= j and table[f][w[i]] >= 0:
-                f = table[f][w[i]]
+            while i <= j:
+                nxt = table[f][w[i]]
+                if nxt < 0:
+                    break
+                f = nxt
                 i += 1
-            if i > j:
+            else:
                 if f != b:
                     coincidence(f, b)
                 return
-            while j >= i and table[b][w[j] ^ 1] >= 0:
-                b = table[b][w[j] ^ 1]
+            while j >= i:
+                nxt = table[b][w[j] ^ 1]
+                if nxt < 0:
+                    break
+                b = nxt
                 j -= 1
-            if j < i:
+            else:
                 coincidence(f, b)
                 return
+            x = w[i]
             if i == j:
-                table[f][w[i]] = b
-                table[b][w[i] ^ 1] = f
+                table[f][x] = b
+                table[b][x ^ 1] = f
                 return
-            define(f, w[i])
+            d = len(table)
+            if d >= limit:
+                raise CosetLimit
+            row = [-1] * L
+            row[x ^ 1] = f
+            table.append(row)
+            parent.append(d)
+            table[f][x] = d
 
     rels = [w for w in rels if w]
     try:
         c = 0
         while c < len(table):
+            # (c is live exactly while it is its own parent)
             for w in rels:
-                if find(c) != c:
+                if parent[c] != c:
                     break
                 scan_and_fill(c, w)
-            if find(c) == c:
+            if parent[c] == c:
                 for x in range(L):
-                    if find(c) != c:
-                        break
                     if table[c][x] < 0:
                         define(c, x)
             c += 1
@@ -1188,12 +1203,7 @@ def knuth_bendix_facts(gens: int, rels: list[Word], facts: GroupFacts, max_rules
     the identity is trivial; inequalities need a completed (confluent) system."""
     import finite_t0_group_certificates as gc
 
-    kb = gc.KnuthBendix(gc.Pres(gens, [tuple(w) for w in rels]), max_rules=max_rules)
-    confluent = True
-    try:
-        kb.complete()
-    except RuntimeError:
-        confluent = False
+    kb, confluent = gc.normal_form_system(gens, rels, max_rules)  # (only normal forms are read)
     settled = False
     comms = [gc.comm_word(a, b) for a in range(gens) for b in range(a + 1, gens)]
     if all(kb.normal_form(c) == () for c in comms):

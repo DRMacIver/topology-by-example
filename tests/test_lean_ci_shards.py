@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import copy
+import functools
 import importlib.util
 import json
 from pathlib import Path
@@ -12,13 +14,30 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SHARDS_PATH = REPO_ROOT / "tools" / "lean_ci_shards.py"
 
 
+@functools.cache
 def _load_shards_module():
+    """The sharder, loaded once for the whole file: its scan of the Lean tree is kept per module
+    object (unchanged files are not read again), and no test changes its state for the others
+    (`monkeypatch` undoes what it sets)."""
     spec = importlib.util.spec_from_file_location("lean_ci_shards", SHARDS_PATH)
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     sys.modules["lean_ci_shards"] = mod
     spec.loader.exec_module(mod)
     return mod
+
+
+@functools.cache
+def _live_plan_17_workers() -> dict:
+    return _load_shards_module().compute_plan(REPO_ROOT / "lean", workers=17, max_waves=9)
+
+
+def _live_plan(shards, lean_dir: Path) -> dict:
+    """``compute_plan(lean_dir, workers=17, max_waves=9)`` on the repository's Lean tree: the
+    planner is deterministic, so the plan three tests start from is computed once, and each gets
+    its own copy."""
+    assert shards is _load_shards_module() and lean_dir == REPO_ROOT / "lean"
+    return copy.deepcopy(_live_plan_17_workers())
 
 
 def test_live_plan_is_complete_disjoint_and_topologically_valid():
@@ -69,7 +88,7 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
     plan_path = tmp_path / "plan.json"
-    init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    init_plan = _live_plan(shards, lean_dir)
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
     # Simulate a 2x VM speed spread (0.74x fastest .. 1.44x slowest).
@@ -394,7 +413,7 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
     plan_path = tmp_path / "plan.json"
-    init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    init_plan = _live_plan(shards, lean_dir)
     assert len(init_plan["silos"]) == 2
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
@@ -495,7 +514,7 @@ def test_plan_scans_full_root_imports_past_8kb():
     """Large aggregator files (>8 KiB, e.g. TopologyByExample.lean) must not truncate imports."""
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
-    plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    plan = _live_plan(shards, lean_dir)
     all_owned = set(plan["merge"]["modules"])
     for shard in plan["shards"].values():
         all_owned.update(shard["upload_modules"])
