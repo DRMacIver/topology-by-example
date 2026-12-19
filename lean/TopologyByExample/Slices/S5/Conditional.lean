@@ -15,9 +15,9 @@ regular spaces that are not compact (Nyikos's question), split by normality and 
 property. If the tower number `𝔱` is `ℵ₁`, the Franklin–Rajagopalan space is first countable, so
 it realises the normal Hausdorff open row `S5.rowA`, and its sum with the two-point indiscrete
 space realises the normal non-Hausdorff open row `S5.rowC`. The two non-normal open rows
-`S5.rowB` and `S5.rowD` (`S5.nonNormalOpenRows`) are not settled under any hypothesis here. So
-under `𝔱 = ℵ₁` the decision procedure is complete on every row except those two. The continuum
-hypothesis implies `𝔱 = ℵ₁`, so the same holds under it.
+`S5.rowB` and `S5.rowD` (`S5.nonNormalOpenRows`) are the only exceptions left by the argument
+under `𝔱 = ℵ₁` here. Under CH the gap example for Vaughan's question supplies both rows,
+as shown in `TopologyByExample.OpenProblems.Resolved.VaughanGapHighlights`.
 
 Every hypothesis is an explicit argument (`towerNumber = Cardinal.aleph 1`, or
 `Cardinal.continuum.{0} = Cardinal.aleph 1` for the continuum hypothesis), so the results depend
@@ -61,8 +61,7 @@ universe u
 /-- The two normal open rows, `S5.rowA` and `S5.rowC`. -/
 def normalOpenRows : List (Row 11) := [rowA, rowC]
 
-/-- The two non-normal open rows, `S5.rowB` and `S5.rowD`: no example of either is known under
-any hypothesis. -/
+/-- The two non-normal open rows, `S5.rowB` and `S5.rowD`. Both are realised under CH. -/
 def nonNormalOpenRows : List (Row 11) := [rowB, rowD]
 
 /-- The partial assignment of the non-normal refinement of Nyikos's question: first countable,

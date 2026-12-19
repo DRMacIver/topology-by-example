@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0733
+resolution: literature_resolution
+side: consistent_not
+date: '2026-12-19'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DowClosed.counterexample
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under diamond the Ostaszewski space is a proper dense countably compact
+  subspace of its countably tight one-point compactification. This uses
+  the construction already formalized in Spaces.CompactHausdorffOstaszewski,
+  from A. J. Ostaszewski, On countably compact, perfectly normal spaces,
+  J. London Math. Soc. (2) 14 (1976), 505–516. This gives a countermodel
+  to the universal assertion. Its positive consistency remains open here.
