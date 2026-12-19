@@ -15,4 +15,4 @@ Let $W = \mathbb{RP}^2 \vee \mathbb{RP}^2$ be the wedge of two copies of the [re
 
 ## Description
 
-Shrink the cylinder vertically to its base, then contract the base interval to its left endpoint. This gives a strong deformation retraction of the space onto the prism, which deformation retracts onto $W$. The space has [infinitely many homeomorphism orbits](finitely-many-orbits.md), every homeomorphism [fixes the common vertex](homeomorphism-fixed-point-property.md), and every continuous self-map [has a fixed point](fixed-point-property.md).
+Shrink the cylinder vertically to its base, then contract the base interval to its left endpoint. This gives a strong deformation retraction of the space onto the prism, which deformation retracts onto $W$. The space has [infinitely many homeomorphism orbits](finitely-many-orbits.md), every homeomorphism [fixes the cylinder’s attaching point](homeomorphism-fixed-point-property.md), and every continuous self-map [has a fixed point](fixed-point-property.md).
