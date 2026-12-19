@@ -1818,6 +1818,22 @@ on a compact set whose closure need not be compact. The
 works with finite subsets of an arbitrary cover as indices. This
 removes the need for a countable subcover on the closure.
 
+## Finite fundamental groups and unbounded homology
+
+The [two implications](finite-fundamental-homology.txt) remove
+39,788,005,102,297,811 assignments, reducing the full ZFC count from
+2,964,104,529,711,570,584 to 2,924,316,524,609,272,773
+(0.019497 effective bits). All 67,860 maximum cubes of dimension 40 on
+this branch survive.
+
+A [finite nontrivial fundamental group](../../content/theorems/aspherical-finite-group-unbounded-homology.md)
+at any point of an aspherical space forces nonzero integral homology
+in arbitrarily high degrees. The argument compares marked singular
+chains with the cellular chains of products of polygons. This rules
+out finitely generated total homology. If all the fundamental groups
+are finite, rational homology vanishes in positive degrees, so the
+integral homology cannot be torsion-free either.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -1887,6 +1903,7 @@ uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/asph
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-path-component-homology.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/compact-curve-tests.txt --census
 uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/order-two-refinements.txt --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/finite-fundamental-homology.txt --census
 ```
 
 The default prints one maximum cube for the current checkout. Add
